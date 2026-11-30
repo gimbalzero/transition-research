@@ -48,6 +48,55 @@ def find_second_mode(profile, edge, f, x, cone=True, beta=0.0, **kw):
     return None
 
 
+def branch_I(profile, edge, f, x_unstable, alpha, cone=True, beta=0.0, dx=None, **kw):
+    """Follow a mode upstream from an unstable station to its lower neutral point.
+
+    Steps of dx (default 5% of x) with shift-invert tracking until alpha_i > 0, then secant
+    iteration on alpha_i(x) = 0. Returns (x_I, alpha at x_I in local-L units)."""
+    def at(x, guess):
+        L, R = station(edge, x, cone)
+        om = 2 * np.pi * f * L / edge.U
+        return build(profile, R, om, beta, **kw).nearest(guess)[0], L
+
+    x, a = x_unstable, alpha
+    L = station(edge, x, cone)[0]
+    while a.imag < 0:
+        xn = x - (dx or 0.05 * x)
+        if xn <= 0.002:
+            raise RuntimeError("no lower neutral point found")
+        Ln = station(edge, xn, cone)[0]
+        an, _ = at(xn, a * Ln / L)
+        if an.imag >= 0:
+            xa, aa, xb, ab = xn, an, x, a
+            break
+        x, a, L = xn, an, Ln
+    else:
+        return x, a
+    for _ in range(30):
+        xm = xb - ab.imag * (xb - xa) / (ab.imag - aa.imag)
+        Lm = station(edge, xm, cone)[0]
+        am, _ = at(xm, ab * Lm / station(edge, xb, cone)[0])
+        if abs(am.imag) < 1e-9:
+            return xm, am
+        xa, aa, xb, ab = xb, ab, xm, am
+    return xm, am
+
+
+def follow(profile, edge, f, x_from, alpha, x_to, ratio=0.97, cone=True, beta=0.0, **kw):
+    """Track one mode from x_from to x_to (either direction) in geometric steps of ratio.
+    alpha in local-L units; returns alpha at x_to."""
+    x, a = x_from, alpha
+    up = x_to < x_from
+    while (x > x_to * (1 + 1e-9)) if up else (x < x_to * (1 - 1e-9)):
+        xn = max(x_to, x * ratio) if up else min(x_to, x / ratio)
+        L, R = station(edge, xn, cone)
+        Lp = station(edge, x, cone)[0]
+        om = 2 * np.pi * f * L / edge.U
+        a, _ = build(profile, R, om, beta, **kw).nearest(a * L / Lp)
+        x = xn
+    return a
+
+
 def track(profile, edge, f, xs, x_start, alpha0, cone=True, beta=0.0, **kw):
     """Follow one mode along xs (sorted) from the station nearest x_start."""
     xs = np.asarray(xs, float)

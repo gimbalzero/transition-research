@@ -1,0 +1,19 @@
+400 kHz, curved PSE, baseline {'dx': 0.001, 'dpdx': True, 'N': 100, 'ymax': 15.0, 'vcut': 4.0, 'start': 0.4}: peak N_pw = 5.398 at 0.190 m
+  dx                   {'dx': 0.004}: N = 4.677 at 0.182 m  (change -0.721; dx violations 0)
+  dx                   {'dx': 0.002}: N = 5.105 at 0.188 m  (change -0.293; dx violations 0)
+  dx                   {}: N = 5.398 at 0.190 m  (change +0.000; dx violations 0)
+  dx                   {'dx': 0.0005}: N = 5.547 at 0.192 m  (change +0.149; dx violations 0)
+  dx, dp/dx dropped    {'dpdx': False}: N = 5.338 at 0.189 m  (change -0.060; dx violations 0)
+  dx, dp/dx dropped    {'dx': 0.0005, 'dpdx': False}: N = 5.489 at 0.191 m  (change +0.091; dx violations 0)
+  dx, dp/dx dropped    {'dx': 0.00025, 'dpdx': False}: N = 5.567 at 0.192 m  (change +0.169; dx violations 0)
+  N                    {'N': 80}: N = 5.384 at 0.191 m  (change -0.014; dx violations 0)
+  N                    {'N': 140}: N = 5.399 at 0.190 m  (change +0.001; dx violations 0)
+  y_max / y99          {'ymax': 10.0}: N = 5.399 at 0.190 m  (change +0.000; dx violations 0)
+  y_max / y99          {'ymax': 20.0}: N = 5.398 at 0.190 m  (change -0.000; dx violations 0)
+  V taper / y99        {'vcut': 3.0}: N = 5.401 at 0.190 m  (change +0.003; dx violations 0)
+  V taper / y99        {'vcut': 6.0}: N = 5.397 at 0.190 m  (change -0.001; dx violations 0)
+  start / x_I          {'start': 1.0}: N = 4.647 at 0.191 m  (change -0.751; dx violations 0)
+  start / x_I          {'start': 0.6}: N = 5.305 at 0.190 m  (change -0.093; dx violations 0)
+  start / x_I          {'start': 0.3}: N = 5.403 at 0.191 m  (change +0.005; dx violations 0)
+Richardson (first order): dp/dx kept (1, 0.5 mm) 5.697; dp/dx dropped (0.5, 0.25 mm) 5.646
+[419 s]
