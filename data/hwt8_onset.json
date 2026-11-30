@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "id": "hwt8_onset",
+  "title": "Sandia HWT-8, Mach 8, 7-deg cone: measured transition onset vs unit Reynolds number",
+  "facility": "Sandia Hypersonic Wind Tunnel, Mach 8 (conventional, noisy)",
+  "gas": "nitrogen",
+  "model": "7-deg half-angle cone, 0.517 m, nose radius 0.05 mm",
+  "description": "Onset locations as replotted by Schuabb et al. (2025) Fig. 15, with the Pate correlation. Read off the figure.",
+  "definitions": {
+    "transition_onset": "Location of the peak wall-pressure fluctuation (Casper et al. 2009 definition)."
+  },
+  "sources": {
+    "schuabb2025": {
+      "citation": "Schuabb, M., et al., Journal of Fluid Mechanics 1017, A33, 2025 (open access, CC-BY)",
+      "doi": "10.1017/jfm.2025.369",
+      "url": "https://doi.org/10.1017/jfm.2025.369"
+    },
+    "casper2016": {
+      "citation": "Casper, K. M., et al., AIAA Journal 54(4), 2016",
+      "doi": null,
+      "url": null,
+      "note": "Holds the underlying measurements. Not read for this dataset; DOI not checked."
+    }
+  },
+  "records": [
+    {
+      "id": "fig15/pate/Re6.9",
+      "quantity": "pate_correlation_onset_x",
+      "value": 0.45,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 15",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 6.9
+      },
+      "verified": false,
+      "note": "Pate correlation curve as plotted; a correlation, not a measurement."
+    },
+    {
+      "id": "fig15/experiment/Re6.9",
+      "quantity": "transition_onset_x",
+      "value": 0.489,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 15",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 6.9
+      },
+      "verified": false,
+      "note": "Measured onset as plotted; underlying data from Casper et al. (2016). No error bar was read for this point."
+    },
+    {
+      "id": "fig15/pate/Re9.5",
+      "quantity": "pate_correlation_onset_x",
+      "value": 0.371,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 15",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 9.5
+      },
+      "verified": false,
+      "note": "Pate correlation curve as plotted; a correlation, not a measurement."
+    },
+    {
+      "id": "fig15/experiment/Re9.5",
+      "quantity": "transition_onset_x",
+      "value": 0.36,
+      "range": [
+        0.322,
+        0.398
+      ],
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 15",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 9.5
+      },
+      "verified": false,
+      "note": "Measured onset as plotted; underlying data from Casper et al. (2016). The range is the plotted error bar."
+    },
+    {
+      "id": "fig15/pate/Re10.6",
+      "quantity": "pate_correlation_onset_x",
+      "value": 0.339,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 15",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 10.6
+      },
+      "verified": false,
+      "note": "Pate correlation curve as plotted; a correlation, not a measurement."
+    },
+    {
+      "id": "fig15/experiment/Re10.6",
+      "quantity": "transition_onset_x",
+      "value": 0.322,
+      "range": [
+        0.284,
+        0.36
+      ],
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 15",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 10.6
+      },
+      "verified": false,
+      "note": "Measured onset as plotted; underlying data from Casper et al. (2016). The range is the plotted error bar."
+    },
+    {
+      "id": "fig15/pate/Re12.6",
+      "quantity": "pate_correlation_onset_x",
+      "value": 0.3,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 15",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 12.6
+      },
+      "verified": false,
+      "note": "Pate correlation curve as plotted; a correlation, not a measurement."
+    },
+    {
+      "id": "fig15/experiment/Re12.6",
+      "quantity": "transition_onset_x",
+      "value": 0.284,
+      "range": [
+        0.246,
+        0.322
+      ],
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 15",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 12.6
+      },
+      "verified": false,
+      "note": "Measured onset as plotted; underlying data from Casper et al. (2016). The range is the plotted error bar."
+    },
+    {
+      "id": "fig15/pate/Re14.2",
+      "quantity": "pate_correlation_onset_x",
+      "value": 0.279,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 15",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 14.2
+      },
+      "verified": false,
+      "note": "Pate correlation curve as plotted; a correlation, not a measurement."
+    },
+    {
+      "id": "fig15/experiment/Re14.2",
+      "quantity": "transition_onset_x",
+      "value": 0.284,
+      "range": [
+        0.246,
+        0.322
+      ],
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 15",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 14.2
+      },
+      "verified": false,
+      "note": "Measured onset as plotted; underlying data from Casper et al. (2016). The range is the plotted error bar."
+    },
+    {
+      "id": "fig15/pate/Re16",
+      "quantity": "pate_correlation_onset_x",
+      "value": 0.26,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 15",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 16
+      },
+      "verified": false,
+      "note": "Pate correlation curve as plotted; a correlation, not a measurement."
+    },
+    {
+      "id": "fig15/experiment/Re16",
+      "quantity": "transition_onset_x",
+      "value": 0.246,
+      "range": [
+        0.208,
+        0.284
+      ],
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 15",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 16
+      },
+      "verified": false,
+      "note": "Measured onset as plotted; underlying data from Casper et al. (2016). The range is the plotted error bar."
+    }
+  ]
+}

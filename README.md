@@ -15,5 +15,8 @@ predicted. See `reports/Oblique noise receptivity plan.md` for the plan and evid
 | | NASA TP-2858 Table II (M = 4.5 oblique first mode) | omega_r to 7e-7, omega_i to 0.05% |
 | Cone N-factors (parallel LST) | Schuabb Fig. 4, peak N at 300-500 kHz | 0.36-0.56 below DNS/PSE (Rn = 0.05 mm); see validation/ |
 
+Validation data (experiment and DNS values, each with its source, provenance label and units)
+live in `data/`; see `data/README.md` and `hyptran.data`.
+
 Run the tests with `.venv/bin/python -m pytest -q`, and the cone check with
 `.venv/bin/python -u validation/schuabb_nfactor.py` (about 11 minutes; uses single-threaded BLAS).

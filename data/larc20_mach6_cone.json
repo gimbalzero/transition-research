@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "id": "larc20_mach6_cone",
+  "title": "NASA LaRC 20-Inch Mach 6, 7-deg cone: transition onset",
+  "facility": "NASA Langley 20-Inch Mach 6 Air Tunnel (conventional, noisy)",
+  "gas": "air",
+  "model": "7-deg half-angle cone, 0.517 m (Leidy: front 517 mm of the Tunnel 9 cone, Rn = 152 um; Rufer: Rn < 0.05 mm)",
+  "description": "Smooth-wall onset on the 0-deg ray from Leidy et al. (2021) and sharp-cone onset from Rufer & Berridge (2011). The two studies are different tunnel entries from each other and from the freestream measurements.",
+  "definitions": {
+    "transition_onset": "Thermocouple-based: first station where heating rises above laminar. A range gives the bracketing stations. A range with null lower end is an upper bound; with null upper end, a lower bound."
+  },
+  "sources": {
+    "leidy2021": {
+      "citation": "Leidy, A. N., King, R. A., Choudhari, M. M., Paredes, P., \"Hypersonic Second-Mode Instability Response to Shaped Roughness\", AIAA Paper 2021-0149",
+      "doi": "10.2514/6.2021-0149",
+      "url": "https://ntrs.nasa.gov/citations/20205010437"
+    },
+    "rufer2011": {
+      "citation": "Rufer, S. J., Berridge, D. C., \"Experimental Study of Second-Mode Instabilities on a 7-Degree Cone at Mach 6\", AIAA Paper 2011-3877",
+      "doi": "10.2514/6.2011-3877",
+      "url": "https://ntrs.nasa.gov/citations/20110013253"
+    }
+  },
+  "records": [
+    {
+      "id": "leidy/nose_radius",
+      "quantity": "nose_radius",
+      "value": 152,
+      "units": "um",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "leidy2021",
+      "locator": "text (page not recorded in audit)",
+      "verified": false
+    },
+    {
+      "id": "leidy/model_length",
+      "quantity": "cone_length",
+      "value": 517,
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "leidy2021",
+      "locator": "text (page not recorded in audit)",
+      "verified": false,
+      "note": "The front 517 mm of the Tunnel 9 cone."
+    },
+    {
+      "id": "leidy/T0",
+      "quantity": "stagnation_temperature",
+      "value": 484.3,
+      "units": "K",
+      "uncertainty": 1.3,
+      "provenance": "DIRECT",
+      "source": "leidy2021",
+      "locator": "text (page not recorded in audit)",
+      "verified": false
+    },
+    {
+      "id": "leidy/Tw_initial",
+      "quantity": "initial_wall_temperature",
+      "value": 301.6,
+      "units": "K",
+      "uncertainty": 2.2,
+      "provenance": "DIRECT",
+      "source": "leidy2021",
+      "locator": "text (page not recorded in audit)",
+      "verified": false
+    },
+    {
+      "id": "leidy/thermocouple_spacing",
+      "quantity": "sensor_spacing",
+      "value": 50.8,
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "leidy2021",
+      "locator": "text (page not recorded in audit)",
+      "verified": false
+    },
+    {
+      "id": "leidy/onset/Re9.8",
+      "quantity": "transition_onset_x",
+      "value": 406,
+      "range": [
+        406,
+        457
+      ],
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "leidy2021",
+      "locator": "text (\"near x = 406 mm\"); Fig. 5",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 9.8,
+        "ray_deg": 0,
+        "wall": "smooth"
+      },
+      "verified": false,
+      "note": "Range is the bracketing thermocouple stations."
+    },
+    {
+      "id": "leidy/onset/Re11.5",
+      "quantity": "transition_onset_x",
+      "value": 343,
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "leidy2021",
+      "locator": "p. 25 text (\"near 343 mm\")",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 11.5,
+        "ray_deg": 0,
+        "wall": "smooth"
+      },
+      "verified": false,
+      "note": "The conference slides give 350 mm."
+    },
+    {
+      "id": "leidy/onset/Re13.1",
+      "quantity": "transition_onset_x",
+      "value": 305,
+      "range": [
+        254,
+        356
+      ],
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": null,
+      "source": "leidy2021",
+      "locator": "Fig. 5",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 13.1,
+        "ray_deg": 0,
+        "wall": "smooth"
+      },
+      "verified": false,
+      "note": "About 305 mm; range is the bracketing thermocouple stations."
+    },
+    {
+      "id": "leidy/pse_N/Re11.5",
+      "quantity": "n_factor_at_onset",
+      "value": 6.9,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "leidy2021",
+      "locator": "p. 25 text",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 11.5,
+        "x_mm": 343
+      },
+      "verified": false,
+      "note": "PSE N factor at x = 343 mm."
+    },
+    {
+      "id": "rufer/model_length",
+      "quantity": "cone_length",
+      "value": 0.517,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "rufer2011",
+      "locator": "Sec. II.B",
+      "verified": true,
+      "verified_note": "Checked against the NTRS open copy."
+    },
+    {
+      "id": "rufer/nose_radius",
+      "quantity": "nose_radius",
+      "value": null,
+      "range": [
+        null,
+        0.05
+      ],
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "rufer2011",
+      "locator": "Sec. II.B",
+      "conditions": {
+        "nose": "sharp"
+      },
+      "verified": true,
+      "verified_note": "Checked against the NTRS open copy.",
+      "note": "\"Less than 0.05 mm\". A 0.5 mm blunt tip was also tested."
+    },
+    {
+      "id": "rufer/thermocouple_spacing",
+      "quantity": "sensor_spacing",
+      "value": 0.025,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "rufer2011",
+      "locator": "Sec. II.B",
+      "verified": true,
+      "verified_note": "Checked against the NTRS open copy.",
+      "note": "12 coaxial thermocouples from x = 0.222 m to 0.497 m."
+    },
+    {
+      "id": "rufer/first_thermocouple",
+      "quantity": "sensor_location",
+      "value": 0.222,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "rufer2011",
+      "locator": "Sec. II.B",
+      "verified": true,
+      "verified_note": "Checked against the NTRS open copy."
+    },
+    {
+      "id": "rufer/last_thermocouple",
+      "quantity": "sensor_location",
+      "value": 0.497,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "rufer2011",
+      "locator": "Sec. II.B",
+      "verified": true,
+      "verified_note": "Checked against the NTRS open copy."
+    },
+    {
+      "id": "rufer/peak_second_mode_amplitude",
+      "quantity": "peak_wall_pressure_amplitude",
+      "value": 11,
+      "units": "%",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "rufer2011",
+      "locator": "p. 8 text; Fig. 6(a)",
+      "conditions": {
+        "nose": "sharp"
+      },
+      "verified": true,
+      "verified_note": "Checked against the NTRS open copy.",
+      "note": "\"Typically close to 11% of the mean\" (RMS over mean pressure); about 9% for the blunt tip."
+    },
+    {
+      "id": "rufer/onset/Re6.8",
+      "quantity": "transition_onset_x",
+      "value": null,
+      "range": [
+        497,
+        null
+      ],
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": null,
+      "source": "rufer2011",
+      "locator": "Fig. 9 (thermocouple temperature ratios)",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 6.8,
+        "nose": "sharp"
+      },
+      "verified": false,
+      "note": "Laminar at every thermocouple (laminar over the whole length). Bracketed by thermocouple stations; no Stanton numbers were computed in the paper."
+    },
+    {
+      "id": "rufer/onset/Re10.7",
+      "quantity": "transition_onset_x",
+      "value": null,
+      "range": [
+        272,
+        322
+      ],
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": null,
+      "source": "rufer2011",
+      "locator": "Fig. 9 (thermocouple temperature ratios)",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 10.7,
+        "nose": "sharp"
+      },
+      "verified": false,
+      "note": "Bracketed by thermocouple stations; no Stanton numbers were computed in the paper."
+    },
+    {
+      "id": "rufer/onset/Re11.9",
+      "quantity": "transition_onset_x",
+      "value": null,
+      "range": [
+        247,
+        297
+      ],
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": null,
+      "source": "rufer2011",
+      "locator": "Fig. 9 (thermocouple temperature ratios)",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 11.9,
+        "nose": "sharp"
+      },
+      "verified": false,
+      "note": "Bracketed by thermocouple stations; no Stanton numbers were computed in the paper."
+    },
+    {
+      "id": "rufer/onset/Re13",
+      "quantity": "transition_onset_x",
+      "value": null,
+      "range": [
+        222,
+        272
+      ],
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": null,
+      "source": "rufer2011",
+      "locator": "Fig. 9 (thermocouple temperature ratios)",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 13,
+        "nose": "sharp"
+      },
+      "verified": false,
+      "note": "Bracketed by thermocouple stations; no Stanton numbers were computed in the paper."
+    },
+    {
+      "id": "rufer/onset/Re16.6",
+      "quantity": "transition_onset_x",
+      "value": null,
+      "range": [
+        null,
+        222
+      ],
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": null,
+      "source": "rufer2011",
+      "locator": "Fig. 9 (thermocouple temperature ratios)",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 16.6,
+        "nose": "sharp"
+      },
+      "verified": false,
+      "note": "Onset upstream of the first thermocouple. Bracketed by thermocouple stations; no Stanton numbers were computed in the paper."
+    },
+    {
+      "id": "rufer/onset/Re19.2",
+      "quantity": "transition_onset_x",
+      "value": null,
+      "range": [
+        null,
+        222
+      ],
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": null,
+      "source": "rufer2011",
+      "locator": "Fig. 9 (thermocouple temperature ratios)",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 19.2,
+        "nose": "sharp"
+      },
+      "verified": false,
+      "note": "Onset upstream of the first thermocouple. Bracketed by thermocouple stations; no Stanton numbers were computed in the paper."
+    }
+  ]
+}
