@@ -1,0 +1,11 @@
+edge: M=6.8925 T=58.765 p=1181.0 U=1076.9 nu=6.1059e-05  y99/L=16.85
+300 kHz: start alpha 0.14411-0.00145j at x=0.3
+300 kHz: peak N = 7.20 at x = 0.415 m   (Fig.4 Rn=0.05: 7.75, Rn=0.5: 7.65)  diff = -0.55   [91s]
+350 kHz: start alpha 0.13740-0.00232j at x=0.2
+350 kHz: peak N = 5.89 at x = 0.300 m   (Fig.4 Rn=0.05: 6.45, Rn=0.5: 6.05)  diff = -0.56   [126s]
+400 kHz: start alpha 0.15573-0.00032j at x=0.2
+400 kHz: peak N = 4.92 at x = 0.225 m   (Fig.4 Rn=0.05: 5.4, Rn=0.5: 4.8)  diff = -0.48   [123s]
+450 kHz: start alpha 0.13668-0.00213j at x=0.12
+450 kHz: peak N = 4.18 at x = 0.175 m   (Fig.4 Rn=0.05: 4.65, Rn=0.5: 3.75)  diff = -0.47   [199s]
+500 kHz: start alpha 0.15106-0.00047j at x=0.12
+500 kHz: peak N = 3.59 at x = 0.140 m   (Fig.4 Rn=0.05: 3.95, Rn=0.5: 2.9)  diff = -0.36   [108s]

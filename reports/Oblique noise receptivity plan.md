@@ -1,0 +1,78 @@
+# Oblique noise receptivity plan
+
+*Written 2026-11-30. This replaces the direction in "Hypersonic transition secondary receptivity.md", which is kept as background. That report's 31.6% vs 23.6% quiet/noisy contrast is withdrawn: the two numbers aren't comparable.*
+
+## Goal
+
+Build an open-source, design-cost tool that predicts where second-mode transition starts on hypersonic cones from a specified freestream disturbance environment, **with no onset threshold or receptivity coefficient fitted to the case being predicted**. The first target is conventional (noisy) tunnels, where the disturbance field is best characterised.
+
+Secondary-instability receptivity, which was the original flagship, comes back only after the primary amplitudes have been predicted correctly. Its effect on onset (about ±13% per three decades of secondary seed; Li et al. 2012, Fig. 11) is smaller than the current error in primary amplitude (about 1.76× in onset per decade of initial amplitude).
+
+## Why the plan changed (audit summary)
+
+1. **No public dataset tests a calibration-free prediction directly.**
+   - **Purdue BAM6QT:** no quiet-flow freestream spectrum above about 50 kHz. The Mamrol thesis (2021) Fig. 3.11 is dominated by Kulite resonance at 240–300 kHz.
+   - **Tunnel 9:** Balakumar & Chou's spectrum is pitot (Fig. 1), and their 0.1–0.2 onset threshold came from the same sharp-cone runs it was used to predict.
+   - **LaRC 20-inch:** the freestream measurements (Chou 2018) and the cone onset data (Leidy 2021, Rufer 2011) come from different tunnel entries.
+2. **Primary receptivity computed with planar waves is 10–100× too high** against measured cone amplitudes. At LaRC 20-inch the empirical coefficient is about 0.08 (range 0.03–0.3), against about 3 for a planar slow acoustic wave.
+3. **The Schuabb et al. (JFM 1017 A33, 2025) DNS with realistic oblique broadband tunnel noise reproduces measured HWT-8 amplitudes and onset.** Our inferred effective coefficient from it is about 0.14–0.18, against about 1–2.7 for a single planar wave in the same DNS. So the gap is most likely a forcing-model effect (oblique, broadband, spread over angles), not missing physics. These are inferred values, good to about a factor of 2, with normalisation caveats.
+
+## Evidence used
+
+| Item | Value | Source |
+|---|---|---|
+| HWT-8 conditions | M1 = 8.08, p1 = 448.8 Pa, T1 = 43.9 K, Re = 12.2e6/m, M2 = 7.07, p2 = 1010.02 Pa, T2 = 56.14 K, Tw = 298 K, shock angle 10.27° | Schuabb Table 1 and text |
+| Planar slow-wave N | Peak N about 7.65 (300 kHz), 6.05 (350), 4.8 (400), 3.75 (450), 2.9 (500), Rn = 0.5 mm | Schuabb Fig. 4a (digitized, ±0.1) |
+| DNS amplitudes | Amax 39% raw, 32–33% sensor-averaged; A0 0.039% / 0.033% | Schuabb Fig. 14 (digitized) |
+| DNS onset | x_tr = 0.275 m (peak p'w), N = 7.00–7.14 | Schuabb Sec. 3.3 |
+| HWT-8 measured onset | 6.9: 0.489 m; 9.5: 0.360; 10.6: 0.322; 12.6: 0.284; 14.2: 0.284; 16.0: 0.246 (±0.038 m), units 1e6/m | Schuabb Fig. 15 (digitized) |
+| Shock / boundary-layer response | p'w/p'inf ≈ 2; wall PSD rolls off above about 100 kHz | Schuabb Figs. 10–11 |
+| Tunnel noise model | Slow acoustic plane waves, preferred angle about 20°, no angle distribution published | Schuabb Appendix A |
+| LaRC 20-inch noise DNS | Re 10.5 and 14e6/m; p'rms/p_inf 1.7–1.8% (about 2.4% with end-wall factor); slow acoustic; angle about 32°; Ub 0.65–0.70 U; resolved only to about 180 kHz | Hildebrand et al. AIAA 2020-0587; AIAA 2022-3776 slides (NTRS 20220006845) |
+| LaRC onset | Leidy 0° ray: 9.8: 406–457 mm; 11.5: 343–356; 13.1: about 305. Rufer: 10.7, 11.9, 13.0 (25 mm stations) | Leidy AIAA 2021-0149 Fig. 5; Rufer AIAA 2011-3877 Fig. 9 |
+
+## Work plan
+
+### Step 1: solver verification (now)
+- **Mean flow:** Taylor–Maccoll edge state, then a compressible similarity boundary layer with the Mangler transform. **Pass:** match Schuabb Table 1 post-shock state within 1%.
+- **Linear stability:** compressible LST plus N-factor envelope. **Pass:** reproduce Schuabb Fig. 4 peak N within ±0.5 at 300–500 kHz. LST against PSE and nose-radius effects are known differences, so the band is generous.
+
+### Step 2: mechanism test (go/no-go)
+- Linear receptivity of the cone to single slow acoustic waves, as a function of frequency and incidence angle. **Pass:** reproduce the planar coefficient of about 1–2.7 at 300 kHz.
+- Sum over an oblique, broadband slow-wave spectrum centred near 20° with the Fig. 11/28 spectrum. **Go:** effective coefficient 0.1–0.2, and A0 ≈ 0.033% and x_tr ≈ 0.275 m are reproduced. **No-go:** no plausible angle distribution gets there.
+
+### Step 3: held-out predictions (no refitting)
+- **HWT-8**, all six onset points.
+- **LaRC 20-inch**, forced with the Hildebrand parameters and extended at f^-3.5 above 180 kHz. Predict the Leidy/Rufer amplitudes and onset.
+- **Baseline:** fixed critical amplitude, plus the Marineau Amax(Me) correlation. Scoring is per-point error in thermocouple stations, with input-uncertainty bands.
+
+### Later
+Oxford HDT angle effects (Ceruzzi et al., AIAA 2024-2187; needs calibrated FLDI), Purdue quiet flow (needs a freestream spectrum), secondary-receptivity closure, flight.
+
+## Data requests (not yet sent)
+- **Duan (OSU) / Choudhari (NASA LaRC):** Schuabb tunnel-noise wave-angle distribution and model parameters.
+- **Hildebrand / Choudhari:** 20-inch nozzle DNS centreline spectra and plane-wave fit for the Re 10.5 and 14e6/m cases.
+- **Chou / Leidy / King (NASA LaRC):** 20-inch PCB pitot spectra at 8.25 and 13.9e6/m, tabulated with noise floor.
+
+## Key risks
+- **Unknown angle distribution:** may dominate the answer; Step 2 brackets it.
+- **LST instead of PSE:** a systematic N offset, which Step 1 measures.
+- **Digitising error:** about ±10–30% in amplitudes.
+- **Receptivity solver cost:** a harmonic linearised Navier–Stokes solver for the nose region may be needed. HYMOR (MIT licence) is the fallback.
+
+## Step 1 results (2026-11-30)
+
+- **Mean flow:** pass. Schuabb Table 1 "post-shock" values are the state just behind the oblique shock, **not the cone surface** (oblique-shock relations at beta = 10.27 deg reproduce them). The cone-surface edge state is M = 6.89, T = 58.8 K, p = 1181 Pa. Their amplitudes are normalised by p = 1010 Pa (behind the shock), and we must use the same normalisation when comparing.
+- **LST core:** pass against NASA TP-2858 Tables I and II (temporal, displacement-thickness scaling).
+- **Cone N-factors**, parallel LST against Schuabb Fig. 4 (DNS ~ PSE):
+
+| f (kHz) | Ours | Fig. 4, Rn = 0.05 mm | Fig. 4, Rn = 0.5 mm | Ours − Rn 0.05 |
+|---|---|---|---|---|
+| 300 | 7.20 @ 0.415 m | 7.75 @ ~0.35 | 7.65 @ ~0.36 | −0.55 |
+| 350 | 5.89 @ 0.300 | 6.45 @ ~0.25 | 6.05 @ ~0.25 | −0.56 |
+| 400 | 4.92 @ 0.225 | 5.4 @ ~0.19 | 4.8 @ ~0.18 | −0.48 |
+| 450 | 4.18 @ 0.175 | 4.65 @ ~0.15 | 3.75 @ ~0.135 | −0.47 |
+| 500 | 3.59 @ 0.140 | 3.95 @ ~0.105 | 2.9 @ ~0.10 | −0.36 |
+
+  Against the pre-set ±0.5 band this is a **narrow miss**: 3 of 5 frequencies pass, and 300 and 350 kHz miss by 0.05–0.06. The offset has a consistent sign, and the peaks sit about 15% further downstream, i.e. the most-amplified frequency at a given x is about 10–15% higher than in the DNS. That pattern points to nonparallel effects (PSE vs parallel LST) and possibly transverse curvature, both absent from this model. Peak locations were read off flat curve maxima and are uncertain by a few centimetres.
+- **Consequence:** a 0.5 error in N is a 1.65× error in amplitude, which is beyond the 1.5× budget for Step 2. **Next: linear PSE on the same mean flow.** It is needed for the absolute-amplitude chain anyway. Then rerun this comparison.
