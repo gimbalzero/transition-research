@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "id": "larc20_nozzle_noise_dns",
+  "title": "NASA LaRC 20-Inch Mach 6 nozzle: DNS of the freestream disturbance field",
+  "facility": "NASA Langley 20-Inch Mach 6 Air Tunnel (conventional, noisy)",
+  "gas": "air",
+  "model": "Nozzle DNS (no test article)",
+  "description": "Freestream acoustic disturbance statistics from DNS of the 20-Inch Mach 6 nozzle at four unit Reynolds numbers. The journal version (AIAA J 61(11), 2023) was not read for this dataset.",
+  "definitions": {
+    "freestream_rms_pressure_ratio": "p'rms / p_inf on the nozzle centreline."
+  },
+  "sources": {
+    "hildebrand2022": {
+      "citation": "Hildebrand, N., Choudhari, M. M., Duan, L., \"Effect of the Reynolds Number on the Freestream Disturbance Environment in a Mach 6 Nozzle\", AIAA AVIATION 2022, Paper 2022-3776 (slides)",
+      "doi": "10.2514/6.2022-3776",
+      "url": "https://ntrs.nasa.gov/citations/20220006845"
+    },
+    "hildebrand2023": {
+      "citation": "Hildebrand, N., Choudhari, M. M., Duan, L., AIAA Journal 61(11), 2023",
+      "doi": "10.2514/1.J062631",
+      "url": null,
+      "note": "Journal version of the 2022 paper; not read for this dataset."
+    },
+    "hildebrand2020": {
+      "citation": "Hildebrand, N., et al., AIAA Paper 2020-0587",
+      "doi": "10.2514/6.2020-0587",
+      "url": null,
+      "note": "Source of the wave angle; not re-read for this dataset."
+    }
+  },
+  "records": [
+    {
+      "id": "case/Re3.56",
+      "quantity": "unit_reynolds_number",
+      "value": 3.56,
+      "units": "1e6/m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "hildebrand2022",
+      "locator": "slides (slide not recorded in audit)",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 3.56
+      },
+      "verified": false
+    },
+    {
+      "id": "prms/Re3.56",
+      "quantity": "freestream_rms_pressure_ratio",
+      "value": 0.022,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.001,
+      "source": "hildebrand2022",
+      "locator": "slides, centreline p'rms/p_inf plot (slide not recorded in audit)",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 3.56,
+        "location": "nozzle centreline"
+      },
+      "verified": false,
+      "note": "Approximate value read off the plot."
+    },
+    {
+      "id": "case/Re7.07",
+      "quantity": "unit_reynolds_number",
+      "value": 7.07,
+      "units": "1e6/m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "hildebrand2022",
+      "locator": "slides (slide not recorded in audit)",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 7.07
+      },
+      "verified": false
+    },
+    {
+      "id": "prms/Re7.07",
+      "quantity": "freestream_rms_pressure_ratio",
+      "value": 0.019,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.001,
+      "source": "hildebrand2022",
+      "locator": "slides, centreline p'rms/p_inf plot (slide not recorded in audit)",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 7.07,
+        "location": "nozzle centreline"
+      },
+      "verified": false,
+      "note": "Approximate value read off the plot."
+    },
+    {
+      "id": "case/Re10.5",
+      "quantity": "unit_reynolds_number",
+      "value": 10.5,
+      "units": "1e6/m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "hildebrand2022",
+      "locator": "slides (slide not recorded in audit)",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 10.5
+      },
+      "verified": false
+    },
+    {
+      "id": "prms/Re10.5",
+      "quantity": "freestream_rms_pressure_ratio",
+      "value": 0.018,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.001,
+      "source": "hildebrand2022",
+      "locator": "slides, centreline p'rms/p_inf plot (slide not recorded in audit)",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 10.5,
+        "location": "nozzle centreline"
+      },
+      "verified": false,
+      "note": "Approximate value read off the plot."
+    },
+    {
+      "id": "case/Re14",
+      "quantity": "unit_reynolds_number",
+      "value": 14,
+      "units": "1e6/m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "hildebrand2022",
+      "locator": "slides (slide not recorded in audit)",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 14
+      },
+      "verified": false
+    },
+    {
+      "id": "prms/Re14",
+      "quantity": "freestream_rms_pressure_ratio",
+      "value": 0.017,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.001,
+      "source": "hildebrand2022",
+      "locator": "slides, centreline p'rms/p_inf plot (slide not recorded in audit)",
+      "conditions": {
+        "unit_reynolds_number_1e6_per_m": 14,
+        "location": "nozzle centreline"
+      },
+      "verified": false,
+      "note": "Approximate value read off the plot."
+    },
+    {
+      "id": "mach",
+      "quantity": "freestream_mach",
+      "value": null,
+      "range": [
+        5.91,
+        5.97
+      ],
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "hildebrand2022",
+      "locator": "slides (slide not recorded in audit)",
+      "verified": false,
+      "note": "Span over the four cases."
+    },
+    {
+      "id": "T_inf",
+      "quantity": "freestream_temperature",
+      "value": null,
+      "range": [
+        63,
+        64
+      ],
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "hildebrand2022",
+      "locator": "slides (slide not recorded in audit)",
+      "verified": false,
+      "note": "About 63-64 K over the four cases."
+    },
+    {
+      "id": "U_inf",
+      "quantity": "freestream_velocity",
+      "value": 949,
+      "units": "m/s",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "hildebrand2022",
+      "locator": "slides (slide not recorded in audit)",
+      "verified": false,
+      "note": "About 949 m/s."
+    },
+    {
+      "id": "Tw",
+      "quantity": "wall_temperature",
+      "value": 300,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "hildebrand2022",
+      "locator": "slides (slide not recorded in audit)",
+      "verified": false
+    },
+    {
+      "id": "convection_speed",
+      "quantity": "convection_speed_ratio",
+      "value": null,
+      "range": [
+        0.65,
+        0.7
+      ],
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "hildebrand2022",
+      "locator": "slides (slide not recorded in audit)",
+      "verified": false,
+      "note": "Disturbance convection speed over U_inf."
+    },
+    {
+      "id": "wave_angle",
+      "quantity": "acoustic_wave_angle",
+      "value": 32,
+      "units": "deg",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "hildebrand2020",
+      "locator": "text (page not recorded in audit)",
+      "verified": false,
+      "note": "About 32 deg."
+    },
+    {
+      "id": "pT_correlation",
+      "quantity": "pressure_temperature_correlation",
+      "value": 1,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "hildebrand2022",
+      "locator": "slides (slide not recorded in audit)",
+      "verified": false,
+      "note": "p'T' correlation of 1.0: the freestream disturbances are purely acoustic."
+    },
+    {
+      "id": "resolved_frequency",
+      "quantity": "max_resolved_frequency",
+      "value": 180,
+      "units": "kHz",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "hildebrand2022",
+      "locator": "slides (slide not recorded in audit)",
+      "verified": false,
+      "note": "About 180 kHz. Spectra above this are not resolved by the DNS."
+    }
+  ]
+}
