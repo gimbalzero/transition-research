@@ -1,0 +1,132 @@
+{
+  "frequency_Hz": 300000.0,
+  "station_m": 0.18,
+  "results": [
+    {
+      "case": "baseline",
+      "start_m": 0.012,
+      "dx_m": 0.0007500000000000007,
+      "order": 70,
+      "carrier_scale": 1.0,
+      "dpdx": true,
+      "incident_coefficient_Pa": 0.0032,
+      "shock_acoustic_coefficient_Pa": 0.024860614725591264,
+      "shock_jump_relative_residual": 2.335989935120379e-16,
+      "projected_seed_coefficient_Pa": 0.11557533063947902,
+      "wall_pressure_coefficient_Pa": 0.1198339856480631,
+      "wall_pressure_peak_over_p_inf1": 0.0005340195438861992,
+      "fig3_wall_pressure_amplitude_over_p_inf1": 0.000129,
+      "local_particular_coefficient_Pa": 0.00024592250313943743,
+      "mode_alpha_per_m": [
+        1857.9135266475073,
+        -49.01338785748138
+      ],
+      "projection_condition": 179.63347767159428
+    },
+    {
+      "case": "inlet",
+      "start_m": 0.008,
+      "dx_m": 0.0007510917030567679,
+      "order": 70,
+      "carrier_scale": 1.0,
+      "dpdx": true,
+      "incident_coefficient_Pa": 0.0032,
+      "shock_acoustic_coefficient_Pa": 0.024860614725591264,
+      "shock_jump_relative_residual": 2.335989935120379e-16,
+      "projected_seed_coefficient_Pa": 0.1099553717631478,
+      "wall_pressure_coefficient_Pa": 0.11400121834957985,
+      "wall_pressure_peak_over_p_inf1": 0.0005080268197396607,
+      "fig3_wall_pressure_amplitude_over_p_inf1": 0.000129,
+      "local_particular_coefficient_Pa": 0.00024592250313943743,
+      "mode_alpha_per_m": [
+        1857.9135266475073,
+        -49.01338785748138
+      ],
+      "projection_condition": 179.63347767159428
+    },
+    {
+      "case": "step",
+      "start_m": 0.012,
+      "dx_m": 0.0010980392156862747,
+      "order": 70,
+      "carrier_scale": 1.0,
+      "dpdx": true,
+      "incident_coefficient_Pa": 0.0032,
+      "shock_acoustic_coefficient_Pa": 0.024860614725591264,
+      "shock_jump_relative_residual": 2.335989935120379e-16,
+      "projected_seed_coefficient_Pa": 0.10139208844940081,
+      "wall_pressure_coefficient_Pa": 0.10568687836548918,
+      "wall_pressure_peak_over_p_inf1": 0.0004709753937856024,
+      "fig3_wall_pressure_amplitude_over_p_inf1": 0.000129,
+      "local_particular_coefficient_Pa": 0.00024592250313943743,
+      "mode_alpha_per_m": [
+        1857.9135266475073,
+        -49.01338785748138
+      ],
+      "projection_condition": 179.63347767159428
+    },
+    {
+      "case": "wall-normal order",
+      "start_m": 0.012,
+      "dx_m": 0.0007500000000000007,
+      "order": 90,
+      "carrier_scale": 1.0,
+      "dpdx": true,
+      "incident_coefficient_Pa": 0.0032,
+      "shock_acoustic_coefficient_Pa": 0.024860614725591264,
+      "shock_jump_relative_residual": 2.335989935120379e-16,
+      "projected_seed_coefficient_Pa": 0.11607232727585427,
+      "wall_pressure_coefficient_Pa": 0.12019104173127428,
+      "wall_pressure_peak_over_p_inf1": 0.0005356107029022918,
+      "fig3_wall_pressure_amplitude_over_p_inf1": 0.000129,
+      "local_particular_coefficient_Pa": 0.00016886842519998638,
+      "mode_alpha_per_m": [
+        1858.3941896707702,
+        -49.277599113754256
+      ],
+      "projection_condition": 177.3351321308101
+    },
+    {
+      "case": "carrier",
+      "start_m": 0.012,
+      "dx_m": 0.0007500000000000007,
+      "order": 70,
+      "carrier_scale": 0.96,
+      "dpdx": true,
+      "incident_coefficient_Pa": 0.0032,
+      "shock_acoustic_coefficient_Pa": 0.024860614725591264,
+      "shock_jump_relative_residual": 2.335989935120379e-16,
+      "projected_seed_coefficient_Pa": 0.1769944753202752,
+      "wall_pressure_coefficient_Pa": 0.18134884170864202,
+      "wall_pressure_peak_over_p_inf1": 0.0008081499184877095,
+      "fig3_wall_pressure_amplitude_over_p_inf1": 0.000129,
+      "local_particular_coefficient_Pa": 0.000262184567027912,
+      "mode_alpha_per_m": [
+        1857.8952185248481,
+        -49.01168037263378
+      ],
+      "projection_condition": 179.57783040337785
+    },
+    {
+      "case": "suppressed pressure gradient",
+      "start_m": 0.012,
+      "dx_m": 0.00037500000000000033,
+      "order": 70,
+      "carrier_scale": 1.0,
+      "dpdx": false,
+      "incident_coefficient_Pa": 0.0032,
+      "shock_acoustic_coefficient_Pa": 0.024860614725591264,
+      "shock_jump_relative_residual": 2.335989935120379e-16,
+      "projected_seed_coefficient_Pa": 0.1184458309782388,
+      "wall_pressure_coefficient_Pa": 0.12082892049957467,
+      "wall_pressure_peak_over_p_inf1": 0.000538453299908978,
+      "fig3_wall_pressure_amplitude_over_p_inf1": 0.000129,
+      "local_particular_coefficient_Pa": 0.00024592250313943743,
+      "mode_alpha_per_m": [
+        1856.6234713515278,
+        -45.82840472079034
+      ],
+      "projection_condition": 175.52306850975611
+    }
+  ]
+}

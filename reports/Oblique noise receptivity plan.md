@@ -239,3 +239,36 @@ on this case. The DNS provides the seed, while receptivity must establish
 that seed from incident disturbances. The comparison uses one frequency
 and approximate plot readings, with different nose geometries in the
 model and reference.
+
+### First prediction from a specified incident wave
+
+Run `OPENBLAS_NUM_THREADS=1 python validation/schuabb_planar_receptivity.py`.
+The case is the 300 kHz planar slow acoustic tone in Schuabb et al.,
+Sec. 2.3, with the incident pressure Fourier coefficient set to
+0.0032 Pa. The model uses the Taylor–Maccoll shock angle, the linear
+moving-shock jump conditions and a forced PSE march on the sharp-cone
+similarity mean flow. The starting state is the local forced solution.
+At 0.18 m, subtract the local forced solution and project the remainder
+onto the homogeneous mode selected using the independently computed PSE
+wavenumber. The measured wall pressure is used only for comparison.
+
+The locally planar shock transmits an acoustic pressure coefficient of
+about 0.025 Pa. The baseline forced march gives a projected wall-mode
+coefficient of **0.116 Pa** at 0.18 m. The total calculated wall-pressure
+peak divided by upstream pressure is **5.34 × 10⁻⁴**. Fig. 3(b) gives a
+wall-pressure modulus of about **1.29 × 10⁻⁴** at that station for the
+0.5 mm nose-radius case. The calculated peak is about 4.1 times that
+reading. A comparison using the calculated Fourier coefficient gives
+about 2.1 times the reading.
+
+The projected coefficient ranges from 0.101 to 0.177 Pa across the six
+runs. In particular, changing the carrier wavenumber by 4% changes the
+estimate from 0.116 to 0.177 Pa. The estimated seed is provisional and
+fails the amplitude comparison. The check uses a sharp cone and a
+similarity base flow for a finite-radius DNS. The prototype places the
+jump conditions at the actual shock height, while the interior base flow
+omits the conical variation of pressure and velocity across the shock
+layer. An experimental march using a composite conical exterior became
+unstable when it retained the inflow through the shock. A shock-fitted
+harmonic calculation about a consistent nose-region base flow remains
+necessary for an absolute seed at the accuracy budget.
