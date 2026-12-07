@@ -219,7 +219,14 @@ The receptivity solver has to carry a freestream wave through the shock, into th
    - **Grid:** η = y/L(x) lines, Chebyshev in y and high-order finite differences in x. Azimuthal wavenumber n is a parameter, so oblique incidence is handled as a sum over n.
    - **Top boundary:** shock-fitted, with the linearised jump conditions from block 1 and an unknown shock displacement.
    - **Mean flow:** the similarity boundary layer matched to the Taylor–Maccoll inviscid field. This needs a mean pressure that varies across the shock layer: p rises from 1010 Pa behind the shock to 1181 Pa at the wall.
-3. **Hand-off to PSE** downstream of branch I. Check against the planar target: |p_w|/p∞,1 = 3.26e-3 at x = 0.24 m, for a 3.2e-3 Pa tone at 300 kHz.
+   - **Built (2026-12-07):** `hyptran.hlns`, test `tests/test_hlns.py`. It differs from the design above as follows:
+     - **Operator:** the PSE's O(δ) truncation of mean-flow terms is kept. All streamwise derivatives of the disturbance are kept.
+     - **Grid:** conical (y = x·Y, Chebyshev in Y from the wall to the shock), with a non-uniform x grid.
+     - **x differences:** first x-derivatives are second-order upwind. Central first differences carried outflow reflections upstream through an odd-even mode: the solution at x = 20 mm changed 3× when the domain was extended from 200 to 300 mm.
+     - **Top boundary:** a characteristic condition rather than full shock fitting. The four incoming characteristics take the transmitted disturbance; the outgoing one obeys the interior equations, so waves reaching the shock from below leave without reflection.
+     - **Mean flow:** the existing constant-pressure similarity flow, not Taylor–Maccoll.
+   - **Verification:** unforced (LST mode at the inflow), the HLNS N-factor matches the PSE to 0.01 at 300 kHz, 150–200 mm. The forced planar result changes by less than 2% with N_y = 100 → 140, dx 1 → 0.25–0.5 mm, inflow 5 → 10 mm, and domain end 200 → 300 mm.
+3. **Hand-off to PSE** downstream of branch I. Not needed: the HLNS runs to 0.3 m directly. Check against the planar target: |p_w|/p∞,1 = 3.26e-3 at x = 0.24 m, for a 3.2e-3 Pa tone at 300 kHz.
 4. **Angle distributions** weighted by the Fig. 28 spectrum: the go/no-go itself.
 
 **Known gap.** The planar target comes from the Rn = 0.5 mm DNS, and the model is a sharp cone. Fig. 4(b) shows the 300 kHz N curves overlapping for x > 0.1 m. The receptivity amplitude near the tip may still differ, and this would be the first suspect if block 3 misses.
