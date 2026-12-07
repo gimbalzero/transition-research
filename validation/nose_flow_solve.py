@@ -1,8 +1,9 @@
 """Solve the HWT-8 blunt-cone mean flows (module A) and save them to .npz.
 
-Usage:  python validation/nose_flow_solve.py 0.5      (or 0.05)
-Writes validation/nose_flow_Rn<Rn>.npz (full grid) and
-validation/nose_flow_Rn<Rn>_coarse.npz (half grid, for the grid-refinement check).
+Usage:  python validation/nose_flow_solve.py 0.5 [key=value ...] [tag=_long]
+Keys are CaseSetup fields (s_max, ds_max, NJ, ...). Writes
+validation/nose_flow_Rn<Rn><tag>.npz (full grid) and
+validation/nose_flow_Rn<Rn><tag>_coarse.npz (half grid, for the grid-refinement check).
 """
 import os
 import sys
@@ -19,12 +20,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if __name__ == "__main__":
     Rn = float(sys.argv[1])
     kw = dict(arg.split("=") for arg in sys.argv[2:])
+    tag = kw.pop("tag", "")
     setup = CaseSetup(Rn, **{k: (int(v) if k == "NJ" else float(v)) for k, v in kw.items()})
-    tag = kw.pop("tag", "") if False else ""
     t0 = time.time()
     res = solve_case(setup)
     for k, v in res["info"]["timing"].items():
         print(f"timing {k}: {v:.0f} s")
     print(f"total {time.time() - t0:.0f} s")
-    res["fine"].save(os.path.join(HERE, f"nose_flow_Rn{Rn:g}.npz"))
-    res["coarse"].save(os.path.join(HERE, f"nose_flow_Rn{Rn:g}_coarse.npz"))
+    res["fine"].save(os.path.join(HERE, f"nose_flow_Rn{Rn:g}{tag}.npz"))
+    res["coarse"].save(os.path.join(HERE, f"nose_flow_Rn{Rn:g}{tag}_coarse.npz"))

@@ -1,0 +1,158 @@
+"""Receptivity from the nose: curvilinear shock-fitted HLNS (module B, hlns_curv) on the
+Navier-Stokes blunt-cone mean flow (module A, nose_flow). Reports/Nose region design.md.
+
+The HLNS domain starts at s0 on the sphere (stagnation-point symmetry conditions for the
+axisymmetric mode; zero inflow for n_az > 0) and its top boundary follows the downstream
+edge of the captured bow shock (NoseMeanFlow.shock 'down'), where the linearised
+Rankine-Hugoniot conditions carry the free-stream wave through the shock. No forcing ramp
+is used for n_az = 0: the free-stream wave meets the shock from the stagnation point on.
+
+Usage:
+  python validation/nose_hlns.py check            integration checks on the 66 mm mean flow
+  python validation/nose_hlns.py dns              planar wave vs the Rn = 0.5 mm DNS (needs
+                                                  validation/nose_flow_Rn0.5_long.npz)
+  python validation/nose_hlns.py oblique <Rn>     psi = 70 deg azimuthal modes from the nose
+Results are cached in validation/nose_hlns_<mode>.json.
+"""
+import os
+
+for _k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS"):
+    os.environ.setdefault(_k, "1")
+
+import json  # noqa: E402
+import sys  # noqa: E402
+import time  # noqa: E402
+from multiprocessing import Pool  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import numpy as np  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[0] / "src"))
+from hyptran import hlns_curv as hc  # noqa: E402
+from hyptran import nose_flow as nf  # noqa: E402
+
+F = 300e3
+_MF = {}
+
+
+def mean_flow(name):
+    if name not in _MF:
+        _MF[name] = nf.NoseMeanFlow.load(str(HERE / f"nose_flow_{name}.npz"))
+    return _MF[name]
+
+
+def shock_below(mf, c=0.0):
+    """Top boundary at the downstream edge of the captured shock (NoseMeanFlow.shock
+    'down': pressure profile flat there), moved c further NS cells towards the wall."""
+    gd = mf.gd
+
+    def n_top(s):
+        nd = float(mf.shock(s, "down")[0])
+        if c == 0:
+            return nd
+        e = gd.eta_of(np.array([s]), np.array([nd]))[0]
+        h = 0.5 / gd.NJ
+        dn = float(gd.n_of(np.array([s]), np.array([e + h]))[0] - gd.n_of(np.array([s]), np.array([e - h]))[0])
+        return nd - c * dn
+
+    def f(s):
+        hh = 1e-3 * max(abs(s), 0.01)
+        return n_top(s), (n_top(s + hh) - n_top(s - hh)) / (2 * hh)
+    return f
+
+
+def stations(Rn, s0, s1, ds_max, ds_nose=None, ratio=1.03):
+    ds0 = ds_nose if ds_nose is not None else Rn / 40
+    return hc.stretched_s(s0, ds0, s1, ds_max, ratio)
+
+
+def run(case):
+    """case: dict(mf, Rn, psi, n_az, s0, s1, ds_max, N, c, ramp, inflow, cut, Yi, ds_nose)."""
+    c = dict(psi=0.0, n_az=0, N=100, c=0.0, ramp=0.0, inflow="symmetry", cut=None, Yi=None,
+             ds_nose=None, ds_max=0.25, f=F)
+    c.update(case)
+    t0 = time.time()
+    mf = mean_flow(c["mf"])
+    s = stations(c["Rn"], c["s0"], c["s1"], c["ds_max"], c["ds_nose"])
+    solver = hc.HLNSCurv(mf, c["f"], s, N=c["N"], Yi=c["Yi"], n_az=c["n_az"], truncate=False,
+                         shock_fn=shock_below(mf, c["c"]), store_single=True,
+                         scheme="split", top_inviscid=True)
+    inc = hc.plane_wave_incident(mf, c["f"], c["psi"], c["n_az"])
+    env = None
+    if c["cut"] is not None:
+        xc = c["cut"]
+        env = lambda x: 0.5 * (1 + np.cos(np.pi * min(1.0, max(0.0, (x - xc) / 10.0))))
+    inflow = c["inflow"] if c["n_az"] == 0 else "dirichlet"
+    sol = solver.solve(incident=inc, ramp=c["ramp"], envelope=env, inflow=inflow)
+    e = mf.edge
+    pw = np.abs(sol.p_wall) * e.rho * e.U**2
+    pts = [p for p in (0.1, 0.3, 0.5, 1, 2, 5, 10, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200,
+                       220, 240) if s[0] <= p <= s[-1]]
+    out = dict(case=c, n_stations=int(s.size), Yi=float(solver.Yi), time_s=time.time() - t0,
+               p_wall={str(p): float(np.interp(p, sol.s, pw)) for p in pts},
+               s=sol.s[::2].tolist(), pw=pw[::2].tolist(), Z=np.abs(sol.Z_full[::2]).tolist())
+    print(f"done {c} in {out['time_s']:.0f} s", flush=True)
+    return out
+
+
+def table(res, keys):
+    pts = sorted({float(k) for r in res for k in r["p_wall"]})
+    print("   " + " ".join(f"{k:>10s}" for k in keys) + "  " + " ".join(f"{p:>7g}" for p in pts))
+    for r in res:
+        row = "   " + " ".join(f"{str(r['case'][k]):>10s}" for k in keys) + "  "
+        row += " ".join(f"{r['p_wall'].get(str(int(p)) if p == int(p) else str(p), float('nan')):7.3g}"
+                        for p in pts)
+        print(row)
+
+
+def cached(mode, cases, procs=2):
+    path = HERE / f"nose_hlns_{mode}.json"
+    old = json.loads(path.read_text()) if path.exists() else []
+    have = {json.dumps(r["case"]["key"]) for r in old}
+    todo = [c for c in cases if json.dumps(c["key"]) not in have]
+    if todo:
+        with Pool(procs) as pool:
+            new = pool.map(run, todo)
+        old += new
+        path.write_text(json.dumps(old))
+    keys = {json.dumps(c["key"]) for c in cases}
+    return [r for r in old if json.dumps(r["case"]["key"]) in keys]
+
+
+if __name__ == "__main__":
+    mode = sys.argv[1] if len(sys.argv) > 1 else "check"
+    procs = int(os.environ.get("NOSE_HLNS_PROCS", "2"))
+    if mode == "check":
+        base = dict(mf="Rn0.5", Rn=0.5, s0=0.02, s1=60.0)
+        var = [dict(), dict(N=140), dict(s0=0.05), dict(c=3.0), dict(ds_max=0.15, ds_nose=0.008)]
+        cases = []
+        for v in var:
+            c = dict(base, **v)
+            c["key"] = ["check", v]
+            cases.append(c)
+        res = cached("check", cases, procs)
+        print("Planar wave, Rn = 0.5 mm, |p_w| / |p_inc| (DNS near-tip level ~1.4)")
+        table(res, ["N", "s0", "c", "ds_max"])
+    elif mode == "dns":
+        base = dict(mf="Rn0.5_long", Rn=0.5, s0=0.02, s1=240.0, ds_max=0.5)
+        var = [dict(), dict(N=140), dict(c=3.0), dict(cut=150.0)]
+        cases = [dict(base, **v, key=["dns", v]) for v in var]
+        res = cached("dns", cases, procs)
+        ds = json.loads((HERE.parents[0] / "data" / "schuabb2025_hwt8_dns.json").read_text())
+        Ap = 0.0032
+        dns = {round(r["conditions"]["x_m"] * 1e3): r["value"] * 448.8 / Ap for r in ds["records"]
+               if r["id"].startswith("fig3b/wall_pressure/f300/")}
+        print("Planar wave from the nose, Rn = 0.5 mm, vs DNS Fig. 3b (|p_w| / |p_inc|)")
+        table(res, ["N", "c", "cut"])
+        for r in res:
+            print(f"   {r['case']['key'][1]}: " + ", ".join(
+                f"{x} mm {r['p_wall'][str(x)] / dns[x]:.2f}" for x in (180, 200, 220, 240)))
+    elif mode == "oblique":
+        Rn = float(sys.argv[2])
+        name = f"Rn{Rn:g}_long"
+        modes = [0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 30]
+        cases = [dict(mf=name, Rn=Rn, psi=70.0, n_az=n, s0=0.02 * Rn / 0.5 if Rn < 0.5 else 0.02,
+                      s1=240.0, ds_max=0.5, cut=150.0, key=["obl", Rn, n]) for n in modes]
+        res = cached(f"oblique_Rn{Rn:g}", cases, procs)
+        table(res, ["n_az"])

@@ -869,6 +869,38 @@ def shock_columns(gd: GridDef, W, gM2, frac=0.05):
     return n_mid, n_up
 
 
+def shock_downstream_edge(gd: GridDef, W, gM2, tol=0.03, margin=1):
+    """Downstream edge of the captured bow shock on each column: going inward from the
+    steepest cell, past the cells where the per-cell rise of ln p exceeds 20 % of its
+    maximum, then down to the valley of the rise behind the shock (or to `tol` of the
+    maximum), moved `margin` further cells inward. (A fixed number of cells is not
+    enough: the shock spans ~3 cells behind its centre on the cone but ~8 near the
+    stagnation point.)"""
+    from scipy.ndimage import median_filter
+    p = W[..., 0] * W[..., 3] / gM2
+    lp = np.log(p)
+    NI, NJ = lp.shape
+    k_c = np.empty(NI)
+    j_c = np.empty(NI)
+    for i in range(NI):
+        pinf = p[i, -1]
+        jo = np.flatnonzero(p[i] > 1.5 * pinf).max()
+        d = -np.diff(lp[i])                            # > 0 across the shock
+        lo, hi = max(jo - 4, 0), min(jo + 4, NJ - 2)
+        k = lo + int(np.argmax(d[lo:hi + 1]))
+        j = k
+        while j > 0 and d[j] > 0.2 * d[k]:
+            j -= 1
+        while j > 0 and d[j] > tol * d[k] and d[j - 1] < d[j]:   # to the valley
+            j -= 1
+        k_c[i], j_c[i] = k, max(j - margin, 0)
+    # the offset in cells varies slowly along the shock: a running median removes
+    # columns where a post-shock gradient (entropy layer, expansion) was taken as shock
+    off = median_filter(k_c - j_c, size=9, mode="nearest")
+    j = np.clip(k_c - off, 0, NJ - 1)
+    return gd.n_of(gd.s_c, (j + 0.5) / NJ)
+
+
 # =========================================================================== output object
 
 @dataclass
@@ -939,7 +971,9 @@ class NoseMeanFlow:
         # shock
         n_mid, n_up = shock_columns(gd, W, gM2)
         self.shock_mid_raw, self.shock_up_raw = n_mid, n_up
-        self._shock_spl = {k: self._fit_shock(v) for k, v in (("up", n_up), ("mid", n_mid))}
+        self.shock_down_raw = shock_downstream_edge(gd, W, gM2)
+        self._shock_spl = {k: self._fit_shock(v) for k, v in (("up", n_up), ("mid", n_mid),
+                                                               ("down", self.shock_down_raw))}
 
     def _fit_shock(self, n_raw):
         gd = self.gd
@@ -957,7 +991,8 @@ class NoseMeanFlow:
     # ---------------------------------------------------------------- interface
     def shock(self, s, which="up"):
         """(n_s, dn_s/ds) of the captured bow shock at s (l0 units). which='up' (default)
-        is the upstream edge (5 % of the pressure jump), 'mid' the shock centre."""
+        is the upstream edge (5 % of the pressure jump), 'mid' the shock centre and 'down'
+        the downstream edge (shock_downstream_edge)."""
         spl, s_of_xi, xi_of_s = self._shock_spl[which]
         s = np.asarray(s, float)
         xi = np.where(s < self.gd.s_c[0], s / self.gd.s_c[0] * 0.5, xi_of_s(np.maximum(s, self.gd.s_c[0])))

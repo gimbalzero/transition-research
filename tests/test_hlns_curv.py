@@ -142,3 +142,57 @@ def test_symmetry_inflow_runs():
     sol = c.solve(incident=hc.plane_wave_incident(ad, 300e3, 0.0, 0), inflow="symmetry")
     assert np.all(np.isfinite(sol.q)) and np.max(np.abs(sol.q[0, 1])) == 0.0
     assert np.abs(sol.q[0, 0, -1]) > 0
+
+
+def test_split_scheme_stable_at_small_steps():
+    """The 'upwind' scheme marches upstream-running acoustic content and blows up for
+    ds = 0.05 mm at 40 mm; the characteristic 'split' scheme stays bounded and agrees
+    with 'upwind' where the latter is stable."""
+    gas, edge, mf, ad = _cone()
+    sc = edge.rho * edge.U**2
+    inc = hc.plane_wave_incident(ad, 300e3, 0.0, 0)
+    s = np.arange(40.0, 43.0 + 1e-9, 0.05)
+    pw = {}
+    for sch in ("upwind", "split"):
+        sol = hc.HLNSCurv(ad, 300e3, s, N=60, Yi=0.15, store_single=True, scheme=sch).solve(
+            incident=inc, ramp=1.0)
+        pw[sch] = np.abs(sol.p_wall) * sc
+    assert pw["upwind"].max() > 1e2
+    assert pw["split"].max() < 1e-2
+    s = np.arange(5.0, 9.0 + 1e-9, 0.1)
+    pw = {}
+    for sch in ("upwind", "split"):
+        sol = hc.HLNSCurv(ad, 300e3, s, N=60, Yi=0.15, store_single=True, scheme=sch).solve(
+            incident=inc, ramp=1.0)
+        pw[sch] = np.abs(sol.p_wall)[-10:] * sc
+    assert np.allclose(pw["split"], pw["upwind"], rtol=0.03)
+
+
+def test_blunt_nose_quasi_steady_stagnation_response():
+    """Rn = 0.5 mm NS mean flow, 30 kHz planar slow wave from the stagnation point: the
+    response is quasi-steady, p_w'/p' = (1 - 2 (1/(gamma M) + (gamma-1)/(2 gamma))) p02/p1
+    = 44.7 at the stagnation point, and with the inviscid top characteristic it does not
+    depend on N (with the viscous top row N = 100 is wrong by an order of magnitude)."""
+    import os
+    from hyptran import nose_flow as nf
+    path = os.path.join(os.path.dirname(__file__), "..", "validation", "nose_flow_Rn0.5.npz")
+    if not os.path.exists(path):
+        pytest.skip("validation/nose_flow_Rn0.5.npz missing")
+    mf = nf.NoseMeanFlow.load(path)
+
+    def top(s):
+        h = 1e-3 * max(s, 0.01)
+        f = lambda x: float(mf.shock(x, "down")[0])
+        return f(s), (f(s + h) - f(s - h)) / (2 * h)
+    s = hc.stretched_s(0.02, 0.0125, 1.0, 0.25, 1.03)
+    inc = hc.plane_wave_incident(mf, 30e3, 0.0, 0)
+    sc = mf.edge.rho * mf.edge.U**2
+    out = {}
+    for N in (60, 100):
+        S = hc.HLNSCurv(mf, 30e3, s, N=N, shock_fn=top, store_single=True, scheme="split",
+                        top_inviscid=True)
+        out[N] = np.abs(S.solve(incident=inc, inflow="symmetry").p_wall) * sc
+    gam, M = 1.4, M1
+    ratio = (1 - 2 * (1 / (gam * M) + (gam - 1) / (2 * gam))) * nf.rayleigh_pitot(M, 1.0)
+    assert out[100][0] == pytest.approx(ratio, rel=0.05)
+    assert np.allclose(out[60], out[100], rtol=0.02)

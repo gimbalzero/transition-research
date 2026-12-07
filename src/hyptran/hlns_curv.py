@@ -264,17 +264,20 @@ def _alpha_poly(c, al, args):
     return out
 
 
-@functools.lru_cache(maxsize=2)
-def operator_coefficients(truncate: bool = False):
+@functools.lru_cache(maxsize=4)
+def operator_coefficients(truncate: bool = False, inviscid: bool = False):
     """coef[eq][var][d][p]: numpy function of (MEAN_C..., PARAMS_C...) multiplying
     alpha**p * D_d q_var in equation eq, D_d in DERIV order (q, dq/dn, d2q/dn2, dq/ds,
-    d2q/dsdn, d2q/ds2), derivatives at fixed n / s; None marks a zero coefficient."""
+    d2q/dsdn, d2q/ds2), derivatives at fixed n / s; None marks a zero coefficient.
+    inviscid: drop every term with 1/Re (Euler operator)."""
     S = linearised_equations()
     al, args = S["al"], S["args"]
     coef = []
     for lin in S["lin"]:
         if truncate:
             lin = truncate_delta(lin, S)
+        if inviscid:
+            lin = sp.Add(*[tt for tt in sp.Add.make_args(sp.expand(lin)) if not tt.has(S["Re"])])
         row = []
         for n in VARS:
             syms = [S["q"][(n, 0)], S["q"][(n, 1)], S["q"][(n, 2)], S["qx"][n], S["qxy"][n],
@@ -369,6 +372,16 @@ def _fd_weights(sg, i, last):
     return wx, wxx
 
 
+def _fd_forward(sg, i):
+    """Forward first-derivative weights at station i: second order where two stations
+    follow, first order at the last but one."""
+    h1 = sg[i + 1] - sg[i]
+    if i + 2 >= sg.size:
+        return {0: -1 / h1, 1: 1 / h1}
+    h2 = sg[i + 2] - sg[i + 1]
+    return {0: -(2 * h1 + h2) / (h1 * (h1 + h2)), 1: (h1 + h2) / (h1 * h2), 2: -h1 / (h2 * (h1 + h2))}
+
+
 class HLNSCurv:
     """Curvilinear shock-fitted HLNS on the stations `s` (l0 units, increasing, possibly
     non-uniform) for one frequency f_hz and azimuthal mode n_az.
@@ -382,6 +395,16 @@ class HLNSCurv:
     top_offset: the top boundary is at n_s(s) - top_offset (l0 units; e.g. to keep a
     captured shock outside the domain); the jump conditions are still applied there.
     shock_gradient: add Z dq_mean/dn_hat on the downstream side of the jump conditions.
+    scheme: "upwind" (second-order backward s-differences for every first s-derivative,
+    the original scheme) or "split" (characteristic splitting of the s-convective term:
+    the part of Co[3] on characteristics running downstream, eigenvalues of
+    Mt^-1 Mx > 0, takes backward differences and the part running upstream takes forward
+    differences). "upwind" marches upstream-running acoustic content and becomes unstable
+    when ds is small compared with the local acoustic scales (ds below ~0.15 mm at 40 mm
+    on the HWT-8 cone; every ds near a blunt nose); "split" has no such restriction.
+    top_inviscid: build the outgoing characteristic relation at the shock from the Euler
+    operator (top_rows_inviscid) instead of the full viscous row; needed for thin shock
+    layers (blunt nose) at large N.
     shock_fn: callable s -> (n_s, dn_s/ds) replacing mf.shock (e.g. the downstream edge
     or centre of a captured shock: the domain must not contain the captured shock).
     """
@@ -389,7 +412,8 @@ class HLNSCurv:
     def __init__(self, mf, f_hz: float, s, N: int = 100, Yi: float = None, c_ref: float = 0.88,
                  n_az: float = 0, truncate: bool = False, top_offset: float = 0.0,
                  store_single: bool = False, shock_gradient: bool = False,
-                 alpha_ref: float = None, shock_fn=None):
+                 alpha_ref: float = None, shock_fn=None, scheme: str = "upwind",
+                 top_inviscid: bool = False):
         self.mf = mf
         shock_fn = mf.shock if shock_fn is None else shock_fn
         self.gas = mf.profile.gas
@@ -404,6 +428,10 @@ class HLNSCurv:
         self.m = 5 * self.n + 1
         self.truncate = truncate
         self.store_single = store_single
+        if scheme not in ("upwind", "split"):
+            raise ValueError(scheme)
+        self.scheme = scheme
+        self.top_inviscid = top_inviscid
         self.shock_gradient = shock_gradient
         geo = mf.geometry
         sg = self.s
@@ -435,6 +463,7 @@ class HLNSCurv:
         grid = malik_grid(N, 1.0, Yi)
         self.Y, self.DY, self.DY2 = grid.y, grid.D1, grid.D2
         self.coef = operator_coefficients(truncate)
+        self.coef_inv = operator_coefficients(truncate, True)
         self.top = [e * self.n for e in range(5)]
         self.iZ = 5 * self.n
         self.fs = mf.freestream
@@ -462,17 +491,22 @@ class HLNSCurv:
                                              kw, dkw, nY, 1 + kw * nY, self.omega, mf.Re,
                                              mf.profile.Me, self.gas.Pr, self.gas.gamma]
 
-    def station_coefs(self, i):
-        """C[d, e, v] (n-vectors): coefficient of D_d q_v in equation e (alpha_ref inserted)."""
+    def station_coefs(self, i, coef=None, rows=None):
+        """C[d, e, v] (n-vectors): coefficient of D_d q_v in equation e (alpha_ref inserted).
+        coef: coefficient table (default self.coef); rows: optional collocation indices
+        (then C[..., len(rows)])."""
+        coef = self.coef if coef is None else coef
         nY = self.n_points(i)
+        if rows is not None:
+            nY = nY[rows]
         m = self.mf.fields(float(self.s[i]), nY)
         args = self._args(i, nY, m)
-        a, n = self.alpha_ref, self.n
+        a, n = self.alpha_ref, nY.size
         C = np.zeros((6, 5, 5, n), complex)
         for e in range(5):
             for v in range(5):
                 for d in range(6):
-                    for pw, fn in enumerate(self.coef[e][v][d]):
+                    for pw, fn in enumerate(coef[e][v][d]):
                         if fn is not None:
                             C[d, e, v] += np.broadcast_to(np.asarray(fn(*args), complex), (n,)) * a**pw
         return C, m
@@ -485,6 +519,27 @@ class HLNSCurv:
             for v in range(5):
                 out[e * n:(e + 1) * n, v * n:(v + 1) * n] = Cd[e, v][:, None] * op
         return out
+
+    def split_projectors(self, i, nY, m):
+        """(P+, P-), arrays (n, 5, 5): projectors on the characteristics of Mt^-1 Mx (the
+        inviscid s-convective operator) with positive / non-positive eigenvalues."""
+        args = self._args(i, nY, m, bet=np.zeros_like(nY))
+        ic = _inviscid_coef()
+        nn = nY.size
+        mats = {}
+        for key in ("x", "t"):
+            M = np.zeros((nn, 5, 5), complex)
+            for e in range(5):
+                for v in range(5):
+                    M[:, e, v] = np.broadcast_to(np.asarray(ic[key][e][v](*args), complex), (nn,))
+            mats[key] = M
+        K = np.linalg.solve(mats["t"], mats["x"])
+        lam, R = np.linalg.eig(K)
+        Ri = np.linalg.inv(R)
+        pos = (lam.real > 0).astype(float)
+        Pp = np.einsum("jab,jb,jbc->jac", R, pos, Ri)
+        Pm = np.einsum("jab,jb,jbc->jac", R, 1 - pos, Ri)
+        return Pp, Pm
 
     def interior_blocks(self, i):
         """{k: 5n x 5n block multiplying q_{i+k}} of the interior PDE at station i (no BCs),
@@ -499,18 +554,75 @@ class HLNSCurv:
         Co, m = self.station_coefs(i)
         wx, wxx = _fd_weights(self.s, i, last)
         ap_ = self._apply
-        out = {k: np.zeros((5 * n, 5 * n), complex) for k in (-2, -1, 0, 1)}
+        out = {k: np.zeros((5 * n, 5 * n), complex) for k in (-2, -1, 0, 1, 2)}
         out[0] += ap_(Co[0], I) + ap_(Co[1], DY / g) + ap_(Co[2], DY2 / g**2) + ap_(Co[3], -a * YD)
         out[0] += ap_(Co[4], -(a / g) * (YD2 + DY))
         if not last:
             out[0] += ap_(Co[5], (a**2 - ap) * YD + a**2 * Y2D2)
+        if self.scheme == "split" and not last:
+            Pp, Pm = self.split_projectors(i, self.n_points(i), m)
+            C3p = np.einsum("evj,jvw->ewj", Co[3], Pp)
+            C3m = np.einsum("evj,jvw->ewj", Co[3], Pm)
+            for k, w in wx.items():
+                out[k] += ap_(C3p, w * I)
+            for k, w in _fd_forward(self.s, i).items():
+                out[k] += ap_(C3m, w * I)
+        else:
+            for k, w in wx.items():
+                out[k] += ap_(Co[3], w * I)
         for k, w in wx.items():
-            out[k] += ap_(Co[3], w * I) + ap_(Co[4], (w / g) * DY)
+            out[k] += ap_(Co[4], (w / g) * DY)
             if not last:
                 out[k] += ap_(Co[5], -2 * a * w * YD)
         for k, w in wxx.items():
             out[k] += ap_(Co[5], w * I)
         return out, Co, m, wx
+
+    def top_rows_inviscid(self, i):
+        """{k: (5, 5n)}: the Euler operator at the top collocation point (Y index 0), same
+        s-discretisation as interior_blocks. The outgoing characteristic relation at the
+        shock is built from these rows: with the viscous terms the boundary row is
+        dominated, for large N and a thin shock layer, by d2/dn2 (~N^4 / (g^2 Re)) and
+        stops being a characteristic condition (spurious layer at the top)."""
+        n, last = self.n, i == self.s.size - 1
+        r = [0]
+        I = np.eye(n)[r]
+        DY, DY2 = self.DY[r], self.DY2[r]
+        Yr = self.Y[r][:, None]
+        YD, YD2, Y2D2 = Yr * DY, Yr * DY2, Yr**2 * DY2
+        g, a, ap = self.g[i], self.a[i], self.ap[i]
+        Co, m = self.station_coefs(i, self.coef_inv, rows=r)
+        wx, wxx = _fd_weights(self.s, i, last)
+
+        def ap_(Cd, op):
+            out = np.empty((5, 5 * n), complex)
+            for e in range(5):
+                for v in range(5):
+                    out[e, v * n:(v + 1) * n] = Cd[e, v][0] * op[0]
+            return out
+        out = {k: np.zeros((5, 5 * n), complex) for k in (-2, -1, 0, 1, 2)}
+        out[0] += ap_(Co[0], I) + ap_(Co[1], DY / g) + ap_(Co[2], DY2 / g**2) + ap_(Co[3], -a * YD)
+        out[0] += ap_(Co[4], -(a / g) * (YD2 + DY))
+        if not last:
+            out[0] += ap_(Co[5], (a**2 - ap) * YD + a**2 * Y2D2)
+        if self.scheme == "split" and not last:
+            Pp, Pm = self.split_projectors(i, self.n_points(i)[r], m)
+            C3p = np.einsum("evj,jvw->ewj", Co[3], Pp)
+            C3m = np.einsum("evj,jvw->ewj", Co[3], Pm)
+            for k, w in wx.items():
+                out[k] += ap_(C3p, w * I)
+            for k, w in _fd_forward(self.s, i).items():
+                out[k] += ap_(C3m, w * I)
+        else:
+            for k, w in wx.items():
+                out[k] += ap_(Co[3], w * I)
+        for k, w in wx.items():
+            out[k] += ap_(Co[4], (w / g) * DY)
+            if not last:
+                out[k] += ap_(Co[5], -2 * a * w * YD)
+        for k, w in wxx.items():
+            out[k] += ap_(Co[5], w * I)
+        return out
 
     # ------------------------------------------------------------------ shock boundary
     def characteristics(self, i):
@@ -674,7 +786,8 @@ class HLNSCurv:
         if q_in is not None:
             q0[:5 * n] = np.asarray(q_in, complex)
         q0[self.iZ] = Z_in
-        G = [None] * ns          # None = zero matrix
+        G = [None] * ns          # None = zero matrix (coupling to q_{i+1})
+        G2 = [None] * ns         # coupling to q_{i+2} (scheme "split")
         gv = [None] * ns
         if inflow == "symmetry":
             # stagnation-point symmetry of an axisymmetric disturbance at s[0]:
@@ -702,7 +815,7 @@ class HLNSCurv:
             blk, Co, mtop, wx = self.interior_blocks(i)
             last = i == ns - 1
             M = {}
-            for k in (-2, -1, 0, 1):
+            for k in (-2, -1, 0, 1, 2):
                 Mk = np.zeros((m, m), complex)
                 Mk[:5 * n, :5 * n] = blk[k]
                 M[k] = Mk
@@ -714,7 +827,15 @@ class HLNSCurv:
                 if bottom is not None:
                     r[row] = np.asarray(bottom(self.s[i]), complex)[row // n]
             l_out, _ = self.characteristics(i)
-            comb = {k: l_out @ M[k][top] for k in M}
+            if self.top_inviscid:
+                Tr = self.top_rows_inviscid(i)
+                comb = {}
+                for k in M:
+                    row = np.zeros(m, complex)
+                    row[:5 * n] = l_out @ Tr[k]
+                    comb[k] = row
+            else:
+                comb = {k: l_out @ M[k][top] for k in M}
             for k in M:
                 M[k][top] = 0
                 M[k][top[0]] = comb[k]
@@ -748,10 +869,15 @@ class HLNSCurv:
                 r[rh_rows] = -rh["Cu"] @ fu
             A2, A1, B = M[-2], M[-1], M[0]
             Cn = None if last else M[1]
+            C2 = M[2] if (i + 2 < ns and np.any(M[2])) else None
             if i >= 2:
                 if G[i - 2] is not None:
                     A1 = A1 - A2 @ G[i - 2]
+                if G2[i - 2] is not None:
+                    B = B - A2 @ G2[i - 2]
                 r = r - A2 @ gv[i - 2]
+            if G2[i - 1] is not None:
+                Cn = Cn - A1 @ G2[i - 1]
             if G[i - 1] is not None:
                 B = B - A1 @ G[i - 1]
             r = r - A1 @ gv[i - 1]
@@ -760,6 +886,10 @@ class HLNSCurv:
                 G[i] = sla.lu_solve(lu, Cn, check_finite=False)
                 if self.store_single:
                     G[i] = G[i].astype(np.complex64)
+            if C2 is not None:
+                G2[i] = sla.lu_solve(lu, C2, check_finite=False)
+                if self.store_single:
+                    G2[i] = G2[i].astype(np.complex64)
             gv[i] = sla.lu_solve(lu, r, check_finite=False)
             if verbose and i % 50 == 0:
                 print(f"  station {i}/{ns - 1}, s = {self.s[i]:.3f}", flush=True)
@@ -768,6 +898,8 @@ class HLNSCurv:
         q[-1] = gv[-1]
         for i in range(ns - 2, -1 if inflow == "symmetry" else 0, -1):
             q[i] = gv[i] - G[i] @ q[i + 1]
+            if G2[i] is not None:
+                q[i] = q[i] - G2[i] @ q[i + 2]
         return Solution(self.s, self.Y, self.g.copy(), q[:, :5 * n].reshape(ns, 5, n), q[:, iZ],
                         self.alpha_ref, self.omega)
 
