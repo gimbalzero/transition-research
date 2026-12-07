@@ -21,8 +21,8 @@ predicted. See `reports/Oblique noise receptivity plan.md` for the plan and evid
 | Shock transmission (2-D and 3-D linear Rankine-Hugoniot) | O(eps^2) exact-jump residuals; weak-shock limit; Table 1 post-shock state | pass (`tests/test_shock_transmission.py`) |
 | HLNS receptivity solver | Unforced growth vs PSE, 300 kHz | N within 0.01 (`tests/test_hlns.py`, `validation/hwt8_hlns_receptivity.py`) |
 | HLNS, planar slow wave | Schuabb Sec. 2.3 DNS wall amplitude, 300 kHz (Rn = 0.5 mm vs our sharp tip) | 3.6-3.9x high (fails the 1.5x budget) |
-| HLNS, oblique waves (azimuthal modes) | DNS-inferred tunnel-noise coefficient 0.32 (0.28-0.37) | 0.31 at psi = 70 deg (`validation/hwt8_hlns_oblique_modes.py`) |
-| Held-out HWT-8 onset (6 points) | Measured onset, Schuabb Fig. 15 | 1.2 stations RMS, ~1 station early; planar receptivity 5.6 (`validation/hwt8_onset_prediction.py`) |
+| HLNS, oblique waves (azimuthal modes) | DNS-inferred tunnel-noise coefficient 0.32 (0.28-0.37) | not converged: set by the forcing start-up at the tip (`validation/hwt8_hlns_tip_sensitivity.py`); distributed receptivity <~1e-3 of planar |
+| Held-out HWT-8 onset (6 points) | Measured onset, Schuabb Fig. 15 | conditional on the unconverged oblique coefficient: 1.2 stations RMS; planar receptivity 5.6 (`validation/hwt8_onset_prediction.py`) |
 
 Validation data (experiment and DNS values, each with its source, provenance label and units)
 live in `data/`; see `data/README.md` and `hyptran.data`.

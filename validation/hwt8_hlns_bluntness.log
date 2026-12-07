@@ -1,0 +1,21 @@
+Billig local shock angle, Rn = 0.5 mm: 5 mm 25.84 deg, 10 mm 15.10 deg, 20 mm 12.04 deg, 30 mm 11.23 deg, 50 mm 10.69 deg, 80 mm 10.45 deg
+
+1. Planar wave, |p_w| / |p_inc| (DNS Fig. 3b, Rn = 0.5 mm, at 180-240 mm; near the tip the DNS reads about 1e-5 p_inf = 1.4 A_p, from the figure)
+   x (mm)       20      40      60     100     150     180     200     220     240
+   Rn=0.00    3.22    4.68    5.57    8.78    21.8    65.2     179     571 1.8e+03
+   Rn=0.25    1.34    3.47    4.08    6.42    15.9    47.1     130     4141.31e+03
+   Rn=0.50   0.912    2.59    3.26    5.15    12.8    37.1     103     3281.04e+03
+   Rn=1.00    3.29    4.46     4.9    7.22    18.3    51.4     143     4571.44e+03
+   DNS            -       -       -       -       -    18.1    49.1     154     457
+   ratio to DNS, Rn = 0.00 mm: 3.60, 3.64, 3.71, 3.95
+   ratio to DNS, Rn = 0.25 mm: 2.61, 2.64, 2.69, 2.86
+   ratio to DNS, Rn = 0.50 mm: 2.05, 2.09, 2.13, 2.27
+   ratio to DNS, Rn = 1.00 mm: 2.84, 2.91, 2.97, 3.15
+
+2. psi = 70 deg, azimuthal RMS (modes 0-40)
+   200 mm: sharp 7.64 (R = 0.0428);  Rn = 0.5 mm 38.6 (R = 0.3753);  blunt/sharp 5.05
+   220 mm: sharp 23.6 (R = 0.0414);  Rn = 0.5 mm 118 (R = 0.3590);  blunt/sharp 4.99
+   240 mm: sharp 73 (R = 0.0404);  Rn = 0.5 mm 361 (R = 0.3481);  blunt/sharp 4.95
+
+3. Coefficients on the Fig. 4 reference at 240 mm (DNS-inferred: planar 1.99, tunnel noise 0.32 (0.28-0.37), ratio 0.16 (0.14-0.19)):
+   Rn = 0.5 mm model: planar 4.32, psi = 70 1.504, ratio 0.348

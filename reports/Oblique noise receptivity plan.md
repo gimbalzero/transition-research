@@ -85,6 +85,9 @@ signal cannot by itself isolate the initial instability-mode amplitude.
 
 #### Step 3 results: HWT-8 (2026-12-07)
 
+> **Correction (2026-12-07).** The receptivity coefficient used here, C = 0.65 (ψ = 70°), comes from the unconverged tip start-up (see the Step 2 correction). The HWT-8 numbers below therefore show what the pipeline does with that value; they are not a calibration-free prediction. Read them as a conditional statement: with a tunnel-noise coefficient near the DNS-inferred one, onset is predicted to about one station (early bias). The planar-receptivity column, which is robust, misses by 5.6 stations.
+
+
 Script: `validation/hwt8_onset_prediction.py`; log and JSON are alongside. None of the inputs is fitted to the six measured points.
 
 **Inputs.**
@@ -115,6 +118,9 @@ Measured and predicted onset (m); errors in 0.038 m stations in brackets:
 
 #### Step 3 results: LaRC 20-inch, provisional (2026-12-07)
 
+> **Correction (2026-12-07).** C(ψ = 58°) here comes from the same unconverged tip start-up, so it is not a prediction either.
+
+
 Script: `validation/larc20_onset_prediction.py`; log and JSON are alongside.
 
 **Same model, unchanged.**
@@ -130,6 +136,19 @@ Script: `validation/larc20_onset_prediction.py`; log and JSON are alongside.
 - **Variants:** shifting the borrowed spectrum to 1.4× higher frequencies, or using Rufer's measured 11% peak amplitude as the criterion, brings the predictions within about 1–3 Leidy stations.
 - **Planar receptivity with the same spectrum:** it lands near the data (0.29–0.33 m).
 - **Reading:** the borrowed shape falls steeply above about 100 kHz and carries little power at LaRC's 250–350 kHz second-mode band. Until the 20-inch spectra arrive (data requests above), this case tests the spectrum assumption, not the receptivity model. The two LaRC entries also differ from each other by about 5–10× in required forcing.
+
+#### Bluntness and tip follow-up (2026-12-07)
+
+**Partial bluntness model** (`validation/hwt8_hlns_bluntness.py`): the transmission is evaluated at the local Billig (1967) shock angle of a blunted cone, on the unchanged conical HLNS boundary.
+- **Planar wave:** the ratio to the DNS falls from 3.6–3.9 (sharp) to 2.0–2.3 at Rn = 0.5 mm, and the near-tip wall level agrees with the DNS Fig. 3(b), about 1.4 A_p.
+- **Not monotonic in Rn:** the ratio is 2.6–2.9 at 0.25 mm and 2.8–3.2 at 1.0 mm. Transmission rises again at shock angles above about 15°, which the Billig shock reaches within about 10 mm of a 0.5 mm nose.
+- **ψ = 70°:** the response rises 5× with bluntness.
+
+Both behaviours come from the near-nose region, where a locally plane shock is not a valid model.
+
+**Conclusion:** the remaining uncertainty is concentrated in the first few millimetres: the nose or leading-edge region, where the mean flow, the shock shape and the receptivity have to be computed together.
+
+**Next technical step:** a steady Navier–Stokes mean flow of the nose region, sharp (Rn = 0.05 mm) and Rn = 0.5 mm, with the HLNS domain starting at the nose. HYMOR or a purpose-built shock-fitted solver are the options. This would make both the planar check against the Rn = 0.5 mm DNS and the oblique coefficient meaningful.
 
 ### Later
 Oxford HDT angle effects (Ceruzzi et al., AIAA 2024-2187; needs calibrated FLDI), Purdue quiet flow (needs a freestream spectrum), secondary-receptivity closure, flight.
@@ -278,6 +297,16 @@ The receptivity solver has to carry a freestream wave through the shock, into th
 4. **Angle distributions** weighted by the Fig. 28 spectrum: the go/no-go itself.
 
 ### Step 2 results (2026-12-07)
+
+> **Correction (2026-12-07, later the same day).** The oblique-wave coefficients below are **not converged**.
+> - **What the sensitivity test shows** (`validation/hwt8_hlns_tip_sensitivity.py`): the ψ = 70° response comes from the start-up of the shock forcing at the tip of the HLNS domain (x0 = 5 mm, 5 mm ramp). For the dominant mode at 240 mm:
+>   - a 30 mm ramp lowers it 15×;
+>   - starting at 15 mm with a 20 mm ramp lowers it about 170×, which makes it about 6000× below planar.
+> - **The planar result is robust:** its receptivity is spread over the first 30–50 mm, because the wave is phase-matched.
+> - **What still stands:** away from the tip, receptivity to oblique noise is negligible (≲1e-3 of planar). So the reduction mechanism is stronger than the go criterion needs.
+> - **What no longer stands:** the absolute oblique coefficient. It is set by receptivity in the first few millimetres, where the sharp-cone similarity flow does not apply. The boundary layer fills over half the shock layer at 5 mm, and viscous–inviscid interaction is strong. The agreement 0.31 vs 0.32 is therefore a coincidence of the chosen start-up.
+> - **Verdict:** go on the mechanism. Predicting the absolute oblique coefficient needs a leading-edge (nose-region) mean flow and receptivity computation.
+
 
 All at 300 kHz on the HWT-8 sharp cone. Amplitudes are |p_w|/|p_inc| with the same Fourier convention on both sides. Scripts: `validation/hwt8_hlns_receptivity.py` (axisymmetric sweep, checks) and `validation/hwt8_hlns_oblique_modes.py` (3-D, azimuthal modes). Logs and JSON are alongside.
 
