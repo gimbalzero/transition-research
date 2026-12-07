@@ -58,7 +58,10 @@ renormalization. The 300–500 kHz band contains about **0.79%** of the nozzle
 pressure variance, with a **0.55–1.05%** envelope from moving the digitized
 ordinates within their estimated read-off errors. The envelope describes plot-reading sensitivity.
 Converting this fraction to pressure
-requires the RMS level for the same spectrum.
+requires the RMS level for the same spectrum. Appendix A.4 reports that
+the cone DNS applied an eight-points-per-wavelength cutoff and retained
+about 95% of the total precursor pressure power. That total leaves the
+retained power in the 300–500 kHz band undetermined.
 
 The preferred 20° seen in the schlieren images describes the wavefront
 trace in the streamwise–radial plane. In that plane the normal to the trace
@@ -84,7 +87,7 @@ signal cannot by itself isolate the initial instability-mode amplitude.
 Oxford HDT angle effects (Ceruzzi et al., AIAA 2024-2187; needs calibrated FLDI), Purdue quiet flow (needs a freestream spectrum), secondary-receptivity closure, flight.
 
 ## Data requests (not yet sent)
-- **Duan (OSU) / Choudhari (NASA LaRC):** Schuabb Appendix A retained mode table (wavevectors, pressure weights and phases), its pressure normalization, and the RMS level corresponding to Fig. 28.
+- **Duan (OSU) / Choudhari (NASA LaRC):** Schuabb Appendix A retained mode table after the wavenumber cutoff (wavevectors, pressure weights and phases), its pressure normalization, and the RMS level corresponding to Fig. 28.
 - **Hildebrand / Choudhari:** 20-inch nozzle DNS centreline spectra and plane-wave fit for the Re 10.5 and 14e6/m cases.
 - **Chou / Leidy / King (NASA LaRC):** 20-inch PCB pitot spectra at 8.25 and 13.9e6/m, tabulated with noise floor.
 
