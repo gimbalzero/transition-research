@@ -9,6 +9,7 @@ checks that every file parses and that every record has a source, a provenance l
 |---|---|---|
 | `tunnel9_mach10_cone.json` | AEDC Tunnel 9, Mach 10, 7-deg cone, N2: five runs, onset, N factors, receptivity coefficients, predicted onset | Marineau et al. AIAA 2014-3108; Balakumar & Chou, AIAA J 56(1) 2018 |
 | `schuabb2025_hwt8_dns.json` | Sandia HWT-8, Mach 8: conditions, Fig. 4 N factors, DNS amplitudes and onset | Schuabb et al., JFM 1017 A33 (2025) |
+| `hwt8_nozzle_noise_dns.json` | HWT-8 empty-nozzle pressure spectrum and planar forcing amplitude | Schuabb et al., Sec. 2.3 and Appendix A |
 | `hwt8_onset.json` | HWT-8 measured onset vs unit Reynolds number, with the Pate correlation | Schuabb et al. Fig. 15 (data of Casper et al. 2016) |
 | `larc20_mach6_cone.json` | NASA LaRC 20-Inch Mach 6, 7-deg cone: onset | Leidy et al. AIAA 2021-0149; Rufer & Berridge AIAA 2011-3877 |
 | `larc20_nozzle_noise_dns.json` | LaRC 20-Inch Mach 6 nozzle DNS: freestream noise statistics | Hildebrand, Choudhari & Duan AIAA 2022-3776 (slides) |
