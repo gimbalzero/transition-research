@@ -113,6 +113,24 @@ Measured and predicted onset (m); errors in 0.038 m stations in brackets:
 - **Spectrum scaling:** scaling the spectrum frequencies as Re^0.2 (nozzle boundary-layer thickness) does not remove the bias: RMS 1.10, bias −1.0.
 - **Sensitivity at Re = 12.6:** onset moves to 0.223 m with C×2 and 0.306 m with C/2; to 0.279 m at 3% and 0.249 m at 5% p'rms. So the one-station bias corresponds to a factor of about 1.5 in amplitude, inside the Step 2 uncertainty.
 
+#### Step 3 results: LaRC 20-inch, provisional (2026-12-07)
+
+Script: `validation/larc20_onset_prediction.py`; log and JSON are alongside.
+
+**Same model, unchanged.**
+- **Free stream:** M = 5.94, T0 = 484 K, sharp cone.
+- **Receptivity:** HLNS 3-D at ψ = 58° (32° wavefronts, Hildebrand), at 325 kHz: C = 0.26 against planar 2.6, a ratio of 0.10. The highest mode sampled (n = 40) is 4e-4 of the peak.
+- **Noise level:** Hildebrand p'rms/p∞.
+- **Onset criterion:** the HWT-8 DNS amplitude scaled by edge pressure, 0.334 p_e.
+- **Spectrum: the missing input.** No LaRC frequency spectrum is available, so the HWT-8 Fig. 28 shape is borrowed, fixed in Hz.
+
+**Result: the prediction is set by the borrowed spectrum, so it is inconclusive.**
+- **Model:** it predicts onset beyond the measured locations. At Re = 9.8 it gives 0.567 m, against 0.406–0.457 m (Leidy). At Re ≥ 10.7 there is no onset within the computed range.
+- **Spectrum level needed:** to match the measured onsets, the incident variance in the growth-selected band must be 13–53× larger than the borrowed shape gives for Leidy's entry (Rn = 152 µm). For Rufer's sharp-cone entry it must be about 160–370× larger. Rufer's laminar case at Re = 6.8 bounds it above 32×.
+- **Variants:** shifting the borrowed spectrum to 1.4× higher frequencies, or using Rufer's measured 11% peak amplitude as the criterion, brings the predictions within about 1–3 Leidy stations.
+- **Planar receptivity with the same spectrum:** it lands near the data (0.29–0.33 m).
+- **Reading:** the borrowed shape falls steeply above about 100 kHz and carries little power at LaRC's 250–350 kHz second-mode band. Until the 20-inch spectra arrive (data requests above), this case tests the spectrum assumption, not the receptivity model. The two LaRC entries also differ from each other by about 5–10× in required forcing.
+
 ### Later
 Oxford HDT angle effects (Ceruzzi et al., AIAA 2024-2187; needs calibrated FLDI), Purdue quiet flow (needs a freestream spectrum), secondary-receptivity closure, flight.
 

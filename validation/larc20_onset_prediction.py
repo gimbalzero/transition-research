@@ -185,7 +185,8 @@ def main():
 
     lc = data.load("larc20_mach6_cone")
     xs = np.linspace(0.06, X_MAX, 300)
-    print("\n  source   Re    measured (m)      model     planar   f x0.7   f x1.4   A=11%p_e")
+    print("\n  source   Re    measured (m)      model     planar   f x0.7   f x1.4   A=11%p_e"
+          "   variance factor needed at the measured onset")
     out = []
     for r in lc["records"]:
         if "/onset/" not in r["id"]:
@@ -194,18 +195,24 @@ def main():
         lo, hi = r.get("range") or (r["value"], r["value"])
         _, p1r, edger, _ = setup(re)
         ac = crit_pe * edger.p / p1r          # criterion in p_inf units
+        xs = np.linspace(0.06, min(X_MAX, X_MAX * RE0 / re), 300)   # within the N table
         ar = rufer_pe * edger.p / p1r
         pred = dict(model=onset(lambda x: amplitude(tab, C, re, x), ac, xs),
                     planar=onset(lambda x: amplitude(tab, Cpl, re, x), ac, xs),
                     f07=onset(lambda x: amplitude(tab, C, re, x, 0.7), ac, xs),
                     f14=onset(lambda x: amplitude(tab, C, re, x, 1.4), ac, xs),
                     a11=onset(lambda x: amplitude(tab, C, re, x), ar, xs))
+        mids = [q for q in (lo, hi) if q]
+        x_mid = float(np.mean(mids)) / 1e3
+        need = (ac / amplitude(tab, C, re, x_mid)) ** 2 if x_mid <= xs[-1] else np.nan
+        pred["variance_factor_needed"] = need
         meas = (f"{lo / 1e3 if lo else 0:.3f}-{hi / 1e3:.3f}" if hi else f">{lo / 1e3:.3f}")
         if lo is None:
             meas = f"<{hi / 1e3:.3f}"
         src = r["id"].split("/")[0]
         print(f"  {src:6s} {re:5.1f}   {meas:13s}   " + "   ".join(
-            f"{pred[k]:.3f}" if np.isfinite(pred[k]) else " >end" for k in pred))
+            f"{pred[k]:.3f}" if np.isfinite(pred[k]) else f">{xs[-1]:.2f}"
+            for k in pred if k != "variance_factor_needed") + f"      {need:8.1f}")
         out.append(dict(source=src, Re=re, range=[lo, hi], **pred))
     cache["predictions"] = out
     cache["C"], cache["C_planar"] = C, Cpl
