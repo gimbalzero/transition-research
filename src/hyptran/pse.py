@@ -302,8 +302,9 @@ class March:
 
     def N(self, measure="pw", from_min=True):
         """N(x) = int -alpha_i dx + ln(A(x)/A(x0)) for amplitude measure A. With from_min, N is
-        counted from the minimum amplitude upstream of the peak (the PSE's own lower neutral
-        point), which removes the start-up transient from the LST initial condition."""
+        counted from the minimum amplitude upstream of the peak. That minimum can
+        track the inlet used to initialise the march, so check inlet sensitivity
+        before interpreting it as a lower neutral point."""
         from scipy.integrate import cumulative_trapezoid
         A = np.asarray(self.amp[measure])
         Nv = cumulative_trapezoid(-self.alpha.imag, self.x, initial=0.0) + np.log(A / A[0])

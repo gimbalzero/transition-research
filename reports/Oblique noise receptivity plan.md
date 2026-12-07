@@ -84,7 +84,7 @@ Oxford HDT angle effects (Ceruzzi et al., AIAA 2024-2187; needs calibrated FLDI)
 - **Two numerical pitfalls found and fixed.**
   1. Storing qhat at fixed eta adds -(y/2x)∂/∂y to the qhat_x term. That acts as inflow through the top boundary and supports a spurious mode trapped at y_max, which grows at α_i·L ≈ -0.03. The x-difference is now taken at fixed y, by spectrally interpolating the previous station onto the current grid.
   2. The physical far-field V ≈ -y/x does the same, which is why V is tapered. Moving the taper between 3 and 6 y99 changes peak N by < 0.004.
-- **Start location matters.** The PSE wall-pressure amplitude starts growing well upstream of the parallel branch I x_I: its minimum is at about 0.41 x_I. Starting the march at x_I, the obvious choice, loses 0.75 in N at 400 kHz. Production runs start at 0.4 x_I and count N from the PSE amplitude minimum. A start at 0.3 x_I changes N by +0.005.
+- **Start location matters.** At the production inlet, the PSE wall-pressure minimum is upstream of the parallel branch I x_I. The follow-up below checks its sensitivity to the inlet. Starting the march at x_I, the obvious choice, loses 0.75 in N at 400 kHz. Production runs start at 0.4 x_I and count N from the PSE amplitude minimum. At 400 kHz, a start at 0.3 x_I changes N by +0.005.
 - **Convergence at 400 kHz** (`validation/schuabb_pse_convergence.py`).
   - Changing N from 80 to 140, y_max from 10 to 20 y99, or the V taper from 3 to 6 y99 moves N by ≤ 0.014.
   - Implicit Euler is first order and converges slowly. With dp/dx kept, peak N is 4.68, 5.10, 5.40 and 5.55 at dx = 4, 2, 1 and 0.5 mm. Richardson extrapolation gives 5.70.
@@ -110,3 +110,48 @@ Oxford HDT angle effects (Ceruzzi et al., AIAA 2024-2187; needs calibrated FLDI)
   - The similarity mean flow omits viscous–inviscid interaction and the shock layer.
   - Digitising error is ±0.1.
 - **Consequence for the amplitude chain.** PSE meets the "N within about 0.3" requirement in mean error (0.30), but not at every frequency. The error is now a consistent +0.3 rather than -0.5, i.e. a factor of about 1.35 in amplitude, inside Step 2's 1.5× budget. Before Step 2 relies on absolute N, the next check is a blunt-tip or DNS mean flow, or the Rn = 0.05 mm reference definition.
+
+### Follow-up on the 300 and 500 kHz PSE peaks
+
+The amplitude minimum used to set N = 0 can move with the inlet of the PSE
+march. It should not be treated as a physical neutral point without an inlet
+sensitivity check. The [peak audit](../validation/schuabb_pse_peak_audit.py)
+varies the inlet independently of the marching step and reports both the
+minimum-referenced peak and the peak measured from the parallel branch I.
+The latter is a diagnostic with a fixed reference across runs.
+
+At dx = 0.6 mm with the streamwise pressure gradient retained, moving the
+inlet from 0.3 to 0.6 times x_I changes the minimum-referenced peak by
+0.279 N at 300 kHz and 0.083 N at 500 kHz. With the reference fixed at x_I,
+the ranges drop to 0.001 and 0.008 N, respectively. The two definitions
+measure different intervals. In particular, the lower fixed-station values
+cannot be substituted into the original peak-N comparison.
+
+As a separate check, compare the **change** in N over the same interval in
+PSE and DNS. This difference cancels the choice of the N = 0 reference. The
+DNS values below are approximate readings of the dashed curves in
+[Schuabb et al., Fig. 4(b)](https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/hypersonic-boundarylayer-transition-over-a-circular-cone-in-a-mach-8-digital-wind-tunnel/CE1CAA5174C271E43F1B80E8664926CA).
+The PSE values interpolate the saved curved, 0.6 mm march.
+
+| Frequency (kHz) | Interval (m) | DNS ΔN | PSE ΔN |
+|---|---|---:|---:|
+| 300 | 0.200–0.345 | ~4.54 | 4.65 |
+| 500 | 0.060–0.116 | ~2.96 | 2.94 |
+
+The figure readings used the coloured dashed-line centres and the labelled
+axis ticks in the publisher's Fig. 4 raster. The 500 kHz dashed peak is near
+0.116 m, close to the PSE peak near 0.113 m. The 300 kHz peak is broad and
+overlaps the solid trace in places. These readings help interpret the
+comparison without changing the stored peak-N targets.
+
+With the streamwise pressure gradient suppressed for the fine-step
+cross-check, Richardson extrapolation gives 8.057 and 8.058 at 300 kHz
+from the 0.6/0.3 mm and 0.3/0.15 mm pairs, respectively. At 500 kHz it
+gives 4.237 and 4.243. Further step refinement in this cross-check changes
+the extrapolated peaks by less than 0.01 N. The production comparison uses
+the retained-gradient formulation and still misses its ±0.3 band. The
+interval comparison supports the downstream growth calculation, while the
+absolute peak comparison still needs the reference used for the published
+DNS curves. The full audit has no marching warnings or step-limit violations.
+
+Reproduce with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python validation/schuabb_pse_peak_audit.py`.

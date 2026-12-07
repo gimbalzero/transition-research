@@ -10,9 +10,9 @@ frequencies.
 
 Method: the LST second mode is tracked upstream to its lower neutral point x_I (branch I) and
 on to 0.4 x_I, where the PSE march starts from the LST eigenfunction. N is counted from the
-minimum of the PSE amplitude (the PSE's own neutral point), which lies upstream of x_I:
-nonparallel growth starts before the parallel branch I, and starting at x_I loses ~0.6 in N
-(see validation/schuabb_pse_convergence.py). Implicit Euler, dp/dx kept (dx > 1/alpha_r is
+minimum of the PSE amplitude upstream of the peak. This minimum lies upstream of x_I
+and can depend on the inlet used to initialise the march. For that sensitivity, see
+validation/schuabb_pse_peak_audit.py. Implicit Euler, dp/dx kept (dx > 1/alpha_r is
 checked at every step), curvature on. Implicit Euler is first order in dx and only reaches its
 asymptotic range below ~1 mm here, so each case is marched at dx = 1.2 and 0.6 mm (0.6 mm is
 the smallest step with dx > 1/alpha_r at 300 kHz) and the peak N is Richardson-extrapolated
