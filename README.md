@@ -1,5 +1,7 @@
 # hyptran
 
+[![tests](https://github.com/gimbalzero/transition-research/actions/workflows/tests.yml/badge.svg)](https://github.com/gimbalzero/transition-research/actions/workflows/tests.yml)
+
 Research code for predicting second-mode transition on hypersonic cones from a specified
 freestream disturbance environment, without fitting an onset threshold to the case being
 predicted. See `reports/Oblique noise receptivity plan.md` for the plan and evidence.
