@@ -229,4 +229,46 @@ The receptivity solver has to carry a freestream wave through the shock, into th
 3. **Hand-off to PSE** downstream of branch I. Not needed: the HLNS runs to 0.3 m directly. Check against the planar target: |p_w|/p∞,1 = 3.26e-3 at x = 0.24 m, for a 3.2e-3 Pa tone at 300 kHz.
 4. **Angle distributions** weighted by the Fig. 28 spectrum: the go/no-go itself.
 
+### Step 2 results (2026-12-07)
+
+All at 300 kHz on the HWT-8 sharp cone. Amplitudes are |p_w|/|p_inc| with the same Fourier convention on both sides. Scripts: `validation/hwt8_hlns_receptivity.py` (axisymmetric sweep, checks) and `validation/hwt8_hlns_oblique_modes.py` (3-D, azimuthal modes). Logs and JSON are alongside.
+
+**Planar wave (ψ = 0) against the Sec. 2.3 DNS (Rn = 0.5 mm): fails the 1.5× budget.** The HLNS is 3.6–3.9× high at every station; the growth from 180 to 240 mm agrees to within 0.2 in N.
+
+| x (mm) | HLNS | DNS Fig. 3b / A_p | ratio |
+|---|---|---|---|
+| 180 | 65.0 | 18.1 | 3.59 |
+| 200 | 177 | 49.1 | 3.61 |
+| 220 | 564 | 154 | 3.67 |
+| 240 | 1774 | 457 | 3.88 |
+
+- **Where the receptivity happens:** switching the forcing off beyond 50 mm changes the downstream amplitude by 3%, so the planar receptivity happens near the tip.
+- **Candidate causes**, in order of suspicion:
+  1. **Nose radius.** The DNS has Rn = 0.5 mm and we model a sharp tip. The paper says receptivity decreases with nose Reynolds number, but gives no size for the effect.
+  2. **Critical incidence.** The planar wave sits at the critical angle of the shock (block 1), where the response is very sensitive to the post-shock state. Our mean flow has constant pressure rather than the Taylor–Maccoll field.
+  3. **Shock boundary.** The top boundary is characteristic rather than shock-fitted.
+
+**Oblique waves (3-D).** Each plane wave is transmitted at every azimuth (`transmit3d`) and decomposed into azimuthal modes n = 0–40 on the shock. Each mode is solved by the HLNS, and the azimuthal RMS is compared with planar. Values are at 240 mm; 200 and 220 mm agree to 3%.
+
+| ψ | R = RMS / planar | meridional n = 0 only | peak modes |
+|---|---|---|---|
+| 30° | 0.49 | 0.11 | n ≈ 2 |
+| 50° | 0.26 | 0.013 | n ≈ 3–5 |
+| 70° | 0.041 | 0.0014 | n ≈ 6–10 |
+
+- **Treating only the meridional plane underestimates oblique receptivity by 4–30×.** Most of the response comes from the cone's flanks, where the wave arrives nearly axially in the meridional plane. Even there, its trace speed along the surface is set by the noise's convection speed (about 0.64 U_e), not by mode S.
+- **Oblique incidence reduces the response strongly:** 25× at the observed orientation, ψ ≈ 70°.
+
+**Go/no-go: go.**
+- **Absolute comparison.** The HLNS planar coefficient on the Fig. 4 reference is 7.5 (HLNS amplitude / exp(N_4a): 7.0, 7.7, 7.8, 7.4 at 180–240 mm). So ψ = 70° gives C_eff = 0.041 × 7.5 = **0.31**, against the DNS-inferred 0.32 (0.28–0.37). This is the go criterion as stated: the linear amplitude downstream.
+- **Relative comparison.** If instead the 3.6× planar offset is common to all angles (for example, a nose-radius effect), the DNS ratio C_eff/C_planar = 0.16 (0.14–0.19) needs an RMS-weighted angle content near ψ ≈ 55–60°. That is a spread around the 70° preferred orientation; a monochromatic 70° wave alone would be 4× too weak.
+- **Either way, a plausible angle distribution reaches the target,** so the no-go condition ("no plausible angle distribution gets there") is not met.
+- **The mechanism is confirmed quantitatively:** oblique incidence removes far more than the needed factor of 5–7. What remains open is the absolute planar calibration, which is the 3.6× offset above.
+
+**Caveats.**
+- One frequency: 300 kHz, against 325 kHz for the growth-selected noise band.
+- Monochromatic angles; the joint spectrum is unavailable.
+- Sharp tip; constant-pressure mean flow.
+- The Fourier-versus-peak convention of Fig. 3b. If Fig. 3b plots peaks, the planar miss is 7× and the targets halve.
+
 **Known gap.** The planar target comes from the Rn = 0.5 mm DNS, and the model is a sharp cone. Fig. 4(b) shows the 300 kHz N curves overlapping for x > 0.1 m. The receptivity amplitude near the tip may still differ, and this would be the first suspect if block 3 misses.
