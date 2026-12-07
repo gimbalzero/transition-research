@@ -37,3 +37,17 @@ def test_transmission_is_frequency_independent():
     a = transmit(M1, P1, T1, BETA, 0.1, 100e3)
     b = transmit(M1, P1, T1, BETA, 0.1, 400e3)
     assert abs(a.p_ac - b.p_ac) < 1e-10
+
+
+def test_downstream_field_matches_jump_solution_at_the_shock():
+    from hyptran.shock_transmission import downstream_field
+    tr = transmit(M1, P1, T1, BETA, np.radians(30.0), 300e3)
+    f = downstream_field(tr, 0.0, 0.0)
+    d = tr.fields_dn
+    assert abs(f["p"] - d["p"]) < 1e-12 and abs(f["T"] - d["T"]) < 1e-12
+    assert abs(f["ua"] - d["u"][0]) < 1e-12 and abs(f["ur"] - d["u"][1]) < 1e-12
+    # along the shock every wave carries the incident trace wavenumber
+    s = 0.01
+    g = downstream_field(tr, s * tr.t[0], s * tr.t[1])
+    assert abs(g["p"] / f["p"] - np.exp(1j * tr.k_t * s)) < 1e-10
+    assert abs(g["ua"] / f["ua"] - np.exp(1j * tr.k_t * s)) < 1e-10

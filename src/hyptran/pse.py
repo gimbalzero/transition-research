@@ -53,22 +53,15 @@ DELTA_ORDER = {"V": 1, "V_y": 1, "V_yy": 1, "U_x": 1, "T_x": 1, "U_xy": 1, "T_xy
                "V_x": 2, "V_xy": 2, "U_xx": 2, "T_xx": 2, "V_xx": 2}
 
 
-@functools.lru_cache(maxsize=2)
-def operator_coefficients(truncate: bool = True):
-    """Return (coefA, coefB).
+@functools.lru_cache(maxsize=1)
+def linearised_equations():
+    """Linearised axisymmetric-frame Navier-Stokes equations about a 2-D cone mean flow.
 
-    truncate=True keeps terms up to first order in delta, counting 1/Re, 1/R (curvature),
-    V, streamwise mean derivatives and dq/dx as O(delta) (local LST terms are all O(1) or
-    O(delta), so the parallel limit is unchanged). This drops products such as
-    rho' V dV/dy in the y-momentum equation, which the boundary-layer mean flow (with
-    constant pressure) does not balance; outside the boundary layer on a cone, where
-    V ~ -y/x, keeping them produces a spurious far-field instability.
-    truncate=False keeps every term of the linearised equations.
-
-    coefA[eq][var][k][p]: numpy function of (MEAN..., PARAMS...) multiplying
-    alpha**p * d^k q_var/dy^k in equation eq; coefB[eq][var][p] multiplies
-    alpha**p * dq_var/dx. Equations: 0 continuity, 1 x-, 2 y-, 3 azimuthal momentum,
-    4 energy. None marks a zero coefficient.
+    Returns a dict with the five linearised equations (`lin`: sympy expressions, linear in
+    the disturbance symbols) and the symbols they use: `al` (alpha), `q[(var, k)]` for
+    d^k q/dy^k, `qx`, `qxx`, `qxy` for the streamwise derivatives of the slowly varying
+    amplitude, `args` (MEAN then PARAMS symbols), and `kap`, `Re`, `msym` for truncation.
+    Disturbances are q(x, y) exp(i(alpha x + n phi - omega t)), alpha a constant.
     """
     x, y, ph, t = sp.symbols("x y phi t", real=True)
     al, om, nn = sp.symbols("alpha omega n")
@@ -115,12 +108,12 @@ def operator_coefficients(truncate: bool = True):
 
     msym = {n: sp.Symbol(n) for n in MEAN}
     repl_h = {}
-    qsym, qx = {}, {}
+    qsym, qx, qxx, qxy = {}, {}, {}, {}
     for n in VARS:
         qsym.update({(n, k): sp.Symbol(f"{n}_{k}") for k in range(3)})
-        qx[n] = sp.Symbol(f"{n}_x")
-        repl_h[sp.diff(h[n], x, 2)] = 0
-        repl_h[sp.diff(h[n], x, y)] = 0
+        qx[n], qxx[n], qxy[n] = (sp.Symbol(f"{n}_{s}") for s in ("x", "xx", "xy"))
+        repl_h[sp.diff(h[n], x, 2)] = qxx[n]
+        repl_h[sp.diff(h[n], x, y)] = qxy[n]
         repl_h[sp.diff(h[n], y, 2)] = qsym[(n, 2)]
         repl_h[sp.diff(h[n], x)] = qx[n]
         repl_h[sp.diff(h[n], y)] = qsym[(n, 1)]
@@ -138,7 +131,7 @@ def operator_coefficients(truncate: bool = True):
               sp.diff(Rr, x): sth, sp.diff(Rr, y): cth}
     psyms = [kap, bet, sth, cth, om, Re, Ma, Pr, ga]
     args = [msym[n] for n in MEAN] + psyms
-    coefA, coefB = [], []
+    lins = []
     for eq in eqs:
         lin = sp.diff(eq, eps).subs(eps, 0) / E
         lin = sp.expand(sp.powsimp(sp.expand(lin), combine="exp"))
@@ -147,23 +140,57 @@ def operator_coefficients(truncate: bool = True):
         lin = lin.subs({h[n]: qsym[(n, 0)] for n in VARS})
         lin = lin.subs({F[n]: msym[n] for n in FIELDS + ["M0", "MT"]}).subs(Rr, 1 / kap)
         lin = sp.expand(lin.subs(nn, bet / kap))
-        if truncate:
-            dl = sp.Symbol("delta")
-            tag = {msym[k]: dl**o * msym[k] for k, o in DELTA_ORDER.items()}
-            tag.update({kap: dl * kap, Re: Re / dl})
-            tag.update({qx[n]: dl * qx[n] for n in VARS})
-            lt = sp.expand(lin.subs(tag, simultaneous=True))
-            lin = sum(lt.coeff(dl, k) for k in (0, 1))
-            lin = sp.expand(lin)
         assert not lin.has(x) and not lin.has(ph) and not lin.has(t) and not lin.has(nn)
         assert not lin.atoms(sp.Derivative) and not lin.atoms(sp.Function), "unreplaced derivative"
-        assert all(e.exp >= 0 for e in lin.atoms(sp.Pow) if e.base == kap), "negative power of 1/R"
+        lins.append(lin)
+    return dict(lin=lins, al=al, q=qsym, qx=qx, qxx=qxx, qxy=qxy, args=args, kap=kap, Re=Re,
+                msym=msym)
+
+
+def truncate_delta(lin, S, tag_x: bool):
+    """Keep terms up to first order in delta (see operator_coefficients). Mean-flow
+    quantities are tagged by DELTA_ORDER, 1/R and 1/Re count as O(delta); with tag_x the
+    streamwise derivatives of the disturbance amplitude count as O(delta) too (PSE)."""
+    dl = sp.Symbol("delta")
+    tag = {S["msym"][k]: dl**o * S["msym"][k] for k, o in DELTA_ORDER.items()}
+    tag.update({S["kap"]: dl * S["kap"], S["Re"]: S["Re"] / dl})
+    if tag_x:
+        tag.update({S["qx"][n]: dl * S["qx"][n] for n in VARS})
+        tag.update({S["qxx"][n]: dl**2 * S["qxx"][n] for n in VARS})
+        tag.update({S["qxy"][n]: dl * S["qxy"][n] for n in VARS})
+    lt = sp.expand(lin.subs(tag, simultaneous=True))
+    return sp.expand(sum(lt.coeff(dl, k) for k in (0, 1)))
+
+
+@functools.lru_cache(maxsize=2)
+def operator_coefficients(truncate: bool = True):
+    """Return (coefA, coefB).
+
+    truncate=True keeps terms up to first order in delta, counting 1/Re, 1/R (curvature),
+    V, streamwise mean derivatives and dq/dx as O(delta) (local LST terms are all O(1) or
+    O(delta), so the parallel limit is unchanged). This drops products such as
+    rho' V dV/dy in the y-momentum equation, which the boundary-layer mean flow (with
+    constant pressure) does not balance; outside the boundary layer on a cone, where
+    V ~ -y/x, keeping them produces a spurious far-field instability.
+    truncate=False keeps every term of the linearised equations.
+
+    coefA[eq][var][k][p]: numpy function of (MEAN..., PARAMS...) multiplying
+    alpha**p * d^k q_var/dy^k in equation eq; coefB[eq][var][p] multiplies
+    alpha**p * dq_var/dx. Equations: 0 continuity, 1 x-, 2 y-, 3 azimuthal momentum,
+    4 energy. None marks a zero coefficient. d2q/dx2 and d2q/dxdy are dropped.
+    """
+    S = linearised_equations()
+    al, qsym, qx, args = S["al"], S["q"], S["qx"], S["args"]
+    zero = {s: 0 for n in VARS for s in (S["qxx"][n], S["qxy"][n])}
+    coefA, coefB = [], []
+    for lin in S["lin"]:
+        lin = sp.expand(lin.subs(zero))
+        if truncate:
+            lin = truncate_delta(lin, S, tag_x=True)
+        assert all(e.exp >= 0 for e in lin.atoms(sp.Pow) if e.base == S["kap"]), "negative power of 1/R"
         rowA, rowB = [], []
         for n in VARS:
-            per_k = []
-            for k in range(3):
-                per_k.append(_alpha_poly(lin.coeff(qsym[(n, k)]), al, args))
-            rowA.append(per_k)
+            rowA.append([_alpha_poly(lin.coeff(qsym[(n, k)]), al, args) for k in range(3)])
             rowB.append(_alpha_poly(lin.coeff(qx[n]), al, args))
         coefA.append(rowA)
         coefB.append(rowB)

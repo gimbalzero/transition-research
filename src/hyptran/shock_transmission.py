@@ -194,3 +194,25 @@ def nonlinear_rh_residual(tr: Transmission, eps: float, phase: float, gas: Perfe
                      (p1 + r1 * w1**2 - p2 - r2 * w2**2) / (m * (up.u @ tr.n)),
                      (u1 @ tt - u2 @ tt) / np.linalg.norm(up.u),
                      (cp * T1 + 0.5 * w1**2 - cp * T2 - 0.5 * w2**2) / (cp * up.T)])
+
+
+def downstream_field(tr: Transmission, a, r):
+    """Post-shock disturbance (acoustic + entropy + vorticity waves) at points (a, r), SI.
+
+    Returns dict(p, rho, ua, ur, T) of complex amplitudes per unit incident pressure, with
+    the phase referenced to the incident wave at the origin (the cone tip on the shock).
+    """
+    a, r = np.asarray(a, float), np.asarray(r, float)
+    dn = tr.down
+    Om = tr.omega - dn.u @ tr.k_ac
+    ac = _acoustic(dn, tr.k_ac, tr.p_ac, Om)
+    e_ac = np.exp(1j * (tr.k_ac[0] * a + tr.k_ac[1] * r))
+    e_en = np.exp(1j * (tr.k_ent[0] * a + tr.k_ent[1] * r))
+    kn_e = tr.k_ent @ tr.n
+    kperp = tr.k_t * tr.n - kn_e * tr.t
+    kperp = kperp / np.sqrt(kperp @ kperp)
+    return dict(p=ac["p"] * e_ac,
+                rho=ac["rho"] * e_ac + tr.s_rho * e_en,
+                ua=ac["u"][0] * e_ac + tr.vort * kperp[0] * e_en,
+                ur=ac["u"][1] * e_ac + tr.vort * kperp[1] * e_en,
+                T=ac["T"] * e_ac - dn.T * tr.s_rho / dn.rho * e_en)
