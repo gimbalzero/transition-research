@@ -1,0 +1,54 @@
+[coarse-start] grid 231 x 80
+  it    0 order 1 res 3.222e+01 (6.28e-01) cfl 1.2 lim 0.004  t 4s
+  it    5 order 1 res 1.925e+01 (3.75e-01) cfl 2.07 lim 0.002  t 20s
+  it   10 order 1 res 5.686e+00 (1.11e-01) cfl 6.88 lim 0.002  t 37s
+  it   15 order 1 res 1.086e+00 (2.12e-02) cfl 14.3 lim 0.010  t 55s
+  it   20 order 1 res 1.117e+00 (2.18e-02) cfl 18 lim 0.018  t 72s
+  switch to second order, res 2.905e+00
+  it   25 order 2 res 3.351e+00 (6.53e-02) cfl 2.08 lim 0.000  t 90s
+  it   30 order 2 res 6.126e-01 (1.19e-02) cfl 21.8 lim 0.000  t 108s
+  it   35 order 2 res 3.914e+00 (7.63e-02) cfl 19.2 lim 0.000  t 126s
+  it   40 order 2 res 5.053e+00 (9.85e-02) cfl 24 lim 0.000  t 144s
+  it   45 order 2 res 3.946e+00 (7.69e-02) cfl 27.1 lim 0.000  t 161s
+  it   50 order 2 res 2.508e-01 (4.89e-03) cfl 124 lim 0.001  t 179s
+  it   55 order 2 res 2.361e-02 (4.60e-04) cfl 310 lim 0.002  t 197s
+  it   60 order 2 res 1.917e-04 (3.73e-06) cfl 3.25e+03 lim 0.000  t 215s
+  it   61 rejected (res 1.102e-02), cfl -> 974
+  it   62 rejected (res 6.096e-03), cfl -> 292
+  it   63 rejected (res 1.993e-03), cfl -> 87.7
+  it   65 order 2 res 5.149e-05 (1.00e-06) cfl 98.2 lim 0.000  t 233s
+  it   66 order 2 res 2.044e-05 (3.98e-07) cfl 157 lim 0.000  t 236s
+[coarse-refit0] grid 231 x 80
+  it    0 order 2 res 4.012e+00 (5.52e-01) cfl 12 lim 0.003  t 4s
+  it    5 order 2 res 6.175e-02 (8.49e-03) cfl 94.4 lim 0.000  t 21s
+  it   10 order 2 res 6.976e-03 (9.59e-04) cfl 433 lim 0.000  t 39s
+  it   15 order 2 res 3.994e-05 (5.49e-06) cfl 4.54e+03 lim 0.000  t 56s
+  it   16 order 2 res 4.371e-06 (6.01e-07) cfl 7.26e+03 lim 0.000  t 60s
+[coarse-refit1] grid 231 x 80
+  it    0 order 2 res 2.854e-01 (2.16e-01) cfl 16 lim 0.000  t 4s
+  it    5 order 2 res 6.896e-03 (5.21e-03) cfl 105 lim 0.000  t 21s
+  it   10 order 2 res 6.976e-05 (5.27e-05) cfl 1.1e+03 lim 0.000  t 38s
+  it   15 order 2 res 9.910e-09 (7.49e-09) cfl 1.15e+04 lim 0.000  t 55s
+  it   16 order 2 res 5.568e-10 (4.21e-10) cfl 1.84e+04 lim 0.000  t 58s
+[fine] grid 462 x 160
+  it    0 order 2 res 4.501e+00 (7.34e-01) cfl 16 lim 0.001  t 25s
+  it    5 order 2 res 1.029e-01 (1.68e-02) cfl 168 lim 0.000  t 149s
+  it    8 rejected (res 1.258e-01), cfl -> 129
+  it   10 order 2 res 5.360e-02 (8.74e-03) cfl 90.2 lim 0.000  t 278s
+  it   15 order 2 res 1.722e-02 (2.81e-03) cfl 591 lim 0.000  t 402s
+  it   20 order 2 res 2.174e-03 (3.54e-04) cfl 3.87e+03 lim 0.000  t 525s
+  it   25 order 2 res 1.202e-04 (1.96e-05) cfl 1.78e+04 lim 0.000  t 645s
+  it   26 rejected (res 9.747e-04), cfl -> 5.33e+03
+  it   27 rejected (res 9.466e-04), cfl -> 1.6e+03
+  it   28 rejected (res 8.602e-04), cfl -> 480
+  it   29 rejected (res 6.389e-04), cfl -> 144
+  it   30 order 2 res 2.951e-04 (4.81e-05) cfl 101 lim 0.000  t 769s
+  it   35 order 2 res 5.270e-05 (8.59e-06) cfl 202 lim 0.000  t 890s
+  it   40 order 2 res 1.063e-05 (1.73e-06) cfl 928 lim 0.000  t 1017s
+  it   45 order 2 res 1.348e-08 (2.20e-09) cfl 9.73e+03 lim 0.000  t 1144s
+  it   46 order 2 res 2.249e-10 (3.67e-11) cfl 1.56e+04 lim 0.000  t 1170s
+timing coarse-start: 237 s
+timing coarse-refit0: 60 s
+timing coarse-refit1: 58 s
+timing fine: 1170 s
+total 1525 s

@@ -894,11 +894,18 @@ def shock_downstream_edge(gd: GridDef, W, gM2, tol=0.03, margin=1):
         while j > 0 and d[j] > tol * d[k] and d[j - 1] < d[j]:   # to the valley
             j -= 1
         k_c[i], j_c[i] = k, max(j - margin, 0)
-    # the offset in cells varies slowly along the shock: a running median removes
-    # columns where a post-shock gradient (entropy layer, expansion) was taken as shock
-    off = median_filter(k_c - j_c, size=9, mode="nearest")
-    j = np.clip(k_c - off, 0, NJ - 1)
-    return gd.n_of(gd.s_c, (j + 0.5) / NJ)
+    # The offset (cells behind the steepest cell) varies slowly along the shock. A
+    # running median removes isolated misdetections, clipping removes stretches where a
+    # post-shock gradient (expansion from the sphere-cone junction meeting the shock)
+    # was taken as shock, and a smoothing spline removes the integer steps. The edge is
+    # then n_mid - (offset - 1/2) local cells, with the offset of the centre (k + 1).
+    off = median_filter(k_c - j_c, size=9, mode="nearest").astype(float)
+    off = np.clip(off, 3.0, 12.0)
+    xi = np.arange(NI) + 0.5
+    off = make_smoothing_spline(xi, off, lam=200.0)(xi)
+    n_mid, _ = shock_columns(gd, W, gM2)
+    e_mid = gd.eta_of(gd.s_c, n_mid)
+    return gd.n_of(gd.s_c, np.clip(e_mid - (off + 0.5) / NJ, 0.0, 1.0))
 
 
 # =========================================================================== output object

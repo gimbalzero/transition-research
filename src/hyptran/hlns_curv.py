@@ -392,7 +392,8 @@ class HLNSCurv:
     default from the boundary-layer thickness at mid length, at most 0.4).
     c_ref: alpha_ref = omega / c_ref (phase factor exp(i alpha_ref s) taken out).
     truncate: pse-style O(delta) truncation of the operator (for similarity mean flows).
-    top_offset: the top boundary is at n_s(s) - top_offset (l0 units; e.g. to keep a
+    top_offset: the top boundary is at n_s(s) - top_offset (l0 units; a number or a
+    callable of s; e.g. to keep a
     captured shock outside the domain); the jump conditions are still applied there.
     shock_gradient: add Z dq_mean/dn_hat on the downstream side of the jump conditions.
     scheme: "upwind" (second-order backward s-differences for every first s-derivative,
@@ -454,9 +455,20 @@ class HLNSCurv:
             d2[i] = (float(shock_fn(x + hh)[1]) - float(shock_fn(x - hh)[1])) / (2 * hh)
         self.d2n_s = d2
         self.top_offset = top_offset
-        self.g = self.n_s - top_offset
-        self.a = self.dn_s / self.g
-        self.ap = self.d2n_s / self.g - self.a**2
+        if callable(top_offset):
+            off = np.array([float(top_offset(x)) for x in sg])
+            doff, d2off = np.zeros_like(sg), np.zeros_like(sg)
+            for i, x in enumerate(sg):
+                hh = 1e-3 * max(abs(x), 1e-2)
+                fp, fm = float(top_offset(x + hh)), float(top_offset(x - hh))
+                doff[i] = (fp - fm) / (2 * hh)
+                d2off[i] = (fp - 2 * off[i] + fm) / hh**2
+        else:
+            off, doff, d2off = top_offset * np.ones_like(sg), np.zeros_like(sg), np.zeros_like(sg)
+        self.g = self.n_s - off
+        self.dg = self.dn_s - doff
+        self.a = self.dg / self.g
+        self.ap = (self.d2n_s - d2off) / self.g - self.a**2
         if Yi is None:
             Yi = self._default_Yi()
         self.Yi = Yi
@@ -640,7 +652,7 @@ class HLNSCurv:
                     M[e, v] = complex(np.ravel(np.asarray(ic[key][e][v](*args), complex))[0])
             mats.append(M)
         Mx, My, Mt = mats
-        xs, xn = -self.dn_s[i], 1.0
+        xs, xn = -self.dg[i], 1.0
         nrm = np.hypot(xs, xn)
         K = np.linalg.solve(Mt, (xs * Mx + xn * My) / nrm)
         lam, Rv = np.linalg.eig(K)

@@ -3,7 +3,7 @@ Navier-Stokes blunt-cone mean flow (module A, nose_flow). Reports/Nose region de
 
 The HLNS domain starts at s0 on the sphere (stagnation-point symmetry conditions for the
 axisymmetric mode; zero inflow for n_az > 0) and its top boundary follows the downstream
-edge of the captured bow shock (NoseMeanFlow.shock 'down'), where the linearised
+edge of the captured bow shock (NoseMeanFlow.shock 'down'); there the linearised
 Rankine-Hugoniot conditions carry the free-stream wave through the shock. No forcing ramp
 is used for n_az = 0: the free-stream wave meets the shock from the stagnation point on.
 
@@ -42,24 +42,29 @@ def mean_flow(name):
     return _MF[name]
 
 
-def shock_below(mf, c=0.0):
-    """Top boundary at the downstream edge of the captured shock (NoseMeanFlow.shock
-    'down': pressure profile flat there), moved c further NS cells towards the wall."""
+def shock_mid(mf):
+    def f(s):
+        n, dn = mf.shock(s, "mid")
+        return float(n), float(dn)
+    return f
+
+
+def top_offset(mf, c=0.0):
+    """Distance from the shock centre down to the domain top: the downstream edge of the
+    captured shock (NoseMeanFlow.shock 'down', where the pressure profile is flat), plus
+    c further NS cells. The jump conditions use the shock-centre angle and position."""
     gd = mf.gd
 
-    def n_top(s):
+    def off(s):
+        nm = float(mf.shock(s, "mid")[0])
         nd = float(mf.shock(s, "down")[0])
         if c == 0:
-            return nd
+            return nm - nd
         e = gd.eta_of(np.array([s]), np.array([nd]))[0]
         h = 0.5 / gd.NJ
         dn = float(gd.n_of(np.array([s]), np.array([e + h]))[0] - gd.n_of(np.array([s]), np.array([e - h]))[0])
-        return nd - c * dn
-
-    def f(s):
-        hh = 1e-3 * max(abs(s), 0.01)
-        return n_top(s), (n_top(s + hh) - n_top(s - hh)) / (2 * hh)
-    return f
+        return nm - nd + c * dn
+    return off
 
 
 def stations(Rn, s0, s1, ds_max, ds_nose=None, ratio=1.03):
@@ -76,7 +81,7 @@ def run(case):
     mf = mean_flow(c["mf"])
     s = stations(c["Rn"], c["s0"], c["s1"], c["ds_max"], c["ds_nose"])
     solver = hc.HLNSCurv(mf, c["f"], s, N=c["N"], Yi=c["Yi"], n_az=c["n_az"], truncate=False,
-                         shock_fn=shock_below(mf, c["c"]), store_single=True,
+                         shock_fn=shock_mid(mf), top_offset=top_offset(mf, c["c"]), store_single=True,
                          scheme="split", top_inviscid=True)
     inc = hc.plane_wave_incident(mf, c["f"], c["psi"], c["n_az"])
     env = None
