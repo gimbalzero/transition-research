@@ -2,7 +2,7 @@
 
 Solves the linearised Navier-Stokes equations at one frequency as an elliptic boundary
 value problem on the meridional plane between the cone surface and its bow shock
-(axisymmetric disturbances, n = 0). The operator is the same symbolic linearisation as
+(azimuthal mode exp(i n phi), n a parameter; n = 0 by default). The operator is the same symbolic linearisation as
 pse.py, with every streamwise derivative of the disturbance kept (d/dx, d2/dx2, d2/dxdy).
 Mean-flow terms are truncated to first order in delta exactly as in the PSE operator, so
 that, without forcing, the solver and the PSE describe the same physics.
@@ -89,13 +89,15 @@ class Solution:
 class HLNS:
     def __init__(self, mf: ConeMeanFlow, f_hz: float, x0: float, x1: float, dx: float,
                  shock_angle_deg: float, N: int = 120, Yi: float = None, c_ref: float = 0.88,
-                 truncate: bool = True, x: np.ndarray = None, store_single: bool = False):
+                 truncate: bool = True, x: np.ndarray = None, store_single: bool = False,
+                 n_az: int = 0):
         self.mf = mf
         self.omega = 2 * np.pi * f_hz * mf.l0 / mf.edge.U
         self.alpha_ref = self.omega / c_ref
         self.x = np.arange(x0, x1 + 0.5 * dx, dx) if x is None else np.asarray(x, float)
         x0, x1 = self.x[0], self.x[-1]
         self.store_single = store_single
+        self.n_az = n_az
         self.N, self.n = N, N + 1
         gam = np.radians(shock_angle_deg - mf.half_angle_deg)
         self.gamma_s = gam
@@ -118,7 +120,7 @@ class HLNS:
         m = mf.fields(x, y, self.cfg)
         kap = mf.kap(x, y, self.cfg)
         gas = mf.profile.gas
-        args = [m[k] for k in MEAN] + [kap, np.zeros_like(y), mf._sth, mf._cth, self.omega, mf.Re,
+        args = [m[k] for k in MEAN] + [kap, self.n_az * kap, mf._sth, mf._cth, self.omega, mf.Re,
                                         mf.profile.Me, gas.Pr, gas.gamma]
         a = self.alpha_ref
         C = np.zeros((6, 5, 5, n), complex)
@@ -342,3 +344,56 @@ def transmitted_forcing(tr, mf: ConeMeanFlow, alpha_ref: float, scale: float = 1
         return dict(p=d["p"] / (rho_e * edge.U**2) * ph, u=u / edge.U * ph, v=v / edge.U * ph,
                     w=0j * ph, th=d["T"] / edge.T * ph)
     return Forcing(field, ramp)
+
+
+def plane_wave_mode_forcing(psi_deg: float, f_hz: float, mf: ConeMeanFlow, M1: float, p1: float,
+                            T1: float, shock_angle_deg: float, n_modes, alpha_ref: float,
+                            n_phi: int = 1024, ramp: float = 5.0):
+    """Azimuthal Fourier modes of the shock-boundary forcing by one plane slow acoustic wave.
+
+    The incident wavevector is K (cos psi, sin psi, 0) in (axis, y, z) coordinates. At the
+    shock point of azimuth phi the wave is transmitted through the locally plane shock
+    (transmit3d) with local direction (cos psi, sin psi cos phi, -sin psi sin phi) in
+    (axis, radial, azimuthal) components; its phase there is the incident phase
+    exp(i K (cos psi a_s + sin psi r_s cos phi)). The n-th Fourier coefficient in phi of
+    the post-shock fields is the forcing of azimuthal mode n. Returns {n: Forcing}, per
+    unit incident pressure (Pa)."""
+    from .shock_transmission import transmit3d
+    th = np.radians(mf.half_angle_deg)
+    edge, l0 = mf.edge, mf.l0
+    gas = mf.profile.gas
+    beta = np.radians(shock_angle_deg)
+    ps = np.radians(psi_deg)
+    phi = 2 * np.pi * np.arange(n_phi) / n_phi
+    T = {k: np.zeros(n_phi, complex) for k in ("p", "ua", "ur", "uz", "T")}
+    K = None
+    cache = {}
+    for j, ph in enumerate(phi):
+        e = (np.cos(ps), np.sin(ps) * np.cos(ph), -np.sin(ps) * np.sin(ph))
+        # mirror symmetry z -> -z: same fields with the spanwise velocity reversed
+        key = (round(e[1], 12), round(abs(e[2]), 12))
+        if key not in cache:
+            cache[key] = transmit3d(M1, p1, T1, beta, (e[0], e[1], abs(e[2])), f_hz, gas)
+        tr = cache[key]
+        d = tr.fields_dn
+        T["p"][j], T["T"][j] = d["p"], d["T"]
+        T["ua"][j], T["ur"][j] = d["u"][0], d["u"][1]
+        T["uz"][j] = d["u"][2] * (1.0 if e[2] >= 0 else -1.0)
+        K = np.linalg.norm(tr.k_inc)
+    rho_e = edge.rho
+    Ys = np.tan(beta - th)
+
+    def make(n):
+        def field(x, y):
+            xs, ys = x * l0, y * l0
+            a = xs * np.cos(th) - ys * np.sin(th)
+            r = xs * np.sin(th) + ys * np.cos(th)
+            ph_inc = np.exp(1j * K * np.sin(ps) * r * np.cos(phi))
+            c = {k: np.mean(v * ph_inc * np.exp(-1j * n * phi)) for k, v in T.items()}
+            e_ax = np.exp(1j * K * np.cos(ps) * a - 1j * alpha_ref * x)
+            u = c["ua"] * np.cos(th) + c["ur"] * np.sin(th)
+            v = -c["ua"] * np.sin(th) + c["ur"] * np.cos(th)
+            return dict(p=c["p"] / (rho_e * edge.U**2) * e_ax, u=u / edge.U * e_ax,
+                        v=v / edge.U * e_ax, w=c["uz"] / edge.U * e_ax, th=c["T"] / edge.T * e_ax)
+        return Forcing(field, ramp)
+    return {n: make(n) for n in n_modes}

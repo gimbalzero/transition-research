@@ -51,3 +51,24 @@ def test_downstream_field_matches_jump_solution_at_the_shock():
     g = downstream_field(tr, s * tr.t[0], s * tr.t[1])
     assert abs(g["p"] / f["p"] - np.exp(1j * tr.k_t * s)) < 1e-10
     assert abs(g["ua"] / f["ua"] - np.exp(1j * tr.k_t * s)) < 1e-10
+
+
+def test_3d_transmission_reduces_to_2d_without_spanwise_wavenumber():
+    from hyptran.shock_transmission import transmit3d
+    for psi in (0.0, 30.0, -10.0):
+        a = transmit(M1, P1, T1, BETA, np.radians(psi), 300e3)
+        b = transmit3d(M1, P1, T1, BETA, (np.cos(np.radians(psi)), np.sin(np.radians(psi)), 0), 300e3)
+        assert abs(a.p_ac - b.p_ac) < 1e-10
+        for k in ("p", "rho", "T"):
+            assert abs(a.fields_dn[k] - b.fields_dn[k]) < 1e-10
+        assert np.allclose(a.fields_dn["u"], b.fields_dn["u"][:2], atol=1e-12)
+        assert abs(b.fields_dn["u"][2]) < 1e-12
+
+
+def test_3d_weak_shock_limit_transmits_oblique_wave_unchanged():
+    from hyptran.shock_transmission import transmit3d
+    mu = np.arcsin(1 / M1)
+    e = (np.cos(0.3), np.sin(0.3) * np.cos(1.0), np.sin(0.3) * np.sin(1.0))
+    tr = transmit3d(M1, P1, T1, mu * 1.0005, e, 300e3)
+    assert abs(tr.p_ac - 1) < 0.02
+    assert np.allclose(tr.fields_dn["u"], tr.fields_up["u"], atol=0.02 * np.linalg.norm(tr.fields_up["u"]))

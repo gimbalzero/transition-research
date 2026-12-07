@@ -216,3 +216,107 @@ def downstream_field(tr: Transmission, a, r):
                 ua=ac["u"][0] * e_ac + tr.vort * kperp[0] * e_en,
                 ur=ac["u"][1] * e_ac + tr.vort * kperp[1] * e_en,
                 T=ac["T"] * e_ac - dn.T * tr.s_rho / dn.rho * e_en)
+
+
+# ---------------------------------------------------------------------- three dimensional
+
+@dataclass
+class Transmission3D:
+    omega: float
+    k_inc: np.ndarray        # incident wavevector (a, r, z)
+    k_ac: np.ndarray         # transmitted acoustic wavevector (a, r, z), possibly complex
+    k_ent: np.ndarray        # entropy / vorticity wavevector (a, r, z)
+    p_ac: complex
+    s_rho: complex
+    vort: np.ndarray         # amplitudes of the two vorticity polarisations
+    Z: complex
+    fields_up: dict
+    fields_dn: dict          # p, rho, u (a, r, z), T at the shock point (origin)
+    down: State
+    up: State
+
+
+def transmit3d(M1: float, p1: float, T1: float, beta: float, e_inc, f_hz: float,
+               gas: PerfectGas = PerfectGas(), slow: bool = True) -> Transmission3D:
+    """As transmit, for an incident wavevector direction e_inc = (a, r, z) out of the
+    plane of the flow and shock normal; z is the spanwise direction along the shock
+    (the azimuth on a cone, treated locally as plane). The spanwise wavenumber is
+    conserved; the vorticity wave has two polarisations."""
+    up, dn, t2, n2 = oblique_shock(M1, p1, T1, beta, gas)
+    t = np.array([t2[0], t2[1], 0.0])
+    n = np.array([n2[0], n2[1], 0.0])
+    zh = np.array([0.0, 0.0, 1.0])
+    U1 = np.array([up.u[0], up.u[1], 0.0])
+    U2 = np.array([dn.u[0], dn.u[1], 0.0])
+    up3 = State(up.rho, up.p, up.T, U1, up.c)
+    dn3 = State(dn.rho, dn.p, dn.T, U2, dn.c)
+    cp = gas.cp
+    omega = 2 * np.pi * f_hz
+    e = np.asarray(e_inc, float) / np.linalg.norm(e_inc)
+    sgn = -1.0 if slow else 1.0
+    denom = U1 @ e + sgn * up.c
+    if denom <= 0:
+        raise ValueError("wave does not propagate downstream with this angle")
+    K = omega / denom
+    k1 = K * e
+    inc = _acoustic(up3, k1, 1.0 + 0j, sgn * up.c * K)
+    k_t, k_z = k1 @ t, k1 @ zh
+
+    U2t, U2n = U2 @ t, U2 @ n
+    w0 = omega - U2t * k_t
+    roots = np.roots([U2n**2 - dn.c**2, -2 * U2n * w0,
+                      w0**2 - dn.c**2 * (k_t**2 + k_z**2)]).astype(complex)
+    best = None
+    for kn in roots:
+        kv = k_t * t + kn * n + k_z * zh
+        Om = w0 - U2n * kn
+        if abs(kn.imag) > 1e-9 * abs(kn):
+            ok = kn.imag > 0
+        else:
+            kmag = np.sqrt((kv @ kv).real)
+            ok = U2n + np.sign(Om.real) * dn.c * (kv.real @ n) / kmag > 0
+        if ok:
+            best = (kn, kv, Om)
+    if best is None:
+        raise RuntimeError("no outgoing acoustic root")
+    _, k_ac, Om_ac = best
+
+    k_e = k_t * t + (w0 / U2n) * n + k_z * zh
+    v1 = np.cross(k_e, zh)
+    if np.linalg.norm(v1) < 1e-12 * np.linalg.norm(k_e):
+        v1 = np.cross(k_e, t)
+    v1 = v1 / np.linalg.norm(v1)
+    v2 = np.cross(k_e, v1)
+    v2 = v2 / np.linalg.norm(v2)
+
+    def down_fields(X):
+        pa, S, V1, V2, Z = X
+        ac = _acoustic(dn3, k_ac, pa, Om_ac)
+        return dict(p=ac["p"], rho=ac["rho"] + S, u=ac["u"] + V1 * v1 + V2 * v2,
+                    T=ac["T"] - dn.T * S / dn.rho)
+
+    def residuals(X, upf, dnf):
+        Z = X[4]
+        xi_s, xi_z, xi_t = 1j * k_t * Z, 1j * k_z * Z, -1j * omega * Z
+        W1, W2 = U1 @ n, U2 @ n
+        Ut1, Ut2 = U1 @ t, U2 @ t
+        w1 = upf["u"] @ n - xi_s * Ut1 - xi_t
+        w2 = dnf["u"] @ n - xi_s * Ut2 - xi_t
+        return np.array([
+            upf["rho"] * W1 + up.rho * w1 - dnf["rho"] * W2 - dn.rho * w2,
+            upf["p"] + upf["rho"] * W1**2 + 2 * up.rho * W1 * w1
+            - dnf["p"] - dnf["rho"] * W2**2 - 2 * dn.rho * W2 * w2,
+            upf["u"] @ t + xi_s * W1 - dnf["u"] @ t - xi_s * W2,
+            upf["u"] @ zh + xi_z * W1 - dnf["u"] @ zh - xi_z * W2,
+            cp * upf["T"] + W1 * w1 - cp * dnf["T"] - W2 * w2])
+
+    zero_up = dict(p=0j, rho=0j, u=np.zeros(3, complex), T=0j)
+    b = -residuals(np.zeros(5, complex), inc, down_fields(np.zeros(5, complex)))
+    A = np.zeros((5, 5), complex)
+    for j in range(5):
+        X = np.zeros(5, complex)
+        X[j] = 1
+        A[:, j] = residuals(X, zero_up, down_fields(X))
+    X = np.linalg.solve(A, b)
+    return Transmission3D(omega, k1, k_ac, k_e, X[0], X[1], X[2:4], X[4], inc, down_fields(X),
+                          dn3, up3)
