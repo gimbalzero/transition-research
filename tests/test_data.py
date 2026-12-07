@@ -10,7 +10,7 @@ NAMES = data.names()
 
 def test_expected_datasets_present():
     assert set(NAMES) >= {
-        "tunnel9_mach10_cone", "schuabb2025_hwt8_dns", "hwt8_onset",
+        "tunnel9_mach10_cone", "schuabb2025_hwt8_dns", "hwt8_onset", "hwt8_nozzle_noise_dns",
         "larc20_mach6_cone", "larc20_nozzle_noise_dns",
     }
 

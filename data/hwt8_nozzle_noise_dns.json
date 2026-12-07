@@ -1,0 +1,890 @@
+{
+  "schema_version": 1,
+  "id": "hwt8_nozzle_noise_dns",
+  "title": "HWT-8 precursor-nozzle DNS pressure spectrum and planar forcing reference",
+  "facility": "Sandia Hypersonic Wind Tunnel, Mach 8",
+  "description": "Figure 28 solid DNS trace from the empty nozzle and the separate Section 2.3 planar forcing amplitude.",
+  "definitions": {
+    "spectrum": "Fig. 28 gives f*Phi_pp(f)/p_rms^2. Variance fraction integrates this ordinate against ln(f).",
+    "digitization": "Pixels count from the upper left. Axis calibration: f=1000 Hz at x=54.5, 100.6 px per decade; y=288.5 at zero, 458 px per ordinate unit. Read-off estimates allow extra error where the trace is jagged.",
+    "scope": "The spectrum is a frequency marginal normalized by the nozzle pressure variance. It contains no directional weights or absolute amplitude. Section 2.3 linear forcing used independent planar tones."
+  },
+  "sources": {
+    "schuabb2025": {
+      "citation": "Schuabb et al., Journal of Fluid Mechanics 1017, A33 (2025)",
+      "doi": "10.1017/jfm.2025.369",
+      "url": "https://doi.org/10.1017/jfm.2025.369"
+    }
+  },
+  "records": [
+    {
+      "id": "fig28/precursor_dns/pixel61",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.0142,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 1160,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (61, 282) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel70",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.0197,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 1426,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (70, 279.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel80",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.024,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 1793,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (80, 277.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel90",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.0382,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 2254,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (90, 271) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel100",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.0546,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 2833,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (100, 263.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel110",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.0677,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 3562,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (110, 257.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel120",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.095,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 4478,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (120, 245) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel125",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.119,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 5021,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (125, 234) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel130",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.1496,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 5630,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (130, 220) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel135",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.1747,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 6312,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (135, 208.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel140",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.1834,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 7078,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (140, 204.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel145",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.2238,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 7936,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (145, 186) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel150",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.2838,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 8898,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (150, 158.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel155",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.2806,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 9977,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (155, 160) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel160",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.2817,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 11187,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (160, 159.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel165",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.3155,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 12543,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (165, 144) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel170",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.4094,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 14064,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (170, 101) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel175",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.4017,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 15769,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (175, 104.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel180",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.3439,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 17681,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (180, 131) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel185",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.3788,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 19825,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (185, 115) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel190",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.3504,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 22229,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (190, 128) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel195",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.3319,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 24924,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (195, 136.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel200",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.3297,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 27946,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (200, 137.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel205",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.3341,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 31335,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (205, 135.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel210",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.3461,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 35134,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (210, 130) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel215",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.2838,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 39394,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (215, 158.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel220",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.2751,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 44170,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (220, 162.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel225",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.2642,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.02,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 49526,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (225, 167.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel230",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.2391,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 55531,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (230, 179) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel235",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.2194,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 62264,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (235, 188) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel240",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.202,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 69813,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (240, 196) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel245",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.1823,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 78278,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (245, 205) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel250",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.1725,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 87769,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (250, 209.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel255",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.1507,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 98411,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (255, 219.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel260",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.1397,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 110343,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (260, 224.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel265",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.1255,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 123722,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (265, 231) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel270",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.1146,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 138723,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (270, 236) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel275",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.1015,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 155542,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (275, 242) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel280",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.0884,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 174402,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (280, 248) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel285",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.0786,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 195548,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (285, 252.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel290",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.0666,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 219257,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (290, 258) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel295",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.0557,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 245842,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (295, 263) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel300",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.0437,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 275650,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (300, 268.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel305",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.0317,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 309072,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (305, 274) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel310",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.0218,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 346546,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (310, 278.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel315",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.0131,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 388565,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (315, 282.5) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel320",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.0076,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 435677,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (320, 285) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel325",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.0033,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 488503,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (325, 287) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "fig28/precursor_dns/pixel330",
+      "quantity": "premultiplied_pressure_spectrum_over_variance",
+      "value": 0.0011,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.005,
+      "source": "schuabb2025",
+      "locator": "Fig. 28, solid grey precursor DNS trace",
+      "conditions": {
+        "f_Hz": 547733,
+        "nozzle_x_m": 2.1
+      },
+      "verified": true,
+      "verified_note": "Trace centre at pixel (330, 288) in the publisher's 378 \u00d7 335 raster."
+    },
+    {
+      "id": "appendix_a2/preferred_wavefront_orientation",
+      "quantity": "preferred_wavefront_orientation",
+      "value": 20,
+      "units": "deg",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Appendix A.2, Fig. 26 discussion",
+      "conditions": {
+        "plane": "streamwise-radial",
+        "relative_to": "nozzle centreline"
+      },
+      "verified": true,
+      "verified_note": "Checked against the journal HTML, Appendix A.2.",
+      "note": "Approximate visual orientation of wavefront structures. The wavevector is normal to the wavefront. The paper does not tabulate the joint distribution of frequency and wavevector direction."
+    },
+    {
+      "id": "section_2_3/planar_pressure_fourier_coefficient",
+      "quantity": "incident_pressure_fourier_coefficient",
+      "value": 0.0032,
+      "units": "Pa",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Section 2.3, Eq. (2.1) and following paragraph",
+      "conditions": {
+        "disturbance": "planar slow acoustic",
+        "f_first_Hz": 50000,
+        "f_last_Hz": 500000,
+        "f_spacing_Hz": 50000
+      },
+      "verified": true,
+      "verified_note": "Checked against the displayed equation and following paragraph.",
+      "note": "Coefficient per tone in a complex exponential plus its conjugate. Physical sinusoid peak is twice the coefficient; RMS is sqrt(2) times the coefficient."
+    }
+  ]
+}
