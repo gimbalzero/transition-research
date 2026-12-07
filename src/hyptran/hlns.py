@@ -348,7 +348,7 @@ def transmitted_forcing(tr, mf: ConeMeanFlow, alpha_ref: float, scale: float = 1
 
 def plane_wave_mode_forcing(psi_deg: float, f_hz: float, mf: ConeMeanFlow, M1: float, p1: float,
                             T1: float, shock_angle_deg: float, n_modes, alpha_ref: float,
-                            n_phi: int = 1024, ramp: float = 5.0):
+                            n_phi: int = 1024, ramp: float = 5.0, beta_of_x=None):
     """Azimuthal Fourier modes of the shock-boundary forcing by one plane slow acoustic wave.
 
     The incident wavevector is K (cos psi, sin psi, 0) in (axis, y, z) coordinates. At the
@@ -357,37 +357,49 @@ def plane_wave_mode_forcing(psi_deg: float, f_hz: float, mf: ConeMeanFlow, M1: f
     (axis, radial, azimuthal) components; its phase there is the incident phase
     exp(i K (cos psi a_s + sin psi r_s cos phi)). The n-th Fourier coefficient in phi of
     the post-shock fields is the forcing of azimuthal mode n. Returns {n: Forcing}, per
-    unit incident pressure (Pa)."""
+    unit incident pressure (Pa).
+
+    beta_of_x (optional): local shock angle (rad) as a function of the wall distance (m),
+    for the partial bluntness model (see local_shock_forcing); default: the conical shock."""
     from .shock_transmission import transmit3d
     th = np.radians(mf.half_angle_deg)
     edge, l0 = mf.edge, mf.l0
     gas = mf.profile.gas
-    beta = np.radians(shock_angle_deg)
+    beta0 = np.radians(shock_angle_deg)
     ps = np.radians(psi_deg)
     phi = 2 * np.pi * np.arange(n_phi) / n_phi
-    T = {k: np.zeros(n_phi, complex) for k in ("p", "ua", "ur", "uz", "T")}
-    K = None
-    cache = {}
-    for j, ph in enumerate(phi):
-        e = (np.cos(ps), np.sin(ps) * np.cos(ph), -np.sin(ps) * np.sin(ph))
-        # mirror symmetry z -> -z: same fields with the spanwise velocity reversed
-        key = (round(e[1], 12), round(abs(e[2]), 12))
-        if key not in cache:
-            cache[key] = transmit3d(M1, p1, T1, beta, (e[0], e[1], abs(e[2])), f_hz, gas)
-        tr = cache[key]
-        d = tr.fields_dn
-        T["p"][j], T["T"][j] = d["p"], d["T"]
-        T["ua"][j], T["ur"][j] = d["u"][0], d["u"][1]
-        T["uz"][j] = d["u"][2] * (1.0 if e[2] >= 0 else -1.0)
-        K = np.linalg.norm(tr.k_inc)
+    tables = {}
+
+    def table(beta):
+        key = round(float(beta) / 5e-4) * 5e-4      # 0.03 deg steps
+        if key in tables:
+            return tables[key]
+        T = {k: np.zeros(n_phi, complex) for k in ("p", "ua", "ur", "uz", "T")}
+        cache = {}
+        K = None
+        for j, ph in enumerate(phi):
+            e = (np.cos(ps), np.sin(ps) * np.cos(ph), -np.sin(ps) * np.sin(ph))
+            # mirror symmetry z -> -z: same fields with the spanwise velocity reversed
+            ck = (round(e[1], 12), round(abs(e[2]), 12))
+            if ck not in cache:
+                cache[ck] = transmit3d(M1, p1, T1, key, (e[0], e[1], abs(e[2])), f_hz, gas)
+            tr = cache[ck]
+            d = tr.fields_dn
+            T["p"][j], T["T"][j] = d["p"], d["T"]
+            T["ua"][j], T["ur"][j] = d["u"][0], d["u"][1]
+            T["uz"][j] = d["u"][2] * (1.0 if e[2] >= 0 else -1.0)
+            K = np.linalg.norm(tr.k_inc)
+        tables[key] = (T, K)
+        return tables[key]
+
     rho_e = edge.rho
-    Ys = np.tan(beta - th)
 
     def make(n):
         def field(x, y):
             xs, ys = x * l0, y * l0
             a = xs * np.cos(th) - ys * np.sin(th)
             r = xs * np.sin(th) + ys * np.cos(th)
+            T, K = table(beta0 if beta_of_x is None else beta_of_x(xs))
             ph_inc = np.exp(1j * K * np.sin(ps) * r * np.cos(phi))
             c = {k: np.mean(v * ph_inc * np.exp(-1j * n * phi)) for k, v in T.items()}
             e_ax = np.exp(1j * K * np.cos(ps) * a - 1j * alpha_ref * x)
@@ -397,3 +409,56 @@ def plane_wave_mode_forcing(psi_deg: float, f_hz: float, mf: ConeMeanFlow, M1: f
                         v=v / edge.U * e_ax, w=c["uz"] / edge.U * e_ax, th=c["T"] / edge.T * e_ax)
         return Forcing(field, ramp)
     return {n: make(n) for n in n_modes}
+
+
+def billig_shock_angle(M1: float, nose_radius: float, beta_inf: float, half_angle_deg: float):
+    """Local shock angle (rad) vs distance along the cone surface from the virtual sharp apex,
+    for a spherically blunted cone, from Billig's (1967) sphere-cone shock-shape correlation
+    (hyperbola with vertex curvature 1.143 Rn exp(0.54/(M-1)^1.2), standoff
+    0.143 Rn exp(3.24/M^2), asymptotic angle beta_inf = the sharp-cone shock angle).
+    Returns a callable x_wall (m) -> angle; beta_inf beyond the hyperbola's range."""
+    th = np.radians(half_angle_deg)
+    Rc = 1.143 * nose_radius * np.exp(0.54 / (M1 - 1) ** 1.2)
+    D = 0.143 * nose_radius * np.exp(3.24 / M1**2)
+    y = np.geomspace(1e-6, 2.0, 4000)
+    xb = -D + Rc / np.tan(beta_inf) ** 2 * (np.sqrt(1 + y**2 * np.tan(beta_inf) ** 2 / Rc**2) - 1)
+    ang = np.arctan(np.gradient(y, xb))
+    apex = nose_radius * (1 / np.sin(th) - 1)       # nose tip to virtual apex, along the axis
+
+    def beta(x_wall):
+        return float(np.interp(x_wall * np.cos(th) - apex, xb, ang, left=ang[0], right=beta_inf))
+    return beta
+
+
+def local_shock_forcing(psi_deg: float, f_hz: float, mf: ConeMeanFlow, M1: float, p1: float,
+                        T1: float, beta_of_x, alpha_ref: float, ramp: float = 5.0):
+    """Axisymmetric forcing (meridional plane) by one plane wave, transmitted through a locally
+    plane shock whose angle varies along the body, beta_of_x(x_wall_m) (rad). The fields at
+    the boundary point are the local jump-condition amplitudes times the incident phase
+    there. The boundary itself stays the conical shock line of the domain (a partial
+    bluntness model: the shock-layer geometry and the entropy layer are not changed)."""
+    from .shock_transmission import transmit
+    th = np.radians(mf.half_angle_deg)
+    edge, l0 = mf.edge, mf.l0
+    ps = np.radians(psi_deg)
+    cache = {}
+
+    def coeffs(b):
+        key = round(b, 5)
+        if key not in cache:
+            tr = transmit(M1, p1, T1, key, ps, f_hz, mf.profile.gas)
+            cache[key] = (tr.fields_dn, np.linalg.norm(np.array([np.cos(ps), np.sin(ps)])
+                                                       * tr.omega / (tr.up.u[0] * np.cos(ps) - tr.up.c)))
+        return cache[key]
+
+    def field(x, y):
+        xs, ys = x * l0, y * l0
+        a = xs * np.cos(th) - ys * np.sin(th)
+        r = xs * np.sin(th) + ys * np.cos(th)
+        d, K = coeffs(beta_of_x(xs))
+        ph = np.exp(1j * K * (np.cos(ps) * a + np.sin(ps) * r) - 1j * alpha_ref * x)
+        u = d["u"][0] * np.cos(th) + d["u"][1] * np.sin(th)
+        v = -d["u"][0] * np.sin(th) + d["u"][1] * np.cos(th)
+        return dict(p=d["p"] / (edge.rho * edge.U**2) * ph, u=u / edge.U * ph, v=v / edge.U * ph,
+                    w=0j * ph, th=d["T"] / edge.T * ph)
+    return Forcing(field, ramp)
