@@ -21,6 +21,9 @@ predicted. See `reports/Oblique noise receptivity plan.md` for the plan and evid
 | | Step / grid / domain / start convergence of peak N (400 kHz) | grid, domain, V taper < 0.015; start converged to 0.005; dx first order, extrapolated (+-0.05) |
 | Cone N-factors (linear PSE) | Schuabb Fig. 4, peak N within +-0.3 at 300-500 kHz | **fail, narrowly**: +0.25 to +0.37 (3 of 5 pass); peak x within 0.03 m |
 
+Validation data (experiment and DNS values, each with its source, provenance label and units)
+live in `data/`; see `data/README.md` and `hyptran.data`.
+
 Run the tests with `.venv/bin/python -m pytest -q`, and the cone check with
 `.venv/bin/python -u validation/schuabb_nfactor.py` (about 11 minutes; uses single-threaded BLAS).
 The PSE comparison is `validation/schuabb_pse_nfactor.py` (about 13 minutes on 5 processes) and its

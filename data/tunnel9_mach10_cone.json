@@ -1,0 +1,1133 @@
+{
+  "schema_version": 1,
+  "id": "tunnel9_mach10_cone",
+  "title": "AEDC Tunnel 9, Mach 10, 7-deg cone: transition onset and N factors",
+  "facility": "AEDC Hypervelocity Wind Tunnel 9 (conventional, noisy)",
+  "gas": "nitrogen",
+  "model": "7-deg half-angle cone, 1.55 m long; sharp (Rn = 0.152 mm) and blunt (Rn = 5.08 mm) nose tips; 0-deg angle of attack",
+  "description": "Five runs used by Balakumar & Chou (2018) to test a receptivity-plus-spectrum transition prediction. Wall-to-stagnation temperature ratio Tw/T0 is about 0.3. Run conditions are given from both papers where they differ.",
+  "definitions": {
+    "transition_onset": "Start of transition: the sustained increase in heating rate measured by coaxial thermocouples (Marineau et al. 2014). S is the surface distance from the nose tip.",
+    "predicted_onset_threshold": "Balakumar & Chou predict onset where the wall rms pressure reaches p_rms/P_s = 0.10 or 0.20, with P_s the mean surface pressure (Sec. IV(d))."
+  },
+  "sources": {
+    "marineau2014": {
+      "citation": "Marineau, E. C., Moraru, C. G., Lewis, D. R., Norris, J. D., Lafferty, J. F., Wagnild, R. M., Smith, J. L., \"Mach 10 Boundary-Layer Transition Experiments on Sharp and Blunted Cones\", AIAA Paper 2014-3108 (SAND2014-4326C)",
+      "doi": "10.2514/6.2014-3108",
+      "url": "https://www.osti.gov/servlets/purl/1145775"
+    },
+    "balakumar2018": {
+      "citation": "Balakumar, P., Chou, A., \"Transition Prediction in Hypersonic Boundary Layers Using Receptivity and Freestream Spectra\", AIAA Journal 56(1), 193-208, 2018",
+      "doi": "10.2514/1.J056040",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8051174/"
+    }
+  },
+  "records": [
+    {
+      "id": "3745/nose_radius",
+      "quantity": "nose_radius",
+      "value": 0.152,
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3745
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3745/p0",
+      "quantity": "stagnation_pressure",
+      "value": 2.3,
+      "units": "MPa",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3745
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3745/T0",
+      "quantity": "stagnation_temperature",
+      "value": 982,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3745
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3745/M_inf",
+      "quantity": "freestream_mach",
+      "value": 9.39,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3745
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3745/Re_unit/marineau",
+      "quantity": "unit_reynolds_number",
+      "value": 1.81,
+      "units": "1e6/m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3745
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1."
+    },
+    {
+      "id": "3745/Re_unit/balakumar",
+      "quantity": "unit_reynolds_number",
+      "value": 2.03,
+      "units": "1e6/m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3745
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "Differs from Marineau Table 1 by 4-12%; the two papers report different freestream states for the same runs."
+    },
+    {
+      "id": "3745/T_inf/marineau",
+      "quantity": "freestream_temperature",
+      "value": 54.4,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3745
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1."
+    },
+    {
+      "id": "3745/T_inf/balakumar",
+      "quantity": "freestream_temperature",
+      "value": 52.69,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3745
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy."
+    },
+    {
+      "id": "3745/onset_S",
+      "quantity": "transition_onset_surface_distance",
+      "value": 0.838,
+      "units": "m",
+      "uncertainty": 0.127,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 3 (p. 9 per audit)",
+      "conditions": {
+        "run": 3745
+      },
+      "verified": true,
+      "verified_note": "Value and uncertainty checked against the OSTI open copy, Table 3. Balakumar & Chou Table 2 lists the same onsets in cm (84, 36, 25, 68, 68)."
+    },
+    {
+      "id": "3745/N_onset/marineau",
+      "quantity": "n_factor_at_onset",
+      "value": 4.2,
+      "units": "1",
+      "uncertainty": 0.2,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 4",
+      "conditions": {
+        "run": 3745
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 4.",
+      "note": "Computed (STABL) N factor at the measured start of transition; the uncertainty is the tabulated one."
+    },
+    {
+      "id": "3745/N_onset/balakumar_pse",
+      "quantity": "n_factor_at_onset",
+      "value": 4,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 2",
+      "conditions": {
+        "run": 3745
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "PSE N factor at the measured onset."
+    },
+    {
+      "id": "3745/receptivity_coefficient",
+      "quantity": "receptivity_coefficient",
+      "value": 3.75,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Sec. IV(c) text; definition Eq. (9)",
+      "conditions": {
+        "run": 3745
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy. The text says \"about\".",
+      "note": "Wall-pressure amplitude at the neutral point divided by the freestream acoustic pressure amplitude (Eq. 9). Approximate values."
+    },
+    {
+      "id": "3745/predicted_onset/threshold_0.1",
+      "quantity": "predicted_onset_surface_distance",
+      "value": 60,
+      "units": "cm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 2",
+      "conditions": {
+        "run": 3745,
+        "threshold_prms_over_ps": 0.1
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "Prediction, not a measurement. The threshold was chosen using these same sharp-cone runs."
+    },
+    {
+      "id": "3745/predicted_onset/threshold_0.2",
+      "quantity": "predicted_onset_surface_distance",
+      "value": 76,
+      "units": "cm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 2",
+      "conditions": {
+        "run": 3745,
+        "threshold_prms_over_ps": 0.2
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "Prediction, not a measurement. The threshold was chosen using these same sharp-cone runs."
+    },
+    {
+      "id": "3743/nose_radius",
+      "quantity": "nose_radius",
+      "value": 0.152,
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3743
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3743/p0",
+      "quantity": "stagnation_pressure",
+      "value": 8.9,
+      "units": "MPa",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3743
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3743/T0",
+      "quantity": "stagnation_temperature",
+      "value": 1018,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3743
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3743/M_inf",
+      "quantity": "freestream_mach",
+      "value": 9.6,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3743
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3743/Re_unit/marineau",
+      "quantity": "unit_reynolds_number",
+      "value": 6.38,
+      "units": "1e6/m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3743
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1."
+    },
+    {
+      "id": "3743/Re_unit/balakumar",
+      "quantity": "unit_reynolds_number",
+      "value": 7.03,
+      "units": "1e6/m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3743
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "Differs from Marineau Table 1 by 4-12%; the two papers report different freestream states for the same runs."
+    },
+    {
+      "id": "3743/T_inf/marineau",
+      "quantity": "freestream_temperature",
+      "value": 54.6,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3743
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1."
+    },
+    {
+      "id": "3743/T_inf/balakumar",
+      "quantity": "freestream_temperature",
+      "value": 52.38,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3743
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy."
+    },
+    {
+      "id": "3743/onset_S",
+      "quantity": "transition_onset_surface_distance",
+      "value": 0.356,
+      "units": "m",
+      "uncertainty": 0.1016,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 3 (p. 9 per audit)",
+      "conditions": {
+        "run": 3743
+      },
+      "verified": true,
+      "verified_note": "Value and uncertainty checked against the OSTI open copy, Table 3. Balakumar & Chou Table 2 lists the same onsets in cm (84, 36, 25, 68, 68)."
+    },
+    {
+      "id": "3743/N_onset/marineau",
+      "quantity": "n_factor_at_onset",
+      "value": 5.6,
+      "units": "1",
+      "uncertainty": 0.5,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 4",
+      "conditions": {
+        "run": 3743
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 4.",
+      "note": "Computed (STABL) N factor at the measured start of transition; the uncertainty is the tabulated one."
+    },
+    {
+      "id": "3743/N_onset/balakumar_pse",
+      "quantity": "n_factor_at_onset",
+      "value": 5.1,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 2",
+      "conditions": {
+        "run": 3743
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "PSE N factor at the measured onset."
+    },
+    {
+      "id": "3743/receptivity_coefficient",
+      "quantity": "receptivity_coefficient",
+      "value": 4,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Sec. IV(c) text; definition Eq. (9)",
+      "conditions": {
+        "run": 3743
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy. The text says \"about\".",
+      "note": "Wall-pressure amplitude at the neutral point divided by the freestream acoustic pressure amplitude (Eq. 9). Approximate values."
+    },
+    {
+      "id": "3743/predicted_onset/threshold_0.1",
+      "quantity": "predicted_onset_surface_distance",
+      "value": 28,
+      "units": "cm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 2",
+      "conditions": {
+        "run": 3743,
+        "threshold_prms_over_ps": 0.1
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "Prediction, not a measurement. The threshold was chosen using these same sharp-cone runs."
+    },
+    {
+      "id": "3743/predicted_onset/threshold_0.2",
+      "quantity": "predicted_onset_surface_distance",
+      "value": 36,
+      "units": "cm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 2",
+      "conditions": {
+        "run": 3743,
+        "threshold_prms_over_ps": 0.2
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "Prediction, not a measurement. The threshold was chosen using these same sharp-cone runs."
+    },
+    {
+      "id": "3742/nose_radius",
+      "quantity": "nose_radius",
+      "value": 0.152,
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3742
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3742/p0",
+      "quantity": "stagnation_pressure",
+      "value": 22.6,
+      "units": "MPa",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3742
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3742/T0",
+      "quantity": "stagnation_temperature",
+      "value": 1035,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3742
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3742/M_inf",
+      "quantity": "freestream_mach",
+      "value": 9.86,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3742
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3742/Re_unit/marineau",
+      "quantity": "unit_reynolds_number",
+      "value": 15.03,
+      "units": "1e6/m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3742
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1."
+    },
+    {
+      "id": "3742/Re_unit/balakumar",
+      "quantity": "unit_reynolds_number",
+      "value": 16.25,
+      "units": "1e6/m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3742
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "Differs from Marineau Table 1 by 4-12%; the two papers report different freestream states for the same runs."
+    },
+    {
+      "id": "3742/T_inf/marineau",
+      "quantity": "freestream_temperature",
+      "value": 53.4,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3742
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1."
+    },
+    {
+      "id": "3742/T_inf/balakumar",
+      "quantity": "freestream_temperature",
+      "value": 50.62,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3742
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy."
+    },
+    {
+      "id": "3742/onset_S",
+      "quantity": "transition_onset_surface_distance",
+      "value": 0.254,
+      "units": "m",
+      "uncertainty": 0.0508,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 3 (p. 9 per audit)",
+      "conditions": {
+        "run": 3742
+      },
+      "verified": true,
+      "verified_note": "Value and uncertainty checked against the OSTI open copy, Table 3. Balakumar & Chou Table 2 lists the same onsets in cm (84, 36, 25, 68, 68)."
+    },
+    {
+      "id": "3742/N_onset/marineau",
+      "quantity": "n_factor_at_onset",
+      "value": 7.2,
+      "units": "1",
+      "uncertainty": 0.4,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 4",
+      "conditions": {
+        "run": 3742
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 4.",
+      "note": "Computed (STABL) N factor at the measured start of transition; the uncertainty is the tabulated one."
+    },
+    {
+      "id": "3742/N_onset/balakumar_pse",
+      "quantity": "n_factor_at_onset",
+      "value": 6.7,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 2",
+      "conditions": {
+        "run": 3742
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "PSE N factor at the measured onset."
+    },
+    {
+      "id": "3742/receptivity_coefficient",
+      "quantity": "receptivity_coefficient",
+      "value": 4.5,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Sec. IV(c) text; definition Eq. (9)",
+      "conditions": {
+        "run": 3742
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy. The text says \"about\".",
+      "note": "Wall-pressure amplitude at the neutral point divided by the freestream acoustic pressure amplitude (Eq. 9). Approximate values."
+    },
+    {
+      "id": "3742/predicted_onset/threshold_0.1",
+      "quantity": "predicted_onset_surface_distance",
+      "value": 17,
+      "units": "cm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 2",
+      "conditions": {
+        "run": 3742,
+        "threshold_prms_over_ps": 0.1
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "Prediction, not a measurement. The threshold was chosen using these same sharp-cone runs."
+    },
+    {
+      "id": "3742/predicted_onset/threshold_0.2",
+      "quantity": "predicted_onset_surface_distance",
+      "value": 21,
+      "units": "cm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 2",
+      "conditions": {
+        "run": 3742,
+        "threshold_prms_over_ps": 0.2
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "Prediction, not a measurement. The threshold was chosen using these same sharp-cone runs."
+    },
+    {
+      "id": "3746/nose_radius",
+      "quantity": "nose_radius",
+      "value": 5.08,
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3746
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3746/p0",
+      "quantity": "stagnation_pressure",
+      "value": 22.7,
+      "units": "MPa",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3746
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3746/T0",
+      "quantity": "stagnation_temperature",
+      "value": 978,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3746
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3746/M_inf",
+      "quantity": "freestream_mach",
+      "value": 9.81,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3746
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3746/Re_unit/marineau",
+      "quantity": "unit_reynolds_number",
+      "value": 16.98,
+      "units": "1e6/m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3746
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1."
+    },
+    {
+      "id": "3746/Re_unit/balakumar",
+      "quantity": "unit_reynolds_number",
+      "value": 18.17,
+      "units": "1e6/m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3746
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "Differs from Marineau Table 1 by 4-12%; the two papers report different freestream states for the same runs."
+    },
+    {
+      "id": "3746/T_inf/marineau",
+      "quantity": "freestream_temperature",
+      "value": 50.8,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3746
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1."
+    },
+    {
+      "id": "3746/T_inf/balakumar",
+      "quantity": "freestream_temperature",
+      "value": 48.3,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3746
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy."
+    },
+    {
+      "id": "3746/onset_S",
+      "quantity": "transition_onset_surface_distance",
+      "value": 0.683,
+      "units": "m",
+      "uncertainty": 0.128,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 3 (p. 9 per audit)",
+      "conditions": {
+        "run": 3746
+      },
+      "verified": true,
+      "verified_note": "Value and uncertainty checked against the OSTI open copy, Table 3. Balakumar & Chou Table 2 lists the same onsets in cm (84, 36, 25, 68, 68)."
+    },
+    {
+      "id": "3746/N_onset/marineau",
+      "quantity": "n_factor_at_onset",
+      "value": 3.7,
+      "units": "1",
+      "uncertainty": 1,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 4",
+      "conditions": {
+        "run": 3746
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 4.",
+      "note": "Computed (STABL) N factor at the measured start of transition; the uncertainty is the tabulated one."
+    },
+    {
+      "id": "3746/N_onset/balakumar_pse",
+      "quantity": "n_factor_at_onset",
+      "value": 3,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 2",
+      "conditions": {
+        "run": 3746
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "PSE N factor at the measured onset."
+    },
+    {
+      "id": "3746/receptivity_coefficient",
+      "quantity": "receptivity_coefficient",
+      "value": 1.2,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Sec. IV(c) text; definition Eq. (9)",
+      "conditions": {
+        "run": 3746
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy. The text says \"about\".",
+      "note": "Wall-pressure amplitude at the neutral point divided by the freestream acoustic pressure amplitude (Eq. 9). Approximate values."
+    },
+    {
+      "id": "3746/predicted_onset/threshold_0.1",
+      "quantity": "predicted_onset_surface_distance",
+      "value": 92,
+      "units": "cm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 2",
+      "conditions": {
+        "run": 3746,
+        "threshold_prms_over_ps": 0.1
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "Prediction, not a measurement. The threshold was chosen using these same sharp-cone runs."
+    },
+    {
+      "id": "3746/predicted_onset/threshold_0.2",
+      "quantity": "predicted_onset_surface_distance",
+      "value": 96,
+      "units": "cm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 2",
+      "conditions": {
+        "run": 3746,
+        "threshold_prms_over_ps": 0.2
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "Prediction, not a measurement. The threshold was chosen using these same sharp-cone runs."
+    },
+    {
+      "id": "3748/nose_radius",
+      "quantity": "nose_radius",
+      "value": 5.08,
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3748
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3748/p0",
+      "quantity": "stagnation_pressure",
+      "value": 43.4,
+      "units": "MPa",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3748
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3748/T0",
+      "quantity": "stagnation_temperature",
+      "value": 1016,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3748
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3748/M_inf",
+      "quantity": "freestream_mach",
+      "value": 10,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3748
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1. Same value in Balakumar & Chou Table 1."
+    },
+    {
+      "id": "3748/Re_unit/marineau",
+      "quantity": "unit_reynolds_number",
+      "value": 29.92,
+      "units": "1e6/m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3748
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1."
+    },
+    {
+      "id": "3748/Re_unit/balakumar",
+      "quantity": "unit_reynolds_number",
+      "value": 31.08,
+      "units": "1e6/m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3748
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "Differs from Marineau Table 1 by 4-12%; the two papers report different freestream states for the same runs."
+    },
+    {
+      "id": "3748/T_inf/marineau",
+      "quantity": "freestream_temperature",
+      "value": 51.8,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3748
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 1."
+    },
+    {
+      "id": "3748/T_inf/balakumar",
+      "quantity": "freestream_temperature",
+      "value": 48.38,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 1",
+      "conditions": {
+        "run": 3748
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy."
+    },
+    {
+      "id": "3748/onset_S",
+      "quantity": "transition_onset_surface_distance",
+      "value": 0.683,
+      "units": "m",
+      "uncertainty": 0.128,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 3 (p. 9 per audit)",
+      "conditions": {
+        "run": 3748
+      },
+      "verified": true,
+      "verified_note": "Value and uncertainty checked against the OSTI open copy, Table 3. Balakumar & Chou Table 2 lists the same onsets in cm (84, 36, 25, 68, 68)."
+    },
+    {
+      "id": "3748/N_onset/marineau",
+      "quantity": "n_factor_at_onset",
+      "value": 3.7,
+      "units": "1",
+      "uncertainty": 0.9,
+      "provenance": "DIRECT",
+      "source": "marineau2014",
+      "locator": "Table 4",
+      "conditions": {
+        "run": 3748
+      },
+      "verified": true,
+      "verified_note": "Checked against the OSTI open copy, Table 4.",
+      "note": "Computed (STABL) N factor at the measured start of transition; the uncertainty is the tabulated one."
+    },
+    {
+      "id": "3748/N_onset/balakumar_pse",
+      "quantity": "n_factor_at_onset",
+      "value": 3,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 2",
+      "conditions": {
+        "run": 3748
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "PSE N factor at the measured onset."
+    },
+    {
+      "id": "3748/receptivity_coefficient",
+      "quantity": "receptivity_coefficient",
+      "value": 1.5,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Sec. IV(c) text; definition Eq. (9)",
+      "conditions": {
+        "run": 3748
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy. The text says \"about\".",
+      "note": "Wall-pressure amplitude at the neutral point divided by the freestream acoustic pressure amplitude (Eq. 9). Approximate values."
+    },
+    {
+      "id": "3748/predicted_onset/threshold_0.1",
+      "quantity": "predicted_onset_surface_distance",
+      "value": 90,
+      "units": "cm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 2",
+      "conditions": {
+        "run": 3748,
+        "threshold_prms_over_ps": 0.1
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "Prediction, not a measurement. The threshold was chosen using these same sharp-cone runs."
+    },
+    {
+      "id": "3748/predicted_onset/threshold_0.2",
+      "quantity": "predicted_onset_surface_distance",
+      "value": 93,
+      "units": "cm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Table 2",
+      "conditions": {
+        "run": 3748,
+        "threshold_prms_over_ps": 0.2
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "Prediction, not a measurement. The threshold was chosen using these same sharp-cone runs."
+    },
+    {
+      "id": "freestream_psd_fit/C",
+      "quantity": "freestream_psd_fit_coefficient",
+      "value": 126500000,
+      "units": "unstated",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "balakumar2018",
+      "locator": "Eq. (7)",
+      "conditions": {
+        "form": "PSD = C f^-3.5"
+      },
+      "verified": true,
+      "verified_note": "Checked against the PMC open copy.",
+      "note": "High-frequency fit to pitot-probe (not freestream static) pressure spectra, Fig. 1. The normalisation and units of C are not stated; Eq. (7) writes the PSD per Hz."
+    }
+  ]
+}

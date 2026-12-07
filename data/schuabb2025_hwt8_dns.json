@@ -1,0 +1,712 @@
+{
+  "schema_version": 1,
+  "id": "schuabb2025_hwt8_dns",
+  "title": "Sandia HWT-8, Mach 8, 7-deg cone: DNS with tunnel noise (Schuabb et al. 2025)",
+  "facility": "Sandia Hypersonic Wind Tunnel, Mach 8 (conventional, noisy)",
+  "gas": "nitrogen",
+  "model": "7-deg half-angle cone; DNS nose radius 0.5 mm and length 0.56 m; experimental model nose radius 0.05 mm and length 0.517 m",
+  "description": "Flow conditions, linear N factors and DNS wall-pressure amplitudes from Schuabb et al. (2025). Table 1 is an image in the journal HTML, so its transcription was not re-checked here.",
+  "definitions": {
+    "transition_onset": "DNS: x location of the peak wall-pressure fluctuation p'_w.",
+    "amplitude_normalisation": "Wall-pressure amplitudes are normalised by p_inf,2, the pressure just behind the shock (Table 1)."
+  },
+  "sources": {
+    "schuabb2025": {
+      "citation": "Schuabb, M., et al., Journal of Fluid Mechanics 1017, A33, 2025 (open access, CC-BY)",
+      "doi": "10.1017/jfm.2025.369",
+      "url": "https://doi.org/10.1017/jfm.2025.369"
+    }
+  },
+  "records": [
+    {
+      "id": "table1/M1",
+      "quantity": "freestream_mach",
+      "value": 8.08,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Table 1",
+      "conditions": {
+        "station": "pre-shock"
+      },
+      "verified": false
+    },
+    {
+      "id": "table1/p1",
+      "quantity": "freestream_pressure",
+      "value": 448.8,
+      "units": "Pa",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Table 1",
+      "conditions": {
+        "station": "pre-shock"
+      },
+      "verified": false
+    },
+    {
+      "id": "table1/T1",
+      "quantity": "freestream_temperature",
+      "value": 43.9,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Table 1",
+      "conditions": {
+        "station": "pre-shock"
+      },
+      "verified": false
+    },
+    {
+      "id": "table1/Re_unit",
+      "quantity": "unit_reynolds_number",
+      "value": 12.2,
+      "units": "1e6/m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Table 1",
+      "conditions": {
+        "station": "pre-shock"
+      },
+      "verified": false
+    },
+    {
+      "id": "table1/M2",
+      "quantity": "post_shock_mach",
+      "value": 7.07,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Table 1",
+      "conditions": {
+        "station": "just behind the oblique shock"
+      },
+      "verified": false,
+      "note": "State just behind the shock, not the cone surface (tests/test_meanflow.py reproduces it with oblique-shock relations at 10.27 deg)."
+    },
+    {
+      "id": "table1/p2",
+      "quantity": "post_shock_pressure",
+      "value": 1010.02,
+      "units": "Pa",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Table 1",
+      "conditions": {
+        "station": "just behind the oblique shock"
+      },
+      "verified": false,
+      "note": "p_inf,2: the normalising pressure for the DNS amplitudes (Fig. 14)."
+    },
+    {
+      "id": "table1/T2",
+      "quantity": "post_shock_temperature",
+      "value": 56.14,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Table 1",
+      "conditions": {
+        "station": "just behind the oblique shock"
+      },
+      "verified": false
+    },
+    {
+      "id": "table1/Tw",
+      "quantity": "wall_temperature",
+      "value": 298,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Table 1",
+      "verified": false
+    },
+    {
+      "id": "text/P0",
+      "quantity": "stagnation_pressure",
+      "value": 4692,
+      "units": "kPa",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Sec. 2 text (\"P0 ≈ 4692 kPa\")",
+      "verified": true,
+      "verified_note": "Checked against the open journal HTML (Cambridge Core).",
+      "note": "Approximate."
+    },
+    {
+      "id": "text/T0",
+      "quantity": "stagnation_temperature",
+      "value": 617,
+      "units": "K",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Sec. 2 text (\"T0 ≈ 617 K\")",
+      "verified": true,
+      "verified_note": "Checked against the open journal HTML (Cambridge Core).",
+      "note": "Approximate."
+    },
+    {
+      "id": "text/shock_angle",
+      "quantity": "shock_angle",
+      "value": 10.27,
+      "units": "deg",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Sec. 2.2 text",
+      "verified": true,
+      "verified_note": "Checked against the open journal HTML (Cambridge Core)."
+    },
+    {
+      "id": "text/nose_radius_dns",
+      "quantity": "nose_radius",
+      "value": 0.5,
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Sec. 2 text",
+      "conditions": {
+        "case": "DNS"
+      },
+      "verified": true,
+      "verified_note": "Checked against the open journal HTML (Cambridge Core)."
+    },
+    {
+      "id": "text/nose_radius_experiment",
+      "quantity": "nose_radius",
+      "value": 0.05,
+      "units": "mm",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Sec. 2 text",
+      "conditions": {
+        "case": "HWT-8 experiment"
+      },
+      "verified": true,
+      "verified_note": "Checked against the open journal HTML (Cambridge Core)."
+    },
+    {
+      "id": "text/cone_length_dns",
+      "quantity": "cone_length",
+      "value": 0.56,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Sec. 2 text",
+      "conditions": {
+        "case": "DNS"
+      },
+      "verified": true,
+      "verified_note": "Checked against the open journal HTML (Cambridge Core). The experimental model is 0.517 m."
+    },
+    {
+      "id": "text/cone_length_experiment",
+      "quantity": "cone_length",
+      "value": 0.517,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Sec. 2 text",
+      "conditions": {
+        "case": "HWT-8 experiment"
+      },
+      "verified": true,
+      "verified_note": "Checked against the open journal HTML (Cambridge Core)."
+    },
+    {
+      "id": "fig4/peak_N/f300/Rn0.5",
+      "quantity": "peak_n_factor",
+      "value": 7.65,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.5
+      },
+      "verified": false,
+      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+    },
+    {
+      "id": "fig4/peak_N_location/f300/Rn0.5",
+      "quantity": "peak_n_factor_location",
+      "value": 0.36,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.01,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.5
+      },
+      "verified": false,
+      "note": "Read off a flat curve maximum."
+    },
+    {
+      "id": "fig4/peak_N/f300/Rn0.05",
+      "quantity": "peak_n_factor",
+      "value": 7.75,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.05
+      },
+      "verified": false,
+      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+    },
+    {
+      "id": "fig4/peak_N_location/f300/Rn0.05",
+      "quantity": "peak_n_factor_location",
+      "value": 0.35,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.01,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.05
+      },
+      "verified": false,
+      "note": "Read off a flat curve maximum."
+    },
+    {
+      "id": "fig4/peak_N/f350/Rn0.5",
+      "quantity": "peak_n_factor",
+      "value": 6.05,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 350,
+        "nose_radius_mm": 0.5
+      },
+      "verified": false,
+      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+    },
+    {
+      "id": "fig4/peak_N_location/f350/Rn0.5",
+      "quantity": "peak_n_factor_location",
+      "value": 0.25,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.01,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 350,
+        "nose_radius_mm": 0.5
+      },
+      "verified": false,
+      "note": "Read off a flat curve maximum."
+    },
+    {
+      "id": "fig4/peak_N/f350/Rn0.05",
+      "quantity": "peak_n_factor",
+      "value": 6.45,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 350,
+        "nose_radius_mm": 0.05
+      },
+      "verified": false,
+      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+    },
+    {
+      "id": "fig4/peak_N_location/f350/Rn0.05",
+      "quantity": "peak_n_factor_location",
+      "value": 0.25,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.01,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 350,
+        "nose_radius_mm": 0.05
+      },
+      "verified": false,
+      "note": "Read off a flat curve maximum."
+    },
+    {
+      "id": "fig4/peak_N/f400/Rn0.5",
+      "quantity": "peak_n_factor",
+      "value": 4.8,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 400,
+        "nose_radius_mm": 0.5
+      },
+      "verified": false,
+      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+    },
+    {
+      "id": "fig4/peak_N_location/f400/Rn0.5",
+      "quantity": "peak_n_factor_location",
+      "value": 0.18,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.01,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 400,
+        "nose_radius_mm": 0.5
+      },
+      "verified": false,
+      "note": "Read off a flat curve maximum."
+    },
+    {
+      "id": "fig4/peak_N/f400/Rn0.05",
+      "quantity": "peak_n_factor",
+      "value": 5.4,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 400,
+        "nose_radius_mm": 0.05
+      },
+      "verified": false,
+      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+    },
+    {
+      "id": "fig4/peak_N_location/f400/Rn0.05",
+      "quantity": "peak_n_factor_location",
+      "value": 0.19,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.01,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 400,
+        "nose_radius_mm": 0.05
+      },
+      "verified": false,
+      "note": "Read off a flat curve maximum."
+    },
+    {
+      "id": "fig4/peak_N/f450/Rn0.5",
+      "quantity": "peak_n_factor",
+      "value": 3.75,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 450,
+        "nose_radius_mm": 0.5
+      },
+      "verified": false,
+      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+    },
+    {
+      "id": "fig4/peak_N_location/f450/Rn0.5",
+      "quantity": "peak_n_factor_location",
+      "value": 0.135,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.01,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 450,
+        "nose_radius_mm": 0.5
+      },
+      "verified": false,
+      "note": "Read off a flat curve maximum."
+    },
+    {
+      "id": "fig4/peak_N/f450/Rn0.05",
+      "quantity": "peak_n_factor",
+      "value": 4.65,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 450,
+        "nose_radius_mm": 0.05
+      },
+      "verified": false,
+      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+    },
+    {
+      "id": "fig4/peak_N_location/f450/Rn0.05",
+      "quantity": "peak_n_factor_location",
+      "value": 0.15,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.01,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 450,
+        "nose_radius_mm": 0.05
+      },
+      "verified": false,
+      "note": "Read off a flat curve maximum."
+    },
+    {
+      "id": "fig4/peak_N/f500/Rn0.5",
+      "quantity": "peak_n_factor",
+      "value": 2.9,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 500,
+        "nose_radius_mm": 0.5
+      },
+      "verified": false,
+      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+    },
+    {
+      "id": "fig4/peak_N_location/f500/Rn0.5",
+      "quantity": "peak_n_factor_location",
+      "value": 0.1,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.01,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 500,
+        "nose_radius_mm": 0.5
+      },
+      "verified": false,
+      "note": "Read off a flat curve maximum."
+    },
+    {
+      "id": "fig4/peak_N/f500/Rn0.05",
+      "quantity": "peak_n_factor",
+      "value": 3.95,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 500,
+        "nose_radius_mm": 0.05
+      },
+      "verified": false,
+      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+    },
+    {
+      "id": "fig4/peak_N_location/f500/Rn0.05",
+      "quantity": "peak_n_factor_location",
+      "value": 0.105,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.01,
+      "source": "schuabb2025",
+      "locator": "Fig. 4",
+      "conditions": {
+        "f_kHz": 500,
+        "nose_radius_mm": 0.05
+      },
+      "verified": false,
+      "note": "Read off a flat curve maximum."
+    },
+    {
+      "id": "sec3.3/N_at_xtr/Rn0.05",
+      "quantity": "n_factor_at_onset",
+      "value": 7.14,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Sec. 3.3 text",
+      "conditions": {
+        "nose_radius_mm": 0.05,
+        "x_m": 0.275
+      },
+      "verified": true,
+      "verified_note": "Checked against the open journal HTML (Cambridge Core)."
+    },
+    {
+      "id": "sec3.3/N_at_xtr/Rn0.5",
+      "quantity": "n_factor_at_onset",
+      "value": 7,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Sec. 3.3 text",
+      "conditions": {
+        "nose_radius_mm": 0.5,
+        "x_m": 0.275
+      },
+      "verified": true,
+      "verified_note": "Checked against the open journal HTML (Cambridge Core)."
+    },
+    {
+      "id": "dns/x_tr",
+      "quantity": "transition_onset_x",
+      "value": 0.275,
+      "units": "m",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Sec. 3 (location of peak wall-pressure fluctuation)",
+      "verified": false,
+      "note": "DNS transition location, defined by the peak of p'_w."
+    },
+    {
+      "id": "fig14/A_max/raw",
+      "quantity": "peak_wall_pressure_amplitude",
+      "value": 39,
+      "units": "%",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": null,
+      "source": "schuabb2025",
+      "locator": "Fig. 14",
+      "conditions": {
+        "averaging": "none"
+      },
+      "verified": false,
+      "note": "Normalised by p_inf,2 (post-shock, 1010.02 Pa). Read-off uncertainty not quantified."
+    },
+    {
+      "id": "fig14/A_max/sensor_averaged",
+      "quantity": "peak_wall_pressure_amplitude",
+      "value": null,
+      "range": [
+        32,
+        33
+      ],
+      "units": "%",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": null,
+      "source": "schuabb2025",
+      "locator": "Fig. 14",
+      "conditions": {
+        "averaging": "sensor area, 0.98 mm"
+      },
+      "verified": false,
+      "note": "Normalised by p_inf,2. Read-off uncertainty not quantified."
+    },
+    {
+      "id": "fig14/A0/raw",
+      "quantity": "initial_wall_pressure_amplitude",
+      "value": 0.039,
+      "units": "%",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": null,
+      "source": "schuabb2025",
+      "locator": "Fig. 14",
+      "conditions": {
+        "averaging": "none"
+      },
+      "verified": false,
+      "note": "Normalised by p_inf,2. Read-off uncertainty not quantified."
+    },
+    {
+      "id": "fig14/A0/sensor_averaged",
+      "quantity": "initial_wall_pressure_amplitude",
+      "value": 0.033,
+      "units": "%",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": null,
+      "source": "schuabb2025",
+      "locator": "Fig. 14",
+      "conditions": {
+        "averaging": "sensor area, 0.98 mm"
+      },
+      "verified": false,
+      "note": "Normalised by p_inf,2. Read-off uncertainty not quantified."
+    },
+    {
+      "id": "sec3.2/freestream_prms",
+      "quantity": "freestream_rms_pressure_ratio",
+      "value": 0.04,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Sec. 3.2 text; Fig. 10",
+      "conditions": {
+        "station": "pre-shock"
+      },
+      "verified": true,
+      "verified_note": "Checked against the open journal HTML (Cambridge Core).",
+      "note": "(p'rms)inf,1 / p_inf,1 ≈ 0.04; the paper calls it consistent with the 3-5% HWT-8 noise level."
+    },
+    {
+      "id": "sec3.2/wall_to_freestream_prms",
+      "quantity": "wall_to_freestream_rms_ratio",
+      "value": 2,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIRECT",
+      "source": "schuabb2025",
+      "locator": "Sec. 3.2 text; Fig. 10",
+      "verified": true,
+      "verified_note": "Checked against the open journal HTML (Cambridge Core).",
+      "note": "(p'rms)w / (p'rms)inf,1 ≈ 2. Approximate."
+    }
+  ]
+}
