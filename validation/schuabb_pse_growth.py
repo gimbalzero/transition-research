@@ -1,4 +1,4 @@
-"""Compare matched-station growth and estimate a published DNS reference amplitude."""
+"""Compare relative growth, inferred reference and seeded pressure with Schuabb DNS."""
 
 import argparse
 import json
@@ -42,6 +42,30 @@ def pressure_reference(dataset):
     print(f"Median {np.median(references):.2e}; range {min(references):.2e} to {max(references):.2e}")
 
 
+def seeded_pressure(dataset, pse_curve, lst_curve):
+    """Use the first Fig. 3(b) reading as the only amplitude input."""
+    points = sorted(data.select(dataset, "wall_pressure_amplitude_over_p_inf1",
+                                f_kHz=300, nose_radius_mm=0.5),
+                    key=lambda point: point["conditions"]["x_m"])
+    x = np.array([point["conditions"]["x_m"] for point in points])
+    dns = np.array([point["value"] for point in points])
+    predictions = []
+    for method, curve, key in (("PSE", pse_curve, "N_pw"), ("LST", lst_curve, "N")):
+        stations = np.asarray(curve["x"])
+        values = np.asarray(curve[key], dtype=float)
+        finite = np.isfinite(values)
+        if not stations[finite][0] <= x[0] < x[-1] <= stations[finite][-1]:
+            raise ValueError(f"{method} curve does not cover the seeded pressure comparison")
+        n = np.interp(x, stations[finite], values[finite])
+        predictions.append(dns[0] * np.exp(n - n[0]))
+
+    print(f"\n300 kHz pressure propagation from x={x[0]:.3f} m; seed A/p_inf,1={dns[0]:.4g}")
+    print("x (m)      DNS       PSE       LST       PSE/DNS   LST/DNS")
+    for station, measured, pse, lst in zip(x[1:], dns[1:], predictions[0][1:], predictions[1][1:]):
+        print(f"{station:.3f}   {measured:8.3e} {pse:8.3e} {lst:8.3e}  "
+              f"{pse / measured:7.3f}   {lst / measured:7.3f}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=data.DATA_DIR / "schuabb2025_hwt8_dns.json")
@@ -53,6 +77,8 @@ def main():
     curves = json.loads((HERE / "schuabb_pse_nfactor.json").read_text())["results"]
     growth_comparison(dataset, curves)
     pressure_reference(dataset)
+    lst = json.loads((HERE / "schuabb_nfactor.json").read_text())["results"]
+    seeded_pressure(dataset, curves["300"]["curved"]["curve"], lst["300"])
 
 
 if __name__ == "__main__":

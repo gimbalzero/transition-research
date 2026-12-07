@@ -221,3 +221,21 @@ $A_{ref}/p_{\infty,1} = (|p'_w|/p_{\infty,1})\exp(-N)$ with median
 reference selection rule or equivalent absolute wall-pressure curves for
 the **0.05 mm** linear-forcing case. Its absolute reference is still
 unresolved.
+
+### Propagation from a specified wall-pressure amplitude
+
+The same script uses the first digitized Fig. 3(b) point, at x = 0.180 m,
+as an input. Its amplitude is 1.29 × 10⁻⁴ relative to the upstream static
+pressure. For each of the six downstream points, it predicts that seed
+multiplied by the exponential of the change in the archived N curve between
+the two stations. This calculation uses the sharp-cone LST and PSE curves
+to compare against the published 300 kHz, 0.5 mm nose-radius DNS.
+
+Across the six downstream points, PSE is 1–23% high and parallel LST is
+5–39% high. At x = 0.295 m, the predicted pressure ratios are 0.0262
+(PSE) and 0.0296 (LST), compared with 0.0213 in the DNS. All six seeded
+PSE estimates are within the project's factor-of-1.5 amplitude budget
+on this case. The DNS provides the seed, while receptivity must establish
+that seed from incident disturbances. The comparison uses one frequency
+and approximate plot readings, with different nose geometries in the
+model and reference.
