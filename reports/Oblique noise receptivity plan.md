@@ -113,3 +113,129 @@ Oxford HDT angle effects (Ceruzzi et al., AIAA 2024-2187; needs calibrated FLDI)
 
   Against the pre-set ±0.5 band this is a **narrow miss**: 3 of 5 frequencies pass, and 300 and 350 kHz miss by 0.05–0.06. The offset has a consistent sign, and the peaks sit about 15% further downstream, i.e. the most-amplified frequency at a given x is about 10–15% higher than in the DNS. That pattern points to nonparallel effects (PSE vs parallel LST) and possibly transverse curvature, both absent from this model. Peak locations were read off flat curve maxima and are uncertain by a few centimetres.
 - **Consequence:** a 0.5 error in N is a 1.65× error in amplitude, which is beyond the 1.5× budget for Step 2. **Next: linear PSE on the same mean flow.** It is needed for the absolute-amplitude chain anyway. Then rerun this comparison.
+
+### Linear PSE (2026-11-30)
+
+- **Model** (`hyptran.cone_meanflow`, `hyptran.pse`). The mean flow is nonparallel and built from the same similarity profile. U and T vary in eta = y/L(x), and all their x-derivatives are analytic. V comes from boundary-layer continuity with the Mangler factor taken at the wall radius, and tends to -y/x outside the layer, which is the conical-flow value. V is tapered to zero above 4 y99, for a reason given below. The PSE operator is derived symbolically from the same Navier–Stokes equations as the LST, written in body-fitted axisymmetric coordinates with r = x sin θc + y cos θc. All transverse-curvature terms are exact for axisymmetric (n = 0) modes. The parabolisation drops qhat_xx, qhat_xy and dα/dx. The march is implicit Euler with dp/dx kept, dx > 1/α_r (no violations in any production run), and the normalisation ∫qhat^H qhat_x dy = 0 with α iteration.
+- **Verification** (`tests/test_pse.py`). The metric terms equal Cartesian Navier–Stokes for an axisymmetric field with swirl to 1e-12; the test fails if the curvature terms are removed or their sign is flipped. In the parallel limit (frozen profile, V = 0, no curvature) the PSE operator equals lst.py's to 2e-16. A march started from the LST mode keeps α within 1e-13, and a start perturbed by 0.2% relaxes back to it.
+- **Two numerical pitfalls found and fixed.**
+  1. Storing qhat at fixed eta adds -(y/2x)∂/∂y to the qhat_x term. That acts as inflow through the top boundary and supports a spurious mode trapped at y_max, which grows at α_i·L ≈ -0.03. The x-difference is now taken at fixed y, by spectrally interpolating the previous station onto the current grid.
+  2. The physical far-field V ≈ -y/x does the same, which is why V is tapered. Moving the taper between 3 and 6 y99 changes peak N by < 0.004.
+- **Start location matters.** At the production inlet, the PSE wall-pressure minimum is upstream of the parallel branch I x_I. The follow-up below checks its sensitivity to the inlet. Starting the march at x_I, the obvious choice, loses 0.75 in N at 400 kHz. Production runs start at 0.4 x_I and count N from the PSE amplitude minimum. At 400 kHz, a start at 0.3 x_I changes N by +0.005.
+- **Convergence at 400 kHz** (`validation/schuabb_pse_convergence.py`).
+  - Changing N from 80 to 140, y_max from 10 to 20 y99, or the V taper from 3 to 6 y99 moves N by ≤ 0.014.
+  - Implicit Euler is first order and converges slowly. With dp/dx kept, peak N is 4.68, 5.10, 5.40 and 5.55 at dx = 4, 2, 1 and 0.5 mm. Richardson extrapolation gives 5.70.
+  - With dp/dx dropped, it is 5.34, 5.49 and 5.57 at 1, 0.5 and 0.25 mm, which extrapolates to 5.65.
+  - Production values are extrapolated from 1.2 and 0.6 mm; 0.6 mm is the smallest step allowed at 300 kHz. The discretisation uncertainty is about ±0.05.
+- **Cone N-factors, PSE vs Schuabb Fig. 4** (`validation/schuabb_pse_nfactor.py`). Peak N is from wall pressure, extrapolated. The pre-set criterion is ±0.3 at all five frequencies.
+
+| f (kHz) | PSE (curvature) | PSE − ref | Fig. 4, Rn = 0.05 mm | LST | PSE − LST | PSE planar | dp/dx dropped | max-\|u\| / energy N |
+|---|---|---|---|---|---|---|---|---|
+| 300 | 8.12 @ 0.379 m | **+0.37** | 7.75 @ ~0.35 | 7.20 @ 0.415 | +0.92 | 8.71 @ 0.398 | 8.06 | 7.22 / 7.95 |
+| 350 | 6.73 @ 0.264 | +0.28 | 6.45 @ ~0.25 | 5.89 @ 0.300 | +0.83 | 7.29 @ 0.279 | 6.67 | 5.87 / 6.53 |
+| 400 | 5.70 @ 0.192 | +0.30 | 5.4 @ ~0.19 | 4.92 @ 0.225 | +0.77 | 6.23 @ 0.204 | 5.64 | 4.87 / 5.46 |
+| 450 | 4.90 @ 0.145 | +0.25 | 4.65 @ ~0.15 | 4.18 @ 0.175 | +0.73 | 5.42 @ 0.153 | 4.86 | 4.12 / 4.63 |
+| 500 | 4.27 @ 0.113 | **+0.32** | 3.95 @ ~0.105 | 3.59 @ 0.140 | +0.68 | 4.78 @ 0.119 | 4.24 | 3.53 / 3.97 |
+
+  The unextrapolated values at dx = 0.6 mm are 8.00, 6.58, 5.52, 4.70 and 4.05.
+- **Outcome: FAIL against the pre-set ±0.3 band, narrowly.** Three of five frequencies pass. 300 kHz misses by 0.07 and 500 kHz by 0.02, and 400 kHz sits on the edge at +0.30. The sign of the error has flipped: LST was 0.36–0.56 low, while PSE is 0.25–0.37 high. The mean absolute error falls from 0.48 to 0.30.
+- **Peak locations now agree with the DNS.** PSE peaks sit 0.00–0.03 m from Fig. 4, against 0.025–0.065 m for LST. That supports nonparallel effects as the cause of the LST location shift.
+- **Where the change from LST comes from.** Compared with LST, nonparallel growth (planar PSE) adds +1.2 to +1.5 in N. About half of that comes from growth upstream of the parallel branch I. Transverse curvature then removes 0.51–0.59.
+- **Possible explanations for the remaining overshoot, not tested here.**
+  - Our mean flow is a sharp cone. Fig. 4's Rn = 0.5 mm curve lies 0.1–1.05 below Rn = 0.05 mm, so even 0.05 mm of bluntness may reduce N slightly relative to a sharp tip.
+  - The DNS N-factor may be referenced differently. If it is referenced to a downstream station rather than the amplitude minimum, it would be lower.
+  - The similarity mean flow omits viscous–inviscid interaction and the shock layer.
+  - Digitising error is ±0.1.
+- **Consequence for the amplitude chain.** PSE meets the "N within about 0.3" requirement in mean error (0.30), but not at every frequency. The error is now a consistent +0.3 rather than -0.5, i.e. a factor of about 1.35 in amplitude, inside Step 2's 1.5× budget. Before Step 2 relies on absolute N, the next check is a blunt-tip or DNS mean flow, or the Rn = 0.05 mm reference definition.
+
+### Follow-up on the 300 and 500 kHz PSE peaks
+
+The amplitude minimum used to set N = 0 can move with the inlet of the PSE
+march. It should not be treated as a physical neutral point without an inlet
+sensitivity check. The [peak audit](../validation/schuabb_pse_peak_audit.py)
+varies the inlet independently of the marching step and reports both the
+minimum-referenced peak and the peak measured from the parallel branch I.
+The latter is a diagnostic with a fixed reference across runs.
+
+At dx = 0.6 mm with the streamwise pressure gradient retained, moving the
+inlet from 0.3 to 0.6 times x_I changes the minimum-referenced peak by
+0.279 N at 300 kHz and 0.083 N at 500 kHz. With the reference fixed at x_I,
+the ranges drop to 0.001 and 0.008 N, respectively. The two definitions
+measure different intervals. In particular, the lower fixed-station values
+cannot be substituted into the original peak-N comparison.
+
+As a separate check, compare the **change** in N over the same interval in
+PSE and DNS. This difference cancels the choice of the N = 0 reference. The
+DNS values below are approximate readings of the dashed curves in
+[Schuabb et al., Fig. 4(b)](https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/hypersonic-boundarylayer-transition-over-a-circular-cone-in-a-mach-8-digital-wind-tunnel/CE1CAA5174C271E43F1B80E8664926CA).
+The PSE values interpolate the saved curved, 0.6 mm march.
+
+| Frequency (kHz) | Interval (m) | DNS ΔN | PSE ΔN |
+|---|---|---:|---:|
+| 300 | 0.200–0.345 | ~4.54 | 4.65 |
+| 500 | 0.060–0.116 | ~2.96 | 2.94 |
+
+The figure readings used the coloured dashed-line centres and the labelled
+axis ticks in the publisher's Fig. 4 raster. The 500 kHz dashed peak is near
+0.116 m, close to the PSE peak near 0.113 m. The 300 kHz peak is broad and
+overlaps the solid trace in places. These readings help interpret the
+comparison without changing the stored peak-N targets.
+
+With the streamwise pressure gradient suppressed for the fine-step
+cross-check, Richardson extrapolation gives 8.057 and 8.058 at 300 kHz
+from the 0.6/0.3 mm and 0.3/0.15 mm pairs, respectively. At 500 kHz it
+gives 4.237 and 4.243. Further step refinement in this cross-check changes
+the extrapolated peaks by less than 0.01 N. The production comparison uses
+the retained-gradient formulation and still misses its ±0.3 band. The
+interval comparison supports the downstream growth calculation, while the
+absolute peak comparison still needs the reference used for the published
+DNS curves. The full audit has no marching warnings or step-limit violations.
+
+Reproduce with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python validation/schuabb_pse_peak_audit.py`.
+
+### Matched growth across all five frequencies
+
+Run `python validation/schuabb_pse_growth.py` to compare matched-station
+growth and reconstruct a DNS reference amplitude from the published plots.
+The digitized inputs, trace identities, pixel positions and read-off
+uncertainties are in [the Schuabb validation dataset](../data/schuabb2025_hwt8_dns.json).
+The matched intervals use visible centres of the Fig. 4(b) dashed traces.
+
+| Frequency (kHz) | Interval (m) | DNS ΔN | PSE ΔN | PSE − DNS |
+|---|---|---:|---:|---:|
+| 300 | 0.2009–0.3450 | 4.44 | 4.60 | +0.16 |
+| 350 | 0.1460–0.2200 | 3.53 | 3.58 | +0.05 |
+| 400 | 0.1140–0.1699 | 2.85 | 2.81 | −0.04 |
+| 450 | 0.0901–0.1349 | 2.46 | 2.35 | −0.11 |
+| 500 | 0.0601–0.1170 | 2.96 | 2.94 | −0.02 |
+
+These are differences along the archived 0.6 mm PSE curves. The
+matched-interval check is relative and cancels any constant offset in N.
+The original absolute peak-N comparison still applies separately.
+
+For the **300 kHz, 0.5 mm** DNS, Fig. 3(b) gives the wall-pressure modulus
+divided by upstream pressure and Fig. 4(a) gives N. Combining the two at
+seven stations gives an inferred reference amplitude
+$A_{ref}/p_{\infty,1} = (|p'_w|/p_{\infty,1})\exp(-N)$ with median
+**1.39 × 10⁻⁵** and range **1.36–1.53 × 10⁻⁵**. The plotted traces overlap in places, which limits the precision of this estimate. The paper does not give the
+reference selection rule or equivalent absolute wall-pressure curves for
+the **0.05 mm** linear-forcing case. Its absolute reference is still
+unresolved.
+
+### Propagation from a specified wall-pressure amplitude
+
+The same script uses the first digitized Fig. 3(b) point, at x = 0.180 m,
+as an input. Its amplitude is 1.29 × 10⁻⁴ relative to the upstream static
+pressure. For each of the six downstream points, it predicts that seed
+multiplied by the exponential of the change in the archived N curve between
+the two stations. This calculation uses the sharp-cone LST and PSE curves
+to compare against the published 300 kHz, 0.5 mm nose-radius DNS.
+
+Across the six downstream points, PSE is 1–23% high and parallel LST is
+5–39% high. At x = 0.295 m, the predicted pressure ratios are 0.0262
+(PSE) and 0.0296 (LST), compared with 0.0213 in the DNS. All six seeded
+PSE estimates are within the project's factor-of-1.5 amplitude budget
+on this case. The DNS provides the seed, while receptivity must establish
+that seed from incident disturbances. The comparison uses one frequency
+and approximate plot readings, with different nose geometries in the
+model and reference.
