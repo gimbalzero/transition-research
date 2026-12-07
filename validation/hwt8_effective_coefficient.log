@@ -1,0 +1,32 @@
+1. Planar tone, 300 kHz, Rn = 0.5 mm (Fig. 3b modulus / exp(N, Fig. 4a))
+   x = 0.180 m: |p_w|/p1 = 1.290e-04, N = 2.23 -> at N=0: 1.387e-05
+   x = 0.200 m: |p_w|/p1 = 3.501e-04, N = 3.13 -> at N=0: 1.531e-05
+   x = 0.220 m: |p_w|/p1 = 1.096e-03, N = 4.28 -> at N=0: 1.517e-05
+   x = 0.240 m: |p_w|/p1 = 3.260e-03, N = 5.48 -> at N=0: 1.359e-05
+   x = 0.260 m: |p_w|/p1 = 8.496e-03, N = 6.44 -> at N=0: 1.356e-05
+   x = 0.280 m: |p_w|/p1 = 1.614e-02, N = 7.06 -> at N=0: 1.386e-05
+   x = 0.295 m: |p_w|/p1 = 2.125e-02, N = 7.34 -> at N=0: 1.379e-05
+   mean 1.417e-05 (spread 12%); incident A_p/p1 = 7.130e-06
+   C_planar = 1.99  (if Fig. 3b plots the physical peak instead of the Fourier modulus: 0.99)
+
+2. Tunnel-noise DNS: A0 on the same reference
+   A_max = 39% p2, N(x_tr) = 7 -> A0 = 3.556e-04 p2 (Fig. 14 reads 3.900e-04)
+   in p1 units: 8.004e-04 - 8.777e-04
+
+3. Growth-selected band at x_tr (linear PSE, full model)
+   225 kHz: x_I = 0.242 m, N(x_tr) - N(x_I) = 0.52
+   250 kHz: x_I = 0.196 m, N(x_tr) - N(x_I) = 2.22
+   275 kHz: x_I = 0.162 m, N(x_tr) - N(x_I) = 4.61
+   300 kHz: x_I = 0.136 m, N(x_tr) - N(x_I) = 6.26
+   325 kHz: x_I = 0.115 m, N(x_tr) - N(x_I) = 6.33
+   350 kHz: x_I = 0.099 m, N(x_tr) - N(x_I) = 5.82
+   375 kHz: x_I = 0.086 m, N(x_tr) - N(x_I) = 5.20
+   f* = 325 kHz, df_eff = 51 kHz (weight at the sweep ends 0.10)
+   Fig. 28 ordinate at f*: 0.0274 (read-off 0.0224-0.0324); variance fraction in df_eff 0.43% (0.35%-0.51%)
+   incident RMS in df_eff: 2.62e-03 p1 (2.37e-03-2.85e-03)
+
+4. C_eff = 0.32 (range 0.28-0.37 over A0 reading and spectrum read-off)
+   C_eff / C_planar = 0.161 (range 0.142-0.187; x2 if Fig. 3b plots peaks)
+   For comparison, the 300-500 kHz band (0.79% of variance) gives C_eff = 0.24
+
+5. Moving the reference to branch I (x_I = 0.136 m at 300 kHz) multiplies both coefficients by exp(N_4a(x_I)) ~ exp(0.83) = 2.29; their ratio is unchanged. (7 Fig. 4a records at 300 kHz in the dataset.)

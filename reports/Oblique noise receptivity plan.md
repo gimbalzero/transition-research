@@ -15,7 +15,7 @@ Secondary-instability receptivity, which was the original flagship, comes back o
    - **Tunnel 9:** Balakumar & Chou's spectrum is pitot (Fig. 1), and their 0.1–0.2 onset threshold came from the same sharp-cone runs it was used to predict.
    - **LaRC 20-inch:** the freestream measurements (Chou 2018) and the cone onset data (Leidy 2021, Rufer 2011) come from different tunnel entries.
 2. **Primary receptivity computed with planar waves is 10–100× too high** against measured cone amplitudes. At LaRC 20-inch the empirical coefficient is about 0.08 (range 0.03–0.3), against about 3 for a planar slow acoustic wave.
-3. **The Schuabb et al. (JFM 1017 A33, 2025) DNS with realistic oblique broadband tunnel noise reproduces measured HWT-8 amplitudes and onset.** Our inferred effective coefficient from it is about 0.22–0.37, against about 2.0 for a single planar wave in the same DNS. Both are on the Fig. 4 N-factor reference. The earlier values of 0.14–0.18 and 1–2.7 had no recorded derivation and were rechecked on 2026-12-07; see "Effective-coefficient recheck" below. So the gap is most likely a forcing-model effect (oblique, broadband, spread over angles), not missing physics. These are inferred values, good to about a factor of 2, with normalisation caveats.
+3. **The Schuabb et al. (JFM 1017 A33, 2025) DNS with realistic oblique broadband tunnel noise reproduces measured HWT-8 amplitudes and onset.** Our inferred effective coefficient from it is about 0.32 (0.28–0.37), against about 2.0 for a single planar wave in the same DNS. Both are on the Fig. 4 N-factor reference. The earlier values of 0.14–0.18 and 1–2.7 had no recorded derivation and were rechecked on 2026-12-07; see "Effective-coefficient recheck" below. So the gap is most likely a forcing-model effect (oblique, broadband, spread over angles), not missing physics. These are inferred values, good to about a factor of 2, with normalisation caveats.
 
 ## Evidence used
 
@@ -39,7 +39,7 @@ Secondary-instability receptivity, which was the original flagship, comes back o
 
 ### Step 2: mechanism test (go/no-go)
 - Linear receptivity of the cone to single slow acoustic waves, as a function of frequency and incidence angle. **Pass (reference-free):** reproduce the Sec. 2.3 DNS wall amplitude at 300 kHz, |p_w|/p∞,1 = 3.26e-3 at x = 0.24 m, for a tone coefficient of 3.2e-3 Pa (within the 1.5× budget). On the Fig. 4 reference this is C_planar ≈ 2.0 (1.0 if Fig. 3b plots peak rather than Fourier amplitude).
-- Use the Fig. 28 precursor-nozzle spectrum as the normalized frequency marginal of the incident field. Vary the wavevector direction distribution explicitly until the joint spectrum is available. **Go:** reproduce the linear amplitude A0·e^{N} downstream of branch I (equivalently C_eff ≈ 0.22–0.37 on the Fig. 4 reference, about 5–9× below planar, or 3–5× under the peak convention), and x_tr ≈ 0.275 m. **No-go:** no plausible angle distribution gets there.
+- Use the Fig. 28 precursor-nozzle spectrum as the normalized frequency marginal of the incident field. Vary the wavevector direction distribution explicitly until the joint spectrum is available. **Go:** reproduce the linear amplitude A0·e^{N} downstream of branch I (equivalently C_eff ≈ 0.28–0.37 on the Fig. 4 reference, about 5–7× below planar, or 3–3.5× under the peak convention), and x_tr ≈ 0.275 m. **No-go:** no plausible angle distribution gets there.
 
 #### HWT-8 forcing inputs
 
@@ -187,11 +187,14 @@ The incident tone is A_p/p∞,1 = 3.2e-3/448.8 = 7.13e-6, so **C_planar ≈ 2.0*
 
 **Tunnel noise.**
 - **A0.** A0 = 39%/e^{7.00} = 0.036% of p∞,2. Fig. 14 reads 0.039%. In p∞,1 units that is 8.0–8.8e-4.
-- **Incident band.** A0 is the dominant-frequency (≈300 kHz) amplitude extrapolated back, so the matching incident amplitude is the noise in the band the instability selects: Δf_eff = ∫e^{2(N(f)−N_max)}df at x_tr. Fig. 4(a) at x = 0.275 m gives N ≈ 7.0 (300 kHz) and 5.95 (350 kHz). A quadratic fit gives Δf_eff ≈ 55 kHz (40–70) around 300–320 kHz.
-- **Noise level in that band.** The Fig. 28 ordinate near 310 kHz is 0.032 (0.027–0.037), so the band holds 0.57% of the variance (0.35–0.84%). With (p′rms)∞,1 = 0.04 p∞,1 (Sec. 3.2), the incident RMS is 3.0e-3 p∞,1 (2.4–3.7e-3).
-- **Result: C_eff ≈ 0.28 (0.22–0.37). The ratio to planar is about 0.14 (0.11–0.18), or 0.28 if Fig. 3(b) plots peaks.**
-- **Band choice.** The 300–500 kHz band used before gives 0.23–0.25: the band matters less than expected, because the spectrum falls steeply above 300 kHz.
+- **Incident band.** A0 is the dominant-frequency amplitude extrapolated back, so the matching incident amplitude is the noise in the band the instability selects: Δf_eff = ∫e^{2(N(f)−N_max)}df at x_tr.
+  - A linear-PSE sweep (full model, 225–375 kHz) gives N(x_tr) − N(x_I) = 0.5, 2.2, 4.6, 6.3, 6.3, 5.8, 5.2.
+  - So **f\* ≈ 325 kHz and Δf_eff = 51 kHz.**
+  - Caveat: N is taken from each frequency's own branch I. The Fig. 4 offsets (0.7–0.8 at 300–350 kHz) are nearly flat in f, so this changes Δf_eff little.
+- **Noise level in that band.** The Fig. 28 ordinate at 325 kHz is 0.027 (0.022–0.032), so the band holds 0.43% of the variance (0.35–0.51%). With (p′rms)∞,1 = 0.04 p∞,1 (Sec. 3.2), the incident RMS is 2.6e-3 p∞,1 (2.4–2.9e-3).
+- **Result: C_eff = 0.32 (0.28–0.37). The ratio to planar is 0.16 (0.14–0.19), or 0.32 if Fig. 3(b) plots peaks.**
+- **Band choice.** The 300–500 kHz band used before gives 0.24. The band matters less than expected, because the spectrum falls steeply above 300 kHz.
 
-**Status: hand estimate.** `validation/hwt8_effective_coefficient.py` replaces the two-point Δf_eff with a linear-PSE sweep over 225–375 kHz. It has not yet been run: the session's command approval was unavailable when it was written.
+Source: `validation/hwt8_effective_coefficient.py` and `.log`. The PSE sweep is cached in `hwt8_effective_coefficient.json`. A hand estimate made before the sweep gave 0.28 (0.22–0.37).
 
-**Conclusion.** The forcing-model gap survives the recheck, but at about 5–9× (3–5× under the peak convention) rather than 10×. Step 2 is still a meaningful go/no-go: a plausible spread of incidence angles has to reduce the planar response by this factor. The go criterion is restated above in reference-free form, as linear wall amplitudes at downstream stations. That way it no longer depends on the Fig. 4 reference or on the coefficient convention.
+**Conclusion.** The forcing-model gap survives the recheck, but at about 5–7× (3–3.5× under the peak convention) rather than 10×. Step 2 is still a meaningful go/no-go: a plausible spread of incidence angles has to reduce the planar response by this factor. The go criterion is restated above in reference-free form, as linear wall amplitudes at downstream stations. That way it no longer depends on the Fig. 4 reference or on the coefficient convention.
