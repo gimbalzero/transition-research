@@ -113,3 +113,31 @@ Oxford HDT angle effects (Ceruzzi et al., AIAA 2024-2187; needs calibrated FLDI)
 
   Against the pre-set ±0.5 band this is a **narrow miss**: 3 of 5 frequencies pass, and 300 and 350 kHz miss by 0.05–0.06. The offset has a consistent sign, and the peaks sit about 15% further downstream, i.e. the most-amplified frequency at a given x is about 10–15% higher than in the DNS. That pattern points to nonparallel effects (PSE vs parallel LST) and possibly transverse curvature, both absent from this model. Peak locations were read off flat curve maxima and are uncertain by a few centimetres.
 - **Consequence:** a 0.5 error in N is a 1.65× error in amplitude, which is beyond the 1.5× budget for Step 2. **Next: linear PSE on the same mean flow.** It is needed for the absolute-amplitude chain anyway. Then rerun this comparison.
+
+## Step 1b: linear PSE (2026-12-07)
+
+`hyptran.pse`: linear PSE in cone-fitted coordinates. The operator is derived symbolically from the cylindrical Navier–Stokes equations and includes mean V, streamwise mean-flow gradients and transverse-curvature terms. It is truncated consistently at O(δ), with δ ~ 1/R ~ ∂/∂x ~ V. It uses the same mean flow as Step 1. Verification (`tests/test_pse.py`):
+- With the nonparallel terms off, the operator reproduces local LST to 1e-10.
+- On an x-independent mean flow, the march returns the LST eigenvalue to 1e-8.
+
+Two numerical fixes were needed:
+- **Far-field inflow condition.** Above a cone boundary layer the inviscid flow has V ≈ −y/x (inflow through the far-field boundary). Continuity then needs an inflow condition, so p′ = 0 is imposed there. Without it, the discrete operator has a spurious boundary mode whose growth rate rises with resolution (0.25, 0.48, 0.69 at N = 100, 150, 200).
+- **Branch-I referencing.** Upstream of the LST branch I, PSE wall pressure already grows. N is therefore measured from the LST branch-I point, so that it does not depend on where the march starts. Starting at 0.6 instead of 0.75 x_I changes the result by ≤0.03.
+
+Peak N(p_w) against Schuabb Fig. 4 (`validation/schuabb_pse.py`, `.log`):
+
+| f (kHz) | LST | PSE (full) | Fig. 4 Rn 0.05 | PSE − ref | x_peak LST | x_peak PSE | x_peak Fig. 4 |
+|---|---|---|---|---|---|---|---|
+| 300 | 7.20 | 7.11 | 7.75 | −0.64 | 0.414 | 0.380 | ~0.35 |
+| 350 | 5.89 | 5.83 | 6.45 | −0.62 | 0.296 | 0.264 | ~0.25 |
+| 400 | 4.92 | 4.89 | 5.40 | −0.51 | 0.223 | 0.193 | ~0.19 |
+| 450 | 4.18 | 4.17 | 4.65 | −0.48 | 0.173 | 0.145 | ~0.15 |
+| 500 | 3.59 | 3.62 | 3.95 | −0.33 | 0.136 | 0.114 | ~0.105 |
+
+- **Peak locations: fixed.** PSE moves the peaks 8–20% upstream, to within about 0.01–0.03 m of the DNS. That error was a nonparallel effect.
+- **Peak magnitudes: not fixed.** Nonparallel and curvature effects roughly cancel (within ±0.1 of LST), so the N offset of −0.3 to −0.6 remains. **Step 1 still misses its ±0.5 band** at 300–400 kHz. The hypothesis that PSE would close the gap is falsified for this mean flow.
+- **Partial models.** The variants with V from planar continuity behave at 300 kHz but diverge at 350 kHz and above (N > 15). Treat them as diagnostic only; they are not physical models.
+- **Remaining candidate causes**, in order:
+  1. The N definition used for Fig. 4. Is A0 taken at branch I, and is it wall pressure or another quantity? Using our amplitude-minimum definition instead adds +0.3–0.45, which would bring 4 of 5 frequencies inside the band. This must be resolved from the paper text before anything else.
+  2. The mean flow. Similarity theory against Navier–Stokes, the induced pressure gradient (χ ≈ 0.1–0.2 near branch I), and the 0.05 mm nose.
+- **Next:** read how Schuabb et al. define N in Fig. 4. If that does not explain the offset, solve a Navier–Stokes or boundary-layer mean flow with the viscous–inviscid interaction included.

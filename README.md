@@ -16,6 +16,8 @@ predicted. See `reports/Oblique noise receptivity plan.md` for the plan and evid
 | Compressible LST (pressure formulation, symbolic operator) | NASA TP-2858 Table I (M = 1e-5) | matches to ~1e-9 |
 | | NASA TP-2858 Table II (M = 4.5 oblique first mode) | omega_r to 7e-7, omega_i to 0.05% |
 | Cone N-factors (parallel LST) | Schuabb Fig. 4, peak N at 300-500 kHz | 0.36-0.56 below DNS/PSE (Rn = 0.05 mm); see validation/ |
+| Linear PSE (nonparallel + curvature) | Parallel limit = LST; x-independent flow = LST | 1e-10 / 1e-8 |
+| Cone N-factors (PSE) | Schuabb Fig. 4 | peak locations within ~0.01-0.03 m; peak N still 0.33-0.64 low (`validation/schuabb_pse.py`) |
 
 Validation data (experiment and DNS values, each with its source, provenance label and units)
 live in `data/`; see `data/README.md` and `hyptran.data`.

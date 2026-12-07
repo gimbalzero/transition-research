@@ -1,0 +1,43 @@
+edge: M=6.8925 T=58.765 p=1181.0 U=1076.9  grid {'N': 100, 'ymax_factor': 5.0}, dx=0.002 m
+300 kHz: LST branch I at x = 0.136 m
+  lst        peak N = 7.20 at 0.414 m   (step 1 LST: 7.2)
+  np_plane         peak N(p_w) = 6.72 at 0.352 m; N(energy) = 6.61 at 0.378 m; N from amplitude min = 7.13
+  np_curv_v        peak N(p_w) = 6.43 at 0.342 m; N(energy) = 6.28 at 0.356 m; N from amplitude min = 6.75
+  full             peak N(p_w) = 7.11 at 0.380 m; N(energy) = 6.97 at 0.422 m; N from amplitude min = 7.57
+  full_start0.6    peak N(p_w) = 7.11 at 0.381 m; N(energy) = 6.97 at 0.421 m; N from amplitude min = 7.82
+  Fig. 4: Rn=0.05 7.75, Rn=0.5 7.65;  full - Rn0.05 = -0.64   [255s]
+350 kHz: LST branch I at x = 0.099 m
+  lst        peak N = 5.89 at 0.296 m   (step 1 LST: 5.89)
+  np_plane         peak N(p_w) = 16.67 at 0.528 m; N(energy) = 17.44 at 0.544 m; N from amplitude min = 17.92
+  np_curv_v        peak N(p_w) = 15.23 at 0.514 m; N(energy) = 15.93 at 0.528 m; N from amplitude min = 16.26
+  full             peak N(p_w) = 5.83 at 0.264 m; N(energy) = 5.66 at 0.294 m; N from amplitude min = 6.24
+  full_start0.6    peak N(p_w) = 5.84 at 0.266 m; N(energy) = 5.66 at 0.294 m; N from amplitude min = 6.47
+  Fig. 4: Rn=0.05 6.45, Rn=0.5 6.05;  full - Rn0.05 = -0.62   [260s]
+400 kHz: LST branch I at x = 0.076 m
+  lst        peak N = 4.92 at 0.223 m   (step 1 LST: 4.92)
+  np_plane         peak N(p_w) = 20.44 at 0.453 m; N(energy) = 21.39 at 0.469 m; N from amplitude min = 22.76
+  np_curv_v        peak N(p_w) = 19.00 at 0.441 m; N(energy) = 19.94 at 0.455 m; N from amplitude min = 21.08
+  full             peak N(p_w) = 4.89 at 0.193 m; N(energy) = 4.69 at 0.211 m; N from amplitude min = 5.25
+  full_start0.6    peak N(p_w) = 4.90 at 0.191 m; N(energy) = 4.70 at 0.209 m; N from amplitude min = 5.46
+  Fig. 4: Rn=0.05 5.4, Rn=0.5 4.8;  full - Rn0.05 = -0.51   [269s]
+450 kHz: LST branch I at x = 0.060 m
+  lst        peak N = 4.18 at 0.173 m   (step 1 LST: 4.18)
+  np_plane         peak N(p_w) = 22.98 at 0.397 m; N(energy) = 23.81 at 0.411 m; N from amplitude min = 23.92
+  np_curv_v        peak N(p_w) = 21.43 at 0.385 m; N(energy) = 22.38 at 0.399 m; N from amplitude min = 22.47
+  full             peak N(p_w) = 4.17 at 0.145 m; N(energy) = 3.96 at 0.153 m; N from amplitude min = 4.50
+  full_start0.6    peak N(p_w) = 4.20 at 0.146 m; N(energy) = 3.98 at 0.154 m; N from amplitude min = 4.70
+  Fig. 4: Rn=0.05 4.65, Rn=0.5 3.75;  full - Rn0.05 = -0.48   [285s]
+500 kHz: LST branch I at x = 0.048 m
+  lst        peak N = 3.59 at 0.136 m   (step 1 LST: 3.59)
+  np_plane         peak N(p_w) = 22.31 at 0.352 m; N(energy) = 22.53 at 0.366 m; N from amplitude min = 22.51
+  np_curv_v        peak N(p_w) = 21.05 at 0.342 m; N(energy) = 21.25 at 0.354 m; N from amplitude min = 21.18
+  full             peak N(p_w) = 3.62 at 0.114 m; N(energy) = 3.39 at 0.116 m; N from amplitude min = 3.91
+  full_start0.6    peak N(p_w) = 3.64 at 0.115 m; N(energy) = 3.42 at 0.117 m; N from amplitude min = 4.09
+  Fig. 4: Rn=0.05 3.95, Rn=0.5 2.9;  full - Rn0.05 = -0.33   [224s]
+
+summary  f   LST   np_plane  np_curv_v  full  (start 0.6)  Fig4 Rn0.05  full-ref
+       300  7.20   6.72     6.43      7.11  (7.11)       7.75      -0.64
+       350  5.89   16.67     15.23      5.83  (5.84)       6.45      -0.62
+       400  4.92   20.44     19.00      4.89  (4.90)       5.40      -0.51
+       450  4.18   22.98     21.43      4.17  (4.20)       4.65      -0.48
+       500  3.59   22.31     21.05      3.62  (3.64)       3.95      -0.33
