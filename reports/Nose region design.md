@@ -71,3 +71,26 @@ For testing B before A exists, B writes an adapter `ConeSimilarityCurv(pse.ConeM
 - **Sharp-cone limit:** with the `ConeSimilarityCurv` adapter and Rn = 0, the operator reduces exactly to `hlns.operator_coefficients` and the existing results (`tests/test_hlns.py`). The unforced N-factor matches the PSE to 0.05.
 - **Shock fitting:** in uniform flow behind a plane oblique shock, with no wall influence, the solution reproduces `shock_transmission.transmit` and `transmit3d`.
 - **Curvature terms:** the sphere-region terms pass a manufactured-solution check (insert a known q(s, n), compute the residual symbolically and numerically, and compare).
+
+## Status after integration (2026-12-07)
+
+**Module A** (`nose_flow.py`, tests `tests/test_nose_flow.py`, report `validation/nose_flow_check.py`).
+- **Rn = 0.5 mm:** passes every target. Standoff is 1.01× Billig, stagnation pressure 0.999× pitot, heat flux 1.08× Fay–Riddell. Grid changes are below 0.25%.
+- **Rn = 0.05 mm:** passes the pitot and boundary-layer targets. At s = 50 mm, U is within 1.4% and T within 1.9% of similarity.
+  - The stagnation standoff is 1.45× Billig. Re_Rn = 608 is below Billig's data, and the shock is physically thick there, a viscous shock layer.
+  - The heat flux is 1.16× Fay–Riddell.
+- **Long domains:** both cases have been solved to s = 250 mm (files `nose_flow_Rn*_long.npz`, 462 × 160 cells, about 25 min each). At 200–240 mm the boundary layer matches sharp-cone similarity to 0.3%.
+
+**Integration A + B.** Three defects appeared only when module B ran on the NS mean flow. Each is fixed and covered by a test.
+1. **s-discretisation.** The original second-order backward differences for every s-derivative march upstream-running acoustic content. The solution grows like e^{7 s/mm} once ds is below about 0.15 mm, on the sharp cone as well. This is the PSE minimum-step instability.
+   - `scheme="split"` applies characteristic splitting to the s-convective term. The part on downstream-running characteristics (eigenvalues of Mt⁻¹Mx above 0) takes backward differences; the upstream-running part takes forward differences. The elimination becomes block-pentadiagonal.
+   - The split scheme is stable at any ds and agrees with the old scheme where that one is stable.
+2. **Top characteristic row.** The outgoing characteristic relation at the shock was built from the full row, including the viscous ∂²/∂n² terms, which scale like N⁴/(g² Re). For the thin nose shock layer these dominate at N ≥ 100 and create a spurious layer at the top. The result changed by orders of magnitude with N.
+   - `top_inviscid=True` builds the relation from the Euler operator.
+   - At 30 kHz the stagnation-point response is then 45.2 per unit incident pressure for N = 60, 100 and 140. The quasi-steady value is (1 − 2/(γM) − (γ−1)/γ)·p02/p1 = 44.7. Along the sphere the response follows 0.54·p_w/p∞.
+3. **Shock position.** The captured shock spans about 10 cells at the stagnation point and 4–7 cells on the cone.
+   - `NoseMeanFlow.shock(s, "down")` detects the downstream edge on each column (median-filtered, clipped to 3–12 cells, smoothed).
+   - The HLNS domain top sits at that edge through a callable `top_offset`.
+   - The jump conditions use the angle and position of the shock centre, `shock(s, "mid")`.
+
+The driver is `validation/nose_hlns.py` (modes `check`, `dns`, `oblique <Rn>`).

@@ -146,18 +146,52 @@ if __name__ == "__main__":
         res = cached("dns", cases, procs)
         ds = json.loads((HERE.parents[0] / "data" / "schuabb2025_hwt8_dns.json").read_text())
         Ap = 0.0032
-        dns = {round(r["conditions"]["x_m"] * 1e3): r["value"] * 448.8 / Ap for r in ds["records"]
+        dns = {int(round(r["conditions"]["x_m"] * 1e3)): r["value"] * 448.8 / Ap for r in ds["records"]
                if r["id"].startswith("fig3b/wall_pressure/f300/")}
         print("Planar wave from the nose, Rn = 0.5 mm, vs DNS Fig. 3b (|p_w| / |p_inc|)")
         table(res, ["N", "c", "cut"])
+        mf = mean_flow("Rn0.5_long")
+        print("   HLNS / DNS at the DNS stations (axial x_g; Fourier convention on both sides):")
+        xs = sorted(x for x in dns if x <= 240)
+        print("   " + " " * 22 + " ".join(f"{x:>6d}" for x in xs))
         for r in res:
-            print(f"   {r['case']['key'][1]}: " + ", ".join(
-                f"{x} mm {r['p_wall'][str(x)] / dns[x]:.2f}" for x in (180, 200, 220, 240)))
+            xg = mf.geometry.x_w(np.array(r["s"]))
+            h = np.interp(xs, xg, r["pw"])
+            print(f"   {str(r['case']['key'][1]):22s}" + " ".join(f"{a / dns[x]:6.2f}" for a, x in zip(h, xs)))
     elif mode == "oblique":
+        # psi = 70 deg slow wave, azimuthal modes as hwt8_hlns_oblique_modes.py; mode n
+        # starts where its forcing |J_n(K sin(psi) r)| first reaches 1e-5 (zero inflow;
+        # the forcing below is negligible and the n / R terms near the axis are stiff)
+        from scipy.special import jv
         Rn = float(sys.argv[2])
+        psi = float(sys.argv[3]) if len(sys.argv) > 3 else 70.0
         name = f"Rn{Rn:g}_long"
-        modes = [0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 30]
-        cases = [dict(mf=name, Rn=Rn, psi=70.0, n_az=n, s0=0.02 * Rn / 0.5 if Rn < 0.5 else 0.02,
-                      s1=240.0, ds_max=0.5, cut=150.0, key=["obl", Rn, n]) for n in modes]
-        res = cached(f"oblique_Rn{Rn:g}", cases, procs)
-        table(res, ["n_az"])
+        mf = mean_flow(name)
+        K = hc.plane_wave_incident(mf, F, psi, 0).K * mf.l0          # 1/l0
+        modes = list(range(0, 31)) + list(range(32, 41, 2))
+        sg = np.linspace(0.0, 240.0, 240001)
+        rr = mf.geometry.r_w(sg)
+
+        def s_start(n):
+            if n <= 1:
+                return 0.02 if Rn >= 0.5 else 0.004
+            j = np.flatnonzero(np.abs(jv(n, K * np.sin(np.radians(psi)) * rr)) >= 1e-5)[0]
+            return max(float(sg[j]), 0.02 if Rn >= 0.5 else 0.004)
+        cases = [dict(mf=name, Rn=Rn, psi=psi, n_az=n, s0=s_start(n), s1=240.0, ds_max=0.5,
+                      cut=140.0, ramp=0.0, key=["obl", Rn, psi, n]) for n in modes]
+        planar = [dict(mf=name, Rn=Rn, psi=0.0, n_az=0, s0=s_start(0), s1=240.0, ds_max=0.5,
+                       cut=140.0, key=["obl", Rn, 0.0, 0])]
+        res = cached(f"oblique_Rn{Rn:g}", planar + cases, procs)
+        table(res, ["psi", "n_az", "s0"])
+        ref = res[0]["p_wall"]
+        print(f"Azimuthal RMS relative to the planar wave (Rn = {Rn} mm, from the nose, forcing cut"
+              " at 140-150 mm):")
+        a = {r["case"]["n_az"]: r["p_wall"] for r in res[1:]}
+        ns = sorted(a)
+        for st in ("200", "220", "240"):
+            # weights: 1 for listed modes, 2 for every second one (32..40 step 2)
+            w = np.array([1.0 if n <= 30 else 2.0 for n in ns[1:]])
+            amp = np.array([a[n][st] for n in ns[1:]])
+            rms = np.sqrt(a[0][st] ** 2 + 2 * np.sum(w * amp**2))
+            print(f"   {st} mm: planar {ref[st]:.3g}, psi = {psi:g}: RMS {rms:.3g}, ratio {rms / ref[st]:.4f}"
+                  f" (n = 0 only {a[0][st] / ref[st]:.4f}; last mode / peak {amp[-1] / amp.max():.1e})")

@@ -1,0 +1,33 @@
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/home/user/transition-research/validation/nose_hlns.py", line 87, in run
+    sol = solver.solve(incident=inc, ramp=c["ramp"], envelope=env, inflow=inflow)
+  File "/home/user/transition-research/src/hyptran/hlns_curv.py", line 853, in solve
+    rh = self.rh_coefficients(i)
+  File "/home/user/transition-research/src/hyptran/hlns_curv.py", line 677, in rh_coefficients
+    up, dn, t2, n2 = oblique_shock(fs["M1"], fs["p1"], fs["T1"], G["beta"], gas)
+                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/transition-research/src/hyptran/shock_transmission.py", line 49, in oblique_shock
+    raise ValueError("shock angle below the Mach angle")
+ValueError: shock angle below the Mach angle
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/user/transition-research/validation/nose_hlns.py", line 134, in <module>
+    res = cached("check", cases, procs)
+  File "/home/user/transition-research/validation/nose_hlns.py", line 116, in cached
+    new = pool.map(run, todo)
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 774, in get
+    raise self._value
+ValueError: shock angle below the Mach angle

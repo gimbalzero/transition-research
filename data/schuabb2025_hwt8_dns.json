@@ -1,1146 +1,1326 @@
 {
-  "schema_version": 1,
-  "id": "schuabb2025_hwt8_dns",
-  "title": "Sandia HWT-8, Mach 8, 7-deg cone: DNS with tunnel noise (Schuabb et al. 2025)",
-  "facility": "Sandia Hypersonic Wind Tunnel, Mach 8 (conventional, noisy)",
-  "gas": "nitrogen",
-  "model": "7-deg half-angle cone; DNS nose radius 0.5 mm and length 0.56 m; experimental model nose radius 0.05 mm and length 0.517 m",
-  "description": "Flow conditions, linear N factors and DNS wall-pressure amplitudes from Schuabb et al. (2025). Table 1 is an image in the journal HTML, so its transcription was not re-checked here.",
-  "definitions": {
-    "transition_onset": "DNS: x location of the peak wall-pressure fluctuation p'_w.",
-    "amplitude_normalisation": "Broadband breakdown and initial amplitudes use p_inf,2, just behind the shock (Table 1). Fig. 3(b) plots the monochromatic wall-pressure modulus relative to the upstream freestream pressure p_inf,1.",
-    "n_factor_reference": "Fig. 4: 'N-factors based on wall-pressure fluctuations as computed via the DNS and the linear PSE' (Sec. 2.3). The text gives no reference amplitude. In the figure the curves sit near N = 0 at x ~ 0.03-0.07 m, with excursions down to about -2 near the leading edge, so N is referenced near the leading edge, not at the local branch I. At the parallel-LST branch I of our similarity mean flow (x = 0.136, 0.099, 0.076, 0.060, 0.048 m for 300-500 kHz) the Rn = 0.05 mm curves already read about 0.8, 0.7, 0.4, 0.8, 1.0 (digitized 2026-12-07, +-0.2; noisy upstream). Peak N therefore depends on this convention; growth between two downstream points does not.",
-    "initial_amplitude": "Sec. 3.3/Fig. 14: 'the initial amplitude Ao is estimated from Amax and the N-factor value from the linear PSE (figure 4a) following the procedure outlined in Marineau et al. (2019)'. A0 is thus the amplitude at the Fig. 4 reference (N = 0, near the leading edge)."
+ "schema_version": 1,
+ "id": "schuabb2025_hwt8_dns",
+ "title": "Sandia HWT-8, Mach 8, 7-deg cone: DNS with tunnel noise (Schuabb et al. 2025)",
+ "facility": "Sandia Hypersonic Wind Tunnel, Mach 8 (conventional, noisy)",
+ "gas": "nitrogen",
+ "model": "7-deg half-angle cone; DNS nose radius 0.5 mm and length 0.56 m; experimental model nose radius 0.05 mm and length 0.517 m",
+ "description": "Flow conditions, linear N factors and DNS wall-pressure amplitudes from Schuabb et al. (2025). Table 1 is an image in the journal HTML, so its transcription was not re-checked here.",
+ "definitions": {
+  "transition_onset": "DNS: x location of the peak wall-pressure fluctuation p'_w.",
+  "amplitude_normalisation": "Broadband breakdown and initial amplitudes use p_inf,2, just behind the shock (Table 1). Fig. 3(b) plots the monochromatic wall-pressure modulus relative to the upstream freestream pressure p_inf,1.",
+  "n_factor_reference": "Fig. 4: 'N-factors based on wall-pressure fluctuations as computed via the DNS and the linear PSE' (Sec. 2.3). The text gives no reference amplitude. In the figure the curves sit near N = 0 at x ~ 0.03-0.07 m, with excursions down to about -2 near the leading edge, so N is referenced near the leading edge, not at the local branch I. At the parallel-LST branch I of our similarity mean flow (x = 0.136, 0.099, 0.076, 0.060, 0.048 m for 300-500 kHz) the Rn = 0.05 mm curves already read about 0.8, 0.7, 0.4, 0.8, 1.0 (digitized 2026-12-07, +-0.2; noisy upstream). Peak N therefore depends on this convention; growth between two downstream points does not.",
+  "initial_amplitude": "Sec. 3.3/Fig. 14: 'the initial amplitude Ao is estimated from Amax and the N-factor value from the linear PSE (figure 4a) following the procedure outlined in Marineau et al. (2019)'. A0 is thus the amplitude at the Fig. 4 reference (N = 0, near the leading edge)."
+ },
+ "sources": {
+  "schuabb2025": {
+   "citation": "Schuabb, M., et al., Journal of Fluid Mechanics 1017, A33, 2025 (open access, CC-BY)",
+   "doi": "10.1017/jfm.2025.369",
+   "url": "https://doi.org/10.1017/jfm.2025.369"
+  }
+ },
+ "records": [
+  {
+   "id": "dns/x_tr",
+   "quantity": "transition_onset_x",
+   "value": 0.275,
+   "units": "m",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Sec. 3 (location of peak wall-pressure fluctuation)",
+   "verified": false,
+   "note": "DNS transition location, defined by the peak of p'_w."
   },
-  "sources": {
-    "schuabb2025": {
-      "citation": "Schuabb, M., et al., Journal of Fluid Mechanics 1017, A33, 2025 (open access, CC-BY)",
-      "doi": "10.1017/jfm.2025.369",
-      "url": "https://doi.org/10.1017/jfm.2025.369"
-    }
+  {
+   "id": "fig14/A0/raw",
+   "quantity": "initial_wall_pressure_amplitude",
+   "value": 0.039,
+   "units": "%",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": null,
+   "source": "schuabb2025",
+   "locator": "Fig. 14",
+   "conditions": {
+    "averaging": "none"
+   },
+   "verified": false,
+   "note": "Normalised by p_inf,2. Read-off uncertainty not quantified."
   },
-  "records": [
-    {
-      "id": "table1/M1",
-      "quantity": "freestream_mach",
-      "value": 8.08,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Table 1",
-      "conditions": {
-        "station": "pre-shock"
-      },
-      "verified": false
-    },
-    {
-      "id": "table1/p1",
-      "quantity": "freestream_pressure",
-      "value": 448.8,
-      "units": "Pa",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Table 1",
-      "conditions": {
-        "station": "pre-shock"
-      },
-      "verified": false
-    },
-    {
-      "id": "table1/T1",
-      "quantity": "freestream_temperature",
-      "value": 43.9,
-      "units": "K",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Table 1",
-      "conditions": {
-        "station": "pre-shock"
-      },
-      "verified": false
-    },
-    {
-      "id": "table1/Re_unit",
-      "quantity": "unit_reynolds_number",
-      "value": 12.2,
-      "units": "1e6/m",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Table 1",
-      "conditions": {
-        "station": "pre-shock"
-      },
-      "verified": false
-    },
-    {
-      "id": "table1/M2",
-      "quantity": "post_shock_mach",
-      "value": 7.07,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Table 1",
-      "conditions": {
-        "station": "just behind the oblique shock"
-      },
-      "verified": false,
-      "note": "State just behind the shock, not the cone surface (tests/test_meanflow.py reproduces it with oblique-shock relations at 10.27 deg)."
-    },
-    {
-      "id": "table1/p2",
-      "quantity": "post_shock_pressure",
-      "value": 1010.02,
-      "units": "Pa",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Table 1",
-      "conditions": {
-        "station": "just behind the oblique shock"
-      },
-      "verified": false,
-      "note": "p_inf,2: the normalising pressure for the DNS amplitudes (Fig. 14)."
-    },
-    {
-      "id": "table1/T2",
-      "quantity": "post_shock_temperature",
-      "value": 56.14,
-      "units": "K",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Table 1",
-      "conditions": {
-        "station": "just behind the oblique shock"
-      },
-      "verified": false
-    },
-    {
-      "id": "table1/Tw",
-      "quantity": "wall_temperature",
-      "value": 298,
-      "units": "K",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Table 1",
-      "verified": false
-    },
-    {
-      "id": "text/P0",
-      "quantity": "stagnation_pressure",
-      "value": 4692,
-      "units": "kPa",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Sec. 2 text (\"P0 ≈ 4692 kPa\")",
-      "verified": true,
-      "verified_note": "Checked against the open journal HTML (Cambridge Core).",
-      "note": "Approximate."
-    },
-    {
-      "id": "text/T0",
-      "quantity": "stagnation_temperature",
-      "value": 617,
-      "units": "K",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Sec. 2 text (\"T0 ≈ 617 K\")",
-      "verified": true,
-      "verified_note": "Checked against the open journal HTML (Cambridge Core).",
-      "note": "Approximate."
-    },
-    {
-      "id": "text/shock_angle",
-      "quantity": "shock_angle",
-      "value": 10.27,
-      "units": "deg",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Sec. 2.2 text",
-      "verified": true,
-      "verified_note": "Checked against the open journal HTML (Cambridge Core)."
-    },
-    {
-      "id": "text/nose_radius_dns",
-      "quantity": "nose_radius",
-      "value": 0.5,
-      "units": "mm",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Sec. 2 text",
-      "conditions": {
-        "case": "DNS"
-      },
-      "verified": true,
-      "verified_note": "Checked against the open journal HTML (Cambridge Core)."
-    },
-    {
-      "id": "text/nose_radius_experiment",
-      "quantity": "nose_radius",
-      "value": 0.05,
-      "units": "mm",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Sec. 2 text",
-      "conditions": {
-        "case": "HWT-8 experiment"
-      },
-      "verified": true,
-      "verified_note": "Checked against the open journal HTML (Cambridge Core)."
-    },
-    {
-      "id": "text/cone_length_dns",
-      "quantity": "cone_length",
-      "value": 0.56,
-      "units": "m",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Sec. 2 text",
-      "conditions": {
-        "case": "DNS"
-      },
-      "verified": true,
-      "verified_note": "Checked against the open journal HTML (Cambridge Core). The experimental model is 0.517 m."
-    },
-    {
-      "id": "text/cone_length_experiment",
-      "quantity": "cone_length",
-      "value": 0.517,
-      "units": "m",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Sec. 2 text",
-      "conditions": {
-        "case": "HWT-8 experiment"
-      },
-      "verified": true,
-      "verified_note": "Checked against the open journal HTML (Cambridge Core)."
-    },
-    {
-      "id": "fig4/peak_N/f300/Rn0.5",
-      "quantity": "peak_n_factor",
-      "value": 7.65,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.5
-      },
-      "verified": false,
-      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
-    },
-    {
-      "id": "fig4/peak_N_location/f300/Rn0.5",
-      "quantity": "peak_n_factor_location",
-      "value": 0.36,
-      "units": "m",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.01,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.5
-      },
-      "verified": false,
-      "note": "Read off a flat curve maximum."
-    },
-    {
-      "id": "fig4/peak_N/f300/Rn0.05",
-      "quantity": "peak_n_factor",
-      "value": 7.75,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.05
-      },
-      "verified": false,
-      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
-    },
-    {
-      "id": "fig4/peak_N_location/f300/Rn0.05",
-      "quantity": "peak_n_factor_location",
-      "value": 0.35,
-      "units": "m",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.01,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.05
-      },
-      "verified": false,
-      "note": "Read off a flat curve maximum."
-    },
-    {
-      "id": "fig4/peak_N/f350/Rn0.5",
-      "quantity": "peak_n_factor",
-      "value": 6.05,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 350,
-        "nose_radius_mm": 0.5
-      },
-      "verified": false,
-      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
-    },
-    {
-      "id": "fig4/peak_N_location/f350/Rn0.5",
-      "quantity": "peak_n_factor_location",
-      "value": 0.25,
-      "units": "m",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.01,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 350,
-        "nose_radius_mm": 0.5
-      },
-      "verified": false,
-      "note": "Read off a flat curve maximum."
-    },
-    {
-      "id": "fig4/peak_N/f350/Rn0.05",
-      "quantity": "peak_n_factor",
-      "value": 6.45,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 350,
-        "nose_radius_mm": 0.05
-      },
-      "verified": false,
-      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
-    },
-    {
-      "id": "fig4/peak_N_location/f350/Rn0.05",
-      "quantity": "peak_n_factor_location",
-      "value": 0.25,
-      "units": "m",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.01,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 350,
-        "nose_radius_mm": 0.05
-      },
-      "verified": false,
-      "note": "Read off a flat curve maximum."
-    },
-    {
-      "id": "fig4/peak_N/f400/Rn0.5",
-      "quantity": "peak_n_factor",
-      "value": 4.8,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 400,
-        "nose_radius_mm": 0.5
-      },
-      "verified": false,
-      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
-    },
-    {
-      "id": "fig4/peak_N_location/f400/Rn0.5",
-      "quantity": "peak_n_factor_location",
-      "value": 0.18,
-      "units": "m",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.01,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 400,
-        "nose_radius_mm": 0.5
-      },
-      "verified": false,
-      "note": "Read off a flat curve maximum."
-    },
-    {
-      "id": "fig4/peak_N/f400/Rn0.05",
-      "quantity": "peak_n_factor",
-      "value": 5.4,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 400,
-        "nose_radius_mm": 0.05
-      },
-      "verified": false,
-      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
-    },
-    {
-      "id": "fig4/peak_N_location/f400/Rn0.05",
-      "quantity": "peak_n_factor_location",
-      "value": 0.19,
-      "units": "m",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.01,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 400,
-        "nose_radius_mm": 0.05
-      },
-      "verified": false,
-      "note": "Read off a flat curve maximum."
-    },
-    {
-      "id": "fig4/peak_N/f450/Rn0.5",
-      "quantity": "peak_n_factor",
-      "value": 3.75,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 450,
-        "nose_radius_mm": 0.5
-      },
-      "verified": false,
-      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
-    },
-    {
-      "id": "fig4/peak_N_location/f450/Rn0.5",
-      "quantity": "peak_n_factor_location",
-      "value": 0.135,
-      "units": "m",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.01,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 450,
-        "nose_radius_mm": 0.5
-      },
-      "verified": false,
-      "note": "Read off a flat curve maximum."
-    },
-    {
-      "id": "fig4/peak_N/f450/Rn0.05",
-      "quantity": "peak_n_factor",
-      "value": 4.65,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 450,
-        "nose_radius_mm": 0.05
-      },
-      "verified": false,
-      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
-    },
-    {
-      "id": "fig4/peak_N_location/f450/Rn0.05",
-      "quantity": "peak_n_factor_location",
-      "value": 0.15,
-      "units": "m",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.01,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 450,
-        "nose_radius_mm": 0.05
-      },
-      "verified": false,
-      "note": "Read off a flat curve maximum."
-    },
-    {
-      "id": "fig4/peak_N/f500/Rn0.5",
-      "quantity": "peak_n_factor",
-      "value": 2.9,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 500,
-        "nose_radius_mm": 0.5
-      },
-      "verified": false,
-      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
-    },
-    {
-      "id": "fig4/peak_N_location/f500/Rn0.5",
-      "quantity": "peak_n_factor_location",
-      "value": 0.1,
-      "units": "m",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.01,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 500,
-        "nose_radius_mm": 0.5
-      },
-      "verified": false,
-      "note": "Read off a flat curve maximum."
-    },
-    {
-      "id": "fig4/peak_N/f500/Rn0.05",
-      "quantity": "peak_n_factor",
-      "value": 3.95,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 500,
-        "nose_radius_mm": 0.05
-      },
-      "verified": false,
-      "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
-    },
-    {
-      "id": "fig4/peak_N_location/f500/Rn0.05",
-      "quantity": "peak_n_factor_location",
-      "value": 0.105,
-      "units": "m",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.01,
-      "source": "schuabb2025",
-      "locator": "Fig. 4",
-      "conditions": {
-        "f_kHz": 500,
-        "nose_radius_mm": 0.05
-      },
-      "verified": false,
-      "note": "Read off a flat curve maximum."
-    },
-    {
-      "id": "sec3.3/N_at_xtr/Rn0.05",
-      "quantity": "n_factor_at_onset",
-      "value": 7.14,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Sec. 3.3 text",
-      "conditions": {
-        "nose_radius_mm": 0.05,
-        "x_m": 0.275
-      },
-      "verified": true,
-      "verified_note": "Checked against the open journal HTML (Cambridge Core)."
-    },
-    {
-      "id": "sec3.3/N_at_xtr/Rn0.5",
-      "quantity": "n_factor_at_onset",
-      "value": 7,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Sec. 3.3 text",
-      "conditions": {
-        "nose_radius_mm": 0.5,
-        "x_m": 0.275
-      },
-      "verified": true,
-      "verified_note": "Checked against the open journal HTML (Cambridge Core)."
-    },
-    {
-      "id": "dns/x_tr",
-      "quantity": "transition_onset_x",
-      "value": 0.275,
-      "units": "m",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Sec. 3 (location of peak wall-pressure fluctuation)",
-      "verified": false,
-      "note": "DNS transition location, defined by the peak of p'_w."
-    },
-    {
-      "id": "fig14/A_max/raw",
-      "quantity": "peak_wall_pressure_amplitude",
-      "value": 39,
-      "units": "%",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": null,
-      "source": "schuabb2025",
-      "locator": "Fig. 14",
-      "conditions": {
-        "averaging": "none"
-      },
-      "verified": false,
-      "note": "Normalised by p_inf,2 (post-shock, 1010.02 Pa). Read-off uncertainty not quantified."
-    },
-    {
-      "id": "fig14/A_max/sensor_averaged",
-      "quantity": "peak_wall_pressure_amplitude",
-      "value": null,
-      "range": [
-        32,
-        33
-      ],
-      "units": "%",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": null,
-      "source": "schuabb2025",
-      "locator": "Fig. 14",
-      "conditions": {
-        "averaging": "sensor area, 0.98 mm"
-      },
-      "verified": false,
-      "note": "Normalised by p_inf,2. Read-off uncertainty not quantified."
-    },
-    {
-      "id": "fig14/A0/raw",
-      "quantity": "initial_wall_pressure_amplitude",
-      "value": 0.039,
-      "units": "%",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": null,
-      "source": "schuabb2025",
-      "locator": "Fig. 14",
-      "conditions": {
-        "averaging": "none"
-      },
-      "verified": false,
-      "note": "Normalised by p_inf,2. Read-off uncertainty not quantified."
-    },
-    {
-      "id": "fig14/A0/sensor_averaged",
-      "quantity": "initial_wall_pressure_amplitude",
-      "value": 0.033,
-      "units": "%",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": null,
-      "source": "schuabb2025",
-      "locator": "Fig. 14",
-      "conditions": {
-        "averaging": "sensor area, 0.98 mm"
-      },
-      "verified": false,
-      "note": "Normalised by p_inf,2. Read-off uncertainty not quantified."
-    },
-    {
-      "id": "sec3.2/freestream_prms",
-      "quantity": "freestream_rms_pressure_ratio",
-      "value": 0.04,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Sec. 3.2 text; Fig. 10",
-      "conditions": {
-        "station": "pre-shock"
-      },
-      "verified": true,
-      "verified_note": "Checked against the open journal HTML (Cambridge Core).",
-      "note": "(p'rms)inf,1 / p_inf,1 ≈ 0.04; the paper calls it consistent with the 3-5% HWT-8 noise level."
-    },
-    {
-      "id": "sec3.2/wall_to_freestream_prms",
-      "quantity": "wall_to_freestream_rms_ratio",
-      "value": 2,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIRECT",
-      "source": "schuabb2025",
-      "locator": "Sec. 3.2 text; Fig. 10",
-      "verified": true,
-      "verified_note": "Checked against the open journal HTML (Cambridge Core).",
-      "note": "(p'rms)w / (p'rms)inf,1 ≈ 2. Approximate."
-    },
-    {
-      "id": "fig4b/growth/f300/upstream",
-      "quantity": "wall_pressure_n_factor",
-      "value": 3.3,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.05,
-        "x_m": 0.2009
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3105, 1112.5) from the top left."
-    },
-    {
-      "id": "fig4b/growth/f300/downstream",
-      "quantity": "wall_pressure_n_factor",
-      "value": 7.74,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.05,
-        "x_m": 0.345
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3677, 683.0) from the top left."
-    },
-    {
-      "id": "fig4b/growth/f350/upstream",
-      "quantity": "wall_pressure_n_factor",
-      "value": 2.72,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 350,
-        "nose_radius_mm": 0.05,
-        "x_m": 0.146
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2887, 1168.5) from the top left."
-    },
-    {
-      "id": "fig4b/growth/f350/downstream",
-      "quantity": "wall_pressure_n_factor",
-      "value": 6.25,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 350,
-        "nose_radius_mm": 0.05,
-        "x_m": 0.22
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3181, 827.0) from the top left."
-    },
-    {
-      "id": "fig4b/growth/f400/upstream",
-      "quantity": "wall_pressure_n_factor",
-      "value": 2.51,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 400,
-        "nose_radius_mm": 0.05,
-        "x_m": 0.114
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2760, 1189.0) from the top left."
-    },
-    {
-      "id": "fig4b/growth/f400/downstream",
-      "quantity": "wall_pressure_n_factor",
-      "value": 5.36,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 400,
-        "nose_radius_mm": 0.05,
-        "x_m": 0.1699
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2982, 913.0) from the top left."
-    },
-    {
-      "id": "fig4b/growth/f450/upstream",
-      "quantity": "wall_pressure_n_factor",
-      "value": 2.17,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 450,
-        "nose_radius_mm": 0.05,
-        "x_m": 0.0901
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2665, 1221.5) from the top left."
-    },
-    {
-      "id": "fig4b/growth/f450/downstream",
-      "quantity": "wall_pressure_n_factor",
-      "value": 4.63,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 450,
-        "nose_radius_mm": 0.05,
-        "x_m": 0.1349
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2843, 984.0) from the top left."
-    },
-    {
-      "id": "fig4b/growth/f500/upstream",
-      "quantity": "wall_pressure_n_factor",
-      "value": 0.97,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 500,
-        "nose_radius_mm": 0.05,
-        "x_m": 0.0601
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2546, 1338.0) from the top left."
-    },
-    {
-      "id": "fig4b/growth/f500/downstream",
-      "quantity": "wall_pressure_n_factor",
-      "value": 3.93,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 500,
-        "nose_radius_mm": 0.05,
-        "x_m": 0.117
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2772, 1051.5) from the top left."
-    },
-    {
-      "id": "fig3b/wall_pressure/f300/x0.180",
-      "quantity": "wall_pressure_amplitude_over_p_inf1",
-      "value": 0.000129,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 6.5e-06,
-      "source": "schuabb2025",
-      "locator": "Fig. 3(b), black DNS modulus (3950 × 2012)",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.5,
-        "x_m": 0.18
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2495, 1425.5) from the top left."
-    },
-    {
-      "id": "fig4a/n_factor/f300/x0.180",
-      "quantity": "wall_pressure_n_factor",
-      "value": 2.23,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(a), solid orange DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.5,
-        "x_m": 0.18
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1010, 1216.0) from the top left."
-    },
-    {
-      "id": "fig3b/wall_pressure/f300/x0.200",
-      "quantity": "wall_pressure_amplitude_over_p_inf1",
-      "value": 0.0003501,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 1.75e-05,
-      "source": "schuabb2025",
-      "locator": "Fig. 3(b), black DNS modulus (3950 × 2012)",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.5,
-        "x_m": 0.2
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2726, 1376.5) from the top left."
-    },
-    {
-      "id": "fig4a/n_factor/f300/x0.200",
-      "quantity": "wall_pressure_n_factor",
-      "value": 3.13,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(a), solid orange DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.5,
-        "x_m": 0.2
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1089, 1129.0) from the top left."
-    },
-    {
-      "id": "fig3b/wall_pressure/f300/x0.220",
-      "quantity": "wall_pressure_amplitude_over_p_inf1",
-      "value": 0.001096,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 5.48e-05,
-      "source": "schuabb2025",
-      "locator": "Fig. 3(b), black DNS modulus (3950 × 2012)",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.5,
-        "x_m": 0.22
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2956, 1320.5) from the top left."
-    },
-    {
-      "id": "fig4a/n_factor/f300/x0.220",
-      "quantity": "wall_pressure_n_factor",
-      "value": 4.28,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(a), solid orange DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.5,
-        "x_m": 0.22
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1169, 1017.5) from the top left."
-    },
-    {
-      "id": "fig3b/wall_pressure/f300/x0.240",
-      "quantity": "wall_pressure_amplitude_over_p_inf1",
-      "value": 0.0032604,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.000163,
-      "source": "schuabb2025",
-      "locator": "Fig. 3(b), black DNS modulus (3950 × 2012)",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.5,
-        "x_m": 0.24
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3186, 1267.0) from the top left."
-    },
-    {
-      "id": "fig4a/n_factor/f300/x0.240",
-      "quantity": "wall_pressure_n_factor",
-      "value": 5.48,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(a), solid orange DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.5,
-        "x_m": 0.24
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1248, 901.5) from the top left."
-    },
-    {
-      "id": "fig3b/wall_pressure/f300/x0.260",
-      "quantity": "wall_pressure_amplitude_over_p_inf1",
-      "value": 0.0084958,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.0004248,
-      "source": "schuabb2025",
-      "locator": "Fig. 3(b), black DNS modulus (3950 × 2012)",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.5,
-        "x_m": 0.26
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3416, 1220.0) from the top left."
-    },
-    {
-      "id": "fig4a/n_factor/f300/x0.260",
-      "quantity": "wall_pressure_n_factor",
-      "value": 6.44,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(a), solid orange DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.5,
-        "x_m": 0.26
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1328, 809.5) from the top left."
-    },
-    {
-      "id": "fig3b/wall_pressure/f300/x0.280",
-      "quantity": "wall_pressure_amplitude_over_p_inf1",
-      "value": 0.0161423,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.0008071,
-      "source": "schuabb2025",
-      "locator": "Fig. 3(b), black DNS modulus (3950 × 2012)",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.5,
-        "x_m": 0.28
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3646, 1188.5) from the top left."
-    },
-    {
-      "id": "fig4a/n_factor/f300/x0.280",
-      "quantity": "wall_pressure_n_factor",
-      "value": 7.06,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(a), solid orange DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.5,
-        "x_m": 0.28
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1407, 749.0) from the top left."
-    },
-    {
-      "id": "fig3b/wall_pressure/f300/x0.295",
-      "quantity": "wall_pressure_amplitude_over_p_inf1",
-      "value": 0.0212537,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.0010627,
-      "source": "schuabb2025",
-      "locator": "Fig. 3(b), black DNS modulus (3950 × 2012)",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.5,
-        "x_m": 0.295
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3819, 1175.0) from the top left."
-    },
-    {
-      "id": "fig4a/n_factor/f300/x0.295",
-      "quantity": "wall_pressure_n_factor",
-      "value": 7.34,
-      "units": "1",
-      "uncertainty": null,
-      "provenance": "DIGITIZABLE",
-      "readoff_uncertainty": 0.1,
-      "source": "schuabb2025",
-      "locator": "Fig. 4(a), solid orange DNS trace (3948 × 1882)",
-      "conditions": {
-        "f_kHz": 300,
-        "nose_radius_mm": 0.5,
-        "x_m": 0.295
-      },
-      "verified": true,
-      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1467, 722.0) from the top left."
-    }
-  ]
+  {
+   "id": "fig14/A0/sensor_averaged",
+   "quantity": "initial_wall_pressure_amplitude",
+   "value": 0.033,
+   "units": "%",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": null,
+   "source": "schuabb2025",
+   "locator": "Fig. 14",
+   "conditions": {
+    "averaging": "sensor area, 0.98 mm"
+   },
+   "verified": false,
+   "note": "Normalised by p_inf,2. Read-off uncertainty not quantified."
+  },
+  {
+   "id": "fig14/A_max/raw",
+   "quantity": "peak_wall_pressure_amplitude",
+   "value": 39,
+   "units": "%",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": null,
+   "source": "schuabb2025",
+   "locator": "Fig. 14",
+   "conditions": {
+    "averaging": "none"
+   },
+   "verified": false,
+   "note": "Normalised by p_inf,2 (post-shock, 1010.02 Pa). Read-off uncertainty not quantified."
+  },
+  {
+   "id": "fig14/A_max/sensor_averaged",
+   "quantity": "peak_wall_pressure_amplitude",
+   "value": null,
+   "range": [
+    32,
+    33
+   ],
+   "units": "%",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": null,
+   "source": "schuabb2025",
+   "locator": "Fig. 14",
+   "conditions": {
+    "averaging": "sensor area, 0.98 mm"
+   },
+   "verified": false,
+   "note": "Normalised by p_inf,2. Read-off uncertainty not quantified."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.005",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 1.0214e-05,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 8.171e-07,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus; page 9 of the open-access PDF rendered at 400 dpi",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.005
+   },
+   "verified": false,
+   "verified_note": "Automatic trace of the black curve (topmost black pixels per column, median over +-1 mm). Axis calibration from the tick marks (60.25 px/decade, 122.4 px per 0.02 m) reproduces the verified 0.18-0.24 m records within 1-2 %. Read-off uncertainty about 8 % (+-2 px)."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.010",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 1.0815e-05,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 8.652e-07,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus; page 9 of the open-access PDF rendered at 400 dpi",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.01
+   },
+   "verified": false,
+   "verified_note": "Automatic trace of the black curve (topmost black pixels per column, median over +-1 mm). Axis calibration from the tick marks (60.25 px/decade, 122.4 px per 0.02 m) reproduces the verified 0.18-0.24 m records within 1-2 %. Read-off uncertainty about 8 % (+-2 px)."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.020",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 9.643e-06,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 7.715e-07,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus; page 9 of the open-access PDF rendered at 400 dpi",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.02
+   },
+   "verified": false,
+   "verified_note": "Automatic trace of the black curve (topmost black pixels per column, median over +-1 mm). Axis calibration from the tick marks (60.25 px/decade, 122.4 px per 0.02 m) reproduces the verified 0.18-0.24 m records within 1-2 %. Read-off uncertainty about 8 % (+-2 px)."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.040",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 1.2844e-05,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 1.0276e-06,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus; page 9 of the open-access PDF rendered at 400 dpi",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.04
+   },
+   "verified": false,
+   "verified_note": "Automatic trace of the black curve (topmost black pixels per column, median over +-1 mm). Axis calibration from the tick marks (60.25 px/decade, 122.4 px per 0.02 m) reproduces the verified 0.18-0.24 m records within 1-2 %. Read-off uncertainty about 8 % (+-2 px)."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.060",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 1.4683e-05,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 1.1746e-06,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus; page 9 of the open-access PDF rendered at 400 dpi",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.06
+   },
+   "verified": false,
+   "verified_note": "Automatic trace of the black curve (topmost black pixels per column, median over +-1 mm). Axis calibration from the tick marks (60.25 px/decade, 122.4 px per 0.02 m) reproduces the verified 0.18-0.24 m records within 1-2 %. Read-off uncertainty about 8 % (+-2 px)."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.080",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 1.8467e-05,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 1.4773e-06,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus; page 9 of the open-access PDF rendered at 400 dpi",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.08
+   },
+   "verified": false,
+   "verified_note": "Automatic trace of the black curve (topmost black pixels per column, median over +-1 mm). Axis calibration from the tick marks (60.25 px/decade, 122.4 px per 0.02 m) reproduces the verified 0.18-0.24 m records within 1-2 %. Read-off uncertainty about 8 % (+-2 px)."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.100",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 1.9186e-05,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 1.5349e-06,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus; page 9 of the open-access PDF rendered at 400 dpi",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.1
+   },
+   "verified": false,
+   "verified_note": "Automatic trace of the black curve (topmost black pixels per column, median over +-1 mm). Axis calibration from the tick marks (60.25 px/decade, 122.4 px per 0.02 m) reproduces the verified 0.18-0.24 m records within 1-2 %. Read-off uncertainty about 8 % (+-2 px)."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.120",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 2.655e-05,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 2.124e-06,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus; page 9 of the open-access PDF rendered at 400 dpi",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.12
+   },
+   "verified": false,
+   "verified_note": "Automatic trace of the black curve (topmost black pixels per column, median over +-1 mm). Axis calibration from the tick marks (60.25 px/decade, 122.4 px per 0.02 m) reproduces the verified 0.18-0.24 m records within 1-2 %. Read-off uncertainty about 8 % (+-2 px)."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.140",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 3.4037e-05,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 2.723e-06,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus; page 9 of the open-access PDF rendered at 400 dpi",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.14
+   },
+   "verified": false,
+   "verified_note": "Automatic trace of the black curve (topmost black pixels per column, median over +-1 mm). Axis calibration from the tick marks (60.25 px/decade, 122.4 px per 0.02 m) reproduces the verified 0.18-0.24 m records within 1-2 %. Read-off uncertainty about 8 % (+-2 px)."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.160",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 6.0383e-05,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 4.8306e-06,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus; page 9 of the open-access PDF rendered at 400 dpi",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.16
+   },
+   "verified": false,
+   "verified_note": "Automatic trace of the black curve (topmost black pixels per column, median over +-1 mm). Axis calibration from the tick marks (60.25 px/decade, 122.4 px per 0.02 m) reproduces the verified 0.18-0.24 m records within 1-2 %. Read-off uncertainty about 8 % (+-2 px)."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.180",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 0.000129,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 6.5e-06,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus (3950 \u00d7 2012)",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.18
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2495, 1425.5) from the top left."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.200",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 0.0003501,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 1.75e-05,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus (3950 \u00d7 2012)",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.2
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2726, 1376.5) from the top left."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.220",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 0.001096,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 5.48e-05,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus (3950 \u00d7 2012)",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.22
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2956, 1320.5) from the top left."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.240",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 0.0032604,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.000163,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus (3950 \u00d7 2012)",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.24
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3186, 1267.0) from the top left."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.260",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 0.0084958,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.0004248,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus (3950 \u00d7 2012)",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.26
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3416, 1220.0) from the top left."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.280",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 0.0161423,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.0008071,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus (3950 \u00d7 2012)",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.28
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3646, 1188.5) from the top left."
+  },
+  {
+   "id": "fig3b/wall_pressure/f300/x0.295",
+   "quantity": "wall_pressure_amplitude_over_p_inf1",
+   "value": 0.0212537,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.0010627,
+   "source": "schuabb2025",
+   "locator": "Fig. 3(b), black DNS modulus (3950 \u00d7 2012)",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.295
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3819, 1175.0) from the top left."
+  },
+  {
+   "id": "fig4/peak_N/f300/Rn0.05",
+   "quantity": "peak_n_factor",
+   "value": 7.75,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.05
+   },
+   "verified": false,
+   "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+  },
+  {
+   "id": "fig4/peak_N/f300/Rn0.5",
+   "quantity": "peak_n_factor",
+   "value": 7.65,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5
+   },
+   "verified": false,
+   "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+  },
+  {
+   "id": "fig4/peak_N/f350/Rn0.05",
+   "quantity": "peak_n_factor",
+   "value": 6.45,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 350,
+    "nose_radius_mm": 0.05
+   },
+   "verified": false,
+   "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+  },
+  {
+   "id": "fig4/peak_N/f350/Rn0.5",
+   "quantity": "peak_n_factor",
+   "value": 6.05,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 350,
+    "nose_radius_mm": 0.5
+   },
+   "verified": false,
+   "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+  },
+  {
+   "id": "fig4/peak_N/f400/Rn0.05",
+   "quantity": "peak_n_factor",
+   "value": 5.4,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 400,
+    "nose_radius_mm": 0.05
+   },
+   "verified": false,
+   "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+  },
+  {
+   "id": "fig4/peak_N/f400/Rn0.5",
+   "quantity": "peak_n_factor",
+   "value": 4.8,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 400,
+    "nose_radius_mm": 0.5
+   },
+   "verified": false,
+   "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+  },
+  {
+   "id": "fig4/peak_N/f450/Rn0.05",
+   "quantity": "peak_n_factor",
+   "value": 4.65,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 450,
+    "nose_radius_mm": 0.05
+   },
+   "verified": false,
+   "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+  },
+  {
+   "id": "fig4/peak_N/f450/Rn0.5",
+   "quantity": "peak_n_factor",
+   "value": 3.75,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 450,
+    "nose_radius_mm": 0.5
+   },
+   "verified": false,
+   "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+  },
+  {
+   "id": "fig4/peak_N/f500/Rn0.05",
+   "quantity": "peak_n_factor",
+   "value": 3.95,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 500,
+    "nose_radius_mm": 0.05
+   },
+   "verified": false,
+   "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+  },
+  {
+   "id": "fig4/peak_N/f500/Rn0.5",
+   "quantity": "peak_n_factor",
+   "value": 2.9,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 500,
+    "nose_radius_mm": 0.5
+   },
+   "verified": false,
+   "note": "Linear (planar slow acoustic wave) N factor; maximum of the curve at this frequency."
+  },
+  {
+   "id": "fig4/peak_N_location/f300/Rn0.05",
+   "quantity": "peak_n_factor_location",
+   "value": 0.35,
+   "units": "m",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.01,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.05
+   },
+   "verified": false,
+   "note": "Read off a flat curve maximum."
+  },
+  {
+   "id": "fig4/peak_N_location/f300/Rn0.5",
+   "quantity": "peak_n_factor_location",
+   "value": 0.36,
+   "units": "m",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.01,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5
+   },
+   "verified": false,
+   "note": "Read off a flat curve maximum."
+  },
+  {
+   "id": "fig4/peak_N_location/f350/Rn0.05",
+   "quantity": "peak_n_factor_location",
+   "value": 0.25,
+   "units": "m",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.01,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 350,
+    "nose_radius_mm": 0.05
+   },
+   "verified": false,
+   "note": "Read off a flat curve maximum."
+  },
+  {
+   "id": "fig4/peak_N_location/f350/Rn0.5",
+   "quantity": "peak_n_factor_location",
+   "value": 0.25,
+   "units": "m",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.01,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 350,
+    "nose_radius_mm": 0.5
+   },
+   "verified": false,
+   "note": "Read off a flat curve maximum."
+  },
+  {
+   "id": "fig4/peak_N_location/f400/Rn0.05",
+   "quantity": "peak_n_factor_location",
+   "value": 0.19,
+   "units": "m",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.01,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 400,
+    "nose_radius_mm": 0.05
+   },
+   "verified": false,
+   "note": "Read off a flat curve maximum."
+  },
+  {
+   "id": "fig4/peak_N_location/f400/Rn0.5",
+   "quantity": "peak_n_factor_location",
+   "value": 0.18,
+   "units": "m",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.01,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 400,
+    "nose_radius_mm": 0.5
+   },
+   "verified": false,
+   "note": "Read off a flat curve maximum."
+  },
+  {
+   "id": "fig4/peak_N_location/f450/Rn0.05",
+   "quantity": "peak_n_factor_location",
+   "value": 0.15,
+   "units": "m",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.01,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 450,
+    "nose_radius_mm": 0.05
+   },
+   "verified": false,
+   "note": "Read off a flat curve maximum."
+  },
+  {
+   "id": "fig4/peak_N_location/f450/Rn0.5",
+   "quantity": "peak_n_factor_location",
+   "value": 0.135,
+   "units": "m",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.01,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 450,
+    "nose_radius_mm": 0.5
+   },
+   "verified": false,
+   "note": "Read off a flat curve maximum."
+  },
+  {
+   "id": "fig4/peak_N_location/f500/Rn0.05",
+   "quantity": "peak_n_factor_location",
+   "value": 0.105,
+   "units": "m",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.01,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 500,
+    "nose_radius_mm": 0.05
+   },
+   "verified": false,
+   "note": "Read off a flat curve maximum."
+  },
+  {
+   "id": "fig4/peak_N_location/f500/Rn0.5",
+   "quantity": "peak_n_factor_location",
+   "value": 0.1,
+   "units": "m",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.01,
+   "source": "schuabb2025",
+   "locator": "Fig. 4",
+   "conditions": {
+    "f_kHz": 500,
+    "nose_radius_mm": 0.5
+   },
+   "verified": false,
+   "note": "Read off a flat curve maximum."
+  },
+  {
+   "id": "fig4a/n_factor/f300/x0.180",
+   "quantity": "wall_pressure_n_factor",
+   "value": 2.23,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(a), solid orange DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.18
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1010, 1216.0) from the top left."
+  },
+  {
+   "id": "fig4a/n_factor/f300/x0.200",
+   "quantity": "wall_pressure_n_factor",
+   "value": 3.13,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(a), solid orange DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.2
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1089, 1129.0) from the top left."
+  },
+  {
+   "id": "fig4a/n_factor/f300/x0.220",
+   "quantity": "wall_pressure_n_factor",
+   "value": 4.28,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(a), solid orange DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.22
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1169, 1017.5) from the top left."
+  },
+  {
+   "id": "fig4a/n_factor/f300/x0.240",
+   "quantity": "wall_pressure_n_factor",
+   "value": 5.48,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(a), solid orange DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.24
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1248, 901.5) from the top left."
+  },
+  {
+   "id": "fig4a/n_factor/f300/x0.260",
+   "quantity": "wall_pressure_n_factor",
+   "value": 6.44,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(a), solid orange DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.26
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1328, 809.5) from the top left."
+  },
+  {
+   "id": "fig4a/n_factor/f300/x0.280",
+   "quantity": "wall_pressure_n_factor",
+   "value": 7.06,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(a), solid orange DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.28
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1407, 749.0) from the top left."
+  },
+  {
+   "id": "fig4a/n_factor/f300/x0.295",
+   "quantity": "wall_pressure_n_factor",
+   "value": 7.34,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(a), solid orange DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.5,
+    "x_m": 0.295
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1467, 722.0) from the top left."
+  },
+  {
+   "id": "fig4b/growth/f300/downstream",
+   "quantity": "wall_pressure_n_factor",
+   "value": 7.74,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(b), dashed DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.05,
+    "x_m": 0.345
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3677, 683.0) from the top left."
+  },
+  {
+   "id": "fig4b/growth/f300/upstream",
+   "quantity": "wall_pressure_n_factor",
+   "value": 3.3,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(b), dashed DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 300,
+    "nose_radius_mm": 0.05,
+    "x_m": 0.2009
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3105, 1112.5) from the top left."
+  },
+  {
+   "id": "fig4b/growth/f350/downstream",
+   "quantity": "wall_pressure_n_factor",
+   "value": 6.25,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(b), dashed DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 350,
+    "nose_radius_mm": 0.05,
+    "x_m": 0.22
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3181, 827.0) from the top left."
+  },
+  {
+   "id": "fig4b/growth/f350/upstream",
+   "quantity": "wall_pressure_n_factor",
+   "value": 2.72,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(b), dashed DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 350,
+    "nose_radius_mm": 0.05,
+    "x_m": 0.146
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2887, 1168.5) from the top left."
+  },
+  {
+   "id": "fig4b/growth/f400/downstream",
+   "quantity": "wall_pressure_n_factor",
+   "value": 5.36,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(b), dashed DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 400,
+    "nose_radius_mm": 0.05,
+    "x_m": 0.1699
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2982, 913.0) from the top left."
+  },
+  {
+   "id": "fig4b/growth/f400/upstream",
+   "quantity": "wall_pressure_n_factor",
+   "value": 2.51,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(b), dashed DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 400,
+    "nose_radius_mm": 0.05,
+    "x_m": 0.114
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2760, 1189.0) from the top left."
+  },
+  {
+   "id": "fig4b/growth/f450/downstream",
+   "quantity": "wall_pressure_n_factor",
+   "value": 4.63,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(b), dashed DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 450,
+    "nose_radius_mm": 0.05,
+    "x_m": 0.1349
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2843, 984.0) from the top left."
+  },
+  {
+   "id": "fig4b/growth/f450/upstream",
+   "quantity": "wall_pressure_n_factor",
+   "value": 2.17,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(b), dashed DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 450,
+    "nose_radius_mm": 0.05,
+    "x_m": 0.0901
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2665, 1221.5) from the top left."
+  },
+  {
+   "id": "fig4b/growth/f500/downstream",
+   "quantity": "wall_pressure_n_factor",
+   "value": 3.93,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(b), dashed DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 500,
+    "nose_radius_mm": 0.05,
+    "x_m": 0.117
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2772, 1051.5) from the top left."
+  },
+  {
+   "id": "fig4b/growth/f500/upstream",
+   "quantity": "wall_pressure_n_factor",
+   "value": 0.97,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIGITIZABLE",
+   "readoff_uncertainty": 0.1,
+   "source": "schuabb2025",
+   "locator": "Fig. 4(b), dashed DNS trace (3948 \u00d7 1882)",
+   "conditions": {
+    "f_kHz": 500,
+    "nose_radius_mm": 0.05,
+    "x_m": 0.0601
+   },
+   "verified": true,
+   "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2546, 1338.0) from the top left."
+  },
+  {
+   "id": "sec3.2/freestream_prms",
+   "quantity": "freestream_rms_pressure_ratio",
+   "value": 0.04,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Sec. 3.2 text; Fig. 10",
+   "conditions": {
+    "station": "pre-shock"
+   },
+   "verified": true,
+   "verified_note": "Checked against the open journal HTML (Cambridge Core).",
+   "note": "(p'rms)inf,1 / p_inf,1 \u2248 0.04; the paper calls it consistent with the 3-5% HWT-8 noise level."
+  },
+  {
+   "id": "sec3.2/wall_to_freestream_prms",
+   "quantity": "wall_to_freestream_rms_ratio",
+   "value": 2,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Sec. 3.2 text; Fig. 10",
+   "verified": true,
+   "verified_note": "Checked against the open journal HTML (Cambridge Core).",
+   "note": "(p'rms)w / (p'rms)inf,1 \u2248 2. Approximate."
+  },
+  {
+   "id": "sec3.3/N_at_xtr/Rn0.05",
+   "quantity": "n_factor_at_onset",
+   "value": 7.14,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Sec. 3.3 text",
+   "conditions": {
+    "nose_radius_mm": 0.05,
+    "x_m": 0.275
+   },
+   "verified": true,
+   "verified_note": "Checked against the open journal HTML (Cambridge Core)."
+  },
+  {
+   "id": "sec3.3/N_at_xtr/Rn0.5",
+   "quantity": "n_factor_at_onset",
+   "value": 7,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Sec. 3.3 text",
+   "conditions": {
+    "nose_radius_mm": 0.5,
+    "x_m": 0.275
+   },
+   "verified": true,
+   "verified_note": "Checked against the open journal HTML (Cambridge Core)."
+  },
+  {
+   "id": "table1/M1",
+   "quantity": "freestream_mach",
+   "value": 8.08,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Table 1",
+   "conditions": {
+    "station": "pre-shock"
+   },
+   "verified": false
+  },
+  {
+   "id": "table1/M2",
+   "quantity": "post_shock_mach",
+   "value": 7.07,
+   "units": "1",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Table 1",
+   "conditions": {
+    "station": "just behind the oblique shock"
+   },
+   "verified": false,
+   "note": "State just behind the shock, not the cone surface (tests/test_meanflow.py reproduces it with oblique-shock relations at 10.27 deg)."
+  },
+  {
+   "id": "table1/Re_unit",
+   "quantity": "unit_reynolds_number",
+   "value": 12.2,
+   "units": "1e6/m",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Table 1",
+   "conditions": {
+    "station": "pre-shock"
+   },
+   "verified": false
+  },
+  {
+   "id": "table1/T1",
+   "quantity": "freestream_temperature",
+   "value": 43.9,
+   "units": "K",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Table 1",
+   "conditions": {
+    "station": "pre-shock"
+   },
+   "verified": false
+  },
+  {
+   "id": "table1/T2",
+   "quantity": "post_shock_temperature",
+   "value": 56.14,
+   "units": "K",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Table 1",
+   "conditions": {
+    "station": "just behind the oblique shock"
+   },
+   "verified": false
+  },
+  {
+   "id": "table1/Tw",
+   "quantity": "wall_temperature",
+   "value": 298,
+   "units": "K",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Table 1",
+   "verified": false
+  },
+  {
+   "id": "table1/p1",
+   "quantity": "freestream_pressure",
+   "value": 448.8,
+   "units": "Pa",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Table 1",
+   "conditions": {
+    "station": "pre-shock"
+   },
+   "verified": false
+  },
+  {
+   "id": "table1/p2",
+   "quantity": "post_shock_pressure",
+   "value": 1010.02,
+   "units": "Pa",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Table 1",
+   "conditions": {
+    "station": "just behind the oblique shock"
+   },
+   "verified": false,
+   "note": "p_inf,2: the normalising pressure for the DNS amplitudes (Fig. 14)."
+  },
+  {
+   "id": "text/P0",
+   "quantity": "stagnation_pressure",
+   "value": 4692,
+   "units": "kPa",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Sec. 2 text (\"P0 \u2248 4692 kPa\")",
+   "verified": true,
+   "verified_note": "Checked against the open journal HTML (Cambridge Core).",
+   "note": "Approximate."
+  },
+  {
+   "id": "text/T0",
+   "quantity": "stagnation_temperature",
+   "value": 617,
+   "units": "K",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Sec. 2 text (\"T0 \u2248 617 K\")",
+   "verified": true,
+   "verified_note": "Checked against the open journal HTML (Cambridge Core).",
+   "note": "Approximate."
+  },
+  {
+   "id": "text/cone_length_dns",
+   "quantity": "cone_length",
+   "value": 0.56,
+   "units": "m",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Sec. 2 text",
+   "conditions": {
+    "case": "DNS"
+   },
+   "verified": true,
+   "verified_note": "Checked against the open journal HTML (Cambridge Core). The experimental model is 0.517 m."
+  },
+  {
+   "id": "text/cone_length_experiment",
+   "quantity": "cone_length",
+   "value": 0.517,
+   "units": "m",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Sec. 2 text",
+   "conditions": {
+    "case": "HWT-8 experiment"
+   },
+   "verified": true,
+   "verified_note": "Checked against the open journal HTML (Cambridge Core)."
+  },
+  {
+   "id": "text/nose_radius_dns",
+   "quantity": "nose_radius",
+   "value": 0.5,
+   "units": "mm",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Sec. 2 text",
+   "conditions": {
+    "case": "DNS"
+   },
+   "verified": true,
+   "verified_note": "Checked against the open journal HTML (Cambridge Core)."
+  },
+  {
+   "id": "text/nose_radius_experiment",
+   "quantity": "nose_radius",
+   "value": 0.05,
+   "units": "mm",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Sec. 2 text",
+   "conditions": {
+    "case": "HWT-8 experiment"
+   },
+   "verified": true,
+   "verified_note": "Checked against the open journal HTML (Cambridge Core)."
+  },
+  {
+   "id": "text/shock_angle",
+   "quantity": "shock_angle",
+   "value": 10.27,
+   "units": "deg",
+   "uncertainty": null,
+   "provenance": "DIRECT",
+   "source": "schuabb2025",
+   "locator": "Sec. 2.2 text",
+   "verified": true,
+   "verified_note": "Checked against the open journal HTML (Cambridge Core)."
+  }
+ ]
 }
