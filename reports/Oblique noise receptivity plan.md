@@ -148,7 +148,9 @@ Both behaviours come from the near-nose region, where a locally plane shock is n
 
 **Conclusion:** the remaining uncertainty is concentrated in the first few millimetres: the nose or leading-edge region, where the mean flow, the shock shape and the receptivity have to be computed together.
 
-**Next technical step:** a steady Navier–Stokes mean flow of the nose region, sharp (Rn = 0.05 mm) and Rn = 0.5 mm, with the HLNS domain starting at the nose. HYMOR or a purpose-built shock-fitted solver are the options. This would make both the planar check against the Rn = 0.5 mm DNS and the oblique coefficient meaningful.
+**In progress (2026-12-07):** see `reports/Nose region design.md`. Two modules are being built in parallel: (A) a steady Navier–Stokes mean flow of the blunted cone, and (B) a curvilinear, shock-fitted HLNS that starts at the nose.
+
+**Next technical step (original note):** a steady Navier–Stokes mean flow of the nose region, sharp (Rn = 0.05 mm) and Rn = 0.5 mm, with the HLNS domain starting at the nose. HYMOR or a purpose-built shock-fitted solver are the options. This would make both the planar check against the Rn = 0.5 mm DNS and the oblique coefficient meaningful.
 
 ### Later
 Oxford HDT angle effects (Ceruzzi et al., AIAA 2024-2187; needs calibrated FLDI), Purdue quiet flow (needs a freestream spectrum), secondary-receptivity closure, flight.
