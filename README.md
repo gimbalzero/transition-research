@@ -17,7 +17,7 @@ predicted. See `reports/Oblique noise receptivity plan.md` for the plan and evid
 | | NASA TP-2858 Table II (M = 4.5 oblique first mode) | omega_r to 7e-7, omega_i to 0.05% |
 | Cone N-factors (parallel LST) | Schuabb Fig. 4, peak N at 300-500 kHz | 0.36-0.56 below DNS/PSE (Rn = 0.05 mm); see validation/ |
 | Linear PSE (nonparallel + curvature) | Parallel limit = LST; x-independent flow = LST | 1e-10 / 1e-8 |
-| Cone N-factors (PSE) | Schuabb Fig. 4 | peak locations within ~0.01-0.03 m; peak N still 0.33-0.64 low (`validation/schuabb_pse.py`) |
+| Cone N-factors (PSE) | Schuabb Fig. 4(b), growth between two points per curve (convention-free) | within 0.17 (mean +0.5%); peaks within ~0.01-0.03 m (`validation/schuabb_growth_compare.py`) |
 
 Validation data (experiment and DNS values, each with its source, provenance label and units)
 live in `data/`; see `data/README.md` and `hyptran.data`.

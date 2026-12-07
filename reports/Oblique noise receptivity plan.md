@@ -141,3 +141,28 @@ Peak N(p_w) against Schuabb Fig. 4 (`validation/schuabb_pse.py`, `.log`):
   1. The N definition used for Fig. 4. Is A0 taken at branch I, and is it wall pressure or another quantity? Using our amplitude-minimum definition instead adds +0.3–0.45, which would bring 4 of 5 frequencies inside the band. This must be resolved from the paper text before anything else.
   2. The mean flow. Similarity theory against Navier–Stokes, the induced pressure gradient (χ ≈ 0.1–0.2 near branch I), and the 0.05 mm nose.
 - **Next:** read how Schuabb et al. define N in Fig. 4. If that does not explain the offset, solve a Navier–Stokes or boundary-layer mean flow with the viscous–inviscid interaction included.
+
+### Step 1b resolved: the peak-N gap is a reference convention (2026-12-07)
+
+The full text of Schuabb et al. was read for the N definition. Fig. 4 shows "N-factors based on wall-pressure fluctuations as computed via the DNS and the linear PSE" (Sec. 2.3). The text never states the reference amplitude, but the figure shows it:
+- The curves sit near N = 0 at x ≈ 0.03–0.07 m, with excursions below zero, so N is referenced **near the leading edge**.
+- By our LST branch I, the curves already read about 0.4–1.0.
+
+Our Step 1 and 1b numbers were referenced at branch I, so peak N could not match.
+
+**Convention-free check** (`validation/schuabb_growth_compare.py`, `.log`). This compares the growth ΔN between the two verified `fig4b/growth` points of each Fig. 4(b) curve (Rn = 0.05 mm):
+
+| f (kHz) | ΔN Fig. 4(b) | LST | PSE |
+|---|---|---|---|
+| 300 | 4.44 ± 0.14 | 4.98 (+0.54) | 4.61 (+0.17) |
+| 350 | 3.53 | 3.70 (+0.17) | 3.59 (+0.06) |
+| 400 | 2.85 | 2.94 (+0.09) | 2.83 (−0.02) |
+| 450 | 2.46 | 2.49 (+0.03) | 2.37 (−0.09) |
+| 500 | 2.96 | 3.17 (+0.21) | 2.99 (+0.03) |
+
+- **Result:** PSE matches the DNS growth to within 0.17, mean +0.5%, mostly inside the read-off error. **Step 1 passes on growth and peak location.** The similarity mean flow is adequate for the second mode at 300–500 kHz. No Navier–Stokes mean flow is needed yet.
+- **Peak N with a common reference.** When our PSE curve is shifted by the Fig. 4 value at our branch I, peak N agrees to within +0.1–0.2 at 300–350 kHz. At 450–500 kHz the difference is +0.3–0.7, because branch I there falls in the noisy region near the leading edge.
+
+**Consequences for Step 2:**
+1. **Schuabb's A0 is at the leading edge, not at branch I.** Fig. 14's A0 (0.033%/0.039%) is Amax/e^N with this leading-edge-referenced N (Sec. 3.3, Marineau et al. 2019 procedure). The equivalent amplitude at our branch I is larger by e^{N_Fig4(x_I)} ≈ 1.5–2.7 (0.4–1.0 in N). The inferred effective coefficient of 0.14–0.18 in this plan must be rechecked on the same reference before it is used as the Step 2 go criterion.
+2. **The receptivity calculation must reach downstream of branch I.** The 0.4–1.0 of N accumulated between the leading edge and branch I lies in the receptivity region, where a PSE started from an LST mode is not valid. The Step 2 receptivity solver must therefore cover the nose through branch I. Equivalently, the receptivity coefficient must be defined at a downstream station, with PSE carrying it onward.

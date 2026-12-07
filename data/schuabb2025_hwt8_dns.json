@@ -8,7 +8,9 @@
   "description": "Flow conditions, linear N factors and DNS wall-pressure amplitudes from Schuabb et al. (2025). Table 1 is an image in the journal HTML, so its transcription was not re-checked here.",
   "definitions": {
     "transition_onset": "DNS: x location of the peak wall-pressure fluctuation p'_w.",
-    "amplitude_normalisation": "Broadband breakdown and initial amplitudes use p_inf,2, just behind the shock (Table 1). Fig. 3(b) plots the monochromatic wall-pressure modulus relative to the upstream freestream pressure p_inf,1."
+    "amplitude_normalisation": "Broadband breakdown and initial amplitudes use p_inf,2, just behind the shock (Table 1). Fig. 3(b) plots the monochromatic wall-pressure modulus relative to the upstream freestream pressure p_inf,1.",
+    "n_factor_reference": "Fig. 4: 'N-factors based on wall-pressure fluctuations as computed via the DNS and the linear PSE' (Sec. 2.3). The text gives no reference amplitude. In the figure the curves sit near N = 0 at x ~ 0.03-0.07 m, with excursions down to about -2 near the leading edge, so N is referenced near the leading edge, not at the local branch I. At the parallel-LST branch I of our similarity mean flow (x = 0.136, 0.099, 0.076, 0.060, 0.048 m for 300-500 kHz) the Rn = 0.05 mm curves already read about 0.8, 0.7, 0.4, 0.8, 1.0 (digitized 2026-12-07, +-0.2; noisy upstream). Peak N therefore depends on this convention; growth between two downstream points does not.",
+    "initial_amplitude": "Sec. 3.3/Fig. 14: 'the initial amplitude Ao is estimated from Amax and the N-factor value from the linear PSE (figure 4a) following the procedure outlined in Marineau et al. (2019)'. A0 is thus the amplitude at the Fig. 4 reference (N = 0, near the leading edge)."
   },
   "sources": {
     "schuabb2025": {
