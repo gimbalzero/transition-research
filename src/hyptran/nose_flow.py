@@ -667,9 +667,7 @@ class NSSolver:
             dt = self.local_dt(W, cfl)
             self.add_time_term(J, W, dt)
             try:
-                lu = spla.splu(J, permc_spec="MMD_AT_PLUS_A", diag_pivot_thresh=0.1,
-                               options=dict(SymmetricMode=True))
-                dW = lu.solve(-R.reshape(-1)).reshape(W.shape)
+                dW = self.linear_solve(J, -R.reshape(-1)).reshape(W.shape)
             except RuntimeError:
                 cfl *= 0.3
                 continue
@@ -714,6 +712,36 @@ class NSSolver:
                 break
         self.order = order
         return W, np.array(hist)
+
+    def linear_solve(self, J, b):
+        """Solve J x = b with SuperLU. Rows are first scaled by the inverse 4x4 diagonal
+        blocks, which makes diagonal pivoting safe; pivoting would destroy the fill-
+        reducing ordering (10-50x slower). Falls back to threshold pivoting if the
+        unpivoted factorisation is inaccurate."""
+        pt = self._pattern
+        dg = pt["diag"]
+        D = np.empty((len(dg), 4, 4))
+        D[pt["r"][dg]] = J.data[pt["pos"][dg]]
+        Dinv = np.linalg.inv(D)
+        n = len(dg)
+        B = sps.bsr_matrix((Dinv, np.arange(n), np.arange(n + 1)), shape=J.shape)
+        A = (B @ J).tocsc()
+        rhs = B @ b
+        x = None
+        try:
+            lu = spla.splu(A, permc_spec="MMD_AT_PLUS_A", diag_pivot_thresh=0.0,
+                           options=dict(SymmetricMode=True))
+            x = lu.solve(rhs)
+            if not np.all(np.isfinite(x)) or \
+                    np.linalg.norm(A @ x - rhs) > 1e-8 * np.linalg.norm(rhs):
+                x = None
+        except RuntimeError:
+            x = None
+        if x is None:
+            lu = spla.splu(A, permc_spec="MMD_AT_PLUS_A", diag_pivot_thresh=0.1,
+                           options=dict(SymmetricMode=True))
+            x = lu.solve(rhs)
+        return x
 
     @staticmethod
     def _norm(R):
@@ -896,10 +924,16 @@ class NoseMeanFlow:
         e_ext = np.concatenate([[0.0], ec])
         self._s_range = (0.0, float(gd.s_nodes[-1]))
         self._spl = {}
+        # The first cell centre carries the O(h^2) error of the finite-volume wall
+        # closure; interpolating it as well as the exact wall row makes the eta-spline
+        # ring over the first few cells (5-10 % in U_yy, T_yy). Skip it for U, V, T
+        # (for P the wall row is itself extrapolated from the first two cells).
+        keep = np.r_[0, 2:len(e_ext)]
         for name, F, sign in (("U", Uf, -1.0), ("V", Vf, 1.0), ("T", Tf, 1.0), ("P", Pf, 1.0)):
             D = np.concatenate([rows[name][:, None], F], 1)
             D = np.concatenate([sign * D[:nm][::-1], D], 0)
-            self._spl[name] = RectBivariateSpline(s_ext, e_ext, D, kx=3, ky=5, s=0)
+            k = keep if name != "P" else slice(None)
+            self._spl[name] = RectBivariateSpline(s_ext, e_ext[k], D[:, k], kx=3, ky=5, s=0)
         inf = dict(U=fs["U1"] / e.U, T=fs["T1"] / e.T, P=fs["p1"] / (e.rho * e.U**2))
         self._inf = inf
         # shock
@@ -971,6 +1005,26 @@ class NoseMeanFlow:
         s = float(s)
         n = np.atleast_1d(np.asarray(n, float))
         s = min(max(s, 0.0), self._s_range[1])
+        out = self._fields(s, n)
+        # Second derivatives: between the wall row and the first cell centre the spline
+        # is pinned only by the wall values and overshoots (about 2x at the wall). Hold
+        # them at their first-cell-centre values there.
+        n_c0 = float(self.gd.n_of(np.array([s]), np.array([self.gd.eta_c[0]]))[0])
+        below = n < n_c0
+        if np.any(below):
+            ref = self._fields(s, np.array([n_c0]))
+            for k in out:
+                if k.endswith(("_xx", "_xy", "_yy")):
+                    out[k] = np.where(below, ref[k][0], out[k])
+        gas, Te = self.gas, self.profile.Te
+        mue = float(gas.mu(Te))
+        Td = out["T"] * Te
+        out["M0"] = gas.mu(Td) / mue
+        out["MT"] = gas.dmu_dT(Td) * Te / mue
+        out["MTT"] = gas.d2mu_dT2(Td) * Te**2 / mue
+        return out
+
+    def _fields(self, s, n):
         eta, es, en, ess, esn, enn = self._eta_derivs(s, n)
         outside = eta > 1.0
         et = np.clip(eta, 0.0, 1.0)
@@ -993,12 +1047,6 @@ class NoseMeanFlow:
             for k in list(out):
                 base = k.split("_")[0]
                 out[k] = np.where(outside, fill[base] if k == base else 0.0, out[k])
-        gas, Te = self.gas, self.profile.Te
-        mue = float(gas.mu(Te))
-        Td = out["T"] * Te
-        out["M0"] = gas.mu(Td) / mue
-        out["MT"] = gas.dmu_dT(Td) * Te / mue
-        out["MTT"] = gas.d2mu_dT2(Td) * Te**2 / mue
         return out
 
     # ---------------------------------------------------------------- diagnostics
@@ -1092,7 +1140,10 @@ def solve_case(setup: CaseSetup, M1=HWT8["M1"], p1=HWT8["p1"], T1=HWT8["T1"], Tw
         t = time.time()
         sv = NSSolver(Grid(geom, gd), M1, T1, p1, Tw, gas, l0)
         if W is None:
-            W = sv.freestream()
+            nb = billig_normal_distance(geom, M1, edge.shock_angle_deg, gd.s_c)
+            nb = np.maximum(nb, np.maximum(gd.s_c - geom.s_t, 0)
+                            * np.tan(np.radians(edge.shock_angle_deg) - geom.thc))
+            W = initial_guess(sv, nb)
         if verbose:
             print(f"[{tag}] grid {gd.NI} x {gd.NJ}", flush=True)
         W, h = sv.solve(W, verbose=verbose, **kw)
@@ -1109,15 +1160,14 @@ def solve_case(setup: CaseSetup, M1=HWT8["M1"], p1=HWT8["p1"], T1=HWT8["T1"], Tw
         W_c = interpolate_solution(gd_c, W_c, new_c)
         gd_c = new_c
         W_c = run(gd_c, W_c, f"coarse-refit{k}", order=2, cfl0=10.0, tol=tol if k == refits - 1 else 1e-6,
-                  max_it=300)
+                  max_it=300, first_order_drop=None)
     out = {}
-    meta = lambda tag: dict(level=tag, NI=0, NJ=0)
     if "coarse" in levels:
         out["coarse"] = NoseMeanFlow(geom, gd_c, W_c, M1, p1, T1, Tw, gas, l0,
                                      dict(level="coarse", time_s=sum(info["timing"].values())))
     if "fine" in levels:
         W_f = interpolate_solution(gd_c, W_c, fine)
-        W_f = run(fine, W_f, "fine", order=2, cfl0=10.0, tol=tol, max_it=200)
+        W_f = run(fine, W_f, "fine", order=2, cfl0=10.0, tol=tol, max_it=200, first_order_drop=None)
         out["fine"] = NoseMeanFlow(geom, fine, W_f, M1, p1, T1, Tw, gas, l0,
                                    dict(level="fine", time_s=sum(info["timing"].values())))
     out["info"] = info
