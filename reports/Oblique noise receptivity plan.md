@@ -198,3 +198,28 @@ The incident tone is A_p/p∞,1 = 3.2e-3/448.8 = 7.13e-6, so **C_planar ≈ 2.0*
 Source: `validation/hwt8_effective_coefficient.py` and `.log`. The PSE sweep is cached in `hwt8_effective_coefficient.json`. A hand estimate made before the sweep gave 0.28 (0.22–0.37).
 
 **Conclusion.** The forcing-model gap survives the recheck, but at about 5–7× (3–3.5× under the peak convention) rather than 10×. Step 2 is still a meaningful go/no-go: a plausible spread of incidence angles has to reduce the planar response by this factor. The go criterion is restated above in reference-free form, as linear wall amplitudes at downstream stations. That way it no longer depends on the Fig. 4 reference or on the coefficient convention.
+
+## Step 2 design (2026-12-07)
+
+The receptivity solver has to carry a freestream wave through the shock, into the boundary layer near the tip, and past branch I, where PSE can take over. It is built in blocks, each verified before the next.
+
+1. **Shock transmission** (`hyptran.shock_transmission`, in progress). This is the linearised Rankine–Hugoniot interaction of a plane acoustic wave with a plane oblique shock: the McKenzie–Westphal problem, solved numerically.
+   - **Outputs:** the transmitted acoustic, entropy and vorticity amplitudes, their wavevectors, and the shock displacement, as functions of incidence angle ψ. All are frequency independent.
+   - **Checks:** exact jump residuals are O(ε²); the weak-shock limit transmits the wave unchanged; the post-shock state matches Table 1.
+   - **Use:** it gives the post-shock forcing and its trace phase speed along the cone surface. Mode S receptivity is strongest when that trace speed matches the mode's own phase speed near the tip, so this alone can show whether oblique incidence plausibly removes a factor of 5–7.
+   - **Comparison data:** the DNS broadband amplification, (p′rms)∞,2/(p′rms)∞,1 ≈ 2 (Sec. 3.2).
+   - **Results** (`validation/hwt8_shock_transmission.py`, `.log`; tests pass). Here ψ is the wavevector angle to the cone axis, and ψ > 0 tilts it away from the body.
+     - **ψ = 50–80°** (around the tunnel noise's preferred orientation; the plan notes the wavefront normal at about 70°): the transmitted pressure is amplified 1.9–2.0×. That is consistent with the DNS value of about 2. The paper does not fix the sign of the angle, and waves at ψ ≈ −70° transmit only 0.02×.
+     - **ψ = 0 (the planar DNS forcing) sits at a critical angle.** Between −2° and +1° the transmitted acoustic wave is evanescent. It is amplified ×6–9 at the shock and decays over 1–7 mm. It turns propagating at ψ ≈ 2°, where the amplification is ×5.
+     - **Phase matching.** At ψ = 0 the transmitted wave travels along the surface at 0.854 U_e, matching mode S near the tip (1 − 1/M_e = 0.855). The planar forcing is therefore both amplified and phase-matched. At 50–80° the trace speed is 0.73–0.18 U_e, far from mode S.
+     - **Reading.** This qualitatively supports the Step 2 hypothesis: obliquely incident noise should excite mode S much less efficiently than the planar wave. Quantifying it needs block 2.
+     - **Caveats.** The shock is treated as plane, not conical. The evanescent field matters only where the shock-layer height is comparable to its 1–7 mm decay length, which is near the tip (the shock is about 1.1 mm above the wall at x = 20 mm, assuming the 10.25° shock and 7° cone).
+2. **Harmonic linearised Navier–Stokes (HLNS)** on the shock layer, from x ≈ 5 mm to x ≈ 0.16 m (past the 300 kHz branch I).
+   - **Operator:** the existing symbolic operator, without the PSE truncation (keeps ∂²/∂x² and ∂²/∂x∂y). A fixed streamwise phase exp(iα_ref x) is factored out, so the grid only has to resolve beat lengths of 15–40 mm rather than the 3 mm wavelength.
+   - **Grid:** η = y/L(x) lines, Chebyshev in y and high-order finite differences in x. Azimuthal wavenumber n is a parameter, so oblique incidence is handled as a sum over n.
+   - **Top boundary:** shock-fitted, with the linearised jump conditions from block 1 and an unknown shock displacement.
+   - **Mean flow:** the similarity boundary layer matched to the Taylor–Maccoll inviscid field. This needs a mean pressure that varies across the shock layer: p rises from 1010 Pa behind the shock to 1181 Pa at the wall.
+3. **Hand-off to PSE** downstream of branch I. Check against the planar target: |p_w|/p∞,1 = 3.26e-3 at x = 0.24 m, for a 3.2e-3 Pa tone at 300 kHz.
+4. **Angle distributions** weighted by the Fig. 28 spectrum: the go/no-go itself.
+
+**Known gap.** The planar target comes from the Rn = 0.5 mm DNS, and the model is a sharp cone. Fig. 4(b) shows the 300 kHz N curves overlapping for x > 0.1 m. The receptivity amplitude near the tip may still differ, and this would be the first suspect if block 3 misses.
