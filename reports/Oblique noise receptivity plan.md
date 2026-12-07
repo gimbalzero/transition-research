@@ -155,3 +155,32 @@ absolute peak comparison still needs the reference used for the published
 DNS curves. The full audit has no marching warnings or step-limit violations.
 
 Reproduce with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python validation/schuabb_pse_peak_audit.py`.
+
+### Matched growth across all five frequencies
+
+Run `python validation/schuabb_pse_growth.py` to compare matched-station
+growth and reconstruct a DNS reference amplitude from the published plots.
+The digitized inputs, trace identities, pixel positions and read-off
+uncertainties are in [the Schuabb validation dataset](../data/schuabb2025_hwt8_dns.json).
+The matched intervals use visible centres of the Fig. 4(b) dashed traces.
+
+| Frequency (kHz) | Interval (m) | DNS ΔN | PSE ΔN | PSE − DNS |
+|---|---|---:|---:|---:|
+| 300 | 0.2009–0.3450 | 4.44 | 4.60 | +0.16 |
+| 350 | 0.1460–0.2200 | 3.53 | 3.58 | +0.05 |
+| 400 | 0.1140–0.1699 | 2.85 | 2.81 | −0.04 |
+| 450 | 0.0901–0.1349 | 2.46 | 2.35 | −0.11 |
+| 500 | 0.0601–0.1170 | 2.96 | 2.94 | −0.02 |
+
+These are differences along the archived 0.6 mm PSE curves. The
+matched-interval check is relative and cancels any constant offset in N.
+The original absolute peak-N comparison still applies separately.
+
+For the **300 kHz, 0.5 mm** DNS, Fig. 3(b) gives the wall-pressure modulus
+divided by upstream pressure and Fig. 4(a) gives N. Combining the two at
+seven stations gives an inferred reference amplitude
+$A_{ref}/p_{\infty,1} = (|p'_w|/p_{\infty,1})\exp(-N)$ with median
+**1.39 × 10⁻⁵** and range **1.36–1.53 × 10⁻⁵**. The plotted traces overlap in places, which limits the precision of this estimate. The paper does not give the
+reference selection rule or equivalent absolute wall-pressure curves for
+the **0.05 mm** linear-forcing case. Its absolute reference is still
+unresolved.
