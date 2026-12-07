@@ -8,7 +8,7 @@
   "description": "Flow conditions, linear N factors and DNS wall-pressure amplitudes from Schuabb et al. (2025). Table 1 is an image in the journal HTML, so its transcription was not re-checked here.",
   "definitions": {
     "transition_onset": "DNS: x location of the peak wall-pressure fluctuation p'_w.",
-    "amplitude_normalisation": "Wall-pressure amplitudes are normalised by p_inf,2, the pressure just behind the shock (Table 1)."
+    "amplitude_normalisation": "Broadband breakdown and initial amplitudes use p_inf,2, just behind the shock (Table 1). Fig. 3(b) plots the monochromatic wall-pressure modulus relative to the upstream freestream pressure p_inf,1."
   },
   "sources": {
     "schuabb2025": {
@@ -707,6 +707,438 @@
       "verified": true,
       "verified_note": "Checked against the open journal HTML (Cambridge Core).",
       "note": "(p'rms)w / (p'rms)inf,1 ≈ 2. Approximate."
+    },
+    {
+      "id": "fig4b/growth/f300/upstream",
+      "quantity": "wall_pressure_n_factor",
+      "value": 3.3,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.05,
+        "x_m": 0.2009
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3105, 1112.5) from the top left."
+    },
+    {
+      "id": "fig4b/growth/f300/downstream",
+      "quantity": "wall_pressure_n_factor",
+      "value": 7.74,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.05,
+        "x_m": 0.345
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3677, 683.0) from the top left."
+    },
+    {
+      "id": "fig4b/growth/f350/upstream",
+      "quantity": "wall_pressure_n_factor",
+      "value": 2.72,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 350,
+        "nose_radius_mm": 0.05,
+        "x_m": 0.146
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2887, 1168.5) from the top left."
+    },
+    {
+      "id": "fig4b/growth/f350/downstream",
+      "quantity": "wall_pressure_n_factor",
+      "value": 6.25,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 350,
+        "nose_radius_mm": 0.05,
+        "x_m": 0.22
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3181, 827.0) from the top left."
+    },
+    {
+      "id": "fig4b/growth/f400/upstream",
+      "quantity": "wall_pressure_n_factor",
+      "value": 2.51,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 400,
+        "nose_radius_mm": 0.05,
+        "x_m": 0.114
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2760, 1189.0) from the top left."
+    },
+    {
+      "id": "fig4b/growth/f400/downstream",
+      "quantity": "wall_pressure_n_factor",
+      "value": 5.36,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 400,
+        "nose_radius_mm": 0.05,
+        "x_m": 0.1699
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2982, 913.0) from the top left."
+    },
+    {
+      "id": "fig4b/growth/f450/upstream",
+      "quantity": "wall_pressure_n_factor",
+      "value": 2.17,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 450,
+        "nose_radius_mm": 0.05,
+        "x_m": 0.0901
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2665, 1221.5) from the top left."
+    },
+    {
+      "id": "fig4b/growth/f450/downstream",
+      "quantity": "wall_pressure_n_factor",
+      "value": 4.63,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 450,
+        "nose_radius_mm": 0.05,
+        "x_m": 0.1349
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2843, 984.0) from the top left."
+    },
+    {
+      "id": "fig4b/growth/f500/upstream",
+      "quantity": "wall_pressure_n_factor",
+      "value": 0.97,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 500,
+        "nose_radius_mm": 0.05,
+        "x_m": 0.0601
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2546, 1338.0) from the top left."
+    },
+    {
+      "id": "fig4b/growth/f500/downstream",
+      "quantity": "wall_pressure_n_factor",
+      "value": 3.93,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(b), dashed DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 500,
+        "nose_radius_mm": 0.05,
+        "x_m": 0.117
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2772, 1051.5) from the top left."
+    },
+    {
+      "id": "fig3b/wall_pressure/f300/x0.180",
+      "quantity": "wall_pressure_amplitude_over_p_inf1",
+      "value": 0.000129,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 6.5e-06,
+      "source": "schuabb2025",
+      "locator": "Fig. 3(b), black DNS modulus (3950 × 2012)",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.5,
+        "x_m": 0.18
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2495, 1425.5) from the top left."
+    },
+    {
+      "id": "fig4a/n_factor/f300/x0.180",
+      "quantity": "wall_pressure_n_factor",
+      "value": 2.23,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(a), solid orange DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.5,
+        "x_m": 0.18
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1010, 1216.0) from the top left."
+    },
+    {
+      "id": "fig3b/wall_pressure/f300/x0.200",
+      "quantity": "wall_pressure_amplitude_over_p_inf1",
+      "value": 0.0003501,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 1.75e-05,
+      "source": "schuabb2025",
+      "locator": "Fig. 3(b), black DNS modulus (3950 × 2012)",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.5,
+        "x_m": 0.2
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2726, 1376.5) from the top left."
+    },
+    {
+      "id": "fig4a/n_factor/f300/x0.200",
+      "quantity": "wall_pressure_n_factor",
+      "value": 3.13,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(a), solid orange DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.5,
+        "x_m": 0.2
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1089, 1129.0) from the top left."
+    },
+    {
+      "id": "fig3b/wall_pressure/f300/x0.220",
+      "quantity": "wall_pressure_amplitude_over_p_inf1",
+      "value": 0.001096,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 5.48e-05,
+      "source": "schuabb2025",
+      "locator": "Fig. 3(b), black DNS modulus (3950 × 2012)",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.5,
+        "x_m": 0.22
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (2956, 1320.5) from the top left."
+    },
+    {
+      "id": "fig4a/n_factor/f300/x0.220",
+      "quantity": "wall_pressure_n_factor",
+      "value": 4.28,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(a), solid orange DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.5,
+        "x_m": 0.22
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1169, 1017.5) from the top left."
+    },
+    {
+      "id": "fig3b/wall_pressure/f300/x0.240",
+      "quantity": "wall_pressure_amplitude_over_p_inf1",
+      "value": 0.0032604,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.000163,
+      "source": "schuabb2025",
+      "locator": "Fig. 3(b), black DNS modulus (3950 × 2012)",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.5,
+        "x_m": 0.24
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3186, 1267.0) from the top left."
+    },
+    {
+      "id": "fig4a/n_factor/f300/x0.240",
+      "quantity": "wall_pressure_n_factor",
+      "value": 5.48,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(a), solid orange DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.5,
+        "x_m": 0.24
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1248, 901.5) from the top left."
+    },
+    {
+      "id": "fig3b/wall_pressure/f300/x0.260",
+      "quantity": "wall_pressure_amplitude_over_p_inf1",
+      "value": 0.0084958,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.0004248,
+      "source": "schuabb2025",
+      "locator": "Fig. 3(b), black DNS modulus (3950 × 2012)",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.5,
+        "x_m": 0.26
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3416, 1220.0) from the top left."
+    },
+    {
+      "id": "fig4a/n_factor/f300/x0.260",
+      "quantity": "wall_pressure_n_factor",
+      "value": 6.44,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(a), solid orange DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.5,
+        "x_m": 0.26
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1328, 809.5) from the top left."
+    },
+    {
+      "id": "fig3b/wall_pressure/f300/x0.280",
+      "quantity": "wall_pressure_amplitude_over_p_inf1",
+      "value": 0.0161423,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.0008071,
+      "source": "schuabb2025",
+      "locator": "Fig. 3(b), black DNS modulus (3950 × 2012)",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.5,
+        "x_m": 0.28
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3646, 1188.5) from the top left."
+    },
+    {
+      "id": "fig4a/n_factor/f300/x0.280",
+      "quantity": "wall_pressure_n_factor",
+      "value": 7.06,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(a), solid orange DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.5,
+        "x_m": 0.28
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1407, 749.0) from the top left."
+    },
+    {
+      "id": "fig3b/wall_pressure/f300/x0.295",
+      "quantity": "wall_pressure_amplitude_over_p_inf1",
+      "value": 0.0212537,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.0010627,
+      "source": "schuabb2025",
+      "locator": "Fig. 3(b), black DNS modulus (3950 × 2012)",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.5,
+        "x_m": 0.295
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (3819, 1175.0) from the top left."
+    },
+    {
+      "id": "fig4a/n_factor/f300/x0.295",
+      "quantity": "wall_pressure_n_factor",
+      "value": 7.34,
+      "units": "1",
+      "uncertainty": null,
+      "provenance": "DIGITIZABLE",
+      "readoff_uncertainty": 0.1,
+      "source": "schuabb2025",
+      "locator": "Fig. 4(a), solid orange DNS trace (3948 × 1882)",
+      "conditions": {
+        "f_kHz": 300,
+        "nose_radius_mm": 0.5,
+        "x_m": 0.295
+      },
+      "verified": true,
+      "verified_note": "Read against the labelled axes in the publisher's raster. Trace centre at pixel (1467, 722.0) from the top left."
     }
   ]
 }
