@@ -1,0 +1,4 @@
+30 kHz planar wave, Rn = 0.5 mm: quasi-steady limits: stagnation point 45.43 (2 = d ln p02 / d ln M), cone 1.954 (d ln p_c / d ln M = 1.113)
+            N      0.1     0.3     0.5       1       2       5      10      20      40      60
+           60     43.5      30    14.1    3.35    2.35    1.71    1.61    1.85    1.92    1.84
+          100     43.4      30    14.1    3.35    2.35    1.71    1.61    1.85    1.93    1.85

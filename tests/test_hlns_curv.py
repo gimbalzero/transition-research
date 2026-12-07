@@ -171,7 +171,7 @@ def test_split_scheme_stable_at_small_steps():
 def test_blunt_nose_quasi_steady_stagnation_response():
     """Rn = 0.5 mm NS mean flow, 30 kHz planar slow wave from the stagnation point: the
     response is quasi-steady, p_w'/p' = (1 - 2 (1/(gamma M) + (gamma-1)/(2 gamma))) p02/p1
-    = 44.7 at the stagnation point, and with the inviscid top characteristic it does not
+    = 45.4 at the stagnation point, and with the inviscid top characteristic it does not
     depend on N (with the viscous top row N = 100 is wrong by an order of magnitude)."""
     import os
     from hyptran import nose_flow as nf

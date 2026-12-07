@@ -87,7 +87,7 @@ For testing B before A exists, B writes an adapter `ConeSimilarityCurv(pse.ConeM
    - The split scheme is stable at any ds and agrees with the old scheme where that one is stable.
 2. **Top characteristic row.** The outgoing characteristic relation at the shock was built from the full row, including the viscous ∂²/∂n² terms, which scale like N⁴/(g² Re). For the thin nose shock layer these dominate at N ≥ 100 and create a spurious layer at the top. The result changed by orders of magnitude with N.
    - `top_inviscid=True` builds the relation from the Euler operator.
-   - At 30 kHz the stagnation-point response is then 45.2 per unit incident pressure for N = 60, 100 and 140. The quasi-steady value is (1 − 2/(γM) − (γ−1)/γ)·p02/p1 = 44.7. Along the sphere the response follows 0.54·p_w/p∞.
+   - At 30 kHz the stagnation-point response is then 45.2 per unit incident pressure for N = 60, 100 and 140. The quasi-steady value is (1 − 2/(γM) − (γ−1)/γ)·p02/p1 = 45.4. Along the sphere the response follows 0.54·p_w/p∞. On the cone at 20–60 mm the 30 kHz response is 1.85–1.93, against the Taylor–Maccoll quasi-steady value of 1.95 (`nose_hlns.py quasisteady`).
 3. **Shock position.** The captured shock spans about 10 cells at the stagnation point and 4–7 cells on the cone.
    - `NoseMeanFlow.shock(s, "down")` detects the downstream edge on each column (median-filtered, clipped to 3–12 cells, smoothed).
    - The HLNS domain top sits at that edge through a callable `top_offset`.

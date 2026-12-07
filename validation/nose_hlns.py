@@ -11,7 +11,8 @@ Usage:
   python validation/nose_hlns.py check            integration checks on the 66 mm mean flow
   python validation/nose_hlns.py dns              planar wave vs the Rn = 0.5 mm DNS (needs
                                                   validation/nose_flow_Rn0.5_long.npz)
-  python validation/nose_hlns.py oblique <Rn>     psi = 70 deg azimuthal modes from the nose
+  python validation/nose_hlns.py quasisteady      30 kHz response vs the quasi-steady limits
+  python validation/nose_hlns.py oblique <Rn> [psi]  azimuthal modes of an oblique wave
 Results are cached in validation/nose_hlns_<mode>.json.
 """
 import os
@@ -158,6 +159,24 @@ if __name__ == "__main__":
             xg = mf.geometry.x_w(np.array(r["s"]))
             h = np.interp(xs, xg, r["pw"])
             print(f"   {str(r['case']['key'][1]):22s}" + " ".join(f"{a / dns[x]:6.2f}" for a, x in zip(h, xs)))
+    elif mode == "quasisteady":
+        # 30 kHz: the forced response must follow the steady flow's sensitivity to the
+        # free-stream state of a slow wave (d ln M = -(1/(gamma M) + (gamma-1)/(2 gamma)) A)
+        from hyptran.taylor_maccoll import cone_edge
+        mf = mean_flow("Rn0.5_long")
+        fs, gas = mf.freestream, mf.gas
+        M, gm = fs["M1"], gas.gamma
+        dlnM = -(1 / (gm * M) + (gm - 1) / (2 * gm))
+        fc = lambda m: cone_edge(m, fs["p1"], fs["T1"], 7.0, gas).p / fs["p1"]
+        k = (np.log(fc(M * 1.001)) - np.log(fc(M / 1.001))) / (2 * np.log(1.001))
+        cone = (1 + k * dlnM) * fc(M)
+        stag = (1 + 2 * dlnM) * nf.rayleigh_pitot(M, 1.0)
+        cases = [dict(mf="Rn0.5_long", Rn=0.5, s0=0.02, s1=60.0, f=30e3, ds_max=0.5, N=N,
+                      key=["qs", N]) for N in (60, 100)]
+        res = cached("quasisteady", cases, procs)
+        print(f"30 kHz planar wave, Rn = 0.5 mm: quasi-steady limits: stagnation point {stag:.2f}"
+              f" (2 = d ln p02 / d ln M), cone {cone:.3f} (d ln p_c / d ln M = {k:.3f})")
+        table(res, ["N"])
     elif mode == "oblique":
         # psi = 70 deg slow wave, azimuthal modes as hwt8_hlns_oblique_modes.py; mode n
         # starts where its forcing |J_n(K sin(psi) r)| first reaches 1e-5 (zero inflow;
