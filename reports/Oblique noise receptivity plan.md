@@ -27,7 +27,7 @@ Secondary-instability receptivity, which was the original flagship, comes back o
 | DNS onset | x_tr = 0.275 m (peak p'w), N = 7.00–7.14 | Schuabb Sec. 3.3 |
 | HWT-8 measured onset | 6.9: 0.489 m; 9.5: 0.360; 10.6: 0.322; 12.6: 0.284; 14.2: 0.284; 16.0: 0.246 (±0.038 m), units 1e6/m | Schuabb Fig. 15 (digitized) |
 | Shock / boundary-layer response | p'w/p'inf ≈ 2; wall PSD rolls off above about 100 kHz | Schuabb Figs. 10–11 |
-| Tunnel noise model | Slow acoustic plane waves, preferred angle about 20°, no angle distribution published | Schuabb Appendix A |
+| Tunnel noise model | Slow acoustic plane waves. The schlieren wavefronts show a preferred orientation of about 20° to the nozzle centreline in the streamwise–radial plane. | Schuabb Appendix A |
 | LaRC 20-inch noise DNS | Re 10.5 and 14e6/m; p'rms/p_inf 1.7–1.8% (about 2.4% with end-wall factor); slow acoustic; angle about 32°; Ub 0.65–0.70 U; resolved only to about 180 kHz | Hildebrand et al. AIAA 2020-0587; AIAA 2022-3776 slides (NTRS 20220006845) |
 | LaRC onset | Leidy 0° ray: 9.8: 406–457 mm; 11.5: 343–356; 13.1: about 305. Rufer: 10.7, 11.9, 13.0 (25 mm stations) | Leidy AIAA 2021-0149 Fig. 5; Rufer AIAA 2011-3877 Fig. 9 |
 
@@ -39,7 +39,44 @@ Secondary-instability receptivity, which was the original flagship, comes back o
 
 ### Step 2: mechanism test (go/no-go)
 - Linear receptivity of the cone to single slow acoustic waves, as a function of frequency and incidence angle. **Pass:** reproduce the planar coefficient of about 1–2.7 at 300 kHz.
-- Sum over an oblique, broadband slow-wave spectrum centred near 20° with the Fig. 11/28 spectrum. **Go:** effective coefficient 0.1–0.2, and A0 ≈ 0.033% and x_tr ≈ 0.275 m are reproduced. **No-go:** no plausible angle distribution gets there.
+- Use the Fig. 28 precursor-nozzle spectrum as the normalized frequency marginal of the incident field. Vary the wavevector direction distribution explicitly until the joint spectrum is available. **Go:** effective coefficient 0.1–0.2, and A0 ≈ 0.033% and x_tr ≈ 0.275 m are reproduced. **No-go:** no plausible angle distribution gets there.
+
+#### HWT-8 forcing inputs
+
+[Schuabb et al., Appendix A](https://doi.org/10.1017/jfm.2025.369) describes a
+three-dimensional spatial pressure spectrum extracted from an empty-nozzle
+DNS. Figure 28 shows the normalized frequency marginal at nozzle x ≈ 2.1 m.
+Figure 11 shows a different comparison in the cone DNS. Its wall trace is
+a response quantity, and its upstream trace is sampled in the cone case.
+Keep both distinct from the Fig. 28 precursor input.
+
+The [forcing dataset](../data/hwt8_nozzle_noise_dns.json) records the Fig. 28
+DNS trace and its digitization coordinates. Run
+`python validation/schuabb_nozzle_spectrum.py` to calculate the variance
+fractions. The sampled range, about 1.16–548 kHz, integrates to 0.993 without
+renormalization. The 300–500 kHz band contains about **0.79%** of the nozzle
+pressure variance, with a **0.55–1.05%** envelope from moving the digitized
+ordinates within their estimated read-off errors. The envelope describes plot-reading sensitivity.
+Converting this fraction to pressure
+requires the RMS level for the same spectrum. Appendix A.4 reports that
+the cone DNS applied an eight-points-per-wavelength cutoff and retained
+about 95% of the total precursor pressure power. That total leaves the
+retained power in the 300–500 kHz band undetermined.
+
+The preferred 20° seen in the schlieren images describes the wavefront
+trace in the streamwise–radial plane. In that plane the normal to the trace
+is about 70° to the axis. That geometric complement does not specify a
+three-dimensional distribution of wavevectors. The authors describe
+obtaining power and phase from nozzle snapshots. The paper provides the
+frequency and component-wavenumber plots without a joint frequency-direction
+spectrum or a table of retained mode weights and phases.
+
+The separate planar forcing test in Sec. 2.3 specifies 3.2 × 10⁻³ Pa per
+tone as the complex coefficient before adding the conjugate. For an
+individual sinusoid that means 6.4 × 10⁻³ Pa peak and 4.53 × 10⁻³ Pa RMS.
+Use a consistent amplitude convention for inlet and wall signals. A
+wall-pressure datum that still contains the directly forced acoustic
+signal cannot by itself isolate the initial instability-mode amplitude.
 
 ### Step 3: held-out predictions (no refitting)
 - **HWT-8**, all six onset points.
@@ -50,7 +87,7 @@ Secondary-instability receptivity, which was the original flagship, comes back o
 Oxford HDT angle effects (Ceruzzi et al., AIAA 2024-2187; needs calibrated FLDI), Purdue quiet flow (needs a freestream spectrum), secondary-receptivity closure, flight.
 
 ## Data requests (not yet sent)
-- **Duan (OSU) / Choudhari (NASA LaRC):** Schuabb tunnel-noise wave-angle distribution and model parameters.
+- **Duan (OSU) / Choudhari (NASA LaRC):** Schuabb Appendix A retained mode table after the wavenumber cutoff (wavevectors, pressure weights and phases), its pressure normalization, and the RMS level corresponding to Fig. 28.
 - **Hildebrand / Choudhari:** 20-inch nozzle DNS centreline spectra and plane-wave fit for the Re 10.5 and 14e6/m cases.
 - **Chou / Leidy / King (NASA LaRC):** 20-inch PCB pitot spectra at 8.25 and 13.9e6/m, tabulated with noise floor.
 
