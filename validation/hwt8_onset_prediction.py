@@ -107,12 +107,14 @@ class Table:
         return np.interp(f, self.f, Nx, left=0.0, right=0.0)
 
 
-def amplitude(tab, C, re, x, prms=0.04):
-    """Linear wall amplitude (units p_inf,1) at station x for unit Reynolds number re."""
+def amplitude(tab, C, re, x, prms=0.04, spec_exp=0.0):
+    """Linear wall amplitude (units p_inf,1) at station x for unit Reynolds number re.
+    spec_exp: the incident spectrum's frequencies scale as Re**spec_exp (0: fixed in Hz;
+    0.2: with a turbulent nozzle boundary-layer thickness ~ Re**-0.2)."""
     s = re / RE0
     f = np.linspace(tab.f[0] * s, tab.f[-1] * s, 400)
     N = np.array([tab.N0(fi / s, x * s) for fi in f])
-    S = prms**2 * premultiplied(f) / f
+    S = prms**2 * premultiplied(f * s**-spec_exp) / f
     return C * np.sqrt(np.trapezoid(S * np.exp(2 * N), f))
 
 
@@ -192,6 +194,18 @@ def main():
     print("\n  RMS error (stations): " + ", ".join(
         f"{k} {np.sqrt(np.nanmean(np.array(e) ** 2)):.2f}" for k, e in err.items())
         + ";  mean (bias): " + ", ".join(f"{k} {np.nanmean(e):+.2f}" for k, e in err.items()))
+
+    print("\nVariant: incident spectrum frequencies scaled as Re^0.2 (nozzle boundary-layer thickness)")
+    e2 = []
+    for o in out:
+        x2 = onset(lambda x: amplitude(tab, C70, o["Re"], x, spec_exp=0.2), a_crit, xs)
+        e2.append((x2 - o["measured"]) / STATION)
+        o["model_spec_re0.2"] = x2
+        print(f"  {o['Re']:6.1f}     {o['measured']:.3f}     {x2:.3f} ({e2[-1]:+.1f})")
+    print(f"  RMS error {np.sqrt(np.mean(np.array(e2) ** 2)):.2f} stations, bias {np.mean(e2):+.2f}")
+    (HERE / "hwt8_onset_prediction_results.json").write_text(json.dumps(
+        dict(C_psi70=C70, C_planar=Cpl, A_crit_p1=a_crit, N_crit=n_crit, self_check=x_self,
+             points=out), indent=1))
 
     print("\nSensitivity of the model onset (Re = 12.6e6/m):")
     re = 12.6

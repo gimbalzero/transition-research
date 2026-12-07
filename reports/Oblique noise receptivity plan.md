@@ -83,6 +83,36 @@ signal cannot by itself isolate the initial instability-mode amplitude.
 - **LaRC 20-inch**, forced with the Hildebrand parameters and extended at f^-3.5 above 180 kHz. Predict the Leidy/Rufer amplitudes and onset.
 - **Baseline:** fixed critical amplitude, plus the Marineau Amax(Me) correlation. Scoring is per-point error in thermocouple stations, with input-uncertainty bands.
 
+#### Step 3 results: HWT-8 (2026-12-07)
+
+Script: `validation/hwt8_onset_prediction.py`; log and JSON are alongside. None of the inputs is fitted to the six measured points.
+
+**Inputs.**
+- **Receptivity:** HLNS 3-D at ψ = 70°, C = 0.65 on the branch-I reference. The planar value is 15.8.
+- **Growth:** linear PSE N from branch I.
+- **Incident noise:** the Fig. 28 spectrum shape fixed in Hz, at p'rms = 4% p∞.
+- **Onset criterion:** the linear amplitude reaches the DNS A_max, 0.878 p∞,1.
+- **Reynolds scaling:** exact similarity, N(f, x; Re) = N0(f Re0/Re, x Re/Re0).
+
+**Self-check at the DNS condition:** onset 0.268 m, against 0.275 m in the DNS.
+
+Measured and predicted onset (m); errors in 0.038 m stations in brackets:
+
+| Re (1e6/m) | measured | model (70°) | planar receptivity | e^N, N = 6.33 | Pate |
+|---|---|---|---|---|---|
+| 6.9 | 0.489 | 0.407 (−2.2) | 0.154 (−8.8) | 0.486 (−0.1) | 0.450 (−1.0) |
+| 9.5 | 0.360 | 0.316 (−1.1) | 0.129 (−6.1) | 0.353 (−0.2) | 0.371 (+0.3) |
+| 10.6 | 0.322 | 0.293 (−0.8) | 0.124 (−5.2) | 0.317 (−0.1) | 0.339 (+0.4) |
+| 12.6 | 0.284 | 0.262 (−0.6) | 0.120 (−4.3) | 0.266 (−0.5) | 0.300 (+0.4) |
+| 14.2 | 0.284 | 0.244 (−1.1) | 0.120 (−4.3) | 0.236 (−1.3) | 0.279 (−0.1) |
+| 16.0 | 0.246 | 0.229 (−0.4) | 0.121 (−3.3) | 0.210 (−1.0) | 0.260 (+0.4) |
+| **RMS error / bias (stations)** | | **1.17 / −1.0** | 5.6 / −5.3 | 0.68 / −0.5 | 0.53 / +0.1 |
+
+- **Against planar receptivity:** the oblique-noise model removes almost all of the planar model's error (5.6 → 1.2 stations). It predicts onset about one station early, and up to 2 stations early at the lowest Re.
+- **Against the baselines:** the fixed-N baseline (N taken at the DNS onset) and the Pate correlation (fitted to tunnel data) do better on these six points. In this similarity model the fixed-N baseline is exactly the amplitude model with a spectrum that scales with Re. The measured near-constant Re_x at onset therefore says the effective forcing changes little with Re in scaled frequency.
+- **Spectrum scaling:** scaling the spectrum frequencies as Re^0.2 (nozzle boundary-layer thickness) does not remove the bias: RMS 1.10, bias −1.0.
+- **Sensitivity at Re = 12.6:** onset moves to 0.223 m with C×2 and 0.306 m with C/2; to 0.279 m at 3% and 0.249 m at 5% p'rms. So the one-station bias corresponds to a factor of about 1.5 in amplitude, inside the Step 2 uncertainty.
+
 ### Later
 Oxford HDT angle effects (Ceruzzi et al., AIAA 2024-2187; needs calibrated FLDI), Purdue quiet flow (needs a freestream spectrum), secondary-receptivity closure, flight.
 
