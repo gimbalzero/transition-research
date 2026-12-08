@@ -78,3 +78,15 @@ ax.set_title("Stabilised walls: rotation and curvature collapse for X ≲ 12", l
 fig.tight_layout()
 for e in ("png", "pdf"):
     fig.savefig(OUT / f"turbmom_stabilised_side.{e}", dpi=200)
+
+# --- held-out check: axially rotating pipe (Xiao et al. 2024), X = 2 Omega R / u_tau = 2 N U_b+, Y = 1 - DR
+P = _numeric_rows(R / "rotating_pipe_dns" / "summary_all_cases.dat")
+lines.append("")
+lines.append("HELD-OUT: axially rotating pipe (rotation axis along the flow, perpendicular to the mean-shear vorticity)")
+lines.append("Re_tau0 N | X = 2 N U_b+ | Y DNS | curve | curve error")
+for r in P:
+    if r[2] == 0 or r[0] in (11, 20, 21, 22, 23):
+        continue
+    X = 2 * r[2] * r[17]; Y = 1 - r[13] / 100
+    lines.append(f"{r[1]:7.0f} {r[2]:4.2f} | {X:7.1f} | {Y:.3f} | {g(X, a, m):.3f} | {100*(g(X, a, m)/Y-1):+5.0f}%")
+Path(__file__).with_suffix(".log").write_text("\n".join(lines) + "\n")

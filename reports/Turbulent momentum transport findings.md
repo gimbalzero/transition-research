@@ -50,7 +50,7 @@ On every flow it was tested on, the principle is as good as or better than Spala
 ## Open
 
 - A free-shear length that stays finite at turbulent edges (intermittent edges are not walls), tested on jets and mixing layers together.
-- A non-local or anisotropic extension for curvature and rotation. Lead (Result 29): the friction on stabilised walls, convex or rotation-stable, collapses on one curve (±10%, 31 cases, three flows) against X = 2Ω_eff h/u_τ, the stabilising rate over the wall's eddy turnover rate, up to X ≈ 12. Zero absolute vorticity, which fixes the destabilised side of the rotating channel, does not transfer to curvature.
+- A non-local or anisotropic extension for curvature and rotation. Lead (Result 29): the friction on stabilised walls, convex or rotation-stable, collapses on one curve (±10%, 31 cases, three flows) against X = 2Ω_eff h/u_τ, the stabilising rate over the wall's eddy turnover rate, up to X ≈ 12, but only when the rotation is aligned with the mean-shear vorticity. The axially rotating pipe, where it is not, lies 40% off the curve (held out). Zero absolute vorticity, which fixes the destabilised side of the rotating channel, does not transfer to curvature.
 - Very thin inner cylinders (r_i⁺ < 50): the near-wall damping does not see transverse curvature.
 - Rough walls.
 - The low-Re correction.

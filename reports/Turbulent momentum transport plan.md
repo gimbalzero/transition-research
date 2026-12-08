@@ -741,6 +741,8 @@ Above X ≈ 12 the flows separate. The rotating channel falls to its laminar flo
 - test it on the rotating pipe and on held-out data;
 - explain the X > 12 branch, where the stabilised layer approaches laminar flow.
 
+**(c) Held-out falsification: the axially rotating pipe.** With Ω_eff = V_wall/R and h = R, the pipe's 25 rotating cases (Xiao et al. 2024) lie far above the curve. At X ≈ 8–12, Y = 0.87–0.94 where the curve predicts 0.53–0.56, an error of about −40%. The pipe approaches the curve only at Re_τ0 = 3020 with N ≥ 2. So the collapse is not a law for all rotation. It holds when the rotation, system or streamline, is aligned with the mean-shear vorticity, as in spanwise rotation and streamwise curvature, where it couples to the shear directly. In the pipe the rotation axis lies along the flow, perpendicular to the shear vorticity. Its drag reduction acts through the swirl and its stresses, a different and much slower mechanism. A third input for rotation must therefore carry direction, i.e. the rotation component along the mean vorticity, Ω·ω/|ω|. A scalar rate is not enough.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
