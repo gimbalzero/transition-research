@@ -15,7 +15,11 @@ the rotating channel), DESTABILISED otherwise (concave wall; unstable wall).
   destabilised region:  l -> l / (1 + beta Ri), beta = 2.299 (frozen, Result 17b),
                         and marginal stability: the absolute vorticity may not change sign,
                         sign(tau_w) (g + 2 Omega_s) >= 0  (U' >= 2 Omega; dU/dr <= -U/r)
-                        (Results 28, 29a, 30; no constant).
+                        (Results 28, 29a, 30; no constant), met by lowering nu_t, which may
+                        not go below zero: |g| <= |tau|/nu. (Results 28/30 imposed the cap
+                        without this limit; the first pass of this script did too, see the
+                        report: at high Ro it gave a velocity gradient steeper than tau_w/nu
+                        at the wall, i.e. a wall stress inconsistent with the profile.)
   stabilised region:    l -> l * G(X),  G = (1 + a X)^(-m),
                         X = 2 |Omega_s| d / u_tau,w   (local: rotation rate over the eddy turnover
                         rate u_tau,w/d of the wall that owns the eddy).
@@ -91,8 +95,10 @@ def solve(geom, Re_b, par, rule, consts=(None, None), n=1500, outer=400):
         l = K * d * (1 - np.exp(-d * np.sqrt(tw * t) / (nu * A))) * t**P * F
         g = 2 * tau / (nu + np.sqrt(nu**2 + 4 * l**2 * np.abs(tau)))
         if cap_on is not None:                      # marginal stability on destabilised region
+            # the cap can only be met by lowering nu_t, never below 0: |g| <= |tau|/nu
             s = np.sign(tau)
-            g = np.where(cap_on, s * np.maximum(s * g, -2 * s * Oms), g)
+            c = np.minimum(np.maximum(-2 * s * Oms, 0.0), np.abs(tau) / nu)
+            g = np.where(cap_on, s * np.maximum(s * g, c), g)
         if kind == "rot":
             U = np.concatenate([[0], np.cumsum(0.5 * (g[1:] + g[:-1]) * np.diff(y))])
         else:
@@ -227,13 +233,13 @@ if __name__ == "__main__":
             L.append(f"{name:19s} | {ti:.3e} {pct(ei)} {pct(bi)} | {to:.3e} {pct(eo)} {pct(bo)} | {'ok' if cv else 'NOT CONVERGED (>0.5% cycle)'}")
             print(L[-1], flush=True)
 
-    P = []
+    PC = []
     for Rn in (40, 20, 10, 6, 3):
         for Re in (5000, 10000, 20000, 40000, 87000):
             arr = _numeric_rows(DATA / "curved_channel_dns" / f"R{Rn}_Re{Re}_stats_out.dat")
             Rc = 40.5 if Rn == 40 else float(Rn)
-            P.append((f"Porpora R{Rc:g} Re{Re}", Rc, Re, abs(arr[0, 9]) / Re, abs(arr[-1, 9]) / Re))
-    curved("Porpora et al. 2026 curved channels (r_c/gap 3-40.5; beta fitted on R10 Re40000)", "porpora", P)
+            PC.append((f"Porpora R{Rc:g} Re{Re}", Rc, Re, abs(arr[0, 9]) / Re, abs(arr[-1, 9]) / Re))
+    curved("Porpora et al. 2026 curved channels (r_c/gap 3-40.5; beta fitted on R10 Re40000)", "porpora", PC)
 
     S = []
     for rc, Re, Rid, Rod in _numeric_rows(DATA / "curved_channel_dns" / "soldati2025_table1.dat"):
