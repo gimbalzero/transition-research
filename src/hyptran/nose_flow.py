@@ -869,7 +869,11 @@ def shock_columns(gd: GridDef, W, gM2, frac=0.05):
     return n_mid, n_up
 
 
-def shock_downstream_edge(gd: GridDef, W, gM2, tol=0.03, margin=1):
+def _Rn_of(gd):
+    return gd.Rn if hasattr(gd, "Rn") else 0.0
+
+
+def shock_downstream_edge(gd: GridDef, W, gM2, tol=0.03, margin=1, Rn=None):
     """Downstream edge of the captured bow shock on each column: going inward from the
     steepest cell, past the cells where the per-cell rise of ln p exceeds 20 % of its
     maximum, then down to the valley of the rise behind the shock (or to `tol` of the
@@ -900,7 +904,11 @@ def shock_downstream_edge(gd: GridDef, W, gM2, tol=0.03, margin=1):
     # was taken as shock, and a smoothing spline removes the integer steps. The edge is
     # then n_mid - (offset - 1/2) local cells, with the offset of the centre (k + 1).
     off = median_filter(k_c - j_c, size=9, mode="nearest").astype(float)
-    off = np.clip(off, 3.0, 12.0)
+    # near the stagnation point a low-Re_Rn shock is a thick viscous structure (~45 cells
+    # for Rn = 0.05 mm): allow wide offsets there, at most 12 cells on the cone
+    Rn = _Rn_of(gd) if Rn is None else Rn
+    hi = np.where(gd.s_c < 3.0 * Rn, 60.0, 12.0)
+    off = np.clip(off, 3.0, hi)
     xi = np.arange(NI) + 0.5
     off = make_smoothing_spline(xi, off, lam=200.0)(xi)
     n_mid, _ = shock_columns(gd, W, gM2)
@@ -978,7 +986,7 @@ class NoseMeanFlow:
         # shock
         n_mid, n_up = shock_columns(gd, W, gM2)
         self.shock_mid_raw, self.shock_up_raw = n_mid, n_up
-        self.shock_down_raw = shock_downstream_edge(gd, W, gM2)
+        self.shock_down_raw = shock_downstream_edge(gd, W, gM2, Rn=geom.Rn)
         self._shock_spl = {k: self._fit_shock(v) for k, v in (("up", n_up), ("mid", n_mid),
                                                                ("down", self.shock_down_raw))}
 
