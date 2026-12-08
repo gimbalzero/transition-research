@@ -19,8 +19,13 @@ Constants: κ = 0.401, A = 25.2, p = 0.639 (channel); q = 0.35 (one pipe case); 
 | Zero-pressure-gradient boundary layer, Re_θ 1007–4061 (marched) | −5.2% to +1.4% |
 | Adverse-pressure-gradient boundary layers, β up to 4.5 (marched, x ≥ 1200) | −6.2% to +6.5% (SA: −10% to +0.3%) |
 | Re_τ ≈ 180 channel / open channel | +10% / +3.5% |
+| Curved channel, r_c/H 6–40.5, Re_b ≥ 20000: total drag | −2.0% to +4.8% |
+| Curved channel, split between the walls (no curvature term) | convex +13% to +68%, concave −1% to −17%: **outside the reliable range** |
+| Curved channel, with one Richardson curvature factor (β fitted on one case) | r_c/H ≥ 6, Re_b ≥ 20000: −6% to +13%; r_c/H = 3 and Re_b = 10000 still fail |
 
 **Not yet tested:** jets and free shear flows (data needed), ducts, curvature between channel and pipe (annulus), and rough walls.
+
+**Reliability boundary found (Result 17):** streamline curvature in the plane of the shear. The principle has no term for it, and the friction split between a convex and a concave wall is wrong already at r_c/H = 40 (δ/R ≈ 1/80).
 
 ## Framing
 
@@ -57,6 +62,7 @@ For a fully developed parallel flow, the mean momentum balance gives one exact e
 | Couette | 1033, 1975 | Hoyas & Oberlack 2024 JFM 987 R9 (www.fdy.tu-darmstadt.de) |
 | Zero-pressure-gradient boundary layer | 252–1270 (Re_θ 677–4061) | Schlatter & Örlü 2010 JFM 659 (www.mech.kth.se/~pschlatt/DATA) |
 | Open channel (wall + free-slip surface) | 181, 541, 994, 1996, 3009, 6010 | Pirozzoli 2023 (newton.dma.uniroma1.it/open_channel, CC BY 4.0) |
+| Streamwise-curved channel | Re_b 5000–87000, r_c/H 3–40.5 (25 cases) | Porpora, Soldati, Palumbo, Di Mascio & Pirozzoli 2026, AIAA J. (newton.dma.uniroma1.it/curved_channel, CC BY 4.0) |
 
 Check: the momentum-balance residual of every file is below 0.03. Pipe λ and Re_b recomputed from U+ match the values in the file headers.
 
@@ -414,6 +420,29 @@ The eddy length is set by the wall distance and the local stress the eddies carr
 - The low-Re channel (+10%).
 - The pipe has not been re-scored with s = 1/2.
 - c and q have not been refitted under the new damping.
+
+## Result 17: where it stops, streamwise curvature (curved channel)
+
+**Test.** Porpora et al. (2026) curved-channel DNS: flow between concentric cylinders, with a convex inner wall that stabilises the turbulence and a concave outer wall that destabilises it. The azimuthal momentum balance gives the total stress exactly, τ(r) = a r + b/r². The principle is applied unchanged on each side of the zero-stress radius, using the distance and the friction of the nearest wall. The constants a and b come from no slip at the outer wall and the bulk velocity. Script: `validation/turbmom_curved_channel.py` (log alongside).
+
+**Result with constants frozen.**
+- **Total drag** (mean of both walls): −2.0% to +1.7% for r_c/H ≥ 10 at every Re_b except r_c/H = 10, Re_b = 10000 (+8.8%). It is +1.3% to +4.8% at r_c/H = 6 (Re_b ≥ 20000) and +11% to +18% at r_c/H = 3. Curvature hardly changes what the principle is good at: the mean force balance with a wall-scaled eddy.
+- **The split between the walls is wrong everywhere.**
+
+  | | DNS | Principle |
+  |---|---|---|
+  | Concave/convex friction ratio | 1.3 (r_c/H = 40) to 2.6 (r_c/H = 3) | 1.03 to 1.5 (geometry only) |
+  | Convex-wall friction error | | +13% to +68% |
+  | Concave-wall friction error | | −1% to −17% |
+
+  The peak of the velocity profile moves toward the convex wall in the DNS (y ≈ 0.27–0.67), but the model peak barely moves.
+
+**One added term.** Bradshaw's (1969) curvature Richardson number, Ri = 2(U/r)(∂U/∂r + U/r)/(∂U/∂r − U/r)². Ri is positive on the stable side and negative on the unstable side (Rayleigh's criterion). It enters as l → l/(1 + β Ri). β = 2.30 was fitted on a single case (r_c/H = 10, Re_b = 40000) and frozen for the other 19 (`validation/turbmom_curved_channel_ri.py`). Results:
+- **r_c/H 6–40.5, Re_b ≥ 20000:** convex error +4% to +13%, concave error −6% to +8%. The friction ratio is now right to within 10% for r_c/H ≤ 10, but still under-predicted at r_c/H = 40 (1.2 against 1.3–1.4).
+- **Still failing at r_c/H = 3:** convex up to +32%, concave +11% to +16%. Curvature this strong is no longer a small perturbation of a wall-scaled eddy: the DNS has large Taylor–Görtler-like rollers spanning the gap.
+- **Still failing at Re_b = 10000** (convex +29% to +39% at r_c/H ≤ 10). The convex-wall friction barely changes from Re_b = 10000 to 20000, which suggests that the stabilised side is partly relaminarised. The damping, calibrated on fully turbulent walls, does not represent this.
+
+**Verdict.** The principle needs a third local input, the curvature (or rotation) Richardson number, whenever the mean streamlines curve in the plane of the shear. Even then, the result holds only for mild-to-moderate curvature (δ/r_c ≲ 1/12) and away from relaminarisation. This is the first mapped boundary of its reliable range. A single β does not fit both very weak and strong curvature, so the linear 1 + β Ri form is itself only a first-order law.
 
 ## Next steps
 
