@@ -1,0 +1,140 @@
+"""Marching solver for the two-dimensional incompressible boundary-layer equations,
+
+    u u_x + v u_y = d/dy[(1 + nu_t) u_y],   u_x + v_y = 0,
+
+in units nu = 1, U_inf = 1 (so x is Re_x and y is Re_y), zero pressure gradient.
+Implicit (backward Euler) in x, conservative second-order in y, Picard iterations per
+step. The eddy viscosity comes from either
+
+  "stress_length": l = kappa y+ tau^p (r/R)^q D(y+) in wall units of the local station, with
+                   tau = (1 + nu_t) du/dy / tau_w lagged by one Picard iteration
+  "sa":            Spalart-Allmaras transport equation, marched with the momentum equation.
+
+The march starts from a DNS profile (u and nu_t) and is compared with the DNS at later
+stations by Re_theta, so the virtual origin does not matter.
+"""
+from __future__ import annotations
+
+import numpy as np
+from scipy.linalg import solve_banded
+
+from . import sa as _sa
+
+
+def make_grid(ymax=2.0e5, n=320, y1=0.3):
+    return np.concatenate([[0.0], np.geomspace(y1, ymax, n - 1)])
+
+
+def _tridiag_solve(lo, di, up, rhs):
+    n = len(di)
+    ab = np.zeros((3, n)); ab[0, 1:] = up[:-1]; ab[1] = di; ab[2, :-1] = lo[1:]
+    return solve_banded((1, 1), ab, rhs)
+
+
+def _diffusion(y, k):
+    """Coefficients of d/dy(k du/dy) at interior nodes: aw*u[i-1] - (aw+ae) u[i] + ae*u[i+1]."""
+    dyf = np.diff(y); kf = 0.5 * (k[1:] + k[:-1]) / dyf
+    vol = np.zeros_like(y); vol[1:-1] = 0.5 * (y[2:] - y[:-2])
+    aw = np.zeros_like(y); ae = np.zeros_like(y)
+    aw[1:-1] = kf[:-1] / vol[1:-1]; ae[1:-1] = kf[1:] / vol[1:-1]
+    return aw, ae
+
+
+def _convection(v, y):
+    """Upwind coefficients of v du/dy at interior nodes."""
+    cw = np.zeros_like(y); ce = np.zeros_like(y)
+    dm = np.zeros_like(y); dp = np.zeros_like(y)
+    dm[1:-1] = y[1:-1] - y[:-2]; dp[1:-1] = y[2:] - y[1:-1]
+    pos = v > 0
+    cw[1:-1] = np.where(pos[1:-1], v[1:-1] / dm[1:-1], 0.0)
+    ce[1:-1] = np.where(~pos[1:-1], -v[1:-1] / dp[1:-1], 0.0)
+    return cw, ce
+
+
+def stress_length_nut(y, u, nut_prev, kappa=0.4066, A=26.03, p=2 / 3):
+    S = np.gradient(u, y)
+    tw = S[0] if S[0] > 0 else np.gradient(u, y)[1]
+    ut = np.sqrt(tw)
+    yp = y * ut
+    tau = np.clip((1.0 + nut_prev) * S / tw, 0.0, None)
+    l = kappa * yp * tau**p * (1 - np.exp(-yp / A)) / ut                 # dimensional (nu = 1)
+    return l**2 * np.abs(S)
+
+
+def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=1e-9, nu_inf=3.0,
+          record=None, closure_kw=None):
+    """March from u0 (with eddy viscosity nut0) until Re_theta reaches x_end_theta.
+    record: Re_theta values at which to store profiles. Returns dict of histories."""
+    closure_kw = closure_kw or {}
+    n = len(y)
+    u = u0.copy(); v = np.zeros(n)
+    if closure == "sa":
+        # invert nu_t = nu~ fv1(nu~) for the initial nu~
+        nt = np.maximum(nut0, 0.0)
+        nu_t = nt.copy()
+        for _ in range(60):
+            fv1 = _sa._fv1(np.maximum(nu_t, 1e-12))
+            nu_t = np.where(nt > 0, nt / np.maximum(fv1, 1e-6), 0.0)
+            nu_t = np.minimum(nu_t, nt + 50)
+        nut_tilde = np.maximum(nu_t, 0.0); nut_tilde[-1] = nu_inf
+        nut = nut_tilde * _sa._fv1(nut_tilde)
+    else:
+        nut = np.maximum(nut0, 0.0)
+    out = dict(Re_theta=[], cf=[], x=[], profiles={})
+    rec = sorted(record or [])
+    x = 0.0
+    theta = np.trapezoid(u * (1 - u), y)
+    while theta < x_end_theta:
+        dx = dx_frac * max(theta, 50.0) * 10       # ~ step of 0.2 delta
+        uo = u.copy(); vo = v.copy()
+        if closure == "sa":
+            nto = nut_tilde.copy()
+        for _ in range(picard):
+            uprev = u.copy()
+            # momentum
+            aw, ae = _diffusion(y, 1.0 + nut)
+            cw, ce = _convection(v, y)
+            ux = np.maximum(uo, 1e-8) / dx
+            di = ux + aw + ae + cw + ce
+            lo = -(aw + cw); up = -(ae + ce)
+            rhs = ux * uo
+            di[0], up[0], rhs[0] = 1.0, 0.0, 0.0
+            di[-1], lo[-1], rhs[-1] = 1.0, 0.0, 1.0
+            u = _tridiag_solve(lo, di, up, rhs)
+            # continuity: v = - int du/dx dy
+            dudx = (u - uo) / dx
+            v = -np.concatenate([[0.0], np.cumsum(0.5 * (dudx[1:] + dudx[:-1]) * np.diff(y))])
+            # eddy viscosity
+            if closure == "sa":
+                d = np.maximum(y, 1e-12)
+                S = np.abs(np.gradient(u, y))
+                chi = nut_tilde; fv1 = _sa._fv1(chi); fv2 = 1 - chi / (1 + chi * fv1)
+                St = np.maximum(S + chi / (_sa.KAP**2 * d**2) * fv2, 0.3 * S)
+                r = np.minimum(chi / (np.maximum(St, 1e-14) * _sa.KAP**2 * d**2), 10.0)
+                g = r + _sa.CW2 * (r**6 - r)
+                fw = g * ((1 + _sa.CW3**6) / (g**6 + _sa.CW3**6)) ** (1 / 6)
+                P = _sa.CB1 * St * chi
+                Dc = _sa.CW1 * fw * chi / d**2
+                C = _sa.CB2 / _sa.SIG * np.gradient(chi, y) ** 2
+                aw, ae = _diffusion(y, (1.0 + chi) / _sa.SIG)
+                cw, ce = _convection(v, y)
+                di = ux + aw + ae + cw + ce + Dc
+                lo = -(aw + cw); up = -(ae + ce)
+                rhs = ux * nto + P + C
+                di[0], up[0], rhs[0] = 1.0, 0.0, 0.0
+                di[-1], lo[-1], rhs[-1] = 1.0, 0.0, nu_inf
+                nut_tilde = np.maximum(_tridiag_solve(lo, di, up, rhs), 0.0)
+                nut = nut_tilde * _sa._fv1(nut_tilde)
+            else:
+                nut = 0.5 * nut + 0.5 * stress_length_nut(y, u, nut, **closure_kw)
+            if np.max(np.abs(u - uprev)) < ptol:
+                break
+        x += dx
+        theta = np.trapezoid(u * (1 - u), y)
+        cf = 2.0 * (u[1] - u[0]) / (y[1] - y[0])
+        out["Re_theta"].append(theta); out["cf"].append(cf); out["x"].append(x)
+        while rec and theta >= rec[0]:
+            out["profiles"][rec.pop(0)] = dict(y=y.copy(), u=u.copy(), nut=nut.copy(), cf=cf, theta=theta)
+    for k in ("Re_theta", "cf", "x"):
+        out[k] = np.array(out[k])
+    return out

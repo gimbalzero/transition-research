@@ -149,6 +149,19 @@ The boundary layer carries *more* stress than the channel at the same η (τ = 0
 
 **What it leaves open.** SA was calibrated on boundary layers and free shear flows. The fair test of whether its transport term is what the stress length is missing is therefore the boundary layer itself. That needs a marching boundary-layer solver, which is the next item.
 
+## Result 7 (diagnostic): the eddy length against the net force on a layer
+
+**The variable.** The DNS mixing length l/(κyD) was binned by ξ = −y (dτ/dy)/τ, where dτ/dy is the net force per unit volume on the mean flow and τ/y is the stress over the wall distance (`validation/turbmom_diag_stress_gradient.log`). The force comes from the pressure gradient in channels and pipes and from deceleration in the boundary layer. In Couette flow it is zero.
+
+**What it shows.**
+- All flows meet at l ≈ κy where ξ → 0: Couette everywhere, and every other flow near the wall.
+- Each family falls monotonically with ξ, at its own rate. At ξ = 0.25–0.5, l/(κyD) is:
+  - channel and open channel: 0.73–0.80;
+  - pipe: 0.61–0.70;
+  - boundary layer: 0.55–0.57.
+
+**What it means.** The families are Re-independent within themselves. A single function of ξ would therefore need one more geometric or non-local input to separate them. It confirms Result 5: the eddy length is not a function of local stress quantities alone.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
