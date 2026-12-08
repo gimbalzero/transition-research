@@ -304,6 +304,46 @@ The parameters are κ, A+ and p (channel), q (one pipe case) and λ (one boundar
 
 There the lag is either right or wrong, with no constant left to adjust.
 
+## Result 15: the turbulent-edge cap, and a held-out test on five adverse-pressure-gradient boundary layers
+
+**Data.** Bobke et al. (2017, JFM 820), well-resolved LES of five boundary layers (`data/apg_bl_dns/`, extract of the KTH/FAU file):
+- β ≈ 1 and β ≈ 2, at constant Clauser parameter;
+- power-law free streams with m = −0.13, −0.16 and −0.18, where β reaches 4.5.
+
+**What the data showed (a-priori, `validation/turbmom_edge_cap_apriori.log`).**
+- **Inner layer:** where the adverse pressure gradient raises τ to 1.2–1.7, the stress law fits (l/(κyD) is 1.40 in the DNS against τ^(2/3) = 1.41).
+- **Outer layer (η ≳ 0.2):** l/(κy) is *the same function of η* with or without the pressure gradient (0.62 against 0.61 at η = 0.3; 0.38 against 0.41 at η = 0.5), although τ is 2.5 against 0.86. The outer eddies are capped by the distance to the turbulent/non-turbulent edge, not by the stress.
+
+**Principle, amended.** The eddy length is
+
+    l+ = κ y+ D(y+) · min( τ^(2/3) (r/R)^(1/3),  1 − y/(c δ99) )
+
+- The second term exists only where there is a turbulent/non-turbulent edge, i.e. in external flows. Internal flows (Results 2–12) are untouched.
+- c = 1.12 was fitted on **one** zero-pressure-gradient station, a-priori.
+- **No lag is needed.** Marched, the capped law is stable and step-converged (dx 0.02 and 0.01 agree). The zero-pressure-gradient boundary layer comes out at −4.7% to +1.8% over Re_θ 1007–4061, better than the lag model of Result 14.
+- Adding the lag on top of the cap makes it worse. **Result 14 is superseded:** its lag was compensating for the missing edge cap.
+
+**Held-out march (`validation/turbmom_apg_bl.log`).** Each case starts at x = 347 (Re_θ ≈ 630) with the LES U_e(x), every constant frozen. C_f error is given at the first station (x = 600) and over x = 1500–2300:
+
+| Case (β) | Capped stress length | SA | Lag, no cap |
+|---|---|---|---|
+| b1n (β ≈ 1) | −20%, then −2% to −6% | −16%, then 0% to −4% | +4%, then +20% |
+| b2n (β ≈ 2) | −25%, then −1% to −5% | −19%, then −1% to −5% | +6%, then +38% to +43% |
+| m13n (β 1.6→0.8) | −25%, then −4% to −5% | −19%, then −1% to −4% | +10%, then +22% to +27% |
+| m16n (β up to 2.8) | −31%, then −2% to −3% | −22%, then −2% to −4% | +13%, then +39% to +53% |
+| m18n (β up to 4.5) | −30%, then −1% to +5% | −22%, then −5% to +0% | +11%, then +53% to +82% |
+
+**What it shows.**
+- **The capped stress length is as good as SA** downstream, within about 5%, at β up to 4.5. It was built from channel flow plus one zero-pressure-gradient station, and SA was itself calibrated on boundary layers.
+- **The uncapped model fails** by 20–80%, worse as the gradient strengthens.
+- **The large early errors** (−20% to −30% at x = 600) are shared by both working models. That points to the inflow, not the closure: the march starts just downstream of the LES trip, where the flow is not yet in equilibrium. A later-start check follows.
+
+**Updated reading.** One principle covers channel, open channel, pipe, Couette, and zero- and adverse-pressure-gradient boundary layers:
+- **eddies are sized by the wall distance and the stress they carry, with a transverse-curvature factor;**
+- **in external flows they are also capped by the distance to the turbulent edge.**
+
+Fitted constants: κ, A+ and p (channel), q (one pipe case), c (one boundary-layer station).
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
