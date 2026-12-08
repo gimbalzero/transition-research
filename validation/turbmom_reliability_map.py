@@ -1,5 +1,5 @@
 """Reliability map of the principle: error range per flow, constants frozen (values from the
-logs named in each row; see the plan, Results 2-21).
+logs named in each row; see the plan, Results 2-26).
     python validation/turbmom_reliability_map.py -> reports/figures/turbmom_reliability_map.{pdf,png,csv}
 """
 from pathlib import Path
@@ -23,7 +23,11 @@ ROWS = [
     ("Boundary layer, adverse pressure gradient (marched)", -6.2, 6.5, "wall", "drag", "turbmom_apg_bl_localdamp.log"),
     ("Square duct, Re*_τ 227–1055", -9.2, -2.9, "wall", "drag", "turbmom_square_duct.log"),
     ("Curved channel, total drag (r_c/H ≥ 6)", -2.0, 4.8, "wall", "drag", "turbmom_curved_channel.log"),
+    ("Annulus, inner radius ≥ ~50–100 wall units (Re_τ ≈ 160, held out)", 3.7, 6.3, "wall", "drag, both walls", "turbmom_annulus.log"),
+    ("Supersonic channel and pipe, Re_τ* ≥ 335 (T predicted)", -3.3, 1.5, "wall", "drag", "turbmom_compressible.log"),
     ("Channel, Re_τ 180", 10.3, 10.3, "wall", "drag", "turbmom_scorecard.log"),
+    ("Supersonic channel and pipe, Re_τ* ≈ 145", 8.0, 13.6, "wall", "drag", "turbmom_compressible.log"),
+    ("Annulus, thin inner cylinder (r_i⁺ < 50)", -18.5, 12.9, "wall", "drag, both walls", "turbmom_annulus.log"),
     ("Mixing layer, U₂/U₁ 0–0.97", 0.0, 0.0, "free", "spreading rate vs measured range", "turbmom_free_shear.log"),
     ("Plane wake", -7.3, -7.3, "free", "spreading rate vs measured range", "turbmom_free_shear.log"),
     ("Round jet (pipe axis factor)", 21.6, 21.6, "free", "spreading rate vs measured range", "turbmom_free_shear.log"),
@@ -31,14 +35,16 @@ ROWS = [
     ("Plane jet", 64.9, 64.9, "free", "spreading rate vs measured range", "turbmom_free_shear.log"),
     ("Curved channel, convex wall (no curvature term)", 13.0, 68.0, "curv", "wall friction", "turbmom_curved_channel.log"),
     ("Curved channel, convex wall (curvature term, β fitted on 1 case)", 4.3, 39.0, "curv", "wall friction", "turbmom_curved_channel_ri.log"),
+    ("Curved channel, concave wall, held out (r_c ≥ 1.25 gap, β frozen)", -0.8, 4.3, "curv", "wall friction", "turbmom_azimuthal_annulus.log"),
+    ("Curved channel, convex wall, held out at low Re (β frozen)", -3.8, 53.7, "curv", "wall friction", "turbmom_azimuthal_annulus.log"),
     ("Rotating pipe N ≤ 0.5 (β frozen)", -15.0, -1.0, "curv", "friction factor", "turbmom_rotating_pipe.log"),
     ("Rotating pipe N ≥ 1 (β frozen)", -78.0, -14.0, "curv", "friction factor", "turbmom_rotating_pipe.log"),
 ]
 COL = dict(wall=C1, free=C2, curv=C3)
-NAME = dict(wall="Wall-bounded, no curvature: drag", free="Free and wall jets, wakes, mixing layers: spreading rate",
+NAME = dict(wall="Wall-bounded, no streamline curvature: drag", free="Free and wall jets, wakes, mixing layers: spreading rate",
             curv="Streamline curvature and rotation: wall friction")
 
-fig, ax = plt.subplots(figsize=(8.6, 7.2))
+fig, ax = plt.subplots(figsize=(8.8, 8.6))
 ax.axvspan(-5, 5, color=GRID, lw=0, zorder=0)
 ax.axvline(0, color=INK2, lw=0.8, zorder=1)
 for i, (lab, lo, hi, g, q, src) in enumerate(ROWS):
