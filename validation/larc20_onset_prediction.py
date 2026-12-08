@@ -170,6 +170,24 @@ def amplitude(tab, C, re, x, fscale=1.0, spec="pitot"):
     return C * np.sqrt(np.trapezoid(S * np.exp(2 * N), f))
 
 
+def nose_receptivity(tab, station="300"):
+    """(C_psi58, C_planar, x) from the HLNS started at the stagnation point of the Leidy
+    cone (Rn = 0.152 mm; validation/nose_hlns.py oblique 0.152 58 325 with
+    NOSE_HLNS_TUNNEL=larc20), on the PSE branch-I reference at 325 kHz; None if not run."""
+    f = HERE / "nose_hlns_oblique_Rn0.152_larc20_f325.json"
+    if not f.exists():
+        return None
+    res = json.loads(f.read_text())
+    pl = [r for r in res if r["case"]["psi"] == 0.0]
+    p = {r["case"]["n_az"]: r["p_wall"][station] for r in res if r["case"]["psi"] == PSI}
+    if not pl or len(p) <= 30:
+        return None
+    from hwt8_onset_prediction import _rms
+    xs = float(station) * 1e-3          # surface distance, as the HWT-8 nose coefficient
+    N = float(tab.N0(325e3, xs))
+    return _rms(p) / np.exp(N), pl[0]["p_wall"][station] / np.exp(N), xs
+
+
 def main():
     cache = json.loads(CACHE.read_text()) if CACHE.exists() and "--rerun" not in sys.argv else {}
     if "pse" not in cache:
@@ -211,6 +229,15 @@ def main():
     x_e = planar["x_end"] / 1e3
     Nref = float(tab.N0(f_ref, x_e))
     C, Cpl = rms / np.exp(Nref), planar["p_end"] / np.exp(Nref)
+    print(f"Sharp-tip HLNS: C(psi = {PSI:.0f}) = {C:.3f}, C(planar) = {Cpl:.2f}")
+    nose = nose_receptivity(tab)
+    if nose is not None and "--receptivity=sharp" not in sys.argv:
+        C, Cpl, x_e = nose
+        print(f"Using HLNS from the nose (Rn = 0.152 mm, Leidy): C(psi = {PSI:.0f}) = {C:.3f}, "
+              f"C(planar) = {Cpl:.2f} (at {x_e * 1e3:.0f} mm)")
+        cache["receptivity_source"] = "nose0.152"
+    else:
+        cache["receptivity_source"] = "sharp"
     gas, p1, edge, mf = setup()
     print(f"Free stream: M = {M1}, T = {T1:.1f} K, p = {p1:.1f} Pa at Re = {RE0}e6/m; "
           f"cone edge M = {edge.M:.2f}, p_e = {edge.p:.0f} Pa, shock {edge.shock_angle_deg:.2f} deg")
