@@ -85,7 +85,7 @@ signal cannot by itself isolate the initial instability-mode amplitude.
 
 #### Step 3 results: HWT-8 (2026-12-07)
 
-> **Correction (2026-12-07).** The receptivity coefficient used here, C = 0.65 (ψ = 70°), comes from the unconverged tip start-up (see the Step 2 correction). The HWT-8 numbers below therefore show what the pipeline does with that value; they are not a calibration-free prediction. Read them as a conditional statement: with a tunnel-noise coefficient near the DNS-inferred one, onset is predicted to about one station (early bias). The planar-receptivity column, which is robust, misses by 5.6 stations.
+> **Correction (2026-12-07).** The receptivity coefficient used here, C = 0.65 (ψ = 70°), comes from the unconverged tip start-up (see the Step 2 correction). The HWT-8 numbers below therefore show what the pipeline does with that value; they are not a calibration-free prediction. Read them as a conditional statement: with a tunnel-noise coefficient near the DNS-inferred one, onset is predicted to about one station (early bias). The planar-receptivity column, which is robust, misses by 5.6 stations. **Update (2026-12-08):** superseded by the receptivity computed from the nose; see "Receptivity from the nose (2026-12-08)" below, where the converged coefficient gives 0.50 stations RMS on HWT-8.
 
 
 Script: `validation/hwt8_onset_prediction.py`; log and JSON are alongside. None of the inputs is fitted to the six measured points.
@@ -118,7 +118,7 @@ Measured and predicted onset (m); errors in 0.038 m stations in brackets:
 
 #### Step 3 results: LaRC 20-inch, provisional (2026-12-07)
 
-> **Correction (2026-12-07).** C(ψ = 58°) here comes from the same unconverged tip start-up, so it is not a prediction either.
+> **Correction (2026-12-07).** C(ψ = 58°) here comes from the same unconverged tip start-up, so it is not a prediction either. **Update (2026-12-08):** the converged coefficient now comes from the nose computation (see "Receptivity from the nose (2026-12-08)").
 
 
 Script: `validation/larc20_onset_prediction.py`; log and JSON are alongside.
@@ -354,7 +354,7 @@ The receptivity solver has to carry a freestream wave through the shock, into th
 
 ### Step 2 results (2026-12-07)
 
-> **Correction (2026-12-07, later the same day).** The oblique-wave coefficients below are **not converged**.
+> **Correction (2026-12-07, later the same day).** The oblique-wave coefficients below are **not converged**. **Update (2026-12-08):** the start-up problem is removed by computing receptivity from the stagnation point of the blunt nose; see "Receptivity from the nose (2026-12-08)".
 > - **What the sensitivity test shows** (`validation/hwt8_hlns_tip_sensitivity.py`): the ψ = 70° response comes from the start-up of the shock forcing at the tip of the HLNS domain (x0 = 5 mm, 5 mm ramp). For the dominant mode at 240 mm:
 >   - a 30 mm ramp lowers it 15×;
 >   - starting at 15 mm with a 20 mm ramp lowers it about 170×, which makes it about 6000× below planar.

@@ -20,9 +20,11 @@ predicted. See `reports/Oblique noise receptivity plan.md` for the plan and evid
 | Cone N-factors (PSE) | Schuabb Fig. 4(b), growth between two points per curve (convention-free) | within 0.17 (mean +0.5%); peaks within ~0.01-0.03 m (`validation/schuabb_growth_compare.py`) |
 | Shock transmission (2-D and 3-D linear Rankine-Hugoniot) | O(eps^2) exact-jump residuals; weak-shock limit; Table 1 post-shock state | pass (`tests/test_shock_transmission.py`) |
 | HLNS receptivity solver | Unforced growth vs PSE, 300 kHz | N within 0.01 (`tests/test_hlns.py`, `validation/hwt8_hlns_receptivity.py`) |
-| HLNS, planar slow wave | Schuabb Sec. 2.3 DNS wall amplitude, 300 kHz (Rn = 0.5 mm vs our sharp tip) | 3.6-3.9x high (fails the 1.5x budget) |
-| HLNS, oblique waves (azimuthal modes) | DNS-inferred tunnel-noise coefficient 0.32 (0.28-0.37) | not converged: set by the forcing start-up at the tip (`validation/hwt8_hlns_tip_sensitivity.py`); distributed receptivity <~1e-3 of planar |
-| Held-out HWT-8 onset (6 points) | Measured onset, Schuabb Fig. 15 | conditional on the unconverged oblique coefficient: 1.2 stations RMS; planar receptivity 5.6 (`validation/hwt8_onset_prediction.py`) |
+| Blunt-nose mean flow (NS, `nose_flow.py`) | Standoff (Billig), stagnation heat flux (Fay-Riddell), downstream similarity BL and Taylor-Maccoll p_w | Rn = 0.5 mm: all within targets; Rn = 0.05 mm: standoff 1.45x Billig, q 1.16x F-R (Re_Rn = 608, viscous shock layer); BL within 1%, p_w +2% |
+| Curvilinear shock-fitted HLNS from the stagnation point (`hlns_curv.py`) | Quasi-steady limits: stagnation point 45.4, cone 1.954 (30 kHz) | 43.4 at s = 0.1 mm; cone 1.83-1.98 (`tests/test_hlns_curv.py`) |
+| HLNS, planar slow wave | Schuabb Sec. 2.3 DNS wall amplitude, 300 kHz, Rn = 0.5 mm computed from the nose (`validation/nose_hlns.py dns`) | 0.38-0.59 of DNS with the Fourier amplitude convention, 0.76-0.94 with the peak convention; independent of N and forcing cut (the sharp-tip model was 3.6-3.9x high) |
+| HLNS, oblique waves (azimuthal modes, psi = 70 deg) | DNS-inferred tunnel-noise coefficient 0.32 (0.28-0.37) | converged from the nose: RMS = 0.29 of planar, C70 = 0.21 (Rn = 0.5 mm); mode sum converged to 2e-4 |
+| Held-out HWT-8 onset (6 points) | Measured onset, Schuabb Fig. 15 | 0.50 stations RMS, bias -0.33 with nose (Rn = 0.5 mm) receptivity, nothing fitted to HWT-8; e^N at the DNS N 0.68, Pate correlation 0.53, planar receptivity 2.72 (`validation/hwt8_onset_prediction.py`) |
 
 Validation data (experiment and DNS values, each with its source, provenance label and units)
 live in `data/`; see `data/README.md` and `hyptran.data`.
