@@ -1,0 +1,10 @@
+lam fitted on Re_theta 2001 only: 9.61 eddy turnovers (dx converged: 0.02 and 0.01 agree to 0.1%)
+  Re_theta  1007  cf err  -0.3%  U+ rms 0.13
+  Re_theta  1421  cf err  -1.6%  U+ rms 0.28
+  Re_theta  2001  cf err  +0.0%  U+ rms 0.31 (fit)
+  Re_theta  2537  cf err  +2.2%  U+ rms 0.42
+  Re_theta  3032  cf err  +3.0%  U+ rms 0.49
+  Re_theta  3274  cf err  +3.6%  U+ rms 0.53
+  Re_theta  3626  cf err  +3.8%  U+ rms 0.56
+  Re_theta  3969  cf err  +4.3%  U+ rms 0.60
+  Re_theta  4061  cf err  +4.4%  U+ rms 0.61

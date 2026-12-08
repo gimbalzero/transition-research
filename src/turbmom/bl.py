@@ -89,6 +89,7 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
         uo = u.copy(); vo = v.copy()
         if closure == "sa":
             nto = nut_tilde.copy()
+        nuo_lag = nut.copy()
         for _ in range(picard):
             uprev = u.copy()
             # momentum
@@ -124,6 +125,20 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
                 di[-1], lo[-1], rhs[-1] = 1.0, 0.0, nu_inf
                 nut_tilde = np.maximum(_tridiag_solve(lo, di, up, rhs), 0.0)
                 nut = nut_tilde * _sa._fv1(nut_tilde)
+            elif closure == "lag":
+                # lagged stress length: u dnu/dx + v dnu/dy = (nu_eq - nu) / T, T = lam * l / sqrt(tau)
+                # (lam eddy turnover times); in a parallel flow this is the local law exactly
+                kw = dict(closure_kw); lam = kw.pop("lam", 10.0)
+                neq = stress_length_nut(y, u, nut, **kw)
+                S_ = np.gradient(u, y); tw = max(S_[0], 1e-12)
+                tau_ = np.clip((1 + nut) * S_, 1e-12, None)                    # dimensional stress (nu = 1)
+                lq = np.sqrt(np.maximum(neq, 1e-12) / np.maximum(np.abs(S_), 1e-12))
+                T = lam * lq / np.sqrt(tau_)
+                dnu = np.zeros(n); dm = np.diff(nuo_lag)
+                dnu[1:-1] = np.where(v[1:-1] > 0, dm[:-1] / np.diff(y)[:-1], dm[1:] / np.diff(y)[1:])
+                new = (uo / dx * nuo_lag + neq / T - v * dnu) / (uo / dx + 1.0 / T)
+                new[0] = 0.0; new[-1] = 0.0
+                nut = 0.5 * nut + 0.5 * np.maximum(new, 0.0)
             else:
                 nut = 0.5 * nut + 0.5 * stress_length_nut(y, u, nut, **closure_kw)
             if np.max(np.abs(u - uprev)) < ptol:
