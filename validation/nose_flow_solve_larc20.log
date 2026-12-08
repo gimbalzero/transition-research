@@ -30,3 +30,10 @@
   it    5 order 2 res 3.220e-01 (5.39e-02) cfl 168 lim 0.000  t 271s
   it   10 order 2 res 4.378e-02 (7.32e-03) cfl 770 lim 0.000  t 487s
   it   15 order 2 res 1.379e-03 (2.31e-04) cfl 8.07e+03 lim 0.000  t 711s
+  it   20 order 2 res 4.529e-08 (7.57e-09) cfl 8.46e+04 lim 0.000  t 929s
+  it   21 order 2 res 1.684e-09 (2.82e-10) cfl 1.35e+05 lim 0.000  t 977s
+timing coarse-start: 390 s
+timing coarse-refit0: 101 s
+timing coarse-refit1: 118 s
+timing fine: 977 s
+total 1587 s
