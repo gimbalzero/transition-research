@@ -1283,6 +1283,76 @@ The centreline temperature is unchanged to within 1% (T_c/T_w DNS / rule: CH3 2.
 
    What stands is the diagnosis: TL-consistency of the principle, outer compensation present, p* collapsing the buffer layer, and the M_τ × |p*| excess. The incompressible scorecard is untouched.
 5. **Next.** Test the rule with a better stress-gradient input in the duct: the stress field of the turbulent rather than the laminar solution, or the channel form 1 − η along each wall's normal. Then test it on supersonic boundary layers, where p* = 0 at zero pressure gradient, so the rule predicts no low-Re offset there.
+## Result 41 (mostly negative): turbulence history fixes jets as a class, but not the wake/jet ratio
+
+**Question.** Result 36 found that every local rule built from stress-region geometry predicts S_wake/S_plane-jet = 0.37–0.40, against 0.71–0.98 measured. The hypothesis was that the missing input is the turbulence's history: wake turbulence is made upstream and carried downstream, while jet turbulence is produced locally as ν_t grows. Can one history ingredient that is the principle exactly in parallel wall flows predict the plane jet, the round jet, the plane wake, the mixing layer and the wall-jet outer layer together?
+
+**Data.** The measured spreading rates are those of Results 18 and 36:
+- plane jet 0.10–0.11;
+- round jet 0.086–0.102;
+- plane wake 0.075–0.103 (depends on the body);
+- mixing layer 0.06–0.11;
+- wall jet 0.073–0.081, with y_m/y½ = 0.13–0.17.
+
+Script `validation/turbmom_freeshear_history.py`, log alongside. The code is `symmetric_history` and `mixing_layer_history` in `src/turbmom/freeshear.py`, and the `history=` option of `walljet.march`. These are new functions and options: every default is unchanged.
+
+**Rule fixed before solving** (commit 5a72c30). The equilibrium is the principle's free-shear reading (Result 18): l = κH(edges) and ν_eq = l²|∂U/∂y|. The round jet is run both with and without the pipe's axis factor. A carried quantity q relaxes toward its equilibrium **along the mean flow only**:
+
+    U ∂q/∂x + V ∂q/∂y = (q_eq − q)/T,   T = λ l/u_T
+
+There is no transverse diffusion, so every parallel flow (channel, pipe, Couette, open channel, Couette–Poiseuille) is the local principle to the last digit. Two readings of what is carried:
+- **H-ν.** q = ν_t and u_T = √(ν_t|∂U/∂y|). This is Result 14's lag, with **λ = 9.61** fixed on one boundary-layer station.
+- **H-σ.** q = σ, a stress-like intensity: Dσ/Dt = ν_t S² − σ^{3/2}/(λl), with ν_t = l√σ. The production is the principle's own ν_tS², and the dissipation is set so that the equilibrium is the principle. **λ = 1** is the energy-equation value.
+
+With **zero new constants**, H-ν uses λ = 9.61 and H-σ uses λ = 1. In the **one-constant** variants, λ is refitted for each reading on **one designated case, the plane jet (S = 0.105)**, and then frozen. In similarity variables the advection becomes S λ Λ (n f q − b q′), where n is the downstream growth exponent of q and b is the inward entrainment velocity. For ν_t, n is +½ in the plane jet, 0 in the round jet and the wake, and +1 in the mixing layer. For σ, n is −1, −2, −1 and 0 in the same flows. The wall jet is marched over the whole layer with the principle unchanged as the equilibrium, at dx = 0.01 and 0.005 y½.
+
+**Amendment, disclosed** (commit 8f5276e). On the designated plane jet, with u_T taken from q alone, entrained non-turbulent fluid (q = 0) is an absorbing state. The turbulent front is then not unique, and the fixed-point iteration cycles, with S wandering between 0.051 and 0.054. Result 14's literal form has τ = (ν + ν_t)|∂U/∂y|, so that molecular seed was kept: u_T² = (ν + ν_t)|∂U/∂y| for H-ν, and σ + ν|∂U/∂y| for H-σ, with Re = U_s y½/ν = 10⁴. Sensitivity runs move S by +3% to +19% at 10³ and by +2% to −8% at 10⁵ (table below). The largest shifts are for H-ν in the mixing layer; H-σ moves by 4% at most. No other case had been solved when this change was made.
+
+**Post-hoc variant, disclosed** (commit bf002fc). The plane-jet calibration scan showed that H-σ with Result 14's λ = 9.61 gives S = 0.097. That variant has zero new constants and was added before any held-out case was solved. It was chosen by looking at the designated case, so it is equivalent to a one-constant fit there.
+
+**Also tried, no solve needed.** Result 35's imported stress (C = 2.578) is the transport ingredient that already exists. In a jet or a wake the two halves are mirror images, and a mixing layer is a single region, so σ − σ_self ≡ 0. Checked numerically on the plane jet: 1.6×10⁻¹⁴. That ingredient therefore leaves every free flow at Result 18.
+
+**Predicted S** (in brackets: the error outside the measured range; *cal* marks the designated case):
+
+| Flow | Measured | Result 18 | H-ν, λ 9.61 | H-σ, λ 1 | H-ν fit, λ 1.68 | H-σ fit, λ 7.36 | H-σ, λ 9.61 (post hoc) |
+|---|---|---|---|---|---|---|---|
+| Plane jet | 0.100–0.110 | 0.181 (+65%) | 0.053 (−47%) | 0.150 (+36%) | 0.105 *cal* | 0.105 *cal* | 0.097 (−3%) |
+| Round jet, q = 0.352 | 0.086–0.102 | 0.124 (+22%) | 0.054 (−37%) | 0.116 (+13%) | **0.090 (0%)** | **0.102 (0%)** | **0.096 (0%)** |
+| Round jet, q = 0 | 0.086–0.102 | 0.216 (+112%) | 0.066 (−24%) | 0.185 (+82%) | 0.128 (+25%) | 0.132 (+29%) | 0.121 (+19%) |
+| Plane wake | 0.075–0.103 | 0.070 (−7%) | 0.024 (−68%) | 0.060 (−20%) | 0.044 (−42%) | 0.047 (−38%) | 0.044 (−42%) |
+| Mixing layer, r = 0 / 0.6 / 0.9 | 0.06–0.11 | 0.071 / 0.066 / 0.066 (0%) | 0.030–0.033 (−45% to −51%) | 0.062 / 0.059 / 0.060 (0%, −2%, 0%) | 0.047–0.050 (−16% to −21%) | 0.044–0.047 (−22% to −27%) | 0.041–0.045 (−25% to −31%) |
+| Wall jet (dx = 0.005) | 0.073–0.081 | 0.097 (+20%) | 0.053 (−28%) | fails at dx 0.005 (0.071 at dx 0.01) | 0.066 (−9%) | **0.075 (0%)** | **0.074 (0%)** |
+| Wall jet y_m/y½ | 0.13–0.17 | 0.094 | 0.148 | 0.115 (dx 0.01) | 0.123 | 0.114 | 0.117 |
+
+**Ratios** (measured: wake/plane jet 0.71–0.98; round/plane jet 0.82–1.0):
+
+| Variant | Wake/plane jet | Round/plane jet, q = 0.352 | Round/plane jet, q = 0 |
+|---|---|---|---|
+| Result 18 | 0.38 | 0.68 | 1.19 |
+| H-ν, λ 9.61 | 0.46 | 1.02 | 1.23 |
+| H-σ, λ 1 | 0.40 | 0.77 | 1.24 |
+| H-ν fit | 0.42 | 0.86 | 1.22 |
+| H-σ fit | 0.45 | 0.97 | 1.25 |
+| H-σ, λ 9.61 | 0.45 | 0.99 | 1.25 |
+
+**Molecular-seed sensitivity** (S at Re = 10³ / 10⁴ / 10⁵):
+- H-ν: plane jet 0.058 / 0.053 / 0.052; wake 0.027 / 0.024 / 0.025; mixing layer 0.035 / 0.030 / 0.027.
+- H-σ: plane jet 0.156 / 0.150 / 0.147; wake 0.062 / 0.060 / 0.059; mixing layer 0.061 / 0.059 / 0.058.
+
+The ordering and every conclusion below hold at all three Re.
+
+**Numerics.** For the symmetric flows, all runs met the stop test: relative change in S below 10⁻⁴ and change in R = ν_t/ν_eq below 1% in the core. The "S spread" in the log covers the last 30 iterations. In the H-σ runs, which stop after about 30–50 iterations, that window still includes the start-up transient. This is why one entry reads 230% (H-σ 9.61, round jet with q = 0). That run stopped after 29 iterations, so its 0.121 rests on a short iteration and is the least certain value in the table. The H-ν runs stopped after 90–190 iterations, with a final S drift of 0.1–0.4%. The solver reproduces Result 18 exactly at λ = 0. The H-σ (λ = 1) wall-jet march produced NaNs at dx = 0.005, so its dx = 0.01 value is not step-converged. Every other wall-jet march agrees within 1% between the two step sizes and conserves momentum.
+
+**What it shows.**
+- **History is the right kind of input for jets.** With λ fixed on the plane jet alone, the H-σ fit predicts the round jet with the pipe's axis factor (0.102) and the wall jet (0.075), both inside the measured ranges. The wall jet's y_m/y½ moves from 0.094 to 0.114. With the frozen axis factor, the round/plane ratio becomes 0.97, which fixes Result 18's over-correction (0.68). The post-hoc H-σ with Result 14's own λ does the same with zero new constants: plane jet −3%, round jet in range, wall jet in range. This is the first time the plane jet, the round jet and the wall jet have been predicted together. The ν reading with its fitted λ (1.68) does the same for the round jet but leaves the wall jet 9% low. Without the axis factor, every variant over-predicts the round jet by 19–29%, so the frozen pipe factor remains needed.
+- **The memory constant does not transfer as one number.** Result 14's λ = 9.61, applied to ν_t, over-corrects every free flow by 24–68%. The plane jet needs λ = 1.68 for ν_t, but 7.4 for σ, which is close to the boundary layer's 9.6. Carried as an intensity, the memory is consistent between the boundary layer and the jets; carried as ν_t, it is not. With no constant fitted (λ = 1), the energy-equation form moves the plane jet only from +65% to +36%.
+- **The decisive ratio barely moves.** S_wake/S_plane-jet goes from 0.38 to 0.40–0.46 in every variant, against 0.71–0.98 measured. Advection-only memory acts on every self-similar flow with the same parameter, λ times the spreading rate. Wherever ν_t grows downstream (plane jet, mixing layer), or σ decays downstream, the profiles respond in similar ways. Whatever lowers the jet's eddy viscosity enough lowers the wake by 38–42% and the mixing layer by 16–31%. Result 18 had both of these right. The H-σ centreline does carry remembered turbulence: R = ν_t/ν_eq is 8–12 near the axis, where the local law gives zero. But that changes the spreading rate little, because the stress there is small.
+- **The hypothesis, in the form stated, is falsified.** A body-made, decaying turbulence is indistinguishable from a self-produced one once the wake is self-similar. In similarity variables the wake has the same advection structure as the round jet (n = 0 for ν_t) and is driven by the same production. The measured body dependence of the wake rate (0.075–0.103) is then evidence that far wakes are not in the self-similar state these equations describe. It is not evidence for a missing local or advective input.
+
+**Verdict.**
+- **Positive, with one constant fixed on the plane jet:** the transported stress intensity (H-σ, λ ≈ 7–10 turnovers, close to Result 14's 9.6) predicts the plane jet, the round jet with the frozen axis factor, and the wall-jet outer layer within their measured ranges. That is the jet class that Results 18, 24 and 36 could not do together. It is the principle exactly in every parallel flow, by construction.
+- **Negative:** no history variant predicts the wake and the mixing layer at the same time. The best variant that keeps them (H-σ, λ = 1) leaves the plane jet +36% too fast. The variants that fix the jets lose the mixing layer by 22–31% and the wake by about 40%. The wake/jet ratio stays at 0.40–0.46. Advection-only history is therefore not the missing free-shear input, and the jet/wake split is still open.
+- **Not tested:** whether H-σ with λ = 9.61 also preserves Result 14's boundary-layer agreement, since Result 14 carried ν_t, not σ. Before H-σ is adopted for jets, it should be re-marched on the Schlatter–Örlü boundary layer.
 
 ## Next steps
 

@@ -263,3 +263,232 @@ def mixing_layer_rule(rule, r=0.6, kappa=KAPPA, alpha=None, c=C_EDGE, n=1201, L=
     y01, y09 = np.interp(0.1, g, eta), np.interp(0.9, g, eta)
     Us, Uc = 1 - r, 0.5 * (1 + r)
     return dict(S=(Uc / Us) * (y09 - y01), eta=eta, u=u, lam=lam, W=W, iters=it + 1)
+
+
+# ---------------------------------------------------------------------------------------------
+# Result 41: turbulence history (advection-only memory) on top of the Result 18 edge length.
+# New functions only; everything above is unchanged.
+#
+# The equilibrium is the principle's free-shear reading (Result 18): l = kappa H(edges),
+# nu_eq = l^2 |dU/dy|.  A carried quantity q relaxes toward its equilibrium along the mean flow,
+#
+#     U dq/dx + V dq/dy = (q_eq - q) / T,      T = lam * l / u_T,
+#
+# with no transverse diffusion, so every parallel flow (dq/dx = 0, V = 0) is the local principle
+# exactly.  Two readings of what is carried (hist):
+#   'nu'     q = nu_t, u_T = sqrt(nu_t |dU/dy|)      Result 14's lag; lam = 9.61 from one
+#                                                     boundary-layer station
+#   'sigma'  q = sigma, a stress-like intensity:     D sigma/Dt = nu_t S^2 - sigma^(3/2)/(lam l),
+#            nu_t = l sqrt(sigma), u_T = sqrt(sigma)  i.e. production from the principle's own
+#                                                     nu_t S^2 and a dissipation fixed so that the
+#                                                     equilibrium is the principle; lam = 1 is the
+#                                                     energy-equation value (no new constant)
+# In similarity variables (q = Q0(x) Q(xi), Q0 ~ x^n) the advection becomes  g (a Q - b Q'),
+# b > 0 an inward velocity in xi:
+#   plane jet  (xi = y/y_1/2, U = U_c f, F = int f):   S lam Lam (n f Q - F/2 Q')      nu: n = 1/2, sigma: n = -1
+#   round jet  (G = int f xi):                        S lam Lam (n f Q - G/xi Q')     nu: n = 0,   sigma: n = -2
+#   plane wake (small deficit, S = (U_inf/U_s) dy_1/2/dx):  S lam Lam (2n Q - xi Q')   nu: n = 0,   sigma: n = -1
+#   mixing layer (eta = y/x, U = F'):                    lam Lam (n F' Q - F Q')        nu: n = 1,   sigma: n = 0
+# equal to  u_T-hat (Q_eq - Q), u_T-hat = sqrt(N |f'|) ('nu') or sqrt(Sigma) ('sigma').
+# ---------------------------------------------------------------------------------------------
+LAM_LAG_BL = 9.61          # Result 14 (validation/turbmom_bl_lag.log), eddy turnovers
+
+
+def _hist_n(kind, hist):
+    return {("plane_jet", "nu"): 0.5, ("plane_jet", "sigma"): -1.0,
+            ("round_jet", "nu"): 0.0, ("round_jet", "sigma"): -2.0,
+            ("plane_wake", "nu"): 0.0, ("plane_wake", "sigma"): -1.0,
+            ("mixing", "nu"): 1.0, ("mixing", "sigma"): 0.0}[(kind, hist)]
+
+
+def _sweep_inward(a, b, g, eps, fp, qeq, hist, h):
+    """Upwind march from the outer edge inward of  g (a Q - b Q') = u_T (Q_eq - Q), Q(end) = 0,
+    u_T = sqrt((Q + eps)|f'|) ('nu') or sqrt(Q + eps |f'|) ('sigma'); eps = 1/Re is the molecular
+    seed of Result 14's tau = (nu + nu_t)|dU/dy| (without it Q = 0 is an absorbing state at the
+    turbulent front). Each node is solved exactly (scalar root, unique positive root)."""
+    n = len(a); Q = np.zeros(n); afp = np.abs(fp)
+    for i in range(n - 2, -1, -1):
+        be = g[i] * (a[i] + b[i] / h); de = g[i] * b[i] / h * Q[i + 1]
+        if hist == "nu":
+            uT = lambda x: np.sqrt((x + eps) * afp[i])
+        else:
+            uT = lambda x: np.sqrt(x + eps * afp[i])
+        res = lambda x: be * x - de - uT(x) * (qeq[i] - x)
+        lo = 0.0
+        if res(lo) >= 0:
+            Q[i] = 0.0; continue
+        hi = max(qeq[i], de / be if be > 0 else 0.0, 1e-30) * 2 + 1e-30
+        while res(hi) < 0:
+            hi *= 4
+        Q[i] = brentq(res, lo, hi, xtol=1e-14 * hi + 1e-300, rtol=1e-12)
+    return Q
+
+
+def _rk4_shoot(kind, S, xi, lam_e, lam_h):
+    """Fixed-step RK4 for f' = -sqrt(S w)/lam_e, I' = (f | f xi), for an ARRAY of S at once.
+    lam_e at the nodes xi, lam_h at the midpoints. f is clamped at 0 (the front)."""
+    S = np.atleast_1d(np.asarray(S, float)); h = xi[1] - xi[0]; m = len(xi)
+    f = np.ones_like(S); I = np.zeros_like(S)
+    F = np.empty((m, len(S))); G = np.empty((m, len(S))); F[0] = f; G[0] = I
+
+    def rhs(x, f, I, le):
+        f = np.maximum(f, 0.0)
+        if kind == "plane_jet":
+            ws, dI = 0.5 * I * f, f
+        elif kind == "round_jet":
+            ws, dI = I * f / max(x, 1e-12), f * x
+        else:
+            ws, dI = x * f, 0.0 * f
+        return -np.sqrt(np.maximum(S * ws, 0.0)) / le, dI
+    for k in range(m - 1):
+        x = xi[k]
+        k1 = rhs(x, f, I, lam_e[k])
+        k2 = rhs(x + h / 2, f + h / 2 * k1[0], I + h / 2 * k1[1], lam_h[k])
+        k3 = rhs(x + h / 2, f + h / 2 * k2[0], I + h / 2 * k2[1], lam_h[k])
+        k4 = rhs(x + h, f + h * k3[0], I + h * k3[1], lam_e[k + 1])
+        f = np.maximum(f + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), 0.0)
+        I = I + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
+        F[k + 1] = f; G[k + 1] = I
+    return F, G
+
+
+def symmetric_history(kind, hist="nu", lam=LAM_LAG_BL, q=0.0, c=C_EDGE, kappa=KAPPA, Re=1e4,
+                      h=1e-3, iters=400, tol=1e-4, relax=0.3, verbose=False):
+    """Self-similar plane_jet / round_jet / plane_wake with the history ingredient above.
+    The momentum equation keeps the form of symmetric(): lam_eff^2 |f'| f' = -S w(xi), with
+    lam_eff = sqrt(R) Lam, R = nu_t / nu_eq from the carried quantity (fixed-point iteration).
+    Edges at c x the solution's own 1% point (Result 18).  lam = 0 reproduces symmetric().
+    Re = U_s y_1/2 / nu sets the molecular seed of u_T (see _sweep_inward)."""
+    xe = 2.5; R = None; S_old = None; conv = False; Shist = []
+    xmax = 6.0
+    xi = np.arange(0.0, xmax + h / 2, h); xm = xi[:-1] + h / 2
+    i1 = int(round(1.0 / h))
+    for it in range(iters):
+        Rn_ = np.ones_like(xi) if R is None else R
+        Rm = np.ones_like(xm) if R is None else 0.5 * (R[1:] + R[:-1])
+        le = np.maximum(lam_edges(xi, xe, kappa, "edges", q) * np.sqrt(Rn_), 1e-9)
+        lh = np.maximum(lam_edges(xm, xe, kappa, "edges", q) * np.sqrt(Rm), 1e-9)
+        # bracket and refine S with f(1) = 1/2 (f(1) decreases with S)
+        lo, hi = 1e-5, 5.0
+        for rnd in range(4):
+            Ss = np.geomspace(lo, hi, 40)
+            F1, _ = _rk4_shoot(kind, Ss, xi[: i1 + 1], le[: i1 + 1], lh[:i1])
+            v = F1[-1] - 0.5
+            j = int(np.argmax(v < 0))
+            lo, hi = Ss[max(j - 1, 0)], Ss[j]
+        S = float(lo + (hi - lo) * v[max(j - 1, 0)] / (v[max(j - 1, 0)] - v[j])) if j > 0 else float(lo)
+        Fs, Gs = _rk4_shoot(kind, [S], xi, le, lh)
+        f = Fs[:, 0]; I = Gs[:, 0]
+        inside = f > 0
+        x_end = xi[inside][-1] if inside.any() else xi[-1]
+        Lam = lam_edges(xi, xe, kappa, "edges", q)
+        if kind == "plane_jet":
+            ws = 0.5 * I * f
+        elif kind == "round_jet":
+            ws = I * f / np.maximum(xi, 1e-12)
+        else:
+            ws = xi * f
+        fp = np.where(inside, -np.sqrt(np.maximum(S * ws, 0.0)) / le, 0.0)
+        x01 = float(np.interp(0.01, f[::-1], xi[::-1])) if f.min() < 0.01 else xi[-1]
+        if lam == 0:
+            Rn = np.ones_like(xi)
+        else:
+            nn = _hist_n(kind, hist)
+            if kind == "plane_jet":
+                a, b = nn * f, 0.5 * I
+            elif kind == "round_jet":
+                a, b = nn * f, I / np.maximum(xi, 1e-12)
+            else:
+                a, b = np.full_like(xi, 2 * nn), xi.copy()
+            qeq = Lam**2 * np.abs(fp) if hist == "nu" else Lam**2 * fp**2
+            Q = _sweep_inward(a, b, S * lam * Lam, 1.0 / Re, fp, qeq, hist, h)
+            ok = inside & (qeq > 1e-10 * qeq.max())
+            ratio = np.full_like(xi, np.nan)
+            ratio[ok] = Q[ok] / qeq[ok]
+            if hist == "sigma":
+                ratio = np.sqrt(ratio)
+            idx = np.where(np.isfinite(ratio))[0]
+            Rn = np.clip(np.interp(xi, xi[idx], ratio[idx]), 1e-3, 1e3)
+        if R is None:
+            Rnew, dR = Rn, np.inf
+        else:
+            Rnew = np.exp((1 - relax) * np.log(R) + relax * np.log(Rn))
+            core = f > 0.02
+            dR = float(np.max(np.abs(np.log(Rn[core]) - np.log(R[core]))))
+        xe_new = c * x01
+        if verbose:
+            print(it, round(S, 6), round(xe, 5), dR)
+        conv = (S_old is not None and abs(S - S_old) < tol * S and abs(xe_new - xe) < 1e-4
+                and (lam == 0 or dR < 1e-2))
+        S_old = S; R = Rnew; Shist.append(S)
+        if conv:
+            break
+        xe = 0.5 * xe + 0.5 * xe_new
+    last = np.array(Shist[-30:])
+    return dict(S=S, xi=xi, f=f, R=R, xe=xe, x01=x01, iters=it + 1, converged=bool(conv),
+                S_spread=float((last.max() - last.min()) / S) if len(last) > 1 else 0.0)
+
+
+def mixing_layer_history(hist="nu", lam=LAM_LAG_BL, r=0.6, kappa=KAPPA, c=C_EDGE, n=1201, L=None,
+                         iters=400000, tol=1e-9, Re=1e4):
+    """mixing_layer() with the history ingredient: each pseudo-time step solves
+    lam Lam (n F' Q - F Q') = u_T (Q_eq - Q) by upwind differences (inward from both ends; the
+    coefficient u_T taken from the previous step, so the converged state is the exact solution)."""
+    from scipy.linalg import solve_banded
+    L = 1.5 * (1 - r) / (1 + r) if L is None else L
+    eta = np.linspace(-L, L, n); h = eta[1] - eta[0]
+    u = r + (1 - r) * 0.5 * (1 + np.tanh(eta / (0.08 * L)))
+    i0 = n // 2
+    nn = _hist_n("mixing", hist)
+    Q = None
+    for it in range(iters):
+        F = np.concatenate([[0], np.cumsum(0.5 * (u[1:] + u[:-1]) * h)]); F -= F[i0]
+        du = np.gradient(u, h)
+        g_ = (u - r) / (1 - r)
+        mid = np.interp(0.5, g_, eta)
+        lo1 = np.interp(0.01, g_, eta); hi1 = np.interp(0.99, g_, eta)
+        e_lo, e_hi = mid + c * (lo1 - mid), mid + c * (hi1 - mid)
+        d1, d2 = np.maximum(eta - e_lo, 0), np.maximum(e_hi - eta, 0)
+        Lam = kappa * d1 * d2 / np.maximum(d1 + d2, 1e-12)
+        qeq = Lam**2 * np.abs(du) if hist == "nu" else Lam**2 * du**2
+        if Q is None or lam == 0:
+            Q = qeq.copy()
+        if lam > 0:
+            eps = (1 - r) * 0.1 / Re                          # nu, with Re = U_s (layer width ~ 0.1 x) / nu
+            uT = np.sqrt((Q + eps) * np.abs(du)) if hist == "nu" else np.sqrt(Q + eps * np.abs(du))
+            g = lam * Lam
+            cvel = -F                                        # velocity in eta of the operator -F Q'
+            A = np.zeros((3, n)); rhs = uT * qeq
+            di = g * nn * u + g * np.abs(cvel) / h + uT
+            A[1] = di
+            # c > 0 (eta < 0 side): Q' ~ (Q_i - Q_{i-1})/h -> sub-diagonal; c < 0: super-diagonal
+            sub = np.where(cvel > 0, -g * cvel / h, 0.0)
+            sup = np.where(cvel < 0, g * cvel / h, 0.0)
+            A[0, 1:] = sup[:-1]; A[2, :-1] = sub[1:]
+            empty = di <= 1e-300                             # outside the layer: no shear, no length
+            A[1] = np.where(empty, 1.0, A[1]); rhs = np.where(empty, 0.0, rhs)
+            A[0, 1:] = np.where(empty[:-1], 0.0, A[0, 1:]); A[2, :-1] = np.where(empty[1:], 0.0, A[2, :-1])
+            A[1, 0] = 1; A[0, 1] = 0; rhs[0] = 0.0
+            A[1, -1] = 1; A[2, -2] = 0; rhs[-1] = 0.0
+            Q = np.maximum(solve_banded((1, 1), A, rhs), 0.0)
+        nut = (Q if hist == "nu" else Lam * np.sqrt(Q)) + 1e-6 * (1 - r) * L
+        kf = 0.5 * (nut[1:] + nut[:-1]) / h**2
+        dt = 0.4 * h**2 / nut.max() * 50
+        aw = np.zeros(n); ae = np.zeros(n)
+        aw[1:-1] = kf[:-1]; ae[1:-1] = kf[1:]
+        cw = np.where(F < 0, -F / h, 0.0); ce = np.where(F > 0, F / h, 0.0)
+        di = 1 / dt + aw + ae + cw + ce
+        A = np.zeros((3, n)); A[1] = di; A[0, 1:] = -(ae + ce)[:-1]; A[2, :-1] = -(aw + cw)[1:]
+        rhs = u / dt
+        A[1, 0] = 1; A[0, 1] = 0; rhs[0] = r
+        A[1, -1] = 1; A[2, -2] = 0; rhs[-1] = 1.0
+        un = solve_banded((1, 1), A, rhs)
+        ch = np.max(np.abs(un - u)) / ((1 - r) * dt); u = un
+        if ch < tol:
+            break
+    g_ = (u - r) / (1 - r)
+    y01, y09 = np.interp(0.1, g_, eta), np.interp(0.9, g_, eta)
+    Us, Uc = 1 - r, 0.5 * (1 + r)
+    du = np.gradient(u, h)
+    Rr = np.where(Lam**2 * np.abs(du) > 1e-12, (nut - 1e-6 * (1 - r) * L) / np.maximum(Lam**2 * np.abs(du), 1e-30), np.nan)
+    return dict(S=(Uc / Us) * (y09 - y01), eta=eta, u=u, R=Rr, iters=it + 1, converged=bool(ch < tol))
