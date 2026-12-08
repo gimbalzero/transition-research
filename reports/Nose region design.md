@@ -92,5 +92,6 @@ For testing B before A exists, B writes an adapter `ConeSimilarityCurv(pse.ConeM
    - `NoseMeanFlow.shock(s, "down")` detects the downstream edge on each column (median-filtered, clipped to 3–12 cells, smoothed).
    - The HLNS domain top sits at that edge through a callable `top_offset`.
    - The jump conditions use the angle and position of the shock centre, `shock(s, "mid")`.
+   - **Rn = 0.05 mm.** The viscous shock is about as thick as the stagnation layer: the smeared shock takes up to 40% of the standoff. A 12-cell clip put the domain top inside the shock, where all characteristic speeds are negative and the top relation cannot be formed. The clip is now 60 cells for s < 3 Rn and 12 cells downstream. This treats the shock as a sharp Rankine–Hugoniot jump at its centre and the smeared region as part of the inviscid field outside the domain. The approximation is weakest within a few nose radii of the stagnation point.
 
 The driver is `validation/nose_hlns.py` (modes `check`, `dns`, `oblique <Rn>`).
