@@ -533,6 +533,25 @@ The linear form 1/(1 + β Ri) suppresses turbulence too strongly at large Ri. In
 
 **Verdict.** Streamline curvature and rotation are a third input the principle needs. The Bradshaw linear law with one constant is reliable only for mild curvature or rotation (Ri up to about 0.1–0.3, N ≤ 0.5 here). Beyond that, the reliability boundary is set by the form of the curvature law, not by the rest of the principle.
 
+## Result 21 (negative): no single local curvature law fits both curved channels and rotating pipes
+
+**Test.** A two-constant law, F = (1 + β Ri)^(−m), was calibrated on two curved-channel cases (r_c/H = 40.5 and 10, Re_b = 40000). It was then frozen for the other 18 curved-channel cases and all rotating-pipe cases (`validation/turbmom_curvature_law.py`, log alongside).
+
+**Result.**
+- **The fit:** β = 0.55, m = 5.7. This is steeper at large Ri than the linear law, the opposite of what Result 20 needs.
+- **Curved channel (held out, Re_b ≥ 20000):**
+  - r_c/H ≥ 6: convex error −3% to +9%, concave −4% to +11%;
+  - r_c/H = 40.5: friction ratio 1.25–1.27 against 1.33–1.44 measured (the linear law gave 1.2);
+  - r_c/H = 3: concave +12% to +17%;
+  - Re_b = 10000 still fails (convex +22% to +30% at r_c/H ≤ 10).
+- **Rotating pipe:** much worse than the linear law. Drag reduction is over-predicted already at N = 0.25 (18–24% against 6–13%), and the model predicts 86–97% at N = 4 against 42–69%.
+
+**Reading.** The curved channel wants a strong response at small Ri. The rotating pipe wants a weak one at large Ri. One function of the local Richardson number cannot be both. With the solid swirl the principle implies, the pipe's Ri is large exactly where the shear is small, the outer layer, and suppressing the eddies there gives far too much drag reduction. The DNS shows the opposite: the turbulence of a rotating pipe survives in the core, and the drag reduction saturates.
+
+**Verdict.** A *local* curvature or rotation input is not enough. The effect of rotation on the eddies is not a function of the local Ri alone; it likely depends on the eddies' history or non-local transport, or on the anisotropy that also sets the true swirl profile. This is a firm boundary for a local-length principle. The single-constant linear law (Result 17) stays the practical choice for mild curvature (δ/r_c ≲ 1/12) and weak swirl (N ≤ 0.5).
+
+**Figure.** `reports/figures/turbmom_reliability_map.{pdf,png,csv}` shows every error range of Results 2–20 on one axis (`validation/turbmom_reliability_map.py`).
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.

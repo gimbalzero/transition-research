@@ -1,0 +1,54 @@
+calibrated on curved channel r_c/H = 40.5 and 10 at Re_b = 40000: beta = 0.550, m = 5.705 (cost 7.37e-03)
+
+Curved channel (held out except the two calibration cases): convex err, concave err, ratio DNS/model
+ 40.5  10000    +4.0%    -0.8%   1.29 1.24
+ 40.5  20000    +3.0%    -3.0%   1.33 1.25
+ 40.5  40000    +6.0%    -4.0%   1.39 1.26  (calibration)
+ 40.5  87000    +8.6%    -4.1%   1.44 1.27
+ 20.0  10000    +6.7%    +3.0%   1.51 1.46
+ 20.0  20000    +1.1%    +0.5%   1.48 1.47
+ 20.0  40000    +2.1%    -0.3%   1.52 1.49
+ 20.0  87000    +6.3%    -0.5%   1.60 1.49
+ 10.0  10000   +22.2%    +9.3%   1.94 1.74
+ 10.0  20000    +0.5%    +5.2%   1.68 1.76
+ 10.0  40000    -1.7%    +4.7%   1.67 1.77  (calibration)
+ 10.0  87000    +1.8%    +3.8%   1.75 1.78
+  6.0  10000   +29.9%   +13.3%   2.27 1.98
+  6.0  20000    +4.4%   +11.1%   1.89 2.01
+  6.0  40000    -3.3%    +8.6%   1.81 2.04
+  6.0  87000    -2.3%    +7.9%   1.86 2.05
+  3.0  10000   +26.7%   +14.2%   2.57 2.32
+  3.0  20000   +19.6%   +17.3%   2.45 2.40
+  3.0  40000    +1.1%   +15.1%   2.16 2.45
+  3.0  87000    -2.5%   +12.4%   2.16 2.49
+
+Rotating pipe (all held out): friction-factor error and drag reduction, solid swirl
+  180 N=0.00  DNS DR   1.4%  model DR   0.0%  lambda err   +5.8%
+  180 N=0.25  DNS DR   7.3%  model DR  18.3%  lambda err   -8.1%
+  180 N=0.50  DNS DR  13.8%  model DR  34.3%  lambda err  -20.5%
+  180 N=1.00  DNS DR  12.1%  model DR  61.2%  lambda err  -54.0%
+  180 N=2.00  DNS DR  13.5%  model DR  69.0%  lambda err  -62.6%
+  180 N=4.00  DNS DR  12.7%  model DR  69.1%  lambda err  -63.1%
+  495 N=0.00  DNS DR   0.1%  model DR   0.0%  lambda err   +0.4%
+  495 N=0.25  DNS DR   5.8%  model DR  23.8%  lambda err  -18.9%
+  495 N=0.50  DNS DR  16.6%  model DR  56.1%  lambda err  -47.2%
+  495 N=1.00  DNS DR  31.1%  model DR  66.7%  lambda err  -51.6%
+  495 N=2.00  DNS DR  35.9%  model DR  85.9%  lambda err  -78.0%
+  495 N=4.00  DNS DR  42.3%  model DR  86.2%  lambda err  -76.0%
+ 1137 N=0.25  DNS DR   8.4%  model DR  24.4%  lambda err  -17.2%
+ 1137 N=0.50  DNS DR  20.5%  model DR  67.2%  lambda err  -58.6%
+ 1137 N=1.00  DNS DR  38.4%  model DR  81.1%  lambda err  -69.2%
+ 1137 N=2.00  DNS DR  49.4%  model DR  92.8%  lambda err  -85.7%
+ 1137 N=4.00  DNS DR  55.8%  model DR  93.2%  lambda err  -84.6%
+ 1979 N=0.00  DNS DR   0.0%  model DR   0.0%  lambda err   +0.9%
+ 1979 N=0.25  DNS DR  11.6%  model DR  23.6%  lambda err  -12.7%
+ 1979 N=0.50  DNS DR  24.2%  model DR  70.9%  lambda err  -61.2%
+ 1979 N=1.00  DNS DR  42.7%  model DR  88.5%  lambda err  -79.7%
+ 1979 N=2.00  DNS DR  55.7%  model DR  95.4%  lambda err  -89.4%
+ 1979 N=4.00  DNS DR  61.9%  model DR  95.8%  lambda err  -88.9%
+ 3020 N=0.00  DNS DR   0.7%  model DR   0.0%  lambda err   +1.8%
+ 3020 N=0.25  DNS DR  13.4%  model DR  35.4%  lambda err  -24.6%
+ 3020 N=0.50  DNS DR  27.2%  model DR  69.2%  lambda err  -57.2%
+ 3020 N=1.00  DNS DR  43.7%  model DR  90.7%  lambda err  -83.3%
+ 3020 N=2.00  DNS DR  61.4%  model DR  96.6%  lambda err  -91.2%
+ 3020 N=4.00  DNS DR  68.6%  model DR  97.1%  lambda err  -90.8%

@@ -1,0 +1,67 @@
+"""Reliability map of the principle: error range per flow, constants frozen (values from the
+logs named in each row; see the plan, Results 2-21).
+    python validation/turbmom_reliability_map.py -> reports/figures/turbmom_reliability_map.{pdf,png,csv}
+"""
+from pathlib import Path
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+OUT = Path(__file__).resolve().parents[1] / "reports" / "figures"; OUT.mkdir(parents=True, exist_ok=True)
+C1, C2, C3 = "#257de0", "#f47230", "#00b894"
+INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
+plt.rcParams.update({"font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
+                     "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False})
+
+# (label, lo, hi, group, quantity, source log)
+ROWS = [
+    ("Channel, Re_τ 550–4179", -1.7, 0.6, "wall", "drag", "turbmom_scorecard.log"),
+    ("Open channel, Re_τ 541–6010", 0.4, 1.5, "wall", "drag", "turbmom_scorecard.log"),
+    ("Pipe, Re_τ 496–12055", 0.1, 1.9, "wall", "drag", "turbmom_scorecard.log"),
+    ("Couette, Re_τ 170–1975", -7.0, -2.7, "wall", "drag", "turbmom_scorecard.log"),
+    ("Boundary layer, zero pressure gradient (marched)", -5.2, 1.4, "wall", "drag", "turbmom_scorecard.log"),
+    ("Boundary layer, adverse pressure gradient (marched)", -6.2, 6.5, "wall", "drag", "turbmom_apg_bl_localdamp.log"),
+    ("Square duct, Re*_τ 227–1055", -9.2, -2.9, "wall", "drag", "turbmom_square_duct.log"),
+    ("Curved channel, total drag (r_c/H ≥ 6)", -2.0, 4.8, "wall", "drag", "turbmom_curved_channel.log"),
+    ("Channel, Re_τ 180", 10.3, 10.3, "wall", "drag", "turbmom_scorecard.log"),
+    ("Mixing layer, U₂/U₁ 0–0.97", 0.0, 0.0, "free", "spreading rate vs measured range", "turbmom_free_shear.log"),
+    ("Plane wake", -7.3, -7.3, "free", "spreading rate vs measured range", "turbmom_free_shear.log"),
+    ("Round jet (pipe axis factor)", 21.6, 21.6, "free", "spreading rate vs measured range", "turbmom_free_shear.log"),
+    ("Wall jet", 19.0, 31.0, "free", "spreading rate vs measured range", "turbmom_wall_jet.log"),
+    ("Plane jet", 64.9, 64.9, "free", "spreading rate vs measured range", "turbmom_free_shear.log"),
+    ("Curved channel, convex wall (no curvature term)", 13.0, 68.0, "curv", "wall friction", "turbmom_curved_channel.log"),
+    ("Curved channel, convex wall (curvature term, β fitted on 1 case)", 4.3, 39.0, "curv", "wall friction", "turbmom_curved_channel_ri.log"),
+    ("Rotating pipe N ≤ 0.5 (β frozen)", -15.0, -1.0, "curv", "friction factor", "turbmom_rotating_pipe.log"),
+    ("Rotating pipe N ≥ 1 (β frozen)", -78.0, -14.0, "curv", "friction factor", "turbmom_rotating_pipe.log"),
+]
+COL = dict(wall=C1, free=C2, curv=C3)
+NAME = dict(wall="Wall-bounded, no curvature: drag", free="Free and wall jets, wakes, mixing layers: spreading rate",
+            curv="Streamline curvature and rotation: wall friction")
+
+fig, ax = plt.subplots(figsize=(8.6, 6.4))
+ax.axvspan(-5, 5, color=GRID, lw=0, zorder=0)
+ax.axvline(0, color=INK2, lw=0.8, zorder=1)
+for i, (lab, lo, hi, g, q, src) in enumerate(ROWS):
+    yv = len(ROWS) - 1 - i
+    if hi - lo < 0.6:
+        ax.plot([lo], [yv], "o", ms=7, color=COL[g], mec="white", mew=1.5, zorder=3)
+    else:
+        ax.plot([lo, hi], [yv, yv], "-", lw=7, color=COL[g], solid_capstyle="round", zorder=3)
+ax.set_yticks(range(len(ROWS)))
+ax.set_yticklabels([r[0] for r in ROWS][::-1])
+ax.set_xlabel("Error against DNS or measurement, constants frozen (%)")
+ax.set_xlim(-85, 75)
+ax.grid(axis="x", color=GRID, lw=0.6)
+for g in COL:
+    ax.plot([], [], "-", lw=7, color=COL[g], label=NAME[g])
+ax.legend(loc="lower right", frameon=False, fontsize=8)
+ax.text(0, len(ROWS) - 0.2, "±5%", ha="center", va="bottom", color=INK2, fontsize=8)
+ax.set_title("Where the stress-length principle is reliable", loc="left", color=INK, fontsize=10.5)
+fig.tight_layout()
+for ext in ("pdf", "png"):
+    fig.savefig(OUT / f"turbmom_reliability_map.{ext}", dpi=200)
+with open(OUT / "turbmom_reliability_map.csv", "w") as f:
+    f.write("flow,error_lo_pct,error_hi_pct,group,quantity,source_log\n")
+    for r in ROWS:
+        f.write(",".join(f'"{x}"' if isinstance(x, str) else str(x) for x in r) + "\n")
+print("ok")
