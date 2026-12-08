@@ -22,7 +22,7 @@ For a fully developed parallel flow, the mean momentum balance gives one exact e
 
 | File | Role |
 |---|---|
-| `src/turbmom/data.py` | Loads DNS mean profiles in one format (15 profiles, 3 geometries) |
+| `src/turbmom/data.py` | Loads DNS mean profiles in one format (21 profiles, 4 geometries) |
 | `src/turbmom/rans1d.py` | Solves the momentum balance for a closure; drag; errors against DNS |
 | `src/turbmom/closures.py` | Reference closures, published constants |
 | `validation/turbmom_baselines.py` | Scores the reference closures on every profile (`turbmom_baselines.json`) |
@@ -34,6 +34,7 @@ For a fully developed parallel flow, the mean momentum balance gives one exact e
 | Channel | 180, 550, 934, 2000, 4179 | Hoyas & Jiménez 2006/08; Lozano-Durán & Jiménez 2014 (torroja.dmt.upm.es) |
 | Pipe | 496, 1132, 1972, 3027, 6008, 12055 | Pirozzoli 2024 JFM 989 A5 (CC BY 4.0) |
 | Couette | 170, 258, 509, 989 | Pirozzoli, Bernardini & Orlandi 2014 JFM 758 |
+| Open channel (wall + free-slip surface) | 181, 541, 994, 1996, 3009, 6010 | Pirozzoli 2023 (newton.dma.uniroma1.it/open_channel, CC BY 4.0) |
 
 Check: the momentum-balance residual of every file is below 0.03. Pipe λ and Re_b recomputed from U+ match the values in the file headers.
 
@@ -71,8 +72,45 @@ Scores use published constants, nothing tuned. "U_rms" is the RMS error of U+ ov
 
 **Pipe.** The pipe keeps a 5% drag error, which comes from its stronger wake. Using the flux through the cylinder, τ·r/R, in place of τ, still with no refit, overshoots to −2% drag and makes the profile worse (U_rms about 1). The curvature effect therefore lies between these two forms and is still open.
 
+## Result 3: the open channel is predicted with nothing changed
+
+The open channel has the same stress τ = 1 − η as a channel half, but a free-slip surface where the closed channel has its centreline. The DNS shows the eddies respond to the stress, not to the boundary:
+- The channel-fitted stress length predicts open-channel drag within +0.5% to +1.6% at Re_τ 541–6010, with U_rms about 0.2. Nothing was fitted to open-channel data.
+- The Nikuradse and Cess closures do worse: −3.3% to −4.2% and +2% to +4%.
+
+## Result 4: the pipe needs one transverse-curvature factor, fixed by a single case
+
+The DNS mixing length in the pipe is 10–17% below the channel's at the same η, already from η = 0.1. The pipe has the same τ(η) as the channel, so this is a geometric effect.
+
+**Fit.** A factor (r/R)^q was added and fitted on **one** pipe case (Re_τ 1132), giving q = 0.35. With it, the pipe at Re_τ 496–12055 has drag within +0.7% to +1.9% and U_rms 0.28–0.38. This is a 24× range in Re with nothing retuned.
+
+**Rounded exponents.** p = 2/3 and q = 1/3, with κ and A+ refitted on channel only (0.407, 26.0), change nothing material (`validation/turbmom_stress_length.log`):
+
+    l+ = κ y+ τ^(2/3) (r/R)^(1/3) (1 − e^(−y+/A+))
+
+| Flow (Re_τ) | Role | Drag error | U_rms |
+|---|---|---|---|
+| Channel 550–4179 | trained (κ, A+, p) | −1.2% to +0.7% | 0.13–0.15 |
+| Pipe 1132 | trained (q) | +1.8% | 0.30 |
+| Pipe 496, 1972–12055 | held out (Re) | +1.0% to +2.2% | 0.27–0.37 |
+| Open channel 541–6010 | held out (new boundary) | +0.5% to +1.6% | 0.18–0.22 |
+| Couette 170–989 | held out (new forcing) | −3.8% to −6.9% | 0.22–0.31 |
+| Channel 180, open channel 181 | held out (low Re) | +6.5% to +13.5% | 0.41–0.48 |
+
+**Where it is not reliable (so far):**
+1. **Low Re (Re_τ ≈ 180).** There is no log layer to speak of, and the damping function and the stress law overlap.
+2. **The Couette core.** The DNS mixing length exceeds κy there, by up to 1.4× at η = 0.8. That is the signature of the large streamwise rollers filling the core, i.e. non-local transport that a local closure cannot carry.
+3. **The pipe centreline.** U_max reaches 1.1–1.4 there.
+
+**Reading so far.** Three inputs fix the eddy length:
+- the distance from the wall, y+;
+- the local stress the eddies carry, τ;
+- the transverse curvature, r/R.
+
+Re_τ enters only through the stress distribution and the damping. Whether the exponents 2/3 and 1/3 have a reason, rather than being a fit, is open. Note that τ^(2/3)(r/R)^(1/3) = (τ · τ r/R)^(1/3), the geometric mean of the stress and the flux through the cylinder; that is suggestive only.
+
 ## Next steps
 
-1. **Stress-dependent length.** Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
+1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
 2. **Model selection.** Inputs are added one at a time from (y+, η, τ, S+, Re_τ). Cross-validate by leaving out each Re and each geometry, and report the error against the number of inputs.
 3. **Boundary layer and jets.** Boundary layer data, then jets (free shear: no wall, τ set by entrainment). Mark where the principle breaks down.

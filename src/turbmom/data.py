@@ -19,6 +19,8 @@ Sources (all public, see data/*/README):
            (newton.dma.uniroma1.it/pipe)
   couette  Pirozzoli, Bernardini & Orlandi (2014) JFM 758, Re_tau 171-986
            (newton.dma.uniroma1.it/couette)
+  open_channel  Pirozzoli (2023), wall at y = 0, free-slip surface at y = delta,
+           Re_tau 180-6000 (newton.dma.uniroma1.it/open_channel); tau = 1 - eta
 """
 from __future__ import annotations
 
@@ -110,6 +112,17 @@ def _couette(path):
                    "Pirozzoli, Bernardini & Orlandi (2014) JFM 758", meta=dict(nominal=int(m.group(1))))
 
 
+def _open_channel(path):
+    a = _numeric_rows(path)
+    line = [l for l in Path(str(path).replace("_profiles", "_flowprop")).read_text().splitlines()
+            if l.strip() and not l.lstrip().startswith("#")][0]
+    prop = [float(x) for x in line.split()[:3]]            # Re_b, Re_tau, 2/Ub+^2
+    # columns: y+ U+ uu vv ww uv ; the source stores -<uv> (positive)
+    yp = a[:, 0]
+    return Profile("open_channel", float(prop[1]), yp, a[:, 1], -np.abs(a[:, 5]),
+                   "Pirozzoli (2023) JFM 971 A15, open channel", meta=dict(Re_b=float(prop[0])))
+
+
 def load_all():
     out = []
     for f in sorted((DATA / "channel_dns").glob("hoyas_jimenez_Re*.prof")):
@@ -121,6 +134,8 @@ def load_all():
         out.append(_pipe(f))
     for f in sorted((DATA / "couette_dns").glob("coue*.dat")):
         out.append(_couette(f))
+    for f in sorted((DATA / "open_channel_dns").glob("oc_Retau*_profiles.dat")):
+        out.append(_open_channel(f))
     return sorted(out, key=lambda p: (p.geometry, p.Re_tau))
 
 
