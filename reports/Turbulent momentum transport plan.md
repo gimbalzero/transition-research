@@ -839,6 +839,71 @@ Two parameter-light rules were tried, both chosen so that the channel, pipe and 
 
 The likely missing input is the *turbulence intensity* that the neighbouring region exports, not its size. In the wall jet, v′ near y0 is 1.7–1.8 u_τ (x/b = 100), against 0.67–0.76 u_τ in a channel at η = 0.7–1. The a-priori ν_t/(v′y) narrows the wall-jet/channel gap from a factor of 1.7 to 1.3. That points to a non-local (transport) ingredient, which the local principle cannot supply by construction. This is the boundary of a local stress-length law: it predicts every flow whose turbulence is produced in the stress region where it acts, and fails by 10–30% where turbulence is imported from a stronger neighbouring layer.
 
+## Result 36 (negative): a stress-region rule for the free-shear eddy length
+
+**Question.** Result 18 bounds free-shear eddies by the two turbulent edges, and jets spread 19–65% too fast. Is there one rule, stated only with the principle's ingredients (bounding surfaces, zero-stress surfaces as stress-region boundaries, the stress factor), that predicts the plane jet, round jet, mixing layer, plane wake and wall-jet outer layer together?
+
+**Data.** Measured spreading rates as in Result 18: plane jet 0.10–0.11, round jet 0.086–0.102, plane wake 0.075–0.103 (depends on the body), mixing layer 0.06–0.11 (0.069 at U2/U1 = 0.6, Bell & Mehta), wall jet 0.073–0.081 with y_m/y½ = 0.13–0.17. Script `validation/turbmom_freeshear_region.py`, log alongside. Solvers: `symmetric_rule` and `mixing_layer_rule` in `src/turbmom/freeshear.py`, and the `outer=` option of `src/turbmom/walljet.py`. These are new functions and options; the code used by earlier scripts is unchanged.
+
+**Rule fixed before solving.** A *free stress region* is a region with one sign of shear stress that touches no wall. In a jet or wake it is each half, from the centre plane or axis (a zero-stress surface) to the edge. In a mixing layer it is the whole layer. In a wall jet it is the outer layer, from the zero-stress height y0 to the edge. W is its width. Edges sit at c × the 1% point, as before, and H(a,b) = d_a d_b/(d_a+d_b). Five readings:
+
+| Rule | Length in a free stress region |
+|---|---|
+| edges (Result 18) | κ H(two turbulent edges) |
+| region | κ H(the region's own boundaries): eddies do not cross a zero-stress surface |
+| cap | κ min(H(edges), W/4): no eddy larger than the largest harmonic eddy its region holds |
+| uniform (Prandtl) | (κ/4) W |
+| stress | κ H(edges) (τ/τ_max,region)^p: the wall flows' stress factor, normalised by the region's own peak stress |
+
+- **Zero new constants:** κ = 0.401, c = 1.118, p = 0.639 and q = 0.352 (round jet) are frozen from wall flows. The round jet is also shown without the axis factor.
+- **One-constant variant:** each rule's overall factor is fitted on one designated case, the mixing layer at r = 0.6 (S = 0.069), chosen before any other case was solved. For the free flows S ∝ λ² exactly, so the fit rescales every S by the same number. The wall jet is re-marched with the fitted constant.
+- **Wall jet:** below y0 the principle is unchanged. Rates are at dx = 0.005 y½ (dx = 0.01 agrees within 4%).
+
+**Zero new constants (S predicted; error outside the measured range):**
+
+| Flow | edges | region | cap | uniform | stress |
+|---|---|---|---|---|---|
+| Plane jet | 0.181 (+65%) | 0.030 (−70%) | **0.097 (−3%)** | 0.118 (+7%) | 0.079 (−21%) |
+| Round jet, q = 0.352 | 0.124 (+22%) | 0.001 (−99%) | 0.056 (−35%) | 0.064 (−25%) | 0.048 (−45%) |
+| Round jet, q = 0 | 0.216 (+112%) | 0.032 (−63%) | 0.118 (+16%) | 0.145 (+42%) | 0.085 (−2%) |
+| Plane wake | 0.070 (−7%) | 0.011 (−85%) | 0.036 (−52%) | 0.043 (−42%) | 0.032 (−58%) |
+| Mixing layer r = 0.6 | 0.066 (0%) | 0.066 (0%) | 0.066 (0%) | 0.147 (+34%) | 0.035 (−42%) |
+| Wall jet | 0.097 (+20%) | 0.059 (−19%) | 0.097 (+20%) | march fails | 0.026 (−65%) |
+| Wall jet y_m/y½ | 0.094 | **0.145** | 0.094 | – | 0.27 |
+
+**One constant fitted on the mixing layer** (length factors: edges/region/cap 1.026, uniform 0.685, stress 1.414):
+
+| Flow | edges | region | cap | uniform | stress |
+|---|---|---|---|---|---|
+| Plane jet | +74% | −69% | 0% | −45% | +44% |
+| Round jet, q = 0.352 | +28% | −99% | −31% | −65% | 0% |
+| Round jet, q = 0 | +123% | −61% | +22% | −21% | +65% |
+| Plane wake | −2% | −84% | −50% | −73% | −16% |
+| Wall jet | not run | −16% (y_m/y½ 0.140) | +24% | march fails | −54% |
+
+**Length factor each flow needs** (√(S_meas,mid/S_pred), zero-constant rules). A single-constant rule can only work if a column is the same number for every flow:
+
+| Flow | edges | region | cap | uniform | stress |
+|---|---|---|---|---|---|
+| Plane jet | 0.76 | 1.88 | 1.04 | 0.94 | 1.15 |
+| Round jet (q = 0.352 / 0) | 0.87 / 0.66 | 11 / 1.71 | 1.29 / 0.89 | 1.21 / 0.81 | 1.41 / 1.06 |
+| Plane wake | 1.13 | 2.82 | 1.58 | 1.43 | 1.68 |
+| Mixing layer | 1.14 | 1.14 | 1.14 | 0.76 | 1.57 |
+| Wall jet | 0.89 | 1.14 | 0.89 | – | 1.74 |
+
+**What it shows.**
+- **The cap fixes the plane jet with nothing fitted** (−3%) and leaves the mixing layer untouched, because there the whole layer is one region and the harmonic length never exceeds κW/4. The cap value κ/4 = 0.100 W also matches the measured peak eddy length a priori (Result 24): 0.088 W in the plane jet and 0.10 W in the round jet. But it does nothing for the wall jet (+20%): there the outer length is already bounded by the wall, and its peak is within 5% of κW/4. It also breaks the round jet (−35% with the axis factor, +16% without) and the wake (−52%).
+- **The region reading** (eddies stop at a zero-stress surface) collapses jets and wakes by 63–99%. With a self-consistent edge the solution narrows, which pulls the edge in further. One exception is real: in the wall jet it puts the velocity maximum at y_m/y½ = 0.145, inside the measured 0.13–0.17, for the first time in this study (the principle gives 0.094). The price is a spreading rate 16–19% too low.
+- **Uniform length (Prandtl)** is close for the plane jet (+7%), but over-predicts the mixing layer by 34%. Fitted on the mixing layer, it misses the plane jet by 45%. In the wall-jet march, a length that does not vanish at the edge drives the 1% edge outward without bound: momentum is not conserved and the march fails at both step sizes. This is a numerical ill-posedness, not a converged prediction.
+- **The stress factor**, normalised by the region's peak stress, shrinks every flow: the mixing layer by 42% and the wall jet by 65%. Fitted on the mixing layer it hits the round jet with the axis factor (0%) and the wake (−16%), but over-predicts the plane jet by 44% and under-predicts the wall jet by 54%. The wall-flow constants do not transfer through the stress factor.
+- **Two ratios do not depend on the rule.** Every rule tried predicts S_wake/S_plane-jet = 0.37–0.40; the measured ratio is 0.71–0.98. A jet half and a wake half have the same stress-region topology and nearly the same stress shape, so any local rule built from that geometry gives them almost the same length. Measurements need wake eddies about 1.4–1.6× larger relative to the region. Similarly, the round/plane-jet ratio is 0.55–0.68 with the pipe's axis factor and 1.07–1.23 without, against 0.82–1.0 measured. Every rule would need an axis exponent of roughly a third of the pipe's, and fitting that would mean tuning on a held-out case.
+
+**Verdict.** Negative. No rule tried predicts all five flows with zero or one constant. The best zero-constant rule, the region cap κ min(H(edges), W/4), predicts the plane jet (−3%) and the mixing layer (0%), but misses the round jet (−35%/+16%), the wake (−52%) and the wall jet (+20%). That is no better overall than the edge-to-edge rule of Result 18, which already got the wake and mixing layer.
+
+The structural finding is the wake/jet ratio, which is fixed at about 0.38 by the stress-region geometry, whatever the length shape, against 0.71–0.98 measured. A wake carries eddies that are large for its stress region, a jet eddies that are small for it. The difference is not visible in the bounding surfaces, the zero-stress surfaces or the stress shape. It points, as in Result 34, to an input the local principle does not have: the history or origin of the turbulence (body-generated and decaying in the wake, self-produced in the jet). The measured spread of wake rates with the body that made them (0.075–0.103) says the same thing.
+
+The region reading's correct wall-jet y_m/y½ is worth keeping as a clue: the zero-stress surface does separate the wall-jet's inner and outer eddies. But it cannot be adopted while the same rule fails the free jets.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
