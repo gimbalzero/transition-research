@@ -5,13 +5,15 @@ tunnel. Nothing is fitted to the LaRC onset data (data/larc20_mach6_cone.json).
 
 Inputs and assumptions:
   * free stream: M = 5.94 and U = 949 m/s (Hildebrand et al. nozzle DNS), T0 = 484.3 K
-    (Leidy et al. 2021), so T_inf = 60.1 K; Tw = 300 K; air; sharp 7-deg cone.
+    (Leidy et al. 2021), so T_inf = 60.1 K; Tw = 300 K; air (Sutherland); sharp 7-deg cone.
   * noise: slow acoustic plane waves with wavefronts at 32 deg to the axis (Hildebrand),
     i.e. wavevector at psi = 58 deg; p'rms / p_inf from the Hildebrand cases,
     interpolated in Re.
-  * PROVISIONAL: no LaRC frequency spectrum is available (the plan's data request), so
-    the HWT-8 Fig. 28 shape, fixed in Hz, is used; sensitivity to scaling its frequencies
-    by 0.7 and 1.4 is printed.
+  * spectrum shape: the measured 20-inch pitot spectrum PSD(p'02/p02) at 8.27e6/m (Chou et
+    al. 2018, as plotted in Duan et al. 2019 Fig. 2; digitised), fixed in Hz and assumed to
+    have the shape of the static-pressure spectrum; its level is set by the Hildebrand
+    p'rms over 0.3-180 kHz. The borrowed HWT-8 Fig. 28 shape and frequency scalings of 0.7
+    and 1.4 are printed as sensitivities.
   * receptivity: HLNS 3-D (azimuthal modes 0-40) at the dominant frequency, planar for
     comparison; growth: linear PSE from branch I; similarity in Re as for HWT-8.
   * onset: linear amplitude reaches the HWT-8 DNS peak amplitude scaled by edge pressure,
@@ -55,8 +57,11 @@ NS = list(range(0, 31)) + list(range(32, 41, 2))
 STATION = 0.0508           # Leidy thermocouple spacing (Rufer: 0.025 m)
 
 
+GAS = PerfectGas(R=287.05, gamma=1.4, Pr=0.71, law="sutherland_air")   # air tunnel
+
+
 def freestream(re=RE0):
-    gas = PerfectGas()
+    gas = GAS
     mu = float(gas.mu(T1))
     rho = re * 1e6 * mu / U1
     return gas, rho * gas.R * T1
@@ -127,18 +132,45 @@ def prms(re):
     return float(np.interp(re, res, [r["value"] for r in pts]))
 
 
-def amplitude(tab, C, re, x, fscale=1.0):
+SPEC_FILE = HERE / "larc20_spectrum_digitized.json"
+SPEC_BAND = (300.0, 180e3)   # Hz: band of the Hildebrand nozzle DNS that sets p'rms
+
+
+def pitot_spectrum_shape():
+    """Measured 20-inch pitot spectrum PSD(p'02/p02) at Re = 8.27e6/m (Chou et al. 2018 via
+    Duan et al. 2019 Fig. 2; digitised, validation/larc20_spectrum_digitized.json), normalised
+    to unit integral over SPEC_BAND. Returns (f_Hz, PSD_normalised) or None."""
+    if not SPEC_FILE.exists():
+        return None
+    pts = np.array([p[:2] for p in json.loads(SPEC_FILE.read_text())["points"]])
+    f, v = pts[:, 0], pts[:, 1]
+    fb = np.geomspace(*SPEC_BAND, 400)
+    return f, v / np.trapezoid(np.exp(np.interp(np.log(fb), np.log(f), np.log(v))), fb)
+
+
+_SHAPE = pitot_spectrum_shape()
+
+
+def spectrum(f, spec):
+    """Incident p'^2 spectral density shape per unit variance (1/Hz)."""
+    if spec == "pitot" and _SHAPE is not None:
+        fm, v = _SHAPE
+        return np.exp(np.interp(np.log(f), np.log(fm), np.log(v)))
+    return premultiplied(f) / f
+
+
+def amplitude(tab, C, re, x, fscale=1.0, spec="pitot"):
     s = re / RE0
     f = np.linspace(tab.f[0] * s, tab.f[-1] * s, 400)
     N = np.array([tab.N0(fi / s, x * s) for fi in f])
-    S = prms(re) ** 2 * premultiplied(f / fscale) / f
+    S = prms(re) ** 2 * spectrum(f / fscale, spec) / fscale
     return C * np.sqrt(np.trapezoid(S * np.exp(2 * N), f))
 
 
 def main():
     cache = json.loads(CACHE.read_text()) if CACHE.exists() and "--rerun" not in sys.argv else {}
     if "pse" not in cache:
-        with Pool(4) as pool:
+        with Pool(int(os.environ.get("LARC_PROCS", "4"))) as pool:
             cache["pse"] = pool.map(pse_row, F0_KHZ, chunksize=1)
         CACHE.write_text(json.dumps(cache))
     tab = Table([r for r in cache["pse"] if "error" not in r])
@@ -154,7 +186,7 @@ def main():
     x_cut, x_end = xI * 1e3, xI * 1e3 + 100.0
     if "hlns" not in cache:
         jobs = [(0.0, 0, f_ref, x_cut, x_end)] + [(PSI, n, f_ref, x_cut, x_end) for n in NS]
-        with Pool(4) as pool:
+        with Pool(int(os.environ.get("LARC_PROCS", "4"))) as pool:
             cache["hlns"] = pool.map(hlns_run, jobs, chunksize=1)
         cache["f_ref"] = f_ref
         CACHE.write_text(json.dumps(cache))
@@ -178,14 +210,14 @@ def main():
 
     hw = data.load("schuabb2025_hwt8_dns")
     v = {r["id"]: r for r in hw["records"]}
-    pe_hwt8 = cone_edge(8.08, 448.80, 43.90, 7.0, gas).p
+    pe_hwt8 = cone_edge(8.08, 448.80, 43.90, 7.0, PerfectGas()).p   # HWT-8: nitrogen
     crit_pe = v["fig14/A_max/raw"]["value"] / 100 * v["table1/p2"]["value"] / pe_hwt8
     rufer_pe = 0.11
     print(f"Onset criterion: A = {crit_pe:.3f} p_e (HWT-8 DNS); alternative {rufer_pe:.2f} p_e (Rufer peak)")
 
     lc = data.load("larc20_mach6_cone")
     xs = np.linspace(0.06, X_MAX, 300)
-    print("\n  source   Re    measured (m)      model     planar   f x0.7   f x1.4   A=11%p_e"
+    print("\n  source   Re    measured (m)      model   HWT8-shape  planar   f x0.7   f x1.4   A=11%p_e"
           "   variance factor needed at the measured onset")
     out = []
     for r in lc["records"]:
@@ -198,6 +230,7 @@ def main():
         xs = np.linspace(0.06, min(X_MAX, X_MAX * RE0 / re), 300)   # within the N table
         ar = rufer_pe * edger.p / p1r
         pred = dict(model=onset(lambda x: amplitude(tab, C, re, x), ac, xs),
+                    hwt8shape=onset(lambda x: amplitude(tab, C, re, x, spec="hwt8"), ac, xs),
                     planar=onset(lambda x: amplitude(tab, Cpl, re, x), ac, xs),
                     f07=onset(lambda x: amplitude(tab, C, re, x, 0.7), ac, xs),
                     f14=onset(lambda x: amplitude(tab, C, re, x, 1.4), ac, xs),
