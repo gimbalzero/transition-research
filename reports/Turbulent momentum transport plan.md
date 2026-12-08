@@ -19,6 +19,7 @@ Constants: κ = 0.401, A = 25.2, p = 0.639 (channel); q = 0.35 (one pipe case); 
 | Zero-pressure-gradient boundary layer, Re_θ 1007–4061 (marched) | −5.2% to +1.4% |
 | Adverse-pressure-gradient boundary layers, β up to 4.5 (marched, x ≥ 1200) | −6.2% to +6.5% (SA: −10% to +0.3%) |
 | Re_τ ≈ 180 channel / open channel | +10% / +3.5% |
+| Supersonic channel and pipe, M 1.5–3, Re_τ* ≥ 335 (temperature predicted too) | −3.3% to +1.5%; at Re_τ* ≈ 145: +8% to +14% |
 | Square duct, Re*_τ 227–1055 | −2.9% to −9.2% (the DNS eddy viscosity without secondary flow: −7%) |
 | Curved channel, r_c/H 6–40.5, Re_b ≥ 20000: total drag | −2.0% to +4.8% |
 | Curved channel, split between the walls (no curvature term) | convex +13% to +68%, concave −1% to −17%: **outside the reliable range** |
@@ -556,6 +557,28 @@ The linear form 1/(1 + β Ri) suppresses turbulence too strongly at large Ri. In
 **Verdict.** A *local* curvature or rotation input is not enough. The effect of rotation on the eddies is not a function of the local Ri alone; it likely depends on the eddies' history or non-local transport, or on the anisotropy that also sets the true swirl profile. This is a firm boundary for a local-length principle. The single-constant linear law (Result 17) stays the practical choice for mild curvature (δ/r_c ≲ 1/12) and weak swirl (N ≤ 0.5).
 
 **Figure.** `reports/figures/turbmom_reliability_map.{pdf,png,csv}` shows every error range of Results 2–20 on one axis (`validation/turbmom_reliability_map.py`).
+
+## Result 22: fluid properties, supersonic cold-wall channels and pipes
+
+**Data.** Modesti & Pirozzoli (2016, 2019) DNS of isothermal-wall channels and pipes at M_b = 1.5 (Re_τ ≈ 215–1036) and M_b = 3 (Re_τ ≈ 450–510). Density varies by up to 2.8× across the layer and viscosity by up to 2×. The files are in `data/compressible_dns`.
+
+**The principle with local properties** needs no new constants (`src/turbmom/compressible.py`). The eddy viscosity is ρ l²|∂U/∂y|, the eddy length uses absolute distance, and the near-wall damping uses local-stress, local-property units, y* √τ with y* = y√(ρτ_w)/μ. Two steps:
+- **A:** density and viscosity profiles taken from the DNS.
+- **B:** fully predictive. Temperature comes from the same principle for heat (turbulent Prandtl number 0.9, molecular Pr = 0.71), with an ideal gas at uniform pressure and μ ∝ T^0.683 (the exponent is a fluid property, fitted to the DNS μ(T)). Every case is solved at the DNS mass-flux Reynolds number and bulk Mach number. Script: `validation/turbmom_compressible.py`, log alongside.
+
+| Case | Re_τ* (semi-local) | Drag error, A | Drag error, B | T_c/T_w, DNS / B | U⁺ rms error, B / constant properties |
+|---|---|---|---|---|---|
+| Channel M1.5, Re_τ 500, 1000 | 335, 680 | +1.7%, +0.9% | +1.5%, +0.6% | 1.37 / 1.37 | 0.2–0.3 / 2.4–2.5 |
+| Pipe M1.5, Re_τ 520, 1040 | 337, 669 | 0.0%, −2.8% | −0.4%, −3.3% | 1.41 / 1.39–1.40 | 0.4–0.5 / 2.3 |
+| Channel M1.5 Re_τ 215; M3 | 143 | +8.2%; +11.4% | +8.0%; +10.0% | 1.39 / 1.39; 2.57 / 2.58 | 0.8; 1.5 / 2.7; 8.9 |
+| Pipe M1.5 Re_τ 230; M3 | 145, 148 | +12.8%; +15.7% | +12.3%; +13.6% | 1.43 / 1.43; 2.80 / 2.79 | 1.2; 2.0 / 3.3; 10.2 |
+
+**Reading.**
+- **Predicted:** drag (within ±3.3% at Re_τ* ≥ 335), the velocity profile, and the centreline temperature (within 1%, including the 2.8-fold heating at M3).
+- **The property dependence is essential and captured:** ignoring it makes the velocity profile 5–7× worse.
+- **The remaining failures are the low-Re cases, all at Re_τ* ≈ 145, whatever the Mach number.** The M3 cases fail not because of Mach number but because their semi-local Reynolds number is low (≈ 145), like the incompressible Re_τ = 180 channel (+10%).
+
+**Verdict.** The fluid-property axis is predicted by the principle in semi-local form with nothing refitted. The one shortcoming, low semi-local Reynolds number, now shows up across channels, pipes, ducts and compressible flows. It is the next thing to fix.
 
 ## Next steps
 

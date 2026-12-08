@@ -1,0 +1,11 @@
+viscosity power law fitted to the DNS mu(T): omega = 0.683
+case           M_b  Re_b   Re_tau* | DNS Cf    rho_c/rho_w | A (DNS props): Cf err | B (predicted T): Cf err  T_c/T_w (DNS/model) | U+ rms err: B / const-property model
+supchan_CH15A  1.5   5958    143  | 0.00779   0.719      |   +8.2%             |   +8.0%   1.387/1.388        | 0.84 / 2.71
+supchan_CH15B  1.5  15147    335  | 0.00640   0.727      |   +1.7%             |   +1.5%   1.372/1.373        | 0.31 / 2.40
+supchan_CH15C  1.5  33532    680  | 0.00535   0.729      |   +0.9%             |   +0.6%   1.368/1.368        | 0.20 / 2.50
+supchan_CH3    3.0   9657    143  | 0.00700   0.385      |  +11.4%             |  +10.0%   2.570/2.584        | 1.51 / 8.89
+suppipe_P15A   1.5   5897    145  | 0.00874   0.693      |  +12.8%             |  +12.3%   1.434/1.434        | 1.17 / 3.30
+suppipe_P15B   1.5  14595    337  | 0.00738   0.703      |   +0.0%             |   -0.4%   1.414/1.400        | 0.47 / 2.33
+suppipe_P15C   1.5  31490    669  | 0.00621   0.704      |   -2.8%             |   -3.3%   1.413/1.386        | 0.39 / 2.27
+suppipe_P3     3.0  10278    148  | 0.00775   0.353      |  +15.7%             |  +13.6%   2.804/2.787        | 1.99 / 10.22
+U+ rms err of the const-property model: principle with rho = mu = 1 at the DNS Re_tau (what ignoring the property variation gives)
