@@ -837,7 +837,7 @@ Two parameter-light rules were tried, both chosen so that the channel, pipe and 
 
 **Reading.** A small stress region next to a larger one is under-mixed in both the wall jet and the thin-cylinder annulus, so the direction is shared. But the wall jet needs the factor removed almost completely at W_nb/W_own ≈ 21, while the annulus needs it almost intact at about 2. No single function of the width ratio does both without being fitted to these two data sets.
 
-The likely missing input is the *turbulence intensity* that the neighbouring region exports, not its size. In the wall jet, v′ at y0 is about 1.6 u_τ against about 0.8 in a channel at the same relative height. The a-priori ν_t/(v′y) narrows the wall-jet/channel gap from a factor of 1.7 to 1.3. That points to a non-local (transport) ingredient, which the local principle cannot supply by construction. This is the boundary of a local stress-length law: it predicts every flow whose turbulence is produced in the stress region where it acts, and fails by 10–30% where turbulence is imported from a stronger neighbouring layer.
+The likely missing input is the *turbulence intensity* that the neighbouring region exports, not its size. In the wall jet, v′ near y0 is 1.7–1.8 u_τ (x/b = 100), against 0.67–0.76 u_τ in a channel at η = 0.7–1. The a-priori ν_t/(v′y) narrows the wall-jet/channel gap from a factor of 1.7 to 1.3. That points to a non-local (transport) ingredient, which the local principle cannot supply by construction. This is the boundary of a local stress-length law: it predicts every flow whose turbulence is produced in the stress region where it acts, and fails by 10–30% where turbulence is imported from a stronger neighbouring layer.
 
 ## Next steps
 
