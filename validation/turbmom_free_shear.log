@@ -1,0 +1,15 @@
+flow                       predicted S   measured S      error vs range     length factor needed
+plane jet                  0.1814        0.100-0.110      +64.9%            0.76
+round jet (no axis factor) 0.2159        0.086-0.102     +111.7%            0.66
+round jet (pipe q = 0.352) 0.1240        0.086-0.102      +21.6%            0.87
+plane wake                 0.0696        0.075-0.103       -7.3%            1.13
+mixing layer U2/U1 = 0.00  0.0713        0.060-0.110       +0.0%            1.09
+mixing layer U2/U1 = 0.30  0.0666        0.060-0.110       +0.0%            1.13
+mixing layer U2/U1 = 0.60  0.0655        0.060-0.110       +0.0%            1.14
+mixing layer U2/U1 = 0.90  0.0657        0.060-0.110       +0.0%            1.14
+mixing layer U2/U1 = 0.97  0.0653        0.060-0.110       +0.0%            1.14
+
+Alternative reading (eddies bounded by the centre plane and one edge, as by a wall):
+  plane_jet (half)         0.0297        0.100-0.110      -70.3%            1.88
+  round_jet (half)         0.0321        0.086-0.102      -62.7%            1.71
+  plane_wake (half)        0.0112        0.075-0.103      -85.1%            2.82

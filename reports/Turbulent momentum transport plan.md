@@ -23,7 +23,9 @@ Constants: κ = 0.401, A = 25.2, p = 0.639 (channel); q = 0.35 (one pipe case); 
 | Curved channel, split between the walls (no curvature term) | convex +13% to +68%, concave −1% to −17%: **outside the reliable range** |
 | Curved channel, with one Richardson curvature factor (β fitted on one case) | r_c/H ≥ 6, Re_b ≥ 20000: −6% to +13%; r_c/H = 3 and Re_b = 10000 still fail |
 
-**Not yet tested:** jets and free shear flows (data needed), ducts, curvature between channel and pipe (annulus), and rough walls.
+**Free shear flows (Result 18):** mixing layer and wake predicted; jets spread 22–65% too fast.
+
+**Not yet tested:** ducts, curvature between channel and pipe (annulus), and rough walls.
 
 **Reliability boundary found (Result 17):** streamline curvature in the plane of the shear. The principle has no term for it, and the friction split between a convex and a concave wall is wrong already at r_c/H = 40 (δ/R ≈ 1/80).
 
@@ -443,6 +445,33 @@ The eddy length is set by the wall distance and the local stress the eddies carr
 - **Still failing at Re_b = 10000** (convex +29% to +39% at r_c/H ≤ 10). The convex-wall friction barely changes from Re_b = 10000 to 20000, which suggests that the stabilised side is partly relaminarised. The damping, calibrated on fully turbulent walls, does not represent this.
 
 **Verdict.** The principle needs a third local input, the curvature (or rotation) Richardson number, whenever the mean streamlines curve in the plane of the shear. Even then, the result holds only for mild-to-moderate curvature (δ/r_c ≲ 1/12) and away from relaminarisation. This is the first mapped boundary of its reliable range. A single β does not fit both very weak and strong curvature, so the linear 1 + β Ri form is itself only a first-order law.
+
+## Result 18: free shear flows (no wall), the wall-free reading of the edge cap
+
+**Rule, fixed before solving.** The boundary-layer outer limit, κ y (1 − y/(c δ99)), is exactly κ d₁d₂/(d₁+d₂), where d₁ is the distance to the wall and d₂ the distance to the turbulent edge at c δ99. Without a wall, the two bounding surfaces are the two turbulent edges. Each edge is placed at c = 1.118 times the distance, from the flow's centre, of the 1%-velocity-difference point. There is no damping and no stress factor, since those describe wall-attached eddies. For the round jet, the pipe's axisymmetry factor (r/R)^0.352 is carried over unchanged, with the edge playing the role of the wall. ν_t = l²|∂U/∂y|.
+
+**Method.** I solved the high-Re self-similar equations directly (`src/turbmom/freeshear.py`, `validation/turbmom_free_shear.py` with log):
+- jets and the wake by shooting for the spreading rate;
+- the spatial mixing layer by pseudo-time relaxation, at five velocity ratios.
+
+The self-similar equations depend only on √S/λ, so S scales exactly with the square of the length. Measured values: Pope (2000) ch. 5 via the Iowa lecture notes. Hussein, Capp & George (1994) for the round jet.
+
+| Flow | Predicted S | Measured S | Length factor needed |
+|---|---|---|---|
+| Plane mixing layer, U₂/U₁ = 0 … 0.97 | 0.065–0.071, independent of the ratio | 0.06–0.11 (DNS 0.062; experiment 0.069) | ≈ 1 |
+| Plane wake (small deficit) | 0.070 | 0.075 (plate) – 0.103 (airfoil); depends on the body | 1.04–1.2 |
+| Round jet, with the pipe's axisymmetry factor | 0.124 | 0.094 (0.086–0.102) | 0.87 |
+| Round jet, without it | 0.216 | | 0.66 |
+| Plane jet | 0.181 | 0.10–0.11 | 0.76 |
+
+The alternative reading, eddies bounded by the centre plane and one edge as if by a wall, fails everywhere: every S is 63–85% too low.
+
+**Verdict.**
+- **Predicted:** the mixing layer and the small-deficit wake, with nothing refitted.
+- **Not predicted:** jets. The plane jet spreads 65% too fast and the round jet 22% too fast.
+- **Axisymmetry:** the pipe's frozen factor turns the round jet from faster than the plane jet to slower, which is the measured ordering. This is the round-jet/plane-jet anomaly that standard RANS models get wrong, but the factor over-corrects the ratio (0.68 against 0.85–0.94), because the plane jet itself is too fast.
+
+The flows that fail are those driven by their own momentum excess, with the velocity maximum inside the turbulent layer. Their eddies are about 25% smaller than the edge-to-edge geometry implies.
 
 ## Next steps
 
