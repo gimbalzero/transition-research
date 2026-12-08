@@ -31,16 +31,17 @@ def load(i):
                 U=rows[:, 1], uv=rows[:, 5])
 
 
-def integrate(yp, tau, yp_end):
+def integrate(yp, tau, yp_end, no_factor=False):
     y = np.linspace(0, yp_end, 20001)
     t = np.interp(y, yp, tau)
-    l = length(y, np.maximum(t, 0))
+    l = length(y, np.maximum(t, 0)) if not no_factor else 0.401 * y * (1 - np.exp(-y * np.sqrt(np.maximum(t, 1e-12)) / 25.2))
     S = 2 * t / (1 + np.sqrt(1 + 4 * l**2 * np.maximum(t, 0)))
     U = np.concatenate([[0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))])
     return y, U
 
 
 lines = ["x/b | y0+ ymax+ | U+(y0) LDV | (m) measured tau | (l) linear to y0 | (x) linear to ymax | Umax+ LDV | U+ rms err below y0: m l x"]
+nf = ["(n) measured stress, stress factor tau^p removed (l = kappa y D only): x/b | U+(y0)"]
 for i in range(4, 10):
     d = load(i)
     ut = d["ut"]; yp = d["y"] * ut / NU; Up = d["U"] / ut; uvp = d["uv"] / ut**2
@@ -61,8 +62,10 @@ for i in range(4, 10):
         yy, UU = integrate(np.asarray(ty, float), np.asarray(tt, float), yend)
         sel = (yp > 30) & (yp < y0)
         res[key] = (np.interp(y0, yy, UU), np.sqrt(np.mean((np.interp(yp[sel], yy, UU) - Up[sel]) ** 2)) / U0 * 100)
+    yy, UU = integrate(ym, tm, y0, no_factor=True)
+    nf.append(f"{d['xb']:.0f} | {np.interp(y0, yy, UU):.2f} ({100*(np.interp(y0, yy, UU)/U0-1):+.1f}%)")
     lines.append(f"{d['xb']:.0f} | {y0:.0f} {ymp:.0f} | {U0:.2f} | {res['m'][0]:.2f} ({100*(res['m'][0]/U0-1):+.1f}%) | "
                  f"{res['l'][0]:.2f} ({100*(res['l'][0]/U0-1):+.1f}%) | {res['x'][0]:.2f} ({100*(res['x'][0]/U0-1):+.1f}%) | "
                  f"{Up.max():.2f} | {res['m'][1]:.1f} {res['l'][1]:.1f} {res['x'][1]:.1f}%")
     print(lines[-1])
-Path(__file__).with_suffix(".log").write_text("\n".join(lines) + "\n")
+Path(__file__).with_suffix(".log").write_text("\n".join(lines + nf) + "\n")

@@ -823,6 +823,22 @@ The stress factor τ^p is right when a zero-stress surface separates two wall la
 
 The earlier forward march (Result 18) got Cf about right (6.6×10⁻³ against 6.8×10⁻³), but with the velocity maximum too low (y_m/y½ = 0.094 against 0.13–0.17). That agreement is therefore partly cancelling errors.
 
+**Addendum: what fixes it, and how far that transfers (Result 34).** Keep the measured stress and the damping, and drop only the stress factor τ^p (l = κyD up to y0). U⁺(y0) is then within −2.2% to +4.4% at all six stations (`turbmom_wall_jet_inner.log`, row (n)). So the wall's eddies in a wall jet keep their full wall size right up to the zero-stress surface.
+
+## Result 34 (negative): a rule for when a zero-stress surface stops limiting the eddies
+
+Two parameter-light rules were tried, both chosen so that the channel, pipe and frictionless-wall cases are formally untouched.
+
+1. **Floor set by the neighbouring region:** F = max(τ^p, min(1, α W_nb/(κy))), with α = 0.084, the mean measured ratio of free-shear eddy length to stress-region width. Measured ratios: plane jet 0.088, round jet 0.10, mixing layer 0.075, wall-jet outer layer about 0.074. This removes the factor in the wall jet. But it shifts channel drag by +3–4% and pipe drag by +5–7% (`turbmom_neighbour_cap_check.log`). Rejected.
+2. **Neighbour-share exponent:** p_eff = p·min(1, 2W_own/(W_own+W_nb)). Channel, pipe and CP0 are unchanged, and in the wall jet p_eff ≈ 0.09p. Tested on the 16 held-out Orlandi annuli (`turbmom_annulus_neighbour.log`):
+   - The thinnest inner cylinder improves: Cf_i goes from −18.5% to +2.7%, and the worst wall-ratio error from −28% to −9%.
+   - Moderate asymmetry gets worse: at r_i/gap = 0.125–1, Cf_i goes from +2–5% to +8–14%.
+   - The mean |Cf_i| error rises from 5.5% to 6.7%. Rejected.
+
+**Reading.** A small stress region next to a larger one is under-mixed in both the wall jet and the thin-cylinder annulus, so the direction is shared. But the wall jet needs the factor removed almost completely at W_nb/W_own ≈ 21, while the annulus needs it almost intact at about 2. No single function of the width ratio does both without being fitted to these two data sets.
+
+The likely missing input is the *turbulence intensity* that the neighbouring region exports, not its size. In the wall jet, v′ at y0 is about 1.6 u_τ against about 0.8 in a channel at the same relative height. The a-priori ν_t/(v′y) narrows the wall-jet/channel gap from a factor of 1.7 to 1.3. That points to a non-local (transport) ingredient, which the local principle cannot supply by construction. This is the boundary of a local stress-length law: it predicts every flow whose turbulence is produced in the stress region where it acts, and fails by 10–30% where turbulence is imported from a stronger neighbouring layer.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
