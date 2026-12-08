@@ -23,10 +23,18 @@ def edge(y, u, frac):
     return float(np.interp(frac * um, [u[j], u[j - 1]], [y[j], y[j - 1]])), float(y[im]), float(um)
 
 
-def nut_principle(y, u, nut_prev, const=None, s=0.5, conv=None):
+def nut_principle(y, u, nut_prev, const=None, s=0.5, conv=None, outer=None, alpha=None):
     """conv: u u_x + v u_y; if given, the stress comes from the momentum balance,
     tau(y) = tau_w + int_0^y conv dy (as in parallel flows, where tau is set by the forcing);
-    otherwise from the eddy viscosity itself, (1 + nu_t) u_y (self-referential)."""
+    otherwise from the eddy viscosity itself, (1 + nu_t) u_y (self-referential).
+
+    outer (Result 36; None = the principle unchanged): rule for the free stress region above the
+    zero-stress height y0 (first sign change of the balance stress; y_m before a balance exists)
+    up to the edge Ye = c delta_e, width W = Ye - y0.  Below y0 nothing changes.
+      'region'  kappa_f (y - y0)(Ye - y)/(Ye - y0)      (alpha = kappa_f, default kappa)
+      'cap'     min(principle, kappa W / 4)                (alpha = kappa_f rescales it)
+      'uniform' alpha W                                  (default alpha = kappa / 4)
+      'stress'  kappa y (1 - y/Ye) (|tau| / max_outer |tau|)^p   (alpha = kappa_f)"""
     k = {**CONST, **(const or {})}
     S = np.gradient(u, y)
     tw = max(S[0], 1e-12); ut = np.sqrt(tw)
@@ -39,14 +47,37 @@ def nut_principle(y, u, nut_prev, const=None, s=0.5, conv=None):
     F = np.minimum(np.maximum(tau, 1e-12) ** k["p"], np.maximum(1.0 - y / (k["c"] * de), 0.0))
     yp = y * ut
     l = k["kappa"] * y * (1 - np.exp(-yp * np.maximum(tau, 1e-12) ** s / k["A"])) * F
+    if outer is not None:
+        Ye = k["c"] * de
+        if conv is None:
+            y0 = y[int(np.argmax(u))]
+        else:
+            j = int(np.argmax(tb <= 0.0))
+            y0 = float(np.interp(0.0, [tb[j], tb[j - 1]], [y[j], y[j - 1]])) if j > 0 else y[int(np.argmax(u))]
+        W = max(Ye - y0, 1e-12)
+        out = (y >= y0) & (y < Ye)
+        if outer == "region":
+            lo = (k["kappa"] if alpha is None else alpha) * (y - y0) * (Ye - y) / W
+        elif outer == "cap":
+            lo = np.minimum(l, k["kappa"] * W / 4) * (1.0 if alpha is None else alpha / k["kappa"])
+        elif outer == "uniform":
+            lo = np.full_like(y, (k["kappa"] / 4 if alpha is None else alpha) * W)
+        elif outer == "stress":
+            t_out = np.where(out, tau, 0.0)
+            lo = (k["kappa"] if alpha is None else alpha) * y * np.maximum(1 - y / Ye, 0) \
+                * (t_out / max(t_out.max(), 1e-30)) ** k["p"]
+        else:
+            raise ValueError(outer)
+        l = np.where(out, lo, np.where(y >= Ye, 0.0, l))
     return l**2 * np.abs(S)
 
 
-def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60, balance=True):
+def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60, balance=True,
+          outer=None, alpha=None):
     n = len(y); u = u0.copy(); v = np.zeros(n)
-    nut = nut_principle(y, u, np.zeros(n), const)
+    nut = nut_principle(y, u, np.zeros(n), const, outer=outer, alpha=alpha)
     for _ in range(30):
-        nut = 0.5 * nut + 0.5 * nut_principle(y, u, nut, const)
+        nut = 0.5 * nut + 0.5 * nut_principle(y, u, nut, const, outer=outer, alpha=alpha)
     x = 0.0; hist = []
     xrec = np.geomspace(x_end / 200, x_end, nrec); ir = 0
     while x < x_end:
@@ -65,7 +96,7 @@ def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60,
             di[-1], lo[-1], rhs[-1] = 1.0, 0.0, 0.0
             u = _tridiag_solve(lo, di, up, rhs)
             conv = (u * (u - uo) / dx + v * np.gradient(u, y)) if balance else None
-            nut = 0.5 * nut + 0.5 * nut_principle(y, u, nut, const, conv=conv)
+            nut = 0.5 * nut + 0.5 * nut_principle(y, u, nut, const, conv=conv, outer=outer, alpha=alpha)
             if np.max(np.abs(u - up_)) < ptol * um:
                 break
         dudx = (u - uo) / dx

@@ -1,0 +1,56 @@
+Mixing layer S at U2/U1 = 0 / 0.6 / 0.9 (independence of the velocity ratio):
+  edges    0.0713 / 0.0655 / 0.0657
+  region   0.0713 / 0.0655 / 0.0657
+  cap      0.0713 / 0.0655 / 0.0657
+  uniform  0.1609 / 0.1471 / 0.1464
+  stress   0.0337 / 0.0345 / 0.0346
+
+ZERO NEW CONSTANTS (kappa, c, p, q frozen from wall flows)
+predicted S (error outside the measured range)
+flow                      measured            edges           region              cap          uniform           stress
+plane jet             0.100-0.110   0.1814 (  +65%)   0.0298 (  -70%)   0.0969 (   -3%)   0.1182 (   +7%)   0.0790 (  -21%)
+round jet (q=0.352)   0.086-0.102   0.1240 (  +22%)   0.0008 (  -99%)   0.0561 (  -35%)   0.0644 (  -25%)   0.0475 (  -45%)
+round jet (q=0)       0.086-0.102   0.2160 ( +112%)   0.0322 (  -63%)   0.1179 (  +16%)   0.1448 (  +42%)   0.0845 (   -2%)
+plane wake            0.075-0.103   0.0695 (   -7%)   0.0112 (  -85%)   0.0359 (  -52%)   0.0433 (  -42%)   0.0315 (  -58%)
+mixing layer r=0.6    0.060-0.110   0.0655 (   +0%)   0.0655 (   +0%)   0.0655 (   +0%)   0.1471 (  +34%)   0.0345 (  -42%)
+wall jet              0.073-0.081   0.0969 (  +20%)   0.0590 (  -19%)   0.0968 (  +20%)      march fails   0.0255 (  -65%)
+
+ONE CONSTANT, fitted on the mixing layer r = 0.6 (S = 0.069)
+predicted S (error outside the measured range)
+flow                      measured            edges           region              cap          uniform           stress
+plane jet             0.100-0.110   0.1910 (  +74%)   0.0314 (  -69%)   0.1021 (   +0%)   0.0554 (  -45%)   0.1579 (  +44%)
+round jet (q=0.352)   0.086-0.102   0.1306 (  +28%)   0.0008 (  -99%)   0.0590 (  -31%)   0.0302 (  -65%)   0.0948 (   +0%)
+round jet (q=0)       0.086-0.102   0.2274 ( +123%)   0.0339 (  -61%)   0.1242 (  +22%)   0.0679 (  -21%)   0.1688 (  +65%)
+plane wake            0.075-0.103   0.0732 (   -2%)   0.0118 (  -84%)   0.0378 (  -50%)   0.0203 (  -73%)   0.0629 (  -16%)
+mixing layer r=0.6    0.060-0.110   0.0690 (   +0%)   0.0690 (   +0%)   0.0690 (   +0%)   0.0690 (   +0%)   0.0690 (   +0%)
+wall jet              0.073-0.081          not run   0.0616 (  -16%)   0.1003 (  +24%)      march fails   0.0336 (  -54%)
+fitted factor on the length: edges 1.026, region 1.026, cap 1.026, uniform 0.685, stress 1.414
+
+Length factor each flow needs, sqrt(S_measured_mid / S_predicted), zero-constant rules
+(a single-constant rule works only if this column is the same number for every flow):
+flow                      edges   region      cap  uniform   stress
+plane jet                  0.76     1.88     1.04     0.94     1.15
+round jet (q=0.352)        0.87    11.06     1.29     1.21     1.41
+round jet (q=0)            0.66     1.71     0.89     0.81     1.06
+plane wake                 1.13     2.82     1.58     1.43     1.68
+mixing layer r=0.6         1.14     1.14     1.14     0.76     1.57
+wall jet                   0.89     1.14     0.89     fail     1.74
+
+Rule-independent ratios (measured: wake/plane jet 0.71-0.98, round/plane jet 0.82-1.0):
+  edges    wake/plane jet 0.38   round/plane jet 0.68 (q=0.352), 1.19 (q=0)
+  region   wake/plane jet 0.38   round/plane jet 0.03 (q=0.352), 1.08 (q=0)
+  cap      wake/plane jet 0.37   round/plane jet 0.58 (q=0.352), 1.22 (q=0)
+  uniform  wake/plane jet 0.37   round/plane jet 0.55 (q=0.352), 1.23 (q=0)
+  stress   wake/plane jet 0.40   round/plane jet 0.60 (q=0.352), 1.07 (q=0)
+
+Wall jet march detail (S = dy_1/2/dx; y_m/y_1/2 measured 0.13-0.17; 'ok' = momentum not growing):
+outer rule   const   dx=0.01: S     y_m/y_1/2 ok   dx=0.005: S    y_m/y_1/2 ok
+principle   frozen     0.0990   0.092   T       0.0969   0.094   T
+region      frozen     0.0595   0.144   T       0.0590   0.145   T
+cap         frozen     0.1004   0.091   T       0.0968   0.094   T
+uniform     frozen     0.7013   0.055   F       0.6652   0.054   F
+stress      frozen     0.0269   0.259   T       0.0255   0.274   T
+region      0.4115     0.0620   0.139   T       0.0616   0.140   T
+cap         0.4115     0.1031   0.089   T       0.1003   0.091   T
+uniform     0.0686     0.5610   0.062   F       0.5362   0.057   F
+stress      0.5669     0.0370   0.218   T       0.0336   0.219   T
