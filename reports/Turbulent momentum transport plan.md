@@ -623,6 +623,22 @@ The measured length is close to **uniform** across each layer: l/y½ ≈ 0.20–
 
 **Verdict.** In free shear the bounding-surface geometry fixes the *scale* of the eddies only to within a factor of about 2: jets, whose shear changes sign across the layer, carry eddies about half (plane) or three quarters (round) of the bounding-surface size in the core, and the eddy length does not vanish at a turbulent edge as it does at a wall. The edge reading of the principle is therefore a calibrated interpolation for free shear, reliable for mixing layers and wakes, not a transferable law for jets.
 
+## Result 25: the annulus, transverse curvature of both signs
+
+**Data.** Concentric annuli at Re_b = U_b δ/ν = 3000 (δ = half gap), ε = R_i/δ = ∞, 2, 1, 0.2; DNS at M_b = 0.4 (Zhao, Wang & Lyu, arXiv:2601.04590, 2026, Table 1, the Re_τ of each wall). Script `validation/turbmom_annulus.py`, log alongside. Exact balance τ = −Gr/2 + C/r, nearest-wall distance and wall-normalised stress on each side of the zero-stress radius, constants frozen.
+
+**Inner/outer wall stress ratio τ_i/τ_o (DNS: 1.112, 1.171, 1.597 at ε = 2, 1, 0.2):**
+
+| Transverse factor | ε = 2 | ε = 1 | ε = 0.2 | Re_τ errors |
+|---|---|---|---|---|
+| Pipe factor (r/r_o)^q everywhere (pre-registered) | 0.912 | 0.880 | 0.942 | inner −7% to −22% |
+| None | 1.050 | 1.081 | 1.217 | inner up to −10% |
+| (r/r_wall)^q, the eddy's circumference relative to its own wall (chosen after the two above) | **1.108** | **1.179** | **1.478** | **−2.4% to +2.6%** |
+
+**Reading.** The pipe's factor is not "distance to an axis". It is the ratio of the circumference at the eddy to the circumference of the wall that bounds it. That ratio is below 1 inside a concave wall (pipe, the annulus's outer wall), where eddies are squeezed, and above 1 outside a convex wall (the inner cylinder), where they have room to grow. The ratio leaves the pipe, the channel and every earlier result unchanged and adds no constant. The pre-registered reading (r measured from the axis) gets the inner/outer split backwards.
+
+**Caveat.** This form was chosen after two variants failed on the same four cases, so it is not yet a held-out test. The cases are also at Re_τ ≈ 190, where Result 23's bias applies (it shows as the uniform +2% at ε = ∞). Held-out data would decide it: annulus DNS at other radius ratios (Bagheri & Wang 2020, IJHFF 86, 108725; Chung, Rhee & Sung 2002) or the boundary layer along a thin cylinder.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.

@@ -1,6 +1,6 @@
 # Turbulent momentum transport: findings
 
-This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–24). Figure: `reports/figures/turbmom_reliability_map.png`.
+This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–25). Figure: `reports/figures/turbmom_reliability_map.png`.
 
 ## The principle
 
@@ -12,7 +12,7 @@ Turbulent eddies carry momentum like a mixing length, ν_t = l²|∂U/∂y|. The
 |---|---|
 | d₁, d₂ | Distances to the two surfaces that bound the eddies: walls or turbulent/non-turbulent edges (the edge at c × the 1%-velocity-difference height). With one wall and no edge, this is just κy. |
 | τ | The shear stress set by the forcing, relative to the wall stress. For parallel flows it is the exact balance: 1−η in a channel, r/R in a pipe, 1 in Couette. In general it is the stress field of the laminar flow under the same forcing. It must not be computed from ν_t itself: that is ill-posed, since ν_t grows like ν_t^(2p) with 2p > 1. |
-| (r/R)^q | Transverse curvature (axisymmetry), confining eddies near an axis. |
+| (r/R)^q | Transverse curvature: the circumference at the eddy relative to that of its bounding wall. Below 1 inside a pipe, where eddies are squeezed; above 1 outside a convex cylinder (Result 25, annulus). |
 | Damping | Near-wall viscous damping in local-stress units. |
 
 Five constants, each fixed once:
@@ -31,6 +31,7 @@ Five constants, each fixed once:
 | | Boundary layers (zero and adverse pressure gradient, marched) | −6% to +7% |
 | | Square duct | −3% to −9%, which is the limit of any isotropic eddy viscosity |
 | | Curved channels, total drag | −2% to +5% |
+| | Concentric annulus, ε = R_i/δ from 0.2 to ∞, both walls | −2.4% to +2.6% in Re_τ (circumference form chosen on these cases) |
 | Free shear with an external stream or a weak deficit | Mixing layer (any velocity ratio), small-deficit wake | inside the measured spreading-rate range, or 7% below it |
 | Low Reynolds number | Re_τ ≈ 180 | +10% |
 
@@ -49,6 +50,6 @@ On every flow it was tested on, the principle is as good as or better than Spala
 
 - A free-shear length that stays finite at turbulent edges (intermittent edges are not walls), tested on jets and mixing layers together.
 - A non-local or anisotropic extension for curvature and rotation.
-- An annulus (curvature between channel and pipe).
+- Held-out annulus or thin-cylinder data for the circumference form.
 - Rough walls.
 - The low-Re correction.
