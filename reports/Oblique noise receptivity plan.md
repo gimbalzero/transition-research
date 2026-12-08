@@ -191,6 +191,32 @@ The sweeps ran in parallel cloud sessions and were merged here (`nose_hlns_obliq
 - No measured static-pressure spectrum above 100 kHz exists for this tunnel. The 2-D nozzle DNS spectra (Deegan et al. 2018; Hildebrand et al. 2020) are resolved only to about 100 kHz.
 - **Gas model.** The LaRC script used nitrogen properties (the HWT-8 gas). It now uses air with Sutherland viscosity. Branch I moves about 15% upstream (325 kHz: 0.163 against 0.191 m).
 
+#### LaRC 20-inch held-out onset: the transferred model fails (2026-12-08)
+
+**Inputs.**
+- **Receptivity** from the nose of the 0.152 mm Leidy cone (Navier–Stokes mean flow plus shock-fitted HLNS, ψ = 58°, 325 kHz, n ≤ 40, last mode/peak 6e-5). This gives C(ψ = 58°) = 0.265 and C(planar) = 2.29 at 300 mm, a ratio of 0.116. The sharp-tip values are 0.409 and 3.62.
+- The onset criterion is unchanged from HWT-8 (A = 0.334 p_e).
+
+Run: `validation/larc20_onset_prediction.py`; log `larc20_onset_prediction_nose.log`; results `larc20_onset_prediction.json`.
+
+| Source | Re (1e6/m) | Measured onset (m) | Model, measured spectrum | Model, HWT-8 spectrum shape | Planar | Variance factor needed |
+|---|---|---|---|---|---|---|
+| Leidy | 9.8 | 0.41–0.46 | >0.60 | 0.575 | 0.427 | 71 |
+| Leidy | 11.5 | 0.34 | >0.60 | >0.60 | 0.379 | 142 |
+| Leidy | 13.1 | 0.25–0.36 | >0.53 | >0.53 | 0.341 | 156 |
+| Rufer | 10.7–13.0 | 0.22–0.32 | >0.53–0.60 | 0.535 to >0.53 | 0.34–0.40 | 620–1320 |
+
+**Result.** With the oblique receptivity computed from the nose, the model predicts **no transition on the LaRC cones** within the measured length at any Re. It holds even with the upper-bound (HWT-8-shape) spectrum, apart from a late onset at the lowest Re. Matching the measured onset needs 70–1300× more noise variance, i.e. 8–36× more amplitude. That is far outside the spectrum bracket (5–8× in power at 200–400 kHz) and the onset-criterion sensitivity (A = 0.11 p_e moves onset by only about 0.05 m).
+
+**Planar receptivity.** The same chain gives onset at 0.43, 0.38 and 0.34 m for Leidy, within or near the measured ranges. For Rufer it is 0.05–0.10 m late. So in LaRC, planar receptivity is close, and in HWT-8 it was 3–7 stations early.
+
+**What this means for the claim.** The HWT-8 result (onset to 0.3–1.2 stations) rests on a noise direction inferred for HWT-8. The LaRC noise direction (ψ = 58°, from the Hildebrand nozzle DNS) together with the computed receptivity does not transfer. The candidate explanations, none yet tested, are:
+1. **Noise field.** The LaRC noise reaching the cone is closer to planar, or contains fast or entropy components that couple 10× more strongly than oblique slow waves. A direction spread around 58° would also raise C, because receptivity rises steeply toward the propagation limit (see the direction sweep).
+2. **Spectrum.** The pitot spectrum at 250–400 kHz is under-read by far more than the 5–8× bracket. This is possible for a 6.35 mm probe, but 70× is a lot.
+3. **Breakdown.** The LaRC onset is not second-mode-amplitude-limited in the same way, i.e. the onset criterion does not transfer.
+
+**Status.** LaRC is a **failed held-out test** of the oblique-wave model as transferred. It is not evidence for the planar model either, since planar fails badly on HWT-8. Resolving it needs the LaRC freestream noise composition and direction, plus a better high-frequency spectrum.
+
 #### Bluntness and tip follow-up (2026-12-07)
 
 **Partial bluntness model** (`validation/hwt8_hlns_bluntness.py`): the transmission is evaluated at the local Billig (1967) shock angle of a blunted cone, on the unchanged conical HLNS boundary.

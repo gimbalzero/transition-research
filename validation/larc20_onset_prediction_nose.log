@@ -1,1 +1,17 @@
    (PSE 150 kHz skipped: RuntimeError('mode is damped at x_seed'))
+Sharp-tip HLNS: C(psi = 58) = 0.409, C(planar) = 3.62
+Using HLNS from the nose (Rn = 0.152 mm, Leidy): C(psi = 58) = 0.265, C(planar) = 2.29 (at 300 mm)
+Free stream: M = 5.94, T = 60.1 K, p = 833.2 Pa at Re = 11.5e6/m; cone edge M = 5.31, p_e = 1624 Pa, shock 12.01 deg
+Receptivity at 300 kHz (x_I = 192 mm, measured at 300 mm, N = 4.46): C(psi = 58, 3-D) = 0.265; C(planar) = 2.29; ratio 0.116 (last mode / peak 1.2e-04)
+Onset criterion: A = 0.334 p_e (HWT-8 DNS); alternative 0.11 p_e (Rufer peak)
+
+  source   Re    measured (m)      model   HWT8-shape  planar   f x0.7   f x1.4   A=11%p_e   variance factor needed at the measured onset
+  leidy    9.8   0.406-0.457     >0.60   0.575   0.427   >0.60   >0.60   0.556          70.8
+  leidy   11.5   0.343-0.343     >0.60   >0.60   0.379   >0.60   >0.60   0.480         141.7
+  leidy   13.1   0.254-0.356     >0.53   >0.53   0.341   >0.53   >0.53   0.429         155.6
+  rufer    6.8   >0.497          >0.60   >0.60   0.559   >0.60   >0.60   >0.60         187.6
+  rufer   10.7   0.272-0.322     >0.60   0.535   0.400   >0.60   >0.60   0.513         622.0
+  rufer   11.9   0.247-0.297     >0.58   >0.58   0.369   >0.58   >0.58   0.466         634.7
+  rufer   13.0   0.222-0.272     >0.53   >0.53   0.343   >0.53   >0.53   0.431        1320.9
+  rufer   16.6   <0.222          >0.42   >0.42   0.310   >0.42   >0.42   >0.42        1145.6
+  rufer   19.2   <0.222          >0.36   >0.36   0.282   >0.36   >0.36   >0.36         439.9

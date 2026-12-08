@@ -52,3 +52,4 @@ Still to add:
 - **Onset criterion:** the onset amplitude A_max and p'rms = 4% come from the HWT-8 DNS. They are a property of the tunnel and the breakdown, not of this case's onset, but they are not independent of HWT-8.
 - **Shock model:** at Rn = 0.05 mm the viscous shock is thick, and the HLNS treats it as a sharp jump at its centre (see the design note).
 - **LaRC 20-inch:** the only available spectrum is a pitot measurement at one Re, and its high-frequency part is attenuated by the sensor.
+- **LaRC held-out test FAILS (2026-12-08).** With the nose-computed oblique receptivity (ψ = 58°, C = 0.265), the chain predicts no onset within the cone length. Matching needs 70–1300× more noise variance. Planar receptivity lands near the measured onset there. See the plan, "LaRC 20-inch held-out onset". Until this is explained, the HWT-8 result must be presented as single-tunnel.
