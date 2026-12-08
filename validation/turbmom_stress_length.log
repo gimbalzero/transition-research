@@ -1,0 +1,23 @@
+fit on channel 550-4179: [ 0.40580452 25.95105567  0.65970864]
+channel180   U_rms 0.41 Cf +13.7%
+channel550   U_rms 0.13 Cf -1.2%
+channel934   U_rms 0.15 Cf +0.4%
+channel2000  U_rms 0.14 Cf +0.7%
+channel4179  U_rms 0.12 Cf -0.4%
+couette170   U_rms 0.22 Cf -3.8%
+couette258   U_rms 0.25 Cf -4.1%
+couette509   U_rms 0.32 Cf -7.0%
+couette989   U_rms 0.31 Cf -6.1%
+pipe496      U_rms 0.59 Cf +5.6%
+pipe1132     U_rms 0.82 Cf +5.9%
+pipe1972     U_rms 0.90 Cf +5.9%
+pipe3027     U_rms 0.83 Cf +5.3%
+pipe6008     U_rms 0.77 Cf +5.1%
+pipe12055    U_rms 0.75 Cf +4.3%
+--- frozen constants; pipe uses flux through the cylinder tau*r/R (no refit)
+pipe496      U_rms 0.96 Cf -3.8%
+pipe1132     U_rms 0.94 Cf -2.5%
+pipe1972     U_rms 0.98 Cf -1.9%
+pipe3027     U_rms 1.08 Cf -2.1%
+pipe6008     U_rms 1.21 Cf -1.8%
+pipe12055    U_rms 1.21 Cf -2.1%

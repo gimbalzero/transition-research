@@ -56,6 +56,21 @@ Scores use published constants, nothing tuned. "U_rms" is the RMS error of U+ ov
 
 **What it implies.** Couette and channel differ only in τ(η). The outer mixing length must therefore be set by the stress distribution, i.e. by the forcing, not by the wall distance alone. This is the first concrete lead for the principle: **the eddy length scale is fixed locally by the total stress the eddies have to carry.**
 
+## Result 2: a stress-scaled mixing length, fitted on channel only, transfers to Couette
+
+**Closure.** l+ = κ y+ τ^p (1 − e^(−y+/A)). Fitted on channel Re_τ 550–4179 only, it gives κ = 0.406, A+ = 26.0 and p = 0.66. The run is `validation/turbmom_stress_length.py` (log alongside).
+
+| | U_rms | Drag error |
+|---|---|---|
+| Channel 550–4179 (training) | 0.12–0.15 | within 1.2% |
+| Channel 180 (held out, low Re) | 0.41 | +14% |
+| **Couette 170–989 (new geometry, held out)** | 0.22–0.32 | −4% to −7% |
+| Pipe 496–12055 (held out) | 0.59–0.90 | +4% to +6% |
+
+**What it shows.** κ and A+ come out at their classical values without being imposed. Only one new number is fitted, the stress exponent. With it, the channel-trained model carries over to Couette flow, where the Nikuradse and Cess closures fail by 35–52%. **So, for planar flows, the stress distribution alone accounts for the difference between pressure-driven and shear-driven flow.**
+
+**Pipe.** The pipe keeps a 5% drag error, which comes from its stronger wake. Using the flux through the cylinder, τ·r/R, in place of τ, still with no refit, overshoots to −2% drag and makes the profile worse (U_rms about 1). The curvature effect therefore lies between these two forms and is still open.
+
 ## Next steps
 
 1. **Stress-dependent length.** Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
