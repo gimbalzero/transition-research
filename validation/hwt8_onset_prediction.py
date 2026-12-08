@@ -1,10 +1,12 @@
 """Held-out prediction of HWT-8 transition onset vs unit Reynolds number (Step 3).
 
 Nothing here is fitted to the six measured onset points (data/hwt8_onset.json). Inputs:
-  * receptivity: HLNS, sharp cone, 300 kHz. Tunnel noise is modelled as slow acoustic
-    plane waves at the observed preferred orientation psi = 70 deg, summed over azimuthal
-    modes (validation/hwt8_hlns_oblique_modes.json). The planar wave (psi = 0) is a
-    comparison baseline.
+  * receptivity: HLNS at 300 kHz from the stagnation point of the blunt cone on the
+    Navier-Stokes mean flow (validation/nose_hlns.py; Rn = 0.05 mm, the model, when
+    available, else Rn = 0.5 mm; --receptivity=sharp|nose0.5|nose0.05 selects). Tunnel
+    noise is modelled as slow acoustic plane waves at the observed preferred orientation
+    psi = 70 deg, summed over azimuthal modes. The planar wave (psi = 0) is a comparison
+    baseline.
   * growth: linear PSE (full model), N measured from the local branch I.
   * incident noise: the Fig. 28 nozzle spectrum shape (fixed in Hz) at
     p'rms = 0.04 p_inf,1 (the Schuabb et al. 2025 cone DNS level, Sec. 3.2), assumed
@@ -27,7 +29,7 @@ Baselines:
   * the Pate correlation as replotted by Schuabb et al. (Fig. 15).
 Scores are errors in thermocouple-station units of 0.038 m (the Fig. 15 bars).
 
-Usage: python validation/hwt8_onset_prediction.py [--rerun-pse]  (PSE table about 10 min)
+Usage: python validation/hwt8_onset_prediction.py [--rerun-pse] [--receptivity=...]
 """
 import os
 
@@ -126,6 +128,43 @@ def onset(fun, a_crit, xs):
     return float(np.interp(np.log(a_crit), np.log(a[i - 1:i + 1]), xs[i - 1:i + 1]))
 
 
+SOURCE = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--receptivity=")), "")
+
+
+def _rms(p):
+    """Azimuthal RMS sqrt(|p_0|^2 + 2 sum_{n>0} w_n |p_n|^2), w_n the spacing of the
+    sampled modes (2 for the every-second-mode tail)."""
+    ns = np.array(sorted(p))
+    w = np.gradient(ns.astype(float))
+    w[0] = 0
+    a = np.array([p[n] for n in ns])
+    return float(np.sqrt(a[0] ** 2 + 2 * np.sum(w * a**2)))
+
+
+def receptivity_sources():
+    """{name: (RMS |p_w| of the psi = 70 deg wave, planar |p_w|)} at 240 mm per unit
+    incident amplitude. 'sharp': sharp-tip HLNS (unconverged oblique start-up);
+    'nose<Rn>': HLNS from the stagnation point on the NS blunt-cone mean flow
+    (validation/nose_hlns.py oblique <Rn>)."""
+    out = {}
+    rec = HERE / "hwt8_hlns_receptivity.json"
+    obl = HERE / "hwt8_hlns_oblique_modes.json"
+    if rec.exists() and obl.exists():
+        pl = {r["psi"]: r for r in json.loads(rec.read_text())["sweep"]}[0]["p_wall"]["240"]
+        p70 = {r["n"]: r["p_wall"]["240"] for r in json.loads(obl.read_text()) if r["psi"] == 70}
+        out["sharp"] = (_rms(p70), pl)
+    for rn in ("0.5", "0.05"):
+        f = HERE / f"nose_hlns_oblique_Rn{rn}.json"
+        if not f.exists():
+            continue
+        res = json.loads(f.read_text())
+        pl = [r for r in res if r["case"]["psi"] == 0.0]
+        p70 = {r["case"]["n_az"]: r["p_wall"]["240"] for r in res if r["case"]["psi"] == 70.0}
+        if pl and len(p70) > 30:
+            out[f"nose{rn}"] = (_rms(p70), pl[0]["p_wall"]["240"])
+    return out
+
+
 def main():
     if "--rerun-pse" in sys.argv or not CACHE.exists():
         with Pool(4) as pool:
@@ -137,20 +176,17 @@ def main():
             print(f"   (PSE {r['f_khz']} kHz skipped: {r['error'][:60]})")
     tab = Table(rows)
 
-    rec = json.loads((HERE / "hwt8_hlns_receptivity.json").read_text())
-    planar240 = {r["psi"]: r for r in rec["sweep"]}[0]["p_wall"]["240"]
-    obl = json.loads((HERE / "hwt8_hlns_oblique_modes.json").read_text())
-    p70 = {r["n"]: r["p_wall"]["240"] for r in obl if r["psi"] == 70}
-    ns = np.array(sorted(p70))
-    w = np.gradient(ns.astype(float))
-    w[0] = 0
-    a = np.array([p70[n] for n in ns])
-    rms70 = float(np.sqrt(a[0] ** 2 + 2 * np.sum(w * a**2)))
     N240 = float(tab.N0(300e3, 0.240))
-    C70, Cpl = rms70 / np.exp(N240), planar240 / np.exp(N240)
     print("Receptivity (HLNS, 300 kHz, 240 mm; N from branch I by PSE):")
     print(f"   N_PSE(300 kHz, 240 mm) = {N240:.2f}")
-    print(f"   C(psi = 70 deg, 3-D) = {C70:.3f};  C(planar) = {Cpl:.2f}")
+    recs = receptivity_sources()
+    for k, (rms70, planar240) in recs.items():
+        print(f"   {k:10s}: C(psi = 70 deg, 3-D) = {rms70 / np.exp(N240):.3f};  C(planar) = "
+              f"{planar240 / np.exp(N240):.2f};  ratio {rms70 / planar240:.3f}")
+    src = SOURCE if SOURCE in recs else ("nose0.05" if "nose0.05" in recs else "nose0.5")
+    rms70, planar240 = recs[src]
+    C70, Cpl = rms70 / np.exp(N240), planar240 / np.exp(N240)
+    print(f"   used: {src}")
 
     ds = data.load("schuabb2025_hwt8_dns")
     v = {r["id"]: r for r in ds["records"]}
@@ -204,7 +240,7 @@ def main():
         print(f"  {o['Re']:6.1f}     {o['measured']:.3f}     {x2:.3f} ({e2[-1]:+.1f})")
     print(f"  RMS error {np.sqrt(np.mean(np.array(e2) ** 2)):.2f} stations, bias {np.mean(e2):+.2f}")
     (HERE / "hwt8_onset_prediction_results.json").write_text(json.dumps(
-        dict(C_psi70=C70, C_planar=Cpl, A_crit_p1=a_crit, N_crit=n_crit, self_check=x_self,
+        dict(receptivity_source=src, C_psi70=C70, C_planar=Cpl, A_crit_p1=a_crit, N_crit=n_crit, self_check=x_self,
              points=out), indent=1))
 
     print("\nSensitivity of the model onset (Re = 12.6e6/m):")
