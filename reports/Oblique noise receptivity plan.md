@@ -171,7 +171,7 @@ The sweeps ran in parallel cloud sessions and were merged here (`nose_hlns_obliq
   - The 0.30-station agreement with the single direction therefore includes compensating errors. Candidates are A_crit, which comes from the DNS; a p'rms that is fixed in Re, whereas pitot measurements in other tunnels fall with Re; and the low-Re trend.
   - Honest statement for now: **onset is predicted within 0.3–1.2 stations RMS, depending on the unknown direction spread**. The spread itself is the leading uncertainty. Both bounds beat planar receptivity (4.55). Only the narrow-direction bound beats e^N (0.68) and Pate (0.53).
 
-**Frequency (ψ = 70°).** R = 0.091 (250 kHz, n ≤ 40, last/peak 5e-2), 0.069 (300), 0.060 (400 kHz, n ≤ 34, 8e-4). R falls by about 1.5× from 250 to 400 kHz. 350 kHz is running. The prediction still uses the 300 kHz coefficient at all frequencies. Over the growth-selected band (250–400 kHz) this is a ±25% effect, i.e. ±0.3 stations.
+**Frequency (ψ = 70°).** R = 0.091 (250 kHz, n ≤ 40, last/peak 5e-2), 0.069 (300), 0.062 (350 kHz, n ≤ 40, 8e-4; unchanged from n ≤ 30), 0.060 (400 kHz, n ≤ 34, 8e-4). R falls by about 1.5× from 250 to 400 kHz, monotonically and flattening above 300 kHz. The prediction still uses the 300 kHz coefficient at all frequencies. Over the growth-selected band (250–400 kHz) this is a ±25% effect, i.e. ±0.3 stations.
 
 #### LaRC 20-inch spectrum input (2026-12-08)
 
