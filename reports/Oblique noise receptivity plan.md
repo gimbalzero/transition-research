@@ -137,6 +137,24 @@ Script: `validation/larc20_onset_prediction.py`; log and JSON are alongside.
 - **Planar receptivity with the same spectrum:** it lands near the data (0.29–0.33 m).
 - **Reading:** the borrowed shape falls steeply above about 100 kHz and carries little power at LaRC's 250–350 kHz second-mode band. Until the 20-inch spectra arrive (data requests above), this case tests the spectrum assumption, not the receptivity model. The two LaRC entries also differ from each other by about 5–10× in required forcing.
 
+#### LaRC 20-inch spectrum input (2026-12-08)
+
+- **Measured spectrum found.** Pitot PSD of p'02/p02 at Re = 8.27e6/m, 2.25 m from the throat, from Chou et al. (AIAA 2018-3073, NTRS 20190000987), as plotted in Duan et al. (JSR 56(2), 2019) Fig. 2. Digitised to `validation/larc20_spectrum_digitized.json`.
+  - Integrating 0.3–100 kHz gives 1.42%, against the 1.35–1.5% Chou reports for the Kulites.
+  - Accuracy is about ±10–15% below 150 kHz and about 1.5× from 150 to 300 kHz. Above 300 kHz it is order-of-magnitude only.
+- **Its high-frequency part is a lower bound.**
+  - No probe correction was applied, and the PCB factory calibration may be off by 30–50% (Chou et al.).
+  - The only published pitot transfer function for slow acoustic waves is for a smaller BAM6QT probe (transducer radius 0.83 mm; Chaudhry & Candler 2017, reproduced in Duan et al. 2019 Fig. 14). In that case the face-averaged response is ≈0.36 at low frequency and falls to ≤0.04 by 200 kHz.
+  - The LaRC head (6.35 mm body) is larger, so the same suppression should start lower in frequency.
+  - Inverting this is ill-conditioned, so no deterministic correction is applied.
+- **Bracket used.**
+  - Lower bound: the measured shape. The PSD falls as f^-3.4 from 80 to 160 kHz and as f^-2.8 from 160 to 320 kHz.
+  - Upper bound: the HWT-8 nozzle-DNS shape (Schuabb Fig. 28), which carries 5–8× more premultiplied power at 200–400 kHz.
+  - Both are normalised to the Hildebrand p'rms over 0.3–180 kHz.
+  - An f^-3.5 extension above 150 kHz (the Duan Fig. 2 fit) lies below the measured curve, so it is not an upper bound.
+- No measured static-pressure spectrum above 100 kHz exists for this tunnel. The 2-D nozzle DNS spectra (Deegan et al. 2018; Hildebrand et al. 2020) are resolved only to about 100 kHz.
+- **Gas model.** The LaRC script used nitrogen properties (the HWT-8 gas). It now uses air with Sutherland viscosity. Branch I moves about 15% upstream (325 kHz: 0.163 against 0.191 m).
+
 #### Bluntness and tip follow-up (2026-12-07)
 
 **Partial bluntness model** (`validation/hwt8_hlns_bluntness.py`): the transmission is evaluated at the local Billig (1967) shock angle of a blunted cone, on the unchanged conical HLNS boundary.
