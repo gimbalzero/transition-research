@@ -1,0 +1,15 @@
+held-out flow: mean U_rms / max |drag error| (fitted on the other three geometries)
+model                             channel                   pipe                couette           open_channel  all, mean U_rms
+M0 {y+}                 0.50 /   4.6%           0.92 /   6.4%           0.98 /  17.1%           0.49 /   7.8%            0.72
+M1 {y+,eta}             0.35 /   4.0%           0.87 /   6.8%           1.69 /  62.3%           0.35 /   5.7%            0.81
+M2 {y+,tau}             0.32 /   4.1%           0.80 /   6.0%           0.48 /   9.6%           0.48 /   3.4%            0.52
+M3 {y+,tau,r/R}         0.16 /   1.3%           0.34 /   2.7%           0.46 /   9.0%           0.19 /   2.4%            0.29
+M4 {y+,eta,tau}         0.32 /   4.0%           0.83 /   6.1%           0.71 /  52.1%           0.47 /   3.1%            0.58
+fitted parameters per held-out geometry:
+  M0 {y+}: channel: 0.335,18.9; pipe: 0.351,21; couette: 0.342,20.5; open_channel: 0.332,18.2
+  M1 {y+,eta}: channel: 0.351,19.9,0.299; pipe: 0.37,22.3,0.265; couette: 0.381,23.4,0.614; open_channel: 0.346,19.1,0.283
+  M2 {y+,tau}: channel: 0.38,23,0.676; pipe: 0.404,25.7,0.659; couette: 0.381,23.4,0.614; open_channel: 0.381,22.6,0.757
+  M3 {y+,tau,r/R}: channel: 0.393,24.6,0.587,0.32; pipe: 0.404,25.7,0.659,0.285; couette: 0.395,25.3,0.556,0.333; open_channel: 0.392,24.2,0.605,0.318
+  M4 {y+,eta,tau}: channel: 0.381,23,0.681,4.03e-11; pipe: 0.409,26.4,0.678,9.41e-10; couette: 0.381,23.4,0.523,0.0915; open_channel: 0.386,23.2,0.77,2.15e-10
+M2 {y+,tau} fitted on all Re_tau>=500, at Re_tau~180: channel180 +14.4%, couette170 -4.1%, couette258 -5.0%, open_channel181 +7.3%
+M3 {y+,tau,r/R} fitted on all Re_tau>=500, at Re_tau~180: channel180 +15.1%, couette170 -4.4%, couette258 -4.9%, open_channel181 +8.0%
