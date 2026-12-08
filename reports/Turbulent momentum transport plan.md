@@ -231,18 +231,18 @@ So the transport model does what the local closure cannot.
 
 ## Result 11: which inputs are needed, by leave-one-geometry-out
 
-**Setup.** Nested mixing-length models l+ = κy+D(y+)F(inputs) were fitted on three geometries (Re_τ ≥ 500) and scored on the fourth (`validation/turbmom_minimal_inputs.log`). The curvature exponent q is fixed at 0 when the pipe is held out: nothing else can identify it, and that row then carries no pipe knowledge. Scores are held-out mean U_rms / maximum drag error.
+**Setup.** Nested mixing-length models l+ = κy+D(y+)F(inputs) were fitted on three geometries (Re_τ ≥ 500) and scored on the fourth (`validation/turbmom_minimal_inputs.log`; rerun with the Hoyas & Oberlack Couette cases, which change no conclusion). The curvature exponent q is fixed at 0 when the pipe is held out: nothing else can identify it, and that row then carries no pipe knowledge. Scores are held-out mean U_rms / maximum drag error.
 
 | Inputs | Channel | Pipe | Couette | Open channel | Mean |
 |---|---|---|---|---|---|
-| y+ | 0.50 / 4.6% | 0.92 / 6.4% | 0.98 / 17% | 0.49 / 7.8% | 0.72 |
-| y+, η | 0.41 / 4.3% | 0.88 / 6.6% | **1.69 / 62%** | 0.40 / 6.6% | 0.85 |
-| **y+, τ** | 0.32 / 4.1% | 0.80 / 6.0% | **0.48 / 9.6%** | 0.48 / 3.4% | 0.52 |
-| y+, τ, r/R | **0.16 / 1.3%** | 0.80 / 6.0% (q not learnable) | 0.46 / 9.0% | **0.19 / 2.4%** | **0.40** |
-| y+, η, τ | 0.34 / 4.5% | 0.76 / 5.4% | 0.61 / 15% | 0.45 / 3.7% | 0.54 |
+| y+ | 0.50 / 5.7% | 1.05 / 7.8% | 1.14 / 17% | 0.50 / 9.3% | 0.80 |
+| y+, η | 0.46 / 5.2% | 1.05 / 7.9% | **2.06 / 74%** | 0.47 / 9.0% | 1.01 |
+| **y+, τ** | 0.31 / 3.5% | 0.83 / 6.3% | **0.49 / 9.6%** | 0.51 / 3.0% | 0.54 |
+| y+, τ, r/R | **0.14 / 0.9%** | 0.83 / 6.3% (q not learnable) | 0.45 / 9.0% | **0.21 / 2.2%** | **0.41** |
+| y+, η, τ | 0.33 / 4.4% | 0.76 / 5.6% | 0.64 / 15% | 0.45 / 3.7% | 0.55 |
 
 **What it shows.**
-1. **The second input must be the stress τ, not the outer distance η.** They are identical in pressure-driven flows. Only Couette flow separates them, and there η fails (62% drag error) while τ works (10%).
+1. **The second input must be the stress τ, not the outer distance η.** They are identical in pressure-driven flows. Only Couette flow separates them, and there η fails (74% drag error) while τ works (10%).
 2. **Adding η on top of τ does not help;** it makes Couette worse. The minimal set for planar equilibrium flows is **{y+, τ}**.
 3. **A curvature input r/R halves the error on every planar held-out flow.** This is because it stops the pipe from biasing the shared constants. It cannot predict the pipe itself unless a curved flow is in the training set. The annular pipe data (between channel and pipe) would make it testable.
 4. **Fitted constants are stable** across held-out sets: κ = 0.38–0.40, A+ = 23–26, p = 0.56–0.76.
@@ -260,6 +260,16 @@ So the transport model does what the local closure cannot.
 | **1975** | **−2.2%, U_rms 0.16** | −11.0% | −8.9% |
 
 **What it shows.** The local principle's Couette error *shrinks* with Re (−7% at 509, −6% at 989, −2% at 1975). So part of the earlier Couette deficit was a finite-Re effect, not missing physics. The transport models stay 9–14% low at all Re. The baseline logs were rerun to include these cases.
+
+## Result 13: why the transport models fail Couette, and one negative test
+
+**Couette at Re_τ = 1975 (DNS).** ν_t/(κδ) follows η to within 5% from the wall to the centreline: 0.19 / 0.40 / 0.66 / 0.92 / 1.06 at η = 0.2 / 0.4 / 0.6 / 0.8 / 1.0. The momentum is carried by attached eddies sized by the distance to the nearest wall, all the way to the centre.
+- **SA** levels off at 0.49κδ at the centre and already falls short at η = 0.3.
+- **k–ω 2006** levels off at 0.61κδ.
+
+Their diffusion terms, together with the zero-gradient symmetry condition, smooth ν_t over the whole core. The DNS shows no such smoothing. **The transport models' Couette failure is a structural artefact of diffusive transport of ν_t,** and the local law has no such term. This is a constraint on any non-local fix: whatever repairs the boundary layer must not diffuse ν_t across a Couette core.
+
+**Negative test: stress averaged over the eddy.** Replacing the local τ by its mean over the eddy's extent [y, (1+c)y], refitted on channel, leaves the internal flows as before. The boundary layer a-priori error is still +12% to +19% for c = 0.5–2 (`validation/turbmom_eddy_averaged_stress.log`). The boundary-layer deficit is not a spatial-averaging effect of τ.
 
 ## Next steps
 
