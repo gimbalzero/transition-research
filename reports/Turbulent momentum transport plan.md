@@ -22,6 +22,7 @@ Constants: κ = 0.401, A = 25.2, p = 0.639 (channel); q = 0.35 (one pipe case); 
 | Square duct, Re*_τ 227–1055 | −2.9% to −9.2% (the DNS eddy viscosity without secondary flow: −7%) |
 | Curved channel, r_c/H 6–40.5, Re_b ≥ 20000: total drag | −2.0% to +4.8% |
 | Curved channel, split between the walls (no curvature term) | convex +13% to +68%, concave −1% to −17%: **outside the reliable range** |
+| Rotating pipe, β frozen from the curved channel | N ≤ 0.5: −1% to −15%; N ≥ 1: −14% to −83% (drag reduction over-predicted) |
 | Curved channel, with one Richardson curvature factor (β fitted on one case) | r_c/H ≥ 6, Re_b ≥ 20000: −6% to +13%; r_c/H = 3 and Re_b = 10000 still fail |
 
 **Free shear flows (Result 18):** mixing layer and wake predicted; jets (free and wall) spread 19–65% too fast.
@@ -503,6 +504,34 @@ The well-posed reading takes **τ from the forcing alone: the stress field of th
 - **Wall stress along the wall.** The principle has the laminar-like shape: 0.62 against 0.92 near the corner (z/h = 0.1) and 1.23 against 1.10 at mid-wall (Re*_τ = 519). The DNS distribution is flatter because the secondary flow redistributes momentum.
 
 **Verdict.** The principle carries over to a two-dimensional cross-section with nothing refitted, once τ is taken from the forcing. Its reliability there is bounded by physics outside any eddy viscosity: about −7% to −9% in drag from the missing secondary motions of the second kind, plus a flattened wall-stress distribution.
+
+## Result 20: does the curvature term transfer? Pipe rotating about its axis
+
+**Data.** Xiao, Ceci, Orlandi & Pirozzoli (2024) DNS: 29 cases, Re_b 5300–133000 and rotation numbers N = ΩR/u_b from 0 to 4, with up to 69% drag reduction at constant flow rate. The files are in `data/rotating_pipe_dns`.
+
+**Test.** The pipe principle, with nothing changed, plus Bradshaw's swirl Richardson number,
+
+    Ri = 2(V/r²) d(rV)/dr / [(dU/dr)² + (r d(V/r)/dr)²],   l → l/(1 + β Ri),
+
+with **β = 2.30 frozen from one curved-channel case** (Result 17). Each case is solved at the DNS bulk Reynolds number (`validation/turbmom_rotating_pipe.py`, log alongside). An isotropic eddy viscosity carries no net azimuthal stress, so the principle by itself implies solid-body swirl, V = Ωr. The DNS swirl, close to (r/R)², is used as an input for comparison. The two give nearly the same friction (for example, λ×10³ = 10.02 and 10.01 at Re_τ0 = 1137, N = 1), because the drag is set near the wall, where both swirls are about ΩR.
+
+**Results** (friction-factor error; ranges over Re_τ0 = 495–3020):
+
+| N | DNS drag reduction | No curvature term | β = 2.30, solid swirl | β = 2.30, DNS swirl |
+|---|---|---|---|---|
+| 0.25 | 6–13% | +6% to +17% | −6% to −10% | −1% to −8% |
+| 0.5 | 17–27% | +20% to +39% | −11% to −26% | −6% to −15% |
+| 1 | 31–44% | +45% to +79% | −24% to −53% | −14% to −31% |
+| 2–4 | 36–69% | +56% to +221% | −63% to −83% | −36% to −78% |
+
+**Reading.**
+- **The term is needed.** Without it the principle predicts no effect of rotation.
+- **It transfers in sign and trend,** and quantitatively for weak swirl (N ≤ 0.5, errors under 15% with the DNS swirl).
+- **For N ≥ 1 it over-predicts the drag reduction,** roughly double the DNS value: 75–95% predicted against 31–69%.
+
+The linear form 1/(1 + β Ri) suppresses turbulence too strongly at large Ri. In the curved channel at weak curvature it was too weak (Result 17). A law that is steeper at small Ri and saturates at large Ri would be needed. That requires a second constant, so it would have to be calibrated on more than one case.
+
+**Verdict.** Streamline curvature and rotation are a third input the principle needs. The Bradshaw linear law with one constant is reliable only for mild curvature or rotation (Ri up to about 0.1–0.3, N ≤ 0.5 here). Beyond that, the reliability boundary is set by the form of the curvature law, not by the rest of the principle.
 
 ## Next steps
 
