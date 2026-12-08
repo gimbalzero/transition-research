@@ -1,0 +1,12 @@
+# Wang, Zhang & Zhao, "Asymmetric particle transport in turbulent flows within concentric annular ducts",
+# J. Fluid Mech. 1037 A18 (2026), arXiv:2605.26981v1, Tables 1 and 3 (carrier-phase single-phase flow parameters),
+# transcribed by hand from the arXiv PDF text layer.
+# Concentric annulus, axial pressure-driven flow; gap = R_o - R_i = 2 delta; eta = R_i/R_o; eps = R_i/delta = 2 eta/(1-eta)
+# (eta = 1 is the plane channel). Re_f = rho_b U_b delta/mu_inf (bulk velocity, HALF gap), Ma_f = U_b/a_inf = 0.25
+# (weakly compressible solver HiPSTAR; density/temperature fluctuations < 0.15%).
+# Re_tau_i, Re_tau_o = delta u_tau/nu at the inner and outer walls. Box L_theta x L_z; grid N_r x N_theta x N_z.
+# case  eta   eps     Re_f   Re_tau_i  Re_tau_o  L_z_over_delta  N_r  N_theta  N_z
+1       1.0   inf     2450   157       157       12.566          193  192      192
+2       0.5   2.0     2450   164       155       37.699          193  461      470
+3-6     0.1   0.2222  2450   194       153       37.699          193  256      566
+7       0.1   0.2222  3062   233       185       16.0            241  320      300
