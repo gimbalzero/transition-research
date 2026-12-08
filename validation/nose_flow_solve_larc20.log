@@ -27,3 +27,4 @@
   it   16 order 2 res 7.962e-10 (3.79e-10) cfl 2.95e+04 lim 0.000  t 118s
 [fine] grid 784 x 160
   it    0 order 2 res 4.848e+00 (8.11e-01) cfl 16 lim 0.000  t 46s
+  it    5 order 2 res 3.220e-01 (5.39e-02) cfl 168 lim 0.000  t 271s
