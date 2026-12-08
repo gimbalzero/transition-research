@@ -1,0 +1,54 @@
+# Turbulent momentum transport: findings
+
+This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–21). Figure: `reports/figures/turbmom_reliability_map.png`.
+
+## The principle
+
+Turbulent eddies carry momentum like a mixing length, ν_t = l²|∂U/∂y|. The eddy size is set locally by four things:
+
+    l = κ · d₁d₂/(d₁+d₂) · τ^p · (r/R)^q · (1 − e^(−y⁺√τ/A))
+
+| Factor | Meaning |
+|---|---|
+| d₁, d₂ | Distances to the two surfaces that bound the eddies: walls or turbulent/non-turbulent edges (the edge at c × the 1%-velocity-difference height). With one wall and no edge, this is just κy. |
+| τ | The shear stress set by the forcing, relative to the wall stress. For parallel flows it is the exact balance: 1−η in a channel, r/R in a pipe, 1 in Couette. In general it is the stress field of the laminar flow under the same forcing. It must not be computed from ν_t itself: that is ill-posed, since ν_t grows like ν_t^(2p) with 2p > 1. |
+| (r/R)^q | Transverse curvature (axisymmetry), confining eddies near an axis. |
+| Damping | Near-wall viscous damping in local-stress units. |
+
+Five constants, each fixed once:
+- κ = 0.401, A = 25.2, p = 0.639 from channel flow;
+- q = 0.352 from one pipe case;
+- c = 1.118 from one boundary-layer station.
+
+**The smallest set of inputs** is two pieces of geometry (the distances to the bounding surfaces, and the axis curvature) plus the forcing-set stress distribution. Leave-one-geometry-out selection (Result 11) shows that τ is the needed second input beyond the wall distance; without it Couette flow fails by 74%.
+
+## Where it is reliable (constants frozen)
+
+| Class | Flows | Error |
+|---|---|---|
+| Wall-bounded, no streamline curvature | Channel Re_τ 550–4179, open channel 541–6010, pipe 496–12055 | within ±2% (drag) |
+| | Couette 170–1975 | −3% to −7% |
+| | Boundary layers (zero and adverse pressure gradient, marched) | −6% to +7% |
+| | Square duct | −3% to −9%, which is the limit of any isotropic eddy viscosity |
+| | Curved channels, total drag | −2% to +5% |
+| Free shear with an external stream or a weak deficit | Mixing layer (any velocity ratio), small-deficit wake | inside the measured spreading-rate range, or 7% below it |
+| Low Reynolds number | Re_τ ≈ 180 | +10% |
+
+On every flow it was tested on, the principle is as good as or better than Spalart–Allmaras and k–ω (Results 6, 10, 13, 15).
+
+## Where it is not reliable, and why
+
+1. **Self-driven jets** spread too fast: plane jet +65%, round jet +22% (with the frozen pipe factor, which does fix the round/plane ordering), wall jet +19% to +31%. In these flows the velocity maximum lies inside the turbulent layer, and the eddies are about 25% smaller than the bounding-surface geometry implies.
+2. **Streamline curvature and rotation** need a third input. The split of friction between convex and concave walls is wrong by up to 68% without one. Bradshaw's Richardson factor with one constant fixes mild curvature (δ/r_c ≲ 1/12) and weak swirl (N ≤ 0.5). But a two-constant fit shows that curved channels and rotating pipes need opposite laws, so no local function of Ri works for both (Result 21).
+3. **Physics outside any isotropic eddy viscosity:**
+   - the square duct's secondary flow (7–9% of the drag);
+   - the true swirl profile in rotating pipes (an isotropic model implies solid-body rotation);
+   - the displacement between zero stress and maximum velocity in wall jets.
+
+## Open
+
+- Jet data from the DNS archives (TU Darmstadt round jet; Hussein, Capp & George tables) to test the jets' profile shapes, not just their spreading.
+- A non-local or anisotropic extension for curvature and rotation.
+- An annulus (curvature between channel and pipe).
+- Rough walls.
+- The low-Re correction.
