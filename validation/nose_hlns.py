@@ -177,6 +177,28 @@ if __name__ == "__main__":
         print(f"30 kHz planar wave, Rn = 0.5 mm: quasi-steady limits: stagnation point {stag:.2f}"
               f" (2 = d ln p02 / d ln M), cone {cone:.3f} (d ln p_c / d ln M = {k:.3f})")
         table(res, ["N"])
+    elif mode == "oblique_check":
+        # sensitivity of the dominant psi = 70 deg modes (Rn = 0.5): N, start, ds, top
+        base = {n: dict(mf="Rn0.5_long", Rn=0.5, psi=70.0, n_az=n, s1=240.0, ds_max=0.5,
+                        cut=140.0, ramp=0.0) for n in (1, 4, 8)}
+        s0 = {1: 0.02, 4: 0.034, 8: 0.254}
+        var = [dict(), dict(N=140), dict(early=True), dict(ds_max=0.25), dict(c=3.0)]
+        cases = []
+        for n, b in base.items():
+            for v in var:
+                c = dict(b, **{k: x for k, x in v.items() if k != "early"})
+                c["s0"] = 0.02 if v.get("early") else s0[n]
+                c["key"] = ["oblchk", n, v]
+                cases.append(c)
+        res = cached("oblique_check", cases, procs)
+        old = {r["case"]["n_az"]: r["p_wall"] for r in
+               json.loads((HERE / "nose_hlns_oblique_Rn0.5.json").read_text())
+               if r["case"]["psi"] == 70.0}
+        print("psi = 70 deg modes, Rn = 0.5 mm: |p_w| at 200 / 240 mm relative to the production run")
+        for r in res:
+            n, v = r["case"]["key"][1], r["case"]["key"][2]
+            print(f"   n = {n}  {str(v):18s} " + "  ".join(
+                f"{st} mm {r['p_wall'][st] / old[n][st]:.3f}" for st in ("200", "240")))
     elif mode == "oblique":
         # psi = 70 deg slow wave, azimuthal modes as hwt8_hlns_oblique_modes.py; mode n
         # starts where its forcing |J_n(K sin(psi) r)| first reaches 1e-5 (zero inflow;
