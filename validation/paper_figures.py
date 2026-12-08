@@ -283,9 +283,44 @@ def fig_method():
     save(fig, "method_chain")
 
 
+def fig_quasisteady():
+    """30 kHz planar wave on the Rn = 0.5 mm cone against the quasi-steady limits."""
+    import nose_hlns as nh
+    from hyptran import nose_flow as nf
+    from hyptran.taylor_maccoll import cone_edge
+    mf = nh.mean_flow("Rn0.5_long")
+    fs, gas = mf.freestream, mf.gas
+    M, gm = fs["M1"], gas.gamma
+    dlnM = -(1 / (gm * M) + (gm - 1) / (2 * gm))
+    fc = lambda m: cone_edge(m, fs["p1"], fs["T1"], 7.0, gas).p / fs["p1"]
+    k = (np.log(fc(M * 1.001)) - np.log(fc(M / 1.001))) / (2 * np.log(1.001))
+    cone = (1 + k * dlnM) * fc(M)
+    stag = (1 + 2 * dlnM) * nf.rayleigh_pitot(M, 1.0)
+    res = {r["case"]["N"]: r for r in _load("nose_hlns_quasisteady.json")}
+    fig, ax = plt.subplots(figsize=(3.5, 2.5))
+    rows = []
+    for N, col, ls in ((100, C1, "-"), (60, C2, "--")):
+        r = res[N]
+        ax.loglog(r["s"], r["pw"], color=col, ls=ls, label=f"HLNS, N = {N}")
+        rows += [(N, f"{a:.4g}", f"{b:.4g}") for a, b in zip(r["s"], r["pw"])]
+    ax.plot([0.02, 0.06], [stag, stag], color=INK, lw=2)
+    label_end(ax, 0.06, stag, f"stagnation limit {stag:.1f}", INK)
+    ax.plot([15, 60], [cone, cone], color=INK, lw=2)
+    label_end(ax, 15, cone, f"cone limit {cone:.2f}", INK, dx=-4, dy=8)
+    ax.set_xlabel("surface distance from stagnation point, s (mm)")
+    ax.set_ylabel(r"$|p'_w| \,/\, |p'_{\infty}|$")
+    ax.set_xlim(0.02, 60)
+    from matplotlib.ticker import FixedLocator, NullFormatter, ScalarFormatter
+    ax.yaxis.set_major_locator(FixedLocator([2, 5, 10, 20, 50]))
+    ax.yaxis.set_major_formatter(ScalarFormatter())
+    ax.yaxis.set_minor_formatter(NullFormatter())
+    ax.legend(loc="lower left", title="N = 60 and 100 coincide", title_fontsize=7)
+    save(fig, "quasisteady_check", rows, ["N", "s_mm", "abs_pw_over_pinc"])
+
+
 FIGS = dict(planar_dns=fig_planar_dns, evolution=fig_receptivity_evolution,
             modes=fig_azimuthal_modes, hwt8=fig_hwt8_onset, freq=fig_frequency_dependence,
-            larc_spectrum=fig_larc_spectrum, sensitivity=fig_sensitivity, method=fig_method)
+            larc_spectrum=fig_larc_spectrum, sensitivity=fig_sensitivity, method=fig_method, quasisteady=fig_quasisteady)
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or FIGS):
