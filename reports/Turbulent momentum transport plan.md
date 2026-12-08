@@ -162,6 +162,21 @@ The boundary layer carries *more* stress than the channel at the same η (τ = 0
 
 **What it means.** The families are Re-independent within themselves. A single function of ξ would therefore need one more geometric or non-local input to separate them. It confirms Result 5: the eddy length is not a function of local stress quantities alone.
 
+## Result 8 (diagnostic): does the turbulent kinetic energy carry the non-locality?
+
+**The test.** If transport (non-locality) lives only in the energy k, the length l_k = ν_t/√k should be geometric and the same in every flow (`validation/turbmom_diag_tke_length.log`).
+
+**What it shows.**
+- **Structure parameter.** −uv/k is 0.22–0.26 for channel, pipe and open channel, 0.25–0.30 for the boundary layer and 0.18–0.22 for Couette. It is roughly universal, about 0.25.
+- **The length l_k/(0.55κy)** at η = 0.1 / 0.3 / 0.5 / 0.7:
+  - boundary layer 0.89 / 0.59 / 0.39 / 0.28;
+  - pipe 0.70–0.73 / 0.54–0.57 / 0.40–0.45 / 0.30–0.33;
+  - channel 0.76–0.80 / 0.66–0.69 / 0.51–0.53 / 0.39–0.40;
+  - open channel 0.73 / 0.65–0.69 / 0.57 / 0.43–0.46;
+  - Couette 0.79 / 0.73 / 0.86 / 1.10.
+
+**What it means.** Taking k from the DNS brings the boundary layer onto the pipe, but the channel family stays about 25% higher and Couette rises in the core. So the energy carries part of the non-locality, not all of it. The length scale itself also differs between families. That is the role of the second transport equation in two-equation models (ε or ω), and of the large-scale structures (Couette rollers, channel-core interaction of the two walls' eddies).
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
