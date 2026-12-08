@@ -133,6 +133,22 @@ The boundary layer carries *more* stress than the channel at the same η (τ = 0
 
 **Conclusion so far.** A *local algebraic* closure built from (y+, τ, r/R) transfers among the internal flows to within about 2% in drag, except Couette at 4–7%. It does not transfer to the external boundary layer. The missing ingredient is non-local: how turbulence produced at one height is carried to another (turbulent transport, entrainment at the edge, the Couette rollers). The next question is the smallest non-local addition that fixes the boundary layer without breaking the internal flows.
 
+## Result 6: Spalart–Allmaras baseline (parallel flows)
+
+**Setup.** Standard SA constants, solved for each parallel flow with zero flux at the centre, axis or surface (`src/turbmom/sa.py`, `validation/turbmom_sa_baseline.log`). Errors are given as drag error and U_rms.
+
+| Flow | SA | Stress length (Result 4) |
+|---|---|---|
+| Channel 550–4179 | −1.4% to +2.5%, U_rms 0.17–0.25 | −1.2% to +0.7%, 0.13–0.15 |
+| Channel 180 | +5.0%, 0.25 | +13.5%, 0.41 |
+| Open channel 541–6010 | +1.2% to +3.5%, 0.21–0.43 | +0.5% to +1.6%, 0.18–0.22 |
+| Pipe 496–12055 | +1.3% to +5.5%, 0.38–0.88 | +1.0% to +2.2%, 0.27–0.37 |
+| Couette 170–989 | **−15% to −17%**, 0.59–0.67 | −3.8% to −6.9%, 0.22–0.31 |
+
+**What it shows.** For internal flows, the 3-input algebraic stress length matches or beats the SA transport model, except at Re_τ = 180, where SA's near-wall treatment is better.
+
+**What it leaves open.** SA was calibrated on boundary layers and free shear flows. The fair test of whether its transport term is what the stress length is missing is therefore the boundary layer itself. That needs a marching boundary-layer solver, which is the next item.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
