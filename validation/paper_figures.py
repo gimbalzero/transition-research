@@ -219,9 +219,42 @@ def fig_larc_spectrum():
          ["f_Hz", "fS_larc_pitot", "fS_hwt8"])
 
 
+def fig_sensitivity():
+    """Onset shift at Re = 12.6e6/m for factor-of-2-type changes of each model input."""
+    import hwt8_onset_prediction as H
+    d = _load("hwt8_onset_prediction_results_nose0.05.json")
+    tab = H.Table(json.loads(H.CACHE.read_text())["rows"])
+    C, ac = d["C_psi70"], d["A_crit_p1"]
+    xs = np.linspace(0.08, H.X_MAX, 300)
+    re = 12.6
+
+    def x_on(C=C, pr=0.04, a=ac, se=0.0):
+        return H.onset(lambda x: H.amplitude(tab, C, re, x, pr, se), a, xs)
+    x0 = x_on()
+    cases = [("receptivity C  x2 / ÷2", x_on(C=2 * C), x_on(C=C / 2)),
+             ("onset amplitude  x2 / ÷2", x_on(a=2 * ac), x_on(a=ac / 2)),
+             ("noise p'rms  5% / 3%", x_on(pr=0.05), x_on(pr=0.03)),
+             ("spectrum  ~Re^0.2 / fixed", x_on(se=0.2), x0)]
+    fig, ax = plt.subplots(figsize=(3.5, 1.9))
+    rows = []
+    for i, (lab, a, b) in enumerate(cases[::-1]):
+        da, db = (a - x0) / STATION, (b - x0) / STATION
+        ax.barh(i, da, color=C1, height=0.55)
+        ax.barh(i, db, color=C2, height=0.55)
+        rows.append((lab, f"{a:.4f}", f"{b:.4f}", f"{da:+.2f}", f"{db:+.2f}"))
+    ax.set_yticks(range(len(cases)), [c[0] for c in cases[::-1]])
+    ax.axvline(0, color=INK2, lw=0.8)
+    ax.set_xlabel(f"onset shift (sensor stations of {STATION * 1e3:.0f} mm)")
+    ax.grid(axis="y", visible=False)
+    ax.set_title(f"HWT-8, Re = {re}e6/m: baseline onset {x0:.3f} m; blue = first change, orange = second",
+                 fontsize=7, color=INK2, loc="left")
+    save(fig, "onset_sensitivity", rows[::-1], ["input", "onset_first_m", "onset_second_m",
+                                                "shift_first_st", "shift_second_st"])
+
+
 FIGS = dict(planar_dns=fig_planar_dns, evolution=fig_receptivity_evolution,
             modes=fig_azimuthal_modes, hwt8=fig_hwt8_onset, freq=fig_frequency_dependence,
-            larc_spectrum=fig_larc_spectrum)
+            larc_spectrum=fig_larc_spectrum, sensitivity=fig_sensitivity)
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or FIGS):

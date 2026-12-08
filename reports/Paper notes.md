@@ -25,12 +25,12 @@ This file collects everything the paper draft will need, and is updated as resul
 | `hwt8_onset` | Held-out HWT-8 onset vs Re | Transition onset on HWT-8 against unit Reynolds number. Measured: Schuabb et al. Fig. 15; the bars show ± half a sensor spacing. Lines: this model with receptivity from the Rn = 0.05 mm nose; e^N at the DNS N-factor; the Pate correlation; planar receptivity. Nothing is fitted to these points. |
 | `frequency_dependence_Rn0.05` | Oblique/planar ratio vs frequency | Ratio of the ψ = 70° azimuthal RMS to the planar response at 240 mm, against frequency (Rn = 0.05 mm). Labels give the highest mode computed. |
 | `larc20_spectrum` | LaRC measured pitot spectrum vs HWT-8 nozzle-DNS shape | Premultiplied incident spectra, each normalised to unit variance over 0.3–180 kHz. Solid: LaRC 20-inch measured pitot (Chou et al. 2018, as plotted in Duan et al. 2019, Fig. 2; digitised). Dashed: HWT-8 nozzle DNS (Schuabb et al. Fig. 28). Shaded: the LaRC second-mode band. Above about 100 kHz the measurement is likely attenuated by the sensor size, which is larger than the wavelength. |
+| `onset_sensitivity` | Onset shift for changes of each input (Re = 12.6e6/m) | Sensitivity of the predicted HWT-8 onset at Re = 12.6e6/m, in sensor stations, to the model inputs. A factor of 2 in receptivity or in the onset amplitude moves onset by about 1.1–1.2 stations. p'rms of 3–5% moves it by 0.4–0.5 stations. Scaling the spectrum with Re^0.2 has no effect at this Re. |
 
 Still to add:
 - a schematic of the method chain (noise → shock → nose → boundary layer → growth → onset);
 - the quasi-steady verification figure;
 - the LaRC onset figure;
-- a sensitivity "tornado" of onset to C, p'rms, A_crit and spectrum shift.
 
 ## Key numbers (current)
 
