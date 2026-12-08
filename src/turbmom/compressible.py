@@ -9,7 +9,7 @@ the near-wall damping in local-stress, local-property (semi-local) units:
 Energy (step B, fully predictive): the same principle for heat with Pr_t = 0.9, ideal gas at
 uniform pressure (rho^ = 1/T^), power-law viscosity mu^ = T^^w; total-energy balance with the
 body force f = tau_w/h (channel) or 2 tau_w/R (pipe) doing work f U:
-    c_p (mu/Pr + mu_t/Pr_t) dT/dy + (mu + mu_t) U dU/dy = -f int_y^h U (r/R)^m dy' / (r/R)^m
+    c_p (mu/Pr + mu_t/Pr_t) dT/dy + (mu + mu_t) U dU/dy = +f int_y^h U (r/R)^m dy' / (r/R)^m
 """
 from __future__ import annotations
 

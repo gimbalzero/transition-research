@@ -9,7 +9,8 @@ see reports/Turbulent momentum transport plan.md, Results 2-16).
            balance (1 - eta, r/R, 1); in general the stress field of the laminar flow under the same
            forcing (square duct, Result 19). Taking it from the eddy viscosity itself, (1+nu_t)|dU/dy|,
            is ill-posed (nu_t ~ nu_t^(2p), 2p > 1).
-  r/R      transverse curvature (pipe: 1 - y/R; planar flows: 1)
+  r/R      transverse curvature: radius at the eddy over the radius of its bounding wall (pipe:
+           1 - y/R; outside a convex cylinder > 1, Result 25 annulus; planar flows: 1)
   delta_edge  height of the turbulent/non-turbulent edge (external flows only; none in
            channels, pipes, Couette, open channels)
 
