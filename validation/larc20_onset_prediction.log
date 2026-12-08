@@ -1,3 +1,0 @@
-   (PSE 150 kHz skipped: RuntimeError('mode is damped at x_seed'))
-   (PSE 175 kHz skipped: RuntimeError('mode is damped at x_seed'))
-   (PSE 300 kHz skipped: RuntimeError('mode is damped at x_seed'))

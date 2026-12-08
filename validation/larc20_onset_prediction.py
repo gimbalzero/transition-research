@@ -22,7 +22,7 @@ Inputs and assumptions:
   * onset definitions differ: HWT-8 uses the peak of p'w; Leidy and Rufer use the first
     heating rise. Leidy's cone has Rn = 152 um; Rufer's is sharp.
 
-Usage: python validation/larc20_onset_prediction.py [--rerun]  (about 40 min on 4 cores)
+Usage: python validation/larc20_onset_prediction.py [--rerun | --fill]  (about 40 min on 4 cores)
 """
 import os
 
@@ -80,13 +80,16 @@ def pse_row(f_khz):
     gas, p1, edge, mf = setup()
     f = f_khz * 1e3
     try:
-        # seed near the growth peak: scan for an unstable station
-        for xs0 in np.geomspace(0.05, X_MAX, 12):
-            a_L = find_second_mode(mf.profile, edge, f, xs0, N=100, ymax_factor=15.0)
-            if a_L is not None and a_L.imag < 0:
-                break
-        else:
+        # seed at the most unstable station of a scan (the first unstable one can sit so
+        # close to a neutral point that the branch-I search finds it damped)
+        best = None
+        for x_try in np.geomspace(0.05, X_MAX, 16):
+            a_try = find_second_mode(mf.profile, edge, f, x_try, N=100, ymax_factor=15.0)
+            if a_try is not None and a_try.imag < 0 and (best is None or a_try.imag < best[1].imag):
+                best = (x_try, a_try)
+        if best is None:
             raise RuntimeError("no unstable station")
+        xs0, a_L = best
         L, _ = station(edge, xs0)
         lst = pse.Config(nonparallel=False, curvature=False)
         xI, _, _ = pse.branch_one(mf, f, xs0 / l0, a_L * l0 / L, lst, **kw)
@@ -172,6 +175,13 @@ def main():
     if "pse" not in cache:
         with Pool(int(os.environ.get("LARC_PROCS", "4"))) as pool:
             cache["pse"] = pool.map(pse_row, F0_KHZ, chunksize=1)
+        CACHE.write_text(json.dumps(cache))
+    elif "--fill" in sys.argv:          # recompute only the rows that failed
+        bad = [r["f_khz"] for r in cache["pse"] if "error" in r]
+        with Pool(int(os.environ.get("LARC_PROCS", "4"))) as pool:
+            new = dict(zip(bad, pool.map(pse_row, bad, chunksize=1)))
+        cache["pse"] = [new.get(r["f_khz"], r) for r in cache["pse"]]
+        cache.pop("hlns", None)
         CACHE.write_text(json.dumps(cache))
     tab = Table([r for r in cache["pse"] if "error" not in r])
     for r in cache["pse"]:
