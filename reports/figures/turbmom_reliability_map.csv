@@ -10,7 +10,7 @@ flow,error_lo_pct,error_hi_pct,group,quantity,source_log
 "Annulus, inner radius ≥ ~50–100 wall units (Re_τ ≈ 160, held out)",3.7,6.3,"wall","drag, both walls","turbmom_annulus.log"
 "Supersonic channel and pipe, Re_τ* ≥ 335 (T predicted)",-3.3,1.5,"wall","drag","turbmom_compressible.log"
 "Supersonic square duct, Re_τ* 342 (two axes combined)",-6.9,-6.9,"wall","drag","turbmom_supersonic_duct.log"
-"Channel, Re_τ 180",10.3,10.3,"wall","drag","turbmom_scorecard.log"
+"Channel, Re_τ 186 (read on its own grid, Result 37)",1.7,1.7,"wall","drag","turbmom_lowre_damping.log"
 "Supersonic channel, pipe and duct, Re_τ* ≈ 140–146",8.0,13.6,"wall","drag","turbmom_compressible.log; turbmom_supersonic_duct.log"
 "Annulus, thin inner cylinder (r_i⁺ < 50)",-18.5,12.9,"wall","drag, both walls","turbmom_annulus.log"
 "Mixing layer, U₂/U₁ 0–0.97",0.0,0.0,"free","spreading rate vs measured range","turbmom_free_shear.log"
