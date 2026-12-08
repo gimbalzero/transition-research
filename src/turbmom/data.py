@@ -1,0 +1,128 @@
+"""Mean-flow DNS profiles of canonical wall-bounded flows in one format.
+
+Every profile is a half-domain from the wall (y = 0) to the centre (y = delta), in wall
+units (u_tau, nu/u_tau):
+
+    geometry   "channel" | "pipe" | "couette"
+    Re_tau     delta u_tau / nu (delta = channel half-height h, pipe radius R)
+    yp, eta    y+ and y/delta
+    U          U+ (relative to the wall)
+    uv         <u'v'>+ (negative: momentum flux towards the wall)
+    tau        total shear stress / tau_w implied by the mean momentum balance:
+               1 - eta (channel, pipe), 1 (Couette)
+    source     reference
+
+Sources (all public, see data/*/README):
+  channel  Hoyas & Jimenez (2006, 2008) Re_tau 180-2000; Lozano-Duran & Jimenez (2014) 4200
+           (torroja.dmt.upm.es)
+  pipe     Pirozzoli (2024) JFM 989 A5 / Pirozzoli & Wei (2025), Re_tau 500-12000
+           (newton.dma.uniroma1.it/pipe)
+  couette  Pirozzoli, Bernardini & Orlandi (2014) JFM 758, Re_tau 171-986
+           (newton.dma.uniroma1.it/couette)
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+
+DATA = Path(__file__).resolve().parents[2] / "data"
+
+
+@dataclass
+class Profile:
+    geometry: str
+    Re_tau: float
+    yp: np.ndarray
+    U: np.ndarray
+    uv: np.ndarray
+    source: str
+    meta: dict = field(default_factory=dict)
+
+    @property
+    def eta(self):
+        return self.yp / self.Re_tau
+
+    @property
+    def tau(self):
+        return np.ones_like(self.yp) if self.geometry == "couette" else 1.0 - self.eta
+
+    @property
+    def name(self):
+        return f"{self.geometry}{self.Re_tau:.0f}"
+
+    def bulk(self):
+        """U_b+ (channel, Couette half: plain average; pipe: area average)."""
+        return bulk_velocity(self.geometry, self.yp, self.U, self.Re_tau)
+
+
+def bulk_velocity(geometry, yp, U, Re_tau):
+    eta = yp / Re_tau
+    if geometry == "pipe":
+        return 2.0 * np.trapezoid(U * (1.0 - eta), eta)
+    return np.trapezoid(U, eta)
+
+
+def _numeric_rows(path, comment=("%", "#", "*")):
+    rows = []
+    for line in Path(path).read_text(errors="replace").splitlines():
+        s = line.strip()
+        if not s or s[0] in comment:
+            continue
+        try:
+            rows.append([float(x) for x in s.split()])
+        except ValueError:
+            continue
+    n = max(len(r) for r in rows)
+    return np.array([r for r in rows if len(r) == n])
+
+
+def _channel(path, source):
+    txt = Path(path).read_text(errors="replace")
+    re_tau = float(re.search(r"Re_\{\\tau\}\s*=\s*([\d.]+)", txt).group(1))
+    a = _numeric_rows(path)
+    # columns: y/h y+ U+ u' v' w' -Om_z om_x' om_y' om_z' uv' ...
+    return Profile("channel", re_tau, a[:, 1], a[:, 2], a[:, 10], source)
+
+
+def _pipe(path):
+    txt = Path(path).read_text(errors="replace")
+    re_tau = float(re.search(r"Friction Reynolds number\s*=\s*([\d.Ee+-]+)", txt).group(1))
+    re_b = float(re.search(r"Bulk Reynolds number\s*=\s*([\d.Ee+-]+)", txt).group(1))
+    lam = float(re.search(r"Friction (?:factor|coefficient)\s*=\s*([\d.Ee+-]+)", txt).group(1))   # Darcy lambda = 8/Ub+^2
+    a = _numeric_rows(path)
+    # columns: y+ Uz+ P+ uz2 ur2 ut2 uz_ur p2 ; u_z u_r with r towards the axis -> uv = -uz_ur
+    yp, U, uzur = a[:, 0], a[:, 1], a[:, 6]
+    uv = -np.abs(uzur)          # u_r is positive towards the axis in the source; flux is to the wall
+    return Profile("pipe", re_tau, yp, U, uv, "Pirozzoli (2024) JFM 989 A5",
+                   meta=dict(Re_b=re_b, friction_factor=lam))
+
+
+def _couette(path):
+    a = _numeric_rows(path)
+    m = re.search(r"coue(\d+)", Path(path).name)
+    # columns: y/h y+ U+ u' v' w' u'v'+
+    yp = a[:, 1]
+    re_tau = yp[-1] / a[-1, 0]
+    return Profile("couette", re_tau, yp, a[:, 2], a[:, 6],
+                   "Pirozzoli, Bernardini & Orlandi (2014) JFM 758", meta=dict(nominal=int(m.group(1))))
+
+
+def load_all():
+    out = []
+    for f in sorted((DATA / "channel_dns").glob("hoyas_jimenez_Re*.prof")):
+        out.append(_channel(f, "Hoyas & Jimenez (2006, 2008)"))
+    f = DATA / "channel_dns" / "lozano_jimenez_Re4200.prof"
+    if f.exists():
+        out.append(_channel(f, "Lozano-Duran & Jimenez (2014)"))
+    for f in sorted((DATA / "pipe_dns").glob("Pipe_profiles_Retau*.dat")):
+        out.append(_pipe(f))
+    for f in sorted((DATA / "couette_dns").glob("coue*.dat")):
+        out.append(_couette(f))
+    return sorted(out, key=lambda p: (p.geometry, p.Re_tau))
+
+
+def by_name(profiles=None):
+    return {p.name: p for p in (profiles or load_all())}
