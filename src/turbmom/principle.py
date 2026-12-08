@@ -16,29 +16,53 @@ see reports/Turbulent momentum transport plan.md, Results 2-16).
 
 Constants: kappa, A, p fitted on channel flow (Re_tau 550-4179) with s = 1/2 damping;
 q fitted on one pipe case; c on one zero-pressure-gradient boundary-layer station.
+
+Optional (off by default, Result 37): thickening of the viscous layer by a stress that falls away
+from the wall, in the form of Kays & Crawford's pressure-gradient van Driest modification,
+A_eff = A / (1 + Bp * p+) for p+ < 0, with p+ = d tau/d y+ at the wall, the wall gradient of the
+forcing-set stress in wall units (channel, open channel and pipe -1/Re_tau; Couette 0; equal to
+Kays & Crawford's nu/(rho u_tau^3) dP/dx on a flat wall). Enabled by const={"Bp": value};
+Bp = 0 (default) or p+ >= 0 leaves the principle unchanged.
 """
 from __future__ import annotations
 
 import numpy as np
 
 CONST = dict(kappa=0.401, A=25.2, p=0.639, q=None, c=1.118)
+BP_KAYS_CRAWFORD = 7.1 * 4.25          # a * b, favourable gradient (Kays & Crawford 1980)
 
 
-def length(yp, tau, geometry="channel", eta=None, edge_eta=None, const=None):
+def wall_pplus(geometry, Re_tau):
+    """p+ = d tau / d y+ at the wall of a fully developed parallel flow (tau = 1 - eta or 1)."""
+    return 0.0 if geometry == "couette" else -1.0 / Re_tau
+
+
+def damping_A(A, Bp, pplus):
+    """A_eff = A / (1 + Bp p+) for favourable p+ (< 0); unchanged otherwise."""
+    if not Bp:
+        return A
+    return A / (1.0 + Bp * np.minimum(pplus, 0.0))
+
+
+def length(yp, tau, geometry="channel", eta=None, edge_eta=None, const=None, pplus=0.0):
     k = {**CONST, **(const or {})}
+    A = damping_A(k["A"], k.get("Bp", 0.0), pplus)
     t = np.maximum(tau, 1e-12)
     F = t ** k["p"]
     if geometry == "pipe" and k["q"]:
         F = F * np.maximum(1.0 - eta, 1e-12) ** k["q"]
     if edge_eta is not None:
         F = np.minimum(F, np.maximum(1.0 - eta / edge_eta, 0.0))
-    return k["kappa"] * yp * (1.0 - np.exp(-yp * np.sqrt(t) / k["A"])) * F
+    return k["kappa"] * yp * (1.0 - np.exp(-yp * np.sqrt(t) / A)) * F
 
 
 def closure(const=None):
     """Closure for rans1d.solve (parallel flows: no edge)."""
+    Bp = (const or {}).get("Bp", 0.0)
+
     def f(yp, eta, S, ctx):
-        l = length(yp, ctx["tau"], ctx["geometry"], eta, None, const)
+        pp = wall_pplus(ctx["geometry"], ctx["Re_tau"]) if Bp else 0.0
+        l = length(yp, ctx["tau"], ctx["geometry"], eta, None, const, pplus=pp)
         return l**2 * np.abs(S)
     f.label = "stress length (principle)"
     return f

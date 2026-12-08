@@ -87,10 +87,15 @@ def _numeric_rows(path, comment=("%", "#", "*")):
     return np.array([r for r in rows if len(r) == n])
 
 
-def _channel(path, source):
+def _channel(path, source, re_from_grid=False):
     txt = Path(path).read_text(errors="replace")
     re_tau = float(re.search(r"Re_\{\\tau\}\s*=\s*([\d.]+)", txt).group(1))
     a = _numeric_rows(path)
+    if re_from_grid:
+        # the header value is nominal; the file's own grid (y+ / (y/h) at the centre row) is the
+        # Re_tau of the run. Re180: 186.3, so with the header value eta runs to 1.035 and the DNS
+        # bulk velocity is 3.5% too high (Result 37).
+        re_tau = float(a[-1, 1] / a[-1, 0])
     # columns: y/h y+ U+ u' v' w' -Om_z om_x' om_y' om_z' uv' ...
     return Profile("channel", re_tau, a[:, 1], a[:, 2], a[:, 10], source)
 
@@ -141,13 +146,15 @@ def _bl(path):
                    meta=dict(tau=S - uv, Re_theta=num(r"Re_\{\\theta\}"), cf=num("c_f"), dUdy=S))
 
 
-def load_all(include_bl=False):
+def load_all(include_bl=False, channel_re_from_grid=False):
+    """channel_re_from_grid=True takes each channel's Re_tau from its own y+/(y/h) grid instead of the
+    nominal header value (default False keeps the behaviour of the existing scripts; see Result 37)."""
     out = []
     for f in sorted((DATA / "channel_dns").glob("hoyas_jimenez_Re*.prof")):
-        out.append(_channel(f, "Hoyas & Jimenez (2006, 2008)"))
+        out.append(_channel(f, "Hoyas & Jimenez (2006, 2008)", channel_re_from_grid))
     f = DATA / "channel_dns" / "lozano_jimenez_Re4200.prof"
     if f.exists():
-        out.append(_channel(f, "Lozano-Duran & Jimenez (2014)"))
+        out.append(_channel(f, "Lozano-Duran & Jimenez (2014)", channel_re_from_grid))
     for f in sorted((DATA / "pipe_dns").glob("Pipe_profiles_Retau*.dat")):
         out.append(_pipe(f))
     for f in sorted((DATA / "couette_dns").glob("coue*.dat")) + sorted((DATA / "couette_dns").glob("Cou*.avg.txt")):
