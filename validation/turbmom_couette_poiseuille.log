@@ -6,3 +6,11 @@ Spalart-Allmaras (standard, nearest-wall distance): P model, err
 3000 | SA 0.00354 | -19.5%
 6000 | SA 0.00318 | -17.3%
 12000 | SA 0.00284 | -18.9%
+k-omega 1988: P model, err
+3000 | k-omega 1988 0.00422 | -4.1%
+6000 | k-omega 1988 0.00373 | -3.1%
+12000 | k-omega 1988 0.00330 | -5.7%
+k-omega 2006: P model, err
+3000 | k-omega 2006 0.00405 | -7.9%
+6000 | k-omega 2006 0.00357 | -7.0%
+12000 | k-omega 2006 0.00317 | -9.6%

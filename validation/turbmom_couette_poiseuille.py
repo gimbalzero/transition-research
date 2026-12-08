@@ -91,3 +91,51 @@ for Re, Pd in dns.items():
     lines.append(f"{Re} | SA {pm:.5f} | {100*(pm/np.mean(Pd)-1):+.1f}%")
     print(lines[-1], flush=True)
 Path(__file__).with_suffix(".log").write_text("\n".join(lines) + "\n")
+
+
+# --- Wilcox k-omega (1988 and 2006): no wall distance at all; both walls k = 0, omega = 6/(b y1^2)
+from turbmom.komega import W88, W06, _solve_tri
+
+
+def kw_dUplus(Re_tau, c, n=801, iters=80000, cfl=0.5):
+    s = np.linspace(0, 1, n); y = Re_tau * (1 - np.cos(np.pi * s))
+    tau = 1 - y / (2 * Re_tau)
+    dyf = np.diff(y); vol = np.empty(n); vol[1:-1] = 0.5 * (y[2:] - y[:-2]); vol[0] = vol[-1] = 1.0
+    ww = 6.0 / (c["b"] * y[1] ** 2)
+    d = np.minimum(y, 2 * Re_tau - y)
+    l = 0.41 * d * (1 - np.exp(-d / 26)) * np.sqrt(np.maximum(tau, 0.02))
+    S0 = np.maximum(tau, 1e-3) / (1 + l**2)
+    k = np.maximum(l**2 * S0**2 / 0.3, 1e-8); k[0] = k[-1] = 0
+    w = np.maximum(np.sqrt(k) / (0.55 * np.maximum(l, 1e-3)), 1e-6); w[:2] = ww; w[-2:] = ww
+    for it in range(iters):
+        nut = k / w; S = tau / (1 + nut); P = nut * S**2
+        ko, wo = k.copy(), w.copy()
+        dt = cfl / (c["bs"] * w + np.abs(S) + 1e-12)
+        kf = (1 + c["ss"] * 0.5 * (nut[1:] + nut[:-1])) / dyf
+        aw = np.zeros(n); ae = np.zeros(n); aw[1:-1] = kf[:-1] / vol[1:-1]; ae[1:-1] = kf[1:] / vol[1:-1]
+        di = 1 / dt + aw + ae + c["bs"] * w; rhs = k / dt + P; lo, up = -aw, -ae
+        di[0] = di[-1] = 1; up[0] = 0; lo[-1] = 0; rhs[0] = rhs[-1] = 0
+        k = np.maximum(_solve_tri(lo, di, up, rhs), 1e-14); k[0] = k[-1] = 0
+        nut = k / w
+        kf = (1 + c["s"] * 0.5 * (nut[1:] + nut[:-1])) / dyf
+        aw[1:-1] = kf[:-1] / vol[1:-1]; ae[1:-1] = kf[1:] / vol[1:-1]
+        cd = c["sd"] / w * np.maximum(np.gradient(k, y) * np.gradient(w, y), 0)
+        di = 1 / dt + aw + ae + c["b"] * w; rhs = w / dt + c["a"] * S**2 + cd; lo, up = -aw.copy(), -ae.copy()
+        for j in (0, 1, n - 2, n - 1):
+            di[j] = 1; up[j] = 0; lo[j] = 0; rhs[j] = ww
+        w = np.maximum(_solve_tri(lo, di, up, rhs), 1e-10)
+        if max(np.max(np.abs(k - ko) / (np.abs(k) + 1e-6)), np.max(np.abs(w - wo) / w)) < 1e-10:
+            break
+    nut = k / w; nut[0] = nut[-1] = 0
+    return np.trapezoid(tau / (1 + nut), y)
+
+
+for name, c in (("k-omega 1988", W88), ("k-omega 2006", W06)):
+    lines.append(f"{name}: P model, err")
+    for Re, Pd in dns.items():
+        r0 = np.sqrt(2 * np.mean(Pd)) * Re
+        Rt = brentq(lambda R: R * kw_dUplus(R, c) / 2 - Re, 0.6 * r0, 1.4 * r0, xtol=0.2)
+        pm = 0.5 * (Rt / Re) ** 2
+        lines.append(f"{Re} | {name} {pm:.5f} | {100*(pm/np.mean(Pd)-1):+.1f}%")
+        print(lines[-1], flush=True)
+Path(__file__).with_suffix(".log").write_text("\n".join(lines) + "\n")
