@@ -1,3 +1,13 @@
+done {'psi': 70.0, 'n_az': 24, 'N': 100, 'c': 0.0, 'ramp': 0.0, 'inflow': 'symmetry', 'cut': 140.0, 'Yi': None, 'ds_nose': None, 'ds_max': 0.5, 'f': 400000.0, 'mf': 'Rn0.05_long', 'Rn': 0.05, 's0': 10.474, 's1': 240.0, 'key': ['obl', 0.05, 70.0, 24, 400.0]} in 115 s
+done {'psi': 70.0, 'n_az': 23, 'N': 100, 'c': 0.0, 'ramp': 0.0, 'inflow': 'symmetry', 'cut': 140.0, 'Yi': None, 'ds_nose': None, 'ds_max': 0.5, 'f': 400000.0, 'mf': 'Rn0.05_long', 'Rn': 0.05, 's0': 9.815, 's1': 240.0, 'key': ['obl', 0.05, 70.0, 23, 400.0]} in 115 s
+done {'psi': 70.0, 'n_az': 25, 'N': 100, 'c': 0.0, 'ramp': 0.0, 'inflow': 'symmetry', 'cut': 140.0, 'Yi': None, 'ds_nose': None, 'ds_max': 0.5, 'f': 400000.0, 'mf': 'Rn0.05_long', 'Rn': 0.05, 's0': 11.139, 's1': 240.0, 'key': ['obl', 0.05, 70.0, 25, 400.0]} in 116 s
+done {'psi': 70.0, 'n_az': 28, 'N': 100, 'c': 0.0, 'ramp': 0.0, 'inflow': 'symmetry', 'cut': 140.0, 'Yi': None, 'ds_nose': None, 'ds_max': 0.5, 'f': 400000.0, 'mf': 'Rn0.05_long', 'Rn': 0.05, 's0': 13.164, 's1': 240.0, 'key': ['obl', 0.05, 70.0, 28, 400.0]} in 112 s
+done {'psi': 70.0, 'n_az': 26, 'N': 100, 'c': 0.0, 'ramp': 0.0, 'inflow': 'symmetry', 'cut': 140.0, 'Yi': None, 'ds_nose': None, 'ds_max': 0.5, 'f': 400000.0, 'mf': 'Rn0.05_long', 'Rn': 0.05, 's0': 11.81, 's1': 240.0, 'key': ['obl', 0.05, 70.0, 26, 400.0]} in 115 s
+done {'psi': 70.0, 'n_az': 27, 'N': 100, 'c': 0.0, 'ramp': 0.0, 'inflow': 'symmetry', 'cut': 140.0, 'Yi': None, 'ds_nose': None, 'ds_max': 0.5, 'f': 400000.0, 'mf': 'Rn0.05_long', 'Rn': 0.05, 's0': 12.485, 's1': 240.0, 'key': ['obl', 0.05, 70.0, 27, 400.0]} in 115 s
+done {'psi': 70.0, 'n_az': 32, 'N': 100, 'c': 0.0, 'ramp': 0.0, 'inflow': 'symmetry', 'cut': 140.0, 'Yi': None, 'ds_nose': None, 'ds_max': 0.5, 'f': 400000.0, 'mf': 'Rn0.05_long', 'Rn': 0.05, 's0': 15.921000000000001, 's1': 240.0, 'key': ['obl', 0.05, 70.0, 32, 400.0]} in 110 s
+done {'psi': 70.0, 'n_az': 29, 'N': 100, 'c': 0.0, 'ramp': 0.0, 'inflow': 'symmetry', 'cut': 140.0, 'Yi': None, 'ds_nose': None, 'ds_max': 0.5, 'f': 400000.0, 'mf': 'Rn0.05_long', 'Rn': 0.05, 's0': 13.848, 's1': 240.0, 'key': ['obl', 0.05, 70.0, 29, 400.0]} in 111 s
+done {'psi': 70.0, 'n_az': 30, 'N': 100, 'c': 0.0, 'ramp': 0.0, 'inflow': 'symmetry', 'cut': 140.0, 'Yi': None, 'ds_nose': None, 'ds_max': 0.5, 'f': 400000.0, 'mf': 'Rn0.05_long', 'Rn': 0.05, 's0': 14.535, 's1': 240.0, 'key': ['obl', 0.05, 70.0, 30, 400.0]} in 111 s
+done {'psi': 70.0, 'n_az': 34, 'N': 100, 'c': 0.0, 'ramp': 0.0, 'inflow': 'symmetry', 'cut': 140.0, 'Yi': None, 'ds_nose': None, 'ds_max': 0.5, 'f': 400000.0, 'mf': 'Rn0.05_long', 'Rn': 0.05, 's0': 17.32, 's1': 240.0, 'key': ['obl', 0.05, 70.0, 34, 400.0]} in 108 s
           psi       n_az         s0      0.1     0.3     0.5       1       2       5      10      20      40      60      80     100     120     140     160     180     200     220     240
           0.0          0      0.004     4.27    2.22    1.69    1.46    1.64    1.99    2.19    2.52    3.71    5.08    7.92    17.3      59     230     608     812     798     722     626
          70.0          0      0.004     4.41    1.93    1.23   0.618   0.475   0.246  0.0723   0.015  0.0135 0.00644 0.00528  0.0165  0.0575   0.232   0.616   0.824   0.809   0.732   0.634
@@ -23,7 +33,17 @@
          70.0         20      7.873      nan     nan     nan     nan     nan     nan 8.87e-06  0.0219 0.00263  0.0159   0.031  0.0367   0.106    0.32   0.767    1.01   0.967   0.859   0.734
          70.0         21      8.514      nan     nan     nan     nan     nan     nan 4.2e-06  0.0166 0.00504   0.017  0.0256  0.0275  0.0819   0.244    0.58   0.763   0.729   0.646   0.551
          70.0         22      9.161      nan     nan     nan     nan     nan     nan 1.69e-05  0.0118 0.00628  0.0173  0.0201  0.0241   0.062   0.183   0.431   0.566    0.54   0.478   0.406
-Azimuthal RMS relative to the planar wave (Rn = 0.05 mm, 400 kHz, from the nose, forcing cut at 140-150 mm; modes n <= 22):
-   200 mm: planar 798, psi = 70: RMS 48.4, ratio 0.0607 (n = 0 only 0.0010; last mode / peak 4.0e-02)
-   220 mm: planar 722, psi = 70: RMS 43.7, ratio 0.0605 (n = 0 only 0.0010; last mode / peak 3.9e-02)
-   240 mm: planar 626, psi = 70: RMS 37.8, ratio 0.0603 (n = 0 only 0.0010; last mode / peak 3.8e-02)
+         70.0         23      9.815      nan     nan     nan     nan     nan     nan 5.83e-05 0.00849 0.00662  0.0164  0.0151  0.0251  0.0459   0.136   0.316   0.414   0.393   0.347   0.295
+         70.0         24     10.474      nan     nan     nan     nan     nan     nan     nan 0.00612  0.0068  0.0147   0.011  0.0267  0.0328   0.101    0.23   0.299   0.283    0.25   0.212
+         70.0         25     11.139      nan     nan     nan     nan     nan     nan     nan 0.00426 0.00683  0.0126 0.00827  0.0273  0.0213  0.0751   0.167   0.215   0.202   0.178    0.15
+         70.0         26      11.81      nan     nan     nan     nan     nan     nan     nan 0.00312 0.00611  0.0104 0.00727  0.0267  0.0111   0.055   0.119   0.153   0.143   0.125   0.106
+         70.0         27     12.485      nan     nan     nan     nan     nan     nan     nan 0.00234 0.00451 0.00853 0.00773  0.0253 0.00325  0.0393  0.0827   0.106  0.0993  0.0865  0.0726
+         70.0         28     13.164      nan     nan     nan     nan     nan     nan     nan 0.00228 0.00311 0.00696 0.00877  0.0235 0.00692  0.0278  0.0554   0.072  0.0673  0.0585  0.0488
+         70.0         29     13.848      nan     nan     nan     nan     nan     nan     nan 0.00111 0.00364 0.00585 0.00975  0.0218  0.0127  0.0198  0.0363  0.0479  0.0448   0.039  0.0327
+         70.0         30     14.535      nan     nan     nan     nan     nan     nan     nan 0.00132 0.00445  0.0052  0.0104  0.0202  0.0172  0.0143  0.0237   0.032  0.0299  0.0258  0.0219
+         70.0         32 15.921000000000001      nan     nan     nan     nan     nan     nan     nan 7.02e-05 0.00202 0.00467  0.0108  0.0177  0.0227 0.00687  0.0137   0.019  0.0169  0.0141  0.0116
+         70.0         34      17.32      nan     nan     nan     nan     nan     nan     nan 0.00011 0.00311 0.00437  0.0102  0.0158  0.0252 0.00424  0.0127  0.0144  0.0111 0.00985 0.00833
+Azimuthal RMS relative to the planar wave (Rn = 0.05 mm, 400 kHz, from the nose, forcing cut at 140-150 mm; modes n <= 34; hwt8):
+   200 mm: planar 798, psi = 70: RMS 48.4, ratio 0.0607 (n = 0 only 0.0010; last mode / peak 8.3e-04)
+   220 mm: planar 722, psi = 70: RMS 43.7, ratio 0.0605 (n = 0 only 0.0010; last mode / peak 8.1e-04)
+   240 mm: planar 626, psi = 70: RMS 37.8, ratio 0.0603 (n = 0 only 0.0010; last mode / peak 7.9e-04)
