@@ -1,0 +1,133 @@
+1. DATA AUDIT (done first): Re_tau, bulk Reynolds number and C_f, file header against the profile
+case   Re_tau hdr     grid  Re_b hdr 2Re_tau m   diff |   Cf hdr Cf profile | drag err: profile-consistent  header pair
+CH15A      215.57   216.90      6000      5922  -1.3% |  0.00608    0.00779 |                        +8.2%       +10.8%
+CH15B      499.59   499.59     15334     15147  -1.2% |  0.00499    0.00640 |                        +1.7%        +3.9%
+CH15C     1010.92  1010.92     34000     33532  -1.4% |  0.00418    0.00535 |                        +0.9%        +3.4%
+CH3        448.50   448.50      9760      9657  -1.1% |  0.00982    0.00700 |                       +11.4%       +13.5%
+P15A       229.06   229.06      6000      5897  -1.7% |  0.00873    0.00874 |                       +12.8%       +16.1%
+P15B       521.88   521.88     14600     14595  -0.0% |  0.00738    0.00738 |                        +0.0%        +0.1%
+P15C      1035.71  1035.71     31500     31490  -0.0% |  0.00621    0.00621 |                        -2.8%        -2.7%
+P3         511.00   511.34     10300     10271  -0.3% |        -    0.00775 |                       +15.7%       +16.3%
+  Columns are read correctly (rho T = 1 within 1.4%; the van Driest column is reproduced by integrating
+  sqrt(rho) dU+ to 0.04%; the channel total stress closes to within 1% in the outer layer).
+  Pipes: the profile reproduces the header C_f to 0.1%; P15B, P15C, P3 also reproduce the header Re_b
+  (0.0 to -0.3%). P15A's header Re_b = 6000 is nominal (profile and header C_f agree at Re_b = 5897).
+  Channels: the header C_f uses another normalisation (it is 0.587 x 8 (Re_tau/Re_b)^2 at both Mach
+  numbers) and is not used. The profile mass flux is 1.1-1.4% below the nominal Re_b at EVERY Re (the
+  near-wall total stress is also 2-3% below 1 - y/h at y+ 2-6, so the velocity column is slightly low).
+  CH15A's y+ column uses Re_tau = 216.9 against the header 215.6 (0.6%).
+  Effect: reading the channels with the header (Re_tau, Re_b) pair shifts their drag error by about +2.4
+  points at every Re (last column); the pipes do not move. The existing scripts use the profile-consistent
+  reading, kept here. Unlike the incompressible Re180 channel (Result 37), the audit finds no misread
+  that explains the low-Re error: the CH15A - CH15B gap (6.5 points) and the P15A - P15B gap (12.8
+  points) are the same under both readings.
+
+2. A PRIORI
+2a. The principle in semi-local form is exactly Trettel-Larsson-consistent: with S* = mu^ dU+/dy+ =
+    dU_TL/dy* and l* = l+ sqrt(rho^)/mu^ = kappa y* D(y* sqrt(tau)) tau^p, the momentum balance
+    (mu^ + rho^ l+^2 |S|) S = tau becomes (1 + l*^2 |S*|) S* = tau, the incompressible law. A velocity
+    transformation cannot be the missing ingredient; the question is where the DNS departs from TL.
+    U_TL at y* = 10, 20, 30, 50, 100 (DNS column 6 / model at the DNS Re_tau with DNS properties):
+    CH15A  Re*= 143  DNS  8.66 12.73 14.42 15.90 17.63   model  8.31 11.63 13.22 14.93 17.06
+    CH15B  Re*= 335  DNS  8.50 12.23 13.76 15.14 16.81   model  8.37 11.66 13.20 14.82 16.73
+    CH15C  Re*= 680  DNS  8.40 12.03 13.52 14.87 16.49   model  8.39 11.67 13.19 14.78 16.64
+    CH3    Re*= 143  DNS  8.72 12.91 14.61 16.08 17.76   model  8.34 11.66 13.25 14.96 17.09
+    P15A   Re*= 145  DNS  8.76 13.23 15.08 16.65 18.51   model  8.34 11.75 13.42 15.32 18.00
+    P15B   Re*= 337  DNS  8.47 12.21 13.76 15.17 16.94   model  8.38 11.71 13.28 14.96 17.04
+    P15C   Re*= 669  DNS  8.34 11.89 13.35 14.71 16.38   model  8.40 11.69 13.23 14.85 16.78
+    P3     Re*= 148  DNS  8.80 13.39 15.27 16.82 18.64   model  8.37 11.76 13.43 15.31 17.96
+    channel186      DNS U+  8.51 12.24 13.81 15.25 17.01
+    open_channel181 DNS U+  8.57 12.40 14.00 15.45 17.17
+    channel547      DNS U+  8.43 11.99 13.48 14.87 16.51
+    pipe496         DNS U+  8.51 12.13 13.64 15.05 16.81
+    pipe180         DNS U+  8.68 12.72 14.40 15.93 17.90
+    The model's buffer layer in TL units is nearly universal (U_TL(30) 13.2-13.4). The DNS at
+    Re_tau* ~ 145 is 1.2-1.8 above it at y* = 30; incompressible channel 186 is 0.6 above.
+
+2b. Model - DNS (U_TL) at y*/Re*_c = 0.2 (buffer/log) and 1.0 (centre), and the outer gain between them:
+    CH15A           -1.21  +0.11   gain +1.32
+    CH3             -1.37  -0.00   gain +1.37
+    CH15B           -0.18  +0.34   gain +0.52
+    P15A            -1.66  +0.88   gain +2.54
+    P3              -1.84  +0.76   gain +2.60
+    P15B            -0.04  +1.57   gain +1.61
+    channel186      -0.53  +0.52   gain +1.05
+    open_channel181 -0.74  +0.27   gain +1.01
+    channel547      +0.16  +0.36   gain +0.20
+    pipe496         +0.07  +1.36   gain +1.29
+    pipe180         -0.95  +1.32   gain +2.27
+    Result 37 suggested that the outer-layer compensation is absent in semi-local form. It is not: the
+    model's outer gain is as large in the supersonic cases (+1.3 in CH15A and CH3) as in the channel at
+    186 (+1.05). What differs is the buffer-layer deficit (-1.25 against -0.53), which the same outer
+    gain no longer pays back.
+
+2c. Damping constant fitted to each DNS mixing length over y* 5-30 (kappa, p, q frozen; DNS turbulent
+    stress from the mean balance, tau - mu^ dU+/dy+), against two candidate inputs:
+    p*  = d tau/d y*, the stress gradient per semi-local length (band mean)
+    -2 d(delta_s)/dy+, the growth of the local viscous length delta_s = mu^/sqrt(rho^ tau) (stress AND
+        property gradients; equal to p* in incompressible flow near the wall)
+    fitted on the 18 incompressible channel/open-channel/pipe profiles, x = p*: A = 26.36/(1 + 26.4 x), rms 0.51
+       supersonic (x, A predicted, A fitted): CH15A -0.0070  32.4  33.5; CH15B -0.0030  28.6  28.9; CH15C -0.0014  27.4  27.9; CH3 -0.0072  32.6  34.9; P15A -0.0070  32.3  37.0; P15B -0.0029  28.6  28.6; P15C -0.0015  27.4  26.5; P3 -0.0070  32.3  38.5
+    fitted on the 18 incompressible channel/open-channel/pipe profiles, x = -2 d delta_s/dy+: A = 26.42/(1 + 22.8 x), rms 0.51
+       supersonic (x, A predicted, A fitted): CH15A -0.0263  66.0  33.5; CH15B -0.0191  46.8  28.9; CH15C -0.0152  40.4  27.9; CH3 -0.0452   nan  34.9; P15A -0.0274  70.4  37.0; P15B -0.0196  47.7  28.6; P15C -0.0173  43.6  26.5; P3 -0.0483   nan  38.5
+    p* collapses the supersonic buffer layers onto the incompressible law for CH15B, CH15C, P15B, P15C and
+    (within 1) CH15A: most of the low-Re thickening is the ordinary stress-gradient effect, at the larger
+    semi-local gradient |p*| ~ 1/143 (property stretching included). The viscous-length-growth input
+    (the property-gradient / semi-local-Re-gradient idea) predicts A = 41-74 or a singular law: rejected.
+    Left over (A fitted - p* law): channel186 -1.1, pipe180 +1.3, CH15A +1.2, CH3 +2.4, P15A +4.7, P3 +6.2
+
+3. DRAG-MATCHING DAMPING CONSTANT: the uniform A that zeroes each case's drag error (same solver for all,
+   step A for the supersonic cases). This is the drag-relevant buffer thickness, outer layer included.
+   channel186      A_needed 25.88
+   open_channel181 A_needed 26.65
+   channel547      A_needed 25.05
+   pipe180         A_needed 28.16
+   pipe496         A_needed 25.34
+   case    Re*  M_tau A_needed  incompressible ref  excess excess/M_tau
+   CH15A   143  0.080    29.01      channel186 25.88  +3.13           39
+   CH15B   335  0.073    25.99      channel547 25.05  +0.94           13
+   CH15C   680  0.067    25.64      channel547 25.05  +0.59            9
+   CH3     143  0.113    30.27      channel186 25.88  +4.39           39
+   P15A    145  0.084    31.71         pipe180 28.16  +3.55           42
+   P15B    337  0.077    25.22         pipe496 25.34  -0.11           -1
+   P15C    669  0.071    23.84         pipe496 25.34  -1.50          -21
+   P3      148  0.117    32.72         pipe180 28.16  +4.56           39
+   - Pipe minus channel at Re ~ 145-186 is the same in incompressible and supersonic flow (~+2.5): it is
+     the incompressible pipe's own low-Re offset (pipe 180: +5.8%), not compressibility.
+   - At Re* ~ 145 the supersonic excess over the incompressible reference is the same in channel and pipe
+     and proportional to M_tau (excess/M_tau ~ 40 at M_b 1.5 and 3). CH15A and CH3 have the same Re* and
+     the same p*, so the excess is not a pure Re* or stress-gradient effect.
+   - At Re* >= 335 the excess is ~0: an Re-independent M_tau shift (Hasan et al.) is not what the drag needs.
+   - So the excess behaves as M_tau x |p*|: intrinsic compressibility acting on the stress-gradient
+     thickening of the buffer layer. This fixes the form of the pre-registered rule (header).
+
+4. DESIGNATED CASE CH15A (step A): B_M = 233.1  (model M_tau 0.0802, DNS 0.0802)
+
+5. HELD OUT (B_M frozen): supersonic channels and pipes, C_f error at the DNS Re_b
+case    Re* | step A: base    rule   Hasan | step B: base    rule   Hasan | T_c/T_w DNS   base   rule
+CH15A   143 |   +8.2%   -0.0%   +3.0%    |   +8.0%   +0.1%   +2.9%     |       1.387  1.388  1.390 (designated)
+CH15B   335 |   +1.7%   -1.1%   -2.5%    |   +1.5%   -1.2%   -2.7%     |       1.372  1.373  1.373
+CH15C   680 |   +0.9%   -0.3%   -2.7%    |   +0.6%   -0.5%   -3.0%     |       1.368  1.368  1.368
+CH3     143 |  +11.4%   -1.6%   +3.6%    |  +10.0%   -2.2%   +2.6%     |       2.570  2.584  2.601
+P15A    145 |  +12.8%   +4.5%   +7.3%    |  +12.3%   +4.4%   +7.0%     |       1.434  1.434  1.438
+P15B    337 |   +0.0%   -2.8%   -4.3%    |   -0.4%   -3.1%   -4.7%     |       1.414  1.400  1.400
+P15C    669 |   -2.8%   -4.0%   -6.4%    |   -3.3%   -4.4%   -6.9%     |       1.413  1.386  1.386
+P3      148 |  +15.7%   +2.9%   +7.6%    |  +13.6%   +1.9%   +6.1%     |       2.804  2.787  2.827
+   base  : held-out low Re*  A +11.4..+15.7%  B +10.0..+13.6%;   Re* >= 335  A -2.8..+1.7%  B -3.3..+1.5%
+   rule  : held-out low Re*  A -1.6..+4.5%  B -2.2..+4.4%;   Re* >= 335  A -4.0..-0.3%  B -4.4..-0.5%
+   Hasan : held-out low Re*  A +3.6..+7.6%  B +2.6..+7.0%;   Re* >= 335  A -6.4..-2.5%  B -6.9..-2.7%
+
+6. HELD OUT, BLIND: supersonic square ducts (Modesti, Pirozzoli & Grasso 2019), as validation/turbmom_supersonic_duct.py
+case  Re*_tau DNS | C_f err: base    rule   Hasan | model M_tau | n
+D15A          228 |         +9.3%   -0.6%   +4.3% |      0.0817 | 100
+D15A          228 |         +9.3%   -0.6%   +4.3% |      0.0817 | 140
+D15B          507 |         -6.9%  -10.8%  -10.8% |      0.0735 | 100
+D15B          507 |         -6.9%  -10.9%  -10.8% |      0.0735 | 140
+D3            483 |        +10.6%   -5.6%   +3.6% |      0.1112 | 100
+D3            483 |        +10.6%   -5.7%   +3.5% |      0.1112 | 140
+   Reference: the duct's isotropic-eddy-viscosity ceiling is about -7% (Results 19, 27).
+
+7. INCOMPRESSIBLE SCORECARD: M_tau = 0, so the rule is inactive by construction. Check: the variable-property
+   solver with rho = mu = 1 and the rule switched on (M_b = 0) reproduces the default exactly:
+   largest relative change in C_f over 17 channel, open-channel and pipe profiles: 0.0e+00
+   Couette, boundary layers and every other incompressible flow: unchanged (M_tau = 0; principle.py untouched).

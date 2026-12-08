@@ -12,6 +12,10 @@ tau = laminar stress field under the same forcing (constant-property Poisson sol
 incompressible duct), normalised by its value at the foot point on the nearest wall.
 rho^ = 1/T^ (uniform pressure), mu^ = T^^omega. Re*_tau is iterated to match the mass-flux
 Reynolds number Re_b = 2 Re*_tau <rho^ U+>.
+
+Optional (off by default, Result 42), const={"BM": value}: A -> A / (1 + BM M_tau p*) for p* < 0, with
+p* = (d tau/d n+)/(d n*/d n+) along the normal n of the nearest wall (n* = n sqrt(rho^)/mu^) and
+M_tau = M_b/u_b+ of the previous iterate, as in compressible.py.
 """
 from __future__ import annotations
 
@@ -19,7 +23,7 @@ import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as spla
 
-from .principle import CONST
+from .principle import CONST, damping_A
 from .duct import grid, _gradmag
 
 
@@ -51,6 +55,7 @@ def solve(Re_b, M_b, Re0, n=100, Pr=0.71, Prt=0.9, omega=0.683, gamma=1.4, iters
     Re = Re0
     T = np.ones((n, n)); nut = np.zeros((n, n))
     near_bottom = None
+    Mt = 0.0
     for it in range(iters):
         x = eta * Re
         rho = 1 / T; mu = T ** omega
@@ -65,7 +70,13 @@ def solve(Re_b, M_b, Re0, n=100, Pr=0.71, Prt=0.9, omega=0.683, gamma=1.4, iters
             tau = np.maximum(tlam / tlf, 1e-12)
         d = np.where(near_bottom, Y, Z) * Re
         ys = d * np.sqrt(rho) / mu
-        l = k["kappa"] * d * (1 - np.exp(-ys * np.sqrt(tlam) / k["A"])) * tau ** k["p"]
+        Aeff = k["A"]
+        if k.get("BM") and Mt:
+            # optional (Result 42): p* along the normal of the nearest wall (y for the bottom wall, z for the side wall)
+            dn = lambda f: np.where(near_bottom, np.gradient(f, x, axis=0), np.gradient(f, x, axis=1))
+            pst = dn(tau) / np.maximum(dn(ys), 1e-12)
+            Aeff = damping_A(k["A"], k["BM"] * Mt, pst)
+        l = k["kappa"] * d * (1 - np.exp(-ys * np.sqrt(tlam) / Aeff)) * tau ** k["p"]
         nut_new = rho * l**2 * g
         w = vol[:, None] * vol[None, :]
         m = (rho * U * w).sum() / w.sum(); rb = (rho * w).sum() / w.sum(); ub = m / rb
