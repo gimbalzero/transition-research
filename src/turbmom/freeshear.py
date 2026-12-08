@@ -465,6 +465,9 @@ def mixing_layer_history(hist="nu", lam=LAM_LAG_BL, r=0.6, kappa=KAPPA, c=C_EDGE
             sub = np.where(cvel > 0, -g * cvel / h, 0.0)
             sup = np.where(cvel < 0, g * cvel / h, 0.0)
             A[0, 1:] = sup[:-1]; A[2, :-1] = sub[1:]
+            empty = di <= 1e-300                             # outside the layer: no shear, no length
+            A[1] = np.where(empty, 1.0, A[1]); rhs = np.where(empty, 0.0, rhs)
+            A[0, 1:] = np.where(empty[:-1], 0.0, A[0, 1:]); A[2, :-1] = np.where(empty[1:], 0.0, A[2, :-1])
             A[1, 0] = 1; A[0, 1] = 0; rhs[0] = 0.0
             A[1, -1] = 1; A[2, -2] = 0; rhs[-1] = 0.0
             Q = np.maximum(solve_banded((1, 1), A, rhs), 0.0)

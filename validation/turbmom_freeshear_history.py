@@ -65,6 +65,23 @@ def err(name, S):
     return 0.0 if lo <= S <= hi else 100 * (S / hi - 1 if S > hi else S / lo - 1)
 
 
+import os, pickle, hashlib  # noqa: E402
+_CACHE = os.environ.get("TURBMOM_CACHE")            # optional: directory to keep finished solves
+
+
+def cached(fn):
+    def w(a):
+        if not _CACHE:
+            return fn(a)
+        k = Path(_CACHE) / (fn.__name__ + hashlib.md5(repr(a).encode()).hexdigest() + ".pkl")
+        if k.exists():
+            return pickle.loads(k.read_bytes())
+        out = fn(a); k.parent.mkdir(parents=True, exist_ok=True); k.write_bytes(pickle.dumps(out))
+        return out
+    w.__name__ = w.__qualname__ = fn.__name__
+    return w
+
+
 def job_sym(a):
     hist, lam, kind, q, Re = a
     r = symmetric_history(kind, hist, lam, q=q, Re=Re)
@@ -73,11 +90,17 @@ def job_sym(a):
                    spread=r["S_spread"])
 
 
+job_sym = cached(job_sym)
+
+
 def job_ml(a):
     hist, lam, rr, Re = a
     m = mixing_layer_history(hist, lam, rr, Re=Re)
     Rm = np.nanmedian(m["R"][np.abs(m["eta"]) < 0.25 * m["eta"].max() * (1 - rr) / (1 + rr) / 0.43])
     return a, dict(S=m["S"], conv=m["converged"], Rmid=float(Rm))
+
+
+job_ml = cached(job_ml)
 
 
 def job_wj(a):
@@ -94,6 +117,9 @@ def job_wj(a):
     ok = bool(np.all(np.diff(M[5:]) < 1e-3 * M[5:-1]))
     return a, dict(S=float(np.polyfit(x[k], yh[k], 1)[0]), ym=h[-1]["ym"] / h[-1]["yh"], ok=ok,
                    cf=h[-1]["cf"], msg="")
+
+
+job_wj = cached(job_wj)
 
 
 def calibrate(hist):
