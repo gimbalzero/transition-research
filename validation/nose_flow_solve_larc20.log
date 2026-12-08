@@ -10,3 +10,4 @@
   it   30 order 2 res 1.589e+00 (1.32e-02) cfl 13.3 lim 0.000  t 212s
   it   35 order 2 res 1.815e+00 (1.51e-02) cfl 21.3 lim 0.000  t 248s
   it   40 order 2 res 1.349e+00 (1.12e-02) cfl 61 lim 0.000  t 280s
+  it   45 order 2 res 4.647e-01 (3.87e-03) cfl 152 lim 0.006  t 316s
