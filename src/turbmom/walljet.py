@@ -77,7 +77,7 @@ def _history_update(y, u, uo, v, dx, nut_eq, qo, nut_cur, history):
     the principle's equilibrium along the mean flow,  u dq/dx + v dq/dy = (q_eq - q)/T,
     T = lam l_eq / u_T  (no transverse diffusion; local wherever u = 0, e.g. at the wall).
       ('nu', lam):    q = nu_t, u_T = sqrt(tau), tau = (1 + nu_t)|du/dy|   (Result 14, bl.py 'lag')
-      ('sigma', lam): q = sigma, q_eq = nu_eq |du/dy|, u_T = sqrt(sigma), nu_t = l_eq sqrt(sigma)
+      ('sigma', lam): q = sigma, q_eq = nu_eq |du/dy|, u_T = sqrt(sigma + |du/dy|), nu_t = l_eq sqrt(sigma)
     qo: q at the previous station. Returns (nu_t, q)."""
     kind, lam = history
     S = np.abs(np.gradient(u, y))
@@ -87,7 +87,7 @@ def _history_update(y, u, uo, v, dx, nut_eq, qo, nut_cur, history):
         uT = np.sqrt(np.clip((1.0 + nut_cur) * S, 1e-12, None))
     else:
         qeq = nut_eq * S
-        uT = np.sqrt(np.maximum(qo, 1e-12))
+        uT = np.sqrt(qo + S)                      # molecular seed (nu = 1), as (1 + nu_t) S
     T = lam * np.maximum(leq, 1e-30) / uT
     dq = np.zeros(len(y)); dm = np.diff(qo)
     dq[1:-1] = np.where(v[1:-1] > 0, dm[:-1] / np.diff(y)[:-1], dm[1:] / np.diff(y)[1:])

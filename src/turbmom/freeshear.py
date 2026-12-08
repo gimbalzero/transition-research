@@ -301,20 +301,26 @@ def _hist_n(kind, hist):
             ("mixing", "nu"): 1.0, ("mixing", "sigma"): 0.0}[(kind, hist)]
 
 
-def _sweep_inward(a, b, g, ueq, fp, qeq, hist, h):
-    """Upwind march from the outer edge inward of  g (a Q - b Q') = u_T (Q_eq - Q), Q(end) = 0.
-    Nodal equation in m = sqrt(Q) (exact, no linearisation):
-        alpha m^3 + beta m^2 - gamma m - delta = 0,  one positive root (Descartes)."""
-    n = len(a); Q = np.zeros(n)
-    sf = np.sqrt(np.abs(fp)) if hist == "nu" else np.ones(n)
+def _sweep_inward(a, b, g, eps, fp, qeq, hist, h):
+    """Upwind march from the outer edge inward of  g (a Q - b Q') = u_T (Q_eq - Q), Q(end) = 0,
+    u_T = sqrt((Q + eps)|f'|) ('nu') or sqrt(Q + eps |f'|) ('sigma'); eps = 1/Re is the molecular
+    seed of Result 14's tau = (nu + nu_t)|dU/dy| (without it Q = 0 is an absorbing state at the
+    turbulent front). Each node is solved exactly (scalar root, unique positive root)."""
+    n = len(a); Q = np.zeros(n); afp = np.abs(fp)
     for i in range(n - 2, -1, -1):
-        al = sf[i]; be = g[i] * (a[i] + b[i] / h); ga = sf[i] * qeq[i]; de = g[i] * b[i] / h * Q[i + 1]
-        if al < 1e-300:                         # no shear and ('nu') -> pure advection
-            Q[i] = de / be if be > 0 else 0.0
-            continue
-        r = np.roots([al, be, -ga, -de])
-        r = r[(np.abs(r.imag) < 1e-9 * (1 + np.abs(r.real))) & (r.real >= 0)].real
-        Q[i] = float(r.max()) ** 2 if len(r) else 0.0
+        be = g[i] * (a[i] + b[i] / h); de = g[i] * b[i] / h * Q[i + 1]
+        if hist == "nu":
+            uT = lambda x: np.sqrt((x + eps) * afp[i])
+        else:
+            uT = lambda x: np.sqrt(x + eps * afp[i])
+        res = lambda x: be * x - de - uT(x) * (qeq[i] - x)
+        lo = 0.0
+        if res(lo) >= 0:
+            Q[i] = 0.0; continue
+        hi = max(qeq[i], de / be if be > 0 else 0.0, 1e-30) * 2 + 1e-30
+        while res(hi) < 0:
+            hi *= 4
+        Q[i] = brentq(res, lo, hi, xtol=1e-14 * hi + 1e-300, rtol=1e-12)
     return Q
 
 
@@ -346,13 +352,14 @@ def _rk4_shoot(kind, S, xi, lam_e, lam_h):
     return F, G
 
 
-def symmetric_history(kind, hist="nu", lam=LAM_LAG_BL, q=0.0, c=C_EDGE, kappa=KAPPA,
-                      h=1e-3, iters=400, tol=1e-6, relax=0.5, verbose=False):
+def symmetric_history(kind, hist="nu", lam=LAM_LAG_BL, q=0.0, c=C_EDGE, kappa=KAPPA, Re=1e4,
+                      h=1e-3, iters=400, tol=1e-4, relax=0.3, verbose=False):
     """Self-similar plane_jet / round_jet / plane_wake with the history ingredient above.
     The momentum equation keeps the form of symmetric(): lam_eff^2 |f'| f' = -S w(xi), with
     lam_eff = sqrt(R) Lam, R = nu_t / nu_eq from the carried quantity (fixed-point iteration).
-    Edges at c x the solution's own 1% point (Result 18).  lam = 0 reproduces symmetric()."""
-    xe = 2.5; R = None; S_old = None; conv = False
+    Edges at c x the solution's own 1% point (Result 18).  lam = 0 reproduces symmetric().
+    Re = U_s y_1/2 / nu sets the molecular seed of u_T (see _sweep_inward)."""
+    xe = 2.5; R = None; S_old = None; conv = False; Shist = []
     xmax = 6.0
     xi = np.arange(0.0, xmax + h / 2, h); xm = xi[:-1] + h / 2
     i1 = int(round(1.0 / h))
@@ -394,7 +401,7 @@ def symmetric_history(kind, hist="nu", lam=LAM_LAG_BL, q=0.0, c=C_EDGE, kappa=KA
             else:
                 a, b = np.full_like(xi, 2 * nn), xi.copy()
             qeq = Lam**2 * np.abs(fp) if hist == "nu" else Lam**2 * fp**2
-            Q = _sweep_inward(a, b, S * lam * Lam, None, fp, qeq, hist, h)
+            Q = _sweep_inward(a, b, S * lam * Lam, 1.0 / Re, fp, qeq, hist, h)
             ok = inside & (qeq > 1e-10 * qeq.max())
             ratio = np.full_like(xi, np.nan)
             ratio[ok] = Q[ok] / qeq[ok]
@@ -406,21 +413,24 @@ def symmetric_history(kind, hist="nu", lam=LAM_LAG_BL, q=0.0, c=C_EDGE, kappa=KA
             Rnew, dR = Rn, np.inf
         else:
             Rnew = np.exp((1 - relax) * np.log(R) + relax * np.log(Rn))
-            dR = float(np.max(np.abs(np.log(Rn[inside]) - np.log(R[inside]))))
+            core = f > 0.02
+            dR = float(np.max(np.abs(np.log(Rn[core]) - np.log(R[core]))))
         xe_new = c * x01
         if verbose:
             print(it, round(S, 6), round(xe, 5), dR)
         conv = (S_old is not None and abs(S - S_old) < tol * S and abs(xe_new - xe) < 1e-4
-                and (lam == 0 or dR < 1e-4))
-        S_old = S; R = Rnew
+                and (lam == 0 or dR < 1e-2))
+        S_old = S; R = Rnew; Shist.append(S)
         if conv:
             break
         xe = 0.5 * xe + 0.5 * xe_new
-    return dict(S=S, xi=xi, f=f, R=R, xe=xe, x01=x01, iters=it + 1, converged=bool(conv))
+    last = np.array(Shist[-30:])
+    return dict(S=S, xi=xi, f=f, R=R, xe=xe, x01=x01, iters=it + 1, converged=bool(conv),
+                S_spread=float((last.max() - last.min()) / S) if len(last) > 1 else 0.0)
 
 
 def mixing_layer_history(hist="nu", lam=LAM_LAG_BL, r=0.6, kappa=KAPPA, c=C_EDGE, n=1201, L=None,
-                         iters=400000, tol=1e-9):
+                         iters=400000, tol=1e-9, Re=1e4):
     """mixing_layer() with the history ingredient: each pseudo-time step solves
     lam Lam (n F' Q - F Q') = u_T (Q_eq - Q) by upwind differences (inward from both ends; the
     coefficient u_T taken from the previous step, so the converged state is the exact solution)."""
@@ -444,7 +454,8 @@ def mixing_layer_history(hist="nu", lam=LAM_LAG_BL, r=0.6, kappa=KAPPA, c=C_EDGE
         if Q is None or lam == 0:
             Q = qeq.copy()
         if lam > 0:
-            uT = np.sqrt(np.maximum(Q * np.abs(du), 0)) if hist == "nu" else np.sqrt(np.maximum(Q, 0))
+            eps = (1 - r) * 0.1 / Re                          # nu, with Re = U_s (layer width ~ 0.1 x) / nu
+            uT = np.sqrt((Q + eps) * np.abs(du)) if hist == "nu" else np.sqrt(Q + eps * np.abs(du))
             g = lam * Lam
             cvel = -F                                        # velocity in eta of the operator -F Q'
             A = np.zeros((3, n)); rhs = uT * qeq

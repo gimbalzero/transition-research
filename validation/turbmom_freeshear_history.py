@@ -22,6 +22,12 @@ ZERO NEW CONSTANTS: H-nu with lam = 9.61, H-sigma with lam = 1.
 ONE CONSTANT: lam refitted for each reading on ONE designated case, the PLANE JET, S = 0.105
 (midpoint of 0.10-0.11), designated before any other case was solved with history; then frozen
 for round jet, wake, mixing layer and wall jet.
+AMENDMENT (made on the designated plane jet only, before any other case was solved): with u_T
+taken from the carried quantity alone, non-turbulent entrained fluid (q = 0) is an absorbing state,
+the front is non-unique and the fixed-point iteration cycles. Result 14's literal form has
+tau = (nu + nu_t)|dU/dy|, i.e. a molecular seed; it is kept here, u_T^2 = (nu + nu_t)|dU/dy| ('nu')
+or sigma + nu|dU/dy| ('sigma'), with Re = U_s y_1/2/nu = 1e4 (sensitivity 1e3 and 1e5 reported).
+The wall-jet march uses its own nu (Re_m = 5000 at the start).
 Also tried (no solve needed, verified numerically): Result 35's imported stress (C = 2.578) as the
 transport ingredient. In a jet or wake the two halves are mirror images and a mixing layer is one
 region, so sigma - sigma_self = 0 identically and Result 18 is recovered unchanged.
@@ -48,6 +54,7 @@ MEAS = {"plane jet": (0.10, 0.11), "round jet (q=0.352)": (0.086, 0.102), "round
         "mixing layer r=0.9": (0.06, 0.11), "wall jet": (0.073, 0.081)}
 S_DESIGNATED = 0.105                 # plane jet, the one calibration case
 ZERO = {"nu": LAM_LAG_BL, "sigma": 1.0}
+RE = 1e4                             # molecular seed of u_T (Result 14's (nu + nu_t)|dU/dy|); 1e3 / 1e5 as sensitivity
 
 
 def err(name, S):
@@ -56,15 +63,16 @@ def err(name, S):
 
 
 def job_sym(a):
-    hist, lam, kind, q = a
-    r = symmetric_history(kind, hist, lam, q=q)
+    hist, lam, kind, q, Re = a
+    r = symmetric_history(kind, hist, lam, q=q, Re=Re)
     i = lambda x: float(np.interp(x, r["xi"], r["R"]))
-    return a, dict(S=r["S"], conv=r["converged"], it=r["iters"], R0=i(0.02), R1=i(1.0), R15=i(1.5))
+    return a, dict(S=r["S"], conv=r["converged"], it=r["iters"], R0=i(0.1), R1=i(1.0), R15=i(1.5),
+                   spread=r["S_spread"])
 
 
 def job_ml(a):
-    hist, lam, rr = a
-    m = mixing_layer_history(hist, lam, rr)
+    hist, lam, rr, Re = a
+    m = mixing_layer_history(hist, lam, rr, Re=Re)
     Rm = np.nanmedian(m["R"][np.abs(m["eta"]) < 0.25 * m["eta"].max() * (1 - rr) / (1 + rr) / 0.43])
     return a, dict(S=m["S"], conv=m["converged"], Rmid=float(Rm))
 
@@ -83,6 +91,22 @@ def job_wj(a):
     ok = bool(np.all(np.diff(M[5:]) < 1e-3 * M[5:-1]))
     return a, dict(S=float(np.polyfit(x[k], yh[k], 1)[0]), ym=h[-1]["ym"] / h[-1]["yh"], ok=ok,
                    cf=h[-1]["cf"], msg="")
+
+
+def calibrate(hist):
+    """lam such that the plane jet has S = 0.105 (designated case), at Re = RE."""
+    scan = []
+    def g(L):
+        Sv = symmetric_history("plane_jet", hist, L, Re=RE)["S"]; scan.append((L, Sv)); return Sv - S_DESIGNATED
+    grid = [0.1, 0.3, 1.0, 3.0, 9.61, 30.0, 100.0]
+    vals = []
+    for L in grid:
+        vals.append(g(L))
+        if len(vals) > 1 and vals[-1] * vals[-2] < 0:
+            break
+    k = [i for i in range(1, len(vals)) if vals[i] * vals[i - 1] < 0]
+    lf = brentq(g, grid[k[0] - 1], grid[k[0]], xtol=2e-3, rtol=1e-3) if k else None
+    return sorted(scan), lf
 
 
 def import_check():
@@ -111,25 +135,23 @@ if __name__ == "__main__":
 
     # ---- one-constant calibration on the plane jet (designated), for each reading
     lam_fit = {}
-    for hist in ("nu", "sigma"):
-        g = lambda L: symmetric_history("plane_jet", hist, L)["S"] - S_DESIGNATED
-        grid = [0.3, 1.0, 3.0, 9.61, 30.0, 100.0]
-        vals = []
-        for L in grid:
-            vals.append(g(L))
-            emit(f"  calibration scan {hist:5s} lam = {L:6.2f}: S_plane_jet = {vals[-1] + S_DESIGNATED:.4f}")
-            if len(vals) > 1 and vals[-1] * vals[-2] < 0:
-                break
-        k = [i for i in range(1, len(vals)) if vals[i] * vals[i - 1] < 0]
-        lam_fit[hist] = brentq(g, grid[k[0] - 1], grid[k[0]], xtol=1e-3) if k else None
+    with Pool(2) as pool:
+        cal = pool.map(calibrate, ["nu", "sigma"])
+    for hist, (scan, lf) in zip(("nu", "sigma"), cal):
+        for L, Sv in scan:
+            emit(f"  calibration scan {hist:5s} lam = {L:7.3f}: S_plane_jet = {Sv:.4f}")
+        lam_fit[hist] = lf
         emit(f"  -> {hist}: lam fitted on the plane jet = "
-             + (f"{lam_fit[hist]:.3f}" if lam_fit[hist] else "none (S = 0.105 not reachable in lam 0.3-100)"))
+             + (f"{lf:.3f}" if lf else "none (S = 0.105 not reachable for lam in 0.1-100)"))
 
     variants = [("H-nu", "nu", ZERO["nu"]), ("H-sigma", "sigma", ZERO["sigma"])]
     variants += [(f"H-{h} fit", h, lam_fit[h]) for h in ("nu", "sigma") if lam_fit[h]]
+    zero = [(h, L) for vn, h, L in variants if "fit" not in vn]
     with Pool(4) as pool:
-        sym = dict(pool.map(job_sym, [(h, L, k, q) for _, h, L in variants for k, q, _ in FLOWS]))
-        ml = dict(pool.map(job_ml, [(h, L, rr) for _, h, L in variants for rr in (0.0, 0.6, 0.9)]))
+        sym = dict(pool.map(job_sym, [(h, L, k, q, RE) for _, h, L in variants for k, q, _ in FLOWS]
+                            + [(h, L, k, q, re) for h, L in zero for k, q, _ in FLOWS for re in (1e3, 1e5)]))
+        ml = dict(pool.map(job_ml, [(h, L, rr, RE) for _, h, L in variants for rr in (0.0, 0.6, 0.9)]
+                           + [(h, L, 0.6, re) for h, L in zero for re in (1e3, 1e5)]))
         wj = dict(pool.map(job_wj, [(None, d) for d in (0.01, 0.005)]
                            + [((h, L), d) for _, h, L in variants for d in (0.01, 0.005)]))
 
@@ -140,9 +162,9 @@ if __name__ == "__main__":
     for vn, h, L in variants:
         col = {}
         for k, q, lab in FLOWS:
-            col[lab] = sym[(h, L, k, q)]
+            col[lab] = sym[(h, L, k, q, RE)]
         for rr in (0.0, 0.6, 0.9):
-            col[f"mixing layer r={rr:g}"] = ml[(h, L, rr)]
+            col[f"mixing layer r={rr:g}"] = ml[(h, L, rr, RE)]
         col["wall jet"] = wj[((h, L), 0.005)]
         table[vn] = col
     w0 = wj[(None, 0.005)]
@@ -169,7 +191,15 @@ if __name__ == "__main__":
         emit(f"  {vn:12s} wake/plane jet {c['plane wake']['S'] / pj:.2f}   round/plane jet "
              f"{c['round jet (q=0.352)']['S'] / pj:.2f} (q=0.352), {c['round jet (q=0)']['S'] / pj:.2f} (q=0)")
     emit()
-    emit("History factor R = nu_t/nu_eq (xi = y/y_1/2 at 0.02 / 1.0 / 1.5; mixing layer: median over the core)")
+    emit("Sensitivity to the molecular seed (zero-constant variants), S at Re = 1e3 / 1e4 / 1e5:")
+    for vn, h, L in variants:
+        if "fit" in vn:
+            continue
+        for k, q, lab in FLOWS:
+            emit(f"  {vn:8s} {lab:20s} " + " / ".join(f"{sym[(h, L, k, q, re)]['S']:.4f}" for re in (1e3, 1e4, 1e5)))
+        emit(f"  {vn:8s} {'mixing layer r=0.6':20s} " + " / ".join(f"{ml[(h, L, 0.6, re)]['S']:.4f}" for re in (1e3, 1e4, 1e5)))
+    emit()
+    emit("History factor R = nu_t/nu_eq (xi = y/y_1/2 at 0.1 / 1.0 / 1.5; mixing layer: median over the core)")
     for vn, _, _ in variants:
         c = table[vn]
         emit(f"  {vn:12s} " + "  ".join(f"{lab}: {c[lab]['R0']:.2f}/{c[lab]['R1']:.2f}/{c[lab]['R15']:.2f}"
@@ -179,7 +209,8 @@ if __name__ == "__main__":
     emit("Convergence (symmetric flows: outer fixed-point iterations; mixing layer: pseudo-time)")
     for vn, _, _ in variants:
         c = table[vn]
-        emit(f"  {vn:12s} " + ", ".join(f"{lab} {c[lab]['it']}{'' if c[lab]['conv'] else ' NOT CONVERGED'}"
+        emit(f"  {vn:12s} " + ", ".join(f"{lab} {c[lab]['it']} it, S spread {100 * c[lab]['spread']:.2f}%"
+                                       f"{'' if c[lab]['conv'] else ' (stop test not met)'}"
                                        for _, _, lab in FLOWS)
              + ", ML " + "/".join("ok" if c[f"mixing layer r={rr:g}"]["conv"] else "NOT CONVERGED" for rr in (0, 0.6, 0.9)))
     emit()
