@@ -2,6 +2,26 @@
 
 **Goal.** Find a physical principle that predicts how turbulent eddies carry momentum from the geometry, the fluid properties and the forcing. It should predict the mean velocity profile and the wall drag at new Reynolds numbers and in new geometries, with no retuning. Start with channel flow, then test pipe, Couette and boundary layers, then jets. State where it stops being reliable.
 
+## Current state (read this first)
+
+**The principle in code:** `src/turbmom/principle.py`, with one set of constants. The full scorecard is `validation/turbmom_scorecard.log`, and the adverse-pressure-gradient boundary layers are in `validation/turbmom_apg_bl_localdamp.log`.
+
+    l+ = κ y+ (1 − e^(−y+√τ/A)) · min( τ^p (r/R)^q ,  1 − y/(c δ_edge) ),   ν_t+ = l+² |dU+/dy+|
+
+Constants: κ = 0.401, A = 25.2, p = 0.639 (channel); q = 0.35 (one pipe case); c = 1.12 (one boundary-layer station).
+
+| Flow (Re range) | Drag error, constants frozen |
+|---|---|
+| Channel 550–4179 | −1.7% to +0.6% |
+| Open channel 541–6010 | +0.4% to +1.5% |
+| Pipe 496–12055 | +0.1% to +1.9% |
+| Couette 170–1975 | −2.7% to −7.0% |
+| Zero-pressure-gradient boundary layer, Re_θ 1007–4061 (marched) | −5.2% to +1.4% |
+| Adverse-pressure-gradient boundary layers, β up to 4.5 (marched, x ≥ 1200) | −6.2% to +6.5% (SA: −10% to +0.3%) |
+| Re_τ ≈ 180 channel / open channel | +10% / +3.5% |
+
+**Not yet tested:** jets and free shear flows (data needed), ducts, curvature between channel and pipe (annulus), and rough walls.
+
 ## Framing
 
 For a fully developed parallel flow, the mean momentum balance gives one exact equation:

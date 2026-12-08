@@ -1,0 +1,29 @@
+constants: kappa=0.401, A=25.2, p=0.639, q=0.3524, c=1.118
+roles: kappa, A, p <- channel Re_tau 550-4179; q <- pipe 1132; c <- ZPG BL Re_theta 2001 (a-priori)
+
+flow               drag err  U_rms
+channel180           +10.3%   0.32
+channel550            -1.7%   0.14
+channel934            +0.2%   0.15
+channel2000           +0.6%   0.14
+channel4179           -0.5%   0.12
+couette170            -3.5%   0.20
+couette258            -3.9%   0.23
+couette509            -7.0%   0.30
+couette989            -6.3%   0.31
+couette1033           -5.5%   0.27
+couette1975           -2.7%   0.18
+open_channel181       +3.5%   0.38
+open_channel541       +1.0%   0.16
+open_channel994       +1.5%   0.18
+open_channel1996      +1.4%   0.19
+open_channel3009      +0.4%   0.18
+open_channel6010      +1.1%   0.19
+pipe496               +0.1%   0.29
+pipe1132              +1.4%   0.28
+pipe1972              +1.9%   0.33
+pipe3027              +1.4%   0.31
+pipe6008              +1.4%   0.35
+pipe12055             +0.8%   0.30
+ZPG boundary layer (marched from Re_theta 677): 1007:-5.2% 1421:-4.0% 2001:-2.0% 2537:-0.7% 3032:+0.0% 3274:+0.6% 3626:+0.8% 3969:+1.3% 4061:+1.4%
+APG boundary layers: see validation/turbmom_apg_bl_localdamp.log (same constants)

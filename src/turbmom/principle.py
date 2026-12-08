@@ -1,0 +1,40 @@
+"""The working principle for turbulent momentum transport in wall-bounded flows (living;
+see reports/Turbulent momentum transport plan.md, Results 2-16).
+
+    l+ = kappa y+ (1 - exp(-y+ sqrt(tau)/A)) * min( tau^p (r/R)^q ,  1 - y/(c delta_edge) )
+    nu_t+ = l+^2 |dU+/dy+|
+
+  y+       distance from the (nearest) wall in wall units
+  tau      local total shear stress / wall shear stress (set by the forcing in parallel flows)
+  r/R      transverse curvature (pipe: 1 - y/R; planar flows: 1)
+  delta_edge  height of the turbulent/non-turbulent edge (external flows only; none in
+           channels, pipes, Couette, open channels)
+
+Constants: kappa, A, p fitted on channel flow (Re_tau 550-4179) with s = 1/2 damping;
+q fitted on one pipe case; c on one zero-pressure-gradient boundary-layer station.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+CONST = dict(kappa=0.401, A=25.2, p=0.639, q=None, c=1.118)
+
+
+def length(yp, tau, geometry="channel", eta=None, edge_eta=None, const=None):
+    k = {**CONST, **(const or {})}
+    t = np.maximum(tau, 1e-12)
+    F = t ** k["p"]
+    if geometry == "pipe" and k["q"]:
+        F = F * np.maximum(1.0 - eta, 1e-12) ** k["q"]
+    if edge_eta is not None:
+        F = np.minimum(F, np.maximum(1.0 - eta / edge_eta, 0.0))
+    return k["kappa"] * yp * (1.0 - np.exp(-yp * np.sqrt(t) / k["A"])) * F
+
+
+def closure(const=None):
+    """Closure for rans1d.solve (parallel flows: no edge)."""
+    def f(yp, eta, S, ctx):
+        l = length(yp, ctx["tau"], ctx["geometry"], eta, None, const)
+        return l**2 * np.abs(S)
+    f.label = "stress length (principle)"
+    return f
