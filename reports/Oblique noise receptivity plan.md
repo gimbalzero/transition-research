@@ -152,6 +152,60 @@ Both behaviours come from the near-nose region, where a locally plane shock is n
 
 **Next technical step (original note):** a steady Navier–Stokes mean flow of the nose region, sharp (Rn = 0.05 mm) and Rn = 0.5 mm, with the HLNS domain starting at the nose. HYMOR or a purpose-built shock-fitted solver are the options. This would make both the planar check against the Rn = 0.5 mm DNS and the oblique coefficient meaningful.
 
+#### Receptivity from the nose (2026-12-08)
+
+The nose-region build of `reports/Nose region design.md` is complete and validated. It has two parts:
+- a Navier–Stokes mean flow of the blunted cone to 250 mm;
+- the curvilinear, shock-fitted HLNS started at the stagnation point.
+
+Driver: `validation/nose_hlns.py`. Logs and JSON files are alongside. All runs are at 300 kHz unless stated.
+
+**Solver checks.**
+- **Quasi-steady limit (30 kHz, Rn = 0.5 mm).**
+  - At the stagnation point, |p_w|/|p_inc| = 43.4 at s = 0.1 mm. The quasi-steady value at s = 0 is (1 − 2/(γM) − (γ−1)/γ)·p02/p1 = 45.4.
+  - On the cone at 20–60 mm it is 1.85–1.93, against the Taylor–Maccoll quasi-steady value of 1.95.
+  - Both are identical for N = 60 and 100.
+- **Numerical sensitivity at 300 kHz.** N = 100 against 140 changes nothing (within 0.2%). The forcing cut, the start position and ds change results by 2–5% or less. The top-boundary placement in the captured shock changes the planar result by 5–10% and the dominant oblique modes by 5–30%.
+- **Integration bugs.** Integration exposed three solver defects: the s-scheme instability, the viscous top characteristic, and the shock-edge placement. All three are fixed and tested; see the design note.
+
+**Planar wave against the Rn = 0.5 mm DNS (Fig. 3b).** Fig. 3b was digitised over the whole cone; the calibration reproduces the verified records within 1–2%.
+
+| x (mm) | 5 | 10 | 20 | 40 | 60 | 80 | 100 | 120 | 140 | 160 | 180 | 200 | 220 | 240 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HLNS / DNS | 0.54 | 0.54 | 0.59 | 0.46 | 0.46 | 0.48 | 0.47 | 0.46 | 0.45 | 0.44 | 0.43 | 0.42 | 0.42 | 0.38 |
+
+- The sharp-tip HLNS was 3.6–3.9× high. The nose physics lowers the planar receptivity by about 10×.
+- The ratio is nearly uniform, from the directly forced acoustic region near the nose to the instability region. That points to an amplitude normalisation rather than a receptivity difference.
+  - Under the Fourier convention on both sides, which is recorded here as the likelier one, the HLNS is 2.1–2.6× low. That is outside the 1.5× budget.
+  - If Fig. 3b plots peak amplitude, the HLNS is 0.76–0.94 of the DNS.
+  - The stagnation-point spike in Fig. 3b reads at least 3.5e-4 p∞, about 49 A_p, which is consistent with the Fourier convention and the quasi-steady 45. It is partly hidden by the frame, so it does not settle the question.
+- **Verdict:** the planar check is a narrow fail (Fourier convention) or a pass (peak convention). The growth from 40 to 240 mm agrees to about 0.2 in N.
+
+**Oblique wave, ψ = 70°, Rn = 0.5 mm.** The run uses 36 azimuthal modes, each started where its forcing J_n(K sinψ r) reaches 1e-5. The forcing is cut at 140–150 mm.
+- The azimuthal RMS is **0.29 of planar** at 200–240 mm. The unconverged sharp-tip value was 0.041.
+- The mode sum has converged (last mode/peak 2e-4 at 240 mm). Modes 0–10 carry 96% of the variance.
+- On the Fig. 4 reference this gives C70 = 0.29 × 0.73 = **0.21**, against the DNS-inferred 0.32 (0.28–0.37), with no fitting. It is a single direction; a spread around 70° raises it, since lower angles respond more strongly.
+- On the branch-I reference: C70 = 0.45 and C_planar = 1.56 (sharp tip: 0.65 and 15.8).
+
+**HWT-8 onset with the nose receptivity** (`hwt8_onset_prediction.py --receptivity=nose0.5`, nothing fitted):
+
+| Model | RMS error (stations) | Bias (stations) |
+|---|---|---|
+| This model (ψ = 70°) | 0.50 | −0.33 |
+| e^N at the DNS N | 0.68 | −0.51 |
+| Pate correlation | 0.53 | +0.06 |
+| Planar receptivity | 2.72 | −2.53 |
+
+- The self-check at the DNS condition gives onset at 0.290 m, against 0.275 m in the DNS.
+- The variant with the spectrum scaled as Re^0.2 gives an RMS error of 0.43.
+- Remaining assumptions:
+  - noise as monochromatic-direction slow waves at 70°;
+  - the 300 kHz coefficient applied at all frequencies;
+  - p'rms = 4% and A_max taken from the DNS;
+  - Rn = 0.5 mm, whereas the experiment used 0.05 mm (see below).
+
+**Rn = 0.05 mm (the experimental nose):** runs in progress (300 kHz full mode set; 250 and 400 kHz for the frequency dependence).
+
 ### Later
 Oxford HDT angle effects (Ceruzzi et al., AIAA 2024-2187; needs calibrated FLDI), Purdue quiet flow (needs a freestream spectrum), secondary-receptivity closure, flight.
 

@@ -206,10 +206,13 @@ if __name__ == "__main__":
         from scipy.special import jv
         Rn = float(sys.argv[2])
         psi = float(sys.argv[3]) if len(sys.argv) > 3 else 70.0
+        fk = float(sys.argv[4]) if len(sys.argv) > 4 else 300.0        # kHz
+        fhz = fk * 1e3
         name = f"Rn{Rn:g}_long"
         mf = mean_flow(name)
-        K = hc.plane_wave_incident(mf, F, psi, 0).K * mf.l0          # 1/l0
-        modes = list(range(0, 31)) + list(range(32, 41, 2))
+        K = hc.plane_wave_incident(mf, fhz, psi, 0).K * mf.l0          # 1/l0
+        nmax = int(os.environ.get("NOSE_HLNS_NMAX", "40"))
+        modes = [n for n in list(range(0, 31)) + list(range(32, 41, 2)) if n <= nmax]
         sg = np.linspace(0.0, 240.0, 240001)
         rr = mf.geometry.r_w(sg)
 
@@ -218,15 +221,17 @@ if __name__ == "__main__":
                 return 0.02 if Rn >= 0.5 else 0.004
             j = np.flatnonzero(np.abs(jv(n, K * np.sin(np.radians(psi)) * rr)) >= 1e-5)[0]
             return max(float(sg[j]), 0.02 if Rn >= 0.5 else 0.004)
+        ftag = "" if fk == 300.0 else f"_f{fk:g}"
+        kf = [] if fk == 300.0 else [fk]
         cases = [dict(mf=name, Rn=Rn, psi=psi, n_az=n, s0=s_start(n), s1=240.0, ds_max=0.5,
-                      cut=140.0, ramp=0.0, key=["obl", Rn, psi, n]) for n in modes]
+                      cut=140.0, ramp=0.0, f=fhz, key=["obl", Rn, psi, n] + kf) for n in modes]
         planar = [dict(mf=name, Rn=Rn, psi=0.0, n_az=0, s0=s_start(0), s1=240.0, ds_max=0.5,
-                       cut=140.0, key=["obl", Rn, 0.0, 0])]
-        res = cached(f"oblique_Rn{Rn:g}", planar + cases, procs)
+                       cut=140.0, f=fhz, key=["obl", Rn, 0.0, 0] + kf)]
+        res = cached(f"oblique_Rn{Rn:g}{ftag}", planar + cases, procs)
         table(res, ["psi", "n_az", "s0"])
         ref = res[0]["p_wall"]
-        print(f"Azimuthal RMS relative to the planar wave (Rn = {Rn} mm, from the nose, forcing cut"
-              " at 140-150 mm):")
+        print(f"Azimuthal RMS relative to the planar wave (Rn = {Rn} mm, {fk:g} kHz, from the nose,"
+              f" forcing cut at 140-150 mm; modes n <= {max(modes)}):")
         a = {r["case"]["n_az"]: r["p_wall"] for r in res[1:]}
         ns = sorted(a)
         for st in ("200", "220", "240"):
