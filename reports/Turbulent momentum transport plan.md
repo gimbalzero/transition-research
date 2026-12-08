@@ -34,6 +34,7 @@ For a fully developed parallel flow, the mean momentum balance gives one exact e
 | Channel | 180, 550, 934, 2000, 4179 | Hoyas & Jiménez 2006/08; Lozano-Durán & Jiménez 2014 (torroja.dmt.upm.es) |
 | Pipe | 496, 1132, 1972, 3027, 6008, 12055 | Pirozzoli 2024 JFM 989 A5 (CC BY 4.0) |
 | Couette | 170, 258, 509, 989 | Pirozzoli, Bernardini & Orlandi 2014 JFM 758 |
+| Zero-pressure-gradient boundary layer | 252–1270 (Re_θ 677–4061) | Schlatter & Örlü 2010 JFM 659 (www.mech.kth.se/~pschlatt/DATA) |
 | Open channel (wall + free-slip surface) | 181, 541, 994, 1996, 3009, 6010 | Pirozzoli 2023 (newton.dma.uniroma1.it/open_channel, CC BY 4.0) |
 
 Check: the momentum-balance residual of every file is below 0.03. Pipe λ and Re_b recomputed from U+ match the values in the file headers.
@@ -109,8 +110,32 @@ The DNS mixing length in the pipe is 10–17% below the channel's at the same η
 
 Re_τ enters only through the stress distribution and the damping. Whether the exponents 2/3 and 1/3 have a reason, rather than being a fit, is open. Note that τ^(2/3)(r/R)^(1/3) = (τ · τ r/R)^(1/3), the geometric mean of the stress and the flux through the cylinder; that is suggestive only.
 
+## Result 5 (falsification): the stress length fails in the boundary layer
+
+**Test.** The boundary layer is not parallel, so this is an a-priori test (`validation/turbmom_bl_apriori.py`):
+- take the DNS total stress τ(y);
+- turn it into U+ with the channel-frozen closure;
+- compare U_e and C_f.
+
+| Closure | Drag error, Re_θ 677–4061 |
+|---|---|
+| p = 2/3 (the closure above) | **+10% to +22%**, growing with Re |
+| p = 1 | −4% to +10% |
+| p = 0 | +30% to +38% |
+
+**What the DNS shows directly.** The DNS mixing length at Re_θ ≈ 4000 against channel Re_τ ≈ 930, as l/(κy) at η = 0.1 / 0.3 / 0.5 / 0.7, is:
+- boundary layer 0.97 / 0.61 / 0.41 / 0.29;
+- channel 0.97 / 0.70 / 0.55 / 0.45.
+
+The boundary layer carries *more* stress than the channel at the same η (τ = 0.86 against 0.70 at η = 0.3) but has *shorter* eddies. So **τ is not the variable that sets the eddy length in general.** It worked across channel, open channel and Couette, but in the boundary layer the outer eddies are shorter than the stress would imply. This is consistent with the intermittent, entraining edge, where turbulent and irrotational fluid alternate.
+
+**Von Kármán length also fails.** The parameter-free von Kármán similarity length κ|U′/U″| was tested as an alternative local length. The ratio l_DNS/L_vK ranges from 0.2 to 4.8 across the five flows, so it does not collapse them either.
+
+**Conclusion so far.** A *local algebraic* closure built from (y+, τ, r/R) transfers among the internal flows to within about 2% in drag, except Couette at 4–7%. It does not transfer to the external boundary layer. The missing ingredient is non-local: how turbulence produced at one height is carried to another (turbulent transport, entrainment at the edge, the Couette rollers). The next question is the smallest non-local addition that fixes the boundary layer without breaking the internal flows.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
 2. **Model selection.** Inputs are added one at a time from (y+, η, τ, S+, Re_τ). Cross-validate by leaving out each Re and each geometry, and report the error against the number of inputs.
+2b. **Non-local closure.** Baseline the standard transport models (Spalart–Allmaras, k–ω) with published constants on all geometries, using a parallel solver for the internal flows and a marching solver for the boundary layer. Then search for the minimal non-local addition, e.g. a length that obeys a diffusion or relaxation equation sourced by the stress, which reduces to the local law where transport is negligible.
 3. **Boundary layer and jets.** Boundary layer data, then jets (free shear: no wall, τ set by entrainment). Mark where the principle breaks down.

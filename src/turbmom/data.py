@@ -19,6 +19,9 @@ Sources (all public, see data/*/README):
            (newton.dma.uniroma1.it/pipe)
   couette  Pirozzoli, Bernardini & Orlandi (2014) JFM 758, Re_tau 171-986
            (newton.dma.uniroma1.it/couette)
+  bl       Schlatter & Orlu (2010) zero-pressure-gradient boundary layer, Re_theta 670-4060
+           (www.mech.kth.se/~pschlatt/DATA); delta = delta_99, tau taken from the DNS,
+           profile extends beyond delta (eta > 1). Loaded only with include_bl=True.
   open_channel  Pirozzoli (2023), wall at y = 0, free-slip surface at y = delta,
            Re_tau 180-6000 (newton.dma.uniroma1.it/open_channel); tau = 1 - eta
 """
@@ -49,6 +52,8 @@ class Profile:
 
     @property
     def tau(self):
+        if "tau" in self.meta:                       # non-parallel flows: from the DNS itself
+            return self.meta["tau"]
         return np.ones_like(self.yp) if self.geometry == "couette" else 1.0 - self.eta
 
     @property
@@ -123,7 +128,18 @@ def _open_channel(path):
                    "Pirozzoli (2023) JFM 971 A15, open channel", meta=dict(Re_b=float(prop[0])))
 
 
-def load_all():
+def _bl(path):
+    txt = Path(path).read_text(errors="replace")
+    num = lambda key: float(re.search(key + r"\s*=\s*([\d.Ee+-]+)", txt).group(1))
+    a = _numeric_rows(path)
+    # columns: y/d99 y+ U+ urms vrms wrms uv+ prms pu pv S F dU+/dy+ V+ ...
+    eta, yp, U, uv, S = a[:, 0], a[:, 1], a[:, 2], a[:, 6], a[:, 12]
+    re_tau = yp[1] / eta[1]
+    return Profile("bl", re_tau, yp, U, uv, "Schlatter & Orlu (2010) JFM 659",
+                   meta=dict(tau=S - uv, Re_theta=num(r"Re_\{\\theta\}"), cf=num("c_f"), dUdy=S))
+
+
+def load_all(include_bl=False):
     out = []
     for f in sorted((DATA / "channel_dns").glob("hoyas_jimenez_Re*.prof")):
         out.append(_channel(f, "Hoyas & Jimenez (2006, 2008)"))
@@ -136,6 +152,9 @@ def load_all():
         out.append(_couette(f))
     for f in sorted((DATA / "open_channel_dns").glob("oc_Retau*_profiles.dat")):
         out.append(_open_channel(f))
+    if include_bl:
+        for f in sorted((DATA / "bl_dns").glob("vel_*_dns.prof")):
+            out.append(_bl(f))
     return sorted(out, key=lambda p: (p.geometry, p.Re_tau))
 
 
