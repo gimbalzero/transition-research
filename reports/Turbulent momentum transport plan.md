@@ -19,7 +19,7 @@ Constants: κ = 0.401, A = 25.2, p = 0.639 (channel); q = 0.35 (one pipe case); 
 | Zero-pressure-gradient boundary layer, Re_θ 1007–4061 (marched) | −5.2% to +1.4% |
 | Adverse-pressure-gradient boundary layers, β up to 4.5 (marched, x ≥ 1200) | −6.2% to +6.5% (SA: −10% to +0.3%) |
 | Re_τ ≈ 180 channel / open channel | +10% / +3.5% (channel read at the header Re_τ; on its own grid, Re_τ 186.3, it is +1.7%, Result 37) |
-| Supersonic channel and pipe, M 1.5–3, Re_τ* ≥ 335 (temperature predicted too) | −3.3% to +1.5%; at Re_τ* ≈ 145: +8% to +14% |
+| Supersonic channel and pipe, M 1.5–3, Re_τ* ≥ 335 (temperature predicted too) | −3.3% to +1.5%; at Re_τ* ≈ 145: +8% to +14% (cause and a one-constant option, not default: Result 42) |
 | Square duct, Re*_τ 227–1055 | −2.9% to −9.2% (the DNS eddy viscosity without secondary flow: −7%) |
 | Curved channel, r_c/H 6–40.5, Re_b ≥ 20000: total drag | −2.0% to +4.8% |
 | Curved channel, split between the walls (no curvature term) | convex +13% to +68%, concave −1% to −17%: **outside the reliable range** |
@@ -1201,6 +1201,88 @@ So the stabilised-side collapse is now a predictive local factor for rotation, a
 The structural finding is the wake/jet ratio, which is fixed at about 0.38 by the stress-region geometry, whatever the length shape, against 0.71–0.98 measured. A wake carries eddies that are large for its stress region, a jet eddies that are small for it. The difference is not visible in the bounding surfaces, the zero-stress surfaces or the stress shape. It points, as in Result 34, to an input the local principle does not have: the history or origin of the turbulence (body-generated and decaying in the wake, self-produced in the jet). The measured spread of wake rates with the body that made them (0.075–0.103) says the same thing.
 
 The region reading's correct wall-jet y_m/y½ is worth keeping as a clue: the zero-stress surface does separate the wall-jet's inner and outer eddies. But it cannot be adopted while the same rule fails the free jets.
+
+## Result 42: the supersonic low-Re error is an intrinsic-compressibility thickening of the stress-gradient buffer layer; a one-constant rule fixes channels and pipes, the blind duct test is mixed
+
+**Data.** Modesti & Pirozzoli supersonic cold-wall channels (CH15A/B/C, CH3) and pipes (P15A/B/C, P3); the supersonic square ducts D15A, D15B, D3 (Modesti, Pirozzoli & Grasso). Incompressible references: Hoyas–Jiménez channels read on their own grid (Result 37), Pirozzoli pipes and open channels, and the Xiao et al. pipe at Re_τ 180 (N = 0). Script `validation/turbmom_compressible_lowre.py`, log alongside.
+
+**1. Data audit, done first.** No misread like the incompressible Re180 channel was found.
+- Columns are read correctly: ρT = 1 within 1.4%, and the van Driest column is reproduced by integrating √ρ dU⁺.
+- **Pipes are self-consistent.** The profile reproduces the header C_f to 0.1%. P15B, P15C and P3 also reproduce the header Re_b; P15A's Re_b = 6000 is nominal, since profile and header C_f agree at 5897.
+- **Channels have a mass-flux gap.** Their profile mass flux is 1.1–1.4% below the nominal Re_b at every Re. The near-wall total stress is also 2–3% below 1 − y/h, so the velocity column is slightly low. CH15A's y⁺ column also uses Re_τ = 216.9, against the header 215.6.
+- **The channel header C_f is not used.** It is a different normalisation: 0.587 × 8(Re_τ/Re_b)² at both Mach numbers.
+- **Effect.** Reading the channels with the header (Re_τ, Re_b) pair raises their drag error by about 2.4 points at every Re: CH15A +8.2% → +10.8%, CH15B +1.7% → +3.9%. So the low-Re gaps (CH15A − CH15B, P15A − P15B) do not come from data reading. The profile-consistent reading of the earlier scripts is kept, but the ±2.4-point reading uncertainty of the channel drag should be kept in mind.
+
+**2. A priori: where the error is.**
+- **Velocity transformation (rejected as a cause).** The semi-local principle is exactly Trettel–Larsson-consistent. With S* = μ̂ dU⁺/dy⁺ = dU_TL/dy* and l* = κy* D(y*√τ) τ^p, the balance (μ̂ + ρ̂ l⁺²|S|)S = τ becomes the incompressible law (1 + l*²|S*|)S* = τ. In TL units the model's buffer layer is nearly universal: U_TL(30) = 13.2–13.4 for all eight cases. The question is therefore where the DNS departs from TL, not which transformation to use.
+- **Outer compensation (Result 37's lead was wrong).** It is present in semi-local form, not absent. The model's outer gain between y*/Re*_c = 0.2 and the centre is +1.3 in CH15A and CH3, against +1.05 in the channel at 186. What differs is the buffer-layer deficit at y*/Re*_c = 0.2: −1.2 to −1.4 in CH15A and CH3, against −0.5 in the channel at 186. The same outer gain no longer pays it back.
+- **Buffer thickness (damping constant fitted to the DNS mixing length, y* 5–30).** The input that collapses it is p* = dτ/dy*, the stress gradient per semi-local length. This includes the property stretching, p* = −(1/Re_τ)/(dy*/dy⁺). Fitted on 18 incompressible profiles, A = 26.4/(1 + 26.4 p*) predicts CH15B, CH15C, P15B and P15C within 0.9, and CH15A within 1.2. Most of the supersonic thickening is therefore the ordinary stress-gradient effect at |p*| ≈ 1/143. Left over: CH3 +2.4, P15A +4.7, P3 +6.2 (incompressible pipe 180 +1.3, channel 186 −1.1).
+- **Property-gradient input (rejected).** The growth rate of the local viscous length μ̂/√(ρ̂τ), the semi-local Re-gradient idea, predicts A = 40–70 or a singular law.
+
+**3. The drag-relevant thickening.** The uniform A that zeroes each drag error, solved the same way for every case:
+
+| | A needed | Excess over incompressible ref. | Excess / M_τ |
+|---|---|---|---|
+| Channel 186 / open channel 181 / channel 547 | 25.9 / 26.7 / 25.1 | | |
+| Pipe 180 / pipe 496 | 28.2 / 25.3 | | |
+| CH15A (Re* 143, M_τ 0.080) | 29.0 | +3.1 | 39 |
+| CH3 (Re* 143, M_τ 0.113) | 30.3 | +4.4 | 39 |
+| P15A (Re* 145, M_τ 0.084) | 31.7 | +3.6 | 42 |
+| P3 (Re* 148, M_τ 0.117) | 32.7 | +4.6 | 39 |
+| CH15B, CH15C, P15B, P15C (Re* 335–680) | 26.0, 25.6, 25.2, 23.8 | +0.9, +0.6, −0.1, −1.5 | 13, 9, −1, −21 |
+
+- **The pipe/channel difference is not compressibility.** It is about +2.5 in both incompressible and supersonic flow; it is the incompressible pipe's own low-Re offset (pipe 180 is +5.8%).
+- **At Re* ≈ 145 the supersonic excess is proportional to M_τ,** with the same coefficient in channel and pipe. CH15A and CH3 have the same Re* and p* but different excess, so a pure Re* or stress-gradient effect is ruled out.
+- **The excess is near zero at Re* ≥ 335,** so an Re-independent M_τ shift is ruled out too.
+- **The physical cause** is the product M_τ × |p*|: intrinsic compressibility amplifying the stress-gradient thickening of the buffer layer. The incompressible calibration of the principle already carries the incompressible part of that thickening, balanced by its outer layer; the compressible amplification is not.
+
+**Rule fixed before solving.**
+- **Form:** A_eff = A/(1 + B_M M_τ p*) for p* < 0 (A unchanged otherwise). p* is the local semi-local stress gradient above; M_τ = u_τ/c_w is the model's own friction Mach number (M_b/u_b⁺).
+- **Constant:** one new constant, B_M, fixed by zero C_f error on **CH15A, step A** (DNS density and viscosity): **B_M = 233**. κ, A, p, q and ω are frozen.
+- **Incompressible flows are unchanged by construction** (M_τ = 0); checked, maximum C_f change 0.
+- **Zero-constant comparison, fixed in advance:** Hasan, Larsson, Pirozzoli & Pecnik (2023), A⁺ → A⁺ + 19.3 M_τ (their A⁺ = 17), transferred as the same relative thickening.
+- **The form was chosen from sections 2–3,** which use all eight channels and pipes. Those eight are therefore not blind for the form, only for the coefficient. The three ducts were never solved with any variant before the rule was fixed: they are the blind test.
+- **Options (off by default):** `const={"BM": 233.1}` in `compressible.py` (with `M_b=` for step A) and in `compressible_duct.py`.
+
+**Held-out C_f error (step A: DNS properties / step B: temperature predicted):**
+
+| Case | Re* | Principle | Rule (B_M = 233) | Hasan (no constant) |
+|---|---|---|---|---|
+| CH15A (designated) | 143 | +8.2 / +8.0% | 0.0 / +0.1% | +3.0 / +2.9% |
+| CH3 | 143 | +11.4 / +10.0% | **−1.6 / −2.2%** | +3.6 / +2.6% |
+| P15A | 145 | +12.8 / +12.3% | **+4.5 / +4.4%** | +7.3 / +7.0% |
+| P3 | 148 | +15.7 / +13.6% | **+2.9 / +1.9%** | +7.6 / +6.1% |
+| CH15B | 335 | +1.7 / +1.5% | −1.1 / −1.2% | −2.5 / −2.7% |
+| CH15C | 680 | +0.9 / +0.6% | −0.3 / −0.5% | −2.7 / −3.0% |
+| P15B | 337 | 0.0 / −0.4% | −2.8 / −3.1% | −4.3 / −4.7% |
+| P15C | 669 | −2.8 / −3.3% | −4.0 / −4.4% | −6.4 / −6.9% |
+| Duct D15A, blind | 146 | +9.3% | **−0.6%** | +4.3% |
+| Duct D3, blind | 140 | +10.6% | −5.6% (n = 140: −5.7%) | +3.6% |
+| Duct D15B, blind | 342 | −6.9% | −10.9% | −10.8% |
+| Incompressible scorecard | | | unchanged (M_τ = 0) | unchanged |
+
+The centreline temperature is unchanged to within 1% (T_c/T_w DNS / rule: CH3 2.570 / 2.584, P3 2.804 / 2.787). The duct is grid-independent (n = 100 and 140 agree to 0.1%).
+
+**Verdict.**
+1. **Cause.** The supersonic low-Re error is not a data-reading error and not a velocity-transformation inconsistency; the principle is exactly TL-consistent. It is a buffer layer thicker than the incompressible calibration carries, which the outer layer, compensating as it does in incompressible flow, cannot pay back. Two parts:
+   - (a) the ordinary stress-gradient thickening at the larger semi-local gradient p* (|p*| ≈ 1/143 against 1/186 for the channel at 186);
+   - (b) an intrinsic-compressibility amplification proportional to M_τ, with the same size in channels and pipes, that vanishes at Re* ≥ 335.
+
+   The low-Re pipes carry, in addition, the incompressible pipe's own low-Re offset (about +4 points, as for pipe 180).
+2. **Fix, channels and pipes.** The one-constant rule, fixed on CH15A, brings the held-out low-Re channel and pipes from +10.0% to +15.7% to between −2.2% and +4.5%, in both steps. P15A's +4.5% is the incompressible pipe offset. The price is at Re* ≥ 335: CH15B and CH15C improve, but P15B moves 0.0 → −2.8% and P15C −2.8 → −4.0%. Hasan et al.'s Re-independent shift, with no constant, does about half as much at low Re and costs twice as much at high Re (P15C −6.4%). In these DNS an M_τ shift belongs at low Re only.
+3. **Blind duct test: mixed.**
+   - D15A is fixed: +9.3% → −0.6%.
+   - D3 is over-corrected: +10.6% → −5.6%.
+   - D15B, at Re* 342, worsens: −6.9% → −10.9%, past the duct's −7% isotropic ceiling.
+
+   The duct's forcing-set stress is the laminar stress field (Result 19). Along the wall bisector it falls about 1.5× faster than 1 − η, so the duct's p* is about 1.5× the channel's at the same Re* (−0.0045 against −0.0030 at D15B). A rule driven by the stress gradient inherits that error. The duct test therefore shows the rule's main weakness: the gradient p* must be right, and the duct's laminar stress field does not give it.
+4. **Not adopted as default.**
+   - The form was chosen with all eight channels and pipes in view.
+   - The blind test passes on one duct of three.
+   - The high-Re pipes lose 1–3 points.
+
+   What stands is the diagnosis: TL-consistency of the principle, outer compensation present, p* collapsing the buffer layer, and the M_τ × |p*| excess. The incompressible scorecard is untouched.
+5. **Next.** Test the rule with a better stress-gradient input in the duct: the stress field of the turbulent rather than the laminar solution, or the channel form 1 − η along each wall's normal. Then test it on supersonic boundary layers, where p* = 0 at zero pressure gradient, so the rule predicts no low-Re offset there.
 
 ## Next steps
 
