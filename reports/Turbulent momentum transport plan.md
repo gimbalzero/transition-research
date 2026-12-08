@@ -655,6 +655,25 @@ With the circumference form, absolute C_f is +4% to +5% at both walls for r_i/ga
 
 **Verdict.** Transverse curvature of either sign is predicted, with no new constant, down to an inner radius of about 50–100 wall units (r_i/gap ≈ 0.125–0.25 here). For thinner cylinders (r_i⁺ ≈ 12–35) the inner friction is under-predicted by 5–19% and the outer over-predicted by 10–13%. There the viscous sublayer itself is curved, and the near-wall damping, which comes from flat walls, does not know it.
 
+## Result 26: held-out streamline curvature, azimuthal flow between cylinders
+
+**Data.** The 18 azimuthal-flow cases of Orlandi, Soldati & Pirozzoli (2025, Table 1; `data/annulus_dns/orlandi2025_azimuthal.dat`): pressure-driven curved channels at R_b = u_b·gap/ν ≈ 5000, r_c/gap from 0.525 to 96. Script `validation/turbmom_azimuthal_annulus.py`, log alongside. The curvature factors were fitted only on Porpora et al. (Results 17 and 21) and are frozen here.
+
+**Concave (outer) wall.** With the linear Richardson factor 1/(1 + 2.30 Ri), error is −0.8% to +4.3% for every case with r_c/gap ≥ 1.25 (12 cases). Without the factor it is −2% to −18%. This is a genuine held-out transfer of β to a new Reynolds number and a 4× wider curvature range.
+
+**Convex (inner) wall.** It fails.
+
+| r_c/gap | DNS C_f,i | Plain principle | Linear Ri factor | Power Ri law (Result 21) |
+|---|---|---|---|---|
+| 1.5 | 0.00616 | +0.5% | −3.8% | −7.3% |
+| 3 | 0.00534 | +36% | +17% | +10% |
+| 15 | 0.00476 | +75% | +54% | +49% |
+| 96 | 0.00767 | +12% | +9% | +8% |
+
+The cause: even at r_c/gap = 96, where Ri ≈ 0.01, the DNS convex friction is 8% below the straight channel's (0.0083). At r_c/gap ≈ 15 it is 0.0048, only twice the laminar value 12/R_b = 0.0024. The local friction Reynolds number of the convex layer is then about 100. The convex side is close to relaminarizing, and how close depends on Reynolds number (at R_b = 10⁴–8.7×10⁴ in Porpora's data the same curvature costs far less). A local closure for fully turbulent flow cannot represent proximity to relaminarization, whatever its curvature factor. Below r_c ≈ gap (r_i < 0.5) both walls fail by 20% to 270%: there the flow is dominated by the inner cylinder, closer to a vortex than a channel.
+
+**Verdict.** The Richardson factor transfers on the destabilised (concave) side. On the stabilised (convex) side, at low Reynolds number, the flow is near relaminarization and the principle is not reliable. The flag is a convex wall with local Re_τ ≲ 150.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.

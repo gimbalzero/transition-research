@@ -1,6 +1,6 @@
 # Turbulent momentum transport: findings
 
-This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–25). Figure: `reports/figures/turbmom_reliability_map.png`.
+This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–26). Figure: `reports/figures/turbmom_reliability_map.png`.
 
 ## The principle
 
@@ -40,7 +40,7 @@ On every flow it was tested on, the principle is as good as or better than Spala
 ## Where it is not reliable, and why
 
 1. **Self-driven jets** spread too fast: plane jet +65%, round jet +22% (with the frozen pipe factor, which does fix the round/plane ordering), wall jet +19% to +31%. In these flows the velocity maximum lies inside the turbulent layer. Measured profiles (Result 24) show why: the eddy length implied by the data is nearly uniform across a jet, about 0.2 y½, and in the core it is 0.45 (plane) to 0.75 (round) of the bounding-surface value. The length also stays finite at a turbulent edge instead of vanishing as at a wall. The mixing layer's spreading comes out right only because its core excess and edge deficit cancel.
-2. **Streamline curvature and rotation** need a third input. The split of friction between convex and concave walls is wrong by up to 68% without one. Bradshaw's Richardson factor with one constant fixes mild curvature (δ/r_c ≲ 1/12) and weak swirl (N ≤ 0.5). But a two-constant fit shows that curved channels and rotating pipes need opposite laws, so no local function of Ri works for both (Result 21).
+2. **Streamline curvature and rotation** need a third input. The split of friction between convex and concave walls is wrong by up to 68% without one. Bradshaw's Richardson factor with one constant fixes mild curvature (δ/r_c ≲ 1/12) and weak swirl (N ≤ 0.5). But a two-constant fit shows that curved channels and rotating pipes need opposite laws, so no local function of Ri works for both (Result 21). On 18 held-out curved channels (Result 26) the one-constant factor predicts the concave wall within ±4%. The convex wall is over-predicted by up to 54% at low Reynolds number, where it is close to relaminarizing (local Re_τ ≈ 100), which no local closure represents.
 3. **Physics outside any isotropic eddy viscosity:**
    - the square duct's secondary flow (7–9% of the drag);
    - the true swirl profile in rotating pipes (an isotropic model implies solid-body rotation);
