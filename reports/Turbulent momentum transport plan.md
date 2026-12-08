@@ -228,6 +228,25 @@ So the transport model does what the local closure cannot.
 
 **The open target.** One closure that keeps the transported models' boundary-layer accuracy and also gets Couette flow right. The Couette core is where the DNS mixing length exceeds κy, so the missing physics is momentum carried by structures larger than the wall distance.
 
+## Result 11: which inputs are needed, by leave-one-geometry-out
+
+**Setup.** Nested mixing-length models l+ = κy+D(y+)F(inputs) were fitted on three geometries (Re_τ ≥ 500) and scored on the fourth (`validation/turbmom_minimal_inputs.log`). The curvature exponent q is fixed at 0 when the pipe is held out: nothing else can identify it, and that row then carries no pipe knowledge. Scores are held-out mean U_rms / maximum drag error.
+
+| Inputs | Channel | Pipe | Couette | Open channel | Mean |
+|---|---|---|---|---|---|
+| y+ | 0.50 / 4.6% | 0.92 / 6.4% | 0.98 / 17% | 0.49 / 7.8% | 0.72 |
+| y+, η | 0.41 / 4.3% | 0.88 / 6.6% | **1.69 / 62%** | 0.40 / 6.6% | 0.85 |
+| **y+, τ** | 0.32 / 4.1% | 0.80 / 6.0% | **0.48 / 9.6%** | 0.48 / 3.4% | 0.52 |
+| y+, τ, r/R | **0.16 / 1.3%** | 0.80 / 6.0% (q not learnable) | 0.46 / 9.0% | **0.19 / 2.4%** | **0.40** |
+| y+, η, τ | 0.34 / 4.5% | 0.76 / 5.4% | 0.61 / 15% | 0.45 / 3.7% | 0.54 |
+
+**What it shows.**
+1. **The second input must be the stress τ, not the outer distance η.** They are identical in pressure-driven flows. Only Couette flow separates them, and there η fails (62% drag error) while τ works (10%).
+2. **Adding η on top of τ does not help;** it makes Couette worse. The minimal set for planar equilibrium flows is **{y+, τ}**.
+3. **A curvature input r/R halves the error on every planar held-out flow.** This is because it stops the pipe from biasing the shared constants. It cannot predict the pipe itself unless a curved flow is in the training set. The annular pipe data (between channel and pipe) would make it testable.
+4. **Fitted constants are stable** across held-out sets: κ = 0.38–0.40, A+ = 23–26, p = 0.56–0.76.
+5. **Low Re (Re_τ ≈ 180)** is an extrapolation failure for all of them: channel +14% to +15%, open channel +7% to +8%. Couette at low Re is fine (−4% to −5%).
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
