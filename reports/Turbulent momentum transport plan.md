@@ -177,9 +177,33 @@ The boundary layer carries *more* stress than the channel at the same η (τ = 0
 
 **What it means.** Taking k from the DNS brings the boundary layer onto the pipe, but the channel family stays about 25% higher and Couette rises in the core. So the energy carries part of the non-locality, not all of it. The length scale itself also differs between families. That is the role of the second transport equation in two-equation models (ε or ω), and of the large-scale structures (Couette rollers, channel-core interaction of the two walls' eddies).
 
+## Result 9: boundary layer marched from Re_θ 677 to 4061
+
+**Setup.** The marching solver is `src/turbmom/bl.py`. It uses implicit backward Euler in x, with v lagged one station. C_f is Richardson-extrapolated from two step sizes, with the step error as listed (`validation/turbmom_bl_march.log`).
+
+**Spalart–Allmaras (standard constants).**
+- C_f within ±0.5% for Re_θ 3000–4061 and −1.6% at 2537.
+- Low by 3–7% at Re_θ 1000–2000, while it adjusts from the DNS inflow profile.
+- U+ RMS 0.23–0.34 once adjusted.
+
+So the transport model does what the local closure cannot.
+
+**Stress length.** Marched, it is **ill-posed**. Its τ is the total stress of the solution itself, (1 + ν_t)∂u/∂y, so more eddy viscosity means more stress, a longer length and yet more eddy viscosity. In a parallel flow, τ is fixed by the forcing and this loop is closed by the momentum balance. In a developing flow it is not, and the march wanders: C_f +10% to +100%, not converging in step size. The a-priori result of Result 5 (+10% to +22%) is the meaningful one.
+
+**Where this leaves the search.**
+
+| | Internal flows (channel, open channel, pipe) | Couette | Boundary layer |
+|---|---|---|---|
+| Local stress length | about 2% | about 5% | fails |
+| SA | 2–5% | 16% | under 1% |
+
+**Neither model is the principle.** The target is one model that does all of them. The DNS diagnostics (Results 7–8) say what that model needs:
+- a transported velocity scale (k-like);
+- a length scale that is *not* the same function of y across families.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
 2. **Model selection.** Inputs are added one at a time from (y+, η, τ, S+, Re_τ). Cross-validate by leaving out each Re and each geometry, and report the error against the number of inputs.
-2b. **Non-local closure.** Baseline the standard transport models (Spalart–Allmaras, k–ω) with published constants on all geometries, using a parallel solver for the internal flows and a marching solver for the boundary layer. Then search for the minimal non-local addition, e.g. a length that obeys a diffusion or relaxation equation sourced by the stress, which reduces to the local law where transport is negligible.
+2b. **Non-local closure.** (SA done, Results 6 and 9.) Baseline the standard transport models (Spalart–Allmaras, k–ω) with published constants on all geometries, using a parallel solver for the internal flows and a marching solver for the boundary layer. Then search for the minimal non-local addition, e.g. a length that obeys a diffusion or relaxation equation sourced by the stress, which reduces to the local law where transport is negligible.
 3. **Boundary layer and jets.** Boundary layer data, then jets (free shear: no wall, τ set by entrainment). Mark where the principle breaks down.
