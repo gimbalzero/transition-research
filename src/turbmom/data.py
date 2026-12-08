@@ -18,7 +18,8 @@ Sources (all public, see data/*/README):
   pipe     Pirozzoli (2024) JFM 989 A5 / Pirozzoli & Wei (2025), Re_tau 500-12000
            (newton.dma.uniroma1.it/pipe)
   couette  Pirozzoli, Bernardini & Orlandi (2014) JFM 758, Re_tau 171-986
-           (newton.dma.uniroma1.it/couette)
+           (newton.dma.uniroma1.it/couette); Hoyas & Oberlack (2024) JFM 987 R9, Re_tau 1000, 2000
+           (www.fdy.tu-darmstadt.de, files Cou*.avg.txt)
   bl       Schlatter & Orlu (2010) zero-pressure-gradient boundary layer, Re_theta 670-4060
            (www.mech.kth.se/~pschlatt/DATA); delta = delta_99, tau taken from the DNS,
            profile extends beyond delta (eta > 1). Loaded only with include_bl=True.
@@ -109,12 +110,13 @@ def _pipe(path):
 
 def _couette(path):
     a = _numeric_rows(path)
-    m = re.search(r"coue(\d+)", Path(path).name)
+    m = re.search(r"(?:coue|Cou)(\d+)", Path(path).name)
     # columns: y/h y+ U+ u' v' w' u'v'+
     yp = a[:, 1]
     re_tau = yp[-1] / a[-1, 0]
-    return Profile("couette", re_tau, yp, a[:, 2], a[:, 6],
-                   "Pirozzoli, Bernardini & Orlandi (2014) JFM 758", meta=dict(nominal=int(m.group(1))))
+    src = ("Hoyas & Oberlack (2024) JFM 987 R9" if Path(path).name.startswith("Cou")
+           else "Pirozzoli, Bernardini & Orlandi (2014) JFM 758")
+    return Profile("couette", re_tau, yp, a[:, 2], a[:, 6], src, meta=dict(nominal=int(m.group(1))))
 
 
 def _open_channel(path):
@@ -148,7 +150,7 @@ def load_all(include_bl=False):
         out.append(_channel(f, "Lozano-Duran & Jimenez (2014)"))
     for f in sorted((DATA / "pipe_dns").glob("Pipe_profiles_Retau*.dat")):
         out.append(_pipe(f))
-    for f in sorted((DATA / "couette_dns").glob("coue*.dat")):
+    for f in sorted((DATA / "couette_dns").glob("coue*.dat")) + sorted((DATA / "couette_dns").glob("Cou*.avg.txt")):
         out.append(_couette(f))
     for f in sorted((DATA / "open_channel_dns").glob("oc_Retau*_profiles.dat")):
         out.append(_open_channel(f))

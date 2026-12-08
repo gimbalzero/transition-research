@@ -7,6 +7,8 @@ couette170        U_rms  0.67  U_max  1.65  drag  -16.9%
 couette258        U_rms  0.63  U_max  1.61  drag  -15.7%
 couette509        U_rms  0.64  U_max  1.89  drag  -16.8%
 couette989        U_rms  0.59  U_max  1.82  drag  -15.1%
+couette1033       U_rms  0.65  U_max  1.75  drag  -14.4%
+couette1975       U_rms  0.53  U_max  1.42  drag  -11.0%
 open_channel181   U_rms  0.14  U_max  0.26  drag   -1.5%
 open_channel541   U_rms  0.21  U_max  0.44  drag   +1.2%
 open_channel994   U_rms  0.32  U_max  0.61  drag   +2.8%

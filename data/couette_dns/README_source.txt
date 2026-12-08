@@ -83,3 +83,9 @@ CONTACT
   sergio.pirozzoli@uniroma1.it
 
 (README generated 2026-11-28)
+
+ADDITIONAL FILES: Cou1000.16pi.avg.txt, Cou2000.16pi.avg.txt
+Hoyas & Oberlack (2024) "Turbulent Couette flow up to Re_tau = 2000", JFM 987 R9,
+https://doi.org/10.1017/jfm.2024.369; downloaded from
+https://www.fdy.tu-darmstadt.de/fdyresearch/dns/turbulent_couette_flow_up_to_re____2000/
+Columns: y/h y+ U+ u'+ v'+ w'+ uv'+ dU/dy+ (lower half). Use with reference (see file header).

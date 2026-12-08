@@ -10,6 +10,8 @@ rounded: kappa=0.4066 A+=26.03 p=2/3 q=1/3
   couette258        U_rms  0.25  U_max  0.41  drag   -4.1%
   couette509        U_rms  0.32  U_max  0.72  drag   -7.0%
   couette989        U_rms  0.31  U_max  0.68  drag   -6.1%
+  couette1033       U_rms  0.26  U_max  0.60  drag   -5.3%
+  couette1975       U_rms  0.17  U_max  0.28  drag   -2.4%
   open_channel181   U_rms  0.48  U_max  0.92  drag   +6.6%
   open_channel541   U_rms  0.18  U_max  0.44  drag   +1.5%
   open_channel994   U_rms  0.19  U_max  0.37  drag   +1.6%
@@ -32,6 +34,8 @@ rounded: kappa=0.4066 A+=26.03 p=2/3 q=1/3
   couette258        U_rms  0.25  U_max  0.41  drag   -4.0%
   couette509        U_rms  0.31  U_max  0.70  drag   -6.9%
   couette989        U_rms  0.31  U_max  0.66  drag   -6.0%
+  couette1033       U_rms  0.26  U_max  0.59  drag   -5.2%
+  couette1975       U_rms  0.16  U_max  0.27  drag   -2.2%
   open_channel181   U_rms  0.48  U_max  0.91  drag   +6.5%
   open_channel541   U_rms  0.18  U_max  0.44  drag   +1.5%
   open_channel994   U_rms  0.19  U_max  0.37  drag   +1.6%

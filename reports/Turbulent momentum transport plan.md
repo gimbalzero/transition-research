@@ -34,6 +34,7 @@ For a fully developed parallel flow, the mean momentum balance gives one exact e
 | Channel | 180, 550, 934, 2000, 4179 | Hoyas & Jiménez 2006/08; Lozano-Durán & Jiménez 2014 (torroja.dmt.upm.es) |
 | Pipe | 496, 1132, 1972, 3027, 6008, 12055 | Pirozzoli 2024 JFM 989 A5 (CC BY 4.0) |
 | Couette | 170, 258, 509, 989 | Pirozzoli, Bernardini & Orlandi 2014 JFM 758 |
+| Couette | 1033, 1975 | Hoyas & Oberlack 2024 JFM 987 R9 (www.fdy.tu-darmstadt.de) |
 | Zero-pressure-gradient boundary layer | 252–1270 (Re_θ 677–4061) | Schlatter & Örlü 2010 JFM 659 (www.mech.kth.se/~pschlatt/DATA) |
 | Open channel (wall + free-slip surface) | 181, 541, 994, 1996, 3009, 6010 | Pirozzoli 2023 (newton.dma.uniroma1.it/open_channel, CC BY 4.0) |
 
@@ -246,6 +247,19 @@ So the transport model does what the local closure cannot.
 3. **A curvature input r/R halves the error on every planar held-out flow.** This is because it stops the pipe from biasing the shared constants. It cannot predict the pipe itself unless a curved flow is in the training set. The annular pipe data (between channel and pipe) would make it testable.
 4. **Fitted constants are stable** across held-out sets: κ = 0.38–0.40, A+ = 23–26, p = 0.56–0.76.
 5. **Low Re (Re_τ ≈ 180)** is an extrapolation failure for all of them: channel +14% to +15%, open channel +7% to +8%. Couette at low Re is fine (−4% to −5%).
+
+## Result 12: Couette at twice the Reynolds number (new data, nothing refitted)
+
+**New data.** Hoyas & Oberlack (2024) give Couette flow at Re_τ = 1033 and 1975, from an independent code. At Re_τ ≈ 1000 it agrees with Pirozzoli et al. to 0.2 in U_c+ (21.75 against 21.55).
+
+**Scores on these cases**, with the channel/pipe-fitted stress length (p = 2/3) unchanged:
+
+| Re_τ | Stress length | SA | k–ω 2006 |
+|---|---|---|---|
+| 1033 | −5.2%, U_rms 0.26 | −14.4% | −11.8% |
+| **1975** | **−2.2%, U_rms 0.16** | −11.0% | −8.9% |
+
+**What it shows.** The local principle's Couette error *shrinks* with Re (−7% at 509, −6% at 989, −2% at 1975). So part of the earlier Couette deficit was a finite-Re effect, not missing physics. The transport models stay 9–14% low at all Re. The baseline logs were rerun to include these cases.
 
 ## Next steps
 
