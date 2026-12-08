@@ -935,6 +935,17 @@ The imported-stress rule, unchanged from Result 35, makes every moving-wall pred
 - **Imported stress:** this is a counter-example. Taken with Result 35, the import mechanism is not set by region size alone. A wall-jet inner layer is fed, and a small Couette–Poiseuille region beside a moving wall is not. The difference is that the wall jet's neighbour is a *free* shear layer with large eddies and v′ ≈ 1.75u_τ, while here the neighbour is a wall layer.
 - **Decision:** the imported-stress rule stays an optional, flow-class-specific correction for wall layers beneath free shear, not part of the principle.
 
+**Addendum: four more held-out annuli** (Wang, Zhang & Zhao 2026, `data/annulus_wang2026/`, `validation/turbmom_annulus_wang.py`). Local principle with the own-wall circumference factor, frozen:
+
+| η = r_i/r_o | Re_f | Re_τ inner: DNS / model | Re_τ outer: DNS / model | τ_i/τ_o: DNS / model |
+|---|---|---|---|---|
+| 1 (channel) | 2450 | 157 / 161.4 (+2.8%) | 157 / 161.4 (+2.8%) | 1.000 / 1.000 |
+| 0.5 | 2450 | 164 / 166.7 (+1.6%) | 155 / 158.2 (+2.1%) | 1.120 / 1.110 |
+| 0.1 | 2450 | 194 / 188.6 (−2.8%) | 153 / 155.5 (+1.6%) | 1.608 / 1.471 |
+| 0.1 | 3062 | 233 / 226.2 (−2.9%) | 185 / 187.9 (+1.6%) | 1.586 / 1.449 |
+
+Every wall is within ±3% in Re_τ. The stress ratio is 8–9% low only for the thin inner cylinder (r_i⁺ ≈ 22–26), the known curved-sublayer limit of Result 25.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
