@@ -674,6 +674,20 @@ The cause: even at r_c/gap = 96, where Ri ≈ 0.01, the DNS convex friction is 8
 
 **Verdict.** The Richardson factor transfers on the destabilised (concave) side. On the stabilised (convex) side, at low Reynolds number, the flow is near relaminarization and the principle is not reliable. The flag is a convex wall with local Re_τ ≲ 150.
 
+## Result 27: two axes at once, the supersonic square duct
+
+**Test.** Does combining two validated axes, the 2-D cross-section (Result 19) and variable fluid properties with a predicted temperature (Result 22), introduce any new error? Data: Modesti, Pirozzoli & Grasso (2019), cold isothermal-wall square ducts D15A, D15B, D3 (`data/supduct_dns/`). Solver `src/turbmom/compressible_duct.py`: the duct operator with the semi-local closure and the energy equation, unchanged; ω = 0.683 from Result 22. Inputs: M_b and the mass-flux Reynolds number. Script `validation/turbmom_supersonic_duct.py`.
+
+| Case | M_b | Re*_τ DNS | Model | C_f error | ρ_c/ρ_w DNS / model | Semi-local Re_τ* |
+|---|---|---|---|---|---|---|
+| D15A | 1.5 | 228 | 238 | +9.3% | 0.689 / 0.691 | 146 |
+| D15B | 1.5 | 507 | 492 | −6.9% | 0.717 / 0.710 | 342 |
+| D3 | 3 | 483 | 512 | +10.6% | 0.352 / 0.347 | 140 |
+
+Grid-independent (n = 100 and 140 agree to 0.1%).
+
+**Verdict.** The combined errors are exactly those of the separate axes. At Re_τ* ≈ 342 the error is the duct's isotropic-eddy-viscosity ceiling (−7%; incompressible duct −7% to −9%). At Re_τ* ≈ 140–146 it is the low-Re offset of the supersonic channel and pipe (+8% to +14%). The centreline density, which sets the heat-transfer balance, is within 1.4%. The wall stress near the corner is low, as in the incompressible duct, because the secondary flow is missing (0.88 against 0.62 at z/h = 0.1 for D15B). The principle composes across geometry and fluid properties without retuning.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.

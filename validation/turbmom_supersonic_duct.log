@@ -1,0 +1,10 @@
+case  M_b  Re_b(mass) | Re*_tau DNS model err | Cf err | rho_c/rho_w DNS model | tau_w(z/h=0.1)/tau*_w DNS model | n
+D15A  1.5    6030   | 228  238.1  +4.4% |  +9.3% | 0.689 0.691 | 0.63 0.56 | 100
+D15A  1.5    6030   | 228  238.1  +4.4% |  +9.3% | 0.689 0.691 | 0.63 0.55 | 140
+D15B  1.5   14337   | 507  491.9  -3.0% |  -6.9% | 0.717 0.709 | 0.88 0.62 | 100
+D15B  1.5   14337   | 507  491.7  -3.0% |  -6.9% | 0.717 0.710 | 0.88 0.61 | 140
+D3    3.0    9841   | 483  511.9  +6.0% | +10.6% | 0.352 0.347 | 0.61 0.58 | 100
+D3    3.0    9841   | 483  511.6  +5.9% | +10.6% | 0.352 0.347 | 0.61 0.58 | 140
+Semi-local Re_tau* at the centre, Re*_tau sqrt(rho_c)/mu_c with mu = T^0.683: D15A 146, D15B 342, D3 140.
+Reference errors from the single-axis tests: incompressible duct Re*_tau 519 -9.2% (isotropic ceiling -7.4%),
+supersonic channel/pipe at Re_tau* ~ 145 +8% to +14% (low-Re offset, Result 23).
