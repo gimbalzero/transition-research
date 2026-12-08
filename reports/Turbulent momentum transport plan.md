@@ -600,6 +600,29 @@ The open channel at Re_τ = 181 and Couette at 170 need no low-Re change, so the
 
 **Verdict.** The reliability limit stands as an explicit boundary: confined flows (channel, pipe, duct, compressible channel and pipe) at Re_τ or Re_τ* below about 300 carry +5% to +16% drag error.
 
+## Result 24: profile shapes and the measured eddy length in free shear flows
+
+**Question.** Results 18 tested only spreading rates. Do the predicted profile shapes match, and is the principle's length (harmonic combination of the distances to the two turbulent edges) the length the measurements imply?
+
+**Data.** AGARD AR-345 chapter 6: plane jet (Gutmark & Wygnanski 1976), round jet (Hussein, Capp & George 1994), mixing layer U2/U1 = 0.6 (Bell & Mehta 1990). Script `validation/turbmom_jet_profiles.py`, log alongside. The measured length is l = √(−u'v')/|dU/dy|, with the edges placed by the same rule as the model (c × the 1% point) but taken from the *measured* profile, so the comparison is a priori (no solution of the model involved).
+
+**Profiles (model solutions, constants frozen, ξ = y/y½).**
+- Round jet (axis factor q = 0.352): U/U_c within 0.07 everywhere; u'v'/U_c² within 0.003 out to ξ = 1.0, 30% high at ξ = 1.5.
+- Plane jet: U/U_c within 0.06 in the core, but it drops to zero at ξ ≈ 1.7 against a measured 1% point of 2.3; u'v'/U_c² is 60–70% high in the core (the spreading error of Result 18).
+
+**Measured length / principle's length:**
+
+| Position | Plane jet | Round jet (with axis factor) | Mixing layer |
+|---|---|---|---|
+| Core (shear region) | 0.43–0.53 | 0.71–0.79 | 0.69–0.75 |
+| Near the edges | 0.9–1.1 | 0.9–1.2 | 1.0–1.7 |
+
+The measured length is close to **uniform** across each layer: l/y½ ≈ 0.20–0.21 (plane jet), 0.22–0.24 (round jet); l/(y0.1−y0.9) ≈ 0.12–0.13 (mixing layer). That is Prandtl's constant-length picture, not the parabola-like shape of the harmonic edge length, which is too large in the core and vanishes at the edges.
+
+**Why the mixing layer still spreads correctly.** Its length is 30% too large in the core and too small at the edges; the two errors cancel in the spreading rate. In the jets the core excess dominates. Normalised by the 1% half-width h, the measured length is 0.15 h in the mixing layer but 0.09–0.10 h in both jets, so no single length ∝ width fits both classes either.
+
+**Verdict.** In free shear the bounding-surface geometry fixes the *scale* of the eddies only to within a factor of about 2: jets, whose shear changes sign across the layer, carry eddies about half (plane) or three quarters (round) of the bounding-surface size in the core, and the eddy length does not vanish at a turbulent edge as it does at a wall. The edge reading of the principle is therefore a calibrated interpolation for free shear, reliable for mixing layers and wakes, not a transferable law for jets.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.

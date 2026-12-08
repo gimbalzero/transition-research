@@ -1,0 +1,77 @@
+# Axisymmetric Jet SHL30
+#
+# Experiments of:
+# Hussein, H.J., Capp, S.P. and George, W.K. (1994)
+# "Velocity measurements in a high-Reynolds-number, momentum conserving,
+#  axisymmetric, turbulent jet"
+# J. Fluid Mech., Vol. 258, pp. 31-75.
+#
+# Nomenclature:
+#
+# U      : time-mean of velocity component in mean-flow direction
+# U_c    : time-mean of local centre line velocity
+# U_0    : exit velocity
+# u      : turbulent fluctuation in streamwise      (x) direction ; U(t) = U + u(t)
+# v      : turbulent fluctuation in radial          (r) direction ; V(t) = V + v(t)
+# w      : turbulent fluctuation in circumferential (z) direction ; W(t) = W + w(t)
+# eta    = r/(x-x_0)
+# r      : radial distance from centre line
+# x-x_0  : streamwise distance from virtual origin
+# D      : exit diameter
+#
+# Data provided:
+#
+# spreading rate:
+# dr_1/2 / dx = 0.094 = const.
+# r_1/2  : jet half-width (r, where U = U_c/2)
+#
+# decay of centre line velocity U_c:
+#   U_0/U_c  =  (x/D - x_0/D)/B_u
+# with  B_u  =  5.8
+#
+# Profiles of:
+# U/U_c  denoted U below
+# __ 
+# uu  / U_c^2   denoted u^2 below (and in the original paper)
+# __ 
+# vv  / U_c^2   denoted v^2 below (and in the original paper)
+# __ 
+# ww  / U_c^2   denoted w^2 below (and in the original paper)
+# ___
+# uuu / U_c^3   denoted u^3  below (and in the original paper)
+# ___
+# uvv / U_c^3   denoted uv^2 below (and in the original paper)
+# ___
+# uww / U_c^3   denoted uw^2 below (and in the original paper)
+# __
+# uv  / U_c^2   denoted uv   below (and in the original paper)
+# ___
+# vuu / U_c^3   denoted vu^2 below (and in the original paper)
+# ___
+# vvv / U_c^3   denoted v^3  below (and in the original paper)
+# ___
+# vww / U_c^3   denoted vw^2 below (and in the original paper)
+#
+# as curve fits to the function
+#
+# p(eta) = (c0 + c1*eta   + c2*eta^2 + c3*eta^3 + c4*eta^4
+#                c5*eta^5 + c6*eta^6 + c7*eta^7 )*exp(-A*eta^2)
+#
+# where
+# p      : quantity in first column
+# range of validity       0 < eta < 0.22
+# except for vw^2         0 < eta < 0.14
+#
+#
+# quty.	c0          c1           c2           c3           c4           c5           c6           c7           A
+U      1.0000e+00   0.0000e+00   1.2120e+01   0.0000e+00   2.8150e+03   0.0000e+00   0.0000e+00   0.0000e+00   111
+u^2    7.6480e-02   0.0000e+00   1.7290e+01   0.0000e+00   -4.8450e+02  0.0000e+00   5.8640e+04   0.0000e+00   156
+v^2    4.7230e-02   0.0000e+00   2.2220e+00   0.0000e+00   5.1740e-01   0.0000e+00   0.0000e+00   0.0000e+00   79
+w^2    4.9000e-02   0.0000e+00   2.3160e+00   0.0000e+00   5.7450e-01   0.0000e+00   0.0000e+00   0.0000e+00   73
+u^3    2.1390e-03   0.0000e+00   2.3980e+00   0.0000e+00   -1.5510e+00  0.0000e+00   1.8890e+03   0.0000e+00   134
+uv^2   -1.2520e-03  0.0000e+00   8.7460e-01   0.0000e+00   -7.0800e-01  0.0000e+00   8.9950e+02   0.0000e+00   135
+uw^2   -1.2200e-03  0.0000e+00   -1.6450e-01  0.0000e+00   2.5580e+02   0.0000e+00   4.2380e+00   0.0000e+00   262
+uv     0.0000e+00   5.5000e-01   0.0000e+00   -2.9620e+01  0.0000e+00   1.2820e+03   0.0000e+00   -1.8980e+04   78
+vu^2   0.0000e+00   -3.8750e-02  0.0000e+00   2.6470e+01   0.0000e+00   -7.9880e+02  0.0000e+00   5.3400e+04   195
+v^3    0.0000e+00   4.8700e-02   0.0000e+00   3.5180e-01   0.0000e+00   6.7710e+00   0.0000e+00   -6.2500e+02   65
+vw^2   0.0000e+00   3.0000e-02   0.0000e+00   5.1700e+00   0.0000e+00   -4.8300e+02  0.0000e+00   7.5870e+03   100

@@ -1,0 +1,176 @@
+**** DATA PUBLISHED IN JOURNAL ARTICLE --- Development of Two-Stream ****
+**** Mixing Layer from Tripped and Untripped Boundary Layers ****
+**** AIAA JNL. vol.28, 1990) by J.H. Bell and R.D. Mehta ****
+Streamwise Development of Maximum Primary Shear Stress.
+TML/UML STUDY JULY 11 1989 
+Streamwise Distance From Splitter Plate, X (cm)
+Maximum Shear Stress(u'v')[LH.6]max[LXHX]/U[LH.6]0[E]2[EX]
+ $OPTIONS
+ ORIENT ='LANDSCAPE',
+ LEGEND = 'Untripped B-Ls, UML'
+ XCOL = 1, YCOL = 2
+ FIT = 'TIGHT'
+ $END
+  7.8  .00795
+ 16.7  .01348
+ 37.0  .01785
+ 57.3  .01502
+ 77.6  .01428
+108.1  .01339
+128.4  .01272
+189.4  .01182
+250.3  .01098
+END CURVE
+ $OPTIONS
+ ORIENT ='LANDSCAPE',
+ LEGEND = 'Tripped B-Ls, TML'
+ XCOL = 1, YCOL = 2
+ FIT = 'TIGHT'
+ $END
+  7.8  .01492
+ 16.7  .01131
+ 57.3  .00942
+ 77.6  .00948
+108.1  .01029
+128.4  .01032
+189.4  .01059
+250.3  .01183
+END FRAME
+Streamwise Development of Streamwise Fluctuation.
+MLDEV/TML/UML STUDY JULY 11 1989 
+Streamwise Distance From Splitter Plate, X (cm)
+Maximum Stress (u [EH.6]2[EXHX])[LH.6]max[LXHX]/U[LH.6]0[E]2[EX]
+ $OPTIONS
+ LEGEND = 'Untripped B-Ls, UML'
+ XCOL = 1, YCOL = 2
+ FIT = 'TIGHT'
+ $END
+  7.8  .04753
+ 16.7  .06191
+ 37.0  .05083
+ 57.3  .03690
+ 77.6  .03637
+108.1  .03289
+128.4  .03243
+189.4  .03087
+250.3  .03037
+END CURVE
+ $OPTIONS
+ ORIENT ='LANDSCAPE',
+ LEGEND = 'Tripped B-Ls, TML'
+ XCOL = 1, YCOL = 2
+ FIT = 'TIGHT'
+ $END
+  7.8  .04168
+ 16.7  .03335
+57.3   .02775
+77.6   .02661
+108.1  .02860
+128.4  .03009
+189.4  .03045
+250.3  .03210
+END FRAME
+Streamwise Development of Maximum Vertical Fluctuation.
+MLDEV/TML/UML STUDY JULY 11 1989 
+Streamwise Distance From Splitter Plate, X (cm)
+Maximum Stress (v [EH.6]2[EXHX])[LH.6]max[LXHX]/U[LH.6]0[E]2[EX]
+ $OPTIONS
+ ORIENT ='LANDSCAPE',
+ LEGEND = 'Untripped B-Ls, UML'
+ XCOL = 1, YCOL = 2
+ FIT = 'TIGHT'
+ $END
+  7.8  .12759
+ 16.7  .08869
+ 37.0  .04462
+ 57.3  .02877
+ 77.6  .02522
+108.1  .01988
+128.4  .01901
+189.4  .01752
+250.3  .01557
+END CURVE
+ $OPTIONS
+ ORIENT ='LANDSCAPE',
+ GRID=1,
+ LEGEND = 'Tripped B-Ls, TML'
+ XCOL = 1, YCOL = 2
+ FIT = 'TIGHT'
+ $END
+  7.8  .01948
+ 16.7  .01657
+57.3   .01508
+77.6   .01575
+108.1  .01754
+128.4  .01757
+189.4  .01820
+250.3  .01795
+END FRAME
+Streamwise Development of Maximum Spanwise Fluctuation.
+TML/UML STUDY JULY 11 1989 
+Streamwise Distance From Splitter Plate, X (cm)
+Maximum Stress (w [EH.6]2[EXHX])[LH.6]max[LXHX]/U[LH.6]0[E]2[EX]
+ $OPTIONS
+ ORIENT ='LANDSCAPE',
+ LEGEND = 'Untripped B-Ls, UML'
+ XCOL = 1, YCOL = 2
+ FIT = 'TIGHT'
+ $END
+  7.8  .01058
+ 16.7  .01864
+ 37.0  .03226
+ 57.3  .02484
+ 77.6  .02648
+108.1  .02318
+128.4  .02239
+189.4  .02242
+250.3  .02228
+END CURVE
+ $OPTIONS
+ ORIENT ='LANDSCAPE',
+ LEGEND = 'Tripped B-Ls, TML'
+ XCOL = 1, YCOL = 2
+ FIT = 'TIGHT'
+ $END
+  7.8  .02282
+ 16.7  .02131
+57.3   .01939
+77.6   .01911
+108.1  .02151
+128.4  .02234
+189.4  .02085
+250.3  .02026
+END FRAME
+Streamwise Development of Averaged Maximum Secondary Shear Stress.
+TML/UML STUDY OCTOBER 26 1989 
+X (cm)
+(u'w')[LH.6]max[LXHX]/U[LH.6]0[E]2[EX]
+ $OPTIONS
+ ORIENT ='LANDSCAPE', HEIGHT=5.0, WIDTH=8.0,
+ FIT='TIGHT', LEGEND = 'Untripped Initial Boundary Layers'
+ XMIN=0.0, XMAX=275.0
+ YMIN=0.0, YMAX = 0.03
+ xstep=50.,ystep=0.01
+ $END
+  7.8  .0249
+ 16.7  .0117
+ 37.0  .00725
+ 57.3  .00605
+ 77.6  .00525
+108.1  .0032
+128.4  .00285
+189.4  .0019
+250.3  .0014
+END CURVE
+ $OPTIONS
+ FIT='TIGHT', LEGEND = 'Tripped Initial Boundary Layers'
+ $END
+  7.8  .00185
+ 16.7  .00198
+ 57.3  .00133
+ 77.6  .00143
+108.1  .00137
+128.4  .00135
+189.4  .00135
+250.3  .00106
+END FRAME
