@@ -1,0 +1,8 @@
+dx/y_1/2   dy_1/2/dx (x > x_end/2)   y_m/y_1/2   Cf        Re_m (end)
+0.040      0.1344                  0.078       6.641e-03 2.499e+04
+0.020      0.1110                  0.088       6.516e-03 2.044e+04
+0.010      0.0990                  0.092       6.569e-03 1.803e+04
+0.005      0.0969                  0.094       6.665e-03 1.748e+04
+measured: dy_1/2/dx 0.073 +- 0.002 / 0.078 / 0.081;  y_m/y_1/2 0.13-0.17
+(the self-referential stress, (1 + nu_t) du/dy, gave non-convergent results with dx:
+ 0.093 / 0.105 / 0.070 at dx/y_1/2 = 0.04 / 0.02 / 0.01, the instability of Result 14)

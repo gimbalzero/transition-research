@@ -23,7 +23,7 @@ Constants: κ = 0.401, A = 25.2, p = 0.639 (channel); q = 0.35 (one pipe case); 
 | Curved channel, split between the walls (no curvature term) | convex +13% to +68%, concave −1% to −17%: **outside the reliable range** |
 | Curved channel, with one Richardson curvature factor (β fitted on one case) | r_c/H ≥ 6, Re_b ≥ 20000: −6% to +13%; r_c/H = 3 and Re_b = 10000 still fail |
 
-**Free shear flows (Result 18):** mixing layer and wake predicted; jets spread 22–65% too fast.
+**Free shear flows (Result 18):** mixing layer and wake predicted; jets (free and wall) spread 19–65% too fast.
 
 **Not yet tested:** ducts, curvature between channel and pipe (annulus), and rough walls.
 
@@ -466,9 +466,11 @@ The self-similar equations depend only on √S/λ, so S scales exactly with the 
 
 The alternative reading, eddies bounded by the centre plane and one edge as if by a wall, fails everywhere: every S is 63–85% too low.
 
+**The wall jet** (a wall below, still air above) uses the principle's boundary-layer form unchanged: the wall and the turbulent edge are the bounding surfaces, the stress factor is normalised by the wall stress, and the stress comes from the momentum balance (`src/turbmom/walljet.py`, `validation/turbmom_wall_jet.py`). Taking the stress from the eddy viscosity itself instead made the step-size study diverge, the same instability as in Result 14. The spreading rate converges with step size to about 0.096. The measured values are 0.073 ± 0.002 (Launder & Rodi), 0.078 and 0.081, so the error is +19% to +31%. The velocity maximum sits at y_m/y½ = 0.094 against 0.13–0.17 measured. The outer, jet-like layer is over-mixed, as in the free jets, but less so, because the wall limits the eddies.
+
 **Verdict.**
 - **Predicted:** the mixing layer and the small-deficit wake, with nothing refitted.
-- **Not predicted:** jets. The plane jet spreads 65% too fast and the round jet 22% too fast.
+- **Not predicted:** jets. The plane jet spreads 65% too fast, the round jet 22% and the wall jet 19–31%.
 - **Axisymmetry:** the pipe's frozen factor turns the round jet from faster than the plane jet to slower, which is the measured ordering. This is the round-jet/plane-jet anomaly that standard RANS models get wrong, but the factor over-corrects the ratio (0.68 against 0.85–0.94), because the plane jet itself is too fast.
 
 The flows that fail are those driven by their own momentum excess, with the velocity maximum inside the turbulent layer. Their eddies are about 25% smaller than the edge-to-edge geometry implies.

@@ -1,7 +1,12 @@
-"""Plane wall jet in still air, principle unchanged (constants frozen). Measured:
-dy_1/2/dx = 0.073 +- 0.002 (Launder & Rodi 1983 review), 0.078 (Eriksson et al. 1998),
-0.081 (Abrahamsson et al.); y_m/y_1/2 = 0.13-0.17 (Launder & Rodi; Eriksson 0.17).
-    python validation/turbmom_wall_jet.py -> .log
+"""Plane wall jet in still air, principle unchanged (constants frozen), stress from the
+momentum balance (src/turbmom/walljet.py). Step-size study, since the march is first order
+in dx (v lagged one station). Start: Re_m = U_m y_1/2 / nu = 5000; march to x = 6e5 nu/U_m0
+(y_1/2 grows about 6x); spreading rate fitted over the last half.
+
+Measured: dy_1/2/dx = 0.073 +- 0.002 (Launder & Rodi 1983 review), 0.078 (Eriksson et al.
+1998), 0.081 (Abrahamsson et al. 1994); y_m/y_1/2 = 0.13-0.17 (as quoted by Ahlman,
+Brethouwer & Johansson 2007, Phys. Fluids 19, 065102).
+    python validation/turbmom_wall_jet.py [dx_frac ...] -> .log  (each dx_frac takes minutes to an hour)
 """
 import sys
 from pathlib import Path
@@ -10,21 +15,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from turbmom import walljet
 
 y = np.concatenate([[0.0], np.geomspace(0.2, 4e6, 499)])
-yh0, ym0 = 5e3, 0.16 * 5e3
-# start: 1/7 law below y_m, Gaussian above (U_m = 1, nu = 1 -> Re_m = 5000)
+yh0, ym0 = 5e3, 800.0
 u0 = np.where(y < ym0, (y / ym0) ** (1 / 7), np.exp(-np.log(2) * ((y - ym0) / (yh0 - ym0)) ** 2))
-x_end = float(sys.argv[1]) if len(sys.argv) > 1 else 1.5e6
-hist, fin = walljet.march(y, u0, x_end)
-x = np.array([h["x"] for h in hist]); yh = np.array([h["yh"] for h in hist])
-lines = ["x        y_1/2     y_m/y_1/2  U_m      Re_m     Cf        momentum/M0   local dy1/2/dx"]
-M0 = hist[0]["M"]
-for i, h in enumerate(hist):
-    g = np.gradient(yh, x)[i]
-    lines.append(f"{h['x']:.3e} {h['yh']:.3e} {h['ym']/h['yh']:.3f}     {h['um']:.4f}  {h['Rem']:.3e} {h['cf']:.3e} {h['M']/M0:.3f}         {g:.4f}")
-k = x > x[-1] / 4
-fit = np.polyfit(x[k], yh[k], 1)[0]
-lines.append(f"\nspreading rate over the last 3/4 of x (y_1/2 grew {yh[-1]/yh[k][0]:.1f}x): dy_1/2/dx = {fit:.4f}   "
-             f"(measured 0.073 +- 0.002; 0.078; 0.081)")
-lines.append(f"final y_m/y_1/2 = {hist[-1]['ym']/hist[-1]['yh']:.3f}  (measured 0.13-0.17)")
-print("\n".join(lines[-25:]))
+lines = ["dx/y_1/2   dy_1/2/dx (x > x_end/2)   y_m/y_1/2   Cf        Re_m (end)"]
+for dxf in [float(a) for a in sys.argv[1:]] or [0.04, 0.02, 0.01, 0.005]:
+    h, _ = walljet.march(y, u0, 6e5, dx_frac=dxf, nrec=80)
+    x = np.array([a["x"] for a in h]); yh = np.array([a["yh"] for a in h]); k = x > x[-1] / 2
+    lines.append(f"{dxf:.3f}      {np.polyfit(x[k], yh[k], 1)[0]:.4f}                  {h[-1]['ym']/h[-1]['yh']:.3f}       "
+                 f"{h[-1]['cf']:.3e} {h[-1]['Rem']:.3e}")
+    print(lines[-1], flush=True)
+lines.append("measured: dy_1/2/dx 0.073 +- 0.002 / 0.078 / 0.081;  y_m/y_1/2 0.13-0.17")
 Path(__file__).with_suffix(".log").write_text("\n".join(lines) + "\n")
