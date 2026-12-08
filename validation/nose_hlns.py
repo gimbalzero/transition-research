@@ -118,12 +118,13 @@ def cached(mode, cases, procs=2):
     have = {json.dumps(r["case"]["key"]) for r in old}
     todo = [c for c in cases if json.dumps(c["key"]) not in have]
     if todo:
+        # save after every finished case, so a crash or restart loses at most the runs in flight
         with Pool(procs) as pool:
-            new = pool.map(run, todo)
-        old += new
-        path.write_text(json.dumps(old))
-    keys = {json.dumps(c["key"]) for c in cases}
-    return [r for r in old if json.dumps(r["case"]["key"]) in keys]
+            for r in pool.imap_unordered(run, todo):
+                old.append(r)
+                path.write_text(json.dumps(old))
+    by_key = {json.dumps(r["case"]["key"]): r for r in old}
+    return [by_key[json.dumps(c["key"])] for c in cases]   # in the order of `cases`
 
 
 if __name__ == "__main__":
