@@ -24,21 +24,30 @@ import numpy as np
 CONST = dict(kappa=0.401, A=25.2, p=0.639, q=None, c=1.118)
 
 
-def length(yp, tau, geometry="channel", eta=None, edge_eta=None, const=None):
+def length(yp, tau, geometry="channel", eta=None, edge_eta=None, const=None, roughness=None):
+    """roughness (optional, Result 39): dict(ks_plus=k_s+, d0=d0/k_s[, dD=dD/k_s]). The near-wall
+    part sees a displaced origin: the wall distance y+ -> y+ + d0 k_s+ and the damping argument
+    y+ -> y+ + dD k_s+ (dD defaults to d0); tau, r/R and the edge stay functions of the true y (the
+    outer part is unchanged). None = smooth wall."""
     k = {**CONST, **(const or {})}
     t = np.maximum(tau, 1e-12)
+    yd = yp
+    if roughness is not None:
+        ks = roughness["ks_plus"]
+        yd = yp + roughness.get("dD", roughness["d0"]) * ks
+        yp = yp + roughness["d0"] * ks
     F = t ** k["p"]
     if geometry == "pipe" and k["q"]:
         F = F * np.maximum(1.0 - eta, 1e-12) ** k["q"]
     if edge_eta is not None:
         F = np.minimum(F, np.maximum(1.0 - eta / edge_eta, 0.0))
-    return k["kappa"] * yp * (1.0 - np.exp(-yp * np.sqrt(t) / k["A"])) * F
+    return k["kappa"] * yp * (1.0 - np.exp(-yd * np.sqrt(t) / k["A"])) * F
 
 
-def closure(const=None):
-    """Closure for rans1d.solve (parallel flows: no edge)."""
+def closure(const=None, roughness=None):
+    """Closure for rans1d.solve (parallel flows: no edge). roughness: see length()."""
     def f(yp, eta, S, ctx):
-        l = length(yp, ctx["tau"], ctx["geometry"], eta, None, const)
+        l = length(yp, ctx["tau"], ctx["geometry"], eta, None, const, roughness)
         return l**2 * np.abs(S)
     f.label = "stress length (principle)"
     return f

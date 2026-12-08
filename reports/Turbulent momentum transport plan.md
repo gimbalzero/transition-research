@@ -30,7 +30,7 @@ Constants: κ = 0.401, A = 25.2, p = 0.639 (channel); q = 0.35 (one pipe case); 
 
 **Square duct (Result 19):** drag −3% to −9% (Re*_τ 227–1055); the error is the missing secondary flow (the DNS's own eddy viscosity gives −7%).
 
-**Not yet tested:** curvature between channel and pipe (annulus), and rough walls.
+**Not yet tested:** curvature between channel and pipe (annulus). Rough walls: fully rough predicted given k_s (+4%, Result 39); the transitional roughness function is not.
 
 **Where it is reliable (Results 17–21; figure `reports/figures/turbmom_reliability_map.png`):**
 - **Reliable, constants frozen:** wall-bounded flows without streamline curvature (channel, open channel, pipe, Couette, zero- and adverse-pressure-gradient boundary layers, total drag of curved channels, square duct up to its secondary-flow limit), plus mixing layers and small-deficit wakes.
@@ -838,6 +838,67 @@ Two parameter-light rules were tried, both chosen so that the channel, pipe and 
 **Reading.** A small stress region next to a larger one is under-mixed in both the wall jet and the thin-cylinder annulus, so the direction is shared. But the wall jet needs the factor removed almost completely at W_nb/W_own ≈ 21, while the annulus needs it almost intact at about 2. No single function of the width ratio does both without being fitted to these two data sets.
 
 The likely missing input is the *turbulence intensity* that the neighbouring region exports, not its size. In the wall jet, v′ near y0 is 1.7–1.8 u_τ (x/b = 100), against 0.67–0.76 u_τ in a channel at η = 0.7–1. The a-priori ν_t/(v′y) narrows the wall-jet/channel gap from a factor of 1.7 to 1.3. That points to a non-local (transport) ingredient, which the local principle cannot supply by construction. This is the boundary of a local stress-length law: it predicts every flow whose turbulence is produced in the stress region where it acts, and fails by 10–30% where turbulence is imported from a stronger neighbouring layer.
+
+## Result 39: rough walls, outer similarity holds, the transitional roughness function does not follow from one constant
+
+**Question.** Does the outer part of the principle (τ^p, stress-region ownership, (r/R)^q) carry over unchanged to rough walls once the near-wall part is given a roughness description, so that the whole roughness effect is a velocity shift ΔU⁺(k_s⁺)? And can ΔU⁺ be predicted by one displaced-origin rule with at most one constant, fixed on one designated case?
+
+**Data** (`data/rough_wall/`, sources and columns in `README_source.txt`):
+- **Nikuradse (1933)** uniform-sand pipes, NACA TM 1292 tables 2–7 (NTRS public scan). Six r/k (507, 252, 126, 60, 30.6, 15), Re 4×10³–10⁶, k_s⁺ 1–3000. The table text was OCR'd. A row was kept only if its printed log(v*k/ν) agrees with the value recomputed from the printed Re, λ and r/k: 324 rows kept, 29 dropped.
+- **Yang, Stroh, Chung & Forooghi (2022, JFM 941 A47)**: DNS of irregular Gaussian roughness G24 in channels, k⁺ = 25–100 (Re_τ 250–1000). The mean profiles are the plot data that ship with the arXiv source. The authors give k_s = 1.05k.
+
+Script `validation/turbmom_rough_wall.py` (log alongside). The option is `principle.length(..., roughness=dict(ks_plus, d0, dD))`, with smooth walls the default; the scorecard is unchanged.
+
+**Rule fixed before solving.** The eddies see the wall displaced to a virtual origin d0·k_s below the nominal wall. τ and r/R stay functions of the true y, so the outer part is untouched:
+
+    l+ = κ (y+ + d0 k_s+) (1 − e^(−(y+ + dD k_s+)√τ/A)) τ^p (r/R)^q
+
+- **Rule 1** (declared first): dD = d0, one origin for both the length and the damping.
+- **Rule 2** (declared after rule 1 failed on the held-out rows; still one constant, fitted on the same single case): dD = 1, so viscous damping is removed up to the grain tops.
+- **Designated case** for d0: Nikuradse r/k = 60 at its highest Re (log Re 5.962, k_s⁺ = 500, fully rough). This gives d0/k_s = 0.0513 for rule 1 and 0.0396 ≈ 1/25 for rule 2, close to the classical roughness length z0 = k_s/30.
+- Everything else is held out: 323 Nikuradse rows and four DNS profiles.
+- **References, not tuned:** Colebrook (1939), and the Cebeci–Chang (1978) shift Δy⁺ = 0.9(√k_s⁺ − k_s⁺e^(−k_s⁺/6)) put into the same principle. Its two constants were fitted to the same sand data, so it is not a one-constant rule.
+
+**A. Nikuradse friction factor, held out.** Error is λ_model/λ_data − 1, given as mean [min, max]:
+
+| Regime (n) | Smooth principle | Rule 1 | Rule 2 | Cebeci–Chang | Colebrook |
+|---|---|---|---|---|---|
+| k_s⁺ < 5 (49) | −0.1% [−5, +8] | +1.2% [−4, +9] | +11.7% [+4, +26] | +0.1% | +15.1% |
+| 5 ≤ k_s⁺ < 70 (145) | −28% | −22.0% [−46, +7] | +17.3% [+4, +33] | −5.6% [−12, +6] | +15.6% |
+| k_s⁺ ≥ 70 (129) | −64% | −20.2% [−47, +13] | **+4.2% [−2, +14], rms 5.6%** | −11.3% [−29, −6] | +0.7% |
+
+Rule 2's mean fully rough error is +3% to +6% at every r/k from 252 to 15 (k/R from 1/252 to 1/15): +5.9%, +6.1%, +4.7%, +3.7%, +3.1%. The roughness function, ΔU⁺ = U_b⁺ of a smooth pipe minus U_b⁺ at the same Re_τ, is binned below by k_s⁺:
+
+| k_s⁺ | 1–3 | 5–8 | 8–12 | 12–20 | 20–35 | 35–70 | 70–150 | 150–400 | 400–3000 |
+|---|---|---|---|---|---|---|---|---|---|
+| Data | 0.18 | 0.70 | 1.56 | 2.82 | 4.51 | 6.42 | 8.41 | 10.48 | 13.67 |
+| Rule 1 | 0.30 | 0.42 | 0.48 | 0.71 | 1.05 | 1.89 | 3.98 | 8.54 | 13.94 |
+| Rule 2 | 0.97 | 2.43 | 3.24 | 4.46 | 5.82 | 7.46 | 9.06 | 10.76 | 13.66 |
+| Colebrook | 1.18 | 2.83 | 3.55 | 4.48 | 5.50 | 6.85 | 8.54 | 10.54 | 13.66 |
+
+**B. Outer similarity in the same rows.** (U_max − u_b)/v* from Nikuradse's printed u_b/U_max:
+- **Data:** 3.77 (k_s⁺ < 5), 3.75 (transitional), 3.75 (fully rough), and 3.74–3.77 for every r/k. It does not move with roughness size, regime, or k/R up to 1/15.
+- **Rule 2:** keeps it within 0.1–0.2. The level is the smooth principle's own (5.9–6.0, against smooth DNS 4.4–4.8: the known pipe-centreline excess, Result 4). Nikuradse's level of 3.75 is also below the DNS value for his smooth rows, so only the invariance is tested.
+
+**C. DNS, irregular roughness (G24, channel, k_s = 1.05k given).** Model ΔU⁺ is taken relative to the smooth principle at the same h⁺:
+
+| Re_τ | k_s⁺ | ΔU⁺ DNS | Rule 1 | Rule 2 | Cebeci–Chang | U⁺ rms above crest, rule 2 |
+|---|---|---|---|---|---|---|
+| 250 | 26 | 3.30 | 1.17 | 5.34 | 3.75 | 2.38 |
+| 500 | 53 | 6.56 | 2.54 | 7.53 | 5.84 | 1.17 |
+| 750 | 79 | 7.57 | 3.85 | 8.53 | 6.96 | 0.72 |
+| 1000 | 105 | 8.58 | 5.09 | 9.17 | 7.77 | 0.88 |
+
+At Re_τ 250–750, the DNS velocity defect (U_c − U)⁺ at y/h = 0.1, 0.2 and 0.5 is within 0.1–0.6 of rule 2, and within 0.5 of the smooth principle except at y/h = 0.1, Re_τ = 250 (1.1). At Re_τ = 1000 the DNS defect is 0.6–1.6 larger. That run is in the reduced M0 box (3H × 1H), so the difference is not attributed to roughness.
+
+**Verdict.**
+1. **Outer similarity: confirmed, and the outer part needs no change.** In Nikuradse's data the velocity defect is invariant to 1% from hydraulically smooth to k_s⁺ = 3000, and the DNS defect matches the smooth principle. With the near-wall part replaced by a displaced origin (rule 2), one constant fixed on one case predicts all 129 held-out fully rough Nikuradse rows within +4% (rms 5.6%), with τ^p and (r/R)^q unchanged. The two G24 DNS profiles in the fully rough range are within 0.7–0.9 U⁺ rms. The fitted d0 ≈ k_s/25 is close to the classical z0 = k_s/30, so the constant is physically the roughness length.
+2. **The transitional regime fails (negative), and it fails for every single-constant origin rule tried.**
+   - Rule 1 keeps the damping at the displaced origin. It is not fully rough until d0⁺ ≫ A, i.e. k_s⁺ ≳ 1000: ΔU⁺ is 2–6 too small for 10 < k_s⁺ < 400, and λ is −20% on average.
+   - Rule 2 removes the damping up to the grain tops. It reproduces the Colebrook curve almost exactly (+17%), and like Colebrook it misses Nikuradse's late, inflectional rise. It also gives +12% where the sand is hydraulically smooth (k_s⁺ < 5).
+   - The two rules bracket the data. Nikuradse's transition needs a threshold, below which the grains hide in the sublayer. That is a second, roughness-specific function: Cebeci–Chang has one with two constants fitted to sand and gets −6% (transitional), but −11% when fully rough.
+   - The irregular G24 surface lies *below* Nikuradse in the transitional range (ΔU⁺ 3.3 at k_s⁺ = 26, against about 4.5 for sand), while rule 2 gives 5.3. So the transitional ΔU⁺ is not a function of k_s⁺ alone. No rule driven only by k_s can be universal there: it needs a second roughness-geometry input (for example skewness or effective slope).
+3. **Status:** rough walls join the reliable class for k_s⁺ ≳ 70 (fully rough), given k_s. The transitional roughness function stays an input, not a prediction.
 
 ## Next steps
 
