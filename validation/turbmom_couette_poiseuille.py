@@ -48,3 +48,46 @@ for Re, Pd in dns.items():
                  f"{out[1][0]:.5f} | {100*(out[1][0]/pd-1):+.1f}% | {rtd:.0f} {out[0][1]:.0f}")
     print(lines[-1], flush=True)
 Path(__file__).with_suffix(".log").write_text("\n".join(lines) + "\n")
+
+
+# --- the same test for Spalart-Allmaras (standard constants, d = distance to the nearest wall, as published)
+from scipy.linalg import solve_banded
+from turbmom import sa as SA
+
+
+def sa_dUplus(Re_tau, n=801, iters=60000):
+    s = np.linspace(0, 1, n); y = Re_tau * (1 - np.cos(np.pi * s))           # 0 .. 2 Re_tau, both walls
+    eta = y / (2 * Re_tau); tau = 1 - eta
+    d = np.maximum(np.minimum(y, 2 * Re_tau - y), 1e-12)
+    dyf = np.diff(y); vol = np.empty(n); vol[1:-1] = 0.5 * (y[2:] - y[:-2]); vol[0] = vol[-1] = 1.0
+    nu = SA.KAP * d * np.maximum(tau, 0) + 1e-3; nu[0] = nu[-1] = 0.0
+    for it in range(iters):
+        fv1 = SA._fv1(nu); nut = nu * fv1
+        S = tau / (1 + nut); Sa = np.abs(S)
+        fv2 = 1 - nu / (1 + nu * fv1)
+        St = np.maximum(Sa + nu / (SA.KAP**2 * d**2) * fv2, 0.3 * Sa)
+        r = np.minimum(nu / (np.maximum(St, 1e-12) * SA.KAP**2 * d**2), 10.0)
+        gg = r + SA.CW2 * (r**6 - r); fw = gg * ((1 + SA.CW3**6) / (gg**6 + SA.CW3**6)) ** (1 / 6)
+        P = SA.CB1 * St * nu; Dc = SA.CW1 * fw * nu / d**2
+        C = SA.CB2 / SA.SIG * np.gradient(nu, y) ** 2
+        kf = (1 + 0.5 * (nu[1:] + nu[:-1])) / SA.SIG / dyf
+        dtl = 0.2 / (St + 1e-8)
+        aw = np.zeros(n); ae = np.zeros(n); aw[1:-1] = kf[:-1] / vol[1:-1]; ae[1:-1] = kf[1:] / vol[1:-1]
+        ab = np.zeros((3, n)); ab[1] = 1 / dtl + aw + ae + Dc; ab[2, :-1] = -aw[1:]; ab[0, 1:] = -ae[:-1]
+        rhs = nu / dtl + P + C
+        ab[1, 0] = 1; ab[0, 1] = 0; rhs[0] = 0; ab[1, -1] = 1; ab[2, -2] = 0; rhs[-1] = 0
+        new = np.maximum(solve_banded((1, 1), ab, rhs), 0)
+        if np.max(np.abs(new - nu) / (1 + nu)) < 1e-11:
+            nu = new; break
+        nu = new
+    S = tau / (1 + nu * SA._fv1(nu))
+    return np.trapezoid(S, y)
+
+
+lines.append("Spalart-Allmaras (standard, nearest-wall distance): P model, err")
+for Re, Pd in dns.items():
+    Rt = brentq(lambda R: R * sa_dUplus(R) / 2 - Re, 0.6 * np.sqrt(2 * np.mean(Pd)) * Re, 1.3 * np.sqrt(2 * np.mean(Pd)) * Re, xtol=0.2)
+    pm = 0.5 * (Rt / Re) ** 2
+    lines.append(f"{Re} | SA {pm:.5f} | {100*(pm/np.mean(Pd)-1):+.1f}%")
+    print(lines[-1], flush=True)
+Path(__file__).with_suffix(".log").write_text("\n".join(lines) + "\n")
