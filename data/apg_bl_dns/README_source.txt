@@ -1,0 +1,10 @@
+Turbulent boundary layers with adverse pressure gradients
+Bobke, Vinuesa, Orlu & Schlatter (2017) "History effects and near equilibrium in adverse-pressure-gradient
+turbulent boundary layers", J. Fluid Mech. 820, 667-692, https://doi.org/10.1017/jfm.2017.236
+(well-resolved LES). Source: KTH/FAU simulation database, https://www.lstm.tf.fau.de/database/simulation-database/
+(Google Drive file linked as "data"), MATLAB file with structs b1n, b2n, m13n, m16n, m18n.
+
+Extract here (one .npz per case): scalars at every station (x, nu, ut, delta99, deltas, theta, Ue, Ret, Reds,
+Reth, Cf, beta) and profiles at every 10th station (idx; y, U, V, uv, uu, vv, ww; float32).
+Cases: b1n, b2n = constant Clauser beta ~ 1, 2 (near-equilibrium); m13n, m16n, m18n = power-law free stream
+U_e ~ x^m with m = -0.13, -0.16, -0.18. Units: inflow velocity 1, nu = 1/450 (inflow length scale).

@@ -51,18 +51,29 @@ def _convection(v, y):
     return cw, ce
 
 
-def stress_length_nut(y, u, nut_prev, kappa=0.4066, A=26.03, p=2 / 3):
+def delta99(y, u):
+    ue = u[-1]
+    j = np.flatnonzero(u >= 0.99 * ue)
+    return float(y[j[0]]) if len(j) else float(y[-1])
+
+
+def stress_length_nut(y, u, nut_prev, kappa=0.4066, A=26.03, p=2 / 3, cap=None):
+    """Local stress length; cap = c: the eddy length is also limited by the distance to the
+    turbulent/non-turbulent edge at c*delta99,  l <= kappa y (1 - y/(c delta99))  (external flows)."""
     S = np.gradient(u, y)
     tw = S[0] if S[0] > 0 else np.gradient(u, y)[1]
     ut = np.sqrt(tw)
     yp = y * ut
     tau = np.clip((1.0 + nut_prev) * S / tw, 0.0, None)
-    l = kappa * yp * tau**p * (1 - np.exp(-yp / A)) / ut                 # dimensional (nu = 1)
+    F = tau**p
+    if cap is not None:
+        F = np.minimum(F, np.maximum(1.0 - y / (cap * delta99(y, u)), 0.0))
+    l = kappa * yp * F * (1 - np.exp(-yp / A)) / ut                      # dimensional (nu = 1)
     return l**2 * np.abs(S)
 
 
 def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=1e-9, nu_inf=3.0,
-          record=None, closure_kw=None):
+          record=None, closure_kw=None, ue=None, x_end=None, record_x=None):
     """March from u0 (with eddy viscosity nut0) until Re_theta reaches x_end_theta.
     record: Re_theta values at which to store profiles. Returns dict of histories."""
     closure_kw = closure_kw or {}
@@ -83,9 +94,19 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
     out = dict(Re_theta=[], cf=[], x=[], profiles={})
     rec = sorted(record or [])
     x = 0.0
-    theta = np.trapezoid(u * (1 - u), y)
-    while theta < x_end_theta:
+    # ue: callable x -> U_e(x) (pressure gradient through U_e dU_e/dx); None = zero pressure gradient.
+    # With ue, u0 must already be in the same units (u0[-1] = ue(0)); the march stops at x_end.
+    uef = ue if ue is not None else (lambda xx: 1.0)
+    recx = sorted(record_x or [])
+    out["x_rec"] = {}
+    ue_n = uef(0.0)
+    theta = np.trapezoid(u / ue_n * (1 - u / ue_n), y)
+    while (theta < x_end_theta) if x_end is None else (x < x_end):
         dx = dx_frac * max(theta, 50.0) * 10       # ~ step of 0.2 delta
+        if x_end is not None:
+            dx = min(dx, x_end - x + 1e-9)
+        ue_o, ue_n = uef(x), uef(x + dx)
+        dpdx = ue_n * (ue_n - ue_o) / dx            # -dp/dx = U_e dU_e/dx
         uo = u.copy(); vo = v.copy()
         if closure == "sa":
             nto = nut_tilde.copy()
@@ -98,9 +119,9 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
             ux = np.maximum(uo, 1e-8) / dx
             di = ux + aw + ae + cw + ce
             lo = -(aw + cw); up = -(ae + ce)
-            rhs = ux * uo
+            rhs = ux * uo + dpdx
             di[0], up[0], rhs[0] = 1.0, 0.0, 0.0
-            di[-1], lo[-1], rhs[-1] = 1.0, 0.0, 1.0
+            di[-1], lo[-1], rhs[-1] = 1.0, 0.0, ue_n
             u = _tridiag_solve(lo, di, up, rhs)
             # v is lagged by one station (from the previous step's du/dx): iterating v inside
             # the step is unstable for small dx (the gain of the v-update grows like 1/dx)
@@ -146,9 +167,11 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
         dudx = (u - uo) / dx
         v = -np.concatenate([[0.0], np.cumsum(0.5 * (dudx[1:] + dudx[:-1]) * np.diff(y))])
         x += dx
-        theta = np.trapezoid(u * (1 - u), y)
-        cf = 2.0 * (u[1] - u[0]) / (y[1] - y[0])
-        out["Re_theta"].append(theta); out["cf"].append(cf); out["x"].append(x)
+        theta = np.trapezoid(u / ue_n * (1 - u / ue_n), y)
+        cf = 2.0 * (u[1] - u[0]) / (y[1] - y[0]) / ue_n**2
+        out["Re_theta"].append(theta * ue_n); out["cf"].append(cf); out["x"].append(x)
+        while recx and x >= recx[0]:
+            out["x_rec"][recx.pop(0)] = dict(y=y.copy(), u=u.copy(), nut=nut.copy(), cf=cf)
         while rec and theta >= rec[0]:
             out["profiles"][rec.pop(0)] = dict(y=y.copy(), u=u.copy(), nut=nut.copy(), cf=cf, theta=theta)
     for k in ("Re_theta", "cf", "x"):

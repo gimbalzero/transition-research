@@ -1,0 +1,28 @@
+edge cap fitted on ZPG Re_theta 2001: c=1.118 (edge at c*delta99), m=1.000
+ZPG a-priori: 1007:-4.3% 1421:-2.5% 2001:-0.0% 2537:+1.5% 3032:+2.4% 3274:+2.8% 3626:+3.0% 3969:+3.5% 4061:+3.7%
+APG a-priori (no cap -> with cap):
+  b1n   x=   787 beta= 1.12  no-cap  +28.0%   cap  -10.9%
+  b1n   x=  1226 beta= 1.01  no-cap  +32.8%   cap   -8.3%
+  b1n   x=  1666 beta= 0.93  no-cap  +35.1%   cap   -6.3%
+  b1n   x=  2105 beta= 0.84  no-cap  +36.0%   cap   -4.6%
+  b1n   x=  2398 beta= 0.40  no-cap  +35.9%   cap   -3.6%
+  b2n   x=   787 beta= 2.02  no-cap  +30.7%   cap  -12.1%
+  b2n   x=  1226 beta= 2.11  no-cap  +37.4%   cap   -9.7%
+  b2n   x=  1666 beta= 2.07  no-cap  +39.2%   cap   -8.4%
+  b2n   x=  2105 beta= 1.73  no-cap  +40.9%   cap   -6.5%
+  b2n   x=  2398 beta= 0.46  no-cap  +41.2%   cap   -5.2%
+  m13n  x=   787 beta= 1.53  no-cap  +32.0%   cap  -11.1%
+  m13n  x=  1226 beta= 1.20  no-cap  +34.1%   cap   -9.1%
+  m13n  x=  1666 beta= 1.04  no-cap  +34.9%   cap   -7.7%
+  m13n  x=  2105 beta= 0.92  no-cap  +34.9%   cap   -6.6%
+  m13n  x=  2398 beta= 0.55  no-cap  +35.6%   cap   -4.6%
+  m16n  x=   787 beta= 2.76  no-cap  +35.9%   cap  -11.5%
+  m16n  x=  1226 beta= 2.59  no-cap  +42.9%   cap   -8.6%
+  m16n  x=  1666 beta= 2.22  no-cap  +41.8%   cap   -7.5%
+  m16n  x=  2105 beta= 1.69  no-cap  +40.5%   cap   -7.1%
+  m16n  x=  2398 beta= 0.27  no-cap  +39.4%   cap   -6.4%
+  m18n  x=   787 beta= 3.48  no-cap  +36.1%   cap  -11.1%
+  m18n  x=  1226 beta= 4.46  no-cap  +48.3%   cap   -8.1%
+  m18n  x=  1666 beta= 3.97  no-cap  +49.0%   cap   -7.2%
+  m18n  x=  2105 beta= 2.54  no-cap  +45.5%   cap   -9.9%
+  m18n  x=  2398 beta=-0.25  no-cap  +34.8%   cap  -13.6%
