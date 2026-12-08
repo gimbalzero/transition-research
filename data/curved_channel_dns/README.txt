@@ -268,3 +268,7 @@ validation/turbmom_curved_channel*.py.
 
 soldati2025_table1.dat: turbulent cases of Table 1 of "Reynolds number effects on turbulent flow in curved
 channels", J. Fluid Mech. 1007, A28 (2025), doi 10.1017/jfm.2025.52 (open access), transcribed by hand.
+
+Moser & Moin (1987), NASA TM-85974 (ntrs.nasa.gov/citations/19850003008, public use): curved channel with
+r_c/delta = 79 (delta = half gap), Re_tau (global) = 168, Re_tau convex/concave = 155/180, Re_c = U_c delta/nu = 2990
+(Re_b on the gap ~ 5200).

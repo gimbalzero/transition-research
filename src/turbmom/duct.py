@@ -124,3 +124,62 @@ def solve(Re, n=120, iters=400, relax=0.5, tol=1e-8, const=None, tw_floor=0.05, 
     Ub = (U * wq).sum() / wq.sum()
     tw_wall = (1.0 + nut[0, :]) * (U[1, :] - U[0, :]) / dx[0]
     return dict(x=x, U=U, nut=nut, Ub=Ub, Uc=U[-1, -1], tw=tw_wall, iters=it + 1)
+
+
+def _grad2(U, xy, xz):
+    """|grad U| on a tensor grid with different spacings in y (axis 0) and z (axis 1); face-based as _gradmag."""
+    dy = np.diff(xy); dz = np.diff(xz)
+    fy = np.diff(U, axis=0) / dy[:, None]; fz = np.diff(U, axis=1) / dz[None, :]
+    gy2 = np.zeros_like(U); gz2 = np.zeros_like(U)
+    gy2[1:-1] = 0.5 * (fy[1:] ** 2 + fy[:-1] ** 2); gy2[0] = fy[0] ** 2; gy2[-1] = 0.5 * fy[-1] ** 2
+    gz2[:, 1:-1] = 0.5 * (fz[:, 1:] ** 2 + fz[:, :-1] ** 2); gz2[:, 0] = fz[:, 0] ** 2; gz2[:, -1] = 0.5 * fz[:, -1] ** 2
+    return np.sqrt(gy2 + gz2)
+
+
+def solve_rect(Re, AR, ny=100, nz=None, iters=600, relax=0.5, tol=1e-8, const=None):
+    """Rectangular duct, half-height h, half-width AR*h, global wall units (perimeter-averaged u_tau,
+    nu = 1, h = Re). One quadrant: walls y = 0 (long wall) and z = 0 (short wall), symmetry at
+    y = Re, z = AR Re. Force balance: G = (1 + AR) / (AR Re). Same closure as solve()
+    (tau = laminar stress field of the same forcing, nearest wall)."""
+    k = {**CONST, **(const or {})}
+    nz = nz or int(ny * min(AR, 4))
+    xy = grid(Re, ny); xz = grid(AR * Re, nz)
+    Y, Z = np.meshgrid(xy, xz, indexing="ij")
+    G = (1 + AR) / (AR * Re)
+    N = ny * nz; idx = np.arange(N).reshape(ny, nz)
+    dy = np.diff(xy); dz = np.diff(xz)
+    vy = np.empty(ny); vy[1:-1] = 0.5 * (xy[2:] - xy[:-2]); vy[0] = 0.5 * dy[0]; vy[-1] = 0.5 * dy[-1]
+    vz = np.empty(nz); vz[1:-1] = 0.5 * (xz[2:] - xz[:-2]); vz[0] = 0.5 * dz[0]; vz[-1] = 0.5 * dz[-1]
+    wall = np.zeros((ny, nz), bool); wall[0, :] = True; wall[:, 0] = True
+    near_y = Y <= Z                                   # nearest wall is y = 0
+    d = np.where(near_y, Y, Z)
+    nut = np.zeros((ny, nz)); U = np.zeros((ny, nz))
+    for it in range(iters):
+        mu = 1.0 + nut
+        my = 0.5 * (mu[1:, :] + mu[:-1, :]) / dy[:, None]; mz = 0.5 * (mu[:, 1:] + mu[:, :-1]) / dz[None, :]
+        R_, C_, V_ = [], [], []; diag = np.zeros(N)
+        for src, dst, c in ((idx[:-1, :], idx[1:, :], my / vy[:-1, None]), (idx[1:, :], idx[:-1, :], my / vy[1:, None]),
+                            (idx[:, :-1], idx[:, 1:], mz / vz[None, :-1]), (idx[:, 1:], idx[:, :-1], mz / vz[None, 1:])):
+            R_.append(src.ravel()); C_.append(dst.ravel()); V_.append(c.ravel()); np.add.at(diag, src.ravel(), -c.ravel())
+        r = np.concatenate(R_ + [idx.ravel()]); c = np.concatenate(C_ + [idx.ravel()]); v = np.concatenate(V_ + [diag])
+        keep = ~wall.ravel()[r]
+        wi = idx[wall]
+        r = np.concatenate([r[keep], wi]); c = np.concatenate([c[keep], wi]); v = np.concatenate([v[keep], np.ones(len(wi))])
+        A = sp.csr_matrix((v, (r, c)), shape=(N, N))
+        b = np.full(N, -G); b[wi] = 0
+        Un = spla.spsolve(A, b).reshape(ny, nz)
+        ch = np.max(np.abs(Un - U)) / max(Un.max(), 1e-12); U = Un
+        g = _grad2(U, xy, xz)
+        if it == 0:
+            tlam = g.copy()
+            tw_y = np.maximum((U[1, :] - U[0, :]) / dy[0], 1e-12)     # along the long wall (function of z)
+            tw_z = np.maximum((U[:, 1] - U[:, 0]) / dz[0], 1e-12)     # along the short wall (function of y)
+            foot = np.where(near_y, tw_y[None, :] * np.ones((ny, 1)), tw_z[:, None] * np.ones((1, nz)))
+            tau = np.maximum(tlam / foot, 1e-12)
+        l = k["kappa"] * d * (1 - np.exp(-d * np.sqrt(tlam) / k["A"])) * tau ** k["p"]
+        nut = (1 - relax) * nut + relax * l**2 * g
+        if ch < tol and it > 5:
+            break
+    w = vy[:, None] * vz[None, :]
+    Ub = (U * w).sum() / w.sum()
+    return dict(Ub=Ub, U=U, xy=xy, xz=xz, iters=it + 1)

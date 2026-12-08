@@ -1,6 +1,6 @@
 # Turbulent momentum transport: findings
 
-This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–30). Figure: `reports/figures/turbmom_reliability_map.png`.
+This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–31). Figure: `reports/figures/turbmom_reliability_map.png`.
 
 ## The principle
 
@@ -30,6 +30,7 @@ Five constants, each fixed once:
 | | Couette 170–1975 | −3% to −7% |
 | | Boundary layers (zero and adverse pressure gradient, marched) | −6% to +7% |
 | | Square duct | −3% to −9%, which is the limit of any isotropic eddy viscosity |
+| | Rectangular duct, aspect ratio 3 (held out) | −2.9% (square duct at the same Re: −2.0%) |
 | | Supersonic square duct (2-D section and variable properties at once) | −7% at Re_τ* 342; +9% to +11% at Re_τ* ≈ 145. These are the separate duct and low-Re errors, with nothing added by combining the two |
 | | Curved channels, total drag | −2% to +5% |
 | | Concentric annulus, inner radius ≥ ~50–100 wall units (20 cases, 16 held out) | inner/outer friction ratio within ±2%; absolute C_f +4–5% at Re_τ ≈ 160 (the low-Re offset) |

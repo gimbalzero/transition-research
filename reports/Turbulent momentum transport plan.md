@@ -769,6 +769,19 @@ Scripts `validation/turbmom_curved_soldati.py` and `turbmom_curved_r1_marginal.p
 
 The emerging picture: on destabilised sides, fully developed turbulence drives the mean flow to the marginally stable state, both in the rotating channel and in strongly curved channels at high Re. At low Re, or weak curvature, the state is not reached. This is consistent with Result 29a: at r_c/H ≥ 6 the constraint never engaged, and at Re_b ≈ 5000 it overshot.
 
+**Addendum: Moser & Moin (1987).** From NASA TM-85974: r_c/gap = 39.5, Re_b on the gap ≈ 5200, Re_τ = 155 (convex) and 180 (concave). With the frozen Ri factor the model gives 163 and 177: +5.5% and −1.7%. Soldati's R40 at Re_b = 5000, almost the same flow, has a convex Re_τ of 139 against Moser & Moin's 155. So the low-Re convex wall is uncertain by about 10% between DNS. Moser & Moin's restricted domain is known to make Taylor–Görtler vortices unnaturally coherent. The low-Re convex errors (+14% to +28%) are therefore partly within DNS uncertainty.
+
+## Result 31: rectangular duct, a held-out cross-section
+
+**Data.** Vinuesa et al. DNS at Re_τ ≈ 340 (Table II of arXiv:1612.01108): square duct, Re_b = u_b h/ν = 5693, Re_τ = 342; aspect-ratio-3 duct, Re_b = 5817, Re_τ = 336. The KTH FTP profiles could not be reached from this environment. `src/turbmom/duct.py: solve_rect` generalises the square-duct solver to a rectangle, with the same closure: τ is the laminar stress field of the same forcing, normalised at the foot point on the nearest wall. Script `validation/turbmom_rect_duct.py`.
+
+| Duct | Re_τ DNS | Model | C_f error |
+|---|---|---|---|
+| Square | 342 | 338.6 | −2.0% |
+| AR = 3 | 336 | 331.1 | −2.9% |
+
+Grid-independent to 0.1%. With nothing refitted, the forcing-set stress input carries over to a new non-circular cross-section. The −2% to −3% is the expected shortfall of an isotropic eddy viscosity without secondary flow.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
