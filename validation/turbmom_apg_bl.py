@@ -49,7 +49,7 @@ for case in ("b1n", "b2n", "m13n", "m16n", "m18n"):
     lines.append("   cf LES    " + " ".join(f"{c*1e3:7.3f}" for c in cf_les) + "  (x1e-3)")
     for cl in res:
         lines.append(f"   {cl[:6]:6s} err " + " ".join(f"{100*(m/c-1):+6.1f}%" for m, c in zip(res[cl], cf_les)))
-    print("\n".join(lines[-6:]), flush=True)
+    print("\n".join(lines[-(3 + len(res)):]), flush=True)
 SUF = "" if X0 == 347.0 else f"_x0{X0:.0f}"
 Path(__file__).with_name(Path(__file__).stem + SUF + ".log").write_text("\n".join(lines) + "\n")
 Path(__file__).with_name(Path(__file__).stem + SUF + ".json").write_text(json.dumps(out, indent=1))

@@ -334,9 +334,13 @@ There the lag is either right or wrong, with no constant left to adjust.
 | m18n (β up to 4.5) | −30%, then −1% to +5% | −22%, then −5% to +0% | +11%, then +53% to +82% |
 
 **What it shows.**
-- **The capped stress length is as good as SA** downstream, within about 5%, at β up to 4.5. It was built from channel flow plus one zero-pressure-gradient station, and SA was itself calibrated on boundary layers.
+- **The capped stress length** comes within about 5–12% of the LES at β up to 4.5. It was built from channel flow plus one zero-pressure-gradient station. SA, calibrated on boundary layers, does somewhat better. The essential point is that the cap turns a 20–80% failure into a model of usable accuracy, with no pressure-gradient term.
 - **The uncapped model fails** by 20–80%, worse as the gradient strengthens.
-- **The large early errors** (−20% to −30% at x = 600) are shared by both working models. That points to the inflow, not the closure: the march starts just downstream of the LES trip, where the flow is not yet in equilibrium. A later-start check follows.
+- **The early errors are not an inflow artefact (later-start check, `validation/turbmom_apg_bl_x0900.log`).** Starting at x = 900 instead of 347 reproduces the dip: just after the start the errors are −17% to −41% (capped) and −8% to −13% (SA). By x = 2300 the capped model is at −4% to −7% and SA at −1% to −3%. Both models need several δ to adjust from the LES profile to their own state, and the capped model's state is further from the LES under a strong adverse gradient.
+
+  This is consistent with the a-priori error of the capped law at these low-Re stations (−8% to −12% at x ≈ 800–1200, Re_τ 250–450). The better downstream numbers from the earlier start partly reflect recovery after the dip, so they should not be read as a 2% model.
+
+  **Honest summary:** in adverse pressure gradients at Re_τ ≲ 700, the capped stress length is 4–12% low in C_f. SA is closer, within about 3%. The capped law's error tracks Re (the zero-pressure-gradient boundary layer is also −4% at Re_θ ≈ 1000), not β. The obvious suspect is the near-wall damping at low Re, where both the zero-pressure-gradient and the adverse-pressure-gradient data are thin.
 
 **Updated reading.** One principle covers channel, open channel, pipe, Couette, and zero- and adverse-pressure-gradient boundary layers:
 - **eddies are sized by the wall distance and the stress they carry, with a transverse-curvature factor;**
