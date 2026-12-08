@@ -711,6 +711,36 @@ The stable side relaminarizes far more than a local factor allows, as the convex
 
 The principle remains reliable only for weak rotation (Ro ≲ 0.15), and on the destabilised side with the marginal-stability constraint.
 
+## Result 29: searching for the shared rule under rotation and curvature
+
+**(a) Marginal stability does not transfer from rotation to curvature.** The curvature analogue of Result 28's constraint is zero absolute vorticity, dU/dr + U/r = 0, i.e. constant angular momentum in the concave-side core. A priori, the curved-channel DNS supports this for r_c/H ≤ 10: ω/(U/r) ≈ −0.2 to +0.4 between the velocity maximum and the concave wall layer, against +1 to +20 at r_c/H = 40. As a model constraint, dU/dr ≤ −U/r on the concave side (`validation/turbmom_marginal_curvature.py`, 38 cases):
+- At r_c/H ≥ 6 it never engages, because the model's concave core is already at or beyond neutral.
+- At r_c/H = 3, and in the azimuthal annuli, it lowers concave friction by 10% to 40% too much.
+- It improves only the extreme cases, r_c < gap: errors of +100% to +270% become −25% to −44%.
+
+The rotating channel's fix is not a universal rule for destabilised sides.
+
+**(b) What all three flows share is the stabilised side.** Every model failure under rotation and curvature over-predicts friction on the stabilised wall:
+- convex walls, +9% to +54%;
+- the rotating channel's stable wall, +20% to +130%.
+
+In the DNS, the friction ratio Y = τ_w,s/τ_w,0 (stabilised wall over the same flow without rotation) was set against X = 2Ω_eff h/u_τ,s, the stabilising rotation rate in units of that wall's eddy turnover rate. For curvature Ω_eff = U_b/r_wall, by Bradshaw's analogy. Script `validation/turbmom_stabilised_side.py`; figure `reports/figures/turbmom_stabilised_side.png`.
+
+| Flow | Cases with X ≤ 12 | Mean residual from one curve |
+|---|---|---|
+| Curved channel, convex wall (Porpora, Re_b 5000–43500) | 20 | +3% |
+| Azimuthal annulus, convex wall (Orlandi, r_i/gap ≥ 1) | 8 | −5% |
+| Rotating channel, stable wall (Brethouwer) | 3 | −10% |
+
+Fit: Y = (1 + 5.5 X)^−0.15, rms ±10% over 31 points.
+
+Above X ≈ 12 the flows separate. The rotating channel falls to its laminar floor (Y → 3Re_b/Re_τ0²). The strongly curved annuli (r_i ≈ gap) recover friction, because U/r is no longer uniform across the gap and the analogy fails.
+
+**Verdict.** The stabilised-side friction is a single function of one dimensionless rate, for curvature and rotation alike, up to X ≈ 12. That rate is the stabilising rotation (system or streamline) over the wall's eddy turnover rate u_τ/h. This is the empirical form of the missing third input: a *global* rotation number of the stabilised layer, not the local Richardson number. Still to do:
+- turn Y(X) into a closure, i.e. a stabilised-layer length factor that reproduces it;
+- test it on the rotating pipe and on held-out data;
+- explain the X > 12 branch, where the stabilised layer approaches laminar flow.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
