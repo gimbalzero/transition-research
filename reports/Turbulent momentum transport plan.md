@@ -688,6 +688,29 @@ Grid-independent (n = 100 and 140 agree to 0.1%).
 
 **Verdict.** The combined errors are exactly those of the separate axes. At Re_τ* ≈ 342 the error is the duct's isotropic-eddy-viscosity ceiling (−7%; incompressible duct −7% to −9%). At Re_τ* ≈ 140–146 it is the low-Re offset of the supersonic channel and pipe (+8% to +14%). The centreline density, which sets the heat-transfer balance, is within 1.4%. The wall stress near the corner is low, as in the incompressible duct, because the secondary flow is missing (0.88 against 0.62 at z/h = 0.1 for D15B). The principle composes across geometry and fluid properties without retuning.
 
+## Result 28 (negative, held out): spanwise-rotating channel
+
+**Data.** Brethouwer (2017, JFM; arXiv:1612.00254, Table I; `data/rotating_channel_dns/brethouwer2017_table1.dat`): 37 cases, Re_b = U_b h/ν = 3000–31600, Ro = 2Ωh/U_b = 0–2.7, Re_τ on the unstable and stable walls. Script `validation/turbmom_rotating_channel.py`, log alongside. Parallel flow, so the total stress is exactly linear. The two-wall solver of Result 17 uses Bradshaw's rotation Richardson number Ri = −2Ω(U′ − 2Ω)/U′², with β = 2.30 frozen from the curved channel.
+
+**What the DNS does.** Rotation removes drag: at Ro ≥ 2.1 the friction falls to the laminar value Re_τ = √(3 Re_b), for example 301 against 300 at Re_b = 30000, where the non-rotating value is 1505. At moderate Ro the unstable wall carries 1.5–1.85 times the stable wall's friction velocity.
+
+**Model, frozen.**
+- Without the factor the model is symmetric and ignores rotation: Re_τ errors up to +377%.
+- With the linear Ri factor the drag falls in the right direction, but far too little: Re_τ +4% to +18% at Ro = 0.15–0.45, +11% to +100% at Ro = 0.9–1.2, up to +190% at Ro ≥ 1.5. The friction-velocity ratio stays at 1.2–1.35 against the DNS 1.5–1.85.
+- This is the opposite of the rotating pipe, where the same factor *over*-predicts the drag reduction (Result 20). It confirms Result 21 on new data: no local Ri law covers rotation and curvature.
+
+**Diagnostic (chosen after the failure).** The turbulence on the unstable side holds the mean shear at U′ ≈ 2Ω, zero absolute vorticity (Johnston, Halleen & Lezius 1972; Brethouwer's S ≈ −1). Imposing U′ ≥ 2Ω on that side, with no constant:
+- Unstable wall: −6% to +19% for Ro ≤ 0.9 at all five Re_b. This is the right physics for the destabilised side.
+- Stable wall: still +20% to +130%.
+
+The stable side relaminarizes far more than a local factor allows, as the convex wall did in Result 26.
+
+**Verdict.** Rotation and curvature have two distinct non-local signatures, and no mixing-length factor of local quantities can represent either:
+1. On destabilised sides, the turbulence drives the mean flow to marginal stability (zero absolute vorticity; solid-body swirl in the rotating pipe).
+2. On stabilised sides, it decays toward laminar flow.
+
+The principle remains reliable only for weak rotation (Ro ≲ 0.15), and on the destabilised side with the marginal-stability constraint.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.

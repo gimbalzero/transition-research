@@ -38,6 +38,8 @@ ROWS = [
     ("Curved channel, convex wall (curvature term, β fitted on 1 case)", 4.3, 39.0, "curv", "wall friction", "turbmom_curved_channel_ri.log"),
     ("Curved channel, concave wall, held out (r_c ≥ 1.25 gap, β frozen)", -0.8, 4.3, "curv", "wall friction", "turbmom_azimuthal_annulus.log"),
     ("Curved channel, convex wall, held out at low Re (β frozen)", -3.8, 53.7, "curv", "wall friction", "turbmom_azimuthal_annulus.log"),
+    ("Spanwise-rotating channel, Ro 0.15–0.45, held out (β frozen)", 3.7, 18.6, "curv", "Re_τ", "turbmom_rotating_channel.log"),
+    ("Spanwise-rotating channel, Ro ≥ 0.9, held out (β frozen)", 11.4, 188.0, "curv", "Re_τ", "turbmom_rotating_channel.log"),
     ("Rotating pipe N ≤ 0.5 (β frozen)", -15.0, -1.0, "curv", "friction factor", "turbmom_rotating_pipe.log"),
     ("Rotating pipe N ≥ 1 (β frozen)", -78.0, -14.0, "curv", "friction factor", "turbmom_rotating_pipe.log"),
 ]
@@ -45,7 +47,7 @@ COL = dict(wall=C1, free=C2, curv=C3)
 NAME = dict(wall="Wall-bounded, no streamline curvature: drag", free="Free and wall jets, wakes, mixing layers: spreading rate",
             curv="Streamline curvature and rotation: wall friction")
 
-fig, ax = plt.subplots(figsize=(8.8, 8.6))
+fig, ax = plt.subplots(figsize=(8.8, 9.2))
 ax.axvspan(-5, 5, color=GRID, lw=0, zorder=0)
 ax.axvline(0, color=INK2, lw=0.8, zorder=1)
 for i, (lab, lo, hi, g, q, src) in enumerate(ROWS):
@@ -58,6 +60,9 @@ ax.set_yticks(range(len(ROWS)))
 ax.set_yticklabels([r[0] for r in ROWS][::-1])
 ax.set_xlabel("Error against DNS or measurement, constants frozen (%); grey band ±5%")
 ax.set_xlim(-85, 75)
+for i, r in enumerate(ROWS):
+    if r[2] > 75:
+        ax.annotate(f"→ {r[2]:.0f}%", (75, len(ROWS) - 1 - i), xytext=(-2, 6), textcoords='offset points', ha='right', fontsize=7, color=INK2)
 ax.grid(axis="x", color=GRID, lw=0.6)
 for g in COL:
     ax.plot([], [], "-", lw=7, color=COL[g], label=NAME[g])

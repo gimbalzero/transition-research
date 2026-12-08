@@ -22,5 +22,7 @@ flow,error_lo_pct,error_hi_pct,group,quantity,source_log
 "Curved channel, convex wall (curvature term, β fitted on 1 case)",4.3,39.0,"curv","wall friction","turbmom_curved_channel_ri.log"
 "Curved channel, concave wall, held out (r_c ≥ 1.25 gap, β frozen)",-0.8,4.3,"curv","wall friction","turbmom_azimuthal_annulus.log"
 "Curved channel, convex wall, held out at low Re (β frozen)",-3.8,53.7,"curv","wall friction","turbmom_azimuthal_annulus.log"
+"Spanwise-rotating channel, Ro 0.15–0.45, held out (β frozen)",3.7,18.6,"curv","Re_τ","turbmom_rotating_channel.log"
+"Spanwise-rotating channel, Ro ≥ 0.9, held out (β frozen)",11.4,188.0,"curv","Re_τ","turbmom_rotating_channel.log"
 "Rotating pipe N ≤ 0.5 (β frozen)",-15.0,-1.0,"curv","friction factor","turbmom_rotating_pipe.log"
 "Rotating pipe N ≥ 1 (β frozen)",-78.0,-14.0,"curv","friction factor","turbmom_rotating_pipe.log"
