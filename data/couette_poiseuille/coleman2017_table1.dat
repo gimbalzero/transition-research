@@ -1,0 +1,14 @@
+# Coleman, Pirozzoli, Quadrio & Spalart (2017), Flow Turbul. Combust., "Direct numerical simulation and theory of a
+# wall-bounded flow with zero skin friction", Table 1 (open access: re.public.polimi.it/bitstream/11311/1031396).
+# Plane Couette-Poiseuille flow, walls at y = -h (FPG, velocity -U_w) and y = +h (APG, +U_w), Re = U_w h / nu,
+# P = -(dP/dx) h / (rho U_w^2), tau_APG/rho u_tau^2 the residual stress on the (nominally frictionless) APG wall.
+# code: 1 = A (finite difference), 2 = B, 3 = C (spectral)
+# Re      P          tauAPG     code
+3000    0.0044000   -6.6e-4    1
+3000    0.0044000   -2.8e-4    2
+3000    0.0044000   -1.2e-3    3
+6000    0.0037836    0.0       1
+6000    0.0038240    3.4e-3    3
+6000    0.0039440   -1.5e-3    3
+12000   0.0032894    6.5e-3    3
+12000   0.0034514    1.6e-3    3

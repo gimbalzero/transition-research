@@ -782,6 +782,22 @@ The emerging picture: on destabilised sides, fully developed turbulence drives t
 
 Grid-independent to 0.1%. With nothing refitted, the forcing-set stress input carries over to a new non-circular cross-section. The −2% to −3% is the expected shortfall of an isotropic eddy viscosity without secondary flow.
 
+## Result 32: a wall with zero friction (Couette–Poiseuille, held out)
+
+**Data.** Coleman, Pirozzoli, Quadrio & Spalart (2017, Flow Turbul. Combust., open access; `data/couette_poiseuille/coleman2017_table1.dat`). Plane Couette–Poiseuille flow with the pressure gradient tuned so that the upper (adverse-pressure-gradient) wall has zero mean friction. Three independent DNS codes, Re = U_w h/ν = 3000, 6000, 12000. The total stress falls linearly from τ_w at the lower wall to exactly zero *at* the upper wall, a stress distribution no earlier test contained. Script `validation/turbmom_couette_poiseuille.py`.
+
+**Prediction.** P = −(dP/dx)h/(ρU_w²) at which the upper wall is frictionless, from Re alone. τ_w = 2h·dP/dx fixes u_τ, and the principle's ΔU⁺ across the gap must equal 2U_w/u_τ. Constants frozen.
+
+| Re | P from DNS | (b) Each wall owns its stress region (the rule of every two-wall solver here) | (a) Frictionless wall bounds eddies like any wall |
+|---|---|---|---|
+| 3000 | 0.00440 | 0.00436 (−0.9%) | 0.00287 (−35%) |
+| 6000 | 0.00385 (codes 0.00378 and 0.00391) | 0.00379 (−1.5%) | 0.00243 (−37%) |
+| 12000 | 0.00350 (extrapolated from two runs) | 0.00332 (−5.4%) | 0.00207 (−41%) |
+
+**Reading.** Rule (b) was not chosen for this test. It is the rule already used in the curved channel, the annulus and the rotating channel: the flow is split at the zero-stress surface, and each side uses the distance to, and the stress of, its own wall. In this flow the zero-stress surface lies *on* the upper wall, so the whole gap belongs to the lower wall. The DNS confirms that a frictionless wall does not bound the momentum-carrying eddies the way a stressed wall does. It acts like a channel centreline, and the stress factor τ^p alone makes the length vanish there. The competing reading, "distance to the nearest solid surface", the default in essentially every mixing-length and wall-distance-based RANS model (Prandtl, Spalart–Allmaras, k–ω SST blending), is wrong by 35–41%.
+
+**Verdict.** The second input of the principle is sharpened. The length is set by the distance to the wall *whose stress the eddy carries*, measured within that wall's stress region (wall to zero-stress surface), not by the distance to the nearest solid boundary. The geometric wall distance is the wrong variable whenever a wall carries no stress.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.

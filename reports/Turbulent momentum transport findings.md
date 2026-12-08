@@ -1,6 +1,6 @@
 # Turbulent momentum transport: findings
 
-This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–31). Figure: `reports/figures/turbmom_reliability_map.png`.
+This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–32). Figure: `reports/figures/turbmom_reliability_map.png`.
 
 ## The principle
 
@@ -10,7 +10,7 @@ Turbulent eddies carry momentum like a mixing length, ν_t = l²|∂U/∂y|. The
 
 | Factor | Meaning |
 |---|---|
-| d₁, d₂ | Distances to the two surfaces that bound the eddies: walls or turbulent/non-turbulent edges (the edge at c × the 1%-velocity-difference height). With one wall and no edge, this is just κy. |
+| d₁, d₂ | Distances to the two surfaces that bound the eddies: walls or turbulent/non-turbulent edges (the edge at c × the 1%-velocity-difference height). With one wall and no edge, this is just κy. The wall is the one whose stress the eddy carries: the flow is split at the zero-stress surface. A wall with no friction does not count (Result 32). |
 | τ | The shear stress set by the forcing, relative to the wall stress. For parallel flows it is the exact balance: 1−η in a channel, r/R in a pipe, 1 in Couette. In general it is the stress field of the laminar flow under the same forcing. It must not be computed from ν_t itself: that is ill-posed, since ν_t grows like ν_t^(2p) with 2p > 1. |
 | (r/R)^q | Transverse curvature: the circumference at the eddy relative to that of its bounding wall. Below 1 inside a pipe, where eddies are squeezed; above 1 outside a convex cylinder (Result 25, annulus). |
 | Damping | Near-wall viscous damping in local-stress units. |
@@ -31,6 +31,7 @@ Five constants, each fixed once:
 | | Boundary layers (zero and adverse pressure gradient, marched) | −6% to +7% |
 | | Square duct | −3% to −9%, which is the limit of any isotropic eddy viscosity |
 | | Rectangular duct, aspect ratio 3 (held out) | −2.9% (square duct at the same Re: −2.0%) |
+| | Couette–Poiseuille with a frictionless wall (held out, three DNS codes) | pressure gradient −0.9% to −5.4%. The "nearest solid wall" reading used by standard models is −35% to −41% |
 | | Supersonic square duct (2-D section and variable properties at once) | −7% at Re_τ* 342; +9% to +11% at Re_τ* ≈ 145. These are the separate duct and low-Re errors, with nothing added by combining the two |
 | | Curved channels, total drag | −2% to +5% |
 | | Concentric annulus, inner radius ≥ ~50–100 wall units (20 cases, 16 held out) | inner/outer friction ratio within ±2%; absolute C_f +4–5% at Re_τ ≈ 160 (the low-Re offset) |
