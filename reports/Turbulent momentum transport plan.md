@@ -637,7 +637,23 @@ The measured length is close to **uniform** across each layer: l/y½ ≈ 0.20–
 
 **Reading.** The pipe's factor is not "distance to an axis". It is the ratio of the circumference at the eddy to the circumference of the wall that bounds it. That ratio is below 1 inside a concave wall (pipe, the annulus's outer wall), where eddies are squeezed, and above 1 outside a convex wall (the inner cylinder), where they have room to grow. The ratio leaves the pipe, the channel and every earlier result unchanged and adds no constant. The pre-registered reading (r measured from the axis) gets the inner/outer split backwards.
 
-**Caveat.** This form was chosen after two variants failed on the same four cases, so it is not yet a held-out test. The cases are also at Re_τ ≈ 190, where Result 23's bias applies (it shows as the uniform +2% at ε = ∞). Held-out data would decide it: annulus DNS at other radius ratios (Bagheri & Wang 2020, IJHFF 86, 108725; Chung, Rhee & Sung 2002) or the boundary layer along a thin cylinder.
+**Caveat at that point.** The circumference form was chosen after two variants failed on these four cases, at Re_τ ≈ 190.
+
+**Held-out test (16 cases, nothing refitted).** Orlandi, Soldati & Pirozzoli (J. Fluid Mech. 1009, A29, 2025, Table 1; `data/annulus_dns/orlandi2025_axial.dat`): axial annuli at R_b = u_b·gap/ν ≈ 5000, r_i/gap from 0.025 to 95.5, C_f at both walls. Error in the ratio C_f,i/C_f,o:
+
+| r_i/gap | DNS ratio | Circumference form | No factor | Pipe factor everywhere |
+|---|---|---|---|---|
+| 0.025 | 2.971 | −27.8% | −42.1% | −46.0% |
+| 0.075 | 1.833 | −13.6% | −29.7% | −42.5% |
+| 0.125 | 1.528 | −6.2% | −21.4% | −37.8% |
+| 0.25 | 1.309 | −1.7% | −13.7% | −31.8% |
+| 0.5 | 1.190 | −0.6% | −9.0% | −24.8% |
+| 1.0 | 1.110 | 0.0% | −5.4% | −17.2% |
+| 2.5 to 95.5 | 1.044 to 1.001 | −0.2% to +0.7% | −2.0% to 0.0% | −8.4% to −0.3% |
+
+With the circumference form, absolute C_f is +4% to +5% at both walls for r_i/gap ≥ 0.25: the uniform low-Re offset (Re_τ ≈ 160, Result 23). The circumference form is better than both alternatives at every radius.
+
+**Verdict.** Transverse curvature of either sign is predicted, with no new constant, down to an inner radius of about 50–100 wall units (r_i/gap ≈ 0.125–0.25 here). For thinner cylinders (r_i⁺ ≈ 12–35) the inner friction is under-predicted by 5–19% and the outer over-predicted by 10–13%. There the viscous sublayer itself is curved, and the near-wall damping, which comes from flat walls, does not know it.
 
 ## Next steps
 

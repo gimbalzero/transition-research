@@ -31,7 +31,7 @@ Five constants, each fixed once:
 | | Boundary layers (zero and adverse pressure gradient, marched) | −6% to +7% |
 | | Square duct | −3% to −9%, which is the limit of any isotropic eddy viscosity |
 | | Curved channels, total drag | −2% to +5% |
-| | Concentric annulus, ε = R_i/δ from 0.2 to ∞, both walls | −2.4% to +2.6% in Re_τ (circumference form chosen on these cases) |
+| | Concentric annulus, inner radius ≥ ~50–100 wall units (20 cases, 16 held out) | inner/outer friction ratio within ±2%; absolute C_f +4–5% at Re_τ ≈ 160 (the low-Re offset) |
 | Free shear with an external stream or a weak deficit | Mixing layer (any velocity ratio), small-deficit wake | inside the measured spreading-rate range, or 7% below it |
 | Low Reynolds number | Re_τ ≈ 180 | +10% |
 
@@ -50,6 +50,6 @@ On every flow it was tested on, the principle is as good as or better than Spala
 
 - A free-shear length that stays finite at turbulent edges (intermittent edges are not walls), tested on jets and mixing layers together.
 - A non-local or anisotropic extension for curvature and rotation.
-- Held-out annulus or thin-cylinder data for the circumference form.
+- Very thin inner cylinders (r_i⁺ < 50): the near-wall damping does not see transverse curvature.
 - Rough walls.
 - The low-Re correction.

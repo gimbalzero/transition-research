@@ -74,3 +74,27 @@ for q, ow, lab in ((Q, False, "pipe axis factor (r/r_o)^q everywhere [pre-regist
         print(lines[-1], flush=True)
 lines.append("(Re_tau errors at Re_tau ~ 190 include the known low-Re bias of Result 23: about +5% in Re_tau, +10% in drag.)")
 Path(__file__).with_suffix(".log").write_text("\n".join(lines) + "\n")
+
+
+# --- held-out: Orlandi, Soldati & Pirozzoli (2025), 16 axial annuli at R_b = u_b gap / nu ~ 5000,
+# r_i / gap from 0.025 to 95.5 (data/annulus_dns/orlandi2025_axial.dat). None used for any choice above.
+from turbmom.data import _numeric_rows
+T = _numeric_rows(Path(__file__).resolve().parents[1] / "data" / "annulus_dns" / "orlandi2025_axial.dat")
+lines.append("")
+lines.append("HELD-OUT: Orlandi, Soldati & Pirozzoli 2025 (C_f = 2 tau_w / rho u_b^2; gap units)")
+lines.append("r_i/gap |  Cf_i DNS   model err  |  Cf_o DNS  model err  | Cf_i/Cf_o DNS model | ratio err")
+for q, ow, lab in ((Q, True, "circumference ratio to own wall (r/r_wall)^q"), (0.0, False, "no transverse factor"),
+                   (Q, False, "pipe factor (r/r_o)^q everywhere")):
+    lines.append(f"-- {lab}")
+    errs = []
+    for ri, al, Rb, Ci, Co in T:
+        m = solve(2 * ri, Re_b=Rb / 2, q=q, own_wall=ow)
+        ci = 2 * (m["Ri"] / (Rb / 2)) ** 2; co = 2 * (m["Ro"] / (Rb / 2)) ** 2
+        errs.append((ci / Ci - 1, co / Co - 1, (ci / co) / (Ci / Co) - 1))
+        lines.append(f"{ri:7.3f} | {Ci:.5f} {ci:.5f} {100*(ci/Ci-1):+6.1f}% | {Co:.5f} {co:.5f} {100*(co/Co-1):+6.1f}% | "
+                     f"{Ci/Co:.3f} {ci/co:.3f} | {100*((ci/co)/(Ci/Co)-1):+6.1f}%" + ("" if m["ok"] else " (nc)"))
+        print(lines[-1], flush=True)
+    e = np.array(errs) * 100
+    lines.append(f"   range: Cf_i {e[:,0].min():+.1f}..{e[:,0].max():+.1f}%  Cf_o {e[:,1].min():+.1f}..{e[:,1].max():+.1f}%  ratio {e[:,2].min():+.1f}..{e[:,2].max():+.1f}%")
+    print(lines[-1], flush=True)
+Path(__file__).with_suffix(".log").write_text("\n".join(lines) + "\n")
