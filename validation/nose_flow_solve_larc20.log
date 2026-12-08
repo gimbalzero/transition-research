@@ -29,3 +29,4 @@
   it    0 order 2 res 4.848e+00 (8.11e-01) cfl 16 lim 0.000  t 46s
   it    5 order 2 res 3.220e-01 (5.39e-02) cfl 168 lim 0.000  t 271s
   it   10 order 2 res 4.378e-02 (7.32e-03) cfl 770 lim 0.000  t 487s
+  it   15 order 2 res 1.379e-03 (2.31e-04) cfl 8.07e+03 lim 0.000  t 711s
