@@ -34,7 +34,9 @@ for case in ("b1n", "b2n", "m13n", "m16n", "m18n"):
     nut0 = np.interp(y, yd, np.maximum(nutd, 0.0), right=0.0)
     xs_rec = [(xx - x0) / nu for xx in XS]
     res = {}
-    for cl, kw in (("stress_length", dict(cap=1.118)), ("sa", {})) + ((("lag", dict(lam=LAM)),) if X0 == 347.0 else ()):
+    LD = os.environ.get("APG_LOCALDAMP", "0") == "1"
+    slkw = dict(cap=1.118, kappa=0.401, A=25.2, p=0.639, s=0.5) if LD else dict(cap=1.118)
+    for cl, kw in (("stress_length", slkw), ("sa", {})) + ((("lag", dict(lam=LAM)),) if X0 == 347.0 else ()):
         try:
             r = bl.march(u0, nut0, y, None, closure=cl, closure_kw=kw, ue=ue_s, x_end=(X1 - x0) / nu, dx_frac=0.02)
             xm = x0 + r["x"] * nu
@@ -50,6 +52,6 @@ for case in ("b1n", "b2n", "m13n", "m16n", "m18n"):
     for cl in res:
         lines.append(f"   {cl[:6]:6s} err " + " ".join(f"{100*(m/c-1):+6.1f}%" for m, c in zip(res[cl], cf_les)))
     print("\n".join(lines[-(3 + len(res)):]), flush=True)
-SUF = "" if X0 == 347.0 else f"_x0{X0:.0f}"
+SUF = ("" if X0 == 347.0 else f"_x0{X0:.0f}") + ("_localdamp" if os.environ.get("APG_LOCALDAMP", "0") == "1" else "")
 Path(__file__).with_name(Path(__file__).stem + SUF + ".log").write_text("\n".join(lines) + "\n")
 Path(__file__).with_name(Path(__file__).stem + SUF + ".json").write_text(json.dumps(out, indent=1))

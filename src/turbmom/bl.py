@@ -57,9 +57,10 @@ def delta99(y, u):
     return float(y[j[0]]) if len(j) else float(y[-1])
 
 
-def stress_length_nut(y, u, nut_prev, kappa=0.4066, A=26.03, p=2 / 3, cap=None):
+def stress_length_nut(y, u, nut_prev, kappa=0.4066, A=26.03, p=2 / 3, cap=None, s=0.0):
     """Local stress length; cap = c: the eddy length is also limited by the distance to the
-    turbulent/non-turbulent edge at c*delta99,  l <= kappa y (1 - y/(c delta99))  (external flows)."""
+    turbulent/non-turbulent edge at c*delta99,  l <= kappa y (1 - y/(c delta99))  (external flows).
+    s: exponent of the local stress in the damping argument (0 = classical van Driest)."""
     S = np.gradient(u, y)
     tw = S[0] if S[0] > 0 else np.gradient(u, y)[1]
     ut = np.sqrt(tw)
@@ -68,7 +69,8 @@ def stress_length_nut(y, u, nut_prev, kappa=0.4066, A=26.03, p=2 / 3, cap=None):
     F = tau**p
     if cap is not None:
         F = np.minimum(F, np.maximum(1.0 - y / (cap * delta99(y, u)), 0.0))
-    l = kappa * yp * F * (1 - np.exp(-yp / A)) / ut                      # dimensional (nu = 1)
+    # s > 0: damping in local-stress wall units, y+ tau^s (s = 1/2: y sqrt(tau_local)/nu)
+    l = kappa * yp * F * (1 - np.exp(-yp * np.maximum(tau, 1e-12) ** s / A)) / ut   # dimensional (nu = 1)
     return l**2 * np.abs(S)
 
 
