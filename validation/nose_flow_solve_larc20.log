@@ -3,3 +3,10 @@
   it    5 order 1 res 3.905e+01 (3.25e-01) cfl 3.98 lim 0.001  t 40s
   it   10 order 1 res 4.848e+00 (4.03e-02) cfl 23.5 lim 0.004  t 74s
   it   15 order 1 res 2.059e+00 (1.71e-02) cfl 31.1 lim 0.023  t 108s
+  switch to second order, res 4.732e+00
+  it   20 order 2 res 5.215e+00 (4.34e-02) cfl 3.78 lim 0.000  t 143s
+  it   25 order 2 res 1.220e+00 (1.01e-02) cfl 39.6 lim 0.000  t 181s
+  it   26 rejected (res 3.908e+00), cfl -> 11.9
+  it   30 order 2 res 1.589e+00 (1.32e-02) cfl 13.3 lim 0.000  t 212s
+  it   35 order 2 res 1.815e+00 (1.51e-02) cfl 21.3 lim 0.000  t 248s
+  it   40 order 2 res 1.349e+00 (1.12e-02) cfl 61 lim 0.000  t 280s

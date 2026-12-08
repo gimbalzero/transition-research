@@ -5,6 +5,9 @@ description = "Hypersonic boundary-layer transition prediction from specified fr
 requires-python = ">=3.9"
 dependencies = ["numpy", "scipy", "sympy"]
 
+[project.optional-dependencies]
+figures = ["matplotlib"]
+
 [build-system]
 requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
