@@ -839,6 +839,80 @@ Two parameter-light rules were tried, both chosen so that the channel, pipe and 
 
 The likely missing input is the *turbulence intensity* that the neighbouring region exports, not its size. In the wall jet, v′ near y0 is 1.7–1.8 u_τ (x/b = 100), against 0.67–0.76 u_τ in a channel at η = 0.7–1. The a-priori ν_t/(v′y) narrows the wall-jet/channel gap from a factor of 1.7 to 1.3. That points to a non-local (transport) ingredient, which the local principle cannot supply by construction. This is the boundary of a local stress-length law: it predicts every flow whose turbulence is produced in the stress region where it acts, and fails by 10–30% where turbulence is imported from a stronger neighbouring layer.
 
+## Result 38: one rule for rotation and streamline curvature (stabilised factor + marginal cap), held out
+
+**Data.**
+- Brethouwer (2017), spanwise-rotating channel: 33 rows with Ro > 0.
+- Porpora et al. (2026), curved channels: 25 cases, r_c/gap 3–40.5, Re_b 5000–87000.
+- Soldati et al. (2025): R40 and R1, 18 cases.
+- Moser & Moin (1987): 1 case.
+- Orlandi et al. (2025), azimuthal annuli: 18 cases.
+
+Script `validation/turbmom_rotcurv_rule.py`, log alongside. Errors are in wall friction τ_w (C_f), model/DNS − 1. Results 28 and 30 quoted Re_τ errors, which are about half as large.
+
+**Rule fixed before solving** (script docstring, committed before the evaluation run).
+
+Rotation enters through one signed rate Ω_s, the rotation component along the mean-shear vorticity: Ω_s = −Ω for system rotation, and Ω_s = U/r for streamline curvature (Bradshaw's analogy). With g the strain (U′, or dU/dr − U/r):
+- B = 2Ω_s/g;
+- Ri = B(1 + B);
+- the mean absolute vorticity is g + 2Ω_s.
+
+Each wall's stress region (wall to zero-stress surface, Result 32) is **stabilised** if sign(τ_w)·Ω_s > 0, and **destabilised** otherwise.
+- **Destabilised region:** l → l/(1 + βRi), β = 2.299 frozen (Result 17b). Plus marginal stability: the absolute vorticity may not change sign, so U′ ≥ 2Ω and dU/dr ≤ −U/r. This needs no constant.
+- **Stabilised region:** l → l·G(X), with G = (1 + aX)^(−m) and X = 2|Ω_s| d/u_τ,w. X is the local rotation rate over the turnover rate u_τ,w/d of the wall that owns the eddy. G replaces the Ri factor on that side. The form is the Result 29 collapse, made local (h → d, U_b/r_wall → U/r).
+- **Fitting subset, stated in advance:** a and m only, fitted on Brethouwer Re_b = 5000 and 20000, all Ro > 0 (14 rows, both walls, least squares in ln τ_w). Then frozen.
+- **Held out:** Brethouwer Re_b = 3000, 10000 and 30000–31600 (18 rows); all curved channels; annuli; Moser & Moin.
+- **Caveat stated in advance:** β was fitted on Porpora R10, Re_b 40000, so the concave side of Porpora is not fully held out for β.
+- **Comparison B0:** the Ri factor on both sides plus the cap (the Results 28/30 rule), with no new constant.
+
+**One correction made during the evaluation.** In the first pass, and in Results 28 and 30, the cap was imposed even where |τ|/ν < 2|Ω_s|. Satisfying it there would need a negative eddy viscosity. The velocity gradient at the wall then exceeded τ_w/ν, so the reported wall stress disagreed with the profile. At high Ro this gave unstable walls far below the laminar value (−64% at Ro = 2.7). The cap is now limited to ν_t ≥ 0 (|g| ≤ |τ|/ν), for R38 and B0 alike. It changes nothing where the cap is met by turbulence, but it does change Result 28's high-Ro numbers. a and m were refitted on the same 14 rows: a = 2.90, m = 0.74 before, **a = 1.213, m = 1.166** after. No held-out set was used in either fit.
+
+**Rotating channel** (τ_w error; Re_τ DNS → model):
+
+| Re_b | Ro | Unstable R38 | Unstable B0 | Stable R38 | Stable B0 |
+|---|---|---|---|---|---|
+| *training* 20000 | 0.15 / 0.45 / 0.9 / 1.5 / 2.1 | +4.0 / +6.6 / −5.7 / −12.6 / −1.3% | +3 / +16 / +39 / +106 / +122% | −14.0 / −7.0 / +24.0 / −2.0 / +2.0% | +15 / +84 / +266 / +306 / +323% |
+| *training* 5000 | 0.15 / 0.45 / 0.9 / 1.5 / 2.1 | +5.6 / −1.1 / −16.6 / −13.2 / −0.6% | +5 / +5 / 0 / +16 / +26% | +12.6 / +20.4 / +6.2 / +1.0 / +1.6% | +49 / +97 / +87 / +83 / +77% |
+| held out 31600–30000 | 0.45 / 0.9 / 1.2 / 1.5 / 2.1 / 2.7 | +5.4 / −9.9 / −13.7 / −12.0 / +3.6 / −0.1% | +14 / +42 / +100 / +157 / +193 / +123% | −17.8 / −16.8 / +4.1 / −2.4 / −4.1 / +1.2% | +70 / +188 / +394 / +432 / +435 / +413% |
+| held out 10000 | 0.45 / 0.9 / 1.2 / 1.5 / 2.1 | +5.3 / −12.2 / −16.8 / −11.3 / −1.2% | +13 / +16 / +29 / +52 / +59% | +14.6 / +13.2 / +3.1 / +0.6 / +1.3% | +110 / +158 / +161 / +169 / +163% |
+| held out 3000 | 0.15 / 0.45 / 0.9 / 1.2 / 1.5 | +3.3 / −6.4 / −17.7 / −19.4 / −14.3% | +3 / −2 / −8 / −7 / +1% | +19.4 / +8.8 / +2.8 / −0.8 / −0.6% | +55 / +59 / +51 / +44 / +43% |
+
+On the 18 held-out rows the median |error| is 8.1% on the unstable wall (max 19.4%, 10 within ±10%) and 3.6% on the stable wall (max 19.4%, 13 within ±10%). B0 gives 35% and 162%. The laminarised rows (Ro ≥ 2.1) come out at the laminar friction on both walls. The remaining error is an unstable wall that is 10–19% low at Ro = 0.9–1.5.
+
+**Curved channels and annuli** (τ_w error, R38 / B0):
+
+| Set | Convex (stabilised) wall | Concave (destabilised) wall |
+|---|---|---|
+| Porpora r_c/gap 20–40.5, Re_b ≥ 10000 (8) | −4.1% to +5.9% (B0 +4.6% to +11.2%) | −5.0% to +1.8% (B0 −6.1% to +0.7%) |
+| Porpora r_c/gap 10, Re_b ≥ 20000 (3) | −11.0% to −8.4% (B0 +4.3% to +8.3%) | +3.0% to +3.7% |
+| Porpora r_c/gap 3–6, Re_b ≥ 20000 (6) | −21.9% to −1.5% (B0 +5.1% to +35.8%) | +6.3% to +10.9% (B0 the same to 1%) |
+| Porpora, Re_b = 5000 (all r_c) and Re_b = 10000 at r_c/gap 3–10 (8) | −0.2% to +41.3% (B0 +20.8% to +54.9%) | +1.9% to +12.9% |
+| Soldati R40, Re_b ≥ 7500 (6) | +1.2% to +6.6% (B0 +5.9% to +11.7%) | −5.3% to +4.4% |
+| Soldati R40, Re_b 3000–5000 (3) | +23.5% to +55.2% (B0 +29.8% to +63.3%) | −1.3% to +1.9% |
+| Soldati R1, r_c = gap (9) | −39.4% to −22.0% (B0 −19.6% to +11.2%) | −21.0% to −5.3% (B0 −20.4% to +0.3%) |
+| Moser & Moin (1) | +5.7% (B0 +11.2%) | −2.6% (B0 −3.4%) |
+| Orlandi annuli, r_i/gap 40–95.5 (4) | +6.7% to +20.0% (B0 +9.2% to +26.1%) | +0.4% to +2.0% |
+| Orlandi, r_i/gap 1.5–24.5 (6) | −8.0% to +37.3% (B0 +8.8% to +53.7%) | −7.4% to +5.1% |
+| Orlandi, r_i/gap ≤ 1 (8) | −46.5% to −13.1% (B0 −46.5% to −0.1%) | −18.6% to +9.0% (B0 the same to 1%) |
+
+Per-case values are in the log. Summary of median |error| (R38 | B0):
+- Porpora: convex 8.9% | 11.2%, concave 5.0% | 5.1%.
+- Soldati: convex 22.5% | 11.4%, concave 5.3% | 5.2%.
+- Orlandi: convex 20.4% | 25.2%, concave 3.0% | 2.7%.
+
+The grid gives the same values to 0.1% at n = 1500 and n = 3000.
+
+**Rotating pipe: out of scope.** The rotation axis lies along the flow, perpendicular to the mean-shear vorticity, so Ω_s = 0 and the rule reduces to the plain principle. That predicts no drag reduction: +6% to +221% too much friction (Result 20, "no curvature term"). Its drag reduction acts through the swirl and the azimuthal stresses (Result 29c), which an isotropic eddy viscosity does not carry. The rule is stated for rotation aligned with the mean-shear vorticity: spanwise system rotation and streamwise curvature.
+
+**Verdict.**
+1. **Rotation: a success on held-out data.** One rule, with two constants fitted on 14 rows, predicts the 18 held-out rotating-channel rows on both walls. That includes laminarisation at Ro ≥ 2.1. The stable-wall error falls from +43% to +459% (B0) to −18% to +19%, and the friction-velocity ratio is now right. Most of the gain on the unstable wall at high Ro comes from making the cap consistent (ν_t ≥ 0).
+2. **Curvature, mild (r_c/gap ≥ 20, or R40 at Re_b ≥ 7500, plus Moser & Moin): the factor transfers from rotation to curvature with no refit.** Convex −4% to +7%, better than the curvature-fitted Ri factor; concave unchanged.
+3. **Curvature, strong (r_c/gap ≤ 10 at high Re, r_c = gap): the transfer fails in the opposite direction.** The convex wall is under-predicted by up to 22% at r_c/gap 3–10 and by 22–39% at r_c = gap, where B0 was better. Using the local U/r as the effective rotation over-states the stabilisation when U/r varies strongly across the gap. This is the same breakdown of Bradshaw's analogy that Result 29 saw above X ≈ 12, now inside the closure.
+4. **Low Re on convex walls: still not fixed.** At Re_b ≤ 5000 with r_c/gap ≥ 6, and in the R_b ≈ 5000 annuli at r_i/gap 5.5–24.5, the convex wall is over-predicted by 14–55% (B0: 27–63%). Proximity to relaminarisation is not a function of X.
+5. **The destabilised side is as in Results 28–30.** It is within ±13% wherever r_c ≥ 1.5 gap. The cap over-shoots by 14–21% at r_c = gap for Re_b ≤ 10000, and by 14–19% in the annuli with r_i/gap 0.125–0.75.
+
+So the stabilised-side collapse is now a predictive local factor for rotation, and for weak curvature. It is not yet the single rule for all curvature: strong curvature needs an effective rotation rate other than the local U/r. Any change to that would be chosen after seeing these held-out curvature results, so it would need new held-out data.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
