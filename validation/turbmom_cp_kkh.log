@@ -1,0 +1,5 @@
+case | Re_tau fixed: DNS local import | Re_tau moving: DNS local import | y(tau=0)/delta DNS model
+CP1 | 148  147.9 ( -0.1%)  145.5 ( -1.7%) | 79.0   79.1 ( +0.1%)   83.4 ( +5.6%) | 1.556 1.556/1.505
+CP2 | 152  151.5 ( -0.3%)  151.1 ( -0.6%) | 49.0   54.5 (+11.2%)   55.6 (+13.5%) | 1.813 1.771/1.761
+CP3 | 154  155.5 ( +1.0%)  152.2 ( -1.1%) | 17.7   15.7 (-11.6%)   27.6 (+56.1%) | 1.974 2.020/1.936
+(Re_tau ~ 150: the principle's known low-Re bias is about +5% in Re_tau, Result 23.)

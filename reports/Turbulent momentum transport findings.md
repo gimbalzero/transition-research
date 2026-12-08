@@ -1,6 +1,6 @@
 # Turbulent momentum transport: findings
 
-This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–34). Figure: `reports/figures/turbmom_reliability_map.png`.
+This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–35, 40). Figure: `reports/figures/turbmom_reliability_map.png`.
 
 ## The principle
 
@@ -32,6 +32,7 @@ Five constants, each fixed once:
 | | Square duct | −3% to −9%, which is the limit of any isotropic eddy viscosity |
 | | Rectangular duct, aspect ratio 3 (held out) | −2.9% (square duct at the same Re: −2.0%) |
 | | Couette–Poiseuille with a frictionless wall (held out, three DNS codes) | pressure gradient −0.9% to −5.4%. The "nearest solid wall" reading is −35% to −41%; Spalart–Allmaras is −17% to −20%; k–ω 1988 −3% to −6%, k–ω 2006 −7% to −10% |
+| | Couette–Poiseuille with an interior zero-stress plane, friction on both walls (held out, KKH DNS, Re_τ ≈ 150) | fixed-wall Re_τ −0.3% to +1.0%; zero-stress plane within 0.04δ; moving wall exact in CP1 (tiny moving-wall stress in CP2/CP3 is ill-conditioned). The imported-stress correction (Result 35) makes it worse here (Result 40) |
 | | Wall jet inner layer, given the measured zero-stress height (held out, LDV) | U⁺ at the zero-stress height +8% to +16% (Cf −15% to −27%). Exact for y⁺ < 25; beyond 0.2y0 the eddies are 1.5–2.8× too small. A zero-stress surface that borders a free shear layer does not limit the eddies (Result 33) |
 | | Supersonic square duct (2-D section and variable properties at once) | −7% at Re_τ* 342; +9% to +11% at Re_τ* ≈ 145. These are the separate duct and low-Re errors, with nothing added by combining the two |
 | | Curved channels, total drag | −2% to +5% |
