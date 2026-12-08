@@ -5,7 +5,10 @@ see reports/Turbulent momentum transport plan.md, Results 2-16).
     nu_t+ = l+^2 |dU+/dy+|
 
   y+       distance from the (nearest) wall in wall units
-  tau      local total shear stress / wall shear stress (set by the forcing in parallel flows)
+  tau      total shear stress / wall shear stress SET BY THE FORCING: in parallel flows the exact
+           balance (1 - eta, r/R, 1); in general the stress field of the laminar flow under the same
+           forcing (square duct, Result 19). Taking it from the eddy viscosity itself, (1+nu_t)|dU/dy|,
+           is ill-posed (nu_t ~ nu_t^(2p), 2p > 1).
   r/R      transverse curvature (pipe: 1 - y/R; planar flows: 1)
   delta_edge  height of the turbulent/non-turbulent edge (external flows only; none in
            channels, pipes, Couette, open channels)

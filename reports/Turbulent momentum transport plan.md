@@ -19,13 +19,16 @@ Constants: κ = 0.401, A = 25.2, p = 0.639 (channel); q = 0.35 (one pipe case); 
 | Zero-pressure-gradient boundary layer, Re_θ 1007–4061 (marched) | −5.2% to +1.4% |
 | Adverse-pressure-gradient boundary layers, β up to 4.5 (marched, x ≥ 1200) | −6.2% to +6.5% (SA: −10% to +0.3%) |
 | Re_τ ≈ 180 channel / open channel | +10% / +3.5% |
+| Square duct, Re*_τ 227–1055 | −2.9% to −9.2% (the DNS eddy viscosity without secondary flow: −7%) |
 | Curved channel, r_c/H 6–40.5, Re_b ≥ 20000: total drag | −2.0% to +4.8% |
 | Curved channel, split between the walls (no curvature term) | convex +13% to +68%, concave −1% to −17%: **outside the reliable range** |
 | Curved channel, with one Richardson curvature factor (β fitted on one case) | r_c/H ≥ 6, Re_b ≥ 20000: −6% to +13%; r_c/H = 3 and Re_b = 10000 still fail |
 
 **Free shear flows (Result 18):** mixing layer and wake predicted; jets (free and wall) spread 19–65% too fast.
 
-**Not yet tested:** ducts, curvature between channel and pipe (annulus), and rough walls.
+**Square duct (Result 19):** drag −3% to −9% (Re*_τ 227–1055); the error is the missing secondary flow (the DNS's own eddy viscosity gives −7%).
+
+**Not yet tested:** curvature between channel and pipe (annulus), and rough walls.
 
 **Reliability boundary found (Result 17):** streamline curvature in the plane of the shear. The principle has no term for it, and the friction split between a convex and a concave wall is wrong already at r_c/H = 40 (δ/R ≈ 1/80).
 
@@ -474,6 +477,32 @@ The alternative reading, eddies bounded by the centre plane and one edge as if b
 - **Axisymmetry:** the pipe's frozen factor turns the round jet from faster than the plane jet to slower, which is the measured ordering. This is the round-jet/plane-jet anomaly that standard RANS models get wrong, but the factor over-corrects the ratio (0.68 against 0.85–0.94), because the plane jet itself is too fast.
 
 The flows that fail are those driven by their own momentum excess, with the velocity maximum inside the turbulent layer. Their eddies are about 25% smaller than the edge-to-edge geometry implies.
+
+## Result 19: square duct, the first two-dimensional cross-section
+
+**Data.** Pirozzoli, Modesti, Orlandi & Grasso (2018) DNS, Re*_τ = 150, 227, 519 and 1055, based on the perimeter-averaged friction. It is stored as compact `.npz` files in `data/square_duct_dns`.
+
+**Method.** I solved ∇·((1+ν_t)∇U) = −G on one quadrant (`src/turbmom/duct.py`, `validation/turbmom_square_duct.py`). The principle is applied pointwise with the nearest wall, constants frozen.
+
+**What τ means had to be stated.** I first took τ as the local total stress, (1+ν_t)|∇U|, normalised by the stress at the foot point on the nearest wall. This blew up along the corner bisector: ν_t reached thousands and τ about 50. The reason is a positive feedback, since at fixed gradient ν_t grows like ν_t^(2p) = ν_t^1.28. In a parallel flow the cross-flow gradient falls when ν_t rises, which caps the feedback. Along the bisector the gradient need not fall, so nothing caps it. This is the same ill-posedness that appeared when the local stress was marched in the boundary layer (Result 14) and in the wall jet (Result 18).
+
+The well-posed reading takes **τ from the forcing alone: the stress field of the laminar flow driven by the same pressure gradient**, normalised at the foot point. In every flow tested before, this is exactly the τ already used (1−η in the channel and open channel, r/R in the pipe, 1 in Couette), so nothing earlier changes. Its perimeter-averaged wall stress is 1, the same as the turbulent flow's. With it the solve converges in about 20 iterations. A central-difference |∇U| also has to be replaced by face gradients, otherwise odd and even nodes decouple and ν_t forms a checkerboard.
+
+**Results.** The grid is converged: n = 110 and 160 agree to 0.1%.
+
+| Re*_τ | Principle, drag error | 2-D solve with the DNS's own eddy viscosity |
+|---|---|---|
+| 150 | +5.0% | −7.4% |
+| 227 | −2.9% | −6.9% |
+| 519 | −9.2% | −7.4% |
+| 1055 | −9.1% | (shear stresses not in the file) |
+
+**Reading.**
+- **No isotropic eddy viscosity can do better.** Even the exact DNS eddy viscosity, |⟨u′v′⟩, ⟨u′w′⟩|/|∇U|, gives 7% too little drag without the secondary motions. Those motions are 1–2% of U_b but carry momentum into the corners.
+- **Against that ceiling, the principle is within 2% at Re*_τ = 519.** It errs at low Re (+12% against the ceiling at Re*_τ = 150), as it does in the Re_τ = 180 channel.
+- **Wall stress along the wall.** The principle has the laminar-like shape: 0.62 against 0.92 near the corner (z/h = 0.1) and 1.23 against 1.10 at mid-wall (Re*_τ = 519). The DNS distribution is flatter because the secondary flow redistributes momentum.
+
+**Verdict.** The principle carries over to a two-dimensional cross-section with nothing refitted, once τ is taken from the forcing. Its reliability there is bounded by physics outside any eddy viscosity: about −7% to −9% in drag from the missing secondary motions of the second kind, plus a flattened wall-stress distribution.
 
 ## Next steps
 
