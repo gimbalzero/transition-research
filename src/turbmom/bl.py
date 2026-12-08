@@ -101,9 +101,8 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
             di[0], up[0], rhs[0] = 1.0, 0.0, 0.0
             di[-1], lo[-1], rhs[-1] = 1.0, 0.0, 1.0
             u = _tridiag_solve(lo, di, up, rhs)
-            # continuity: v = - int du/dx dy
-            dudx = (u - uo) / dx
-            v = -np.concatenate([[0.0], np.cumsum(0.5 * (dudx[1:] + dudx[:-1]) * np.diff(y))])
+            # v is lagged by one station (from the previous step's du/dx): iterating v inside
+            # the step is unstable for small dx (the gain of the v-update grows like 1/dx)
             # eddy viscosity
             if closure == "sa":
                 d = np.maximum(y, 1e-12)
@@ -129,6 +128,8 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
                 nut = 0.5 * nut + 0.5 * stress_length_nut(y, u, nut, **closure_kw)
             if np.max(np.abs(u - uprev)) < ptol:
                 break
+        dudx = (u - uo) / dx
+        v = -np.concatenate([[0.0], np.cumsum(0.5 * (dudx[1:] + dudx[:-1]) * np.diff(y))])
         x += dx
         theta = np.trapezoid(u * (1 - u), y)
         cf = 2.0 * (u[1] - u[0]) / (y[1] - y[0])
