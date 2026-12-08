@@ -743,6 +743,32 @@ Above X ≈ 12 the flows separate. The rotating channel falls to its laminar flo
 
 **(c) Held-out falsification: the axially rotating pipe.** With Ω_eff = V_wall/R and h = R, the pipe's 25 rotating cases (Xiao et al. 2024) lie far above the curve. At X ≈ 8–12, Y = 0.87–0.94 where the curve predicts 0.53–0.56, an error of about −40%. The pipe approaches the curve only at Re_τ0 = 3020 with N ≥ 2. So the collapse is not a law for all rotation. It holds when the rotation, system or streamline, is aligned with the mean-shear vorticity, as in spanwise rotation and streamwise curvature, where it couples to the shear directly. In the pipe the rotation axis lies along the flow, perpendicular to the shear vorticity. Its drag reduction acts through the swirl and its stresses, a different and much slower mechanism. A third input for rotation must therefore carry direction, i.e. the rotation component along the mean vorticity, Ω·ω/|ω|. A scalar rate is not enough.
 
+## Result 30: held-out curved channels at new Reynolds numbers and r_c = gap
+
+**Data.** Soldati et al. (2025, J. Fluid Mech. 1007, A28, Table 1; `data/curved_channel_dns/soldati2025_table1.dat`): Re_τ at both walls for:
+- R40 at Re_b = 3000–87000 (3000–7500 and 30000 are new);
+- R1, r_c/gap = 1.0, at Re_b = 3000–87000, a curvature not used anywhere before.
+
+Scripts `validation/turbmom_curved_soldati.py` and `turbmom_curved_r1_marginal.py`; β = 2.30 frozen.
+
+**R40, Ri factor.**
+- Concave wall: −3% to +2% at every Re_b.
+- Convex wall: +3% to +6% at Re_b ≥ 7500; +14% to +28% at Re_b = 3000–5000, where Re_τ,i = 82–139 and the convex side is close to transition (as in Result 26).
+
+**R1, strong curvature.**
+
+| Re_b | Ri factor: convex / concave | Ri factor + marginal stability: convex / concave |
+|---|---|---|
+| 3000 | −11% / +1% | −9% / −18% |
+| 10000 | −9% / +11% | −3% / −9% |
+| 20000 | −6% / +17% | +2% / −3.5% |
+| 40000 | −4% / +22% | +6% / −0.6% |
+| 87000 | −5% / +25% | +6% / 0.0% |
+
+**Reading.** With the Ri factor alone, the concave error at strong curvature grows with Re. Adding the marginal-stability constraint (zero absolute vorticity, i.e. constant angular momentum, on the destabilised side; Results 28 and 29a) predicts both walls within +6% at Re_b ≥ 20000 with no new constant. It overshoots at low Re.
+
+The emerging picture: on destabilised sides, fully developed turbulence drives the mean flow to the marginally stable state, both in the rotating channel and in strongly curved channels at high Re. At low Re, or weak curvature, the state is not reached. This is consistent with Result 29a: at r_c/H ≥ 6 the constraint never engaged, and at Re_b ≈ 5000 it overshot.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.

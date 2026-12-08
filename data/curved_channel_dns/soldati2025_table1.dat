@@ -1,0 +1,23 @@
+# Soldati et al., "Reynolds number effects on turbulent flow in curved channels",
+# J. Fluid Mech. 1007, A28 (2025), Table 1 (turbulent cases, Re_b >= 3000). Re_b = u_b delta/nu with delta = gap;
+# Re_tau,i / Re_tau,o = u_tau delta/(2 nu) at the inner (convex) and outer (concave) walls (half-gap based:
+# R40 Re_b 40000 gives 922/1085, the same flow as Porpora et al.'s R40_Re40000 at 1840/2169 with the full gap).
+# rc/gap  Re_b    Re_tau_i  Re_tau_o
+40.5   3000    82     112
+40.5   4000    103    143
+40.5   5000    139    170
+40.5   7500    211    241
+40.5   10000   270    305
+40.5   20000   506    583
+40.5   30000   720    839
+40.5   40000   922    1085
+40.5   87000   1824   2177
+1.0    3000    110    132
+1.0    4000    132    165
+1.0    5000    152    193
+1.0    7500    199    263
+1.0    10000   244    327
+1.0    20000   403    563
+1.0    30000   551    784
+1.0    40000   697    995
+1.0    87000   1362   1952

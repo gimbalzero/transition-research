@@ -1,6 +1,6 @@
 # Turbulent momentum transport: findings
 
-This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–29). Figure: `reports/figures/turbmom_reliability_map.png`.
+This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–30). Figure: `reports/figures/turbmom_reliability_map.png`.
 
 ## The principle
 
@@ -50,7 +50,7 @@ On every flow it was tested on, the principle is as good as or better than Spala
 ## Open
 
 - A free-shear length that stays finite at turbulent edges (intermittent edges are not walls), tested on jets and mixing layers together.
-- A non-local or anisotropic extension for curvature and rotation. Lead (Result 29): the friction on stabilised walls, convex or rotation-stable, collapses on one curve (±10%, 31 cases, three flows) against X = 2Ω_eff h/u_τ, the stabilising rate over the wall's eddy turnover rate, up to X ≈ 12, but only when the rotation is aligned with the mean-shear vorticity. The axially rotating pipe, where it is not, lies 40% off the curve (held out). Zero absolute vorticity, which fixes the destabilised side of the rotating channel, does not transfer to curvature.
+- A non-local or anisotropic extension for curvature and rotation. Lead (Result 29): the friction on stabilised walls, convex or rotation-stable, collapses on one curve (±10%, 31 cases, three flows) against X = 2Ω_eff h/u_τ, the stabilising rate over the wall's eddy turnover rate, up to X ≈ 12, but only when the rotation is aligned with the mean-shear vorticity. The axially rotating pipe, where it is not, lies 40% off the curve (held out). Zero absolute vorticity, which fixes the destabilised side of the rotating channel, also fixes strongly curved channels (r_c = gap), but only at high Reynolds number. There both walls are within +6% for Re_b ≥ 20000 (Result 30, held out). At low Re, or weak curvature, it is not reached.
 - Very thin inner cylinders (r_i⁺ < 50): the near-wall damping does not see transverse curvature.
 - Rough walls.
 - The low-Re correction.

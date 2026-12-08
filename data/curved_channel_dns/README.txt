@@ -265,3 +265,6 @@ Repository note: downloaded 2026-12 from newton.dma.uniroma1.it/curved_channel.
 Citation: G. Porpora, G. Soldati, A. Palumbo, A. Di Mascio, S. Pirozzoli (2026),
 AIAA Journal, doi:10.2514/1.J067160. Licence CC BY 4.0. Used by
 validation/turbmom_curved_channel*.py.
+
+soldati2025_table1.dat: turbulent cases of Table 1 of "Reynolds number effects on turbulent flow in curved
+channels", J. Fluid Mech. 1007, A28 (2025), doi 10.1017/jfm.2025.52 (open access), transcribed by hand.
