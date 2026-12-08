@@ -28,6 +28,9 @@ the front is non-unique and the fixed-point iteration cycles. Result 14's litera
 tau = (nu + nu_t)|dU/dy|, i.e. a molecular seed; it is kept here, u_T^2 = (nu + nu_t)|dU/dy| ('nu')
 or sigma + nu|dU/dy| ('sigma'), with Re = U_s y_1/2/nu = 1e4 (sensitivity 1e3 and 1e5 reported).
 The wall-jet march uses its own nu (Re_m = 5000 at the start).
+POST-HOC VARIANT (added after the calibration scan on the plane jet, before any held-out solve):
+  H-sigma 9.61: the sigma reading with Result 14's lam = 9.61 (zero new constants; selected by
+  looking at the designated case only, so it is equivalent to a one-constant fit there).
 Also tried (no solve needed, verified numerically): Result 35's imported stress (C = 2.578) as the
 transport ingredient. In a jet or wake the two halves are mirror images and a mixing layer is one
 region, so sigma - sigma_self = 0 identically and Result 18 is recovered unchanged.
@@ -146,6 +149,10 @@ if __name__ == "__main__":
 
     variants = [("H-nu", "nu", ZERO["nu"]), ("H-sigma", "sigma", ZERO["sigma"])]
     variants += [(f"H-{h} fit", h, lam_fit[h]) for h in ("nu", "sigma") if lam_fit[h]]
+    # POST HOC (added after the plane-jet calibration scan showed sigma at lam = 9.61 gives S = 0.097,
+    # before any other case was solved with history): the sigma reading with Result 14's memory,
+    # zero new constants
+    variants += [("H-sigma 9.61", "sigma", LAM_LAG_BL)]
     zero = [(h, L) for vn, h, L in variants if "fit" not in vn]
     with Pool(4) as pool:
         sym = dict(pool.map(job_sym, [(h, L, k, q, RE) for _, h, L in variants for k, q, _ in FLOWS]
@@ -193,7 +200,7 @@ if __name__ == "__main__":
     emit()
     emit("Sensitivity to the molecular seed (zero-constant variants), S at Re = 1e3 / 1e4 / 1e5:")
     for vn, h, L in variants:
-        if "fit" in vn:
+        if "fit" in vn or "9.61" in vn:
             continue
         for k, q, lab in FLOWS:
             emit(f"  {vn:8s} {lab:20s} " + " / ".join(f"{sym[(h, L, k, q, re)]['S']:.4f}" for re in (1e3, 1e4, 1e5)))
