@@ -1,0 +1,97 @@
+Designated case: Nikuradse r/k = 60, log Re = 5.962, lambda = 0.03589, k_s+ = 500
+Rule 1, d0 in length and damping:  d0/k_s = 0.0513 (= k_s/19.5; z0 = k_s/30 would be 0.0333)
+Rule 2, damping shifted by k_s:    d0/k_s = 0.0396 (= k_s/25.3)
+
+A. Nikuradse friction factor, held out (323 rows): lambda_model/lambda_data - 1, mean [min,max] rms
+  smooth principle (no roughness)
+     smooth   ks+ < 5     n= 49    -0.1% [  -5.5,  +7.8] rms   3.0
+     transit. 5-70        n=145   -28.1% [ -57.6,  +4.5] rms  32.2
+     fully r. ks+ >= 70   n=129   -63.8% [ -81.0, -47.5] rms  64.3
+  rule 1: origin d0 = 0.0513 k_s (length+damping)
+     smooth   ks+ < 5     n= 49    +1.2% [  -3.6,  +8.5] rms   3.2
+     transit. 5-70        n=145   -22.0% [ -45.7,  +7.4] rms  25.6
+     fully r. ks+ >= 70   n=129   -20.2% [ -46.9, +12.5] rms  26.3
+  rule 2: d0 = 0.0396 k_s, damping shifted by k_s
+     smooth   ks+ < 5     n= 49   +11.7% [  +3.6, +26.1] rms  12.9
+     transit. 5-70        n=145   +17.3% [  +4.4, +32.6] rms  18.4
+     fully r. ks+ >= 70   n=129    +4.2% [  -2.4, +14.4] rms   5.6
+  Cebeci-Chang published dy+(ks+)
+     smooth   ks+ < 5     n= 49    +0.1% [  -5.3,  +8.8] rms   3.1
+     transit. 5-70        n=145    -5.6% [ -12.4,  +6.0] rms   6.2
+     fully r. ks+ >= 70   n=129   -11.3% [ -29.2,  -6.0] rms  12.2
+  Colebrook (reference)
+     smooth   ks+ < 5     n= 49   +15.1% [  +5.2, +30.7] rms  16.3
+     transit. 5-70        n=145   +15.6% [  +1.8, +35.6] rms  18.0
+     fully r. ks+ >= 70   n=129    +0.7% [  -2.5,  +4.9] rms   1.6
+
+   by r/k: mean [min,max] rms of the lambda error, rule 1 / rule 2 / Colebrook
+     r/k = 507.0  k_s+    1.0-    48  n= 45
+        rule 1:    -10.2% [ -31.3,  +0.5] rms  14.9   fully rough only: -
+        rule 2:     +9.3% [  +3.6, +13.6] rms   9.8   fully rough only: -
+        Colebro    +11.9% [  +2.5, +18.6] rms  13.1   fully rough only: -
+     r/k = 252.0  k_s+    1.9-   101  n= 36
+        rule 1:    -17.7% [ -33.9,  +1.8] rms  21.9   fully rough only:  -33.2% [ -33.7, -32.2] rms  33.2
+        rule 2:    +12.1% [  +4.8, +16.4] rms  12.7   fully rough only:   +5.9% [  +4.8,  +7.4] rms   5.9
+        Colebro    +12.3% [  +0.0, +21.7] rms  14.6   fully rough only:   +0.7% [  +0.0,  +1.6] rms   0.9
+     r/k = 126.0  k_s+    1.2-   223  n= 62
+        rule 1:    -18.4% [ -36.4,  +8.5] rms  23.8   fully rough only:  -28.7% [ -36.4, -17.5] rms  29.3
+        rule 2:    +11.9% [  +3.5, +20.9] rms  12.8   fully rough only:   +6.1% [  +3.5,  +9.1] rms   6.3
+        Colebro    +10.1% [  +0.9, +26.6] rms  13.1   fully rough only:   +1.7% [  +0.9,  +2.6] rms   1.8
+     r/k =  60.0  k_s+    2.6-   500  n= 63
+        rule 1:    -19.2% [ -40.3,  +7.4] rms  24.2   fully rough only:  -22.8% [ -40.3,  +0.2] rms  26.0
+        rule 2:    +12.5% [  +0.7, +29.5] rms  15.2   fully rough only:   +4.7% [  +0.7, +11.9] rms   5.6
+        Colebro    +10.1% [  -2.5, +30.9] rms  14.9   fully rough only:   +1.0% [  -2.5,  +4.7] rms   1.7
+     r/k =  30.6  k_s+    5.4-  1259  n= 61
+        rule 1:    -19.4% [ -42.8,  +9.3] rms  25.4   fully rough only:  -20.0% [ -42.8,  +9.3] rms  26.2
+        rule 2:    +12.3% [  -1.6, +32.6] rms  16.3   fully rough only:   +3.7% [  -1.6, +12.2] rms   5.2
+        Colebro     +9.8% [  -1.3, +35.6] rms  16.2   fully rough only:   +0.3% [  -1.3,  +3.2] rms   1.1
+     r/k =  15.0  k_s+   15.4-  2985  n= 56
+        rule 1:    -19.8% [ -46.9, +12.5] rms  28.7   fully rough only:  -12.6% [ -46.9, +12.5] rms  24.2
+        rule 2:     +8.9% [  -2.4, +31.2] rms  13.4   fully rough only:   +3.1% [  -2.4, +14.4] rms   5.6
+        Colebro     +4.5% [  -1.6, +29.6] rms   8.9   fully rough only:   +0.5% [  -1.6,  +4.9] rms   1.7
+
+   Roughness function Delta U+ = U_b+(smooth, Prandtl law) - U_b+ at the same Re_tau, mean per k_s+ bin
+   (k_s+ binned on the data value; the model's own Re_tau is used for its smooth reference)
+       k_s+ bin    n   data  rule1  rule2 Ceb-Ch Colebr
+        1-3       29   0.18   0.30   0.97   0.23   1.18
+        3-5       20   0.23   0.28   1.62   0.10   2.05
+        5-8       25   0.70   0.42   2.43   0.39   2.83
+        8-12      20   1.56   0.48   3.24   0.97   3.55
+       12-20      26   2.82   0.71   4.46   2.33   4.48
+       20-35      35   4.51   1.05   5.82   3.94   5.50
+       35-70      39   6.42   1.89   7.46   5.65   6.85
+       70-150     46   8.41   3.98   9.06   7.55   8.54
+      150-400     52  10.48   8.54  10.76   9.67  10.54
+      400-3000    31  13.67  13.94  13.66  12.20  13.66
+
+B. Outer similarity: (U_max - u_b)/v*, data from Nikuradse's printed u_b/U_max. For reference, smooth-pipe DNS
+   (Pirozzoli, Re_tau 496-12055) gives 4.4-4.8 and the smooth principle 5.9-6.05 (its known centreline excess).
+   The test is whether the value moves with k_s+ (outer similarity), in the data and in the rules.
+                             n   data  smooth  rule1  rule2
+     smooth   ks+ < 5       49   3.77    6.03   6.02   5.96
+     transit. 5-70         145   3.75    6.00   5.96   5.88
+     fully r. ks+ >= 70    127   3.75    6.00   5.93   5.93
+     r/k = 507.0            45   3.77    5.99   5.98   5.97
+     r/k = 252.0            36   3.75    5.99   5.98   5.96
+     r/k = 126.0            61   3.76    6.02   6.00   5.96
+     r/k =  60.0            62   3.76    6.01   5.97   5.93
+     r/k =  30.6            61   3.74    6.02   5.95   5.87
+     r/k =  15.0            56   3.75    5.99   5.87   5.81
+
+C. DNS, irregular Gaussian roughness G24 (Yang et al. 2022), channel. k_s = 1.05 k as given by the authors
+   (their fit to the fully rough asymptote); channel half-height h+ = (H - d)+ = last DNS point; d/k = 0.92.
+   DNS Delta U+ is relative to 2.5 ln y+ + 5.2; the model's is relative to the smooth principle at the same h+
+   (log layer), which removes the principle's own smooth-wall intercept; [rule 2 relative to 2.5 ln y+ + 5.2].
+   Re_tau    ks+ | dU+ DNS  rule1  rule2 Ceb-Ch | U+ rms above crest: rule1 rule2 | Uc+ DNS rule2
+      250   26.2 |    3.30   1.17   5.34   3.75 | [ 5.84]            1.93  2.38 |  15.57  13.36
+          defect (Uc-U)+ at y/h = 0.1, 0.2, 0.5:  DNS  6.01  4.17  1.84 | rule 2  6.29  4.45  2.03 | smooth principle  7.11  4.70  2.08
+      500   52.5 |    6.56   2.54   7.53   5.84 | [ 7.68]            3.83  1.17 |  14.40  13.18
+          defect (Uc-U)+ at y/h = 0.1, 0.2, 0.5:  DNS  6.40  4.59  1.94 | rule 2  6.08  4.39  2.03 | smooth principle  6.37  4.46  2.05
+      750   78.8 |    7.57   3.85   8.53   6.96 | [ 8.64]            4.05  0.72 |  14.01  13.23
+          defect (Uc-U)+ at y/h = 0.1, 0.2, 0.5:  DNS  6.72  4.83  1.98 | rule 2  6.10  4.41  2.05 | smooth principle  6.26  4.46  2.06
+     1000  105.0 |    8.58   5.09   9.17   7.77 | [ 9.26]            3.59  0.88 |  14.76  13.36
+          defect (Uc-U)+ at y/h = 0.1, 0.2, 0.5:  DNS  7.84  5.82  2.71 | rule 2  6.12  4.42  2.06 | smooth principle  6.24  4.47  2.07
+
+Smooth-pipe baseline at the same Re (smooth principle vs Prandtl's smooth law), r/k = 507 rows with ks+ < 5:
+   model/Prandtl - 1: -0.2% [-0.9,+1.2]
+   Nikuradse data/Prandtl - 1 on the same rows: +2.0% [+0.3,+4.9]
