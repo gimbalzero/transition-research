@@ -85,7 +85,7 @@ signal cannot by itself isolate the initial instability-mode amplitude.
 
 #### Step 3 results: HWT-8 (2026-12-07)
 
-> **Correction (2026-12-07).** The receptivity coefficient used here, C = 0.65 (ψ = 70°), comes from the unconverged tip start-up (see the Step 2 correction). The HWT-8 numbers below therefore show what the pipeline does with that value; they are not a calibration-free prediction. Read them as a conditional statement: with a tunnel-noise coefficient near the DNS-inferred one, onset is predicted to about one station (early bias). The planar-receptivity column, which is robust, misses by 5.6 stations. **Update (2026-12-08):** superseded by the receptivity computed from the nose; see "Receptivity from the nose (2026-12-08)" below, where the converged coefficient gives 0.50 stations RMS on HWT-8.
+> **Correction (2026-12-07).** The receptivity coefficient used here, C = 0.65 (ψ = 70°), comes from the unconverged tip start-up (see the Step 2 correction). The HWT-8 numbers below therefore show what the pipeline does with that value; they are not a calibration-free prediction. Read them as a conditional statement: with a tunnel-noise coefficient near the DNS-inferred one, onset is predicted to about one station (early bias). The planar-receptivity column, which is robust, misses by 5.6 stations. **Update (2026-12-08):** superseded by the receptivity computed from the nose; see "Receptivity from the nose (2026-12-08)" below, where the converged coefficient gives 0.30 stations RMS on HWT-8 with the experimental nose (0.50 with Rn = 0.5 mm).
 
 
 Script: `validation/hwt8_onset_prediction.py`; log and JSON are alongside. None of the inputs is fitted to the six measured points.
