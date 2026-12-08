@@ -72,12 +72,40 @@ def nut_principle(y, u, nut_prev, const=None, s=0.5, conv=None, outer=None, alph
     return l**2 * np.abs(S)
 
 
+def _history_update(y, u, uo, v, dx, nut_eq, qo, nut_cur, history):
+    """Result 41 (history=None leaves the march unchanged): the carried quantity relaxes toward
+    the principle's equilibrium along the mean flow,  u dq/dx + v dq/dy = (q_eq - q)/T,
+    T = lam l_eq / u_T  (no transverse diffusion; local wherever u = 0, e.g. at the wall).
+      ('nu', lam):    q = nu_t, u_T = sqrt(tau), tau = (1 + nu_t)|du/dy|   (Result 14, bl.py 'lag')
+      ('sigma', lam): q = sigma, q_eq = nu_eq |du/dy|, u_T = sqrt(sigma), nu_t = l_eq sqrt(sigma)
+    qo: q at the previous station. Returns (nu_t, q)."""
+    kind, lam = history
+    S = np.abs(np.gradient(u, y))
+    leq = np.sqrt(np.maximum(nut_eq, 0.0) / np.maximum(S, 1e-30))
+    if kind == "nu":
+        qeq = nut_eq
+        uT = np.sqrt(np.clip((1.0 + nut_cur) * S, 1e-12, None))
+    else:
+        qeq = nut_eq * S
+        uT = np.sqrt(np.maximum(qo, 1e-12))
+    T = lam * np.maximum(leq, 1e-30) / uT
+    dq = np.zeros(len(y)); dm = np.diff(qo)
+    dq[1:-1] = np.where(v[1:-1] > 0, dm[:-1] / np.diff(y)[:-1], dm[1:] / np.diff(y)[1:])
+    q = np.maximum((uo / dx * qo + qeq / T - v * dq) / (uo / dx + 1.0 / T), 0.0)
+    q[0] = qeq[0]; q[-1] = 0.0
+    nut = q if kind == "nu" else leq * np.sqrt(q)
+    return nut, q
+
+
 def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60, balance=True,
-          outer=None, alpha=None):
+          outer=None, alpha=None, history=None):
+    """history: None (the principle, unchanged) or ('nu' | 'sigma', lam), Result 41."""
     n = len(y); u = u0.copy(); v = np.zeros(n)
     nut = nut_principle(y, u, np.zeros(n), const, outer=outer, alpha=alpha)
     for _ in range(30):
         nut = 0.5 * nut + 0.5 * nut_principle(y, u, nut, const, outer=outer, alpha=alpha)
+    if history is not None:
+        qhist = nut.copy() if history[0] == "nu" else nut * np.abs(np.gradient(u, y))
     x = 0.0; hist = []
     xrec = np.geomspace(x_end / 200, x_end, nrec); ir = 0
     while x < x_end:
@@ -96,9 +124,14 @@ def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60,
             di[-1], lo[-1], rhs[-1] = 1.0, 0.0, 0.0
             u = _tridiag_solve(lo, di, up, rhs)
             conv = (u * (u - uo) / dx + v * np.gradient(u, y)) if balance else None
-            nut = 0.5 * nut + 0.5 * nut_principle(y, u, nut, const, conv=conv, outer=outer, alpha=alpha)
+            neq = nut_principle(y, u, nut, const, conv=conv, outer=outer, alpha=alpha)
+            if history is not None:
+                neq, qnew = _history_update(y, u, uo, v, dx, neq, qhist, nut, history)
+            nut = 0.5 * nut + 0.5 * neq
             if np.max(np.abs(u - up_)) < ptol * um:
                 break
+        if history is not None:
+            qhist = qnew
         dudx = (u - uo) / dx
         v = -np.concatenate([[0.0], np.cumsum(0.5 * (dudx[1:] + dudx[:-1]) * np.diff(y))])
         x += dx
