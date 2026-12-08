@@ -9,7 +9,7 @@ U_e(x), and c_f(x) is compared with the LES downstream:
 
     python validation/turbmom_apg_bl.py -> .log, .json
 """
-import json, sys
+import json, os, sys
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -17,8 +17,8 @@ from turbmom import bl
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "apg_bl_dns"
 LAM = 9.61
-X0, X1 = 347.0, 2300.0                  # data units; the end of the domain carries the fringe
-XS = [600, 900, 1200, 1500, 1800, 2100, 2300]
+X0, X1 = float(os.environ.get("APG_X0", "347")), 2300.0   # data units; the end of the domain carries the fringe
+XS = [x for x in [600, 900, 1200, 1500, 1800, 2100, 2300] if x > X0 + 100] if X0 > 347 else [600, 900, 1200, 1500, 1800, 2100, 2300]
 lines, out = [], {}
 for case in ("b1n", "b2n", "m13n", "m16n", "m18n"):
     d = np.load(DATA / f"bobke2017_{case}.npz")
@@ -34,7 +34,7 @@ for case in ("b1n", "b2n", "m13n", "m16n", "m18n"):
     nut0 = np.interp(y, yd, np.maximum(nutd, 0.0), right=0.0)
     xs_rec = [(xx - x0) / nu for xx in XS]
     res = {}
-    for cl, kw in (("stress_length", dict(cap=1.118)), ("sa", {}), ("lag", dict(lam=LAM))):
+    for cl, kw in (("stress_length", dict(cap=1.118)), ("sa", {})) + ((("lag", dict(lam=LAM)),) if X0 == 347.0 else ()):
         try:
             r = bl.march(u0, nut0, y, None, closure=cl, closure_kw=kw, ue=ue_s, x_end=(X1 - x0) / nu, dx_frac=0.02)
             xm = x0 + r["x"] * nu
@@ -47,8 +47,9 @@ for case in ("b1n", "b2n", "m13n", "m16n", "m18n"):
     lines.append(f"== {case}   x: " + " ".join(f"{xx:7d}" for xx in XS))
     lines.append("   beta      " + " ".join(f"{b:7.2f}" for b in beta))
     lines.append("   cf LES    " + " ".join(f"{c*1e3:7.3f}" for c in cf_les) + "  (x1e-3)")
-    for cl in ("stress_length", "sa", "lag"):
+    for cl in res:
         lines.append(f"   {cl[:6]:6s} err " + " ".join(f"{100*(m/c-1):+6.1f}%" for m, c in zip(res[cl], cf_les)))
     print("\n".join(lines[-6:]), flush=True)
-Path(__file__).with_suffix(".log").write_text("\n".join(lines) + "\n")
-Path(__file__).with_suffix(".json").write_text(json.dumps(out, indent=1))
+SUF = "" if X0 == 347.0 else f"_x0{X0:.0f}"
+Path(__file__).with_name(Path(__file__).stem + SUF + ".log").write_text("\n".join(lines) + "\n")
+Path(__file__).with_name(Path(__file__).stem + SUF + ".json").write_text(json.dumps(out, indent=1))
