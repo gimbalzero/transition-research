@@ -28,6 +28,7 @@ This file collects everything the paper draft will need, and is updated as resul
 | `onset_sensitivity` | Onset shift for changes of each input (Re = 12.6e6/m) | Sensitivity of the predicted HWT-8 onset at Re = 12.6e6/m, in sensor stations, to the model inputs. A factor of 2 in receptivity or in the onset amplitude moves onset by about 1.1–1.2 stations. p'rms of 3–5% moves it by 0.4–0.5 stations. Scaling the spectrum with Re^0.2 has no effect at this Re. |
 | `method_chain` | Schematic of the prediction chain | The prediction chain. Blue: the receptivity stages, computed here from the stagnation point (shock-fitted HLNS on a Navier–Stokes mean flow). Grey: inputs and standard stages. No step is fitted to the case predicted. |
 | `quasisteady_check` | 30 kHz planar response against the quasi-steady limits | Verification at low frequency: 30 kHz planar wave on the Rn = 0.5 mm cone. The HLNS for N = 60 and 100 coincides. It approaches the quasi-steady stagnation-point value (1 − 2/(γM) − (γ−1)/γ)·p02/p1 = 45.4 and, on the cone, the Taylor–Maccoll quasi-steady value 1.95. |
+| `direction_dependence_Rn0.05` | Oblique/planar ratio vs incidence direction ψ | Receptivity of the 0.05 mm cone to slow waves against incidence direction (300 kHz): azimuthal RMS over the planar response at 240 mm. The response has a minimum near ψ = 70° and rises towards the propagation limit cos ψ = 1/M (dotted). Lines: the effective ratio for Gaussian direction spreads of σ = 4° and 8° about 70°, which bracket the DNS-inferred coefficient. |
 
 Still to add:
 - the LaRC onset figure;

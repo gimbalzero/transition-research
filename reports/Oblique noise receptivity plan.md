@@ -137,6 +137,42 @@ Script: `validation/larc20_onset_prediction.py`; log and JSON are alongside.
 - **Planar receptivity with the same spectrum:** it lands near the data (0.29–0.33 m).
 - **Reading:** the borrowed shape falls steeply above about 100 kHz and carries little power at LaRC's 250–350 kHz second-mode band. Until the 20-inch spectra arrive (data requests above), this case tests the spectrum assumption, not the receptivity model. The two LaRC entries also differ from each other by about 5–10× in required forcing.
 
+#### Direction and frequency sweeps (Rn = 0.05 mm, 2026-12-08)
+
+The sweeps ran in parallel cloud sessions and were merged here (`nose_hlns_oblique_Rn0.05_psi*.json`, `_f250`, `_f400`). Figures: `reports/figures/direction_dependence_Rn0.05`, `frequency_dependence_Rn0.05`.
+
+**Direction.** R(ψ) is the azimuthal RMS over planar at 240 mm (300 kHz):
+
+| ψ | 55° | 62° | 70° | 78° |
+|---|---|---|---|---|
+| R | 0.263 | 0.145 | 0.069 | 0.190 |
+| last mode / peak | 1e-4 | 4e-5 | 2e-4 | 2e-3 |
+
+- **Shape.** The response has a minimum near 70°. The mode spectra are smooth at every angle, so this is not noise. Towards the propagation limit, cos ψ = 1/M (82.9° here; beyond it the slow wave cannot travel downstream), U cos ψ − c shrinks. The incident wavelength at fixed frequency therefore shortens: it is 2.6× shorter at 78° than at 70°. The energy moves to higher azimuthal modes (peak n ≈ 4–10 at 70°, 8–12 at 78°).
+- **Spread.** With a Gaussian direction spread about 70° (R² interpolated linearly between the four angles):
+
+  | σ | R_eff | C70 (Fig. 4 ref.) |
+  |---|---|---|
+  | 0 | 0.069 | 0.18 |
+  | 4° | 0.117 | 0.31 |
+  | 8° | 0.140 | 0.36 |
+
+  The DNS-inferred coefficient, 0.28–0.37, corresponds to σ ≈ 3–9°. **A modest direction spread closes the gap to the DNS without fitting.** The size of the spread is not known independently (Schuabb Appendix A, 3-D spectrum: data request).
+- **HWT-8 onset with the spread** (`--receptivity=nose0.05_spread4|8`):
+
+  | Receptivity | DNS self-check (DNS 0.275 m) | RMS (stations) | Bias (stations) |
+  |---|---|---|---|
+  | ψ = 70° only | 0.302 m | 0.30 | +0.02 |
+  | σ = 4° | 0.268 m | 1.15 | −1.00 (−2.1 at Re = 6.9) |
+  | σ = 8° | 0.258 m | 1.48 | −1.32 |
+
+- **Reading.**
+  - The coefficient that reproduces the DNS also reproduces the DNS onset (to 0.2 stations). Run against the experiment, it puts onset about one station early, worst at the lowest Re.
+  - The 0.30-station agreement with the single direction therefore includes compensating errors. Candidates are A_crit, which comes from the DNS; a p'rms that is fixed in Re, whereas pitot measurements in other tunnels fall with Re; and the low-Re trend.
+  - Honest statement for now: **onset is predicted within 0.3–1.2 stations RMS, depending on the unknown direction spread**. The spread itself is the leading uncertainty. Both bounds beat planar receptivity (4.55). Only the narrow-direction bound beats e^N (0.68) and Pate (0.53).
+
+**Frequency (ψ = 70°).** R = 0.091 (250 kHz, n ≤ 40, last/peak 5e-2), 0.069 (300), 0.060 (400 kHz, n ≤ 34, 8e-4). R falls by about 1.5× from 250 to 400 kHz. 350 kHz is running. The prediction still uses the 300 kHz coefficient at all frequencies. Over the growth-selected band (250–400 kHz) this is a ±25% effect, i.e. ±0.3 stations.
+
 #### LaRC 20-inch spectrum input (2026-12-08)
 
 - **Measured spectrum found.** Pitot PSD of p'02/p02 at Re = 8.27e6/m, 2.25 m from the throat, from Chou et al. (AIAA 2018-3073, NTRS 20190000987), as plotted in Duan et al. (JSR 56(2), 2019) Fig. 2. Digitised to `validation/larc20_spectrum_digitized.json`.

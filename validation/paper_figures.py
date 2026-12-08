@@ -318,9 +318,35 @@ def fig_quasisteady():
     save(fig, "quasisteady_check", rows, ["N", "s_mm", "abs_pw_over_pinc"])
 
 
+def fig_direction():
+    """Oblique/planar ratio vs wave direction psi (Rn = 0.05 mm, 300 kHz)."""
+    import hwt8_onset_prediction as H
+    R = H.direction_ratios()
+    psi = np.array(sorted(R)); r = np.array([R[p] for p in psi])
+    fig, ax = plt.subplots(figsize=(3.5, 2.5))
+    ax.plot(psi, r, "o-", color=C1, ms=5, label="HLNS from the nose (azimuthal RMS / planar)")
+    lim = np.degrees(np.arccos(1 / 8.08))
+    ax.axvline(lim, color=INK2, lw=0.8, ls=":")
+    ax.text(lim - 0.5, 0.02, "slow wave cannot\npropagate beyond", ha="right", fontsize=7, color=INK2)
+    g = np.linspace(psi[0], psi[-1], 2001)
+    R2 = np.interp(g, psi, r**2)
+    notes = []
+    for sig, ls in ((4, "--"), (8, ":")):
+        w = np.exp(-0.5 * ((g - 70) / sig) ** 2)
+        reff = np.sqrt(np.sum(w * R2) / np.sum(w))
+        ax.plot([52, 76.5], [reff, reff], color=C2, ls=ls, lw=1.0)
+        notes.append(f"{'dashed' if ls == '--' else 'dotted'}: spread σ = {sig}° about 70° → {reff:.3f}")
+    ax.text(0.98, 0.97, "\n".join(notes), transform=ax.transAxes, ha="right", va="top", fontsize=7, color=C2)
+    ax.set_xlabel(r"incidence direction of the slow wave, $\psi$ (deg)")
+    ax.set_ylabel("ratio to planar at 240 mm")
+    ax.set_ylim(0, 0.3)
+    ax.set_xlim(52, 85)
+    save(fig, "direction_dependence_Rn0.05", [(f"{a:g}", f"{b:.4g}") for a, b in zip(psi, r)], ["psi_deg", "ratio"])
+
+
 FIGS = dict(planar_dns=fig_planar_dns, evolution=fig_receptivity_evolution,
             modes=fig_azimuthal_modes, hwt8=fig_hwt8_onset, freq=fig_frequency_dependence,
-            larc_spectrum=fig_larc_spectrum, sensitivity=fig_sensitivity, method=fig_method, quasisteady=fig_quasisteady)
+            larc_spectrum=fig_larc_spectrum, sensitivity=fig_sensitivity, method=fig_method, quasisteady=fig_quasisteady, direction=fig_direction)
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or FIGS):

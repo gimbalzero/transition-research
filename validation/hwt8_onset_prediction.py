@@ -162,7 +162,34 @@ def receptivity_sources():
         p70 = {r["case"]["n_az"]: r["p_wall"]["240"] for r in res if r["case"]["psi"] == 70.0}
         if pl and len(p70) > 30:
             out[f"nose{rn}"] = (_rms(p70), pl[0]["p_wall"]["240"])
+    # direction spread (Rn = 0.05 mm): Gaussian in psi about 70 deg, sigma in deg, over the
+    # computed angles; the 3-D RMS is the weighted RMS of the per-angle azimuthal RMS
+    R = direction_ratios()
+    if "nose0.05" in out and len(R) >= 3:
+        psi = np.array(sorted(R))
+        g = np.linspace(psi[0], psi[-1], 2001)
+        R2 = np.interp(g, psi, [R[p] ** 2 for p in psi])
+        planar = out["nose0.05"][1]
+        for sig in (4, 8):
+            w = np.exp(-0.5 * ((g - 70.0) / sig) ** 2)
+            out[f"nose0.05_spread{sig}"] = (planar * np.sqrt(np.sum(w * R2) / np.sum(w)), planar)
     return out
+
+
+def direction_ratios():
+    """{psi: azimuthal RMS / planar at 240 mm} for Rn = 0.05 mm, 300 kHz."""
+    R = {}
+    for f in [HERE / "nose_hlns_oblique_Rn0.05.json"] + sorted(HERE.glob("nose_hlns_oblique_Rn0.05_psi*.json")):
+        res = json.loads(f.read_text())
+        pl = [r for r in res if r["case"]["psi"] == 0.0]
+        by = {}
+        for r in res:
+            if r["case"]["psi"] != 0.0 and len(r["case"]["key"]) == 4:
+                by.setdefault(r["case"]["psi"], {})[r["case"]["n_az"]] = r["p_wall"]["240"]
+        for psi, p in by.items():
+            if pl and len(p) > 30:
+                R[psi] = _rms(p) / pl[0]["p_wall"]["240"]
+    return R
 
 
 def main():

@@ -3,6 +3,8 @@ Receptivity (HLNS, 300 kHz, 240 mm; N from branch I by PSE):
    sharp     : C(psi = 70 deg, 3-D) = 0.650;  C(planar) = 15.79;  ratio 0.041
    nose0.5   : C(psi = 70 deg, 3-D) = 0.452;  C(planar) = 1.56;  ratio 0.290
    nose0.05  : C(psi = 70 deg, 3-D) = 0.378;  C(planar) = 5.47;  ratio 0.069
+   nose0.05_spread4: C(psi = 70 deg, 3-D) = 0.643;  C(planar) = 5.47;  ratio 0.117
+   nose0.05_spread8: C(psi = 70 deg, 3-D) = 0.766;  C(planar) = 5.47;  ratio 0.140
    used: nose0.05
 Onset criterion: A = A_max(DNS) = 0.878 p_inf,1
 Baseline e^N: envelope N at the DNS onset (0.275 m, Re0) = 6.33

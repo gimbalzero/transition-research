@@ -1,0 +1,37 @@
+Receptivity (HLNS, 300 kHz, 240 mm; N from branch I by PSE):
+   N_PSE(300 kHz, 240 mm) = 4.72
+   sharp     : C(psi = 70 deg, 3-D) = 0.650;  C(planar) = 15.79;  ratio 0.041
+   nose0.5   : C(psi = 70 deg, 3-D) = 0.452;  C(planar) = 1.56;  ratio 0.290
+   nose0.05  : C(psi = 70 deg, 3-D) = 0.378;  C(planar) = 5.47;  ratio 0.069
+   nose0.05_spread4: C(psi = 70 deg, 3-D) = 0.643;  C(planar) = 5.47;  ratio 0.117
+   nose0.05_spread8: C(psi = 70 deg, 3-D) = 0.766;  C(planar) = 5.47;  ratio 0.140
+   used: nose0.05_spread4
+Onset criterion: A = A_max(DNS) = 0.878 p_inf,1
+Baseline e^N: envelope N at the DNS onset (0.275 m, Re0) = 6.33
+
+Self-check at the DNS condition (Re = 12.2e6/m): model onset 0.268 m, DNS 0.275 m
+
+  Re(1e6/m)  measured   model(70deg)  planar   e^N(N=6.3)   Pate     [errors in stations of 0.038 m]
+     6.9     0.489     0.408 (-2.1)  0.209 (-7.4)  0.486 (-0.1)  0.450 (-1.0)
+     9.5     0.360     0.317 (-1.1)  0.176 (-4.8)  0.353 (-0.2)  0.371 (+0.3)
+    10.6     0.322     0.294 (-0.7)  0.168 (-4.1)  0.317 (-0.1)  0.339 (+0.4)
+    12.6     0.284     0.263 (-0.6)  0.157 (-3.3)  0.266 (-0.5)  0.300 (+0.4)
+    14.2     0.284     0.245 (-1.0)  0.151 (-3.5)  0.236 (-1.3)  0.279 (-0.1)
+    16.0     0.246     0.230 (-0.4)  0.148 (-2.6)  0.210 (-1.0)  0.260 (+0.4)
+
+  RMS error (stations): model 1.15, planar 4.55, eN 0.68, pate 0.53;  mean (bias): model -1.00, planar -4.28, eN -0.51, pate +0.06
+
+Variant: incident spectrum frequencies scaled as Re^0.2 (nozzle boundary-layer thickness)
+     6.9     0.489     0.417 (-1.9)
+     9.5     0.360     0.322 (-1.0)
+    10.6     0.322     0.297 (-0.7)
+    12.6     0.284     0.262 (-0.6)
+    14.2     0.284     0.241 (-1.1)
+    16.0     0.246     0.224 (-0.6)
+  RMS error 1.08 stations, bias -0.97
+
+Sensitivity of the model onset (Re = 12.6e6/m):
+   C x 2    : 0.224 m
+   C / 2    : 0.307 m
+   p'rms 3% : 0.280 m
+   p'rms 5% : 0.250 m
