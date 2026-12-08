@@ -96,7 +96,7 @@ def length(d, dplus, t_eff, w=1.0, const=None, q=Q):
     return k["kappa"] * d * (1 - np.exp(-dplus * np.sqrt(t) / k["A"])) * t ** k["p"] * np.asarray(w) ** q
 
 
-def two_wall(y, tau, nu, C, r=None, q=Q, upper="wall", const=None):
+def two_wall(y, tau, nu, C, r=None, q=Q, upper="wall", const=None, mode="import", split=None):
     """Fully developed flow between a wall at y = 0 and, at y = L = y[-1], a second wall
     (upper="wall") or a symmetry plane / axis / free-slip surface (upper="none").
 
@@ -104,11 +104,15 @@ def two_wall(y, tau, nu, C, r=None, q=Q, upper="wall", const=None):
     r: radius at the nodes for axisymmetric flows (pipe, annulus), None for planar.
     Regions: each wall owns the nodes up to the zero-stress surface; with no sign change, the
     nodes are split at mid-gap (Couette); a wall with zero stress owns nothing (Result 32).
+    mode="import" is the rule; mode="smooth" is the comparison variant tau_eff = sigma / tau_w
+    (no mirror subtraction). split: index of the zero-stress node, if known (else detected).
     Returns U (from the lower wall), the excess, tau_eff and the split index."""
     y = np.asarray(y, float); tau = np.asarray(tau, float); n = len(y)
     m = None if r is None else np.asarray(r, float)
     tw_lo = abs(tau[0])
-    if upper == "wall":
+    if upper == "wall" and split is not None:
+        tw_hi = abs(tau[-1]); j0 = int(split)
+    elif upper == "wall":
         tw_hi = abs(tau[-1])
         sc = np.where(np.sign(tau[:-1]) * np.sign(tau[1:]) < 0)[0]
         if tw_hi <= 1e-9 * tw_lo:
@@ -131,7 +135,7 @@ def two_wall(y, tau, nu, C, r=None, q=Q, upper="wall", const=None):
     lg = geometric_length(d, dplus, w, const=const, q=q)
     regions = [(0, j0)] + ([(j0, n - 1)] if j0 < n - 1 else [])
     ex, sig = excess(y, np.abs(tau), lg, C, regions, m)
-    t_eff = np.maximum(np.abs(tau) + ex, 0.0) / tw
+    t_eff = (np.maximum(np.abs(tau) + ex, 0.0) if mode == "import" else sig) / tw
     l = length(d, dplus, t_eff, w, const=const, q=q)
     S = 2 * tau / (nu + np.sqrt(nu**2 + 4 * l**2 * np.abs(tau)))
     U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))])
