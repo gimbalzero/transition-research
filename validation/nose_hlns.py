@@ -50,13 +50,18 @@ def shock_mid(mf):
     return f
 
 
-def top_offset(mf, c=0.0):
+def top_offset(mf, c=0.0, smooth_mm=None):
     """Distance from the shock centre down to the domain top: the downstream edge of the
     captured shock (NoseMeanFlow.shock 'down', where the pressure profile is flat), plus
-    c further NS cells. The jump conditions use the shock-centre angle and position."""
+    c further NS cells. The jump conditions use the shock-centre angle and position.
+
+    smooth_mm: on the cone (s > 3 Rn), replace the offset by its running maximum over
+    +-smooth_mm followed by a Gaussian smoothing of the same width. A wobbling detected
+    edge can make the domain top locally steeper than the shock, which removes the
+    outgoing characteristic; the envelope keeps the top in the flat post-shock region."""
     gd = mf.gd
 
-    def off(s):
+    def raw(s):
         nm = float(mf.shock(s, "mid")[0])
         nd = float(mf.shock(s, "down")[0])
         if c == 0:
@@ -65,7 +70,19 @@ def top_offset(mf, c=0.0):
         h = 0.5 / gd.NJ
         dn = float(gd.n_of(np.array([s]), np.array([e + h]))[0] - gd.n_of(np.array([s]), np.array([e - h]))[0])
         return nm - nd + c * dn
-    return off
+    if not smooth_mm:
+        return raw
+    from scipy.ndimage import gaussian_filter1d, maximum_filter1d
+    Rn = mf.geometry.Rn
+    sg = np.arange(0.0, float(gd.s_c[-1]), 0.05)
+    og = np.array([raw(x) for x in sg])
+    w = int(round(smooth_mm / 0.05))
+    oc = og.copy()
+    oc[sg < 3 * Rn] = og[np.argmax(sg >= 3 * Rn)]               # envelope from cone values only
+    env = gaussian_filter1d(maximum_filter1d(oc, 2 * w + 1, mode="nearest"), w, mode="nearest")
+    blend = np.clip((sg - 3 * Rn) / 2.0, 0.0, 1.0)            # raw at the nose, envelope on the cone
+    og = (1 - blend) * og + blend * np.maximum(og, env)
+    return lambda s: float(np.interp(s, sg, og))
 
 
 def stations(Rn, s0, s1, ds_max, ds_nose=None, ratio=1.03):
@@ -82,7 +99,8 @@ def run(case):
     mf = mean_flow(c["mf"])
     s = stations(c["Rn"], c["s0"], c["s1"], c["ds_max"], c["ds_nose"])
     solver = hc.HLNSCurv(mf, c["f"], s, N=c["N"], Yi=c["Yi"], n_az=c["n_az"], truncate=False,
-                         shock_fn=shock_mid(mf), top_offset=top_offset(mf, c["c"]), store_single=True,
+                         shock_fn=shock_mid(mf), top_offset=top_offset(mf, c["c"], c.get("smooth_mm")),
+                         store_single=True,
                          scheme="split", top_inviscid=True)
     inc = hc.plane_wave_incident(mf, c["f"], c["psi"], c["n_az"])
     env = None
@@ -230,10 +248,11 @@ if __name__ == "__main__":
             return max(float(sg[j]), 0.02 if Rn >= 0.5 else 0.004)
         ftag = lt + ("" if fk == 300.0 else f"_f{fk:g}")
         kf = ([] if fk == 300.0 else [fk]) + ([] if tunnel == "hwt8" else [tunnel])
+        sm = {} if tunnel == "hwt8" else dict(smooth_mm=10.0)
         cases = [dict(mf=name, Rn=Rn, psi=psi, n_az=n, s0=s_start(n), s1=S1, ds_max=0.5,
-                      cut=CUT, ramp=0.0, f=fhz, key=["obl", Rn, psi, n] + kf) for n in modes]
+                      cut=CUT, ramp=0.0, f=fhz, key=["obl", Rn, psi, n] + kf, **sm) for n in modes]
         planar = [dict(mf=name, Rn=Rn, psi=0.0, n_az=0, s0=s_start(0), s1=S1, ds_max=0.5,
-                       cut=CUT, f=fhz, key=["obl", Rn, 0.0, 0] + kf)]
+                       cut=CUT, f=fhz, key=["obl", Rn, 0.0, 0] + kf, **sm)]
         res = cached(f"oblique_Rn{Rn:g}{ftag}", planar + cases, procs)
         table(res, ["psi", "n_az", "s0"])
         ref = res[0]["p_wall"]
