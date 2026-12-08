@@ -1,6 +1,6 @@
 # Turbulent momentum transport: findings
 
-This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–34). Figure: `reports/figures/turbmom_reliability_map.png`.
+This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–37). Figure: `reports/figures/turbmom_reliability_map.png`.
 
 ## The principle
 
@@ -37,7 +37,7 @@ Five constants, each fixed once:
 | | Curved channels, total drag | −2% to +5% |
 | | Concentric annulus, inner radius ≥ ~50–100 wall units (20 cases, 16 held out) | inner/outer friction ratio within ±2%; absolute C_f +4–5% at Re_τ ≈ 160 (the low-Re offset) |
 | Free shear with an external stream or a weak deficit | Mixing layer (any velocity ratio), small-deficit wake | inside the measured spreading-rate range, or 7% below it |
-| Low Reynolds number | Re_τ ≈ 180 | +10% |
+| Low Reynolds number | Re_τ ≈ 160–190 (channel read on its own grid, open channel, pipe, annulus) | +1.7% to +5.8% (the earlier +10% for the channel was a data-reading error, Result 37); supersonic Re_τ* ≈ 145: +8% to +16% |
 
 On every flow it was tested on, the principle is as good as or better than Spalart–Allmaras and k–ω (Results 6, 10, 13, 15).
 
@@ -56,4 +56,4 @@ On every flow it was tested on, the principle is as good as or better than Spala
 - A non-local or anisotropic extension for curvature and rotation. Lead (Result 29): the friction on stabilised walls, convex or rotation-stable, collapses on one curve (±10%, 31 cases, three flows) against X = 2Ω_eff h/u_τ, the stabilising rate over the wall's eddy turnover rate, up to X ≈ 12, but only when the rotation is aligned with the mean-shear vorticity. The axially rotating pipe, where it is not, lies 40% off the curve (held out). Zero absolute vorticity, which fixes the destabilised side of the rotating channel, also fixes strongly curved channels (r_c = gap), but only at high Reynolds number. There both walls are within +6% for Re_b ≥ 20000 (Result 30, held out). At low Re, or weak curvature, it is not reached.
 - Very thin inner cylinders (r_i⁺ < 50): the near-wall damping does not see transverse curvature.
 - Rough walls.
-- The low-Re correction.
+- The low-Re correction (Result 37): the incompressible remainder is a stress-gradient (dτ/dy⁺) thickening of the buffer layer, offset in the outer layer, so a damping-only rule gains little; the supersonic Re_τ* ≈ 145 error is a separate, unfixed buffer-layer effect.

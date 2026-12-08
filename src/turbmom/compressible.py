@@ -15,17 +15,23 @@ from __future__ import annotations
 
 import numpy as np
 
-from .principle import CONST
+from .principle import CONST, damping_A
 
 
 def _length(yp, eta, rho, mu, geometry, const=None):
     k = {**CONST, **(const or {})}
     tau = np.maximum(1 - eta, 1e-12)
     ys = yp * np.sqrt(rho) / mu
+    A = k["A"]
+    if k.get("Bp"):
+        # optional (Result 37): stress-gradient damping, p+ = d tau / d y* in local semi-local units,
+        # = -(mu^/sqrt(rho^)) / Re_tau (channel and pipe, tau = 1 - eta)
+        Re_tau = yp[-1] / eta[-1]
+        A = damping_A(k["A"], k["Bp"], -(mu / np.sqrt(rho)) / Re_tau)
     F = tau ** k["p"]
     if geometry == "pipe":
         F = F * np.maximum(1 - eta, 1e-12) ** (k["q"] if k["q"] else 0.352)
-    return k["kappa"] * yp * (1 - np.exp(-ys * np.sqrt(tau) / k["A"])) * F
+    return k["kappa"] * yp * (1 - np.exp(-ys * np.sqrt(tau) / A)) * F
 
 
 def momentum(Re_tau, eta, rho, mu, geometry="channel", const=None):

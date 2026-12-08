@@ -18,7 +18,7 @@ Constants: κ = 0.401, A = 25.2, p = 0.639 (channel); q = 0.35 (one pipe case); 
 | Couette 170–1975 | −2.7% to −7.0% |
 | Zero-pressure-gradient boundary layer, Re_θ 1007–4061 (marched) | −5.2% to +1.4% |
 | Adverse-pressure-gradient boundary layers, β up to 4.5 (marched, x ≥ 1200) | −6.2% to +6.5% (SA: −10% to +0.3%) |
-| Re_τ ≈ 180 channel / open channel | +10% / +3.5% |
+| Re_τ ≈ 180 channel / open channel | +10% / +3.5% (channel read at the header Re_τ; on its own grid, Re_τ 186.3, it is +1.7%, Result 37) |
 | Supersonic channel and pipe, M 1.5–3, Re_τ* ≥ 335 (temperature predicted too) | −3.3% to +1.5%; at Re_τ* ≈ 145: +8% to +14% |
 | Square duct, Re*_τ 227–1055 | −2.9% to −9.2% (the DNS eddy viscosity without secondary flow: −7%) |
 | Curved channel, r_c/H 6–40.5, Re_b ≥ 20000: total drag | −2.0% to +4.8% |
@@ -838,6 +838,66 @@ Two parameter-light rules were tried, both chosen so that the channel, pipe and 
 **Reading.** A small stress region next to a larger one is under-mixed in both the wall jet and the thin-cylinder annulus, so the direction is shared. But the wall jet needs the factor removed almost completely at W_nb/W_own ≈ 21, while the annulus needs it almost intact at about 2. No single function of the width ratio does both without being fitted to these two data sets.
 
 The likely missing input is the *turbulence intensity* that the neighbouring region exports, not its size. In the wall jet, v′ near y0 is 1.7–1.8 u_τ (x/b = 100), against 0.67–0.76 u_τ in a channel at η = 0.7–1. The a-priori ν_t/(v′y) narrows the wall-jet/channel gap from a factor of 1.7 to 1.3. That points to a non-local (transport) ingredient, which the local principle cannot supply by construction. This is the boundary of a local stress-length law: it predicts every flow whose turbulence is produced in the stress region where it acts, and fails by 10–30% where turbulence is imported from a stronger neighbouring layer.
+
+## Result 37: the low-Re failure. Mostly a data-reading error; the real remainder is a stress-gradient effect on the buffer layer that a damping rule cannot isolate
+
+**Data.** Hoyas–Jiménez channels at 180–4179 and the Pirozzoli pipe, Couette and open-channel profiles were used a priori (DNS mixing length only). Held out: the rest of the scorecard, the pipe at Re_τ 180 and 495 (Xiao et al. 2024, N = 0, solved at the DNS Re_b), the eight supersonic channels and pipes (Modesti & Pirozzoli), the four Zhao annuli and the 16 Orlandi annuli. Script `validation/turbmom_lowre_damping.py`, log alongside.
+
+**1. Data audit, done first.** `data.py` takes each channel's Re_τ from the file header. The Re180 file's own grid (y⁺/(y/h) at the centre row) gives **Re_τ = 186.3**. With the header value, η runs to 1.035, the DNS bulk velocity is integrated past the centreline (U_b⁺ 16.26 instead of 15.71, 3.5% high) and the model is solved at the wrong Re. The Re550 file is at 546.7 (η stops at 0.994).
+
+| Channel | Re_τ header / grid | Drag error, header Re (all earlier results) | Drag error, grid Re |
+|---|---|---|---|
+| 180 | 180 / 186.3 | +10.3% | **+1.7%** |
+| 550 | 550 / 546.7 | −1.7% | −0.3% |
+| 934, 2000, 4179 | unchanged to 0.2% | +0.2%, +0.6%, −0.5% | +0.3%, +0.1%, −0.5% |
+
+So the headline "+10% at Re_τ 180", Result 23's "A = 29.4 needed" and the channel-180 numbers in Results 2, 11 and 16 are mostly this reading error. Result 16's fitted s = 0.42 also used the misread case; s was rounded to 1/2 and refitted on Re_τ ≥ 550, so the frozen constants are not affected. The corrected reading is an option, `load_all(channel_re_from_grid=True)`. The default is unchanged, so the existing logs reproduce.
+
+**2. A priori, the remaining physical effect.** A damping constant was fitted to each DNS mixing length over y⁺ 5–30, with κ, p, q and the τ dependence frozen:
+
+| Flow | A fit, low Re → high Re | U⁺(30), low Re → high Re |
+|---|---|---|
+| Channel 186 → 4179 | 29.6 → 26.9 | 13.81 → 13.42 |
+| Open channel 181 → 6010 | 30.5 → 26.6 | 14.00 → 13.41 |
+| Pipe 496 → 12055 | 27.9 → 25.9 | 13.64 → 13.28 |
+| **Couette 170 → 1975** | **25.9 → 26.7, flat** | **13.28 → 13.38, flat** |
+
+The buffer layer thickens at low Re only where the stress falls away from the wall. A = A∞/(1 + B·dτ/dy⁺) collapses all 23 profiles (A∞ = 26.3, B = 23.9, rms residual 0.35 in A). The same form in Kays–Crawford's pressure-gradient parameter ν dP/dx/(ρu_τ³), which is −2/Re_τ in a pipe, collapses them less well (rms 0.45). This is the physical cause the task asked for: it is a function of the wall stress gradient p⁺ = dτ/dy⁺, not of Re_τ. That is why Couette at 170 needs nothing.
+
+**Rule fixed before solving.** A_eff = A/(1 + B p⁺) for p⁺ < 0, unchanged for p⁺ ≥ 0. Here p⁺ = dτ/dy⁺ at the wall: −1/Re_τ in channel, open channel and pipe; each wall's own value in the annulus; in compressible flow the local semi-local value −(μ̂/√ρ̂)/Re_τ. Couette and the zero-pressure-gradient boundary layer are unchanged by construction, and adverse gradients are not addressed. Two variants:
+- **V0 (no fitted constant):** B = 7.1 × 4.25 = 30.2, Kays & Crawford's published favourable-gradient value.
+- **V1 (one constant):** B fixed by zero drag error on the designated case, channel Re_τ 186.3 (read on its grid): **B = 4.86**.
+
+Everything else is held out, and κ, A, p, q, c are frozen. The option is `const={"Bp": B}` in `principle.py` and `compressible.py`; the default is off.
+
+**Why the drag needs B ≈ 5 when the buffer layer asks for ≈ 24.** At Re_τ 186 the model's U⁺ is 0.6 low at y⁺ 20–30 and 0.5 high at the centre. The buffer-layer deficit is mostly paid back by an outer-layer excess, so correcting the buffer layer alone (V0) over-shoots the drag.
+
+| Held-out flow (drag error) | Principle, grid Re | V1 (B = 4.86) | V0 (B = 30.2) |
+|---|---|---|---|
+| Channel 547 / 934 / 2004 / 4179 | −0.3 / +0.3 / +0.1 / −0.5% | −0.8 / 0.0 / 0.0 / −0.5% | −3.4 / −1.4 / −0.6 / −0.8% |
+| Open channel 181 | +3.5% | **+1.8%** | −7.9% |
+| Open channel 541–6010 | +0.4 to +1.5% | +0.3 to +1.2% | −2.2 to +0.9% |
+| Pipe 496 / 1132–12055 | +0.1% / +0.8 to +1.9% | −0.4% / +0.8 to +1.7% | −3.4% / 0.0 to +1.2% |
+| Couette 170, 258 (and all Couette) | −3.5%, −3.9% | unchanged | unchanged |
+| Pipe Re_τ 180 (λ at Re_b 5301) / 495 | +5.8% / +0.4% | +4.4% / −0.1% | −3.8% / −2.7% |
+| Supersonic, Re_τ* ≈ 143–148 (A; B) | +8.2 to +15.7%; +8.0 to +13.6% | +6.4 to +14.1%; +6.2 to +12.1% | −4.6 to +4.6%; −4.3 to +3.5% |
+| Supersonic, Re_τ* 335–680 (A) | −2.8 to +1.7% | −3.1 to +1.0% | −4.8 to −1.2% |
+| Zhao annuli, Re_τ inner/outer (ε ≥ 1) | +1.9 to +2.6% | +1.0 to +2.1% | −8.3 to −1.1% |
+| Zhao ε = 0.2, inner | −2.4% | −5.7% | −28% |
+| Orlandi annuli r_i/gap ≥ 0.25: C_f,i / C_f,o / ratio | +3.8..+5.1 / +3.7..+6.3 / −1.7..+0.7% | +0.3..+3.0 / +2.1..+5.2 / −4.6..+0.5% | −39..−7.5 / −7.4..+0.1 / −39..0% |
+| Orlandi r_i/gap ≤ 0.125, C_f,i | −18.5 to +1.7% | −31.4 to −4.7% | −45 to +19% |
+
+The Re_τ ≥ 500 scorecard moves by at most 0.5 points under V1 (channel 547: −0.3% → −0.8%), so it passes the non-degradation test. The zero-pressure-gradient boundary layer is untouched.
+
+**Verdict.**
+1. **Most of the low-Re failure was a data-reading error.** Read on its own grid, the channel at Re_τ 186 is +1.7%, not +10%. The data loader should be switched to the grid value. That changes channel 180 and 550 in the existing logs, so it was left as an option for now.
+2. **There is a real low-Re effect, and its cause is identified.** The buffer layer thickens as the stress gradient p⁺ = dτ/dy⁺ grows. It is absent in Couette (p⁺ = 0) and collapses channel, open channel and pipe on one curve a priori. But the model's drag error at low Re is the small difference between a buffer-layer deficit and an outer-layer excess, so a damping-only rule cannot capture it:
+   - The one-constant rule (V1) passes every non-degradation test. It gains 1–2 points on the low-Re incompressible cases: open channel 181 +1.8%, pipe 180 +4.4%, Orlandi annuli +2–3%.
+   - It makes thin inner cylinders worse (C_f,i −18% → −31% at r_i/gap = 0.025). At a thin convex wall the stress gradient comes from geometry (τ ∝ 1/r), not from the pressure gradient.
+   - **V1 is not adopted as default.** Its gain is the size of DNS-to-DNS differences, and it has a failure mode.
+   - The zero-constant Kays–Crawford rule (V0) over-corrects all incompressible flows (channel 186 −9%). Rejected.
+3. **The supersonic low-Re error (+8% to +16%) is a different effect and is not fixed.** V1 removes only about 1.7 points. Its buffer-layer deficit is twice the incompressible one (U⁺ 1.4 low at y⁺ = 30 in CH15A against 0.6 in the channel at 186) and grows with the property variation (CH3). The buffer-layer-consistent V0 brings these cases to within ±5%. That suggests the outer-layer compensation present in incompressible flow does not occur in semi-local form. This is a lead, not a result: V0 fails incompressible flow, and nothing was fitted on the supersonic data.
+4. **The open problem is restated.** The low-Re issue is now a compressible buffer layer at Re_τ* ≈ 145 (+8% to +16%) plus a residual incompressible +2% to +6% at Re_τ 160–190. The latter is set by dτ/dy⁺ in the buffer layer and offset in the outer layer. A fix has to treat both layers together. One candidate is an outer length that also feels p⁺; it was not tried here, so as not to add a second constant.
 
 ## Next steps
 

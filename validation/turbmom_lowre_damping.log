@@ -1,0 +1,123 @@
+1. DATA AUDIT: channel Re_tau, header value against the file's own grid (y+/(y/h) at the centre row)
+file        header    grid  eta_max (header)  Ub+ DNS header/grid  drag err header/grid
+channel180   180.0   186.3            1.0352    16.264 / 15.711     +10.3% /  +1.7%
+channel550   550.0   546.7            0.9941    18.292 / 18.401      -1.7% /  -0.3%
+channel934   934.0   934.0            1.0000    19.826 / 19.827      +0.2% /  +0.3%
+channel2000  2000.0  2004.3            1.0022    21.795 / 21.748      +0.6% /  +0.1%
+channel4179  4179.0  4178.9            1.0000    23.523 / 23.523      -0.5% /  -0.5%
+The Re180 file is at Re_tau = 186.3: with the header value the DNS bulk velocity is integrated to
+eta = 1.035 (3.5% too high) and the model is solved at the wrong Re. Most of the '+10%' is this.
+
+2. A PRIORI: damping constant that fits each DNS mixing length l = sqrt(-uv)/(dU/dy) over y+ 5-30
+   (kappa, p, q and the tau^p, sqrt(tau) dependence frozen; only A free)
+flow              dtau/dy+  nu dP/dx  A fit U+(30) DNS
+channel186        -0.00537  -0.00537  29.56      13.81
+channel547        -0.00183  -0.00183  27.18      13.48
+channel934        -0.00107  -0.00107  26.81      13.45
+channel2004       -0.00050  -0.00050  26.99      13.42
+channel4179       -0.00024  -0.00024  26.93      13.42
+couette170        +0.00000  +0.00000  25.91      13.28
+couette258        +0.00000  +0.00000  25.94      13.28
+couette509        +0.00000  +0.00000  25.89      13.28
+couette989        +0.00000  +0.00000  25.83      13.26
+couette1033       +0.00000  +0.00000  26.51      13.37
+couette1975       +0.00000  +0.00000  26.71      13.38
+open_channel181   -0.00553  -0.00553  30.52      14.00
+open_channel541   -0.00185  -0.00185  27.96      13.59
+open_channel994   -0.00101  -0.00101  27.21      13.55
+open_channel1996  -0.00050  -0.00050  26.92      13.46
+open_channel3009  -0.00033  -0.00033  26.81      13.43
+open_channel6010  -0.00017  -0.00017  26.56      13.41
+pipe496           -0.00202  -0.00404  27.87      13.64
+pipe1132          -0.00088  -0.00177  26.61      13.47
+pipe1972          -0.00051  -0.00101  26.25      13.40
+pipe3027          -0.00033  -0.00066  26.23      13.35
+pipe6008          -0.00017  -0.00033  26.07      13.32
+pipe12055         -0.00008  -0.00017  25.92      13.28
+  A = A_inf/(1 + B x) with x = stress gradient d tau/dy+: A_inf = 26.25, B = 23.9, rms residual in A 0.35
+  A = A_inf/(1 + B x) with x = pressure gradient nu dP/dx/(rho u_tau^3): A_inf = 26.21, B = 21.5, rms residual in A 0.45
+  Couette (p+ = 0) has the same buffer layer at every Re (U+(30) = 13.28, A fit 25.8-26.7); channel,
+  open channel and pipe thicken it as 1/Re_tau grows. The low-Re change is set by the stress
+  gradient, not by Re_tau: this is why Couette 170 needs nothing. The stress gradient collapses
+  the pipe better than the pressure gradient, so it is the input (rule above).
+
+3. DESIGNATED CASE channel Re_tau 186.3: B = 4.86 (V1).  V0 (Kays-Crawford, no fit): B = 30.2
+   U+ at y+:           10     20     30     50    100    186
+   DNS             8.51  12.24  13.81  15.25  17.01  18.28
+   none            8.31  11.62  13.19  14.87  16.89  18.80
+   V1              8.35  11.71  13.30  15.00  17.04  18.96
+   V0              8.55  12.21  13.95  15.77  17.90  19.89
+   The a-priori buffer-layer fit asks for B ~ 23, but the drag only for ~5: the model's low-Re
+   buffer-layer deficit (-0.6 in U+ at y+ 20-30) is mostly paid back in the outer layer (+0.5 at
+   the centre), so fixing the buffer layer alone (V0) over-shoots the drag.
+
+4. HELD OUT: scorecard flows (channels read with their own grid), drag error
+flow             header-Re (old)     none       V1       V0
+channel186                +10.3%    +1.7%    -0.0%    -9.1%
+channel547                 -1.7%    -0.3%    -0.8%    -3.4%
+channel934                 +0.2%    +0.3%    -0.0%    -1.4%
+channel2004                +0.6%    +0.1%    +0.0%    -0.6%
+channel4179                -0.5%    -0.5%    -0.5%    -0.8%
+couette170                 -3.5%    -3.5%    -3.5%    -3.5%
+couette258                 -3.9%    -3.9%    -3.9%    -3.9%
+couette509                 -7.0%    -7.0%    -7.0%    -7.0%
+couette989                 -6.3%    -6.3%    -6.3%    -6.3%
+couette1033                -5.5%    -5.5%    -5.5%    -5.5%
+couette1975                -2.7%    -2.7%    -2.7%    -2.7%
+open_channel181            +3.5%    +3.5%    +1.8%    -7.9%
+open_channel541            +1.0%    +1.0%    +0.5%    -2.2%
+open_channel994            +1.5%    +1.5%    +1.2%    -0.1%
+open_channel1996           +1.4%    +1.4%    +1.2%    +0.6%
+open_channel3009           +0.4%    +0.4%    +0.3%    -0.1%
+open_channel6010           +1.1%    +1.1%    +1.1%    +0.9%
+pipe496                    +0.1%    +0.1%    -0.4%    -3.4%
+pipe1132                   +1.4%    +1.4%    +1.2%    +0.0%
+pipe1972                   +1.9%    +1.9%    +1.7%    +1.1%
+pipe3027                   +1.4%    +1.4%    +1.4%    +0.9%
+pipe6008                   +1.4%    +1.4%    +1.4%    +1.2%
+pipe12055                  +0.8%    +0.8%    +0.8%    +0.7%
+ZPG boundary layer and Couette: p+ = 0, unchanged by construction (scorecard log stands).
+
+5. HELD OUT: pipe, Xiao et al. 2024 (N = 0), solved at the DNS Re_b; error in lambda
+   Re_tau  180.1  Re_b    5301  lambda 0.03694: none +5.8% V1 +4.4% V0 -3.8%
+   Re_tau  495.3  Re_b   17001  lambda 0.02716: none +0.4% V1 -0.1% V0 -2.7%
+
+6. HELD OUT: supersonic isothermal-wall channels and pipes (Modesti & Pirozzoli), step A (DNS
+   density and viscosity) and step B (temperature predicted), C_f error at the DNS Re_b
+case           Re_tau* | step A:    none      V1      V0 | step B:    none      V1      V0
+supchan_CH15A      143 |           +8.2%   +6.4%   -4.6% |           +8.0%   +6.2%   -4.3%
+supchan_CH15B      335 |           +1.7%   +1.0%   -3.0% |           +1.5%   +0.8%   -3.1%
+supchan_CH15C      680 |           +0.9%   +0.5%   -1.2% |           +0.6%   +0.3%   -1.4%
+supchan_CH3        143 |          +11.4%   +9.7%   -1.0% |          +10.0%   +8.4%   -1.5%
+suppipe_P15A       145 |          +12.8%  +11.1%   +1.0% |          +12.3%  +10.7%   +1.1%
+suppipe_P15B       337 |           +0.0%   -0.6%   -4.5% |           -0.4%   -1.0%   -4.7%
+suppipe_P15C       669 |           -2.8%   -3.1%   -4.8% |           -3.3%   -3.6%   -5.3%
+suppipe_P3         148 |          +15.7%  +14.1%   +4.6% |          +13.6%  +12.1%   +3.5%
+
+7. HELD OUT: annulus. Zhao et al. (Re_b = 3000 on the half gap), Re_tau error inner / outer
+   eps  inf: none  +1.9% /  +1.9% | V1  +1.2% /  +1.2% | V0  -2.9% /  -2.9% (nc)
+   eps  2.0: none  +2.4% /  +2.6% | V1  +1.5% /  +2.1% | V0  -5.0% /  -1.1%
+   eps  1.0: none  +2.3% /  +1.9% | V1  +1.0% /  +1.4% | V0  -8.3% /  -1.3%
+   eps  0.2: none  -2.4% /  +1.4% | V1  -5.7% /  +1.0% | V0 -28.4% /  -1.0%
+   Orlandi, Soldati & Pirozzoli 2025 (R_b = 5000), C_f error inner / outer, and the ratio
+   r_i/gap   none: Cf_i   Cf_o  ratio     V1: Cf_i   Cf_o  ratio     V0: Cf_i   Cf_o  ratio
+     0.025   -18.5%  +12.9%  -27.8%    -31.4%  +12.0%  -38.8%    +19.0%   +6.4%  +11.9%
+     0.050    -9.9%  +11.0%  -18.8%    -20.3%  +10.0%  -27.6%    -18.1%   +4.7%  -21.7%
+     0.075    -5.4%   +9.5%  -13.6%    -13.8%   +8.6%  -20.6%    -34.3%   +3.5%  -36.5%
+     0.125    +1.7%   +8.3%   -6.1%     -4.7%   +7.3%  -11.2%    -45.1%   +2.5%  -46.4%
+     0.250    +4.6%   +6.3%   -1.7%     +0.3%   +5.2%   -4.6%    -39.1%   +0.1%  -39.2%
+     0.500    +5.1%   +5.8%   -0.6%     +2.2%   +4.6%   -2.3%    -20.0%   -1.7%  -18.6%
+     0.750    +4.8%   +4.4%   +0.4%     +2.3%   +3.1%   -0.8%    -15.3%   -3.7%  -12.0%
+     1.000    +5.0%   +5.1%   -0.0%     +2.7%   +3.7%   -1.0%    -12.8%   -3.6%   -9.6%
+     2.500    +4.9%   +4.2%   +0.7%     +3.0%   +2.7%   +0.3%     -9.1%   -5.7%   -3.6%
+     5.500    +4.5%   +3.8%   +0.7%     +2.7%   +2.2%   +0.5%     -8.1%   -6.8%   -1.4%
+    14.500    +3.9%   +3.7%   +0.2%     +2.2%   +2.1%   +0.1%     -8.0%   -7.4%   -0.7%
+    24.500    +4.2%   +3.9%   +0.2%     +2.5%   +2.3%   +0.2%     -7.6%   -7.3%   -0.3%
+    40.000    +3.8%   +3.9%   -0.1%     +2.1%   +2.3%   -0.1%     -7.8%   -7.4%   -0.4%
+    59.500    +4.1%   +4.0%   +0.1%     +2.5%   +2.3%   +0.1%     -7.5%   -7.4%   -0.1%
+    79.500    +3.8%   +4.0%   -0.2%     +2.2%   +2.4%   -0.2%     -7.7%   -7.4%   -0.3%
+    95.500    +4.1%   +4.0%   +0.0%     +2.4%   +2.4%   +0.0%     -7.5%   -7.4%   -0.1%
+   none: r_i/gap >= 0.25: Cf_i +3.8..+5.1%  Cf_o +3.7..+6.3%  ratio -1.7..+0.7%;  all: mean |Cf_i| 5.5%, mean |Cf_o| 5.9%
+   V1: r_i/gap >= 0.25: Cf_i +0.3..+3.0%  Cf_o +2.1..+5.2%  ratio -4.6..+0.5%;  all: mean |Cf_i| 6.1%, mean |Cf_o| 4.6%
+   V0: r_i/gap >= 0.25: Cf_i -39.1..-7.5%  Cf_o -7.4..+0.1%  ratio -39.2..-0.1%;  all: mean |Cf_i| 16.7%, mean |Cf_o| 5.2%
+   (* = annulus solve not converged; (nc) likewise)
