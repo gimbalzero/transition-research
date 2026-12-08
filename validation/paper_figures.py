@@ -252,9 +252,40 @@ def fig_sensitivity():
                                                 "shift_first_st", "shift_second_st"])
 
 
+def fig_method():
+    """Schematic of the prediction chain."""
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+    steps = [("Noise", "S(f), p'rms,\nslow acoustic,\ndirection ψ"),
+             ("Bow shock", "linearised\nRankine–Hugoniot,\nshock-fitted"),
+             ("Nose region", "NS mean flow;\nHLNS from the\nstagnation point"),
+             ("Receptivity", "C(f, ψ): wall\namplitude per unit\nincident pressure"),
+             ("Growth", "PSE N-factors\nfrom branch I"),
+             ("Onset", "A = C p' e$^N$\nover the spectrum\nreaches A$_{crit}$")]
+    fig, ax = plt.subplots(figsize=(7.0, 1.7))
+    ax.set_axis_off()
+    ax.set_xlim(0, 6)
+    ax.set_ylim(0, 1)
+    w, h = 0.86, 0.62
+    for i, (t, sub) in enumerate(steps):
+        x0 = i + 0.07
+        col = C1 if i in (1, 2, 3) else INK2
+        ax.add_patch(FancyBboxPatch((x0, 0.2), w, h, boxstyle="round,pad=0.0,rounding_size=0.04",
+                                    fc="white", ec=col, lw=1.2))
+        ax.text(x0 + w / 2, 0.71, t, ha="center", va="center", fontsize=7.5, weight="bold", color=INK)
+        ax.text(x0 + w / 2, 0.43, sub, ha="center", va="center", fontsize=6, color=INK2, linespacing=1.25)
+        if i < len(steps) - 1:
+            ax.add_patch(FancyArrowPatch((x0 + w + 0.005, 0.51), (x0 + 1.0 - 0.005, 0.51),
+                                         arrowstyle="-|>", mutation_scale=8, color=INK2, lw=1.0))
+    ax.annotate("", xy=(3.93, 0.1), xytext=(1.07, 0.1),
+                arrowprops=dict(arrowstyle="-", color=C1, lw=1.2))
+    ax.text(2.5, 0.0, "computed here from first principles (blue)", ha="center", va="bottom", fontsize=6.5, color=C1)
+    ax.text(5.5, 0.0, "nothing fitted to the case predicted", ha="center", va="bottom", fontsize=6.5, color=INK2)
+    save(fig, "method_chain")
+
+
 FIGS = dict(planar_dns=fig_planar_dns, evolution=fig_receptivity_evolution,
             modes=fig_azimuthal_modes, hwt8=fig_hwt8_onset, freq=fig_frequency_dependence,
-            larc_spectrum=fig_larc_spectrum, sensitivity=fig_sensitivity)
+            larc_spectrum=fig_larc_spectrum, sensitivity=fig_sensitivity, method=fig_method)
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or FIGS):
