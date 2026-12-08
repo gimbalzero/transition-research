@@ -32,6 +32,7 @@ ROWS = [
     ("Mixing layer, U₂/U₁ 0–0.97", 0.0, 0.0, "free", "spreading rate vs measured range", "turbmom_free_shear.log"),
     ("Plane wake", -7.3, -7.3, "free", "spreading rate vs measured range", "turbmom_free_shear.log"),
     ("Round jet (pipe axis factor)", 21.6, 21.6, "free", "spreading rate vs measured range", "turbmom_free_shear.log"),
+    ("Wall jet inner layer, U⁺ at zero-stress height (held out)", 8.0, 16.5, "wall", "U⁺(y0)", "turbmom_wall_jet_inner.log"),
     ("Wall jet", 19.0, 31.0, "free", "spreading rate vs measured range", "turbmom_wall_jet.log"),
     ("Plane jet", 64.9, 64.9, "free", "spreading rate vs measured range", "turbmom_free_shear.log"),
     ("Curved channel, convex wall (no curvature term)", 13.0, 68.0, "curv", "wall friction", "turbmom_curved_channel.log"),

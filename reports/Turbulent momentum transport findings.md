@@ -1,6 +1,6 @@
 # Turbulent momentum transport: findings
 
-This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–32). Figure: `reports/figures/turbmom_reliability_map.png`.
+This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–33). Figure: `reports/figures/turbmom_reliability_map.png`.
 
 ## The principle
 
@@ -32,6 +32,7 @@ Five constants, each fixed once:
 | | Square duct | −3% to −9%, which is the limit of any isotropic eddy viscosity |
 | | Rectangular duct, aspect ratio 3 (held out) | −2.9% (square duct at the same Re: −2.0%) |
 | | Couette–Poiseuille with a frictionless wall (held out, three DNS codes) | pressure gradient −0.9% to −5.4%. The "nearest solid wall" reading is −35% to −41%; Spalart–Allmaras is −17% to −20%; k–ω 1988 −3% to −6%, k–ω 2006 −7% to −10% |
+| | Wall jet inner layer, given the measured zero-stress height (held out, LDV) | U⁺ at the zero-stress height +8% to +16% (Cf −15% to −27%). Exact for y⁺ < 25; beyond 0.2y0 the eddies are 1.5–2.8× too small. A zero-stress surface that borders a free shear layer does not limit the eddies (Result 33) |
 | | Supersonic square duct (2-D section and variable properties at once) | −7% at Re_τ* 342; +9% to +11% at Re_τ* ≈ 145. These are the separate duct and low-Re errors, with nothing added by combining the two |
 | | Curved channels, total drag | −2% to +5% |
 | | Concentric annulus, inner radius ≥ ~50–100 wall units (20 cases, 16 held out) | inner/outer friction ratio within ±2%; absolute C_f +4–5% at Re_τ ≈ 160 (the low-Re offset) |
