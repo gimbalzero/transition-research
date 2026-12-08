@@ -38,7 +38,7 @@ COL = dict(wall=C1, free=C2, curv=C3)
 NAME = dict(wall="Wall-bounded, no curvature: drag", free="Free and wall jets, wakes, mixing layers: spreading rate",
             curv="Streamline curvature and rotation: wall friction")
 
-fig, ax = plt.subplots(figsize=(8.6, 6.4))
+fig, ax = plt.subplots(figsize=(8.6, 7.2))
 ax.axvspan(-5, 5, color=GRID, lw=0, zorder=0)
 ax.axvline(0, color=INK2, lw=0.8, zorder=1)
 for i, (lab, lo, hi, g, q, src) in enumerate(ROWS):
@@ -49,13 +49,13 @@ for i, (lab, lo, hi, g, q, src) in enumerate(ROWS):
         ax.plot([lo, hi], [yv, yv], "-", lw=7, color=COL[g], solid_capstyle="round", zorder=3)
 ax.set_yticks(range(len(ROWS)))
 ax.set_yticklabels([r[0] for r in ROWS][::-1])
-ax.set_xlabel("Error against DNS or measurement, constants frozen (%)")
+ax.set_xlabel("Error against DNS or measurement, constants frozen (%); grey band ±5%")
 ax.set_xlim(-85, 75)
 ax.grid(axis="x", color=GRID, lw=0.6)
 for g in COL:
     ax.plot([], [], "-", lw=7, color=COL[g], label=NAME[g])
-ax.legend(loc="lower right", frameon=False, fontsize=8)
-ax.text(0, len(ROWS) - 0.2, "±5%", ha="center", va="bottom", color=INK2, fontsize=8)
+ax.legend(loc="upper center", bbox_to_anchor=(0.35, -0.09), ncol=1, frameon=False, fontsize=8)
+
 ax.set_title("Where the stress-length principle is reliable", loc="left", color=INK, fontsize=10.5)
 fig.tight_layout()
 for ext in ("pdf", "png"):

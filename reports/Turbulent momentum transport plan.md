@@ -31,7 +31,12 @@ Constants: κ = 0.401, A = 25.2, p = 0.639 (channel); q = 0.35 (one pipe case); 
 
 **Not yet tested:** curvature between channel and pipe (annulus), and rough walls.
 
-**Reliability boundary found (Result 17):** streamline curvature in the plane of the shear. The principle has no term for it, and the friction split between a convex and a concave wall is wrong already at r_c/H = 40 (δ/R ≈ 1/80).
+**Where it is reliable (Results 17–21; figure `reports/figures/turbmom_reliability_map.png`):**
+- **Reliable, constants frozen:** wall-bounded flows without streamline curvature (channel, open channel, pipe, Couette, zero- and adverse-pressure-gradient boundary layers, total drag of curved channels, square duct up to its secondary-flow limit), plus mixing layers and small-deficit wakes.
+- **Over-mixed:** self-driven jets. Spreading is too fast by 65% (plane jet), 22% (round jet) and 19–31% (wall jet).
+- **Needs a third input:** streamline curvature or rotation. The one-constant Bradshaw-Richardson law works only for mild curvature and weak swirl (N ≤ 0.5). No single local function of Ri fits both curved channels and rotating pipes (Result 21).
+- **Outside any isotropic eddy viscosity:** the square duct's secondary flow (−7% to −9% in drag) and the true swirl profile of rotating pipes.
+- **Definition sharpened:** τ is the stress set by the forcing, not (1+ν_t)|∂U/∂y| (Result 19).
 
 ## Framing
 
