@@ -839,7 +839,6 @@ Two parameter-light rules were tried, both chosen so that the channel, pipe and 
 
 The likely missing input is the *turbulence intensity* that the neighbouring region exports, not its size. In the wall jet, v′ near y0 is 1.7–1.8 u_τ (x/b = 100), against 0.67–0.76 u_τ in a channel at η = 0.7–1. The a-priori ν_t/(v′y) narrows the wall-jet/channel gap from a factor of 1.7 to 1.3. That points to a non-local (transport) ingredient, which the local principle cannot supply by construction. This is the boundary of a local stress-length law: it predicts every flow whose turbulence is produced in the stress region where it acts, and fails by 10–30% where turbulence is imported from a stronger neighbouring layer.
 
-<<<<<<< HEAD
 ## Result 35: imported stress, a non-local ingredient that is exact wherever the neighbour is a mirror image
 
 **Question.** Results 33–34 left a small stress region next to a region that exports strong turbulence under-mixed: the wall-jet inner layer (U⁺(y0) +8% to +16%) and the thinnest inner cylinders of the annulus (C_f,i −18.5% at r_i/gap = 0.025). Width-ratio rules failed. Is the missing input turbulence intensity imported by transport?
@@ -1138,7 +1137,6 @@ The grid gives the same values to 0.1% at n = 1500 and n = 3000.
 5. **The destabilised side is as in Results 28–30.** It is within ±13% wherever r_c ≥ 1.5 gap. The cap over-shoots by 14–21% at r_c = gap for Re_b ≤ 10000, and by 14–19% in the annuli with r_i/gap 0.125–0.75.
 
 So the stabilised-side collapse is now a predictive local factor for rotation, and for weak curvature. It is not yet the single rule for all curvature: strong curvature needs an effective rotation rate other than the local U/r. Any change to that would be chosen after seeing these held-out curvature results, so it would need new held-out data.
-=======
 ## Result 36 (negative): a stress-region rule for the free-shear eddy length
 
 **Question.** Result 18 bounds free-shear eddies by the two turbulent edges, and jets spread 19–65% too fast. Is there one rule, stated only with the principle's ingredients (bounding surfaces, zero-stress surfaces as stress-region boundaries, the stress factor), that predicts the plane jet, round jet, mixing layer, plane wake and wall-jet outer layer together?
@@ -1203,7 +1201,6 @@ So the stabilised-side collapse is now a predictive local factor for rotation, a
 The structural finding is the wake/jet ratio, which is fixed at about 0.38 by the stress-region geometry, whatever the length shape, against 0.71–0.98 measured. A wake carries eddies that are large for its stress region, a jet eddies that are small for it. The difference is not visible in the bounding surfaces, the zero-stress surfaces or the stress shape. It points, as in Result 34, to an input the local principle does not have: the history or origin of the turbulence (body-generated and decaying in the wake, self-produced in the jet). The measured spread of wake rates with the body that made them (0.075–0.103) says the same thing.
 
 The region reading's correct wall-jet y_m/y½ is worth keeping as a clue: the zero-stress surface does separate the wall-jet's inner and outer eddies. But it cannot be adopted while the same rule fails the free jets.
->>>>>>> worktree-agent-a05008c63efbb855f
 
 ## Next steps
 
