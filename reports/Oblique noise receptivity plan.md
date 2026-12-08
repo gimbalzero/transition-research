@@ -204,7 +204,36 @@ Driver: `validation/nose_hlns.py`. Logs and JSON files are alongside. All runs a
   - p'rms = 4% and A_max taken from the DNS;
   - Rn = 0.5 mm, whereas the experiment used 0.05 mm (see below).
 
-**Rn = 0.05 mm (the experimental nose):** runs in progress (300 kHz full mode set; 250 and 400 kHz for the frequency dependence).
+**Rn = 0.05 mm (the experimental nose).** Mean flow `nose_flow_Rn0.05_long.npz` (508 × 160); 300 kHz, 36 azimuthal modes (n ≤ 40), same settings as for 0.5 mm (`nose_hlns_oblique_Rn0.05.log`).
+
+| | Rn = 0.05 mm | Rn = 0.5 mm |
+|---|---|---|
+| Planar \|p_w\| at 240 mm (per unit incident) | 615 | 175 |
+| ψ = 70° azimuthal RMS at 240 mm | 42.5 | 50.8 |
+| Ratio, 200 / 220 / 240 mm | 0.073 / 0.071 / 0.069 | 0.294 / 0.291 / 0.290 |
+| Mode-sum convergence (last mode / peak at 240 mm) | 1.8e-4 | 2.4e-4 |
+| C70, Fig. 4 reference | 0.18 | 0.21 |
+| C70 / C_planar, branch-I reference | 0.378 / 5.47 | 0.452 / 1.56 |
+
+- **The planar wave is very sensitive to the nose radius; the oblique wave is not.** The planar response is 3.5× larger on the sharper nose, approaching the sharp-tip value (15.8 on the branch-I reference), as expected because the entropy layer is thinner and the boundary layer starts closer to the stagnation point. The ψ = 70° RMS changes by only 16%.
+- At Rn = 0.05 mm the ψ = 70° response is carried by modes n = 2–20, which are all of similar size at 240 mm. The axisymmetric part (n = 0, 1) is small. At 0.5 mm, modes 0–5 dominate.
+- Against the DNS-inferred effective coefficient (0.32, 0.28–0.37 on the Fig. 4 reference), the computed C70 = 0.18 is about 0.55 of it, with no fitting. A direction spread around 70° would raise it.
+
+**HWT-8 onset with the Rn = 0.05 mm receptivity** (`hwt8_onset_prediction.py --receptivity=nose0.05`, now the default; `hwt8_onset_prediction_nose0.05.log`, nothing fitted to HWT-8):
+
+| Model | RMS error (stations) | Bias (stations) |
+|---|---|---|
+| **This model (ψ = 70°, Rn = 0.05 mm)** | **0.30** | **+0.02** |
+| This model, spectrum scaled as Re^0.2 | 0.27 | +0.05 |
+| This model with Rn = 0.5 mm receptivity | 0.50 | −0.33 |
+| e^N at the DNS N | 0.68 | −0.51 |
+| Pate correlation | 0.53 | +0.06 |
+| Planar receptivity (Rn = 0.05 mm) | 4.55 | −4.28 |
+
+- Self-check at the DNS condition: onset at 0.302 m, against 0.275 m in the DNS (+0.7 stations).
+- **Sensitivity at Re = 12.6e6/m:** doubling C moves onset by −0.043 m (−1.1 stations); halving it moves it by +0.047 m. Using the DNS-inferred coefficient instead of the computed one would therefore shift onset early by about one station. So the 0.30-station result does not prove the coefficient to better than a factor of about 2. It does show that the receptivity computed from first principles, with the measured nose, puts onset within the measurement spacing at every one of the six held-out conditions.
+- The planar-wave column is now robustly excluded: with the experimental nose, slow waves at normal incidence would trip the cone 3–7 stations early. The data need the obliquely incident noise.
+- **Frequency dependence:** runs at 250 and 400 kHz (Rn = 0.05 mm) are in progress. Until they finish, the 300 kHz coefficient is used at all frequencies.
 
 ### Later
 Oxford HDT angle effects (Ceruzzi et al., AIAA 2024-2187; needs calibrated FLDI), Purdue quiet flow (needs a freestream spectrum), secondary-receptivity closure, flight.
