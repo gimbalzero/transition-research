@@ -1,0 +1,88 @@
+flow,model,Re,drag_error_pct
+channel,Stress-length principle,180,10.3
+channel,Stress-length principle,550,-1.7
+channel,Stress-length principle,934,0.2
+channel,Stress-length principle,2000,0.6
+channel,Stress-length principle,4179,-0.5
+channel,Spalart–Allmaras,180,5
+channel,Spalart–Allmaras,550,-1.4
+channel,Spalart–Allmaras,934,1.5
+channel,Spalart–Allmaras,2000,2.5
+channel,Spalart–Allmaras,4179,1.8
+channel,k–ω (2006),180,15.8
+channel,k–ω (2006),550,-0.5
+channel,k–ω (2006),934,0.6
+channel,k–ω (2006),2000,0.2
+channel,k–ω (2006),4179,-1.2
+open_channel,Stress-length principle,181,3.5
+open_channel,Stress-length principle,541,1
+open_channel,Stress-length principle,994,1.5
+open_channel,Stress-length principle,1996,1.4
+open_channel,Stress-length principle,3009,0.4
+open_channel,Stress-length principle,6010,1.1
+open_channel,Spalart–Allmaras,181,-1.5
+open_channel,Spalart–Allmaras,541,1.2
+open_channel,Spalart–Allmaras,994,2.8
+open_channel,Spalart–Allmaras,1996,3.3
+open_channel,Spalart–Allmaras,3009,2.5
+open_channel,Spalart–Allmaras,6010,3.5
+open_channel,k–ω (2006),181,8.6
+open_channel,k–ω (2006),541,2.3
+open_channel,k–ω (2006),994,1.8
+open_channel,k–ω (2006),1996,1
+open_channel,k–ω (2006),3009,-0.3
+open_channel,k–ω (2006),6010,0.2
+pipe,Stress-length principle,496,0.1
+pipe,Stress-length principle,1132,1.4
+pipe,Stress-length principle,1972,1.9
+pipe,Stress-length principle,3027,1.4
+pipe,Stress-length principle,6008,1.4
+pipe,Stress-length principle,12055,0.8
+pipe,Spalart–Allmaras,496,1.3
+pipe,Spalart–Allmaras,1132,4.5
+pipe,Spalart–Allmaras,1972,5.5
+pipe,Spalart–Allmaras,3027,5.2
+pipe,Spalart–Allmaras,6008,5.4
+pipe,Spalart–Allmaras,12055,4.9
+pipe,k–ω (2006),496,2.9
+pipe,k–ω (2006),1132,2.6
+pipe,k–ω (2006),1972,2.4
+pipe,k–ω (2006),3027,1.6
+pipe,k–ω (2006),6008,1.1
+pipe,k–ω (2006),12055,0.3
+couette,Stress-length principle,170,-3.5
+couette,Stress-length principle,258,-3.9
+couette,Stress-length principle,509,-7
+couette,Stress-length principle,989,-6.3
+couette,Stress-length principle,1033,-5.5
+couette,Stress-length principle,1975,-2.7
+couette,Spalart–Allmaras,170,-16.9
+couette,Spalart–Allmaras,258,-15.7
+couette,Spalart–Allmaras,509,-16.8
+couette,Spalart–Allmaras,989,-15.1
+couette,Spalart–Allmaras,1033,-14.4
+couette,Spalart–Allmaras,1975,-11
+couette,k–ω (2006),170,-9.8
+couette,k–ω (2006),258,-10.4
+couette,k–ω (2006),509,-13.3
+couette,k–ω (2006),989,-12.5
+couette,k–ω (2006),1033,-11.8
+couette,k–ω (2006),1975,-8.9
+bl,Stress-length principle,1007,-5.2
+bl,Stress-length principle,1421,-4
+bl,Stress-length principle,2001,-2
+bl,Stress-length principle,2537,-0.7
+bl,Stress-length principle,3032,0
+bl,Stress-length principle,3274,0.6
+bl,Stress-length principle,3626,0.8
+bl,Stress-length principle,3969,1.3
+bl,Stress-length principle,4061,1.4
+bl,Spalart–Allmaras,1007,-7.2
+bl,Spalart–Allmaras,1421,-5
+bl,Spalart–Allmaras,2001,-3
+bl,Spalart–Allmaras,2537,-1.6
+bl,Spalart–Allmaras,3032,-0.9
+bl,Spalart–Allmaras,3274,-0.3
+bl,Spalart–Allmaras,3626,-0.1
+bl,Spalart–Allmaras,3969,0.4
+bl,Spalart–Allmaras,4061,0.5
