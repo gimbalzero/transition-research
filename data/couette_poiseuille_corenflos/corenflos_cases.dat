@@ -1,0 +1,11 @@
+# Corenflos et al. (1993) Couette-Poiseuille channel, developed-flow conditions, from the case table on the ERCOFTAC
+# case 036 page (transcribed). h = 29.7 mm (full gap), nu = 1.5e-5 m^2/s, Re_q = Uq h/nu, Re_w = Uw h/nu.
+# u_tau_m = friction velocity on the MOVING (lower) wall, u_tau_f on the FIXED (upper) wall, both in m/s.
+# The page gives magnitudes only; the shear on the moving wall is opposite in sign to the fixed wall for the
+# Poiseuille-type case, near zero for the intermediate case (dU/dy ~ 0 at the moving wall) and of the same sign
+# for the Couette-type case.
+# case             Re_q   Re_w   Uw_m/s  u_tau_m  u_tau_f
+pure_poiseuille    5100   0      0       0.162    0.162
+poiseuille_type    5080   3960   2       0.083    0.145
+intermediate_type  5020   5940   3       0.036    0.141
+couette_type       4800   9900   5       0.116    0.116
