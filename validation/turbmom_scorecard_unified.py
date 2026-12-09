@@ -161,7 +161,11 @@ def same(key, a, b):
 # Explanations of differences that are known before the run (printed only where a row differs)
 EXPLAIN = {
     ("komega", "S:wall_jet"): "published k-w wall jet (Result 50) used the old inertia floor 1e-6; the harness uses the shelf-free march (1e-2, Result 52) for every model",
-    ("komega", "ym:wall_jet"): "same cause as the k-w wall-jet S",
+    ("komega", "ym:wall_jet"): "published k-w wall jet (Result 50) used the old inertia floor 1e-6; the harness uses the shelf-free march (1e-2) for every model (S agrees within 1%)",
+    ("r53", "S:wall_jet"): "machine-dependent: Result 53's own job_walljet, and the sigma.py of Result 53's commit, give the same 0.1354 here"
+                           " (front 1.75 y_1/2, momentum drift -4.08%: the 'second machine' values of R53's reproducibility note);"
+                           " this march is not step-converged here: S 0.138 / 0.135 / 0.088 at dx 0.01 / 0.005 / 0.0025",
+    ("r53", "ym:wall_jet"): "same cause as Result 53's wall-jet S (y_m/y_1/2 0.067 / 0.069 / 0.097 at dx 0.01 / 0.005 / 0.0025)",
 }
 
 
