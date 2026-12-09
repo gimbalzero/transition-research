@@ -1,0 +1,53 @@
+Result 45: the stress-gradient input p* of Result 42's compressibility rule in the supersonic duct.
+
+1. SUPERSONIC SQUARE DUCTS (blind), C_f error at the DNS mass-flux Re_b and M_b
+case   Re*    n |    off  laminar  C1 mean C2 solved |  Re*_tau model (off/lam/C1/C2) | min(1+B_M M_tau p*) lam/C1/C2 | final change C2
+D15A   228  100 |  +9.3%    -0.6%    +1.7%     +nan% |  238.1  227.2  229.8    nan  | 0.18 / -83786380652.52 / nan | nan (800 it)
+D15A   228  140 |  +9.3%    -0.6%    +1.7%     +nan% |  238.1  227.2  229.8    nan  | 0.17 / -83802795917.98 / nan | nan (800 it)
+D15B   507  100 |  -6.9%   -10.8%    -9.5%     +nan% |  491.9  481.2  484.9    nan  | 0.39 / -35604852521.24 / nan | nan (800 it)
+D15B   507  140 |  -6.9%   -10.9%    -9.5%     +nan% |  491.7  481.1  484.7    nan  | 0.40 / -35614571943.20 / nan | nan (800 it)
+D3     483  100 | +10.6%    -5.6%    -1.4%     +nan% |  511.9  474.1  485.3    nan  | 0.11 / -54522832311.76 / nan | nan (800 it)
+D3     483  140 | +10.6%    -5.7%    -1.4%     +nan% |  511.6  473.9  485.1    nan  | 0.11 / -54557776670.76 / nan | nan (800 it)
+   Reference (Result 42): off +9.3 / -6.9 / +10.6%, laminar -0.6 / -10.9 / -5.6% (D15A / D15B / D3).
+
+2. p* x Re*_tau along the mid-wall normal (z = h) and along the first row off the wall, n = 100
+   channel/pipe definition: p* Re_tau = -1/(dy*/dy+)  (-1 at the wall)
+   D15A   eta:  0.003  0.017  0.041  0.078  0.130  0.252  0.443  0.707
+         laminar  -1.58  -1.97  -2.25  -2.22  -2.10  -1.85  -1.54  -1.26
+         mean     -1.07  -1.36  -1.57  -1.60  -1.58  -1.57  -1.56  -1.56
+         solved    +nan   +nan   +nan   +nan   +nan   +nan   +nan   +nan
+   D15A   z/h along the wall (row 2):  0.007  0.017  0.041  0.130  0.307  0.612  1.000
+         laminar  +9.67  -9.42  -7.66  -3.87  -2.36  -1.74  -1.58
+         mean     -1.00  -1.00  -1.01  -1.03  -1.05  -1.06  -1.07
+         solved    +nan   +nan   +nan   +nan   +nan   +nan   +nan
+   D15B   eta:  0.001  0.008  0.021  0.042  0.077  0.173  0.353  0.646
+         laminar  -1.56  -1.92  -2.18  -2.18  -2.10  -1.92  -1.62  -1.27
+         mean     -1.06  -1.30  -1.50  -1.52  -1.51  -1.51  -1.51  -1.50
+         solved    +nan   +nan   +nan   +nan   +nan   +nan   +nan   +nan
+   D15B   z/h along the wall (row 2):  0.003  0.008  0.021  0.077  0.222  0.535  1.000
+         laminar +29.48 -15.77 -12.98  -5.55  -2.83  -1.81  -1.56
+         mean     -1.00  -1.00  -1.01  -1.02  -1.04  -1.05  -1.06
+         solved    +nan   +nan   +nan   +nan   +nan   +nan   +nan
+   D3   eta:  0.001  0.008  0.022  0.044  0.080  0.178  0.359  0.650
+         laminar  -1.76  -3.11  -4.74  -5.50  -5.35  -4.66  -3.85  -3.01
+         mean     -1.20  -2.16  -3.32  -3.85  -3.86  -3.70  -3.63  -3.62
+         solved    +nan   +nan   +nan   +nan   +nan   +nan   +nan   +nan
+   D3   z/h along the wall (row 2):  0.004  0.008  0.022  0.080  0.227  0.541  1.000
+         laminar +27.38 -15.26 -12.65  -5.65  -3.01  -2.01  -1.76
+         mean     -1.00  -1.01  -1.02  -1.06  -1.12  -1.18  -1.20
+         solved    +nan   +nan   +nan   +nan   +nan   +nan   +nan
+
+3. PRE-DECLARED CRITERION (D15A, D3 within +-5%; D15B >= -9.9%; both grids)
+   Result 42 laminar : FAIL
+   C1 mean           : PASS
+   C2 solved         : FAIL
+
+4. INCOMPRESSIBLE DUCTS (rule inactive at M_tau = 0; duct.py unchanged): re-run of Results 19 and 31
+   square duct (Pirozzoli et al.), n = 110: C_f error (Result 19 log: +5.0 / -2.9 / -9.2 / -9.1%)
+   Re*_tau   150:  +5.0%
+   Re*_tau   227:  -2.9%
+   Re*_tau   519:  -9.2%
+   Re*_tau  1055:  -9.1%
+   rectangular ducts (Vinuesa et al.), ny = 110: C_f error (Result 31 log: AR 1 -2.0%, AR 3 -2.9%)
+   AR 1: Re_tau 338.6 (DNS 342), C_f error -2.0%
+   AR 3: Re_tau 331.1 (DNS 336), C_f error -2.9%

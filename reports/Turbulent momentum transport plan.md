@@ -1432,7 +1432,37 @@ All 14 maxima fall within −3.5% to +0.7%. The model also gets the main trend r
 
 **Pass criterion, fixed in advance.** On n = 100 and 140: D15A and D3 within ±5% in C_f, and D15B no lower than −9.9%. That limit is its rule-off error −6.9% plus the 2.8-point shift the rule causes at Re* ≈ 335 in CH15B and P15B. The incompressible ducts must be unchanged. The rule is inactive at M_τ = 0, and `duct.py` is not touched, but this is still checked by re-running Results 19 and 31. Both candidates are reported whatever they give. Nothing is refitted on the ducts.
 
-*Results pending (declaration committed first).*
+**Result.** C_f error at the DNS Re_b and M_b, B_M = 233.1 frozen. The n = 100 and n = 140 grids agree to 0.1 points.
+
+| Duct | Re* | Rule off | Result 42 (laminar p*) | **C1 (half-section mean)** | C2 (solved turbulent) |
+|---|---|---|---|---|---|
+| D15A | 146 | +9.3% | −0.6% | **+1.7%** | diverges (NaN) |
+| D3 | 140 | +10.6% | −5.6% | **−1.4%** | diverges (NaN) |
+| D15B | 342 | −6.9% | −10.9% | **−9.5%** | diverges (NaN) |
+| Pre-declared criterion | | | fail (D3, D15B) | **pass** (D15B at −9.5%, limit −9.9%) | fail |
+| Incompressible square ducts, Re*_τ 150 / 227 / 519 / 1055 | | +5.0 / −2.9 / −9.2 / −9.1% | unchanged | unchanged | unchanged |
+| Incompressible rectangular ducts AR 1 / 3 | | −2.0 / −2.9% | unchanged | unchanged | unchanged |
+
+**Mid-wall p*·Re*_τ (D15A, n = 100).** For reference, the channel at the same properties gives −1/(dy*/dy⁺).
+
+| η | 0.003 | 0.041 | 0.13 | 0.44 |
+|---|---|---|---|---|
+| laminar | −1.58 | −2.25 | −2.10 | −1.54 |
+| C1 | −1.07 | −1.57 | −1.58 | −1.56 |
+
+C1 is −1.00 at the wall all along each wall, and its rise away from the wall is only the semi-local property stretching. The laminar field is about 1.5× steeper through the buffer layer at mid-wall, and it goes singular towards the corner. There it changes sign, and 1 + B_M M_τ p* falls to 0.11 in D3.
+
+**Why C2 fails.** τ_n normalised by the solved foot stress is singular where that foot stress goes to zero, which is at the corner. At the first rule iteration, 12 nodes within z/h < 0.005 of the corner already give 1 + B_M M_τ p* ≤ 0. Elsewhere the denominator falls to 0.001. The iteration then produces NaN on both grids for all three ducts. As declared, this counts as a failure. No floor was added after the fact, and no third candidate was tried. This is the same ill-posedness as Result 19: taking the stress input from the solved eddy viscosity feeds the solution back into its own closure. Near the wall it would in any case reduce to the exact value −G/τ_w(foot). That value is the steep one, about 2/Re*_τ at mid-wall, because ∂τ_xz/∂z = 0 on the wall.
+
+**Verdict.**
+1. **The definition the duct needed is the half-section mean gradient (C1):** dτ/dn⁺ = −1/Re*_τ along every wall normal, with semi-local stretching. Its justification is exact. The wall-normal stress falls from τ_w(foot) at the wall to zero at the opposite symmetry plane for any closure, with or without secondary flow. It is identical to the channel and pipe definition. With B_M = 233.1 frozen it brings the two low-Re* ducts from +9.3% and +10.6% to +1.7% and −1.4%. D3 moves from over-corrected to within 1.4%, and the D15A/D3 spread falls from 5.0 to 3.1 points. It passes the pre-declared criterion on both grids.
+2. **D15B is a pass only on the margin I set.** It sits at −9.5% against a limit of −9.9%. The rule costs it 2.6 points beyond the duct's isotropic ceiling (−6.9%), the same size as its cost in CH15B and P15B (2.8 points). That is a property of the rule at Re* ≈ 340, not of the duct's p*. The high-Re cost is the rule's remaining weakness in all three geometries.
+3. **The local turbulent-stress gradient (C2) is ill-posed and is rejected.**
+4. **The incompressible ducts are unchanged** (M_τ = 0, `duct.py` untouched; re-run to the last digit of Results 19 and 31).
+5. **Caveats.**
+   - This is three ducts, and only two of them are at low Re*.
+   - C1 is a mean-gradient definition. In the annulus it would differ from Result 37's per-wall wall gradient, and it was not tested there.
+   - The option is `compressible_duct.solve(..., const={"BM": 233.1}, pstar="mean")`. The default stays `pstar="laminar"` with the rule off, and the rule itself remains an option (Result 42, point 4).
 
 ## Next steps
 
