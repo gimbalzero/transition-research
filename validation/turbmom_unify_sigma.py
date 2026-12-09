@@ -46,7 +46,7 @@ def job_calib(C):
     for xe0, n in ((2.0, 1001), (4.0, 1001), (3.0, 3001)):
         r = SG.similarity("plane_jet", "sigma", C, xe0=xe0, n=n, iters=1500)
         out.append(dict(xe0=xe0, n=n, S=r["S"], conv=r["converged"], drift=r["S_drift"]))
-    return out
+    return dict(runs=out)
 
 
 def _parallel_rows(p, C):
@@ -253,7 +253,7 @@ def main():
     P("   S at (edge start 2.0, n 1001) / (4.0, 1001) / (3.0, 3001); * = stop test not met")
     ok = []
     for C in C_SCAN:
-        rr = cal[f"calib_{C}"]
+        rr = cal[f"calib_{C}"]["runs"]
         P(f"   C = {C:5.2f}: " + "  ".join(f"{q['S']:.4f}{'' if q['conv'] else '*'}" for q in rr))
         Ss = [q["S"] for q in rr]
         if all(q["conv"] for q in rr) and (max(Ss) - min(Ss)) / min(Ss) < 0.02:
