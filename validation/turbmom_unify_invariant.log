@@ -1,0 +1,211 @@
+Result 51: search for one dimensionless relation for the measured eddy length
+====================================================================================================
+definitions: TNTI at |uv| = 0.05 max; scored where |uv| >= 0.15 tau_R, nu_t > 0, nu_t/nu >= 20.0
+target: log(l_m / W_tau), W_tau = integral(|uv|) / max|uv| over the stress region
+scatter: weighted RMS of log(l_pred/l_meas), shown as % (exp(rms)-1); bias in brackets; each class equal weight
+
+DATA (cases, scored points, region diagnostics)
+  channel       Re_tau 2004                                   points 1002   stress regions 2
+  channel       Re_tau 547                                    points  918   stress regions 2
+  channel       Re_tau 934                                    points  968   stress regions 2
+  channel       Re_tau 4179                                   points 1014   stress regions 2
+  open_channel  Re_tau 994                                    points  970   stress regions 1
+  open_channel  Re_tau 1996                                   points  999   stress regions 1
+  open_channel  Re_tau 3009                                   points 1008   stress regions 1
+  open_channel  Re_tau 541                                    points  914   stress regions 1
+  open_channel  Re_tau 6010                                   points 1017   stress regions 1
+  pipe          Re_tau 1132                                   points  972   stress regions 2
+  pipe          Re_tau 12055                                  points 1022   stress regions 2
+  pipe          Re_tau 1972                                   points  998   stress regions 2
+  pipe          Re_tau 3027                                   points 1008   stress regions 2
+  pipe          Re_tau 496                                    points  898   stress regions 2
+  pipe          Re_tau 6008                                   points 1016   stress regions 2
+  couette       Re_tau 170                                    points  851   stress regions 1
+  couette       Re_tau 258                                    points  967   stress regions 1
+  couette       Re_tau 509                                    points 1081   stress regions 1
+  couette       Re_tau 989                                    points 1139   stress regions 1
+  couette       Re_tau 1033                                   points 1141   stress regions 1
+  couette       Re_tau 1975                                   points 1169   stress regions 1
+  bl_zpg        Re_theta 1000                                 points   57   stress regions 1
+  bl_zpg        Re_theta 2000                                 points  175   stress regions 1
+  bl_zpg        Re_theta 3030                                 points  277   stress regions 1
+  bl_zpg        Re_theta 4060                                 points  384   stress regions 1
+  bl_apg        b1n Re_theta 2239 beta 0.99                   points  335   stress regions 1
+  bl_apg        b1n Re_theta 2758 beta 0.92                   points  447   stress regions 1
+  bl_apg        b1n Re_theta 3211 beta 0.73                   points  552   stress regions 1
+  bl_apg        b2n Re_theta 2581 beta 2.10                   points  305   stress regions 1
+  bl_apg        b2n Re_theta 3255 beta 2.00                   points  423   stress regions 1
+  bl_apg        b2n Re_theta 3802 beta 1.31                   points  525   stress regions 1
+  bl_apg        m13n Re_theta 2402 beta 1.15                  points  429   stress regions 1
+  bl_apg        m13n Re_theta 2919 beta 1.01                  points  569   stress regions 1
+  bl_apg        m13n Re_theta 3365 beta 0.83                  points  697   stress regions 1
+  bl_apg        m16n Re_theta 2744 beta 2.49                  points  335   stress regions 1
+  bl_apg        m16n Re_theta 3402 beta 2.10                  points  454   stress regions 1
+  bl_apg        m16n Re_theta 3902 beta 1.23                  points  554   stress regions 1
+  bl_apg        m18n Re_theta 2961 beta 4.42                  points  262   stress regions 1
+  bl_apg        m18n Re_theta 3762 beta 3.56                  points  360   stress regions 1
+  bl_apg        m18n Re_theta 4275 beta 1.39                  points  443   stress regions 1
+  wall_jet      x/b 40                                        points  181   stress regions 2
+  wall_jet      x/b 70                                        points  298   stress regions 2
+  wall_jet      x/b 100                                       points  417   stress regions 2
+  plane_jet     Gutmark & Wygnanski 1976                      points 1146   stress regions 2
+  round_jet     Hussein, Capp & George 1994 (curve fits)      points  878   stress regions 2
+  mixing_layer  Bell & Mehta 1990, U2/U1 = 0.6 (7 stations pooled) points  522   stress regions 1
+  plane_wake    Weygandt & Mehta 1989 flat plate              points  726   stress regions 2
+
+PER-CLASS MEDIANS (weighted points): l_m/W_tau and the inputs
+  class          lm/Wt     Ht     dt     Hs     ds     WR     Wt     tr     Lg     Lc    PiR    Pit   kRtR    cax     kt
+  channel        0.210  0.668  0.865  0.396  0.564  1.910  3.819  0.591  1.022  2.375  0.040  0.040  5.820  1.000  4.030
+  open_channel   0.229  0.396  0.563  0.396  0.563  1.913  1.913  0.592  1.041  1.887  0.040  0.040  5.886  1.000  4.303
+  pipe           0.176  0.665  0.857  0.397  0.563  1.915  3.831  0.590  1.037  2.947  0.037  0.037  5.811  0.552  4.224
+  couette        0.129  0.210  0.291  0.210  0.291  1.022  1.022  0.996  1.022  1.020  0.023  0.023  6.321  1.000  4.604
+  bl_zpg         0.133  0.349  0.499  0.349  0.499  1.668  1.668  0.718  1.034  1.014  0.039  0.039  5.380  1.000  3.532
+  bl_apg         0.115  0.309  0.433  0.309  0.433  1.518  1.518  0.813  0.746  0.486  0.053  0.053  3.530  1.000  3.608
+  wall_jet       0.149  0.441  0.657  0.404  0.582  1.801  1.906  0.730  0.596  0.339  0.125  0.125  3.262  1.000  3.321
+  plane_jet      0.189  0.568  0.761  0.287  0.387  1.500  2.996  0.717  0.609  0.477  0.176  0.176  3.611  1.000  3.820
+  round_jet      0.192  0.650  0.804  0.453  0.662  2.096  4.191  0.640  0.572  0.688  0.146  0.146  4.156  0.616  3.831
+  mixing_layer   0.135  0.406  0.582  0.406  0.582  1.925  1.925  0.666  0.435  0.469  0.113  0.113  3.504  1.000  3.618
+  plane_wake     0.257  0.667  0.795  0.540  0.795  2.483  4.966  0.666  0.488  0.428  0.209  0.209  3.323  1.000    nan
+
+BASELINES (no search)
+ l_m = C W_tau (one constant), held out:
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+     66(  -9)     82( -14)     69( +12)    132( +53)     46( +33)     59( +54)     67(  +1)     77( -32)     27( -17)     24( +15)     92( -45)   |    65   132
+ l_m = kappa H_t (walls and TNTI alike, kappa = 0.401, nothing fitted):
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+     25( +21)     59( -28)     48( +43)     72( -36)     18(  +1)     32(  -2)     82(  -2)    188( -24)    125(  +3)     53(  +3)    123( -25)   |    69   188
+ l_m = kappa H_s (stress-region boundaries, nothing fitted):
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+     49( -23)     59( -28)     31(  -8)     72( -36)     18(  +1)     32(  -2)    109( -16)    286( -61)    105( -26)     53(  +3)    135( -41)   |    76   286
+
+EXHAUSTIVE POWER-LAW SEARCH, leave-one-class-out, inputs available in every class
+ best with 0 inputs: (none)   held-out mean 65%  max 132%
+ best with 1 inputs: Wt   held-out mean 55%  max 106%
+ best with 2 inputs: Ht, tr   held-out mean 50%  max 99%
+ best with 3 inputs: tr, Lc, PiR   held-out mean 46%  max 106%
+ best with 4 inputs: tr, Lc, PiR, cax   held-out mean 46%  max 106%
+ top 10 overall (by mean held-out scatter):
+    46.2%  max 105.7%  tr, Lc, PiR, cax
+    46.2%  max 105.4%  tr, Lc, Pit, cax
+    46.4%  max 106.4%  tr, Lc, PiR
+    46.5%  max 106.2%  tr, Lc, Pit
+    46.9%  max 102.0%  dt, tr, Lc, PiR
+    47.0%  max 103.8%  Ht, tr, Lc, PiR
+    47.0%  max 101.6%  dt, tr, Lc, Pit
+    47.1%  max 103.5%  Ht, tr, Lc, Pit
+    47.3%  max 101.9%  ds, tr, Lc, PiR
+    47.4%  max 101.6%  ds, tr, Lc, Pit
+ top 5 by worst-class held-out scatter:
+   max  82.0%  mean  48.4%  Ht, Lg, Lc, PiR
+   max  82.5%  mean  48.5%  Ht, Lg, Lc, Pit
+   max  82.7%  mean  48.5%  dt, Lg, Lc, PiR
+   max  83.3%  mean  48.5%  dt, Lg, Lc, Pit
+   max  86.1%  mean  51.1%  Ht, dt, Wt, Lg
+ MINIMAL SET (declared rule: stop when one more input gains < 10%): Wt
+  held-out scatter per class:
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+     68( +15)     92( -25)     89( +46)    106(  -1)     30( +10)     31( +23)     65(  -6)     67( -25)     18( +10)     18(  +2)     49( -25)   |    55   106
+  fitted on all classes: log(l_m/W_tau) = -2.227 +0.467 log(Wt)
+  in-sample scatter (all classes fitted):
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+     67( +13)     89( -23)     83( +37)    106(  -1)     30(  +8)     27( +19)     64(  -5)     64( -22)     17(  +8)     18(  +2)     41( -19)   |    52   106
+  coefficient spread over the 11 folds: c0: -2.28..-2.17; Wt: +0.39..+0.53
+  best 4-input law (tr, Lc, PiR, cax) held out:
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+     29(  +3)     50( -14)     48(  -5)    106( -29)     25( +10)     37( +16)     72(  +6)     63( -13)     28(  +4)     38( +33)     30( -20)   |    46   106
+
+ENERGY INPUTS (local k only in: channel, open_channel, pipe, couette, bl_zpg, bl_apg, plane_jet, round_jet, mixing_layer; wake has peak k only, wall jet uses w'2 = v'2)
+ kRtR (all classes):
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+     68( -13)     85( -18)     68(  +8)    127( +47)     43( +30)     64( +53)     87( -12)     71( -28)     23( -15)     33( +26)     83( -42)   |    66   127
+ tr, kRtR (all classes):
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+     44(  -6)     58( -12)     51( +16)    110( +15)     44( +28)     66( +44)     84( -10)     62( -30)     29( -10)     36( +32)     66( -40)   |    58   110
+ Ht, tr, kRtR (all classes):
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+     25(  +5)     47( -16)     42( +31)     84(  -5)     29( +21)     43( +31)     74(  -6)     95( -26)     51(  -1)     27( +26)     61( -33)   |    51    95
+ Wt, kRtR (all classes):
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+     67( +12)     93( -26)     87( +44)    106(  -2)     30( +10)     35( +25)     71( -12)     65( -23)     19( +11)     19(  +7)     46( -23)   |    55   106
+ kt (classes with local k):
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg     plane_jet     round_jet  mixing_layer   |  mean   max
+     69( -16)     86( -20)     67(  +6)    131( +47)     38( +23)     99( +67)     87( -37)     33( -23)     18(  +7)   |    66   131
+ Wt (classes with local k):
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg     plane_jet     round_jet  mixing_layer   |  mean   max
+     65(  +7)     93( -27)     84( +39)    106(  +5)     30( +10)     32( +25)     74( -30)     15(  -0)     17(  +0)   |    54   106
+ Wt, kt (classes with local k):
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg     plane_jet     round_jet  mixing_layer   |  mean   max
+     65(  +6)     92( -26)     84( +39)    110(  +6)     30(  +6)     75( +42)     74( -30)     11(  +1)     16(  -1)   |    58   110
+
+NONLINEAR FAMILY: l_m = A H tr^c / (1 + (A H / (Bc W_tau))^4)^(1/4), H = H_t or H_s
+ H = Ht, held out:
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+     23(  +1)     34(  -7)     32( +24)     70(  +7)     42( +34)     51( +44)     71(  +9)    108( -32)     54( -12)     31( +29)     83( -42)   |    53   108
+   folds A, Bc, c: 0.76/0.14/-0.46, 0.78/0.14/-0.44, 0.74/0.14/-0.47 ...
+ H = Hs, held out:
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+     29(  +0)     41(  -6)     37( +23)    101( +18)     46( +35)     59( +47)     73(  +4)    140( -44)     47( -12)     34( +30)     77( -41)   |    59   140
+   folds A, Bc, c: 1.03/0.14/-0.48, 1.10/0.14/-0.46, 1.03/0.14/-0.50 ...
+
+WAKE / JET: does any input absorb the difference? (held-out bias of l_m; ratio = exp(bias_wake - bias_jet))
+  measured median l_m/W_tau: plane jet 0.189, wake 0.257, ratio 1.36 (nu_t ratio at equal stress shape: square of this)
+  (constant)                     wake bias   -45%  jet bias   -32%  wake/jet residual ratio 0.81  (1.00 = absorbed)
+  tr                             wake bias   -42%  jet bias   -33%  wake/jet residual ratio 0.87  (1.00 = absorbed)
+  PiR                            wake bias   -28%  jet bias   -11%  wake/jet residual ratio 0.81  (1.00 = absorbed)
+  Pit                            wake bias   -28%  jet bias   -11%  wake/jet residual ratio 0.81  (1.00 = absorbed)
+  kRtR                           wake bias   -42%  jet bias   -28%  wake/jet residual ratio 0.81  (1.00 = absorbed)
+  tr, PiR                        wake bias   -29%  jet bias   -17%  wake/jet residual ratio 0.86  (1.00 = absorbed)
+  tr, kRtR                       wake bias   -40%  jet bias   -30%  wake/jet residual ratio 0.86  (1.00 = absorbed)
+  Wt                             wake bias   -25%  jet bias   -25%  wake/jet residual ratio 0.99  (1.00 = absorbed)
+  tr, Lc, PiR, cax               wake bias   -20%  jet bias   -13%  wake/jet residual ratio 0.92  (1.00 = absorbed)
+  wake body sensitivity (Gaussian profile, momentum-balance stress), measured l_m/W_tau median:
+    solid strip, S 0.072   l_m/W_tau = 0.236   PiR = 0.193
+    flat plate, S 0.085    l_m/W_tau = 0.257   PiR = 0.209
+    airfoil, S 0.103       l_m/W_tau = 0.282   PiR = 0.231
+
+POST HOC (disclosed: added after the declared search and its diagnostics)
+ diagnostic: nu_t/(sqrt(tau_R) W_tau) binned by H_s/W_tau (wall flows rise like kappa*y, free flows are flat)
+               0.0-0.1 0.1-0.2 0.2-0.3 0.3-0.4 0.4-0.5 0.5-0.7
+  channel        0.029   0.065   0.115   0.137   0.156     nan
+  open_channel   0.027   0.061   0.111   0.148   0.171     nan
+  pipe           0.026   0.057   0.097   0.112   0.130     nan
+  couette        0.029   0.080   0.178     nan     nan     nan
+  bl_zpg         0.038   0.063   0.087   0.110   0.113     nan
+  bl_apg         0.034   0.057   0.088   0.115     nan     nan
+  wall_jet       0.109   0.106   0.119   0.115   0.141   0.116
+  plane_jet      0.167   0.255   0.145   0.168     nan     nan
+  round_jet      0.163   0.164   0.167   0.171   0.169   0.147
+  mixing_layer     nan   0.087   0.090   0.101   0.122     nan
+  plane_wake     0.209   0.209   0.209   0.209   0.209   0.209
+ nu_t = sqrt(tau_R) softmin(kappa d_w sqrt(tr), C W_tau), held out:
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+     10(  -5)     19( -11)     18( +14)     43( -22)     43( +29)     58( +35)     82(  +0)     53( -25)     26(  -1)     43( +39)     54( -35)   |    39    82
+   folds: C 0.136..0.149; wake/jet residual ratio 0.87
+ nu_t = sqrt(tau_R) softmin(kappa d_w sqrt(tr), C W_tau (Wt)^a), held out:
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+      8(  +3)     28( -18)     28( +25)     80( -36)     34( +19)     47( +24)     79(  -4)     50( -22)     31( +16)     33( +29)     38( -28)   |    40    80
+   folds: C 0.091..0.122, a +0.15..+0.44; wake/jet residual ratio 0.93
+ nu_t = sqrt(tau_R) softmin(kappa d_w sqrt(tr), C W_tau (WR)^a), held out:
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+     10(  -4)     19( -11)     19( +15)     77( -35)     43( +28)     59( +36)     82(  +1)     61( -30)     26(  +0)     44( +41)     77( -43)   |    45    82
+   folds: C 0.092..0.172, a -0.41..+0.66; wake/jet residual ratio 0.81
+ nu_t = sqrt(tau_R) softmin(kappa d_w sqrt(tr), C W_tau (PiR)^a), held out:
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+     18( -12)     30( -19)     13(  +6)     62( -30)     37( +22)     53( +31)     83(  +4)     47( -20)     27(  +7)     49( +46)     49( -33)   |    41    83
+   folds: C 0.148..0.225, a +0.03..+0.19; wake/jet residual ratio 0.84
+ nu_t = sqrt(tau_R) softmin(kappa d_w sqrt(tr), C W_tau (kRtR)^a), held out:
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+     12(  -7)     22( -13)     17( +12)     46( -23)     42( +27)     57( +34)     82(  -5)     51( -24)     26(  -0)     50( +47)     53( -34)   |    40    82
+   folds: C 0.141..0.196, a -0.17..-0.02; wake/jet residual ratio 0.86
+ nu_t = sqrt(tau_R) softmin(kappa d_w sqrt(tr), C W_tau (Lg)^a), held out:
+       channel  open_channel          pipe       couette        bl_zpg        bl_apg      wall_jet     plane_jet     round_jet  mixing_layer    plane_wake   |  mean   max
+      7(  -3)     17( -10)     18( +17)     40( -21)     40( +31)     52( +35)     76(  +1)     69( -25)     24(  -3)     35( +35)     62( -37)   |    38    76
+   folds: C 0.146..0.156, a +0.10..+0.20; wake/jet residual ratio 0.85
+ plateau constant C each class needs on its own (fit on that class alone):
+   channel 0.153, open_channel 0.171, pipe 0.124, couette 13.605, bl_zpg 0.106, bl_apg 0.097, wall_jet 0.131, plane_jet 0.185, round_jet 0.145, mixing_layer 0.107, plane_wake 0.209
+
+SENSITIVITY OF THE DEFINITIONS (minimal set refitted, held-out mean / max)
+  edge 0.02, mask 0.15: minimal set 68% / 213%   constant 73% / 175%   wake/jet ratio 0.91
+  edge 0.10, mask 0.15: minimal set 55% / 106%   constant 65% / 133%   wake/jet ratio 0.98
+  edge 0.05, mask 0.10: minimal set 58% / 106%   constant 68% / 136%   wake/jet ratio 0.95
+  edge 0.05, mask 0.30: minimal set 50% / 106%   constant 60% / 126%   wake/jet ratio 1.02

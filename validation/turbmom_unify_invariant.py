@@ -130,7 +130,7 @@ def load_open_channel():
             continue
         k = 0.5 * (a[:, 2] + a[:, 3] + a[:, 4])
         out.append(prof("open_channel", f"Re_tau {R:.0f}", a[:, 0], a[:, 1], -np.abs(a[:, 5]), k, nu=1.0,
-                        ends=("wall", "wall")))     # free-slip surface: a boundary of the turbulent region
+                        ends=("wall", "surface")))  # free-slip surface: a boundary of the turbulent region, not a wall
     return out
 
 
@@ -342,8 +342,9 @@ def features(p):
                 cax = max(rr / rb, 1e-3)
             else:
                 cax = 1.0
+            dw = min(d1 if p["ends"][0] == "wall" else np.inf, d2 if p["ends"][1] == "wall" else np.inf)
             rows.append(dict(
-                lm=lm[j], nut=nut[j], Wtau=Wtau,
+                dw=dw, lm=lm[j], nut=nut[j], Wtau=Wtau,
                 Ht=d1 * d2 / (d1 + d2), dt=min(d1, d2), Hs=s1 * s2 / (s1 + s2), ds=min(s1, s2),
                 WR=WR, Wt=Wt, tr=tau[j] / tR,
                 Lg=min(tau_s[j] / max(abs(dtau[j]), 1e-30), Wt),
@@ -461,6 +462,63 @@ def table(title, st, classes):
     emit("  " + "  ".join(f"{c[:12]:>12s}" for c in classes) + "   |  mean   max")
     emit("  " + "  ".join(f"{pct(st[c][0]):5.0f}({pct(st[c][1]):+4.0f})" for c in classes)
          + f"   | {pct(np.mean([st[c][0] for c in classes])):5.0f} {pct(max(st[c][0] for c in classes)):5.0f}")
+
+
+# ---------------------------------------------------------------------------------------------- post hoc
+def posthoc(B, classes, out):
+    """POST HOC (added after the declared search had been run and its diagnostics seen; disclosed).
+    Two-branch form read off the binned data: nu_t = sqrt(tau_R) * softmin(kappa d_w sqrt(tau/tau_R), C W_tau [x g]),
+    d_w = distance to the nearest NO-SLIP wall (infinite in free flows), kappa = 0.401 frozen (channel value).
+    In l_m units: l_m/W_tau = softmin(kappa (d_w/W_tau) sqrt(tr), C g) / sqrt(tr)."""
+    emit("POST HOC (disclosed: added after the declared search and its diagnostics)")
+    q = np.exp(B["t"]) * np.sqrt(np.exp(B["X"]["tr"]))
+    emit(" diagnostic: nu_t/(sqrt(tau_R) W_tau) binned by H_s/W_tau (wall flows rise like kappa*y, free flows are flat)")
+    bins = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.7]
+    emit(f"  {'':13s}" + " ".join(f"{a:.1f}-{b:.1f}" for a, b in zip(bins[:-1], bins[1:])))
+    hs = np.exp(B["X"]["Hs"])
+    for c in classes:
+        m = B["cls"] == c
+        v = [np.median(q[m & (hs >= a) & (hs < b)]) if (m & (hs >= a) & (hs < b)).sum() > 3 else np.nan
+             for a, b in zip(bins[:-1], bins[1:])]
+        emit(f"  {c:13s}" + " ".join(f"{x:7.3f}" for x in v))
+    dw = np.array([r["dw"] / r["Wtau"] for r in B["rows"]])
+    ltr = B["X"]["tr"]
+    extras = {"none": None, "Wt": "Wt", "WR": "WR", "PiR": "PiR", "kRtR": "kRtR", "Lg": "Lg"}
+    res_all = {}
+    for name, g in extras.items():
+        def model(par, m, g=g):
+            lC = par[0] + (par[1] * B["X"][g][m] if g else 0.0)
+            wall = np.log(KAPPA * dw[m]) + 0.5 * ltr[m]          # log of kappa d_w sqrt(tr)  (-> inf in free flows)
+            soft = -0.25 * np.logaddexp(-4 * wall, -4 * lC)       # softmin, n = 4
+            return soft - 0.5 * ltr[m]
+
+        def fitter(Bd, tr, te, model=model, g=g):
+            sw = np.sqrt(Bd["w"][tr])
+            x0 = [np.log(0.15), 0.0][: (2 if g else 1)]
+            sol = least_squares(lambda par: (model(list(par) + [0.0] * (2 - len(par)), tr) - Bd["t"][tr]) * sw, x0)
+            par = list(sol.x) + [0.0] * (2 - len(sol.x))
+            return par, model(par, te)
+        _, st, cf = loco(B, [], fitter=fitter)
+        res_all[name] = st
+        lab = "nu_t = sqrt(tau_R) softmin(kappa d_w sqrt(tr), C W_tau" + (f" ({g})^a" if g else "") + ")"
+        table(f" {lab}, held out:", st, classes)
+        Cs = [np.exp(v[0]) for v in cf.values()]
+        emit(f"   folds: C {min(Cs):.3f}..{max(Cs):.3f}" + (f", a {min(v[1] for v in cf.values()):+.2f}..{max(v[1] for v in cf.values()):+.2f}" if g else "")
+             + f"; wake/jet residual ratio {np.exp(st['plane_wake'][1] - st['plane_jet'][1]):.2f}")
+        out[f"posthoc_{name}"] = {c: list(st[c]) for c in classes}
+    # the class constant each class wants on its own (in-sample, one class at a time)
+    emit(" plateau constant C each class needs on its own (fit on that class alone):")
+    line = []
+    for c in classes:
+        m = B["cls"] == c
+        def r1(par, m=m):
+            wall = np.log(KAPPA * dw[m]) + 0.5 * ltr[m]
+            return (-0.25 * np.logaddexp(-4 * wall, -4 * par[0]) - 0.5 * ltr[m] - B["t"][m]) * np.sqrt(B["w"][m])
+        sol = least_squares(r1, [np.log(0.15)])
+        line.append(f"{c} {np.exp(sol.x[0]):.3f}")
+    emit("   " + ", ".join(line))
+    out["posthoc_class_C"] = line
+    emit("")
 
 
 # ---------------------------------------------------------------------------------------------- main
@@ -600,6 +658,8 @@ def main():
         Bw = build(load_wake(S, lab))
         emit(f"    {lab:22s} l_m/W_tau = {np.exp(np.median(Bw['t'])):.3f}   PiR = {np.exp(np.median(Bw['X']['PiR'])):.3f}")
     emit("")
+
+    posthoc(B, classes, out)
 
     # sensitivity of the definitions
     emit("SENSITIVITY OF THE DEFINITIONS (minimal set refitted, held-out mean / max)")
