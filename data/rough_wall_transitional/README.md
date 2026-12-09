@@ -17,7 +17,7 @@ Sources:
   Nikuradse-type roughness", JFM 837, R1, doi:10.1017/jfm.2017.873. Open access; read from University of Glasgow
   Enlighten 152358. Table 1 gives the grit-blasted surface at k+ = 3.75-120, with k_s = 0.87 k (k = Sz,5x5).
 - **Thakkar, Busse & Sandham (2017)**, "Surface correlations of hydrodynamic drag for transitionally rough
-  engineering surfaces", J. Turbulence 18(2), 138-169, doi:10.1080/14685248.2016.1258119. Read from Enlighten 130697.
+  engineering surfaces", J. Turbulence 18(2), 138-169. Read from Enlighten 130697.
   The PDF text layer has no digits, so tables 2 and 3 were read from rendered page images. Statistics of s8
   (grit-blasted) are used for the grit surface; the 17-surface table is kept but not used, because no surface has a k_s.
 - **Busse, Thakkar & Sandham (2017)**, "Reynolds-number dependence of the near-wall flow over irregular rough
@@ -29,7 +29,7 @@ Sources:
   varying roughness densities", JFM 804, 130-161, arXiv:2012.04130 (table 1). k_s = 4.1k for Lambda = 0.18 is
   from Chan et al. (2015), as quoted in this paper.
 - **Barros, Schultz & Flack (2018)**, "Measurements of skin-friction of systematically generated surface roughness",
-  IJHFF 72, 1-7, doi:10.1016/j.ijheatfluidflow.2018.04.015. Author manuscript from the OIST repository (CC BY-NC-ND).
+  Int. J. Heat Fluid Flow (2018), doi:10.1016/j.ijheatfluidflow.2018.04.015. Author manuscript from the OIST repository (CC BY-NC-ND).
   Table 1 gives k_rms, Sk, ES and k_s. Figure 3 (Delta U+ vs k_s+) was digitised by marker colour from the page
   rendered at 250 dpi: connected components of each marker colour, with fragments under 15 px dropped. Overlapping
   markers break into fragments, so a few points are duplicated or shifted; take about +-0.15 in Delta U+.
@@ -45,7 +45,7 @@ Not obtained (paywalled, no open copy found through OpenAlex, arXiv or the Glasg
 - Flack & Schultz (2010) J. Fluids Eng. 132, 041203 (a fully rough review in any case).
 - Flack, Schultz & Barros (2020) Flow Turb. Combust. 104, 317-329, "Skin friction measurements of systematically-varied
   roughness: probing the role of roughness amplitude and skewness". Listed as open access, but the publisher PDF link
-  returned an HTML page through the proxy. This paper would add skewed (Sk = -0.?/+0.?) transitional series.
+  returned an HTML page through the proxy. This paper would add transitional series for surfaces with negative and positive skewness.
 - Flack, Schultz, Barros & Kim (2016) IJHFF 61, 61-73 (grit-blasted transitional series).
 - Chan, MacDonald, Chung, Hutchins & Ooi (2015) JFM 771, 743-777 (sinusoids at several k+ and slopes, with k_s).
 - Jelly & Busse (2018) JFM 852, 710-724 (highly skewed surfaces), and Busse & Jelly (2023) J. Turbulence (high

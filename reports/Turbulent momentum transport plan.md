@@ -1444,6 +1444,58 @@ Peak amplitudes of a random surface follow a Rayleigh distribution of scale k_rm
 - **Success criterion, declared now:** in the transitional range 5 ≤ k_s⁺ < 70, the held-out mean |ΔU⁺ error| must be below 0.5, and below both Result 39 rule 2 and Colebrook on every surface group.
 - **Disclosure:** the choice of statistic was not blind. Before fixing it, the ΔU⁺ values near k_s⁺ ≈ 26 had been seen: Barros 4.8, grit 4.4, graphite 3.9, G24 3.3, and the sinusoid 3.9 at k_s⁺ = 41. They fall with k_rms/k_s, and ES gives a similar ordering, while Sk gives none. So k_rms/k_s was picked partly because of the data. The test of the rule is its shape across k_s⁺ and its single constant on held-out surfaces, not the choice of statistic. ES and Sk are checked afterwards, on the residuals only, and labelled as exploratory.
 
+**Calibration.** On G24 at Re_τ = 250, c_v = 0.260: the sublayer height is c_v·A = 6.5 wall units, and half the peaks protrude at k_rms⁺ = 5.6. Rule 2 alone gives 5.54 on this point. Script: `validation/turbmom_transitional_roughness.py` (log alongside, runtime about 3 s).
+
+**A. Held-out surfaces, transitional range 5 ≤ k_s⁺ < 70.** Each cell is the mean |ΔU⁺ error| (mean signed error) and the mean |Cf error| at matched Re_τ. The "control" is a check added after the test: the same switch with every surface given G24's k_rms/k_s, so that g depends on k_s⁺ only.
+
+| Group (n) | Switch rule (k_rms/k_s) | Control: no geometry | R39 rule 2 | Cebeci–Chang (2 sand constants) | Colebrook |
+|---|---|---|---|---|---|
+| Grit-blasted (5) | 0.69 (−0.35), 10% | 0.92 (−0.77), 13% | 1.17 (+1.17), 22% | 0.56 (−0.56), 9% | 1.24 (+1.24), 23% |
+| Graphite (4) | 1.19 (−0.67), 20% | 1.06 (−0.30), 19% | 1.32 (+1.32), 32% | **0.31** (−0.31), 6% | 1.40 (+1.40), 34% |
+| G24, k_s⁺ = 52.5 (1) | 0.42 (+0.42), 8% | 0.42, 8% | 0.97, 19% | 0.64, 10% | 0.49, 9% |
+| Sinusoid Λ = 0.18 (1) | **0.40** (+0.40), 7% | 1.77, 37% | 2.71, 65% | 1.05, 20% | 2.54, 60% |
+| Barros P = −0.5 (17) | 0.67 (+0.35), 7% | 1.49 (−1.49), 13% | 1.06, 12% | 0.59 (−0.59), 6% | 0.91, 10% |
+| Barros P = −1.0 (14) | 0.73 (+0.73), 7% | 2.59 (−2.59), 21% | 1.05, 11% | 0.84 (−0.84), 8% | 1.10, 11% |
+| Barros P = −1.5 (14) | 0.69 (+0.69), 7% | 1.71 (−1.71), 14% | 0.90, 9% | 1.12 (−1.12), 9% | 1.24, 12% |
+| **All held out (56)** | **0.72 (+0.40), 8.2%** | 1.73 (−1.58), 16% | 1.07 (+1.07), 14% | 0.77 (−0.73), 7.7% | 1.13 (+1.13), 15% |
+
+Over all k_s⁺ (92 points, hydraulically smooth to fully rough), the mean |ΔU⁺ error| is 0.55 for the switch, 0.69 for Cebeci–Chang, 0.86 for rule 2 and 0.98 for Colebrook.
+
+**Individual DNS points** (ΔU⁺: data / switch / rule 2):
+- Grit: k_s⁺ 13 → 2.12 / 0.63 / 3.60; 26 → 4.36 / 4.04 / 5.42; 52 → 6.52 / 7.13 / 7.46.
+- Graphite: k_s⁺ 20 → 3.43 / 0.95 / 4.31; 40 → 5.01 / 5.27 / 6.57.
+- Sinusoid: k_s⁺ 41 → 3.93 / 4.33 / 6.64.
+
+**B. Nikuradse, 323 rows held out** (λ error mean [min, max]; ΔU⁺ mean |error|):
+
+| Regime (n) | Switch, k_rms/k_s = 0.267 (monolayer) | Switch, 0.247 (grit surrogate) | Control, 0.19 (no geometry) | R39 rule 2 |
+|---|---|---|---|---|
+| k_s⁺ < 5 (49) | −0.1% [−6, +8]; 0.25 | same | same | +11.7%; 1.03 |
+| 5 ≤ k_s⁺ < 70 (145) | −3.1% [−17, +14]; 0.84 | −4.5%; 0.91 | −9.5% [−26, +10]; 1.26 | +17.3%; 1.42 |
+| k_s⁺ ≥ 70 (130) | +3.8% [−2, +13]; 0.33 | +3.7%; 0.32 | +3.4%; 0.30 | +4.2%; 0.36 |
+
+The binned Nikuradse ΔU⁺ (data / switch) by k_s⁺ is:
+
+| k_s⁺ | 5–8 | 8–12 | 12–20 | 20–35 | 35–70 | 70–150 |
+|---|---|---|---|---|---|---|
+| Data | 0.70 | 1.56 | 2.82 | 4.51 | 6.42 | 8.41 |
+| Switch | 0.13 | 0.16 | 1.44 | 4.28 | 7.08 | 8.99 |
+
+**C. Exploratory residual check** (after the test). The per-surface mean signed transitional error of the switch, against the statistics not used, gives r = +0.11 with Sk and r = −0.29 with ES (7 surfaces). Neither statistic accounts for what is left.
+
+**Verdict.**
+1. **The declared criterion is not met.** The held-out transitional mean |ΔU⁺ error| is 0.72, not below 0.5. The second part of the criterion does hold: the switch beats rule 2 and Colebrook on every surface group.
+2. **The geometry input does real work. This is the positive part.** Ignoring k_rms/k_s (the control) more than doubles the error, from 0.72 to 1.73 overall.
+   - On the sinusoid the error falls from 1.8 to 0.4.
+   - On the three Barros surfaces it falls from 1.5–2.6 to 0.7.
+   - On Nikuradse's transitional rows it falls from 1.26 to 0.84, and the λ error from −9.5% to −3%.
+   - One constant fixed on G24 now orders surfaces whose ΔU⁺ at the same k_s⁺ differs by about 2 (the sinusoid at k_s⁺ = 41: 3.9, against about 6 for sand at the same k_s⁺). It also removes rule 2's +12% error on hydraulically smooth sand.
+   - So, among the statistics tried, k_rms/k_s is the second input that carries most of the surface-to-surface difference, and Sk and ES do not explain the residual. This was not a blind choice; see the disclosure above.
+3. **The mechanism's shape is wrong. This is the negative part.** The Rayleigh-protrusion switch turns on too abruptly. In the early transitional range it is far too low: the grit at k_s⁺ = 13 gets 0.6 against 2.1, the graphite at k_s⁺ = 20 gets 1.0 against 3.4, and Nikuradse at 8–20 gets 0.2–1.4 against 1.6–2.8. Just after the switch it overshoots by 0.4–0.7, at k_s⁺ ≈ 35–80. Part of that overshoot is rule 2's own fully rough excess on low-Re channel DNS (+0.3–0.5 at k_s⁺ ≈ 80–160), which the switch cannot remove.
+   - The data show roughness drag starting at k_rms⁺ ≈ 1–3, well inside the sublayer. That is consistent with a viscous/form drag force on the elements and not with an all-or-nothing protrusion through a sublayer of height 6.5.
+   - Cebeci–Chang, with two constants fitted to sand, gets a similar overall error (0.77). It is better on the two Busse/Thakkar DNS surfaces but 1–2.6 worse on the sinusoid and the Barros surfaces, which it cannot tell apart.
+4. **Status.** The transitional roughness function is still not predicted within the declared 0.5. What is established: (a) a single k_s-only rule is ruled out more firmly than in Result 39, by four independent surface types; (b) k_rms/k_s is a usable second input; and (c) the remaining error is in the shape of the onset, not in the choice of statistic. The next step is a mechanism that acts below the sublayer edge, such as a distributed element drag in 0 < y < k whose viscous part scales with k_rms⁺. It needs data that were not obtained here: Flack et al. 2020 (skewed surfaces), Chan et al. 2015 (sinusoids at several k⁺), Jelly & Busse 2018. The 17 Thakkar et al. 2017 surfaces and the MacDonald et al. 2016 Λ-series are tabulated in the data directory for a rule that does not need k_s. Defaults and the scorecard are unchanged: the switch is used only when `krms_plus` and `cv` are passed.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.

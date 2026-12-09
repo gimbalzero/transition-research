@@ -1,0 +1,111 @@
+Sand idealisation (hex close-packed sphere monolayer, gaps to the plate): krms/D = 0.267, Sk = -1.98, ES = 1.33
+Calibration: G24, Re_tau 250, ks+ 26.25, Delta U+ 3.30 -> cv = 0.2597  (sublayer height cv*A = 6.5 wall units; g = 1/2 at krms+ = 5.6)
+   check: rule 2 (g = 1) gives 5.54 on the calibration point
+
+A. Held-out points (DNS tables and digitised experiment). Delta U+ model - data; Cf error = Cf_model/Cf_data - 1
+   at matched Re_tau with Cf = 2/(Ub0+ - Delta U+)^2 (Ub0+ the source's smooth bulk velocity, else the smooth principle's).
+   surface      Re_tau    ks+  krms+     g | dU data switch  noGeo  rule2  rule1  CebCh Colebr
+   grit            180    3.3    0.8  0.00 |    0.35   0.00   0.00   1.18   0.15   0.00   1.71
+   grit            180    6.5    1.6  0.00 |    0.79   0.00   0.00   2.14   0.29   0.28   2.71
+   grit            180   13.1    3.2  0.13 |    2.12   0.63   0.16   3.60   0.59   1.70   3.98
+   grit            180   26.1    6.4  0.60 |    4.36   4.04   3.19   5.42   1.18   3.80   5.45
+   grit            240   34.8    8.6  0.75 |    5.28   5.51   4.96   6.30   1.63   4.68   6.09
+   grit            360   52.2   12.9  0.88 |    6.52   7.13   6.91   7.46   2.51   5.82   7.03
+   grit            540   78.3   19.3  0.94 |    7.92   8.34   8.25   8.46   3.82   6.95   8.00
+   grit            720  104.4   25.8  0.97 |    8.72   9.03   8.99   9.10   5.05   7.75   8.69
+   graphite         90   20.0    3.3  0.15 |    3.43   0.95   1.43   4.31   0.79   2.68   4.86
+   graphite        120   26.7    4.4  0.34 |    3.89   2.64   3.18   5.27   1.14   3.67   5.49
+   graphite        180   40.0    6.7  0.62 |    5.01   5.27   5.58   6.57   1.82   4.91   6.41
+   graphite        240   53.3    8.9  0.76 |    5.93   6.72   6.88   7.40   2.50   5.74   7.08
+   graphite        360   80.0   13.3  0.89 |    7.42   8.17   8.23   8.43   3.83   6.90   8.05
+   graphite        540  120.0   20.0  0.95 |    8.76   9.22   9.25   9.33   5.66   8.04   9.03
+   graphite        720  160.0   26.6  0.97 |    9.39   9.89   9.90   9.95   7.16   8.83   9.73
+   g24             500   52.5   10.0  0.81 |    6.56   6.98   6.98   7.53   2.57   5.92   7.05
+   g24             750   78.8   15.0  0.91 |    7.57   8.31   8.31   8.52   3.88   7.03   8.01
+   g24            1000  105.0   20.0  0.95 |    8.58   9.04   9.04   9.15   5.11   7.82   8.70
+   sinus018        181   41.0    5.0  0.42 |    3.93   4.33   5.70   6.64   1.87   4.98   6.47
+   Barros et al. 2018 (digitised), binned by ks+:
+   barros_p05  ks+  0.4-2    n= 2 krms+   0.8 |    0.03   0.00   0.00   0.68   0.08   0.03   1.03
+   barros_p05  ks+  2.0-5    n= 3 krms+   1.8 |    0.55   0.01   0.00   1.40   0.18   0.00   1.85
+   barros_p05  ks+  5.0-10   n= 3 krms+   2.9 |    1.13   0.22   0.00   2.12   0.30   0.20   2.54
+   barros_p05  ks+ 10.0-20   n= 1 krms+   9.5 |    3.88   4.29   1.57   4.94   0.99   3.25   4.81
+   barros_p05  ks+ 20.0-40   n=13 krms+  12.0 |    4.50   5.13   2.98   5.57   1.25   3.99   5.29
+   barros_p10  ks+  0.4-2    n= 3 krms+   1.2 |    0.07   0.00   0.00   0.53   0.06   0.08   0.82
+   barros_p10  ks+  2.0-5    n= 2 krms+   2.4 |    0.51   0.03   0.00   1.01   0.13   0.00   1.41
+   barros_p10  ks+ 10.0-20   n=14 krms+  13.6 |    3.09   3.82   0.50   4.14   0.75   2.25   4.19
+   barros_p15  ks+  0.4-2    n= 6 krms+   2.3 |    0.22   0.04   0.00   0.49   0.06   0.10   0.75
+   barros_p15  ks+  2.0-5    n=12 krms+   6.7 |    0.88   0.86   0.00   1.35   0.18   0.00   1.77
+   barros_p15  ks+  5.0-10   n=13 krms+  14.3 |    1.66   2.34   0.00   2.55   0.38   0.54   2.91
+   barros_p15  ks+ 10.0-20   n= 1 krms+  20.9 |    2.38   3.30   0.03   3.41   0.55   1.36   3.62
+
+   Summary, transitional range 5 <= ks+ < 70 only: mean |Delta U+ error| (mean signed) and mean |Cf error| %
+   group               n | switch rule (cv fixed) | control: no geometry |           R39 rule 2 |           R39 rule 1 |         Cebeci-Chang |            Colebrook
+   grit                5 |   0.69 (-0.35) 10.1% |   0.92 (-0.77) 12.8% |   1.17 (+1.17) 21.9% |   2.57 (-2.57) 30.9% |   0.56 (-0.56)  8.6% |   1.24 (+1.24) 22.9%
+   graphite            4 |   1.19 (-0.67) 19.6% |   1.06 (-0.30) 19.0% |   1.32 (+1.32) 31.5% |   3.00 (-3.00) 39.8% |   0.31 (-0.31)  5.7% |   1.40 (+1.40) 33.8%
+   G24 (3 held out)    1 |   0.42 (+0.42)  7.7% |   0.42 (+0.42)  7.7% |   0.97 (+0.97) 19.0% |   3.99 (-3.99) 44.5% |   0.64 (-0.64) 10.2% |   0.49 (+0.49)  8.9%
+   sinusoid L=0.18     1 |   0.40 (+0.40)  6.9% |   1.77 (+1.77) 36.8% |   2.71 (+2.71) 65.4% |   2.06 (-2.06) 26.9% |   1.05 (+1.05) 19.7% |   2.54 (+2.54) 59.7%
+   Barros P=-0.5      17 |   0.67 (+0.35)  7.0% |   1.49 (-1.49) 13.4% |   1.06 (+1.06) 11.6% |   2.80 (-2.80) 22.7% |   0.59 (-0.59)  5.7% |   0.91 (+0.91)  9.9%
+   Barros P=-1.0      14 |   0.73 (+0.73)  7.3% |   2.59 (-2.59) 20.6% |   1.05 (+1.05) 10.7% |   2.34 (-2.34) 18.9% |   0.84 (-0.84)  7.5% |   1.10 (+1.10) 11.3%
+   Barros P=-1.5      14 |   0.69 (+0.69)  6.6% |   1.71 (-1.71) 13.8% |   0.90 (+0.90)  8.7% |   1.32 (-1.32) 11.0% |   1.12 (-1.12)  9.4% |   1.24 (+1.24) 12.3%
+   ALL held out       56 |   0.72 (+0.40)  8.2% |   1.73 (-1.58) 16.0% |   1.07 (+1.07) 14.1% |   2.32 (-2.32) 21.3% |   0.77 (-0.73)  7.7% |   1.13 (+1.13) 14.6%
+   Same, all ks+ (hydraulically smooth to fully rough):
+   grit                8 |   0.56 (-0.17)  8.7% |   0.70 (-0.45) 10.1% |   0.95 (+0.95) 17.5% |   2.60 (-2.60) 31.4% |   0.63 (-0.63) 10.0% |   0.96 (+0.95) 17.1%
+   graphite            7 |   0.93 (-0.14) 16.7% |   0.86 (+0.09) 16.7% |   1.06 (+1.06) 25.1% |   2.99 (-2.99) 40.2% |   0.44 (-0.44)  8.1% |   0.98 (+0.98) 23.2%
+   G24 (3 held out)    3 |   0.54 (+0.54) 10.1% |   0.54 (+0.54) 10.1% |   0.83 (+0.83) 16.1% |   3.72 (-3.72) 42.7% |   0.65 (-0.65) 10.3% |   0.35 (+0.35)  6.4%
+   sinusoid L=0.18     1 |   0.40 (+0.40)  6.9% |   1.77 (+1.77) 36.8% |   2.71 (+2.71) 65.4% |   2.06 (-2.06) 26.9% |   1.05 (+1.05) 19.7% |   2.54 (+2.54) 59.7%
+   Barros P=-0.5      22 |   0.60 (+0.20)  6.1% |   1.23 (-1.23) 11.1% |   0.99 (+0.99) 11.0% |   2.22 (-2.21) 18.1% |   0.53 (-0.53)  5.2% |   0.97 (+0.97) 10.9%
+   Barros P=-1.0      19 |   0.60 (+0.48)  6.0% |   1.97 (-1.97) 15.9% |   0.90 (+0.90)  9.3% |   1.78 (-1.77) 14.5% |   0.69 (-0.67)  6.3% |   1.02 (+1.02) 10.8%
+   Barros P=-1.5      32 |   0.41 (+0.26)  3.9% |   1.12 (-1.12)  9.4% |   0.62 (+0.62)  6.1% |   0.87 (-0.87)  7.5% |   0.86 (-0.84)  7.5% |   0.98 (+0.98)  9.9%
+   ALL held out       92 |   0.55 (+0.23)  6.5% |   1.25 (-1.09) 12.1% |   0.86 (+0.86) 11.3% |   1.80 (-1.79) 17.4% |   0.69 (-0.65)  7.2% |   0.98 (+0.98) 12.4%
+
+B. Nikuradse sand, all 324 rows held out (pipe). lambda error = model/data - 1; Delta U+ as in Result 39.
+   switch, krms/ks = 0.267 (monolayer)
+      ks+ < 5        n= 49  lambda   -0.1% [  -5.5,  +7.8]  mean|e|   2.6%   Delta U+ mean|err| 0.25
+      5 <= ks+ < 70  n=145  lambda   -3.1% [ -17.0, +14.3]  mean|e|   8.3%   Delta U+ mean|err| 0.84
+      ks+ >= 70      n=130  lambda   +3.8% [  -2.4, +12.7]  mean|e|   4.1%   Delta U+ mean|err| 0.33
+   switch, krms/ks = 0.247 (grit surrogate)
+      ks+ < 5        n= 49  lambda   -0.1% [  -5.5,  +7.8]  mean|e|   2.6%   Delta U+ mean|err| 0.25
+      5 <= ks+ < 70  n=145  lambda   -4.5% [ -19.3, +13.5]  mean|e|   8.8%   Delta U+ mean|err| 0.91
+      ks+ >= 70      n=130  lambda   +3.7% [  -2.4, +12.5]  mean|e|   4.0%   Delta U+ mean|err| 0.32
+   control: krms/ks = G24 value
+      ks+ < 5        n= 49  lambda   -0.1% [  -5.5,  +7.8]  mean|e|   2.6%   Delta U+ mean|err| 0.25
+      5 <= ks+ < 70  n=145  lambda   -9.5% [ -25.7, +10.0]  mean|e|  11.4%   Delta U+ mean|err| 1.26
+      ks+ >= 70      n=130  lambda   +3.4% [  -2.4, +11.5]  mean|e|   3.7%   Delta U+ mean|err| 0.30
+   R39 rule 2
+      ks+ < 5        n= 49  lambda  +11.7% [  +3.6, +26.1]  mean|e|  11.7%   Delta U+ mean|err| 1.03
+      5 <= ks+ < 70  n=145  lambda  +17.3% [  +4.4, +32.6]  mean|e|  17.3%   Delta U+ mean|err| 1.42
+      ks+ >= 70      n=130  lambda   +4.2% [  -2.4, +14.4]  mean|e|   4.5%   Delta U+ mean|err| 0.36
+   Delta U+ per ks+ bin:       bin    n   data switch, krms/k switch, krms/k control: krms/     R39 rule 2
+                             1-3      29   0.18           0.21           0.21           0.21           0.97
+                             3-5      20   0.23           0.10           0.10           0.10           1.62
+                             5-8      25   0.70           0.13           0.12           0.12           2.43
+                             8-12     20   1.56           0.16           0.11           0.04           3.24
+                            12-20     26   2.82           1.44           1.14           0.39           4.46
+                            20-35     35   4.51           4.28           4.00           2.78           5.82
+                            35-70     39   6.42           7.08           7.00           6.65           7.46
+                            70-150    46   8.41           8.99           8.98           8.92           9.06
+                           150-400    52  10.48          10.75          10.74          10.73          10.76
+                           400-3000   32  13.63          13.62          13.62          13.62          13.62
+
+C. Exploratory (after the test): mean signed Delta U+ error of the switch rule per surface, 5 <= ks+ < 70,
+   against the statistics that were NOT used. A residual trend would point to a missing input.
+   surface     krms/ks     Sk    ES   n mean err
+   grit          0.247  -0.52  0.23   5    -0.35
+   graphite      0.167  +0.28  0.28   4    -0.67
+   g24           0.191  +0.00  0.43   1    +0.42
+   sinus018      0.122  +0.00  0.36   1    +0.40
+   barros_p05    0.489  +0.11  0.14  17    +0.35
+   barros_p10    0.928  +0.08  0.12  14    +0.73
+   barros_p15    1.924  -0.03  0.09  14    +0.69
+   correlation of the per-surface residual with Sk: r = +0.11 (n = 7)
+   correlation of the per-surface residual with ES: r = -0.29 (n = 7)
+
+Declared criterion (transitional mean |err| < 0.5 overall AND below rule 2 and Colebrook in every group): NOT MET
+   grit              switch 0.69  control (no geometry) 0.92  rule 2 1.17  Colebrook 1.24
+   graphite          switch 1.19  control (no geometry) 1.06  rule 2 1.32  Colebrook 1.40
+   G24 (3 held out)  switch 0.42  control (no geometry) 0.42  rule 2 0.97  Colebrook 0.49
+   sinusoid L=0.18   switch 0.40  control (no geometry) 1.77  rule 2 2.71  Colebrook 2.54
+   Barros P=-0.5     switch 0.67  control (no geometry) 1.49  rule 2 1.06  Colebrook 0.91
+   Barros P=-1.0     switch 0.73  control (no geometry) 2.59  rule 2 1.05  Colebrook 1.10
+   Barros P=-1.5     switch 0.69  control (no geometry) 1.71  rule 2 0.90  Colebrook 1.24
+   ALL held out      switch 0.72  control (no geometry) 1.73  rule 2 1.07  Colebrook 1.13
