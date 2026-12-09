@@ -74,7 +74,7 @@ def job(a):
         _, flow, model, beta = a
         if model == "r18":
             return a, dict(S=freeshear.symmetric(flow, q=(0.352 if flow == "round_jet" else 0.0))["S"])
-        r = unify.symmetric(flow, beta, tau_ref=model)
+        r = unify.symmetric(flow, beta, tau_ref=model, relax=(0.5 if flow == "plane_jet" else 0.2), iters=900)
         return a, {k: r[k] for k in ("S", "x01", "lamE", "vE_um", "w_o", "w_max", "xi_star", "iters", "converged",
                                      "S_last", "xi", "lam", "lam_r18", "f")}
     if kind == "ml":
@@ -84,19 +84,19 @@ def job(a):
         m = unify.mixing_layer(beta, rr, tau_ref=model)
         return a, {k: m[k] for k in ("S", "lamE_hi", "lamE_lo", "vE_um_hi", "vE_um_lo", "iters", "converged")}
     if kind == "wj":
-        _, model, dxf, beta = a
+        _, model, dxf, fl, beta = a
         y = np.concatenate([[0.0], np.geomspace(0.2, 4e6, 499)])
         yh0, ym0 = 5e3, 800.0
         u0 = np.where(y < ym0, (y / ym0) ** (1 / 7), np.exp(-np.log(2) * ((y - ym0) / (yh0 - ym0)) ** 2))
         try:
-            h, _ = walljet.march(y, u0, 6e5, dx_frac=dxf, nrec=80, r52_beta=(beta if model == "r52" else None))
+            h, _ = walljet.march(y, u0, 6e5, dx_frac=dxf, nrec=80, r52_beta=(beta if model == "r52" else None), ufloor=fl)
         except Exception as e:
             return a, dict(S=np.nan, ym=np.nan, ok=False, msg=repr(e))
         x = np.array([b["x"] for b in h]); yh = np.array([b["yh"] for b in h]); k = x > x[-1] / 2
         M = np.array([b["M"] for b in h]); ok = bool(np.all(np.diff(M[5:]) < 1e-3 * M[5:-1]))
-        out = dict(S=float(np.polyfit(x[k], yh[k], 1)[0]), ym=h[-1]["ym"] / h[-1]["yh"], ok=ok)
+        out = dict(S=float(np.polyfit(x[k], yh[k], 1)[0]), ym=h[-1]["ym"] / h[-1]["yh"], ok=ok, de=h[-1]["de"] / h[-1]["yh"])
         if model == "r52":
-            out.update(lamE_W=h[-1]["lamE"] / h[-1]["W"], vE_um=h[-1]["vE_um"])
+            out.update(lamE_W=h[-1]["lamE"] / h[-1]["W"], vE_um=h[-1]["vE_um"], guard=any(b["guard"] for b in h[len(h) // 2:]))
         return a, out
     raise ValueError(kind)
 
@@ -122,7 +122,7 @@ if __name__ == "__main__":
     jobs += [("sym", f, mo, beta) for f in ("plane_jet", "round_jet", "plane_wake") for mo in ("work", "shear", "r18")]
     jobs += [("ml", rr, "work", beta) for rr in (0.0, 0.6, 0.9)] + [("ml", rr, "r18", beta) for rr in (0.0, 0.6, 0.9)]
     jobs += [("ml", 0.6, "shear", beta)]
-    jobs += [("wj", mo, d, beta) for mo in ("r52", "principle") for d in (0.01, 0.005)]
+    jobs += [("wj", mo, d, fl, beta) for mo in ("r52", "principle") for d in (0.01, 0.005) for fl in (1e-6, 1e-2)]
     with Pool(4) as pool:
         R = dict(pool.imap_unordered(job, sorted(jobs, key=lambda j: {"wj": 0, "apg": 1, "sym": 2, "ml": 3, "zpg": 4}[j[0]])))
 
@@ -180,24 +180,28 @@ if __name__ == "__main__":
         emit(f"{lab:20s} {MEAS[lab][0]:.3f}-{MEAS[lab][1]:.3f} {r18['S']:8.4f} ({err(lab, r18['S']):+5.0f}%) "
              f"{w['S']:8.4f} ({err(lab, w['S']):+5.0f}%) {shs}  hi/lo {w['lamE_hi']:.3f}/{w['lamE_lo']:.3f}"
              f"  {w['vE_um_hi']:.3f}/{w['vE_um_lo']:.3f}  conv {w['converged']} ({w['iters']} steps)")
-    emit(); emit("WALL JET (marched; S = dy_1/2/dx, measured 0.073-0.081; y_m/y_1/2 measured 0.13-0.17; ok = momentum not growing)")
-    for mo in ("principle", "r52"):
-        for d in (0.01, 0.005):
-            w = R[("wj", mo, d, beta)]
-            ex = f"  lam_E/W {w['lamE_W']:.3f}  v_E/u_m {w['vE_um']:.3f}" if mo == "r52" and np.isfinite(w["S"]) else ""
-            emit(f"  {mo:9s} dx={d:<6g} S {w['S']:.4f} ({err('wall jet', w['S']):+5.0f}%)  y_m/y_1/2 {w['ym']:.3f}  ok {w['ok']}{ex}"
-                 + (f"  {w.get('msg', '')}" if not np.isfinite(w["S"]) else ""))
-    wj = R[("wj", "r52", 0.005, beta)]; S52["wall jet"] = wj["S"] if wj["ok"] else np.nan
+    emit(); emit("WALL JET (marched; S = dy_1/2/dx, measured 0.073-0.081; y_m/y_1/2 measured 0.13-0.17; ok = momentum not growing;")
+    emit("  de = 1% front / y_1/2 at the end; ufloor = inertia floor u >= ufloor U_m in the march: 1e-6 is the march of")
+    emit("  Results 18/36/41, whose start-up leaves a 2% velocity shelf out to y ~ 2e6 so that the 1% front runs off; 1e-2 removes it)")
+    for fl in (1e-6, 1e-2):
+        for mo in ("principle", "r52"):
+            for d in (0.01, 0.005):
+                w = R[("wj", mo, d, fl, beta)]
+                ex = (f"  lam_E/W {w['lamE_W']:.3f}  v_E/u_m {w['vE_um']:.3f}  guard active {w['guard']}"
+                      if mo == "r52" and np.isfinite(w["S"]) else "")
+                emit(f"  ufloor {fl:g} {mo:9s} dx={d:<6g} S {w['S']:.4f} ({err('wall jet', w['S']):+5.0f}%)  y_m/y_1/2 {w['ym']:.3f}"
+                     f"  de {w.get('de', np.nan):.1f}  ok {w['ok']}{ex}" + (f"  {w.get('msg', '')}" if not np.isfinite(w["S"]) else ""))
+    wj = R[("wj", "r52", 0.005, 1e-2, beta)]; S52["wall jet"] = wj["S"] if wj["ok"] else np.nan
 
     emit(); emit("RATIOS (measured: wake/plane jet 0.71-0.98; round/plane jet 0.82-1.0)")
     S18 = {lab: R[("sym", f, "r18", beta)]["S"] for f, lab in (("plane_jet", "plane jet"), ("round_jet", "round jet"), ("plane_wake", "plane wake"))}
     for nm, S in (("principle (R18)", S18), ("Result 52", S52)):
         emit(f"  {nm:16s} wake/plane jet {S['plane wake']/S['plane jet']:.2f}   round/plane jet {S['round jet']/S['plane jet']:.2f}")
 
-    emit(); emit("EDDY LENGTH SHAPE, plane jet and wake (lam = l/y_1/2): Result 52 / Result 18 at xi = 0.25, 0.5, 1, 1.5"
+    emit(); emit("EDDY LENGTH SHAPE, plane jet and wake (lam = l/y_1/2): Result 52 / Result 18's form at the same front, xi = 0.05, 0.1, 0.25, 0.5, 1, 1.5"
                  " (Result 24 measured / Result 18 in the plane jet: 0.43-0.53 core, 0.9-1.1 near the edges)")
     for f in ("plane_jet", "plane_wake", "round_jet"):
         w = R[("sym", f, "work", beta)]; xi = w["xi"]
-        rat = [float(np.interp(v, xi, w["lam"]) / max(np.interp(v, xi, w["lam_r18"]), 1e-12)) for v in (0.25, 0.5, 1.0, 1.5)]
+        rat = [float(np.interp(v, xi, w["lam"]) / max(np.interp(v, xi, w["lam_r18"]), 1e-12)) for v in (0.05, 0.1, 0.25, 0.5, 1.0, 1.5)]
         emit(f"  {f:11s} " + "  ".join(f"{v:.2f}" for v in rat) + f"   (front x01 = {w['x01']:.2f} y_1/2)")
     Path(__file__).with_suffix(".log").write_text("\n".join(lines) + "\n")

@@ -51,7 +51,7 @@ def nut_r52(y, u, conv, lamE, const=None):
         tau_o = tmax = 1e-30
     th = np.abs(tb) / tau_o
     d_o = Yv - y
-    D_out = 1 - np.exp(-d_o * np.sqrt(np.abs(tb)) / k["A"])
+    D_out = 1 - np.exp(-np.maximum(d_o, 0.0) * np.sqrt(np.abs(tb)) / k["A"])
     l_out = length(d_o, y / Yv, th, k["kappa"], k["p"], D_out)
     l = np.where(inner, l_in, np.where(y < Yv, l_out, 0.0))
     return l**2 * np.abs(S), dict(y0=y0, de=de, um=np.sqrt(tmax), W=max(de - y0, 1e-12))
@@ -139,13 +139,13 @@ def _history_update(y, u, uo, v, dx, nut_eq, qo, nut_cur, history):
 
 
 def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60, balance=True,
-          outer=None, alpha=None, history=None, r52_beta=None):
+          outer=None, alpha=None, history=None, r52_beta=None, ufloor=1e-6):
     """history: None (the principle, unchanged) or ('nu' | 'sigma', lam), Result 41.
     r52_beta (Result 52; None = unchanged): eddy viscosity from nut_r52 with lambda_E = beta v_E W/u_m,
     v_E = dQ/dx (Q = flux inside the 1% front), smoothed over about one y_1/2 of march."""
     n = len(y); u = u0.copy(); v = np.zeros(n)
     if r52_beta is not None:
-        lamE, Q_old, vE_s = 0.118 * edge(y, u, 0.01)[0], None, None
+        lamE, Q_old, vE_s, nstep, guard = 0.118 * edge(y, u, 0.01)[0], None, None, 0, False
     nut = nut_principle(y, u, np.zeros(n), const, outer=outer, alpha=alpha)
     for _ in range(30):
         nut = 0.5 * nut + 0.5 * nut_principle(y, u, nut, const, outer=outer, alpha=alpha)
@@ -161,7 +161,7 @@ def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60,
             up_ = u.copy()
             aw, ae = _diffusion(y, 1.0 + nut)
             cw, ce = _convection(v, y)
-            ux = np.maximum(uo, 1e-6 * um) / dx
+            ux = np.maximum(uo, ufloor * um) / dx
             di = ux + aw + ae + cw + ce
             lo = -(aw + cw); up = -(ae + ce)
             rhs = ux * uo
@@ -186,17 +186,21 @@ def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60,
         if r52_beta is not None:
             de = info["de"]; m = y < de
             Qn = float(np.trapezoid(np.append(u[m], np.interp(de, y, u)), np.append(y[m], de)))
+            nstep += 1
             if Q_old is not None:
                 raw = (Qn - Q_old) / dx
                 vE_s = raw if vE_s is None else vE_s + min(1.0, dx / yh) * (raw - vE_s)
-                lamE = max(r52_beta * vE_s * info["W"] / max(info["um"], 1e-30), 0.0)
+                if nstep > 50:      # numerical guard: no update during the start-up transient of the arbitrary
+                    lam_new = max(r52_beta * vE_s * info["W"] / max(info["um"], 1e-30), 0.0)
+                    guard = lam_new > 0.5 * info["W"]               # and lambda_E <= W/2 (reported)
+                    lamE = min(lam_new, 0.5 * info["W"])
             Q_old = Qn
         while ir < nrec and x >= xrec[ir]:
             yh, ym, um = edge(y, u, 0.5)
             tw = (u[1] - u[0]) / (y[1] - y[0])
             M = np.trapezoid(u**2, y)
-            hist.append(dict(x=x, yh=yh, ym=ym, um=um, cf=2 * tw / um**2, Rem=um * yh, M=M,
+            hist.append(dict(x=x, yh=yh, ym=ym, um=um, cf=2 * tw / um**2, Rem=um * yh, M=M, de=edge(y, u, 0.01)[0],
                              **({} if r52_beta is None else dict(lamE=lamE, vE_um=(vE_s or 0.0) / max(info["um"], 1e-30),
-                                                                 W=info["W"]))))
+                                                                 W=info["W"], guard=guard))))
             ir += 1
     return hist, dict(y=y, u=u, nut=nut)
