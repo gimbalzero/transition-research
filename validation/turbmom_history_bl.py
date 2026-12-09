@@ -31,7 +31,7 @@ Rule fixed before solving (nothing below is tuned; lam = 9.61 is Result 14's val
 
     python validation/turbmom_history_bl.py -> .log, .json
 """
-import json, sys
+import json, os, sys
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -50,6 +50,7 @@ VARIANTS = {
 }
 lines, out = [], {}
 P = lambda s: (print(s, flush=True), lines.append(s))
+DIAG = os.environ.get("HBL_DIAG", "0") == "1"
 
 # --- the BL update is Result 41's update -------------------------------------------------------
 rng = np.random.default_rng(0); yy = bl.make_grid(); uu = np.tanh(yy / 3e3); uo = np.tanh(yy / 2.9e3)
@@ -59,7 +60,6 @@ for k in ("sigma", "nu"):
     b = walljet._history_update(yy, uu, uo, vv, 300.0, ne, qo, ne, (k, LAM))
     P(f"check: bl.history_update == walljet._history_update ({k}): max diff {max(np.abs(a[0]-b[0]).max(), np.abs(a[1]-b[1]).max()):.1e}")
 
-# --- (a) ZPG -----------------------------------------------------------------------------------
 B = [p for p in load_all(include_bl=True) if p.geometry == "bl"]
 p0 = B[0]; ut = np.sqrt(p0.meta["cf"] / 2)
 y = bl.make_grid(); yp = y * ut
@@ -67,6 +67,37 @@ u0 = np.interp(yp, p0.yp, p0.U, right=p0.U[-1]) * ut; u0 /= u0[-1]
 nutd = -p0.uv / np.maximum(p0.meta["dUdy"], 1e-9); nutd[p0.eta > 1.3] = 0
 nut0 = np.interp(yp, p0.yp, np.maximum(nutd, 0), right=0)
 targets = [q.meta["Re_theta"] for q in B[1:]]
+
+if DIAG:
+    from scipy.optimize import brentq
+    q2 = [q for q in B if abs(q.meta["Re_theta"] - 2001) < 2][0]
+    err = lambda r, q: float(np.interp(q.meta["Re_theta"], r["Re_theta"], r["cf"]) / q.meta["cf"] - 1)
+    P("post-hoc diagnostics (ZPG, Result 14's station Re_theta 2001 only; not used for the verdict)")
+    P("(1) H-sigma on the principle P, C_f error at Re_theta 2001 / 4061 against lam:")
+    for lam in (0.0, 0.5, 1.0, 2.0, 4.0, 9.61):
+        v = dict(VARIANTS["P"]) if lam == 0 else dict(VARIANTS["HS"], history=("sigma", lam))
+        r = bl.march(u0, nut0, y, 4100, dx_frac=0.02, **v)
+        P(f"    lam {lam:5.2f}: {100*err(r, q2):+5.1f}% / {100*err(r, B[-1]):+5.1f}%")
+    P("(2) sigma-lam on Result 14's uncapped law that gives C_f error 0 at Re_theta 2001 (Result 14's nu_t lam = 9.61):")
+    f = lambda lam: err(bl.march(u0, nut0, y, 4100, dx_frac=0.02, closure="stress_length", closure_kw={},
+                                 history=("sigma", lam)), q2)
+    for lam in (9.61, 20.0, 40.0):
+        P(f"    lam {lam:5.2f}: {100*f(lam):+5.1f}%")
+    try:
+        ls = brentq(f, 9.61, 200.0, xtol=0.05)
+        r = bl.march(u0, nut0, y, 4100, dx_frac=0.02, closure="stress_length", closure_kw={}, history=("sigma", ls))
+        P(f"    -> lam_sigma = {ls:.1f} turnovers; then Re_theta 1007-4061: "
+          + " ".join(f"{100*err(r, q):+.1f}%" for q in B[1:]))
+    except ValueError as e:
+        P(f"    no root in [9.61, 200]: {e}")
+    P("(3) step check, HS (lam 9.61 on P): C_f error at Re_theta 1007 / 2001 / 4061")
+    for dxf in (0.04, 0.01):
+        r = bl.march(u0, nut0, y, 4100, dx_frac=dxf, **VARIANTS["HS"])
+        P(f"    dx_frac {dxf}: steps {len(r['x'])}, " + " / ".join(f"{100*err(r, q):+.2f}%" for q in (B[1], q2, B[-1])))
+    Path(__file__).with_name(Path(__file__).stem + "_diag.log").write_text("\n".join(lines) + "\n")
+    sys.exit(0)
+
+# --- (a) ZPG -----------------------------------------------------------------------------------
 
 
 def ratio_at(pr, d99, etas=(0.1, 0.3, 0.5, 0.7, 0.9)):

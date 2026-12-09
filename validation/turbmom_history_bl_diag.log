@@ -1,0 +1,18 @@
+check: bl.history_update == walljet._history_update (sigma): max diff 0.0e+00
+check: bl.history_update == walljet._history_update (nu): max diff 0.0e+00
+post-hoc diagnostics (ZPG, Result 14's station Re_theta 2001 only; not used for the verdict)
+(1) H-sigma on the principle P, C_f error at Re_theta 2001 / 4061 against lam:
+    lam  0.00:  -2.0% /  +1.4%
+    lam  0.50:  -2.8% /  +0.6%
+    lam  1.00:  -3.5% /  -0.1%
+    lam  2.00:  -4.6% /  -1.2%
+    lam  4.00:  -6.2% /  -2.9%
+    lam  9.61:  -9.2% /  -6.1%
+(2) sigma-lam on Result 14's uncapped law that gives C_f error 0 at Re_theta 2001 (Result 14's nu_t lam = 9.61):
+    lam  9.61:  +6.2%
+    lam 20.00:  +2.3%
+    lam 40.00:  -1.9%
+    -> lam_sigma = 29.3 turnovers; then Re_theta 1007-4061: +3.1% -0.2% -0.0% +0.9% +1.5% +2.0% +2.2% +2.7% +2.8%
+(3) step check, HS (lam 9.61 on P): C_f error at Re_theta 1007 / 2001 / 4061
+    dx_frac 0.04: steps 2612, -6.96% / -9.24% / -6.13%
+    dx_frac 0.01: steps 10446, -6.98% / -9.25% / -6.14%

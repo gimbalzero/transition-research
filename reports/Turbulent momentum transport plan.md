@@ -1354,6 +1354,73 @@ The ordering and every conclusion below hold at all three Re.
 - **Negative:** no history variant predicts the wake and the mixing layer at the same time. The best variant that keeps them (H-σ, λ = 1) leaves the plane jet +36% too fast. The variants that fix the jets lose the mixing layer by 22–31% and the wake by about 40%. The wake/jet ratio stays at 0.40–0.46. Advection-only history is therefore not the missing free-shear input, and the jet/wake split is still open.
 - **Not tested:** whether H-σ with λ = 9.61 also preserves Result 14's boundary-layer agreement, since Result 14 carried ν_t, not σ. Before H-σ is adopted for jets, it should be re-marched on the Schlatter–Örlü boundary layer.
 
+## Result 43 (negative): H-σ with λ = 9.61 does not keep the boundary layer; history is not one ingredient across boundary layers and jets
+
+**Question.** Result 41 found that a transported stress intensity σ (H-σ) predicts the plane jet, the round jet (with the frozen axis factor) and the wall-jet outer layer, with Result 14's λ = 9.61 and no new constants (post hoc). Result 14 carried ν_t, not σ. Does H-σ with λ = 9.61 also keep the boundary-layer agreement? If so, it would be one history ingredient for boundary layers and jets with no new constant.
+
+**Data.**
+- Zero pressure gradient: Schlatter–Örlü DNS (`data/bl_dns`), marched from Re_θ 677 and scored at the nine stations Re_θ 1007–4061, as in Results 9, 14 and 15.
+- Adverse pressure gradient: the five Bobke et al. (2017) cases (`data/apg_bl_dns`). Each is marched from x = 347 with the LES U_e(x) and scored at x = 600–2300, as in Result 15. These are held out.
+
+Script `validation/turbmom_history_bl.py`, with `.log` and `.json`. Post-hoc diagnostics are in `turbmom_history_bl_diag.log`. The code is a new `history=('sigma' | 'nu', λ)` option of `bl.march` for `closure="stress_length"`. Its update, `bl.history_update`, is Result 41's `walljet._history_update`, and the script checks that the two agree to the bit. The default (`history=None`) is unchanged and reproduces the scorecard's ZPG numbers exactly.
+
+**Rule fixed before solving** (commit ff53324).
+- **Equilibrium:** the working principle in the boundary layer, as in the scorecard: the capped stress length with κ 0.401, A 25.2, p 0.639, local-stress damping (s = ½) and the edge cap c = 1.118.
+- **H-σ:** u∂σ/∂x + v∂σ/∂y = (σ_eq − σ)/T, with σ_eq = ν_eq|∂u/∂y|, T = λ l_eq/√(σ + ν|∂u/∂y|), ν_t = l_eq√σ and **λ = 9.61** frozen. σ starts from the inflow's own −uv.
+- **Variants compared:**
+  - P: the local principle, no history;
+  - L14: Result 14's ν_t lag, on its own uncapped law;
+  - **HS: H-σ on P (the test);**
+  - HS14: H-σ on Result 14's uncapped law (diagnostic);
+  - HN: H-ν on P (diagnostic).
+- **Pass:**
+  - ZPG |C_f error| ≤ 5% at every station; and
+  - in every APG case, |error| ≤ 8% over x = 1500–2300, with a maximum no more than 3 points worse than P.
+- **Disclosure:** while checking the implementation, one H-σ ZPG march at dx 0.02 was run before the rule was committed. It gave the numbers in the table. The thresholds were drafted before that run and were not changed.
+
+**Zero pressure gradient** (C_f error at dx_frac 0.01; dx 0.02 and 0.04 change it by less than 0.05%):
+
+| Re_θ | 1007 | 1421 | 2001 | 2537 | 3032 | 3274 | 3626 | 3969 | 4061 | U+ RMS |
+|---|---|---|---|---|---|---|---|---|---|---|
+| P, local principle | −5.2% | −4.0% | −2.0% | −0.7% | +0.0% | +0.6% | +0.8% | +1.3% | +1.4% | 0.32–0.51 |
+| L14, Result 14's ν_t lag | −0.3% | −1.6% | +0.0% *cal* | +2.2% | +3.0% | +3.6% | +3.8% | +4.3% | +4.4% | 0.13–0.61 |
+| **HS, H-σ λ 9.61 on P** | **−7.0%** | **−9.8%** | **−9.3%** | **−8.2%** | **−7.5%** | **−7.0%** | **−6.7%** | **−6.2%** | **−6.1%** | 0.64–0.95 |
+| HS14, H-σ λ 9.61 on R14's law | +4.3% | +4.2% | +6.2% | +7.8% | +9.2% | +10.0% | +10.4% | +11.2% | +11.3% | 0.42–1.15 |
+| HN, H-ν λ 9.61 on P | −8.8% | −13.0% | −14.6% | −14.0% | −13.5% | −13.0% | −12.9% | −12.4% | −12.3% | 0.81–1.54 |
+
+Starting σ at σ_eq instead of at the inflow −uv changes HS only at Re_θ ≤ 1421, by up to 0.7 points.
+
+**Adverse pressure gradient** (C_f error, dx_frac 0.02; HS at 0.01 agrees to 0.1 points). Each cell gives x = 600, then the range over x = 1500–2300:
+
+| Case (β) | P | L14 | **HS** | HS14 | HN |
+|---|---|---|---|---|---|
+| b1n (β ≈ 1) | −14%; −2.2% to −4.7% | +4%; +20% to +21% | **−15%; −11.4% to −13.8%** | +21%; +33% to +34% | −22%; −24% to −26% |
+| b2n (β ≈ 2) | −16%; −0.5% to −1.9% | +6%; +38% to +43% | **−17%; −12.8% to −14.8%** | +27%; +55% to +61% | −27%; −31% to −35% |
+| m13n (β 1.6→0.8) | −15%; −3.4% to −4.1% | +10%; +22% to +27% | **−17%; −12.9% to −13.5%** | +32%; +35% to +40% | −27%; −26% to −27% |
+| m16n (β to 2.8) | −17%; +0.2% to −2.1% | +13%; +39% to +53% | **−19%; −13.6% to −14.1%** | +40%; +55% to +72% | −32%; −33% to −37% |
+| m18n (β to 4.5) | −17%; −1.0% to +6.5% | +11%; +53% to +82% | **−19%; −11.6% to −15.8%** | +37%; +70% to +111% | −31%; −40% to −50% |
+
+U+ RMS (y+ up to δ99) at x = 1500/2300 is 1.2–2.6 for P, mostly a log-region offset that P already has, and 2.1–4.2 for HS.
+
+**Rule check.** ZPG maximum |error| is 9.8% (limit 5%): **fail.** All five APG cases fail: HS maximum |error| is 13.5–15.8% over x = 1500–2300, against 1.9–6.5% for P. **Overall: fail.**
+
+**Where it fails.** HS fails in the outer layer, and its error is a uniform low bias, not a pressure-gradient effect.
+- In the ZPG layer, ν_t/ν_eq is 1.00 up to y/δ99 = 0.3, then 0.91 at 0.5, 0.70 at 0.7 and 0.26–0.33 at 0.9. This is the same at Re_θ 2001 and 4061.
+- The layer grows into fluid with σ = 0. With the edge cap, σ_eq at a fixed height rises downstream as δ grows, and σ needs about λ turnovers to catch up. So the outer eddy viscosity is 30–70% too low, and C_f is 6–10% low.
+- In the APG cases the same outer deficit (0.71–0.73 at y/δ99 = 0.7) comes with a 12–18% excess at y/δ99 = 0.3, where the stress was higher upstream. C_f is then 11–16% low in every case, with little dependence on β. The APG results add no new failure.
+
+**Post-hoc diagnostics** (ZPG only, Result 14's station Re_θ 2001; not used for the verdict):
+- **On the principle, any memory makes it worse.** H-σ on P gives −2.0, −2.8, −3.5, −4.6, −6.2 and −9.2% at Re_θ 2001 for λ = 0, 0.5, 1, 2, 4 and 9.61, worse at every step. The edge cap already accounts for what Result 14's lag compensated for (Result 15), so no λ > 0 helps.
+- **σ and ν_t need different λ in the boundary layer as well.** On Result 14's own uncapped law, H-σ reproduces Result 14's fit station only at **λ_σ = 29.3 turnovers**. It then gives −0.2% to +3.1% over Re_θ 1007–4061, slightly better than Result 14's ν_t lag. ν_t = l_eq√σ responds to the equilibrium length at once, and only √σ lags, so per turnover the σ memory is weaker than the ν_t memory. In the plane jet the ratio is λ_σ/λ_ν = 7.36/1.68 = 4.4; in the boundary layer it is 29.3/9.61 = 3.0. The match Result 41 noted ("7.4, close to the boundary layer's 9.6") compared a σ-λ with a ν_t-λ. Like for like, the σ memory the jets need (7.4) is a quarter of what the uncapped boundary layer needs (29), and the capped boundary layer wants none.
+
+**Verdict.**
+- **Negative, by the rule fixed before solving.** H-σ with λ = 9.61 does not keep the boundary-layer agreement. With the principle as the equilibrium, C_f is 6–10% low in the ZPG layer, against −5.2% to +1.4% without history. It is 11–16% low in all five held-out APG layers (x = 1500–2300), against −4.7% to +6.5%. The error is an outer-layer eddy-viscosity deficit, of the same size with or without the pressure gradient.
+- **H-σ with λ = 9.61 is therefore not a single history ingredient across boundary layers and jets.** In the boundary layer the edge cap already supplies the outer limit, and adding history only degrades it. In jets the same form helps (Result 41). On the uncapped law the σ memory needed is about 29 turnovers, not 7–10, so Result 41's apparent agreement in λ was a ν/σ mix-up.
+- **What survives.**
+  - The principle with the edge cap and no history remains the boundary-layer model (Result 15).
+  - Result 41's jet result stands as a jet-only, one-constant fit (λ_σ ≈ 7.4 on the plane jet).
+  - Adopting H-σ for jets would need it switched off in boundary layers, or a rule for when memory acts. That rule would be a new input, and none is proposed here.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
