@@ -1477,7 +1477,105 @@ No wake constant is fitted anywhere. Every new code path is a new function or op
 - **Variants and comparison:** the same variants as above. The comparison is the local S over 464–1093 and the stations' (U_e/U₀)² and (b/θ)², taken relative to the x/θ = 351 values.
 - **Criterion:** (a) is supported if H-σ with λ = 7.36 keeps S ≥ 0.077 over 464–1093, starting from the measured state.
 
-**Results.** Pending (to be filled in after the solves).
+**Results** (`validation/turbmom_wake.py`, log alongside). The initial boundary layer from the principle has Re_θ = 900, H = 1.468 and c_f = 0.0042. The measured values are 900, 1.46 and 0.0048; the trip was only 15 cm upstream.
+
+*(a) Started from the boundary layer at the trailing edge.* Table entries are (U_e/U₀)² / (b/θ)²:
+
+| x/θ | Measured | Result 18 | H-σ λ 1 | H-σ λ 7.36 | H-σ λ 9.61 |
+|---|---|---|---|---|---|
+| 123 | 46 / 62 | 201 / 205 | 194 / 228 | 108 / 128 | 100 / 119 |
+| 351 | 127 / 135 | 528 / 543 | 587 / 679 | 343 / 387 | 315 / 353 |
+| 750 | 278 / 267 | 896 / 941 | 1055 / 1225 | 670 / 753 | 617 / 690 |
+| 1093 | 410 / 380 | 1133 / 1205 | 1355 / 1578 | 905 / 1020 | 835 / 937 |
+
+The local S between the measured station pairs (351–464 / 464–750 / 750–1093), against peak τ/U₀² at x/θ ≈ 1064:
+
+| Variant | S at the measured stations | Similarity limit | τ_max/U₀² at x/θ 1064 |
+|---|---|---|---|
+| Measured | 0.079 / 0.085 / 0.085 | (self-similar) | 0.044 |
+| Result 18 | 0.279 / 0.231 / 0.188 | 0.070 | 0.078 |
+| H-σ λ 1 | 0.362 / 0.300 / 0.239 | 0.060 | 0.117 |
+| H-σ λ 7.36 (designated) | 0.235 / 0.211 / 0.184 | 0.047 | 0.095 |
+| H-σ λ 9.61 | 0.215 / 0.194 / 0.170 | 0.044 | 0.089 |
+
+*(a′) Started from the measured state at x/θ = 351* (amendment):
+
+| Variant | S at the measured stations | τ_max/U₀² at x/θ 464 / 750 / 1093 | (b/θ)² at 1093 (measured 380) |
+|---|---|---|---|
+| Result 18 | 0.222 / 0.123 / 0.089 | 0.063 / 0.043 / 0.040 | 533 |
+| H-σ λ 1 | 0.214 / 0.173 / 0.103 | 0.075 / 0.054 / 0.042 | 618 |
+| H-σ λ 7.36 | 0.189 / 0.185 / 0.133 | 0.069 / 0.060 / 0.050 | 665 |
+| H-σ λ 9.61 | 0.188 / 0.185 / 0.134 | 0.068 / 0.060 / 0.050 | 665 |
+
+**Numerics.**
+- The step and grid sizes do not matter: dx = 0.01 and 0.005 agree within 0.5%, and n = 500 and 800 within 0.4%. Momentum is conserved within 0.1%.
+- Started from its own similarity profile, the Result 18 march holds S = 0.073–0.075, against 0.0695, with τ/U₀² constant at 0.039. The march therefore sits about 7% above the similarity solver, which is consistent with the molecular viscosity at Re_θ = 1750 and with the finite deficit.
+- The marches started from the boundary layer approach their similarity values only slowly. At x/θ = 10⁶, S is 0.079 (Result 18; similarity 0.070), 0.071 (λ 1; 0.060), 0.059 (λ 7.36; 0.047) and 0.056 (λ 9.61; 0.044).
+- After allowing for the march's 7% offset, the H-σ marches are still 15–20% above their similarity values at 10⁶ θ. I did not resolve whether this is the low turbulent Reynolds number of the march (U₀y½/ν ≈ 800, against Re = 10⁴ in Result 41's seed) or an even slower relaxation. It does not affect the verdict, because every model value at the measured stations is 2–3 times the data.
+- **Sensitivity**, not used for the verdict: σ₀ × 0 / 1 / 4 gives S over 750–1093 = 0.185 / 0.183 / 0.181. The initial turbulence level is forgotten by x/θ ≈ 300. What persists is the mean-flow transient.
+- **B3 in the march** (information only): it collapses to S ≈ 0.004. The factor (σ/σ_max)^p, with σ_max at the old wall, kills the length everywhere else.
+
+*(b) B1, large-eddy equilibrium, from the data:*
+
+| | Plane jet (G&W) | Flat-plate wake (W&M, x/θ 1064) | Wake/jet |
+|---|---|---|---|
+| τ_max/ΔU² | 0.023 | 0.044 | 1.89 |
+| ν_T/(ΔU y½), R_T | 0.033, 30.5 | 0.062, 16.3 | 1.88 |
+| k_max/ΔU² (upper bound) | 0.088 | 0.150 | 1.71 |
+| τ/k | 0.27 | 0.29 | 1.10 |
+| C_L = ν_T/(y½√k_max) | 0.111 | 0.159 | **1.43** |
+
+*B2 and B3* (measured ranges as above; Result 41's H-σ fit in brackets):
+
+| Flow | B2: ν_t = κH√τ_max | B3: H-σ 7.36 with (σ/σ_max)^p |
+|---|---|---|
+| Plane jet | 0.502 (0.105) | 0.051 |
+| Round jet, q = 0.352 / 0 | 0.430 / 0.870 (0.102 / 0.132) | not run (gate) |
+| Plane wake | 0.149 (0.047) | 0.023 |
+| Mixing layer, r = 0 / 0.6 / 0.9 | 0.189 / 0.147 / 0.146 (0.044–0.047) | not run (gate) |
+| Wall jet (dx 0.005; y_m/y½) | 0.332, 0.036 (0.075, 0.114) | not run (gate) |
+| **Wake/plane jet** | **0.30** | **0.46** |
+
+B2's symmetric solves stopped at the 200-iteration cap without meeting the 10⁻⁵ test. On the plane jet the value moved by less than 0.1% between iterations 40 and 80, so the ratio is not in doubt. The B2 wall-jet march conserves momentum, but dx 0.01 and 0.005 differ by 11% (0.296 and 0.332).
+
+**What it shows.**
+- **The data contradict hypothesis (a) for this wake.** In Weygandt & Mehta's flat-plate wake, the peak stress τ/U₀² is constant at 0.044–0.047 from x/θ ≈ 440 to 1064, and the local S is 0.085 over two successive station pairs. That wake is in its self-similar state at the measured stations. Its spreading rate, 0.085, is the far-wake equilibrium of that body, not a transient on the way to the model's 0.047.
+- **The model is the one that is not self-similar at the stations.** From the trailing edge, every variant over-spreads in the near wake: (b/θ)² is 108–228 at x/θ = 123, against 62.
+  - The cause is Result 18's free-shear length, κH(edges) with the edges at c × the 1% point. Right after the trailing edge it gives eddies of size about 0.2 δ on the old wall line, where the shear is still that of the wall layer. The local ν_t is therefore enormous, and the inner wake fills almost at once. The measured inner wake takes about 25 θ to absorb the log layers (Ramaprian et al. 1982, as summarised by Weygandt & Mehta).
+  - The transient then decays only algebraically: S is 2–3× the data at x/θ 351–1093, and still 15–25% above the similarity value at x/θ = 10⁶.
+  - Memory (λ = 7.36 or 9.61) damps the near-wake overshoot but does not remove it. The initial turbulence level does not matter (σ₀ × 0 to × 4 changes S by 2%).
+- **From the measured state at x/θ = 351, the same problem appears in another form.**
+  - The measured profile is Gaussian, with its 1% point at ξ = 2.58. The model's self-consistent profile is compact, with its 1% point at ξ = 1.57.
+  - Result 18's edge, placed from the measured profile, therefore gives an eddy length 1.64 times its own and ν_t about 2.7 times its own. The march over-spreads (S ≈ 0.19–0.22 just after x/θ = 351) until the tail has been rebuilt.
+  - The local rule recovers fastest: S = 0.089 and τ/U₀² = 0.040 over 750–1093, close to the measured 0.085 and 0.044. But at x/θ 2000–10⁴ it settles at τ/U₀² = 0.039, its own 0.070 state, not at the measured 0.044.
+  - H-σ λ = 7.36 is still at S = 0.133 over 750–1093 and drifts toward its 0.047.
+- **On the amended criterion:** the λ = 7.36 march does keep "S ≥ 0.077", as literally written. But it does so at 1.6–2.4 times the measured value, and Result 18, which has no memory, does the same. So this is an overshoot of the mean profile, not the memory the hypothesis proposed.
+- **B1 (Townsend's large-eddy equilibrium) is not supported.**
+  - The wake's eddy viscosity relative to deficit × width is 1.88 times the jet's. Its turbulence intensity relative to the deficit, √k/ΔU, is 1.31 times the jet's, and τ/k is the same within 10% (0.27 and 0.29).
+  - The intensity thus carries about 43% of the difference on a log scale (ln 1.31/ln 1.88). The remaining factor of 1.43 is in C_L, a length or efficiency per unit intensity. Large-eddy equilibrium with a common C_L would need C_L within 15%.
+  - So the wake is both more intense relative to its deficit **and** more efficient per unit intensity.
+- **B2 and B3 fail, as declared in advance.** Using the region's peak stress velocity (B2) multiplies every rate by 1.4–6.6 and gives a wake/jet ratio of 0.30. Evaluating the stress factor with the carried, centreline-inclusive intensity (B3) gives 0.46. Neither comes near 0.7. Result 36's topology argument holds for these readings too.
+- **Trade-off for the other flows.** With defaults unchanged, the plane jet, round jet, mixing layer and wall jet keep their Result 41 values. B2 would break all of them, by +120% to +750%; B3 halves the plane jet. No new option is recommended.
+
+**Verdict. Negative on both hypotheses. Nothing was tuned on the wake.**
+- **(a) Falsified for the one wake with documented stations and a documented generator.** The measured flat-plate wake is self-similar from x/θ ≈ 450 at S = 0.085. Marched from a realistic trailing-edge state, the model is not: it over-spreads 2–3× at those stations, because of an edge-driven near-wake transient that persists far beyond 10³ θ. Its far limit (0.047 for the designated H-σ) is still 45% below the measured value. The generator dependence (0.072 strip, 0.085 plate, 0.103 airfoil) is therefore a set of distinct self-similar equilibria. This agrees with Moser, Rogers & Ewing's DNS and Ghosal & Rogers's LES of forced and unforced wakes, as described in the latter (open text; I did not extract their numbers). A local or advective closure has one equilibrium by construction.
+- **(b) B1 is falsified as stated, since C_L differs by 1.43×.** But it locates the effect. Relative to the jet, the wake carries about 1.3× more turbulence velocity per unit deficit and about 1.4× more transport per unit of that turbulence. Both are properties of its large-scale structure: Wygnanski et al. and Marasli et al. attribute the body dependence to coherent, generator-imprinted structures that add Reynolds stress. The principle has neither factor: it sees only geometry and stress shape, which are the same in a jet half and a wake half.
+- **The zero-constant readings B2 and B3 give 0.30 and 0.46** against the 0.7 criterion. Nothing changes in the defaults.
+- **New, and worth fixing independently:** Result 18's 1%-point edge makes the free-shear length depend strongly on the profile tail. A Gaussian tail moves the edge out by 64% compared with the model's compact self-consistent profile, and a marched near wake inherits a long algebraic transient from that. Any future free-shear rule tested by marching, rather than in similarity form, should use a tail-insensitive edge, for example one based on the half-width or the stress.
+
+**Papers I could not obtain** (paywalled, not openly hosted, or refused by the host):
+- Wygnanski, Champagne & Marasli (1986, JFM 168): only the two S values were available, through Hale et al. (2021).
+- Marasli, Champagne & Wygnanski (1989).
+- Sreenivasan (1981, AIAA J.).
+- Sreenivasan & Narasimha (1982, J. Fluids Eng.).
+- Narasimha & Prabhu (1972, JFM 54).
+- Townsend's (1956) cylinder far-wake stations: only the constant ν_T/(U₀b) = 0.032 was available, as quoted by Weygandt & Mehta.
+- Pot (1979, NLR TR-79063).
+- Ramaprian, Patel & Sastry (1982).
+- Moser, Rogers & Ewing (1998).
+- A 2022 JFM FENEP-wake paper: HTTP 403.
+
+The AGARD AR-345 chapter-6 set contains no far plane wake; its only wake is Cantwell & Coles's cylinder near wake (x/d ≤ 8, CMP10), which has no far-field stations.
 
 ## Next steps
 
