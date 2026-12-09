@@ -1,0 +1,17 @@
+# Cheng, Pullin, Samtaney & Luo (2023) JFM 955 A4, Table 1: plane Couette-Poiseuille flow with zero skin friction (ZSF)
+# on the bottom wall. Walls at y = +-h move at +-Uc; Re = sqrt(Re_c^2 + Re_M^2), Re_c = Uc h/nu, Re_M = M/(2 nu),
+# theta_c = atan(Re_M/Re_c) at which Re_tau,b = 0; Re_tau,t = u_tau,t h/nu on the top wall.
+# Re      method   Re_tau_t   theta_c_deg
+100      DNS      13.9       18.4
+300      DNS      23.9       18.4
+1000     DNS      89.8       33.5
+4000     DNS      304        36.0
+6000     DNS      433        36.7
+10000    WRLES    685        37.0
+20000    WRLES    1256       37.7
+1e5      WMLES    5.42e3     39.9
+1e6      WMLES    4.55e4     40.9
+1e7      WMLES    3.90e5     41.5
+1e8      WMLES    3.41e6     42.0
+1e9      WMLES    3.03e7     42.4
+1e10     WMLES    2.72e8     42.7
