@@ -34,7 +34,9 @@ def nut_principle(y, u, nut_prev, const=None, s=0.5, conv=None, outer=None, alph
       'region'  kappa_f (y - y0)(Ye - y)/(Ye - y0)      (alpha = kappa_f, default kappa)
       'cap'     min(principle, kappa W / 4)                (alpha = kappa_f rescales it)
       'uniform' alpha W                                  (default alpha = kappa / 4)
-      'stress'  kappa y (1 - y/Ye) (|tau| / max_outer |tau|)^p   (alpha = kappa_f)"""
+      'stress'  kappa y (1 - y/Ye) (|tau| / max_outer |tau|)^p   (alpha = kappa_f)
+      'maxstress' (Result 47 B2) the principle's l, but nu_t = l sqrt(max_outer |tau|) in the
+                outer region (the region's peak stress velocity instead of l |du/dy|)"""
     k = {**CONST, **(const or {})}
     S = np.gradient(u, y)
     tw = max(S[0], 1e-12); ut = np.sqrt(tw)
@@ -66,9 +68,14 @@ def nut_principle(y, u, nut_prev, const=None, s=0.5, conv=None, outer=None, alph
             t_out = np.where(out, tau, 0.0)
             lo = (k["kappa"] if alpha is None else alpha) * y * np.maximum(1 - y / Ye, 0) \
                 * (t_out / max(t_out.max(), 1e-30)) ** k["p"]
+        elif outer == "maxstress":
+            lo = l
         else:
             raise ValueError(outer)
         l = np.where(out, lo, np.where(y >= Ye, 0.0, l))
+        if outer == "maxstress":
+            tmax = max(float(np.where(out, tau, 0.0).max()), 1e-30) * tw
+            return np.where(out, l * np.sqrt(tmax), l**2 * np.abs(S))
     return l**2 * np.abs(S)
 
 
