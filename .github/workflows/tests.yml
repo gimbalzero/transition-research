@@ -2,7 +2,7 @@ name: tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, "claude/**"]
   pull_request:
 
 jobs:
@@ -28,3 +28,27 @@ jobs:
         run: python -m pip install --upgrade pip && python -m pip install numpy scipy sympy pytest
       - name: Test
         run: python -m pytest -q
+
+  # Re-run every turbmom validation script whose .py or .log changed and check it reproduces its .log.
+  verify-logs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: python -m pip install --upgrade pip && python -m pip install numpy scipy sympy matplotlib
+      - name: Verify changed logs
+        run: |
+          if [ "${GITHUB_REF_NAME}" = "main" ]; then
+            BASE="${{ github.event.before }}"
+            git cat-file -e "$BASE" 2>/dev/null || BASE=HEAD~1
+          else
+            BASE=origin/main
+          fi
+          python tools/verify_logs.py --changed "$BASE" --timeout 7200
