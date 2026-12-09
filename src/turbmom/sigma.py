@@ -22,6 +22,8 @@ Two drivers share every closure function:
               Picard-coupled, with remeshing that follows the layer.
 closure = "sigma" (the rule; C = 0 and no advection gives the principle), "principle" (local
 equilibrium, nu_t = l^2|S|) or "komega" (Wilcox 2006: cross-diffusion, stress limiter, f_beta).
+fe = dict(Ce=...) (Result 57, off by default) replaces l^2|S| in the 'principle' closure by the finite-eddy
+law nu_t = C_e l^2 u_e/(2s), s = l/kappa, u_e = 2 sqrt(3) x the r.m.s. of U over [y - s, y + s] (finite_eddy.py).
 closure = "carried" (Result 53) carries l with growth constant alpha; engulf=True (Result 54, off by
 default) adds engulfment: non-turbulent fluid inside the span l/kappa of a turbulent eddy takes the size
 of the largest such eddy at its turnover rate sqrt(sigma)/l (function engulf_terms()).
@@ -32,6 +34,7 @@ import numpy as np
 from scipy.linalg import solve_banded
 
 from .principle import CONST as _PC
+from . import finite_eddy as _FE
 
 CONST = dict(kappa=_PC["kappa"], A=_PC["A"], p=_PC["p"], q=0.352, c=_PC["c"])
 INF = np.inf
@@ -319,7 +322,7 @@ def komega_nut(k, w, S):
 # parallel (fully developed) flows
 # ------------------------------------------------------------------------------------------------
 def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters=200000, tol=1e-11,
-             cfl=0.5, split=None, sig0=None, const=None, verbose=False, alpha=None, engulf=False):
+             cfl=0.5, split=None, sig0=None, const=None, verbose=False, alpha=None, engulf=False, fe=None):
     """Fully developed flow, wall at y[0]; at y[-1] a symmetry plane / axis / free-slip surface
     (upper='symmetry') or a second wall (upper='wall').  tau: forcing-set total stress at the
     nodes (dimensional; sign as dU/dy).  r: radius at the nodes (axisymmetric), None planar.
@@ -355,13 +358,21 @@ def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters
     S = tau / nu
     bc_hi = "zero" if upper == "wall" else "flux"
     if closure == "principle":
+        kap = {**CONST, **(const or {})}["kappa"]
+        fe_hi = "wall" if upper == "wall" else "mirror"
+
+        def _nut(S):
+            if fe is None:
+                return l**2 * np.abs(S)
+            U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))])
+            return _FE.nut_fe(y, U, l, kap, fe, "wall", fe_hi)
         for it in range(iters):
-            nut = l**2 * np.abs(S)
+            nut = _nut(S)
             Sn = tau / (nu + nut)
             if np.max(np.abs(Sn - S)) < tol * np.max(np.abs(tau / nu)):
                 S = Sn; break
             S = 0.5 * S + 0.5 * Sn
-        nut = l**2 * np.abs(S); sig = nut * np.abs(S)
+        nut = _nut(S); sig = nut * np.abs(S)
     elif closure == "sigma":
         # start from the local equilibrium (the principle)
         S_ = tau / nu
@@ -480,7 +491,7 @@ def _scales(y, u, lower, U_lo, U_hi):
 def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, axisym=False,
           sig0=None, k0=None, w0=None, x0=0.0, dx_frac=0.02, dx_max=None, picard=50, ptol=1e-8,
           remesh=False, record_every=1, kinf=0.0, nutinf_rel=1e-3, const=None, record_x=None,
-          stop=None, verbose=False, umin_rel=1e-6, dx_fn=None, alpha=None, l0=None, engulf=False):
+          stop=None, verbose=False, umin_rel=1e-6, dx_fn=None, alpha=None, l0=None, engulf=False, fe=None):
     """March u (and sigma, or k-omega) from x0 to x_end.
     closure='carried' (Result 53): sigma and the carried length l (alpha; l0 initial length, default
     Result 50's length on u0).
@@ -496,6 +507,13 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
     pg = callable(U_hi)
     m = (y.copy() if axisym else np.ones(n))
     G = {}
+    fe_lo = {"wall": "wall", "symmetry": "mirror", "stream": "const"}[lower]
+
+    def nut_loc(u, l, S):
+        """principle closure: l^2|S|, or the finite-eddy law (Result 57) on the current profile"""
+        if fe is None:
+            return l**2 * np.abs(S)
+        return _FE.nut_fe(y, u, l, k_["kappa"], fe, fe_lo, "const")
 
     def geometry(u, uo, vv, dx, x_):
         """Length l on the current state.  The edges are taken from the previous station (uo) when it
@@ -537,7 +555,7 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
     nut = np.zeros(n)
     for _ in range(60):
         l, _e = geometry(u, None, v, 1.0, x0)
-        nut = 0.5 * nut + 0.5 * l**2 * np.abs(S)
+        nut = 0.5 * nut + 0.5 * nut_loc(u, l, S)
     sig = (nut * np.abs(S)).copy() if sig0 is None else np.asarray(sig0, float).copy()
     if closure == "komega":
         Uref = max(abs(Ue(x0)), abs(U_lo), np.max(np.abs(u)))
@@ -597,7 +615,7 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                 S[0] = 0.0
             l, _e = geometry(u, uo, v, dx, xn)
             if closure == "principle":
-                nn = l**2 * np.abs(S)
+                nn = nut_loc(u, l, S)
             elif closure == "sigma":
                 sig = sigma_step(y, m, so, l, S, C, (ux, cw, ce, ux * so), bc_s_lo, "zero")
                 nn = l * np.sqrt(sig)
@@ -718,7 +736,7 @@ def _shoot_f(kind, S, xi, N):
 
 def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3000, tol=1e-7,
                relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20,
-               engulf=False):
+               engulf=False, fe=None):
     """Self-similar plane_jet / round_jet / plane_wake.  closure 'principle' (local equilibrium,
     Result 18), 'sigma' (the rule; advect=False drops advection, a diagnostic) or 'komega'
     (Wilcox 2006; free-stream K, W in similarity units).  Returns S (= dy_1/2/dx for jets,
@@ -767,7 +785,7 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
         rb = np.clip(xi / xe, 0, 1) if j else 1.0
         Lam = length(np.full(n, INF), np.ones(n), np.full(n, INF), xe + xi, np.maximum(xe - xi, 0.0), 1.0, rb, const)
         if closure == "principle":
-            Nn = Lam**2 * np.abs(fp)
+            Nn = Lam**2 * np.abs(fp) if fe is None else _FE.nut_fe(xi, f, Lam, k_["kappa"], fe, "mirror", "const")
         elif closure == "sigma":
             if Sig is None:
                 Sig = (Lam * fp) ** 2
