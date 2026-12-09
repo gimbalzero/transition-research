@@ -1883,6 +1883,13 @@ u_m was chosen for that reason. It is also the natural turnover velocity of a fr
 - **Also reported:** S_wake/S_plane-jet (measured 0.71–0.98) and the round/plane ratio (0.82–1.0).
 - **Expectation, stated in advance:** jets entrain about as much per unit eddy velocity as the boundary layer (measured v_E/u_m about 0.38 for the plane jet, against 0.30 for the BL), and wakes about twice as much (about 0.71, Weygandt & Mehta). The edge condition therefore enlarges wake eddies more than jet eddies, which is the right direction. The jets' core excess (Result 24) can only be removed by the region-referenced stress factor.
 
+**Amendment, disclosed (committed before any free-shear result was taken).**
+- **What went wrong:** the first iterations of the plane-jet solve showed that the stress scale as declared ("stress at the point of largest mean shear") is degenerate in free regions. The stress factor makes l vanish on the zero-stress centre plane, so |∂U/∂y| ∝ ξ^(½−p) becomes singular there. The "largest shear" point then sits on the centre plane, where τ = 0, and the iterate for τ_o jumps between 0.02 and 0.9 τ_max.
+- **The change:** τ_o is now the stress at the point where **τ|∂U/∂y|** is largest, the region's mean-flow work rate.
+  - In every attached wall region this point is the wall, so τ_o = τ_w and every wall-flow reduction is unchanged.
+  - In free regions it is the production site.
+- **What had been seen:** only those transient iterates (S = 0.26–0.38, not converged) had been seen when the change was made. The declared form is kept as a reported variant (`tau_ref='shear'`).
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
