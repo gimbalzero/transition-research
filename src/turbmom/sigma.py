@@ -25,6 +25,11 @@ equilibrium, nu_t = l^2|S|) or "komega" (Wilcox 2006: cross-diffusion, stress li
 closure = "carried" (Result 53) carries l with growth constant alpha; engulf=True (Result 54, off by
 default) adds engulfment: non-turbulent fluid inside the span l/kappa of a turbulent eddy takes the size
 of the largest such eddy at its turnover rate sqrt(sigma)/l (function engulf_terms()).
+closure = "region" (Result 56; constant lam = Lambda) is local and has no transported quantity:
+    nu_t = min( l_w^2 |S| , Lambda W sqrt(tau_R) )
+l_w the principle's uncapped wall length of the owning wall (inf where no wall owns the point), tau_R the
+peak |tau| of the turbulent region and W its stress-weighted size (function region_scale()); tau is the
+forcing-set / momentum-balance stress. No edge is used.
 """
 from __future__ import annotations
 
@@ -189,6 +194,97 @@ def wall_length(dw, tauhat, dwplus, rw=1.0, const=None):
     return np.where(wall, lw, INF)
 
 
+# ------------------------------------------------------------------------------------------------
+# Result 56: region-size limit (option closure="region"; constant lam = Lambda)
+# ------------------------------------------------------------------------------------------------
+REGION_MIN = 0.01        # a zero-stress surface counts only if the region beyond it reaches 1% of tau_R
+
+
+def region_scale(y, tau, mirror=False, r=None):
+    """(W, tau_R) of the turbulent region from the stress tau at nodes y (whole domain; zero-stress
+    surfaces interior).  Planar: W = int|tau| dy / tau_R, doubled when the domain ends at a mirror plane
+    (symmetry plane, axis of a planar layer, free-slip surface).  Axisymmetric (r = radius at the nodes,
+    the domain spanning axis to edge or wall): W = sqrt(2 int|tau| r dr / tau_R), the radius of the
+    equivalent stress-weighted disc."""
+    a = np.abs(np.asarray(tau, float))
+    tR = float(a.max())
+    if tR <= 0.0:
+        return 0.0, 0.0
+    if r is None:
+        W = float(np.trapezoid(a, y)) / tR * (2.0 if mirror else 1.0)
+    else:
+        W = float(np.sqrt(2.0 * abs(np.trapezoid(a * np.asarray(r, float), y)) / tR))
+    return W, tR
+
+
+def wall_region_end(tau):
+    """Index of the last node owned by the wall at index 0: up to the first sign change of tau beyond which
+    the opposite-sign region reaches REGION_MIN of max|tau| (n-1 if none)."""
+    a = np.asarray(tau, float); n = len(a)
+    tR = float(np.abs(a).max())
+    s0 = np.sign(a[0]) if a[0] != 0 else 1.0
+    opp = np.where(np.sign(a) == -s0)[0]
+    for k in opp:
+        # region beyond k: until the sign returns to s0
+        back = np.where(np.sign(a[k:]) == s0)[0]
+        e = k + (back[0] if len(back) else n - k)
+        if np.abs(a[k:e]).max() >= REGION_MIN * tR:
+            return k - 1
+    return n - 1
+
+
+def region_nut(y, S, tau, nu, lam, lower, const=None, r=None, mirror=False, scale=None, tau_hat=None):
+    """Result 56 for thin layers: nu_t = min(l_w^2|S|, lam W sqrt(tau_R)); lower = 'wall' (wall at y[0],
+    owns its stress region), otherwise no wall (l_w = inf).  tau: the momentum-balance stress (ownership,
+    and W, tau_R unless scale = (W, tau_R) is given); tau_hat: the wall branch's stress factor (amendment 1:
+    the forcing-set stress tau_w + y dp/dx over tau_w in marched layers; default |tau|/tau_w)."""
+    W, tR = region_scale(y, tau, mirror=mirror, r=r) if scale is None else scale
+    cap = lam * W * np.sqrt(tR)
+    n = len(y)
+    if lower == "wall":
+        tw = max(abs(float(tau[0])), 1e-300)
+        j0 = wall_region_end(tau)
+        own = np.arange(n) <= j0
+        dw = np.where(own, y - y[0], INF)
+        th = np.abs(tau) / tw if tau_hat is None else np.maximum(np.asarray(tau_hat, float), 0.0)
+        lw = wall_length(dw, th, np.where(own, dw, 0.0) * np.sqrt(tw) / nu, 1.0, const)
+        nw = np.where(own, np.where(own, lw, 0.0) ** 2 * np.abs(S), INF)
+    else:
+        nw = np.full(n, INF)
+    return np.minimum(nw, cap), dict(W=W, tR=tR, cap=cap)
+
+
+def balance_stress(y, u, uo, v, dx, lower, tw=0.0, dpdx=0.0, m=None):
+    """Momentum-balance stress tau = (nu + nu_t) du/dy from the integrated thin-layer equation,
+    (1/m) d(m tau)/dy = u u_x + v u_y - U_e U_e': from the wall (tau = tw), the centre plane / axis
+    (tau = 0) or the low-speed free stream (tau = 0) at y[0]."""
+    conv = u * (u - uo) / dx + v * np.gradient(u, y) - dpdx
+    mm = np.ones(len(y)) if m is None else np.asarray(m, float)
+    I = np.concatenate([[0.0], np.cumsum(0.5 * (mm[1:] * conv[1:] + mm[:-1] * conv[:-1]) * np.diff(y))])
+    if lower == "wall":
+        return tw + I
+    if m is None:
+        return I
+    return np.where(mm > 0, I / np.maximum(mm, 1e-300), 0.0)
+
+
+def balance_stress_discrete(y, u, uo, ux, cw, ce, dpdx, tau0):
+    """Momentum-balance stress from the discrete thin-layer operator of march() (planar): with
+    conv_i = ux_i (u_i - uo_i) + cw_i (u_i - u_i-1) + ce_i (u_i - u_i+1) - dpdx, the face fluxes obey
+    F_i+1/2 = F_i-1/2 + vol_i conv_i exactly when the step has converged; F_1/2 = tau0 (wall stress, or 0
+    at a centre plane / low-speed free stream).  Returned at the nodes (mean of the adjacent faces)."""
+    n = len(y)
+    _, _, vol = fv(y, np.ones(n))
+    conv = ux * (u - uo) - dpdx
+    conv[1:-1] += cw[1:-1] * (u[1:-1] - u[:-2]) + ce[1:-1] * (u[1:-1] - u[2:])
+    F = tau0 + np.concatenate([[0.0], np.cumsum(vol[1:-1] * conv[1:-1])])     # faces 1/2 ... n-3/2
+    tau = np.empty(n)
+    tau[0] = tau0
+    tau[1:-1] = 0.5 * (F[:-1] + F[1:])
+    tau[-1] = F[-1]
+    return tau
+
+
 def drift_velocity(y, sig, l, C, mean="arithmetic", lower="flux"):
     """Node drift velocity v_s = F_sigma/sigma of the sigma flux F = -C l sqrt(sigma) dsigma/dy:
     face flux over the donor-node sigma (the conservative donor-cell form of the flux l*F of
@@ -319,7 +415,7 @@ def komega_nut(k, w, S):
 # parallel (fully developed) flows
 # ------------------------------------------------------------------------------------------------
 def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters=200000, tol=1e-11,
-             cfl=0.5, split=None, sig0=None, const=None, verbose=False, alpha=None, engulf=False):
+             cfl=0.5, split=None, sig0=None, const=None, verbose=False, alpha=None, engulf=False, lam=None):
     """Fully developed flow, wall at y[0]; at y[-1] a symmetry plane / axis / free-slip surface
     (upper='symmetry') or a second wall (upper='wall').  tau: forcing-set total stress at the
     nodes (dimensional; sign as dU/dy).  r: radius at the nodes (axisymmetric), None planar.
@@ -354,6 +450,23 @@ def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters
     l = length(dw, th, dwp, dw, INF, rw, rw, const)
     S = tau / nu
     bc_hi = "zero" if upper == "wall" else "flux"
+    if closure == "region":
+        # Result 56: the domain is the whole turbulent region (upper 'wall'), or half of it mirrored at a
+        # symmetry plane / free-slip surface; axisymmetric: the disc (equivalent radius)
+        if r is not None and upper == "wall":
+            raise ValueError("closure='region': annular two-wall regions are not implemented")
+        Wr, tRr = region_scale(y, tau, mirror=(upper != "wall"), r=r)
+        cap = lam * Wr * np.sqrt(tRr)
+        for it in range(iters):
+            nut = np.minimum(l**2 * np.abs(S), cap)
+            Sn = tau / (nu + nut)
+            if np.max(np.abs(Sn - S)) < tol * np.max(np.abs(tau / nu)):
+                S = Sn; break
+            S = 0.5 * S + 0.5 * Sn
+        nut = np.minimum(l**2 * np.abs(S), cap); sig = nut * np.abs(S)
+        U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))])
+        return dict(y=y, U=U, S=S, nut=nut, sigma=sig, l=l, j0=j0, iters=it + 1, sig_eq=(l * S) ** 2,
+                    W=Wr, tau_R=tRr, cap=cap, frac_capped=float(np.mean(l**2 * np.abs(S) > cap)))
     if closure == "principle":
         for it in range(iters):
             nut = l**2 * np.abs(S)
@@ -480,7 +593,7 @@ def _scales(y, u, lower, U_lo, U_hi):
 def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, axisym=False,
           sig0=None, k0=None, w0=None, x0=0.0, dx_frac=0.02, dx_max=None, picard=50, ptol=1e-8,
           remesh=False, record_every=1, kinf=0.0, nutinf_rel=1e-3, const=None, record_x=None,
-          stop=None, verbose=False, umin_rel=1e-6, dx_fn=None, alpha=None, l0=None, engulf=False):
+          stop=None, verbose=False, umin_rel=1e-6, dx_fn=None, alpha=None, l0=None, engulf=False, lam=None):
     """March u (and sigma, or k-omega) from x0 to x_end.
     closure='carried' (Result 53): sigma and the carried length l (alpha; l0 initial length, default
     Result 50's length on u0).
@@ -511,6 +624,7 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                 conv = u * (u - uo) / dx + vv * np.gradient(u, y) - (Ue(x_) * (Ue(x_) - Ue(x_ - dx)) / dx if pg else 0.0)
                 tb = tw + np.concatenate([[0.0], np.cumsum(0.5 * (conv[1:] + conv[:-1]) * np.diff(y))])
                 th = np.abs(tb) / tw
+                G["tb"] = tb
             dw = y - y[0]; dwp = dw * np.sqrt(tw) / nu
             bm = dw
             bp = (Yhi - y) if Yhi is not None else np.full(n, INF)
@@ -535,9 +649,19 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
     if lower == "symmetry":
         S[0] = 0.0
     nut = np.zeros(n)
+    RG = {}
+    rmirror = lower == "symmetry" and not axisym
+    rr = y if axisym else None
     for _ in range(60):
         l, _e = geometry(u, None, v, 1.0, x0)
         nut = 0.5 * nut + 0.5 * l**2 * np.abs(S)
+    if closure == "region":
+        # the stress used for W and tau_R is that of the previous station (lagged, like the edges: inside a
+        # step the balance stress has a gain ~ 1/dx).  Start-up only: the turbulent initial state
+        # used by every closure (the principle's equilibrium on u0, tau_hat = 1), tau = (nu + nu_t) S
+        tb_lag = (nu + nut) * S
+        nut, RG = region_nut(y, S, tb_lag, nu, lam, lower, const, rr, rmirror,
+                             tau_hat=(np.ones(n) if lower == "wall" else None))
     sig = (nut * np.abs(S)).copy() if sig0 is None else np.asarray(sig0, float).copy()
     if closure == "komega":
         Uref = max(abs(Ue(x0)), abs(U_lo), np.max(np.abs(u)))
@@ -598,6 +722,17 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
             l, _e = geometry(u, uo, v, dx, xn)
             if closure == "principle":
                 nn = l**2 * np.abs(S)
+            elif closure == "region":
+                # ownership and tau_hat from the in-step balance stress (the principle's own, geometry());
+                # W and tau_R from the previous station's discrete balance stress
+                # amendment 1: the wall branch's tau_hat is the forcing-set stress tau_w + y dp/dx (a balance
+                # stress there equals the solution's own flux, which makes tau_hat^p anti-diffusive);
+                # ownership, W and tau_R from the previous station's discrete momentum-balance stress
+                th_f = None
+                if lower == "wall":
+                    tw_ = max(nu * (u[1] - u[0]) / (y[1] - y[0]), 1e-300)
+                    th_f = (tw_ - dpdx * (y - y[0])) / tw_
+                nn, RG = region_nut(y, S, tb_lag, nu, lam, lower, const, rr, rmirror, tau_hat=th_f)
             elif closure == "sigma":
                 sig = sigma_step(y, m, so, l, S, C, (ux, cw, ce, ux * so), bc_s_lo, "zero")
                 nn = l * np.sqrt(sig)
@@ -622,6 +757,12 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
             nut = 0.5 * nut + 0.5 * nn
             if np.max(np.abs(u - up_)) < ptol * max(np.max(np.abs(u)), 1e-300):
                 break
+        if closure == "region":
+            tw_ = nu * (u[1] - u[0]) / (y[1] - y[0]) if lower == "wall" else 0.0
+            if axisym:
+                tb_lag = balance_stress(y, u, uo, v, dx, lower, tw_, dpdx, y)
+            else:
+                tb_lag = balance_stress_discrete(y, u, uo, ux, cw, ce, dpdx, tw_)
         dudx = (u - uo) / dx
         if axisym:
             rv = -np.concatenate([[0.0], np.cumsum(0.5 * (y[1:] * dudx[1:] + y[:-1] * dudx[:-1]) * np.diff(y))])
@@ -636,6 +777,8 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                        tw=(nu * (u[1] - u[0]) / (y[1] - y[0]) if lower == "wall" else np.nan),
                        ue=ue_n, sig0=float(sig[0]), nut0=float(nut[0]),
                        theta=float(np.trapezoid(u / ue_n * (1 - u / ue_n), y)) if lower == "wall" and ue_n else np.nan)
+            if closure == "region":
+                rec.update(W=RG.get("W", np.nan), tR=RG.get("tR", np.nan), cap=RG.get("cap", np.nan))
             hist.append(rec)
             if verbose and step % 50 == 0:
                 print(step, x, rec)
@@ -664,6 +807,8 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                 u = fill(u, ue_n) if lower != "stream" else np.interp(ynew, y, u, left=U_lo, right=ue_n)
                 v = np.interp(ynew, y, v, left=v[0], right=v[-1])
                 sig = fill(sig, 0.0); nut = fill(nut, 0.0)
+                if closure == "region":
+                    tb_lag = np.interp(ynew, y, tb_lag, left=tb_lag[0], right=tb_lag[-1])
                 if closure == "carried":
                     lc = fill(lc, 0.0)
                 if closure == "komega":
@@ -718,7 +863,7 @@ def _shoot_f(kind, S, xi, N):
 
 def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3000, tol=1e-7,
                relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20,
-               engulf=False):
+               engulf=False, lam=None):
     """Self-similar plane_jet / round_jet / plane_wake.  closure 'principle' (local equilibrium,
     Result 18), 'sigma' (the rule; advect=False drops advection, a diagnostic) or 'komega'
     (Wilcox 2006; free-stream K, W in similarity units).  Returns S (= dy_1/2/dx for jets,
@@ -768,6 +913,10 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
         Lam = length(np.full(n, INF), np.ones(n), np.full(n, INF), xe + xi, np.maximum(xe - xi, 0.0), 1.0, rb, const)
         if closure == "principle":
             Nn = Lam**2 * np.abs(fp)
+        elif closure == "region":
+            # Result 56: no wall, N = Lambda W sqrt(tau_R) uniform; stress = S w (U_s^2 units)
+            Wr, tRr = region_scale(xi, S * w, mirror=(j == 0), r=(xi if j else None))
+            Nn = np.full(n, lam * Wr * np.sqrt(tRr))
         elif closure == "sigma":
             if Sig is None:
                 Sig = (Lam * fp) ** 2
@@ -844,6 +993,8 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
         out["Sig"] = Sig; out["Sig_eq"] = (Lam * fp) ** 2
     if closure == "carried":
         out["Sig"] = Sig; out["Lam"] = Lc; out["fp"] = fp
+    if closure == "region":
+        out["W"] = Wr; out["tau_R"] = tRr
     if closure == "komega":
         out.update(K=K, W=W)
     return out
