@@ -2035,6 +2035,188 @@ The spread is a factor 2.2, and it does not follow wall versus free. The largest
 - Naqavi, Tyacke & Tucker (2018): wall-jet DNS profiles.
 - Lee & Moser channel Re_τ 5200: the host is blocked by this environment's proxy.
 
+## Result 52: walls and turbulent edges as one kind of boundary (one elliptic length rule for wall flows, jets and wakes)
+
+**Question.** The principle treats walls specially: the eddy length grows from the wall that owns it, and the stress factor τ^p is taken relative to that wall's stress. Free shear gets a separate edge cap at c × the 1% point (Result 18). Are walls and turbulent/non-turbulent interfaces (TNTIs) two kinds of the same boundary of an eddy-bearing region, with zero-stress surfaces separating regions? Can one geometric rule, with the stress factor taken relative to the region's own stress scale, reduce to the principle in channel, pipe, Couette and boundary layers and also predict the plane jet, round jet, plane wake, mixing layer and wall jet, with one code path and one constant set? In particular, does an edge condition set by entrainment carry the one input that tells a wake half from a jet half: the velocity of the outer irrotational fluid relative to the interface?
+
+### Data
+
+- **Wall flows (DNS, as in the scorecard):** channel Re_τ 180–4179, open channel 181–6010, pipe 496–12055, Couette 170–1975. Channel Re_τ 5200 (Lee & Moser) is not in `data/`, because its host is blocked by the proxy; the identity shown below holds there too.
+- **Boundary layers:** the Schlatter–Örlü zero-pressure-gradient boundary layer (Re_θ 1007–4061), and the five Bobke et al. (2017) adverse-pressure-gradient layers, held out.
+- **Free shear, measured spreading rates (Results 18, 36, 41):**
+  - plane jet 0.10–0.11;
+  - round jet 0.086–0.102;
+  - plane wake 0.07–0.10 (body-dependent; the range set for this test);
+  - mixing layer 0.06–0.11;
+  - wall jet 0.073–0.081, with y_m/y½ 0.13–0.17;
+  - entrainment ratios v_E/u_m from data, for the expectation only: plane jet ≈ 0.38 (Gutmark & Wygnanski), flat-plate wake ≈ 0.71 (Weygandt & Mehta), estimated from the measured S and peak stress.
+- **Script:** `validation/turbmom_unify_boundary.py`, log alongside. Code: `src/turbmom/unify.py` (new), plus options `r52_beta`/`track_entrainment` of `bl.march` and `r52_beta`/`ufloor` of `walljet.march`. Every default is unchanged.
+
+### Rule fixed before solving (this subsection was committed before any free-shear case was solved with it)
+
+**Regions and boundaries.**
+- The eddy-bearing region Ω is bounded by **walls** (stressed no-slip surfaces) and **TNTIs**. A TNTI's front y_f is its 1% point, the δ99 analogue: the point where the velocity difference from the outer stream has fallen to 1% of the region's difference.
+- **Zero-stress surfaces** split Ω into stress regions. These include channel centrelines, free-slip surfaces, frictionless walls, jet and wake centre planes, and the wall jet's y0. A zero-stress surface is not a boundary for the length, so eddies cross it. It decides ownership, and the stress factor vanishes on it.
+- **Ownership:** a stress region that touches a stressed wall is owned by that wall. A stress region in a two-wall flow with no zero-stress surface (Couette) is split at mid-gap, as now. A free stress region is owned by its nearest TNTI.
+
+**Boundary condition: one statement for both kinds of boundary.** Each boundary sits at a *virtual* position displaced outward by an extrapolation length λ_b, set by the normal velocity of fluid through it relative to the boundary:
+
+    λ_b = β · v_b · W / u_m
+
+- v_b is the normal velocity of the fluid relative to the boundary: v_E = U_e dy_f/dx − V_e, positive into Ω. This is the entrainment velocity, and it is frame-independent. It is where the outer fluid's velocity relative to the interface enters. For a jet in still fluid, U_e = 0 and v_E = −V_e (inflow). For a wake, V_e ≈ 0 and v_E = U_∞ dy_f/dx (the interface advances into fluid that streams along it).
+- W is the width of the stress region normal to that boundary, and u_m = √τ_max is the region's peak stress velocity. W/u_m is the region's turnover time.
+- **Wall:** v = 0, so λ = 0, and the wall is a Dirichlet boundary (l → 0, with viscous damping), exactly as now.
+- **TNTI:** finite λ_E, so the eddy length at the front stays finite instead of vanishing there.
+
+In words: the eddies at a TNTI reach β times as far beyond the front as the depth of fluid the front entrains during one turnover of its region.
+
+**Elliptic length (harmonic-measure form).**
+
+    l = κ · D · (r/r_o)^q · d_o · min( τ̂^p , ω )
+
+- d_o is the distance to the owning boundary's virtual position. r/r_o is the radius at the eddy over the radius of that virtual position (axisymmetric flows only, as the pipe's factor). D = 1 − exp(−d_o⁺ √τ̂/A) is the existing damping in local-stress units; it tends to 1 away from walls and at infinite Re.
+- **ω is the solution of Laplace's equation** ∇²ω = 0 over Ω, with:
+  - ω = 1 on the owner;
+  - ω = 0 at the virtual position of every other TNTI, and of every wall when the point is owned by a TNTI;
+  - ∂ω/∂n = 0 on walls that do not own the point when the owner is a wall (Result 32: one wall's eddies do not see another wall);
+  - zero-stress surfaces are interior, not boundaries.
+
+  In one dimension, d_o ω is the harmonic length H = d₁d₂/(d₁+d₂) between the owner and the opposite bounding surface, and ω ≡ 1 when the opposite side is another wall or there is none.
+- **Stress factor relative to the region's own scale:** τ̂ = |τ|/τ_o, where τ_o is the stress at the point of the stress region where the mean shear is largest, i.e. its production site. In every attached wall region the mean shear is largest at the wall, so τ_o = τ_w exactly, the existing definition. In a free region τ_o is the stress at its maximum-shear point, close to its peak stress. τ is the momentum-balance (forcing-set) stress, as now.
+- ν_t = l²|∂U/∂y|.
+
+**What reduces exactly, by construction.**
+- **Channel, pipe, open channel, Couette, Couette–Poiseuille and annuli:** there is no TNTI, so ω ≡ 1, τ_o = τ_w and d_o = y. This is the principle bit for bit.
+- **Boundary layer:** owner = wall, ω = 1 − y/(δ99 + λ_E). This is the existing cap with c replaced by c_eff = 1 + β v_E/u_m (W = δ99). The rule is the principle exactly where c_eff = 1.118, and departs from it only as far as v_E/u_m varies.
+
+**The one constant.** β replaces c, so the count of constants does not change: κ, A, p (channel), q (one pipe case), β.
+- **Designated case, declared now:** the zero-pressure-gradient boundary layer at Re_θ 2001, the station that fixed c. β is set so that λ_E = 0.118 δ99 there, using the principle's own marched solution (v_E = dQ/dx, Q = ∫₀^δ99 u dy; u_m = √τ_max), averaged over Re_θ 1800–2200.
+- Every free-shear flow is therefore predicted with **zero** constants fitted on free shear.
+
+**Disclosed design checks (wall flows only, made before this rule was written).** On the principle's own marched boundary layers:
+- v_E/u_τ = 0.30 ± 0.01 over zero-pressure-gradient Re_θ 960–3660;
+- in the adverse-gradient layers (b1n, b2n, m18n) it is 0.46–0.83 with u_τ, but 0.36–0.45 with u_m = √τ_max.
+
+u_m was chosen for that reason. It is also the natural turnover velocity of a free region. No free-shear case was solved before this rule was committed.
+
+**How each flow is solved (all with `src/turbmom/unify.py`, one length function).**
+- **Similarity form, infinite Re:** plane jet, round jet, plane wake (small deficit), mixing layer (r = 0, 0.6, 0.9). v_E is exact from the similarity kinematics:
+  - plane jet: U_c S F(ξ_f)/2;
+  - round jet: U_c S G(ξ_f)/ξ_f;
+  - wake: U_s S ξ_f;
+  - mixing layer: |F(η_f)| on each side, with ψ = xF and F = 0 on the dividing streamline.
+- **Marched:**
+  - **ZPG boundary layer:** from Re_θ 677, as in the scorecard.
+  - **Five Bobke APG layers:** from x = 347, scored at x = 600–2300, as in Result 15.
+  - **Wall jet:** as in Result 18, dx = 0.01 and 0.005 y½. Its inner region is owned by the wall, and the outer region (above y0) by the TNTI.
+  - In the marches, v_E = dQ/dx is taken from the solution and smoothed over about one δ of march.
+
+**Scorecard and pass criteria (declared).**
+- **Wall flows:** within 1% of the principle in C_f, every station.
+- **Free shear:** inside the measured ranges:
+  - plane jet 0.10–0.11;
+  - round jet 0.086–0.102;
+  - plane wake 0.07–0.10;
+  - mixing layer 0.06–0.11 (Pope's S);
+  - wall jet 0.073–0.081, with y_m/y½ 0.13–0.17.
+- **Also reported:** S_wake/S_plane-jet (measured 0.71–0.98) and the round/plane ratio (0.82–1.0).
+- **Expectation, stated in advance:** jets entrain about as much per unit eddy velocity as the boundary layer (measured v_E/u_m about 0.38 for the plane jet, against 0.30 for the BL), and wakes about twice as much (about 0.71, Weygandt & Mehta). The edge condition therefore enlarges wake eddies more than jet eddies, which is the right direction. The jets' core excess (Result 24) can only be removed by the region-referenced stress factor.
+
+**Amendment, disclosed (committed before any free-shear result was taken).**
+- **What went wrong:** the first iterations of the plane-jet solve showed that the stress scale as declared ("stress at the point of largest mean shear") is degenerate in free regions. The stress factor makes l vanish on the zero-stress centre plane, so |∂U/∂y| ∝ ξ^(½−p) becomes singular there. The "largest shear" point then sits on the centre plane, where τ = 0, and the iterate for τ_o jumps between 0.02 and 0.9 τ_max.
+- **The change:** τ_o is now the stress at the point where **τ|∂U/∂y|** is largest, the region's mean-flow work rate.
+  - In every attached wall region this point is the wall, so τ_o = τ_w and every wall-flow reduction is unchanged.
+  - In free regions it is the production site.
+- **What had been seen:** only those transient iterates (S = 0.26–0.38, not converged) had been seen when the change was made. The declared form is kept as a reported variant (`tau_ref='shear'`).
+
+### Unified table (constants κ 0.401, A 25.2, p 0.639, q 0.352, β = 0.3906)
+
+**Designated case.** On the principle's own zero-pressure-gradient march, v_E/u_m = 0.302 over Re_θ 1800–2200 (0.300 mean over Re_θ 950–4000, with step-to-step scatter of ±0.04 from the discrete δ99). β = 0.118/0.302 = 0.3906.
+
+**Unified scorecard.** Same constants and the same length function in every row. "Principle" is the current principle on the same code path (Result 18 for free shear). Free-shear errors are measured outside the measured range.
+
+| Flow | Principle | Result 52 | Result 52 vs principle |
+|---|---|---|---|
+| Channel Re_τ 180 / 550–4179 (drag) | +10.3% / −1.7% to +0.6% | identical | 0 (max 4×10⁻¹⁶) |
+| Open channel 181–6010 | +0.4% to +3.5% | identical | 0 |
+| Pipe 496–12055 | +0.1% to +1.9% | identical | 0 |
+| Couette 170–1975 | −2.7% to −7.0% | identical | 0 |
+| ZPG boundary layer, Re_θ 1007–4061 (C_f) | −5.2% to +1.4% | −5.6% to +1.1% | −0.42% to +0.03% (c_eff 1.097–1.124) |
+| APG b1n (x = 1500–2300) | −2.2% to −4.7% | −0.9% to +0.6% | +2.9% to +4.0% |
+| APG b2n | −0.5% to −1.9% | +5.0% to +5.8% | +5.7% to +7.3% |
+| APG m13n | −3.4% to −4.1% | −1.5% to +0.4% | +2.8% to +4.5% |
+| APG m16n | +0.2% to −2.1% | +3.6% to +8.5% | +5.8% to +8.3% |
+| APG m18n | −1.0% to +6.5% | +7.3% to +18.6% | +8.4% to +12.0% |
+| Plane jet, S | 0.181 (+65%) | **0.105 (in range)** | |
+| Round jet, S (with the pipe's q) | 0.124 (+22%) | 0.053 (−38%) | |
+| Plane wake, S | 0.0696 (−1%) | 0.0663 (−5%) | |
+| Mixing layer r = 0 / 0.6 / 0.9 | 0.071 / 0.066 / 0.066 (in range) | 0.063 / 0.071 / 0.072 (in range) | |
+| Wall jet, S (march with the shelf removed, see below) | 0.071 (−2%), y_m/y½ 0.115–0.118 | 0.065–0.075 (−11% to 0%; not step-converged), y_m/y½ 0.111–0.127 | |
+| Wake/plane jet (measured 0.71–0.98) | 0.38 | **0.63** | |
+| Round/plane jet (measured 0.82–1.0) | 0.68 | 0.51 | |
+
+**APG, full march** (C_f error vs LES at x = 600 / 900 / 1200 / 1500 / 1800 / 2100 / 2300). c_eff rises to 1.14–1.21 because v_E/u_m is 0.36–0.45 under an adverse gradient, against 0.30 at zero gradient.
+
+| Case | Principle | Result 52 |
+|---|---|---|
+| b1n | −13.7 / −8.9 / −6.2 / −4.7 / −3.3 / −2.8 / −2.2 | −11.8 / −5.1 / −2.1 / −0.9 / +0.2 / +0.3 / +0.6 |
+| b2n | −15.9 / −9.3 / −6.0 / −1.9 / −1.0 / −1.2 / −0.5 | −13.1 / −3.0 / +1.2 / +5.3 / +5.8 / +5.0 / +5.1 |
+| m13n | −15.2 / −7.3 / −4.9 / −4.0 / −3.8 / −3.4 / −4.1 | −12.0 / −2.1 / 0.0 / +0.4 / −0.2 / −0.2 / −1.5 |
+| m16n | −17.0 / −7.5 / −1.2 / +0.2 / −0.1 / −0.7 / −2.1 | −12.8 / +0.8 / +7.7 / +8.5 / +7.4 / +5.9 / +3.6 |
+| m18n | −16.8 / −6.6 / +4.8 / +5.9 / +6.5 / +6.3 / −1.0 | −13.1 / +3.3 / +17.4 / +18.6 / +18.2 / +16.7 / +7.3 |
+
+**Free-shear internals** (λ_E/W, v_E/u_m, and τ_o/τ_max with ξ* its position):
+
+| Flow | λ_E/W | v_E/u_m | τ_o/τ_max (ξ*) |
+|---|---|---|---|
+| Plane jet | 0.124 | 0.318 | 0.91 (1.00) |
+| Round jet | 0.076 | 0.194 | 0.83 (1.40) |
+| Wake | 0.208 | 0.533 | 0.95 (1.04) |
+| Mixing layer r = 0.6 (high / low side) | 0.161 / 0.135 | 0.41 / 0.35 | – |
+
+- The jets entrain like the boundary layer: v_E/u_m is 0.32 against 0.30, so their edges sit where Result 18 put them (λ_E/W 0.124 against 0.118).
+- The wake entrains 1.8 times as much per unit eddy velocity (0.53; measured about 0.71), so its virtual edge sits 21% beyond its front.
+- The eddy length relative to Result 18's form at the same front is 0.51 / 0.76 / 1.01 / 1.01 / 1.01 at ξ = 0.05 / 0.1 / 0.25 / 0.5 / 1 in the plane jet, and 0.48 / 0.73 / 1.08 / 1.10 / 1.17 in the wake.
+
+**Numerics.**
+- The plane jet and the mixing layers converged: relative S change below 10⁻⁶ in the jet, pseudo-time residual below 10⁻⁹ in the mixing layers.
+- The wake met the S test (spread 5×10⁻⁶ over the last 10 iterates), but not the 10⁻⁶ test on the stress-scale iterate.
+- **The round jet did not converge:** S cycles with a 1.7% spread over the last iterates. Its maximum-work point jumps between the inner and outer shear peaks (ξ* = 0.95 and 1.40 in the two runs). Its −38% is therefore uncertain by about ±2%, which changes nothing.
+- The wall-jet R52 march is not step-converged: dx = 0.01 gives 0.075 and dx = 0.005 gives 0.065. The principle's march is step-converged (0.0714 at both steps).
+
+**As declared, before the amendment** (τ_o at the largest shear):
+- plane jet 0.227 (+107%), round jet 0.115 (+13%), wake 0.145 (+45%), mixing layer 0.148 (+35%);
+- none converged (S cycles 1–4%).
+
+The degenerate τ_o → 0 switches the stress factor off, which leaves Result 18 with entrainment-widened edges. This confirms the amendment was needed, and also that the edge condition alone over-spreads every free flow.
+
+**Found on the way (pre-existing, affects earlier results): the wall-jet march of Results 18, 36 and 41 runs away.**
+- **Cause:** with the inertia floor u ≥ 10⁻⁶ U_m, the start-up adjustment produces outward v in quiescent fluid that has no streamwise inertia. Upwind convection then lays a 2% velocity shelf out to y ≈ 2×10⁶ within the first 0.1 y½.
+- **Effect:** the 1% front sits on the shelf (δ_e/y½ = 40–50 instead of about 2.5), so the principle's edge cap is effectively at infinity.
+- **With the floor at 10⁻² U_m:** the shelf disappears (δ_e/y½ = 2.7). The principle's wall jet then gives S = 0.0714 (−2%, step-converged) with y_m/y½ = 0.115–0.118, against 0.0969 (+20%) and 0.094 before.
+- **Consequence:** the wall-jet failures reported in Results 18, 36 and 41 ("+19% to +31%", "y_m too low") were largely this numerical artefact, not the closure. All wall-jet rows above use the shelf-free march; the old-march rows are in the log.
+
+### Verdict
+
+**Mixed: partly positive, and the rule fails two of its declared requirements.**
+
+**Positive, with one constant that replaces c:**
+- One length function, one constant set and one code path give channel, pipe, open channel and Couette exactly. The ZPG boundary layer is within 0.42% of the principle.
+- The plane jet moves from +65% to inside its range (0.105), with nothing fitted on free shear.
+- The mixing layer stays in range at r = 0, 0.6 and 0.9.
+- The wake/jet ratio, fixed at 0.37–0.46 by every earlier rule (Results 36, 41, 47), rises to 0.63. This is the first time it has moved materially.
+- The mechanism is the one hypothesised. The jets entrain like the boundary layer and keep its edge. The wake's interface advances into fluid that streams along it, which gives 1.8 times the entrainment per unit eddy velocity and an edge 21% further out. So the outer fluid's velocity relative to the interface does enter through v_E, as a definable, frame-independent input, and it does separate wakes from jets in the right direction.
+
+**Failures (honest; no switch added):**
+- **Adverse-gradient boundary layers: the 1% reduction requirement is not met.** C_f rises 3–12% above the principle (c_eff 1.14–1.21). The entrainment number v_E/u_m is not a constant of the boundary layer: it is 0.30 at zero gradient and 0.36–0.45 under adverse gradient, while Result 15's a-priori data say the outer cap in η is unchanged by the gradient. The rule improves b1n and m13n against the LES (within ±1.5% downstream) but worsens b2n, m16n and m18n (to +5%, +9% and +19%). An entrainment-set edge is therefore not a fixed c in the boundary layer, and the data favour a fixed c.
+- **Round jet: −38%** (Result 18: +22%). The region-referenced stress factor removes the core eddies near the axis, as in the plane jet. The round jet entrains less per unit eddy velocity (0.19), and the pipe's axis factor still applies, so it ends far too slow. The round/plane ratio, 0.51, is worse than Result 18's 0.68. Without the axis factor it would rise, but q is part of the one constant set.
+- **Plane wake: −5% below 0.07.** The edge gain (+21%) is outweighed by the stress factor's removal of the centreline eddies (0.48–0.73 of Result 18's length at ξ ≤ 0.1). The wake/jet ratio, 0.63, is still below the measured 0.71–0.98.
+- **Wall jet:** not step-converged under the rule (0.065–0.075). The same wall jet without the rule is now −2% once the march artefact is fixed, so this row no longer separates the rules.
+
+**What it means for the conviction.** Walls and TNTIs can be written as one kind of boundary, with v = 0 giving l → 0 and v = v_E giving a finite extrapolated edge, and the wall flows are then untouched by construction. The entrainment edge condition does carry the jet/wake distinction, about two-thirds of the way. But the same v_E/u_m that widens the wake also widens adverse-gradient boundary-layer edges, which the data do not want. And the region-referenced stress factor that fixes the plane jet over-shrinks the round jet and the wake. One law with one constant set does not yet hold: the rule trades the jet failure for round-jet and adverse-gradient failures. The two ingredients are kept as options only, with every default unchanged.
+
+**Next, from this result.** The ratio v_E/u_m differs between the boundary layer at zero and adverse gradient by about the same factor (1.2–1.5) as between the plane jet and the wake (1.7). The hypothesis that the outer cap is set by entrainment therefore needs a velocity scale that is invariant under an adverse gradient but not between jets and wakes. The candidate is the turbulence intensity at the edge, not the peak stress. That needs an edge-intensity input the local principle does not have.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.

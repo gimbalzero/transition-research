@@ -1,0 +1,99 @@
+constants: kappa=0.401, A=25.2, p=0.639, q=0.3524, beta=0.3906
+designated case: ZPG boundary layer, principle's own march, mean v_E/u_m over Re_theta 1800-2200 = 0.3021 (range 0.258-0.338); beta = (c - 1)/that = 0.3906
+  v_E/u_m over Re_theta 950-4000 (step-to-step noise from delta99 on the grid): mean 0.300, 5-95% 0.261-0.337
+
+PARALLEL WALL FLOWS (no TNTI: omega = 1, tau_o = tau_w, d_o = y): drag error vs DNS
+flow               principle  Result 52   R52/P - 1
+channel180            +10.3%     +10.3%    +0.0e+00
+channel550             -1.7%      -1.7%    +0.0e+00
+channel934             +0.2%      +0.2%    +0.0e+00
+channel2000            +0.6%      +0.6%    +0.0e+00
+channel4179            -0.5%      -0.5%    +0.0e+00
+couette170             -3.5%      -3.5%    +0.0e+00
+couette258             -3.9%      -3.9%    +0.0e+00
+couette509             -7.0%      -7.0%    +0.0e+00
+couette989             -6.3%      -6.3%    +4.4e-16
+couette1033            -5.5%      -5.5%    +0.0e+00
+couette1975            -2.7%      -2.7%    +0.0e+00
+open_channel181        +3.5%      +3.5%    +0.0e+00
+open_channel541        +1.0%      +1.0%    +0.0e+00
+open_channel994        +1.5%      +1.5%    +0.0e+00
+open_channel1996       +1.4%      +1.4%    -4.4e-16
+open_channel3009       +0.4%      +0.4%    +0.0e+00
+open_channel6010       +1.1%      +1.1%    +0.0e+00
+pipe496                +0.1%      +0.1%    +0.0e+00
+pipe1132               +1.4%      +1.4%    +0.0e+00
+pipe1972               +1.9%      +1.9%    +0.0e+00
+pipe3027               +1.4%      +1.4%    +0.0e+00
+pipe6008               +1.4%      +1.4%    +0.0e+00
+pipe12055              +0.8%      +0.8%    +0.0e+00
+max |R52/P - 1| = 4.4e-16 (identical by construction). Channel Re_tau 5200 (Lee & Moser) is not in data/ (host blocked); the rule is the principle there too, by the same identity.
+
+ZPG BOUNDARY LAYER (marched from Re_theta 677): C_f error vs DNS
+Re_theta  principle  Result 52  R52/P-1  c_eff
+    1007      -5.2%      -5.6%   -0.42%  1.107
+    1421      -4.0%      -4.0%   +0.03%  1.109
+    2001      -2.0%      -2.0%   -0.01%  1.109
+    2537      -0.7%      -0.8%   -0.09%  1.109
+    3032      +0.0%      -0.2%   -0.19%  1.124
+    3274      +0.6%      +0.3%   -0.25%  1.111
+    3626      +0.8%      +0.5%   -0.23%  1.112
+    3969      +1.3%      +1.0%   -0.33%  1.097
+    4061      +1.4%      +1.1%   -0.28%  1.121
+
+APG BOUNDARY LAYERS (Bobke et al. 2017, held out; marched from x = 347): C_f error vs LES
+== b1n  x:          600     900    1200    1500    1800    2100    2300
+   principle   -13.7%   -8.9%   -6.2%   -4.7%   -3.3%   -2.8%   -2.2%
+   Result 52   -11.8%   -5.1%   -2.1%   -0.9%   +0.2%   +0.3%   +0.6%
+   R52/P - 1   +2.12%  +4.26%  +4.37%  +4.02%  +3.65%  +3.23%  +2.89%
+   c_eff        1.166   1.173   1.159   1.158   1.147   1.144   1.137
+== b2n  x:          600     900    1200    1500    1800    2100    2300
+   principle   -15.9%   -9.3%   -6.0%   -1.9%   -1.0%   -1.2%   -0.5%
+   Result 52   -13.1%   -3.0%   +1.2%   +5.3%   +5.8%   +5.0%   +5.1%
+   R52/P - 1   +3.42%  +6.96%  +7.63%  +7.34%  +6.90%  +6.33%  +5.68%
+   c_eff        1.194   1.193   1.185   1.177   1.168   1.160   1.146
+== m13n  x:          600     900    1200    1500    1800    2100    2300
+   principle   -15.2%   -7.3%   -4.9%   -4.0%   -3.8%   -3.4%   -4.1%
+   Result 52   -12.0%   -2.1%   +0.0%   +0.4%   -0.2%   -0.2%   -1.5%
+   R52/P - 1   +3.78%  +5.60%  +5.19%  +4.52%  +3.79%  +3.26%  +2.79%
+   c_eff        1.193   1.164   1.159   1.146   1.136   1.134   1.126
+== m16n  x:          600     900    1200    1500    1800    2100    2300
+   principle   -17.0%   -7.5%   -1.2%   +0.2%   -0.1%   -0.7%   -2.1%
+   Result 52   -12.8%   +0.8%   +7.7%   +8.5%   +7.4%   +5.9%   +3.6%
+   R52/P - 1   +5.07%  +8.92%  +9.04%  +8.28%  +7.51%  +6.58%  +5.81%
+   c_eff        1.204   1.194   1.186   1.161   1.164   1.153   1.145
+== m18n  x:          600     900    1200    1500    1800    2100    2300
+   principle   -16.8%   -6.6%   +4.8%   +5.9%   +6.5%   +6.3%   -1.0%
+   Result 52   -13.1%   +3.3%  +17.4%  +18.6%  +18.2%  +16.7%   +7.3%
+   R52/P - 1   +4.54% +10.55% +12.05% +12.03% +10.98%  +9.78%  +8.43%
+   c_eff        1.207   1.211   1.191   1.184   1.173   1.166   1.158
+
+FREE SHEAR (similarity form): spreading rate S (error outside the measured range)
+flow                    measured   principle (R18)         Result 52   R52 as declared   lam_E/W  v_E/u_m tau_o/tau_max   xi* conv/iters
+plane jet            0.100-0.110   0.1814 (  +65%)   0.1052 (   +0%)   0.2273 ( +107%)     0.124    0.318         0.911  1.00 True/88 (last S spread 1.3e-05; declared form: False/900, spread 3.8e-02)
+round jet            0.086-0.102   0.1240 (  +22%)   0.0533 (  -38%)   0.1149 (  +13%)     0.076    0.194         0.831  1.40 False/900 (last S spread 1.7e-02; declared form: False/900, spread 1.6e-02)
+plane wake           0.070-0.100   0.0696 (   -1%)   0.0663 (   -5%)   0.1453 (  +45%)     0.208    0.533         0.949  1.04 False/900 (last S spread 5.1e-06; declared form: False/900, spread 1.0e-02)
+mixing layer r=0     0.060-0.110   0.0713 (   +0%)   0.0631 (   +0%)                    hi/lo 0.193/0.099  0.494/0.253  conv True (4394 steps)
+mixing layer r=0.6   0.060-0.110   0.0655 (   +0%)   0.0711 (   +0%)   0.1481 (  +35%)  hi/lo 0.161/0.135  0.413/0.345  conv True (4727 steps)
+mixing layer r=0.9   0.060-0.110   0.0657 (   +0%)   0.0721 (   +0%)                    hi/lo 0.152/0.146  0.388/0.373  conv True (4676 steps)
+
+WALL JET (marched; S = dy_1/2/dx, measured 0.073-0.081; y_m/y_1/2 measured 0.13-0.17; ok = momentum not growing;
+  de = 1% front / y_1/2 at the end; ufloor = inertia floor u >= ufloor U_m in the march: 1e-6 is the march of
+  Results 18/36/41, whose start-up leaves a 2% velocity shelf out to y ~ 2e6 so that the 1% front runs off; 1e-2 removes it)
+  ufloor 1e-06 principle dx=0.01   S 0.0990 (  +22%)  y_m/y_1/2 0.092  de 51.4  ok True
+  ufloor 1e-06 principle dx=0.005  S 0.0969 (  +20%)  y_m/y_1/2 0.094  de 42.1  ok True
+  ufloor 1e-06 r52       dx=0.01   S 0.1104 (  +36%)  y_m/y_1/2 0.086  de 48.0  ok True  lam_E/W 0.009  v_E/u_m 0.022  guard active False
+  ufloor 1e-06 r52       dx=0.005  S 0.1049 (  +30%)  y_m/y_1/2 0.089  de 39.8  ok True  lam_E/W 0.014  v_E/u_m 0.035  guard active False
+  ufloor 0.01 principle dx=0.01   S 0.0714 (   -2%)  y_m/y_1/2 0.118  de 2.7  ok True
+  ufloor 0.01 principle dx=0.005  S 0.0714 (   -2%)  y_m/y_1/2 0.115  de 2.7  ok True
+  ufloor 0.01 r52       dx=0.01   S 0.0754 (   +0%)  y_m/y_1/2 0.111  de 2.3  ok True  lam_E/W 0.129  v_E/u_m 0.329  guard active False
+  ufloor 0.01 r52       dx=0.005  S 0.0651 (  -11%)  y_m/y_1/2 0.127  de 1.9  ok True  lam_E/W 0.118  v_E/u_m 0.303  guard active False
+
+RATIOS (measured: wake/plane jet 0.71-0.98; round/plane jet 0.82-1.0)
+  principle (R18)  wake/plane jet 0.38   round/plane jet 0.68
+  Result 52        wake/plane jet 0.63   round/plane jet 0.51
+
+EDDY LENGTH SHAPE, plane jet and wake (lam = l/y_1/2): Result 52 / Result 18's form at the same front, xi = 0.05, 0.1, 0.25, 0.5, 1, 1.5 (Result 24 measured / Result 18 in the plane jet: 0.43-0.53 core, 0.9-1.1 near the edges)
+  plane_jet   0.51  0.76  1.01  1.01  1.01  0.00   (front x01 = 1.39 y_1/2)
+  plane_wake  0.48  0.73  1.08  1.10  1.17  0.00   (front x01 = 1.48 y_1/2)
+  round_jet   0.58  0.84  0.97  0.97  0.94  0.35   (front x01 = 1.55 y_1/2)

@@ -23,6 +23,40 @@ def edge(y, u, frac):
     return float(np.interp(frac * um, [u[j], u[j - 1]], [y[j], y[j - 1]])), float(y[im]), float(um)
 
 
+def nut_r52(y, u, conv, lamE, const=None):
+    """Result 52 (src/turbmom/unify.py): inner region [0, y0) owned by the wall, l = kappa y D
+    min(tau^p, omega), omega = 1 - y/Ye' (tau / tau_w); outer region owned by the TNTI, whose virtual
+    position is Ye' = delta_e + lamE: l = kappa D d_o min(tau_hat^p, omega), d_o = Ye' - y, omega = y/Ye'
+    (the wall bounds TNTI-owned eddies), tau_hat = |tau| / tau_o, tau_o = |tau| at the largest |tau du/dy|
+    of the outer region. tau from the momentum balance. Returns (nu_t, info)."""
+    from .unify import length
+    k = {**CONST, **(const or {})}
+    S = np.gradient(u, y)
+    tw = max(S[0], 1e-12)
+    tb = tw + np.concatenate([[0.0], np.cumsum(0.5 * (conv[1:] + conv[:-1]) * np.diff(y))])
+    de, _, _ = edge(y, u, 0.01)
+    j = int(np.argmax(tb <= 0.0))
+    y0 = float(np.interp(0.0, [tb[j], tb[j - 1]], [y[j], y[j - 1]])) if j > 0 else y[int(np.argmax(u))]
+    Yv = de + lamE
+    inner = y < y0
+    outer = (y >= y0) & (y < de)
+    tau_in = np.abs(tb) / tw
+    D_in = 1 - np.exp(-y * np.sqrt(tw) * np.sqrt(np.maximum(tau_in, 1e-12)) / k["A"])
+    l_in = length(y, 1.0 - y / Yv, tau_in, k["kappa"], k["p"], D_in)
+    if outer.any():
+        io = np.flatnonzero(outer)
+        tau_o = max(abs(float(tb[io[int(np.argmax(np.abs(S[io] * tb[io])))]])), 1e-30)
+        tmax = float(np.abs(tb[io]).max())
+    else:
+        tau_o = tmax = 1e-30
+    th = np.abs(tb) / tau_o
+    d_o = Yv - y
+    D_out = 1 - np.exp(-np.maximum(d_o, 0.0) * np.sqrt(np.abs(tb)) / k["A"])
+    l_out = length(d_o, y / Yv, th, k["kappa"], k["p"], D_out)
+    l = np.where(inner, l_in, np.where(y < Yv, l_out, 0.0))
+    return l**2 * np.abs(S), dict(y0=y0, de=de, um=np.sqrt(tmax), W=max(de - y0, 1e-12))
+
+
 def nut_principle(y, u, nut_prev, const=None, s=0.5, conv=None, outer=None, alpha=None):
     """conv: u u_x + v u_y; if given, the stress comes from the momentum balance,
     tau(y) = tau_w + int_0^y conv dy (as in parallel flows, where tau is set by the forcing);
@@ -105,9 +139,13 @@ def _history_update(y, u, uo, v, dx, nut_eq, qo, nut_cur, history):
 
 
 def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60, balance=True,
-          outer=None, alpha=None, history=None):
-    """history: None (the principle, unchanged) or ('nu' | 'sigma', lam), Result 41."""
+          outer=None, alpha=None, history=None, r52_beta=None, ufloor=1e-6):
+    """history: None (the principle, unchanged) or ('nu' | 'sigma', lam), Result 41.
+    r52_beta (Result 52; None = unchanged): eddy viscosity from nut_r52 with lambda_E = beta v_E W/u_m,
+    v_E = dQ/dx (Q = flux inside the 1% front), smoothed over about one y_1/2 of march."""
     n = len(y); u = u0.copy(); v = np.zeros(n)
+    if r52_beta is not None:
+        lamE, Q_old, vE_s, nstep, guard = 0.118 * edge(y, u, 0.01)[0], None, None, 0, False
     nut = nut_principle(y, u, np.zeros(n), const, outer=outer, alpha=alpha)
     for _ in range(30):
         nut = 0.5 * nut + 0.5 * nut_principle(y, u, nut, const, outer=outer, alpha=alpha)
@@ -123,7 +161,7 @@ def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60,
             up_ = u.copy()
             aw, ae = _diffusion(y, 1.0 + nut)
             cw, ce = _convection(v, y)
-            ux = np.maximum(uo, 1e-6 * um) / dx
+            ux = np.maximum(uo, ufloor * um) / dx
             di = ux + aw + ae + cw + ce
             lo = -(aw + cw); up = -(ae + ce)
             rhs = ux * uo
@@ -131,7 +169,10 @@ def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60,
             di[-1], lo[-1], rhs[-1] = 1.0, 0.0, 0.0
             u = _tridiag_solve(lo, di, up, rhs)
             conv = (u * (u - uo) / dx + v * np.gradient(u, y)) if balance else None
-            neq = nut_principle(y, u, nut, const, conv=conv, outer=outer, alpha=alpha)
+            if r52_beta is not None:
+                neq, info = nut_r52(y, u, conv, lamE, const)
+            else:
+                neq = nut_principle(y, u, nut, const, conv=conv, outer=outer, alpha=alpha)
             if history is not None:
                 neq, qnew = _history_update(y, u, uo, v, dx, neq, qhist, nut, history)
             nut = 0.5 * nut + 0.5 * neq
@@ -142,10 +183,24 @@ def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60,
         dudx = (u - uo) / dx
         v = -np.concatenate([[0.0], np.cumsum(0.5 * (dudx[1:] + dudx[:-1]) * np.diff(y))])
         x += dx
+        if r52_beta is not None:
+            de = info["de"]; m = y < de
+            Qn = float(np.trapezoid(np.append(u[m], np.interp(de, y, u)), np.append(y[m], de)))
+            nstep += 1
+            if Q_old is not None:
+                raw = (Qn - Q_old) / dx
+                vE_s = raw if vE_s is None else vE_s + min(1.0, dx / yh) * (raw - vE_s)
+                if nstep > 50:      # numerical guard: no update during the start-up transient of the arbitrary
+                    lam_new = max(r52_beta * vE_s * info["W"] / max(info["um"], 1e-30), 0.0)
+                    guard = lam_new > 0.5 * info["W"]               # and lambda_E <= W/2 (reported)
+                    lamE = min(lam_new, 0.5 * info["W"])
+            Q_old = Qn
         while ir < nrec and x >= xrec[ir]:
             yh, ym, um = edge(y, u, 0.5)
             tw = (u[1] - u[0]) / (y[1] - y[0])
             M = np.trapezoid(u**2, y)
-            hist.append(dict(x=x, yh=yh, ym=ym, um=um, cf=2 * tw / um**2, Rem=um * yh, M=M))
+            hist.append(dict(x=x, yh=yh, ym=ym, um=um, cf=2 * tw / um**2, Rem=um * yh, M=M, de=edge(y, u, 0.01)[0],
+                             **({} if r52_beta is None else dict(lamE=lamE, vE_um=(vE_s or 0.0) / max(info["um"], 1e-30),
+                                                                 W=info["W"], guard=guard))))
             ir += 1
     return hist, dict(y=y, u=u, nut=nut)
