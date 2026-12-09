@@ -1420,6 +1420,22 @@ All 14 maxima fall within −3.5% to +0.7%. The model also gets the main trend r
 
 **Verdict.** The principle extends to two-component mean flows without new constants, to within about 3.5% on the friction maxima. The one systematic miss is a skew-induced friction rise on the weakly stressed wall.
 
+## Result 46: an effective rotation number for strong convex curvature (a, m frozen)
+
+**Question.** Result 38's stabilised-side factor G = (1 + aX)^(−m), a = 1.213, m = 1.166 (fitted on 14 rotating-channel rows), uses X = 2|Ω_s| d/u_τ,w with Ω_s = U/r for curvature. It transfers to mild curvature with no refit, but under-predicts convex friction by up to 22% at r_c/gap 3–10 and by 22–39% at r_c = gap. Is there a definition of the effective rotation for curvature, fixed before solving, that (a) is exactly the rotating-channel X, (b) is Result 38 for mild curvature, and (c) fixes strong convex curvature with a and m frozen?
+
+**Rule fixed before solving** (this section, the script docstring and `src/turbmom/rotcurv.py` were committed before any strong-curvature case was solved with the new definitions).
+
+Not taken: **(i) a Rayleigh-discriminant / angular-momentum-gradient rate.** Locally it carries nothing new. Φ = (2U/r²) d(rU)/dr = 2Ω_s(g + 2Ω_s) with g = dU/dr − U/r, so Φ/g² = B(1 + B), Bradshaw's Ri exactly, and the rate Ω that solves Φ = 2Ω(g + 2Ω) is U/r again. Any other rate built from Φ alone (for example √Φ/2) depends on the shear in the rotating channel, so it fails requirement (a). Note also that d(U/r)/dr = g/r: the relative change of U/r across an eddy of size l is gl/U whatever r_c is, so the U/r field has the same structure at mild and strong curvature; only its level (X, B) differs.
+
+Two candidates, both options in `turbmom.rotcurv.solve(x_mode=...)`; the default `x_mode="local"` is Result 38:
+- **C1, `region` (type ii, non-local over the wall's ownership region):** X = 2|⟨Ω_s⟩_w| d/u_τ,w, where ⟨Ω_s⟩_w is the y-average of U/r over the stress region owned by wall w (wall to zero-stress surface, Result 32). It is exactly the rotating-channel X, where Ω_s is uniform. For curvature it weights differently from Result 38 at every r_c (larger near the wall, smaller near the zero-stress surface), so (b) holds only approximately; it is tested on the mild sets.
+- **C2, `cap` (type iii):** X = min(X_local, 12) for streamline curvature only, X_local as in Result 38. 12 is where Result 29 saw the curved flows leave the rotating-channel curve (they recover friction while the rotating channel laminarises). System rotation is not capped, so (a) holds by construction; (b) holds exactly wherever X_local < 12, checked on the mild sets.
+
+Everything else is Result 38 unchanged: β = 2.299, the marginal cap with ν_t ≥ 0, a = 1.213, m = 1.166, grid n = 1500, the same convergence test. No constant is fitted. Expectation written in advance: C2 can only act where X_local exceeds 12, which by order of magnitude (X ≈ 2(U_max/r)δ_w/u_τ) means r_c ≈ gap and the thinnest annuli, so it cannot by itself repair r_c/gap 3–10.
+
+Script `validation/turbmom_convex_curvature.py`, log alongside. Data: Brethouwer (2017) rotating channel, 32 rows with Ro > 0; Porpora et al. (2026), 25; Soldati et al. (2025), 18; Moser & Moin (1987), 1; Orlandi et al. (2025) azimuthal annuli, 18.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
