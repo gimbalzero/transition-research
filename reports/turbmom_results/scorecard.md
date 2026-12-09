@@ -8,7 +8,7 @@ One harness, `src/turbmom/scorecard.py`, scores every unification rule on the sa
 import sys; sys.path.insert(0, "src")
 from turbmom import scorecard as SC
 
-r = SC.score("principle", mode="fast")                        # a named model: principle, r50, r52, r53, r54, komega
+r = SC.score("principle", mode="fast")                        # a named model: principle, r50, r52, r53, r54, r56, komega
 r = SC.score(dict(closure="carried", C=0.1, alpha=0.3,       # a new rule written as sigma.py options
                   my_option=1), mode="fast")
 res = SC.score_many({"principle": "principle", "mine": dict(closure="carried", C=0.1, alpha=0.3)}, mode="fast")
@@ -17,11 +17,11 @@ print(SC.markdown(res))                 # one line per row group; SC.markdown(re
 
 - **Models.**
   - A name in `SC.MODELS`.
-  - A dict of options. With the default `path="sigma"`, every key except `sim` goes unchanged to `sigma.parallel`, `sigma.march` and `sigma.similarity`, so a new rule added as a sigma.py option is scored with no change to the harness. `sim` holds extra keywords for `similarity` only.
+  - A dict of options. With the default `path="sigma"`, every key except `sim` goes unchanged to `sigma.parallel`, `sigma.march` and `sigma.similarity`, so a new rule added as a sigma.py option is scored with no change to the harness. `sim` holds extra keywords for `similarity` only; a value may be a dict keyed by flow, e.g. Result 56's domain `L`. `inflow` (on by default for closures `sigma` and `carried`) starts the boundary layers from the DNS/LES σ, and l, as well as u.
   - A callable `fn(kind, case, cfg)` for code outside sigma.py. It returns the job fields listed in `_job()`, or None to leave a job unscored.
 - **Modes.**
-  - `fast` is for screening: coarse grids and steps, plus a subset of cases (four parallel flows, KKH CP1, ZPG to Re_θ 2001, APG b1n at x 600 and 1500, the three similarity flows, the r = 0.6 mixing layer and the wall jet). Measured on 4 cores: principle 6 s, Result 53 13 s, k–ω 27 s, Result 54 60 s, Result 52 about 2 min. Fast numbers are not the published ones.
-  - `full` reproduces the published results: the same grids, steps, iterations and initial conditions as Results 50, 52, 53 and 54. All five models together take about 1 hour on 4 cores. `cfg={...}` overrides any entry of a mode.
+  - `fast` is for screening: coarse grids and steps, plus a subset of cases (four parallel flows, KKH CP1, ZPG to Re_θ 2001, APG b1n at x 600 and 1500, the three similarity flows, the r = 0.6 mixing layer and the wall jet). Measured on 4 cores: principle 6 s, Result 56 8 s, Result 53 13 s, k–ω 27 s, Result 54 60 s, Result 52 about 2 min. Fast numbers are not the published ones.
+  - `full` reproduces the published results: the same grids, steps, iterations and initial conditions as Results 50, 52, 53 and 54. All six models together take about 1 hour on 4 cores. `cfg={...}` overrides any entry of a mode.
 - **Rows** (`SC.ROWS`, 74 in all). Each row has a flow, case, quantity, target and data source:
   - channel Re_τ 186–4179;
   - pipe 496–12055;
@@ -45,29 +45,29 @@ print(SC.markdown(res))                 # one line per row group; SC.markdown(re
 
 From `validation/turbmom_scorecard_unified.py` (log and json alongside). Each cell gives the value, or min to max over the group's rows, then rows passed / rows scored.
 
-| Row | Quantity | Target | Principle | Result 52 | Result 53 | Result 54 | k-w 2006 |
-|---|---|---|---|---|---|---|---|
-| channel | drag error % | DNS (±3%) | -1.7% to +1.7% (5/5) | -1.7% to +1.7% (5/5) | -1.2% to +2.1% (5/5) | -1.2% to +2.1% (5/5) | -1.2% to +6.6% (4/5) |
-| pipe | drag error % | DNS (±3%) | +0.1% to +1.9% (6/6) | +0.1% to +1.9% (6/6) | +0.7% to +2.4% (6/6) | +0.7% to +2.4% (6/6) | +0.3% to +2.9% (6/6) |
-| open channel | drag error % | DNS (±3%) | +0.4% to +3.5% (5/6) | +0.4% to +3.5% (5/6) | +0.8% to +3.9% (5/6) | +0.8% to +3.9% (5/6) | -0.3% to +8.6% (5/6) |
-| plane Couette | drag error % | DNS (±3%) | -7.0% to -2.7% (1/6) | -7.0% to -2.7% (1/6) | -6.2% to -2.0% (2/6) | -6.2% to -2.0% (2/6) | -13.3% to -8.9% (0/6) |
-| Couette-Poiseuille, fixed wall | Re_tau error % (fixed wall) | Re_tau 148 | -1.1% to -0.1% (3/3) | -1.1% to -0.1% (3/3) | -0.2% to +1.3% (3/3) | -0.2% to +1.3% (3/3) | -1.5% to -0.1% (3/3) |
-| Couette-Poiseuille, moving wall | Re_tau error % (moving wall) | Re_tau 79.0 | +0.1% to +55.3% (1/3) | +0.1% to +55.3% (1/3) | -0.4% to +10.6% (1/3) | -0.4% to +11.1% (1/3) | +0.8% to +72.6% (1/3) |
-| ZPG boundary layer | C_f error % | DNS (±3%) | -6.3% to -0.1% (6/9) | -5.6% to +1.1% (7/9) | -0.5% to +3.2% (7/9) | -0.6% to +2.9% (9/9) | -2.8% to +4.6% (4/9) |
-| APG boundary layers, x = 600 | C_f error % | LES (±5%) | -21.8% to -16.2% (0/5) | -13.1% to -11.8% (0/5) | +13.2% to +27.0% (0/5) | +12.7% to +26.2% (0/5) | -11.7% to -9.5% (0/5) |
-| APG boundary layers, x 1500-2300 | C_f error % | LES (±5%) | -8.8% to -2.9% (2/20) | -1.5% to +18.6% (9/20) | +15.2% to +66.8% (0/20) | +14.4% to +65.7% (0/20) | -4.0% to +23.4% (5/20) |
-| plane jet | spreading rate S | 0.100-0.110 | 0.1814 (0/1) | 0.1052 (1/1) | 0.1026 (1/1) | 3.7974* (0/1) | 0.1069* (1/1) |
-| round jet | spreading rate S | 0.086-0.102 | 0.1239 (0/1) | 0.0533* (0/1) | 0.1136* (0/1) | 11.5251* (0/1) | 0.0913* (1/1) |
-| plane wake | spreading rate S | 0.060-0.105 | 0.0695 (1/1) | 0.0663* (1/1) | 0.0483* (0/1) | 1.2063* (0/1) | 0.1103* (0/1) |
-| plane wake, marched | spreading rate S | 0.060-0.105 | 0.0684 (1/1) | – | 0.0566 (0/1) | 0.1276 (0/1) | 0.0370 (0/1) |
-| mixing layer r = 0 | spreading rate S | 0.06-0.11 | 0.0769 (1/1) | 0.0631 (1/1) | 0.0568 (0/1) | 0.1411 (0/1) | 0.1338 (0/1) |
-| mixing layer r = 0.6 | spreading rate S | 0.06-0.11 | 0.0580 (0/1) | 0.0711 (1/1) | 0.0411 (0/1) | 0.1694 (0/1) | 0.0458 (0/1) |
-| mixing layer r = 0.9 | spreading rate S | 0.06-0.11 | 0.0580 (0/1) | 0.0721 (1/1) | 0.0402 (0/1) | 0.1699 (0/1) | 0.0435 (0/1) |
-| wall jet S | spreading rate S | 0.073-0.081 | 0.0694 (0/1) | 0.0651 (0/1) | 0.1354 (0/1) | 0.1275 (0/1) | 0.0991 (0/1) |
-| wall jet y_m/y_1/2 | y_m/y_1/2 | 0.13-0.17 | 0.117 (0/1) | 0.127 (0/1) | 0.069 (0/1) | 0.071 (0/1) | 0.103 (0/1) |
-| wake / plane jet | S_wake / S_plane jet | 0.55-1.05 | 0.38 (0/1) | 0.63* (1/1) | 0.47* (0/1) | 0.32* (0/1) | 1.03* (1/1) |
-| round / plane jet | S_round / S_plane | 0.82-1.0 | 0.68 (0/1) | 0.51* (0/1) | 1.11* (0/1) | 3.03* (0/1) | 0.85* (1/1) |
-| **rows passed** | | | **32/74** | **43/73** | **30/74** | **31/74** | **32/74** |
+| Row | Quantity | Target | Principle | Result 52 | Result 53 | Result 54 | Result 56 | k-w 2006 |
+|---|---|---|---|---|---|---|---|---|
+| channel | drag error % | DNS (±3%) | -1.7% to +1.7% (5/5) | -1.7% to +1.7% (5/5) | -1.2% to +2.1% (5/5) | -1.2% to +2.1% (5/5) | -1.7% to +1.7% (5/5) | -1.2% to +6.6% (4/5) |
+| pipe | drag error % | DNS (±3%) | +0.1% to +1.9% (6/6) | +0.1% to +1.9% (6/6) | +0.7% to +2.4% (6/6) | +0.7% to +2.4% (6/6) | +0.1% to +1.9% (6/6) | +0.3% to +2.9% (6/6) |
+| open channel | drag error % | DNS (±3%) | +0.4% to +3.5% (5/6) | +0.4% to +3.5% (5/6) | +0.8% to +3.9% (5/6) | +0.8% to +3.9% (5/6) | +0.4% to +3.5% (5/6) | -0.3% to +8.6% (5/6) |
+| plane Couette | drag error % | DNS (±3%) | -7.0% to -2.7% (1/6) | -7.0% to -2.7% (1/6) | -6.2% to -2.0% (2/6) | -6.2% to -2.0% (2/6) | -12.3% to -7.6% (0/6) | -13.3% to -8.9% (0/6) |
+| Couette-Poiseuille, fixed wall | Re_tau error % (fixed wall) | Re_tau 148 | -1.1% to -0.1% (3/3) | -1.1% to -0.1% (3/3) | -0.2% to +1.3% (3/3) | -0.2% to +1.3% (3/3) | -3.4% to -1.1% (2/3) | -1.5% to -0.1% (3/3) |
+| Couette-Poiseuille, moving wall | Re_tau error % (moving wall) | Re_tau 79.0 | +0.1% to +55.3% (1/3) | +0.1% to +55.3% (1/3) | -0.4% to +10.6% (1/3) | -0.4% to +11.1% (1/3) | +3.6% to +140.3% (0/3) | +0.8% to +72.6% (1/3) |
+| ZPG boundary layer | C_f error % | DNS (±3%) | -6.3% to -0.1% (6/9) | -5.6% to +1.1% (7/9) | -0.5% to +3.2% (7/9) | -0.6% to +2.9% (9/9) | -2.5% to +3.2% (7/9) | -2.8% to +4.6% (4/9) |
+| APG boundary layers, x = 600 | C_f error % | LES (±5%) | -21.8% to -16.2% (0/5) | -13.1% to -11.8% (0/5) | +13.2% to +27.0% (0/5) | +12.7% to +26.2% (0/5) | +15.5% to +40.2% (0/5) | -11.7% to -9.5% (0/5) |
+| APG boundary layers, x 1500-2300 | C_f error % | LES (±5%) | -8.8% to -2.9% (2/20) | -1.5% to +18.6% (9/20) | +15.2% to +66.8% (0/20) | +14.4% to +65.7% (0/20) | +29.7% to +123.6% (0/20) | -4.0% to +23.4% (5/20) |
+| plane jet | spreading rate S | 0.100-0.110 | 0.1814 (0/1) | 0.1052 (1/1) | 0.1026 (1/1) | 3.7974* (0/1) | 0.2066 (0/1) | 0.1069* (1/1) |
+| round jet | spreading rate S | 0.086-0.102 | 0.1239 (0/1) | 0.0533* (0/1) | 0.1136* (0/1) | 11.5251* (0/1) | 0.0911 (1/1) | 0.0913* (1/1) |
+| plane wake | spreading rate S | 0.060-0.105 | 0.0695 (1/1) | 0.0663* (1/1) | 0.0483* (0/1) | 1.2063* (0/1) | 0.0876 (1/1) | 0.1103* (0/1) |
+| plane wake, marched | spreading rate S | 0.060-0.105 | 0.0684 (1/1) | – | 0.0566 (0/1) | 0.1276 (0/1) | 0.1124 (0/1) | 0.0370 (0/1) |
+| mixing layer r = 0 | spreading rate S | 0.06-0.11 | 0.0769 (1/1) | 0.0631 (1/1) | 0.0568 (0/1) | 0.1411 (0/1) | 1.6246 (0/1) | 0.1338 (0/1) |
+| mixing layer r = 0.6 | spreading rate S | 0.06-0.11 | 0.0580 (0/1) | 0.0711 (1/1) | 0.0411 (0/1) | 0.1694 (0/1) | 0.0722 (1/1) | 0.0458 (0/1) |
+| mixing layer r = 0.9 | spreading rate S | 0.06-0.11 | 0.0580 (0/1) | 0.0721 (1/1) | 0.0402 (0/1) | 0.1699 (0/1) | 0.0721 (1/1) | 0.0435 (0/1) |
+| wall jet S | spreading rate S | 0.073-0.081 | 0.0694 (0/1) | 0.0651 (0/1) | 0.1354 (0/1) | 0.1275 (0/1) | 0.0618 (0/1) | 0.0991 (0/1) |
+| wall jet y_m/y_1/2 | y_m/y_1/2 | 0.13-0.17 | 0.117 (0/1) | 0.127 (0/1) | 0.069 (0/1) | 0.071 (0/1) | 0.144 (1/1) | 0.103 (0/1) |
+| wake / plane jet | S_wake / S_plane jet | 0.55-1.05 | 0.38 (0/1) | 0.63* (1/1) | 0.47* (0/1) | 0.32* (0/1) | 0.42 (0/1) | 1.03* (1/1) |
+| round / plane jet | S_round / S_plane | 0.82-1.0 | 0.68 (0/1) | 0.51* (0/1) | 1.11* (0/1) | 3.03* (0/1) | 0.44 (0/1) | 0.85* (1/1) |
+| | **rows passed** | | | **32/74** | **43/73** | **30/74** | **31/74** | **30/74** | **32/74** |
 
 ## Reproduction of the published results
 
@@ -76,6 +76,7 @@ Each model's full-mode numbers were checked against its result file, with verify
 - **Principle:** 74/74 rows agree.
 - **Result 52:** 73/73 agree.
 - **Result 54:** 74/74 agree.
+- **Result 56** (`closure='region'`, Λ = 0.106186, its per-flow similarity domains and 400 iterations, no σ inflow in the boundary layers): 74/74 agree.
 - **k–ω 2006:** 70/71 agree. The wall-jet y_m/y½ is 0.103 here against 0.101 published. The published k–ω wall jet ran with the old inertia floor (10⁻⁶), and the harness uses the shelf-free floor for every model. The k–ω wall-jet S agrees within 1% (0.0991 against 0.0982).
 - **Result 53:** 72/74 agree. **The wall jet does not reproduce:** S = 0.1354 and y_m/y½ = 0.069 here, against the published 0.1050 and 0.085.
   - The cause is not the harness. Result 53's own `job_walljet`, and the `sigma.py` of Result 53's commit, give the same 0.1354 on this machine. The front at 1.75 y½ and the momentum drift of −4.08% are the "second machine" values already noted in R53's reproducibility note.
