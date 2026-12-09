@@ -1469,6 +1469,14 @@ All 14 maxima fall within −3.5% to +0.7%. The model also gets the main trend r
 
 No wake constant is fitted anywhere. Every new code path is a new function or option, and all defaults are unchanged.
 
+**Amendment, disclosed (committed before it was run).** It was made after the first boundary-layer-start marches had been seen, so it is not part of the original declaration.
+- **What those marches showed:** all four variants over-spread already by x/θ = 123: (b/θ)² is 128–228, against 62 measured. At the measured far stations they are not self-similar: τ_max/U₀² is 0.09–0.12, against 0.045 measured.
+- **The added test:** a second initial condition taken from the measured state at the first far station, x/θ = 351. It separates "the model cannot produce the near wake" from "the far wake carries memory".
+  - Mean profile: the Gaussian deficit with the measured U₀ and b, f = exp(−ln2 (y/y½)²).
+  - Initial carried intensity: σ₀ = τ, the momentum-balance stress of that Gaussian at the measured S between stations 351 and 464 (S = 0.079). Its peak is 0.040 U₀², against 0.0415 measured at x/θ = 322.
+- **Variants and comparison:** the same variants as above. The comparison is the local S over 464–1093 and the stations' (U_e/U₀)² and (b/θ)², taken relative to the x/θ = 351 values.
+- **Criterion:** (a) is supported if H-σ with λ = 7.36 keeps S ≥ 0.077 over 464–1093, starting from the measured state.
+
 **Results.** Pending (to be filled in after the solves).
 
 ## Next steps
