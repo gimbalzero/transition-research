@@ -74,15 +74,21 @@ def _flux99(y, u):
     return float(np.trapezoid(np.append(u[m], 0.99 * u[-1]), np.append(y[m], d)))
 
 
-def stress_length_nut(y, u, nut_prev, kappa=0.4066, A=26.03, p=2 / 3, cap=None, s=0.0):
+def stress_length_nut(y, u, nut_prev, kappa=0.4066, A=26.03, p=2 / 3, cap=None, s=0.0, tau_forcing=None):
     """Local stress length; cap = c: the eddy length is also limited by the distance to the
     turbulent/non-turbulent edge at c*delta99,  l <= kappa y (1 - y/(c delta99))  (external flows).
-    s: exponent of the local stress in the damping argument (0 = classical van Driest)."""
+    s: exponent of the local stress in the damping argument (0 = classical van Driest).
+    tau_forcing (Result 60; None = unchanged): -dp/dx = U_e dU_e/dx of the station; tau_hat is then the
+    forcing-set stress (tau_w + y dp/dx)/tau_w capped at 1 (min(tau_hat, 1)^p and the damping in
+    sqrt(min(tau_hat, 1)) units), instead of the lagged flux (1 + nu_t) du/dy / tau_w."""
     S = np.gradient(u, y)
     tw = S[0] if S[0] > 0 else np.gradient(u, y)[1]
     ut = np.sqrt(tw)
     yp = y * ut
-    tau = np.clip((1.0 + nut_prev) * S / tw, 0.0, None)
+    if tau_forcing is None:
+        tau = np.clip((1.0 + nut_prev) * S / tw, 0.0, None)
+    else:
+        tau = np.clip(1.0 - y * tau_forcing / tw, 0.0, 1.0)
     F = tau**p
     if cap is not None:
         F = np.minimum(F, np.maximum(1.0 - y / (cap * delta99(y, u)), 0.0))
@@ -119,12 +125,17 @@ def history_update(y, u, uo, v, dx, nut_eq, qo, nut_cur, history):
 
 def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=1e-9, nu_inf=3.0,
           record=None, closure_kw=None, ue=None, x_end=None, record_x=None, history=None, q0=None,
-          r52_beta=None, track_entrainment=False):
+          r52_beta=None, track_entrainment=False, r60_beta=None, r60_geometric=False):
     """r52_beta (Result 52; None = unchanged): with closure "stress_length", the edge cap's c is replaced
     each step by c_eff = 1 + r52_beta * v_E/u_m, where v_E = dQ/dx (Q = int_0^delta99 u dy, delta99
     interpolated), smoothed over about one delta99 of march, and u_m = sqrt(max |tau|) (Result 52's
     entrainment extrapolation length lambda_E = beta v_E delta99/u_m). track_entrainment=True records
     v_E/u_m and c_eff per step in out["vE_um"], out["c_eff"] (with or without r52_beta).
+    r60_beta (Result 60; None = unchanged; excludes r52_beta): c_eff = 1 + r60_beta (v_E/u_m)(W/delta99),
+    W = int_0^delta99 |tau| dy / tau_R the stress-weighted size of the layer (tau = (1 + nu_t) du/dy, the
+    momentum-balance stress at convergence, tau_R its peak inside delta99, u_m = sqrt(tau_R)), and the wall
+    factor from the forcing-set stress capped at 1 (stress_length_nut's tau_forcing). Tracking records
+    out["Ws"] = W/delta99 per step as well. r60_geometric=True (Result 60 diagnostic D3): W = delta99.
 
     March from u0 (with eddy viscosity nut0) until Re_theta reaches x_end_theta.
     record: Re_theta values at which to store profiles. Returns dict of histories.
@@ -166,20 +177,24 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
     out["x_rec"] = {}
     ue_n = uef(0.0)
     theta = np.trapezoid(u / ue_n * (1 - u / ue_n), y)
-    ent = r52_beta is not None or track_entrainment
-    if r52_beta is not None and closure != "stress_length":
-        raise ValueError("r52_beta is an option of closure='stress_length' only")
+    ent = r52_beta is not None or track_entrainment or r60_beta is not None
+    if (r52_beta is not None or r60_beta is not None) and closure != "stress_length":
+        raise ValueError("r52_beta / r60_beta are options of closure='stress_length' only")
+    if r52_beta is not None and r60_beta is not None:
+        raise ValueError("r52_beta and r60_beta exclude each other")
     if ent:
         closure_kw = dict(closure_kw)
         c_base = closure_kw.get("cap")
         Q_old, vE_s = _flux99(y, u), None
-        out["vE_um"], out["c_eff"] = [], []
+        out["vE_um"], out["c_eff"], out["Ws"] = [], [], []
     while (theta < x_end_theta) if x_end is None else (x < x_end):
         dx = dx_frac * max(theta, 50.0) * 10       # ~ step of 0.2 delta
         if x_end is not None:
             dx = min(dx, x_end - x + 1e-9)
         ue_o, ue_n = uef(x), uef(x + dx)
         dpdx = ue_n * (ue_n - ue_o) / dx            # -dp/dx = U_e dU_e/dx
+        if r60_beta is not None:
+            closure_kw["tau_forcing"] = dpdx
         uo = u.copy(); vo = v.copy()
         if closure == "sa":
             nto = nut_tilde.copy()
@@ -250,11 +265,17 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
             Qn = _flux99(y, u); raw = (Qn - Q_old) / dx; Q_old = Qn
             d99i = _delta99_interp(y, u)
             vE_s = raw if vE_s is None else vE_s + min(1.0, dx / d99i) * (raw - vE_s)
-            um = float(np.sqrt(np.max(np.abs((1.0 + nut) * np.gradient(u, y)))))
+            tflux = np.abs((1.0 + nut) * np.gradient(u, y))
+            m99 = y < d99i
+            tR = float(tflux[m99].max()) if m99.any() else float(tflux.max())
+            Ws = float(np.trapezoid(np.append(tflux[m99], np.interp(d99i, y, tflux)), np.append(y[m99], d99i))) / max(tR, 1e-30) / d99i
+            um = float(np.sqrt(np.max(tflux))) if r60_beta is None else float(np.sqrt(tR))
             ratio = vE_s / max(um, 1e-30)
             if r52_beta is not None:
                 closure_kw["cap"] = max(1.0 + r52_beta * ratio, 1.0)
-            out["vE_um"].append(ratio); out["c_eff"].append(closure_kw.get("cap", c_base))
+            if r60_beta is not None:
+                closure_kw["cap"] = max(1.0 + r60_beta * ratio * (1.0 if r60_geometric else Ws), 1.0)
+            out["vE_um"].append(ratio); out["c_eff"].append(closure_kw.get("cap", c_base)); out["Ws"].append(Ws)
         theta = np.trapezoid(u / ue_n * (1 - u / ue_n), y)
         cf = 2.0 * (u[1] - u[0]) / (y[1] - y[0]) / ue_n**2
         out["Re_theta"].append(theta * ue_n); out["cf"].append(cf); out["x"].append(x)
@@ -266,7 +287,7 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
             out["profiles"][rec.pop(0)] = dict(y=y.copy(), u=u.copy(), nut=nut.copy(), cf=cf, theta=theta,
                                                nut_eq=(stress_length_nut(y, u, nut, **closure_kw)
                                                        if closure == "stress_length" else None))
-    for k in ("Re_theta", "cf", "x", "vE_um", "c_eff"):
+    for k in ("Re_theta", "cf", "x", "vE_um", "c_eff", "Ws"):
         if k in out:
             out[k] = np.array(out[k])
     return out
