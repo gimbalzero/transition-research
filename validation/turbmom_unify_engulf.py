@@ -345,7 +345,7 @@ def main():
         P(f"   {c} DNS {dn['Rf']} / {dn['Rm']} / {dn['y0']} | " + " | ".join(cells))
     P("")
     P("4. ZPG boundary layer, marched from Re_theta 677 (DNS inflow: sigma = -uv, l = DNS mixing length); C_f error")
-    z = R[f"zpg_{alpha}_0.01"]; z2 = cache[f"zpg_{alpha}_0.02"]; z53 = r53("zpg_ALPHA_0.02")
+    z = R[f"zpg_{alpha}_0.01"]; z2 = cache[f"zpg_{alpha}_0.02"]; z53 = r53("zpg_ALPHA_0.01")   # R53 json holds its dx/2 march (its dx 0.02 row differs by <= 0.1 point)
     P("   Re_theta        " + " ".join(f"{t:7.0f}" for t in z["Re_theta"]))
     for lab, ee in (("principle", r50("zpg_principle_0.0_0.02")["err"]), ("Result 52", [v / 100 for v in R52["zpg"]]),
                     ("k-w 2006", r50("zpg_komega_0.0_0.02")["err"]), ("Result 53", z53.get("err")),
