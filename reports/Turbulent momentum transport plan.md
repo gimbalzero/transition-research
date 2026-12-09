@@ -143,6 +143,7 @@ Each result lives in its own file under `reports/turbmom_results/` (`RNN.md`). N
 - [Result 54: engulfment, the carried eddy length handed across the turbulent front (negative)](turbmom_results/R54.md)
 - [Result 55: the wake target, re-read with the Moser–Rogers–Ewing DNS (data check, no model change)](turbmom_results/R55.md)
 - [Result 56: an explicit region-size limit on the eddy viscosity, ν_t ≤ Λ W √τ_R (negative; shared structure found, extent missing)](turbmom_results/R56.md)
+- [Result 59: the region-size limit with a turbulent front (σ front, eddies as large as the region allows) (negative; APG +2% to +12%)](turbmom_results/R59.md)
 
 ## Next steps
 
