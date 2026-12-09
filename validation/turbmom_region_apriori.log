@@ -1,0 +1,126 @@
+A-PRIORI CHECK (data only): l = min(l_w, Lambda M); Lambda fitted per class; rms = exp(RMS log err)-1
+keys: Ws stress-region W_tau (planar), Wsa same with r dr weighting, Wt turbulent-region stress-weighted size,
+      Wf front-to-front (wall-to-front) width.  '>=' : the wall length binds everywhere (Lambda unbounded)
+      plateau = median l_m/M where l_w > 2 l_m (the region-limited points)
+
+class                     Ws: Lam  rms  bias plateau     Wsa: Lam  rms  bias plateau      Wt: Lam  rms  bias plateau      Wf: Lam  rms  bias plateau
+channel                   0.247   16%   -2%     nan     0.247   16%   -2%     nan     0.124   16%   -2%     nan     0.062   16%   -2%     nan
+open_channel            >=0.268   19%   -7%     nan   >=0.268   19%   -7%     nan   >=0.268   19%   -7%     nan   >=0.134   19%   -7%     nan
+pipe                      0.191   30%   -9%     nan     0.117   30%   -9%     nan     0.117   30%   -9%     nan     0.048   30%   -9%     nan
+couette                 >=0.202   22%  -12%     nan   >=0.202   22%  -12%     nan   >=0.202   22%  -12%     nan   >=0.201   22%  -12%     nan
+bl_zpg                    0.140    8%   +0%     nan     0.140    8%   +0%     nan     0.140    8%   +0%     nan     0.083    8%   +0%     nan
+bl_apg                    0.114    7%   -0%   0.115     0.114    7%   -0%   0.115     0.114    7%   -0%   0.115     0.076    7%   -0%   0.077
+wall_jet                  0.168   77%   -0%   0.150     0.168   77%   -0%   0.150     0.165   77%   -1%   0.148     0.080   75%   -1%   0.076
+plane_jet                 0.232   53%   -0%   0.189     0.232   53%   -0%   0.189     0.116   53%   +0%   0.095     0.077   53%   +0%   0.063
+round_jet                 0.195   15%   -0%   0.192     0.133   20%   -0%   0.134     0.118   15%   -0%   0.117     0.047   15%   +0%   0.046
+mixing_layer              0.144   17%   -0%   0.135     0.144   17%   -0%   0.135     0.144   17%   -0%   0.135     0.075   17%   -0%   0.070
+plane_wake                0.280   32%   +0%   0.257     0.280   32%   +0%   0.257     0.140   32%   -0%   0.128     0.056   32%   -0%   0.052
+wake_MRE_unforced         0.236   32%   +0%   0.216     0.236   32%   +0%   0.216     0.118   32%   -0%   0.108     0.047   32%   -0%   0.043
+wake_MRE_forced           0.311   32%   -0%   0.285     0.311   32%   -0%   0.285     0.156   32%   +0%   0.143     0.063   32%   +0%   0.057
+
+EXACTNESS MARGIN (parallel flows, exact stress, D = 1): smallest Lambda with min(l_w, Lambda M) = l_w
+  columns: M = Ws, Wsa, Wt (turbulent region, |tau| over the whole channel), Wf
+  channel (half h)         0.268  0.134  0.268  0.067
+  open channel (depth h)   0.268  0.268  0.268  0.134
+  pipe (radius R)          0.202  0.124  0.124  0.050
+  Couette (gap 2h)         0.200  0.200  0.200  0.200
+
+PLATEAU l_m/M of the region-limited points (the constant the rule must share), by class:
+  Ws   bl_zpg nan  bl_apg 0.115  plane_jet 0.189  round_jet 0.192  mixing_layer 0.135  plane_wake 0.257  wake_MRE_unforced 0.216  wake_MRE_forced 0.285  wall_jet 0.150
+       spread over plane jet / round jet / mixing layer / wake (W&M): max/min = 1.90;  ZPG / mean(free) = nan
+  Wsa  bl_zpg nan  bl_apg 0.115  plane_jet 0.189  round_jet 0.134  mixing_layer 0.135  plane_wake 0.257  wake_MRE_unforced 0.216  wake_MRE_forced 0.285  wall_jet 0.150
+       spread over plane jet / round jet / mixing layer / wake (W&M): max/min = 1.91;  ZPG / mean(free) = nan
+  Wt   bl_zpg nan  bl_apg 0.115  plane_jet 0.095  round_jet 0.117  mixing_layer 0.135  plane_wake 0.128  wake_MRE_unforced 0.108  wake_MRE_forced 0.143  wall_jet 0.148
+       spread over plane jet / round jet / mixing layer / wake (W&M): max/min = 1.43;  ZPG / mean(free) = nan
+  Wf   bl_zpg nan  bl_apg 0.077  plane_jet 0.063  round_jet 0.046  mixing_layer 0.070  plane_wake 0.052  wake_MRE_unforced 0.043  wake_MRE_forced 0.057  wall_jet 0.076
+       spread over plane jet / round jet / mixing layer / wake (W&M): max/min = 1.53;  ZPG / mean(free) = nan
+
+IMPLIED wake/plane-jet ratio with ONE Lambda (S ~ (l/M)^2 at fixed profile shape):
+  Ws   plane_wake        : wake needs l/M = 0.257, jet 0.189 -> with the jet's Lambda the wake runs at S = 0.046; wake/jet (jet 0.105) = 0.44
+  Ws   wake_MRE_unforced : wake needs l/M = 0.216, jet 0.189 -> with the jet's Lambda the wake runs at S = 0.046; wake/jet (jet 0.105) = 0.44
+  Ws   wake_MRE_forced   : wake needs l/M = 0.285, jet 0.189 -> with the jet's Lambda the wake runs at S = 0.046; wake/jet (jet 0.105) = 0.44
+  Wsa  plane_wake        : wake needs l/M = 0.257, jet 0.189 -> with the jet's Lambda the wake runs at S = 0.046; wake/jet (jet 0.105) = 0.44
+  Wsa  wake_MRE_unforced : wake needs l/M = 0.216, jet 0.189 -> with the jet's Lambda the wake runs at S = 0.046; wake/jet (jet 0.105) = 0.44
+  Wsa  wake_MRE_forced   : wake needs l/M = 0.285, jet 0.189 -> with the jet's Lambda the wake runs at S = 0.046; wake/jet (jet 0.105) = 0.44
+  Wt   plane_wake        : wake needs l/M = 0.128, jet 0.095 -> with the jet's Lambda the wake runs at S = 0.046; wake/jet (jet 0.105) = 0.44
+  Wt   wake_MRE_unforced : wake needs l/M = 0.108, jet 0.095 -> with the jet's Lambda the wake runs at S = 0.046; wake/jet (jet 0.105) = 0.44
+  Wt   wake_MRE_forced   : wake needs l/M = 0.143, jet 0.095 -> with the jet's Lambda the wake runs at S = 0.046; wake/jet (jet 0.105) = 0.44
+  Wf   plane_wake        : wake needs l/M = 0.052, jet 0.063 -> with the jet's Lambda the wake runs at S = 0.127; wake/jet (jet 0.105) = 1.21
+  Wf   wake_MRE_unforced : wake needs l/M = 0.043, jet 0.063 -> with the jet's Lambda the wake runs at S = 0.127; wake/jet (jet 0.105) = 1.21
+  Wf   wake_MRE_forced   : wake needs l/M = 0.057, jet 0.063 -> with the jet's Lambda the wake runs at S = 0.127; wake/jet (jet 0.105) = 1.21
+  round/plane jet implied: Ws 0.86  Wsa 1.78  Wt 0.59  Wf 1.69   (round jet S 0.094 measured, plane 0.105)
+
+BOUNDARY LAYERS: region sizes / delta99 (delta99 from the profile), and l/(kappa y) at eta 0.3/0.5/0.7
+  data vs the rule with Lambda = the ZPG fit (each M)
+  bl_zpg Re_theta 1000                      d99     364.5  Ws/d 0.589 Wt/d 0.589 Wf/d 1.000  l/(ky):  0.3: 0.72 (Ws 0.69, Wt 0.69, l_w 0.88)  0.5: 0.46 (Ws 0.41, Wt 0.41, l_w 0.75)
+  bl_zpg Re_theta 2000                      d99     674.2  Ws/d 0.602 Wt/d 0.602 Wf/d 1.016  l/(ky):  0.3: 0.66 (Ws 0.70, Wt 0.70, l_w 0.90)  0.5: 0.43 (Ws 0.42, Wt 0.42, l_w 0.76)  0.7: 0.31 (Ws 0.30, Wt 0.30, l_w 0.55)
+  bl_zpg Re_theta 3030                      d99     979.2  Ws/d 0.604 Wt/d 0.604 Wf/d 1.018  l/(ky):  0.3: 0.63 (Ws 0.70, Wt 0.70, l_w 0.90)  0.5: 0.42 (Ws 0.42, Wt 0.42, l_w 0.76)  0.7: 0.30 (Ws 0.30, Wt 0.30, l_w 0.56)
+  bl_zpg Re_theta 4060                      d99      1272  Ws/d 0.614 Wt/d 0.614 Wf/d 1.036  l/(ky):  0.3: 0.63 (Ws 0.71, Wt 0.71, l_w 0.91)  0.5: 0.42 (Ws 0.43, Wt 0.43, l_w 0.77)  0.7: 0.30 (Ws 0.31, Wt 0.31, l_w 0.57)
+  bl_apg b1n Re_theta 2239 beta 0.99        d99     44.91  Ws/d 0.716 Wt/d 0.716 Wf/d 1.038  l/(ky):  0.3: 0.69 (Ws 0.83, Wt 0.83, l_w 1.39)  0.5: 0.42 (Ws 0.50, Wt 0.50, l_w 1.36)  0.7: 0.28 (Ws 0.36, Wt 0.36, l_w 1.07)
+  bl_apg b1n Re_theta 2758 beta 0.92        d99     59.05  Ws/d 0.715 Wt/d 0.715 Wf/d 1.036  l/(ky):  0.3: 0.67 (Ws 0.83, Wt 0.83, l_w 1.37)  0.5: 0.41 (Ws 0.50, Wt 0.50, l_w 1.34)  0.7: 0.28 (Ws 0.36, Wt 0.36, l_w 1.06)
+  bl_apg b1n Re_theta 3211 beta 0.73        d99      72.2  Ws/d 0.711 Wt/d 0.711 Wf/d 1.046  l/(ky):  0.3: 0.66 (Ws 0.83, Wt 0.83, l_w 1.34)  0.5: 0.41 (Ws 0.50, Wt 0.50, l_w 1.30)  0.7: 0.27 (Ws 0.35, Wt 0.35, l_w 1.01)
+  bl_apg b2n Re_theta 2581 beta 2.10        d99     52.68  Ws/d 0.689 Wt/d 0.689 Wf/d 1.020  l/(ky):  0.3: 0.68 (Ws 0.80, Wt 0.80, l_w 1.77)  0.5: 0.42 (Ws 0.48, Wt 0.48, l_w 1.82)  0.7: 0.26 (Ws 0.34, Wt 0.34, l_w 1.46)
+  bl_apg b2n Re_theta 3255 beta 2.00        d99     71.29  Ws/d 0.689 Wt/d 0.689 Wf/d 1.032  l/(ky):  0.3: 0.64 (Ws 0.80, Wt 0.80, l_w 1.77)  0.5: 0.41 (Ws 0.48, Wt 0.48, l_w 1.80)  0.7: 0.28 (Ws 0.34, Wt 0.34, l_w 1.48)
+  bl_apg b2n Re_theta 3802 beta 1.31        d99     87.64  Ws/d 0.684 Wt/d 0.684 Wf/d 1.036  l/(ky):  0.3: 0.65 (Ws 0.80, Wt 0.80, l_w 1.72)  0.5: 0.43 (Ws 0.48, Wt 0.48, l_w 1.75)  0.7: 0.27 (Ws 0.34, Wt 0.34, l_w 1.42)
+  bl_apg m13n Re_theta 2402 beta 1.15       d99     49.37  Ws/d 0.702 Wt/d 0.702 Wf/d 1.038  l/(ky):  0.3: 0.70 (Ws 0.82, Wt 0.82, l_w 1.50)  0.5: 0.43 (Ws 0.49, Wt 0.49, l_w 1.52)  0.7: 0.28 (Ws 0.35, Wt 0.35, l_w 1.21)
+  bl_apg m13n Re_theta 2919 beta 1.01       d99     64.39  Ws/d 0.709 Wt/d 0.709 Wf/d 1.038  l/(ky):  0.3: 0.68 (Ws 0.82, Wt 0.82, l_w 1.46)  0.5: 0.42 (Ws 0.49, Wt 0.49, l_w 1.44)  0.7: 0.28 (Ws 0.35, Wt 0.35, l_w 1.14)
+  bl_apg m13n Re_theta 3365 beta 0.83       d99     77.94  Ws/d 0.714 Wt/d 0.714 Wf/d 1.048  l/(ky):  0.3: 0.71 (Ws 0.83, Wt 0.83, l_w 1.38)  0.5: 0.43 (Ws 0.50, Wt 0.50, l_w 1.37)  0.7: 0.27 (Ws 0.36, Wt 0.36, l_w 1.08)
+  bl_apg m16n Re_theta 2744 beta 2.49       d99     57.01  Ws/d 0.681 Wt/d 0.681 Wf/d 1.035  l/(ky):  0.3: 0.67 (Ws 0.79, Wt 0.79, l_w 1.94)  0.5: 0.40 (Ws 0.48, Wt 0.48, l_w 2.03)  0.7: 0.26 (Ws 0.34, Wt 0.34, l_w 1.67)
+  bl_apg m16n Re_theta 3402 beta 2.10       d99     75.92  Ws/d 0.683 Wt/d 0.683 Wf/d 1.041  l/(ky):  0.3: 0.70 (Ws 0.79, Wt 0.79, l_w 1.87)  0.5: 0.40 (Ws 0.48, Wt 0.48, l_w 1.95)  0.7: 0.26 (Ws 0.34, Wt 0.34, l_w 1.59)
+  bl_apg m16n Re_theta 3902 beta 1.23       d99     92.36  Ws/d 0.688 Wt/d 0.688 Wf/d 1.044  l/(ky):  0.3: 0.69 (Ws 0.80, Wt 0.80, l_w 1.74)  0.5: 0.41 (Ws 0.48, Wt 0.48, l_w 1.78)  0.7: 0.28 (Ws 0.34, Wt 0.34, l_w 1.44)
+  bl_apg m18n Re_theta 2961 beta 4.42       d99     62.22  Ws/d 0.665 Wt/d 0.665 Wf/d 1.017  l/(ky):  0.3: 0.63 (Ws 0.77, Wt 0.77, l_w 2.41)  0.5: 0.37 (Ws 0.46, Wt 0.46, l_w 2.57)  0.7: 0.24 (Ws 0.33, Wt 0.33, l_w 2.10)
+  bl_apg m18n Re_theta 3762 beta 3.56       d99     84.51  Ws/d 0.660 Wt/d 0.660 Wf/d 1.022  l/(ky):  0.3: 0.67 (Ws 0.77, Wt 0.77, l_w 2.36)  0.5: 0.37 (Ws 0.46, Wt 0.46, l_w 2.53)  0.7: 0.25 (Ws 0.33, Wt 0.33, l_w 2.05)
+  bl_apg m18n Re_theta 4275 beta 1.39       d99     101.6  Ws/d 0.669 Wt/d 0.669 Wf/d 1.031  l/(ky):  0.3: 0.72 (Ws 0.78, Wt 0.78, l_w 2.15)  0.5: 0.42 (Ws 0.47, Wt 0.47, l_w 2.32)  0.7: 0.28 (Ws 0.33, Wt 0.33, l_w 1.92)
+
+EDDY-VISCOSITY FORM: nu_t = min(l_w^2|dU/dy|, Lambda M sqrt(tau_R)); tau_R = peak |tau| of the TURBULENT region
+  M = Wt (turbulent-region stress-weighted size; r dr weighting = equivalent-disc radius in axisymmetric flows)
+  M = Wtp (the same with planar weighting along a diameter in axisymmetric flows)
+  M = Ws, Wsa (stress region, planar / r dr), Wf (front-to-front width): as in the l-form table
+  plateau = median nu_t/(sqrt(tau_R) M) where nu_t,w > 2 nu_t (region-limited points); n = number of such points
+  Wt    channel nan (n 0)  open_channel nan (n 0)  pipe nan (n 0)  couette nan (n 0)  bl_zpg 0.108 (n 593)  bl_apg 0.105 (n 5769)  wall_jet 0.125 (n 922)  plane_jet 0.085 (n 1146)  round_jet 0.099 (n 878)  mixing_layer 0.108 (n 522)  plane_wake 0.105 (n 726)  wake_MRE_unforced 0.088 (n 726)  wake_MRE_forced 0.116 (n 726)
+  Wtp   channel nan (n 0)  open_channel nan (n 0)  pipe nan (n 0)  couette nan (n 0)  bl_zpg 0.108 (n 593)  bl_apg 0.105 (n 5769)  wall_jet 0.125 (n 922)  plane_jet 0.085 (n 1146)  round_jet 0.082 (n 878)  mixing_layer 0.108 (n 522)  plane_wake 0.105 (n 726)  wake_MRE_unforced 0.088 (n 726)  wake_MRE_forced 0.116 (n 726)
+  Ws    channel nan (n 0)  open_channel nan (n 0)  pipe nan (n 0)  couette nan (n 0)  bl_zpg 0.108 (n 593)  bl_apg 0.105 (n 5769)  wall_jet 0.126 (n 922)  plane_jet 0.169 (n 1146)  round_jet 0.164 (n 878)  mixing_layer 0.108 (n 522)  plane_wake 0.209 (n 726)  wake_MRE_unforced 0.176 (n 726)  wake_MRE_forced 0.233 (n 726)
+  Wsa   channel nan (n 0)  open_channel nan (n 0)  pipe nan (n 0)  couette nan (n 0)  bl_zpg 0.108 (n 593)  bl_apg 0.105 (n 5769)  wall_jet 0.126 (n 922)  plane_jet 0.169 (n 1146)  round_jet 0.103 (n 878)  mixing_layer 0.108 (n 522)  plane_wake 0.209 (n 726)  wake_MRE_unforced 0.176 (n 726)  wake_MRE_forced 0.233 (n 726)
+  Wf    channel nan (n 0)  open_channel nan (n 0)  pipe nan (n 0)  couette nan (n 0)  bl_zpg 0.064 (n 593)  bl_apg 0.070 (n 5769)  wall_jet 0.061 (n 922)  plane_jet 0.057 (n 1146)  round_jet 0.039 (n 878)  mixing_layer 0.056 (n 522)  plane_wake 0.042 (n 726)  wake_MRE_unforced 0.035 (n 726)  wake_MRE_forced 0.047 (n 726)
+  Wt: max/min over plane jet, round jet, mixing layer, wake (W&M), ZPG, APG = 1.27
+     with Lambda = ZPG plateau 0.108: plane_jet          needs 0.085 -> S ~ 0.105 x (0.108/0.085)^2 = 0.171
+     with Lambda = ZPG plateau 0.108: round_jet          needs 0.099 -> S ~ 0.094 x (0.108/0.099)^2 = 0.112
+     with Lambda = ZPG plateau 0.108: mixing_layer       needs 0.108 -> S ~ 0.069 x (0.108/0.108)^2 = 0.069
+     with Lambda = ZPG plateau 0.108: plane_wake         needs 0.105 -> S ~ 0.085 x (0.108/0.105)^2 = 0.090
+     with Lambda = ZPG plateau 0.108: wake_MRE_unforced  needs 0.088 -> S ~ 0.060 x (0.108/0.088)^2 = 0.090
+     with Lambda = ZPG plateau 0.108: wake_MRE_forced    needs 0.116 -> S ~ 0.105 x (0.108/0.116)^2 = 0.090
+  Wtp: max/min over plane jet, round jet, mixing layer, wake (W&M), ZPG, APG = 1.32
+     with Lambda = ZPG plateau 0.108: plane_jet          needs 0.085 -> S ~ 0.105 x (0.108/0.085)^2 = 0.171
+     with Lambda = ZPG plateau 0.108: round_jet          needs 0.082 -> S ~ 0.094 x (0.108/0.082)^2 = 0.164
+     with Lambda = ZPG plateau 0.108: mixing_layer       needs 0.108 -> S ~ 0.069 x (0.108/0.108)^2 = 0.069
+     with Lambda = ZPG plateau 0.108: plane_wake         needs 0.105 -> S ~ 0.085 x (0.108/0.105)^2 = 0.090
+     with Lambda = ZPG plateau 0.108: wake_MRE_unforced  needs 0.088 -> S ~ 0.060 x (0.108/0.088)^2 = 0.090
+     with Lambda = ZPG plateau 0.108: wake_MRE_forced    needs 0.116 -> S ~ 0.105 x (0.108/0.116)^2 = 0.090
+  Ws: max/min over plane jet, round jet, mixing layer, wake (W&M), ZPG, APG = 2.00
+     with Lambda = ZPG plateau 0.108: plane_jet          needs 0.169 -> S ~ 0.105 x (0.108/0.169)^2 = 0.043
+     with Lambda = ZPG plateau 0.108: round_jet          needs 0.164 -> S ~ 0.094 x (0.108/0.164)^2 = 0.041
+     with Lambda = ZPG plateau 0.108: mixing_layer       needs 0.108 -> S ~ 0.069 x (0.108/0.108)^2 = 0.069
+     with Lambda = ZPG plateau 0.108: plane_wake         needs 0.209 -> S ~ 0.085 x (0.108/0.209)^2 = 0.023
+     with Lambda = ZPG plateau 0.108: wake_MRE_unforced  needs 0.176 -> S ~ 0.060 x (0.108/0.176)^2 = 0.023
+     with Lambda = ZPG plateau 0.108: wake_MRE_forced    needs 0.233 -> S ~ 0.105 x (0.108/0.233)^2 = 0.023
+  Wsa: max/min over plane jet, round jet, mixing layer, wake (W&M), ZPG, APG = 2.04
+     with Lambda = ZPG plateau 0.108: plane_jet          needs 0.169 -> S ~ 0.105 x (0.108/0.169)^2 = 0.043
+     with Lambda = ZPG plateau 0.108: round_jet          needs 0.103 -> S ~ 0.094 x (0.108/0.103)^2 = 0.103
+     with Lambda = ZPG plateau 0.108: mixing_layer       needs 0.108 -> S ~ 0.069 x (0.108/0.108)^2 = 0.069
+     with Lambda = ZPG plateau 0.108: plane_wake         needs 0.209 -> S ~ 0.085 x (0.108/0.209)^2 = 0.023
+     with Lambda = ZPG plateau 0.108: wake_MRE_unforced  needs 0.176 -> S ~ 0.060 x (0.108/0.176)^2 = 0.023
+     with Lambda = ZPG plateau 0.108: wake_MRE_forced    needs 0.233 -> S ~ 0.105 x (0.108/0.233)^2 = 0.023
+  Wf: max/min over plane jet, round jet, mixing layer, wake (W&M), ZPG, APG = 1.79
+     with Lambda = ZPG plateau 0.064: plane_jet          needs 0.057 -> S ~ 0.105 x (0.064/0.057)^2 = 0.134
+     with Lambda = ZPG plateau 0.064: round_jet          needs 0.039 -> S ~ 0.094 x (0.064/0.039)^2 = 0.252
+     with Lambda = ZPG plateau 0.064: mixing_layer       needs 0.056 -> S ~ 0.069 x (0.064/0.056)^2 = 0.090
+     with Lambda = ZPG plateau 0.064: plane_wake         needs 0.042 -> S ~ 0.085 x (0.064/0.042)^2 = 0.195
+     with Lambda = ZPG plateau 0.064: wake_MRE_unforced  needs 0.035 -> S ~ 0.060 x (0.064/0.035)^2 = 0.195
+     with Lambda = ZPG plateau 0.064: wake_MRE_forced    needs 0.047 -> S ~ 0.105 x (0.064/0.047)^2 = 0.195
+  EXACTNESS MARGIN, nu_t form (smallest Lambda leaving the principle untouched; exact stress, D = 1):
+    channel / open channel (free surface mirrored), Wt = h: 0.0915
+    pipe, Wt = sqrt(2/3) R (r dr) : 0.0917;  Wtp = R: 0.0749
+    Couette, Wt = gap 2h, l_w = kappa min(y, 2h - y): 0.2005
+    CP1-like y0 0.79: Wt = 0.423, margin 0.1708
+    CP2-like y0 0.88: Wt = 0.448, margin 0.1796
+    CP3-like y0 0.97: Wt = 0.485, margin 0.1827
