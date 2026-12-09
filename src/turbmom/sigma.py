@@ -226,7 +226,8 @@ def l_step(y, sig, l_old, lw, alpha, ux, lin, rhs0, w, bc_lo, bc_hi):
         di[0], up[0], rhs[0] = 1.0, 0.0, 0.0
     if bc_hi == "zero":
         di[-1], lo[-1], rhs[-1] = 1.0, 0.0, 0.0
-    return np.maximum(tri(lo, di, up, rhs), 0.0)
+    ln = np.maximum(tri(lo, di, up, rhs), 0.0)
+    return np.where(ln > 1e-12 * max(float(ln.max()), 1e-300), ln, 0.0)   # no denormal lengths
 
 
 def komega_step(y, m, k, w, S, nu, adv_k, adv_w, bc_lo, bc_hi, kinf=0.0, winf=0.0, wwall=None,
@@ -516,6 +517,7 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
         nut = l * np.sqrt(sig)
     elif closure == "carried":
         lc = (l.copy() if l0 is None else np.asarray(l0, float).copy())
+        lc = np.where(lc > 1e-12 * max(float(lc.max()), 1e-300), lc, 0.0)
         if lower == "wall":
             lc[0] = 0.0
         nut = lc * np.sqrt(sig)

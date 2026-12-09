@@ -1,0 +1,115 @@
+Result 53 -- carried eddy length, unified scorecard
+constants frozen: kappa=0.401, A=25.2, p=0.639, q=0.352, C=0.1 (Result 50); c not used
+
+1. Calibration of alpha on the designated case: ZPG boundary layer, marched C_f error at Re_theta 2001
+   alpha 0.01: -19.09%  alpha 0.03: -16.36%  alpha 0.1: -9.03%  alpha 0.2: -3.48%  alpha 0.3: +0.13%  alpha 0.5: +4.04%  alpha 1: +7.66%
+   iteration 1: alpha 0.29634: -0.019%
+   alpha = 0.2963  (|C_f error| at Re_theta 2001 = 0.02%).  FROZEN for every row below.
+
+2. Parallel flows: drag error vs DNS.  Columns: principle | Result 50 (sigma, C = 0.1) | Result 52 (= principle,
+   identity) | k-w 2006 | Result 53.  Diagnostics of Result 53: l/l_w in the core (eta 0.3-0.9) min/max,
+   at eta 0.5, maximum in the buffer layer (y+ 3-40); Couette: at the centre (mid-gap kink)
+   channel186          +1.7% |   +1.7% |   +1.7% |   +6.6% |   +2.1%   l/l_w core 0.989-1.109, eta .5 0.991, buffer max 1.012
+   channel550          -1.7% |   -1.7% |   -1.7% |   -0.5% |   -1.2%   l/l_w core 0.989-1.101, eta .5 0.991, buffer max 1.013
+   channel934          +0.2% |   +0.3% |   +0.2% |   +0.6% |   +0.7%   l/l_w core 0.989-1.092, eta .5 0.992, buffer max 1.013
+   channel2000         +0.6% |   +0.6% |   +0.6% |   +0.2% |   +1.0%   l/l_w core 0.989-1.099, eta .5 0.992, buffer max 1.014
+   channel4179         -0.5% |   -0.5% |   -0.5% |   -1.2% |   -0.1%   l/l_w core 0.989-1.091, eta .5 0.992, buffer max 1.014
+   pipe496             +0.1% |   +0.2% |   +0.1% |   +2.9% |   +0.7%   l/l_w core 0.993-1.046, eta .5 0.999, buffer max 1.013
+   pipe1132            +1.4% |   +1.5% |   +1.4% |   +2.6% |   +2.0%   l/l_w core 0.994-1.040, eta .5 0.999, buffer max 1.013
+   pipe1972            +1.9% |   +1.9% |   +1.9% |   +2.4% |   +2.4%   l/l_w core 0.993-1.040, eta .5 0.999, buffer max 1.014
+   pipe3027            +1.4% |   +1.4% |   +1.4% |   +1.6% |   +1.9%   l/l_w core 0.993-1.039, eta .5 0.999, buffer max 1.014
+   pipe6008            +1.4% |   +1.4% |   +1.4% |   +1.1% |   +1.9%   l/l_w core 0.993-1.037, eta .5 0.999, buffer max 1.014
+   pipe12055           +0.8% |   +0.8% |   +0.8% |   +0.3% |   +1.3%   l/l_w core 0.993-1.036, eta .5 0.999, buffer max 1.014
+   open_channel181     +3.5% |   +3.5% |   +3.5% |   +8.6% |   +3.9%   l/l_w core 0.989-1.110, eta .5 0.991, buffer max 1.012
+   open_channel541     +1.0% |   +1.0% |   +1.0% |   +2.3% |   +1.5%   l/l_w core 0.989-1.101, eta .5 0.991, buffer max 1.013
+   open_channel994     +1.5% |   +1.5% |   +1.5% |   +1.8% |   +1.9%   l/l_w core 0.989-1.091, eta .5 0.992, buffer max 1.013
+   open_channel1996    +1.4% |   +1.4% |   +1.4% |   +1.0% |   +1.8%   l/l_w core 0.989-1.099, eta .5 0.992, buffer max 1.014
+   open_channel3009    +0.4% |   +0.4% |   +0.4% |   -0.3% |   +0.8%   l/l_w core 0.989-1.094, eta .5 0.992, buffer max 1.014
+   open_channel6010    +1.1% |   +1.1% |   +1.1% |   +0.2% |   +1.5%   l/l_w core 0.989-1.087, eta .5 0.991, buffer max 1.014
+   couette170          -3.5% |   -3.5% |   -3.5% |   -9.8% |   -2.6%   l/l_w core 1.001-1.004, eta .5 1.002, buffer max 1.014  centre 1.0001
+   couette258          -3.9% |   -3.9% |   -3.9% |  -10.4% |   -3.1%   l/l_w core 1.000-1.002, eta .5 1.001, buffer max 1.014  centre 1.0001
+   couette509          -7.0% |   -7.0% |   -7.0% |  -13.3% |   -6.2%   l/l_w core 1.000-1.001, eta .5 1.001, buffer max 1.014  centre 1.0000
+   couette989          -6.3% |   -6.2% |   -6.3% |  -12.5% |   -5.6%   l/l_w core 1.000-1.000, eta .5 1.000, buffer max 1.014  centre 1.0000
+   couette1033         -5.5% |   -5.5% |   -5.5% |  -11.8% |   -4.8%   l/l_w core 1.000-1.000, eta .5 1.000, buffer max 1.014  centre 1.0000
+   couette1975         -2.7% |   -2.7% |   -2.7% |   -8.9% |   -2.0%   l/l_w core 1.000-1.000, eta .5 1.000, buffer max 1.014  centre 1.0000
+   Result 53 minus principle: +0.40 to +0.86 points
+
+3. Couette-Poiseuille, KKH (Re_tau fixed wall / moving wall / zero-stress height y0/delta)
+   CP1 DNS 148 / 79.0 / 1.556 | principle: 147.9 (-0.1%) / 79.1 (+0.1%) / 1.556 | R50: 147.9 (-0.0%) / 79.0 (-0.0%) / 1.556 | k-w: 147.6 (-0.3%) / 79.6 (+0.8%) / 1.549 | R53: 148.1 (+0.1%) / 78.7 (-0.4%) / 1.560
+   CP2 DNS 152 / 49.0 / 1.813 | principle: 151.5 (-0.3%) / 54.5 (+11.2%) / 1.771 | R50: 151.6 (-0.3%) / 54.4 (+11.0%) / 1.772 | k-w: 151.9 (-0.1%) / 53.4 (+9.0%) / 1.780 | R53: 151.7 (-0.2%) / 53.9 (+9.9%) / 1.776
+   CP3 DNS 154 / 17.7 / 1.974 | principle: 152.3 (-1.1%) / 27.5 (+55.3%) / 1.937 | R50: 152.3 (-1.1%) / 27.1 (+53.1%) / 1.939 | k-w: 151.7 (-1.5%) / 30.6 (+72.6%) / 1.922 | R53: 156.0 (+1.3%) / 19.6 (+10.6%) / 2.032
+
+4. ZPG boundary layer, marched from Re_theta 677 (DNS inflow: sigma = -uv, l = DNS mixing length); C_f error
+   Re_theta           1007    1421    2001    2537    3032    3274    3626    3969    4061
+   principle         -6.3%   -5.3%   -3.5%   -2.2%   -1.5%   -0.9%   -0.7%   -0.2%   -0.1%
+   Result 50         -7.3%   -6.8%   -5.0%   -3.7%   -3.0%   -2.4%   -2.2%   -1.7%   -1.6%
+   Result 52         -5.6%   -4.0%   -2.0%   -0.8%   -0.2%   +0.3%   +0.5%   +1.0%   +1.1%
+   k-w 2006          -2.8%   -1.3%   +1.5%   +2.9%   +3.5%   +4.1%   +4.1%   +4.6%   +4.6%
+   Result 53         +2.5%   -0.5%   -0.0%   +1.0%   +1.6%   +2.2%   +2.5%   +3.0%   +3.1%
+   R53 dx/2          +2.5%   -0.5%   -0.0%   +0.9%   +1.6%   +2.2%   +2.5%   +3.0%   +3.2%
+   Result 53 minus principle: +8.8 +4.9 +3.4 +3.2 +3.1 +3.2 +3.2 +3.2 +3.3
+   (Result 52's column is on bl.march with snapped delta99, its own principle column there: -5.2 -4.0 -2.0 -0.7 +0.0 +0.6 +0.8 +1.3 +1.4)
+   steps at the Picard cap (50): 7 of 3326
+
+5. APG boundary layers (Bobke et al. 2017, held out), marched from x = 347 with the LES U_e(x); C_f error at x = 600 ... 2300
+   x:                  600     900    1200    1500    1800    2100    2300
+== b1n  beta(x):  1.06  1.10  1.02  0.96  0.92  0.85  0.66
+   principle      -16.2%  -12.6%  -10.1%   -8.7%   -7.1%   -6.4%   -5.8%
+   Result 50      -16.6%  -13.7%  -11.3%  -10.0%   -8.4%   -7.7%   -7.0%
+   Result 52      -11.8%   -5.1%   -2.1%   -0.9%   +0.2%   +0.3%   +0.6%
+   k-w 2006        -9.5%   -4.9%   +0.3%   +3.3%   +5.9%   +6.9%   +7.6%
+   Result 53      +13.2%  +18.3%  +16.4%  +15.3%  +15.8%  +15.4%  +15.2%
+   R53 - princ.   +29.4   +30.9   +26.5   +24.0   +22.9   +21.8   +20.9 
+== b2n  beta(x):  1.58  2.11  2.13  2.07  2.00  1.74  1.08
+   principle      -19.0%  -15.1%  -12.2%   -8.4%   -7.2%   -7.2%   -6.1%
+   Result 50      -19.4%  -16.3%  -13.7%   -9.9%   -8.9%   -8.9%   -7.6%
+   Result 52      -13.1%   -3.0%   +1.2%   +5.3%   +5.8%   +5.0%   +5.1%
+   k-w 2006       -10.9%   -5.0%   +1.7%   +8.5%  +11.1%  +11.5%  +12.2%
+   Result 53      +18.0%  +32.5%  +31.7%  +33.0%  +32.3%  +30.2%  +27.8%
+   R53 - princ.   +37.0   +47.5   +43.9   +41.3   +39.5   +37.5   +33.9 
+== m13n  beta(x):  1.62  1.43  1.22  1.09  1.01  0.92  0.76
+   principle      -18.8%  -12.1%   -9.7%   -8.4%   -8.1%   -7.3%   -7.9%
+   Result 50      -19.2%  -13.2%  -11.0%   -9.7%   -9.4%   -8.5%   -9.0%
+   Result 52      -12.0%   -2.1%   +0.0%   +0.4%   -0.2%   -0.2%   -1.5%
+   k-w 2006       -11.7%  -11.9%   -8.6%   -4.0%   -0.8%   +2.2%   +2.5%
+   Result 53      +21.4%  +28.2%  +23.2%  +20.6%  +18.3%  +17.6%  +15.5%
+   R53 - princ.   +40.1   +40.3   +32.9   +29.0   +26.5   +24.9   +23.4 
+== m16n  beta(x):  2.26  2.76  2.59  2.36  2.10  1.71  0.96
+   principle      -21.8%  -15.8%   -9.8%   -7.8%   -7.4%   -7.8%   -8.4%
+   Result 50      -22.2%  -17.1%  -11.2%   -9.3%   -8.9%   -9.2%   -8.5%
+   Result 52      -12.8%   +0.8%   +7.7%   +8.5%   +7.4%   +5.9%   +3.6%
+   k-w 2006       -10.5%   -2.1%   +8.7%  +12.8%  +14.0%  +13.3%  +11.5%
+   Result 53      +27.0%  +43.4%  +44.3%  +41.1%  +37.8%  +33.3%  +27.7%
+   R53 - princ.   +48.8   +59.3   +54.0   +48.9   +45.1   +41.0   +36.1 
+== m18n  beta(x):  2.27  3.97  4.53  4.26  3.55  2.56  0.93
+   principle      -21.2%  -15.4%   -6.5%   -5.1%   -4.1%   -2.9%   -8.8%
+   Result 50      -21.5%  -16.8%   -8.4%   -7.1%   -6.1%   -4.9%  -10.3%
+   Result 52      -13.1%   +3.3%  +17.4%  +18.6%  +18.2%  +16.7%   +7.3%
+   k-w 2006       -10.0%   -0.9%  +15.2%  +20.6%  +22.6%  +23.4%  +14.0%
+   Result 53      +26.1%  +57.9%  +70.3%  +66.8%  +60.9%  +54.7%  +36.9%
+   R53 - princ.   +47.2   +73.3   +76.7   +71.9   +64.9   +57.7   +45.7 
+
+6. Free shear.  S = dy_1/2/dx (jets), (U_inf/U_0) dy_1/2/dx (wake), (U_c/U_s) d(y_.9 - y_.1)/dx (mixing layer)
+   flow                        measured principle      R50      R52  k-w 2006      R53  R53 fine
+   plane jet              0.100-0.110      0.1814   0.1522   0.1052    0.1069   0.1026    0.0875   (drift 4.59%, it 275)
+      Lambda = l/y_1/2 at xi 0, .25, .5, 1, 1.5, 2: 0.271 0.431 0.418 0.049 0.000 0.000   Sigma: 0.0088 0.0169 0.0256 0.0214 0.0000 0.0000
+   round jet              0.086-0.102      0.1239   0.1183   0.0533    0.0913   0.1136*    0.0952*   (drift 0.93%, it 4000)
+      Lambda = l/y_1/2 at xi 0, .25, .5, 1, 1.5, 2: 0.393 0.459 0.428 0.044 0.000 0.000   Sigma: 0.0226 0.0280 0.0344 0.0220 0.0000 0.0000
+   plane wake             0.070-0.100      0.0695   0.0610   0.0663    0.1103   0.0483*    0.0410*   (drift 1.86%, it 4000)
+      Lambda = l/y_1/2 at xi 0, .25, .5, 1, 1.5, 2: 0.790 0.665 0.527 0.035 0.000 0.000   Sigma: 0.0165 0.0203 0.0277 0.0232 0.0000 0.0000
+   plane wake, marched in physical coordinates (cross-check): local S over y_1/2 3-7.5 / 7.5-15 / 15-30: 0.0544 / 0.0570 / 0.0566
+      l/y_1/2 at xi 0, .5, 1, 1.5, 2: 0.703 0.488 0.030 0.000 0.000   sigma/U_0^2: 0.0186 0.0319 0.0589 0.0000 0.0000   deficit/U_0: 1.000 0.927 0.500 -0.000 0.000
+   (principle and Result 50 wake marches: 0.0684 and 0.0573, turbmom_unify_sigma.log)
+   mixing layer r = 0.0       0.06-0.11    0.0769      nan   0.0631       nan   0.0568       nan   (marched; R52 in similarity form, its principle there 0.0713)
+   mixing layer r = 0.6       0.06-0.11    0.0580   0.0488   0.0711    0.0458   0.0411    0.0375   (marched; R52 in similarity form, its principle there 0.0655)
+   mixing layer r = 0.9       0.06-0.11    0.0580      nan   0.0721       nan   0.0402       nan   (marched; R52 in similarity form, its principle there 0.0657)
+   wall jet                 0.073-0.081    0.0694   0.0716 0.065-0.075    0.0982   0.1050    0.1043   (marched, inertia floor 1e-2; fine = dx/2)
+     wall jet y_m/y_1/2       0.13-0.17     0.117    0.116 0.111-0.127     0.101    0.085     0.086
+   wall-jet edge/y_1/2: principle 2.94, R53 1.33; momentum drift (last 3/4) R53 -4.64%
+
+   Ratios (measured: wake/plane jet 0.71-0.98; round/plane jet 0.82-1.0)
+   principle wake/jet 0.38   round/plane 0.68
+   R50       wake/jet 0.40   round/plane 0.78
+   R52       wake/jet 0.63   round/plane 0.51
+   komega    wake/jet 1.03   round/plane 0.85
+   R53       wake/jet 0.47   round/plane 1.11

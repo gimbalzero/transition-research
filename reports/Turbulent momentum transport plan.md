@@ -2263,6 +2263,59 @@ Every data set of Results 50 and 52, unchanged: channels (Hoyas & Jiménez, Loza
 - Free shear: inside the measured ranges; wake/plane jet in 0.71–0.98, round/plane in 0.82–1.0.
 - Failing rows are reported and diagnosed; no switch is added.
 
+### Amendments, disclosed (numerical; none changes the rule or α)
+
+1. **Similarity iteration.** With Result 50's iteration (20 inner pseudo-time sub-steps per update of the velocity profile) the carried-length similarity solutions diverged (S ran to the bracket limit). The cause: with the shear frozen during the sub-steps, σ and l grow together wherever α|f′| > S e a, because free shear has no local equilibrium of the σ–l pair; their amplitude is fixed only through the momentum equation. The carried option therefore uses 2 sub-steps per velocity update and relaxation 0.2 (`SIM` in the script). Check: the wake solved this way agrees with the same equations marched in physical coordinates (0.053 against 0.055 at α = 0.29). The plane and round jets stay in similarity form, as in Result 50: a re-check of the physical jet march with the 10⁻² inertia floor still fails to reproduce the principle's plane jet (S drifts from 1.2 to 0.6), so it is not used.
+2. **Denormal guard.** Lengths below 10⁻¹² of the profile maximum are set to zero after each l update and in the initial profile. Without it, denormal initial lengths at the mixing-layer edges overflowed σ^{3/2}/l. It was added after the other rows had run; only the mixing-layer rows were re-run, and it cannot change any other row beyond that level.
+3. **A claim of the rule text is falsified.** "Near walls ... the buffer layer is the principle": the drift raises l in the buffer layer by up to 1.4% at the calibrated α (4% at α = 0.1), because σ rises steeply there and the σ flux carries eddies toward the wall. It is reported below and was not changed.
+
+### Results (α = 0.2963, frozen)
+
+*Designated case.* Marched ZPG C_f error at Re_θ 2001 against α: −19.1% (0.01), −16.4% (0.03), −9.0% (0.1), −3.5% (0.2), +0.1% (0.3), +4.0% (0.5), +7.7% (1). One regula-falsi step gives **α = 0.2963** (−0.02%). Side check, not a test: in freely decaying turbulence (no production, no wall) the two equations give σ ∝ t^(−n) with n = 2/(2α + 1) = 1.26, inside the measured range of grid-turbulence decay exponents (about 1.1–1.4).
+
+*Unified scorecard* (same constants, same code, every row; drag or C_f error, or spreading rate S). Principle, Result 50 and k–ω 2006 are on the same solvers (`turbmom_unify_sigma.json`); Result 52 from its log (identical to the principle in parallel flows).
+
+| Flow | Measured | Principle | Result 50 | Result 52 | k–ω 2006 | **Result 53** |
+|---|---|---|---|---|---|---|
+| Channel Re_τ 186 / 550–4179 | DNS | +1.7% / −1.7% to +0.6% | +1.7% / −1.7% to +0.6% | = principle | +6.6% / −1.2% to +0.6% | **+2.1% / −1.2% to +1.0%** |
+| Pipe 496–12055 | DNS | +0.1% to +1.9% | +0.2% to +1.9% | = principle | +0.3% to +2.9% | **+0.7% to +2.4%** |
+| Open channel 181 / 541–6010 | DNS | +3.5% / +0.4% to +1.5% | same | = principle | +8.6% / −0.3% to +2.3% | **+3.9% / +0.8% to +1.9%** |
+| Plane Couette 170–1975 | DNS | −2.7% to −7.0% | −2.7% to −7.0% | = principle | −8.9% to −13.3% | **−2.0% to −6.2%** |
+| KKH fixed-wall Re_τ (CP1/2/3) | 148 / 152 / 154 | −0.1 / −0.3 / −1.1% | 0.0 / −0.3 / −1.1% | = principle | −0.3 / −0.1 / −1.5% | **+0.1 / −0.2 / +1.3%** |
+| KKH moving-wall Re_τ | 79 / 49 / 17.7 | +0.1 / +11 / +55% | 0.0 / +11 / +53% | = principle | +0.8 / +9 / +73% | **−0.4 / +10 / +11%** |
+| ZPG BL, Re_θ 1007–4061 (marched) | DNS | −6.3% to −0.1% | −7.3% to −1.6% | −5.6% to +1.1% | −2.8% to +4.6% | **+2.5% to +3.1% (−0.5% at 1421)** |
+| APG BL ×5, x 1500–2300 (held out) | LES | −2.9% to −8.8% | −4.9% to −10.3% | −1.5% to +18.6% | −4.0% to +23.4% | **+15% to +67%** |
+| APG BL ×5, x = 600 | LES | −16% to −22% | −17% to −22% | −12% to −13% | −10% to −12% | **+13% to +27%** |
+| Plane jet | 0.100–0.110 | 0.181 | 0.152 | 0.105 | 0.107 | **0.103 (n 1001); 0.088 (n 3001)** |
+| Round jet | 0.086–0.102 | 0.124 | 0.118 | 0.053 | 0.091 | **0.114 (n 1001); 0.095 (n 3001)** |
+| Plane wake | 0.070–0.100 | 0.0695 | 0.061 | 0.066 | 0.110 | **0.048 (n 1001); 0.041 (n 3001); marched 0.057** |
+| Mixing layer r = 0 / 0.6 / 0.9 | 0.06–0.11 | 0.077 / 0.058 / 0.058 (marched) | – / 0.049 / – | 0.063 / 0.071 / 0.072 | – / 0.046 / – | **0.057 / 0.041 / 0.040** |
+| Wall jet S (marched) | 0.073–0.081 | 0.069 | 0.072 | 0.065–0.075 | 0.098 | **0.105 (step-converged: 0.104 at dx/2)** |
+| Wall jet y_m/y½ | 0.13–0.17 | 0.117 | 0.116 | 0.111–0.127 | 0.101 | **0.085** |
+| **Wake / plane jet** | **0.71–0.98** | 0.38 | 0.40 | 0.63 | 1.03 | **0.47 (0.47 at n 3001)** |
+| Round / plane jet | 0.82–1.0 | 0.68 | 0.78 | 0.51 | 0.85 | **1.11 (1.09)** |
+
+APG detail, C_f error at x = 600 / 900 / 1200 / 1500 / 1800 / 2100 / 2300: b1n +13 / +18 / +16 / +15 / +16 / +15 / +15; b2n +18 / +33 / +32 / +33 / +32 / +30 / +28; m13n +21 / +28 / +23 / +21 / +18 / +18 / +16; m16n +27 / +43 / +44 / +41 / +38 / +33 / +28; m18n +26 / +58 / +70 / +67 / +61 / +55 / +37. The error grows with β (log, section 5).
+
+*Checks.*
+- **Couette core not smoothed** (Result 13's constraint): l/l_w = 1.0000 at the mid-gap kink and 1.000–1.004 over η 0.3–0.9 in every Couette case, because σ is uniform there and the drift vanishes. Channel and pipe cores: l/l_w 0.99 at η = 0.5, rising to 1.04–1.11 next to the centreline, where l_w → 0 and ν_t carries almost no momentum. Buffer layer: l/l_w up to 1.014. In total, Result 53 minus the principle is **+0.40 to +0.86 points** in every parallel flow: the declared 1-point criterion is met.
+- Numerics: ZPG march dx/2 changes C_f by ≤ 0.1 point; the wall jet is step-converged (0.1050 / 0.1043). **The free-shear similarity rates are not grid-converged.** n 1001 to 3001 lowers every S by 15–17% (plane jet 0.103 to 0.088), because the length falls to zero at a sharp front that the coarse grid smears. The round jet and wake did not meet the stop test (drift 0.9% and 1.9% over the last 200 iterations). The ratios are grid-robust (wake/jet 0.47 and 0.47; round/plane 1.11 and 1.09). The wake march in physical coordinates gives 0.054–0.057.
+
+*Profiles.* In every free flow l is largest inside and **falls to zero at the front**. Λ = l/y½ at ξ = 0 / 0.5 / 1 is 0.27 / 0.42 / 0.05 (plane jet), 0.39 / 0.43 / 0.04 (round jet) and 0.79 / 0.53 / 0.04 (wake, oldest fluid at the centre). The 1% velocity point sits at 1.03–1.06 y½ against about 2.3 measured in the plane jet. The wall jet's front is at 1.33 y½ (principle 2.9).
+
+### Verdict
+
+**Negative for the goal, by the rule fixed before solving.**
+- **Parallel wall flows: kept.** Within 0.4–0.9 points of the principle everywhere, the Couette core is exactly unsmoothed, and the KKH CP3 moving-wall error drops from +55% to +11%. A carried length whose local equilibrium is the wall length, transported by the mean flow and by the σ flux, leaves the internal flows intact. The near-wall claim of the rule text was wrong at the 1.4% level (amendment 3), and this is visible in drag at under 1 point.
+- **Boundary layers: the history length cannot replace the edge cap.** The ZPG layer is held to +2.5% to +3.1% (calibrated on the DNS, so +3 to +9 points above the principle; the declared ±2-point criterion is missed). The held-out APG layers fail by +15% to +67% downstream, getting worse with β. The expectation stated in advance, that l/δ ∝ α√σ/v_E would stay invariant because entrainment rises with the outer intensity, is falsified. Eddies that grow at α√σ in an outer layer with τ̂ up to 2.5 outgrow the layer's thickening. This is the failure of Result 15's "lag, no cap" (+20% to +80%) in a new form. The data's outer cap (Result 15: l/(κy) the same function of η at any β) is geometric, not historical.
+- **Free shear: two of the three requirements are not met.** The plane jet lands in range on the coarse grid only (0.103; 0.088 on the fine grid). The wake (0.041–0.057) and the mixing layers at r = 0.6 and 0.9 (0.040–0.041) are 20–40% too slow. The wall jet is 30% too fast with y_m/y½ 0.085. **Wake/jet moves from 0.38 to 0.47**, not to the 0.72 expected from the S³ ∝ α²Σ argument, and the round/plane ratio overshoots to 1.1.
+- **Diagnosis.** The decisive failure is at the turbulent front, the same in every free flow and in the APG outer layers. Fluid that is entrained carries no eddies and grows them from zero at α√σ. The σ-flux drift that was meant to hand it the front's eddy size moves at about 2Clu′ with C = 0.1, which is far too slow. So every TNTI acts in effect as an l → 0 boundary, which is exactly what Result 51's data rule out (ν_t flat to the interface). The profiles collapse to compact, sharp-fronted shapes whose spreading rates depend on the grid, and jets and wakes end up with similar edge-limited lengths (ratio 0.47). In the APG layer the opposite side of the same mechanism shows: with no geometric limit in the interior, history alone does not stop the outer eddies.
+- **What it means for the conviction.** A carried length can carry the wall-flow principle exactly (it is a valid generalisation of the principle for internal flows, with one constant α ≈ 0.3 that is also consistent with grid-turbulence decay). But growth-and-history, with walls as the only limiter, is not the missing jet/wake ingredient, and it destroys the boundary-layer outer cap. Two things would be needed and are not present in this rule:
+  1. engulfment that hands the interior eddy size to entrained fluid at a rate of order u′, not C u′. This is Result 51's "TNTIs do not limit";
+  2. a non-historical outer limit in boundary layers that tracks δ independently of the outer stress. This is Result 15's cap.
+
+  No switch was added, and every default is unchanged (option `closure="carried"` only).
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
