@@ -281,7 +281,8 @@ def main():
              (("principle", 0.0, 801, 0.01), ("sigma", C, 801, 0.01), ("sigma", C, 1601, 0.005), ("komega", 0.0, 801, 0.01),
               ("sigma", C_SENS, 801, 0.01))]
     jobs += [(f"wj_{cl}_{Cv}_{dx}", job_walljet, (cl, Cv, dx)) for cl, Cv, dx in
-             (("principle", 0.0, 0.01), ("sigma", C, 0.01), ("sigma", C, 0.005), ("komega", 0.0, 0.01), ("sigma", C_SENS, 0.01))]
+             (("principle", 0.0, 0.005), ("sigma", C, 0.005), ("sigma", C, 0.0025), ("sigma", C, 0.01), ("komega", 0.0, 0.005),
+              ("sigma", C_SENS, 0.005))]
     R = pool_map(jobs, cache)
     out = dict(C=C, S_cal=Scal, calibration=cal, rows=R)
 
@@ -343,13 +344,14 @@ def main():
     g = lambda q: q.get("S_0.5", np.nan)
     tab["mixing"] = dict(principle=g(mp), sigma=g(ms), komega=g(mk), sens=g(m1))
     P(f"   {'mixing layer r = 0.6':22s} {'0.069 (0.06-0.11)':>13s} {g(mp):9.4f} {g(ms):9.4f} {g(mf):10.4f} {g(mk):9.4f} {g(m1):8.4f}   (marched)")
-    wp = R["wj_principle_0.0_0.01"]; ws = R[f"wj_sigma_{C}_0.01"]; wf = R[f"wj_sigma_{C}_0.005"]
-    wk = R["wj_komega_0.0_0.01"]; w1 = R[f"wj_sigma_{C_SENS}_0.01"]
+    wp = R["wj_principle_0.0_0.005"]; ws = R[f"wj_sigma_{C}_0.005"]; wf = R[f"wj_sigma_{C}_0.0025"]
+    wk = R["wj_komega_0.0_0.005"]; w1 = R[f"wj_sigma_{C_SENS}_0.005"]
     gs = lambda q: q.get("S", np.nan)
     tab["wall_jet"] = dict(principle=gs(wp), sigma=gs(ws), komega=gs(wk), sens=gs(w1))
     P(f"   {'wall jet':22s} {'0.073-0.081':>13s} {gs(wp):9.4f} {gs(ws):9.4f} {gs(wf):10.4f} {gs(wk):9.4f} {gs(w1):8.4f}   (marched)")
     gy = lambda q: q.get("ym", np.nan)
     P(f"   {'  wall jet y_m/y_1/2':22s} {'0.13-0.17':>13s} {gy(wp):9.3f} {gy(ws):9.3f} {gy(wf):10.3f} {gy(wk):9.3f} {gy(w1):8.3f}")
+    P(f"   wall jet: columns at dx = 0.005 y_1/2-scale ('sigma fine' = 0.0025); sigma at dx 0.01 gives {gs(R[f'wj_sigma_{C}_0.01']):.4f} (not step-converged)")
     P(f"   wall-jet edge / y_1/2 (plateau check): principle {wp.get('Yhi', np.nan):.2f}, sigma {ws.get('Yhi', np.nan):.2f}, k-w {wk.get('Yhi', np.nan):.2f}")
     P("")
     P("   Ratios (measured: wake/plane jet 0.71-0.98; round/plane jet 0.82-1.0)")
