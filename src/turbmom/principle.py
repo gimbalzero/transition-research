@@ -48,15 +48,24 @@ def length(yp, tau, geometry="channel", eta=None, edge_eta=None, const=None, ppl
     """roughness (optional, Result 39): dict(ks_plus=k_s+, d0=d0/k_s[, dD=dD/k_s]). The near-wall
     part sees a displaced origin: the wall distance y+ -> y+ + d0 k_s+ and the damping argument
     y+ -> y+ + dD k_s+ (dD defaults to d0); tau, r/R and the edge stay functions of the true y (the
-    outer part is unchanged). None = smooth wall. pplus: optional stress-gradient damping (Result 37)."""
+    outer part is unchanged). None = smooth wall. pplus: optional stress-gradient damping (Result 37).
+
+    Optional transitional switch (Result 49): with roughness["krms_plus"] (r.m.s. roughness height in
+    wall units) and roughness["cv"] given, both shifts are multiplied by the fraction of roughness
+    peaks that protrude through the viscous sublayer, taking Rayleigh-distributed peak amplitudes
+    of r.m.s. krms+ and a sublayer of height cv*A:  g = exp(-(cv*A/krms+)^2 / 2). Without these
+    keys g = 1 (Result 39 unchanged)."""
     k = {**CONST, **(const or {})}
     A = damping_A(k["A"], k.get("Bp", 0.0), pplus)
     t = np.maximum(tau, 1e-12)
     yd = yp
     if roughness is not None:
         ks = roughness["ks_plus"]
-        yd = yp + roughness.get("dD", roughness["d0"]) * ks
-        yp = yp + roughness["d0"] * ks
+        g = 1.0
+        if roughness.get("krms_plus") is not None and roughness.get("cv") is not None:
+            g = float(np.exp(-0.5 * (roughness["cv"] * A / max(roughness["krms_plus"], 1e-12)) ** 2))
+        yd = yp + g * roughness.get("dD", roughness["d0"]) * ks
+        yp = yp + g * roughness["d0"] * ks
     F = t ** k["p"]
     if geometry == "pipe" and k["q"]:
         F = F * np.maximum(1.0 - eta, 1e-12) ** k["q"]

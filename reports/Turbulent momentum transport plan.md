@@ -1420,6 +1420,30 @@ All 14 maxima fall within −3.5% to +0.7%. The model also gets the main trend r
 
 **Verdict.** The principle extends to two-component mean flows without new constants, to within about 3.5% on the friction maxima. The one systematic miss is a skew-induced friction rise on the weakly stressed wall.
 
+## Result 49: transitional roughness with a second geometry input (k_rms/k_s) and a sublayer-protrusion switch
+
+**Question.** Result 39 left the transitional roughness function (5 ≲ k_s⁺ ≲ 70) as an input: no single-constant displaced-origin rule fits both Nikuradse's sand and the irregular G24 surface, so ΔU⁺ is not a function of k_s⁺ alone. Can one measurable geometry statistic plus a physical mechanism predict the transitional ΔU⁺ of several surfaces with one rule and one constant fixed on one surface?
+
+**Data** (`data/rough_wall_transitional/`, sources in `README.md`). A surface is usable only if its source gives a fully rough k_s **and** height statistics **and** ΔU⁺ in the transitional range:
+- **Grit-blasted** industrial surface: DNS, 8 points from k_s⁺ = 3.3 to 104 (Thakkar, Busse & Sandham 2018, JFM 837 R1; statistics from Thakkar et al. 2017, sample s8). k_s = 0.87 Sz, k_rms/k_s = 0.247, Sk = −0.52, ES = 0.23.
+- **Graphite** surface: DNS, 7 points from k_s⁺ = 20 to 160 (Busse, Thakkar & Sandham 2017, JFM 810). k_s = (4/3) Sz, k_rms/k_s = 0.167, Sk = +0.28, ES = 0.28.
+- **G24** Gaussian surface: DNS, 4 points from k_s⁺ = 26 to 105 (Yang et al. 2022, as in Result 39). k_rms/k_s = 0.190, Sk = 0, ES = 0.43.
+- **Egg-carton sinusoid** with Λ = 0.18: DNS, k_s = 4.1k (Chan et al. 2015), one point at k_s⁺ = 41 (MacDonald et al. 2016, full-span channel). k_rms/k_s = 0.122, Sk = 0, ES = 0.36.
+- **Three Gaussian power-law surfaces** (spectral slope P = −0.5, −1, −1.5): channel experiment, ΔU⁺ against k_s⁺ from 0.5 to 30 (Barros, Schultz & Flack 2018). Digitised from the figure, about ±0.15 in ΔU⁺. k_rms/k_s = 0.49, 0.93 and 1.92, Sk ≈ 0, ES = 0.14, 0.12 and 0.09.
+- **Nikuradse** sand (the 324 rows of Result 39). The sand was never scanned, so its k_rms/k_s comes from an idealisation: a hexagonally close-packed monolayer of spheres with gaps down to the plate, giving k_rms/D = 0.267, Sk = −1.98 and ES = 1.33. As a sensitivity check, the value of the grit-blasted surrogate (0.247) is also run.
+- **Collected but not usable** (no fully rough k_s, one Reynolds number each): the 17 industrial surfaces of Thakkar et al. 2017 (at k⁺ = 30), and the other MacDonald et al. 2016 sinusoids (Λ = 0.05–0.54 at k⁺ = 10). Both are tabulated for a later rule that does not need k_s.
+
+**Rule fixed before solving** (written into this report and committed before any held-out case was solved). Result 39 rule 2 is kept as the fully rough limit: origin d0 = 0.0396 k_s in the length, damping removed up to the grain tops (dD = 1). Both shifts are multiplied by g, the fraction of roughness peaks that protrude through the viscous sublayer:
+
+    l+ = κ (y+ + g d0 k_s+) (1 − e^(−(y+ + g k_s+)√τ/A)) τ^p (r/R)^q,   g = exp(−½ (c_v A / k_rms+)²)
+
+Peak amplitudes of a random surface follow a Rayleigh distribution of scale k_rms, and P(amplitude > h) = exp(−h²/2k_rms²). So the protruding fraction is g, for a sublayer of height c_v·A (A = 25.2 is the principle's own damping length). The geometry enters only through k_rms⁺ = (k_rms/k_s)·k_s⁺; k_s still sets the fully rough limit. The model has one new constant, c_v, and g → 1 recovers Result 39 rule 2 exactly. The option is `principle.length(..., roughness=dict(ks_plus, d0, dD, krms_plus, cv))`; nothing changes without the two new keys.
+- **Calibration surface (only one):** G24 at Re_τ = 250 (k_s⁺ = 26.25, ΔU⁺ = 3.30), the transitional point that Result 39 could not fit. c_v is solved so that the model ΔU⁺ matches it.
+- **Held out:** everything else. That is 25 DNS points (grit 8, graphite 7, G24 3, sinusoid 1), the digitised Barros points, and all 323 Nikuradse rows.
+- **Metrics:** ΔU⁺_model − ΔU⁺_data. Model ΔU⁺ is the smooth-principle minus rough-principle bulk velocity at the data's Re_τ (channel; pipe for Nikuradse, with λ as in Result 39). The Cf error is Cf_model/Cf_data − 1 at matched Re_τ, with Cf = 2/(U_b0⁺ − ΔU⁺)² and U_b0⁺ the source's smooth bulk velocity where it gives one, the smooth principle's otherwise. Barros Re_τ = k_s⁺ (H/2)/k_s, with H = 25 mm.
+- **Success criterion, declared now:** in the transitional range 5 ≤ k_s⁺ < 70, the held-out mean |ΔU⁺ error| must be below 0.5, and below both Result 39 rule 2 and Colebrook on every surface group.
+- **Disclosure:** the choice of statistic was not blind. Before fixing it, the ΔU⁺ values near k_s⁺ ≈ 26 had been seen: Barros 4.8, grit 4.4, graphite 3.9, G24 3.3, and the sinusoid 3.9 at k_s⁺ = 41. They fall with k_rms/k_s, and ES gives a similar ordering, while Sk gives none. So k_rms/k_s was picked partly because of the data. The test of the rule is its shape across k_s⁺ and its single constant on held-out surfaces, not the choice of statistic. ES and Sk are checked afterwards, on the residuals only, and labelled as exploratory.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.

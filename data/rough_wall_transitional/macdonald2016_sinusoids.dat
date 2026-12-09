@@ -1,0 +1,21 @@
+# MacDonald, Chan, Chung, Hutchins & Ooi (2016) JFM 804, 130-161 (arXiv:2012.04130, table 1): egg-carton
+# sinusoid z = k cos(2 pi x/lam) cos(2 pi y/lam), k = semi-amplitude, krms = k/2, Sk = 0, ES = 2*Lambda.
+# k+ = 10 for all; only Lambda = 0.18 has a fully rough k_s (= 4.1 k, Chan et al. 2015), so only that
+# surface enters the held-out test. config: P = full-span pipe, C = full-span channel, M = minimal channel.
+# columns: config Re_tau lambda+ Lambda DeltaU+
+P 180 283 0.05 2.64
+P 180 188 0.07 3.40
+P 180 141 0.09 3.69
+P 180 113 0.11 3.91
+P 180  94 0.14 4.06
+P 182  71 0.18 4.10
+P 179  47 0.27 3.64
+C 180 113 0.11 3.72
+C 181  71 0.18 3.93
+M 180 113 0.11 3.60
+M 182  71 0.18 4.14
+M 181  47 0.27 3.97
+M 179  47 0.27 3.80
+M 180  35 0.36 3.81
+M 179  24 0.54 3.44
+M 360 113 0.11 3.25

@@ -1,0 +1,25 @@
+# Transitional and fully rough Delta U+ points (DNS tables; Barros points are in barros2018_digitized.dat).
+# Delta U+ definitions: Thakkar/Busse = smooth minus rough centreline velocity at the same Re_tau;
+# Yang = log-law shift relative to 2.5 ln y+ + 5.2; MacDonald = mean difference over 40 <= z+ <= z_c+.
+# Ub+ = rough-wall bulk velocity when the source gives it (nan otherwise), Ub0+ = the source's smooth bulk velocity at that Re_tau.
+# columns: id  Re_tau  k+(source height)  ks+  DeltaU+  Ub+  Ub0+
+grit      180   3.75   3.2625   0.35  15.21  15.77
+grit      180   7.5    6.525    0.79  14.48  15.77
+grit      180  15     13.05     2.12  12.75  15.77
+grit      180  30     26.1      4.36   9.97  15.77
+grit      240  40     34.8      5.28   9.79  nan
+grit      360  60     52.2      6.52   9.59  nan
+grit      540  90     78.3      7.92   9.38  nan
+grit      720 120    104.4      8.72   9.39  nan
+graphite   90  15     20.0      3.43  11.64  nan
+graphite  120  20     26.67     3.89  11.44  nan
+graphite  180  30     40.0      5.01  11.00  15.77
+graphite  240  40     53.33     5.93  10.76  nan
+graphite  360  60     80.0      7.42  10.48  nan
+graphite  540  90    120.0      8.76  10.26  nan
+graphite  720 120    160.0      9.39  10.40  nan
+g24       250  25     26.25     3.30   nan   nan
+g24       500  50     52.5      6.56   nan   nan
+g24       750  75     78.75     7.57   nan   nan
+g24      1000 100    105.0      8.58   nan   nan
+sinus018  181  10     41.0      3.93  12.3   16.1
