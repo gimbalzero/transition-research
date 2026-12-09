@@ -242,9 +242,16 @@ def mixing_layer_rule(rule, r=0.6, kappa=KAPPA, alpha=None, c=C_EDGE, n=1201, L=
             # stress from the momentum balance, tau = -int_{-L}^{eta} F u' (exact for the solution)
             tb = -np.concatenate([[0], np.cumsum(0.5 * (F[1:] * du[1:] + F[:-1] * du[:-1]) * h)])
             lam = kappa * H * np.clip(np.abs(tb) / max(np.abs(tb).max(), 1e-30), 0, 1) ** p
+        elif rule == "maxstress":
+            # Result 47 B2: nu_t = kappa H(edges) sqrt(tau_max of the region) (one region here)
+            tb = -np.concatenate([[0], np.cumsum(0.5 * (F[1:] * du[1:] + F[:-1] * du[:-1]) * h)])
+            lam = kappa * H
         else:
             raise ValueError(rule)
-        nut = lam**2 * np.abs(du) + 1e-6 * (1 - r) * L
+        if rule == "maxstress":
+            nut = lam * np.sqrt(max(np.abs(tb).max(), 1e-30)) + 1e-6 * (1 - r) * L
+        else:
+            nut = lam**2 * np.abs(du) + 1e-6 * (1 - r) * L
         kf = 0.5 * (nut[1:] + nut[:-1]) / h**2
         dt = 0.4 * h**2 / nut.max() * 50
         aw = np.zeros(n); ae = np.zeros(n)
@@ -353,21 +360,26 @@ def _rk4_shoot(kind, S, xi, lam_e, lam_h):
 
 
 def symmetric_history(kind, hist="nu", lam=LAM_LAG_BL, q=0.0, c=C_EDGE, kappa=KAPPA, Re=1e4,
-                      h=1e-3, iters=400, tol=1e-4, relax=0.3, verbose=False):
+                      h=1e-3, iters=400, tol=1e-4, relax=0.3, verbose=False, stress_factor=None):
     """Self-similar plane_jet / round_jet / plane_wake with the history ingredient above.
     The momentum equation keeps the form of symmetric(): lam_eff^2 |f'| f' = -S w(xi), with
     lam_eff = sqrt(R) Lam, R = nu_t / nu_eq from the carried quantity (fixed-point iteration).
     Edges at c x the solution's own 1% point (Result 18).  lam = 0 reproduces symmetric().
-    Re = U_s y_1/2 / nu sets the molecular seed of u_T (see _sweep_inward)."""
+    Re = U_s y_1/2 / nu sets the molecular seed of u_T (see _sweep_inward).
+    stress_factor (Result 47 rule B3; None = unchanged): exponent p of a factor (Q/Q_max)^p on the
+    length, evaluated with the carried intensity Q from the previous iterate ('sigma' only)."""
     xe = 2.5; R = None; S_old = None; conv = False; Shist = []
+    Fsf = None
     xmax = 6.0
     xi = np.arange(0.0, xmax + h / 2, h); xm = xi[:-1] + h / 2
     i1 = int(round(1.0 / h))
     for it in range(iters):
         Rn_ = np.ones_like(xi) if R is None else R
         Rm = np.ones_like(xm) if R is None else 0.5 * (R[1:] + R[:-1])
-        le = np.maximum(lam_edges(xi, xe, kappa, "edges", q) * np.sqrt(Rn_), 1e-9)
-        lh = np.maximum(lam_edges(xm, xe, kappa, "edges", q) * np.sqrt(Rm), 1e-9)
+        Fn = np.ones_like(xi) if Fsf is None else Fsf
+        Fm = 0.5 * (Fn[1:] + Fn[:-1])
+        le = np.maximum(lam_edges(xi, xe, kappa, "edges", q) * Fn * np.sqrt(Rn_), 1e-9)
+        lh = np.maximum(lam_edges(xm, xe, kappa, "edges", q) * Fm * np.sqrt(Rm), 1e-9)
         # bracket and refine S with f(1) = 1/2 (f(1) decreases with S)
         lo, hi = 1e-5, 5.0
         for rnd in range(4):
@@ -381,7 +393,7 @@ def symmetric_history(kind, hist="nu", lam=LAM_LAG_BL, q=0.0, c=C_EDGE, kappa=KA
         f = Fs[:, 0]; I = Gs[:, 0]
         inside = f > 0
         x_end = xi[inside][-1] if inside.any() else xi[-1]
-        Lam = lam_edges(xi, xe, kappa, "edges", q)
+        Lam = lam_edges(xi, xe, kappa, "edges", q) * Fn
         if kind == "plane_jet":
             ws = 0.5 * I * f
         elif kind == "round_jet":
@@ -409,6 +421,9 @@ def symmetric_history(kind, hist="nu", lam=LAM_LAG_BL, q=0.0, c=C_EDGE, kappa=KA
                 ratio = np.sqrt(ratio)
             idx = np.where(np.isfinite(ratio))[0]
             Rn = np.clip(np.interp(xi, xi[idx], ratio[idx]), 1e-3, 1e3)
+            if stress_factor is not None:
+                Fnew = np.clip(Q / max(Q[inside].max(), 1e-300), 1e-3, 1.0) ** stress_factor
+                Fsf = Fnew if Fsf is None else np.exp((1 - relax) * np.log(Fsf) + relax * np.log(Fnew))
         if R is None:
             Rnew, dR = Rn, np.inf
         else:
@@ -492,3 +507,49 @@ def mixing_layer_history(hist="nu", lam=LAM_LAG_BL, r=0.6, kappa=KAPPA, c=C_EDGE
     du = np.gradient(u, h)
     Rr = np.where(Lam**2 * np.abs(du) > 1e-12, (nut - 1e-6 * (1 - r) * L) / np.maximum(Lam**2 * np.abs(du), 1e-30), np.nan)
     return dict(S=(Uc / Us) * (y09 - y01), eta=eta, u=u, R=Rr, iters=it + 1, converged=bool(ch < tol))
+
+
+# ---------------------------------------------------------------------------------------------
+# Result 47 rule B2: the eddy velocity is the stress region's peak stress velocity,
+#     nu_t = kappa H(edges) sqrt(tau_max,region)      (instead of l^2 |dU/dy| = l sqrt(tau_local))
+# New function only. In similarity form tau / U_s^2 = S w(xi), so  f' = -sqrt(S) w / (Lam sqrt(w_max)).
+# ---------------------------------------------------------------------------------------------
+def symmetric_maxstress(kind, kappa=KAPPA, c=C_EDGE, q=0.0, iters=200, tol=1e-5):
+    xe, wmax, S_old = 2.5, None, None
+
+    def shoot(S, xe, wmax, xi_max):
+        def rhs(x, z):
+            f, I = z
+            f = max(f, 0.0)
+            if kind == "plane_jet":
+                ws, dI = 0.5 * I * f, f
+            elif kind == "round_jet":
+                ws, dI = I * f / max(x, 1e-12), f * x
+            else:
+                ws, dI = x * f, 0.0
+            lam = max(float(lam_edges(x, xe, kappa, "edges", q)), 1e-9)
+            wm = wmax if wmax else max(ws, 1e-12)
+            return [-np.sqrt(S) * ws / (lam * np.sqrt(wm)), dI]
+        ev = lambda x, z: z[0] - 1e-6
+        ev.terminal = True
+        x0 = 1e-6
+        return solve_ivp(rhs, (x0, xi_max), [1.0, x0 if kind == "plane_jet" else 0.5 * x0**2],
+                         events=ev, max_step=2e-3, rtol=1e-9, atol=1e-12, dense_output=True)
+    for it in range(iters):
+        def miss(S):
+            sol = shoot(S, xe, wmax, 1.0)
+            return (sol.sol(1.0)[0] if sol.t[-1] >= 1.0 - 1e-9 else 0.0) - 0.5
+        S = brentq(miss, 1e-6, 5.0, xtol=1e-12)
+        sol = shoot(S, xe, wmax, 10.0)
+        xi = np.linspace(1e-6, sol.t[-1], 4000); f = np.maximum(sol.sol(xi)[0], 0.0)
+        x01 = xi[np.argmax(f < 0.01)] if np.any(f < 0.01) else xi[-1]
+        wm_new = float(_stress_shape(kind, xi, f).max())
+        xe_new = c * x01
+        done = (wmax is not None and S_old is not None and abs(xe_new / xe - 1) < tol
+                and abs(wm_new / wmax - 1) < tol and abs(S / S_old - 1) < tol)
+        wmax = wm_new if wmax is None else 0.5 * wmax + 0.5 * wm_new
+        S_old = S
+        if done:
+            break
+        xe = 0.5 * xe + 0.5 * xe_new
+    return dict(S=S, xi=xi, f=f, xe=xe, x01=x01, wmax=wmax, iters=it + 1, converged=bool(done))
