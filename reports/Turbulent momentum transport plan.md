@@ -1436,6 +1436,35 @@ Everything else is Result 38 unchanged: β = 2.299, the marginal cap with ν_t �
 
 Script `validation/turbmom_convex_curvature.py`, log alongside. Data: Brethouwer (2017) rotating channel, 32 rows with Ro > 0; Porpora et al. (2026), 25; Soldati et al. (2025), 18; Moser & Moin (1987), 1; Orlandi et al. (2025) azimuthal annuli, 18.
 
+**Check of the default.** `turbmom.rotcurv.solve` with `x_mode="local"` reproduces the Result 38 log on every row to within 0.1 percentage point. All 344 solves (96 rotating, 248 curved) converged.
+
+**Rotating channel** (32 rows, both walls). C1 and C2 give the same wall stresses as Result 38 to 1.1 × 10⁻¹⁵ (unstable wall median |error| 6.3%, stable 4.1%, in all three modes). Requirement (a) holds for both.
+
+**Curved channels and annuli** (τ_w error, model/DNS − 1; ranges over each group; "max X" is the largest local X on the stabilised side in Result 38):
+
+| Set (cases) | max X | Convex: R38 | C1 region | C2 cap | B0 | Concave: R38 | C1 | C2 |
+|---|---|---|---|---|---|---|---|---|
+| Porpora r_c/gap 20–40.5, Re_b ≥ 10000 (8) | 1.0 | −4.1 to +5.9% | −4.6 to +5.7% | −4.1 to +5.9% | +4.6 to +11.2% | −5.0 to +1.8% | −5.3 to +1.3% | = R38 |
+| Soldati R40, Re_b ≥ 7500 (6) | 0.6 | +1.2 to +6.6% | +0.9 to +6.3% | = R38 | +5.9 to +11.7% | −5.3 to +4.4% | −5.5 to +4.1% | = R38 |
+| Moser & Moin (1) | 0.4 | +5.7% | +5.5% | = R38 | +11.2% | −2.6% | −2.9% | = R38 |
+| Orlandi r_i/gap 40–95.5 (4) | 0.4 | +6.7 to +20.0% | +6.6 to +19.7% | = R38 | +9.2 to +26.1% | +0.4 to +2.0% | +0.2 to +1.9% | = R38 |
+| Porpora r_c/gap 10, Re_b ≥ 20000 (3) | 1.9 | −11.0 to −8.4% | −11.8 to −9.1% | = R38 | +4.3 to +8.3% | +3.0 to +3.7% | +2.3 to +3.1% | = R38 |
+| Porpora r_c/gap 3–6, Re_b ≥ 20000 (6) | 5.7 | −21.9 to −1.5% | −25.1 to −6.1% | = R38 | +5.1 to +35.8% | +6.3 to +10.9% | +4.9 to +9.6% | = R38 |
+| Orlandi r_i/gap 1.5–24.5 (6) | 6.4 | −8.0 to +37.3% | −9.7 to +36.6% | = R38 | +8.8 to +53.7% | −7.4 to +5.1% | −7.8 to +4.5% | = R38 |
+| Soldati R1, r_c = gap (9) | 24.6 | −39.4 to −22.0% | −48.3 to −22.5% | −39.0 to −22.0% | −19.6 to +11.2% | −21.0 to −5.3% | −21.1 to −7.3% | −21.0 to −5.4% |
+| Orlandi r_i/gap ≤ 1 (8) | 26.4 | −46.5 to −13.1% | −46.5 to −14.4% | −46.5 to −13.1% | −46.5 to −0.1% | −18.6 to +9.0% | −18.7 to +9.0% | = R38 |
+| Porpora low Re (Re_b 5000; 10000 at r_c/gap ≤ 10) (8) | 4.6 | −0.2 to +41.3% | −2.1 to +40.8% | = R38 | +20.8 to +54.9% | +1.9 to +12.9% | +1.6 to +12.3% | = R38 |
+| Soldati R40, Re_b 3000–5000 (3) | 0.4 | +23.4 to +55.2% | +23.2 to +55.0% | = R38 | +29.8 to +63.3% | −1.3 to +1.9% | −1.6 to +1.6% | = R38 |
+
+"= R38" means identical to 0.1 percentage point. Median |error| on the convex wall (R38 / C1 / C2 / B0): Porpora 8.9 / 9.1 / 8.9 / 11.2%; Soldati 22.5 / 23.0 / 22.5 / 11.4%; Orlandi 20.4 / 20.7 / 20.4 / 25.2%. Per-case values are in the log.
+
+**Reading.**
+- **C1 (ownership-region average) is mild-safe but goes the wrong way.** On the mild sets it moves the convex wall by 0.1–0.6 points, so requirement (b) holds in practice. On strong curvature it lowers the convex friction further: r_c/gap 3–6 to −25%, r_c = gap to −48% at Re_b = 87000. Averaging U/r over the region raises the rotation number in the near-wall part of the layer, where it was small, and that costs more friction than is gained near the zero-stress surface.
+- **C2 (cap at X = 12) is exact on the mild sets but changes almost nothing.** It acts only where X_local exceeds 12: r_c = gap and the annuli with r_i/gap ≤ 1, as predicted in advance. There it moves the convex wall by at most 0.4 points (−39.4% → −39.0% at R1, Re_b 87000). At X = 12, G = (1 + 1.213·12)^(−1.166) = 0.041, so the outer convex layer is already effectively laminar; capping X there cannot recover friction. Below X ≈ 6 (r_c/gap 3–10), where most of the strong-curvature error lies, the cap never engages.
+- **Where the error sits.** At r_c/gap 3–10 the convex wall is 8–22% low with local X no larger than 2–6. The rotating channel is predicted within ±24% (median 4.1%) on its stable wall at the same and much larger X. So at the same local rotation number a strongly curved convex layer keeps more turbulence than the stable layer of a rotating channel, and the error grows with Re_b at fixed r_c (R3: −0.2% → −21.9%; R1: −22% → −39%). A redefinition of the rate that is exact for uniform rotation cannot separate these flows by itself: the U/r field has the same structure at every r_c (d(U/r)/dr = g/r), and the Rayleigh form is Bradshaw's Ri identically. Result 38's explanation, that the local U/r overstates stabilisation because U/r varies across the gap, is not supported: the candidate that smooths that variation (C1) makes the error larger.
+
+**Verdict (negative).** Neither predeclared definition fixes strong convex curvature with a and m frozen. Both reproduce the rotating channel exactly (to 10⁻¹⁵) and leave mild curvature within ±0.6 points of Result 38 (C2 exactly). C1 worsens the strong-curvature convex wall by up to 9 points. C2 changes it by at most 0.4 points. The definition of the effective rotation is not the missing ingredient. The likelier one, not tested here and to be predeclared on new data if pursued, is turbulence that the convex layer receives from the destabilised side (Taylor–Görtler rolls spanning the gap at strong curvature), i.e. a non-local supply rather than a non-local rate. Both options stay in `turbmom.rotcurv` (`x_mode="region"`, `"cap"`); the default (`"local"`, Result 38) is unchanged, and no other module default changed.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
