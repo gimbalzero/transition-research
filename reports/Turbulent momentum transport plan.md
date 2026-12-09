@@ -1809,6 +1809,80 @@ B2's symmetric solves stopped at the 200-iteration cap without meeting the 10⁻
 
 The AGARD AR-345 chapter-6 set contains no far plane wake; its only wake is Cantwell & Coles's cylinder near wake (x/d ≤ 8, CMP10), which has no far-field stations.
 
+## Result 52: walls and turbulent edges as one kind of boundary (one elliptic length rule for wall flows, jets and wakes)
+
+**Question.** The principle treats walls specially: the eddy length grows from the wall that owns it, and the stress factor τ^p is taken relative to that wall's stress. Free shear gets a separate edge cap at c × the 1% point (Result 18). Are walls and turbulent/non-turbulent interfaces (TNTIs) two kinds of the same boundary of an eddy-bearing region, with zero-stress surfaces separating regions? Can one geometric rule, with the stress factor taken relative to the region's own stress scale, reduce to the principle in channel, pipe, Couette and boundary layers and also predict the plane jet, round jet, plane wake, mixing layer and wall jet, with one code path and one constant set? In particular, does an edge condition set by entrainment carry the one input that tells a wake half from a jet half: the velocity of the outer irrotational fluid relative to the interface?
+
+### Rule fixed before solving (this subsection was committed before any free-shear case was solved with it)
+
+**Regions and boundaries.**
+- The eddy-bearing region Ω is bounded by **walls** (stressed no-slip surfaces) and **TNTIs**. A TNTI's front y_f is its 1% point, the δ99 analogue: the point where the velocity difference from the outer stream has fallen to 1% of the region's difference.
+- **Zero-stress surfaces** split Ω into stress regions. These include channel centrelines, free-slip surfaces, frictionless walls, jet and wake centre planes, and the wall jet's y0. A zero-stress surface is not a boundary for the length, so eddies cross it. It decides ownership, and the stress factor vanishes on it.
+- **Ownership:** a stress region that touches a stressed wall is owned by that wall. A stress region in a two-wall flow with no zero-stress surface (Couette) is split at mid-gap, as now. A free stress region is owned by its nearest TNTI.
+
+**Boundary condition: one statement for both kinds of boundary.** Each boundary sits at a *virtual* position displaced outward by an extrapolation length λ_b, set by the normal velocity of fluid through it relative to the boundary:
+
+    λ_b = β · v_b · W / u_m
+
+- v_b is the normal velocity of the fluid relative to the boundary: v_E = U_e dy_f/dx − V_e, positive into Ω. This is the entrainment velocity, and it is frame-independent. It is where the outer fluid's velocity relative to the interface enters. For a jet in still fluid, U_e = 0 and v_E = −V_e (inflow). For a wake, V_e ≈ 0 and v_E = U_∞ dy_f/dx (the interface advances into fluid that streams along it).
+- W is the width of the stress region normal to that boundary, and u_m = √τ_max is the region's peak stress velocity. W/u_m is the region's turnover time.
+- **Wall:** v = 0, so λ = 0, and the wall is a Dirichlet boundary (l → 0, with viscous damping), exactly as now.
+- **TNTI:** finite λ_E, so the eddy length at the front stays finite instead of vanishing there.
+
+In words: the eddies at a TNTI reach β times as far beyond the front as the depth of fluid the front entrains during one turnover of its region.
+
+**Elliptic length (harmonic-measure form).**
+
+    l = κ · D · (r/r_o)^q · d_o · min( τ̂^p , ω )
+
+- d_o is the distance to the owning boundary's virtual position. r/r_o is the radius at the eddy over the radius of that virtual position (axisymmetric flows only, as the pipe's factor). D = 1 − exp(−d_o⁺ √τ̂/A) is the existing damping in local-stress units; it tends to 1 away from walls and at infinite Re.
+- **ω is the solution of Laplace's equation** ∇²ω = 0 over Ω, with:
+  - ω = 1 on the owner;
+  - ω = 0 at the virtual position of every other TNTI, and of every wall when the point is owned by a TNTI;
+  - ∂ω/∂n = 0 on walls that do not own the point when the owner is a wall (Result 32: one wall's eddies do not see another wall);
+  - zero-stress surfaces are interior, not boundaries.
+
+  In one dimension, d_o ω is the harmonic length H = d₁d₂/(d₁+d₂) between the owner and the opposite bounding surface, and ω ≡ 1 when the opposite side is another wall or there is none.
+- **Stress factor relative to the region's own scale:** τ̂ = |τ|/τ_o, where τ_o is the stress at the point of the stress region where the mean shear is largest, i.e. its production site. In every attached wall region the mean shear is largest at the wall, so τ_o = τ_w exactly, the existing definition. In a free region τ_o is the stress at its maximum-shear point, close to its peak stress. τ is the momentum-balance (forcing-set) stress, as now.
+- ν_t = l²|∂U/∂y|.
+
+**What reduces exactly, by construction.**
+- **Channel, pipe, open channel, Couette, Couette–Poiseuille and annuli:** there is no TNTI, so ω ≡ 1, τ_o = τ_w and d_o = y. This is the principle bit for bit.
+- **Boundary layer:** owner = wall, ω = 1 − y/(δ99 + λ_E). This is the existing cap with c replaced by c_eff = 1 + β v_E/u_m (W = δ99). The rule is the principle exactly where c_eff = 1.118, and departs from it only as far as v_E/u_m varies.
+
+**The one constant.** β replaces c, so the count of constants does not change: κ, A, p (channel), q (one pipe case), β.
+- **Designated case, declared now:** the zero-pressure-gradient boundary layer at Re_θ 2001, the station that fixed c. β is set so that λ_E = 0.118 δ99 there, using the principle's own marched solution (v_E = dQ/dx, Q = ∫₀^δ99 u dy; u_m = √τ_max), averaged over Re_θ 1800–2200.
+- Every free-shear flow is therefore predicted with **zero** constants fitted on free shear.
+
+**Disclosed design checks (wall flows only, made before this rule was written).** On the principle's own marched boundary layers:
+- v_E/u_τ = 0.30 ± 0.01 over zero-pressure-gradient Re_θ 960–3660;
+- in the adverse-gradient layers (b1n, b2n, m18n) it is 0.46–0.83 with u_τ, but 0.36–0.45 with u_m = √τ_max.
+
+u_m was chosen for that reason. It is also the natural turnover velocity of a free region. No free-shear case was solved before this rule was committed.
+
+**How each flow is solved (all with `src/turbmom/unify.py`, one length function).**
+- **Similarity form, infinite Re:** plane jet, round jet, plane wake (small deficit), mixing layer (r = 0, 0.6, 0.9). v_E is exact from the similarity kinematics:
+  - plane jet: U_c S F(ξ_f)/2;
+  - round jet: U_c S G(ξ_f)/ξ_f;
+  - wake: U_s S ξ_f;
+  - mixing layer: |F(η_f)| on each side, with ψ = xF and F = 0 on the dividing streamline.
+- **Marched:**
+  - **ZPG boundary layer:** from Re_θ 677, as in the scorecard.
+  - **Five Bobke APG layers:** from x = 347, scored at x = 600–2300, as in Result 15.
+  - **Wall jet:** as in Result 18, dx = 0.01 and 0.005 y½. Its inner region is owned by the wall, and the outer region (above y0) by the TNTI.
+  - In the marches, v_E = dQ/dx is taken from the solution and smoothed over about one δ of march.
+
+**Scorecard and pass criteria (declared).**
+- **Wall flows:** within 1% of the principle in C_f, every station.
+- **Free shear:** inside the measured ranges:
+  - plane jet 0.10–0.11;
+  - round jet 0.086–0.102;
+  - plane wake 0.07–0.10;
+  - mixing layer 0.06–0.11 (Pope's S);
+  - wall jet 0.073–0.081, with y_m/y½ 0.13–0.17.
+- **Also reported:** S_wake/S_plane-jet (measured 0.71–0.98) and the round/plane ratio (0.82–1.0).
+- **Expectation, stated in advance:** jets entrain about as much per unit eddy velocity as the boundary layer (measured v_E/u_m about 0.38 for the plane jet, against 0.30 for the BL), and wakes about twice as much (about 0.71, Weygandt & Mehta). The edge condition therefore enlarges wake eddies more than jet eddies, which is the right direction. The jets' core excess (Result 24) can only be removed by the region-referenced stress factor.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
