@@ -5,3 +5,4 @@ __pycache__/
 *.egg-info/
 data/sources/
 validation/turbmom_unify_sigma.cache.json
+validation/*.cache.json

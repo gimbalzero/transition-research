@@ -57,15 +57,23 @@ def fv(y, m):
     return dy, mf, np.maximum(vol, 1e-300)
 
 
-def diff_coeffs(y, m, K):
+def face_K(K, mean="harmonic"):
+    """Face diffusivity. harmonic (default): zero across a turbulent front (an arithmetic mean leaks
+    the diffusivity half a cell into non-turbulent fluid every step); second order where K is smooth.
+    arithmetic (Result 53, sigma only): the consistent form for degenerate diffusion, whose front
+    moves at a finite speed (a harmonic mean freezes such a front on any grid)."""
+    a, b = K[1:], K[:-1]
+    if mean == "arithmetic":
+        return 0.5 * (a + b)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return np.where(a + b > 0, 2 * a * b / np.where(a + b > 0, a + b, 1.0), 0.0)
+
+
+def diff_coeffs(y, m, K, mean="harmonic"):
     """aw, ae of (1/m) d/dy(m K d./dy): row i is aw*f[i-1] - (aw+ae) f[i] + ae*f[i+1].
     End rows include the face toward the interior (a zero-flux end is then just these rows)."""
     dy, mf, vol = fv(y, m)
-    # harmonic face average: zero across a turbulent front (an arithmetic mean leaks the
-    # diffusivity half a cell into non-turbulent fluid every step); second order where K is smooth
-    a, b = K[1:], K[:-1]
-    with np.errstate(invalid="ignore", divide="ignore"):
-        kfa = np.where(a + b > 0, 2 * a * b / np.where(a + b > 0, a + b, 1.0), 0.0)
+    kfa = face_K(K, mean)
     kf = mf * kfa / dy
     aw = np.zeros(len(y)); ae = np.zeros(len(y))
     aw[1:] = kf / vol[1:]; ae[:-1] = kf / vol[:-1]
@@ -138,7 +146,7 @@ def edges(y, u, lower, U_lo, U_hi, c=CONST["c"]):
 # ------------------------------------------------------------------------------------------------
 # turbulence-equation steps (implicit, lagged coefficients); shared by both drivers
 # ------------------------------------------------------------------------------------------------
-def sigma_step(y, m, sig, l, S, C, adv, bc_lo, bc_hi, floor_rel=1e-10):
+def sigma_step(y, m, sig, l, S, C, adv, bc_lo, bc_hi, floor_rel=1e-10, mean="harmonic"):
     """One implicit update of the sigma equation.  adv = (ux, cw, ce, rhs0): ux sigma - ... with
     ux = 1/dt (parallel) or u/dx (march), rhs0 = ux * sigma_old.  bc: 'zero' (sigma = 0) or 'flux'."""
     ux, cw, ce, rhs0 = adv
@@ -146,13 +154,73 @@ def sigma_step(y, m, sig, l, S, C, adv, bc_lo, bc_hi, floor_rel=1e-10):
     rs = np.sqrt(np.maximum(sig, floor_rel * smax))
     lpos = l > 0
     K = C * l * rs
-    aw, ae = diff_coeffs(y, m, K) if C > 0 else (np.zeros_like(y), np.zeros_like(y))
+    aw, ae = diff_coeffs(y, m, K, mean) if C > 0 else (np.zeros_like(y), np.zeros_like(y))
     dis = np.where(lpos, rs / np.where(lpos, l, 1.0), 0.0)
     di = ux + aw + ae + cw + ce + dis
     lo = -(aw + cw); up = -(ae + ce)
     rhs = rhs0 + l * rs * S**2
     # l = 0: sigma = 0 (infinite dissipation)
     z = ~lpos
+    di = np.where(z, 1.0, di); rhs = np.where(z, 0.0, rhs); lo = np.where(z, 0.0, lo); up = np.where(z, 0.0, up)
+    if bc_lo == "zero":
+        di[0], up[0], rhs[0] = 1.0, 0.0, 0.0
+    if bc_hi == "zero":
+        di[-1], lo[-1], rhs[-1] = 1.0, 0.0, 0.0
+    return np.maximum(tri(lo, di, up, rhs), 0.0)
+
+
+# ------------------------------------------------------------------------------------------------
+# Result 53: the carried eddy length (option closure="carried"; constant alpha)
+#   u dl/dx + (v + v_s) dl/dy = alpha sqrt(sigma) (1 - l/l_w),   v_s = F_sigma/sigma
+#   l_w = D kappa d_w tau^p (r/r_w)^q (owning wall; inf where no wall owns the point)
+# ------------------------------------------------------------------------------------------------
+def wall_length(dw, tauhat, dwplus, rw=1.0, const=None):
+    """l_w = D kappa d_w tau_hat^p (r/r_w)^q, uncapped; inf where dw = inf (no owning wall)."""
+    k = {**CONST, **(const or {})}
+    dw = np.asarray(dw, float)
+    t = np.maximum(np.asarray(tauhat, float), 0.0)
+    wall = np.isfinite(dw)
+    dwz = np.where(wall, dw, 0.0)
+    D = 1.0 - np.exp(-np.where(wall, dwplus, 0.0) * np.sqrt(t) / k["A"])
+    lw = D * k["kappa"] * dwz * t ** k["p"] * np.asarray(rw, float) ** k["q"]
+    return np.where(wall, lw, INF)
+
+
+def drift_velocity(y, sig, l, C, mean="arithmetic", lower="flux"):
+    """Node drift velocity v_s = F_sigma/sigma of the sigma flux F = -C l sqrt(sigma) dsigma/dy:
+    face flux over the donor-node sigma (the conservative donor-cell form of the flux l*F of
+    l*sigma), averaged to the nodes.  lower='flux': y[0] is a symmetry plane (mirror face)."""
+    n = len(y)
+    if C <= 0:
+        return np.zeros(n)
+    K = C * l * np.sqrt(np.maximum(sig, 0.0))
+    Kf = face_K(K, mean)
+    dy = np.diff(y)
+    F = -Kf * np.diff(sig) / dy
+    donor = np.where(F > 0, sig[:-1], sig[1:])
+    with np.errstate(invalid="ignore", divide="ignore"):
+        vf = np.where(donor > 0, F / np.where(donor > 0, donor, 1.0), 0.0)
+    v = np.zeros(n)
+    v[1:-1] = 0.5 * (vf[:-1] + vf[1:])
+    v[0] = 0.0 if lower == "flux" else vf[0]
+    v[-1] = vf[-1]
+    return v
+
+
+def l_step(y, sig, l_old, lw, alpha, ux, lin, rhs0, w, bc_lo, bc_hi):
+    """One implicit update of the length equation:
+        ux l + lin l + w dl/dy (upwind) + (alpha sqrt(sigma)/l_w) l = rhs0 + alpha sqrt(sigma)
+    ux, rhs0: time/march terms (rhs0 = ux l_old minus any explicit part); lin: linear similarity term
+    (>= 0 here); w: total transverse velocity (v + v_s).  l = 0 where l_w = 0.  bc 'zero' (l = 0) or
+    'free' (upwind only)."""
+    rs = np.sqrt(np.maximum(sig, 0.0))
+    fin = np.isfinite(lw)
+    relax = np.where(fin & (lw > 0), alpha * rs / np.where(fin & (lw > 0), lw, 1.0), 0.0)
+    cw, ce = upwind(w, y)
+    di = ux + lin + cw + ce + relax
+    lo = -cw.copy(); up = -ce.copy()
+    rhs = rhs0 + alpha * rs
+    z = fin & (lw <= 0)
     di = np.where(z, 1.0, di); rhs = np.where(z, 0.0, rhs); lo = np.where(z, 0.0, lo); up = np.where(z, 0.0, up)
     if bc_lo == "zero":
         di[0], up[0], rhs[0] = 1.0, 0.0, 0.0
@@ -216,7 +284,7 @@ def komega_nut(k, w, S):
 # parallel (fully developed) flows
 # ------------------------------------------------------------------------------------------------
 def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters=200000, tol=1e-11,
-             cfl=0.5, split=None, sig0=None, const=None, verbose=False):
+             cfl=0.5, split=None, sig0=None, const=None, verbose=False, alpha=None):
     """Fully developed flow, wall at y[0]; at y[-1] a symmetry plane / axis / free-slip surface
     (upper='symmetry') or a second wall (upper='wall').  tau: forcing-set total stress at the
     nodes (dimensional; sign as dU/dy).  r: radius at the nodes (axisymmetric), None planar.
@@ -282,6 +350,36 @@ def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters
             if ch < tol:
                 break
         nut = l * np.sqrt(sig); S = tau / (nu + nut)
+    elif closure == "carried":
+        # Result 53: l carried, local equilibrium l = l_w (the principle's wall length)
+        lw = wall_length(dw, th, dwp, rw, const)
+        l = lw.copy()
+        S_ = tau / nu
+        for _ in range(400):
+            S_ = 0.5 * S_ + 0.5 * tau / (nu + l**2 * np.abs(S_))
+        sig = (l * S_) ** 2 if sig0 is None else np.asarray(sig0, float).copy()
+        zero = np.zeros(n)
+        bc_l_hi = "zero" if upper == "wall" else "free"
+        for it in range(iters):
+            nut = l * np.sqrt(sig)
+            S = tau / (nu + nut)
+            rs = np.sqrt(np.maximum(sig, 1e-30))
+            rate = np.where(l > 0, rs / np.where(l > 0, l, 1.0) + np.abs(S), 1.0)
+            dt = cfl / np.maximum(rate, 1e-300)
+            ux = 1.0 / dt
+            sn = sigma_step(y, m, sig, l, S, C, (ux, zero, zero, ux * sig), "zero", bc_hi, mean="arithmetic")
+            wv = drift_velocity(y, sn, l, C, "arithmetic", lower="wall")
+            ln = l_step(y, sn, l, lw, alpha, ux, zero, ux * l, wv, "zero", bc_l_hi)
+            ch = max(np.max(np.abs(sn - sig)) / max(np.max(sig), 1e-300),
+                     np.max(np.abs(ln - l)) / max(np.max(l), 1e-300))
+            sig, l = sn, ln
+            if verbose and it % 2000 == 0:
+                print(it, ch)
+            if ch < tol:
+                break
+        nut = l * np.sqrt(sig); S = tau / (nu + nut)
+        U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))])
+        return dict(y=y, U=U, S=S, nut=nut, sigma=sig, l=l, lw=lw, j0=j0, iters=it + 1, sig_eq=(l * S) ** 2)
     else:
         raise ValueError(closure)
     U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))])
@@ -345,8 +443,10 @@ def _scales(y, u, lower, U_lo, U_hi):
 def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, axisym=False,
           sig0=None, k0=None, w0=None, x0=0.0, dx_frac=0.02, dx_max=None, picard=50, ptol=1e-8,
           remesh=False, record_every=1, kinf=0.0, nutinf_rel=1e-3, const=None, record_x=None,
-          stop=None, verbose=False, umin_rel=1e-6, dx_fn=None):
+          stop=None, verbose=False, umin_rel=1e-6, dx_fn=None, alpha=None, l0=None):
     """March u (and sigma, or k-omega) from x0 to x_end.
+    closure='carried' (Result 53): sigma and the carried length l (alpha; l0 initial length, default
+    Result 50's length on u0).
     lower: 'wall' | 'symmetry' | 'stream' (U_lo); upper boundary: free stream U_hi (number or
     callable x -> U_e(x); a pressure gradient -dp/dx = U_e dU_e/dx is applied for a callable).
     axisym: radius = y (axis at y[0] = 0, lower = 'symmetry').
@@ -358,6 +458,7 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
     Ue = U_hi if callable(U_hi) else (lambda xx, U=U_hi: U)
     pg = callable(U_hi)
     m = (y.copy() if axisym else np.ones(n))
+    G = {}
 
     def geometry(u, uo, vv, dx, x_):
         """Length l on the current state.  The edges are taken from the previous station (uo) when it
@@ -389,6 +490,7 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
         else:
             rb = 1.0
         l = length(dw, th, dwp, bm, bp, 1.0, rb, const)
+        G.update(dw=dw, th=th, dwp=dwp)
         return l, (Ylo, Yhi)
 
     # initial turbulence state: the principle's equilibrium on u0 (unless given)
@@ -412,6 +514,12 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
         nut = komega_nut(kk, ww, S)
     elif closure == "sigma":
         nut = l * np.sqrt(sig)
+    elif closure == "carried":
+        lc = (l.copy() if l0 is None else np.asarray(l0, float).copy())
+        if lower == "wall":
+            lc[0] = 0.0
+        nut = lc * np.sqrt(sig)
+        bc_l_lo = {"wall": "zero", "symmetry": "free", "stream": "zero"}[lower]
     x = x0; hist = []; step = 0; final_extra = {}
     recx = sorted(record_x or []); xrec = {}
     bc_s_lo = "zero" if lower in ("wall", "stream") else "flux"
@@ -427,6 +535,8 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
         uo = u.copy(); so = sig.copy()
         if closure == "komega":
             ko, wo = kk.copy(), ww.copy()
+        if closure == "carried":
+            lco = lc.copy()
         ue_o, ue_n = Ue(x), Ue(xn)
         dpdx = ue_n * (ue_n - ue_o) / dx if pg else 0.0
         umin = umin_rel * max(abs(ue_n), np.max(np.abs(uo - ue_n)))
@@ -453,6 +563,13 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
             elif closure == "sigma":
                 sig = sigma_step(y, m, so, l, S, C, (ux, cw, ce, ux * so), bc_s_lo, "zero")
                 nn = l * np.sqrt(sig)
+            elif closure == "carried":
+                lw = (wall_length(G["dw"], G["th"], G["dwp"], 1.0, const) if lower == "wall"
+                      else np.full(n, INF))
+                sig = sigma_step(y, m, so, lc, S, C, (ux, cw, ce, ux * so), bc_s_lo, "zero", mean="arithmetic")
+                wv = v + drift_velocity(y, sig, lc, C, "arithmetic", lower=("flux" if lower == "symmetry" else "wall"))
+                lc = l_step(y, sig, lco, lw, alpha, ux, 0.0, ux * lco, wv, bc_l_lo, "zero")
+                nn = lc * np.sqrt(sig)
             else:
                 chi = None
                 if axisym:
@@ -484,7 +601,8 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
             if verbose and step % 50 == 0:
                 print(step, x, rec)
         while recx and x >= recx[0]:
-            xrec[recx.pop(0)] = dict(y=y.copy(), u=u.copy(), nut=nut.copy(), sig=sig.copy(), l=l.copy(),
+            xrec[recx.pop(0)] = dict(y=y.copy(), u=u.copy(), nut=nut.copy(), sig=sig.copy(),
+                                     l=(lc if closure == "carried" else l).copy(),
                                      tw=(nu * (u[1] - u[0]) / (y[1] - y[0]) if lower == "wall" else np.nan))
         if stop is not None and stop(hist[-1] if hist else None):
             break
@@ -507,12 +625,14 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                 u = fill(u, ue_n) if lower != "stream" else np.interp(ynew, y, u, left=U_lo, right=ue_n)
                 v = np.interp(ynew, y, v, left=v[0], right=v[-1])
                 sig = fill(sig, 0.0); nut = fill(nut, 0.0)
+                if closure == "carried":
+                    lc = fill(lc, 0.0)
                 if closure == "komega":
                     kk = fill(kk, kinf_); ww = fill(ww, winf)
                 y = ynew
                 m = (y.copy() if axisym else np.ones(n))
                 l, _e = geometry(u, None, v, 1.0, x)
-    final = dict(y=y, u=u, nut=nut, sig=sig, l=l, v=v, x=x, xrec=xrec)
+    final = dict(y=y, u=u, nut=nut, sig=sig, l=(lc if closure == "carried" else l), v=v, x=x, xrec=xrec)
     if closure == "komega":
         final.update(k=kk, w=ww)
     return hist, final
@@ -527,8 +647,8 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
 #   plane jet  a = f, b = F/2;   round jet  a = f, b = G/xi;   wake  a = 2, b = xi.
 # Exponents e: sigma, k: -1 / -2 / -1; omega: -3/2 / -2 / -1.  The source terms keep their form.
 # ------------------------------------------------------------------------------------------------
-_EXP = {"plane_jet": dict(sig=-1.0, w=-1.5), "round_jet": dict(sig=-2.0, w=-2.0),
-        "plane_wake": dict(sig=-1.0, w=-1.0)}
+_EXP = {"plane_jet": dict(sig=-1.0, w=-1.5, l=1.0), "round_jet": dict(sig=-2.0, w=-2.0, l=1.0),
+        "plane_wake": dict(sig=-1.0, w=-1.0, l=0.5)}
 
 
 def _shoot_f(kind, S, xi, N):
@@ -558,7 +678,7 @@ def _shoot_f(kind, S, xi, N):
 
 
 def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3000, tol=1e-7,
-               relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0):
+               relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20):
     """Self-similar plane_jet / round_jet / plane_wake.  closure 'principle' (local equilibrium,
     Result 18), 'sigma' (the rule; advect=False drops advection, a diagnostic) or 'komega'
     (Wilcox 2006; free-stream K, W in similarity units).  Returns S (= dy_1/2/dx for jets,
@@ -569,12 +689,18 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
     m = xi.copy() if j else np.ones(n)
     xe = xe0
     N = np.maximum(k_["kappa"] * H(xe + xi, np.maximum(xe - xi, 0)) * 0.3, 1e-6)
-    Sig = None; K = W = None; S_old = None; conv = False; Shist = []
+    Sig = None; K = W = None; S_old = None; conv = False; Shist = []; Lc = None
     zero = np.zeros(n)
     for it in range(iters):
         # S such that f(1) = 1/2 (f(1) decreases with S)
         i1 = int(round(1.0 / h))
         lo, hi = 1e-6, 50.0
+        if closure == "carried" and S_old is not None:
+            # narrow bracket around the previous S (same root; fewer shots)
+            flo, _ = _shoot_f(kind, S_old / 1.5, xi[: i1 + 1], N[: i1 + 1])
+            fhi, _ = _shoot_f(kind, S_old * 1.5, xi[: i1 + 1], N[: i1 + 1])
+            if flo[-1] > 0.5 > fhi[-1]:
+                lo, hi = S_old / 1.5, S_old * 1.5
         for _ in range(80):
             mid = np.sqrt(lo * hi)
             fm, _ = _shoot_f(kind, mid, xi[: i1 + 1], N[: i1 + 1])
@@ -616,6 +742,28 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
                 rhs0 = Sig / dt - np.minimum(lin, 0.0) * Sig
                 Sig = sigma_step(xi, m, Sig, Lam, fp, C, (ux, cw, ce, rhs0), "flux", "zero")
             Nn = Lam * np.sqrt(Sig)
+        elif closure == "carried":
+            # Result 53: Lambda = l/y_1/2 carried (no wall: l_w = inf, pure growth alpha sqrt(Sigma))
+            if Sig is None:
+                Sig = (Lam * fp) ** 2
+                Lc = Lam.copy()
+            e, el = _EXP[kind]["sig"], _EXP[kind]["l"]
+            vel = -S * b
+            cw, ce = upwind(vel, xi)
+            lw = np.full(n, INF)
+            for _ in range(inner):
+                rs = np.sqrt(np.maximum(Sig, 1e-30))
+                dt = 0.5 * np.where(Lc > 0, Lc / np.maximum(rs, 1e-300), 1.0)
+                dt = np.minimum(dt, 0.5 / max(S, 1e-12))
+                lin = S * e * a
+                ux = 1.0 / dt + np.maximum(lin, 0.0)
+                rhs0 = Sig / dt - np.minimum(lin, 0.0) * Sig
+                Sig = sigma_step(xi, m, Sig, Lc, fp, C, (ux, cw, ce, rhs0), "flux", "zero", mean="arithmetic")
+                wv = vel + drift_velocity(xi, Sig, Lc, C, "arithmetic", lower="flux")
+                linl = S * el * a
+                Lc = l_step(xi, Sig, Lc, lw, alpha, 1.0 / dt + np.maximum(linl, 0.0), 0.0,
+                            Lc / dt - np.minimum(linl, 0.0) * Lc, wv, "free", "zero")
+            Nn = Lc * np.sqrt(Sig)
         else:
             if K is None:
                 K = (Lam * fp) ** 2 / 0.3 + Kinf
@@ -653,6 +801,8 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
                S_drift=float((last.max() - last.min()) / S))
     if closure == "sigma":
         out["Sig"] = Sig; out["Sig_eq"] = (Lam * fp) ** 2
+    if closure == "carried":
+        out["Sig"] = Sig; out["Lam"] = Lc; out["fp"] = fp
     if closure == "komega":
         out.update(K=K, W=W)
     return out
