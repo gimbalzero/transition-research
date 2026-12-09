@@ -1,0 +1,658 @@
+"""Result 50: one transported stress intensity for walls, jets and wakes (new module; every other
+module and every default is unchanged).  Rule fixed before solving: reports/Turbulent momentum
+transport plan.md, Result 50.
+
+    u dsigma/dx + v dsigma/dy = l sqrt(sigma) S^2 - sigma^(3/2)/l + (1/m) d/dy( m C l sqrt(sigma) dsigma/dy )
+    nu_t = l sqrt(sigma),   S = du/dy,   m = 1 (planar) or r (axisymmetric)
+
+Local equilibrium (no advection, no diffusion): sigma = l^2 S^2, nu_t = l^2 |S| -- the principle.
+
+Length, one formula with and without walls:
+
+    l = D kappa min( d_w tau^p (r/r_w)^q ,  H(b-, b+) (r/r_b)^q ),   H(a, b) = a b/(a + b)
+
+  owning wall: d_w, tau = |tau_balance|/tau_w,own, D = 1 - exp(-d_w+ sqrt(tau)/A); none -> first
+  argument infinite, D = 1.  b-, b+: distances to the nearest bound below / above; bounds are the
+  owning wall and the turbulent edges only (inf where none).  Edges: Y_e = y_r + c (y_1% - y_r).
+
+Two drivers share every closure function:
+  parallel()  fully developed flows (d/dx = 0): pseudo-time on the turbulence equations,
+              momentum (nu + nu_t) S = tau (forcing-set stress).
+  march()     thin shear layers (boundary layers, jets, wake, mixing layer, wall jet), implicit in x,
+              Picard-coupled, with remeshing that follows the layer.
+closure = "sigma" (the rule; C = 0 and no advection gives the principle), "principle" (local
+equilibrium, nu_t = l^2|S|) or "komega" (Wilcox 2006: cross-diffusion, stress limiter, f_beta).
+"""
+from __future__ import annotations
+
+import numpy as np
+from scipy.linalg import solve_banded
+
+from .principle import CONST as _PC
+
+CONST = dict(kappa=_PC["kappa"], A=_PC["A"], p=_PC["p"], q=0.352, c=_PC["c"])
+INF = np.inf
+
+# Wilcox (2006) k-omega
+KW06 = dict(alpha=13 / 25, beta0=0.0708, bstar=0.09, sk=0.6, sw=0.5, sd=0.125, clim=7 / 8)
+
+
+# ------------------------------------------------------------------------------------------------
+# linear algebra and finite-volume operators (metric m, nodes y)
+# ------------------------------------------------------------------------------------------------
+def tri(lo, di, up, rhs):
+    n = len(di)
+    ab = np.zeros((3, n)); ab[0, 1:] = up[:-1]; ab[1] = di; ab[2, :-1] = lo[1:]
+    return solve_banded((1, 1), ab, rhs)
+
+
+def fv(y, m):
+    """Face metric and node volumes (half cells at both ends)."""
+    dy = np.diff(y)
+    mf = 0.5 * (m[1:] + m[:-1])
+    vol = np.empty(len(y))
+    vol[1:-1] = m[1:-1] * 0.5 * (y[2:] - y[:-2])
+    vol[0] = 0.5 * dy[0] * max(m[0], 0.5 * mf[0])
+    vol[-1] = 0.5 * dy[-1] * max(m[-1], 0.5 * mf[-1])
+    return dy, mf, np.maximum(vol, 1e-300)
+
+
+def diff_coeffs(y, m, K):
+    """aw, ae of (1/m) d/dy(m K d./dy): row i is aw*f[i-1] - (aw+ae) f[i] + ae*f[i+1].
+    End rows include the face toward the interior (a zero-flux end is then just these rows)."""
+    dy, mf, vol = fv(y, m)
+    # harmonic face average: zero across a turbulent front (an arithmetic mean leaks the
+    # diffusivity half a cell into non-turbulent fluid every step); second order where K is smooth
+    a, b = K[1:], K[:-1]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        kfa = np.where(a + b > 0, 2 * a * b / np.where(a + b > 0, a + b, 1.0), 0.0)
+    kf = mf * kfa / dy
+    aw = np.zeros(len(y)); ae = np.zeros(len(y))
+    aw[1:] = kf / vol[1:]; ae[:-1] = kf / vol[:-1]
+    return aw, ae
+
+
+def upwind(v, y):
+    """cw, ce of v df/dy (first-order upwind) at interior nodes."""
+    cw = np.zeros_like(y); ce = np.zeros_like(y)
+    dm = np.ones_like(y); dp = np.ones_like(y)
+    dm[1:] = np.diff(y); dp[:-1] = np.diff(y)
+    pos = v > 0
+    cw[1:-1] = np.where(pos[1:-1], v[1:-1] / dm[1:-1], 0.0)
+    ce[1:-1] = np.where(~pos[1:-1], -v[1:-1] / dp[1:-1], 0.0)
+    return cw, ce
+
+
+def H(a, b):
+    a = np.asarray(a, float); b = np.asarray(b, float)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        out = np.where(np.isinf(a), b, np.where(np.isinf(b), a, a * b / np.maximum(a + b, 1e-300)))
+    return np.maximum(out, 0.0)
+
+
+# ------------------------------------------------------------------------------------------------
+# the length rule
+# ------------------------------------------------------------------------------------------------
+def length(dw, tauhat, dwplus, bm, bp, rw=1.0, rb=1.0, const=None):
+    """l = D kappa min(d_w tau^p rw^q, H(b-, b+) rb^q).  dw = inf where no wall owns the point
+    (then D = 1 and the first argument is absent).  rw = r/r_w, rb = r/r_b (1 for planar)."""
+    k = {**CONST, **(const or {})}
+    dw = np.asarray(dw, float)
+    t = np.maximum(np.asarray(tauhat, float), 1e-30)
+    wall = np.isfinite(dw)
+    first = np.where(wall, np.where(wall, dw, 0.0) * t ** k["p"] * np.asarray(rw) ** k["q"], INF)
+    second = H(bm, bp) * np.asarray(rb) ** k["q"]
+    D = np.where(wall, 1.0 - np.exp(-np.where(wall, dwplus, 0.0) * np.sqrt(t) / k["A"]), 1.0)
+    return D * k["kappa"] * np.minimum(first, second)
+
+
+def edges(y, u, lower, U_lo, U_hi, c=CONST["c"]):
+    """Turbulent edges (Y_lo, Y_hi), None where the side faces no free stream.
+    lower: 'wall' | 'symmetry' | 'stream'.  The upper side always faces a stream (U_hi)."""
+    def one_side(Us, from_top):
+        """First point, going outward from the maximum of |u - U_stream|, where it has fallen to 1% of
+        that maximum (the convention of bl.delta99 and walljet.edge)."""
+        d = np.abs(u - Us)
+        im = int(np.argmax(d)); dmax = d[im]
+        if dmax <= 1e-14:
+            return None
+        if from_top:
+            j = im + int(np.argmax(d[im:] < 0.01 * dmax))
+            if j == im:
+                return y[-1]
+            return float(np.interp(0.01 * dmax, [d[j], d[j - 1]], [y[j], y[j - 1]]))
+        j = im - int(np.argmax(d[im::-1] < 0.01 * dmax))
+        if j == im:
+            return y[0]
+        return float(np.interp(0.01 * dmax, [d[j], d[j + 1]], [y[j], y[j + 1]]))
+    y1hi = one_side(U_hi, True)
+    if lower in ("wall", "symmetry"):
+        yr = y[0]
+        return None, (None if y1hi is None else yr + c * (y1hi - yr))
+    y1lo = one_side(U_lo, False)
+    g = (u - U_lo) / (U_hi - U_lo)
+    yr = float(np.interp(0.5, g, y)) if g[-1] > g[0] else float(np.interp(0.5, g[::-1], y[::-1]))
+    return yr + c * (y1lo - yr), yr + c * (y1hi - yr)
+
+
+# ------------------------------------------------------------------------------------------------
+# turbulence-equation steps (implicit, lagged coefficients); shared by both drivers
+# ------------------------------------------------------------------------------------------------
+def sigma_step(y, m, sig, l, S, C, adv, bc_lo, bc_hi, floor_rel=1e-10):
+    """One implicit update of the sigma equation.  adv = (ux, cw, ce, rhs0): ux sigma - ... with
+    ux = 1/dt (parallel) or u/dx (march), rhs0 = ux * sigma_old.  bc: 'zero' (sigma = 0) or 'flux'."""
+    ux, cw, ce, rhs0 = adv
+    smax = max(float(np.max(sig)), 1e-300)
+    rs = np.sqrt(np.maximum(sig, floor_rel * smax))
+    lpos = l > 0
+    K = C * l * rs
+    aw, ae = diff_coeffs(y, m, K) if C > 0 else (np.zeros_like(y), np.zeros_like(y))
+    dis = np.where(lpos, rs / np.where(lpos, l, 1.0), 0.0)
+    di = ux + aw + ae + cw + ce + dis
+    lo = -(aw + cw); up = -(ae + ce)
+    rhs = rhs0 + l * rs * S**2
+    # l = 0: sigma = 0 (infinite dissipation)
+    z = ~lpos
+    di = np.where(z, 1.0, di); rhs = np.where(z, 0.0, rhs); lo = np.where(z, 0.0, lo); up = np.where(z, 0.0, up)
+    if bc_lo == "zero":
+        di[0], up[0], rhs[0] = 1.0, 0.0, 0.0
+    if bc_hi == "zero":
+        di[-1], lo[-1], rhs[-1] = 1.0, 0.0, 0.0
+    return np.maximum(tri(lo, di, up, rhs), 0.0)
+
+
+def komega_step(y, m, k, w, S, nu, adv_k, adv_w, bc_lo, bc_hi, kinf=0.0, winf=0.0, wwall=None,
+                chi=None):
+    """One implicit update of Wilcox (2006) k-omega.  bc: 'wall' (k = 0, omega = wwall at the first
+    node off the wall), 'flux', or 'stream' (k = kinf, omega = winf)."""
+    c = KW06
+    wt = np.maximum(w, c["clim"] * np.abs(S) / np.sqrt(c["bstar"]))
+    nut = k / wt
+    P = nut * S**2
+    beta = c["beta0"] * (np.ones_like(k) if chi is None else (1 + 85 * chi) / (1 + 100 * chi))
+    # k
+    ux, cw, ce, rhs0 = adv_k
+    aw, ae = diff_coeffs(y, m, nu + c["sk"] * k / w)
+    di = ux + aw + ae + cw + ce + c["bstar"] * w
+    lo = -(aw + cw); up = -(ae + ce); rhs = rhs0 + P
+    for side, bc in ((0, bc_lo), (-1, bc_hi)):
+        if bc == "wall":
+            di[side], rhs[side] = 1.0, 0.0
+            (up if side == 0 else lo)[side] = 0.0
+        elif bc == "stream":
+            di[side], rhs[side] = 1.0, kinf
+            (up if side == 0 else lo)[side] = 0.0
+    kn = np.maximum(tri(lo, di, up, rhs), 1e-30)
+    if bc_lo == "wall":
+        kn[0] = 0.0
+    if bc_hi == "wall":
+        kn[-1] = 0.0
+    # omega
+    ux, cw, ce, rhs0 = adv_w
+    aw, ae = diff_coeffs(y, m, nu + c["sw"] * k / w)
+    dk = np.gradient(kn, y); dw_ = np.gradient(w, y)
+    cd = c["sd"] / w * np.maximum(dk * dw_, 0.0)
+    di = ux + aw + ae + cw + ce + beta * w
+    lo = -(aw + cw); up = -(ae + ce)
+    rhs = rhs0 + c["alpha"] * (w / wt) * S**2 + cd
+    for side, bc in ((0, bc_lo), (-1, bc_hi)):
+        if bc == "wall":
+            idx = [0, 1] if side == 0 else [-1, -2]
+            for i in idx:
+                di[i], rhs[i] = 1.0, wwall
+                lo[i] = 0.0; up[i] = 0.0
+        elif bc == "stream":
+            di[side], rhs[side] = 1.0, winf
+            (up if side == 0 else lo)[side] = 0.0
+    wn = np.maximum(tri(lo, di, up, rhs), 1e-30)
+    return kn, wn
+
+
+def komega_nut(k, w, S):
+    return k / np.maximum(w, KW06["clim"] * np.abs(S) / np.sqrt(KW06["bstar"]))
+
+
+# ------------------------------------------------------------------------------------------------
+# parallel (fully developed) flows
+# ------------------------------------------------------------------------------------------------
+def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters=200000, tol=1e-11,
+             cfl=0.5, split=None, sig0=None, const=None, verbose=False):
+    """Fully developed flow, wall at y[0]; at y[-1] a symmetry plane / axis / free-slip surface
+    (upper='symmetry') or a second wall (upper='wall').  tau: forcing-set total stress at the
+    nodes (dimensional; sign as dU/dy).  r: radius at the nodes (axisymmetric), None planar.
+    Ownership: one wall owns everything; two walls split at the zero-stress node (split=index, or
+    detected), at mid-gap if tau keeps its sign, a frictionless wall owns nothing."""
+    y = np.asarray(y, float); tau = np.asarray(tau, float); n = len(y)
+    m = np.ones(n) if r is None else np.asarray(r, float)
+    tw_lo = abs(tau[0])
+    if upper == "wall":
+        tw_hi = abs(tau[-1])
+        if split is not None:
+            j0 = int(split)
+        elif tw_hi <= 1e-9 * tw_lo:
+            j0 = n - 1
+        else:
+            sc = np.where(np.sign(tau[:-1]) * np.sign(tau[1:]) < 0)[0]
+            j0 = int(sc[0] + (abs(tau[sc[0] + 1]) < abs(tau[sc[0]]))) if len(sc) else int(np.argmin(np.abs(y - 0.5 * y[-1])))
+        lower = np.arange(n) <= j0
+        dw = np.where(lower, y - y[0], y[-1] - y)
+        tw = np.where(lower, tw_lo, tw_hi)
+    else:
+        lower = np.ones(n, bool); j0 = n - 1
+        dw = y - y[0]; tw = np.full(n, tw_lo)
+    tw = np.maximum(tw, 1e-300)
+    dwp = dw * np.sqrt(tw) / nu
+    th = np.abs(tau) / tw
+    if r is None:
+        rw = 1.0
+    else:
+        rw = np.where(lower, m / m[0], m / m[-1]) if upper == "wall" else m / m[0]
+    # no edges in a parallel flow: H(b-, b+) = d_w, r_b = r_w
+    l = length(dw, th, dwp, dw, INF, rw, rw, const)
+    S = tau / nu
+    bc_hi = "zero" if upper == "wall" else "flux"
+    if closure == "principle":
+        for it in range(iters):
+            nut = l**2 * np.abs(S)
+            Sn = tau / (nu + nut)
+            if np.max(np.abs(Sn - S)) < tol * np.max(np.abs(tau / nu)):
+                S = Sn; break
+            S = 0.5 * S + 0.5 * Sn
+        nut = l**2 * np.abs(S); sig = nut * np.abs(S)
+    elif closure == "sigma":
+        # start from the local equilibrium (the principle)
+        S_ = tau / nu
+        for _ in range(400):
+            S_ = 0.5 * S_ + 0.5 * tau / (nu + l**2 * np.abs(S_))
+        sig = (l * S_) ** 2 if sig0 is None else np.asarray(sig0, float).copy()
+        zero = np.zeros(n)
+        for it in range(iters):
+            nut = l * np.sqrt(sig)
+            S = tau / (nu + nut)
+            rs = np.sqrt(np.maximum(sig, 1e-30))
+            # local pseudo-time step: cfl turnover times (and diffusion-limited where relevant)
+            rate = np.where(l > 0, rs / np.where(l > 0, l, 1.0) + np.abs(S), 1.0)
+            dt = cfl / np.maximum(rate, 1e-300)
+            ux = 1.0 / dt
+            sn = sigma_step(y, m, sig, l, S, C, (ux, zero, zero, ux * sig), "zero", bc_hi)
+            ch = np.max(np.abs(sn - sig)) / max(np.max(sig), 1e-300)
+            sig = sn
+            if verbose and it % 2000 == 0:
+                print(it, ch)
+            if ch < tol:
+                break
+        nut = l * np.sqrt(sig); S = tau / (nu + nut)
+    else:
+        raise ValueError(closure)
+    U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))])
+    return dict(y=y, U=U, S=S, nut=nut, sigma=sig, l=l, j0=j0, iters=it + 1,
+                sig_eq=(l * S) ** 2)
+
+
+def parallel_komega(y, tau, nu, upper="symmetry", r=None, iters=60000, tol=1e-10, cfl=0.5):
+    """Wilcox (2006) k-omega for the same parallel problems (used for the two-wall KKH rows; the
+    single-wall rows use src/turbmom/komega.py, model '2006')."""
+    y = np.asarray(y, float); tau = np.asarray(tau, float); n = len(y)
+    m = np.ones(n) if r is None else np.asarray(r, float)
+    c = KW06
+    d = np.minimum(y - y[0], y[-1] - y) if upper == "wall" else y - y[0]
+    tl = np.maximum(np.abs(tau), 0.02 * np.abs(tau).max())
+    l0 = 0.41 * d * (1 - np.exp(-d * np.sqrt(np.abs(tau[0])) / nu / 26)) * 0.5
+    S = tau / (nu + l0**2 * np.abs(tau) / nu)
+    k = np.maximum(l0**2 * S**2 / np.sqrt(c["bstar"]), 1e-12)
+    w = np.maximum(np.sqrt(k) / (c["bstar"] ** 0.25 * np.maximum(l0, 1e-6 * y[-1])), 1e-6)
+    dy1 = y[1] - y[0]
+    wwall = 6.0 * nu / (c["beta0"] * dy1**2)
+    zero = np.zeros(n)
+    bc_hi = "wall" if upper == "wall" else "flux"
+    for it in range(iters):
+        nut = komega_nut(k, w, S)
+        S = tau / (nu + nut)
+        dt = cfl / (c["bstar"] * w + np.abs(S) + 1e-300)
+        ux = 1 / dt
+        kn, wn = komega_step(y, m, k, w, S, nu, (ux, zero, zero, ux * k), (ux, zero, zero, ux * w),
+                             "wall", bc_hi, wwall=wwall)
+        ch = max(np.max(np.abs(kn - k)) / (np.max(k) + 1e-300), np.max(np.abs(wn - w) / w))
+        k, w = kn, wn
+        if ch < tol:
+            break
+    nut = komega_nut(k, w, S); S = tau / (nu + nut)
+    U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))])
+    return dict(y=y, U=U, S=S, nut=nut, k=k, w=w, iters=it + 1)
+
+
+# ------------------------------------------------------------------------------------------------
+# marching (thin shear layers)
+# ------------------------------------------------------------------------------------------------
+def _scales(y, u, lower, U_lo, U_hi):
+    """Half-difference scales used only for recording: (U_s, y_half [, y_0.1, y_0.9])."""
+    if lower == "stream":
+        g = (u - U_lo) / (U_hi - U_lo)
+        return dict(Us=U_hi - U_lo, y01=float(np.interp(0.1, g, y)), y09=float(np.interp(0.9, g, y)),
+                    yh=float(np.interp(0.5, g, y)))
+    d = u - U_hi
+    if lower == "wall":
+        im = int(np.argmax(np.abs(d) * (y > 0)))     # velocity maximum (wall jet) or the wall (BL)
+    else:
+        im = 0
+    dm = d[im]
+    g = d / dm if dm != 0 else d
+    j = im + int(np.argmax(g[im:] < 0.5))
+    yh = float(np.interp(0.5, [g[j], g[j - 1]], [y[j], y[j - 1]])) if j > im else float(y[im])
+    return dict(Us=float(dm), yh=yh, ym=float(y[im]), um=float(u[im]))
+
+
+def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, axisym=False,
+          sig0=None, k0=None, w0=None, x0=0.0, dx_frac=0.02, dx_max=None, picard=50, ptol=1e-8,
+          remesh=False, record_every=1, kinf=0.0, nutinf_rel=1e-3, const=None, record_x=None,
+          stop=None, verbose=False, umin_rel=1e-6, dx_fn=None):
+    """March u (and sigma, or k-omega) from x0 to x_end.
+    lower: 'wall' | 'symmetry' | 'stream' (U_lo); upper boundary: free stream U_hi (number or
+    callable x -> U_e(x); a pressure gradient -dp/dx = U_e dU_e/dx is applied for a callable).
+    axisym: radius = y (axis at y[0] = 0, lower = 'symmetry').
+    remesh: uniform grids that are stretched (x1.5) when an edge passes 75% of the domain.
+    Returns (hist, final) with hist a list of per-step scale records."""
+    k_ = {**CONST, **(const or {})}
+    y = np.asarray(y, float).copy(); n = len(y)
+    u = np.asarray(u0, float).copy(); v = np.zeros(n)
+    Ue = U_hi if callable(U_hi) else (lambda xx, U=U_hi: U)
+    pg = callable(U_hi)
+    m = (y.copy() if axisym else np.ones(n))
+
+    def geometry(u, uo, vv, dx, x_):
+        """Length l on the current state.  The edges are taken from the previous station (uo) when it
+        is given: within a step the edge-length-spreading feedback is otherwise a positive loop."""
+        Ylo, Yhi = edges(y, u if uo is None else uo, lower, U_lo, Ue(x_), k_["c"])
+        if lower == "wall":
+            tw = max(nu * (u[1] - u[0]) / (y[1] - y[0]), 1e-300)
+            if uo is None:
+                # start-up only (no balance yet): tau_hat = 1, i.e. a turbulent initial state; a
+                # self-referential (nu + nu_t) S start is laminar and leaves a far-field transient
+                th = np.ones(n)
+            else:
+                conv = u * (u - uo) / dx + vv * np.gradient(u, y) - (Ue(x_) * (Ue(x_) - Ue(x_ - dx)) / dx if pg else 0.0)
+                tb = tw + np.concatenate([[0.0], np.cumsum(0.5 * (conv[1:] + conv[:-1]) * np.diff(y))])
+                th = np.abs(tb) / tw
+            dw = y - y[0]; dwp = dw * np.sqrt(tw) / nu
+            bm = dw
+            bp = (Yhi - y) if Yhi is not None else np.full(n, INF)
+            bp = np.where(y < (Yhi if Yhi is not None else INF), bp, 0.0)
+        else:
+            dw = np.full(n, INF); dwp = dw; th = np.ones(n)
+            if lower == "symmetry":
+                bm = (Yhi + y) if Yhi is not None else np.full(n, INF)
+            else:
+                bm = np.where(y > Ylo, y - Ylo, 0.0)
+            bp = np.where(y < Yhi, Yhi - y, 0.0)
+        if axisym:
+            rb = np.clip(y / max(Yhi, 1e-300), 0.0, 1.0)
+        else:
+            rb = 1.0
+        l = length(dw, th, dwp, bm, bp, 1.0, rb, const)
+        return l, (Ylo, Yhi)
+
+    # initial turbulence state: the principle's equilibrium on u0 (unless given)
+    S = np.gradient(u, y)
+    if lower == "symmetry":
+        S[0] = 0.0
+    nut = np.zeros(n)
+    for _ in range(60):
+        l, _e = geometry(u, None, v, 1.0, x0)
+        nut = 0.5 * nut + 0.5 * l**2 * np.abs(S)
+    sig = (nut * np.abs(S)).copy() if sig0 is None else np.asarray(sig0, float).copy()
+    if closure == "komega":
+        Uref = max(abs(Ue(x0)), abs(U_lo), np.max(np.abs(u)))
+        kinf_ = kinf if kinf else 1e-8 * Uref**2
+        winf = kinf_ / (nutinf_rel * nu)
+        kk = (sig / 0.3 + kinf_) if k0 is None else np.asarray(k0, float).copy()
+        ww = (np.where(nut > 1e-12 * nut.max(), kk / np.maximum(nut, 1e-300), winf)) if w0 is None else np.asarray(w0, float).copy()
+        ww = np.maximum(ww, winf)
+        if lower == "wall":
+            kk[0] = 0.0
+        nut = komega_nut(kk, ww, S)
+    elif closure == "sigma":
+        nut = l * np.sqrt(sig)
+    x = x0; hist = []; step = 0; final_extra = {}
+    recx = sorted(record_x or []); xrec = {}
+    bc_s_lo = "zero" if lower in ("wall", "stream") else "flux"
+    while x < x_end:
+        # step from an integral width (insensitive to the profile tail): 10 x int|u - U_e|/max|u - U_e| dy
+        dd = np.abs(u - Ue(x)) if lower != "stream" else np.minimum(np.abs(u - Ue(x)), np.abs(u - U_lo))
+        W = 10.0 * float(np.trapezoid(dd, y)) / max(float(dd.max()), 1e-300)
+        dx = dx_frac * W if dx_fn is None else dx_fn(y, u)
+        if dx_max is not None:
+            dx = min(dx, dx_max)
+        dx = min(dx, x_end - x + 1e-12)
+        xn = x + dx
+        uo = u.copy(); so = sig.copy()
+        if closure == "komega":
+            ko, wo = kk.copy(), ww.copy()
+        ue_o, ue_n = Ue(x), Ue(xn)
+        dpdx = ue_n * (ue_n - ue_o) / dx if pg else 0.0
+        umin = umin_rel * max(abs(ue_n), np.max(np.abs(uo - ue_n)))
+        for it in range(picard):
+            up_ = u.copy()
+            aw, ae = diff_coeffs(y, m, nu + nut)
+            cw, ce = upwind(v, y)
+            ux = np.maximum(uo, umin) / dx
+            di = ux + aw + ae + cw + ce
+            lo = -(aw + cw); up = -(ae + ce)
+            rhs = ux * uo + dpdx
+            if lower == "wall":
+                di[0], up[0], rhs[0] = 1.0, 0.0, 0.0
+            elif lower == "stream":
+                di[0], up[0], rhs[0] = 1.0, 0.0, U_lo
+            di[-1], lo[-1], rhs[-1] = 1.0, 0.0, ue_n
+            u = tri(lo, di, up, rhs)
+            S = np.gradient(u, y)
+            if lower == "symmetry":
+                S[0] = 0.0
+            l, _e = geometry(u, uo, v, dx, xn)
+            if closure == "principle":
+                nn = l**2 * np.abs(S)
+            elif closure == "sigma":
+                sig = sigma_step(y, m, so, l, S, C, (ux, cw, ce, ux * so), bc_s_lo, "zero")
+                nn = l * np.sqrt(sig)
+            else:
+                chi = None
+                if axisym:
+                    chi = np.abs((0.5 * S) ** 2 * v / np.maximum(y, 1e-300)) / (KW06["bstar"] * ww) ** 3
+                    chi[0] = 0.0
+                bcl = {"wall": "wall", "symmetry": "flux", "stream": "stream"}[lower]
+                wwall = 6.0 * nu / (KW06["beta0"] * (y[1] - y[0]) ** 2)
+                kk, ww = komega_step(y, m, kk, ww, S, nu, (ux, cw, ce, ux * ko), (ux, cw, ce, ux * wo),
+                                     bcl, "stream", kinf=kinf_, winf=winf, wwall=wwall, chi=chi)
+                nn = komega_nut(kk, ww, S)
+            nut = 0.5 * nut + 0.5 * nn
+            if np.max(np.abs(u - up_)) < ptol * max(np.max(np.abs(u)), 1e-300):
+                break
+        dudx = (u - uo) / dx
+        if axisym:
+            rv = -np.concatenate([[0.0], np.cumsum(0.5 * (y[1:] * dudx[1:] + y[:-1] * dudx[:-1]) * np.diff(y))])
+            v = np.where(y > 0, rv / np.maximum(y, 1e-300), 0.0)
+        else:
+            v = -np.concatenate([[0.0], np.cumsum(0.5 * (dudx[1:] + dudx[:-1]) * np.diff(y))])
+        x = xn; step += 1
+        if step % record_every == 0 or x >= x_end:
+            rec = _scales(y, u, lower, U_lo, ue_n)
+            rec.update(x=x, Ylo=_e[0], Yhi=_e[1], it=it + 1,
+                       M=float(np.trapezoid(m * u * (u - ue_n), y)),
+                       tw=(nu * (u[1] - u[0]) / (y[1] - y[0]) if lower == "wall" else np.nan),
+                       ue=ue_n, sig0=float(sig[0]), nut0=float(nut[0]),
+                       theta=float(np.trapezoid(u / ue_n * (1 - u / ue_n), y)) if lower == "wall" and ue_n else np.nan)
+            hist.append(rec)
+            if verbose and step % 50 == 0:
+                print(step, x, rec)
+        while recx and x >= recx[0]:
+            xrec[recx.pop(0)] = dict(y=y.copy(), u=u.copy(), nut=nut.copy(), sig=sig.copy(), l=l.copy(),
+                                     tw=(nu * (u[1] - u[0]) / (y[1] - y[0]) if lower == "wall" else np.nan))
+        if stop is not None and stop(hist[-1] if hist else None):
+            break
+        if remesh:
+            Ylo, Yhi = _e
+            grow_hi = Yhi is not None and Yhi > y[0] + 0.75 * (y[-1] - y[0])
+            if lower == "stream":
+                c0 = 0.5 * (y[0] + y[-1]); half = 0.5 * (y[-1] - y[0])
+                need = max(Yhi - c0, c0 - Ylo) > 0.75 * half
+                if need:
+                    ynew = c0 + (y - c0) * 1.5
+                else:
+                    ynew = None
+            elif grow_hi:
+                ynew = y[0] + (y - y[0]) * 1.5
+            else:
+                ynew = None
+            if ynew is not None:
+                fill = lambda f, fe: np.interp(ynew, y, f, left=f[0], right=fe)
+                u = fill(u, ue_n) if lower != "stream" else np.interp(ynew, y, u, left=U_lo, right=ue_n)
+                v = np.interp(ynew, y, v, left=v[0], right=v[-1])
+                sig = fill(sig, 0.0); nut = fill(nut, 0.0)
+                if closure == "komega":
+                    kk = fill(kk, kinf_); ww = fill(ww, winf)
+                y = ynew
+                m = (y.copy() if axisym else np.ones(n))
+                l, _e = geometry(u, None, v, 1.0, x)
+    final = dict(y=y, u=u, nut=nut, sig=sig, l=l, v=v, x=x, xrec=xrec)
+    if closure == "komega":
+        final.update(k=kk, w=ww)
+    return hist, final
+
+
+# ------------------------------------------------------------------------------------------------
+# self-similar symmetric free flows (plane jet, round jet, small-deficit plane wake)
+# The thin-layer equations above, reduced exactly with u - U_inf = U_s(x) f(xi), xi = y/y_1/2,
+# sigma = U_s^2 Sigma (k = U_s^2 K, omega = U_s/y_1/2 W), nu_t = U_s y_1/2 N.  Momentum, integrated
+# once:  N f' = -S w(xi),  w = F f/2 (plane jet), G f/xi (round jet), xi f (wake).  A carried
+# quantity q = Q0(x) Q(xi), Q0 ~ x^e, has advection S (e a(xi) Q - b(xi) Q'), with
+#   plane jet  a = f, b = F/2;   round jet  a = f, b = G/xi;   wake  a = 2, b = xi.
+# Exponents e: sigma, k: -1 / -2 / -1; omega: -3/2 / -2 / -1.  The source terms keep their form.
+# ------------------------------------------------------------------------------------------------
+_EXP = {"plane_jet": dict(sig=-1.0, w=-1.5), "round_jet": dict(sig=-2.0, w=-2.0),
+        "plane_wake": dict(sig=-1.0, w=-1.0)}
+
+
+def _shoot_f(kind, S, xi, N):
+    """RK4 for f' = -S w / N, f(0) = 1 (f clamped at 0); N at nodes (linear between)."""
+    h = xi[1] - xi[0]; m = len(xi)
+    f = np.empty(m); I = np.empty(m); f[0] = 1.0; I[0] = 0.0
+    Nh = 0.5 * (N[1:] + N[:-1])
+
+    def rhs(x, fv_, Iv, Nv):
+        fv_ = max(fv_, 0.0)
+        if kind == "plane_jet":
+            w, dI = 0.5 * Iv * fv_, fv_
+        elif kind == "round_jet":
+            w, dI = Iv * fv_ / max(x, 1e-12), fv_ * x
+        else:
+            w, dI = x * fv_, 0.0
+        return -S * w / max(Nv, 1e-12), dI
+    for k in range(m - 1):
+        x = xi[k]
+        k1 = rhs(x, f[k], I[k], N[k])
+        k2 = rhs(x + h / 2, f[k] + h / 2 * k1[0], I[k] + h / 2 * k1[1], Nh[k])
+        k3 = rhs(x + h / 2, f[k] + h / 2 * k2[0], I[k] + h / 2 * k2[1], Nh[k])
+        k4 = rhs(x + h, f[k] + h * k3[0], I[k] + h * k3[1], N[k + 1])
+        f[k + 1] = max(f[k] + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), 0.0)
+        I[k + 1] = I[k] + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
+    return f, I
+
+
+def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3000, tol=1e-7,
+               relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0):
+    """Self-similar plane_jet / round_jet / plane_wake.  closure 'principle' (local equilibrium,
+    Result 18), 'sigma' (the rule; advect=False drops advection, a diagnostic) or 'komega'
+    (Wilcox 2006; free-stream K, W in similarity units).  Returns S (= dy_1/2/dx for jets,
+    (U_inf/U_0) dy_1/2/dx for the wake), the profiles and convergence data."""
+    k_ = {**CONST, **(const or {})}
+    xi = np.linspace(0.0, L, n); h = xi[1] - xi[0]
+    j = 1 if kind == "round_jet" else 0
+    m = xi.copy() if j else np.ones(n)
+    xe = xe0
+    N = np.maximum(k_["kappa"] * H(xe + xi, np.maximum(xe - xi, 0)) * 0.3, 1e-6)
+    Sig = None; K = W = None; S_old = None; conv = False; Shist = []
+    zero = np.zeros(n)
+    for it in range(iters):
+        # S such that f(1) = 1/2 (f(1) decreases with S)
+        i1 = int(round(1.0 / h))
+        lo, hi = 1e-6, 50.0
+        for _ in range(80):
+            mid = np.sqrt(lo * hi)
+            fm, _ = _shoot_f(kind, mid, xi[: i1 + 1], N[: i1 + 1])
+            if fm[-1] > 0.5:
+                lo = mid
+            else:
+                hi = mid
+            if hi / lo < 1 + 1e-10:
+                break
+        S = np.sqrt(lo * hi)
+        f, I = _shoot_f(kind, S, xi, N)
+        if kind == "plane_jet":
+            w = 0.5 * I * f; a, b = f, 0.5 * I
+        elif kind == "round_jet":
+            w = I * f / np.maximum(xi, 1e-12); a, b = f, I / np.maximum(xi, 1e-12)
+        else:
+            w = xi * f; a, b = np.full(n, 2.0), xi.copy()
+        fp = -S * w / np.maximum(N, 1e-12)
+        fp[f <= 0] = 0.0
+        # edge: c x the 1% point (reference: the axis)
+        jj = int(np.argmax(f < 0.01))
+        x01 = float(np.interp(0.01, [f[jj], f[jj - 1]], [xi[jj], xi[jj - 1]])) if jj > 0 else L
+        xe_new = k_["c"] * x01
+        rb = np.clip(xi / xe, 0, 1) if j else 1.0
+        Lam = length(np.full(n, INF), np.ones(n), np.full(n, INF), xe + xi, np.maximum(xe - xi, 0.0), 1.0, rb, const)
+        if closure == "principle":
+            Nn = Lam**2 * np.abs(fp)
+        elif closure == "sigma":
+            if Sig is None:
+                Sig = (Lam * fp) ** 2
+            e = _EXP[kind]["sig"]
+            vel = -S * b if advect else zero                  # 'v' of the advection operator
+            cw, ce = upwind(vel, xi)
+            for _ in range(20):
+                rs = np.sqrt(np.maximum(Sig, 1e-30))
+                dt = 0.5 * np.where(Lam > 0, Lam / np.maximum(rs, 1e-300), 1.0)
+                lin = S * e * a if advect else zero
+                ux = 1.0 / dt + np.maximum(lin, 0.0)
+                rhs0 = Sig / dt - np.minimum(lin, 0.0) * Sig
+                Sig = sigma_step(xi, m, Sig, Lam, fp, C, (ux, cw, ce, rhs0), "flux", "zero")
+            Nn = Lam * np.sqrt(Sig)
+        else:
+            if K is None:
+                K = (Lam * fp) ** 2 / 0.3 + Kinf
+                W = np.maximum(K / np.maximum(Lam**2 * np.abs(fp), 1e-12), Winf)
+            ek, ew = _EXP[kind]["sig"], _EXP[kind]["w"]
+            cw, ce = upwind(-S * b, xi)
+            chi = None
+            if j:
+                vv = S * (xi * f - I / np.maximum(xi, 1e-12))
+                chi = np.abs(0.25 * fp**2 * vv / np.maximum(xi, 1e-12)) / (KW06["bstar"] * W) ** 3
+                chi[0] = 0.0
+            for _ in range(20):
+                dt = 0.5 / (KW06["bstar"] * W + np.abs(fp) + 1e-12)
+                lk, lw = S * ek * a, S * ew * a
+                advk = (1 / dt + np.maximum(lk, 0), cw, ce, K / dt - np.minimum(lk, 0) * K)
+                advw = (1 / dt + np.maximum(lw, 0), cw, ce, W / dt - np.minimum(lw, 0) * W)
+                K, W = komega_step(xi, m, K, W, fp, 0.0, advk, advw, "flux", "stream",
+                                   kinf=Kinf, winf=Winf, chi=chi)
+            Nn = komega_nut(K, W, fp)
+        Nn = np.maximum(Nn, 1e-12)
+        dN = float(np.max(np.abs(np.log(Nn[f > 0.02]) - np.log(N[f > 0.02]))))
+        N = np.exp((1 - relax) * np.log(N) + relax * np.log(Nn))
+        if verbose and it % 50 == 0:
+            print(it, S, xe, dN)
+        conv = S_old is not None and abs(S / S_old - 1) < tol and abs(xe_new - xe) < 1e-6 and dN < 1e-5
+        S_old = S; Shist.append(S)
+        if conv:
+            break
+        if closure != "komega":
+            xe = 0.5 * xe + 0.5 * xe_new
+        else:
+            xe = xe_new                                        # (unused by k-omega)
+    last = np.array(Shist[-200:])
+    out = dict(S=S, xi=xi, f=f, N=N, xe=xe, x01=x01, iters=it + 1, converged=bool(conv),
+               S_drift=float((last.max() - last.min()) / S))
+    if closure == "sigma":
+        out["Sig"] = Sig; out["Sig_eq"] = (Lam * fp) ** 2
+    if closure == "komega":
+        out.update(K=K, W=W)
+    return out

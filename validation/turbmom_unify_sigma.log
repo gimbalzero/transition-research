@@ -1,0 +1,86 @@
+Result 50 -- transported stress intensity (sigma), unified scorecard
+constants frozen: kappa=0.401, A=25.2, p=0.639, q=0.352, c=1.118
+
+1. Calibration of C on the designated case, the self-similar plane jet (target S = 0.105)
+   S at (edge start 2.0, n 1001) / (4.0, 1001) / (3.0, 3001); * = stop test not met
+   C =  0.01: 0.1490  0.1490  0.1882*
+   C =  0.03: 0.1497  0.1497  0.1490*
+   C =  0.10: 0.1522  0.1522  0.1508
+   C =  0.30: 0.1597  0.1597  0.1584
+   C =  1.00: 0.1849  0.1849  0.1843
+   C =  3.00: 0.2234  0.2234  0.2233
+   C = 10.00: 0.2526  0.2526  0.2526
+   S rises monotonically with C; 0.105 is not reached.  Closest C at which the solution is unique and
+   grid-converged (all three runs agree within 2% and meet the stop test): C = 0.1  (S = 0.1517).  FROZEN.
+
+2. Parallel flows (drag error vs DNS; sigma at C = 0.1; sigma at C = 1.0 as sensitivity)
+   flow              principle     sigma  k-w 2006     (C=1)   diff/P core  diff/P buffer  sigma/|tau| at eta .5
+   channel186            +1.7%     +1.7%     +6.6%     +1.7%    8.01e-02    7.09e-03   0.938
+   channel550            -1.7%     -1.7%     -0.5%     -1.7%    7.53e-02    7.57e-03   0.981
+   channel934            +0.2%     +0.3%     +0.6%     +0.3%    6.81e-02    7.67e-03   0.989
+   channel2000           +0.6%     +0.6%     +0.2%     +0.6%    7.21e-02    7.75e-03   0.995
+   channel4179           -0.5%     -0.5%     -1.2%     -0.5%    6.62e-02    7.78e-03   0.998
+   pipe496               +0.1%     +0.2%     +2.9%     +0.2%    4.15e-02    7.46e-03   0.975
+   pipe1132              +1.4%     +1.5%     +2.6%     +1.5%    3.50e-02    7.66e-03   0.991
+   pipe1972              +1.9%     +1.9%     +2.4%     +1.9%    3.50e-02    7.72e-03   0.996
+   pipe3027              +1.4%     +1.4%     +1.6%     +1.5%    3.38e-02    7.76e-03   0.998
+   pipe6008              +1.4%     +1.4%     +1.1%     +1.4%    3.25e-02    7.78e-03   1.001
+   pipe12055             +0.8%     +0.8%     +0.3%     +0.9%    3.16e-02    7.80e-03   1.002
+   open_channel181       +3.5%     +3.5%     +8.6%     +3.5%    8.05e-02    7.06e-03   0.936
+   open_channel541       +1.0%     +1.0%     +2.3%     +1.0%    7.56e-02    7.56e-03   0.980
+   open_channel994       +1.5%     +1.5%     +1.8%     +1.5%    6.74e-02    7.68e-03   0.989
+   open_channel1996      +1.4%     +1.4%     +1.0%     +1.4%    7.21e-02    7.75e-03   0.995
+   open_channel3009      +0.4%     +0.4%     -0.3%     +0.4%    6.86e-02    7.77e-03   0.997
+   open_channel6010      +1.1%     +1.1%     +0.2%     +1.1%    6.38e-02    7.79e-03   0.999
+   couette170            -3.5%     -3.5%     -9.8%     -3.4%    1.08e-03    7.81e-03   0.970
+   couette258            -3.9%     -3.9%    -10.4%     -3.8%    6.95e-04    7.81e-03   0.981
+   couette509            -7.0%     -7.0%    -13.3%     -6.9%    3.55e-04    7.81e-03   0.990
+   couette989            -6.3%     -6.2%    -12.5%     -6.2%    1.72e-04    7.81e-03   0.995
+   couette1033           -5.5%     -5.5%    -11.8%     -5.4%    1.64e-04    7.81e-03   0.995
+   couette1975           -2.7%     -2.7%     -8.9%     -2.6%    9.31e-05    7.81e-03   0.997
+
+3. Couette-Poiseuille, KKH (Re_tau fixed wall / moving wall / zero-stress height y0/delta)
+   CP1 DNS 148 / 79.0 / 1.556 | principle: 147.9 (-0.1%) / 79.1 (+0.1%) / 1.556 | sigma: 147.9 (-0.0%) / 79.0 (-0.0%) / 1.556 | komega: 147.6 (-0.3%) / 79.6 (+0.8%) / 1.549
+   CP2 DNS 152 / 49.0 / 1.813 | principle: 151.5 (-0.3%) / 54.5 (+11.2%) / 1.771 | sigma: 151.6 (-0.3%) / 54.4 (+11.0%) / 1.772 | komega: 151.9 (-0.1%) / 53.4 (+9.0%) / 1.780
+   CP3 DNS 154 / 17.7 / 1.974 | principle: 152.3 (-1.1%) / 27.5 (+55.3%) / 1.937 | sigma: 152.3 (-1.1%) / 27.1 (+53.1%) / 1.939 | komega: 151.7 (-1.5%) / 30.6 (+72.6%) / 1.922
+
+4. ZPG boundary layer, marched from Re_theta 677 (DNS inflow; sigma starts from the DNS -uv); C_f error
+   Re_theta           1007    1421    2001    2537    3032    3274    3626    3969    4061
+   principle         -6.3%   -5.3%   -3.5%   -2.2%   -1.5%   -0.9%   -0.7%   -0.2%   -0.1%
+   sigma             -7.3%   -6.8%   -5.0%   -3.7%   -3.0%   -2.4%   -2.2%   -1.7%   -1.6%
+   sigma dx/2        -7.4%   -6.8%   -5.0%   -3.7%   -3.0%   -2.4%   -2.2%   -1.7%   -1.6%
+   k-w 2006          -2.8%   -1.3%   +1.5%   +2.9%   +3.5%   +4.1%   +4.1%   +4.6%   +4.6%
+   sigma C=1.0       -6.6%   -5.7%   -3.9%   -2.6%   -1.9%   -1.3%   -1.1%   -0.6%   -0.5%
+   (scorecard, delta99 snapped to grid nodes: -5.2 -4.0 -2.0 -0.7 +0.0 +0.6 +0.8 +1.3 +1.4; on a 3x finer grid it gives
+    -5.9 -4.8 -2.9 -1.6 -0.9 -0.3 -0.1 +0.4 +0.5, the interpolated-edge values used here)
+
+5. APG boundary layers (Bobke et al. 2017), marched from x = 347 with the LES U_e(x); C_f error at x = 600, then range x 1500-2300
+   b1n   principle: -16.2%; -8.7% to -5.8% | sigma: -16.6%; -10.0% to -7.0% | komega: -9.5%; +3.3% to +7.6%
+   b2n   principle: -19.0%; -8.4% to -6.1% | sigma: -19.4%; -9.9% to -7.6% | komega: -10.9%; +8.5% to +12.2%
+   m13n  principle: -18.8%; -8.4% to -7.3% | sigma: -19.2%; -9.7% to -8.5% | komega: -11.7%; -4.0% to +2.5%
+   m16n  principle: -21.8%; -8.4% to -7.4% | sigma: -22.2%; -9.3% to -8.5% | komega: -10.5%; +11.5% to +14.0%
+   m18n  principle: -21.2%; -8.8% to -2.9% | sigma: -21.5%; -10.3% to -4.9% | komega: -10.0%; +14.0% to +23.4%
+
+6. Free shear (self-similar).  S = dy_1/2/dx (jets), (U_inf/U_0) dy_1/2/dx (wake), (U_c/U_s) d(y_.9 - y_.1)/dx (mixing layer)
+   flow                        measured principle     sigma sigma fine  k-w 2006    (C=1)
+   plane jet (calibration) 0.100-0.110      0.1814    0.1522     0.1508    0.1069*   0.1849   (k-w drift 0.00%; sigma axis/peak 0.33, local eq. 0.00)
+   round jet              0.086-0.102      0.1239    0.1183     0.1177    0.0913*   0.1393   (k-w drift 0.00%; sigma axis/peak 0.00, local eq. 0.00)
+   plane wake             0.070-0.100      0.0695    0.0610     0.0603    0.1103*   0.0732   (k-w drift 0.00%; sigma axis/peak 0.26, local eq. 0.00)
+   mixing layer r = 0.6   0.069 (0.06-0.11)    0.0580    0.0488     0.0492    0.0458   0.0562   (marched)
+   wall jet                 0.073-0.081    0.0704    0.0716     0.0709    0.0982   0.0763   (marched)
+     wall jet y_m/y_1/2       0.13-0.17     0.118     0.116      0.121     0.101    0.113
+   wall jet: columns at dx = 0.005 y_1/2-scale ('sigma fine' = 0.0025); sigma at dx 0.01 gives 0.0831 (not step-converged)
+   wall-jet edge / y_1/2 (plateau check): principle 2.96, sigma 2.61, k-w 4.33
+
+   Ratios (measured: wake/plane jet 0.71-0.98; round/plane jet 0.82-1.0)
+   principle wake/jet 0.38   round/plane 0.68
+   sigma     wake/jet 0.40   round/plane 0.78
+   komega    wake/jet 1.03   round/plane 0.85
+   sens      wake/jet 0.40   round/plane 0.75
+
+   Wake cross-check, marched in physical coordinates to y_1/2 = 30 x initial (local S over y_1/2 7.5-15 / 15-30):
+   principle 0.0681 / 0.0684 (U_0 at end 0.0034)
+   sigma     0.0573 / 0.0573 (U_0 at end 0.0034)
+
+   Numerics: similarity runs: plane_jet_principle_0.0_1001 it 106, plane_jet_sigma_0.1_1001 it 59, plane_jet_sigma_0.1_3001 it 183, plane_jet_komega_0.0_1001 it 3000 (stop test not met, drift 0.00%), plane_jet_sigma_1.0_1001 it 79, round_jet_principle_0.0_1001 it 123, round_jet_sigma_0.1_1001 it 69, round_jet_sigma_0.1_3001 it 237, round_jet_komega_0.0_1001 it 3000 (stop test not met, drift 0.00%), round_jet_sigma_1.0_1001 it 97, plane_wake_principle_0.0_1001 it 98, plane_wake_sigma_0.1_1001 it 60, plane_wake_sigma_0.1_3001 it 173, plane_wake_komega_0.0_1001 it 3000 (stop test not met, drift 0.00%), plane_wake_sigma_1.0_1001 it 69
+   wall-jet max Picard iterations (last half): wj_principle_0.0_0.005: 50, wj_sigma_0.1_0.005: 50, wj_sigma_0.1_0.0025: 50, wj_sigma_0.1_0.01: 50, wj_komega_0.0_0.005: 50, wj_sigma_1.0_0.005: 50
