@@ -9,6 +9,12 @@ step. The eddy viscosity comes from either
   "stress_length": l = kappa y+ tau^p (r/R)^q D(y+) in wall units of the local station, with
                    tau = (1 + nu_t) du/dy / tau_w lagged by one Picard iteration
   "sa":            Spalart-Allmaras transport equation, marched with the momentum equation.
+  "lag":           Result 14: nu_t relaxes along the mean flow toward the stress length.
+
+history (Result 43; default None leaves every closure unchanged): with closure "stress_length",
+the local law becomes the equilibrium of a quantity carried along the mean flow only,
+u dq/dx + v dq/dy = (q_eq - q)/T, T = lam l_eq/u_T (Result 41's H-nu / H-sigma, the same
+update as walljet._history_update).
 
 The march starts from a DNS profile (u and nu_t) and is compared with the DNS at later
 stations by Re_theta, so the virtual origin does not matter.
@@ -74,13 +80,52 @@ def stress_length_nut(y, u, nut_prev, kappa=0.4066, A=26.03, p=2 / 3, cap=None, 
     return l**2 * np.abs(S)
 
 
+def history_update(y, u, uo, v, dx, nut_eq, qo, nut_cur, history):
+    """Result 41's carried quantity (identical to walljet._history_update, kept here because walljet
+    imports this module): u dq/dx + v dq/dy = (q_eq - q)/T, T = lam l_eq/u_T, no transverse diffusion
+    (local wherever u = 0, i.e. at the wall, and in every parallel flow).
+      ('nu', lam):    q = nu_t, u_T = sqrt((1 + nu_t)|du/dy|)                       (H-nu)
+      ('sigma', lam): q = sigma, q_eq = nu_eq |du/dy|, u_T = sqrt(sigma + |du/dy|),
+                      nu_t = l_eq sqrt(sigma)                                       (H-sigma)
+    qo: q at the previous station (nu = 1 units). Returns (nu_t, q)."""
+    kind, lam = history
+    S = np.abs(np.gradient(u, y))
+    leq = np.sqrt(np.maximum(nut_eq, 0.0) / np.maximum(S, 1e-30))
+    if kind == "nu":
+        qeq = nut_eq
+        uT = np.sqrt(np.clip((1.0 + nut_cur) * S, 1e-12, None))
+    else:
+        qeq = nut_eq * S
+        uT = np.sqrt(qo + S)
+    T = lam * np.maximum(leq, 1e-30) / np.maximum(uT, 1e-300)     # u_T = 0 only in the free stream
+    dq = np.zeros(len(y)); dm = np.diff(qo)
+    dq[1:-1] = np.where(v[1:-1] > 0, dm[:-1] / np.diff(y)[:-1], dm[1:] / np.diff(y)[1:])
+    q = np.maximum((uo / dx * qo + qeq / T - v * dq) / (uo / dx + 1.0 / T), 0.0)
+    q[0] = qeq[0]; q[-1] = 0.0
+    nut = q if kind == "nu" else leq * np.sqrt(q)
+    return nut, q
+
+
 def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=1e-9, nu_inf=3.0,
-          record=None, closure_kw=None, ue=None, x_end=None, record_x=None):
+          record=None, closure_kw=None, ue=None, x_end=None, record_x=None, history=None, q0=None):
     """March from u0 (with eddy viscosity nut0) until Re_theta reaches x_end_theta.
-    record: Re_theta values at which to store profiles. Returns dict of histories."""
+    record: Re_theta values at which to store profiles. Returns dict of histories.
+    history: None (default, unchanged) or ('sigma' | 'nu', lam), only with closure "stress_length"
+    (Result 43). q0: initial carried quantity; default nut0 |du0/dy| for sigma (the inflow's own
+    shear stress -uv) and nut0 for nu."""
     closure_kw = closure_kw or {}
     n = len(y)
     u = u0.copy(); v = np.zeros(n)
+    if history is not None:
+        if closure != "stress_length":
+            raise ValueError("history= is an option of closure='stress_length' only")
+        if q0 is not None:
+            qhist = np.maximum(np.asarray(q0, float), 0.0).copy()
+        elif history[0] == "sigma":
+            qhist = np.maximum(nut0, 0.0) * np.abs(np.gradient(u0, y))
+        else:
+            qhist = np.maximum(nut0, 0.0).copy()
+        qhist[-1] = 0.0
     if closure == "sa":
         # invert nu_t = nu~ fv1(nu~) for the initial nu~
         nt = np.maximum(nut0, 0.0)
@@ -162,10 +207,16 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
                 new = (uo / dx * nuo_lag + neq / T - v * dnu) / (uo / dx + 1.0 / T)
                 new[0] = 0.0; new[-1] = 0.0
                 nut = 0.5 * nut + 0.5 * np.maximum(new, 0.0)
+            elif history is not None:
+                neq = stress_length_nut(y, u, nut, **closure_kw)
+                nnew, qnew = history_update(y, u, uo, v, dx, neq, qhist, nut, history)
+                nut = 0.5 * nut + 0.5 * nnew
             else:
                 nut = 0.5 * nut + 0.5 * stress_length_nut(y, u, nut, **closure_kw)
             if np.max(np.abs(u - uprev)) < ptol:
                 break
+        if history is not None:
+            qhist = qnew
         dudx = (u - uo) / dx
         v = -np.concatenate([[0.0], np.cumsum(0.5 * (dudx[1:] + dudx[:-1]) * np.diff(y))])
         x += dx
@@ -173,9 +224,13 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
         cf = 2.0 * (u[1] - u[0]) / (y[1] - y[0]) / ue_n**2
         out["Re_theta"].append(theta * ue_n); out["cf"].append(cf); out["x"].append(x)
         while recx and x >= recx[0]:
-            out["x_rec"][recx.pop(0)] = dict(y=y.copy(), u=u.copy(), nut=nut.copy(), cf=cf)
+            out["x_rec"][recx.pop(0)] = dict(y=y.copy(), u=u.copy(), nut=nut.copy(), cf=cf,
+                                             nut_eq=(stress_length_nut(y, u, nut, **closure_kw)
+                                                     if closure == "stress_length" else None))
         while rec and theta >= rec[0]:
-            out["profiles"][rec.pop(0)] = dict(y=y.copy(), u=u.copy(), nut=nut.copy(), cf=cf, theta=theta)
+            out["profiles"][rec.pop(0)] = dict(y=y.copy(), u=u.copy(), nut=nut.copy(), cf=cf, theta=theta,
+                                               nut_eq=(stress_length_nut(y, u, nut, **closure_kw)
+                                                       if closure == "stress_length" else None))
     for k in ("Re_theta", "cf", "x"):
         out[k] = np.array(out[k])
     return out
