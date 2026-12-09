@@ -22,6 +22,9 @@ Two drivers share every closure function:
               Picard-coupled, with remeshing that follows the layer.
 closure = "sigma" (the rule; C = 0 and no advection gives the principle), "principle" (local
 equilibrium, nu_t = l^2|S|) or "komega" (Wilcox 2006: cross-diffusion, stress limiter, f_beta).
+closure = "carried" (Result 53) carries l with growth constant alpha; engulf=True (Result 54, off by
+default) adds engulfment: non-turbulent fluid inside the span l/kappa of a turbulent eddy takes the size
+of the largest such eddy at its turnover rate sqrt(sigma)/l (function engulf_terms()).
 """
 from __future__ import annotations
 
@@ -207,7 +210,36 @@ def drift_velocity(y, sig, l, C, mean="arithmetic", lower="flux"):
     return v
 
 
-def l_step(y, sig, l_old, lw, alpha, ux, lin, rhs0, w, bc_lo, bc_hi):
+def engulf_terms(y, sig, l, lw, kappa=CONST["kappa"], thr=1e-12):
+    """Result 54: engulfment rate g and target l_e at non-turbulent points (sigma <= thr * max), where
+    l_e = max{ l(y') : sigma(y') > 0, |y - y'| <= l(y')/kappa } (the largest eddy whose span reaches y)
+    and g = sqrt(sigma_e)/l_e (that eddy's turnover rate).  g = 0 where no eddy reaches, at turbulent
+    points and where l_w = 0 (the wall limit prevails)."""
+    n = len(y)
+    g = np.zeros(n); le = np.zeros(n)
+    smax = float(np.max(sig)) if n else 0.0
+    if smax <= 0:
+        return g, le
+    turb = sig > thr * smax
+    lw = np.broadcast_to(np.asarray(lw, float), (n,))
+    rec = ~turb & ~(np.isfinite(lw) & (lw <= 0))
+    don = np.where(turb & (l > 0))[0]
+    if not rec.any() or len(don) == 0:
+        return g, le
+    reach = l[don] / kappa
+    a = np.searchsorted(y, y[don] - reach, "left")
+    b = np.searchsorted(y, y[don] + reach, "right")
+    crec = np.concatenate([[0], np.cumsum(rec)])
+    k = crec[b] - crec[a] > 0
+    don, a, b = don[k], a[k], b[k]
+    for j, aa, bb in sorted(zip(don, a, b), key=lambda t: l[t[0]]):     # larger eddies overwrite
+        m = rec[aa:bb]
+        le[aa:bb][m] = l[j]
+        g[aa:bb][m] = np.sqrt(sig[j]) / l[j]
+    return g, le
+
+
+def l_step(y, sig, l_old, lw, alpha, ux, lin, rhs0, w, bc_lo, bc_hi, eng=None):
     """One implicit update of the length equation:
         ux l + lin l + w dl/dy (upwind) + (alpha sqrt(sigma)/l_w) l = rhs0 + alpha sqrt(sigma)
     ux, rhs0: time/march terms (rhs0 = ux l_old minus any explicit part); lin: linear similarity term
@@ -220,6 +252,8 @@ def l_step(y, sig, l_old, lw, alpha, ux, lin, rhs0, w, bc_lo, bc_hi):
     di = ux + lin + cw + ce + relax
     lo = -cw.copy(); up = -ce.copy()
     rhs = rhs0 + alpha * rs
+    if eng is not None:                                   # Result 54: engulfment E = g (l_e - l)
+        di = di + eng[0]; rhs = rhs + eng[0] * eng[1]
     z = fin & (lw <= 0)
     di = np.where(z, 1.0, di); rhs = np.where(z, 0.0, rhs); lo = np.where(z, 0.0, lo); up = np.where(z, 0.0, up)
     if bc_lo == "zero":
@@ -285,7 +319,7 @@ def komega_nut(k, w, S):
 # parallel (fully developed) flows
 # ------------------------------------------------------------------------------------------------
 def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters=200000, tol=1e-11,
-             cfl=0.5, split=None, sig0=None, const=None, verbose=False, alpha=None):
+             cfl=0.5, split=None, sig0=None, const=None, verbose=False, alpha=None, engulf=False):
     """Fully developed flow, wall at y[0]; at y[-1] a symmetry plane / axis / free-slip surface
     (upper='symmetry') or a second wall (upper='wall').  tau: forcing-set total stress at the
     nodes (dimensional; sign as dU/dy).  r: radius at the nodes (axisymmetric), None planar.
@@ -354,6 +388,7 @@ def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters
     elif closure == "carried":
         # Result 53: l carried, local equilibrium l = l_w (the principle's wall length)
         lw = wall_length(dw, th, dwp, rw, const)
+        kk = {**CONST, **(const or {})}["kappa"]
         l = lw.copy()
         S_ = tau / nu
         for _ in range(400):
@@ -370,7 +405,8 @@ def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters
             ux = 1.0 / dt
             sn = sigma_step(y, m, sig, l, S, C, (ux, zero, zero, ux * sig), "zero", bc_hi, mean="arithmetic")
             wv = drift_velocity(y, sn, l, C, "arithmetic", lower="wall")
-            ln = l_step(y, sn, l, lw, alpha, ux, zero, ux * l, wv, "zero", bc_l_hi)
+            eng = engulf_terms(y, sn, l, lw, kk) if engulf else None
+            ln = l_step(y, sn, l, lw, alpha, ux, zero, ux * l, wv, "zero", bc_l_hi, eng)
             ch = max(np.max(np.abs(sn - sig)) / max(np.max(sig), 1e-300),
                      np.max(np.abs(ln - l)) / max(np.max(l), 1e-300))
             sig, l = sn, ln
@@ -444,7 +480,7 @@ def _scales(y, u, lower, U_lo, U_hi):
 def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, axisym=False,
           sig0=None, k0=None, w0=None, x0=0.0, dx_frac=0.02, dx_max=None, picard=50, ptol=1e-8,
           remesh=False, record_every=1, kinf=0.0, nutinf_rel=1e-3, const=None, record_x=None,
-          stop=None, verbose=False, umin_rel=1e-6, dx_fn=None, alpha=None, l0=None):
+          stop=None, verbose=False, umin_rel=1e-6, dx_fn=None, alpha=None, l0=None, engulf=False):
     """March u (and sigma, or k-omega) from x0 to x_end.
     closure='carried' (Result 53): sigma and the carried length l (alpha; l0 initial length, default
     Result 50's length on u0).
@@ -570,7 +606,8 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                       else np.full(n, INF))
                 sig = sigma_step(y, m, so, lc, S, C, (ux, cw, ce, ux * so), bc_s_lo, "zero", mean="arithmetic")
                 wv = v + drift_velocity(y, sig, lc, C, "arithmetic", lower=("flux" if lower == "symmetry" else "wall"))
-                lc = l_step(y, sig, lco, lw, alpha, ux, 0.0, ux * lco, wv, bc_l_lo, "zero")
+                eng = engulf_terms(y, sig, lc, lw, k_["kappa"]) if engulf else None
+                lc = l_step(y, sig, lco, lw, alpha, ux, 0.0, ux * lco, wv, bc_l_lo, "zero", eng)
                 nn = lc * np.sqrt(sig)
             else:
                 chi = None
@@ -680,7 +717,8 @@ def _shoot_f(kind, S, xi, N):
 
 
 def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3000, tol=1e-7,
-               relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20):
+               relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20,
+               engulf=False):
     """Self-similar plane_jet / round_jet / plane_wake.  closure 'principle' (local equilibrium,
     Result 18), 'sigma' (the rule; advect=False drops advection, a diagnostic) or 'komega'
     (Wilcox 2006; free-stream K, W in similarity units).  Returns S (= dy_1/2/dx for jets,
@@ -763,8 +801,9 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
                 Sig = sigma_step(xi, m, Sig, Lc, fp, C, (ux, cw, ce, rhs0), "flux", "zero", mean="arithmetic")
                 wv = vel + drift_velocity(xi, Sig, Lc, C, "arithmetic", lower="flux")
                 linl = S * el * a
+                eng = engulf_terms(xi, Sig, Lc, lw, k_["kappa"]) if engulf else None
                 Lc = l_step(xi, Sig, Lc, lw, alpha, 1.0 / dt + np.maximum(linl, 0.0), 0.0,
-                            Lc / dt - np.minimum(linl, 0.0) * Lc, wv, "free", "zero")
+                            Lc / dt - np.minimum(linl, 0.0) * Lc, wv, "free", "zero", eng)
             Nn = Lc * np.sqrt(Sig)
         else:
             if K is None:
