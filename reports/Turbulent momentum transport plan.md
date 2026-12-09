@@ -1809,6 +1809,42 @@ B2's symmetric solves stopped at the 200-iteration cap without meeting the 10⁻
 
 The AGARD AR-345 chapter-6 set contains no far plane wake; its only wake is Cantwell & Coles's cylinder near wake (x/d ≤ 8, CMP10), which has no far-field stations.
 
+## Result 50: one transported stress intensity for walls, jets and wakes
+
+**Question.** Can one law, with one constant set and one code path, predict wall flows, jets and wakes? The candidate is a transported stress intensity σ whose local equilibrium is exactly the stress-length principle, with transverse diffusion of σ itself as the only new physics.
+
+**Rule fixed before solving** (this section, down to "Results", was committed before any free-shear case was solved; code `src/turbmom/sigma.py`, script `validation/turbmom_unify_sigma.py`).
+
+*The σ equation, the same in every flow:*
+
+    u ∂σ/∂x + v ∂σ/∂y = l √σ S² − σ^{3/2}/l + (1/m) ∂/∂y( m C l √σ ∂σ/∂y ),    ν_t = l √σ,   S = ∂u/∂y
+
+- m = 1 in planar flows and the radius r in axisymmetric ones (pipe, round jet).
+- Production l√σ S² = ν_t S²; dissipation σ^{3/2}/l. Their balance is σ = l²S², so ν_t = l²|S|: **without advection and diffusion this is the principle exactly.** The usual rate factor λ is not free: λ ≠ 1 would change the equilibrium, so λ = 1.
+- Diffusion acts on σ, with diffusivity C ν_t (not on ν_t; Result 13). There is no molecular diffusion of σ (it would change the near-wall equilibrium σ ∝ y⁴).
+- Boundary conditions: σ = 0 at walls and in free streams; zero flux at symmetry planes and axes. Wherever l = 0 (walls, outside the turbulent edges) the dissipation forces σ = 0.
+
+*The length, one formula with and without walls:*
+
+    l = D · κ · min( d_w τ̂^p (r/r_w)^q ,  H(b₋, b₊) (r/r_b)^q ),    H(a, b) = ab/(a + b)
+
+- **Owning wall.** The wall whose stress the point carries. A layer with one wall belongs to it entirely (boundary layer, wall jet, pipe, open channel). Between two stress-carrying walls the flow is split at the zero-stress surface, or at mid-gap if the stress does not change sign (Couette); a wall without friction owns nothing (Result 32). d_w is the distance to the owning wall, τ̂ = |τ|/τ_w,own with τ the forcing-set (momentum-balance) total stress, D = 1 − exp(−d_w⁺ √τ̂ / A), r_w the radius of the owning wall.
+- **No owning wall** (jets, wakes, mixing layers): the first argument is absent (∞) and D = 1. The stress factor and the damping are properties of the wall an eddy carries stress for; where no wall carries it they do not exist.
+- **Bounds.** b₋ and b₊ are the distances to the nearest bound below and above the point. The bounds are the owning wall and the turbulent edges, and nothing else: other walls, free-slip surfaces, symmetry planes and zero-stress surfaces are not bounds (b = ∞ where a side has none). So a channel or pipe has H = d_w, a boundary layer or wall jet H(wall, edge), and a jet, wake or mixing layer H(edge, edge), the mirror edge across a symmetry plane counting as the lower bound.
+- **Edges.** On each side of the layer that faces a free stream, the edge is at Y_e = y_r + c (y_1% − y_r). y_1% is the outermost point where |u − U_stream| has fallen to 1% of its maximum over the layer; y_r is the layer's reference: the wall if it has one, else its symmetry plane or axis, else (between two streams) the half-velocity point.
+- **Curvature.** r/r_w for the owning wall; r/r_b with r_b the radius of the outer bound (the pipe wall, the round jet's edge). Planar flows: 1.
+- Checks of the formula: channel, pipe, open channel, Couette and Couette–Poiseuille give l = D κ d_w τ̂^p (r/R)^q (the H term is never smaller there); the boundary layer and the wall jet give D κ d_w min(τ̂^p, 1 − d_w/Y_e), exactly the scorecard code; jets, wakes and mixing layers give Result 18 (κ H(edges), round jet with (r/r_e)^q).
+
+*Constants.* κ 0.401, A 25.2, p 0.639, q 0.352, c 1.118, frozen. **One new constant, C, fixed on one designated case declared now: the self-similar plane jet, S = dy½/dx = 0.105** (the middle of the measured 0.10–0.11). If no C ≥ 0 reaches 0.105, the C closest to it is taken. C is then frozen for every other row.
+
+*Code path.* One module. Parallel flows are the same equations with ∂/∂x = 0 (pseudo-time to the steady state, momentum (ν + ν_t)S = τ). Every non-parallel flow (boundary layers, jets, wake, mixing layer, wall jet) is marched by one parabolic solver, with only the boundary types (wall, symmetry, free stream), the metric and the initial profile differing. Free flows are marched to self-similarity in physical coordinates, not solved in similarity form.
+
+*Comparison columns.* The current principle (local; Result 18 in free shear) and Wilcox's k–ω 2006 (published constants, cross-diffusion, stress limiter, round-jet f_β), solved by the same solvers.
+
+*Unified scorecard (every row, same C):* channel Re_τ 186–4179 (Lee & Moser 5200 could not be fetched: the host refuses this environment's proxy), pipe 496–12055, open channel 181–6010, plane Couette 170–1975, Couette–Poiseuille (KKH, CP1–CP3), the ZPG boundary layer marched Re_θ 677–4061, the five Bobke APG layers, plane jet (calibration), round jet, plane wake (target S 0.07–0.10 and wake/jet 0.71–0.98), mixing layer, wall jet. Failures are reported with a diagnosis; no switch is added.
+
+*Key observation to verify.* In the Couette core σ_eq ≈ |τ| is uniform, so diffusion of σ vanishes there (Result 13's failure of transport models should not occur). It does not vanish in general where |τ| is linear (channel interior), because the diffusivity C ν_t varies; and it does not vanish in the buffer layer, where σ rises from 0 to |τ|. At kinks of |τ| (jet axis, wake centre) local production is zero and diffusion supplies σ. At the channel and pipe centreline the stress factor sets l = 0, so σ = 0 there regardless.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
