@@ -1,0 +1,22 @@
+# Thakkar, Busse & Sandham (2017) J. Turbulence 18(2) 138-169 (Glasgow Enlighten 130697): 17 industrial
+# surfaces, all at Re_tau = 180, k = Sz,5x5 = delta/6 (k+ = 30). Tables 2 and 3 (read from the page images).
+# Lengths in units of delta. NO fully rough k_s exists for these surfaces (one Reynolds number each), so they
+# cannot enter the held-out test of a rule that takes k_s as input; kept for a later k_s-free rule.
+# columns: sample type Sa Sq Ssk Sku ESx ESy Sf/S(frontal solidity) DeltaU+
+s1  cast             0.0304 0.0387  0.5964 4.006 0.1098 0.1162 0.0550 3.39
+s2  composite_1      0.0353 0.0436  0.2434 2.869 0.0952 0.1425 0.0477 2.72
+s3  composite_2      0.0323 0.0409 -0.1852 3.012 0.1418 0.0963 0.0711 3.94
+s4  concrete         0.0304 0.0379 -0.0531 2.708 0.3177 0.3071 0.1593 4.95
+s5  filed_1          0.0243 0.0319 -0.3686 3.912 0.2194 0.0990 0.1099 4.17
+s6  filed_2          0.0353 0.0427 -0.4132 2.514 0.0745 0.1998 0.0373 1.28
+s7  graphite         0.0294 0.0373  0.2797 2.974 0.2798 0.2791 0.1406 5.02
+s8  gritblasted      0.0275 0.0358 -0.5190 3.844 0.2339 0.2242 0.1171 4.36
+s9  ground           0.0412 0.0509 -0.1329 2.817 0.0710 0.0105 0.0356 2.63
+s10 ship-propeller_1 0.0257 0.0328 -0.2315 3.504 0.1325 0.1067 0.0663 2.84
+s11 ship-propeller_2 0.0274 0.0358 -0.4334 4.430 0.0877 0.0583 0.0439 2.57
+s12 shotblasted      0.0321 0.0409 -0.4081 3.379 0.0600 0.0611 0.0300 1.71
+s13 spark-eroded_1   0.0312 0.0396 -0.3048 3.394 0.1057 0.1062 0.0530 2.82
+s14 spark-eroded_2   0.0351 0.0441  0.4355 3.626 0.1170 0.1060 0.0586 3.42
+s15 spark-eroded_3   0.0284 0.0361  0.0451 3.229 0.1000 0.1133 0.0501 2.67
+s16 spark-eroded_4   0.0294 0.0372 -0.1653 3.101 0.1048 0.1082 0.0525 2.77
+s17 spark-eroded_5   0.0308 0.0383 -0.3881 2.871 0.1781 0.1465 0.0892 4.36

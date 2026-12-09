@@ -1,0 +1,14 @@
+# Transitional-roughness surfaces with a fully rough k_s AND measured geometry statistics (Result 49).
+# k_s is the equivalent sand-grain height each source fixed on its own fully rough data; krms/ks is the
+# second (geometry) input of the rule. ES = streamwise effective slope, Sk = height skewness.
+# Nikuradse's sand was never scanned: its row is the hexagonal close-packed sphere monolayer
+# idealisation computed in validation/turbmom_transitional_roughness.py (gaps down to the plate), see README.
+# columns: id  krms/ks  Sk  ES  ks_definition                       source
+nikuradse  0.267  -1.98  1.33  ks=grain_diameter                  Nikuradse1933(TM1292); geometry=idealised_monolayer
+grit       0.247  -0.519 0.234 ks=0.87*Sz5x5                      Thakkar,Busse,Sandham2018_JFM837_R1; stats=Thakkar2017_s8
+graphite   0.1665  0.28  0.28  ks=(4/3)*Sz5x5                     Busse,Thakkar,Sandham2017_JFM810_p196; stats_table1
+g24        0.1905  0.0   0.43  ks=1.05*k(k=0.1H,krms=0.02H)        Yang,Stroh,Chung,Forooghi2022_JFM941_A47
+sinus018   0.122   0.0   0.36  ks=4.1*k(k=semi-amplitude,krms=k/2) Chan2015/MacDonald2016_JFM804(arXiv2012.04130)
+barros_p05 0.489   0.11  0.14  ks=53.0um,krms=25.9um               Barros,Schultz,Flack2018_IJHFF71(OIST_repository)
+barros_p10 0.928   0.08  0.12  ks=33.5um,krms=31.1um               Barros,Schultz,Flack2018
+barros_p15 1.924  -0.03  0.09  ks=21.0um,krms=40.4um               Barros,Schultz,Flack2018
