@@ -1845,6 +1845,57 @@ The AGARD AR-345 chapter-6 set contains no far plane wake; its only wake is Cant
 
 *Key observation to verify.* In the Couette core σ_eq ≈ |τ| is uniform, so diffusion of σ vanishes there (Result 13's failure of transport models should not occur). It does not vanish in general where |τ| is linear (channel interior), because the diffusivity C ν_t varies; and it does not vanish in the buffer layer, where σ rises from 0 to |τ|. At kinks of |τ| (jet axis, wake centre) local production is zero and diffusion supplies σ. At the channel and pipe centreline the stress factor sets l = 0, so σ = 0 there regardless.
 
+**Data.** Every data set of the earlier rows, unchanged: Hoyas & Jiménez / Lozano-Durán & Jiménez channels (Re_τ 186 read on its own grid, 550–4179), Pirozzoli pipes and open channels, Pirozzoli et al. and Hoyas & Oberlack Couette, Kuroda–Kasagi–Hirata Couette–Poiseuille (CP1–CP3), Schlatter & Örlü ZPG boundary layer, Bobke et al. (2017) APG layers, and the measured free-shear spreading rates of Results 18, 36, 41 and 47. Lee & Moser's Re_τ 5200 channel could not be fetched (the host resets this environment's proxy connection), so the channel row stops at 4179. Script `validation/turbmom_unify_sigma.py`, log and json alongside; code `src/turbmom/sigma.py` (new module; no other module and no default changed).
+
+**Amendments, disclosed** (all numerical; none changes the rule or C):
+1. *Free jets solved in similarity form.* Marching a jet into still air in physical coordinates proved ill-conditioned: where u → 0 the implicit step loses its inertia and degenerates into steady molecular diffusion, which fills the far field with a spurious tail; the 1% edge then latches onto it. The plane and round jets and the wake are therefore solved as the exact self-similar reduction of the same equations (`sigma.similarity`, which calls the same length, σ-step and k–ω-step functions). Cross-check: the wake, which has a moving free stream, was also marched in physical coordinates: principle 0.068 against 0.0695 in similarity form, σ 0.057 against 0.061. The mixing layer (two moving streams), the wall jet and the boundary layers are marched.
+2. *Marching fixes* found while validating the marcher against the principle: the face diffusivity is a harmonic mean (an arithmetic mean leaks ν_t half a cell into non-turbulent fluid each step); the edges are taken from the previous station; the step is set from an integral width, not from the edge; the start-up state is turbulent (τ̂ = 1 for the first length), because the self-referential start (ν + ν_t)S is laminar and its transient leaves a frozen far-field plateau. With these, the principle reproduces Result 18 (plane jet 0.1814, wake 0.0695) and the scorecard parallel rows to every digit.
+3. *Non-unique self-similar solutions.* With the 1% edge, the free-shear equilibrium has more than one self-consistent solution (principle: plane jet 0.181 or 0.111, round jet 0.124, 0.105 or 0.072, wake 0.069 or 0.049, depending on the starting edge). Every free-shear run starts from a wide edge (3 y½), which gives the upper branch: that is Result 18's branch and the one the physical wake march selects. With C = 0 the σ equation's front is not unique either (the absorbing state of Result 41); any C ≥ 0.1 makes it unique.
+4. *Two earlier numbers shift* with the cleaned-up numerics, and are reported here rather than hidden. (i) The scorecard ZPG march snaps δ99 to a grid node, which adds about +1 point; on a 3× finer grid it gives −5.9% to +0.5%, and the interpolated edge used here gives −6.3% to −0.1%. (ii) Result 18's principle wall jet (0.097, y_m/y½ 0.094) carried the far-field plateau artefact (edge at 40 y½); the clean march gives 0.070, y_m/y½ 0.118, edge at 3.0 y½. The marched mixing layer (r = 0.6) gives 0.058 against Result 18's similarity-solver 0.066 (step- and grid-converged: 0.0580/0.0582). In the APG layers this marcher puts the principle 2–6 points lower than Result 15/16's log (−2.9% to −8.8% over x 1500–2300).
+
+**Results**
+
+*Calibration (designated case, plane jet, target 0.105).* S at three settings (edge start 2/4, n 1001; start 3, n 3001):
+
+| C | 0.01 | 0.03 | 0.1 | 0.3 | 1 | 3 | 10 |
+|---|---|---|---|---|---|---|---|
+| S | 0.149 (fine grid not converged) | 0.150 (fine grid not converged) | **0.152 / 0.151** | 0.160 | 0.185 | 0.223 | 0.253 |
+
+Diffusion of σ makes the plane jet spread *faster*, monotonically. 0.105 cannot be reached; the infimum (C → 0) is about 0.149. By the declared rule the closest admissible C is taken: **C = 0.1**, the smallest value at which the solution is unique and grid-converged. It is frozen for every row below. Rows at C = 1 are shown as a sensitivity only.
+
+*Unified scorecard* (same constants, same code, every row; drag or C_f error, or spreading rate S):
+
+| Flow | Measured | Principle | **σ rule (C = 0.1)** | k–ω 2006 | σ, C = 1 |
+|---|---|---|---|---|---|
+| Channel Re_τ 186 / 550–4179 | DNS | +1.7% / −1.7% to +0.6% | **+1.7% / −1.7% to +0.6%** | +6.6% / −1.2% to +0.6% | same as C = 0.1 ±0.1 |
+| Pipe 496–12055 | DNS | +0.1% to +1.9% | **+0.2% to +1.9%** | +0.3% to +2.9% | ±0.1 |
+| Open channel 181 / 541–6010 | DNS | +3.5% / +0.4% to +1.5% | **+3.5% / +0.4% to +1.5%** | +8.6% / −0.3% to +2.3% | ±0.1 |
+| Plane Couette 170–1975 | DNS | −2.7% to −7.0% | **−2.7% to −7.0%** | −8.9% to −13.3% | +0.1 |
+| Couette–Poiseuille KKH, fixed-wall Re_τ | 148 / 152 / 154 | −0.1% / −0.3% / −1.1% | **0.0% / −0.3% / −1.1%** | −0.3% / −0.1% / −1.5% | |
+| KKH moving-wall Re_τ | 79 / 49 / 17.7 | +0.1% / +11% / +55% | **0.0% / +11% / +53%** | +0.8% / +9% / +73% | |
+| ZPG BL, Re_θ 1007–4061 (marched) | DNS | −6.3% to −0.1% | **−7.3% to −1.6%** | −2.8% to +4.6% | −6.6% to −0.5% |
+| APG BL ×5, x 1500–2300 (held out) | LES | −2.9% to −8.8% | **−4.9% to −10.3%** | −4.0% to +23.4% | |
+| APG BL ×5, x = 600 | LES | −16% to −22% | −17% to −22% | −10% to −12% | |
+| Plane jet *(calibration)* | 0.100–0.110 | 0.181 (+65%) | **0.152 (+38%)** | 0.107 (in range) | 0.185 |
+| Round jet | 0.086–0.102 | 0.124 (+22%) | **0.118 (+16%)** | 0.091 (in range) | 0.139 |
+| Plane wake | 0.070–0.100 | 0.0695 (−1%) | **0.061 (−13%)** | 0.110 (+10%) | 0.073 |
+| Mixing layer r = 0.6 (marched) | 0.069 (0.06–0.11) | 0.058 (−16% vs 0.069) | **0.049 (−29% vs 0.069; −19% below range)** | 0.046 | 0.056 |
+| Wall jet (marched), S | 0.073–0.081 | 0.070 (−4%) | **0.072 (−2%)** | 0.098 (+21%) | 0.076 |
+| Wall jet y_m/y½ | 0.13–0.17 | 0.118 | **0.116** | 0.101 | 0.113 |
+| **Wake / plane jet** | **0.71–0.98** | 0.38 | **0.40** | 1.03 | 0.40 |
+| Round / plane jet | 0.82–1.0 | 0.68 | **0.78** | 0.85 | 0.75 |
+
+Numerics: σ free-shear rates change by less than 1.2% from n 1001 to 3001; the σ ZPG march is unchanged at dx/2; the σ wall jet is step-converged at dx 0.005 (0.0716; 0.0709 at 0.0025; dx 0.01 gives 0.083 and is not used). The k–ω similarity runs do not meet the strict stop test but S does not move over the last 200 iterations; k–ω 2006 gives the plane jet 0.107 and the round jet 0.091, close to Wilcox's published 0.108 and 0.094, which checks the implementation.
+
+*The key observation, checked.* In the Couette core the diffusion term is 10⁻⁴–10⁻³ of production (σ/|τ| = 0.97–1.00), so Result 13's transport-model failure does not occur: σ reproduces the principle's Couette to 0.1 point, where k–ω 2006 is 9–13% low. In the channel interior, where |τ| is linear, diffusion is not zero but 7–8% of production (3–4% in the pipe), because the diffusivity C ν_t varies; in the buffer layer it is 0.8%. Its effect on drag at C = 0.1 is ≤ 0.1 point everywhere, and still ≤ 0.1 point at C = 1, because diffusion over an eddy length is weak against local production and dissipation in any wall layer (ratio ≈ C κ²). At the jet axis and wake centre diffusion does supply turbulence where local production is zero (σ on the axis 0.33 of its peak in the plane jet and 0.26 in the wake, against 0 in local equilibrium). At the channel and pipe centreline the stress factor sets l = 0, so σ = 0 there, as stated in advance.
+
+**Verdict. Negative for the goal, by the rule fixed before solving.**
+- **Wall flows: kept.** The rule is the principle to within 0.1 point in every parallel flow and in Couette–Poiseuille, for any C up to 1, and it keeps the Couette advantage over k–ω, as predicted. In the marched boundary layers the advection of σ costs 1–1.5 points (ZPG −7.3% to −1.6%, APG −4.9% to −10.3%), the same outer-layer lag Result 48 found, now at λ = 1.
+- **Jets: not fixed.** The only new constant cannot do the job: diffusion of σ always *increases* jet spreading (it exports intensity from the shear peak to the edge, where it widens the layer), so the calibration falls to the smallest admissible C, and the plane jet stays 38% too fast, the round jet 16%. What lowers them from Result 18 is the advection (σ decays downstream in a jet), not the diffusion.
+- **Wakes and mixing layers: made worse.** The wake drops from 0.0695 to 0.061, the mixing layer from 0.058 to 0.049. **The wake/jet ratio is 0.40** (principle 0.38; measured 0.71–0.98). Turbulence supplied to the wake centre by diffusion does not help, because the stress there is small. k–ω 2006 gets the jets and the ratio (1.03) but over-spreads the wake (+10%), misses Couette by 9–13% and over-predicts four of the five APG layers by up to 23%.
+- **Wall jet, a side result:** with the far-field artefact removed, the plain principle and the σ rule both put the wall jet at 0.070–0.072, 2–4% below the measured 0.073–0.081, with y_m/y½ 0.116–0.118 against 0.13–0.17. Result 18's "+19% to +31%" wall-jet failure was numerical.
+- **What physics is missing.** Every carried or diffused single intensity tried so far (Results 35, 41, 48 and now 50) leaves the wake/jet ratio at 0.38–0.46, because all of them use one length rule, and a jet half and a wake half have the same bounding-surface geometry. The ratio is a property of the *length*, or of the turbulence structure per unit intensity (Result 47: the wake's C_L is 1.43× the jet's), not of how intensity is transported. A single-intensity transport law with the principle's length cannot be the one principle for walls, jets and wakes; a second carried scale (as in k–ω, whose ω equation lets the length differ between jets and wakes) is the minimum that changes the ratio, and k–ω's own failures show that its particular length equation is not the answer either. No switch was added; all defaults are unchanged.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
