@@ -1,0 +1,12 @@
+# Zhang, Pullin, Cheng & Luo (2024) JFM 997 A76, figure 2(b): generalized (skewed) plane Couette-Poiseuille DNS at
+# Re = 6000; walls at y = -h, +h move at +Uc, -Uc along x; volume-flow vector at angle phi to x; Re_c = Re cos(theta),
+# Re_M = Re sin(theta), theta = 0,15,...,90 deg. Columns: maximum over the seven theta cases of the resultant
+# friction Reynolds number q_tau h/nu on the top and bottom walls, for each phi.
+# phi_deg  Re_tau_t_max  Re_tau_b_max
+0   349.85  441.16
+15  358.33  440.33
+30  360.43  433.42
+45  356.52  414.77
+60  351.87  388.10
+75  346.82  360.28
+90  345.44  345.84

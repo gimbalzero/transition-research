@@ -1386,6 +1386,40 @@ This is the frictionless-wall flow of Result 32 at 6 decades more Re, and no val
 - Both show θ_c rising slowly toward the 45° asymptote. The principle reaches 41.9° at 10¹⁰, against 42.7°.
 - This is the widest Reynolds-number range on which the principle has been tested. It confirms Result 32's rule: a frictionless wall does not bound the momentum-carrying eddies, and the stress region does.
 
+## Result 44: skewed (three-dimensional) Couette–Poiseuille flow, held out (Zhang, Pullin, Cheng & Luo 2024)
+
+**Test.** Zhang et al. (2024, JFM 997 A76) ran DNS of plane Couette–Poiseuille flow at Re = 6000 in which the wall motion and the bulk flow are not aligned. θ sets the Couette/Poiseuille mix and φ the skew angle between them. The mean flow has two velocity components, which no earlier test here had. Their figure 2(b) tabulates only the maximum over θ of the friction Reynolds number on each wall, for φ = 0, 15, …, 90°. I transcribed these values to data/couette_poiseuille_zhang2024/ (the PDF itself is not redistributed).
+
+**Rule, fixed before solving, nothing fitted.** The principle is applied to vectors (validation/turbmom_cp_skewed.py):
+- The stress vector comes from the momentum balance, τ(y) = τ_b + G(y+h).
+- ν_t = l²|S| is isotropic, and S is aligned with τ.
+- l is the frozen channel formula, using |τ|/|τ_w| and the owning wall's friction velocity.
+- Each wall owns the region up to the interior minimum of |τ|.
+
+One part was added after the first run, and I report it as such. With pure Couette flow |τ| is uniform and has no interior minimum. The first version then let one wall own nothing, and those roots failed. The fix splits the gap at mid-gap, the convention the existing two-wall solver already used (Results 35/40). The solver also continues in 5° steps from Couette.
+
+**Result.** Maximum over θ of the resultant Re_τ (the DNS value comes first):
+
+| φ | top wall: DNS / model | bottom wall: DNS / model |
+|---|---|---|
+| 0 | 349.9 / 347.7 (−0.6%) | 441.2 / 433.7 (−1.7%) |
+| 15 | 358.3 / 347.7 (−3.0%) | 440.3 / 430.6 (−2.2%) |
+| 30 | 360.4 / 347.7 (−3.5%) | 433.4 / 421.4 (−2.8%) |
+| 45 | 356.5 / 347.7 (−2.5%) | 414.8 / 406.2 (−2.1%) |
+| 60 | 351.9 / 347.7 (−1.2%) | 388.1 / 385.1 (−0.8%) |
+| 75 | 346.8 / 347.7 (+0.3%) | 360.3 / 361.4 (+0.3%) |
+| 90 | 345.4 / 347.7 (+0.7%) | 345.8 / 347.7 (+0.5%) |
+
+All 14 maxima fall within −3.5% to +0.7%. The model also gets the main trend right: the bottom-wall maximum falls from 441 to 346 as the skew grows.
+
+**What it misses.**
+- In the DNS the top-wall maximum rises with skew, peaking at 360 near φ = 30°. In the model the top-wall maximum always sits at the pure-Poiseuille end (θ = 90°) and stays flat at 347.7. So the model misses the extra friction the skew adds on the weakly stressed wall. That gap is the largest error, at 3.5%.
+- In this frame the model treats the eddy viscosity as isotropic and aligned with the stress, so it cannot represent the lag between stress and strain directions that is known in 3-D boundary layers.
+- One per-case root, at φ = 60° and θ = 30°, did not converge (residual above 1e-6). It is not a maximum, so it does not affect the table.
+- Only the maxima are tabulated. The per-case wall stresses exist only as plots, which I did not digitise, so this test is weaker than Result 43.
+
+**Verdict.** The principle extends to two-component mean flows without new constants, to within about 3.5% on the friction maxima. The one systematic miss is a skew-induced friction rise on the weakly stressed wall.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
