@@ -1809,6 +1809,52 @@ B2's symmetric solves stopped at the 200-iteration cap without meeting the 10⁻
 
 The AGARD AR-345 chapter-6 set contains no far plane wake; its only wake is Cantwell & Coles's cylinder near wake (x/d ≤ 8, CMP10), which has no far-field stations.
 
+## Result 51: one invariant for the eddy length across wall flows, jets and wakes, searched in the data
+
+**Question.** The owner's view is that one principle sets momentum transport in wall flows, jets and wakes, with no switches between flow classes and no validity windows. This result asks the data, not a model, whether one dimensionless relation collapses the measured eddy length l_m = √(−u′v′)/|dU/dy| (equivalently ν_t = −u′v′/(dU/dy)) across every class at once. All inputs must be defined identically in every flow.
+
+**Data** (script `validation/turbmom_unify_invariant.py`, log and json alongside). All files were already in `data/`, and no new data were added: no open far-wake profile set with measured stresses could be found.
+
+| Class | Cases | Source | Quality |
+|---|---|---|---|
+| Channel | Re_τ 547, 934, 2004, 4179 | Hoyas & Jiménez; Lozano-Durán & Jiménez | DNS |
+| Open channel | Re_τ 541–6010 (5) | Pirozzoli 2023 | DNS |
+| Pipe | Re_τ 496–12055 (6) | Pirozzoli 2024 | DNS |
+| Couette | Re_τ 170–1975 (6) | Pirozzoli et al. 2014; Hoyas & Oberlack 2024 | DNS |
+| ZPG boundary layer | Re_θ 1000, 2000, 3030, 4060 | Schlatter & Örlü 2010 | DNS |
+| APG boundary layer | b1n, b2n, m13n, m16n, m18n; 3 stations each (50/70/90% of the domain), β 0.7–4.4 | Bobke et al. 2017 | well-resolved LES |
+| Wall jet | x/b 40, 70, 100 | Eriksson, Karlsson & Persson 1998 (ERCOFTAC C55) | LDV. x/b 150 and 200 are not used: they stop before the turbulent edge (|uv| is still 30% of its peak at the last point). k uses w′² = v′² (w′ not measured). |
+| Plane jet | 1 similarity profile | Gutmark & Wygnanski 1976 (AGARD SHL31) | hot wire, tabulated |
+| Round jet | 1 similarity profile | Hussein, Capp & George 1994 (AGARD SHL30) | curve fits to the measurements |
+| Mixing layer, U₂/U₁ = 0.6 | 7 stations pooled | Bell & Mehta 1990 (AGARD SHL01) | hot wire |
+| Plane wake (flat plate) | 1 similarity profile | Weygandt & Mehta 1989 | **Derived, not measured.** The Gaussian mean profile is the measured shape. u′v′ comes from the momentum balance with the measured S = 0.085, −u′v′/U₀² = S ξ f. Its peak, 0.0438, matches the measured 0.044–0.047. Only peak k is measured (an upper bound). Sensitivity: strip S = 0.072, airfoil S = 0.103. |
+
+**Method fixed before searching** (this block was committed before any fit was run).
+- **Turbulent region.** It is bounded by walls (and the free-slip surface of the open channel), or by the turbulent/non-turbulent interface. The interface is placed at the outermost point where |u′v′| = 5% of the profile maximum. Symmetric flows are used on the full domain: a channel is wall to wall, a pipe is a full diameter, and a jet or wake is edge to edge.
+- **Stress region.** It is a part of the turbulent region with one sign of u′v′, so it is bounded by zero-stress surfaces, walls or edges. Each stress region has:
+  - τ_R, its peak |u′v′|;
+  - W_τ = ∫|u′v′|dy/τ_R, its stress-weighted size;
+  - W_R, its width;
+  - ΔU_R, the velocity difference across it;
+  - k_R, its peak k.
+- **Scored points.** A point is scored where |u′v′| ≥ 0.15 τ_R (l_m is singular where u′v′ → 0, and edge values are noise), where ν_t > 0, and where ν_t/ν ≥ 20 if ν is known (the fully turbulent part; the viscous wall layer is a separate, known effect). Every class has equal weight, and every case within a class has equal weight.
+- **Target.** log(l_m/W_τ).
+- **Input library.** All lengths are divided by W_τ.
+  - H_t, the harmonic distance to the two turbulent-region boundaries (walls and TNTI treated alike), and d_t, the nearer of the two;
+  - H_s and d_s, the same for the stress-region boundaries;
+  - W_R and W_t (the turbulent-region width);
+  - τ/τ_R;
+  - the stress-gradient length τ/|τ′| and the stress-curvature length √(τ/|τ″|);
+  - √τ_R/ΔU_R and √τ_R/ΔU_t (stress velocity over the velocity difference across the region);
+  - r/r_b (axisymmetric flows only: the local radius over the radius of the nearest boundary);
+  - k_R/τ_R and, where measured, k/τ.
+- **Laws.** Power-law products, log(l_m/W_τ) = c₀ + Σ aᵢ log πᵢ, searched exhaustively over every subset of up to four inputs. One nonlinear family is also fitted: the capped harmonic length l = A H (τ/τ_R)^c/(1 + (AH/(B W_τ))⁴)^¼.
+- **Cross-validation.** Leave one class out: fit on 10 classes and score the 11th. The headline is the held-out RMS of log(l_pred/l_meas), as a percentage, per class. The ranking uses the mean over classes, and the worst class is also reported.
+- **Minimal set.** Inputs are added while the best held-out mean improves by more than 10% (relative).
+- **Wake/jet test.** For each law, the held-out bias of the wake minus that of the plane jet; a ratio of 1.00 means the law absorbs the difference.
+- **Sensitivity.** Edge threshold 2% and 10%; score mask 0.10 and 0.30.
+- **Rule.** No class that is reported as held out is used in its own fit.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
