@@ -1,0 +1,121 @@
+Result 57 -- finite eddies driven by the r.m.s. velocity difference across their span, unified scorecard
+nu_t = C_e l^2 u_e/(2s), s = l/kappa, u_e = 2 sqrt(3) rms(U over [y-s, y+s]); l = the principle's length, unchanged
+constants frozen: kappa=0.401, A=25.2, p=0.639, q=0.352, c=1.118; one new constant C_e
+
+0. Curvature of a log profile over the span (y +- eps y): nu_t/nu_principle = C_e R(eps)
+   eps   0.10   0.20   0.30   0.50   0.64   0.80   0.90   0.99   1.00
+   R    1.002  1.010  1.022  1.067  1.121  1.227  1.349  1.620  1.732   (eps = 1: std of ln t on [0, 2] = 1 exactly, R = sqrt 3; C_e = 1/sqrt 3 = 0.5774 is the log law)
+
+1. Calibration of C_e on the designated case, channel Re_tau 2000 (drag error vs DNS; principle +0.61%)
+   C_e 0.5: -23.59%  C_e 0.6: -14.02%  C_e 0.7: -5.06%  C_e 0.8: +3.42%  C_e 1: +19.20%
+   C_e = 0.75903  (drag error +0.000%); 1/sqrt 3 = 0.57735.  FROZEN for every row below.
+
+2. Parallel flows: drag error vs DNS.  principle (= Result 52) | k-w 2006 | Result 57 | R57 - principle;  nu_t(R57)/nu_t(principle) at y+ 5,10,20,30,50,100,300 and eta .3,.5,.8,.95
+   channel186          +1.7% |   +6.6% |   -7.0% |  -8.7   ratio  0.78  0.83  0.91  0.95  0.97   -     -   |  0.97  0.91  0.85  0.66
+   channel550          -1.7% |   -0.5% |   -6.8% |  -5.1   ratio  0.78  0.84  0.92  0.99  1.09  1.05   -   |  0.94  0.91  0.84  0.66
+   channel934          +0.2% |   +0.6% |   -3.1% |  -3.3   ratio  0.78  0.84  0.93  1.00  1.13  1.15  0.93 |  0.94  0.91  0.85  0.66
+   channel2000         +0.6% |   +0.2% |   +0.0% |  -0.6   ratio  0.78  0.84  0.93  1.01  1.16  1.28  0.96 |  0.95  0.91  0.85  0.67
+   channel4179         -0.5% |   -1.2% |   +1.3% |  +1.8   ratio  0.78  0.84  0.93  1.01  1.18  1.37  1.02 |  0.95  0.91  0.85  0.67
+   pipe496             +0.1% |   +2.9% |   -6.9% |  -7.0   ratio  0.78  0.83  0.92  0.98  1.04  0.97   -   |  0.92  0.89  0.89  0.79
+   pipe1132            +1.4% |   +2.6% |   -2.9% |  -4.4   ratio  0.78  0.84  0.93  1.00  1.11  1.10  0.92 |  0.92  0.89  0.89  0.84
+   pipe1972            +1.9% |   +2.4% |   -0.5% |  -2.4   ratio  0.78  0.84  0.93  1.01  1.14  1.21  0.94 |  0.92  0.89  0.89  0.86
+   pipe3027            +1.4% |   +1.6% |   +0.5% |  -0.9   ratio  0.78  0.84  0.93  1.01  1.16  1.28  0.96 |  0.92  0.89  0.89  0.88
+   pipe6008            +1.4% |   +1.1% |   +2.8% |  +1.4   ratio  0.78  0.84  0.93  1.01  1.17  1.36  1.01 |  0.92  0.89  0.89  0.89
+   pipe12055           +0.8% |   +0.3% |   +4.3% |  +3.4   ratio  0.78  0.84  0.93  1.02  1.18  1.41  1.09 |  0.92  0.89  0.89  0.89
+   open_channel181     +3.5% |   +8.6% |   -5.4% |  -8.9   ratio  0.78  0.83  0.91  0.95  0.97   -     -   |  0.96  0.91  0.85  0.66
+   open_channel541     +1.0% |   +2.3% |   -4.3% |  -5.3   ratio  0.78  0.84  0.92  0.99  1.09  1.05   -   |  0.94  0.91  0.84  0.66
+   open_channel994     +1.5% |   +1.8% |   -1.6% |  -3.1   ratio  0.78  0.84  0.93  1.00  1.13  1.16  0.94 |  0.94  0.91  0.85  0.66
+   open_channel1996    +1.4% |   +1.0% |   +0.7% |  -0.6   ratio  0.78  0.84  0.93  1.01  1.16  1.28  0.96 |  0.95  0.91  0.85  0.67
+   open_channel3009    +0.4% |   -0.3% |   +1.1% |  +0.8   ratio  0.78  0.84  0.93  1.01  1.17  1.34  0.99 |  0.95  0.91  0.85  0.67
+   open_channel6010    +1.1% |   +0.2% |   +4.1% |  +3.0   ratio  0.78  0.84  0.93  1.01  1.18  1.39  1.06 |  0.95  0.91  0.85  0.67
+   couette170          -3.5% |   -9.8% |   +0.9% |  +4.4   ratio  0.78  0.84  0.93  1.02  1.19   -     -   |  1.20  1.42  1.36  1.32
+   couette258          -3.9% |  -10.4% |   +3.3% |  +7.2   ratio  0.78  0.84  0.93  1.02  1.19  1.46   -   |  1.38  1.48  1.28  1.21
+   couette509          -7.0% |  -13.3% |   +2.8% |  +9.7   ratio  0.78  0.84  0.93  1.02  1.19  1.46   -   |  1.45  1.35  1.13  1.07
+   couette989          -6.3% |  -12.5% |   +5.2% | +11.4   ratio  0.78  0.84  0.93  1.02  1.19  1.46  1.31 |  1.31  1.23  1.04  1.00
+   couette1033         -5.5% |  -11.8% |   +6.1% | +11.6   ratio  0.78  0.84  0.93  1.02  1.19  1.46  1.31 |  1.30  1.23  1.04  1.00
+   couette1975         -2.7% |   -8.9% |  +10.4% | +13.1   ratio  0.78  0.84  0.93  1.02  1.19  1.46  1.31 |  1.21  1.18  1.01  0.98
+   Result 57 minus principle: -8.9 (open_channel181) to +13.1 (couette1975) points; rows within 1 point: 4 of 23
+
+3. Couette-Poiseuille, KKH (Re_tau fixed wall / moving wall / zero-stress height y0/delta)
+   CP1 DNS 148 / 79.0 / 1.556 | principle: 147.9 (-0.1%) / 79.1 (+0.1%) / 1.556 | k-w: 147.6 (-0.3%) / 79.6 (+0.8%) / 1.549 | R57: 146.7 (-0.9%) / 81.3 (+2.9%) / 1.530
+   CP2 DNS 152 / 49.0 / 1.813 | principle: 151.5 (-0.3%) / 54.5 (+11.2%) / 1.771 | k-w: 151.9 (-0.1%) / 53.4 (+9.0%) / 1.780 | R57: 150.0 (-1.3%) / 58.6 (+19.5%) / 1.735
+   CP3 DNS 154 / 17.7 / 1.974 | principle: 152.3 (-1.1%) / 27.5 (+55.3%) / 1.937 | k-w: 151.7 (-1.5%) / 30.6 (+72.6%) / 1.922 | R57: 149.7 (-2.8%) / 39.2 (+121.2%) / 1.872
+   R57 - principle (points of DNS): fixed wall -0.8, -1.0, -1.7; moving wall +2.8, +8.3, +66.0
+
+4. ZPG boundary layer, marched from Re_theta 677 (DNS inflow); C_f error
+   Re_theta           1007    1421    2001    2537    3032    3274    3626    3969    4061
+   principle         -6.3%   -5.3%   -3.5%   -2.2%   -1.5%   -0.9%   -0.7%   -0.2%   -0.1%
+   Result 52         -5.6%   -4.0%   -2.0%   -0.8%   -0.2%   +0.3%   +0.5%   +1.0%   +1.1%
+   k-w 2006          -2.8%   -1.3%   +1.5%   +2.9%   +3.5%   +4.1%   +4.1%   +4.6%   +4.6%
+   Result 57        -14.5%  -13.4%  -11.1%   -9.4%   -8.4%   -7.6%   -7.2%   -6.5%   -6.4%
+   R57 dx/2         -14.5%  -13.4%  -11.1%   -9.4%   -8.4%   -7.6%   -7.2%   -6.5%   -6.4%
+   R57 - principle    -8.2    -8.1    -7.6    -7.2    -6.9    -6.7    -6.5    -6.3    -6.2
+   steps at the Picard cap (50): 75 of 3765
+
+5. APG boundary layers (Bobke et al. 2017, held out), marched from x = 347 with the LES U_e(x); C_f error at x = 600 ... 2300
+   x:                  600     900    1200    1500    1800    2100    2300
+== b1n  beta(x):  1.06  1.10  1.02  0.96  0.92  0.85  0.66
+   principle      -16.2%  -12.6%  -10.1%   -8.7%   -7.1%   -6.4%   -5.8%
+   Result 52      -11.8%   -5.1%   -2.1%   -0.9%   +0.2%   +0.3%   +0.6%
+   k-w 2006        -9.5%   -4.9%   +0.3%   +3.3%   +5.9%   +6.9%   +7.6%
+   Result 57      -25.8%  -23.4%  -21.1%  -19.5%  -17.8%  -16.8%  -15.9%
+   R57/principle  -11.5%  -12.3%  -12.2%  -11.9%  -11.5%  -11.1%  -10.7%
+== b2n  beta(x):  1.58  2.11  2.13  2.07  2.00  1.74  1.08
+   principle      -19.0%  -15.1%  -12.2%   -8.4%   -7.2%   -7.2%   -6.1%
+   Result 52      -13.1%   -3.0%   +1.2%   +5.3%   +5.8%   +5.0%   +5.1%
+   k-w 2006       -10.9%   -5.0%   +1.7%   +8.5%  +11.1%  +11.5%  +12.2%
+   Result 57      -29.5%  -28.2%  -26.3%  -22.8%  -21.6%  -21.2%  -19.3%
+   R57/principle  -12.9%  -15.5%  -16.0%  -15.7%  -15.4%  -15.0%  -14.1%
+== m13n  beta(x):  1.62  1.43  1.22  1.09  1.01  0.92  0.76
+   principle      -18.8%  -12.1%   -9.7%   -8.4%   -8.1%   -7.3%   -7.9%
+   Result 52      -12.0%   -2.1%   +0.0%   +0.4%   -0.2%   -0.2%   -1.5%
+   k-w 2006       -11.7%  -11.9%   -8.6%   -4.0%   -0.8%   +2.2%   +2.5%
+   Result 57      -29.7%  -24.4%  -21.9%  -20.2%  -19.5%  -18.3%  -18.5%
+   R57/principle  -13.5%  -14.0%  -13.5%  -12.9%  -12.4%  -11.9%  -11.5%
+== m16n  beta(x):  2.26  2.76  2.59  2.36  2.10  1.71  0.96
+   principle      -21.8%  -15.8%   -9.8%   -7.8%   -7.4%   -7.8%   -8.4%
+   Result 52      -12.8%   +0.8%   +7.7%   +8.5%   +7.4%   +5.9%   +3.6%
+   k-w 2006       -10.5%   -2.1%   +8.7%  +12.8%  +14.0%  +13.3%  +11.5%
+   Result 57      -33.7%  -31.2%  -26.0%  -23.8%  -22.9%  -22.4%  -22.0%
+   R57/principle  -15.2%  -18.3%  -18.0%  -17.4%  -16.8%  -15.9%  -14.8%
+== m18n  beta(x):  2.27  3.97  4.53  4.26  3.55  2.56  0.93
+   principle      -21.2%  -15.4%   -6.5%   -5.1%   -4.1%   -2.9%   -8.8%
+   Result 52      -13.1%   +3.3%  +17.4%  +18.6%  +18.2%  +16.7%   +7.3%
+   k-w 2006       -10.0%   -0.9%  +15.2%  +20.6%  +22.6%  +23.4%  +14.0%
+   Result 57      -32.8%  -32.8%  -27.3%  -26.3%  -24.3%  -22.0%  -24.8%
+   R57/principle  -14.8%  -20.6%  -22.3%  -22.3%  -21.1%  -19.6%  -17.6%
+   R57 C_f relative to the principle at x 1500-2300: -22.3% to -10.7%
+
+6. Free shear.  S = dy_1/2/dx (jets), (U_inf/U_0) dy_1/2/dx (wake), (U_c/U_s) d(y_.9 - y_.1)/dx (mixing layer)
+   flow                      measured principle     R52 k-w 2006 R57 n1001 R57 n2001 R57 n3001 C_e=1/sqrt3
+   plane jet              0.100-0.110    0.1814  0.1052   0.1069   0.1258   0.1258   0.1258      0.0957
+   round jet              0.086-0.102    0.1239  0.0533   0.0913   0.0854   0.0854   0.0854      0.0650
+   plane wake             0.060-0.105    0.0695  0.0663   0.1103   0.0493   0.0493   0.0493      0.0375
+      plane_jet: N = nu_t/(U_s y_1/2) at xi 0,.25,.5,1,1.5,2: R57 0.0266 0.0326 0.0423 0.0357 0.0077 0.0000 | principle 0.0000 0.0525 0.0640 0.0503 0.0130 0.0000;  N(0)/N_max R57 0.59 (principle 0.00); 1% point xi 1.64 (1.66)
+      round_jet: N = nu_t/(U_s y_1/2) at xi 0,.25,.5,1,1.5,2: R57 0.0000 0.0143 0.0259 0.0316 0.0227 0.0074 | principle 0.0000 0.0244 0.0375 0.0428 0.0289 0.0081;  N(0)/N_max R57 0.00 (principle 0.00); 1% point xi 2.25 (2.18)
+      plane_wake: N = nu_t/(U_s y_1/2) at xi 0,.25,.5,1,1.5,2: R57 0.0220 0.0284 0.0379 0.0314 0.0033 0.0000 | principle 0.0000 0.0441 0.0549 0.0445 0.0076 0.0000;  N(0)/N_max R57 0.55 (principle 0.00); 1% point xi 1.54 (1.57)
+   plane wake, marched in physical coordinates (cross-check): local S over y_1/2 3-7.5 / 7.5-15 / 15-30: 0.0494 / 0.0493 / 0.0493
+   mixing layer r = 0.0     0.06-0.11    0.0769  0.0631            0.0766 (n 801, dx .01)   [R52: similarity form]
+   mixing layer r = 0.6     0.06-0.11    0.0580  0.0711            0.0421 (n 801, dx .01)    0.0422 (n 1601, dx .005)   [R52: similarity form]
+   mixing layer r = 0.9     0.06-0.11    0.0580  0.0721            0.0420 (n 801, dx .01)   [R52: similarity form]
+   wall jet               0.073-0.081    0.0694           0.0982   0.0548 (dx .005)    0.0554 (dx .0025)
+     wall jet y_m/y_1/2     0.13-0.17     0.117            0.101    0.140 (dx .005)     0.140 (dx .0025)
+   wall-jet edge (1% point)/y_1/2: principle 2.94, R57 2.84; momentum drift (last 3/4) R57 -12.08%
+
+   Ratios (measured: wake/plane jet 0.55-1.05; round/plane jet 0.82-1.0)
+   principle wake/jet 0.38   round/plane 0.68
+   R52       wake/jet 0.63   round/plane 0.51
+   komega    wake/jet 1.03   round/plane 0.85
+   R57       wake/jet 0.39   round/plane 0.68   (per grid n 1001, 2001, 3001: wake/jet 0.39, 0.39, 0.39; round/plane 0.68, 0.68, 0.68)
+   Ce_log    wake/jet 0.39   round/plane 0.68
+   grid change of every similarity rate, n 2001 -> 3001: plane_jet 0.00%, round_jet 0.00%, plane_wake 0.00%
+
+7. Disclosed amendment: the linear-exact form (C_e = 1) with the span ratio a = s/l as the constant, same designated case
+        a chan 2000 Couette 989 plane jet round jet    wake wake/jet
+    0.000     +0.6%       -6.3%    0.1814    0.1239  0.0695     0.38   (= the principle)
+    0.250     +0.7%       -6.6%    0.1811    0.1237  0.0693     0.38
+    0.500     +1.0%       -6.6%    0.1804    0.1233  0.0691     0.38
+    1.000     +2.3%       -5.7%    0.1776    0.1216  0.0681     0.38
+    2.494    +19.2%      +25.6%    0.1658    0.1125  0.0649     0.39
+   Every a > 0 raises the designated channel drag above the principle's (already above the DNS), so the closest
+   admissible span ratio is a = 0: the amendment reduces to the principle on every row.
