@@ -16,6 +16,15 @@ Reynolds number Re_b = 2 Re*_tau <rho^ U+>.
 Optional (off by default, Result 42), const={"BM": value}: A -> A / (1 + BM M_tau p*) for p* < 0, with
 p* = (d tau/d n+)/(d n*/d n+) along the normal n of the nearest wall (n* = n sqrt(rho^)/mu^) and
 M_tau = M_b/u_b+ of the previous iterate, as in compressible.py.
+
+Optional (Result 45), pstar= the stress-gradient input of that rule (only used when BM is set):
+  "laminar" (default, Result 42): d tau/d n of the laminar stress field normalised at the foot point;
+  "mean":   the half-section mean gradient of the wall-normal stress component, which falls from
+            tau_w(foot) at the wall to zero at the opposite symmetry plane a distance h away:
+            d tau/d n+ = -1/Re*_tau everywhere (exactly the channel/pipe -1/Re_tau);
+  "solved": d tau_n/d n of the solved turbulent stress tau_n = (mu^ + mu_t) dU/dn of the current
+            iterate, normalised by the solved foot wall stress, iterated to convergence.
+All three are divided by d n*/d n+ (global semi-local units, as in Result 42).
 """
 from __future__ import annotations
 
@@ -49,7 +58,7 @@ def _operator(coef, x):
 
 
 def solve(Re_b, M_b, Re0, n=100, Pr=0.71, Prt=0.9, omega=0.683, gamma=1.4, iters=800, tol=1e-7,
-          relax=0.5, const=None, verbose=False):
+          relax=0.5, const=None, verbose=False, pstar="laminar"):
     k = {**CONST, **(const or {})}
     eta = grid(Re0, n) / Re0                      # fixed grid in units of the half-side
     Re = Re0
@@ -71,11 +80,23 @@ def solve(Re_b, M_b, Re0, n=100, Pr=0.71, Prt=0.9, omega=0.683, gamma=1.4, iters
         d = np.where(near_bottom, Y, Z) * Re
         ys = d * np.sqrt(rho) / mu
         Aeff = k["A"]
+        pst_min_den = None; pst = None
         if k.get("BM") and Mt:
             # optional (Result 42): p* along the normal of the nearest wall (y for the bottom wall, z for the side wall)
             dn = lambda f: np.where(near_bottom, np.gradient(f, x, axis=0), np.gradient(f, x, axis=1))
-            pst = dn(tau) / np.maximum(dn(ys), 1e-12)
+            if pstar == "laminar":
+                dtau = dn(tau)
+            elif pstar == "mean":                  # Result 45, C1: -1/h in global wall units (h = Re)
+                dtau = np.full((n, n), -1.0 / Re)
+            elif pstar == "solved":                # Result 45, C2: solved turbulent wall-normal stress
+                tn = np.where(near_bottom, (mu + nut) * np.gradient(U, x, axis=0), (mu + nut) * np.gradient(U, x, axis=1))
+                twf = np.where(near_bottom, tn[0, :][None, :] * np.ones((n, 1)), tn[:, 0][:, None] * np.ones((1, n)))
+                dtau = dn(tn / np.maximum(twf, 1e-12))
+            else:
+                raise ValueError(pstar)
+            pst = dtau / np.maximum(dn(ys), 1e-12)
             Aeff = damping_A(k["A"], k["BM"] * Mt, pst)
+            pst_min_den = float(np.min(1 + k["BM"] * Mt * np.minimum(pst, 0.0)))
         l = k["kappa"] * d * (1 - np.exp(-ys * np.sqrt(tlam) / Aeff)) * tau ** k["p"]
         nut_new = rho * l**2 * g
         w = vol[:, None] * vol[None, :]
@@ -94,4 +115,4 @@ def solve(Re_b, M_b, Re0, n=100, Pr=0.71, Prt=0.9, omega=0.683, gamma=1.4, iters
         if ch < tol and it > 10:
             break
     tw = (mu[0, :] + nut[0, :]) * (U[1, :] - U[0, :]) / (x[1] - x[0])
-    return dict(Re_tau=Re, eta=eta, U=U, T=T, rho=1 / T, ub=ub, rb=rb, Cf=2 / (rb * ub**2), tw=tw, iters=it + 1, change=ch)
+    return dict(Re_tau=Re, eta=eta, U=U, T=T, rho=1 / T, ub=ub, rb=rb, Cf=2 / (rb * ub**2), tw=tw, iters=it + 1, change=ch, min_den=pst_min_den, pstar=pst)
