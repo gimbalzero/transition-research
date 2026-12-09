@@ -1354,7 +1354,7 @@ The ordering and every conclusion below hold at all three Re.
 - **Negative:** no history variant predicts the wake and the mixing layer at the same time. The best variant that keeps them (H-σ, λ = 1) leaves the plane jet +36% too fast. The variants that fix the jets lose the mixing layer by 22–31% and the wake by about 40%. The wake/jet ratio stays at 0.40–0.46. Advection-only history is therefore not the missing free-shear input, and the jet/wake split is still open.
 - **Not tested:** whether H-σ with λ = 9.61 also preserves Result 14's boundary-layer agreement, since Result 14 carried ν_t, not σ. Before H-σ is adopted for jets, it should be re-marched on the Schlatter–Örlü boundary layer.
 
-## Result 43 (negative): H-σ with λ = 9.61 does not keep the boundary layer; history is not one ingredient across boundary layers and jets
+## Result 48 (negative): H-σ with λ = 9.61 does not keep the boundary layer; history is not one ingredient across boundary layers and jets
 
 **Question.** Result 41 found that a transported stress intensity σ (H-σ) predicts the plane jet, the round jet (with the frozen axis factor) and the wall-jet outer layer, with Result 14's λ = 9.61 and no new constants (post hoc). Result 14 carried ν_t, not σ. Does H-σ with λ = 9.61 also keep the boundary-layer agreement? If so, it would be one history ingredient for boundary layers and jets with no new constant.
 

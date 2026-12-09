@@ -1,4 +1,4 @@
-"""Result 43: does Result 41's transported stress intensity (H-sigma) with Result 14's lam = 9.61
+"""Result 48: does Result 41's transported stress intensity (H-sigma) with Result 14's lam = 9.61
 keep the boundary-layer agreement?
 
 Rule fixed before solving (nothing below is tuned; lam = 9.61 is Result 14's value, frozen):

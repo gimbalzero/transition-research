@@ -11,7 +11,7 @@ step. The eddy viscosity comes from either
   "sa":            Spalart-Allmaras transport equation, marched with the momentum equation.
   "lag":           Result 14: nu_t relaxes along the mean flow toward the stress length.
 
-history (Result 43; default None leaves every closure unchanged): with closure "stress_length",
+history (Result 48; default None leaves every closure unchanged): with closure "stress_length",
 the local law becomes the equilibrium of a quantity carried along the mean flow only,
 u dq/dx + v dq/dy = (q_eq - q)/T, T = lam l_eq/u_T (Result 41's H-nu / H-sigma, the same
 update as walljet._history_update).
@@ -111,7 +111,7 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
     """March from u0 (with eddy viscosity nut0) until Re_theta reaches x_end_theta.
     record: Re_theta values at which to store profiles. Returns dict of histories.
     history: None (default, unchanged) or ('sigma' | 'nu', lam), only with closure "stress_length"
-    (Result 43). q0: initial carried quantity; default nut0 |du0/dy| for sigma (the inflow's own
+    (Result 48). q0: initial carried quantity; default nut0 |du0/dy| for sigma (the inflow's own
     shear stress -uv) and nut0 for nu."""
     closure_kw = closure_kw or {}
     n = len(y)
