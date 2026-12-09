@@ -63,6 +63,7 @@ For a fully developed parallel flow, the mean momentum balance gives one exact e
 | `src/turbmom/rans1d.py` | Solves the momentum balance for a closure; drag; errors against DNS |
 | `src/turbmom/closures.py` | Reference closures, published constants |
 | `validation/turbmom_baselines.py` | Scores the reference closures on every profile (`turbmom_baselines.json`) |
+| `src/turbmom/scorecard.py` | Shared unified scorecard: one row list (wall flows, BLs, free shear, ratios), `score(model, mode="fast"/"full")` for any rule given as sigma.py options; usage and current table in `reports/turbmom_results/scorecard.md` |
 
 ## Data in hand (public DNS)
 
