@@ -142,6 +142,7 @@ Each result lives in its own file under `reports/turbmom_results/` (`RNN.md`). N
 - [Result 53: the eddy length as a carried field (one transport law for l, walls as the only limiter)](turbmom_results/R53.md)
 - [Result 54: engulfment, the carried eddy length handed across the turbulent front (negative)](turbmom_results/R54.md)
 - [Result 55: the wake target, re-read with the Moser–Rogers–Ewing DNS (data check, no model change)](turbmom_results/R55.md)
+- [Result 57: finite eddies driven by the velocity difference across their span (competing hypothesis, negative)](turbmom_results/R57.md)
 
 ## Next steps
 
