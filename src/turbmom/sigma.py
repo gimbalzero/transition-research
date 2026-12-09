@@ -254,6 +254,33 @@ def region_nut(y, S, tau, nu, lam, lower, const=None, r=None, mirror=False, scal
     return np.minimum(nw, cap), dict(W=W, tR=tR, cap=cap)
 
 
+# Result 59: region-size length limit inside the sigma front (option closure="region_front"; constant lam)
+#   nu_t = l sqrt(sigma),  l = min(l_w, lam W),  l_w = kappa D d_w min(tau_hat, 1)^p (r/r_w)^q
+#   W, tau_R over the turbulent region (sigma > 0) from the forcing-set / momentum-balance stress
+FRONT_THR = 1e-12
+
+
+def front_length(y, tau, sig, nu, lam, lower, const=None, r=None, mirror=False, tau_hat=None):
+    """l = min(l_w, lam W) for thin layers.  lower='wall': the wall at y[0] owns its stress region
+    (Result 56's ownership on tau); tau_hat: the wall branch's forcing-set stress factor (capped at 1 here);
+    otherwise no wall (l_w = inf).  W, tau_R from tau over the points with sigma > FRONT_THR max(sigma)."""
+    n = len(y)
+    sig = np.asarray(sig, float)
+    turb = sig > FRONT_THR * max(float(sig.max()), 1e-300)
+    W, tR = region_scale(y, np.where(turb, tau, 0.0), mirror=mirror, r=r)
+    if lower == "wall":
+        tw = max(abs(float(tau[0])), 1e-300)
+        j0 = wall_region_end(tau)
+        own = np.arange(n) <= j0
+        dw = np.where(own, y - y[0], INF)
+        th = np.abs(tau) / tw if tau_hat is None else np.asarray(tau_hat, float)
+        th = np.clip(th, 0.0, 1.0)
+        lw = wall_length(dw, th, np.where(own, dw, 0.0) * np.sqrt(tw) / nu, 1.0, const)
+    else:
+        lw = np.full(n, INF)
+    return np.minimum(lw, lam * W), dict(W=W, tR=tR)
+
+
 def balance_stress(y, u, uo, v, dx, lower, tw=0.0, dpdx=0.0, m=None):
     """Momentum-balance stress tau = (nu + nu_t) du/dy from the integrated thin-layer equation,
     (1/m) d(m tau)/dy = u u_x + v u_y - U_e U_e': from the wall (tau = tw), the centre plane / axis
@@ -450,6 +477,34 @@ def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters
     l = length(dw, th, dwp, dw, INF, rw, rw, const)
     S = tau / nu
     bc_hi = "zero" if upper == "wall" else "flux"
+    if closure == "region_front":
+        # Result 59: no front in a parallel flow (sigma > 0 off the walls); l = min(l_w(min(tau_hat,1)), lam W)
+        if r is not None and upper == "wall":
+            raise ValueError("closure='region_front': annular two-wall regions are not implemented")
+        Wr, tRr = region_scale(y, tau, mirror=(upper != "wall"), r=r)
+        lw = wall_length(dw, np.minimum(th, 1.0), dwp, rw, const)
+        l = np.minimum(lw, lam * Wr)
+        S_ = tau / nu
+        for _ in range(400):
+            S_ = 0.5 * S_ + 0.5 * tau / (nu + l**2 * np.abs(S_))
+        sig = (l * S_) ** 2 if sig0 is None else np.asarray(sig0, float).copy()
+        zero = np.zeros(n)
+        for it in range(iters):
+            nut = l * np.sqrt(sig)
+            S = tau / (nu + nut)
+            rs = np.sqrt(np.maximum(sig, 1e-30))
+            rate = np.where(l > 0, rs / np.where(l > 0, l, 1.0) + np.abs(S), 1.0)
+            dt = cfl / np.maximum(rate, 1e-300)
+            ux = 1.0 / dt
+            sn = sigma_step(y, m, sig, l, S, C, (ux, zero, zero, ux * sig), "zero", bc_hi, mean="arithmetic")
+            ch = np.max(np.abs(sn - sig)) / max(np.max(sig), 1e-300)
+            sig = sn
+            if ch < tol:
+                break
+        nut = l * np.sqrt(sig); S = tau / (nu + nut)
+        U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))])
+        return dict(y=y, U=U, S=S, nut=nut, sigma=sig, l=l, lw=lw, j0=j0, iters=it + 1, W=Wr, tau_R=tRr,
+                    frac_capped=float(np.mean(lw > lam * Wr)))
     if closure == "region":
         # Result 56: the domain is the whole turbulent region (upper 'wall'), or half of it mirrored at a
         # symmetry plane / free-slip surface; axisymmetric: the disc (equivalent radius)
@@ -662,7 +717,16 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
         tb_lag = (nu + nut) * S
         nut, RG = region_nut(y, S, tb_lag, nu, lam, lower, const, rr, rmirror,
                              tau_hat=(np.ones(n) if lower == "wall" else None))
+    if closure == "region_front":
+        tb_lag = (nu + nut) * S                     # start-up: the turbulent initial state (as Result 56)
     sig = (nut * np.abs(S)).copy() if sig0 is None else np.asarray(sig0, float).copy()
+    if closure == "region_front":
+        sig = np.where(sig > FRONT_THR * max(float(sig.max()), 1e-300), sig, 0.0)
+        if lower == "wall":
+            sig[0] = 0.0
+        lf, RG = front_length(y, tb_lag, sig, nu, lam, lower, const, rr, rmirror,
+                              tau_hat=(np.ones(n) if lower == "wall" else None))
+        nut = lf * np.sqrt(sig)
     if closure == "komega":
         Uref = max(abs(Ue(x0)), abs(U_lo), np.max(np.abs(u)))
         kinf_ = kinf if kinf else 1e-8 * Uref**2
@@ -736,6 +800,16 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
             elif closure == "sigma":
                 sig = sigma_step(y, m, so, l, S, C, (ux, cw, ce, ux * so), bc_s_lo, "zero")
                 nn = l * np.sqrt(sig)
+            elif closure == "region_front":
+                # Result 59: Omega, W, tau_R and ownership from the previous station (sigma and the discrete
+                # balance stress); wall branch tau_hat = min(forcing-set stress (tau_w + y dp/dx)/tau_w, 1)
+                th_f = None
+                if lower == "wall":
+                    tw_ = max(nu * (u[1] - u[0]) / (y[1] - y[0]), 1e-300)
+                    th_f = (tw_ - dpdx * (y - y[0])) / tw_
+                lf, RG = front_length(y, tb_lag, so, nu, lam, lower, const, rr, rmirror, tau_hat=th_f)
+                sig = sigma_step(y, m, so, lf, S, C, (ux, cw, ce, ux * so), bc_s_lo, "zero", mean="arithmetic")
+                nn = lf * np.sqrt(sig)
             elif closure == "carried":
                 lw = (wall_length(G["dw"], G["th"], G["dwp"], 1.0, const) if lower == "wall"
                       else np.full(n, INF))
@@ -757,7 +831,7 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
             nut = 0.5 * nut + 0.5 * nn
             if np.max(np.abs(u - up_)) < ptol * max(np.max(np.abs(u)), 1e-300):
                 break
-        if closure == "region":
+        if closure in ("region", "region_front"):
             tw_ = nu * (u[1] - u[0]) / (y[1] - y[0]) if lower == "wall" else 0.0
             if axisym:
                 tb_lag = balance_stress(y, u, uo, v, dx, lower, tw_, dpdx, y)
@@ -777,7 +851,7 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                        tw=(nu * (u[1] - u[0]) / (y[1] - y[0]) if lower == "wall" else np.nan),
                        ue=ue_n, sig0=float(sig[0]), nut0=float(nut[0]),
                        theta=float(np.trapezoid(u / ue_n * (1 - u / ue_n), y)) if lower == "wall" and ue_n else np.nan)
-            if closure == "region":
+            if closure in ("region", "region_front"):
                 rec.update(W=RG.get("W", np.nan), tR=RG.get("tR", np.nan), cap=RG.get("cap", np.nan))
             hist.append(rec)
             if verbose and step % 50 == 0:
@@ -807,7 +881,7 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                 u = fill(u, ue_n) if lower != "stream" else np.interp(ynew, y, u, left=U_lo, right=ue_n)
                 v = np.interp(ynew, y, v, left=v[0], right=v[-1])
                 sig = fill(sig, 0.0); nut = fill(nut, 0.0)
-                if closure == "region":
+                if closure in ("region", "region_front"):
                     tb_lag = np.interp(ynew, y, tb_lag, left=tb_lag[0], right=tb_lag[-1])
                 if closure == "carried":
                     lc = fill(lc, 0.0)
@@ -816,7 +890,8 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                 y = ynew
                 m = (y.copy() if axisym else np.ones(n))
                 l, _e = geometry(u, None, v, 1.0, x)
-    final = dict(y=y, u=u, nut=nut, sig=sig, l=(lc if closure == "carried" else l), v=v, x=x, xrec=xrec)
+    final = dict(y=y, u=u, nut=nut, sig=sig, l=(lc if closure == "carried" else (lf if closure == "region_front" else l)),
+                 v=v, x=x, xrec=xrec)
     if closure == "komega":
         final.update(k=kk, w=ww)
     return hist, final
@@ -913,6 +988,26 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
         Lam = length(np.full(n, INF), np.ones(n), np.full(n, INF), xe + xi, np.maximum(xe - xi, 0.0), 1.0, rb, const)
         if closure == "principle":
             Nn = Lam**2 * np.abs(fp)
+        elif closure == "region_front":
+            # Result 59: no wall: Lambda_l = lam W uniform over the region, nu_t = Lambda_l sqrt(Sigma); W from
+            # the stress S w over the points with Sigma > 0 (all points at the start)
+            tauw = S * w if Sig is None else np.where(Sig > FRONT_THR * max(float(Sig.max()), 1e-300), S * w, 0.0)
+            Wr, tRr = region_scale(xi, tauw, mirror=(j == 0), r=(xi if j else None))
+            Lf = np.full(n, lam * Wr)
+            if Sig is None:
+                Sig = (Lf * fp) ** 2
+            e = _EXP[kind]["sig"]
+            vel = -S * b
+            cw, ce = upwind(vel, xi)
+            for _ in range(inner):
+                rs = np.sqrt(np.maximum(Sig, 1e-30))
+                dt = 0.5 * Lf / np.maximum(rs, 1e-300)
+                dt = np.minimum(dt, 0.5 / max(S, 1e-12))
+                lin = S * e * a
+                ux = 1.0 / dt + np.maximum(lin, 0.0)
+                rhs0 = Sig / dt - np.minimum(lin, 0.0) * Sig
+                Sig = sigma_step(xi, m, Sig, Lf, fp, C, (ux, cw, ce, rhs0), "flux", "zero", mean="arithmetic")
+            Nn = Lf * np.sqrt(Sig)
         elif closure == "region":
             # Result 56: no wall, N = Lambda W sqrt(tau_R) uniform; stress = S w (U_s^2 units)
             Wr, tRr = region_scale(xi, S * w, mirror=(j == 0), r=(xi if j else None))
@@ -995,6 +1090,8 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
         out["Sig"] = Sig; out["Lam"] = Lc; out["fp"] = fp
     if closure == "region":
         out["W"] = Wr; out["tau_R"] = tRr
+    if closure == "region_front":
+        out.update(W=Wr, tau_R=tRr, Sig=Sig, Lam=Lf, fp=fp)
     if closure == "komega":
         out.update(K=K, W=W)
     return out
