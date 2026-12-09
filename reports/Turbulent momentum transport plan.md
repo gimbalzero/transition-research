@@ -1420,6 +1420,57 @@ All 14 maxima fall within −3.5% to +0.7%. The model also gets the main trend r
 
 **Verdict.** The principle extends to two-component mean flows without new constants, to within about 3.5% on the friction maxima. The one systematic miss is a skew-induced friction rise on the weakly stressed wall.
 
+## Result 47: does the plane wake remember its generator? Near-wake marching and the large-eddy reading
+
+**Question.** Result 36 found that every local rule gives S_wake/S_plane-jet = 0.37–0.40, against 0.71–0.98 measured. Result 41's transported intensity (H-σ, λ = 7.36 fitted on the plane jet) fixed the jets but left the self-similar wake at 0.047 (−38% below the 0.075–0.103 range). Result 41 noted that the measured wake rate depends on the body, so the far wake may remember its generator. Two hypotheses were tested, both declared before any wake was solved (this section down to "Results" was committed first).
+
+**Data.**
+- **Weygandt & Mehta (1989)**, *Asymptotic behavior of a flat plate wake*, JIAA TR-95 / NASA-CR-185917, open on NASA NTRS. Digitised into `data/plane_wake_weygandt_mehta1989/` (README there).
+  - **Generator:** a flat plate with both boundary layers tripped, U_e = 15 m/s.
+  - **Trailing-edge boundary layer:** θ₀ = 0.09 cm, H = 1.46, c_f = 0.0048, Re_θ₀ ≈ 900.
+  - **Wake:** θ = 0.178 cm, Re_θ = 1750.
+  - **Mean-flow stations:** x/θ = 8.4, 123, 351, 464, 750, 1093, with (U_e/U₀)² and (b/θ)², where b is the full half-deficit width.
+  - **Peak Reynolds stresses:** at x/θ = 94, 322, 436, 722, 1064. The peak u′v′/U₀² rises from 0.027 to 0.045 and is constant beyond x/θ ≈ 500.
+  - **Spreading rate:** from consecutive stations, S = (U_e/U₀) dy½/dx = 0.079 (x/θ 351–464), 0.085 (464–750) and 0.085 (750–1093). It is the far-wake value for this body: the authors state that the mean flow is self-similar beyond x/θ ≈ 350 and the stresses beyond ≈ 500.
+- **Wygnanski, Champagne & Marasli (1986)**, generator dependence: airfoil S = 0.103, solid strip S = 0.072. These are quoted through Hale et al. (2021, Proc. R. Soc. A, *Prandtl's extended mixing length model applied to the two-dimensional turbulent classical far wake*), whose figure 3 reproduces their data. No x-station data was available.
+- **Plane jet:** Gutmark & Wygnanski (1976), AGARD SHL31 (`data/free_shear_agard/`), S = 0.10, with u′², v′², w′² and u′v′ profiles.
+- **Target ratio:** for the flat plate, S_wake/S_plane-jet = 0.085/0.105 = 0.81.
+
+**Rule fixed before solving.** Constants are frozen: κ = 0.401, c = 1.118, p = 0.639, and λ from Result 41.
+
+*(a) The self-similar wake is not reached at the measured stations.* I march the full thin-layer equations, not the small-deficit form: u u_x + v u_y = ∂_y[(ν + ν_t) u_y], on a half plane with a symmetry line, at the experiment's Reynolds number (code: `src/turbmom/wake.py`, new).
+- **Initial condition at the trailing edge:** the principle's own zero-pressure-gradient boundary layer at Re_θ₀ = 900. It is marched with `bl.march` from the Schlatter–Örlü DNS profile at Re_θ 677, with the principle's constants, the edge cap c = 1.118 and the s = ½ damping. It is mirrored about the plate, and its stress τ = ν_t|U′| is the initial carried intensity σ₀. No experimental wake value enters.
+- **Length after the trailing edge:** Result 18's free-shear reading, l = κH(edges), with the edges at c × the 1%-deficit point. ν_eq = l²|u_y|.
+- **Variants:**
+  - Result 18, no history (λ = 0);
+  - H-σ with λ = 1 (zero constants);
+  - H-σ with λ = 7.36 (fitted on the plane jet in Result 41; the designated variant);
+  - H-σ with λ = 9.61 (Result 41's post-hoc variant).
+- **H-σ form:** exactly Result 41's wall-jet form. u σ_x + v σ_y = (σ_eq − σ)/T, T = λ l/u_T, u_T = √(σ + ν|u_y|) and ν_t = l√σ.
+- **Compared with the data:** the local S between the same pairs of stations as above, (U_e/U₀)² and (b/θ)² at each station, and the peak u′v′/U₀² at the turbulence stations.
+- **Consistency check:** each march is continued to x/θ = 2×10⁴. It must approach that variant's own similarity value from Result 41 (0.070, 0.060, 0.047, 0.044).
+- **Sensitivity, declared as such and not used for the verdict:** σ₀ × 0 and σ₀ × 4 with λ = 7.36. This stands in for a body that sheds less or more turbulence than a flat plate.
+- **Criterion:** (a) is *supported* if the H-σ λ = 7.36 march gives a local S ≥ 0.077 (within 10% of the measured 0.085) over x/θ 464–1093. It is *falsified* if that S is within 10% of the variant's similarity value, 0.047.
+
+*(b) The wake/jet ratio is set by the turbulence intensity relative to the deficit.*
+- **B1, Townsend's large-eddy equilibrium (a data diagnostic, no solve):**
+  - In each flow, ν_T is taken at the stress peak, ν_T = τ_max/|U′|. For the wake this comes from the measured S on its Gaussian profile, which gives ν_T/(U₀y½) = S/(2 ln 2). For the plane jet it comes from the SHL31 profiles.
+  - k_max = ½(u′²_max + v′²_max + w′²_max). This is an upper bound, because the peaks sit at different heights.
+  - Large-eddy equilibrium says C_L = ν_T/(y½ √k_max) is the same in both flows.
+  - B1 is *supported* if C_L(wake)/C_L(jet) lies within 0.85–1.15 while ν_T/(ΔU y½) differs by more than 1.5×. Then the ratio is carried by k/ΔU², the turbulence intensity relative to the velocity difference, and not by the length.
+  - The model's own intensity ratio is also reported: σ_max/ΔU² from H-σ, wake against plane jet.
+- **B2, "l scaled with the region's maximum stress" (zero constants, local):** ν_t = κH(edges) √τ_max,region. The eddy velocity is the stress region's peak stress velocity, as u_τ is for wall eddies, instead of l|U′|. τ is taken from the momentum balance.
+  - It is run on the plane jet, the round jet (q = 0.352 and 0), the wake, the mixing layer (r = 0.6) and the wall-jet outer layer, where the inner layer is unchanged (`outer='maxstress'`, new option).
+- **B3, the stress factor evaluated with the carried, centreline-inclusive stress (zero new constants):** H-σ with λ = 7.36, and l = κH(edges)(σ/σ_max,region)^p.
+  - Result 36's stress factor used the momentum-balance τ, which vanishes on the centreline. The carried σ does not: in the wake it is 8–12 times the local value there (Result 41). The factor therefore sees the wake's centreline-relative stress.
+  - Gated: B3 is run on the plane jet and the wake first, and carried to the other flows only if S_wake/S_plane-jet ≥ 0.7.
+- **Criterion for B2/B3:** S_wake/S_plane-jet ≥ 0.7, with the plane jet, round jet, mixing layer and wall jet reported against Result 41.
+- **Expectation, stated in advance:** B2 and B3 fail. Result 36's argument is that a jet half and a wake half share the stress-region topology and the stress shape, so a rule built from them gives the same length.
+
+No wake constant is fitted anywhere. Every new code path is a new function or option, and all defaults are unchanged.
+
+**Results.** Pending (to be filled in after the solves).
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
