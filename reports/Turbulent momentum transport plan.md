@@ -2217,6 +2217,52 @@ The degenerate τ_o → 0 switches the stress factor off, which leaves Result 18
 
 **Next, from this result.** The ratio v_E/u_m differs between the boundary layer at zero and adverse gradient by about the same factor (1.2–1.5) as between the plane jet and the wake (1.7). The hypothesis that the outer cap is set by entrainment therefore needs a velocity scale that is invariant under an adverse gradient but not between jets and wakes. The candidate is the turbulence intensity at the edge, not the peak stress. That needs an edge-intensity input the local principle does not have.
 
+## Result 53: the eddy length as a carried field (one transport law for l, walls as the only limiter)
+
+**Question.** Results 50–52 located the missing ingredient in the *length*: a jet half and a wake half have the same bounding geometry, so every rule that takes l from geometry leaves wake/jet near 0.4 (Result 50); the data put the interior eddy viscosity at (0.10–0.21) √τ_R W_τ, limited only by no-slip walls (Result 51); an entrainment-displaced edge moves the ratio to 0.63 but over-widens adverse-gradient edges (Result 52). Here the eddy length itself is carried. Can one transport equation for l, whose local equilibrium is the principle's wall length, with walls as the only places that force l → 0, predict wall flows, jets and wakes with one constant set and one code path?
+
+### Data
+
+Every data set of Results 50 and 52, unchanged: channels (Hoyas & Jiménez, Lozano-Durán & Jiménez; Re_τ 186 read on its own grid, 550–4179), pipes and open channels (Pirozzoli), plane Couette (Pirozzoli et al.; Hoyas & Oberlack), Couette–Poiseuille (Kuroda, Kasagi & Hirata, CP1–CP3), the Schlatter & Örlü ZPG boundary layer (Re_θ 677–4061), the five Bobke et al. (2017) APG layers (held out), and the measured free-shear spreading rates (plane jet 0.10–0.11, round jet 0.086–0.102, plane wake 0.07–0.10 with wake/jet 0.71–0.98, mixing layer 0.06–0.11, wall jet 0.073–0.081 with y_m/y½ 0.13–0.17). Lee & Moser's Re_τ 5200 channel is still unreachable through the proxy. Script `validation/turbmom_unify_length.py` (log and json alongside); code: option `closure="carried"` of `src/turbmom/sigma.py` (every default unchanged). The principle, Result 50 and k–ω 2006 columns are read from `validation/turbmom_unify_sigma.json`, the Result 52 column from `validation/turbmom_unify_boundary.log`.
+
+### Rule fixed before solving (this subsection was committed before any free-shear or APG case was solved with it)
+
+**Two carried fields, the same equations in every flow.** The intensity σ is Result 50's, unchanged; the eddy length l is new:
+
+    u ∂σ/∂x + v ∂σ/∂y = l √σ S² − σ^{3/2}/l + (1/m) ∂/∂y( m C l √σ ∂σ/∂y )
+    u ∂l/∂x + (v + v_σ) ∂l/∂y = α √σ (1 − l/l_w),        v_σ = F_σ/σ = −C l √σ (∂σ/∂y)/σ = −2 C l ∂√σ/∂y
+    ν_t = l √σ,   S = ∂u/∂y,   m = 1 (planar) or r (axisymmetric)
+
+- **Growth.** Eddies grow at a rate set by their own velocity, α√σ. This is the one new constant. It is the rate at which turbulence engulfs and enlarges (the interface advances at a speed of order u′), so it carries no geometry.
+- **The only limiter is the wall length.**
+
+      l_w = D κ d_w τ̂^p (r/r_w)^q,   D = 1 − exp(−d_w⁺ √τ̂ / A),   τ̂ = |τ|/τ_w,own
+
+  with Result 50's ownership (one wall owns a layer that has one wall; two stressed walls split at the zero-stress surface, or mid-gap if the stress keeps its sign; a frictionless wall owns nothing) and τ the forcing-set (momentum-balance) stress. **Where no wall owns the point (jets, wakes, mixing layers) l_w = ∞ and the source is pure growth α√σ.** There is no edge term, no c and no H(b₋, b₊): turbulent/non-turbulent interfaces, symmetry planes and free streams are not bounds. τ̂^p is not capped at 1 (the cap at 1 in Result 50 came from its edge term). The round jet carries no axis factor (q belongs to walls).
+- **Transport of l by the turbulent flux.** The σ that diffuses carries its eddy size: lσ is conserved with flux l F_σ, which gives the drift velocity v_σ = F_σ/σ in the l equation. No constant is added (it is Result 50's C). In a uniform-σ region (the Couette core) v_σ = 0, so l is not smoothed there; there is no diffusion of l itself (Result 13).
+- **Local equilibrium.** Without advection and transport the σ balance gives σ = l²S² and the l balance gives l = l_w, so ν_t = l_w²|S|: **in every parallel wall flow the local equilibrium is the principle exactly** (no parallel flow has an edge, so the principle's edge term never acts there).
+- **Boundary conditions.** Walls: σ = 0 and l = 0 (l_w = 0 there; damping as now). Symmetry planes and axes: zero flux of σ; l by upwind advection (v + v_σ = 0 on the plane). Free streams: σ = 0 and l = 0 (non-turbulent fluid carries no eddies; l is immaterial where σ = 0). Entrained fluid takes the eddy size at the front through v_σ: the front moves with the turbulent flux, and its speed is set by the intensity at the edge (−2Cl∂√σ/∂y), which is Result 52's suggested edge velocity scale, here without any geometric edge.
+
+**How each term reduces.**
+- *Channel, pipe, open channel, Couette, Couette–Poiseuille:* ∂/∂x = 0, v = 0, so 0 = α√σ(1 − l/l_w) − v_σ ∂l/∂y. l = l_w up to the drift term. Estimated drift correction (interior of a channel, where σ ≈ |τ| falls linearly): δl/l ≈ −Cκ²η(1 − η)^{2p−1}/α, about −7% of l at η = 0.5 for α = 0.1 (so ν_t about 13% low in the core, where it matters little for drag); **in the Couette core σ is uniform, v_σ = 0, and l = l_w with its mid-gap kink intact** (Result 13's constraint; to be verified). Near walls the relaxation rate α√σ/l_w = α|S| is much faster than any transport, so the buffer layer is the principle.
+- *Boundary layers:* the inner layer is at equilibrium (α|S| ≫ u/x). In the outer layer l_w = κyτ̂^p is no longer limiting under an adverse gradient (τ̂ up to 2.5); l is limited by its history: fluid entrained at the edge carries young eddies, so l ≈ α∫√σ dt along the path, which falls toward the edge like the old cap 1 − y/(cδ). Rough estimate on the ZPG layer at Re_θ 2000 (δ/x ≈ 0.016, u_τ/U_e ≈ 0.041): l(η = 0.5) ≈ 0.9αδ against the principle's 0.10δ, so α ≈ 0.1 is expected. Under an adverse gradient both √σ and the entrainment rate rise, so l/δ ∝ α√σ/v_E is expected to be roughly invariant (Result 15's a-priori finding), unlike Result 52's v_E/u_m.
+- *Free shear:* l_w = ∞, so Dl/Dt = α√σ plus the drift. In similarity variables (l = y½Λ, σ = U_s²Σ) S(e a Λ − bΛ') + v_σΛ' = α√Σ, with e = 1 for jets, ½ for the wake (the operator of `sigma.similarity`). Near the axis Λ ≈ α√Σ/S: the spreading rate enters the length, and S ∝ Λ² then gives S³ ∝ α²Σ. **Expectation, stated in advance:** the geometric wake/jet ratio 0.38 is compressed toward 0.38^{1/3} ≈ 0.72, times (Σ_wake/Σ_jet)^{1/3}; the plane jet's Λ ≈ 0.2 (Result 24) requires α ≈ 0.13 by the same estimate, close to the boundary-layer value.
+
+**Constants.** κ 0.401, A 25.2, p 0.639, q 0.352 (unchanged), C = 0.1 (Result 50, frozen), and **α, the one new constant**. c is not used (its role, limiting the outer eddies, is taken by history). **Designated case, declared now: the ZPG boundary layer at Re_θ = 2001** (the station that fixed c), marched from Re_θ 677 with Result 50's marcher (dx = 0.02 of the integral width) from the DNS inflow (σ₀ = −u′v′, l₀ = √(−u′v′)/|dU/dy| where −u′v′ > 0, both zero beyond 1.3δ99 as in Result 50). α is set by bisection so that the marched C_f at Re_θ 2001 equals the DNS C_f. If no α in [0.01, 1] reaches it, the closest is taken. α is then frozen for every row.
+
+**Code path and numerics (declared).** One module, `sigma.py`, option `closure="carried"`; Result 50's three drivers with one extra implicit upwind step for l after each σ step:
+- `parallel()`: pseudo-time on σ and l from l = l_w;
+- `march()`: boundary layers (ZPG, five APG layers from x = 347 with the LES U_e(x) and LES inflow, σ₀ and l₀ as for the ZPG layer), the mixing layers r = 0, 0.6, 0.9, the wake cross-check and the wall jet (with Result 52's shelf-free inertia floor, u ≥ 10⁻² U_m). Initial l for the free-shear marches: Result 50's length on the initial profile (initial condition only; the marches run to self-similarity);
+- `similarity()`: plane jet, round jet, plane wake, with the Λ equation added (exponents above).
+- The σ face diffusivity is the arithmetic mean in this option (Result 50 used the harmonic mean for every equation). Reason: with a carried length the front advances by the σ flux, and a harmonic mean gives a degenerate-diffusion front exactly zero speed on any grid; the arithmetic mean is the consistent discretization of degenerate diffusion. Momentum keeps the harmonic mean. Grid convergence of the free-shear rates (n 1001 vs 3001) is reported.
+- The drift velocity is evaluated on faces from the σ flux divided by the donor-node σ (the conservative donor-cell form of the lσ flux), averaged to nodes, and upwinded with v.
+
+**Scorecard and pass criteria (declared).** Columns: measured, principle, Result 50, Result 52, k–ω 2006, Result 53. Rows: channel Re_τ 186–4179, pipe, open channel, plane Couette, Couette–Poiseuille (KKH), ZPG layer Re_θ 1007–4061, five APG layers (x 600–2300), plane jet, round jet, plane wake, mixing layer (r = 0, 0.6, 0.9), wall jet; wake/jet and round/plane ratios.
+- Parallel wall flows: drag within 1 point of the principle; Couette core l within 1% of l_w (not smoothed).
+- Boundary layers: ZPG within ±2 points of the principle at every station; APG reported against the LES and against the principle.
+- Free shear: inside the measured ranges; wake/plane jet in 0.71–0.98, round/plane in 0.82–1.0.
+- Failing rows are reported and diagnosed; no switch is added.
+
 ## Next steps
 
 1. **Done (Results 2–4).** ~~Stress-dependent length.~~ Next tests of it: an annular pipe (curvature between channel and pipe), a square duct, Couette–Poiseuille (τ and pressure gradient varied independently), and a zero-pressure-gradient boundary layer (τ falls with no pressure gradient). The original item was: Test closures of the form l+ = f(y+, τ, ...) trained on channel flow only, for example a mixing length that scales with the local stress or with the distance to the zero-stress point. Score them on pipe and Couette with frozen constants.
