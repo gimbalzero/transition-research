@@ -1,6 +1,6 @@
-"""Shared unified scorecard (src/turbmom/scorecard.py), full mode, five models on the same rows:
-the current principle, Result 52 (unify), Result 53 (closure='carried'), Result 54 (engulf=True) and
-Wilcox k-omega 2006.  Writes one markdown table and checks each model's numbers against its published
+"""Shared unified scorecard (src/turbmom/scorecard.py), full mode, six models on the same rows:
+the current principle, Result 52 (unify), Result 53 (closure='carried'), Result 54 (engulf=True),
+Result 56 (closure='region') and Wilcox k-omega 2006.  Writes one markdown table and checks each model's numbers against its published
 result file (tolerance of tools/verify_logs.py: errors in % within 0.1 point or 1%; spreading rates,
 y_m/y_1/2 and ratios within 1%).
 
@@ -20,7 +20,7 @@ from turbmom import scorecard as SC  # noqa: E402
 HERE = Path(__file__).resolve()
 V = HERE.parent
 CACHE = HERE.with_suffix(".cache.json")
-MODELS = ["principle", "r52", "r53", "r54", "komega"]
+MODELS = ["principle", "r52", "r53", "r54", "r56", "komega"]
 XS = [600, 900, 1200, 1500, 1800, 2100, 2300]          # stations of the published APG rows
 
 
@@ -103,6 +103,17 @@ def published():
             (g(J, f"wj_carried_{a}_0.005"), g(J, f"wj_carried_{a}_0.005", "ym")),
             g(J, f"wakemarch_carried_{a}", "S_15-30"))
         src[lab] = f"{log.replace('.log', '.json')}; ZPG from {log}"
+    # Result 56: its json (ZPG at dx 0.02 from the log, the json holds the dx/2 march)
+    J56 = json.loads((V / "turbmom_unify_region.json").read_text()); a56 = J56["lam"]; J56 = J56["rows"]
+    L56 = {"plane_jet": 8.0, "round_jet": 20.0, "plane_wake": 8.0}
+    P["r56"] = _sigma_family(
+        J56, str(a56), "region", _log_row("turbmom_unify_region.log", "Result 56", after="4. ZPG"),
+        lambda c: J56.get(f"apg_{c}_{a56}", {}).get("err"),
+        {k: g(J56, f"sim_{k}_{a56}_1001_{L56[k]}") for k in L56},
+        {r: g(J56, f"mix_{a56}_{r}_801_0.01", "S_0.5") for r in SC.MIX_R},
+        (g(J56, f"wj_{a56}_0.005"), g(J56, f"wj_{a56}_0.005", "ym")),
+        g(J56, f"wakemarch_{a56}", "S_15-30"))
+    src["r56"] = "turbmom_unify_region.json; ZPG from turbmom_unify_region.log"
     # Result 52: its log
     L = (V / "turbmom_unify_boundary.log").read_text().splitlines()
     q = {}

@@ -8,10 +8,12 @@
 ROWS is the single list of rows (flow, case, quantity, target, data source).  score() runs the existing
 solvers and returns one value per row plus pass/fail.  A model is
 
-* a name in MODELS (principle, r50, r52, r53, r54, komega);
+* a name in MODELS (principle, r50, r52, r53, r54, r56, komega);
 * a dict of options.  path="sigma" (default) passes every other key except "sim" straight to
   sigma.parallel / sigma.march / sigma.similarity, so a new rule written as an option of sigma.py is scored
-  with no change here; "sim" holds extra keywords for sigma.similarity only.  path="r52" (beta) and
+  with no change here; "sim" holds extra keywords for sigma.similarity only (a value may be a dict keyed by
+  flow, e.g. L={"plane_jet": 8.0, ...}); "inflow" (default: on for closures 'sigma' and 'carried') starts the
+  boundary layers from the DNS/LES sigma (and l) as well as u.  path="r52" (beta) and
   path="komega" select those code paths;
 * a callable fn(kind, case, cfg) -> dict | None, for code outside sigma.py.  It is called once per job, with
   the job kinds and return fields of _job() below (return None to leave the job's rows unscored).  It must
@@ -123,9 +125,11 @@ MODELS = {
     "r52": dict(path="r52", beta=0.3906038890506286),            # (c - 1) / <v_E/u_m> on the principle's ZPG march
     "r53": dict(path="sigma", closure="carried", C=0.1, alpha=0.296337, sim=_SIM_CARRIED),
     "r54": dict(path="sigma", closure="carried", C=0.1, alpha=0.286551, engulf=True, sim=_SIM_CARRIED),
+    "r56": dict(path="sigma", closure="region", lam=0.106186,
+                sim=dict(iters=400, L={"plane_jet": 8.0, "round_jet": 20.0, "plane_wake": 8.0})),
     "komega": dict(path="komega"),
 }
-LABEL = {"principle": "Principle", "r50": "Result 50", "r52": "Result 52", "r53": "Result 53", "r54": "Result 54",
+LABEL = {"principle": "Principle", "r50": "Result 50", "r52": "Result 52", "r53": "Result 53", "r54": "Result 54", "r56": "Result 56",
          "komega": "k-w 2006"}
 
 FULL = dict(par=PAR, kkh=tuple(KKH), kkh_n=1201, zpg_dx=0.02, zpg_end=4100, apg=APG, apg_dx=0.02, apg_x=APG_X,
@@ -204,12 +208,16 @@ def _parallel_profile(name):
 #   mix      -> {S}              walljet -> {S, ym}
 # ------------------------------------------------------------------------------------------------
 def _sig_kw(m):
-    return {k: v for k, v in m.items() if k not in ("path", "sim", "beta")}
+    return {k: v for k, v in m.items() if k not in ("path", "sim", "beta", "inflow")}
 
 
 def _inflow_kw(m, s0, l0):
+    """Boundary-layer inflow of the transported fields: sigma = -uv (and l = DNS mixing length for 'carried').
+    Default: on for closures that transport sigma ('sigma', 'carried'); a model may set inflow=True/False."""
     cl = m.get("closure", "sigma")
-    return {} if cl == "principle" else dict(sig0=s0, l0=l0 if cl == "carried" else None)
+    if not m.get("inflow", cl in ("sigma", "carried")):
+        return {}
+    return dict(sig0=s0, l0=l0 if cl == "carried" else None)
 
 
 def _job(m, kind, case, cfg):
@@ -283,7 +291,7 @@ def _job(m, kind, case, cfg):
             kw = dict(closure="komega", iters=cfg.get("sim_iters", 3000))
         else:
             kw = dict(_sig_kw(m), iters=cfg.get("sim_iters", 1500))
-            kw.update(m.get("sim", {}))
+            kw.update({k: (v[case] if isinstance(v, dict) else v) for k, v in m.get("sim", {}).items()})
             if "sim_iters" in cfg:
                 kw["iters"] = cfg["sim_iters"]
         r = SG.similarity(case, n=cfg["sim_n"], **kw)

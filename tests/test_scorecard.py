@@ -21,7 +21,7 @@ def test_rows():
     assert (SC.ROW["S:plane_wake"].lo, SC.ROW["S:plane_wake"].hi) == (0.060, 0.105)       # Result 55
     assert (SC.ROW["ratio:wake_jet"].lo, SC.ROW["ratio:wake_jet"].hi) == (0.55, 1.05)
     assert (SC.ROW["ratio:round_plane"].lo, SC.ROW["ratio:round_plane"].hi) == (0.82, 1.0)
-    assert set(SC.MODELS) >= {"principle", "r52", "r53", "r54", "komega"}
+    assert set(SC.MODELS) >= {"principle", "r52", "r53", "r54", "r56", "komega"}
 
 
 def test_values_and_pass():
@@ -70,10 +70,11 @@ def test_options_dict_equals_named_model():
 
 
 def test_fast_other_paths():
-    """One cheap row on each other code path: Result 52 (identity with the principle), Result 53/54, k-omega."""
+    """One cheap row on each other code path: Results 52 and 56 (identity with the principle), 53/54, k-omega."""
     cfg = dict(ONLY, par=("channel550",))
-    res = SC.score_many({m: m for m in ("principle", "r52", "r53", "r54", "komega")}, "fast", cfg=cfg)
+    res = SC.score_many({m: m for m in ("principle", "r52", "r53", "r54", "r56", "komega")}, "fast", cfg=cfg)
     v = {m: res[m]["values"]["par:channel550"][0] for m in res}
     assert v["r52"] == pytest.approx(v["principle"], abs=1e-9)
+    assert v["r56"] == pytest.approx(v["principle"], abs=1e-9)                    # Result 56: limit silent in the channel
     assert v["r53"] == pytest.approx(-1.2, abs=0.1) and v["r54"] == pytest.approx(-1.2, abs=0.1)   # Results 53/54 logs
     assert v["komega"] == pytest.approx(-0.5, abs=0.1)                                               # Result 50 log
