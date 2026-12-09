@@ -70,24 +70,30 @@ APG BOUNDARY LAYERS (Bobke et al. 2017, held out; marched from x = 347): C_f err
 
 FREE SHEAR (similarity form): spreading rate S (error outside the measured range)
 flow                    measured   principle (R18)         Result 52   R52 as declared   lam_E/W  v_E/u_m tau_o/tau_max   xi* conv/iters
-plane jet            0.100-0.110   0.1814 (  +65%)   0.1052 (   +0%)   0.2296 ( +109%)     0.124    0.318         0.911  1.00 True/88 (last S spread 1.3e-05; declared form: False/300, spread 3.8e-02)
-round jet            0.086-0.102   0.1240 (  +22%)   0.0557 (  -35%)   0.1041 (   +2%)     0.077    0.198         0.846  0.95 False/300 (last S spread 4.1e-02; declared form: False/300, spread 6.0e-02)
-plane wake           0.070-0.100   0.0696 (   -1%)   0.0663 (   -5%)   0.1427 (  +43%)     0.208    0.533         0.949  1.04 False/300 (last S spread 5.7e-06; declared form: False/300, spread 1.5e-02)
+plane jet            0.100-0.110   0.1814 (  +65%)   0.1052 (   +0%)   0.2273 ( +107%)     0.124    0.318         0.911  1.00 True/88 (last S spread 1.3e-05; declared form: False/900, spread 3.8e-02)
+round jet            0.086-0.102   0.1240 (  +22%)   0.0533 (  -38%)   0.1149 (  +13%)     0.076    0.194         0.831  1.40 False/900 (last S spread 1.7e-02; declared form: False/900, spread 1.6e-02)
+plane wake           0.070-0.100   0.0696 (   -1%)   0.0663 (   -5%)   0.1453 (  +45%)     0.208    0.533         0.949  1.04 False/900 (last S spread 5.1e-06; declared form: False/900, spread 1.0e-02)
 mixing layer r=0     0.060-0.110   0.0713 (   +0%)   0.0631 (   +0%)                    hi/lo 0.193/0.099  0.494/0.253  conv True (4394 steps)
 mixing layer r=0.6   0.060-0.110   0.0655 (   +0%)   0.0711 (   +0%)   0.1481 (  +35%)  hi/lo 0.161/0.135  0.413/0.345  conv True (4727 steps)
 mixing layer r=0.9   0.060-0.110   0.0657 (   +0%)   0.0721 (   +0%)                    hi/lo 0.152/0.146  0.388/0.373  conv True (4676 steps)
 
-WALL JET (marched; S = dy_1/2/dx, measured 0.073-0.081; y_m/y_1/2 measured 0.13-0.17; ok = momentum not growing)
-  principle dx=0.01   S 0.0990 (  +22%)  y_m/y_1/2 0.092  ok True
-  principle dx=0.005  S 0.0969 (  +20%)  y_m/y_1/2 0.094  ok True
-  r52       dx=0.01   S 0.1101 (  +36%)  y_m/y_1/2 0.086  ok True  lam_E/W 0.009  v_E/u_m 0.023
-  r52       dx=0.005  S 0.1043 (  +29%)  y_m/y_1/2 0.087  ok True  lam_E/W 0.015  v_E/u_m 0.037
+WALL JET (marched; S = dy_1/2/dx, measured 0.073-0.081; y_m/y_1/2 measured 0.13-0.17; ok = momentum not growing;
+  de = 1% front / y_1/2 at the end; ufloor = inertia floor u >= ufloor U_m in the march: 1e-6 is the march of
+  Results 18/36/41, whose start-up leaves a 2% velocity shelf out to y ~ 2e6 so that the 1% front runs off; 1e-2 removes it)
+  ufloor 1e-06 principle dx=0.01   S 0.0990 (  +22%)  y_m/y_1/2 0.092  de 51.4  ok True
+  ufloor 1e-06 principle dx=0.005  S 0.0969 (  +20%)  y_m/y_1/2 0.094  de 42.1  ok True
+  ufloor 1e-06 r52       dx=0.01   S 0.1104 (  +36%)  y_m/y_1/2 0.086  de 48.0  ok True  lam_E/W 0.009  v_E/u_m 0.022  guard active False
+  ufloor 1e-06 r52       dx=0.005  S 0.1049 (  +30%)  y_m/y_1/2 0.089  de 39.8  ok True  lam_E/W 0.014  v_E/u_m 0.035  guard active False
+  ufloor 0.01 principle dx=0.01   S 0.0714 (   -2%)  y_m/y_1/2 0.118  de 2.7  ok True
+  ufloor 0.01 principle dx=0.005  S 0.0714 (   -2%)  y_m/y_1/2 0.115  de 2.7  ok True
+  ufloor 0.01 r52       dx=0.01   S 0.0754 (   +0%)  y_m/y_1/2 0.111  de 2.3  ok True  lam_E/W 0.129  v_E/u_m 0.329  guard active False
+  ufloor 0.01 r52       dx=0.005  S 0.0651 (  -11%)  y_m/y_1/2 0.127  de 1.9  ok True  lam_E/W 0.118  v_E/u_m 0.303  guard active False
 
 RATIOS (measured: wake/plane jet 0.71-0.98; round/plane jet 0.82-1.0)
   principle (R18)  wake/plane jet 0.38   round/plane jet 0.68
-  Result 52        wake/plane jet 0.63   round/plane jet 0.53
+  Result 52        wake/plane jet 0.63   round/plane jet 0.51
 
-EDDY LENGTH SHAPE, plane jet and wake (lam = l/y_1/2): Result 52 / Result 18 at xi = 0.25, 0.5, 1, 1.5 (Result 24 measured / Result 18 in the plane jet: 0.43-0.53 core, 0.9-1.1 near the edges)
-  plane_jet   1.01  1.01  1.01  0.00   (front x01 = 1.39 y_1/2)
-  plane_wake  1.08  1.10  1.17  0.00   (front x01 = 1.48 y_1/2)
-  round_jet   0.97  0.97  0.93  0.39   (front x01 = 1.56 y_1/2)
+EDDY LENGTH SHAPE, plane jet and wake (lam = l/y_1/2): Result 52 / Result 18's form at the same front, xi = 0.05, 0.1, 0.25, 0.5, 1, 1.5 (Result 24 measured / Result 18 in the plane jet: 0.43-0.53 core, 0.9-1.1 near the edges)
+  plane_jet   0.51  0.76  1.01  1.01  1.01  0.00   (front x01 = 1.39 y_1/2)
+  plane_wake  0.48  0.73  1.08  1.10  1.17  0.00   (front x01 = 1.48 y_1/2)
+  round_jet   0.58  0.84  0.97  0.97  0.94  0.35   (front x01 = 1.55 y_1/2)
