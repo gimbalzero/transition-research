@@ -23,3 +23,10 @@ is 0.0209 at eta 0.065. The eddy viscosity -uv/(dU/dr) normalised by Uc (x-x0) a
 0.02 < eta < 0.1; this is the measured nu_t profile. Fits are valid to about eta 0.2-0.25 (paper:
 integrals reach >90% of their value by eta 0.2). Beyond that, and near eta 0 for nu_t, the ratio is
 ill-conditioned.
+
+Derived shape checks, from the LDA fits only (no model):
+- nu_t/nu_t,max against the stress fraction tau/tau_max on the outer side (eta 0.11-0.185) follows
+  (tau/tau_max)^n with n about 0.37-0.45. Result 58 found n about 0.25 in boundary layers, so the stress-fraction
+  fall-off is not universal across these two flows.
+- nu_t/(sqrt(k) r_1/2) rises only from 0.10 (axis) to 0.125 (eta 0.11-0.14) and is 0.115 at eta 0.185. A
+  sqrt(k) times region-size form is nearly flat across the jet.
