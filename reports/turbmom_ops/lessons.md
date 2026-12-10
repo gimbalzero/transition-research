@@ -74,3 +74,4 @@ Each lesson: evidence, then the change made. The parent updates this after every
 
 - 2026-12-10 (R93): two solvers for the same rule (mixing-length patch below y+ 60 versus energy equation to the wall) differ by up to 2.4 points in duct bulk velocity. A post hoc gain smaller than that is not evidence. Before trusting a cheap parent check at the 2% level, run it in the solver the blind test will use.
 - 2026-12-10 (R95): a child lost 16 min running verify_logs with more jobs than CPUs while marches were heavy; size `--jobs` to the cores each script itself uses.
+- 2026-12-10 (D27): never write a log with `2>&1`; a stderr warning line landed in the committed log and the fresh-worktree replay reported DIFF. Redirect stdout only and silence expected warnings in the script.

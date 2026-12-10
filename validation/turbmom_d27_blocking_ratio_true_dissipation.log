@@ -1,5 +1,3 @@
-/home/user/transition-research/validation/turbmom_d27_blocking_ratio_true_dissipation.py:44: RuntimeWarning: divide by zero encountered in divide
-  for lab, q in (("y/Lambda", xi), ("B", B), ("form", 0.5 * (2 * A * xi)**(1 / 3)), ("uv/k", uv / kk), ("v2/k", v2 / kk), ("uv/v2", uv / v2)):
 y/h            0.05   0.10   0.15   0.20   0.30   0.40   0.50   0.60   0.70   0.80   0.90
 channel 550
    P/eps         1.167  0.880  0.902  0.945  1.002  1.009  0.976  0.882  0.715  0.453  0.148

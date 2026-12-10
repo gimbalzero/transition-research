@@ -267,7 +267,7 @@ centre; it follows B = ½(2a·y/Λ)^(1/3) within 7% at Re_τ 2003 (empirical exp
 between D7 and D23. Next: blind check of B on pipe/boundary-layer/Couette budgets (Codex item 3) and a forward test
 with Λ's cap as the single outer length (to-wall solver; reserve as the next result once Result 96 is in).
 
-**2026-12-10, Result 96 (status table of frozen candidate K1; replay pending).** One constant set (C × 0.9 from the
+**2026-12-10, Result 96 (status table of frozen candidate K1; replay PASS).** One constant set (C × 0.9 from the
 unforced wake), equal lengths λGT, to-wall treatment. Inside its band: wake (calibration), round/plane jet ratio
 0.936, mixing-layer growth 0.0176, boundary-layer H 5/5, annulus 8/16, Couette–Poiseuille 8/21. Outside: plane jet
 0.134 (+28%), round jet 0.126 (+34%), channel and pipe 0/9 (+2.2 to +3.9%), boundary-layer C_f −5.7 → −2.0%

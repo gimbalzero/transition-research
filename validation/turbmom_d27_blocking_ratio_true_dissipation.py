@@ -41,5 +41,7 @@ if __name__ == "__main__":
             xi = yp / (CD * kk**1.5 / (uv * S)); B = (uv / kk)**2 / (C * CD)
         g = lambda q: " ".join(f"{float(np.interp(e, y, q)):6.3f}" for e in EC)
         print(f"{f_}")
-        for lab, q in (("y/Lambda", xi), ("B", B), ("form", 0.5 * (2 * A * xi)**(1 / 3)), ("uv/k", uv / kk), ("v2/k", v2 / kk), ("uv/v2", uv / v2)):
+        with np.errstate(all="ignore"):
+            rows = (("y/Lambda", xi), ("B", B), ("form", 0.5 * (2 * A * xi)**(1 / 3)), ("uv/k", uv / kk), ("v2/k", v2 / kk), ("uv/v2", uv / v2))
+        for lab, q in rows:
             print(f"   {lab:13s}" + g(q))
