@@ -1,0 +1,23 @@
+---
+name: turbmom-quick-screen
+description: Screen a candidate turbmom unification rule in minutes (data-only a-priori checks, closed-form similarity, scorecard fast mode) before committing a full research session to it. Use before launching or starting any new rule.
+---
+# Quick screen (target: under 30 min)
+
+Most negative results (Results 54, 56-59) could have been predicted by a cheap screen. Screen in this order and
+stop at the first decisive failure.
+
+1. **Data-only (a priori), minutes.** Evaluate the rule's nu_t, or eddy length, on the measured profiles, with no
+   solve. Loaders are in `validation/turbmom_unify_invariant.py` (Result 51): channel, pipe, Couette, open channel,
+   BL, APG, wall jet, plane and round jet, mixing layer, and wakes at an assumed S. Templates:
+   `validation/turbmom_region_apriori.py` (Result 56) and `turbmom_shape_apriori.py` (Result 58).
+   Look for a plateau of the rule's constant across classes. A class-to-class spread above 20% predicts failure.
+2. **Ratios first.** The discriminating rows are wake/plane jet (0.55-1.05), round/plane jet (0.82-1.0) and,
+   since Result 61, round wake/plane wake (2.6-9.4). A local mean-shear length gives wake/jet about 0.4 and round
+   wake/plane wake about 0.8 (Results 36, 58, 61). Any rule that cannot move these is dead.
+3. **Similarity solve.** `unify.symmetric(kind=...)` for plane_jet, round_jet, plane_wake and round_wake: seconds
+   to minutes each.
+4. **Scorecard fast mode.** `from turbmom.scorecard import score; score(model_dict, "fast")`. Full mode is the slow path
+   (tens of minutes or more on 4 CPUs; measure it and record it in the ledger). Use it only for the published table.
+
+Report the screen in the result file, or in the parent's notes if the idea is dropped.
