@@ -72,3 +72,5 @@ R81 (lagged pressure-gradient damping, negative): 13 min, decisive solve 43 s, p
 R79 (temporal plane jet against plane wake, undecided): 12 min, compute 1 s, digitisation 5 min the largest phase. The child's pre-screen corrected the parent's brief (the repo's plane-wake 0.189 was the W&M experiment with an assumed k shape, not MRE).
 
 R77 (blind high-Re pipe and boundary layer, negative on the pipe criterion): 46 min, compute 16.5 min of predictions plus a 16.5 min verify_logs re-run; about 10 min idle waiting on boundary-layer marches.
+
+R83 (shape-free measures and convected frame, negative): 17 min, inventory 6 min (flaky AGARD server), compute seconds.
