@@ -64,3 +64,5 @@ about 20 min, R75 17 min, R76 9 min, R78 18 min (literature only). pytest (3-4.5
 every one. All six finished within 25 min of launch with no stalls; the R78 lead was then screened by the parent in
 2 min from data R75 had just committed (a sequencing lesson: launch the literature synthesis before the data sessions
 it may feed).
+
+R80 (wall-layer velocity scale, a priori, negative): 13 min total, compute 6 s per run, pytest 4 min the longest step.
