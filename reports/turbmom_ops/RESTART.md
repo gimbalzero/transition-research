@@ -167,6 +167,8 @@ stress/√(k v²) (whole layer) are steadier than stress/k across wall flows and
 v²/k, and the dissipation length (the only place left for the jet–wake gap). Result 86 log had wall-clock timings on result
 lines; removed, re-verification running. Remote main now carries the shared Claude/Codex runbook (`reports/turbmom_ops/orchestration.md`).
 
+**2026-12-10, roles (owner decision).** The Claude parent session is research lead and integrating parent: it sets direction, confirms result numbers and merges to main. Codex works on its own branches and posts branch + SHA in Slack `#transition-research`; the repository stays the record. In progress on the Codex side: a data-only audit of D16 on `codex/turbmom-d16-alignment-audit` (spatial plane jet against the wake at the same stress location).
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about
