@@ -701,3 +701,41 @@ measurements above are. Sources to find: Bradbury & Riley (1967), Everitt & Robi
 does not fall with the normal-stress share of production (Spearman +0.09 over nine flows). The temporal mixing layers,
 with no streamwise strain at all, span 0.25–0.35 with forcing alone, so the spatial plane jet's 0.277 lies inside the
 starting-condition band. The strain idea is closed.
+
+## D18. Round against plane: one geometric factor from the pipe to the round jet (2026-12-10) — SUPPORTED post hoc; blind test owed (Result 90)
+
+**Diagnosis first.** On the measured round jet (laser data) the Result 74 relations hold almost a priori: the
+dissipation relation gives P/ε 0.77 against 0.74, and measured ν_t/(√k W) is 0.085–0.103 against 0.110 for the
+model constant at the unforced wake value (D17b). A transport coefficient 10–25% too large is enough, because the
+growth rate responds to it with a power of about 1 + 0.5/(P/ε) ≈ 1.7 (integral energy balance: S ∝ βq and
+q² ∝ β/(d − aβ), with β the transport coefficient). So the round jet's excess energy is a consequence, not a cause:
+what is needed is an eddy length about 12–15% shorter than the plane jet's at the same stress-weighted width.
+
+**Derivation.** D12's sink width, l_s = ∫|τ| s dA / ∫s² dA with s = |∇·τ|, gave the pipe R/3 against the channel's
+h/2 exactly, and D7 confirmed that the pipe needs R/3. The same operator on any stress profile, taken once with the
+axisymmetric divergence and area element and once with the planar ones, defines
+  **G = l_s(axisymmetric)/l_s(planar)**, and the rule **L = G · W**.
+Plane flows: G = 1 (Result 74 and D7 unchanged). Pipe: G = 2/3 exactly (D7's W = R/3 is G times the planar R/2).
+Round jet shape: **G = 0.876**. Round wake shape: 0.882. No constant is introduced.
+
+**Check** (`validation/turbmom_d18_round_plane_length.py`, grids 1001 and 2001 agree to 0.2%):
+
+| | Plane jet S | Round jet S, q, P/ε | Round/plane jet |
+|---|---|---|---|
+| Result 74 constant, no G | 0.175 | 0.233, 0.50, 0.54 | 1.33 |
+| Result 74 constant, with G | 0.175 | 0.165, 0.38, 0.65 | 0.94 |
+| Constant × 0.8 (D17b), with G | 0.124 | 0.113, 0.32, 0.72 | 0.91 |
+| Measured | 0.100–0.110 | 0.086–0.102, 0.30, 0.74 | 0.90 (0.78–1.02) |
+
+The round/plane jet ratio, the classic anomaly of two-equation models (they give about 1.1–1.3, measured 0.9),
+comes out at 0.91–0.94 from the factor that gives the pipe its width. The model coefficient times G (0.096 at the
+unforced constant) lies inside the measured 0.085–0.103.
+
+**What it does not do.** Both jets remain about 20% fast together (the space/time step of D17b). The round wake
+moves the wrong way (0.06–0.09 against 0.27–0.68); it stays the near-free-decay outlier of Result 64. G here comes
+from idealised profile shapes, not from the solution's own stress.
+
+**Status.** Supported, post hoc: the factor was derived for the pipe before the round jet was looked at, but this
+application was chosen after seeing the round jet's miss. Blind test (Result 90): G computed from the solution's
+own stress inside the solver, rule frozen first, then the round jet (rate, energy and ν_t profiles), the annulus of
+Result 87 (where the thin-rod side failed) and the pipe as regression.

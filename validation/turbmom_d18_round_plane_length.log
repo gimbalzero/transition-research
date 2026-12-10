@@ -1,0 +1,36 @@
+A. G = l_s(axisymmetric)/l_s(planar)
+  pipe (linear stress)            0.6667   (exact 2/3: width R/3 against h/2)
+  round_jet   (200001 points)      0.8760
+  round_wake  (200001 points)      0.8822
+  round_jet   (400001 points)      0.8761
+  round_wake  (400001 points)      0.8823
+B. Result 74 model, L = G W.  flow | grid | S  q  P/eps
+   measured: plane wake S 0.060-0.105; plane jet 0.100-0.110, q 0.29, P/eps 0.79-0.80; round jet 0.086-0.102, q 0.30, 0.74; round wake 0.27-0.68
+  C x1.0 plane_wake  G 1.0000 | 1001 | 0.0851 0.380 0.648
+  C x1.0 plane_wake  G 1.0000 | 2001 | 0.0850 0.380 0.649
+  C x1.0 plane_jet   G 1.0000 | 1001 | 0.1752 0.348 0.734
+  C x1.0 plane_jet   G 1.0000 | 2001 | 0.1751 0.348 0.735
+  C x1.0 round_jet   G 1.0000 | 1001 | 0.2334 0.499 0.541
+  C x1.0 round_jet   G 1.0000 | 2001 | 0.2330 0.498 0.543
+  C x1.0 round_jet   G 0.8761 | 1001 | 0.1653 0.384 0.646
+  C x1.0 round_jet   G 0.8761 | 2001 | 0.1651 0.384 0.648
+  C x1.0 round_wake  G 1.0000 | 1001 | 0.1461 0.710 0.284
+  C x1.0 round_wake  G 1.0000 | 2001 | 0.1449 0.705 0.288
+  C x1.0 round_wake  G 0.8823 | 1001 | 0.0933 0.490 0.426
+  C x1.0 round_wake  G 0.8823 | 2001 | 0.0929 0.488 0.429
+  C x1.0 round jet / plane jet: without G 1.331, with G 0.943   (measured 0.094/0.105 = 0.90; range 0.78-1.02)
+  C x0.8 plane_wake  G 1.0000 | 1001 | 0.0592 0.328 0.711
+  C x0.8 plane_wake  G 1.0000 | 2001 | 0.0592 0.328 0.711
+  C x0.8 plane_jet   G 1.0000 | 1001 | 0.1238 0.303 0.786
+  C x0.8 plane_jet   G 1.0000 | 2001 | 0.1238 0.303 0.786
+  C x0.8 round_jet   G 1.0000 | 1001 | 0.1557 0.399 0.632
+  C x0.8 round_jet   G 1.0000 | 2001 | 0.1555 0.399 0.633
+  C x0.8 round_jet   G 0.8761 | 1001 | 0.1130 0.316 0.717
+  C x0.8 round_jet   G 0.8761 | 2001 | 0.1129 0.316 0.718
+  C x0.8 round_wake  G 1.0000 | 1001 | 0.0872 0.507 0.412
+  C x0.8 round_wake  G 1.0000 | 2001 | 0.0868 0.505 0.415
+  C x0.8 round_wake  G 0.8823 | 1001 | 0.0599 0.383 0.531
+  C x0.8 round_wake  G 0.8823 | 2001 | 0.0598 0.382 0.533
+  C x0.8 round jet / plane jet: without G 1.256, with G 0.912   (measured 0.094/0.105 = 0.90; range 0.78-1.02)
+C. Round jet, measured nu_t/(sqrt(k) W), W = int uv dr / uv_max, at r/b = .4 .6 .8 1 1.2 1.5
+  0.0848 0.0889 0.0949 0.1007 0.1034 0.1021   (model constant: 0.1374 committed, 0.1099 at x0.8; times G = 0.0963)
