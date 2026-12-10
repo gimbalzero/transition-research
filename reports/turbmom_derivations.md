@@ -878,3 +878,13 @@ only: a mixing layer and a boundary layer need about 0.7 of their stress-weighte
 1.0; and from this test, a thin layer beside a thick one gains from sharing length while a weakly sheared layer
 loses, so the sharing must depend on the layers' stress levels, not only their sizes. The second ambiguity in my
 frozen text (which wall's distance) is noted as a lesson: state every symbol of a frozen rule.
+
+**D17b / D19: first data on the space/time step (Codex, `data/plane_jet_coflow/`).** Bradbury & Riley's plane jets in
+a moving stream (as reproduced by Gaskin & Wood 2001; digitised, reading bounds about ±15%), at excess velocity
+0.2–0.4 of the stream, grow at (U_stream/u_s) db/dx = 0.058–0.080, mean about 0.063. That is the time-like rate of a
+jet from an experiment at high Reynolds number, and it agrees with the temporal-jet simulations (0.0715) and the
+unforced wake (0.060). Measured step to the still-air jet: 0.100–0.110 over 0.063 = 1.6–1.75 (1.3–1.9 with the
+reading bounds). Model: 2.06 without and 1.84 with the normal-stress term (Result 91). The earlier "1.40–1.54" rested
+on two low-Reynolds simulations; with this the remaining gap is about 5–15%, inside the reading error. D17b's
+prediction (a continuous fall from the still-air value to the time-like value with co-flow) is consistent with the
+data; the intermediate co-flow ratios (u_s/U from 0.5 to 5) are not yet covered.
