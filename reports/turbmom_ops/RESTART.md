@@ -149,6 +149,8 @@ survivor; at most 2-3 child sessions at once.
 
 **D10 (2026-12-10): negative.** Outer length = half the mirror-doubled extent (BL gets W/2) overshoots in the forward ZPG march: C_f -10.5..-6.2% (W gives +6.6..+11.4%). BL wants ~0.7 W forward, 0.52 W a-priori; no fitted factor adopted. Open problem: the free edge and Couette. Parent verification of R86 running (scratchpad v86.out).
 
+**D11 (2026-12-10): map of what is ruled out.** Intermittency is not the cause of the BL plateau (reached where gamma ~1). W collapses channel/pipe/open channel; stress-gradient length l_g = tau_w/max|dtau/dy| collapses channel/open channel/BL and explains Couette, but not the pipe, and is ill-posed forward (runaway). Needed: a well-posed integral measure of momentum removal equal to h/2 (linear stress), R/3 (pipe), ~0.36 d99 (ZPG), infinite (Couette).
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about

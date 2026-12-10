@@ -382,3 +382,39 @@ between 0.5 W and 0.7 W; no geometric reading of W gives that without a new numb
 width gives. (5) Stress/energy is 0.22–0.34 everywhere. The single-width picture is therefore incomplete at free
 edges and in one-signed-vorticity cores; the next derivation should start from what a free edge does physically
 (entrainment velocity, intermittent interface) rather than from another definition of width.
+
+## D11. The free edge: which length sets the flat outer value? (2026-12-10) — MAP OF WHAT IS RULED OUT; one a-priori lead that is ill-posed forward
+
+**Literature first.** Documented: at equal friction Reynolds number the wake strength decreases in the order
+boundary layer, pipe, channel (Monty et al. 2009, as cited by later papers); Luchini (2017) ties the wake of
+parallel flows to the pressure gradient (Couette none, channel 1, pipe 2). The classical fix for a free edge is
+Klebanoff's intermittency factor on the outer eddy viscosity (Cebeci–Smith). No accepted derivation of the
+boundary-layer value was found; searches returned descriptions and fitted profiles, not a mechanism.
+
+**DNS table** (`validation/turbmom_d11_free_edge_scales.py`). Flat value of L_k = ν_t/(C√k), thickness d = h, R, δ99:
+
+| Flow | L_k/d | L_k / W (stress-weighted width) | L_k / l_g (wall stress / steepest stress gradient) |
+|---|---|---|---|
+| Channel 2000 | 0.45 | 0.90 | 0.45 |
+| Open channel 3009 | 0.52 | 1.04 | 0.52 |
+| Pipe 3027 | 0.35 | 1.04 | 0.69 (0.35 with the radial gradient alone) |
+| Boundary layer Re_θ 4061 | 0.32 | 0.52 | 0.44 |
+| Couette 1975 | none (keeps growing) | W finite: wrong | l_g infinite: right |
+
+1. **Intermittency is not the cause.** The boundary-layer value is reached by 0.3–0.4 δ99, where Klebanoff's factor is
+   0.98–1.00, and stays flat to 0.8 δ99 while the factor falls to 0.41.
+2. **W** (how much stress the layer holds) collapses channel, open channel and pipe but not the boundary layer or Couette.
+3. **l_g** (how steeply the stress falls) collapses channel, open channel and boundary layer at 0.44–0.52 and
+   explains Couette (no stress gradient, no cap), but not the pipe. For a straight-line stress profile W = l_g/2,
+   which is why ducts cannot tell the two apart; the boundary layer can, because its stress is flat near the wall
+   and then falls steeply. Physical reading: a region of constant stress does not limit eddy size (Couette, the
+   inner boundary layer); what limits it is where momentum is being removed.
+4. **Forward, l_g fails** (`validation/turbmom_d11_gradient_cap_forward.py`): a cap of half the peak stress over the
+   steepest outer stress gradient, computed from the solution, runs away in the ZPG march (cap shrinks to 0.01–0.03
+   δ99, C_f −50 to −94%, grid-dependent). A short length steepens the stress, which shortens the length. This is the
+   same ill-posedness Result 82 met with a vorticity-thickness cap. A pointwise maximum of a gradient cannot be the rule.
+
+**Where this leaves the search.** The lead worth keeping is point 3: the limit comes from momentum removal, not from
+stress content. To be usable it must be an integral (well-posed) measure that equals h/2 for a linear stress
+profile, R/3 in a pipe, about 0.36 δ99 in a flat-plate layer, and is unbounded in Couette. The first moment of the
+stress gradient does not do it (integration by parts gives W back). No such measure has been derived yet.

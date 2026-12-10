@@ -1,0 +1,15 @@
+flow            flat L_k/d (mean, min, max)     W/d     l_g/d    L_k/W   L_k/l_g
+channel 2000    0.451  (0.417-0.480)          0.500   1.000    0.90    0.45
+pipe 3027       0.346  (0.336-0.357)          0.333   0.500    1.04    0.69
+open ch 3009    0.521  (0.499-0.528)          0.500   1.000    1.04    0.52
+BL Re_th 4061   0.320  (0.310-0.325)          0.619   0.732    0.52    0.44
+Couette 1975    none: L_k/h = 0.18, 0.28, 0.36 at 0.5, 0.7, 0.9 h (D5)   W/d 1-2, l_g infinite
+
+boundary layer: L_k/d99 and Klebanoff intermittency 1/(1+5.5 (y/d)^6)
+   y/d99 0.2   L_k 0.242   gamma 1.000
+   y/d99 0.3   L_k 0.289   gamma 0.996
+   y/d99 0.4   L_k 0.309   gamma 0.978
+   y/d99 0.5   L_k 0.323   gamma 0.921
+   y/d99 0.6   L_k 0.322   gamma 0.796
+   y/d99 0.7   L_k 0.322   gamma 0.607
+   y/d99 0.8   L_k 0.318   gamma 0.410
