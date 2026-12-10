@@ -98,6 +98,26 @@ def main():
             n0 += ok and not k.endswith(":600")
             out(f"  {k:<22s} {c:+7.2f} {d:+7.2f} pass {'Y' if ok else 'N'}")
     out(f"principle APG x 1500-2300 rows passing on the dx 0.01/0.005 pair: {n0}/{napg}")
+    # amendment 2 (parent's numerics warning): step-converged pair dx 0.005 / 0.0025, both models, same path
+    # (sigma.march, principle closure, tau_hat = momentum-balance flux / tau_w)
+    out()
+    out("Amendment 2: dx 0.005 / 0.0025 pair (sigma path, tau_hat from the momentum-balance flux), both models")
+    cnt = {}
+    for nm in ("principle", "r73"):
+        res[nm + "_dx0025"] = vals(SC.score(models[nm], mode="full",
+                                          cfg=wall_cfg(par=(), kkh=(), zpg=False, apg_dx=0.0025)))
+    for k in keys:
+        if not k.startswith("apg:"):
+            continue
+        row = f"  {k:<22s}"
+        for nm in ("principle", "r73"):
+            c, d = res[nm + "_dx005"][k], res[nm + "_dx0025"][k]
+            conv = abs((1 + d / 100) / (1 + c / 100) - 1) < 0.02
+            ok = abs(c) <= 5 and abs(d) <= 5 and conv
+            cnt[nm] = cnt.get(nm, 0) + (ok and not k.endswith(":600"))
+            row += f" | {nm} {c:+7.2f} {d:+7.2f} {'Y' if ok else 'N'}"
+        out(row)
+    out(f"x 1500-2300 rows passing on dx 0.005/0.0025: principle {cnt['principle']}/{napg}, R73 {cnt['r73']}/{napg}")
     out(f"elapsed {time.time() - t0:.0f} s")
     Path(__file__).with_suffix(".json").write_text(json.dumps(res, indent=1))
     Path(__file__).with_suffix(".log").write_text("\n".join(LOG) + "\n")

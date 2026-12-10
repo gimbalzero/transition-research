@@ -1,6 +1,6 @@
-principle: wall rows at full-mode grids done (11 s)
-r73: wall rows at full-mode grids done (23 s)
-r73 APG at dx 0.01 done (26 s)
+principle: wall rows at full-mode grids done (13 s)
+r73: wall rows at full-mode grids done (27 s)
+r73 APG at dx 0.01 done (29 s)
 
 B_adv = 20.59. Wall rows: error % (principle -> R73).  'same' = bit-identical
   kkh:CP1:fixed             -0.07 ->    -0.07
@@ -125,4 +125,32 @@ Baseline at the same steps: principle APG error % at dx 0.01 / 0.005
   apg:m18n:2100            -0.50   +0.51 pass Y
   apg:m18n:2300            -5.97   -5.89 pass N
 principle APG x 1500-2300 rows passing on the dx 0.01/0.005 pair: 4/20
-elapsed 37 s
+
+Amendment 2: dx 0.005 / 0.0025 pair (sigma path, tau_hat from the momentum-balance flux), both models
+  apg:b1n:600            | principle  -15.47  -15.43 N | r73   -3.49   -3.46 Y
+  apg:b1n:1500           | principle   -7.73   -7.59 N | r73   -4.01   -3.91 Y
+  apg:b1n:1800           | principle   -6.22   -6.09 N | r73   -3.16   -3.07 Y
+  apg:b1n:2100           | principle   -5.59   -5.47 N | r73   -3.34   -3.26 Y
+  apg:b1n:2300           | principle   -4.97   -4.86 Y | r73   -3.55   -3.45 Y
+  apg:b2n:600            | principle  -18.05  -18.04 N | r73   -1.44   -1.29 Y
+  apg:b2n:1500           | principle   -6.27   -6.13 N | r73   +0.16   +0.35 Y
+  apg:b2n:1800           | principle   -5.36   -5.22 N | r73   -0.02   +0.21 Y
+  apg:b2n:2100           | principle   -5.40   -5.22 N | r73   -1.55   -1.41 Y
+  apg:b2n:2300           | principle   -4.38   -4.21 Y | r73   -3.83   -3.60 Y
+  apg:m13n:600           | principle  -17.50  -17.46 N | r73   -1.69   -1.60 Y
+  apg:m13n:1500          | principle   -7.14   -6.99 N | r73   -3.18   -3.02 Y
+  apg:m13n:1800          | principle   -6.88   -6.73 N | r73   -4.00   -3.86 Y
+  apg:m13n:2100          | principle   -6.18   -6.02 N | r73   -4.15   -3.97 Y
+  apg:m13n:2300          | principle   -6.89   -6.74 N | r73   -5.49   -5.45 N
+  apg:m16n:600           | principle  -19.87  -19.70 N | r73   +1.18   +1.36 Y
+  apg:m16n:1500          | principle   -4.78   -4.46 Y | r73   +2.24   +2.54 Y
+  apg:m16n:1800          | principle   -4.70   -4.46 Y | r73   +0.62   +0.92 Y
+  apg:m16n:2100          | principle   -5.06   -4.78 N | r73   -2.59   -2.32 Y
+  apg:m16n:2300          | principle   -6.07   -5.60 N | r73   -5.74   -5.75 N
+  apg:m18n:600           | principle  -19.43  -19.22 N | r73   +2.11   +2.12 Y
+  apg:m18n:1500          | principle   -0.99   -0.53 Y | r73  +12.01  +12.46 N
+  apg:m18n:1800          | principle   +0.07   +0.52 Y | r73   +7.02   +7.49 N
+  apg:m18n:2100          | principle   +0.51   +0.94 Y | r73   +4.22   +4.61 Y
+  apg:m18n:2300          | principle   -5.89   -5.57 N | r73   -7.01   -6.56 N
+x 1500-2300 rows passing on dx 0.005/0.0025: principle 7/20, R73 15/20
+elapsed 62 s
