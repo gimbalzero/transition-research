@@ -184,6 +184,7 @@ Each result lives in its own file under `reports/turbmom_results/` (`RNN.md`). N
 - [Result 92 (blind, FAIL on the decisive criterion): one outer length per turbulent region, L_o² = ½ΣT_i² (D20), in Result 87's D7-form solver. Orlandi annulus, 16 radius ratios: the thin-rod friction-ratio errors become −9.65/−0.82/+3.33% (R87: −17.71/−9.30/−4.95). The worst, −9.65%, misses the halving bar of 8.86, and r_i/gap 0.125–0.75 leave the ±5% band at +5.8 to +9.3% (R87/R90: within 3.5%). Reading B (y to the nearest wall) gives −8.41/+0.10/+4.02, PARTIAL by the letter, with the same overshoot. Channel and pipe are unchanged (0.0000 points). After the decisive number: Couette–Poiseuille 3/21 against R89's 7/21 (zero-skin-friction flows 0/7 against 3/7). Pure Couette +3.9 to +6.7%, between R89's B (+6.0 to +9.1) and A (+1.5 to +3.8).](turbmom_results/R92.md)
 - [Result 93 (blind, PARTIAL): the wake's length pair in wall-bounded cores (D23); gates 15/37 → 16/37; the duct gain does not carry to the to-wall solver](turbmom_results/R93.md)
 - [Result 94 (NOT CONFIRMED): one near-wall treatment for every flow; the boundary layer with the mixing layer's length is inside 2% at 2 of 9 stations; an 8-point Reynolds-number drift remains](turbmom_results/R94.md)
+- R95 (reserved): where the boundary-layer error settles at high Reynolds number (Re_θ to 50000). `reports/turbmom_results/R95.md`
 
 ## Next steps
 

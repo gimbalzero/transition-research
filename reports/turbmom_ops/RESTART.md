@@ -236,5 +236,5 @@ before reading anything at 2%: this is Result 94 (reserved, child running). Next
 boundary layer with the mixing layer's length is inside 2% on C_f at 2 of 9 stations; the error drifts 8 points
 over Re_θ 1000–4000 (Re_τ 360–1270), so a low-Reynolds wall-layer effect contaminates the outer-length reading.
 Ducts in that treatment want a = 1.0 with the D7 pair. The boundary-layer/duct length ratio stays near 0.65–0.7.
-Use treatment W for all future wall comparisons. Next: boundary-layer target at higher Reynolds number.
-Next free result number: 95.
+Use treatment W for all future wall comparisons. Next: boundary-layer target at higher Reynolds number = Result 95 (reserved, child running).
+Next free result number: 96.
