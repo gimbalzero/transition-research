@@ -283,3 +283,9 @@ listed in the derivation log. D28 (data): v²/k rises with y/Λ across channel, 
 Couette (0.24 at y/Λ 0.23 to 0.44 above 1; 12–24% spread per bin, 55–85% at fixed y/δ); ν_t = c′ v² k/ε holds with
 c′ 0.170–0.178 across the Re_τ 2003 channel (published v²-model result). Direction: an algebraic wall-normal share
 as a function of y/Λ; needs budgets for other flows (Codex item 3) before a forward test.
+
+**2026-12-10, D29 and Result 97 (reserved, child running).** Candidate K2: ν_t = (3/2) C Φ √k Λ with the wall-normal
+share Φ = ½/(1 + 0.175 Λ/y) (1/3 in the log layer, ½ with no wall), constants taken from wall data, nothing
+calibrated on the wake. Data basis: L_ν/Λ = 1.5 v²/k across the Re_τ 2003 channel; unforced free shear has a share
+of about ½; jets agree with the wall-derived constant and the plane wake is the outlier. Blind criterion: both jet
+spreading rates inside their bands. Next free result number: 98.

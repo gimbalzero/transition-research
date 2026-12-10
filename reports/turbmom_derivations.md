@@ -1252,3 +1252,43 @@ algebraic one in the table: the wall-normal share as a function of wall distance
 elliptic equation of the published models. It needs (a) true-dissipation budgets for the other families (Codex
 item 3), (b) a free-shear value of the share and why jets (0.52) and wakes differ, and (c) a forward test in the
 to-wall solver, before it is worth a result number.
+
+## D29. Step 2: the rule written down before testing (candidate K2) (2026-12-10) — CANDIDATE; blind test = Result 97
+
+**Literature first.** As in the literature check above: ν_t = c′ v² k/ε is Durbin's (1991) form with an elliptic
+equation for v²; a harmonic blocking length is Hunt, Spalart & Mansour (1987). What is tried here is an algebraic
+share in place of the transport equation, and its use to set the free-shear constant from wall data.
+
+**Three data facts** (D27, D28, and the free-shear ratios below from `data/plane_wake_moser1998`,
+`data/mixing_layer_rogers_moser1994`, the round-jet laser data of D16):
+1. With the true dissipation, L_ν/Λ = 1.5 × (v²/k) within 3.5% over the whole channel at Re_τ 2003 (0.48, 0.52,
+   0.56, 0.60, 0.66, 0.79 against 0.49, 0.52, 0.55, 0.59, 0.66, 0.77 at y/h 0.1 … 0.9). The 1.5 is c′/(C C_D) with
+   c′ 0.170–0.178 and the unchanged C C_D = 0.115; it is also 1/(2/3), so the transport length would equal the
+   dissipation length for isotropic turbulence. The constant drifts at low Reynolds number (c′ 0.19–0.21 at
+   Re_τ 950), so this is a high-Reynolds statement, and the "isotropic" reading is suggestive, not shown.
+2. In unforced free shear the wall-normal share at the stress peak is 0.50 (plane wake DNS), 0.47–0.56 (mixing
+   layer DNS), 0.52 (round jet): about ½. Two-dimensional forcing raises it to 0.85–1.0 without raising the stress
+   (stress/k stays 0.31–0.36), so above about ½ extra wall-normal energy is roller motion that does not transport.
+3. Fact 1 with a share of ½ gives L_ν = 0.75 Λ in free shear, against 1.0 Λ in Result 74, which was calibrated on
+   the plane wake. Measured stress/k says the same: with P/ε ≈ 0.9 at the stress peak the round jet has
+   L_ν/Λ ≈ 0.74 and the plane wake ≈ 1.26. **The jets agree with the wall-derived constant; the plane wake is the
+   outlier, and Result 74 was calibrated on the outlier.** That is the same conflict Result 96 found from the other
+   side (the wake calibration over-predicts both jets by about 30% and pulls wall flows the wrong way).
+
+**Candidate K2 (frozen).**
+- ν_t = (3/2) C Φ √k Λ,  ε = C_D k^1.5/Λ,  C = 0.1374, C_D = 0.8371, σ_k = 1 (unchanged values; nothing is
+  calibrated on the wake any more).
+- Wall-normal share Φ = Φ_∞ / (1 + ξ_h Λ/y), y the wall distance; Φ_∞ = ½ (fact 2); ξ_h = 0.175, fixed by requiring
+  Φ = 1/3 in the log layer, which reproduces D7's log layer exactly (transport/dissipation ratio ½, k+ 4.17,
+  Λ = 2.86 y). With no wall, Φ = Φ_∞ and ν_t = 0.75 C √k Λ.
+- The form of Φ is empirical (it follows the D28 table within about 8%: 0.35, 0.39, 0.41, 0.44 at y/Λ 0.52, 0.72,
+  1.0, 1.44 against 0.36, 0.39, 0.44, 0.44–0.51; Couette 0.28 against 0.24). It is a measured curve standing in for
+  a derivation that does not exist yet.
+- The outer cap of Λ is NOT settled by K2 (ducts about 1.5 W a priori, boundary layer about 0.8 T, wake T): the
+  outer-length question of D22–D26 stays open and is measured, not asserted, in Result 97.
+
+**Prediction recorded before any run** (scaling Result 91/D19's combined check at C × 0.8 by (0.75/0.8)^1.7):
+plane jet about 0.101 (band 0.100–0.110), round jet about 0.094 (0.086–0.102), mixing layer about 0.0135 with the
+0.707 T length (0.014–0.022), plane wake about 0.053 (0.060–0.105: below the band). If the jets land inside their
+bands with a constant taken from the channel, the wall/free conflict of Result 96 is resolved for jets and moved
+onto the plane wake, where the missing ingredient would be the two-dimensional large-scale motion.
