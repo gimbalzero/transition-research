@@ -1,0 +1,47 @@
+AXISYMMETRIC WAKE DISCRIMINATOR (Johansson, George & Gourlay 2003: S = (U_inf/u0) dr_1/2/dx 0.27-0.68; round/plane wake 2.6-9.4; u'max/u0 0.5-1.2 with round/plane intensity > 1.5)
+'unbound' = no bounded similarity solution (S runs to the solver's bracket, 50); * = stop test not met and drift >= 1%
+
+SIMILARITY FORM
+closure                  plane n1001    n2001 round n1001    n2001 round/plane  ok(pw,rw)  iters/drift(rw n2001)
+Principle (R18, local)       0.0695   0.0695     0.0381   0.0381       0.549  True ,True   110/5.2e+00
+Result 50 (sigma)            0.0610   0.0605     0.0381   0.0379       0.626  True ,True   110/5.3e+00
+Result 53 (carried l)        0.0483*   0.0436*     0.0510*   0.0453*         nan  False,False  4000/1.6e-02
+Result 54 (engulf)           1.2063*   0.2307*     0.3305*   0.3197*         nan  False,False  4000/6.1e+00
+k-omega 2006                 0.1103   0.1103    unbound  unbound         nan  True ,False  174/1.0e+00
+Spalart-Allmaras             0.3108*   0.2339*    unbound  unbound         nan  False,False  4000/7.2e-01
+H-sigma lam 7.36           0.0468   0.0467      0.0402   0.0401       0.859  converged on both h: True   (h 0.001, 0.0005)
+H-sigma lam 1              0.0597               0.0370                0.619  converged on both h: False   (h 0.001)
+H-sigma lam 9.61           0.0438               0.0393                0.898  converged on both h: False   (h 0.001)
+
+PHYSICAL MARCH (scorecard wake cross-check; deficit 0.1 f0 at y_1/2 = 1). Plane: S over y_1/2 15-30 at dx 0.01 / 0.005. Round: S over r_1/2 4-8 (declared) at dx 0.02 / 0.01, and per doubling 2-4 / 4-8 / 8-16 / 16-32 (finest dx)
+closure                  plane dx.01   dx.005 round dx.02    dx.01      spread 4-8 round/plane   S per doubling of r_1/2
+Principle (R18, local)        0.0684   0.0684      0.0379   0.0379  0.0376-0.0385       0.554   0.0394 / 0.0379 / 0.0378 / 0.0378
+Result 50 (sigma)             0.0573   0.0573      0.0363   0.0363  0.0360-0.0372       0.633   0.0374 / 0.0363 / 0.0362 / 0.0362
+Result 53 (carried l)         0.0566   0.0566      0.0594   0.0594  0.0075-0.3701       1.050   0.0559 / 0.0594 / 0.0592 / 0.0588
+Result 54 (engulf)            0.1276   0.1277      0.1698   0.1698  0.1556-0.1874       1.330   0.1451 / 0.1698 / 0.1755 / 0.1837
+k-omega 2006                  0.0370   0.0370      0.0420   0.0420  0.0386-0.0468       1.135   0.0426 / 0.0420 / 0.0375 / 0.0381
+Spalart-Allmaras              0.1189   0.1190      0.1637   0.1638  0.1432-0.1770       1.377   0.1269 / 0.1638 / 0.1945 / 0.2204
+
+INTENSITY u'/u0 = 0.9 sqrt(k), k = sigma/0.3 (sigma closures, H-sigma) or k (k-omega): axis / max (data: round wake 1.0-1.2 disk, ~0.5-0.6 DNS; plane wake 0.3-0.4)
+  Result 50 (sigma)        similarity plane   0.155/0.304 round   0.000/0.241   march plane   0.149/0.296 round (r_1/2 32)   0.000/0.235
+  Result 53 (carried l)    similarity plane   0.202/0.287 round   0.312/0.312   march plane   0.224/0.431 round (r_1/2 32)   0.356/0.559
+  Result 54 (engulf)       similarity plane   0.589/0.669 round   1.063/3.358   march plane   0.325/0.463 round (r_1/2 32)   0.683/0.683
+  k-omega 2006             similarity plane   0.419/0.444 round           n/a   march plane   0.191/0.235 round (r_1/2 32)   0.248/0.757
+  H-sigma lam 7.36         similarity plane 0.000/0.337 round 0.000/0.367
+
+DEFICIT SHAPE at matched half-width vs JGG eq. C7 (similarity, finest grid; f at xi 0.5/1/1.5/2/2.5)
+  data (C7)                0.867 0.500 0.072 0.000 0.000
+  Principle (R18, local)   0.770 0.500 0.202 0.000 0.000   max |df| 0.135
+  Result 50 (sigma)        0.784 0.500 0.141 0.000 0.000   max |df| 0.094
+  Result 53 (carried l)    0.964 0.500 0.000 0.000 0.000   max |df| 0.478
+  Result 54 (engulf)       0.895 0.500 0.000 0.000 0.000   max |df| 0.185
+  H-sigma lam 7.36         0.851 0.500 0.000 0.000 0.000   max |df| 0.219
+
+VERDICT PER CLOSURE (primary method by the declared rule: similarity if converged on both grids, else march)
+  Principle (R18, local)   similarity S_rw 0.0381  round/plane 0.549   d1 False  d2 False  direction False
+  Result 50 (sigma)        similarity S_rw 0.0379  round/plane 0.626   d1 False  d2 False  direction False
+  Result 53 (carried l)    march      S_rw 0.0594  round/plane 1.050   d1 False  d2 False  direction True
+  Result 54 (engulf)       march      S_rw 0.1698  round/plane 1.330   d1 False  d2 False  direction True
+  k-omega 2006             march      S_rw 0.0420  round/plane 1.135   d1 False  d2 False  direction True
+  Spalart-Allmaras         march      S_rw 0.1638  round/plane 1.377   d1 False  d2 False  direction True
+  H-sigma lam 7.36         similarity S_rw 0.0401  round/plane 0.859   d1 False  d2 False  direction False
