@@ -47,3 +47,19 @@ caught even for older results.
 | 86 | turbmom_selfsimilar_r86 | PASS (results) | 2026-12-10 | parent | fresh worktree at 12c3d56, pinned env: every result line identical; the only 4 differing lines were job-completion progress lines in a different order. Progress lines then removed from the log (script prints them only); not re-run after that edit. |
 | 90 | turbmom_r90_jets, r90_selfG, r90_wall, d18_round_plane_length; pytest 109 passed, 1 skipped | PASS | 2026-12-10 | parent | fresh worktree at e44a33e, pinned env (python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0), `--jobs 3` |
 | 91 | turbmom_r91_check, r91_normal_stress, r90_jets, d20_rms_layers; pytest 113 passed, 1 skipped | PASS | 2026-12-10 | parent | fresh worktree at c8ad6af, pinned env (python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0), `--jobs 3` |
+
+## Independent derivation replay (Codex, 2026-12-10)
+
+Fresh worktree at `bc29a06` (research files from `5f27208`).
+Verifier ENV: Python 3.12.14, NumPy 2.5.3, SciPy 1.18.1, SymPy 1.14.0.
+Replayed with `tools/verify_logs.py --jobs 3`.
+
+| Derivation | Validation script | Replay |
+|---|---|---|
+| D10 | `validation/turbmom_d10_half_extent.py` | PASS |
+| D11 | `validation/turbmom_d11_free_edge_scales.py` | PASS |
+| D11 | `validation/turbmom_d11_gradient_cap_forward.py` | PASS |
+| D12 | `validation/turbmom_d12_sink_width_apriori.py` | PASS |
+| D12 | `validation/turbmom_d12_sink_width_forward.py` | PASS |
+| D15 | `validation/turbmom_d15_production_fraction_closure.py` | PASS |
+| Suite | `python -m pytest -q` | PASS (106 passed, 1 skipped) |
