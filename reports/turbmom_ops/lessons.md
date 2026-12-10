@@ -67,3 +67,4 @@ Each lesson: evidence, then the change made. The parent updates this after every
 26. Mark calibration rows as fits in every table, and note when a design choice was made after looking at a "held-out" flow.
 - Literature first (owner, 2026-12-10): before a derivation or a session on a question, search whether the answer is already published; D3b (v' as transport velocity) repeated what Result 66 and the v2-f literature already cover.
 - Verification in parallel (owner, 2026-12-10): `tools/verify_logs.py --jobs N` runs each script in its own temporary worktree, so logs and figures cannot collide; start pytest alongside it. Serial verification was the longest step of most sessions (R77 16 min, R84 26 min, infra 108 min).
+- Never print run times or dates on result lines of a validation script: verify_logs compares the log text and will fail (R88 lost 3 min). Print timings to stderr.

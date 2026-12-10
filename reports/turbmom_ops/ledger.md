@@ -79,5 +79,6 @@ Infra session (held-out module, row cache, converged mixing-layer mode): 205 wor
 
 R85 (blind test of the excursion scaling, inconclusive): 20 min, compute 1 s, data search and figure reading 8 min.
 R87 (held-out annulus test of the D5 width, negative): about 10 min by the child's clock, compute 1 min; verify_logs --jobs 3 16 s with pytest (173 s) alongside. A coding error in the cylindrical stress integral was caught and disclosed; a unit test now covers it.
+R88 (D7 rule in a ZPG boundary layer, negative): 16 min, compute 1.5 min, verify 1.5 min with pytest (3.3 min) alongside; 3 min rework because run times printed inside result lines broke verify_logs (lesson: never print timings on result lines).
 
 R84 (outer length with edge fall-off, negative as committed): 63 min wall; screen 21 min (14 of it a lambda bisection, a secant would take 3), decisive 5 min, verify_logs 26 min.

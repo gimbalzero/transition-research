@@ -345,3 +345,8 @@ budget is solved (the a-priori D8 comparison used the DNS energy, not the model'
 the stress–energy bound ν_t ≤ a1 k / shear. A quick duct check: a bound at 0.30 never acts in channel, pipe or open
 channel (D7 results unchanged to 0.01 point); a bound set exactly at the log-layer value 0.24 makes the duct solve
 ill-conditioned and is not usable as such. Result 88 runs the boundary-layer test.
+
+**D9 outcome (Result 88, same day).** The forward test refutes the reading above. With the energy equation solved
+including advection, the model's energy and stress/energy match the DNS within 6%, yet the outer shear is 25–35% low
+and drag is 7–11% high. So the energy budget does not set the extra shear; the outer length really is about half the
+duct's at a free edge. The stress–energy tie (0.22–0.34 everywhere) stands as an observation; it is not a closure.
