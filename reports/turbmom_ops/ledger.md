@@ -15,6 +15,7 @@ from each session's measured run report.
 | 58 shape law | 4.0 | a-priori sweeps | usage-limit stalls | negative |
 | 59 front + length limit | ~5 (shared session with 54) | APG marches | renumbered | negative |
 | 60 entrainment + region W | 4.6 | full scorecard, mixing-layer grid | usage-limit stall; went idle with a harness run "in progress" | mixed |
+| 63 region-uniform nu_t | 4.1 wall (66 min active) | validation 9.4 min, verify 9.9, pytest 3.6 | usage-limit stall 179 min (03:32-06:31); first run lost in a worker restart and re-run (9.4 min); full scorecard skipped on the committed screen | negative (screen confirmed to 3-4 digits) |
 | 61 D2 + D3 | 1.03 (reconstructed run report) | main script 29 min + full scorecard 21 min, run together on 4 cores (8 processes) | 19 min idle while jobs ran; 24-min Picard-cycle diagnostic mostly discarded; verify_logs 50 min | mixed; best scorecard |
 
 Parent-side costs measured:

@@ -45,3 +45,6 @@ Each lesson: evidence, then the change made. The parent updates this after every
     - the decisive number must be converged before stopping, and a screened negative needs a solved confirmation;
     - data READMEs are the source of truth for targets;
     - a regression re-verify after every three merges.
+17. **The closed-form screen predicted the full solve to 3-4 digits** (Result 63). Change: for closed-form-screenable
+    rules, a screen plus a 2-grid similarity check is the full result when the screen fails. No scorecard, no
+    extra rows. Active work for such a result is about 1 h. The stall cost (179 min) was nearly 3x the work.
