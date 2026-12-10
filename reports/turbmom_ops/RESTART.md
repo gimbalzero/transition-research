@@ -169,6 +169,8 @@ lines; removed, re-verification running. Remote main now carries the shared Clau
 
 **2026-12-10, roles (owner decision).** The Claude parent session is research lead and integrating parent: it sets direction, confirms result numbers and merges to main. Codex works on its own branches and posts branch + SHA in Slack `#transition-research`; the repository stays the record. In progress on the Codex side: a data-only audit of D16 on `codex/turbmom-d16-alignment-audit` (spatial plane jet against the wake at the same stress location).
 
+**2026-12-10, D16 audit merged (Codex, PR #8).** Spatial plane jet stress/k 0.277 against spatial wake 0.361: D16's claim is narrowed, stress/energy and dissipation length both remain in play; lead: spatially developing jets are lower than temporal ones (streamwise strain). Owner: both runtimes may freely use child/cloud sessions, workflows and subagents.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about

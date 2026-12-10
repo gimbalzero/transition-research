@@ -620,3 +620,13 @@ condition) is the best any such rule can do. The targets there are bands, not nu
 without a constant change. Not yet a rule: it needs v²/k, which a k–L model does not carry. Next on paper (D17):
 (a) what sets v²/k (0.23 Couette, 0.30–0.36 walls at 0.1δ, 0.5 jets) from quantities the model has;
 (b) the dissipation length, now the only place left for the jet–wake gap.
+
+**D16 audit outcome (Codex, same day; `reports/turbmom_ops/d16_alignment_audit.md`).** With spatial and temporal
+flows kept apart: spatial plane jet (Gutmark & Wygnanski) stress/k = 0.277 at the stress peak, spatial round jet
+0.263, temporal plane jets 0.30–0.32; plane wake 0.36 spatial (0.33–0.39 reading bounds), 0.31–0.36 temporal. So
+D16's "the gap is not in stress/energy" holds only for the temporal jets. In the spatial pair the jet is 23% lower
+(0.59 when squared), smaller than D15's factor but not zero. **Revised statement:** both the stress/energy ratio and
+the dissipation length remain in play. New lead: the jets that develop in space (which have strain along the stream)
+sit at 0.26–0.28, the jets and wakes that develop in time or have negligible streamwise strain sit at 0.30–0.36.
+That is the direction the streamwise-strain idea of D15 predicts; one experiment against two simulations, so a lead
+only.

@@ -42,3 +42,4 @@ caught even for older results.
 | 87 (corrected final) | turbmom_r87_width, tests/test_klwidth.py | PASS | 2026-12-10 | parent | fresh worktree at a6147c6, pinned env; replaces the R87 entry above (numbers changed after the child's damping correction) |
 | 88 | turbmom_r88_bl_march, tests/test_r88_klbl.py | PASS | 2026-12-10 | parent | fresh worktree at b5a89e7, pinned env, `--jobs 3` |
 | 89 | turbmom_r89_step1, kkh, zsf, corenflos, zhang, exponents, diag_lk | PASS | 2026-12-10 | parent | fresh worktree at 8b28f21, pinned env, `--jobs 2` |
+| D16 + D16 audit | `turbmom_d16_stress_ratios.py`, `turbmom_d16_alignment_audit.py` (data only; working tree at merge of d646cba) | PASS | 2026-12-10 | parent | python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0 |
