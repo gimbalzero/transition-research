@@ -221,6 +221,8 @@ def main():
     d = rowsB["plane wake"]
     emit(f"{'plane wake (G)':16s} {d['eps_over_P']:6.3f} {d['v2k_int']:6.3f} {d['a1_int']:6.3f} {d['B_int']:6.3f} "
          f"{d['Cmu_int']:7.4f} {d['Cv_int']:7.4f}   (Gaussian-1.6L k shape bracket)")
+    pk = wm_peaks()
+    emit("W&M peaks, mean of x/theta > 400 stations: " + ", ".join(f"{q} {pk[q]:.4f}" for q in ("u2", "v2", "w2", "uv", "k")))
     m = rows["mixing layer"]
     emit(f"mixing layer budget: P {m['P']:.5f}, advection {m['A']:.5f}, delta_m/xi-unit {m['delta_m_xi']:.4f} "
          f"(r = {R_BM}, U2/U1 = {LAM})")
