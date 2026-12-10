@@ -236,6 +236,8 @@ def analyse(mode, data, ref, kc):
     for kk in ("phi_int", "a1_int", "Lnu_W"):
         vals = {wb: float(np.mean([s[kk] for s in res[(0.15, 800, wb)] if s["xb"] in SELFSIM])) for wb in WBRACKET}
         emit(f"  {kk:8s} " + "  ".join(f"{wb} {v:.4f} ({v/R[kk]:.3f} x jet)" for wb, v in vals.items()))
+        for wb in WBRACKET:
+            emit(f"    {wb:8s} stations/jet: " + ", ".join(f"{s['xb']:.0f}: {s[kk]/R[kk]:.3f}" for s in res[(0.15, 800, wb)]))
 
     emit("\n== Profiles across the junction (w = 0.15), medians in y/y_m bins over x/b 70-200 ==")
     bins = [(0.0, 0.2), (0.2, 0.4), (0.4, 0.6), (0.6, 0.8), (0.8, 1.0), (1.0, 1.3), (1.3, 2.0), (2.0, 3.0),
