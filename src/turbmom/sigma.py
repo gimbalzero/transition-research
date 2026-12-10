@@ -1105,7 +1105,7 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
     m = xi.copy() if j else np.ones(n)
     xe = xe0
     N = np.maximum(k_["kappa"] * H(xe + xi, np.maximum(xe - xi, 0)) * 0.3, 1e-6)
-    Sig = None; K = W = None; S_old = None; conv = False; Shist = []; Lc = None
+    Sig = None; K = W = None; S_old = None; conv = False; Shist = []; Lc = None; Ghist = []
     zero = np.zeros(n)
     for it in range(iters):
         # S such that f(1) = 1/2 (f(1) decreases with S)
@@ -1213,6 +1213,11 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
             Ck, CDk, sk = kl["C"], kl["CD"], kl.get("sk", 1.0)
             qk = kl.get("q")
             Wd = float(np.trapezoid(np.abs(w), xi)) / max(float(np.max(np.abs(w))), 1e-300)
+            if kl.get("G") == "self" and j:
+                # Result 90 (option, off by default): L = G W, G = l_s(axisym)/l_s(planar) of the current stress
+                Gk = geom_factor(xi, w)
+                Wd = Gk * Wd
+                Ghist.append(Gk)
             if K is None:
                 K = np.maximum((Lam * fp) ** 2 / 0.3, Kinf)
                 if qk is not None:
@@ -1294,7 +1299,23 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
         out.update(Nt=K)
     if closure == "kl":
         out.update(K=K, W=Wd, fp=fp, w=w, a=a, b=b)
+        if Ghist:
+            gl = np.array(Ghist[-200:])
+            out.update(G=Ghist[-1], G_last_min=float(gl.min()), G_last_max=float(gl.max()))
     return out
+
+
+def geom_factor(r, tau):
+    """Result 90 / D18: G = l_s(axisymmetric)/l_s(planar), l_s = int|tau| s dA / int s^2 dA, s = |div tau|
+    (axisymmetric s = |(1/r) d(r tau)/dr|, dA = r dr; planar s = |d tau/dr|, dA = dr).  The axis point has weight
+    r dr = 0, so its axisymmetric integrand is set to its exact value 0 (1/r is not evaluated there)."""
+    sp = np.abs(np.gradient(tau, r))
+    sa = np.zeros_like(r)
+    nz = r > 0
+    sa[nz] = np.abs(np.gradient(r * tau, r)[nz] / r[nz])
+    la = np.trapezoid(r * np.abs(tau) * sa, r) / np.trapezoid(r * sa * sa, r)
+    lp = np.trapezoid(np.abs(tau) * sp, r) / np.trapezoid(sp * sp, r)
+    return float(la / lp)
 
 
 def mixing_layer_kl(kl, r=0.6, n=2401, L=None, iters=200000, tol=1e-9, Kinf=1e-8, dt_fac=0.5, verbose=False):

@@ -1,0 +1,25 @@
+RESULT 90: Result 74 k-width closure with L = G W, G from the solution's own stress at every iteration
+constants C 0.1374 C_D 0.8371 sigma_k 1.0; domains {'plane_jet': 8.0, 'round_jet': 20.0}; iters 3000 inner 100 tol 1e-10
+measured: plane jet S 0.100-0.110 (q 0.29, P/eps 0.79-0.80); round jet S 0.086-0.102 (q 0.30, P/eps 0.74); ratio 0.094/0.105 = 0.90, pass band 0.78-1.02
+
+C factor flow           n        S  conv iters    S last min/max       G  G last min/max  G post       W       L      q  P/eps
+x1.0     plane_jet   1001  0.17516  True    41  0.17516/ 0.17516  1.0000  1.0000/ 1.0000  1.0000  1.2149  1.2149  0.348  0.734
+x1.0     plane_jet   2001  0.17508  True    42  0.17508/ 0.17508  1.0000  1.0000/ 1.0000  1.0000  1.2145  1.2145  0.348  0.735
+x1.0     round_jet   1001  0.17070  True    44  0.17070/ 0.17070  0.8875  0.8812/ 0.8875  0.8875  1.1798  1.0470  0.393  0.637
+x1.0     round_jet   2001  0.17016  True    43  0.17016/ 0.17016  0.8868  0.8784/ 0.8868  0.8868  1.1793  1.0458  0.392  0.639
+x0.8     plane_jet   1001  0.12383  True    41  0.12383/ 0.12383  1.0000  1.0000/ 1.0000  1.0000  1.2279  1.2279  0.303  0.786
+x0.8     plane_jet   2001  0.12379  True    41  0.12379/ 0.12379  1.0000  1.0000/ 1.0000  1.0000  1.2276  1.2276  0.303  0.786
+x0.8     round_jet   1001  0.11704  True    42  0.11704/ 0.11704  0.8894  0.8812/ 0.8894  0.8894  1.1916  1.0598  0.324  0.708
+x0.8     round_jet   2001  0.11672  True    47  0.11672/ 0.11672  0.8886  0.8782/ 0.8887  0.8886  1.1912  1.0585  0.323  0.710
+x1.0     round_jet   4001  0.16996  True    49  0.16996/ 0.16996  0.8866  0.8750/ 0.8866  0.8866  1.1790  1.0453  0.392  0.640
+
+DECISIVE (committed constants):
+  round/plane jet S: n1001 0.9745  n2001 0.9719  (change -0.27%)
+  max grid change of S 0.31%, of G 0.08%; all converged True
+  round jet n4001: S 0.16996 G 0.8866 (change from n2001: S -0.12%, G -0.02%)
+  well-posed (converged, grids within 2%): True
+  ratio 0.9719 in 0.78-1.02: True
+  VERDICT: PASS
+information only, not blind (C x 0.8):
+  round/plane jet S: n1001 0.9452  n2001 0.9429  (change -0.23%)
+  max grid change of S 0.27%, of G 0.08%; all converged True
