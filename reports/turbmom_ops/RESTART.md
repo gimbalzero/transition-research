@@ -175,6 +175,8 @@ lines; removed, re-verification running. Remote main now carries the shared Clau
 
 **2026-12-10, D18 and Result 90 launch.** D18 (post hoc): L = G·W with G = l_s(axisymmetric)/l_s(planar) (pipe 2/3 exactly, round-jet shape 0.876) gives round/plane jet 0.91–0.94 against measured 0.90 (Result 74: 1.33). Blind test Result 90 running (child session_017M8mhsDyXCoytadV4WVbnp, branch `research/turbmom-r90`, reserved at df51afc): G from the solution's own stress; criterion round/plane jet 0.78–1.02. Still open: both jets ~20% fast together (space/time step), round wake.
 
+**2026-12-10, D19 and Result 91 launch.** Result 90 decisive PASS reported by the child (self-consistent G 0.887, round/plane jet 0.97; not yet merged/verified). D19: the R74 model at constant x0.9 matches the temporal plane jet (S, q, P/ε) and is wrong only in the step to space (2.08 vs measured 1.40–1.83); one exact omission found, the normal-stress term of the momentum equation (estimate: step → ~1.7). Result 91 running (child session_017M8mhrRfTXWBxCKhg4nfqy, branch `research/turbmom-r91`, reserved at 36bf4cf): criterion plane jet/plane wake ≤ 1.83. Dropped on paper: length lag, length ∝ l_s (mixing layer off by 2).
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about
