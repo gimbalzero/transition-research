@@ -55,3 +55,9 @@ Each lesson: evidence, then the change made. The parent updates this after every
 20. **The findings file conflicts like the plan index did** (Results 62 and 64 each appended a bullet). Change:
     sessions put "Findings bullet: ..." at the top of RNN.md, and the parent adds it.
 21. The parent's local `main` can be stale (it was at an old PR merge). Before merging a child, run `git fetch origin main && git checkout -B main origin/main`; check the merge diff touches only the child's files.
+22. Usage cost is driven by context size times turns, and by cache re-writes after long stalls. Per-session cost
+   (from archive metadata, 2026-12-10): R60 $14.2 (context 335k), R63 $10.5 (326k), R64 $6.5 (266k), R67 $4.3
+   (194k), R66 $4.0 (203k), R65 $2.3 (154k). R67 wrote 382k cache tokens for 14 min of work because it woke after
+   a 5 h stall with an expired cache. Rules: keep children short (data-first, one question); archive every child as
+   soon as its work is merged (finished sessions wake after stalls and re-write their caches); restart at most two
+   sessions at once after a usage-limit reset; never more than 2 research + 1 infra children.

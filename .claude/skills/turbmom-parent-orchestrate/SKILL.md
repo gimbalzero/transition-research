@@ -11,7 +11,7 @@ description: For the parent (orchestrating) session - launching research child s
   "You are a research session ... Load the `turbmom-run-result` skill and follow it. Read RNN.md (the files that
   matter). CONTEXT: <what the last result established, with numbers>. TASK: Result NN: <rule or idea>, <the declared
   diagnostics>, <the required held-out tests>. Report to session <parent id>."
-- Run two or three children in parallel on independent questions. Usage limits are shared across the account, so
+- Run at most two research children (+1 infra) in parallel. Archive each child (archive_session) as soon as its work is merged: finished sessions wake after stalls and re-write their caches. Usage limits are shared across the account, so
   more children stall each other.
 - Screen ideas yourself first (`turbmom-quick-screen`). Do not launch a session for a rule that fails a data-only
   screen.
