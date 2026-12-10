@@ -66,3 +66,5 @@ every one. All six finished within 25 min of launch with no stalls; the R78 lead
 it may feed).
 
 R80 (wall-layer velocity scale, a priori, negative): 13 min total, compute 6 s per run, pytest 4 min the longest step.
+
+R81 (lagged pressure-gradient damping, negative): 13 min, decisive solve 43 s, pytest 3.5 min. Lesson from the child: an a-priori screen that ranks by near-wall l only should also carry an outer-band metric.
