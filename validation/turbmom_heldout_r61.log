@@ -1,0 +1,41 @@
+HELD-OUT SOLVES: S on g1/g2 (g1 = ODE max step 2e-3 / 6000 samples, g2 = 1e-3 / 12000)
+  plane wake  g1 0.0663*  g2 0.0662  (finest two -1.0e-03; agree within 2%)  err +0%
+    g1: stop test not met after 900 iterations; last 10 iterates S 0.06630 to 0.06630 (spread 5.1e-06)
+  round jet   g1 0.0855*  g2 0.0855*  (finest two -2.5e-05; agree within 2%)  err -1%
+    g1: stop test not met after 900 iterations; last 10 iterates S 0.08554 to 0.08664 (spread 1.3e-02)
+    g2: stop test not met after 900 iterations; last 10 iterates S 0.08554 to 0.08663 (spread 1.3e-02)
+  round wake  g1 0.0522  g2 0.0521  (finest two -1.1e-03; agree within 2%)  err -81%
+
+HELD-OUT (a): ROUND JET PROFILES vs Hussein, Capp & George 1994 LDA (eta = r/(x - x0))
+  eta            0.025   0.050   0.075   0.100   0.125   0.150   0.200
+  U/Uc data      0.941   0.794   0.620   0.462   0.331   0.222   0.071
+  U/Uc own       0.840   0.703   0.562   0.412   0.245   0.000   0.000   (S used 0.0855; max |dU/Uc| eta<=0.2: 0.242)
+  U/Uc matched   0.852   0.728   0.600   0.467   0.324   0.135   0.000   (S used 0.0940; max |dU/Uc| eta<=0.2: 0.184)
+  -uv/Uc^2 at eta 0.02/0.04/0.065/0.08/0.10/0.15:  data 0.0104 0.0179 0.0209 0.0198 0.0166 0.0082
+     own     0.0078 0.0126 0.0149 0.0146 0.0125 0.0000   peak 0.0149 at eta 0.068 (data 0.0209 at 0.065; -29%, eta +5%)
+     matched 0.0079 0.0131 0.0161 0.0163 0.0150 0.0046   peak 0.0164 at eta 0.075 (data 0.0209 at 0.065; -22%, eta +16%)
+  nu_t/(Uc(x-x0)) at eta 0.02/0.04/0.06/0.08/0.10:  data 0.00282 0.00288 0.00296 0.00299 0.00289
+     own     0.00150 0.00232 0.00264 0.00252 0.00203   mean eta 0.02-0.10 0.00231 (data 0.00292; -21%)
+     matched 0.00154 0.00243 0.00285 0.00287 0.00252   mean eta 0.02-0.10 0.00254 (data 0.00292; -13%)
+  a1 (U/Uc within 0.05, matched): False   a2 (peak within 15%, eta within 20%, own S): False   a3 (nu_t mean within 20%, own S): False
+
+HELD-OUT (b): PLANE WAKE vs Moser, Rogers & Ewing 1998 and Wygnanski et al. 1986
+  peak -uv/(U0^2 beta) = 0.257 at y/b = 0.437 (data 0.24-0.26 at ~0.45): b1 True
+  S = 0.0662; Wygnanski unforced generators 0.072-0.103 (strip 0.072 ... airfoil 0.103); Moser DNS 0.060 unforced / 0.105 weakly forced: b2 False
+
+HELD-OUT (c): MIXING LAYER momentum-thickness growth r_m = (Uc/dU) d delta_m/dx = S delta_m/(y09 - y01) vs Rogers & Moser 1994 (0.014 DNS; 0.014-0.022 experiments)
+  r=0   n1201: r_m 0.0133  n2401: r_m 0.0114  n4801: r_m 0.0104   delta_m/(y09-y01) 0.211  delta_w/delta_m 1.87 (DNS 4.8, erf 4.44)
+  r=0.6 n1201: r_m 0.0149  n2401: r_m 0.0129  n4801: r_m 0.0118   delta_m/(y09-y01) 0.211  delta_w/delta_m 2.27 (DNS 4.8, erf 4.44)
+  r=0.9 n1201: r_m 0.0151  n2401: r_m 0.0131  n4801: r_m 0.0119  n9601: r_m 0.0114   delta_m/(y09-y01) 0.211  delta_w/delta_m 2.16 (DNS 4.8, erf 4.44)
+  c1 (r = 0.9, finest n 9601: r_m 0.0114 in 0.014-0.022): False
+  Richardson (order 1, two finest grids; informational, not c1): r=0 n2401/4801: S 0.0446 r_m 0.0094  r=0.6 n2401/4801: S 0.0511 r_m 0.0108  r=0.9 n4801/9601: S 0.0514 r_m 0.0109
+
+HELD-OUT (d): AXISYMMETRIC WAKE vs Johansson, George & Gourlay 2003 (disk S 0.68, DNS S 0.27)
+  S = 0.0521 (-81% outside 0.27-0.68): d1 False
+  round/plane wake = 0.787 (measured ranges 2.6-9.4): d2 False
+  deficit f at xi 0.5/1/1.5/2/2.5: model 0.728 0.500 0.257 0.000 0.000   data (C7) 0.867 0.500 0.072 0.000 0.000   max |df| xi<=2.5: 0.185
+  peak -uv/u0^2 = 0.0261
+
+held-out flags: a1 False a2 False a3 False b1 True b2 False c1 False d1 False d2 False  (1/8 pass)
+
+REPRODUCTION of turbmom_unify_r61.json (Result 61): 111/111 held-out numbers and flags agree (relative 1e-2, or absolute 1e-3 below 0.1)

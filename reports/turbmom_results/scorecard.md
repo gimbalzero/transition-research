@@ -41,6 +41,37 @@ print(SC.markdown(res))                 # one line per row group; SC.markdown(re
   - Result 52 runs on its own code path: `bl.march` with `r52_beta`, `unify.symmetric`, `unify.mixing_layer` and `walljet.march`. It has no physical-coordinate wake march. Its KKH rows are the principle, by the identity stated in Results 52–54.
   - No solver default is changed.
 
+### Speed tools (infrastructure session 2026-12-10; report: `reports/turbmom_ops/infra_speed.md`)
+
+```python
+r = SC.score("r61", mode="full", row_cache=True)       # reuse unchanged rows (opt-in; or TURBMOM_ROW_CACHE=1)
+SC.LAST_RUN                                            # jobs solved / reused, wall time, time the reused jobs took
+r = SC.score("r61", mode="full_mlconv")                # mixing layers at n 2401/4801 + Richardson (order 1)
+print("\n".join(SC.unconverged(r)))                    # every unconverged solve, with min/max of its last iterates
+
+from turbmom import heldout                            # the standard held-out set (Result 61's definitions)
+out = heldout.run("r61", row_cache=True); print("\n".join(out["lines"])); out["flags"]
+```
+
+- **Row cache** (`row_cache=True` → `validation/scorecard_rows.cache.json`, gitignored; or a path). A job is reused
+  when its kind and case, the cfg entries it reads, the model options that act on it (`SC.relevant_options`) and
+  the code it runs (`SC.code_fingerprint`: the solver modules it imports, followed transitively, the harness's job
+  functions, the data files it reads, numpy/scipy/python versions) are all unchanged. On path `r52` the parallel
+  rows see only `r60`, KKH rows no option, the `axis` option only the round jet, the mixing layer `r60` only
+  without `geometric`. On path `sigma` every option acts on every row (the `sim` dict only on its own flow).
+  Callable models are never cached; errors are never cached. `UNIFY_FRESH=1` bypasses it, and verify_logs sets that,
+  so committed logs are always reproduced from scratch. Off by default: the published scripts are unchanged.
+- **`mode="full_mlconv"`** (= `full` plus `cfg=SC.MIX_CONV`): each mixing-layer row is solved at n 2401 and 4801
+  (`mixn` jobs, run in parallel) and extrapolated, S∞ = S₄₈₀₁ + (S₄₈₀₁ − S₂₄₀₁)/(2^p − 1), p = 1. Not the
+  published table: `validation/turbmom_scorecard_mlconv.log` lists what the converged rows do to each model's count.
+- **Unconverged solves.** Similarity and mixing-layer jobs that stop at their cap carry `S_min`/`S_max` of their
+  last iterates (`unify.symmetric`: 10 Picard iterates; `sigma.similarity`: 10; `unify.mixing_layer`: 10 samples
+  200 pseudo-time steps apart). `SC.unconverged(res)` prints them.
+- **Held-out set** (`src/turbmom/heldout.py`): round wake S and round/plane wake ratio, HCG 1994 round-jet profiles,
+  MRE 1998 wake stress shape, Rogers & Moser 1994 r_m, with Result 61's definitions, targets and grids, both
+  similarity grids (g1, g2) and a 2% agreement line. `validation/turbmom_heldout_r61.py` checks it reproduces
+  every Result 61 held-out number. Path `r52` models directly; other paths pass `solve_sym`/`solve_ml`.
+
 ## Current table (full mode)
 
 From `validation/turbmom_scorecard_unified.py` (log and json alongside). Each cell gives the value, or min to max over the group's rows, then rows passed / rows scored.
