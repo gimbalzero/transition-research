@@ -48,6 +48,7 @@ caught even for older results.
 | 90 | turbmom_r90_jets, r90_selfG, r90_wall, d18_round_plane_length; pytest 109 passed, 1 skipped | PASS | 2026-12-10 | parent | fresh worktree at e44a33e, pinned env (python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0), `--jobs 3` |
 | 91 | turbmom_r91_check, r91_normal_stress, r90_jets, d20_rms_layers; pytest 113 passed, 1 skipped | PASS | 2026-12-10 | parent | fresh worktree at c8ad6af, pinned env (python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0), `--jobs 3` |
 | 92 | turbmom_r92_couette, r92_cp_corenflos, r92_cp_kkh, r92_cp_zsf, r92_cp_zhang, r92_annulus, d21_round_wake_marginal; pytest 117 passed, 1 skipped | PASS (the result itself is a FAIL of the rule) | 2026-12-10 | parent | fresh worktree at c21a408, pinned env (python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0), `--jobs 3` |
+| 93 | turbmom_r93_couette, cp_corenflos, cp_kkh, cp_zsf, cp_zhang, annulus, anchor, verdict; d22_core_coefficient, d23_wake_pair_in_ducts, d24_bl_as_mixing_layer; pytest 122 passed, 1 skipped | PASS (the result itself is PARTIAL) | 2026-12-10 | parent | fresh worktree at 3a0a6a5, pinned env (python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0), `--jobs 3` |
 
 ## Independent derivation replay (Codex, 2026-12-10)
 
