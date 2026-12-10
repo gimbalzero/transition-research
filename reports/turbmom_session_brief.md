@@ -26,23 +26,23 @@ One fundamental principle predicts momentum transport in wall flows, jets and wa
 ## Deliverables
 
 - `validation/turbmom_<topic>.py` with its `.log` (and `.json` if useful).
-- Your result as a NEW file `reports/turbmom_results/RNN.md` (heading `# Result NN: ...`; sections Data / Rule fixed before solving / results table / Verdict). Do not append results to the plan file; add one index line to the plan's "Results" list and, if the verdict changes the synthesis, one bullet to the findings file.
+- Your result as a NEW file `reports/turbmom_results/RNN.md` (heading `# Result NN: ...`; sections Data / Rule fixed before solving / results table / Verdict). Include an index line and, when relevant, a findings bullet in the result file. The parent updates the plan and findings at integration.
 - Before reporting: run `python tools/verify_logs.py --jobs 3 validation/turbmom_<topic>*.py` and, at the same time in the background, `python -m pytest -q`; both must pass.
 - Parent-side policy (owner instruction): the parent merges a finished result to main at once and re-runs verify_logs in the background; if a re-check fails, the result is fixed afterwards. Sessions still run verify_logs on their own scripts before reporting.
-- Commit messages end with exactly the trailer lines your task gives. No model identifiers in files or commits.
+- Include the commit trailer lines supplied by the task, if any. No model identifiers in files or commits.
 - Push only to the branch your task names, never to main.
-- When finished, send a short summary (rule, verdict, headline numbers, commit hashes) to your parent session with `send_message` (session_id "@parent"). If you hit a usage limit, resume when it resets and finish.
+- Report the rule, verdict, headline numbers, verification status and commit SHA to your parent using the runtime’s messaging or final result. Leave the branch and latest commit in the handoff if a usage limit interrupts the work.
 
 ## Run report and process rules (self-improving loop; required from Result 62)
 - Record `date -u` at each phase boundary. End RNN.md with a "## Run report" section filled from
   reports/turbmom_ops/run_report_template.md: measured minutes per phase, compute minutes per script, waiting and
   rework time, each hiccup with its cost and how to prevent it, and concrete speed-ups for the next session. Include a
-  3-line timing summary in the send_message report to the parent.
+  three-line timing summary in the report to the parent.
 - Read reports/turbmom_ops/lessons.md during orientation and follow it. The parent updates it after every run.
-- Commit and push at each phase (rule commit, scripts, logs, write-up), so a usage-limit stall loses nothing.
-- Never end a turn while a background job runs; use Monitor or a blocking wait.
+- Commit each phase (rule, scripts, logs, write-up) and push to the assigned branch when available, so the work can be resumed from a known commit.
+- Wait for background jobs to finish and collect their exit status before ending the turn.
 - Do not edit the plan index (reports/Turbulent momentum transport plan.md). Put your one-line index entry at the
   top of RNN.md as "Index line: ..."; the parent adds it at merge.
 - Report every rate at two resolutions; a row counts only if they agree within 2%.
 - Score the standard held-out set (round wake, HCG round-jet profiles, MRE wake stress shape, Rogers & Moser
-  mixing-layer growth) by default, with validation/turbmom_unify_r61.py's definitions.
+  mixing-layer growth) after the decisive criterion passes, using `src/turbmom/heldout.py`.

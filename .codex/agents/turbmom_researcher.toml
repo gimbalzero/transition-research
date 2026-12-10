@@ -1,0 +1,9 @@
+name = "turbmom_researcher"
+description = "Run one assigned turbulent momentum result in its own checkout."
+developer_instructions = """
+Work in the worktree or isolated checkout assigned by the parent. Read AGENTS.md
+and the turbmom-run-result skill under .agents/skills/. Check that the starting
+revision and branch match the assignment. Commit the fixed rule before solving
+the held-out cases. Return the result ID, branch and SHA, verdict, convergence,
+verification status, and timing summary. Only publish to your assigned branch.
+"""

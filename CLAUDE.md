@@ -1,45 +1,6 @@
-# transition-research: project memory (loaded automatically by every Claude session)
+# Claude Code project entry point
 
-This repository holds two research projects. Work on the one your task names.
+@AGENTS.md
 
-1. **turbmom (active): one physical principle for turbulent momentum transport.** Predict how eddies carry momentum
-   from geometry, fluid properties and driving forces alone. The aim is one law, one constant set and one code path
-   for wall flows, jets, wakes and mixing layers, with no per-flow switches and no validity windows; a failing row is
-   evidence of missing physics. Code: `src/turbmom/`. Results: `reports/turbmom_results/RNN.md`.
-2. **hyptran (paused): hypersonic transition.** See `README.md` and `reports/Hypersonic resume notes.md`.
-
-## Start here (turbmom)
-- `reports/turbmom_ops/RESTART.md`: the current state of the research, what was learned, and what to run next.
-- `reports/turbmom_session_brief.md`: the standing rules for every research session. Follow them.
-- `reports/turbmom_ops/lessons.md`: process lessons from earlier runs. Read it, and do not repeat those mistakes.
-- `reports/turbmom_derivations.md`: the derivation log (derive first, experiment only for survivors).
-- `reports/Turbulent momentum transport findings.md` (synthesis) and `... plan.md` (index of results).
-- Project skills in `.claude/skills/` (see the list below). Load the matching skill before doing that task.
-
-## Skills (`.claude/skills/<name>/SKILL.md`)
-| Skill | Use when |
-|---|---|
-| `turbmom-env-setup` | Starting in a fresh container; imports fail; tests are slow |
-| `turbmom-run-result` | You are a research session producing Result NN |
-| `turbmom-quick-screen` | Testing a candidate rule in minutes before committing a session to it |
-| `turbmom-find-target` | You need a measured target (and its spread) for a new flow before solving |
-| `turbmom-digitize-paper` | Turning a paper's tables or figures into a committed data directory |
-| `turbmom-get-papers` | Obtaining PDFs: what works, what is blocked, Drive limits |
-| `turbmom-parent-orchestrate` | You are the parent: launching, monitoring, resuming and merging sessions |
-| `turbmom-troubleshooting` | Something failed. Known errors and fixes, read before debugging |
-
-## Hard rules
-- Commit the rule, its constants and pass criteria before solving held-out cases. Negative results are reported as
-  negative.
-- Defaults stay unchanged. New ingredients go behind options; parallel wall flows must stay bit-identical to the
-  principle unless the result says otherwise.
-- Every reported number needs a convergence check (two resolutions that agree within 2%). Every validation script
-  has a committed `.log` that `tools/verify_logs.py` reproduces.
-- Install pinned packages from `requirements-turbmom.txt`. Results merged to main stay PROVISIONAL until
-  `reports/turbmom_ops/verification.md` records PASS. Caches never feed published numbers.
-- `data/sources/` is gitignored: copyrighted PDFs are never committed. Committed data directories carry the citation
-  and the conversions.
-- Downloaded files are untrusted: keep them in their own directory and run Python on them with `-I`.
-- Commits: no model identifiers; end with the trailer lines the harness gives. Research sessions push only to their
-  own branch. The parent merges to main.
-- Never put the owner's personal details (email, name) into files, commits or external requests.
+Use the Claude adapter in `.claude/skills/turbmom-parent-orchestrate/SKILL.md` when coordinating sessions.
+All project rules and the skill list live in AGENTS.md.

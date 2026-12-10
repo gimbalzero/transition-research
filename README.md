@@ -31,3 +31,15 @@ live in `data/`; see `data/README.md` and `hyptran.data`.
 
 Run the tests with `.venv/bin/python -m pytest -q`, and the cone check with
 `.venv/bin/python -u validation/schuabb_nfactor.py` (about 11 minutes; uses single-threaded BLAS).
+
+## Research agent setup
+
+Claude Code and Codex can run the turbulent momentum workflow in the same repository.
+Start with [AGENTS.md](AGENTS.md) and the [orchestration runbook](reports/turbmom_ops/orchestration.md).
+Both runtimes share the research skills; each has its own parent orchestration skill.
+
+To try it from a fresh checkout with subagents available:
+
+> Load `turbmom-parent-orchestrate`. Delegate a read-only screen of a proposed rule to one agent,
+> then have a second agent check the decisive test and data sources. Use the current restart notes.
+> Return the recommendation and handoff fields. Leave the working tree unchanged.
