@@ -1,0 +1,29 @@
+**** DATA FROM JOURNAL ARTICLE: Effect of Velocity Ratio on Plane Mixing **
+**** Layer Development: Influence of the Splitter Plate Wake by ****
+**** R.D. Mehta, Experiments in Fluids, Vol. 10, 1991 ****
+
+Variation of Growth Rate With Velocity Ratio
+[M7]L[M0] 
+[M7]S[L]0[LXMX]/[M7]S[MX]
+ $OPTIONS
+ ORIENT='LANDSCAPE',
+ WIDTH=3.75,HEIGHT=3.75,
+ STYLE='TIMESROMAN',
+ XMIN=0.0,XMAX=0.5,
+ YMIN=0.0,YMAX=0.5,
+ LINE='SYMBOLS',SYMBOL=15,
+ XCOL = 1, YCOL = 2
+ $END
+.333  .33411
+.25   .2464
+.1765  .1767
+.1111  .12978
+.0526  .07686
+END CURVE
+ $OPTIONS
+ XCOL = 1, YCOL = 2
+ LINE='SOLID',
+ $END
+0.  0.
+0.5  0.5
+END FRAME
