@@ -91,3 +91,5 @@ R84 (outer length with edge fall-off, negative as committed): 63 min wall; scree
 | 94 | 2026-12-10 20:26–20:38 UTC (about 16 min by the child's count; compute 3 min), child opus/medium, branch research/turbmom-r94 3374345, NOT CONFIRMED | | | |
 | 95 | 2026-12-10 20:39–21:28 UTC (about 50 min; compute 14 min; 16 min lost to an oversubscribed verify run), child opus/medium, branch research/turbmom-r95 5793fac, CONFIRMED on criterion | | | |
 | 96 | 2026-12-10 21:35–21:48 UTC (about 15 min; compute 3 min), child opus/medium, branch research/turbmom-r96 cb211f2, status table | | | |
+
+| 97 | 2026-12-10 22:12–22:52 UTC (about 40 min; compute 14 min; 9 min lost to a wait that did not return), child opus/medium, branch research/turbmom-r97 fc67352, decisive PASS (jets) | | | |

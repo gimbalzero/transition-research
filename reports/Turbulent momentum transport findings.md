@@ -1,6 +1,6 @@
 # Turbulent momentum transport: findings
 
-This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–96; audit of 2026-12-10 in `reports/turbmom_ops/audit_2026-12-10.md`). Figure: `reports/figures/turbmom_reliability_map.png`.
+This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–97; audit of 2026-12-10 in `reports/turbmom_ops/audit_2026-12-10.md`). Figure: `reports/figures/turbmom_reliability_map.png`.
 
 ## The principle
 

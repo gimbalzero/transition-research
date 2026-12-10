@@ -1443,3 +1443,8 @@ gradients, where P > ε occurs.
 3. Wall check by hand: uv² = c √k ε ℓ in the log layer needs ℓ = κ y/(c √k+) = 1.8–2.0 y, between D7's two wall
    lengths (1.43 y and 2.86 y). Not a test, only a consistency of magnitude.
 4. Everything is read at one point (the stress peak). The relation cannot hold pointwise where the shear vanishes.
+
+**D29 outcome (Result 97).** Free shear as predicted within 2%: plane jet 0.1031 and round jet 0.0953 inside their
+bands, plane wake 0.0534 and mixing layer 0.0137 below theirs. Walls: no single outer cap in units of the stress
+width serves ducts (1.6–1.9 W) and the boundary layer (0.95–1.0 T), and the result depends on which Λ enters Φ. The
+outer-length question is not closed by K2. See D30–D31 for what the wake data say about the free-shear misses.

@@ -308,3 +308,11 @@ rule with Λ = T this is the stress bound |uv| ≤ √(0.75 C C_D) k = 0.294 k, 
 constant; it would replace the mixing layer's 1/√2 switch. Known idea (Rodi 1972; Bradshaw bound in SST). Round
 jet does not fit (0.052). Candidate K3 = K2 + one free length + this bound; freeze and reserve as Result 98 after
 Result 97 is merged. Next free result number: 98.
+
+**2026-12-10, Result 97 merged (child's verdict: decisive PASS on jets; replay and judge audit pending).** K2 without
+a wall: plane jet 0.1031, round jet 0.0953 (both inside), ratio 0.924; plane wake 0.0534 (below), mixing layer 0.0137
+(2% under), round wake 0.054. Walls (measurement, nothing adopted): ducts need an outer cap of 1.6–1.9 W, the
+boundary layer 0.95–1.0 T (ratio about 1.7); a second reading of Φ gives 1.06 W and 0.78 T and no cap that fits C_f
+and H together. Not blind in the strict sense (0.75 was derived after C × 0.8 had been seen). The judge
+(`.claude/agents/turbmom-judge.md`) now gates every reservation and audits every result. Next: K3 reservation
+(D31), judge gate, then Result 98. Next free result number: 98.
