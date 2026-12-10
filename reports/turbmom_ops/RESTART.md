@@ -35,10 +35,17 @@ geometries without retuning.
   - any local nu_t shape law (58): wake/jet stays at 0.41-0.48;
   - sigma front with length limit (59).
 
-## In flight (check `list_sessions children=true` and the branches claude/turbmom-unify-r62, -r63)
+## In flight (check `list_sessions children=true` and the branches claude/turbmom-unify-r62, -r63, claude/turbmom-infra-speed)
 - **Result 62:** transported-intensity closures (Results 41, 50, 53, 54; plus k-omega and SA) on the axisymmetric
   wake. This is the blind discriminator: does an eddy velocity carried along the flow give round/plane wake > 1?
 - **Result 63:** a bounded eddy viscosity with no zeros on the axis or front, within Result 61's framework.
+  The rule is committed (ff1fabd).
+- **Infra (speed):** `src/turbmom/heldout.py`, a scorecard row cache, converged mixing-layer grids, and logging of
+  Picard cycle bounds.
+- Result 62's early sign (before its stall): the R41/R50 transported closures give round-wake S of about 0.04; k-omega
+  and SA have no bounded x^(1/3) similarity state. All children were stalled 03:43-06:30 UTC on the shared usage limit
+  and were resumed at 06:31.
+- Result 61's checks passed on re-verification (both scripts reproduce; 74 tests pass).
 
 ## Next decisions
 - If Result 62 passes the round wake, combine the transported eddy velocity with Result 61's entrainment edge, and
