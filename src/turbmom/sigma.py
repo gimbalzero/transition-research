@@ -755,6 +755,12 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
         if lower == "wall":
             kk[0] = 0.0
         nut = komega_nut(kk, ww, S)
+    elif closure == "sa":
+        ntinf = 3.0 * nu                                      # SA's recommended free-stream nu~ (3-5 nu)
+        nt = np.maximum(nut.copy(), ntinf)
+        if lower == "wall":
+            raise ValueError("closure 'sa' in march(): free shear only (no wall distance)")
+        nut = sa_nut(nt, nu)
     elif closure == "sigma":
         nut = l * np.sqrt(sig)
     elif closure == "carried":
@@ -781,6 +787,8 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
             ko, wo = kk.copy(), ww.copy()
         if closure == "carried":
             lco = lc.copy()
+        if closure == "sa":
+            nto = nt.copy()
         ue_o, ue_n = Ue(x), Ue(xn)
         dpdx = ue_n * (ue_n - ue_o) / dx if pg else 0.0
         umin = umin_rel * max(abs(ue_n), np.max(np.abs(uo - ue_n)))
@@ -836,6 +844,10 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                 eng = engulf_terms(y, sig, lc, lw, k_["kappa"]) if engulf else None
                 lc = l_step(y, sig, lco, lw, alpha, ux, 0.0, ux * lco, wv, bc_l_lo, "zero", eng)
                 nn = lc * np.sqrt(sig)
+            elif closure == "sa":
+                bcs = {"symmetry": "flux", "stream": "stream"}[lower]
+                nt = sa_step(y, m, nt, S, nu, (ux, cw, ce, ux * nto), bcs, "stream", ntinf=ntinf)
+                nn = sa_nut(nt, nu)
             else:
                 chi = None
                 if axisym:
@@ -905,6 +917,8 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                     lc = fill(lc, 0.0)
                 if closure == "komega":
                     kk = fill(kk, kinf_); ww = fill(ww, winf)
+                if closure == "sa":
+                    nt = fill(nt, ntinf)
                 y = ynew
                 m = (y.copy() if axisym else np.ones(n))
                 l, _e = geometry(u, None, v, 1.0, x)
@@ -912,6 +926,8 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                  v=v, x=x, xrec=xrec)
     if closure == "komega":
         final.update(k=kk, w=ww)
+    if closure == "sa":
+        final.update(nt=nt)
     return hist, final
 
 
@@ -923,9 +939,52 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
 # quantity q = Q0(x) Q(xi), Q0 ~ x^e, has advection S (e a(xi) Q - b(xi) Q'), with
 #   plane jet  a = f, b = F/2;   round jet  a = f, b = G/xi;   wake  a = 2, b = xi.
 # Exponents e: sigma, k: -1 / -2 / -1; omega: -3/2 / -2 / -1.  The source terms keep their form.
+# Result 62 adds the small-deficit round wake (a = 3, b = xi; e: sigma, k -4/3, omega -1, l 1/3, nu~ -1/3)
+# and closure 'sa' (Spalart-Allmaras in free shear, exponent of nu~: 1/2, 0, 0, -1/3).
 # ------------------------------------------------------------------------------------------------
-_EXP = {"plane_jet": dict(sig=-1.0, w=-1.5, l=1.0), "round_jet": dict(sig=-2.0, w=-2.0, l=1.0),
-        "plane_wake": dict(sig=-1.0, w=-1.0, l=0.5)}
+_EXP = {"plane_jet": dict(sig=-1.0, w=-1.5, l=1.0, nu=0.5), "round_jet": dict(sig=-2.0, w=-2.0, l=1.0, nu=0.0),
+        "plane_wake": dict(sig=-1.0, w=-1.0, l=0.5, nu=0.0),
+        # Result 62: small-deficit axisymmetric wake, u0 ~ x^(-2/3), r_1/2 ~ x^(1/3): a = 3, b = xi; momentum
+        # N f' = -S xi f (the plane wake's); sigma, k ~ u0^2 ~ x^(-4/3), omega ~ u0/r_1/2 ~ x^(-1), l ~ x^(1/3),
+        # nu_t ~ u0 r_1/2 ~ x^(-1/3).  Axisymmetric metric m = xi; the f_beta vortex-stretching term is
+        # O(u0/U_inf) and vanishes at small deficit (chi = 0).
+        "round_wake": dict(sig=-4.0 / 3.0, w=-1.0, l=1.0 / 3.0, nu=-1.0 / 3.0)}
+_WAKE_A = {"plane_wake": 2.0, "round_wake": 3.0}             # a = 1 / (growth exponent of y_1/2)
+_AXI = ("round_jet", "round_wake")
+
+# Spalart-Allmaras (1994) in free shear (Result 62, closure "sa"): no wall, so d = inf: the destruction
+# and f_v2 terms vanish, S~ = |S|; trip terms omitted; f_v1(nu~/nu) (= 1 in similarity form, nu = 0).
+SA = dict(cb1=0.1355, sig=2.0 / 3.0, cb2=0.622, cv1=7.1)
+
+
+def sa_step(y, m, nt, S, nu, adv, bc_lo, bc_hi, ntinf=0.0):
+    """One implicit update of the free-shear SA equation
+        D nu~/Dt = cb1 |S| nu~ + (1/sig) [ (1/m) d/dy( m (nu + nu~) dnu~/dy ) + cb2 (dnu~/dy)^2 ]
+    with the cb2 term in Spalart & Allmaras' implicit form, cb2 (dnu~)^2 = cb2 [ (1/m)(m nu~ nu~')' - nu~ (1/m)(m nu~')' ]
+    (diffusivity (nu + (1 + cb2) nu~)/sig, minus cb2/sig nu~_i times the Laplacian; the matrix stays an
+    M-matrix at a front).  Arithmetic face mean: the consistent form of degenerate diffusion (Result 53).
+    adv = (ux, cw, ce, rhs0) as sigma_step; bc 'flux', 'stream' (nu~ = ntinf) or 'zero'."""
+    c = SA
+    ux, cw, ce, rhs0 = adv
+    aw, ae = diff_coeffs(y, m, (nu + (1 + c["cb2"]) * nt) / c["sig"], "arithmetic")
+    bw, be = diff_coeffs(y, m, np.ones_like(nt), "arithmetic")
+    k2 = c["cb2"] / c["sig"] * nt
+    aw = aw - k2 * bw; ae = ae - k2 * be
+    di = ux + aw + ae + cw + ce
+    lo = -(aw + cw); up = -(ae + ce)
+    rhs = rhs0 + c["cb1"] * np.abs(S) * nt
+    for side, bc in ((0, bc_lo), (-1, bc_hi)):
+        if bc in ("stream", "zero"):
+            di[side], rhs[side] = 1.0, (ntinf if bc == "stream" else 0.0)
+            (up if side == 0 else lo)[side] = 0.0
+    return np.maximum(tri(lo, di, up, rhs), 0.0)
+
+
+def sa_nut(nt, nu):
+    if nu <= 0:
+        return nt.copy()
+    chi3 = (nt / nu) ** 3
+    return nt * chi3 / (chi3 + SA["cv1"] ** 3)
 
 
 def _shoot_f(kind, S, xi, N):
@@ -963,7 +1022,7 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
     (U_inf/U_0) dy_1/2/dx for the wake), the profiles and convergence data."""
     k_ = {**CONST, **(const or {})}
     xi = np.linspace(0.0, L, n); h = xi[1] - xi[0]
-    j = 1 if kind == "round_jet" else 0
+    j = 1 if kind in _AXI else 0
     m = xi.copy() if j else np.ones(n)
     xe = xe0
     N = np.maximum(k_["kappa"] * H(xe + xi, np.maximum(xe - xi, 0)) * 0.3, 1e-6)
@@ -995,7 +1054,7 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
         elif kind == "round_jet":
             w = I * f / np.maximum(xi, 1e-12); a, b = f, I / np.maximum(xi, 1e-12)
         else:
-            w = xi * f; a, b = np.full(n, 2.0), xi.copy()
+            w = xi * f; a, b = np.full(n, _WAKE_A[kind]), xi.copy()
         fp = -S * w / np.maximum(N, 1e-12)
         fp[f <= 0] = 0.0
         # edge: c x the 1% point (reference: the axis)
@@ -1067,6 +1126,18 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
                 Lc = l_step(xi, Sig, Lc, lw, alpha, 1.0 / dt + np.maximum(linl, 0.0), 0.0,
                             Lc / dt - np.minimum(linl, 0.0) * Lc, wv, "free", "zero", eng)
             Nn = Lc * np.sqrt(Sig)
+        elif closure == "sa":
+            # Result 62: SA, nu~ = U_s y_1/2 Nt (f_v1 = 1, nu = 0); free stream Nt = Kinf
+            if K is None:
+                K = Lam**2 * np.abs(fp) + Kinf
+            e = _EXP[kind]["nu"]
+            cw, ce = upwind(-S * b, xi)
+            for _ in range(inner):
+                dt = 0.5 / (SA["cb1"] * float(np.max(np.abs(fp))) + S * abs(e) * float(np.max(np.abs(a))) + 1e-12)
+                lin = S * e * a
+                adv = (1 / dt + np.maximum(lin, 0), cw, ce, K / dt - np.minimum(lin, 0) * K)
+                K = np.maximum(sa_step(xi, m, K, fp, 0.0, adv, "flux", "stream", ntinf=Kinf), Kinf)
+            Nn = K.copy()
         else:
             if K is None:
                 K = (Lam * fp) ** 2 / 0.3 + Kinf
@@ -1074,7 +1145,7 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
             ek, ew = _EXP[kind]["sig"], _EXP[kind]["w"]
             cw, ce = upwind(-S * b, xi)
             chi = None
-            if j:
+            if kind == "round_jet":
                 vv = S * (xi * f - I / np.maximum(xi, 1e-12))
                 chi = np.abs(0.25 * fp**2 * vv / np.maximum(xi, 1e-12)) / (KW06["bstar"] * W) ** 3
                 chi[0] = 0.0
@@ -1112,4 +1183,6 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
         out.update(W=Wr, tau_R=tRr, Sig=Sig, Lam=Lf, fp=fp)
     if closure == "komega":
         out.update(K=K, W=W)
+    if closure == "sa":
+        out.update(Nt=K)
     return out

@@ -305,7 +305,9 @@ def _hist_n(kind, hist):
     return {("plane_jet", "nu"): 0.5, ("plane_jet", "sigma"): -1.0,
             ("round_jet", "nu"): 0.0, ("round_jet", "sigma"): -2.0,
             ("plane_wake", "nu"): 0.0, ("plane_wake", "sigma"): -1.0,
-            ("mixing", "nu"): 1.0, ("mixing", "sigma"): 0.0}[(kind, hist)]
+            ("mixing", "nu"): 1.0, ("mixing", "sigma"): 0.0,
+            # Result 62: small-deficit axisymmetric wake, nu_t ~ u0 r_1/2 ~ x^(-1/3), sigma ~ u0^2 ~ x^(-4/3)
+            ("round_wake", "nu"): -1.0 / 3.0, ("round_wake", "sigma"): -4.0 / 3.0}[(kind, hist)]
 
 
 def _sweep_inward(a, b, g, eps, fp, qeq, hist, h):
@@ -410,8 +412,8 @@ def symmetric_history(kind, hist="nu", lam=LAM_LAG_BL, q=0.0, c=C_EDGE, kappa=KA
                 a, b = nn * f, 0.5 * I
             elif kind == "round_jet":
                 a, b = nn * f, I / np.maximum(xi, 1e-12)
-            else:
-                a, b = np.full_like(xi, 2 * nn), xi.copy()
+            else:                                   # wakes: a = 1/(growth exponent of y_1/2) x n
+                a, b = np.full_like(xi, (3 if kind == "round_wake" else 2) * nn), xi.copy()
             qeq = Lam**2 * np.abs(fp) if hist == "nu" else Lam**2 * fp**2
             Q = _sweep_inward(a, b, S * lam * Lam, 1.0 / Re, fp, qeq, hist, h)
             ok = inside & (qeq > 1e-10 * qeq.max())
@@ -441,7 +443,8 @@ def symmetric_history(kind, hist="nu", lam=LAM_LAG_BL, q=0.0, c=C_EDGE, kappa=KA
         xe = 0.5 * xe + 0.5 * xe_new
     last = np.array(Shist[-30:])
     return dict(S=S, xi=xi, f=f, R=R, xe=xe, x01=x01, iters=it + 1, converged=bool(conv),
-                S_spread=float((last.max() - last.min()) / S) if len(last) > 1 else 0.0)
+                S_spread=float((last.max() - last.min()) / S) if len(last) > 1 else 0.0,
+                Q=(Q if lam != 0 else None), fp=fp, Lam=Lam)
 
 
 def mixing_layer_history(hist="nu", lam=LAM_LAG_BL, r=0.6, kappa=KAPPA, c=C_EDGE, n=1201, L=None,
