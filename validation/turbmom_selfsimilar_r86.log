@@ -5,41 +5,6 @@ Targets (from the data READMEs):
   sink K 2.75e-06: Re_theta 393, H 1.553, C_f 5.520e-03
   Kitsios beta1: mid station C_f 2.5101e-03 (3-station range 2.4898e-03-2.5186e-03), H 1.574, delta*/delta99 0.2405, Re_delta* 5265, beta 1.05
   Kitsios beta39: mid station C_f 3.8157e-04 (3-station range 3.5559e-04-4.1404e-04), H 2.315, delta*/delta99 0.2373, Re_delta* 25357, beta 43.06
-  done kit beta39 opt dx 0.0025 start A n 680: 92 s
-  done kit beta1 opt dx 0.0025 start A n 680: 183 s
-  done kit beta1 principle dx 0.0025 start A n 340: 130 s
-  done kit beta1 principle dx 0.0025 start B n 340: 40 s
-  done kit beta1 opt dx 0.0025 start A n 340: 203 s
-  done kit beta1 opt dx 0.0025 start B n 340: 54 s
-  done kit beta39 principle dx 0.0025 start A n 340: 62 s
-  done kit beta39 principle dx 0.0025 start B n 340: 35 s
-  done kit beta39 opt dx 0.0025 start A n 340: 72 s
-  done kit beta39 opt dx 0.0025 start B n 340: 41 s
-  done kit beta1 principle dx 0.005 start A n 340: 65 s
-  done kit beta1 opt dx 0.005 start A n 340: 84 s
-  done sink 2.5e-06 opt dx 0.0025 start A n 640: 974 s
-  done kit beta39 principle dx 0.005 start A n 340: 25 s
-  done sink 2.75e-06 opt dx 0.0025 start A n 640: 907 s
-  done kit beta39 opt dx 0.005 start A n 340: 27 s
-  done sink 1.5e-06 opt dx 0.0025 start A n 640: 1281 s
-  done sink 1.5e-06 principle dx 0.0025 start B n 320: 609 s
-  done sink 1.5e-06 principle dx 0.0025 start A n 320: 900 s
-  done sink 1.5e-06 opt dx 0.0025 start B n 320: 694 s
-  done sink 1.5e-06 opt dx 0.0025 start A n 320: 1093 s
-  done sink 2.5e-06 principle dx 0.0025 start A n 320: 652 s
-  done sink 2.5e-06 principle dx 0.0025 start B n 320: 399 s
-  done sink 2.5e-06 opt dx 0.0025 start B n 320: 503 s
-  done sink 2.75e-06 principle dx 0.0025 start B n 320: 389 s
-  done sink 2.5e-06 opt dx 0.0025 start A n 320: 846 s
-  done sink 2.75e-06 principle dx 0.0025 start A n 320: 662 s
-  done sink 2.75e-06 opt dx 0.0025 start B n 320: 494 s
-  done sink 1.5e-06 principle dx 0.005 start A n 320: 448 s
-  done sink 2.75e-06 opt dx 0.0025 start A n 320: 822 s
-  done sink 1.5e-06 opt dx 0.005 start A n 320: 540 s
-  done sink 2.5e-06 principle dx 0.005 start A n 320: 357 s
-  done sink 2.5e-06 opt dx 0.005 start A n 320: 460 s
-  done sink 2.75e-06 principle dx 0.005 start A n 320: 374 s
-  done sink 2.75e-06 opt dx 0.005 start A n 320: 459 s
 elapsed 3920 s
 
 C_f error % vs target. Per model: start A dx 0.005 | dx 0.0025 | start B dx 0.0025 | n x2 (opt) ; pass
