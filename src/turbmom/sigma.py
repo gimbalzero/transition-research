@@ -1236,9 +1236,12 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
                     K = np.maximum(K * qk**2 / K.max(), Kinf)
             ek = _EXP[kind]["sig"]
             cw, ce = upwind(-S * b, xi)
+            a1k = kl.get("a1")   # D31 (option, off by default): stress bound |uv| <= a1 k, one nu_t throughout
             for _ in range(inner):
                 rk = np.sqrt(K)
                 Nk = Ck * rk * Wd
+                if a1k is not None:
+                    Nk = np.minimum(Nk, a1k * K / np.maximum(np.abs(fp), 1e-300))
                 dt = 0.5 / (CDk * float(rk.max()) / Wd + float(np.max(np.abs(fp))) + S * 3.0 + 1e-12)
                 lk = S * ek * a
                 aw, ae = diff_coeffs(xi, m, Nk / sk)
@@ -1250,6 +1253,8 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
                 if qk is not None:
                     K = np.maximum(K * qk**2 / K.max(), Kinf)
             Nn = Ck * np.sqrt(K) * Wd
+            if a1k is not None:
+                Nn = np.minimum(Nn, a1k * K / np.maximum(np.abs(fp), 1e-300))
         elif closure == "sa":
             # Result 62: SA, nu~ = U_s y_1/2 Nt (f_v1 = 1, nu = 0); free stream Nt = Kinf
             if K is None:
