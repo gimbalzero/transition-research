@@ -108,7 +108,7 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
             y = 1 - s; tw = np.full_like(s, abs(tau[-1])); W = np.full_like(s, 1.0 / 3.0)
             return y, tw, W, 0.0
         if cyl:
-            r0 = np.sqrt(max(2 * Cc / G, 0.0)); F = lambda r: -G * r**3 / 6 + Cc * r**2 / 2
+            r0 = np.sqrt(max(2 * Cc / G, 0.0)); F = lambda r: -G * r**3 / 6 + Cc * r
         else:
             r0 = Cc / G; F = lambda r: Cc * r - G * r**2 / 2
         r0 = min(max(r0, s[0]), s[-1])
