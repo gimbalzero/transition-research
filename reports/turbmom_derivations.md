@@ -4,7 +4,7 @@ Derivations come first; experiments are launched only for candidates that surviv
 measured facts already in the repository. Each entry states its assumption, what follows exactly, what it was
 checked against, and its status. Entries marked HYPOTHESIS have not passed a committed blind test.
 
-## D1 (2026-12-10). The Result 83 collapse is a statement about the shear thickness. Status: HYPOTHESIS (R85 tests it)
+## D1 (2026-12-10). The Result 83 collapse is a statement about the shear thickness. Status: INCONCLUSIVE after the blind test (R85)
 
 **Exact kinematics (no closure).** A temporal self-similar layer has dU/dt = -d(uv)/dy.
 - Jet or wake, U = u_c f(y/b), u_c b constant: -uv = u_c (db/dt) eta f. For a Gaussian f the peak is
@@ -39,3 +39,12 @@ examined in this form; the round wake's decay-fed state (Result 64) needs k as a
 
 **Checks:** numbers from `validation/turbmom_r83_shapefree.log` and `validation/turbmom_r83_excursion_screen.log`;
 shape integrals computed numerically (Gaussian and error-function profiles).
+
+**Blind test (Result 85, band 0.102-0.124 committed first): inconclusive.** New independent data: two plane wakes
+0.106 and 0.107 (in band; k from a u'^2 closure), two spatial mixing layers 0.126 and 0.129 (just above), one
+temporal mixing-layer DNS 0.141 (above; field-maximum statistics, caveated), single-stream layer 0.095 (below, out
+of scope). So wakes, temporal jets and mixing layers lie in 0.095-0.141 (about +-20% around 0.118), tighter than the
+2.1x spread with the full dU but not a 10% law. Still-air jets are low in two datasets (0.081 and 0.044) and round
+wakes high (0.21-0.30). The child's decomposition: uv_max/U_ex^2 = C_shape x growth rate exactly; C_shape varies
+2.3x and the growth rate 2.1x in opposite senses, so their product being constant (1.08x in unforced temporal
+flows) is a property of the flows, not an identity.
