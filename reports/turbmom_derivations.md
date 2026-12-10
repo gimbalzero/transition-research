@@ -1125,3 +1125,50 @@ The duct was the anchor of D7, so the "boundary layer needs 0.6 of the duct" puz
 long, not the boundary layer being short. **Next derivation:** a blocking ratio as a function of y/Λ (it must give
 ½ throughout a duct and the measured rise in the boundary layer), and why Λ in a duct reaches the full half-height.
 Both are statements that DNS can refute before any forward run.
+
+## D27. With the true dissipation, the blocking ratio is one smooth function of y/Λ (2026-12-10) — DATA (channel); an empirical form stated for blind test; corrects D26
+
+**Literature first.** From memory, to be checked: Hunt & Graham (1978) derive that a wall reduces the wall-normal
+energy as (y/L)^(2/3) for y below the eddy size L; elliptic-relaxation models (Durbin 1991) build ν_t from v². I know
+of no source that writes the transport/dissipation length ratio as a power of y/Λ; a search is owed before any claim.
+
+**Data** (`validation/turbmom_d27_blocking_ratio_true_dissipation.py`; Hoyas & Jiménez channel energy budgets at
+Re_τ 550, 950, 2003, added as `data/channel_dns/*.bal.kbal`, same source as the committed profiles). With
+Λ = C_D k^1.5/ε from the true dissipation and L_ν = ν_t/(C√k):
+
+| y/h | 0.1 | 0.2 | 0.3 | 0.5 | 0.7 | 0.9 |
+|---|---|---|---|---|---|---|
+| P/ε (2003) | 1.04 | 1.05 | 1.02 | 0.94 | 0.68 | 0.13 |
+| Λ/h (2003) | 0.27 | 0.46 | 0.58 | 0.70 | 0.69 | 0.62 |
+| y/Λ (2003) | 0.37 | 0.44 | 0.52 | 0.72 | 1.01 | 1.44 |
+| B = L_ν/Λ (2003) | 0.48 | 0.52 | 0.56 | 0.60 | 0.66 | 0.79 |
+| B (950) | 0.61 | 0.63 | 0.64 | 0.68 | 0.74 | 0.91 |
+
+**Corrections to D26** (which used production as a proxy and so could not see beyond y/h ≈ 0.5):
+1. Λ does not follow D7's 2L into the core: it peaks at 0.61 / 0.64 / 0.71 h (Re_τ 550 / 950 / 2003) near y = 0.6 h,
+   where 2L is 0.86 h. D23's form (0.48 h) is too short by as much. The truth lies between, and still rises with
+   Reynolds number.
+2. The ratio B is not ½ throughout a duct. It is ½ in the log layer and rises steadily to 0.8–0.9 at the centre.
+   D26's "0.47–0.56 to mid-height" was the proxy hiding the rise where P/ε falls.
+
+**Observation.** In the log layer y/Λ is a constant, 1/(2a) with a = 1.43, and B = ½ (D6). Outside it, B at Re_τ
+2003 follows
+
+  B = ½ (2a·y/Λ)^(1/3)
+
+within 7% from y/h = 0.1 to 0.9 (0.57, 0.64, 0.71, 0.80 against 0.56, 0.60, 0.66, 0.79 at y/h 0.3, 0.5, 0.7, 0.9);
+Re_τ 950 within 7% from 0.3 outward (it is 20% above in the log region, a low-Reynolds effect). The form is ½ in
+the log layer by construction, grows as the wall recedes in units of the eddy size, and reaches 1 (the free-shear
+value: equal lengths) at y = 2.8 Λ. **The exponent 1/3 is read from one flow; it is empirical, not derived.**
+Hunt & Graham's blocking gives a 2/3 power for the wall-normal energy; here v²/k grows as about (y/Λ)^0.36 and the
+stress/v² ratio falls toward the centre, so the 1/3 is not their result.
+
+**Why it matters.** It replaces the two pairings (factor 2 at walls, 1 in free shear) and the D23 argument by one
+continuous statement with no class of flow in it: the wall's effect on the transporting motion depends on wall
+distance over eddy size. A boundary layer reaches y/Λ of 1 to 1.7, so it should sit at B ≈ 0.7–0.85 in its outer
+half; D26's proxy gave 0.70 there and understates it. Free shear has no wall and B = 1.
+
+**Blind tests to run (nothing fitted to them):** (1) the same B against true-dissipation budgets in pipe, boundary
+layer and Couette DNS (Codex item 3); (2) forward, in the to-wall solver, with Λ's cap as the one remaining length:
+does a single cap in units of the stress width serve ducts and the boundary layer, which the constant pairings
+could not (0.6 against 1, D25)?

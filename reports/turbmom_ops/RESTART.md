@@ -260,3 +260,9 @@ boundary layer the dissipation length levels at 0.75 T, the transport length at 
 0.75. Reading: a blocking ratio (½ near a wall, 1 free) and a dissipation length Λ that is 0.7–1.0 T everywhere
 except ducts (2 W). Note for Result 96: K1 uses equal lengths in ducts, which D26 now says is wrong a priori; the
 table is still wanted as a status measurement. Next: derive the blocking ratio as a function of y/Λ.
+
+**2026-12-10, D27 (data, corrects D26).** With the true channel dissipation (budget files added to
+`data/channel_dns`), the transport/dissipation length ratio B is ½ in the log layer and rises to 0.8–0.9 at the
+centre; it follows B = ½(2a·y/Λ)^(1/3) within 7% at Re_τ 2003 (empirical exponent, one flow). Λ peaks at 0.6–0.7 h,
+between D7 and D23. Next: blind check of B on pipe/boundary-layer/Couette budgets (Codex item 3) and a forward test
+with Λ's cap as the single outer length (to-wall solver; reserve as the next result once Result 96 is in).
