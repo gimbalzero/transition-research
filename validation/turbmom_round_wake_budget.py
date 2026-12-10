@@ -99,7 +99,10 @@ def wake_metrics(eta, f, df, uv, k, S, geom):
     eps = P + A
     Le = trap(k ** 1.5 * w, eta) / eps
     kc = float(k[0])
-    return dict(N=N, M=M, P=P, A=A, eps=eps, P_over_eps=P / eps, A_over_eps=A / eps, A_over_P=A / P,
+    q = float(np.sqrt(k.max())); kh = k / k.max()
+    hat = dict(q=q, m=float(np.median((uv / S / np.maximum(-df, 1e-12) / np.sqrt(np.maximum(kh, 1e-12)))[m])),
+               a=(2 if j else 1) * trap(kh * w, eta), b=P / S, g=trap(kh ** 1.5 * w, eta))
+    return dict(hat=hat, N=N, M=M, P=P, A=A, eps=eps, P_over_eps=P / eps, A_over_eps=A / eps, A_over_P=A / P,
                 Leps_over_L=Le, sqrtk_peak=float(np.sqrt(k.max())), sqrtk_axis=float(np.sqrt(kc)))
 
 
@@ -114,7 +117,10 @@ def jet_metrics(eta, U, dU, uv, k, Lp, geom):
     A = (Lp if j else 0.5 * Lp) * trap(U * k * w, eta)
     eps = P + A
     Le = trap(k ** 1.5 * w, eta) / eps
-    return dict(N=N, M=M, P=P, A=A, eps=eps, P_over_eps=P / eps, A_over_eps=A / eps, A_over_P=A / P,
+    q = float(np.sqrt(k.max())); kh = k / k.max()
+    hat = dict(q=q, m=float(np.median((nut / Lp / np.sqrt(np.maximum(kh, 1e-12)))[m])),
+               a=(1 if j else 0.5) * trap(U * kh * w, eta), b=P / Lp, g=trap(kh ** 1.5 * w, eta))
+    return dict(hat=hat, N=N, M=M, P=P, A=A, eps=eps, P_over_eps=P / eps, A_over_eps=A / eps, A_over_P=A / P,
                 Leps_over_L=Le, sqrtk_peak=float(np.sqrt(k.max())), sqrtk_axis=float(np.sqrt(k[0])))
 
 
@@ -290,6 +296,68 @@ def main():
     for c in rep:
         d = rows[rep[c]]
         emit(f"  {c:16s} D = A/eps = {d['A_over_eps']:.3f}   amplification 1/(1-D) = eps/P = {1/d['P_over_eps']:.2f}")
+
+    # --- resolution check: halve the quadrature grid of every wake integral
+    emit("")
+    emit("== Resolution check (wake grids 4001 -> 2001 points; quantities P/eps, L_eps/L, M) ==")
+    e2 = np.linspace(0, 4.0, 2001)
+    worst = 0.0
+    for lab, S, sc in (("round wake disk", S_disk, 1.0), ("round wake DNS", S_dns, sc_dns)):
+        f, df, uv, k = round_wake(S, sc, 1.25, e2)
+        d2 = wake_metrics(e2, f, df, uv, k, S, "round")
+        for qn in ("P_over_eps", "Leps_over_L", "M"):
+            worst = max(worst, abs(d2[qn] / rows[rep[lab]][qn] - 1))
+    f, df, uv, k = plane_wake(0.085, e2, kpk, "A")
+    d2 = wake_metrics(e2, f, df, uv, k, 0.085, "plane")
+    for qn in ("P_over_eps", "Leps_over_L", "M"):
+        worst = max(worst, abs(d2[qn] / rows[rep["plane wake"]][qn] - 1))
+    emit(f"largest relative change over the wakes: {100*worst:.3f}% (criterion 2%)")
+
+    # --- Amendment 1: integral closed-form screen of nu_t = c sqrt(k) L, eps = k^1.5/(C L), measured shapes
+    emit("")
+    emit("== Amendment 1: integral screen, nu_t = c sqrt(k) L (core), eps_int = int k^1.5 dA/(C L), measured shapes ==")
+    emit("S = c q/m^,  q^2 = (c b^/m^)/(g^/C - c a^/m^);  no bounded state if D = c C a^/(m^ g^) >= 1")
+    for n in rep.values():
+        h = rows[n]["hat"]
+        emit(f"  shapes {n:38s} q {h['q']:.3f} m^ {h['m']:.4f} a^ {h['a']:.4f} b^ {h['b']:.4f} g^ {h['g']:.4f}")
+
+    def predict(h, c, C):
+        Dg = c * C * h["a"] / (h["m"] * h["g"])
+        if Dg >= 1:
+            return Dg, float("nan"), float("nan")
+        q = np.sqrt((c * h["b"] / h["m"]) / (h["g"] / C - c * h["a"] / h["m"]))
+        return Dg, q, c * q / h["m"]
+
+    scr = {}
+    for cal in ("plane wake", "plane jet"):
+        d = rows[rep[cal]]
+        c0, C0 = d["M"], d["Leps_over_L"]
+        emit(f"calibration on the {cal}: c = {c0:.4f}, C = {C0:.4f}")
+        for fac in (0.9, 1.0, 1.1):
+            C = C0 * fac
+            out = []
+            for fl in rep:
+                Dg, q, S = predict(rows[rep[fl]]["hat"], c0, C)
+                out.append((fl, Dg, q, S))
+                scr[f"{cal}|{fac}|{fl}"] = (Dg, q, S)
+            spw = [o for o in out if o[0] == "plane wake"][0][3]
+            spj = [o for o in out if o[0] == "plane jet"][0][3]
+            emit(f"  C x {fac:.1f}: " + "; ".join(f"{fl} D {Dg:.2f} q {q:.3f} S {S:.3f}" for fl, Dg, q, S in out))
+            emit(f"           round(disk shapes)/plane wake {out[0][3]/spw:.2f}; plane wake/plane jet {spw/spj:.2f}")
+    emit("q taken as an input (the measured intensity ratio), constants from the plane wake:")
+    c0, C0 = rows[rep["plane wake"]]["M"], rows[rep["plane wake"]]["Leps_over_L"]
+    for fl in ("round wake disk", "round wake DNS"):
+        h = rows[rep[fl]]["hat"]
+        S_mom = c0 * h["q"] / h["m"]
+        S_bud = h["q"] ** 3 * h["g"] / (C0 * (h["a"] * h["q"] ** 2 + h["b"]))
+        emit(f"  {fl:16s} q {h['q']:.3f}: S from momentum (c) {S_mom:.3f}; S from the k budget (C) {S_bud:.3f};"
+             f" measured {OUT['S_disk'] if 'disk' in fl else OUT['S_dns']:.3f}")
+        scr[f"q_input|{fl}"] = (S_mom, S_bud)
+    emit("C_mu proxy = M/(L_eps/L) = nu_t eps/k^2 (single-length closures hold it fixed):")
+    for fl in rep:
+        d = rows[rep[fl]]
+        emit(f"  {fl:16s} {d['M']/d['Leps_over_L']:.3f}")
+    OUT["screen"] = scr
     OUT["rows"] = rows
     OUT["H1"], OUT["H2"] = h1, h2
     Path(__file__).with_suffix(".log").write_text("\n".join(LOG) + "\n")

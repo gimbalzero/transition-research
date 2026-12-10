@@ -73,3 +73,37 @@ and momentum S = (c l) q: so q^2 = c l l_eps beta/(1 - D) with D = A/eps. d ln q
   plane wake       D = A/eps = 0.325   amplification 1/(1-D) = eps/P = 1.48
   plane jet        D = A/eps = 0.203   amplification 1/(1-D) = eps/P = 1.25
   round jet        D = A/eps = 0.261   amplification 1/(1-D) = eps/P = 1.35
+
+== Resolution check (wake grids 4001 -> 2001 points; quantities P/eps, L_eps/L, M) ==
+largest relative change over the wakes: 0.060% (criterion 2%)
+
+== Amendment 1: integral screen, nu_t = c sqrt(k) L (core), eps_int = int k^1.5 dA/(C L), measured shapes ==
+S = c q/m^,  q^2 = (c b^/m^)/(g^/C - c a^/m^);  no bounded state if D = c C a^/(m^ g^) >= 1
+  shapes round wake disk S=0.679 k/u'2=1.25     q 1.230 m^ 0.6820 a^ 11.7265 b^ 2.1188 g^ 4.8781
+  shapes round wake DNS  S=0.267 k/u'2=1.25     q 0.674 m^ 0.6820 a^ 11.7265 b^ 2.1188 g^ 4.8781
+  shapes plane wake S=0.085 k-shape A           q 0.381 m^ 0.8478 a^ 1.2426 b^ 0.3763 g^ 1.0963
+  shapes plane jet G&W L'=0.100                 q 0.291 m^ 0.3370 a^ 0.4735 b^ 0.1575 g^ 1.3173
+  shapes round jet HCG L'=0.094                 q 0.295 m^ 0.3791 a^ 3.1830 b^ 0.7815 g^ 5.4376
+calibration on the plane wake: c = 0.1889, C = 1.2848
+  C x 0.9: round wake disk D 0.77 q 0.778 S 0.215; round wake DNS D 0.77 q 0.778 S 0.215; plane wake D 0.29 q 0.353 S 0.079; plane jet D 0.23 q 0.318 S 0.178; round jet D 0.34 q 0.353 S 0.176
+           round(disk shapes)/plane wake 2.74; plane wake/plane jet 0.44
+  C x 1.0: round wake disk D 0.86 q 1.035 S 0.287; round wake DNS D 0.86 q 1.035 S 0.287; plane wake D 0.32 q 0.381 S 0.085; plane jet D 0.26 q 0.341 S 0.191; round jet D 0.37 q 0.384 S 0.191
+           round(disk shapes)/plane wake 3.37; plane wake/plane jet 0.44
+  C x 1.1: round wake disk D 0.94 q 1.700 S 0.471; round wake DNS D 0.94 q 1.700 S 0.471; plane wake D 0.36 q 0.410 S 0.091; plane jet D 0.28 q 0.364 S 0.204; round jet D 0.41 q 0.415 S 0.207
+           round(disk shapes)/plane wake 5.15; plane wake/plane jet 0.45
+calibration on the plane jet: c = 0.1159, C = 1.6393
+  C x 0.9: round wake disk D 0.60 q 0.524 S 0.089; round wake DNS D 0.60 q 0.524 S 0.089; plane wake D 0.23 q 0.300 S 0.041; plane jet D 0.18 q 0.272 S 0.094; round jet D 0.26 q 0.297 S 0.091
+           round(disk shapes)/plane wake 2.17; plane wake/plane jet 0.44
+  C x 1.0: round wake disk D 0.67 q 0.605 S 0.103; round wake DNS D 0.67 q 0.605 S 0.103; plane wake D 0.25 q 0.321 S 0.044; plane jet D 0.20 q 0.291 S 0.100; round jet D 0.29 q 0.319 S 0.098
+           round(disk shapes)/plane wake 2.34; plane wake/plane jet 0.44
+  C x 1.1: round wake disk D 0.74 q 0.711 S 0.121; round wake DNS D 0.74 q 0.711 S 0.121; plane wake D 0.28 q 0.343 S 0.047; plane jet D 0.22 q 0.309 S 0.106; round jet D 0.32 q 0.342 S 0.105
+           round(disk shapes)/plane wake 2.58; plane wake/plane jet 0.44
+q taken as an input (the measured intensity ratio), constants from the plane wake:
+  round wake disk  q 1.230: S from momentum (c) 0.341; S from the k budget (C) 0.356; measured 0.679
+  round wake DNS   q 0.674: S from momentum (c) 0.187; S from the k budget (C) 0.156; measured 0.267
+C_mu proxy = M/(L_eps/L) = nu_t eps/k^2 (single-length closures hold it fixed):
+  round wake disk  0.559
+  round wake DNS   0.361
+  plane wake       0.147
+  plane jet        0.071
+  round jet        0.087
