@@ -95,6 +95,10 @@ geometries without retuning.
 - In flight: R77 blind high-Re extrapolation of the wall principle (session_017M8mhs9bbH8tZhjfJPzBKR, branch
   claude/turbmom-wall-r77). Infra session (session_017M8mhrHd2HzwbLNoqyZrXu, claude/turbmom-infra-speed) was told
   to wrap up; merge its finished parts.
+- Launched 13:58 (model opus, effort medium): R79 Galilean test, temporal plane jet against plane wake
+  (session_017M8mhuVzEz3VCnELNGQs4g, claude/turbmom-unify-r79); R80 wall-layer velocity scale a priori
+  (session_017M8mhuTzw7bg5cVgtGhdNG, claude/turbmom-wall-r80); R81 bounded pressure-gradient damping, blind on
+  favourable gradients (session_017M8mhr4Yxbv7eywN2o2vNn, claude/turbmom-wall-r81).
 - Audit of 2026-12-10: `reports/turbmom_ops/audit_2026-12-10.md` (scorecard APG rows are not step-converged; two
   tau definitions; scorecard v2 queued).
 - Usage: archive each child as soon as it is merged (see lessons). R60-R68 children are archived.
