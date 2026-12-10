@@ -316,3 +316,13 @@ boundary layer 0.95–1.0 T (ratio about 1.7); a second reading of Φ gives 1.06
 and H together. Not blind in the strict sense (0.75 was derived after C × 0.8 had been seen). The judge
 (`.claude/agents/turbmom-judge.md`) now gates every reservation and audits every result. Next: K3 reservation
 (D31), judge gate, then Result 98. Next free result number: 98.
+
+**2026-12-10, after the Result 97 judge audit: which rows can count as evidence.** From
+`validation/turbmom_scorecard_unified.log`, Wilcox k-ω 2006 passes channel, pipe, open channel (except Re_τ 181),
+Couette–Poiseuille fixed wall, both still-air jets and the round/plane and wake/jet ratios. It fails: plane Couette
+(−8.9 to −13.3%, 0/6), channel Re_τ 186 (+6.6%), plane wake similarity (0.110, just above 0.105) and marched
+(0.037), mixing layers with co-flow r 0.6/0.9 (0.044–0.046 against 0.06–0.11), the wall jet (S 0.099, y_m/y½ 0.103)
+and APG boundary layers. A decisive criterion for any new candidate must include some of these rows (rule in
+`orchestration.md#judge`). The natural suite: jets + plane wake + co-flow mixing layer + plane Couette + wall jet,
+with one constant set. Result 97's jets alone do not count. D31's stress bound screened negative (plane jet leaves
+its band). Next free result number: 98.
