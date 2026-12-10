@@ -12,6 +12,16 @@ Turbulence (reports/turbmom_derivations.md D4, D6, D7; reports/turbmom_results/R
   inner (y+ < Y0):   nu_t = l^2 |S|,  l = kappa y (1 - exp(-y+/A))      (the principle's damping, D4)
   interface:         k = k+_log x total stress at the first node with y+ >= Y0 (Dirichlet, D4)
   free stream:       k = kinf U_e^2 (Dirichlet at the top)
+
+Option wall="klwidth" (Result 94; default wall="patch" is the treatment above, unchanged): treatment (W) of
+`klwidth` form 'd7' (damp 'local', blend exponent 2): no mixing-length patch, the energy equation is integrated to the
+wall with k = 0 there, and everywhere
+                     nu_t = C sqrt(k) L,   L = D [(LW y)^-n + W^-n]^(-1/n),   D = 1 - exp(-y*/A),
+                     y* = y sqrt(|tau|) (nu = 1),  tau = (1 + nu_t) du/dy (total stress, previous Picard iterate),
+                     eps = C_D k^1.5 / L_eps,  L_eps = eps_ratio L, or with eps_cap = c:
+                     L_eps = D [(eps_ratio LW y)^-n + (c W)^-n]^(-1/n)   (klwidth's elength, the same D).
+No new constant. `developed` is the fully developed channel limit of the same wall layer (same nu_t, length,
+damping, k-equation assembly and wall condition), used to check the option against klwidth.solve("channel").
 """
 from __future__ import annotations
 
@@ -42,9 +52,23 @@ def width(y, u, nut):
     return float(np.trapezoid(np.maximum(t, 0.0), y)) / max(tm, 1e-300)
 
 
-def nut_of(y, u, k, W, c, a1=None):
-    """nu_t on the current state (inner mixing length, outer C sqrt(k) L [bounded]) and the interface index."""
+def damping(y, S, nut, c):
+    """Treatment (W): D = 1 - exp(-y*/A), y* = y sqrt(|(1 + nu_t) du/dy|) (nu = 1; klwidth damp 'local')."""
+    return 1.0 - np.exp(-y * np.sqrt(np.abs((1.0 + nut) * S)) / c["A"])
+
+
+def nut_of(y, u, k, W, c, a1=None, wall="patch", nut_prev=None):
+    """nu_t on the current state (inner mixing length, outer C sqrt(k) L [bounded]) and the interface index.
+    wall="klwidth": nu_t = C sqrt(k) D L everywhere (D from nut_prev); returns the damped length and index 0."""
     S = np.gradient(u, y)
+    if wall == "klwidth":
+        L = damping(y, S, nut_prev, c) * length(y, W, c)
+        nut = c["C"] * np.sqrt(np.maximum(k, 0.0)) * L
+        if a1 is not None:
+            nut = np.minimum(nut, a1 * k / np.maximum(np.abs(S), 1e-300))
+        return nut, 0, L, S
+    if wall != "patch":
+        raise ValueError("wall must be 'patch' or 'klwidth'")
     tw = max((u[1] - u[0]) / (y[1] - y[0]), 1e-300)
     yp = y * np.sqrt(tw)
     j0 = int(np.argmax(yp >= c["Y0"]))
@@ -65,10 +89,44 @@ def integrals(y, u, ue):
     return th, ds
 
 
+def _k_update(y, u, k, nut, W, c, wall, ux, ko, cw, ce, kin, top="dirichlet"):
+    """One linearised solve of the k equation (Newton-linearised sink as in D4). wall="patch": k = k+ tau imposed
+    up to the interface y+ = Y0; wall="klwidth": k = 0 at the wall node only, damped lengths. top: 'dirichlet'
+    (k = kin, boundary layer) or 'symmetry' (dk/dy = 0, the channel centre of `developed`)."""
+    # k equation (outer region), Newton-linearised sink as in D4
+    S = np.gradient(u, y)
+    tw = max((u[1] - u[0]) / (y[1] - y[0]), 1e-300)
+    j0 = int(np.argmax(y * np.sqrt(tw) >= c["Y0"]))
+    L = length(y, W, c)
+    aw, ae = bl._diffusion(y, 1.0 + nut / c["sk"])
+    Le = c["eps_ratio"] * np.maximum(L, 1e-300)
+    if c.get("eps_cap") is not None:     # D23: dissipation length = wall branch eps_ratio*LW*y, capped at eps_cap*W
+        Le = ((c["eps_ratio"] * c["LW"] * np.maximum(y, 1e-300)) ** -c["n"] + (c["eps_cap"] * W) ** -c["n"]) ** (-1.0 / c["n"])
+    if wall == "klwidth":                # treatment (W): the damping D multiplies both lengths (klwidth form d7)
+        D = damping(y, S, nut, c)
+        Le = np.maximum(D * (c["eps_ratio"] * L if c.get("eps_cap") is None else Le), 1e-300)
+    sink = c["CD"] * np.sqrt(np.maximum(k, 0.0)) / Le
+    di = ux + aw + ae + cw + ce + 1.5 * sink
+    lo = -(aw + cw); up = -(ae + ce)
+    rhs = ux * ko + nut * S**2 + 0.5 * sink * k
+    if wall == "klwidth":
+        di[0], up[0], rhs[0] = 1.0, 0.0, 0.0
+    else:
+        tloc = (1.0 + nut) * S
+        di[:j0 + 1], lo[:j0 + 1], up[:j0 + 1] = 1.0, 0.0, 0.0
+        rhs[:j0 + 1] = c["CK"] * np.maximum(tloc[:j0 + 1], 0.0)
+    if top == "symmetry":
+        di[-1], lo[-1], rhs[-1] = 1.0, -1.0, 0.0
+    else:
+        di[-1], lo[-1], rhs[-1] = 1.0, 0.0, kin
+    return np.maximum(bl._tridiag_solve(lo, di, up, rhs), 1e-3 * kin)
+
+
 def march(u0, k0, y, x_end_theta=None, a1=None, dx_frac=0.02, picard=80, ptol=1e-9, kinf=1e-8, ue=None,
-          x_end=None, record=None, const=None, relax=0.5):
+          x_end=None, record=None, const=None, relax=0.5, wall="patch"):
     """March (u, k) from the inflow until Re_theta >= x_end_theta (ZPG) or x >= x_end (with ue: callable x -> U_e).
-    Returns dict with per-step histories (Re_theta, cf, H, x, W, it) and recorded profiles at Re_theta in record."""
+    Returns dict with per-step histories (Re_theta, cf, H, x, W, it) and recorded profiles at Re_theta in record.
+    wall: 'patch' (default, Result 88) or 'klwidth' (treatment W, Result 94; see the module docstring)."""
     c = consts(**(const or {}))
     n = len(y)
     uef = ue if ue is not None else (lambda xx: 1.0)
@@ -77,8 +135,13 @@ def march(u0, k0, y, x_end_theta=None, a1=None, dx_frac=0.02, picard=80, ptol=1e
     k = np.maximum(np.asarray(k0, float).copy(), kinf * ue0**2)
     # initial nu_t and W: the rule on the inflow state (fixed point in W)
     W = 0.6 * float(bl._delta99_interp(y, u))
+    nut = np.zeros(n)
     for _ in range(50):
-        nut, j0, L, S = nut_of(y, u, k, W, c, a1)
+        if wall == "klwidth":                          # fixed point in nu_t (D depends on the total stress)
+            for _ in range(30):
+                nut, j0, L, S = nut_of(y, u, k, W, c, a1, wall, nut)
+        else:
+            nut, j0, L, S = nut_of(y, u, k, W, c, a1)
         Wn = width(y, u, nut)
         if abs(Wn - W) < 1e-10 * W:
             break
@@ -106,25 +169,8 @@ def march(u0, k0, y, x_end_theta=None, a1=None, dx_frac=0.02, picard=80, ptol=1e
             di[0], up[0], rhs[0] = 1.0, 0.0, 0.0
             di[-1], lo[-1], rhs[-1] = 1.0, 0.0, ue_n
             u = bl._tridiag_solve(lo, di, up, rhs)
-            # k equation (outer region), Newton-linearised sink as in D4
-            S = np.gradient(u, y)
-            tw = max((u[1] - u[0]) / (y[1] - y[0]), 1e-300)
-            j0 = int(np.argmax(y * np.sqrt(tw) >= c["Y0"]))
-            L = length(y, W, c)
-            aw, ae = bl._diffusion(y, 1.0 + nut / c["sk"])
-            Le = c["eps_ratio"] * np.maximum(L, 1e-300)
-            if c.get("eps_cap") is not None:     # D23: dissipation length = wall branch eps_ratio*LW*y, capped at eps_cap*W
-                Le = ((c["eps_ratio"] * c["LW"] * np.maximum(y, 1e-300)) ** -c["n"] + (c["eps_cap"] * W) ** -c["n"]) ** (-1.0 / c["n"])
-            sink = c["CD"] * np.sqrt(np.maximum(k, 0.0)) / Le
-            di = ux + aw + ae + cw + ce + 1.5 * sink
-            lo = -(aw + cw); up = -(ae + ce)
-            rhs = ux * ko + nut * S**2 + 0.5 * sink * k
-            tloc = (1.0 + nut) * S
-            di[:j0 + 1], lo[:j0 + 1], up[:j0 + 1] = 1.0, 0.0, 0.0
-            rhs[:j0 + 1] = c["CK"] * np.maximum(tloc[:j0 + 1], 0.0)
-            di[-1], lo[-1], rhs[-1] = 1.0, 0.0, kin
-            k = np.maximum(bl._tridiag_solve(lo, di, up, rhs), 1e-3 * kin)
-            nn, j0, L, S = nut_of(y, u, k, W, c, a1)
+            k = _k_update(y, u, k, nut, W, c, wall, ux, ko, cw, ce, kin)
+            nn, j0, L, S = nut_of(y, u, k, W, c, a1, wall, nut)
             nut = (1 - relax) * nut + relax * nn
             if np.max(np.abs(u - uprev)) < ptol:
                 break
@@ -143,3 +189,29 @@ def march(u0, k0, y, x_end_theta=None, a1=None, dx_frac=0.02, picard=80, ptol=1e
         out[key] = np.array(out[key])
     out["final"] = dict(y=y, u=u, k=k, nut=nut, W=W)
     return out
+
+
+def developed(h, n=400, const=None, fac=1.0, wall="klwidth", picard=4000, tol=1e-10, relax=0.5, y1=0.05):
+    """Fully developed channel limit of the boundary-layer wall layer (Result 94 check): wall units (nu = 1,
+    u_tau = 1), stress tau = 1 - y/h exact, wall at y = 0, symmetry at y = h. nu_t from `nut_of`, k from `_k_update`
+    (same length, damping, assembly and wall condition as `march`), W = fac x `width` of the solution (h/2 for the
+    linear stress). Returns dict(y, u, k, nut, W, Ub_plus, it, err)."""
+    c = consts(**(const or {}))
+    y = np.concatenate([[0.0], np.geomspace(y1, h, n - 1)])
+    t = 1.0 - y / h
+    k = c["CK"] * np.maximum(t, 0.05); k[0] = 0.0
+    nut = np.zeros(n); W = 0.5 * fac * h
+    z = np.zeros(n)
+    for it in range(picard):
+        uy = t / (1.0 + nut)
+        u = np.concatenate([[0.0], np.cumsum(0.5 * (uy[1:] + uy[:-1]) * np.diff(y))])
+        k = _k_update(y, u, k, nut, W, c, wall, 0.0, z, z, z, 0.0, top="symmetry")
+        nn, _, _, _ = nut_of(y, u, k, W, c, None, wall, nut)
+        err = float(np.max(np.abs(nn - nut)) / max(np.max(nn), 1e-300))
+        nut = (1 - relax) * nut + relax * nn
+        W = fac * width(y, u, nut)
+        if err < tol:
+            break
+    uy = t / (1.0 + nut)
+    u = np.concatenate([[0.0], np.cumsum(0.5 * (uy[1:] + uy[:-1]) * np.diff(y))])
+    return dict(y=y, u=u, k=k, nut=nut, W=W, Ub_plus=float(np.trapezoid(u, y) / h), it=it, err=err)

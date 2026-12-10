@@ -69,7 +69,7 @@ def grid(geom, n, ri=None, first=None):
 
 
 def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10, maxit=3000, yp1=0.3, damp="local", form="d5",
-          wmode="r87", ynear=False, eps_cap=None):
+          wmode="r87", ynear=False, eps_cap=None, wfac=1.0):
     """yp1: first-cell height in wall units of the estimated friction Reynolds number (mode 'bulk':
     the Dean correlation, Re_tau ~ 0.09 (2 Re_b)^0.88, times 1.5 for the faster inner wall).
     damp: 'wall' -> y+ = y u_tau(wall)/nu; 'local' -> y* = y sqrt(|tau|)/nu (the principle's form,
@@ -88,7 +88,9 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
     ynear: y = distance to the nearest wall instead of to the owning wall (Result 92, reading B). Default False.
     eps_cap: None (default) -> D7's L_eps = 2 L.  A number c (form 'd7' only; D23/Result 93 uses c = 1) ->
            L_eps = D [(2 x 1.43 y)^-n + (c W)^-n]^(-1/n): the wall branch of L_eps stays 2 x that of L, its cap is c W
-           (D23: both lengths equal W far from the wall, the wake model). Same damping D and blend exponent as L."""
+           (D23: both lengths equal W far from the wall, the wake model). Same damping D and blend exponent as L.
+    wfac: core coefficient a on the width (Result 94, D22's scan in this solver): W -> a W wherever W enters
+           (L, and the cap of L_eps when eps_cap is set). Default 1.0 leaves the code path unchanged."""
     ck, er = (CK, 1.0) if form == "d5" else (CK7, 2.0)
     if eps_cap is not None and form != "d7":
         raise ValueError("eps_cap is defined for form 'd7' only")
@@ -180,6 +182,13 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
         if ynear:
             y = np.minimum(s - s[0], s[-1] - s)
         return y, np.where(own1, t1, t2), np.where(own1, W1, W2), r0
+
+    if wfac != 1.0:                                                  # Result 94: core coefficient a on W
+        _geometry = geometry
+
+        def geometry(tau, G, Cc):
+            y, tw, W, r0 = _geometry(tau, G, Cc)
+            return y, tw, wfac * W, r0
 
     # initial guess: equilibrium k with the laminar-like start
     nut0 = nu * 50 * ((1 - s**2) if geom == "pipe" else np.sin(np.pi * (s - s[0]) / (s[-1] - s[0])) ** 2)

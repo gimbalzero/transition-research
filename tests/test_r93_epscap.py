@@ -40,3 +40,11 @@ def test_eps_cap_d5_rejected():
     except ValueError:
         return
     raise AssertionError("eps_cap must be rejected for form d5")
+
+
+def test_r94_wfac_default_bit_identical_and_scales_cap():
+    a = K.solve("channel", 2000.0, "tau", n=400, form="d7", nexp=2.0, eps_cap=1.0)
+    b = K.solve("channel", 2000.0, "tau", n=400, form="d7", nexp=2.0, eps_cap=1.0, wfac=1.0)
+    assert np.array_equal(a["U"], b["U"]) and np.array_equal(a["k"], b["k"])
+    c = K.solve("channel", 2000.0, "tau", n=400, form="d7", nexp=2.0, eps_cap=1.0, wfac=0.85)
+    assert abs(c["W"][0] - 0.85 * a["W"][0]) < 1e-3 and c["Ub_plus"] > a["Ub_plus"]   # shorter cap -> faster
