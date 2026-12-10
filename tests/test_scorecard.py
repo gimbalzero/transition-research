@@ -78,3 +78,15 @@ def test_fast_other_paths():
     assert v["r56"] == pytest.approx(v["principle"], abs=1e-9)                    # Result 56: limit silent in the channel
     assert v["r53"] == pytest.approx(-1.2, abs=0.1) and v["r54"] == pytest.approx(-1.2, abs=0.1)   # Results 53/54 logs
     assert v["komega"] == pytest.approx(-0.5, abs=0.1)                                               # Result 50 log
+
+
+def test_r61_model_and_round_wake_identity():
+    """Result 61: model 'r61' resolves on the r52 path; the new 'round_wake' similarity kind differs from the plane
+    wake only through geometry, so with q = 0 and no r weighting (r60=False) it is the plane wake exactly."""
+    from turbmom import unify
+    m = SC.resolve("r61")
+    assert m["path"] == "r52" and m["geometric"] and m["axis"] == "production" and m["r60"]
+    kw = dict(iters=8, relax=0.2, max_step=4e-3, nxi=2000)
+    a = unify.symmetric("plane_wake", 0.3906, **kw)
+    b = unify.symmetric("round_wake", 0.3906, q=0.0, **kw)
+    assert b["S"] == pytest.approx(a["S"], rel=1e-12)
