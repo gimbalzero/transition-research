@@ -350,3 +350,35 @@ ill-conditioned and is not usable as such. Result 88 runs the boundary-layer tes
 including advection, the model's energy and stress/energy match the DNS within 6%, yet the outer shear is 25–35% low
 and drag is 7–11% high. So the energy budget does not set the extra shear; the outer length really is about half the
 duct's at a free edge. The stress–energy tie (0.22–0.34 everywhere) stands as an observation; it is not a closure.
+
+## D10. Outer length = half the stress-weighted extent of the whole turbulent region (2026-12-10) — NEGATIVE forward
+
+**Literature first.** The mirror-doubling of a width at symmetry planes is already in this project (Results 60, 71,
+`sigma.region_scale`); nothing new to search.
+
+**Idea.** Large eddies span the whole connected turbulent region and cross symmetry planes. Take the extent as the
+stress-weighted width, doubled where the region ends at a symmetry plane or axis, and the transport length as half
+of it. Then channel, open channel, pipe, wake and jet keep exactly what they have (half of a doubled one-sided
+width = W: D7 and Result 74 unchanged), and a boundary layer, which has no symmetry plane, gets W/2. This matches
+the DNS-implied 0.52 W of D8 with no new number. Couette (no symmetry plane, extent 2h) would get h, which D7 already
+showed is too short (+5.5 to +8.4%), so Couette was known to stay out.
+
+**Forward test** (`validation/turbmom_d10_half_extent.py`, Result 88 solver, D7 constants, ZPG Re_θ 1007–4061;
+grids 320/640 and steps 0.02/0.01 agree to 0.1 point; start-independent from the second station):
+
+| Outer length | C_f error | H error |
+|---|---|---|
+| W (Result 88, as written) | +6.6 to +11.4% | −3.1 to −5.4% |
+| W/2 (this entry) | −10.5 to −6.2% | +4.8 to +1.9% |
+
+With W/2 the solved energy is 5–13% above the DNS and stress/energy 0.24–0.26 against 0.26–0.28.
+**Fails**: it overshoots by about as much as W undershoots. The forward solve wants roughly 0.7 W, the DNS-implied
+(a-priori) value is 0.52 W; the two differ because the inverse-square blend and the solved energy both move when the
+length changes. No number is fitted here: a factor chosen to zero this table would be a per-flow constant.
+
+**What stands after D4–D10.** (1) Duct cores work with the wake's constant and W (post hoc, 1.5%). (2) The split of
+drag between annulus walls follows a per-wall W except for a thin rod. (3) A boundary layer needs an outer length
+between 0.5 W and 0.7 W; no geometric reading of W gives that without a new number. (4) Couette needs more than any
+width gives. (5) Stress/energy is 0.22–0.34 everywhere. The single-width picture is therefore incomplete at free
+edges and in one-signed-vorticity cores; the next derivation should start from what a free edge does physically
+(entrainment velocity, intermittent interface) rather than from another definition of width.

@@ -147,6 +147,8 @@ survivor; at most 2-3 child sessions at once.
 
 **R86 merged (2026-12-10, write-up 81513b3; child's own verification still running, parent re-run pending): NEGATIVE.** R81 + R84(b) passes 1/5 blind self-similar targets vs the principle's 2/5; beta 39 C_f -25.5% vs -7.9%. The principle remains the default for pressure-gradient layers.
 
+**D10 (2026-12-10): negative.** Outer length = half the mirror-doubled extent (BL gets W/2) overshoots in the forward ZPG march: C_f -10.5..-6.2% (W gives +6.6..+11.4%). BL wants ~0.7 W forward, 0.52 W a-priori; no fitted factor adopted. Open problem: the free edge and Couette. Parent verification of R86 running (scratchpad v86.out).
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about
