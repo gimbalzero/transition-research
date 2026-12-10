@@ -574,3 +574,7 @@ walls and plane jet, 0.30–0.32 wakes). The second is the sharper target: a law
 values would close the jet–wake gap. Candidates to derive next, on paper: its dependence on the mean-flow
 kinematics that distinguish a jet from a wake at equal production fraction (strain along the stream, i.e. the
 normal-stress production (u² − v²)∂U/∂x, which is large in a still-air jet and negligible in a small-deficit wake).
+
+**D12 outcome (Result 89, same day).** Held-out on Couette–Poiseuille flows: l_s equals W in every region whose
+stress falls linearly to zero, so it changes only one-signed-stress cases; there it is better (pure Couette +1.5 to
++3.8% against +6 to +9%) but the rule as a whole fails the family (7 of 21), mainly on the weakly sheared wall.

@@ -159,6 +159,8 @@ survivor; at most 2-3 child sessions at once.
 
 **D15 (2026-12-10): negative forward.** L_eps ~ L/(1-P/eps)^m (m 1/2-2/3) collapses the measured free-shear dissipation lengths (2.41x -> 1.10-1.17x) but the forward closure leaves the jets at S 0.19/0.21-0.23 (targets 0.105/0.094). The jet-wake gap is a1^2: stress/energy 0.22 (round jet), 0.27 (plane jet), 0.30-0.32 (wakes). Next derivation: a law for stress/energy from streamwise strain (normal-stress production), on paper first.
 
+**R89 merged (2026-12-10, 996ee5b): NEGATIVE for both caps.** Couette-Poiseuille 7/21 each; l_s = W wherever stress falls linearly to zero; l_s better only in one-signed stress (Couette +1.5..+3.8% vs +6..+9%). Weak-wall stress and zero-stress position are the failures; the principle is better there. Archived.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about
