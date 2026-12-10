@@ -230,4 +230,4 @@ gives both and handles unequal layers (waiting on Codex item 6c data and Result 
 Couette–Poiseuille; in the to-wall solvers it moves ducts from −0.3..+0.9% to +1.5..+3.0%, so its duct gain was an
 artefact of the y+ 60 patch solver. D22–D24 numbers carry a 1.5–2 point solver uncertainty. Next: fix ONE near-wall
 treatment for every flow (ducts, boundary layer, annulus, Couette–Poiseuille) and redo the D22/D24 table in it
-before reading anything at 2%. Next free result number: 94.
+before reading anything at 2%: this is Result 94 (reserved, child running). Next free result number: 95.
