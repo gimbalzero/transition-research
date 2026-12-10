@@ -65,6 +65,14 @@ geometries without retuning.
 - In flight: Result 65 (a state-dependent C_mu screen; decisive: wake/jet AND round/plane wake) and the infrastructure
   session (heldout.py, row cache, converged mixing layers).
 
+## Latest (R65, R66)
+- R65 (negative, screen): C_mu = a1^2 eps/P. a1 = -uv/k still spreads 1.35x and is not a function of P/eps
+  (plane wake 0.315 vs jets 0.24-0.25 at similar P/eps). Rodi ASM puts both round wakes in range with the far-wake
+  intensity q as input (6.9, 2.8), but wake/plane jet 0.50 fails. P/eps orders round vs plane wake, not wake vs jet.
+- R66 (running, session_017M8mhrtWzdwPKg8mh3DkfE, branch claude/turbmom-unify-r66): data-first test of whether the
+  cross-stream energy v'^2 (v2-f scaling nu_t = C_v v'^2 k/eps) collapses wakes, jets and channel within 1.2x. This
+  would link the wall principle's damping (wall blocking of v') to the free-shear amplitude gap.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about

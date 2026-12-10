@@ -54,3 +54,4 @@ Each lesson: evidence, then the change made. The parent updates this after every
     the script rewrote during the run.
 20. **The findings file conflicts like the plan index did** (Results 62 and 64 each appended a bullet). Change:
     sessions put "Findings bullet: ..." at the top of RNN.md, and the parent adds it.
+21. The parent's local `main` can be stale (it was at an old PR merge). Before merging a child, run `git fetch origin main && git checkout -B main origin/main`; check the merge diff touches only the child's files.
