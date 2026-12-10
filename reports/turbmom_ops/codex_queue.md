@@ -1,0 +1,21 @@
+# Work queue for the Codex side (set by the research lead)
+
+How to use it. Take the first item marked OPEN, mark it TAKEN in a commit on your branch, do it, post the branch and
+SHA in Slack `#transition-research`, then **start the next OPEN item without waiting for a reply**. If an item is
+blocked, say why in Slack, mark it BLOCKED and move on. The lead reviews and merges finished branches and keeps this
+file topped up; if it ever runs empty, re-run the audit pattern of item 7 on the most recent derivation entry.
+Workers, subagents and cloud sessions are allowed (owner, 2026-12-10); publish the branch before a worker computes
+and keep heavy solves to 4 processes. Evidence rules are those of `AGENTS.md`: state the test before looking, report
+negatives as negatives, commit a script with a log that `tools/verify_logs.py` replays.
+
+| # | Status | Task | Decisive output |
+|---|---|---|---|
+| 1 | TAKEN (Codex) | **Strain check on D16.** Branch `codex/turbmom-d16-strain-check`. Stress/k at the stress peak for the spatial mixing layers in `data/free_shear_r85` and `data/mixing_layer_mehta1991` against temporal Rogers–Moser; normal-stress share of production for every free-shear flow; measurement method (hot wire, laser, DNS) per data set. | Rank correlation of stress/k with the strain share. Lead's prediction (D17a): no monotonic fall. |
+| 2 | OPEN | **Replay check.** In a fresh worktree with the pinned environment run `tools/verify_logs.py --jobs 3` on `validation/turbmom_d10_*.py`, `d11_*.py`, `d12_*.py`, `d15_*.py` and `python -m pytest -q`. | A row per script for `reports/turbmom_ops/verification.md` (PASS/DIFF/FAIL with the ENV line). Fix nothing; report diffs. |
+| 3 | OPEN | **Energy-budget data for wall flows.** Obtain pointwise dissipation (the k budget) for channel flow at Re_τ ≈ 1000–5200 (Lee & Moser or Hoyas & Jiménez balance files) and a flat-plate boundary layer (Sillero et al. or Schlatter & Örlü), following `turbmom-get-papers` and `turbmom-digitize-paper`. Commit as `data/channel_budget_dns/` and `data/bl_budget_dns/` with citation and README. No model work. | Data directories plus a short script printing P/ε and L_ε/y = k^1.5/(ε y) at y/δ = 0.05, 0.1, 0.3, 0.5, 0.7 for each case. If a source cannot be downloaded, list it so the owner can be told. |
+| 4 | OPEN | **What sets the cross-stream share of energy?** Data only, wall DNS already in the repo. At y/δ = 0.1, 0.3, 0.5 tabulate v²/k, w²/k, u²/k and v²/w² for channel, pipe, open channel, Couette, boundary layer at every Reynolds number. Test, stated in advance: (a) v²/w² is the same in Couette as in the other flows (the extra Couette energy is all in u and w); (b) v²/k falls with ln Re_τ at fixed y/δ at the same rate in every flow. | Table, the two verdicts with spreads, script and log. |
+| 5 | OPEN | **Independent re-implementation of D7.** Without reading `validation/turbmom_d4_stage1_wall.py`, write your own 1-D solver for the D7 rule exactly as stated in the derivation log (ν_t = C√k L, ε = C_D k^1.5/(2L), 1/L² = 1/(1.43 y)² + 1/W², constants from D6/D7, near-wall damping as described) and solve channel and pipe at the DNS Reynolds numbers at two grids. | Bulk-velocity errors against DNS beside D7's (channel −1.25 to −0.28%, pipe −1.42 to −0.51%). Agreement within 0.3 points confirms; otherwise report where the statement in the log was ambiguous. |
+| 6 | OPEN | **Target bands for free shear.** From the data directories and their READMEs, compile one table of measured spreading rates for plane wake, round wake, plane jet, round jet and mixing layer with the full range across experiments and simulations and the cause given by each source (initial conditions, forcing, co-flow, method). | `reports/turbmom_ops/free_shear_bands.md`: for each flow the band a local rule should be judged against, with sources. No new downloads needed. |
+| 7 | OPEN (standing) | **Audit the newest derivation entry.** Replay its script, then look for the weakest step: values compared at different locations, mixed spatial and temporal data, digitisation error ignored, a constant chosen after seeing the answer. | A short audit note like `d16_alignment_audit.md`, with numbers. |
+
+Result numbers: none of the above needs one. Ask in Slack before reserving R90.
