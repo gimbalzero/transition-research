@@ -1,0 +1,170 @@
+"""k-L rule with a constant-free outer width (derivations D4/D5; Result 87).
+
+    nu_t = C sqrt(k) L,   eps = C_D k^1.5 / L,   k transported (sigma_k = 1), integrated to the wall
+    L = LW * D(y+) * [ y^-n + W^-n ]^(-1/n),   D = 1 - exp(-y+/A)   (the principle's damping, A 25.2)
+    W = (integral of |tau| over the region a wall owns) / (that wall's stress x its perimeter)
+
+Constants: C 0.1374, C_D 0.8371 (plane wake, Result 74), kappa 0.401, LW = kappa / (C sqrt(k+)) = 1.70,
+k+ = 1/sqrt(C C_D). With L_nu = L_eps = L, local equilibrium gives exactly the van Driest mixing length
+l = kappa y D (see R87.md), so no new constant enters at the wall.
+
+One-dimensional parallel flows: 'channel' (planar, walls at s = 0 and 2), 'pipe' (r from axis 0 to wall 1),
+'annulus' (r from r_i to r_i + 2; half gap = 1). Exact stress balance tau = C psi(s) - G phi(s):
+planar tau = C - G s; cylindrical tau = -G r/2 + C/r. Each wall owns the region out to the zero-stress point;
+y is the distance to that wall. Mode 'tau': nu = 1/Re_tau, wall stress 1 (channel, pipe). Mode 'bulk':
+nu = 1/Re_b (bulk velocity 1, half gap 1), G and C from U = 0 on both walls and the bulk velocity.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+C, CD, KAP, A = 0.1374, 0.8371, 0.401, 25.2
+CK = 1.0 / np.sqrt(C * CD)
+LW = KAP / (C * np.sqrt(CK))
+
+
+def _tri(a, b, c, d):
+    n = len(d); cp = np.zeros(n); dp = np.zeros(n)
+    cp[0] = c[0] / b[0]; dp[0] = d[0] / b[0]
+    for i in range(1, n):
+        m = b[i] - a[i] * cp[i - 1]
+        cp[i] = c[i] / m if i < n - 1 else 0.0
+        dp[i] = (d[i] - a[i] * dp[i - 1]) / m
+    x = np.zeros(n); x[-1] = dp[-1]
+    for i in range(n - 2, -1, -1):
+        x[i] = dp[i] - cp[i] * x[i + 1]
+    return x
+
+
+def _cum(g, s):
+    return np.concatenate([[0.0], np.cumsum(0.5 * (g[1:] + g[:-1]) * np.diff(s))])
+
+
+def blend(y, W, n):
+    y = np.maximum(y, 1e-300)
+    if n == np.inf:
+        return np.minimum(y, W)
+    return y * (1.0 + (y / W) ** n) ** (-1.0 / n)
+
+
+def grid(geom, n, ri=None, first=None):
+    """Nodes clustered at the walls (tanh); pipe: clustered at r = 1 only. The stretching is the weakest
+    whose first cell is at most `first` (half-gap units)."""
+    t = np.linspace(0, 1, n)
+
+    def mk(b):
+        if geom == "pipe":
+            return np.tanh(b * t) / np.tanh(b)
+        x = 2 * 0.5 * (1 + np.tanh(b * (2 * t - 1)) / np.tanh(b))   # 0..2, both ends clustered
+        return x if geom == "channel" else ri + x
+    for b in np.linspace(1.0, 12.0, 1101):
+        x = mk(b)
+        if (geom == "pipe" or x[1] - x[0] <= first) and x[-1] - x[-2] <= first:
+            return x
+    return x
+
+
+def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10, maxit=3000, yp1=0.3, damp="wall"):
+    """yp1: first-cell height in wall units of the estimated friction Reynolds number (mode 'bulk':
+    the Dean correlation, Re_tau ~ 0.09 (2 Re_b)^0.88, times 1.5 for the faster inner wall).
+    damp: 'wall' -> y+ = y u_tau(wall)/nu; 'local' -> y* = y sqrt(|tau|)/nu (the principle's form,
+    d sqrt(tau_w) sqrt(t)/nu)."""
+    ret = Re if mode == "tau" else 1.5 * 0.09 * (2 * Re) ** 0.88
+    s = grid(geom, n, ri, yp1 / ret)
+    cyl = geom != "channel"
+    m = s if cyl else np.ones_like(s)
+    nu = 1.0 / Re
+    phi = 0.5 * s if cyl else s
+    psi = (1.0 / np.maximum(s, 1e-300)) if cyl else np.ones_like(s)
+    if geom == "pipe":
+        psi = np.zeros_like(s)                                       # C = 0 on the axis
+    area = np.trapezoid(m, s)
+    walls = [0, n - 1] if geom != "pipe" else [n - 1]
+
+    def momentum(nut):
+        mu = nu + nut
+        if geom == "pipe":                                           # U(1) = 0, integrate from the wall
+            Ph = _cum(phi / mu, s); Ph = Ph - Ph[-1]
+            if mode == "tau":
+                G = 2.0
+            else:
+                G = 1.0 / (np.trapezoid(-Ph * m, s) / area)
+            U = -G * Ph; Cc = 0.0
+        else:
+            Ph = _cum(phi / mu, s); Ps = _cum(psi / mu, s)           # U = C Ps - G Ph, U(0) = 0
+            if mode == "tau":                                        # channel only: tau_w = 1, symmetric
+                G = 1.0; Cc = G * Ph[-1] / Ps[-1]
+            else:
+                M = np.array([[Ps[-1], -Ph[-1]],
+                              [np.trapezoid(Ps * m, s) / area, -np.trapezoid(Ph * m, s) / area]])
+                Cc, G = np.linalg.solve(M, [0.0, 1.0])
+            U = Cc * Ps - G * Ph
+        tau = Cc * psi - G * phi
+        return U, tau, G, Cc
+
+    def geometry(tau, G, Cc):
+        """zero-stress point, owner of each node, distance y to its wall, wall stress, width W."""
+        if geom == "pipe":
+            y = 1 - s; tw = np.full_like(s, abs(tau[-1])); W = np.full_like(s, 1.0 / 3.0)
+            return y, tw, W, 0.0
+        if cyl:
+            r0 = np.sqrt(max(2 * Cc / G, 0.0)); F = lambda r: -G * r**3 / 6 + Cc * r
+        else:
+            r0 = Cc / G; F = lambda r: Cc * r - G * r**2 / 2
+        r0 = min(max(r0, s[0]), s[-1])
+        own1 = s <= r0
+        t1, t2 = abs(tau[0]), abs(tau[-1])
+        p1, p2 = (s[0], s[-1]) if cyl else (1.0, 1.0)
+        W1 = abs(F(r0) - F(s[0])) / (t1 * p1); W2 = abs(F(s[-1]) - F(r0)) / (t2 * p2)
+        y = np.where(own1, s - s[0], s[-1] - s)
+        return y, np.where(own1, t1, t2), np.where(own1, W1, W2), r0
+
+    # initial guess: equilibrium k with the laminar-like start
+    nut0 = nu * 50 * ((1 - s**2) if geom == "pipe" else np.sin(np.pi * (s - s[0]) / (s[-1] - s[0])) ** 2)
+    U, tau, G, Cc = momentum(nut0)
+    y, tw, W, r0 = geometry(tau, G, Cc)
+    k = CK * np.maximum(np.abs(tau), 0.05 * tw)
+    hist = []
+    for it in range(maxit):
+        yp = y * np.sqrt(tw if damp == 'wall' else np.abs(tau)) / nu
+        L = LW * (1 - np.exp(-yp / A)) * (blend(y, W, nexp) if width else y)
+        nut = C * np.sqrt(k) * L
+        U, tau, G, Cc = momentum(nut)
+        y, tw, W, r0 = geometry(tau, G, Cc)
+        yp = y * np.sqrt(tw if damp == 'wall' else np.abs(tau)) / nu
+        L = LW * (1 - np.exp(-yp / A)) * (blend(y, W, nexp) if width else y)
+        nut = C * np.sqrt(k) * L
+        S = tau / (nu + nut)
+        # k equation: d/ds[m (nu + nut) dk/ds] + m (P - eps) = 0
+        mf = 0.5 * (m[1:] + m[:-1]); df = 0.5 * (nut[1:] + nut[:-1]) + nu
+        g = mf * df / np.diff(s)
+        vol = np.zeros_like(s); vol[1:-1] = 0.5 * (s[2:] - s[:-2]) * m[1:-1]
+        vol[0] = 0.5 * (s[1] - s[0]) * max(m[0], 0.25 * (s[1] - s[0]))
+        vol[-1] = 0.5 * (s[-1] - s[-2]) * m[-1]
+        a = np.zeros_like(s); c = np.zeros_like(s); a[1:] = -g; c[:-1] = -g
+        sink = CD * np.sqrt(k) / np.maximum(L, 1e-300)
+        b = -(a + c) + vol * sink * 1.5
+        d = vol * (nut * S**2 + 0.5 * sink * k)
+        for w in walls:
+            a[w] = c[w] = 0.0; b[w] = 1.0; d[w] = 0.0
+        kn = np.maximum(_tri(a, b, c, d), 0.0)
+        err = np.max(np.abs(kn - k)) / np.max(kn)
+        k = 0.6 * k + 0.4 * kn
+        hist.append(err)
+        if err < tol:
+            break
+    yp = y * np.sqrt(tw if damp == 'wall' else np.abs(tau)) / nu
+    L = LW * (1 - np.exp(-yp / A)) * (blend(y, W, nexp) if width else y)
+    nut = C * np.sqrt(k) * L
+    U, tau, G, Cc = momentum(nut)
+    y, tw, W, r0 = geometry(tau, G, Cc)
+    Ub = np.trapezoid(U * m, s) / area
+    out = dict(s=s, U=U, k=k, nut=nut, tau=tau, G=G, C=Cc, r0=r0, Ub=Ub, it=it, err=hist[-1],
+               last=(min(hist[-20:]), max(hist[-20:])), converged=hist[-1] < tol)
+    if geom == "pipe":
+        out["tw"] = (abs(tau[-1]),); out["W"] = (1.0 / 3.0,)
+    else:
+        out["tw"] = (abs(tau[0]), abs(tau[-1])); out["W"] = (W[0], W[-1])
+    if mode == "tau":
+        out["Ub_plus"] = Ub / np.sqrt(out["tw"][-1]) * (1.0 if geom == "pipe" else 1.0)
+    return out
