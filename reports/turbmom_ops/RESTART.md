@@ -42,12 +42,30 @@ geometries without retuning.
   The rule is committed (ff1fabd).
 - **Infra (speed):** `src/turbmom/heldout.py`, a scorecard row cache, converged mixing-layer grids, and logging of
   Picard cycle bounds.
+- **Result 62: decisive fail (reported 06:31 UTC; write-up in progress).** No transported closure passes the round wake.
+  Round-wake S / round:plane-wake ratio:
+  - R18 0.038/0.55; R50 0.038/0.63; H-sigma 0.040/0.86;
+  - R53 0.059/1.05; R54 0.170/1.33;
+  - k-omega 0.042/1.14; SA 0.164/1.38 (neither has a bounded similarity state).
+
+  Target: S 0.27-0.68, ratio 2.6-9.4. Transport moves the ratio the right way only for closures with a carried
+  length, or with no destruction term, and by at most 1.4x.
+- **Result 63:** its own closed-form screen predicts failure (plane jet about 0.30). The parent stopped the full
+  scorecard: it confirms with similarity solves only and writes up a screened negative.
 - Result 62's early sign (before its stall): the R41/R50 transported closures give round-wake S of about 0.04; k-omega
   and SA have no bounded x^(1/3) similarity state. All children were stalled 03:43-06:30 UTC on the shared usage limit
   and were resumed at 06:31.
 - Result 61's checks passed on re-verification (both scripts reproduce; 74 tests pass).
 
 ## Next decisions
+- **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
+  wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about
+  1.2-1.4). In the plane wake k ~ x^-1, sustained by production. So the round wake looks like freely decaying
+  turbulence carrying a passive deficit, and its spreading would be set by large-eddy decay physics, whose exponent
+  depends on initial conditions (Saffman/Loitsyansky invariants). That would also explain why free-shear rates
+  depend on the generator. Candidate: an eddy velocity transported with destruction set by the region's large-eddy
+  scale (one-equation, region length), not by a local equilibrium. Screen it in closed-form similarity (round and
+  plane wake, plane jet) before any session.
 - If Result 62 passes the round wake, combine the transported eddy velocity with Result 61's entrainment edge, and
   re-score everything plus the held-out set.
 - If it fails, the missing input is probably non-local in time (the initial conditions / coherent structures that
