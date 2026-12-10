@@ -1,0 +1,8 @@
+Measured: plane wake S 0.060 (DNS unforced) to 0.105 (weakly forced; experiments 0.075-0.105); temporal plane jet 0.0715;
+          spatial plane jet 0.100-0.110, q 0.29, P/eps 0.79-0.80; round jet 0.086-0.102, q 0.30; round wake 0.27-0.68
+scale on C | grid | plane wake S, q, P/eps | plane jet S, q, P/eps | jet/wake | round jet S, q | round wake S
+1.00 | 1001 | 0.0851 0.380 0.648 | 0.1752 0.348 0.734 | 2.059 | 0.2334 0.499 | 0.1461
+1.00 | 2001 | 0.0850 0.380 0.649 | 0.1751 0.348 0.735 | 2.061 | 0.2330 0.498 | 0.1449
+0.80 | 1001 | 0.0592 0.328 0.711 | 0.1238 0.303 0.786 | 2.090 | 0.1557 0.399 | 0.0872
+0.80 | 2001 | 0.0592 0.328 0.711 | 0.1238 0.303 0.786 | 2.091 | 0.1555 0.399 | 0.0868
+Uniform eddy viscosity (closed form): spatial plane jet S = 3.107/R_T, temporal S = 1.386/R_T, ratio 2.24

@@ -651,3 +651,48 @@ four times too small for the plane jet, and the wrong ordering for the round jet
 mixing layers (assigned to Codex) shows otherwise. A competing explanation for the one low spatial plane-jet value
 is the measurement: Gutmark & Wygnanski used hot wires, and in this repository's round-jet data the hot-wire
 stresses are far below the laser ones (D16 script, row not kept). The round jet's 0.26 is a laser value and stands.
+
+**D16, overlap note.** Results 66–68 and 80 had already tested stress/v² and v²/k a priori across free shear and walls
+(negative as closures). D16 adds only the log-region agreement of stress/v² including Couette, and the pointwise
+free-shear values; it does not reopen those results.
+
+## D17b. The plane jet and the plane wake are one flow in time (2026-12-10) — a symmetry, and what it does to the target
+
+**Statement.** A flow that develops in time from a plane sheet of excess momentum (temporal jet) and one that
+develops from a sheet of momentum deficit (temporal wake) are the same solution of the equations of motion: change to
+a frame moving with the outer stream and reverse the stream direction. Both conserve ∫U dy. A small-deficit wake
+behind a body is this temporal flow seen from the body. So:
+1. Any difference between measured temporal jets and wakes is a difference of starting disturbances, not of flow
+   type. Result 79's undecided gap (transport length 0.14–0.15 against 0.17–0.21 half-widths) is the same band the
+   wake shows by itself (growth 0.060–0.105).
+2. Every closure built from local, frame-independent quantities gives the temporal jet and the wake the same rate.
+   The whole plane "jet–wake anomaly" is therefore the step from the temporal jet to the jet that develops in space
+   in still air. Results 83 and 85 found this empirically (the still-air jet "stands apart"); the symmetry says it
+   must be so. (Not found stated in the sources held here; no new literature search.)
+
+**What the step is worth** (`validation/turbmom_d17_temporal_symmetry.py`, grids 1001 and 2001 agree to 0.1%).
+With a uniform eddy viscosity the spatial jet spreads 2.24 times the temporal rate (closed form). The Result 74
+k-width model gives 2.06–2.09, whatever its constant. Measured: spatial jet 0.100–0.110 over temporal jet 0.0715 =
+1.40–1.54; over the wake band 0.060–0.105 = 0.95–1.83.
+
+| Transport constant | Plane wake S | Plane jet S, q, P/ε | Round jet S, q | Round wake S |
+|---|---|---|---|---|
+| as calibrated on the wake experiment | 0.085 | 0.175, 0.348, 0.735 | 0.233, 0.50 | 0.146 |
+| × 0.8 (wake at the unforced end of its band) | 0.059 | 0.124, 0.303, 0.786 | 0.156, 0.40 | 0.087 |
+| Measured | 0.060–0.105 | 0.100–0.110, 0.29, 0.79–0.80 | 0.086–0.102, 0.30 | 0.27–0.68 |
+
+**Reading.** (i) Two thirds of the plane-jet miss of Result 74 (+67%) came from calibrating on the forced end of
+the wake band: with the wake at its unforced value, which the temporal-jet simulation (0.0715) supports
+independently, the plane jet is +13 to +24% with its energy level and production fraction matching the
+measurements. This is a post hoc change of calibration target inside the measured band, not a blind result.
+(ii) A residual remains: the model's space/time ratio is 2.1, the measured one 1.4–1.8. (iii) The round flows are a
+separate problem and are untouched: round jet +55%, with the model's energy a third too high; round wake far low.
+By the same symmetry the round wake is the temporal round jet, a nearly freely decaying state (Result 64) whose rate
+depends on its starting intensity.
+
+**Status.** Kept as a framing result. The free-shear problem now splits into three, in order of size:
+(a) plane versus round (the round jet's energy level), (b) the space/time ratio of the still-air plane jet (15–45%),
+(c) the starting-condition band, which no local rule can remove. **Prediction to test (new data needed):** jets in
+a co-flowing stream join the two limits; their normalised growth should fall from the still-air value to the
+temporal value as the co-flow rises, by the model's factor (2.1) if the model is right and by about 1.5 if the
+measurements above are. Sources to find: Bradbury & Riley (1967), Everitt & Robins (1978).

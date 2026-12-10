@@ -171,6 +171,8 @@ lines; removed, re-verification running. Remote main now carries the shared Clau
 
 **2026-12-10, D16 audit merged (Codex, PR #8).** Spatial plane jet stress/k 0.277 against spatial wake 0.361: D16's claim is narrowed, stress/energy and dissipation length both remain in play; lead: spatially developing jets are lower than temporal ones (streamwise strain). Owner: both runtimes may freely use child/cloud sessions, workflows and subagents.
 
+**2026-12-10, D17a/D17b.** D17a: streamwise strain cannot explain lower stress/energy in spatial jets (wrong sign, 4x too small). D17b: temporal plane jet and plane wake are the same flow by symmetry, so the plane jet–wake anomaly is the space/time step of the still-air jet (model 2.1, measured 1.4–1.8) plus the wake's starting-condition band; with the R74 constant x0.8 (wake at its unforced value 0.059) the plane jet is 0.124 with q and P/ε matching. Round jet (+55%) and round wake remain. Next: co-flowing-jet data as the test; the round jet's energy level. Codex has a standing queue in `reports/turbmom_ops/codex_queue.md`.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about
