@@ -69,7 +69,7 @@ def grid(geom, n, ri=None, first=None):
 
 
 def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10, maxit=3000, yp1=0.3, damp="local", form="d5",
-          wmode="r87", ynear=False):
+          wmode="r87", ynear=False, eps_cap=None):
     """yp1: first-cell height in wall units of the estimated friction Reynolds number (mode 'bulk':
     the Dean correlation, Re_tau ~ 0.09 (2 Re_b)^0.88, times 1.5 for the faster inner wall).
     damp: 'wall' -> y+ = y u_tau(wall)/nu; 'local' -> y* = y sqrt(|tau|)/nu (the principle's form,
@@ -85,14 +85,26 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
            of one-signed stress (split at the zero-stress point), T_i = G_i x int|tau| dr / max|tau| on layer i (G_i as
            in 'G'; 1 in the planar channel). Pipe: two mirrored layers along a diameter, L_o = T. One layer (zero-stress
            point at a wall): L_o = T/sqrt(2).
-    ynear: y = distance to the nearest wall instead of to the owning wall (Result 92, reading B). Default False."""
+    ynear: y = distance to the nearest wall instead of to the owning wall (Result 92, reading B). Default False.
+    eps_cap: None (default) -> D7's L_eps = 2 L.  A number c (form 'd7' only; D23/Result 93 uses c = 1) ->
+           L_eps = D [(2 x 1.43 y)^-n + (c W)^-n]^(-1/n): the wall branch of L_eps stays 2 x that of L, its cap is c W
+           (D23: both lengths equal W far from the wall, the wake model). Same damping D and blend exponent as L."""
     ck, er = (CK, 1.0) if form == "d5" else (CK7, 2.0)
+    if eps_cap is not None and form != "d7":
+        raise ValueError("eps_cap is defined for form 'd7' only")
 
     def length(y, W, yp):
         D = 1 - np.exp(-yp / A)
         if form == "d5":
             return LW * D * (blend(y, W, nexp) if width else y)
         return D * (blend(LW7 * y, W, nexp) if width else LW7 * y)
+
+    def elength(y, W, yp, L):
+        """dissipation length divided by er (so that eps = C_D k^1.5 / (er x elength))."""
+        if eps_cap is None:
+            return L
+        D = 1 - np.exp(-yp / A)
+        return D * (blend(2.0 * LW7 * y, eps_cap * W, nexp) if width else 2.0 * LW7 * y) / er
     ret = Re if mode == "tau" else 1.5 * 0.09 * (2 * Re) ** 0.88
     s = grid(geom, n, ri, yp1 / ret)
     cyl = geom != "channel"
@@ -192,7 +204,7 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
         vol[0] = 0.5 * (s[1] - s[0]) * max(m[0], 0.25 * (s[1] - s[0]))
         vol[-1] = 0.5 * (s[-1] - s[-2]) * m[-1]
         a = np.zeros_like(s); c = np.zeros_like(s); a[1:] = -g; c[:-1] = -g
-        sink = CD * np.sqrt(k) / np.maximum(er * L, 1e-300)
+        sink = CD * np.sqrt(k) / np.maximum(er * elength(y, W, yp, L), 1e-300)
         b = -(a + c) + vol * sink * 1.5
         d = vol * (nut * S**2 + 0.5 * sink * k)
         for w in walls:

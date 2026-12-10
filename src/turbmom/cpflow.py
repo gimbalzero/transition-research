@@ -14,6 +14,8 @@ cap per region:  'W'  -> integral(|tau|) / |tau_wall|                         (D
                  'none' -> no cap.
                  'region' -> one length for both regions, L_o^2 = 1/2 sum_i T_i^2 over the layers of one-signed stress
                              (Result 92, D20; see region_length). The split s_sp and y are unchanged.
+eps_cap: None (default) -> L_eps = 2 L (D7).  A number c (D23/Result 93: c = 1) -> L_eps = D [(2 x 1.43 y)^-n + (c cap)^-n]^(-1/n),
+         the same region cap, damping and exponent as L; no cap -> L_eps = 2 L.
 Modes: 'G'    given G (vector) and wall velocities; T1 from U(2) = U2.
        'bulk' given bulk velocity (vector) and wall velocities; T1 and G from U(2) = U2 and the bulk.
        'tau'  given T1 and G; U(2) free (wall-unit solves: T1 = 1, nu = 1/Re_tau).
@@ -87,7 +89,7 @@ def caps(T1, G, cap):
 
 
 def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=2.0, n=800, ret=None,
-          yp1=0.3, tol=1e-10, maxit=6000, relax=0.4, freeze=300):
+          yp1=0.3, tol=1e-10, maxit=6000, relax=0.4, freeze=300, eps_cap=None):
     """Re: 1/nu (half gap 1). Vectors may be scalars (one component). ret: friction Reynolds number used only to
     size the first cell (yp1 wall units); default 0.1 Re."""
     U0 = np.atleast_1d(np.asarray(U0, float)); U2 = np.atleast_1d(np.asarray(U2, float))
@@ -129,6 +131,15 @@ def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=
         D = 1 - np.exp(-yp / A)
         return D * np.where(np.isfinite(cp), blend(LW7 * y, np.where(np.isfinite(cp), cp, 1.0), nexp), LW7 * y)
 
+    def elength2(y, cp, ta, L):
+        """the dissipation length L_eps (D7: 2 L)."""
+        if eps_cap is None:
+            return 2.0 * L
+        yp = y * np.sqrt(ta) / nu
+        D = 1 - np.exp(-yp / A)
+        fin = np.isfinite(cp)
+        return D * np.where(fin, blend(2.0 * LW7 * y, eps_cap * np.where(fin, cp, 1.0), nexp), 2.0 * LW7 * y)
+
     nut0 = nu * 50 * np.sin(np.pi * s / 2.0) ** 2
     U, tau, T, Gm = momentum(nut0)
     y, cp, ssp, cc = geometry(T, Gm)
@@ -151,7 +162,7 @@ def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=
         vol = np.zeros_like(s); vol[1:-1] = 0.5 * (s[2:] - s[:-2])
         vol[0] = 0.5 * (s[1] - s[0]); vol[-1] = 0.5 * (s[-1] - s[-2])
         a = np.zeros_like(s); c = np.zeros_like(s); a[1:] = -g; c[:-1] = -g
-        sink = CD * np.sqrt(k) / np.maximum(2.0 * L, 1e-300)
+        sink = CD * np.sqrt(k) / np.maximum(elength2(y, cp, ta, L), 1e-300)
         b = -(a + c) + vol * sink * 1.5
         d = vol * (nut * S**2 + 0.5 * sink * k)
         for w in walls:
