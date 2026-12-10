@@ -578,3 +578,45 @@ normal-stress production (u² − v²)∂U/∂x, which is large in a still-air j
 **D12 outcome (Result 89, same day).** Held-out on Couette–Poiseuille flows: l_s equals W in every region whose
 stress falls linearly to zero, so it changes only one-signed-stress cases; there it is better (pure Couette +1.5 to
 +3.8% against +6 to +9%) but the rule as a whole fails the family (7 of 21), mainly on the weakly sheared wall.
+
+## D16. Which energy does the shear stress follow? (2026-12-10) — PARTIAL (data only); corrects D15
+
+**Literature first (from memory, no new search).** Townsend (1961) and Bradshaw (1967): near a wall part of the
+energy is "inactive" (large, wall-parallel motion that carries no shear stress). Rotta's stress balance gives
+stress ∝ v² × shear × time scale, which is the basis of algebraic-stress models and of Durbin's (1991) v²–f model,
+ν_t = 0.22 v² k/ε. Nothing below is new physics; the question is which ratio is the most constant in our data.
+
+**On paper.** The balance for the shear stress is production v²·S against pressure scrambling ∝ stress·ε/k, so
+stress/k = c (v²/k)(S k/ε). With S k/ε = (P/ε)/(stress/k) this gives
+  **stress/k = √(c · P/ε) · √(v²/k)**, i.e. stress/√(k v²) = √(c P/ε), and C_μ of D14 = c · v²/k.
+Where production equals dissipation the stress should follow the geometric mean of k and v².
+
+**Check** (`validation/turbmom_d16_stress_ratios.py`, wall DNS at Re_τ ≥ 900, boundary layer Re_θ ≥ 2000):
+
+| Ratio, spread (max/min) over channel, pipe, open channel, Couette, boundary layer | y = 0.1δ | 0.3δ | 0.5δ | 0.7δ |
+|---|---|---|---|---|
+| stress/k | 1.47 | 1.58 | 1.49 | 1.54 |
+| stress/v² | 1.12 | 1.29 | 1.47 | 1.89 |
+| stress/√(k v²) | 1.21 | 1.20 | 1.24 | 1.49 |
+
+- In the log region stress/v² is 0.69–0.77 in all five wall flows, **including Couette**, whose stress/k (0.18) is
+  the outlier against 0.21–0.26. Couette's low stress/energy is extra energy that does not carry stress
+  (v²/k 0.23 against 0.30–0.36), as Townsend's picture says.
+- Across the whole layer the geometric mean is the steadiest: 0.36–0.45 to 0.5δ (c = 0.13–0.20 at P = ε).
+- Free shear, pointwise at the shear peak: round jet stress/k 0.276, plane jet 0.29–0.33, plane wake 0.31–0.36
+  (digitised, ±10%); round jet stress/√(k v²) 0.38, plane wake 0.33–0.51 depending on the forcing.
+
+**Correction to D15.** D15 put the jet–wake gap in stress/energy (0.22 round jet against 0.30 wake) using the peak
+stress over the peak energy, which sit at different places in a jet. Pointwise the round jet is 0.26–0.28 and the
+plane jet equals the plane wake within the reading error. The gap is therefore *not* in stress/energy; by the D14
+count it is back in the energy level, i.e. the dissipation length.
+
+**Second lesson from the wake data.** The unforced and weakly forced wake simulations differ by 1.75× in growth,
+1.7× in v²/k and 1.5× in stress/√(k v²). A rule built on local mean quantities returns one value per flow type,
+so for wakes and mixing layers the measured band (set by the large spanwise structure left from the initial
+condition) is the best any such rule can do. The targets there are bands, not numbers.
+
+**Status.** Partial. Kept: stress/v² (log region) and stress/√(k v²) (whole layer) explain the Couette outlier
+without a constant change. Not yet a rule: it needs v²/k, which a k–L model does not carry. Next on paper (D17):
+(a) what sets v²/k (0.23 Couette, 0.30–0.36 walls at 0.1δ, 0.5 jets) from quantities the model has;
+(b) the dissipation length, now the only place left for the jet–wake gap.

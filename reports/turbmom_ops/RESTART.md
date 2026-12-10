@@ -161,6 +161,12 @@ survivor; at most 2-3 child sessions at once.
 
 **R89 merged (2026-12-10, 996ee5b): NEGATIVE for both caps.** Couette-Poiseuille 7/21 each; l_s = W wherever stress falls linearly to zero; l_s better only in one-signed stress (Couette +1.5..+3.8% vs +6..+9%). Weak-wall stress and zero-stress position are the failures; the principle is better there. Archived.
 
+**2026-12-10, D16 (data only).** Pointwise, stress/k at the shear peak is nearly the same in jets and wakes (0.26–0.36); D15's
+"gap in stress/energy" came from mixing peak values at different places and is withdrawn. Stress/v² (log region) and
+stress/√(k v²) (whole layer) are steadier than stress/k across wall flows and absorb the Couette outlier. Open: what sets
+v²/k, and the dissipation length (the only place left for the jet–wake gap). Result 86 log had wall-clock timings on result
+lines; removed, re-verification running. Remote main now carries the shared Claude/Codex runbook (`reports/turbmom_ops/orchestration.md`).
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about
