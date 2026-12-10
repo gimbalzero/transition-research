@@ -185,7 +185,7 @@ Each result lives in its own file under `reports/turbmom_results/` (`RNN.md`). N
 - [Result 93 (blind, PARTIAL): the wake's length pair in wall-bounded cores (D23); gates 15/37 → 16/37; the duct gain does not carry to the to-wall solver](turbmom_results/R93.md)
 - [Result 94 (NOT CONFIRMED): one near-wall treatment for every flow; the boundary layer with the mixing layer's length is inside 2% at 2 of 9 stations; an 8-point Reynolds-number drift remains](turbmom_results/R94.md)
 - [Result 95 (CONFIRMED on its criterion, provisional): boundary layer with the mixing layer's length pair at Re_θ 15000–50000: C_f within 1.2%, H within 0.7% of oil-film targets](turbmom_results/R95.md)
-- R96 (reserved): status table of one frozen candidate (K1) across every flow family. `reports/turbmom_results/R96.md`
+- [Result 96 (status table): one frozen candidate K1 across every family; ratios and shapes inside, absolute jet rates +28/+34%, ducts +2.2..+3.9%, boundary-layer C_f −5.7 → −2.0%](turbmom_results/R96.md)
 
 ## Next steps
 
