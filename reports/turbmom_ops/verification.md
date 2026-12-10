@@ -43,3 +43,19 @@ caught even for older results.
 | 88 | turbmom_r88_bl_march, tests/test_r88_klbl.py | PASS | 2026-12-10 | parent | fresh worktree at b5a89e7, pinned env, `--jobs 3` |
 | 89 | turbmom_r89_step1, kkh, zsf, corenflos, zhang, exponents, diag_lk | PASS | 2026-12-10 | parent | fresh worktree at 8b28f21, pinned env, `--jobs 2` |
 | D16 + D16 audit | `turbmom_d16_stress_ratios.py`, `turbmom_d16_alignment_audit.py` (data only; working tree at merge of d646cba) | PASS | 2026-12-10 | parent | python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0 |
+
+## Independent derivation replay (Codex, 2026-12-10)
+
+Fresh worktree at `bc29a06` (research files from `5f27208`).
+Verifier ENV: Python 3.12.14, NumPy 2.5.3, SciPy 1.18.1, SymPy 1.14.0.
+Replayed with `tools/verify_logs.py --jobs 3`.
+
+| Derivation | Validation script | Replay |
+|---|---|---|
+| D10 | `validation/turbmom_d10_half_extent.py` | PASS |
+| D11 | `validation/turbmom_d11_free_edge_scales.py` | PASS |
+| D11 | `validation/turbmom_d11_gradient_cap_forward.py` | PASS |
+| D12 | `validation/turbmom_d12_sink_width_apriori.py` | PASS |
+| D12 | `validation/turbmom_d12_sink_width_forward.py` | PASS |
+| D15 | `validation/turbmom_d15_production_fraction_closure.py` | PASS |
+| Suite | `python -m pytest -q` | PASS (106 passed, 1 skipped) |
