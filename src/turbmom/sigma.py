@@ -955,6 +955,11 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                        tw=(nu * (u[1] - u[0]) / (y[1] - y[0]) if lower == "wall" else np.nan),
                        ue=ue_n, sig0=float(sig[0]), nut0=float(nut[0]),
                        theta=float(np.trapezoid(u / ue_n * (1 - u / ue_n), y)) if lower == "wall" and ue_n else np.nan)
+            if lower == "wall" and ue_n:
+                # recording only (Result 86): displacement thickness and delta99 (first y with u >= 0.99 U_e)
+                j99 = int(np.argmax(u >= 0.99 * ue_n))
+                rec.update(dstar=float(np.trapezoid(1 - u / ue_n, y)),
+                           d99=float(np.interp(0.99 * ue_n, [u[j99 - 1], u[j99]], [y[j99 - 1], y[j99]])) if j99 > 0 else np.nan)
             if closure in ("region", "region_front"):
                 rec.update(W=RG.get("W", np.nan), tR=RG.get("tR", np.nan), cap=RG.get("cap", np.nan))
             hist.append(rec)
