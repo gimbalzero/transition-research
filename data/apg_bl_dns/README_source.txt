@@ -8,3 +8,7 @@ Extract here (one .npz per case): scalars at every station (x, nu, ut, delta99, 
 Reth, Cf, beta) and profiles at every 10th station (idx; y, U, V, uv, uu, vv, ww; float32).
 Cases: b1n, b2n = constant Clauser beta ~ 1, 2 (near-equilibrium); m13n, m16n, m18n = power-law free stream
 U_e ~ x^m with m = -0.13, -0.16, -0.18. Units: inflow velocity 1, nu = 1/450 (inflow length scale).
+
+KNOWN DEFECT (found in Result 67, 2026-12-10): in bobke2017_b2n.npz the field vv is not v'^2. At the middle station
+its peak is 0.044 against uu 0.0044 and ww 0.0029 (b1n: vv 0.0019). It is not V^2 either (V peak 0.026). Do not use
+b2n vv until it is re-extracted from the source MATLAB file; the other b2n fields and the other cases look consistent.
