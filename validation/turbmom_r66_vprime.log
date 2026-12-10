@@ -1,0 +1,56 @@
+Result 66: a-priori constancy of v'^2-based transport coefficients (rule committed in R66.md, 2b89094)
+Region R: -uv >= 0.15 peak (channel also y+ >= 50). Bound 1.2. Decisive set: plane wake, plane jet, round jet, channel Re2000
+
+== Integral form (over R) ==
+flow              eps/P   v2/k     a1      B    C_mu     C_v
+plane wake        1.480  0.696  0.342  0.490  0.1426  0.2048
+plane jet         1.254  0.431  0.239  0.555  0.0750  0.1696
+round jet         1.353  0.523  0.253  0.484  0.0860  0.1651
+mixing layer      0.591  0.713  0.274  0.384  0.0461  0.0658
+channel Re950     1.063  0.390  0.262  0.673  0.0746  0.1988
+channel Re2000    1.041  0.369  0.241  0.654  0.0615  0.1746
+channel Re4200    1.009  0.347  0.224  0.645  0.0517  0.1560
+plane wake (G)    1.656  0.696  0.280  0.402  0.1389  0.1994   (Gaussian-1.6L k shape bracket)
+mixing layer budget: P 0.00907, advection 0.00371, delta_m/xi-unit 0.3825 (r = 0.016, U2/U1 = 0.6)
+mixing layer bound independent of the growth rate: advection >= 0 so eps/P <= 1 and C_v <= 0.1114 (integral), C_mu <= 0.0780
+
+== Peak form (free shear peak/peak; channel local at the -uv peak, local eps/P) ==
+flow               v2/k     a1      B    C_mu     C_v
+plane wake        0.696  0.311  0.446  0.1431  0.2054
+plane jet         0.503  0.277  0.550  0.0960  0.1908
+round jet         0.544  0.241  0.442  0.0783  0.1439
+mixing layer      0.680  0.285  0.419  0.0480  0.0706
+channel Re950     0.273  0.229  0.841  0.0596  0.2184
+channel Re2000    0.276  0.216  0.782  0.0523  0.1894
+channel Re4200    0.272  0.206  0.756  0.0448  0.1645
+  channel Re950: -uv peak at y+ 52.1, local eps/P there 1.133
+  channel Re2000: -uv peak at y+ 68.7, local eps/P there 1.122
+  channel Re4200: -uv peak at y+ 97.7, local eps/P there 1.057
+
+== Jets: local values at the -uv peak (integral eps/P) ==
+plane jet        v2/k 0.438  a1 0.277  B 0.634  C_mu 0.0965  C_v 0.2206
+round jet        v2/k 0.510  a1 0.261  B 0.512  C_mu 0.0923  C_v 0.1809
+mixing layer     v2/k 0.679  a1 0.287  B 0.422  C_mu 0.0485  C_v 0.0715
+
+== Channel: medians of local values (log 100 <= y+, y/h <= 0.3 | over R) ==
+channel Re950    epsP 0.978|1.046  v2k 0.369|0.393  a1 0.271|0.268  B 0.736|0.708  Cmu 0.072|0.075  Cv 0.195|0.192
+channel Re2000   epsP 0.963|1.033  v2k 0.337|0.372  a1 0.246|0.246  B 0.730|0.688  Cmu 0.057|0.066  Cv 0.173|0.175
+channel Re4200   epsP 0.935|1.019  v2k 0.310|0.358  a1 0.229|0.228  B 0.739|0.673  Cmu 0.049|0.059  Cv 0.158|0.158
+
+== Spreads (max/min) ==
+decisive (PW, PJ, RJ, channel 2000)    a1_int 1.43  Cmu_int 2.32  B_int 1.35  Cv_int 1.24  a1_pk 1.44  Cmu_pk 2.73  B_pk 1.77  Cv_pk 1.43
+free shear only (PW, PJ, RJ, ML)       a1_int 1.43  Cmu_int 3.09  B_int 1.45  Cv_int 3.11  a1_pk 1.29  Cmu_pk 2.98  B_pk 1.31  Cv_pk 2.91
+wake + jets (PW, PJ, RJ)               a1_int 1.43  Cmu_int 1.90  B_int 1.15  Cv_int 1.24  a1_pk 1.29  Cmu_pk 1.83  B_pk 1.24  Cv_pk 1.43
+all incl. ML                           a1_int 1.43  Cmu_int 3.09  B_int 1.70  Cv_int 3.11  a1_pk 1.44  Cmu_pk 2.98  B_pk 1.86  Cv_pk 2.91
+
+== Is the jets' low a1 explained by low v'^2/k? ==
+int: a1 wake/jet 1.428 (plane) 1.349 (round); v2/k wake/jet 1.616 1.332; B wake/jet 0.884 1.013
+pk: a1 wake/jet 1.123 (plane) 1.292 (round); v2/k wake/jet 1.384 1.279; B wake/jet 0.812 1.010
+
+== Resolution check (wake 4001 -> 2001, jets/ML 400 -> 800, channel every point -> every 2nd) ==
+largest relative change of any coefficient: 0.23% (criterion 2%) -> CONVERGED
+
+== Decisive criterion ==
+B  : integral 1.35, peak 1.77 (<= 1.2 both?) -> FAIL
+Cv : integral 1.24, peak 1.43 (<= 1.2 both?) -> FAIL
+DECISIVE: FAIL
