@@ -1,0 +1,13 @@
+KKH DNS, blend exponent 2. V = Uw/u_tau,f; ratio = tau_m/tau_f (signed); positions in y/delta from the fixed wall
+(in an eddy-viscosity model U max and the zero of total stress coincide: (nu + nu_t) dU/dy = tau)
+CP1 A | V DNS 12.162 model 12.137/12.137 err -0.21% (E_ch -4.47, diff +4.26) FAIL | Re_tau,f 148.3 Re_tau,m 78.3 (DNS 148, 79.0) | ratio DNS -0.2849 model -0.2786/-0.2785 err -2.2% ok | zero-stress DNS 1.556 model 1.564 ok | U max DNS 1.471 model 1.564 FAIL | caps 0.782 0.218 | conv True | FAIL
+CP1 B | V DNS 12.162 model 12.137/12.137 err -0.21% (E_ch -4.47, diff +4.26) FAIL | Re_tau,f 148.3 Re_tau,m 78.3 (DNS 148, 79.0) | ratio DNS -0.2849 model -0.2786/-0.2785 err -2.2% ok | zero-stress DNS 1.556 model 1.564 ok | U max DNS 1.471 model 1.564 FAIL | caps 0.782 0.218 | conv True | FAIL
+CP1   caps differ A vs B by > 1%: False
+CP2 A | V DNS 17.368 model 17.389/17.389 err +0.12% (E_ch -4.47, diff +4.59) FAIL | Re_tau,f 151.8 Re_tau,m 53.6 (DNS 152, 49.0) | ratio DNS -0.1039 model -0.1248/-0.1248 err +20.1% FAIL | zero-stress DNS 1.813 model 1.778 ok | U max DNS 1.659 model 1.778 FAIL | caps 0.889 0.111 | conv True | FAIL
+CP2 B | V DNS 17.368 model 17.389/17.389 err +0.12% (E_ch -4.47, diff +4.59) FAIL | Re_tau,f 151.8 Re_tau,m 53.6 (DNS 152, 49.0) | ratio DNS -0.1039 model -0.1248/-0.1248 err +20.1% FAIL | zero-stress DNS 1.813 model 1.778 ok | U max DNS 1.659 model 1.778 FAIL | caps 0.889 0.111 | conv True | FAIL
+CP2   caps differ A vs B by > 1%: False
+CP3 A | V DNS 19.481 model 19.617/19.616 err +0.70% (E_ch -4.47, diff +5.17) FAIL | Re_tau,f 152.9 Re_tau,m 23.5 (DNS 154, 17.7) | ratio DNS -0.0132 model -0.0236/-0.0236 err +78.5% FAIL | zero-stress DNS 1.974 model 1.954 ok | U max DNS 1.974 model 1.954 ok | caps 0.977 0.023 | conv True | FAIL
+CP3 B | V DNS 19.481 model 19.617/19.616 err +0.70% (E_ch -4.47, diff +5.17) FAIL | Re_tau,f 152.9 Re_tau,m 23.5 (DNS 154, 17.7) | ratio DNS -0.0132 model -0.0236/-0.0236 err +78.5% FAIL | zero-stress DNS 1.974 model 1.954 ok | U max DNS 1.974 model 1.954 ok | caps 0.977 0.023 | conv True | FAIL
+CP3   caps differ A vs B by > 1%: False
+cases passing all targets: A 0/3, B 0/3
+reference (principle, validation/turbmom_cp_kkh.log, local): Re_tau,f -0.1/-0.3/+1.0%, Re_tau,m +0.1/+11.2/-11.6%, zero-stress 1.556/1.771/2.020

@@ -1,0 +1,15 @@
+Solver check: channel, fixed walls, G = 1 (Re_tau units); cpflow vs klwidth form 'd7' (bulk velocity U_b+)
+  channel180   klwidth 15.537505  cpflow W 15.537505  l_s 15.537505  max diff 3.4e-14  error vs DNS -4.47%
+  channel550   klwidth 18.458929  cpflow W 18.458929  l_s 18.458929  max diff 4.6e-14  error vs DNS +0.91%
+  channel934   klwidth 19.815257  cpflow W 19.815257  l_s 19.815257  max diff 7.1e-15  error vs DNS -0.06%
+  channel2000  klwidth 21.744700  cpflow W 21.744700  l_s 21.744700  max diff 7.1e-15  error vs DNS -0.23%
+  channel4179  klwidth 23.597096  cpflow W 23.597096  l_s 23.597096  max diff 2.5e-14  error vs DNS +0.32%
+
+Pure Couette (DNS, Pirozzoli 2014; Hoyas & Oberlack 2024): centreline velocity error %, grids 800 / 1600
+case | A: l_s (G = 0: no cap) | B: W (= h) | E_ch(Re_tau) | A - E_ch | B - E_ch
+couette170   | +1.93 +1.93 | +8.10 +8.10 | -4.47 | +6.40 | +12.57
+couette258   | +2.13 +2.13 | +7.89 +7.89 | -2.73 | +4.86 | +10.61
+couette509   | +3.78 +3.78 | +9.12 +9.12 | +0.54 | +3.24 | +8.58
+couette989   | +3.38 +3.38 | +8.31 +8.31 | -0.07 | +3.45 | +8.38
+couette1033  | +2.95 +2.95 | +7.84 +7.84 | -0.08 | +3.03 | +7.92
+couette1975  | +1.46 +1.46 | +5.96 +5.96 | -0.23 | +1.68 | +6.18

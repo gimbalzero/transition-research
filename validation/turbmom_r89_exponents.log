@@ -1,0 +1,144 @@
+=== exponent 1.5 : turbmom_r89_zhang.py
+phi  0 A | t: DNS 349.9 model 338.6/338.6 V err +3.32% (E_ch +1.70, diff +1.62) | b: DNS 441.2 model 423.8/423.8 V err +4.09% (E_ch +2.69, diff +1.40) | theta of max t 90 b 45 | conv True | PASS | 0:309/309 15:208/376 30:101/413 45:124/424 60:195/416 75:274/387 90:339/339
+phi  0 B | t: DNS 349.9 model 338.6/338.6 V err +3.32% (E_ch +1.70, diff +1.62) | b: DNS 441.2 model 423.8/423.8 V err +4.09% (E_ch +2.69, diff +1.40) | theta of max t 90 b 45 | conv True | PASS | 0:287/287 15:191/364 30:97/409 45:124/424 60:195/416 75:274/387 90:339/339
+phi  0   caps differ A vs B by > 1% in some theta: True
+phi 15 A | t: DNS 358.3 model 338.6/338.6 V err +5.82% (E_ch +1.80, diff +4.02) | b: DNS 440.3 model 421.2/421.2 V err +4.54% (E_ch +2.68, diff +1.86) | theta of max t 90 b 45 | conv True | FAIL | 0:309/309 15:212/374 30:118/410 45:135/421 60:202/413 75:276/385 90:339/339
+phi 15 B | t: DNS 358.3 model 338.6/338.6 V err +5.82% (E_ch +1.80, diff +4.02) | b: DNS 440.3 model 420.8/420.8 V err +4.63% (E_ch +2.68, diff +1.95) | theta of max t 90 b 45 | conv True | FAIL | 0:287/287 15:196/361 30:115/406 45:135/421 60:202/413 75:276/385 90:339/339
+phi 15   caps differ A vs B by > 1% in some theta: True
+phi 30 A | t: DNS 360.4 model 338.6/338.6 V err +6.44% (E_ch +1.82, diff +4.62) | b: DNS 433.4 model 412.8/412.8 V err +5.00% (E_ch +2.61, diff +2.38) | theta of max t 90 b 45 | conv True | FAIL | 0:309/309 15:225/368 30:154/401 45:162/413 60:219/406 75:283/380 90:339/339
+phi 30 B | t: DNS 360.4 model 338.6/338.6 V err +6.44% (E_ch +1.82, diff +4.62) | b: DNS 433.4 model 411.5/411.5 V err +5.34% (E_ch +2.61, diff +2.73) | theta of max t 90 b 45 | conv True | FAIL | 0:287/287 15:208/355 30:148/396 45:162/411 60:219/405 75:283/380 90:339/339
+phi 30   caps differ A vs B by > 1% in some theta: True
+phi 45 A | t: DNS 356.5 model 338.6/338.6 V err +5.29% (E_ch +1.78, diff +3.51) | b: DNS 414.8 model 398.6/398.6 V err +4.07% (E_ch +2.42, diff +1.64) | theta of max t 90 b 45 | conv True | FAIL | 0:309/309 15:243/358 30:195/388 45:201/399 60:244/393 75:294/373 90:339/339
+phi 45 B | t: DNS 356.5 model 338.6/338.6 V err +5.29% (E_ch +1.78, diff +3.51) | b: DNS 414.8 model 395.7/395.7 V err +4.81% (E_ch +2.42, diff +2.38) | theta of max t 90 b 45 | conv True | FAIL | 0:287/287 15:225/344 30:187/381 45:199/396 60:243/392 75:294/372 90:339/339
+phi 45   caps differ A vs B by > 1% in some theta: True
+phi 60 A | t: DNS 351.9 model 338.6/338.6 V err +3.91% (E_ch +1.72, diff +2.19) | b: DNS 388.1 model 378.1/378.1 V err +2.63% (E_ch +2.14, diff +0.49) | theta of max t 90 b 45 | conv True | FAIL | 0:309/309 15:264/345 30:236/368 45:242/378 60:272/376 75:307/362 90:339/339
+phi 60 B | t: DNS 351.9 model 338.6/338.6 V err +3.91% (E_ch +1.72, diff +2.19) | b: DNS 388.1 model 374.1/374.1 V err +3.73% (E_ch +2.14, diff +1.59) | theta of max t 90 b 60 | conv True | FAIL | 0:287/287 15:246/329 30:227/359 45:238/374 60:270/374 75:307/362 90:339/339
+phi 60   caps differ A vs B by > 1% in some theta: True
+phi 75 A | t: DNS 346.8 model 338.6/338.6 V err +2.42% (E_ch +1.66, diff +0.76) | b: DNS 360.3 model 354.1/354.1 V err +1.76% (E_ch +1.82, diff -0.07) | theta of max t 90 b 60 | conv True | PASS | 0:309/309 15:287/328 30:276/343 45:282/352 60:301/354 75:322/350 90:339/339
+phi 75 B | t: DNS 346.8 model 338.6/338.6 V err +2.42% (E_ch +1.66, diff +0.76) | b: DNS 360.3 model 352.0/352.0 V err +2.35% (E_ch +1.82, diff +0.53) | theta of max t 90 b 60 | conv True | PASS | 0:287/287 15:268/311 30:265/332 45:277/346 60:299/352 75:321/350 90:339/339
+phi 75   caps differ A vs B by > 1% in some theta: True
+phi 90 A | t: DNS 345.4 model 338.6/338.6 V err +2.02% (E_ch +1.64, diff +0.37) | b: DNS 345.8 model 338.6/338.6 V err +2.13% (E_ch +1.65, diff +0.49) | theta of max t 90 b 90 | conv True | PASS | 0:309/309 15:308/308 30:312/312 45:319/319 60:329/329 75:336/336 90:339/339
+phi 90 B | t: DNS 345.4 model 338.6/338.6 V err +2.02% (E_ch +1.64, diff +0.37) | b: DNS 345.8 model 338.6/338.6 V err +2.13% (E_ch +1.65, diff +0.49) | theta of max t 90 b 90 | conv True | PASS | 0:287/287 15:290/290 30:300/300 45:314/314 60:327/327 75:336/336 90:339/339
+phi 90   caps differ A vs B by > 1% in some theta: True
+phi rows passing: A 3/7, B 3/7; rows where the caps differ: 7
+=== exponent 1.5 : turbmom_r89_kkh.py
+KKH DNS, blend exponent 1.5. V = Uw/u_tau,f; ratio = tau_m/tau_f (signed); positions in y/delta from the fixed wall
+(in an eddy-viscosity model U max and the zero of total stress coincide: (nu + nu_t) dU/dy = tau)
+CP1 A | V DNS 12.162 model 12.215/12.215 err +0.43% (E_ch -1.15, diff +1.58) ok | Re_tau,f 147.4 Re_tau,m 80.0 (DNS 148, 79.0) | ratio DNS -0.2849 model -0.2950/-0.2950 err +3.5% ok | zero-stress DNS 1.556 model 1.544 ok | U max DNS 1.471 model 1.544 FAIL | caps 0.772 0.228 | conv True | FAIL
+CP1 B | V DNS 12.162 model 12.215/12.215 err +0.43% (E_ch -1.15, diff +1.58) ok | Re_tau,f 147.4 Re_tau,m 80.0 (DNS 148, 79.0) | ratio DNS -0.2849 model -0.2950/-0.2950 err +3.5% ok | zero-stress DNS 1.556 model 1.544 ok | U max DNS 1.471 model 1.544 FAIL | caps 0.772 0.228 | conv True | FAIL
+CP1   caps differ A vs B by > 1%: False
+CP2 A | V DNS 17.368 model 17.531/17.531 err +0.93% (E_ch -1.15, diff +2.09) FAIL | Re_tau,f 150.6 Re_tau,m 57.0 (DNS 152, 49.0) | ratio DNS -0.1039 model -0.1433/-0.1433 err +37.8% FAIL | zero-stress DNS 1.813 model 1.749 FAIL | U max DNS 1.659 model 1.749 FAIL | caps 0.875 0.125 | conv True | FAIL
+CP2 B | V DNS 17.368 model 17.531/17.531 err +0.93% (E_ch -1.15, diff +2.09) FAIL | Re_tau,f 150.6 Re_tau,m 57.0 (DNS 152, 49.0) | ratio DNS -0.1039 model -0.1433/-0.1433 err +37.8% FAIL | zero-stress DNS 1.813 model 1.749 FAIL | U max DNS 1.659 model 1.749 FAIL | caps 0.875 0.125 | conv True | FAIL
+CP2   caps differ A vs B by > 1%: False
+CP3 A | V DNS 19.481 model 19.918/19.920 err +2.25% (E_ch -1.15, diff +3.41) FAIL | Re_tau,f 150.6 Re_tau,m 35.5 (DNS 154, 17.7) | ratio DNS -0.0132 model -0.0553/-0.0555 err +319.9% FAIL | zero-stress DNS 1.974 model 1.895 FAIL | U max DNS 1.974 model 1.895 FAIL | caps 0.947 0.053 | conv True | FAIL
+CP3 B | V DNS 19.481 model 19.918/19.920 err +2.25% (E_ch -1.15, diff +3.41) FAIL | Re_tau,f 150.6 Re_tau,m 35.5 (DNS 154, 17.7) | ratio DNS -0.0132 model -0.0553/-0.0555 err +319.9% FAIL | zero-stress DNS 1.974 model 1.895 FAIL | U max DNS 1.974 model 1.895 FAIL | caps 0.947 0.053 | conv True | FAIL
+CP3   caps differ A vs B by > 1%: False
+cases passing all targets: A 0/3, B 0/3
+=== exponent 1.5 : turbmom_r89_zsf.py
+Zero-skin-friction family, blend exponent 1.5
+Coleman 2017: V = Uw/u_tau = 1/sqrt(2P) at the P of exactly zero APG stress (interpolated as in turbmom_couette_poiseuille.py)
+Re  3000 A | P DNS 0.004400 model 0.004172 | V DNS 10.660 model 10.947/10.947 err +2.69% (E_ch +0.76, diff +1.93) | Re_tau DNS 281.4 model 274.0 | cap 1.000 | conv True | PASS
+Re  3000 B | P DNS 0.004400 model 0.004172 | V DNS 10.660 model 10.947/10.947 err +2.69% (E_ch +0.76, diff +1.93) | Re_tau DNS 281.4 model 274.0 | cap 1.000 | conv True | PASS
+Re  6000 A | P DNS 0.003845 model 0.003643 | V DNS 11.403 model 11.716/11.716 err +2.75% (E_ch +3.44, diff -0.70) | Re_tau DNS 526.2 model 512.1 | cap 1.000 | conv True | PASS
+Re  6000 B | P DNS 0.003845 model 0.003643 | V DNS 11.403 model 11.716/11.716 err +2.75% (E_ch +3.44, diff -0.70) | Re_tau DNS 526.2 model 512.1 | cap 1.000 | conv True | PASS
+Re 12000 A | P DNS 0.003504 model 0.003201 | V DNS 11.945 model 12.498/12.498 err +4.63% (E_ch +2.36, diff +2.27) | Re_tau DNS 1004.6 model 960.2 | cap 1.000 | conv True | FAIL
+Re 12000 B | P DNS 0.003504 model 0.003201 | V DNS 11.945 model 12.498/12.498 err +4.63% (E_ch +2.36, diff +2.27) | Re_tau DNS 1004.6 model 960.2 | cap 1.000 | conv True | FAIL
+
+Cheng 2023 (DNS: 4000, 6000; WRLES: 1e4, 2e4): V1 = Re/Re_tau,t; V2 = tan(theta_c) = Ub/Uc
+Re    4000 A | Re_tau,t DNS 304 model 292.3 | V1 DNS 13.158 model 13.686/13.686 err +4.01% (E_ch +1.09, diff +2.92) | theta_c DNS 36.0 model 36.33 | V2 err +1.21% | conv True | FAIL
+Re    4000 B | Re_tau,t DNS 304 model 292.3 | V1 DNS 13.158 model 13.686/13.686 err +4.01% (E_ch +1.09, diff +2.92) | theta_c DNS 36.0 model 36.33 | V2 err +1.21% | conv True | FAIL
+Re    6000 A | Re_tau,t DNS 433 model 418.9 | V1 DNS 13.857 model 14.323/14.322 err +3.36% (E_ch +2.61, diff +0.75) | theta_c DNS 36.7 model 36.81 | V2 err +0.39% | conv True | PASS
+Re    6000 B | Re_tau,t DNS 433 model 418.9 | V1 DNS 13.857 model 14.323/14.322 err +3.36% (E_ch +2.61, diff +0.75) | theta_c DNS 36.7 model 36.81 | V2 err +0.39% | conv True | PASS
+Re   10000 A | Re_tau,t DNS 685 model 661.0 | V1 DNS 14.599 model 15.129/15.129 err +3.63% (E_ch +3.12, diff +0.51) | theta_c DNS 37.0 model 37.31 | V2 err +1.13% | conv True | PASS
+Re   10000 B | Re_tau,t DNS 685 model 661.0 | V1 DNS 14.599 model 15.129/15.129 err +3.63% (E_ch +3.12, diff +0.51) | theta_c DNS 37.0 model 37.31 | V2 err +1.13% | conv True | PASS
+Re   20000 A | Re_tau,t DNS 1256 model 1232.4 | V1 DNS 15.924 model 16.228/16.228 err +1.91% (E_ch +2.23, diff -0.32) | theta_c DNS 37.7 model 37.88 | V2 err +0.65% | conv True | PASS
+Re   20000 B | Re_tau,t DNS 1256 model 1232.4 | V1 DNS 15.924 model 16.228/16.228 err +1.91% (E_ch +2.23, diff -0.32) | theta_c DNS 37.7 model 37.88 | V2 err +0.65% | conv True | PASS
+cases passing all targets: A 5/7, B 5/7  (A and B identical here: l_s = W = h)
+=== exponent 1.5 : turbmom_r89_corenflos.py
+Corenflos experiment, blend exponent 1.5. V = Uq/u_tau (f: fixed wall, m: moving wall); ratio = tau_m/tau_f (sign of dU/dy in one frame: README gives it for the Poiseuille and Couette types; the symmetric pure Poiseuille case is -1; magnitude only for the intermediate type)
+pure_poiseuille   A | Vf exp 15.90 model 15.78/15.78 err -0.73% (E_ch -1.15, diff +0.42) ok | Vm exp 15.90 model 15.78 err -0.7% | ratio exp -1.0000 model -1.0000/-1.0000 err -0.0% ok | split s 1.000 caps 0.500 0.500 | conv True | PASS
+pure_poiseuille   B | Vf exp 15.90 model 15.78/15.78 err -0.73% (E_ch -1.15, diff +0.42) ok | Vm exp 15.90 model 15.78 err -0.7% | ratio exp -1.0000 model -1.0000/-1.0000 err +0.0% ok | split s 1.000 caps 0.500 0.500 | conv True | PASS
+pure_poiseuille     caps differ A vs B by > 1%: False
+poiseuille_type   A | Vf exp 17.69 model 17.04/17.04 err -3.71% (E_ch -1.15, diff -2.56) FAIL | Vm exp 30.91 model 33.38 err +8.0% | ratio exp -0.3277 model -0.2606/-0.2606 err -20.5% FAIL | split s 0.413 caps 0.207 0.793 | conv True | U max y/h DNS 0.25 model 0.207 FAIL (uv zero 0.195) | FAIL
+poiseuille_type   B | Vf exp 17.69 model 17.04/17.04 err -3.71% (E_ch -1.15, diff -2.56) FAIL | Vm exp 30.91 model 33.38 err +8.0% | ratio exp -0.3277 model -0.2606/-0.2606 err -20.5% FAIL | split s 0.413 caps 0.207 0.793 | conv True | U max y/h DNS 0.25 model 0.207 FAIL (uv zero 0.195) | FAIL
+poiseuille_type     caps differ A vs B by > 1%: False
+intermediate_type A | Vf exp 17.98 model 17.29/17.28 err -3.88% (E_ch -1.15, diff -2.73) FAIL | Vm exp 70.43 model 135.77 err +92.8% | ratio exp +0.0652 model +0.0149/+0.0162 err -75.1% FAIL | split s 0.032 caps 0.049 1.049 | conv False | FAIL
+intermediate_type B | Vf exp 17.98 model 17.34/17.34 err -3.59% (E_ch -1.15, diff -2.44) FAIL | Vm exp 70.43 model 153.01 err +117.3% | ratio exp +0.0652 model +0.0127/+0.0128 err -80.3% FAIL | split s 0.025 caps 0.038 1.012 | conv True | FAIL
+intermediate_type   caps differ A vs B by > 1%: True
+couette_type      A | Vf exp 20.90 model 17.51/17.51 err -16.20% (E_ch -1.15, diff -15.05) FAIL | Vm exp 20.90 model 16.43 err -21.4% | ratio exp +1.0000 model +1.1369/+1.1369 err +13.7% FAIL | split s 1.064 caps 16.078 15.078 | conv True | FAIL
+couette_type      B | Vf exp 20.90 model 19.17/19.17 err -8.26% (E_ch -1.15, diff -7.11) FAIL | Vm exp 20.90 model 17.80 err -14.8% | ratio exp +1.0000 model +1.1602/+1.1602 err +16.0% FAIL | split s 1.074 caps 1.034 0.960 | conv True | FAIL
+couette_type        caps differ A vs B by > 1%: True
+cases passing all targets: A 1/4, B 1/4
+no existing principle number for this experiment
+=== exponent 3.0 : turbmom_r89_zhang.py
+phi  0 A | t: DNS 349.9 model 353.7/353.7 V err -1.08% (E_ch -3.34, diff +2.26) | b: DNS 441.2 model 440.2/440.2 V err +0.23% (E_ch -2.11, diff +2.34) | theta of max t 90 b 45 | conv True | FAIL | 0:309/309 15:218/383 30:112/426 45:123/440 60:203/433 75:286/403 90:354/354
+phi  0 B | t: DNS 349.9 model 353.7/353.7 V err -1.08% (E_ch -3.34, diff +2.26) | b: DNS 441.2 model 440.2/440.2 V err +0.23% (E_ch -2.11, diff +2.34) | theta of max t 90 b 45 | conv True | FAIL | 0:301/301 15:208/377 30:108/424 45:123/440 60:203/433 75:286/403 90:354/354
+phi  0   caps differ A vs B by > 1% in some theta: True
+phi 15 A | t: DNS 358.3 model 353.7/353.7 V err +1.32% (E_ch -3.21, diff +4.53) | b: DNS 440.3 model 437.3/437.3 V err +0.68% (E_ch -2.12, diff +2.80) | theta of max t 90 b 45 | conv True | FAIL | 0:309/309 15:222/381 30:130/423 45:136/437 60:211/430 75:289/401 90:354/354
+phi 15 B | t: DNS 358.3 model 353.7/353.7 V err +1.32% (E_ch -3.21, diff +4.53) | b: DNS 440.3 model 437.0/437.1 V err +0.75% (E_ch -2.12, diff +2.87) | theta of max t 90 b 45 | conv True | FAIL | 0:301/301 15:212/375 30:126/421 45:136/437 60:211/430 75:289/401 90:354/354
+phi 15   caps differ A vs B by > 1% in some theta: True
+phi 30 A | t: DNS 360.4 model 353.7/353.7 V err +1.91% (E_ch -3.18, diff +5.09) | b: DNS 433.4 model 428.4/428.4 V err +1.17% (E_ch -2.20, diff +3.37) | theta of max t 90 b 45 | conv True | FAIL | 0:309/309 15:233/375 30:166/414 45:170/428 60:230/422 75:296/396 90:354/354
+phi 30 B | t: DNS 360.4 model 353.7/353.7 V err +1.91% (E_ch -3.18, diff +5.09) | b: DNS 433.4 model 427.4/427.4 V err +1.42% (E_ch -2.20, diff +3.62) | theta of max t 90 b 45 | conv True | FAIL | 0:301/301 15:224/368 30:161/411 45:169/427 60:229/422 75:296/396 90:354/354
+phi 30   caps differ A vs B by > 1% in some theta: True
+phi 45 A | t: DNS 356.5 model 353.7/353.7 V err +0.81% (E_ch -3.24, diff +4.04) | b: DNS 414.8 model 413.2/413.3 V err +0.36% (E_ch -2.44, diff +2.80) | theta of max t 90 b 45 | conv True | FAIL | 0:309/309 15:250/364 30:207/400 45:211/413 60:255/409 75:307/388 90:354/354
+phi 45 B | t: DNS 356.5 model 353.7/353.7 V err +0.81% (E_ch -3.24, diff +4.04) | b: DNS 414.8 model 411.2/411.2 V err +0.87% (E_ch -2.44, diff +3.31) | theta of max t 90 b 45 | conv True | FAIL | 0:301/301 15:241/357 30:201/395 45:210/411 60:254/408 75:307/388 90:354/354
+phi 45   caps differ A vs B by > 1% in some theta: True
+phi 60 A | t: DNS 351.9 model 353.7/353.7 V err -0.51% (E_ch -3.30, diff +2.80) | b: DNS 388.1 model 391.8/391.8 V err -0.94% (E_ch -2.79, diff +1.85) | theta of max t 90 b 45 | conv True | FAIL | 0:309/309 15:270/350 30:247/379 45:254/392 60:284/391 75:321/378 90:354/354
+phi 60 B | t: DNS 351.9 model 353.7/353.7 V err -0.51% (E_ch -3.30, diff +2.80) | b: DNS 388.1 model 389.6/389.6 V err -0.38% (E_ch -2.79, diff +2.41) | theta of max t 90 b 60 | conv True | FAIL | 0:301/301 15:261/343 30:241/373 45:251/389 60:283/390 75:321/378 90:354/354
+phi 60   caps differ A vs B by > 1% in some theta: True
+phi 75 A | t: DNS 346.8 model 353.7/353.7 V err -1.93% (E_ch -3.38, diff +1.45) | b: DNS 360.3 model 368.3/368.3 V err -2.19% (E_ch -3.18, diff +0.99) | theta of max t 90 b 60 | conv True | PASS | 0:309/309 15:292/333 30:286/352 45:294/364 60:313/368 75:336/365 90:354/354
+phi 75 B | t: DNS 346.8 model 353.7/353.7 V err -1.93% (E_ch -3.38, diff +1.45) | b: DNS 360.3 model 366.8/366.8 V err -1.79% (E_ch -3.18, diff +1.39) | theta of max t 90 b 60 | conv True | PASS | 0:301/301 15:283/325 30:279/346 45:291/361 60:312/367 75:335/365 90:354/354
+phi 75   caps differ A vs B by > 1% in some theta: True
+phi 90 A | t: DNS 345.4 model 353.7/353.7 V err -2.32% (E_ch -3.40, diff +1.08) | b: DNS 345.8 model 353.7/353.7 V err -2.21% (E_ch -3.40, diff +1.18) | theta of max t 90 b 90 | conv True | PASS | 0:309/309 15:313/313 30:321/321 45:331/331 60:342/342 75:351/351 90:354/354
+phi 90 B | t: DNS 345.4 model 353.7/353.7 V err -2.32% (E_ch -3.40, diff +1.08) | b: DNS 345.8 model 353.7/353.7 V err -2.21% (E_ch -3.40, diff +1.18) | theta of max t 90 b 90 | conv True | PASS | 0:301/301 15:305/305 30:315/315 45:328/328 60:341/341 75:350/350 90:354/354
+phi 90   caps differ A vs B by > 1% in some theta: True
+phi rows passing: A 2/7, B 2/7; rows where the caps differ: 7
+=== exponent 3.0 : turbmom_r89_kkh.py
+KKH DNS, blend exponent 3. V = Uw/u_tau,f; ratio = tau_m/tau_f (signed); positions in y/delta from the fixed wall
+(in an eddy-viscosity model U max and the zero of total stress coincide: (nu + nu_t) dU/dy = tau)
+CP1 A | V DNS 12.162 model 12.082/12.082 err -0.66% (E_ch -6.85, diff +6.19) FAIL | Re_tau,f 149.0 Re_tau,m 77.0 (DNS 148, 79.0) | ratio DNS -0.2849 model -0.2671/-0.2670 err -6.3% FAIL | zero-stress DNS 1.556 model 1.579 ok | U max DNS 1.471 model 1.579 FAIL | caps 0.789 0.211 | conv True | FAIL
+CP1 B | V DNS 12.162 model 12.082/12.082 err -0.66% (E_ch -6.85, diff +6.19) FAIL | Re_tau,f 149.0 Re_tau,m 77.0 (DNS 148, 79.0) | ratio DNS -0.2849 model -0.2671/-0.2670 err -6.3% FAIL | zero-stress DNS 1.556 model 1.579 ok | U max DNS 1.471 model 1.579 FAIL | caps 0.789 0.211 | conv True | FAIL
+CP1   caps differ A vs B by > 1%: False
+CP2 A | V DNS 17.368 model 17.279/17.278 err -0.52% (E_ch -6.85, diff +6.33) FAIL | Re_tau,f 152.8 Re_tau,m 50.8 (DNS 152, 49.0) | ratio DNS -0.1039 model -0.1106/-0.1106 err +6.4% FAIL | zero-stress DNS 1.813 model 1.801 ok | U max DNS 1.659 model 1.801 FAIL | caps 0.900 0.100 | conv True | FAIL
+CP2 B | V DNS 17.368 model 17.279/17.278 err -0.52% (E_ch -6.85, diff +6.33) FAIL | Re_tau,f 152.8 Re_tau,m 50.8 (DNS 152, 49.0) | ratio DNS -0.1039 model -0.1106/-0.1106 err +6.4% FAIL | zero-stress DNS 1.813 model 1.801 ok | U max DNS 1.659 model 1.801 FAIL | caps 0.900 0.100 | conv True | FAIL
+CP2   caps differ A vs B by > 1%: False
+CP3 A | V DNS 19.481 model 19.283/19.285 err -1.00% (E_ch -6.85, diff +5.84) FAIL | Re_tau,f 155.6 Re_tau,m 16.1 (DNS 154, 17.7) | ratio DNS -0.0132 model +0.0109/+0.0107 err -181.3% FAIL | zero-stress DNS 1.974 model 1.979 ok | U max DNS 1.974 model 1.979 ok | caps 1.032 0.032 | conv True | FAIL
+CP3 B | V DNS 19.481 model 19.309/19.309 err -0.88% (E_ch -6.85, diff +5.96) FAIL | Re_tau,f 155.4 Re_tau,m 14.2 (DNS 154, 17.7) | ratio DNS -0.0132 model +0.0083/+0.0083 err -162.8% FAIL | zero-stress DNS 1.974 model 1.984 ok | U max DNS 1.974 model 1.984 ok | caps 1.008 0.025 | conv True | FAIL
+CP3   caps differ A vs B by > 1%: True
+cases passing all targets: A 0/3, B 0/3
+=== exponent 3.0 : turbmom_r89_zsf.py
+Zero-skin-friction family, blend exponent 3
+Coleman 2017: V = Uw/u_tau = 1/sqrt(2P) at the P of exactly zero APG stress (interpolated as in turbmom_couette_poiseuille.py)
+Re  3000 A | P DNS 0.004400 model 0.004642 | V DNS 10.660 model 10.378/10.378 err -2.65% (E_ch -4.48, diff +1.84) | Re_tau DNS 281.4 model 289.1 | cap 1.000 | conv True | PASS
+Re  3000 B | P DNS 0.004400 model 0.004642 | V DNS 10.660 model 10.378/10.378 err -2.65% (E_ch -4.48, diff +1.84) | Re_tau DNS 281.4 model 289.1 | cap 1.000 | conv True | PASS
+Re  6000 A | P DNS 0.003845 model 0.004022 | V DNS 11.403 model 11.151/11.150 err -2.21% (E_ch -1.18, diff -1.04) | Re_tau DNS 526.2 model 538.1 | cap 1.000 | conv True | PASS
+Re  6000 B | P DNS 0.003845 model 0.004022 | V DNS 11.403 model 11.151/11.150 err -2.21% (E_ch -1.18, diff -1.04) | Re_tau DNS 526.2 model 538.1 | cap 1.000 | conv True | PASS
+Re 12000 A | P DNS 0.003504 model 0.003513 | V DNS 11.945 model 11.930/11.930 err -0.13% (E_ch -1.74, diff +1.62) | Re_tau DNS 1004.6 model 1005.9 | cap 1.000 | conv True | PASS
+Re 12000 B | P DNS 0.003504 model 0.003513 | V DNS 11.945 model 11.930/11.930 err -0.13% (E_ch -1.74, diff +1.62) | Re_tau DNS 1004.6 model 1005.9 | cap 1.000 | conv True | PASS
+
+Cheng 2023 (DNS: 4000, 6000; WRLES: 1e4, 2e4): V1 = Re/Re_tau,t; V2 = tan(theta_c) = Ub/Uc
+Re    4000 A | Re_tau,t DNS 304 model 304.5 | V1 DNS 13.158 model 13.135/13.135 err -0.18% (E_ch -4.08, diff +3.90) | theta_c DNS 36.0 model 37.34 | V2 err +5.01% | conv True | FAIL
+Re    4000 B | Re_tau,t DNS 304 model 304.5 | V1 DNS 13.158 model 13.135/13.135 err -0.18% (E_ch -4.08, diff +3.90) | theta_c DNS 36.0 model 37.34 | V2 err +5.01% | conv True | FAIL
+Re    6000 A | Re_tau,t DNS 433 model 435.5 | V1 DNS 13.857 model 13.777/13.777 err -0.58% (E_ch -2.21, diff +1.63) | theta_c DNS 36.7 model 37.79 | V2 err +4.04% | conv True | FAIL
+Re    6000 B | Re_tau,t DNS 433 model 435.5 | V1 DNS 13.857 model 13.777/13.777 err -0.58% (E_ch -2.21, diff +1.63) | theta_c DNS 36.7 model 37.79 | V2 err +4.04% | conv True | FAIL
+Re   10000 A | Re_tau,t DNS 685 model 685.6 | V1 DNS 14.599 model 14.586/14.586 err -0.09% (E_ch -1.27, diff +1.19) | theta_c DNS 37.0 model 38.26 | V2 err +4.67% | conv True | FAIL
+Re   10000 B | Re_tau,t DNS 685 model 685.6 | V1 DNS 14.599 model 14.586/14.586 err -0.09% (E_ch -1.27, diff +1.19) | theta_c DNS 37.0 model 38.26 | V2 err +4.67% | conv True | FAIL
+Re   20000 A | Re_tau,t DNS 1256 model 1275.2 | V1 DNS 15.924 model 15.685/15.684 err -1.50% (E_ch -1.75, diff +0.25) | theta_c DNS 37.7 model 38.79 | V2 err +3.98% | conv True | FAIL
+Re   20000 B | Re_tau,t DNS 1256 model 1275.2 | V1 DNS 15.924 model 15.685/15.684 err -1.50% (E_ch -1.75, diff +0.25) | theta_c DNS 37.7 model 38.79 | V2 err +3.98% | conv True | FAIL
+cases passing all targets: A 3/7, B 3/7  (A and B identical here: l_s = W = h)
+=== exponent 3.0 : turbmom_r89_corenflos.py
+Corenflos experiment, blend exponent 3. V = Uq/u_tau (f: fixed wall, m: moving wall); ratio = tau_m/tau_f (sign of dU/dy in one frame: README gives it for the Poiseuille and Couette types; the symmetric pure Poiseuille case is -1; magnitude only for the intermediate type)
+pure_poiseuille   A | Vf exp 15.90 model 14.99/14.99 err -5.70% (E_ch -6.85, diff +1.14) ok | Vm exp 15.90 model 14.99 err -5.7% | ratio exp -1.0000 model -1.0000/-1.0000 err -0.0% ok | split s 1.000 caps 0.500 0.500 | conv True | PASS
+pure_poiseuille   B | Vf exp 15.90 model 14.99/14.99 err -5.70% (E_ch -6.85, diff +1.14) ok | Vm exp 15.90 model 14.99 err -5.7% | ratio exp -1.0000 model -1.0000/-1.0000 err -0.0% ok | split s 1.000 caps 0.500 0.500 | conv True | PASS
+pure_poiseuille     caps differ A vs B by > 1%: False
+poiseuille_type   A | Vf exp 17.69 model 16.24/16.24 err -8.23% (E_ch -6.85, diff -1.38) ok | Vm exp 30.91 model 32.72 err +5.8% | ratio exp -0.3277 model -0.2463/-0.2463 err -24.8% FAIL | split s 0.395 caps 0.198 0.802 | conv True | U max y/h DNS 0.25 model 0.198 FAIL (uv zero 0.195) | FAIL
+poiseuille_type   B | Vf exp 17.69 model 16.24/16.24 err -8.23% (E_ch -6.85, diff -1.38) ok | Vm exp 30.91 model 32.72 err +5.8% | ratio exp -0.3277 model -0.2463/-0.2463 err -24.8% FAIL | split s 0.395 caps 0.198 0.802 | conv True | U max y/h DNS 0.25 model 0.198 FAIL (uv zero 0.195) | FAIL
+poiseuille_type     caps differ A vs B by > 1%: False
+intermediate_type A | Vf exp 17.98 model 16.54/16.53 err -8.05% (E_ch -6.85, diff -1.21) ok | Vm exp 70.43 model 91.87 err +30.5% | ratio exp +0.0652 model +0.0311/+0.0324 err -50.3% FAIL | split s 0.063 caps 0.098 1.098 | conv False | FAIL
+intermediate_type B | Vf exp 17.98 model 16.59/16.59 err -7.74% (E_ch -6.85, diff -0.89) ok | Vm exp 70.43 model 122.08 err +73.3% | ratio exp +0.0652 model +0.0177/+0.0185 err -71.7% FAIL | split s 0.036 caps 0.054 1.017 | conv False | FAIL
+intermediate_type   caps differ A vs B by > 1%: True
+couette_type      A | Vf exp 20.90 model 17.48/17.48 err -16.34% (E_ch -6.85, diff -9.49) FAIL | Vm exp 20.90 model 16.40 err -21.5% | ratio exp +1.0000 model +1.1365/+1.1365 err +13.6% FAIL | split s 1.064 caps 16.122 15.122 | conv True | FAIL
+couette_type      B | Vf exp 20.90 model 18.06/18.06 err -13.60% (E_ch -6.85, diff -6.75) FAIL | Vm exp 20.90 model 16.87 err -19.3% | ratio exp +1.0000 model +1.1459/+1.1459 err +14.6% FAIL | split s 1.068 caps 1.032 0.964 | conv True | FAIL
+couette_type        caps differ A vs B by > 1%: True
+cases passing all targets: A 1/4, B 1/4
+no existing principle number for this experiment

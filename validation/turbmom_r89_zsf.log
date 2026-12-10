@@ -1,0 +1,21 @@
+Zero-skin-friction family, blend exponent 2
+Coleman 2017: V = Uw/u_tau = 1/sqrt(2P) at the P of exactly zero APG stress (interpolated as in turbmom_couette_poiseuille.py)
+Re  3000 A | P DNS 0.004400 model 0.004437 | V DNS 10.660 model 10.615/10.615 err -0.42% (E_ch -2.32, diff +1.89) | Re_tau DNS 281.4 model 282.6 | cap 1.000 | conv True | PASS
+Re  3000 B | P DNS 0.004400 model 0.004437 | V DNS 10.660 model 10.615/10.615 err -0.42% (E_ch -2.32, diff +1.89) | Re_tau DNS 281.4 model 282.6 | cap 1.000 | conv True | PASS
+Re  6000 A | P DNS 0.003845 model 0.003856 | V DNS 11.403 model 11.387/11.387 err -0.14% (E_ch +0.70, diff -0.84) | Re_tau DNS 526.2 model 526.9 | cap 1.000 | conv True | PASS
+Re  6000 B | P DNS 0.003845 model 0.003856 | V DNS 11.403 model 11.387/11.387 err -0.14% (E_ch +0.70, diff -0.84) | Re_tau DNS 526.2 model 526.9 | cap 1.000 | conv True | PASS
+Re 12000 A | P DNS 0.003504 model 0.003377 | V DNS 11.945 model 12.168/12.168 err +1.87% (E_ch -0.08, diff +1.94) | Re_tau DNS 1004.6 model 986.2 | cap 1.000 | conv True | PASS
+Re 12000 B | P DNS 0.003504 model 0.003377 | V DNS 11.945 model 12.168/12.168 err +1.87% (E_ch -0.08, diff +1.94) | Re_tau DNS 1004.6 model 986.2 | cap 1.000 | conv True | PASS
+reference (principle, turbmom_couette_poiseuille.log mode b): P err -0.9/-1.5/-5.4%, i.e. V about +0.5/+0.8/+2.8%
+
+Cheng 2023 (DNS: 4000, 6000; WRLES: 1e4, 2e4): V1 = Re/Re_tau,t; V2 = tan(theta_c) = Ub/Uc
+Re    4000 A | Re_tau,t DNS 304 model 299.4 | V1 DNS 13.158 model 13.358/13.358 err +1.52% (E_ch -1.95, diff +3.47) | theta_c DNS 36.0 model 36.87 | V2 err +3.24% | conv True | FAIL
+Re    4000 B | Re_tau,t DNS 304 model 299.4 | V1 DNS 13.158 model 13.358/13.358 err +1.52% (E_ch -1.95, diff +3.47) | theta_c DNS 36.0 model 36.87 | V2 err +3.24% | conv True | FAIL
+Re    6000 A | Re_tau,t DNS 433 model 428.6 | V1 DNS 13.857 model 13.999/13.999 err +1.02% (E_ch -0.24, diff +1.27) | theta_c DNS 36.7 model 37.34 | V2 err +2.35% | conv True | FAIL
+Re    6000 B | Re_tau,t DNS 433 model 428.6 | V1 DNS 13.857 model 13.999/13.999 err +1.02% (E_ch -0.24, diff +1.27) | theta_c DNS 36.7 model 37.34 | V2 err +2.35% | conv True | FAIL
+Re   10000 A | Re_tau,t DNS 685 model 675.3 | V1 DNS 14.599 model 14.808/14.807 err +1.43% (E_ch +0.51, diff +0.92) | theta_c DNS 37.0 model 37.83 | V2 err +3.04% | conv True | FAIL
+Re   10000 B | Re_tau,t DNS 685 model 675.3 | V1 DNS 14.599 model 14.808/14.807 err +1.43% (E_ch +0.51, diff +0.92) | theta_c DNS 37.0 model 37.83 | V2 err +3.04% | conv True | FAIL
+Re   20000 A | Re_tau,t DNS 1256 model 1257.3 | V1 DNS 15.924 model 15.907/15.907 err -0.10% (E_ch -0.13, diff +0.02) | theta_c DNS 37.7 model 38.37 | V2 err +2.45% | conv True | FAIL
+Re   20000 B | Re_tau,t DNS 1256 model 1257.3 | V1 DNS 15.924 model 15.907/15.907 err -0.10% (E_ch -0.13, diff +0.02) | theta_c DNS 37.7 model 38.37 | V2 err +2.45% | conv True | FAIL
+reference (principle, turbmom_cp_cheng.log): Re_tau,t -1.5/-1.0/-1.4/+0.1%, theta_c +0.10/-0.13/+0.06/-0.08 deg
+cases passing all targets: A 3/7, B 3/7  (A and B identical here: l_s = W = h)
