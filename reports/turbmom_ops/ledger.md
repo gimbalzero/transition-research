@@ -45,3 +45,6 @@ R67 (what sets B = -uv/v'^2 in wall flows, data-first, negative): about 14 min a
 R60 final run report arrived 12:50 (after a 9.1 h stall): about 16 h 20 wall, 3 h 10 work. Main scorecard 41 min,
 verify_logs about 62 min. Speed-ups it names: cap the round-jet Picard loop at a 1% spread (about 5x on that job);
 use the shared harness, not a bespoke scorecard (about 30 min of duplicated compute).
+
+R68 (what predicts v'^2/k, data-first, negative): about 30 min active (orient 10, rule 5, code 4, write-up 6),
+about 5 h lost to the worker restart during orientation; rework 3 min (caught before results).
