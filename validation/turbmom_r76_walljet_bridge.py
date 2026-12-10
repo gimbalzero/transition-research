@@ -71,7 +71,7 @@ def dudy(yU, U, yq, w):
     return out
 
 
-def station(d, w, n, wb="central"):
+def station(d, w, n, wb="central", ym_mode="pchip"):
     y, uv, u2, v2 = d["y"], d["uv"], d["u2"], d["v2"]
     S = dudy(d["yU"], d["U"], y, w)
     # y_m, U_m, y_1/2 from the PCHIP of all U points (duplicates averaged)
@@ -82,6 +82,18 @@ def station(d, w, n, wb="central"):
     Uy = P(yy)
     im = int(np.argmax(Uy))
     ym, Um = float(yy[im]), float(Uy[im])
+    if ym_mode == "fit":
+        # Amendment 1: y_m = downward zero of the fitted dU/dy (same local fit as everywhere), the crossing with the
+        # largest U, searched where U >= 0.9 U_m (the PCHIP argmax is ill-conditioned on the flat maximum)
+        band = np.where(Uy >= 0.9 * Um)[0]
+        g = np.geomspace(yy[band[0]], yy[band[-1]], 400)
+        Sg = dudy(d["yU"], d["U"], g, w)
+        cr = [float(np.interp(0.0, [Sg[j + 1], Sg[j]], [g[j + 1], g[j]])) for j in range(len(g) - 1)
+              if Sg[j] > 0 >= Sg[j + 1]]
+        if cr:
+            ym = max(cr, key=lambda c: float(P(c)))
+            im = int(np.argmin(np.abs(yy - ym)))
+            Um = float(P(ym))
     jo = im + int(np.argmax(Uy[im:] <= 0.5 * Um))
     yh = float(np.interp(0.5 * Um, [Uy[jo], Uy[jo - 1]], [yy[jo], yy[jo - 1]]))
     W = yh - ym
@@ -128,7 +140,8 @@ def station(d, w, n, wb="central"):
             break
     # down-gradient B profile: -uv sign(dU/dy)/v'^2
     Bdg = -uv * np.sign(S) / v2
-    prof = dict(y_ym=(y / ym).tolist(), yplus=yp.tolist(), B_dg=Bdg.tolist(), a1=(np.abs(uv) / k).tolist(),
+    lp_noF = lp_pred / np.maximum(tau_hat, 1e-12) ** 0.639       # kappa y D only (stress factor removed)
+    prof = dict(y_ym=(y / ym).tolist(), l_ratio_noF=(lp_noF / lp_meas).tolist(), yplus=yp.tolist(), B_dg=Bdg.tolist(), a1=(np.abs(uv) / k).tolist(),
                 phi=(v2 / k).tolist(), l_ratio=r.tolist(), tau_hat=tau_hat.tolist(),
                 Lnu_W=(np.abs(uv) / np.maximum(np.abs(S), 1e-12) / np.sqrt(k) / W).tolist())
     return dict(xb=d["xb"], ym=ym, ym_hdr=d["ymax_hdr"], yh=yh, W=W, Um=Um, y0_ym=y0 / ym, ys_ym=ys / ym,
@@ -166,23 +179,14 @@ def plane_jet_kcheck():
                 sqrt_k_ratio=float(np.median(np.sqrt(km / ka)[m])))
 
 
-def main():
-    emit("Result 76: wall jet as wall/free-shear bridge (rule committed in R76.md, b0411f6)")
-    ref = {res: plane_jet_ref(nw, nj) for res, nw, nj in (("hi", 4001, 800), ("lo", 2001, 400))}
-    data = [load(i) for i in STATIONS]
-    G = {r[5]: float(r[7]) for r in (l.split() for l in
-         (ROOT / "data/wall_jet_gupta2020/gupta2020_table1.dat").read_text().splitlines()
-         if l.startswith("EKP1"))}
-    emit("\nu_tau cross-check (ERCOFTAC header vs Gupta 2020 Table 1, EKP1): " +
-         ", ".join(f"x/b {d['xb']:.0f}: {d['ut']:.4f}/{G[str(int(d['xb']))]:.4f}" for d in data if str(int(d['xb'])) in G))
-
+def analyse(mode, data, ref, kc):
     res = {}
     for w in (0.15, 0.10):
         for n in (800, 400):
             for wb in WBRACKET:
                 if wb != "central" and (w != 0.15):
                     continue
-                res[(w, n, wb)] = [station(d, w, n, wb) for d in data]
+                res[(w, n, wb)] = [station(d, w, n, wb, mode) for d in data]
     # resolution check (quadrature n 800 vs 400) on every integral/median
     keys = ("B_int", "phi_int", "a1_int", "B_pk", "Lnu_W")
     worst = 0.0
@@ -194,10 +198,6 @@ def main():
     emit(f"resolution: worst n800/n400 change over wall-jet outer quantities {100*worst:.2f}%; plane-jet refs {100*rw:.2f}%"
          f" -> {'OK (<2%)' if max(worst, rw) < 0.02 else 'NOT CONVERGED'}")
     R = ref["hi"]
-    emit("\nplane jet reference (R66/R71 machinery, hi): " + "  ".join(f"{k} {v:.4f}" for k, v in R.items()))
-    kc = plane_jet_kcheck()
-    emit(f"k assumption on the plane jet (w' measured): median w'^2/((u'^2+v'^2)/2) {kc['w2_over_mean']:.3f}; "
-         f"median sqrt(k_meas/k_assumed) {kc['sqrt_k_ratio']:.3f}")
 
     verdict = {}
     for w in (0.15, 0.10):
@@ -217,6 +217,8 @@ def main():
                  f"stations {', '.join(f'{s[kk]/R[kk]:.3f}' for s in ss)}")
         okB = abs(mean["B_int"] / R["B_int"] - 1) <= TOL and all(abs(s["B_int"] / R["B_int"] - 1) <= 0.20 for s in ss)
         okL = abs(mean["Lnu_W"] / R["Lnu_W"] - 1) <= TOL and all(abs(s["Lnu_W"] / R["Lnu_W"] - 1) <= 0.20 for s in ss)
+        emit(f"  Lnu_W with the plane jet's k correction (x {1/kc['sqrt_k_ratio']:.3f}, w' as in the plane jet): "
+             f"ratio {mean['Lnu_W']/kc['sqrt_k_ratio']/R['Lnu_W']:.3f}")
         emit(f"(i) outer = plane jet: B {'met' if okB else 'missed'}; L_nu/W {'met' if okL else 'missed'}")
         emit("inner: l_pred/l_meas - 1 over y+ >= 30, y <= 0.5 y_m (principle.length defaults, measured tau)")
         for s in P:
@@ -241,23 +243,46 @@ def main():
     P = [s for s in res[(0.15, 800, "central")] if s["xb"] in SELFSIM]
     cat = {kk: np.concatenate([np.array(s["prof"][kk]) for s in P]) for kk in P[0]["prof"]}
     yp_ok = cat["yplus"] >= 30
-    emit(f"{'y/y_m':>10s} {'n':>3s} {'B_dg':>7s} {'a1':>6s} {'phi':>6s} {'tau/tw':>7s} {'lpred/lmeas':>11s} {'nut/sqk/W':>9s}")
+    emit(f"{'y/y_m':>10s} {'n':>3s} {'B_dg':>7s} {'a1':>6s} {'phi':>6s} {'tau/tw':>7s} {'lpred/lmeas':>11s} {'kyD/lmeas':>9s} {'nut/sqk/W':>9s}")
     binrows = []
     for lo, hi in bins:
         m = (cat["y_ym"] >= lo) & (cat["y_ym"] < hi) & yp_ok
         if not m.any():
             continue
         row = dict(lo=lo, hi=hi, n=int(m.sum()), **{kk: float(np.median(cat[kk][m])) for kk in
-                                                   ("B_dg", "a1", "phi", "tau_hat", "l_ratio", "Lnu_W")})
+                                                   ("B_dg", "a1", "phi", "tau_hat", "l_ratio", "l_ratio_noF", "Lnu_W")})
         binrows.append(row)
         emit(f"{lo:4.1f}-{hi:4.1f} {row['n']:3d} {row['B_dg']:7.3f} {row['a1']:6.3f} {row['phi']:6.3f} "
-             f"{row['tau_hat']:7.2f} {row['l_ratio']:11.3f} {row['Lnu_W']:9.4f}")
+             f"{row['tau_hat']:7.2f} {row['l_ratio']:11.3f} {row['l_ratio_noF']:9.3f} {row['Lnu_W']:9.4f}")
 
-    OUT.update(ref=ref, kcheck=kc, verdict={str(k): v for k, v in verdict.items()}, bins=binrows,
-               stations={str(w): [{k: v for k, v in s.items() if k != "prof"} for s in res[(w, 800, "central")]]
-                         for w in (0.15, 0.10)},
-               bracket={wb: [{k: v for k, v in s.items() if k != "prof"} for s in res[(0.15, 800, wb)]] for wb in WBRACKET},
-               worst_resolution=max(worst, rw))
+    return dict(verdict={str(k): v for k, v in verdict.items()}, bins=binrows,
+                stations={str(w): [{k: v for k, v in s.items() if k != "prof"} for s in res[(w, 800, "central")]]
+                          for w in (0.15, 0.10)},
+                bracket={wb: [{k: v for k, v in s.items() if k != "prof"} for s in res[(0.15, 800, wb)]]
+                         for wb in WBRACKET},
+                worst_resolution=max(worst, rw))
+
+
+def main():
+    emit("Result 76: wall jet as wall/free-shear bridge (rule committed in R76.md, b0411f6)")
+    ref = {res: plane_jet_ref(nw, nj) for res, nw, nj in (("hi", 4001, 800), ("lo", 2001, 400))}
+    data = [load(i) for i in STATIONS]
+    G = {r[5]: float(r[7]) for r in (l.split() for l in
+         (ROOT / "data/wall_jet_gupta2020/gupta2020_table1.dat").read_text().splitlines()
+         if l.startswith("EKP1"))}
+    emit("\nu_tau cross-check (ERCOFTAC header vs Gupta 2020 Table 1, EKP1): " +
+         ", ".join(f"x/b {d['xb']:.0f}: {d['ut']:.4f}/{G[str(int(d['xb']))]:.4f}" for d in data if str(int(d['xb'])) in G))
+
+    R = ref["hi"]
+    emit("\nplane jet reference (R66/R71 machinery, hi): " + "  ".join(f"{k} {v:.4f}" for k, v in R.items()))
+    kc = plane_jet_kcheck()
+    emit(f"k assumption on the plane jet (w' measured): median w'^2/((u'^2+v'^2)/2) {kc['w2_over_mean']:.3f}; "
+         f"median sqrt(k_meas/k_assumed) {kc['sqrt_k_ratio']:.3f}")
+    emit("\n#################### COMMITTED: y_m = PCHIP argmax of U ####################")
+    A = analyse("pchip", data, ref, kc)
+    emit("\n#################### AMENDMENT 1 (post hoc): y_m = zero of the fitted dU/dy ####################")
+    B = analyse("fit", data, ref, kc)
+    OUT.update(ref=ref, kcheck=kc, committed=A, amendment1=B)
     Path(__file__).with_suffix(".log").write_text("\n".join(LOG) + "\n")
     Path(__file__).with_suffix(".json").write_text(json.dumps(OUT, indent=1, default=float))
 
