@@ -775,3 +775,43 @@ That is about half of the gap. The same term exists for the round jet.
 **Status.** Partial. The term is part of the equations, not a closure choice; the only input is the measured ratio
 c_n. Forward test with the solver: Result 91 (rule frozen there). The other half of the step remains unexplained
 (transport length per half-width 20% shorter in the spatial jet).
+
+## D20. One length for a whole turbulent region: the root-mean-square of its layers (2026-12-10) — CANDIDATE, post hoc; blind test Result 92
+
+**Observation that led here.** Writing every flow's needed outer length in units of T, the stress-weighted size
+∫|τ|dy/max|τ| of a layer of one-signed shear stress: flows made of two mirrored layers (channel, pipe, wake, jets)
+need L = 1.0 T per layer (D7, Result 74, Result 90). Flows made of a single layer need less: the mixing layer about
+0.68 T (Result 74's c_L 1.32 on T/2, at the unforced calibration), the boundary layer 0.52 T a priori (D8) and
+between 0.5 and 1.0 forward (D10, Result 88). The boundary-layer miss of Result 88 and the mixing-layer miss of
+Result 74 are the same factor.
+
+**Rule.** The eddy length is one number for the connected turbulent region,
+  **L² = ½ Σ_i T_i²**, the sum over its layers of one-signed stress
+(for round geometry T_i carries the factor G of D18). Two equal layers: L = T, every earlier calibrated flow is
+unchanged. One layer: L = T/√2. No constant. The ½ is fixed by the mirrored flows.
+
+**Why this form (argument, not proof).** A region's large eddies are not confined to one layer: in a wake or a
+channel they cross the plane of zero stress. If the extents contributed by the layers add like independent
+variances, the eddy size is their root-mean-square sum; a region with one layer has only its own. The form is the
+simplest that is symmetric in the layers and reduces to the mirrored case; equal-layer flows cannot tell it from
+other forms. Unequal layers can.
+
+**Check** (`validation/turbmom_d20_rms_layers.py`; grids agree within 1%):
+
+| Flow | L = T/2 or T (as before) | L = T/√2 (D20) | Measured |
+|---|---|---|---|
+| Mixing layer r_m, constant as committed (wake at 0.085) | 0.0112 | 0.0204 | 0.016–0.022 (experiments) |
+| Mixing layer r_m, constant × 0.8 (wake at 0.059, unforced) | 0.0082 | 0.0151, √k/ΔU 0.177 | 0.014, 0.17 (unforced DNS) |
+| Boundary layer C_f error, Re_θ 1000–4060 | +6.6 to +11.4% (T) | −0.2 to +4.3% | |
+| Boundary layer H error | −3.1 to −5.4% | −0.1 to −2.5% | |
+
+The mixing layer, low by 40% in every closure of this family (Results 61, 62, 74), lands in the measured range at
+both ends of the starting-condition band with the matching constant. The boundary layer improves from +11% to +4%
+but still drifts with Reynolds number and is outside 2% above Re_θ 2000: not passed.
+
+**Honest status.** Post hoc: the factor was read off two flows and then given a form. It is not a result until it
+survives flows with **unequal** layers, where the form makes predictions nothing else here makes: the annulus
+(thin inner layer, thick outer; Result 87's inner friction was too low, the direction this rule moves),
+Couette–Poiseuille flows with an off-centre zero-stress plane (Result 89, 21 cases), the wall jet. A counter-sign
+to watch: Result 76 found the wall jet's outer transport length 1.13 times the plane jet's, where this rule gives
+less. Blind test: Result 92.
