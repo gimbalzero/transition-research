@@ -747,6 +747,44 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
             dth = Ue(x_) / smax if smax > 0 else INF
             outer = np.where(bp > 0, k_["lam_dw"] * dth / k_["kappa"], 0.0)
             G["d_w"] = dth
+        elif lower == "wall" and k_.get("outer84") and Yhi is not None:
+            # Result 84 (option, off by default): outer forms that keep an edge fall-off. d_om = U_e / max dU/dy over
+            # 0.2-1.0 delta99 of the previous station (as Result 82); Y = c delta99 the edge; all forms 0 beyond Y.
+            #  "a": min(y, lam d_om/kappa) (1 - y/Y)        plateau times the principle's edge factor
+            #  "b": min(y (1 - y/Y), lam d_om/kappa)        the principle's cap, limited by the plateau
+            #  "c": min(y, lam d_om/kappa) g_K(y/delta99)   plateau times Klebanoff intermittency 1/(1 + 5.5 eta^6)
+            #  "esc": min(y, 0.09 delta99/kappa)            Escudier (1966), literature constant
+            #  "cs":  sqrt(0.0168 U_e delta* g_K / |dU/dy|)/kappa, Cebeci-Smith outer nu_t as a length
+            ur = u if uo is None else uo
+            mode = k_["outer84"]
+            Y = Yhi - y[0]
+            d99 = Y / k_["c"]
+            yw = y - y[0]
+            inside = bp > 0
+            gk = 1.0 / (1.0 + 5.5 * (yw / d99) ** 6)
+            Su = np.gradient(ur, y)
+            if mode in ("a", "b", "c"):
+                wsel = (yw >= 0.2 * d99) & (yw <= d99)
+                smax = float(np.max(Su[wsel])) if np.any(wsel) else 0.0
+                dth = Ue(x_) / smax if smax > 0 else INF
+                G["d_w"] = dth
+                pl = k_["lam84"] * dth / k_["kappa"]
+                if mode == "a":
+                    o = np.minimum(yw, pl) * np.maximum(1.0 - yw / Y, 0.0)
+                elif mode == "b":
+                    o = np.minimum(yw * np.maximum(1.0 - yw / Y, 0.0), pl)
+                else:
+                    o = np.minimum(yw, pl) * gk
+            elif mode == "esc":
+                o = np.minimum(yw, 0.09 * d99 / k_["kappa"])
+            elif mode == "cs":
+                m99 = yw <= d99
+                dst = float(np.trapezoid(np.where(m99, 1.0 - ur / Ue(x_), 0.0), y))
+                with np.errstate(divide="ignore"):
+                    o = np.sqrt(0.0168 * Ue(x_) * dst * gk / np.maximum(np.abs(Su), 1e-300)) / k_["kappa"]
+            else:
+                raise ValueError(f"outer84 mode {mode!r}")
+            outer = np.where(inside, o, 0.0)
         l = length(dw, th, dwp, bm, bp, 1.0, rb, const, pplus=pp, outer=outer)
         G.update(dw=dw, th=th, dwp=dwp)
         return l, (Ylo, Yhi)

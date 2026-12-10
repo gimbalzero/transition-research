@@ -1,0 +1,81 @@
+Result 84 decisive solve: r84 = R81 near-wall + outer form 'a', lam 0.23909
+APG rows at dx 0.005 done (16 s)
+APG rows at dx 0.0025 done (47 s)
+
+(i) C_f error % (LES +-5%). Per model: dx 0.005, dx 0.0025, pass (both within 5% and pair within 2%)
+  apg:b1n:600      | principle  -15.47  -15.43 N | r81   -5.20   -5.18 N | r84   -6.12   -6.09 N | r84b   -9.03   -9.02 N
+  apg:b1n:1500     | principle   -7.73   -7.59 N | r81   -2.37   -2.24 Y | r84   -3.35   -3.22 Y | r84b   -4.14   -4.01 Y
+  apg:b1n:1800     | principle   -6.22   -6.09 N | r81   -2.03   -1.92 Y | r84   -2.84   -2.72 Y | r84b   -3.31   -3.21 Y
+  apg:b1n:2100     | principle   -5.59   -5.47 N | r81   -2.35   -2.24 Y | r84   -3.00   -2.89 Y | r84b   -3.26   -3.16 Y
+  apg:b1n:2300     | principle   -4.97   -4.86 Y | r81   -2.30   -2.20 Y | r84   -2.89   -2.77 Y | r84b   -3.05   -2.94 Y
+  apg:b2n:600      | principle  -18.05  -18.04 N | r81   -5.12   -5.09 N | r84   -6.20   -6.18 N | r84b   -9.88   -9.91 N
+  apg:b2n:1500     | principle   -6.27   -6.13 N | r81   +3.34   +3.47 Y | r84   +1.15   +1.35 Y | r84b   -1.61   -1.47 Y
+  apg:b2n:1800     | principle   -5.36   -5.22 N | r81   +2.41   +2.56 Y | r84   +0.41   +0.61 Y | r84b   -1.80   -1.63 Y
+  apg:b2n:2100     | principle   -5.40   -5.22 N | r81   +0.81   +0.99 Y | r84   -1.01   -0.76 Y | r84b   -2.76   -2.54 Y
+  apg:b2n:2300     | principle   -4.38   -4.21 Y | r81   +0.42   +0.60 Y | r84   -1.14   -0.92 Y | r84b   -2.59   -2.39 Y
+  apg:m13n:600     | principle  -17.50  -17.46 N | r81   -3.12   -3.08 Y | r84   -4.38   -4.32 Y | r84b   -8.62   -8.58 N
+  apg:m13n:1500    | principle   -7.14   -6.99 N | r81   -1.23   -1.09 Y | r84   -2.52   -2.37 Y | r84b   -3.63   -3.50 Y
+  apg:m13n:1800    | principle   -6.88   -6.73 N | r81   -2.54   -2.38 Y | r84   -3.61   -3.45 Y | r84b   -4.32   -4.17 Y
+  apg:m13n:2100    | principle   -6.18   -6.02 N | r81   -2.92   -2.48 Y | r84   -3.75   -3.59 Y | r84b   -4.20   -4.06 Y
+  apg:m13n:2300    | principle   -6.89   -6.74 N | r81   -4.06   -3.95 Y | r84   -4.62   -4.65 Y | r84b   -5.07   -4.98 N
+  apg:m16n:600     | principle  -19.87  -19.70 N | r81   -3.05   -2.93 Y | r84   -4.52   -4.37 Y | r84b   -9.63   -9.58 N
+  apg:m16n:1500    | principle   -4.78   -4.46 Y | r81   +5.93   +6.23 N | r84   +3.05   +3.44 Y | r84b   -0.63   -0.29 Y
+  apg:m16n:1800    | principle   -4.70   -4.46 Y | r81   +3.51   +3.73 Y | r84   +0.90   +1.27 Y | r84b   -1.87   -1.58 Y
+  apg:m16n:2100    | principle   -5.06   -4.78 N | r81   +1.08   +1.33 Y | r84   -1.13   -0.78 Y | r84b   -3.28   -2.96 Y
+  apg:m16n:2300    | principle   -6.07   -5.60 N | r81   -1.57   -1.03 Y | r84   -2.99   -2.90 Y | r84b   -5.13   -4.59 N
+  apg:m18n:600     | principle  -19.43  -19.22 N | r81   -3.31   -3.16 Y | r84   -4.63   -4.44 Y | r84b   -9.42   -9.27 N
+  apg:m18n:1500    | principle   -0.99   -0.53 Y | r81  +15.02  +15.45 N | r84  +10.24  +10.76 N | r84b   +2.66   +3.08 Y
+  apg:m18n:1800    | principle   +0.07   +0.52 Y | r81  +12.65  +13.08 N | r84   +8.23   +8.75 N | r84b   +2.02   +2.50 Y
+  apg:m18n:2100    | principle   +0.51   +0.94 Y | r81  +10.03  +10.38 N | r84   +6.14   +6.60 N | r84b   +1.30   +1.74 Y
+  apg:m18n:2300    | principle   -5.89   -5.57 N | r81   +0.57   +0.90 Y | r84   -1.96   -1.86 Y | r84b   -5.95   -5.59 N
+
+x 1500-2300 rows passing (20): principle 7/20, r81 16/20, r84 17/20, r84b 17/20
+rows where r84 |err| exceeds the principle's by > 2 points (dx 0.0025): ['apg:m18n:1500 (-0.53 -> +10.76)', 'apg:m18n:1800 (+0.52 -> +8.75)', 'apg:m18n:2100 (+0.94 -> +6.60)']
+DECISIVE (i): FAIL (need >= 17/20 and no row worse than the principle by > 2 points)
+elapsed 47 s
+
+(ii) ZPG C_f error %: principle / r84 at dx 0.005 | 0.0025; difference r84 - principle (points)
+  zpg:1007    -6.28 /  -6.70 |  -6.31 /  -6.73   diff -0.42 | -0.42   (r84b  -7.71 |  -7.76)
+  zpg:1421    -5.33 /  -5.62 |  -5.34 /  -5.62   diff -0.29 | -0.29   (r84b  -5.82 |  -5.83)
+  zpg:2001    -3.45 /  -3.54 |  -3.45 /  -3.55   diff -0.10 | -0.10   (r84b  -3.54 |  -3.54)
+  zpg:2537    -2.19 /  -2.23 |  -2.19 /  -2.23   diff -0.04 | -0.04   (r84b  -2.22 |  -2.22)
+  zpg:3032    -1.50 /  -1.52 |  -1.50 /  -1.52   diff -0.02 | -0.02   (r84b  -1.52 |  -1.52)
+  zpg:3274    -0.92 /  -0.94 |  -0.92 /  -0.94   diff -0.01 | -0.01   (r84b  -0.93 |  -0.93)
+  zpg:3626    -0.73 /  -0.74 |  -0.73 /  -0.74   diff -0.01 | -0.01   (r84b  -0.74 |  -0.74)
+  zpg:3969    -0.21 /  -0.21 |  -0.21 /  -0.21   diff -0.01 | -0.01   (r84b  -0.21 |  -0.21)
+  zpg:4061    -0.11 /  -0.12 |  -0.11 /  -0.12   diff -0.00 | -0.00   (r84b  -0.12 |  -0.12)
+  max |ZPG difference| 0.42 points (criterion <= 1); r84 step pair max 0.04%; parallel + KKH rows max |difference| 0.000212 points (criterion: 0, bit-identical)
+(ii): FAIL
+elapsed 151 s
+
+(iii-a) Kitsios et al. 2017, blind: wall-stress error % at the 2nd / 3rd stations (edge 'turb' = Result 82's inflow; 'maxU' = sensitivity variant)
+  beta1   principle  dx 0.005 turb : -17.41/-16.11
+  beta1   principle  dx 0.0025 turb : -17.49/-16.14
+  beta1   r81        dx 0.005 turb : -11.71/-10.54
+  beta1   r81        dx 0.0025 turb : -11.82/-10.57
+  beta1   r84        dx 0.005 turb : -11.71/-10.54
+  beta1   r84        dx 0.0025 turb : -11.82/-10.57
+  beta39  principle  dx 0.005 turb : -93.63/-53.78
+  beta39  principle  dx 0.0025 turb : -92.97/-52.96
+  beta39  r81        dx 0.005 turb : -48.49/+9.04
+  beta39  r81        dx 0.0025 turb : -48.40/+9.76
+  beta39  r84        dx 0.005 turb : -49.10/+4.20
+  beta39  r84        dx 0.0025 turb : -48.92/+4.93
+  beta1   principle  dx 0.0025 maxU : -17.36/-16.11
+  beta1   r81        dx 0.0025 maxU : -11.74/-10.58
+  beta1   r84        dx 0.0025 maxU : -11.74/-10.58
+  beta39  principle  dx 0.0025 maxU : -95.11/-23.73
+  beta39  r81        dx 0.0025 maxU : -38.87/+75.89
+  beta39  r84        dx 0.0025 maxU : -40.84/+67.49
+
+(iii-b) HRTF (Vallikivi et al. 2015) NSTAP C_f error % at the measured Re_theta, r1 / r2 (Result 77 resolutions)
+  Re_theta      8402 Cf 0.002618 | principle -0.80 / -0.77 | r84 -0.80 / -0.77
+  Re_theta     15121 Cf 0.002360 | principle -0.63 / -0.59 | r84 -0.63 / -0.59
+  Re_theta     26884 Cf 0.002143 | principle -0.44 / -0.38 | r84 -0.44 / -0.38
+  Re_theta     46732 Cf 0.001962 | principle -0.29 / -0.19 | r84 -0.29 / -0.19
+  Re_theta     80579 Cf 0.001804 | principle -0.17 / -0.05 | r84 -0.17 / -0.05
+  Re_theta    133040 Cf 0.001676 | principle -0.08 / +0.06 | r84 -0.08 / +0.06
+  Re_theta    234670 Cf 0.001546 | principle +0.02 / +0.17 | r84 +0.02 / +0.17
+  r84 max |C_f error| 0.80% (criterion <= 1%); max |r84 - principle| 0.00 points; Re_theta reached principle r1 2.6e+05, principle r2 2.6e+05, r84 r1 2.6e+05, r84 r2 2.6e+05
+(iii-b) HRTF: PASS
+elapsed 299 s
