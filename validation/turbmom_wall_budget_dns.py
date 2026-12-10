@@ -1,0 +1,126 @@
+"""Compare true DNS kinetic-energy dissipation with D7, D23 and D27."""
+
+import io
+from pathlib import Path
+
+import numpy as np
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+BUDGET = DATA / "wall_budget_dns"
+C = 0.1374
+CD = 0.8371
+A = 1.43
+POINTS = np.array([0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90])
+
+
+def friction_reynolds(eta, yplus):
+    valid = (eta >= 0.05) & (eta <= 0.9)
+    return float(np.median(yplus[valid] / eta[valid]))
+
+
+def schlatter_cases():
+    for budget_path in sorted((BUDGET / "zpg").glob("bud_*_dns_k.prof")):
+        label = budget_path.name.split("_")[1]
+        profile = np.loadtxt(DATA / "bl_dns" / f"vel_{label}_dns.prof", comments="%")
+        _, table = budget_path.read_text().split("Wall-normal profiles:", 1)
+        budget = np.loadtxt(io.StringIO(table.strip().split("\n", 1)[1]))
+        if not np.allclose(profile[:, :2], budget[:, :2], rtol=2e-6, atol=1e-7):
+            raise ValueError(f"Mean and budget wall units differ for {label}")
+        eta, yplus = profile[:, :2].T
+        variance = (profile[:, 3:6] ** 2).sum(axis=1)
+        mean = (eta, yplus, variance / 2, -profile[:, 6], profile[:, 12])
+        yield f"Schlatter–Örlü {label}", mean, (budget[:, 0], -budget[:, 4], budget[:, 3])
+
+
+def sillero_cases():
+    folder = BUDGET / "zpg_sillero"
+    for profile_path in sorted(folder.glob("*.prof")):
+        profile = np.loadtxt(profile_path, comments="%")
+        components = [np.loadtxt(profile_path.with_suffix(f".bal.{field}"), comments="%")
+                      for field in ("uu", "vv", "ww")]
+        reference = components[0]
+        if any(not np.array_equal(reference[:, :2], table[:, :2]) for table in components[1:]):
+            raise ValueError(f"Stress-budget component grids differ for {profile_path.name}")
+        mean_retau = friction_reynolds(*profile[:, :2].T)
+        budget_retau = friction_reynolds(*reference[:, :2].T)
+        if abs(mean_retau / budget_retau - 1) > 0.002:
+            raise ValueError(f"Profile and budget wall scales differ for {profile_path.name}")
+        variance = (profile[:, 2:5] ** 2).sum(axis=1)
+        mean = (profile[:, 0], profile[:, 1], variance / 2, -profile[:, 5], profile[:, 17])
+        eps = -0.5 * sum(table[:, 6] for table in components)
+        prod = 0.5 * sum(table[:, 2] for table in components)
+        yield f"Sillero et al. {profile_path.stem.split('.')[-1]}", mean, (reference[:, 0], eps, prod)
+
+
+def reduce_case(mean, budget, stride):
+    eta, yplus, k, tau, shear = (column[::stride] for column in mean)
+    eta_budget, eps, production = (column[::stride] for column in budget)
+    retau = friction_reynolds(eta, yplus)
+    width = np.trapezoid(tau + shear, yplus) / (tau[0] + shear[0])
+    if POINTS[0] < max(eta[0], eta_budget[0]) or POINTS[-1] > min(eta[-1], eta_budget[-1]):
+        raise ValueError("Extrapolation would be needed at a requested point")
+    k, tau, shear = [np.interp(POINTS, eta, quantity) for quantity in (k, tau, shear)]
+    eps = np.interp(POINTS, eta_budget, eps)
+    pbudget = np.interp(POINTS, eta_budget, production)
+    if np.any(k <= 0) or np.any(eps <= 0) or np.any(shear <= 0):
+        raise ValueError("Undefined length at requested sample")
+    y = POINTS * retau
+    length = CD * k**1.5 / eps
+    transport = tau / (C * shear * np.sqrt(k))
+    b = transport / length
+    relation = 0.5 * np.cbrt(2 * A * y / length)
+    d7 = 2 / np.sqrt((A * y)**-2 + width**-2)
+    d23 = 1 / np.sqrt((2 * A * y)**-2 + width**-2)
+    d31 = tau**2 / (np.sqrt(k) * width * eps)
+    return {
+        "Re_tau": retau,
+        "W/delta": width / retau,
+        "P_shear/eps": tau * shear / eps,
+        "P_budget/eps": pbudget / eps,
+        "Lambda/delta": length / retau,
+        "Lambda/y": length / y,
+        "L_nu/delta": transport / retau,
+        "B": b,
+        "D27 B": relation,
+        "B/D27": b / relation,
+        "D7 Lambda/delta": d7 / retau,
+        "D23 Lambda/delta": d23 / retau,
+        "D31 diagnostic": d31,
+    }
+
+
+def main():
+    lines = ["Published ZPG DNS dissipation; comparisons fixed before reduction",
+             "Sillero budgets use minus half the sum of the three normal-stress dissipation terms.",
+             "y/delta99          " + " ".join(f"{x:6.2f}" for x in POINTS)]
+    stable_values = []
+    high_re_profiles = []
+    for name, mean, budget in [*schlatter_cases(), *sillero_cases()]:
+        fine = reduce_case(mean, budget, 1)
+        coarse = reduce_case(mean, budget, 2)
+        change = np.abs(coarse["B/D27"] / fine["B/D27"] - 1)
+        resolved = change <= 0.02
+        stable_values.extend(fine["B/D27"][resolved])
+        if fine["Re_tau"] >= 1200:
+            high_re_profiles.append(fine["B/D27"])
+        lines.append(f"\n{name}: Re_tau {fine['Re_tau']:.1f}; W/delta99 {fine['W/delta']:.3f}")
+        for label, values in fine.items():
+            if isinstance(values, np.ndarray):
+                lines.append(f"{label:19s}" + " ".join(f"{v:6.3f}" for v in values))
+        lines.append(f"{'thinning change %':19s}" + " ".join(f"{100*v:6.2f}" for v in change))
+        lines.append(f"{'<=2% change':19s}" + " ".join(f"{'yes' if ok else 'no':>6s}" for ok in resolved))
+    lines.append(f"\nResolved B/D27 range: {min(stable_values):.3f} to {max(stable_values):.3f} "
+                 f"({len(stable_values)} rows)")
+    high_re = np.array(high_re_profiles)
+    for i, eta in enumerate(POINTS):
+        lines.append(f"Re_tau >= 1200, y/delta99 {eta:.2f}: B/D27 "
+                     f"{high_re[:, i].min():.3f} to {high_re[:, i].max():.3f}")
+    output = "\n".join(lines) + "\n"
+    print(output, end="")
+    Path(__file__).with_suffix(".log").write_text(output)
+
+
+if __name__ == "__main__":
+    main()
