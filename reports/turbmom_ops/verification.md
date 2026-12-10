@@ -22,6 +22,9 @@ number against the committed log to 1% relative or 0.1 absolute.
 | 53 (wall jet row only) | turbmom_unify_length | DIFF | 2026-12-09 | parent | edge/y1/2 1.33 vs 1.75 and alpha sweep shifted: not step-converged, so that row is excluded from claims |
 | 62 | turbmom_r62_heldout, turbmom_r62_wakes | PASS | 2026-12-10 | parent | fresh worktree at c3705e0, pinned env; pytest 76 passed |
 | 63 | turbmom_unify_r63, turbmom_unify_r63_screen | PASS | 2026-12-10 | parent | same run as R62 |
+| 65 | turbmom_r65_cmu_state | PASS | 2026-12-10 | parent | fresh worktree at e6f3899, pinned env |
+| 66 | turbmom_r66_vprime, turbmom_r66_amend1 | PASS | 2026-12-10 | parent | same run |
+| regression | turbmom_scorecard_unified | PASS | 2026-12-10 | parent | periodic re-run after R62-R64 merges; no drift |
 
 Periodic regression: after every three merges, the parent re-runs `tools/verify_logs.py validation/turbmom_scorecard_unified.py`
 plus the newest result's scripts, and adds a row here, so that drift from code changes or environment changes is
