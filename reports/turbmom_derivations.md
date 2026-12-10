@@ -1041,7 +1041,7 @@ effect of the wall layer is mixed into every boundary-layer number so far; the o
 this range alone. Next: a boundary-layer target at higher Reynolds number (Re_θ 6500 DNS or the Re_τ > 2000
 measurements already in `data/bl_hrtf_vallikivi2015`), before any further statement on the outer length.
 
-**D24 outcome at high Reynolds number (Result 95, same day): CONFIRMED, provisional until replayed.** Target fixed
+**D24 outcome at high Reynolds number (Result 95, same day): CONFIRMED; replayed PASS.** Target fixed
 before marching: the Coles–Fernholz relation fitted to oil-film wall shear (Nagib, Chauhan & Monkewitz 2007, stated
 accuracy about 1.5%) and H from measured profiles. In the to-wall treatment, with (0.707T, 0.707T):
 C_f −1.2 / −0.5 / +0.2% and H −0.7 / −0.7 / −0.7% at Re_θ 15000 / 27000 / 50000 (three grids and steps agree to

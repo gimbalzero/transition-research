@@ -50,6 +50,7 @@ caught even for older results.
 | 92 | turbmom_r92_couette, r92_cp_corenflos, r92_cp_kkh, r92_cp_zsf, r92_cp_zhang, r92_annulus, d21_round_wake_marginal; pytest 117 passed, 1 skipped | PASS (the result itself is a FAIL of the rule) | 2026-12-10 | parent | fresh worktree at c21a408, pinned env (python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0), `--jobs 3` |
 | 93 | turbmom_r93_couette, cp_corenflos, cp_kkh, cp_zsf, cp_zhang, annulus, anchor, verdict; d22_core_coefficient, d23_wake_pair_in_ducts, d24_bl_as_mixing_layer; pytest 122 passed, 1 skipped | PASS (the result itself is PARTIAL) | 2026-12-10 | parent | fresh worktree at 3a0a6a5, pinned env (python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0), `--jobs 3` |
 | 94 | turbmom_r94_check, r94_ducts, r94_bl, r94_bl_factor; pytest 126 passed, 1 skipped | PASS (the result itself is NOT CONFIRMED) | 2026-12-10 | parent | fresh worktree at c2445ae, pinned env (python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0), `--jobs 3` |
+| 95 | turbmom_r95_bl_d7, r95_bl_d23, r95_bl_d24, r95_bl_factor; pytest 126 passed, 1 skipped | PASS | 2026-12-10 | parent | fresh worktree at d465e3b, pinned env (python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0), `--jobs 1` |
 
 ## Independent derivation replay (Codex, 2026-12-10)
 
