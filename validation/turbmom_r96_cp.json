@@ -1,0 +1,128 @@
+{
+ "cheng Re 10000": {
+  "layers": 1,
+  "ok": true,
+  "okB": false,
+  "okL": false
+ },
+ "cheng Re 20000": {
+  "layers": 1,
+  "ok": true,
+  "okB": false,
+  "okL": false
+ },
+ "cheng Re 4000": {
+  "layers": 1,
+  "ok": false,
+  "okB": false,
+  "okL": false
+ },
+ "cheng Re 6000": {
+  "layers": 1,
+  "ok": true,
+  "okB": false,
+  "okL": false
+ },
+ "coleman 12000": {
+  "layers": 1,
+  "ok": false,
+  "okB": false,
+  "okL": false
+ },
+ "coleman 3000": {
+  "layers": 1,
+  "ok": false,
+  "okB": false,
+  "okL": false
+ },
+ "coleman 6000": {
+  "layers": 1,
+  "ok": true,
+  "okB": false,
+  "okL": false
+ },
+ "corenflos couette_type": {
+  "layers": 1,
+  "ok": false,
+  "okB": false,
+  "okL": false
+ },
+ "corenflos intermediate_type": {
+  "layers": 2,
+  "ok": false,
+  "okB": false,
+  "okL": false
+ },
+ "corenflos poiseuille_type": {
+  "layers": 2,
+  "ok": false,
+  "okB": false,
+  "okL": false
+ },
+ "corenflos pure_poiseuille": {
+  "layers": 2,
+  "ok": true,
+  "okB": false,
+  "okL": true
+ },
+ "kkh CP1": {
+  "layers": 2,
+  "ok": false,
+  "okB": false,
+  "okL": false
+ },
+ "kkh CP2": {
+  "layers": 2,
+  "ok": false,
+  "okB": false,
+  "okL": false
+ },
+ "kkh CP3": {
+  "layers": 2,
+  "ok": false,
+  "okB": false,
+  "okL": false
+ },
+ "zhang phi 0": {
+  "layers": 1,
+  "ok": true,
+  "okB": false,
+  "okL": true
+ },
+ "zhang phi 15": {
+  "layers": 1,
+  "ok": false,
+  "okB": false,
+  "okL": false
+ },
+ "zhang phi 30": {
+  "layers": 1,
+  "ok": false,
+  "okB": false,
+  "okL": false
+ },
+ "zhang phi 45": {
+  "layers": 1,
+  "ok": false,
+  "okB": false,
+  "okL": false
+ },
+ "zhang phi 60": {
+  "layers": 1,
+  "ok": false,
+  "okB": false,
+  "okL": false
+ },
+ "zhang phi 75": {
+  "layers": 1,
+  "ok": true,
+  "okB": false,
+  "okL": false
+ },
+ "zhang phi 90": {
+  "layers": 1,
+  "ok": true,
+  "okB": false,
+  "okL": true
+ }
+}
