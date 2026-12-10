@@ -250,3 +250,41 @@ layer k level) and one where it flips (round jet k level), with the factor fixed
 not one number: it drifts with Reynolds number and differs between Couette and the rest. 0.240 sits inside the band
 and is far better than 0.339, but this is agreement at the ±20% level, not a confirmed law. The Reynolds drift is the
 known slow growth of the streamwise fluctuation (inactive motions), which a single-length rule does not contain.
+
+## D7. The duct core uses the same length, with the same constant, as the free-shear rule (2026-12-10) — STAGE 1 GATE MET for channel and pipe, post hoc; Couette fails
+
+**Literature first.** Covered by the D4/D5 searches (k–L models prescribe the outer length per flow; no source uses a
+wake-calibrated stress-weighted width in a duct).
+
+**Idea.** D5 let the outer limit be 1.70 W with a fitted blend. The free-shear rule (Result 74) is ν_t = C√k W with
+coefficient exactly 1, W = one-sided ∫stress / peak stress. Take that literally in the duct: same C (0.1374), same W
+(channel, open channel h/2; pipe R/3 with area weighting, D5), coefficient 1. Near the wall the log-layer length is
+1.43 y (D6, L_ε = 2L). Two limits on eddy size acting together add as inverse squares (as wavenumbers of a mode
+confined in two ways add in quadrature; rates ∝ 1/L² add):
+
+  **1/L² = 1/(1.43 y)² + 1/W²,  ν_t = C√k L,  ε = C_D k^1.5/(2L).**
+
+Constants: C, C_D from the plane wake; κ and the near-wall damping A from the wall. No p, no q, no outer constant.
+
+**A. DNS only** (`validation/turbmom_d7_same_width.py`): L_k = ν_t/(C√k) from DNS against the formula:
+channel within −6 to +11% from 0.05h to 0.9h; pipe +19% near the wall to −17% in the core; open channel −18 to +25%
+(its length drops near the free surface, which the rule does not have).
+
+**B. Forward, bulk velocity** (grids 400 and 800 agree to 0.02 point):
+
+| Flow | Error |
+|---|---|
+| Channel, Re_τ 550–4179 | −1.25 to −0.28% |
+| Pipe, Re_τ 1132–12055 | −1.42 to −0.51% |
+| Open channel, Re_τ 541–6010 | −2.27 to −0.77% (only Re_τ 541 is outside 2%) |
+| Couette (centreline), W = 2h / h | +2.2 to +4.7% / +5.5 to +8.4% |
+
+Sensitivity to the exponent: 1.5 gives +0.7 to +1.7%, 3 gives −3.0 to −1.7% (channel, pipe). The stage 1 gate
+(channel and pipe within 2% without p and q) is met; the open channel misses by 0.3 point at one low Reynolds
+number; **Couette fails**.
+
+**Honest status.** The exponent 2 was chosen after seeing D5's scan (1.5 and 2 bracketed the answer); the
+quadrature argument is a rationale, not a derivation, and 1.5–2.5 would all pass 2–3%. What is not adjustable is
+the rest: the wake's C and W now set the duct core. Not yet a result: it needs the held-out geometry test (R87 has
+been asked to carry this form too) and then boundary layers and free shear with the same code path (stage 2–3).
+Couette's core (one-signed vorticity, no cap in the DNS, D5) remains unexplained by any width.

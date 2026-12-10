@@ -135,6 +135,8 @@ survivor; at most 2-3 child sessions at once.
 
 **D6 (2026-12-10): supported, post hoc.** With the wake constants, dissipation length = 2 x transport length at a wall (same factor as the mixing layer in D2; one-signed vorticity) gives -uv/k = 0.240 with no new constant (DNS 0.22-0.26); solved k+ within about 10% to 0.5h. R87 (session_017M8mhttSat2jYdbiuq3H7w, branch claude/turbmom-width-r87) is the held-out test of the D5 width on annuli and ducts.
 
+**D7 (2026-12-10): stage 1 gate met for channel and pipe, post hoc.** 1/L^2 = 1/(1.43y)^2 + 1/W^2 with the free-shear W and wake C (coefficient 1), L_eps = 2L: channel -1.25..-0.28%, pipe -1.42..-0.51%, open channel -2.27..-0.77%, Couette +2..+8% (fails). No p, no q. Exponent 2 chosen post hoc. R87 asked to test this form held-out.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about
