@@ -86,7 +86,19 @@ Richardson. Target S 0.06-0.11. Measured in 726 s on 4 CPUs (12 min, all nine mo
 
 ## Verification
 
-VERIFY_BLOCK
+`tools/verify_logs.py`, run in sequence (fresh: `UNIFY_FRESH=1`, so the row cache is bypassed), at commit d09ede3:
+
+    ENV  python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0, commit d09ede3   (requirements-turbmom.txt pins)
+    OK   validation/turbmom_scorecard_mlconv.py      12:57-13:10  (12.4 min)
+    OK   validation/turbmom_unify_r61.py             13:10-13:35  (24.9 min)
+    OK   validation/turbmom_heldout_r61.py           13:35-14:01  (25.8 min)
+    OK   validation/turbmom_scorecard_unified.py     14:01-14:45  (43.7 min)
+
+`python3 -m pytest -q`: 88 passed, 1 skipped (the opt-in full held-out run), 146 s.
+
+Note: `turbmom_heldout_r61.log` was written before the Richardson helper switched to the grid-spacing ratio; its
+informational Richardson line differs from the new code by about 1e-4 relative, within verify_logs' tolerance
+(verified OK above with the new code).
 
 ## Run report
 
@@ -102,11 +114,11 @@ Times are wall-clock UTC, from `date -u` at phase boundaries and the scripts' ow
 | Waiting: worker restart | ≈ 295 | about 07:48-12:42; the session's worker was restarted and the turn resumed only at 12:42 |
 | Merge origin/main (Result 63's `nut` option, pins, verify_logs ENV), parent's accuracy guard (tests) | 3 | 12:42-12:45; 4 conflicts resolved by hand |
 | Compute: `turbmom_scorecard_mlconv.py` | 12 | 12:45-12:57, 4 CPUs (726 s) |
-| verify_logs (r61, scorecard_unified, heldout_r61, mlconv) | VERIFY_MIN | VERIFY_TIME, run in sequence, 4 CPUs each |
-| pytest | PYTEST_MIN | |
+| verify_logs (r61, scorecard_unified, heldout_r61, mlconv) | 108 | 12:57-14:45, run in sequence, 4 CPUs each; all OK |
+| pytest | 2.5 | 14:45-14:47; 88 passed, 1 skipped |
 | Write-up | 10 | overlapping compute |
 | Rework | 1 | Richardson used n instead of the grid-spacing ratio (n − 1): caught by a unit test, fixed |
-| **Total** | TOTAL | 06:32 → END, of which ≈ 295 min was the worker restart |
+| **Total** | ≈ 500 wall (≈ 205 working) | 06:32 → 14:50, of which ≈ 295 min was the worker restart; ≈ 108 min verification |
 
 Hiccups:
 - **Worker restart (≈ 5 h lost).** The demo finished at about 07:48; the session resumed at 12:42. Nothing was
