@@ -1066,13 +1066,18 @@ def sa_nut(nt, nu):
     return nt * chi3 / (chi3 + SA["cv1"] ** 3)
 
 
-def _shoot_f(kind, S, xi, N):
-    """RK4 for f' = -S w / N, f(0) = 1 (f clamped at 0); N at nodes (linear between)."""
+def _shoot_f(kind, S, xi, N, ns=None):
+    """RK4 for f' = -S w / N, f(0) = 1 (f clamped at 0); N at nodes (linear between).
+    ns (Result 91, optional): nodal c_n xi K added to w (the normal-stress term of spatial jets; linear between)."""
     h = xi[1] - xi[0]; m = len(xi)
     f = np.empty(m); I = np.empty(m); f[0] = 1.0; I[0] = 0.0
     Nh = 0.5 * (N[1:] + N[:-1])
+    if ns is None:
+        Eh = E = np.zeros(m)
+    else:
+        E = ns; Eh = 0.5 * (ns[1:] + ns[:-1])
 
-    def rhs(x, fv_, Iv, Nv):
+    def rhs(x, fv_, Iv, Nv, Ev=0.0):
         fv_ = max(fv_, 0.0)
         if kind == "plane_jet":
             w, dI = 0.5 * Iv * fv_, fv_
@@ -1080,13 +1085,15 @@ def _shoot_f(kind, S, xi, N):
             w, dI = Iv * fv_ / max(x, 1e-12), fv_ * x
         else:
             w, dI = x * fv_, 0.0
+        if ns is not None:
+            w = w + Ev
         return -S * w / max(Nv, 1e-12), dI
     for k in range(m - 1):
         x = xi[k]
-        k1 = rhs(x, f[k], I[k], N[k])
-        k2 = rhs(x + h / 2, f[k] + h / 2 * k1[0], I[k] + h / 2 * k1[1], Nh[k])
-        k3 = rhs(x + h / 2, f[k] + h / 2 * k2[0], I[k] + h / 2 * k2[1], Nh[k])
-        k4 = rhs(x + h, f[k] + h * k3[0], I[k] + h * k3[1], N[k + 1])
+        k1 = rhs(x, f[k], I[k], N[k], E[k])
+        k2 = rhs(x + h / 2, f[k] + h / 2 * k1[0], I[k] + h / 2 * k1[1], Nh[k], Eh[k])
+        k3 = rhs(x + h / 2, f[k] + h / 2 * k2[0], I[k] + h / 2 * k2[1], Nh[k], Eh[k])
+        k4 = rhs(x + h, f[k] + h * k3[0], I[k] + h * k3[1], N[k + 1], E[k + 1])
         f[k + 1] = max(f[k] + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), 0.0)
         I[k + 1] = I[k] + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
     return f, I
@@ -1107,7 +1114,10 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
     N = np.maximum(k_["kappa"] * H(xe + xi, np.maximum(xe - xi, 0)) * 0.3, 1e-6)
     Sig = None; K = W = None; S_old = None; conv = False; Shist = []; Lc = None
     zero = np.zeros(n)
+    # Result 91 (option, off by default): normal-stress term of spatial jets, w += c_n xi K (kl = dict(..., cn=))
+    cn = float((kl or {}).get("cn", 0.0)) if closure == "kl" and kind in ("plane_jet", "round_jet") else 0.0
     for it in range(iters):
+        ns = cn * xi * K if (cn and K is not None) else None
         # S such that f(1) = 1/2 (f(1) decreases with S)
         i1 = int(round(1.0 / h))
         lo, hi = 1e-6, 50.0
@@ -1119,7 +1129,7 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
                 lo, hi = S_old / 1.5, S_old * 1.5
         for _ in range(80):
             mid = np.sqrt(lo * hi)
-            fm, _ = _shoot_f(kind, mid, xi[: i1 + 1], N[: i1 + 1])
+            fm, _ = _shoot_f(kind, mid, xi[: i1 + 1], N[: i1 + 1], None if ns is None else ns[: i1 + 1])
             if fm[-1] > 0.5:
                 lo = mid
             else:
@@ -1127,13 +1137,15 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
             if hi / lo < 1 + 1e-10:
                 break
         S = np.sqrt(lo * hi)
-        f, I = _shoot_f(kind, S, xi, N)
+        f, I = _shoot_f(kind, S, xi, N, ns)
         if kind == "plane_jet":
             w = 0.5 * I * f; a, b = f, 0.5 * I
         elif kind == "round_jet":
             w = I * f / np.maximum(xi, 1e-12); a, b = f, I / np.maximum(xi, 1e-12)
         else:
             w = xi * f; a, b = np.full(n, _WAKE_A[kind]), xi.copy()
+        if ns is not None:
+            w = w + ns                                         # Result 91: stress S w includes the term
         fp = -S * w / np.maximum(N, 1e-12)
         fp[f <= 0] = 0.0
         # edge: c x the 1% point (reference: the axis)
