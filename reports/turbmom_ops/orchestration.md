@@ -119,3 +119,21 @@ the branch or hand back its changes through that runtime’s normal review flow.
 3. After every three merges, also re-run the unified scorecard verifier.
    Capture recurring process issues in [lessons.md](lessons.md).
    Notify the owner only for a verified groundbreaking result, in two sentences.
+
+## Judge
+
+The judge is the project subagent `turbmom-judge` (`.claude/agents/turbmom-judge.md`): fresh context, read-only by
+charter, no proposals.
+
+- **Gate.** After committing a reservation and before launching the session, call the judge with
+  `mode=GATE result=NN commit=<sha>`. Launch only on `FROZEN` or `FROZEN WITH LIMITS`; on `NOT TESTABLE`, fix the
+  reservation file and call it again. Copy the limits into the launch prompt.
+- **Audit.** After merging a result and before writing its row in `verification.md`, call the judge with
+  `mode=AUDIT result=NN commit=<sha>`. Put its verdict in the verification row beside the replay outcome. A result
+  whose audit is `NOT UPHELD` is not cited as a pass anywhere.
+- **Record.** Save each report unedited as `reports/turbmom_ops/judge/RNN_gate.md` or `RNN_audit.md`. Where the
+  parent disagrees with a finding, the reply goes below the report in the same file; the report is never altered.
+- **Prompt.** Give the judge the mode, number and commit only. Do not describe what the result shows, what was
+  intended, or what you hope it finds.
+- **Other runtimes.** A Codex parent runs the same charter as a separate fresh agent with the body of the agent file
+  as its instructions, and stores the report in the same place.

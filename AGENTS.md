@@ -37,6 +37,13 @@ when creating a skill. For workflow changes, review both parent adapters in the 
 | `turbmom-parent-orchestrate` | You are the parent: launching, monitoring, resuming and merging sessions |
 | `turbmom-troubleshooting` | Something failed. Known errors and fixes, read before debugging |
 
+## Judge
+
+`.claude/agents/turbmom-judge.md` defines a neutral, adversarial judge that runs with its own isolated context. The
+parent calls it in GATE mode on every reservation before launching a session, and in AUDIT mode on every result
+before recording a verification verdict. Its reports are stored verbatim in `reports/turbmom_ops/judge/`. It never
+proposes physics. See [the judge steps](reports/turbmom_ops/orchestration.md#judge).
+
 ## Hard rules
 - Commit the rule, its constants and pass criteria before solving held-out cases. Negative results are reported as
   negative.
