@@ -1,0 +1,7 @@
+Result 63 screen: uniform nu_t = <l sqrt|tau|> over the front-owned stress region, closed-form profiles
+flow              S nu_R/(Uc y12)   x01 lamE/x01    r* nu_R/(u_m y12)
+plane_jet    0.3017       0.09708  3.40    0.259   nan          0.378
+round_jet    0.0678       0.02047  4.66    0.053  0.90          0.175
+plane_wake   0.2397       0.17287  2.58    0.687   nan          0.492
+round_wake   0.1094       0.07891  2.58    0.464  1.04          0.332
+wake/plane jet 0.794  round/plane jet 0.225  round/plane wake 0.456

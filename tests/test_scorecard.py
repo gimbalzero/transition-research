@@ -111,3 +111,15 @@ def test_r62_round_wake_transported_identity(monkeypatch):
     monkeypatch.setattr(FS, "_hist_n", lambda k, hh: (-2.0 / 3.0) if k == "round_wake" else -1.0)
     g = FS.symmetric_history("round_wake", hist="sigma", lam=7.36, iters=3, h=4e-3)
     assert g["S"] == pytest.approx(h["S"], rel=1e-12)
+
+
+def test_r63_region_nut_matches_closed_form():
+    """Result 63: model 'r63' resolves on the r52 path with nut='region'; the uniform-nu plane wake is the Gaussian,
+    so S = 2 ln2 nu_hat exactly, and its S agrees with the closed-form screen (validation/turbmom_unify_r63_screen.py)."""
+    from turbmom import unify
+    m = SC.resolve("r63")
+    assert m["path"] == "r52" and m["nut"] == "region"
+    r = unify.symmetric("plane_wake", m["beta"], r60=True, W_measure="geometric", axis="production", nut="region",
+                        relax=0.5, iters=200, max_step=5e-3, nxi=3000)
+    assert abs(r["S"] / (2 * np.log(2) * r["c_nu"] * np.sqrt(r["S"])) - 1) < 2e-3
+    assert abs(r["S"] / 0.2397 - 1) < 0.02

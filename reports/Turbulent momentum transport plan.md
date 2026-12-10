@@ -149,6 +149,8 @@ Each result lives in its own file under `reports/turbmom_results/` (`RNN.md`). N
 - [Result 59: the region-size limit with a turbulent front (σ front, eddies as large as the region allows) (negative; APG +2% to +12%)](turbmom_results/R59.md)
 - [Result 60: Result 52's entrainment boundary with the isolated fixes (stress-weighted r dr width, forcing-set min(τ̂,1)^p); wake/jet 0.64 kept, round jet 0.073, APG +18% (mixed, negative)](turbmom_results/R60.md)
 - [Result 61: Result 52 with both levers (axis factor at the production site, geometric W); scorecard 51/73 (best), round jet marginal 0.086, m18n +14%; blind tests: round-jet ν_t shape, mixing-layer r_m and the axisymmetric wake (S 0.052 vs 0.27–0.68) fail (mixed, negative)](turbmom_results/R61.md)
+- [Result 62: the axisymmetric wake as a blind discriminator; every transported closure as published (R41 H-σ, R50, R53, R54, k–ω 2006, SA) fails: round-wake S 0.038–0.17 vs 0.27–0.68, round/plane wake 0.55–1.38 vs 2.6–9.4 (negative)](turbmom_results/R62.md)
+- [Result 63: a bounded (region-uniform) ν_t in front-owned regions; screened and confirmed negative: plane jet 0.30, wake 0.24, mixing layer 0.28, round jet 0.068, round/plane 0.22; the zeros of Result 61's length were carrying the free-shear amplitude (negative)](turbmom_results/R63.md)
 
 ## Next steps
 
