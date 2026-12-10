@@ -982,3 +982,33 @@ hurts it. The remaining boundary-layer error still rises with Reynolds number (3
 
 **Status.** Supported in ducts on data already used for D7, so it is not a prediction. The blind test is Result 93:
 annulus (per-wall split) and Couette–Poiseuille rows, which this entry has not touched.
+
+## D24. With D23's pair, the boundary layer takes the mixing layer's length (2026-12-10) — SUPPORTED post hoc above Re_θ ≈ 2500; low-Reynolds stations outside 2%
+
+**Literature first.** Nothing searched; this is a consistency check between two of our own entries.
+
+**Step.** D23 makes the model away from walls the free-shear model (both lengths equal). The free-shear flow with
+the boundary layer's kind of outer end (stress and turbulence vanish together at a free edge) is the mixing layer,
+which needs 0.707 T for both lengths (D20, Result 74 constants). So give the boundary layer exactly that:
+1/L² = 1/(1.43y)² + 1/(0.707T)², 1/L_ε² = 1/(2.86y)² + 1/(0.707T)². The factor is taken from the mixing layer, not
+from this flow; the boundary-layer data had been seen before (D10, D20), so this is post hoc.
+
+**Check** (`validation/turbmom_d24_bl_as_mixing_layer.py`, Result 88 solver; grids 320/640, steps 0.02/0.01 and two
+inflow stations agree to 0.1 point from the second station on):
+
+| Lengths | C_f error, Re_θ 1007 → 4061 | H error |
+|---|---|---|
+| D7: (T, 2T) | +6.7 → +11.4% | −3.1 → −5.4% |
+| D23: (T, T) | +4.5 → +7.9% | −2.2 → −4.1% |
+| D24: (0.707T, 0.707T), the mixing layer's pair | −3.7 → −0.9% | +1.6 → −0.5% |
+| (0.8T, 0.8T), for sensitivity only | −0.4 → +2.7% | +0.1 → −1.9% |
+
+Five of nine stations are inside 2% on C_f (all above Re_θ 2500), all nine on H. The error still drifts by about
+3 points over this Reynolds-number range in every row, so part of it is not the outer length.
+
+**Where the single-layer question now stands.** Away from walls there is one model with equal lengths, and two
+values of the length: T where the layer ends at a turbulent zero-shear place (wake, jet, channel, pipe, open
+channel: D23), 0.707 T where stress and turbulence end together (mixing layer, boundary layer: D24). Four wall and
+free flows are covered by two numbers that differ by √2, with no separate wall-flow dissipation factor in the core.
+The √2 is D20's sum over layers, which failed blind on unequal layers (Result 92) under the D7 pair. What is still
+missing is one functional that gives T and 0.707 T in these cases and the right value when the two layers are unequal.

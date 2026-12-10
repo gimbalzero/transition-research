@@ -220,3 +220,8 @@ from walls; the wall branch keeps 1.43y and 2.86y). Post hoc on the D7 data: all
 (−0.8 to +1.3%); boundary-layer C_f error falls from +6.7..+11.4 to +4.4..+7.9; Couette worsens by 2 points.
 Options: `eps_cap` in `validation/turbmom_d4_stage1_wall.solve` and in `klbl` constants (defaults unchanged).
 Result 93 (reserved, child running) is the blind test on annulus and Couette–Poiseuille.
+
+**2026-12-10, D24.** With D23's pair the boundary layer takes the mixing layer's length (0.707 T for both lengths):
+C_f error −3.7 → −0.9% over Re_θ 1007–4061 (D7: +6.7 → +11.4), H within ±1.6%. So away from walls there is one model
+and two lengths, T (layer ends at a turbulent zero-shear place) and 0.707 T (free edge). Open: one functional that
+gives both and handles unequal layers (waiting on Codex item 6c data and Result 93).
