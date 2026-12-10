@@ -90,3 +90,26 @@ of 2.0-2.1. Result 72 read this as "eddy size is not the transport length"; unde
 half-layers and that were not looked at here, for example the outer part of the plane wall jet, an asymmetric
 wake behind a splitter plate with unequal streams, and the forced/unforced pairs (does the same rule keep
 k_max/U_ex^2 right when the generator changes it?).
+
+## D3 (2026-12-10). Why the still-air jet sits low: two quick derivations, both negative. Status: OPEN
+
+**D3a. Energy integral with the D1/D2 closure.** Exact kinematics for Gaussian profiles: temporal jet or wake,
+integral production = 0.376 u_c^2 db/dt and peak stress = 0.515 u_c db/dt; spatial plane jet in still air,
+integral production = 0.154 S u_c^3 and peak stress = 0.23 S u_c^2 (momentum-flux conservation instead of
+momentum conservation). Feeding both into the same closure (transport constant 0.113, dissipation constant set by
+the temporal jet's k_max = 0.128 U_ex^2) gives the spatial jet k_max = 0.104 U_ex^2 and S = 0.158, which is what
+Result 74 solved numerically (0.175). Measured: k_max = 0.085 U_ex^2, S = 0.10. So kinematics explains about
+half of the lower energy level, and none of the lower transport coefficient: the still-air jet needs
+uv_max/(U_ex sqrt(k_max)) = 0.080 where every other planar flow has 0.10-0.14.
+
+**D3b. Is the cross-stream fluctuation the right velocity (Result 66)?** Dividing by sqrt(v'^2) instead of sqrt(k)
+(peak v'^2/k: jet 0.43-0.50, wakes 0.53-0.68, mixing layers 0.54-0.60, forced cases 0.9-1.0) gives
+uv_max/(U_ex v') = 0.115-0.123 (still-air jet), 0.149 (both unforced wakes), 0.154-0.157 (temporal mixing
+layers), 0.174 (Bell & Mehta), 0.126-0.128 (forced wake and forced layer). Spread 1.5x against 1.7x with
+sqrt(k): the jet moves closer but the forced cases fall out, as Result 70 found. Not a collapse.
+
+**What is left for the still-air jet.** A transport coefficient 30% low per sqrt(k) and shear thickness, in a
+flow whose outer stream is at rest. Candidates not yet derived: the mean lateral inflow and streamwise strain
+terms of the spatial equations acting on the stress itself (not on k), and the velocity ratio U_ex/U_conv, which
+is of order one only in this flow. Co-flowing jet data (not openly available; on the owner's list) would test the
+second directly.
