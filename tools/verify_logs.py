@@ -49,6 +49,20 @@ def changed_scripts(base):
     return sorted(s)
 
 
+def _dirty():
+    """Tracked files under validation/ that already differ from HEAD before the run (the user's own edits)."""
+    out = subprocess.run(["git", "diff", "--name-only", "--", "validation/"], cwd=ROOT, capture_output=True, text=True)
+    return set(out.stdout.split())
+
+
+def _restore(dirty_before):
+    """Restore only the tracked files the script rewrote during the run; leave pre-existing edits alone.
+    (A file that was already edited AND is rewritten by the script keeps the script's version: commit first.)"""
+    changed = _dirty() - dirty_before
+    if changed:
+        subprocess.run(["git", "checkout", "--", *sorted(changed)], cwd=ROOT)
+
+
 def verify(script, timeout):
     py = ROOT / script
     log = py.with_suffix(".log")
@@ -57,15 +71,16 @@ def verify(script, timeout):
         return True
     ref = log.read_text()
     t0 = log.stat().st_mtime_ns
+    dirty0 = _dirty()
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", UNIFY_FRESH="1")
     try:
         r = subprocess.run([sys.executable, str(py)], cwd=ROOT, capture_output=True, text=True, timeout=timeout, env=env)
     except subprocess.TimeoutExpired:
         print(f"FAIL {script}: timed out after {timeout} s")
-        subprocess.run(["git", "checkout", "--", "validation/"], cwd=ROOT)
+        _restore(dirty0)
         return False
     new = log.read_text() if log.stat().st_mtime_ns != t0 else r.stdout
-    subprocess.run(["git", "checkout", "--", "validation/"], cwd=ROOT)
+    _restore(dirty0)
     if r.returncode != 0:
         print(f"FAIL {script}: exit {r.returncode}\n{r.stderr[-2000:]}")
         return False
@@ -80,6 +95,18 @@ def verify(script, timeout):
     return True
 
 
+def env_line():
+    """Interpreter and package versions plus the commit, printed so a verification record is reproducible."""
+    v = [f"python {sys.version.split()[0]}"]
+    for m in ("numpy", "scipy", "sympy"):
+        try:
+            v.append(f"{m} {__import__(m).__version__}")
+        except ImportError:
+            v.append(f"{m} missing")
+    c = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return ", ".join(v) + f", commit {c}"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scripts", nargs="*")
@@ -90,6 +117,7 @@ def main():
     if not scripts:
         print("nothing to verify")
         return 0
+    print("ENV  " + env_line())
     ok = [verify(s, a.timeout) for s in scripts]
     return 0 if all(ok) else 1
 

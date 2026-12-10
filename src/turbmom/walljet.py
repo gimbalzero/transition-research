@@ -23,7 +23,7 @@ def edge(y, u, frac):
     return float(np.interp(frac * um, [u[j], u[j - 1]], [y[j], y[j - 1]])), float(y[im]), float(um)
 
 
-def nut_r52(y, u, conv, lamE, const=None, r60=False, geometric=False):
+def nut_r52(y, u, conv, lamE, const=None, r60=False, geometric=False, region=False):
     """Result 52 (src/turbmom/unify.py): inner region [0, y0) owned by the wall, l = kappa y D
     min(tau^p, omega), omega = 1 - y/Ye' (tau / tau_w); outer region owned by the TNTI, whose virtual
     position is Ye' = delta_e + lamE: l = kappa D d_o min(tau_hat^p, omega), d_o = Ye' - y, omega = y/Ye'
@@ -32,7 +32,10 @@ def nut_r52(y, u, conv, lamE, const=None, r60=False, geometric=False):
     r60 (Result 60; False = unchanged): the wall-owned inner region takes the forcing-set stress factor
     min(tau_hat, 1) = 1 (no pressure gradient; damping in plain wall units), and info["W"] is the
     stress-weighted size of the outer (front-owned) stress region, int_{y0}^{delta_e} |tau| dy / tau_R.
-    geometric (Result 61, with r60=True): keep the forcing-set inner factor but W = delta_e - y0 (Result 52's W)."""
+    geometric (Result 61, with r60=True): keep the forcing-set inner factor but W = delta_e - y0 (Result 52's W).
+    region (Result 63; False = unchanged): the outer (front-owned) region's eddy viscosity is uniform from y0 to
+    the virtual front, nu_R = mean over [y0, delta_e) of the local l sqrt|tau| (tau the balance stress); the
+    wall-owned inner region keeps l^2 |du/dy|."""
     from .unify import length
     k = {**CONST, **(const or {})}
     S = np.gradient(u, y)
@@ -59,9 +62,16 @@ def nut_r52(y, u, conv, lamE, const=None, r60=False, geometric=False):
     l_out = length(d_o, y / Yv, th, k["kappa"], k["p"], D_out)
     l = np.where(inner, l_in, np.where(y < Yv, l_out, 0.0))
     W = max(de - y0, 1e-12)
+    nuR = None
+    if region and outer.sum() > 1:
+        nl = l_out * np.sqrt(np.abs(tb))
+        nuR = float(np.trapezoid(nl[outer], y[outer])) / max(float(y[outer][-1] - y[outer][0]), 1e-30)
     if r60 and not geometric and outer.sum() > 1:
         W = max(float(np.trapezoid(np.abs(tb[outer]), y[outer])) / max(tmax, 1e-30), 1e-12)
-    return l**2 * np.abs(S), dict(y0=y0, de=de, um=np.sqrt(tmax), W=W)
+    nut = l**2 * np.abs(S)
+    if nuR is not None:
+        nut = np.where(inner, nut, np.where(y < Yv, nuR, 0.0))
+    return nut, dict(y0=y0, de=de, um=np.sqrt(tmax), W=W, nuR=nuR)
 
 
 def nut_principle(y, u, nut_prev, const=None, s=0.5, conv=None, outer=None, alpha=None):
@@ -146,12 +156,14 @@ def _history_update(y, u, uo, v, dx, nut_eq, qo, nut_cur, history):
 
 
 def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60, balance=True,
-          outer=None, alpha=None, history=None, r52_beta=None, ufloor=1e-6, r60=False, r60_geometric=False):
+          outer=None, alpha=None, history=None, r52_beta=None, ufloor=1e-6, r60=False, r60_geometric=False,
+          nut_region=False):
     """history: None (the principle, unchanged) or ('nu' | 'sigma', lam), Result 41.
     r52_beta (Result 52; None = unchanged): eddy viscosity from nut_r52 with lambda_E = beta v_E W/u_m,
     v_E = dQ/dx (Q = flux inside the 1% front), smoothed over about one y_1/2 of march.
     r60 (Result 60, with r52_beta = Result 60's beta): nut_r52(..., r60=True).
-    r60_geometric (Result 61, with r60=True): nut_r52(..., r60=True, geometric=True)."""
+    r60_geometric (Result 61, with r60=True): nut_r52(..., r60=True, geometric=True).
+    nut_region (Result 63; False = unchanged): nut_r52(..., region=True)."""
     n = len(y); u = u0.copy(); v = np.zeros(n)
     if r52_beta is not None:
         lamE, Q_old, vE_s, nstep, guard = 0.118 * edge(y, u, 0.01)[0], None, None, 0, False
@@ -179,7 +191,7 @@ def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60,
             u = _tridiag_solve(lo, di, up, rhs)
             conv = (u * (u - uo) / dx + v * np.gradient(u, y)) if balance else None
             if r52_beta is not None:
-                neq, info = nut_r52(y, u, conv, lamE, const, r60=r60, geometric=r60_geometric)
+                neq, info = nut_r52(y, u, conv, lamE, const, r60=r60, geometric=r60_geometric, region=nut_region)
             else:
                 neq = nut_principle(y, u, nut, const, conv=conv, outer=outer, alpha=alpha)
             if history is not None:

@@ -25,3 +25,5 @@ description: Known errors and their fixes in this project (environment, solvers,
 | numpy bools saved as 0.0/1.0 in json | `json.dump(default=float)` | cast flags with `bool()` before dumping |
 | Every child "failed" at once | the shared 5-hour usage limit (the error says "resets HH:MM") | the parent resumes each child after the reset; at most 2 research children at a time |
 | Picard similarity solve cycles near a range edge | an iterate oscillates between two states | log the bounds of the cycle; try relax 0.2 inside the main pool |
+| Uncommitted edits in validation/ vanished | verify_logs runs `git checkout -- validation/` to restore the files scripts rewrite | commit before verifying, or verify in a separate worktree |
+| Numbers drift after a fresh container install | unpinned packages | install from requirements-turbmom.txt; compare with the ENV line in verification.md |

@@ -15,6 +15,8 @@ from each session's measured run report.
 | 58 shape law | 4.0 | a-priori sweeps | usage-limit stalls | negative |
 | 59 front + length limit | ~5 (shared session with 54) | APG marches | renumbered | negative |
 | 60 entrainment + region W | 4.6 | full scorecard, mixing-layer grid | usage-limit stall; went idle with a harness run "in progress" | mixed |
+| 64 round wake k budget (data-first) | 0.33 (20 min, measured) | 4 s compute; pytest 3.3 min in background | about 1 min lost: verify_logs wiped uncommitted edits (tool fixed) | hypothesis partly refuted; structural finding (eps/P amplification) |
+| 63 region-uniform nu_t | 4.1 wall (66 min active) | validation 9.4 min, verify 9.9, pytest 3.6 | usage-limit stall 179 min (03:32-06:31); first run lost in a worker restart and re-run (9.4 min); full scorecard skipped on the committed screen | negative (screen confirmed to 3-4 digits) |
 | 61 D2 + D3 | 1.03 (reconstructed run report) | main script 29 min + full scorecard 21 min, run together on 4 cores (8 processes) | 19 min idle while jobs ran; 24-min Picard-cycle diagnostic mostly discarded; verify_logs 50 min | mixed; best scorecard |
 
 Parent-side costs measured:
@@ -24,3 +26,10 @@ Parent-side costs measured:
 Result 61 phase breakdown (reconstructed): orient 2, target search 3, code 1, rule commit 1, compute 29 + 21 (parallel),
 diagnostic 24 (stopped), write-up 25 (overlapping), idle 19, rework 2; total 62 min, then verification to +27 min.
 Results 62 and 63 were stalled on the shared 5-hour usage limit from 03:43 to 06:30 UTC (about 2.8 h each).
+
+R65 (state-dependent C_mu, screen, negative): about 10 min active (orient 1.5, rule 0.7, code 1.2, compute 0.1,
+write-up 5), pytest 3.4 min in the background, no stalls or rework. Screen-only decisive answer under the stop rule.
+
+R66 (v'^2 as the missing state, data-first, negative): about 10 min wall (orient+rule 3, compute+convergence 2,
+write-up+verify 5), pytest 4.3 min in the background, no stalls. Suggested: a shared data-profiles loader
+(R64-R66 each rewrote parts) and parabolic location of flat maxima by default.

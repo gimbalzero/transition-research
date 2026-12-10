@@ -94,23 +94,32 @@ def _lam_sym(a, Yv, th, q, kappa, p, r_o=None):
     return length(d_o, om, th, kappa, p, 1.0, curv)
 
 
-def _shoot(kind, S, Yv, w_o, q, kappa, p, xi_max, r_o=None, max_step=2e-3):
+def _shoot(kind, S, Yv, w_o, q, kappa, p, xi_max, r_o=None, max_step=2e-3, nu=None):
+    """nu (Result 63; None = Result 52/61's local nu_t = lam^2 |f'|): uniform eddy viscosity nu_hat of the
+    front-owned region, f' = -S w / nu_hat out to the virtual front Yv (nu_t = 0 beyond: f = 0 there)."""
     def rhs(x, z):
         f, I = z
         f = max(f, 0.0)
         ws, dI = _ws(kind, x, f, I)
+        if nu is not None:
+            return [-S * ws / nu, dI]
         th = ws / w_o if w_o else 1.0
         lam = max(float(_lam_sym(x, Yv, th, q, kappa, p, r_o)), 1e-9)
         return [-np.sqrt(max(S * ws, 0.0)) / lam, dI]
     ev = lambda x, z: z[0] - 1e-6
     ev.terminal = True
+    evs = [ev]
+    if nu is not None:
+        ev2 = lambda x, z: x - Yv
+        ev2.terminal = True
+        evs.append(ev2)
     x0 = 1e-6
     return solve_ivp(rhs, (x0, xi_max), [1.0, x0 if kind == "plane_jet" else 0.5 * x0**2],
-                     events=ev, max_step=max_step, rtol=1e-9, atol=1e-12, dense_output=True)
+                     events=evs, max_step=max_step, rtol=1e-9, atol=1e-12, dense_output=True)
 
 
 def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0.5, verbose=False, tau_ref="work",
-              r60=False, W_measure="stress", axis="owner", max_step=2e-3, nxi=6000):
+              r60=False, W_measure="stress", axis="owner", max_step=2e-3, nxi=6000, nut="local"):
     """Self-consistent S, front x01, extrapolation length lambda_E and stress scale w_o (stress shape at
     the point of largest |f'|), all lengths in y_1/2. q defaults to the pipe value for the round jet.
     kind: 'plane_jet', 'round_jet', 'plane_wake' (small deficit), or 'round_wake' (Result 61: the small-deficit
@@ -125,23 +134,34 @@ def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0
       tau_o at the largest work-rate density with the geometry's weighting (round jet: xi tau |f'|).
       length with min(tau_hat, 1)^p (identical to tau_hat^p under omega <= 1).
       axis 'owner' (the rule: R52's (r/Y_v)^q), 'none' (D1: q = 0), 'production' (D2: (r/r*)^q, r* = the
-      production site where tau_o is taken)."""
+      production site where tau_o is taken).
+
+    nut (Result 63; 'local' = unchanged): 'region' makes the front-owned region's eddy viscosity uniform,
+      nu_R = <lam sqrt(S w)> (Result 61's local nu_t = lam^2|f'| = lam sqrt(S w), averaged over the stress region
+      0 < xi < x01 with the geometry's weighting, xi d xi in axisymmetric flows), out to the virtual front Yv."""
     q = (Q_PIPE if kind in AXI else 0.0) if q is None else q
     if r60 and axis == "none":
         q = 0.0
     Yv, w_o, S_old, r_o = 2.5, None, None, None
+    region = nut == "region"
+    c_nu = 0.1 if region else None                 # Result 63: nu_hat / sqrt(S), the Picard iterate of nu_R
     if r60 and axis == "production" and q:
         r_o = 1.2
     hist = []
     for it in range(iters):
+        nuf = (lambda S: c_nu * np.sqrt(S)) if region else (lambda S: None)
+
         def miss(S):
-            sol = _shoot(kind, S, Yv, w_o, q, kappa, p, 1.0, r_o, max_step)
+            sol = _shoot(kind, S, Yv, w_o, q, kappa, p, 1.0, r_o, max_step, nuf(S))
             return (sol.sol(1.0)[0] if sol.t[-1] >= 1.0 - 1e-9 else 0.0) - 0.5
         S = brentq(miss, 1e-6, 20.0, xtol=1e-12)
-        sol = _shoot(kind, S, Yv, w_o, q, kappa, p, 12.0, r_o, max_step)
+        sol = _shoot(kind, S, Yv, w_o, q, kappa, p, 12.0, r_o, max_step, nuf(S))
         xi = np.linspace(1e-6, sol.t[-1], nxi)
         z = sol.sol(xi); f = np.maximum(z[0], 0.0); I = z[1]
         x01 = float(xi[np.argmax(f < 0.01)]) if np.any(f < 0.01) else float(xi[-1])
+        if region and np.any(f < 0.01) and np.argmax(f < 0.01) > 0:   # interpolated (the sampled grid moves with Yv)
+            j = int(np.argmax(f < 0.01))
+            x01 = float(np.interp(0.01, [f[j], f[j - 1]], [xi[j], xi[j - 1]]))
         ws = np.array([_ws(kind, x, ff, ii)[0] for x, ff, ii in zip(xi, f, I)])
         fp = np.gradient(f, xi)
         inside = xi < x01
@@ -166,9 +186,16 @@ def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0
         lamE = beta * vE * W / um
         Yv_new = x01 + lamE
         r_new = float(xi[k_star])
+        c_new = None
+        if region:                                   # region mean of Result 61's local lam sqrt(S w), / sqrt(S)
+            lam_loc = _lam_sym(xi, Yv, np.clip(ws / (w_o if w_o else w_o_new), 0, None), q, kappa, p, r_o)
+            g = (xi if kind in AXI else np.ones_like(xi))[inside]
+            c_new = float(np.trapezoid((lam_loc * np.sqrt(np.maximum(ws, 0.0)))[inside] * g, xi[inside])
+                          / np.trapezoid(g, xi[inside]))
         done = (S_old is not None and w_o is not None and abs(S / S_old - 1) < tol
                 and abs(Yv_new / Yv - 1) < tol and abs(w_o_new / w_o - 1) < tol
-                and (r_o is None or abs(r_new / r_o - 1) < tol))
+                and (r_o is None or abs(r_new / r_o - 1) < tol)
+                and (c_new is None or abs(c_new / c_nu - 1) < tol))
         hist.append(S)
         if verbose:
             print(it, S, x01, lamE / x01, w_o_new / w_max)
@@ -179,10 +206,13 @@ def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0
         Yv = (1 - relax) * Yv + relax * Yv_new
         if r_o is not None:
             r_o = (1 - relax) * r_o + relax * r_new
+        if region:
+            c_nu = (1 - relax) * c_nu + relax * c_new
     lam = _lam_sym(xi, Yv, np.clip(ws / w_o, 0, None), q, kappa, p, r_o)
     lam_r18 = kappa * np.maximum(1.118 * x01 - xi, 0) * (1.118 * x01 + xi) / (2 * 1.118 * x01) \
         * (np.minimum(xi / (1.118 * x01), 1) ** q if q else 1.0)
-    return dict(S=S, xi=xi, f=f, ws=ws, x01=x01, lamE=lamE, W=W, Yv=Yv, vE=vE, vE_um=vE / um, w_o=w_o, w_max=w_max, r_o=r_o,
+    nut_out = (np.where(xi < Yv, c_nu * np.sqrt(S), 0.0) if region else lam**2 * np.abs(fp))
+    return dict(S=S, xi=xi, f=f, ws=ws, x01=x01, nut=nut_out, c_nu=c_nu, lamE=lamE, W=W, Yv=Yv, vE=vE, vE_um=vE / um, w_o=w_o, w_max=w_max, r_o=r_o,
                 xi_star=float(xi[k_star]), lam=lam, lam_r18=lam_r18, iters=it + 1, converged=bool(done),
                 S_last=np.array(hist[-10:]))
 
@@ -190,15 +220,22 @@ def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0
 # ------------------------------------------------------------------------------------------------
 # spatial mixing layer (U1 = 1 high side, U2 = r), pseudo-time as freeshear.mixing_layer
 # ------------------------------------------------------------------------------------------------
-def mixing_layer(beta, r=0.6, kappa=KAPPA, p=P, n=1201, L=None, iters=400000, tol=1e-9, tau_ref="work", r60=False):
+def mixing_layer(beta, r=0.6, kappa=KAPPA, p=P, n=1201, L=None, iters=400000, tol=1e-9, tau_ref="work", r60=False,
+                 nut="local"):
     """r60 (Result 60; False = Result 52 unchanged): W in lambda_E is the stress-weighted size of the layer's
-    single stress region, int_{front}^{front} |tau| d eta / tau_R (planar), instead of the 1%-to-99% width."""
+    single stress region, int_{front}^{front} |tau| d eta / tau_R (planar), instead of the 1%-to-99% width.
+    nut (Result 63; 'local' = unchanged): 'region' makes the layer's eddy viscosity uniform between the two virtual
+    fronts, nu_R = mean over the stress region (1% to 99%) of the local lam sqrt|tau| (= lam^2 |du/deta| at
+    self-consistency); zero (the numerical floor) outside."""
     L = 1.5 * (1 - r) / (1 + r) if L is None else L
     eta = np.linspace(-L, L, n); h = eta[1] - eta[0]
     u = r + (1 - r) * 0.5 * (1 + np.tanh(eta / (0.08 * L)))
     i0 = n // 2
     lam_lo = lam_hi = None
     S_hist = []                                   # S every 200 pseudo-time steps (diagnostic only)
+    nuR = None
+    region = nut == "region"
+    dnu = 0.0
     for it in range(iters):
         F = np.concatenate([[0], np.cumsum(0.5 * (u[1:] + u[:-1]) * h)]); F -= F[i0]
         du = np.gradient(u, h)
@@ -225,7 +262,15 @@ def mixing_layer(beta, r=0.6, kappa=KAPPA, p=P, n=1201, L=None, iters=400000, to
         d_o = np.where(own_lo, d1, d2)
         om = np.where(own_lo, d2, d1) / np.maximum(d1 + d2, 1e-12)
         lam = length(d_o, om, tau / tau_o, kappa, p)
-        nut = lam**2 * np.abs(du) + 1e-6 * (1 - r) * L
+        if region:                                   # Result 63: uniform nu_R between the virtual fronts
+            nl = lam * np.sqrt(tau)
+            nr_new = (float(np.trapezoid(nl[inside], eta[inside])) / max(hi1 - lo1, 1e-30) if inside.sum() > 1
+                      else float(nl.max()))
+            nuR = nr_new if nuR is None else nuR + 0.01 * (nr_new - nuR)
+            dnu = abs(nr_new - nuR) / max(nuR, 1e-30)
+            nut = np.where((d1 > 0) & (d2 > 0), nuR, 0.0) + 1e-6 * (1 - r) * L
+        else:
+            nut = lam**2 * np.abs(du) + 1e-6 * (1 - r) * L
         kf = 0.5 * (nut[1:] + nut[:-1]) / h**2
         dt = 0.4 * h**2 / nut.max() * 50
         aw = np.zeros(n); ae = np.zeros(n)
@@ -241,11 +286,11 @@ def mixing_layer(beta, r=0.6, kappa=KAPPA, p=P, n=1201, L=None, iters=400000, to
         if it % 200 == 0:
             gg = (u - r) / (1 - r)
             S_hist = (S_hist + [0.5 * (1 + r) / (1 - r) * (np.interp(0.9, gg, eta) - np.interp(0.1, gg, eta))])[-10:]
-        if ch < tol and abs(lh_new - lam_hi) < 1e-6 * W and abs(ll_new - lam_lo) < 1e-6 * W:
+        if ch < tol and abs(lh_new - lam_hi) < 1e-6 * W and abs(ll_new - lam_lo) < 1e-6 * W and dnu < 1e-6:
             break
     g = (u - r) / (1 - r)
     y01, y09 = np.interp(0.1, g, eta), np.interp(0.9, g, eta)
     Us, Uc = 1 - r, 0.5 * (1 + r)
-    return dict(S=(Uc / Us) * (y09 - y01), eta=eta, u=u, lam=lam, W=W, Wg=hi1 - lo1, lamE_hi=lam_hi / W,
+    return dict(S=(Uc / Us) * (y09 - y01), eta=eta, u=u, lam=lam, nut=nut, nuR=nuR, W=W, Wg=hi1 - lo1, lamE_hi=lam_hi / W,
                 lamE_lo=lam_lo / W, vE_um_hi=vE_hi / um, vE_um_lo=vE_lo / um, iters=it + 1,
                 converged=bool(ch < tol), S_last=np.array(S_hist))

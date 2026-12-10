@@ -151,6 +151,8 @@ def unify_kwargs(model):
     sym = dict(tau_ref="work", r60=bool(m.get("r60")), W_measure=("geometric" if m.get("geometric") else "stress"),
                axis=m.get("axis", "owner"))
     ml = dict(tau_ref="work", r60=bool(m.get("r60")) and not m.get("geometric"))
+    if m.get("nut", "local") != "local":                  # Result 63's option, passed only when set
+        sym["nut"] = ml["nut"] = m["nut"]
     return m["beta"], sym, ml
 
 
@@ -314,7 +316,7 @@ def run(model, grids=("g1", "g2"), ml_n=None, processes=4, row_cache=None, solve
              f"   delta_m/(y09-y01) {ml[(rr, ns[-1])]['dm_D']:.3f}  delta_w/delta_m {ml[(rr, ns[-1])]['dw_dm']:.2f} (DNS 4.8, erf 4.44)")
         if len(ns) >= 2:
             c, f_ = ml[(rr, ns[-2])], ml[(rr, ns[-1])]
-            k = (ns[-1] / ns[-2]) - 1.0
+            k = (ns[-1] - 1) / (ns[-2] - 1) - 1.0                # spacing ratio - 1 (order 1)
             rich[rr] = dict(S=f_["S"] + (f_["S"] - c["S"]) / k, rm=f_["rm"] + (f_["rm"] - c["rm"]) / k, n=(ns[-2], ns[-1]))
     emit(f"  c1 (r = {r9:g}, finest n {ml_n[r9][-1]}: r_m {rm9:.4f} in 0.014-0.022): {flags['c1']}")
     if rich:

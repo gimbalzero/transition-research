@@ -34,3 +34,24 @@ Each lesson: evidence, then the change made. The parent updates this after every
 14. **The 5-hour usage limit is shared**: every child stalled at once (03:43-06:30 UTC on 2026-12-10). Change: run
     at most 2 research children at a time, plus at most 1 cheap infrastructure child. The parent schedules a check
     at the reset time it reads from the child's error ("resets HH:MM").
+15. **Work continued after the decisive answer** (2026-12-10: Result 62 kept running held-out tests after its
+    decisive round-wake fail; Result 63 ran mixing layers and the wall jet after its screen had predicted failure). This
+    spends the shared usage limit on settled questions. Change: hard rule "stop at the decisive answer" in
+    turbmom-run-result step 7 (owner-approved).
+16. **The speed-ups must not cost accuracy or reproducibility** (owner instruction, 2026-12-10). Guards:
+    - merged results stay PROVISIONAL until verification.md says PASS;
+    - packages pinned in requirements-turbmom.txt, and verify_logs prints an ENV line;
+    - caches never feed published numbers;
+    - the decisive number must be converged before stopping, and a screened negative needs a solved confirmation;
+    - data READMEs are the source of truth for targets;
+    - a regression re-verify after every three merges.
+17. **The closed-form screen predicted the full solve to 3-4 digits** (Result 63). Change: for closed-form-screenable
+    rules, a screen plus a 2-grid similarity check is the full result when the screen fails. No scorecard, no
+    extra rows. Active work for such a result is about 1 h. The stall cost (179 min) was nearly 3x the work.
+18. **Data-first, screen-first results are fast** (Result 64: 20 min total, no stall, decisive). Prefer this format
+    whenever a hypothesis can be tested on data before building a solver.
+19. **verify_logs wiped uncommitted edits** (`git checkout -- validation/`). Fixed: the tool now restores only the files
+    the script rewrote during the run.
+20. **The findings file conflicts like the plan index did** (Results 62 and 64 each appended a bullet). Change:
+    sessions put "Findings bullet: ..." at the top of RNN.md, and the parent adds it.
+21. The parent's local `main` can be stale (it was at an old PR merge). Before merging a child, run `git fetch origin main && git checkout -B main origin/main`; check the merge diff touches only the child's files.

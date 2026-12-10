@@ -140,7 +140,7 @@ def test_mix_conv_richardson_and_jobs():
     x = SC.richardson(qs)
     assert x["S"] == pytest.approx(2 * 0.0562 - 0.0613) and x["spread"] == pytest.approx(0.0562 / 0.0613 - 1)
     V = SC.values({("mixn", (0.6, 2401)): qs[0], ("mixn", (0.6, 4801)): qs[1]})
-    assert V["S:mix0.6"][0] == pytest.approx(0.0511)
+    assert V["S:mix0.6"][0] == pytest.approx(2 * 0.0562 - 0.0613)
 
 
 def test_unconverged_report():
@@ -148,3 +148,75 @@ def test_unconverged_report():
                                      ("sim", "plane_jet"): dict(S=0.105, conv=True)})
     L = SC.unconverged(r)
     assert len(L) == 1 and "sim|plane_wake" in L[0] and "0.06600 to 0.06660" in L[0]
+
+
+def test_r62_round_wake_transported_identity(monkeypatch):
+    """Result 62: sigma.similarity('round_wake') differs from the plane wake only through the axisymmetric metric,
+    a = 3 and the exponents; with the plane wake's substituted it reproduces the plane wake bit for bit (sigma and SA);
+    likewise freeshear.symmetric_history."""
+    from turbmom import sigma as SG, freeshear as FS
+    kw = dict(n=201, iters=6)
+    a = SG.similarity("plane_wake", closure="sigma", C=0.1, **kw)
+    a2 = SG.similarity("plane_wake", closure="sa", inner=2, relax=0.2, **kw)
+    monkeypatch.setitem(SG._EXP, "round_wake", dict(SG._EXP["plane_wake"]))
+    monkeypatch.setitem(SG._WAKE_A, "round_wake", 2.0)
+    monkeypatch.setattr(SG, "_AXI", ("round_jet",))
+    b = SG.similarity("round_wake", closure="sigma", C=0.1, **kw)
+    b2 = SG.similarity("round_wake", closure="sa", inner=2, relax=0.2, **kw)
+    assert b["S"] == a["S"] and b2["S"] == a2["S"]
+    h = FS.symmetric_history("plane_wake", hist="sigma", lam=7.36, iters=3, h=4e-3)
+    # a = 3 n with n = -2/3 equals the plane wake's 2 n with n = -1
+    monkeypatch.setattr(FS, "_hist_n", lambda k, hh: (-2.0 / 3.0) if k == "round_wake" else -1.0)
+    g = FS.symmetric_history("round_wake", hist="sigma", lam=7.36, iters=3, h=4e-3)
+    assert g["S"] == pytest.approx(h["S"], rel=1e-12)
+
+
+def test_r63_region_nut_matches_closed_form():
+    """Result 63: model 'r63' resolves on the r52 path with nut='region'; the uniform-nu plane wake is the Gaussian,
+    so S = 2 ln2 nu_hat exactly, and its S agrees with the closed-form screen (validation/turbmom_unify_r63_screen.py)."""
+    from turbmom import unify
+    m = SC.resolve("r63")
+    assert m["path"] == "r52" and m["nut"] == "region"
+    r = unify.symmetric("plane_wake", m["beta"], r60=True, W_measure="geometric", axis="production", nut="region",
+                        relax=0.5, iters=200, max_step=5e-3, nxi=3000)
+    assert abs(r["S"] / (2 * np.log(2) * r["c_nu"] * np.sqrt(r["S"])) - 1) < 2e-3
+    assert abs(r["S"] / 0.2397 - 1) < 0.02
+
+
+def test_row_cache_bit_identical_and_invalidated(tmp_path, monkeypatch):
+    """Parent's accuracy guard: a cached row equals the fresh row bit for bit; editing any source file the row's
+    solver imports, or an option acting on the row, makes it re-solve."""
+    cfg = dict(ONLY, par=("channel550",), kkh=("CP1",))
+    p = tmp_path / "rows.json"
+    fresh = SC.score("r61", "fast", cfg=cfg, processes=1)                         # no cache
+    SC.score("r61", "fast", cfg=cfg, processes=1, row_cache=p)                    # fill
+    cached = SC.score("r61", "fast", cfg=cfg, processes=1, row_cache=p)
+    assert SC.LAST_RUN["reused"] == 2 and SC.LAST_RUN["run"] == 0
+    for k in ("parallel|channel550", "kkh|CP1"):
+        a, b = fresh["raw"][k], cached["raw"][k]
+        assert {x: v for x, v in a.items() if x != "_sec"} == {x: v for x, v in b.items() if x not in ("_sec", "_cached")}
+    assert fresh["values"] == cached["values"]
+    # every module the parallel row imports, edited in turn: the row re-solves
+    for mod in SC._module_closure(SC._ROOTS["r52"]["parallel"]):
+        real = SC._hash_file
+        monkeypatch.setattr(SC, "_hash_file", lambda q, mod=mod, real=real: "edited" if q.name == f"{mod}.py" else real(q))
+        SC.score("r61", "fast", cfg=dict(ONLY, par=("channel550",)), processes=1, row_cache=p)
+        assert SC.LAST_RUN["run"] == 1, mod
+        monkeypatch.setattr(SC, "_hash_file", real)
+    # the harness's job code is part of the key too
+    monkeypatch.setattr(SC, "_HARNESS", SC._HARNESS + ("_row_cache_path",))
+    SC.score("r61", "fast", cfg=dict(ONLY, par=("channel550",)), processes=1, row_cache=p)
+    assert SC.LAST_RUN["run"] == 1
+    monkeypatch.undo()
+    # an option acting on the parallel row (r60) re-solves it; one that does not (axis, beta) reuses it
+    SC.score(dict(SC.MODELS["r61"], axis="none", beta=0.5), "fast", cfg=dict(ONLY, par=("channel550",)), processes=1, row_cache=p)
+    assert SC.LAST_RUN["reused"] == 1
+    SC.score(dict(SC.MODELS["r61"], r60=False), "fast", cfg=dict(ONLY, par=("channel550",)), processes=1, row_cache=p)
+    assert SC.LAST_RUN["run"] == 1
+
+
+def test_nut_option_keys():
+    m = SC.resolve("r63"); m61 = SC.resolve("r61")
+    assert SC.row_key(m, "sim", "plane_jet", SC.FULL) != SC.row_key(m61, "sim", "plane_jet", SC.FULL)
+    assert SC.row_key(m, "walljet", None, SC.FULL) != SC.row_key(m61, "walljet", None, SC.FULL)
+    assert SC.row_key(m, "zpg", None, SC.FULL) == SC.row_key(m61, "zpg", None, SC.FULL)    # bl.march takes no nut

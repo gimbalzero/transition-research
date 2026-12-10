@@ -1,0 +1,78 @@
+constants: kappa=0.401, A=25.2, p=0.639, q=0.3524, beta=0.3906 (no new constant)
+designated case: ZPG layer, principle's own march, Re_theta 1800-2200: v_E/u_m = 0.3021; beta = 0.118/that = 0.390604 (Result 52: 0.390604; scorecard model 'r63' uses 0.3906038890506286)
+
+PARALLEL WALL FLOWS (no front: omega = 1, tau_o = tau_w, r* = wall, min(tau_hat, 1) = tau_hat): drag error vs DNS
+flow               principle  Result 63   R63/P - 1
+channel180            +10.3%     +10.3%    +0.0e+00
+channel550             -1.7%      -1.7%    +0.0e+00
+channel934             +0.2%      +0.2%    +0.0e+00
+channel2000            +0.6%      +0.6%    +0.0e+00
+channel4179            -0.5%      -0.5%    +0.0e+00
+couette170             -3.5%      -3.5%    +0.0e+00
+couette258             -3.9%      -3.9%    +0.0e+00
+couette509             -7.0%      -7.0%    +0.0e+00
+couette989             -6.3%      -6.3%    +4.4e-16
+couette1033            -5.5%      -5.5%    +0.0e+00
+couette1975            -2.7%      -2.7%    +0.0e+00
+open_channel181        +3.5%      +3.5%    +0.0e+00
+open_channel541        +1.0%      +1.0%    +0.0e+00
+open_channel994        +1.5%      +1.5%    +0.0e+00
+open_channel1996       +1.4%      +1.4%    -4.4e-16
+open_channel3009       +0.4%      +0.4%    +0.0e+00
+open_channel6010       +1.1%      +1.1%    +0.0e+00
+pipe496                +0.1%      +0.1%    +0.0e+00
+pipe1132               +1.4%      +1.4%    +0.0e+00
+pipe1972               +1.9%      +1.9%    +0.0e+00
+pipe3027               +1.4%      +1.4%    +0.0e+00
+pipe6008               +1.4%      +1.4%    +0.0e+00
+pipe12055              +0.8%      +0.8%    +0.0e+00
+max |R63/P - 1| = 4.4e-16 (criterion 1: <= 1e-12)
+
+BOUNDARY LAYERS (ZPG, APG): wall-owned throughout, so Result 61's code path and numbers; scored by the shared harness in turbmom_unify_r63_scorecard.log
+
+FREE SHEAR (similarity form, infinite Re): S (error outside the measured range); g1 = ODE max step 2e-3 / 6000 samples, g2 = 1e-3 / 12000. Round wake: S = (U_inf/u0) dr_1/2/dx, target 0.27-0.68 (held out, test d)
+flow             S g1     S g2  g2/g1-1    err  lamE/x01   x01  vE/um tau_o/tmax   xi*    r*    Yv nuR/(um y12)  conv(g1,g2) iters(g1,g2) spread(g2)
+plane jet      0.3017   0.3017 -4.5e-05  +174%     0.259  3.40  0.663      1.000  0.75   nan  4.28        0.378  True,True 42,44 9.7e-05
+round jet      0.0678   0.0678 -1.5e-04   -21%     0.053  4.66  0.135      0.941  0.90  0.90  4.91        0.175  True,True 119,118 1.3e-06
+plane wake     0.2397   0.2396 -4.2e-04  +128%     0.687  2.58  1.758      1.000  0.85   nan  4.35        0.492  True,True 166,162 5.7e-06
+round wake     0.1094   0.1094 +2.9e-04   -59%     0.464  2.58  1.188      0.954  1.04  1.04  3.77        0.332  True,True 138,155 8.0e-06
+mixing layer r=0     n1201 0.2613  n2401 0.2570  n4801 0.2549*  (finest two -8.1e-03; err finest +132%)  lamE/W hi/lo 0.565/0.230  vE/um hi/lo 1.446/0.588
+mixing layer r=0.6   n1201 0.2868  n2401 0.2813  n4801 0.2784*  (finest two -1.0e-02; err finest +153%)  lamE/W hi/lo 0.512/0.431  vE/um hi/lo 1.311/1.103
+mixing layer r=0.9   n1201 0.2892  n2401 0.2833  n4801 0.2803*  n9601 0.2767*  (finest two -1.3e-02; err finest +152%)  lamE/W hi/lo 0.481/0.464  vE/um hi/lo 1.232/1.188
+  (* = pseudo-time residual cap; Result 60's r = 0.6 study of this layer: n 9601 0.0535, n 19201 0.0522)
+
+WALL JET (shelf-free march, inertia floor 1e-2 U_m; measured S 0.073-0.081, y_m/y_1/2 0.13-0.17; drift = momentum change over the last three quarters)
+  dx=0.005   S 0.0604 (  -17%)  y_m/y_1/2 end 0.150 (mean 2nd half 0.152)  drift -8.3%  de/y_1/2 3.15  lam_E/W 0.115  v_E/u_m 0.295
+  dx=0.0025  S 0.0605 (  -17%)  y_m/y_1/2 end 0.149 (mean 2nd half 0.152)  drift -8.3%  de/y_1/2 3.15  lam_E/W 0.115  v_E/u_m 0.294
+
+RATIOS (measured wake/plane jet 0.55-1.05; round/plane jet 0.82-1.0; round/plane wake 2.6-9.4); finest grid
+  wake/plane jet 0.794   round/plane jet 0.225   round/plane wake 0.457
+
+HELD-OUT (a): ROUND JET PROFILES vs Hussein, Capp & George 1994 LDA (eta = r/(x - x0))
+  eta            0.025   0.050   0.075   0.100   0.125   0.150   0.200
+  U/Uc data      0.941   0.794   0.620   0.462   0.331   0.222   0.071
+  U/Uc own       0.896   0.666   0.441   0.277   0.173   0.109   0.047   (S used 0.0678; max |dU/Uc| eta<=0.2: 0.188)
+  U/Uc matched   0.944   0.801   0.626   0.464   0.333   0.237   0.121   (S used 0.0940; max |dU/Uc| eta<=0.2: 0.050)
+  -uv/Uc^2 at eta 0.02/0.04/0.065/0.08/0.10/0.15:  data 0.0104 0.0179 0.0209 0.0198 0.0166 0.0082
+     own     0.0090 0.0134 0.0124 0.0102 0.0073 0.0027   peak 0.0136 at eta 0.047 (data 0.0209 at 0.065; -35%, eta -27%)
+     matched 0.0095 0.0161 0.0189 0.0182 0.0158 0.0086   peak 0.0189 at eta 0.065 (data 0.0209 at 0.065; -10%, eta +0%)
+  nu_t/(Uc(x-x0)) at eta 0.02/0.04/0.06/0.08/0.10:  data 0.00282 0.00288 0.00296 0.00299 0.00289
+     own     0.00139 0.00139 0.00139 0.00139 0.00139   mean eta 0.02-0.10 0.00139 (data 0.00292; -52%); max/min over eta 0.02-0.10 1.00 (data 1.06)
+     matched 0.00192 0.00192 0.00192 0.00192 0.00192   mean eta 0.02-0.10 0.00192 (data 0.00292; -34%); max/min over eta 0.02-0.10 1.00 (data 1.06)
+  a1 (U/Uc within 0.05, matched): False   a2 (peak within 15%, eta within 20%, own S): False   a3 (nu_t mean within 20%, own S): False
+
+HELD-OUT (b): PLANE WAKE vs Moser, Rogers & Ewing 1998 and Wygnanski et al. 1986
+  peak -uv/(U0^2 beta) = 0.258 at y/b = 0.425 (data 0.24-0.26 at ~0.45): b1 True
+  S = 0.2396; Wygnanski unforced generators 0.072-0.103 (strip 0.072 ... airfoil 0.103); Moser DNS 0.060 unforced / 0.105 weakly forced: b2 False
+
+HELD-OUT (c): MIXING LAYER momentum-thickness growth r_m = (Uc/dU) d delta_m/dx = S delta_m/(y09 - y01) vs Rogers & Moser 1994 (0.014 DNS; 0.014-0.022 experiments)
+  r=0   n1201: r_m 0.0586  n2401: r_m 0.0576  n4801: r_m 0.0572   delta_m/(y09-y01) 0.224  delta_w/delta_m 4.05 (DNS 4.8, erf 4.44)
+  r=0.6 n1201: r_m 0.0632  n2401: r_m 0.0620  n4801: r_m 0.0613   delta_m/(y09-y01) 0.220  delta_w/delta_m 4.42 (DNS 4.8, erf 4.44)
+  r=0.9 n1201: r_m 0.0637  n2401: r_m 0.0624  n4801: r_m 0.0617  n9601: r_m 0.0609   delta_m/(y09-y01) 0.220  delta_w/delta_m 4.44 (DNS 4.8, erf 4.44)
+  c1 (r = 0.9, finest n 9601: r_m 0.0609 in 0.014-0.022): False
+
+HELD-OUT (d): AXISYMMETRIC WAKE vs Johansson, George & Gourlay 2003 (disk S 0.68, DNS S 0.27)
+  S = 0.1094 (-59% outside 0.27-0.68): d1 False
+  round/plane wake = 0.457 (measured ranges 2.6-9.4): d2 False
+  deficit f at xi 0.5/1/1.5/2/2.5: model 0.841 0.500 0.210 0.063 0.013   data (C7) 0.867 0.500 0.072 0.000 0.000   max |df| xi<=2.5: 0.139
+  peak -uv/u0^2 = 0.0563
