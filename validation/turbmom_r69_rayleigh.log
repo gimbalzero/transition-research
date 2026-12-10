@@ -1,0 +1,90 @@
+Result 69: Rayleigh mode of the measured mean profile vs phi = v'^2/k (rule in R69.md)
+nodes (96, 192); temporal; spurious filter: eigenvalue at both resolutions within 2%
+
+== Most-amplified temporal modes (omega_i in each flow's units: U_c or u_s or DeltaU per half-width y_1/2, L, r_1/2; mixing layer per z unit) ==
+flow          class        n  alpha h   omega_i      c_r     R_v
+plane wake    sinuous     96   0.7891   0.15543  -0.4214  0.9903
+plane wake    sinuous    192   0.7891   0.15543  -0.4214  0.9984
+              sinuous   max rel diff N vs 2N: 8.03e-03
+plane wake    varicose    96   0.4973   0.05098  -0.6717  0.6581
+plane wake    varicose   192   0.4973   0.05100  -0.6717  0.6478
+              varicose  max rel diff N vs 2N: 1.59e-02
+plane jet     sinuous     96   0.8622   0.16536   0.4740  1.0098
+plane jet     sinuous    192   0.8595   0.16524   0.4724  1.0177
+plane jet     sinuous   prof400   0.8593   0.16522   0.4723  1.0175
+              sinuous   max rel diff N vs 2N: 7.74e-03
+plane jet     varicose    96   0.5832   0.06438   0.6816  0.6752
+plane jet     varicose   192   0.5945   0.06443   0.6770  0.6813
+plane jet     varicose  prof400   0.5942   0.06439   0.6771  0.6812
+              varicose  max rel diff N vs 2N: 1.91e-02
+round jet     m=0         96   0.1580   0.00333   0.9642  0.0908
+round jet     m=0        192   0.1500   0.00109   0.9659  0.0852
+round jet     m=0       prof400   0.1500   0.00109   0.9659  0.0852
+              m=0       max rel diff N vs 2N: 2.07e+00
+round jet     m=1         96   0.2561   0.01071   0.4132  0.0111
+round jet     m=1        192   0.2754   0.01111   0.4191  0.0120
+round jet     m=1       prof400   0.2755   0.01111   0.4191  0.0121
+              m=1       max rel diff N vs 2N: 7.84e-02
+round wake    m=0         96   0.1601   0.00313  -0.9720  0.0874
+round wake    m=0        192   0.0869   0.00132  -0.9512  0.0348
+              m=0       max rel diff N vs 2N: 1.51e+00
+round wake    m=1         96   0.8430   0.11374  -0.4712  0.2211
+round wake    m=1        192   0.8432   0.11375  -0.4713  0.2213
+              m=1       max rel diff N vs 2N: 6.08e-04
+mixing layer  KH          96   0.4118   0.10199   0.5039  0.9796
+mixing layer  KH         192   0.4119   0.10199   0.5040  0.9797
+mixing layer  KH        prof400   0.4119   0.10200   0.5040  0.9798
+              KH        max rel diff N vs 2N: 2.12e-04
+mixing layer vorticity thickness (z units): 1.8979; KH omega_i delta_w/DeltaU = 0.1936
+supplementary round jet, nodes 192/384 (96/192 not within 2%):
+  round jet m=0 n 192: alpha 0.0807 omega_i 0.00159 R_v 0.0349
+  round jet m=0 n 384: alpha 0.0808 omega_i 0.00031 R_v 0.0362
+  max rel diff: 4.12e+00 -> NOT converged (treated as neutral)
+  round jet m=1 n 192: alpha 0.2754 omega_i 0.01111 R_v 0.0120
+  round jet m=1 n 384: alpha 0.2783 omega_i 0.01111 R_v 0.0122
+  max rel diff: 8.58e-03 -> converged
+
+== Channel (Rayleigh v-form, mirrored DNS U/U_cl, walls) ==
+channel Re950 n 96: max omega_i (h/U_cl units) 0.000e+00 at alpha h nan
+channel Re950 n 192: max omega_i (h/U_cl units) 0.000e+00 at alpha h nan
+channel Re2000 n 96: max omega_i (h/U_cl units) 0.000e+00 at alpha h nan
+channel Re2000 n 192: max omega_i (h/U_cl units) 0.000e+00 at alpha h nan
+channel Re4200 n 96: max omega_i (h/U_cl units) 0.000e+00 at alpha h nan
+channel Re4200 n 192: max omega_i (h/U_cl units) 0.000e+00 at alpha h nan
+
+== Targets and turbulence time T = int k / int eps (two resolutions) ==
+plane wake      phi 0.6964 (0.6964)  B 0.4904 (0.4903)  T 3.8178 (3.8178)
+plane jet       phi 0.4311 (0.4310)  B 0.5544 (0.5549)  T 6.1303 (6.1301)
+round jet       phi 0.5228 (0.5228)  B 0.4842 (0.4843)  T 6.3931 (6.3931)
+mixing layer    phi 0.7136 (0.7134)  B 0.3835 (0.3838)  T 16.5029 (16.5037)
+channel Re950   phi 0.3690 (0.3686)  B 0.7355 (0.7359)  T nan (nan)
+channel Re2000  phi 0.3372 (0.3375)  B 0.7301 (0.7299)  T nan (nan)
+channel Re4200  phi 0.3097 (0.3097)  B 0.7392 (0.7392)  T nan (nan)
+
+== Predictors (most-amplified mode over classes; N = 192) ==
+plane wake    class sinuous   R_v 0.9984  omega_i 0.1554  G = omega_i T 0.5934
+plane jet     class sinuous   R_v 1.0177  omega_i 0.1652  G = omega_i T 1.0130
+round jet     class m=1       R_v 0.0122  omega_i 0.0111  G = omega_i T 0.0710
+mixing layer  class KH        R_v 0.9797  omega_i 0.1020  G = omega_i T 1.6831
+round wake    class m=1       R_v 0.2213  omega_i 0.1137  G = omega_i T nan
+channel Re950: no unstable inviscid mode -> R_v undefined, G = 0.0
+channel Re2000: no unstable inviscid mode -> R_v undefined, G = 0.0
+channel Re4200: no unstable inviscid mode -> R_v undefined, G = 0.0
+
+== One-constant forms (C on the plane wake); ratio pred/meas; * within 10% ==
+phi = C*Rv  C 0.6976  plwa 1.000*  plje 1.647  roje 0.016  mila 0.958*  chRe nan   5-row FAIL  4-free FAIL
+phi = C*G   C 1.1736  plwa 1.000*  plje 2.758  roje 0.159  mila 2.768  chRe 0.000   5-row FAIL  4-free FAIL
+B = C*Rv  C 0.4912  plwa 1.000*  plje 0.902*  roje 0.012  mila 1.255  chRe nan   5-row FAIL  4-free FAIL
+B = C*G   C 0.8264  plwa 1.000*  plje 1.510  roje 0.121  mila 3.627  chRe 0.000   5-row FAIL  4-free FAIL
+secondary phi = phi_ch + C*G (2 data)  C 0.6054  plane wake 1.000  plane jet 2.205  round jet 0.727  mixing layer 1.901  channel Re2000 1.000
+
+== Diagnostic: exact monotone-class test (any monotone f(X), 10%) over the four free flows ==
+Rv -> phi: order ['round jet', 'mixing layer', 'plane wake', 'plane jet']  feasible increasing False, decreasing False
+Rv -> B  : order ['round jet', 'mixing layer', 'plane wake', 'plane jet']  feasible increasing False, decreasing False
+G  -> phi: order ['round jet', 'plane wake', 'plane jet', 'mixing layer']  feasible increasing False, decreasing False
+G  -> B  : order ['round jet', 'plane wake', 'plane jet', 'mixing layer']  feasible increasing False, decreasing True
+
+== Decisive ==
+any one-constant form within 10% in all five rows: FAIL
+four free flows (sub-criterion): FAIL
+DECISIVE: FAIL
