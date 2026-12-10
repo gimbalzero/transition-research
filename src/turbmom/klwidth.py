@@ -69,7 +69,7 @@ def grid(geom, n, ri=None, first=None):
 
 
 def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10, maxit=3000, yp1=0.3, damp="local", form="d5",
-          wmode="r87", ynear=False, eps_cap=None, wfac=1.0, const=None):
+          wmode="r87", ynear=False, eps_cap=None, wfac=1.0, const=None, share=None):
     """yp1: first-cell height in wall units of the estimated friction Reynolds number (mode 'bulk':
     the Dean correlation, Re_tau ~ 0.09 (2 Re_b)^0.88, times 1.5 for the faster inner wall).
     damp: 'wall' -> y+ = y u_tau(wall)/nu; 'local' -> y* = y sqrt(|tau|)/nu (the principle's form,
@@ -93,7 +93,12 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
            (L, and the cap of L_eps when eps_cap is set). Default 1.0 leaves the code path unchanged.
     const: None (default) -> the module constants. A dict (Result 96, candidate K1) with any of C, CD, kappa, A:
            the solve uses those, and every wall-branch number follows from them by the module's formulas
-           (k+ = 1/sqrt(C C_D) [d5] or sqrt(2/(C C_D)) [d7], log-layer length kappa/(C sqrt(k+)))."""
+           (k+ = 1/sqrt(C C_D) [d5] or sqrt(2/(C C_D)) [d7], log-layer length kappa/(C sqrt(k+))).
+    share: None (default) -> unchanged. A dict (Result 97, candidate K2; form 'd7' with eps_cap only) with phi_inf,
+           xi and optionally damped (default False): the dissipation length is Lambda = elength's
+           D [(2 x 1.43 y)^-n + (eps_cap W)^-n]^(-1/n) and the transport length becomes (3/2) Phi Lambda instead of
+           Lambda/2, Phi = phi_inf / (1 + xi Lambda/y). damped False: Phi from the undamped Lambda, and D multiplies
+           the whole transport length (as form d7 does now); damped True: Phi from the damped Lambda."""
     C, CD, A = globals()["C"], globals()["CD"], globals()["A"]
     LW, CK, CK7, LW7 = globals()["LW"], globals()["CK"], globals()["CK7"], globals()["LW7"]
     if const is not None:
@@ -104,6 +109,8 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
     ck, er = (CK, 1.0) if form == "d5" else (CK7, 2.0)
     if eps_cap is not None and form != "d7":
         raise ValueError("eps_cap is defined for form 'd7' only")
+    if share is not None and (form != "d7" or eps_cap is None or not width):
+        raise ValueError("share needs form 'd7', eps_cap and width")
 
     def length(y, W, yp):
         D = 1 - np.exp(-yp / A)
@@ -117,6 +124,16 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
             return L
         D = 1 - np.exp(-yp / A)
         return D * (blend(2.0 * LW7 * y, eps_cap * W, nexp) if width else 2.0 * LW7 * y) / er
+
+    if share is not None:                                            # Result 97: L_nu = (3/2) Phi Lambda
+        p_inf, xi, sdamp = share["phi_inf"], share["xi"], bool(share.get("damped", False))
+
+        def length(y, W, yp):
+            D = 1 - np.exp(-yp / A)
+            Lu = blend(2.0 * LW7 * y, eps_cap * W, nexp)
+            Lp = D * Lu if sdamp else Lu
+            phi = p_inf / (1.0 + xi * Lp / np.maximum(y, 1e-300))
+            return D * 1.5 * phi * Lu
     ret = Re if mode == "tau" else 1.5 * 0.09 * (2 * Re) ** 0.88
     s = grid(geom, n, ri, yp1 / ret)
     cyl = geom != "channel"

@@ -1,0 +1,70 @@
+RESULT 97 Part B.3, boundary layer: K2 share Phi_inf 0.5, xi_h 0.175, reading primary (Phi from the undamped Lambda); klbl treatment (W), C 0.1374, C_D 0.8371; Lambda_c = c T
+== K2 Lambda_c = 0.6 T: errors % against the oil-film target (C_f) and the H target, Re_theta    4000    8000   15000   27000   50000
+   grid A (n 320, dx_frac 0.02)  C_f  -19.47  -17.76  -16.32  -15.13  -13.98
+   grid A (n 320, dx_frac 0.02)  H     +6.82   +6.29   +5.90   +5.64   +5.43
+   grid B (n 640, dx_frac 0.02)  C_f  -19.51  -17.79  -16.35  -15.15  -14.00
+   grid B (n 640, dx_frac 0.02)  H     +6.83   +6.29   +5.90   +5.63   +5.42
+   grid C (n 640, dx_frac 0.01)  C_f  -19.51  -17.78  -16.34  -15.15  -14.00
+   grid C (n 640, dx_frac 0.01)  H     +6.83   +6.29   +5.89   +5.63   +5.42
+   cf |B/A-1| %   0.049   0.034   0.026   0.027   0.027   |C/B-1| %   0.008   0.006   0.005   0.005   0.004
+   H  |B/A-1| %   0.008   0.001   0.006   0.008   0.009   |C/B-1| %   0.002   0.002   0.002   0.001   0.001
+   grid C, C_f error vs secondary: Osterlund fit  -19.80  -18.06  -16.61  -15.41  -14.25 | HRTF NSTAP    +nan    +nan  -16.79  -15.92  -15.10 | HRTF Pitot    +nan    +nan  -16.81  -15.94  -15.09
+   grid C first-point y+  0.0105  0.0099  0.0094  0.0090  0.0086 | ymax/delta99 at Re_theta 50000: 3.68 | max Picard iterations 26
+   drift 27000->50000 (points): C_f +1.15, H -0.21 -> C_f drifting, H stopped
+   continuity, Result 88 DNS stations Re_theta  1007  1421  2001  2537  3032  3274  3626  3969  4061
+     C_f -27.7 -24.8 -22.4 -20.9 -20.0 -19.4 -19.0 -18.5 -18.3
+     H   +10.9  +9.4  +8.2  +7.5  +7.0  +6.8  +6.6  +6.4  +6.3
+== K2 Lambda_c = 0.8 T: errors % against the oil-film target (C_f) and the H target, Re_theta    4000    8000   15000   27000   50000
+   grid A (n 320, dx_frac 0.02)  C_f   -8.56   -7.24   -6.15   -5.26   -4.43
+   grid A (n 320, dx_frac 0.02)  H     +2.04   +1.66   +1.44   +1.34   +1.29
+   grid B (n 640, dx_frac 0.02)  C_f   -8.62   -7.30   -6.19   -5.31   -4.48
+   grid B (n 640, dx_frac 0.02)  H     +2.05   +1.66   +1.44   +1.34   +1.29
+   grid C (n 640, dx_frac 0.01)  C_f   -8.62   -7.29   -6.19   -5.31   -4.48
+   grid C (n 640, dx_frac 0.01)  H     +2.04   +1.66   +1.44   +1.33   +1.29
+   cf |B/A-1| %   0.071   0.058   0.051   0.050   0.050   |C/B-1| %   0.006   0.005   0.004   0.004   0.003
+   H  |B/A-1| %   0.009   0.002   0.003   0.004   0.005   |C/B-1| %   0.002   0.002   0.001   0.001   0.001
+   grid C, C_f error vs secondary: Osterlund fit   -8.95   -7.61   -6.49   -5.60   -4.75 | HRTF NSTAP    +nan    +nan   -6.70   -6.17   -5.69 | HRTF Pitot    +nan    +nan   -6.72   -6.19   -5.68
+   grid C first-point y+  0.0111  0.0105  0.0100  0.0095  0.0091 | ymax/delta99 at Re_theta 50000: 3.32 | max Picard iterations 27
+   drift 27000->50000 (points): C_f +0.83, H -0.05 -> C_f stopped, H stopped
+   continuity, Result 88 DNS stations Re_theta  1007  1421  2001  2537  3032  3274  3626  3969  4061
+     C_f -15.9 -13.5 -11.2  -9.7  -8.9  -8.3  -8.0  -7.4  -7.3
+     H    +5.6  +4.3  +3.3  +2.6  +2.2  +2.0  +1.8  +1.6  +1.6
+== K2 Lambda_c = 1.0 T: errors % against the oil-film target (C_f) and the H target, Re_theta    4000    8000   15000   27000   50000
+   grid A (n 320, dx_frac 0.02)  C_f   -1.69   -0.68   +0.16   +0.81   +1.41
+   grid A (n 320, dx_frac 0.02)  H     -0.82   -1.08   -1.20   -1.20   -1.14
+   grid B (n 640, dx_frac 0.02)  C_f   -1.76   -0.75   +0.09   +0.75   +1.35
+   grid B (n 640, dx_frac 0.02)  H     -0.81   -1.08   -1.20   -1.20   -1.15
+   grid C (n 640, dx_frac 0.01)  C_f   -1.76   -0.74   +0.10   +0.75   +1.35
+   grid C (n 640, dx_frac 0.01)  H     -0.81   -1.08   -1.20   -1.20   -1.15
+   cf |B/A-1| %   0.079   0.070   0.063   0.062   0.062   |C/B-1| %   0.005   0.004   0.003   0.003   0.002
+   H  |B/A-1| %   0.009   0.004   0.001   0.002   0.003   |C/B-1| %   0.002   0.001   0.001   0.001   0.001
+   grid C, C_f error vs secondary: Osterlund fit   -2.12   -1.08   -0.23   +0.44   +1.05 | HRTF NSTAP    +nan    +nan   -0.44   -0.17   +0.06 | HRTF Pitot    +nan    +nan   -0.47   -0.19   +0.07
+   grid C first-point y+  0.0116  0.0109  0.0103  0.0098  0.0093 | ymax/delta99 at Re_theta 50000: 3.06 | max Picard iterations 27
+   drift 27000->50000 (points): C_f +0.60, H +0.05 -> C_f stopped, H stopped
+   continuity, Result 88 DNS stations Re_theta  1007  1421  2001  2537  3032  3274  3626  3969  4061
+     C_f  -8.3  -6.2  -4.0  -2.7  -1.9  -1.3  -1.0  -0.5  -0.4
+     H    +2.4  +1.3  +0.3  -0.3  -0.7  -0.9  -1.1  -1.2  -1.3
+== K2 Lambda_c = 1.5 T: errors % against the oil-film target (C_f) and the H target, Re_theta    4000    8000   15000   27000   50000
+   grid A (n 320, dx_frac 0.02)  C_f   +7.23   +7.78   +8.23   +8.54   +8.81
+   grid A (n 320, dx_frac 0.02)  H     -4.44   -4.55   -4.51   -4.38   -4.19
+   grid B (n 640, dx_frac 0.02)  C_f   +7.14   +7.70   +8.15   +8.46   +8.73
+   grid B (n 640, dx_frac 0.02)  H     -4.43   -4.54   -4.51   -4.38   -4.19
+   grid C (n 640, dx_frac 0.01)  C_f   +7.14   +7.70   +8.15   +8.46   +8.73
+   grid C (n 640, dx_frac 0.01)  H     -4.43   -4.54   -4.51   -4.38   -4.19
+   cf |B/A-1| %   0.085   0.080   0.075   0.074   0.073   |C/B-1| %   0.003   0.002   0.002   0.002   0.001
+   H  |B/A-1| %   0.009   0.005   0.002   0.001   0.000   |C/B-1| %   0.001   0.001   0.001   0.001   0.001
+   grid C, C_f error vs secondary: Osterlund fit   +6.75   +7.33   +7.80   +8.13   +8.42 | HRTF NSTAP    +nan    +nan   +7.56   +7.48   +7.34 | HRTF Pitot    +nan    +nan   +7.54   +7.46   +7.36
+   grid C first-point y+  0.0121  0.0113  0.0107  0.0102  0.0097 | ymax/delta99 at Re_theta 50000: 2.67 | max Picard iterations 27
+   drift 27000->50000 (points): C_f +0.27, H +0.18 -> C_f stopped, H stopped
+   continuity, Result 88 DNS stations Re_theta  1007  1421  2001  2537  3032  3274  3626  3969  4061
+     C_f  +1.8  +3.4  +5.3  +6.6  +7.2  +7.8  +8.0  +8.6  +8.7
+     H    -1.7  -2.6  -3.5  -4.0  -4.4  -4.5  -4.7  -4.8  -4.9
+
+Summary, grid C, counted stations 15000, 27000, 50000 (C_f band +-1.5%, H +-2%):
+  c 0.6: C_f -16.34 -15.15 -14.00 | H  +5.89  +5.63  +5.42 | inside C_f 0/3, H 0/3
+  c 0.8: C_f  -6.19  -5.31  -4.48 | H  +1.44  +1.33  +1.29 | inside C_f 0/3, H 3/3
+  c 1.0: C_f  +0.10  +0.75  +1.35 | H  -1.20  -1.20  -1.15 | inside C_f 3/3, H 3/3
+  c 1.5: C_f  +8.15  +8.46  +8.73 | H  -4.51  -4.38  -4.19 | inside C_f 0/3, H 0/3
+  needed Lambda_c/T at Re_theta 15000: C_f 1.00, H 0.91
+  needed Lambda_c/T at Re_theta 27000: C_f 0.98, H 0.91
+  needed Lambda_c/T at Re_theta 50000: C_f 0.95, H 0.91

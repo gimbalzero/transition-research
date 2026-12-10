@@ -1,0 +1,8 @@
+RESULT 97, mixing layer: K2 (C 0.10305, C_D 0.8371), L = T/sqrt2 (solver: C x sqrt2, C_D / sqrt2), sigma_k 1
+targets: r_m 0.014-0.022 (data/mixing_layer_rogers_moser1994); sqrt(k)max/dU from fig. 14, k = (u2+v2+w2)/2: TBL DNS 0.170, Bell & Mehta 0.180 -> band 0.170-0.180
+r   | r_m n2401  n4801  Richardson | change 2401->4801 | conv (iters) | last S min/max n4801 | residual | sqrt(k)max/dU n2401 n4801 Richardson
+0.6 | 0.01384 0.01376 0.01368 | -0.58% | True/True (792/795) | 0.06515/0.06515 | 9.9e-10 | 0.1724 0.1726 0.1729
+0.9 | 0.01385 0.01377 0.01369 | -0.58% | True/True (792/796) | 0.06520/0.06520 | 9.8e-10 | 0.1726 0.1729 0.1731
+
+  3 mixing layer r 0.6: r_m 0.0137 (OUTSIDE 0.014-0.022); sqrt(k)max/dU 0.173 (inside 0.170-0.180); grids ok True
+  3 mixing layer r 0.9: r_m 0.0137 (OUTSIDE 0.014-0.022); sqrt(k)max/dU 0.173 (inside 0.170-0.180); grids ok True
