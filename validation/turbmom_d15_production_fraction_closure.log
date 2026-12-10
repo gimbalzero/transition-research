@@ -1,0 +1,10 @@
+plane wake baseline S 0.0850786653924856 P/eps 0.647817124225431 q 0.38023935687303795
+a1 implied 0.27296580737939224
+m 0.50 plane_wake  S 0.0851 P/eps 0.648 q 0.380 it 1 conv True   target 0.085, q 0.38
+m 0.50 plane_jet   S 0.1863 P/eps 0.708 q 0.373 it 6 conv True   target 0.100-0.110, q 0.29, P/eps 0.79
+m 0.50 round_jet   S 0.2257 P/eps 0.572 q 0.463 it 7 conv True   target 0.086-0.102, q 0.30, P/eps 0.74
+m 0.50 round_wake  S 50.0000 P/eps 0.000 q 374.133 it 25 conv False   target 0.27 (DNS q 0.67, P/eps 0.29) / 0.68 (disk q 1.26, 0.11)
+m 0.67 plane_wake  S 0.0851 P/eps 0.648 q 0.380 it 1 conv True   target 0.085, q 0.38
+m 0.67 plane_jet   S 0.1946 P/eps 0.699 q 0.381 it 4 conv True   target 0.100-0.110, q 0.29, P/eps 0.79
+m 0.67 round_jet   S 0.2108 P/eps 0.589 q 0.445 it 5 conv True   target 0.086-0.102, q 0.30, P/eps 0.74
+m 0.67 round_wake  S 0.1200 P/eps 0.416 q 0.501 it 11 conv True   target 0.27 (DNS q 0.67, P/eps 0.29) / 0.68 (disk q 1.26, 0.11)

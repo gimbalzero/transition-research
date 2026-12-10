@@ -533,3 +533,44 @@ shear wrong, because the shear is set by dissipation and the dissipation length 
 length k^1.5/ε that returns: 2.86 y in a log layer (D6); about 0.7 L in a nearly decaying round wake, 1.3 L in a
 plane wake, 1.4–1.6 L in jets; a shorter value at a boundary-layer edge than in a duct core; no limit in Couette.
 Next derivations work on that law directly, on paper against this table, before any solve.
+
+## D15. A law for the dissipation length from the production fraction (2026-12-10) — NEGATIVE forward; locates the jet–wake gap in the stress/energy ratio
+
+**Literature first.** Textbook background (Wilcox, Pope): two-equation models calibrated on one free shear flow
+miss the others — the round-jet/plane-jet anomaly and the under-predicted far wake. Corrections exist per flow
+(Pope's vortex-stretching term for the round jet, Rodi's function); none is accepted as general. (From memory; no
+new search.)
+
+**Correlation in the measured budgets (Result 64 numbers).** L_ε/L = 0.67, 0.75, 1.29, 1.63, 1.40 for production
+fractions x = 0.107, 0.285, 0.675, 0.795, 0.74. The product (L_ε/L)(1 − x)^m is constant within 1.17× for m = 1/2
+and 1.10× for m = 2/3 (2.41× for m = 0). In words: the dissipation time k/ε is a geometric mean of the eddy
+crossing time L/√k and the flow's own decay time k/(ε − P), weighted about 0.6 : 0.4. It also says a flow with
+production = dissipation everywhere has no finite free length (Couette). Five points, shared inputs: a correlation.
+
+**Forward test** (`validation/turbmom_d15_production_fraction_closure.py`): dissipation coefficient ∝ (1 − x)^m and
+eddy-viscosity coefficient from stress = a1 k (a1 = 0.273 from the wake constants), x from the solution, plane wake
+unchanged by construction:
+
+| Flow | Result 74 | m = 1/2 | m = 2/3 | Measured |
+|---|---|---|---|---|
+| Plane jet S | 0.175 | 0.186 | 0.195 | 0.100–0.110 |
+| Round jet S | 0.233 | 0.226 | 0.211 | 0.086–0.102 |
+| Round wake S | 0.145 | diverges | 0.120 | 0.27 (DNS) – 0.68 (disk) |
+| Plane jet P/ε, √k/u_s | 0.735, 0.348 | 0.708, 0.373 | 0.699, 0.381 | 0.79–0.80, 0.29 |
+
+**Fails.** The jets do not move, and the round wake goes the wrong way or diverges.
+
+**Why, on paper.** With stress = a1 k the transport coefficient is ν_t/(√k L) = (a1²/x)(L_ε/L). Going from the plane
+wake to the plane jet the measured L_ε/L rises 1.26× and 1/x falls 0.85×: their product is 1.07, so a constant a1
+predicts the *same* transport coefficient for jet and wake, whereas the measured one is 0.61 of the wake's. The whole
+gap is in a1²: jet 0.238² against wake 0.318², a factor 1.8. Directly from peak values: stress/energy at the peak is
+0.30 (plane wake), 0.27 (plane jet), 0.22 (round jet). **So the "1.35× spread" of a1 in D14 is not small: squared,
+it is the jet–wake anomaly itself.** The algebraic-stress function gets a1 for the wake (0.316) but predicts a
+slightly larger value for jets (0.33), the wrong direction.
+
+**Where the search stands.** Two numbers per flow remain unexplained by anything tried: the dissipation length
+(correlates with production fraction, D15) and the stress/energy ratio (0.19 Couette, 0.22 round jet, 0.24–0.29
+walls and plane jet, 0.30–0.32 wakes). The second is the sharper target: a law for stress/energy that gives those
+values would close the jet–wake gap. Candidates to derive next, on paper: its dependence on the mean-flow
+kinematics that distinguish a jet from a wake at equal production fraction (strain along the stream, i.e. the
+normal-stress production (u² − v²)∂U/∂x, which is large in a still-air jet and negligible in a small-deficit wake).
