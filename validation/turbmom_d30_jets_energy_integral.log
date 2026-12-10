@@ -1,0 +1,9 @@
+case (integrated to eta_max)     half   Ps/e   Pn/e  adv/e    k_pk     a1   v2/k  uv/v2   Lam/T  Lam/y½   C_eff  P/e_pk
+plane jet G&W (0.18)            0.103  0.868 -0.089  0.221  0.0844  0.277  0.438  0.633   1.253   1.450   0.076   1.152
+plane jet G&W (0.15)            0.103  0.846 -0.068  0.222  0.0844  0.277  0.438  0.633   1.343   1.409   0.078   1.119
+round jet HCG LDA (0.25)        0.094  0.739  0.001  0.260  0.0795  0.263  0.510  0.514   0.756   1.170   0.096   0.902
+round jet HCG LDA (0.20)        0.094  0.738  0.001  0.261  0.0795  0.263  0.510  0.514   0.765   1.154   0.098   0.889
+
+columns: half = half-width in eta; Ps, Pn, adv = shear production, normal-stress production and streamwise
+energy-flux loss as fractions of the integrated dissipation; a1, v2/k, uv/v2, C_eff = nu_t/(sqrt(k) Lambda)
+and P/eps (pointwise eps = C_D k^1.5/Lambda) at the stress peak.

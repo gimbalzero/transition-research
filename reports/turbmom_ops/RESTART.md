@@ -295,6 +295,9 @@ from the measured growth rate and k profile alone. Unforced wake Λ/T 0.61, unfo
 0.72, 0.80; forced 0.95, 1.14): the same length in both, so the wake = T / mixing layer = T/√2 switch is not in the
 data, and forcing acts through the length. Stress per energy a1 is 0.31–0.38 in every natural layer while
 ν_t/(√k Λ) varies twofold. K2's wake (0.0534) is two partly cancelling errors (length 1.6× too long, a1 26% low).
-Wake growth rate is ill-conditioned (±5% in a1 or Λ moves S by about 20–25%). Next: the same integral for spatial
-jets (with advection), then a candidate with one free length and stress tied to energy, frozen before any solve.
+Wake growth rate is ill-conditioned (±5% in a1 or Λ moves S by about 20–25%). Part 2 (spatial jets): plane jet Λ/T 1.25–1.34, round jet 0.76. A temporal plane jet and a temporal plane wake are
+the same flow (frame change + reflection), so the 0.060 and 0.0715 simulations are one flow from two initial
+conditions and the 'one natural length' claim is weakened (0.61 and 1.02 for that one flow). Robust: ν_t/(√k T) is
+0.058–0.063 in mixing layers and 0.10–0.13 in wakes and plane jets, which one constant C cannot give. Next test
+for any candidate: the pair (a1, ν_t/(√k T)) at the stress peak per flow, not the ill-conditioned spreading rate.
 Next free result number: 98.

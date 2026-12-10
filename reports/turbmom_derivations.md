@@ -1358,3 +1358,42 @@ length near 0.65–0.7 T for every natural free layer, and to stress tied to ene
 dissipation, rather than a flow-dependent λ. That would remove one switch. It must also keep the jets that K2
 passes, which this entry does not show: the round and plane jets pass with Λ = G T and C_eff = 0.103, and the
 spatial-jet energy integral has to be done first to see what length they actually have.
+
+### D30, part 2: spatial jets, and a correction to item 1
+
+Script: `validation/turbmom_d30_jets_energy_integral.py` (+ `.log`). For a spatial jet the integrated energy
+equation adds the normal-stress production and the streamwise loss of energy flux; everything is still measured.
+
+| Layer | Λ/T | Λ/half-width | a1 | C_eff | ν_t/(√k T) |
+|---|---|---|---|---|---|
+| Plane jet, Gutmark–Wygnanski (hot wire, data end at 1.8 half-widths) | 1.25–1.34 | 1.41–1.45 | 0.28 | 0.077 | 0.097–0.104 |
+| Round jet, Hussein–Capp–George LDA | 0.76 | 1.16 | 0.26 | 0.097 | 0.073 |
+| (part 1) wake unforced / experiment / forced | 0.61 / 0.72 / 0.95 | 0.85 / 1.01 / 1.33 | 0.38 / 0.38 / 0.30 | 0.180 / 0.185 / 0.134 | 0.109 / 0.133 / 0.127 |
+| (part 1) temporal plane jet | 1.02 | | 0.31 | 0.119 | 0.121 |
+| (part 1) mixing layer unforced … strongly forced | 0.68 … 1.14 | | 0.34 … 0.33 | 0.086 … 0.055 | 0.058 … 0.063 |
+
+**A symmetry that was being overlooked.** A temporal plane jet and a temporal plane wake are the same flow: one
+becomes the other under a change of frame and a reflection, which leave the equations unchanged. So van Reeuwijk &
+Holzner's "jet" (S 0.0715, Λ/T 1.02, a1 0.31) and Moser's unforced "wake" (S 0.060, Λ/T 0.61, a1 0.38) are two
+realisations of one flow from different initial conditions. Consequences:
+- The earlier reading "temporal flows have higher stress per energy than spatial jets" (0.30–0.36 against
+  0.26–0.28) was partly this scatter. It is withdrawn as a statement about time against space.
+- Any rule must give the temporal jet and the wake the same number. K2 does (0.0534); the two simulations give
+  0.060 and 0.0715, the experiments 0.072–0.103.
+- **Item 1 above is weakened.** Two unforced simulations of the same flow give Λ/T 0.61 and 1.02. "One natural
+  length near 0.65 T" holds for the Moser wake, the Rogers–Moser mixing layer and the round jet (0.61, 0.68, 0.76),
+  not for the van Reeuwijk–Holzner layer or the spatial plane jet (1.02, 1.25–1.34). What does hold across all
+  rows: where Λ/T is larger, stress per energy is smaller. Extra energy lengthens the energy-based Λ and carries
+  little stress, which is what large two-dimensional motion (rollers, flapping of plane layers) would do.
+- What survives unchanged: the wake = T, mixing layer = T/√2 switch has no support (items 1's first half); forcing
+  acts through the length (item 2); a single coefficient C cannot hold the wake and the mixing layer together,
+  since ν_t/(√k T) is 0.058–0.063 for every mixing layer and 0.10–0.13 for every wake and plane jet (item 3); the
+  growth rate is ill-conditioned (item 5).
+
+**Where this leaves the plane wake.** The unforced limit is not a sharp number in the data (0.060 and 0.0715 for
+the same flow), and experiments sit above both. K2's 0.0534 is 11% below the lowest. The next test that can
+separate ideas is not the spreading rate (ill-conditioned) but the pair (a1, ν_t/(√k T)) at the stress peak, which
+is measured to a few percent in each flow: a candidate must give about 0.11–0.13 in wakes and plane jets, 0.07 in
+the round jet and 0.06 in mixing layers with one constant set. K2 gives 0.103 in the wake and plane jet by
+construction (0.75 C with Λ = T) and, with G, about 0.09 in the round jet; its mixing-layer value comes with
+Result 97.
