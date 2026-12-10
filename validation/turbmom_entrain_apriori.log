@@ -1,0 +1,18 @@
+ZPG boundary layer (Schlatter-Orlu DNS): stress-weighted W_s = int_0^delta99 |tau| dy / tau_max over delta99
+  Re_theta 1000    W_s/delta99 = 0.596
+  Re_theta 2000    W_s/delta99 = 0.603
+  Re_theta 3030    W_s/delta99 = 0.606
+  Re_theta 4060    W_s/delta99 = 0.612
+  mean 0.604; v_E/u_m (Result 52, principle's own march, designated window) = 0.302
+
+Free shear: front xi_f (1% of f), v_E/u_m, W/xi_f, and lambda_E/xi_f implied with beta fixed on the ZPG layer
+(lambda_E/front = 0.118 x [(v_E/u_m)(W/front)]_flow / [(v_E/u_m)(W/delta99)]_BL; Result 52 geometric W: plane jet 0.124,
+ round jet 0.076, wake 0.208 from the model's own solutions)
+flow                                    xi_f  vE/um  Ws/xi_f Wsa/xi_f  lamE/xi_f geo stress (planar) stress (r dr)
+plane jet (G&W, S 0.10; tails extended)  2.71  0.361    0.487    0.599          0.141           0.114         0.114
+round jet (HCG fits, S 0.094)           2.71  0.190    0.466    0.571          0.074           0.057         0.070
+plane wake (W&M, S 0.085)               2.58  1.047    0.538    0.661          0.409           0.364         0.364
+plane wake (MRE unforced, S 0.06)       2.58  0.880    0.538    0.661          0.344           0.306         0.306
+plane wake (MRE forced, S 0.105)        2.58  1.164    0.538    0.661          0.455           0.405         0.405
+
+round/plane ratio of lambda_E/front: geometric 0.53; stress-weighted with the geometry's weighting 0.62 (planar weighting in the round jet 0.50)

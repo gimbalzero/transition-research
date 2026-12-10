@@ -1,0 +1,5 @@
+mixing layer S against grid n (pseudo-time to residual 1e-9; conv = converged, iters)
+r=0.6 Result 60                      n1201: 0.0848 (True)  n2401: 0.0767 (True)  n4801: 0.0725 (True)  n9601: 0.0706 (True)  n19201: 0.0696 (False)
+r=0.6 Result 52 form (geometric W)   n1201: 0.0711 (True)  n2401: 0.0613 (True)  n4801: 0.0562 (True)  n9601: 0.0535 (True)  n19201: 0.0522 (True)
+r=0.0 Result 60                      n4801: 0.0613 (True)  n9601: 0.0595 (True)  n19201: 0.0586 (False)
+r=0.9 Result 60                      n4801: 0.0737 (True)  n9601: 0.0716 (True)  n19201: 0.0705 (False)
