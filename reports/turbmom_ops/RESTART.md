@@ -231,3 +231,10 @@ Couette–Poiseuille; in the to-wall solvers it moves ducts from −0.3..+0.9% t
 artefact of the y+ 60 patch solver. D22–D24 numbers carry a 1.5–2 point solver uncertainty. Next: fix ONE near-wall
 treatment for every flow (ducts, boundary layer, annulus, Couette–Poiseuille) and redo the D22/D24 table in it
 before reading anything at 2%: this is Result 94 (reserved, child running). Next free result number: 95.
+
+**2026-12-10, Result 94: D24 NOT CONFIRMED.** In the single to-wall treatment (`klbl` option `wall="klwidth"`), the
+boundary layer with the mixing layer's length is inside 2% on C_f at 2 of 9 stations; the error drifts 8 points
+over Re_θ 1000–4000 (Re_τ 360–1270), so a low-Reynolds wall-layer effect contaminates the outer-length reading.
+Ducts in that treatment want a = 1.0 with the D7 pair. The boundary-layer/duct length ratio stays near 0.65–0.7.
+Use treatment W for all future wall comparisons. Next: boundary-layer target at higher Reynolds number.
+Next free result number: 95.

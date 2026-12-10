@@ -88,3 +88,4 @@ R84 (outer length with edge fall-off, negative as committed): 63 min wall; scree
 | 91 | 2026-12-10 19:38–19:49 UTC (11 min; compute 1 min, verify+pytest 5 min), child opus/medium, branch research/turbmom-r91 46b6d0c, PARTIAL (1.841 vs pass line 1.83) | | | |
 | 92 | 2026-12-10 19:48–19:59 UTC (10 min; compute 23 s, pytest 4 min), child opus/medium, branch research/turbmom-r92 18b91b8, FAIL | | | |
 | 93 | 2026-12-10 20:16–20:25 UTC (about 11 min; compute 2 min, pytest 2.7 min), child opus/medium, branch research/turbmom-r93 64bdfdb, PARTIAL | | | |
+| 94 | 2026-12-10 20:26–20:38 UTC (about 16 min by the child's count; compute 3 min), child opus/medium, branch research/turbmom-r94 3374345, NOT CONFIRMED | | | |

@@ -983,7 +983,7 @@ hurts it. The remaining boundary-layer error still rises with Reynolds number (3
 **Status.** Supported in ducts on data already used for D7, so it is not a prediction. The blind test is Result 93:
 annulus (per-wall split) and Couette–Poiseuille rows, which this entry has not touched.
 
-## D24. With D23's pair, the boundary layer takes the mixing layer's length (2026-12-10) — SUPPORTED post hoc above Re_θ ≈ 2500; low-Reynolds stations outside 2%
+## D24. With D23's pair, the boundary layer takes the mixing layer's length (2026-12-10) — NOT CONFIRMED in the single wall treatment (Result 94)
 
 **Literature first.** Nothing searched; this is a consistency check between two of our own entries.
 
@@ -1027,3 +1027,16 @@ unequal walls. **Consequences:** (1) D22's "ducts want 0.85–0.95" is uncertain
 its numbers carry the same 1.5–2 point uncertainty; (3) the 2% gate cannot separate rules that differ by less than
 the spread between our own two near-wall treatments. One wall treatment has to be fixed for all flows before any
 further duct or boundary-layer comparison is read at the 2% level.
+
+**D22/D24 outcome (Result 94, same day): D24 NOT CONFIRMED.** With the energy equation taken to the wall in every
+flow (treatment W, now also in the boundary-layer solver; its fully developed limit matches the duct solver to
+0.009%): the boundary layer with (0.707T, 0.707T) gives C_f −9.8 → −1.8% over Re_θ 1007 → 4061, inside 2% at 2 of 9
+stations (5 needed), H +2.9 → −0.8%. D7's pair gives +3.4 → +10.3%, D23's −0.2 → +6.8%. No single factor on T meets
+the criterion (0.80 gives 7 of 9). Ducts in W: the D7 pair wants a = 1.0 (−0.5 to +0.9%), the D23 pair wants 1.2.
+**What survives:** the ratio of the boundary-layer length to the duct length stays near 0.65–0.7 in both wall
+treatments, so the two-group observation of D22 stands as an observation. **What is new:** the boundary-layer C_f
+error drifts by about 8 points from Re_θ 1000 to 4000 in W (3 in the patch treatment). These stations are at
+Re_τ ≈ 360–1270, where the duct errors also drift (channel −4.5% at Re_τ 180, +0.9% at 550). A low-Reynolds-number
+effect of the wall layer is mixed into every boundary-layer number so far; the outer length cannot be read from
+this range alone. Next: a boundary-layer target at higher Reynolds number (Re_θ 6500 DNS or the Re_τ > 2000
+measurements already in `data/bl_hrtf_vallikivi2015`), before any further statement on the outer length.
