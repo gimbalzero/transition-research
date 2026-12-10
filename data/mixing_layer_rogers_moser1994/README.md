@@ -25,3 +25,8 @@ spanwise-coherent rollers, as it does in the plane wake (Moser, Rogers & Ewing 1
 Convention note: this repository's mixing-layer row uses S on [0.06, 0.11]. Compare a prediction with the
 r_omega column only after converting with the same thickness definition. delta_omega/delta_m = 4.8 is this
 DNS's value; an error-function profile gives about 4.44 (paper, section III).
+
+`fig14_normal_stresses.csv` (added in Result 70): u'^2, v'^2, w'^2 / dU^2 against xi from fig. 14 a-c for TBL,
+FTBL, GTBL and the Bell & Mehta symbols (BM, mean of the scatter). Digitised by eye on a calibrated grid at 200 dpi,
+reading error about +-0.0007; the xi origin is uncertain by about +-0.3 (irrelevant for profile integrals). GTBL's
+v'^2 has not decayed at xi = +-5 (0.0035-0.0045).

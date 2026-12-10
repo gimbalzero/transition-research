@@ -35,3 +35,6 @@ Consequence for scoring: a closure with no memory of the generator predicts one 
 data span S = 0.072-0.103 (+-18% about 0.087). This range is consistent with Moser, Rogers & Ewing 1998
 (DNS 0.060 unforced, 0.105 weakly forced; data/plane_wake_moser1998). A fair wake target is this range,
 not one point.
+
+Note (Result 70): the paper gives no per-generator v' or w'. Only u'^2 (g11, figs 7-9) is shown, for three
+generators (solid strip, 70% screen, symmetric airfoil). So phi = v'^2/k cannot be formed per generator.

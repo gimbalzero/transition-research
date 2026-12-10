@@ -26,3 +26,8 @@ Paper's findings used here:
 - Conventional (U0^2) scaling does not collapse the stresses; the growth rate depends on the initial
   condition, through the level of spanwise-coherent (roughly two-dimensional) large-scale structure.
 - Experimental growth rates fall between the unforced and weakly forced simulations.
+
+`fig5_normal_stresses.csv` (added in Result 70): u'^2, v'^2, w'^2 / U0^2 against y/b from fig. 5 a-c for the
+unforced DNS (unf), the weakly forced DNS (wf) and the Weygandt & Mehta symbols (wm, mean of the scatter).
+Digitised by eye on a calibrated grid at 200 dpi (axis frames: y/b 0-1.5; 0-0.20, 0-0.20, 0-0.10), reading error
+about +-0.003. The strongly forced curves leave the axes and are not digitised.
