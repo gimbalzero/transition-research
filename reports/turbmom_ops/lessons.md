@@ -48,3 +48,9 @@ Each lesson: evidence, then the change made. The parent updates this after every
 17. **The closed-form screen predicted the full solve to 3-4 digits** (Result 63). Change: for closed-form-screenable
     rules, a screen plus a 2-grid similarity check is the full result when the screen fails. No scorecard, no
     extra rows. Active work for such a result is about 1 h. The stall cost (179 min) was nearly 3x the work.
+18. **Data-first, screen-first results are fast** (Result 64: 20 min total, no stall, decisive). Prefer this format
+    whenever a hypothesis can be tested on data before building a solver.
+19. **verify_logs wiped uncommitted edits** (`git checkout -- validation/`). Fixed: the tool now restores only the files
+    the script rewrote during the run.
+20. **The findings file conflicts like the plan index did** (Results 62 and 64 each appended a bullet). Change:
+    sessions put "Findings bullet: ..." at the top of RNN.md, and the parent adds it.

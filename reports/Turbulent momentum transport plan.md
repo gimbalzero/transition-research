@@ -151,6 +151,7 @@ Each result lives in its own file under `reports/turbmom_results/` (`RNN.md`). N
 - [Result 61: Result 52 with both levers (axis factor at the production site, geometric W); scorecard 51/73 (best), round jet marginal 0.086, m18n +14%; blind tests: round-jet ν_t shape, mixing-layer r_m and the axisymmetric wake (S 0.052 vs 0.27–0.68) fail (mixed, negative)](turbmom_results/R61.md)
 - [Result 62: the axisymmetric wake as a blind discriminator; every transported closure as published (R41 H-σ, R50, R53, R54, k–ω 2006, SA) fails: round-wake S 0.038–0.17 vs 0.27–0.68, round/plane wake 0.55–1.38 vs 2.6–9.4 (negative)](turbmom_results/R62.md)
 - [Result 63: a bounded (region-uniform) ν_t in front-owned regions; screened and confirmed negative: plane jet 0.30, wake 0.24, mixing layer 0.28, round jet 0.068, round/plane 0.22; the zeros of Result 61's length were carrying the free-shear amplitude (negative)](turbmom_results/R63.md)
+- [Result 64: is the round wake freely decaying turbulence? Data-first k budget. Partly: the disk wake is 87-91% decay-fed (P/eps 0.09-0.13), but its dissipation length is shorter, not longer (0.59-0.86 r_1/2); the near-free-decay state amplifies any closure constant into S by eps/P = 3.5-9.4, so the rate needs the inlet intensity ratio u'/u0 as an input; the single carried-length screen fails (jets 2x, wake/jet 0.44) (hypothesis partly refuted)](turbmom_results/R64.md)
 
 ## Next steps
 

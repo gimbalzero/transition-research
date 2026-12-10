@@ -55,8 +55,8 @@ Run `date -u` at every phase boundary and keep the times for the run report.
 9. **Verify.** `python3 tools/verify_logs.py validation/<your scripts>` and `python3 -m pytest -q` must both
    pass.
 10. **Write-up.** RNN.md: Question, Data, Rule (as committed), Results, Diagnosis, Verdict (met/missed per
-   criterion). Put `Index line: ...` at the top. Do not edit the plan index; the parent adds it. Add one findings
-   bullet only if the synthesis changes. End with "## Run report" from `reports/turbmom_ops/run_report_template.md`
+   criterion). Put `Index line: ...` and, if the synthesis changes, `Findings bullet: ...` at the top. Do not edit the
+   plan index or the findings file; the parent adds both at merge. End with "## Run report" from `reports/turbmom_ops/run_report_template.md`
    (measured minutes per phase, hiccups and their cost, speed-ups).
 11. **Report.** Push to your branch, never main. send_message to the parent: verdict, key numbers, commit hash,
     and a 3-line timing summary.

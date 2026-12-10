@@ -1,0 +1,20 @@
+# Johansson & George (thesis Paper 8, fig 13; = Paper 5 fig 6): u'/Uo vs r/delta*, collapsed profiles x/D 30-150
+# (x/theta 110-552). Read by eye from the 300 dpi render (about +-0.03). right = r>0 side, left = r<0 side,
+# mean = symmetrised value used. The right side reads higher (one probe; paper section 7).
+# r_over_dstar, right, left, mean
+0.00,0.92,0.92,0.92
+0.25,0.95,0.95,0.95
+0.50,1.00,1.02,1.01
+0.75,1.08,1.05,1.07
+1.00,1.12,1.09,1.10
+1.25,1.12,1.07,1.10
+1.50,1.03,0.95,0.99
+1.75,0.90,0.79,0.84
+2.00,0.69,0.54,0.62
+2.25,0.51,0.39,0.45
+2.50,0.33,0.22,0.27
+2.75,0.17,0.13,0.15
+3.00,0.10,0.08,0.09
+3.50,0.05,0.05,0.05
+4.00,0.03,0.03,0.03
+5.00,0.02,0.02,0.02
