@@ -90,3 +90,61 @@ def test_r61_model_and_round_wake_identity():
     a = unify.symmetric("plane_wake", 0.3906, **kw)
     b = unify.symmetric("round_wake", 0.3906, q=0.0, **kw)
     assert b["S"] == pytest.approx(a["S"], rel=1e-12)
+
+
+# ---- row cache, mixing-layer convergence option, unconverged-solve report (infrastructure, 2026-12-10)
+def test_relevant_options_axis_only_axisymmetric():
+    m = SC.resolve("r61"); m2 = dict(m, axis="none")
+    for kind, case in (("sim", "plane_jet"), ("sim", "plane_wake"), ("parallel", "channel550"), ("zpg", None),
+                       ("apg", "b1n"), ("mix", 0.6), ("walljet", None), ("kkh", "CP1")):
+        assert SC.row_key(m, kind, case, SC.FULL) == SC.row_key(m2, kind, case, SC.FULL), (kind, case)
+    assert SC.row_key(m, "sim", "round_jet", SC.FULL) != SC.row_key(m2, "sim", "round_jet", SC.FULL)
+    assert SC.row_key(m, "sim", "plane_jet", SC.FULL) != SC.row_key(dict(m, beta=0.4), "sim", "plane_jet", SC.FULL)
+    # Result 60 vs 61 share the parallel rows (only r60 acts there)
+    assert SC.row_key(SC.resolve("r60"), "parallel", "pipe496", SC.FULL) == SC.row_key(m, "parallel", "pipe496", SC.FULL)
+    assert SC.row_key(_const, "parallel", "pipe496", SC.FULL) is None          # callables are never cached
+    # cfg entries a job does not read do not change its key; ones it reads do
+    assert SC.row_key(m, "zpg", None, SC.FULL) == SC.row_key(m, "zpg", None, dict(SC.FULL, mix_n=4801, par=()))
+    assert SC.row_key(m, "zpg", None, SC.FULL) != SC.row_key(m, "zpg", None, dict(SC.FULL, zpg_dx=0.01))
+
+
+def test_code_fingerprint_follows_imports(monkeypatch):
+    assert "principle" in SC._module_closure(("unify",)) and "sigma" not in SC._module_closure(("unify",))
+    a = SC.code_fingerprint("r52", "sim")
+    real = SC._hash_file
+    monkeypatch.setattr(SC, "_hash_file", lambda p: "changed" if p.name == "unify.py" else real(p))
+    assert SC.code_fingerprint("r52", "sim") != a                    # unify.py edited: similarity rows re-run
+    assert SC.code_fingerprint("r52", "kkh") == SC.code_fingerprint("r52", "kkh")
+
+
+def test_row_cache_reuse_and_bypass(tmp_path, monkeypatch):
+    cfg = dict(ONLY, par=("channel550",))
+    p = tmp_path / "rows.json"
+    a = SC.score("principle", "fast", cfg=cfg, processes=1, row_cache=p)
+    assert SC.LAST_RUN["run"] == 1 and SC.LAST_RUN["reused"] == 0 and p.exists()
+    b = SC.score("principle", "fast", cfg=cfg, processes=1, row_cache=p)
+    assert SC.LAST_RUN["run"] == 0 and SC.LAST_RUN["reused"] == 1
+    assert a["values"] == b["values"] and b["raw"]["parallel|channel550"]["_cached"]
+    SC.score("principle", "fast", cfg=cfg, processes=1)                 # opt-in: no row_cache, no reuse
+    assert SC.LAST_RUN["run"] == 1
+    monkeypatch.setenv("UNIFY_FRESH", "1")
+    SC.score("principle", "fast", cfg=cfg, processes=1, row_cache=p)   # verify_logs: always solve
+    assert SC.LAST_RUN["run"] == 1 and SC.LAST_RUN["row_cache"] is None
+
+
+def test_mix_conv_richardson_and_jobs():
+    J = SC.jobs(dict(SC.FULL, **SC.MIX_CONV))
+    assert [j for j in J if j[0] == "mix"] == [] and ("mixn", (0.6, 4801)) in J and ("mixn", (0.0, 2401)) in J
+    assert SC.MODES["full"] is SC.FULL and "mix_conv" not in SC.FULL               # published table unchanged
+    qs = [dict(S=0.0613, n=2401, p=1, conv=True), dict(S=0.0562, n=4801, p=1, conv=True)]
+    x = SC.richardson(qs)
+    assert x["S"] == pytest.approx(2 * 0.0562 - 0.0613) and x["spread"] == pytest.approx(0.0562 / 0.0613 - 1)
+    V = SC.values({("mixn", (0.6, 2401)): qs[0], ("mixn", (0.6, 4801)): qs[1]})
+    assert V["S:mix0.6"][0] == pytest.approx(0.0511)
+
+
+def test_unconverged_report():
+    r = SC._result("x", "fast", {}, {("sim", "plane_wake"): dict(S=0.0663, conv=False, S_min=0.0660, S_max=0.0666, n_last=10),
+                                     ("sim", "plane_jet"): dict(S=0.105, conv=True)})
+    L = SC.unconverged(r)
+    assert len(L) == 1 and "sim|plane_wake" in L[0] and "0.06600 to 0.06660" in L[0]
