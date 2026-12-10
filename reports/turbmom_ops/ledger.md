@@ -33,3 +33,8 @@ write-up 5), pytest 3.4 min in the background, no stalls or rework. Screen-only 
 R66 (v'^2 as the missing state, data-first, negative): about 10 min wall (orient+rule 3, compute+convergence 2,
 write-up+verify 5), pytest 4.3 min in the background, no stalls. Suggested: a shared data-profiles loader
 (R64-R66 each rewrote parts) and parabolic location of flat maxima by default.
+
+R62 (transported closures on the round wake, negative): about 130 min active (orientation, code and rule ~45;
+compute 30 + 11 on 4 CPUs; verify ~43; write-up ~15), about 480 min waiting (usage limit 03:43-06:30, then an
+account-wide stall 07:28-12:43 that also paused R67, R68, the infra session and the parent). Suggested: screen any
+new closure on the marched round/plane wake first (seconds per closure) and make it a scorecard row.
