@@ -1,0 +1,113 @@
+Result 65: state-dependent C_mu = a1^2 eps/P, closed-form integral screen with measured shapes
+(rule committed in R65.md, d8bb17f)
+
+== Step 1: a priori structure parameter a1 = -uv/k per flow (k/u'^2 = 1.25 for the round wake) ==
+flow              core med   pk/pk  integral   P/eps  Rodi a1(P/eps)  C_mu proxy
+round wake disk      0.224   0.242     0.244   0.107           0.173       0.559
+                 check: sqrt(proxy x P/eps) = 0.244
+round wake DNS       0.295   0.318     0.321   0.285           0.250       0.361
+                 check: sqrt(proxy x P/eps) = 0.321
+plane wake           0.362   0.301     0.315   0.675           0.316       0.147
+                 check: sqrt(proxy x P/eps) = 0.315
+plane jet            0.263   0.277     0.237   0.797           0.326       0.071
+                 check: sqrt(proxy x P/eps) = 0.237
+round jet            0.261   0.241     0.253   0.739           0.322       0.087
+                 check: sqrt(proxy x P/eps) = 0.253
+spread max/min of a1 (core): 1.61  (quick-screen bound 1.2)
+spread max/min of a1 (peak): 1.32  (quick-screen bound 1.2)
+spread max/min of a1 (integral): 1.35  (quick-screen bound 1.2)
+Rodi a1(measured P/eps) / integral a1: round wake disk 0.71, round wake DNS 0.78, plane wake 1.00, plane jet 1.37, round jet 1.27  (max deviation 37%)
+k/u'^2 bracket (round wake integral a1):
+  k/u'^2 = 1.0: round wake disk 0.305, round wake DNS 0.401
+  k/u'^2 = 1.5: round wake disk 0.204, round wake DNS 0.267
+
+== Step 2: closed-form screen, plane-wake calibration (K = g^2/(Pi^2 a^ b^ C^2); states: a1(x)^2 = K x(1-x)) ==
+  hats round wake disk  q 1.2298 m^ 0.6820 a^ 11.7265 b^ 2.1188 g^ 4.8781 Pi 1.8373
+  hats round wake DNS   q 0.6736 m^ 0.6820 a^ 11.7265 b^ 2.1188 g^ 4.8781 Pi 1.8373
+  hats plane wake       q 0.3814 m^ 0.8478 a^ 1.2426 b^ 0.3763 g^ 1.0963 Pi 1.8537
+  hats plane jet        q 0.2908 m^ 0.3370 a^ 0.4735 b^ 0.1575 g^ 1.3173 Pi 4.9811
+  hats round jet        q 0.2945 m^ 0.3791 a^ 3.1830 b^ 0.7815 g^ 5.4376 Pi 4.2840
+[n4001/400] form A C = 1.1563 (x0.9), a1 = 0.3152
+    round wake disk  roots: NONE (no self-similar state)
+                     q input 1.230: P/eps 0.236 a1 0.315 S 0.8758 (measured 0.679)
+    round wake DNS   roots: NONE (no self-similar state)
+                     q input 0.674: P/eps 0.432 a1 0.315 S 0.2627 (measured 0.267)
+    plane wake       roots: x 0.231 a1 0.315 q 1.005 S 0.5895; x 0.769 a1 0.315 q 0.301 S 0.0531
+    plane jet        roots: x 0.171 a1 0.315 q 1.271 S 2.5348; x 0.829 a1 0.315 q 0.262 S 0.1076
+    round jet        roots: x 0.288 a1 0.315 q 0.779 S 0.8195; x 0.712 a1 0.315 q 0.315 S 0.1341
+    plane wake S 0.0531; plane jet S 0.1076; round jet S 0.1341; wake/plane jet 0.493; round/plane (q input) disk 16.49 DNS 4.95
+[n4001/400] form A C = 1.2848 (x1.0), a1 = 0.3152
+    round wake disk  roots: NONE (no self-similar state)
+                     q input 1.230: P/eps 0.263 a1 0.315 S 0.8758 (measured 0.679)
+    round wake DNS   roots: NONE (no self-similar state)
+                     q input 0.674: P/eps 0.480 a1 0.315 S 0.2627 (measured 0.267)
+    plane wake       roots: x 0.325 a1 0.315 q 0.794 S 0.3683; x 0.675 a1 0.315 q 0.381 S 0.0850
+    plane jet        roots: x 0.226 a1 0.315 q 1.068 S 1.7895; x 0.774 a1 0.315 q 0.312 S 0.1524
+    round jet        roots: NONE (no self-similar state)
+    plane wake S 0.0850; plane jet S 0.1524; round jet S nan; wake/plane jet 0.558; round/plane (q input) disk 10.30 DNS 3.09
+[n4001/400] form A C = 1.4133 (x1.1), a1 = 0.3152
+    round wake disk  roots: NONE (no self-similar state)
+                     q input 1.230: P/eps 0.289 a1 0.315 S 0.8758 (measured 0.679)
+    round wake DNS   roots: NONE (no self-similar state)
+                     q input 0.674: P/eps 0.528 a1 0.315 S 0.2627 (measured 0.267)
+    plane wake       roots: NONE (no self-similar state)
+    plane jet        roots: x 0.304 a1 0.315 q 0.873 S 1.1954; x 0.696 a1 0.315 q 0.381 S 0.2282
+    round jet        roots: NONE (no self-similar state)
+    plane wake S nan; plane jet S 0.2282; round jet S nan; wake/plane jet nan; round/plane (q input) disk nan DNS nan
+[n4001/400] form B C = 1.1534 (x0.9)
+    round wake disk  roots: NONE (no self-similar state)
+                     q input 1.230: P/eps 0.148 a1 0.197 S 0.5487 (measured 0.679)
+    round wake DNS   roots: NONE (no self-similar state)
+                     q input 0.674: P/eps 0.371 a1 0.272 S 0.2265 (measured 0.267)
+    plane wake       roots: x 0.754 a1 0.323 q 0.314 S 0.0591
+    plane jet        roots: x 0.813 a1 0.328 q 0.277 S 0.1251
+    round jet        roots: x 0.704 a1 0.319 q 0.321 S 0.1409
+    plane wake S 0.0591; plane jet S 0.1251; round jet S 0.1409; wake/plane jet 0.473; round/plane (q input) disk 9.28 DNS 3.83
+[n4001/400] form B C = 1.2816 (x1.0)
+    round wake disk  roots: NONE (no self-similar state)
+                     q input 1.230: P/eps 0.175 a1 0.211 S 0.5863 (measured 0.679)
+    round wake DNS   roots: NONE (no self-similar state)
+                     q input 0.674: P/eps 0.430 a1 0.283 S 0.2361 (measured 0.267)
+    plane wake       roots: x 0.676 a1 0.316 q 0.381 S 0.0850
+    plane jet        roots: x 0.759 a1 0.323 q 0.325 S 0.1705
+    round jet        roots: x 0.600 a1 0.308 q 0.405 S 0.2160
+    plane wake S 0.0850; plane jet S 0.1705; round jet S 0.2160; wake/plane jet 0.499; round/plane (q input) disk 6.90 DNS 2.78
+[n4001/400] form B C = 1.4097 (x1.1)
+    round wake disk  roots: NONE (no self-similar state)
+                     q input 1.230: P/eps 0.204 a1 0.223 S 0.6202 (measured 0.679)
+    round wake DNS   roots: NONE (no self-similar state)
+                     q input 0.674: P/eps 0.489 a1 0.293 S 0.2443 (measured 0.267)
+    plane wake       roots: x 0.568 a1 0.304 q 0.480 S 0.1297
+    plane jet        roots: x 0.691 a1 0.317 q 0.385 S 0.2349
+    round jet        roots: x 0.033 a1 0.101 q 2.703 S 3.1692; x 0.424 a1 0.282 q 0.577 S 0.4026
+    plane wake S 0.1297; plane jet S 0.2349; round jet S 0.4026; wake/plane jet 0.552; round/plane (q input) disk 4.78 DNS 1.88
+calibration: form A a1 = 0.3152, C = 1.2848; form B C = 1.2816
+Form B: K needed per flow vs K delivered with C_B (state exists iff max_x a1(x)^2/(x(1-x)) ... see roots)
+  round wake disk  K(C_B) = 0.1727; K(C_A) = 0.1719; form A needs K >= 4 a1^2 = 0.3973
+  round wake DNS   K(C_B) = 0.1727; K(C_A) = 0.1719; form A needs K >= 4 a1^2 = 0.3973
+  plane wake       K(C_B) = 0.4554; K(C_A) = 0.4531; form A needs K >= 4 a1^2 = 0.3973
+  plane jet        K(C_B) = 0.5709; K(C_A) = 0.5680; form A needs K >= 4 a1^2 = 0.3973
+  round jet        K(C_B) = 0.3943; K(C_A) = 0.3923; form A needs K >= 4 a1^2 = 0.3973
+
+== k/u'^2 bracket on the round-wake q-input rows (central constants) ==
+  k/u'^2 1.0 form A: round/plane disk 8.24 DNS 2.47; S disk 0.701 DNS 0.210
+  k/u'^2 1.0 form B: round/plane disk 5.89 DNS 2.31; S disk 0.501 DNS 0.196
+  k/u'^2 1.5 form A: round/plane disk 12.36 DNS 3.71; S disk 1.051 DNS 0.315
+  k/u'^2 1.5 form B: round/plane disk 7.82 DNS 3.22; S disk 0.665 DNS 0.273
+
+== Resolution check: wake grid 4001 -> 2001, jet grid 400 -> 800 ==
+  form A C x1.0 wj       0.5576 / 0.5599
+  form A C x1.0 rp_disk  10.3036 / 10.3001
+  form A C x1.0 rp_dns   3.0911 / 3.0901
+  form A C x1.0 Spj      0.1524 / 0.1518
+  form A C x1.0 Srj      nan / nan
+  form B C x1.0 wj       0.4987 / 0.5005
+  form B C x1.0 rp_disk  6.8978 / 6.8943
+  form B C x1.0 rp_dns   2.7773 / 2.7761
+  form B C x1.0 Spj      0.1705 / 0.1698
+  form B C x1.0 Srj      0.2160 / 0.2160
+largest relative change of the screened quantities: 0.53% (criterion 2%)
+
+== Decisive criterion (plane-wake calibration, central C, q input for the round wake) ==
+form A: (1) wake/plane jet 0.558 in 0.55-1.05: True; (2) round/plane disk 10.30, DNS 3.09 in 2.6-9.4: False; (3) plane-jet root exists: True -> FAIL
+form B: (1) wake/plane jet 0.499 in 0.55-1.05: False; (2) round/plane disk 6.90, DNS 2.78 in 2.6-9.4: True; (3) plane-jet root exists: True -> FAIL
