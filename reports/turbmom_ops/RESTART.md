@@ -151,6 +151,8 @@ survivor; at most 2-3 child sessions at once.
 
 **D11 (2026-12-10): map of what is ruled out.** Intermittency is not the cause of the BL plateau (reached where gamma ~1). W collapses channel/pipe/open channel; stress-gradient length l_g = tau_w/max|dtau/dy| collapses channel/open channel/BL and explains Couette, but not the pipe, and is ill-posed forward (runaway). Needed: a well-posed integral measure of momentum removal equal to h/2 (linear stress), R/3 (pipe), ~0.36 d99 (ZPG), infinite (Couette).
 
+**D12 (2026-12-10): partial.** l_s = int(tau s)dA / int(s^2)dA, s = |div tau|: exactly h/2 (channel), R/3 (pipe), unbounded (Couette); ZPG forward C_f -5.1..+6.8% (W: +6.6..+11.4%), converged when evaluated beyond y+ 100 (full-domain evaluation is grid-unstable). Wake half gives 0.34 W: cannot replace W in free shear. Owner (2026-12-10): no stop rule, keep going.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about

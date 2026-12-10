@@ -418,3 +418,44 @@ boundary-layer value was found; searches returned descriptions and fitted profil
 stress content. To be usable it must be an integral (well-posed) measure that equals h/2 for a linear stress
 profile, R/3 in a pipe, about 0.36 δ99 in a flat-plate layer, and is unbounded in Couette. The first moment of the
 stress gradient does not do it (integration by parts gives W back). No such measure has been derived yet.
+
+## D12. A well-posed momentum-removal width (2026-12-10) — PARTIAL: exact in ducts and Couette, halves the boundary-layer error, fails the wake
+
+**Literature first.** No source found for this measure. (Background as in D11.)
+
+**Derivation.** D11 asked for an integral measure of where momentum is removed that equals h/2 for a linear stress,
+R/3 in a pipe and is unbounded in Couette. Weight the local decay length of the stress, τ/s (s = |force per unit
+volume| = |∇·τ|), by s²:
+
+  **l_s = ∫ τ s dA / ∫ s² dA.**
+
+- Any duct with a uniform driving force: s is constant, so l_s = ∫τ dA/(s·A) = ∫τ dA/(τ_wall·perimeter) = W exactly.
+  Channel h/2, pipe R/3 (D5, D7 unchanged).
+- Couette: s = 0 everywhere, l_s unbounded: no cap, as the DNS shows (D5).
+- Planar layer, stress falling from its peak: ∫τ s dy = τ_peak²/2 exactly, so l_s = τ_peak²/(2∫(dτ/dy)² dy):
+  short where the stress falls steeply, and regions of constant stress add nothing.
+
+**A-priori** (`validation/turbmom_d12_sink_width_apriori.py`): flat-plate DNS, Re_τ 250–1270: l_s = 0.49 δ99 =
+0.80 W (DNS-implied flat length 0.32 δ99; D7's W is 0.62). Mixing-layer half (Gaussian stress): 0.90 of the one-sided
+W. **Wake or jet half: 0.34 of W**, because the stress there rises from zero at the centre before it falls; using
+l_s in the wake would break the calibration that fixes C. So as written the measure cannot serve free shear.
+
+**Forward, ZPG boundary layer** (`validation/turbmom_d12_sink_width_forward.py`, Result 88 solver, D7 constants,
+l_s taken beyond y+ 100; grids 640 and 960 agree within 0.3 point, steps 0.02/0.01 identical):
+
+| Outer length | C_f error, Re_θ 1007 → 4061 | H error |
+|---|---|---|
+| W (Result 88) | +6.6 → +11.4% | −3.1 → −5.4% |
+| l_s (this entry) | −5.1 → +6.8% | +2.2 → −3.5% |
+| W/2 (D10) | −10.5 → −6.2% | +4.8 → +1.9% |
+
+The cap settles at 0.47–0.49 δ99 from Re_θ 3000 on, as the DNS value predicts; below that it is still rising, so
+the low stations are not settled (the y+ 100 cut-off is a large fraction of the layer there). At the high end the
+drag error is +6.8% against +11.4% for W: better, **not a pass** (criterion 3%).
+Numerical note: evaluating ∫(dτ/dy)² through the near-wall interface is grid-unstable (the 640 grid ran away to a
+cap of 0.03 δ99; the 320 grid did not and gave a misleading +1 to +4%). Only the outer-region evaluation is reported.
+
+**Status.** One formula now gives the right outer length in channel, pipe, open channel and Couette with no
+constant and reduces the boundary-layer miss from 11% to 7%. Still open: the boundary layer wants about 0.35–0.40
+δ99 (l_s gives 0.49), and the wake needs W, not l_s. The two failures point the same way: l_s counts only the
+falling side of the stress and treats a free edge like a centreline.

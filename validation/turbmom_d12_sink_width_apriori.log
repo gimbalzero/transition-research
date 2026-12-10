@@ -1,0 +1,13 @@
+analytic: channel h/2, pipe R/3, Couette infinite
+BL Re_tau   252: W 0.580  l_s 0.488 (outer y>0.1d only: 0.465)  l_s/W 0.84   DNS flat L_k 0.31-0.33
+BL Re_tau   360: W 0.602  l_s 0.485 (outer y>0.1d only: 0.460)  l_s/W 0.81   DNS flat L_k 0.31-0.33
+BL Re_tau   493: W 0.607  l_s 0.486 (outer y>0.1d only: 0.461)  l_s/W 0.80   DNS flat L_k 0.31-0.33
+BL Re_tau   671: W 0.609  l_s 0.489 (outer y>0.1d only: 0.463)  l_s/W 0.80   DNS flat L_k 0.31-0.33
+BL Re_tau   831: W 0.611  l_s 0.487 (outer y>0.1d only: 0.463)  l_s/W 0.80   DNS flat L_k 0.31-0.33
+BL Re_tau   975: W 0.612  l_s 0.492 (outer y>0.1d only: 0.467)  l_s/W 0.80   DNS flat L_k 0.31-0.33
+BL Re_tau  1043: W 0.615  l_s 0.489 (outer y>0.1d only: 0.466)  l_s/W 0.80   DNS flat L_k 0.31-0.33
+BL Re_tau  1146: W 0.618  l_s 0.490 (outer y>0.1d only: 0.468)  l_s/W 0.79   DNS flat L_k 0.31-0.33
+BL Re_tau  1245: W 0.617  l_s 0.495 (outer y>0.1d only: 0.466)  l_s/W 0.80   DNS flat L_k 0.31-0.33
+BL Re_tau  1270: W 0.618  l_s 0.494 (outer y>0.1d only: 0.468)  l_s/W 0.80   DNS flat L_k 0.31-0.33
+plane wake/jet half (tau ~ x exp(-x^2/2)): W 1.649 sigma, l_s 0.553 sigma, l_s/W 0.336
+mixing layer half (tau ~ exp(-x^2/2)): W 1.253 sigma, l_s 1.128 sigma, l_s/W 0.900
