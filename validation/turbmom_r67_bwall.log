@@ -1,0 +1,239 @@
+Result 67: B = -uv/v'^2 in wall flows: f(y/delta) vs f(tau_hat) (rule committed in R67.md, b87bc0b)
+Region: y+ >= 50 and -uv >= 0.15 max(-uv). Tolerance +-10%. Free-shear B range (0.44, 0.55)
+  APG b1n: station x = 2002, beta = 0.88, Re_theta = 2978
+  APG b2n: station x = 2002, beta = 1.86, Re_theta = 3531
+  APG m13n: station x = 2002, beta = 0.95, Re_theta = 3129
+  APG m16n: station x = 2002, beta = 1.91, Re_theta = 3649
+  APG m18n: station x = 2002, beta = 3.05, Re_theta = 4042
+
+Data check, max over region of v'^2/u'^2-like ratio vv/uu is not available for all; APG vv/uu at x~2000:
+  b1n: max(vv)/max(uu) = 0.31
+  b2n: max(vv)/max(uu) = 10.86
+  m13n: max(vv)/max(uu) = 0.33
+  m16n: max(vv)/max(uu) = 0.45
+  m18n: max(vv)/max(uu) = 0.47
+
+== B(y) profiles (median per y/delta bin over the region; stride 1): y/delta bin  B  tau_hat  n ==
+-- channel Re2000
+   0.00-0.05  B 0.773  tau_hat 0.963  n 16
+   0.05-0.10  B 0.744  tau_hat 0.925  n 24
+   0.10-0.15  B 0.736  tau_hat 0.875  n 20
+   0.15-0.20  B 0.728  tau_hat 0.826  n 18
+   0.20-0.30  B 0.713  tau_hat 0.751  n 33
+   0.30-0.40  B 0.690  tau_hat 0.651  n 29
+   0.40-0.50  B 0.661  tau_hat 0.550  n 28
+   0.50-0.60  B 0.622  tau_hat 0.449  n 25
+   0.60-0.70  B 0.560  tau_hat 0.350  n 25
+   0.70-0.80  B 0.460  tau_hat 0.251  n 23
+   0.80-0.90  B 0.345  tau_hat 0.171  n 14
+-- channel Re950
+   0.05-0.10  B 0.780  tau_hat 0.924  n 15
+   0.10-0.15  B 0.747  tau_hat 0.876  n 12
+   0.15-0.20  B 0.739  tau_hat 0.827  n 11
+   0.20-0.30  B 0.728  tau_hat 0.752  n 19
+   0.30-0.40  B 0.711  tau_hat 0.649  n 16
+   0.40-0.50  B 0.689  tau_hat 0.551  n 14
+   0.50-0.60  B 0.654  tau_hat 0.451  n 14
+   0.60-0.70  B 0.595  tau_hat 0.350  n 13
+   0.70-0.80  B 0.497  tau_hat 0.250  n 13
+   0.80-0.90  B 0.369  tau_hat 0.166  n 8
+-- channel Re4200
+   0.00-0.05  B 0.752  tau_hat 0.972  n 42
+   0.05-0.10  B 0.753  tau_hat 0.935  n 40
+   0.10-0.15  B 0.744  tau_hat 0.881  n 34
+   0.15-0.20  B 0.729  tau_hat 0.829  n 31
+   0.20-0.30  B 0.703  tau_hat 0.753  n 56
+   0.30-0.40  B 0.673  tau_hat 0.652  n 51
+   0.40-0.50  B 0.639  tau_hat 0.552  n 47
+   0.50-0.60  B 0.599  tau_hat 0.452  n 46
+   0.60-0.70  B 0.539  tau_hat 0.351  n 43
+   0.70-0.80  B 0.444  tau_hat 0.252  n 41
+   0.80-0.90  B 0.334  tau_hat 0.173  n 23
+-- Couette Re986
+   0.05-0.10  B 0.791  tau_hat 0.999  n 27
+   0.10-0.15  B 0.767  tau_hat 0.999  n 18
+   0.15-0.20  B 0.772  tau_hat 0.999  n 14
+   0.20-0.30  B 0.786  tau_hat 0.999  n 22
+   0.30-0.40  B 0.802  tau_hat 0.999  n 17
+   0.40-0.50  B 0.813  tau_hat 0.999  n 15
+   0.50-0.60  B 0.816  tau_hat 0.999  n 14
+   0.60-0.70  B 0.814  tau_hat 1.000  n 12
+   0.70-0.80  B 0.809  tau_hat 1.000  n 12
+   0.80-0.90  B 0.803  tau_hat 1.000  n 12
+   0.90-1.00  B 0.800  tau_hat 1.000  n 11
+-- Couette Re2000
+   0.00-0.05  B 0.774  tau_hat 1.001  n 16
+   0.05-0.10  B 0.750  tau_hat 1.001  n 24
+   0.10-0.15  B 0.751  tau_hat 1.002  n 20
+   0.15-0.20  B 0.752  tau_hat 1.003  n 18
+   0.20-0.30  B 0.754  tau_hat 1.004  n 33
+   0.30-0.40  B 0.755  tau_hat 1.005  n 29
+   0.40-0.50  B 0.751  tau_hat 1.005  n 28
+   0.50-0.60  B 0.745  tau_hat 1.006  n 25
+   0.60-0.70  B 0.737  tau_hat 1.006  n 25
+   0.70-0.80  B 0.730  tau_hat 1.007  n 23
+   0.80-0.90  B 0.725  tau_hat 1.007  n 23
+   0.90-1.00  B 0.723  tau_hat 1.007  n 22
+   1.00-1.20  B 0.722  tau_hat 1.007  n 1
+-- pipe Re2000
+   0.00-0.05  B 0.772  tau_hat 0.963  n 10
+   0.05-0.10  B 0.732  tau_hat 0.927  n 16
+   0.10-0.15  B 0.712  tau_hat 0.875  n 14
+   0.15-0.20  B 0.695  tau_hat 0.825  n 12
+   0.20-0.30  B 0.670  tau_hat 0.750  n 24
+   0.30-0.40  B 0.639  tau_hat 0.651  n 21
+   0.40-0.50  B 0.604  tau_hat 0.552  n 21
+   0.50-0.60  B 0.559  tau_hat 0.451  n 20
+   0.60-0.70  B 0.499  tau_hat 0.351  n 19
+   0.70-0.80  B 0.408  tau_hat 0.251  n 19
+   0.80-0.90  B 0.305  tau_hat 0.170  n 11
+-- ZPG Reth2000
+   0.05-0.10  B 0.778  tau_hat 0.974  n 6
+   0.10-0.15  B 0.726  tau_hat 0.958  n 10
+   0.15-0.20  B 0.708  tau_hat 0.936  n 8
+   0.20-0.30  B 0.700  tau_hat 0.895  n 14
+   0.30-0.40  B 0.688  tau_hat 0.812  n 12
+   0.40-0.50  B 0.676  tau_hat 0.709  n 11
+   0.50-0.60  B 0.672  tau_hat 0.594  n 10
+   0.60-0.70  B 0.663  tau_hat 0.467  n 9
+   0.70-0.80  B 0.631  tau_hat 0.337  n 8
+   0.80-0.90  B 0.561  tau_hat 0.210  n 8
+-- ZPG Reth4060
+   0.00-0.05  B 0.792  tau_hat 0.989  n 5
+   0.05-0.10  B 0.729  tau_hat 0.978  n 18
+   0.10-0.15  B 0.702  tau_hat 0.957  n 15
+   0.15-0.20  B 0.690  tau_hat 0.934  n 12
+   0.20-0.30  B 0.679  tau_hat 0.895  n 21
+   0.30-0.40  B 0.667  tau_hat 0.815  n 18
+   0.40-0.50  B 0.658  tau_hat 0.720  n 16
+   0.50-0.60  B 0.655  tau_hat 0.609  n 15
+   0.60-0.70  B 0.640  tau_hat 0.478  n 14
+   0.70-0.80  B 0.616  tau_hat 0.344  n 13
+   0.80-0.90  B 0.571  tau_hat 0.218  n 13
+   0.90-1.00  B 0.521  tau_hat 0.152  n 2
+-- APG b1n
+   0.05-0.10  B 0.672  tau_hat 1.237  n 7
+   0.10-0.15  B 0.636  tau_hat 1.330  n 10
+   0.15-0.20  B 0.630  tau_hat 1.437  n 8
+   0.20-0.30  B 0.635  tau_hat 1.550  n 14
+   0.30-0.40  B 0.641  tau_hat 1.614  n 12
+   0.40-0.50  B 0.645  tau_hat 1.584  n 11
+   0.50-0.60  B 0.648  tau_hat 1.438  n 10
+   0.60-0.70  B 0.649  tau_hat 1.231  n 9
+   0.70-0.80  B 0.621  tau_hat 0.919  n 10
+   0.80-0.90  B 0.543  tau_hat 0.542  n 9
+   0.90-1.00  B 0.457  tau_hat 0.319  n 4
+-- APG b2n
+   0.05-0.10  B 0.020  tau_hat 1.572  n 8
+   0.10-0.15  B 0.021  tau_hat 1.775  n 12
+   0.15-0.20  B 0.022  tau_hat 2.039  n 9
+   0.20-0.30  B 0.024  tau_hat 2.328  n 17
+   0.30-0.40  B 0.026  tau_hat 2.589  n 14
+   0.40-0.50  B 0.027  tau_hat 2.612  n 13
+   0.50-0.60  B 0.025  tau_hat 2.394  n 11
+   0.60-0.70  B 0.023  tau_hat 1.954  n 12
+   0.70-0.80  B 0.018  tau_hat 1.358  n 11
+   0.80-0.90  B 0.012  tau_hat 0.775  n 10
+   0.90-1.00  B 0.009  tau_hat 0.456  n 3
+-- APG m13n
+   0.05-0.10  B 0.668  tau_hat 1.277  n 8
+   0.10-0.15  B 0.633  tau_hat 1.391  n 11
+   0.15-0.20  B 0.629  tau_hat 1.538  n 9
+   0.20-0.30  B 0.643  tau_hat 1.719  n 16
+   0.30-0.40  B 0.653  tau_hat 1.817  n 14
+   0.40-0.50  B 0.647  tau_hat 1.790  n 13
+   0.50-0.60  B 0.646  tau_hat 1.635  n 12
+   0.60-0.70  B 0.638  tau_hat 1.363  n 12
+   0.70-0.80  B 0.616  tau_hat 1.000  n 11
+   0.80-0.90  B 0.534  tau_hat 0.601  n 11
+   0.90-1.00  B 0.440  tau_hat 0.341  n 6
+-- APG m16n
+   0.05-0.10  B 0.609  tau_hat 1.549  n 9
+   0.10-0.15  B 0.593  tau_hat 1.809  n 11
+   0.15-0.20  B 0.597  tau_hat 2.079  n 10
+   0.20-0.30  B 0.619  tau_hat 2.414  n 17
+   0.30-0.40  B 0.632  tau_hat 2.662  n 15
+   0.40-0.50  B 0.643  tau_hat 2.729  n 13
+   0.50-0.60  B 0.648  tau_hat 2.609  n 12
+   0.60-0.70  B 0.655  tau_hat 2.223  n 12
+   0.70-0.80  B 0.608  tau_hat 1.584  n 11
+   0.80-0.90  B 0.515  tau_hat 0.899  n 11
+   0.90-1.00  B 0.418  tau_hat 0.504  n 4
+-- APG m18n
+   0.05-0.10  B 0.539  tau_hat 1.828  n 8
+   0.10-0.15  B 0.541  tau_hat 2.256  n 12
+   0.15-0.20  B 0.570  tau_hat 2.829  n 10
+   0.20-0.30  B 0.604  tau_hat 3.500  n 16
+   0.30-0.40  B 0.639  tau_hat 4.192  n 14
+   0.40-0.50  B 0.661  tau_hat 4.467  n 13
+   0.50-0.60  B 0.677  tau_hat 4.276  n 12
+   0.60-0.70  B 0.687  tau_hat 3.638  n 11
+   0.70-0.80  B 0.621  tau_hat 2.506  n 11
+   0.80-0.90  B 0.523  tau_hat 1.389  n 10
+   0.90-1.00  B 0.449  tau_hat 0.815  n 3
+
+== Fitted constants on channel Re2000 (stride 1 | stride 2) ==
+form (a): B0 0.8501|0.8516  Bf 0.0000|0.0000  shape 1.3125|1.3015  rms(ln) 0.0948|0.0964
+form (b): B0 0.8082|0.8091  Bf 0.0000|0.0000  shape 0.4095|0.4120  rms(ln) 0.0520|0.0528
+form (c): B0 0.8475|0.8489  Bf 0.2816|0.2783  shape 1.1487|1.1469  rms(ln) 0.0814|0.0826
+
+== Deviation of predicted B from data over the region: max|e| rms(e) mean(e) [stride 1 | max|e| stride 2] ==
+-- form (a)
+   channel Re2000   [fit  ] max 0.496 rms 0.103 mean +0.005 n  255 | 0.490  MISS
+   channel Re950    [check] max 0.398 rms 0.103 mean -0.036 n  135 | 0.334  MISS
+   channel Re4200   [check] max 0.539 rms 0.104 mean +0.026 n  454 | 0.513  MISS
+   Couette Re986    [test ] max 0.502 rms 0.260 mean -0.194 n  174 | 0.501  MISS
+   Couette Re2000   [test ] max 0.451 rms 0.237 mean -0.171 n  287 | 0.453  MISS
+   pipe Re2000      [test ] max 0.685 rms 0.148 mean +0.084 n  187 | 0.631  MISS
+   ZPG Reth2000     [test ] max 0.238 rms 0.134 mean -0.080 n   96 | 0.240  MISS
+   ZPG Reth4060     [test ] max 0.228 rms 0.130 mean -0.047 n  162 | 0.230  MISS
+   APG b1n          [test ] max 0.227 rms 0.157 mean -0.015 n  104 | 0.230  MISS
+   APG m13n         [test ] max 0.227 rms 0.153 mean -0.016 n  123 | 0.228  MISS
+   APG m16n         [test ] max 0.322 rms 0.186 mean +0.024 n  125 | 0.323  MISS
+   APG m18n         [test ] max 0.492 rms 0.249 mean +0.042 n  120 | 0.494  MISS
+   APG b2n          [DATA?] max 50.888 rms 29.226 mean +28.377 n  120 | 50.668  MISS
+   collapse within +-10% in all tests: False;  B_f = 0.000 in (0.44, 0.55): False  -> FAIL
+-- form (b)
+   channel Re2000   [fit  ] max 0.233 rms 0.053 mean +0.001 n  255 | 0.229  MISS
+   channel Re950    [check] max 0.138 rms 0.067 mean -0.039 n  135 | 0.119  MISS
+   channel Re4200   [check] max 0.274 rms 0.053 mean +0.024 n  454 | 0.260  MISS
+   Couette Re986    [test ] max 0.062 rms 0.028 mean +0.014 n  174 | 0.061  ok
+   Couette Re2000   [test ] max 0.122 rms 0.089 mean +0.086 n  287 | 0.123  MISS
+   pipe Re2000      [test ] max 0.386 rms 0.101 mean +0.080 n  187 | 0.358  MISS
+   ZPG Reth2000     [test ] max 0.265 rms 0.115 mean +0.001 n   96 | 0.261  MISS
+   ZPG Reth4060     [test ] max 0.286 rms 0.129 mean +0.030 n  162 | 0.284  MISS
+   APG b1n          [test ] max 0.535 rms 0.423 mean +0.401 n  104 | 0.538  MISS
+   APG m13n         [test ] max 0.590 rms 0.474 mean +0.455 n  123 | 0.594  MISS
+   APG m16n         [test ] max 0.914 rms 0.769 mean +0.755 n  125 | 0.921  MISS
+   APG m18n         [test ] max 1.277 rms 1.098 mean +1.084 n  120 | 1.288  MISS
+   APG b2n          [DATA?] max 68.515 rms 48.014 mean +47.763 n  120 | 68.443  MISS
+   collapse within +-10% in all tests: False;  B_f = 0.000 in (0.44, 0.55): False  -> FAIL
+-- form (c)
+   channel Re2000   [fit  ] max 0.384 rms 0.086 mean +0.003 n  255 | 0.377  MISS
+   channel Re950    [check] max 0.288 rms 0.090 mean -0.038 n  135 | 0.234  MISS
+   channel Re4200   [check] max 0.425 rms 0.085 mean +0.026 n  454 | 0.402  MISS
+   Couette Re986    [test ] max 0.188 rms 0.096 mean -0.045 n  174 | 0.187  MISS
+   Couette Re2000   [test ] max 0.110 rms 0.063 mean +0.009 n  287 | 0.111  MISS
+   pipe Re2000      [test ] max 0.557 rms 0.125 mean +0.082 n  187 | 0.511  MISS
+   ZPG Reth2000     [test ] max 0.217 rms 0.119 mean -0.021 n   96 | 0.219  MISS
+   ZPG Reth4060     [test ] max 0.222 rms 0.128 mean +0.012 n  162 | 0.226  MISS
+   APG b1n          [test ] max 0.481 rms 0.347 mean +0.307 n  104 | 0.484  MISS
+   APG m13n         [test ] max 0.524 rms 0.386 mean +0.352 n  123 | 0.527  MISS
+   APG m16n         [test ] max 0.820 rms 0.653 mean +0.623 n  125 | 0.825  MISS
+   APG m18n         [test ] max 1.200 rms 0.977 mean +0.940 n  120 | 1.206  MISS
+   APG b2n          [DATA?] max 61.892 rms 44.255 mean +44.007 n  120 | 61.727  MISS
+   collapse within +-10% in all tests: False;  B_f = 0.282 in (0.44, 0.55): False  -> FAIL
+
+== Selection: rms deviation (a) vs (b) ==
+   Couette Re986    rms (a) 0.260  (b) 0.028  -> selects (b)
+   Couette Re2000   rms (a) 0.237  (b) 0.089  -> selects (b)
+   pipe Re2000      rms (a) 0.148  (b) 0.101  -> selects (b)
+   ZPG Reth2000     rms (a) 0.134  (b) 0.115  -> selects (b)
+   ZPG Reth4060     rms (a) 0.130  (b) 0.129  -> selects (b)
+   APG b1n          rms (a) 0.157  (b) 0.423  -> selects (a)
+   APG m13n         rms (a) 0.153  (b) 0.474  -> selects (a)
+   APG m16n         rms (a) 0.186  (b) 0.769  -> selects (a)
+   APG m18n         rms (a) 0.249  (b) 1.098  -> selects (a)
+
+Resolution: worst change of fitted constants stride 1 vs 2 (relative; absolute for B_f) = 0.0084; worst absolute change of max|e| = 0.0534
+DECISIVE: FAIL
