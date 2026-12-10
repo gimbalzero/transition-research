@@ -8,8 +8,10 @@ Read `reports/turbmom_ops/orchestration.md` for the shared assignment, handoff, 
 
 ## Launch
 - Owner setting (2026-12-10): children run on model `opus` with effort `medium` (pass both to `create_session`).
-- Create the session with `create_session`: `source_url` the repo, `source_revision` main or a pushed commit,
-  `outcome_branch claude/turbmom-<topic>`, tags `["turbmom","unify"]`, `permission_mode auto`.
+- Fetch and check for overlapping assignments using the shared runbook. Publish the reservation before launch.
+  With `create_session`, set `source_url` to the repo and `source_revision` to the pushed assignment SHA. Set
+  `outcome_branch` to the assigned branch (`research/turbmom-rNN` for a new numbered result),
+  tags `["turbmom","unify"]`, and `permission_mode auto`.
 - Prompt template, kept short; the skills carry the method:
   "You are a research session ... Load the `turbmom-run-result` skill and follow it. Read RNN.md (the files that
   matter). CONTEXT: <what the last result established, with numbers>. TASK: Result NN: <rule or idea>, <the declared
@@ -24,7 +26,7 @@ Read `reports/turbmom_ops/orchestration.md` for the shared assignment, handoff, 
 - For local jobs, use Bash `run_in_background` with a command that exits when the job is done, or Monitor with a
   bounded loop.
 - Check children (`list_sessions children=true`; `get_session`) whenever a usage limit resets. Resume any child
-  that is idle but unfinished with `send_message` ("usage limit reset: continue").
+  that is idle but unfinished with `send_message` ("refresh remote, confirm the assigned branch, then continue").
 
 ## Integrate
 

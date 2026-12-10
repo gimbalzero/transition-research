@@ -3,21 +3,74 @@
 This is the shared workflow for Claude Code and Codex. Use the parent skill
 for the runtime you are in. The experiment protocol is the same in both.
 
+## Sync and check for overlap
+
+Both parents and workers do this at the start of a task, after resuming, before
+editing a newly shared file or pushing a checkpoint, and before integration.
+
+```sh
+git status --short --branch
+git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
+git branch --remotes --no-merged origin/main
+```
+
+The explicit refspec also sees the other runtime's branches from a single-branch
+clone. Check remote assignments and the ledger for your result ID, topic, and
+files. Read coordination notes from the fetched branch when a local copy is
+older. If another agent owns overlapping work, coordinate with that agent or
+the integrating parent before editing. A branch can outlive its task, so check
+its reservation and the ledger before treating it as active. If remote access
+fails, report the last fetched revision and the gap before starting new work
+that could overlap.
+
+- Base **new work** on the latest fetched `origin/main` unless a shared rollout
+  or dependency calls for a specific pushed revision. Record that SHA.
+- **On resume**, fast-forward a clean assigned worktree to its remote branch
+  only when it is behind that branch and the remote commits belong to the
+  assignment. If it has local commits or edits, review the divergence first.
+  Bring unrelated updates in when starting the next task. An in-progress
+  experiment keeps its declared base and rule through its blind checks.
+- **Before pushing**, check whether the assigned remote branch advanced or
+  another agent started editing related files. Keep any local changes and
+  reconcile with the owner or parent. Use ordinary, non-force pushes.
+
 ## Start a batch
 
-1. Read [RESTART.md](RESTART.md), [lessons.md](lessons.md) and the
-   [standing brief](../turbmom_session_brief.md). Screen the proposed rule
-   with `turbmom-quick-screen` before assigning a full solve.
-2. Check recent GitHub branches and the ledger for ongoing work. Agree on one
-   integrating parent for the batch, even when researchers use both runtimes.
-   That parent assigns the result ID, base SHA, branch, expected artifacts,
-   decisive test, and compute budget. Record active assignments in
-   [ledger.md](ledger.md) so another parent can resume or avoid duplicating them.
-3. Give each writing researcher its own branch and checkout (a worktree or
-   an isolated remote checkout). Use `claude/turbmom-<topic>` or
-   `codex/turbmom-<topic>` for push CI. Read-only screeners may share a checkout.
-   Scope edits to the assigned result and coordinate any shared solver edits.
-   Cap concurrent solves to the CPUs and memory available across the batch.
+1. Read the fetched [RESTART.md](RESTART.md), [lessons.md](lessons.md) and
+   [standing brief](../turbmom_session_brief.md). Screen the proposed rule with
+   `turbmom-quick-screen` before assigning a full solve.
+2. Agree on one integrating parent for the batch. Assign the result ID, base
+   SHA, worker, scope, expected artifacts, decisive test, and compute budget.
+   For new numbered results, use the same branch name in either runtime,
+   `research/turbmom-rNN`. Keep existing assignments on their current branches.
+   For unnumbered work, use a scoped `claude/turbmom-<topic>` or
+   `codex/turbmom-<topic>` branch.
+3. Publish the assignment before a worker starts editing or computing. On a
+   numbered result branch, commit an initial RNN.md reservation with the topic,
+   worker identifier (an opaque task ID), runtime, base SHA, and expected paths.
+   This can be the frozen-rule commit when the rule is ready. Push normally.
+   A competing reservation for the same result ID uses the same remote branch;
+   if the push is rejected, fetch and coordinate with the existing owner. Record
+   the branch in [ledger.md](ledger.md) when updating integration notes.
+4. Give each writing worker its own worktree or isolated checkout at the
+   assigned revision. Read-only screeners may share a checkout. Scope edits
+   to the assignment and coordinate any shared solver edits. Cap concurrent
+   solves to the CPUs and memory available across the batch.
+
+## Maintain the skills
+
+- Shared skills live in `.claude/skills/<name>/`. Both runtimes edit that
+  directory. For a new, renamed, or removed skill, add, rename, or remove its
+  matching directory link in `.agents/skills/` in the same commit. To add one,
+  run `ln -s ../../.claude/skills/<name> .agents/skills/<name>` from the repo
+  root, replacing `<name>` with the skill name, and update the AGENTS.md list.
+- Each runtime has its own `turbmom-parent-orchestrate` skill for tool-specific
+  steps. Put shared policy in this runbook. When either adapter changes the
+  workflow, inspect the other adapter and update its equivalent steps and any
+  affected commands, scripts, or agent roles in the same change.
+- Run `python tools/check_agent_setup.py` before publishing skill changes.
+  CI checks that both runtimes expose the same skill names and that shared
+  skills resolve to the same files.
 
 ## Run and hand off
 

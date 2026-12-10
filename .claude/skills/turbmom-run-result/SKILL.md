@@ -6,7 +6,8 @@ description: The end-to-end workflow for a turbmom research session producing Re
 
 Run `date -u` at every phase boundary and keep the times for the run report.
 
-0. **Orient (aim for 15 min or less).** Read AGENTS.md, `reports/turbmom_session_brief.md`,
+0. **Orient (aim for 15 min or less).** Run the remote sync and assignment check in
+   `reports/turbmom_ops/orchestration.md`. Confirm your reservation and assigned base. Read AGENTS.md, `reports/turbmom_session_brief.md`,
    `reports/turbmom_ops/lessons.md`, the result files your task names, and only the code they cite. Load
    `turbmom-env-setup`.
 1. **Screen first** (`turbmom-quick-screen`) if the rule is new. A rule that fails a data-only or fast-mode screen
@@ -19,7 +20,7 @@ Run `date -u` at every phase boundary and keep the times for the run report.
    - which rows are not blind;
    - the held-out targets, with sources.
 
-   Commit and push to your assigned branch if available. Then send the parent one message: "rule committed: <one line> <hash>".
+   Commit, check the remote, and push to your assigned branch if available. Then send the parent one message: "rule committed: <one line> <hash>".
 3. **Code.** Add new ingredients as options; defaults stay unchanged. Add a test that the option-off path is
    bit-identical. Reuse `src/turbmom/{unify,sigma,bl,walljet,scorecard}.py`.
 4. **Solve.** Write the validation script as `validation/turbmom_<topic>.py` writing a `.log`. Run independent

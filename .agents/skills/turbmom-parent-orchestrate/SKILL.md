@@ -13,6 +13,8 @@ Use the controls available in the current session.
   `turbmom_researcher` for a result, and `turbmom_verifier` for independent
   replay. On a surface with built-in subagents, give them the same roles and
   the relevant skill paths. With a single agent, run the same steps serially.
+- Fetch and check for overlapping assignments using the shared runbook. Publish the reservation to
+  `research/turbmom-rNN` for a new numbered result before starting a worker.
 - Create a separate worktree for each writing worker in a shared checkout.
   Pass its absolute path explicitly. A child starts from the same workspace
   unless the runtime gives it a different checkout. Put verification in
@@ -21,7 +23,7 @@ Use the controls available in the current session.
   files, proposed rule, decisive criterion, held-out data and CPU budget.
   Ask for rule-commit, blocker, decisive-failure and final status updates.
   Wait for completion using the session’s agent tools. Resume interrupted
-  work from the latest checkpoint instead of restarting the experiment.
+  work from the latest checkpoint after refreshing remote state and confirming the assignment.
 - Use a separately assigned Cloud task for work that needs an independent
   checkout or a lifecycle separate from the parent thread. Start it from the
   pushed revision containing the instructions and give it the same handoff

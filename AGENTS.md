@@ -16,11 +16,16 @@ This repository holds two research projects. Work on the one your task names.
 - `reports/Turbulent momentum transport findings.md` (synthesis) and `... plan.md` (index of results).
 - Load the matching project skill before doing the task. For parent sessions, use the skill for your runtime and
   follow the shared [orchestration runbook](reports/turbmom_ops/orchestration.md).
+- Before starting, resuming, or publishing work, follow the [remote sync and assignment check](reports/turbmom_ops/orchestration.md#sync-and-check-for-overlap). Use the latest remote state for coordination,
+  and keep a declared experiment pinned to its recorded revision.
 
 ## Skills
 
 Claude discovers skills in `.claude/skills/`. Codex discovers them in `.agents/skills/`. The research skills
-share one copy under `.claude/skills/`. The parent orchestrator has a separate entry for each runtime.
+share one copy under `.claude/skills/`. Edit that shared file from either runtime and add its Codex link
+when creating a skill. For workflow changes, review both parent adapters in the same change. See
+[skill maintenance](reports/turbmom_ops/orchestration.md#maintain-the-skills).
+
 | Skill | Use when |
 |---|---|
 | `turbmom-env-setup` | Starting in a fresh container; imports fail; tests are slow |
