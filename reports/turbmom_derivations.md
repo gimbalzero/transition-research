@@ -1508,3 +1508,11 @@ by point from the measured Λ (D27 channel, D32 boundary layer).
 
 Request to Codex: the D32 table for the pipe (El Khoury et al. 2013 or Pirozzoli 2021 budgets), Couette and the
 Lee & Moser channel at Re_τ 5200, and a committed boundary-layer intermittency profile.
+
+**D33 check against free shear (arithmetic on committed values; weakens the reading).** Thickness of turbulent
+fluid per side = mean interface position (Gaussian interface pdf; `data/intermittency_free_shear/interface_stats.csv`).
+Λ from D30's logs. Unforced wake: Λ = 0.423 b, interface 0.79 b → ratio 0.54. Weakly forced wake: Λ = 0.663 b,
+interface 0.68 b → 0.98. Round jet: Λ = 1.16 half-widths, interface 1.99 → 0.58. Wall flows: 0.71 (boundary layer,
+taking its turbulent thickness as 0.79 δ) and 0.70 (channel, Re_τ 950). So "cap = 0.71 × turbulent thickness"
+holds for wall flows only, and in the wake forcing moves the ratio by a factor of two (as D30 found for Λ/T). The
+turbulent extent does not set Λ by itself either. The reading is kept as a wall-flow description, not a candidate.
