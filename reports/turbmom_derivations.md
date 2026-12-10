@@ -3,6 +3,11 @@
 Rule (owner, 2026-12-10): before any derivation is started, search the literature for whether the question is
 already answered, and write what was found at the top of the entry.
 
+Stance (owner, 2026-12-10): the goal remains one universal law. Published non-universality of spreading rates
+is treated as a fact about the STATES flows can be in, not as proof that no single law exists: the law must carry
+the state (what the generator leaves behind) as a variable it evolves, and received views may be challenged when a
+committed test supports doing so.
+
 Derivations come first; experiments are launched only for candidates that survive the exact constraints and the
 measured facts already in the repository. Each entry states its assumption, what follows exactly, what it was
 checked against, and its status. Entries marked HYPOTHESIS have not passed a committed blind test.
