@@ -1,0 +1,54 @@
+RESULT 96, Couette-Poiseuille: K1 (C 0.12366, C_D 0.8371), cpflow cap W, eps_cap 1; grids 800/1600; R89 gates; E_ch own (primary) / D7 table (B)
+
+kkh:
+  CP1               lambda 1   | V DNS 12.162 model 12.227/12.227 err +0.53% (E_ch -0.76, diff +1.29; B diff +5.00) | ratio DNS -0.2849 model -0.2976/-0.2976 err +4.5% ok | zero-stress DNS 1.556 model 1.541 ok | U max DNS 1.471 FAIL | caps 0.771 0.229 | conv True | layers 2 | FAIL (B FAIL)
+  CP2               lambda 1   | V DNS 17.368 model 17.572/17.572 err +1.17% (E_ch -0.76, diff +1.93; B diff +5.64) | ratio DNS -0.1039 model -0.1487/-0.1486 err +43.0% FAIL | zero-stress DNS 1.813 model 1.741 FAIL | U max DNS 1.659 FAIL | caps 0.871 0.129 | conv True | layers 2 | FAIL (B FAIL)
+  CP3               lambda 1   | V DNS 19.481 model 19.998/19.997 err +2.65% (E_ch -0.76, diff +3.41; B diff +7.12) | ratio DNS -0.0132 model -0.0638/-0.0637 err +382.5% FAIL | zero-stress DNS 1.974 model 1.880 FAIL | U max DNS 1.974 FAIL | caps 0.940 0.060 | conv True | layers 2 | FAIL (B FAIL)
+  kkh: inside the gates 0/3 (primary), 0/3 (E_ch D7 table), 0/3 (lambda 1/sqrt2 on one-layer cases, own E_ch)
+
+coleman:
+  3000              lambda 1   | V DNS 10.660 model 11.053/11.053 err +3.69% (E_ch +1.10, diff +2.58; B diff +6.00) | Re_tau DNS 281.4 model 271.4 | conv True | layers 1 | FAIL (B FAIL)
+  3000              lambda 0.707 | V DNS 10.660 model 11.883/11.883 err +11.48% (E_ch +1.10, diff +10.37; B diff +13.79) | Re_tau DNS 281.4 model 252.5 | conv True | FAIL (B FAIL)
+  6000              lambda 1   | V DNS 11.403 model 11.827/11.827 err +3.72% (E_ch +3.72, diff +0.00; B diff +3.02) | Re_tau DNS 526.2 model 507.3 | conv True | layers 1 | PASS (B FAIL)
+  6000              lambda 0.707 | V DNS 11.403 model 12.662/12.662 err +11.04% (E_ch +3.72, diff +7.33; B diff +10.35) | Re_tau DNS 526.2 model 473.9 | conv True | FAIL (B FAIL)
+  12000             lambda 1   | V DNS 11.945 model 12.612/12.612 err +5.58% (E_ch +2.63, diff +2.95; B diff +5.66) | Re_tau DNS 1004.6 model 951.5 | conv True | layers 1 | FAIL (B FAIL)
+  12000             lambda 0.707 | V DNS 11.945 model 13.457/13.456 err +12.65% (E_ch +2.63, diff +10.03; B diff +12.73) | Re_tau DNS 1004.6 model 891.8 | conv True | FAIL (B FAIL)
+  coleman: inside the gates 1/3 (primary), 0/3 (E_ch D7 table), 0/3 (lambda 1/sqrt2 on one-layer cases, own E_ch)
+
+cheng:
+  Re 4000           lambda 1   | V1 DNS 13.158 model 13.729/13.729 err +4.34% (E_ch +1.43, diff +2.92; B diff +6.29) | theta_c DNS 36.0 model 35.77 | V2 err -0.85% | conv True | layers 1 | FAIL (B FAIL)
+  Re 4000           lambda 0.707 | V1 DNS 13.158 model 14.430/14.430 err +9.66% (E_ch +1.43, diff +8.24; B diff +11.61) | theta_c DNS 36.0 model 33.76 | V2 err -8.01% | conv True | FAIL (B FAIL)
+  Re 6000           lambda 1   | V1 DNS 13.857 model 14.368/14.368 err +3.69% (E_ch +2.90, diff +0.78; B diff +3.93) | theta_c DNS 36.7 model 36.27 | V2 err -1.57% | conv True | layers 1 | PASS (B FAIL)
+  Re 6000           lambda 0.707 | V1 DNS 13.857 model 15.065/15.065 err +8.72% (E_ch +2.90, diff +5.81; B diff +8.96) | theta_c DNS 36.7 model 34.30 | V2 err -8.47% | conv True | FAIL (B FAIL)
+  Re 10000          lambda 1   | V1 DNS 14.599 model 15.176/15.176 err +3.95% (E_ch +3.39, diff +0.56; B diff +3.45) | theta_c DNS 37.0 model 36.79 | V2 err -0.75% | conv True | layers 1 | PASS (B FAIL)
+  Re 10000          lambda 0.707 | V1 DNS 14.599 model 15.873/15.873 err +8.73% (E_ch +3.39, diff +5.34; B diff +8.22) | theta_c DNS 37.0 model 34.89 | V2 err -7.46% | conv True | FAIL (B FAIL)
+  Re 20000          lambda 1   | V1 DNS 15.924 model 16.277/16.276 err +2.21% (E_ch +2.50, diff -0.29; B diff +2.34) | theta_c DNS 37.7 model 37.39 | V2 err -1.10% | conv True | layers 1 | PASS (B FAIL)
+  Re 20000          lambda 0.707 | V1 DNS 15.924 model 16.976/16.975 err +6.60% (E_ch +2.50, diff +4.10; B diff +6.73) | theta_c DNS 37.7 model 35.58 | V2 err -7.45% | conv True | FAIL (B FAIL)
+  cheng: inside the gates 3/4 (primary), 0/4 (E_ch D7 table), 0/4 (lambda 1/sqrt2 on one-layer cases, own E_ch)
+
+corenflos:
+  pure_poiseuille   lambda 1   | Vf exp 15.90 model 15.84/15.84 err -0.35% (E_ch -0.76, diff +0.41; B diff +4.12) | Vm exp 15.90 model 15.84 err -0.4% | ratio exp -1.0000 model -1.0000/-1.0000 err +0.0% ok | split s 1.000 caps 0.500 0.500 | conv True | layers 2 | PASS (B FAIL)
+  poiseuille_type   lambda 1   | Vf exp 17.69 model 17.10/17.10 err -3.37% (E_ch -0.76, diff -2.61; B diff +1.10) | Vm exp 30.91 model 33.33 err +7.8% | ratio exp -0.3277 model -0.2631/-0.2632 err -19.7% FAIL | split s 0.417 caps 0.208 0.792 | conv True | U max y/h DNS 0.25 model 0.208 FAIL | layers 2 | FAIL (B FAIL)
+  intermediate_type lambda 1   | Vf exp 17.98 model 17.38/17.38 err -3.34% (E_ch -0.76, diff -2.58; B diff +1.13) | Vm exp 70.43 model 142.30 err +102.1% | ratio exp +0.0652 model -0.0150/-0.0149 err -77.1% FAIL | split s 0.029 caps 0.015 0.985 | conv True | layers 2 | FAIL (B FAIL)
+  couette_type      lambda 1   | Vf exp 20.90 model 19.23/19.23 err -7.99% (E_ch -0.76, diff -7.23; B diff -3.52) | Vm exp 20.90 model 17.83 err -14.7% | ratio exp +1.0000 model +1.1631/+1.1631 err +16.3% FAIL | split s 1.075 caps 1.035 0.959 | conv True | layers 1 | FAIL (B FAIL)
+  couette_type      lambda 0.707 | Vf exp 20.90 model 20.50/20.50 err -1.91% (E_ch -0.76, diff -1.15; B diff +2.56) | Vm exp 20.90 model 18.84 err -9.8% | ratio exp +1.0000 model +1.1835/+1.1835 err +18.3% FAIL | split s 1.084 caps 0.734 0.675 | conv True | FAIL (B FAIL)
+  corenflos: inside the gates 1/4 (primary), 0/4 (E_ch D7 table), 1/4 (lambda 1/sqrt2 on one-layer cases, own E_ch)
+
+zhang:
+  phi 0             lambda 1   | t: DNS 349.9 model 337.8/337.8 V err +3.56% (E_ch +2.01, diff +1.54; B diff +4.83) | b: DNS 441.2 model 422.8/422.8 V err +4.34% (E_ch +2.98, diff +1.36; B diff +4.49) | theta of max t 90 b 45 | conv True | layers per theta (grid 1600) [1, 1, 1, 2, 2, 2, 2] | layers 1 | PASS (B FAIL)
+  phi 0             lambda 0.707 | t: DNS 349.9 model 337.8/337.8 V err +3.56% (E_ch +2.01, diff +1.54; B diff +4.83) | b: DNS 441.2 model 422.8/422.8 V err +4.34% (E_ch +2.98, diff +1.36; B diff +4.49) | theta of max t 90 b 45 | conv True | layers per theta (grid 1600) [1, 1, 1, 2, 2, 2, 2] | PASS (B FAIL)
+  phi 15            lambda 1   | t: DNS 358.3 model 337.8/337.8 V err +6.07% (E_ch +2.11, diff +3.95; B diff +7.22) | b: DNS 440.3 model 419.8/419.8 V err +4.89% (E_ch +2.97, diff +1.92; B diff +5.05) | theta of max t 90 b 45 | conv True | layers per theta (grid 1600) [1, 1, 1, 1, 1, 1, 2] | layers 1 | FAIL (B FAIL)
+  phi 15            lambda 0.707 | t: DNS 358.3 model 337.8/337.8 V err +6.07% (E_ch +2.11, diff +3.95; B diff +7.22) | b: DNS 440.3 model 401.6/401.6 V err +9.65% (E_ch +2.97, diff +6.68; B diff +9.81) | theta of max t 90 b 45 | conv True | layers per theta (grid 1600) [1, 1, 1, 1, 1, 1, 2] | FAIL (B FAIL)
+  phi 30            lambda 1   | t: DNS 360.4 model 337.8/337.8 V err +6.69% (E_ch +2.14, diff +4.55; B diff +7.81) | b: DNS 433.4 model 410.4/410.4 V err +5.60% (E_ch +2.91, diff +2.70; B diff +5.84) | theta of max t 90 b 45 | conv True | layers per theta (grid 1600) [1, 1, 1, 1, 1, 1, 2] | layers 1 | FAIL (B FAIL)
+  phi 30            lambda 0.707 | t: DNS 360.4 model 337.8/337.8 V err +6.69% (E_ch +2.14, diff +4.55; B diff +7.81) | b: DNS 433.4 model 392.6/392.6 V err +10.40% (E_ch +2.91, diff +7.50; B diff +10.64) | theta of max t 90 b 45 | conv True | layers per theta (grid 1600) [1, 1, 1, 1, 1, 1, 2] | FAIL (B FAIL)
+  phi 45            lambda 1   | t: DNS 356.5 model 337.8/337.8 V err +5.53% (E_ch +2.09, diff +3.44; B diff +6.71) | b: DNS 414.8 model 394.8/394.8 V err +5.07% (E_ch +2.72, diff +2.34; B diff +5.52) | theta of max t 90 b 45 | conv True | layers per theta (grid 1600) [1, 1, 1, 1, 1, 1, 2] | layers 1 | FAIL (B FAIL)
+  phi 45            lambda 0.707 | t: DNS 356.5 model 337.8/337.8 V err +5.53% (E_ch +2.09, diff +3.44; B diff +6.71) | b: DNS 414.8 model 377.5/377.5 V err +9.87% (E_ch +2.72, diff +7.15; B diff +10.32) | theta of max t 90 b 45 | conv True | layers per theta (grid 1600) [1, 1, 1, 1, 1, 1, 2] | FAIL (B FAIL)
+  phi 60            lambda 1   | t: DNS 351.9 model 337.8/337.8 V err +4.15% (E_ch +2.04, diff +2.12; B diff +5.40) | b: DNS 388.1 model 373.0/373.0 V err +4.05% (E_ch +2.45, diff +1.60; B diff +4.82) | theta of max t 90 b 60 | conv True | layers per theta (grid 1600) [1, 1, 1, 1, 1, 1, 2] | layers 1 | FAIL (B FAIL)
+  phi 60            lambda 0.707 | t: DNS 351.9 model 337.8/337.8 V err +4.15% (E_ch +2.04, diff +2.12; B diff +5.40) | b: DNS 388.1 model 356.4/356.4 V err +8.90% (E_ch +2.45, diff +6.45; B diff +9.67) | theta of max t 90 b 45 | conv True | layers per theta (grid 1600) [1, 1, 1, 1, 1, 1, 2] | FAIL (B FAIL)
+  phi 75            lambda 1   | t: DNS 346.8 model 337.8/337.8 V err +2.66% (E_ch +1.98, diff +0.68; B diff +3.97) | b: DNS 360.3 model 350.9/350.9 V err +2.67% (E_ch +2.14, diff +0.53; B diff +3.80) | theta of max t 90 b 60 | conv True | layers per theta (grid 1600) [1, 1, 1, 1, 1, 1, 2] | layers 1 | PASS (B FAIL)
+  phi 75            lambda 0.707 | t: DNS 346.8 model 337.8/337.8 V err +2.66% (E_ch +1.98, diff +0.68; B diff +3.97) | b: DNS 360.3 model 337.8/337.8 V err +6.64% (E_ch +2.14, diff +4.51; B diff +7.77) | theta of max t 90 b 90 | conv True | layers per theta (grid 1600) [1, 1, 1, 1, 1, 1, 2] | FAIL (B FAIL)
+  phi 90            lambda 1   | t: DNS 345.4 model 337.8/337.8 V err +2.25% (E_ch +1.96, diff +0.29; B diff +3.58) | b: DNS 345.8 model 337.8/337.8 V err +2.37% (E_ch +1.96, diff +0.41; B diff +3.69) | theta of max t 90 b 90 | conv True | layers per theta (grid 1600) [1, 1, 1, 1, 1, 1, 2] | layers 1 | PASS (B FAIL)
+  phi 90            lambda 0.707 | t: DNS 345.4 model 337.8/337.8 V err +2.25% (E_ch +1.96, diff +0.29; B diff +3.58) | b: DNS 345.8 model 337.8/337.8 V err +2.37% (E_ch +1.96, diff +0.41; B diff +3.69) | theta of max t 90 b 90 | conv True | layers per theta (grid 1600) [1, 1, 1, 1, 1, 1, 2] | PASS (B FAIL)
+  zhang: inside the gates 3/7 (primary), 0/7 (E_ch D7 table), 2/7 (lambda 1/sqrt2 on one-layer cases, own E_ch)
+
+TOTAL inside the gates: 8/21 (primary: lambda 1, own E_ch); 0/21 (E_ch D7 table); 3/21 (lambda 1/sqrt2 where one layer)

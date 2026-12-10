@@ -26,6 +26,7 @@ from __future__ import annotations
 import numpy as np
 from scipy.linalg import solve_banded
 
+from turbmom import klwidth as _KW
 from turbmom.klwidth import C, CD, A, CK7, LW7, blend, grid, _cum
 
 
@@ -89,9 +90,17 @@ def caps(T1, G, cap):
 
 
 def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=2.0, n=800, ret=None,
-          yp1=0.3, tol=1e-10, maxit=6000, relax=0.4, freeze=300, eps_cap=None):
+          yp1=0.3, tol=1e-10, maxit=6000, relax=0.4, freeze=300, eps_cap=None, const=None, wfac=1.0):
     """Re: 1/nu (half gap 1). Vectors may be scalars (one component). ret: friction Reynolds number used only to
-    size the first cell (yp1 wall units); default 0.1 Re."""
+    size the first cell (yp1 wall units); default 0.1 Re.
+    const: None (default) -> klwidth's constants. A dict (Result 96, candidate K1) with any of C, CD, kappa, A: those
+    constants, with k+ = sqrt(2/(C C_D)) and the log-layer length kappa/(C sqrt(k+)) recomputed (klwidth form d7).
+    wfac: multiplier on every finite region cap (Result 96: lambda = 1/sqrt 2 reading); 1.0 leaves the path unchanged."""
+    C, CD, A, CK7, LW7 = _KW.C, _KW.CD, _KW.A, _KW.CK7, _KW.LW7
+    if const is not None:
+        C, CD = const.get("C", C), const.get("CD", CD)
+        A = const.get("A", A)
+        CK7 = np.sqrt(2.0 / (C * CD)); LW7 = const.get("kappa", _KW.KAP) / (C * np.sqrt(CK7))
     U0 = np.atleast_1d(np.asarray(U0, float)); U2 = np.atleast_1d(np.asarray(U2, float))
     nc = max(len(U0), len(U2), len(np.atleast_1d(G if G is not None else 0)), len(np.atleast_1d(Ub if Ub is not None else 0)),
              len(np.atleast_1d(T1 if T1 is not None else 0)))
@@ -122,6 +131,8 @@ def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=
 
     def geometry(T, Gm):
         ssp, c1, c2 = caps(T, Gm, cap)
+        if wfac != 1.0:
+            c1, c2 = wfac * c1, wfac * c2
         own1 = s <= ssp if mask[0] is None else mask[0]
         y = np.where(own1, s, 2.0 - s)
         return y, np.where(own1, c1, c2), ssp, (c1, c2)

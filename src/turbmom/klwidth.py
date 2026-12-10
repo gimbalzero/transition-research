@@ -69,7 +69,7 @@ def grid(geom, n, ri=None, first=None):
 
 
 def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10, maxit=3000, yp1=0.3, damp="local", form="d5",
-          wmode="r87", ynear=False, eps_cap=None, wfac=1.0):
+          wmode="r87", ynear=False, eps_cap=None, wfac=1.0, const=None):
     """yp1: first-cell height in wall units of the estimated friction Reynolds number (mode 'bulk':
     the Dean correlation, Re_tau ~ 0.09 (2 Re_b)^0.88, times 1.5 for the faster inner wall).
     damp: 'wall' -> y+ = y u_tau(wall)/nu; 'local' -> y* = y sqrt(|tau|)/nu (the principle's form,
@@ -90,7 +90,17 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
            L_eps = D [(2 x 1.43 y)^-n + (c W)^-n]^(-1/n): the wall branch of L_eps stays 2 x that of L, its cap is c W
            (D23: both lengths equal W far from the wall, the wake model). Same damping D and blend exponent as L.
     wfac: core coefficient a on the width (Result 94, D22's scan in this solver): W -> a W wherever W enters
-           (L, and the cap of L_eps when eps_cap is set). Default 1.0 leaves the code path unchanged."""
+           (L, and the cap of L_eps when eps_cap is set). Default 1.0 leaves the code path unchanged.
+    const: None (default) -> the module constants. A dict (Result 96, candidate K1) with any of C, CD, kappa, A:
+           the solve uses those, and every wall-branch number follows from them by the module's formulas
+           (k+ = 1/sqrt(C C_D) [d5] or sqrt(2/(C C_D)) [d7], log-layer length kappa/(C sqrt(k+)))."""
+    C, CD, A = globals()["C"], globals()["CD"], globals()["A"]
+    LW, CK, CK7, LW7 = globals()["LW"], globals()["CK"], globals()["CK7"], globals()["LW7"]
+    if const is not None:
+        C, CD = const.get("C", C), const.get("CD", CD)
+        kap, A = const.get("kappa", KAP), const.get("A", A)
+        CK = 1.0 / np.sqrt(C * CD); LW = kap / (C * np.sqrt(CK))
+        CK7 = np.sqrt(2.0 / (C * CD)); LW7 = kap / (C * np.sqrt(CK7))
     ck, er = (CK, 1.0) if form == "d5" else (CK7, 2.0)
     if eps_cap is not None and form != "d7":
         raise ValueError("eps_cap is defined for form 'd7' only")
