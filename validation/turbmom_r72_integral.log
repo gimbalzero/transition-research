@@ -1,0 +1,54 @@
+Result 72: L_nu/Lambda_u,x across classes (rule f62bcdc)
+R71 L_nu/width (mean half-width): {'plane wake': 0.1889, 'plane jet': 0.1161, 'round jet': 0.121, 'mixing layer': 0.1299}
+R71 round wake disk L_nu/r_1/2 (k/u'^2 1.0/1.25/1.5): (0.4208, 0.3764, 0.3436)
+Cafiero & Obligado plane_jet: L/delta median(x/Lref 20-50) 0.407  range 0.355-0.455
+Cafiero & Obligado axi_wake_fractal: L/delta median(x/Lref 20-50) 0.810  range 0.725-0.895
+Cafiero & Obligado axi_wake_square: L/delta median(x/Lref 20-50) 0.745  range 0.715-0.870
+Johansson disk centreline: int F = 0.556; Lambda_u,x/r_1/2 (F0 over 3 / 6 points) = 0.608 / 0.556  change 8.4%
+Delville ML X=200 mm: delta_omega = 14.02 mm
+  max u'^2       y=   4.94 U= 34.21  Lambda_u,x/(dw/2) S0 1 bin / 3 bins = 1.754 / 1.824  change 4.0%
+  max u'^2       y=   4.94 U= 34.21  Lambda_v,x/(dw/2) S0 1 bin / 3 bins = 0.292 / 0.295  change 0.9%
+  U=(U1+U2)/2    y=   3.44 U= 31.68  Lambda_u,x/(dw/2) S0 1 bin / 3 bins = 1.462 / 1.464  change 0.2%
+  U=(U1+U2)/2    y=   3.44 U= 31.68  Lambda_v,x/(dw/2) S0 1 bin / 3 bins = 0.291 / 0.310  change 6.5%
+  neighbour 22   y=   1.94 U= 30.06  Lambda_u,x/(dw/2) S0 1 bin / 3 bins = 1.442 / 1.411  change 2.1%
+  neighbour 22   y=   1.94 U= 30.06  Lambda_v,x/(dw/2) S0 1 bin / 3 bins = 0.311 / 0.313  change 0.6%
+  neighbour 25   y=   6.44 U= 35.53  Lambda_u,x/(dw/2) S0 1 bin / 3 bins = 3.117 / 2.483  change 20.3%
+  neighbour 25   y=   6.44 U= 35.53  Lambda_v,x/(dw/2) S0 1 bin / 3 bins = 0.379 / 0.336  change 11.3%
+Delville ML X=800 mm: delta_omega = 40.48 mm
+  max u'^2       y=   4.14 U= 32.06  Lambda_u,x/(dw/2) S0 1 bin / 3 bins = 0.879 / 0.806  change 8.4%
+  max u'^2       y=   4.14 U= 32.06  Lambda_v,x/(dw/2) S0 1 bin / 3 bins = 0.226 / 0.258  change 14.3%
+  U=(U1+U2)/2    y=   4.14 U= 32.06  Lambda_u,x/(dw/2) S0 1 bin / 3 bins = 0.879 / 0.806  change 8.4%
+  U=(U1+U2)/2    y=   4.14 U= 32.06  Lambda_v,x/(dw/2) S0 1 bin / 3 bins = 0.226 / 0.258  change 14.3%
+  neighbour 21   y=   1.34 U= 31.06  Lambda_u,x/(dw/2) S0 1 bin / 3 bins = 0.674 / 0.700  change 3.8%
+  neighbour 21   y=   1.34 U= 31.06  Lambda_v,x/(dw/2) S0 1 bin / 3 bins = 0.233 / 0.240  change 2.8%
+  neighbour 23   y=   6.94 U= 32.80  Lambda_u,x/(dw/2) S0 1 bin / 3 bins = 0.517 / 0.616  change 19.3%
+  neighbour 23   y=   6.94 U= 32.80  Lambda_v,x/(dw/2) S0 1 bin / 3 bins = 0.189 / 0.218  change 15.6%
+
+== decisive: L_nu/Lambda_u,x, constant C fixed on the plane jet ==
+plane jet (cal.): L_nu/Lambda = 0.116/0.407 = 0.285
+  ML X=200 max u'^2 S0 est 1                 L_nu/Lambda = 0.074  vs jet  -74.0%  OUT
+  ML X=200 max u'^2 S0 est 2                 L_nu/Lambda = 0.071  vs jet  -75.0%  OUT
+  ML X=200 U=(U1+U2)/2 S0 est 1              L_nu/Lambda = 0.089  vs jet  -68.8%  OUT
+  ML X=200 U=(U1+U2)/2 S0 est 2              L_nu/Lambda = 0.089  vs jet  -68.9%  OUT
+  ML X=200 neighbour 22 S0 est 1             L_nu/Lambda = 0.090  vs jet  -68.4%  OUT
+  ML X=200 neighbour 22 S0 est 2             L_nu/Lambda = 0.092  vs jet  -67.7%  OUT
+  ML X=200 neighbour 25 S0 est 1             L_nu/Lambda = 0.042  vs jet  -85.4%  OUT
+  ML X=200 neighbour 25 S0 est 2             L_nu/Lambda = 0.052  vs jet  -81.6%  OUT
+  ML X=800 max u'^2 S0 est 1                 L_nu/Lambda = 0.148  vs jet  -48.1%  OUT
+  ML X=800 max u'^2 S0 est 2                 L_nu/Lambda = 0.161  vs jet  -43.4%  OUT
+  ML X=800 U=(U1+U2)/2 S0 est 1              L_nu/Lambda = 0.148  vs jet  -48.1%  OUT
+  ML X=800 U=(U1+U2)/2 S0 est 2              L_nu/Lambda = 0.161  vs jet  -43.4%  OUT
+  ML X=800 neighbour 21 S0 est 1             L_nu/Lambda = 0.193  vs jet  -32.4%  OUT
+  ML X=800 neighbour 21 S0 est 2             L_nu/Lambda = 0.186  vs jet  -34.8%  OUT
+  ML X=800 neighbour 23 S0 est 1             L_nu/Lambda = 0.251  vs jet  -11.7%  in
+  ML X=800 neighbour 23 S0 est 2             L_nu/Lambda = 0.211  vs jet  -26.0%  OUT
+  round wake disk k/u'^2 1.0 F0 est 1        L_nu/Lambda = 0.693  vs jet +143.1%  OUT
+  round wake disk k/u'^2 1.25 F0 est 1       L_nu/Lambda = 0.619  vs jet +117.4%  OUT
+  round wake disk k/u'^2 1.5 F0 est 1        L_nu/Lambda = 0.565  vs jet  +98.5%  OUT
+  round wake disk k/u'^2 1.0 F0 est 2        L_nu/Lambda = 0.756  vs jet +165.4%  OUT
+  round wake disk k/u'^2 1.25 F0 est 2       L_nu/Lambda = 0.676  vs jet +137.4%  OUT
+  round wake disk k/u'^2 1.5 F0 est 2        L_nu/Lambda = 0.618  vs jet +116.7%  OUT
+mixing layer within 15% (all estimates): False;  round wake within 15% (all estimates): False
+DECISIVE (ML AND round wake): FAIL
+Plane-wake part of the task's criterion: NOT TESTABLE (no open plane-wake integral-scale data).
+Sensitivity: the round wake (central) matches the jet only if the jet's Lambda_u,x/half-width = 0.180 (C&O read 0.407), i.e. C&O delta = 2.27 half-widths.
