@@ -27,7 +27,7 @@ One fundamental principle predicts momentum transport in wall flows, jets and wa
 
 - `validation/turbmom_<topic>.py` with its `.log` (and `.json` if useful).
 - Your result as a NEW file `reports/turbmom_results/RNN.md` (heading `# Result NN: ...`; sections Data / Rule fixed before solving / results table / Verdict). Do not append results to the plan file; add one index line to the plan's "Results" list and, if the verdict changes the synthesis, one bullet to the findings file.
-- Before reporting: run `python tools/verify_logs.py validation/turbmom_<topic>.py` and `python -m pytest -q`; both must pass.
+- Before reporting: run `python tools/verify_logs.py --jobs 3 validation/turbmom_<topic>*.py` and, at the same time in the background, `python -m pytest -q`; both must pass.
 - Parent-side policy (owner instruction): the parent merges a finished result to main at once and re-runs verify_logs in the background; if a re-check fails, the result is fixed afterwards. Sessions still run verify_logs on their own scripts before reporting.
 - Commit messages end with exactly the trailer lines your task gives. No model identifiers in files or commits.
 - Push only to the branch your task names, never to main.

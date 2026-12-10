@@ -66,3 +66,4 @@ Each lesson: evidence, then the change made. The parent updates this after every
 25. Two implementations of one law must be reconciled before either is quoted: `bl.march` and `sigma.march` differ by 2-4 points on the APG layers through their stress definitions. Check which code path a headline number comes from.
 26. Mark calibration rows as fits in every table, and note when a design choice was made after looking at a "held-out" flow.
 - Literature first (owner, 2026-12-10): before a derivation or a session on a question, search whether the answer is already published; D3b (v' as transport velocity) repeated what Result 66 and the v2-f literature already cover.
+- Verification in parallel (owner, 2026-12-10): `tools/verify_logs.py --jobs N` runs each script in its own temporary worktree, so logs and figures cannot collide; start pytest alongside it. Serial verification was the longest step of most sessions (R77 16 min, R84 26 min, infra 108 min).

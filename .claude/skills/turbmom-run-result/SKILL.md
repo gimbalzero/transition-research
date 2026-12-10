@@ -58,7 +58,7 @@ Run `date -u` at every phase boundary and keep the times for the run report.
    - Targets come from the data READMEs (the source of truth). Do not copy a number from a skill or a prompt without
      checking the README.
    - Every validation script writes everything it reports to its `.log`. No number goes in RNN.md that is not in a log.
-9. **Verify.** `python3 tools/verify_logs.py validation/<your scripts>` and `python3 -m pytest -q` must both
+9. **Verify.** `python3 tools/verify_logs.py --jobs 3 validation/<your scripts>` (parallel, each script in its own temporary worktree; keep `--jobs 1` for scorecard scripts that already use every CPU) and, started at the same time in the background, `python3 -m pytest -q` must both
    pass.
 10. **Write-up.** RNN.md: Question, Data, Rule (as committed), Results, Diagnosis, Verdict (met/missed per
    criterion). Put `Index line: ...` and, if the synthesis changes, `Findings bullet: ...` at the top. Do not edit the

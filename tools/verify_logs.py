@@ -3,6 +3,7 @@
 Usage (from the repository root):
     python tools/verify_logs.py validation/turbmom_wake.py [more scripts]
     python tools/verify_logs.py --changed origin/main     # every validation script whose .py or .log changed
+    python tools/verify_logs.py --jobs 3 a.py b.py c.py   # in parallel, each worker in its own temporary worktree
 
 A script's output is its stdout, or the .log file itself if the script rewrites it. Lines that only report
 run time are ignored, caches are bypassed (UNIFY_FRESH=1) and BLAS runs single-threaded; numbers are compared with a tolerance (relative 1e-2 or absolute 0.1), so iterative
@@ -107,18 +108,75 @@ def env_line():
     return ", ".join(v) + f", commit {c}"
 
 
+def _worktrees(n):
+    """n isolated copies of the current state (HEAD + tracked edits + untracked files), one per worker, so parallel
+    scripts cannot overwrite each other's logs, json or figures and the restore step of one cannot touch another."""
+    import shutil
+    import tempfile
+    base = Path(tempfile.mkdtemp(prefix="verify_logs_"))
+    sha = subprocess.run(["git", "stash", "create"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or "HEAD"
+    extra = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"], cwd=ROOT,
+                           capture_output=True, text=True).stdout.split("\n")
+    trees = []
+    for i in range(n):
+        w = base / f"w{i}"
+        subprocess.run(["git", "worktree", "add", "--detach", "-q", str(w), sha], cwd=ROOT, check=True)
+        for f in filter(None, extra):
+            (w / f).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / f, w / f)
+        trees.append(w)
+    return base, trees
+
+
+def run_parallel(scripts, timeout, jobs):
+    """Run each script through this tool inside a private worktree; print each result as it finishes."""
+    import queue
+    import shutil
+    from concurrent.futures import ThreadPoolExecutor
+    base, trees = _worktrees(min(jobs, len(scripts)))
+    free = queue.Queue()
+    for w in trees:
+        free.put(w)
+
+    def one(s):
+        w = free.get()
+        try:
+            r = subprocess.run([sys.executable, str(w / "tools" / "verify_logs.py"), "--timeout", str(timeout), s],
+                               cwd=w, capture_output=True, text=True)
+            out = "\n".join(l for l in r.stdout.splitlines() if not l.startswith("ENV  "))
+            print(out or f"FAIL {s}: no output\n{r.stderr[-2000:]}", flush=True)
+            return r.returncode == 0
+        finally:
+            free.put(w)
+
+    try:
+        with ThreadPoolExecutor(len(trees)) as ex:
+            ok = list(ex.map(one, scripts))
+    finally:
+        for w in trees:
+            subprocess.run(["git", "worktree", "remove", "--force", str(w)], cwd=ROOT, capture_output=True)
+        shutil.rmtree(base, ignore_errors=True)
+    return ok
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scripts", nargs="*")
     ap.add_argument("--changed", metavar="BASE")
     ap.add_argument("--timeout", type=int, default=3600)
+    ap.add_argument("--jobs", type=int, default=1,
+                    help="run this many scripts at once, each in its own temporary git worktree (default 1). "
+                         "Use 3 on a 4-CPU container; keep 1 for scripts that already use every CPU (scorecards).")
     a = ap.parse_args()
     scripts = list(a.scripts) + (changed_scripts(a.changed) if a.changed else [])
     if not scripts:
         print("nothing to verify")
         return 0
     print("ENV  " + env_line())
-    ok = [verify(s, a.timeout) for s in scripts]
+    if a.jobs > 1 and len(scripts) > 1:
+        ok = run_parallel(scripts, a.timeout, a.jobs)
+    else:
+        ok = [verify(s, a.timeout) for s in scripts]
     return 0 if all(ok) else 1
 
 

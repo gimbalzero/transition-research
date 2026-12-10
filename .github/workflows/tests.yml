@@ -51,4 +51,4 @@ jobs:
           else
             BASE=origin/main
           fi
-          python tools/verify_logs.py --changed "$BASE" --timeout 7200
+          python tools/verify_logs.py --changed "$BASE" --timeout 7200 --jobs 2
