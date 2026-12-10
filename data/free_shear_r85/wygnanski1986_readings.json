@@ -1,0 +1,8 @@
+{
+ "source": "Wygnanski, Champagne & Marasli 1986, J. Fluid Mech. 168, 31-71 (figures 9, 10, 11); read by eye from the page rendered at 120-250 dpi; see README",
+ "k_over_u2_interval": [1.1, 1.4],
+ "airfoil": {"uv_over_u02": 0.048, "uv_half_spread": 0.0035, "urms_max_over_u0": 0.405, "urms_half_spread": 0.005,
+             "where": "uv: fig 11 (x/theta 733), data points, +0.0485 / -0.047; fig 10 eight stations 485-800 give 0.046-0.053; u': fig 9 squares x/theta 650-950, 0.40-0.41"},
+ "solid_strip": {"uv_over_u02": 0.037, "uv_half_spread": 0.0013, "urms_max_over_u0": 0.312, "urms_half_spread": 0.007,
+             "where": "uv: fig 11 (x/theta 614), data points, +0.038 / -0.0355; u': fig 9 circles x/theta 500-650, 0.305-0.32"}
+}

@@ -1,0 +1,79 @@
+Result 85: M2 = max|uv| / (U_ex sqrt(k_max)); band 0.102-0.124 (committed 8714eda)
+columns: dataset | class | scope | independent | M2 [interval] | vs band | T = uv/U_ex^2 | K = k/U_ex^2 | a = uv/k | note
+
+== In scope, independent (obtained after the rule commit) ==
+  O&W raw: u'/dU 0.1808, v'/dU 0.1458 (+-0.0076 over x 700-1500 mm), w'/dU 0.1414 (+-0.0073), uv/dU^2 0.0124 (+-0.0021 upper/lower curve), k/dU^2 0.0370
+spatial ML Oster&Wygnanski1982 r0.6          | ML     | in    | yes   | 0.1292 [0.1065, 0.1518] | out (overlaps) | T 0.0497 | K 0.1479 | a 0.336 | U_ex/U_conv 0.25; digitised (AGARD SHL03); uv scatter band dominates
+  Delville: r = Ub/Ua = 0.539 (U_ex/U_conv 0.299); k_max/dU^2 0.0312, 0.0334, 0.0340; uv_max/dU^2 0.0108, 0.0117, 0.0118 (x 650/800/950); M2 per station 0.1218, 0.1285, 0.1279
+  Delville check: k_max from 0800.m2 = 0.0334 vs kuv x=800 0.0334
+spatial ML Delville SHL04 r0.54              | ML     | in    | yes   | 0.1260 [0.1227, 0.1294] | out (overlaps) | T 0.0457 | K 0.1315 | a 0.348 | tabulated, w' measured; interval = station half-spread
+  Wygnanski 1986: k_max/u'^2_max closure c = 1.241 (Weygandt & Mehta far stations, x/theta >= 300), interval 1.1-1.4
+  airfoil: uv/u0^2 0.0480 (+-0.0035), u'max/u0 0.405 (+-0.005), k/u0^2 0.2035
+plane wake Wygnanski1986 airfoil             | wake   | in    | yes*  | 0.1064 [0.0894, 0.1261] | in             | T 0.0480 | K 0.2035 | a 0.236 | u0/U_inf 0.03-0.15; figure readings; k from u'^2 x c (closure); same lab as the other wake row
+  solid_strip: uv/u0^2 0.0370 (+-0.0013), u'max/u0 0.312 (+-0.007), k/u0^2 0.1208
+plane wake Wygnanski1986 solid_strip         | wake   | in    | yes*  | 0.1065 [0.0922, 0.1230] | in             | T 0.0370 | K 0.1208 | a 0.306 | u0/U_inf 0.03-0.15; figure readings; k from u'^2 x c (closure); same lab as the other wake row
+  Lusher 2026: d(theta)/dt (units theta_0 per t_hat) first maximum 12.58 at t_hat 0.78; roll-up later (second rate peak 16.92 at t_hat 2.08)
+  Lusher 2026 sensitivity: vortex-formation window t_hat 1.7-2.1 gives M2 0.1092 (0.0965-0.1270); not the shear-layer phase, not used
+  Lusher 2026: shear-layer window (rate within 15% of its first maximum): t_hat 0.62-0.98 (19 samples); max uv/dU^2 0.0132, max TKE/dU^2 0.0353
+temporal ML Lusher2026 (JAXA, max over x)    | ML     | in    | yes~  | 0.1406 [0.1353, 0.1460] | OUT (whole)    | T 0.0528 | K 0.1412 | a 0.374 | maxima over the z-averaged (x,y) field, not of an x-mean profile (biased high, unbounded); forced roll-up
+
+== Checks on rows already in R83 (not independent) ==
+  R&M SHL05 case1 (unforced), profiles t >= 100: n 7, uv/dU^2 0.0104, k/dU^2 0.0305, M2 0.1193 (range 0.1148-0.1258)
+check: temporal ML R&M DNS unforced          | ML     | in    | no    | 0.1193 [0.1148, 0.1258] | in             | T 0.0417 | K 0.1220 | a 0.342 | DNS uv and w' (R83 used momentum-balance uv)
+  R&M SHL05 case2 (weakly forced), profiles t >= 100: n 4, uv/dU^2 0.0093, k/dU^2 0.0303, M2 0.1069 (range 0.0901-0.1214)
+check: temporal ML R&M DNS weakly forced     | ML     | in    | no    | 0.1069 [0.0901, 0.1214] | in             | T 0.0372 | K 0.1211 | a 0.307 | DNS uv and w' (R83 used momentum-balance uv)
+  R&M SHL05 case3 (strongly forced), profiles t >= 100: n 7, uv/dU^2 0.0097, k/dU^2 0.0394, M2 0.0986 (range 0.0477-0.1575)
+check: temporal ML R&M DNS strongly forced   | ML     | in    | no    | 0.0986 [0.0477, 0.1575] | out (overlaps) | T 0.0389 | K 0.1578 | a 0.246 | DNS uv and w' (R83 used momentum-balance uv)
+check: plane wake W&M measured peaks         | wake   | in    | no    | 0.1184 [0.1141, 0.1214] | in             | T 0.0443 | K 0.1403 | a 0.316 | sum of component peaks (k_max overestimated); R83 used momentum-balance uv
+
+== Out of scope (large velocity excess), reported ==
+  W&F: u' 0.1756, v' 0.1372, w' 0.1503 (/U1), uv/U1^2 0.0090, k/U1^2 0.0361
+single-stream ML Wygnanski&Fiedler1970       | ML     | out   | yes   | 0.0952 [0.0910, 0.0994] | OUT (whole)    | T 0.0362 | K 0.1445 | a 0.250 | U_ex/U_conv 1; digitised (AGARD SHL00); uv unit (x100) inferred
+still-air plane jet Cafiero&Vassilicos2019   | jet    | out   | yes   | 0.0445 [0.0392, 0.0479] | OUT (whole)    | T 0.0140 | K 0.0993 | a 0.141 | figure readings, x/h 25-50; Rxy/u0^2 drifts 0.0156->0.0126 (non-equilibrium)
+  (G&W in R83: M2 0.081, T 0.023, K 0.085)
+
+== Round flows (U_ex = centreline excess/deficit; no pass/fail; from R83's json) ==
+  round jet HCG        M2 0.0709  T 0.0209  K 0.0867  (R64/R83 assumptions: wake uv from momentum balance, k/u'^2 1.25)
+  round wake disk      M2 0.2982  T 0.3668  K 1.5125  (R64/R83 assumptions: wake uv from momentum balance, k/u'^2 1.25)
+  round wake DNS       M2 0.2145  T 0.1445  K 0.4538  (R64/R83 assumptions: wake uv from momentum balance, k/u'^2 1.25)
+
+== Verdict by the committed rule ==
+independent in-scope datasets: 5 (ML, wake); whole interval outside: 1; central inside: 2/5
+VERDICT (all five): INCONCLUSIVE
+without the caveated rows (Lusher max-over-x, Wygnanski closure): 2 datasets, central inside 0, whole outside 0
+still-air jet question: independent still-air datasets with M2 <= 0.095: 1 of 1 (need 2 to decide) -> undecided by the rule; Cafiero's M2 is 0.044, below G&W's 0.081
+
+== POST HOC: how much of M2 is kinematics? ==
+Temporal self-similar flow, U - U_inf = U_ex f(y/b), b = half-excursion width (f(1) = 1/2 for jet/wake;
+|U - U_c| = U_ex/2 at y = b for the mixing layer). Mean momentum dU/dt = d(-uv)/dy gives exactly
+  jet/wake (U_ex b = const):  -uv/U_ex^2 = S_ex eta f(eta),            S_ex = (1/U_ex) db/dt
+  mixing layer (U_ex const):  -uv/U_ex^2 = S_ex int_eta^inf eta' F' deta' (F = (U - U_c)/U_ex)
+so T = uv_max/U_ex^2 = C_shape x S_ex and M2 = sqrt(a T) = sqrt(a C_shape S_ex), a = uv_max/k_max.
+  C_shape: Gaussian jet/wake 0.5151; erf mixing layer 1.1829; mixing-layer theta/b = 0.8365
+  flow | S_ex | T = C S_ex (kinematic) | T data (R83, U_ex) | a = uv/k (data) | sqrt(a C S_ex)
+  temporal jet vRH2014 (S 0.0715)          | 0.0715 | 0.0368 | 0.0398 | 0.309 | 0.1067
+  temporal jet Cimarelli2021 (S 0.071)     | 0.0710 | 0.0366 | 0.0368 | 0.290 | 0.1030
+  plane wake MRE unforced (S 0.060)        | 0.0600 | 0.0309 | 0.0309 | 0.378 | 0.1080
+  plane wake MRE weakly forced (S 0.105)   | 0.1050 | 0.0541 | 0.0541 | 0.272 | 0.1213
+  temporal ML R&M TBL (r 0.014)            | 0.0335 | 0.0396 | 0.0396 | 0.342 | 0.1164
+  temporal ML R&M GTBL (r 0.017)           | 0.0406 | 0.0481 | 0.0481 | 0.321 | 0.1242
+  Unforced temporal set (2 jets, MRE wake, R&M TBL): max/min of each factor
+    S  : max/min 2.136, sd(ln) 0.3561
+    C  : max/min 2.296, sd(ln) 0.3919
+    T  : max/min 1.082, sd(ln) 0.0359
+    K  : max/min 1.113, sd(ln) 0.0475
+    a  : max/min 1.181, sd(ln) 0.0683
+    M2 : max/min 1.127, sd(ln) 0.0492
+  var(ln M2) = (var ln a + var ln T + 2 cov)/4: 0.00242 = (0.00467 + 0.00129 + 2 x 0.00185)/4
+  In-scope rows of this result: spread of T, K, a and M2 (max/min)
+    independent in-scope         T  : 0.0370-0.0528, max/min 1.428
+    independent in-scope         K  : 0.1208-0.2035, max/min 1.685
+    independent in-scope         a  : 0.2359-0.3744, max/min 1.587
+    independent in-scope         M2 : 0.1064-0.1406, max/min 1.322
+    all in-scope incl. checks    T  : 0.0370-0.0528, max/min 1.428
+    all in-scope incl. checks    K  : 0.1208-0.2035, max/min 1.685
+    all in-scope incl. checks    a  : 0.2359-0.3744, max/min 1.587
+    all in-scope incl. checks    M2 : 0.0986-0.1406, max/min 1.427
+  independent in-scope rows: var(ln M2) = (var ln a 0.02559 + var ln T 0.01483 + 2 cov 0.00438)/4 = 0.01229; the square root alone would give sd(ln M2) = 0.1005 with no covariance
+
+Convergence: worst relative change n 400 -> 800 (peaks) and 4000 -> 8000 equivalents: 0.040% (limit 2%)
