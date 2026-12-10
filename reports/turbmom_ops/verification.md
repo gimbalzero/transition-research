@@ -25,6 +25,7 @@ number against the committed log to 1% relative or 0.1 absolute.
 | 65 | turbmom_r65_cmu_state | PASS | 2026-12-10 | parent | fresh worktree at e6f3899, pinned env |
 | 66 | turbmom_r66_vprime, turbmom_r66_amend1 | PASS | 2026-12-10 | parent | same run |
 | regression | turbmom_scorecard_unified | PASS | 2026-12-10 | parent | periodic re-run after R62-R64 merges; no drift |
+| 67-71 | turbmom_r67_bwall, r68_phi, r69_rayleigh, r70_withinclass, r71_length | PASS | 2026-12-10 | parent | fresh worktree at b9ab89b, pinned env |
 
 Periodic regression: after every three merges, the parent re-runs `tools/verify_logs.py validation/turbmom_scorecard_unified.py`
 plus the newest result's scripts, and adds a row here, so that drift from code changes or environment changes is
