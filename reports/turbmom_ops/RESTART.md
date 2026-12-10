@@ -137,6 +137,8 @@ survivor; at most 2-3 child sessions at once.
 
 **D7 (2026-12-10): stage 1 gate met for channel and pipe, post hoc.** 1/L^2 = 1/(1.43y)^2 + 1/W^2 with the free-shear W and wake C (coefficient 1), L_eps = 2L: channel -1.25..-0.28%, pipe -1.42..-0.51%, open channel -2.27..-0.77%, Couette +2..+8% (fails). No p, no q. Exponent 2 chosen post hoc. R87 asked to test this form held-out.
 
+**D8 (2026-12-10): negative.** In flat-plate BL DNS the length is again linear then flat, but the flat value is 0.52 W (W = int tau dy / tau_wall = 0.62 d99), not W as in ducts. Next derivation D9: what halves the length at a free edge.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about

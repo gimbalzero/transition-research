@@ -288,3 +288,23 @@ quadrature argument is a rationale, not a derivation, and 1.5–2.5 would all pa
 the rest: the wake's C and W now set the duct core. Not yet a result: it needs the held-out geometry test (R87 has
 been asked to carry this form too) and then boundary layers and free shear with the same code path (stage 2–3).
 Couette's core (one-signed vorticity, no cap in the DNS, D5) remains unexplained by any width.
+
+## D8. Does the D7 length carry to a boundary layer? A-priori, DNS only (2026-12-10) — NEGATIVE
+
+**Literature first.** Known background: the outer eddy viscosity of a boundary layer is lower than a duct's when both
+are scaled on thickness (Clauser 1956, ν_t ≈ 0.018 U_e δ*; stronger wake than in a channel). No new search needed.
+
+**Check** (`validation/turbmom_d8_bl_apriori.py`, Schlatter & Örlü DNS, Re_τ 250–1270). W = ∫total stress dy / wall
+stress = 0.61–0.62 δ99. The DNS length L_k = ν_t/(C√k) is again linear then **flat** (0.31–0.34 δ99 from 0.4 to
+0.8 δ99), which supports the linear-then-flat picture. But the flat value is **0.52 W**, not W: the D7 formula is 20% too
+long at 0.3 δ99 and 45–70% too long from 0.6 δ99 outward.
+
+**Conclusion.** With coefficient 1 the same width does not serve the duct core and the boundary-layer outer region:
+they differ by a factor 1.9. So D7 unifies wake constant and duct core, not yet the boundary layer. This is the
+same factor-of-two family as Results 72 and 83 (shape-free widths spread 2.1–2.3× over free shear flows).
+**Open question for the next derivation (D9):** what differs between a duct core and a boundary-layer edge that
+halves the length. Candidates to examine on paper and in the DNS before any solve: (a) the far side is a second
+wall layer of opposite vorticity in the duct but irrotational fluid in the boundary layer; (b) the stress profile is
+linear in the duct but concave near a free edge, so a width weighted by stress *gradient* (the momentum sink)
+rather than stress may separate them; (c) Result 82's finding that the boundary-layer length follows the vorticity
+thickness U_e / max outer dU/dy.
