@@ -1,0 +1,48 @@
+---
+name: turbmom-run-result
+description: The end-to-end workflow for a turbmom research session producing Result NN (rule commit before solving, held-out tests, convergence, scorecard, verification, write-up, run report, report to parent). Use whenever your task is to test a rule or idea and write RNN.md.
+---
+# Producing Result NN
+
+Run `date -u` at every phase boundary and keep the times for the run report.
+
+0. **Orient (aim for 15 min or less).** Read CLAUDE.md, `reports/turbmom_session_brief.md`,
+   `reports/turbmom_ops/lessons.md`, the result files your task names, and only the code they cite. Load
+   `turbmom-env-setup`.
+1. **Screen first** (`turbmom-quick-screen`) if the rule is new. A rule that fails a data-only or fast-mode screen
+   can be reported in an hour instead of four.
+2. **Rule commit (before any held-out solve).** In RNN.md write:
+   - the rule;
+   - each constant, and the designated case that fixes it;
+   - the pass criteria;
+   - the expected outcome per row, with reasoning;
+   - which rows are not blind;
+   - the held-out targets, with sources.
+
+   Commit and push. Then send the parent one message: "rule committed: <one line> <hash>".
+3. **Code.** Add new ingredients as options; defaults stay unchanged. Add a test that the option-off path is
+   bit-identical. Reuse `src/turbmom/{unify,sigma,bl,walljet,scorecard}.py`.
+4. **Solve.** Write the validation script as `validation/turbmom_<topic>.py` writing a `.log`. Run independent
+   pieces as parallel background jobs. Watch them with Monitor; never end a turn while a job runs.
+   Every rate is solved at two resolutions and counts only if the two agree within 2%.
+   Commit and push the logs as soon as they exist.
+5. **Standard held-out set (always).** Use `validation/turbmom_unify_r61.py`'s definitions:
+   - the round wake (`unify.symmetric(kind="round_wake")`, target S 0.27-0.68, round/plane wake 2.6-9.4);
+   - the HCG round-jet profiles (`data/round_jet_hcg1994`);
+   - the MRE wake stress shape (`data/plane_wake_moser1998`);
+   - the Rogers & Moser mixing-layer growth (`data/mixing_layer_rogers_moser1994`).
+6. **Scorecard.** `src/turbmom/scorecard.py`, `score(model, mode)`: add your model and run full mode if
+   feasible, fast mode otherwise, and say which.
+7. **Early stop.** If a declared decisive criterion fails clearly, message the parent at once ("decisive fail:
+   ...") and finish only the write-up and the scorecard row.
+8. **Verify.** `python3 tools/verify_logs.py validation/<your scripts>` and `python3 -m pytest -q` must both
+   pass.
+9. **Write-up.** RNN.md: Question, Data, Rule (as committed), Results, Diagnosis, Verdict (met/missed per
+   criterion). Put `Index line: ...` at the top. Do not edit the plan index; the parent adds it. Add one findings
+   bullet only if the synthesis changes. End with "## Run report" from `reports/turbmom_ops/run_report_template.md`
+   (measured minutes per phase, hiccups and their cost, speed-ups).
+10. **Report.** Push to your branch, never main. send_message to the parent: verdict, key numbers, commit hash,
+    and a 3-line timing summary.
+
+Message the parent only at these milestones: rule committed, decisive fail, blocked (needs data or a decision),
+final.

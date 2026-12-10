@@ -1,0 +1,59 @@
+# turbmom: restart guide (state as of 2026-12-10)
+
+Read this to resume the research from where it stands. The parent session updates it after every result.
+
+## Goal
+One physical principle that predicts turbulent momentum transport, the mean velocity profile and drag, from
+geometry, fluid properties and the driving forces. It should hold in wall flows and in free shear flows (jets,
+wakes, mixing layers) with one law, one constant set and no per-flow switches, and be tested at new speeds and
+geometries without retuning.
+
+## What is established (verified, on main)
+- **Wall flows: the stress-length principle works.** l = kappa D d tau^p (r/R)^q, with 5 constants fixed once. Drag
+  is within about 2% in channel, pipe and open channel; -3% to -7% in Couette; -6% to +7% in marched boundary
+  layers; and it holds on many held-out geometries (ducts, annuli, Couette-Poiseuille families). It is as good as or
+  better than Spalart-Allmaras and k-omega on every wall flow tested. Synthesis:
+  `reports/Turbulent momentum transport findings.md`.
+  Figure: `reports/figures/turbmom_scorecard.png`.
+- **Free shear: no single rule passes yet.** The best unified rule is Result 61, the entrainment-edge family of
+  Result 52 with the production-site axis factor and the geometric entrainment width. It scores 51/73 on the shared
+  scorecard (`reports/turbmom_results/scorecard.md`). Wall flows, ZPG, 4 of 5 APG layers, the plane jet, the wake,
+  wake/jet and (marginally) the round jet are all in range at once.
+- **Blind tests falsify mean-shear-set eddy velocities in free shear (Result 61):**
+  - the axisymmetric wake needs S 0.27-0.68 and round/plane wake 2.6-9.4; the rule gives 0.052 and 0.79;
+  - HCG round-jet profiles: peak stress -29%, nu_t -21%;
+  - nu_t vanishes on the axis and at the front, where the data are flat.
+- **Data facts that constrain any principle:**
+  - free-shear growth rates depend on initial conditions: plane wake S 0.072-0.103 across 13 bodies, round wake
+    0.27-0.68, mixing layer 0.014-0.022, so targets are ranges;
+  - measured u'/u0 is about 1 in round wakes vs 0.3-0.4 in plane wakes;
+  - the stress-fraction fall-off exponent of nu_t is 0.25 in BLs vs 0.37-0.45 in the round jet.
+- **Negative results that rule out whole families (do not retry):**
+  - engulfment length sink (54);
+  - region-size length limit (56);
+  - finite-eddy velocity difference (57);
+  - any local nu_t shape law (58): wake/jet stays at 0.41-0.48;
+  - sigma front with length limit (59).
+
+## In flight (check `list_sessions children=true` and the branches claude/turbmom-unify-r62, -r63)
+- **Result 62:** transported-intensity closures (Results 41, 50, 53, 54; plus k-omega and SA) on the axisymmetric
+  wake. This is the blind discriminator: does an eddy velocity carried along the flow give round/plane wake > 1?
+- **Result 63:** a bounded eddy viscosity with no zeros on the axis or front, within Result 61's framework.
+
+## Next decisions
+- If Result 62 passes the round wake, combine the transported eddy velocity with Result 61's entrainment edge, and
+  re-score everything plus the held-out set.
+- If it fails, the missing input is probably non-local in time (the initial conditions / coherent structures that
+  set the free-shear ranges). Test that through the forced-vs-unforced spread (MRE 1998, Wygnanski 1986).
+
+## How to resume
+1. Read `CLAUDE.md`, then this file, then `reports/turbmom_ops/lessons.md`.
+2. As a parent: load the `turbmom-parent-orchestrate` skill. As a researcher: load `turbmom-run-result`.
+3. Environment: the `turbmom-env-setup` skill.
+4. The owner's standing instructions:
+   - work autonomously;
+   - merge results to main promptly (verify in the background);
+   - report honestly and never overclaim;
+   - notify the owner only for a verified groundbreaking result, in 2 sentences;
+   - tell the owner which papers cannot be obtained;
+   - no long scheduled wake-ups; react to events.

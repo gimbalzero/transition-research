@@ -6,3 +6,5 @@ __pycache__/
 data/sources/
 validation/turbmom_unify_sigma.cache.json
 validation/*.cache.json
+.claude/worktrees/
+worktrees/
