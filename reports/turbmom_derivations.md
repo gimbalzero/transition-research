@@ -696,3 +696,8 @@ depends on its starting intensity.
 a co-flowing stream join the two limits; their normalised growth should fall from the still-air value to the
 temporal value as the co-flow rises, by the model's factor (2.1) if the model is right and by about 1.5 if the
 measurements above are. Sources to find: Bradbury & Riley (1967), Everitt & Robins (1978).
+
+**D17a outcome (Codex strain check, `reports/turbmom_ops/d16_strain_check.md`).** Tested as stated in advance: stress/k
+does not fall with the normal-stress share of production (Spearman +0.09 over nine flows). The temporal mixing layers,
+with no streamwise strain at all, span 0.25–0.35 with forcing alone, so the spatial plane jet's 0.277 lies inside the
+starting-condition band. The strain idea is closed.
