@@ -177,6 +177,8 @@ lines; removed, re-verification running. Remote main now carries the shared Clau
 
 **2026-12-10, D19 and Result 91 launch.** Result 90 decisive PASS reported by the child (self-consistent G 0.887, round/plane jet 0.97; not yet merged/verified). D19: the R74 model at constant x0.9 matches the temporal plane jet (S, q, P/ε) and is wrong only in the step to space (2.08 vs measured 1.40–1.83); one exact omission found, the normal-stress term of the momentum equation (estimate: step → ~1.7). Result 91 running (child session_017M8mhrRfTXWBxCKhg4nfqy, branch `research/turbmom-r91`, reserved at 36bf4cf): criterion plane jet/plane wake ≤ 1.83. Dropped on paper: length lag, length ∝ l_s (mixing layer off by 2).
 
+**2026-12-10, R90 verified, R91 partial, D20 and Result 92 launch.** R90 merged and verified PASS (round/plane jet 0.97). R91 decisive: PARTIAL (plane jet/wake 2.06 → 1.84 with the normal-stress term; pass line 1.83; energy did not amplify the cut); child still writing up. D20 (post hoc candidate): one outer length per connected turbulent region, L² = ½ Σ T_i² over its one-signed-stress layers: mirrored flows unchanged, mixing layer r_m 0.0204 / 0.0151 (measured 0.016–0.022 / 0.014 unforced), boundary layer C_f −0.2 to +4.3% (not passed). Result 92 running (child session_017M8mhuHm2gvnU3A2L1zmhv, branch `research/turbmom-r92`, reserved at d1619b4): annulus thin-rod friction ratio within ±5%, then Couette–Poiseuille. Owner (same day): keep deriving, never fit, never case-specific.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about
