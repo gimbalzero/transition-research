@@ -20,6 +20,10 @@ wall with k = 0 there, and everywhere
                      y* = y sqrt(|tau|) (nu = 1),  tau = (1 + nu_t) du/dy (total stress, previous Picard iterate),
                      eps = C_D k^1.5 / L_eps,  L_eps = eps_ratio L, or with eps_cap = c:
                      L_eps = D [(eps_ratio LW y)^-n + (c W)^-n]^(-1/n)   (klwidth's elength, the same D).
+Option const phi_inf / xi_h (Result 97, candidate K2; wall="klwidth" with eps_cap only; default absent = off): the
+transport length becomes (3/2) Phi Lambda_u D with Lambda_u = (eps_ratio LW y)^-n + (eps_cap W)^-n)^(-1/n) (the
+undamped dissipation length) and Phi = phi_inf / (1 + xi_h Lambda/y), Lambda = Lambda_u (share_damped False, default)
+or D Lambda_u (share_damped True). The dissipation length is unchanged (D Lambda_u).
 No new constant. `developed` is the fully developed channel limit of the same wall layer (same nu_t, length,
 damping, k-equation assembly and wall condition), used to check the option against klwidth.solve("channel").
 """
@@ -62,13 +66,26 @@ def nut_of(y, u, k, W, c, a1=None, wall="patch", nut_prev=None):
     wall="klwidth": nu_t = C sqrt(k) D L everywhere (D from nut_prev); returns the damped length and index 0."""
     S = np.gradient(u, y)
     if wall == "klwidth":
-        L = damping(y, S, nut_prev, c) * length(y, W, c)
+        D = damping(y, S, nut_prev, c)
+        if c.get("phi_inf") is not None:                   # Result 97: L_nu = (3/2) Phi Lambda (share option)
+            if c.get("eps_cap") is None:
+                raise ValueError("the share option needs eps_cap")
+            n = c["n"]
+            with np.errstate(over="ignore", divide="ignore"):
+                Lu = ((c["eps_ratio"] * c["LW"] * np.maximum(y, 1e-300)) ** -n + (c["eps_cap"] * W) ** -n) ** (-1.0 / n)
+            Lp = D * Lu if c.get("share_damped", False) else Lu
+            phi = c["phi_inf"] / (1.0 + c["xi_h"] * Lp / np.maximum(y, 1e-300))
+            L = D * 1.5 * phi * Lu
+        else:
+            L = D * length(y, W, c)
         nut = c["C"] * np.sqrt(np.maximum(k, 0.0)) * L
         if a1 is not None:
             nut = np.minimum(nut, a1 * k / np.maximum(np.abs(S), 1e-300))
         return nut, 0, L, S
     if wall != "patch":
         raise ValueError("wall must be 'patch' or 'klwidth'")
+    if c.get("phi_inf") is not None:
+        raise ValueError("the share option needs wall='klwidth'")
     tw = max((u[1] - u[0]) / (y[1] - y[0]), 1e-300)
     yp = y * np.sqrt(tw)
     j0 = int(np.argmax(yp >= c["Y0"]))
