@@ -1,15 +1,15 @@
 flow,model,Re,drag_error_pct
-channel,Stress-length principle,180,10.3
+channel,Stress-length principle,186,1.7
 channel,Stress-length principle,550,-1.7
 channel,Stress-length principle,934,0.2
 channel,Stress-length principle,2000,0.6
 channel,Stress-length principle,4179,-0.5
-channel,Spalart–Allmaras,180,5
+channel,Spalart–Allmaras,186,-3.01333
 channel,Spalart–Allmaras,550,-1.4
 channel,Spalart–Allmaras,934,1.5
 channel,Spalart–Allmaras,2000,2.5
 channel,Spalart–Allmaras,4179,1.8
-channel,k–ω (2006),180,15.8
+channel,k–ω (2006),186,6.6
 channel,k–ω (2006),550,-0.5
 channel,k–ω (2006),934,0.6
 channel,k–ω (2006),2000,0.2

@@ -1,8 +1,9 @@
-"""Figures for the turbulent-momentum-transport programme (reads logs only, runs in seconds).
+"""Figures for the turbulent-momentum-transport programme (reads logs; one SA solve for the Re_tau 186 point).
 
     python validation/turbmom_figures.py -> reports/figures/turbmom_*.pdf/.png/.csv
 """
 import re
+import sys
 from pathlib import Path
 import numpy as np
 import matplotlib
@@ -42,6 +43,19 @@ def scorecard():
         parts = re.findall(r"drag\s+([+-][\d.]+)%", line)
         if len(parts) == 2:
             models["k–ω (2006)"][line.split()[0]] = float(parts[1])
+    # Result 37: the channel "180" file is at Re_tau = 186.3 (read on its own grid); the header reading made
+    # every model's lowest channel point wrong. Replace it with the grid reading for all three models:
+    # principle and k-omega from Result 50's unified log, Spalart-Allmaras solved here on the same profile.
+    m186 = re.search(r"^\s*channel186\s+([+-][\d.]+)%\s+[+-][\d.]+%\s+([+-][\d.]+)%", (V / "turbmom_unify_sigma.log").read_text(), re.M)
+    sys.path.insert(0, str(V.parent / "src"))
+    from turbmom.data import load_all
+    from turbmom import sa, rans1d
+    p186 = [p for p in load_all(channel_re_from_grid=True) if p.name == "channel186"][0]
+    sa186 = 100 * rans1d.compare(p186, sa.solve(p186.geometry, p186.Re_tau))["Cf_err"]
+    for mname, val in (("Stress-length principle", float(m186.group(1))), ("k–ω (2006)", float(m186.group(2))),
+                       ("Spalart–Allmaras", sa186)):
+        models[mname].pop("channel180", None)
+        models[mname]["channel186"] = val
     bl = {"Stress-length principle": re.findall(r"(\d+):([+-][\d.]+)%", (V / "turbmom_scorecard.log").read_text().split("ZPG boundary layer")[1].splitlines()[0]),
           "Spalart–Allmaras": re.findall(r"Re_theta\s+(\d+)\s+cf DNS [\d.]+ model [\d.]+ \(\s*([+-][\d.]+)%", (V / "turbmom_bl_march.log").read_text().split("== stress_length")[0])}
     panels = [("channel", "Channel"), ("open_channel", "Open channel"), ("pipe", "Pipe"), ("couette", "Couette"), ("bl", "Boundary layer (ZPG, marched)")]

@@ -1,0 +1,229 @@
+RESULT 58, STAGE A (data only).  Part 1: shape of nu_t/nu_max on the outward branch of each region
+front = outermost |uv| = 0.01 tau_R where reached, else 0.05 (marked *)
+
+1a. nu_t/nu_max against distance from the front in units of W (stress-weighted size)
+  flow                                            d/W=0.05   d/W=0.1   d/W=0.2   d/W=0.3   d/W=0.5  d/W=0.75   kR/tauR
+  plane_jet Gutmark & Wygnanski 1976            *      nan       nan       nan       nan      0.51      0.64   3.61
+  round_jet Hussein, Capp & George 1994 (curve        0.17      0.27      0.43      0.54      0.72      0.93   4.16
+  mixing_layer Bell & Mehta 1990, U2/U1 = 0.6 (7        nan       nan       nan       nan       nan      0.73   3.50
+  wall_jet x/b 40                                      nan       nan       nan       nan       nan       nan   28.60
+  wall_jet x/b 70                                     0.04      0.09      0.09      0.09      0.05      0.34   3.10
+  wall_jet x/b 100                              *      nan       nan      0.06      0.10      0.21      0.16   3.26
+  bl_zpg Re_theta 1000                                0.29      0.30      0.33      0.38      0.50      0.70   5.08
+  bl_zpg Re_theta 2000                                0.29      0.31      0.34      0.39      0.53      0.76   5.22
+  bl_zpg Re_theta 3030                                0.28      0.30      0.34      0.39      0.54      0.77   5.38
+  bl_zpg Re_theta 4060                                0.31      0.32      0.36      0.42      0.56      0.78   5.48
+  bl_apg b1n Re_theta 2239 beta 0.99                  0.30      0.32      0.36      0.42      0.62      0.85   3.45
+  bl_apg b1n Re_theta 2758 beta 0.92                  0.32      0.32      0.36      0.43      0.63      0.89   3.50
+  bl_apg b1n Re_theta 3211 beta 0.73                   nan      0.35      0.39      0.43      0.58      0.84   3.53
+  bl_apg b2n Re_theta 2581 beta 2.10                  0.30      0.31      0.34      0.41      0.62      0.90   19.72
+  bl_apg b2n Re_theta 3255 beta 2.00                  0.34      0.34      0.38      0.44      0.62      0.85   21.38
+  bl_apg b2n Re_theta 3802 beta 1.31                  0.35      0.32      0.38      0.44      0.61      0.90   22.35
+  bl_apg m13n Re_theta 2402 beta 1.15                  nan      0.36      0.38      0.42      0.58      0.86   3.43
+  bl_apg m13n Re_theta 2919 beta 1.01                 0.34      0.34      0.36      0.41      0.58      0.84   3.52
+  bl_apg m13n Re_theta 3365 beta 0.83                 0.33      0.36      0.37      0.41      0.60      0.81   3.59
+  bl_apg m16n Re_theta 2744 beta 2.49                 0.34      0.35      0.39      0.44      0.63      0.88   3.47
+  bl_apg m16n Re_theta 3402 beta 2.10                  nan      0.38      0.40      0.44      0.61      0.86   3.54
+  bl_apg m16n Re_theta 3902 beta 1.23                  nan      0.44      0.40      0.44      0.63      0.84   3.57
+  bl_apg m18n Re_theta 2961 beta 4.42                  nan      0.36      0.36      0.42      0.62      0.88   3.50
+  bl_apg m18n Re_theta 3762 beta 3.56                 0.28      0.31      0.36      0.41      0.62      0.83   3.59
+  bl_apg m18n Re_theta 4275 beta 1.39                  nan      0.34      0.37      0.44      0.59      0.92   3.50
+
+1b. nu_t/nu_max at q_hat = 0.75 / 0.5 / 0.25 / 0.1 (outward branch), and the exponent a of q_hat^a (rms of log f)
+  candidate k:
+    plane_jet Gutmark & Wygnanski 1976               0.54   0.50    nan    nan   a  0.77 rms  0.37
+    round_jet Hussein, Capp & George 1994 (curve     0.99   0.83   0.57   0.21   a  0.56 rms  0.25
+    mixing_layer Bell & Mehta 1990, U2/U1 = 0.6 (7    0.90   0.79   0.71    nan   a  0.13 rms  0.15
+    wall_jet x/b 40                                   nan    nan    nan    nan   a   nan rms   nan
+    wall_jet x/b 70                                   nan    nan    nan    nan   a  0.73 rms  0.96
+    wall_jet x/b 100                                  nan    nan   0.19   0.11   a  1.29 rms  0.74
+    bl_zpg Re_theta 1000                              nan   0.99   0.67   0.44   a  0.31 rms  0.12
+    bl_zpg Re_theta 2000                              nan   0.98   0.70   0.45   a  0.31 rms  0.13
+    bl_zpg Re_theta 3030                              nan   1.00   0.71   0.45   a  0.31 rms  0.13
+    bl_zpg Re_theta 4060                              nan   0.99   0.71   0.47   a  0.29 rms  0.13
+    bl_apg b1n Re_theta 2239 beta 0.99               0.83   0.63   0.45   0.36   a  0.43 rms  0.13
+    bl_apg b1n Re_theta 2758 beta 0.92               0.85   0.65   0.46   0.37   a  0.43 rms  0.12
+    bl_apg b1n Re_theta 3211 beta 0.73               0.83   0.64   0.47   0.39   a  0.40 rms  0.14
+    bl_apg b2n Re_theta 2581 beta 2.10               0.66   0.42   0.30    nan   a  1.05 rms  0.13
+    bl_apg b2n Re_theta 3255 beta 2.00               0.70   0.45   0.34    nan   a  0.96 rms  0.10
+    bl_apg b2n Re_theta 3802 beta 1.31               0.67   0.44   0.35    nan   a  1.02 rms  0.11
+    bl_apg m13n Re_theta 2402 beta 1.15              0.83   0.61   0.45   0.38   a  0.41 rms  0.14
+    bl_apg m13n Re_theta 2919 beta 1.01              0.80   0.61   0.45   0.37   a  0.43 rms  0.15
+    bl_apg m13n Re_theta 3365 beta 0.83              0.79   0.63   0.46   0.37   a  0.41 rms  0.16
+    bl_apg m16n Re_theta 2744 beta 2.49              0.81   0.63   0.47   0.39   a  0.41 rms  0.12
+    bl_apg m16n Re_theta 3402 beta 2.10              0.81   0.63   0.49   0.40   a  0.39 rms  0.15
+    bl_apg m16n Re_theta 3902 beta 1.23              0.82   0.66   0.46   0.40   a  0.39 rms  0.14
+    bl_apg m18n Re_theta 2961 beta 4.42              0.79   0.60   0.44   0.35   a  0.43 rms  0.15
+    bl_apg m18n Re_theta 3762 beta 3.56              0.76   0.59   0.41   0.34   a  0.48 rms  0.15
+    bl_apg m18n Re_theta 4275 beta 1.39              0.78   0.58   0.47   0.35   a  0.46 rms  0.15
+    class mean a:  plane_jet 0.77  round_jet 0.56  mixing_layer 0.13  wall_jet nan  bl_zpg 0.30  bl_apg 0.54
+    spread of class-mean a: max-min = 0.63; mean rms (all) = 0.21; free-shear pooled a = 0.49
+  candidate tau:
+    plane_jet Gutmark & Wygnanski 1976               0.84   0.47   0.65   0.82   a  0.66 rms  0.36
+    round_jet Hussein, Capp & George 1994 (curve     0.95   0.78   0.55   0.33   a  0.49 rms  0.09
+    mixing_layer Bell & Mehta 1990, U2/U1 = 0.6 (7    0.90   0.81   0.70   0.90   a  0.10 rms  0.15
+    wall_jet x/b 40                                   nan    nan    nan    nan   a   nan rms   nan
+    wall_jet x/b 70                                   nan    nan    nan    nan   a  0.50 rms  0.83
+    wall_jet x/b 100                                  nan    nan   0.05   0.05   a  1.06 rms  0.81
+    bl_zpg Re_theta 1000                             0.96   0.77   0.54   0.40   a  0.37 rms  0.08
+    bl_zpg Re_theta 2000                             0.98   0.81   0.55   0.40   a  0.36 rms  0.07
+    bl_zpg Re_theta 3030                             0.99   0.83   0.56   0.40   a  0.36 rms  0.08
+    bl_zpg Re_theta 4060                             0.99   0.82   0.58   0.42   a  0.34 rms  0.07
+    bl_apg b1n Re_theta 2239 beta 0.99               0.82   0.64   0.46   0.37   a  0.41 rms  0.15
+    bl_apg b1n Re_theta 2758 beta 0.92               0.83   0.65   0.47   0.38   a  0.40 rms  0.13
+    bl_apg b1n Re_theta 3211 beta 0.73               0.82   0.64   0.48   0.40   a  0.38 rms  0.15
+    bl_apg b2n Re_theta 2581 beta 2.10               0.76   0.60   0.44   0.34   a  0.43 rms  0.18
+    bl_apg b2n Re_theta 3255 beta 2.00               0.82   0.62   0.48   0.40   a  0.38 rms  0.15
+    bl_apg b2n Re_theta 3802 beta 1.31               0.80   0.62   0.45   0.38   a  0.41 rms  0.16
+    bl_apg m13n Re_theta 2402 beta 1.15              0.82   0.62   0.46   0.39   a  0.37 rms  0.16
+    bl_apg m13n Re_theta 2919 beta 1.01              0.79   0.61   0.45   0.37   a  0.40 rms  0.17
+    bl_apg m13n Re_theta 3365 beta 0.83              0.78   0.63   0.47   0.38   a  0.38 rms  0.18
+    bl_apg m16n Re_theta 2744 beta 2.49              0.80   0.63   0.48   0.40   a  0.38 rms  0.15
+    bl_apg m16n Re_theta 3402 beta 2.10              0.80   0.64   0.49   0.41   a  0.36 rms  0.17
+    bl_apg m16n Re_theta 3902 beta 1.23              0.81   0.66   0.47   0.41   a  0.35 rms  0.16
+    bl_apg m18n Re_theta 2961 beta 4.42              0.79   0.61   0.45   0.36   a  0.39 rms  0.17
+    bl_apg m18n Re_theta 3762 beta 3.56              0.75   0.59   0.42   0.35   a  0.44 rms  0.16
+    bl_apg m18n Re_theta 4275 beta 1.39              0.77   0.58   0.47   0.38   a  0.40 rms  0.18
+    class mean a:  plane_jet 0.66  round_jet 0.49  mixing_layer 0.10  wall_jet nan  bl_zpg 0.36  bl_apg 0.39
+    spread of class-mean a: max-min = 0.56; mean rms (all) = 0.21; free-shear pooled a = 0.42
+  candidate defect:
+    plane_jet Gutmark & Wygnanski 1976               0.72   0.60   0.48    nan   a  0.43 rms  0.28
+    round_jet Hussein, Capp & George 1994 (curve     0.98   0.98   0.73   0.43   a  0.40 rms  0.31
+    mixing_layer Bell & Mehta 1990, U2/U1 = 0.6 (7    0.99   0.92   0.81   0.70   a  0.10 rms  0.10
+    wall_jet x/b 40                                   nan    nan    nan    nan   a   nan rms   nan
+    wall_jet x/b 70                                   nan    nan    nan    nan   a   nan rms   nan
+    wall_jet x/b 100                                  nan    nan    nan   0.05   a  0.79 rms  0.73
+    bl_zpg Re_theta 1000                              nan    nan    nan   0.82   a  0.13 rms  0.17
+    bl_zpg Re_theta 2000                              nan    nan    nan   0.85   a  0.12 rms  0.17
+    bl_zpg Re_theta 3030                              nan    nan    nan   0.87   a  0.13 rms  0.17
+    bl_zpg Re_theta 4060                              nan    nan    nan   0.86   a  0.11 rms  0.16
+    bl_apg b1n Re_theta 2239 beta 0.99                nan    nan   1.00   0.71   a  0.17 rms  0.16
+    bl_apg b1n Re_theta 2758 beta 0.92                nan    nan   1.00   0.73   a  0.16 rms  0.17
+    bl_apg b1n Re_theta 3211 beta 0.73                nan    nan   1.00   0.72   a  0.16 rms  0.15
+    bl_apg b2n Re_theta 2581 beta 2.10                nan    nan   0.99   0.64   a  0.20 rms  0.16
+    bl_apg b2n Re_theta 3255 beta 2.00                nan    nan   0.97   0.71   a  0.16 rms  0.15
+    bl_apg b2n Re_theta 3802 beta 1.31                nan    nan    nan   0.68   a  0.18 rms  0.16
+    bl_apg m13n Re_theta 2402 beta 1.15               nan    nan   1.00   0.69   a  0.16 rms  0.18
+    bl_apg m13n Re_theta 2919 beta 1.01               nan    nan   0.99   0.68   a  0.17 rms  0.16
+    bl_apg m13n Re_theta 3365 beta 0.83               nan    nan    nan   0.68   a  0.17 rms  0.14
+    bl_apg m16n Re_theta 2744 beta 2.49               nan    nan   0.93   0.67   a  0.17 rms  0.14
+    bl_apg m16n Re_theta 3402 beta 2.10               nan    nan   0.96   0.67   a  0.17 rms  0.14
+    bl_apg m16n Re_theta 3902 beta 1.23               nan    nan   0.98   0.71   a  0.15 rms  0.15
+    bl_apg m18n Re_theta 2961 beta 4.42               nan    nan   0.92   0.62   a  0.19 rms  0.15
+    bl_apg m18n Re_theta 3762 beta 3.56               nan    nan   0.92   0.61   a  0.21 rms  0.12
+    bl_apg m18n Re_theta 4275 beta 1.39               nan    nan   0.90   0.61   a  0.18 rms  0.15
+    class mean a:  plane_jet 0.43  round_jet 0.40  mixing_layer 0.10  wall_jet nan  bl_zpg 0.12  bl_apg 0.17
+    spread of class-mean a: max-min = 0.33; mean rms (all) = 0.19; free-shear pooled a = 0.31
+  candidate sfrac:
+    plane_jet Gutmark & Wygnanski 1976               0.66   0.64   0.49   0.65   a  0.33 rms  0.27
+    round_jet Hussein, Capp & George 1994 (curve     1.00   0.94   0.73   0.55   a  0.25 rms  0.07
+    mixing_layer Bell & Mehta 1990, U2/U1 = 0.6 (7    0.99   0.94   0.82   0.70   a  0.08 rms  0.13
+    wall_jet x/b 40                                  0.20   0.11   0.10   0.10   a  1.89 rms  0.83
+    wall_jet x/b 70                                  0.17   0.18   0.09   0.09   a  1.28 rms  1.36
+    wall_jet x/b 100                                 0.06   0.31   0.10   0.13   a  1.38 rms  1.24
+    bl_zpg Re_theta 1000                             0.97   0.89   0.71   0.53   a  0.26 rms  0.04
+    bl_zpg Re_theta 2000                             0.97   0.90   0.73   0.54   a  0.25 rms  0.04
+    bl_zpg Re_theta 3030                             0.96   0.87   0.71   0.52   a  0.27 rms  0.04
+    bl_zpg Re_theta 4060                             0.99   0.91   0.74   0.56   a  0.24 rms  0.05
+    bl_apg b1n Re_theta 2239 beta 0.99               0.94   0.85   0.69   0.52   a  0.27 rms  0.03
+    bl_apg b1n Re_theta 2758 beta 0.92               0.96   0.90   0.71   0.53   a  0.26 rms  0.04
+    bl_apg b1n Re_theta 3211 beta 0.73               0.94   0.85   0.69   0.52   a  0.26 rms  0.03
+    bl_apg b2n Re_theta 2581 beta 2.10               0.94   0.79   0.63   0.47   a  0.31 rms  0.03
+    bl_apg b2n Re_theta 3255 beta 2.00               0.97   0.86   0.76   0.54   a  0.24 rms  0.04
+    bl_apg b2n Re_theta 3802 beta 1.31               0.94   0.81   0.64   0.49   a  0.29 rms  0.05
+    bl_apg m13n Re_theta 2402 beta 1.15              1.00   0.94   0.75   0.54   a  0.24 rms  0.07
+    bl_apg m13n Re_theta 2919 beta 1.01              0.96   0.87   0.69   0.51   a  0.27 rms  0.04
+    bl_apg m13n Re_theta 3365 beta 0.83              0.91   0.80   0.65   0.50   a  0.28 rms  0.03
+    bl_apg m16n Re_theta 2744 beta 2.49              0.97   0.91   0.74   0.57   a  0.23 rms  0.04
+    bl_apg m16n Re_theta 3402 beta 2.10              0.94   0.86   0.68   0.54   a  0.25 rms  0.03
+    bl_apg m16n Re_theta 3902 beta 1.23              0.99   0.94   0.80   0.62   a  0.21 rms  0.07
+    bl_apg m18n Re_theta 2961 beta 4.42              0.96   0.92   0.73   0.56   a  0.24 rms  0.05
+    bl_apg m18n Re_theta 3762 beta 3.56              0.87   0.89   0.76   0.58   a  0.24 rms  0.06
+    bl_apg m18n Re_theta 4275 beta 1.39              0.94   0.95   0.71   0.53   a  0.25 rms  0.06
+    class mean a:  plane_jet 0.33  round_jet 0.25  mixing_layer 0.08  wall_jet 1.52  bl_zpg 0.26  bl_apg 0.26
+    spread of class-mean a: max-min = 1.44; mean rms (all) = 0.19; free-shear pooled a = 0.22
+  candidate gam:
+    plane_jet Gutmark & Wygnanski 1976               0.67   0.61   0.47    nan   a  0.41 rms  0.34
+    round_jet Hussein, Capp & George 1994 (curve     0.99   0.88   0.69   0.52   a  0.28 rms  0.04
+    mixing_layer Bell & Mehta 1990, U2/U1 = 0.6 (7    0.99   0.93   0.82   0.70   a  0.08 rms  0.13
+    wall_jet x/b 40                                  0.20   0.11   0.10   0.10   a  1.89 rms  0.83
+    wall_jet x/b 70                                  0.85   0.65   0.09   0.09   a  1.30 rms  1.42
+    wall_jet x/b 100                                 0.04   0.12   0.13   0.05   a  1.44 rms  1.32
+    bl_zpg Re_theta 1000                             0.97   0.89   0.71   0.53   a  0.26 rms  0.04
+    bl_zpg Re_theta 2000                             0.97   0.90   0.73   0.54   a  0.25 rms  0.04
+    bl_zpg Re_theta 3030                             0.96   0.87   0.71   0.52   a  0.27 rms  0.04
+    bl_zpg Re_theta 4060                             0.99   0.91   0.74   0.56   a  0.24 rms  0.05
+    bl_apg b1n Re_theta 2239 beta 0.99               0.94   0.85   0.69   0.52   a  0.27 rms  0.03
+    bl_apg b1n Re_theta 2758 beta 0.92               0.96   0.90   0.71   0.53   a  0.26 rms  0.04
+    bl_apg b1n Re_theta 3211 beta 0.73               0.94   0.85   0.69   0.52   a  0.26 rms  0.03
+    bl_apg b2n Re_theta 2581 beta 2.10               0.94   0.79   0.63   0.47   a  0.31 rms  0.03
+    bl_apg b2n Re_theta 3255 beta 2.00               0.96   0.86   0.74   0.53   a  0.25 rms  0.04
+    bl_apg b2n Re_theta 3802 beta 1.31               0.94   0.81   0.64   0.49   a  0.29 rms  0.05
+    bl_apg m13n Re_theta 2402 beta 1.15              0.99   0.87   0.69   0.51   a  0.27 rms  0.05
+    bl_apg m13n Re_theta 2919 beta 1.01              0.96   0.87   0.69   0.51   a  0.27 rms  0.04
+    bl_apg m13n Re_theta 3365 beta 0.83              0.91   0.80   0.65   0.50   a  0.28 rms  0.03
+    bl_apg m16n Re_theta 2744 beta 2.49              0.94   0.86   0.69   0.54   a  0.25 rms  0.02
+    bl_apg m16n Re_theta 3402 beta 2.10              0.94   0.86   0.68   0.54   a  0.25 rms  0.03
+    bl_apg m16n Re_theta 3902 beta 1.23              0.98   0.89   0.74   0.54   a  0.25 rms  0.04
+    bl_apg m18n Re_theta 2961 beta 4.42              0.96   0.85   0.68   0.53   a  0.27 rms  0.03
+    bl_apg m18n Re_theta 3762 beta 3.56              0.92   0.77   0.64   0.48   a  0.30 rms  0.08
+    bl_apg m18n Re_theta 4275 beta 1.39              0.90   0.89   0.64   0.51   a  0.27 rms  0.05
+    class mean a:  plane_jet 0.41  round_jet 0.28  mixing_layer 0.08  wall_jet 1.54  bl_zpg 0.26  bl_apg 0.27
+    spread of class-mean a: max-min = 1.47; mean rms (all) = 0.19; free-shear pooled a = 0.25
+
+Part 2: similarity shooting with nu_t = Lambda W sqrt(tau_R) q_hat^a;  C = S/Lambda^2; ratios Lambda-independent
+  check (uniform nu_t, R56 closed form 18.3 / 8.09 / 7.77 / 6.42):
+    plane_jet 18.32  round_jet 8.06  plane_wake 7.76  mixing 6.43
+
+  F(q_hat) = floor + (1 - floor) q_hat^a; '+0.3' = floor 0.3 (the boundary layers' measured nu_t/nu_max at the front)
+  xf = finite front of the solution (f = 0) in y_1/2 for plane jet / wake ('-' = none inside 8 y_1/2); data fronts (1% stress) at 2.2-2.5 y_1/2.
+  admissible = no front inside 1.8 y_1/2.  ratios_k = with velocity scale sqrt(k_R) (data k_R/tau_R)
+  law              a    C_pj    C_rj    C_wk    C_ml  wake/jet  round/pl  xf_pj  xf_wk adm   wj_k  rp_k  [S with plane jet 0.105: rj wk ml]
+  uniform       0.00   18.32    8.06    7.76    6.43      0.42      0.44      -   5.16 yes --  0.39  0.51  [0.046 0.045 0.037]
+  tau           0.25   14.63    5.74    6.35    5.12      0.43      0.39   3.67   2.84 yes --  0.40  0.45  [0.041 0.046 0.037]
+  tau           0.50   12.13    4.57    5.27    4.15      0.43      0.38   2.53   2.27 yes --  0.40  0.43  [0.040 0.046 0.036]
+  tau           0.75   10.28    3.80    4.37    3.41      0.42      0.37   2.16   2.06 yes --  0.39  0.43  [0.039 0.045 0.035]
+  tau           1.00    8.77    3.23    3.56    2.84      0.41      0.37   2.00   2.00 yes --  0.37  0.42  [0.039 0.043 0.034]
+  defect        0.25   11.46    4.72    4.91    4.11      0.43      0.41   3.30   2.50 yes --  0.39  0.47  [0.043 0.045 0.038]
+  defect        0.50    7.78    3.16    3.36    2.81      0.43      0.41   2.13   1.85 yes --  0.40  0.47  [0.043 0.045 0.038]
+  defect        0.75    5.59    2.29    2.43    2.00      0.44      0.41   1.72   1.57 NO  --  0.40  0.47  [0.043 0.046 0.038]
+  defect        1.00    4.19    1.73    1.84    1.46      0.44      0.41   1.50   1.42 NO  --  0.40  0.48  [0.043 0.046 0.037]
+  sfrac         0.25   10.00    5.27    4.29    3.60      0.43      0.53   2.73   2.20 yes --  0.40  0.61  [0.055 0.045 0.038]
+  sfrac         0.50    4.19    2.77    1.84    1.54      0.44      0.66   1.51   1.42 NO  --  0.40  0.76  [0.069 0.046 0.038]
+  sfrac         0.75    1.04    0.94    0.48    0.58      0.46      0.90   1.11   1.10 NO  -R  0.42  1.03  [0.094 0.048 0.059]
+  sfrac         1.00    0.13    0.17    0.06    0.24      0.49      1.36   1.01   1.01 NO  --  0.45  1.57  [0.143 0.051 0.201]
+  gam           0.25   12.59    5.67    5.56    3.60      0.44      0.45   2.79   2.26 yes --  0.41  0.52  [0.047 0.046 0.030]
+  gam           0.50    7.90    3.55    3.72    1.54      0.47      0.45   1.57   1.50 NO  --  0.43  0.52  [0.047 0.050 0.020]
+  gam           0.75    4.50    1.95    2.35    0.58      0.52      0.43   1.16   1.17 NO  --  0.48  0.50  [0.045 0.055 0.014]
+  gam           1.00    2.72    1.13    1.60    0.24      0.59      0.42   1.03   1.04 NO  W-  0.54  0.48  [0.044 0.062 0.009]
+  sfrac+0.3     0.50    9.21    4.95    3.97    3.30      0.43      0.54   6.34   4.32 yes --  0.40  0.62  [0.056 0.045 0.038]
+  sfrac+0.3     1.00    5.72    3.44    2.51    2.07      0.44      0.60   6.37   3.74 yes --  0.40  0.69  [0.063 0.046 0.038]
+  sfrac+0.3     2.00    3.46    2.23    1.54    1.27      0.45      0.64   7.11   3.83 yes --  0.41  0.74  [0.068 0.047 0.039]
+  gam+0.3       0.50   12.00    5.42    5.34    3.30      0.45      0.45   6.18      - yes --  0.41  0.52  [0.047 0.047 0.029]
+  gam+0.3       1.00    9.20    4.16    4.26    2.07      0.46      0.45   6.23   7.09 yes --  0.43  0.52  [0.047 0.049 0.024]
+  gam+0.3       2.00    7.05    3.15    3.41    1.27      0.48      0.45   5.63   3.78 yes --  0.45  0.51  [0.047 0.051 0.019]
+  k             0.50   13.25    4.60     nan    4.41       nan      0.35   7.08    n/a yes --   nan  0.40  [0.036 nan 0.035]
+  k             1.00   10.76    3.44     nan    3.23       nan      0.32   4.63    n/a yes --   nan  0.37  [0.034 nan 0.032]
+  k             2.00    8.32    2.25     nan    1.67       nan      0.27   2.50    n/a yes --   nan  0.31  [0.028 nan 0.021]
+  (W / R after adm: wake/jet in 0.55-1.05 / round/plane in 0.82-1.0, velocity scale sqrt(tau_R))
+  data k_R/tau_R: plane_jet 3.61  round_jet 4.16  mixing 3.50  plane_wake 3.32  -> sqrt(k_R) multiplies wake/jet by 0.92 and round/plane by 1.15
+  over the ADMISSIBLE laws: wake/jet 0.41-0.48 (sqrt(k_R): 0.37-0.45), round/plane 0.27-0.64 (sqrt(k_R): 0.31-0.74)
+  admissible laws meeting BOTH ratios: none
+
+  measured nu_t/nu_max(y/y_1/2) inserted directly (amplitude Lambda W sqrt(tau_R)); wake uniform:
+    C: plane_jet 7.23  round_jet 5.05  plane_wake 7.76  mixing 3.85   wake/jet 1.07  round/plane 0.70
+    the same with nu_max = the median over 0.5-1.5 y_1/2 (the plateau; the jets' nu_t inside 0.5 y_1/2 is 0/0 and uncertain):
+    C: plane_jet 18.32  round_jet 5.31   wake/jet 0.42  round/plane 0.29
+
+  grid/domain check (n 4001 -> 8001, L x 1.5): C_pj / C_rj / C_wk / C_ml and the two ratios
+    uniform    0.00:   [18.319 8.059 7.765 6.425 | 0.424 0.440]   [18.319 8.079 7.765 6.425 | 0.424 0.441]
+    sfrac      0.25:   [9.998 5.272 4.294 3.602 | 0.429 0.527]   [9.998 5.272 4.294 3.604 | 0.429 0.527]
+    gam        0.25:   [12.590 5.675 5.561 3.602 | 0.442 0.451]   [12.581 5.676 5.565 3.647 | 0.442 0.451]
+    sfrac+0.3  1.00:   [5.723 3.438 2.506 2.067 | 0.438 0.601]   [5.723 3.442 2.506 2.066 | 0.438 0.601]
+    tau        0.50:   [12.134 4.569 5.267 4.152 | 0.434 0.377]   [12.134 4.569 5.267 4.172 | 0.434 0.377]
+
+  plane jet vs plane wake, uniform-nu_t solutions: candidate q_hat at y/y_1/2 = 0.5 / 1.0 / 1.5 / 2.0
+    tau      plane_jet 0.89 0.92 0.56 0.27  plane_wake 0.82 0.97 0.61 0.24
+    defect   plane_jet 0.83 0.50 0.25 0.11  plane_wake 0.84 0.50 0.21 0.06
+    sfrac    plane_jet 0.83 0.50 0.25 0.11  plane_wake 0.84 0.50 0.21 0.06
+    gam      plane_jet 1.00 0.75 0.37 0.17  plane_wake 1.00 0.83 0.35 0.10

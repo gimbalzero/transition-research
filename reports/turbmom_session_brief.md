@@ -19,6 +19,8 @@ One fundamental principle predicts momentum transport in wall flows, jets and wa
 - At most the new constants your task allows, each fixed on one designated case declared in advance.
 - New ingredients go behind options; defaults stay unchanged. Reuse the shared solvers and their numerical fixes (Results 50, 52, 53: `src/turbmom/sigma.py`, `unify.py`, the shelf-free wall-jet march).
 - Check grid and step convergence of every number you report.
+- Score every unification rule with the shared harness `src/turbmom/scorecard.py` (74 rows; `score(model, mode)`; a model is a name or a dict of `sigma.py` options). Use `mode="fast"` for screening ideas in minutes and `mode="full"` for the published table. Usage and the current table: `reports/turbmom_results/scorecard.md`.
+- Screen a candidate rule cheaply before committing it where you can (closed-form similarity solutions, data-only checks as in Results 56, 58, 60), and report the screen.
 - Honest reporting: negative and mixed results are written up as such.
 
 ## Deliverables

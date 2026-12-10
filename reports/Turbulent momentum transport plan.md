@@ -63,6 +63,7 @@ For a fully developed parallel flow, the mean momentum balance gives one exact e
 | `src/turbmom/rans1d.py` | Solves the momentum balance for a closure; drag; errors against DNS |
 | `src/turbmom/closures.py` | Reference closures, published constants |
 | `validation/turbmom_baselines.py` | Scores the reference closures on every profile (`turbmom_baselines.json`) |
+| `src/turbmom/scorecard.py` | Shared unified scorecard: one row list (wall flows, BLs, free shear, ratios), `score(model, mode="fast"/"full")` for any rule given as sigma.py options; usage and current table in `reports/turbmom_results/scorecard.md` |
 
 ## Data in hand (public DNS)
 
@@ -144,6 +145,8 @@ Each result lives in its own file under `reports/turbmom_results/` (`RNN.md`). N
 - [Result 55: the wake target, re-read with the Moser–Rogers–Ewing DNS (data check, no model change)](turbmom_results/R55.md)
 - [Result 56: an explicit region-size limit on the eddy viscosity, ν_t ≤ Λ W √τ_R (negative; shared structure found, extent missing)](turbmom_results/R56.md)
 - [Result 57: finite eddies driven by the velocity difference across their span (competing hypothesis, negative)](turbmom_results/R57.md)
+- [Result 58: the shape of ν_t inside a turbulent region; no local shape law reaches the free-shear ratios (decisive negative, Stage A only)](turbmom_results/R58.md)
+- [Result 59: the region-size limit with a turbulent front (σ front, eddies as large as the region allows) (negative; APG +2% to +12%)](turbmom_results/R59.md)
 
 ## Next steps
 
