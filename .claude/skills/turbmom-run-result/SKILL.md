@@ -29,21 +29,7 @@ Run `date -u` at every phase boundary and keep the times for the run report.
    does not converge. Use at most 4 processes per session, within the CPU budget set by the parent. While
    jobs run, draft the RNN.md skeleton.
    Commit the logs as soon as they exist and push if available.
-5. **Standard held-out set (always).** `from turbmom import heldout; out = heldout.run(model, row_cache=True)`
-   (path `r52` models directly; other paths pass `solve_sym`/`solve_ml`). Print `out["lines"]` into your log; do not
-   copy the definitions. About 25 min on 4 cores, bound by the round-jet g2 solve; with `row_cache=True` a re-run
-   with unchanged options is seconds. It covers:
-   - the round wake (`unify.symmetric(kind="round_wake")`, target S 0.27-0.68, round/plane wake 2.6-9.4);
-   - the HCG round-jet profiles (`data/round_jet_hcg1994`);
-   - the MRE wake stress shape (`data/plane_wake_moser1998`);
-   - the Rogers & Moser mixing-layer growth (`data/mixing_layer_rogers_moser1994`).
-6. **Scorecard.** `src/turbmom/scorecard.py`, `score(model, mode)`: add your model and run full mode if
-   feasible, fast mode otherwise, and say which. For screening, `row_cache=True` re-solves only rows your new
-   options act on (e.g. an option acting only on axisymmetric flows re-runs one job); the published table comes
-   from a fresh run (no cache; verify_logs sets `UNIFY_FRESH=1`, which bypasses it). Also run
-   `mode="full_mlconv"` for the grid-converged mixing-layer rows and print `SC.unconverged(res)`. Usage:
-   `reports/turbmom_results/scorecard.md`.
-7. **Stop at the decisive answer (hard rule).** Declare one decisive criterion in the rule commit. Once it is
+5. **Stop at the decisive answer (hard rule).** Declare one decisive criterion in the rule commit. Once it is
    answered:
    - **If it fails:** message the parent ("decisive fail: ..."). Let jobs that are already running finish,
      start NO new runs (no extra held-out tests, no scorecard, no diagnostics), write up and stop.
@@ -52,6 +38,19 @@ Run `date -u` at every phase boundary and keep the times for the run report.
    **Accuracy guard:** the decisive number must itself be converged (two resolutions agreeing within 2%, or a
    stated bound that already settles the verdict) before you stop. A "screened negative" needs at least one solved
    confirmation of the screen. A screen alone is a prediction, not a result.
+6. **Standard held-out set (after a decisive pass).** `from turbmom import heldout; out = heldout.run(model, row_cache=False)`
+   (path `r52` models directly; other paths pass `solve_sym`/`solve_ml`). Print `out["lines"]` into your log; do not
+   copy the definitions. On 4 cores this takes about 25 minutes, mostly in the round-jet g2 solve. It covers:
+   - the round wake (`unify.symmetric(kind="round_wake")`, target S 0.27-0.68, round/plane wake 2.6-9.4);
+   - the HCG round-jet profiles (`data/round_jet_hcg1994`);
+   - the MRE wake stress shape (`data/plane_wake_moser1998`);
+   - the Rogers & Moser mixing-layer growth (`data/mixing_layer_rogers_moser1994`).
+7. **Scorecard (after a decisive pass).** `src/turbmom/scorecard.py`, `score(model, mode)`: add your model and run full mode if
+   feasible, fast mode otherwise, and say which. For screening, `row_cache=True` re-solves only rows your new
+   options act on (e.g. an option acting only on axisymmetric flows re-runs one job); the published table comes
+   from a fresh run (no cache; verify_logs sets `UNIFY_FRESH=1`, which bypasses it). Also run
+   `mode="full_mlconv"` for the grid-converged mixing-layer rows and print `SC.unconverged(res)`. Usage:
+   `reports/turbmom_results/scorecard.md`.
 8. **Accuracy and reproducibility (never traded for speed).**
    - Published numbers (RNN.md tables, scorecard.md) come from fresh runs. Row caches are for screening only.
    - Install from `requirements-turbmom.txt`. A change of pin is its own commit, with re-verification.
