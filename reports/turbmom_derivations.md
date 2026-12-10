@@ -630,3 +630,24 @@ the dissipation length remain in play. New lead: the jets that develop in space 
 sit at 0.26–0.28, the jets and wakes that develop in time or have negligible streamwise strain sit at 0.30–0.36.
 That is the direction the streamwise-strain idea of D15 predicts; one experiment against two simulations, so a lead
 only.
+
+## D17a. Does strain along the stream explain the lower stress/energy of spatial jets? (2026-12-10) — NEGATIVE on paper
+
+**Setup.** Self-similar mean profiles U = U_c(x) f(η), η = y/(S x). The strain along the stream at the half-width
+(where the stress peaks), relative to the shear there:
+- plane jet (U_c ∝ x^-1/2, f = sech²): ∂U/∂x = −(U_c/x)(f/2 + η f′) = +0.37 U_c/x; shear 0.62 U_c/(S x);
+  ratio **0.60 S ≈ 0.06**.
+- round jet (U_c ∝ 1/x, f = (1 + 0.414 η²)^-2): ∂U/∂x = −(U_c/x)(f + η f′) = +0.09 U_c/x; ratio **0.15 S ≈ 0.014**.
+- small-deficit wake and temporal flows: zero.
+
+**Consequences.** (i) In plane flow the strain does not enter the shear-stress balance at all (its two contributions
+cancel by continuity); it acts only through the normal stresses, and at the half-width it *feeds* v² (production
++2 v² ∂U/∂x > 0), which would raise stress/energy, not lower it. (ii) Its share of energy production there is about
+(u² − v²)/(−uv) × 0.06 ≈ 6% in the plane jet and about 1% in the round jet. (iii) The round jet has the least
+strain at the stress peak of the three and the lowest measured stress/energy (0.26).
+
+**Verdict.** The streamwise-strain idea (end of D15, lead in the D16 audit note) predicts the wrong sign, a size
+four times too small for the plane jet, and the wrong ordering for the round jet. Dropped unless the data check on
+mixing layers (assigned to Codex) shows otherwise. A competing explanation for the one low spatial plane-jet value
+is the measurement: Gutmark & Wygnanski used hot wires, and in this repository's round-jet data the hot-wire
+stresses are far below the laser ones (D16 script, row not kept). The round jet's 0.26 is a laser value and stands.
