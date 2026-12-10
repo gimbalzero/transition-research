@@ -1,6 +1,6 @@
 # Turbulent momentum transport: findings
 
-This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–81; audit of 2026-12-10 in `reports/turbmom_ops/audit_2026-12-10.md`). Figure: `reports/figures/turbmom_reliability_map.png`.
+This is a short synthesis. The evidence trail, with every script and log, is in `reports/Turbulent momentum transport plan.md` (Results 1–81 (83 in flight); audit of 2026-12-10 in `reports/turbmom_ops/audit_2026-12-10.md`). Figure: `reports/figures/turbmom_reliability_map.png`.
 
 ## The principle
 
@@ -26,7 +26,8 @@ Five constants, each fixed once:
 
 | Class | Flows | Error |
 |---|---|---|
-| Wall-bounded, no streamline curvature | Channel Re_τ 550–4179, open channel 541–6010, pipe 496–12055 | within ±2% (drag) |
+| Wall-bounded, no streamline curvature | Channel Re_τ 550–4179, open channel 541–6010, pipe 496–12055 | within ±2% (drag, against DNS) |
+| Very high Reynolds number, blind (Result 77) | Boundary layer Re_τ to 7.3e4; pipe (Superpipe) Re_τ 1.8e3–5.3e5 | boundary-layer C_f −0.8% to +0.2%; pipe friction −1.5% to −5.8% against the Superpipe (which itself reads 3–4% above the pipe DNS where they overlap) |
 | | Couette 170–1975 | −3% to −7% |
 | | Boundary layers (zero and adverse pressure gradient, marched) | −6% to +7% |
 | | Square duct | −3% to −9%, which is the limit of any isotropic eddy viscosity |
@@ -90,6 +91,7 @@ On the wall flows of Results 6, 10, 13 and 15 the principle is as good as or bet
 - A solved transported-k closure with the length slaved to the solution's own width (one constant set, plane wake) reproduces the measured round-wake budget (P/eps 0.09 / 0.32) once q is given, but needs a different length constant per class: c_L 0.69-0.78 (jets), 1.32 (mixing layer), 2.1-3.0 (round wake), the same ratios R71 measured for L_nu/width. Transporting k does not remove the cross-class length factor; the length, not the velocity scale, is what the free-shear classes disagree on (R74).
 - Intermittency does not explain the cross-class difference in L_nu/width (R75): measured from published interface statistics (Bisset et al. 2002 wake DNS, Westerweel et al. 2009 round jet, Wygnanski & Fiedler 1970 mixing layer), the round jet's turbulent front lies furthest out in half-widths (1.99 vs 1.58 wake, 0.94 mixing layer), so turbulent-zone L_nu/front spreads 2.5x, more than the unconditional 1.6x.
 - In the wall jet the inner layer keeps l = kappa y D up to about 0.8 y_m while the stress falls to 0.1-0.4 tau_w, so the principle's stress factor tau^p (which works in channel, pipe and BL) under-predicts l by 20-36% there; the outer layer transports momentum per v'^2 exactly as a free plane jet (B within 1%) but with a 13-22% longer nu_t/sqrt(k) per width. What changes continuously across the junction is phi = v'^2/k (0.17 at the wall to 0.45 outside), not B (R76).
+- Blind at 40-100x the calibration Reynolds number (R77), the wall principle keeps the boundary-layer C_f (HRTF, Re_tau to 7.3e4, within 0.8%) and the pipe log-region profile (within 1 u_tau), but misses Superpipe friction by -3.3% to -5.8%. The Superpipe and the pipe DNS disagree by 3-4% in lambda at matched Re_D where they overlap, so no DNS-calibrated rule can meet a 2% band on both. The extra -3% drift to Re_tau 5.3e5 is common to the principle, SA and k-omega: it is the kappa of the Superpipe's log law (0.421) against kappa about 0.40 that every DNS-fitted model carries.
 - The literature's one explicit wake-vs-jet mechanism (k-eps with C_mu = f(P/eps), Launder et al. 1972) fails on measured states (R65). Standard k-eps and SST models miss the far-wake/plane-jet ratio by the same factor of about 2 in nu_t that separates the measured C_mu of the two flows. The best untested lead is Townsend's large-eddy scale, measured as the rms excursion of the turbulent/non-turbulent interface. It predicts sigma_I/b = 0.31-0.34 in the jets and mixing layer and 0.71-1.0 in the round wake, given sigma_I = 0.5 b in the plane wake. (R78)
 - The interface excursion is not the transport length either (parent screen of R78's lead, `validation/turbmom_r78_sigmaI_screen.py`): sigma_I over the half-width is 0.42 (plane wake) and 0.41 (round jet), so L_nu/sigma_I keeps the full 1.5x class difference. Caveats: different detectors (vorticity against scalar) and a Re 2000 jet; no plane-jet or round-wake interface data are open.
 - A temporal plane jet obeys the same equations as a temporal plane wake. Its stress and energy levels per u_c^2 are wake-like (S 0.071, k_peak/u_c^2 0.128) and nearly double the spatial jet's. Yet its L_nu/half-width (0.142-0.151) sits between the wake (0.172-0.207) and the spatial jet (0.116). So the wake/jet length factor is neither purely spatial development nor purely the initial state; on a log scale about half of it remains between two flows with identical equations (R79).
