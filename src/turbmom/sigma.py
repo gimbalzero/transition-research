@@ -112,15 +112,16 @@ def H(a, b):
 # ------------------------------------------------------------------------------------------------
 # the length rule
 # ------------------------------------------------------------------------------------------------
-def length(dw, tauhat, dwplus, bm, bp, rw=1.0, rb=1.0, const=None, pplus=None):
+def length(dw, tauhat, dwplus, bm, bp, rw=1.0, rb=1.0, const=None, pplus=None, outer=None):
     """l = D kappa min(d_w tau^p rw^q, H(b-, b+) rb^q).  dw = inf where no wall owns the point
-    (then D = 1 and the first argument is absent).  rw = r/r_w, rb = r/r_b (1 for planar)."""
+    (then D = 1 and the first argument is absent).  rw = r/r_w, rb = r/r_b (1 for planar).
+    outer (Result 82 option): replaces H(b-, b+) by the given length / kappa (None: unchanged)."""
     k = {**CONST, **(const or {})}
     dw = np.asarray(dw, float)
     t = np.maximum(np.asarray(tauhat, float), 1e-30)
     wall = np.isfinite(dw)
     first = np.where(wall, np.where(wall, dw, 0.0) * t ** k["p"] * np.asarray(rw) ** k["q"], INF)
-    second = H(bm, bp) * np.asarray(rb) ** k["q"]
+    second = (H(bm, bp) if outer is None else np.asarray(outer, float)) * np.asarray(rb) ** k["q"]
     A = k["A"]
     if k.get("Bp_adv") and pplus is not None:
         # Result 73 (option, off by default): adverse-gradient thinning of the viscous layer, Kays & Crawford
@@ -734,7 +735,19 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                 pa = G.get("pe_acc")
                 pp = pp if pa is None else pa + (1.0 - np.exp(-dx * np.sqrt(tw) / nu / k_["Cp_lag"])) * (pp - pa)
                 G["pe_new"] = pp
-        l = length(dw, th, dwp, bm, bp, 1.0, rb, const, pplus=pp)
+        outer = None
+        if lower == "wall" and k_.get("lam_dw") and Yhi is not None:
+            # Result 82 (option, off by default): the outer branch is a free-shear length lam_dw d_w, with d_w =
+            # U_e / max dU/dy over 0.2-1.0 delta99 (outer mean-shear thickness; delta99 = edge / c), taken from the
+            # previous station like the edges; replaces the edge cap H(y, Y - y); l = 0 beyond the edge (unchanged)
+            ur = u if uo is None else uo
+            d99 = (Yhi - y[0]) / k_["c"]
+            wsel = (dw >= 0.2 * d99) & (dw <= d99)
+            smax = float(np.max(np.gradient(ur, y)[wsel])) if np.any(wsel) else 0.0
+            dth = Ue(x_) / smax if smax > 0 else INF
+            outer = np.where(bp > 0, k_["lam_dw"] * dth / k_["kappa"], 0.0)
+            G["d_w"] = dth
+        l = length(dw, th, dwp, bm, bp, 1.0, rb, const, pplus=pp, outer=outer)
         G.update(dw=dw, th=th, dwp=dwp)
         return l, (Ylo, Yhi)
 
