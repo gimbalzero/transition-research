@@ -1084,3 +1084,44 @@ deviation of s (√3 so that a uniform sink over a channel half gives h/2). A bo
 0.25δ and then falls gives 0.6 T, as needed. But a pipe gives 0.41R against R/3 (22% long), a mixing layer 0.98 T
 or 0.45 T depending on whether its halves are taken together (needs 0.707), and a wake side 1.6 times too long.
 One ratio matched out of four: not a rule.
+
+## D26. The dissipation length read from DNS: ducts keep the factor 2 to the core; the boundary layer sits between (2026-12-10) — DATA; D23 refuted a priori in ducts
+
+**Literature first.** From memory, to be checked: the blocking of wall-normal motion within about one eddy size of a
+wall is Hunt & Graham (1978); stress/v² being steadier than stress/k across wall and free flows is our D16.
+
+**Method** (`validation/turbmom_d26_eps_length_from_production.py`). No dissipation profiles are in the repository.
+Where production and dissipation balance (0.1 ≤ y/h ≤ 0.5; budgets give P/ε ≈ 0.85–1.05 there, less in the outer
+boundary layer), C_D k^1.5/P is the dissipation length within about 15%. Compared with D7 (2L) and D23, and the
+transport length ν_t/(C√k) read the same way. Codex queue item 3 will replace the proxy by the true dissipation.
+
+**Ducts** (channel 2000 and 4179, pipe 3027 and 6008, open channel 6010): the dissipation length follows D7's 2L
+within −12 to +12% out to y/h = 0.4 and is 1.3 to 2.1 times D23's from y/h = 0.3 outward. The ratio of transport
+to dissipation length stays at 0.47–0.56 all the way to mid-height. **D23's premise is false in a duct**: there is
+no region "far from the wall", because the dissipation length (0.6–0.9 h at mid-height) is as large as the wall
+distance everywhere, so the wall blocks the transporting motion throughout. This agrees with Result 93's to-wall
+solver (D7 within 1%, D23 1.5–3% high) and settles which duct pairing is physical.
+
+**Boundary layer** (DNS, Re_θ 2540 and 4060; T = 0.61–0.62 δ99): the dissipation length levels off at 0.46 δ99 =
+0.75 T, the transport length at 0.32–0.34 δ99 = 0.52–0.56 T, and their ratio rises from 0.56 near the wall to
+0.70–0.75 at mid-layer. So the boundary layer is neither pairing: it is partly unblocked. The forward fits of
+Result 95 and D25, (0.707T, 0.707T) and (0.6T, 1.2T), bracket this measured pair on both sides, which is why
+neither could be preferred.
+
+**Reorganised picture, with the dissipation length Λ as the primary length** (cap values in units of the layer's
+stress width):
+
+| Flow | Λ | transport length / Λ |
+|---|---|---|
+| Channel, pipe, open channel | about 2 W (the whole half-height) | 0.5 |
+| Boundary layer | 0.75–0.8 T | 0.56 → 0.75 outward |
+| Plane wake (model calibration) | 1.0 T | 1 |
+| Mixing layer (model) | 0.7 T | 1 |
+
+Two separate things were hidden in one "outer length": (a) the ratio of transport to dissipation length is a
+blocking ratio that goes from ½ where the wall is within about one Λ to 1 with no wall, with the boundary layer in
+between; (b) Λ itself is 0.7–1.0 T for the boundary layer, wake and mixing layer, and the duct is the outlier at 2 W.
+The duct was the anchor of D7, so the "boundary layer needs 0.6 of the duct" puzzle (D25) may be the duct being
+long, not the boundary layer being short. **Next derivation:** a blocking ratio as a function of y/Λ (it must give
+½ throughout a duct and the measured rise in the boundary layer), and why Λ in a duct reaches the full half-height.
+Both are statements that DNS can refute before any forward run.

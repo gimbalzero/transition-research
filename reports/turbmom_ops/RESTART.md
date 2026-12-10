@@ -253,3 +253,10 @@ every flow family with one constant set: the consolidated status table. Next fre
 **2026-12-10, D25.** At high Reynolds number the boundary layer fits (0.6T, 1.2T) as well as (0.707T, 0.707T): it
 cannot decide the pairing. Robust statement: the boundary layer needs 0.59–0.60 of the duct's length in units of
 the stress width, in either pairing. Dissipation data (Codex item 3) must decide the pairing.
+
+**2026-12-10, D26 (data).** From DNS, with production as a proxy for dissipation: in ducts the dissipation length is
+D7's 2L out to mid-height and the transport/dissipation ratio stays 0.5 (D23 is wrong a priori in ducts). In the
+boundary layer the dissipation length levels at 0.75 T, the transport length at 0.52–0.56 T, ratio rising 0.56 →
+0.75. Reading: a blocking ratio (½ near a wall, 1 free) and a dissipation length Λ that is 0.7–1.0 T everywhere
+except ducts (2 W). Note for Result 96: K1 uses equal lengths in ducts, which D26 now says is wrong a priori; the
+table is still wanted as a status measurement. Next: derive the blocking ratio as a function of y/Λ.
