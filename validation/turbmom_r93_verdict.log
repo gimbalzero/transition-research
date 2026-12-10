@@ -1,0 +1,30 @@
+Per family: rows inside the gate (primary E_ch / reading B), MAE dev-from-centre / raw, D7 then D23
+  orlandi    | D7 8/16 (B 8) MAE 2.33/4.15 | D23 8/16 (B 8) MAE 2.23/2.41
+  zhao       | D7 1/3 (B 1) MAE 1.85/3.17 | D23 0/3 (B 0) MAE 2.46/2.43
+  wang       | D7 0/3 (B 0) MAE 2.40/1.61 | D23 0/3 (B 0) MAE 2.07/1.94
+  kkh        | D7 0/3 (B 0) MAE 6.92/4.01 | D23 0/3 (B 0) MAE 8.50/7.23
+  coleman    | D7 3/3 (B 3) MAE 1.56/0.81 | D23 1/3 (B 1) MAE 1.73/3.06
+  cheng      | D7 0/4 (B 0) MAE 2.10/1.90 | D23 3/4 (B 1) MAE 0.77/1.53
+  corenflos  | D7 1/4 (B 1) MAE 6.40/8.98 | D23 1/4 (B 0) MAE 6.46/7.51
+  zhang      | D7 3/7 (B 3) MAE 2.42/1.69 | D23 3/7 (B 0) MAE 2.09/3.41
+
+Set 1 primary (Orlandi 16); set 2 with own E_ch:
+  rows inside: D7 15/37 (set 1 8, set 2 7); D23 16/37 (set 1 8, set 2 8); difference +1
+  MAE from gate centre: set 1 D7 2.33 D23 2.23; set 2 D7 3.64 D23 3.54; largest rise -0.096
+  MAE raw: set 1 D7 4.15 D23 2.41; set 2 D7 3.32 D23 4.33; largest rise +1.004
+  verdict (MAE from centre): reading L PASS, reading S PARTIAL;  (raw MAE): reading L PARTIAL, reading S PARTIAL
+Set 1 primary (Orlandi 16); set 2 with reading B: D7 E_ch table:
+  rows inside: D7 15/37 (set 1 8, set 2 7); D23 10/37 (set 1 8, set 2 2); difference -5
+  MAE from gate centre: set 1 D7 2.33 D23 2.23; set 2 D7 3.64 D23 4.83; largest rise +1.190
+  MAE raw: set 1 D7 4.15 D23 2.41; set 2 D7 3.32 D23 4.33; largest rise +1.004
+  verdict (MAE from centre): reading L FAIL, reading S FAIL;  (raw MAE): reading L FAIL, reading S FAIL
+Set 1 reading 1b (+ Zhao, Wang); set 2 with own E_ch:
+  rows inside: D7 16/43 (set 1 9, set 2 7); D23 16/43 (set 1 8, set 2 8); difference +0
+  MAE from gate centre: set 1 D7 2.27 D23 2.24; set 2 D7 3.64 D23 3.54; largest rise -0.031
+  MAE raw: set 1 D7 3.67 D23 2.35; set 2 D7 3.32 D23 4.33; largest rise +1.004
+  verdict (MAE from centre): reading L PARTIAL, reading S PARTIAL;  (raw MAE): reading L PARTIAL, reading S PARTIAL
+Set 1 reading 1b (+ Zhao, Wang); set 2 with reading B: D7 E_ch table:
+  rows inside: D7 16/43 (set 1 9, set 2 7); D23 10/43 (set 1 8, set 2 2); difference -6
+  MAE from gate centre: set 1 D7 2.27 D23 2.24; set 2 D7 3.64 D23 4.83; largest rise +1.190
+  MAE raw: set 1 D7 3.67 D23 2.35; set 2 D7 3.32 D23 4.33; largest rise +1.004
+  verdict (MAE from centre): reading L FAIL, reading S FAIL;  (raw MAE): reading L FAIL, reading S FAIL
