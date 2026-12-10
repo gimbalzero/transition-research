@@ -133,6 +133,8 @@ survivor; at most 2-3 child sessions at once.
 
 **D5 (2026-12-10): partial, post hoc.** DNS: -uv/k is constant (0.22-0.26) to 0.7h; outer length goes flat where vorticity changes sign (channel, pipe, open channel), not in Couette. Width W = stress-weighted area / (wall stress x perimeter) (h/2, R/3) makes channel, pipe and open channel agree within 1 pt without q; blend exponent n (1.5) is fitted. Next: held-out annulus / square duct test with n fixed.
 
+**D6 (2026-12-10): supported, post hoc.** With the wake constants, dissipation length = 2 x transport length at a wall (same factor as the mixing layer in D2; one-signed vorticity) gives -uv/k = 0.240 with no new constant (DNS 0.22-0.26); solved k+ within about 10% to 0.5h. R87 (session_017M8mhttSat2jYdbiuq3H7w, branch claude/turbmom-width-r87) is the held-out test of the D5 width on annuli and ducts.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about

@@ -215,3 +215,31 @@ All of this was found by looking at these DNS: it is a hypothesis until tested o
 **Held-out test that would decide B** (commit before solving): annulus (two walls, W differs for inner and outer
 side), square duct and rectangular duct friction (W = hydraulic-type width from the same formula), with n fixed at 1.5.
 Pass: all within the channel's own error ± 1 point.
+
+## D6. The wall's stress-to-energy ratio from the wake constants: dissipation length = 2 × transport length (2026-12-10) — SUPPORTED, post hoc
+
+**Literature first.** Bradshaw's structure parameter (−uv/k ≈ 0.3 in boundary layers; Townsend 1976) is a measured
+constant in every one-equation model, set independently of any free-shear calibration. No source found tying it to
+wake constants through a factor between two lengths.
+
+**Derivation.** Log layer, stress u_τ², shear u_τ/(κy), ν_t = C√k L, ε = C_D k^1.5/L_ε. Stress gives L = κy/(C√k+);
+production = dissipation gives L_ε = C_D (k+)^1.5 κ y. Dividing: **L_ε/L = C·C_D·(k+)²**. With the plane-wake constants
+(C·C_D = 0.1150) and the DNS value −uv/k = 0.24 (k+ = 4.17): L_ε/L = 2.00 (1.7–2.4 for −uv/k 0.26–0.22).
+D2 found the same factor 2 for the mixing layer: the dissipation length spans the whole layer of one-signed
+vorticity, the transport length half of it. A wall layer is the same case: reflected in the wall with odd symmetry
+(velocity changes sign, as the no-slip mean flow requires), its vorticity keeps one sign, like a mixing layer; a
+wake or jet half reflects with even symmetry and the sign flips at the centre, where the calibration has L_ε = L.
+
+**Statement.** L_ε = 2L where the mean vorticity keeps its sign across the layer (mixing layer, wall layer);
+L_ε = L where it changes sign at the centreline (jet, wake). Then, with no new constant:
+−uv/k (wall) = √(C·C_D/2) = **0.240** (DNS 0.22–0.26, D5), instead of 0.339 with L_ε = L.
+
+**Check** (`validation/turbmom_d6_dissipation_length.py`): solved k+ against DNS in channel 2000/4179 and pipe
+3027/6008: within −11 to +9% from 0.1h to 0.5h; +11 to +31% too high at 0.9h (where the vorticity does change sign
+at the centre, so the rule itself says L_ε should fall back towards L there; not yet built in). Bulk velocities are
+unchanged from D5 (within 0.1 point), as they must be: in equilibrium the energy level cancels out of ν_t.
+
+**Caveats.** Found after seeing the numbers (the factor was read off, then matched to D2). DNS k+ in the log layer
+rises slowly with Reynolds number (3.7 to 4.1 at 0.1h from Re_τ 2000 to 6000); the rule gives a fixed 4.17 limit.
+**Decisive test still owed:** a flow not used here whose vorticity is one-signed (Couette, single-stream mixing
+layer k level) and one where it flips (round jet k level), with the factor fixed.
