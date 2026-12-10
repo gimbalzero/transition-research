@@ -92,15 +92,21 @@ geometries without retuning.
   kappa y D WITHOUT tau^p is within 4-14%; tau^p under-predicts l by 20-36% where the stress is drained by the outer
   jet. Lead: replace tau^p by a distance-to-the-other-boundary factor and test it a priori on channel, pipe, BL,
   APG and the wall-jet inner layer.
-- In flight: R77 blind high-Re extrapolation of the wall principle (session_017M8mhs9bbH8tZhjfJPzBKR, branch
-  claude/turbmom-wall-r77). Infra session (session_017M8mhrHd2HzwbLNoqyZrXu, claude/turbmom-infra-speed) was told
-  to wrap up; merge its finished parts.
-- Launched 13:58 (model opus, effort medium): R79 Galilean test, temporal plane jet against plane wake
-  (session_017M8mhuVzEz3VCnELNGQs4g, claude/turbmom-unify-r79); R80 wall-layer velocity scale a priori
-  (session_017M8mhuTzw7bg5cVgtGhdNG, claude/turbmom-wall-r80); R81 bounded pressure-gradient damping, blind on
-  favourable gradients (session_017M8mhr4Yxbv7eywN2o2vNn, claude/turbmom-wall-r81).
-- Audit of 2026-12-10: `reports/turbmom_ops/audit_2026-12-10.md` (scorecard APG rows are not step-converged; two
-  tau definitions; scorecard v2 queued).
+- R77, R79-R83 (merged 2026-12-10; all negative or undecided on their committed criteria):
+  - R77 blind high Re: boundary-layer C_f holds to Re_tau 7.3e4 (-0.8% to +0.2%); Superpipe friction -3.3% to
+    -5.8%, but the Superpipe reads 3-4% above pipe DNS where they overlap and all models drift alike (kappa 0.421).
+  - R80: no stress or geometry law gives the wall length factor over 54 cases (wall jet +13-20% against channel
+    -18% at equal stress). Best: nu_t = C v' y, 42/51. R81: lagged Kays-Crawford damping 16/20 APG rows but m18n
+    +10 to +15%: its principle C_f is a cancellation (near-wall l short, outer l 30-56% long). R82: the outer l/delta
+    is nearly flat and follows the vorticity thickness a priori, but replacing the edge cap makes the march
+    ill-posed; an outer rule must keep an edge fall-off.
+  - R79: temporal plane jets sit between wake and spatial jet in L_nu. R83: shape-free measures put wakes and
+    temporal jets within 1.10-1.16x; mixing layers at 0.55x. Parent screen (post hoc, R83 amendment 1): with the
+    excursion U_ex = dU/2 for mixing layers, uv_max/(U_ex sqrt(k_max)) is 0.103-0.124 in every temporal flow; the
+    spatial still-air jet (0.081) is the outlier.
+- In flight (model opus, effort medium): R84 wall outer rule with an edge fall-off; R85 blind test of the excursion
+  scaling. Infra session (session_017M8mhrHd2HzwbLNoqyZrXu) told twice to push and stop; branch
+  claude/turbmom-infra-speed last pushed at d09ede3 (converged mixing-layer rows option), not merged.
 - Usage: archive each child as soon as it is merged (see lessons). R60-R68 children are archived.
 
 ## Next decisions
