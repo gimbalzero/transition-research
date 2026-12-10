@@ -40,3 +40,4 @@ caught even for older results.
 | 84, 87 | turbmom_apg_outer_r84, turbmom_r87_width, tests/test_klwidth.py | PASS | 2026-12-10 | parent | fresh worktree at 075b4d4, pinned env, `--jobs 3` |
 | D4-D9 (derivation checks) | turbmom_d4_stage1_wall, d5_width_length, d6_dissipation_length, d7_same_width, d8_bl_apriori | PASS | 2026-12-10 | parent | reproduced in the working tree at commit time (not a fresh worktree) |
 | 87 (corrected final) | turbmom_r87_width, tests/test_klwidth.py | PASS | 2026-12-10 | parent | fresh worktree at a6147c6, pinned env; replaces the R87 entry above (numbers changed after the child's damping correction) |
+| 88 | turbmom_r88_bl_march, tests/test_r88_klbl.py | PASS | 2026-12-10 | parent | fresh worktree at b5a89e7, pinned env, `--jobs 3` |
