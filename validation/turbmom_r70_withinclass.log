@@ -1,0 +1,26 @@
+Result 70: within-class test of S vs phi = v'^2/k (rule committed in R70.md, 7b4ff80)
+C_v 0.2111, C 1.2848 (R66 Am. 1, imported); mixing-layer delta_m,xi 0.3825
+
+[plane wake] n = 800; reference = Weygandt & Mehta (S_meas 0.085)
+case                               phi_int phi_pk  v2/w2      q  S_meas   ratio    err     abs    err    tert    err ratio_pk
+DNS unforced                        0.5413  0.525  1.012 0.2861  0.0600  0.0581  -3.1%  0.0554  -7.7%  0.0545  -9.1%   0.0554
+DNS weakly forced                   0.9312  0.905  2.914 0.4459  0.1050  0.1508 +43.6%  0.1436 +36.7%  0.1462 +39.3%   0.1431
+Weygandt & Mehta                    0.6770  0.677  1.329 0.3565  0.0850  0.0850  +0.0%  0.0809  -4.8%  0.0850  +0.0%   0.0850
+  DNS unforced                     ln-ratio: S_meas -0.348, phi -0.224, measured exponent +1.56, law exponent +1.70
+  DNS weakly forced                ln-ratio: S_meas +0.211, phi +0.319, measured exponent +0.66, law exponent +1.80
+  alternative reference S for Weygandt & Mehta = 0.09: ratio-form predictions x 1.059
+
+[mixing layer] n = 800; reference = Bell & Mehta (S_meas 0.016)
+case                               phi_int phi_pk  v2/w2      q  S_meas   ratio    err     abs    err    tert    err ratio_pk
+DNS TBL                             0.5401  0.553  0.790 0.1700  0.0140  0.0143  +2.1%  0.0156 +11.6%  0.0139  -1.0%   0.0167
+DNS FTBL                            0.6386  0.597  1.067 0.1662  0.0140  0.0179 +28.1%  0.0196 +40.0%  0.0160 +14.5%   0.0185
+DNS GTBL (approx. self-similar)     1.0728  0.974  3.196 0.1935  0.0170  0.0355 +108.7%  0.0388 +128.0%  0.0313 +84.4%   0.0354
+Bell & Mehta                        0.5868  0.536  0.890 0.1806  0.0160  0.0160  +0.0%  0.0175  +9.2%  0.0160  +0.0%   0.0160
+  DNS TBL                          ln-ratio: S_meas -0.134, phi -0.083, measured exponent +1.61, law exponent +1.36
+  DNS FTBL                         ln-ratio: S_meas -0.134, phi +0.085, measured exponent -1.58, law exponent +1.35
+  DNS GTBL (approx. self-similar)  ln-ratio: S_meas +0.061, phi +0.603, measured exponent +0.10, law exponent +1.32
+
+resolution check (n 800 vs 400, wake hats 4001 vs 2001): worst relative change 1.14e-04 (criterion 2%)
+[plane wake] all cases within 15% (ratio form): False; S order ['unf', 'wm', 'wf']; phi order ['unf', 'wm', 'wf']
+[mixing layer] all cases within 15% (ratio form): False; S order ['TBL', 'FTBL', 'BM', 'GTBL']; phi order ['TBL', 'BM', 'FTBL', 'GTBL']
+DECISIVE (one class with all >= 3 cases within 15%): FAIL
