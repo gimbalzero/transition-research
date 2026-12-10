@@ -41,3 +41,7 @@ new closure on the marched round/plane wake first (seconds per closure) and make
 
 R67 (what sets B = -uv/v'^2 in wall flows, data-first, negative): about 14 min active, 321 min lost to the
 07:22-12:43 restart (no work lost). Data defect found: apg_bl_dns b2n vv is not v'^2 (vv/uu 10.9); needs re-extraction.
+
+R60 final run report arrived 12:50 (after a 9.1 h stall): about 16 h 20 wall, 3 h 10 work. Main scorecard 41 min,
+verify_logs about 62 min. Speed-ups it names: cap the round-jet Picard loop at a 1% spread (about 5x on that job);
+use the shared harness, not a bespoke scorecard (about 30 min of duplicated compute).
