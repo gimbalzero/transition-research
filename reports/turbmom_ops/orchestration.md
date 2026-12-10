@@ -1,0 +1,107 @@
+# Turbulent momentum research orchestration
+
+This is the shared workflow for Claude Code and Codex. Use the parent skill
+for the runtime you are in. The experiment protocol is the same in both.
+
+## Sync and check for overlap
+
+Both parents and workers do this at the start of a task, after resuming, before
+editing a newly shared file or pushing a checkpoint, and before integration.
+
+```sh
+git status --short --branch
+git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
+git branch --remotes --no-merged origin/main
+```
+
+The explicit refspec also sees the other runtime's branches from a single-branch
+clone. Check remote assignments and the ledger for your result ID, topic, and
+files. Read coordination notes from the fetched branch when a local copy is
+older. If another agent owns overlapping work, coordinate with that agent or
+the integrating parent before editing. A branch can outlive its task, so check
+its reservation and the ledger before treating it as active. If remote access
+fails, report the last fetched revision and the gap before starting new work
+that could overlap.
+
+- Base **new work** on the latest fetched `origin/main` unless a shared rollout
+  or dependency calls for a specific pushed revision. Record that SHA.
+- **On resume**, fast-forward a clean assigned worktree to its remote branch
+  only when it is behind that branch and the remote commits belong to the
+  assignment. If it has local commits or edits, review the divergence first.
+  Bring unrelated updates in when starting the next task. An in-progress
+  experiment keeps its declared base and rule through its blind checks.
+- **Before pushing**, check whether the assigned remote branch advanced or
+  another agent started editing related files. Keep any local changes and
+  reconcile with the owner or parent. Use ordinary, non-force pushes.
+
+## Start a batch
+
+1. Read the fetched [RESTART.md](RESTART.md), [lessons.md](lessons.md) and
+   [standing brief](../turbmom_session_brief.md). Screen the proposed rule with
+   `turbmom-quick-screen` before assigning a full solve.
+2. Agree on one integrating parent for the batch. Assign the result ID, base
+   SHA, worker, scope, expected artifacts, decisive test, and compute budget.
+   For new numbered results, use the same branch name in either runtime,
+   `research/turbmom-rNN`. Keep existing assignments on their current branches.
+   For unnumbered work, use a scoped `claude/turbmom-<topic>` or
+   `codex/turbmom-<topic>` branch.
+3. Publish the assignment before a worker starts editing or computing. On a
+   numbered result branch, commit an initial RNN.md reservation with the topic,
+   worker identifier (an opaque task ID), runtime, base SHA, and expected paths.
+   This can be the frozen-rule commit when the rule is ready. Push normally.
+   A competing reservation for the same result ID uses the same remote branch;
+   if the push is rejected, fetch and coordinate with the existing owner. Record
+   the branch in [ledger.md](ledger.md) when updating integration notes.
+4. Give each writing worker its own worktree or isolated checkout at the
+   assigned revision. Read-only screeners may share a checkout. Scope edits
+   to the assignment and coordinate any shared solver edits. Cap concurrent
+   solves to the CPUs and memory available across the batch.
+
+## Maintain the skills
+
+- Shared skills live in `.claude/skills/<name>/`. Both runtimes edit that
+  directory. For a new, renamed, or removed skill, add, rename, or remove its
+  matching directory link in `.agents/skills/` in the same commit. To add one,
+  run `ln -s ../../.claude/skills/<name> .agents/skills/<name>` from the repo
+  root, replacing `<name>` with the skill name, and update the AGENTS.md list.
+- Each runtime has its own `turbmom-parent-orchestrate` skill for tool-specific
+  steps. Put shared policy in this runbook. When either adapter changes the
+  workflow, inspect the other adapter and update its equivalent steps and any
+  affected commands, scripts, or agent roles in the same change.
+- Run `python tools/check_agent_setup.py` before publishing skill changes.
+  CI checks that both runtimes expose the same skill names and that shared
+  skills resolve to the same files.
+
+## Run and hand off
+
+Both runtimes use `turbmom-run-result`. Commit the rule, calibration, and pass
+criteria before the first held-out solve. Commit the validation script, logs,
+and the write-up to the assigned branch. Stop at a converged decisive failure.
+On a pass, complete the held-out set and scorecard.
+
+Tell the parent at rule commit, decisive failure, blocker, and completion.
+The durable handoff is the branch and exact commit SHA, plus the result file,
+verdict, headline numbers, verification status, and timing summary. A parent
+on the other runtime can fetch that SHA and continue from the files and commits.
+If a child shares the parent’s machine and cannot push, the parent can publish
+the child’s local branch. A task in a separate checkout or machine must push
+the branch or hand back its changes through that runtime’s normal review flow.
+
+## Integrate and verify
+
+1. The integrating parent fetches current `origin/main` and the result branch
+   into a clean integration checkout. Review solver changes and preserve all
+   result index entries when resolving conflicts. Add the index and findings
+   entries from the result write-up, update the ledger and restart notes, and
+   integrate by the repository’s allowed GitHub path. Use a normal push and
+   re-fetch if main advanced. Leave another parent’s work intact.
+2. The repository’s merge-first policy treats a merged result as **provisional**
+   until the parent records verification PASS. In a clean worktree pinned to
+   the integrated commit, run `python tools/verify_logs.py` on the affected
+   scripts and `python -m pytest -q`, using the pinned environment and the
+   parallelism guidance in `turbmom-run-result`. Record the exact verified SHA,
+   PASS/DIFF/FAIL and the verifier’s ENV line in [verification.md](verification.md).
+   Fix or revert a failed verification before using the result as evidence.
+3. After every three merges, also re-run the unified scorecard verifier.
+   Capture recurring process issues in [lessons.md](lessons.md).
+   Notify the owner only for a verified groundbreaking result, in two sentences.

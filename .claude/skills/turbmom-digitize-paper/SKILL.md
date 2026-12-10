@@ -16,8 +16,7 @@ description: Turn a turbulence paper's tables, curve fits or figures into a comm
    the generated CSVs. Derived quantities such as nu_t = -uv/(dU/dr) go in extra columns, with validity limits noted.
 5. Write a README: citation and doi, provenance (who supplied the PDF; that it is not redistributed), the definitions,
    a table of values, the paper's findings that matter for scoring, and a "Consequence for scoring" line.
-6. Commit with a message naming the paper and its headline numbers. Push and merge to main, so sessions starting from
-   a fresh clone can see it.
+6. Commit with a message naming the paper and its headline numbers. Push to the assigned branch and hand it back to the parent for integration.
 
 Done so far: plane_wake_moser1998, plane_wake_wygnanski1986, round_jet_hcg1994, mixing_layer_rogers_moser1994,
 round_wake_johansson2003.
