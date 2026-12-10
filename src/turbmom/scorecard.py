@@ -8,7 +8,7 @@
 ROWS is the single list of rows (flow, case, quantity, target, data source).  score() runs the existing
 solvers and returns one value per row plus pass/fail.  A model is
 
-* a name in MODELS (principle, r50, r52, r53, r54, r56, komega, r60);
+* a name in MODELS (principle, r50, r52, r53, r54, r56, komega, r60, r61);
 * a dict of options.  path="sigma" (default) passes every other key except "sim" straight to
   sigma.parallel / sigma.march / sigma.similarity, so a new rule written as an option of sigma.py is scored
   with no change here; "sim" holds extra keywords for sigma.similarity only (a value may be a dict keyed by
@@ -129,9 +129,11 @@ MODELS = {
                 sim=dict(iters=400, L={"plane_jet": 8.0, "round_jet": 20.0, "plane_wake": 8.0})),
     "komega": dict(path="komega"),
     "r60": dict(path="r52", beta=0.6034782999934706, r60=True),   # Result 60: R52 + stress-weighted r dr W, forcing-set min(tau,1)^p
+    # Result 61: R52 + axis factor at the production site (R60 D2) + geometric W (R60 D3) + forcing-set min(tau,1)^p
+    "r61": dict(path="r52", beta=0.3906038890506286, r60=True, geometric=True, axis="production"),
 }
 LABEL = {"principle": "Principle", "r50": "Result 50", "r52": "Result 52", "r53": "Result 53", "r54": "Result 54", "r56": "Result 56",
-         "komega": "k-w 2006", "r60": "Result 60"}
+         "komega": "k-w 2006", "r60": "Result 60", "r61": "Result 61"}
 
 FULL = dict(par=PAR, kkh=tuple(KKH), kkh_n=1201, zpg_dx=0.02, zpg_end=4100, apg=APG, apg_dx=0.02, apg_x=APG_X,
             sim=("plane_jet", "round_jet", "plane_wake"), sim_n=1001, wake_march=True, mix=MIX_R, mix_n=801,
@@ -223,7 +225,9 @@ def _inflow_kw(m, s0, l0):
 
 def _ent_kw(m):
     """path 'r52': Result 52's entrainment edge (r52_beta), or Result 60's (r60_beta) when m['r60']."""
-    return dict(r60_beta=m["beta"]) if m.get("r60") else dict(r52_beta=m["beta"])
+    if m.get("r60"):
+        return dict(r60_beta=m["beta"], r60_geometric=bool(m.get("geometric")))
+    return dict(r52_beta=m["beta"])
 
 
 def _job(m, kind, case, cfg):
@@ -292,7 +296,8 @@ def _job(m, kind, case, cfg):
     if kind == "sim":
         if path == "r52":
             r = unify.symmetric(case, m["beta"], tau_ref="work", relax=(0.5 if case == "plane_jet" else 0.2),
-                                iters=cfg.get("r52_sim_iters", 900), r60=bool(m.get("r60")))
+                                iters=cfg.get("r52_sim_iters", 900), r60=bool(m.get("r60")),
+                                W_measure=("geometric" if m.get("geometric") else "stress"), axis=m.get("axis", "owner"))
             return dict(S=float(r["S"]), conv=bool(r["converged"]))
         if path == "komega":
             kw = dict(closure="komega", iters=cfg.get("sim_iters", 3000))
@@ -317,7 +322,8 @@ def _job(m, kind, case, cfg):
     if kind == "mix":
         r = case
         if path == "r52":
-            q = unify.mixing_layer(m["beta"], r, tau_ref="work", n=cfg["r52_ml_n"], r60=bool(m.get("r60")))
+            q = unify.mixing_layer(m["beta"], r, tau_ref="work", n=cfg["r52_ml_n"],
+                                   r60=bool(m.get("r60")) and not m.get("geometric"))   # geometric W: Result 52's layer
             return dict(S=float(q["S"]), conv=bool(q["converged"]))
         y = np.linspace(-1, 1, cfg["mix_n"]) * 0.6; u0 = r + (1 - r) * 0.5 * (1 + np.tanh(y / 0.05))
         kw = dict(closure="komega") if path == "komega" else _sig_kw(m)
@@ -331,7 +337,7 @@ def _job(m, kind, case, cfg):
             y = np.concatenate([[0.0], np.geomspace(0.2, 4e6, 499)])
             u0 = np.where(y < 800.0, (y / 800.0) ** (1 / 7), np.exp(-np.log(2) * ((y - 800.0) / (5e3 - 800.0)) ** 2))
             h, _ = walljet.march(y, u0, cfg["wj_x"], dx_frac=cfg["wj_dx"], nrec=80, r52_beta=m["beta"], ufloor=1e-2,
-                                 r60=bool(m.get("r60")))
+                                 r60=bool(m.get("r60")), r60_geometric=bool(m.get("geometric")))
             x = np.array([b["x"] for b in h]); yh = np.array([b["yh"] for b in h]); k = x > x[-1] / 2
             M = np.array([b["M"] for b in h]); ok = bool(np.all(np.diff(M[5:]) < 1e-3 * M[5:-1]))
             if not ok:
