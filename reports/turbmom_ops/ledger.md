@@ -58,3 +58,9 @@ Ho & Huang 1982, Weisbrot & Wygnanski 1988.
 
 R71 (remembered eddy length, data-first, negative): about 6 min wall plus a 2 min amendment, compute 3 s. Every
 input was already in the R64/R66/R70 logs: the parent should have screened it without a session (lesson).
+
+R72-R78 batch (seven sessions in parallel, 2026-12-10 13:30-13:55): R72 22 min (inventory 9), R73 20 min, R74
+about 20 min, R75 17 min, R76 9 min, R78 18 min (literature only). pytest (3-4.5 min) was the longest single step in
+every one. All six finished within 25 min of launch with no stalls; the R78 lead was then screened by the parent in
+2 min from data R75 had just committed (a sequencing lesson: launch the literature synthesis before the data sessions
+it may feed).

@@ -1,0 +1,8 @@
+flow | L_nu/width | sigma_I/width | L_nu/sigma_I | ratio to plane wake
+plane wake (unforced DNS, vorticity envelope) | 0.189 | 0.420 | 0.450 | 1.00
+round jet (Re 2000, scalar envelope) | 0.121 | 0.410 | 0.295 | 0.66
+mixing layer, low-speed edge | 0.130 | 0.448 | 0.290 | 0.65
+mixing layer, high-speed edge | 0.130 | 0.303 | 0.429 | 0.95
+R78 predicted sigma_I/width for the round jet: 0.269 (measured 0.41)
+worst ratio 1.55; pass needs <= 1.15 -> FAIL
+forced plane wake sigma_I/width: 0.66 (L_nu/width is unchanged by forcing within 14%, Result 71, so sigma_I fails within the class too)

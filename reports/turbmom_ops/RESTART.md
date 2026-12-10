@@ -83,12 +83,20 @@ geometries without retuning.
 - R69-R71 (negative, merged, verified): the mean-profile instability does not set the anisotropy; forcing adds
   v'^2 that carries little stress; within a class S follows sqrt(k) at fixed L_nu/width, but L_nu/width differs
   1.5-1.9x across classes under every width definition.
-- In flight (2026-12-10 13:38, owner raised the budget 5x): R72 two-point large-eddy scales
-  (session_017M8mhu4a34vwhPsYg2Dtyi), R73 wall residuals (session_017M8mhsaYHHqsgBCwUAtZPz), R74 transported-k +
-  width-length closure with blind round wake (session_017M8mhr5Kr4og3echPAU5Rg), R75 intermittency-conditioned
-  transport (session_017M8mhsnb5Mpnm3fX8zv5Wi), R76 wall jet as the bridge (session_017M8mhuj15s75e1Q5U4UBeL), R77
-  blind high-Re extrapolation of the wall principle (session_017M8mhs9bbH8tZhjfJPzBKR), R78 literature synthesis
-  (session_017M8mhtRT7xkzkYHe7m5gKL).
+- R72-R76, R78 (all negative on their committed criteria, merged 2026-12-10): the cross-class length factor
+  L_nu/width is not the streamwise integral scale (R72), not removed by transporting k (R74; per-class c_L
+  0.69-0.78 jets, 1.32 mixing layer, 2.1-3.0 round wake), not intermittency (R75, makes it worse), and not the
+  interface excursion sigma_I (parent screen in R78 amendment 1). Wall side: R73 locates the residuals (Couette:
+  core l, rollers; APG: near-wall l 26-41% short at y+ 50); Kays-Crawford p+ damping lifts APG from 7/20 to 15/20 on
+  converged steps but overshoots the strongest layer (needs saturation). R76: in the wall jet's inner layer
+  kappa y D WITHOUT tau^p is within 4-14%; tau^p under-predicts l by 20-36% where the stress is drained by the outer
+  jet. Lead: replace tau^p by a distance-to-the-other-boundary factor and test it a priori on channel, pipe, BL,
+  APG and the wall-jet inner layer.
+- In flight: R77 blind high-Re extrapolation of the wall principle (session_017M8mhs9bbH8tZhjfJPzBKR, branch
+  claude/turbmom-wall-r77). Infra session (session_017M8mhrHd2HzwbLNoqyZrXu, claude/turbmom-infra-speed) was told
+  to wrap up; merge its finished parts.
+- Audit of 2026-12-10: `reports/turbmom_ops/audit_2026-12-10.md` (scorecard APG rows are not step-converged; two
+  tau definitions; scorecard v2 queued).
 - Usage: archive each child as soon as it is merged (see lessons). R60-R68 children are archived.
 
 ## Next decisions
