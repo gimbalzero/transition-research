@@ -1,0 +1,94 @@
+Result 86: self-similar layers, principle vs opt = R81 + R84(b) (constants frozen)
+Targets (from the data READMEs):
+  sink K 1.50e-06: Re_theta 690, H 1.435, C_f 5.040e-03
+  sink K 2.50e-06: Re_theta 415, H 1.544, C_f 5.280e-03
+  sink K 2.75e-06: Re_theta 393, H 1.553, C_f 5.520e-03
+  Kitsios beta1: mid station C_f 2.5101e-03 (3-station range 2.4898e-03-2.5186e-03), H 1.574, delta*/delta99 0.2405, Re_delta* 5265, beta 1.05
+  Kitsios beta39: mid station C_f 3.8157e-04 (3-station range 3.5559e-04-4.1404e-04), H 2.315, delta*/delta99 0.2373, Re_delta* 25357, beta 43.06
+  done kit beta39 opt dx 0.0025 start A n 680: 92 s
+  done kit beta1 opt dx 0.0025 start A n 680: 183 s
+  done kit beta1 principle dx 0.0025 start A n 340: 130 s
+  done kit beta1 principle dx 0.0025 start B n 340: 40 s
+  done kit beta1 opt dx 0.0025 start A n 340: 203 s
+  done kit beta1 opt dx 0.0025 start B n 340: 54 s
+  done kit beta39 principle dx 0.0025 start A n 340: 62 s
+  done kit beta39 principle dx 0.0025 start B n 340: 35 s
+  done kit beta39 opt dx 0.0025 start A n 340: 72 s
+  done kit beta39 opt dx 0.0025 start B n 340: 41 s
+  done kit beta1 principle dx 0.005 start A n 340: 65 s
+  done kit beta1 opt dx 0.005 start A n 340: 84 s
+  done sink 2.5e-06 opt dx 0.0025 start A n 640: 974 s
+  done kit beta39 principle dx 0.005 start A n 340: 25 s
+  done sink 2.75e-06 opt dx 0.0025 start A n 640: 907 s
+  done kit beta39 opt dx 0.005 start A n 340: 27 s
+  done sink 1.5e-06 opt dx 0.0025 start A n 640: 1281 s
+  done sink 1.5e-06 principle dx 0.0025 start B n 320: 609 s
+  done sink 1.5e-06 principle dx 0.0025 start A n 320: 900 s
+  done sink 1.5e-06 opt dx 0.0025 start B n 320: 694 s
+  done sink 1.5e-06 opt dx 0.0025 start A n 320: 1093 s
+  done sink 2.5e-06 principle dx 0.0025 start A n 320: 652 s
+  done sink 2.5e-06 principle dx 0.0025 start B n 320: 399 s
+  done sink 2.5e-06 opt dx 0.0025 start B n 320: 503 s
+  done sink 2.75e-06 principle dx 0.0025 start B n 320: 389 s
+  done sink 2.5e-06 opt dx 0.0025 start A n 320: 846 s
+  done sink 2.75e-06 principle dx 0.0025 start A n 320: 662 s
+  done sink 2.75e-06 opt dx 0.0025 start B n 320: 494 s
+  done sink 1.5e-06 principle dx 0.005 start A n 320: 448 s
+  done sink 2.75e-06 opt dx 0.0025 start A n 320: 822 s
+  done sink 1.5e-06 opt dx 0.005 start A n 320: 540 s
+  done sink 2.5e-06 principle dx 0.005 start A n 320: 357 s
+  done sink 2.5e-06 opt dx 0.005 start A n 320: 460 s
+  done sink 2.75e-06 principle dx 0.005 start A n 320: 374 s
+  done sink 2.75e-06 opt dx 0.005 start A n 320: 459 s
+elapsed 3920 s
+
+C_f error % vs target. Per model: start A dx 0.005 | dx 0.0025 | start B dx 0.0025 | n x2 (opt) ; pass
+(pass: both dx within +-5%, step pair within 2%, start B within 2% of start A)
+  sink 1.5e-06  | principle -10.16 -10.20 -10.69 N | opt  -9.79 -10.18  -9.09  -9.83 N
+  sink 2.5e-06  | principle  -1.01  -2.45  +0.27 N | opt  -2.95  -3.34  -2.21  -3.42 Y
+  sink 2.75e-06 | principle  -1.59  -2.20  -2.62 Y | opt  -5.33  -5.04  -3.65  -3.75 N
+  kit beta1    | principle  -3.97  -3.91  -2.08 Y | opt  -0.66  -0.58  +2.08  -0.68 N
+  kit beta39   | principle  -8.83  -7.89  -8.89 N | opt -26.08 -25.53 -25.00 -26.59 N
+
+Other quantities (start A, dx 0.0025): value (target)
+  sink 1.50e-06 principle C_f 4.5259e-03 (5.04e-03)  H 1.580 (1.435)  Re_theta 588 (690)  drift U_e 6.4->8: C_f +0.36%, H +0.47%, Re_theta -1.46%
+  sink 1.50e-06 opt       C_f 4.5269e-03 (5.04e-03)  H 1.590 (1.435)  Re_theta 581 (690)  drift U_e 6.4->8: C_f +0.05%, H +0.57%, Re_theta -1.50%
+    start dependence principle: B vs A  C_f -0.54%  H -2.22%
+    start dependence opt: B vs A  C_f +1.22%  H -2.73%
+  sink 2.50e-06 principle C_f 5.1505e-03 (5.28e-03)  H 1.697 (1.544)  Re_theta 369 (415)  drift U_e 6.4->8: C_f -2.73%, H +1.71%, Re_theta -2.99%
+  sink 2.50e-06 opt       C_f 5.1038e-03 (5.28e-03)  H 1.724 (1.544)  Re_theta 359 (415)  drift U_e 6.4->8: C_f -2.01%, H +1.60%, Re_theta -3.28%
+    start dependence principle: B vs A  C_f +2.79%  H -4.34%
+    start dependence opt: B vs A  C_f +1.17%  H -4.86%
+  sink 2.75e-06 principle C_f 5.3986e-03 (5.52e-03)  H 1.717 (1.553)  Re_theta 337 (393)  drift U_e 6.4->8: C_f -0.23%, H +1.75%, Re_theta -3.43%
+  sink 2.75e-06 opt       C_f 5.2416e-03 (5.52e-03)  H 1.761 (1.553)  Re_theta 326 (393)  drift U_e 6.4->8: C_f +0.64%, H +1.70%, Re_theta -3.70%
+    start dependence principle: B vs A  C_f -0.43%  H -4.00%
+    start dependence opt: B vs A  C_f +1.47%  H -5.35%
+  Kitsios beta1  principle C_f 2.4120e-03 (2.5101e-03)  H 1.475 (1.574)  delta*/delta99 0.2199 (0.2405)  beta achieved 1.05 (1.05)  Re_theta 3568  U_e 0.7147
+  Kitsios beta1  opt       C_f 2.4955e-03 (2.5101e-03)  H 1.492 (1.574)  delta*/delta99 0.2266 (0.2405)  beta achieved 1.05 (1.05)  Re_theta 3528  U_e 0.7177
+    start dependence principle: B vs A  C_f +1.90%  H -0.74%
+    start dependence opt: B vs A  C_f +2.68%  H -1.19%
+  Kitsios beta39 principle C_f 3.5147e-04 (3.8157e-04)  H 1.914 (2.315)  delta*/delta99 0.3274 (0.2373)  beta achieved 43.08 (43.06)  Re_theta 13250  U_e 0.3817
+  Kitsios beta39 opt       C_f 2.8416e-04 (3.8157e-04)  H 2.378 (2.315)  delta*/delta99 0.3919 (0.2373)  beta achieved 43.09 (43.06)  Re_theta 10663  U_e 0.4557
+    start dependence principle: B vs A  C_f -1.09%  H +0.49%
+    start dependence opt: B vs A  C_f +0.71%  H -0.65%
+
+Sink-flow response C_f(K) 1.5/2.5/2.75e-6: DNS 5.04/5.28/5.52e-3 (rising); principle 4.526/5.150/5.399; opt 4.527/5.104/5.242 -> sign right
+Targets passing (5): principle 2, opt 1 (need opt >= principle + 2)
+Targets where opt |err| exceeds the principle's by > 2 points (dx 0.0025, start A): ['sink 2.75e-06 (-2.20 -> -5.04)', 'kit beta39 (-7.89 -> -25.53)']
+DECISIVE (blind self-similar criterion): FAIL
+elapsed 3920 s
+
+ZPG C_f error %: principle / opt at dx 0.005 | 0.0025
+  zpg:1007    -6.28 /  -7.71 |  -6.31 /  -7.76   diff -1.43 | -1.45
+  zpg:1421    -5.33 /  -5.82 |  -5.34 /  -5.83   diff -0.49 | -0.49
+  zpg:2001    -3.45 /  -3.54 |  -3.45 /  -3.54   diff -0.09 | -0.10
+  zpg:2537    -2.19 /  -2.22 |  -2.19 /  -2.22   diff -0.03 | -0.03
+  zpg:3032    -1.50 /  -1.52 |  -1.50 /  -1.52   diff -0.02 | -0.02
+  zpg:3274    -0.92 /  -0.93 |  -0.92 /  -0.93   diff -0.01 | -0.01
+  zpg:3626    -0.73 /  -0.74 |  -0.73 /  -0.74   diff -0.01 | -0.01
+  zpg:3969    -0.21 /  -0.21 |  -0.21 /  -0.21   diff -0.00 | -0.00
+  zpg:4061    -0.11 /  -0.12 |  -0.11 /  -0.12   diff -0.00 | -0.00
+  max |ZPG difference| 1.45 points (<= 1); opt step pair max 0.05% (<= 2); parallel + KKH max |difference| 0.000212 (0)
+ZPG/parallel clause: FAIL
+OVERALL (all committed clauses): FAIL
+elapsed 4011 s
