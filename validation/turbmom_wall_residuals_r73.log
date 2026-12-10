@@ -1,0 +1,95 @@
+Result 73 step 1: a-priori drag error (%) by band = -2 dU/U from l_DNS -> l_principle at fixed DNS stress
+bands: damping y+<30 | log 30<=y+, eta<0.2 | mid 0.2-0.6 | outer eta>=0.6   (eta = y/h, y/R or y/delta99; BL edge c delta99)
+lD/y at eta (kappa_eff): printed per group below
+      channel180 Re     180 | drag err a-priori  +2.39% |  +8.00  -0.81  -3.78  -1.02 | lM/lD y+10:1.22 y+20:1.09 y+50:0.81 eta0.1:1.13 eta0.2:0.85 eta0.3:0.82 eta0.5:0.89 eta0.7:0.80 eta0.85:0.51
+      channel550 Re     550 | drag err a-priori  -0.05% |  +3.25  -4.27  +1.35  -0.39 | lM/lD y+10:1.13 y+20:1.04 y+50:0.83 eta0.1:0.84 eta0.2:0.97 eta0.3:1.07 eta0.5:1.14 eta0.7:0.99 eta0.85:0.62
+      channel934 Re     934 | drag err a-priori  +0.46% |  +2.72  -4.13  +2.16  -0.29 | lM/lD y+10:1.12 y+20:1.04 y+50:0.84 eta0.1:0.92 eta0.2:1.05 eta0.3:1.12 eta0.5:1.15 eta0.7:1.02 eta0.85:0.63
+     channel2000 Re    2000 | drag err a-priori  +0.40% |  +2.52  -3.29  +1.55  -0.37 | lM/lD y+10:1.11 y+20:1.05 y+50:0.85 eta0.1:1.02 eta0.2:1.06 eta0.3:1.08 eta0.5:1.13 eta0.7:0.98 eta0.85:0.60
+     channel4179 Re    4179 | drag err a-priori  -0.23% |  +2.26  -2.44  +0.40  -0.44 | lM/lD y+10:1.11 y+20:1.05 y+50:0.86 eta0.1:1.04 eta0.2:1.03 eta0.3:1.01 eta0.5:1.05 eta0.7:0.95 eta0.85:0.55
+      couette170 Re     170 | drag err a-priori  -3.26% |  +1.23  -0.45  -4.64  +0.60 | lM/lD y+10:1.08 y+20:1.01 y+50:0.84 eta0.1:1.05 eta0.2:0.88 eta0.3:0.84 eta0.5:0.89 eta0.7:0.99 eta0.85:1.08
+      couette258 Re     258 | drag err a-priori  -3.68% |  +1.15  -2.14  -2.94  +0.25 | lM/lD y+10:1.08 y+20:1.02 y+50:0.84 eta0.1:0.95 eta0.2:0.84 eta0.3:0.88 eta0.5:0.96 eta0.7:0.99 eta0.85:1.03
+      couette509 Re     509 | drag err a-priori  -7.14% |  +1.05  -3.85  -1.01  -3.33 | lM/lD y+10:1.08 y+20:1.03 y+50:0.86 eta0.1:0.86 eta0.2:0.95 eta0.3:1.00 eta0.5:0.93 eta0.7:0.76 eta0.85:0.68
+      couette989 Re     989 | drag err a-priori  -6.43% |  +0.78  -3.75  -0.13  -3.32 | lM/lD y+10:1.07 y+20:1.02 y+50:0.85 eta0.1:0.94 eta0.2:1.03 eta0.3:1.04 eta0.5:0.92 eta0.7:0.74 eta0.85:0.67
+     couette1033 Re    1033 | drag err a-priori  -5.51% |  +1.98  -3.38  -0.30  -3.81 | lM/lD y+10:1.10 y+20:1.04 y+50:0.86 eta0.1:0.95 eta0.2:1.04 eta0.3:1.04 eta0.5:0.90 eta0.7:0.71 eta0.85:0.62
+     couette1975 Re    1975 | drag err a-priori  -2.51% |  +1.93  -2.97  -0.08  -1.40 | lM/lD y+10:1.10 y+20:1.05 y+50:0.86 eta0.1:1.02 eta0.2:1.04 eta0.3:1.02 eta0.5:0.94 eta0.7:0.86 eta0.85:0.85
+ open_channel181 Re     181 | drag err a-priori  +4.06% |  +9.90  -0.74  -3.91  -1.19 | lM/lD y+10:1.27 y+20:1.12 y+50:0.82 eta0.1:1.16 eta0.2:0.87 eta0.3:0.82 eta0.5:0.86 eta0.7:0.75 eta0.85:0.60
+ open_channel541 Re     541 | drag err a-priori  +1.59% |  +4.66  -3.54  +1.03  -0.55 | lM/lD y+10:1.16 y+20:1.06 y+50:0.86 eta0.1:0.86 eta0.2:0.99 eta0.3:1.06 eta0.5:1.07 eta0.7:0.91 eta0.85:0.60
+ open_channel994 Re     994 | drag err a-priori  +2.02% |  +4.06  -2.92  +1.44  -0.56 | lM/lD y+10:1.14 y+20:1.05 y+50:0.87 eta0.1:0.97 eta0.2:1.07 eta0.3:1.09 eta0.5:1.06 eta0.7:0.89 eta0.85:0.59
+open_channel1996 Re    1996 | drag err a-priori  +1.55% |  +3.03  -1.36  +0.69  -0.81 | lM/lD y+10:1.13 y+20:1.05 y+50:0.88 eta0.1:1.07 eta0.2:1.09 eta0.3:1.07 eta0.5:0.97 eta0.7:0.78 eta0.85:0.55
+open_channel3009 Re    3009 | drag err a-priori  +0.86% |  +2.62  -0.70  -0.36  -0.70 | lM/lD y+10:1.12 y+20:1.05 y+50:0.88 eta0.1:1.08 eta0.2:1.06 eta0.3:1.00 eta0.5:0.91 eta0.7:0.81 eta0.85:0.61
+open_channel6010 Re    6010 | drag err a-priori  +1.56% |  +2.31  -0.15  -0.01  -0.59 | lM/lD y+10:1.11 y+20:1.04 y+50:0.89 eta0.1:1.05 eta0.2:1.03 eta0.3:1.00 eta0.5:0.97 eta0.7:0.84 eta0.85:0.59
+         pipe496 Re     496 | drag err a-priori  +0.89% |  +4.75  -4.05  +0.59  -0.40 | lM/lD y+10:1.17 y+20:1.05 y+50:0.83 eta0.1:0.83 eta0.2:0.96 eta0.3:1.06 eta0.5:1.05 eta0.7:0.78 eta0.85:0.38
+        pipe1132 Re    1132 | drag err a-priori  +2.02% |  +2.89  -2.60  +2.05  -0.32 | lM/lD y+10:1.13 y+20:1.04 y+50:0.86 eta0.1:0.99 eta0.2:1.13 eta0.3:1.17 eta0.5:1.08 eta0.7:0.81 eta0.85:0.44
+        pipe1972 Re    1972 | drag err a-priori  +2.37% |  +2.17  -1.27  +1.75  -0.28 | lM/lD y+10:1.11 y+20:1.03 y+50:0.87 eta0.1:1.08 eta0.2:1.12 eta0.3:1.15 eta0.5:1.10 eta0.7:0.83 eta0.85:0.40
+        pipe3027 Re    3027 | drag err a-priori  +1.93% |  +1.92  -0.61  +0.90  -0.28 | lM/lD y+10:1.10 y+20:1.03 y+50:0.88 eta0.1:1.09 eta0.2:1.07 eta0.3:1.07 eta0.5:1.07 eta0.7:0.82 eta0.85:0.40
+        pipe6008 Re    6008 | drag err a-priori  +1.85% |  +1.61  +0.10  +0.48  -0.35 | lM/lD y+10:1.10 y+20:1.03 y+50:0.88 eta0.1:1.06 eta0.2:1.07 eta0.3:1.07 eta0.5:0.97 eta0.7:0.74 eta0.85:0.38
+       pipe12055 Re   12055 | drag err a-priori  +1.20% |  +1.08  +0.01  +0.36  -0.25 | lM/lD y+10:1.09 y+20:1.02 y+50:0.89 eta0.1:1.01 eta0.2:1.01 eta0.3:1.04 eta0.5:1.05 eta0.7:0.80 eta0.85:0.42
+
+ZPG boundary layer (Schlatter & Orlu 2010), tau = measured total stress, edge c delta99; U ref = U_e+
+     zpg Reth677 Re     252 | drag err a-priori -13.74% |  -0.55  -3.38  -0.60  -9.21 | lM/lD y+10:1.07 y+20:0.96 y+50:0.80 eta0.1:0.88 eta0.2:0.81 eta0.3:0.93 eta0.5:1.12 eta0.7:1.08 eta0.85:0.79
+    zpg Reth1007 Re     360 | drag err a-priori -12.54% |  -0.38  -4.93  +1.47  -8.71 | lM/lD y+10:1.07 y+20:0.97 y+50:0.78 eta0.1:0.81 eta0.2:0.85 eta0.3:0.99 eta0.5:1.17 eta0.7:1.15 eta0.85:0.87
+    zpg Reth1421 Re     493 | drag err a-priori -11.66% |  +0.11  -5.59  +3.25  -9.43 | lM/lD y+10:1.08 y+20:0.99 y+50:0.79 eta0.1:0.79 eta0.2:0.90 eta0.3:1.05 eta0.5:1.21 eta0.7:1.19 eta0.85:0.91
+    zpg Reth2001 Re     671 | drag err a-priori -11.07% |  +0.59  -5.51  +4.61 -10.77 | lM/lD y+10:1.09 y+20:1.00 y+50:0.80 eta0.1:0.82 eta0.2:0.96 eta0.3:1.10 eta0.5:1.27 eta0.7:1.20 eta0.85:0.94
+    zpg Reth2537 Re     831 | drag err a-priori -10.84% |  +0.83  -5.46  +5.18 -11.38 | lM/lD y+10:1.09 y+20:1.01 y+50:0.80 eta0.1:0.84 eta0.2:1.01 eta0.3:1.13 eta0.5:1.27 eta0.7:1.25 eta0.85:0.98
+    zpg Reth3032 Re     975 | drag err a-priori -11.01% |  +1.03  -5.52  +5.83 -12.35 | lM/lD y+10:1.09 y+20:1.01 y+50:0.81 eta0.1:0.87 eta0.2:1.01 eta0.3:1.15 eta0.5:1.31 eta0.7:1.24 eta0.85:1.00
+    zpg Reth3274 Re    1043 | drag err a-priori -10.75% |  +1.19  -5.44  +5.98 -12.49 | lM/lD y+10:1.09 y+20:1.02 y+50:0.81 eta0.1:0.88 eta0.2:1.03 eta0.3:1.16 eta0.5:1.30 eta0.7:1.26 eta0.85:0.99
+    zpg Reth3626 Re    1146 | drag err a-priori -12.56% |  +1.11  -5.47  +6.15 -14.36 | lM/lD y+10:1.09 y+20:1.02 y+50:0.81 eta0.1:0.89 eta0.2:1.01 eta0.3:1.17 eta0.5:1.33 eta0.7:1.27 eta0.85:0.99
+    zpg Reth3969 Re    1245 | drag err a-priori -12.97% |  +1.28  -5.18  +6.38 -15.45 | lM/lD y+10:1.10 y+20:1.02 y+50:0.82 eta0.1:0.90 eta0.2:1.03 eta0.3:1.17 eta0.5:1.34 eta0.7:1.27 eta0.85:0.98
+    zpg Reth4061 Re    1270 | drag err a-priori -14.25% |  +1.29  -5.11  +6.30 -16.73 | lM/lD y+10:1.10 y+20:1.02 y+50:0.82 eta0.1:0.91 eta0.2:1.03 eta0.3:1.17 eta0.5:1.33 eta0.7:1.27 eta0.85:0.98
+
+APG layers (Bobke et al. 2017 LES), tau = nu dU/dy - uv (measured), normalised by tau_w; U ref = U_e+
+ b1n x1504 b0.96 Re     596 | drag err a-priori -19.35% |  -6.41  -8.83  +6.28 -10.40 | lM/lD y+10:0.92 y+20:0.86 y+50:0.71 eta0.1:0.71 eta0.2:0.86 eta0.3:1.08 eta0.5:1.31 eta0.7:1.33 eta0.85:1.08
+ b1n x2295 b0.67 Re     797 | drag err a-priori -21.67% |  -3.22  -9.10  +6.88 -16.23 | lM/lD y+10:0.99 y+20:0.91 y+50:0.74 eta0.1:0.74 eta0.2:0.89 eta0.3:1.10 eta0.5:1.34 eta0.7:1.36 eta0.85:1.06
+ b2n x1504 b2.07 Re     586 | drag err a-priori -20.22% | -10.17  -9.67  +8.51  -8.88 | lM/lD y+10:0.83 y+20:0.77 y+50:0.69 eta0.1:0.68 eta0.2:0.87 eta0.3:1.11 eta0.5:1.33 eta0.7:1.43 eta0.85:1.12
+ b2n x2295 b1.10 Re     813 | drag err a-priori -19.35% |  -6.37 -10.67  +7.93 -10.24 | lM/lD y+10:0.91 y+20:0.84 y+50:0.69 eta0.1:0.71 eta0.2:0.89 eta0.3:1.11 eta0.5:1.36 eta0.7:1.40 eta0.85:1.09
+m13n x1504 b1.09 Re     609 | drag err a-priori -22.07% |  -6.73  -9.21  +6.23 -12.35 | lM/lD y+10:0.91 y+20:0.85 y+50:0.70 eta0.1:0.71 eta0.2:0.83 eta0.3:1.03 eta0.5:1.32 eta0.7:1.36 eta0.85:1.08
+m13n x2295 b0.77 Re     825 | drag err a-priori -24.32% |  -3.82  -9.89  +5.64 -16.24 | lM/lD y+10:0.98 y+20:0.90 y+50:0.72 eta0.1:0.72 eta0.2:0.88 eta0.3:1.04 eta0.5:1.32 eta0.7:1.39 eta0.85:1.05
+m16n x1504 b2.36 Re     593 | drag err a-priori -17.79% | -11.54 -10.64  +9.44  -5.05 | lM/lD y+10:0.81 y+20:0.75 y+50:0.64 eta0.1:0.65 eta0.2:0.85 eta0.3:1.09 eta0.5:1.40 eta0.7:1.47 eta0.85:1.13
+m16n x2295 b0.98 Re     835 | drag err a-priori -24.97% |  -5.92 -12.25  +8.15 -14.95 | lM/lD y+10:0.92 y+20:0.85 y+50:0.67 eta0.1:0.67 eta0.2:0.82 eta0.3:1.02 eta0.5:1.38 eta0.7:1.39 eta0.85:1.10
+m18n x1504 b4.25 Re     561 | drag err a-priori -17.17% | -15.26 -11.41 +13.69  -4.20 | lM/lD y+10:0.71 y+20:0.67 y+50:0.59 eta0.1:0.63 eta0.2:0.84 eta0.3:1.14 eta0.5:1.49 eta0.7:1.56 eta0.85:1.18
+m18n x2295 b0.97 Re     838 | drag err a-priori -27.93% |  -9.00 -15.09  +6.99 -10.82 | lM/lD y+10:0.84 y+20:0.78 y+50:0.63 eta0.1:0.59 eta0.2:0.79 eta0.3:1.03 eta0.5:1.36 eta0.7:1.42 eta0.85:1.02
+
+kappa_eff = l_DNS / y at eta (outer region):
+          channel180 eta0.1:0.163 eta0.2:0.293 eta0.3:0.326 eta0.5:0.266 eta0.7:0.216 eta0.85:0.213
+          channel550 eta0.1:0.391 eta0.2:0.352 eta0.3:0.298 eta0.5:0.226 eta0.7:0.187 eta0.85:0.193
+          channel934 eta0.1:0.396 eta0.2:0.331 eta0.3:0.285 eta0.5:0.224 eta0.7:0.182 eta0.85:0.188
+         channel2000 eta0.1:0.367 eta0.2:0.329 eta0.3:0.294 eta0.5:0.227 eta0.7:0.190 eta0.85:0.200
+         channel4179 eta0.1:0.361 eta0.2:0.338 eta0.3:0.318 eta0.5:0.245 eta0.7:0.197 eta0.85:0.218
+          couette170 eta0.1:0.188 eta0.2:0.338 eta0.3:0.416 eta0.5:0.433 eta0.7:0.403 eta0.85:0.369
+          couette258 eta0.1:0.270 eta0.2:0.414 eta0.3:0.433 eta0.5:0.416 eta0.7:0.405 eta0.85:0.389
+          couette509 eta0.1:0.407 eta0.2:0.416 eta0.3:0.401 eta0.5:0.433 eta0.7:0.527 eta0.85:0.588
+          couette989 eta0.1:0.420 eta0.2:0.387 eta0.3:0.384 eta0.5:0.435 eta0.7:0.539 eta0.85:0.601
+         couette1033 eta0.1:0.415 eta0.2:0.385 eta0.3:0.385 eta0.5:0.445 eta0.7:0.564 eta0.85:0.646
+         couette1975 eta0.1:0.394 eta0.2:0.386 eta0.3:0.392 eta0.5:0.426 eta0.7:0.464 eta0.85:0.470
+     open_channel181 eta0.1:0.159 eta0.2:0.290 eta0.3:0.323 eta0.5:0.277 eta0.7:0.232 eta0.85:0.181
+     open_channel541 eta0.1:0.379 eta0.2:0.345 eta0.3:0.300 eta0.5:0.239 eta0.7:0.205 eta0.85:0.199
+     open_channel994 eta0.1:0.378 eta0.2:0.324 eta0.3:0.293 eta0.5:0.243 eta0.7:0.208 eta0.85:0.202
+    open_channel1996 eta0.1:0.352 eta0.2:0.319 eta0.3:0.298 eta0.5:0.266 eta0.7:0.238 eta0.85:0.217
+    open_channel3009 eta0.1:0.347 eta0.2:0.329 eta0.3:0.319 eta0.5:0.284 eta0.7:0.229 eta0.85:0.196
+    open_channel6010 eta0.1:0.356 eta0.2:0.338 eta0.3:0.318 eta0.5:0.265 eta0.7:0.220 eta0.85:0.203
+             pipe496 eta0.1:0.366 eta0.2:0.323 eta0.3:0.265 eta0.5:0.191 eta0.7:0.156 eta0.85:0.161
+            pipe1132 eta0.1:0.360 eta0.2:0.283 eta0.3:0.240 eta0.5:0.187 eta0.7:0.150 eta0.85:0.138
+            pipe1972 eta0.1:0.336 eta0.2:0.287 eta0.3:0.246 eta0.5:0.183 eta0.7:0.147 eta0.85:0.151
+            pipe3027 eta0.1:0.331 eta0.2:0.299 eta0.3:0.263 eta0.5:0.188 eta0.7:0.148 eta0.85:0.154
+            pipe6008 eta0.1:0.340 eta0.2:0.301 eta0.3:0.264 eta0.5:0.208 eta0.7:0.165 eta0.85:0.160
+           pipe12055 eta0.1:0.357 eta0.2:0.318 eta0.3:0.272 eta0.5:0.193 eta0.7:0.151 eta0.85:0.145
+              zpg677 eta0.1:0.260 eta0.2:0.348 eta0.3:0.295 eta0.5:0.194 eta0.7:0.136 eta0.85:0.118
+             zpg1007 eta0.1:0.342 eta0.2:0.362 eta0.3:0.290 eta0.5:0.188 eta0.7:0.130 eta0.85:0.109
+             zpg1421 eta0.1:0.397 eta0.2:0.356 eta0.3:0.278 eta0.5:0.183 eta0.7:0.126 eta0.85:0.105
+             zpg2001 eta0.1:0.415 eta0.2:0.339 eta0.3:0.265 eta0.5:0.175 eta0.7:0.125 eta0.85:0.102
+             zpg2537 eta0.1:0.415 eta0.2:0.326 eta0.3:0.259 eta0.5:0.174 eta0.7:0.120 eta0.85:0.098
+             zpg3032 eta0.1:0.409 eta0.2:0.326 eta0.3:0.254 eta0.5:0.170 eta0.7:0.121 eta0.85:0.097
+             zpg3274 eta0.1:0.407 eta0.2:0.321 eta0.3:0.253 eta0.5:0.170 eta0.7:0.119 eta0.85:0.097
+             zpg3626 eta0.1:0.407 eta0.2:0.325 eta0.3:0.250 eta0.5:0.167 eta0.7:0.118 eta0.85:0.097
+             zpg3969 eta0.1:0.402 eta0.2:0.319 eta0.3:0.251 eta0.5:0.166 eta0.7:0.118 eta0.85:0.098
+             zpg4061 eta0.1:0.399 eta0.2:0.320 eta0.3:0.251 eta0.5:0.167 eta0.7:0.119 eta0.85:0.098
+            b1n:1500 eta0.1:0.482 eta0.2:0.382 eta0.3:0.272 eta0.5:0.169 eta0.7:0.113 eta0.85:0.089
+            b1n:2300 eta0.1:0.478 eta0.2:0.369 eta0.3:0.267 eta0.5:0.166 eta0.7:0.111 eta0.85:0.090
+            b2n:1500 eta0.1:0.506 eta0.2:0.378 eta0.3:0.265 eta0.5:0.166 eta0.7:0.105 eta0.85:0.086
+            b2n:2300 eta0.1:0.501 eta0.2:0.369 eta0.3:0.264 eta0.5:0.163 eta0.7:0.107 eta0.85:0.088
+           m13n:1500 eta0.1:0.483 eta0.2:0.394 eta0.3:0.284 eta0.5:0.168 eta0.7:0.110 eta0.85:0.089
+           m13n:2300 eta0.1:0.495 eta0.2:0.376 eta0.3:0.283 eta0.5:0.168 eta0.7:0.108 eta0.85:0.092
+           m16n:1500 eta0.1:0.539 eta0.2:0.389 eta0.3:0.269 eta0.5:0.158 eta0.7:0.102 eta0.85:0.085
+           m16n:2300 eta0.1:0.534 eta0.2:0.404 eta0.3:0.287 eta0.5:0.160 eta0.7:0.108 eta0.85:0.087
+           m18n:1500 eta0.1:0.560 eta0.2:0.391 eta0.3:0.257 eta0.5:0.149 eta0.7:0.096 eta0.85:0.081
+           m18n:2300 eta0.1:0.610 eta0.2:0.419 eta0.3:0.285 eta0.5:0.163 eta0.7:0.106 eta0.85:0.094

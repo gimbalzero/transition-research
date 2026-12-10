@@ -1,0 +1,156 @@
+principle: wall rows at full-mode grids done (13 s)
+r73: wall rows at full-mode grids done (27 s)
+r73 APG at dx 0.01 done (29 s)
+
+B_adv = 20.59. Wall rows: error % (principle -> R73).  'same' = bit-identical
+  kkh:CP1:fixed             -0.07 ->    -0.07
+  kkh:CP1:moving            +0.07 ->    +0.07
+  kkh:CP2:fixed             -0.32 ->    -0.32
+  kkh:CP2:moving           +11.19 ->   +11.19
+  kkh:CP3:fixed             -1.13 ->    -1.13
+  kkh:CP3:moving           +55.25 ->   +55.25
+  apg:b1n:600              -16.17 ->    -3.99 | dx0.01   -3.59 conv Y pass Y
+  apg:b1n:1500              -8.71 ->    -4.85 | dx0.01   -4.25 conv Y pass Y
+  apg:b1n:1800              -7.08 ->    -4.02 | dx0.01   -3.43 conv Y pass Y
+  apg:b1n:2100              -6.41 ->    -4.12 | dx0.01   -3.58 conv Y pass Y
+  apg:b1n:2300              -5.76 ->    -4.36 | dx0.01   -3.82 conv Y pass Y
+  apg:b2n:600              -19.03 ->    -2.28 | dx0.01   -1.66 conv Y pass Y
+  apg:b2n:1500              -8.35 ->    -1.56 | dx0.01   -0.33 conv Y pass Y
+  apg:b2n:1800              -7.22 ->    -1.74 | dx0.01   -0.53 conv Y pass Y
+  apg:b2n:2100              -7.23 ->    -3.09 | dx0.01   -1.98 conv Y pass Y
+  apg:b2n:2300              -6.09 ->    -5.37 | dx0.01   -4.30 conv Y pass N
+  apg:m13n:600             -18.76 ->    -2.65 | dx0.01   -1.94 conv Y pass Y
+  apg:m13n:1500             -8.42 ->    -4.54 | dx0.01   -3.60 conv Y pass Y
+  apg:m13n:1800             -8.13 ->    -5.13 | dx0.01   -4.36 conv Y pass N
+  apg:m13n:2100             -7.32 ->    -5.21 | dx0.01   -4.50 conv Y pass N
+  apg:m13n:2300             -7.88 ->    -5.62 | dx0.01   -6.03 conv Y pass N
+  apg:m16n:600             -21.81 ->    -0.31 | dx0.01   +0.68 conv Y pass Y
+  apg:m16n:1500             -7.80 ->    -0.67 | dx0.01   +1.32 conv Y pass Y
+  apg:m16n:1800             -7.37 ->    -2.13 | dx0.01   -0.27 conv Y pass Y
+  apg:m16n:2100             -7.75 ->    -4.49 | dx0.01   -3.30 conv Y pass Y
+  apg:m16n:2300             -8.37 ->    -5.78 | dx0.01   -6.06 conv Y pass N
+  apg:m18n:600             -21.16 ->    +0.80 | dx0.01   +1.72 conv Y pass Y
+  apg:m18n:1500             -5.06 ->    +8.13 | dx0.01  +10.89 conv N pass N
+  apg:m18n:1800             -4.08 ->    +3.43 | dx0.01   +5.95 conv N pass N
+  apg:m18n:2100             -2.93 ->    +0.87 | dx0.01   +3.25 conv N pass N
+  apg:m18n:2300             -8.77 ->    -9.93 | dx0.01   -7.96 conv N pass N
+  zpg:1007                  -6.28 ->    -6.28  same
+  zpg:1421                  -5.34 ->    -5.34  same
+  zpg:2001                  -3.46 ->    -3.46  same
+  zpg:2537                  -2.20 ->    -2.20  same
+  zpg:3032                  -1.51 ->    -1.51  same
+  zpg:3274                  -0.93 ->    -0.93  same
+  zpg:3626                  -0.75 ->    -0.75  same
+  zpg:3969                  -0.22 ->    -0.22  same
+  zpg:4061                  -0.12 ->    -0.12  same
+  par:channel186            +1.66 ->    +1.66  same
+  par:channel550            -1.67 ->    -1.67  same
+  par:channel934            +0.24 ->    +0.24  same
+  par:channel2000           +0.61 ->    +0.61  same
+  par:channel4179           -0.48 ->    -0.48  same
+  par:pipe496               +0.15 ->    +0.15  same
+  par:pipe1132              +1.45 ->    +1.45  same
+  par:pipe1972              +1.87 ->    +1.87  same
+  par:pipe3027              +1.43 ->    +1.43  same
+  par:pipe6008              +1.39 ->    +1.39  same
+  par:pipe12055             +0.82 ->    +0.82  same
+  par:open_channel181       +3.50 ->    +3.50  same
+  par:open_channel541       +1.02 ->    +1.02  same
+  par:open_channel994       +1.49 ->    +1.49  same
+  par:open_channel1996      +1.36 ->    +1.36  same
+  par:open_channel3009      +0.37 ->    +0.37  same
+  par:open_channel6010      +1.11 ->    +1.11  same
+  par:couette170            -3.51 ->    -3.51  same
+  par:couette258            -3.91 ->    -3.91  same
+  par:couette509            -6.96 ->    -6.96  same
+  par:couette989            -6.25 ->    -6.25  same
+  par:couette1033           -5.47 ->    -5.47  same
+  par:couette1975           -2.68 ->    -2.68  same
+
+non-APG wall rows bit-identical: 32/38
+DECISIVE: APG x 1500-2300 rows passing (+-5%, both steps, converged within 2%): 11/20 (need >= 12)
+criterion 2 (no passing wall row regresses > 0.5 pt): met
+
+Step-convergence check (added after the decisive count): R73 APG error % at dx 0.02 / 0.01 / 0.005
+  apg:b1n:600              -3.99   -3.59   -3.49  conv(0.01/0.005) Y pass Y
+  apg:b1n:1500             -4.85   -4.25   -4.01  conv(0.01/0.005) Y pass Y
+  apg:b1n:1800             -4.02   -3.43   -3.16  conv(0.01/0.005) Y pass Y
+  apg:b1n:2100             -4.12   -3.58   -3.34  conv(0.01/0.005) Y pass Y
+  apg:b1n:2300             -4.36   -3.82   -3.55  conv(0.01/0.005) Y pass Y
+  apg:b2n:600              -2.28   -1.66   -1.44  conv(0.01/0.005) Y pass Y
+  apg:b2n:1500             -1.56   -0.33   +0.16  conv(0.01/0.005) Y pass Y
+  apg:b2n:1800             -1.74   -0.53   -0.02  conv(0.01/0.005) Y pass Y
+  apg:b2n:2100             -3.09   -1.98   -1.55  conv(0.01/0.005) Y pass Y
+  apg:b2n:2300             -5.37   -4.30   -3.83  conv(0.01/0.005) Y pass Y
+  apg:m13n:600             -2.65   -1.94   -1.69  conv(0.01/0.005) Y pass Y
+  apg:m13n:1500            -4.54   -3.60   -3.18  conv(0.01/0.005) Y pass Y
+  apg:m13n:1800            -5.13   -4.36   -4.00  conv(0.01/0.005) Y pass Y
+  apg:m13n:2100            -5.21   -4.50   -4.15  conv(0.01/0.005) Y pass Y
+  apg:m13n:2300            -5.62   -6.03   -5.49  conv(0.01/0.005) Y pass N
+  apg:m16n:600             -0.31   +0.68   +1.18  conv(0.01/0.005) Y pass Y
+  apg:m16n:1500            -0.67   +1.32   +2.24  conv(0.01/0.005) Y pass Y
+  apg:m16n:1800            -2.13   -0.27   +0.62  conv(0.01/0.005) Y pass Y
+  apg:m16n:2100            -4.49   -3.30   -2.59  conv(0.01/0.005) Y pass Y
+  apg:m16n:2300            -5.78   -6.06   -5.74  conv(0.01/0.005) Y pass N
+  apg:m18n:600             +0.80   +1.72   +2.11  conv(0.01/0.005) Y pass Y
+  apg:m18n:1500            +8.13  +10.89  +12.01  conv(0.01/0.005) Y pass N
+  apg:m18n:1800            +3.43   +5.95   +7.02  conv(0.01/0.005) Y pass N
+  apg:m18n:2100            +0.87   +3.25   +4.22  conv(0.01/0.005) Y pass Y
+  apg:m18n:2300            -9.93   -7.96   -7.01  conv(0.01/0.005) Y pass N
+APG x 1500-2300 rows passing on the dx 0.01/0.005 pair: 15/20
+Baseline at the same steps: principle APG error % at dx 0.01 / 0.005
+  apg:b1n:600             -15.68  -15.47 pass N
+  apg:b1n:1500             -8.03   -7.73 pass N
+  apg:b1n:1800             -6.49   -6.22 pass N
+  apg:b1n:2100             -5.86   -5.59 pass N
+  apg:b1n:2300             -5.22   -4.97 pass N
+  apg:b2n:600             -18.30  -18.05 pass N
+  apg:b2n:1500             -6.84   -6.27 pass N
+  apg:b2n:1800             -5.90   -5.36 pass N
+  apg:b2n:2100             -5.95   -5.40 pass N
+  apg:b2n:2300             -4.89   -4.38 pass Y
+  apg:m13n:600            -17.81  -17.50 pass N
+  apg:m13n:1500            -7.54   -7.14 pass N
+  apg:m13n:1800            -7.27   -6.88 pass N
+  apg:m13n:2100            -6.53   -6.18 pass N
+  apg:m13n:2300            -7.21   -6.89 pass N
+  apg:m16n:600            -20.41  -19.87 pass N
+  apg:m16n:1500            -5.69   -4.78 pass N
+  apg:m16n:1800            -5.53   -4.70 pass N
+  apg:m16n:2100            -5.89   -5.06 pass N
+  apg:m16n:2300            -6.81   -6.07 pass N
+  apg:m18n:600            -20.05  -19.43 pass N
+  apg:m18n:1500            -2.28   -0.99 pass Y
+  apg:m18n:1800            -1.17   +0.07 pass Y
+  apg:m18n:2100            -0.50   +0.51 pass Y
+  apg:m18n:2300            -5.97   -5.89 pass N
+principle APG x 1500-2300 rows passing on the dx 0.01/0.005 pair: 4/20
+
+Amendment 2: dx 0.005 / 0.0025 pair (sigma path, tau_hat from the momentum-balance flux), both models
+  apg:b1n:600            | principle  -15.47  -15.43 N | r73   -3.49   -3.46 Y
+  apg:b1n:1500           | principle   -7.73   -7.59 N | r73   -4.01   -3.91 Y
+  apg:b1n:1800           | principle   -6.22   -6.09 N | r73   -3.16   -3.07 Y
+  apg:b1n:2100           | principle   -5.59   -5.47 N | r73   -3.34   -3.26 Y
+  apg:b1n:2300           | principle   -4.97   -4.86 Y | r73   -3.55   -3.45 Y
+  apg:b2n:600            | principle  -18.05  -18.04 N | r73   -1.44   -1.29 Y
+  apg:b2n:1500           | principle   -6.27   -6.13 N | r73   +0.16   +0.35 Y
+  apg:b2n:1800           | principle   -5.36   -5.22 N | r73   -0.02   +0.21 Y
+  apg:b2n:2100           | principle   -5.40   -5.22 N | r73   -1.55   -1.41 Y
+  apg:b2n:2300           | principle   -4.38   -4.21 Y | r73   -3.83   -3.60 Y
+  apg:m13n:600           | principle  -17.50  -17.46 N | r73   -1.69   -1.60 Y
+  apg:m13n:1500          | principle   -7.14   -6.99 N | r73   -3.18   -3.02 Y
+  apg:m13n:1800          | principle   -6.88   -6.73 N | r73   -4.00   -3.86 Y
+  apg:m13n:2100          | principle   -6.18   -6.02 N | r73   -4.15   -3.97 Y
+  apg:m13n:2300          | principle   -6.89   -6.74 N | r73   -5.49   -5.45 N
+  apg:m16n:600           | principle  -19.87  -19.70 N | r73   +1.18   +1.36 Y
+  apg:m16n:1500          | principle   -4.78   -4.46 Y | r73   +2.24   +2.54 Y
+  apg:m16n:1800          | principle   -4.70   -4.46 Y | r73   +0.62   +0.92 Y
+  apg:m16n:2100          | principle   -5.06   -4.78 N | r73   -2.59   -2.32 Y
+  apg:m16n:2300          | principle   -6.07   -5.60 N | r73   -5.74   -5.75 N
+  apg:m18n:600           | principle  -19.43  -19.22 N | r73   +2.11   +2.12 Y
+  apg:m18n:1500          | principle   -0.99   -0.53 Y | r73  +12.01  +12.46 N
+  apg:m18n:1800          | principle   +0.07   +0.52 Y | r73   +7.02   +7.49 N
+  apg:m18n:2100          | principle   +0.51   +0.94 Y | r73   +4.22   +4.61 Y
+  apg:m18n:2300          | principle   -5.89   -5.57 N | r73   -7.01   -6.56 N
+x 1500-2300 rows passing on dx 0.005/0.0025: principle 7/20, R73 15/20
+elapsed 62 s

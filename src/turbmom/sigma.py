@@ -112,7 +112,7 @@ def H(a, b):
 # ------------------------------------------------------------------------------------------------
 # the length rule
 # ------------------------------------------------------------------------------------------------
-def length(dw, tauhat, dwplus, bm, bp, rw=1.0, rb=1.0, const=None):
+def length(dw, tauhat, dwplus, bm, bp, rw=1.0, rb=1.0, const=None, pplus=None):
     """l = D kappa min(d_w tau^p rw^q, H(b-, b+) rb^q).  dw = inf where no wall owns the point
     (then D = 1 and the first argument is absent).  rw = r/r_w, rb = r/r_b (1 for planar)."""
     k = {**CONST, **(const or {})}
@@ -121,7 +121,12 @@ def length(dw, tauhat, dwplus, bm, bp, rw=1.0, rb=1.0, const=None):
     wall = np.isfinite(dw)
     first = np.where(wall, np.where(wall, dw, 0.0) * t ** k["p"] * np.asarray(rw) ** k["q"], INF)
     second = H(bm, bp) * np.asarray(rb) ** k["q"]
-    D = np.where(wall, 1.0 - np.exp(-np.where(wall, dwplus, 0.0) * np.sqrt(t) / k["A"]), 1.0)
+    A = k["A"]
+    if k.get("Bp_adv") and pplus is not None:
+        # Result 73 (option, off by default): adverse-gradient thinning of the viscous layer, Kays & Crawford
+        # (1980): A_eff = A / (1 + B_adv p+) where the wall p+ > 0; unchanged where p+ <= 0
+        A = A / (1.0 + k["Bp_adv"] * np.maximum(np.asarray(pplus, float), 0.0))
+    D = np.where(wall, 1.0 - np.exp(-np.where(wall, dwplus, 0.0) * np.sqrt(t) / A), 1.0)
     return D * k["kappa"] * np.minimum(first, second)
 
 
@@ -477,7 +482,13 @@ def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters
     else:
         rw = np.where(lower, m / m[0], m / m[-1]) if upper == "wall" else m / m[0]
     # no edges in a parallel flow: H(b-, b+) = d_w, r_b = r_w
-    l = length(dw, th, dwp, dw, INF, rw, rw, const)
+    pp = None
+    if (const or {}).get("Bp_adv"):
+        # Result 73: wall p+ = d(tau/tau_w)/dy+ at each wall, from the forcing-set stress (sign: away from that wall)
+        p_lo = (th[1] - th[0]) / max(dwp[1] - dwp[0], 1e-300)
+        p_hi = (th[-2] - th[-1]) / max(dwp[-2] - dwp[-1], 1e-300) if upper == "wall" else p_lo
+        pp = np.where(lower, p_lo, p_hi)
+    l = length(dw, th, dwp, dw, INF, rw, rw, const, pplus=pp)
     S = tau / nu
     bc_hi = "zero" if upper == "wall" else "flux"
     if closure == "region_front":
@@ -713,7 +724,11 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
             rb = np.clip(y / max(Yhi, 1e-300), 0.0, 1.0)
         else:
             rb = 1.0
-        l = length(dw, th, dwp, bm, bp, 1.0, rb, const)
+        pp = None
+        if lower == "wall" and k_.get("Bp_adv") and pg and dx:
+            # Result 73: wall p+ = nu (dp/dx) / u_tau^3 = -nu U_e dU_e/dx / tau_w^(3/2) of the station
+            pp = -nu * Ue(x_) * (Ue(x_) - Ue(x_ - dx)) / dx / tw**1.5
+        l = length(dw, th, dwp, bm, bp, 1.0, rb, const, pplus=pp)
         G.update(dw=dw, th=th, dwp=dwp)
         return l, (Ylo, Yhi)
 
