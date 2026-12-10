@@ -24,9 +24,13 @@ Run `date -u` at every phase boundary and keep the times for the run report.
    bit-identical. Reuse `src/turbmom/{unify,sigma,bl,walljet,scorecard}.py`.
 4. **Solve.** Write the validation script as `validation/turbmom_<topic>.py` writing a `.log`. Run independent
    pieces as parallel background jobs. Watch them with Monitor; never end a turn while a job runs.
-   Every rate is solved at two resolutions and counts only if the two agree within 2%.
+   Every rate is solved at two resolutions and counts only if the two agree within 2%. Mixing layers: n 2401/4801
+   plus Richardson extrapolation, never n 1201 alone. Log min/max of the last iterates for any solve that
+   does not converge. Use at most 4 processes in total (run pools in sequence or split the cores). While
+   jobs run, draft the RNN.md skeleton.
    Commit and push the logs as soon as they exist.
-5. **Standard held-out set (always).** Use `validation/turbmom_unify_r61.py`'s definitions:
+5. **Standard held-out set (always).** Use `src/turbmom/heldout.py` if it exists, otherwise
+   `validation/turbmom_unify_r61.py`'s definitions:
    - the round wake (`unify.symmetric(kind="round_wake")`, target S 0.27-0.68, round/plane wake 2.6-9.4);
    - the HCG round-jet profiles (`data/round_jet_hcg1994`);
    - the MRE wake stress shape (`data/plane_wake_moser1998`);

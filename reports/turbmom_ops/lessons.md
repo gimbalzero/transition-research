@@ -18,3 +18,19 @@ Each lesson: evidence, then the change made. The parent updates this after every
 6. **Blind tests were added late** (Result 61 found its decisive failures only in the held-out rows).
    Change: every unification result scores the held-out set (round wake, HCG profiles, MRE wake shape, Rogers &
    Moser growth) by default, using Result 61's script as the template.
+7. **Rows that cannot change are recomputed** (Result 61: every planar row was bit-identical to Result 60's D3, yet the
+   full scorecard took 21 min). Change: a harness row cache keyed by (code path, the options acting on that row), via
+   the infrastructure session of 2026-12-10.
+8. **Coarse mixing-layer grids mislead** (Results 52 and 61 called n 1201 "in range"; the converged values are lower).
+   Change: mixing-layer rows default to n 2401/4801 with Richardson extrapolation.
+9. **Held-out tests are copied, not imported** (100 lines from turbmom_unify_r61.py). Change: `src/turbmom/heldout.py`.
+10. **Unconverged Picard solves log only a spread**, which forced a 24-min side diagnostic in Result 61. Change: every
+    similarity solve logs the min/max of its last iterates.
+11. **CPU oversubscription** (8 processes on 4 cores). Change: run pools in sequence, or split the cores between them.
+12. **Idle while jobs run** (19 min in Result 61). Change: draft the RNN.md skeleton (tables with blanks, headings)
+    while the first jobs run.
+13. **Fetched PDFs come back as raw bytes.** Change: save the PDF and run `pdftotext -layout` locally, in an isolated
+    directory.
+14. **The 5-hour usage limit is shared**: every child stalled at once (03:43-06:30 UTC on 2026-12-10). Change: run
+    at most 2 research children at a time, plus at most 1 cheap infrastructure child. The parent schedules a check
+    at the reset time it reads from the child's error ("resets HH:MM").

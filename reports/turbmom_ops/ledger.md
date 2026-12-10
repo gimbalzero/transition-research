@@ -15,8 +15,12 @@ from each session's measured run report.
 | 58 shape law | 4.0 | a-priori sweeps | usage-limit stalls | negative |
 | 59 front + length limit | ~5 (shared session with 54) | APG marches | renumbered | negative |
 | 60 entrainment + region W | 4.6 | full scorecard, mixing-layer grid | usage-limit stall; went idle with a harness run "in progress" | mixed |
-| 61 D2 + D3 | 1.05 | full scorecard (51/73), round wake | none visible | mixed; best scorecard |
+| 61 D2 + D3 | 1.03 (reconstructed run report) | main script 29 min + full scorecard 21 min, run together on 4 cores (8 processes) | 19 min idle while jobs ran; 24-min Picard-cycle diagnostic mostly discarded; verify_logs 50 min | mixed; best scorecard |
 
 Parent-side costs measured:
 - verify_logs for Result 60's three scripts: about 60 min serial on 4 CPUs. pytest: 2.8 min (73 tests).
 - From Result 61 on, verification runs in the background after merging (owner instruction), so it no longer blocks.
+
+Result 61 phase breakdown (reconstructed): orient 2, target search 3, code 1, rule commit 1, compute 29 + 21 (parallel),
+diagnostic 24 (stopped), write-up 25 (overlapping), idle 19, rework 2; total 62 min, then verification to +27 min.
+Results 62 and 63 were stalled on the shared 5-hour usage limit from 03:43 to 06:30 UTC (about 2.8 h each).
