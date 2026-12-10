@@ -829,3 +829,43 @@ normal-stress term, grids 1001/2001 within 0.3%: at the committed constant, wake
 0.0151 (unforced DNS 0.014). One constant then puts wake, both jets and the mixing layer within about 3–8% of the
 unforced end of each measured band. The constant was moved after seeing the data, so this is a consistency
 statement, not a prediction; Result 92 tests D20 blind.
+
+## D21. The round wake is the marginal case (2026-12-10) — derivation supported; the rate is not a closure property; transport coefficient still short
+
+**Literature first (from memory).** George (1989) and Johansson, George & Gourlay (2003): the axisymmetric wake has
+a family of self-similar states selected by the generator; Result 64 measured the disk wake as 87–91% decay-fed.
+
+**Derivation.** By D17b's symmetry the round wake is the temporal round jet. Conservation of momentum gives
+u_s b² = constant, so a self-similar state needs √k ∝ u_s ∝ b⁻². Take turbulence with *no production*, decaying by
+ε = C_D k^1.5/L with L = λ b, while the deficit spreads by ν_t = C√k L (b db/dt = 2 ln2 ν_t). Then
+  d ln√k / d ln b = −C_D / (4 ln2 C λ²).
+When this equals −2 the turbulence decays, unfed, exactly as fast as similarity requires: production is not needed,
+the intensity q = √k/u_s is set by nothing in the flow, and the growth rate S ∝ q is whatever the generator left.
+For a larger length the turbulence outlives the deficit and q grows without bound. The plane wake needs −1 and is far
+from its marginal point. In general the production fraction is P/ε ≈ 1 − (required exponent)/(free-decay
+exponent): a flow's sensitivity to starting conditions is 1/(P/ε).
+
+**Check** (`validation/turbmom_d21_round_wake_marginal.py`): scaling the Result 74 length by 0.7 … 1.2,
+
+| Length factor | Round wake S, q, P/ε | Plane wake S, q, P/ε |
+|---|---|---|
+| 0.85 | 0.083, 0.45, 0.47 | 0.059, 0.31, 0.74 |
+| 1.00 | 0.145, 0.71, 0.29 | 0.085, 0.38, 0.65 |
+| 1.10 | 0.233, 1.07, 0.16 | 0.106, 0.44, 0.59 |
+| 1.15 | 0.330, 1.48, 0.10 | 0.118, 0.47, 0.55 |
+| 1.20 | 0.66–0.76 (grids differ), 2.9–3.3, 0.02 | 0.131, 0.51, 0.52 |
+| 1.30 | diverges | 0.162, 0.59, 0.45 |
+
+A 40% change of length moves the plane wake by 2.2× and the round wake from 0.08 to infinity. The measured band
+(0.27 with P/ε 0.25–0.33; 0.68 with 0.09–0.13) is this family: the two experiments sit at different distances from
+the marginal point, as their production fractions say.
+
+**What this settles and what it does not.**
+- Settled: the round wake's rate cannot be predicted by any rule without the generator's turbulence level. It is
+  the wrong flow to score a universal constant on; the right test is the *relation* between its S, q and P/ε.
+- Not settled: along the family the model has S/q = 0.20–0.23, the measurements 0.45 (DNS) and 0.60 (disk). At the
+  measured q the model's rate is 2–2.7 times too low: the transport coefficient per half-width is short by that
+  factor (Result 71 found the same, 0.25–0.42 against 0.19). G (D18) makes it slightly shorter.
+- Tried and dropped: an energy-weighted region size instead of the stress-weighted one. In the model solutions
+  their ratio is 1.16 (plane wake), 1.14 (plane jet), 0.99 (round jet), 1.03–1.07 (round wake): it does not single
+  out the round wake.

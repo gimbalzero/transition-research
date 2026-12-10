@@ -179,6 +179,8 @@ lines; removed, re-verification running. Remote main now carries the shared Clau
 
 **2026-12-10, R90 verified, R91 partial, D20 and Result 92 launch.** R90 merged and verified PASS (round/plane jet 0.97). R91 decisive: PARTIAL (plane jet/wake 2.06 → 1.84 with the normal-stress term; pass line 1.83; energy did not amplify the cut); child still writing up. D20 (post hoc candidate): one outer length per connected turbulent region, L² = ½ Σ T_i² over its one-signed-stress layers: mirrored flows unchanged, mixing layer r_m 0.0204 / 0.0151 (measured 0.016–0.022 / 0.014 unforced), boundary layer C_f −0.2 to +4.3% (not passed). Result 92 running (child session_017M8mhuHm2gvnU3A2L1zmhv, branch `research/turbmom-r92`, reserved at d1619b4): annulus thin-rod friction ratio within ±5%, then Couette–Poiseuille. Owner (same day): keep deriving, never fit, never case-specific.
 
+**2026-12-10, R91 verified; D21.** R91 merged and verified PASS (verdict partial). D21: the round wake is the marginal case of the model (free-decay exponent equals the similarity requirement at length factor ≈1.22): its rate is set by the generator's turbulence level, not by a constant; score it on the S–q–P/ε relation. Remaining there: S/q 0.20–0.23 in the model against 0.45–0.60 measured. Energy-weighted width idea dropped.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about
