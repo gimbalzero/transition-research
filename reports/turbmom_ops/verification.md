@@ -32,3 +32,4 @@ plus the newest result's scripts, and adds a row here, so that drift from code c
 caught even for older results.
 | 72-76, 78 | turbmom_r72_integral, apg_damping_r73, wall_residuals_r73, r74_kwidth, r75_intermittency, r76_walljet_bridge, r78_sigmaI_screen | PASS | 2026-12-10 | parent | fresh worktree at 76fd56c, pinned env |
 | 77, 79-81 | turbmom_r77_predict, r77_compare, r79_temporal_jet, r80_factor_screen, apg_damping_apriori_r81, apg_lagdamp_r81 | PASS | 2026-12-10 | parent | fresh worktree at e6d9293, pinned env |
+| 82, 83 | turbmom_apg_outer_r82, outer_length_apriori_r82, r83_shapefree, r83_excursion_screen | PASS | 2026-12-10 | parent | fresh worktree at af01407, pinned env |
