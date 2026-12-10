@@ -57,6 +57,14 @@ geometries without retuning.
   and were resumed at 06:31.
 - Result 61's checks passed on re-verification (both scripts reproduce; 74 tests pass).
 
+## Latest (07:00 UTC 2026-12-10)
+- Results 62, 63 and 64 are merged. 62 and 63 are negative. 64 is data-first: the round wake is decay-fed (P/eps
+  0.09-0.33), its dissipation length is SHORTER than its width (not longer), and its similarity state amplifies any
+  closure constant by eps/P (3.5-9.4). So the round-wake rate needs the inlet intensity ratio u'/u0 as an input.
+  This is the clearest statement yet of where a geometry-and-forcing-only prediction cannot be unique.
+- In flight: Result 65 (a state-dependent C_mu screen; decisive: wake/jet AND round/plane wake) and the infrastructure
+  session (heldout.py, row cache, converged mixing layers).
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about
