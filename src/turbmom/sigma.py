@@ -728,6 +728,12 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
         if lower == "wall" and k_.get("Bp_adv") and pg and dx:
             # Result 73: wall p+ = nu (dp/dx) / u_tau^3 = -nu U_e dU_e/dx / tau_w^(3/2) of the station
             pp = -nu * Ue(x_) * (Ue(x_) - Ue(x_ - dx)) / dx / tw**1.5
+            if k_.get("Cp_lag"):
+                # Result 81 (option): Kays & Moffat lag, d p+_eff/dx+ = (p+ - p+_eff)/C_lag, from the accepted
+                # value at the previous station (start: the local p+); committed once per step below
+                pa = G.get("pe_acc")
+                pp = pp if pa is None else pa + (1.0 - np.exp(-dx * np.sqrt(tw) / nu / k_["Cp_lag"])) * (pp - pa)
+                G["pe_new"] = pp
         l = length(dw, th, dwp, bm, bp, 1.0, rb, const, pplus=pp)
         G.update(dw=dw, th=th, dwp=dwp)
         return l, (Ylo, Yhi)
@@ -889,6 +895,8 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
         else:
             v = -np.concatenate([[0.0], np.cumsum(0.5 * (dudx[1:] + dudx[:-1]) * np.diff(y))])
         x = xn; step += 1
+        if "pe_new" in G:
+            G["pe_acc"] = G["pe_new"]
         if step % record_every == 0 or x >= x_end:
             rec = _scales(y, u, lower, U_lo, ue_n)
             rec.update(x=x, Ylo=_e[0], Yhi=_e[1], it=it + 1,
