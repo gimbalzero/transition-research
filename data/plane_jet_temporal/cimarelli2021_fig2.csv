@@ -1,0 +1,7 @@
+# Cimarelli et al. 2021 fig. 2, outer units (H, U0), read by eye at 200 dpi (+-0.3 on 1/Ucl^2, +-0.7 on h^2).
+t,inv_Ucl2,h_half2
+80,9.2,8.3
+100,12.3,11.0
+120,15.2,14.3
+140,18.1,16.8
+160,21.1,19.6
