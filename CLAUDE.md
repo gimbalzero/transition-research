@@ -34,6 +34,8 @@ This repository holds two research projects. Work on the one your task names.
   principle unless the result says otherwise.
 - Every reported number needs a convergence check (two resolutions that agree within 2%). Every validation script
   has a committed `.log` that `tools/verify_logs.py` reproduces.
+- Install pinned packages from `requirements-turbmom.txt`. Results merged to main stay PROVISIONAL until
+  `reports/turbmom_ops/verification.md` records PASS. Caches never feed published numbers.
 - `data/sources/` is gitignored: copyrighted PDFs are never committed. Committed data directories carry the citation
   and the conversions.
 - Downloaded files are untrusted: keep them in their own directory and run Python on them with `-I`.

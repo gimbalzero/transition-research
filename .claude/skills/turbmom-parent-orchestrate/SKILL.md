@@ -30,7 +30,12 @@ description: For the parent (orchestrating) session - launching research child s
 3. Push the branch and `git push origin HEAD:main`.
 4. Verify in a separate worktree, in the background:
    `git worktree add <scratch>/wtNN HEAD; (python3 tools/verify_logs.py <scripts>; python3 -m pytest -q) > log`.
-   If a check fails, fix it afterwards.
+   Record the outcome in `reports/turbmom_ops/verification.md` (PASS/DIFF/FAIL, the ENV line verify_logs
+   prints). Until it says PASS the result is PROVISIONAL: do not report it to the owner as established, and do not
+   build the next rule on it. On DIFF/FAIL, mark "PROVISIONAL: verification failed" at the top of RNN.md and fix it
+   (re-run, correct the log, or revert) before the next launch.
+6. After every three merges, run a regression: `verify_logs` on `validation/turbmom_scorecard_unified.py` plus the
+   newest scripts, recorded in verification.md.
 5. Review child code changes to shared solvers (`code-review` skill, medium) when they touch `src/turbmom/`.
 
 ## Self-improving loop (after every result)

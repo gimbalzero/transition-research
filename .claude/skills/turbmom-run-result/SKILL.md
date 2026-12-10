@@ -43,13 +43,22 @@ Run `date -u` at every phase boundary and keep the times for the run report.
      start NO new runs (no extra held-out tests, no scorecard, no diagnostics), write up and stop.
    - **If it passes:** run the full scorecard and the held-out set.
    The shared usage limit is the project's scarcest resource, so spend it only on open questions.
-8. **Verify.** `python3 tools/verify_logs.py validation/<your scripts>` and `python3 -m pytest -q` must both
+   **Accuracy guard:** the decisive number must itself be converged (two resolutions agreeing within 2%, or a
+   stated bound that already settles the verdict) before you stop. A "screened negative" needs at least one solved
+   confirmation of the screen. A screen alone is a prediction, not a result.
+8. **Accuracy and reproducibility (never traded for speed).**
+   - Published numbers (RNN.md tables, scorecard.md) come from fresh runs. Row caches are for screening only.
+   - Install from `requirements-turbmom.txt`. A change of pin is its own commit, with re-verification.
+   - Targets come from the data READMEs (the source of truth). Do not copy a number from a skill or a prompt without
+     checking the README.
+   - Every validation script writes everything it reports to its `.log`. No number goes in RNN.md that is not in a log.
+9. **Verify.** `python3 tools/verify_logs.py validation/<your scripts>` and `python3 -m pytest -q` must both
    pass.
-9. **Write-up.** RNN.md: Question, Data, Rule (as committed), Results, Diagnosis, Verdict (met/missed per
+10. **Write-up.** RNN.md: Question, Data, Rule (as committed), Results, Diagnosis, Verdict (met/missed per
    criterion). Put `Index line: ...` at the top. Do not edit the plan index; the parent adds it. Add one findings
    bullet only if the synthesis changes. End with "## Run report" from `reports/turbmom_ops/run_report_template.md`
    (measured minutes per phase, hiccups and their cost, speed-ups).
-10. **Report.** Push to your branch, never main. send_message to the parent: verdict, key numbers, commit hash,
+11. **Report.** Push to your branch, never main. send_message to the parent: verdict, key numbers, commit hash,
     and a 3-line timing summary.
 
 Message the parent only at these milestones: rule committed, decisive fail, blocked (needs data or a decision),

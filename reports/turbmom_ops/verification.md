@@ -1,0 +1,25 @@
+# Verification record: which results are reproduced, how, and with what environment
+
+A result merged under the merge-first policy is **PROVISIONAL** until its row here says PASS. The parent adds a
+row after every background verification. Nothing is reported to the owner as established, or used as a basis for
+the next rule, while it is PROVISIONAL or FAIL.
+
+Environment, unless noted: python 3.13, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0 (pinned in requirements-turbmom.txt).
+verify_logs re-runs each script fresh (UNIFY_FRESH=1 bypasses caches, single-threaded BLAS) and compares every
+number against the committed log to 1% relative or 0.1 absolute.
+
+| Result | Scripts re-run | Status | When (UTC) | By | Notes |
+|---|---|---|---|---|---|
+| 54 | turbmom_unify_engulf | PASS | 2026-12-09 | parent | pytest 67 |
+| 56 | turbmom_unify_region, _region_diag, turbmom_region_apriori | PASS | 2026-12-09 | parent | pytest 67 |
+| 57 | turbmom_finite_eddy | PASS | 2026-12-09 | parent | |
+| 58 | turbmom_shape_apriori | PASS | 2026-12-09 | parent | |
+| 59 | turbmom_unify_front, _front_diag | PASS | 2026-12-09 | parent | re-run after merge-conflict resolution |
+| scorecard harness | turbmom_scorecard_unified | PASS | 2026-12-09 | parent | pytest 73. R53's published wall jet is machine-dependent (S 0.135 here vs 0.105 published): flagged, not counted |
+| 60 | turbmom_unify_entrain, turbmom_entrain_apriori, turbmom_unify_entrain_mlgrid | PASS | 2026-12-10 ~03:08 | parent | pytest 73; separate machine from the child |
+| 61 | turbmom_unify_r61, turbmom_unify_r61_scorecard | PASS | 2026-12-10 ~06:30 | parent (worktree) | pytest 74 |
+| 53 (wall jet row only) | turbmom_unify_length | DIFF | 2026-12-09 | parent | edge/y1/2 1.33 vs 1.75 and alpha sweep shifted: not step-converged, so that row is excluded from claims |
+
+Periodic regression: after every three merges, the parent re-runs `tools/verify_logs.py validation/turbmom_scorecard_unified.py`
+plus the newest result's scripts, and adds a row here, so that drift from code changes or environment changes is
+caught even for older results.

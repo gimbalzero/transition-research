@@ -38,3 +38,10 @@ Each lesson: evidence, then the change made. The parent updates this after every
     decisive round-wake fail; Result 63 ran mixing layers and the wall jet after its screen had predicted failure). This
     spends the shared usage limit on settled questions. Change: hard rule "stop at the decisive answer" in
     turbmom-run-result step 7 (owner-approved).
+16. **The speed-ups must not cost accuracy or reproducibility** (owner instruction, 2026-12-10). Guards:
+    - merged results stay PROVISIONAL until verification.md says PASS;
+    - packages pinned in requirements-turbmom.txt, and verify_logs prints an ENV line;
+    - caches never feed published numbers;
+    - the decisive number must be converged before stopping, and a screened negative needs a solved confirmation;
+    - data READMEs are the source of truth for targets;
+    - a regression re-verify after every three merges.

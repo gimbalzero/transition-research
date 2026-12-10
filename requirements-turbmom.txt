@@ -1,0 +1,9 @@
+# Pinned environment for turbmom results (the versions every published log was verified with since 2026-12-10).
+# Install: python3 -m pip install -r requirements-turbmom.txt
+# Change a pin only in its own commit, after re-running tools/verify_logs.py on the scorecard and the latest results,
+# and record the outcome in reports/turbmom_ops/verification.md.
+numpy==2.5.3
+scipy==1.18.1
+sympy==1.14.0
+matplotlib==3.11.2
+pytest==9.1.1

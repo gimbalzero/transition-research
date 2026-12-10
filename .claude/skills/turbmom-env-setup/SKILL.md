@@ -5,7 +5,7 @@ description: Set up or repair the Python environment for the turbmom/hyptran rep
 # Environment setup
 
 1. `python3 -c "import numpy, scipy, sympy, matplotlib, pytest"`. If that fails:
-   `python3 -m pip install -q numpy scipy sympy matplotlib pytest` (a `.venv` is optional; both work).
+   `python3 -m pip install -q -r requirements-turbmom.txt` (pinned versions; a `.venv` is optional).
    A container restart can drop packages: re-run the import check after any restart.
 2. Export single-threaded BLAS for small dense problems (much faster here; CI does the same):
    `export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1`.

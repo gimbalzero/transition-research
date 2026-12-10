@@ -80,6 +80,18 @@ def verify(script, timeout):
     return True
 
 
+def env_line():
+    """Interpreter and package versions plus the commit, printed so a verification record is reproducible."""
+    v = [f"python {sys.version.split()[0]}"]
+    for m in ("numpy", "scipy", "sympy"):
+        try:
+            v.append(f"{m} {__import__(m).__version__}")
+        except ImportError:
+            v.append(f"{m} missing")
+    c = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return ", ".join(v) + f", commit {c}"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scripts", nargs="*")
@@ -90,6 +102,7 @@ def main():
     if not scripts:
         print("nothing to verify")
         return 0
+    print("ENV  " + env_line())
     ok = [verify(s, a.timeout) for s in scripts]
     return 0 if all(ok) else 1
 
