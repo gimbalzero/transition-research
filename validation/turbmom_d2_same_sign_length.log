@@ -1,0 +1,9 @@
+mixing layer r = 0.6; targets: temporal DNS (Rogers & Moser TBL/FTBL) r_m 0.014, k_max/dU^2 0.028-0.029;
+spatial experiments (Bell & Mehta, Mehta r 0.5-0.7) r_m 0.016-0.018, k_max/dU^2 0.035-0.037
+rule | n | r_m | k_max/dU^2 | k_max/U_ex^2 (wake calibration 0.144)
+L_eps = W (Result 74) | 2401 | 0.01116 | 0.0215 | 0.086
+L_eps = W (Result 74) | 4801 | 0.01108 | 0.0216 | 0.086
+  change n 2401 -> 4801: r_m -0.71%, k +0.34%
+L_eps = 2 W (D2) | 2401 | 0.01448 | 0.0367 | 0.147
+L_eps = 2 W (D2) | 4801 | 0.01440 | 0.0368 | 0.147
+  change n 2401 -> 4801: r_m -0.56%, k +0.26%

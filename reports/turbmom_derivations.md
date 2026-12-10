@@ -48,3 +48,45 @@ of scope). So wakes, temporal jets and mixing layers lie in 0.095-0.141 (about +
 wakes high (0.21-0.30). The child's decomposition: uv_max/U_ex^2 = C_shape x growth rate exactly; C_shape varies
 2.3x and the growth rate 2.1x in opposite senses, so their product being constant (1.08x in unforced temporal
 flows) is a property of the flows, not an identity.
+
+## D2 (2026-12-10). The dissipation length spans the whole region of one-signed mean vorticity. Status: HYPOTHESIS (post hoc; one flow)
+
+**Starting point.** D1 says wakes, temporal jets and mixing layers share the transport length (0.113 of the
+half-layer shear thickness l_omega) and, when unforced, the energy level k_max = 0.12 U_ex^2. Result 74's closure
+already uses that transport length: its W (stress-weighted width of one half-layer) equals l_omega exactly for
+Gaussian and error-function profiles (1/max|f'| = integral of eta f over its maximum). With one constant set fixed
+on the plane wake it gave the mixing layer a growth 21% low and, checked here, k_max = 0.086 U_ex^2 against the
+wake's 0.144: the closure does not reproduce the equal energy level.
+
+**Local balance.** At the stress peak, uv = C sqrt(k) U_ex and production = r x dissipation give
+k/U_ex^2 = C L_eps/(r C_D l_omega). Equal k across flows needs either equal production/dissipation ratio r (it is
+not equal: the wake decays, the layer grows) or a dissipation length that differs.
+
+**Assumption.** The transport length is the half-layer shear thickness (D1). The dissipation length is the
+stress-weighted width of the whole contiguous region of one-signed mean vorticity: one side of a jet or wake
+(L_eps = W, unchanged), both halves of a mixing layer (L_eps = 2 W). The factor 2 is geometric, not fitted.
+
+**Check** (`validation/turbmom_d2_same_sign_length.py`, two grids within 0.7%; constants still those of the wake):
+
+| Mixing layer r 0.6 | r_m | k_max/dU^2 | k_max/U_ex^2 |
+|---|---|---|---|
+| L_eps = W (Result 74) | 0.0111 | 0.0216 | 0.086 |
+| L_eps = 2 W (D2) | 0.0144 | 0.0368 | 0.147 |
+| Temporal DNS (Rogers & Moser) | 0.014 | 0.028-0.029 | 0.11-0.12 |
+| Spatial experiments (Bell & Mehta, Mehta) | 0.016-0.018 | 0.035-0.037 | 0.14-0.15 |
+
+Growth lands on the temporal DNS (+3%) and the energy level equals the wake's (0.147 against 0.144) and the
+spatial experiments'.
+
+**Independent support already in the repository (not used to choose the factor).** Result 72: the measured
+streamwise integral scale per half-width is 0.81-0.88 in the mixing layer against 0.41 in the plane jet, a ratio
+of 2.0-2.1. Result 72 read this as "eddy size is not the transport length"; under D2 it is the dissipation length.
+
+**What D2 does not fix.** Still-air jets: the same closure gives the plane jet S +67% and the round jet +148%
+(Result 74), and their measured M2 is low (0.081, 0.044). The round wake needs its inlet intensity as an input
+(Result 64). Couette's core length (l/y 0.53-0.65) is not explained by a one-signed-vorticity cap either.
+
+**Blind tests it must pass before it counts:** flows where the one-signed region is not simply one or two
+half-layers and that were not looked at here, for example the outer part of the plane wall jet, an asymmetric
+wake behind a splitter plate with unequal streams, and the forced/unforced pairs (does the same rule keep
+k_max/U_ex^2 right when the generator changes it?).
