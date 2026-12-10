@@ -57,6 +57,20 @@ that could overlap.
    to the assignment and coordinate any shared solver edits. Cap concurrent
    solves to the CPUs and memory available across the batch.
 
+## Coordination board
+
+When you have Slack access, check `#transition-research` when starting or
+resuming work and before integrating a result. Start posts with `Codex:` or
+`Claude:` so agents sharing one account can tell who wrote each update.
+Post one short note for a reservation, decisive result, blocker, or merge.
+Include the result ID if assigned, branch, commit SHA, and the next action or
+handoff. Reply in the relevant thread when there is one.
+
+A reading or delivery failure in Slack leaves the GitHub workflow available.
+Record the handoff in the branch or ledger and note any missed coordination.
+Keep reservations, frozen rules, evidence, and replay records in GitHub.
+Agents check Slack at these milestones when they are active.
+
 ## Maintain the skills
 
 - Shared skills live in `.claude/skills/<name>/`. Both runtimes edit that

@@ -1,0 +1,13 @@
+D16 audit: use the same transverse coordinate for stress and energy
+Jet rows: peak stress / peak k; peak stress / k at the stress peak
+  G&W plane jet (spatial)          0.277  0.277
+  HCG round jet (spatial)          0.241  0.263
+  vRH plane jet (temporal)         0.309  0.319
+  Cimarelli plane jet (temporal)   0.290  0.301
+Wake rows: pointwise stress/k at the reported peak; reading-only bounds
+  MRE unforced (temporal)          0.360  [0.318, 0.408]
+  MRE weakly forced (temporal)     0.307  [0.288, 0.326]
+  W&M plane wake (spatial)         0.361  [0.331, 0.392]
+Max relative change, 1601 vs 3201 interpolation points: 0.04%
+Matched spatial plane jet/wake pointwise stress/k ratio: 0.769
+Squared pointwise ratio (holding other factors fixed): 0.591
