@@ -1,5 +1,8 @@
 # Turbulent momentum transport: derivation log
 
+Rule (owner, 2026-12-10): before any derivation is started, search the literature for whether the question is
+already answered, and write what was found at the top of the entry.
+
 Derivations come first; experiments are launched only for candidates that survive the exact constraints and the
 measured facts already in the repository. Each entry states its assumption, what follows exactly, what it was
 checked against, and its status. Entries marked HYPOTHESIS have not passed a committed blind test.
@@ -113,3 +116,13 @@ flow whose outer stream is at rest. Candidates not yet derived: the mean lateral
 terms of the spatial equations acting on the stress itself (not on k), and the velocity ratio U_ex/U_conv, which
 is of order one only in this flow. Co-flowing jet data (not openly available; on the owner's list) would test the
 second directly.
+
+**Literature check for D3b (done after the fact, 2026-12-10).** The cross-stream fluctuation as the transport
+velocity is Durbin's v2-f model (nu_t = C_mu v'^2 T, C_mu 0.22 calibrated on the channel log layer); a search found
+no published test showing it is universal across jets, wakes and mixing layers. What is established instead is that
+free-shear growth is not universal within a class: George (1989) on initial-condition-dependent self-similar
+states; planar wakes with up to 48% variation in spreading rate tied to coherent structures that remember the
+generator; jets whose far field depends on the nozzle; axisymmetric wakes with different early self-similar
+growth rates. Consequence for this project: a law that predicts every free-shear rate to 10% from the mean flow
+alone is ruled out by published data; the generator's state has to be an input (as Results 64 and 70-71 found),
+and the class comparison is only meaningful at the level of the unforced, fully developed cases.
