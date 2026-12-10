@@ -1,0 +1,25 @@
+-uv/k in the log layer from wake constants: L_eps = L: 0.339;  L_eps = 2L: 0.240
+with L_eps = 2L: k+ = 4.170, transport length L = 1.429 y, dissipation length = 2.858 y
+
+k+ profile, rule (n 1.5, W h/2 or R/3, grids 400/800) against DNS
+  channel2000  y/h   0.1   0.2   0.3   0.5   0.7   0.9
+     DNS         3.71  3.18  2.72  1.95  1.32  0.91
+     rule        3.62  3.21  2.83  2.13  1.55  1.18   (grid 400 differs by at most 0.000)
+     error %       -2    +1    +4    +9   +17   +29
+  channel4179  y/h   0.1   0.2   0.3   0.5   0.7   0.9
+     DNS         4.03  3.40  2.91  2.13  1.49  1.06
+     rule        3.63  3.22  2.84  2.14  1.55  1.18   (grid 400 differs by at most 0.000)
+     error %      -10    -5    -2    +0    +4   +11
+  pipe3027     y/h   0.1   0.2   0.3   0.5   0.7   0.9
+     DNS         3.95  3.38  2.91  2.11  1.44  0.99
+     rule        3.66  3.28  2.93  2.26  1.67  1.30   (grid 400 differs by at most 0.000)
+     error %       -7    -3    +1    +7   +16   +31
+  pipe6008     y/h   0.1   0.2   0.3   0.5   0.7   0.9
+     DNS         4.13  3.46  2.94  2.14  1.47  1.03
+     rule        3.67  3.29  2.94  2.26  1.68  1.30   (grid 400 differs by at most 0.000)
+     error %      -11    -5    -0    +6   +14   +26
+
+Bulk-velocity error % with L_eps = 2L, n 1.5 (D5 with L_eps = L gave channel -1.37..-0.53, pipe -2.05..-0.90)
+  channel       -1.44  -1.65  -1.30  -0.52
+  open_channel  -2.79  -2.19  -1.66  -1.03  -1.23
+  pipe          -2.09  -1.88  -1.48  -1.29  -0.90

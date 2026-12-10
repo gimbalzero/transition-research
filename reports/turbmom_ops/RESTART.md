@@ -133,6 +133,14 @@ survivor; at most 2-3 child sessions at once.
 
 **D5 (2026-12-10): partial, post hoc.** DNS: -uv/k is constant (0.22-0.26) to 0.7h; outer length goes flat where vorticity changes sign (channel, pipe, open channel), not in Couette. Width W = stress-weighted area / (wall stress x perimeter) (h/2, R/3) makes channel, pipe and open channel agree within 1 pt without q; blend exponent n (1.5) is fitted. Next: held-out annulus / square duct test with n fixed.
 
+**D6 (2026-12-10): supported, post hoc.** With the wake constants, dissipation length = 2 x transport length at a wall (same factor as the mixing layer in D2; one-signed vorticity) gives -uv/k = 0.240 with no new constant (DNS 0.22-0.26); solved k+ within about 10% to 0.5h. R87 (session_017M8mhttSat2jYdbiuq3H7w, branch claude/turbmom-width-r87) is the held-out test of the D5 width on annuli and ducts.
+
+**D7 (2026-12-10): stage 1 gate met for channel and pipe, post hoc.** 1/L^2 = 1/(1.43y)^2 + 1/W^2 with the free-shear W and wake C (coefficient 1), L_eps = 2L: channel -1.25..-0.28%, pipe -1.42..-0.51%, open channel -2.27..-0.77%, Couette +2..+8% (fails). No p, no q. Exponent 2 chosen post hoc. R87 asked to test this form held-out.
+
+**D8 (2026-12-10): negative.** In flat-plate BL DNS the length is again linear then flat, but the flat value is 0.52 W (W = int tau dy / tau_wall = 0.62 d99), not W as in ducts. Next derivation D9: what halves the length at a free edge.
+
+**D9 (2026-12-10): diagnosis.** At equal stress and energy a flat-plate boundary layer has 1.4-1.7x the channel's shear; stress/energy is 0.27-0.29 in both. The BL 'half length' is the energy budget (advection/entrainment), not eddy size. R88 (session_017M8mhum37chd3dTVMumvQg, branch claude/turbmom-bl-r88) tests the frozen D7 rule forward in a developing ZPG layer, with and without the stress-energy bound a1 0.30. In flight: R86 (writing up, decisive fail), R87 (annulus/ducts), R88.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about

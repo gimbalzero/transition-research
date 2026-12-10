@@ -215,3 +215,133 @@ All of this was found by looking at these DNS: it is a hypothesis until tested o
 **Held-out test that would decide B** (commit before solving): annulus (two walls, W differs for inner and outer
 side), square duct and rectangular duct friction (W = hydraulic-type width from the same formula), with n fixed at 1.5.
 Pass: all within the channel's own error ± 1 point.
+
+## D6. The wall's stress-to-energy ratio from the wake constants: dissipation length = 2 × transport length (2026-12-10) — SUPPORTED ONLY AT THE ±20% LEVEL, post hoc
+
+**Literature first.** Bradshaw's structure parameter (−uv/k ≈ 0.3 in boundary layers; Townsend 1976) is a measured
+constant in every one-equation model, set independently of any free-shear calibration. No source found tying it to
+wake constants through a factor between two lengths.
+
+**Derivation.** Log layer, stress u_τ², shear u_τ/(κy), ν_t = C√k L, ε = C_D k^1.5/L_ε. Stress gives L = κy/(C√k+);
+production = dissipation gives L_ε = C_D (k+)^1.5 κ y. Dividing: **L_ε/L = C·C_D·(k+)²**. With the plane-wake constants
+(C·C_D = 0.1150) and the DNS value −uv/k = 0.24 (k+ = 4.17): L_ε/L = 2.00 (1.7–2.4 for −uv/k 0.26–0.22).
+D2 found the same factor 2 for the mixing layer: the dissipation length spans the whole layer of one-signed
+vorticity, the transport length half of it. A wall layer is the same case: reflected in the wall with odd symmetry
+(velocity changes sign, as the no-slip mean flow requires), its vorticity keeps one sign, like a mixing layer; a
+wake or jet half reflects with even symmetry and the sign flips at the centre, where the calibration has L_ε = L.
+
+**Statement.** L_ε = 2L where the mean vorticity keeps its sign across the layer (mixing layer, wall layer);
+L_ε = L where it changes sign at the centreline (jet, wake). Then, with no new constant:
+−uv/k (wall) = √(C·C_D/2) = **0.240** (DNS 0.22–0.26, D5), instead of 0.339 with L_ε = L.
+
+**Check** (`validation/turbmom_d6_dissipation_length.py`): solved k+ against DNS in channel 2000/4179 and pipe
+3027/6008: within −11 to +9% from 0.1h to 0.5h; +11 to +31% too high at 0.9h (where the vorticity does change sign
+at the centre, so the rule itself says L_ε should fall back towards L there; not yet built in). Bulk velocities are
+unchanged from D5 (within 0.1 point), as they must be: in equilibrium the energy level cancels out of ν_t.
+
+**Caveats.** Found after seeing the numbers (the factor was read off, then matched to D2). DNS k+ in the log layer
+rises slowly with Reynolds number (3.7 to 4.1 at 0.1h from Re_τ 2000 to 6000); the rule gives a fixed 4.17 limit.
+**Decisive test still owed:** a flow not used here whose vorticity is one-signed (Couette, single-stream mixing
+layer k level) and one where it flips (round jet k level), with the factor fixed.
+
+**Check on data not used to find it (same day).** Flat-plate boundary-layer DNS (Schlatter & Örlü, Re_τ 490–1270):
+−uv/k = 0.25–0.29 over 0.1–0.7 δ, falling slowly as Reynolds number rises (8–20% above 0.240). Couette (D5 table):
+0.18–0.20 (about 20% below). Channels fall from 0.29 (Re_τ 550) to 0.22–0.24 (Re_τ 4200). So the measured ratio is
+not one number: it drifts with Reynolds number and differs between Couette and the rest. 0.240 sits inside the band
+and is far better than 0.339, but this is agreement at the ±20% level, not a confirmed law. The Reynolds drift is the
+known slow growth of the streamwise fluctuation (inactive motions), which a single-length rule does not contain.
+
+## D7. The duct core uses the same length, with the same constant, as the free-shear rule (2026-12-10) — STAGE 1 GATE MET for channel and pipe, post hoc; Couette fails
+
+**Literature first.** Covered by the D4/D5 searches (k–L models prescribe the outer length per flow; no source uses a
+wake-calibrated stress-weighted width in a duct).
+
+**Idea.** D5 let the outer limit be 1.70 W with a fitted blend. The free-shear rule (Result 74) is ν_t = C√k W with
+coefficient exactly 1, W = one-sided ∫stress / peak stress. Take that literally in the duct: same C (0.1374), same W
+(channel, open channel h/2; pipe R/3 with area weighting, D5), coefficient 1. Near the wall the log-layer length is
+1.43 y (D6, L_ε = 2L). Two limits on eddy size acting together add as inverse squares (as wavenumbers of a mode
+confined in two ways add in quadrature; rates ∝ 1/L² add):
+
+  **1/L² = 1/(1.43 y)² + 1/W²,  ν_t = C√k L,  ε = C_D k^1.5/(2L).**
+
+Constants: C, C_D from the plane wake; κ and the near-wall damping A from the wall. No p, no q, no outer constant.
+
+**A. DNS only** (`validation/turbmom_d7_same_width.py`): L_k = ν_t/(C√k) from DNS against the formula:
+channel within −6 to +11% from 0.05h to 0.9h; pipe +19% near the wall to −17% in the core; open channel −18 to +25%
+(its length drops near the free surface, which the rule does not have).
+
+**B. Forward, bulk velocity** (grids 400 and 800 agree to 0.02 point):
+
+| Flow | Error |
+|---|---|
+| Channel, Re_τ 550–4179 | −1.25 to −0.28% |
+| Pipe, Re_τ 1132–12055 | −1.42 to −0.51% |
+| Open channel, Re_τ 541–6010 | −2.27 to −0.77% (only Re_τ 541 is outside 2%) |
+| Couette (centreline), W = 2h / h | +2.2 to +4.7% / +5.5 to +8.4% |
+
+Sensitivity to the exponent: 1.5 gives +0.7 to +1.7%, 3 gives −3.0 to −1.7% (channel, pipe). The stage 1 gate
+(channel and pipe within 2% without p and q) is met; the open channel misses by 0.3 point at one low Reynolds
+number; **Couette fails**.
+
+**Honest status.** The exponent 2 was chosen after seeing D5's scan (1.5 and 2 bracketed the answer); the
+quadrature argument is a rationale, not a derivation, and 1.5–2.5 would all pass 2–3%. What is not adjustable is
+the rest: the wake's C and W now set the duct core. Not yet a result: it needs the held-out geometry test (R87 has
+been asked to carry this form too) and then boundary layers and free shear with the same code path (stage 2–3).
+Couette's core (one-signed vorticity, no cap in the DNS, D5) remains unexplained by any width.
+
+## D8. Does the D7 length carry to a boundary layer? A-priori, DNS only (2026-12-10) — NEGATIVE
+
+**Literature first.** Known background: the outer eddy viscosity of a boundary layer is lower than a duct's when both
+are scaled on thickness (Clauser 1956, ν_t ≈ 0.018 U_e δ*; stronger wake than in a channel). No new search needed.
+
+**Check** (`validation/turbmom_d8_bl_apriori.py`, Schlatter & Örlü DNS, Re_τ 250–1270). W = ∫total stress dy / wall
+stress = 0.61–0.62 δ99. The DNS length L_k = ν_t/(C√k) is again linear then **flat** (0.31–0.34 δ99 from 0.4 to
+0.8 δ99), which supports the linear-then-flat picture. But the flat value is **0.52 W**, not W: the D7 formula is 20% too
+long at 0.3 δ99 and 45–70% too long from 0.6 δ99 outward.
+
+**Conclusion.** With coefficient 1 the same width does not serve the duct core and the boundary-layer outer region:
+they differ by a factor 1.9. So D7 unifies wake constant and duct core, not yet the boundary layer. This is the
+same factor-of-two family as Results 72 and 83 (shape-free widths spread 2.1–2.3× over free shear flows).
+**Open question for the next derivation (D9):** what differs between a duct core and a boundary-layer edge that
+halves the length. Candidates to examine on paper and in the DNS before any solve: (a) the far side is a second
+wall layer of opposite vorticity in the duct but irrotational fluid in the boundary layer; (b) the stress profile is
+linear in the duct but concave near a free edge, so a width weighted by stress *gradient* (the momentum sink)
+rather than stress may separate them; (c) Result 82's finding that the boundary-layer length follows the vorticity
+thickness U_e / max outer dU/dy.
+
+## D9. Why the boundary-layer length is half the duct's: it is the shear, not the length (2026-12-10) — DIAGNOSIS; forward test launched (R88)
+
+**Literature first.** Bradshaw, Ferriss & Atwell (1967): shear stress = a1 × energy, with the mean shear then set by
+the energy budget, not by a gradient-diffusion length. Menter's SST model (1994) caps the eddy viscosity so that
+stress ≤ 0.31 k in boundary layers, and switches the cap off in free shear flows because the assumption is held not
+to apply there. So "stress follows energy" at walls is established; what is not in the literature is one length and
+one constant set that covers ducts, boundary layers and free shear together.
+
+**DNS comparison at the same fraction of the width** (channel Re_τ 950/2000 against flat-plate layer Re_τ 975/1270,
+position y/(2W) = 0.3 to 0.5, W = ∫stress dy / wall stress):
+
+| | Channel | Boundary layer |
+|---|---|---|
+| Stress / wall stress | 0.70 – 0.50 | 0.79 – 0.52 |
+| Energy k+ | 2.5–2.7 – 1.8–2.0 | 2.8 – 1.8 |
+| Stress / energy | 0.26–0.28 | 0.28–0.29 |
+| Mean shear × 2W / u_τ | 9.4–9.7 – 6.2 | 13.5–13.9 – 10.3–10.7 |
+| √k / shear, in W | 0.33–0.35 rising to 0.45 | 0.24–0.26, flat out to 0.7 |
+
+Stress and energy agree between the two flows; the shear is 1.4–1.7 times larger in the boundary layer. So the
+"half length" of D8 is not a different eddy size: for the same turbulence the boundary layer carries more shear.
+A rule of the form ν_t = C√k L(y, W) cannot give that, whatever L is, because it fixes shear from stress and energy.
+
+**Reading.** In both flows stress ≈ 0.27 × energy. What sets the shear is then the energy budget: production
+(stress × shear) must cover dissipation plus what the growing layer spends energising newly entrained fluid and
+exporting energy to its edge; a duct has neither (its centre *receives* energy). This is Bradshaw's picture and it is
+consistent with D5/D6 (stress/energy constant to 0.7h). Free shear flows have peak stress/energy 0.29–0.34 (from the
+Result 74 calibration and D2), the same band, so the stress–energy tie is the most widely shared single relation
+found so far (0.22–0.34 over every flow in the repository).
+
+**What this changes.** The candidate rule should carry the energy equation with advection (as the free-shear code
+already does) and be tested forward in a developing boundary layer: either the D7 length works once the energy
+budget is solved (the a-priori D8 comparison used the DNS energy, not the model's), or the eddy viscosity needs
+the stress–energy bound ν_t ≤ a1 k / shear. A quick duct check: a bound at 0.30 never acts in channel, pipe or open
+channel (D7 results unchanged to 0.01 point); a bound set exactly at the log-layer value 0.24 makes the duct solve
+ill-conditioned and is not usable as such. Result 88 runs the boundary-layer test.
