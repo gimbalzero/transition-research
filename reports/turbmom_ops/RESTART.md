@@ -155,6 +155,8 @@ survivor; at most 2-3 child sessions at once.
 
 **D13 (2026-12-10): framing.** Needed L/W table across flows (jets 0.7, BL 0.52-0.65, wake 1, ducts 0.9-1.04, ML 1.32, round wake 2.1-3.0, Couette unbounded); stress-shape measures cannot separate jet from wake; next: production/dissipation as the state variable (Rodi 1972), literature first. In flight: R89 (session_017M8mht3nsv5hwQ5qJEoqhS, branch claude/turbmom-cp-r89): l_s vs W on Couette-Poiseuille flows. R86 parent verification running (scratchpad v86.out).
 
+**D14 (2026-12-10): consolidation.** Identity C_mu = a1^2/(P/eps); measured a1 (integral proxy) 0.24-0.32 over round wake, plane wake, plane jet, round jet while C_mu varies 7.9x. Self-similar free shear has 4 unknowns and 3 model-free relations: the ONE missing relation is the dissipation length k^1.5/eps. Owner (2026-12-10): parent works continuously on derivations (maths/physics, cheap checks), not on expensive simulations; children only for survivors. Next: a law for the dissipation length against the D14 table.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about

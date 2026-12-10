@@ -489,3 +489,47 @@ Consequences, on paper:
    layer (high production, yet needs a long length) and on the boundary layer and Couette before it is taken up.
 
 Held-out test in flight for the wall side: Result 89 (Couette–Poiseuille family, l_s against W).
+
+## D14. The architecture: stress follows energy everywhere; one relation is missing, for the dissipation length (2026-12-10) — CONSOLIDATION (identity + data already in the repository)
+
+**Literature first.** Rodi (1972) and the algebraic stress models make the eddy-viscosity coefficient a function of
+production/dissipation. Bradshaw, Ferriss & Atwell (1967) close boundary layers with stress = a1 × energy. Menter's
+SST uses that tie in boundary layers only and switches it off in free shear on the ground that it does not hold
+there. The non-equilibrium dissipation literature (Vassilicos 2015 and later, including the Cafiero & Vassilicos jet
+used in Result 85) shows that the dissipation length relative to the width is not a constant in evolving free shear
+flows. (Rodi and Vassilicos are cited from memory of the literature; no new search this entry.)
+
+**Identity.** If stress = a1 k, then production P = a1 k S and ν_t = a1 k/S, so
+  **C_μ ≡ ν_t ε / k² = a1² / (P/ε).**
+A coefficient that "depends on production/dissipation" is what a constant a1 looks like in eddy-viscosity language.
+
+**Data** (`validation/turbmom_d14_stress_energy_identity.py`, measured integral budgets of Result 64):
+
+| Flow | P/ε | C_μ measured | Rodi's function | a1 = √(C_μ · P/ε) | L_ε / L |
+|---|---|---|---|---|---|
+| Round wake, disk | 0.107 | 0.56 | 0.28 | 0.245 | 0.67 |
+| Round wake, DNS | 0.285 | 0.36 | 0.22 | 0.320 | 0.75 |
+| Plane wake | 0.675 | 0.15 | 0.148 | 0.318 | 1.29 |
+| Plane jet | 0.795 | 0.071 | 0.134 | 0.238 | 1.63 |
+| Round jet | 0.74 | 0.087 | 0.140 | 0.254 | 1.40 |
+
+C_μ varies 7.9×, the transport length ν_t/(√k L) 3.2×, the dissipation length 2.4×, **a1 only 1.35×** (0.24–0.32).
+Wall flows: 0.22–0.29 (0.18–0.20 Couette). Rodi's function has the right direction and matches the plane wake but
+has half the needed range. Caveat: a1 here is built from integral proxies (peak k, integral budgets), not pointwise.
+
+**Counting the unknowns of a self-similar free shear flow.** Unknowns: spreading rate S, intensity q = √k_max/u_s,
+production fraction P/ε, dissipation length L_ε/W. Relations that hold without any model:
+(i) momentum integral: peak stress/u_s² = (shape number) × S;
+(ii) with a1: q² = (shape number) × S / a1;
+(iii) energy integral: the energy flux decays at the rate similarity dictates, which gives
+     L_ε/W ∝ q (1 − P/ε)/S;
+(iv) definition: P/ε ∝ a1 (L_ε/W)/q.
+Four unknowns, three relations. **Exactly one relation is missing per flow, and it is the one that fixes the
+dissipation length** (equivalently the production fraction). Every "needed length" in the D13 table is this one
+number seen through an eddy-viscosity lens. Result 88 says the same for the boundary layer: energy and a1 right,
+shear wrong, because the shear is set by dissipation and the dissipation length was too long.
+
+**What this changes.** The search is no longer for an eddy-size rule L(y, W). It is for one law for the dissipation
+length k^1.5/ε that returns: 2.86 y in a log layer (D6); about 0.7 L in a nearly decaying round wake, 1.3 L in a
+plane wake, 1.4–1.6 L in jets; a shorter value at a boundary-layer edge than in a duct core; no limit in Couette.
+Next derivations work on that law directly, on paper against this table, before any solve.
