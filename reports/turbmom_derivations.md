@@ -1172,3 +1172,13 @@ half; D26's proxy gave 0.70 there and understates it. Free shear has no wall and
 layer and Couette DNS (Codex item 3); (2) forward, in the to-wall solver, with Λ's cap as the one remaining length:
 does a single cap in units of the stress width serve ducts and the boundary layer, which the constant pairings
 could not (0.6 against 1, D25)?
+
+**D27, first check on an unseen flow (Couette DNS, production as the dissipation proxy; same script): the form does
+not carry over.** In Couette y/Λ stays at 0.20–0.26 from the wall to the centre (Λ ≈ 4 to 4.5 y, never capped, as D11
+found), so the form predicts B ≈ 0.42–0.45 everywhere; the data give 0.27–0.30 in the log region rising to 0.44–0.46
+at the centre. The cause is visible in the ratios: stress/k is only 0.18–0.20 in Couette's log region (channel
+0.24–0.25) while stress/v² is 0.78–0.80 (channel 0.70–0.75). Couette carries extra streamwise energy that does not
+transport momentum, so any statement written with k, including this one and the log-layer constant k+ itself, is
+off there by 20–35%. This is D16's finding again: v², not k, is the velocity that the stress follows. D27's form
+is therefore a channel (and possibly pipe, boundary-layer) statement, not a general one, until it is rewritten
+with a velocity scale that ignores inactive motion. Stated as a limit, not repaired here.

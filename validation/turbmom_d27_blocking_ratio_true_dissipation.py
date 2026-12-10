@@ -29,3 +29,17 @@ if __name__ == "__main__":
             print(f"   {lab:13s}" + f(q[key]))
         print(f"   {'D7 2L/h':13s}" + " ".join(f"{2 * ((A * e) ** -2 + 4) ** -0.5:6.3f}" for e in E))
         print(f"   {'D23 form/h':13s}" + " ".join(f"{((2 * A * e) ** -2 + 4) ** -0.5:6.3f}" for e in E))
+
+    print("\nCouette DNS (Pirozzoli et al. 2014), production used for dissipation (no budget file; P/eps near 1 in the core)")
+    EC = (0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 0.99)
+    print("y/h          " + " ".join(f"{e:6.2f}" for e in EC))
+    for f_ in ("coue507.dat", "coue986.dat"):
+        a = D5.rows(ROOT / "data" / "couette_dns" / f_)
+        y, yp, U = a[:, 0], a[:, 1], a[:, 2]; v2 = a[:, 4]**2; kk = 0.5 * (a[:, 3]**2 + v2 + a[:, 5]**2); uv = np.abs(a[:, 6])
+        S = np.maximum(np.gradient(U, yp), 1e-12)
+        with np.errstate(all="ignore"):
+            xi = yp / (CD * kk**1.5 / (uv * S)); B = (uv / kk)**2 / (C * CD)
+        g = lambda q: " ".join(f"{float(np.interp(e, y, q)):6.3f}" for e in EC)
+        print(f"{f_}")
+        for lab, q in (("y/Lambda", xi), ("B", B), ("form", 0.5 * (2 * A * xi)**(1 / 3)), ("uv/k", uv / kk), ("v2/k", v2 / kk), ("uv/v2", uv / v2)):
+            print(f"   {lab:13s}" + g(q))
