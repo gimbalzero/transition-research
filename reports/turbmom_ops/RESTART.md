@@ -153,6 +153,8 @@ survivor; at most 2-3 child sessions at once.
 
 **D12 (2026-12-10): partial.** l_s = int(tau s)dA / int(s^2)dA, s = |div tau|: exactly h/2 (channel), R/3 (pipe), unbounded (Couette); ZPG forward C_f -5.1..+6.8% (W: +6.6..+11.4%), converged when evaluated beyond y+ 100 (full-domain evaluation is grid-unstable). Wake half gives 0.34 W: cannot replace W in free shear. Owner (2026-12-10): no stop rule, keep going.
 
+**D13 (2026-12-10): framing.** Needed L/W table across flows (jets 0.7, BL 0.52-0.65, wake 1, ducts 0.9-1.04, ML 1.32, round wake 2.1-3.0, Couette unbounded); stress-shape measures cannot separate jet from wake; next: production/dissipation as the state variable (Rodi 1972), literature first. In flight: R89 (session_017M8mht3nsv5hwQ5qJEoqhS, branch claude/turbmom-cp-r89): l_s vs W on Couette-Poiseuille flows. R86 parent verification running (scratchpad v86.out).
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about

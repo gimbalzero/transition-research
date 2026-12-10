@@ -459,3 +459,33 @@ cap of 0.03 δ99; the 320 grid did not and gave a misleading +1 to +4%). Only th
 constant and reduces the boundary-layer miss from 11% to 7%. Still open: the boundary layer wants about 0.35–0.40
 δ99 (l_s gives 0.49), and the wake needs W, not l_s. The two failures point the same way: l_s counts only the
 falling side of the stress and treats a free edge like a centreline.
+
+## D13. The target table any outer-length rule must hit, and what it rules out (2026-12-10) — FRAMING, no new claim
+
+Collected from Result 74 (free shear, length needed relative to the one-sided stress-weighted width W, plane wake
+= 1 by calibration) and D5–D12 (wall flows, same constant C):
+
+| Flow | Needed L / W |
+|---|---|
+| Plane and round jet | 0.69 – 0.78 |
+| Flat-plate boundary layer, outer | 0.52 (DNS-implied) to about 0.65 (forward) |
+| Plane wake | 1 (calibration) |
+| Channel, pipe, open channel core | 0.90 – 1.04 |
+| Mixing layer | 1.32 |
+| Round wake | 2.1 – 3.0 |
+| Couette core | unbounded |
+
+Consequences, on paper:
+1. **No measure built from the stress profile's shape alone can work.** A plane jet and a plane wake have nearly the
+   same self-similar stress shape (D12: l_s/W = 0.34 for both) but need lengths differing by 1.3–1.45; so do the
+   round jet and round wake (factor 3–4). The missing variable must describe the state of the flow, not its shape.
+2. The flows ordered by needed length (jet, boundary layer < wake, ducts < mixing layer < round wake < Couette) are
+   not ordered by free edge / no free edge, nor by symmetric / one-signed vorticity (mixing layer and Couette are
+   one-signed, the boundary layer too).
+3. Known candidate for the state variable (literature, to be checked before any new derivation): Rodi (1972) made
+   the eddy-viscosity coefficient a function of production/dissipation, larger in weakly sheared, decaying flows
+   (far wakes) and smaller in strongly sheared ones (jets); algebraic stress models derive that function from the
+   pressure–strain model. That orders round wake > plane wake > jet correctly. It has to be tested on the mixing
+   layer (high production, yet needs a long length) and on the boundary layer and Couette before it is taken up.
+
+Held-out test in flight for the wall side: Result 89 (Couette–Poiseuille family, l_s against W).
