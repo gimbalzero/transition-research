@@ -70,3 +70,4 @@ Each lesson: evidence, then the change made. The parent updates this after every
 - Never print run times or dates on result lines of a validation script: verify_logs compares the log text and will fail (R88 lost 3 min). Print timings to stderr.
 - Split long validation scripts into pieces of a few minutes each (one flow family per script) so verify_logs --jobs can run them in parallel; a single 1 h script cannot be sped up (R86).
 - Progress lines from parallel jobs ("done ...") must be printed, never written to the log: their order and timings vary between runs and make verify_logs report DIFF on a correct result (cost on Result 86: two one-hour re-runs).
+- A frozen rule must define every symbol it uses (Result 92: "y" could be read as the owning wall's or the nearest wall's distance, giving FAIL or PARTIAL). When two readings exist, the one matching the cited code is primary and the other is reported labelled.

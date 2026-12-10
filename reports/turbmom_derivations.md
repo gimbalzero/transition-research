@@ -869,3 +869,12 @@ the marginal point, as their production fractions say.
 - Tried and dropped: an energy-weighted region size instead of the stress-weighted one. In the model solutions
   their ratio is 1.16 (plane wake), 1.14 (plane jet), 0.99 (round jet), 1.03–1.07 (round wake): it does not single
   out the round wake.
+
+**D20 outcome (Result 92): FAILED blind.** Annulus: thin-rod friction-ratio errors −9.7 / −0.8 / +3.3% (before −17.7 /
+−9.3 / −5.0), but radius ratios 0.125–0.75 pushed to +5.8 to +9.3% (before within 3.5%): the band shifts by about 7
+points instead of narrowing. Couette–Poiseuille 3/21 (before 7/21); zero-friction cases 0/7; weak-wall stress ratio
+up to +452%. Pure Couette +3.9 to +6.7%. **The root-mean-square form is withdrawn.** What survives as observation
+only: a mixing layer and a boundary layer need about 0.7 of their stress-weighted size where mirrored layers need
+1.0; and from this test, a thin layer beside a thick one gains from sharing length while a weakly sheared layer
+loses, so the sharing must depend on the layers' stress levels, not only their sizes. The second ambiguity in my
+frozen text (which wall's distance) is noted as a lesson: state every symbol of a frozen rule.
