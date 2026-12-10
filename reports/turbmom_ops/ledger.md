@@ -78,6 +78,7 @@ R83 (shape-free measures and convected frame, negative): 17 min, inventory 6 min
 Infra session (held-out module, row cache, converged mixing-layer mode): 205 working min; a worker restart cost about 295 min idle; verification 108 min. Next saving named by the child: the round jet's 900-iteration Picard cycle (1436 s) is the critical path of scorecard and held-out set.
 
 R85 (blind test of the excursion scaling, inconclusive): 20 min, compute 1 s, data search and figure reading 8 min.
+R86 (blind self-similar pressure-gradient layers, negative): about 1 h 25 min to write-up, of which about 1 h is 35 serial marches on 4 cores; verification another ~1 h because the single script is serial. Lesson: split long validation scripts so verify_logs --jobs can run the pieces in parallel; stop sink-flow marches once the key quantities settle.
 R87 (held-out annulus test of the D5 width, negative): about 10 min by the child's clock, compute 1 min; verify_logs --jobs 3 16 s with pytest (173 s) alongside. A coding error in the cylindrical stress integral was caught and disclosed; a unit test now covers it.
 R88 (D7 rule in a ZPG boundary layer, negative): 16 min, compute 1.5 min, verify 1.5 min with pytest (3.3 min) alongside; 3 min rework because run times printed inside result lines broke verify_logs (lesson: never print timings on result lines).
 

@@ -145,6 +145,8 @@ survivor; at most 2-3 child sessions at once.
 
 **R88 merged (2026-12-10, f7c27eb): decisive FAIL. Archived.** D7 rule marched in ZPG: C_f +6.6..+11.4%, H -3.1..-5.4%; the 0.30 stress-energy bound never acts; model k and -uv/k match DNS within 5% but outer shear is 25-35% low, so the outer LENGTH is too long at a free edge (D9's energy-budget reading is refuted).
 
+**R86 merged (2026-12-10, write-up 81513b3; child's own verification still running, parent re-run pending): NEGATIVE.** R81 + R84(b) passes 1/5 blind self-similar targets vs the principle's 2/5; beta 39 C_f -25.5% vs -7.9%. The principle remains the default for pressure-gradient layers.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about
