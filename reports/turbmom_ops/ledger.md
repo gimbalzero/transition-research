@@ -74,3 +74,5 @@ R79 (temporal plane jet against plane wake, undecided): 12 min, compute 1 s, dig
 R77 (blind high-Re pipe and boundary layer, negative on the pipe criterion): 46 min, compute 16.5 min of predictions plus a 16.5 min verify_logs re-run; about 10 min idle waiting on boundary-layer marches.
 
 R83 (shape-free measures and convected frame, negative): 17 min, inventory 6 min (flaky AGARD server), compute seconds.
+
+Infra session (held-out module, row cache, converged mixing-layer mode): 205 working min; a worker restart cost about 295 min idle; verification 108 min. Next saving named by the child: the round jet's 900-iteration Picard cycle (1436 s) is the critical path of scorecard and held-out set.

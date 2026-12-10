@@ -1,0 +1,41 @@
+# Turbulent momentum transport: derivation log
+
+Derivations come first; experiments are launched only for candidates that survive the exact constraints and the
+measured facts already in the repository. Each entry states its assumption, what follows exactly, what it was
+checked against, and its status. Entries marked HYPOTHESIS have not passed a committed blind test.
+
+## D1 (2026-12-10). The Result 83 collapse is a statement about the shear thickness. Status: HYPOTHESIS (R85 tests it)
+
+**Exact kinematics (no closure).** A temporal self-similar layer has dU/dt = -d(uv)/dy.
+- Jet or wake, U = u_c f(y/b), u_c b constant: -uv = u_c (db/dt) eta f. For a Gaussian f the peak is
+  0.515 u_c db/dt at eta = 0.849, which is also where |dU/dy| peaks (0.714 u_c/b).
+- Mixing-layer half, U = U_ex erf(c y/delta), erf(c) = 0.5: -uv peaks on the plane of antisymmetry at
+  1.183 U_ex d(delta)/dt, where dU/dy = 0.538 U_ex/delta.
+So equal peak stress per U_ex^2 (0.040, measured in both) means UNEQUAL growth of the half-excursion width:
+(db/dt)/u_c = 0.077 for the jet, (d delta/dt)/U_ex = 0.033 for the mixing layer. The collapse is not a common
+growth rate.
+
+**Identity.** In both flows the stress peak sits at the shear peak, so
+M2 = uv_max/(U_ex sqrt(k_max)) = nu_t/(sqrt(k_max) l_omega), with l_omega = U_ex/|dU/dy|_max,
+the shear (vorticity) thickness of one half-layer. The measured M2 of 0.103-0.124 therefore says: the transport
+length is L_nu = 0.113 l_omega, or as a mixing length l = sqrt(uv_max)/S_max = 0.20 l_omega (0.199 temporal jet,
+0.199 temporal mixing layer, 0.209 W&M wake). Result 71's class constants were L_nu over the half-width; the
+half-width is l_omega/1.40 for a Gaussian jet or wake but l_omega/1.86 for the error-function layer (and
+delta_omega/2 = l_omega exactly), which is where part of the "class" factor came from.
+
+**What is physics and what is not.** Kinematics fixes the stress once the growth rate is given. The physical
+content is two numbers that the temporal jets, wakes and mixing layers share when unforced:
+k_max = 0.12 U_ex^2 (0.08-0.13) and uv_max/k_max = 0.31-0.34. Forcing raises k (to 0.20 U_ex^2 in the forced wake)
+and the stress with it, at nearly fixed M2 (1.12x), which is Result 71's within-class finding.
+
+**Link to the wall side (suggestive, not tested).** Result 82 found a priori that the outer length of boundary
+layers follows the outer shear thickness, l = 0.0618 U_e/max dU/dy over y/delta 0.2-1. The velocity excursion of
+that outer region is about 0.27 U_e in ZPG, which makes l about 0.23 of (excursion / max shear), against 0.20 in
+free shear. The 0.2 delta cut is arbitrary, so this is a lead only: a single outer rule "mixing length = 0.20 x
+excursion / max shear of the layer" for free shear and for the outer part of wall layers.
+
+**Open against D1.** The spatial still-air plane jet has M2 = 0.081 (l = 0.15 l_omega); round flows not yet
+examined in this form; the round wake's decay-fed state (Result 64) needs k as an input.
+
+**Checks:** numbers from `validation/turbmom_r83_shapefree.log` and `validation/turbmom_r83_excursion_screen.log`;
+shape integrals computed numerically (Gaussian and error-function profiles).

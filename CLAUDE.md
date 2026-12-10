@@ -12,6 +12,7 @@ This repository holds two research projects. Work on the one your task names.
 - `reports/turbmom_ops/RESTART.md`: the current state of the research, what was learned, and what to run next.
 - `reports/turbmom_session_brief.md`: the standing rules for every research session. Follow them.
 - `reports/turbmom_ops/lessons.md`: process lessons from earlier runs. Read it, and do not repeat those mistakes.
+- `reports/turbmom_derivations.md`: the derivation log (derive first, experiment only for survivors).
 - `reports/Turbulent momentum transport findings.md` (synthesis) and `... plan.md` (index of results).
 - Project skills in `.claude/skills/` (see the list below). Load the matching skill before doing that task.
 
