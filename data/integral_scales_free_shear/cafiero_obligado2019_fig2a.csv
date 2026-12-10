@@ -1,0 +1,40 @@
+# Cafiero & Obligado 2019, arXiv:1811.02444, fig. 2a: centreline L/delta vs x/L_ref (L from the u autocorrelation, Taylor).
+# Read by eye from the vector figure rendered at 200 dpi; reading error about +-0.02. delta is not defined in the paper.
+# flow, x_over_Lref, L_over_delta
+plane_jet,14,0.51
+plane_jet,16,0.44
+plane_jet,18,0.445
+plane_jet,20,0.455
+plane_jet,22,0.42
+plane_jet,24,0.43
+plane_jet,26,0.405
+plane_jet,28,0.41
+plane_jet,30,0.425
+plane_jet,32,0.435
+plane_jet,34,0.41
+plane_jet,36,0.40
+plane_jet,38,0.37
+plane_jet,40,0.385
+plane_jet,42,0.39
+plane_jet,44,0.355
+plane_jet,46,0.38
+plane_jet,48,0.39
+plane_jet,50,0.43
+axi_wake_fractal,10,1.145
+axi_wake_fractal,15,0.95
+axi_wake_fractal,20,0.825
+axi_wake_fractal,25,0.895
+axi_wake_fractal,30,0.81
+axi_wake_fractal,35,0.80
+axi_wake_fractal,40,0.745
+axi_wake_fractal,45,0.725
+axi_wake_fractal,50,0.815
+axi_wake_square,10,1.235
+axi_wake_square,15,0.95
+axi_wake_square,20,0.87
+axi_wake_square,25,0.745
+axi_wake_square,30,0.81
+axi_wake_square,35,0.78
+axi_wake_square,40,0.715
+axi_wake_square,45,0.745
+axi_wake_square,50,0.715
