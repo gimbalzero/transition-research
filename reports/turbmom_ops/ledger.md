@@ -55,3 +55,6 @@ compute under 1 min per run, rework 2 min, no waiting. The fastest run so far.
 R70 (v'^2 as carried memory, within-class, negative): about 12 min active (inventory 2.4, rule 0.8, digitise+code
 2.5, write-up 3), pytest overlapped, no stalls. Papers missing: Marasli et al. 1989, Oster & Wygnanski 1982,
 Ho & Huang 1982, Weisbrot & Wygnanski 1988.
+
+R71 (remembered eddy length, data-first, negative): about 6 min wall plus a 2 min amendment, compute 3 s. Every
+input was already in the R64/R66/R70 logs: the parent should have screened it without a session (lesson).

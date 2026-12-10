@@ -61,3 +61,4 @@ Each lesson: evidence, then the change made. The parent updates this after every
    a 5 h stall with an expired cache. Rules: keep children short (data-first, one question); archive every child as
    soon as its work is merged (finished sessions wake after stalls and re-write their caches); restart at most two
    sessions at once after a usage-limit reset; never more than 2 research + 1 infra children.
+23. If every input of a test is already in committed logs or json (as for R71), the parent screens it in the main session with a short script instead of launching a child: a child costs about $2-5 even when the compute takes seconds.
