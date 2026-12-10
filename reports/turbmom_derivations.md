@@ -1182,3 +1182,34 @@ transport momentum, so any statement written with k, including this one and the 
 off there by 20–35%. This is D16's finding again: v², not k, is the velocity that the stress follows. D27's form
 is therefore a channel (and possibly pipe, boundary-layer) statement, not a general one, until it is rewritten
 with a velocity scale that ignores inactive motion. Stated as a limit, not repaired here.
+
+## Literature check for D27, D18 and D19 (2026-12-10; search by a sub-agent, abstracts and open reports only)
+
+**D27 (blocking ratio).** Partly published; the specific form was not found.
+- Hunt & Graham 1978 (J. Fluid Mech. 84, 209): shear-free rapid-distortion theory of blocking; tested on grid
+  turbulence near a moving wall, not on channel flow.
+- Hunt, Spalart & Mansour 1987 (CTR Summer Program, NASA NTRS 19880013720; read in full by the sub-agent): closest
+  prior work. Blocking law v² = C_B ε^(2/3) y^(2/3) (C_B 1.8 theory, about 2.5 atmosphere); a dissipation length
+  built on v², 1/L_ε = A_B/y + A_S (dU/dy)/√v² with A_B ≈ 0.27, A_S ≈ 0.46, tested on boundary-layer, sink-flow and
+  channel DNS; it fails where dU/dy = 0 (channel centre). A harmonic mean of blocking and shear, not a power of y/Λ.
+- Rodi, Mansour & Michelassi 1993 (J. Fluids Eng. 115, 196; abstract only): with √v² as velocity scale the
+  one-equation lengths become nearly linear in y.
+- Durbin 1991 (Theor. Comput. Fluid Dyn. 3, 1): ν_t = C_μ v² T with elliptic relaxation for blocking.
+- Check of the blocking law against our channel table: with ε = C_D k^1.5/Λ it implies v²/k ∝ (y/Λ)^(2/3); the DNS
+  gives an exponent of about 0.36 (D27). So D27's 1/3 is not the Hunt–Graham exponent in either reading; it stays
+  empirical. The v²-based route of Hunt–Spalart–Mansour is the published version of where D16 and D27 point.
+
+**D18 / Result 90 (axisymmetric length factor G).** Not found. No stress-divergence-weighted length and no purely
+geometric factor was found as an explanation of the round/plane jet anomaly. Published fixes change the dissipation
+equation or the constants: Pope 1978 (AIAA J. 16, 279, vortex-stretching source), Hanjalić & Launder 1980,
+Launder, Morse, Rodi & Spalding 1972, Wilcox 2008; Rubel 1985 showed Pope's term ruins the radial jet. Absence in a
+short search is not proof of novelty; a full check is needed before any claim.
+
+**D19 (space-to-time step for plane jets).** No quantitative published account found for jets. For mixing layers,
+a Galilean-transformed temporal layer matches the spatial one below a velocity-ratio parameter of 0.5 and departs
+above it (arXiv:1509.00603). Co-flow jet sources named: Bradbury & Riley 1967, Everitt & Robins 1978,
+Anderson, LaRue & Libby 1979, Fekete 1970; no spreading numbers could be read.
+
+**Not obtained (full text):** Hunt & Graham 1978; Hunt 1984; Durbin 1991; Rodi, Mansour & Michelassi 1993; Pope 1978;
+Rubel 1985; Wilcox 2008; NASA SP-321; Bradbury & Riley 1967; Everitt & Robins 1978; da Silva & Pereira 2008;
+van Reeuwijk & Holzner 2014; Moser, Rogers & Ewing 1998; Stanley, Sarkar & Mellado 2002; Teixeira & Belcher 2000.
