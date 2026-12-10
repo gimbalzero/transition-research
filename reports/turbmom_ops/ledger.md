@@ -26,3 +26,6 @@ Parent-side costs measured:
 Result 61 phase breakdown (reconstructed): orient 2, target search 3, code 1, rule commit 1, compute 29 + 21 (parallel),
 diagnostic 24 (stopped), write-up 25 (overlapping), idle 19, rework 2; total 62 min, then verification to +27 min.
 Results 62 and 63 were stalled on the shared 5-hour usage limit from 03:43 to 06:30 UTC (about 2.8 h each).
+
+R65 (state-dependent C_mu, screen, negative): about 10 min active (orient 1.5, rule 0.7, code 1.2, compute 0.1,
+write-up 5), pytest 3.4 min in the background, no stalls or rework. Screen-only decisive answer under the stop rule.
