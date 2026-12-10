@@ -69,7 +69,7 @@ def grid(geom, n, ri=None, first=None):
 
 
 def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10, maxit=3000, yp1=0.3, damp="local", form="d5",
-          wmode="r87"):
+          wmode="r87", ynear=False):
     """yp1: first-cell height in wall units of the estimated friction Reynolds number (mode 'bulk':
     the Dean correlation, Re_tau ~ 0.09 (2 Re_b)^0.88, times 1.5 for the faster inner wall).
     damp: 'wall' -> y+ = y u_tau(wall)/nu; 'local' -> y* = y sqrt(|tau|)/nu (the principle's form,
@@ -80,7 +80,12 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
     wmode: 'r87' (default) -> W = int|tau| dA over the wall's region / (tau_w x perimeter) (pipe: R/3 fixed);
            'G' (Result 90, D18) -> W = G x planar width, planar width = int|tau| dr / tau_w over the region and
            G = sigma.geom_factor of the solution's stress on that region (radius r; the zero-stress point added
-           with tau = 0), recomputed every iteration."""
+           with tau = 0), recomputed every iteration.
+           'region' (Result 92, D20) -> one outer length for the whole gap, L_o^2 = 1/2 sum_i T_i^2 over the layers
+           of one-signed stress (split at the zero-stress point), T_i = G_i x int|tau| dr / max|tau| on layer i (G_i as
+           in 'G'; 1 in the planar channel). Pipe: two mirrored layers along a diameter, L_o = T. One layer (zero-stress
+           point at a wall): L_o = T/sqrt(2).
+    ynear: y = distance to the nearest wall instead of to the owning wall (Result 92, reading B). Default False."""
     ck, er = (CK, 1.0) if form == "d5" else (CK7, 2.0)
 
     def length(y, W, yp):
@@ -125,13 +130,19 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
         """Result 90: G x planar width on one region (nodes sr, stress tr, wall stress tw)."""
         from .sigma import geom_factor
         o = np.argsort(sr); sr, tr = sr[o], tr[o]
+        if tw is None:                                               # Result 92: normalise by the layer's max |tau|
+            tw = np.max(np.abs(tr))
         return (geom_factor(sr, tr) if cyl else 1.0) * np.trapezoid(np.abs(tr), sr) / tw
+
+    lay = {}
 
     def geometry(tau, G, Cc):
         """zero-stress point, owner of each node, distance y to its wall, wall stress, width W."""
         if geom == "pipe":
             y = 1 - s; tw = np.full_like(s, abs(tau[-1]))
             Wp = gwidth(s, tau, abs(tau[-1])) if wmode == "G" else 1.0 / 3.0
+            if wmode == "region":                                    # two mirrored layers: sqrt(1/2 (T^2 + T^2)) = T
+                T = gwidth(s, tau, None); Wp = np.sqrt(0.5 * (T**2 + T**2)); lay["T"] = (T, T)
             W = np.full_like(s, Wp)
             return y, tw, W, 0.0
         if cyl:
@@ -146,7 +157,16 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
         if wmode == "G":
             W1 = gwidth(np.append(s[own1], r0), np.append(tau[own1], 0.0), t1)
             W2 = gwidth(np.append(r0, s[~own1]), np.append(0.0, tau[~own1]), t2)
+        if wmode == "region":
+            if s[0] < r0 < s[-1]:                                    # two layers of one-signed stress
+                T1 = gwidth(np.append(s[own1], r0), np.append(tau[own1], 0.0), None)
+                T2 = gwidth(np.append(r0, s[~own1]), np.append(0.0, tau[~own1]), None)
+                W1 = W2 = np.sqrt(0.5 * (T1**2 + T2**2)); lay["T"] = (T1, T2)
+            else:                                                    # one layer over the whole gap
+                W1 = W2 = gwidth(s, tau, None) / np.sqrt(2.0); lay["T"] = (W1 * np.sqrt(2.0),)
         y = np.where(own1, s - s[0], s[-1] - s)
+        if ynear:
+            y = np.minimum(s - s[0], s[-1] - s)
         return y, np.where(own1, t1, t2), np.where(own1, W1, W2), r0
 
     # initial guess: equilibrium k with the laminar-like start
@@ -195,6 +215,8 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
         out["tw"] = (abs(tau[-1]),); out["W"] = (float(W[0]),)
     else:
         out["tw"] = (abs(tau[0]), abs(tau[-1])); out["W"] = (W[0], W[-1])
+    if "T" in lay:
+        out["T"] = lay["T"]
     if mode == "tau":
         out["Ub_plus"] = Ub / np.sqrt(out["tw"][-1]) * (1.0 if geom == "pipe" else 1.0)
     return out

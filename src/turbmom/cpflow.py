@@ -12,6 +12,8 @@ mid-gap in pure Couette flow. y = distance to the owning wall.
 cap per region:  'W'  -> integral(|tau|) / |tau_wall|                         (D7, R87)
                  'ls' -> integral(|tau| s) / integral(s^2), s = |d tau/ds| = |G| (D12): integral(|tau|)/(|G| H)
                  'none' -> no cap.
+                 'region' -> one length for both regions, L_o^2 = 1/2 sum_i T_i^2 over the layers of one-signed stress
+                             (Result 92, D20; see region_length). The split s_sp and y are unchanged.
 Modes: 'G'    given G (vector) and wall velocities; T1 from U(2) = U2.
        'bulk' given bulk velocity (vector) and wall velocities; T1 and G from U(2) = U2 and the bulk.
        'tau'  given T1 and G; U(2) free (wall-unit solves: T1 = 1, nu = 1/Re_tau).
@@ -38,11 +40,36 @@ def _absint(T1, G, a, b, m=4001):
     return float(np.trapezoid(t, x))
 
 
+def region_length(T1, G, rtol=1e-9):
+    """Result 92 (D20): one outer length for the gap, L_o^2 = 1/2 sum_i T_i^2 over the layers of one-signed stress.
+    Layers are separated by zeros of the stress vector tau(s) = T1 - G s strictly inside (0, 2) (min |tau| <= rtol x
+    max |tau|); T_i = int |tau| ds / max |tau| over layer i. No interior zero (one-signed stress, pure Couette,
+    non-collinear skewed stress, zero exactly at a wall): one layer, L_o = T/sqrt(2). Returns (L_o, (T_i, ...))."""
+    T1 = np.atleast_1d(np.asarray(T1, float)); G = np.atleast_1d(np.asarray(G, float))
+    nrm = lambda x: float(np.linalg.norm(T1 - G * x))
+    tmax = max(nrm(0.0), nrm(2.0))
+    if tmax <= 0:
+        return np.inf, ()
+    gg = float(G @ G)
+    bounds = [0.0, 2.0]
+    if gg > 0:
+        s0 = float(T1 @ G) / gg
+        if 0.0 < s0 < 2.0 and nrm(s0) <= rtol * tmax:
+            bounds = [0.0, s0, 2.0]
+    Ts = []
+    for a, b in zip(bounds[:-1], bounds[1:]):
+        Ts.append(_absint(T1, G, a, b) / max(nrm(a), nrm(b)))     # |tau| is convex in s: max at an end of the layer
+    return float(np.sqrt(0.5 * np.sum(np.square(Ts)))), tuple(Ts)
+
+
 def caps(T1, G, cap):
     """split point and cap of each wall's region for the linear stress tau(s) = T1 - G s."""
     T1 = np.atleast_1d(np.asarray(T1, float)); G = np.atleast_1d(np.asarray(G, float))
     t1, t2 = T1, T1 - 2 * G
     ssp = _split(t1, t2)
+    if cap == "region":
+        Lo = region_length(T1, G)[0]
+        return ssp, Lo, Lo
     out = []
     for (a, b, tw) in ((0.0, ssp, np.linalg.norm(t1)), (ssp, 2.0, np.linalg.norm(t2))):
         H = b - a
