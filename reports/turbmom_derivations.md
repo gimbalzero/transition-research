@@ -308,3 +308,40 @@ wall layer of opposite vorticity in the duct but irrotational fluid in the bound
 linear in the duct but concave near a free edge, so a width weighted by stress *gradient* (the momentum sink)
 rather than stress may separate them; (c) Result 82's finding that the boundary-layer length follows the vorticity
 thickness U_e / max outer dU/dy.
+
+## D9. Why the boundary-layer length is half the duct's: it is the shear, not the length (2026-12-10) — DIAGNOSIS; forward test launched (R88)
+
+**Literature first.** Bradshaw, Ferriss & Atwell (1967): shear stress = a1 × energy, with the mean shear then set by
+the energy budget, not by a gradient-diffusion length. Menter's SST model (1994) caps the eddy viscosity so that
+stress ≤ 0.31 k in boundary layers, and switches the cap off in free shear flows because the assumption is held not
+to apply there. So "stress follows energy" at walls is established; what is not in the literature is one length and
+one constant set that covers ducts, boundary layers and free shear together.
+
+**DNS comparison at the same fraction of the width** (channel Re_τ 950/2000 against flat-plate layer Re_τ 975/1270,
+position y/(2W) = 0.3 to 0.5, W = ∫stress dy / wall stress):
+
+| | Channel | Boundary layer |
+|---|---|---|
+| Stress / wall stress | 0.70 – 0.50 | 0.79 – 0.52 |
+| Energy k+ | 2.5–2.7 – 1.8–2.0 | 2.8 – 1.8 |
+| Stress / energy | 0.26–0.28 | 0.28–0.29 |
+| Mean shear × 2W / u_τ | 9.4–9.7 – 6.2 | 13.5–13.9 – 10.3–10.7 |
+| √k / shear, in W | 0.33–0.35 rising to 0.45 | 0.24–0.26, flat out to 0.7 |
+
+Stress and energy agree between the two flows; the shear is 1.4–1.7 times larger in the boundary layer. So the
+"half length" of D8 is not a different eddy size: for the same turbulence the boundary layer carries more shear.
+A rule of the form ν_t = C√k L(y, W) cannot give that, whatever L is, because it fixes shear from stress and energy.
+
+**Reading.** In both flows stress ≈ 0.27 × energy. What sets the shear is then the energy budget: production
+(stress × shear) must cover dissipation plus what the growing layer spends energising newly entrained fluid and
+exporting energy to its edge; a duct has neither (its centre *receives* energy). This is Bradshaw's picture and it is
+consistent with D5/D6 (stress/energy constant to 0.7h). Free shear flows have peak stress/energy 0.29–0.34 (from the
+Result 74 calibration and D2), the same band, so the stress–energy tie is the most widely shared single relation
+found so far (0.22–0.34 over every flow in the repository).
+
+**What this changes.** The candidate rule should carry the energy equation with advection (as the free-shear code
+already does) and be tested forward in a developing boundary layer: either the D7 length works once the energy
+budget is solved (the a-priori D8 comparison used the DNS energy, not the model's), or the eddy viscosity needs
+the stress–energy bound ν_t ≤ a1 k / shear. A quick duct check: a bound at 0.30 never acts in channel, pipe or open
+channel (D7 results unchanged to 0.01 point); a bound set exactly at the log-layer value 0.24 makes the duct solve
+ill-conditioned and is not usable as such. Result 88 runs the boundary-layer test.

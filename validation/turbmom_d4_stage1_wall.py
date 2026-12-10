@@ -33,7 +33,16 @@ def tri(a, b, c, d):
     return x
 
 
-def solve(geom, Re, n=400, cap_nu=None, cap_eps=None, use_cap=True, blend=None, width=None, eps_ratio=1.0):
+def _nut(k, Ln, t, a1lim):
+    """nu_t+ = C sqrt(k) L, optionally limited so that -uv <= a1lim k (D9)."""
+    nut = C * np.sqrt(k) * Ln
+    if a1lim is not None:
+        d = t - a1lim * k
+        nut = np.where(d > 1e-12, np.minimum(nut, a1lim * k / np.maximum(d, 1e-12)), nut)
+    return nut
+
+
+def solve(geom, Re, n=400, cap_nu=None, cap_eps=None, use_cap=True, blend=None, width=None, eps_ratio=1.0, a1lim=None):
     """Returns y+, U+ over the half domain (wall to centre)."""
     h = Re
     if cap_nu is None:
@@ -59,7 +68,7 @@ def solve(geom, Re, n=400, cap_nu=None, cap_eps=None, use_cap=True, blend=None, 
     k = CK * np.maximum(t, 0.05)
     r = (h - y) if geom == "pipe" else np.ones_like(y)          # metric for cylindrical diffusion
     for it in range(4000):
-        nut = C * np.sqrt(k) * Ln
+        nut = _nut(k, Ln, t, a1lim)
         S = t / (1 + nut)
         yf = 0.5 * (y[1:] + y[:-1]); rf = 0.5 * (r[1:] + r[:-1]); nf = 0.5 * (nut[1:] + nut[:-1]) + 1.0
         g = rf * nf / np.diff(y)
@@ -74,7 +83,7 @@ def solve(geom, Re, n=400, cap_nu=None, cap_eps=None, use_cap=True, blend=None, 
         err = np.max(np.abs(kn - k) / (k + 1e-6)); k = 0.5 * k + 0.5 * kn
         if err < 1e-9:
             break
-    nut = C * np.sqrt(k) * Ln; S = t / (1 + nut)
+    nut = _nut(k, Ln, t, a1lim); S = t / (1 + nut)
     Uo = Ui[-1] + np.concatenate([[0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))])
     return np.concatenate([yi, y[1:]]), np.concatenate([Ui, Uo[1:]]), dict(k=k, y=y, nut=nut, S=S, it=it)
 
