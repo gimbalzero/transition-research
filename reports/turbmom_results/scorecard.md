@@ -41,6 +41,12 @@ print(SC.markdown(res))                 # one line per row group; SC.markdown(re
   - Result 52 runs on its own code path: `bl.march` with `r52_beta`, `unify.symmetric`, `unify.mixing_layer` and `walljet.march`. It has no physical-coordinate wake march. Its KKH rows are the principle, by the identity stated in Results 52–54.
   - No solver default is changed.
 
+## Known numerical limits of the current table (audit 2026-12-10)
+
+- The adverse-gradient rows of every model on the `sigma` path (Principle, Results 50, 53, 54, 56, 59, k–ω) are NOT step-converged at `apg_dx = 0.02`. For the principle the error moves by 1 to 5 points when the step is refined to 0.0025 (converged: −7.5% to +1.1% at x 1500–2300, 8/20 within ±5%, not 2/20). Results 52, 60 and 61 use `bl.march`, which is step-converged at 0.02.
+- The mixing-layer rows at n 801/1201 are not grid-converged (Result 60).
+- The table below is kept as published; a re-scored table at converged settings is pending.
+
 ## Current table (full mode)
 
 From `validation/turbmom_scorecard_unified.py` (log and json alongside). Each cell gives the value, or min to max over the group's rows, then rows passed / rows scored.

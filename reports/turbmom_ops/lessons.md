@@ -62,3 +62,6 @@ Each lesson: evidence, then the change made. The parent updates this after every
    soon as its work is merged (finished sessions wake after stalls and re-write their caches); restart at most two
    sessions at once after a usage-limit reset; never more than 2 research + 1 infra children.
 23. If every input of a test is already in committed logs or json (as for R71), the parent screens it in the main session with a short script instead of launching a child: a child costs about $2-5 even when the compute takes seconds.
+24. A shared harness is not a convergence guarantee. The scorecard's `full` adverse-gradient march (dx 0.02) was 1-5 points from its step limit for a year of results (audit 2026-12-10). Any number taken from a harness needs its own two-resolution check, and a new harness row needs a committed convergence study before it is used to rank rules.
+25. Two implementations of one law must be reconciled before either is quoted: `bl.march` and `sigma.march` differ by 2-4 points on the APG layers through their stress definitions. Check which code path a headline number comes from.
+26. Mark calibration rows as fits in every table, and note when a design choice was made after looking at a "held-out" flow.
