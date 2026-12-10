@@ -1,0 +1,34 @@
+APG rows at dx 0.005 done (15 s)
+APG rows at dx 0.0025 done (43 s)
+
+C_f error % (sigma path; LES +-5%). Columns per model: dx 0.005, dx 0.0025, pass (both within 5% and pair within 2%)
+  apg:b1n:600      | principle  -15.47  -15.43 N | r73   -3.49   -3.46 Y | r81   -5.20   -5.18 N
+  apg:b1n:1500     | principle   -7.73   -7.59 N | r73   -4.01   -3.91 Y | r81   -2.37   -2.24 Y
+  apg:b1n:1800     | principle   -6.22   -6.09 N | r73   -3.16   -3.07 Y | r81   -2.03   -1.92 Y
+  apg:b1n:2100     | principle   -5.59   -5.47 N | r73   -3.34   -3.26 Y | r81   -2.35   -2.24 Y
+  apg:b1n:2300     | principle   -4.97   -4.86 Y | r73   -3.55   -3.45 Y | r81   -2.30   -2.20 Y
+  apg:b2n:600      | principle  -18.05  -18.04 N | r73   -1.44   -1.29 Y | r81   -5.12   -5.09 N
+  apg:b2n:1500     | principle   -6.27   -6.13 N | r73   +0.16   +0.35 Y | r81   +3.34   +3.47 Y
+  apg:b2n:1800     | principle   -5.36   -5.22 N | r73   -0.02   +0.21 Y | r81   +2.41   +2.56 Y
+  apg:b2n:2100     | principle   -5.40   -5.22 N | r73   -1.55   -1.41 Y | r81   +0.81   +0.99 Y
+  apg:b2n:2300     | principle   -4.38   -4.21 Y | r73   -3.83   -3.60 Y | r81   +0.42   +0.60 Y
+  apg:m13n:600     | principle  -17.50  -17.46 N | r73   -1.69   -1.60 Y | r81   -3.12   -3.08 Y
+  apg:m13n:1500    | principle   -7.14   -6.99 N | r73   -3.18   -3.02 Y | r81   -1.23   -1.09 Y
+  apg:m13n:1800    | principle   -6.88   -6.73 N | r73   -4.00   -3.86 Y | r81   -2.54   -2.38 Y
+  apg:m13n:2100    | principle   -6.18   -6.02 N | r73   -4.15   -3.97 Y | r81   -2.92   -2.48 Y
+  apg:m13n:2300    | principle   -6.89   -6.74 N | r73   -5.49   -5.45 N | r81   -4.06   -3.95 Y
+  apg:m16n:600     | principle  -19.87  -19.70 N | r73   +1.18   +1.36 Y | r81   -3.05   -2.93 Y
+  apg:m16n:1500    | principle   -4.78   -4.46 Y | r73   +2.24   +2.54 Y | r81   +5.93   +6.23 N
+  apg:m16n:1800    | principle   -4.70   -4.46 Y | r73   +0.62   +0.92 Y | r81   +3.51   +3.73 Y
+  apg:m16n:2100    | principle   -5.06   -4.78 N | r73   -2.59   -2.32 Y | r81   +1.08   +1.33 Y
+  apg:m16n:2300    | principle   -6.07   -5.60 N | r73   -5.74   -5.75 N | r81   -1.57   -1.03 Y
+  apg:m18n:600     | principle  -19.43  -19.22 N | r73   +2.11   +2.12 Y | r81   -3.31   -3.16 Y
+  apg:m18n:1500    | principle   -0.99   -0.53 Y | r73  +12.01  +12.46 N | r81  +15.02  +15.45 N
+  apg:m18n:1800    | principle   +0.07   +0.52 Y | r73   +7.02   +7.49 N | r81  +12.65  +13.08 N
+  apg:m18n:2100    | principle   +0.51   +0.94 Y | r73   +4.22   +4.61 Y | r81  +10.03  +10.38 N
+  apg:m18n:2300    | principle   -5.89   -5.57 N | r73   -7.01   -6.56 N | r81   +0.57   +0.90 Y
+
+x 1500-2300 rows passing (20): principle 7/20, r73 15/20, r81 16/20
+rows where R81 |err| exceeds the principle's by > 2 points (dx 0.0025): ['apg:m18n:1500 (-0.53 -> +15.45)', 'apg:m18n:1800 (+0.52 -> +13.08)', 'apg:m18n:2100 (+0.94 -> +10.38)']
+DECISIVE (i): FAIL (need >= 16/20 and no row worse than the principle by > 2 points)
+elapsed 43 s
