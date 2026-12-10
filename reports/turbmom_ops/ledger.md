@@ -29,3 +29,7 @@ Results 62 and 63 were stalled on the shared 5-hour usage limit from 03:43 to 06
 
 R65 (state-dependent C_mu, screen, negative): about 10 min active (orient 1.5, rule 0.7, code 1.2, compute 0.1,
 write-up 5), pytest 3.4 min in the background, no stalls or rework. Screen-only decisive answer under the stop rule.
+
+R66 (v'^2 as the missing state, data-first, negative): about 10 min wall (orient+rule 3, compute+convergence 2,
+write-up+verify 5), pytest 4.3 min in the background, no stalls. Suggested: a shared data-profiles loader
+(R64-R66 each rewrote parts) and parabolic location of flat maxima by default.
