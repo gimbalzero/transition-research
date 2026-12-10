@@ -24,7 +24,7 @@ description: For the parent (orchestrating) session - launching research child s
   that is idle but unfinished with `send_message` ("usage limit reset: continue").
 
 ## Merge (owner policy: merge first, verify in the background)
-1. `git fetch origin <branch> && git merge --no-edit FETCH_HEAD`. If the plan index conflicts, keep every line,
+1. First `git fetch origin main && git checkout -B main origin/main` (local main can be stale). Then `git fetch origin <branch> && git merge --no-edit FETCH_HEAD`. If the plan index conflicts, keep every line,
    sorted by result number.
 2. Add the child's "Index line" to `reports/Turbulent momentum transport plan.md`.
 3. Push the branch and `git push origin HEAD:main`.
