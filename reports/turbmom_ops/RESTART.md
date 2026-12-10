@@ -326,3 +326,9 @@ and APG boundary layers. A decisive criterion for any new candidate must include
 `orchestration.md#judge`). The natural suite: jets + plane wake + co-flow mixing layer + plane Couette + wall jet,
 with one constant set. Result 97's jets alone do not count. D31's stress bound screened negative (plane jet leaves
 its band). Next free result number: 98.
+
+**2026-12-10 23:45 UTC.** Result 97 replay PASS (verification row added). Codex item 3 merged as D32: true
+boundary-layer dissipation gives Λ_max ≈ 0.52 δ ≈ 0.83 W; D27's blocking form holds to y/δ 0.3 and over-predicts
+by 15–21% at 0.6–0.8; D31's combination drifts with Re and sits 15–30% below the free layers. Next: pipe and Couette
+budgets (Codex), and a one-form outer cap that gives the channel's 0.61–0.71 h and the boundary layer's 0.52 δ,
+with a decisive suite that includes rows k-ω fails. Next free result number: 98.

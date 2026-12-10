@@ -1455,3 +1455,30 @@ band 0.100–0.110). The bound is not inactive where P ≤ ε as claimed above: 
 away from the stress peak (maximum 0.31 in the wake, 0.315 in the plane jet), and capping it there slows every
 layer. The mixing layer, already slow (0.0137), would slow further. Candidate K3 as outlined in D31 is dropped
 before reservation. The observation uv² ≈ 0.11 √k T ε at the stress peak stands as a data regularity only.
+
+## D32. D27 and D31 against true boundary-layer dissipation (Codex queue item 3, merged)
+
+Data and reduction: `data/wall_budget_dns/` (Schlatter–Örlü Re_θ 670–4060, Sillero et al. Re_θ 4000 and 6500;
+published dissipation, reduction fixed before reading), `validation/turbmom_wall_budget_dns.py` (+ `.log`,
+replayed OK). Pipe, Couette and open channel remain blocked on paired budgets.
+
+1. **D27's blocking form B = ½(2.86 y/Λ)^(1/3)** holds within 5% for y/δ ≤ 0.3 at Re_τ ≥ 1200 (ratio 0.98–1.15 at
+   0.1, 0.99–1.02 at 0.3) and over-predicts B by 15–21% at y/δ 0.6–0.8 (ratio 0.78–0.85). The channel showed the same
+   sign at y/h 0.8–0.9 (8–16% low). So D27 is a log-and-lower-wake statement; the outer boundary layer transports
+   less per unit dissipation length than it predicts. At low Re (Re_τ < 500) it fails near the wall (ratio 0.2–0.6
+   at y/δ 0.05–0.1), as expected from viscous effects.
+2. **Λ in the boundary layer** peaks at 0.51–0.53 δ near y/δ 0.6 and falls to 0.38 δ at 0.9. D7's duct form gives
+   1.1 δ there and D23's 0.6 δ: the boundary layer's true dissipation length is closer to D23 (equal lengths) and
+   below both in the outer part. With the stress width W = 0.61–0.63 δ, Λ_max ≈ 0.83 W, consistent with Result 97's
+   a-priori boundary-layer cap (0.78–1.0 T).
+3. **D31's combination τ²/(√k W ε)** peaks at 0.073–0.105 (times C_D: 0.061–0.088) near y/δ 0.5–0.6 and falls with
+   Re (0.105 at Re_τ 250 to 0.073 at Re_τ 1990). The plane free layers gave 0.081–0.105 in the C_D-weighted form.
+   The boundary layer is therefore 15–30% lower at high Re and still drifting: D31 is not a wall-and-free-shear
+   invariant on this evidence (and its free-shear form was already screened negative as a stress bound).
+4. P/ε exceeds 1 across y/δ 0.3–0.7 in every case (1.03–1.20), so the outer boundary layer imports no energy by
+   transport on average there; it exports it outward to y/δ > 0.8 (P/ε 0.55–0.77).
+
+Consequence: the outer-length question (D22–D26, Result 97 Part B) now has a measured answer for the boundary
+layer: Λ ≈ 0.52 δ ≈ 0.83 W at its maximum. A candidate for the outer cap must reproduce this and the channel's
+0.61–0.71 h (D27) with one form. Next: ask Codex for the same table in the pipe (Pirozzoli or El Khoury budgets)
+and Couette, which are the rows k-ω fails.
