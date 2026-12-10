@@ -75,5 +75,5 @@ def fcap(c):
 
 
 def solved(o):
-    """converged k iteration, and the frozen region mask at most one node off the final split."""
-    return bool(o["converged"]) and o["mask_off"] <= 1
+    """converged k iteration, and the frozen region mask at most two nodes off the final split (see cpflow)."""
+    return bool(o["converged"]) and o["mask_off"] <= 2

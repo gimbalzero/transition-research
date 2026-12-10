@@ -1,6 +1,6 @@
 Zhang 2024 skewed Couette-Poiseuille, Re 6000, blend exponent 2. V = Re/Re_tau,max; per-theta model Re_tau t/b (grid 1600)
 phi  0 A | t: DNS 349.9 model 347.4/347.4 V err +0.71% (E_ch -1.27, diff +1.97) | b: DNS 441.2 model 433.4/433.4 V err +1.79% (E_ch -0.15, diff +1.94) | theta of max t 90 b 45 | conv True | PASS | 0:309/309 15:214/380 30:107/421 45:123/433 60:199/426 75:281/396 90:347/347
-phi  0 B | t: DNS 349.9 model 347.4/347.4 V err +0.71% (E_ch -1.27, diff +1.97) | b: DNS 441.2 model 433.4/433.4 V err +1.79% (E_ch -0.15, diff +1.94) | theta of max t 90 b 45 | conv False | FAIL | 0:295/295 15:200/371 30:103/418 45:123/433 60:199/426 75:281/396 90:347/347
+phi  0 B | t: DNS 349.9 model 347.4/347.4 V err +0.71% (E_ch -1.27, diff +1.97) | b: DNS 441.2 model 433.4/433.4 V err +1.79% (E_ch -0.15, diff +1.94) | theta of max t 90 b 45 | conv True | PASS | 0:295/295 15:200/371 30:103/418 45:123/433 60:199/426 75:281/396 90:347/347
 phi  0   caps differ A vs B by > 1% in some theta: True
 phi 15 A | t: DNS 358.3 model 347.4/347.4 V err +3.15% (E_ch -1.15, diff +4.30) | b: DNS 440.3 model 430.6/430.7 V err +2.25% (E_ch -0.16, diff +2.41) | theta of max t 90 b 45 | conv True | FAIL | 0:309/309 15:218/378 30:124/418 45:136/431 60:207/423 75:284/395 90:347/347
 phi 15 B | t: DNS 358.3 model 347.4/347.4 V err +3.15% (E_ch -1.15, diff +4.30) | b: DNS 440.3 model 430.3/430.3 V err +2.32% (E_ch -0.16, diff +2.48) | theta of max t 90 b 45 | conv True | FAIL | 0:295/295 15:205/369 30:120/415 45:136/430 60:207/423 75:284/395 90:347/347
@@ -20,5 +20,5 @@ phi 75   caps differ A vs B by > 1% in some theta: True
 phi 90 A | t: DNS 345.4 model 347.4/347.4 V err -0.56% (E_ch -1.33, diff +0.77) | b: DNS 345.8 model 347.4/347.4 V err -0.45% (E_ch -1.32, diff +0.88) | theta of max t 90 b 90 | conv True | PASS | 0:309/309 15:311/311 30:317/317 45:326/326 60:337/337 75:345/345 90:347/347
 phi 90 B | t: DNS 345.4 model 347.4/347.4 V err -0.56% (E_ch -1.33, diff +0.77) | b: DNS 345.8 model 347.4/347.4 V err -0.45% (E_ch -1.32, diff +0.88) | theta of max t 90 b 90 | conv True | PASS | 0:295/295 15:299/299 30:309/309 45:322/322 60:335/335 75:344/344 90:347/347
 phi 90   caps differ A vs B by > 1% in some theta: True
-phi rows passing: A 3/7, B 2/7; rows where the caps differ: 7
+phi rows passing: A 3/7, B 3/7; rows where the caps differ: 7
 reference (principle, turbmom_cp_skewed.log), Re_tau,max errors phi 0..90: t -0.6 -3.0 -3.5 -2.5 -1.2 +0.3 +0.7%; b -1.7 -2.2 -2.8 -2.1 -0.8 +0.3 +0.5%

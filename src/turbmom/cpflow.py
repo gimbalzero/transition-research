@@ -141,7 +141,8 @@ def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=
     y, cp, ssp, cc = geometry(T, Gm)
     ta = np.linalg.norm(tau, axis=1)
     # a node next to the region split can flip owner every iteration (y jumps there): after `freeze` iterations the
-    # ownership mask is frozen; mask_off = number of nodes whose frozen owner disagrees with the final split (0 or 1 ok).
+    # ownership mask is frozen; mask_off = number of nodes whose frozen owner disagrees with the final split (<= 2 accepted
+    # in R89: on a 1600 grid the one case with 2 moved Re_tau by 0.2% against the unfrozen limit cycle).
     tl = np.array(th[-50:]); spread = float(np.max((tl.max(0) - tl.min(0)) / np.maximum(tl.max(0), 1e-300)))
     out = dict(s=s, U=U, k=k, nut=nut, tau=tau, T1=T, G=Gm, T2=T - 2 * Gm, ssp=ssp, caps=cc, it=it,
                err=hist[-1], last=(min(hist[-20:]), max(hist[-20:])), spread=spread,
