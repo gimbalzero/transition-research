@@ -1,0 +1,98 @@
+Result 83: shape-free transport measures (A) and convected-frame growth (B); rule committed f07fd8f
+Resolution: n 400 vs 800, worst relative change 0.13% (limit 2%): CONVERGED
+Mehta k uses w'^2 = c v'^2 with c = 0.954 (Bell & Mehta SHL01 far stations, int w'^2 / int v'^2)
+Mehta erf column check, max |erf col - 0.5(1+erf(zeta))| per case: r0.5 9.2e-06, r0.6 6.4e-06, r0.7 8.8e-06, r0.8 9.8e-06, r0.9 7.9e-06
+
+== Part A: measures (n 800). One shear layer per integral; dU = 1 ==
+flow                                   M1     M2     M3      T1      T2  uv_max  k_max   q_uv   W_uv k_end/kmax M1@0.05 R71 Lnu
+temporal jet vRH2014               0.0784 0.1109 0.1254  0.0281  0.0398  0.0398 0.1287 0.3174  1.075      0.004           0.142
+temporal jet Cimarelli2021         0.0776 0.1033 0.1178  0.0276  0.0368  0.0368 0.1268 0.3123  1.264      0.001           0.151
+plane wake MRE unforced            0.0846 0.1080 0.1283  0.0242  0.0309  0.0309 0.0818 0.2410  1.398      0.018           0.172
+plane wake MRE weakly forced       0.0944 0.1213 0.1485  0.0421  0.0541  0.0541 0.1988 0.3642  1.398      0.040           0.207
+plane wake W&M                     0.0932 0.1228 0.1443  0.0332  0.0438  0.0438 0.1271 0.3034  1.398      0.028           0.189
+spatial plane jet G&W              0.0605 0.0805 0.0880  0.0176  0.0234  0.0234 0.0846 0.2660  1.192      0.276           0.116
+temporal ML R&M TBL                0.0462 0.0582 0.0701  0.0079  0.0099  0.0099 0.0289 0.1412  4.422      0.003             nan
+temporal ML R&M FTBL               0.0452 0.0595 0.0709  0.0075  0.0099  0.0099 0.0276 0.1396  4.422      0.005             nan
+temporal ML R&M GTBL               0.0414 0.0621 0.0726  0.0080  0.0120  0.0120 0.0375 0.1655  4.422      0.067             nan
+spatial ML Bell&Mehta              0.0502 0.0637 0.0761  0.0095  0.0120  0.0120 0.0355 0.1576  1.646      0.026           0.130
+spatial ML Mehta r0.5              0.0464 0.0616 0.0720  0.0087  0.0115  0.0115 0.0348 0.1597  1.614      0.000             nan
+spatial ML Mehta r0.6              0.0472 0.0648 0.0755  0.0088  0.0120  0.0120 0.0345 0.1593  1.606      0.001             nan
+spatial ML Mehta r0.7              0.0495 0.0685 0.0796  0.0095  0.0132  0.0132 0.0372 0.1659  1.611      0.003             nan
+spatial ML Mehta r0.8              0.0517 0.0716 0.0830  0.0107  0.0149  0.0149 0.0432 0.1794  1.571      0.005             nan
+spatial ML Mehta r0.9              0.0570 0.0874 0.1013  0.0160  0.0246  0.0246 0.0789 0.2425  1.907      0.012             nan
+plane wake repo (R64 shape A)      0.0993 0.1148 0.1505  0.0379  0.0438  0.0438 0.1455 0.2910  1.400      0.000             nan
+round jet HCG                      0.0524 0.0709 0.0844  0.0154  0.0209  0.0209 0.0867 0.2473  1.266      0.024             nan
+round jet HCG (r dr weighted)      0.0522 0.0709 0.0952     nan  0.0209  0.0209 0.0867 0.2192    nan      0.024             nan
+round wake disk                    0.2103 0.2982 0.3293  0.2587  0.3668  0.3668 1.5125 1.1138  1.004      0.000             nan
+round wake DNS                     0.1513 0.2145 0.2369  0.1019  0.1445  0.1445 0.4538 0.6100  1.004      0.000             nan
+M1 with the k >= 0.05 k_max mask (sensitivity, not used):
+  temporal jet vRH2014               M1@0.05 0.0776 (-1.0%)
+  temporal jet Cimarelli2021         M1@0.05 0.0755 (-2.7%)
+  plane wake MRE unforced            M1@0.05 0.0827 (-2.2%)
+  plane wake MRE weakly forced       M1@0.05 0.0896 (-5.0%)
+  plane wake W&M                     M1@0.05 0.0908 (-2.5%)
+  spatial plane jet G&W              M1@0.05 0.0605 (+0.0%)
+  temporal ML R&M TBL                M1@0.05 0.0452 (-2.1%)
+  temporal ML R&M GTBL               M1@0.05 0.0404 (-2.6%)
+  spatial ML Bell&Mehta              M1@0.05 0.0479 (-4.6%)
+  spatial ML Mehta r0.6              M1@0.05 0.0443 (-6.0%)
+
+== Part A: spread over the planar pass set (max/min; limit 1.15) ==
+M1: spread 2.28  (max plane wake MRE weakly forced 0.0944; min temporal ML R&M GTBL 0.0414)  no collapse
+   class ranges: temporal jets 0.0776-0.0784; plane wakes 0.0846-0.0944; spatial jet 0.0605-0.0605; temporal ML 0.0414-0.0462; spatial ML 0.0464-0.0502
+M2: spread 2.11  (max plane wake W&M 0.1228; min temporal ML R&M TBL 0.0582)  no collapse
+   class ranges: temporal jets 0.1033-0.1109; plane wakes 0.1080-0.1228; spatial jet 0.0805-0.0805; temporal ML 0.0582-0.0621; spatial ML 0.0616-0.0685
+M3: spread 2.12  (max plane wake MRE weakly forced 0.1485; min temporal ML R&M TBL 0.0701)  no collapse
+   class ranges: temporal jets 0.1178-0.1254; plane wakes 0.1283-0.1485; spatial jet 0.0880-0.0880; temporal ML 0.0701-0.0726; spatial ML 0.0720-0.0796
+Reference: R71 L_nu/half-width spread 1.63x (mean half-width), R71 amendment 1 best 1.46x (stress width)
+
+== Part A: sensitivity guard (Ti forced/unforced vs S ratio within 15%) and within-class Mi ratios ==
+plane wake MRE: T1 forced/unforced 1.739 vs S ratio 1.750 (-0.6%) PASS
+plane wake MRE: T2 forced/unforced 1.750 vs S ratio 1.750 (+0.0%) PASS
+plane wake MRE: M forced/unforced ratios M1 1.116, M2 1.123, M3 1.158  (R71 L_nu/width within-class spread: wake 1.14, ML 1.08)
+mixing layer R&M: T1 forced/unforced 1.021 vs S ratio 1.214 (-15.9%) FAIL
+mixing layer R&M: T2 forced/unforced 1.214 vs S ratio 1.214 (-0.0%) PASS
+mixing layer R&M: M forced/unforced ratios M1 0.897, M2 1.067, M3 1.036  (R71 L_nu/width within-class spread: wake 1.14, ML 1.08)
+M1: collapse no (2.28); guard FAIL
+M2: collapse no (2.11); guard PASS
+M3: collapse no (2.12); guard PASS
+DECISIVE (Part A): FAIL
+
+== Post hoc (declared after the decisive answer; diagnostic only): class-mean ratios ==
+plane wakes / temporal jets    M1 1.164  M2 1.096  M3 1.154  T2 1.121  L_nu/half-width (R71/R79) 1.292
+temporal jets / spatial jet    M1 1.289  M2 1.331  M3 1.382  T2 1.637  L_nu/half-width (R71/R79) 1.263
+plane wakes / spatial ML       M1 1.878  M2 1.816  M3 1.852  T2 3.524  L_nu/half-width (R71/R79) 1.456
+spatial ML / temporal ML       M1 1.091  M2 1.078  M3 1.065  T2 1.149
+spatial jet / spatial ML       M1 1.252  M2 1.245  M3 1.160  T2 1.921  L_nu/half-width (R71/R79) 0.892
+
+== Part A, reported only: Mehta r 0.8/0.9, round flows, R64 shape-A wake row ==
+spatial ML Mehta r0.8              M1 0.0517  M2 0.0716  M3 0.0830
+spatial ML Mehta r0.9              M1 0.0570  M2 0.0874  M3 0.1013
+plane wake repo (R64 shape A)      M1 0.0993  M2 0.1148  M3 0.1505
+round jet HCG                      M1 0.0524  M2 0.0709  M3 0.0844
+round jet HCG (r dr weighted)      M1 0.0522  M2 0.0709  M3 0.0952
+round wake disk                    M1 0.2103  M2 0.2982  M3 0.3293
+round wake DNS                     M1 0.1513  M2 0.2145  M3 0.2369
+round flows M1 spread 4.02; with the planar pass set 5.08
+round flows M2 spread 4.21; with the planar pass set 5.12
+round flows M3 spread 3.90; with the planar pass set 4.70
+
+== Part B: convected-frame growth G = (U_conv/dU) d(width)/dx ==
+Still-air plane jet G&W: U_conv/U_c = 0.8314; db/dx 0.100 -> G = 0.0831 (0.110 -> 0.0915); temporal jet 0.0713: +16.7% (+28.4%) B-jet FAIL
+  (frame without the weighting, U_conv = U_c: G = 0.100, +40.4%)
+case                                 Uconv/dU (1+r)/2(1-r) dm/delta ddelta/dx   paper slope/lam       G G paper vs 0.014
+ML Mehta r0.5                          1.5109       1.5000   0.3756   0.03182 0.03182    0.0955  0.0181  0.0181   +29.0%
+ML Mehta r0.6                          2.0028       2.0000   0.3797   0.02347 0.02347    0.0939  0.0178  0.0178   +27.5%
+ML Mehta r0.7                          2.8439       2.8333   0.3778   0.01683 0.01683    0.0954  0.0181  0.0181   +29.2%
+ML Mehta r0.8                          4.5013       4.5000   0.3814   0.01236 0.01236    0.1112  0.0212  0.0212   +51.6%
+ML Mehta r0.9                          9.5458       9.5000   0.3669   0.00732 0.00732    0.1390  0.0256  0.0256   +83.0%
+ML Bell&Mehta (R&M quote)            G 0.0160  vs 0.014: +14.3%
+ML single stream L&L (R&M README)    G 0.0169  vs 0.014: +20.5%
+ML single stream W&F (R&M README)    G 0.0204  vs 0.014: +45.8%
+ML temporal R&M GTBL (forced)        G 0.0170  vs 0.014: +21.4%
+B-ML (each self-similar spatial layer within 15% of 0.014): Mehta r0.5 FAIL, Mehta r0.6 FAIL, Mehta r0.7 FAIL, Bell&Mehta PASS, single stream L&L FAIL, single stream W&F FAIL
+B-family: Mehta r 0.5-0.7 spread 1.014 (limit 1.15): PASS; family mean 0.0180
+  r 0.8: G/mean 1.179 DEPARTS (>15%)
+  r 0.9: G/mean 1.424 DEPARTS (>15%)
+  family mean vs temporal R&M TBL 0.014: +28.6%; vs forced GTBL 0.017: +5.9%
+  single-stream (r=0) vs family mean: L&L -6.2%, W&F +13.4%
