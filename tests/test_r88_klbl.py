@@ -37,3 +37,30 @@ def test_width_of_linear_stress():
     y = np.linspace(0, 1, 2001)
     u = y - 0.5 * y**2                       # stress 1 - y (nu_t = 0): W = 1/2
     assert abs(klbl.width(y, u, np.zeros_like(y)) - 0.5) < 1e-3
+
+
+def test_r94_wall_option_default_bit_identical():
+    """Result 94: wall='patch' (default) is the Result 88 code path, bit for bit."""
+    y, u, k = _state()
+    for const in (None, dict(eps_cap=1.0)):
+        r0 = klbl.march(u, k, y, None, x_end=2.0e4, dx_frac=0.05, const=const)
+        r1 = klbl.march(u, k, y, None, x_end=2.0e4, dx_frac=0.05, const=const, wall="patch")
+        assert np.array_equal(r0["cf"], r1["cf"]) and np.array_equal(r0["final"]["k"], r1["final"]["k"])
+
+
+def test_r94_developed_limit_equals_klwidth_channel():
+    """Treatment (W) in klbl, fully developed channel limit, against klwidth form d7 (to-wall, y* damping)."""
+    from turbmom import klwidth as K
+    with np.errstate(all="ignore"):
+        for ec in (None, 1.0):
+            a = K.solve("channel", 550.0, "tau", n=1600, form="d7", nexp=2.0, eps_cap=ec)["Ub_plus"]
+            b = klbl.developed(550.0, n=800, const=dict(eps_cap=ec))["Ub_plus"]
+            assert abs(b / a - 1) < 2e-4
+
+
+def test_r94_wall_option_marches():
+    y, u, k = _state()
+    with np.errstate(all="ignore"):
+        r = klbl.march(u, k, y, None, x_end=2.0e4, dx_frac=0.05, wall="klwidth")
+    assert np.all(np.isfinite(r["cf"])) and np.all(r["cf"] > 0)
+    assert r["final"]["k"][0] < 1e-9                     # k = 0 at the wall (no k+ tau patch)
