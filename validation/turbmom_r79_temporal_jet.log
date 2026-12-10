@@ -1,0 +1,43 @@
+Result 79: temporal plane jets vs plane wakes (rule committed in R79.md, e73dc80)
+Resolution: n 400 vs 800, worst relative change 0.16% (limit 2%): CONVERGED; including the PCHIP-U sensitivity rows (np.gradient of digitised U): 2.53%
+
+== Digitisation check: G&W symbols in vRH fig. 4e vs our SHL31 sqrt(k)/U_c ==
+  y/b 0.60  vRH-overlay 0.284  SHL31 0.291  diff -2.3%
+  y/b 1.22  vRH-overlay 0.257  SHL31 0.251  diff +2.5%
+  y/b 1.43  vRH-overlay 0.227  SHL31 0.219  diff +3.5%
+  y/b 1.80  vRH-overlay 0.156  SHL31 0.153  diff +2.1%
+  y/b 1.99  vRH-overlay 0.120  SHL31 0.153  diff -21.4%
+  y/b 2.19  vRH-overlay 0.088  SHL31 0.153  diff -42.4%
+  y/b 2.60  vRH-overlay 0.044  SHL31 0.153  diff -71.2%
+  worst k difference (y/b <= 1.5): 7.1% (limit 15%): PASS
+  da Silva & Pereira 2008 temporal DNS symbols, sqrt(k)/U_c: 0.27:0.271, 1.04:0.268, 1.69:0.173, 2.13:0.087, 2.79:0.028
+
+== State table (n 800). L_nu/width = median nu_t/sqrt(k) over -uv >= 0.15 max, / mean half-width ==
+flow                                        L_nu/w      S  uv_pk   k_pk k0/kpk k_half      B    phi
+temporal jet vRH2014 (U fit)                 0.142  0.072 0.0398 0.1287  0.856  1.386    nan    nan
+temporal jet vRH2014 (U pchip)               0.146  0.074 0.0398 0.1287  0.856  1.386    nan    nan
+temporal jet Cimarelli2021                   0.151  0.071 0.0368 0.1268  0.844  1.476  0.439  0.596
+plane wake MRE unforced (temporal)           0.172  0.060 0.0309 0.0818  0.727  1.506  0.680  0.534
+plane wake MRE weakly forced (temporal)      0.207  0.105 0.0541 0.1988  0.878  1.385  0.294  0.922
+plane wake W&M (spatial)                     0.189  0.085 0.0438 0.1271  0.893  1.536  0.477  0.669
+plane wake repo (R64 shape A)                0.189  0.085 0.0438 0.1455  0.700  1.323    nan    nan
+spatial jet G&W (SHL31)                      0.116    nan 0.0234 0.0846  0.898  1.512  0.554  0.431
+(S: temporal (1/u_c) db/dt from the least-squares fit of -uv/u_c^2 = S eta f; wakes: the case's S)
+
+== Momentum checks for the temporal jets ==
+temporal jet vRH2014 (U fit): S_mom 0.0715; L_nu with uv = S_mom eta f: 0.150 (digitised uv: 0.142, diff +5.1%)
+temporal jet vRH2014 (U pchip): S_mom 0.0741; L_nu with uv = S_mom eta f: 0.184 (digitised uv: 0.146, diff +25.9%)
+temporal jet Cimarelli2021: S_mom 0.0711; L_nu with uv = S_mom eta f: 0.150 (digitised uv: 0.151, diff -0.6%)
+vRH: quartic-Gaussian U fit c = +0.1456; b^2 slope (t/t* >= 150) 0.1860 b0^2/t*; S from b(t) = 0.0937 if int u dy = 2 q0, 0.1873 if int u dy = q0
+  digitised-uv S vs b(t) S (2 q0 reading): +31.0%
+  committed fallback (uv = S_b(t) eta f): L_nu/width 0.196 (2 q0 reading), 0.392 (q0 reading)
+Cimarelli: b* = 72.2, U_c* = 13.45; S from fig. 2 (dh/dt / U_cl, t = 120) 0.0732; S_mom 0.0711 (-2.8%)
+
+== Decisive criterion (committed) ==
+(a) band 0.161-0.217; (b) band 0.099-0.133
+  temporal jet vRH2014 (U fit): L_nu/width 0.142 = 0.75 x plane wake, 1.23 x spatial jet -> undecided
+  temporal jet Cimarelli2021: L_nu/width 0.151 = 0.80 x plane wake, 1.30 x spatial jet -> undecided
+DECISIVE: undecided
+  sensitivity: vRH with PCHIP U instead of the fit: 0.146
+Plane-wake scatter (MRE unforced, weakly forced, W&M): 0.172-0.207, 1.20x (threshold 1.3x): within 1.3x
+Temporal jets + plane wakes together: 0.142-0.207 (1.45x); spatial jet 0.116
