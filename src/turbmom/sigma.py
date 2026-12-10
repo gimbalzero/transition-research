@@ -1030,7 +1030,7 @@ def _shoot_f(kind, S, xi, N):
 
 def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3000, tol=1e-7,
                relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20,
-               engulf=False, fe=None, lam=None):
+               engulf=False, fe=None, lam=None, kl=None):
     """Self-similar plane_jet / round_jet / plane_wake.  closure 'principle' (local equilibrium,
     Result 18), 'sigma' (the rule; advect=False drops advection, a diagnostic) or 'komega'
     (Wilcox 2006; free-stream K, W in similarity units).  Returns S (= dy_1/2/dx for jets,
@@ -1141,6 +1141,34 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
                 Lc = l_step(xi, Sig, Lc, lw, alpha, 1.0 / dt + np.maximum(linl, 0.0), 0.0,
                             Lc / dt - np.minimum(linl, 0.0) * Lc, wv, "free", "zero", eng)
             Nn = Lc * np.sqrt(Sig)
+        elif closure == "kl":
+            # Result 74: nu_t = C sqrt(k) W, eps = C_D k^1.5/W, W = the solution's stress-weighted width
+            # int_0^inf |tau| dxi / max|tau| (one-sided; R60/R71 amendment (c)); k transported with gradient
+            # diffusion nu_t/sk.  kl = dict(C, CD, sk, q): q (optional) fixes sqrt(max K) (the inlet
+            # intensity ratio as an input; the k equation then sets only the shape of K).
+            Ck, CDk, sk = kl["C"], kl["CD"], kl.get("sk", 1.0)
+            qk = kl.get("q")
+            Wd = float(np.trapezoid(np.abs(w), xi)) / max(float(np.max(np.abs(w))), 1e-300)
+            if K is None:
+                K = np.maximum((Lam * fp) ** 2 / 0.3, Kinf)
+                if qk is not None:
+                    K = np.maximum(K * qk**2 / K.max(), Kinf)
+            ek = _EXP[kind]["sig"]
+            cw, ce = upwind(-S * b, xi)
+            for _ in range(inner):
+                rk = np.sqrt(K)
+                Nk = Ck * rk * Wd
+                dt = 0.5 / (CDk * float(rk.max()) / Wd + float(np.max(np.abs(fp))) + S * 3.0 + 1e-12)
+                lk = S * ek * a
+                aw, ae = diff_coeffs(xi, m, Nk / sk)
+                di = 1 / dt + np.maximum(lk, 0) + aw + ae + cw + ce + CDk * rk / Wd
+                lo_ = -(aw + cw); up_ = -(ae + ce)
+                rhs = K / dt - np.minimum(lk, 0) * K + Nk * fp**2
+                di[-1], lo_[-1], rhs[-1] = 1.0, 0.0, Kinf
+                K = np.maximum(tri(lo_, di, up_, rhs), Kinf)
+                if qk is not None:
+                    K = np.maximum(K * qk**2 / K.max(), Kinf)
+            Nn = Ck * np.sqrt(K) * Wd
         elif closure == "sa":
             # Result 62: SA, nu~ = U_s y_1/2 Nt (f_v1 = 1, nu = 0); free stream Nt = Kinf
             if K is None:
@@ -1200,4 +1228,67 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
         out.update(K=K, W=W)
     if closure == "sa":
         out.update(Nt=K)
+    if closure == "kl":
+        out.update(K=K, W=Wd, fp=fp, w=w, a=a, b=b)
     return out
+
+
+def mixing_layer_kl(kl, r=0.6, n=2401, L=None, iters=200000, tol=1e-9, Kinf=1e-8, dt_fac=0.5, verbose=False):
+    """Result 74: the spatial mixing layer (U1 = 1, U2 = r) in similarity form, eta = y/x, closed with
+    nu_t = C sqrt(k) W and a transported k (eps = C_D k^1.5/W, diffusion nu_t/sk), W = half the layer's
+    stress-weighted width, 0.5 int |tau| d eta / max |tau| (the analogue of the one-sided width of wakes and jets).
+        momentum  -F u' = (N u')',     k  -F K' = (N/sk K')' + N u'^2 - C_D K^1.5/W,     F = int u, F(mid) = 0.
+    Pseudo-time, implicit in u and K (N lagged).  Returns S = (Uc/Us)(eta09 - eta01), r_m = S delta_m/(eta09 - eta01)."""
+    Ck, CDk, sk = kl["C"], kl["CD"], kl.get("sk", 1.0)
+    L = 1.5 * (1 - r) / (1 + r) if L is None else L
+    eta = np.linspace(-L, L, n); h = eta[1] - eta[0]
+    u = r + (1 - r) * 0.5 * (1 + np.tanh(eta / (0.08 * L)))
+    du = np.gradient(u, h)
+    Wd = 0.2 * L
+    K = np.maximum(0.1 * (Wd * du) ** 2, Kinf)
+    m = np.ones(n)
+    i0 = n // 2
+    hist = []
+    for it in range(iters):
+        F = np.concatenate([[0.0], np.cumsum(0.5 * (u[1:] + u[:-1]) * h)])
+        F -= F[i0]                                    # dividing streamline at eta = 0 (as mixing_layer_history)
+        du = np.gradient(u, h)
+        N = Ck * np.sqrt(K) * Wd
+        tau = N * du
+        Wd = 0.5 * Wd + 0.25 * float(np.trapezoid(np.abs(tau), eta)) / max(float(np.abs(tau).max()), 1e-300)
+        N = Ck * np.sqrt(K) * Wd
+        rk = np.sqrt(K)
+        dt = dt_fac / (CDk * float(rk.max()) / Wd + float(np.max(np.abs(du))) + 1e-12)
+        cw, ce = upwind(-F, eta)
+        # u
+        aw, ae = diff_coeffs(eta, m, N)
+        di = 1 / dt + aw + ae + cw + ce
+        lo_ = -(aw + cw); up_ = -(ae + ce); rhs = u / dt
+        di[0], up_[0], rhs[0] = 1.0, 0.0, r
+        di[-1], lo_[-1], rhs[-1] = 1.0, 0.0, 1.0
+        un = tri(lo_, di, up_, rhs)
+        # K
+        dun = np.gradient(un, h)
+        aw, ae = diff_coeffs(eta, m, N / sk)
+        di = 1 / dt + aw + ae + cw + ce + CDk * rk / Wd
+        lo_ = -(aw + cw); up_ = -(ae + ce); rhs = K / dt + N * dun**2
+        for side in (0, -1):
+            di[side], rhs[side] = 1.0, Kinf
+            (up_ if side == 0 else lo_)[side] = 0.0
+        Kn = np.maximum(tri(lo_, di, up_, rhs), Kinf)
+        ch = max(float(np.max(np.abs(un - u))) / (1 - r), float(np.max(np.abs(Kn - K))) / float(Kn.max())) / dt
+        u, K = un, Kn
+        if it % 10 == 0:
+            g_ = (u - r) / (1 - r)
+            hist.append((0.5 * (1 + r) / (1 - r)) * float(np.interp(0.9, g_, eta) - np.interp(0.1, g_, eta)))
+            if verbose and it % 2000 == 0:
+                print(it, hist[-1], ch, Wd)
+        if ch < tol:
+            break
+    g_ = (u - r) / (1 - r)
+    y01, y09 = float(np.interp(0.1, g_, eta)), float(np.interp(0.9, g_, eta))
+    S = 0.5 * (1 + r) / (1 - r) * (y09 - y01)
+    dm = float(np.trapezoid(g_ * (1 - g_), eta))
+    last = np.array(hist[-10:]) if hist else np.array([S])        # the last 100 iterations
+    return dict(S=S, rm=S * dm / (y09 - y01), eta=eta, u=u, K=K, N=N, W=Wd, iters=it + 1, converged=bool(ch < tol),
+                S_last_min=float(last.min()), S_last_max=float(last.max()), res=ch)
