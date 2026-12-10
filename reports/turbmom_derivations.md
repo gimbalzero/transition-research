@@ -216,7 +216,7 @@ All of this was found by looking at these DNS: it is a hypothesis until tested o
 side), square duct and rectangular duct friction (W = hydraulic-type width from the same formula), with n fixed at 1.5.
 Pass: all within the channel's own error ± 1 point.
 
-## D6. The wall's stress-to-energy ratio from the wake constants: dissipation length = 2 × transport length (2026-12-10) — SUPPORTED, post hoc
+## D6. The wall's stress-to-energy ratio from the wake constants: dissipation length = 2 × transport length (2026-12-10) — SUPPORTED ONLY AT THE ±20% LEVEL, post hoc
 
 **Literature first.** Bradshaw's structure parameter (−uv/k ≈ 0.3 in boundary layers; Townsend 1976) is a measured
 constant in every one-equation model, set independently of any free-shear calibration. No source found tying it to
@@ -243,3 +243,10 @@ unchanged from D5 (within 0.1 point), as they must be: in equilibrium the energy
 rises slowly with Reynolds number (3.7 to 4.1 at 0.1h from Re_τ 2000 to 6000); the rule gives a fixed 4.17 limit.
 **Decisive test still owed:** a flow not used here whose vorticity is one-signed (Couette, single-stream mixing
 layer k level) and one where it flips (round jet k level), with the factor fixed.
+
+**Check on data not used to find it (same day).** Flat-plate boundary-layer DNS (Schlatter & Örlü, Re_τ 490–1270):
+−uv/k = 0.25–0.29 over 0.1–0.7 δ, falling slowly as Reynolds number rises (8–20% above 0.240). Couette (D5 table):
+0.18–0.20 (about 20% below). Channels fall from 0.29 (Re_τ 550) to 0.22–0.24 (Re_τ 4200). So the measured ratio is
+not one number: it drifts with Reynolds number and differs between Couette and the rest. 0.240 sits inside the band
+and is far better than 0.339, but this is agreement at the ±20% level, not a confirmed law. The Reynolds drift is the
+known slow growth of the streamwise fluctuation (inactive motions), which a single-length rule does not contain.
