@@ -37,8 +37,12 @@ Run `date -u` at every phase boundary and keep the times for the run report.
    - the Rogers & Moser mixing-layer growth (`data/mixing_layer_rogers_moser1994`).
 6. **Scorecard.** `src/turbmom/scorecard.py`, `score(model, mode)`: add your model and run full mode if
    feasible, fast mode otherwise, and say which.
-7. **Early stop.** If a declared decisive criterion fails clearly, message the parent at once ("decisive fail:
-   ...") and finish only the write-up and the scorecard row.
+7. **Stop at the decisive answer (hard rule).** Declare one decisive criterion in the rule commit. Once it is
+   answered:
+   - **If it fails:** message the parent ("decisive fail: ..."). Let jobs that are already running finish,
+     start NO new runs (no extra held-out tests, no scorecard, no diagnostics), write up and stop.
+   - **If it passes:** run the full scorecard and the held-out set.
+   The shared usage limit is the project's scarcest resource, so spend it only on open questions.
 8. **Verify.** `python3 tools/verify_logs.py validation/<your scripts>` and `python3 -m pytest -q` must both
    pass.
 9. **Write-up.** RNN.md: Question, Data, Rule (as committed), Results, Diagnosis, Verdict (met/missed per

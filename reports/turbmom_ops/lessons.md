@@ -34,3 +34,7 @@ Each lesson: evidence, then the change made. The parent updates this after every
 14. **The 5-hour usage limit is shared**: every child stalled at once (03:43-06:30 UTC on 2026-12-10). Change: run
     at most 2 research children at a time, plus at most 1 cheap infrastructure child. The parent schedules a check
     at the reset time it reads from the child's error ("resets HH:MM").
+15. **Work continued after the decisive answer** (2026-12-10: Result 62 kept running held-out tests after its
+    decisive round-wake fail; Result 63 ran mixing layers and the wall jet after its screen had predicted failure). This
+    spends the shared usage limit on settled questions. Change: hard rule "stop at the decisive answer" in
+    turbmom-run-result step 7 (owner-approved).
