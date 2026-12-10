@@ -131,6 +131,8 @@ survivor; at most 2-3 child sessions at once.
 
 **Stage 1 first pass (D4, 2026-12-10): gate NOT met.** Wake-constant k-L rule with cap h/2 and no p, q: channel -2 to -3%, pipe -4 to -5%, Couette +2 to +5% (step-converged). Log layer is right; the miss is the outer region. Next derivation D5: stress-to-energy ratio as a dynamic quantity (v'-carrier), literature first.
 
+**D5 (2026-12-10): partial, post hoc.** DNS: -uv/k is constant (0.22-0.26) to 0.7h; outer length goes flat where vorticity changes sign (channel, pipe, open channel), not in Couette. Width W = stress-weighted area / (wall stress x perimeter) (h/2, R/3) makes channel, pipe and open channel agree within 1 pt without q; blend exponent n (1.5) is fitted. Next: held-out annulus / square duct test with n fixed.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about

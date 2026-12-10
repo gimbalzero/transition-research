@@ -33,7 +33,7 @@ def tri(a, b, c, d):
     return x
 
 
-def solve(geom, Re, n=400, cap_nu=None, cap_eps=None, use_cap=True):
+def solve(geom, Re, n=400, cap_nu=None, cap_eps=None, use_cap=True, blend=None, width=None):
     """Returns y+, U+ over the half domain (wall to centre)."""
     h = Re
     if cap_nu is None:
@@ -53,6 +53,8 @@ def solve(geom, Re, n=400, cap_nu=None, cap_eps=None, use_cap=True):
     cn = cap_nu * h if use_cap else 1e30
     ce = cap_eps * h if use_cap else 1e30
     Ln = np.minimum(LW * y, cn); Le = np.minimum(LW * y, ce)
+    if blend is not None:                                       # D5: smooth blend of wall distance and width
+        Ln = Le = LW * (np.maximum(y, 1e-30) ** -blend + (width * h) ** -blend) ** (-1.0 / blend)
     k = CK * np.maximum(t, 0.05)
     r = (h - y) if geom == "pipe" else np.ones_like(y)          # metric for cylindrical diffusion
     for it in range(4000):

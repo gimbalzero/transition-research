@@ -143,7 +143,7 @@ free-shear width with no wake correction, so the check below is not a repeat.
 
 **Derived, not fitted.** In the log layer (production = dissipation, L_ε = L, stress = u_τ²):
 C·C_D·(k+)² = 1, so k+ = 1/√(C C_D) = 2.95 and −uv/k = 0.339; L = κy/(C√k+) = 1.70 y.
-The wake constants therefore give a log-layer stress-to-energy ratio of 0.34 (measured 0.26–0.30): right order, 15–25% high.
+The wake constants therefore give a log-layer stress-to-energy ratio of 0.34. The DNS (D5) give 0.22–0.26 across the log layer and core, so the wake constants put it about 40% high.
 Outer cap from D1/D2 with no new constant: stress-weighted width, W = ∫τ dy/τ_max = h/2 in channel and pipe (vorticity
 changes sign at the centre); in Couette (one sign across the gap) transport cap h, dissipation cap 2h.
 Near wall (y+ < 60): the existing damping, l = κy(1 − e^(−y+/25.2)).
@@ -165,10 +165,53 @@ whatever the stress does; the data need l = κ y τ^0.64. The cap at h/2 recover
 a fifth in the pipe. In Couette the cap makes things worse: the core mixes more than κy allows (Result 73).
 
 **What this says about p and q.** They are not a wall effect; they stand for the outer length being shorter than κy
-before any cap acts, more so in a pipe. In k–L terms either L or −uv/k must fall with τ/τ_wall. A constant −uv/k
-cannot hold to the centreline anyway (stress → 0, k stays finite), so the next derivation is the stress-to-energy
-ratio as a dynamic quantity, not a constant (candidate D5: wall-normal energy v′² as the carrier, which Result 80 found
+before any cap acts, more so in a pipe. In k–L terms either L or −uv/k must fall with τ/τ_wall. (Corrected by D5: the DNS show −uv/k is nearly constant
+out to 0.7h, so it is the length L that falls below κy, not the ratio.) The next derivation looked at the stress-to-energy
+ratio and the implied length directly in the DNS (candidate D5: wall-normal energy v′² as the carrier, which Result 80 found
 the best single form on walls, 42/51; literature check first: v2-f, Durbin 1991).
 
 **Status.** Rule as written fails stage 1. Kept: the log-layer identities above (they tie κ, C, C_D and −uv/k together
 with no freedom) and the localisation of p, q to the outer region.
+
+## D5. What the outer length is, read from the DNS; a width that replaces the pipe exponent (2026-12-10) — PARTIAL, post hoc
+
+**Literature first.** ν_t = c v′² T is Durbin's v2-f form (1991, 1995; c 0.22); it is derived from the exact shear-stress
+budget (production of −uv is v′² dU/dy). Searches found no benchmark of it in the outer region or in free shear, and
+no source giving the core length of a duct from a constant-free width. Result 80 already found ν_t = C v′ y the best
+single wall form (42/51); D3 found v′ does not collapse free shear. So v′ as "the" velocity is known not to be the
+whole answer and is not pursued as a new closure here; the DNS are used to read off what the length does.
+
+**A. Read from the DNS** (`validation/turbmom_d5_width_length.py`, part A; channel, pipe, open channel, Couette):
+1. −uv/k is 0.22–0.26 from 0.1h to 0.7h at Re_τ ≥ 2000 in channel, pipe and open channel (0.18–0.22 in Couette), and
+   falls only near the centre where the shear vanishes. So k ∝ stress is a fair first statement, and the D4 miss is the length.
+2. L_v = ν_t/v′ grows as about 0.30–0.35 y near the wall and then goes **flat**: 0.091–0.097 h in channels over
+   0.5–0.9 h, 0.070–0.078 R in pipes, 0.10–0.12 h in open channels. In Couette it never flattens (0.18, 0.28, 0.36 h
+   at 0.5, 0.7, 0.9 h at Re_τ 1975).
+3. So the outer length is capped where the mean vorticity changes sign at the centre (channel, pipe, open channel)
+   and is not capped where it does not (Couette). This is the D2 idea seen in wall flows.
+4. Pipe plateau / channel plateau = 0.75–0.80.
+
+**B. A width with no constant.** W = ∫τ dA / (τ_wall × wall perimeter): the stress-weighted area per unit wall.
+Channel and open channel: h/2. Pipe: R/3. Ratio 0.667 (DNS plateau ratio 0.75–0.80).
+Forward test with the D4 rule (wake constants, no p, no q), L = 1.70 [y^−n + W^−n]^(−1/n):
+
+| n | Channel 550–4179 | Open channel 541–6010 | Pipe 1132–12055 |
+|---|---|---|---|
+| 1 | +2.6 to +4.0% | +1.2 to +3.6% | +2.4 to +3.6% |
+| 1.5 | −1.6 to −0.5% | −2.7 to −1.0% | −2.1 to −0.9% |
+| 2 | −3.2 to −2.0% | −4.2 to −2.6% | −3.7 to −2.4% |
+| pipe given the channel's width R/2, n 1.5 | | | −4.0 to −2.5% |
+
+Grids 400 and 800 agree to 0.01 points. For every n the three flows move together within about 1 point, whereas the
+pipe with the channel's width sits 2.5 points away. So **the pipe exponent q can be replaced by a geometric width with
+no constant**. That is the solid part.
+
+**Not solved.** (i) n is a free shape parameter; n = 1.5 is a fit to these flows, not derived. (ii) There is a drift of
+about 1 point with Reynolds number at fixed n. (iii) The open channel is about 1 point below the channel at low Re.
+(iv) Couette needs a length that grows faster than κy in the core; no width of this kind gives that. (v) The wake
+constants give −uv/k 40% above the wall value, so the free-shear and wall calibrations still disagree on that ratio.
+All of this was found by looking at these DNS: it is a hypothesis until tested on geometry it has not seen.
+
+**Held-out test that would decide B** (commit before solving): annulus (two walls, W differs for inner and outer
+side), square duct and rectangular duct friction (W = hydraulic-type width from the same formula), with n fixed at 1.5.
+Pass: all within the channel's own error ± 1 point.
