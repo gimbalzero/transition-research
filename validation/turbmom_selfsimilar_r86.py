@@ -76,8 +76,15 @@ def kitsios_targets():
 
 class BetaUe:
     """U_e(x) piecewise linear; the slope is reset after each accepted step so that beta stays at its target."""
-    def __init__(self, beta):
-        self.beta = beta; self.xk = [0.0]; self.uk = [1.0]; self.s = 0.0
+    def __init__(self, beta, red1):
+        # amendment 1 (disclosed in R86.md): beta ramps linearly in ln Re_delta* from 0 at the start to its value at
+        # red1 = 0.5 x the target Re_delta*, then is held (the full beta at the start Re means p+ ~ 0.9: separation)
+        self.beta = beta; self.red1 = red1; self.red0 = None; self.xk = [0.0]; self.uk = [1.0]; self.s = 0.0
+
+    def beff(self, red):
+        if self.red0 is None or self.red1 <= self.red0:
+            return self.beta
+        return self.beta * float(np.clip(np.log(red / self.red0) / np.log(self.red1 / self.red0), 0.0, 1.0))
 
     def __call__(self, x):
         if x <= self.xk[-1]:
@@ -90,7 +97,10 @@ class BetaUe:
         x = r["x"]
         if x > self.xk[-1]:
             ue = self(x); self.xk.append(x); self.uk.append(ue)
-        self.s = -self.beta * r["tw"] / (r["dstar"] * r["ue"])
+        red = r["dstar"] * r["ue"]
+        if self.red0 is None:
+            self.red0 = red
+        self.s = -self.beff(red) * r["tw"] / (r["dstar"] * r["ue"])
 
 
 def job(args):
@@ -114,7 +124,7 @@ def job(args):
             T = kitsios_targets()[case]["mid"]
             y = bl.make_grid(ymax=1.0e6, n=ngrid)
             u0 = start_profile(STARTS["kit"][start], y)
-            ue = BetaUe(T["beta"])
+            ue = BetaUe(T["beta"], 0.5 * T["Red"])
             stop = lambda r: (ue.update(r), r is not None and r["dstar"] * r["ue"] > 1.15 * T["Red"])[1]
             h, _ = SG.march(y, u0, 1e12, "wall", ue, dx_frac=dx, stop=stop, **MODELS[name])
             Red = np.array([r["dstar"] * r["ue"] for r in h])
