@@ -739,3 +739,39 @@ from idealised profile shapes, not from the solution's own stress.
 application was chosen after seeing the round jet's miss. Blind test (Result 90): G computed from the solution's
 own stress inside the solver, rule frozen first, then the round jet (rate, energy and ν_t profiles), the annulus of
 Result 87 (where the thin-rod side failed) and the pipe as regression.
+
+## D19. The space/time step of the still-air jet (2026-12-10) — PARTIAL; one parameter-free omission found; Result 91 to test it
+
+**Where the model stands in time.** With its constant × 0.9 the Result 74 model reproduces the temporal plane jet
+simulations on all three counts: S 0.0716 (0.0715), q 0.354 (0.35), P/ε 0.68 (0.675) (numbers from the D17b/D18
+scans). The same constants give the spatial jet 0.149 against 0.100–0.110. The model is right in time and wrong only
+in the step to space: 2.08 against a measured 1.40–1.54 (1.83 against the unforced wake).
+
+**Bookkeeping of the measured step** (closed forms; f Gaussian in time, sech² in space):
+- peak stress: temporal 0.515 S_t u_c², spatial 0.218 S u_c² (exact, from the momentum equation);
+- so ν_t/(u_c b): spatial 0.034, temporal 0.052 (ratio 0.65), made of energy level (q 0.29 against 0.35) and
+  transport length per half-width (0.116 against 0.146), about 20% each;
+- integrated production per u_c³: spatial 0.307 S = 0.032, temporal 0.753 S_t = 0.054;
+- dissipation length per half-width from these and the measured P/ε: spatial 1.12 × temporal.
+
+**Tried on paper and dropped.**
+- A relaxation lag of the length along the mean flow lowers both flows by similar amounts (their ages in turnover
+  times are 0.54 and 0.55); matching the step needs a lag of 2.5 turnover times. Result 41's history rules gave
+  wake/jet 0.40–0.45; against the corrected target (0.57–0.68) they are still short.
+- Length ∝ sink width l_s (instead of W): right size for the plane jet (0.89 of the wake's) but puts the mixing
+  layer a factor 2 above what Result 74 needs. Negative.
+
+**One omission that is exact.** The model's spatial equations drop the normal-stress term of the momentum
+equation, ∂(u² − v²)/∂x. It vanishes identically in every temporal flow and in a small-deficit wake (it is smaller
+than the mean term by u_s/U_∞), and it is not small in a still-air jet. With (u² − v²) = c_n k, integrating the
+similarity form of the plane-jet momentum equation across the layer gives
+  **S = ν̂ / (F_∞²/4 + c_n ∫η k̂ dη)**  instead of ν̂/(F_∞²/4),  F_∞²/4 = 0.322,
+with ν̂ = ν_t/(u_c b) and k̂ = k/u_c². Measured c_n: 0.33–0.41 across the round jet (laser), 0.37 at the half-width.
+With k̂ ≈ 0.085–0.105 and a Gaussian k profile 1.3 half-widths wide the bracket rises by 0.04–0.05: **S falls by
+11–13% at a fixed eddy viscosity**, and by roughly 1.7 times that (about 20%) once the energy level responds
+(D18's sensitivity). Estimate: step 2.08 → about 1.7; spatial jet 0.149 → about 0.12 at the temporal-jet constant.
+That is about half of the gap. The same term exists for the round jet.
+
+**Status.** Partial. The term is part of the equations, not a closure choice; the only input is the measured ratio
+c_n. Forward test with the solver: Result 91 (rule frozen there). The other half of the step remains unexplained
+(transport length per half-width 20% shorter in the spatial jet).
