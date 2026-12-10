@@ -68,3 +68,5 @@ it may feed).
 R80 (wall-layer velocity scale, a priori, negative): 13 min total, compute 6 s per run, pytest 4 min the longest step.
 
 R81 (lagged pressure-gradient damping, negative): 13 min, decisive solve 43 s, pytest 3.5 min. Lesson from the child: an a-priori screen that ranks by near-wall l only should also carry an outer-band metric.
+
+R79 (temporal plane jet against plane wake, undecided): 12 min, compute 1 s, digitisation 5 min the largest phase. The child's pre-screen corrected the parent's brief (the repo's plane-wake 0.189 was the W&M experiment with an assumed k shape, not MRE).
