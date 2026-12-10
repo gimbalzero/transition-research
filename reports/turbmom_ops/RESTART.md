@@ -332,3 +332,9 @@ boundary-layer dissipation gives Λ_max ≈ 0.52 δ ≈ 0.83 W; D27's blocking f
 by 15–21% at 0.6–0.8; D31's combination drifts with Re and sits 15–30% below the free layers. Next: pipe and Couette
 budgets (Codex), and a one-form outer cap that gives the channel's 0.61–0.71 h and the boundary layer's 0.52 δ,
 with a decisive suite that includes rows k-ω fails. Next free result number: 98.
+
+**D33 (observation).** From true dissipation, the outer cap L_c (in 1/Λ² = 1/(2.86y)² + 1/L_c²) is 0.55–0.57 δ in the
+boundary layer at every Re_τ 360–1990, and 0.66 → 0.70 → 0.80 h in the channel at Re_τ 550 → 950 → 2000 (still
+rising). Candidate reading, not adopted: cap = 0.71 × thickness of turbulent fluid (intermittency), which matches
+both at Re_τ ≈ 1000. Waiting on Codex item 3b (Lee–Moser 5200, pipe, Couette budgets; BL intermittency).
+Next free result number: 98.

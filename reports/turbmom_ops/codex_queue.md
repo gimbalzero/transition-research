@@ -21,3 +21,5 @@ negatives as negatives, commit a script with a log that `tools/verify_logs.py` r
 | 7 | OPEN (standing; newest entries are D22 and D23) | **Audit the newest derivation entry.** Replay its script, then look for the weakest step: values compared at different locations, mixed spatial and temporal data, digitisation error ignored, a constant chosen after seeing the answer. | A short audit note like `d16_alignment_audit.md`, with numbers. |
 
 Result numbers: none of the above needs one. Ask in Slack before reserving R90.
+
+| 3b | OPEN, first priority. Extend `validation/turbmom_wall_budget_dns.py` (same reduction, unchanged) to (a) Lee & Moser channel Re_τ 5200 and 1000 budgets, (b) pipe budgets (El Khoury et al. 2013 Re_τ 180–1000, or Pirozzoli et al. 2021), (c) Couette budgets if any are published. Also (d) commit a zero-pressure-gradient boundary-layer intermittency profile with citation (e.g. Klebanoff 1955 erf fit, or DNS). Purpose: D33 found the boundary layer's outer cap L_c = 0.55–0.57 δ flat in Re, while the channel's rises 0.66 → 0.70 → 0.80 h from Re_τ 550 to 2000. Is the channel's rise real (5200 decides)? |

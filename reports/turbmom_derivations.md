@@ -1482,3 +1482,29 @@ Consequence: the outer-length question (D22–D26, Result 97 Part B) now has a m
 layer: Λ ≈ 0.52 δ ≈ 0.83 W at its maximum. A candidate for the outer cap must reproduce this and the channel's
 0.61–0.71 h (D27) with one form. Next: ask Codex for the same table in the pipe (Pirozzoli or El Khoury budgets)
 and Couette, which are the rows k-ω fails.
+
+## D33. The outer cap read from true dissipation: boundary layer fixed, channel still drifting (observation)
+
+Script `validation/turbmom_d33_outer_cap_from_true_eps.py` (+ `.log`) solves 1/Λ² = 1/(2.86 y)² + 1/L_c² for L_c point
+by point from the measured Λ (D27 channel, D32 boundary layer).
+
+- **Boundary layer:** L_c = 0.55–0.57 δ over y/δ 0.3–0.6 at every Reynolds number from Re_τ 360 to 1990 (12 cases,
+  two DNS codes), falling to 0.38–0.41 δ at 0.9 where the edge becomes intermittent. This is the cleanest outer
+  length we have measured: flat in y over the middle of the layer and independent of Re.
+- **Channel:** L_c flat over y/h 0.3–0.6 too, but at 0.64–0.66 h (Re_τ 550), 0.68–0.70 h (950), 0.78–0.80 h (2000):
+  still rising 15% between the two highest cases. Either the channel's outer length has not reached its high-Re
+  value, or the Re_τ 2000 budget differs in some way from the two lower ones. Lee & Moser Re_τ 5200 budgets (download
+  failed earlier) would decide.
+- **Ratio at matched Re_τ ≈ 1000: channel/boundary layer = 0.70/0.56 = 1.25.** Same sign as Result 97 Part B
+  (1.6–1.9 W against 0.95–1.0 T) but in units of the layer thickness the gap is smaller than in units of the stress
+  width (W = h/2 against 0.62 δ).
+- **A physical reading to freeze and test, not adopted:** the cap is set by the thickness of turbulent fluid, not
+  by the stress. The boundary layer's mean intermittency integrates to about 0.78–0.80 δ (Klebanoff's erf fit; to be
+  taken from committed intermittency data, `data/intermittency_free_shear` has free shear only), so
+  L_c ≈ 0.71 × (turbulent thickness) gives 0.56 δ for the boundary layer and 0.71 h for the channel (fully
+  turbulent to the centre), matching both at Re_τ ≈ 1000. It does not explain the channel's rise to 0.80 at 2000.
+  For free shear the same reading would make the cap depend on intermittency width, not on stress width; whether
+  that is consistent with D30's free-layer lengths (0.6–1.3 T) has not been checked.
+
+Request to Codex: the D32 table for the pipe (El Khoury et al. 2013 or Pirozzoli 2021 budgets), Couette and the
+Lee & Moser channel at Re_τ 5200, and a committed boundary-layer intermittency profile.
