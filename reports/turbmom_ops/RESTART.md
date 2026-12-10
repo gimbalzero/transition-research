@@ -173,6 +173,8 @@ lines; removed, re-verification running. Remote main now carries the shared Clau
 
 **2026-12-10, D17a/D17b.** D17a: streamwise strain cannot explain lower stress/energy in spatial jets (wrong sign, 4x too small). D17b: temporal plane jet and plane wake are the same flow by symmetry, so the plane jet–wake anomaly is the space/time step of the still-air jet (model 2.1, measured 1.4–1.8) plus the wake's starting-condition band; with the R74 constant x0.8 (wake at its unforced value 0.059) the plane jet is 0.124 with q and P/ε matching. Round jet (+55%) and round wake remain. Next: co-flowing-jet data as the test; the round jet's energy level. Codex has a standing queue in `reports/turbmom_ops/codex_queue.md`.
 
+**2026-12-10, D18 and Result 90 launch.** D18 (post hoc): L = G·W with G = l_s(axisymmetric)/l_s(planar) (pipe 2/3 exactly, round-jet shape 0.876) gives round/plane jet 0.91–0.94 against measured 0.90 (Result 74: 1.33). Blind test Result 90 running (child session_017M8mhsDyXCoytadV4WVbnp, branch `research/turbmom-r90`, reserved at df51afc): G from the solution's own stress; criterion round/plane jet 0.78–1.02. Still open: both jets ~20% fast together (space/time step), round wake.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about
