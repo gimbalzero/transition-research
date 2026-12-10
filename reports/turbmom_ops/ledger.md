@@ -38,3 +38,6 @@ R62 (transported closures on the round wake, negative): about 130 min active (or
 compute 30 + 11 on 4 CPUs; verify ~43; write-up ~15), about 480 min waiting (usage limit 03:43-06:30, then an
 account-wide stall 07:28-12:43 that also paused R67, R68, the infra session and the parent). Suggested: screen any
 new closure on the marched round/plane wake first (seconds per closure) and make it a scorecard row.
+
+R67 (what sets B = -uv/v'^2 in wall flows, data-first, negative): about 14 min active, 321 min lost to the
+07:22-12:43 restart (no work lost). Data defect found: apg_bl_dns b2n vv is not v'^2 (vv/uu 10.9); needs re-extraction.
