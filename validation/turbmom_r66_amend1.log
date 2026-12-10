@@ -1,0 +1,36 @@
+Result 66 Amendment 1 (post hoc; decisive verdict stays FAIL): closed-form screen with v'^2 as the state
+(declared in R66.md, 8c8a5d8). Round wake: not testable (no v' data).
+calibration (plane wake S = 0.085): a1_pw 0.3152, C 1.2848, phi_pw 0.6964 -> B 0.4525; C_mu,pw 0.1470 -> C_v 0.2111
+phi = v'^2/k (integral over R): plane wake 0.6964, plane jet 0.4310, round jet 0.5228, mixing layer 0.7134
+  hats plane wake    q 0.3814 m^ 0.8478 a^ 1.2426 b^ 0.3763 g^ 1.0963
+  hats plane jet     q 0.2908 m^ 0.3370 a^ 0.4735 b^ 0.1575 g^ 1.3173
+  hats round jet     q 0.2945 m^ 0.3791 a^ 3.1830 b^ 0.7815 g^ 5.4376
+  hats mixing layer  q 0.2116 m^ 1.2494 a^ 3.9601 b^ 0.4337 g^ 1.5597
+  mixing layer measured S = 0.02091 (delta_m,xi 0.3825; r = 0.016)
+[Bv] C x0.9: plane wake S 0.0531; plane jet S 0.0197; round jet S 0.0383; wake/plane jet 2.690; mixing layer r 0.0086   P/eps planew 0.769, planej 0.942, roundj 0.867, mixingl 1.230
+[Bv] C x1.0: plane wake S 0.0850; plane jet S 0.0251; round jet S 0.0518; wake/plane jet 3.380; mixing layer r 0.0099   P/eps planew 0.675, planej 0.928, roundj 0.828, mixingl 1.274
+[Bv] C x1.1: plane wake S nan; plane jet S 0.0316; round jet S 0.0709; wake/plane jet nan; mixing layer r 0.0111   P/eps planew nan, planej 0.911, roundj 0.778, mixingl 1.320
+[Cv] C x0.9: plane wake S 0.0659; plane jet S 0.0695; round jet S 0.0906; wake/plane jet 0.948; mixing layer r 0.0190   P/eps planew 0.737, planej 0.870, roundj 0.772, mixingl 1.409
+[Cv] C x1.0: plane wake S 0.0850; plane jet S 0.0874; round jet S 0.1160; wake/plane jet 0.972; mixing layer r 0.0227   P/eps planew 0.675, planej 0.840, roundj 0.719, mixingl 1.505
+[Cv] C x1.1: plane wake S 0.1085; plane jet S 0.1079; round jet S 0.1465; wake/plane jet 1.005; mixing layer r 0.0266   P/eps planew 0.607, planej 0.806, roundj 0.660, mixingl 1.611
+
+== Criteria at central C (targets: wake/plane jet 0.55-1.05, plane jet 0.100-0.110, round jet 0.086-0.102, mixing layer r 0.014-0.022) ==
+Bv: wake/plane jet 3.380 False; plane jet 0.0251 False; round jet 0.0518 False; mixing layer r 0.0099 False
+Cv: wake/plane jet 0.972 True; plane jet 0.0874 False; round jet 0.1160 False; mixing layer r 0.0227 False
+Control (form-A structure, not B): each jet with its OWN measured integral a1 = S/(q^2 Pi), C = C_A:
+  plane jet: own a1 0.2374 -> S 0.0495 (measured 0.1); own L_eps/L 1.6393 vs C_A 1.2848
+  round jet: own a1 0.2529 -> S 0.0687 (measured 0.094); own L_eps/L 1.3975 vs C_A 1.2848
+
+== Channel: does the higher B line up with the lower v'^2/k (wall blocking)? ==
+  integral channel Re950: B_ch/B_fs 1.320; phi_fs/phi_ch 1.412; a1_ch/a1_fs 0.935  (B_fs 0.510, phi_fs 0.550)
+  integral channel Re2000: B_ch/B_fs 1.283; phi_fs/phi_ch 1.492; a1_ch/a1_fs 0.860  (B_fs 0.510, phi_fs 0.550)
+  integral channel Re4200: B_ch/B_fs 1.265; phi_fs/phi_ch 1.585; a1_ch/a1_fs 0.798  (B_fs 0.510, phi_fs 0.550)
+  peak     channel Re950: B_ch/B_fs 1.754; phi_fs/phi_ch 2.133; a1_ch/a1_fs 0.823  (B_fs 0.479, phi_fs 0.581)
+  peak     channel Re2000: B_ch/B_fs 1.631; phi_fs/phi_ch 2.104; a1_ch/a1_fs 0.775  (B_fs 0.479, phi_fs 0.581)
+  peak     channel Re4200: B_ch/B_fs 1.577; phi_fs/phi_ch 2.136; a1_ch/a1_fs 0.738  (B_fs 0.479, phi_fs 0.581)
+  log region channel Re950: B_ch/B_fs 1.443; phi_fs/phi_ch 1.491
+  log region channel Re2000: B_ch/B_fs 1.432; phi_fs/phi_ch 1.631
+  log region channel Re4200: B_ch/B_fs 1.450; phi_fs/phi_ch 1.776
+
+== Resolution check (wake 4001 -> 2001, jets/ML 400 -> 800) ==
+largest relative change of the screened quantities: 0.25% (criterion 2%) -> CONVERGED
