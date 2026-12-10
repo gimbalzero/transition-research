@@ -1,0 +1,28 @@
+A. error %, grid 400 / 800:   D7 (L_eps = 2 L)      D23 (L_eps core = W)
+   channel channel550             -0.91/-0.91           +0.56/+0.56
+   channel channel934             -1.25/-1.25           +0.34/+0.34
+   channel channel2000            -1.01/-1.01           +0.60/+0.60
+   channel channel4179            -0.28/-0.29           +1.27/+1.26
+   open_channel open_channel541   -2.27/-2.27           -0.82/-0.82
+   open_channel open_channel994   -1.81/-1.81           -0.22/-0.22
+   open_channel open_channel1996  -1.38/-1.38           +0.23/+0.23
+   open_channel open_channel3009  -0.77/-0.78           +0.81/+0.80
+   open_channel open_channel6010  -1.01/-1.02           +0.48/+0.47
+   pipe pipe1132                  -1.42/-1.42           +0.35/+0.35
+   pipe pipe1972                  -1.33/-1.33           +0.49/+0.49
+   pipe pipe3027                  -0.99/-0.99           +0.82/+0.82
+   pipe pipe6008                  -0.86/-0.86           +0.87/+0.87
+   pipe pipe12055                 -0.51/-0.53           +1.12/+1.11
+   couette couette509             +8.43/+8.43           +10.55/+10.55
+   couette couette989             +7.75/+7.75           +9.88/+9.88
+   couette couette1033            +7.28/+7.28           +9.40/+9.40
+   couette couette1975            +5.47/+5.47           +7.48/+7.48
+
+B. boundary layer, error % at the DNS stations (dissipation cap in units of T; grid; step)
+   Re_theta                  1007   1421   2001   2537   3032   3274   3626   3969   4061
+   D7  n320 dx0.02 cf      +6.67  +7.66  +8.98  +9.82 +10.30 +10.73 +10.84 +11.34 +11.42
+   D7  n320 dx0.02 H       -3.12  -3.78  -4.35  -4.76  -5.00  -5.12  -5.23  -5.34  -5.37
+   D23 n320 dx0.02 cf      +4.52  +4.68  +5.71  +6.51  +6.83  +7.35  +7.43  +7.88  +7.95
+   D23 n320 dx0.02 H       -2.16  -2.53  -3.06  -3.46  -3.69  -3.83  -3.93  -4.04  -4.07
+   D23 n640 dx0.01 cf      +4.40  +4.62  +5.71  +6.46  +6.83  +7.28  +7.37  +7.78  +7.86
+   D23 n640 dx0.01 H       -2.13  -2.52  -3.06  -3.46  -3.70  -3.83  -3.94  -4.05  -4.08

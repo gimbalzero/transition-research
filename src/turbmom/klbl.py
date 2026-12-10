@@ -112,7 +112,10 @@ def march(u0, k0, y, x_end_theta=None, a1=None, dx_frac=0.02, picard=80, ptol=1e
             j0 = int(np.argmax(y * np.sqrt(tw) >= c["Y0"]))
             L = length(y, W, c)
             aw, ae = bl._diffusion(y, 1.0 + nut / c["sk"])
-            sink = c["CD"] * np.sqrt(np.maximum(k, 0.0)) / (c["eps_ratio"] * np.maximum(L, 1e-300))
+            Le = c["eps_ratio"] * np.maximum(L, 1e-300)
+            if c.get("eps_cap") is not None:     # D23: dissipation length = wall branch eps_ratio*LW*y, capped at eps_cap*W
+                Le = ((c["eps_ratio"] * c["LW"] * np.maximum(y, 1e-300)) ** -c["n"] + (c["eps_cap"] * W) ** -c["n"]) ** (-1.0 / c["n"])
+            sink = c["CD"] * np.sqrt(np.maximum(k, 0.0)) / Le
             di = ux + aw + ae + cw + ce + 1.5 * sink
             lo = -(aw + cw); up = -(ae + ce)
             rhs = ux * ko + nut * S**2 + 0.5 * sink * k

@@ -213,4 +213,10 @@ What sorts the two groups is whether the layer ends at a turbulent zero-shear pl
 surface, zero-stress wall), not the number of layers. Two readings were checked and not adopted: an rms diffusion
 scale (wake 1.60 σ, mixing layer 1.67 σ, but wrong for jets and Reynolds-dependent at walls) and production over
 dissipation (sorts wakes and the mixing layer, not ducts, boundary layer or jets). Result 92 replay: PASS.
-Next derivation: what a turbulent zero-shear end does to the eddies beside it. Next free result number: 93.
+Next derivation: what a turbulent zero-shear end does to the eddies beside it. Next free result number: 94.
+
+**2026-12-10, D23.** The duct core now uses the wake's own pair of lengths (transport and dissipation both W away
+from walls; the wall branch keeps 1.43y and 2.86y). Post hoc on the D7 data: all 14 duct rows inside 2%
+(−0.8 to +1.3%); boundary-layer C_f error falls from +6.7..+11.4 to +4.4..+7.9; Couette worsens by 2 points.
+Options: `eps_cap` in `validation/turbmom_d4_stage1_wall.solve` and in `klbl` constants (defaults unchanged).
+Result 93 (reserved, child running) is the blind test on annulus and Couette–Poiseuille.

@@ -945,3 +945,40 @@ does not sort the table; the presence of a turbulent zero-shear end does. This i
 margin). The next derivation should ask what a turbulent zero-shear end does to the eddies on its side: turbulence
 is carried into a region that produces none, which is the same marginal-decay physics as D21. A candidate must be
 stated for one functional that applies unchanged to every flow before any forward run.
+
+## D23. The duct core is the wake model: equal transport and dissipation lengths away from walls (2026-12-10) — SUPPORTED post hoc in ducts; partial in the boundary layer; blind test = Result 93
+
+**Literature first.** From memory, to be checked: that a wall shortens the transport length relative to the
+dissipation length (blocking of the wall-normal motion) is standard in near-wall modelling (Hunt & Graham 1978;
+Durbin's v²–f); no source is known to me that uses it to make a duct core identical to a wake model.
+
+**The inconsistency.** Result 74 (wake, jet): ν_t = C√k W and ε = C_D k^1.5/W, the two lengths equal. D7 (ducts):
+transport length L from 1/L² = 1/(1.43y)² + 1/W², dissipation length 2L everywhere, so 2W in the core. The same
+constants, but two different models far from a wall. D6 derived the factor 2 in the log layer only (it sets
+stress/energy to 0.24 there, against about 0.3 in free shear); applying it in the core was never tested.
+
+**Argument.** The factor 2 belongs to the wall: a wall blocks the wall-normal motion that carries momentum, so the
+transport length is half the dissipation length at distances small against the eddy size. Far from the wall
+nothing distinguishes a duct core from a wake. So keep the wall branch of each length and give both the same cap:
+
+  1/L² = 1/(1.43y)² + 1/W²,   1/L_ε² = 1/(2.86y)² + 1/W².
+
+No new constant; one fewer difference between the wall and free-shear models.
+
+**Check** (`validation/turbmom_d23_wake_pair_in_ducts.py`; grids 400/800 agree to 0.02 point; post hoc, same DNS as D7):
+
+| Flow | D7 | D23 |
+|---|---|---|
+| Channel (4), bulk velocity | −1.3 to −0.3% | +0.3 to +1.3% |
+| Open channel (5) | −2.3 to −0.8% | −0.8 to +0.8% |
+| Pipe (5) | −1.4 to −0.5% | +0.4 to +1.1% |
+| Couette (4), centreline velocity | +5.5 to +8.4% | +7.5 to +10.6% |
+| Boundary layer, C_f (9 stations) | +6.7 to +11.4% | +4.4 to +7.9% |
+| Boundary layer, H | −3.1 to −5.4% | −2.1 to −4.1% |
+
+Ducts: all 14 rows inside 2% (D7 had one outside), centred nearer zero. Boundary layer: a third of the error goes,
+the rest stays. Couette gets worse by 2 points, as it must: it has no cap in reality (D11) and any shorter length
+hurts it. The remaining boundary-layer error still rises with Reynolds number (3.5 points from Re_θ 1000 to 4000).
+
+**Status.** Supported in ducts on data already used for D7, so it is not a prediction. The blind test is Result 93:
+annulus (per-wall split) and Couette–Poiseuille rows, which this entry has not touched.

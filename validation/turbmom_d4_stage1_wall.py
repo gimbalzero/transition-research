@@ -42,7 +42,7 @@ def _nut(k, Ln, t, a1lim):
     return nut
 
 
-def solve(geom, Re, n=400, cap_nu=None, cap_eps=None, use_cap=True, blend=None, width=None, eps_ratio=1.0, a1lim=None):
+def solve(geom, Re, n=400, cap_nu=None, cap_eps=None, use_cap=True, blend=None, width=None, eps_ratio=1.0, a1lim=None, eps_cap=None):
     """Returns y+, U+ over the half domain (wall to centre)."""
     h = Re
     if cap_nu is None:
@@ -65,6 +65,8 @@ def solve(geom, Re, n=400, cap_nu=None, cap_eps=None, use_cap=True, blend=None, 
     if blend is not None:                                       # D5: smooth blend of wall distance and width
         Ln = Le = LW * (np.maximum(y, 1e-30) ** -blend + (width * h) ** -blend) ** (-1.0 / blend)
     Le = eps_ratio * Le                                          # D6: dissipation length / transport length
+    if eps_cap is not None:                                     # D23: dissipation length capped at eps_cap*h on its own
+        Le = ((eps_ratio * LW * np.maximum(y, 1e-30)) ** -blend + (eps_cap * h) ** -blend) ** (-1.0 / blend)
     k = CK * np.maximum(t, 0.05)
     r = (h - y) if geom == "pipe" else np.ones_like(y)          # metric for cylindrical diffusion
     for it in range(4000):
