@@ -129,7 +129,7 @@ if __name__ == "__main__":
                 o = res[j]
                 e = [100 * (at(o, qty, tgt[s]["Re_theta"]) / tgt[s][qty] - 1) for s in STATIONS]
                 lab = f"{qty:2s} n{j[1]} dx{j[2]} in{j[3]}" + (" kinf1e-6" if j[4] != 1e-8 else "")
-                print(f"{lab:31s}" + " ".join(f"{v:+7.2f}" for v in e) + f"   (iters max {o['it']}, {o['sec']:.0f} s)")
+                print(f"{lab:31s}" + " ".join(f"{v:+7.2f}" for v in e) + f"   (iters max {o['it']})")
         ref = res[(cand, 640, 0.01, "0670", 1e-8)]
         conv = dict(step=0.0, grid=0.0, start=0.0, kinf=0.0)
         for s in STATIONS:
@@ -174,7 +174,7 @@ if __name__ == "__main__":
         o = prin[dxf]
         ecf = [100 * (float(np.interp(tgt[s]["Re_theta"], o["Rt"], o["cf"])) / tgt[s]["cf"] - 1) for s in STATIONS]
         eH = [100 * (float(np.interp(tgt[s]["Re_theta"], o["thR"], o["HR"])) / tgt[s]["H"] - 1) for s in STATIONS]
-        print(f"{'cf dx' + str(dxf):31s}" + " ".join(f"{v:+7.2f}" for v in ecf) + f"   ({o['sec']:.0f} s)")
+        print(f"{'cf dx' + str(dxf):31s}" + " ".join(f"{v:+7.2f}" for v in ecf))
         print(f"{'H  dx' + str(dxf):31s}" + " ".join(f"{v:+7.2f}" for v in eH))
 
     print("\n=== ducts: bulk velocity error % (grid 400 / 800); A is D7, B adds nu_t <= 0.30 k/|S| ===")
