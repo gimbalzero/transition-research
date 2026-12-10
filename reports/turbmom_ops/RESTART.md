@@ -75,8 +75,14 @@ geometries without retuning.
 - Parent screen: the correlation coefficient -uv/(u'v') is 0.35-0.45 in every flow (textbook), but drifts with Re
   in the channel (0.45 to 0.37, inactive u'), so it is not the invariant. B falls with height in the channel
   (0.75-0.86 near the wall, 0.60-0.64 at y/h 0.5-0.7), toward the free-shear values.
-- R67 (running, session_017M8mhtUszw4okbab4A7yzx, branch claude/turbmom-unify-r67): does B follow wall distance
-  or the stress fraction? Couette (stress fraction 1) and APG boundary layers separate the two.
+- R67 (negative): B = -uv/v'^2 is 0.65-0.8 wherever a wall layer carries its own stress, neither a wall-distance
+  nor a stress-fraction law; it falls only where v'^2 is transported in (centreline, BL edge).
+- R68 (negative): no single-point model predicts phi = v'^2/k. The plane wake and mixing layer have phi > 2/3
+  (v'^2/w'^2 1.4-1.7), a spanwise-roller signature that return-to-isotropy models cannot reach; the jets' low phi
+  is slow release of u'^2 (effective IP c1 1.1-2.2 against 3.0-4.8 in wake and mixing layer).
+- R69 (running, session_017M8mhuUyikp1FKT5tFwGe9): does the inviscid instability of the measured mean profile
+  (most-amplified Rayleigh mode) predict phi or B across the free flows? Channel expected to fail (no inflection).
+- Usage: archive each child as soon as it is merged (see lessons). R60-R68 children are archived.
 
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
