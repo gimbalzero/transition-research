@@ -51,3 +51,7 @@ about 5 h lost to the worker restart during orientation; rework 3 min (caught be
 
 R69 (mean-profile Rayleigh mode as predictor of phi, data-first, negative): 15 min wall, decisive at 6 min,
 compute under 1 min per run, rework 2 min, no waiting. The fastest run so far.
+
+R70 (v'^2 as carried memory, within-class, negative): about 12 min active (inventory 2.4, rule 0.8, digitise+code
+2.5, write-up 3), pytest overlapped, no stalls. Papers missing: Marasli et al. 1989, Oster & Wygnanski 1982,
+Ho & Huang 1982, Weisbrot & Wygnanski 1988.
