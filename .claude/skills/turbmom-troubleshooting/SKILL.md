@@ -1,0 +1,23 @@
+---
+name: turbmom-troubleshooting
+description: Known errors and their fixes in this project (environment, solvers, git merges, sessions, verification, data access). Read before debugging anything that fails.
+---
+# Known problems and fixes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `ModuleNotFoundError: scipy` after a restart | container restart dropped packages | `turbmom-env-setup` step 1 |
+| Tests or solves very slow | multithreaded BLAS on small matrices | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1` |
+| verify_logs DIFF on a wall-jet number (e.g. edge/y1/2 1.33 vs 1.75) | march not step-converged, so the number depends on the machine (Result 53) | report two step sizes; do not count unconverged rows |
+| verify_logs DIFF, same numbers but different line count | log format changed, not the science | regenerate the log and say so in the commit |
+| Plan-index merge conflict | parallel sessions each added a line | sessions no longer edit the index; the parent keeps all lines sorted |
+| Merge conflict in `src/turbmom/sigma.py` or another shared solver | two results added option branches | keep both branches (each behind its own option); test the import and run pytest |
+| Child idle with a run "in progress" | the turn ended while a background job ran; the job is lost | never end a turn with a job running; the parent resumes the child |
+| Child idle for hours | usage limit (shared across sessions) | the parent resumes it with send_message after the reset |
+| Round jet does not converge (alternates) | production site jumps between two peaks of tau dU/dr | take tau_o at max of r tau dU/dr (Result 60) |
+| Mixing-layer rate drifts with the grid | the eddy length goes to zero at the fronts | grid-converge (n 1201 vs 2401); Result 52's r = 0.6 row was 0.051, not in range |
+| Scorecard value differs from a published result | different machine or step size | rerun with the published cfg; flag it as machine-dependent |
+| Headless download refused, or "Unauthorized Access" | publisher pages are blocked for automation | ask the owner (`turbmom-get-papers`) |
+| Drive upload fails | file over about 7 MB | compress with ghostscript `/ebook`; upload one at a time |
+| An idea seems promising a priori but fails in solution | tautological screen (e.g. P*Sh = tau/tau_R) | check that the screen's quantity is not defined by the target |
+| Started verification in a conflicted tree | merge markers left in the tree | `git diff --name-only --diff-filter=U` must be empty before running anything |

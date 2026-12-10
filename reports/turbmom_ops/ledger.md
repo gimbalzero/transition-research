@@ -1,0 +1,22 @@
+# Operations ledger: how long each result took, and why
+
+The parent session keeps this ledger. Rows before Result 62 are backfilled from session timestamps (created to last
+update). That span includes stalls and any later follow-up, so it is an upper bound. From Result 62 on, the rows come
+from each session's measured run report.
+
+| Result | Session wall time (h) | Compute-heavy part | Known stalls / rework | Outcome |
+|---|---|---|---|---|
+| 50 transported sigma | 1.6 | jets in similarity form | | negative |
+| 51 data-first invariant | 0.2 | a-priori only | | diagnostic |
+| 52 walls = fronts | 2.0 | marched wall jet (not step-converged) | march artefact found and fixed | mixed |
+| 53 carried length | 0.85 | wall jet | published wall-jet number later found machine-dependent (verify_logs: edge/y1/2 1.33 vs 1.75) | mixed |
+| 56 region limit | 0.5 | similarity solves | | negative |
+| 57 finite eddy | 4.4 | | usage-limit stalls, resumed by parent | negative |
+| 58 shape law | 4.0 | a-priori sweeps | usage-limit stalls | negative |
+| 59 front + length limit | ~5 (shared session with 54) | APG marches | renumbered | negative |
+| 60 entrainment + region W | 4.6 | full scorecard, mixing-layer grid | usage-limit stall; went idle with a harness run "in progress" | mixed |
+| 61 D2 + D3 | 1.05 | full scorecard (51/73), round wake | none visible | mixed; best scorecard |
+
+Parent-side costs measured:
+- verify_logs for Result 60's three scripts: about 60 min serial on 4 CPUs. pytest: 2.8 min (73 tests).
+- From Result 61 on, verification runs in the background after merging (owner instruction), so it no longer blocks.

@@ -1,0 +1,41 @@
+---
+name: turbmom-parent-orchestrate
+description: For the parent (orchestrating) session - launching research child sessions, the launch prompt template, monitoring without polling, resuming after usage limits, merging results to main, background verification, and the self-improving timing loop. Use whenever you coordinate other sessions.
+---
+# Parent orchestration
+
+## Launch
+- Create the session with `create_session`: `source_url` the repo, `source_revision` main or a pushed commit,
+  `outcome_branch claude/turbmom-<topic>`, tags `["turbmom","unify"]`, `permission_mode auto`.
+- Prompt template, kept short; the skills carry the method:
+  "You are a research session ... Load the `turbmom-run-result` skill and follow it. Read RNN.md (the files that
+  matter). CONTEXT: <what the last result established, with numbers>. TASK: Result NN: <rule or idea>, <the declared
+  diagnostics>, <the required held-out tests>. Report to session <parent id>."
+- Run two or three children in parallel on independent questions. Usage limits are shared across the account, so
+  more children stall each other.
+- Screen ideas yourself first (`turbmom-quick-screen`). Do not launch a session for a rule that fails a data-only
+  screen.
+
+## Monitor (no long sleeps or scheduled 30-40 min wake-ups; the owner forbids them)
+- Children report at milestones: rule committed, decisive fail, blocked, final. Their messages wake you.
+- For local jobs, use Bash `run_in_background` with a command that exits when the job is done, or Monitor with a
+  bounded loop.
+- Check children (`list_sessions children=true`; `get_session`) whenever a usage limit resets. Resume any child
+  that is idle but unfinished with `send_message` ("usage limit reset: continue").
+
+## Merge (owner policy: merge first, verify in the background)
+1. `git fetch origin <branch> && git merge --no-edit FETCH_HEAD`. If the plan index conflicts, keep every line,
+   sorted by result number.
+2. Add the child's "Index line" to `reports/Turbulent momentum transport plan.md`.
+3. Push the branch and `git push origin HEAD:main`.
+4. Verify in a separate worktree, in the background:
+   `git worktree add <scratch>/wtNN HEAD; (python3 tools/verify_logs.py <scripts>; python3 -m pytest -q) > log`.
+   If a check fails, fix it afterwards.
+5. Review child code changes to shared solvers (`code-review` skill, medium) when they touch `src/turbmom/`.
+
+## Self-improving loop (after every result)
+- Append the child's run report numbers to `reports/turbmom_ops/ledger.md`.
+- Turn each new hiccup into a line in `reports/turbmom_ops/lessons.md`, and into a skill or brief change when it
+  recurs.
+- Update `reports/turbmom_ops/RESTART.md` (state of the research) and the CLAUDE.md skill table if skills change.
+- Notify the owner only for a verified groundbreaking result, in 2 sentences. Be honest; never overclaim.
