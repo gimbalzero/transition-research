@@ -17,7 +17,11 @@ stop at the first decisive failure.
    wake/plane wake about 0.8 (Results 36, 58, 61). Any rule that cannot move these is dead.
 3. **Similarity solve.** `unify.symmetric(kind=...)` for plane_jet, round_jet, plane_wake and round_wake: seconds
    to minutes each.
-4. **Scorecard fast mode.** `from turbmom.scorecard import score; score(model_dict, "fast")`. Full mode is the slow path
-   (tens of minutes or more on 4 CPUs; measure it and record it in the ledger). Use it only for the published table.
+4. **Scorecard fast mode.** `from turbmom.scorecard import score; score(model_dict, "fast", row_cache=True)`.
+   Full mode is the slow path (r61 alone: about 20 min cold on 4 CPUs). With `row_cache=True`, rows the new option
+   does not act on are reused from any earlier run of the same code, so a full-mode check of an option that acts
+   on a few rows costs only those rows (see `reports/turbmom_ops/infra_speed.md` for measured times).
+5. **Held-out preview.** `heldout.run(model, grids=("g1",), ml_n={0.9: (2401, 4801)}, row_cache=True)` gives the
+   held-out flags on the coarse similarity grid in about half the full time; the real result uses the defaults.
 
 Report the screen in the result file, or in the parent's notes if the idea is dropped.

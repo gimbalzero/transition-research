@@ -1236,7 +1236,7 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
             xe = xe_new                                        # (unused by k-omega)
     last = np.array(Shist[-200:])
     out = dict(S=S, xi=xi, f=f, N=N, xe=xe, x01=x01, iters=it + 1, converged=bool(conv),
-               S_drift=float((last.max() - last.min()) / S))
+               S_drift=float((last.max() - last.min()) / S), S_last=np.array(Shist[-10:]))
     if closure == "sigma":
         out["Sig"] = Sig; out["Sig_eq"] = (Lam * fp) ** 2
     if closure == "carried":

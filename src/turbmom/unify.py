@@ -232,6 +232,7 @@ def mixing_layer(beta, r=0.6, kappa=KAPPA, p=P, n=1201, L=None, iters=400000, to
     u = r + (1 - r) * 0.5 * (1 + np.tanh(eta / (0.08 * L)))
     i0 = n // 2
     lam_lo = lam_hi = None
+    S_hist = []                                   # S every 200 pseudo-time steps (diagnostic only)
     nuR = None
     region = nut == "region"
     dnu = 0.0
@@ -282,6 +283,9 @@ def mixing_layer(beta, r=0.6, kappa=KAPPA, p=P, n=1201, L=None, iters=400000, to
         A[1, -1] = 1; A[2, -2] = 0; rhs[-1] = 1.0
         un = solve_banded((1, 1), A, rhs)
         ch = np.max(np.abs(un - u)) / ((1 - r) * dt); u = un
+        if it % 200 == 0:
+            gg = (u - r) / (1 - r)
+            S_hist = (S_hist + [0.5 * (1 + r) / (1 - r) * (np.interp(0.9, gg, eta) - np.interp(0.1, gg, eta))])[-10:]
         if ch < tol and abs(lh_new - lam_hi) < 1e-6 * W and abs(ll_new - lam_lo) < 1e-6 * W and dnu < 1e-6:
             break
     g = (u - r) / (1 - r)
@@ -289,4 +293,4 @@ def mixing_layer(beta, r=0.6, kappa=KAPPA, p=P, n=1201, L=None, iters=400000, to
     Us, Uc = 1 - r, 0.5 * (1 + r)
     return dict(S=(Uc / Us) * (y09 - y01), eta=eta, u=u, lam=lam, nut=nut, nuR=nuR, W=W, Wg=hi1 - lo1, lamE_hi=lam_hi / W,
                 lamE_lo=lam_lo / W, vE_um_hi=vE_hi / um, vE_um_lo=vE_lo / um, iters=it + 1,
-                converged=bool(ch < tol))
+                converged=bool(ch < tol), S_last=np.array(S_hist))

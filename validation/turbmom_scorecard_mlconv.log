@@ -1,0 +1,46 @@
+MIXING-LAYER ROWS, grid-converged (mode full_mlconv: n 2401/4801, Richardson order 1) vs the published table (full: path r52 n 1201, marched n 801); target S 0.06-0.11
+* = a stop test not met on some grid
+model         r published    n2401    n4801 4801/2401-1 Richardson  pass pub -> conv
+Principle     0    0.0769   0.0702   0.0691    -1.5e-02     0.0681  pass -> pass
+Principle   0.6    0.0580   0.0580   0.0580    -1.4e-04     0.0580  fail -> fail
+Principle   0.9    0.0580   0.0580   0.0580    -4.8e-05     0.0580  fail -> fail
+Result 52     0    0.0631   0.0541   0.0494    -8.8e-02     0.0446  pass -> fail
+Result 52   0.6    0.0711   0.0613   0.0562    -8.3e-02     0.0511  pass -> fail
+Result 52   0.9    0.0721   0.0622   0.0567    -8.9e-02     0.0512  pass -> fail
+Result 53     0    0.0568   0.0479   0.0460    -3.9e-02     0.0442  fail -> fail
+Result 53   0.6    0.0411   0.0344   0.0285    -1.7e-01     0.0226  fail -> fail
+Result 53   0.9    0.0402   0.0347   0.0320    -7.8e-02     0.0293  fail -> fail
+Result 54     0    0.1411   0.1883   0.2026    +7.6e-02     0.2169  fail -> fail
+Result 54   0.6    0.1694   0.1706   0.1709    +2.0e-03     0.1713  fail -> fail
+Result 54   0.9    0.1699   0.1710   0.1713    +1.6e-03     0.1716  fail -> fail
+Result 56     0    1.6246   1.3712   1.3700    -8.7e-04     1.3688  fail -> fail
+Result 56   0.6    0.0722   0.0722   0.0722    -2.1e-04     0.0722  pass -> pass
+Result 56   0.9    0.0721   0.0721   0.0720    -1.7e-05     0.0720  pass -> pass
+k-w 2006      0    0.1338   0.1315   0.1303    -9.0e-03     0.1292  fail -> fail
+k-w 2006    0.6    0.0458   0.0459   0.0459    +2.9e-04     0.0459  fail -> fail
+k-w 2006    0.9    0.0435   0.0437   0.0437    +5.1e-04     0.0438  fail -> fail
+Result 60     0    0.0729   0.0652   0.0613    -6.0e-02     0.0574  pass -> fail
+Result 60   0.6    0.0848   0.0767   0.0725    -5.5e-02     0.0684  pass -> pass
+Result 60   0.9    0.0859   0.0779   0.0737    -5.4e-02     0.0695  pass -> pass
+Result 61     0    0.0631   0.0541   0.0494    -8.8e-02     0.0446  pass -> fail
+Result 61   0.6    0.0711   0.0613   0.0562    -8.3e-02     0.0511  pass -> fail
+Result 61   0.9    0.0721   0.0622   0.0567    -8.9e-02     0.0512  pass -> fail
+Result 63     0    0.2613   0.2570   0.2549    -8.1e-03     0.2528* fail -> fail
+Result 63   0.6    0.2868   0.2813   0.2784    -1.0e-02     0.2755* fail -> fail
+Result 63   0.9    0.2892   0.2833   0.2803    -1.0e-02     0.2774* fail -> fail
+
+ROW COUNT with the converged mixing-layer rows (published full-mode table -> converged)
+  Principle  mixing rows +0   rows passed 32/74 -> 32/74
+  Result 52  mixing rows -3   rows passed 43/73 -> 40/73
+  Result 53  mixing rows +0   rows passed 30/74 -> 30/74
+  Result 54  mixing rows +0   rows passed 31/74 -> 31/74
+  Result 56  mixing rows +0   rows passed 30/74 -> 30/74
+  k-w 2006   mixing rows +0   rows passed 32/74 -> 32/74
+  Result 60  mixing rows -1   (no published full-mode total)
+  Result 61  mixing rows -3   rows passed 51/73 -> 48/73
+  Result 63  mixing rows +0   (no published full-mode total)
+
+UNCONVERGED SOLVES (min/max of the last iterates of S):
+  r63 mixn|(0.0, 4801): stop test not met; S 0.25490; last 10 iterates S 0.25490 to 0.25490 (spread 0.00%)
+  r63 mixn|(0.6, 4801): stop test not met; S 0.27840; last 10 iterates S 0.27840 to 0.27840 (spread 0.00%)
+  r63 mixn|(0.9, 4801): stop test not met; S 0.28032; last 10 iterates S 0.28032 to 0.28032 (spread 0.00%)
