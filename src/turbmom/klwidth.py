@@ -68,14 +68,19 @@ def grid(geom, n, ri=None, first=None):
     return x
 
 
-def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10, maxit=3000, yp1=0.3, damp="local", form="d5"):
+def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10, maxit=3000, yp1=0.3, damp="local", form="d5",
+          wmode="r87"):
     """yp1: first-cell height in wall units of the estimated friction Reynolds number (mode 'bulk':
     the Dean correlation, Re_tau ~ 0.09 (2 Re_b)^0.88, times 1.5 for the faster inner wall).
     damp: 'wall' -> y+ = y u_tau(wall)/nu; 'local' -> y* = y sqrt(|tau|)/nu (the principle's form,
     d sqrt(tau_w) sqrt(t)/nu; the R87 rule).
     form: 'd5' -> L = 1.70 D [y^-n + W^-n]^(-1/n), L_eps = L (n 1.5 the rule);
           'd7' -> L = D [(1.43 y)^-n + W^-n]^(-1/n), L_eps = 2 L (n 2 the rule). With D on the whole L both reduce
-          to the van Driest mixing length in local equilibrium."""
+          to the van Driest mixing length in local equilibrium.
+    wmode: 'r87' (default) -> W = int|tau| dA over the wall's region / (tau_w x perimeter) (pipe: R/3 fixed);
+           'G' (Result 90, D18) -> W = G x planar width, planar width = int|tau| dr / tau_w over the region and
+           G = sigma.geom_factor of the solution's stress on that region (radius r; the zero-stress point added
+           with tau = 0), recomputed every iteration."""
     ck, er = (CK, 1.0) if form == "d5" else (CK7, 2.0)
 
     def length(y, W, yp):
@@ -116,10 +121,18 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
         tau = Cc * psi - G * phi
         return U, tau, G, Cc
 
+    def gwidth(sr, tr, tw):
+        """Result 90: G x planar width on one region (nodes sr, stress tr, wall stress tw)."""
+        from .sigma import geom_factor
+        o = np.argsort(sr); sr, tr = sr[o], tr[o]
+        return (geom_factor(sr, tr) if cyl else 1.0) * np.trapezoid(np.abs(tr), sr) / tw
+
     def geometry(tau, G, Cc):
         """zero-stress point, owner of each node, distance y to its wall, wall stress, width W."""
         if geom == "pipe":
-            y = 1 - s; tw = np.full_like(s, abs(tau[-1])); W = np.full_like(s, 1.0 / 3.0)
+            y = 1 - s; tw = np.full_like(s, abs(tau[-1]))
+            Wp = gwidth(s, tau, abs(tau[-1])) if wmode == "G" else 1.0 / 3.0
+            W = np.full_like(s, Wp)
             return y, tw, W, 0.0
         if cyl:
             r0 = np.sqrt(max(2 * Cc / G, 0.0)); F = lambda r: -G * r**3 / 6 + Cc * r
@@ -130,6 +143,9 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
         t1, t2 = abs(tau[0]), abs(tau[-1])
         p1, p2 = (s[0], s[-1]) if cyl else (1.0, 1.0)
         W1 = abs(F(r0) - F(s[0])) / (t1 * p1); W2 = abs(F(s[-1]) - F(r0)) / (t2 * p2)
+        if wmode == "G":
+            W1 = gwidth(np.append(s[own1], r0), np.append(tau[own1], 0.0), t1)
+            W2 = gwidth(np.append(r0, s[~own1]), np.append(0.0, tau[~own1]), t2)
         y = np.where(own1, s - s[0], s[-1] - s)
         return y, np.where(own1, t1, t2), np.where(own1, W1, W2), r0
 
@@ -176,7 +192,7 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
     out = dict(s=s, U=U, k=k, nut=nut, tau=tau, G=G, C=Cc, r0=r0, Ub=Ub, it=it, err=hist[-1],
                last=(min(hist[-20:]), max(hist[-20:])), converged=hist[-1] < tol)
     if geom == "pipe":
-        out["tw"] = (abs(tau[-1]),); out["W"] = (1.0 / 3.0,)
+        out["tw"] = (abs(tau[-1]),); out["W"] = (float(W[0]),)
     else:
         out["tw"] = (abs(tau[0]), abs(tau[-1])); out["W"] = (W[0], W[-1])
     if mode == "tau":
