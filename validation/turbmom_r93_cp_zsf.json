@@ -1,0 +1,250 @@
+[
+{
+"family": "coleman",
+"name": "3000",
+"var": "D7",
+"ok": true,
+"okB": true,
+"dev": [
+1.8947
+],
+"devB": [
+1.8947
+],
+"raw": [
+-0.4227
+]
+},
+{
+"family": "coleman",
+"name": "3000",
+"var": "D23",
+"ok": false,
+"okB": false,
+"dev": [
+2.2981
+],
+"devB": [
+4.6641
+],
+"raw": [
+2.3467
+]
+},
+{
+"family": "coleman",
+"name": "6000",
+"var": "D7",
+"ok": true,
+"okB": true,
+"dev": [
+-0.8383
+],
+"devB": [
+-0.8383
+],
+"raw": [
+-0.1415
+]
+},
+{
+"family": "coleman",
+"name": "6000",
+"var": "D23",
+"ok": true,
+"okB": true,
+"dev": [
+-0.3214
+],
+"devB": [
+1.7588
+],
+"raw": [
+2.4556
+]
+},
+{
+"family": "coleman",
+"name": "12000",
+"var": "D7",
+"ok": true,
+"okB": true,
+"dev": [
+1.9419
+],
+"devB": [
+1.9419
+],
+"raw": [
+1.8656
+]
+},
+{
+"family": "coleman",
+"name": "12000",
+"var": "D23",
+"ok": false,
+"okB": false,
+"dev": [
+2.5809
+],
+"devB": [
+4.4437
+],
+"raw": [
+4.3674
+]
+},
+{
+"family": "cheng",
+"name": "4000",
+"var": "D7",
+"ok": false,
+"okB": false,
+"dev": [
+3.4689,
+3.2446
+],
+"devB": [
+3.4689,
+3.2446
+],
+"raw": [
+1.5232,
+3.2446
+]
+},
+{
+"family": "cheng",
+"name": "4000",
+"var": "D23",
+"ok": false,
+"okB": false,
+"dev": [
+3.0499,
+0.498
+],
+"devB": [
+5.3807,
+0.498
+],
+"raw": [
+3.4349,
+0.498
+]
+},
+{
+"family": "cheng",
+"name": "6000",
+"var": "D7",
+"ok": false,
+"okB": false,
+"dev": [
+1.2669,
+2.3483
+],
+"devB": [
+1.2669,
+2.3483
+],
+"raw": [
+1.0249,
+2.3483
+]
+},
+{
+"family": "cheng",
+"name": "6000",
+"var": "D23",
+"ok": true,
+"okB": false,
+"dev": [
+0.902,
+-0.2816
+],
+"devB": [
+3.0712,
+-0.2816
+],
+"raw": [
+2.8292,
+-0.2816
+]
+},
+{
+"family": "cheng",
+"name": "10000",
+"var": "D7",
+"ok": false,
+"okB": false,
+"dev": [
+0.9223,
+3.0377
+],
+"devB": [
+0.9223,
+3.0377
+],
+"raw": [
+1.4302,
+3.0377
+]
+},
+{
+"family": "cheng",
+"name": "10000",
+"var": "D23",
+"ok": true,
+"okB": false,
+"dev": [
+0.6475,
+0.499
+],
+"devB": [
+2.6329,
+0.499
+],
+"raw": [
+3.1408,
+0.499
+]
+},
+{
+"family": "cheng",
+"name": "20000",
+"var": "D7",
+"ok": false,
+"okB": false,
+"dev": [
+0.0217,
+2.4531
+],
+"devB": [
+0.0217,
+2.4531
+],
+"raw": [
+-0.1045,
+2.4531
+]
+},
+{
+"family": "cheng",
+"name": "20000",
+"var": "D23",
+"ok": true,
+"okB": true,
+"dev": [
+-0.2165,
+0.0683
+],
+"devB": [
+1.5935,
+0.0683
+],
+"raw": [
+1.4673,
+0.0683
+]
+}
+]

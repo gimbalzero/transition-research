@@ -1,0 +1,18 @@
+Coleman 2017: V = Uw/u_tau = 1/sqrt(2P) at the P of exactly zero APG stress (as turbmom_r92_cp_zsf.py)
+Re  3000 D7  | V DNS 10.660 model 10.615/10.615 err -0.42% (E_ch -2.32, diff +1.89; B -2.32, diff +1.89) | Re_tau DNS 281.4 model 282.6 | conv True | PASS (B PASS)
+Re  3000 D23 | V DNS 10.660 model 10.910/10.910 err +2.35% (E_ch +0.05, diff +2.30; B -2.32, diff +4.66) | Re_tau DNS 281.4 model 275.0 | conv True | FAIL (B FAIL)
+Re  6000 D7  | V DNS 11.403 model 11.387/11.387 err -0.14% (E_ch +0.70, diff -0.84; B +0.70, diff -0.84) | Re_tau DNS 526.2 model 526.9 | conv True | PASS (B PASS)
+Re  6000 D23 | V DNS 11.403 model 11.683/11.683 err +2.46% (E_ch +2.78, diff -0.32; B +0.70, diff +1.76) | Re_tau DNS 526.2 model 513.6 | conv True | PASS (B PASS)
+Re 12000 D7  | V DNS 11.945 model 12.168/12.168 err +1.87% (E_ch -0.08, diff +1.94; B -0.08, diff +1.94) | Re_tau DNS 1004.6 model 986.2 | conv True | PASS (B PASS)
+Re 12000 D23 | V DNS 11.945 model 12.467/12.467 err +4.37% (E_ch +1.79, diff +2.58; B -0.08, diff +4.44) | Re_tau DNS 1004.6 model 962.6 | conv True | FAIL (B FAIL)
+
+Cheng 2023 (DNS: 4000, 6000; WRLES: 1e4, 2e4): V1 = Re/Re_tau,t; V2 = tan(theta_c) = Ub/Uc
+Re    4000 D7  | Re_tau,t DNS 304 model 299.4 | V1 DNS 13.158 model 13.358/13.358 err +1.52% (E_ch -1.95, diff +3.47; B -1.95, diff +3.47) | theta_c DNS 36.0 model 36.87 | V2 err +3.24% | conv True | FAIL (B FAIL)
+Re    4000 D23 | Re_tau,t DNS 304 model 293.9 | V1 DNS 13.158 model 13.610/13.610 err +3.43% (E_ch +0.38, diff +3.05; B -1.95, diff +5.38) | theta_c DNS 36.0 model 36.14 | V2 err +0.50% | conv True | FAIL (B FAIL)
+Re    6000 D7  | Re_tau,t DNS 433 model 428.6 | V1 DNS 13.857 model 13.999/13.999 err +1.02% (E_ch -0.24, diff +1.27; B -0.24, diff +1.27) | theta_c DNS 36.7 model 37.34 | V2 err +2.35% | conv True | FAIL (B FAIL)
+Re    6000 D23 | Re_tau,t DNS 433 model 421.1 | V1 DNS 13.857 model 14.249/14.249 err +2.83% (E_ch +1.93, diff +0.90; B -0.24, diff +3.07) | theta_c DNS 36.7 model 36.62 | V2 err -0.28% | conv True | PASS (B FAIL)
+Re   10000 D7  | Re_tau,t DNS 685 model 675.3 | V1 DNS 14.599 model 14.808/14.807 err +1.43% (E_ch +0.51, diff +0.92; B +0.51, diff +0.92) | theta_c DNS 37.0 model 37.83 | V2 err +3.04% | conv True | FAIL (B FAIL)
+Re   10000 D23 | Re_tau,t DNS 685 model 664.1 | V1 DNS 14.599 model 15.057/15.057 err +3.14% (E_ch +2.49, diff +0.65; B +0.51, diff +2.63) | theta_c DNS 37.0 model 37.14 | V2 err +0.50% | conv True | PASS (B FAIL)
+Re   20000 D7  | Re_tau,t DNS 1256 model 1257.3 | V1 DNS 15.924 model 15.907/15.907 err -0.10% (E_ch -0.13, diff +0.02; B -0.13, diff +0.02) | theta_c DNS 37.7 model 38.37 | V2 err +2.45% | conv True | FAIL (B FAIL)
+Re   20000 D23 | Re_tau,t DNS 1256 model 1237.8 | V1 DNS 15.924 model 16.158/16.157 err +1.47% (E_ch +1.68, diff -0.22; B -0.13, diff +1.59) | theta_c DNS 37.7 model 37.72 | V2 err +0.07% | conv True | PASS (B PASS)
+cases passing (primary / reading B): D7 3/7 / 3/7; D23 4/7 / 2/7

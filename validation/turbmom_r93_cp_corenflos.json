@@ -1,0 +1,148 @@
+[
+{
+"family": "corenflos",
+"name": "pure_poiseuille",
+"var": "D7",
+"ok": true,
+"okB": true,
+"dev": [
+0.8456,
+-0.0
+],
+"devB": [
+0.8456,
+-0.0
+],
+"raw": [
+-3.6244,
+-0.0
+]
+},
+{
+"family": "corenflos",
+"name": "pure_poiseuille",
+"var": "D23",
+"ok": true,
+"okB": false,
+"dev": [
+0.5329,
+0.0
+],
+"devB": [
+3.1029,
+0.0
+],
+"raw": [
+-1.3671,
+0.0
+]
+},
+{
+"family": "corenflos",
+"name": "poiseuille_type",
+"var": "D7",
+"ok": false,
+"okB": false,
+"dev": [
+-1.9082,
+-23.1093
+],
+"devB": [
+-1.9082,
+-23.1093
+],
+"raw": [
+-6.3782,
+-23.1093
+]
+},
+{
+"family": "corenflos",
+"name": "poiseuille_type",
+"var": "D23",
+"ok": false,
+"okB": false,
+"dev": [
+-2.4256,
+-20.8934
+],
+"devB": [
+0.1444,
+-20.8934
+],
+"raw": [
+-4.3256,
+-20.8934
+]
+},
+{
+"family": "corenflos",
+"name": "intermediate_type",
+"var": "D7",
+"ok": false,
+"okB": false,
+"dev": [
+-1.5942
+],
+"devB": [
+-1.5942
+],
+"raw": [
+-6.0642
+]
+},
+{
+"family": "corenflos",
+"name": "intermediate_type",
+"var": "D23",
+"ok": false,
+"okB": false,
+"dev": [
+-2.3497
+],
+"devB": [
+0.2203
+],
+"raw": [
+-4.2497
+]
+},
+{
+"family": "corenflos",
+"name": "couette_type",
+"var": "D7",
+"ok": false,
+"okB": false,
+"dev": [
+-6.8888,
+15.2366
+],
+"devB": [
+-6.8888,
+15.2366
+],
+"raw": [
+-11.3588,
+15.2366
+]
+},
+{
+"family": "corenflos",
+"name": "couette_type",
+"var": "D23",
+"ok": false,
+"okB": false,
+"dev": [
+-7.1106,
+15.9944
+],
+"devB": [
+-4.5406,
+15.9944
+],
+"raw": [
+-9.0106,
+15.9944
+]
+}
+]
