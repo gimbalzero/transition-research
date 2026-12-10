@@ -275,3 +275,11 @@ unforced wake), equal lengths λGT, to-wall treatment. Inside its band: wake (ca
 0.7–2.5 points the wrong way: the wake calibration and the wall flows pull C in opposite directions.
 K1 is not a viable candidate as frozen; the absolute jet rates and the wall/free constant are the two large gaps.
 Next free result number: 97.
+
+**2026-12-10, literature check and D28.** Literature (sub-agent, abstracts and open reports): the blocking-ratio form
+of D27 not found as such (closest: Hunt, Spalart & Mansour 1987; Durbin 1991); the axisymmetric factor G of Result
+90 not found; no published quantitative account of the space-to-time step for plane jets. Papers not obtained are
+listed in the derivation log. D28 (data): v²/k rises with y/Λ across channel, pipe, open channel, boundary layer and
+Couette (0.24 at y/Λ 0.23 to 0.44 above 1; 12–24% spread per bin, 55–85% at fixed y/δ); ν_t = c′ v² k/ε holds with
+c′ 0.170–0.178 across the Re_τ 2003 channel (published v²-model result). Direction: an algebraic wall-normal share
+as a function of y/Λ; needs budgets for other flows (Codex item 3) before a forward test.

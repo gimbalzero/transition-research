@@ -1213,3 +1213,42 @@ Anderson, LaRue & Libby 1979, Fekete 1970; no spreading numbers could be read.
 **Not obtained (full text):** Hunt & Graham 1978; Hunt 1984; Durbin 1991; Rodi, Mansour & Michelassi 1993; Pope 1978;
 Rubel 1985; Wilcox 2008; NASA SP-321; Bradbury & Riley 1967; Everitt & Robins 1978; da Silva & Pereira 2008;
 van Reeuwijk & Holzner 2014; Moser, Rogers & Ewing 1998; Stanley, Sarkar & Mellado 2002; Teixeira & Belcher 2000.
+
+## D28. The wall-normal share of the energy against y/Λ: a partial collapse that includes Couette (2026-12-10) — DATA; overlaps published v²-based modelling
+
+**Literature first.** See the literature check above: ν_t = c′ v² k/ε is Durbin (1991); a dissipation length built
+on v² with wall blocking is Hunt, Spalart & Mansour (1987). Results 66–68 and 80 of this project tested stress/v²
+and v²/k at fixed y/δ. New here: the same ratios against y/Λ, and with the true dissipation in the channel.
+
+**Data** (`validation/turbmom_d28_v2_share_vs_ylambda.py`; 12 DNS cases; dissipation from the budget for channel
+550–2003, from production elsewhere at 0.1 ≤ y/δ ≤ 0.6):
+
+| y/Λ | v²/k (min–max) | families in the bin |
+|---|---|---|
+| 0.15–0.25 | 0.20–0.25 | Couette |
+| 0.25–0.35 | 0.25–0.30 | Couette, channel, open channel |
+| 0.35–0.45 | 0.30–0.36 | channel, pipe, open channel, boundary layer |
+| 0.45–0.55 | 0.34–0.40 | same |
+| 0.55–0.70 | 0.38–0.44 | channel, pipe, boundary layer |
+| 0.70–0.90 | 0.39–0.44 | same |
+| 0.90–1.60 | 0.42–0.44 | channel, boundary layer |
+
+1. v²/k rises monotonically with y/Λ over all five wall families and levels off near 0.44 above y/Λ ≈ 1. Within a
+   bin the spread is 12–24% (part of it the bin width); at fixed y/δ the same cases spread by 55–85% (D16). Couette,
+   which fails every k-based statement so far, lies on the low end of the same curve (y/Λ ≈ 0.23, v²/k ≈ 0.24).
+   Caveat: k appears in both axes, so extra streamwise energy lowers v²/k and y/Λ together; the collapse is partly
+   built in and is weaker evidence than it looks.
+2. The constant of ν_t = c′ v² k/ε with the true dissipation: 0.170–0.178 across the whole channel at Re_τ 2003
+   (y/h 0.1 to 0.6), 0.19–0.21 at 950, 0.20–0.24 at 550 (a clear low-Reynolds trend). With the production proxy:
+   boundary layer 0.18–0.20, Couette 0.14–0.18. This is the published v²-model result recovered from our data, not
+   a new finding; it confirms that the stress follows v² and the time scale k/ε far better than it follows k and a
+   length (D27's B varies by a factor 1.7 across the same channel).
+
+**What this means for the search.** Every data test since D16 says the same thing: the momentum-carrying velocity
+is the wall-normal one, and the factor 2 between wall and free-shear constants (D6, D23, D26, D27, Result 96's
+conflict over C) is the wall-normal share changing from 0.30 to about 0.45–0.5. A model that carries only k cannot
+hold one constant across wall and free flows. The candidate statement that would be ours, if it survives, is the
+algebraic one in the table: the wall-normal share as a function of wall distance over eddy size, in place of the
+elliptic equation of the published models. It needs (a) true-dissipation budgets for the other families (Codex
+item 3), (b) a free-shear value of the share and why jets (0.52) and wakes differ, and (c) a forward test in the
+to-wall solver, before it is worth a result number.
