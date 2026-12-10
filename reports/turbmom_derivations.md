@@ -946,7 +946,7 @@ margin). The next derivation should ask what a turbulent zero-shear end does to 
 is carried into a region that produces none, which is the same marginal-decay physics as D21. A candidate must be
 stated for one functional that applies unchanged to every flow before any forward run.
 
-## D23. The duct core is the wake model: equal transport and dissipation lengths away from walls (2026-12-10) — SUPPORTED post hoc in ducts; partial in the boundary layer; blind test = Result 93
+## D23. The duct core is the wake model: equal transport and dissipation lengths away from walls (2026-12-10) — NOT CONFIRMED: blind Result 93 PARTIAL; the duct gain depends on the near-wall treatment of the solver
 
 **Literature first.** From memory, to be checked: that a wall shortens the transport length relative to the
 dissipation length (blocking of the wall-normal motion) is standard in near-wall modelling (Hunt & Graham 1978;
@@ -1012,3 +1012,18 @@ channel: D23), 0.707 T where stress and turbulence end together (mixing layer, b
 free flows are covered by two numbers that differ by √2, with no separate wall-flow dissipation factor in the core.
 The √2 is D20's sum over layers, which failed blind on unequal layers (Result 92) under the D7 pair. What is still
 missing is one functional that gives T and 0.707 T in these cases and the right value when the two layers are unequal.
+
+**D23 outcome (Result 93, blind, same day): PARTIAL, and the duct support is withdrawn as stated.** Rows inside the
+gates of Results 87 and 92: D7 15/37, D23 16/37 (annulus 8 → 8; Couette–Poiseuille 7 → 8). Thin-rod annulus split
+−17.7/−9.3/−5.0 → −14.6/−6.5/−2.3%, but r_i/gap 0.25 moves to +5.3%. Pure Couette 2.0–2.9 points worse. The
+important finding is about my check, not the rule: in the solvers of Results 87 and 92, which integrate the energy
+equation to the wall, D7 already puts channel and pipe at −0.3 to +0.9% and D23 moves them to +1.5 to +3.0%. The
+solver I used for D7, D22 and D23 patches a mixing length below y+ = 60, and the two treatments differ by up to
+2.4 points on the same rule. The shift caused by D23 is the same in both (+1.5 to +2.1 points); whether it looks
+like an improvement depends on which near-wall treatment is used. **So D23 is a neutral restatement at the 2%
+level, not a gain**; what it keeps is the structural point (one model away from walls) at no measurable cost on
+unequal walls. **Consequences:** (1) D22's "ducts want 0.85–0.95" is uncertain by about ±0.15 for the same reason
+(a 1.5–2 point offset is 0.15–0.2 in ln a); (2) D24 used the boundary-layer solver with the same y+ = 60 patch, so
+its numbers carry the same 1.5–2 point uncertainty; (3) the 2% gate cannot separate rules that differ by less than
+the spread between our own two near-wall treatments. One wall treatment has to be fixed for all flows before any
+further duct or boundary-layer comparison is read at the 2% level.

@@ -225,3 +225,9 @@ Result 93 (reserved, child running) is the blind test on annulus and Couette–P
 C_f error −3.7 → −0.9% over Re_θ 1007–4061 (D7: +6.7 → +11.4), H within ±1.6%. So away from walls there is one model
 and two lengths, T (layer ends at a turbulent zero-shear place) and 0.707 T (free edge). Open: one functional that
 gives both and handles unequal layers (waiting on Codex item 6c data and Result 93).
+
+**2026-12-10, Result 93 (blind): PARTIAL.** D23 changes the gate count 15/37 → 16/37 on annulus and
+Couette–Poiseuille; in the to-wall solvers it moves ducts from −0.3..+0.9% to +1.5..+3.0%, so its duct gain was an
+artefact of the y+ 60 patch solver. D22–D24 numbers carry a 1.5–2 point solver uncertainty. Next: fix ONE near-wall
+treatment for every flow (ducts, boundary layer, annulus, Couette–Poiseuille) and redo the D22/D24 table in it
+before reading anything at 2%. Next free result number: 94.
