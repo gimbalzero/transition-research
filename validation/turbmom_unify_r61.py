@@ -274,7 +274,7 @@ if __name__ == "__main__":
     for rr, ns in ML_N.items():
         emit(f"  r={rr:<3g} " + "  ".join(f"n{n}: r_m {ML[(rr, n)]['rm']:.4f}" for n in ns) +
              f"   delta_m/(y09-y01) {ML[(rr, ns[-1])]['dm_D']:.3f}  delta_w/delta_m {ML[(rr, ns[-1])]['dw_dm']:.2f} (DNS 4.8, erf 4.44)")
-    rm9 = ML[(0.9, ML_N[0.9][-1])]["rm"]; c1 = 0.014 <= rm9 <= 0.022
+    rm9 = ML[(0.9, ML_N[0.9][-1])]["rm"]; c1 = bool(0.014 <= rm9 <= 0.022)
     emit(f"  c1 (r = 0.9, finest n {ML_N[0.9][-1]}: r_m {rm9:.4f} in 0.014-0.022): {c1}")
 
     emit(); emit("HELD-OUT (d): AXISYMMETRIC WAKE vs Johansson, George & Gourlay 2003 (disk S 0.68, DNS S 0.27)")
