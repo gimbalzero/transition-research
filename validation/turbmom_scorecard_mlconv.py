@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from turbmom import scorecard as SC  # noqa: E402
 
 HERE = Path(__file__).resolve()
-MODELS = ["principle", "r52", "r53", "r54", "r56", "komega", "r60", "r61"]
+MODELS = ["principle", "r52", "r53", "r54", "r56", "komega", "r60", "r61", "r63"]
 ONLY_MIX = dict(par=(), kkh=(), zpg=False, apg=(), sim=(), wake_march=False, walljet=False)
 KEYS = [f"S:mix{r:g}" for r in SC.MIX_R]
 
