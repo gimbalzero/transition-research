@@ -24,7 +24,7 @@ def parse(f):
         m = re.search(re.escape(lab) + r"[^\t\n]*\t+\s*([-\d.E+]+)", t)
         h[k] = float(m.group(1))
     body = t[t.find("UCL+-U+"):]
-    rows = re.findall(r"^\s*(\d+)\t([-\d.E+]+)\t([-\d.E+]+)\t([-\d.E+]+)\t([-\d.E+]+)", body, re.M)
+    rows = re.findall(r"^\s*(\d+)\t+([-\d.E+]+)\t+([-\d.E+]+)\t+([-\d.E+]+)\t+([-\d.E+]+)", body, re.M)
     return h, [(int(r[0]),) + tuple(float(x) for x in r[1:]) for r in rows]
 
 

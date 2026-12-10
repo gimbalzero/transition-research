@@ -136,6 +136,34 @@ def main():
         print(f" {m:10s} 3 BL C_f (NSTAP): {len(c3)}/{len(bn)} within 3% (err {min(eb):+.2f}% to {max(eb):+.2f}%)"
               f"  -> {'PASS' if len(c3) == len(bn) else 'FAIL'}")
         print(f" {m:10s} 4 BL log-region U+ (NSTAP): {len(c4)}/{len(bn)} within 1  -> {'PASS' if len(c4) == len(bn) else 'FAIL'}")
+    # ------------------------------------------------------------------ data-only diagnosis (added after the decisive
+    # answer; reads committed data only, no model solve): Superpipe vs the pipe DNS the principle is scored against
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from turbmom.data import load_all
+    dns = sorted((p.Re_tau, 8 / p.bulk() ** 2, 2 * p.bulk() * p.Re_tau) for p in load_all() if p.geometry == "pipe")
+    rt_d, lam_d, reb_d = (np.array(c) for c in zip(*dns))
+    print()
+    print("DATA-ONLY DIAGNOSIS (after the decisive answer; no model solve). Pipe DNS (Pirozzoli et al., data/pipe_dns)")
+    print(" vs Superpipe in the overlap, DNS lambda interpolated in ln Re_tau / ln Re_b (lambda in ln-ln):")
+    diag = []
+    for s in sorted(meas):
+        d = meas[s]
+        if not (rt_d.min() <= d["Re_tau"] <= rt_d.max()):
+            continue
+        lt = np.exp(np.interp(np.log(d["Re_tau"]), np.log(rt_d), np.log(lam_d)))
+        lb = np.exp(np.interp(np.log(d["Re_D"]), np.log(reb_d), np.log(lam_d)))
+        print(f"  survey {s:3d} Re_tau {d['Re_tau']:8.4g} Re_D {d['Re_D']:9.4g}: Superpipe/DNS - 1 = {100*(d['lam']/lt-1):+5.2f}% (matched Re_tau)"
+              f" {100*(d['lam']/lb-1):+5.2f}% (matched Re_D)")
+        diag.append(dict(survey=s, at_Re_tau=d["lam"] / lt - 1, at_Re_D=d["lam"] / lb - 1))
+    out["superpipe_vs_dns"] = diag
+    off = {m: np.mean([q["err_Re_tau"][1] for q in res_pipe if q["model"] == m and q["Re_tau"] <= RT_DNS]) for m in MODELS}
+    print(" Extrapolation drift: err(Re_tau) minus the model's mean err over the overlap surveys 4-11 (removes the")
+    print(" facility offset):")
+    for m in MODELS:
+        dr = [(q["survey"], 100 * (q["err_Re_tau"][1] - off[m])) for q in res_pipe if q["model"] == m and q["Re_tau"] > RT_DNS]
+        print(f"  {m:10s} overlap mean err {100*off[m]:+5.2f}%; drift " + " ".join(f"{s}:{v:+.2f}" for s, v in dr))
+    out["overlap_offset"] = off
     (V / "turbmom_r77_compare.json").write_text(json.dumps(out, indent=1))
 
 

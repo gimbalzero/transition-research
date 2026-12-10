@@ -1,0 +1,136 @@
+Result 77 comparison. PIPE: Superpipe (McKeon et al. 2004). err = model/measured - 1 (%).
+ r1/r2 = two resolutions; conv = agree within 2% (lambda) / 0.1 (U+). dU+ = max |U+model - U+meas| over 3 Re_tau^0.5 <= y+ <= 0.15 Re_tau (signed value at the max).
+ model      surv  Re_tau     lam_meas  | err@Re_tau r1    r2   conv | err@Re_D r2 | dU+ r1  r2   (npts) | flags
+ principle    4       1825  0.019277 |  -1.49  -1.48  Y  |  -1.32     | +0.39 +0.39 (7) Y | DNS-range 
+ principle    6       3328  0.016950 |  -2.91  -2.91  Y  |  -2.61     | +0.45 +0.45 (10) Y | DNS-range 
+ principle    8       5108  0.015255 |  -1.96  -1.96  Y  |  -1.77     | +0.33 +0.33 (12) Y | DNS-range 
+ principle    9       6617  0.014616 |  -3.19  -3.19  Y  |  -2.89     | +0.44 +0.44 (14) Y | DNS-range 
+ principle   10       8536  0.013814 |  -2.86  -2.86  Y  |  -2.59     | +0.38 +0.38 (15) Y | DNS-range 
+ principle   11  1.091e+04  0.013223 |  -3.45  -3.44  Y  |  -3.13     | +0.42 +0.42 (16) Y | DNS-range 
+ principle   12  1.485e+04  0.012425 |  -3.29  -3.28  Y  |  -3.00     | +0.47 +0.46 (17) Y | 
+ principle   13  1.978e+04  0.011777 |  -3.41  -3.40  Y  |  -3.11     | +0.46 +0.46 (19) Y | 
+ principle   14  2.528e+04  0.011283 |  -3.69  -3.68  Y  |  -3.37     | +0.52 +0.52 (20) Y | 
+ principle   15  3.287e+04  0.010731 |  -3.46  -3.45  Y  |  -3.17     | +0.50 +0.50 (21) Y | 
+ principle   17  5.453e+04  0.009870 |  -3.97  -3.96  Y  |  -3.65     | +0.60 +0.60 (23) Y | 
+ principle   18  7.648e+04  0.009400 |  -4.78  -4.77  Y  |  -4.41     | +0.79 +0.79 (25) Y | 
+ principle   19  1.022e+05  0.008946 |  -4.62  -4.61  Y  |  -4.27     | +0.73 +0.73 (26) Y | 
+ principle   20  1.279e+05  0.008593 |  -4.24  -4.23  Y  |  -3.92     | +0.74 +0.74 (27) Y | 
+ principle   21  1.657e+05  0.008259 |  -4.36  -4.35  Y  |  -4.04     | +0.70 +0.70 (28) Y | 
+ principle   22   2.17e+05  0.008005 |  -5.38  -5.37  Y  |  -4.99     | +0.94 +0.94 (30) Y | rough? 
+ principle   23  2.843e+05  0.007715 |  -5.76  -5.75  Y  |  -5.36     | +0.99 +0.98 (31) Y | rough? 
+ principle   26    5.3e+05  0.007044 |  -5.83  -5.81  Y  |  -5.43     | +0.96 +0.96 (34) Y | rough? 
+ sa           4       1825  0.019277 |  +1.94  +1.95  Y  |  +1.73     | +0.13 +0.13 (7) Y | DNS-range 
+ sa           6       3328  0.016950 |  +0.77  +0.78  Y  |  +0.70     | +0.15 +0.15 (10) Y | DNS-range 
+ sa           8       5108  0.015255 |  +1.89  +1.89  Y  |  +1.71     | -0.12 -0.12 (12) Y | DNS-range 
+ sa           9       6617  0.014616 |  +0.66  +0.67  Y  |  +0.60     | +0.11 +0.11 (14) Y | DNS-range 
+ sa          10       8536  0.013814 |  +1.05  +1.06  Y  |  +0.96     | -0.09 -0.09 (15) Y | DNS-range 
+ sa          11  1.091e+04  0.013223 |  +0.47  +0.48  Y  |  +0.43     | -0.09 -0.09 (16) Y | DNS-range 
+ sa          12  1.485e+04  0.012425 |  +0.67  +0.68  Y  |  +0.62     | -0.15 -0.15 (17) Y | 
+ sa          13  1.978e+04  0.011777 |  +0.57  +0.58  Y  |  +0.53     | -0.17 -0.17 (19) Y | 
+ sa          14  2.528e+04  0.011283 |  +0.30  +0.31  Y  |  +0.28     | -0.25 -0.25 (20) Y | 
+ sa          15  3.287e+04  0.010731 |  +0.55  +0.56  Y  |  +0.52     | -0.23 -0.23 (21) Y | 
+ sa          17  5.453e+04  0.009870 |  +0.05  +0.06  Y  |  +0.05     | -0.17 -0.18 (23) Y | 
+ sa          18  7.648e+04  0.009400 |  -0.78  -0.77  Y  |  -0.72     | -0.32 -0.32 (25) Y | 
+ sa          19  1.022e+05  0.008946 |  -0.61  -0.60  Y  |  -0.56     | +0.22 +0.22 (26) Y | 
+ sa          20  1.279e+05  0.008593 |  -0.21  -0.20  Y  |  -0.18     | +0.23 +0.23 (27) Y | 
+ sa          21  1.657e+05  0.008259 |  -0.33  -0.32  Y  |  -0.29     | +0.16 +0.16 (28) Y | 
+ sa          22   2.17e+05  0.008005 |  -1.38  -1.37  Y  |  -1.27     | +0.39 +0.39 (30) Y | rough? 
+ sa          23  2.843e+05  0.007715 |  -1.77  -1.76  Y  |  -1.64     | +0.43 +0.43 (31) Y | rough? 
+ sa          26    5.3e+05  0.007044 |  -1.82  -1.81  Y  |  -1.69     | +0.37 +0.37 (34) Y | rough? 
+ komega       4       1825  0.019277 |  -0.91  -0.90  Y  |  -0.80     | +0.45 +0.45 (7) Y | DNS-range 
+ komega       6       3328  0.016950 |  -2.83  -2.82  Y  |  -2.53     | +0.59 +0.59 (10) Y | DNS-range 
+ komega       8       5108  0.015255 |  -2.12  -2.11  Y  |  -1.90     | +0.53 +0.53 (12) Y | DNS-range 
+ komega       9       6617  0.014616 |  -3.45  -3.44  Y  |  -3.11     | +0.67 +0.66 (14) Y | DNS-range 
+ komega      10       8536  0.013814 |  -3.21  -3.19  Y  |  -2.90     | +0.65 +0.65 (15) Y | DNS-range 
+ komega      11  1.091e+04  0.013223 |  -3.86  -3.85  Y  |  -3.50     | +0.70 +0.69 (16) Y | DNS-range 
+ komega      12  1.485e+04  0.012425 |  -3.77  -3.75  Y  |  -3.43     | +0.77 +0.77 (17) Y | 
+ komega      13  1.978e+04  0.011777 |  -3.93  -3.92  Y  |  -3.58     | +0.76 +0.76 (19) Y | 
+ komega      14  2.528e+04  0.011283 |  -4.24  -4.23  Y  |  -3.87     | +0.84 +0.84 (20) Y | 
+ komega      15  3.287e+04  0.010731 |  -4.04  -4.02  Y  |  -3.70     | +0.83 +0.83 (21) Y | 
+ komega      17  5.453e+04  0.009870 |  -4.58  -4.57  Y  |  -4.21     | +0.93 +0.92 (23) Y | 
+ komega      18  7.648e+04  0.009400 |  -5.40  -5.39  Y  |  -4.98     | +1.12 +1.11 (25) Y | 
+ komega      19  1.022e+05  0.008946 |  -5.26  -5.24  Y  |  -4.86     | +1.04 +1.04 (26) Y | 
+ komega      20  1.279e+05  0.008593 |  -4.89  -4.87  Y  |  -4.52     | +1.08 +1.08 (27) Y | 
+ komega      21  1.657e+05  0.008259 |  -5.01  -5.00  Y  |  -4.64     | +1.03 +1.03 (28) Y | 
+ komega      22   2.17e+05  0.008005 |  -6.02  -6.01  Y  |  -5.59     | +1.28 +1.27 (30) Y | rough? 
+ komega      23  2.843e+05  0.007715 |  -6.41  -6.39  Y  |  -5.95     | +1.34 +1.33 (31) Y | rough? 
+ komega      26    5.3e+05  0.007044 |  -6.47  -6.45  Y  |  -6.03     | +1.32 +1.31 (34) Y | rough? 
+
+BOUNDARY LAYER: HRTF (Vallikivi et al. 2015). C_f err at the measured Re_theta (%), r1 r2; dU+ as above (r2).
+ in-facility spread: Pitot C_f interpolated to the NSTAP Re_theta / NSTAP C_f - 1:
+   case   5000 Re_theta 1.512e+04: +0.06%
+   case  10000 Re_theta 2.688e+04: +0.06%
+   case  15000 Re_theta 4.673e+04: +0.08%
+   case  25000 Re_theta 8.058e+04: +0.10%
+   case  40000 Re_theta  1.33e+05: +0.06%
+ model      probe case  Re_theta   Cf_meas   | err r1   r2   conv | dU+ r1  r2  (npts) conv
+ principle  NSTAP   3000      8402  0.002618 |  -0.80  -0.77  Y  | +0.55 +0.55 (3) Y
+ principle  NSTAP   5000 1.512e+04  0.002360 |  -0.63  -0.59  Y  | +0.30 +0.30 (3) Y
+ principle  NSTAP  10000 2.688e+04  0.002143 |  -0.44  -0.38  Y  | +0.12 +0.12 (5) Y
+ principle  NSTAP  15000 4.673e+04  0.001962 |  -0.29  -0.19  Y  | -0.64 -0.64 (5) Y
+ principle  NSTAP  25000 8.058e+04  0.001804 |  -0.17  -0.05  Y  | -0.50 -0.50 (6) Y
+ principle  NSTAP  40000  1.33e+05  0.001676 |  -0.08  +0.06  Y  | -0.47 -0.47 (7) Y
+ principle  NSTAP  70000 2.347e+05  0.001546 |  +0.02  +0.17  Y  | -0.56 -0.56 (9) Y
+ principle  Pitot   3000      9378  0.002567 |  -0.77  -0.73  Y  | +0.71 +0.71 (4) Y
+ principle  Pitot   5000 1.597e+04  0.002338 |  -0.61  -0.57  Y  | +0.45 +0.45 (5) Y
+ principle  Pitot  10000 2.844e+04  0.002124 |  -0.43  -0.36  Y  | +0.30 +0.30 (5) Y
+ principle  Pitot  15000  5.07e+04  0.001937 |  -0.27  -0.17  Y  | +0.22 +0.22 (7) Y
+ principle  Pitot  25000 9.057e+04  0.001773 |  -0.15  -0.02  Y  | +0.23 +0.23 (10) Y
+ principle  Pitot  40000 1.473e+05  0.001651 |  -0.06  +0.08  Y  | +0.21 +0.21 (10) Y
+ principle  Pitot  70000 2.233e+05  0.001557 |  +0.01  +0.16  Y  | -0.18 -0.18 (10) Y
+ komega     NSTAP   3000      8402  0.002618 |  +2.96  +2.95  Y  | +0.48 +0.48 (3) Y
+ komega     NSTAP   5000 1.512e+04  0.002360 |  +2.74  +2.73  Y  | +0.29 +0.29 (3) Y
+ komega     NSTAP  10000 2.688e+04  0.002143 |  +2.69  +2.68  Y  | +0.14 +0.14 (5) Y
+ komega     NSTAP  15000 4.673e+04  0.001962 |  +2.71  +2.70  Y  | -0.57 -0.57 (5) Y
+ komega     NSTAP  25000 8.058e+04  0.001804 |  +2.76  +2.74  Y  | -0.40 -0.39 (6) Y
+ komega     NSTAP  40000  1.33e+05  0.001676 |  +2.81  +2.79  Y  | -0.34 -0.34 (7) Y
+ komega     NSTAP  70000 2.347e+05  0.001546 |  +2.87  +2.85  Y  | -0.41 -0.41 (9) Y
+ komega     Pitot   3000      9378  0.002567 |  +2.90  +2.89  Y  | +0.65 +0.65 (4) Y
+ komega     Pitot   5000 1.597e+04  0.002338 |  +2.73  +2.72  Y  | +0.45 +0.45 (5) Y
+ komega     Pitot  10000 2.844e+04  0.002124 |  +2.69  +2.67  Y  | +0.32 +0.33 (5) Y
+ komega     Pitot  15000  5.07e+04  0.001937 |  +2.71  +2.70  Y  | +0.25 +0.25 (7) Y
+ komega     Pitot  25000 9.057e+04  0.001773 |  +2.77  +2.75  Y  | +0.30 +0.30 (10) Y
+ komega     Pitot  40000 1.473e+05  0.001651 |  +2.82  +2.81  Y  | +0.29 +0.29 (10) Y
+ komega     Pitot  70000 2.233e+05  0.001557 |  +2.87  +2.85  Y  | +0.22 +0.22 (10) Y
+ sa         NSTAP   3000      8402  0.002618 | +11.36  +5.66  N  | -1.09 -0.37 (3) N
+ sa         NSTAP   5000 1.512e+04  0.002360 | +18.67 +10.13  N  | -2.23 -1.18 (3) N
+ sa         NSTAP  10000 2.688e+04  0.002143 | +26.97 +16.21  N  | -3.47 -2.19 (5) N
+ sa         NSTAP  15000 4.673e+04  0.001962 | +32.41 +23.55  N  | -4.73 -3.69 (5) N
+ sa         NSTAP  25000 8.058e+04  0.001804 | +36.84 +29.26  N  | -5.22 -4.36 (6) N
+ sa         NSTAP  40000  1.33e+05  0.001676 | +39.75 +33.57  N  | -5.67 -4.96 (7) N
+ sa         NSTAP  70000 2.347e+05  0.001546 | +42.36 +37.14  N  | -6.16 -5.56 (9) N
+ sa         Pitot   3000      9378  0.002567 | +12.59  +6.36  N  | -0.99 -0.21 (4) N
+ sa         Pitot   5000 1.597e+04  0.002338 | +19.44 +10.63  N  | -2.09 -1.01 (5) N
+ sa         Pitot  10000 2.844e+04  0.002124 | +27.54 +16.90  N  | -3.26 -2.00 (5) N
+ sa         Pitot  15000  5.07e+04  0.001937 | +33.16 +24.66  N  | -4.17 -3.18 (7) N
+ sa         Pitot  25000 9.057e+04  0.001773 | +37.59 +30.34  N  | -4.87 -4.05 (10) N
+ sa         Pitot  40000 1.473e+05  0.001651 | +40.26 +34.31  N  | -5.35 -4.68 (10) N
+ sa         Pitot  70000 2.233e+05  0.001557 | +42.14 +36.87  N  | -5.75 -5.15 (10) N
+
+VERDICTS (r2 values; a row counts only if converged)
+ principle  1 pipe lambda (Re_tau > 12055): 0/12 within 2%  (err -5.81% to -3.28%; at Re_D -5.43% to -3.00%; first fail at Re_tau 14849.0)  -> FAIL
+ principle  2 pipe log-region U+: 18/18 within 1  (dU+ +0.33 to +0.98)  -> PASS
+ principle  3 BL C_f (NSTAP): 7/7 within 3% (err -0.77% to +0.17%)  -> PASS
+ principle  4 BL log-region U+ (NSTAP): 7/7 within 1  -> PASS
+ sa         1 pipe lambda (Re_tau > 12055): 12/12 within 2%  (err -1.81% to +0.68%; at Re_D -1.69% to +0.62%; first fail at Re_tau None)  -> PASS
+ sa         2 pipe log-region U+: 18/18 within 1  (dU+ -0.32 to +0.43)  -> PASS
+ sa         3 BL C_f (NSTAP): 0/7 within 3% (err +5.66% to +37.14%)  -> FAIL
+ sa         4 BL log-region U+ (NSTAP): 0/7 within 1  -> FAIL
+ komega     1 pipe lambda (Re_tau > 12055): 0/12 within 2%  (err -6.45% to -3.75%; at Re_D -6.03% to -3.43%; first fail at Re_tau 14849.0)  -> FAIL
+ komega     2 pipe log-region U+: 11/18 within 1  (dU+ +0.45 to +1.33)  -> FAIL
+ komega     3 BL C_f (NSTAP): 7/7 within 3% (err +2.68% to +2.95%)  -> PASS
+ komega     4 BL log-region U+ (NSTAP): 7/7 within 1  -> PASS
+
+DATA-ONLY DIAGNOSIS (after the decisive answer; no model solve). Pipe DNS (Pirozzoli et al., data/pipe_dns)
+ vs Superpipe in the overlap, DNS lambda interpolated in ln Re_tau / ln Re_b (lambda in ln-ln):
+  survey   4 Re_tau     1825 Re_D 7.434e+04: Superpipe/DNS - 1 = +3.27% (matched Re_tau) +2.89% (matched Re_D)
+  survey   6 Re_tau     3328 Re_D 1.446e+05: Superpipe/DNS - 1 = +4.39% (matched Re_tau) +3.94% (matched Re_D)
+  survey   8 Re_tau     5108 Re_D  2.34e+05: Superpipe/DNS - 1 = +3.32% (matched Re_tau) +2.98% (matched Re_D)
+  survey   9 Re_tau     6617 Re_D 3.096e+05: Superpipe/DNS - 1 = +4.59% (matched Re_tau) +4.17% (matched Re_D)
+  survey  10 Re_tau     8536 Re_D 4.109e+05: Superpipe/DNS - 1 = +3.94% (matched Re_tau) +3.58% (matched Re_D)
+  survey  11 Re_tau 1.091e+04 Re_D 5.369e+05: Superpipe/DNS - 1 = +4.44% (matched Re_tau) +4.03% (matched Re_D)
+ Extrapolation drift: err(Re_tau) minus the model's mean err over the overlap surveys 4-11 (removes the
+ facility offset):
+  principle  overlap mean err -2.64%; drift 12:-0.65 13:-0.76 14:-1.04 15:-0.81 17:-1.32 18:-2.13 19:-1.97 20:-1.59 21:-1.71 22:-2.73 23:-3.11 26:-3.17
+  sa         overlap mean err +1.14%; drift 12:-0.46 13:-0.56 14:-0.83 15:-0.57 17:-1.08 18:-1.91 19:-1.74 20:-1.33 21:-1.45 22:-2.50 23:-2.89 26:-2.95
+  komega     overlap mean err -2.72%; drift 12:-1.04 13:-1.20 14:-1.51 15:-1.31 17:-1.85 18:-2.67 19:-2.52 20:-2.15 21:-2.28 22:-3.29 23:-3.67 26:-3.73
