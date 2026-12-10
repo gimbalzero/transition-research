@@ -131,6 +131,9 @@ charter, no proposals.
 - **Audit.** After merging a result and before writing its row in `verification.md`, call the judge with
   `mode=AUDIT result=NN commit=<sha>`. Put its verdict in the verification row beside the replay outcome. A result
   whose audit is `NOT UPHELD` is not cited as a pass anywhere.
+- **Baseline row.** A decisive criterion counts as evidence for a new rule only if it includes a row that the
+  standard models committed in the repository (k-ω 2006, Spalart–Allmaras, mixing length) fail. Check the scorecard
+  log before freezing. (From the Result 97 audit.)
 - **Record.** Save each report unedited as `reports/turbmom_ops/judge/RNN_gate.md` or `RNN_audit.md`. Where the
   parent disagrees with a finding, the reply goes below the report in the same file; the report is never altered.
 - **Prompt.** Give the judge the mode, number and commit only. Do not describe what the result shows, what was

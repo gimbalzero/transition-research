@@ -1448,3 +1448,10 @@ gradients, where P > ε occurs.
 bands, plane wake 0.0534 and mixing layer 0.0137 below theirs. Walls: no single outer cap in units of the stress
 width serves ducts (1.6–1.9 W) and the boundary layer (0.95–1.0 T), and the result depends on which Λ enters Φ. The
 outer-length question is not closed by K2. See D30–D31 for what the wake data say about the free-shear misses.
+
+**D31 screen (negative).** With the bound |uv| ≤ 0.294 k added to K2 (option `kl["a1"]` in `sigma.similarity`;
+scratch screen, n 1001, not a logged result): plane wake 0.0534 → 0.0502, plane jet 0.1032 → 0.0873 (leaves its
+band 0.100–0.110). The bound is not inactive where P ≤ ε as claimed above: K2's stress per energy exceeds 0.294
+away from the stress peak (maximum 0.31 in the wake, 0.315 in the plane jet), and capping it there slows every
+layer. The mixing layer, already slow (0.0137), would slow further. Candidate K3 as outlined in D31 is dropped
+before reservation. The observation uv² ≈ 0.11 √k T ε at the stress peak stands as a data regularity only.
