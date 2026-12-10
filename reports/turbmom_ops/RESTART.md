@@ -249,3 +249,7 @@ Next free result number: 96.
 **2026-12-10, Result 96 reserved (child running).** One frozen candidate K1 (C fixed by the unforced temporal wake,
 C × 0.9; equal lengths λGT away from walls with λ = 1 or 1/√2; normal-stress term; to-wall treatment) run across
 every flow family with one constant set: the consolidated status table. Next free result number: 97.
+
+**2026-12-10, D25.** At high Reynolds number the boundary layer fits (0.6T, 1.2T) as well as (0.707T, 0.707T): it
+cannot decide the pairing. Robust statement: the boundary layer needs 0.59–0.60 of the duct's length in units of
+the stress width, in either pairing. Dissipation data (Codex item 3) must decide the pairing.

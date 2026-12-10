@@ -1054,3 +1054,33 @@ model with equal lengths; 0.707 T for a layer ending at a free edge (mixing laye
 number); ducts are within 1% with (W, 2W) and coefficient 1, and with equal lengths they want 1.2 W. So the duct
 core and the free-edge layer are NOT yet one statement: equal lengths help the boundary layer and cost the ducts
 1.5–2 points. That mismatch is the next thing to derive.
+
+## D25. The boundary layer cannot tell the two length pairs apart; its length is 0.6 of the duct's either way (2026-12-10) — OBSERVATION; one idea tried on paper and dropped
+
+**Literature first.** Nothing searched; follow-up to Results 94 and 95 with the same solver and targets.
+
+**Check** (`validation/turbmom_d25_bl_pair_degeneracy.py`, to-wall treatment, oil-film targets of Result 95; post hoc):
+the duct-style pair (fT, 2fT), C_f error at Re_θ 15000 / 27000 / 50000:
+
+| f | C_f | H |
+|---|---|---|
+| 0.50 | −5.7 / −4.8 / −4.0% | +1.4 / +1.3 / +1.3% |
+| 0.55 | −2.8 / −2.0 / −1.3% | +0.2 / +0.1 / +0.1% |
+| 0.60 | −0.3 / +0.3 / +1.0% | −0.8 / −0.9 / −0.8% |
+| (0.707T, 0.707T), Result 95 | −1.2 / −0.5 / +0.2% | −0.7 / −0.7 / −0.7% |
+
+So (0.6T, 1.2T) fits as well as (0.707T, 0.707T). The flat plate does not decide between equal lengths and the
+factor-2 pair. Consequences:
+1. D24's reading "the boundary layer is a mixing layer away from the wall" is one of two readings that fit; Result 95
+   confirms the number, not the interpretation.
+2. What is robust: in units of its own stress width the boundary layer needs 0.59–0.60 of what a duct needs, in
+   either pairing (0.6 against 1.0 with the factor-2 pair; 0.707 against 1.2 with equal lengths) and in either
+   near-wall treatment (0.65–0.7 in the patch solver at low Reynolds number).
+3. Only data on the dissipation itself can decide the pairing (Codex queue item 3).
+
+**Tried on paper and dropped: the spread of the momentum sink.** T is the first moment of the force distribution
+s = |∂τ/∂y| (D11), i.e. how far from the wall momentum is removed. Take instead its spread, L = √3 × the standard
+deviation of s (√3 so that a uniform sink over a channel half gives h/2). A boundary layer whose stress is flat to
+0.25δ and then falls gives 0.6 T, as needed. But a pipe gives 0.41R against R/3 (22% long), a mixing layer 0.98 T
+or 0.45 T depending on whether its halves are taken together (needs 0.707), and a wake side 1.6 times too long.
+One ratio matched out of four: not a rule.
