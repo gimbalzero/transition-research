@@ -28,7 +28,7 @@ from turbmom import sigma as SG
 
 CD = R.CD0
 HDR = "%-28s %6s %7s %7s %6s %6s %6s %7s %7s %7s %7s" % ("case", "rate", "P/eps", "k_pk", "a1", "v2/k", "uv/v2",
-                                                       "Lam/T", "C_eff", "P/e_pk", "Cmu*")
+                                                       "Lam/T", "C_eff", "P/e_pk", "Cmu*") + "  a1^2Lam/T"
 
 
 def row(name, rate, y, uv, dU, k, v2, eps_int, T):
@@ -41,7 +41,7 @@ def row(name, rate, y, uv, dU, k, v2, eps_int, T):
     pe = uv[i] * abs(dU[i]) / (CD * k[i]**1.5 / lam)
     s = "%-28s %6.3f %7.3f %7.4f %6.3f " % (name, rate, P / eps_int, k[i], a1)
     s += ("%6.3f %6.3f " % (v2[i] / k[i], uv[i] / v2[i])) if v2 is not None else "%6s %6s " % ("-", "-")
-    print(s + "%7.3f %7.3f %7.3f %7.3f" % (lam / T, ceff, pe, a1**2 / pe))
+    print(s + "%7.3f %7.3f %7.3f %7.3f %9.3f" % (lam / T, ceff, pe, a1**2 / pe, a1**2 * lam / T))
     return dict(lam=lam, a1=a1, T=T, ceff=ceff)
 
 

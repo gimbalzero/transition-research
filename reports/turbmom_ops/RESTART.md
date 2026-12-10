@@ -301,3 +301,10 @@ conditions and the 'one natural length' claim is weakened (0.61 and 1.02 for tha
 0.058–0.063 in mixing layers and 0.10–0.13 in wakes and plane jets, which one constant C cannot give. Next test
 for any candidate: the pair (a1, ν_t/(√k T)) at the stress peak per flow, not the ill-conditioned spreading rate.
 Next free result number: 98.
+
+**2026-12-10, D31 (observation).** At the stress peak, a1² Λ/T = 0.081–0.105 in eight plane free-layer rows (wakes,
+temporal jet, mixing layers, spatial plane jet) while ν_t/(√k Λ) spans 0.077–0.185: uv² ≈ 0.11 √k T ε. In a k–L
+rule with Λ = T this is the stress bound |uv| ≤ √(0.75 C C_D) k = 0.294 k, active only where P > ε, with no new
+constant; it would replace the mixing layer's 1/√2 switch. Known idea (Rodi 1972; Bradshaw bound in SST). Round
+jet does not fit (0.052). Candidate K3 = K2 + one free length + this bound; freeze and reserve as Result 98 after
+Result 97 is merged. Next free result number: 98.

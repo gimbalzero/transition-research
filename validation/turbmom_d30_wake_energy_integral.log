@@ -1,22 +1,22 @@
 wake identities: Phat (both sides) = 0.3763; peak eta f = 0.2576 at eta 0.424; T/b = 0.699
 
 plane wakes (units U0, b = full width; rate = beta = (1/U0) db/dt; S = beta/2)
-case                           rate   P/eps    k_pk     a1   v2/k  uv/v2   Lam/T   C_eff  P/e_pk    Cmu*
-wake DNS unforced             0.120   0.755  0.0809  0.382  0.507  0.753   0.606   0.180   0.970   0.151
-wake exp. Weygandt-Mehta      0.180   0.654  0.1214  0.382  0.626  0.610   0.721   0.185   0.942   0.155
-wake DNS weakly forced        0.210   0.561  0.1819  0.297  0.844  0.352   0.949   0.134   0.789   0.112
+case                           rate   P/eps    k_pk     a1   v2/k  uv/v2   Lam/T   C_eff  P/e_pk    Cmu*  a1^2Lam/T
+wake DNS unforced             0.120   0.755  0.0809  0.382  0.507  0.753   0.606   0.180   0.970   0.151     0.088
+wake exp. Weygandt-Mehta      0.180   0.654  0.1214  0.382  0.626  0.610   0.721   0.185   0.942   0.155     0.105
+wake DNS weakly forced        0.210   0.561  0.1819  0.297  0.844  0.352   0.949   0.134   0.789   0.112     0.084
 
 temporal plane jet (units u_c, b = half-width; rate = S = (1/u_c) db/dt = 0.0715, Result 79)
-case                           rate   P/eps    k_pk     a1   v2/k  uv/v2   Lam/T   C_eff  P/e_pk    Cmu*
-temporal jet DNS (vR&H)       0.071   0.691  0.1225  0.310      -      -   1.017   0.119   0.964   0.100
+case                           rate   P/eps    k_pk     a1   v2/k  uv/v2   Lam/T   C_eff  P/e_pk    Cmu*  a1^2Lam/T
+temporal jet DNS (vR&H)       0.071   0.691  0.1225  0.310      -      -   1.017   0.119   0.964   0.100     0.098
   check: digitised peak -uv/u_c^2 = 0.0398 at y/b 0.80; identity gives 0.0380 at 0.82
 
 mixing layers (units dU, delta_m; rate = r = (1/dU) d delta_m/dt)
-case                           rate   P/eps    k_pk     a1   v2/k  uv/v2   Lam/T   C_eff  P/e_pk    Cmu*
-mixing DNS unforced           0.014   1.351  0.0287  0.344  0.557  0.619   0.680   0.086   1.648   0.072
-mixing DNS weakly forced      0.014   1.350  0.0275  0.360  0.600  0.600   0.655   0.091   1.697   0.076
-mixing exp. Bell-Mehta        0.016   1.451  0.0325  0.348  0.538  0.646   0.801   0.078   1.846   0.066
-mixing DNS strongly forced    0.017   1.664  0.0370  0.325  0.986  0.329   1.141   0.055   2.301   0.046
+case                           rate   P/eps    k_pk     a1   v2/k  uv/v2   Lam/T   C_eff  P/e_pk    Cmu*  a1^2Lam/T
+mixing DNS unforced           0.014   1.351  0.0287  0.344  0.557  0.619   0.680   0.086   1.648   0.072     0.081
+mixing DNS weakly forced      0.014   1.350  0.0275  0.360  0.600  0.600   0.655   0.091   1.697   0.076     0.085
+mixing exp. Bell-Mehta        0.016   1.451  0.0325  0.348  0.538  0.646   0.801   0.078   1.846   0.066     0.097
+mixing DNS strongly forced    0.017   1.664  0.0370  0.325  0.986  0.329   1.141   0.055   2.301   0.046     0.120
   (T = delta_omega = 4.440 delta_m for the error-function profile)
 
 model plane wake (same quantities from the solved profiles; b = 2 half-widths)

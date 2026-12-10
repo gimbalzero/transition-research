@@ -1397,3 +1397,49 @@ is measured to a few percent in each flow: a candidate must give about 0.11–0.
 the round jet and 0.06 in mixing layers with one constant set. K2 gives 0.103 in the wake and plane jet by
 construction (0.75 C with Λ = T) and, with G, about 0.09 in the round jet; its mixing-layer value comes with
 Result 97.
+
+## D31. A combination that holds across wakes, mixing layers and plane jets (observation; candidate not frozen)
+
+From the D30 tables (column `a1^2Lam/T` in both logs), at the stress peak:
+
+| Layer | a1² Λ/T | for comparison: C_eff = ν_t/(√k Λ) |
+|---|---|---|
+| Plane wake: unforced DNS / experiment / weakly forced DNS | 0.088 / 0.105 / 0.084 | 0.180 / 0.185 / 0.134 |
+| Temporal plane jet DNS (the same flow) | 0.098 | 0.119 |
+| Mixing layer: unforced / weakly forced / experiment | 0.081 / 0.085 / 0.097 | 0.086 / 0.091 / 0.078 |
+| Spatial plane jet (hot wire, truncated) | 0.096–0.103 | 0.077 |
+| Mixing layer, strongly forced (not self-similar) | 0.120 | 0.055 |
+| Round jet (LDA), axisymmetric T | 0.052 | 0.097 |
+
+Eight plane rows lie in 0.081–0.105 (mean 0.093, ±13%) while C_eff spans 0.077–0.185. Since Λ = C_D k^1.5/ε, the
+combination is C_D uv²/(√k ε T), so the statement is
+
+  **uv² ≈ c √k T ε,  c = 0.093/C_D ≈ 0.11,**
+
+with T the geometric stress width and ε the true dissipation. In words: the stress follows the energy, the
+dissipation and the layer's width; the energy-based length Λ, which changes with roller content (0.6–1.3 T), does
+not enter the transport. Two readings of the same relation:
+- ν_t = c √k T · (ε/P): the eddy viscosity built on the geometric width falls as production exceeds dissipation
+  (the mixing layer, P/ε ≈ 1.7 at the peak), which is why one constant C could not hold the wake and the mixing
+  layer together (D30 item 3). This is the direction of Rodi's C_μ(P/ε) function (1972) and has the same effect as
+  the Bradshaw stress bound used in Menter's SST model; it is not a new idea.
+- In a k–L rule with Λ = T it is the bound |uv| ≤ a1 k with a1² = c C_D: it switches on exactly where the
+  unbounded rule would give P > ε. With K2's free-shear coefficient (0.75 C = 0.103) the bound is
+  a1 = √(0.75 C C_D) = 0.294, **no new constant**, and in the wall log layer (coefficient 0.5 C) it is
+  1/√k+ = 0.24, exactly marginal there, so the log layer is unchanged.
+
+**Candidate K3 (to be frozen only after Result 97 is in):** K2 with one free length Λ = G T for every free layer
+(the mixing layer's 1/√2 removed) and the stress bound |uv| ≤ √(1.5 C Φ C_D) k. One switch fewer, no constant
+added. It would be tested blind on the mixing layer (growth rate and stress-peak P/ε ≈ 1.65–1.85), must leave
+K2's jets and wake unchanged where P ≤ ε, and must be checked in the boundary layer and adverse pressure
+gradients, where P > ε occurs.
+
+**Cautions.**
+1. The combination is partly algebraic: ε is inferred from the integrated balance, which contains uv itself. It is
+   not an identity (the wake's ε is 25–45% decay of energy, the mixing layer's is production minus growth), but
+   the test is weaker than an independent ε measurement. Measured budgets (Codex queue item 3) would settle it.
+2. The round jet is 44% low with the axisymmetric width. Either the round geometry needs its factor here too, or
+   the relation is a plane-layer fact. Open.
+3. Wall check by hand: uv² = c √k ε ℓ in the log layer needs ℓ = κ y/(c √k+) = 1.8–2.0 y, between D7's two wall
+   lengths (1.43 y and 2.86 y). Not a test, only a consistency of magnitude.
+4. Everything is read at one point (the stress peak). The relation cannot hold pointwise where the shear vanishes.

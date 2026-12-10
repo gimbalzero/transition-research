@@ -31,14 +31,15 @@ def out(name, eta, f, uv, u2, v2, w2, axi, a_decay, etamax):
     T = np.sqrt(2 * np.trapezoid(uv * eta, eta) / uv[i]) if axi else np.trapezoid(uv, eta) / uv[i]
     half = float(np.interp(0.5, f[::-1], eta[::-1]))
     pe = (uv[i] * abs(fp[i]) + (u2[i] - v2[i]) * (a_decay * f[i] + eta[i] * fp[i])) / (CD * k[i]**1.5 / lam)
-    print("%-30s %6.3f %6.3f %6.3f %6.3f %7.4f %6.3f %6.3f %6.3f %7.3f %7.3f %7.3f %7.3f" % (
+    print("%-30s %6.3f %6.3f %6.3f %6.3f %7.4f %6.3f %6.3f %6.3f %7.3f %7.3f %7.3f %7.3f %9.3f" % (
         name, half, Ps / eps, Pn / eps, Ad / eps, k[i], uv[i] / k[i], v2[i] / k[i], uv[i] / v2[i], lam / T,
-        lam / half, uv[i] / abs(fp[i]) / (np.sqrt(k[i]) * lam), pe))
+        lam / half, uv[i] / abs(fp[i]) / (np.sqrt(k[i]) * lam), pe,
+        (uv[i] / k[i])**2 * lam / T))
 
 
 print("%-30s %6s %6s %6s %6s %7s %6s %6s %6s %7s %7s %7s %7s" % (
     "case (integrated to eta_max)", "half", "Ps/e", "Pn/e", "adv/e", "k_pk", "a1", "v2/k", "uv/v2", "Lam/T",
-    "Lam/y½", "C_eff", "P/e_pk"))
+    "Lam/y½", "C_eff", "P/e_pk") + "  a1^2Lam/T")
 
 # plane jet: blocks of (eta, y/y_half, value) for U, u', v', w', u'v'
 blocks, cur = [], []
