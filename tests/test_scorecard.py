@@ -90,3 +90,24 @@ def test_r61_model_and_round_wake_identity():
     a = unify.symmetric("plane_wake", 0.3906, **kw)
     b = unify.symmetric("round_wake", 0.3906, q=0.0, **kw)
     assert b["S"] == pytest.approx(a["S"], rel=1e-12)
+
+
+def test_r62_round_wake_transported_identity(monkeypatch):
+    """Result 62: sigma.similarity('round_wake') differs from the plane wake only through the axisymmetric metric,
+    a = 3 and the exponents; with the plane wake's substituted it reproduces the plane wake bit for bit (sigma and SA);
+    likewise freeshear.symmetric_history."""
+    from turbmom import sigma as SG, freeshear as FS
+    kw = dict(n=201, iters=6)
+    a = SG.similarity("plane_wake", closure="sigma", C=0.1, **kw)
+    a2 = SG.similarity("plane_wake", closure="sa", inner=2, relax=0.2, **kw)
+    monkeypatch.setitem(SG._EXP, "round_wake", dict(SG._EXP["plane_wake"]))
+    monkeypatch.setitem(SG._WAKE_A, "round_wake", 2.0)
+    monkeypatch.setattr(SG, "_AXI", ("round_jet",))
+    b = SG.similarity("round_wake", closure="sigma", C=0.1, **kw)
+    b2 = SG.similarity("round_wake", closure="sa", inner=2, relax=0.2, **kw)
+    assert b["S"] == a["S"] and b2["S"] == a2["S"]
+    h = FS.symmetric_history("plane_wake", hist="sigma", lam=7.36, iters=3, h=4e-3)
+    # a = 3 n with n = -2/3 equals the plane wake's 2 n with n = -1
+    monkeypatch.setattr(FS, "_hist_n", lambda k, hh: (-2.0 / 3.0) if k == "round_wake" else -1.0)
+    g = FS.symmetric_history("round_wake", hist="sigma", lam=7.36, iters=3, h=4e-3)
+    assert g["S"] == pytest.approx(h["S"], rel=1e-12)
