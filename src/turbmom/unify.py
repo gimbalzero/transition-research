@@ -30,6 +30,7 @@ from scipy.linalg import solve_banded
 from .principle import CONST
 
 KAPPA, P, Q_PIPE = CONST["kappa"], CONST["p"], 0.352
+AXI = ("round_jet", "round_wake")          # axisymmetric similarity flows
 
 
 # ------------------------------------------------------------------------------------------------
@@ -112,6 +113,10 @@ def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0
               r60=False, W_measure="stress", axis="owner", max_step=2e-3, nxi=6000):
     """Self-consistent S, front x01, extrapolation length lambda_E and stress scale w_o (stress shape at
     the point of largest |f'|), all lengths in y_1/2. q defaults to the pipe value for the round jet.
+    kind: 'plane_jet', 'round_jet', 'plane_wake' (small deficit), or 'round_wake' (Result 61: the small-deficit
+    axisymmetric wake, u0 ~ x^-2/3, r_1/2 ~ x^1/3, S = (U_inf/u0) dr_1/2/dx; its momentum balance gives the same
+    stress shape as the plane wake, w = xi f, and v_E = U_inf S xi_f; it differs from the plane wake only by the
+    geometry: the axis factor and the r weighting of the production site and of W).
 
     r60 (Result 60; False = Result 52 unchanged):
       W_measure 'stress': W in lambda_E is the stress-weighted size of the stress region (centre plane to
@@ -121,7 +126,7 @@ def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0
       length with min(tau_hat, 1)^p (identical to tau_hat^p under omega <= 1).
       axis 'owner' (the rule: R52's (r/Y_v)^q), 'none' (D1: q = 0), 'production' (D2: (r/r*)^q, r* = the
       production site where tau_o is taken)."""
-    q = (Q_PIPE if kind == "round_jet" else 0.0) if q is None else q
+    q = (Q_PIPE if kind in AXI else 0.0) if q is None else q
     if r60 and axis == "none":
         q = 0.0
     Yv, w_o, S_old, r_o = 2.5, None, None, None
@@ -142,7 +147,7 @@ def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0
         inside = xi < x01
         # tau_ref 'work' (amended rule): tau_o at the largest tau |dU/dy|; 'shear' (as first declared): at the
         # largest |dU/dy|, which the stress factor itself drives to the zero-stress plane (degenerate)
-        wgt = xi if (r60 and kind == "round_jet") else 1.0
+        wgt = xi if (r60 and kind in AXI) else 1.0
         k_star = int(np.argmax((wgt * np.abs(fp) * (ws if tau_ref == "work" else 1.0)) * inside))
         w_o_new = float(ws[k_star]); w_max = float(ws[inside].max())
         Ff = float(np.interp(x01, xi, I))
@@ -151,12 +156,12 @@ def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0
         elif kind == "round_jet":
             vE = S * Ff / x01                        # U_c S G(xi_f)/xi_f
         else:
-            vE = S * x01                             # U_s S xi_f (small deficit, V_e = 0)
+            vE = S * x01                             # U_s S xi_f (small deficit, V_e = 0; plane or round wake)
         um = np.sqrt(S * w_max)
         W = x01                                      # W = x01 (centre plane to front)
         if r60 and W_measure == "stress":
             wi, xin = np.abs(ws[inside]), xi[inside]
-            W = (np.sqrt(2.0 * np.trapezoid(wi * xin, xin) / w_max) if kind == "round_jet"
+            W = (np.sqrt(2.0 * np.trapezoid(wi * xin, xin) / w_max) if kind in AXI
                  else np.trapezoid(wi, xin) / w_max)
         lamE = beta * vE * W / um
         Yv_new = x01 + lamE
@@ -177,7 +182,7 @@ def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0
     lam = _lam_sym(xi, Yv, np.clip(ws / w_o, 0, None), q, kappa, p, r_o)
     lam_r18 = kappa * np.maximum(1.118 * x01 - xi, 0) * (1.118 * x01 + xi) / (2 * 1.118 * x01) \
         * (np.minimum(xi / (1.118 * x01), 1) ** q if q else 1.0)
-    return dict(S=S, xi=xi, f=f, x01=x01, lamE=lamE, W=W, Yv=Yv, vE=vE, vE_um=vE / um, w_o=w_o, w_max=w_max, r_o=r_o,
+    return dict(S=S, xi=xi, f=f, ws=ws, x01=x01, lamE=lamE, W=W, Yv=Yv, vE=vE, vE_um=vE / um, w_o=w_o, w_max=w_max, r_o=r_o,
                 xi_star=float(xi[k_star]), lam=lam, lam_r18=lam_r18, iters=it + 1, converged=bool(done),
                 S_last=np.array(hist[-10:]))
 
