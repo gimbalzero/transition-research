@@ -82,3 +82,18 @@ Each model's full-mode numbers were checked against its result file, with verify
   - The cause is not the harness. Result 53's own `job_walljet`, and the `sigma.py` of Result 53's commit, give the same 0.1354 on this machine. The front at 1.75 y½ and the momentum drift of −4.08% are the "second machine" values already noted in R53's reproducibility note.
   - On this machine the march is not step-converged: S is 0.138 / 0.135 / 0.088 at dx = 0.01 / 0.005 / 0.0025, against the published 0.1050 / 0.1043.
   - Result 53's wall-jet row, and its "step-converged" claim, should therefore be read as machine-dependent. The published numbers are left unchanged.
+
+## Result 61 (model `r61`, full mode)
+
+From `validation/turbmom_unify_r61_scorecard.py` (log alongside): **51/73 rows passed**, the most of any model.
+
+| Row group | Result 61 |
+|---|---|
+| channel / pipe / open channel / Couette | 5/5 / 6/6 / 5/6 / 1/6 (identical to the principle) |
+| KKH fixed / moving | 3/3 / 1/3 |
+| ZPG | −4.8% to +1.2% (7/9) |
+| APG x = 600 / x 1500–2300 | 0/5 / −2.9% to +13.9% (16/20) |
+| plane jet / round jet / plane wake | 0.1052 ✓ / 0.0855* ✗ / 0.0663* ✓ |
+| mixing layer r = 0 / 0.6 / 0.9 (n 1201) | 0.0631 / 0.0711 / 0.0721 ✓ (grid limit ≈ 0.045 / 0.051 / 0.052, below range: R61.md) |
+| wall jet S / y_m/y½ | 0.0671 ✗ / 0.132 ✓ |
+| wake/jet / round/plane | 0.63* ✓ / 0.81* ✗ |
