@@ -48,3 +48,6 @@ use the shared harness, not a bespoke scorecard (about 30 min of duplicated comp
 
 R68 (what predicts v'^2/k, data-first, negative): about 30 min active (orient 10, rule 5, code 4, write-up 6),
 about 5 h lost to the worker restart during orientation; rework 3 min (caught before results).
+
+R69 (mean-profile Rayleigh mode as predictor of phi, data-first, negative): 15 min wall, decisive at 6 min,
+compute under 1 min per run, rework 2 min, no waiting. The fastest run so far.
