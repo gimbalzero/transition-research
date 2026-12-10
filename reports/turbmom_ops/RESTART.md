@@ -206,3 +206,11 @@ lines; removed, re-verification running. Remote main now carries the shared Clau
    - notify the owner only for a verified groundbreaking result, in 2 sentences;
    - tell the owner which papers cannot be obtained;
    - no long scheduled wake-ups; react to events.
+
+**2026-12-10, D22 (single-layer flows).** Ducts fix the core coefficient at 0.85–0.95 of W (0.707 gives +1.0 to +2.6%
+in bulk velocity), so ducts belong with the wake (about 1.0 T), not with the mixing layer and boundary layer (0.7 T).
+What sorts the two groups is whether the layer ends at a turbulent zero-shear place (symmetry plane, axis, free
+surface, zero-stress wall), not the number of layers. Two readings were checked and not adopted: an rms diffusion
+scale (wake 1.60 σ, mixing layer 1.67 σ, but wrong for jets and Reynolds-dependent at walls) and production over
+dissipation (sorts wakes and the mixing layer, not ducts, boundary layer or jets). Result 92 replay: PASS.
+Next derivation: what a turbulent zero-shear end does to the eddies beside it. Next free result number: 93.

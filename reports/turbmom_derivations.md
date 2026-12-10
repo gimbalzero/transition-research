@@ -888,3 +888,60 @@ reading bounds). Model: 2.06 without and 1.84 with the normal-stress term (Resul
 on two low-Reynolds simulations; with this the remaining gap is about 5–15%, inside the reading error. D17b's
 prediction (a continuous fall from the still-air value to the time-like value with co-flow) is consistent with the
 data; the intermediate co-flow ratios (u_s/U from 0.5 to 5) are not yet covered.
+
+## D22. Single-layer flows: what the ducts allow, and a diffusion-scale reading (2026-12-10) — OBSERVATIONS; no rule proposed
+
+**Literature first.** Nothing new searched. From memory, to be checked before any use: a transport length that grows
+at a rate set by the turbulence velocity is the classical length-scale equation (Rotta; later k–L models), and a
+coefficient that falls as production/dissipation rises is Rodi's 1972 weak-shear correction.
+
+**Question.** D20 observed that a mixing layer and a boundary layer need about 0.7 of their stress width T while
+each side of a wake needs 1.0. Is the duct coefficient 1 (D7) actually measured, or could ducts also live with 0.7?
+
+**A. Ducts fix the coefficient** (`validation/turbmom_d22_core_coefficient.py`, D7 form with a·W, grids 400/800 agree
+to 0.02 point). Bulk-velocity error falls by about 9.5 points per unit of ln a.
+
+| a | channel (4) | open channel (5) | pipe (5) |
+|---|---|---|---|
+| 0.707 | +2.0 to +2.6 | +1.0 to +2.2 | +2.2 to +2.5 |
+| 0.85 | +0.1 to +0.9 | −0.9 to +0.4 | +0.1 to +0.7 |
+| 1.0 (D7) | −1.3 to −0.3 | −2.3 to −0.8 | −1.4 to −0.5 |
+| 1.2 | −2.4 to −1.3 | −3.4 to −1.8 | −2.8 to −1.6 |
+
+Ducts want a = 0.85–0.95 and exclude 0.707 only narrowly (most rows outside 2%, none by more than 0.6 point).
+Couette is a different matter: +5.5 to +8.4% at a = 1 and still +3.2 to +5.7% at 1.5; no finite multiple of h in
+this range removes its error.
+
+**B. Required outer length in units of the layer's own stress width T** (forward values; post hoc):
+
+| Flow | L/T | Ends of the layer |
+|---|---|---|
+| Round wake | above 1.2 (D21) | axis, free edge |
+| Plane wake side | 1.0 (calibration) | symmetry plane, free edge |
+| Plane jet side | about 0.9 (D17b) | symmetry plane, free edge |
+| Channel, pipe, open channel | 0.85–0.95 (A) | wall, symmetry plane or free surface |
+| Zero-stress-wall Couette–Poiseuille | about 1 (Result 92) | wall, zero-stress wall |
+| Mixing layer | 0.7 (D20) | free edge, free edge |
+| Boundary layer | 0.7 forward, 0.52 a priori (D8, D10) | wall, free edge |
+
+The flows near 1 all end at a place where the mean shear vanishes but turbulence is still present. The flows near
+0.7 have no such place: their stress ends only where the turbulence ends, or at a wall. The number of layers (D20)
+does not sort the table; the presence of a turbulent zero-shear end does. This is a classification, not a mechanism.
+
+**C. Two readings tested cheaply, neither adopted.**
+1. *Diffusion scale.* Momentum diffuses, so take σ, the rms spread of the diffusing mean quantity (velocity defect
+   or excess for a wake or jet; velocity gradient for a mixing layer). On the model's own profiles: plane wake
+   L/σ = 1.60, mixing layer with the length it needs 1.67 (with Result 74's T/2 it is 1.17). So one number, about
+   1.6 σ, would serve both, where T needs 1.0 and 0.7. Against it: the plane jet sits at 1.53 and the round jet at
+   1.48, so 1.6 σ would speed the jets up by 5–8%, the wrong way; the round wake is at 1.67 and needs longer, not
+   shorter; σ is defined through a different quantity in the wake and the mixing layer; and at a wall the velocity
+   gradient is concentrated in the log layer, so σ/h falls slowly with Reynolds number while the duct length does not.
+2. *Production over dissipation.* Layer-integrated P/ε in the model: round wake 0.28, round jet 0.54, plane wake
+   0.65, plane jet 0.73, mixing layer 1.2–1.4. The length each flow needs falls in the same order for the round
+   wake, plane wake and mixing layer, as Rodi's correction would give. It does not sort the rest: a channel (P/ε = 1
+   exactly) needs 0.9 and a boundary layer (close to 1) needs 0.7; the jets need less than the plane wake at lower P/ε.
+
+**What this changes.** The 0.7-against-1.0 split is real for ducts too (ducts are in the 1.0 group, with a measured
+margin). The next derivation should ask what a turbulent zero-shear end does to the eddies on its side: turbulence
+is carried into a region that produces none, which is the same marginal-decay physics as D21. A candidate must be
+stated for one functional that applies unchanged to every flow before any forward run.
