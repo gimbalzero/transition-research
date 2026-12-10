@@ -983,7 +983,7 @@ hurts it. The remaining boundary-layer error still rises with Reynolds number (3
 **Status.** Supported in ducts on data already used for D7, so it is not a prediction. The blind test is Result 93:
 annulus (per-wall split) and Couette–Poiseuille rows, which this entry has not touched.
 
-## D24. With D23's pair, the boundary layer takes the mixing layer's length (2026-12-10) — NOT CONFIRMED in the single wall treatment (Result 94)
+## D24. With D23's pair, the boundary layer takes the mixing layer's length (2026-12-10) — NOT CONFIRMED at Re_θ 1000–4000 (Result 94); CONFIRMED at Re_θ 15000–50000 (Result 95, criterion fixed in advance)
 
 **Literature first.** Nothing searched; this is a consistency check between two of our own entries.
 
@@ -1040,3 +1040,17 @@ Re_τ ≈ 360–1270, where the duct errors also drift (channel −4.5% at Re_τ
 effect of the wall layer is mixed into every boundary-layer number so far; the outer length cannot be read from
 this range alone. Next: a boundary-layer target at higher Reynolds number (Re_θ 6500 DNS or the Re_τ > 2000
 measurements already in `data/bl_hrtf_vallikivi2015`), before any further statement on the outer length.
+
+**D24 outcome at high Reynolds number (Result 95, same day): CONFIRMED, provisional until replayed.** Target fixed
+before marching: the Coles–Fernholz relation fitted to oil-film wall shear (Nagib, Chauhan & Monkewitz 2007, stated
+accuracy about 1.5%) and H from measured profiles. In the to-wall treatment, with (0.707T, 0.707T):
+C_f −1.2 / −0.5 / +0.2% and H −0.7 / −0.7 / −0.7% at Re_θ 15000 / 27000 / 50000 (three grids and steps agree to
+0.09%). D7's pair gives +9.6 to +10.1%, D23's +6.5 to +7.2%. The factor the top two stations would choose is 0.70;
+Result 94's low-Reynolds stations asked 0.80, so that drift was the wall layer, as suspected. Limits: the factor
+0.707 was taken from the mixing layer after boundary-layer data had been seen at low Reynolds number (post hoc in
+origin, blind in this range); C_f still rises about 1 point per e-fold of Re_θ; the rule lives only in the
+boundary-layer solver and is not yet in the scorecard path. **Standing after Results 93–95:** away from walls one
+model with equal lengths; 0.707 T for a layer ending at a free edge (mixing layer and boundary layer, two flows, one
+number); ducts are within 1% with (W, 2W) and coefficient 1, and with equal lengths they want 1.2 W. So the duct
+core and the free-edge layer are NOT yet one statement: equal lengths help the boundary layer and cost the ducts
+1.5–2 points. That mismatch is the next thing to derive.

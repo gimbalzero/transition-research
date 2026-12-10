@@ -73,3 +73,4 @@ Each lesson: evidence, then the change made. The parent updates this after every
 - A frozen rule must define every symbol it uses (Result 92: "y" could be read as the owning wall's or the nearest wall's distance, giving FAIL or PARTIAL). When two readings exist, the one matching the cited code is primary and the other is reported labelled.
 
 - 2026-12-10 (R93): two solvers for the same rule (mixing-length patch below y+ 60 versus energy equation to the wall) differ by up to 2.4 points in duct bulk velocity. A post hoc gain smaller than that is not evidence. Before trusting a cheap parent check at the 2% level, run it in the solver the blind test will use.
+- 2026-12-10 (R95): a child lost 16 min running verify_logs with more jobs than CPUs while marches were heavy; size `--jobs` to the cores each script itself uses.

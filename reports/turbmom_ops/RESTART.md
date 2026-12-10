@@ -238,3 +238,10 @@ over Re_θ 1000–4000 (Re_τ 360–1270), so a low-Reynolds wall-layer effect c
 Ducts in that treatment want a = 1.0 with the D7 pair. The boundary-layer/duct length ratio stays near 0.65–0.7.
 Use treatment W for all future wall comparisons. Next: boundary-layer target at higher Reynolds number = Result 95 (reserved, child running).
 Next free result number: 96.
+
+**2026-12-10, Result 95: D24 CONFIRMED at high Reynolds number (provisional until replay).** Boundary layer with the
+mixing layer's pair (0.707T, 0.707T), to-wall treatment: C_f −1.2/−0.5/+0.2%, H −0.7% at Re_θ 15000/27000/50000
+against oil-film C_f (criterion fixed in advance). D7 pair +10%, D23 pair +7%. Open mismatch: ducts want (W, 2W)
+with coefficient 1 or (1.2W, 1.2W); the boundary layer wants equal lengths. Papers not obtained (tables taken from
+an arXiv reproduction): Nagib–Chauhan–Monkewitz 2007, Monkewitz–Chauhan–Nagib 2007, Chauhan–Monkewitz–Nagib 2009.
+Next free result number: 96.
