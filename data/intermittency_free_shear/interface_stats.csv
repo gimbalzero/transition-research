@@ -1,0 +1,4 @@
+flow,case,source,detector,mean_yI_over_halfwidth,sigma_over_halfwidth,halfwidth_definition,where_in_source
+plane wake,MRE unforced DNS,Bisset Hunt Rogers 2002 JFM 451,vorticity-magnitude envelope,1.58,0.42,mean-velocity half-deficit half-width (paper gives 0.79 and 0.21 in units of the FULL width b),sec. 3.2 text below fig. 4: mean height 0.79 (0.68) sd 0.21 (0.33) skewness 0.03 flatness 3.28
+plane wake,MRE forced DNS,Bisset Hunt Rogers 2002 JFM 451,vorticity-magnitude envelope,1.36,0.66,as above,as above (values in brackets)
+round jet,Re 2000 water jet PIV/LIF,Westerweel Fukushima Pedersen Hunt 2009 JFM 631,scalar (LIF) envelope,1.99,0.41,mean-velocity half-width b_u (b_u = 0.0965 x),sec. 4.1: mean envelope position 1.99 b_u; most likely 1.93 b_u; sd 0.41 b_u; pdf near-Gaussian

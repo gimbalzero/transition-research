@@ -1,0 +1,19 @@
+Result 75: turbulent-zone L_nu/width across free-shear classes (rule committed in R75.md, c60f8e9)
+
+W&F 1970 (Pope fig. 5.43): <U> erf fit centre xi 0.103, delta_omega 1.882 xi units; gamma = 0.5 at zeta = -0.332, +0.604 delta_omega; gamma_max 0.974
+mixing layer: turbulent-zone half-thickness y_I = 0.936 (delta_omega/2); loader orientation sign -1; L_nu/(delta_omega/2) = 0.1299 (R71: 0.130)
+
+flow                                          L_nu/half  y_I/half  gamma_core  L_nu/y_I   L_t/y_I   err vs pw (S_pred/S_meas-1)
+plane wake (MRE unforced gamma) [primary]        0.1889     1.580       0.854    0.1196    0.1273     +0.0%
+plane wake (MRE forced gamma)                    0.1889     1.360       0.632    0.1389    0.1719    -26.0%
+round jet                                        0.1210     1.990       0.990    0.0608    0.0631   +101.6%
+plane jet (no gamma source; not counted)         0.1161       nan         nan       nan       nan     +nan%
+mixing layer                                     0.1299     0.936       0.754    0.1388    0.1595    -20.2%
+
+spread max/min over plane wake (unforced), round jet, mixing layer: conditional L_t/y_I 2.527; unconditional L_nu/y_I 2.283; L_nu/half-width (R71) 1.561
+with the forced-wake gamma instead: conditional spread 2.723; errors round jet +172.3%, mixing layer +7.8%
+
+LaRue & Libby check: gamma = 0.5 at y/y_phi = 1.279 (scalar half-width; velocity half-width is smaller, so >= this many velocity half-widths)
+
+resolution check (wake n 4001/2001; jets and mixing layer 800/400): worst relative change 1.91e-03 (criterion 2%) -> CONVERGED
+DECISIVE (round jet and mixing layer within 15% of the plane wake, conditional L_t/y_I): FAIL
