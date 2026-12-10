@@ -131,3 +131,44 @@ generator; jets whose far field depends on the nozzle; axisymmetric wakes with d
 growth rates. Consequence for this project: a law that predicts every free-shear rate to 10% from the mean flow
 alone is ruled out by published data; the generator's state has to be an input (as Results 64 and 70-71 found),
 and the class comparison is only meaningful at the level of the unforced, fully developed cases.
+
+## D4. Stage 1: does the free-shear rule contain the wall law without p and q? (2026-12-10) — NEGATIVE on the 2% gate
+
+**Literature first.** One-equation k–L models are textbook (Prandtl 1945, Wolfshtein 1969, Norris–Reynolds); their known
+weak point is that the length must be prescribed. No source found that fixes the outer length in a duct from a
+free-shear width with no wake correction, so the check below is not a repeat.
+
+**Rule tested.** ν_t = C√k L, ε = C_D k^1.5/L_ε, k transported (σ_k 1), with the plane-wake constants of Result 74
+(C 0.1374, C_D 0.8371) unchanged. No stress exponent p, no pipe exponent q.
+
+**Derived, not fitted.** In the log layer (production = dissipation, L_ε = L, stress = u_τ²):
+C·C_D·(k+)² = 1, so k+ = 1/√(C C_D) = 2.95 and −uv/k = 0.339; L = κy/(C√k+) = 1.70 y.
+The wake constants therefore give a log-layer stress-to-energy ratio of 0.34 (measured 0.26–0.30): right order, 15–25% high.
+Outer cap from D1/D2 with no new constant: stress-weighted width, W = ∫τ dy/τ_max = h/2 in channel and pipe (vorticity
+changes sign at the centre); in Couette (one sign across the gap) transport cap h, dissipation cap 2h.
+Near wall (y+ < 60): the existing damping, l = κy(1 − e^(−y+/25.2)).
+
+**Result** (`validation/turbmom_d4_stage1_wall.py`, grids 400 and 800 agree to 0.02%):
+
+| Flow | Error in bulk (or centreline) velocity | With no outer cap |
+|---|---|---|
+| Channel, Re_τ 550–4179 | −2.0 to −3.1% | −4.1 to −5.5% |
+| Pipe, Re_τ 1132–12055 | −3.8 to −5.4% | −4.6 to −6.5% |
+| Couette, Re_τ 509–1975 (centreline) | +2.3 to +4.8% | +1.0 to +3.2% |
+
+Gate (all within 2%) is **not met**. The principle with fitted p and q is within ±2% on the same cases.
+
+**Where the error sits.** Channel 2000: rule minus DNS is −0.03 to −0.08 u_τ for y+ 60–200, then −0.30 at 0.2h and
+−0.7 at the centre. Pipe 3027: −2.1 at the centre. So the log layer comes out right and the whole miss is the outer
+(wake) part of the profile. Reason, on paper: with k ∝ τ the rule gives mixing length l = C√k L/√τ = κy exactly,
+whatever the stress does; the data need l = κ y τ^0.64. The cap at h/2 recovers about half of it in the channel and
+a fifth in the pipe. In Couette the cap makes things worse: the core mixes more than κy allows (Result 73).
+
+**What this says about p and q.** They are not a wall effect; they stand for the outer length being shorter than κy
+before any cap acts, more so in a pipe. In k–L terms either L or −uv/k must fall with τ/τ_wall. A constant −uv/k
+cannot hold to the centreline anyway (stress → 0, k stays finite), so the next derivation is the stress-to-energy
+ratio as a dynamic quantity, not a constant (candidate D5: wall-normal energy v′² as the carrier, which Result 80 found
+the best single form on walls, 42/51; literature check first: v2-f, Durbin 1991).
+
+**Status.** Rule as written fails stage 1. Kept: the log-layer identities above (they tie κ, C, C_D and −uv/k together
+with no freedom) and the localisation of p, q to the outer region.

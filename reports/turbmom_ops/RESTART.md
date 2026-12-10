@@ -129,6 +129,8 @@ Known to need a further input whatever happens: streamline curvature and rotatio
 Method: literature first, derive, check against measured facts on paper, then ONE committed blind experiment per
 survivor; at most 2-3 child sessions at once.
 
+**Stage 1 first pass (D4, 2026-12-10): gate NOT met.** Wake-constant k-L rule with cap h/2 and no p, q: channel -2 to -3%, pipe -4 to -5%, Couette +2 to +5% (step-converged). Log layer is right; the miss is the outer region. Next derivation D5: stress-to-energy ratio as a dynamic quantity (v'-carrier), literature first.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about
