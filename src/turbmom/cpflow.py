@@ -60,7 +60,7 @@ def caps(T1, G, cap):
 
 
 def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=2.0, n=800, ret=None,
-          yp1=0.3, tol=1e-10, maxit=6000, relax=0.4):
+          yp1=0.3, tol=1e-10, maxit=6000, relax=0.4, freeze=300):
     """Re: 1/nu (half gap 1). Vectors may be scalars (one component). ret: friction Reynolds number used only to
     size the first cell (yp1 wall units); default 0.1 Re."""
     U0 = np.atleast_1d(np.asarray(U0, float)); U2 = np.atleast_1d(np.asarray(U2, float))
@@ -89,9 +89,11 @@ def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=
         tau = T[None, :] - np.outer(s, Gm)
         return U, tau, T, Gm
 
+    mask = [None]
+
     def geometry(T, Gm):
         ssp, c1, c2 = caps(T, Gm, cap)
-        own1 = s <= ssp
+        own1 = s <= ssp if mask[0] is None else mask[0]
         y = np.where(own1, s, 2.0 - s)
         return y, np.where(own1, c1, c2), ssp, (c1, c2)
 
@@ -105,9 +107,11 @@ def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=
     y, cp, ssp, cc = geometry(T, Gm)
     ta = np.linalg.norm(tau, axis=1); tw = max(np.linalg.norm(tau[0]), np.linalg.norm(tau[-1]))
     k = CK7 * np.maximum(ta, 0.05 * tw)
-    hist = []
+    hist = []; th = []
     walls = (0, len(s) - 1)
     for it in range(maxit):
+        if it == freeze:                       # stop the node at the split flipping owner (limit cycle)
+            mask[0] = s <= ssp
         nut = C * np.sqrt(k) * length(y, cp, ta)
         U, tau, T, Gm = momentum(nut)
         y, cp, ssp, cc = geometry(T, Gm)
@@ -129,14 +133,19 @@ def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=
         kn = np.maximum(solve_banded((1, 1), ab, d), 0.0)
         err = np.max(np.abs(kn - k)) / np.max(kn)
         k = (1 - relax) * k + relax * kn
-        hist.append(err)
+        hist.append(err); th.append((np.linalg.norm(T), np.linalg.norm(T - 2 * Gm)))
         if err < tol:
             break
     nut = C * np.sqrt(k) * length(y, cp, ta)
     U, tau, T, Gm = momentum(nut)
     y, cp, ssp, cc = geometry(T, Gm)
     ta = np.linalg.norm(tau, axis=1)
+    # a node next to the region split can flip owner every iteration (y jumps there): after `freeze` iterations the
+    # ownership mask is frozen; mask_off = number of nodes whose frozen owner disagrees with the final split (0 or 1 ok).
+    tl = np.array(th[-50:]); spread = float(np.max((tl.max(0) - tl.min(0)) / np.maximum(tl.max(0), 1e-300)))
     out = dict(s=s, U=U, k=k, nut=nut, tau=tau, T1=T, G=Gm, T2=T - 2 * Gm, ssp=ssp, caps=cc, it=it,
-               err=hist[-1], last=(min(hist[-20:]), max(hist[-20:])), converged=hist[-1] < tol,
+               err=hist[-1], last=(min(hist[-20:]), max(hist[-20:])), spread=spread,
+               mask_off=int(np.sum((s <= ssp) != (s <= ssp if mask[0] is None else mask[0]))),
+               converged=hist[-1] < tol,
                Ub=np.trapezoid(U, s, axis=0) / 2.0, tw1=float(np.linalg.norm(T)), tw2=float(np.linalg.norm(T - 2 * Gm)))
     return out
