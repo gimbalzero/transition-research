@@ -1218,7 +1218,7 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
     return out
 
 
-def mixing_layer_kl(kl, r=0.6, n=2401, L=None, iters=200000, tol=1e-9, Kinf=1e-8, dt_fac=2.0, verbose=False):
+def mixing_layer_kl(kl, r=0.6, n=2401, L=None, iters=200000, tol=1e-9, Kinf=1e-8, dt_fac=0.5, verbose=False):
     """Result 74: the spatial mixing layer (U1 = 1, U2 = r) in similarity form, eta = y/x, closed with
     nu_t = C sqrt(k) W and a transported k (eps = C_D k^1.5/W, diffusion nu_t/sk), W = half the layer's
     stress-weighted width, 0.5 int |tau| d eta / max |tau| (the analogue of the one-sided width of wakes and jets).
@@ -1235,14 +1235,12 @@ def mixing_layer_kl(kl, r=0.6, n=2401, L=None, iters=200000, tol=1e-9, Kinf=1e-8
     i0 = n // 2
     hist = []
     for it in range(iters):
-        g_ = (u - r) / (1 - r)
-        emid = float(np.interp(0.5, g_, eta))
         F = np.concatenate([[0.0], np.cumsum(0.5 * (u[1:] + u[:-1]) * h)])
-        F -= float(np.interp(emid, eta, F))
+        F -= F[i0]                                    # dividing streamline at eta = 0 (as mixing_layer_history)
         du = np.gradient(u, h)
         N = Ck * np.sqrt(K) * Wd
         tau = N * du
-        Wd = 0.5 * float(np.trapezoid(np.abs(tau), eta)) / max(float(np.abs(tau).max()), 1e-300)
+        Wd = 0.5 * Wd + 0.25 * float(np.trapezoid(np.abs(tau), eta)) / max(float(np.abs(tau).max()), 1e-300)
         N = Ck * np.sqrt(K) * Wd
         rk = np.sqrt(K)
         dt = dt_fac / (CDk * float(rk.max()) / Wd + float(np.max(np.abs(du))) + 1e-12)
@@ -1265,7 +1263,7 @@ def mixing_layer_kl(kl, r=0.6, n=2401, L=None, iters=200000, tol=1e-9, Kinf=1e-8
         Kn = np.maximum(tri(lo_, di, up_, rhs), Kinf)
         ch = max(float(np.max(np.abs(un - u))) / (1 - r), float(np.max(np.abs(Kn - K))) / float(Kn.max())) / dt
         u, K = un, Kn
-        if it % 200 == 0:
+        if it % 10 == 0:
             g_ = (u - r) / (1 - r)
             hist.append((0.5 * (1 + r) / (1 - r)) * float(np.interp(0.9, g_, eta) - np.interp(0.1, g_, eta)))
             if verbose and it % 2000 == 0:
@@ -1276,6 +1274,6 @@ def mixing_layer_kl(kl, r=0.6, n=2401, L=None, iters=200000, tol=1e-9, Kinf=1e-8
     y01, y09 = float(np.interp(0.1, g_, eta)), float(np.interp(0.9, g_, eta))
     S = 0.5 * (1 + r) / (1 - r) * (y09 - y01)
     dm = float(np.trapezoid(g_ * (1 - g_), eta))
-    last = np.array(hist[-10:]) if hist else np.array([S])
+    last = np.array(hist[-10:]) if hist else np.array([S])        # the last 100 iterations
     return dict(S=S, rm=S * dm / (y09 - y01), eta=eta, u=u, K=K, N=N, W=Wd, iters=it + 1, converged=bool(ch < tol),
                 S_last_min=float(last.min()), S_last_max=float(last.max()), res=ch)
