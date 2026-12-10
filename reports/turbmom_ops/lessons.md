@@ -69,3 +69,4 @@ Each lesson: evidence, then the change made. The parent updates this after every
 - Verification in parallel (owner, 2026-12-10): `tools/verify_logs.py --jobs N` runs each script in its own temporary worktree, so logs and figures cannot collide; start pytest alongside it. Serial verification was the longest step of most sessions (R77 16 min, R84 26 min, infra 108 min).
 - Never print run times or dates on result lines of a validation script: verify_logs compares the log text and will fail (R88 lost 3 min). Print timings to stderr.
 - Split long validation scripts into pieces of a few minutes each (one flow family per script) so verify_logs --jobs can run them in parallel; a single 1 h script cannot be sped up (R86).
+- Progress lines from parallel jobs ("done ...") must be printed, never written to the log: their order and timings vary between runs and make verify_logs report DIFF on a correct result (cost on Result 86: two one-hour re-runs).

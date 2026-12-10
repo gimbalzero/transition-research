@@ -44,3 +44,4 @@ caught even for older results.
 | 89 | turbmom_r89_step1, kkh, zsf, corenflos, zhang, exponents, diag_lk | PASS | 2026-12-10 | parent | fresh worktree at 8b28f21, pinned env, `--jobs 2` |
 | D16 + D16 audit | `turbmom_d16_stress_ratios.py`, `turbmom_d16_alignment_audit.py` (data only; working tree at merge of d646cba) | PASS | 2026-12-10 | parent | python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0 |
 | D16 strain check, D17b | `turbmom_d16_strain_check.py` (Codex, 5cb37c6), `turbmom_d17_temporal_symmetry.py` (working tree at merge) | PASS | 2026-12-10 | parent | python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0 |
+| 86 | turbmom_selfsimilar_r86 | PASS (results) | 2026-12-10 | parent | fresh worktree at 12c3d56, pinned env: every result line identical; the only 4 differing lines were job-completion progress lines in a different order. Progress lines then removed from the log (script prints them only); not re-run after that edit. |

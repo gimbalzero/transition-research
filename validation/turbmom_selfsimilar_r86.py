@@ -179,8 +179,8 @@ def main():
         for r in P.imap_unordered(job, jobs):
             fam, case, nm, dx, st, ng, res, exc, dt = r
             R[(fam, case, nm, dx, st, ng)] = res if res is not None else exc
-            out(f"  done {fam} {case} {nm} dx {dx} start {st} n {ng}"
-                + ("" if res is not None else f" FAILED {exc}"))
+            print(f"  done {fam} {case} {nm} dx {dx} start {st} n {ng}"
+                + ("" if res is not None else f" FAILED {exc}"), flush=True)  # progress only: completion order varies, so not logged
     out(f"elapsed {time.time() - t0:.0f} s")
 
     def err(fam, case, nm, dx, st, ng, key="Cf"):
