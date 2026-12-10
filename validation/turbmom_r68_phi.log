@@ -10,14 +10,14 @@ round jet     P_shear 0.07346  P_normal -0.000030 (-0.0004 P)  A +0.02596  E 0.0
 mixing layer  P_shear 0.00907  P_normal +0.000003 (+0.0003 P)  A -0.00371  E 0.00537  |b12| 0.1272  b_meas (11,22,33) +0.0818, +0.0347, -0.1165
 
 == Measured phi and scalar descriptors ==
-flow             phi_R phi_full pair_full  P/eps  sigma     A/P      N/P  Wk/Wuv
-plane wake       0.696    0.696     0.599  0.675  1.978  +0.480  +0.0000   0.887
-plane jet        0.431    0.436     0.439  0.779  3.261  +0.283  -0.1134   1.202
-round jet        0.523    0.528     0.568  0.739  2.919  +0.353  -0.0004   0.974
-mixing layer     0.714    0.736     0.585  1.691  6.180  -0.409  +0.0003   1.120
-channel Re950    0.369    0.369       nan  1.023  3.768  +0.000  +0.0000     nan
-channel Re2000   0.337    0.337       nan  1.039  4.220  +0.000  +0.0000     nan
-channel Re4200   0.310    0.310       nan  1.070  4.673  +0.000  +0.0000     nan
+flow             phi_R phi_full pair_R pair_full  P/eps  sigma     A/P      N/P  Wk/Wuv
+plane wake       0.696    0.696  0.599     0.599  0.675  1.978  +0.480  +0.0000   0.887
+plane jet        0.431    0.436  0.436     0.439  0.779  3.261  +0.283  -0.1134   1.202
+round jet        0.523    0.528  0.555     0.568  0.739  2.919  +0.353  -0.0004   0.974
+mixing layer     0.714    0.736  0.583     0.585  1.691  6.180  -0.409  +0.0003   1.120
+channel Re950    0.369    0.369    nan       nan  1.023  3.768  +0.000  +0.0000     nan
+channel Re2000   0.337    0.337    nan       nan  1.039  4.220  +0.000  +0.0000     nan
+channel Re4200   0.310    0.310    nan       nan  1.070  4.673  +0.000  +0.0000     nan
 
 == Predictions (ratio pred/meas in brackets; 1a, 1aGL, 1b, 2a, 2b against phi_R; 3 against phi_full) ==
 flow                        1a           1aGL             1b             2a             2b             3i            3ii

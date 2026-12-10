@@ -366,11 +366,11 @@ def main():
         emit(f"{fl:13s} P_shear {f['P_sh']:.5f}  P_normal {f['P_n']:+.6f} ({f['P_n']/f['P']:+.4f} P)  A {f['A']:+.5f}"
              f"  E {f['E']:.5f}  |b12| {f['b12']:.4f}  b_meas (11,22,33) " + ", ".join(f"{v:+.4f}" for v in f['b_meas']))
     emit("\n== Measured phi and scalar descriptors ==")
-    emit(f"{'flow':15s} {'phi_R':>6s} {'phi_full':>8s} {'pair_full':>9s} {'P/eps':>6s} {'sigma':>6s} {'A/P':>7s}"
+    emit(f"{'flow':15s} {'phi_R':>6s} {'phi_full':>8s} {'pair_R':>6s} {'pair_full':>9s} {'P/eps':>6s} {'sigma':>6s} {'A/P':>7s}"
          f" {'N/P':>8s} {'Wk/Wuv':>7s}")
     for fl in flows_all:
         r = B[fl]
-        emit(f"{fl:15s} {r['phi_R']:6.3f} {r['phi_full']:8.3f} {r.get('pair_full', np.nan):9.3f} {r['P_over_eps']:6.3f}"
+        emit(f"{fl:15s} {r['phi_R']:6.3f} {r['phi_full']:8.3f} {r.get('pair_R', np.nan):6.3f} {r.get('pair_full', np.nan):9.3f} {r['P_over_eps']:6.3f}"
              f" {r['sigma']:6.3f} {r['A_over_P']:+7.3f} {r['N_over_P']:+8.4f} {r['Wk_Wuv']:7.3f}")
 
     emit("\n== Predictions (ratio pred/meas in brackets; 1a, 1aGL, 1b, 2a, 2b against phi_R; 3 against phi_full) ==")
