@@ -32,3 +32,17 @@ One fundamental principle predicts momentum transport in wall flows, jets and wa
 - Commit messages end with exactly the trailer lines your task gives. No model identifiers in files or commits.
 - Push only to the branch your task names, never to main.
 - When finished, send a short summary (rule, verdict, headline numbers, commit hashes) to your parent session with `send_message` (session_id "@parent"). If you hit a usage limit, resume when it resets and finish.
+
+## Run report and process rules (self-improving loop; required from Result 62)
+- Record `date -u` at each phase boundary. End RNN.md with a "## Run report" section filled from
+  reports/turbmom_ops/run_report_template.md: measured minutes per phase, compute minutes per script, waiting and
+  rework time, each hiccup with its cost and how to prevent it, and concrete speed-ups for the next session. Include a
+  3-line timing summary in the send_message report to the parent.
+- Read reports/turbmom_ops/lessons.md during orientation and follow it. The parent updates it after every run.
+- Commit and push at each phase (rule commit, scripts, logs, write-up), so a usage-limit stall loses nothing.
+- Never end a turn while a background job runs; use Monitor or a blocking wait.
+- Do not edit the plan index (reports/Turbulent momentum transport plan.md). Put your one-line index entry at the
+  top of RNN.md as "Index line: ..."; the parent adds it at merge.
+- Report every rate at two resolutions; a row counts only if they agree within 2%.
+- Score the standard held-out set (round wake, HCG round-jet profiles, MRE wake stress shape, Rogers & Moser
+  mixing-layer growth) by default, with validation/turbmom_unify_r61.py's definitions.
