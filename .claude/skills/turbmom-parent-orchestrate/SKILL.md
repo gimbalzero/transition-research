@@ -5,6 +5,7 @@ description: For the parent (orchestrating) session - launching research child s
 # Parent orchestration
 
 ## Launch
+- Owner setting (2026-12-10): children run on model `opus` with effort `medium` (pass both to `create_session`).
 - Create the session with `create_session`: `source_url` the repo, `source_revision` main or a pushed commit,
   `outcome_branch claude/turbmom-<topic>`, tags `["turbmom","unify"]`, `permission_mode auto`.
 - Prompt template, kept short; the skills carry the method:
