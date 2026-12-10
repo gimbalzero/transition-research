@@ -245,3 +245,7 @@ against oil-film C_f (criterion fixed in advance). D7 pair +10%, D23 pair +7%. O
 with coefficient 1 or (1.2W, 1.2W); the boundary layer wants equal lengths. Papers not obtained (tables taken from
 an arXiv reproduction): Nagib–Chauhan–Monkewitz 2007, Monkewitz–Chauhan–Nagib 2007, Chauhan–Monkewitz–Nagib 2009.
 Next free result number: 96.
+
+**2026-12-10, Result 96 reserved (child running).** One frozen candidate K1 (C fixed by the unforced temporal wake,
+C × 0.9; equal lengths λGT away from walls with λ = 1 or 1/√2; normal-stress term; to-wall treatment) run across
+every flow family with one constant set: the consolidated status table. Next free result number: 97.
