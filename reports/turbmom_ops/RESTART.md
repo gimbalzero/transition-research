@@ -69,9 +69,14 @@ geometries without retuning.
 - R65 (negative, screen): C_mu = a1^2 eps/P. a1 = -uv/k still spreads 1.35x and is not a function of P/eps
   (plane wake 0.315 vs jets 0.24-0.25 at similar P/eps). Rodi ASM puts both round wakes in range with the far-wake
   intensity q as input (6.9, 2.8), but wake/plane jet 0.50 fails. P/eps orders round vs plane wake, not wake vs jet.
-- R66 (running, session_017M8mhrtWzdwPKg8mh3DkfE, branch claude/turbmom-unify-r66): data-first test of whether the
-  cross-stream energy v'^2 (v2-f scaling nu_t = C_v v'^2 k/eps) collapses wakes, jets and channel within 1.2x. This
-  would link the wall principle's damping (wall blocking of v') to the free-shear amplitude gap.
+- R66 (negative, data-first): -uv/v'^2 = B is equal in plane wake and jets within 1.15x (the jets' low a1 is
+  anisotropy), Re-independent in the channel log region (0.73-0.74), but wall flows carry 1.35-1.8x more stress
+  per v'^2. An amendment (post hoc similarity screen with B fixed) was requested from the R66 session.
+- Parent screen: the correlation coefficient -uv/(u'v') is 0.35-0.45 in every flow (textbook), but drifts with Re
+  in the channel (0.45 to 0.37, inactive u'), so it is not the invariant. B falls with height in the channel
+  (0.75-0.86 near the wall, 0.60-0.64 at y/h 0.5-0.7), toward the free-shear values.
+- R67 (running, session_017M8mhtUszw4okbab4A7yzx, branch claude/turbmom-unify-r67): does B follow wall distance
+  or the stress fraction? Couette (stress fraction 1) and APG boundary layers separate the two.
 
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
