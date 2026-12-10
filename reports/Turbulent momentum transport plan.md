@@ -147,6 +147,7 @@ Each result lives in its own file under `reports/turbmom_results/` (`RNN.md`). N
 - [Result 57: finite eddies driven by the velocity difference across their span (competing hypothesis, negative)](turbmom_results/R57.md)
 - [Result 58: the shape of ν_t inside a turbulent region; no local shape law reaches the free-shear ratios (decisive negative, Stage A only)](turbmom_results/R58.md)
 - [Result 59: the region-size limit with a turbulent front (σ front, eddies as large as the region allows) (negative; APG +2% to +12%)](turbmom_results/R59.md)
+- [Result 60: Result 52's entrainment boundary with the isolated fixes (stress-weighted r dr width, forcing-set min(τ̂,1)^p); wake/jet 0.64 kept, round jet 0.073, APG +18% (mixed, negative)](turbmom_results/R60.md)
 
 ## Next steps
 
