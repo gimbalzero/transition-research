@@ -141,7 +141,9 @@ survivor; at most 2-3 child sessions at once.
 
 **D9 (2026-12-10): diagnosis.** At equal stress and energy a flat-plate boundary layer has 1.4-1.7x the channel's shear; stress/energy is 0.27-0.29 in both. The BL 'half length' is the energy budget (advection/entrainment), not eddy size. R88 (session_017M8mhum37chd3dTVMumvQg, branch claude/turbmom-bl-r88) tests the frozen D7 rule forward in a developing ZPG layer, with and without the stress-energy bound a1 0.30. In flight: R86 (writing up, decisive fail), R87 (annulus/ducts), R88.
 
-**R87 merged (2026-12-10): NEGATIVE.** D5-form width on annuli: drag level fails (+7 to +19%, channel limit +8% at Re_tau ~150), wall-to-wall drag ratio within -4.4..+7.8% (principle -42..0). New module src/turbmom/klwidth.py (k integrated to the wall). Child asked to add the D7 form as a dated amendment; not archived yet.
+**R87 merged (2026-12-10, corrected final 31f6213): NEGATIVE for D5 and D7 forms.** Annulus level fails (6 and 8 of 16 outside; channel limit +4.3 / +3.4% at Re_tau ~150 with the committed y* damping). Wall-to-wall ratio within -0.9..+3.5% for r_i/gap >= 0.125; thin rod -5..-20%. New module src/turbmom/klwidth.py. Archived.
+
+**R88 interim (2026-12-10): decisive FAIL.** D7 rule marched in ZPG: C_f +6.6..+11.4%, H -3.1..-5.4%; the 0.30 stress-energy bound never acts; model k and -uv/k match DNS within 5% but outer shear is 25-35% low, so the outer LENGTH is too long at a free edge (D9's energy-budget reading is refuted).
 
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
