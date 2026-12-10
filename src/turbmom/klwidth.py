@@ -21,6 +21,10 @@ import numpy as np
 C, CD, KAP, A = 0.1374, 0.8371, 0.401, 25.2
 CK = 1.0 / np.sqrt(C * CD)
 LW = KAP / (C * np.sqrt(CK))
+# D7 form (derivations D6/D7): L_eps = 2 L, k+ = sqrt(2/(C C_D)) = 4.17, log-layer length 1.43 y,
+# 1/L^2 = 1/(1.43 y)^2 + 1/W^2 (coefficient 1 on W, the free-shear rule's).
+CK7 = np.sqrt(2.0 / (C * CD))
+LW7 = KAP / (C * np.sqrt(CK7))
 
 
 def _tri(a, b, c, d):
@@ -64,11 +68,21 @@ def grid(geom, n, ri=None, first=None):
     return x
 
 
-def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10, maxit=3000, yp1=0.3, damp="wall"):
+def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10, maxit=3000, yp1=0.3, damp="local", form="d5"):
     """yp1: first-cell height in wall units of the estimated friction Reynolds number (mode 'bulk':
     the Dean correlation, Re_tau ~ 0.09 (2 Re_b)^0.88, times 1.5 for the faster inner wall).
     damp: 'wall' -> y+ = y u_tau(wall)/nu; 'local' -> y* = y sqrt(|tau|)/nu (the principle's form,
-    d sqrt(tau_w) sqrt(t)/nu)."""
+    d sqrt(tau_w) sqrt(t)/nu; the R87 rule).
+    form: 'd5' -> L = 1.70 D [y^-n + W^-n]^(-1/n), L_eps = L (n 1.5 the rule);
+          'd7' -> L = D [(1.43 y)^-n + W^-n]^(-1/n), L_eps = 2 L (n 2 the rule). With D on the whole L both reduce
+          to the van Driest mixing length in local equilibrium."""
+    ck, er = (CK, 1.0) if form == "d5" else (CK7, 2.0)
+
+    def length(y, W, yp):
+        D = 1 - np.exp(-yp / A)
+        if form == "d5":
+            return LW * D * (blend(y, W, nexp) if width else y)
+        return D * (blend(LW7 * y, W, nexp) if width else LW7 * y)
     ret = Re if mode == "tau" else 1.5 * 0.09 * (2 * Re) ** 0.88
     s = grid(geom, n, ri, yp1 / ret)
     cyl = geom != "channel"
@@ -123,16 +137,16 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
     nut0 = nu * 50 * ((1 - s**2) if geom == "pipe" else np.sin(np.pi * (s - s[0]) / (s[-1] - s[0])) ** 2)
     U, tau, G, Cc = momentum(nut0)
     y, tw, W, r0 = geometry(tau, G, Cc)
-    k = CK * np.maximum(np.abs(tau), 0.05 * tw)
+    k = ck * np.maximum(np.abs(tau), 0.05 * tw)
     hist = []
     for it in range(maxit):
         yp = y * np.sqrt(tw if damp == 'wall' else np.abs(tau)) / nu
-        L = LW * (1 - np.exp(-yp / A)) * (blend(y, W, nexp) if width else y)
+        L = length(y, W, yp)
         nut = C * np.sqrt(k) * L
         U, tau, G, Cc = momentum(nut)
         y, tw, W, r0 = geometry(tau, G, Cc)
         yp = y * np.sqrt(tw if damp == 'wall' else np.abs(tau)) / nu
-        L = LW * (1 - np.exp(-yp / A)) * (blend(y, W, nexp) if width else y)
+        L = length(y, W, yp)
         nut = C * np.sqrt(k) * L
         S = tau / (nu + nut)
         # k equation: d/ds[m (nu + nut) dk/ds] + m (P - eps) = 0
@@ -142,7 +156,7 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
         vol[0] = 0.5 * (s[1] - s[0]) * max(m[0], 0.25 * (s[1] - s[0]))
         vol[-1] = 0.5 * (s[-1] - s[-2]) * m[-1]
         a = np.zeros_like(s); c = np.zeros_like(s); a[1:] = -g; c[:-1] = -g
-        sink = CD * np.sqrt(k) / np.maximum(L, 1e-300)
+        sink = CD * np.sqrt(k) / np.maximum(er * L, 1e-300)
         b = -(a + c) + vol * sink * 1.5
         d = vol * (nut * S**2 + 0.5 * sink * k)
         for w in walls:
@@ -154,7 +168,7 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
         if err < tol:
             break
     yp = y * np.sqrt(tw if damp == 'wall' else np.abs(tau)) / nu
-    L = LW * (1 - np.exp(-yp / A)) * (blend(y, W, nexp) if width else y)
+    L = length(y, W, yp)
     nut = C * np.sqrt(k) * L
     U, tau, G, Cc = momentum(nut)
     y, tw, W, r0 = geometry(tau, G, Cc)
