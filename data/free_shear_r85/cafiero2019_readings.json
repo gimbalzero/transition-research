@@ -1,0 +1,15 @@
+{
+ "source": "Cafiero & Vassilicos 2019, Non-equilibrium turbulence scalings and self-similarity in turbulent planar jets, Proc. R. Soc. A 475 (arXiv:1803.10488 v2); fig 19a (Rxy/u0^2 peak) and fig 18 (Kmax/Rxy,max), Re_G 20000, still air; read by eye at 300 dpi (fig 19a, about 18 px per 0.001; reading error +-0.0003) and 110 dpi (fig 18, +-0.05). K = (u'^2 + 2 v'^2)/2 in the paper (w' = v' assumed).",
+ "stations": [
+  {"x_over_h": 14, "R_over_u02": 0.0171, "K_over_R": 6.43},
+  {"x_over_h": 18, "R_over_u02": 0.0172, "K_over_R": 6.69},
+  {"x_over_h": 22, "R_over_u02": 0.0162, "K_over_R": 6.82},
+  {"x_over_h": 25, "R_over_u02": 0.0156, "K_over_R": 7.02},
+  {"x_over_h": 30, "R_over_u02": 0.0152, "K_over_R": 6.98},
+  {"x_over_h": 38, "R_over_u02": 0.0144, "K_over_R": 7.12},
+  {"x_over_h": 42, "R_over_u02": 0.0134, "K_over_R": 6.98},
+  {"x_over_h": 46, "R_over_u02": 0.0130, "K_over_R": 7.07},
+  {"x_over_h": 50, "R_over_u02": 0.0126, "K_over_R": 7.31},
+  {"x_over_h": 54, "R_over_u02": 0.0118, "K_over_R": null}
+ ]
+}
