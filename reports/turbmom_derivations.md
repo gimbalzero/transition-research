@@ -1292,3 +1292,69 @@ plane jet about 0.101 (band 0.100–0.110), round jet about 0.094 (0.086–0.102
 0.707 T length (0.014–0.022), plane wake about 0.053 (0.060–0.105: below the band). If the jets land inside their
 bands with a constant taken from the channel, the wall/free conflict of Result 96 is resolved for jets and moved
 onto the plane wake, where the missing ingredient would be the two-dimensional large-scale motion.
+
+## D30. The plane wake from its own energy balance: dissipation length and stress per energy, without a model
+
+**Why.** K2 gives the plane wake S = 0.0534, below every measurement (0.060 unforced DNS to 0.105). Before adding
+anything, measure what the wake actually does. Script: `validation/turbmom_d30_wake_energy_integral.py` (+ `.log`).
+
+**Exact relations (self-similar temporal layer, or spatial at small deficit).** For U = U0 f(η), η = y/b,
+db/dt = β U0, U0 b constant:
+- momentum: |uv| = β U0² η f (peak 0.258 β U0² at η 0.42 for the Gaussian; the DNS and experiment show 0.24–0.26);
+- energy, integrated over the layer (transport drops out): ∫ε dy = β U0³ (P̂ + K̂), with P̂ = ∫η f |f′| dη = 0.376
+  and K̂ = ∫k/U0² dη.
+
+So a measured growth rate and a measured k profile give the integrated dissipation with no budget data, and
+Λ = C_D ∫k^1.5 dy / ∫ε dy is the dissipation length the flow has (C_D = 0.8371 unchanged). The same holds for the
+temporal jet, and for the mixing layer with ∫ε dy = ∫P dy − r ΔU³ K̂ (its energy grows). T is the repository's
+stress-weighted width; a1 = |uv|/k and C_eff = ν_t/(√k Λ) are taken at the stress peak.
+
+| Layer | growth | Λ/T | a1 | C_eff | P/ε at peak | v²/k |
+|---|---|---|---|---|---|---|
+| Plane wake, DNS unforced | S 0.060 | 0.61 | 0.38 | 0.180 | 0.97 | 0.51 |
+| Plane wake, experiment (Weygandt–Mehta) | S 0.090 | 0.72 | 0.38 | 0.185 | 0.94 | 0.63 |
+| Plane wake, DNS weakly forced | S 0.105 | 0.95 | 0.30 | 0.134 | 0.79 | 0.84 |
+| Mixing layer, DNS unforced | r 0.014 | 0.68 | 0.34 | 0.086 | 1.65 | 0.56 |
+| Mixing layer, DNS weakly forced | r 0.014 | 0.66 | 0.36 | 0.091 | 1.70 | 0.60 |
+| Mixing layer, experiment (Bell–Mehta) | r 0.016 | 0.80 | 0.35 | 0.078 | 1.85 | 0.54 |
+| Mixing layer, DNS strongly forced | r 0.017 | 1.14 | 0.33 | 0.055 | 2.30 | 0.99 |
+| Temporal plane jet, DNS | S 0.0715 | 1.02 | 0.31 | 0.119 | 0.96 | n/a |
+| Model wake, Result 74 constants | S 0.0851 | 1 (imposed) | 0.32 | 0.137 | 0.86 | |
+| Model wake, K2 | S 0.0534 | 1 (imposed) | 0.28 | 0.103 | 0.92 | |
+
+**What the table says.**
+1. **The unforced wake and the unforced mixing layer have the same dissipation length, 0.61–0.68 T.** The rule's
+   switch (Λ = T for the wake, T/√2 for the mixing layer; D22's classification "L ≈ T where the layer ends at a
+   turbulent zero-shear place") is not in the data. The wake's "1" came from calibrating Result 74 at S = 0.085,
+   the middle of the forcing range, with too little stress per energy. D22's classification is withdrawn for the
+   wake. T/√2 = 0.707 T is inside the measured 0.61–0.80 for both natural layers.
+2. **Two-dimensional forcing acts through the length.** Λ/T rises 0.61 → 0.72 → 0.95 (wake) and 0.68 → 1.14
+   (mixing layer) as the roller content rises (v²/k 0.51 → 0.84; 0.56 → 0.99), while stress per energy falls
+   slightly. This supports reading (c) of the wake miss: the spread of measured wake growth rates is a spread of
+   dissipation length set by the large two-dimensional motion, which a rule with no memory of the generator cannot
+   contain. Such a rule can only claim the unforced limit.
+3. **Stress per energy is nearly the same in every natural layer (a1 0.31–0.38), while the coefficient
+   C_eff = ν_t/(√k Λ) varies by a factor of two (0.086 mixing layer, 0.12 temporal jet, 0.18 wake).** A k–L rule
+   with one constant C makes a1 ∝ √(P/ε) and so cannot hold the wake (P/ε ≈ 1 at the stress peak) and the mixing
+   layer (≈ 1.7) together. A stress proportional to the energy (Bradshaw's structure parameter, the limiter in
+   Menter's SST with a1 = 0.31) describes this column better than either Result 74 or K2. K2's wake has a1 = 0.28.
+4. **K2's wake value is two errors that partly cancel**, not a near miss: the length is too long by a factor 1.6
+   (T against 0.61 T) and the stress per energy too low by 26% (0.28 against 0.38).
+5. **The growth rate is ill-conditioned.** With the DNS shapes held, the two constraints give
+   d ln S/d ln a1 ≈ 5 and d ln S/d ln Λ ≈ 4 for the wake (±5% in either moves S by 17–29%); without the decay term
+   the scaling is S ∝ a1³ Λ². Any model's wake spreading rate is therefore a sensitive test of a1 and Λ, and a
+   ±25% band on S corresponds to about ±5% on each.
+6. The temporal jet (Λ/T 1.02) does not fit the pattern of item 1. It is one simulation at Re_λ ≈ 100 with k read
+   from a figure and the growth rate from a momentum balance; it is recorded as unexplained.
+
+**Limits.** Gaussian and error-function mean profiles are assumed (model profiles have T/b 0.60 against the
+Gaussian's 0.70). k is read from figures (about ±4%), β is quoted to two figures. The simulations are at low
+Reynolds number, where C_D may be higher, which would read as a shorter Λ here; the experiments (0.72, 0.80) sit
+above the simulations (0.61, 0.68), consistent with either that or more roller content. The "P/ε at peak" column
+assumes ε = C_D k^1.5/Λ pointwise. Spatial jets need the advective terms and are not done here.
+
+**Consequence for the rule (not adopted; to be derived and frozen before any solve).** The data point to one free
+length near 0.65–0.7 T for every natural free layer, and to stress tied to energy (a1) where production exceeds
+dissipation, rather than a flow-dependent λ. That would remove one switch. It must also keep the jets that K2
+passes, which this entry does not show: the round and plane jets pass with Λ = G T and C_eff = 0.103, and the
+spatial-jet energy integral has to be done first to see what length they actually have.

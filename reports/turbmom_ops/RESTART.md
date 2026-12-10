@@ -289,3 +289,12 @@ share Φ = ½/(1 + 0.175 Λ/y) (1/3 in the log layer, ½ with no wall), constant
 calibrated on the wake. Data basis: L_ν/Λ = 1.5 v²/k across the Re_τ 2003 channel; unforced free shear has a share
 of about ½; jets agree with the wall-derived constant and the plane wake is the outlier. Blind criterion: both jet
 spreading rates inside their bands. Next free result number: 98.
+
+**2026-12-10, D30 (plane wake from its own energy balance).** Exact integral relations give the dissipation length
+from the measured growth rate and k profile alone. Unforced wake Λ/T 0.61, unforced mixing layer 0.68 (experiments
+0.72, 0.80; forced 0.95, 1.14): the same length in both, so the wake = T / mixing layer = T/√2 switch is not in the
+data, and forcing acts through the length. Stress per energy a1 is 0.31–0.38 in every natural layer while
+ν_t/(√k Λ) varies twofold. K2's wake (0.0534) is two partly cancelling errors (length 1.6× too long, a1 26% low).
+Wake growth rate is ill-conditioned (±5% in a1 or Λ moves S by about 20–25%). Next: the same integral for spatial
+jets (with advection), then a candidate with one free length and stress tied to energy, frozen before any solve.
+Next free result number: 98.
