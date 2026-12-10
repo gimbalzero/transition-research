@@ -1,0 +1,29 @@
+Eligible: stress/k | pointwise normal/shear production | ratio of integrated terms
+  G&W spatial plane jet (hot wire): 0.2773  +0.0455  +0.0856
+  HCG spatial round jet (LDA): 0.2626  -0.0552  -0.0111
+  vRH plane jet (temporal) (DNS): 0.3189  +0.0000  +0.0000
+  Cimarelli plane jet (temporal) (DNS): 0.3012  +0.0000  +0.0000
+  MRE unforced (temporal) (DNS): 0.3601  +0.0000  +0.0000
+  MRE weakly forced (temporal) (DNS): 0.3068  +0.0000  +0.0000
+  Rogers–Moser temporal mixing unforced (DNS): 0.3489  +0.0000  +0.0000
+  Rogers–Moser temporal mixing weakly forced (DNS): 0.3140  +0.0000  +0.0000
+  Rogers–Moser temporal mixing strongly forced (DNS): 0.2491  +0.0000  +0.0000
+Pointwise: Spearman rho +0.091; increasing pairs with distinct strain shares 8
+Integrated: Spearman rho +0.091; increasing pairs with distinct strain shares 8
+Max relative interpolation change on eligible rows: 0.51%
+Spatial mixing layers: available stress/k; strain share unavailable without centreline drift
+  Oster–Wygnanski (hot wire; curve and station envelope): [0.2635, 0.4260], grid delta 0.00000
+  Delville (hot wire; station range): [0.3449, 0.3574], grid delta 0.00000
+  Wygnanski–Fiedler (hot wire; uv units inferred): [0.2528, 0.2536], grid delta 0.00000
+  Mehta r=0.5 (hot wire; strongest recorded point, w² missing): [0.0000, 0.4640], grid delta 0.00000
+  Mehta r=0.6 (hot wire; strongest recorded point, w² missing): [0.0000, 0.4909], grid delta 0.00000
+  Mehta r=0.7 (hot wire; strongest recorded point, w² missing): [0.0000, 0.4429], grid delta 0.00000
+  Mehta r=0.8 (hot wire; strongest recorded point, w² missing): [0.0000, 0.4713], grid delta 0.00000
+  Mehta r=0.9 (hot wire; strongest recorded point, w² missing): [0.0000, 0.4410], grid delta 0.00000
+Reading/station scatter on eligible DNS:
+  MRE unforced (temporal): [0.318, 0.408]; spatial wake outside rank test
+  MRE weakly forced (temporal): [0.288, 0.326]; spatial wake outside rank test
+  W&M plane wake (spatial): [0.331, 0.392]; spatial wake outside rank test
+  Rogers–Moser unforced: [0.345, 0.370] over t >= 100
+  Rogers–Moser weakly forced: [0.258, 0.351] over t >= 100
+  Rogers–Moser strongly forced: [0.144, 0.413] over t >= 100
