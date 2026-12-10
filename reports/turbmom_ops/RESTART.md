@@ -80,8 +80,15 @@ geometries without retuning.
 - R68 (negative): no single-point model predicts phi = v'^2/k. The plane wake and mixing layer have phi > 2/3
   (v'^2/w'^2 1.4-1.7), a spanwise-roller signature that return-to-isotropy models cannot reach; the jets' low phi
   is slow release of u'^2 (effective IP c1 1.1-2.2 against 3.0-4.8 in wake and mixing layer).
-- R69 (running, session_017M8mhuUyikp1FKT5tFwGe9): does the inviscid instability of the measured mean profile
-  (most-amplified Rayleigh mode) predict phi or B across the free flows? Channel expected to fail (no inflection).
+- R69-R71 (negative, merged, verified): the mean-profile instability does not set the anisotropy; forcing adds
+  v'^2 that carries little stress; within a class S follows sqrt(k) at fixed L_nu/width, but L_nu/width differs
+  1.5-1.9x across classes under every width definition.
+- In flight (2026-12-10 13:38, owner raised the budget 5x): R72 two-point large-eddy scales
+  (session_017M8mhu4a34vwhPsYg2Dtyi), R73 wall residuals (session_017M8mhsaYHHqsgBCwUAtZPz), R74 transported-k +
+  width-length closure with blind round wake (session_017M8mhr5Kr4og3echPAU5Rg), R75 intermittency-conditioned
+  transport (session_017M8mhsnb5Mpnm3fX8zv5Wi), R76 wall jet as the bridge (session_017M8mhuj15s75e1Q5U4UBeL), R77
+  blind high-Re extrapolation of the wall principle (session_017M8mhs9bbH8tZhjfJPzBKR), R78 literature synthesis
+  (session_017M8mhtRT7xkzkYHe7m5gKL).
 - Usage: archive each child as soon as it is merged (see lessons). R60-R68 children are archived.
 
 ## Next decisions
