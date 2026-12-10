@@ -1,0 +1,63 @@
+APG rows at dx 0.005 done (19 s)
+APG rows at dx 0.0025 done (58 s)
+
+(i) C_f error % (LES +-5%). Per model: dx 0.005, dx 0.0025, pass (both within 5% and pair within 2%)
+  apg:b1n:600      | principle  -15.47  -15.43 N | r81   -5.20   -5.18 N | r82   +3.16  +26.63 N
+  apg:b1n:1500     | principle   -7.73   -7.59 N | r81   -2.37   -2.24 Y | r82  +53.66  +35.10 N
+  apg:b1n:1800     | principle   -6.22   -6.09 N | r81   -2.03   -1.92 Y | r82  +18.86  +84.16 N
+  apg:b1n:2100     | principle   -5.59   -5.47 N | r81   -2.35   -2.24 Y | r82  +69.35   +0.71 N
+  apg:b1n:2300     | principle   -4.97   -4.86 Y | r81   -2.30   -2.20 Y | r82  +36.36  +18.70 N
+  apg:b2n:600      | principle  -18.05  -18.04 N | r81   -5.12   -5.09 N | r82   +9.35   +4.69 N
+  apg:b2n:1500     | principle   -6.27   -6.13 N | r81   +3.34   +3.47 Y | r82  +26.08  +39.02 N
+  apg:b2n:1800     | principle   -5.36   -5.22 N | r81   +2.41   +2.56 Y | r82  +28.95   +7.34 N
+  apg:b2n:2100     | principle   -5.40   -5.22 N | r81   +0.81   +0.99 Y | r82  +23.83  +19.09 N
+  apg:b2n:2300     | principle   -4.38   -4.21 Y | r81   +0.42   +0.60 Y | r82  +12.40  +12.34 N
+  apg:m13n:600     | principle  -17.50  -17.46 N | r81   -3.12   -3.08 Y | r82  +16.81  +32.06 N
+  apg:m13n:1500    | principle   -7.14   -6.99 N | r81   -1.23   -1.09 Y | r82  +17.33  +37.37 N
+  apg:m13n:1800    | principle   -6.88   -6.73 N | r81   -2.54   -2.38 Y | r82  +31.10  +30.64 N
+  apg:m13n:2100    | principle   -6.18   -6.02 N | r81   -2.92   -2.48 Y | r82  +13.17  +37.67 N
+  apg:m13n:2300    | principle   -6.89   -6.74 N | r81   -4.06   -3.95 Y | r82  +14.71  +34.39 N
+  apg:m16n:600     | principle  -19.87  -19.70 N | r81   -3.05   -2.93 Y | r82  +31.89  +23.02 N
+  apg:m16n:1500    | principle   -4.78   -4.46 Y | r81   +5.93   +6.23 N | r82  +42.22  +75.04 N
+  apg:m16n:1800    | principle   -4.70   -4.46 Y | r81   +3.51   +3.73 Y | r82  +43.09  +36.16 N
+  apg:m16n:2100    | principle   -5.06   -4.78 N | r81   +1.08   +1.33 Y | r82  +25.57  +81.16 N
+  apg:m16n:2300    | principle   -6.07   -5.60 N | r81   -1.57   -1.03 Y | r82  +15.34  +10.07 N
+  apg:m18n:600     | principle  -19.43  -19.22 N | r81   -3.31   -3.16 Y | r82  +27.03  +33.65 N
+  apg:m18n:1500    | principle   -0.99   -0.53 Y | r81  +15.02  +15.45 N | r82  +70.24  +60.45 N
+  apg:m18n:1800    | principle   +0.07   +0.52 Y | r81  +12.65  +13.08 N | r82  +47.21  +45.18 N
+  apg:m18n:2100    | principle   +0.51   +0.94 Y | r81  +10.03  +10.38 N | r82  +49.69  +32.83 N
+  apg:m18n:2300    | principle   -5.89   -5.57 N | r81   +0.57   +0.90 Y | r82  +35.67  +27.46 N
+
+x 1500-2300 rows passing (20): principle 7/20, r81 16/20, r82 0/20
+rows where R82 |err| exceeds the principle's by > 2 points (dx 0.0025): ['apg:b1n:1500 (-7.59 -> +35.10)', 'apg:b1n:1800 (-6.09 -> +84.16)', 'apg:b1n:2300 (-4.86 -> +18.70)', 'apg:b2n:1500 (-6.13 -> +39.02)', 'apg:b2n:1800 (-5.22 -> +7.34)', 'apg:b2n:2100 (-5.22 -> +19.09)', 'apg:b2n:2300 (-4.21 -> +12.34)', 'apg:m13n:1500 (-6.99 -> +37.37)', 'apg:m13n:1800 (-6.73 -> +30.64)', 'apg:m13n:2100 (-6.02 -> +37.67)', 'apg:m13n:2300 (-6.74 -> +34.39)', 'apg:m16n:1500 (-4.46 -> +75.04)', 'apg:m16n:1800 (-4.46 -> +36.16)', 'apg:m16n:2100 (-4.78 -> +81.16)', 'apg:m16n:2300 (-5.60 -> +10.07)', 'apg:m18n:1500 (-0.53 -> +60.45)', 'apg:m18n:1800 (+0.52 -> +45.18)', 'apg:m18n:2100 (+0.94 -> +32.83)', 'apg:m18n:2300 (-5.57 -> +27.46)']
+DECISIVE (i): FAIL (need >= 17/20 and no row worse than the principle by > 2 points)
+elapsed 58 s
+
+(ii) Kitsios et al. 2017, blind: wall-stress (= C_f at the same U_e) error % at the 2nd / 3rd stations
+  beta1   principle  dx 0.005: -17.41/-16.11
+  beta1   principle  dx 0.0025: -17.49/-16.14
+  beta1   r81        dx 0.005: -11.71/-10.54
+  beta1   r81        dx 0.0025: -11.82/-10.57
+  beta1   r82        dx 0.005: +19.07/+116.49
+  beta1   r82        dx 0.0025: +8.06/+146.93
+  beta39  principle  dx 0.005: -93.63/-53.78
+  beta39  principle  dx 0.0025: -92.97/-52.96
+  beta39  r81        dx 0.005: -48.49/+9.04
+  beta39  r81        dx 0.0025: -48.40/+9.76
+  beta39  r82        dx 0.005: +13.52/-4.61
+  beta39  r82        dx 0.0025: +13.64/+8.57
+elapsed 67 s
+
+(iii) ZPG C_f error %: principle / r82 at zpg_dx 0.02 | 0.01; difference r82 - principle (points)
+  zpg:1007    -6.28 / +12.45 |  -6.29 /  -2.73   diff +18.74 | +3.55
+  zpg:1421    -5.34 /  -9.62 |  -5.34 /  -9.55   diff -4.27 | -4.22
+  zpg:2001    -3.46 /  -8.66 |  -3.45 /  -4.93   diff -5.20 | -1.47
+  zpg:2537    -2.20 /  -1.14 |  -2.19 /  +4.10   diff +1.06 | +6.30
+  zpg:3032    -1.51 /  +9.18 |  -1.51 / +12.63   diff +10.69 | +14.14
+  zpg:3274    -0.93 / +35.22 |  -0.93 /  +9.15   diff +36.16 | +10.08
+  zpg:3626    -0.75 /  -4.62 |  -0.74 /  -4.50   diff -3.88 | -3.76
+  zpg:3969    -0.22 /  +8.48 |  -0.21 /  -2.21   diff +8.69 | -2.00
+  zpg:4061    -0.12 / +30.92 |  -0.12 /  +2.18   diff +31.04 | +2.30
+  max |ZPG difference| 36.16 points (criterion <= 0.1); parallel rows max |difference| 0 points
+(iii): FAIL
+elapsed 164 s
