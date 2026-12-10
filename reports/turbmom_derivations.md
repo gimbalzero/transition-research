@@ -815,3 +815,17 @@ survives flows with **unequal** layers, where the form makes predictions nothing
 Couette–Poiseuille flows with an off-centre zero-stress plane (Result 89, 21 cases), the wall jet. A counter-sign
 to watch: Result 76 found the wall jet's outer transport length 1.13 times the plane jet's, where this rule gives
 less. Blind test: Result 92.
+
+**D19 outcome (Result 91) and two errors of mine.** Solved: plane jet/wake 2.061 → 1.841 (partial; pass line 1.83;
+c_n 0.33–0.41 gives 1.86–1.82). My paper estimate was wrong twice: the fixed-viscosity cut with my own profile
+inputs is 7.8%, not 11–13% (arithmetic), and the energy level gives back about a fifth of the cut instead of
+amplifying it (the 1.7 power of D18 applies to a change of the transport coefficient, not to a term in the momentum
+balance). Lesson: run the three-line integral before quoting a paper estimate.
+
+**Both options together (parent check after merging Results 90 and 91; post hoc for the constant).** With G and the
+normal-stress term, grids 1001/2001 within 0.3%: at the committed constant, wake 0.085, plane jet 0.156, round jet
+0.147 (round/plane 0.94). At constant × 0.8, wake 0.059 (unforced DNS 0.060), plane jet 0.113 (measured
+0.100–0.110), round jet 0.105 (0.086–0.102), energy levels 0.30 and 0.32 (0.29, 0.30); with D20 the mixing layer is
+0.0151 (unforced DNS 0.014). One constant then puts wake, both jets and the mixing layer within about 3–8% of the
+unforced end of each measured band. The constant was moved after seeing the data, so this is a consistency
+statement, not a prediction; Result 92 tests D20 blind.

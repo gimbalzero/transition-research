@@ -85,5 +85,5 @@ R89 (Couette-Poiseuille held-out test of l_s vs W, negative): 16 min; code+compu
 
 R84 (outer length with edge fall-off, negative as committed): 63 min wall; screen 21 min (14 of it a lambda bisection, a secant would take 3), decisive 5 min, verify_logs 26 min.
 | 90 | 2026-12-10 19:25–19:36 UTC (11 min; compute <1 min, pytest 6 min critical path), child opus/medium, branch research/turbmom-r90 e4f4e5c, PASS on decisive criterion | | | |
-| 91 | launched 2026-12-10 19:38 UTC, child opus/medium, branch research/turbmom-r91, base 36bf4cf | | | |
+| 91 | 2026-12-10 19:38–19:49 UTC (11 min; compute 1 min, verify+pytest 5 min), child opus/medium, branch research/turbmom-r91 46b6d0c, PARTIAL (1.841 vs pass line 1.83) | | | |
 | 92 | launched 2026-12-10 19:48 UTC, child opus/medium, branch research/turbmom-r92, base d1619b4 | | | |
