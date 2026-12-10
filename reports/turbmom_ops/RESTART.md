@@ -139,6 +139,8 @@ survivor; at most 2-3 child sessions at once.
 
 **D8 (2026-12-10): negative.** In flat-plate BL DNS the length is again linear then flat, but the flat value is 0.52 W (W = int tau dy / tau_wall = 0.62 d99), not W as in ducts. Next derivation D9: what halves the length at a free edge.
 
+**D9 (2026-12-10): diagnosis.** At equal stress and energy a flat-plate boundary layer has 1.4-1.7x the channel's shear; stress/energy is 0.27-0.29 in both. The BL 'half length' is the energy budget (advection/entrainment), not eddy size. R88 (session_017M8mhum37chd3dTVMumvQg, branch claude/turbmom-bl-r88) tests the frozen D7 rule forward in a developing ZPG layer, with and without the stress-energy bound a1 0.30. In flight: R86 (writing up, decisive fail), R87 (annulus/ducts), R88.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about
