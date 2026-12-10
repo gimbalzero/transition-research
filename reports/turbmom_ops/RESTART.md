@@ -109,6 +109,26 @@ geometries without retuning.
   claude/turbmom-infra-speed last pushed at d09ede3 (converged mixing-layer rows option), not merged.
 - Usage: archive each child as soon as it is merged (see lessons). R60-R68 children are archived.
 
+## Roadmap from here to the goal (owner asked for it, 2026-12-10)
+Candidate single rule to be derived and tested, replacing separate wall and free-shear rules:
+"Eddies are as large as the room the mean shear gives them (distance to the wall, or the thickness of the shear
+layer they sit in), and they move momentum at the speed of the turbulence energy they carry, which the flow feeds,
+drains and carries along." In symbols: nu_t = C sqrt(k) L, L = min(kappa y D, c l_omega); k transported;
+dissipation over the whole one-signed-vorticity region (derivation D2). The generator's memory is the k it leaves.
+- Stage 0, honest baseline: finish R86; scorecard v2 at converged settings with one tau definition.
+- Stage 1, derivation then one experiment: does the rule reduce to the wall law in channel and pipe (2%) WITHOUT the
+  fitted stress exponent p and pipe exponent q (transport of k doing their job)? Gate: channel, pipe, open channel
+  within 2%, ZPG and high-Re boundary layer within 1 point. If it fails, the wall law stays as the limit form.
+- Stage 2, the bridge flows that now strain the wall law, same constants: Couette (one-signed vorticity across the
+  whole gap: D2 predicts its larger core length), APG and sink flows, wall-jet inner and outer layers.
+- Stage 3, free shear, same constants: temporal wake, jet and mixing layer first; then spatial layers; then the two
+  open problems (still-air jets 30% low in transport; round wake fed by its generator's energy).
+- Stage 4, flows never touched, predictions committed first: an aerofoil boundary layer with its near wake, a
+  bluff-body wake, a jet in co-flow. Then the reliability map and the write-up, failures included.
+Known to need a further input whatever happens: streamline curvature and rotation (Results on curved flows).
+Method: literature first, derive, check against measured facts on paper, then ONE committed blind experiment per
+survivor; at most 2-3 child sessions at once.
+
 ## Next decisions
 - **Working hypothesis after Result 62 (to screen before launching).** Measured u'/u0 is about 1 in the round
   wake, so k ~ u0^2 ~ x^-4/3. That is the decay exponent of freely decaying turbulence (grid turbulence n of about
