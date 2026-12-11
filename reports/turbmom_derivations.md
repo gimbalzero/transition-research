@@ -3961,7 +3961,7 @@ Rogers (1997, Phys. Fluids 9, 1729; read in full by the lead) state that the tem
 physically more relevant spatially developing wake in the limit of a small wake deficit" (p. 1730), note that the
 conserved integral is the mass-flux deficit in the temporal wake and the momentum-flux deficit in the spatial one
 (equal to leading order when δU ≪ U_∞), and find initial-condition-dependent self-similar states: growth parameter
-β = 0.13 (unforced) against 0.54 (strongly forced, large-domain LES), with the same mean-profile shape. The
+β = 0.13 (unforced) against 0.54 (strongly forced, large-domain LES), with the same mean-profile shape (p. 1737, eq. 12 and text). The
 equivalence of the temporal jet and the temporal wake under a Galilean shift is elementary; the prior-art check
 (`reports/turbmom_ops/prior_art_reports/nonlocal_hilbert_and_temporal_spatial.md`) found no paper that compares
 temporal and spatial jet eddy viscosity on the same profile or uses the equivalence to restate the ratio row.

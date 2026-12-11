@@ -275,3 +275,22 @@ prior-art report; then decide between the Hilbert outer fix and a bench recommen
   Cushman-Roisin & Jenkins paper or a measured momentum kernel above Re_τ 180 or in a free shear flow (none committed).
   Alternative if a slot has nothing better: one time-boxed sketch on item 3 (a priori, D&S step data: does a
   window-averaged length over the upstream shear layer reproduce the measured 1.2-1.4 κy at x/H 32?).
+
+### 2026-12-11, sketch S6 declared (before running): does fading upstream memory explain the recovery excess (L7)?
+
+Coordinator decision: one time-boxed a-priori sketch on L7, then the bench decision when D46 is judged. Data only
+(Driver & Seegmiller 1985, α = 0, `data/backstep_driver1985_profiles/profiles_alpha0.csv`); no held-out data.
+Script `sketches/s6_recovery_memory.py`. Time box one hour.
+**Quantity.** R(x, y) = l/(κ y), l = √(−uv)/|dU/dy|, slope by D43's E1 three-point formula (E2 local quadratic as
+the reading-error check), κ = 0.401, y from the step-side floor, at y/H = 0.15, 0.2, 0.3, 0.4, 0.6 (interpolated),
+stations x/H 8, 10, 12, 14, 16, 20, 32. Excess E = R − 1.
+**Hypothesis (any kernel of the line's kind).** The length at (x, y) is a non-negative-weighted average along x of
+upstream lengths, with a kernel that depends on x − x′ (or on eddy turnovers) and fades, relaxing toward a local
+wall-attached value κy. Then at fixed y the excess is non-increasing downstream, and between stations it decays by
+a factor exp(−Δx/L) with one memory length L.
+**Decisive numbers.** (1) E(32)/E(20) at each height: memory predicts < 1 beyond the reading error (the E1-E2
+difference). (2) Fit L per height from E(x) over x/H 10-32 (log-linear); a single kernel needs the L to agree within
+a factor 2 across the five heights.
+**Keep** if both hold at four of five heights. **Drop** if E(32) ≥ E(20) within reading error at three or more
+heights, or the L spread exceeds 2×. Known caveats (D43, both judges): the excess is resolved only at the sampled
+heights; a thinner wall layer below 0.15 H is not excluded; the C_f reference velocity is unverified (does not enter R).
