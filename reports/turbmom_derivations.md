@@ -2128,3 +2128,246 @@ Both are data-only, run in seconds, and are reproduced by `tools/verify_logs.py`
 ### 10. After the test
 
 No test has been run. Ledger rows 14–17 have been updated with this entry's evidence.
+
+## D40 (2026-12-11). What sets the outer length of R61's wall region under a pressure gradient: does R61's own entrainment construction, read consistently, already give a different λ_E? Status: BROKEN a priori for the forms examined (negative derivation, scoped): A23 (the eddy-limiting surface is the δ99 contour displaced outward, Y ≥ δ99). No law frozen; no prediction.
+
+Check script and assumption test (data only; no solver, no march, no scorecard): `validation/turbmom_d40_outer_cap.py`
+with its `.log`. Every number below is printed there.
+
+### 1. Question and literature
+
+D38 found A15 broken in APG: R61's outer length is too long on the Bobke LES, more so in APG than in ZPG, and the
+growth of c_eff explains only part of it. Its judge listed one form as not examined: a gradient response of the edge
+cap that keeps its ZPG value. Question: does R61's own construction,
+
+    l_outer = κ y (1 − y/Y),   Y = δ99 + λ_E = c_eff δ99,   λ_E = β v_E W / u_m,
+
+read consistently once the stress peak leaves the wall, give a different λ_E in APG with no new constant and the ZPG
+value exactly unchanged? The candidate readings are: which v_E (front advance), which W, and which velocity scale u_m.
+If none of them does, which closure assumption is broken, and what would replace it?
+
+R61's code path, read from `bl.march(..., r60_beta=β, r60_geometric=True)`:
+- v_E = dQ/dx, Q = ∫₀^δ99 u dy, smoothed over one δ99 of march;
+- W = δ99;
+- u_m = √τ_R, with τ_R the peak of the momentum-balance stress inside δ99;
+- c_eff = max(1 + β v_E/u_m, 1), with β = 0.3906 fixed on the ZPG march at Re_θ 2001.
+
+Literature:
+- v_E = dQ/dx = d[U_e(δ − δ*)]/dx is Head's (1958) entrainment rate. The integral method uses it with an empirical
+  closure; R52/R61 use it instead to displace the front. Head's paper was not re-read here.
+- TNTI in APG layers (Marusic group, arXiv 2412.10645, abstract only): the interface spans a wider range of y in APG
+  than in ZPG, and APG raises the growth rate of the layer. No mean TNTI position relative to δ99 was obtained.
+- Self-similar APG near separation (Kitsios et al. 2017): δ99 lies in a rotational outer shear of the imposed free
+  stream (R82 disclosure).
+- R82, R84, R86 (all on the sigma path, with R81's damping) tried outer lengths with the measured shape (vorticity
+  thickness, plateaus). Replacing the cap made the march ill-posed. A plateau limiter cost ZPG drag (R84). The
+  Bobke-tuned set did not carry over to self-similar layers (R86). This entry does not repeat those forms: it keeps
+  R61's cap and asks only about Y.
+
+### 2. Governing equations
+
+Steady two-dimensional incompressible boundary-layer equations with ν = 1:
+
+    u u_x + v u_y = U_e U_e′ + τ_y,   u_x + v_y = 0,
+
+with −p_x = U_e U_e′ uniform across the layer and τ the total (viscous plus Reynolds) shear stress. The turbulent
+energy balance u k_x + v k_y = P − ε + T_y is used only in §8, because R61 carries no k. The construction under study
+is R61's wall region, listed above. Its free-flow rules and parallel flows are not touched.
+
+### 3. Exact consequences
+
+- **E1 (kinematics of the δ99 contour; sympy, `.log` Part 1).** Along the contour u(x, y99(x)) = a U_e(x), with
+  a = 0.99:
+
+      v_E ≡ dQ/dx = [ −(1 − a²) U_e U_e′ − τ_y ] / u_y,   evaluated at y99.
+
+  Derivation: d/dx of the contour condition gives y99′ = (aU_e′ − u_x)/u_y. Then Q = ψ(x, y99) gives
+  dQ/dx = u y99′ − v, and the momentum equation eliminates u u_x + v u_y. The check script confirms the residual is 0.
+  It splits v_E into two parts:
+  - the stress-driven advance v_T = −τ_y/u_y;
+  - a pressure drift v_P = −(1 − a²) U_e U_e′/u_y. Under deceleration the 99% contour moves out across streamlines
+    even with no turbulence, so v_P is not entrainment.
+  E1 holds within the boundary-layer equations. In the R61 march it is exact up to discretisation, since the march
+  solves those equations.
+- **E2 (size of the drift).** v_P/v_T = (1 − a²) U_e|U_e′| / |τ_y| at y99. The factor 1 − a² = 0.0199 comes from the
+  δ99 definition. The drift is therefore small unless the edge stress gradient is tiny compared with U_e|U_e′|.
+- **E3 (one lever).** In R61's one-dimensional wall region, the harmonic length between the owner and the opposite
+  bounding surface is κ y (Y − y)/Y. It is the same whichever of the two surfaces owns the point. So no reassignment of
+  ownership when the stress peak leaves the wall can change l_outer: the only APG lever is Y.
+
+  R82 showed that τ̂^p is never the active branch in a boundary layer. With the wall owning the point, τ̂ ≥ 1 in APG
+  and is capped at 1, so that branch is silent too. A front-owned outer region with τ_o = τ_R would make τ̂ = τ/τ_R
+  ≤ 1. At η 0.7 that gives about 0.4^0.639 ≈ 0.56, above the cap's 0.41, so it is still not active.
+- **E4 (bound).** For v_E ≥ 0, W > 0 and u_m > 0, λ_E ≥ 0, so Y ≥ δ99 (c_eff ≥ 1). The code clip max(·, 1) enforces
+  this for any v_E. No reading of v_E, W or u_m that keeps their signs can put the eddy-limiting surface inside δ99.
+- **E5 (ZPG identity).** In ZPG, U_e′ = 0, so v_P ≡ 0. The total stress is monotone and peaks at the wall, so
+  τ_R = τ_w and y_R = 0. Readings C1, C2 and C4 below therefore reduce exactly to R61 in ZPG, with the same β.
+  Readings C3 and C5 change the ZPG value of λ_E/δ99 and need β refitted, which keeps the count of constants but moves
+  ZPG away from Re_θ 2001.
+
+### 4. Closure assumptions (ledger rows 23, 24; rows 18–22 are D39's, on its branch)
+
+| # | Statement | Physics | Expected failure | Ledger |
+|---|---|---|---|---|
+| A15 | Wall-region outer length = κy(1 − y/Y), Y = δ99 + λ_E, λ_E = β v_E W/u_m | the entrainment front limits the eddies | APG (D38) | #15 |
+| A23 | The eddy-limiting surface of that parabola is the δ99 contour displaced outward: Y ≥ δ99 | the front is at or beyond the velocity edge | a layer whose turbulent length ends inside δ99 | #23 (new) |
+| A24 | The front speed in λ_E is dQ/dx at δ99, including the pressure drift v_P (E1) | entrainment = flux across the edge contour | strong deceleration, where v_P is comparable to v_T | #24 (new) |
+
+Readings of λ_E examined. All are "R61's construction read consistently", with no new constant:
+
+| Reading | v_E | W | u_m | ZPG |
+|---|---|---|---|---|
+| R61 | dQ/dx | δ99 | √τ_R | calibration |
+| C1 | v_E − v_P (stress-driven advance only; the consistent reading of "entrainment relative to the front") | δ99 | √τ_R | identical (E5) |
+| C2 | dQ/dx | δ99 | u_τ (the owning wall's stress) | identical |
+| C3 | dQ/dx | W_s = ∫τ dy/τ_R (R60's width) | √τ_R | β refit (0.648) |
+| C4 | dQ/dx | δ99 − y_R (production site to front) | √τ_R | identical in ZPG; changes free flows, where R61's W runs from the zero-stress surface |
+| C5 | dQ/dx | δ99 | U_e δ*/δ99 (Zagarola–Smits) | β refit (1.609) |
+
+### 5. Assumption tests (data only; not evidence for any law)
+
+Each test names its assumption. The quantity compared is c_req: the c_eff at which R61's outer length, evaluated on
+the LES profile, would err by the same ratio as it does on the ZPG DNS at the same Re_τ:
+
+    l_LES / [κ y D (1 − η/c_req)] = r_Z(η, Re_τ),   r_Z = l_DNS/l_R61 in ZPG.
+
+This is a fixed-profile length comparison for A15/A23, not a C_f estimate. D38's judge noted that fixed-profile
+estimates do not carry over to the march, and nothing here is converted to C_f.
+
+**ZPG baseline (Part 2).**
+- l/δ99 at η 0.5: 0.097 (Re_τ 252) falling to 0.083 (Re_τ 1270). r_Z at η 0.5 falls from 0.88 to 0.75, so R61's ZPG
+  outer length is too long by an amount that grows with Re.
+- From Q⁺(Re_θ) with dθ/dx = C_f/2, the DNS gives v_E/u_τ = 0.286 at Re_θ 2001, so c_eff(DNS) = 1.112. R61's march
+  gives 0.302 and 1.118. The calibration is consistent with the DNS.
+
+**A24 (Part 3).**
+- On the 25 scored Bobke stations, v_P/v_E = +0.022 to +0.076.
+- C1 lowers c_eff by at most 0.012.
+- The E1 residual (v_E − v_P − v_T)/v_E is −0.15 to +0.24. Its sources are normal stresses, p(y), the LES's x-smoothing
+  and noisy edge derivatives. So v_T is known to about 20%, but v_P is small whichever way the residual is assigned.
+- A24 is immaterial in these layers.
+- At Kitsios β 39, E1's premise fails: the imposed free stream is rotational and −p_x ≠ U_e U_e′ at y99. The residual
+  is 14 v_E there, so A24 cannot be evaluated.
+
+**A23 and A15 (Parts 3 and 5).**
+
+| | η 0.5 | η 0.7 |
+|---|---|---|
+| c_req, min / median / max | 0.923 / 1.020 / 1.094 | 0.980 / 1.039 / 1.068 |
+| stations with c_req < 1 (unreachable for any λ_E ≥ 0, E4) | 9/25 (all five x = 600 stations; m16n, m18n downstream) | 3/25 |
+| stations with c_req below ZPG's 1.118 | 25/25 | 25/25 |
+
+| Reading | c_eff min / median / max | median c_eff − c_req (η .5 / .7) | min c_eff − c_req (η .5 / .7) | median l_reading/l_needed, η .5 |
+|---|---|---|---|---|
+| R61 | 1.130 / 1.168 / 1.208 | +0.159 / +0.137 | +0.086 / +0.082 | 1.133 |
+| C1 | 1.122 / 1.162 / 1.199 | +0.153 / +0.127 | +0.080 / +0.077 | 1.128 |
+| C2 | 1.173 / 1.229 / 1.411 | +0.244 / +0.208 | +0.131 / +0.121 | 1.203 |
+| C3 | 1.146 / 1.194 / 1.234 | +0.181 / +0.160 | +0.116 / +0.108 | 1.149 |
+| C4 | 1.076 / 1.105 / 1.123 | +0.083 / +0.071 | +0.015 / +0.030 | 1.072 |
+| C5 | 1.107 / 1.140 / 1.171 | +0.134 / +0.115 | +0.058 / +0.057 | 1.107 |
+
+What the measured quantities show:
+- v_E/u_m is 0.33–0.53 in APG, against 0.27–0.32 in the ZPG DNS (0.302 in the R61 march).
+- l/δ99 at η 0.5 is 0.074–0.086 in APG, against ZPG 0.087 at Re_τ 671.
+- In APG, v_E/u_m rises while the needed λ_E/δ99 (c_req − 1, median 0.02) falls to about one sixth of ZPG's 0.118.
+
+What the readings do:
+- Every reading moves c_eff the wrong way or too little.
+- The best, C4, still leaves the outer length 7% long at the median.
+- C4 also changes the free flows, so it is not ZPG-only across the code.
+
+**Is the turbulent edge inside δ99 in APG? (Part 6, a test of A23's physics.)** The stress front η_ε, where τ/τ_R
+falls to ε above the peak, is at the same position as in ZPG or slightly further out:
+
+| ε | ZPG | APG |
+|---|---|---|
+| 0.05 | 1.01–1.02 | 1.01–1.05 |
+| 0.10 | 0.94–0.95 | 0.96–0.99 |
+
+So the turbulence does not end earlier in APG. The c_eff that R61's parabola would need lies inside the stress front.
+
+**Spread (Part 5).**
+- Fit window (0.10–0.20 δ99) and v_E smoothing (1/3/5 stations): ≤ 0.02 in any c_eff.
+- Changing the ZPG reference from matched Re_τ to the designated Re_θ 2001 profile moves c_req by up to 0.096 at the
+  low-Re x = 600 stations. With that reference: c_req median 1.031, 3/25 below 1, and every reading stays above c_req
+  at every station (minimum margins: R61 +0.063, C1 +0.054, C2 +0.090, C3 +0.085, C4 +0.018, C5 +0.044).
+- Measurement spread: a single LES. data/apg_bl_dns gives none. It enters c_req directly.
+
+**Kitsios (Part 4, held out from every choice above).**
+- β 1: c_req 1.005 / 1.059, against R61 1.165 and C4 1.100, the same pattern as the Bobke layers.
+- β 39: l/δ99 = 0.031 at η 0.5 and c_req 0.63–0.73. The R61 c_eff of 0.99 (v_E ≈ 0) is far above c_req, with δ99 in
+  the rotational free stream.
+
+### 6. Result (negative, scoped)
+
+**Answer to the question: no.** Read consistently, R61's construction does not give the APG outer length:
+- The consistent readings (C1: entrainment without the pressure drift; C2, C4: velocity scale and width referred to
+  the wall or the production site) keep the ZPG value exactly. They change c_eff by −0.01 (C1), +0.06 (C2) and −0.06
+  (C4).
+- The LES needs c_eff 0.92–1.09: one sixth of ZPG's λ_E at the median, and a front inside δ99 at 9/25 stations.
+- E4 rules out the last group for any reading with λ_E ≥ 0.
+- Part 6 shows the turbulence does not end earlier in APG.
+
+So the needed Y is not the position of any front. **The broken assumption is A23**, together with A15's shape: in APG
+the outer length is not limited by the distance to the turbulent front through the harmonic parabola. To fit the
+measured length, the parabola must end inside the stress front.
+
+**A new closure assumption is needed.** On this evidence it must set an outer length that is shorter relative to the
+front in APG, while the front itself stays where it is. That is an interior limit, not an edge displacement. The
+measured observation that fits it is R82's: l ≈ 0.06 U_e/max(∂U/∂y)_outer, the outer shear thickness. It is not a law
+here:
+- R82 found that replacing the cap with it is ill-posed in the march;
+- R84 found that a plateau limiter costs ZPG drag;
+- R86 found that the tuned set fails near separation.
+
+Any such assumption needs its own derivation, screened on the ZPG march first (R84's lesson).
+
+**Scope.** The negative covers λ_E readings C1–C5 within R61's cap. It does not cover:
+- forms that change the cap's shape;
+- an outer length with history;
+- k-carrying closures.
+
+It does not claim that no ZPG-preserving outer change exists.
+
+**No prediction is frozen.** None of the examined readings closes the A15/A23 gap on the profiles, so the task's
+second branch applies. No march was run on any scored row. A fixed-stress or fixed-profile C_f estimate was
+deliberately not made: the outer band has no fixed-stress estimate (D38 E4), and A17 is untested beyond x = 600.
+
+### 7. SEEN
+
+- D38 and its judge report;
+- R61.md;
+- R82, R84 and R86 (index lines, findings, verdicts);
+- `bl.py` (march, entrainment tracking) and the `unify.py` docstring;
+- every Bobke station at x 600–2300 (U, uv, scalars);
+- the Schlatter & Örlü ZPG profiles;
+- Kitsios β 1 and β 39 middle stations (U, uv, stations.dat);
+- the abstract of arXiv 2412.10645.
+
+Not blind. The readings were listed before Parts 3–6 were computed, but D38's outer-band numbers were known. Nothing
+was fitted to APG data. The refits of C3 and C5 use the ZPG DNS only.
+
+### 8. Unresolved
+
+- The TKE balance gives no closure-free constraint on Y. The front's advance is set by turbulent transport (A1), which
+  R61 does not carry. For diffusion models the front speed scales with √k behind the front (Cazalbou, Spalart &
+  Bradshaw 1994, named only). A k-carrying closure could tie the outer length to the energy reaching the outer layer,
+  which is not examined here.
+- The mean TNTI position relative to δ99 in APG was not measured here. Part 6 uses a stress threshold as its proxy.
+- The ZPG ratio r_Z drifts with Re (0.88 to 0.75). R61's ZPG outer length has a Re trend that its drag calibration
+  hides.
+
+### 9. Check script
+
+`validation/turbmom_d40_outer_cap.py`. It contains:
+- E1 (sympy);
+- the ZPG baseline;
+- the A23/A24 tests on Bobke and Kitsios;
+- the spreads;
+- the stress-front test.
+
+It is data only, runs in seconds, and is reproduced by `tools/verify_logs.py`.
+
+### 10. After the test
+
+No law test. Ledger: rows 23 and 24 added, and row 15's evidence extended.

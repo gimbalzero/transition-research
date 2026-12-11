@@ -1,0 +1,131 @@
+Part 1. E1 (contour kinematics + BL momentum): dQ/dx - [-(1-a^2) U_e U_e' - tau_y]/u_y = 0
+Part 2. ZPG DNS (Schlatter & Orlu 2010). Q+ = int_0^delta99 U+ dy+ fitted as a Re_theta^b: b = 1.0488 (max |fit/data - 1| = 0.0099)
+  v_E/u_tau = (u_tau/U_e) dQ+/dRe_theta  (from d theta/dx = C_f/2; ZPG momentum integral)
+  Re_theta Re_tau  l/d99 @eta .3 .5 .7    r_Z=l_DNS/l_R61 @.5 .7   v_E/u_tau  c_eff(DNS)  W_s/d99  UeD*/(d99 u_tau)
+      677    252  0.089 0.097 0.095            0.881 0.908        0.316     1.123      0.574    3.662
+     1007    360  0.087 0.094 0.091            0.849 0.864        0.304     1.119      0.596    3.869
+     1421    493  0.083 0.091 0.089            0.825 0.844        0.295     1.115      0.601    3.987
+     2001    671  0.080 0.087 0.087            0.789 0.831        0.286     1.112      0.603    4.120
+     2537    831  0.078 0.087 0.084            0.786 0.797        0.281     1.110      0.605    4.219
+     3032    975  0.076 0.085 0.085            0.766 0.805        0.278     1.108      0.606    4.289
+     3274   1043  0.076 0.085 0.084            0.769 0.797        0.276     1.108      0.610    4.327
+     3626   1146  0.075 0.083 0.083            0.752 0.788        0.274     1.107      0.612    4.356
+     3969   1245  0.075 0.083 0.083            0.747 0.789        0.272     1.106      0.611    4.386
+     4061   1270  0.075 0.083 0.083            0.753 0.790        0.272     1.106      0.613    4.394
+  R61 march at Re_theta 1800-2200 (designated case): <v_E/u_m> = 0.118/beta = 0.302, c_eff = 1.118
+  refits on the ZPG DNS profile at Re_theta 2001: beta3 = beta/(W_s/d99) = 0.6477, beta5 = beta U_e d*/(d99 u_tau) = 1.6091
+
+Part 3. Bobke et al. 2017 APG LES, scored stations (v_E = dQ/dx, 3-station smoothing; fits on 0.85-1.15 d99)
+b1n:
+  x=   596 beta= 1.06 Ret=  314 tau_R/tau_w= 1.41 y_R/d99=0.28 W_s/d99=0.696 d*/d99=0.236
+      l/d99 @eta .3 .5 .7: 0.083 0.085 0.080 | v_E/u_m=0.372 v_P/v_E=+0.056 v_T/v_E=0.781 residual=+0.163 (a=0.9900)
+      c_req @eta .5 .7: 0.986 1.034 | c_eff: R61 1.145 C1 1.137 C2 1.173 C3 1.168 C4 1.104 C5 1.127
+  x=  1504 beta= 0.96 Ret=  596 tau_R/tau_w= 1.68 y_R/d99=0.36 W_s/d99=0.717 d*/d99=0.241
+      l/d99 @eta .3 .5 .7: 0.081 0.085 0.079 | v_E/u_m=0.419 v_P/v_E=+0.038 v_T/v_E=0.839 residual=+0.123 (a=0.9899)
+      c_req @eta .5 .7: 1.055 1.055 | c_eff: R61 1.164 C1 1.157 C2 1.212 C3 1.194 C4 1.105 C5 1.135
+  x=  1797 beta= 0.92 Ret=  671 tau_R/tau_w= 1.67 y_R/d99=0.38 W_s/d99=0.716 d*/d99=0.236
+      l/d99 @eta .3 .5 .7: 0.081 0.083 0.079 | v_E/u_m=0.414 v_P/v_E=+0.037 v_T/v_E=0.861 residual=+0.102 (a=0.9900)
+      c_req @eta .5 .7: 1.056 1.060 | c_eff: R61 1.162 C1 1.156 C2 1.209 C3 1.192 C4 1.100 C5 1.134
+  x=  2105 beta= 0.84 Ret=  752 tau_R/tau_w= 1.61 y_R/d99=0.37 W_s/d99=0.716 d*/d99=0.232
+      l/d99 @eta .3 .5 .7: 0.080 0.081 0.079 | v_E/u_m=0.430 v_P/v_E=+0.036 v_T/v_E=0.833 residual=+0.131 (a=0.9899)
+      c_req @eta .5 .7: 1.031 1.068 | c_eff: R61 1.168 C1 1.162 C2 1.213 C3 1.199 C4 1.105 C5 1.138
+  x=  2295 beta= 0.67 Ret=  797 tau_R/tau_w= 1.60 y_R/d99=0.35 W_s/d99=0.709 d*/d99=0.228
+      l/d99 @eta .3 .5 .7: 0.080 0.083 0.077 | v_E/u_m=0.378 v_P/v_E=+0.035 v_T/v_E=0.919 residual=+0.045 (a=0.9899)
+      c_req @eta .5 .7: 1.055 1.065 | c_eff: R61 1.148 C1 1.142 C2 1.187 C3 1.174 C4 1.095 C5 1.123
+b2n:
+  x=   596 beta= 1.57 Ret=  311 tau_R/tau_w= 1.59 y_R/d99=0.30 W_s/d99=0.696 d*/d99=0.248
+      l/d99 @eta .3 .5 .7: 0.082 0.083 0.077 | v_E/u_m=0.386 v_P/v_E=+0.068 v_T/v_E=0.758 residual=+0.174 (a=0.9899)
+      c_req @eta .5 .7: 0.965 1.013 | c_eff: R61 1.151 C1 1.140 C2 1.190 C3 1.174 C4 1.105 C5 1.128
+  x=  1504 beta= 2.07 Ret=  586 tau_R/tau_w= 2.64 y_R/d99=0.44 W_s/d99=0.686 d*/d99=0.277
+      l/d99 @eta .3 .5 .7: 0.079 0.083 0.073 | v_E/u_m=0.516 v_P/v_E=+0.039 v_T/v_E=0.768 residual=+0.193 (a=0.9899)
+      c_req @eta .5 .7: 1.032 1.018 | c_eff: R61 1.202 C1 1.194 C2 1.328 C3 1.230 C4 1.113 C5 1.164
+  x=  1797 beta= 2.00 Ret=  677 tau_R/tau_w= 2.61 y_R/d99=0.41 W_s/d99=0.678 d*/d99=0.269
+      l/d99 @eta .3 .5 .7: 0.076 0.081 0.078 | v_E/u_m=0.533 v_P/v_E=+0.042 v_T/v_E=0.751 residual=+0.206 (a=0.9899)
+      c_req @eta .5 .7: 1.020 1.050 | c_eff: R61 1.208 C1 1.199 C2 1.336 C3 1.234 C4 1.123 C5 1.171
+  x=  2105 beta= 1.73 Ret=  757 tau_R/tau_w= 2.56 y_R/d99=0.41 W_s/d99=0.679 d*/d99=0.266
+      l/d99 @eta .3 .5 .7: 0.079 0.081 0.073 | v_E/u_m=0.333 v_P/v_E=+0.060 v_T/v_E=1.087 residual=-0.146 (a=0.9898)
+      c_req @eta .5 .7: 1.024 1.029 | c_eff: R61 1.130 C1 1.122 C2 1.208 C3 1.146 C4 1.076 C5 1.107
+  x=  2295 beta= 1.10 Ret=  813 tau_R/tau_w= 2.46 y_R/d99=0.40 W_s/d99=0.681 d*/d99=0.260
+      l/d99 @eta .3 .5 .7: 0.079 0.081 0.075 | v_E/u_m=0.449 v_P/v_E=+0.030 v_T/v_E=0.873 residual=+0.097 (a=0.9900)
+      c_req @eta .5 .7: 1.034 1.049 | c_eff: R61 1.175 C1 1.170 C2 1.275 C3 1.198 C4 1.105 C5 1.146
+m13n:
+  x=   596 beta= 1.61 Ret=  311 tau_R/tau_w= 1.74 y_R/d99=0.32 W_s/d99=0.692 d*/d99=0.259
+      l/d99 @eta .3 .5 .7: 0.083 0.082 0.075 | v_E/u_m=0.380 v_P/v_E=+0.061 v_T/v_E=0.772 residual=+0.167 (a=0.9899)
+      c_req @eta .5 .7: 0.952 1.005 | c_eff: R61 1.148 C1 1.139 C2 1.195 C3 1.170 C4 1.101 C5 1.124
+  x=  1504 beta= 1.09 Ret=  609 tau_R/tau_w= 1.93 y_R/d99=0.39 W_s/d99=0.701 d*/d99=0.248
+      l/d99 @eta .3 .5 .7: 0.085 0.084 0.077 | v_E/u_m=0.409 v_P/v_E=+0.042 v_T/v_E=0.899 residual=+0.059 (a=0.9899)
+      c_req @eta .5 .7: 1.052 1.045 | c_eff: R61 1.160 C1 1.153 C2 1.222 C3 1.186 C4 1.098 C5 1.134
+  x=  1797 beta= 1.01 Ret=  693 tau_R/tau_w= 1.84 y_R/d99=0.36 W_s/d99=0.705 d*/d99=0.241
+      l/d99 @eta .3 .5 .7: 0.082 0.083 0.078 | v_E/u_m=0.427 v_P/v_E=+0.038 v_T/v_E=0.851 residual=+0.110 (a=0.9900)
+      c_req @eta .5 .7: 1.058 1.054 | c_eff: R61 1.167 C1 1.160 C2 1.226 C3 1.195 C4 1.107 C5 1.140
+  x=  2105 beta= 0.92 Ret=  771 tau_R/tau_w= 1.80 y_R/d99=0.39 W_s/d99=0.703 d*/d99=0.236
+      l/d99 @eta .3 .5 .7: 0.084 0.086 0.078 | v_E/u_m=0.460 v_P/v_E=+0.033 v_T/v_E=0.799 residual=+0.168 (a=0.9899)
+      c_req @eta .5 .7: 1.094 1.067 | c_eff: R61 1.180 C1 1.174 C2 1.241 C3 1.210 C4 1.109 C5 1.152
+  x=  2295 beta= 0.77 Ret=  825 tau_R/tau_w= 1.69 y_R/d99=0.38 W_s/d99=0.708 d*/d99=0.231
+      l/d99 @eta .3 .5 .7: 0.085 0.084 0.075 | v_E/u_m=0.450 v_P/v_E=+0.032 v_T/v_E=0.815 residual=+0.153 (a=0.9898)
+      c_req @eta .5 .7: 1.074 1.054 | c_eff: R61 1.176 C1 1.170 C2 1.229 C3 1.207 C4 1.108 C5 1.148
+m16n:
+  x=   596 beta= 2.24 Ret=  305 tau_R/tau_w= 1.93 y_R/d99=0.32 W_s/d99=0.692 d*/d99=0.268
+      l/d99 @eta .3 .5 .7: 0.080 0.081 0.074 | v_E/u_m=0.401 v_P/v_E=+0.069 v_T/v_E=0.743 residual=+0.188 (a=0.9900)
+      c_req @eta .5 .7: 0.937 0.997 | c_eff: R61 1.156 C1 1.146 C2 1.217 C3 1.180 C4 1.106 C5 1.129
+  x=  1504 beta= 2.36 Ret=  593 tau_R/tau_w= 3.11 y_R/d99=0.45 W_s/d99=0.663 d*/d99=0.287
+      l/d99 @eta .3 .5 .7: 0.081 0.079 0.071 | v_E/u_m=0.462 v_P/v_E=+0.045 v_T/v_E=0.818 residual=+0.137 (a=0.9900)
+      c_req @eta .5 .7: 0.983 1.006 | c_eff: R61 1.181 C1 1.172 C2 1.318 C3 1.198 C4 1.099 C5 1.149
+  x=  1797 beta= 2.10 Ret=  683 tau_R/tau_w= 2.91 y_R/d99=0.42 W_s/d99=0.668 d*/d99=0.278
+      l/d99 @eta .3 .5 .7: 0.082 0.079 0.072 | v_E/u_m=0.425 v_P/v_E=+0.052 v_T/v_E=0.929 residual=+0.020 (a=0.9900)
+      c_req @eta .5 .7: 1.001 1.015 | c_eff: R61 1.166 C1 1.157 C2 1.283 C3 1.184 C4 1.096 C5 1.137
+  x=  2105 beta= 1.69 Ret=  772 tau_R/tau_w= 2.77 y_R/d99=0.41 W_s/d99=0.661 d*/d99=0.269
+      l/d99 @eta .3 .5 .7: 0.083 0.079 0.074 | v_E/u_m=0.508 v_P/v_E=+0.035 v_T/v_E=0.725 residual=+0.240 (a=0.9900)
+      c_req @eta .5 .7: 0.998 1.039 | c_eff: R61 1.198 C1 1.191 C2 1.330 C3 1.217 C4 1.117 C5 1.166
+  x=  2295 beta= 0.98 Ret=  835 tau_R/tau_w= 2.48 y_R/d99=0.40 W_s/d99=0.677 d*/d99=0.260
+      l/d99 @eta .3 .5 .7: 0.086 0.080 0.076 | v_E/u_m=0.430 v_P/v_E=+0.029 v_T/v_E=0.932 residual=+0.040 (a=0.9900)
+      c_req @eta .5 .7: 1.019 1.057 | c_eff: R61 1.168 C1 1.163 C2 1.265 C3 1.189 C4 1.102 C5 1.141
+m18n:
+  x=   596 beta= 2.24 Ret=  305 tau_R/tau_w= 1.84 y_R/d99=0.31 W_s/d99=0.691 d*/d99=0.264
+      l/d99 @eta .3 .5 .7: 0.080 0.080 0.074 | v_E/u_m=0.386 v_P/v_E=+0.076 v_T/v_E=0.742 residual=+0.182 (a=0.9900)
+      c_req @eta .5 .7: 0.927 0.995 | c_eff: R61 1.151 C1 1.139 C2 1.204 C3 1.173 C4 1.105 C5 1.124
+  x=  1504 beta= 4.25 Ret=  561 tau_R/tau_w= 4.36 y_R/d99=0.45 W_s/d99=0.659 d*/d99=0.322
+      l/d99 @eta .3 .5 .7: 0.077 0.074 0.067 | v_E/u_m=0.486 v_P/v_E=+0.052 v_T/v_E=0.830 residual=+0.119 (a=0.9898)
+      c_req @eta .5 .7: 0.923 0.980 | c_eff: R61 1.190 C1 1.180 C2 1.396 C3 1.207 C4 1.105 C5 1.147
+  x=  1797 beta= 3.56 Ret=  651 tau_R/tau_w= 4.28 y_R/d99=0.49 W_s/d99=0.652 d*/d99=0.316
+      l/d99 @eta .3 .5 .7: 0.079 0.074 0.070 | v_E/u_m=0.508 v_P/v_E=+0.039 v_T/v_E=0.754 residual=+0.207 (a=0.9900)
+      c_req @eta .5 .7: 0.931 1.002 | c_eff: R61 1.198 C1 1.191 C2 1.411 C3 1.214 C4 1.100 C5 1.157
+  x=  2105 beta= 2.54 Ret=  743 tau_R/tau_w= 4.31 y_R/d99=0.42 W_s/d99=0.639 d*/d99=0.301
+      l/d99 @eta .3 .5 .7: 0.091 0.080 0.073 | v_E/u_m=0.470 v_P/v_E=+0.037 v_T/v_E=0.869 residual=+0.095 (a=0.9898)
+      c_req @eta .5 .7: 1.012 1.026 | c_eff: R61 1.183 C1 1.177 C2 1.381 C3 1.194 C4 1.106 C5 1.156
+  x=  2295 beta= 0.97 Ret=  838 tau_R/tau_w= 3.54 y_R/d99=0.44 W_s/d99=0.657 d*/d99=0.282
+      l/d99 @eta .3 .5 .7: 0.085 0.081 0.074 | v_E/u_m=0.495 v_P/v_E=+0.022 v_T/v_E=0.919 residual=+0.059 (a=0.9899)
+      c_req @eta .5 .7: 1.036 1.046 | c_eff: R61 1.193 C1 1.189 C2 1.364 C3 1.211 C4 1.108 C5 1.170
+
+Part 4. Kitsios et al. 2017 self-similar layers (middle station; v_E and U_e' by central difference over the three stations); held out from every D40 choice
+  beta1  x= 280.0 beta= 1.05 Ret=  776 tau_R/tau_w= 1.79 y_R/d99=0.40 W_s/d99=0.706 d*/d99=0.240
+      l/d99 @eta .3 .5 .7: 0.080 0.079 0.077 | v_E/u_m=0.422 v_P/v_E=+0.038 v_T/v_E=0.802 residual=+0.160 (a=0.9901)
+      c_req @eta .5 .7: 1.005 1.059 | c_eff: R61 1.165 C1 1.158 C2 1.220 C3 1.193 C4 1.100 C5 1.134
+  beta39 x= 329.8 beta=43.06 Ret= 1476 tau_R/tau_w=21.34 y_R/d99=0.23 W_s/d99=0.290 d*/d99=0.236
+      l/d99 @eta .3 .5 .7: 0.027 0.031 0.010 | v_E/u_m=-0.020 v_P/v_E=-12.742 v_T/v_E=-0.044 residual=+13.786 (a=0.9900)
+      c_req @eta .5 .7: 0.628 0.734 | c_eff: R61 0.992 C1 0.895 C2 0.965 C3 0.996 C4 0.994 C5 0.991
+
+Part 5. Summary over the 25 scored Bobke stations
+  eta 0.5: c_req min 0.923 median 1.020 max 1.094; stations with c_req < 1 (no lambda_E >= 0 reaches them): 9/25; c_req < 1.118: 25/25
+  eta 0.7: c_req min 0.980 median 1.039 max 1.068; stations with c_req < 1 (no lambda_E >= 0 reaches them): 3/25; c_req < 1.118: 25/25
+  reading:  c_eff min  median  max | median (c_eff - c_req) @eta .5 .7 | stations |c_eff - c_req| <= 0.03 @.5
+  R61       1.130  1.168  1.208 |  +0.159 +0.137                     | 0/25 ; median l_reading/l_needed @eta .5 = 1.133
+  C1        1.122  1.162  1.199 |  +0.153 +0.127                     | 0/25 ; median l_reading/l_needed @eta .5 = 1.128
+  C2        1.173  1.229  1.411 |  +0.244 +0.208                     | 0/25 ; median l_reading/l_needed @eta .5 = 1.203
+  C3        1.146  1.194  1.234 |  +0.181 +0.160                     | 0/25 ; median l_reading/l_needed @eta .5 = 1.149
+  C4        1.076  1.105  1.123 |  +0.083 +0.071                     | 1/25 ; median l_reading/l_needed @eta .5 = 1.072
+  C5        1.107  1.140  1.171 |  +0.134 +0.115                     | 0/25 ; median l_reading/l_needed @eta .5 = 1.107
+  v_P/v_E range +0.022 to +0.076; E1 residual (v_E - v_P - v_T)/v_E -0.146 to +0.240 (normal stresses, p(y), x-smoothing; E1 is exact only for the BL equations)
+  processing spread (fit window 0.10/0.15/0.20 d99; v_E smoothing 1/3/5 stations), max |change| over stations:
+   creq.5 0.000 creq.7 0.000 R61 0.010 C1 0.010 C2 0.020 C3 0.010 C4 0.006 C5 0.008
+  c_req with r_Z from the Re_theta 2001 profile instead of matched Re_tau: max |change| 0.096; eta .5: min 0.934 median 1.031 max 1.091, < 1 at 3/25; min over stations of (c_eff - c_req): R61 +0.063 C1 +0.054 C2 +0.090 C3 +0.085 C4 +0.018 C5 +0.044
+
+Part 6. Where is the stress front? eta_eps = y/d99 at which tau/tau_R falls to eps above the peak
+  (tests the reading 'the eddy-limiting surface moves inside d99 in APG'; eps 0.02 0.05 0.10)
+  ZPG Re_tau   360: 1.092 1.013 0.939
+  ZPG Re_tau   671: 1.095 1.020 0.949
+  b1n   x 600-2300: eps .02 1.101-1.112  .05 1.039-1.049  .10 0.979-0.993
+  b2n   x 600-2300: eps .02 1.072-1.103  .05 1.017-1.037  .10 0.969-0.978
+  m13n  x 600-2300: eps .02 1.095-1.107  .05 1.030-1.043  .10 0.974-0.985
+  m16n  x 600-2300: eps .02 1.071-1.093  .05 1.015-1.032  .10 0.964-0.975
+  m18n  x 600-2300: eps .02 1.058-1.097  .05 1.010-1.031  .10 0.963-0.973

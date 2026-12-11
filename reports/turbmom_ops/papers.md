@@ -40,7 +40,7 @@ Columns:
 | Birch1973 | Birch, S. F. & Eggers, J. M. (1973). A critical review of the experimental data for developed free turbulent shear layers. NASA SP-321 (NTRS 19730019424) | https://ntrs.nasa.gov/citations/19730019424 | R78 | ? |
 | Bisset2002 | Bisset, D. K., Hunt, J. C. R. & Rogers, M. M. (2002). The turbulent/non-turbulent interface bounding a far wake. J. Fluid Mech. 451, 383–410 (preprint NASA NTRS 20010089652) | https://ntrs.nasa.gov/citations/20010089652 | data/intermittency_free_shear; R75, R78; validation/turbmom_r75_intermittency.py, turbmom_r78_sigmaI_screen.py | ? |
 | Blackadar1962 | Blackadar (1962). J. Geophys. Res. 67 (mixing length l = κz/(1 + κz/λ0)). details? | doi? | derivations (outer-length prescriptions) | ? |
-| Bobke2017 | Bobke, A., Vinuesa, R., Örlü, R. & Schlatter, P. (2017). History effects and near equilibrium in adverse-pressure-gradient turbulent boundary layers. J. Fluid Mech. 820, 667–692. Data: KTH/FAU simulation database | 10.1017/jfm.2017.236 ; https://www.lstm.tf.fau.de/database/simulation-database/ | data/apg_bl_dns; R14, R15, R48, R50–R54, R57, R60, R67, R73, R80–R82, R84; scorecard | ? |
+| Bobke2017 | Bobke, A., Vinuesa, R., Örlü, R. & Schlatter, P. (2017). History effects and near equilibrium in adverse-pressure-gradient turbulent boundary layers. J. Fluid Mech. 820, 667–692. Data: KTH/FAU simulation database | 10.1017/jfm.2017.236 ; https://www.lstm.tf.fau.de/database/simulation-database/ | data/apg_bl_dns; R14, R15, R48, R50–R54, R57, R60, R67, R73, R80–R82, R84; D38, D40; scorecard | ? |
 | Borrell2013 | Borrell, G., Sillero, J. A. & Jiménez, J. (2013). A code for direct numerical simulation of turbulent boundary layers at high Reynolds numbers in BG/P supercomputers. Computers & Fluids 80, 37–43 | doi? | cited in data/wall_budget_dns/zpg_sillero file headers | ? |
 | Bradbury1965 | Bradbury, L. J. S. (1965). J. Fluid Mech. 23, 31 (still-air plane jet). details? | doi? | wanted (R51, R85; data/intermittency_free_shear README) | ? |
 | Bradbury1967 | Bradbury, L. J. S. & Riley, J. (1967). J. Fluid Mech. 27, 381–394 (plane jet in a moving stream). details? | 10.1017/S0022112067000400 | data/plane_jet_coflow (via Gaskin & Wood 2001 replot); R83; D19; codex_queue item 6b | ? |
@@ -57,6 +57,7 @@ Columns:
 | Cafiero2019b | Cafiero, G. & Vassilicos, J. C. (2019). Proc. R. Soc. A 475, 20190038 (still-air plane jet). details? | arXiv:1803.10488 | data/free_shear_r85 (cafiero2019_readings.json); R85 | ? |
 | Cantwell1981 | Cantwell, B. J. (1981). Organized motion in turbulent flow. Annu. Rev. Fluid Mech. 13, 457–515 | doi? | R78 | ? |
 | CantwellND | Cantwell & Coles, cylinder near wake (AGARD case CMP10). details? | doi? | R47 (checked, not usable: x/d ≤ 8) | ? |
+| Cazalbou1994 | Cazalbou, J.-B., Spalart, P. R. & Bradshaw, P. (1994). On the behavior of two-equation models at the edge of a turbulent region. Phys. Fluids 6, 1797. | doi? | D40 §8 (front speed of diffusion models scales with √k; named only, not read) | ? |
 | Cebeci1974 | Cebeci & Smith (1974), outer eddy viscosity. details? | doi? | R81; src/turbmom/sigma.py ("cs" outer length option) | ? |
 | Cebeci1978 | Cebeci & Chang (1978), roughness shift Δy+. details? | doi? | R39 (reference model); validation/turbmom_rough_wall.py | ? |
 | Cess1958 | Cess (1958), channel eddy viscosity. details? | doi? | src/turbmom/closures.py (baseline closure) | ? |
@@ -111,6 +112,7 @@ Columns:
 | Hanjalic1980 | Hanjalić & Launder (1980), dissipation-equation modification. details? | doi? | D18 literature check | ? |
 | Hasan2023 | Hasan, Larsson, Pirozzoli & Pecnik (2023), compressible damping A+ → A+ + 19.3 M_τ. details? | doi? | R42; validation/turbmom_compressible_lowre.py | ? |
 | Hayakawa1989 | Hayakawa, M. & Hussain, F. (1989). J. Fluid Mech. 206, 375–404. details? | doi? | R78 (abstract only) | ? |
+| Head1958 | Head, M. R. (1958). Entrainment in the turbulent boundary layer. ARC R&M 3152. | doi? | D40 §1 (v_E = d[U_e(δ − δ*)]/dx is Head's entrainment rate; named only, not re-read) | ? |
 | Heskestad1965 | Heskestad, G. (1965). J. Appl. Mech. 32 (still-air plane jet). details? | doi? | wanted (data/free_shear_r85 README; R85) | ? |
 | Hickey2013 | Hickey et al. (2013), temporal plane jet. details? | doi? | wanted (R79) | ? |
 | Ho1982 | Ho & Huang (1982), forced mixing layer. details? | doi? | wanted (R70) | ? |
@@ -158,6 +160,7 @@ Columns:
 | Mani2021 | Mani & Park (2021). Phys. Rev. Fluids 6 (macroscopic forcing method). details? | doi? | R78 (non-locality) | ? |
 | Marasli1989 | Marasli, B., Champagne, F. H. & Wygnanski, I. (1989). Modal decomposition of velocity signals in a plane, turbulent wake. J. Fluid Mech. 198, 255–273 (the 2026-12-11 wanted list gave "JFM 207" in error; the 1992 follow-up "Effect of travelling waves on the growth of a plane turbulent wake" is JFM 235) | doi? | R47, R51, R70; wanted (R85) | ? |
 | Marusic2013 | Marusic et al. (2013). J. Fluid Mech. 716, R3 (log-region bounds). details? | doi? | R77 | ? |
+| Marusic2024 | Marusic group (2024). TNTI in an adverse-pressure-gradient turbulent boundary layer at high Re (PIV). arXiv 2412.10645. details? | https://arxiv.org/abs/2412.10645 | D40 §1 (abstract only: the TNTI spans a wider y range in APG than ZPG) | ? |
 | McKeon2002 | McKeon & Smits (2002), static-pressure correction. details? | doi? | Superpipe processing (data/superpipe_mckeon2004 README) | ? |
 | McKeon2003 | McKeon et al. (2003), Princeton Pitot corrections. details? | doi? | Superpipe processing (data/superpipe_mckeon2004 README) | ? |
 | McKeon2004a | McKeon, B. J., Li, J., Jiang, W., Morrison, J. F. & Smits, A. J. (2004). Further observations on the mean velocity distribution in fully developed pipe flow. J. Fluid Mech. 501, 135–147. Data: Princeton Gas Dynamics Lab | 10.1017/S0022112003007304 ; https://smits.princeton.edu/mckeon | data/superpipe_mckeon2004; R77 | ? |
