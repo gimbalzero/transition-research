@@ -4042,7 +4042,7 @@ sketches S1-S6 (screen-grade, not used as evidence).
 **8. Unresolved.** (iii) Whether any closure on the cross-stream mean profile (local or non-local in y, with R1, R2,
 A1) can reach S_T/S_spatial ≥ 0.55. The symmetry does not settle it: a non-local closure can in principle
 distinguish the slightly different spatial and temporal similarity shapes. D45 (line/wildcard 50331cc) bounds the
-local similarity class scaled on U_s and y_1/2: 1/4 < S_T/S_spatial < 1/2 (upper end sharp, top-hat), so that class
+local similarity class scaled on U_s and y_1/2: 1/4 < S_T/S_spatial < 1/2 (upper end numerically approached by a top-hat profile; D45), so that class
 cannot meet 0.55; profile functionals (δ_ω-based widths, Villermaux's ṽ, any kernel in y) are not covered. What
 carries the difference physically (axial strain ∂U/∂x, non-uniform advection, entrainment inflow, the DNS Reynolds
 number, initial conditions) is not addressed.
@@ -4055,7 +4055,7 @@ recorded reasoning; E4 by finite differences; E5 closed forms, shooting and the 
 
 **10. After the test.** (empty)
 
-## D47 (provisional number; 2026-12-11). The scale-source statement: what a wall-distance-free rule needs to produce a log layer. Status: OPEN (draft for judge DERIVATION; backlog I9, scout's "I8"; written by the benched `nonlocal` lead on branch `line/scalesource`). A class statement about R3 and L1; no rule is proposed.
+## D47 (2026-12-11). The scale-source statement: what a wall-distance-free rule needs to produce a log layer. Status: OPEN (draft for judge DERIVATION; backlog I9, scout's "I8"; written by the benched `nonlocal` lead on branch `line/scalesource`). A class statement about R3 and L1; no rule is proposed.
 
 **1. Question and literature.** A rule passes the entry exam (L1, L2) only if its solution in a parallel
 constant-stress layer is a log layer with a determinate κ. Which local quantities can supply the length that this
