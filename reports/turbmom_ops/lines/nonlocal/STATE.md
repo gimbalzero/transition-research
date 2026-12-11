@@ -5,7 +5,7 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- Lane: sketch (entry exam not attempted); claim lane: D46 drafted (41ca3c4), sent for judge DERIVATION (both judges).
+- Lane: sketch (entry exam not attempted); claim lane: D46 revision 1 at d354a72 (judge 1: SOUND WITH LIMITS on eb2b436, fixes applied); second-opinion judge pending. S6 run and dropped. Bench decision pending D46.
 - Lead session: launched 2026-12-11 (branch `line/nonlocal`).
 - Next: see the newest log entry.
 
