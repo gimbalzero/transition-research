@@ -18,3 +18,8 @@ JUDGE REPORT mode=DERIVATION item=D43 commit=b37f7d048f5737c430bf09020f76c66ffa1
 **What the result may not claim.** Absence of a thinner wall layer, a unique recovery mechanism, or blind validation of a law.
 
 **Not checked.** Source-paper C_f reference convention, unpublished LDV systematics, other stresses in C, and separate 6° audit results. I had already worked on the subsequent 6° audit and seen the public synopsis. This assessment covers the committed D43 entry and was written before opening the first judge's report.
+
+
+## Differences from the first judge
+
+The first judge's re-review of `2195184` also found SOUND WITH LIMITS. I agree on the yardstick condition, the unresolved thinner layer, and the normalization and pressure-gradient limitations. My additional findings concern the stress algebra. The E2 log limit needs a small pressure-gradient and viscous-shear contribution, the E3 code verifies only the convective contribution, and the first S-a clause mixes forced- and wall-stress normalizations. None changes the logged x/H=32 outcome.
