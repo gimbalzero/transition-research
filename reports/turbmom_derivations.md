@@ -2586,10 +2586,22 @@ It is data only, runs in seconds, and is reproduced by `tools/verify_logs.py`.
 
 No law test. Ledger: rows 23, 24 and 25 added, and row 15's evidence extended.
 
-## D41 (2026-12-11). What sets the mixing length in the outer part of a wall layer (η = y/δ99 ≈ 0.3–1), in zero and adverse pressure gradient together, and does the same statement carry to channels, pipes and free shear layers? Status: NEGATIVE (scoped, fixed profiles): no single-constant outer statement examined holds across ZPG Re, APG and the flow families. A31 (one outer ν_t constant across wall flows) is broken. A28 (a geometric outer length, R61's family) is broken in APG and drifts with Re in ZPG. A27 (Clauser α) is broken across ZPG Re and families. A26 (outer ν_t ∝ u_m δ99) is strained, with a systematic APG offset. No law frozen; no prediction.
+## D41 (2026-12-11). What sets the mixing length in the outer part of a wall layer (η = y/δ99 ≈ 0.3–1), in zero and adverse pressure gradient together, and does the same statement carry to channels, pipes and free shear layers? Status: NEGATIVE (scoped, fixed profiles): no single-constant outer statement examined holds across ZPG Re, APG and the flow families. A31 (one outer ν_t constant across wall flows) is broken. A28 (a geometric outer length, R61's family) is broken in APG and drifts with Re in ZPG. A27 (Clauser α) is broken across ZPG Re and families. A26 (outer ν_t ∝ u_m δ99) is strained, with a systematic APG offset. No law frozen; no prediction. Revised after judge DERIVATION: SOUND WITH LIMITS
 
 Check script and assumption tests (data only; no solver, no march, no scorecard): `validation/turbmom_d41_outer_length.py`
-with its `.log` (4 s; reproduced by `tools/verify_logs.py`). Every number below is printed there. Planner context:
+with its `.log` (4 s; reproduced by `tools/verify_logs.py`). Every number below is printed there.
+
+**Revision note.** The first version (045ee9b) was ruled SOUND WITH LIMITS (`reports/turbmom_ops/judge/D41_derivation.md`).
+This revision makes the required fixes:
+1. A29 is relabelled with its size in ν_t units, with the Kitsios split. "Moves the question to L_ε" is dropped.
+2. "Mechanism" and "answer from the equations" are replaced by "E2 decomposition". The front and "any Y" statements are
+   withdrawn.
+3. The unknown LES/DNS spread and the three δ99 conventions are stated. The 5% bar is declared post hoc.
+4. Part 6 now computes the principle's own ν_t (l√τ) beside the mixed l²S_DNS. Its premises are stated.
+5. A27 is scoped to Re_τ ≤ 1270, and α_gen is labelled as this entry's extension.
+6. "Decisive" is dropped for channel/pipe. Within-family scatter and a channel/pipe processing check are added.
+7. The conditions of E1–E5 are stated, and the header is corrected.
+8. The smaller items, SEEN and citation status are fixed. Planner context:
 D38 and D40 closed the no-new-constant routes through R61's entrainment length. This entry asks the prior question:
 what sets the outer length at all.
 
@@ -2603,7 +2615,8 @@ The obstacle (D38, D40, ledger #15): on fixed DNS/LES profiles, R61's outer form
 l_DNS/l_R61 is 0.75–0.88 in ZPG and drifts with Re (absorbed by the calibrated β). It is a further 5–20% long in APG,
 while v_E/u_m rises.
 
-Literature (no paper re-read in full in this session; the sources are cited for the forms they introduced):
+Literature. **None of the four classic sources below was read in this session; they are named only.** The α range and
+the attributions are therefore unverified here:
 - **Prandtl (1942)**: in free shear layers ν_t = κ₁ b ΔU, a velocity scale times a width, not a length times the local
   shear.
 - **Clauser (1956)**: the outer part of a boundary layer behaves like a wake with a constant ν_t = α U_e δ*,
@@ -2628,29 +2641,33 @@ Steady two-dimensional incompressible boundary-layer equations, with u u_x + v u
 τ = ν u_y − ⟨uv⟩. The turbulence-energy balance u k_x + v k_y = P − ε + T_y with P = −⟨uv⟩ u_y. Parallel flows:
 τ = 1 − η (channel), r/R (pipe). Free flows: the same momentum equation with the inviscid outer stream.
 
-### 3. Exact consequences (each checked in the script, Part 1)
+### 3. Exact consequences and their conditions (E2, E3, E5 algebra checked by sympy in Part 1; E1 and E4 not checked numerically)
 
-- **E1 (definitions).** l ≡ (−⟨uv⟩)^{1/2}/S and ν_t ≡ −⟨uv⟩/S, so l² = ν_t/S. On a given mean profile the stress is
-  fixed by the momentum equation integrated from the edge, τ(y) = −∫_y^∞ (u u_x + v u_y − U_e U_e′) dy′, and S by the
-  profile. So the "outer mixing length" carries no information beyond ν_t: a closure for l is a closure for ν_t, and the
+- **E1 (definitions).** l ≡ (−⟨uv⟩)^{1/2}/S and ν_t ≡ −⟨uv⟩/S, so l² = ν_t/S (definitions, exact). Within the
+  boundary-layer approximation, with the normal-stress terms dropped, the stress is fixed by the momentum equation
+  integrated from the edge: τ(y) = −∫_y^∞ (u u_x + v u_y − U_e U_e′) dy′. This needs the stream development u_x, not a
+  single profile, and the script does not evaluate it. S is fixed by the profile. So the "outer mixing length" carries no information beyond ν_t: a closure for l is a closure for ν_t, and the
   two differ only in which quantity is held invariant when the flow changes.
 - **E2 (band identity; sympy).** For any band a < y < b,
   N̄ ≡ ∫ν_t S dy / ∫S dy = ∫(−⟨uv⟩) dy / (U(b) − U(a)).
-  The shear-weighted outer eddy viscosity is therefore the momentum-fixed stress integral over the velocity drop across
-  the band. In outer units, N̄/(u_m δ) = I_τ/D_m, with I_τ = ∫(−⟨uv⟩/τ_R) dη and D_m = ΔU/u_m. So "ν_t/(u_m δ) is
+  The shear-weighted outer eddy viscosity is therefore the stress integral over the velocity drop across the band. The
+  conditions: the identity concerns the shear-weighted **band mean** only (A26 is tested pointwise), and needs S of one
+  sign in the band. The sympy check is a tautology of the definition. In outer units, N̄/(u_m δ) = I_τ/D_m, with I_τ = ∫(−⟨uv⟩/τ_R) dη and D_m = ΔU/u_m. So "ν_t/(u_m δ) is
   invariant" is the same statement as "the outer velocity drop in u_m units follows the outer stress integral": a
-  defect law in the stress-peak velocity scale, Perry–Schofield's choice.
+  defect law in the stress-peak velocity scale, the scale Perry–Schofield chose. That equivalence is by analogy to a
+  source named only.
 - **E3 (energy identity; sympy).** l = a₁^{3/2} L_ε (ε/P) and ν_t = a₁² (k²/ε)(ε/P), with a₁ = −⟨uv⟩/k and
   L_ε = k^{3/2}/ε. Any change of l splits exactly into a structure part (a₁), a dissipation-length part (L_ε) and an
-  energy-imbalance part (ε/P).
-- **E4 (similarity).** In a self-similar outer layer with scales (U_s, δ), ν_t/(U_s δ) and l/δ are functions of η
+  energy-imbalance part (ε/P). Exact only with P ≡ −⟨uv⟩S. The ZPG rows use the budget P (1–3% off); the Kitsios
+  rows use −⟨uv⟩S.
+- **E4 (similarity; asymptotic, not exact).** In a self-similar outer layer with scales (U_s, δ), ν_t/(U_s δ) and l/δ are functions of η
   alone. The equations admit a one-parameter family of equilibria (Clauser β; Rotta's defect law), and they do **not**
   say which scale pair makes the outer function the same across β. So every outer law is a closure (A26–A28).
 - **E5 (zero-stress surface; sympy).** Where τ ≈ c y and S ≈ s y (channel centreline, jet or wake axis), ν_t → c/s,
   which is finite and nonzero, while l → ∞. So a closure stated as a length either diverges there or forces ν_t → 0
   (R61's blind failure: "ν_t vanishes on the axis and at the front, where the data are flat"). A closure stated as a
-  velocity times a width is regular on both sides of such a surface. This is the exact reason the cross-family test
-  below is done in ν_t units.
+  velocity times a width is regular on both sides of such a surface. This holds for linear zeros, and the inference is
+  for closures of the form ν_t = l²|S|. It is why the cross-family test below is done in ν_t units.
 
 ### 4. Closure assumptions (ledger rows 26–31)
 
@@ -2663,17 +2680,29 @@ Steady two-dimensional incompressible boundary-layer equations, with u u_x + v u
 | A30 | The outer fall-off Γ(η) is Klebanoff's γ(y/δ99), the same in ZPG and APG | ν_t lives in the turbulent fraction of time | near the edge; δ convention | #30 |
 | A31 | One N across flow families: BL (ZPG, APG), channel, pipe, and free shear layers with W the owned width | one principle | channel vs pipe at identical τ(η); free layers with different intermittency | #31 |
 
-Constants: every constant (N, α, f) is fixed on **one** case, the ZPG DNS at Re_θ 2001. That is the designated case of
-R61's β, and the reading replaces β one for one, so no constant is added. Values: at η 0.3/0.5/0.7, N = 0.0728/0.0698/
+Constants: every constant (N, α, f) is fixed on **one** case, the ZPG DNS at Re_θ 2001, the designated case of R61's
+β. The tests use **three per-height values per form** (η 0.3, 0.5, 0.7), each from that case. So each form is tested
+at fixed height with its own value, which is weaker than "one N" with a fixed Γ(η). Values: at η 0.3/0.5/0.7, N = 0.0728/0.0698/
 0.0546, α = 0.0177/0.0169/0.0132, l/δ99 = 0.0796/0.0874/0.0872 (log, Part 2).
 
 ### 5. Assumption tests (data only; not evidence for any law)
 
 The metric is model ν_t / data ν_t on the fixed profile (for A28, (l_ref/l)²). "Raw" uses the Re_θ 2001 constant.
-"Norm" divides by the same model's ZPG ratio at matched Re_τ, as D40's A25 normalisation. Processing spread (S from a
-5-point smoothed gradient): ≤ 1.1% in N (Part 8).
+"Norm" divides by the same model's ZPG ratio at matched Re_τ, as D40's A25 normalisation.
 
-**ZPG, Re_τ 360 → 1270 (Part 2), change in ν_t units at η .3/.5/.7:**
+Spread and conventions:
+- Processing spread (S from a 5-point smoothed gradient): ≤ 1.1% in N for the boundary layers and ≤ 0.3% for channel
+  and pipe (Part 8).
+- **Measurement spread: unknown.** There is a single LES (Bobke) and a single DNS per case, and no committed spread.
+- **Three δ99 conventions are mixed:** the Schlatter file's own value, the Bobke database value (definition not in its
+  README), and Kitsios at 0.99 of max U. N scales as 1/δ99 and is read at η δ99, so a convention difference enters
+  directly.
+- **The 5% bar used below is an undeclared post hoc threshold.** It borrows D38's ±5% C_f row band, which applies to
+  drag, not to fixed-profile ν_t. So the broken/strained labels below are judgements on that threshold, not tests
+  against a pre-declared criterion.
+
+**ZPG, Re_τ 360 → 1270 (Part 2), change in ν_t units at η .3/.5/.7.** All three scalings flatten above Re_τ ≈ 1000,
+so these drifts are a low-Re effect within Re_τ ≤ 1270; nothing here says how the forms behave at higher Re:
 - A26: −12/−9/−4%;
 - A27: −22/−20/−15%;
 - A28: −25/−21/−16%.
@@ -2699,31 +2728,39 @@ R61's own parabola on the Re_θ 2001 profile is 1.11/1.27/1.20 long in l (1.22/1
 Reading:
 - A28 fails in APG (+15% median at η 0.5, up to +42%; +34% at η 0.7), as D38/D40 found for R61, and drifts −21% with
   Re in ZPG.
-- A27 is the closest in APG at the designated constant (median +6%), but drifts −20% with Re in ZPG.
-- A26 has the smallest Re drift. It leaves a **systematic** APG offset: the LES carries 5–19% more ν_t per u_m δ99 than
-  ZPG (median 11%) at every station, the same at η 0.3–0.7, and the same in Kitsios β 1. In l at fixed S that is about
+- A27 is the closest in APG **on the raw ratios** (median +6% at η 0.5). Under norm its medians are +13/+7/+5% at
+  η .3/.5/.7, comparable in size to A26's −8/−11/−11%. It drifts −20% with Re in ZPG (Re_τ ≤ 1270).
+- A26 has the smallest Re drift. It leaves a **systematic** APG offset: the LES carries 0–19% more ν_t per u_m δ99 than
+  ZPG (median 8–11% across η 0.3–0.7). The station maxima of model/data are 0.99/0.95/1.00 raw and 1.01/1.00/1.00 norm,
+  so a few stations reach no offset. The sign is the same in Kitsios β 1 (0.89–0.93). In l at fixed S that is about
   −6% (A26 too short), against R61's +13% (D40) or +28% in ν_t (norm).
 - No scaling is within 5% everywhere. A26 and A27 err in opposite directions in APG.
 
-**E2 decomposition, band η 0.3–0.7 (Part 5).**
+**E2 decomposition, band η 0.3–0.7 (Part 5).** This is an identity that holds for any closure; it describes, it does
+not explain.
 - ZPG: I_τ 0.23–0.26, D_m 3.16–3.94, N̄/(u_m δ) 0.066–0.073.
 - APG: I_τ 0.32–0.37 (+40%: the stress peak moves out), D_m 4.24–5.25, N̄/(u_m δ) 0.069–0.081.
-- The momentum balance puts about 40% more stress into the band, and the velocity drop across it in u_m units grows
-  almost as much. That is why ν_t/(u_m δ) moves by only 0–17% while l/δ falls: l² = ν_t/S, and S in the band rises.
-- This is the mechanism of the APG shortening that ledger #15 records. The outer ν_t keeps the layer's scale while the
-  shear steepens, so the mixing length shortens.
+- I_τ, the LES −⟨uv⟩ integral normalised by each profile's own peak stress (the wall in ZPG, an outer peak in APG), is
+  about 40% larger in APG. That is a statement about the stress-profile shape, partly by construction of the
+  normalisation. The momentum integral of E1 was not evaluated.
+- The velocity drop across the band in u_m units grows almost as much, so ν_t/(u_m δ) moves by only 0–17% while l/δ
+  falls (l² = ν_t/S, and S in the band rises).
+- Why D_m grows nearly as fast as I_τ is the open closure question (E4). The decomposition does not answer it.
 
-**A29, energy route (Part 4).**
+**A29, energy route (Part 4). A29 is not supported at the 5% level; a₁ carries a large part of the APG shortening.**
 - On 20 Bobke stations (b2n excluded, vv defective), a₁(APG)/a₁(ZPG at matched Re_τ) = 0.92–1.00, median 0.966. As a
-  factor on l that is 0.89–1.00.
-- Kitsios β 1 at η 0.5: a₁^{3/2} 0.92–0.93, L_ε 0.95–0.96, ε/P 1.05–1.06, product 0.92, matching the measured
-  l/δ 0.080 against 0.087.
-- So A29 holds within about 4% at the median. The APG shortening of l is shared between a slightly lower a₁ and a
-  shorter L_ε/δ99, partly offset by a lower P/ε. The energy route moves the question to L_ε and adds no closure.
+  factor on l that is 0.89–1.00. In ν_t units (a₁², at fixed k²/ε and ε/P) it is 0.85–1.01, median 0.93. This mixes
+  the resolved LES k with a DNS ZPG reference.
+- Kitsios β 1 (DNS, held out): a₁^{3/2} is 0.90–0.94 at all three heights. At η 0.5 it equals the whole net shortening
+  of l, since L_ε 0.95–0.96 × ε/P 1.05–1.06 ≈ 1.00 (measured l/δ 0.080 against 0.087). At η 0.3 and 0.7 it is the
+  largest shortening factor.
+- So on the one held-out DNS with ε, the APG shortening is mostly a change in stress per unit energy, not in L_ε. The
+  energy route is not closed by this entry.
 - The ZPG identity check (budget P against −⟨uv⟩S) closes to 1–3%.
 
 **A30, intermittency (Part 7).**
-- γ(.7)/γ(.5) = 0.73 against N(.7)/N(.5) = 0.73–0.79 (ZPG) and 0.74–0.82 (APG): holds to η 0.7.
+- γ(.7)/γ(.5) = 0.73 against N(.7)/N(.5) = 0.73–0.79 (ZPG) and 0.74–0.82 (APG). This is consistent to η 0.7, but it
+  rests on one ratio where γ has dropped only 27%.
 - At η 0.85: γ ratio 0.32 against 0.48–0.57 measured, so Klebanoff's γ in δ99 units falls ~1.7× too fast there (δ
   convention or interface spread).
 - ZPG and APG agree with each other (medians 0.775/0.766 and 0.542/0.526), so the fall-off is not where APG differs.
@@ -2739,46 +2776,63 @@ Reading:
 | plane jet / round jet / plane wake / mixing layer | 0.123 / 0.071 / 0.087 / 0.106 | 0.128 / 0.096 / 0.144 / 0.149 | 0.042 / 0.017 / 0.025 / 0.070 |
 
 - Spread at η 0.5, in ν_t units: N 1.34× over the wall flows and 1.91× over all; l/W 1.96× and 2.90×; α_gen 2.10× and
-  4.21×.
+  4.21×. α_gen (Clauser's integral extended to ducts and free flows) is this entry's extension. The "all" figures
+  include the synthesised free-shear profiles.
 - So E5's choice (a velocity×width) is the most nearly universal of the three, but it is not one constant.
-- Decisive within the wall flows: **channel and pipe have identical τ(η) = 1 − η and W, yet N_channel/N_pipe =
-  1.13–1.30** at near-matched Re_τ (all four pairs, η 0.3–0.7). A26 has no ingredient that separates them.
-- A single N fixed on the ZPG BL would bind on 60–73% of η ≥ 0.2 in every channel and pipe. The principle's own
-  ν_t on the DNS profile is 0.096–0.104 (channel) and 0.112–0.128 (pipe) u_τ h at η 0.5. So the parallel flows could
-  not stay bit-identical.
+- Within the wall flows, **channel and pipe have identical τ(η) = 1 − η and W, yet N_channel/N_pipe = 1.13–1.30** at
+  near-matched Re_τ (four pairs, η 0.3–0.7). A26 has no ingredient that separates them. Limits:
+  - Within-family scatter at η 0.5 is 1.10× (channel) and 1.14× (pipe), not monotone in Re. The unpaired minimum ratio
+    is 1.07.
+  - The fourth pair is not matched in Re (4179 against 6008).
+  - The DNS spread is not separated (§8). Processing spread is ≤ 0.3%.
+- A single cap N u_τ h, with N = 0.0698 from the ZPG BL at η 0.5, would bind in the duct core. Premises: min-type
+  blending, N flat at its η 0.5 value with no Γ, and the range counted from η 0.2. The principle's own ν_t in its own
+  parallel solution (l√τ, viscous part neglected) is 0.080/0.091/0.071 u_τ h at η 0.3/0.5/0.7, the same for channel and
+  pipe. It exceeds the cap on all of η 0.3–0.7 (only marginally at 0.7: 0.071 against 0.070), and on 61–62% of η ≥ 0.2.
+  So the parallel flows could not stay bit-identical. (The first version quoted the mixed quantity l_principle² S_DNS,
+  0.096–0.128 at η 0.5 and 60–73%, as "the principle's own ν_t". That was mislabelled.)
 - Free-shear values come from fitted or synthesised profiles (the wake is a Gaussian with momentum-balance stress, so its
   N is flat by construction). They are formula-level evidence only.
 
 ### 6. Result (negative, scoped)
 
-**What sets the outer mixing length (answer from the equations and the data).**
-- The length is not an independent quantity. E1 makes l² = ν_t/S, and E2 fixes the band-mean ν_t by the momentum-set
-  stress integral and the velocity drop.
-- On every fixed ZPG and APG profile examined, the outer ν_t keeps close to the layer's own velocity and width scale
-  (u_m δ99): within −16% to +5% raw, and with a weaker Re drift than any length scaling. Meanwhile S in the outer band
-  rises under APG.
-- So the outer length shortens in APG because it is the square root of a scale-set ν_t over a steeper shear (E2
-  decomposition), not because a front or a surface moves inward. A geometric length (A28, including R61's parabola for
-  any Y) cannot follow this. That is the physical content of A15's failure (D38, D40).
+**What the identities and the data show (an E2 decomposition, not a mechanism).**
+- The length is not an independent quantity. E1 makes l² = ν_t/S, and E2 writes the band-mean ν_t as the stress
+  integral over the velocity drop. This holds for any closure.
+- On the fixed Bobke and Kitsios β 1 profiles (β 39 excluded) and the ZPG DNS, the outer ν_t stays close to u_m δ99:
+  within −16% to +6% raw, with a weaker Re drift (Re_τ ≤ 1270) than either length scaling tested. It is not invariant:
+  the APG offset is about −11%. Meanwhile S in the outer band rises under APG.
+- The fixed-height geometric scaling tested (A28, constants per height from ZPG) is long in APG by 15–34% at the median
+  at η 0.5–0.7. R61's parabola was tested only with its station c_eff, as in D40.
+- Why the outer velocity drop grows with the outer stress integral is not settled here. On the one held-out DNS with ε,
+  most of the shortening of l is in a₁ (A29).
 
 **What breaks.**
 - **A31** (one N across wall flows): channel/pipe 1.13–1.30 at identical stress profile. One N would cap the principle
   in both, so no single-constant ν_t statement of this kind keeps the parallel flows unchanged.
 - **A28** in APG and across ZPG Re.
-- **A27** across ZPG Re (−20%) and across families (4.2×).
+- **A27** across ZPG Re_τ 360–1270 (−20%, a low-Re effect) and across the wall flows (α_gen 2.1×; 4.2× with the
+  synthesised free-shear profiles, α_gen being this entry's extension).
 - **A26** is strained, not broken: it carries a systematic APG offset of −11% (median) in ν_t (about −6% in l at fixed
-  S) that it cannot remove with its one constant.
+  S) that it cannot remove with its per-height constants. The offset has one sign in 25 LES stations and in the Kitsios
+  DNS, but its size is about twice the ±3% sensitivity used in the D40 review, and the LES spread is unknown.
+- **A29** is not supported at 5%: a₁ is 7% lower in ν_t units at the Bobke median (15% at the minimum), and on Kitsios
+  β 1 it accounts for most of the shortening of l.
+- **A27** is broken in the sense of drifting −20% over Re_τ 360–1270 (a low-Re range, its own expected failure). It is
+  closest in APG on the raw ratios.
 
 **Scope.** Fixed profiles only. No march was run, and no C_f is estimated. The outer band has no fixed-stress estimate
 (D38 E4). The tested families are the forms A26–A28 with constants fixed on ZPG Re_θ 2001. The negative does **not**
 cover:
 - an outer ν_t with an extra ingredient that separates channel from pipe;
 - an outer ν_t that carries history (the APG offset could be a lag);
-- k-carrying closures, where the outer ν_t = a₁²(k²/ε)(ε/P) follows from transported k (E3, A29 holds to about 4%).
+- k-carrying closures, where the outer ν_t = a₁²(k²/ε)(ε/P) follows from transported k (E3). A29's 7–15% ν_t change
+  and the Kitsios split say the a₁ factor would have to respond to the gradient;
+- Re_τ > 1270.
 
 **No prediction is frozen.** Option (a) was not forced, for four reasons:
-- No single-constant form passes 5% on the APG profiles.
-- The one form with the smallest drift (A26) cannot keep channel and pipe unchanged.
+- No single-constant form passes the (post hoc) 5% bar on the APG profiles.
+- The one form with the smallest drift (A26) cannot keep channel and pipe unchanged under min-type blending.
 - ν_t-type outer forms of this class (Cebeci–Smith) were ill-posed in the sigma-path ZPG march (R84). A26 would need its
   well-posedness shown first.
 - Any of A26–A28 replaces β and changes ZPG. Per the standing rule, the ZPG march would have to be re-screened before
@@ -2806,10 +2860,15 @@ from a derivation (D42 or later), not from this table.
 - the AGARD plane-jet, round-jet and mixing-layer data and the Weygandt–Mehta wake via `turbmom_unify_invariant.py`;
 - Klebanoff's γ fit; one web search (Perry–Schofield, Wei–Knopp abstracts).
 
-Not blind. The candidate scalings were listed from the literature and E5 before the tables were printed, but D38/D40's
-outer-band numbers were known. A quick screen of the same normalisations (session scratch) preceded the committed
-script. Nothing was fitted to APG, channel, pipe or free-shear data. The single constant per form is fixed on ZPG Re_θ
-2001.
+Not blind:
+- The candidate scalings were listed from the literature and E5 before the tables were printed, but D38/D40's outer-band
+  numbers were known.
+- A quick screen of the same normalisations (session scratch) preceded the committed script.
+- The order "R82/R84 read after Parts 2–6" cannot be verified from a commit and counts for nothing.
+- "Kitsios held out" is weak: D40 had already shown its l/δ99, and R82 had already tested the Clauser form on these
+  flows.
+
+Nothing was fitted to APG, channel, pipe or free-shear data. The per-height constants are fixed on ZPG Re_θ 2001.
 
 ### 8. Unresolved
 
@@ -2819,6 +2878,10 @@ script. Nothing was fitted to APG, channel, pipe or free-shear data. The single 
   equilibrium function of the stress-peak position y_R. Separating them needs the self-similar Kitsios layers at more
   β, of which only β 1 is usable.
 - The edge fall-off beyond η 0.7, where Klebanoff's γ in δ99 units is ~1.7× too steep.
+- Why a₁ falls in APG (A29), which on Kitsios β 1 carries most of the shortening of l.
+- The LES/DNS measurement spread and a common δ99 convention.
+- High Re: all three scalings flatten above Re_τ ≈ 1000, so a high-Re ZPG and APG set is needed before any outer form
+  is called broken on Reynolds-number grounds.
 - Whether any outer ν_t form is well posed in the R61 (bl.py) march. R84's ill-posedness was on the sigma path.
 
 ### 9. Check script
@@ -2826,6 +2889,7 @@ script. Nothing was fitted to APG, channel, pipe or free-shear data. The single 
 `validation/turbmom_d41_outer_length.py`: sympy E2, E3, E5; ZPG Re trends; model/data ν_t ratios on Bobke, Kitsios,
 ZPG; the energy split; the E2 band decomposition; the cross-family table; the "would one cap bind" check on the principle;
 the intermittency fall-off; processing spread. It reuses D40's station functions and the R51 loaders. It is data only.
+The "would one cap bind" check is computed with the principle's own ν_t (l√τ) and, labelled, with l²S_DNS.
 
 ### 10. After the test
 

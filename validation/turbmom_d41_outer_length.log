@@ -119,7 +119,7 @@ Part 4. Energy identity E3, l = a1^1.5 L_eps (eps/P): which factor moves (A29)
    m18n x=1797  beta  3.56: a1 0.271 0.283 0.285  ratio to ZPG 0.922 0.954 0.961
    m18n x=2105  beta  2.54: a1 0.286 0.293 0.291  ratio to ZPG 0.984 0.994 0.990
    m18n x=2295  beta  0.97: a1 0.272 0.290 0.292  ratio to ZPG 0.950 0.992 1.004
-  a1(APG)/a1(ZPG): min 0.922 median 0.966 max 1.004; as a factor on l (^1.5): 0.885-1.005
+  a1(APG)/a1(ZPG): min 0.922 median 0.966 max 1.004; as a factor on l (^1.5): 0.885-1.005; in nu_t units (^2, at fixed k^2/eps and eps/P): min 0.850 median 0.932 max 1.007  [Bobke resolved LES k against the ZPG DNS reference]
 
 Part 5. E2 on the band eta 0.3-0.7: Nbar = int(-uv)dy/(U(.7d)-U(.3d)); Nbar/(u_m d99) = I_tau / D_m, I_tau = int (-uv)/tau_R d eta, D_m = (U(.7d)-U(.3d))/u_m
   ZPG:
@@ -188,17 +188,19 @@ Part 6. One statement across flow families (A31). Owned region: from the inner b
    channel Re_tau 934 / pipe Re_tau 1132: 1.184 1.197 1.215
    channel Re_tau 2004 / pipe Re_tau 1972: 1.198 1.242 1.297
    channel Re_tau 4179 / pipe Re_tau 6008: 1.206 1.182 1.202
-  Principle's own nu_t (length() on the DNS S, default constants) against a single cap N u_tau h with N = 0.0698 (ZPG BL, eta .5):
-   channel Re_tau 2004 : principle nu_t/(u_tau h) at eta .3 .5 .7 0.0866 0.1028 0.0696; fraction of eta >= 0.2 where it exceeds the cap: 0.64
-   channel Re_tau 547  : principle nu_t/(u_tau h) at eta .3 .5 .7 0.0837 0.1020 0.0694; fraction of eta >= 0.2 where it exceeds the cap: 0.61
-   channel Re_tau 934  : principle nu_t/(u_tau h) at eta .3 .5 .7 0.0891 0.1038 0.0718; fraction of eta >= 0.2 where it exceeds the cap: 0.64
-   channel Re_tau 4179 : principle nu_t/(u_tau h) at eta .3 .5 .7 0.0805 0.0958 0.0673; fraction of eta >= 0.2 where it exceeds the cap: 0.60
-   pipe    Re_tau 1132 : principle nu_t/(u_tau h) at eta .3 .5 .7 0.1059 0.1247 0.0871; fraction of eta >= 0.2 where it exceeds the cap: 0.73
-   pipe    Re_tau 12055: principle nu_t/(u_tau h) at eta .3 .5 .7 0.0942 0.1220 0.0878; fraction of eta >= 0.2 where it exceeds the cap: 0.72
-   pipe    Re_tau 1972 : principle nu_t/(u_tau h) at eta .3 .5 .7 0.1038 0.1279 0.0898; fraction of eta >= 0.2 where it exceeds the cap: 0.72
-   pipe    Re_tau 3027 : principle nu_t/(u_tau h) at eta .3 .5 .7 0.0970 0.1245 0.0893; fraction of eta >= 0.2 where it exceeds the cap: 0.72
-   pipe    Re_tau 496  : principle nu_t/(u_tau h) at eta .3 .5 .7 0.0937 0.1205 0.0834; fraction of eta >= 0.2 where it exceeds the cap: 0.69
-   pipe    Re_tau 6008 : principle nu_t/(u_tau h) at eta .3 .5 .7 0.0966 0.1121 0.0800; fraction of eta >= 0.2 where it exceeds the cap: 0.71
+  within-family scatter of N at eta .5, channel: 0.0784-0.0865 (1.10x)
+  within-family scatter of N at eta .5, pipe: 0.0643-0.0732 (1.14x)
+  Would a single cap N u_tau h, N = 0.0698 (ZPG BL, eta .5, flat, no Gamma; min-type blending) bind? (i) principle's own nu_t = l sqrt(tau) [its parallel solution, viscous part neglected]; (ii) mixed l_principle^2 S_DNS
+   channel Re_tau 2004 : (i) at eta .3 .5 .7 0.0801 0.0910 0.0712, fraction > cap on eta .3-.7 1.00, on eta >= .2 0.62 | (ii) 0.0866 0.1028 0.0696, fraction > cap on eta >= .2 0.64
+   channel Re_tau 547  : (i) at eta .3 .5 .7 0.0798 0.0910 0.0712, fraction > cap on eta .3-.7 1.00, on eta >= .2 0.61 | (ii) 0.0837 0.1020 0.0694, fraction > cap on eta >= .2 0.61
+   channel Re_tau 934  : (i) at eta .3 .5 .7 0.0801 0.0910 0.0712, fraction > cap on eta .3-.7 1.00, on eta >= .2 0.61 | (ii) 0.0891 0.1038 0.0718, fraction > cap on eta >= .2 0.64
+   channel Re_tau 4179 : (i) at eta .3 .5 .7 0.0801 0.0910 0.0712, fraction > cap on eta .3-.7 1.00, on eta >= .2 0.62 | (ii) 0.0805 0.0958 0.0673, fraction > cap on eta >= .2 0.60
+   pipe    Re_tau 1132 : (i) at eta .3 .5 .7 0.0801 0.0910 0.0712, fraction > cap on eta .3-.7 1.00, on eta >= .2 0.62 | (ii) 0.1059 0.1247 0.0871, fraction > cap on eta >= .2 0.73
+   pipe    Re_tau 12055: (i) at eta .3 .5 .7 0.0801 0.0910 0.0712, fraction > cap on eta .3-.7 1.00, on eta >= .2 0.62 | (ii) 0.0942 0.1220 0.0878, fraction > cap on eta >= .2 0.72
+   pipe    Re_tau 1972 : (i) at eta .3 .5 .7 0.0801 0.0910 0.0712, fraction > cap on eta .3-.7 1.00, on eta >= .2 0.62 | (ii) 0.1038 0.1279 0.0898, fraction > cap on eta >= .2 0.72
+   pipe    Re_tau 3027 : (i) at eta .3 .5 .7 0.0801 0.0910 0.0712, fraction > cap on eta .3-.7 1.00, on eta >= .2 0.62 | (ii) 0.0970 0.1245 0.0893, fraction > cap on eta >= .2 0.72
+   pipe    Re_tau 496  : (i) at eta .3 .5 .7 0.0795 0.0910 0.0712, fraction > cap on eta .3-.7 1.00, on eta >= .2 0.61 | (ii) 0.0937 0.1205 0.0834, fraction > cap on eta >= .2 0.69
+   pipe    Re_tau 6008 : (i) at eta .3 .5 .7 0.0801 0.0910 0.0712, fraction > cap on eta .3-.7 1.00, on eta >= .2 0.61 | (ii) 0.0966 0.1121 0.0800, fraction > cap on eta >= .2 0.71
 
 Part 7. Outer fall-off against Klebanoff's gamma (A30): N(eta)/N(0.5) against gamma(eta)/gamma(0.5)
   Klebanoff: gamma(.7)/gamma(.5) 0.732, gamma(.85)/gamma(.5) 0.318
@@ -207,3 +209,4 @@ Part 7. Outer fall-off against Klebanoff's gamma (A30): N(eta)/N(0.5) against ga
 
 Part 8. Processing spread: S from a 5-point smoothed U (moving average of the gradient) instead of the raw gradient; max |relative change| of N at eta .3 .5 .7 over the 25 Bobke stations and 10 ZPG profiles
   max |dN/N| = 0.0106
+  channel and pipe (10 profiles), same check: max |dN/N| = 0.0030

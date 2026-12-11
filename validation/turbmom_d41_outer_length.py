@@ -297,7 +297,9 @@ def part4(zrows, apg, kit):
               + "  ratio to ZPG " + " ".join(f"{x / y:.3f}" for x, y in zip(a1, az)))
     ra = np.array(ra)
     print(f"  a1(APG)/a1(ZPG): min {ra.min():.3f} median {np.median(ra):.3f} max {ra.max():.3f};"
-          f" as a factor on l (^1.5): {ra.min() ** 1.5:.3f}-{ra.max() ** 1.5:.3f}")
+          f" as a factor on l (^1.5): {ra.min() ** 1.5:.3f}-{ra.max() ** 1.5:.3f};"
+          f" in nu_t units (^2, at fixed k^2/eps and eps/P): min {ra.min() ** 2:.3f} median {np.median(ra) ** 2:.3f}"
+          f" max {ra.max() ** 2:.3f}  [Bobke resolved LES k against the ZPG DNS reference]")
 
 
 # ---------------------------------------------------------------- Part 5: band identity E2
@@ -405,22 +407,31 @@ def part6(zrows):
     print("  channel/pipe at near-matched Re_tau (identical tau(eta) = 1 - eta and W): N_channel/N_pipe at eta .3 .5 .7")
     for c, pp in pairs:
         print(f"   {c} / {pp}: " + " ".join(f"{ch[c][e]['N'] / pi[pp][e]['N']:.3f}" for e in ETAS))
-    # would one N fixed on the ZPG BL bind in the channel / pipe? the principle's own nu_t on the DNS profile
+    for fam_name in ("channel", "pipe"):
+        v = [r[0.5]["N"] for nm, r, ws in fam if nm.startswith(fam_name)]
+        print(f"  within-family scatter of N at eta .5, {fam_name}: {min(v):.4f}-{max(v):.4f} ({max(v) / min(v):.2f}x)")
+    # would one N fixed on the ZPG BL bind in the channel / pipe?
+    # (i) the principle's own nu_t in its own parallel solution: tau = 1 - eta = nu_t S (viscous part neglected) and
+    #     nu_t = l^2 S give nu_t = l sqrt(tau); (ii) the mixed quantity l_principle^2 S_DNS (labelled as such).
+    # Premises: min-type blending of the principle with the cap; N taken flat at its eta 0.5 value, no Gamma.
     NZ = z["q"][0.5]["N"]
-    print(f"  Principle's own nu_t (length() on the DNS S, default constants) against a single cap N u_tau h with"
-          f" N = {NZ:.4f} (ZPG BL, eta .5):")
+    print(f"  Would a single cap N u_tau h, N = {NZ:.4f} (ZPG BL, eta .5, flat, no Gamma; min-type blending) bind?"
+          " (i) principle's own nu_t = l sqrt(tau) [its parallel solution, viscous part neglected];"
+          " (ii) mixed l_principle^2 S_DNS")
     for p in UI.load_channel() + UI.load_pipe():
         y = p["y"]; h = p["axis"] if p["axis"] is not None else y[-1] / 2; m = (y > 0) & (y <= h)
         yp, U = y[m], p["U"][m]; eta = yp / h
         S = np.gradient(U, yp)
         geo = "pipe" if p["cls"] == "pipe" else "channel"
         l = principle_length(yp, 1.0 - eta, geometry=geo, eta=eta)
-        nut = l ** 2 * S / h
-        sel = eta >= 0.2
-        frac = float(np.mean(nut[sel] > NZ))
-        print(f"   {p['cls']:7s} {p['case']:12s}: principle nu_t/(u_tau h) at eta .3 .5 .7 "
-              + " ".join(f"{float(np.interp(e, eta, nut)):.4f}" for e in ETAS)
-              + f"; fraction of eta >= 0.2 where it exceeds the cap: {frac:.2f}")
+        own = l * np.sqrt(np.maximum(1.0 - eta, 0.0)) / h
+        mix = l ** 2 * S / h
+        w37 = (eta >= 0.3) & (eta <= 0.7); w2 = eta >= 0.2
+        print(f"   {p['cls']:7s} {p['case']:12s}: (i) at eta .3 .5 .7 "
+              + " ".join(f"{float(np.interp(e, eta, own)):.4f}" for e in ETAS)
+              + f", fraction > cap on eta .3-.7 {float(np.mean(own[w37] > NZ)):.2f}, on eta >= .2 {float(np.mean(own[w2] > NZ)):.2f}"
+              + " | (ii) " + " ".join(f"{float(np.interp(e, eta, mix)):.4f}" for e in ETAS)
+              + f", fraction > cap on eta >= .2 {float(np.mean(mix[w2] > NZ)):.2f}")
 
 
 # ---------------------------------------------------------------- Part 7: intermittency (A30)
@@ -453,6 +464,16 @@ def spread(zrows, apg):
             n2 = float(np.interp(e * D, y, -a[:, 6] / S2)) / (um * D)
             mx = max(mx, abs(n2 / r["q"][e]["N"] - 1))
     print(f"  max |dN/N| = {mx:.4f}")
+    mc = 0.0
+    for p in UI.load_channel() + UI.load_pipe():
+        y = p["y"]; h = p["axis"] if p["axis"] is not None else y[-1] / 2; m = (y > 0) & (y <= h)
+        yy, U, uv = y[m], p["U"][m], p["uv"][m]
+        S1 = np.gradient(U, yy)
+        S2 = np.convolve(np.pad(S1, 2, mode="edge"), np.ones(5) / 5, mode="valid")
+        for e in ETAS:
+            n1 = float(np.interp(e * h, yy, -uv / S1)); n2 = float(np.interp(e * h, yy, -uv / S2))
+            mc = max(mc, abs(n2 / n1 - 1))
+    print(f"  channel and pipe (10 profiles), same check: max |dN/N| = {mc:.4f}")
 
 
 def main():

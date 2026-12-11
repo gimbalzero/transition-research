@@ -58,7 +58,7 @@ Columns:
 | Cantwell1981 | Cantwell, B. J. (1981). Organized motion in turbulent flow. Annu. Rev. Fluid Mech. 13, 457–515 | doi? | R78 | ? |
 | CantwellND | Cantwell & Coles, cylinder near wake (AGARD case CMP10). details? | doi? | R47 (checked, not usable: x/d ≤ 8) | ? |
 | Cazalbou1994 | Cazalbou, J.-B., Spalart, P. R. & Bradshaw, P. (1994). On the behavior of two-equation models at the edge of a turbulent region. Phys. Fluids 6, 1797. | doi? | D40 §8 (front speed of diffusion models scales with √k; named only, not read) | ? |
-| Cebeci1974 | Cebeci & Smith (1974), outer eddy viscosity. details? | doi? | R81; src/turbmom/sigma.py ("cs" outer length option); D41 | ? |
+| Cebeci1974 | Cebeci & Smith (1974), outer eddy viscosity. details? | doi? | R81; src/turbmom/sigma.py ("cs" outer length option); D41 (named only, not read) | ? |
 | Cebeci1978 | Cebeci & Chang (1978), roughness shift Δy+. details? | doi? | R39 (reference model); validation/turbmom_rough_wall.py | ? |
 | Cess1958 | Cess (1958), channel eddy viscosity. details? | doi? | src/turbmom/closures.py (baseline closure) | ? |
 | Chan2015 | Chan, L., MacDonald, M., Chung, D., Hutchins, N. & Ooi, A. (2015). A systematic investigation of roughness height and wavelength in turbulent pipe flow in the transitionally rough regime. J. Fluid Mech. 771, 743–777 | 10.1017/jfm.2015.172 | wanted (data/rough_wall, data/rough_wall_transitional); k_s value quoted via MacDonald 2016; R49 | Drive (owner upload 2026-12-11; Minerva Access accepted version) |
@@ -67,7 +67,7 @@ Columns:
 | Cimarelli2021 | Cimarelli, A., Mollicone, J.-P., van Reeuwijk, M. & De Angelis, E. (2021). Spatially evolving cascades in temporal planar jets. J. Fluid Mech. 910, A19 | 10.1017/jfm.2020.1002 | data/plane_jet_temporal; R79, R83, R85 | ? |
 | Cimbala1988 | Cimbala, J. M., Nagib, H. M. & Roshko, A. (1988). J. Fluid Mech. 190. details? | doi? | wanted (R78) | ? |
 | Clauser1954 | Clauser, F. H. (1954). Turbulent boundary layers in adverse pressure gradients. J. Aero. Sci. 21, 91–108 | doi? | wanted (R86) | ? |
-| Clauser1956 | Clauser (1956). details? | doi? | derivations; D41 | ? |
+| Clauser1956 | Clauser (1956). details? | doi? | derivations; D41 (named only, not read) | ? |
 | Colebrook1939 | Colebrook (1939), rough-pipe friction law. details? | doi? | R39 (reference); validation/turbmom_rough_wall.py | ? |
 | Coleman2017 | Coleman, G. N., Pirozzoli, S., Quadrio, M. & Spalart, P. R. (2017). Direct numerical simulation and theory of a wall-bounded flow with zero skin friction. Flow Turbul. Combust. 99, 553–564. Profiles: NASA Turbulence Modeling Resource | 10.1007/s10494-017-9834-x ; https://turbmodels.larc.nasa.gov/Other_DNS_Data/couette_poiseuille_zero_cf.html | data/couette_poiseuille (Table 1); data/couette_poiseuille_cpqs; R32, R80, R89, R92, R93 | ? |
 | Coles1968 | Coles, D. E. & Hirst, E. A. (eds.) (1968). Computation of Turbulent Boundary Layers, AFOSR-IFP-Stanford Conference, Vol. II | doi? | wanted (R86: equilibrium flows 2200–2500) | ? |
@@ -216,7 +216,7 @@ Columns:
 | Pot1979 | Pot (1979). NLR TR-79063 (plane wake). details? | doi? | R47 | ? |
 | Pozuelo2022 | Pozuelo et al. (2022), KTH pressure-gradient boundary layers. details? | doi? | R14 | ? |
 | Prabhu1972 | Prabhu, A. & Narasimha, R. (1972). J. Fluid Mech. 54. details? | doi? | R78 (abstract only) | ? |
-| Prandtl1942 | Prandtl, L. (1942). ZAMM 22 (free-shear eddy viscosity ν_t ∝ b ΔU). details? | doi? | R56, R57, R63, R78; wanted; D41 | ? |
+| Prandtl1942 | Prandtl, L. (1942). ZAMM 22 (free-shear eddy viscosity ν_t ∝ b ΔU). details? | doi? | R56, R57, R63, R78; wanted; D41 (named only, not read) | ? |
 | Prandtl1945 | Prandtl, L. (1945). Nachr. Akad. Wiss. Göttingen (one-equation model). details? | doi? | R78; derivations; wanted | ? |
 | Ramaprian1982 | Ramaprian, Patel & Sastry (1982), plane wake. details? | doi? | R47 | ? |
 | Ramaprian1985 | Ramaprian, B. R. & Chandrasekhara, M. S. (1985). J. Fluids Eng. 107 (plane jet). details? | doi? | overlay in data/plane_jet_temporal; R51, R79; wanted (R85) | ? |
