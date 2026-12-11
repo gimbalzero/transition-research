@@ -112,6 +112,16 @@ for lab in ("smooth", "front(f)", "axis power", "step(xi)", "step(f)"):
     print(f"   {lab:11s} n {len(b):2d}  wake/plane jet {b.min():.4f}-{b.max():.4f}")
 
 
+# ---------- 3b. named members ----------
+print("3b. named members (ratios independent of the constant):")
+for nm, N, m in (("uniform nu_t (Prandtl 1942, b = y_half)", lambda t, fv: 1.0, 1.0),
+                 ("mixing length l = beta y_half (Prandtl 1925)", lambda t, fv: 1.0, 2.0),
+                 ("nu_t ~ defect f (Goertler-type shape)", lambda t, fv: fv, 1.0)):
+    S = {k: solve_S(k, N, m, 1e-9) for k in ("wake", "jet", "round")}
+    print(f"   {nm:46s} wake/plane jet {S['wake']/S['jet']:.4f}  wake/round jet {S['wake']/S['round']:.4f}  "
+          f"round/plane jet {S['round']/S['jet']:.4f}")
+
+
 # ---------- 4. approach to the ends ----------
 print("4. approach to the ends (eddy viscosity, m = 1):")
 print("   upper end, N = 1 + (r-1)/(1+exp(-(f-0.5)/0.01)) (top-hat as r -> large; theta -> 1):")
