@@ -26,7 +26,7 @@ Columns:
 | AghaeiJouybari2021 | Aghaei Jouybari et al. (2021), 45 rough surfaces at Re_τ = 1000. arXiv:2002.01515. details? | arXiv:2002.01515 | data/rough_wall_transitional (obtained, not usable) | ? |
 | Ahlman2007 | Ahlman, D., Brethouwer, G. & Johansson, A. V. (2007). Phys. Fluids 19, 065102 (wall jet DNS). details? | doi? | wall-jet y_m/y_1/2 quoted in validation/turbmom_wall_jet.py; validation/turbmom_free_shear.py | ? |
 | Almagro2017 | Almagro, A., García-Villalba, M. & Flores, O. (2017). J. Fluid Mech. 818. details? | doi? | wanted (data/free_shear_r85 README; R85) | ? |
-| Anderson1979 | Anderson, LaRue & Libby (1979), co-flowing jet. details? | doi? | named co-flow jet source (D19 literature check); not obtained | ? |
+| Anderson1979 | Anderson, P., LaRue, J. C. & Libby, P. A. (1979). Preferential entrainment in a two-dimensional turbulent jet in a moving stream. Phys. Fluids 22, 1857–1861 | 10.1063/1.862490 | D19, co-flow queue 6b extension | wanted (no open copy located) |
 | Anon2015 | Temporal vs spatial mixing layer (Galilean transformation) study, arXiv:1509.00603. Authors and title not given in repo. details? | arXiv:1509.00603 | D19 literature check (reports/turbmom_derivations.md) | ? |
 | Antonia1973 | Antonia, R. A. & Bilger, R. W. (1973). J. Fluid Mech. 61 (round jet in co-flow). details? | doi? | wanted (R83) | ? |
 | Antonia1975 | Antonia, Prabhu & Stephenson (1975), conditional (turbulent-zone) stresses. details? | doi? | wanted (data/intermittency_free_shear README) | ? |
@@ -43,7 +43,7 @@ Columns:
 | Bobke2017 | Bobke, A., Vinuesa, R., Örlü, R. & Schlatter, P. (2017). History effects and near equilibrium in adverse-pressure-gradient turbulent boundary layers. J. Fluid Mech. 820, 667–692. Data: KTH/FAU simulation database | 10.1017/jfm.2017.236 ; https://www.lstm.tf.fau.de/database/simulation-database/ | data/apg_bl_dns; R14, R15, R48, R50–R54, R57, R60, R67, R73, R80–R82, R84; D38, D40; scorecard | ? |
 | Borrell2013 | Borrell, G., Sillero, J. A. & Jiménez, J. (2013). A code for direct numerical simulation of turbulent boundary layers at high Reynolds numbers in BG/P supercomputers. Computers & Fluids 80, 37–43 | doi? | cited in data/wall_budget_dns/zpg_sillero file headers | ? |
 | Bradbury1965 | Bradbury, L. J. S. (1965). J. Fluid Mech. 23, 31 (still-air plane jet). details? | doi? | wanted (R51, R85; data/intermittency_free_shear README) | ? |
-| Bradbury1967 | Bradbury, L. J. S. & Riley, J. (1967). J. Fluid Mech. 27, 381–394 (plane jet in a moving stream). details? | 10.1017/S0022112067000400 | data/plane_jet_coflow (via Gaskin & Wood 2001 replot); R83; D19; codex_queue item 6b | ? |
+| Bradbury1967 | Bradbury, L. J. S. & Riley, J. (1967). The spread of a turbulent plane jet issuing into a parallel moving airstream. J. Fluid Mech. 27, 381–394 | 10.1017/S0022112067000400 | data/plane_jet_coflow (replots in Gaskin & Wood 2001 and Gaskin et al. 2004), R83, D19, queue 6b | wanted (original) |
 | Bradshaw1962 | Bradshaw & Gee (1962), wall jet (Stanton-tube u_τ), as listed in Gupta et al. 2020 table 1. details? | doi? | data/wall_jet_gupta2020 (BG1 rows) | ? |
 | Bradshaw1966 | Bradshaw, P. (1966). J. Fluid Mech. 26. details? | doi? | wanted (R78) | ? |
 | Bradshaw1967a | Bradshaw, P. (1967). The turbulence structure of equilibrium boundary layers. J. Fluid Mech. 29, 625–645 (or NPL Aero Report 1184) | doi? | wanted (R86); R88; derivations (inactive motion, stress-energy bound) | ? |
@@ -62,6 +62,7 @@ Columns:
 | Cebeci1978 | Cebeci & Chang (1978), roughness shift Δy+. details? | doi? | R39 (reference model); validation/turbmom_rough_wall.py | ? |
 | Cess1958 | Cess (1958), channel eddy viscosity. details? | doi? | src/turbmom/closures.py (baseline closure) | ? |
 | Chan2015 | Chan, L., MacDonald, M., Chung, D., Hutchins, N. & Ooi, A. (2015). A systematic investigation of roughness height and wavelength in turbulent pipe flow in the transitionally rough regime. J. Fluid Mech. 771, 743–777 | 10.1017/jfm.2015.172 | wanted (data/rough_wall, data/rough_wall_transitional); k_s value quoted via MacDonald 2016; R49 | Drive (owner upload 2026-12-11; Minerva Access accepted version) |
+| Chao2015 | Chao, J. (2015). Study of turbulent jet in coflow: a theoretical model of vehicular plume exhaust. Thesis, University of Hong Kong | 10.5353/th_991021209609703414, https://hdl.handle.net/10722/238856 | screened for queue 6b, full-text endpoint restricted | wanted (full text) |
 | Chauhan2009 | Chauhan, Monkewitz & Nagib (2009). details? | doi? | R95; RESTART (BL friction sources) | ? |
 | Cheng2023 | Cheng, W., Pullin, D. I., Samtaney, R. & Luo, X. (2023). Numerical simulation of turbulent, plane parallel Couette-Poiseuille flow. J. Fluid Mech. 955, A4 | 10.1017/jfm.2022.1023 | data/couette_poiseuille_cheng2023; R43, R89, R92, R93; D37 | ? |
 | Cimarelli2021 | Cimarelli, A., Mollicone, J.-P., van Reeuwijk, M. & De Angelis, E. (2021). Spatially evolving cascades in temporal planar jets. J. Fluid Mech. 910, A19 | 10.1017/jfm.2020.1002 | data/plane_jet_temporal; R79, R83, R85 | ? |
@@ -85,7 +86,7 @@ Columns:
 | ElKhoury2013 | El Khoury, G. K., Schlatter, P., Noorani, A., Fischer, P. F., Brethouwer, G. & Johansson, A. V. (2013). Direct numerical simulation of turbulent pipe flow at moderately high Reynolds numbers. Flow Turbul. Combust. 91, 475–495 | 10.1007/s10494-013-9482-8 | data/wall_budget_dns/pipe_el_khoury; D32; codex_queue | ? |
 | Eriksson1998 | Eriksson, J. G., Karlsson, R. I. & Persson, J. (1998). Exp. Fluids 25, 50–60 (plane wall jet, LDV). Data: ERCOFTAC Classic Collection case 055. details? | http://cfd.mace.manchester.ac.uk/ercoftac/doku.php?id=cases:case055 | data/wall_jet_ercoftac; data/wall_jet_gupta2020 (EKP1 rows); R33, R51, R76, R80; validation/turbmom_wall_jet.py | ? |
 | Escudier1966 | Escudier (1966), mixing length with an outer limit. details? | doi? | R80, R82, R84; src/turbmom/sigma.py ("esc" option) | ? |
-| Everitt1978 | Everitt, K. W. & Robins, A. G. (1978). J. Fluid Mech. 88 (plane jet in co-flow). details? | 10.1017/S0022112078002281 | wanted (data/plane_jet_coflow; R83; D19; codex_queue item 6b) | ? |
+| Everitt1978 | Everitt, K. W. & Robins, A. G. (1978). The development and structure of turbulent plane jets. J. Fluid Mech. 88, 563–583 | 10.1017/S0022112078002281 | data/plane_jet_coflow, R83, D19, queue 6b extension | wanted (no open copy located) |
 | Ewing1995a | Ewing, D. W., George, W. K., Moser, R. D. & Rogers, M. M. (1995). A similarity hypothesis for the two-point correlation tensor in a temporally evolving plane wake. CTR Annual Research Briefs 1995, 163– | doi? | R72, R78 | ? |
 | Ewing1995b | Ewing, D. (1995). PhD thesis, SUNY Buffalo. details? | doi? | wanted (R72) | ? |
 | Ewing2007 | Ewing, George, Rogers & Moser (2007). J. Fluid Mech. 577 (two-point similarity of the MRE wakes). details? | doi? | wanted (R72) | ? |
@@ -100,7 +101,7 @@ Columns:
 | Gamard2002 | Gamard et al. (2002/2004), round-jet two-point/POD. details? | doi? | wanted (R72) | ? |
 | Gartshore1966 | Gartshore, I. S. (1966). J. Fluid Mech. details? | 10.1017/S0022112066000521 | R78 (abstract only); wanted | ? |
 | Gaskin2001 | Gaskin, S. & Wood, I. R. (2001), plane jets in co-flow (integral model; replot of Bradbury & Riley data), McGill author copy. details? | https://hdl.handle.net/20.500.14905/75211 | data/plane_jet_coflow (figs. 6–7 digitised); D17b, D19 | ? |
-| Gaskin2004 | Gaskin, S., McKernan, M. & Xue, F. (2004), shallow confined jet with co-flow. details? | https://hdl.handle.net/20.500.14905/73681 | data/plane_jet_coflow README (checked, not used) | ? |
+| Gaskin2004 | Gaskin, S. J., McKernan, M. & Xue, F. (2004). The effect of background turbulence on jet entrainment: an experimental study of a plane jet in a shallow coflow. J. Hydraul. Res. 42, 531–540 | 10.1080/00221686.2004.9641222, open accepted manuscript https://hdl.handle.net/20.500.14905/73681 | data/plane_jet_coflow (velocity panels of figs. 6 and 8), queue 6b extension | Open author copy (parent upload pending) |
 | George1989 | George, W. K. (1989). In Advances in Turbulence, Hemisphere. details? | doi? | wanted (R78) | ? |
 | Gibson1978 | Gibson & Launder (1978), pressure-strain wall-echo constants. details? | doi? | validation/turbmom_r68_phi.py; R68 | ? |
 | Gourlay2001 | Gourlay et al. (2001), temporal DNS of the axisymmetric wake. details? | doi? | DNS data reported in Johansson et al. 2003 (data/round_wake_johansson2003); wanted for intermittency (data/intermittency_free_shear README) | ? |
@@ -108,6 +109,7 @@ Columns:
 | Grant1958 | Grant, H. L. (1958). J. Fluid Mech. 4 (cylinder-wake correlations). details? | doi? | wanted (R72, R78) | ? |
 | Gupta2020 | Gupta, A., Choudhary, H., Singh, A. K., Prabhakaran, T. & Dixit, S. A. (2020). Scaling mean velocity in two-dimensional turbulent wall jets. J. Fluid Mech. 891, A11 | 10.1017/jfm.2020.132 ; arXiv:1905.00248 | data/wall_jet_gupta2020 (Table 1); R76 | ? |
 | Gutmark1976 | Gutmark, E. & Wygnanski, I. (1976). J. Fluid Mech. 73, 465–495 (plane jet; AGARD SHL31). details? | doi? | data/free_shear_agard; overlay in data/plane_jet_temporal; R24, R47, R51, R58, R64, R66, R72, R75, R78, R79; D30; wanted for intermittency | ? |
+| Habli2014 | Habli, S., Mahjoub Saïd, N., Le Palec, G. & Bournot, H. (2014). Numerical study of a turbulent plane jet in a coflow environment. Comput. Fluids 89, 20–28 | 10.1016/j.compfluid.2013.10.013, abstract https://hal.science/hal-01459357 | searched for queue 6b extension | wanted (full text) |
 | Hanjalic1972 | Hanjalić, K. & Launder, B. E. (1972). J. Fluid Mech. 51, 301 (asymmetric channel). details? | doi? | derivations (cited from memory) | ? |
 | Hanjalic1980 | Hanjalić & Launder (1980), dissipation-equation modification. details? | doi? | D18 literature check | ? |
 | Hasan2023 | Hasan, Larsson, Pirozzoli & Pecnik (2023), compressible damping A+ → A+ + 19.3 M_τ. details? | doi? | R42; validation/turbmom_compressible_lowre.py | ? |
@@ -201,6 +203,7 @@ Columns:
 | Österlund2000 | Österlund, Johansson, Nagib & Hites (2000). Phys. Fluids (oil-film c_f reproducibility ±1%). details? | doi? | data/bl_zpg_oilfilm_nagib2007 README | ? |
 | Örlü2017 | Örlü et al. (2017), CICLoPE pipe friction and profiles. details? | doi? | wanted (R77) | ? |
 | Pantano2002 | Pantano, C. & Sarkar, S. (2002). J. Fluid Mech. 451. details? | doi? | wanted (data/free_shear_r85 README; R85) | ? |
+| Patton1972 | Patton, A. J. (1972). Turbulent thermal diffusion of a slot-jet flowing into a moving stream. PhD thesis, University of Rhode Island | 10.23860/diss-2644, open thesis https://digitalcommons.uri.edu/oa_diss/2644/ | screened for queue 6b, heated angled slot jets outside scope | Open thesis |
 | Perry1982 | Perry & Chong (1982), attached-eddy hierarchy. details? | doi? | derivations | ? |
 | Perry1995 | Perry & Marusic (1995), attached-eddy model. details? | doi? | derivations | ? |
 | Pirozzoli2014 | Pirozzoli, S., Bernardini, M. & Orlandi, P. (2014). Turbulence statistics in Couette flow at high Reynolds number. J. Fluid Mech. 758, 327–343 | 10.1017/jfm.2014.529 ; https://newton.dma.uniroma1.it/couette/ | data/couette_dns; data/wall_budget_dns/couette_pirozzoli; R51, R67, R80, R92, R93, R100; D27, D33; scorecard | Drive (owner upload 2026-12-11) |
