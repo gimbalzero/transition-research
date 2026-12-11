@@ -1,0 +1,2 @@
+TMR backward step, SA, level 3, default direct solver (rans2d.py without rans2d_fast)
+cells 212x112  iters 1199  x_r/H 6.19290  C_f(-4) 0.0033359  min C_f -0.0018337  U_c(-4) 1.056116  final dvel 9.3e-09  dturb 8.8e-09

@@ -2,8 +2,8 @@
 the TMR backward-facing step with SA, levels 4 and 3. Infrastructure; no new physics.
 
 Default path: SuperLU (COLAMD) factorisation of every linear system in every outer iteration.
-Fast path: rans2d_fast.install(eta=1e-2), i.e. nested-dissection LU factors reused as the preconditioner of GMRES,
-each linear solve stopped when its residual has dropped 100-fold from its value at the current state.
+Fast path: rans2d_fast.install(eta=1e-3), i.e. nested-dissection LU factors reused as the preconditioner of GMRES,
+each linear solve stopped when its residual has dropped 1000-fold from its value at the current state.
 Same set-up, closure, iteration recipe and stopping rule (validation/turbmom_rans2d_backstep.py, run() reused).
 
 The momentum pseudo-time CFL (50 in the published recipe) only sets the path to the steady state; CFL 200 cuts
@@ -18,7 +18,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import turbmom_rans2d_backstep as B  # noqa: E402
 
-FAST = dict(eta=1e-2)
+FAST = dict(eta=1e-3)
 # default path, TMR level 3, published recipe (momentum CFL 50): validation/turbmom_rans2d_fast_l3ref.log
 L3_DEFAULT = dict(it=1199, xr=6.19290, cfm4=0.0033359, cfmin=-0.0018337, ucore=1.056116)
 KEYS = (("xr", "x_r/H", "{:.5f}"), ("cfm4", "C_f(-4)", "{:.7f}"), ("cfmin", "min C_f", "{:.7f}"),
@@ -29,7 +29,7 @@ CASES = [("4", "default", 50.0), ("4", "default", 200.0), ("4", "fast", 50.0), (
 
 
 def main():
-    print("TMR backward step, SA: default direct solver (published recipe, CFL 50) vs rans2d_fast (eta 1e-2) and")
+    print("TMR backward step, SA: default direct solver (published recipe, CFL 50) vs rans2d_fast (eta 1e-3) and")
     print("the momentum pseudo-time CFL 200; values, and relative differences from the level's default CFL-50 run")
     print(f"{'level':>5} {'solver':>8} {'CFL':>4} {'iters':>5}" + "".join(f" {n:>10}" for _, n, _ in KEYS)
           + "".join(f" {'d ' + n:>10}" for _, n, _ in KEYS))

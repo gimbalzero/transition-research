@@ -2,8 +2,8 @@
 three-grid convergence of the reattachment length. Infrastructure; no new physics.
 
 Same set-up, closure, iteration recipe and stopping rule as validation/turbmom_rans2d_backstep.py (whose run() is
-reused); only the linear solver differs: rans2d_fast.install(eta=1e-2), i.e. GMRES on each linear system with
-reused nested-dissection LU factors, stopped when the residual of the system has dropped 100-fold from its value at
+reused); only the linear solver differs: rans2d_fast.install(eta=1e-3), i.e. GMRES on each linear system with
+reused nested-dissection LU factors, stopped when the residual of the system has dropped 1000-fold from its value at
 the current state. Level 2 (424x224 cells) was out of reach with the default path (about 5 s per outer iteration).
 Agreement of the two paths on levels 4 and 3: validation/turbmom_rans2d_fast.py.
 
@@ -18,7 +18,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import turbmom_rans2d_backstep as B  # noqa: E402
 
-FAST = dict(eta=1e-2)
+FAST = dict(eta=1e-3)
 CFL = float(os.environ.get("RANS2D_CFL", 200.0))
 
 
@@ -27,11 +27,11 @@ def main():
     ref = np.loadtxt(os.path.join(B.DATA, "backstep_cfl3d_cf_sa.dat"), comments=("#", "v", "z"))
     xr_c = max(x for x in B.zeros(ref[:, 0], ref[:, 1]) if 0.5 < x < 30)
     cf_c4 = float(np.interp(-4.0, ref[:, 0], ref[:, 1]))
-    print("TMR backward-facing step, SA-noft2, Re_H = 36000, rans2d.py with rans2d_fast (eta 1e-2)")
+    print("TMR backward-facing step, SA-noft2, Re_H = 36000, rans2d.py with rans2d_fast (eta 1e-3)")
     print(f"reference: CFL3D C_f file (second-finest TMR grid): x_r/H = {xr_c:.3f}, C_f(-4) = {cf_c4:.6f}")
     rows = []
     for lv in levels:
-        r = B.run(lv, fast=FAST, cfl=CFL, verbose=200 if os.environ.get("RANS2D_VERBOSE") else False)
+        r = B.run(lv, fast=FAST, cfl=CFL, verbose=100 if os.environ.get("RANS2D_VERBOSE") else False)
         rows.append(r)
         print(f"  [level {lv}: {r['n']} cells, {r['it']} outer iterations, {r['wall']:.0f} s]", file=sys.stderr)
     print(f"{'level':>5} {'cells':>8} {'iters':>5} {'x_r/H':>8} {'vs CFL3D':>8} {'C_f(-4)':>9} {'U_c(-4)':>7}"

@@ -6,7 +6,7 @@ through the solver's linear-solver hook ``Solver.linsolve``:
 
     from turbmom import rans2d, rans2d_fast
     s = rans2d.Solver(...)
-    rans2d_fast.install(s)               # inexact lagged-LU GMRES (default eta 1e-2)
+    rans2d_fast.install(s)               # inexact lagged-LU GMRES (default eta 1e-3)
     s.solve(...)
 
 What it does (per linear system kind: the coupled flow system and each scalar map separately):
@@ -127,7 +127,7 @@ def fgmres(A, b, x0, prec, atol, restart=40, maxiter=40):
 class LaggedLU:
     """Inexact GMRES with reused (lagged) nested-dissection LU factors as the preconditioner."""
 
-    def __init__(self, perm, eta=1e-2, kmax=12, maxiter=40, restart=40, pivot=0.01):
+    def __init__(self, perm, eta=1e-3, kmax=12, maxiter=40, restart=40, pivot=0.01):
         self.perm = perm
         self.eta, self.kmax, self.maxiter, self.restart, self.pivot = eta, kmax, maxiter, restart, pivot
         self.lu = None
@@ -178,7 +178,7 @@ class LaggedLU:
 class FastLinear:
     """The hook object installed as Solver.linsolve: one LaggedLU per system kind (flow, each scalar map)."""
 
-    def __init__(self, solver, eta=1e-2, eta_scalar=None, leaf=64, **kw):
+    def __init__(self, solver, eta=1e-3, eta_scalar=None, leaf=64, **kw):
         self.s = solver
         self.eta = eta
         self.eta_scalar = eta if eta_scalar is None else eta_scalar
