@@ -221,3 +221,10 @@ NOT CHECKED
 - The literature citations.
 - The exact floating-point value behind the H-a tie.
 - Whether the α=6 rows of the C_f, C_p or Pitot tables were viewed (not determinable from the repository).
+
+## Parent note (2026-12-11, commit 87cd118)
+
+The session's revision 87cd118 was checked by the parent against the seven remaining fixes of report 2 (diff of the
+derivation text against 2195184, and a replay of the log in a fresh worktree with the pinned packages: OK). All seven
+are applied and no declared outcome changed. Merged without a third full review.
+

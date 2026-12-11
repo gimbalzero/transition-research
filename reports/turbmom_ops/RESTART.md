@@ -61,7 +61,6 @@ geometries without retuning.
 | Session | Branch | Task |
 |---|---|---|
 | session_017M8mhtHmG9ACqrvhpR9Esv | research/turbmom-scorecard-sep | (launched 12:21 from fae08a2) reference models (SA, k-omega) on the separated rows in scorecard format: step level 2/3, hump, hill; the bar wires it in through extra_logs |
-| session_017M8mhtSxQcQD8ePmM9tCQR (launched 15:38 from 9300160) | research/turbmom-d43-recovery-layer | D43, derivation only: the layer that grows from the floor after reattachment on the step (D42 section 8) and the untested shear-layer side of the ownership question; assumption tests on committed step and hump profiles; no solver on a proposed law |
 | session_017M8mhswQen1TgrT5K1h9nP (15:38, 9300160) | research/turbmom-d44-freeshear | D44, derivation only: starting from the converged Result 61 free-shear rows (4/11), which exact statement and which assumption fail for the round jet, the mixing layers and the wall-jet spreading; search R62-R97 first; no law test |
 | session_017M8mhrL1PghSqKW8W58BpJ (15:38, 9300160) | research/turbmom-infra-curv-cgrid | infra: C-grid with far field for rans2d_curv and the NACA 4412 near maximum lift with SA, checked against the NASA TMR reference; measured separation target with its spread |
 | session_017M8mhtdTBqEdz6WcVQ77Z9 | research/turbmom-r61-walljet-grid | grid study merged and verified; follow-up running: validation/turbmom_r61_free_converged.py (11 free-shear rows at converged settings, scorecard format) for the bar's extra_logs |
@@ -74,6 +73,16 @@ above Re_tau 1300 the measured l/delta99 shows no Reynolds drift (0.074-0.080 at
 0.083-0.090 at 0.7; sources agree within about 3%, one PIV point 8% high), a1 0.27-0.28; in APG l/delta99 is
 0.062-0.073, 15-25% lower, with a1 0.25-0.29. Still missing: APG with -uv well above Re_tau 1500 (wanted: Pozuelo
 2022, Cuvier 2017 / Foucaut 2025, Marusic 2024, Gomit 2018; Eitel-Amor 2014 paper is closed access).
+
+Merged 16:25 UTC, D43 (87cd118; scoped negative, nothing frozen; judge SOUND WITH LIMITS; session archived). On the
+Driver-Seegmiller step at x/H 32 the measured length is 1.2-1.4 kappa*y at 0.15-0.6 H (0.68-0.85 upstream, same
+route): CONTRARY to a wall-owned R61 inner layer there by the declared rule (ledger #45), conditional on the
+flat-plate yardstick; x/H 20 unresolved, x/H 36 unscored, a layer thinner than 0.15 H not excluded, and the C_f
+reference velocity is unverified. Near reattachment (x/H 6.5-16; hump x/c 1.2-1.3, opened blind) the excess comes
+with stress well above the wall stress. Roof-owned (x/H 1-6) and lip-owned (x/H 2-6) forms give zero length in the
+shear layer; floor clip form zero at x/H 4-5.5 (inherits #48, strained). Width scaling of the shear-layer length is
+mixed. A blind expectation for the unopened alpha = 6 profiles is recorded in D43 section 6 (weak: see the judge).
+Open: a measurement below 0.15 H in the recovery region (none committed) is what would decide #45.
 
 CI BLOCKED, 12:55 UTC (owner action needed): GitHub Actions refuses to start jobs ("recent account payments have
 failed or your spending limit needs to be increased"; Billing & plans). Last green run on main: fb0cfea (05:59). The
