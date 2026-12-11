@@ -367,3 +367,12 @@ when the dissipation length is taken from DNS? judge gate FROZEN WITH LIMITS aft
 session_017M8mhsEzHyCo8jJsv2gQEa, branch research/turbmom-r98) and the infra scorecard (K-series + baselines +
 discriminating rows; child session_017M8mhvCFAwGC711t3U59rS, branch research/turbmom-infra-scorecard). Codex: 3d.
 Next free result number: 99.
+
+**2026-12-11 03:30 UTC, Result 99 (first full discriminator → gate → run → audit cycle).** Couette deficit in
+cpflow D7: removing the outer cap gives +8.86/+8.32 points (Re_τ 509/989; uncapped D7 ≈ the scorecard principle);
+then Λ_DNS beyond y/h 0.45 recovers the oracle within 0.05/0.32 point (frozen CORE SUPPORTED). Near-wall length and
+core ν_t multiplier ≤ ~1 point. Judge: UPHELD WITH LIMITS. Partly seen; only one order was run (no additivity); the R3
+estimates missed. Replay PASS. Discriminator calibration: 5 of 7 inside. Next cheap test: the reverse order (core
+change with the cap kept). Physics reading: in Couette the dissipation length has no outer cap and runs ~15–27% above
+2.86y in the core; a cap form must vanish where the stress does not fall (Couette) and act where it does.
+Next free result number: 100.
