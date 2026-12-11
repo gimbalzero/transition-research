@@ -131,7 +131,14 @@ def part_E():
     rel = np.max(np.abs(nut2 - nut_r61)) / np.max(nut_r61)
     print(f"   E1 Re_theta 2001: c_eff = {c:.4f}; max |nu_t(2-D formulas) - nu_t(bl.stress_length_nut)| / max nu_t"
           f" = {rel:.1e}  {OK(rel < 1e-12)}")
-    # E2: U_I front with uniform pressure across the layer (the march's pressure) is delta99
+    # E1b: labelled alternative (not frozen): interpolated front; D39 freezes the grid-point front (R61 cap code)
+    d99i = bl._delta99_interp(y, u)
+    l3 = M.wall_owned_length(y, tw, 0.0, M.omega_chord(y, np.maximum(c * d99i - y, 0.0)), 1.0,
+                             kappa=C["kappa"], p=C["p"], A=C["A"])
+    nut3 = l3**2 * np.abs(S)
+    print(f"   E1b interpolated delta99 {d99i:.6g} vs grid-point {d99:.6g} ({d99i / d99 - 1:+.2e}); max |nu_t(interp."
+          f" front) - nu_t(R61)| / max nu_t = {np.max(np.abs(nut3 - nut_r61)) / np.max(nut_r61):.1e}")
+    # E2 (near-tautological: p = 0 across the layer, P0 = U_e^2/2 by construction): U_I front with uniform pressure across the layer (the march's pressure) is delta99
     Ue = u[-1]; P0 = 0.5 * Ue**2; p = np.zeros_like(u)
     UI = M.inviscid_velocity(p, P0)
     j = int(np.argmax(~M.inside_front(u, p, P0)))

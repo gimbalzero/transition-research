@@ -17,6 +17,7 @@ D. rans2d periodic channel, Re_tau 550, 2-D rule (wall-owned branch, omega = 1) 
 E. boundary layer: R61's ZPG march (scorecard 'r61': beta 0.390604, geometric W, forcing set, dx 0.02)
    march repeated: max |dC_f| between the two runs = 0.0e+00 (deterministic)
    E1 Re_theta 2001: c_eff = 1.1066; max |nu_t(2-D formulas) - nu_t(bl.stress_length_nut)| / max nu_t = 8.3e-16  PASS
+   E1b interpolated delta99 15854.3 vs grid-point 15928.7 (-4.67e-03); max |nu_t(interp. front) - nu_t(R61)| / max nu_t = 1.3e-02
    E2 U_I/U_e - 1 = 0.0e+00; first point outside the 99% front y = 15928.7, delta99 (bl) = 15928.7  PASS
    E3 v_E/u_m over Re_theta 1800-2200: local (unsmoothed) mean 0.2992 (step scatter sd 0.0807, n 572); march smoothed mean 0.2990; ratio - 1 = +0.0007
    E4 front slope d(delta99)/dx in the window: 0.0148; per-arc vs per-x entrainment factor sqrt(1 + slope^2) - 1 = 1.1e-04
