@@ -14,7 +14,7 @@ No solver is run.
 """
 import sympy as sp
 
-print("D47 check script (scale source)")
+print("D47 check script (scale source), revision 1 (narrowed after judge DERIVATION report 1)")
 # ---------------- L1
 M = sp.Matrix([[2, 1, 0], [-2, -1, -1]])   # rows: L, T exponents; columns: tau, q, S
 ns = M.nullspace()
@@ -50,6 +50,16 @@ kap = sp.symbols("kappa", positive=True)
 Slog = ut / (kap * y)
 print("L3 log layer S = u_tau/(kappa y) for any kappa: momentum", sp.simplify(mom.subs(S, Slog)), "(same as before: no kappa)")
 
+# ---------------- V (viscous counterexample class, judge report 1, item 1): momentum step only
+p_, nu = sp.symbols("p nu", positive=True)
+Sv = sp.symbols("S", positive=True); qv = sp.symbols("q", positive=True)
+Gv = nu * Sv / qv**2
+mom_v = sp.Eq((qv**2 / Sv) * Gv**p_ * Sv, ut**2)
+q2 = sp.solve(mom_v, qv**2)
+print("V  nu_t = (q^2/S) G^p, G = nu S/q^2: momentum gives q^2 =", [sp.simplify(v) for v in q2])
+print("   with S = u_tau/(kappa y): q^2 depends on y (and on nu) for p != 0: the intensity drifts across the log layer,")
+print("   the physical cost of this escape. The energy step of the judge's construction is not re-checked here.")
+
 # ---------------- L4
 C, c = sp.symbols("C c", positive=True)
 U2 = sp.diff(Slog, y)                            # U'' in a log layer
@@ -57,6 +67,7 @@ L = sp.sqrt(q / (c * sp.Abs(U2)))
 nut4 = C * q * L
 k_sol = sp.solve(sp.Eq(nut4 * Slog, ut**2), kap)
 print("L4 Rhines-type length in a log layer: L =", sp.simplify(L), "; momentum then fixes kappa =", [sp.simplify(v) for v in k_sol])
+print("   (for a given q: the energy equation of such a rule is not checked here)")
 print("   at an inflection point U'' = 0, L -> infinity (mixing-layer centre, jet and wake inflections): the source is")
 print("   tied to the curvature of the mean profile, which is a property of the log shape in a wall layer and of the")
 print("   profile shape (not the eddies) in free shear.")

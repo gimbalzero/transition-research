@@ -1,4 +1,4 @@
-D47 check script (scale source)
+D47 check script (scale source), revision 1 (narrowed after judge DERIVATION report 1)
 L1 dimension matrix (L,T) x (tau, q, S): [[2, 1, 0], [-2, -1, -1]]
    null space (exponents of dimensionless groups): [[-1/2, 1, 0]]
    S exponent in every group: [0] -> S appears in no dimensionless group
@@ -9,7 +9,11 @@ L2 momentum with the general nu_t: q**2*m(q/u_tau) - u_tau**2  (S cancels: fixes
    diffusion term vanishes); energy then needs m(Pi*) = g(Pi*), a condition on the closure, not on S. Either it
    fails (no constant-stress equilibrium at all) or it holds (S(y) entirely free). Neither fixes kappa.
 L3 log layer S = u_tau/(kappa y) for any kappa: momentum q**2*m(q/u_tau) - u_tau**2 (same as before: no kappa)
+V  nu_t = (q^2/S) G^p, G = nu S/q^2: momentum gives q^2 = [(S*nu)**(p/(p - 1))/u_tau**(2/(p - 1))]
+   with S = u_tau/(kappa y): q^2 depends on y (and on nu) for p != 0: the intensity drifts across the log layer,
+   the physical cost of this escape. The energy step of the judge's construction is not re-checked here.
 L4 Rhines-type length in a log layer: L = sqrt(kappa)*sqrt(q)*y/(sqrt(c)*sqrt(u_tau)) ; momentum then fixes kappa = [C**2*q**3/(c*u_tau**3)]
+   (for a given q: the energy equation of such a rule is not checked here)
    at an inflection point U'' = 0, L -> infinity (mixing-layer centre, jet and wake inflections): the source is
    tied to the curvature of the mean profile, which is a property of the log shape in a wall layer and of the
    profile shape (not the eddies) in free shear.
