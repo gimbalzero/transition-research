@@ -2129,10 +2129,22 @@ Both are data-only, run in seconds, and are reproduced by `tools/verify_logs.py`
 
 No test has been run. Ledger rows 14–17 have been updated with this entry's evidence.
 
-## D40 (2026-12-11). What sets the outer length of R61's wall region under a pressure gradient: does R61's own entrainment construction, read consistently, already give a different λ_E? Status: BROKEN a priori for the forms examined (negative derivation, scoped): A23 (the eddy-limiting surface is the δ99 contour displaced outward, Y ≥ δ99). No law frozen; no prediction.
+## D40 (2026-12-11). What sets the outer length of R61's wall region under a pressure gradient: does R61's own entrainment construction, read consistently, already give a different λ_E? Status: NEGATIVE for the readings examined (scoped, fixed-profile): A15's λ_E scaling fails again (as in D38); A23 (Y ≥ δ99) is strained at a reference-dependent minority of stations, not broken. No law frozen; no prediction. Revised after judge DERIVATION: SOUND WITH LIMITS
 
 Check script and assumption test (data only; no solver, no march, no scorecard): `validation/turbmom_d40_outer_cap.py`
 with its `.log`. Every number below is printed there.
+
+**Revision note.** The first version (b628896) was ruled SOUND WITH LIMITS (`reports/turbmom_ops/judge/D40_derivation.md`),
+with fixes required. This revision makes them:
+1. The headline is narrowed. A23 is strained at a reference-dependent minority of stations, not broken. What the log
+   shows robustly is A15's λ_E scaling failing.
+2. The r_Z-transfer assumption behind c_req is added (A25, ledger #25). "Unreachable" is now conditional, with 9/25
+   given beside 3/25.
+3. Combined readings (C4+C5, C1+C4+C5) are added to the script and the tables.
+4. E3's second paragraph is moved out of the exact consequences. The τ^p branch is computed in the script.
+5. Part 6's ε = 0.02 row is reported. "Not the position of any front" and "must set an interior limit / R82 fits" are
+   withdrawn.
+6. A clip note is added for Kitsios β 39, and E1's status in the march is corrected.
 
 ### 1. Question and literature
 
@@ -2187,17 +2199,19 @@ is R61's wall region, listed above. Its free-flow rules and parallel flows are n
   - the stress-driven advance v_T = −τ_y/u_y;
   - a pressure drift v_P = −(1 − a²) U_e U_e′/u_y. Under deceleration the 99% contour moves out across streamlines
     even with no turbulence, so v_P is not entrainment.
-  E1 holds within the boundary-layer equations. In the R61 march it is exact up to discretisation, since the march
-  solves those equations.
+  E1 holds within the boundary-layer equations. The R61 march solves those equations, but its v_E is dQ/dx relaxed
+  over about one δ99 of march (`bl.py`, the `vE_s` update). So in the march E1 holds for the raw dQ/dx up to
+  discretisation, and not for the relaxed value λ_E uses.
 - **E2 (size of the drift).** v_P/v_T = (1 − a²) U_e|U_e′| / |τ_y| at y99. The factor 1 − a² = 0.0199 comes from the
   δ99 definition. The drift is therefore small unless the edge stress gradient is tiny compared with U_e|U_e′|.
 - **E3 (one lever).** In R61's one-dimensional wall region, the harmonic length between the owner and the opposite
   bounding surface is κ y (Y − y)/Y. It is the same whichever of the two surfaces owns the point. So no reassignment of
   ownership when the stress peak leaves the wall can change l_outer: the only APG lever is Y.
 
-  R82 showed that τ̂^p is never the active branch in a boundary layer. With the wall owning the point, τ̂ ≥ 1 in APG
-  and is capped at 1, so that branch is silent too. A front-owned outer region with τ_o = τ_R would make τ̂ = τ/τ_R
-  ≤ 1. At η 0.7 that gives about 0.4^0.639 ≈ 0.56, above the cap's 0.41, so it is still not active.
+  (Not exact; moved to §5 as a data check.) The τ^p branch does not supply a second lever either. With the wall owning
+  the point, τ̂ ≥ 1 in APG and is capped at 1. With a front-owned outer region and τ_o = τ_R, the Bobke profiles give
+  (τ/τ_R)^p = 0.68–0.80 at η 0.7, against R61's cap of 0.38–0.42. So the branch is active at 0/25 stations (log,
+  Part 5).
 - **E4 (bound).** For v_E ≥ 0, W > 0 and u_m > 0, λ_E ≥ 0, so Y ≥ δ99 (c_eff ≥ 1). The code clip max(·, 1) enforces
   this for any v_E. No reading of v_E, W or u_m that keeps their signs can put the eddy-limiting surface inside δ99.
 - **E5 (ZPG identity).** In ZPG, U_e′ = 0, so v_P ≡ 0. The total stress is monotone and peaks at the wall, so
@@ -2205,13 +2219,19 @@ is R61's wall region, listed above. Its free-flow rules and parallel flows are n
   Readings C3 and C5 change the ZPG value of λ_E/δ99 and need β refitted, which keeps the count of constants but moves
   ZPG away from Re_θ 2001.
 
-### 4. Closure assumptions (ledger rows 23, 24; rows 18–22 are D39's, on its branch)
+### 4. Closure assumptions (ledger rows 23–25; rows 18–22 are D39's, on its branch)
 
 | # | Statement | Physics | Expected failure | Ledger |
 |---|---|---|---|---|
 | A15 | Wall-region outer length = κy(1 − y/Y), Y = δ99 + λ_E, λ_E = β v_E W/u_m | the entrainment front limits the eddies | APG (D38) | #15 |
 | A23 | The eddy-limiting surface of that parabola is the δ99 contour displaced outward: Y ≥ δ99 | the front is at or beyond the velocity edge | a layer whose turbulent length ends inside δ99 | #23 (new) |
 | A24 | The front speed in λ_E is dQ/dx at δ99, including the pressure drift v_P (E1) | entrainment = flux across the edge contour | strong deceleration, where v_P is comparable to v_T | #24 (new) |
+| A25 | (assumption of the test, not of R61) R61's ZPG fixed-profile error ratio r_Z = l_DNS/l_R61 transfers to APG at matched η and Re_τ, so that c_req is the c_eff R61 "should" have | R61's drag calibration absorbs a ZPG length error. If the APG layer needs the same absorption, R61 must err by the same ratio there | where the ZPG error is compensated by something that differs in APG (inner length, history); low Re, where r_Z is steepest | #25 (new) |
+
+A25 is load-bearing. With r = 1 (no ZPG normalisation), c_req at η 0.5 is 0.79–0.87 at every APG station, and the ZPG
+DNS at Re_θ 2001 itself needs 0.887. So "c_req < 1" does not mean "front inside δ99". It means the APG layer needs
+more shortening than removing all of ZPG's λ_E would give. c_req is a relative, fixed-profile quantity. It is not a
+surface position.
 
 Readings of λ_E examined. All are "R61's construction read consistently", with no new constant:
 
@@ -2254,7 +2274,8 @@ estimates do not carry over to the march, and nothing here is converted to C_f.
 | | η 0.5 | η 0.7 |
 |---|---|---|
 | c_req, min / median / max | 0.923 / 1.020 / 1.094 | 0.980 / 1.039 / 1.068 |
-| stations with c_req < 1 (unreachable for any λ_E ≥ 0, E4) | 9/25 (all five x = 600 stations; m16n, m18n downstream) | 3/25 |
+| stations with c_req < 1 (out of reach of any λ_E ≥ 0 only if fixed profiles, A25 and the matched-Re_τ reference hold) | 9/25 (all five x = 600 stations, matched at Re_τ ≈ 310 where r_Z is steepest; m16n, m18n downstream); 3/25 with the Re_θ 2001 reference | 3/25 |
+| the same with l_LES scaled by 0.97 / 1.03 (1% in l moves c_req by about 0.01) | 16/25 / 6/25 | 7/25 / 1/25 |
 | stations with c_req below ZPG's 1.118 | 25/25 | 25/25 |
 
 | Reading | c_eff min / median / max | median c_eff − c_req (η .5 / .7) | min c_eff − c_req (η .5 / .7) | median l_reading/l_needed, η .5 |
@@ -2265,6 +2286,11 @@ estimates do not carry over to the march, and nothing here is converted to C_f.
 | C3 | 1.146 / 1.194 / 1.234 | +0.181 / +0.160 | +0.116 / +0.108 | 1.149 |
 | C4 | 1.076 / 1.105 / 1.123 | +0.083 / +0.071 | +0.015 / +0.030 | 1.072 |
 | C5 | 1.107 / 1.140 / 1.171 | +0.134 / +0.115 | +0.058 / +0.057 | 1.107 |
+| C4+C5 | 1.063 / 1.087 / 1.101 | +0.067 / +0.050 | −0.002 (η .5) | 1.059 |
+| C1+C4+C5 | 1.059 / 1.083 / 1.097 | +0.064 / +0.046 | −0.005 (η .5) | 1.057 |
+
+c_req at η 0.5 and η 0.7 differ at one station by up to 0.071 (m18n x = 1797: 0.931 against 1.002). No single Y fits
+both, so the gap is partly in the parabola's shape (A15), not only in Y.
 
 What the measured quantities show:
 - v_E/u_m is 0.33–0.53 in APG, against 0.27–0.32 in the ZPG DNS (0.302 in the R61 march).
@@ -2272,19 +2298,22 @@ What the measured quantities show:
 - In APG, v_E/u_m rises while the needed λ_E/δ99 (c_req − 1, median 0.02) falls to about one sixth of ZPG's 0.118.
 
 What the readings do:
-- Every reading moves c_eff the wrong way or too little.
-- The best, C4, still leaves the outer length 7% long at the median.
-- C4 also changes the free flows, so it is not ZPG-only across the code.
+- Taken singly, every reading moves c_eff the wrong way or too little. The best, C4, leaves the outer length 7% long at
+  the median, and it also changes the free flows.
+- Combined, C4+C5 and C1+C4+C5 leave the outer length 6% long at the median. Their minimum margins (−0.002, −0.005) are
+  inside the 1%-of-l sensitivity, so at the closest station they cannot be told from c_req.
+- This is A15's λ_E scaling failing: v_E/u_m rises in APG while the needed λ_E falls.
 
-**Is the turbulent edge inside δ99 in APG? (Part 6, a test of A23's physics.)** The stress front η_ε, where τ/τ_R
-falls to ε above the peak, is at the same position as in ZPG or slightly further out:
+**Is the turbulent edge inside δ99 in APG? (Part 6, a stress-threshold proxy; the TNTI was not measured.)** η_ε is
+the position where τ/τ_R falls to ε above the peak. Only two ZPG profiles are used:
 
-| ε | ZPG | APG |
+| ε | ZPG (Re_τ 360, 671) | APG (25 stations) |
 |---|---|---|
+| 0.02 | 1.092–1.095 | 1.058–1.112 (b2n, m16n, m18n partly inside ZPG's range) |
 | 0.05 | 1.01–1.02 | 1.01–1.05 |
 | 0.10 | 0.94–0.95 | 0.96–0.99 |
 
-So the turbulence does not end earlier in APG. The c_eff that R61's parabola would need lies inside the stress front.
+On this proxy there is no systematic inward move of the stress edge in APG. That does not settle where the TNTI is.
 
 **Spread (Part 5).**
 - Fit window (0.10–0.20 δ99) and v_E smoothing (1/3/5 stations): ≤ 0.02 in any c_eff.
@@ -2293,45 +2322,43 @@ So the turbulence does not end earlier in APG. The c_eff that R61's parabola wou
   at every station (minimum margins: R61 +0.063, C1 +0.054, C2 +0.090, C3 +0.085, C4 +0.018, C5 +0.044).
 - Measurement spread: a single LES. data/apg_bl_dns gives none. It enters c_req directly.
 
-**Kitsios (Part 4, held out from every choice above).**
+**Kitsios (Part 4, held out from every choice above).** At β 39 the printed R61 c_eff of 0.992 is unclipped; the code
+clips it to 1.000. δ99 is ill-defined there (rotational free stream), so β 39 supports no claim.
 - β 1: c_req 1.005 / 1.059, against R61 1.165 and C4 1.100, the same pattern as the Bobke layers.
 - β 39: l/δ99 = 0.031 at η 0.5 and c_req 0.63–0.73. The R61 c_eff of 0.99 (v_E ≈ 0) is far above c_req, with δ99 in
   the rotational free stream.
 
 ### 6. Result (negative, scoped)
 
-**Answer to the question: no.** Read consistently, R61's construction does not give the APG outer length:
-- The consistent readings (C1: entrainment without the pressure drift; C2, C4: velocity scale and width referred to
-  the wall or the production site) keep the ZPG value exactly. They change c_eff by −0.01 (C1), +0.06 (C2) and −0.06
-  (C4).
-- The LES needs c_eff 0.92–1.09: one sixth of ZPG's λ_E at the median, and a front inside δ99 at 9/25 stations.
-- E4 rules out the last group for any reading with λ_E ≥ 0.
-- Part 6 shows the turbulence does not end earlier in APG.
+**Answer to the question: no, for the readings examined, on fixed profiles.** Read consistently, R61's construction
+does not give the APG outer length:
+- The consistent readings that keep the ZPG value exactly (C1: entrainment without the pressure drift; C2, C4:
+  velocity scale and width referred to the wall or the production site) change c_eff by −0.01, +0.06 and −0.06.
+- The refit readings (C3, C5) and the combinations (C4+C5, C1+C4+C5) do no better than about 6% long at the median.
+- Relative to R61's own ZPG error (A25), the LES needs a median c_req of 1.02, i.e. λ_E/δ99 ≈ 0.02 against ZPG's
+  0.118. Meanwhile v_E/u_m rises from 0.27–0.32 (ZPG DNS; 0.302 in the march) to 0.33–0.53.
 
-So the needed Y is not the position of any front. **The broken assumption is A23**, together with A15's shape: in APG
-the outer length is not limited by the distance to the turbulent front through the harmonic parabola. To fit the
-measured length, the parabola must end inside the stress front.
+**What breaks: A15's λ_E scaling**, as in D38, now for every listed reading of v_E, W and u_m taken singly or
+combined. A23 (Y ≥ δ99) is at most strained. Nine of 25 stations need c_req < 1 at η 0.5 with the matched-Re_τ
+reference, and 3/25 with the Re_θ 2001 reference. That count depends on A25, on fixed profiles and on an LES spread
+that is unknown. c_req also differs between η 0.5 and 0.7 by up to 0.07, which points to the parabola's shape as well
+as to Y.
 
-**A new closure assumption is needed.** On this evidence it must set an outer length that is shorter relative to the
-front in APG, while the front itself stays where it is. That is an interior limit, not an edge displacement. The
-measured observation that fits it is R82's: l ≈ 0.06 U_e/max(∂U/∂y)_outer, the outer shear thickness. It is not a law
-here:
-- R82 found that replacing the cap with it is ill-posed in the march;
-- R84 found that a plateau limiter costs ZPG drag;
-- R86 found that the tuned set fails near separation.
+**What a fix needs.** A closure assumption that makes the outer length's response to the pressure gradient opposite in
+sign to v_E/u_m. The scope below says which kinds remain open. Which kind is right is not tested here.
 
-Any such assumption needs its own derivation, screened on the ZPG march first (R84's lesson).
-
-**Scope.** The negative covers λ_E readings C1–C5 within R61's cap. It does not cover:
+**Scope.** The negative covers λ_E readings C1–C5 and their two combinations, within R61's cap, on fixed LES profiles.
+It does not cover:
 - forms that change the cap's shape;
 - an outer length with history;
-- k-carrying closures.
+- k-carrying closures;
+- marched C_f.
 
 It does not claim that no ZPG-preserving outer change exists.
 
-**No prediction is frozen.** None of the examined readings closes the A15/A23 gap on the profiles, so the task's
-second branch applies. No march was run on any scored row. A fixed-stress or fixed-profile C_f estimate was
-deliberately not made: the outer band has no fixed-stress estimate (D38 E4), and A17 is untested beyond x = 600.
+**No prediction is frozen.** None of the examined readings closes the A15 gap on the profiles. No march was run on
+any scored row. A fixed-stress or fixed-profile C_f estimate was deliberately not made: the outer band has no
+fixed-stress estimate (D38 E4), and A17 is untested beyond x = 600.
 
 ### 7. SEEN
 
@@ -2344,7 +2371,7 @@ deliberately not made: the outer band has no fixed-stress estimate (D38 E4), and
 - Kitsios β 1 and β 39 middle stations (U, uv, stations.dat);
 - the abstract of arXiv 2412.10645.
 
-Not blind. The readings were listed before Parts 3–6 were computed, but D38's outer-band numbers were known. Nothing
+Not blind. The readings were listed before Parts 3–6 were computed, but D38's outer-band numbers were known. The combined readings, the r = 1 check and the τ^p check were added after the judge report, which had computed them. Nothing
 was fitted to APG data. The refits of C3 and C5 use the ZPG DNS only.
 
 ### 8. Unresolved
@@ -2370,4 +2397,4 @@ It is data only, runs in seconds, and is reproduced by `tools/verify_logs.py`.
 
 ### 10. After the test
 
-No law test. Ledger: rows 23 and 24 added, and row 15's evidence extended.
+No law test. Ledger: rows 23, 24 and 25 added, and row 15's evidence extended.

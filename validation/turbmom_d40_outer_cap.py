@@ -133,15 +133,22 @@ def station(y, U, uv, nu, ut, D, Ue, Uep, vE, rows, beta3, beta5, w=0.15):
         l = np.sqrt(np.clip(-uv, 0, None)) / np.maximum(S, 1e-12)
     Ret = D * ut / nu; yp = y * ut / nu; eta = y / D
     lod = [float(np.interp(e, eta, l)) / D for e in (0.3,) + ETAS]
-    creq = []
+    creq, g0 = [], []
+    mm = y > 0
     for k, e in enumerate(ETAS):
-        mm = y > 0
-        g = float(np.interp(e, eta[mm], l[mm] / (KAP * y[mm] * (1 - np.exp(-yp[mm] / A_VD))))) / rZ_at(rows, Ret, k)
+        g0.append(float(np.interp(e, eta[mm], l[mm] / (KAP * y[mm] * (1 - np.exp(-yp[mm] / A_VD))))))
+        g = g0[-1] / rZ_at(rows, Ret, k)
         creq.append(e / (1 - g) if g < 1 else np.inf)
+    creq1 = [e / (1 - g) if g < 1 else np.inf for e, g in zip(ETAS, g0)]     # r = 1: no ZPG normalisation
     c = dict(R61=1 + BETA * vE / um, C1=1 + BETA * (vE - vP) / um, C2=1 + BETA * vE / ut,
              C3=1 + beta3 * vE * Ws / um, C4=1 + BETA * vE * (1 - yR) / um, C5=1 + beta5 * vE / (Ue * ds))
+    c["C4+C5"] = 1 + beta5 * vE * (1 - yR) / (Ue * ds)
+    c["C1+C4+C5"] = 1 + beta5 * (vE - vP) * (1 - yR) / (Ue * ds)
+    # E3 branch check: (tau/tau_R)^p (front-owned region, tau_o = tau_R) against R61's cap at eta 0.7
+    tp7 = max(float(np.interp(0.7, eta, tau)) / tR, 0.0) ** K["p"]
+    cap7 = max(1 - 0.7 / max(c["R61"], 1.0), 0.0)
     return dict(a=a, vE=vE, vP=vP, vT=vT, res=(vE - vP - vT) / vE, um=um, tRw=tR / ut**2, yR=yR, Ws=Ws, ds=ds,
-                lod=lod, creq=creq, c=c, Ret=Ret, vEum=vE / um)
+                lod=lod, creq=creq, creq1=creq1, g0=g0, c=c, Ret=Ret, vEum=vE / um, tp7=tp7, cap7=cap7)
 
 
 def sm(a, w):
@@ -195,7 +202,7 @@ def kitsios(rows, beta3, beta5, w=0.15):
     return out
 
 
-CANDS = ("R61", "C1", "C2", "C3", "C4", "C5")
+CANDS = ("R61", "C1", "C2", "C3", "C4", "C5", "C4+C5", "C1+C4+C5")
 
 
 def show(s, label):
@@ -226,21 +233,38 @@ def main():
     ks = kitsios(rows, beta3, beta5)
     for case, s in ks.items():
         show(s, f"{case:6s} x={s['x']:6.1f}")
+    print(f"  (the code clips c_eff at 1: Kitsios beta39 R61 c_eff as marched would be"
+          f" {max(ks['beta39']['c']['R61'], 1.0):.3f}; delta99 lies in the rotational free stream there)")
     print("\nPart 5. Summary over the 25 scored Bobke stations")
     flat = [s for c in allst for s in allst[c]]
     for k, e in enumerate(ETAS):
         cr = np.array([s["creq"][k] for s in flat])
         print(f"  eta {e}: c_req min {cr.min():.3f} median {np.median(cr):.3f} max {cr.max():.3f};"
-              f" stations with c_req < 1 (no lambda_E >= 0 reaches them): {int(np.sum(cr < 1))}/25;"
+              f" stations with c_req < 1 (out of reach of lambda_E >= 0 IF fixed profiles, r_Z transfer, matched Re_tau): {int(np.sum(cr < 1))}/25;"
               f" c_req < {C_ZPG}: {int(np.sum(cr < C_ZPG))}/25")
+    d57 = [abs(s["creq"][0] - s["creq"][1]) for s in flat]
+    print(f"  |c_req(eta .5) - c_req(eta .7)| at one station: max {max(d57):.3f} (no single Y fits both where large)")
+    for f_l in (0.97, 1.03):
+        n5 = sum(1 for s in flat if s["g0"][0] * f_l / rZ_at(rows, s["Ret"], 0) > 1 - 0.5 / 1.0)
+        n7 = sum(1 for s in flat if s["g0"][1] * f_l / rZ_at(rows, s["Ret"], 1) > 1 - 0.7 / 1.0)
+        print(f"  l_LES scaled by {f_l:.2f}: stations with c_req < 1 at eta .5 {25 - n5}/25, at eta .7 {25 - n7}/25")
+    c1 = np.array([s["creq1"][0] for s in flat])
+    rz = [r for r in rows if abs(r["Reth"] - 2000) < 5][0]
+    cz = 0.5 / (1 - rz["r"][0] * (1 - 0.5 / C_ZPG))
+    print(f"  c_req with r = 1 (no ZPG normalisation), eta .5: APG {c1.min():.3f}-{c1.max():.3f};"
+          f" ZPG DNS at Re_theta 2001 {cz:.3f}. So c_req < 1 does not by itself place a front inside d99.")
+    tp = np.array([s["tp7"] for s in flat]); cp = np.array([s["cap7"] for s in flat])
+    print(f"  E3 branch check at eta 0.7: (tau/tau_R)^p {tp.min():.3f}-{tp.max():.3f} against R61 cap"
+          f" {cp.min():.3f}-{cp.max():.3f}; branch active at {int(np.sum(tp < cp))}/25 stations")
     print("  reading:  c_eff min  median  max | median (c_eff - c_req) @eta .5 .7 | stations |c_eff - c_req| <= 0.03 @.5")
     for kname in CANDS:
         ce = np.array([s["c"][kname] for s in flat])
         dd = [np.median(ce - np.array([s["creq"][k] for s in flat])) for k in range(2)]
         hit = int(np.sum(np.abs(ce - np.array([s["creq"][0] for s in flat])) <= 0.03))
         ex = np.median([(1 - 0.5 / s["c"][kname]) / (1 - 0.5 / s["creq"][0]) for s in flat])
-        print(f"  {kname:4s}      {ce.min():.3f}  {np.median(ce):.3f}  {ce.max():.3f} |  {dd[0]:+.3f} {dd[1]:+.3f}"
-              f"                     | {hit}/25 ; median l_reading/l_needed @eta .5 = {ex:.3f}")
+        print(f"  {kname:8s}  {ce.min():.3f}  {np.median(ce):.3f}  {ce.max():.3f} |  {dd[0]:+.3f} {dd[1]:+.3f}"
+              f"                     | {hit}/25 ; median l_reading/l_needed @eta .5 = {ex:.3f};"
+              f" min (c_eff - c_req) @eta .5 {np.min(ce - np.array([s['creq'][0] for s in flat])):+.3f}")
     vp = np.array([s["vP"] / s["vE"] for s in flat]); rs = np.array([s["res"] for s in flat])
     print(f"  v_P/v_E range {vp.min():+.3f} to {vp.max():+.3f}; E1 residual (v_E - v_P - v_T)/v_E {rs.min():+.3f} to"
           f" {rs.max():+.3f} (normal stresses, p(y), x-smoothing; E1 is exact only for the BL equations)")
@@ -289,7 +313,7 @@ def part6(rows, allst):
     for f in sorted((ROOT / "data/bl_dns").glob("vel_*_dns.prof")):
         q = _bl(f); eta = q.yp / q.Re_tau; tau = q.meta["dUdy"] - q.uv
         if abs(q.meta["Re_theta"] - 1000) < 20 or abs(q.meta["Re_theta"] - 2000) < 20:
-            print(f"  ZPG Re_tau {q.Re_tau:5.0f}: " + " ".join(f"{edge_eta(eta, tau, e):.3f}" for e in (0.02, 0.05, 0.1)))
+            print(f"  ZPG Re_tau {q.Re_tau:5.0f}: eps .02 .05 .10 " + " ".join(f"{edge_eta(eta, tau, e):.3f}" for e in (0.02, 0.05, 0.1)))
     for c in ("b1n", "b2n", "m13n", "m16n", "m18n"):
         d = np.load(ROOT / f"data/apg_bl_dns/bobke2017_{c}.npz"); nu = float(d["nu"][0]); xs = d["x"][d["idx"]]
         vals = []
