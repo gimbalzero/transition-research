@@ -145,7 +145,7 @@ Columns:
 | Kurth2023 | Kurth et al. (2023), GPPS paper on roughness skewness (PDF present in data/sources/; not cited in any text). details? | doi? | none yet (PDF only) | Drive |
 | Langelandsvik2008 | Langelandsvik, L. I., Kunkel, G. J. & Smits, A. J. (2008). J. Fluid Mech. 595, 323–339 (commercial steel pipe). details? | 10.1017/S0022112007009305 | wanted (data/rough_wall) | ? |
 | LaRue1974 | LaRue, J. C. & Libby, P. A. (1974). Phys. Fluids 17, 1956 (plane-wake intermittency; also 1976), via Pope (2000) fig. 5.40. details? | doi? | data/intermittency_free_shear (gamma_pw_larue_libby.csv); R75 | ? |
-| Launder1973 | Launder, B. E., Morse, A., Rodi, W. & Spalding, D. B. (1973; cited also as 1972). Prediction of free shear flows: a comparison of the performance of six turbulence models. Free Turbulent Shear Flows, Vol. 1, NASA SP-321 (NTRS 19730019433) | https://ntrs.nasa.gov/citations/19730019433 | D44; R78; derivations (D18) | ? |
+| Launder1973 | Launder, B. E., Morse, A., Rodi, W. & Spalding, D. B. (1973; cited also as 1972). Prediction of free shear flows: a comparison of the performance of six turbulence models. Free Turbulent Shear Flows, Vol. 1, NASA SP-321 (NTRS 19730019433) | https://ntrs.nasa.gov/citations/19730019433 | D44; R78; derivations (D18); prior_art (I6), pp. 361-372 read | ? |
 | Launder1975 | Launder, Reece & Rodi (1975), LRR-IP pressure-strain constants. details? | doi? | validation/turbmom_r68_phi.py | ? |
 | Launder1983 | Launder & Rodi (1983), wall-jet review (dy_1/2/dx = 0.073). details? | doi? | validation/turbmom_wall_jet.py | ? |
 | Lee2015 | Lee, M. & Moser, R. D. (2015). J. Fluid Mech. 774 (channel DNS up to Re_τ ≈ 5200). Files from Bachant mirror and archived UT Austin page. details? | 10.1017/jfm.2015.268 | data/wall_budget_dns/channel_lee_moser; D32, D33 | Drive (owner upload 2026-12-11; arXiv 1410.7809) |
@@ -210,7 +210,7 @@ Columns:
 | Pirozzoli2023 | Pirozzoli, S. (2023). Searching for the log law in open channel flow. J. Fluid Mech. 971, A15 | 10.1017/jfm.2023.616 ; https://newton.dma.uniroma1.it/open_channel/ | data/open_channel_dns; R51, R80; scorecard | ? |
 | Pirozzoli2024 | Pirozzoli, S. (2024). On the streamwise velocity variance in the near-wall region of turbulent flows. J. Fluid Mech. 989, A5 | 10.1017/jfm.2024.467 ; https://newton.dma.uniroma1.it/pipe/ | data/pipe_dns (Re_τ 500–12000); R20, R51, R67, R80; scorecard; D41 | ? |
 | Pirozzoli2025 | Pirozzoli, S. & Wei, T. (2025). On pressure fluctuations in the near-wall region of turbulent flows. J. Fluid Mech. 1010, A10 | 10.1017/jfm.2025.264 | data/pipe_dns (2024–2025 release); scorecard | ? |
-| Pope1978 | Pope, S. B. (1978). AIAA J. 16, 279–281 (vortex-stretching term in the ε equation). details? | 10.2514/3.7521 | D44; R78 (listing only); D18 | ? |
+| Pope1978 | Pope, S. B. (1978). An explanation of the turbulent round-jet/plane-jet anomaly. AIAA J. 16(3), 279–281 (vortex-stretching term in the ε equation; read in full 2026-12-11) | 10.2514/3.7521; https://tcg.mae.cornell.edu/pubs/Pope_AIAAJ_78.pdf (author copy) | D44; R78 (listing only); D18; prior_art (I6) | ? |
 | Pope2000 | Pope, S. B. (2000). Turbulent Flows (book); ch. 5 public figure set (pope.mae.cornell.edu). details? | doi? | data/intermittency_free_shear (figs. 5.40, 5.43); R18, R64, R75, R78; validation/turbmom_free_shear.py, turbmom_round_wake_budget.py | ? |
 | Porpora2026 | Porpora, G., Soldati, G., Palumbo, A., Di Mascio, A. & Pirozzoli, S. (2026). Curvature effects on wall pressure fluctuations in moderate-Reynolds-number channel flow. AIAA Journal, 1–18 | 10.2514/1.J067160 ; https://newton.dma.uniroma1.it/curved_channel/ | data/curved_channel_dns; R17, R30, R38, R46 | ? |
 | Pot1979 | Pot (1979). NLR TR-79063 (plane wake). details? | doi? | R47 | ? |
@@ -228,7 +228,7 @@ Columns:
 | Rogers1994 | Rogers, M. M. & Moser, R. D. (1994). Direct simulation of a self-similar turbulent mixing layer. Phys. Fluids 6(2), 903–923 (also AGARD SHL05) | 10.1063/1.868325 | data/mixing_layer_rogers_moser1994; data/free_shear_r85 (rogers_moser1994_shl05); R51, R61–R63, R66, R70–R72, R74, R78, R83, R85, R96, R97; heldout | Drive |
 | Rogers2002 | Rogers, M. M. (2002). J. Fluid Mech. 463 (only its appendix is open). details? | doi? | wanted (R79) | ? |
 | Rotta1951 | Rotta (1951), length-scale equation. details? | doi? | derivations | ? |
-| Rubel1985 | Rubel (1985), Pope's term in the radial jet. details? | doi? | D18 literature check; not obtained | ? |
+| Rubel1985 | Rubel, A. (1985). On the vortex stretching modification of the k-ε turbulence model: radial jets. AIAA J. 23(7), 1129–1130 | doi? | D18 literature check; prior_art (I6); not obtained | wanted |
 | Sadeghi2018 | Sadeghi, H., Oberlack, M. & Gauding, M. (2018). J. Fluid Mech. 854 (temporal plane jet). details? | doi? | wanted (R79) | ? |
 | Samie2018 | Samie et al. (2018). J. Fluid Mech. 851 (Melbourne, Re_τ 6000–20000). details? | doi? | wanted (R77) | ? |
 | Schlatter2009 | Schlatter et al. (2009). Bulletin APS 54:19, page 59. details? | doi? | cited in data/bl_dns and data/wall_budget_dns/zpg file headers | ? |
@@ -279,7 +279,7 @@ Columns:
 | Weygandt1993 | Weygandt & Mehta (1993), flat-plate wake experiment (as cited by Moser et al. 1998). details? | doi? | data/plane_wake_moser1998 README; R55 | ? |
 | Wilcox1988 | Wilcox (1988), k–ω model constants. details? | doi? | src/turbmom/komega.py | ? |
 | Wilcox2006 | Wilcox (2006), k–ω model (cross-diffusion, stress limiter, f_β). details? | doi? | D44; src/turbmom/sigma.py, komega.py; R62, R77, R78; rans2d_curv.KOmega2006; tools/unfinished/scorecard_sep_unfinished.py (unfinished) | ? |
-| Wilcox2008 | Wilcox, D. C. (2008). AIAA J. 46. details? | doi? | R78; D18; wanted | ? |
+| Wilcox2008 | Wilcox, D. C. (2008). Formulation of the k-ω turbulence model revisited. AIAA J. 46(11), 2823–2838 | doi:10.2514/1.36541 | R78; D18; prior_art (I6); wanted | ? |
 | Wolfshtein1969 | Wolfshtein (1969), one-equation k–L model. details? | doi? | derivations | ? |
 | Woodcock2015 | Woodcock & Marusic (2015). Phys. Fluids 27. details? | doi? | derivations | ? |
 | Wygnanski1969 | Wygnanski, I. & Fiedler, H. (1969). J. Fluid Mech. 38, 577 (round jet). details? | doi? | data/round_jet_hcg1994 README (S = 0.086); R72, R75, R78; wanted | ? |
@@ -436,3 +436,16 @@ Also in Drive (hyptran subfolder): Chou 2018, Duan 2018, Duan 2019, Hildebrand 2
 | Medina2025 | Medina M., J.A. et al. (2025). An improved one-dimensional turbulence model formulation for pipe and channel flows (venue unverified) | https://ignite.byu.edu/public/Medina_2025.pdf | prior art I8 (not read) | open (author copy) |
 | AshurstKerstein2005 | Ashurst, W.T., Kerstein, A.R. (2005). One-dimensional turbulence: variable-density formulation and application to mixing layers. Phys. Fluids 17, 025107 | 10.1063/1.1847413 | prior art I8 (not read) | wanted |
 | Schmidt2003 | Schmidt, R.C., Kerstein, A.R., Wunsch, S., Nilsen, V. (2003). Near-wall LES closure based on one-dimensional turbulence modeling. J. Comput. Phys. 186, 317-355 | DOI unverified | prior art I8 (not read) | wanted |
+| Bradshaw1973 | Bradshaw, P. (1973). Effects of streamline curvature on turbulent flow. AGARDograph 169 (DTIC AD0768316) | https://www.sto.nato.int/publications/AGARD/AGARD-AG-169/AGARD-AG-169.pdf | prior_art (I6); snippets only | wanted (STO 404, DTIC 403) |
+| Durbin1995CTR | Durbin, P. A. (1995). Turbulence modeling for separated flow. CTR Annual Research Briefs 1994, 97-104 | https://ntrs.nasa.gov/citations/19950016026 | prior_art (I6); read in full, eq. 4 | NTRS, open |
+| Shur2000 | Shur, M. L., Strelets, M. K., Travin, A. K. & Spalart, P. R. (2000). Turbulence modeling in rotating and curved channels: assessing the Spalart-Shur correction. AIAA J. 38(5), 784-792 | 10.2514/2.1058 | prior_art (I6); constants via TMR | wanted |
+| Smirnov2009 | Smirnov, P. E. & Menter, F. R. (2009). Sensitization of the SST turbulence model to rotation and curvature by applying the Spalart-Shur correction term. J. Turbomach. 131, 041010 | doi? | prior_art (I6); via TMR | wanted |
+| Hellsten1998 | Hellsten, A. (1998). Some improvements in Menter's k-omega SST turbulence model. AIAA Paper 98-2554 | doi? | prior_art (I6); via TMR | wanted |
+| Mani2004 | Mani, M., Ladd, J. A. & Bower, W. W. (2004). Rotation and curvature correction assessment for one- and two-equation turbulence models. J. Aircraft 41(2), 268-273 | doi? | prior_art (I6); via TMR | wanted |
+| Kato1993 | Kato, M. & Launder, B. E. (1993). The modelling of turbulent flow around stationary and vibrating square cylinders. 9th Symp. Turbulent Shear Flows, Kyoto, paper 10-4 | doi? | prior_art (I6); via TMR | wanted |
+| Lucarelli2018 | Lucarelli, A., Lugni, C., Falchi, M., Felli, M. & Brocchini, M. (2018). Extra strain rates in an unsteady spilling breaking wave. Sci. Rep. 8, 13926 | 10.1038/s41598-018-32307-3 | prior_art (I6); read in full | web (open) |
+| Coleman2009 | Coleman, G. N., Fedorov, D., Spalart, P. R. & Kim, J. (2009). A numerical study of laterally strained wall-bounded turbulence. J. Fluid Mech. 639, 443-478 | 10.1017/S0022112009991042 | prior_art (I6); abstract only | wanted |
+| Smits1979 | Smits, A. J., Eaton, J. A. & Bradshaw, P. (1979). The response of a turbulent boundary layer to lateral divergence. J. Fluid Mech. 94, 243-268 | doi? | prior_art (I6); not opened | wanted |
+| McGuirk1977 | McGuirk, J. & Rodi, W. (1977). The calculation of three-dimensional free jets. Symp. Turbulent Shear Flows, Penn State | doi? | prior_art (I6); via Pope 1978 eq. 7 | wanted |
+| Morse1977 | Morse, A. P. (1977). Axisymmetric turbulent shear flows with and without swirl. PhD thesis, Univ. London | doi? | prior_art (I6); via Pope 1978 eq. 8 | wanted |
+| Craft1996 | Craft, T. J., Launder, B. E. & Suga, K. (1996). Development and application of a cubic eddy-viscosity model of turbulence. Int. J. Heat Fluid Flow 17 (details unverified) | doi? | prior_art (I6); not opened | wanted |
