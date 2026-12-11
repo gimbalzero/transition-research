@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. It is unfinished research; cite the commit you used."
+title: "transition-research: a benchmark and a ledger of tested ideas for one rule of turbulent momentum transport"
+type: software
+authors:
+  - name: gimbalzero
+    website: "https://github.com/gimbalzero"
+repository-code: "https://github.com/gimbalzero/transition-research"
+date-released: 2026-12-11
+abstract: >-
+  A search for one rule, with one set of constants, for how turbulence carries mean momentum in wall flows, free
+  shear flows and separated flows, run as a series of frozen, audited tests. No such rule has been found: the best
+  single rule passes 45% of the project's benchmark and standard models pass 24-26%. The repository holds the
+  benchmark, the scoring tools, every result and derivation with its frozen prediction, and the judged negatives.
+  The work was carried out with AI research agents under the author's direction.
+keywords:
+  - turbulence
+  - momentum transport
+  - turbulence modelling
+  - benchmark

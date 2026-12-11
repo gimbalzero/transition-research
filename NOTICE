@@ -1,0 +1,19 @@
+transition-research
+Copyright 2026 gimbalzero (https://github.com/gimbalzero)
+
+Licensing of this repository
+
+1. Code (everything under src/, tools/, tests/, validation/*.py, the generator scripts in data/, and the workflow and
+   configuration files) is licensed under the Apache License, Version 2.0. See the file LICENSE.
+
+2. Text and figures written for this project (README.md, everything under reports/, the committed .log files, and
+   the project's own instruction, skill and agent files) are licensed under the Creative Commons Attribution 4.0
+   International licence. See the file LICENSE-CC-BY-4.0. To give credit, cite the repository as in CITATION.cff and
+   name the commit you used.
+
+3. Third-party data is NOT covered by either licence. The directories under data/ hold numbers taken from published
+   papers, public databases and reference codes. Each directory's README names its source; the rights and terms of
+   the original authors and publishers apply to that material. Only the conversions and scripts written for this
+   project fall under item 1.
+
+Parts of the code and text were produced with AI research agents under the copyright holder's direction.

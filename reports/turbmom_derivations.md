@@ -3227,7 +3227,437 @@ OK). Parts:
 No law test. Ledger rows #40–#44 added. N8 is closed for the forms examined. The next step derivation should start
 from #43 in the recovery region: a carried length (an inference to be tested), not an ownership rule.
 
-## D44 (2026-12-11). Result 61's free-shear rows: which exact statement and which term of the front construction carry the misses (round jet, mixing layers, wall-jet spreading), and can one β serve the passing and the failing rows? Status: NEGATIVE (scoped, diagnostic): no single β serves the rows under R61's statement or under any of the four readings of the front displacement examined, and no mean-flow group examined orders the required eddy viscosity. Broken: #55 (one β) and, as the cause, #58 (R61's free-shear length shape). #56 and #57 broken for the groups examined. Nothing frozen; no law test
+## D43 (2026-12-11). After reattachment on the step: can the recovery region be written as two layers, a wall-owned inner layer grown from reattachment under fluid whose length is inherited from the separated shear layer, and is the shear layer's own length set by its width or by a wall? Status: NEGATIVE (scoped, data only; revised after judge DERIVATION report 1: UNSOUND, wording; report 2: SOUND WITH LIMITS, seven text fixes applied; `reports/turbmom_ops/judge/D43_derivation.md`). By the declared rule the two-layer premise with an R61 wall-owned inner layer (#45) is CONTRARY at D&S α = 0 x/H 32 only, and that verdict is conditional on the flat-plate yardstick; x/H 6.5–20 are unresolved; an R61 inner layer thinner than 0.15 H is not excluded. Of the three edge laws examined on paper, none is free of a new constant and R61 on the scored rows. Shear-layer side: roof-owned and lip-owned forms (ω cut-off) give zero length, and so does the floor clip form at x/H 4–5.5; width scaling is mixed. Hump H-a (blind) is step-like. Nothing frozen
+
+Planner item `sep-step-law`, derivation stage, after D42 (negative, #43 broken in the recovery region). Check script
+`validation/turbmom_d43_recovery_layer.py` (log alongside). Data only: no solver is run anywhere in this entry.
+Ledger rows from #45 on. Constants are R61's (`principle.CONST`: κ 0.401, A 25.2, p 0.639, c_eff 1.118); D42's
+data tests used κ 0.41, which moves every l/(κy) by 2%.
+
+### 1. Question and literature
+
+D42 found, on Driver & Seegmiller (1985) α = 0, that at x/H 6.5–10 and y/H 0.15–0.3 the measured gradient mixing
+length is 1.4–4.3 κy, against 0.8 upstream, relaxing to 1.2–1.3 by x/H 20–32. A parent screen (RESTART, 14:50 UTC;
+scratch, not committed) found that a streamline relaxation of l with an eddy-turnover time does not order the excess
+and suggested a layer growing from the floor. D43 asks: (1) what a two-layer description requires from the
+equations; (2) whether the measured profiles show an inner-layer edge and how it grows; (3) the untested
+shear-layer side of D42: is the shear-layer length set by its width or by a wall; (4) the same on the hump, declared
+blind.
+
+Literature (searched 2026-12-11; abstracts and search summaries only, papers not read):
+- Bradshaw & Wong (1972, JFM 52, 113–135): the length scale falls sharply after reattachment (eddies split); slow
+  relaxation (abstract, as in D42).
+- Castro & Epik (1998, JFM 374, 91–116), boundary-layer development after a separated region: recovery is
+  extremely slow; the inner region responds to a slowly relaxing outer turbulent region, like a boundary layer under
+  free-stream turbulence (secondary abstract).
+- Le, Moin & Kim (1997, JFM 330, 349–374), DNS of a step: recovery-region velocity profiles fall below the log law;
+  the layer is not recovered at 20 H (search summary).
+- Internal-layer growth after a change of surface condition: Elliott (1958), Antonia & Luxton (1971/72): the edge
+  is read from a knee in U against ln y and grows roughly as fetch^0.8, with a constant fitted per flow (recalled,
+  not re-read). I found no published parameter-free law for the edge of an internal layer under a turbulent outer
+  flow.
+- Committed results: no result or derivation in this repository treats an internal layer (grep of results,
+  derivations and findings for "internal layer", "reattach"); D42 §8 names it as open.
+
+### 2. Governing equations
+
+- Steady 2-D incompressible RANS; floor y = 0 for x > 0 (H = 1), reattachment at x_r (C_f sign change,
+  6.26 ± 0.10).
+- Total shear stress τ = −⟨u′v′⟩ + ν ∂_yU. Integrating the x-momentum from the floor to y (D42 E4, exact as the
+  definition of C):
+  τ(x, y) = τ_w + y ∂_xP_w + C(x, y),  C = ∫₀^y [∂_x(U² + ⟨u′²⟩) + ∂_x(P − P_w)] dy′ + U V.
+- Mixing length l = √|⟨u′v′⟩| / |∂_yU| (gradient definition, the quantity R61 prescribes; ∂_xV omitted, as in D42).
+- R61 wall-owned length (D39 §3): l_w = κ y D min(th^p, ω), th = clip(1 + y ∂_xP_w/τ_w, 0, 1),
+  D = 1 − exp(−y⁺ √th / A), ω = 1 − y/(c_eff δ99) for a boundary layer. l_w ≤ κ y.
+- R61 front-owned (free-shear) length: κ d_f min(τ̂^p, ω_chord), d_f the distance to the near (virtual) front
+  (`unify._lam_sym`): it scales with the layer width.
+
+### 3. Exact consequences (no closure)
+
+E1. Split of the length ratio (algebra, wherever τ_w > 0):
+  l/(κ y) = Σ^{1/2} / Φ_m,  Σ = −⟨u′v′⟩/u_τ²,  Φ_m = κ y ∂_yU / u_τ.
+  In an equilibrium wall layer (τ = τ_w, the log law) Σ = Φ_m = 1. So any excess of l over κy is either imported
+  stress (Σ > 1) or a mean shear below the log-law shear (Φ_m < 1), and the data say which.
+E2. Inside any layer where l = l_w and the stress is carried (C ≪ τ_w), mean momentum gives
+  ∂_yU = √(τ_w + y ∂_xP_w)/(κ y D min(th^p, ω)). Where y⁺ ≫ A (so D → 1) and y ≪ δ (th, ω → 1), this is Σ → 1 and
+  Φ_m → 1 together; at the wall itself D → 0 and the limit does not apply (corrected after judge report 1).
+  An inner layer of R61 type therefore has three markers that must coincide below its edge: l/(κy) ≈ 1,
+  Σ ≈ τ_F/τ_w (τ_F = τ_w + y ∂_xP_w) and Φ_m ≈ 1.
+E3. In a log layer U = u_τ(x)(ln(y u_τ/ν)/κ + B), the convective part of C is O(y ∂_x(u_τ²) ln² y) (the leading
+  coefficient is 1/(2κ²); sympy check in Part E; the earlier "y²" was dimensionally wrong, corrected after judge report 1),
+  so C/τ_w → 0 as y → 0 at fixed x > x_r: an inner region in which the stress is carried always exists
+  asymptotically; its thickness is not fixed by the equations.
+E4. Reduction: a parallel flow has ∂_xτ_w ≡ 0, so no wall point has a streamwise sign change of τ_w. A boundary layer
+  that does not separate has τ_w > 0 everywhere. Any construction triggered only by a reattachment point (τ_w
+  changing sign from negative to positive along the wall) is absent on every parallel scored row and on every
+  attached boundary layer, and there reduces to R61 identically.
+
+### 4. Assumption tests (declared before computing; data only; each names its ledger row; none is evidence for a law)
+
+Uncertainty conventions: measurement spread = sampling (N = 10,000, a lower bound) plus estimator spread (E1
+central against E2 quadratic, and one-sided slopes where stated); LDV systematic error unpublished; C_f per-point
+dC_f/C_f from Table 3. No prediction uncertainty or numerical error enters a data test.
+
+**Test S-a (#45: an inner layer with wall-owned length exists below an edge δ_i(x) that grows from x_r).** D&S α = 0,
+stations x/H 6.5, 7, 8, 10, 12, 14, 16, 20, 32 (controls: x/H −2, −1 at d = y − 1). At every interior LDV height
+with d ≤ 1.5: R = l/(κ d) (E1 slope; D printed, ≈ 1 at y⁺ > 140), and, where C_f > 0 with dC_f/C_f < 0.3, Σ, Φ_m
+and Σ_F = −⟨u′v′⟩/τ_F, with u_τ = √(C_f/2) (C_f linearly interpolated in x; C_p slope by central differences of
+Table 2).
+- Wall-like bands (fixed now): R in [0.70, 1.15] (R61's l_w ≤ κy, plus 15% for the estimator; the upstream control
+  0.8 lies inside); Φ_m in 1 ± e and Σ_F in 1 ± e, e = 0.10 + dC_f/C_f (Φ_m uses e/2 for the C_f part).
+- Edges: δ_R, δ_Φ, δ_Σ = the highest LDV height up to which the marker is in band at every evaluable height from
+  the lowest (y/H 0.15); "unresolved" if the lowest evaluable height is out of band.
+- Outcomes: an inner layer is **resolved** at a station if δ_R exists and δ_Φ or δ_Σ exists at the same station;
+  **unresolved** if all lowest points are out of band (consistent with δ_i < 0.15 H, or with no inner layer);
+  **contrary to #45** if Σ_F and Φ_m are both in band at a height where R is above band (the stress is carried and
+  the shear is the log law, yet l is not κy is impossible by E1, so this would flag an inconsistency in the data
+  route), or if R is above band at every evaluable height y ≤ 0.6 H at a station where δ99-type growth from x_r
+  (reference below) puts δ_i ≥ 0.3 H.
+- Growth reference (not fitted; a calibrated flat-plate correlation, used only as a yardstick): δ_ref = 0.37 X
+  Re_X^{−1/5}, X = x − x_r, Re_X = U(y = 1) X Re_H. It gives the size an ordinary turbulent boundary layer started
+  at x_r would have.
+- Independent velocity check: the Pitot profiles at x/H −4 and 36 (step-side wall), Φ_m from local log-slopes with
+  C_f at x/H −3.956 and 35.994; U scaled by the Pitot U_e and C_f by U_ref (both U_e/U_ref conventions printed).
+
+**Test S-b (#40, #46: the separated shear layer, x/H 1–6, is set by its width, not by a wall).**
+- b1, R61's own wall factors on measured wall data (D42 left them unevaluated):
+  - floor: th_floor = clip(1 + y ∂_xP_w/τ_w, 0, 1); its zero y₀ = −τ_w/∂_xP_w when τ_w < 0 < ∂_xP_w; printed with
+    the −⟨u′v′⟩ half-peak band [y_lo, y_hi]. A floor-owned R61 length is 0 above y₀ (R61 code reading, clip) or
+    κ y D min(1, ω) (R52 absolute-value reading).
+  - upstream wall end (lip foot, the N8f/N8p/Ct owners of D42): th_up = clip(1 + d ∂_xP/τ_w) with τ_w from C_f at
+    x/H −0.804 and ∂_xP from C_p at x/H −0.5 and 0; its zero d₀ = τ_w/|∂_xP|; edge factor ω_up = 1 − d/(c_eff
+    δ99,up), δ99,up from the Pitot profile at x/H −4. Both th readings printed.
+  - roof: ω_roof = 1 − (9 − y)/(c_eff δ99,roof), δ99,roof from the opposite-wall Pitot profiles at x/H −4 and 36
+    (the larger, which favours the roof).
+  - face (x = 0, 0 < y < 1): no measured wall data: NOT TESTABLE, declared now.
+  - Outcome per wall: **fails** at a station if R61's factor gives l_w = 0 over the whole band while measured l > 0
+    (beyond sampling); **not tested** if l_w > 0 there (only a bound above l).
+- b2, width scaling: b_uv = width of the region where −⟨u′v′⟩ ≥ ½ of its peak (y/H < 3, linear interpolation;
+  independent of ∂_yU). Ratios l_pk/b_uv and band-median l/b_uv at x/H 1–6, against the canonical mixing layer:
+  Mehta (1991) r = 0.5, 0.6, 0.7 similarity profiles (8 stations each; same estimator in ζ units).
+  Outcome: **consistent with free-shear width scaling** if the step's x/H 1–5 values lie inside the Mehta range
+  widened by the step's E1/E2 spread, and their max/min over x/H 1–5 is ≤ 1.3; **contrary** if they lie outside by
+  more than that; otherwise mixed. The D42 wall ratios (y, d_lip, 9 − y) are reprinted with κ 0.401 for comparison.
+- b3, shape: q = l(y_hi)/l(y_lo) at the half-peak edges against the ratio each wall scale would give: y_hi/y_lo
+  (floor), d_lip ratio, (9 − y) ratio, and 1 (a symmetric free layer). Reported, not scored.
+
+**Test H (hump, held back; declared before `profiles_piv.csv` is opened).** Greenblatt et al. (2006), 2-D PIV,
+x/c 0.65, 0.66, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3; x_sep 0.665, x_reat 1.11 ± 0.003. Wall distance d = distance to the
+hump surface polyline (TMR grid wall row); hump height h = 0.128 c. PIV stress uncertainty ≤ 20% (source), i.e.
+≤ 10% in l, so the wall-like band widens to R in [0.63, 1.27].
+- H-a (#45), recovery stations x/c 1.2 and 1.3 (0.7 h and 1.5 h past reattachment): R(d), and Σ, Φ_m where C_f > 0
+  (oil-film C_f with its uncertainty, interpolated).
+  - **step-like** (the D42/S-a pattern carries to a pressure-induced separation): R above 1.27 at the lowest two
+    evaluable heights at both stations;
+  - **contrary**: R inside [0.63, 1.27] at the lowest two evaluable heights at both stations (a resolved wall-like
+    inner layer this close to reattachment);
+  - otherwise mixed; points with a non-positive slope or within 2 PIV spacings of the lowest point where the PIV
+    "does not reach the wall" are excluded and reported.
+- H-b (#40, #46), shear-layer stations x/c 0.8, 0.9, 1.0: b1 on the hump surface (th_floor from the hump C_f and
+  C_p, its zero d₀ against the band), and b2 (l_pk/b_uv against the same Mehta range and widening, plus the 10% PIV
+  allowance). Same outcome rules as S-b. x/c 1.1 (reattachment) and 0.65–0.66 (separation) are reported, not
+  scored.
+
+SEEN before this declaration: everything in D42 §7 (the α = 0 profiles in full, C_f, C_p, `profiles_alpha6.csv`
+not opened); in this session the α = 0 values of l, l/(κy), −⟨u′v′⟩ and U at y ≤ 2.4 for x/H 5–32 and −1 (a
+scratch printout), the C_f and C_p tables, the Pitot table header rows, the Mehta and hump README files and the
+header lines of `profiles_piv.csv` (no data rows). The hump C_f, C_p, grid and PIV data had not been opened.
+
+**Results (log `validation/turbmom_d43_recovery_layer.log`; verify_logs OK).** Revised after judge DERIVATION report
+1 (`reports/turbmom_ops/judge/D43_derivation.md`): the declared rules of dd76a88 are unchanged. Wording and scope are
+changed, not outcomes. Script changes after report 1: the declared H-a exclusion applied (after report 2 with an explicit tie rule), a
+second C_f normalisation (Σ, Φ_m, Σ_F and δ_Σ), a C_p sign flag, the clip-form control with its C_p spread, and Part
+A6. (The C_p slope by `np.gradient` dates from before 10f7760; it is not a change.)
+
+**Limitation on blindness (S-a).** The R band [0.70, 1.15] and the CONTRARY clause were fixed after R at these
+stations had been seen (SEEN, end of §4). The R part of S-a is a diagnostic on seen data, not a blind test.
+
+**C_f normalisation (unverified).** `raw/bakstp2.dat` Table 3 states no reference velocity. The CSV comment
+"referenced near x/H = −4" has no cited source, and the paper was not read. Every Σ and Φ_m below is therefore given
+twice:
+- on U_ref (the declared route);
+- on the local U_e (U_e/U_ref 0.94–0.95 downstream).
+R uses no C_f.
+
+S-a (#45), D&S α = 0, declared bands (R in [0.70, 1.15]; Φ_m and Σ_F in 1 ± e):
+
+| x/H | X = x − x_r | δ_ref (yardstick) | R (E1) at d 0.15 / 0.3 / 0.6 | Σ at d 0.15 (U_ref; U_e) | Φ_m at d 0.15 (U_ref; U_e) | edges δ_R / δ_Φ / δ_Σ | outcome (declared rule) |
+|---|---|---|---|---|---|---|---|
+| −2, −1 (controls) | | | 0.84–0.85 / 0.68–0.75 / – | 0.62–0.74 | 0.94–1.02 | 0.20–0.30 / 0.15–0.30 / – | resolved |
+| 6.5, 7 | 0.24, 0.74 | 0.02–0.04 | 3.15–4.37 / 1.41–1.57 / 0.58–0.62 | n/e (C_f ≈ 0) | n/e | unresolved | unresolved |
+| 8, 10, 12 | 1.7–5.7 | 0.08–0.20 | 2.25–3.55 / 1.68–1.99 / 0.66–0.85 | 1.65–6.49 | 0.57–0.72 | unresolved | unresolved |
+| 14, 16 | 7.7, 9.7 | 0.25, 0.30 | 1.78–2.08 / 1.60–1.74 / 0.96–1.01 | 1.01–1.09 | 0.48–0.59 | unresolved | unresolved |
+| 20 | 13.7 | 0.39 | 1.23 / 1.48 / 1.04 | 0.95; 1.07 | 0.80; 0.84 | unres / unres / 0.15 | not covered by the declared outcomes (δ_Σ resolved, δ_R not); listed as unresolved |
+| 32 | 25.7 | 0.65 | 1.29 / 1.38 / 1.27 | 0.92; 1.03 | 0.74; 0.78 | unres / unres / 0.20 | **CONTRARY** (conditional on the yardstick, below) |
+
+- **What x/H 32 shows.** R = 1.27–1.38 (E1) and 1.20–1.30 (E2) at every height d 0.15–0.6. The upstream controls
+  give 0.68–0.85 by the same route. This is one experiment, and the LDV systematic error is unpublished.
+- **The CONTRARY verdict is conditional.** The clause applies only where the flat-plate yardstick puts δ_i ≥ 0.3 H,
+  and §5.3(iii) and #47 find that yardstick 2–4× too thick. Without the yardstick, R above band at d ≥ 0.15 H shows
+  only that any R61 inner layer at x/H 20–32 is thinner than 0.15 H (y⁺ below about 175).
+- **x/H 20.** R(0.6) = 1.04 is in band, so the CONTRARY clause does not apply. The station is not covered by the
+  declared outcomes and is listed as unresolved.
+- **Near reattachment (x/H 8–12).** The excess of l over κy coincides with stress well above τ_w: Σ = 1.7–6.5 at
+  d = 0.15, and up to 13 higher up, as D42 A5 found with τ_F.
+- **Far downstream (x/H 20–32), lowest heights.**
+  - The stress at d 0.15–0.2 is close to the wall stress: Σ 0.92–1.05 on U_ref, 1.03–1.18 on U_e. Σ_F is 1.00–1.22
+    on U_ref (in band at the lowest one or two heights) and 1.13–1.41 on U_e (in band only at x/H 32, d 0.15).
+  - The mean shear is below the log-law shear: Φ_m 0.72–0.80 on U_ref, 0.77–0.84 on U_e. Both are out of band
+    (1 ± 0.135).
+  - Σ does not plateau: it rises through 1 with height (x/H 32: 0.92, 0.95, 1.10, 1.23, 1.42). Carried stress at
+    the lowest points therefore does not show that those points lie below an inner-layer edge; #45 requires carried
+    stress there, but carried stress does not imply it.
+- **Robustness of Φ_m at x/H 32 (d 0.15–0.3).** The judge's recomputation gives 0.71–0.76 across estimators and
+  0.68–0.74 for κ 0.384–0.41. The C_f uncertainty (7–8%) moves Φ_m by about 4%; U rounding and sampling add about 5%
+  on the slope. Bringing Φ_m to 1 needs C_f about 36–48% lower on U_ref (the LDV values), or 24–29% lower for the
+  Pitot medians. On the local-U_e normalisation the shortfall is smaller (Φ_m 0.78–0.80).
+- **Pitot profiles at x/H 36 (no stress data, no declared outcome rule, so unscored).** Φ_m by height on the centre
+  line, with '*' marking the declared band [0.86, 1.14]:
+
+  | y/H | 0.05 | 0.09 | 0.17 | 0.29 | 0.45 |
+  |---|---|---|---|---|---|
+  | C_f on U_ref, Pitot U_e (A) | 0.94* | 0.88* | 0.83 | 0.80 | 0.84 |
+  | C_f on U_ref, LDV U_e (B) | 0.97* | 0.91* | 0.86 | 0.83 | 0.87* |
+  | C_f on local U_e (C) | 1.02* | 0.96* | 0.91* | 0.88* | 0.92* |
+
+  - At z/H +2 the pattern is the same (A: 0.96* at 0.06, then 0.80–0.86; C: 0.87–1.04, all in band).
+  - At z/H −2 it is not: A gives 1.28, 0.72, 0.77, 0.83 at y/H 0.09, 0.17, 0.29, 0.44; C gives 1.39, 0.78, 0.84, 0.90*
+    (only the top point in band). Upstream, z/H −2 gives 0.81 at y/H 0.07 against 1.03 on the centre line, which shows
+    the single-point scatter of this route.
+  - On the centre line and at z/H +2, Φ_m rises toward the wall and the points at y/H 0.05–0.09 are in band under every
+    convention. On convention C those two spans are in band throughout. The z/H −2 span is out of band at
+    y/H 0.09–0.29 on both conventions.
+  - So on two of three spans the Pitot data are consistent with a wall-like layer thinner than about 0.1 H (and, on
+    convention C, with the log law). They are not in band near the wall on every span.
+  - They do not confirm the LDV deficit.
+  - Upstream (x/H −4) the route gives 1.03–1.10 at y/H 0.07–0.19 on the centre line (U_e/U_ref = 1 there, so the
+    normalisation question cannot be detected upstream).
+- **Data-route flag.** The first "contrary" clause of §4 (Σ_F and Φ_m both in band while R is above band) cannot
+  occur exactly by E1. It did not occur.
+- **Edges.** The carried-stress edge δ_Σ is unresolved (< 0.15 H) up to x/H 16. At x/H 20 and 32 it is 0.15 and
+  0.20 H with C_f on U_ref, but unresolved and 0.15 H with C_f on local U_e. The flat-plate yardstick gives 0.39–0.65 H
+  there. δ_Φ and δ_R are never resolved downstream. With C_f on U_e, x/H 20 has no resolved edge at all and is plainly
+  unresolved; the "not covered" label holds on U_ref only.
+
+S-b (#40, #46), separated shear layer, x/H 1–6:
+- **b1 rests on a closure assumption, #48.** The pressure-gradient factor is evaluated as th = clip(1 + d ∂_tP/τ_w,
+  0, 1), the forcing-set stress with C = 0.
+  - This is the form the marched R61 boundary-layer path uses (`src/turbmom/bl.py:91`, `tau_forcing`).
+  - The parallel path (`sigma.py:258`) uses |τ|/τ_w of the solved stress inside the owned region, which is the same
+    there because C ≡ 0.
+  - `unify.length` (unify.py:41) applies max(τ̂, 0) to whatever τ̂ it is given.
+  - **Control:** at x/H −1 (attached, strong favourable gradient, scored "resolved" wall-like by S-a) this th
+    vanishes beyond d₀ ≈ 0.15 H with the nominal slope, 0.25 H with the secant over x/H −2.5 to −0.5, and anywhere in
+    0.17–0.54 H within the C_p spread. The C_p change (−0.024 over 2 H) is within 0.009√2 by the entry's own ±0.5 H
+    criterion, so its magnitude is not established; the sign is, from the multi-point trend. The measured R is
+    0.75–0.85 and Σ 0.65–0.76 at d 0.15–0.3. At the weak end of the spread, th(0.15) ≈ 0.72 against Σ = 0.74. So the
+    clip form with the nominal C_p slope under-predicts this attached layer; beyond the C_p spread nothing is
+    established.
+- **lip foot (clip reading): WITHDRAWN as an ownership test** (conservatively), because of the control. The column is still printed and
+  marked withdrawn.
+- **lip foot (ω cut-off; absolute-value reading of th):** ω_up = 0 beyond c_eff δ99,up = 1.48 H (δ99,up = 1.33 H from
+  the x/H −4 Pitot profile), so l_w = 0 at x/H 2–6. x/H 1.5 is marginal (lip distance 1.500 H against 1.483 H, a
+  1.1% margin, with δ99 taken at x/H −4 rather than at the lip) and is not counted. This stands only as "a factor that vanishes beyond c_eff δ99
+  gives zero length beyond it".
+- **roof:** ω_roof = 0 below y = 6.99 (δ99,roof 1.80 H). The band lies at y < 1.1, so l_w = 0 at every station.
+- **floor (clip form, #48):**
+  - Where τ_w < 0 < ∂_xP, th vanishes above y₀, below the band. This holds at x/H 4, 5, 5.5 (∂_xP ≈ +0.03–0.04; at 5
+    and 5.5 y_lo is an upper bound and the conclusion stands).
+  - At x/H 2.5 and 3 the C_p change is within the stated ±0.009, so the sign of ∂_xP is not established
+    ("FAIL(Cp?)", not counted).
+  - The sign of C_f is uncertain at x/H 1, 1.5 and 6. At x/H 2, ∂_xP < 0, not tested.
+  - In the absolute-value reading the floor is not tested anywhere.
+- **face:** not testable (declared).
+- **Net b1:** roof-owned forms (x/H 1–6) and lip-owned forms with the ω cut-off (x/H 2–6; 1.5 marginal) give zero
+  length in the shear layer, where the measured length is 0.04–0.14 H. So does the floor clip form at x/H 4–5.5. The
+  floor result inherits #48, whose clip form under-predicts the attached control with the nominal C_p slope.
+- **b2, width:** l_pk/b_uv is 0.147, 0.131, 0.113, 0.112, 0.131, 0.160 at x/H 1–4, all inside the widened Mehta range
+  0.099–0.161 (Mehta r = 0.5–0.7: 0.106–0.150, median 0.131). At x/H 5 it is 0.182, an upper bound because b is a
+  lower bound there.
+  - Over x/H 1–5: 6/7 inside, max/min ×1.64, so the declared outcome is **mixed**.
+  - x/H 5.5–6 (not scored): 0.19–0.22, upper bounds.
+  - Wall ratios over x/H 1–5: l_pk/(κy) ×9.4, lip ×1.60, roof ×2.9.
+- **b3, shape (reported, not scored):** l(y_hi)/l(y_lo) = 0.53–0.87 at x/H 1–6, falling toward the low-speed side.
+  The ratios the wall scales would give are y_hi/y_lo = 1.3–5.8 (floor) and 0.92–0.99 (lip and roof). The length is
+  largest on the high-speed side of the band, so the layer is not symmetric either.
+
+H (hump; H-a declared before the PIV profiles were opened; **H-b is not blind**, see §7):
+- **H-a (#45), x/c 1.2 and 1.3** (0.7 h and 1.5 h past reattachment; lowest PIV d = 0.0034 c, y⁺ 68–88):
+  - The declared exclusion is now applied: points within 2 PIV spacings of the lowest point are dropped. "Within" is
+    read as inclusive, with a 0.1% tolerance on the spacing, because d 0.0082 sits exactly two spacings above the lowest
+    point at printed precision (a floating-point tie on a `<=` test). So both d 0.0057 and 0.0082 are dropped
+    (rule fixed after report 2, outcome-neutral).
+  - Lowest two valid points: R = 4.81, 4.44 (x/c 1.2) and 3.74, 3.77 (x/c 1.3), as in the log, so the declared
+    outcome is **step-like**. If only d 0.0057 were dropped, the pairs would be 4.33, 4.81 and 3.11, 3.74, also
+    step-like. Without the exclusion (labelled sensitivity) it is step-like too.
+  - Over d/h 0.05–0.29, R = 1.5–4.8 and Σ = 3.3–46: stress well above τ_w.
+  - These stations are the analogue of D&S x/H 7–8 (imported stress), **not** of the far-recovery stations, so the
+    hump does not bear on the x/H 32 finding.
+  - R falls toward the wall at the lowest points (4.81 → 3.27 at 1.2; 3.74 → 2.42 at 1.3), so a thin wall-like layer
+    below the PIV resolution is not excluded.
+- **H-b (#40, #46), x/c 0.8, 0.9, 1.0:**
+  - b1 floor clip form (#48): τ_w < 0 < ∂_xP at 0.9 and 1.0, with d₀ = 0.0019 and 0.0006 c below the band (0.026–0.106
+    c), so the length is zero. At 0.8, ∂_xP < 0, not tested.
+  - b2: l_pk/b = 0.133, 0.126, 0.181 against the widened range 0.094–0.170: 2/3 inside, ×1.44, **mixed**.
+  - b3: q = 0.60–0.84, the same sign as on the step.
+
+### 5. Derivation: what a two-layer description requires, and what the data leave
+
+5.1 **Exact content (E1–E3).** In the recovery region τ = τ_w + y ∂_xP_w + C. The two-layer premises are:
+- inner: l = l_w for y < δ_i(x), with the stress carried (C ≪ τ_w);
+- outer: l = l_inh(x, y) above δ_i;
+- edge: δ_i(x_r) = 0, growing downstream.
+
+E2 makes the inner premise testable without a constant. For y⁺ ≫ A and y ≪ δ below δ_i, Σ → τ_F/τ_w, Φ_m → 1 and
+l/(κy) → 1 must hold together.
+
+5.2 **What the data say about the inner premise.**
+- No height y ≥ 0.15 H with wall-like R is resolved anywhere from x/H 6.5 to 32.
+- At x/H 32 R is 1.2–1.4 at 0.15–0.6 H, so by the declared rule (conditional on the yardstick) #45 is CONTRARY there.
+- What the data cannot exclude is an R61 inner layer thinner than 0.15 H, i.e. y⁺ below about 175.
+- The Pitot profile at x/H 36 is consistent with that: Φ_m is in band at y/H 0.05–0.09.
+- At x/H 20–32 the lowest LDV points carry nearly the wall stress (Σ 0.92–1.18), while Φ_m is 0.72–0.84, depending
+  on the C_f normalisation. If those points were inside an R61 layer, E2 would require Φ_m ≈ 1. Since Σ has no plateau, the
+  data do not establish that they are inside the inner layer.
+- Nearer reattachment (x/H 6.5–16) the excess coincides with stress well above τ_w (Σ up to 13).
+- In short, #45 is contrary at x/H 32 under the yardstick-gated rule, and not excluded for δ_i < 0.15 H.
+
+5.3 **Three edge laws examined on paper.**
+- (i) Continuity of l (κ δ_i = l_inh(δ_i), wall branch below). This implies l ≤ κy below δ_i. The measured R crosses
+  1 at y/H 0.4–0.6 for x/H 6.5–14, and between 0.6 and 0.8 at x/H 16 (R = 1.01 at 0.6), and is above 1 at every resolved height below that, so (i) is contradicted for
+  δ_i ≥ 0.15 H. A δ_i below 0.15 H is not excluded.
+- (ii) Carried-stress edge (τ_M ≤ τ_F, D42's R42′; parameter-free in its zero-threshold form).
+  - It acts on scored APG stations (D42 C3: Bobke x = 2100–2300, not re-checked here), so it is not R61 there: a
+    named new choice.
+  - The data place this edge at 0.15–0.20 H at x/H 20–32 with C_f on U_ref (unresolved and 0.15 H with C_f on local
+    U_e), and below 0.15 H before that.
+- (iii) Kinematic growth (dδ_i/dx = c u_τ/U(δ_i), or a boundary layer started at x_r). This needs a constant.
+  - The flat-plate 0.37 is calibrated.
+  - R61's front construction presumes a turbulent/non-turbulent interface that an internal layer under turbulent
+    fluid lacks.
+  - The yardstick is 2–4× thicker than δ_Σ on U_ref (and more on U_e).
+- Answer to task item 1: **of the three edge laws examined, none is both free of a new constant and R61 on the scored
+  rows.** The only parameter-free one, (ii), changes R61 on scored APG stations. Laws not examined are not ruled
+  out.
+
+5.4 **The shear-layer side.**
+- Roof-owned forms (x/H 1–6) and lip-owned forms (x/H 2–6; 1.5 marginal) give the shear layer zero wall length: their ω factor vanishes beyond c_eff δ99 of the
+  owning wall's layer. The floor clip form gives zero at x/H 4–5.5 (and on the hump at x/c 0.9–1.0). Measured lengths
+  there are 0.04–0.14 H.
+- That closes the side D42 left NOT TESTED for these forms, subject to #48 for the floor (whose clip form
+  with the nominal C_p slope under-predicts the attached control; not established beyond the C_p spread).
+- The lip foot under the clip form is withdrawn. The face reading and the floor in the absolute-value reading remain
+  untested.
+- The free-shear side is not contradicted (l_pk/b_uv is in the canonical range at x/H 1–4) and not confirmed by the
+  declared rule (mixed on the step and on the hump).
+
+5.5 **Reduction check (task item 3).**
+- E1–E3 are identities or asymptotics, and no rule is proposed.
+- Any construction triggered only by a reattachment point is absent on every parallel scored row and every attached
+  boundary layer (E4), and is R61 there.
+- Named new choices a later law would add:
+  - (a) the carried-stress edge, which acts on scored APG stations;
+  - (b) a length above κy in the far recovery, which needs its own decay law; a decay law is a constant unless derived;
+  - (c) any rule giving the shear layer to the face, or to the floor in the absolute-value reading;
+  - (d) a th that stays larger in the attached favourable-gradient layer at x/H −1 than the clip form with the nominal
+    C_p slope (#48; not established beyond the C_p spread). That would change R61's forcing-set factor, whose
+    favourable branch no scored R61 row exercises (D39 check F).
+
+### 6. Prediction
+
+None for a law. Nothing is frozen, and no solver run is reserved.
+
+**Data expectation for α = 6 (an assumption check of #45 at a second pressure gradient, not a law test).** The
+estimator is fixed after judge report 1. α = 6 data are still unread: `profiles_alpha6.csv` and the α = 6 C_f and
+Pitot rows have not been opened.
+- **Points:** α = 6 (x_r/H 8.30), x/H 20 and 32 (X = 11.7 and 23.7), at the LDV heights nearest d = 0.15, 0.2, 0.3,
+  0.4.
+- **Estimator (unambiguous):** R_lo = √|u′v′| / (κ d max(s_below, s_above)), where the s are the one-sided slopes to
+  the adjacent LDV points. This takes the steeper slope, so R_lo is the lower R.
+  - R_log is the same estimator applied to an exact log layer U = A ln y on the same three heights. On the α = 0 grid
+    it is 0.82, 0.87, 0.82, 0.87 at d 0.15, 0.2, 0.3, 0.4.
+  - The scored quantity is R_rel = R_lo/R_log. An exact log layer with l = κy scores R_rel = 1.00 at every height.
+- **Changes after report 1, made with the α = 0 values known (a limitation, not a breach: α = 6 data remain
+  unopened).** The 10f7760 version scored raw R with "contrary" at R ≤ 1.0 and excluded points whose two one-sided
+  slopes differ by more than a factor 3. This version normalises by R_log, moves "contrary" to R_rel ≤ 1.05 (so
+  "consistent" at R_rel ≥ 1.15 corresponds to raw R_lo ≥ 0.94–1.00), and drops the factor-3 exclusion. These were set
+  after the α = 0 values under the estimator (below) had been computed. Under the earlier lower-R reading α = 0 passed
+  only barely (R_lo 0.99 at x/H 20, d 0.15).
+- **Per-station outcome:**
+  - consistent: R_rel ≥ 1.15 at ≥ 3 of the 4 heights;
+  - contrary: R_rel ≤ 1.05 at ≥ 3 of the 4;
+  - otherwise mixed;
+  - excluded: points where either one-sided slope is ≤ 0.
+- **Overall outcome: "consistent" needs both stations consistent; "contrary" needs both contrary; anything else is no
+  conclusion.**
+- **α = 0 under this estimator (Part A6):** R_rel 1.20, 1.46, 1.64, 1.61 at x/H 20 and 1.37, 1.34, 1.43, 1.52 at x/H
+  32, both consistent.
+- **Normaliser bias under an adverse gradient.** R_log is exact only for U = A ln y. A half-power profile with
+  l = κy exactly, the strong-APG limit of an R61 layer, scores R_rel = 1.10, 1.07, 1.10, 1.07 at d 0.15–0.4 (Part A6).
+  That is "mixed", 5% from "consistent". So a wall-owned layer in a strong adverse gradient may be unable to score
+  "contrary", and a "consistent" outcome does not bear on #45.
+- **Confound: pressure gradient.** α = 6 has an adverse gradient through the recovery. D38 (#14, #16) found
+  APG-lengthened wall-region lengths above R61's. So a consistent outcome cannot separate the recovery excess from
+  APG lengthening, or from the normaliser bias above. It would say only that a length above κy at 0.15–0.4 H is not
+  α = 0-specific; it does not bear on #45.
+  - A contrary outcome at both stations would say the α = 0 excess does not carry to α = 6, and the ledger would be
+    amended.
+  - Anything else gives no conclusion.
+- **Uncertainties:**
+  - prediction uncertainty: not quantified (no law; the α = 0 values above are a reference, not a band);
+  - measurement spread: sampling 1–2%, U rounding about 5% on a slope, plus the unpublished LDV systematic error;
+  - numerical error: none.
+
+### 7. SEEN
+
+- **Before the declaration (dd76a88):** as listed at the end of §4.
+- **Missing from that list (added after judge report 1):**
+  - `validation/turbmom_step_profile_targets.log` section C (commit d51d0b6; SEEN through D42 §7) prints, per hump
+    station x/c 0.65–1.3, the peak −uv, its height, ΔU and δ_ω. The peak length is roughly derivable from these, so
+    **H-b is not blind.**
+  - H-a near-wall R had not been printed anywhere before.
+- **After the declaration and before the script ran:** one PIV row was printed by accident (x/c 0.65, a separation
+  station, not scored). The repository cannot show the order of events; the script and log were committed 4 minutes
+  after the declaration.
+- **Read by the script:** the hump C_f, C_p, grid wall row and PIV column header, and Mehta C01–C03 (Result 83 used
+  them before).
+- **Not opened:** the α = 6 files. `cp_table2.csv` interleaves α = 6 rows with α = 0: its first rows (x/H −8.5, −6.5,
+  all angles) were printed by a `head` in this session; no α = 6 C_p value enters R_rel.
+
+### 8. Unresolved
+
+- Whether the far-recovery excess (R 1.2–1.4 at 0.15–0.6 H at x/H 32) sits above a thin wall-like layer below
+  0.15 H. The Pitot points at y/H 0.05–0.09 are in band, which allows that. Resolving it needs near-wall stress data,
+  for example the Le, Moin & Kim (1997) DNS profiles (registered, not committed).
+- The C_f reference velocity. The ERCOFTAC C.30 description or the AIAA paper would settle it. It moves Φ_m by about
+  6% and decides whether the Pitot profile is in band.
+- What sets the excess if it is real. One candidate is large outer eddies left by the shear layer acting on the wall
+  layer as free-stream turbulence does (Castro & Epik's analogy).
+- The edge nearer reattachment (below the lowest LDV point); the face reading of shear-layer ownership; #48 in
+  strong favourable gradients.
+- Whether the rise of l_pk/b_uv toward reattachment is the floor clipping b or a real change.
+
+### 9. Check script
+
+`validation/turbmom_d43_recovery_layer.py` (data only, about 2 s; verify_logs OK). Parts:
+- E: sympy checks of E1, E2 and E3;
+- S-a: markers, edges, outcomes, both C_f normalisations, and the Pitot profiles by height with band flags;
+- S-b: b1 with the clip-form control and the C_p sign flag, b2, b3;
+- H: H-a with the declared exclusion, and H-b;
+- A6: the α = 6 estimator and its log-layer score.
+
+### 10. After the test
+
+- #45 (new): CONTRARY at D&S x/H 32 under the yardstick-gated declared rule; x/H 6.5–20 unresolved; not excluded for
+  δ_i < 0.15 H; hump H-a step-like (near reattachment only).
+- #46 (new): width scaling mixed.
+- #47 (new): flat-plate growth of the edge not supported.
+- #48 (new): the clip form of th (C = 0) with the nominal C_p slope under-predicts the attached x/H −1 control; not
+  established beyond the C_p spread (d₀ 0.17–0.54 H).
+- #40 and #43 amended.
+- A next step derivation, if any, first needs near-wall recovery data (§8) before an edge or length law.
+
+## D44 (2026-12-11). Result 61's free-shear rows: which exact statement and which term of the front construction carry the misses (round jet, mixing layers, wall-jet spreading), and can one β serve the passing and the failing rows? Status: NEGATIVE (scoped, diagnostic; revised after judge DERIVATION report 1: UNSOUND as written, core negative survives; `reports/turbmom_ops/judge/D44_derivation.md`): under R61's statement no single β puts the seven rows in their bands on any grid run, decided by wall-jet S and mixing layer r = 0 with 16–21% band margin; the same holds for the four readings of the front displacement in T3. Broken: #55 (one β); #57 for the four forms tested. #56: FAIL robust only for the tied groups (G4, G5) on Y_W; G1–G3 not distinguishable from a pass. #58 strained (post hoc correlation), not shown to be the cause. Nothing frozen; no law test
 
 Derivation only. No solver is run on a proposed law. The diagnostics below are assumption tests; each names its
 ledger row (rows 55–58, new) and none counts as evidence for a law. Base: `9300160` (branch
@@ -3313,12 +3743,14 @@ At the fixed point Y = β Π √Φ(Y), so, holding Π,
 
 The loop gain is φ/2. As φ → 2 the sensitivity diverges, and for φ > 2 no finite self-consistent front exists
 (runaway). So R61's free-shear rates are the fixed points of a feedback whose gain is a property of each row's
-shape. A measured g = d ln S/d ln β gives the loop gain φ/2 = g/(2 + g). (Π varies with the shape too; the identity
-is exact only at fixed Π, and the oracle measures the total.)
+shape. At fixed Π a sensitivity g = d ln S/d ln β implies φ/2 = g/(2 + g). Π varies with the shape, so on the
+oracle this is an inference, not a measurement; the groups script prints the direct φ/2 and the Π drift (section 6b).
+E3 is exact only for the similarity rows; the wall jet has no exact similarity (E1).
 
-**E4. What β cannot do.** β enters only through Y_v. It scales the length near the front, d_o = Y_v − y, and leaves
-the zero of l on the axis (τ̂ → 0) and the zero at Y_v in place. It cannot correct a profile-shape error
-(R61's held-out a1–a3: compact profile, cusp on the axis); it can only move the integral rate.
+**E4. Where β enters.** Exact: β enters only through Y_v (`src/turbmom/unify.py:186, 256`), i.e. through
+d_o = Y_v − y; the zero of l on the axis (τ̂ → 0) and the zero at Y_v stay zeros. Not exact (qualitative, moved out of
+the exact list by the judge): that β "only rescales" the profile. The scan shows shape quantities moving with c
+(x01 1.37 → 1.54, l(1)/y½ 0.17 → 0.29 in the plane jet; the wake's Y_h ratio 0.92 → 1.03).
 
 ### 4. Closure assumptions (new ledger rows 55–58)
 
@@ -3383,41 +3815,63 @@ Wall jet: outer 1801/3601 differ by 0.6–2.3% in S, 1.5% in the c-bound. The ML
 
 - The seven intervals do not intersect on any of the 128 grid combinations. The plane jet binds above (1.039) and
   the wall jet below (1.719).
-- Without the wall jet, the plane jet's upper bound (1.039) still lies below every converged mixing-layer bound
-  (1.053 / 1.059 / 1.140 at n 9601, 1.075–1.161 Richardson). It overlaps only at n 4801 (r = 0.6, 0.9), the
-  unconverged grid that made R61's harness rows look in range (lesson 8).
-- The round jet alone is compatible with the passing rows on [1.006, 1.039]. Its miss is a calibration-sized miss
-  (0.6% in β), unlike the others.
-- **The wall jet cannot pass both of its rows with any β.** As c rises, S climbs slowly (g 0.45 → 0.35), while
+- The 128 combinations are 4 × 4 × 4 mixing-layer grids × 2 wall-jet grids; the similarity rows enter on g1 only (g2
+  was run at c = 1 and 1.1, within 0.11%, no g2 interval). The count is decided by the wall jet alone.
+- Without the wall jet the intersection is still empty on every grid, because mixing layer r = 0 never needs less than
+  c = 1.068 (n 2401). The plane jet's upper bound (1.039) overlaps r = 0.6 and 0.9 at n 4801 (1.036, 1.031) and n 2401
+  (0.986, 0.979), the unconverged grids (lesson 8), not at n 9601 or Richardson. r = 0.6 and 0.9 miss by only 3–4% in
+  S at n 9601, less than one grid level; they are not individually distinguishable and rest on the monotone grid trend.
+- Band margins (judge's computation): an intersection without the wall jet would need the mixing-layer r = 0 lower edge
+  to fall from 0.060 to 0.050 (n 9601, −16%) or 0.048 (Richardson, −21%), or the plane-jet upper edge to rise to
+  0.124–0.127 (+13–15%); with the wall jet, its lower edge would have to fall from 0.073 to 0.061 (−17%). These exceed
+  the grid error (4–5% per mixing-layer level, in the failing direction; about 1% for the wall jet).
+- The round jet alone is compatible with the passing rows on [1.006, 1.039], but its bound is inside the numerical
+  spread: 7 of 8 scan points did not meet the stop test, the reported S is the last iterate (at c = 1 the cycle
+  minimum, 0.08554 in [0.08554, 0.08664]; the committed reference is 0.08589 ± 0.00016), so c ≥ 1.006 is not
+  distinguishable from c ≥ 1.
+- Unmet stop tests also at plane jet c = 0.85, 1.05 and 1.10 and wake c = 0.85 and 1.00 (S settled to the printed spread).
+- **Within the scan c 1–1.75, no c passes both wall-jet rows.** As c rises S climbs slowly (g 0.45 → 0.35) while
   y_m/y½ falls: 0.146 (c = 1), 0.134 (1.30), 0.129 (1.50), 0.124 (1.75). It leaves its band (0.13–0.17) at
-  c ≈ 1.46 (interpolated, outer 3601), well before S enters its band (c ≥ 1.72). This is a contradiction within one
-  flow, independent of the other rows. λ_E never reached the W/2 guard.
-- The mixing layers run away at c = 2 (n 4801, r = 0.6: S 0.77, no convergence in 4×10⁵ steps), as E3 predicts for
-  loop gain → 1. In the scan the loop gain rises with c (0.49 → 0.58 at c 1.2–1.3), so the band 0.06–0.11 is
-  crossed within c 1.05–1.30.
+  c ≈ 1.46 (interpolated), before S enters its band (c ≥ 1.72, at the last scan point, by 0.6%). y_m/y½ is on one
+  grid (outer 3601) and one step only; its margin at c 1.72 is about 4%. λ_E never reached the W/2 guard.
 
-**E3 confirmed, and what it means.** The loop gain differs by row: 0.18 (wall jet), 0.30 (round jet), 0.37 (plane
-jet), 0.45–0.49 (wake, mixing layers). The same Δβ therefore moves the rates by different factors (g 0.45 to 1.91), and
-β cannot shift every row by its own required ratio. The mixing layers sit closest to runaway. That their grid
-dependence is the same feedback amplifying a small discretisation change in the front is a plausible reading, not
-shown here.
+**E3 on the scan.** g differs by row (0.45 wall jet, one-sided; 0.84 round jet; 1.15 plane jet; 1.65–1.91 wake and
+mixing layers): the same Δβ moves the rates by different factors, so β cannot shift every row by its own required
+ratio. The loop gain is not measured: g/(2 + g) assumes fixed Π. The direct φ/2 = ½ d ln S/d ln(λ_E/W) on the same
+points is 0.35 (plane jet), 0.29 (round jet), 0.41 (wake), 0.39–0.45 (mixing layers), 0.175 (wall jet, not exact), and
+Π drifts by d ln Π/d ln β = +0.04 to +0.31, so φ/(1 − φ/2) underpredicts g by 4–24%. Whether the mixing layers' grid
+dependence is this feedback amplifying a front discretisation error is not shown.
 
-**T2 (#56): FAIL for every group examined** (data only, intervals = band measurement spread). Required
+**T2 (#56): restated by group after the judge.** As run (intervals = band measurement spread only, at fixed shape;
+no uncertainty for the assumed Gaussian/erf shapes, the fitted tails or the derivative at y½): Required
 Y_h = ν_t(y½)/(u_m y½): plane jet 0.200–0.210, round jet 0.205–0.223, mixing layers 0.189–0.274, wall jet 0.166–0.196
 (EKP stations), **plane wake 0.246–0.326**. With R61's W in place of y½: plane jet 0.062–0.065, round jet 0.075–0.082,
 mixing layers 0.052–0.076, wall jet 0.059–0.087, wake 0.096–0.126. No monotone selection exists through the rows
 ordered by G1 = v_E/u_m, G2 = v_E/U_s, G3 = u_m/U_s, G4 = Pope's stretching ratio (6 planar rows tie at 0 and do not
 share a value) or G5 = d ln Q/d ln x (the tied rows do not overlap). One constant Y also fails, for both W choices. The
-wake is the outlier: at its lowest measured S (0.060, unforced DNS) it needs 1.17× the jets' Y_h. Post hoc
-observation, not a test: without the wake and the wall jet, the plane jet, round jet and the three erf mixing layers
+wake is the outlier: at its lowest measured S (0.060, unforced DNS) it needs 1.17× the jets' Y_h.
+Robustness (judge, on the committed json): widening every interval by ±3% gives PASS for G1, G2, G3 on Y_h (G3 at
+±2%), ±8% gives PASS on Y_W too; dropping the wall jet alone gives PASS for G1–G3 on Y_h (its top station 0.196 against
+the round jet's 0.205, while its stations span 18%). The G1 Y_W failure depends on the plane-jet 1% front (3.23 y½),
+extrapolated from a tail fit beyond the tabulated 2.5 y½. Only G4 and G5 on Y_W survive ±15%. So the FAIL is supported
+for G4 and G5 on Y_W only; G1–G3 are not distinguishable from a pass. Two limits of the criterion: only monotone
+dependence was tested (with distinct G values any seven points are a function, so only the tied G4, G5 test #56 as
+worded), and G was taken as a point (band mean) although it varies with S. T2's script ran once before its
+declaration was committed, so T2 is a post hoc data observation. Post hoc observation, not a test: without the wake and the wall jet, the plane jet, round jet and the three erf mixing layers
 share Y_h 0.205–0.210.
 
 **T3 (#57): FAIL.** β_G = (λ_E/W)_req/G on the oracle solution, intersection over the seven rows (primary grids):
 G1 = v_E/u_m (R61) [0.672, 0.406]; G2 = v_E/U_s [6.13, 2.09]; G3 = u_m/U_s [2.08, 0.86]; G = 1 [0.223, 0.127]. All
-are empty. The wall jet binds below in every reading, and the plane jet or the wake binds above.
+are empty. Two undeclared choices: the mixing layers use the high-speed front only (under G3 and G = 1 the two
+fronts would share λ/W, but the oracle solution has 0.085 against 0.158 at r = 0, so it is not a solution of those
+rules); the wake's G2 interval is inverted ([2.094, 2.086]) because β_G is not monotone in c, so the endpoint method
+fails there. Emptiness does not depend on either: under G2 the plane jet [2.53, 2.63] and round jet [3.21, 3.54] are
+disjoint, under G3 and G = 1 the plane jet and the wake are disjoint. #57's table names six groups; T3 tests four
+(v_E/u_m, v_E/U_s, u_m/U_s, 1); Pope's ratio and d ln Q/d ln x were tested only in T2.
 
-**Term by term at matched S** (R61's oracle solution at the band's lower edge against the committed shape at the
-same S; `turbmom_d44_groups.log`):
+**Term by term at matched S: an undeclared, post hoc correlation over five flows** (R61's oracle solution at the
+band's lower edge against the committed shape at the same S; `turbmom_d44_groups.log`; not declared at 0f23843, the
+dividing line chosen after the fact, nothing intervenes on the shape, the data side carries no uncertainty):
 
 | Row | W/y½ | v_E/U_s | u_m/U_s | v_E/u_m | Y_h (∝ 1/shear at y½) |
 |---|---|---|---|---|---|
@@ -3428,34 +3882,34 @@ same S; `turbmom_d44_groups.log`):
 | wall jet | 0.77 | 1.00 | 0.83 | 1.21 | 1.36 |
 
 - u_m is right in every similarity row (0.93–1.03): the momentum balance fixes it once S is matched.
-- The front is short in every row, passing or failing: R61's 1% front sits at 0.43–0.77 of the measured one. So W,
-  and with it v_E, carries a large error that does not separate the passing rows from the failing ones.
-- What separates them is the shape term. At the band's own rate, R61's shear at the half-width (or at the
-  mixing-layer centre) is right or steeper in the passing rows (Y_h ratio 0.85–1.03). In the failing rows it is too
-  flat: 1.12–1.17 round jet, 1.36 wall jet, 1.47–1.50 mixing layers. Too much of R61's ν_t sits at the half-width and
-  centre, and too little at the edges, where its length goes to zero at the virtual front. β changes only Y_v (E4),
-  so it scales this profile; it cannot redistribute ν_t. That is why the required β runs away from the passing rows.
+- R61's 1% front sits at 0.43–0.77 of the data-side 1% width in every row, passing or failing. The data-side width is
+  an assumed (Gaussian, erf) or extrapolated tail in every row, not a measured front.
+- In this table the Y_h ratio is 0.85–1.03 in the passing rows and 1.12–1.50 in the failing ones. Caveats: the plane
+  jet passes with a 12–15% error of the other sign; the round jet's 1.12 goes with a rate miss inside its own
+  numerical cycle; the wall jet's ratio is 0.97 at c = 1 (0.1727 against the station mean 0.178) and 1.36 only at
+  c = 1.72, where y_m is out of band, and its data are not at the matched S (station mean 0.0785, not 0.073). Where ν_t
+  sits toward the edges was not compared with data. The table is consistent with a shape error (#58); it does not show
+  that #58 is the cause.
 
 ### 5. Derived results (what follows from 2–4 and the tests)
 
-1. Per failing row, the term that carries the error and its size:
-   - round jet: the shape term (Y_h 1.12–1.17 at matched S). The rate itself needs only c ≥ 1.006 (+0.6% in β),
-     compatible with the passing rows.
-   - mixing layers: the shape term (1.47–1.50). Rate: c ≥ 1.05–1.16 on converged grids, above the plane jet's 1.039.
-   - wall-jet S: the shape term (1.36); u_m is 17% low. Rate: c ≥ 1.72, and y_m/y½ forbids c > 1.46.
+1. Per failing row, the size of the error in β and the post hoc term table's reading (correlation, not cause):
+   - round jet: rate needs c ≥ 1.006, inside its numerical spread; compatible with the passing rows. Y_h ratio 1.12–1.17.
+   - mixing layers: rate needs c ≥ 1.05–1.16 on converged grids, above the plane jet's 1.039. Y_h ratio 1.47–1.50.
+   - wall-jet S: rate needs c ≥ 1.72; y_m/y½ (one grid) leaves its band above c ≈ 1.46. u_m 17% low at c = 1.72.
    - round/plane ratio: inherited from the round jet.
 2. Calibrated constants: none new. β is R61's (ZPG); c is a scan variable, never a constant.
-3. Exact: λ_E/W = β√S Π (E3), and the loop-gain identity d ln S/d ln β = φ/(1 − φ/2), with the measured loop gains
-   0.18–0.49 at R61's β.
+3. Exact for the similarity rows: λ_E/W = β√S Π (E3), and d ln S/d ln β = φ/(1 − φ/2) at fixed Π. On the scan Π
+   drifts (+0.04 to +0.31), the direct φ/2 is 0.29–0.45 (wall jet 0.175, not exact), and g differs by row (0.45–1.91).
 
 ### 6c. Prediction
 
 None. No statement examined serves the passing and the failing rows with one constant, so there is no rule to freeze.
 **Scoped negative:** of the forms examined (R61's λ_E = β G W with G ∈ {v_E/u_m, v_E/U_s, u_m/U_s, 1}, and a required
 ν_t(y½)/(u_m W or y½) ordered by G1–G5), none places plane jet, plane wake, round jet, the three mixing layers and the
-wall jet in their bands with one constant. The assumption that breaks is #55, and its cause is #58: R61's
-free-shear length shape (zeros on the axis and at a virtual front set by one scalar) gives each row a shear
-distribution that a front offset can only rescale. This says nothing about free-shear forms that change where ν_t
+wall jet in their bands with one constant (for T2, robustly only for G4 and G5 on Y_W). The assumption that breaks
+is #55. #58 (R61's free-shear length shape) is strained and consistent with the post hoc term table; it is not shown
+to be the cause. This says nothing about free-shear forms that change where ν_t
 sits in the layer. R63's region-uniform ν_t is the other extreme, already negative. The claim is not that a mixing
 length cannot do free shear.
 
@@ -3465,14 +3919,14 @@ R61 (rule, held-out a–d), `validation/turbmom_r61_free_converged.log`, `report
 index lines, D30, D31, D40, D41, the data READMEs of every directory used, `validation/turbmom_r83_shapefree.py` and
 `turbmom_r76_walljet_bridge.py` (loaders). Exploratory probes before the declaration (scratch, not committed):
 R61 internals at c = 1 for the three symmetric rows, and mixing layer r = 0.6 at n 2401 for c 1.0–1.8 and at n 4801
-for c = 1, 2, 4 (the runaway). These shaped E3, which is why E3 is stated as exact algebra and checked on the
-committed scan rather than claimed as a prediction.
+for c = 1, 2, 4 (no convergence at c = 2 and 4, not logged and not used as evidence). These shaped E3, which is
+stated as algebra and not claimed as a prediction.
 
 ### 8. Unresolved
 
 - Which redistribution of ν_t across the layer (not its level) the failing rows need, and whether one statement gives
-  it. The term table says: more ν_t toward the edges in the mixing layers and the wall jet, without R63's uniform
-  extreme. The measured front sits at 1.6–2.3× R61's.
+  it. The post hoc term table suggests more ν_t away from the half-width in the mixing layers; not compared with data.
+  The data-side (assumed or extrapolated) 1% front sits at 1.3–2.3× R61's.
 - Whether the mixing layers' grid dependence is the E3 feedback amplifying a front discretisation error (needs a
   front-resolved grid study, not done).
 - The wake's higher Y_h (T2): is it the generator memory D30 found (forcing changes the length)? The unforced DNS
@@ -3484,11 +3938,11 @@ committed scan rather than claimed as a prediction.
 
 `validation/turbmom_d44_oracle.py` (+ `.json`; R61's solvers with β scaled; 39 min on 4 cores),
 `validation/turbmom_d44_groups.py` (analysis of the json: T1 intersection, E3, T3, term table; seconds),
-`validation/turbmom_d44_data.py` (+ `.json`; T2, data only; seconds). No solver is run on a proposed law. The algebra
-of E3 is checked numerically by the measured g and its rise toward runaway.
+`validation/turbmom_d44_data.py` (+ `.json`; T2, data only; seconds). No solver is run on a proposed law. No script
+checks the E3 identity; the groups script prints g, the inferred and the direct φ/2 and the Π drift.
 
 ### 10. After the tests (feedback)
 
-Ledger rows 55–58 added. #55 broken (T1, every grid). #56 and #57 broken for the groups examined (T2, T3). #58 named
-as the cause (term table), not yet tested as a law. The next derivation, if any, should start from where ν_t sits
+Ledger rows 55–58 added. #55 broken (T1, every grid). #57 broken for the four forms tested (T3). #56: FAIL robust for
+G4 and G5 on Y_W only. #58 strained (post hoc correlation), not shown to be the cause and not tested as a law. The next derivation, if any, should start from where ν_t sits
 inside the layer at fixed rate (the shape term), not from the front offset or β.

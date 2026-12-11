@@ -6,6 +6,13 @@ Every session that works on the turbulent-momentum project follows this brief, i
 
 One fundamental principle predicts momentum transport in wall flows, jets and wakes: one law, one constant set, one code path applied identically to every flow. No flow-class switches, no per-class options, no validity windows. We are looking for a principle, not another turbulence model: keep every rule as short as possible. A failing row is evidence about missing physics, not a boundary to draw.
 
+## Lines (adopted 2026-12-11)
+
+The project runs several research lines on different foundations (`reports/turbmom_ops/lines.md`). The goal above is
+unchanged; what counts as done and as impossible is in `reports/turbmom_ops/goal.md`. Check every idea against
+`reports/turbmom_ops/requirements.md` before spending time on it. Exploration belongs in your line's sketch lane
+(screen-grade numbers, never evidence); everything below applies in the claim lane.
+
 ## Read first
 
 - `reports/Turbulent momentum transport findings.md` (the short synthesis).

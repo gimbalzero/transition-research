@@ -61,11 +61,51 @@ geometries without retuning.
 | Session | Branch | Task |
 |---|---|---|
 | session_017M8mhtHmG9ACqrvhpR9Esv | research/turbmom-scorecard-sep | (launched 12:21 from fae08a2) reference models (SA, k-omega) on the separated rows in scorecard format: step level 2/3, hump, hill; the bar wires it in through extra_logs |
-| (launched 15:20 from the commit that adds these rows) | research/turbmom-d43-recovery-layer | D43, derivation only: the layer that grows from the floor after reattachment on the step (D42 section 8) and the untested shear-layer side of the ownership question; assumption tests on committed step and hump profiles; no solver on a proposed law |
-| (launched 15:20) | research/turbmom-d44-freeshear | D44, derivation only: starting from the converged Result 61 free-shear rows (4/11), which exact statement and which assumption fail for the round jet, the mixing layers and the wall-jet spreading; search R62-R97 first; no law test |
-| (launched 15:20) | research/turbmom-data-highre-wall | data: ZPG and APG boundary-layer profiles with shear stress at Re_tau above 1000 (D41's open need), lawful open sources only, cited and registered |
-| (launched 15:20) | research/turbmom-infra-curv-cgrid | infra: C-grid with far field for rans2d_curv and the NACA 4412 near maximum lift with SA, checked against the NASA TMR reference; measured separation target with its spread |
+| session_017M8mhswQen1TgrT5K1h9nP (15:38, 9300160) | research/turbmom-d44-freeshear | D44, derivation only: starting from the converged Result 61 free-shear rows (4/11), which exact statement and which assumption fail for the round jet, the mixing layers and the wall-jet spreading; search R62-R97 first; no law test |
+| session_017M8mhrL1PghSqKW8W58BpJ (15:38, 9300160) | research/turbmom-infra-curv-cgrid | infra: C-grid with far field for rans2d_curv and the NACA 4412 near maximum lift with SA, checked against the NASA TMR reference; measured separation target with its spread |
 | session_017M8mhtdTBqEdz6WcVQ77Z9 | research/turbmom-r61-walljet-grid | grid study merged and verified; follow-up running: validation/turbmom_r61_free_converged.py (11 free-shear rows at converged settings, scorecard format) for the bar's extra_logs |
+
+Merged 16:00 UTC, high-Re wall data (research/turbmom-data-highre-wall, 280badd; verified with the pinned packages;
+session archived): data/bl_zpg_sillero2013 (DNS, Re_tau 1307-1989), data/bl_zpg_les_eitelamor2014 (LES to 2479),
+data/bl_zpg_piv_knoop2025 (PIV with measured -uv, Re_tau 1039-3590 on delta99), data/apg_bl_dns_rkein2023 (APG DNS,
+beta 1.7-3.3, Re_tau 740-1257). Check log validation/turbmom_highre_wall_targets.log (diagnostics, no law): in ZPG
+above Re_tau 1300 the measured l/delta99 shows no Reynolds drift (0.074-0.080 at eta 0.3, 0.081-0.086 at 0.5,
+0.083-0.090 at 0.7; sources agree within about 3%, one PIV point 8% high), a1 0.27-0.28; in APG l/delta99 is
+0.062-0.073, 15-25% lower, with a1 0.25-0.29. Still missing: APG with -uv well above Re_tau 1500 (wanted: Pozuelo
+2022, Cuvier 2017 / Foucaut 2025, Marusic 2024, Gomit 2018; Eitel-Amor 2014 paper is closed access).
+
+Merged 16:25 UTC, D43 (87cd118; scoped negative, nothing frozen; judge SOUND WITH LIMITS; session archived). On the
+Driver-Seegmiller step at x/H 32 the measured length is 1.2-1.4 kappa*y at 0.15-0.6 H (0.68-0.85 upstream, same
+route): CONTRARY to a wall-owned R61 inner layer there by the declared rule (ledger #45), conditional on the
+flat-plate yardstick; x/H 20 unresolved, x/H 36 unscored, a layer thinner than 0.15 H not excluded, and the C_f
+reference velocity is unverified. Near reattachment (x/H 6.5-16; hump x/c 1.2-1.3, opened blind) the excess comes
+with stress well above the wall stress. Roof-owned (x/H 1-6) and lip-owned (x/H 2-6) forms give zero length in the
+shear layer; floor clip form zero at x/H 4-5.5 (inherits #48, strained). Width scaling of the shear-layer length is
+mixed. A blind expectation for the unopened alpha = 6 profiles is recorded in D43 section 6 (weak: see the judge).
+Open: a measurement below 0.15 H in the recovery region (none committed) is what would decide #45.
+
+LINE STRUCTURE ADOPTED, 17:15 UTC (owner decision; built in 7e5b283): read lines.md, goal.md, requirements.md,
+coverage.md, scoreboard.md, strategy_review.md, ideas/backlog.md, second_opinion.md, prior_art.md,
+external_review_brief.md. The incumbent (Result 61) is benched; lines `stability`, `nonlocal` and `wildcard` have
+charters and state files but NO lead sessions yet: launch them (skill turbmom-line-lead, branch line/<id>, the prompt
+in orchestration.md) only AFTER the history rewrite below, so their long-lived branches start on the new history.
+The fourth slot is for the scout's first surviving audition. The heartbeat prompt was revised to match. Open owner
+decisions: starting a second-opinion judge in the other runtime; sending the outside-reader brief.
+
+CI, 17:10 UTC: jobs run again (public repository). The re-run on f45976e passed plan, integrity and both test jobs;
+verify-logs shard 3 FAILED on validation/turbmom_rans2d_backstep_l2.py with "RuntimeError: Factor is exactly
+singular" in rans2d_fast (splu in the turbulence scalar step); the other six scripts of that shard passed, including
+turbmom_rans2d_flatplate (the solver-path fix of 8e6df48 works on the runner). The same script passed here earlier
+on numpy 2.5.5; the local gate with the pins is replaying it now. Cause not yet found: fix it (never skip) before
+merging solver work.
+
+PENDING, owner-approved 17:00 UTC (do once the three running sessions are merged and archived, not before): the
+repository is now public (owner's action, about 16:55 UTC; CI jobs start again). The eight oldest commits (2026-11-29,
+hyptran) carry a personal address as author and committer. Rewrite those to the account's GitHub noreply address,
+which changes every later commit ID; force-push main and every other branch; then add a note mapping the commit IDs
+quoted in the reports (verification.md, judge files, RESTART) from old to new, re-pin the heartbeat and any open
+reservation, and tell the owner to ask GitHub Support to purge the unreferenced old commits. Never write the address
+into a file.
 
 CI BLOCKED, 12:55 UTC (owner action needed): GitHub Actions refuses to start jobs ("recent account payments have
 failed or your spending limit needs to be increased"; Billing & plans). Last green run on main: fb0cfea (05:59). The

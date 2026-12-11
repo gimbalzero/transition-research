@@ -5,4 +5,4 @@ show Mermaid blocks as plain code. After editing a `.mmd`, re-render it and comm
 
     npx -p @mermaid-js/mermaid-cli mmdc -i NAME.mmd -o NAME.png -s 2 -b white
 
-(In a cloud container, pass `-p pp.json` with `{"executablePath": "/opt/pw-browsers/chromium-…/chrome", "args": ["--no-sandbox"]}`.)
+(In a cloud container, pass `-p pp.json` with `{"executablePath": "/opt/pw-browsers/chromium", "args": ["--no-sandbox", "--headless"]}`.)

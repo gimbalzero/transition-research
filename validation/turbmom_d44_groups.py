@@ -3,7 +3,7 @@ Analysis only: reads the json, runs no solver. Ledger #55 (one beta), #57 (one g
 
   T1: the c = beta/beta_R61 interval that puts each row in its band, per grid; pass if the seven intervals intersect
       (primary grids; then every grid combination).
-  E3: g = d ln S / d ln beta at c = 1 (centred differences on the scan), loop gain phi/2 = g/(2 + g).
+  E3: g = d ln S / d ln beta near c = 1, the loop gain inferred as g/(2 + g) at fixed Pi, the direct phi/2 and the Pi drift.
   T3: beta_G = (lambda_E/W)_req / G on the oracle solution at the band edges, G in {v_E/u_m (R61), v_E/U_s, u_m/U_s,
       1}; pass for G if the seven beta_G intervals intersect. Mixing layers: the high-speed front (R61 sets each
       front's lambda from its own v_E; the low front is printed).
@@ -117,17 +117,24 @@ if __name__ == "__main__":
     print(f"   T1 PASS on the passing rows alone (plane jet, plane wake): "
           f"[{max(T1[k][prim[k]][0] for k in PASSING):.3f}, {min(T1[k][prim[k]][1] for k in PASSING):.3f}]")
 
-    print("\n== E3: sensitivity g = d ln S / d ln beta at c = 1 and the loop gain phi/2 = g/(2 + g)")
+    print("\n== E3: g = d ln S / d ln beta near c = 1; the loop gain is INFERRED as g/(2 + g) (exact only at fixed Pi);")
+    print("   direct phi/2 = (1/2) d ln S / d ln(lambda_E/W) on the same scan points; Pi drift d ln Pi / d ln beta with")
+    print("   Pi = (lambda_E/W) / (c beta_R61 sqrt(S)). Wall jet: no exact similarity (E1), so E3 is not exact there;")
+    print("   its scan starts at c = 1, so its difference is one-sided (c 1.00-1.15); the others are centred on the neighbouring scan points")
     E3 = {}
     for k in ORDER:
         cs = np.array(rows[k]["c"], float); S = np.array(grids[k][prim[k]], float)
+        lam = np.array([internals(k, s_)[0] for s_ in sol[k]], float)
         i = int(np.argmin(np.abs(cs - 1.0)))
         j0, j1 = max(i - 1, 0), min(i + 1, len(cs) - 1)
         g = float(np.log(S[j1] / S[j0]) / np.log(cs[j1] / cs[j0]))
-        gtop = float(np.log(S[-1] / S[-2]) / np.log(cs[-1] / cs[-2]))
-        E3[k] = (g, g / (2 + g))
-        print(f"   {k:10s} g {g:5.2f}  loop gain {g / (2 + g):.2f}   (at the top of the scan, c {cs[-2]:.2f}-{cs[-1]:.2f}: "
-              f"g {gtop:5.2f}, loop gain {gtop / (2 + gtop):.2f})")
+        phi2 = float(0.5 * np.log(S[j1] / S[j0]) / np.log(lam[j1] / lam[j0]))
+        Pi = lam / (cs * B * np.sqrt(S))
+        dPi = float(np.log(Pi[j1] / Pi[j0]) / np.log(cs[j1] / cs[j0]))
+        side = "one-sided" if j0 == i else "centred"
+        E3[k] = dict(g=g, inferred=g / (2 + g), direct=phi2, dlnPi=dPi)
+        print(f"   {k:10s} g {g:5.2f} ({side}, c {cs[j0]:.2f}-{cs[j1]:.2f})  inferred phi/2 {g / (2 + g):.2f}  "
+              f"direct phi/2 {phi2:.3f}  d ln Pi/d ln beta {dPi:+.3f}")
 
     print("\n== R61's own internals at c = 1 (primary grid)")
     print("   row         lambda_E/W  v_E/u_m  v_E/U_s  u_m/U_s  W/y_1/2  Y_W      Y_h      (ML: low front lambda/W, v_E/u_m)")

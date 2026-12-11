@@ -17,14 +17,17 @@ Diagnostic (ledger #55, #57). Intervals: the c (or beta_G) that puts the row ins
    binding rows (primary): highest lower bound wall_jet (1.719), lowest upper bound plane_jet (1.039)
    T1 PASS on the passing rows alone (plane jet, plane wake): [0.956, 1.039]
 
-== E3: sensitivity g = d ln S / d ln beta at c = 1 and the loop gain phi/2 = g/(2 + g)
-   plane_jet  g  1.15  loop gain 0.37   (at the top of the scan, c 1.35-1.50: g  1.75, loop gain 0.47)
-   plane_wake g  1.80  loop gain 0.47   (at the top of the scan, c 1.35-1.50: g  3.30, loop gain 0.62)
-   round_jet  g  0.84  loop gain 0.30   (at the top of the scan, c 1.35-1.50: g  1.43, loop gain 0.42)
-   ml0.0      g  1.65  loop gain 0.45   (at the top of the scan, c 1.20-1.30: g  2.36, loop gain 0.54)
-   ml0.6      g  1.89  loop gain 0.49   (at the top of the scan, c 1.20-1.30: g  2.76, loop gain 0.58)
-   ml0.9      g  1.91  loop gain 0.49   (at the top of the scan, c 1.20-1.30: g  2.79, loop gain 0.58)
-   wall_jet   g  0.45  loop gain 0.18   (at the top of the scan, c 1.50-1.75: g  0.35, loop gain 0.15)
+== E3: g = d ln S / d ln beta near c = 1; the loop gain is INFERRED as g/(2 + g) (exact only at fixed Pi);
+   direct phi/2 = (1/2) d ln S / d ln(lambda_E/W) on the same scan points; Pi drift d ln Pi / d ln beta with
+   Pi = (lambda_E/W) / (c beta_R61 sqrt(S)). Wall jet: no exact similarity (E1), so E3 is not exact there;
+   its scan starts at c = 1, so its difference is one-sided (c 1.00-1.15); the others are centred on the neighbouring scan points
+   plane_jet  g  1.15 (centred, c 0.95-1.05)  inferred phi/2 0.37  direct phi/2 0.346  d ln Pi/d ln beta +0.092
+   plane_wake g  1.80 (centred, c 0.95-1.05)  inferred phi/2 0.47  direct phi/2 0.406  d ln Pi/d ln beta +0.314
+   round_jet  g  0.84 (centred, c 0.95-1.05)  inferred phi/2 0.30  direct phi/2 0.288  d ln Pi/d ln beta +0.044
+   ml0.0      g  1.65 (centred, c 0.95-1.03)  inferred phi/2 0.45  direct phi/2 0.387  d ln Pi/d ln beta +0.306
+   ml0.6      g  1.89 (centred, c 0.95-1.03)  inferred phi/2 0.49  direct phi/2 0.442  d ln Pi/d ln beta +0.190
+   ml0.9      g  1.91 (centred, c 0.95-1.03)  inferred phi/2 0.49  direct phi/2 0.453  d ln Pi/d ln beta +0.153
+   wall_jet   g  0.45 (one-sided, c 1.00-1.15)  inferred phi/2 0.18  direct phi/2 0.175  d ln Pi/d ln beta +0.059
 
 == R61's own internals at c = 1 (primary grid)
    row         lambda_E/W  v_E/u_m  v_E/U_s  u_m/U_s  W/y_1/2  Y_W      Y_h      (ML: low front lambda/W, v_E/u_m)
