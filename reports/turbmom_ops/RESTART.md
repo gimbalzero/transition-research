@@ -549,3 +549,9 @@ Re_τ: 509/989 against 1975).
 - The Hoyas–Oberlack Couette test (Re_τ 1975) is evidence against 'W' in Couette.
 - Next: an assumption test of 'W' on the KKH budgets (ERCOFTAC case046); a request for CP budgets from the authors;
   re-checking R99's core excess against tabulated ε.
+
+**17:36 UTC, 2026-12-11.** D44 merged (judged SOUND WITH LIMITS at 13ac5d7; no verification row until the oracle
+replay finishes). The three line leads were launched from 4578a81, before the history rewrite, at the owner's prompt:
+`stability`, `nonlocal`, `wildcard` (session ids in lines.json). At the rewrite, each lead must push, then reset to its
+rewritten `line/<id>` branch. Six shallow literature checks of past negatives are stored as leads only
+(prior_art_reports/neg_*.md): a fast cheaper agent finds where to look but did not read a paper.

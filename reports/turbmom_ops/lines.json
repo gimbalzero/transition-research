@@ -17,13 +17,41 @@
       "switches": 0,
       "entry_exam": "passed",
       "attempts": [
-        {"id": "D38", "verdict": "negative", "judged": true},
-        {"id": "D39", "verdict": "negative", "judged": true},
-        {"id": "D40", "verdict": "negative", "judged": true},
-        {"id": "D41", "verdict": "negative", "judged": true},
-        {"id": "D42", "verdict": "negative", "judged": true},
-        {"id": "D43", "verdict": "negative", "judged": true},
-        {"id": "D44", "verdict": "negative", "judged": true}
+        {
+          "id": "D38",
+          "verdict": "negative",
+          "judged": true
+        },
+        {
+          "id": "D39",
+          "verdict": "negative",
+          "judged": true
+        },
+        {
+          "id": "D40",
+          "verdict": "negative",
+          "judged": true
+        },
+        {
+          "id": "D41",
+          "verdict": "negative",
+          "judged": true
+        },
+        {
+          "id": "D42",
+          "verdict": "negative",
+          "judged": true
+        },
+        {
+          "id": "D43",
+          "verdict": "negative",
+          "judged": true
+        },
+        {
+          "id": "D44",
+          "verdict": "negative",
+          "judged": true
+        }
       ],
       "note": "Benched 2026-12-11 under the three-negatives rule; holds the best score and stays on the scoreboard as the score to beat."
     },
@@ -33,7 +61,7 @@
       "foundation": "The stress is whatever keeps the mean profile at the edge of instability; no wall distance enters",
       "status": "active",
       "branch": "line/stability",
-      "session": null,
+      "session": "session_017M8mhshLZEaMtUU2pdGBmw",
       "rule": null,
       "constants": null,
       "switches": null,
@@ -47,7 +75,7 @@
       "foundation": "The stress at a point is an integral of the mean strain over a neighbourhood sized by the flow itself",
       "status": "active",
       "branch": "line/nonlocal",
-      "session": null,
+      "session": "session_017M8mhuhZGPwrbNVvKNvG8C",
       "rule": null,
       "constants": null,
       "switches": null,
@@ -61,7 +89,7 @@
       "foundation": "Free choice by its lead from the backlog or its own idea; sketch lane first",
       "status": "active",
       "branch": "line/wildcard",
-      "session": null,
+      "session": "session_017M8mhqnv7sybV4syzEv1Ss",
       "rule": null,
       "constants": null,
       "switches": null,
