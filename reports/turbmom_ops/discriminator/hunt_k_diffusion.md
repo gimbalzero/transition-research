@@ -36,3 +36,36 @@ NOT CHECKED: Kitsios APG (only ε is committed, no transport columns); El Khoury
   before any derivation relies on it.
 - Not yet resolved: whether the core needs the energy flux decoupled from the momentum ν_t. Under paper first, that
   would start as a derivation, not a new σ_k.
+
+## Parent follow-up (2026-12-11): the Couette anomaly is NOT confirmed by a second source
+
+A tabulated Couette budget from a second group was obtained: Hoyas & Oberlack (2024), Re_τ ≈ 2000, CC BY 4.0, in
+`data/couette_budget_hoyas2024/`. It was reduced in `validation/turbmom_hunt1_couette_ho2000.py` (log committed).
+The transport is taken directly from the tabulated triple-correlation and pressure-diffusion columns.
+
+| y/h | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 | 0.95 |
+|---|---|---|---|---|---|---|---|---|---|
+| r = q_GD/q_meas (flux from centreline) | 0.26 | 0.30 | 0.39 | 0.51 | 0.65 | 0.80 | 0.98 | 1.16 | 1.20 |
+
+- **The direction is opposite to anomaly 1.** Gradient diffusion carries too little over y/h 0.2–0.7 (r 0.26–0.8),
+  not 2–2.8 times too much, and it is about right to 20% at y/h 0.8–0.95. Integrating from the wall gives the same
+  picture (r 0.22–0.84).
+- **The reduction route is not the cause.** Using the digitised source's route, T = −(P − ε), on the tabulated
+  budget changes r by at most 0.12.
+- **The two DNS agree on q_GD and disagree on the measured flux.** At y/h 0.5, q_GD is 0.39 in both, but the
+  measured flux is 0.33 (Pirozzoli, Re_τ 989, digitised) against 0.77 (Hoyas–Oberlack, Re_τ 2013, tabulated). A
+  Reynolds-number effect cannot be excluded. But the digitised reduction's trend (r rising with Re) would predict
+  r ≥ 2.5 at 2000, and the tabulated data give 0.5. A bias in the digitised excess curve is the more likely cause.
+- **Limits of this source.** The tabulated k budget closes only to 14% of ε in the core (max |P − ε + T + V|/ε
+  over y/h 0.3–0.9). The flux integrated from the wall misses zero at the centreline by 8% of its maximum. There is
+  one Reynolds number.
+- **A notation slip in the report above.** r = q_GD/q_meas equals σ_eff (not 1/σ_eff). The report's σ_eff values
+  are consistent with r = σ_eff, so only the definition line is wrong. On this reading, the tabulated Couette
+  core has σ_eff ≈ 0.3–0.8 over y/h 0.2–0.7. That is the same sign as the channel and BL outer layers (0.6–0.75).
+
+**Revised reading:** the claim that "no single σ_k fits because the departure has opposite signs" is withdrawn.
+What survives:
+- One-constant gradient diffusion with the momentum ν_t under-carries energy away from the log layer, in the channel
+  outer layer, at the BL edge and in the Couette mid-gap at Re_τ 2000.
+- The size varies: σ_eff is 0.3–0.8.
+- The anomaly-1 Couette numbers (Pirozzoli, digitised) are not reliable for this purpose.
