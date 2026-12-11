@@ -1,0 +1,276 @@
+================================================================================================================
+PART E. Exact split and reduction (D43 section 3)
+  E1: l/(kappa y) - Sigma^(1/2)/Phi_m simplifies to 0
+  E2: with l = kappa y and stress tau: Phi_m = sqrt(tau)/u_tau, Sigma^(1/2) = sqrt(tau)/u_tau; both -> 1 as tau -> u_tau^2
+  E4: parallel rows have d(tau_w)/dx = 0 and attached layers tau_w > 0: no reattachment point exists, so a
+      construction triggered only by a negative-to-positive sign change of tau_w along a wall is absent there.
+
+================================================================================================================
+PART S-a. Inner-layer markers after reattachment (D&S alpha = 0; ledger #45). d = y (floor) downstream,
+  d = y - 1 upstream. R = l/(kappa d) (E1), Sig = -uv/u_tau^2, Phi = kappa d dU/dy/u_tau, SigF = -uv/tau_F,
+  tau_F = tau_w + d dP/dx. kappa 0.401. Bands: R [0.70, 1.15]; Phi, SigF 1 +- e, e = 0.10 + dCf/Cf (Phi: 0.10 + dCf/Cf/2). '-' = not evaluable (C_f <= 0 or dCf/Cf >= 0.3).
+
+  x/H  -2.0: Cf +0.00285 (dCf/Cf 0.06), u_tau 0.0378, dP/dx -0.0070, y+ at d=0.15:    204 (D 0.9997); delta_ref = nan H (X = -8.26)
+       d  R(E1)  R(E2)    Sig    Phi   SigF  -uv*1e3
+    0.15   0.84   0.84   0.62   0.94   2.32     0.88
+    0.20   0.71   0.74   0.65   1.13  29.89     0.93
+    0.30   0.68   0.65   0.64   1.18      -     0.92
+    0.40   0.65   0.58   0.56   1.15      -     0.80
+    0.50   0.61   0.59   0.56   1.22      -     0.80
+    1.00   0.27   0.28   0.25   1.84      -     0.35
+   edges: delta_R 0.20, delta_Phi 0.15, delta_SigF unres  -> resolved
+
+  x/H  -1.0: Cf +0.00306 (dCf/Cf 0.09), u_tau 0.0391, dP/dx -0.0103, y+ at d=0.15:    211 (D 0.9998); delta_ref = nan H (X = -7.26)
+       d  R(E1)  R(E2)    Sig    Phi   SigF  -uv*1e3
+    0.15   0.85   0.84   0.74   1.02      -     1.13
+    0.20   0.82   0.80   0.76   1.07      -     1.17
+    0.30   0.75   0.70   0.65   1.08      -     0.99
+    0.40   0.69   0.64   0.63   1.15      -     0.97
+    0.50   0.60   0.59   0.59   1.29      -     0.91
+    1.00   0.32   0.32   0.28   1.65      -     0.43
+   edges: delta_R 0.30, delta_Phi 0.30, delta_SigF n/e  -> resolved
+
+  x/H   6.5: Cf +0.00012 (dCf/Cf 0.33), u_tau 0.0078, dP/dx +0.0130, y+ at d=0.15:    nan (D nan); delta_ref = 0.016 H (X = 0.24)
+       d  R(E1)  R(E2)    Sig    Phi   SigF  -uv*1e3
+    0.15   3.15   3.24      -      -      -     3.68
+    0.20   2.01   2.28      -      -      -     5.32
+    0.30   1.41   1.41      -      -      -     7.36
+    0.40   1.02   1.02      -      -      -     8.20
+    0.50   0.77   0.77      -      -      -     8.35
+    0.60   0.58   0.58      -      -      -     7.54
+    0.80   0.36   0.37      -      -      -     5.28
+    1.00   0.28   0.28      -      -      -     2.82
+    1.20   0.20   0.21      -      -      -     1.02
+    1.50   0.20   0.20      -      -      -     0.54
+   edges: delta_R unres, delta_Phi n/e, delta_SigF n/e  -> unresolved
+
+  x/H   7.0: Cf +0.00040 (dCf/Cf 0.36), u_tau 0.0141, dP/dx +0.0078, y+ at d=0.15:    nan (D nan); delta_ref = 0.038 H (X = 0.74)
+       d  R(E1)  R(E2)    Sig    Phi   SigF  -uv*1e3
+    0.15   4.37   4.69      -      -      -     3.65
+    0.20   2.07   2.67      -      -      -     4.77
+    0.30   1.57   1.53      -      -      -     6.88
+    0.40   1.04   1.07      -      -      -     7.43
+    0.50   0.77   0.79      -      -      -     7.36
+    0.60   0.62   0.62      -      -      -     6.83
+    0.80   0.41   0.42      -      -      -     5.23
+    1.00   0.29   0.30      -      -      -     2.72
+    1.20   0.25   0.26      -      -      -     1.31
+    1.50   0.17   0.18      -      -      -     0.46
+   edges: delta_R unres, delta_Phi n/e, delta_SigF n/e  -> unresolved
+
+  x/H   8.0: Cf +0.00102 (dCf/Cf 0.12), u_tau 0.0226, dP/dx +0.0037, y+ at d=0.15:    122 (D 0.9921); delta_ref = 0.076 H (X = 1.74)
+       d  R(E1)  R(E2)    Sig    Phi   SigF  -uv*1e3
+    0.15   3.55   3.50   6.49   0.72   3.14     3.32
+    0.20   2.77   2.61   8.47   1.05   3.49     4.33
+    0.30   1.68   1.71  11.18   1.99   3.56     5.72
+    0.40   1.23   1.19  12.85   2.91   3.33     6.57
+    0.50   0.84   0.88  12.77   4.26   2.79     6.53
+    0.60   0.66   0.68  12.24   5.27   2.32     6.26
+    0.80   0.43   0.46   9.29   7.02   1.38     4.75
+    1.00   0.36   0.35   5.47   6.56   0.67     2.80
+    1.20   0.24   0.25   2.48   6.45   0.26     1.27
+    1.50   0.20   0.19   0.96   4.96   0.08     0.49
+   edges: delta_R unres, delta_Phi unres, delta_SigF unres  -> unresolved
+
+  x/H  10.0: Cf +0.00132 (dCf/Cf 0.09), u_tau 0.0257, dP/dx -0.0007, y+ at d=0.15:    139 (D 0.9960); delta_ref = 0.140 H (X = 3.74)
+       d  R(E1)  R(E2)    Sig    Phi   SigF  -uv*1e3
+    0.15   2.46   2.46   2.78   0.68   3.30     1.84
+    0.20   2.27   2.26   3.55   0.83   4.49     2.35
+    0.30   1.99   1.89   5.18   1.15   7.56     3.43
+    0.40   1.47   1.44   6.33   1.71  10.91     4.19
+    0.50   1.05   1.07   6.81   2.49  14.34     4.51
+    0.60   0.81   0.80   6.96   3.27  18.83     4.61
+    0.80   0.51   0.53   6.49   4.99  40.68     4.30
+    1.00   0.39   0.40   4.44   5.38      -     2.94
+    1.20   0.31   0.33   2.58   5.11      -     1.71
+    1.50   0.24   0.24   1.09   4.36      -     0.72
+   edges: delta_R unres, delta_Phi unres, delta_SigF unres  -> unresolved
+
+  x/H  12.0: Cf +0.00162 (dCf/Cf 0.08), u_tau 0.0284, dP/dx -0.0016, y+ at d=0.15:    154 (D 0.9977); delta_ref = 0.196 H (X = 5.74)
+       d  R(E1)  R(E2)    Sig    Phi   SigF  -uv*1e3
+    0.15   2.25   2.25   1.65   0.57   2.36     1.33
+    0.20   2.17   2.15   2.35   0.71   3.94     1.90
+    0.30   1.77   1.75   3.38   1.04   8.56     2.73
+    0.40   1.35   1.33   3.91   1.47  20.30     3.16
+    0.50   1.07   1.07   4.59   2.01      -     3.71
+    0.60   0.85   0.87   4.92   2.62      -     3.98
+    0.80   0.59   0.61   4.81   3.72      -     3.89
+    1.00   0.49   0.47   3.81   4.02      -     3.08
+    1.20   0.33   0.35   2.81   5.02      -     2.27
+    1.50   0.29   0.29   1.27   3.84      -     1.03
+   edges: delta_R unres, delta_Phi unres, delta_SigF unres  -> unresolved
+
+  x/H  14.0: Cf +0.00178 (dCf/Cf 0.07), u_tau 0.0298, dP/dx -0.0015, y+ at d=0.15:    161 (D 0.9983); delta_ref = 0.249 H (X = 7.74)
+       d  R(E1)  R(E2)    Sig    Phi   SigF  -uv*1e3
+    0.15   2.08   2.20   1.01   0.48   1.36     0.90
+    0.20   1.43   1.89   1.52   0.86   2.30     1.35
+    0.30   1.74   1.54   2.08   0.83   4.23     1.85
+    0.40   1.57   1.44   2.86   1.08   8.86     2.54
+    0.50   1.12   1.18   3.25   1.61  21.25     2.89
+    0.60   0.96   0.96   3.78   2.02      -     3.36
+    0.80   0.65   0.68   3.97   3.07      -     3.53
+    1.00   0.53   0.52   3.69   3.63      -     3.28
+    1.20   0.35   0.37   2.68   4.63      -     2.38
+    1.50   0.30   0.30   1.28   3.83      -     1.14
+   edges: delta_R unres, delta_Phi unres, delta_SigF unres  -> unresolved
+
+  x/H  16.0: Cf +0.00190 (dCf/Cf 0.07), u_tau 0.0308, dP/dx -0.0010, y+ at d=0.15:    166 (D 0.9986); delta_ref = 0.299 H (X = 9.74)
+       d  R(E1)  R(E2)    Sig    Phi   SigF  -uv*1e3
+    0.15   1.78   1.71   1.09   0.59   1.29     1.03
+    0.20   2.29   1.72   1.38   0.51   1.75     1.31
+    0.30   1.60   1.64   1.80   0.84   2.65     1.71
+    0.40   1.46   1.40   2.30   1.04   4.01     2.18
+    0.50   1.22   1.20   2.67   1.33   5.72     2.53
+    0.60   1.01   1.05   3.00   1.72   8.35     2.85
+    0.80   0.78   0.77   3.32   2.34  22.75     3.15
+    1.00   0.54   0.54   2.80   3.12      -     2.66
+    1.20   0.43   0.43   2.55   3.70      -     2.42
+    1.50   0.30   0.31   1.36   3.90      -     1.29
+   edges: delta_R unres, delta_Phi unres, delta_SigF unres  -> unresolved
+
+  x/H  20.0: Cf +0.00201 (dCf/Cf 0.07), u_tau 0.0317, dP/dx -0.0007, y+ at d=0.15:    171 (D 0.9989); delta_ref = 0.393 H (X = 13.74)
+       d  R(E1)  R(E2)    Sig    Phi   SigF  -uv*1e3
+    0.15   1.23   1.21   0.95   0.80   1.07     0.96
+    0.20   1.42   1.25   1.05   0.72   1.22     1.06
+    0.30   1.48   1.39   1.26   0.76   1.60     1.27
+    0.40   1.48   1.35   1.62   0.86   2.25     1.63
+    0.50   1.20   1.21   1.86   1.14   2.86     1.87
+    0.60   1.04   1.08   2.13   1.40   3.69     2.15
+    0.80   0.80   0.80   2.48   1.97   5.67     2.50
+    1.00   0.61   0.62   2.41   2.53   8.11     2.43
+    1.20   0.50   0.47   2.21   2.98  14.09     2.23
+    1.50   0.41   0.38   1.58   3.06      -     1.59
+   edges: delta_R unres, delta_Phi unres, delta_SigF 0.15  -> unresolved
+
+  x/H  32.0: Cf +0.00212 (dCf/Cf 0.07), u_tau 0.0325, dP/dx -0.0006, y+ at d=0.15:    176 (D 0.9991); delta_ref = 0.647 H (X = 25.74)
+       d  R(E1)  R(E2)    Sig    Phi   SigF  -uv*1e3
+    0.15   1.29   1.29   0.92   0.74   1.00     0.97
+    0.20   1.29   1.23   0.95   0.76   1.07     1.01
+    0.30   1.38   1.28   1.10   0.76   1.31     1.16
+    0.40   1.32   1.29   1.23   0.84   1.57     1.30
+    0.50   1.33   1.30   1.42   0.89   1.95     1.50
+    0.60   1.27   1.20   1.50   0.96   2.23     1.59
+    0.80   0.89   0.91   1.62   1.43   2.86     1.71
+    1.00   0.82   0.78   1.86   1.66   4.08     1.97
+    1.20   0.54   0.57   1.79   2.47   5.13     1.89
+    1.50   0.51   0.49   1.57   2.43   8.48     1.66
+   edges: delta_R unres, delta_Phi unres, delta_SigF 0.20  -> CONTRARY to #45
+
+  S-a summary (edges in H; 'unres' = lowest evaluable height out of band; n/e = not evaluable):
+    x/H  X=x-xr  d_ref    d_R  d_Phi d_SigF  outcome (declared rule)
+   -2.0   -8.26    nan   0.20   0.15  unres  resolved
+   -1.0   -7.26    nan   0.30   0.30    n/e  resolved
+    6.5    0.24  0.016  unres    n/e    n/e  unresolved
+    7.0    0.74  0.038  unres    n/e    n/e  unresolved
+    8.0    1.74  0.076  unres  unres  unres  unresolved
+   10.0    3.74  0.140  unres  unres  unres  unresolved
+   12.0    5.74  0.196  unres  unres  unres  unresolved
+   14.0    7.74  0.249  unres  unres  unres  unresolved
+   16.0    9.74  0.299  unres  unres  unres  unresolved
+   20.0   13.74  0.393  unres  unres   0.15  unresolved
+   32.0   25.74  0.647  unres  unres   0.20  CONTRARY to #45
+
+  Pitot log-slope check (step-side wall, centre line and z/H = +-2): Phi = kappa dU/d(ln y)/u_tau,
+  local central slopes in ln y; u_tau/U_e = sqrt(Cf/2) U_ref/U_e with U_e/U_ref from the Pitot U_e over the
+  x/H -4 Pitot U_e (A), or from the LDV station table (B: 1.000 at -4, 0.944 at x/H 32 used for 36)
+   x/H  -4 step_z0  A: Cf 0.00288 Ue/Uref 1.000  y/H:Phi  0.07:1.03 0.11:1.10 0.15:1.09 0.19:1.06 0.24:1.15 0.30:1.25 0.38:1.34 0.50:1.43  (y+ 91-683)
+   x/H  -4 step_z0  B: Cf 0.00288 Ue/Uref 1.000  y/H:Phi  0.07:1.03 0.11:1.10 0.15:1.09 0.19:1.06 0.24:1.15 0.30:1.25 0.38:1.34 0.50:1.43  (y+ 91-683)
+   x/H  -4 step_zm2 A: Cf 0.00288 Ue/Uref 0.981  y/H:Phi  0.07:0.81 0.11:0.92 0.19:1.03 0.31:1.20 0.50:1.50  (y+ 96-687)
+   x/H  -4 step_zp2 A: Cf 0.00288 Ue/Uref 0.986  y/H:Phi  0.07:0.96 0.11:0.93 0.18:1.01 0.30:1.20 0.50:1.51  (y+ 90-682)
+   x/H  36 step_z0  A: Cf 0.00230 Ue/Uref 0.915  y/H:Phi  0.05:0.94 0.09:0.88 0.17:0.83 0.29:0.80 0.45:0.84  (y+ 63-544)
+   x/H  36 step_z0  B: Cf 0.00230 Ue/Uref 0.944  y/H:Phi  0.05:0.97 0.09:0.91 0.17:0.86 0.29:0.83 0.45:0.87  (y+ 63-544)
+   x/H  36 step_zm2 A: Cf 0.00230 Ue/Uref 0.920  y/H:Phi  0.09:1.28 0.17:0.72 0.29:0.77 0.44:0.83  (y+ 109-541)
+   x/H  36 step_zp2 A: Cf 0.00230 Ue/Uref 0.921  y/H:Phi  0.06:0.96 0.10:0.84 0.17:0.82 0.29:0.80 0.45:0.86  (y+ 69-550)
+   medians of Phi over y/H 0.05-0.6: x/H -4 step_z0 A 1.13 (1.03-1.43); x/H -4 step_z0 B 1.13 (1.03-1.43); x/H -4 step_zm2 A 1.03 (0.81-1.50); x/H -4 step_zp2 A 1.01 (0.93-1.51); x/H 36 step_z0 A 0.84 (0.80-0.94); x/H 36 step_z0 B 0.87 (0.83-0.97); x/H 36 step_zm2 A 0.80 (0.72-1.28); x/H 36 step_zp2 A 0.84 (0.80-0.96)
+
+================================================================================================================
+PART S-b. The separated shear layer, x/H 1-6 (D&S alpha = 0; ledger #40, #46)
+  lip foot (end of the upstream wall): tau_w 0.00155, dP/dx -0.0135 (C_p x/H -0.5 to 0) -> th_up = 0 beyond d0 = 0.115 H (clip reading); delta99_up 1.327 H -> omega_up = 0 beyond c_eff delta99 = 1.483 H
+  roof: delta99_roof (max of x/H -4, 36 opposite-wall Pitot) 1.803 H -> omega_roof = 0 for 9 - y > 2.015 H, i.e. y < 6.985
+  face (x = 0, 0 < y < 1): no measured wall data -> NOT TESTABLE (declared)
+
+   x/H  y_lo  y_pk  y_hi   l_pk E2-E1%        Cf   dP/dx y0_floor     floor dlip_min lip(clip) lip(abs)   roof  lpk/b   lb/b     q   q_y q_lip q_roof
+   1.0  0.79  0.90  1.05  0.038  +18.0  +0.00001 -0.0032      nan     sign?    1.000      FAIL not test   FAIL  0.147  0.147  0.87  1.33  0.98   0.97
+   1.5  0.68  0.90  1.05  0.048   +4.6  -0.00006 -0.0028      nan     sign?    1.500      FAIL     FAIL   FAIL  0.131  0.132  0.76  1.54  0.98   0.96
+   2.0  0.55  0.90  1.07  0.058   +0.9  -0.00019 -0.0024      inf  not test    2.000      FAIL     FAIL   FAIL  0.113  0.117  0.71  1.94  0.98   0.94
+   2.5  0.41  0.60  1.06  0.072   +7.2  -0.00040 +0.0019    0.107      FAIL    2.500      FAIL     FAIL   FAIL  0.112  0.106  0.69  2.59  0.97   0.92
+   3.0  0.30  0.50  0.98  0.088   +5.8  -0.00062 +0.0061    0.050      FAIL    3.000      FAIL     FAIL   FAIL  0.131  0.117  0.56  3.23  0.97   0.92
+   4.0  0.19  0.40  0.80  0.097   +7.4  -0.00098 +0.0371    0.013      FAIL    4.005      FAIL     FAIL   FAIL  0.160  0.157  0.53  4.15  0.98   0.93
+   5.0  0.15* 0.30  0.81  0.120   +3.8  -0.00071 +0.0353    0.010      FAIL    5.004      FAIL     FAIL   FAIL  0.182  0.175  0.67  5.40  0.99   0.93
+   5.5  0.15* 0.30  0.75  0.130   +1.6  -0.00043 +0.0324    0.007      FAIL    5.506      FAIL     FAIL   FAIL  0.217  0.201  0.55  4.99  0.99   0.93
+   6.0  0.15* 0.50  0.87  0.141   +1.6  -0.00015 +0.0260      nan     sign?    6.001      FAIL     FAIL   FAIL  0.194  0.201  0.59  5.83  0.99   0.92
+  (* = the half-stress band reaches the lowest LDV point: y_lo is that point and b_uv a lower bound; 'sign?' = C_f interpolated between table points of opposite sign)
+
+  Mehta 1991 r = 0.5-0.7, 24 profiles: l_pk/b_uv E1 0.106-0.150 (median 0.131), E2 0.114-0.152; by file: C01 0.124, C02 0.131, C03 0.135
+  step x/H 1-5: l_pk/b_uv 0.112-0.182, max/min x1.64; widened Mehta range [0.099, 0.161] (E1/E2 median 5.8%); inside at 6/7 stations
+  b2 outcome (declared rule): mixed
+  l_pk/(kappa d), lower wall y : 0.106-1.002, max/min x9.43
+  l_pk/(kappa d), lip distance : 0.060-0.095, max/min x1.60
+  l_pk/(kappa d), roof 9 - y   : 0.012-0.035, max/min x2.93
+  b1 floor: FAIL at x/H [2.5, 3, 4, 5, 5.5]
+  b1 lipc : FAIL at x/H [1, 1.5, 2, 2.5, 3, 4, 5, 5.5, 6]
+  b1 lipa : FAIL at x/H [1.5, 2, 2.5, 3, 4, 5, 5.5, 6]
+  b1 roof : FAIL at x/H [1, 1.5, 2, 2.5, 3, 4, 5, 5.5, 6]
+
+================================================================================================================
+PART H. NASA hump (Greenblatt et al. 2006, 2-D PIV; held back, declared before opening). Units c, U_inf.
+  stations [0.65, 0.66, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3]; C_f data gap 0.62-0.75 (README); wall polyline from the TMR grid (j = 1)
+
+  H-a (#45) recovery stations: lowest interior PIV points; R = l/(kappa d) (E1 along y), Sig, Phi
+   x/c 1.1: Cf -0.00023 +- 0.00004, u_tau nan, dP/dx +0.4801; lowest PIV d = 0.0031 c (y+ nan), spacing 0.0025 c, U(lowest) 0.002
+     d 0.0055 (d/h 0.043): R   4.51  Sig    nan  Phi    nan  -uv 3.37e-3
+     d 0.0080 (d/h 0.063): R   4.23  Sig    nan  Phi    nan  -uv 4.79e-3
+     d 0.0105 (d/h 0.082): R   4.13  Sig    nan  Phi    nan  -uv 6.13e-3
+     d 0.0130 (d/h 0.101): R   3.41  Sig    nan  Phi    nan  -uv 7.63e-3
+     d 0.0155 (d/h 0.121): R   2.60  Sig    nan  Phi    nan  -uv 9.53e-3
+     d 0.0179 (d/h 0.140): R   2.23  Sig    nan  Phi    nan  -uv 11.60e-3
+     d 0.0202 (d/h 0.158): R   2.15  Sig    nan  Phi    nan  -uv 13.35e-3
+     d 0.0227 (d/h 0.177): R   1.89  Sig    nan  Phi    nan  -uv 14.65e-3
+     d 0.0252 (d/h 0.197): R   1.54  Sig    nan  Phi    nan  -uv 15.85e-3
+     d 0.0277 (d/h 0.216): R   1.50  Sig    nan  Phi    nan  -uv 17.29e-3
+     d 0.0301 (d/h 0.236): R   1.55  Sig    nan  Phi    nan  -uv 19.01e-3
+     d 0.0326 (d/h 0.255): R   1.44  Sig    nan  Phi    nan  -uv 20.85e-3
+     d 0.0351 (d/h 0.274): R   1.22  Sig    nan  Phi    nan  -uv 22.35e-3
+     d 0.0374 (d/h 0.292): R   1.02  Sig    nan  Phi    nan  -uv 23.38e-3
+   x/c 1.2: Cf +0.00090 +- 0.00003, u_tau 0.0212, dP/dx +0.1720; lowest PIV d = 0.0034 c (y+ 68), spacing 0.0024 c, U(lowest) 0.205
+     d 0.0057 (d/h 0.045): R   3.27  Sig   8.03  Phi   0.87  -uv 3.61e-3
+     d 0.0082 (d/h 0.064): R   4.33  Sig  10.70  Phi   0.76  -uv 4.82e-3
+     d 0.0105 (d/h 0.082): R   4.81  Sig  13.37  Phi   0.76  -uv 6.02e-3
+     d 0.0130 (d/h 0.101): R   4.44  Sig  16.51  Phi   0.91  -uv 7.43e-3
+     d 0.0153 (d/h 0.119): R   3.76  Sig  19.88  Phi   1.19  -uv 8.95e-3
+     d 0.0177 (d/h 0.139): R   2.82  Sig  23.28  Phi   1.71  -uv 10.47e-3
+     d 0.0200 (d/h 0.157): R   2.27  Sig  27.00  Phi   2.29  -uv 12.15e-3
+     d 0.0225 (d/h 0.176): R   2.05  Sig  30.62  Phi   2.70  -uv 13.78e-3
+     d 0.0248 (d/h 0.194): R   2.03  Sig  33.69  Phi   2.86  -uv 15.16e-3
+     d 0.0273 (d/h 0.213): R   1.85  Sig  36.88  Phi   3.28  -uv 16.60e-3
+     d 0.0296 (d/h 0.231): R   1.72  Sig  40.18  Phi   3.69  -uv 18.08e-3
+     d 0.0321 (d/h 0.250): R   1.71  Sig  42.93  Phi   3.83  -uv 19.32e-3
+     d 0.0343 (d/h 0.268): R   1.71  Sig  45.01  Phi   3.91  -uv 20.26e-3
+     d 0.0368 (d/h 0.288): R   1.51  Sig  46.44  Phi   4.52  -uv 20.90e-3
+   x/c 1.3: Cf +0.00151 +- 0.00005, u_tau 0.0275, dP/dx -0.0176; lowest PIV d = 0.0034 c (y+ 88), spacing 0.0024 c, U(lowest) 0.343
+     d 0.0057 (d/h 0.045): R   2.42  Sig   3.31  Phi   0.75  -uv 2.50e-3
+     d 0.0082 (d/h 0.064): R   3.11  Sig   4.41  Phi   0.67  -uv 3.33e-3
+     d 0.0105 (d/h 0.082): R   3.74  Sig   5.42  Phi   0.62  -uv 4.09e-3
+     d 0.0130 (d/h 0.101): R   3.77  Sig   6.31  Phi   0.67  -uv 4.76e-3
+     d 0.0153 (d/h 0.119): R   3.29  Sig   7.36  Phi   0.83  -uv 5.56e-3
+     d 0.0177 (d/h 0.139): R   2.52  Sig   8.71  Phi   1.17  -uv 6.57e-3
+     d 0.0200 (d/h 0.157): R   2.20  Sig  10.08  Phi   1.44  -uv 7.61e-3
+     d 0.0225 (d/h 0.176): R   2.09  Sig  11.45  Phi   1.62  -uv 8.64e-3
+     d 0.0248 (d/h 0.194): R   2.16  Sig  13.27  Phi   1.69  -uv 10.02e-3
+     d 0.0273 (d/h 0.213): R   2.36  Sig  15.60  Phi   1.68  -uv 11.77e-3
+     d 0.0296 (d/h 0.231): R   2.40  Sig  17.59  Phi   1.75  -uv 13.28e-3
+     d 0.0321 (d/h 0.250): R   2.21  Sig  18.65  Phi   1.95  -uv 14.08e-3
+     d 0.0343 (d/h 0.268): R   2.06  Sig  19.09  Phi   2.12  -uv 14.41e-3
+     d 0.0368 (d/h 0.288): R   1.83  Sig  19.62  Phi   2.42  -uv 14.81e-3
+   H-a outcome (declared rule, lowest two valid points): x/c 1.2 step-like, 1.3 step-like -> step-like
+   sensitivity (labelled, not the declared rule): skipping the two lowest valid points: ['step-like', 'step-like'] -> step-like
+
+  H-b (#40, #46) shear-layer stations: band of -uv >= half peak (d < 0.25 c), th_floor zero d0, width ratio
+   x/c 0.65: d_lo 0.0017 d_pk 0.0033 d_hi 0.0087  l_pk 0.0007 (E2-E1 +1.1%)  Cf +0.00385+-0.00023 dP/dx +3.2099 d0 inf floor not test l_pk/b 0.102  l_pk/(kappa d_pk) 0.533  q 3.55 (d ratio 4.98)
+   x/c 0.66: d_lo 0.0015 d_pk 0.0015 d_hi 0.0083  l_pk 0.0006 (E2-E1 +0.4%)  Cf +0.00345+-0.00021 dP/dx +2.3213 d0 inf floor not test l_pk/b 0.086  l_pk/(kappa d_pk) 0.957  q 2.53 (d ratio 5.46)
+   x/c 0.80: d_lo 0.0500 d_pk 0.0707 d_hi 0.0814  l_pk 0.0042 (E2-E1 +1.4%)  Cf -0.00033+-0.00001 dP/dx -0.1765 d0 inf floor not test l_pk/b 0.133  l_pk/(kappa d_pk) 0.148  q 0.60 (d ratio 1.63)
+   x/c 0.90: d_lo 0.0400 d_pk 0.0822 d_hi 0.1063  l_pk 0.0083 (E2-E1 -1.4%)  Cf -0.00123+-0.00003 dP/dx +0.3316 d0 0.0019 floor FAIL     l_pk/b 0.126  l_pk/(kappa d_pk) 0.253  q 0.84 (d ratio 2.66)
+   x/c 1.00: d_lo 0.0263 d_pk 0.0595 d_hi 0.0975  l_pk 0.0129 (E2-E1 +0.8%)  Cf -0.00135+-0.00004 dP/dx +1.0744 d0 0.0006 floor FAIL     l_pk/b 0.181  l_pk/(kappa d_pk) 0.541  q 0.76 (d ratio 3.71)
+   x/c 1.10: d_lo 0.0208 d_pk 0.0523 d_hi 0.0818  l_pk 0.0154 (E2-E1 -1.8%)  Cf -0.00023+-0.00004 dP/dx +0.4801 d0 0.0002 floor FAIL     l_pk/b 0.253  l_pk/(kappa d_pk) 0.736  q 0.65 (d ratio 3.93)
+   x/c 0.8-1.0: l_pk/b 0.126-0.181 (x1.44); widened Mehta range [0.094, 0.170] (E1/E2 1.4%, PIV 10%): inside 2/3 -> mixed
+   b1 floor (hump surface): FAIL at x/c [0.9, 1.0]
