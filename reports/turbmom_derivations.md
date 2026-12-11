@@ -1734,7 +1734,7 @@ Steady, fully developed, incompressible flow, statistically homogeneous in x and
   wake).** The stress has no part in it, and neither does P/ε. Near the centre (y/ℓ = 0.9) the pipe dissipates more
   (ε ratio channel/pipe 0.72) and has less eddy viscosity (ν_t ratio 1.25), which is the sign E4 suggests.
 - **E6 (all families, mid-layer y/ℓ 0.4–0.6).** Λ_a/2.86y: channel 0.55–0.58; pipe 0.46–0.55; boundary layer 0.43;
-  Couette 1.03–1.10. Couette is the only flow where S_log/S > 1 (1.05–1.10) and √τ ≈ 1. In the boundary layer
+  Couette 1.03–1.10 (no finite L_c of this formula at y/h 0.4–0.6). Couette is the only flow where S_log/S > 1 (1.05–1.10) and √τ ≈ 1. In the boundary layer
   S_log/S = 0.52–0.54: it has the strongest wake.
 - **H1 (hierarchy algebra; exact given A9's representation).** If τ(y)/τ_w = ∫_{y/λ}^{1} I(s) ds/s, a single
   hierarchy of top size λ, and τ is linear with its zero at y₀, then differentiating gives I(s) = sλ/y₀, and
@@ -1757,7 +1757,10 @@ Steady, fully developed, incompressible flow, statistically homogeneous in x and
 
 What A9 explains and fails on the SEEN rows:
 - **Channel** (λ_top = h): calibration.
-- **Couette** (λ_top = ∞): no cap, as observed. The algebra (H3) also allows λ = 2h, which A9 rejects. Had 2h been
+- **Couette** (λ_top = ∞): A9 implies no finite L_c of this formula. That matches the stated fact: the formula has
+  no finite L_c for the Couette DNS profiles at Re_τ 170–989, and removing cpflow's cap of this family recovers
+  8.3–8.9 drag points (R99). This is evidence against the formula in Couette. Neither the data nor D37 shows that
+  no outer limit of any form exists. The algebra (H3) also allows λ = 2h, which A9 rejects. Had 2h been
   the rule, Couette would show a cap of about 1.9h, which is not seen (Λ_a/2.86y = 1.03–1.10).
 - **Pipe** (λ_top = R): predicts 0.94–1.01R against 0.72–0.80R measured. **Fails (−25%).** Attributed to A10: E5
   shows the whole gap is S, i.e. the outer gradient, not the stress.
@@ -1785,29 +1788,47 @@ exactly where A10 and A11 are absent.
 
 ### 6. Prediction (frozen; decisive)
 
-**Case:** Kuroda, Kasagi & Hirata plane Couette–Poiseuille DNS **CP3** (`data/couette_poiseuille_kkh`): U_wδ/ν = 3000,
-Re_τ,f = 154, Re_τ,m = 17.7. The total-stress zero is at y₀ = 1.974δ from the fixed wall (README), so the fixed
-wall's hierarchy spans essentially the whole gap. This is the case where A9 is most strained (failure (b): the
-opposite wall sits at the hierarchy top), and the committed k-ω 2006 misses the moving-wall Re_τ by +72.6% there.
+**Case.** Kuroda, Kasagi & Hirata plane Couette–Poiseuille DNS **CP3** (`data/couette_poiseuille_kkh`).
+- U_wδ/ν = 3000, Re_τ,f = 154, Re_τ,m = 17.7.
+- The total-stress zero is at y₀ = 1.974δ from the fixed wall (README). The fixed wall's hierarchy therefore spans
+  essentially the whole gap.
+- A9 is most strained here (failure mode (b): the opposite wall sits at the hierarchy top).
+- The committed k-ω 2006 misses this case's moving-wall Re_τ by +72.6%.
 
-**Quantity:** the D35 active cap (F = 2, C and C_D as D35), measured from the fixed wall. ν_t = −⟨uv⟩/(dU/dy) and
-ε is the DNS dissipation of k from the KKH budget files (ERCOFTAC case 046 archive, not yet downloaded). Take the
-mean of L_c,a at y/y₀ = 0.4, 0.5, 0.6, which is y = 0.79, 0.99, 1.18δ.
+**Quantity.** The D35 active cap (F = 2; C and C_D as in D35), measured from the fixed wall:
+- ν_t = −⟨uv⟩/(dU/dy);
+- ε is the DNS dissipation of k from the KKH budget files (ERCOFTAC case 046 archive, not yet downloaded);
+- the quantity is the mean of L_c,a at y/y₀ = 0.4, 0.5, 0.6 (y = 0.79, 0.99, 1.18δ).
 
-**Prediction:** **L_c,a / y₀ = 1.04, band 0.89–1.21**, i.e. **L_c,a = 2.06δ (1.76–2.38δ)**. The band is the
-channel's spread of c_L times the low-Re factor, ±5% for the convergence of a 1990-era 128×97×128 DNS and for the
-reduction.
+**Prediction.** **L_c,a / y₀ = 1.04**, i.e. 2.06δ. Its three uncertainties are kept separate.
+- **Prediction uncertainty**, from the assumptions and constants: the interval **0.938–1.147 y₀**
+  (1.85–2.27δ). It is the product of two ranges:
+  - c_L = 0.938–1.005, the spread across the five channel cases;
+  - the low-Re factor = 1.000–1.142, from the SEEN pipe and boundary-layer rise at y₀⁺ = 304.
 
-**Falsified if** the measured mean lies outside 0.89–1.21 y₀, or if there is no finite cap at the three stations.
+  Most of the interval's width (±10%) is the low-Re factor. The theory does not pin it down because the repository
+  holds no channel ε below Re_τ 547.
+- **Measurement spread** of the target, from committed data: **±1.9%**. This is the largest disagreement between
+  independent DNS of the same active cap at near-matched Re: El Khoury 999 against Pirozzoli 1137 pipe 1.85%, and
+  Hoyas–Jiménez 934 against Lee–Moser 1001 channel 0.27%. Only one CP3 DNS exists, so the spread of the CP3 target
+  itself cannot be measured.
+- **Numerical error** of the later reduction (no solver): bounded at **≤ 2%**, measured by the every-second-row
+  thinning test of `turbmom_d35_independent_active_caps.py`. The committed thinning changes are below 0.1%. If the
+  change exceeds 2%, CP3 is unevaluable, not a pass or fail.
 
-Rivals the same measurement separates:
-- **R1:** the cap scales with the half-gap δ, as in a channel. This predicts 0.45–0.61 y₀.
-- **R2:** Couette-like, because a wall moves. This predicts no cap.
-- **R3:** the opposite wall bounds the eddies. This predicts a cap of order the distance to the moving wall, about
-  1δ, which falls inside R1's band.
+**Falsified if** the measured mean lies outside the prediction interval by more than the measurement spread plus
+the numerical error, i.e. **outside 0.902–1.192 y₀ (1.78–2.35δ)**. It is also falsified if L_c,a is not finite at
+the three stations.
 
-Secondary consequences (not decisive): CP1 (y₀ = 1.556δ) 1.05 (0.89–1.23) y₀; CP2 (least converged) 1.05
-(0.89–1.21) y₀.
+**Rivals** (all evaluated with the same constants):
+- **R1**, the cap scales with the half-gap δ as in a channel: 0.475–0.581 y₀. This interval does not overlap the
+  falsification band (checked in the script).
+- **R2**, Couette-like because a wall moves: no finite L_c of this formula.
+- **R3**, the opposite wall bounds the eddies: a cap of about the distance to the moving wall, ~1δ ≈ 0.5 y₀. Its
+  magnitude is the same as R1's.
+
+**Secondary consequences** (not decisive): CP1 (y₀ = 1.556δ) 1.05 y₀ (interval 0.938–1.168); CP2 (least
+converged) 1.05 y₀ (0.938–1.156).
 
 ### 7. SEEN (opened before writing items 4–6)
 
@@ -1816,7 +1837,10 @@ Secondary consequences (not decisive): CP1 (y₀ = 1.556δ) 1.05 (0.89–1.23) y
 - `validation/turbmom_d35_active_length_cap.{py,log}` and `turbmom_d35_independent_active_caps.py`.
 - The channel, pipe, ZPG and Couette budget data those scripts read; the decomposition is reduced in this
   entry's log.
-- `reports/turbmom_ops/discriminator/assumptions.md`.
+- `reports/turbmom_ops/discriminator/assumptions.md`, including the HUNT #1 row merged from main at 4490b8c: effective
+  σ_k ≈ 0.6–0.75 in channel and boundary-layer outer layers, ≈ 2.5 in the Couette core. D37 does not use the core
+  energy balance quantitatively. A10 is a hypothesis about sign only, and HUNT #1 bears on it.
+  `hunt_k_diffusion.md` itself was not opened.
 - `validation/turbmom_scorecard_unified.log`, including the KKH CP1–CP3 drag rows: k-ω 2006 CP3 moving wall +72.6%,
   principle +55.3%.
 - `data/couette_poiseuille_kkh/README_source.txt`, in full. It gives the case parameters, the total-stress zeros

@@ -79,3 +79,10 @@ Each lesson: evidence, then the change made. The parent updates this after every
 - **A criterion a standard model also passes is not evidence (Result 97 judge audit).** Wilcox k-ω 2006 already put both jets inside the bands used as R97's decisive criterion. Before freezing, look up the committed baseline rows (`validation/turbmom_scorecard_unified.log`) and include at least one row they fail. Also check that the pass does not sit inside the uncertainty of an input read from data (Φ_∞ 0.47–0.56 moved the plane jet across both band edges).
 
 - **Check a derived quantity's stated limit numerically before running the test (D35).** The active-energy formula was claimed to give 2.86 y in the log layer; it gave 1.70 y because D7's factor 2 (transport length = half the dissipation length) was dropped. A one-line evaluation at a log-layer point would have caught it before the pre-registered test ran and before the result was posted.
+
+- (2026-12-11, owner) Keep three uncertainties apart: prediction uncertainty (theory), measurement spread (target),
+  numerical error (computation). A merged band hides which one a miss belongs to.
+- (2026-12-11, owner) Scope a negative to what was tested. "The tested cap formula has no finite solution for these
+  Couette profiles" is supported; "Couette has no outer limit" is a separate claim that needs its own argument.
+- (2026-12-11) A branch cut before a correction carries the uncorrected formula. On merge, diff the shared
+  functions it imports (Codex 3d used D35's F = 1 because it branched before the fix).

@@ -2,13 +2,13 @@
 
 [![tests](https://github.com/gimbalzero/transition-research/actions/workflows/tests.yml/badge.svg)](https://github.com/gimbalzero/transition-research/actions/workflows/tests.yml)
 
-Two research projects in one repository, both run by a small team of AI research agents (Claude Code and Codex)
-under one set of written rules.
+I am working on these research projects with Claude. Each project is run as a series of small, frozen, audited
+experiments under one set of written rules.
 
 | Project | Question | Status |
 |---|---|---|
 | **turbmom** | Can one physical rule predict how turbulent eddies carry momentum (the velocity profile and drag) in pipes, channels, boundary layers, jets, wakes and mixing layers, from geometry, fluid properties and the driving force alone, with no per-flow tuning? | **Active.** 98 numbered results, each frozen before it was run |
-| **hyptran** | Can second-mode transition on hypersonic cones be predicted from the free-stream disturbance environment, without fitting an onset threshold to the case being predicted? | Paused. Held-out onset within 0.30 stations RMS ([details](#hyptran-paused)) |
+| **hyptran** | Can second-mode transition on hypersonic cones be predicted from the free-stream disturbance environment, without fitting an onset threshold to the case being predicted? | Paused. Works on one tunnel (HWT-8, 0.30 stations RMS); the held-out tunnel (LaRC 20-inch) fails ([details](#hyptran-paused)) |
 
 ---
 
@@ -49,9 +49,9 @@ budgets instead of assuming it:
 | Finding | Number | Source |
 |---|---|---|
 | Near the wall, Λ follows one log law everywhere | Λ = 2.86 y (k⁺ = 4.17) | D7 |
-| The outer cap on Λ is **not universal**. In the channel it grows with Re | 0.66 h → 0.85 h (Re_τ 550 → 5200) | D33–D34 |
+| The outer cap on Λ is **not universal**. With total k it grows with Re in the channel; with the active energy it is flat at about one half-height, and the pipe sits 30% lower | total k: 0.66 h → 0.85 h (Re_τ 550 → 5200); active: 0.94–1.0 h channel, 0.72 R pipe at Re_τ 1000 | D33–D35, independent DNS check |
 | In the boundary layer it does not grow | 0.55–0.57 δ at every Re_τ 360–1990 | D33 |
-| Plane Couette flow has **no cap at all** | Λ/y 4.0–4.5, above the log value everywhere | D34 |
+| In plane Couette flow the tested cap formula **has no finite solution** (strong evidence against that formula there; other outer limits are not ruled out) | Λ/y 4.0–4.5, above the log value everywhere | D34 |
 | Every model under-predicts Couette drag | principle −3 to −7%, k-ω −9 to −13%, Spalart–Allmaras −11 to −17% | scorecard |
 | Taking Λ from DNS in the energy equation recovers most of the Couette drag deficit | −16.0% → −3.9% (Re_τ 509), −14.8% → −2.9% (Re_τ 989) | R98 |
 | Free layers fix Λ relative to their own thickness, each flow at its own value | Λ/T: wake 0.61, mixing layer 0.68, round jet 0.76, plane jet 1.25–1.34 | D30 |
@@ -175,47 +175,38 @@ mindmap
 
 ---
 
-## Two runtimes, one setup (Claude Code ⇄ Codex)
+## The research team
 
-Claude Code and Codex work in the same repository from **byte-identical** instructions, skills and agents. A
-checker in CI fails on any difference.
+I work with Claude. Claude acts as the parent: it writes derivations, freezes predictions and merges results.
+Specialised agents with their own isolated context check that work.
 
 ```mermaid
 flowchart LR
-    classDef src fill:#ECFDF5,stroke:#059669,color:#022C22,stroke-width:1.5px
-    classDef link fill:#F8FAFC,stroke:#64748B,color:#0F172A,stroke-dasharray:4 3
-    classDef gen fill:#FFF7ED,stroke:#EA580C,color:#431407
-    classDef ci fill:#FEF2F2,stroke:#DC2626,color:#450A0A,stroke-width:1.5px
+    classDef me fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B,stroke-width:1.5px
+    classDef agent fill:#FFF7ED,stroke:#EA580C,color:#431407,stroke-width:1.5px
+    classDef gate fill:#FEF2F2,stroke:#DC2626,color:#450A0A,stroke-width:1.5px
+    classDef work fill:#ECFDF5,stroke:#059669,color:#022C22,stroke-width:1.5px
 
-    subgraph Instructions
-      AG["AGENTS.md<br/>(the one file)"]:::src
-      CL["CLAUDE.md"]:::link
-      CL -. symlink .-> AG
-    end
-    subgraph Skills["Skills (8)"]
-      CS[".claude/skills/&lt;name&gt;/<br/>only copy"]:::src
-      AS[".agents/skills/&lt;name&gt;"]:::link
-      AS -. symlink .-> CS
-    end
-    subgraph Agents["Agents (5)"]
-      CA[".claude/agents/&lt;name&gt;.md<br/>discriminator · judge · researcher<br/>screener · verifier"]:::src
-      SY["tools/sync_agents.py"]:::gen
-      XA[".codex/agents/&lt;name&gt;.toml<br/>generated, never edited"]:::gen
-      CA --> SY --> XA
-    end
-    CK{{"tools/check_agent_setup.py<br/>CI + tests/test_agent_setup.py<br/>fails on any byte difference"}}:::ci
-    AG --> CK
-    CS --> CK
-    XA --> CK
-    style Instructions fill:#F8FAFC,stroke:#CBD5E1
-    style Skills fill:#F8FAFC,stroke:#CBD5E1
-    style Agents fill:#F8FAFC,stroke:#CBD5E1
+    ME(["🧑‍🔬 Me<br/>direction & decisions"]):::me
+    P["🤖 Claude · parent<br/>derive · freeze · merge"]:::me
+    DI["🧭 Discriminator<br/>rival explanations"]:::agent
+    JU{{"⚖️ Judge<br/>derivation · gate · audit"}}:::gate
+    RS["🔬 Research sessions<br/>one result each"]:::work
+    SC["🔍 Screener<br/>quick evidence check"]:::work
+    VE["🔁 Verifier<br/>independent replay"]:::work
+
+    ME <--> P
+    P --> DI
+    P --> JU
+    P --> RS
+    P --> SC
+    P --> VE
 ```
 
 | Agent | Role | Never does |
 |---|---|---|
 | `turbmom-discriminator` | DESIGN: lists rival explanations and the smallest runs that separate them. HUNT: searches data for cases where an assumption should fail | run the decisive test; judge |
-| `turbmom-judge` | GATE: is the reservation frozen and testable? AUDIT: is the result wrong or overclaimed? | propose physics or fixes |
+| `turbmom-judge` | DERIVATION: is the derivation sound and its prediction blind? GATE: is the reservation frozen and testable? AUDIT: is the result wrong or overclaimed? | propose physics or fixes |
 | `turbmom-researcher` | runs one assigned result on its own branch | push to main |
 | `turbmom-screener` | read-only check of a rule against existing evidence | spend compute on a full run |
 | `turbmom-verifier` | independent replay of logs and tests at a pinned commit | edit results |
@@ -241,6 +232,13 @@ To start: read [AGENTS.md](AGENTS.md), then [RESTART.md](reports/turbmom_ops/RES
 Research code for predicting second-mode transition on hypersonic cones from a specified
 freestream disturbance environment, without fitting an onset threshold to the case being
 predicted. See `reports/Oblique noise receptivity plan.md` for the plan and evidence.
+
+**Where it stopped (2026-12-08).** On the HWT-8 tunnel, the chain predicts transition onset to within 0.3–1.2
+sensor stations, with nothing fitted to that case. The chain is: receptivity computed from the real nose, then
+oblique slow acoustic waves, then PSE growth, then an amplitude criterion. On the held-out LaRC 20-inch tunnel, the
+same chain predicts no transition on the cone at all. Matching the data would need 70–1300× more noise energy. The
+open question is what the LaRC tunnel's noise is made of and which directions it travels in; the data needed to
+answer that were not available. Resume notes: `reports/Hypersonic resume notes.md`.
 
 ### Status (step 1: solver verification)
 

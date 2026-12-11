@@ -205,27 +205,40 @@ for name, mean, bud in M.schlatter_cases():
     rows[name] = ("bl", dict(rt=rt, lc=res["ka"]))
 
 Y0 = {"CP1": (1.556, 148.0), "CP2": (1.813, 152.0), "CP3": (1.974, 154.0)}  # README: y_0/delta, Re_tau,f
+# measurement spread of the target, from committed data: the largest disagreement between independent DNS of the
+# same active cap at near-matched Re (channel: Hoyas-Jimenez 934 vs Lee-Moser 1001; pipe: El Khoury 999 vs Pirozzoli 1137)
+pairs = [("Hoyas–Jiménez 950", "Lee–Moser 1000"), ("El Khoury 1000", "Pirozzoli pipe 1140")]
+spreads = [abs(rows[a][1]["lc"] / rows[b][1]["lc"] - 1) for a, b in pairs]
+MEAS = max(spreads)
+NUM = 0.02  # frozen bound on the reduction's numerical error (every-second-row thinning); above it: unevaluable
+print("measurement spread (independent DNS, same quantity): " + ", ".join("%.4f" % v for v in spreads)
+      + " -> +-%.3f" % MEAS)
+print("numerical error of the later reduction: bound +-%.3f (thinning test; committed thinning changes < 0.001)" % NUM)
 pred = {}
 for case, (y0d, rtf) in Y0.items():
     y0p = y0d * rtf
     fp, fb = lowre_factor("pipe", y0p), lowre_factor("bl", y0p)
     fmax = max(1.0, fp, fb)
-    lo, hi = cl.min() * 1.0, cl.max() * fmax
+    lo, hi = cl.min(), cl.max() * fmax          # prediction interval (assumptions and constants only)
     cen = 0.5 * (lo + hi)
-    lo_b, hi_b = lo * 0.95, hi * 1.05  # +-5%: DNS convergence of a 1990 128x97x128 run and the reduction
-    pred[case] = (cen, lo_b, hi_b, y0d)
-    print("%s: y_0 = %.3f delta, y_0+ = %.0f; low-Re factor pipe %.3f, BL %.3f -> band x[1, %.3f]" % (
+    flo, fhi = lo * (1 - MEAS - NUM), hi * (1 + MEAS + NUM)
+    pred[case] = (cen, lo, hi, flo, fhi, y0d)
+    print("%s: y_0 = %.3f delta, y_0+ = %.0f; low-Re factor pipe %.3f, BL %.3f -> x[1, %.3f]" % (
         case, y0d, y0p, fp, fb, fmax))
-    print("     A9 prediction  L_c,a/y_0 = %.3f  (band %.3f-%.3f)  = %.2f delta (band %.2f-%.2f)" % (
-        cen, lo_b, hi_b, cen * y0d, lo_b * y0d, hi_b * y0d))
-    print("     rival R1 (cap scales with half-gap delta): L_c,a/y_0 = %.3f-%.3f;  rival R2 (Couette-like): no cap" % (
-        lo_b / y0d, hi_b / y0d))
+    print("     A9 prediction  L_c,a/y_0 = %.3f, prediction interval %.3f-%.3f; falsified outside %.3f-%.3f" % (
+        cen, lo, hi, flo, fhi))
+    print("     in delta: %.2f (interval %.2f-%.2f; falsified outside %.2f-%.2f)" % (
+        cen * y0d, lo * y0d, hi * y0d, flo * y0d, fhi * y0d))
+    print("     rival R1 (cap scales with half-gap delta): L_c,a/y_0 = %.3f-%.3f;  rival R2: no finite cap" % (
+        lo / y0d, hi / y0d))
 
 for case in Y0:
-    cen, lo_b, hi_b, y0d = pred[case]
-    check("%s: A9 band and rival R1 band do not overlap" % case, hi_b / y0d < lo_b)
-cen, lo_b, hi_b, y0d = pred["CP3"]
+    cen, lo, hi, flo, fhi, y0d = pred[case]
+    check("%s: A9 falsification band and rival R1 interval do not overlap" % case, hi / y0d * (1 + MEAS + NUM) < flo)
+cen, lo, hi, flo, fhi, y0d = pred["CP3"]
 print()
 print("FROZEN (decisive): KKH CP3, fixed-wall side, mean over y/y_0 = 0.4, 0.5, 0.6 of the D35 active cap (F = 2):")
-print("  L_c,a / y_0 = %.2f, falsified if outside %.2f-%.2f  (i.e. L_c,a = %.2f delta, band %.2f-%.2f delta)" % (
-    cen, lo_b, hi_b, cen * y0d, lo_b * y0d, hi_b * y0d))
+print("  L_c,a / y_0 = %.3f; prediction interval %.3f-%.3f; measurement spread +-%.3f; numerical error <= %.3f" % (
+    cen, lo, hi, MEAS, NUM))
+print("  falsified if the measured mean lies outside %.3f-%.3f y_0 (= %.2f-%.2f delta) or has no finite cap" % (
+    flo, fhi, flo * y0d, fhi * y0d))

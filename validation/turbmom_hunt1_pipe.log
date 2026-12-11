@@ -1,0 +1,60 @@
+pipe Re_tau 1140 thin 1 R+~1131  T near axis +1.31e-03
+  y/R 0.10 q_meas -3.204e-01 q_GD +2.043e-01 ratio -0.638  T -1.40e-03
+  y/R 0.20 q_meas -1.492e-01 q_GD +2.057e-01 ratio -1.379  T -1.53e-03
+  y/R 0.30 q_meas -2.408e-02 q_GD +2.328e-01 ratio -9.671  T -8.84e-04
+  y/R 0.40 q_meas +5.672e-02 q_GD +2.286e-01 ratio +4.030  T -4.95e-04
+  y/R 0.50 q_meas +1.081e-01 q_GD +2.171e-01 ratio +2.009  T -1.56e-04
+  y/R 0.60 q_meas +1.359e-01 q_GD +1.862e-01 ratio +1.370  T +1.72e-04
+  y/R 0.70 q_meas +1.376e-01 q_GD +1.571e-01 ratio +1.142  T +5.05e-04
+  y/R 0.80 q_meas +1.139e-01 q_GD +1.082e-01 ratio +0.950  T +8.18e-04
+  y/R 0.90 q_meas +6.741e-02 q_GD +6.119e-02 ratio +0.908  T +1.11e-03
+pipe Re_tau 1140 thin 2 R+~1134  T near axis +1.19e-03
+  y/R 0.10 q_meas -3.216e-01 q_GD +2.045e-01 ratio -0.636  T -1.39e-03
+  y/R 0.20 q_meas -1.505e-01 q_GD +2.060e-01 ratio -1.369  T -1.53e-03
+  y/R 0.30 q_meas -2.564e-02 q_GD +2.330e-01 ratio -9.087  T -8.82e-04
+  y/R 0.40 q_meas +5.489e-02 q_GD +2.285e-01 ratio +4.162  T -4.94e-04
+  y/R 0.50 q_meas +1.058e-01 q_GD +2.168e-01 ratio +2.049  T -1.55e-04
+  y/R 0.60 q_meas +1.331e-01 q_GD +1.855e-01 ratio +1.394  T +1.71e-04
+  y/R 0.70 q_meas +1.341e-01 q_GD +1.565e-01 ratio +1.167  T +5.00e-04
+  y/R 0.80 q_meas +1.096e-01 q_GD +1.072e-01 ratio +0.978  T +8.04e-04
+  y/R 0.90 q_meas +6.557e-02 q_GD +6.251e-02 ratio +0.953  T +1.05e-03
+pipe Re_tau 2000 thin 1 R+~1970  T near axis +8.17e-04
+  y/R 0.10 q_meas -2.163e-01 q_GD +1.587e-01 ratio -0.734  T -1.57e-03
+  y/R 0.20 q_meas -9.394e-03 q_GD +2.243e-01 ratio -23.874  T -6.76e-04
+  y/R 0.30 q_meas +8.822e-02 q_GD +2.607e-01 ratio +2.955  T -3.00e-04
+  y/R 0.40 q_meas +1.413e-01 q_GD +2.532e-01 ratio +1.792  T -8.00e-05
+  y/R 0.50 q_meas +1.698e-01 q_GD +2.328e-01 ratio +1.371  T +8.22e-05
+  y/R 0.60 q_meas +1.785e-01 q_GD +2.043e-01 ratio +1.145  T +2.21e-04
+  y/R 0.70 q_meas +1.683e-01 q_GD +1.646e-01 ratio +0.978  T +3.96e-04
+  y/R 0.80 q_meas +1.328e-01 q_GD +1.185e-01 ratio +0.893  T +5.76e-04
+  y/R 0.90 q_meas +7.515e-02 q_GD +6.313e-02 ratio +0.840  T +7.28e-04
+pipe Re_tau 2000 thin 2 R+~1967  T near axis +8.68e-04
+  y/R 0.10 q_meas -2.154e-01 q_GD +1.585e-01 ratio -0.736  T -1.57e-03
+  y/R 0.20 q_meas -8.289e-03 q_GD +2.241e-01 ratio -27.033  T -6.77e-04
+  y/R 0.30 q_meas +8.952e-02 q_GD +2.604e-01 ratio +2.909  T -3.01e-04
+  y/R 0.40 q_meas +1.428e-01 q_GD +2.533e-01 ratio +1.773  T -8.02e-05
+  y/R 0.50 q_meas +1.711e-01 q_GD +2.339e-01 ratio +1.367  T +7.73e-05
+  y/R 0.60 q_meas +1.808e-01 q_GD +2.034e-01 ratio +1.125  T +2.26e-04
+  y/R 0.70 q_meas +1.711e-01 q_GD +1.653e-01 ratio +0.966  T +3.98e-04
+  y/R 0.80 q_meas +1.375e-01 q_GD +1.207e-01 ratio +0.878  T +5.76e-04
+  y/R 0.90 q_meas +7.854e-02 q_GD +6.421e-02 ratio +0.818  T +7.49e-04
+pipe Re_tau 6000 thin 1 R+~6011  T near axis +2.76e-04
+  y/R 0.10 q_meas -8.922e-02 q_GD +2.511e-01 ratio -2.815  T -4.91e-04
+  y/R 0.20 q_meas +8.251e-02 q_GD +3.102e-01 ratio +3.760  T -1.49e-04
+  y/R 0.30 q_meas +1.497e-01 q_GD +3.034e-01 ratio +2.026  T -4.35e-05
+  y/R 0.40 q_meas +1.869e-01 q_GD +2.702e-01 ratio +1.445  T +5.58e-06
+  y/R 0.50 q_meas +2.075e-01 q_GD +2.412e-01 ratio +1.162  T +4.63e-05
+  y/R 0.60 q_meas +2.093e-01 q_GD +2.257e-01 ratio +1.078  T +1.06e-04
+  y/R 0.70 q_meas +1.859e-01 q_GD +1.858e-01 ratio +0.999  T +1.60e-04
+  y/R 0.80 q_meas +1.426e-01 q_GD +1.398e-01 ratio +0.981  T +2.09e-04
+  y/R 0.90 q_meas +7.926e-02 q_GD +6.507e-02 ratio +0.821  T +2.52e-04
+pipe Re_tau 6000 thin 2 R+~6015  T near axis +2.67e-04
+  y/R 0.10 q_meas -9.191e-02 q_GD +2.505e-01 ratio -2.725  T -4.98e-04
+  y/R 0.20 q_meas +8.094e-02 q_GD +3.098e-01 ratio +3.828  T -1.50e-04
+  y/R 0.30 q_meas +1.496e-01 q_GD +3.037e-01 ratio +2.031  T -4.28e-05
+  y/R 0.40 q_meas +1.862e-01 q_GD +2.701e-01 ratio +1.451  T +5.58e-06
+  y/R 0.50 q_meas +2.068e-01 q_GD +2.411e-01 ratio +1.166  T +4.64e-05
+  y/R 0.60 q_meas +2.084e-01 q_GD +2.263e-01 ratio +1.086  T +1.05e-04
+  y/R 0.70 q_meas +1.851e-01 q_GD +1.863e-01 ratio +1.007  T +1.58e-04
+  y/R 0.80 q_meas +1.411e-01 q_GD +1.392e-01 ratio +0.987  T +2.08e-04
+  y/R 0.90 q_meas +7.873e-02 q_GD +6.560e-02 ratio +0.833  T +2.50e-04

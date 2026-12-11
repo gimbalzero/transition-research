@@ -62,18 +62,24 @@ sqrt(tau) factor identical in channel and pipe (exact linear stress, viscous par
 
 == P frozen prediction: Kuroda-Kasagi-Hirata CP3 (CP1, CP2 secondary) (data/couette_poiseuille_kkh, NOT opened)
 c_L (designated: channel, all 5 cases, y/h 0.4-0.6): 0.941 1.005 0.965 0.968 0.938  mean 0.963  min 0.938  max 1.005
-CP1: y_0 = 1.556 delta, y_0+ = 230; low-Re factor pipe 1.163, BL 1.157 -> band x[1, 1.163]
-     A9 prediction  L_c,a/y_0 = 1.053  (band 0.892-1.226)  = 1.64 delta (band 1.39-1.91)
-     rival R1 (cap scales with half-gap delta): L_c,a/y_0 = 0.573-0.788;  rival R2 (Couette-like): no cap
-CP2: y_0 = 1.813 delta, y_0+ = 276; low-Re factor pipe 1.134, BL 1.150 -> band x[1, 1.150]
-     A9 prediction  L_c,a/y_0 = 1.047  (band 0.892-1.213)  = 1.90 delta (band 1.62-2.20)
-     rival R1 (cap scales with half-gap delta): L_c,a/y_0 = 0.492-0.669;  rival R2 (Couette-like): no cap
-CP3: y_0 = 1.974 delta, y_0+ = 304; low-Re factor pipe 1.119, BL 1.142 -> band x[1, 1.142]
-     A9 prediction  L_c,a/y_0 = 1.043  (band 0.892-1.205)  = 2.06 delta (band 1.76-2.38)
-     rival R1 (cap scales with half-gap delta): L_c,a/y_0 = 0.452-0.610;  rival R2 (Couette-like): no cap
-CP1: A9 band and rival R1 band do not overlap                            OK
-CP2: A9 band and rival R1 band do not overlap                            OK
-CP3: A9 band and rival R1 band do not overlap                            OK
+measurement spread (independent DNS, same quantity): 0.0027, 0.0185 -> +-0.019
+numerical error of the later reduction: bound +-0.020 (thinning test; committed thinning changes < 0.001)
+CP1: y_0 = 1.556 delta, y_0+ = 230; low-Re factor pipe 1.163, BL 1.157 -> x[1, 1.163]
+     A9 prediction  L_c,a/y_0 = 1.053, prediction interval 0.938-1.168; falsified outside 0.902-1.213
+     in delta: 1.64 (interval 1.46-1.82; falsified outside 1.40-1.89)
+     rival R1 (cap scales with half-gap delta): L_c,a/y_0 = 0.603-0.751;  rival R2: no finite cap
+CP2: y_0 = 1.813 delta, y_0+ = 276; low-Re factor pipe 1.134, BL 1.150 -> x[1, 1.150]
+     A9 prediction  L_c,a/y_0 = 1.047, prediction interval 0.938-1.156; falsified outside 0.902-1.200
+     in delta: 1.90 (interval 1.70-2.09; falsified outside 1.64-2.18)
+     rival R1 (cap scales with half-gap delta): L_c,a/y_0 = 0.518-0.637;  rival R2: no finite cap
+CP3: y_0 = 1.974 delta, y_0+ = 304; low-Re factor pipe 1.119, BL 1.142 -> x[1, 1.142]
+     A9 prediction  L_c,a/y_0 = 1.043, prediction interval 0.938-1.147; falsified outside 0.902-1.192
+     in delta: 2.06 (interval 1.85-2.27; falsified outside 1.78-2.35)
+     rival R1 (cap scales with half-gap delta): L_c,a/y_0 = 0.475-0.581;  rival R2: no finite cap
+CP1: A9 falsification band and rival R1 interval do not overlap          OK
+CP2: A9 falsification band and rival R1 interval do not overlap          OK
+CP3: A9 falsification band and rival R1 interval do not overlap          OK
 
 FROZEN (decisive): KKH CP3, fixed-wall side, mean over y/y_0 = 0.4, 0.5, 0.6 of the D35 active cap (F = 2):
-  L_c,a / y_0 = 1.04, falsified if outside 0.89-1.20  (i.e. L_c,a = 2.06 delta, band 1.76-2.38 delta)
+  L_c,a / y_0 = 1.043; prediction interval 0.938-1.147; measurement spread +-0.019; numerical error <= 0.020
+  falsified if the measured mean lies outside 0.902-1.192 y_0 (= 1.78-2.35 delta) or has no finite cap

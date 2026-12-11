@@ -373,6 +373,14 @@ cpflow D7: removing the outer cap gives +8.86/+8.32 points (Re_τ 509/989; uncap
 then Λ_DNS beyond y/h 0.45 recovers the oracle within 0.05/0.32 point (frozen CORE SUPPORTED). Near-wall length and
 core ν_t multiplier ≤ ~1 point. Judge: UPHELD WITH LIMITS. Partly seen; only one order was run (no additivity); the R3
 estimates missed. Replay PASS. Discriminator calibration: 5 of 7 inside. Next cheap test: the reverse order (core
-change with the cap kept). Physics reading: in Couette the dissipation length has no outer cap and runs ~15–27% above
-2.86y in the core; a cap form must vanish where the stress does not fall (Couette) and act where it does.
+change with the cap kept). Physics reading (narrow): for the Couette DNS profiles the tested cap formula has no finite solution, and the active
+length runs ~15–27% above 2.86y in the core. That is evidence against this formula in Couette, not against every
+outer limit.
 Next free result number: 100.
+
+**2026-12-11 03:35 UTC. Paper-first process adopted** (owner). Every law starts as a derivation entry (template),
+which is judged in DERIVATION mode before its prediction is frozen. The prediction uncertainty, the measurement
+spread and the numerical error are stated separately. Negatives are scoped to the formula tested. Codex 3d merged
+and re-run at F = 2: the active cap is about 1.0h in the channel (flat, two codes) and 0.72R in the pipe at Re_τ
+1000; mild APG 0.64δ, strong APG 0.15δ; the tested formula has no finite Couette solution. In flight: D37 (derive
+the outer cap; child session_017M8mhrjSYCYzNmBXbEXkfy, branch research/turbmom-d37). Next free result number: 100.
