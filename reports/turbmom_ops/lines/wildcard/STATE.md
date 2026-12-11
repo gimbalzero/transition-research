@@ -10,7 +10,7 @@ this file are screen-grade and are never quoted as results.
   dd3570d.
 - Audition 2 (one-dimensional turbulence, backlog I8): DROPPED 2026-12-11 by its declared kill rule, step 1 (prior art).
 - Audition 3 of 6: extra-strain sensitivity (backlog I6): KEEP (screen-grade) on its declared test; prior-art report
-  pending; open: mixing layer, wall jet, the axis (|Omega| -> 0), and which base carries it to the wall rows. (The scale-source statement I9 was already
+  read (a is fitted, not published; form untried in the literature as far as found); open: mixing layer, wall jet, the axis (|Omega| -> 0), and which base carries it to the wall rows. (The scale-source statement I9 was already
   done as D47 by another lead; its multi-intensity extension was offered and declined as low-yield.)
 
 ## Log
@@ -190,3 +190,19 @@ defined on every row without wall distance; (iii) the axis. Candidate bases to e
 whose nu_t is set by a flow-wide velocity difference and width would fall into D45's functional class with F(e)
 supplying the wake/jet separation; a wall-distance-free base for the wall rows is the line's real problem and is
 what the charter's "foundation" must be.
+
+**I6 prior-art report (2026-12-11, `prior_art_reports/extra_strain_sensitivity.md`, via the coordinator).**
+- a = 5 is NOT a published constant: Bradshaw 1973 could not be opened; "alpha of order 10" is secondhand and for
+  curvature strains; Bradshaw's form is linear (1 + alpha e), not 1/(1 + a e). Count a as one fitted constant
+  (with the base constant, two in free shear).
+- Published dU/dx jet corrections use centreline quantities (Launder et al., McGuirk & Rodi, Morse); Pope 1978
+  called them "action at a distance". Pope's C_eps3 vortex-stretching term fixes the round jet but is zero in 2-D,
+  so it cannot separate the wake from the plane jet; reported to worsen the radial jet (Rubel 1985). Hellsten's
+  Ri = (W/S)(W/S - 1) is a function of the same ratio as e.
+- Not found: a local strain/vorticity-ratio factor on nu_t fitted with one function to round jet, plane jet and wake
+  together.
+- To do in the sketch lane: the radial jet (lateral divergence) with the same a, as a check where Pope's fix fails.
+
+**Next for the line (paper first, not yet started).** The base. F(e) is an ingredient; the foundation must give a
+nu_t defined on every row without wall distance, reduce to something like U_s y_half in free layers, and pass the
+entry exam. Until a base is chosen, nothing from audition 3 goes to the claim lane.
