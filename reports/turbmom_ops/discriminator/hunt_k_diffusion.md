@@ -69,3 +69,19 @@ What survives:
   outer layer, at the BL edge and in the Couette mid-gap at Re_τ 2000.
 - The size varies: σ_eff is 0.3–0.8.
 - The anomaly-1 Couette numbers (Pirozzoli, digitised) are not reliable for this purpose.
+
+## Follow-up 2 (parent, 2026-12-11): the Couette anomaly on tabulated Lee–Moser budgets at Re_τ 501 (pre-registered)
+Prompted by the R101 audit (judge/R101_audit.md finding 1): R101 tested the digitised Pirozzoli ε only through
+Λ ∝ ε^−¼, so it cannot say whether the digitised P − ε (on which the HUNT anomaly rests) is right. Lee & Moser
+(data/couette_dns_lee_moser2018/) tabulate P, ε and the turbulent and pressure transport at Re_τ 501, matched to
+Pirozzoli 509. Written before any of these quantities was computed from the LM files.
+- **Assumption tested:** ledger #1 (gradient diffusion of k, σ_k = 1) in the Couette core; diagnostic only.
+- **Quantities:** (a) y⁺(P − ε) from LM against Pirozzoli-509's digitised `excess_507.csv`; (b) r = q_GD/q_meas
+  (r = σ_eff) on LM, with the flux from the tabulated transport and, separately, from the residual −(P − ε)
+  (the route used on Pirozzoli), both integrated from the centre, as in `turbmom_hunt1_couette_ho2000.py`.
+- **Prediction if the digitised source is right (anomaly real at Re_τ ≈ 500):** LM r(residual route) ≈ Pirozzoli-509's
+  1.37 / 1.74 / 2.15 / 2.32 / 2.55 at y/h 0.6 / 0.7 / 0.8 / 0.9 / 0.95 (`turbmom_hunt1_cou.log`:32-36), within about
+  ±0.3, and y⁺(P − ε) agreeing within the digitisation error.
+- **Prediction if the anomaly is a digitisation artefact:** LM r ≲ 1.2 at y/h 0.6–0.95 on both routes (the HO 2000
+  pattern, 0.65–1.20), and a visible y⁺(P − ε) mismatch in the core.
+- Neither outcome changes a rule; the result updates ledger #1's Couette row only.
