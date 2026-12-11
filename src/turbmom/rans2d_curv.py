@@ -50,8 +50,13 @@ from . import sa as _sa
 from .rans2d import INLET, OUTLET, SYM, WALL, Laminar, _tvd  # noqa: F401  (Laminar re-exported)
 from .rans2d import SA as _SA2D
 
-__all__ = ["WALL", "INLET", "OUTLET", "SYM", "CSide", "Solver", "SA", "Laminar", "cartesian_vertices",
+__all__ = ["WALL", "INLET", "OUTLET", "SYM", "CUT", "CSide", "Solver", "SA", "Laminar", "cartesian_vertices",
            "read_plot3d_2d"]
+
+# C-grid wake cut (option; only on side S): face k of S is the same physical face as face nx-1-k, so the ghost
+# cell of S face k is the interior cell (nx-1-k, 0) (one-to-one connection with reversed i, as in the TMR
+# airfoil C-grids). Not a rans2d kind.
+CUT = 5
 
 
 # --------------------------------------------------------------------------------------------
@@ -61,12 +66,14 @@ __all__ = ["WALL", "INLET", "OUTLET", "SYM", "CSide", "Solver", "SA", "Laminar",
 class CSide:
     """Boundary kinds per face of one side with Cartesian velocity values per face.
     WALL: (u, v) = wall velocity; INLET: (u, v) = inflow velocity, or p0 (total pressure) if given;
-    OUTLET: p_out from the solver; SYM: no values. scal: inlet values of transported scalars."""
+    OUTLET: p_out from the solver, or per face from ``pout`` if given; SYM: no values; CUT (side S only): wake
+    cut, no values. scal: inlet values of transported scalars."""
     kind: np.ndarray
     u: np.ndarray
     v: np.ndarray
     p0: np.ndarray | None = None
     scal: dict = field(default_factory=dict)
+    pout: np.ndarray | None = None
 
     @staticmethod
     def uniform(n, kind, u=0.0, v=0.0, p0=None, **scal):
@@ -111,7 +118,9 @@ class LinMap:
 class Solver:
     def __init__(self, X, Y, nu, W=None, E=None, S=None, N=None, periodic_x=False, fx=0.0, fy=0.0,
                  p_out=0.0, closure=None, second_order=True, turb_second_order=False, nut_relax=1.0,
-                 p_extrap=True, p0_relax=1.0, lu_reuse=0, lin_tol=1e-10, lin_maxit=30):
+                 p_extrap=True, p0_relax=1.0, lu_reuse=0, lin_tol=1e-10, lin_maxit=30, bc_hook=None,
+                 rc_grad=None, rc_implicit=False, implicit_skew=False,
+                 dc_off=None, dc_kappa=None, dc_implicit=False, prec_compact=False, lin_restarts=1):
         X, Y = np.asarray(X, float), np.asarray(Y, float)
         self.X, self.Y = X, Y
         nx, ny = X.shape[0] - 1, X.shape[1] - 1
@@ -128,6 +137,21 @@ class Solver:
         if periodic_x:
             W = E = CSide.uniform(ny, 0)
         self.sides = dict(W=W, E=E, S=S, N=N)
+        # C-grid wake cut (option): S faces of kind CUT, partner face nx-1-k
+        self.cut = None
+        if S is not None and np.any(S.kind == CUT):
+            ck = np.flatnonzero(S.kind == CUT)
+            if not np.all(S.kind[nx - 1 - ck] == CUT):
+                raise ValueError("CUT faces on side S must pair face k with face nx-1-k")
+            self.cut = ck
+        self.bc_hook = bc_hook          # optional callable(solver) at the start of every outer iteration
+        self.prec_compact, self.lin_restarts = prec_compact, lin_restarts  # see _linsolve_compact
+        self.dc_implicit = dc_implicit  # True: kappa-scheme convection in the matrix (no deferred correction)
+        self.dc_kappa = dc_kappa        # None: van Leer limited face values (rans2d); a number: kappa scheme
+        self.dc_off = None if dc_off is None else np.asarray(dc_off, bool)  # faces without deferred correction
+        self.implicit_skew = implicit_skew  # True: also the pressure and velocity skew corrections implicit
+        self.rc_implicit = rc_implicit  # True: Rhie-Chow gradient term implicit (same steady equations)
+        self.rc_grad = rc_grad          # None: cell_grad in the Rhie-Chow term; "central": central_grad
         self.closure = closure if closure is not None else Laminar()
         self._geometry()
         self._faces()
@@ -186,6 +210,9 @@ class Solver:
             xe[-1, 1:-1], ye[-1, 1:-1] = mirror(xc[-1], yc[-1], X[-1, :-1], Y[-1, :-1], X[-1, 1:], Y[-1, 1:])
         xe[1:-1, 0], ye[1:-1, 0] = mirror(xc[:, 0], yc[:, 0], X[:-1, 0], Y[:-1, 0], X[1:, 0], Y[1:, 0])
         xe[1:-1, -1], ye[1:-1, -1] = mirror(xc[:, -1], yc[:, -1], X[:-1, -1], Y[:-1, -1], X[1:, -1], Y[1:, -1])
+        if self.cut is not None:            # wake cut: the ghost is the partner cell itself
+            ck = self.cut
+            xe[ck + 1, 0], ye[ck + 1, 0] = xc[nx - 1 - ck, 0], yc[nx - 1 - ck, 0]
         if self.periodic_x:
             sx, sy = self.shift
             for J in (0, ny + 1):
@@ -225,6 +252,9 @@ class Solver:
         Sx_j, Sy_j = -(By2 - Ay2), Bx2 - Ax2
         P_j, N_j = self._eidx(i + 1, J), self._eidx(i + 1, J + 1)
         U_j = np.where(J - 1 >= 0, self._eidx(i + 1, np.maximum(J - 1, 0)), -1)
+        if self.cut is not None:            # across the wake cut: the partner's j = 1 cell
+            oncut = (J == 0) & np.isin(i, self.cut)
+            U_j = np.where(oncut, self._eidx(nx - i, 1 + 1), U_j)
         D_j = np.where(J + 2 <= ny + 1, self._eidx(i + 1, np.minimum(J + 2, ny + 1)), -1)
         vA_j, vB_j = i * (ny + 1) + J, (i + 1) * (ny + 1) + J
         side_j = np.where(J == 0, 2, np.where(J == ny, 3, -1))       # 2: S (P ghost), 3: N (N ghost)
@@ -257,6 +287,10 @@ class Solver:
         self.rN = np.where(self.Nin, self._cidx(self.fN // (ny + 2) - 1, self.fN % (ny + 2) - 1), -1)
         # Rhie-Chow active on interior and periodic faces
         self.rc_on = (self.fside < 0) | (per & (self.fside <= 1))
+        self.fcut = np.zeros(self.nf, bool)
+        if self.cut is not None:
+            self.fcut = (self.fside == 2) & np.isin(self.fk, self.cut)
+            self.rc_on = self.rc_on | self.fcut
         # cell -> ext
         ii, jj = np.meshgrid(np.arange(nx), np.arange(ny), indexing="ij")
         self.c2e = self._eidx(ii.ravel() + 1, jj.ravel() + 1)
@@ -309,6 +343,18 @@ class Solver:
         self.Fv = sp.csr_matrix((np.full(2 * self.nf, 0.5), (fr, fc)), shape=(self.nf, nv))
         self.CGx, self.CGy = (self.Cv @ self.Gx).tocsr(), (self.Cv @ self.Gy).tocsr()
         self.FGx, self.FGy = (self.Fv @ self.Gx).tocsr(), (self.Fv @ self.Gy).tocsr()
+        if self.cut is not None:
+            # the two copies of a wake-cut face use the mean of their face gradients (they differ only where
+            # an end vertex is the trailing edge or a far corner), so both see the same flux: conservative
+            fc = np.flatnonzero(self.fcut)
+            part = np.empty(self.nf, int)
+            part[fc] = fc[np.argsort(nx - 1 - self.fk[fc])][np.argsort(np.argsort(self.fk[fc]))]
+            Pm = sp.identity(self.nf, format="lil")
+            for f in fc:
+                Pm[f, f] = 0.5
+                Pm[f, part[f]] = 0.5
+            Pm = Pm.tocsr()
+            self.FGx, self.FGy = (Pm @ self.FGx).tocsr(), (Pm @ self.FGy).tocsr()
         # ext -> interior source cell
         I, J = np.meshgrid(np.arange(nx + 2), np.arange(ny + 2), indexing="ij")
         if self.periodic_x:
@@ -316,6 +362,9 @@ class Solver:
         else:
             Is = np.clip(I, 1, nx)
         Js = np.clip(J, 1, ny)
+        if self.cut is not None:            # wake-cut ghosts copy the partner cell
+            m = (J == 0) & np.isin(I - 1, self.cut)
+            Is = np.where(m, nx - I + 1, Is)
         self.e2c = self._cidx(Is - 1, Js - 1).ravel()
 
     # ---------------- boundary maps ----------------
@@ -377,6 +426,7 @@ class Solver:
                     rows[e] = ({f * nc + i * ny + j: 1.0}, {})
         ring = self._ring()
         nb = len(ring)
+        self.ring_slot = {(r[2], r[3]): b for b, r in enumerate(ring)}   # (side, face) -> ghost number b
         slots = np.zeros(3 * nb)                 # per ghost: (cu, cv, cp)
         self._pext = []                          # (slot, interior cell, ghost ext) for pressure extrapolation
         self._p0in = []                          # (slot base, k-side info) for total-pressure inlets
@@ -391,6 +441,11 @@ class Solver:
                 continue
             s = self.sides[side]
             kd = s.kind[k]
+            if kd == CUT:
+                cs = (nx - 1 - k) * ny
+                for f in range(3):
+                    rows[f * ne + gi] = ({f * nc + cs: 1.0}, {})
+                continue
             U, V, P_ = (0 * ne + gi, 1 * ne + gi, 2 * ne + gi)
             cu, cv, cp = 3 * b, 3 * b + 1, 3 * b + 2
             pu, pv, pp = 0 * nc + ci, 1 * nc + ci, 2 * nc + ci
@@ -399,20 +454,26 @@ class Solver:
                 rows[V] = ({pv: -1.0}, {cv: 1.0})
                 rows[P_] = ({pp: 1.0}, {cp: 1.0})
                 slots[cu], slots[cv] = 2 * s.u[k], 2 * s.v[k]
-                self._pext.append((cp, ci, gi))
+                if self.p_extrap == "line":
+                    rows[P_] = self._pline(side, k, ci, gi)
+                else:
+                    self._pext.append((cp, ci, gi))
                 if kd == INLET and s.p0 is not None:
                     self._p0in.append((cu, cv, ci, gi, n, s.p0[k]))
             elif kd == OUTLET:
                 rows[U] = ({pu: 1.0}, {})
                 rows[V] = ({pv: 1.0}, {})
                 rows[P_] = ({pp: -1.0}, {cp: 1.0})
-                slots[cp] = 2 * self.p_out
+                slots[cp] = 2 * (self.p_out if s.pout is None else s.pout[k])
             elif kd == SYM:
                 R = np.eye(2) - 2 * np.outer(n, n)
                 rows[U] = ({pu: R[0, 0], pv: R[0, 1]}, {})
                 rows[V] = ({pu: R[1, 0], pv: R[1, 1]}, {})
-                rows[P_] = ({pp: 1.0}, {cp: 1.0})
-                self._pext.append((cp, ci, gi))
+                if self.p_extrap == "line":
+                    rows[P_] = self._pline(side, k, ci, gi)
+                else:
+                    rows[P_] = ({pp: 1.0}, {cp: 1.0})
+                    self._pext.append((cp, ci, gi))
             else:
                 raise ValueError(f"boundary kind {kd} on side {side} face {k}")
         self._corners(rows, 3)
@@ -434,6 +495,19 @@ class Solver:
             cex = self.c2e[self._pext_c]
             self._pext_dx = xe[self._pext_g] - xe[cex]
             self._pext_dy = ye[self._pext_g] - ye[cex]
+
+    def _pline(self, side, k, ci, gi):
+        """p_extrap="line" (option): ghost pressure by linear extrapolation along the grid line through the
+        boundary cell P and the next interior cell P2, p_G = p_P + (p_P - p_P2) |x_G - x_P| / |x_P - x_P2|. A fixed
+        row of the ghost map (no lagged gradient)."""
+        nx, ny, nc = self.nx, self.ny, self.nc
+        i, j = divmod(ci, ny)
+        i2, j2 = {"W": (i + 1, j), "E": (i - 1, j), "S": (i, j + 1), "N": (i, j - 1)}[side]
+        c2 = i2 * ny + j2
+        xe, ye = self.xe.ravel(), self.ye.ravel()
+        eP, e2 = self.c2e[ci], self.c2e[c2]
+        a = np.hypot(xe[gi] - xe[eP], ye[gi] - ye[eP]) / np.hypot(xe[eP] - xe[e2], ye[eP] - ye[e2])
+        return ({2 * nc + ci: 1.0 + a, 2 * nc + c2: -a}, {})
 
     def _corners(self, rows, nfield):
         nx, ny, ne = self.nx, self.ny, self.next
@@ -470,7 +544,9 @@ class Solver:
                 continue
             s = self.sides[side]
             kd = s.kind[k]
-            if kd == WALL:
+            if kd == CUT:
+                rows[gi] = ({(nx - 1 - k) * ny: 1.0}, {})
+            elif kd == WALL:
                 rows[gi] = ({ci: -1.0 if wall == "zero" else 1.0}, {})
             elif kd == INLET:
                 rows[gi] = ({}, {b: 1.0})
@@ -528,6 +604,16 @@ class Solver:
     def cell_grad(self, phie):
         return self.CGx @ phie, self.CGy @ phie
 
+    def _rc_grad(self, pe):
+        """Cell pressure gradient used in the Rhie-Chow term: ``cell_grad`` (default) or, with
+        rc_grad="central", ``central_grad`` (index-space central differences with the chain rule; along a grid
+        line the term is then the classic fourth-difference smoothing, which stays stable on the stretched,
+        curved, high-aspect-ratio cells of airfoil C-grids where the lagged vertex-based gradient is not)."""
+        if self.rc_grad == "central":
+            gx, gy = self.central_grad(pe.reshape(self.nx + 2, self.ny + 2))
+            return gx.ravel(), gy.ravel()
+        return self.cell_grad(pe)
+
     def central_grad(self, pe):
         """Cell-centre gradient of an extended (nx+2, ny+2) field by central differences in index space and
         the chain rule (rans2d's central difference on a Cartesian grid)."""
@@ -563,6 +649,26 @@ class Solver:
         return self.nu + m.values(self.nut.ravel()).ravel()
 
     # ---------------- dynamic boundary constants ----------------
+    def set_boundary_values(self, side, k, u=None, v=None, pout=None):
+        """Change boundary data of faces k of a side after construction (for a bc_hook, e.g. a far field whose
+        values depend on the solution): u, v for WALL and INLET faces (fixed-velocity inlets only), pout for
+        OUTLET faces. The face kinds (hence the linear ghost maps) stay as built."""
+        s = self.sides[side]
+        k = np.atleast_1d(np.asarray(k, int))
+        b = np.array([self.ring_slot[(side, int(q))] for q in k], int)
+        sl = self.muvp.slots
+        if u is not None:
+            s.u[k] = u
+            sl[3 * b] = 2.0 * s.u[k]
+        if v is not None:
+            s.v[k] = v
+            sl[3 * b + 1] = 2.0 * s.v[k]
+        if pout is not None:
+            if s.pout is None:
+                s.pout = np.full(len(s.kind), float(self.p_out))
+            s.pout[k] = pout
+            sl[3 * b + 2] = 2.0 * s.pout[k]
+
     def _update_slots(self):
         sl = self.muvp.slots
         if self._pext and self.p_extrap:
@@ -590,8 +696,47 @@ class Solver:
         sC = np.where(pos, 0.0, self.sN)
         sD = np.where(pos, self.sN, 0.0)
         with np.errstate(all="ignore"):
-            ho = _tvd(phie[iU], phie[iC], phie[iD], sU, sC, sD, self.sF)
+            if self.dc_kappa is None:
+                ho = _tvd(phie[iU], phie[iC], phie[iD], sU, sC, sD, self.sF)
+            else:                     # option: unlimited kappa scheme (kappa = 1/3: third-order upwind-biased)
+                k = self.dc_kappa
+                gD = (phie[iD] - phie[iC]) / (sD - sC)
+                gU = (phie[iC] - phie[iU]) / (sC - sU)
+                ho = phie[iC] + (0.5 * (1 + k) * gD + 0.5 * (1 - k) * gU) * (self.sF - sC)
+                ho = np.where(np.isfinite(ho), ho, phie[iC])
+        if self.dc_off is not None:
+            ok = ok & ~self.dc_off
         return np.where(ok, F * (ho - phie[iC]), 0.0)
+
+    def _kappa_matrix(self, F):
+        """dc_implicit (option): the kappa-scheme convective correction F (phi_f - phi_C) as a matrix on ext
+        columns (nc x next), linear in phi for the current flux directions: phi_f - phi_C = a (phi_D - phi_C)
+        + b (phi_C - phi_U), a = (1 + kappa)/2 (s_f - s_C)/(s_D - s_C), b = (1 - kappa)/2 (s_f - s_C)/(s_C - s_U).
+        Faces without a far-upwind cell (boundaries) and dc_off faces get none, as in the deferred correction."""
+        k = 1.0 / 3.0 if self.dc_kappa is None else self.dc_kappa
+        pos = F >= 0
+        U, D = self.fU, self.fD
+        ok = np.where(pos, U >= 0, D >= 0)
+        if self.dc_off is not None:
+            ok = ok & ~self.dc_off
+        iU = np.where(pos, np.maximum(U, 0), np.maximum(D, 0))
+        iC = np.where(pos, self.fP, self.fN)
+        iD = np.where(pos, self.fN, self.fP)
+        sU = np.where(pos, self.sU, self.sD)
+        sC = np.where(pos, 0.0, self.sN)
+        sD = np.where(pos, self.sN, 0.0)
+        with np.errstate(all="ignore"):
+            a = 0.5 * (1 + k) * (self.sF - sC) / (sD - sC)
+            b = 0.5 * (1 - k) * (self.sF - sC) / (sC - sU)
+        a = np.where(ok & np.isfinite(a), a, 0.0) * F
+        b = np.where(ok & np.isfinite(b), b, 0.0) * F
+        cols = [iD, iC, iU]
+        vals = [a, b - a, -b]
+        rP, rN, Pin, Nin = self.rP, self.rN, self.Pin, self.Nin
+        r = np.concatenate([rP[Pin]] * 3 + [rN[Nin]] * 3)
+        c = np.concatenate([cc[Pin] for cc in cols] + [cc[Nin] for cc in cols])
+        v = np.concatenate([vv[Pin] for vv in vals] + [-vv[Nin] for vv in vals])
+        return sp.csr_matrix((v, (r, c)), shape=(self.nc, self.next))
 
     def _cd_matrix(self, gam_f, F):
         """Implicit upwind convection + orthogonal diffusion on ext columns (nc x next) and diag sum."""
@@ -630,15 +775,23 @@ class Solver:
         fux, fuy, fvx, fvy = self.FGx @ ue, self.FGy @ ue, self.FGx @ ve, self.FGy @ ve
         fpx, fpy = self.FGx @ pe, self.FGy @ pe
         Acd = self._cd_matrix(gam_f, F)
+        imp = self.implicit_skew
         # explicit face fluxes (out of P)
-        qu = -gam_f * (fux * self.Tx + fuy * self.Ty) - nut_f * (fux * self.Sx + fvx * self.Sy)
-        qv = -gam_f * (fvx * self.Tx + fvy * self.Ty) - nut_f * (fuy * self.Sx + fvy * self.Sy)
-        if self.second_order:
+        if imp:                       # these diffusion parts go into the matrix below
+            qu, qv = np.zeros(self.nf), np.zeros(self.nf)
+        else:
+            qu = -gam_f * (fux * self.Tx + fuy * self.Ty) - nut_f * (fux * self.Sx + fvx * self.Sy)
+            qv = -gam_f * (fvx * self.Tx + fvy * self.Ty) - nut_f * (fuy * self.Sx + fvy * self.Sy)
+        Akap = None
+        if self.second_order and self.dc_implicit:
+            Akap = self._kappa_matrix(F)
+        elif self.second_order:
             qu = qu + self._dc_face(ue, F)
             qv = qv + self._dc_face(ve, F)
-        skew = fpx * (self.fxm - self.mx) + fpy * (self.fym - self.my)
-        qu = qu + skew * self.Sx
-        qv = qv + skew * self.Sy
+        if not imp:
+            skew = fpx * (self.fxm - self.mx) + fpy * (self.fym - self.my)
+            qu = qu + skew * self.Sx
+            qv = qv + skew * self.Sy
         bu = self.fx * vol - self._scatter(qu)
         bv = self.fy * vol - self._scatter(qv)
         # pressure: p_f = (p_P + p_N)/2 on ext columns
@@ -658,14 +811,45 @@ class Solver:
         dg = M.diagonal()
         aP = 0.5 * (dg[:nc] + dg[nc:2 * nc])
         self.aP = aP
+        # options: corrections in the matrix ("extra" blocks; same steady equations as the lagged default)
+        Mx = None
+        if imp or Akap is not None:
+            K = self._rc_K
+            Axx = Akap if Akap is not None else Z
+            if Akap is not None and self.prec_compact == "kappa":
+                # the kappa convection goes into the preconditioner too (and so into the compact matrix)
+                Mk = (sp.bmat([[Akap, Z, Z], [Z, Akap, Z]], format="csr") @ E).tocsr()
+                M = (M + Mk).tocsr()
+                bm = bm - sp.bmat([[Akap, Z, Z], [Z, Akap, Z]], format="csr") @ c0
+                Axx = Z
+            Auu, Avv, Auv, Avu, Gx2, Gy2 = Axx, Axx, Z, Z, Z, Z
+            if imp:
+                # non-orthogonal diffusion and the transpose stress (nu_t), flux out of P:
+                # q_u = -gam (grad u . T) - nu_t (u_x S_x + v_x S_y), q_v = -gam (grad v . T) - nu_t (u_y S_x + v_y S_y)
+                GT = sp.diags(gam_f * self.Tx) @ self.FGx + sp.diags(gam_f * self.Ty) @ self.FGy
+                Auu = Axx - K @ (GT + sp.diags(nut_f * self.Sx) @ self.FGx)
+                Auv = -K @ (sp.diags(nut_f * self.Sy) @ self.FGx)
+                Avu = -K @ (sp.diags(nut_f * self.Sx) @ self.FGy)
+                Avv = Axx - K @ (GT + sp.diags(nut_f * self.Sy) @ self.FGy)
+                Gs = self._skew_G()   # face-pressure skew correction
+                Gx2 = K @ sp.diags(self.Sx) @ Gs
+                Gy2 = K @ sp.diags(self.Sy) @ Gs
+            Mx = sp.bmat([[Auu, Auv, Gx2], [Avu, Avv, Gy2]], format="csr")
+            bm = bm - Mx @ c0
+            Mx = (Mx @ E).tocsr()
         # continuity with Rhie-Chow
         ae = aP[self.e2c]
         vole = vol[self.e2c]
         Dp = np.where(self.rc_on, 0.5 * (vole[self.fP] / ae[self.fP] + vole[self.fN] / ae[self.fN]) * self.kf, 0.0)
-        cgx, cgy = self.cell_grad(pe)
+        cgx, cgy = self._rc_grad(pe)
         cgx, cgy = cgx[self.e2c], cgy[self.e2c]
         gbar_d = 0.5 * ((cgx[self.fP] + cgx[self.fN]) * self.dx_f + (cgy[self.fP] + cgy[self.fN]) * self.dy_f)
-        qc = Dp * gbar_d + self._uskew(fux, fuy, fvx, fvy)
+        if imp:
+            qc = np.zeros(self.nf)
+        elif self.rc_implicit:        # option: the Rhie-Chow gradient term in the matrix (same equations)
+            qc = self._uskew(fux, fuy, fvx, fvy)
+        else:
+            qc = Dp * gbar_d + self._uskew(fux, fuy, fvx, fvy)
         bc = -self._scatter(qc)
 
         def cmat(cP, cN):
@@ -677,12 +861,32 @@ class Solver:
                          format="csr")
         Cm = (Cext @ E).tocsr()
         bc = bc - Cext @ c0
+        Cx = None
+        if self.rc_implicit or imp:
+            Cpx = self._rc_K @ sp.diags(Dp) @ self._rc_Gd()
+            Cux, Cvx = Z, Z
+            if imp:                   # face-velocity skew correction
+                Gs = self._skew_G()
+                on = self.skew_on.astype(float)
+                Cux = self._rc_K @ sp.diags(on * self.Sx) @ Gs
+                Cvx = self._rc_K @ sp.diags(on * self.Sy) @ Gs
+            Cx = sp.hstack([Cux, Cvx, Cpx], format="csr")
+            bc = bc - Cx @ c0
+            Cx = (Cx @ E).tocsr()
         A = sp.vstack([M, Cm], format="csr")
         rhs = np.concatenate([bm, bc])
-        if np.isfinite(cfl):
-            d = np.concatenate([aP, aP]) / cfl
+        if np.ndim(cfl) > 0 or np.isfinite(cfl):        # cfl: a number or an array per cell (option)
+            c2 = np.concatenate([cfl, cfl]) if np.ndim(cfl) > 0 else cfl
+            d = np.concatenate([aP, aP]) / c2
             A = A + sp.diags(np.concatenate([d, np.zeros(nc)]))
             rhs[:2 * nc] += d * np.concatenate([self.u, self.v])
+        if Mx is not None or Cx is not None:
+            Zm, Zc = sp.csr_matrix((2 * nc, 3 * nc)), sp.csr_matrix((nc, 3 * nc))
+            Ax = sp.vstack([Mx if Mx is not None else Zm, Cx if Cx is not None else Zc], format="csr")
+            self._A_compact = A
+            A = (A + Ax).tocsr()
+        else:
+            self._A_compact = None
         if not self.has_pfix:
             A = A.tolil()
             r0 = 2 * nc
@@ -692,6 +896,33 @@ class Solver:
             A = A.tocsr()
         self._rc = (Dp, gbar_d)
         return A.tocsc(), rhs
+
+    def _rc_Gd(self):
+        """Matrix (nf x next) of the Rhie-Chow term grad(p)_bar_f . d_PN acting on the ghost-extended pressure
+        (the same cell gradient as the lagged default), and the scatter K (nc x nf); built once."""
+        if getattr(self, "_rc_Gd_m", None) is None:
+            nf = self.nf
+            cP, cN = self.e2c[self.fP], self.e2c[self.fN]
+            r = np.concatenate([np.arange(nf), np.arange(nf)])
+            Sel = sp.csr_matrix((np.full(2 * nf, 0.5), (r, np.concatenate([cP, cN]))), shape=(nf, self.nc))
+            self._rc_Gd_m = (sp.diags(self.dx_f) @ Sel @ self.CGx + sp.diags(self.dy_f) @ Sel @ self.CGy).tocsr()
+        return self._rc_Gd_m
+
+    def _skew_G(self):
+        """Matrix (nf x next): face gradient . (x_f - midpoint of P, N) (the skew corrections), built once."""
+        if getattr(self, "_skew_G_m", None) is None:
+            self._skew_G_m = (sp.diags(self.fxm - self.mx) @ self.FGx + sp.diags(self.fym - self.my) @ self.FGy).tocsr()
+        return self._skew_G_m
+
+    @property
+    def _rc_K(self):
+        if getattr(self, "_rc_K_m", None) is None:
+            Pin, Nin = self.Pin, self.Nin
+            r = np.concatenate([self.rP[Pin], self.rN[Nin]])
+            c = np.concatenate([np.flatnonzero(Pin), np.flatnonzero(Nin)])
+            v = np.concatenate([np.ones(Pin.sum()), -np.ones(Nin.sum())])
+            self._rc_K_m = sp.csr_matrix((v, (r, c)), shape=(self.nc, self.nf))
+        return self._rc_K_m
 
     def _uskew(self, fux, fuy, fvx, fvy):
         """Lagged correction of the face velocity from the P-N midpoint to the face centre. Off at WALL and SYM
@@ -714,7 +945,7 @@ class Solver:
             ae = self.aP[self.e2c]
             vole = self.vol.ravel()[self.e2c]
             Dp = np.where(self.rc_on, 0.5 * (vole[fP] / ae[fP] + vole[fN] / ae[fN]) * self.kf, 0.0)
-            cgx, cgy = self.cell_grad(pe)
+            cgx, cgy = self._rc_grad(pe)
             cgx, cgy = cgx[self.e2c], cgy[self.e2c]
             gbar_d = 0.5 * ((cgx[fP] + cgx[fN]) * self.dx_f + (cgy[fP] + cgy[fN]) * self.dy_f)
             F = F - Dp * ((pe[fN] - pe[fP]) - gbar_d)
@@ -759,6 +990,8 @@ class Solver:
         it (relative residual lin_tol); a fresh factorisation is made when the factor is k iterations old or
         GMRES does not reach lin_tol in lin_maxit iterations. Same fixed point; only the cost changes."""
         k = self.lu_reuse
+        if getattr(self, "_A_compact", None) is not None and self.prec_compact:
+            return self._linsolve_compact(A, rhs)
         if k <= 1:
             return spla.spsolve(A, rhs)
         x0 = np.concatenate([self.u, self.v, self.p])
@@ -772,12 +1005,47 @@ class Solver:
                 self.lin_stats["gmres"] += 1
                 self.lin_stats["gmres_it"] += len(res)
                 return x
-        self._lu = spla.splu(A)
+        self._lu = self._factor(A)
         self._lu_age = 1
         self.lin_stats["lu"] += 1
         return self._lu.solve(rhs)
 
+    def _factor(self, A):
+        return spla.splu(A)
+
+    def _linsolve_compact(self, A, rhs):
+        """prec_compact (option): GMRES on the full matrix (with the implicit corrections) preconditioned by the
+        LU factor of the compact matrix (first-order convection, orthogonal diffusion, compact pressure terms:
+        the default stencil). The factor is kept for up to max(lu_reuse, 1) outer iterations. The solve is
+        inexact (residual reduced by lin_tol from its value at the current state, or lin_maxit x lin_restarts iterations); the fixed point is the full
+        discrete system's."""
+        if self._lu is None or self._lu_age >= max(self.lu_reuse, 1):
+            P = self._A_compact
+            if not self.has_pfix:
+                P = P.tolil()
+                r0 = 2 * self.nc
+                P.rows[r0] = [r0]
+                P.data[r0] = [1.0]
+            self._lu = self._factor(P.tocsc())
+            self._lu_age = 0
+            self.lin_stats["lu"] += 1
+        x0 = np.concatenate([self.u, self.v, self.p])
+        M = spla.LinearOperator(A.shape, self._lu.solve)
+        res = []
+        r0 = np.linalg.norm(rhs - A @ x0)     # relative to the residual at the current state
+        x, info = spla.gmres(A, rhs, x0=x0, M=M, rtol=0.0, atol=self.lin_tol * r0, restart=self.lin_maxit,
+                             maxiter=self.lin_restarts, callback=lambda r: res.append(r), callback_type="pr_norm")
+        self._lu_age += 1
+        self.lin_stats["gmres"] += 1
+        self.lin_stats["gmres_it"] += len(res)
+        self.lin_stats["gmres_fail"] = self.lin_stats.get("gmres_fail", 0) + int(info != 0)
+        if not np.all(np.isfinite(x)):
+            raise FloatingPointError("linear solve failed")
+        return x
+
     def iterate(self, cfl=np.inf, relax=1.0):
+        if self.bc_hook is not None:
+            self.bc_hook(self)
         A, rhs = self.assemble(cfl)
         x = self._linsolve(A, rhs)
         nc = self.nc
