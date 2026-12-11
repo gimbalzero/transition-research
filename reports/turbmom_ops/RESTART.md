@@ -84,6 +84,21 @@ shear layer; floor clip form zero at x/H 4-5.5 (inherits #48, strained). Width s
 mixed. A blind expectation for the unopened alpha = 6 profiles is recorded in D43 section 6 (weak: see the judge).
 Open: a measurement below 0.15 H in the recovery region (none committed) is what would decide #45.
 
+LINE STRUCTURE ADOPTED, 17:15 UTC (owner decision; built in 7e5b283): read lines.md, goal.md, requirements.md,
+coverage.md, scoreboard.md, strategy_review.md, ideas/backlog.md, second_opinion.md, prior_art.md,
+external_review_brief.md. The incumbent (Result 61) is benched; lines `stability`, `nonlocal` and `wildcard` have
+charters and state files but NO lead sessions yet: launch them (skill turbmom-line-lead, branch line/<id>, the prompt
+in orchestration.md) only AFTER the history rewrite below, so their long-lived branches start on the new history.
+The fourth slot is for the scout's first surviving audition. The heartbeat prompt was revised to match. Open owner
+decisions: the licence; starting a second-opinion judge in the other runtime; sending the outside-reader brief.
+
+CI, 17:10 UTC: jobs run again (public repository). The re-run on f45976e passed plan, integrity and both test jobs;
+verify-logs shard 3 FAILED on validation/turbmom_rans2d_backstep_l2.py with "RuntimeError: Factor is exactly
+singular" in rans2d_fast (splu in the turbulence scalar step); the other six scripts of that shard passed, including
+turbmom_rans2d_flatplate (the solver-path fix of 8e6df48 works on the runner). The same script passed here earlier
+on numpy 2.5.5; the local gate with the pins is replaying it now. Cause not yet found: fix it (never skip) before
+merging solver work.
+
 PENDING, owner-approved 17:00 UTC (do once the three running sessions are merged and archived, not before): the
 repository is now public (owner's action, about 16:55 UTC; CI jobs start again). The eight oldest commits (2026-11-29,
 hyptran) carry a personal address as author and committer. Rewrite those to the account's GitHub noreply address,
