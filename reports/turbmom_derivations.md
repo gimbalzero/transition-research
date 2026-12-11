@@ -1647,3 +1647,11 @@ reproduces Λ_a pointwise), then held fixed. PASS requires all: (1) pipe (Re_τ 
 heights; (3) Couette (Re_τ 509, 989) predicted Λ_a within ±15% at y/h 0.3–0.7 (there τ/|dτ/dy| is infinite, so the
 prediction is 2.86 y; this tests whether the log-layer length alone is right in Couette, which D34 suggests it is
 not: Λ/y ≈ 4–4.5). If (3) fails, the cap form may still hold for (1)–(2); reported separately.
+
+**D36 screen result: FAIL on all three** (`validation/turbmom_d36_stress_gradient_cap.py` + `.log`). The cap
+c · τ/|dτ/dy| has the wrong shape: even in the calibration case the pointwise c rises 1.3 → 3.1 from y/h 0.3 to 0.7
+(the measured active length falls much more slowly than h − y). With c = 2.03 the pipe and boundary layer are 20–60%
+long at y/ℓ 0.3–0.5 and 5–35% short at 0.7. Dropped. One useful by-product: in active terms (F = 2) Couette's
+length is the log-layer 2.86 y within 5% out to y/h 0.4 at every Re, and only beyond that runs 15–27% longer at
+Re_τ 509/989. So D34's "Λ/y ≈ 4–4.5 everywhere" was the DNS-k length; the active Couette length departs from the
+wall law only in the core half, where Result 98 also found the missing energy.
