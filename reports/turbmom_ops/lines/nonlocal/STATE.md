@@ -294,3 +294,11 @@ a factor 2 across the five heights.
 **Keep** if both hold at four of five heights. **Drop** if E(32) ≥ E(20) within reading error at three or more
 heights, or the L spread exceeds 2×. Known caveats (D43, both judges): the excess is resolved only at the sampled
 heights; a thinner wall layer below 0.15 H is not excluded; the C_f reference velocity is unverified (does not enter R).
+
+**Outcome of S6 (2026-12-11, screen-grade; `sketches/s6_recovery_memory.out`). DROP.** By the declared rule both
+tests fail. E(32) ≥ E(20) within reading error at four of five heights: the excess grows at y/H 0.15 (0.23 → 0.29) and
+0.6 (0.04 → 0.27), and falls only within error at 0.2 and 0.3. The fitted memory lengths spread by 5.8× (L/H 12, 16,
+25, 72, and growth at 0.6). At x/H 32 the ratio l/(κy) is nearly uniform, 1.27-1.38 over y/H 0.15-0.6, while at
+x/H 20 it ranges from 1.04 to 1.48. That looks like a different equilibrium of the recovering layer (a uniform
+factor, as if κ were about 0.52, or an origin shift of y), not the fading imprint of the shear layer. A fading
+upstream kernel of the line's kind does not explain the L7 excess on these data. Stopped here as instructed.
