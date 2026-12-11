@@ -304,14 +304,15 @@
       ],
       "blocks": [],
       "p_success": 0.7,
-      "p_basis": "narrowed 2026-12-11 by a screen: the R61 attributions are already established (R61 l-shape, R62-R64, D30); only this question remains open, data only, about 1 h; not tautological if k is compared directly",
+      "p_basis": "closed by data-only arithmetic on committed logs (discriminator DESIGN 2026-12-11): R74 deficit mostly energy level; K2 (measured k level) is 2% below the DNS rate, rest is target choice. Remaining R74 residual has an oracle design on file, not reserved.",
       "cost_hours": 1.0,
       "depends_on": [],
-      "status": "open",
+      "status": "done",
       "evidence": [
         "validation/turbmom_r74_kwidth.log",
         "data/mixing_layer_rogers_moser1994/fig14_normal_stresses.csv",
-        "validation/turbmom_d30_wake_energy_integral.log"
+        "validation/turbmom_d30_wake_energy_integral.log",
+        "reports/turbmom_ops/discriminator/mixing_layer_level_design.md"
       ]
     },
     {
