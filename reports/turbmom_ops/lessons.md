@@ -93,3 +93,6 @@ Each lesson: evidence, then the change made. The parent updates this after every
   the gate first. The cause was a test that compared a solver output with a constant frozen on one CPU using `==`:
   GitHub runners differ in CPU, so the last bit differs. Freeze references with a relative tolerance (1e-12), and use
   exact equality only within one process.
+- (2026-12-11) Blame a cause only in the closure that has it. The first failure-cause table attributed Result 61's
+  held-out misses to "one C for all free-shear layers" (#4), but R61 is a mixing-length rule with no C and no T.
+  Before writing a cause, check that the assumption exists in that rule's equations.
