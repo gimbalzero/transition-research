@@ -12,7 +12,10 @@ site; its relax → 0 limit is 0.0858–0.0860, on the band edge (fail by the ba
 Context. `validation/turbmom_scorecard_k_r61.log` flagged wall jet S as 0.0671 (wj_dx 0.005) against 0.0789 (wj_dx 0.01),
 and y_m/y½ as 0.132 against 0.118. It also starred the round jet (0.0855*), the plane wake (0.0663*) and the two ratios.
 
-## Scripts and logs (all reproduced by `tools/verify_logs.py`; replay times on 2 cores)
+## Scripts and logs (replay times on 2 cores)
+
+Verification at commit 061374a: `tools/verify_logs.py --jobs 2` OK on all five scripts (ENV python 3.13.18,
+numpy 2.5.3, scipy 1.18.1); `pytest -q` 200 passed, 1 skipped.
 
 | Script | What it varies | Replay |
 |---|---|---|
