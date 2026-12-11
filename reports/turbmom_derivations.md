@@ -3226,3 +3226,136 @@ OK). Parts:
 
 No law test. Ledger rows #40–#44 added. N8 is closed for the forms examined. The next step derivation should start
 from #43 in the recovery region: a carried length (an inference to be tested), not an ownership rule.
+
+## D43 (2026-12-11). After reattachment on the step: can the recovery region be written as two layers, a wall-owned inner layer grown from reattachment under fluid whose length is inherited from the separated shear layer, and is the shear layer's own length set by its width or by a wall? Status: OPEN (tests declared; results pending)
+
+Planner item `sep-step-law`, derivation stage, after D42 (negative, #43 broken in the recovery region). Check script
+`validation/turbmom_d43_recovery_layer.py` (log alongside). Data only: no solver is run anywhere in this entry.
+Ledger rows from #45 on. Constants are R61's (`principle.CONST`: κ 0.401, A 25.2, p 0.639, c_eff 1.118); D42's
+data tests used κ 0.41, which moves every l/(κy) by 2%.
+
+### 1. Question and literature
+
+D42 found, on Driver & Seegmiller (1985) α = 0, that at x/H 6.5–10 and y/H 0.15–0.3 the measured gradient mixing
+length is 1.4–4.3 κy, against 0.8 upstream, relaxing to 1.2–1.3 by x/H 20–32. A parent screen (RESTART, 14:50 UTC;
+scratch, not committed) found that a streamline relaxation of l with an eddy-turnover time does not order the excess
+and suggested a layer growing from the floor. D43 asks: (1) what a two-layer description requires from the
+equations; (2) whether the measured profiles show an inner-layer edge and how it grows; (3) the untested
+shear-layer side of D42: is the shear-layer length set by its width or by a wall; (4) the same on the hump, declared
+blind.
+
+Literature (searched 2026-12-11; abstracts and search summaries only, papers not read):
+- Bradshaw & Wong (1972, JFM 52, 113–135): the length scale falls sharply after reattachment (eddies split); slow
+  relaxation (abstract, as in D42).
+- Castro & Epik (1998, JFM 374, 91–116), boundary-layer development after a separated region: recovery is
+  extremely slow; the inner region responds to a slowly relaxing outer turbulent region, like a boundary layer under
+  free-stream turbulence (secondary abstract).
+- Le, Moin & Kim (1997, JFM 330, 349–374), DNS of a step: recovery-region velocity profiles fall below the log law;
+  the layer is not recovered at 20 H (search summary).
+- Internal-layer growth after a change of surface condition: Elliott (1958), Antonia & Luxton (1971/72): the edge
+  is read from a knee in U against ln y and grows roughly as fetch^0.8, with a constant fitted per flow (recalled,
+  not re-read). I found no published parameter-free law for the edge of an internal layer under a turbulent outer
+  flow.
+- Committed results: no result or derivation in this repository treats an internal layer (grep of results,
+  derivations and findings for "internal layer", "reattach"); D42 §8 names it as open.
+
+### 2. Governing equations
+
+- Steady 2-D incompressible RANS; floor y = 0 for x > 0 (H = 1), reattachment at x_r (C_f sign change,
+  6.26 ± 0.10).
+- Total shear stress τ = −⟨u′v′⟩ + ν ∂_yU. Integrating the x-momentum from the floor to y (D42 E4, exact as the
+  definition of C):
+  τ(x, y) = τ_w + y ∂_xP_w + C(x, y),  C = ∫₀^y [∂_x(U² + ⟨u′²⟩) + ∂_x(P − P_w)] dy′ + U V.
+- Mixing length l = √|⟨u′v′⟩| / |∂_yU| (gradient definition, the quantity R61 prescribes; ∂_xV omitted, as in D42).
+- R61 wall-owned length (D39 §3): l_w = κ y D min(th^p, ω), th = clip(1 + y ∂_xP_w/τ_w, 0, 1),
+  D = 1 − exp(−y⁺ √th / A), ω = 1 − y/(c_eff δ99) for a boundary layer. l_w ≤ κ y.
+- R61 front-owned (free-shear) length: κ d_f min(τ̂^p, ω_chord), d_f the distance to the near (virtual) front
+  (`unify._lam_sym`): it scales with the layer width.
+
+### 3. Exact consequences (no closure)
+
+E1. Split of the length ratio (algebra, wherever τ_w > 0):
+  l/(κ y) = Σ^{1/2} / Φ_m,  Σ = −⟨u′v′⟩/u_τ²,  Φ_m = κ y ∂_yU / u_τ.
+  In an equilibrium wall layer (τ = τ_w, the log law) Σ = Φ_m = 1. So any excess of l over κy is either imported
+  stress (Σ > 1) or a mean shear below the log-law shear (Φ_m < 1), and the data say which.
+E2. Inside any layer where l = l_w and the stress is carried (C ≪ τ_w), mean momentum gives
+  ∂_yU = √(τ_w + y ∂_xP_w)/(κ y D min(th^p, ω)); near the wall (th, ω, D → 1) this is Σ → 1 and Φ_m → 1 together.
+  An inner layer of R61 type therefore has three markers that must coincide below its edge: l/(κy) ≈ 1,
+  Σ ≈ τ_F/τ_w (τ_F = τ_w + y ∂_xP_w) and Φ_m ≈ 1.
+E3. Near the wall C = O(y² ∂_x(u_τ²) ln² y) in a log layer, so C/τ_w → 0 as y → 0 at fixed x > x_r: an inner
+  region in which the stress is carried always exists asymptotically; its thickness is not fixed by the equations.
+E4. Reduction: a parallel flow has ∂_xτ_w ≡ 0, so no wall point has a streamwise sign change of τ_w. A boundary layer
+  that does not separate has τ_w > 0 everywhere. Any construction triggered only by a reattachment point (τ_w
+  changing sign from negative to positive along the wall) is absent on every parallel scored row and on every
+  attached boundary layer, and there reduces to R61 identically.
+
+### 4. Assumption tests (declared before computing; data only; each names its ledger row; none is evidence for a law)
+
+Uncertainty conventions: measurement spread = sampling (N = 10,000, a lower bound) plus estimator spread (E1
+central against E2 quadratic, and one-sided slopes where stated); LDV systematic error unpublished; C_f per-point
+dC_f/C_f from Table 3. No prediction uncertainty or numerical error enters a data test.
+
+**Test S-a (#45: an inner layer with wall-owned length exists below an edge δ_i(x) that grows from x_r).** D&S α = 0,
+stations x/H 6.5, 7, 8, 10, 12, 14, 16, 20, 32 (controls: x/H −2, −1 at d = y − 1). At every interior LDV height
+with d ≤ 1.5: R = l/(κ d) (E1 slope; D printed, ≈ 1 at y⁺ > 140), and, where C_f > 0 with dC_f/C_f < 0.3, Σ, Φ_m
+and Σ_F = −⟨u′v′⟩/τ_F, with u_τ = √(C_f/2) (C_f linearly interpolated in x; C_p slope by central differences of
+Table 2).
+- Wall-like bands (fixed now): R in [0.70, 1.15] (R61's l_w ≤ κy, plus 15% for the estimator; the upstream control
+  0.8 lies inside); Φ_m in 1 ± e and Σ_F in 1 ± e, e = 0.10 + dC_f/C_f (Φ_m uses e/2 for the C_f part).
+- Edges: δ_R, δ_Φ, δ_Σ = the highest LDV height up to which the marker is in band at every evaluable height from
+  the lowest (y/H 0.15); "unresolved" if the lowest evaluable height is out of band.
+- Outcomes: an inner layer is **resolved** at a station if δ_R exists and δ_Φ or δ_Σ exists at the same station;
+  **unresolved** if all lowest points are out of band (consistent with δ_i < 0.15 H, or with no inner layer);
+  **contrary to #45** if Σ_F and Φ_m are both in band at a height where R is above band (the stress is carried and
+  the shear is the log law, yet l is not κy is impossible by E1, so this would flag an inconsistency in the data
+  route), or if R is above band at every evaluable height y ≤ 0.6 H at a station where δ99-type growth from x_r
+  (reference below) puts δ_i ≥ 0.3 H.
+- Growth reference (not fitted; a calibrated flat-plate correlation, used only as a yardstick): δ_ref = 0.37 X
+  Re_X^{−1/5}, X = x − x_r, Re_X = U(y = 1) X Re_H. It gives the size an ordinary turbulent boundary layer started
+  at x_r would have.
+- Independent velocity check: the Pitot profiles at x/H −4 and 36 (step-side wall), Φ_m from local log-slopes with
+  C_f at x/H −3.956 and 35.994; U scaled by the Pitot U_e and C_f by U_ref (both U_e/U_ref conventions printed).
+
+**Test S-b (#40, #46: the separated shear layer, x/H 1–6, is set by its width, not by a wall).**
+- b1, R61's own wall factors on measured wall data (D42 left them unevaluated):
+  - floor: th_floor = clip(1 + y ∂_xP_w/τ_w, 0, 1); its zero y₀ = −τ_w/∂_xP_w when τ_w < 0 < ∂_xP_w; printed with
+    the −⟨u′v′⟩ half-peak band [y_lo, y_hi]. A floor-owned R61 length is 0 above y₀ (R61 code reading, clip) or
+    κ y D min(1, ω) (R52 absolute-value reading).
+  - upstream wall end (lip foot, the N8f/N8p/Ct owners of D42): th_up = clip(1 + d ∂_xP/τ_w) with τ_w from C_f at
+    x/H −0.804 and ∂_xP from C_p at x/H −0.5 and 0; its zero d₀ = τ_w/|∂_xP|; edge factor ω_up = 1 − d/(c_eff
+    δ99,up), δ99,up from the Pitot profile at x/H −4. Both th readings printed.
+  - roof: ω_roof = 1 − (9 − y)/(c_eff δ99,roof), δ99,roof from the opposite-wall Pitot profiles at x/H −4 and 36
+    (the larger, which favours the roof).
+  - face (x = 0, 0 < y < 1): no measured wall data: NOT TESTABLE, declared now.
+  - Outcome per wall: **fails** at a station if R61's factor gives l_w = 0 over the whole band while measured l > 0
+    (beyond sampling); **not tested** if l_w > 0 there (only a bound above l).
+- b2, width scaling: b_uv = width of the region where −⟨u′v′⟩ ≥ ½ of its peak (y/H < 3, linear interpolation;
+  independent of ∂_yU). Ratios l_pk/b_uv and band-median l/b_uv at x/H 1–6, against the canonical mixing layer:
+  Mehta (1991) r = 0.5, 0.6, 0.7 similarity profiles (8 stations each; same estimator in ζ units).
+  Outcome: **consistent with free-shear width scaling** if the step's x/H 1–5 values lie inside the Mehta range
+  widened by the step's E1/E2 spread, and their max/min over x/H 1–5 is ≤ 1.3; **contrary** if they lie outside by
+  more than that; otherwise mixed. The D42 wall ratios (y, d_lip, 9 − y) are reprinted with κ 0.401 for comparison.
+- b3, shape: q = l(y_hi)/l(y_lo) at the half-peak edges against the ratio each wall scale would give: y_hi/y_lo
+  (floor), d_lip ratio, (9 − y) ratio, and 1 (a symmetric free layer). Reported, not scored.
+
+**Test H (hump, held back; declared before `profiles_piv.csv` is opened).** Greenblatt et al. (2006), 2-D PIV,
+x/c 0.65, 0.66, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3; x_sep 0.665, x_reat 1.11 ± 0.003. Wall distance d = distance to the
+hump surface polyline (TMR grid wall row); hump height h = 0.128 c. PIV stress uncertainty ≤ 20% (source), i.e.
+≤ 10% in l, so the wall-like band widens to R in [0.63, 1.27].
+- H-a (#45), recovery stations x/c 1.2 and 1.3 (0.7 h and 1.5 h past reattachment): R(d), and Σ, Φ_m where C_f > 0
+  (oil-film C_f with its uncertainty, interpolated).
+  - **step-like** (the D42/S-a pattern carries to a pressure-induced separation): R above 1.27 at the lowest two
+    evaluable heights at both stations;
+  - **contrary**: R inside [0.63, 1.27] at the lowest two evaluable heights at both stations (a resolved wall-like
+    inner layer this close to reattachment);
+  - otherwise mixed; points with a non-positive slope or within 2 PIV spacings of the lowest point where the PIV
+    "does not reach the wall" are excluded and reported.
+- H-b (#40, #46), shear-layer stations x/c 0.8, 0.9, 1.0: b1 on the hump surface (th_floor from the hump C_f and
+  C_p, its zero d₀ against the band), and b2 (l_pk/b_uv against the same Mehta range and widening, plus the 10% PIV
+  allowance). Same outcome rules as S-b. x/c 1.1 (reattachment) and 0.65–0.66 (separation) are reported, not
+  scored.
+
+SEEN before this declaration: everything in D42 §7 (the α = 0 profiles in full, C_f, C_p, `profiles_alpha6.csv`
+not opened); in this session the α = 0 values of l, l/(κy), −⟨u′v′⟩ and U at y ≤ 2.4 for x/H 5–32 and −1 (a
+scratch printout), the C_f and C_p tables, the Pitot table header rows, the Mehta and hump README files and the
+header lines of `profiles_piv.csv` (no data rows). The hump C_f, C_p, grid and PIV data had not been opened.
