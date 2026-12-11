@@ -156,7 +156,7 @@ Columns:
 | MacDonald2017 | MacDonald, Chung, Hutchins, Chan, Ooi & García-Mayoral (2017). J. Fluid Mech. 816, 5–42. details? | 10.1017/jfm.2017.69 | wanted (data/rough_wall) | ? |
 | Maciel2018 | Maciel et al. (2018), Clauser outer eddy viscosity in the Zagarola–Smits scale. details? | doi? | R82 | ? |
 | Mani2021 | Mani & Park (2021). Phys. Rev. Fluids 6 (macroscopic forcing method). details? | doi? | R78 (non-locality) | ? |
-| Marasli1989 | Marasli, B., Champagne, F. H. & Wygnanski, I. (1989). Modal decomposition of velocity signals in a plane, turbulent wake. J. Fluid Mech. 198, 255–273 (the 2026-12-11 wanted list gave "JFM 207" in error; the 1992 follow-up "Effect of travelling waves on the growth of a plane turbulent wake" is JFM 235) | 10.1017/S0022112089000121 | R47, R51, R70; wanted (R85) | ? |
+| Marasli1989 | Marasli, B., Champagne, F. H. & Wygnanski, I. (1989). Modal decomposition of velocity signals in a plane, turbulent wake. J. Fluid Mech. 198, 255–273 (the 2026-12-11 wanted list gave "JFM 207" in error; the 1992 follow-up "Effect of travelling waves on the growth of a plane turbulent wake" is JFM 235) | doi? | R47, R51, R70; wanted (R85) | ? |
 | Marusic2013 | Marusic et al. (2013). J. Fluid Mech. 716, R3 (log-region bounds). details? | doi? | R77 | ? |
 | McKeon2002 | McKeon & Smits (2002), static-pressure correction. details? | doi? | Superpipe processing (data/superpipe_mckeon2004 README) | ? |
 | McKeon2003 | McKeon et al. (2003), Princeton Pitot corrections. details? | doi? | Superpipe processing (data/superpipe_mckeon2004 README) | ? |
