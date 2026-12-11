@@ -90,13 +90,20 @@ def caps(T1, G, cap):
 
 
 def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=2.0, n=800, ret=None,
-          yp1=0.3, tol=1e-10, maxit=6000, relax=0.4, freeze=300, eps_cap=None, const=None, wfac=1.0):
+          yp1=0.3, tol=1e-10, maxit=6000, relax=0.4, freeze=300, eps_cap=None, const=None, wfac=1.0,
+          oracle=None):
     """Re: 1/nu (half gap 1). Vectors may be scalars (one component). ret: friction Reynolds number used only to
     size the first cell (yp1 wall units); default 0.1 Re.
     const: None (default) -> klwidth's constants. A dict (Result 96, candidate K1) with any of C, CD, kappa, A: those
     constants, with k+ = sqrt(2/(C C_D)) and the log-layer length kappa/(C sqrt(k+)) recomputed (klwidth form d7).
-    wfac: multiplier on every finite region cap (Result 96: lambda = 1/sqrt 2 reading); 1.0 leaves the path unchanged."""
+    wfac: multiplier on every finite region cap (Result 96: lambda = 1/sqrt 2 reading); 1.0 leaves the path unchanged.
+    oracle: None (default) -> the D7 length above. A callable (Result 98, diagnostic) Lam_u(y) -> undamped
+    dissipation length in half-gap units at distance y from the owning wall; it replaces the whole length expression,
+    outer cap included: Lam = D(y*) Lam_u(y), transport length L = Lam/2, dissipation length Lam (D7 split).
+    cap, wfac and nexp then do not act on the length (cap still sets the region split); eps_cap must be None."""
     C, CD, A, CK7, LW7 = _KW.C, _KW.CD, _KW.A, _KW.CK7, _KW.LW7
+    if oracle is not None and eps_cap is not None:
+        raise ValueError("oracle replaces the whole dissipation length; eps_cap must be None")
     if const is not None:
         C, CD = const.get("C", C), const.get("CD", CD)
         A = const.get("A", A)
@@ -140,6 +147,8 @@ def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=
     def length(y, cp, ta):
         yp = y * np.sqrt(ta) / nu
         D = 1 - np.exp(-yp / A)
+        if oracle is not None:
+            return 0.5 * D * np.asarray(oracle(y), float)
         return D * np.where(np.isfinite(cp), blend(LW7 * y, np.where(np.isfinite(cp), cp, 1.0), nexp), LW7 * y)
 
     def elength2(y, cp, ta, L):
