@@ -126,7 +126,7 @@
         {
           "assumption": "4",
           "kind": "measured",
-          "closure": "data (DNS/LES)",
+          "closure": "k-L family (data fact; not a cause for R61, which has no C or T)",
           "size": "nu_t/(sqrt(k) T) differs 2x between mixing layer (0.06) and wakes/jets (0.10-0.13): one C cannot fit all",
           "evidence": [
             "reports/turbmom_derivations.md (D30)"
@@ -135,7 +135,7 @@
         {
           "assumption": "5",
           "kind": "measured",
-          "closure": "data",
+          "closure": "k-L family (data fact; not a cause for R61, which has no C or T)",
           "size": "Lam/T ranges 0.61-1.34 across free layers",
           "evidence": [
             "reports/turbmom_derivations.md (D30)"
@@ -158,31 +158,58 @@
       "rows_failed": "R61 7/8",
       "causes": [
         {
-          "assumption": "4",
+          "assumption": "R61 length shape (zeros of l on the axis and at the virtual front, stress factor tau^p)",
           "kind": "measured",
           "closure": "R61",
-          "size": "round-jet nu_t 13-21% low and -uv peak 22-29% low",
+          "size": "round jet: model/data nu_t at eta 0.02-0.10 = 0.55/0.84/0.96/0.96/0.87 at matched half-width (max/min 1.76; data flat to 3%); peak -uv -22% and nu_t -13% at matched width (-29%/-21% at own S, which includes the S error). One coefficient or outer length rescales nu_t uniformly, so #4/#5 cannot remove this shape error",
           "evidence": [
-            "validation/turbmom_heldout_r61.log"
+            "validation/turbmom_heldout_r61.log",
+            "reports/turbmom_results/R61.md",
+            "reports/turbmom_results/R63.md"
+          ]
+        },
+        {
+          "assumption": "family-wide low mixing-layer rate (R61: shear singularity on the dividing streamline plus zero length at the front)",
+          "kind": "measured",
+          "closure": "R61 and others",
+          "size": "c1 is r_m = 0.211 S, the same miss as the converged mixing-layer S row, not an independent failure. r_m 0.0114 vs 0.014-0.022; principle 0.0122, R50 0.0104, R53 0.0089, k-omega 0.0091; only S-A 0.0141. The k-width closure R74 needs c_L 1.32",
+          "evidence": [
+            "validation/turbmom_r62_heldout.log",
+            "validation/turbmom_r74_kwidth.log",
+            "reports/turbmom_results/R61.md"
+          ]
+        },
+        {
+          "assumption": "mixing layer in k-width closures: length/coefficient (#4/#5) vs energy level (#1/#6)",
+          "kind": "hypothesis",
+          "closure": "R74 / K2",
+          "size": "a-priori #4 says the mixing layer would be +45% fast with C fixed on the wake; solved R74 is 24% slow. Candidate: solved sqrt(k_max)/dU 0.147 vs DNS 0.169 (k about 24% low), never compared; D30 uses T = delta_omega, R74 the stress-weighted width",
+          "evidence": [
+            "validation/turbmom_r71_length.log",
+            "validation/turbmom_d30_wake_energy_integral.log",
+            "reports/turbmom_results/R74.md"
+          ]
+        },
+        {
+          "assumption": "plane wake b2: target definition",
+          "kind": "measured",
+          "closure": "R61",
+          "size": "S 0.066 is below the forced-generator range 0.072-0.103 but inside the unforced DNS 0.060 and temporal plane jet 0.0715; R61 passes the scorecard row 0.060-0.105. A target-choice question, not a model cause; the rate is ill-conditioned (d ln S / d ln a1 about 5)",
+          "evidence": [
+            "validation/turbmom_heldout_r61.log",
+            "validation/turbmom_d30_wake_energy_integral.log"
           ]
         },
         {
           "assumption": "round wake decay",
           "kind": "measured",
-          "closure": "R61",
-          "size": "round wake S -81%; R64: decay-dominated (P/eps 0.09-0.33), needs the inlet intensity as an input",
+          "closure": "all transported closures",
+          "size": "R61 S 0.052 vs 0.27-0.68; every transported closure fails (0.038-0.17, R62). Decay-fed (P/eps 0.09-0.33, R64): #4 and #5 both break, in opposite directions (M 0.27-0.38 vs 0.12-0.19; L_eps/L 0.59-0.86 vs 1.06-1.72). The rate needs the generator's inlet intensity (D21). Further data-only attribution would be tautological (wake stress = S x shape)",
           "evidence": [
             "validation/turbmom_heldout_r61.log",
-            "reports/turbmom_results/R64.md"
-          ]
-        },
-        {
-          "assumption": "initial conditions",
-          "kind": "measured",
-          "closure": "data",
-          "size": "mixing-layer r_m converges to 0.0114 vs 0.014-0.022; free-shear rates depend on how the flow started",
-          "evidence": [
-            "validation/turbmom_heldout_r61.log"
+            "validation/turbmom_r62_heldout.log",
+            "reports/turbmom_results/R64.md",
+            "validation/turbmom_round_wake_budget.log"
           ]
         }
       ]

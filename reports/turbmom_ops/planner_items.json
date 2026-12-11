@@ -280,20 +280,21 @@
     },
     {
       "id": "r61-heldout-attrib",
-      "title": "Attribute Result 61's held-out failures (HCG peak stress -29%, nu_t -21%; round wake S 0.052; mixing-layer r_m 0.011) to ledger assumptions #4/#5, data only",
+      "title": "Mixing layer in the k-width closure (R74, K2): is the r_m deficit (needs c_L 1.32) a length/coefficient error (#4/#5) or an energy-level error (#1/#6)? Compare solved sqrt(k) and width with Rogers & Moser fig. 14 k and the D30 width convention; recompute the c_L needed at measured k",
       "kind": "assumption-test",
       "families": [
         "free"
       ],
       "blocks": [],
       "p_success": 0.7,
-      "p_basis": "every input is in the committed held-out log and data directories (lesson 23: parent screen)",
-      "cost_hours": 1.5,
+      "p_basis": "narrowed 2026-12-11 by a screen: the R61 attributions are already established (R61 l-shape, R62-R64, D30); only this question remains open, data only, about 1 h; not tautological if k is compared directly",
+      "cost_hours": 1.0,
       "depends_on": [],
       "status": "open",
       "evidence": [
-        "validation/turbmom_heldout_r61.log",
-        "reports/turbmom_results/R61.md"
+        "validation/turbmom_r74_kwidth.log",
+        "data/mixing_layer_rogers_moser1994/fig14_normal_stresses.csv",
+        "validation/turbmom_d30_wake_energy_integral.log"
       ]
     },
     {
