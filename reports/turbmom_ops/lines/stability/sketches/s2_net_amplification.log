@@ -1,0 +1,16 @@
+-- continuation density 20 points per e-fold in frequency
+Traceback (most recent call last):
+  File "/home/user/transition-research/reports/turbmom_ops/lines/stability/sketches/s2_net_amplification.py", line 75, in <module>
+    ws, al, J = J_spatial(prof, kind, a0, npts, Y)
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/transition-research/reports/turbmom_ops/lines/stability/sketches/s2_net_amplification.py", line 31, in J_spatial
+    a_start = R.spatial(w0, a0 - 1j * wt.imag / (w0 / a0) * 1.5, *prof, kind, Y=Y)
+  File "/home/user/transition-research/reports/turbmom_ops/lines/stability/sketches/rayleigh.py", line 55, in spatial
+    return secant(f, guess, guess * (1 + 1e-3) + 1e-4j)
+  File "/home/user/transition-research/reports/turbmom_ops/lines/stability/sketches/rayleigh.py", line 50, in secant
+    raise RuntimeError("secant failed")
+RuntimeError: secant failed
+
+real	0m1.600s
+user	0m1.528s
+sys	0m0.060s

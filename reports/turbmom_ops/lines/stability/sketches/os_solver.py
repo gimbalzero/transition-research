@@ -90,7 +90,7 @@ def plane(U, U1, alpha, Re, sym="sinuous", N=120, H=None, yi=2.0, nu=None, nu1=N
     return w[np.isfinite(w) & (np.abs(w) < 50)]
 
 
-def round_jet(U, U1, alpha, Re, n=1, N=120, H=None, yi=2.0):
+def round_jet(U, U1, alpha, Re, n=1, N=120, H=None, yi=2.0, matrices=False):
     """Eigenvalues omega for the round jet, uniform viscosity 1/Re. Unknown order: F=u_r, G=u_theta, Hx=u_x, P."""
     if H is None:
         H = max(40.0, 12.0 / alpha)
@@ -144,6 +144,8 @@ def round_jet(U, U1, alpha, Re, n=1, N=120, H=None, yi=2.0):
     else:
         for k in range(4):
             setrow(k * M + c, e(k, I[c]))
+    if matrices:
+        return None, A, B
     w = sla.eig(A, B, right=False)
     return w[np.isfinite(w) & (np.abs(w) < 50)]
 

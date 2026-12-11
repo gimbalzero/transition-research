@@ -8,9 +8,32 @@ this file are screen-grade and are never quoted as results.
 - Lane: sketch (entry exam not attempted).
 - Lead session: launched 2026-12-11.
 - Prior art read: `prior_art.md`, `prior_art_reports/stability.md` (leads only; no source relied on yet).
-- Next: sketches S1 and S2 below.
+- Next: sketches S2, S3 below (S1 closed).
 
 ## Log
+
+### S3 (2026-12-11, declared before running; time box 2 h)
+
+**Idea (non-modal: threshold transient growth over one spreading time).** S1 and S2 both find the self-similar
+round jet modally weak compared with the plane jet, while the two spread alike. Wall flows are also modally stable
+and live on non-modal growth (lift-up, Orr). The free-shear version of the threshold-transient-growth idea
+(Markeviciute & Kerswell 2024 state it for the channel with DNS inputs): the flow spreads at the rate at which the
+best linear energy gain available within one spreading time just reaches a fixed threshold,
+max over (a, b or n, symmetry) of G(T; R_T) = G*, with R_T = k/S (uniform-nu_T similarity, exact) and
+T = c/S in half-width and velocity-scale units. Two constants (c, G*), both free here; the test is whether any pair
+works.
+
+**Requirements on paper.** As S2 for R1-R3, R8, R9. R4: one statement; the horizon is set by the spreading itself.
+R10: the gain is defined in any geometry, including a parallel wall flow (where the horizon needs another
+definition: open). R5: G falls with R_T, so the condition fails at low Re (no turbulence): consistent.
+
+**Decisive test** (`sketches/s3_transient_gain.py`, primitive-variable operators, eigenvector expansion; N = 80
+against N = 110). S grid 0.02-0.6, c in {0.25, 0.5, 1, 2, 4}, G* in {2, 3, 5, 10, 30, 100}.
+- **Alive** if some (c, G*) puts plane jet, round jet and plane wake all in their public bands.
+- **Dead** if no pair does; then record the ratio round/plane it gives.
+- Expectation written beforehand: dead at long horizons (plane jet modal growth dominates), possibly alive only at
+  short horizons where every gain is set by the peak shear alone; if so, the "stability" content is nil and that is
+  what is reported (a short-horizon gain is a shear-time rule, which the line must say plainly).
 
 ### S2 (2026-12-11, declared before running; time box 2 h)
 
@@ -65,3 +88,12 @@ bands (plane jet 0.100-0.110, round jet 0.086-0.102, ratio round/plane).
   transient-growth threshold).
 - Expectation written beforehand: dead. Laminar literature values suggest margins near 9 (plane) and 1.5 (round),
   and Re_c = 0 for the mixing layer.
+
+**Outcome (screen-grade; `sketches/s1_uniform_nut.py`, `.log`): DEAD, as expected.** The solver reproduces the
+published laminar values (Bickley sinuous Re_c 4.017; round jet n=1 37.68), unchanged from N = 80 to 120. Plane
+wake (Gaussian, y_1/2 and U_s units) sinuous 3.756. Round jet n=0 and n=2 stable at Re 2000. Mixing layer: still
+unstable at Re = 0.1 (Re_c = 0 in the literature; our long-wave numerics lose it near 0.02). Margins R_T(band)/Re_c:
+plane jet 8.0-8.8, round jet 1.3-1.6, plane wake 3.5-6.2, mixing layer infinite. Implied S: plane jet 0.88, round
+jet 0.14, wake 0.37. Ratio round/plane 0.16 against 0.78-1.02. Keep: nothing. Drop: uniform scalar eddy viscosity
+on the disturbance with a modal criterion. Of general use: under this operator the round jet is near marginal and
+the plane jet eight times supercritical.
