@@ -21,3 +21,12 @@ is used.
 | 11 | A free intermittent edge or an outer stress peak ends the layer before τ → 0 (BL, APG) | D33 intermittency; Kitsios APG | — | not derived to a number | hypothesis |
 | 12 | The channel's active cap c_L is independent of Re | outer similarity | 0.94–0.97 at Re_τ 547–2004 (two codes) | 1.005 at 5186; trend +0.023 per e-fold over five cases; high-Re limit not established (D37) | strained |
 | 13 | A low-Re correction to c_L can be borrowed from the pipe and boundary layer, indexed by y₀⁺ | none | — | data-borrowed from the flows #9 fails on (D37 judge finding 3) | unsupported; not to be used in a prediction |
+
+### Result 61 written for a general 2-D flow (D39). These premises are not in R61; every R61 row is the same under each alternative
+
+| # | Assumption | Physics behind it | Holds (evidence) | Breaks or strained (evidence) | Status |
+|---|---|---|---|---|---|
+| 14 | (P1) A wall owns a point only if the foot-frame shear strain S_tn keeps its sign on the straight segment from the foot to the point; otherwise the nearest front owns it | R52's 1-D property: a zero-stress surface ends a wall's region along the path on which d_o is measured | reduces to R52/R61 ownership in channel, Couette, BL, wall jet, free flows (D39 checks C–E) | rival O1 (any region touching a wall is wall-owned) is equally consistent with every R61 row | untested; first test: D&S step (D39) |
+| 15 | (P2) A point whose foot is a convex corner vertex is front-owned | no wall frame (τ_w, ∂_t p) exists at a vertex | — | rounded corners | untested |
+| 16 | (P3) The forcing-set ratio is clipped at its zero (R61 code), not taken as an absolute value (R52 text) | channel analogue: the factor ends at its zero | — | no R61 row has a favourable or reversed forcing set (D39 check F) | untested |
+| 17 | (P4) Chord-form ω, √(2S_ijS_ij) for the shear rate, τ_o per chord, the model's own stress for τ_M, local v_E per arc length | R61 code forms; frame invariance | identical or within 0.07% in every R61 limit (D39 E3, E4) | near a sharp lip and at reattachment | untested |
