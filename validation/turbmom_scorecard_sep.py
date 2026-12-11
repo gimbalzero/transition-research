@@ -30,7 +30,7 @@ start-up phase at 1e-6, 2000 in the final phase; hill: 3000 per solve; k-omega: 
 ending on its own test (|U_b - 1| < 1e-5 before the final tight solve) within its 12 rounds.
 
 Usage: python validation/turbmom_scorecard_sep.py [case ...]  (cases: step hump hill; default all). The full run
-takes about 2-2.5 h on one core (run alone; timings go to stderr).
+takes about 5.2 h on one core (measured 2026-12-11: step 2.2 h, hill 2.9 h; the hump was not reached). Split it per case before use; timings go to stderr.
 """
 import os
 import sys
