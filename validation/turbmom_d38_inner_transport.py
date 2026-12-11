@@ -17,6 +17,10 @@ turbmom_d38_apg_bands.py) is used only in the wall region y+ < 50 plus the log b
 stress is set by the wall balance. Predicted marched error = R61's marched x = 600 error + [proxy(L) - proxy(R61)]
 summed over those two bands, for the law L of D38 with Phi_t (the march's own stress) and, for reference, Phi_f.
 The outer band is not used (the fixed-stress proxy fails there; E4). Downstream rows are not predicted numerically.
+The interval is derived explicitly: f * increment with f between R61's own realized fraction on the same band
+(marched/proxy at x = 600) and 1, and the increment's range over the tau' smoothing choice (n = 1, 3, 5, 9).
+
+Part 4 (data only): is g <= 0 at every point of the ZPG DNS total stress (E3's condition for ZPG to be unchanged)?
 
     python validation/turbmom_d38_inner_transport.py > validation/turbmom_d38_inner_transport.log
 """
@@ -109,6 +113,10 @@ for c in ["b1n", "b2n", "m13n", "m16n", "m18n"]:
             for name, F in (("R61", 1.0), ("L(Phi_t)", Pt), ("L(Phi_f)", Pf)):
                 dS = S_of_l(l61 * F, tt) - Sp
                 out[name] = -200 * np.trapezoid(np.where(band, dS, 0.0), yp) / ue
+            for n_s in (1, 3, 9):          # smoothing of tau' (choice in the test): 1 = none
+                gs = yp * smooth(np.gradient(tt, yp), n_s) / np.maximum(tt, 1e-9)
+                Ps = np.maximum((1 - np.minimum(gs, 0.999)) ** (-P), 1.0)
+                out[f"s{n_s}"] = -200 * np.trapezoid(np.where(band, S_of_l(l61 * Ps, tt) - Sp, 0.0), yp) / ue
             ipk = int(np.argmax(tt))
             pred[c] = (xs[j], pp[i], out, float(eta[ipk]), float(yp[ipk]))
 r = np.array(rows)
@@ -125,9 +133,31 @@ for v in YQ:
                   f" [{np.percentile(f, 10):.2f},{np.percentile(f, 90):.2f}]  M/Phi_t {np.median(t):.2f}"
                   f" [{np.percentile(t, 10):.2f},{np.percentile(t, 90):.2f}]")
 
+# realized fraction of a fixed-stress estimate on the prediction band, measured on R61 at x = 600 (absolute level):
+# marched/proxy from validation/turbmom_d38_apg_bands.log "method check" lines (proxy -21.7/-25.0/-26.6/-29.3/-28.4)
+PROXY61 = {"b1n": -21.7, "b2n": -25.0, "m13n": -26.6, "m16n": -29.3, "m18n": -28.4}
 print("\nPart 3 (x = 600, increment method): proxy over y+<50 or eta<0.3 (% C_f); predicted marched = R61 marched + increment")
 for c, (X, ppi, o, etapk, yppk) in pred.items():
     inc_t = o["L(Phi_t)"] - o["R61"]; inc_f = o["L(Phi_f)"] - o["R61"]
     print(f"  {c:5s} x={X:5.0f} p+={ppi:.4f} stress peak eta={etapk:.2f} (y+ {yppk:4.0f})  proxy R61 {o['R61']:+6.1f}"
           f"  L(Phi_t) {o['L(Phi_t)']:+6.1f}  L(Phi_f) {o['L(Phi_f)']:+6.1f}  | R61 marched {R61_600[c]:+6.1f}"
           f" -> predicted L(Phi_t) {R61_600[c] + inc_t:+6.1f}  (Phi_f {R61_600[c] + inc_f:+6.1f})")
+print("\n  interval for L(Phi_t) (A17): base R61 marched (dx 0.02) + f * increment, f in [f_R61, 1],"
+      " f_R61 = marched/proxy of R61 on the band; increment over tau' smoothing n = 1, 3, 5, 9")
+for c, (X, ppi, o, etapk, yppk) in pred.items():
+    incs = [o[k] - o["R61"] for k in ("s1", "s3", "L(Phi_t)", "s9")]
+    f = R61_600[c] / PROXY61[c]
+    lo, hi = R61_600[c] + f * min(incs), R61_600[c] + max(incs)
+    print(f"  {c:5s} increments {' '.join(f'{v:+5.1f}' for v in incs)}  f_R61 {f:.2f}  -> L(Phi_t) in [{lo:+6.1f}, {hi:+6.1f}]"
+          f"  (central {R61_600[c] + o['L(Phi_t)'] - o['R61']:+6.1f})")
+
+# ---------------- Part 4: is g <= 0 on the ZPG DNS total stress? (E3 hedge; data only)
+print("\nPart 4 (E3 on data): g = y tau'/tau on the ZPG DNS total stress dU+/dy+ - uv+ (no smoothing; 5-point)")
+for f in ("vel_1000_dns.prof", "vel_2000_dns.prof", "vel_3970_dns.prof"):
+    q = _bl(ROOT / "data/bl_dns" / f); yp = q.yp; tt = q.meta["tau"]; m = (yp > 0.5) & (yp <= q.Re_tau)
+    yp, tt = yp[m], tt[m]
+    for n_s in (1, 5):
+        gz = yp * smooth(np.gradient(tt, yp), n_s) / np.maximum(tt, 1e-9)
+        k = int(np.argmax(gz)); Pz = np.maximum((1 - np.minimum(gz, 0.999)) ** (-P), 1.0)
+        print(f"  Re_theta {q.meta['Re_theta']:5.0f} n={n_s}: max g {gz[k]:+.2e} at y+ {yp[k]:7.1f};"
+              f" points with g > 0: {int((gz > 0).sum())}/{len(gz)}; max Phi_t - 1 = {Pz.max() - 1:.1e}")

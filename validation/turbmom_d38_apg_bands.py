@@ -16,7 +16,9 @@ drag proxy = -2 dU+/Ue+ (percent).  c_eff is evaluated from the LES itself: v_E 
 (central differences over stored stations, smoothed over +-1 station), u_m = sqrt(peak total stress inside delta99),
 beta = 0.3906 (R61's designated value). Prints, at the scored stations x = 600 and 1500-2300, the band proxies, the
 total, R61's marched scorecard error (validation/turbmom_unify_r61_scorecard.log, dx 0.02, quoted), and l_LES/l_R61
-at y+ 10, 30 and eta 0.3, 0.5, 0.7.
+at y+ 10, 30 and eta 0.3, 0.5, 0.7, l_LES/delta99 at eta 0.3, 0.5, 0.7 (ZPG and APG), R61's marched c_eff beside the
+LES-derived one with the edge-cap factor (1 - eta/c_eff)/(1 - eta/1.118) for each, and at x = 600 the method check of
+the fixed-stress estimate on the prediction band y+ < 50 or eta < 0.3 (log band y+ >= 50, eta < 0.3 is inside it).
 
     python validation/turbmom_d38_apg_bands.py > validation/turbmom_d38_apg_bands.log
 """
@@ -35,6 +37,11 @@ XS = (600, 1500, 1800, 2100, 2300)
 R61 = {"b1n": (-17.6, -2.9, -1.4, -0.9, -0.3), "b2n": (-22.0, 1.3, 2.6, 2.6, 4.1),
        "m13n": (-21.2, -1.7, -1.7, -1.4, -2.3), "m16n": (-26.1, 4.4, 4.3, 4.0, 2.9),
        "m18n": (-26.3, 10.4, 13.3, 13.9, 6.7)}
+# R61 marched c_eff at the same x (validation/turbmom_unify_r61.log, dx 0.02), quoted for comparison
+CM = {"b1n": (1.165, 1.149, 1.151, 1.144, 1.131), "b2n": (1.193, 1.173, 1.159, 1.151, 1.152),
+      "m13n": (1.191, 1.151, 1.139, 1.135, 1.126), "m16n": (1.203, 1.171, 1.156, 1.149, 1.145),
+      "m18n": (1.208, 1.187, 1.180, 1.168, 1.156)}
+ETAS = (0.3, 0.5, 0.7)
 
 
 def S_of_l(l, t):
@@ -58,6 +65,7 @@ def station(d, j, i, nu, ut, pp_i, ceff):
         bands = [(yp < 50), (yp >= 50) & (eta < 0.3), (eta >= 0.3)]
         out[name] = [-200 * np.trapezoid(np.where(b, dS, 0.0), yp) / ue for b in bands]
         if name == "R61":
+            out["lod"] = [float(np.interp(v, eta, np.sqrt(np.clip(-uvp, 0, None)) / np.maximum(Sp, 1e-12))) / Re for v in ETAS]
             with np.errstate(all="ignore"):
                 lles = np.sqrt(np.clip(-uvp, 0, None)) / np.maximum(Sp, 1e-12)
             r = lles / np.maximum(l, 1e-12)
@@ -82,6 +90,9 @@ for f in ("vel_1000_dns.prof", "vel_2000_dns.prof", "vel_3970_dns.prof"):
     rr = [float(np.interp(v, yp, r)) for v in (10, 30)] + [float(np.interp(v, eta, r)) for v in (0.3, 0.5, 0.7)]
     print(f"  Re_theta {q.meta['Re_theta']:5.0f} Ret={Re:5.0f}  R61 {a[0]:+6.1f} {a[1]:+6.1f} {a[2]:+6.1f} | {sum(a):+6.1f}")
     print("     l_DNS/l_R61 at y+ 10, 30, eta 0.3, 0.5, 0.7: " + " ".join(f"{v:5.2f}" for v in rr))
+    with np.errstate(all="ignore"):
+        lod = np.sqrt(np.clip(-uvp, 0, None)) / np.maximum(Sp, 1e-12) / Re
+    print("     l_DNS/delta99 at eta 0.3, 0.5, 0.7: " + " ".join(f"{float(np.interp(v, eta, lod)):.3f}" for v in ETAS))
 print("proxy bands (% C_f): inner y+<50 | log y+>=50, eta<0.3 | outer eta>=0.3 | total ; R61 marched (dx 0.02)")
 for c in ["b1n", "b2n", "m13n", "m16n", "m18n"]:
     d = np.load(ROOT / f"data/apg_bl_dns/bobke2017_{c}.npz")
@@ -105,3 +116,10 @@ for c in ["b1n", "b2n", "m13n", "m16n", "m18n"]:
         print(f"     R61    {a[0]:+6.1f} {a[1]:+6.1f} {a[2]:+6.1f} | {sum(a):+6.1f} ; marched {R61[c][k]:+5.1f}")
         print(f"     R61+KC {b[0]:+6.1f} {b[1]:+6.1f} {b[2]:+6.1f} | {sum(b):+6.1f}")
         print("     l_LES/l_R61 at y+ 10, 30, eta 0.3, 0.5, 0.7: " + " ".join(f"{v:5.2f}" for v in r))
+        print("     l_LES/delta99 at eta 0.3, 0.5, 0.7: " + " ".join(f"{v:.3f}" for v in o["lod"]))
+        fac = lambda ce: [(1 - v / ce) / (1 - v / K["c"]) for v in (0.5, 0.7)]
+        print(f"     c_eff: LES-derived {ceff:.3f}, R61 marched {CM[c][k]:.3f}; edge-cap factor vs ZPG c at eta 0.5, 0.7:"
+              f" LES {fac(ceff)[0]:.3f} {fac(ceff)[1]:.3f}, marched {fac(CM[c][k])[0]:.3f} {fac(CM[c][k])[1]:.3f}")
+        if k == 0:
+            print(f"     method check, band y+<50 or eta<0.3 (the prediction band): R61 proxy {a[0] + a[1]:+6.1f}"
+                  f" ; marched {R61[c][k]:+5.1f} ; marched - proxy {R61[c][k] - a[0] - a[1]:+5.1f}")
