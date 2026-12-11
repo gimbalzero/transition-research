@@ -120,3 +120,90 @@ NOT CHECKED:
 The step was not solved, by design.
 
 Parent note: still UNSOUND. Findings returned to the D39 session; no result is reserved and no step solve is launched until a re-review passes. Finding 1 is the substantive one: the ray-based front premise (P5) is not the R61 rule in a channel, so either the front must be defined by something that is absent in a channel without a per-flow switch, or the 2-D rule is a different rule from R61 and must be scored on the wall rows as such.
+
+---
+
+# Judge, DERIVATION mode: D39 second re-review (commit edc547f), stored verbatim
+
+JUDGE REPORT  mode=DERIVATION  item=D39 (second re-review)  commit=edc547f
+VERDICT: UNSOUND
+The channel objection is answered at formula level, but the new P0 is not uniquely implementable on the step's own inflow, one parallel-flow statement is false, and a classification fork remains in G3/G4/G7.
+
+Ran: `tools/verify_logs.py --jobs 2 validation/turbmom_d39_step_rule.py` gives OK, so every log number including C2 reproduces. Read the D39 entry, `src/turbmom/r61_2d.py`, the check script, ledger rows 18-22, the backstep and flat-plate scripts, `rans2d.py`, `sigma.py`, `scorecard.py` and the level-4 TMR grid. No new code was run; magnitudes below are estimates unless they cite a log.
+
+FINDINGS (most serious first)
+
+1. **P0 is ambiguous on the step's inflow, and the fork can decide the row.**
+   - `validation/turbmom_rans2d_backstep.py` prescribes u = 1, v = 0 on every inlet face in 1 < y < 9, and both no-slip walls start at that same x. So every inlet face is "irrotational", including the ones touching the walls.
+   - G2 takes P0 as "the mean" over the cells next to those faces, with no weighting stated.
+   - On level 4 the first cell is 3.36H long and 12 of the 32 inlet cells lie within 0.05H of a wall (counted from `grid_4levdn_y.txt`). Those cells are already inside the wall layer.
+   - Reading A (unweighted mean): P0 is biased low by several percent of the dynamic head or more, and by a grid-dependent amount. R6 (limit 0.002) then fails, and by G2 "the row counts as failed".
+   - Reading B (area- or mass-weighted): the bias is of order 0.1-0.5% of the dynamic head, the same order as R6's limit (0.002 in velocity is 0.4% in dynamic head).
+   - "Prescribed inflow has zero vorticity" is not a defined test either. Boundary data gives du/dy but not dv/dx; no tolerance is given; the face next to a wall is rotational or not depending on the stencil.
+   - R6 has never been evaluated on the committed SA solution. Nothing committed shows that any implementation can satisfy it, or that an irrotational core exists at mid-channel at x/H = 30.
+   - R6 failing is scored as a law failure although it is a numerical or definitional outcome.
+
+2. **"There are none in parallel flows" (G4) is false, and so is section 5's "Every R61 row gives the same answer under P1/O1".**
+   - Couette-Poiseuille is an R61 scorecard row set (KKH CP1-3). Its zero-stress plane sits at y0/δ = 1.556, 1.813 and 1.974 in a gap of 2δ (`scorecard.py:71`).
+   - R61 splits ownership at the zero-stress node (`sigma.py` `parallel`, "two walls split at the zero-stress node").
+   - D39 uses nearest-wall distance (G1) plus P1. Points in 1 < y/δ < y0 have the moving wall nearest, with a sign change in between, so they are not wall-owned. With F empty they get l = 0.
+   - That is zero eddy viscosity over 28-49% of the gap, where R61 gives the fixed wall's length.
+   - The check script covers channel and Couette only. Section 4's "not claimed" list omits Couette-Poiseuille, and ledger row 18's "Holds" column does not mention it.
+
+3. **The P5 branch is a switch, contrary to section 6's "No new constant, switch or per-flow option".** It is keyed on boundary data rather than a flow name, but it is binary, global and exact-zero.
+   - Knife edge: any non-zero prescribed inlet shear gives F empty and ω = 1 everywhere, which is a boundary layer with no edge cap. No tolerance is stated.
+   - Developing duct with uniform inflow: the front exists until the core speed drops below 0.99 U_I. At that station ω jumps from the chord form to 1 on wall-owned points. C2 puts the two forms 6-7% apart in channel C_f. The same jump can occur on the step for 30 < x/H ≤ 50, where R6 does not look.
+   - Non-local: a point that is not wall-owned gets l = 0 if no irrotational inflow exists anywhere in the domain, and gets the G7 length from a front point arbitrarily far away if one does.
+   - The far-downstream wall-owned limit is consistent with the periodic channel (ω = 1 in both), so this is not a per-flow constant. It must still be recorded as a switch with these failure modes; ledger row 22 lists none of the three.
+
+4. **Remaining forks in G3, G4 and G7.**
+   (a) G3 says "inside the front" includes "any front-owned point". G4 says every point that is not wall-owned is front-owned. So a core point beyond a sign change and beyond s_F, and every lip-fan point in the core, is both "inside the front" (G7 applies) and "in the irrotational stream" (l = 0). The effect on ν_t is probably small but the classification is circular.
+   (b) Band points that are wall-owned by P1: G5 applies by check E1, but G7 says band points "carry no S_tn segment test" and use the front point's segment. The G7 reading does not reproduce R61 in the boundary-layer band.
+   (c) Front-owned band points: G7's d_v = |x − f_F| + λ_E grows outward and l drops discontinuously to 0 at the band edge. `unify._lam_sym`, which check A tests, uses Yv − a, which falls to 0 there. So check A does not test G7 as written outside the front.
+   (d) Vertex rays have no s_F, and where such a ray ends is not stated ("the end of the ray"). The τ_o segment for lip-fan points depends on it.
+   (e) "Mid-channel" in R6 downstream of the step is y = 4.5 or 5. R104 lists stations −4, 3, 10; D39 adds 30.
+
+5. **Checks C and D still pass ω = 1 as a literal.** No code classifies the inflow, computes P0 or F, or implements G4, G6, G7 or G9. Under the new text ω = 1 is the prescribed channel value, so "formula level" is accurate, but the front or no-front decision is exercised nowhere. Pre-check 1 remains the only test of it, and it is trivial for a periodic domain.
+
+6. **C2 reproduces but is mislabelled.**
+   - It sets s_F at the centre. The withdrawn rule put s_F at the first cell with |u| ≥ 0.99 U_c, before the centre, with l = 0 beyond. So −5.8 to −7.3% is not "the size of the withdrawn variant"; it is a milder form.
+   - It is a single-grid number, quoted in the entry, the ledger and the commit message without a two-grid check.
+   - Check D: the entry quotes +0.19% for 192 cells; the 96-cell figure against the same points is +0.77% (log).
+
+7. **Pre-check 2 is now defined, with one gap.** A failure is declared an "implementation failure", but no committed evidence shows a correct implementation meets 2%. The 2-D plate starts at a leading edge; the march starts from a Re_θ 677 DNS profile.
+
+8. **No prediction, as before.** "Prediction: not derivable", sign not derived, and SA (6.19) passes. The MARGINAL rule is well defined. The 6.0-6.6 band is the README's "proposed" band, which itself merges measurement ±0.10 with cross-experiment and inflow spread.
+
+9. **Minor.** Ledger row 19 omits wall end points. "Step-face rows have s_F = ∞" is asserted, not checked on the SA field.
+
+REQUIRED FIXES (statements, not physics)
+- Make P0 and the irrotational-face test unique: weighting, which cells, tolerance. Show from a committed log that R6 is attainable on run B before it can invalidate run A.
+- Correct G4 and section 5 on parallel flows; state the Couette-Poiseuille behaviour in section 4 and ledger row 18.
+- Record the P5 branch as a switch, with its three failure modes, in section 6 and ledger row 22.
+- Close forks 4(a)-(e).
+- Relabel C2.
+
+WHAT A RESULT MAY CLAIM (once fixed): PASS, FAIL or MARGINAL of "R61 wall formulas + P1-P5" on Driver & Seegmiller x_r, with no constant fitted on the step. Reduction to R61 at formula level in the symmetric periodic channel, Couette, and the ZPG/APG march.
+
+WHAT IT MAY NOT CLAIM:
+- that it was predicted or blind;
+- that it tests R61 alone;
+- that the rule has no switch;
+- that it reduces to R61 on Couette-Poiseuille, pipe, annuli, the wall jet or any free flow;
+- that an R6 or convergence failure refutes the law;
+- that a pass separates it from SA;
+- that C2 is the cost of the withdrawn rule as written;
+- that runs C and D or O2/O3/O5 are evidence;
+- that P1 was chosen blind.
+
+NOT CHECKED:
+- the actual size of the P0 bias, and R6 on the SA field (would need new code);
+- whether the core survives to x/H = 30 or 50;
+- the R61 clip against abs on the Couette-Poiseuille rows;
+- the plate script at 273×193;
+- `papers.md`;
+- R104's observable values against the data files;
+- runtime of the lip rays.
+The step was not solved, by design.
+
+Parent note: third UNSOUND. The judge calls the required fixes statements, but two of them are not: (a) the 2-D ownership rule (nearest wall plus P1) is not Result 61's zero-stress split, so it gives zero eddy viscosity over 28-49% of the Couette-Poiseuille gap; (b) the front exists or not according to a global, binary test on the inflow, which is a switch. A step row can count on the progress bar only for a rule that is the same rule on every other row. The D39 session gets one more revision with that requirement; if the fourth review is not at least SOUND WITH LIMITS, D39 closes as "Result 61 does not extend uniquely to enclosed 2-D flow" and the missing premises become the next derivation's subject.
