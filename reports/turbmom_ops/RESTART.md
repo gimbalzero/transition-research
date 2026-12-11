@@ -64,6 +64,7 @@ geometries without retuning.
 | session_017M8mhv3L9Kuo4rmM954yeQ | research/turbmom-infra-rans2d-curv | body-fitted 2-D RANS (new module rans2d_curv.py): TMR hump, then periodic hill |
 | session_017M8mhvG2PfKHFM1kZYCmCS | research/turbmom-infra-rans2d-speed | faster linear solve in rans2d (option only); step on TMR level 2 |
 | session_017M8mhtdTBqEdz6WcVQ77Z9 | research/turbmom-r61-walljet-grid | R61 wall-jet grid convergence and starred similarity rows |
+| session_017M8mhr1LUcsGFWj4jozPVm | research/turbmom-d41-outer-length | D41 (launched 07:02 from ec59c96): outer length of the wall layer from first principles, ZPG and APG together; derivation only; judge DERIVATION on return |
 
 Parent: R61 two-grid re-score done (51/73, wall jet S and y_m not converged); replay in a fresh worktree running;
 when PASS, point the bar's Result 61 rule at validation/turbmom_scorecard_k_r61.log (46% -> 44%), then benchmark v3
