@@ -40,4 +40,21 @@ Each of these was found here as a judged negative. Whether it is textbook, and u
   the wake-to-jet ratio; any non-local model on adverse pressure gradient or recovery after reattachment; a
   flow-derived width that passes the channel exam without wall distance.
 
+**Corrected by the `nonlocal` lead after reading Villermaux (2025) in full (2026-12-11):** (a) its wall form uses a
+different transfer velocity from its free-shear form (a symmetric window about y, not a one-sided average) and
+assumes constant total stress even in the channel; (b) in the wake the paper drops a factor F(0) = 1/(2√(πa)), about
+4, and its wake diffusivity is a quarter of Schlichting's for the same data, so the wake constant cannot be taken from
+the paper; (c) only the mixing-layer rate is argued from first principles, through an asserted factor of 2.
+
 Both reports are leads, read mostly from abstracts. A lead must read the full text before citing a claim.
+
+### Line `wildcard`: bound on the wake/plane-jet spreading ratio (2026-12-11) — [full report](prior_art_reports/wildcard_wake_jet_bound.md)
+
+- The class bound itself (ratio strictly inside (1/4, 1/2) for every local shape law scaled on U_s and y_half) was
+  not found published. Townsend, Tennekes & Lumley, Rodi and George could not be opened, so this is moderate
+  confidence.
+- Two members of the class are published and were read: the uniform eddy-viscosity solutions (Pope ch. 5, via lecture
+  notes) give a ratio of 0.446 at equal R_T, and Schlichting (NACA TM-1218) states that the mixing-length constant must
+  differ between the wake (0.207) and the jet boundary (0.0682).
+- Fixed-constant transport models, which are outside the class, under-spread the far wake by about 30% while
+  matching the jet (Bardina et al. 1997).
