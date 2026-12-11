@@ -377,6 +377,34 @@
       ]
     },
     {
+      "id": "apg-inner-outer-law",
+      "title": "Derive one APG wall-layer law on the R61 base that fixes the near-wall p+ deficit (x 600: -18 to -26%) and the strong-APG outer excess (m18n +7 to +14) together, frozen before the march",
+      "kind": "law",
+      "families": [
+        "bl"
+      ],
+      "blocks": [
+        {
+          "family": "bl",
+          "rows": [
+            "APG boundary layers, x = 600",
+            "APG boundary layers, x 1500-2300"
+          ]
+        }
+      ],
+      "p_success": 0.15,
+      "p_basis": "x 600 failure is the local near-wall p+ deficit (a-priori = marched); downstream rows pass partly by inner/outer cancellation; DNS near-wall response grows with p+ (no saturation) with an upstream/downstream history split; R73/R81/R84/R86 single-lever negatives",
+      "cost_hours": 10,
+      "depends_on": [],
+      "status": "open",
+      "evidence": [
+        "validation/turbmom_apg_x600_apriori.log",
+        "validation/turbmom_apg_lplus_saturation.log",
+        "reports/turbmom_results/R81.md",
+        "reports/turbmom_results/R84.md"
+      ]
+    },
+    {
       "id": "r61-gridcheck",
       "title": "Re-score Result 61 in the per-row scorecard_k format with the two-grid check (the bar's caveat)",
       "kind": "benchmark",
