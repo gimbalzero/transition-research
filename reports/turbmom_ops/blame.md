@@ -2,7 +2,7 @@
 
 Failure-cause table. For each group of benchmark rows that the best single rule (and the default) fails, which ledger assumption (reports/turbmom_ops/discriminator/assumptions.md) is responsible. kind: measured = an oracle or assumption test put a number on it (cite the log); hypothesis = named, not yet tested (becomes a planner item); unknown = no candidate yet. Attribution is per solver/closure: a number measured in one closure does not transfer to another. Never mark 'measured' without a committed log.
 
-Causes: 12 measured, 5 hypothesis, 1 unknown.
+Causes: 13 measured, 4 hypothesis, 1 unknown.
 
 ## plane Couette drag (6 rows) (wall)
 
@@ -21,7 +21,7 @@ Rows failed: R61 2/3, default 2/3; every model fails
 
 | Assumption | Kind | Closure | Size | Evidence |
 |---|---|---|---|---|
-| 9 | hypothesis | cpflow D7 | where the layer ends (y0 vs gap; total vs Reynolds-stress zero) untested on KKH budgets | reports/turbmom_ops/RESTART.md |
+| target | measured | all (scoring) | the row is computed, not solved: Rm = sqrt(tf-2a)*Re. Every model's logged moving-wall error is rebuilt from its fixed-wall error alone to <=1.3 pt (k-w 2006 too, which has no cap W). Amplification Rf^2/Rm^2 = 9.6 (CP2), 76 (CP3): +-3% on Rm needs Rf to 0.31% / 0.04%. With the header a and stated Rf a perfect model scores +8.4% (CP2), -15.4% (CP3); header a differs from the DNS-gradient a by -1.8% (CP2). Cap W cannot be the cause. | validation/turbmom_kkh_conditioning.log |
 
 ## APG boundary layers at x = 600 (5 rows) (bl)
 

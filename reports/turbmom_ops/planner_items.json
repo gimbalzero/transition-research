@@ -222,13 +222,31 @@
       ],
       "blocks": [],
       "p_success": 0.6,
-      "p_basis": "profiles committed; whether the dissipation needed is in the committed files or only in the ERCOFTAC archive is unchecked",
+      "p_basis": "screened: SKIP. CP2/CP3 moving rows are a conditioning artefact of the scoring (computed from the fixed-wall stress); the moving region is 9 and 0.5 viscous units thick, so no layer to test. CP1-only variant needs the ERCOFTAC k-budget dissipation committed; low value.",
       "cost_hours": 1.5,
+      "depends_on": [],
+      "status": "done",
+      "evidence": [
+        "reports/turbmom_ops/discriminator/assumptions.md",
+        "data/couette_poiseuille_kkh/README_source.txt",
+        "validation/turbmom_kkh_conditioning.log"
+      ]
+    },
+    {
+      "id": "kkh-moving-score",
+      "title": "Scoring decision: replace the ill-conditioned KKH moving-wall Re_tau rows by a well-conditioned observable (zero-stress plane y0 = tf/a, or tau_m/tau_f with propagated target error); drop abs() that hides wrong-sign stress; state the CP2 header-a inconsistency in the target",
+      "kind": "benchmark",
+      "families": [
+        "wall"
+      ],
+      "blocks": [],
+      "p_success": 0.9,
+      "p_basis": "data-only arithmetic done; needs a written scoring decision before any re-score (option, defaults kept)",
+      "cost_hours": 1.0,
       "depends_on": [],
       "status": "open",
       "evidence": [
-        "reports/turbmom_ops/discriminator/assumptions.md",
-        "data/couette_poiseuille_kkh/README_source.txt"
+        "validation/turbmom_kkh_conditioning.log"
       ]
     },
     {

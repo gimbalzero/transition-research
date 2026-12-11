@@ -1,0 +1,28 @@
+1. Moving-wall error rebuilt from the fixed-wall error alone: Rm = sqrt(2 a Re^2 - (Rf (1+e_f))^2)
+case  model         e_f %  pred e_m %  logged e_m %
+CP1   principle      -0.1        +0.2          +0.1
+CP1   k-w 2006       -0.3        +0.9          +0.8
+CP1   R74 consts     +0.2        -0.9          -0.9
+CP1   K1             -0.5        +1.6          +1.7
+CP2   principle      -0.3       +11.1         +11.2
+CP2   k-w 2006       -0.1        +9.3          +9.0
+CP2   R74 consts     -0.1        +9.3          +9.5
+CP2   K1             -1.2       +18.5         +18.2
+CP3   principle      -1.1       +54.0         +55.3
+CP3   k-w 2006       -1.5       +72.3         +72.6
+CP3   R74 consts     -0.7       +33.1         +32.7
+CP3   K1             -2.6      +114.5        +114.0
+largest |pred - logged| = 1.31 pts
+
+2. Amplification and the target each row implies for a perfect fixed-wall prediction
+case   Rf^2/Rm^2  Rf accuracy for +-3% on Rm  Rm(header a, Rf)  vs stated
+CP1          3.5                       0.85%              78.9      -0.2%
+CP2          9.6                       0.31%              53.1      +8.4%
+CP3         75.7                       0.04%              15.0     -15.4%
+
+3. Header a against the a implied by the DNS moving-wall gradient: a = (1 - dU+/dy+|_2delta)/2 * Rf^2/Re^2
+   (balance: tau_m = tau_f - 2a, both in Uw^2 units; dU+/dy+|_2delta = tau_m/tau_f)
+case    a header      a DNS  diff %  Rm from a DNS
+CP1   4.3400e-03 4.3338e-03   -0.14           78.6
+CP2   1.8600e-03 1.8266e-03   -1.80           48.5
+CP3   1.3300e-03 1.3352e-03   +0.39           17.8

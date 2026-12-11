@@ -422,6 +422,11 @@ Re_τ: 509/989 against 1975).
 - What would test it: budgets from a Couette-type CP DNS (Zhang 2024 or Cheng 2023). That would test 'W' against
   "no cap" for same-sign stress.
 - Available assumption tests of 'W': KKH CP1 (y₀ against gap) and CP3 (total-stress against Reynolds-stress zero).
+  **Update 05:50 UTC:** screened and SKIPPED (validation/turbmom_kkh_conditioning.log). The CP2/CP3 moving-wall rows
+  are computed from the fixed-wall stress (Rm = sqrt(tf−2a)·Re), so every model's error there is its fixed-wall error
+  amplified 9.6× / 76×, plus a −1.8% header-a inconsistency in CP2. A perfect model would score +8.4% / −15.4%. Cap W
+  is not the cause; the moving region (9 and 0.5 viscous units) holds no layer to test. Next is a scoring decision
+  (planner kkh-moving-score), not physics.
 - The Hoyas–Oberlack Couette test (Re_τ 1975) is evidence against 'W' in Couette.
 - Next: an assumption test of 'W' on the KKH budgets (ERCOFTAC case046); a request for CP budgets from the authors;
   re-checking R99's core excess against tabulated ε.
