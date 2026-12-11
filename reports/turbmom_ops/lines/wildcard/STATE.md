@@ -9,7 +9,8 @@ this file are screen-grade and are never quoted as results.
   judged SOUND WITH LIMITS twice; second opinion (different model family) pending; text items of report 2 done at
   dd3570d.
 - Audition 2 (one-dimensional turbulence, backlog I8): DROPPED 2026-12-11 by its declared kill rule, step 1 (prior art).
-- Audition 3 of 6: extra-strain sensitivity (backlog I6), declared below. (The scale-source statement I9 was already
+- Audition 3 of 6: extra-strain sensitivity (backlog I6): KEEP (screen-grade) on its declared test; prior-art report
+  pending; open: mixing layer, wall jet, the axis (|Omega| -> 0), and which base carries it to the wall rows. (The scale-source statement I9 was already
   done as D47 by another lead; its multi-intensity extension was offered and declined as low-yield.)
 
 ## Log
@@ -142,3 +143,34 @@ F in {1/(1 + a e), exp(-a e)}, scanning a in [0, 50].
 - KILL otherwise. Also record whether the plane jet's own S can still be put in 0.100-0.110 by the base constant
   (it can, by scaling N0, since all three S scale together only at a = 0: report S_plane at the passing a).
 - The mixing layer is not in the test (its e depends on the virtual origin; noted as the known gap of I6).
+
+**Outcome of audition 3, sketch (2026-12-11, screen-grade; never to be quoted as a result).** Scripts
+`sketches/a3_extra_strain.py` (+ `.log`; first pass, a scan with the base constant fixed at a = 0), `a3_scan2.py`
+(+ `.log`; for each a the base constant is tuned so S_plane = 0.105), `a3_res.py` (+ `.log`; two resolutions).
+Uniform base nu_t = C0 U_s y_half, F = 1/(1 + a e):
+
+| a | C0 | S_plane | S_round | S_wake | wake/plane | round/plane |
+|---|---|---|---|---|---|---|
+| 0 | 0.0338 | 0.105 | 0.112 | 0.047 | 0.446 | 1.066 |
+| 3 | 0.0418 | 0.105 | 0.1025 | 0.058 | 0.552 | 0.976 |
+| 4 | 0.0444 | 0.105 | 0.1003 | 0.0616 | 0.587 | 0.956 |
+| 5 | 0.0470 | 0.105 | 0.0986 | 0.0652 | 0.621 | 0.939 |
+| 8 | 0.0550 | 0.105 | 0.0949 | 0.0762 | 0.726 | 0.904 |
+
+For a = 4-8 all five free-shear similarity rows (plane jet, round jet, plane wake, both ratios) are in band with one
+base constant; a = 5 at n = 1001 and 2001 agrees within 0.1%. **KEEP by the declared rule.** The passing range brackets
+Bradshaw's rule of thumb (an extra-strain sensitivity about ten times the strain ratio: a e = 10 |dU/dx|/|dU/dy| is
+a = 5), to be checked by the prior-art report, which would make a a published constant rather than a fitted one.
+The earlier "rescaled base" lines in `a3_extra_strain.log` are wrong (a stale constant in the script); ignore them.
+The exp(-a e) family crashed in the first pass (solver bracket) and was not tested.
+
+Caveats (each is a door the line must check before a derivation):
+1. Not tested: the mixing layers (e depends on the position relative to the virtual origin) and the wall jet; the
+   marched wake. These are the free-shear rows D44 says fail.
+2. The axis: e -> infinity where dU/dy -> 0, so nu_t -> 0 on a jet axis (a sqrt(xi) cusp in the profile); R10 and
+   the published data (nu_t finite on the axis) both object. A form of F bounded below, or e built so it stays finite,
+   changes the numbers.
+3. A modifier, not a foundation: it vanishes in parallel flows, so the wall rows depend on the base. The base used
+   here (C0 U_s y_half) is defined only in free layers. A foundation that carries F(e) to every row must supply a base
+   defined everywhere without wall distance, and still owes the entry exam.
+4. The base shape (uniform N0) was the only one scanned in the second pass.
