@@ -5,16 +5,11 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- Lane: sketch. Foundation not yet settled (auditions allowed by the charter; this is audition 1 of 6).
-- Lead session: launched 2026-12-11.
-- Entry exam: not attempted. Audition 1 is an impossibility statement, not a transport rule, so the entry exam
-  (channel and pipe from the foundation) does not apply to it; flagged to the coordinator.
-- Audition 1: KEEP (screen-grade). Coordinator reserved D45 for it and ruled: claim lane as derivation + judge
-  DERIVATION; entry exam not applicable; needs second-opinion judge ("judged, second opinion pending").
-- D45 written on this branch (`reports/turbmom_derivations.md`), check script `validation/turbmom_d45_class_bound.py`
-  + `.log`; prior-art report read (`prior_art_reports/wildcard_wake_jet_bound.md`); cites D46 (nonlocal, exact
-  reduction). Sent to the coordinator for judge DERIVATION and the second-opinion judge.
-- Next: answer the judges; then audition 2 (a transport foundation; the entry exam is owed by it).
+- Lane: sketch. Attempt 1 (D45, class bound on wake/jet for local similarity closures) merged to main at 18e84e4,
+  judged SOUND WITH LIMITS twice; second opinion (different model family) pending; text items of report 2 done at
+  dd3570d.
+- Audition 2 of 6 declared 2026-12-11: one-dimensional turbulence (backlog I8, scout's I7). Entry exam owed by it.
+- Next: prior-art check (asked of the coordinator), then the decisive test below.
 
 ## Log
 
@@ -66,3 +61,25 @@ convention; members restricted to N, L Lipschitz and bounded below incl. the axi
 as not covered; the 0.57 context sentence corrected to 0.55 and marked context; "sharp" -> "numerically approached",
 part 4 now at two tolerances; S:wake_march named as not covered; random members described as an error detector).
 Optional check done: Schlichting's edge-width mixing length gives 0.355 / 0.280 (outside C, further below).
+
+### 2026-12-11, audition 2: one-dimensional turbulence (ODT, Kerstein 1999), backlog I8
+
+**Idea.** Along a line across the shear, the profile evolves by molecular diffusion plus instantaneous eddy events
+(triplet maps on an interval [y0, y0 + l]); the event rate is set by the shear energy inside the interval minus a
+viscous penalty, lambda ~ (C/l^2) (E_kin(l) - Z nu^2/l^2)^(1/2). No length and no wall distance are prescribed;
+the stress is the mean momentum displaced by the maps. Why it differs in kind: no eddy viscosity; sizes selected by
+the flow; outside D45's class C (non-local and stochastic); scale source 3 of the scout's I9 (a non-local
+functional of the instantaneous profile). Requirements: R1, R5, R8 met by construction; R3/R4 at risk in free
+flows (published versions add large-eddy suppression by elapsed time or a width fraction, which would need a flow
+label or an origin); R2/R10 at risk in 2-D rows; R7 to check.
+
+**Decisive test (written before running), in two steps, two hours total.**
+1. Prior-art read (agent, through the coordinator): in Kerstein 1999 (JFM 392), Kerstein et al. 2001 (JFM 447),
+   Echekki et al. 2001, Schmidt et al. 2003, Lignell et al. 2013/2018: are the constants (C, Z, and any
+   large-eddy suppression parameter) one set across a wall flow (channel or pipe) and at least two of: plane jet,
+   round jet, plane wake, mixing layer? KILL if the published sets differ by more than 30% between wall and free
+   flows, or if free flows need a suppression rule tied to a flow label, an origin, or a per-flow constant.
+2. If step 1 survives: a minimal ODT channel (temporal, periodic, Re_tau 395-590, constants as published) run in
+   the sketch lane, screen-grade: KILL if the published constants do not give kappa within 0.36-0.43 and the friction
+   within 5% of DNS. Then, with the same constants, the temporal plane jet and the temporal plane wake (D46 makes
+   them one problem), screen-grade, for the wake/jet ratio.
