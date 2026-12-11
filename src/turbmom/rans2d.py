@@ -7,8 +7,17 @@ Coupling. Each outer iteration assembles the momentum and continuity equations i
 system (u, v, p), linearised by Picard (convecting mass fluxes and the eddy viscosity from the
 previous iterate), with an optional local pseudo-time term, and solves it with a direct sparse
 LU (SuperLU via scipy). The turbulence equations are then advanced by one implicit pseudo-time
-step each (segregated), and the eddy viscosity is updated. Steady state = all residuals at
-round-off; the pseudo-time terms drop out.
+step each (segregated; production explicit, destruction implicit), and the eddy viscosity passed
+to the momentum equations is under-relaxed (``nut_relax``). Optional Anderson acceleration
+(``solve(anderson=m)``) on the full state; optional Newton linearisation of the convection
+(``newton=True``: exact Jacobian of the first-order part, verified by finite differences, but it
+diverges together with the lagged second-order correction, so it is off by default). Steady state =
+all changes at round-off; the pseudo-time and relaxation terms drop out.
+
+Geometry. A rectangle on a tensor-product grid; internal obstacles (e.g. a backward step) are blocks of
+``solid`` cells whose faces are no-slip walls (ghost values by linear extrapolation through the wall, so
+unequal cell sizes across the wall are handled). Curved walls (hump, hill, airfoil, cylinder) need a
+body-fitted extension and are not supported.
 
 Discretisation.
   * Convection: first-order upwind implicit, plus a deferred correction to a second-order TVD
@@ -65,7 +74,8 @@ def geometric(a, b, n, ds):
     if abs(ds * n - L) < 1e-12 * abs(L):
         return np.linspace(a, b, n + 1)
     f = lambda r: ds * (r**n - 1) / (r - 1) - L
-    r = brentq(f, 1 + 1e-12, 10.0) if ds * n < L else brentq(f, 0.1, 1 - 1e-12)
+    hi = min(10.0, float(np.exp(300.0 / n)))
+    r = brentq(f, 1 + 1e-12, hi) if ds * n < L else brentq(f, 0.1, 1 - 1e-12)
     x = a + ds * np.concatenate([[0.0], np.cumsum(r ** np.arange(n))])
     x[-1] = b
     return x
@@ -830,11 +840,14 @@ class Solver:
                 Xh.append(G); Fh.append(F)
                 if len(Fh) > anderson + 1:
                     Xh.pop(0); Fh.pop(0)
-                if len(Fh) > 1:
+                if len(Fh) > 1 and np.all(np.isfinite(F)):
                     dF = np.stack([Fh[i + 1] - Fh[i] for i in range(len(Fh) - 1)], 1)
                     dG = np.stack([Xh[i + 1] - Xh[i] for i in range(len(Xh) - 1)], 1)
-                    gam = np.linalg.lstsq(dF, F, rcond=None)[0]
-                    self.set_state(G - dG @ gam)
+                    try:
+                        gam = np.linalg.lstsq(dF, F, rcond=None)[0]
+                        self.set_state(G - dG @ gam)
+                    except np.linalg.LinAlgError:
+                        Xh, Fh = [], []
             vmax = max(np.max(np.abs(self.u)) if self.mu.n else 0, np.max(np.abs(self.v)) if self.mv.n else 0, 1e-30)
             res = (dvel / vmax, dturb)
             self.history.append(res)

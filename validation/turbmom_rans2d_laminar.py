@@ -87,9 +87,6 @@ def main():
           f" x_r upper {b['xr_up'] / a['xr_up'] - 1:+.4f}")
     print(f"   lower reattachment in step heights (finest grid): x_r/h = {2 * b['xr']:.2f};"
           f" upper bubble length {b['xr_up'] - b['xs_up']:.3f} H = {2 * (b['xr_up'] - b['xs_up']):.2f} h")
-    x = [r["xr"] for r in rows]
-    p = np.log((x[1] - x[0]) / (x[2] - x[1])) / np.log(1.5) if (x[2] - x[1]) * (x[1] - x[0]) > 0 else float("nan")
-    print(f"   x_r lower: observed order (approx., grid ratios 2 and 1.5) {p:.2f}")
 
 
 if __name__ == "__main__":

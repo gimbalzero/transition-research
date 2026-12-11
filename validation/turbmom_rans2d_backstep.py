@@ -44,7 +44,7 @@ def run(level):
     s = R.Solver(xf, yf, nu, W=W, E=R.Side.uniform(ny, R.OUTLET), S=R.Side.uniform(nx, R.WALL),
                  N=R.Side.uniform(nx, R.WALL), solid=solid, closure=R.SA(cfl=3.0), nut_relax=0.3)
     t = time.time()
-    it = s.solve(iters=4000, tol=1e-8, anderson=8)
+    it = s.solve(iters=4000, tol=1e-8, anderson=8, cfl=50.0)
     print(f"[level {level}] {nx}x{ny} cells, {it} iterations, {time.time() - t:.0f} s", file=sys.stderr)
     # bottom-wall shear: downstream floor (S side, x > 0) and upstream floor (top of the step block, y = 1)
     cf = 2 * s.wall_shear("S")
