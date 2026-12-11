@@ -14,6 +14,31 @@ this file are screen-grade and are never quoted as results.
 
 ## Log
 
+### S4 (2026-12-11, declared before running; time box 1 h) — open item (a), two-point (scale-dependent) wave operator
+
+**Prior art.** `prior_art_reports/stability_transient_growth_and_lessen.md` (coordinator, read): nothing published
+uses a wave operator of this kind to set a free-shear spreading rate; jet resolvent work fits its eddy viscosity to
+data. Lessen's numbers remain unread.
+
+**Paper argument first.** Any dissipative wave operator (scalar, anisotropic tensor or two-point, if its stress does
+negative work on the wave) can only lower growth below the inviscid value. S2 found the round jet already 12x short
+of the plane jet inviscidly, so a fix must damp the plane jet's waves far more than the round jet's. S1 says how
+much: at the measured R_T, the plane jet is 8x supercritical and the round jet 1.4x. The one feature that separates
+them is wavelength: the plane jet's critical sinuous mode is long (alpha y_1/2 about 0.15) against the round jet's
+(about 0.29), and the mixing layer's instability survives at any Re only because diffusion damps long waves as
+alpha^2 while they grow as alpha. A Richardson-type two-point eddy viscosity, nu_wave(k) = nu_T (k_0/k)^(4/3) with
+k_0 = c / y_1/2, damps long waves more (as k^(2/3)), gives the mixing layer a finite Re_c, and penalises the plane
+jet more than the round jet. One constant c. Expected penalty ratio plane/round about 2^(4/3) = 2.5, short of the
+6 needed, so the expectation is dead; the test is cheap.
+
+**Requirements.** R1-R3 (length from the half-width), R4 (one c), R6 (positive), R9 hold; R10: a fractional-Laplacian
+(non-local) operator, definable in any geometry, wall treatment open.
+
+**Decisive test** (`sketches/s4_two_point.py`): Re_c of each similarity profile (sech^2, Schlichting n=1, Gaussian
+wake, erf layer) under nu_wave(k), for c in {0.1, 0.2, 0.5, 1, 2}; margins m = R_T(band)/Re_c.
+- **Alive** if for some c the four margin intervals overlap within a factor 1.5.
+- **Dead** otherwise.
+
 ### S3 (2026-12-11, declared before running; time box 2 h)
 
 **Idea (non-modal: threshold transient growth over one spreading time).** S1 and S2 both find the self-similar
