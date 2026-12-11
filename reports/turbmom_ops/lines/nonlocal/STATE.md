@@ -68,3 +68,28 @@ Second reading (U), on paper only: if the bounds are not chosen per flow, i.e. o
 then ṽ is the layer's velocity difference in every flow and the closure is Prandtl's 1942 ν_t = c Δu δ, which the
 ledger already holds as a negative (local ν_t shape law, wake/jet 0.41-0.48). The script evaluates it for the
 record.
+
+**Outcome of S1 and S2 (2026-12-11, screen-grade; output in `sketches/s1_s2_villermaux_as_published.out`).**
+- S1 FAIL, as expected on paper. Drag is high on every row: channel +3.5% to +14% (Re_τ 550 to 180), pipe +6.5% to
+  +9.4%. The centreline velocity is 1.1 to 2.7 wall units low. Cause: the closed form (71) assumes constant total
+  stress up to the centreline and so falls below its own log law at the centre, where the DNS rises above it; in
+  the pipe the same planar profile is used. Drop the published wall form. (It would not have passed the entry exam
+  in any case: ℓ = y.)
+- S2 FAIL, as expected on paper. Reading P: both jets have the same Gaussian, so round/plane = 1.00, and
+  wake/plane jet = 0.50 for every c (band 0.55-1.05). At the paper's c = 1/(10π): jets 0.124 (bands end at 0.110
+  and 0.102), wake 0.062, mixing layer 0.102. Best single c (0.0258): 4 of 6 in band. Reading U (one rule for ṽ):
+  Prandtl's 1942 form; wake/jet 0.42, round/plane 1.09, and the mixing layer is double the jets' need.
+- What this says about the published idea: its apparent agreement across flows comes from three per-flow choices
+  (the bounds of ṽ, the definition of ℓ, the constant). With those removed it is a constant eddy viscosity across the
+  layer, which the ledger already holds as a negative. The one thing reading P adds is that a transfer velocity
+  averaged from the momentum-rich side moves wake/jet from 0.42 to 0.50, in the right direction and not far enough.
+- Keep or drop: **drop** Villermaux's forms as candidates. **Keep** one structural remark for the line (below).
+
+**Structural remark (paper, not a result).** A plane jet and a plane far wake have nearly the same profile shape in
+similarity variables. Any Galilean-invariant closure that builds the eddy viscosity from the cross-stream profile at
+one station (local or non-local in y, any kernel) therefore gives nearly the same ν_t/(U_s b) in both, while the rows
+need the wake's to be about twice the jet's (Result 57 found this for one operator; S2 reading U shows it again).
+So non-locality across the layer alone cannot pass L5. Whatever separates the jet from the wake must come from
+outside the cross-stream profile: the streamwise direction (history, or the mean strain ∂U/∂x = −∂V/∂y that a
+spatial jet has and a far wake does not), or a carried state. Result 79 (temporal jet between wake and spatial jet)
+is the data on this. The line's kernel has to be two-dimensional (or space-time) to have a chance on L5.

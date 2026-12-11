@@ -1,0 +1,24 @@
+S1  Villermaux wall form (71)-(72), kappa = 6^-1/2 = 0.4082, u+(y+=1) = 5.2
+case             Ub DNS   Ub mod    drag%   Uc DNS   Uc mod
+channel180       16.264   15.229    +14.1   18.284   17.168
+channel550       18.292   17.976     +3.5   20.990   19.904
+channel934       19.826   19.275     +5.8   22.445   21.202
+channel2000      21.795   21.142     +6.3   24.290   23.067
+channel4179      23.523   22.947     +5.1   25.956   24.872
+pipe496          17.136   16.607     +6.5   21.706   19.649
+pipe1132         19.439   18.637     +8.8   24.215   21.673
+pipe1972         20.915   19.998     +9.4   25.657   23.032
+pipe3027         21.965   21.049     +8.9   26.581   24.082
+pipe6008         23.699   22.729     +8.7   28.109   25.761
+pipe12055        25.384   24.435     +7.9   29.914   27.467
+S1 test (every row within +-3% drag): FAIL (worst 14.1%)
+
+S2  free shear, l = c*delta_omega, paper's transfer velocity per flow (reading P)
+check: jet S numeric 0.12358 closed 0.12358 ; l/delta_omega numeric 0.03183 (c = 0.03183)
+c = 1/(10 pi) (paper)  plane_jet 0.1236 OUT | round_jet 0.1236 OUT | wake 0.0618 ok | mix 0.1023 ok | wake_over_jet 0.5000 OUT | round_over_plane 1.0000 ok
+best c = 0.0258 (4/6)  plane_jet 0.1000 ok | round_jet 0.1000 ok | wake 0.0500 OUT | mix 0.0828 ok | wake_over_jet 0.5000 OUT | round_over_plane 1.0000 ok
+S2 test, reading P (one c with all six in band): FAIL
+
+Reading U (one rule for v~: nu_t = c Us delta_omega everywhere; Prandtl 1942)
+c = 0.0318             plane_jet 0.1458 OUT | round_jet 0.1583 OUT | wake 0.0618 ok | mix 0.2045 OUT | wake_over_jet 0.4239 OUT | round_over_plane 1.0860 OUT
+c = 0.0200             plane_jet 0.0916 OUT | round_jet 0.0995 ok | wake 0.0388 OUT | mix 0.1285 OUT | wake_over_jet 0.4239 OUT | round_over_plane 1.0860 OUT
