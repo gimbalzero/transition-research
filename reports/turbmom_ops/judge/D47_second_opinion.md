@@ -19,3 +19,7 @@ JUDGE REPORT mode=DERIVATION item=D47 commit=d6aad4718589ba3dad8894c7ac1ca9e33b5
 **What the result may not claim.** That every wall-distance-free model lacks a determinate log layer, or that F1 yields a physical turbulent solution from the wall.
 
 **Not checked.** Other viscous constructions, global matched solutions, or multi-intensity transport. I knew the public synopsis and wrote this assessment before opening the first judge’s report.
+
+## Differences from the first judge
+
+I agree with the final SOUND WITH LIMITS verdict and the first judge’s A0 and zero-flux qualifications. The additional issues here are the distinction between weak monotonicity and a unique intensity root, and the explicit fourth-root behavior of the formal F1 intensity at the wall. The latter follows from the wall singularity the first judge identified.
