@@ -1,16 +1,26 @@
 -- continuation density 20 points per e-fold in frequency
-Traceback (most recent call last):
-  File "/home/user/transition-research/reports/turbmom_ops/lines/stability/sketches/s2_net_amplification.py", line 75, in <module>
-    ws, al, J = J_spatial(prof, kind, a0, npts, Y)
-                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/transition-research/reports/turbmom_ops/lines/stability/sketches/s2_net_amplification.py", line 31, in J_spatial
-    a_start = R.spatial(w0, a0 - 1j * wt.imag / (w0 / a0) * 1.5, *prof, kind, Y=Y)
-  File "/home/user/transition-research/reports/turbmom_ops/lines/stability/sketches/rayleigh.py", line 55, in spatial
-    return secant(f, guess, guess * (1 + 1e-3) + 1e-4j)
-  File "/home/user/transition-research/reports/turbmom_ops/lines/stability/sketches/rayleigh.py", line 50, in secant
-    raise RuntimeError("secant failed")
-RuntimeError: secant failed
+plane jet sinuous    J = 0.8471  band Omega 0.0009-1.324  max -alpha_i b = 0.2762 at Omega 0.257
+plane jet varicose   J = 0.0975  band Omega 0.0048-0.646  max -alpha_i b = 0.0783 at Omega 0.378
+round jet n=1        J = 0.1108  band Omega 0.0007-0.888  max -alpha_i b = 0.0538 at Omega 0.369
+-- continuation density 40 points per e-fold in frequency
+plane jet sinuous    J = 0.8470  band Omega 0.0009-1.308  max -alpha_i b = 0.2762 at Omega 0.252
+plane jet varicose   J = 0.0976  band Omega 0.0049-0.651  max -alpha_i b = 0.0783 at Omega 0.378
+round jet n=1        J = 0.1109  band Omega 0.0007-0.898  max -alpha_i b = 0.0538 at Omega 0.378
+round jet n=0: no unstable inviscid mode found ( RuntimeError )
+-- temporal, 60 wavenumbers
+wake sinuous         J = 0.2689  band k 0.0025-1.583  max omega_i y_1/2/U_s = 0.1554 at k 0.800
+wake varicose        J = 0.0815  band k 0.0138-0.925  max omega_i y_1/2/U_s = 0.0510 at k 0.495
+mixing layer tanh, Re 1e+04: J = 0.4139  max = 0.1895 (Michalke 0.1897)
+mixing layer tanh, Re 1e+05: J = 0.4146  max = 0.1896 (Michalke 0.1897)
+-- temporal, 120 wavenumbers
+wake sinuous         J = 0.2689  band k 0.0024-1.595  max omega_i y_1/2/U_s = 0.1554 at k 0.800
+wake varicose        J = 0.0813  band k 0.0047-0.923  max omega_i y_1/2/U_s = 0.0510 at k 0.495
+mixing layer tanh, Re 1e+04: J = 0.4138  max = 0.1895 (Michalke 0.1897)
+mixing layer tanh, Re 1e+05: J = 0.4145  max = 0.1897 (Michalke 0.1897)
 
-real	0m1.600s
-user	0m1.528s
-sys	0m0.060s
+N needed by each band, S_b = J/(p N)
+plane jet    S N = 0.4977   N in   4.52 -   4.98
+round jet    S N = 0.0357   N in   0.35 -   0.41
+plane wake   S N = 0.2689   N in   2.56 -   4.48
+mixing layer S N = 0.4553   N in   4.14 -   7.59
+constant-free ratios: round/plane = 0.072 (bands 0.78-1.02);  wake/jet = 0.540 (bands 0.55-1.05);  mixing/plane jet = 0.915 (bands 0.55-1.10)

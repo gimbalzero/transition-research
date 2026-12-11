@@ -65,6 +65,17 @@ then the N each flow needs to sit in its public band (plane jet 0.100-0.110, rou
 - **Dead** if they do not overlap; then say which flow is out and by how much.
 - Expectation written beforehand: uncertain. The tanh layer alone suggests N near 4-7.
 
+**Outcome (screen-grade; `sketches/s2_net_amplification.py`, `.log`): DEAD.** J unchanged between continuation
+densities 20/40 and 60/120 wavenumbers (to 4 digits); the tanh peak growth 0.1895-0.1897 matches Michalke (0.1897).
+N needed per band: plane jet 4.52-4.98, wake 2.56-4.48, mixing layer 4.14-7.59, **round jet 0.35-0.41**. The three
+plane flows nearly share one N (about 4.5; the wake misses by 1%); the round jet is out by a factor of about 12.
+Constant-free ratios: round/plane 0.072 (band 0.78-1.02), wake/jet 0.54 (0.55-1.05), mixing/plane jet 0.92 (fits).
+The round jet's n=0 mode is inviscidly stable and n=1 is weak (peak -alpha_i r0 0.054 against 0.276 for the plane
+jet's sinuous mode). Keep: nothing as a rule. Of general use (reported for the ledger): every linear modal measure of
+the self-similar mean profile ranks the round jet far less unstable than the plane jet (peak growth over peak shear
+about 6x lower; net amplification about 14x lower; uniform-nu_T Re_c about 7x higher in half-width units), while
+their spreading rates differ by under 10%. A marginality condition monotone in the modal instability of the
+time-mean profile cannot meet L5 of the forms examined.
 ### S1 (2026-12-11, declared before running; time box 2 h)
 
 **Idea (Lessen-type, the simplest version on free shear).** A uniform scalar eddy viscosity acts on the disturbance
