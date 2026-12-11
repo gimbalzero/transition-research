@@ -3227,7 +3227,7 @@ OK). Parts:
 No law test. Ledger rows #40–#44 added. N8 is closed for the forms examined. The next step derivation should start
 from #43 in the recovery region: a carried length (an inference to be tested), not an ownership rule.
 
-## D44 (2026-12-11). Result 61's free-shear rows: which exact statement and which term of the front construction carry the misses (round jet, mixing layers, wall-jet spreading), and can one β serve the passing and the failing rows? Status: OPEN (tests declared; results pending)
+## D44 (2026-12-11). Result 61's free-shear rows: which exact statement and which term of the front construction carry the misses (round jet, mixing layers, wall-jet spreading), and can one β serve the passing and the failing rows? Status: NEGATIVE (scoped, diagnostic): no single β serves the rows under R61's statement or under any of the four readings of the front displacement examined, and no mean-flow group examined orders the required eddy viscosity. Broken: #55 (one β) and, as the cause, #58 (R61's free-shear length shape). #56 and #57 broken for the groups examined. Nothing frozen; no law test
 
 Derivation only. No solver is run on a proposed law. The diagnostics below are assumption tests; each names its
 ledger row (rows 55–58, new) and none counts as evidence for a law. Base: `9300160` (branch
@@ -3358,4 +3358,137 @@ section was committed.
 **T3 (oracle; ledger #57).** From T1's solutions at the band edges: β_G = (λ_E/W)_req / G on the oracle solution,
 for G ∈ {v_E/u_m (R61), v_E/U_s, u_m/U_s, 1}. Pass for G: the seven β_G intervals intersect.
 
-Results: pending (sections 5, 7–10 follow).
+### 6b. Results of the assumption tests
+
+Logs: `validation/turbmom_d44_oracle.log` (T1 scans, about 39 min on 4 cores), `validation/turbmom_d44_groups.log`
+(T1 intersection, T3, E3, the term table; reads the oracle json), `validation/turbmom_d44_data.log` (T2).
+
+**Numerical error, kept apart.** Similarity rows: g1/g2 differ by ≤ 0.11% in S at c = 1 and 1.1; the round jet
+cycles by about ±1% (min–max of the last 10 iterates, printed). Mixing layers: n 4801 → 9601 lowers S by 4–5% at every
+c, and the first-order Richardson limit lies another 4–5% below. That moves each c-bound by about 2% per grid level.
+Wall jet: outer 1801/3601 differ by 0.6–2.3% in S, 1.5% in the c-bound. The ML numbers are not grid-converged by the
+2% rule, so every ML bound is reported on three grids. Every conclusion below holds on all three.
+
+**T1 (#55): FAIL.** The c = β/β_R61 that puts each row in its band:
+
+| Row | S at c = 1 | c-interval (primary) | other grids | g = d ln S/d ln β at c = 1 | loop gain φ/2 |
+|---|---|---|---|---|---|
+| plane jet (passes) | 0.1052 | [0.956, 1.039] | g2 within 0.1% | 1.15 | 0.37 |
+| plane wake (passes) | 0.0663 | [0.943, 1.236] | g2 within 0.1% | 1.80 | 0.47 |
+| round jet | 0.0855 | [1.006, 1.201] | g2 within 0.1% | 0.84 | 0.30 |
+| mixing layer r = 0 | 0.0469 (n 9601) | [1.140, > 1.30] | n 4801 1.118; Richardson 1.161; n 2401 1.068 | 1.65 | 0.45 |
+| mixing layer r = 0.6 | 0.0535 | [1.059, > 1.30] | 1.036; 1.080; 0.986 | 1.89 | 0.49 |
+| mixing layer r = 0.9 | 0.0540 | [1.053, > 1.30] | 1.031; 1.075; 0.979 | 1.91 | 0.49 |
+| wall jet S | 0.0597 (3601) | [1.719, > 1.75] | outer 1801: 1.693 | 0.45 | 0.18 |
+
+- The seven intervals do not intersect on any of the 128 grid combinations. The plane jet binds above (1.039) and
+  the wall jet below (1.719).
+- Without the wall jet, the plane jet's upper bound (1.039) still lies below every converged mixing-layer bound
+  (1.053 / 1.059 / 1.140 at n 9601, 1.075–1.161 Richardson). It overlaps only at n 4801 (r = 0.6, 0.9), the
+  unconverged grid that made R61's harness rows look in range (lesson 8).
+- The round jet alone is compatible with the passing rows on [1.006, 1.039]. Its miss is a calibration-sized miss
+  (0.6% in β), unlike the others.
+- **The wall jet cannot pass both of its rows with any β.** As c rises, S climbs slowly (g 0.45 → 0.35), while
+  y_m/y½ falls: 0.146 (c = 1), 0.134 (1.30), 0.129 (1.50), 0.124 (1.75). It leaves its band (0.13–0.17) at
+  c ≈ 1.46 (interpolated, outer 3601), well before S enters its band (c ≥ 1.72). This is a contradiction within one
+  flow, independent of the other rows. λ_E never reached the W/2 guard.
+- The mixing layers run away at c = 2 (n 4801, r = 0.6: S 0.77, no convergence in 4×10⁵ steps), as E3 predicts for
+  loop gain → 1. In the scan the loop gain rises with c (0.49 → 0.58 at c 1.2–1.3), so the band 0.06–0.11 is
+  crossed within c 1.05–1.30.
+
+**E3 confirmed, and what it means.** The loop gain differs by row: 0.18 (wall jet), 0.30 (round jet), 0.37 (plane
+jet), 0.45–0.49 (wake, mixing layers). The same Δβ therefore moves the rates by different factors (g 0.45 to 1.91), and
+β cannot shift every row by its own required ratio. The mixing layers sit closest to runaway. That their grid
+dependence is the same feedback amplifying a small discretisation change in the front is a plausible reading, not
+shown here.
+
+**T2 (#56): FAIL for every group examined** (data only, intervals = band measurement spread). Required
+Y_h = ν_t(y½)/(u_m y½): plane jet 0.200–0.210, round jet 0.205–0.223, mixing layers 0.189–0.274, wall jet 0.166–0.196
+(EKP stations), **plane wake 0.246–0.326**. With R61's W in place of y½: plane jet 0.062–0.065, round jet 0.075–0.082,
+mixing layers 0.052–0.076, wall jet 0.059–0.087, wake 0.096–0.126. No monotone selection exists through the rows
+ordered by G1 = v_E/u_m, G2 = v_E/U_s, G3 = u_m/U_s, G4 = Pope's stretching ratio (6 planar rows tie at 0 and do not
+share a value) or G5 = d ln Q/d ln x (the tied rows do not overlap). One constant Y also fails, for both W choices. The
+wake is the outlier: at its lowest measured S (0.060, unforced DNS) it needs 1.17× the jets' Y_h. Post hoc
+observation, not a test: without the wake and the wall jet, the plane jet, round jet and the three erf mixing layers
+share Y_h 0.205–0.210.
+
+**T3 (#57): FAIL.** β_G = (λ_E/W)_req/G on the oracle solution, intersection over the seven rows (primary grids):
+G1 = v_E/u_m (R61) [0.672, 0.406]; G2 = v_E/U_s [6.13, 2.09]; G3 = u_m/U_s [2.08, 0.86]; G = 1 [0.223, 0.127]. All
+are empty. The wall jet binds below in every reading, and the plane jet or the wake binds above.
+
+**Term by term at matched S** (R61's oracle solution at the band's lower edge against the committed shape at the
+same S; `turbmom_d44_groups.log`):
+
+| Row | W/y½ | v_E/U_s | u_m/U_s | v_E/u_m | Y_h (∝ 1/shear at y½) |
+|---|---|---|---|---|---|
+| plane jet (passes) | 0.43 | 0.81 | 0.95 | 0.84 | 0.85–0.88 |
+| plane wake (passes) | 0.57–0.62 | 0.57–0.63 | 1.00 | 0.57–0.62 | 0.92–1.03 |
+| round jet | 0.62–0.64 | 1.20 | 0.93–0.94 | 1.28–1.29 | 1.12–1.17 |
+| mixing layers | 0.61–0.62 | 0.59–0.60 | 1.02–1.03 | 0.57–0.59 | 1.47–1.50 |
+| wall jet | 0.77 | 1.00 | 0.83 | 1.21 | 1.36 |
+
+- u_m is right in every similarity row (0.93–1.03): the momentum balance fixes it once S is matched.
+- The front is short in every row, passing or failing: R61's 1% front sits at 0.43–0.77 of the measured one. So W,
+  and with it v_E, carries a large error that does not separate the passing rows from the failing ones.
+- What separates them is the shape term. At the band's own rate, R61's shear at the half-width (or at the
+  mixing-layer centre) is right or steeper in the passing rows (Y_h ratio 0.85–1.03). In the failing rows it is too
+  flat: 1.12–1.17 round jet, 1.36 wall jet, 1.47–1.50 mixing layers. Too much of R61's ν_t sits at the half-width and
+  centre, and too little at the edges, where its length goes to zero at the virtual front. β changes only Y_v (E4),
+  so it scales this profile; it cannot redistribute ν_t. That is why the required β runs away from the passing rows.
+
+### 5. Derived results (what follows from 2–4 and the tests)
+
+1. Per failing row, the term that carries the error and its size:
+   - round jet: the shape term (Y_h 1.12–1.17 at matched S). The rate itself needs only c ≥ 1.006 (+0.6% in β),
+     compatible with the passing rows.
+   - mixing layers: the shape term (1.47–1.50). Rate: c ≥ 1.05–1.16 on converged grids, above the plane jet's 1.039.
+   - wall-jet S: the shape term (1.36); u_m is 17% low. Rate: c ≥ 1.72, and y_m/y½ forbids c > 1.46.
+   - round/plane ratio: inherited from the round jet.
+2. Calibrated constants: none new. β is R61's (ZPG); c is a scan variable, never a constant.
+3. Exact: λ_E/W = β√S Π (E3), and the loop-gain identity d ln S/d ln β = φ/(1 − φ/2), with the measured loop gains
+   0.18–0.49 at R61's β.
+
+### 6c. Prediction
+
+None. No statement examined serves the passing and the failing rows with one constant, so there is no rule to freeze.
+**Scoped negative:** of the forms examined (R61's λ_E = β G W with G ∈ {v_E/u_m, v_E/U_s, u_m/U_s, 1}, and a required
+ν_t(y½)/(u_m W or y½) ordered by G1–G5), none places plane jet, plane wake, round jet, the three mixing layers and the
+wall jet in their bands with one constant. The assumption that breaks is #55, and its cause is #58: R61's
+free-shear length shape (zeros on the axis and at a virtual front set by one scalar) gives each row a shear
+distribution that a front offset can only rescale. This says nothing about free-shear forms that change where ν_t
+sits in the layer. R63's region-uniform ν_t is the other extreme, already negative. The claim is not that a mixing
+length cannot do free shear.
+
+### 7. SEEN
+
+R61 (rule, held-out a–d), `validation/turbmom_r61_free_converged.log`, `reports/turbmom_ops/r61_gridcheck.md`, R62–R98
+index lines, D30, D31, D40, D41, the data READMEs of every directory used, `validation/turbmom_r83_shapefree.py` and
+`turbmom_r76_walljet_bridge.py` (loaders). Exploratory probes before the declaration (scratch, not committed):
+R61 internals at c = 1 for the three symmetric rows, and mixing layer r = 0.6 at n 2401 for c 1.0–1.8 and at n 4801
+for c = 1, 2, 4 (the runaway). These shaped E3, which is why E3 is stated as exact algebra and checked on the
+committed scan rather than claimed as a prediction.
+
+### 8. Unresolved
+
+- Which redistribution of ν_t across the layer (not its level) the failing rows need, and whether one statement gives
+  it. The term table says: more ν_t toward the edges in the mixing layers and the wall jet, without R63's uniform
+  extreme. The measured front sits at 1.6–2.3× R61's.
+- Whether the mixing layers' grid dependence is the E3 feedback amplifying a front discretisation error (needs a
+  front-resolved grid study, not done).
+- The wake's higher Y_h (T2): is it the generator memory D30 found (forcing changes the length)? The unforced DNS
+  (S 0.060) still needs 1.17× the jets.
+- The ZPG layer's sensitivity to β was not computed. A free-shear-only β would move the wall rows; R61's "one β" is
+  shared with the boundary-layer edge.
+
+### 9. Check scripts
+
+`validation/turbmom_d44_oracle.py` (+ `.json`; R61's solvers with β scaled; 39 min on 4 cores),
+`validation/turbmom_d44_groups.py` (analysis of the json: T1 intersection, E3, T3, term table; seconds),
+`validation/turbmom_d44_data.py` (+ `.json`; T2, data only; seconds). No solver is run on a proposed law. The algebra
+of E3 is checked numerically by the measured g and its rise toward runaway.
+
+### 10. After the tests (feedback)
+
+Ledger rows 55–58 added. #55 broken (T1, every grid). #56 and #57 broken for the groups examined (T2, T3). #58 named
+as the cause (term table), not yet tested as a law. The next derivation, if any, should start from where ν_t sits
+inside the layer at fixed rate (the shape term), not from the front offset or β.
