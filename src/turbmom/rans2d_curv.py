@@ -965,7 +965,11 @@ class Solver:
         Aext = self._cd_matrix(gf, F)
         vol = self.vol.ravel()
         pe = m.values(phi.ravel()).ravel()
-        q = -gf * ((self.FGx @ pe) * self.Tx + (self.FGy @ pe) * self.Ty)
+        if self.implicit_skew:        # non-orthogonal diffusion in the matrix (option; same equations)
+            q = np.zeros(self.nf)
+            Aext = Aext - self._rc_K @ (sp.diags(gf * self.Tx) @ self.FGx + sp.diags(gf * self.Ty) @ self.FGy)
+        else:
+            q = -gf * ((self.FGx @ pe) * self.Tx + (self.FGy @ pe) * self.Ty)
         so = self.turb_second_order if second_order is None else second_order
         if so:
             q = q + self._dc_face(pe, F)
