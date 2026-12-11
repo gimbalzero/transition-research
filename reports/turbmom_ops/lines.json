@@ -23,7 +23,7 @@
         {"id": "D41", "verdict": "negative", "judged": true},
         {"id": "D42", "verdict": "negative", "judged": true},
         {"id": "D43", "verdict": "negative", "judged": true},
-        {"id": "D44", "verdict": "negative", "judged": false}
+        {"id": "D44", "verdict": "negative", "judged": true}
       ],
       "note": "Benched 2026-12-11 under the three-negatives rule; holds the best score and stays on the scoreboard as the score to beat."
     },

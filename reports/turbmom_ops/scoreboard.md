@@ -6,7 +6,7 @@ Rules: [lines.md](lines.md). Slots: 4. A score appears only for a rule whose log
 
 | Line | Foundation | Status | Benchmark | Rows passed (wall · bl · free · sep) | Held-out | Constants | Entry exam | Attempts | Negatives in a row |
 |---|---|---|---|---|---|---|---|---|---|
-| `incumbent` | Algebraic length (Result 61) | bench | 45.2% | 20/26 · 23/34 · 4/11 · 0/5 | 1/8 | 5 | passed | 7 (6 judged) | 7 |
+| `incumbent` | Algebraic length (Result 61) | bench | 45.2% | 20/26 · 23/34 · 4/11 · 0/5 | 1/8 | 5 | passed | 7 (7 judged) | 7 |
 | `stability` | Marginal stability of the mean flow | active | no verified rule | – | – | – | not attempted | 0 (0 judged) | 0 |
 | `nonlocal` | Non-local stress | active | no verified rule | – | – | – | not attempted | 0 (0 judged) | 0 |
 | `wildcard` | Wildcard (rotating) | active | no verified rule | – | – | – | not attempted | 0 (0 judged) | 0 |

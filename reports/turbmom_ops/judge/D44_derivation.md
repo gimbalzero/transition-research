@@ -155,3 +155,10 @@ NOT CHECKED
 - The data READMEs behind the bands.
 
 Scratch clone used for the replay: /tmp/claude-0/s/755704392552/scratchpad/c27 (the project tree was not touched).
+
+
+---
+
+## Parent note (2026-12-11, at 13ac5d7)
+
+The session applied report 2's text items (a), (b), (c), the wall-jet g print (finding 5) and the section 10 wording (finding 6) at 13ac5d7; item (d) was fixed by the parent on main at b5ededd. The parent replayed `turbmom_d44_groups` and `turbmom_d44_data` in a fresh worktree at 13ac5d7 with pinned packages (both OK) and merged. The oracle script and log are unchanged since 9cf41e9; their replay at 9cf41e9 was still running at merge, so D44 has no verification row yet and stays PROVISIONAL.
