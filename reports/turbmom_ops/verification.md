@@ -74,3 +74,5 @@ Replayed with `tools/verify_logs.py --jobs 3`.
 | D12 | `validation/turbmom_d12_sink_width_forward.py` | PASS |
 | D15 | `validation/turbmom_d15_production_fraction_closure.py` | PASS |
 | Suite | `python -m pytest -q` | PASS (106 passed, 1 skipped) |
+| infra (planner + vault) | tests/test_planner.py, tests/test_vault.py; full pytest 196 passed, 1 skipped | PASS | 2026-12-11 | parent | fresh worktree at 4538f93, pinned env; no log, solver or default changed; planner.md --check current |
+| infra (CI redesign) | ci.yml, nightly.yml, tools/check_repo.py, tools/ci_plan.py, tests/test_ci_tools.py | PASS | 2026-12-11 | parent | first ci run on main at d3047fa green (gate, 2.6 min); the duplicate branch run skipped as designed; nightly not yet run |
