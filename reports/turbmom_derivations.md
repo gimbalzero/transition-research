@@ -2129,6 +2129,193 @@ Both are data-only, run in seconds, and are reproduced by `tools/verify_logs.py`
 
 No test has been run. Ledger rows 14–17 have been updated with this entry's evidence.
 
+## D39 (2026-12-11). Does Result 61's rule extend to a general 2-D steady flow (backward-facing step)? Status: CLOSED, NEGATIVE (scoped): R61 does not extend uniquely to an enclosed 2-D flow with a separated shear layer. Nothing frozen; no law test reserved. Three judge DERIVATION reviews: UNSOUND, UNSOUND, UNSOUND (`reports/turbmom_ops/judge/D39_derivation.md`).
+
+Planner item `sep-step-law`, derivation stage. Check script `validation/turbmom_d39_step_rule.py` (log alongside;
+consistency checks only). Code `src/turbmom/r61_2d.py` (new module, option only, every default unchanged: the formulas
+and the periodic-channel branch). The step was never solved with any 2-D form of R61. Discriminator design for the
+law test that would have followed: `reports/turbmom_ops/discriminator/R104_design.md`.
+
+**Scope of the negative.** It is about R61's *line constructions*: ownership with its distance, and the
+turbulent/non-turbulent front. It is *not* about R61's wall formulas, which extend at formula level (§3). It does
+not say that no 2-D mixing-length rule can predict the step. It says that R61's scored rows do not fix one, and §5
+lists what a rule would have to add.
+
+### 1. Question and literature
+
+R61 (R61.md, R52.md, R60.md) builds ν_t = l²|∂U/∂y| from quantities defined on the wall-normal line of a parallel
+flow, a marched boundary layer, or a similarity profile:
+- the owner and the distance d_o to it;
+- the forcing-set ratio τ̂, capped at 1;
+- the 99% front and λ_E = β v_E W/u_m;
+- the production site τ_o;
+- the harmonic measure ω.
+
+**Question.** Can each be defined in a general 2-D steady flow from the 2-D solution, with no new constant, switch
+or per-flow option, so that the 2-D rule *is* R61 on every row R61 is scored on? A step row counts towards the
+one-rule goal only on that condition.
+
+**Literature.**
+- Normal-line algebraic models need ad hoc fixes in separated flow: Baldwin–Lomax's F_max search (Visbal & Knight,
+  as reported by Roach & van de Wal, NTRS 19930023011, snippet only); Degani & Schiff 1986.
+- Griffin, Fu & Moin 2021 (Phys. Rev. Fluids 6, 024608) define the edge from the Bernoulli inviscid velocity U_I.
+  They need a reference total pressure.
+- No published extension of an entrainment-edge mixing-length rule to recirculating flow was found.
+
+### 2. Governing equations
+
+Steady 2-D incompressible RANS with the Boussinesq stress (`src/turbmom/rans2d.py`). In steady inviscid flow,
+∇P_t = u × ω_z with P_t = p + |u|²/2. Irrotational fluid therefore has uniform P_t, and a front can be recognised
+only against a reference total pressure.
+
+### 3. What extends (formula level, checked)
+
+Each item is exact given the same inputs. These are consistency checks, not evidence for any law.
+- **Wall-owned length at the foot** f (nearest wall point, d_w the wall distance):
+  l = κ D d_w min(th^p, ω), th = clip(1 + d_w(∂_t p − g_t)/τ_w, 0, 1), D = 1 − exp(−d_w√(|τ_w| th)/(νA)).
+  - Invariant under t → −t (check B).
+  - Equals `unify.closure_parallel_r60` point by point in the channel and Couette with ω = 1 (check C).
+  - Equals `bl.stress_length_nut` on R61's ZPG march to 8×10⁻¹⁶ of max ν_t, with ω = 1 − y/(c_eff δ99), including
+    the band above δ99 (check E1).
+  - In every marched R61 row min(τ_F/τ_w, 1) ≡ 1: dp/dx = 0, or U_e falls monotonically in all five APG layers
+    (check F). The favourable-gradient and reverse-flow branches of the forcing set were never exercised by R61's
+    data.
+  - At τ_w = 0, D = 0 on the whole foot normal (check G).
+- **In the solver:** rans2d periodic channel at Re_τ 550 with this length and ω = 1. C_f is 0.005906 at 96 cells
+  (+0.77% against rans1d R61 on the same points) and 0.005885 at 192 cells (+0.19%); grid change −0.35% (check D).
+- **Boundary-layer constructions:**
+  - front = δ99 grid point when p is uniform across the layer (E2, near-tautological);
+  - local v_E against the march's smoothed v_E: +0.07% over β's window (E3);
+  - arc-length factor 1×10⁻⁴ (E4);
+  - the interpolated front, instead of the grid point, changes the edge ν_t by 1.3% (E1b).
+- **Free-shear length algebra:** with R52's front, κ d_v min(τ̂^p, ω) with the chord ω is `unify._lam_sym` (check A,
+  algebra only, inside the front).
+
+### 4. Obstructions (the reason for the negative; paper arguments for the forms examined)
+
+**4A. Ownership.** On parallel rows R61's ownership is the *zero-stress split*: each wall owns the fluid on its own
+side of the zero of the total stress, and d_o is the distance to *that* wall (`sigma.parallel`, "two walls split at
+the zero-stress node"; Couette, which has no zero, splits at mid-gap). Two 2-D generalisations were examined; other forms were not. Both are paper arguments: no
+check classifies ownership on any 2-D field.
+- **(i) Nearest wall + segment test** (D39's P1: a wall owns x only if S_tn keeps its sign from the foot to x).
+  - It reproduces the channel, Couette and the boundary layer.
+  - It breaks Couette–Poiseuille (KKH CP1–3, scored rows, zero-stress plane at y₀/δ = 1.556, 1.813 and 1.974 in a
+    2δ gap; `scorecard.py`). Points in δ < y < y₀ have the moving wall nearest, with a sign change in between, so
+    they are not wall-owned. With no front they get l = 0: 28%, 41% and 49% of the gap, i.e. (y₀ − δ)/2δ.
+  - On the step it gives the separated shear layer to the front (the free rule).
+- **(ii) Connectivity: same-sign regions, with d_o the distance to the *touched portions* of the wall** (the parts of
+  the wall the region touches). "Same-sign region" is frame-dependent in 2-D and was not defined; the region topology
+  on the step below is read from a sketch and was not computed on any field.
+  - It reproduces every parallel row: channel, open channel, Couette (one region touching both walls, then nearest
+    wall within it gives mid-gap) and Couette–Poiseuille.
+  - On the step, the positive-stress region (incoming boundary layer, then shear layer, then recovery layer) touches
+    the lower wall upstream of the lip and downstream of reattachment. A shear-layer point over the bubble is then
+    *wall-owned*, with d_o ≈ its distance to the lip (∝ x) and its foot *on the lip vertex*. There τ_w, ∂_t p and the
+    wall frame do not exist.
+  - With the alternative distance (to the whole wall), the foot is on the floor below, d_o ≲ H, and wall data exist
+    there. So the vertex foot is one reading of (ii), not a consequence of it.
+  - The outcome then turns on unscored choices:
+    - which face's data the vertex takes;
+    - the forcing-set factor at the lip, where the gradient is favourable (from measured C_p, d₀ = C_f/|dC_p/dx|
+      falls to 0.24H at x/H −1.5; R104). With the clip, th = 0, so l = 0 and the shear layer is laminar. With the
+      absolute value, th = 1, so l ≈ κ x ω.
+- So one requirement comes from the parallel rows (the zero-stress split, i.e. connectivity) and another from the
+  step (an owner and a wall frame for a shear layer that left the wall at a vertex). **Neither ownership form examined
+  meets both.** Other forms were not examined. One is the nearest wall *among those that pass the segment test*: it
+  gives R61's split on Couette–Poiseuille, and its behaviour on the step was not evaluated (§5, N8). Meeting both needs a new premise that cuts stress regions at separation: for
+  example "a convex vertex or a τ_w = 0 point bounds a stress region", which needs a cut surface that R61 does not
+  have (§5, N1).
+
+**4B. The front.** R52's front needs an outer irrotational stream, and its existence is binary within R52 itself:
+channel "no TNTI, ω ≡ 1" against boundary layer "ω = 1 − y/(δ99 + λ_E)". Every 2-D reading examined either is a
+switch or is wrong on a scored row.
+- **Ray-maximum reference** (P₀ = max P_t on the ray, revision 1). A front exists on every ray, the channel
+  included. That is not R61 (R52.md: ω = 1 in the channel). A milder form, with the front at the centre (check C2,
+  one grid), already changes the channel C_f by −7.3%, −6.3% and −5.8% at Re_τ 550, 2000 and 5200. The withdrawn
+  form cuts l to 0 beyond the first 0.99U_c cell and differs more.
+- **Irrotational-inflow reference** (P₀ from inflow faces with zero vorticity, revision 2). It reproduces the
+  channel (no stream, no front), but it is a global binary switch on boundary data:
+  - a knife edge: any non-zero inlet shear removes every front;
+  - a jump in ω where a developing duct's core closes, of the size of C2 in C_f;
+  - non-local: front-owned points take lengths from front points arbitrarily far away;
+  - not unique on the step's own inflow: u = 1 on every inlet face, so on level 4 twelve of 32 inlet cells lie
+    within 0.05H of a wall, and an unweighted or a weighted mean decides the core check R6.
+- **Local continuous fronts:** the ones considered (vorticity or intermittency thresholds) need a threshold.
+- R52's ω is defined differently for a boundary layer and a channel. Its behaviour where a core closes is untested
+  (§5, N4).
+
+**4C. Other forks, each given one definition in earlier revisions of this entry (now withdrawn) and recorded here
+for the next derivation** (each a choice R61's rows do not
+fix):
+- clip against absolute value beyond the forcing-set zero;
+- ray-chord against Laplace ω;
+- |S| against vorticity;
+- per-segment τ_o;
+- finite-Re D in free regions;
+- grid-point against interpolated front (1.3% of ν_t);
+- the discrete stencils.
+
+**Freeze order.** P1 was chosen after both O1 readings had been seen to leave the band in opposite directions.
+Revision 1 recorded this. It is one more reason not to freeze this rule.
+
+### 5. Premises a 2-D extension of R61 would need (the output of D39)
+
+| # | Premise needed | Why R61 does not supply it | What could fix or test it |
+|---|---|---|---|
+| N1 | A stress-region cut at separation: where a region that touches a wall stops being owned by it (a convex vertex, a τ_w = 0 line, or a cut surface from it) | R61's parallel rows fix ownership by connectivity (4A-ii); connectivity hands a separated shear layer to the wall through the lip | the D&S −uv and backflow profiles (`data/backstep_driver1985_profiles`, now on main): an *assumption test* of wall-scaled against free-scaled lengths in the shear layer, before any law |
+| N2 | Wall data (τ_w, ∂_t p, frame) at a convex vertex, or a rule that no vertex foot is used | R61 has no vertices | follows from N1 |
+| N3 | The forcing-set factor where the forcing-set stress falls below zero (favourable gradient, reverse flow): clip or absolute value | in no R61 row does the forcing-set stress reach zero inside a wall-owned region (check F covers the marched ZPG and APG rows; in parallel flows it reaches zero only at the zero-stress plane, where ownership changes) | an FPG row (sink flow, data/sink_flow_spalart1986) scored with R61: the clip and the absolute value differ there |
+| N4 | A continuous, local criterion for the turbulent/non-turbulent edge that is absent in a developed duct and present in a boundary layer, with no switch and no new constant; or an explicit acceptance of R52's binary TNTI switch as part of the law, with its failure modes | R52's ω is defined differently for a boundary layer and a channel; behaviour where a core closes is untested (4B) | a developing-duct check of R61 in marched form |
+| N5 | A reference total pressure that is unique on a real inflow (cells, weighting, tolerance), if N4 keeps a Bernoulli front | revision 2's P₀ is not unique on the step's inflow (4B) | data-only post-processing of the SA step field (R6) |
+| N6 | The shear-rate invariant (|S| or vorticity) and the D form in free regions | R61 is 1-D | identical in thin layers; matters only in rotation-dominated cores |
+| N7 | One λ_E per front point (W, u_m, v_E on a defined chord) | R61's march and similarity solvers each have their own line | one definition was examined in revision 2 (withdrawn): local v_E within 0.07% of the march's smoothed v_E on the ZPG march (check E3) |
+| N8 | An ownership rule that reduces to the zero-stress split on every parallel row and defines the step's shear layer, e.g. the nearest wall among those passing the segment test | not examined in D39 | evaluate on the parallel rows (formula level) and classify ownership on the committed SA step field before any law |
+
+N1, N4 and N8 carry the substance: each is a physical statement about separated and enclosed flow that the current rule
+does not make. The next derivation on `sep-step-law` should start from N1, with the D&S profiles as its assumption
+test.
+
+### 6. Prediction
+
+None. Nothing is frozen and no step solve is reserved. The planner item `sep-step-law` stays open, with D39 as the
+negative precursor.
+
+### 7. SEEN
+
+- R52.md, R60.md, R61.md;
+- rans2d.md and the SA step log;
+- the backstep_driver1985 README;
+- separated_benchmark_proposal.md;
+- the three judge reports;
+- R104 (observables, the d₀ list from measured C_p);
+- the check-script output.
+The D&S profile tables merged into this branch (5848830) were not opened in this session. The step was not solved with any
+2-D form of R61.
+
+### 8. Unresolved
+
+N1–N6 and N8 above. A developing-duct check of how R61's ω behaves where a core closes (N4) is cheap in marched form.
+
+### 9. Check script
+
+`validation/turbmom_d39_step_rule.py` (about 15 s; verify_logs OK). Checks:
+- A: algebra;
+- B: orientation;
+- C: parallel identity, ω = 1;
+- C2: a centre-front channel, the milder form, one grid;
+- D: rans2d channel at two grids;
+- E1: the march identity, with the band;
+- E1b: interpolated front 1.3%;
+- E2: near-tautological front;
+- E3/E4: v_E tolerances;
+- F: APG signs;
+- G: separation consequences.
+These are consistency checks only. No check exercises a front or ownership decision on a 2-D field.
+
+### 10. After the test
+
+No test. Closed as a negative derivation.
+
 ## D40 (2026-12-11). What sets the outer length of R61's wall region under a pressure gradient: does R61's own entrainment construction, read consistently, already give a different λ_E? Status: NEGATIVE for the readings examined (scoped, fixed-profile): A15's λ_E scaling fails again (as in D38); A23 (Y ≥ δ99) is strained at a reference-dependent minority of stations, not broken. No law frozen; no prediction. Revised after judge DERIVATION: SOUND WITH LIMITS
 
 Check script and assumption test (data only; no solver, no march, no scorecard): `validation/turbmom_d40_outer_cap.py`

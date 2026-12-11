@@ -68,8 +68,8 @@
           "fraction": 0.2
         }
       ],
-      "p_success": 0.25,
-      "p_basis": "reattachment is set by free-shear-layer spreading, where the best rule passes 5/11 rows",
+      "p_success": 0.15,
+      "p_basis": "D39 negative (judge: sound with limits): of the forms examined, R61 does not extend uniquely to enclosed 2-D flow; needs an ownership rule (N8, N1) and a front criterion (N4) first; reattachment is set by free-shear-layer spreading, where the best rule passes 5/11 rows",
       "cost_hours": 4,
       "depends_on": [
         "rans2d",

@@ -1,0 +1,46 @@
+D39 (closed negative): consistency checks of the R61 formulas that extend to 2-D; no step solve
+A. algebra
+   d_o * omega_chord - d1 d2/(d1+d2) = 0  (sympy)
+   plane jet: R52's omega (Yv+a)/(2Yv) is the chord omega with d_o = Yv-a, d_opp = Yv+a: residual 0
+   max |front_owned_length - unify._lam_sym| over 200 random points = 5.6e-17  PASS
+B. orientation invariance of the forcing-set ratio
+   max change under t -> -t: abs 0.0e+00, clip 0.0e+00
+C. parallel identity (wall units, nu = 1, tau_w = 1): 2-D wall-owned length vs unify.closure_parallel_r60
+   channel : max relative difference in nu_t (excluding eta = 1) = 0.0e+00  PASS; at eta = 1: R61 2.58e-21, 2-D 0.00e+00 (tau floor 1e-12 vs clip 0)
+   couette : max relative difference in nu_t (excluding eta = 1) = 0.0e+00  PASS; at eta = 1: R61 1.17e+04, 2-D 1.17e+04 (tau floor 1e-12 vs clip 0)
+C2. channel with a front placed at the centre (a milder form of the withdrawn ray-maximum front, which put
+    s_F at the first 0.99 U_c cell, before the centre, with l = 0 beyond): v_E = 0, omega = 1 - eta,
+    l = kappa D y min((1-eta)^p, 1-eta); C_f change against R61 (rans1d, default grid, one grid only)
+   Re_tau    550: C_f R61 0.005878, centre front 0.005446 (-0.0734)
+   Re_tau   2000: C_f R61 0.004236, centre front 0.003968 (-0.0633)
+   Re_tau   5200: C_f R61 0.003436, centre front 0.003238 (-0.0575)
+D. rans2d periodic channel, Re_tau 550, 2-D rule (wall-owned branch, omega = 1) vs rans1d R61
+   rans1d R61 default grid C_f = 0.005878
+   cells   y1+ iters   C_f 2-D vs 1-D default C_f 1-D same pts 2-D vs same pts  residual ownership
+      96  0.50    55  0.005906        +0.0048         0.005861         +0.0077   6.3e-11        ok
+     192  0.25    34  0.005885        +0.0012         0.005874         +0.0019   2.3e-11        ok
+   grid change 96 -> 192: -0.0035 (2% rule: PASS)
+E. boundary layer: R61's ZPG march (scorecard 'r61': beta 0.390604, geometric W, forcing set, dx 0.02)
+   march repeated: max |dC_f| between the two runs = 0.0e+00 (deterministic)
+   E1 Re_theta 2001: c_eff = 1.1066; max |nu_t(2-D formulas) - nu_t(bl.stress_length_nut)| / max nu_t = 8.3e-16  PASS
+   E1b interpolated delta99 15854.3 vs grid-point 15928.7 (-4.67e-03); max |nu_t(interp. front) - nu_t(R61)| / max nu_t = 1.3e-02
+   E2 U_I/U_e - 1 = 0.0e+00; first point outside the 99% front y = 15928.7, delta99 (bl) = 15928.7  PASS
+   E3 v_E/u_m over Re_theta 1800-2200: local (unsmoothed) mean 0.2992 (step scatter sd 0.0807, n 572); march smoothed mean 0.2990; ratio - 1 = +0.0007
+   E4 front slope d(delta99)/dx in the window: 0.0148; per-arc vs per-x entrainment factor sqrt(1 + slope^2) - 1 = 1.1e-04
+   Reduction tolerance carried into lambda_E (beta re-fixed with the local v_E would change by -0.0007)
+F. marched R61 rows: is min(tau_F/tau_w, 1) = 1 everywhere? (tau_F/tau_w = 1 + y dp/dx/tau_w)
+   ZPG: dp/dx = 0 exactly, ratio = 1 at every y.
+   b1n: LES U_e points x 347-2300: 1334, dU_e/dx > 0 on 0 intervals (max +0.0e+00 per interval); U_e falls by 0.2923
+   b2n: LES U_e points x 347-2300: 1334, dU_e/dx > 0 on 0 intervals (max +0.0e+00 per interval); U_e falls by 0.3461
+   m13n: LES U_e points x 347-2300: 1334, dU_e/dx > 0 on 0 intervals (max +0.0e+00 per interval); U_e falls by 0.3112
+   m16n: LES U_e points x 347-2300: 1334, dU_e/dx > 0 on 0 intervals (max +0.0e+00 per interval); U_e falls by 0.3507
+   m18n: LES U_e points x 347-2300: 1334, dU_e/dx > 0 on 0 intervals (max +0.0e+00 per interval); U_e falls by 0.3686
+G. exact consequences of R61's wall factor where tau_w <= 0 (illustrative numbers, nu = 1/36000)
+   tau_w -> 0+ (separation)    clip: th = 1.000 1.000 1.000 1.000 1.000 1.000 | D = 0.000 0.000 0.000 0.000 0.000 0.000
+   tau_w -> 0+ (separation)    abs : th = 1.000 1.000 1.000 1.000 1.000 1.000 | D = 0.000 0.000 0.000 0.000 0.000 0.000
+   reverse flow, dp/dx > 0     clip: th = 0.960 0.600 0.000 0.000 0.000 0.000 | D = 0.031 0.219 0.000 0.000 0.000 0.000
+   reverse flow, dp/dx > 0     abs : th = 0.960 0.600 0.200 1.000 1.000 1.000 | D = 0.031 0.219 0.349 0.959 1.000 1.000
+   attached, favourable        clip: th = 0.960 0.600 0.000 0.000 0.000 0.000 | D = 0.031 0.219 0.000 0.000 0.000 0.000
+   attached, favourable        abs : th = 0.960 0.600 0.200 1.000 1.000 1.000 | D = 0.031 0.219 0.349 0.959 1.000 1.000
+   zero of the forcing set in reverse flow: d0 = |tau_w|/|dp/dx| = 0.025 H for C_f = -1e-3, dC_p/dx = 0.04/H (illustrative)
+   tau_w = 0 exactly: D = 0.0 on the whole foot-normal line

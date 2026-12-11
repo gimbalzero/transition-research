@@ -23,7 +23,7 @@ Gain = expected bar points (p_success × the weight of the rows the item, or the
 
 | Item | Kind | Gain (pts) | Cost (h) | Pts/h | Why |
 |---|---|---|---|---|---|
-| `sep-step-law`: Law test: principle on the backward-facing step, x_r/H frozen from a derivation before the 2-D solve | law | 1.25 | 4 | 0.312 | opens rows in 'Separated flows: stall, bluff bodies' directly; p 0.25: reattachment is set by free-shear-layer spreading, where the best rule passes 5/11 rows |
+| `sep-step-law`: Law test: principle on the backward-facing step, x_r/H frozen from a derivation before the 2-D solve | law | 0.75 | 4 | 0.188 | opens rows in 'Separated flows: stall, bluff bodies' directly; p 0.15: D39 negative (judge: sound with limits): of the forms examined, R61 does not extend uniquely to enclosed 2-D flow; needs an ownership rule (N8, N1) and a front criterion (N4) first; reattachment is set by free-shear-layer spreading, where the best rule passes 5/11 rows |
 | `rans2d-curvilinear`: Extend the 2-D RANS solver to body-fitted structured grids (periodic hill, NASA hump, TMR grids) | capability | 1.25 | 12 | 0.104 | needed by sep-hill-hump-law, sep-naca4412-law; p 0.50: metric terms and periodic/contoured boundaries on top of an unverified Cartesian code |
 | `r61-gridcheck`: Re-score Result 61 in the per-row scorecard_k format with the two-grid check (the bar's caveat) | benchmark | 0.00 | 2 | 0.000 | no bar rows reachable (0 gain); p 0.90: re-score done (validation/turbmom_scorecard_k_r61.log: wall jet S and y_m not grid-converged; bar 46 -> 44 once verified); wall-jet convergence session running |
 
