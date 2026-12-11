@@ -8,7 +8,12 @@
 ROWS is the single list of rows (flow, case, quantity, target, data source).  score() runs the existing
 solvers and returns one value per row plus pass/fail.  A model is
 
-* a name in MODELS (principle, r50, r52, r53, r54, r56, komega, r60, r61, r63);
+* a name in MODELS (principle, r50, r52, r53, r54, r56, komega, r60, r61, r63; sa = Spalart-Allmaras; r74, k1 =
+  the K-series of Results 74 and 96 on path 'kl'), or k2(cap, damped) for Result 97's K2 with its outer cap explicit.
+  Path 'kl' runs Results 95-97's own solvers (klwidth, cpflow, klbl, similarity 'kl', mixing_layer_kl); path 'sa'
+  sa.solve, bl.march 'sa' and sigma's 'sa'.  Jobs with no solver on a path return None (row left unscored).
+  The K-series rows (ROWS_K: high-Re boundary layer, mixing-layer r_m) are opt-in (cfg zpghi / mix_rm, and
+  rows=ROWS_ALL in score/score_many/markdown), so every existing table is unchanged;
 * a dict of options.  path="sigma" (default) passes every other key except "sim" straight to
   sigma.parallel / sigma.march / sigma.similarity, so a new rule written as an option of sigma.py is scored
   with no change here; "sim" holds extra keywords for sigma.similarity only (a value may be a dict keyed by
@@ -36,7 +41,7 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import brentq
 
-from . import sigma as SG, rans1d, komega, bl, unify, walljet
+from . import sigma as SG, rans1d, komega, bl, unify, walljet, klwidth, klbl, cpflow, sa
 from .data import load_all, bulk_velocity
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -116,6 +121,41 @@ ROWS = _rows()
 ROW = {r.key: r for r in ROWS}
 
 # ------------------------------------------------------------------------------------------------
+# K-series rows (opt-in; not in ROWS, so every existing table and log is unchanged).  Scored when the cfg sets
+# zpghi=True (high-Re boundary layer) and mix_rm=True (mixing-layer r_m on the marched paths; the 'kl' path always
+# returns r_m).  Pass bands as recorded by Results 95 and 74/96.
+# ------------------------------------------------------------------------------------------------
+BHI_RT = (15000, 27000, 50000)
+BHI_END = 52000.0                    # Result 95's march end
+BHI_YMAX = 1.5e6                     # Result 95's domain height (nu = U_e = 1)
+_BHI_SRC = "oil film: Nagib, Chauhan & Monkewitz (2007) relation; data/bl_zpg_oilfilm_nagib2007 (Result 95)"
+
+
+def _bhi_targets():
+    import csv
+    rows = list(csv.DictReader(open(ROOT / "data" / "bl_zpg_oilfilm_nagib2007" / "targets.csv")))
+    return {int(float(r["Re_theta"])): (float(r["cf"]), float(r["H"])) for r in rows}
+
+
+def _rows_k():
+    R = []
+    for t in BHI_RT:
+        R.append(Row(f"bhi:cf:{t}", "high-Re boundary layer C_f", "ZPG boundary layer, high Re", f"Re_theta {t}",
+                     "C_f error %", -1.5, 1.5, "oil film", _BHI_SRC))
+    for t in BHI_RT:
+        R.append(Row(f"bhi:H:{t}", "high-Re boundary layer H", "ZPG boundary layer, high Re", f"Re_theta {t}",
+                     "H error %", -2.0, 2.0, "H fit", _BHI_SRC + "; H: one-constant fit to Osterlund and HRTF"))
+    for r in (0.6, 0.9):
+        R.append(Row(f"rm:mix{r:g}", "co-flow mixing layer r_m", "mixing layer", f"r = {r:g}", "momentum-thickness growth r_m",
+                     0.014, 0.022, "0.014-0.022", "data/mixing_layer_rogers_moser1994 (Results 74, 96)"))
+    return R
+
+
+ROWS_K = _rows_k()
+ROW_K = {r.key: r for r in ROWS_K}
+ROWS_ALL = ROWS + ROWS_K
+
+# ------------------------------------------------------------------------------------------------
 # models and modes
 # ------------------------------------------------------------------------------------------------
 _SIM_CARRIED = dict(inner=2, relax=0.2, iters=4000)            # Result 53, amendment 1
@@ -134,8 +174,37 @@ MODELS = {
     # Result 63: Result 61 with a uniform eddy viscosity (region mean of the local l sqrt|tau|) in front-owned regions
     "r63": dict(path="r52", beta=0.3906038890506286, r60=True, geometric=True, axis="production", nut="region"),
 }
+# Baseline and K-series models (Spalart-Allmaras; Result 74, K1 = Result 96, K2 = Result 97).  Path 'kl' options:
+#   C, CD, sk      free-shear constants (similarity solver, mixing layer)
+#   cn, G          jets' normal-stress term c_n (Result 91) and the self-consistent axisymmetric factor (Result 90)
+#   mix_f          mixing layer: the solver's W is T/2, lambda T is passed as C -> f C, C_D -> C_D/f (f = 2 lambda)
+#   wall_const     dict for the wall solvers (klwidth, klbl, cpflow): C, CD (None: the module constants)
+#   eps_cap        klwidth/klbl/cpflow outer cap of L_eps in units of the width (None: D7's L_eps = 2 L)
+#   bl_lam         boundary layer: W = bl_lam T (T = klbl.width; Result 95/96 mechanism)
+#   share          K2's wall-normal share dict(phi_inf, xi, damped) (klwidth/klbl; cpflow has none -> those rows unscored)
+SQ2 = 2 ** 0.5
+MODELS.update({
+    "sa": dict(path="sa"),
+    # Result 74 constants: free shear as Result 74 (no c_n, no G; mixing layer W = T/2); walls D7 (klwidth form d7,
+    # L_eps = 2L; klbl wall klwidth with W = T; cpflow cap W), the 'C x 1 / committed' column of Result 96
+    "r74": dict(path="kl", C=0.1374, CD=0.8371, sk=1.0, cn=None, G=None, mix_f=1.0, wall_const=None, eps_cap=None,
+                bl_lam=1.0, share=None),
+    # K1 (Result 96): C 0.9 x 0.1374, lambda rule, eps_cap 1
+    "k1": dict(path="kl", C=0.9 * 0.1374, CD=0.8371, sk=1.0, cn=0.37, G="self", mix_f=SQ2,
+               wall_const=dict(C=0.9 * 0.1374, CD=0.8371), eps_cap=1.0, bl_lam=SQ2 ** -1, share=None),
+})
+
+
+def k2(cap, damped=False):
+    """K2 (Result 97) with the outer cap Lambda_c = cap x width (W in ducts, T in the boundary layer) as an explicit
+    parameter (Result 97 adopted none).  damped: Phi from the damped Lambda (reading B)."""
+    return dict(path="kl", C=0.75 * 0.1374, CD=0.8371, sk=1.0, cn=0.37, G="self", mix_f=SQ2, wall_const=None,
+                eps_cap=float(cap), bl_lam=1.0, share=dict(phi_inf=0.5, xi=0.175, damped=bool(damped)))
+
+
 LABEL = {"principle": "Principle", "r50": "Result 50", "r52": "Result 52", "r53": "Result 53", "r54": "Result 54", "r56": "Result 56",
-         "komega": "k-w 2006", "r60": "Result 60", "r61": "Result 61", "r63": "Result 63"}
+         "komega": "k-w 2006", "r60": "Result 60", "r61": "Result 61", "r63": "Result 63", "sa": "S-A",
+         "r74": "R74 consts", "k1": "K1"}
 
 FULL = dict(par=PAR, kkh=tuple(KKH), kkh_n=1201, zpg_dx=0.02, zpg_end=4100, apg=APG, apg_dx=0.02, apg_x=APG_X,
             sim=("plane_jet", "round_jet", "plane_wake"), sim_n=1001, wake_march=True, mix=MIX_R, mix_n=801,
@@ -250,15 +319,18 @@ def _job(m, kind, case, cfg):
     if callable(m):
         return m(kind, case, cfg)
     path = m["path"]
+    if path in ("kl", "sa") or kind == "zpghi":                   # K-series / Spalart-Allmaras / high-Re BL (below)
+        return _job_ext(m, kind, case, cfg)
     if kind == "parallel":
         p = _parallel_profile(case)
         g = "channel" if p.geometry == "open_channel" else p.geometry
         if path == "komega":
-            return dict(err=rans1d.compare(p, komega.solve(p.geometry, p.Re_tau, model="2006"))["Cf_err"])
+            kyp = dict(yp=rans1d.grid(p.Re_tau, n=cfg["par_n"])) if "par_n" in cfg else {}
+            return dict(err=rans1d.compare(p, komega.solve(p.geometry, p.Re_tau, model="2006", **kyp))["Cf_err"])
         if path == "r52":
             cp = unify.closure_parallel_r60 if m.get("r60") else unify.closure_parallel
             return dict(err=rans1d.compare(p, rans1d.solve(cp({"q": 0.3524}), g, p.Re_tau))["Cf_err"])
-        yp = rans1d.grid(p.Re_tau); eta = yp / p.Re_tau
+        yp = rans1d.grid(p.Re_tau, **({"n": cfg["par_n"]} if "par_n" in cfg else {})); eta = yp / p.Re_tau
         tau = np.ones_like(eta) if g == "couette" else 1 - eta
         r = (p.Re_tau - yp) if g == "pipe" else None
         s = SG.parallel(yp, tau, 1.0, "symmetry", r, **_sig_kw(m))
@@ -331,7 +403,7 @@ def _job(m, kind, case, cfg):
         yin = np.linspace(0, 3, 301); yout = 3 * np.geomspace(1, 3000, 300)[1:]
         y = np.concatenate([yin, yout]); f0 = np.clip(1 - (y / 2.27) ** 1.5, 0, None) ** 2
         kw = dict(closure="komega") if path == "komega" else _sig_kw(m)
-        h, _ = SG.march(y, 1 - 0.1 * f0, 1e12, "symmetry", 1.0, nu=1e-7, dx_frac=0.01, umin_rel=1e-2,
+        h, _ = SG.march(y, 1 - 0.1 * f0, 1e12, "symmetry", 1.0, nu=1e-7, dx_frac=cfg.get("wm_dx", 0.01), umin_rel=1e-2,
                         stop=lambda r: r is not None and r["yh"] > 30, **kw)
         x = np.array([r["x"] for r in h]); yh = np.array([r["yh"] for r in h]); U0 = np.abs([r["Us"] for r in h])
         Sloc = np.gradient(yh, x) / U0; k = (yh >= 15) & (yh <= 30)
@@ -346,11 +418,13 @@ def _job(m, kind, case, cfg):
             return out if kind == "mix" else dict(out, n=n, p=cfg.get("mix_conv_p", 1))
         y = np.linspace(-1, 1, n or cfg["mix_n"]) * 0.6; u0 = r + (1 - r) * 0.5 * (1 + np.tanh(y / 0.05))
         kw = dict(closure="komega") if path == "komega" else _sig_kw(m)
-        h, _ = SG.march(y, u0, 1e12, "stream", 1.0, U_lo=r, nu=1e-7, dx_frac=cfg["mix_dx"], remesh=True, umin_rel=1e-2,
-                        stop=lambda q: q is not None and (q["y09"] - q["y01"]) > 40 * 0.0659, **kw)
+        h, fin = SG.march(y, u0, 1e12, "stream", 1.0, U_lo=r, nu=1e-7, dx_frac=cfg["mix_dx"], remesh=True, umin_rel=1e-2,
+                          stop=lambda q: q is not None and (q["y09"] - q["y01"]) > 40 * 0.0659, **kw)
         x = np.array([q["x"] for q in h]); dd = np.array([q["y09"] - q["y01"] for q in h])
         k = (dd >= 0.5 * dd[-1]) & (dd <= dd[-1])
         out = dict(S=float(0.5 * (1 + r) / (1 - r) * np.polyfit(x[k], dd[k], 1)[0]))
+        if cfg.get("mix_rm"):
+            out["rm"] = _rm_of(fin["y"], fin["u"], r, out["S"])
         return out if kind == "mix" else dict(out, n=n, p=cfg.get("mix_conv_p", 1))
     if kind == "walljet":
         if path == "r52":
@@ -374,6 +448,186 @@ def _job(m, kind, case, cfg):
     raise ValueError(kind)
 
 
+# ------------------------------------------------------------------------------------------------
+# K-series ('kl'), Spalart-Allmaras ('sa') and the high-Re boundary layer ('zpghi') jobs.  Row recipes are those of
+# Results 95-97 (validation/turbmom_r95_common.py, turbmom_r96_*.py, turbmom_r97_*.py); cfg entries:
+#   kl_n (duct/Couette grid, 1600), kl_sim_n (2001), kl_mix (grid pair, Richardson 2b - a; (2401, 4801)),
+#   zhi_n, zhi_dx (high-Re BL grid and step; Result 95 grid C: 640, 0.01), zhi_end (52000), zpg_dx (low-Re BL).
+# Not available (job returns None, rows left unscored): 'kl' APG, marched wake and wall jet (no k-L march in the
+# free-shear / wall-jet marchers); 'kl' with share (K2) Couette and Couette-Poiseuille (cpflow has no share);
+# 'sa' Couette-Poiseuille (two-wall solver absent) and wall jet (sigma.march 'sa' is free-shear only).
+# ------------------------------------------------------------------------------------------------
+KL_DOM = {"plane_jet": 8.0, "round_jet": 20.0, "plane_wake": 8.0, "round_wake": 8.0}
+KL_SIM = dict(iters=3000, inner=100, tol=1e-10)
+KL_CFG = dict(kl_n=1600, kl_sim_n=2001, kl_mix=(2401, 4801), zhi_n=640, zhi_dx=0.01, zhi_end=BHI_END)
+
+
+def _rm_of(y, u, r, S):
+    """r_m = S delta_m/(y09 - y01) on a mixing-layer profile (sigma.mixing_layer_kl's definition)."""
+    g_ = (u - r) / (1 - r)
+    o = np.argsort(y); y, g_ = y[o], g_[o]
+    y01, y09 = float(np.interp(0.1, g_, y)), float(np.interp(0.9, g_, y))
+    return float(S * np.trapezoid(g_ * (1 - g_), y) / (y09 - y01))
+
+
+def _bl_dns(rt="0670"):
+    """Schlatter-Orlu DNS profile (columns of the .prof file) and its C_f (Result 88's reader)."""
+    import re
+    f = ROOT / "data" / "bl_dns" / f"vel_{rt}_dns.prof"
+    out = []
+    for l in open(f, errors="replace"):
+        try:
+            out.append([float(x) for x in l.split()])
+        except ValueError:
+            continue
+    out = [r for r in out if len(r) >= 6]
+    n = max(map(len, out)); a = np.array([r for r in out if len(r) == n])
+    cf = float(re.search(r"c_f\s*=\s*([\d.Ee+-]+)", f.read_text()).group(1))
+    return a, cf
+
+
+def _kl_inflow(n, ymax):
+    """Result 88/95 inflow: u/U_e and k from the DNS at Re_theta 670 (k cut beyond 1.3 delta99) on make_grid(ymax, n)."""
+    a, cf = _bl_dns("0670")
+    ut = np.sqrt(cf / 2); eta, yp, U = a[:, 0], a[:, 1], a[:, 2]
+    kk = 0.5 * (a[:, 3]**2 + a[:, 4]**2 + a[:, 5]**2); kk[eta > 1.3] = 0.0
+    y = bl.make_grid(ymax=ymax, n=n, y1=0.3); Y = y * ut
+    u = np.interp(Y, yp, U, right=U[-1]) * ut; u /= u[-1]
+    k = np.interp(Y, yp, kk, right=0.0) * ut**2
+    return y, u, k
+
+
+def _kl_bl(m, n, ymax, dx, end):
+    """klbl.march, treatment (W), the model's constants, cap, share and W = bl_lam T (klbl.width restored after)."""
+    c = dict(m.get("wall_const") or {}, eps_cap=m.get("eps_cap"))
+    sh = m.get("share")
+    if sh:
+        c.update(phi_inf=sh["phi_inf"], xi_h=sh["xi"], share_damped=bool(sh.get("damped", False)))
+    w0 = klbl.width
+    lam = m.get("bl_lam", 1.0)
+    if lam != 1.0:
+        klbl.width = lambda y, u, nut, w0=w0, lam=lam: lam * w0(y, u, nut)
+    try:
+        y, u, k = _kl_inflow(n, ymax)
+        with np.errstate(all="ignore"):
+            r = klbl.march(u, k, y, end, a1=None, dx_frac=dx, kinf=1e-8, const=c, wall="klwidth")
+    finally:
+        klbl.width = w0
+    return np.array(r["Re_theta"]), np.array(r["cf"]), np.array(r["H"])
+
+
+def _kl_cp(m, **kw):
+    return cpflow.solve(cap="W", eps_cap=m.get("eps_cap"), const=m.get("wall_const"), **kw)
+
+
+def _sa_bl_inflow():
+    B, y, u0, s0, l0, nut0 = _zpg_inflow()
+    return B, y, u0, nut0
+
+
+def _bhi_out(Rt, cf, H, RtH=None):
+    """Errors at BHI_RT against the Result 95 target (H interpolated on RtH if given: the recorded stations)."""
+    tg = _bhi_targets()
+    RtH = Rt if RtH is None else RtH
+    return dict(Re_theta=list(BHI_RT), cf_err=[float(np.interp(t, Rt, cf) / tg[t][0] - 1) for t in BHI_RT],
+                H_err=[float(np.interp(t, RtH, H) / tg[t][1] - 1) for t in BHI_RT], Rt_max=float(np.max(Rt)))
+
+
+def _job_ext(m, kind, case, cfg):
+    path = m["path"]
+    c = dict(KL_CFG, **cfg)
+    if kind == "zpghi":
+        n, dx, end = c["zhi_n"], c["zhi_dx"], c["zhi_end"]
+        if path == "kl":
+            return _bhi_out(*_kl_bl(m, n, BHI_YMAX, dx, end))
+        B, y0, u00, s00, l00, nut00 = _zpg_inflow()
+        y = bl.make_grid(ymax=BHI_YMAX, n=n, y1=0.3)
+        u0 = np.interp(y, y0, u00, right=1.0)
+        if path == "sa":
+            r = bl.march(u0, np.interp(y, y0, nut00, right=0.0), y, end, closure="sa", dx_frac=dx, record=list(BHI_RT))
+            P = [r["profiles"][t] for t in BHI_RT]               # bl.march keeps no H history: H of the recorded
+            Hs = [float(np.trapezoid(1 - q["u"], q["y"]) / q["theta"]) for q in P]   # profiles (first step past each)
+            return _bhi_out(np.array(r["Re_theta"]), np.array(r["cf"]), np.array(Hs), np.array([q["theta"] for q in P]))
+        if path not in ("sigma", "komega"):
+            return None
+        s0, l0 = np.interp(y, y0, s00, right=0.0), np.interp(y, y0, l00, right=0.0)
+        kw = dict(closure="komega") if path == "komega" else dict(_sig_kw(m), **_inflow_kw(m, s0, l0))
+        h, _ = SG.march(y, u0, 1e12, "wall", 1.0, dx_frac=dx, stop=lambda r: r is not None and r["theta"] > end, **kw)
+        Rt = np.array([r["theta"] for r in h]); cf = np.array([2 * r["tw"] for r in h])
+        H = np.array([r["dstar"] / r["theta"] for r in h])
+        return _bhi_out(Rt, cf, H)
+    if path == "sa":
+        if kind == "parallel":
+            p = _parallel_profile(case)
+            yp = rans1d.grid(p.Re_tau, n=cfg.get("par_n", 400))
+            return dict(err=rans1d.compare(p, sa.solve(p.geometry, p.Re_tau, yp=yp, iters=400000))["Cf_err"])
+        if kind == "zpg":
+            B, y, u0, nut0 = _sa_bl_inflow()
+            st = [q for q in B[1:] if q.meta["Re_theta"] < cfg["zpg_end"]]
+            r = bl.march(u0, nut0, y, cfg["zpg_end"], closure="sa", dx_frac=cfg["zpg_dx"])
+            Rt, cf = np.array(r["Re_theta"]), np.array(r["cf"])
+            return dict(Re_theta=[q.meta["Re_theta"] for q in st],
+                        err=[float(np.interp(q.meta["Re_theta"], Rt, cf) / q.meta["cf"] - 1) for q in st])
+        if kind == "apg":
+            d, nu, x, x0, ue, ya, ua, sa_, la, nut0 = _apg_inflow(case)
+            X1 = max(cfg["apg_x"])
+            r = bl.march(ua, nut0, ya, None, closure="sa", ue=ue, x_end=(X1 - x0) / nu, dx_frac=cfg["apg_dx"])
+            xm = x0 + np.array(r["x"]) * nu; cf = np.array(r["cf"])
+            return dict(x=list(cfg["apg_x"]),
+                        err=[float(np.interp(xx, xm, cf) / np.interp(xx, x, d["Cf"]) - 1) for xx in cfg["apg_x"]])
+        if kind == "sim":
+            kw = dict(_SIM_CARRIED, iters=cfg.get("sim_iters", _SIM_CARRIED["iters"]))
+            return _sim_out(SG.similarity(case, closure="sa", n=cfg["sim_n"], **kw))
+        if kind in ("wakemarch", "mix"):
+            return _job(dict(path="sigma", closure="sa"), kind, case, cfg)      # sigma.march closure 'sa'
+        return None                                              # kkh, walljet, mixn: not available
+    # path 'kl'
+    sh = m.get("share")
+    if kind == "parallel":
+        p = _parallel_profile(case)
+        if p.geometry == "couette":
+            if sh:
+                return None
+            o = _kl_cp(m, Re=p.Re_tau, mode="tau", T1=1.0, G=0.0, U0=0, n=c["kl_n"], ret=p.Re_tau)
+            uc = float(np.interp(1.0, o["s"], o["U"][:, 0]))
+            return dict(err=float((p.U[-1] / uc) ** 2 - 1), conv=bool(o["converged"] and o["mask_off"] <= 2))
+        g = "pipe" if p.geometry == "pipe" else "channel"
+        kw = dict(form="d7", nexp=2.0, eps_cap=m.get("eps_cap"), const=m.get("wall_const"))
+        if sh:
+            kw["share"] = dict(sh)
+        o = klwidth.solve(g, p.Re_tau, "tau", n=c["kl_n"], **kw)
+        return dict(err=float((float(p.bulk()) / o["Ub_plus"]) ** 2 - 1), conv=bool(o["converged"]))
+    if kind == "kkh":
+        if sh:
+            return None
+        Re, a, Rf, _, _ = KKH[case]
+        o = _kl_cp(m, Re=Re, mode="G", U0=0.0, U2=1.0, G=a, n=c["kl_n"], ret=Rf)
+        T1, T2 = float(o["T1"][0]), float(o["T2"][0])
+        return dict(Rf=float(Re * np.sqrt(T1)), Rm=float(Re * np.sqrt(abs(T2))), y0=float(o["ssp"]),
+                    conv=bool(o["converged"]))
+    if kind == "zpg":
+        B = [q for q in load_all(include_bl=True) if q.geometry == "bl"]
+        st = [q for q in B[1:] if q.meta["Re_theta"] < cfg["zpg_end"]]
+        Rt, cf, _ = _kl_bl(m, 320, 2.0e5, cfg["zpg_dx"], cfg["zpg_end"])
+        return dict(Re_theta=[q.meta["Re_theta"] for q in st],
+                    err=[float(np.interp(q.meta["Re_theta"], Rt, cf) / q.meta["cf"] - 1) for q in st])
+    if kind == "sim":
+        kl = dict(C=m["C"], CD=m["CD"], sk=m.get("sk", 1.0))
+        if m.get("cn") and case in ("plane_jet", "round_jet"):
+            kl["cn"] = m["cn"]
+        if m.get("G") and case in unify.AXI:
+            kl["G"] = m["G"]
+        r = SG.similarity(case, closure="kl", kl=kl, L=KL_DOM[case], n=c["kl_sim_n"], **KL_SIM)
+        return _sim_out(r)
+    if kind == "mix":
+        f = m.get("mix_f", 1.0)
+        q = [SG.mixing_layer_kl(dict(C=m["C"] * f, CD=m["CD"] / f, sk=m.get("sk", 1.0)), r=case, n=n) for n in c["kl_mix"]]
+        a, b = q
+        return dict(S=float(2 * b["S"] - a["S"]), rm=float(2 * b["rm"] - a["rm"]), conv=bool(a["converged"] and b["converged"]),
+                    S_grids=[float(a["S"]), float(b["S"])], rm_grids=[float(a["rm"]), float(b["rm"])])
+    return None                                                  # apg, wakemarch, walljet, mixn: no k-L solver
+
+
 def jobs(cfg):
     J = [("parallel", n) for n in cfg["par"]] + [("kkh", c) for c in cfg["kkh"]]
     J += [("zpg", None)] if cfg.get("zpg", True) else []
@@ -384,8 +638,9 @@ def jobs(cfg):
     else:
         J += [("mix", r) for r in cfg["mix"]]
     J += [("walljet", None)] if cfg.get("walljet", True) else []
+    J += [("zpghi", None)] if cfg.get("zpghi") else []
     # longest first, so a pool keeps busy
-    order = {"mixn": -1, "kkh": 0, "sim": 1, "apg": 2, "wakemarch": 3, "mix": 4, "zpg": 5, "walljet": 6, "parallel": 7}
+    order = {"zpghi": -2, "mixn": -1, "kkh": 0, "sim": 1, "apg": 2, "wakemarch": 3, "mix": 4, "zpg": 5, "walljet": 6, "parallel": 7}
     return sorted(J, key=lambda j: order[j[0]])
 
 
@@ -403,6 +658,8 @@ def _call(m, kind, case, cfg):
 def _key(m, kind, case, cfg):
     import json
     spec = getattr(m, "__name__", "callable") if callable(m) else m
+    if isinstance(m, dict) and m.get("path") in ("kl", "sa"):  # jobs that differ only in options not acting on them run once
+        spec = relevant_options(m, kind, case)
     return json.dumps([spec, kind, case, cfg], sort_keys=True, default=str)
 
 
@@ -419,16 +676,25 @@ _ROOTS = {
                   sim=("sigma",), mix=("sigma",), mixn=("sigma",), walljet=("sigma",), wakemarch=("sigma",)),
     "komega": dict(parallel=("komega", "rans1d", "data"), kkh=("sigma",), zpg=("sigma", "bl", "data"), apg=("sigma", "bl"),
                    sim=("sigma",), mix=("sigma",), mixn=("sigma",), walljet=("sigma",), wakemarch=("sigma",)),
+    "sa": dict(parallel=("sa", "rans1d", "data"), kkh=(), zpg=("bl", "data"), apg=("bl",), sim=("sigma",), mix=("sigma",),
+               mixn=(), walljet=(), wakemarch=("sigma",), zpghi=("bl", "data")),
+    "kl": dict(parallel=("klwidth", "cpflow", "data"), kkh=("cpflow",), zpg=("klbl", "data"), apg=(), sim=("sigma", "unify"),
+               mix=("sigma",), mixn=(), walljet=(), wakemarch=(), zpghi=("klbl",)),
 }
+for _p in ("sigma", "komega", "r52"):
+    _ROOTS[_p]["zpghi"] = ("sigma", "bl", "data")
 # data each job reads (files hashed)
-_DATA = dict(parallel=("channel_dns", "pipe_dns", "open_channel_dns", "couette_dns"), zpg=("bl_dns",), apg=("apg_bl_dns",))
+_DATA = dict(parallel=("channel_dns", "pipe_dns", "open_channel_dns", "couette_dns"), zpg=("bl_dns",), apg=("apg_bl_dns",),
+             zpghi=("bl_dns", "bl_zpg_oilfilm_nagib2007"))
 # harness functions whose source is part of every job's code
 _HARNESS = ("_mixing_length", "_zpg_inflow", "_apg_inflow", "_parallel_profile", "_sig_kw", "_inflow_kw", "_ent_kw",
-            "_sim_out", "_job")
+            "_sim_out", "_job", "_job_ext", "_rm_of", "_bl_dns", "_kl_inflow", "_kl_bl", "_kl_cp", "_sa_bl_inflow",
+            "_bhi_out", "_bhi_targets")
 # cfg entries each job reads (other cfg entries, e.g. the case lists, do not change its result)
-_CFG_KEYS = dict(parallel=(), kkh=("kkh_n",), zpg=("zpg_dx", "zpg_end"), apg=("apg_dx", "apg_x"),
-                 sim=("sim_n", "sim_iters", "r52_sim_iters"), wakemarch=(), mix=("mix_n", "mix_dx", "r52_ml_n"),
-                 mixn=("mix_dx", "mix_conv_p"), walljet=("wj_dx", "wj_x"))
+_CFG_KEYS = dict(parallel=("par_n", "kl_n"), kkh=("kkh_n", "kl_n"), zpg=("zpg_dx", "zpg_end"), apg=("apg_dx", "apg_x"),
+                 sim=("sim_n", "sim_iters", "r52_sim_iters", "kl_sim_n"), wakemarch=("wm_dx",),
+                 mix=("mix_n", "mix_dx", "r52_ml_n", "mix_rm", "kl_mix"),
+                 mixn=("mix_dx", "mix_conv_p"), walljet=("wj_dx", "wj_x"), zpghi=("zhi_n", "zhi_dx", "zhi_end"))
 _HASHES = {}
 
 
@@ -474,8 +740,20 @@ def relevant_options(m, kind, case):
     if callable(m):
         return None
     path = m["path"]
-    if path == "komega":
+    if path in ("komega", "sa"):
         return dict(path=path)
+    if path == "kl":                                             # free-shear options on free-shear jobs, wall options on wall jobs
+        if kind == "sim":
+            return dict(path=path, C=m["C"], CD=m["CD"], sk=m.get("sk", 1.0), cn=m.get("cn") if case in ("plane_jet", "round_jet") else None,
+                        G=m.get("G") if case in unify.AXI else None)
+        if kind in ("mix", "mixn"):
+            return dict(path=path, C=m["C"], CD=m["CD"], sk=m.get("sk", 1.0), mix_f=m.get("mix_f", 1.0))
+        if kind in ("wakemarch", "walljet", "apg"):
+            return dict(path=path)
+        o = dict(path=path, wall_const=m.get("wall_const"), eps_cap=m.get("eps_cap"), share=m.get("share"))
+        if kind in ("zpg", "zpghi"):
+            o["bl_lam"] = m.get("bl_lam", 1.0)
+        return o
     if path == "r52":
         if kind == "parallel":
             return dict(path=path, r60=bool(m.get("r60")))
@@ -580,7 +858,11 @@ def run_many(models, mode="fast", processes=None, cfg=None, cache=None, row_cach
             r = rows[q]
             cache[key] = None if r is None else dict(r, _cached=True)
             reused += 1; saved += (r or {}).get("_sec", 0.0)
-    run = [(lab, k, a) for lab, k, a in todo if _key(ms[lab], k, a, c) not in cache]
+    run, seen = [], set()
+    for lab, k, a in todo:                                       # each distinct job once (labels may share a job)
+        key = _key(ms[lab], k, a, c)
+        if key not in cache and key not in seen:
+            run.append((lab, k, a)); seen.add(key)
     processes = processes or min(4, os.cpu_count() or 1)
     if run:
         if processes == 1:
@@ -626,7 +908,7 @@ def values(raw):
         if r is None:
             continue
         if "error" in r:
-            for row in ROWS:
+            for row in ROWS + ROWS_K:
                 if _row_of(row.key, kind, case):
                     V[row.key] = (float("nan"), "ERROR " + r["error"][:60])
             continue
@@ -647,10 +929,15 @@ def values(raw):
             put("S:wake_march", r["S"])
         elif kind == "mix":
             put(f"S:mix{case:g}", r["S"], "" if r.get("conv", True) else "stop test not met")
+            if "rm" in r:
+                put(f"rm:mix{case:g}", r["rm"], "" if r.get("conv", True) else "stop test not met")
         elif kind == "mixn":
             mixn.setdefault(case[0], []).append(r)
         elif kind == "walljet":
             put("S:wall_jet", r["S"]); put("ym:wall_jet", r["ym"])
+        elif kind == "zpghi":
+            for t, ec, eh in zip(r["Re_theta"], r["cf_err"], r["H_err"]):
+                put(f"bhi:cf:{int(round(t))}", 100 * ec); put(f"bhi:H:{int(round(t))}", 100 * eh)
     for rr, qs in mixn.items():                                 # mix_conv: Richardson on the two finest grids
         x = richardson(qs)
         put(f"S:mix{rr:g}", x["S"], "" if x["conv"] else "stop test not met")
@@ -693,14 +980,15 @@ def _row_of(key, kind, case):
     pre = {"parallel": f"par:{case}", "kkh": f"kkh:{case}:", "zpg": "zpg:", "apg": f"apg:{case}:", "sim": f"S:{case}",
            "wakemarch": "S:wake_march", "mix": f"S:mix{case:g}" if isinstance(case, float) else "S:mix",
            "mixn": f"S:mix{case[0]:g}" if isinstance(case, (tuple, list)) else "S:mix",
-           "walljet": "S:wall_jet"}[kind]
+           "walljet": "S:wall_jet", "zpghi": "bhi:"}[kind]
     return key.startswith(pre) or (kind == "walljet" and key == "ym:wall_jet")
 
 
-def table(V):
-    """List of dicts, one per row in ROWS order (rows not run have value None, passed None)."""
+def table(V, rows=None):
+    """List of dicts, one per row in ROWS order (rows not run have value None, passed None).  rows: another row
+    list (e.g. ROWS + ROWS_K); default ROWS."""
     T = []
-    for row in ROWS:
+    for row in (ROWS if rows is None else rows):
         if row.key not in V:
             T.append(dict(row=row, value=None, passed=None, note="not run"))
             continue
@@ -722,9 +1010,9 @@ def summary(T):
     return S
 
 
-def _result(model, mode, c, raw):
+def _result(model, mode, c, raw, rows=None):
     V = values(raw)
-    T = table(V)
+    T = table(V, rows)
     return dict(model=model if isinstance(model, (str, dict)) else getattr(model, "__name__", "callable"), mode=mode,
                 cfg={k: list(v) if isinstance(v, tuple) else v for k, v in c.items()},
                 raw={f"{k}|{a}": r for (k, a), r in raw.items()}, values=V, table=T, summary=summary(T),
@@ -739,11 +1027,12 @@ def score(model, mode="fast", processes=None, cfg=None, row_cache=None):
     return _result(model, mode, c, raw)
 
 
-def score_many(models, mode="fast", processes=None, cfg=None, cache=None, row_cache=None):
+def score_many(models, mode="fast", processes=None, cfg=None, cache=None, row_cache=None, rows=None):
     """score() for {label: model}, all jobs in one pool.  Returns {label: score() output}.
-    row_cache: see run_many (opt-in reuse of unchanged rows)."""
+    row_cache: see run_many (opt-in reuse of unchanged rows).  rows: the row list of the tables (default ROWS;
+    ROWS + ROWS_K adds the K-series rows)."""
     R, c = run_many(models, mode, processes, cfg, cache, row_cache)
-    return {lab: _result(models[lab], mode, c, R[lab]) for lab in models}
+    return {lab: _result(models[lab], mode, c, R[lab], rows) for lab in models}
 
 
 # ------------------------------------------------------------------------------------------------
@@ -767,15 +1056,16 @@ for _r in ROWS:
         GROUPS.append(_r.group)
 
 
-def markdown(results, detail=False):
+def markdown(results, detail=False, rows=None):
     """Markdown table: one line per group (or per row with detail=True), one column per model.
     results: {label: score() output}.  Cell: value or min to max, then passed/scored rows; * = a solver stop
-    test was not met in the cell (see the notes)."""
+    test was not met in the cell (see the notes).  rows: row list (default ROWS)."""
     labs = list(results)
-    first = {g: next(r for r in ROWS if r.group == g) for g in GROUPS}
+    ROWS_, GROUPS_ = (ROWS, GROUPS) if rows is None else (rows, list(dict.fromkeys(r.group for r in rows)))
+    first = {g: next(r for r in ROWS_ if r.group == g) for g in GROUPS_}
     L = ["| Row | Quantity | Target | " + " | ".join(labs) + " |", "|---|---|---|" + "---|" * len(labs)]
     if detail:
-        for row in ROWS:
+        for row in ROWS_:
             cells = []
             for lab in labs:
                 t = next(t for t in results[lab]["table"] if t["row"].key == row.key)
@@ -786,7 +1076,7 @@ def markdown(results, detail=False):
             tgt = row.target if row.target not in ("DNS", "LES") else f"{row.target} (±{row.hi:g}%)"
             L.append(f"| {row.flow}, {row.case} | {row.quantity} | {tgt} | " + " | ".join(cells) + " |")
     else:
-        for g in GROUPS:
+        for g in GROUPS_:
             row = first[g]
             cells = []
             for lab in labs:
