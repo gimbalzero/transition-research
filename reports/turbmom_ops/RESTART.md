@@ -361,3 +361,9 @@ number: 98.
 (+0.005/e-fold) but the channel keeps half of its trend (+0.039), the boundary layer's active cap falls with Re
 (−0.077), ratios channel/BL 1.42, pipe/BL 1.10, Couette no cap. "The trend was inactive energy" withdrawn as too
 strong. Next free result number: 98.
+
+**2026-12-11 02:45 UTC.** Launched: Result 98 (Couette oracle: does the D7 energy equation give Couette friction
+when the dissipation length is taken from DNS? judge gate FROZEN WITH LIMITS after three rounds; child
+session_017M8mhsEzHyCo8jJsv2gQEa, branch research/turbmom-r98) and the infra scorecard (K-series + baselines +
+discriminating rows; child session_017M8mhvCFAwGC711t3U59rS, branch research/turbmom-infra-scorecard). Codex: 3d.
+Next free result number: 99.
