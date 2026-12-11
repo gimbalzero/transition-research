@@ -27,3 +27,56 @@ WHAT THE RESULT MAY CLAIM: R61's capped local buffer length leaves an extra 14�
 WHAT IT MAY NOT CLAIM: that the measured l/δ99 is flat at 0.08–0.09 in both flows; that no ZPG-preserving single change exists, beyond the stress-gradient and bounded local forms tested; that the inner increment carries over to a march (an unledgered assumption); the ±3 interval; "four of five rows".
 
 NOT CHECKED: R73, R81 and R84 numbers quoted by reference; whether the computed g is ≤ 0 in actual ZPG or sink-flow marches (would need ad-hoc runs, which are outside this role); the literature citations; the ZPG l/δ99 profile away from η = 0.5 and 0.7.
+
+---
+
+# Re-review, DERIVATION mode: D38 revised (commit e35cb18), stored verbatim
+
+JUDGE REPORT  mode=DERIVATION (re-review)  item=D38  commit=e35cb18
+VERDICT: SOUND WITH LIMITS
+The revision fixes all eight earlier findings, and the two negative findings (A14 broken in the APG buffer, A15 broken in the APG outer band) are now supported by printed numbers. The conditional prediction for L still has two hidden assumptions in how its interval is built, and its falsification test compares two marches, so it tests A17 rather than L against the LES.
+
+WHAT I RAN: I extracted e35cb18 with git archive into /tmp/claude-0/s/755704392552/scratchpad/wt_d38b and ran tools/verify_logs.py on validation/turbmom_d38_apg_bands.py and validation/turbmom_d38_inner_transport.py. Both are OK. --jobs 2 fails in an archive because there is no git worktree, so I replayed each script on its own. I checked every number in §§3–6 against both logs, turbmom_unify_r61_scorecard.log and turbmom_scorecard_k.log, read both scripts, the ledger diff and src/turbmom/data.py _bl.
+
+EARLIER FINDINGS: ALL FIXED
+ - F1: l/δ99 is now printed. ZPG 0.083–0.094 and APG 0.067–0.086 at η 0.5–0.7, as stated. Edge-cap factors 1.000–1.196 (LES c_eff) and 1.006–1.125 (marched c_eff) are correct.
+ - F2: f_R61 = 0.81/0.88/0.80/0.89/0.93. marched − proxy = +4.1/+3.0/+5.4/+3.2/+2.1. Intervals reproduce.
+ - F3: A17 is in the table and in ledger row 17.
+ - F4: the count of three of five is correct (−3.7, −6.1, −3.3, −6.4, −7.7).
+ - F5: the clip is stated as a choice. On the ZPG DNS, 0/94, 0/138 and 0/206 points have g>0, using the true DNS stress S − uv.
+ - F6: the claim is narrowed to the forms examined, Kays–Crawford is recorded as excluded only by the no-new-constant constraint, and the downstream sign claim is withdrawn.
+ - F7 and F8: addressed.
+
+NEW FINDINGS (most serious first)
+ 1. f_R61 compares two different things (inner_transport.py, PROXY61 and R61_600; bands log, "method check"). f_R61 = R61's TOTAL marched C_f error divided by its proxy on the y+<50 or η<0.3 band ONLY. Calling this a "realized fraction" of the band assumes the march's outer band adds nothing net at x=600. The same log gives R61's outer proxy as +10.8 to +16.8, and E4 says outer estimates are undefined. That hidden assumption sets the lower bound f_R61 of the interval, and neither A17 nor the text states it.
+ 2. A17's physics justification contradicts E1. A17 says "wall-band stress set by the wall balance (E1)". But E1 says 1+p+y+ holds only near the wall, to O(y+²). The prediction band reaches η=0.3, which is y+ 89–100 at x=600 and is the stress peak itself (log Part 3: peak η 0.28–0.32). There τ_R/τ_w is 1.4–1.9, against 1+p+y+ of about 2.2–3.5. The proxy holds the LES stress fixed there, which is a different assumption.
+ 3. The falsification statement does not confront data (§6 "Falsified if"). L − R61 at dx 0.0025 involves no LES quantity, so a "falsification" refutes A17 or the proxy, not L. There is a further fork in the bound. Reading A uses the frozen f_R61 (dx 0.02). Reading B recomputes f_R61 from the dx 0.0025 R61 march. The two differ by R61's own 1–5 point step error. No absolute criterion against the LES is stated, and the measurement spread is unquantified. The entry recommends not testing L, so this limits use rather than voiding the entry.
+ 4. The prediction uncertainty is incomplete. The term from the LES stress versus the march's lagged stress is "not quantified", so the 1–2 point intervals are lower bounds, not derived uncertainties.
+ 5. Some baselines are not grid-converged. The k-ω 2006 values for b2n, m13n, m16n and m18n carry † in turbmom_scorecard_k.log (coarse grid: −8.1, −9.6, −5.3, −4.5). The entry quotes them without the flag, so "L no better than k-ω" holds only at the primary grid.
+ 6. Minor points.
+   - On the R61+KC rows, "−8…−10" is actually −7.6 to −9.6.
+   - The ZPG and APG l/δ99 ranges overlap (ZPG at Re_θ 3969 gives 0.083 and APG reaches 0.086). "Below ZPG" holds at matched Re_τ (about 670: ZPG 0.087 against APG 0.070–0.083), not for every station.
+   - The ZPG margin is g ≈ −3e-6 to −9e-6 at y+ 0.6, so "exactly R61 in ZPG" in a march remains unverified, as the entry admits.
+
+CONSTANTS: none new. κ, A, c and β are calibrated as in R61. p=0.639 was calibrated on the channel (g≤0) and is used here for g>0, which the entry declares. The smoothing choices are spread ≤0.1 point (verified).
+
+WHAT D38 MAY CLAIM:
+ - A14 is broken in the APG buffer: after Φ_t, 11–47% extra length remains at y+ 10–20 and rises with p+.
+ - Φ_t matches the overlap (y+ 30–50) within M/Φ_t 0.89–1.15 on Bobke data only.
+ - A15 is broken in APG. R61's outer length exceeds the LES in both flows and more in APG. c_eff growth explains only part of it, and the measured l/δ99 at matched Re_τ is lower in APG than in ZPG.
+ - The negative applies to the forms examined only.
+ - E2 is an identity for linear stress. The ZPG DNS stress has g≤0 everywhere.
+
+WHAT IT MAY NOT CLAIM:
+ - That the [f_R61·inc, inc] intervals are derived uncertainties.
+ - That the increment test would falsify L as physics.
+ - That L or R61 is "exactly R61" in a ZPG or sink-flow march.
+ - That no ZPG-preserving single change exists. The c_eff response and Kays–Crawford-type damping remain open.
+ - Any downstream prediction.
+ - That k-ω's x=600 numbers are converged.
+
+NOT CHECKED: R73, R81, R84 and R86 numbers, which are quoted by reference. The sink-flow g≤0 claim beyond a sketch from the similarity form. The literature. git log blindness, since the entry declares itself not blind.
+
+---
+
+**Parent note (2026-12-11).** D38 merged with this verdict. Its claims are limited to the "MAY CLAIM" list above. The conditional prediction for L is not reserved (the entry and the judge agree). Open after D38: a gradient response of c_eff that keeps its ZPG value; local p+ damping with literature constants (excluded only by the no-new-constant rule). The new findings 1-6 are recorded here rather than re-edited into the entry, which is final as a negative.
