@@ -14,3 +14,23 @@ takes three stations per case (25%, 50%, 75% of the x range) and writes y, U, uu
 theta, Re_theta and beta = -(delta*/u_tau^2) U_e dU_e/dx (central differences over +-5 stations).
 Check against the paper: beta 1.05-1.08 (mild case, nominal 1) and 38-48 (strong case, nominal mean 39 over
 Re_theta 10000-12300); Re_theta 10600-11280 for the strong case (paper's self-similar range 10000-12300).
+
+## Matched dissipation budgets
+
+The `.eps` files contain original y and signed pseudo-dissipation of
+k from column 7 of `mildAPG_Beta1_KEbudgets.dat` and
+`strongAPG_Beta39_KEbudgets.dat`. The archive gives these terms in
+source units. Take minus the stored term for positive ε and apply
+ε⁺ = νε/u_τ⁴ using the matching station friction velocity.
+`make_budgets.py` matches x to the precision in `stations.dat` and
+checks every wall-normal coordinate against the committed stress
+profile. The D35 comparison retains the source profile reduction's
+δ99 convention and differentiates the mean velocity on its own grid.
+
+The raw downloads are [mild APG](https://ndownloader.figshare.com/files/21860688)
+and [strong APG](https://ndownloader.figshare.com/files/21860691).
+Both match the [archive record](https://doi.org/10.26180/5d1f2b59e66ea)
+MD5 checksums `bbffdc1c9dc45c48fc39fe311b4f29d2` and
+`5c7fc465b287cd652f2bf3367ad2837c`, respectively. Save the originals in
+`data/sources/kitsios2017/` and run
+`python -I data/apg_kitsios2017/make_budgets.py data/sources/kitsios2017`.
