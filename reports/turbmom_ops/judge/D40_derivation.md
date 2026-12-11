@@ -92,3 +92,5 @@ NOT CHECKED
 - `python tools/check_agent_setup.py` and pytest, which are outside this task.
 
 Parent note: SOUND WITH LIMITS, with four fixes required before merge; sent to the D40 session. The supported negative is narrower than the session's headline: taken singly or combined, the consistent readings of Result 61's entrainment length leave the outer length about 5-20% long on fixed LES profiles relative to its own ZPG error; this is A15's scaling failing again (as in D38). It does not show that the front lies inside the layer, and it does not show that the replacement must be an interior limit.
+
+Parent note, 07:05 UTC: the session's revision (0495c12) is limited to the judge's items; the parent checked each against the list above (headline narrowed, A25 added, combined readings and the tau^p branch in the script and log, eps = 0.02 row reported, three statements withdrawn) and merged it without a second full review.

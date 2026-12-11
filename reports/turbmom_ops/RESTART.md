@@ -60,16 +60,22 @@ geometries without retuning.
 ## In flight (launched 2026-12-11 06:42 UTC from main a450c44; all opus/medium; archive each after merge)
 | Session | Branch | Task |
 |---|---|---|
-| session_017M8mhsZPpjFZUWXYZe5kns | research/turbmom-d39-step-derivation | D39: R61 in 2-D for the step; judge UNSOUND (judge/D39_derivation.md), revising; design in discriminator/R104_design.md |
+| session_017M8mhsZPpjFZUWXYZe5kns | research/turbmom-d39-step-derivation | D39: R61 in 2-D for the step; judge UNSOUND three times (judge/D39_derivation.md); last revision round (ownership is not R61's zero-stress split on Couette-Poiseuille; the front test is a global switch); closes as a scoped negative if the fourth review fails; design in discriminator/R104_design.md |
 | session_017M8mhv3L9Kuo4rmM954yeQ | research/turbmom-infra-rans2d-curv | body-fitted 2-D RANS (new module rans2d_curv.py): TMR hump, then periodic hill |
 | session_017M8mhvG2PfKHFM1kZYCmCS | research/turbmom-infra-rans2d-speed | faster linear solve in rans2d (option only); step on TMR level 2 |
-| session_017M8mhqkjQ6RHTQfDg4mzVb | research/turbmom-data-step-profiles | step and hump profile data (U, -uv) and shear-layer targets, data only |
 | session_017M8mhtdTBqEdz6WcVQ77Z9 | research/turbmom-r61-walljet-grid | R61 wall-jet grid convergence and starred similarity rows |
-| session_017M8mhs3MZSZKpLk7pTmaju | research/turbmom-d40-outer-cap | D40: outer-edge cap under pressure gradient, derivation only |
 
 Parent: R61 two-grid re-score done (51/73, wall jet S and y_m not converged); replay in a fresh worktree running;
 when PASS, point the bar's Result 61 rule at validation/turbmom_scorecard_k_r61.log (46% -> 44%), then benchmark v3
 (drop the KKH moving-wall rows as non-independent; record separately in progress_history.md). D38 merged (negative).
+
+Merged 07:05 UTC (sessions archived):
+- Step and hump profile data (data/backstep_driver1985_profiles, hump PIV, posted SA profiles); data only.
+- D40 (negative, sound with limits): read singly or combined, R61's entrainment length leaves the APG outer length
+  5-20% long on fixed LES profiles; A15's scaling fails again; A23 strained, not broken. With D38, both
+  no-new-constant routes to the APG rows are closed; the next APG step needs a new derivation of the outer length
+  (it is also too long in ZPG, absorbed by beta), screened on the ZPG march first.
+- Vault heldout1 sealed (9 targets; plaintext on Drive). A reservation that uses it names the rows it can run.
 
 ## Latest (2026-12-11 06:15 UTC: screens, 2-D solver, derivations in flight)
 - Screens closed with data-only logs (no result numbers used):
