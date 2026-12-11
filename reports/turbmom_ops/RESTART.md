@@ -57,6 +57,23 @@ geometries without retuning.
   and were resumed at 06:31.
 - Result 61's checks passed on re-verification (both scripts reproduce; 74 tests pass).
 
+## Latest (2026-12-11 06:15 UTC: screens, 2-D solver, derivations in flight)
+- Screens closed with data-only logs (no result numbers used):
+  - KKH CP2/CP3 moving-wall rows are a scoring artefact (computed from the fixed-wall stress; amplification 9.6x/76x;
+    a perfect model scores +8.4%/-15.4%): `validation/turbmom_kkh_conditioning.log`. Rows reported, not evidence.
+  - Mixing layer: R74's deficit is mostly its low k level; K2 has the measured level and is 2% below the DNS rate
+    (`reports/turbmom_ops/discriminator/mixing_layer_level_design.md`).
+  - APG: near-wall length response to p+ grows (no saturation), `validation/turbmom_apg_lplus_saturation.log`; the
+    x = 600 failure is the local near-wall deficit, not inflow (`validation/turbmom_apg_x600_apriori.log`).
+  - No open second Couette budget at Re_tau 1000-2000 (author requests on the Wanted doc).
+- 2-D steady RANS solver merged (src/turbmom/rans2d.py, reports/turbmom_ops/rans2d.md): Cartesian + solid blocks,
+  SA and k-omega; TMR flat plate -0.2%, TMR step SA x_r/H 6.19 vs CFL3D 6.07. Body-fitted grids and URANS not done.
+  Verification replay in progress.
+- D38 (APG inner+outer change to R61): negative derivation (A14, A15 broken; R61's outer length also too long in
+  ZPG, absorbed by beta). Judge DERIVATION pending; branch research/turbmom-d38-apg-derivation.
+- D39 (R61 in 2-D, backward step) derivation session running (research/turbmom-d39-step-derivation).
+- R61 two-grid re-score (validation/turbmom_scorecard_k_r61.py) running in the parent: may lower the bar.
+
 ## Latest (2026-12-11, R101, HUNT follow-up 2, heartbeat, failure-cause table)
 - R101 (assumption test, PASS in verification): the R100 Couette core-length effect reproduces at matched Re on Lee & Moser 2018 Re_tau 501 tabulated budgets. R2-R1 = +3.59 drag points (100pi), +4.15 (20pi). Judge audit: UPHELD WITH LIMITS. Re vs source for the HO 1975 weakness is still not separated: needs a Couette budget near Re_tau 1000-2000.
 - HUNT #1 follow-up 2: sigma_eff in the LM 100pi Couette core = 1.05 to 2.82 (y/h 0.5 to 0.95), matching Pirozzoli. The anomaly against assumption #1 stands (the earlier withdrawal was wrong).
