@@ -1,0 +1,182 @@
+Result 99: Couette deficit decomposition (frozen setup, reports/turbmom_results/R99.md)
+a = 2 LW7 = 2.858388 (R1, R2, R3, R4); ORA = R98 oracle unchanged (2.86 y in its 0.05-0.10 blend)
+couette170   Re_tau 170.447; target U_c+ (DNS last row) 17.5738
+couette258   Re_tau 258.425; target U_c+ (DNS last row) 18.5489
+couette509   Re_tau 509.474; target U_c+ (DNS last row) 19.8793
+couette989   Re_tau 989.393; target U_c+ (DNS last row) 21.5544
+channel1000  Re_tau 1000.512; target U_b+ (LM, to centre) 19.9896
+
+Undamped lengths Lam_u/h at y/h (Couette 509 and channel shown; n-independent)
+y/h                 0.05   0.10   0.20   0.30   0.40   0.50   0.60   0.70   0.80   0.90   0.98
+couette509   R1    0.143  0.286  0.572  0.858  1.143  1.429  1.715  2.001  2.287  2.573  2.801
+couette509   ORA   0.143  0.282  0.589  0.869  1.179  1.553  2.004  2.523  3.054  3.463  3.622
+couette509   R2    0.143  0.286  0.572  0.858  1.161  1.553  2.004  2.523  3.054  3.463  3.622
+couette509   R3    0.143  0.282  0.568  0.854  1.140  1.426  1.711  1.997  2.283  2.569  2.798
+couette989   R1    0.143  0.286  0.572  0.858  1.143  1.429  1.715  2.001  2.287  2.573  2.801
+couette989   ORA   0.143  0.296  0.565  0.847  1.172  1.563  2.025  2.550  3.075  3.492  3.658
+couette989   R2    0.143  0.286  0.572  0.858  1.158  1.563  2.025  2.550  3.075  3.492  3.658
+couette989   R3    0.143  0.296  0.582  0.867  1.153  1.439  1.725  2.011  2.297  2.582  2.811
+channel1000  R1    0.143  0.286  0.572  0.858  1.143  1.429  1.715  2.001  2.287  2.573  2.801
+channel1000  ORA   0.143  0.276  0.476  0.626  0.726  0.789  0.823  0.842  0.845  0.843  0.843
+channel1000  R2    0.143  0.286  0.572  0.858  0.935  0.789  0.823  0.842  0.845  0.843  0.843
+channel1000  R3    0.143  0.276  0.562  0.848  1.134  1.420  1.706  1.991  2.277  2.563  2.792
+
+Solves (cpflow, yp1 0.3, ret = Re_tau). err = drag error % vs DNS last row; conv = stop test met
+case         run      n      vel+  C_f x1e3   err %    it  conv mask
+couette509   DEF    800   21.6925   4.25021  -16.02    55  True    0
+couette509   ORA    800   20.2773   4.86418   -3.89    55  True    0
+couette509   R1     800   20.6313   4.69870   -7.16    55  True    0
+couette509   R2     800   20.2719   4.86678   -3.84    55  True    0
+couette509   R3     800   20.7493   4.64539   -8.21    55  True    0
+couette509   R4     800   20.5710   4.72629   -6.61    55  True    0
+couette509   DEF   1600   21.6921   4.25037  -16.02    55  True    0
+couette509   ORA   1600   20.2769   4.86438   -3.88    55  True    0
+couette509   R1    1600   20.6309   4.69888   -7.15    55  True    0
+couette509   R2    1600   20.2715   4.86697   -3.83    55  True    0
+couette509   R3    1600   20.7489   4.64558   -8.21    55  True    0
+couette509   R4    1600   20.5706   4.72648   -6.61    55  True    0
+couette989   DEF    800   23.3462   3.66943  -14.76    55  True    0
+couette989   ORA    800   21.8751   4.17953   -2.91    55  True    0
+couette989   R1     800   22.2837   4.02768   -6.44    55  True    0
+couette989   R2     800   21.9111   4.16582   -3.23    55  True    0
+couette989   R3     800   22.1801   4.06541   -5.56    55  True    0
+couette989   R4     800   22.2173   4.05181   -5.88    55  True    0
+couette989   DEF   1600   23.3456   3.66960  -14.76    55  True    0
+couette989   ORA   1600   21.8746   4.17976   -2.91    55  True    0
+couette989   R1    1600   22.2831   4.02789   -6.43    55  True    0
+couette989   R2    1600   21.9105   4.16604   -3.22    55  True    0
+couette989   R3    1600   22.1795   4.06562   -5.56    55  True    0
+couette989   R4    1600   22.2167   4.05202   -5.87    55  True    0
+couette170   DEF    800   18.9973   5.54172  -14.42    55  True    0
+couette170   R1     800   17.9124   6.23335   -3.74    55  True    0
+couette170   R3     800   20.5801   4.72209  -27.08    55  True    0
+couette170   DEF   1600   18.9972   5.54179  -14.42    55  True    0
+couette170   R1    1600   17.9123   6.23344   -3.74    55  True    0
+couette170   R3    1600   20.5800   4.72212  -27.08    55  True    0
+couette258   DEF    800   20.0118   4.99412  -14.09    55  True    0
+couette258   R1     800   18.9444   5.57276   -4.13    55  True    0
+couette258   R3     800   20.3872   4.81190  -17.22    55  True    0
+couette258   DEF   1600   20.0116   4.99423  -14.08    55  True    0
+couette258   R1    1600   18.9441   5.57289   -4.13    55  True    0
+couette258   R3    1600   20.3868   4.81208  -17.22    55  True    0
+channel1000  DEF    800   19.9905   5.00476   -0.01    55  True    0
+channel1000  ORA    800   20.0761   4.96217   -0.86    55  True    0
+channel1000  R1     800   19.1097   5.47673    9.42    55  True    0
+channel1000  R2     800   19.5673   5.22361    4.36    55  True    0
+channel1000  R3     800   19.1695   5.44260    8.74    55  True    0
+channel1000  DEF   1600   19.9900   5.00500   -0.00    55  True    0
+channel1000  ORA   1600   20.0756   4.96240   -0.85    55  True    0
+channel1000  R1    1600   19.1092   5.47700    9.43    55  True    0
+channel1000  R2    1600   19.5667   5.22388    4.37    55  True    0
+channel1000  R3    1600   19.1691   5.44287    8.74    55  True    0
+
+Grid convergence of C_f (within 2% between n 800 and 1600; decisive = Couette 509/989 all runs, channel DEF/ORA)
+couette509   DEF  change  0.004%  converged
+couette509   ORA  change  0.004%  converged
+couette509   R1   change  0.004%  converged
+couette509   R2   change  0.004%  converged
+couette509   R3   change  0.004%  converged
+couette509   R4   change  0.004%  converged
+couette989   DEF  change  0.005%  converged
+couette989   ORA  change  0.005%  converged
+couette989   R1   change  0.005%  converged
+couette989   R2   change  0.005%  converged
+couette989   R3   change  0.005%  converged
+couette989   R4   change  0.005%  converged
+couette170   DEF  change  0.001%  converged  (reported only)
+couette170   R1   change  0.001%  converged  (reported only)
+couette170   R3   change  0.001%  converged  (reported only)
+couette258   DEF  change  0.002%  converged  (reported only)
+couette258   R1   change  0.002%  converged  (reported only)
+couette258   R3   change  0.004%  converged  (reported only)
+channel1000  DEF  change  0.005%  converged
+channel1000  ORA  change  0.005%  converged
+channel1000  R1   change  0.005%  converged  (reported only)
+channel1000  R2   change  0.005%  converged  (reported only)
+channel1000  R3   change  0.005%  converged  (reported only)
+
+Reproduction control (n 1600, within 0.1 point of R98)
+couette509   DEF   -16.02  R98  -16.02  diff +0.004  ok
+couette989   DEF   -14.76  R98  -14.76  diff +0.003  ok
+couette509   ORA    -3.88  R98   -3.88  diff -0.003  ok
+couette989   ORA    -2.91  R98   -2.91  diff +0.004  ok
+channel1000  DEF    -0.00  R98   -0.00  diff -0.004  ok
+channel1000  ORA    -0.85  R98   -0.85  diff -0.005  ok
+
+All numbers at n 1600 against the baselines: cpflow DEF, scorecard principle, k-omega 2006 (validation/turbmom_scorecard_unified.log); est = frozen discriminator estimate
+case         run    err %    -DEF  -princ  -kw2006     est    -est
+couette509   DEF   -16.02   +0.00   -9.02    -2.72                
+couette509   ORA    -3.88  +12.13   +3.12    +9.42                
+couette509   R1     -7.15   +8.86   -0.15    +6.15    -7.3   +0.15
+couette509   R2     -3.83  +12.18   +3.17    +9.47    -4.1   +0.27
+couette509   R3     -8.21   +7.81   -1.21    +5.09     ~R1   -1.05
+couette509   R4     -6.61   +9.41   +0.39    +6.69    -6.5   -0.11
+couette989   DEF   -14.76   +0.00   -8.46    -2.26                
+couette989   ORA    -2.91  +11.85   +3.39    +9.59                
+couette989   R1     -6.43   +8.32   -0.13    +6.07    -6.5   +0.07
+couette989   R2     -3.22  +11.53   +3.08    +9.28    -3.4   +0.18
+couette989   R3     -5.56   +9.20   +0.74    +6.94     ~R1   +0.88
+couette989   R4     -5.87   +8.88   +0.43    +6.63    -5.7   -0.17
+couette170   DEF   -14.42   +0.00  -10.92    -4.62                
+couette170   R1     -3.74  +10.68   -0.24    +6.06    -4.0   +0.26
+couette170   R3    -27.08  -12.66  -23.58   -17.28   -17.0  -10.08
+couette258   DEF   -14.08   +0.00  -10.18    -3.68                
+couette258   R1     -4.13   +9.95   -0.23    +6.27    -4.3   +0.17
+couette258   R3    -17.22   -3.13  -13.32    -6.82   -10.5   -6.72
+channel1000  DEF    -0.00   +0.00       -        -                
+channel1000  ORA    -0.85   -0.85       -        -                
+channel1000  R1     +9.43   +9.43       -        -                
+channel1000  R2     +4.37   +4.37       -        -                
+channel1000  R3     +8.74   +8.75       -        -                
+
+Diagnostics (n 1600): model nu_t / DNS nu_t and model k at y/h 0.1-0.9; R4 multiplier s
+y/h                      0.10   0.20   0.30   0.40   0.50   0.60   0.70   0.80   0.90
+couette509   DEF  nut/DNS  0.833  0.904  0.911  0.851  0.750  0.637  0.535  0.457  0.414
+couette509   DEF  k        3.844  4.009  4.061  4.085  4.100  4.108  4.114  4.118  4.120
+couette509   ORA  nut/DNS  0.831  0.968  1.005  1.011  1.001  0.981  0.955  0.928  0.908
+couette509   ORA  k        3.848  4.013  4.064  4.089  4.102  4.110  4.114  4.117  4.118
+couette509   R1   nut/DNS  0.842  0.940  0.992  0.980  0.922  0.839  0.757  0.695  0.675
+couette509   R1   k        3.846  4.013  4.064  4.089  4.103  4.111  4.116  4.119  4.121
+couette509   R2   nut/DNS  0.842  0.940  0.992  0.996  1.001  0.981  0.955  0.928  0.908
+couette509   R2   k        3.846  4.013  4.065  4.089  4.103  4.110  4.115  4.117  4.118
+couette509   R3   nut/DNS  0.831  0.934  0.988  0.977  0.919  0.838  0.756  0.694  0.674
+couette509   R3   k        3.845  4.013  4.064  4.089  4.103  4.111  4.116  4.119  4.121
+couette509   R4   nut/DNS  0.842  0.939  0.990  0.972  0.916  0.850  0.787  0.742  0.735
+couette509   R4   k        3.844  4.005  4.049  4.064  4.064  4.057  4.049  4.042  4.037
+couette509   R4   s        1.000  1.000  1.000  0.995  0.999  1.020  1.047  1.078  1.101
+couette989   DEF  nut/DNS  0.920  0.992  0.959  0.868  0.748  0.629  0.525  0.449  0.404
+couette989   DEF  k        4.008  4.088  4.114  4.127  4.134  4.138  4.141  4.143  4.144
+couette989   ORA  nut/DNS  0.961  1.019  1.030  1.025  1.006  0.978  0.946  0.916  0.894
+couette989   ORA  k        4.009  4.089  4.116  4.129  4.135  4.139  4.141  4.143  4.143
+couette989   R1   nut/DNS  0.929  1.032  1.043  1.000  0.920  0.828  0.742  0.681  0.659
+couette989   R1   k        4.009  4.090  4.116  4.128  4.135  4.140  4.142  4.144  4.145
+couette989   R2   nut/DNS  0.929  1.032  1.043  1.012  1.006  0.978  0.946  0.916  0.894
+couette989   R2   k        4.009  4.090  4.116  4.129  4.135  4.139  4.141  4.143  4.143
+couette989   R3   nut/DNS  0.961  1.050  1.056  1.008  0.926  0.833  0.746  0.684  0.661
+couette989   R3   k        4.010  4.089  4.116  4.128  4.135  4.140  4.142  4.144  4.145
+couette989   R4   nut/DNS  0.929  1.031  1.041  0.985  0.910  0.841  0.777  0.736  0.728
+couette989   R4   k        4.007  4.082  4.100  4.102  4.094  4.079  4.066  4.055  4.049
+couette989   R4   s        1.000  1.000  1.000  0.988  0.994  1.022  1.057  1.091  1.119
+
+Question 1 (measurement): cap share DEF - R1 = -(R1 - DEF), points
+couette509   R1 - DEF  +8.86
+couette989   R1 - DEF  +8.32
+couette170   R1 - DEF +10.68
+couette258   R1 - DEF  +9.95
+channel1000  R1 - DEF  +9.43
+
+Reported, not gated
+couette509   R3 - R1  -1.05
+couette989   R3 - R1  +0.88
+couette170   R3 - R1 -23.34
+couette258   R3 - R1 -13.09
+couette509   R4 - R1  +0.55  (rival E support needs >= +3.0: no)
+couette989   R4 - R1  +0.56  (rival E support needs >= +3.0: no)
+couette509   R1 - principle  -0.15  (rival S: agreement within 2.4: yes)
+couette989   R1 - principle  -0.13  (rival S: agreement within 2.4: yes)
+
+Question 2 (decisive): R2 against R1 and ORA, Couette 509 and 989, n 1600
+couette509   R2   -3.83  R2 - ORA  +0.05 (|.| <= 1.0: True)  R2 - R1  +3.32 (>= 2.4: True; < 1.5: False)
+couette989   R2   -3.22  R2 - ORA  -0.32 (|.| <= 1.0: True)  R2 - R1  +3.21 (>= 2.4: True; < 1.5: False)
+reproduction control passed: True; decisive runs converged: True
+VERDICT: CORE SUPPORTED
