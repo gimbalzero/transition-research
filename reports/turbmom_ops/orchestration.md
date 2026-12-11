@@ -201,3 +201,10 @@ charter, no proposals.
   intended, or what you hope it finds.
 - **Other runtimes.** A Codex parent runs the same charter as a separate fresh agent with the body of the agent file
   as its instructions, and stores the report in the same place.
+
+## Heartbeat (owner-approved 2026-12-11)
+A scheduled task ("turbmom research heartbeat", every 2 hours at :44 UTC) wakes the parent session. Each firing:
+process child reports and notifications; nudge or archive stalled children; run the planner (once it exists) and
+launch the top open item without a running session, within the concurrency budget and under the paper-first rules;
+update the progress bar and the paper register/Drive; commit and push; notify the owner only for a verified
+groundbreaking result. To stop it, disable the scheduled task.
