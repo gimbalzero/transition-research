@@ -1,9 +1,12 @@
-"""D39 check script: Result 61's rule written for a general 2-D steady flow (reports/turbmom_derivations.md, D39).
+"""D39 check script (D39 closed as a scoped negative; reports/turbmom_derivations.md): consistency checks of the R61
+formulas that extend to 2-D at formula level, and sizes of withdrawn readings.
 
 Consistency checks only (not evidence for the law). No solve of the backward-facing step with the new closure.
-  A  algebra: chord omega gives the harmonic length; the front-owned length is unify._lam_sym (R61 free regions)
+  A  algebra: chord omega gives the harmonic length; the front-owned length equals unify._lam_sym (algebra only,
+     inside the front)
   B  the forcing-set ratio is invariant under t -> -t
   C  parallel identity: the 2-D wall-owned length equals unify.closure_parallel_r60 point by point
+  C2 channel with a front at the centre: a milder form of a withdrawn front reading (one grid)
   D  2-D solver: periodic channel Re_tau 550 with the 2-D rule (rans2d + r61_2d.R61Wall2D) vs rans1d R61, two grids
   E  boundary layer: on R61's own ZPG march (scorecard 'r61' settings) the 2-D formulas reproduce
      bl.stress_length_nut; U_I front = delta99; the local v_E vs the march's smoothed v_E (window mean)
@@ -210,6 +213,6 @@ def part_G():
 
 
 if __name__ == "__main__":
-    print("D39: Result 61's rule in a general 2-D steady flow; consistency checks (no step solve)")
+    print("D39 (closed negative): consistency checks of the R61 formulas that extend to 2-D; no step solve")
     for fpart in (part_A, part_B, part_C, part_C2, part_D, part_E, part_F, part_G):
         fpart()

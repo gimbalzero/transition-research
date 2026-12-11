@@ -207,3 +207,89 @@ NOT CHECKED:
 The step was not solved, by design.
 
 Parent note: third UNSOUND. The judge calls the required fixes statements, but two of them are not: (a) the 2-D ownership rule (nearest wall plus P1) is not Result 61's zero-stress split, so it gives zero eddy viscosity over 28-49% of the Couette-Poiseuille gap; (b) the front exists or not according to a global, binary test on the inflow, which is a switch. A step row can count on the progress bar only for a rule that is the same rule on every other row. The D39 session gets one more revision with that requirement; if the fourth review is not at least SOUND WITH LIMITS, D39 closes as "Result 61 does not extend uniquely to enclosed 2-D flow" and the missing premises become the next derivation's subject.
+
+---
+
+# Judge, DERIVATION mode: D39 final review, closed negative (commit 5f8e987), stored verbatim
+
+JUDGE REPORT  mode=DERIVATION  item=D39 (final review, closed negative)  commit=5f8e987
+VERDICT: SOUND WITH LIMITS
+The headline ("R61 does not extend uniquely to an enclosed 2-D flow with a separated shear layer; nothing frozen") is supported by the forms examined, but obstruction 4A is worded as a proof over all ownership rules, and it is not one.
+
+Ran: `tools/verify_logs.py --jobs 2 validation/turbmom_d39_step_rule.py` on an extract of 5f8e987 gives OK. Read the D39 entry (`reports/turbmom_derivations.md:2132-2310`), ledger rows 18-22, `src/turbmom/r61_2d.py` docstring, the check script header and log, `sigma.py:458-459`, `scorecard.py:67-72`. The extract is at /tmp/claude-0/s/755704392552/scratchpad/wt_d39d.
+
+FINDINGS (most serious first)
+
+1. **"No ownership rule built from R61's ingredients meets both" (derivations.md:2218-2219, bold) is not proved.**
+   - Section 4A opens "Two 2-D generalisations were examined" and gives no argument that these two exhaust the family.
+   - At least one form in the same family is not examined: the nearest wall among those that pass the segment test, rather than "the nearest wall, if it passes". On Couette-Poiseuille that hands δ < y < y0 to the fixed wall, which is R61's split. Its behaviour on the step is not stated anywhere.
+   - I did not evaluate that form. The point is only that the universal is unsupported; the sentence must read "neither form examined".
+
+2. **4A-(ii)'s step outcome rests on an unstated definition, and on a field nobody computed.**
+   - "Distance to the walls each region touches" (2205) can mean the touched portions only, or the whole wall.
+   - Touched portions only: the foot is the lip vertex and d_o ∝ x, as the entry says.
+   - Whole lower wall: the foot is on the floor below, d_o ≤ about H, and wall data exist there.
+   - "Same-sign region" is frame-dependent in 2-D and is not defined. The region topology (2208-2209) is asserted from a sketch; no committed field was classified.
+   - So "hands the shear layer to the wall through the lip vertex" is one reading, not a derived consequence. This adds to non-uniqueness but removes "derived" from the 4A heading for this item.
+   - "Reproduces every parallel row" for (i) and (ii) is a paper argument. The entry admits no check exercises an ownership decision (2306); say so in 4A as well.
+
+3. **Two statements about R61 itself are presented as findings without a run.**
+   - "R61 already has a front switch between a developing and a developed wall flow" (2238) and N4's "R61 already jumps where the core closes" (2261). R61 has no developing-duct row and none was run. Section 8 correctly calls this a check still to do. The two sentences contradict that.
+   - "Local continuous fronts ... need a new constant" (2237) is asserted with no argument and no example examined.
+
+4. **N3 and ledger row 20 over-cite check F.**
+   - "No R61 row has th < 1 off a centre plane (check F)" is wrong as worded: th = 1 − η < 1 throughout a channel. The intended statement is about the forcing-set stress reaching zero.
+   - Check F covers ZPG and the five APG marches only. The wall-jet row and the parallel rows are not in it.
+
+5. **N7 and 4C are not open needs, and they cite text that no longer exists.**
+   - N7 says "closed in revision 2 (G6), within 0.07% of the march". The G sections are not in the entry at this commit, and 0.07% is check E3 on the ZPG march only.
+   - 4C's "closed in revision 2" has the same problem.
+   - Dangling references elsewhere: ledger row 21 "D39 G9"; docstring "D39 G2", "choice C4", "premise P5", and "See ... entry D39, for the definitions and the choices made".
+
+6. **The `r61_2d.py` docstring disagrees with the entry.**
+   - Its first line says "the formulas below are the parts that do [extend]". The list below it includes the front-owned branch, nearest-front ownership and the P5 inflow front, which the entry says do not extend (4B).
+   - The check script docstring and log title still read "Result 61's rule written for a general 2-D steady flow". The script header omits C2 and says "front-owned length is unify._lam_sym (R61 free regions)" without the entry's "algebra only, inside the front".
+
+7. **Ledger row 21 claims "the ZPG/APG march (D39 E1, E3, E4)".** Checks E are ZPG only; APG rests on check F's sign count plus the formula. It also omits the 1.3% of E1b. Row 22 quotes C2 without "one grid".
+
+8. **Earlier may-not-claim items.**
+   - C2 label: fixed in the entry (2227-2229), the log and row 22.
+   - Check D: both grids quoted (2184-2185); matches the log.
+   - Parallel-flow statements: the false ones are gone; row 18 "Holds" now lists channel, Couette and BL only, with the Couette-Poiseuille break. The 28/41/49% figures recompute from `scorecard.py:71`.
+   - The P1 freeze-order admission is kept (2251).
+
+9. **Minor.** `RESTART.md:63,88` on this branch still say "revising" and "running". "The D&S profile tables ... were not read" (2284) cannot be verified; the branch merged them in 5848830.
+
+REQUIRED WORDING FIXES
+- 2218: "Neither ownership form examined meets both", and note that other forms were not examined.
+- 4A-(ii): state the distance definition used and that the alternative gives a different foot; mark the region topology as not computed.
+- 2238 and N4: "R52's ω is defined differently for a boundary layer and a channel; behaviour where a core closes is untested".
+- 2237: "the ones considered need a threshold", or remove.
+- N3 and row 20: correct "th < 1" and limit the check F citation to the marched ZPG/APG rows.
+- N7 and 4C: remove "closed" or cite surviving text; remove all G/C4 references from the ledger and docstring.
+- Docstring: separate the wall-owned formulas (extend) from the front and front-owned pieces (withdrawn).
+- Row 21: "ZPG march"; add E1b.
+
+WHAT MAY BE CLAIMED
+- Of the two ownership forms and the two total-pressure fronts examined, none is R61 on every scored row and also defined without new choices on the step.
+- Nearest-wall + P1 gives l = 0 over 28/41/49% of the Couette-Poiseuille gap (paper argument).
+- The wall-owned formulas reduce to R61 at formula level in the channel, Couette (ω = 1 imposed) and the ZPG march.
+- N1-N6 are open needs for the next derivation.
+
+WHAT MAY NOT BE CLAIMED
+- That no ownership rule from R61's ingredients exists, or that connectivity is the only form reducing on the parallel rows.
+- That connectivity necessarily puts the foot on the lip vertex.
+- That R61 has been shown to jump in a developing duct.
+- That continuous fronts require a new constant.
+- That anything about the step, N1-N7, or checks A-G is evidence for or against a law.
+- That any 2-D mixing-length rule fails on the step.
+- That C2 is two-grid or is the withdrawn rule's cost.
+
+NOT CHECKED
+- Stress-region topology or P0 on the committed SA step field (would need new code).
+- R104's d0 values against the C_p data.
+- `papers.md` and the planner entry.
+- The behaviour of the unexamined ownership form in finding 1.
+- The step was not solved, by design.
+
+Parent note: SOUND WITH LIMITS as a negative "of the forms examined". Wording fixes sent to the session. Two leads for the next step derivation come from this report, not from D39: the unexamined ownership form (nearest wall among those that pass the segment test), and classifying the stress-region topology on the committed SA step field as an assumption test.

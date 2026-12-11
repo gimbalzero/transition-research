@@ -1,26 +1,22 @@
-"""D39 (closed as a negative derivation: the line constructions do not extend uniquely; the formulas below are the
-parts that do, at formula level): Result 61's rule written for a general 2-D steady flow (new module; option only, every default elsewhere
-unchanged). See reports/turbmom_derivations.md, entry D39, for the definitions and the choices made.
+"""Formulas examined in derivation D39 (closed as a scoped negative; reports/turbmom_derivations.md, entry D39). New
+module, option only, every default elsewhere unchanged. nu = kinematic viscosity; lengths and stresses dimensional.
 
-The pieces, all in the notation of D39 (nu = kinematic viscosity, lengths and stresses dimensional):
-
-  wall-owned point (owner = the wall at its foot f, distance d = Euclidean wall distance):
+EXTEND AT FORMULA LEVEL (checked against R61 in the channel and Couette with omega = 1, and on the ZPG march):
+  wall-owned point (foot f = nearest wall point, d = Euclidean wall distance):
       tau_F/tau_w = 1 + d (dp/dt - g_t)(f) / tau_w(f)              forcing-set ratio (orientation-free)
-      th          = clip(tau_F/tau_w, 0, 1)  ('clip', primary: R61's code)  or  min(|.|, 1) ('abs', labelled)
+      th          = clip(tau_F/tau_w, 0, 1)  ('clip', R61's code)  or  min(|.|, 1) ('abs', R52's text)
       D           = 1 - exp(-d sqrt(|tau_w(f)| th) / (nu A))       R61's damping in local forcing-set units
       l           = kappa D d min(th^p, omega)
-  front-owned point (owner = its nearest front point f_F, d_v = |x - f_F| + lambda_E(f_F); omega = d_w/(d_w + d_v)):
-      l           = kappa D d_v min(tau_hat^p, omega),  tau_hat = |tau_M| / tau_o
-  omega (ray-chord form) = d_opp / (d_o + d_opp), so that d_o omega is the harmonic length (R52's 1-D statement);
-                        omega = 1 when the opposite side is a non-owning wall or nothing.
-  nu_t = l^2 |S|, |S| = sqrt(2 S_ij S_ij)  (D39 choice C4; = |dU/dy| in every thin or parallel layer)
-  front (premise P5): first cell centre on a wall-face ray with |u| >= 0.99 U_I, U_I = sqrt(2 (P0 - p)),
-                        P0 = total pressure of the irrotational inflow stream (none: no front, omega = 1)
-  lambda_E = beta v_E W / u_m at the front point (R52/R61; walls: lambda = 0)
+  omega = d_opp / (d_o + d_opp) (harmonic length, R52's 1-D statement); omega = 1 with no front;
+  in the march omega = 1 - y/(c_eff delta99).
+  nu_t = l^2 |S|, |S| = sqrt(2 S_ij S_ij) (= |dU/dy| in every thin or parallel layer)
 
-The rans2d closure R61Wall2D implements the rule in a periodic channel, where there is no irrotational stream and so
-no front (D39 G2): the wall-owned branch with omega = 1
-on the S and N sides of a rans2d grid. It is the consistency check of D39's reduction, not the law-test closure.
+WITHDRAWN (D39 found no unique 2-D definition; kept only so the logged checks reproduce):
+  front-owned length kappa D d_v min(tau_hat^p, omega) (algebra equals unify._lam_sym inside the front),
+  ownership by nearest front point, the U_I = sqrt(2 (P0 - p)) front (inviscid_velocity, inside_front) and lambda_E.
+
+R61Wall2D: the wall-owned branch with omega = 1 on the S and N walls of a rans2d periodic channel; the consistency
+check of D39 (check D), not a law-test closure.
 """
 from __future__ import annotations
 
@@ -80,7 +76,7 @@ def lambda_E(vE, W, um, beta=BETA_R61):
 
 
 class R61Wall2D:
-    """rans2d closure: D39's wall-owned branch with no front (omega = 1), walls on the S and N sides only, foot =
+    """rans2d closure: the wall-owned branch with omega = 1, walls on the S and N sides only, foot =
     the wall point at the same x (exact Euclidean foot for flat S/N walls), owner = the nearer wall (the segment
     from the foot carries no sign change of S_xy before the zero-stress plane in a parallel flow; checked by the
     caller). tau_w from the wall-adjacent cell, dp/dt - g_t from the pressure field and the body force."""

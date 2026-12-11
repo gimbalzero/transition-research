@@ -1,4 +1,4 @@
-D39: Result 61's rule in a general 2-D steady flow; consistency checks (no step solve)
+D39 (closed negative): consistency checks of the R61 formulas that extend to 2-D; no step solve
 A. algebra
    d_o * omega_chord - d1 d2/(d1+d2) = 0  (sympy)
    plane jet: R52's omega (Yv+a)/(2Yv) is the chord omega with d_o = Yv-a, d_opp = Yv+a: residual 0
