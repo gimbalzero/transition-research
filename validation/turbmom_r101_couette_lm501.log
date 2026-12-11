@@ -1,0 +1,74 @@
+Result 101: R99 Couette core share on tabulated Lee-Moser dissipation, Re_tau 501 (frozen setup, reports/turbmom_results/R101.md)
+
+Reproduction control: R99 construction, n 1600, must match R99's log within 0.1 point
+couette509   DEF   -16.02  R99  -16.02  diff +0.004  ok
+couette509   ORA    -3.88  R99   -3.88  diff -0.003  ok
+couette989   DEF   -14.76  R99  -14.76  diff +0.003  ok
+couette989   ORA    -2.91  R99   -2.91  diff +0.004  ok
+channel1000  DEF    -0.00  R99   -0.00  diff -0.004  ok
+channel1000  ORA    -0.85  R99   -0.85  diff -0.005  ok
+reproduction control passed: True
+
+lm501: Re_tau 501.370 (header), 501.370 (friction_reynolds); target U_c+ = 1/u_tau = 19.9453; last data row y/delta 0.9937 U+ 19.9346
+lm501: core (y/delta 0.3-0.9) max |balance|/eps 0.0005; max |P_budget/(-uv dU/dy) - 1| 1.12e-05
+lm501: target check (last row within 0.1% of 1/u_tau): True; sigma_Lam/Lam at y/h >= 0.45 min/median/max 0.0045 0.0049 0.0051
+case         run      n      vel+  C_f x1e3   err %    it  conv mask
+lm501        DEF    800   21.6526   4.26588  -15.15    55  True    0
+lm501        R1     800   20.5914   4.71692   -6.18    55  True    0
+lm501        R2     800   20.2080   4.89759   -2.58    55  True    0
+lm501        ORA    800   20.2370   4.88358   -2.86    55  True    0
+lm501        DEF   1600   21.6522   4.26604  -15.14    55  True    0
+lm501        R1    1600   20.5910   4.71710   -6.17    55  True    0
+lm501        R2    1600   20.2076   4.89778   -2.58    55  True    0
+lm501        ORA   1600   20.2366   4.88376   -2.86    55  True    0
+lm501        DEF  C_f change n800/1600 (tol 0.1%)  0.004%  converged
+lm501        R1   C_f change n800/1600 (tol 0.1%)  0.004%  converged
+lm501        R2   C_f change n800/1600 (tol 0.1%)  0.004%  converged
+lm501        ORA  C_f change n800/1600 (tol 0.1%)  0.004%  converged
+lm501        R2+   1600   20.1987   4.90212   -2.49    55  True    0
+lm501        R2-   1600   20.2166   4.89341   -2.67    55  True    0
+
+lm501-20pi: Re_tau 502.635 (header), 502.635 (friction_reynolds); target U_c+ = 1/u_tau = 19.8952; last data row y/delta 0.9937 U+ 19.8853
+lm501-20pi: core (y/delta 0.3-0.9) max |balance|/eps 0.0011; max |P_budget/(-uv dU/dy) - 1| 5.81e-07
+lm501-20pi: target check (last row within 0.1% of 1/u_tau): True; sigma_Lam/Lam at y/h >= 0.45 min/median/max 0.0057 0.0064 0.0069
+case         run      n      vel+  C_f x1e3   err %    it  conv mask
+lm501-20pi   DEF    800   21.6589   4.26341  -15.62    55  True    0
+lm501-20pi   R1     800   20.5977   4.71405   -6.70    55  True    0
+lm501-20pi   R2     800   20.1544   4.92371   -2.56    55  True    0
+lm501-20pi   ORA    800   20.1816   4.91042   -2.82    55  True    0
+lm501-20pi   DEF   1600   21.6585   4.26357  -15.62    55  True    0
+lm501-20pi   R1    1600   20.5973   4.71423   -6.70    55  True    0
+lm501-20pi   R2    1600   20.1540   4.92390   -2.55    55  True    0
+lm501-20pi   ORA   1600   20.1812   4.91059   -2.82    55  True    0
+lm501-20pi   DEF  C_f change n800/1600 (tol 0.1%)  0.004%  converged
+lm501-20pi   R1   C_f change n800/1600 (tol 0.1%)  0.004%  converged
+lm501-20pi   R2   C_f change n800/1600 (tol 0.1%)  0.004%  converged
+lm501-20pi   ORA  C_f change n800/1600 (tol 0.1%)  0.004%  converged
+lm501-20pi   R2+   1600   20.1426   4.92944   -2.44    55  True    0
+lm501-20pi   R2-   1600   20.1654   4.91831   -2.66    55  True    0
+
+SWAP (reported, not gated): lm501 mean/target, Pirozzoli-509 Lam_DNS in R2
+case         run      n      vel+  C_f x1e3   err %    it  conv mask
+swap         R1    1600   20.5910   4.71710   -6.17    55  True    0
+swap         R2    1600   20.2316   4.88616   -2.81    55  True    0
+
+Lam_DNS/(a y), a = 2 LW7 (PCHIP of budget-grid values)
+y/h                          0.10   0.15   0.20   0.25   0.30   0.35   0.40   0.45   0.50   0.55   0.60   0.65   0.70   0.75   0.80   0.85   0.90   0.95
+lm501 (LM 100pi)            0.981  1.030  1.022  1.013  1.012  1.020  1.037  1.063  1.096  1.136  1.182  1.230  1.278  1.322  1.356  1.376  1.376  1.351
+lm501-20pi (LM 20pi)        0.981  1.030  1.021  1.013  1.012  1.022  1.042  1.073  1.113  1.160  1.213  1.270  1.328  1.383  1.432  1.465  1.474  1.452
+couette509 (Pirozzoli)      0.987  1.039  1.030  1.018  1.013  1.017  1.031  1.056  1.086  1.125  1.168  1.215  1.261  1.302  1.335  1.352  1.346  1.318
+
+All numbers at n 1600 (drag error %), with R99's Pirozzoli-509 values
+run    lm501    20pi  R99 509
+DEF   -15.14  -15.62   -16.02
+R1     -6.17   -6.70    -7.15
+R2     -2.58   -2.55    -3.83
+ORA    -2.86   -2.82    -3.88
+lm501        cap share DEF - R1  -8.97  R2 - R1  +3.59  R2 - ORA  +0.28
+lm501-20pi   cap share DEF - R1  -8.92  R2 - R1  +4.15  R2 - ORA  +0.26
+swap         R2 - R1  +3.36  (R99 509: +3.32)
+lm501 measurement spread: R2 - R1 with Lam_DNS(1+sigma)  +3.68, with Lam_DNS(1-sigma)  +3.51
+
+Decisive (lm501 100pi, n 1600): band REPRODUCED AT MATCHED RE; at +-sigma ['REPRODUCED AT MATCHED RE']; 20pi sensitivity band REPRODUCED AT MATCHED RE (usable: True)
+reproduction control passed: True; lm501 converged and target check: True
+VERDICT: REPRODUCED AT MATCHED RE
