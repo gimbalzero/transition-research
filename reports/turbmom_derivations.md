@@ -4249,7 +4249,7 @@ recorded reasoning; E4 by finite differences; E5 closed forms, shooting and the 
 
 **10. After the test.** (empty)
 
-## D47 (2026-12-11). The scale-source statement: a single-intensity, S-homogeneous, ν-free closure leaves the log layer undetermined. Status: OPEN, revision 2 after judge DERIVATION report 2 (SOUND WITH LIMITS on revision 1; its item 1 adds hypothesis A0 and a second result, F1; report 1 found the first statement UNSOUND; `reports/turbmom_ops/judge/D47_derivation.md`). Backlog I9 (scout's "I8"); written by the benched `nonlocal` lead on branch `line/scalesource`. A class statement about R3 and L1; no rule is proposed. The list of scale sources in item 5 is a conjecture, not a result.
+## D47 (2026-12-11). The scale-source statement: with the molecular stress neglected (A0), a single-intensity, S-homogeneous, ν-free closure leaves the log layer undetermined. Status: OPEN, revision 3 after judge DERIVATION report 3 (SOUND WITH LIMITS on revision 2; text fixes and the F1 wall check applied); revision 2 followed report 2 (SOUND WITH LIMITS on revision 1; its item 1 adds hypothesis A0 and a second result, F1; report 1 found the first statement UNSOUND; `reports/turbmom_ops/judge/D47_derivation.md`). Backlog I9 (scout's "I8"); written by the benched `nonlocal` lead on branch `line/scalesource`. A class statement about R3 and L1; no rule is proposed. The list of scale sources in item 5 is a conjecture, not a result.
 
 **1. Question and literature.** A rule passes the entry exam (L1, L2) only if its solution in a parallel
 constant-stress layer is a log layer with a determinate κ. For which closures is κ undetermined when the wall
@@ -4280,12 +4280,22 @@ overlap of channel, pipe and boundary layer). The closure's intensity equation i
   S²(1 − S) = ½((1 − S)S′/S)′, with the exact first integral w² = 2S² − (8/3)S³ + S⁴ + 2C, w = (1 − S)S′/S (sympy).
   On C = 0, S → 1/(√2 y⁺) as S → 0: a log layer with κ = √2 and q⁺ → 1 (no intensity drift). Numerically (LSODA from
   S⁺ = 0.05) κ_eff = 1.4172, 1.4145, 1.4142 at 10², 10³, 10⁴ wall units on C = 0; with C = 10⁻⁸ it leaves the log layer
-  (3.09 at 10⁴). C = 0 is a separatrix: C > 0 gives S decaying exponentially, C < 0 a turning point. The judge's
+  (3.09 at 10⁴). (These abscissae are distances in the integration variable from the start at S⁺ = 0.05, not
+  wall distances; two solver tolerances agree to four digits in the log.) C = 0 is a separatrix: C > 0 gives S decaying exponentially, C < 0 a turning point. The judge's
   general form, κ² = (G′ − F′)/H at Π*, is not re-derived here.
+- F1-wall (judge report 3, item 3; checked here). In F1 the momentum relation q⁺² = 1 − S⁺ is exact from the wall,
+  so the ODE and its first integral hold across the whole layer, with S⁺ = 1 (q = 0) at the wall. There
+  w²(S = 1) = 1/3 + 2C. A zero-flux wall condition for q² (w = 0, the usual condition for a transported intensity)
+  gives C = −1/6. Then w² = f(S) + 2C with f(S) = 2S² − (8/3)S³ + S⁴, f′(S) = 4S(1 − S)² ≥ 0, so f(S) − 1/3 < 0
+  for S < 1: S cannot fall below 1, and the only solution is S⁺ ≡ 1, q ≡ 0, the laminar profile. On C = 0 the wall
+  flux is non-zero (|w| = 1/√3) and S′ is singular at the wall. **So with a zero-flux wall this example does not
+  produce a log layer at all;** it reaches the separatrix only with a prescribed non-zero intensity flux at the wall.
+  F1 remains an example that the molecular term can select κ when a log layer exists, not an example of a closure
+  that produces one.
 - **Statement 2 (what F1 shows).** A ν-free closure in 𝒦₀ can have its κ selected through the molecular term of the
   mean momentum equation: the residual production − dissipation is carried by the O(ν S/u_τ²) molecular share of the
-  stress and balanced by transport. The log layer is then a separatrix of the outer equations: it exists only if the
-  inner solution lands on C = 0, which F1 does not show. So Statement 1 holds only when the molecular stress is
+  stress and balanced by transport. The log layer is then a separatrix of the layer's ODE: it exists only if the solution
+  from the wall lands on C = 0. So Statement 1 holds only when the molecular stress is
   neglected exactly (A0).
 
 **4. Closure assumptions.**
@@ -4303,10 +4313,8 @@ Nothing is calibrated.
 2. higher derivatives of the mean (U″, ∇×Ω̄: von Kármán's length; backlog I7);
 3. a non-local functional of the mean or the stress (line `nonlocal`);
 4. an operator of the mean with its own scale (line `stability`; it overlaps 3);
-5. singular dependence on viscosity through νS/q² (judge report 1, item 1: the power-law construction can make κ
-   determinate; in that construction q⁺ then depends on y⁺ and on ν across the log layer, as the check log's momentum
-   step shows; the energy step is the judge's, not re-checked here). Drift is shown for that construction only: F1 is
-   a determinate κ with no drift;
+5. singular dependence on viscosity through νS/q² (judge report 1, item 1: the power-law construction can select κ, if a log layer exists; in that construction q⁺ then depends on y⁺ and on ν across the log layer, as the check log's momentum
+   step shows; the energy step is the judge's, not re-checked here). Drift is shown for that construction only: F1 selects κ (if a log layer exists) with no drift;
 5a. the molecular term of the mean momentum equation itself (F1), for a ν-free closure;
 6. non-divergence second derivatives of the intensities (judge report 1, item 2: a term such as (q³/S) q″ brings κ
    in explicitly; whether consistent solutions exist is not shown);
@@ -4318,16 +4326,17 @@ Example of source 2, algebra only: with L = (q/(c|U″|))^½ and U″ = −κS²
 uses between profile curvature and eddy size is that of the log profile; outside a logarithmic profile (a wake
 component, an inflection point where U″ = 0) the length is set by the profile shape. No sketch numbers are used here.
 
-**6. Prediction: none; this is a class statement.** Falsifier: a closure in 𝒦₀ with a determinate log layer. L1-L3
-say none exists under A2.
+**6. Prediction: none; this is a class statement.** Falsifier of Statement 1: a closure in 𝒦₀ with a determinate
+log layer when the molecular stress is neglected (A0). L1-L3 say none exists under A0 and A2. Without A0 the
+statement does not hold (F1).
 
 **7. SEEN.** The scout's I8 charter; the I7 audition and the `nonlocal` sketches (screen-grade; not used); D45, D46
 (free shear, different scope); judge report 1 on this entry.
 
 **8. Unresolved.** (a) Exhaustiveness of item 5. (b) The viscous class: with νS/q² the dimensional lemma no longer
-removes S, and items 5.5 and 5a show a determinate κ is possible, with and without drift of the intensities.
-(b′) F1: whether a wall-attached inner solution lands on the C = 0 separatrix, i.e. whether such a closure actually
-produces a log layer from the wall; and the general κ formula. (c) Several intensities (item 5.7).
+removes S, and items 5.5 and 5a show that κ can be selected, if a log layer exists, with and without drift of the intensities.
+(b′) The general κ formula; and whether some other closure of this kind reaches the separatrix from a physical wall
+condition (F1 does not, see F1-wall). (c) Several intensities (item 5.7).
 (d) The scout's corollary on velocity-difference criteria. (e) Whether source 2 can transfer through a carried
 enstrophy-type variable (which would make it source 1).
 

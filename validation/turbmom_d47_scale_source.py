@@ -9,13 +9,16 @@
   L3  The log layer is one member of that family: kappa is not determined (any kappa gives a solution).
   L4  Source 2 example (a length from the mean-vorticity gradient, L = (q/|U''|)^(1/2), backlog I7): in a log layer
       U'' = -kappa S^2 / u_tau, so L ~ y and kappa is fixed for a given q (sympy; the energy equation is not checked);
-      but the same length diverges at zeros of U'' (inflection points), which every free shear layer has inside its
-      stress-carrying region.
-No solver is run.
+      the same length diverges at zeros of U''.
+  V   momentum step of the power-law viscous construction (judge report 1).
+  F1  K0 member with the molecular stress kept (judge report 2): first integral, kappa on C = 0, a two-tolerance
+      ODE integration, and the wall condition (judge report 3).
+No flow solver is run. (The remark in L4 that free shear layers have U'' = 0 inside the stress-carrying region is
+a statement about the profiles, not checked by this script.)
 """
 import sympy as sp
 
-print("D47 check script (scale source), revision 1 (narrowed after judge DERIVATION report 1)")
+print("D47 check script (scale source), revision 3")
 # ---------------- L1
 M = sp.Matrix([[2, 1, 0], [-2, -1, -1]])   # rows: L, T exponents; columns: tau, q, S
 ns = M.nullspace()
@@ -76,12 +79,19 @@ def _rhs(yy, z):
     return [z[1] * z[0] / (1 - z[0]), 2 * z[0]**2 * (1 - z[0])]
 for Cc in (0.0, 1e-8):
     S0 = 0.05; w0 = -np.sqrt(2*S0**2 - 8/3*S0**3 + S0**4 + 2*Cc)
-    sol = solve_ivp(_rhs, [1.0, 1e4], [S0, w0], method="LSODA", rtol=1e-12, atol=1e-18, dense_output=True)
-    vals = [abs(sol.sol(Y)[1]) / (sol.sol(Y)[0] * (1 - sol.sol(Y)[0])) for Y in (1e2, 1e3, 1e4)]
-    print("   numerical, C = %.0e: kappa_eff at y+ - y0 = 1e2, 1e3, 1e4: %s" % (Cc, " ".join("%.4f" % v for v in vals)))
+    for rt, at in ((1e-12, 1e-18), (1e-10, 1e-16)):
+        sol = solve_ivp(_rhs, [1.0, 1e4], [S0, w0], method="LSODA", rtol=rt, atol=at, dense_output=True)
+        vals = [abs(sol.sol(Y)[1]) / (sol.sol(Y)[0] * (1 - sol.sol(Y)[0])) for Y in (1e2, 1e3, 1e4)]
+        print("   numerical, C = %.0e, rtol %.0e: kappa_eff at integration distance 1e2, 1e3, 1e4 from S = 0.05: %s"
+              % (Cc, rt, " ".join("%.4f" % v for v in vals)))
 print("   C = 0 is a separatrix: any C != 0 leaves the log layer (C > 0: S decays exponentially; C < 0: turning point).")
 print("   So with the molecular stress kept, kappa is selected (sqrt 2 here) if a log layer exists, and its existence")
-print("   depends on the inner solution landing on C = 0.")
+print("   depends on the solution from the wall landing on C = 0.")
+w2wall = sp.simplify((2 * Ss**2 - sp.Rational(8, 3) * Ss**3 + Ss**4).subs(Ss, 1))
+print("F1-wall: S = 1 at the wall (q = 0); w^2(S=1) = %s + 2C; zero-flux wall (w = 0) -> C = %s" % (w2wall, -w2wall / 2))
+fS = 2 * Ss**2 - sp.Rational(8, 3) * Ss**3 + Ss**4
+print("   f'(S) =", sp.factor(sp.diff(fS, Ss)), ">= 0, so f(S) - 1/3 < 0 for S < 1: only S = 1 (laminar) solves it")
+print("   on C = 0 the wall flux is |w| =", sp.sqrt(w2wall), "(non-zero): this example gives no log layer from a zero-flux wall")
 
 # ---------------- L4
 C, c = sp.symbols("C c", positive=True)
