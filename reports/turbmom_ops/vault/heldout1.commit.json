@@ -1,0 +1,61 @@
+{
+  "name": "heldout1",
+  "sealed": "2026-12-11",
+  "scheme": "sha256 of canonical JSON {row, quantity, units, value_band, source, salt}; v1",
+  "targets": [
+    {
+      "row": "plane channel (Poiseuille) DNS, Re_b = U_b h/nu = 261000 (nominal Re_tau = 10000)",
+      "quantity": "U_b+ = U_b/u_tau",
+      "units": "-",
+      "sha256": "11b318c8a9cdacad11970de9e0d12186e0540cd2170ddd422d545af2d9ab498a"
+    },
+    {
+      "row": "plane channel (Poiseuille) DNS, Re_tau = 8016",
+      "quantity": "U_b+ = U_b/u_tau",
+      "units": "-",
+      "sha256": "0a7c1a506a601175fb24aea81456c3ab2ae18626b6d1ec3780bc3f1443a1e710"
+    },
+    {
+      "row": "radial (fan) free jet from a ring slot into still fluid, self-similar main region",
+      "quantity": "half-width spreading rate db/dx, b = distance from the jet mid-plane to u/U_m = 0.5, x = radial distance from the virtual origin",
+      "units": "-",
+      "sha256": "d6ea14a331cc0c8fafe6414337c0c42573ecbe9fd49bbd7c3636d10947888f73"
+    },
+    {
+      "row": "radial wall jet on a smooth flat plate (ring-slot nozzle, still surroundings), main region",
+      "quantity": "mean half-width growth rate (b(x=80L) - b(x=20L))/(60 L), b = wall distance to u/U_m = 0.5 in the outer layer, x = radial distance from the virtual origin, L = slot width",
+      "units": "-",
+      "sha256": "1565cfb42160088cba02fded790bfb37c6b11b16e4febdf28a389edd6b9987a0"
+    },
+    {
+      "row": "turbulent asymptotic suction boundary layer, suction ratio Gamma = -V_0/U_inf = 3.10e-3",
+      "quantity": "asymptotic Re_theta = U_inf theta/nu",
+      "units": "-",
+      "sha256": "318a4ce92fd8329fd8314685f8fb6f61b7c7220b905dceeae024a99098c46a46"
+    },
+    {
+      "row": "turbulent asymptotic suction boundary layer, suction ratio Gamma = -V_0/U_inf = 2.65e-3",
+      "quantity": "asymptotic Re_theta = U_inf theta/nu",
+      "units": "-",
+      "sha256": "ce1fa8cc1af2db2caf70cbf6c9a9894e5b2a06eabfc686231db157a4220f6684"
+    },
+    {
+      "row": "turbulent asymptotic suction boundary layer, suction ratio Gamma = -V_0/U_inf = 3.10e-3",
+      "quantity": "asymptotic shape factor H12 = delta*/theta",
+      "units": "-",
+      "sha256": "18b4c94f7dd08240848a9a54f9434af419365745237eabead896768fa1f3830e"
+    },
+    {
+      "row": "sink-flow (constant acceleration parameter) turbulent boundary layer, K = nu/U_1^2 dU_1/dx = 5.39e-07, near-equilibrium station",
+      "quantity": "Cf = 2 (U_tau/U_1)^2",
+      "units": "-",
+      "sha256": "7a7cc5cf379cd879055fe8708a0923e5e2475e0f7bc4dc8558d5a97cb34612a9"
+    },
+    {
+      "row": "sink-flow (constant acceleration parameter) turbulent boundary layer, K = nu/U_1^2 dU_1/dx = 2.70e-07, near-equilibrium station",
+      "quantity": "Cf = 2 (U_tau/U_1)^2",
+      "units": "-",
+      "sha256": "d51c50de86ba9694d1bbd3abfd9831dfe3311bfb760b17e4ecc1a25efe3d8ef6"
+    }
+  ]
+}

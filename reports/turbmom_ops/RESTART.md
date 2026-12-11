@@ -57,6 +57,20 @@ geometries without retuning.
   and were resumed at 06:31.
 - Result 61's checks passed on re-verification (both scripts reproduce; 74 tests pass).
 
+## In flight (launched 2026-12-11 06:42 UTC from main a450c44; all opus/medium; archive each after merge)
+| Session | Branch | Task |
+|---|---|---|
+| session_017M8mhsZPpjFZUWXYZe5kns | research/turbmom-d39-step-derivation | D39: R61 in 2-D for the step; judge UNSOUND (judge/D39_derivation.md), revising; design in discriminator/R104_design.md |
+| session_017M8mhv3L9Kuo4rmM954yeQ | research/turbmom-infra-rans2d-curv | body-fitted 2-D RANS (new module rans2d_curv.py): TMR hump, then periodic hill |
+| session_017M8mhvG2PfKHFM1kZYCmCS | research/turbmom-infra-rans2d-speed | faster linear solve in rans2d (option only); step on TMR level 2 |
+| session_017M8mhqkjQ6RHTQfDg4mzVb | research/turbmom-data-step-profiles | step and hump profile data (U, -uv) and shear-layer targets, data only |
+| session_017M8mhtdTBqEdz6WcVQ77Z9 | research/turbmom-r61-walljet-grid | R61 wall-jet grid convergence and starred similarity rows |
+| session_017M8mhs3MZSZKpLk7pTmaju | research/turbmom-d40-outer-cap | D40: outer-edge cap under pressure gradient, derivation only |
+
+Parent: R61 two-grid re-score done (51/73, wall jet S and y_m not converged); replay in a fresh worktree running;
+when PASS, point the bar's Result 61 rule at validation/turbmom_scorecard_k_r61.log (46% -> 44%), then benchmark v3
+(drop the KKH moving-wall rows as non-independent; record separately in progress_history.md). D38 merged (negative).
+
 ## Latest (2026-12-11 06:15 UTC: screens, 2-D solver, derivations in flight)
 - Screens closed with data-only logs (no result numbers used):
   - KKH CP2/CP3 moving-wall rows are a scoring artefact (computed from the fixed-wall stress; amplification 9.6x/76x;

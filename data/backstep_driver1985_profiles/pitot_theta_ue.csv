@@ -1,0 +1,22 @@
+# Table 4 of raw/bakstp2.dat, row J = 40: momentum thickness O(mm) and edge velocity Ue (m/s)
+table,roof_angle_deg,x_H,profile,theta_mm,Ue_ms
+a,0,-4,step_z0,1.9,44.879
+a,0,-4,step_zm2,1.85,44.045
+a,0,-4,step_zp2,1.83,44.242
+a,0,-4,opp_z0,1.72,43.852
+a,0,-4,opp_zm2,1.63,43.961
+b,0,36,step_z0,4.09,41.063
+b,0,36,step_zm2,3.83,41.298
+b,0,36,step_zp2,3.84,41.346
+b,0,36,opp_z0,2.98,41.437
+b,0,36,opp_zm2,2.85,41.14
+c,6,-4,step_z0,1.93,43.598
+c,6,-4,step_zm2,1.94,43.795
+c,6,-4,step_zp2,1.86,43.821
+c,6,-4,opp_z0,1.7,44.159
+c,6,-4,opp_zm2,2.21,43.823
+d,6,36,step_z0,8.67,33.432
+d,6,36,step_zm2,8.31,33.801
+d,6,36,step_zp2,8.22,33.785
+d,6,36,opp_z0,6.54,33.678
+d,6,36,opp_zm2,6.58,33.236
