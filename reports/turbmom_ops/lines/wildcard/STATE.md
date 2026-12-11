@@ -8,8 +8,9 @@ this file are screen-grade and are never quoted as results.
 - Lane: sketch. Attempt 1 (D45, class bound on wake/jet for local similarity closures) merged to main at 18e84e4,
   judged SOUND WITH LIMITS twice; second opinion (different model family) pending; text items of report 2 done at
   dd3570d.
-- Audition 2 of 6 declared 2026-12-11: one-dimensional turbulence (backlog I8, scout's I7). Entry exam owed by it.
-- Next: prior-art check (asked of the coordinator), then the decisive test below.
+- Audition 2 (one-dimensional turbulence, backlog I8): DROPPED 2026-12-11 by its declared kill rule, step 1 (prior art).
+- Audition 3 of 6: the scale-source class statement (backlog I9), declared below; asked the coordinator whether any
+  line has claimed it.
 
 ## Log
 
@@ -83,3 +84,34 @@ label or an origin); R2/R10 at risk in 2-D rows; R7 to check.
    the sketch lane, screen-grade: KILL if the published constants do not give kappa within 0.36-0.43 and the friction
    within 5% of DNS. Then, with the same constants, the temporal plane jet and the temporal plane wake (D46 makes
    them one problem), screen-grade, for the wake/jet ratio.
+
+**Outcome of audition 2 (2026-12-11): DROP, by step 1 of the declared rule.** Prior-art report
+`reports/turbmom_ops/prior_art_reports/odt_constants_across_flows.md`: in one formulation (Kerstein et al. 2001,
+SAND2001-8108) C = 12.73 (channel, Re_tau 590) against 3.78 (temporal mixing layer) and 5.55 (temporal wake), and
+Z = 98 against 0.02; free-flow C was set by matching DNS growth rates. Later jet papers add an elapsed-time
+large-eddy suppression rule with an adjustable coefficient and a virtual origin (Lignell 2018, Klein 2019). The
+published sets differ by far more than 30% between wall and free flows: the kill condition. Of general use (for the
+ledger, as prior art, not judged): ODT as published does not meet R4 (one constant set) across wall and free flows;
+the origin-free median-shear suppression of the 2001 report exists, so "one C, one Z, origin-free suppression on a
+channel and two free flows" is untried, not ruled out. No solver was run.
+
+### 2026-12-11, audition 3: the scale-source statement (backlog I9, scout's I8), a class statement
+
+**Idea.** In a parallel constant-stress layer (tau = u_tau^2, molecular terms negligible), take any closure whose
+local inputs are the stress, the mean strain S = dU/dy (not its derivatives), the viscosity, and transported fields
+whose equations carry no independent length or time scale (every source term is built from S, the transported
+fields and tau; transport terms are divergences of fluxes of those fields). Claim on paper: the equations are
+invariant under any change of the cross-stream coordinate that preserves dU = S dy, so uniform fields with an
+arbitrary S(y) solve them; the log layer (L1) is then either undetermined or absent, whatever the constants. A
+wall-distance-free rule therefore needs one of four scale sources: a transported scale variable, higher mean
+derivatives (U'', von Karman), a non-local functional of the mean, or an operator of the mean.
+Requirements: not a rule; R3 and L1 are its subject. Why worth it here: it closes two of this line's own suggestion
+classes (stress-structure-only rules; maximum-entropy statements without a scale) for every line at once.
+
+**Decisive test (written before running): one counter-example kills it.** On paper and in a short script, try to
+build a member of the class with a determinate log layer: (a) k-equation closures with nu_t = c k/S and
+epsilon = c' k S, with turbulent diffusion; (b) a stress-transport (Reynolds-stress) closure whose pressure-strain
+and dissipation time scales are 1/S; (c) a rule with a realisability limiter in S and k; (d) an equilibrium
+maximum-entropy profile with S and tau as the only data. KILL if any member fixes S(y) (finite kappa) in the
+constant-stress layer. KEEP if every candidate has S(y) arbitrary or no solution, and the invariance argument has
+no gap. Time box two hours.
