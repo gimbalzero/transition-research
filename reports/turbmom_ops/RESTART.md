@@ -84,6 +84,14 @@ shear layer; floor clip form zero at x/H 4-5.5 (inherits #48, strained). Width s
 mixed. A blind expectation for the unopened alpha = 6 profiles is recorded in D43 section 6 (weak: see the judge).
 Open: a measurement below 0.15 H in the recovery region (none committed) is what would decide #45.
 
+PENDING, owner-approved 17:00 UTC (do once the three running sessions are merged and archived, not before): the
+repository is now public (owner's action, about 16:55 UTC; CI jobs start again). The eight oldest commits (2026-11-29,
+hyptran) carry a personal address as author and committer. Rewrite those to the account's GitHub noreply address,
+which changes every later commit ID; force-push main and every other branch; then add a note mapping the commit IDs
+quoted in the reports (verification.md, judge files, RESTART) from old to new, re-pin the heartbeat and any open
+reservation, and tell the owner to ask GitHub Support to purge the unreferenced old commits. Never write the address
+into a file.
+
 CI BLOCKED, 12:55 UTC (owner action needed): GitHub Actions refuses to start jobs ("recent account payments have
 failed or your spending limit needs to be increased"; Billing & plans). Last green run on main: fb0cfea (05:59). The
 run at 5805694 failed for solver-path numbers and a per-script timeout (fixed in 8e6df48, see ci.md), and e008014
