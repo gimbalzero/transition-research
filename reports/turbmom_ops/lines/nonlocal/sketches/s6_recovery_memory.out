@@ -1,0 +1,22 @@
+R = l/(kappa y), E1 slope (E2 slope)   y/H: [0.15, 0.2, 0.3, 0.4, 0.6]
+x/H    8   3.55 ( 3.50)   2.77 ( 2.61)   1.68 ( 1.71)   1.23 ( 1.19)   0.66 ( 0.68)
+x/H   10   2.46 ( 2.46)   2.27 ( 2.26)   1.99 ( 1.89)   1.47 ( 1.44)   0.81 ( 0.80)
+x/H   12   2.25 ( 2.25)   2.17 ( 2.15)   1.77 ( 1.75)   1.35 ( 1.33)   0.85 ( 0.87)
+x/H   14   2.08 ( 2.20)   1.43 ( 1.89)   1.74 ( 1.54)   1.57 ( 1.44)   0.96 ( 0.96)
+x/H   16   1.78 ( 1.71)   2.29 ( 1.72)   1.60 ( 1.64)   1.46 ( 1.40)   1.01 ( 1.05)
+x/H   20   1.23 ( 1.21)   1.42 ( 1.25)   1.48 ( 1.39)   1.48 ( 1.35)   1.04 ( 1.08)
+x/H   32   1.29 ( 1.29)   1.29 ( 1.23)   1.38 ( 1.28)   1.32 ( 1.29)   1.27 ( 1.20)
+
+Decisive 1: E(32)/E(20), E = R - 1 (E1; reading error = |E1 - E2| at the two stations)
+  y/H 0.15: E20 +0.23  E32 +0.29  ratio 1.30  err 0.02  -> does not decay
+  y/H 0.20: E20 +0.42  E32 +0.29  ratio 0.70  err 0.23  -> does not decay
+  y/H 0.30: E20 +0.48  E32 +0.38  ratio 0.79  err 0.19  -> does not decay
+  y/H 0.40: E20 +0.48  E32 +0.32  ratio 0.67  err 0.16  -> decays
+  y/H 0.60: E20 +0.04  E32 +0.27  ratio 6.59  err 0.11  -> does not decay
+Decisive 2: memory length L/H per height from log(E) vs x over x/H 10-32 (E > 0 stations only)
+  y/H 0.15: L/H = 12.3 (from 6 stations)
+  y/H 0.20: L/H = 15.5 (from 6 stations)
+  y/H 0.30: L/H = 24.5 (from 6 stations)
+  y/H 0.40: L/H = 71.5 (from 6 stations)
+  y/H 0.60: L/H = inf (excess grows) (from 3 stations)
+  L spread (max/min of finite positive L): 5.80
