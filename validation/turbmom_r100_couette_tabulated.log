@@ -1,0 +1,83 @@
+Result 100: R99 Couette core share on tabulated Hoyas-Oberlack dissipation (frozen setup, reports/turbmom_results/R100.md)
+a = 2 LW7 = 2.858388; runs DEF / R1 / R2 / ORA as in R99 (R2 join y/h 0.35-0.45; ORA blend 0.05-0.10)
+
+Reproduction control: R99 construction, n 1600, must match R99's log within 0.1 point
+case         run      n      vel+  C_f x1e3   err %    it  conv mask
+couette509   DEF   1600   21.6921   4.25037  -16.02    55  True    0
+couette509   ORA   1600   20.2769   4.86438   -3.88    55  True    0
+couette989   DEF   1600   23.3456   3.66960  -14.76    55  True    0
+couette989   ORA   1600   21.8746   4.17976   -2.91    55  True    0
+channel1000  DEF   1600   19.9900   5.00500   -0.00    55  True    0
+channel1000  ORA   1600   20.0756   4.96240   -0.85    55  True    0
+couette509   DEF   -16.02  R99  -16.02  diff +0.004  ok
+couette509   ORA    -3.88  R99   -3.88  diff -0.003  ok
+couette989   DEF   -14.76  R99  -14.76  diff +0.003  ok
+couette989   ORA    -2.91  R99   -2.91  diff +0.004  ok
+channel1000  DEF    -0.00  R99   -0.00  diff -0.004  ok
+channel1000  ORA    -0.85  R99   -0.85  diff -0.005  ok
+reproduction control passed: True
+
+Hoyas-Oberlack Couette: driven Re_tau 1975.309 (turbmom.data); target U_c+ (DNS last row) 23.6609
+centre y+: budget file 2013.2, mean file 1975.3; eps x (ratio)^4 = 1.0789; R98.active_length friction_reynolds 1975.309 (sets Lam/h)
+budget rows 633 (full gap); lower half used, 316 points with y/h 0.0002-1.0000; mirrored about mid-gap
+check against D37 (r = Lam/(2.86 y), lower half): y/h 0.4 1.013 (D37 1.013) y/h 0.5 1.049 (D37 1.049) y/h 0.6 1.083 (D37 1.083)
+
+Lam_DNS/(a y) profile, a = 2 LW7 (PCHIP of the budget-grid values)
+y/h          0.10   0.15   0.20   0.25   0.30   0.35   0.40   0.45   0.50   0.55   0.60   0.65   0.70   0.75   0.80   0.85   0.90   0.95
+Lam/h       0.281  0.417  0.555  0.698  0.846  0.999  1.158  1.326  1.499  1.678  1.859  2.037  2.203  2.363  2.511  2.640  2.742  2.811
+Lam/(a y)   0.982  0.972  0.971  0.977  0.987  0.999  1.013  1.031  1.049  1.067  1.084  1.097  1.101  1.102  1.098  1.086  1.066  1.035
+couette509 (R98, Pirozzoli) Lam/(a y)  0.987  1.039  1.030  1.018  1.013  1.017  1.031  1.056  1.086  1.125  1.168  1.215  1.261  1.302  1.335  1.352  1.346  1.318
+couette989 (R98, Pirozzoli) Lam/(a y)  1.035  1.005  0.988  0.983  0.988  1.002  1.025  1.056  1.094  1.134  1.181  1.228  1.274  1.315  1.345  1.358  1.357  1.335
+
+Undamped lengths Lam_u/h at y/h (n-independent)
+y/h                 0.05   0.10   0.20   0.30   0.40   0.50   0.60   0.70   0.80   0.90   0.98
+couette1975  R1    0.143  0.286  0.572  0.858  1.143  1.429  1.715  2.001  2.287  2.573  2.801
+couette1975  ORA   0.143  0.281  0.555  0.846  1.158  1.499  1.859  2.203  2.511  2.742  2.827
+couette1975  R2    0.143  0.286  0.572  0.858  1.151  1.499  1.859  2.203  2.511  2.742  2.827
+
+Solves (cpflow, yp1 0.3, ret = Re_tau). err = drag error % vs DNS last row; conv = stop test met
+case         run      n      vel+  C_f x1e3   err %    it  conv mask
+couette1975  DEF    800   25.0710   3.18191  -10.93    55  True    0
+couette1975  R1     800   24.0066   3.47031   -2.86    55  True    0
+couette1975  R2     800   23.8677   3.51082   -1.73    55  True    0
+couette1975  ORA    800   23.9378   3.49029   -2.30    55  True    0
+couette1975  DEF   1600   25.0702   3.18210  -10.93    55  True    0
+couette1975  R1    1600   24.0058   3.47054   -2.85    55  True    0
+couette1975  R2    1600   23.8669   3.51105   -1.72    55  True    0
+couette1975  ORA   1600   23.9370   3.49052   -2.29    55  True    0
+
+Grid convergence of C_f (within 2% between n 800 and 1600, every run)
+couette1975  DEF  change  0.006%  converged
+couette1975  R1   change  0.007%  converged
+couette1975  R2   change  0.007%  converged
+couette1975  ORA  change  0.007%  converged
+
+All numbers at n 1600 (drag error %) against cpflow DEF, the principle couette1975 (-2.7%, lowre_damping.log:66), k-omega 2006 (-8.9%, komega_baseline.log:12), and R99 (509 / 989)
+run    err %    -DEF  -princ  -kw2006  R99 509  R99 989 R89 prior
+DEF   -10.93   +0.00   -8.23    -2.03   -16.02   -14.76    -10.93
+R1     -2.85   +8.07   -0.15    +6.05    -7.15    -6.43     -2.86
+R2     -1.72   +9.21   +0.98    +7.18    -3.83    -3.22         -
+ORA    -2.29   +8.63   +0.41    +6.61    -3.88    -2.91         -
+
+Diagnostics (n 1600): model nu_t / DNS nu_t and model k at y/h 0.1-0.9
+y/h                      0.10   0.20   0.30   0.40   0.50   0.60   0.70   0.80   0.90
+couette1975  DNS  k        5.600  5.482  5.325  5.145  4.959  4.784  4.634  4.521  4.447
+couette1975  DNS  k_a      4.139  4.077  4.093  4.156  4.282  4.453  4.628  4.806  4.953
+couette1975  DEF  nut/DNS  1.002  0.996  0.937  0.856  0.764  0.676  0.609  0.558  0.528
+couette1975  DEF  k        4.089  4.129  4.142  4.148  4.152  4.154  4.156  4.157  4.157
+couette1975  R1   nut/DNS  1.012  1.036  1.019  0.986  0.939  0.891  0.861  0.847  0.860
+couette1975  R1   k        4.090  4.130  4.143  4.149  4.153  4.155  4.156  4.157  4.157
+couette1975  R2   nut/DNS  1.012  1.036  1.019  0.993  0.985  0.966  0.948  0.930  0.916
+couette1975  R2   k        4.090  4.130  4.143  4.149  4.153  4.155  4.156  4.157  4.157
+couette1975  ORA  nut/DNS  0.994  1.006  1.006  0.999  0.985  0.966  0.948  0.930  0.916
+couette1975  ORA  k        4.089  4.130  4.143  4.149  4.153  4.155  4.156  4.157  4.157
+
+Reported, not gated
+cap share DEF - R1 =  -8.07 points (R99: 509 -8.86, 989 -8.32; R89 prior ~ -8.07, not a new measurement)
+R2 - ORA =  +0.57 points
+R1 - principle =  -0.15; R2 - principle =  +0.98
+
+Decisive (Re_tau 1975, n 1600): R2 against R1 and ORA
+couette1975  R2   -1.72  R2 - ORA  +0.57 (|.| <= 1.0: True)  R2 - R1  +1.13 (>= 2.4: False; < 1.5: True)  [R99: 509 +3.32, 989 +3.21]
+reproduction control passed: True; decisive runs converged: True
+VERDICT: CORE SHARE NOT CONFIRMED
