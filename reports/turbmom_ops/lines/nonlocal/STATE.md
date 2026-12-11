@@ -122,3 +122,24 @@ does scale with.
 every height, so ν_t stays near κ u_τ y where the DNS has about κ u_τ y (1 − y/h); about twice too large at mid
 height. The mixing layer should fit for γ near 0.07-0.12. Free-shear ν_t per width will come out nearly equal for
 jet and wake (structural remark above).
+
+**Outcome of S3 (2026-12-11, screen-grade; `sketches/s3_implied_span.out`).**
+- Part A (data). With c = κ² the channel DNS needs a window half-width s_imp ≈ 0.96 y for y/h ≤ 0.1, falling to
+  0.72 y at y/h = 0.5 and 0.61 y at 0.9 (so s_imp/h saturates near 0.55-0.6 at the centre), the same at Re_τ 550,
+  2000 and 4179 within 0.03. Roughly s_imp/h ≈ η − 0.4 η²: a wall-attached eddy whose reach is cut by about the
+  same factor as the incumbent's stress factor τ^p.
+- Part B (candidate). The fastest-turnover span does find the wall without a distance function: s*/y = 1.04-1.2 in
+  the log layer, for every γ, as predicted on paper (the spread of a log profile over [0, a] does not depend on a).
+  But it stays wall-attached across the whole channel: ν_t is 1.3-1.5 times the DNS at y/h 0.05-0.2 and 2-4.5 times
+  at 0.4-0.8, for every γ. Even in the log layer the ratio is 1.25-1.45 because a wall-attached window includes the
+  buffer layer, whose velocity sits below the log law and inflates the spread (a low-Reynolds-number dependence that
+  only fades as ln y⁺ grows).
+- Free shear (data). The benchmark bands need, in ν_t/(U_s δ_ω) weighted by stress: mixing layer 0.009-0.017,
+  round jet 0.017-0.020, plane jet 0.021-0.023, plane wake 0.031-0.054. So the mixing layer needs the least and the
+  wake the most (wake/plane jet ≥ 1.34). The window operator gives mixing layer > jets for every γ (ratio 1.3) and
+  wake/jet 1.10-1.26. Wrong order for the mixing layer, too small a spread for the wake.
+- Decision: **drop** the fastest-turnover span (fails the test: outer channel 2-4.5×; mixing layer high). **Keep** the
+  facts: (i) a flow-defined window can be wall-attached in a log layer without wall distance, and the implied span
+  is Reynolds-independent in outer units; (ii) the free-shear order mixing layer < round jet < plane jet < wake in
+  ν_t/(U_s δ_ω) is the one any kernel must reproduce, and a window on the cross-stream profile gets the mixing layer
+  on the wrong side of the jets.
