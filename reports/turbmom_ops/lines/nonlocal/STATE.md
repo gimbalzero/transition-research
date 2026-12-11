@@ -93,3 +93,32 @@ So non-locality across the layer alone cannot pass L5. Whatever separates the je
 outside the cross-stream profile: the streamwise direction (history, or the mean strain ∂U/∂x = −∂V/∂y that a
 spatial jet has and a far wake does not), or a carried state. Result 79 (temporal jet between wake and spatial jet)
 is the data on this. The line's kernel has to be two-dimensional (or space-time) to have a chance on L5.
+
+### 2026-12-11, sketch S3 declared (before running): what eddy span do the measured stress and strain imply, and does the fastest-turnover span supply it? (charter test 1)
+
+Screen-grade, a priori on committed profiles (no solver, no held-out data). Time box two hours.
+Script: `sketches/s3_implied_span.py`.
+
+**Operator.** The eddy at y spans the window J(y; s) = [y − s, y + s] cut at walls (no fluid beyond a wall; the
+window is not mirrored). Its velocity is the spread of the mean velocity over the window, σ_U(y; s) = standard
+deviation of U over J (Result 57's velocity; Galilean invariant, finite on centrelines). Its size is half the window
+length, w/2. ν_t = c (w/2) σ_U. What is new against Result 57 is the span: not l/κ from a wall-distance length, but
+set by the flow.
+**Flow-set span (the candidate).** Turnover rate Ω(y; s) = σ_U/(w/2). s*(y) is the largest s with
+Ω ≥ (1 − γ) max_s Ω: the largest eddy that still turns over at nearly the fastest rate available at y. On paper, in
+a pure log layer, Ω rises with s up to s = y (the window reaches the wall, where the spread is exactly u_τ/κ for any
+window [0, a]) and then falls as 1/(y + s): s* = y(1 + γ)/(1 − γ), a wall-attached eddy without a distance function,
+and ν_t ∝ y u_τ. At an inflection (mixing layer) Ω falls from s = 0, about as 1 − 0.1 (s/σ)², so s* = σ √(10γ).
+Constants: c (set by κ in the log layer) and γ.
+**Part A (data first).** With c set in the log layer of the channel at Re_τ 2000, the span s_imp(y) for which
+c (w/2) σ_U equals the DNS ν_t = −uv/(dU/dy), tabulated against y/h for channels (Re_τ 550-4179), and the same for a
+ZPG boundary layer and for the mixing layer, plane jet and wake on their similarity shapes with the ν_t the
+benchmark bands need (ν_t/(U_s δ_ω): mixing layer 0.0093-0.017, plane jet 0.022-0.024, wake 0.031-0.054).
+**Part B (the candidate).** ν_t from s* against the DNS ν_t for γ = 0.02, 0.05, 0.1, 0.2.
+**Test.** Keep if one (c, γ) gives the channel's ν_t within ±20% over 0.2 < y/h < 0.8 at Re_τ 2000 and 4179 and the
+mixing layer's ν_t inside its band. Otherwise drop the fastest-turnover span and say what the implied span of part A
+does scale with.
+**Paper expectation.** Fail in the channel's outer layer: for a window reaching the wall the spread is u_τ/κ at
+every height, so ν_t stays near κ u_τ y where the DNS has about κ u_τ y (1 − y/h); about twice too large at mid
+height. The mixing layer should fit for γ near 0.07-0.12. Free-shear ν_t per width will come out nearly equal for
+jet and wake (structural remark above).
