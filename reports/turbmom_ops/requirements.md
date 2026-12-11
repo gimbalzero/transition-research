@@ -1,0 +1,53 @@
+# Requirements every candidate rule must meet
+
+A charter, a sketch or a derivation is checked against this list **on paper before any session is spent on it**. An
+idea that fails a hard requirement is rejected or rewritten; it does not get an audition. The scout, the prior-art
+checker and the judge (DERIVATION mode) all use this list. Add a requirement only with its source; remove one only
+with a dated reason.
+
+## Hard requirements (a violation rejects the idea)
+
+| # | Requirement | Why | Quick paper test |
+|---|---|---|---|
+| R1 | **Galilean invariance.** The stress depends on velocity differences and gradients, never on the velocity itself. | Mean momentum equation | add a constant velocity to the frame; nothing changes |
+| R2 | **Frame and coordinate independence.** Written with tensors or with scalars built from them; no preferred axis except those the geometry supplies. | Navier-Stokes | rotate the axes |
+| R3 | **Dimensional consistency with no hidden scale.** Every length, time and velocity scale comes from the flow, the fluid or the geometry. | | list the scales and where each comes from |
+| R4 | **One constant set, one code path, no per-flow switch, no validity window.** A blend or limiter is allowed only if its argument is a local or declared non-local flow quantity, never a flow label. | The goal ([goal.md](goal.md)) | search the rule for anything that knows which flow it is in |
+| R5 | **Laminar limit.** The turbulent stress vanishes as the Reynolds number falls, and the molecular stress is untouched. | | |
+| R6 | **Realisability where the rule supplies them.** Non-negative energy and dissipation; a non-negative eddy viscosity if one is used, or a stated reason for counter-gradient transport. | | |
+| R7 | **Wall asymptotics.** The Reynolds shear stress falls at least as fast as y³ at a smooth wall; the total stress equals the wall stress there. | Continuity and no-slip | expand near the wall |
+| R8 | **Exact integral constraints.** The rule's solutions satisfy the momentum integral of each flow (constant momentum flux in a jet, the wake's drag integral, the pipe's linear total stress). | Mean momentum | check the similarity form |
+| R9 | **Inputs are available from geometry, fluid properties and driving forces.** No measured turbulence quantity as an input, except an inlet condition the row itself specifies. | The goal | list the inputs |
+| R10 | **Defined on every benchmark row** without a new choice per geometry: enclosed and unbounded flows, two walls, corners, separation with reversed flow. | D39: Result 61 does not extend uniquely to enclosed 2-D flow | walk through the channel, the jet and the step |
+
+## Known limits it must reproduce (each is a benchmark row or a committed measurement)
+
+| # | Limit | Source in this repository |
+|---|---|---|
+| L1 | Logarithmic layer with κ about 0.38-0.41 and the measured additive constant in channel, pipe and boundary layer | wall rows; D7 |
+| L2 | Friction in pipe and channel from Re_τ about 200 to 12 000 | wall rows |
+| L3 | No Reynolds-number drift of the outer length in the zero-pressure-gradient layer above Re_τ 1300 (l/δ99 0.074-0.080 at η 0.3, 0.081-0.086 at 0.5) | `validation/turbmom_highre_wall_targets.log` |
+| L4 | A shorter outer length under adverse pressure gradient (15-25% at β 2-3) | same log; D40, D41 |
+| L5 | Plane jet, round jet, plane wake and mixing-layer spreading within their measured ranges **together** (the round-to-plane jet ratio and the wake-to-jet ratio are rows) | free-shear rows; D44 |
+| L6 | The wall jet's spreading and the height of its velocity maximum **together** | free-shear rows; D44 |
+| L7 | After reattachment the measured length is above κy at 0.15-0.6 step heights and recovers over tens of step heights | D42, D43 |
+| L8 | In the separated shear layer no wall-distance form supplies the length | D39, D43 |
+| L9 | Plane Couette flow: more drag than every tested model gives (−3 to −17%) | scorecard; D34-D37 |
+
+## What the negatives ledger already rules out (read before proposing)
+
+The ledger [discriminator/assumptions.md](discriminator/assumptions.md) and the derivation log hold the judged
+negatives, each worded "of the forms examined". In one line each:
+
+- a local algebraic eddy-viscosity shape law for free shear (Results 54-59, 62, 63, 65-68);
+- transported-intensity closures and a carried length with walls as the only limiter on the round wake (Results 53,
+  54, 62);
+- a streamline lag of the stress on the principle or on Result 61 (Results 14, 15, 41, 48, 50; screen 2026-12-11);
+- a streamline relaxation of the length with an eddy-turnover time (screen 2026-12-11, screen-grade);
+- an outer cap of the tested forms shared by Couette flow and the channel (D34-D37, Results 87, 89);
+- one outer-length constant across wall flows, and a geometric outer length in pressure gradient (D40, D41);
+- wall ownership of the separated shear layer and a wall-owned recovery layer of 0.15 step heights or more (D39,
+  D42, D43);
+- one free-shear constant β for Result 61's front across seven rows (D44, pending its judge review).
+
+A new idea says which of these it avoids and why, in its charter.

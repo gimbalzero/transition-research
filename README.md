@@ -5,9 +5,16 @@
 I am working on these research projects with Claude. Each project is run as a series of small, frozen, audited
 experiments under one set of written rules.
 
+**If you are reading this from outside the project:** this is unfinished research, published as it is. The
+turbulence project has **not** found the rule it is looking for. What it has is a benchmark, a scoreboard on which
+the best single rule passes 45% (the standard models 24-26%), and a ledger of tested ideas that failed, each with
+the check that failed it. Nothing here has been reviewed by an outside expert yet
+([brief for an outside reader](reports/turbmom_ops/external_review_brief.md)). No licence has been chosen yet, so
+the usual copyright rules apply to the code and text; the data directories carry their own sources and terms.
+
 | Project | Question | Status |
 |---|---|---|
-| **turbmom** | Can one physical rule predict how turbulent eddies carry momentum (the velocity profile and drag) in pipes, channels, boundary layers, jets, wakes and mixing layers, from geometry, fluid properties and the driving force alone, with no per-flow tuning? | **Active.** 98 numbered results, each frozen before it was run |
+| **turbmom** | Can one physical rule predict how turbulent eddies carry momentum (the velocity profile and drag) in pipes, channels, boundary layers, jets, wakes and mixing layers, from geometry, fluid properties and the driving force alone, with no per-flow tuning? | **Active.** About 100 numbered results and 43 derivations, each frozen before it was run; now organised as several competing research lines |
 | **hyptran** | Can second-mode transition on hypersonic cones be predicted from the free-stream disturbance environment, without fitting an onset threshold to the case being predicted? | Paused. Works on one tunnel (HWT-8, 0.30 stations RMS); the held-out tunnel (LaRC 20-inch) fails ([details](#hyptran-paused)) |
 
 ---
@@ -38,56 +45,74 @@ experiments under one set of written rules.
 **What it does not measure.** It counts outcomes, not understanding: a rule can pass rows for the wrong reason, which is why held-out checks are shown separately and every result is audited. 100% on this benchmark would mean the stated families are covered, not that turbulence is solved.
 <!-- progress:end -->
 
-### Where it stands
+### Where it stands (2026-12-11)
 
-**Wall flows: solved to within a few percent, with one set of constants.** The *stress-length principle* has
-five constants, fixed once:
+**No single rule covers the benchmark.** The best one, Result 61, is an algebraic mixing length with five constants
+fixed once:
 
 $$\ell = \kappa\, D\, d\, \tau^{p}\,(r/R)^{q}$$
 
-It predicts drag in channels, pipes and open channels to within about 2% of DNS from Re_τ ≈ 200 to 12 000, and
-holds on held-out geometries (square ducts, annuli, Couette–Poiseuille families, supersonic channels and pipes).
-On every wall flow tested it matches or beats Spalart–Allmaras and k-ω (2006).
+with one further constant for the edge of free shear layers. It passes 20 of 26 wall rows, 23 of 34 boundary-layer
+rows, 4 of 11 free-shear rows and none of the 5 separated-flow rows.
 
 ![Drag error of the stress-length principle, Spalart–Allmaras and k-ω across five wall flows](reports/figures/turbmom_scorecard.png)
 
-**Free shear: open.** Jets, wakes and mixing layers do not yet follow one rule. The data show why:
+**What works.** Drag in channels, pipes and open channels from Re_τ ≈ 200 to 12 000, and several held-out wall
+geometries (square duct, annulus, supersonic channel and pipe).
 
-- **Spreading rates depend on how the flow started.** The plane-wake spreading rate is 0.072–0.103 across 13 bodies,
-  the round wake's 0.27–0.68, and the mixing layer's 0.014–0.022. Targets are therefore ranges, not numbers.
-- **The round wake runs on decay, not production** (P/ε 0.09–0.33). Its similarity state amplifies any closure
-  constant by ε/P, so its rate needs the inlet intensity as an input (Result 64).
-- **Every local eddy-viscosity shape law has been ruled out** (Results 54–59, 62, 63, 65–68), along with whole
-  families of transported closures.
+**What does not, and what the failures say.** On 2026-12-11 seven derivations in a row came back negative
+(D38–D44). Together they point one way: a length tied to wall distance, with one edge constant, cannot be the rule.
 
-**Where the principle can be trusted, and where it cannot:**
+| Where | What was found | Source |
+|---|---|---|
+| Free shear | No single value of the edge constant passes the plane jet, round jet, wake, mixing layers and wall jet together; the shape of the length across the layer is what breaks | D44 (judge review pending) |
+| Adverse pressure gradient | The measured outer length is 15–25% shorter than without pressure gradient at the same thickness; none of the forms tried captures it | D40, D41, [high-Re data](validation/turbmom_highre_wall_targets.log) |
+| Separated shear layer | No wall form of the rule supplies the length there | D39, D43 |
+| After reattachment | The measured length is 1.2–1.4 κy at 0.15–0.6 step heights, far downstream of the step (one experiment; a thinner wall layer is not excluded) | D42, D43 |
+| Plane Couette flow | Every model under-predicts the drag (−3 to −17%) | D34–D37 |
+| Spreading rates | They depend on how the flow started, so targets are ranges, not numbers | Result 64 |
+
+Each negative is worded "of the forms examined". Turning one into a statement about a whole class of rule is itself
+a goal ([goal.md](reports/turbmom_ops/goal.md)). Whether these findings are already known in the literature has not
+been checked systematically yet ([prior_art.md](reports/turbmom_ops/prior_art.md)).
+
+**What the benchmark covers.** Wall flows, boundary layers with pressure gradient, free shear flows and five
+separated flows. It does **not** cover rotation, curvature, roughness, heat transfer, three-dimensional mean flow or
+compressibility beyond two held-out checks ([coverage.md](reports/turbmom_ops/coverage.md)). "Every flow" in this
+README means every flow family on the benchmark.
 
 ![Reliability map: error of the stress-length principle per flow family, constants frozen](reports/figures/turbmom_reliability_map.png)
 
-### The current frontier: the turbulence length scale
+### Several lines, one scoreboard
 
-Most remaining errors trace back to one quantity, the **dissipation length** Λ = C_D k^1.5/ε. It sets how
-far an eddy carries momentum before its energy is dissipated. Recent results measured it directly in DNS energy
-budgets instead of assuming it:
+Because one family of rule kept hitting dead ends, the work now runs as several independent **research lines**, each
+built on a different foundation, competing on one scoreboard and sharing every fact (data, solvers, tested-and-failed
+ideas) at once. Rules: [lines.md](reports/turbmom_ops/lines.md). Standing: [scoreboard.md](reports/turbmom_ops/scoreboard.md).
 
-| Finding | Number | Source |
+| Line | Foundation | Status |
 |---|---|---|
-| Near the wall, Λ follows one log law everywhere | Λ = 2.86 y (k⁺ = 4.17) | D7 |
-| The outer cap on Λ is **not universal**. With total k it grows with Re in the channel; with the active energy it is flat at about one half-height, and the pipe sits 30% lower | total k: 0.66 h → 0.85 h (Re_τ 550 → 5200); active: 0.94–1.0 h channel, 0.72 R pipe at Re_τ 1000 | D33–D35, independent DNS check |
-| In the boundary layer it does not grow | 0.55–0.57 δ at every Re_τ 360–1990 | D33 |
-| In plane Couette flow the tested cap formula **has no finite solution** (strong evidence against that formula there; other outer limits are not ruled out) | Λ/y 4.0–4.5, above the log value everywhere | D34 |
-| Every model under-predicts Couette drag | principle −3 to −7%, k-ω −9 to −13%, Spalart–Allmaras −11 to −17% | scorecard |
-| Taking Λ from DNS in the energy equation recovers most of the Couette drag deficit | −16.0% → −3.9% (Re_τ 509), −14.8% → −2.9% (Re_τ 989) | R98 |
-| Free layers fix Λ relative to their own thickness, each flow at its own value | Λ/T: wake 0.61, mixing layer 0.68, round jet 0.76, plane jet 1.25–1.34 | D30 |
+| `incumbent` | An algebraic mixing length from wall distance (Result 61) | benched after seven negatives; holds the 45% to beat |
+| `stability` | The eddies carry whatever momentum keeps the mean flow at the edge of instability; no wall distance | starting |
+| `nonlocal` | The stress at a point is an integral over the surrounding mean flow | starting |
+| `wildcard` | Free choice of a foundation none of the others uses | starting |
 
-**Result 99 (running)** splits R98's gain into four parts: removing the outer cap, the length excess in the core,
-the near-wall length, and the core energy.
+- **Two lanes.** A *sketch lane* for quick, time-boxed exploration whose numbers never count, and a *claim lane*
+  with the full procedure below. Nothing reaches the scoreboard except through the claim lane.
+- **A scout** with its own isolated context keeps proposing new foundations from anomalies in the data, from the
+  failed ideas read as constraints, and from other fields ([backlog](reports/turbmom_ops/ideas/backlog.md)).
+- **Turnover.** Four slots. Three judged negatives in a row on one foundation, and the line changes foundation or is
+  benched; a new idea takes the slot.
+- **Winning** means holding on a sealed held-out set that no line has seen, not only on the public rows.
+- **Requirements.** Every idea is checked on paper against a list of symmetries, known limits and already-failed
+  forms before any time is spent on it ([requirements.md](reports/turbmom_ops/requirements.md)).
+- **A strategy review** asks at fixed intervals whether anything is moving, and whether the question itself is
+  wrong ([strategy_review.md](reports/turbmom_ops/strategy_review.md)).
 
 ---
 
 ## How the research is run
 
-**Paper first.** Every proposed law starts as a pen-and-paper derivation from the governing equations, which separates what follows exactly, what is assumed (and why), and what is calibrated. It ends in one frozen prediction for a case that could prove it wrong. Then the test is designed by a *discriminator*,
+**Paper first, in the claim lane.** Every law proposed as a result starts as a pen-and-paper derivation from the governing equations, which separates what follows exactly, what is assumed (and why), and what is calibrated. It ends in one frozen prediction for a case that could prove it wrong. Then the test is designed by a *discriminator*,
 checked by a *judge* before anyone runs it, run by an isolated worker, and audited by the judge again afterwards.
 Nothing counts as established until an independent replay in a fresh checkout reproduces every log.
 
@@ -129,6 +154,12 @@ Specialised agents with their own isolated context check that work.
 | `turbmom-researcher` | runs one assigned result on its own branch | push to main |
 | `turbmom-screener` | read-only check of a rule against existing evidence | spend compute on a full run |
 | `turbmom-verifier` | independent replay of logs and tests at a pinned commit | edit results |
+| `turbmom-scout` | proposes new foundations as one-page charters for the backlog | run a line; judge |
+| `turbmom-prior-art` | reports what the literature already says about an idea or a failure | propose physics |
+
+All of these checks are made by agents of one model family, which can share blind spots. Results that move the
+scoreboard also need a judge from a different model family, and the benchmark and the failed ideas are to be read by
+an outside turbulence researcher ([second_opinion.md](reports/turbmom_ops/second_opinion.md)).
 
 To start: read [AGENTS.md](AGENTS.md), then [RESTART.md](reports/turbmom_ops/RESTART.md) and the
 [orchestration runbook](reports/turbmom_ops/orchestration.md).
@@ -140,7 +171,8 @@ To start: read [AGENTS.md](AGENTS.md), then [RESTART.md](reports/turbmom_ops/RES
 | `src/turbmom/` | solvers: the stress-length principle, k–L/k-ω/SA closures, parallel flows (`cpflow.py`), marched boundary layers, similarity free shear, the scorecard |
 | `validation/` | one script per result or derivation, each with a committed `.log` that `tools/verify_logs.py` replays |
 | `reports/turbmom_results/RNN.md` | each result: reservation frozen first, results appended below it |
-| `reports/turbmom_derivations.md` | derivation log (D1–D36) |
+| `reports/turbmom_derivations.md` | derivation log (D1–D43) |
+| `reports/turbmom_ops/lines/` | one directory per research line: charter, state, sketches |
 | `reports/turbmom_ops/` | restart notes, runbook, verification ledger, judge and discriminator reports |
 | `data/` | cited DNS and experimental datasets (CSV + README + generator) |
 

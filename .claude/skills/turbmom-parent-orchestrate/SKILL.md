@@ -8,6 +8,16 @@ The policy is in `reports/turbmom_ops/orchestration.md` (sync, assignment, discr
 run → judge audit, integration, replay). This skill holds the runtime-specific steps. Use the section for the
 runtime you are in; do not delete the other.
 
+## You are the coordinator of several lines (adopted 2026-12-11)
+
+Read `reports/turbmom_ops/lines.md` first. You own `main`, CI, the benchmark, the vaults, verification, the judge
+and the scoreboard, and you propose no physics and favour no line. Line leads are permanent sessions that follow
+`turbmom-line-lead`. Your recurring duties: merge shared facts from every line the day they are reported; record each
+judged attempt in `reports/turbmom_ops/lines.json` and regenerate the scoreboard (`python tools/lines.py --write`);
+run `turbmom-prior-art` before a derivation or audition and `turbmom-scout` when a slot is free or a line is due;
+write the strategy review at every second heartbeat and tell the owner when nothing has moved for two reviews. The
+steps are in `reports/turbmom_ops/orchestration.md` under "Lines, scout and strategy review".
+
 ## Project agents (both runtimes)
 The same agents exist in both runtimes, generated from one source: `.claude/agents/<name>.md` (Claude Code) and
 `.codex/agents/<name>.toml` (Codex; written by `python tools/sync_agents.py`, never edited by hand). Their

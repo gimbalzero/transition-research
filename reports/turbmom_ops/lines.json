@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "adopted": "2026-12-11",
+  "slots": 4,
+  "min_tenure": 3,
+  "negatives_before_change": 3,
+  "lines": [
+    {
+      "id": "incumbent",
+      "name": "Algebraic length (Result 61)",
+      "foundation": "A mixing length set algebraically by wall distance, the stress ratio and one free-shear constant",
+      "status": "bench",
+      "branch": "main",
+      "session": null,
+      "rule": "Result 61",
+      "constants": 5,
+      "switches": 0,
+      "entry_exam": "passed",
+      "attempts": [
+        {"id": "D38", "verdict": "negative", "judged": true},
+        {"id": "D39", "verdict": "negative", "judged": true},
+        {"id": "D40", "verdict": "negative", "judged": true},
+        {"id": "D41", "verdict": "negative", "judged": true},
+        {"id": "D42", "verdict": "negative", "judged": true},
+        {"id": "D43", "verdict": "negative", "judged": true},
+        {"id": "D44", "verdict": "negative", "judged": false}
+      ],
+      "note": "Benched 2026-12-11 under the three-negatives rule; holds the best score and stays on the scoreboard as the score to beat."
+    },
+    {
+      "id": "stability",
+      "name": "Marginal stability of the mean flow",
+      "foundation": "The stress is whatever keeps the mean profile at the edge of instability; no wall distance enters",
+      "status": "active",
+      "branch": "line/stability",
+      "session": null,
+      "rule": null,
+      "constants": null,
+      "switches": null,
+      "entry_exam": "not attempted",
+      "attempts": [],
+      "note": "Charter: lines/stability/CHARTER.md. Sketch lane until the entry exam is passed."
+    },
+    {
+      "id": "nonlocal",
+      "name": "Non-local stress",
+      "foundation": "The stress at a point is an integral of the mean strain over a neighbourhood sized by the flow itself",
+      "status": "active",
+      "branch": "line/nonlocal",
+      "session": null,
+      "rule": null,
+      "constants": null,
+      "switches": null,
+      "entry_exam": "not attempted",
+      "attempts": [],
+      "note": "Charter: lines/nonlocal/CHARTER.md. Sketch lane until the entry exam is passed."
+    },
+    {
+      "id": "wildcard",
+      "name": "Wildcard (rotating)",
+      "foundation": "Free choice by its lead from the backlog or its own idea; sketch lane first",
+      "status": "active",
+      "branch": "line/wildcard",
+      "session": null,
+      "rule": null,
+      "constants": null,
+      "switches": null,
+      "entry_exam": "not attempted",
+      "attempts": [],
+      "note": "Charter: lines/wildcard/CHARTER.md. The foundation is chosen in the first session and recorded here."
+    }
+  ]
+}
