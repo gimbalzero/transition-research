@@ -71,3 +71,68 @@ def test_sa_scalar_hook_same_solution():
     assert "scalar" in h.stats()
     assert np.max(np.abs(a.st["nut"] - b.st["nut"])) / np.max(a.st["nut"]) < 1e-6
     assert np.max(np.abs(a.u - b.u)) < 1e-6
+
+
+# --- robustness: a diverging outer iteration must be caught, not end in "Factor is exactly singular" or a NaN state.
+# On some rounding paths (another CPU, BLAS build) the SA step at a large momentum CFL blows up (explicit cb2 source);
+# the tests below force the same event deterministically by spoiling nu~ in one cell during the run.
+
+def _spoil(at, value, every=False):
+    def monitor(s, it, res):
+        if it == at or (every and it >= at):
+            s.st["nut"][30, 10] = value
+    return monitor
+
+
+def _sa_step(fast, guard=None):
+    s = _step_solver(R.SA(cfl=3.0))
+    s.nut_relax = 0.3
+    if fast:
+        F.install(s, guard=True if guard is None else guard)
+    elif guard is not None:
+        s.guard = guard
+    return s
+
+
+def test_lagged_lu_refuses_non_finite_system():
+    A = (sp.eye(6) * 2 + sp.eye(6, k=1)).tolil()
+    A[2, 2] = np.nan
+    lu = F.LaggedLU(np.arange(6))
+    try:
+        lu(A.tocsr(), np.ones(6), np.zeros(6))
+    except FloatingPointError:
+        pass
+    else:
+        raise AssertionError("a non-finite system must raise FloatingPointError")
+
+
+def test_guard_recovers_from_divergence_both_paths():
+    ref = _sa_step(fast=False)
+    ref.solve(iters=1500, tol=1e-9, anderson=8, cfl=50.0)
+    for fast in (True, False):
+        for bad in (np.nan, 1e6):
+            s = _sa_step(fast, guard=None if fast else {})
+            s.solve(iters=1500, tol=1e-9, anderson=8, cfl=50.0, monitor=_spoil(40, bad))
+            assert len(s.guard_events) >= 1, (fast, bad)
+            assert np.all(np.isfinite(s.get_state()))
+            assert np.max(np.abs(s.st["nut"] - ref.st["nut"])) / np.max(ref.st["nut"]) < 1e-6, (fast, bad)
+            assert np.max(np.abs(s.u - ref.u)) < 1e-6, (fast, bad)
+
+
+def test_guard_raises_instead_of_returning_a_diverged_state():
+    s = _sa_step(fast=True)
+    try:
+        s.solve(iters=1500, tol=1e-9, anderson=8, cfl=50.0, monitor=_spoil(40, np.nan, every=True))
+    except FloatingPointError:
+        assert len(s.guard_events) == 6
+    else:
+        raise AssertionError("a run that keeps diverging must raise FloatingPointError")
+
+
+def test_guard_inert_when_it_does_not_fire():
+    a = _sa_step(fast=False)
+    a.solve(iters=1500, tol=1e-9, anderson=8, cfl=50.0)
+    b = _sa_step(fast=False, guard={})
+    b.solve(iters=1500, tol=1e-9, anderson=8, cfl=50.0)
+    assert not b.guard_events and len(a.history) == len(b.history)
+    assert np.array_equal(a.get_state(), b.get_state())
