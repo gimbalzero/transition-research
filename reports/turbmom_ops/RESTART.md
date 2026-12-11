@@ -61,11 +61,19 @@ geometries without retuning.
 | Session | Branch | Task |
 |---|---|---|
 | session_017M8mhtHmG9ACqrvhpR9Esv | research/turbmom-scorecard-sep | (launched 12:21 from fae08a2) reference models (SA, k-omega) on the separated rows in scorecard format: step level 2/3, hump, hill; the bar wires it in through extra_logs |
-| (launched 15:20 from the commit that adds these rows) | research/turbmom-d43-recovery-layer | D43, derivation only: the layer that grows from the floor after reattachment on the step (D42 section 8) and the untested shear-layer side of the ownership question; assumption tests on committed step and hump profiles; no solver on a proposed law |
-| (launched 15:20) | research/turbmom-d44-freeshear | D44, derivation only: starting from the converged Result 61 free-shear rows (4/11), which exact statement and which assumption fail for the round jet, the mixing layers and the wall-jet spreading; search R62-R97 first; no law test |
-| (launched 15:20) | research/turbmom-data-highre-wall | data: ZPG and APG boundary-layer profiles with shear stress at Re_tau above 1000 (D41's open need), lawful open sources only, cited and registered |
-| (launched 15:20) | research/turbmom-infra-curv-cgrid | infra: C-grid with far field for rans2d_curv and the NACA 4412 near maximum lift with SA, checked against the NASA TMR reference; measured separation target with its spread |
+| session_017M8mhtSxQcQD8ePmM9tCQR (launched 15:38 from 9300160) | research/turbmom-d43-recovery-layer | D43, derivation only: the layer that grows from the floor after reattachment on the step (D42 section 8) and the untested shear-layer side of the ownership question; assumption tests on committed step and hump profiles; no solver on a proposed law |
+| session_017M8mhswQen1TgrT5K1h9nP (15:38, 9300160) | research/turbmom-d44-freeshear | D44, derivation only: starting from the converged Result 61 free-shear rows (4/11), which exact statement and which assumption fail for the round jet, the mixing layers and the wall-jet spreading; search R62-R97 first; no law test |
+| session_017M8mhrL1PghSqKW8W58BpJ (15:38, 9300160) | research/turbmom-infra-curv-cgrid | infra: C-grid with far field for rans2d_curv and the NACA 4412 near maximum lift with SA, checked against the NASA TMR reference; measured separation target with its spread |
 | session_017M8mhtdTBqEdz6WcVQ77Z9 | research/turbmom-r61-walljet-grid | grid study merged and verified; follow-up running: validation/turbmom_r61_free_converged.py (11 free-shear rows at converged settings, scorecard format) for the bar's extra_logs |
+
+Merged 16:00 UTC, high-Re wall data (research/turbmom-data-highre-wall, 280badd; verified with the pinned packages;
+session archived): data/bl_zpg_sillero2013 (DNS, Re_tau 1307-1989), data/bl_zpg_les_eitelamor2014 (LES to 2479),
+data/bl_zpg_piv_knoop2025 (PIV with measured -uv, Re_tau 1039-3590 on delta99), data/apg_bl_dns_rkein2023 (APG DNS,
+beta 1.7-3.3, Re_tau 740-1257). Check log validation/turbmom_highre_wall_targets.log (diagnostics, no law): in ZPG
+above Re_tau 1300 the measured l/delta99 shows no Reynolds drift (0.074-0.080 at eta 0.3, 0.081-0.086 at 0.5,
+0.083-0.090 at 0.7; sources agree within about 3%, one PIV point 8% high), a1 0.27-0.28; in APG l/delta99 is
+0.062-0.073, 15-25% lower, with a1 0.25-0.29. Still missing: APG with -uv well above Re_tau 1500 (wanted: Pozuelo
+2022, Cuvier 2017 / Foucaut 2025, Marusic 2024, Gomit 2018; Eitel-Amor 2014 paper is closed access).
 
 CI BLOCKED, 12:55 UTC (owner action needed): GitHub Actions refuses to start jobs ("recent account payments have
 failed or your spending limit needs to be increased"; Billing & plans). Last green run on main: fb0cfea (05:59). The
