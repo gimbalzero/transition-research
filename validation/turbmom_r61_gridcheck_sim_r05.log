@@ -1,0 +1,11 @@
+Result 61 grid check, part 5: the round jet's Picard cycle at relax 0.05, two resolutions (reports/turbmom_ops/r61_gridcheck.md).
+band: round jet 0.086-0.102
+   g1: stop test met False; iterates 650
+      iterates 350-450: S min 0.085860 max 0.086466 mean 0.086138; inner-peak iterates 22/100
+      iterates 450-550: S min 0.085762 max 0.086142 mean 0.085948; inner-peak iterates 22/100
+      iterates 550-650: S min 0.085732 max 0.086048 mean 0.085892; inner-peak iterates 22/100
+   g2: stop test met False; iterates 650
+      iterates 350-450: S min 0.085870 max 0.086440 mean 0.086140; inner-peak iterates 22/100
+      iterates 450-550: S min 0.085765 max 0.086137 mean 0.085950; inner-peak iterates 22/100
+      iterates 550-650: S min 0.085733 max 0.086047 mean 0.085893; inner-peak iterates 23/100
+   mean of iterates 550-650, g1 / g2: 0.085892 / 0.085893 (+0.001%)
