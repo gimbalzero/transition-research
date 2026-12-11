@@ -396,7 +396,7 @@
       "p_basis": "x 600 failure is the local near-wall p+ deficit (a-priori = marched); downstream rows pass partly by inner/outer cancellation; DNS near-wall response grows with p+ (no saturation) with an upstream/downstream history split; R73/R81/R84/R86 single-lever negatives",
       "cost_hours": 10,
       "depends_on": [],
-      "status": "open",
+      "status": "running",
       "evidence": [
         "validation/turbmom_apg_x600_apriori.log",
         "validation/turbmom_apg_lplus_saturation.log",
