@@ -3949,6 +3949,198 @@ G4 and G5 on Y_W only. #58 strained (post hoc correlation), not shown to be the 
 unproven post hoc correlation of the term table): a next derivation could start from where ν_t sits inside the layer at
 fixed rate (the shape term), rather than from the front offset or β.
 
+## D45 (2026-12-11). Can any local similarity closure, an eddy viscosity or mixing length that is one fixed function of position and defect in units of U_s and y_½, give the plane far wake and a jet their measured spreading rates together? Status: IMPOSSIBILITY RESULT, revision 1 after judge DERIVATION report 1 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D45_derivation.md`; fixes 1-7 applied); second-opinion judge pending. Line `wildcard`, backlog I3. For every member of class C, ¼ < S_wake/S_jet < ½ and ¼ < S_wake/S_round < ½, for any constants; the rows need at least 0.545 and 0.588. No member of class C passes the plane wake with either jet. Nothing frozen; no law proposed.
+
+### 1. Question and literature
+
+Result 58 found numerically that no local shape law ν_t = Λ W √τ_R F(q̂) reaches the wake/plane-jet row (0.41–0.48
+against 0.55–1.05), "of the forms examined". This entry asks whether an argument covers a defined class, with no
+reference to the members tried ([goal.md](turbmom_ops/goal.md), impossibility results).
+
+Prior art (report `reports/turbmom_ops/prior_art_reports/wildcard_wake_jet_bound.md`, sources opened by the agent;
+quoted here as the report gives them):
+- The class bound itself was not found published (moderate confidence: Townsend, Tennekes & Lumley, Rodi, George
+  were not opened).
+- The uniform-ν_t member is published: Pope (2000) ch. 5, through Stern's lecture notes (SternPope7a, 7b): plane jet
+  S·R_T = 4 asinh²(1) = 3.107, plane wake S·R_T = 2 ln 2 = 1.386 with S = (U_c/U_s) dy_½/dx, ratio 0.446 (the
+  report's arithmetic), the same as E3 below.
+- Schlichting (1949, NACA TM-1218, ch. XIX): the mixing-length constant must differ between the wake (l/b = 0.207)
+  and the jet boundary (0.0682), "It is striking that here the ratio l/b is essentially smaller than for the wake."
+  No published pairing of the wake and the plane jet under one mixing-length constant was found; the check script
+  adds it (l = β y_½, a member of class C).
+- Measured wake rates by body shape, S = 0.075–0.103 (Wygnanski et al. 1986, as quoted by Pope), against S_jet ≈ 0.1:
+  measured ratios 0.75–1.03.
+- Fixed-constant transport models (outside class C) under-spread the far wake by about 30% while matching the jet
+  (Bardina, Huang & Coakley 1997).
+
+Context only (rests on D46, line `nonlocal`, not used in the proof): D46 reduces the far wake exactly to the
+temporal plane jet for any closure on the mean field (Galilean shift and x → −x), so passing the wake/plane-jet row
+needs S_temporal/S_spatial ≥ 0.55 (the row edge; 0.545 is the quotient of the band extremes, D46 §1). Read through
+D46, D45 bounds that ratio for class C, and θ (E2) is the factor by which the spatial jet's advection differs from the
+temporal jet's. The proof in §5 uses only E1 and E2.
+
+### 2. Governing equations
+
+Thin shear layer, high Reynolds number (molecular stress dropped), constant pressure, self-similar far field.
+τ = −⟨u′v′⟩. Scales: the velocity difference U_s(x) between the axis and the outer stream, and the half-width
+y_½(x). Profile f(ξ), ξ = y/y_½ (r/r_½ for the round jet), f(0) = 1, f(1) = ½; scaled stress g(ξ) = τ/U_s².
+
+- Plane jet in still fluid: U ∂U/∂x + V ∂U/∂y = ∂τ/∂y, continuity, U_s² y_½ constant.
+- Plane wake at small deficit, U = U_∞ − U_s f: U_∞ ∂U/∂x = ∂τ/∂y, U_s y_½ constant.
+- Round jet in still fluid: the axisymmetric form, U_s r_½ constant.
+
+These are the equations of `src/turbmom/sigma.py` (`similarity`). The spreading rates are those the scorecard rows
+score: S = dy_½/dx for the jets; S = (U_∞/U_s) dy_½/dx for the wake (also the normalisation of
+`data/plane_wake_moser1998/README.md`).
+
+### 3. Exact consequences (no closure)
+
+E1. The momentum equation integrated once from the axis (sigma.py: N f′ = −S w):
+
+| Flow | g(ξ) | rewritten |
+|---|---|---|
+| plane wake | S_w ξ f | S_w · ξ f |
+| plane jet | S_j F f / 2, F = ∫₀^ξ f | (S_j θ_p(ξ)/2) · ξ f, θ_p = F/ξ |
+| round jet | S_r G f / ξ, G = ∫₀^ξ f ξ′ dξ′ | (S_r θ_r(ξ)/2) · ξ f, θ_r = 2G/ξ² |
+
+E2. θ_p(ξ) is the mean of f over [0, ξ]; θ_r(ξ) is its area-weighted mean over the disc of radius ξ. For f strictly
+decreasing from 1 to ½ on [0, 1], ½ < θ(ξ) < 1 on 0 < ξ ≤ 1 (strictly, since f(ξ′) > f(ξ) ≥ ½ for ξ′ < ξ). So each
+jet obeys the wake's equation with the constant S_w replaced by the coefficient σ(ξ) = S θ(ξ)/2, which lies strictly
+between S/4 and S/2. The factor θ is the only difference between the jets and the wake in these equations: it is
+the advection of the jet's own momentum, absent in the small-deficit wake.
+
+E3. Uniform ν_t = N U_s y_½ has closed forms (sympy-checked): S_w = 2 ln 2 N, S_j = 4 artanh²(1/√2) N,
+S_r = 8(√2 − 1) N; ratios wake/plane jet 0.446, wake/round jet 0.418, round/plane jet 1.066.
+
+E4. Galilean invariance (R1): in the far wake U_∞ can be removed by a change of frame; a rule that obeys R1 cannot
+use it. A rule with no transported field and no functional of the profile has only U_s, y_½ and the local profile
+from which to build a stress (R3).
+
+### 4. The class (in place of closure assumptions: the result is about every member)
+
+**Class C.** Notation: f = |U − U_ext|/U_s ≥ 0 is the magnitude of the velocity excess or deficit (f = (U − 0)/U_s in
+the jets, f = (U_∞ − U)/U_s in the wake), and p = −f′ ≥ 0 its gradient toward the edge. The rule supplies one function
+T(ξ, q, p), defined for ξ ∈ [0, 1], q ∈ [½, 1], p ≥ 0, continuous, with T(ξ, q, 0) = 0, T strictly increasing in p and
+unbounded as p → ∞, such that in each of the three flows the magnitude of the scaled shear stress is
+
+    |τ|/U_s² = g(ξ) = T(ξ, f(ξ), −f′(ξ)),
+
+with the sign of τ following the mean gradient (down-gradient). Hypotheses:
+
+- H1, reflection invariance: T depends on the magnitude f of the excess, not on its sign, so a jet and a wake with
+  the same |U − U_ext| profile get the same stress magnitude. (A rule written in the signed defect, e.g.
+  N = exp(c (U − U_ext)/U_s), is not a member.)
+- H2, regularity: the inverse Φ(ξ, q, s) (T(ξ, q, Φ) = s) makes q ↦ Φ(ξ, q, c ξ q) Lipschitz on q ∈ [½, 1], uniformly
+  in ξ ∈ [0, 1], for each c > 0.
+- Constants inside T are arbitrary and the same in the three flows.
+
+Membership check: write the rule's stress magnitude in the variables |U − U_ext|/U_s, y/y_½ and the gradient's
+magnitude; it is a member if nothing else appears and H1-H2 hold.
+
+Members (sufficient conditions for H2): every eddy viscosity ν_t = U_s y_½ N(ξ, f) with N continuous, Lipschitz in
+f and bounded below by a positive constant on [0, 1] × [½, 1] (including at ξ = 0), for example uniform ν_t with
+b = y_½; every mixing length l = y_½ L(ξ, f) with L of the same kind (T = L² p²); powers T = N pᵐ, m > 0, with N of
+the same kind.
+
+Not members; the theorem says nothing about them (part of the statement):
+
+| Outside class C | Why | Where examined |
+|---|---|---|
+| a scale that is a functional of the profile (√τ_R, the stress-weighted width W, an edge width, a width at another velocity fraction, a stress fraction) | T then differs between the flows by a profile-dependent factor | Result 58, numerically |
+| a transported field (k, ω, a carried length or stress) | history | Results 53, 54, 62 |
+| a non-local kernel | | line `nonlocal` |
+| a rule that senses the jet's non-parallel motion (∂U/∂x, V, an entrainment velocity, the advection of momentum) | absent from the small-deficit wake | Result 61 is of this kind and passes both rows (D44) |
+| dependence on f″ or higher derivatives | the comparison argument needs a first-order problem | |
+| a shape with ν_t → 0 or l → 0 on the axis, or not Lipschitz in f | H2 fails at ξ = 0; the proof's Gronwall step needs it | |
+| the published classical forms with an edge width: Prandtl (1942) ν_t = κ U_s b and Schlichting's l = β b, b the layer's full width | b/y_½ differs between the flows, a profile functional (first row) | check script part 5: the edge-width mixing length gives 0.355 (wake/plane jet) and 0.280 (wake/round jet), further below ½ |
+| the scored row `S:wake_march` (`src/turbmom/scorecard.py:106`, the wake marched in physical coordinates, y_½ 15-30) | not a self-similar far field; the theorem covers the self-similar rows only | |
+| a molecular-viscosity term or a finite deficit in the wake | outside the far-field similarity form | |
+
+### 5. Derived result
+
+**Theorem.** For every member of class C whose three similarity problems have solutions,
+
+    ¼ < S_w/S_j < ½,   ¼ < S_w/S_r < ½.
+
+Proof. Since T is increasing in −f′ and the right sides of E1 are positive while f > 0, every solution is strictly
+decreasing, and E2 applies. The wake profile solves f′ = −Φ(ξ, f, S_w ξ f) with f(0) = 1; this problem has a unique
+solution (Φ locally Lipschitz in f). Fix the jet's solution f_j; by E1 it solves f_j′ = −Φ(ξ, f_j, σ(ξ) ξ f_j) with
+σ = S_j θ_p/2 ∈ (S_j/4, S_j/2) on (0, 1].
+
+Suppose S_w ≥ S_j/2. Then σ(ξ) < S_w on (0, 1]. Let d = f_j − f_w and let L be the Lipschitz constant of
+q ↦ Φ(ξ, q, S_w ξ q). Because Φ is strictly increasing in its last argument and ξ f_j > 0 on (0, 1],
+
+    d′ = −Φ(ξ, f_j, σ ξ f_j) + Φ(ξ, f_w, S_w ξ f_w) > −Φ(ξ, f_j, S_w ξ f_j) + Φ(ξ, f_w, S_w ξ f_w) ≥ −L |d|.
+
+(The inequality is strict on (0, 1] only; at the axis both stresses vanish, which is why a Gronwall step is used rather
+than a first-crossing argument.) d(0) = 0. If d < 0 somewhere in (0, 1], take a maximal interval (a, b] on which
+d < 0, with d(a) = 0; there d′ > L d, so (d e^{−Lξ})′ > 0 and d(b) e^{−Lb} > d(a) e^{−La} = 0, a contradiction.
+Hence d ≥ 0 on [0, 1]. Both profiles equal ½ at ξ = 1, so d has a minimum there and d′(1) ≤ 0. But at ξ = 1 the
+profiles share the value ½ and f_j′(1) = −Φ(1, ½, σ(1)/2) > −Φ(1, ½, S_w/2) = f_w′(1), so d′(1) > 0. Contradiction:
+S_w < S_j/2. If S_w ≤ S_j/4, then σ > S_w on (0, 1], the same steps with every inequality reversed give d ≤ 0 and
+d′(1) < 0, again a contradiction: S_w > S_j/4. The round jet is identical with θ_r. ∎
+
+The upper end ½ is not attained, and is numerically approached by top-hat-like profiles (θ → 1 wherever the profile
+falls; check script part 4 reaches 0.4989 at two tolerances). The lower end ¼ is a valid bound but is not claimed sharp: θ ≥ f, and θ is near 1
+wherever the profile is still falling near the axis, so the attainable infimum is larger (for m = 1 a heuristic
+estimate gives about 1/(4 ln 2) = 0.36; the random members reach 0.33–0.36). The rows use only the upper end. The same argument between the two jets gives only ½ < S_r/S_j < 2, which does
+not exclude the row 0.82–1.0.
+
+**Corollary (rows).** Plane jet 0.100–0.110, round jet 0.086–0.102, plane wake 0.060–0.105 (benchmark v3). A rule
+passing the wake and the plane jet has S_w/S_j ≥ 0.060/0.110 = 0.545; the wake and the round jet, S_w/S_r ≥ 0.588.
+Both exceed ½. **No member of class C passes the plane-wake row together with either jet row, for any constants.**
+The wake/plane-jet ratio row (0.55–1.05) is failed by every member outright.
+
+Calibrated constants: none. The statement uses the similarity equations and three measured bands.
+
+### 6. Prediction (what would prove the statement wrong)
+
+No law is proposed, so there is no blind number. The statement is falsified by:
+- an error in the proof: a converged member of class C outside (¼, ½) (check script part 3);
+- a revision of the measured bands below the bound: the margin is 0.545/0.5 = 9% for the plane jet and 18% for the
+  round jet. The wake's lower edge, 0.060, is the unforced DNS of Moser, Rogers and Ewing (Result 55); a measured
+  self-similar plane wake with S < 0.050 together with a plane jet at 0.100 would remove the plane-jet contradiction.
+- Uncertainty is not merged: prediction uncertainty none (theorem); measurement spread is the bands themselves
+  (initial-condition dependence is inside them); numerical error of the check script below 10⁻³ in a ratio.
+
+### 7. SEEN
+
+Results 55 (wake band), 56 (uniform-ν_t closed forms), 58 (numerical ratios 0.41–0.48), D44 (R61 passes the jet and
+the wake), the scorecard row definitions, `sigma.py`'s similarity equations, the wildcard sketch
+`reports/turbmom_ops/lines/wildcard/sketches/a1_class_bound.py` (300 members, screen-grade, all inside).
+
+### 8. Unresolved
+
+- Functional scales. For ν_t = c[f] U_s y_½ N(ξ, f) the same proof gives S_w/S_j ∈ (c_w/c_j)·(¼, ½): such a rule
+  needs c_w/c_j > 1.09 (plane jet) or > 1.18 (round jet) between the flows' shape functionals. Result 58's
+  √τ_R and W forms reached at most 0.48 (numerically). Which functionals can supply it is
+  open; a rule that does so carries the flow's shape into its scale, which is what Result 61's entrainment front
+  does.
+- Another width in place of y_½ (y at a fraction p of U_s): f(1) = p gives θ ∈ (p, 1) and the bound
+  (p/2, ½) for that width's spreading; the rows are defined on y_½ (p = ½).
+- The mixing layer and the wall jet have a different similarity structure and are not treated.
+- The margin rests on the wake's unforced DNS edge (9%).
+
+### 9. Check script
+
+`validation/turbmom_d45_class_bound.py` (+ `.log`; a few minutes, single thread): sympy closed forms for uniform ν_t;
+E2 on five test profiles; 60 random members of class C (seed 45) for the three flows at two tolerances; two
+families at two tolerances (the upper end, and the lower side); part 5, the edge-width mixing length (outside C). No solver is run on any benchmark row.
+Results (log): uniform-ν_t closed forms reproduced (0.44614 / 0.41835 / 1.06643); E2 holds on all five test profiles;
+60 random members (one-variable power and step laws, and exponentials of four Fourier terms in ξ, f, ξf and ξ − f: an error detector
+for the proof, not a sample spanning C), 0 solver failures, largest tolerance change of a ratio 1.1·10⁻⁵, **none outside the bounds**
+(wake/plane jet 0.364–0.487, wake/round jet 0.330–0.481, round/plane jet 1.014–1.142); named members: uniform ν_t
+0.446, constant mixing length l = β y_½ 0.443 (the y_½ version; the published edge-width form is in part 5),
+ν_t ∝ f 0.456; the top-hat family reaches 0.4989 (plane) and 0.4981 (round), at two tolerances, so the upper end is numerically approached; the lower-side
+family stops near 0.39. Part 5: Schlichting's edge-width mixing length at one β gives 0.355 (wake/plane jet) and 0.280 (wake/round jet); the
+wake's edge matches Schlichting's (1 − η^{3/2})² profile (b/y_½ 2.26739). The sketch of the line (300 members,
+screen-grade) agrees.
+
+### 10. After the test
+
+Pending judge DERIVATION. If it passes: a ledger row stating the class result, and backlog I3 marked done for the
+wake/jet pair.
+
 ## D46 (2026-12-11). The wake/plane-jet row as a temporal/spatial jet ratio: what any closure on the mean field must do to pass it. Status: OPEN, revision 1 after judge DERIVATION report 1 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D46_derivation.md`; fixes 1-9 applied). Draft by the `nonlocal` line lead, branch `line/nonlocal`. An exact reduction, not an impossibility result; item (iii) is open. Companion: D45 (wildcard line), a bound for local closures scaled on U_s and y_1/2.
 
 **1. Question and literature.** The benchmark's ratio row asks wake/plane jet = S_wake/S_jet in 0.55-1.05, with

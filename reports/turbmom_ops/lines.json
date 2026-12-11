@@ -100,8 +100,14 @@
       "constants": null,
       "switches": null,
       "entry_exam": "not attempted",
-      "attempts": [],
-      "note": "Charter: lines/wildcard/CHARTER.md. The foundation is chosen in the first session and recorded here."
+      "attempts": [
+        {
+          "id": "D45",
+          "verdict": "open",
+          "judged": true
+        }
+      ],
+      "note": "Charter: lines/wildcard/CHARTER.md. Attempt 1 (D45) is a judged bound on a class of rules, not a rule; second opinion pending. Audition 2 (transport foundation) owes the entry exam."
     }
   ]
 }

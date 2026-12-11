@@ -28,3 +28,31 @@ NOT CHECKED: whether the solutions in item 2 exist; the scout's corollary on vel
 
 Files: /tmp/claude-0/s/755704392552/scratchpad/wt_d47/reports/turbmom_derivations.md (D47 at 4058-4135), /tmp/claude-0/s/755704392552/scratchpad/wt_d47/validation/turbmom_d47_scale_source.py and its .log.
 ```
+
+## Report 2 (2026-12-11, revision 1 at 23e3246)
+
+```
+JUDGE REPORT  mode=DERIVATION  item=D47  commit=23e3246 (revision 1)
+VERDICT: SOUND WITH LIMITS
+The narrowed statement holds only if the turbulent stress equals u_τ² exactly, with the molecular stress dropped. L2 assumes this without saying so, and once the term is restored a closure inside 𝒦₀ fixes κ.
+
+FINDINGS (most serious first)
+1. Unstated hypothesis in L2, with a counterexample inside 𝒦₀ (derivations.md:4065-4066 vs :4076; A1 :4087). Item 2 states the governing equation as ν dU/dy + τ_t = u_τ². L2 then writes "q² m(Π) = u_τ²" and so drops νS. L1's Π = q/u_τ uses the same step (τ = u_τ²). A1 makes only the closure ν-free, not the momentum balance. I kept νS (plus units) and took a 𝒦₀ closure: m = 1, g = Π², h = 1, so A2 holds and m(Π*) = g(Π*) at Π* = 1. Momentum then gives S = 1 − Π². With Π = 1 − p, energy reduces at leading order to (ln S)″ = 2S². Its first integral is (ln S)′² = 2S² + C. Only C = 0 gives an algebraic S, namely S = 1/(√2 (y⁺+y₀)). That is a log layer with κ = √2 fixed. In general κ² = (G′−F′)/H at Π*, where F = Π²m, G = Π²g, H = Π³h. Here q⁺ tends to a constant (p ~ 1/y⁺), so the "intensity drift" cost in 5.5 does not apply. Done by hand algebra; no script run for it. Reading A (τ_t ≡ u_τ², the inviscid overlap) gives the theorem. Reading B (item 2 as written) gives a determinate κ. The entry must state reading A as a hypothesis. This is the counterexample you asked me to look for; report 1 also missed it.
+2. Leftover overclaims in the script (validation/turbmom_d47_scale_source.py docstring and comments). L2 is still described as "the most general closure built from those quantities". L4 still says "showing the source supplies the missing scale", and a code comment still says "several intensities add only more ratios Pi_j". These contradict the entry's narrowing (report 1 findings 4 and 6).
+3. Item 5.5 (:4098-4100) reads "can make κ determinate, at the cost that q⁺ then depends on y⁺". That cost is shown only for the power-law construction. 8(b) correctly says it is not general, but 5.5 reads as general, and finding 1 is a case without drift.
+4. Citation: "von Kármán's length" (:4095) still has no entry in papers.md (I grepped: no match).
+
+Report 1 items: 1 resolved (recorded as escape 5 and in 8(b); falsifier now restricted to 𝒦₀). 2 resolved (item 5 headed "Conjecture (not shown)", "neither proved exhaustive nor disjoint"). 3 resolved: 𝒦₀ now excludes gradients of τ and q and fixes the transport form, so membership is decidable. Small gap: "production" is not defined; L2 takes it to be ν_t S², and any S-homogeneous form gives the same result. 4 resolved in the entry (5.7, 8(c)) but not in the script (finding 2). 5 resolved: a grep finds no "1.10", "1.12", "1.6", "3.3", "max/min" or "spread" in D47, the S3/S5 results are gone, and §7 says "not used". 6 resolved in the entry (:4107). 7 is partly open (finding 4). Heading, status line and statement match the narrowed claim apart from finding 1.
+
+(d) Check V is labelled honestly: "momentum step only" and "energy step ... not re-checked". q² ∝ (Sν)^{p/(p−1)} agrees with report 1's β. Its symbol p is declared positive, so p < 0 is not covered and p = 1 is singular. Minor.
+
+WHAT IT MAY CLAIM: in a parallel layer where the turbulent stress equals u_τ² (molecular stress neglected), a steady 𝒦₀ closure leaves κ undetermined. Under A2, either no equilibrium exists or every S(y) solves the equations.
+
+WHAT IT MAY NOT CLAIM: the result with the governing equation of item 2 as written (with ν dU/dy); that a determinate κ requires the closure itself to depend on ν, or requires intensity drift; anything about multi-intensity closures, the exhaustiveness of item 5, or source 2's energy equation.
+
+NOT CHECKED: numerical integration of finding 1's ODE (hand asymptotics only; I ran no new script, per my brief); report 1's energy step for the viscous escape; prior-art novelty; files outside D47, the script, the log and papers.md. Ran: `tools/verify_logs.py --jobs 2 validation/turbmom_d47_scale_source.py` at 23e3246: OK.
+
+Files: /tmp/claude-0/s/755704392552/scratchpad/wt_d47/reports/turbmom_derivations.md (D47 at 4058-4126), /tmp/claude-0/s/755704392552/scratchpad/wt_d47/validation/turbmom_d47_scale_source.py, /home/user/transition-research/reports/turbmom_ops/judge/D47_derivation.md
+```
+
+Parent note: finding 4 is out of date. von Kármán (1930) was registered in the paper register on main at a49983d, after the judged commit was cut.
