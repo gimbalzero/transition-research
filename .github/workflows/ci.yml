@@ -131,7 +131,11 @@ jobs:
     needs: plan
     if: needs.plan.outputs.skip != 'true' && needs.plan.outputs.logs == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]        # every changed log is replayed; four runners share them so slow ones fit
     steps:
       - uses: actions/checkout@v4
         with:
@@ -143,7 +147,7 @@ jobs:
           cache-dependency-path: requirements-turbmom.txt
       - run: python -m pip install -r requirements-turbmom.txt
       - name: Re-run changed validation scripts
-        run: python tools/verify_logs.py --changed "${{ needs.plan.outputs.base }}" --timeout 7200 --jobs 2
+        run: python tools/verify_logs.py --changed "${{ needs.plan.outputs.base }}" --shard "${{ matrix.shard }}/4" --timeout 12000 --jobs 2
 
   gate:
     # the single check to require: green only if every job that ran passed (skipped jobs are fine)

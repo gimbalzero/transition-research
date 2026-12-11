@@ -9,6 +9,12 @@ A script's output is its stdout, or the .log file itself if the script rewrites 
 run time are ignored, caches are bypassed (UNIFY_FRESH=1) and BLAS runs single-threaded; numbers are compared with a tolerance (relative 1e-2 or absolute 0.1), so iterative
 solvers that stop at a cap are not reported as failures for last-digit changes. Files the scripts rewrite
 are restored afterwards. Exit status 1 if any script fails or differs beyond the tolerance.
+
+Solver-path numbers are not results and are not compared: an iteration count or a final stop-test residual depends
+on the processor and the BLAS build (the same converged answer is reached in 383 or 442 iterations). A number is
+treated as such only when it is labelled so in the log: it follows the word `iters`, `dvel` or `dturb` directly, or
+it sits right-aligned under one of those words in the nearest table header above it. The line's layout must still
+match, and every other number on the line is compared as usual.
 """
 import argparse
 import os
@@ -27,14 +33,37 @@ def norm(text):
     return [l.rstrip() for l in text.splitlines() if l.strip() and not SKIP.search(l)]
 
 
-def same_line(a, b):
+PATH_WORD = re.compile(r"\b(iters|dvel|dturb)\b")
+PATH_LABEL = re.compile(r"\b(?:iters|dvel|dturb)\s+$")
+
+
+def path_ends(header):
+    """End columns of the solver-path words in a table header line (numbers are right-aligned under them)."""
+    return {m.end() for m in PATH_WORD.finditer(header)}
+
+
+def same_line(a, b, ends=frozenset()):
+    """True when the two lines agree. `ends`: end columns of solver-path header words above line `a` (the reference)."""
     if NUM.sub("#", a) != NUM.sub("#", b):
         return False
-    for x, y in zip(NUM.findall(a), NUM.findall(b)):
-        fx, fy = float(x), float(y)
+    for ma, mb in zip(NUM.finditer(a), NUM.finditer(b)):
+        if ma.end() in ends or PATH_LABEL.search(a[:ma.start()]):
+            continue                     # iteration count or stop-test residual: not a result
+        fx, fy = float(ma.group()), float(mb.group())
         if abs(fx - fy) > max(ATOL, RTOL * max(abs(fx), abs(fy))):
             return False
     return True
+
+
+def differing(a, b):
+    """Pairs of lines that differ, tracking the nearest table header with solver-path columns in the reference."""
+    bad, ends = [], frozenset()
+    for x, y in zip(a, b):
+        if PATH_WORD.search(x) and not any(NUM.fullmatch(t) for t in x.split()):
+            ends = frozenset(path_ends(x))      # a header line: column names, no free-standing number
+        if not same_line(x, y, ends):
+            bad.append((x, y))
+    return bad
 
 
 def changed_scripts(base):
@@ -86,7 +115,7 @@ def verify(script, timeout):
         print(f"FAIL {script}: exit {r.returncode}\n{r.stderr[-2000:]}")
         return False
     a, b = norm(ref), norm(new)
-    bad = [(x, y) for x, y in zip(a, b) if not same_line(x, y)]
+    bad = differing(a, b)
     if len(a) != len(b) or bad:
         print(f"DIFF {script}: {len(a)} vs {len(b)} lines, {len(bad)} differ beyond tolerance")
         for x, y in bad[:10]:

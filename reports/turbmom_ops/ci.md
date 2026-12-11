@@ -30,7 +30,7 @@ daily, on main). The old `tests.yml` is removed.
 | integrity | not skipped | `tools/check_repo.py`: hard rules, derived files current (README progress block, blame.md), agent parity; byte-compile |
 | tests-turbmom | turbmom side changed | pytest without the hyptran test files, pinned env |
 | tests-hyptran | hyptran side changed, or data/environment/CI changed | the hyptran test files |
-| verify-logs | a `validation/turbmom*` file changed | `verify_logs.py --changed BASE` |
+| verify-logs | a `validation/turbmom*` file changed | `verify_logs.py --changed BASE --shard I/4` on four runners (every changed log is replayed; the split only makes slow logs fit the job limit). Per-script limit 12000 s |
 | gate | always | **the one check to read**: red if any job failed or was cancelled; skipped jobs are fine |
 
 - **Skip.** A push to a non-main branch whose commit is already on main runs nothing (the main run covers it).
@@ -85,3 +85,17 @@ Each heartbeat:
    `gh api "repos/gimbalzero/transition-research/actions/workflows/ci.yml/runs?branch=main&per_page=1"`.
 2. Checks for an open `ci-nightly` issue.
 3. If either is red, fixes it first.
+
+## Solver-path numbers (2026-12-11)
+
+The push gate went red at 5805694 for three reasons, none a changed result:
+
+- `turbmom_rans2d_flatplate` and `turbmom_rans2d_backstep` reached the same converged values on the runner in a
+  different number of iterations (391 against 444; 1081 against 1199), and the logs print the count and the final
+  stop-test residual. `verify_logs.py` now leaves out a number only when the log labels it as solver path: it
+  follows the word `iters`, `dvel` or `dturb`, or sits right-aligned under one of them in the table header above.
+  Every other number on those lines is still compared (tests/test_verify_logs.py).
+- `turbmom_rans2d_flatplate_273` exceeded the 7200 s per-script limit on the runner. The limit is 12000 s and the
+  replay is split over four runners.
+- The parent's container had numpy 2.5.5, not the pinned 2.5.3 (see verification.md). The runner installs the pin.
+

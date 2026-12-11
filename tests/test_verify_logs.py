@@ -1,0 +1,39 @@
+"""verify_logs compares results, not solver-path numbers (iteration counts, stop-test residuals)."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import verify_logs as V  # noqa: E402
+
+HEAD = "  grid (cells)  iters  C_f(0.97) err vs inc       C_D err vs CFL3D nut/nu max final dvel final dturb"
+A = "        136x96    444   0.002719    -0.0037  0.002835      -0.0088      382.0    7.4e-12     9.6e-10"
+B = "        136x96    391   0.002719    -0.0037  0.002835      -0.0088      382.0    5.0e-12     9.2e-10"
+
+
+def test_iteration_count_under_header_is_not_compared():
+    assert not V.same_line(A, B)                       # without the header the count is an ordinary number
+    assert V.differing([HEAD, A], [HEAD, B]) == []
+
+
+def test_results_on_the_same_line_are_still_compared():
+    C = B.replace("382.0", "482.0")
+    assert V.differing([HEAD, A], [HEAD, C]) == [(A, C)]
+
+
+def test_labelled_inline_numbers():
+    a = "cells 212x112  iters 1199  x_r/H 6.19290  final dvel 9.3e-09  dturb 8.8e-09"
+    b = "cells 212x112  iters 1081  x_r/H 6.19290  final dvel 1.0e-08  dturb 8.8e-09"
+    assert V.same_line(a, b)
+    assert not V.same_line(a, b.replace("6.19290", "6.89290"))
+
+
+def test_header_must_match_too():
+    assert V.differing([HEAD, A], [HEAD.replace("iters", "steps"), B]) != []
+
+
+def test_backstep_table_from_ci():
+    head = "TMR level    cells iters   x_r/H vs CFL3D   C_f(-4) vs CFL3D U_c(-4) C_f/U_c^2 vs CFL3D   min C_f final dvel    dturb"
+    a = "        3  212x112  1199   6.193  +0.0209  0.003336  +0.1201  1.0561  0.002991  +0.0043 -0.001834    9.3e-09  8.8e-09"
+    b = "        3  212x112  1081   6.193  +0.0209  0.003336  +0.1201  1.0561  0.002991  +0.0043 -0.001834    1.0e-08  8.8e-09"
+    assert V.differing([head, a], [head, b]) == []
+    assert V.differing([head, a], [head, b.replace("6.193", "6.393")]) != []
