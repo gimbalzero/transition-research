@@ -8,7 +8,7 @@ this file are screen-grade and are never quoted as results.
 - Lane: sketch (entry exam not attempted).
 - Lead session: launched 2026-12-11.
 - Prior art read: `prior_art.md`, `prior_art_reports/stability.md` (leads only; no source relied on yet).
-- S1, S2, S3 closed (see log). The round-jet statement is screen-grade and stays out of the ledger unless it goes
+- S1-S4 closed (see log); recommendation to the coordinator below. The round-jet statement is screen-grade and stays out of the ledger unless it goes
   through a derivation and the judge (coordinator, 2026-12-11). Next: wait for the prior-art check on anisotropic/two-point wave operators and on
   jet transient growth; then decide between open items (a) and (b) below, or recommend a change of foundation.
 
@@ -38,6 +38,13 @@ jet more than the round jet. One constant c. Expected penalty ratio plane/round 
 wake, erf layer) under nu_wave(k), for c in {0.1, 0.2, 0.5, 1, 2}; margins m = R_T(band)/Re_c.
 - **Alive** if for some c the four margin intervals overlap within a factor 1.5.
 - **Dead** otherwise.
+
+**Outcome (screen-grade; `sketches/s4_two_point.py`, `.log`): DEAD.** A pure power-law operator only rescales: every
+Re_c goes as c^(4/3), so the margin ratios do not depend on c (c = 0.1, 0.2, 0.5 give the same spread to 3 digits).
+At c = 0.5: margins plane jet 5.7-6.3, round jet 1.3-1.5, wake 2.8-4.9, mixing layer 1.5-2.7 (now finite, unlike
+S1). Worst-case spread 3.8 against 1.5 allowed. The two-point operator narrows S1's spread (5 for the jets, infinite
+with the mixing layer) but the plane jet stays about 4x more supercritical than the round jet. Drop. Remaining
+freedom would be an operator tuned to separate plane from round waves, which is a patch, not a principle.
 
 ### S3 (2026-12-11, declared before running; time box 2 h)
 
@@ -74,7 +81,19 @@ as in S1 and S2. So, as declared beforehand, the only working regime is a shear-
 content, two constants tuned on three flows. Keep: nothing for this charter. A short-horizon (rapid-distortion) gain
 as a spreading-rate rule is outside the charter; noted for the coordinator, not pursued here.
 
-### Where the line stands after S1-S3 (2026-12-11)
+### Recommendation after S1-S4 (2026-12-11)
+
+Free shear: four readings of marginality (scalar viscous modal; inviscid net amplification; finite-horizon transient
+gain; two-point viscous modal) all mis-order the round and plane jets; only the short-horizon limit, where stability
+plays no role, orders them right. Open item (a) is spent in its principled form. Open item (b), the wall entry exam
+by Malkus-type marginality plus maximum transport, needs an operator under which measured channel profiles are near
+marginal; the published record (molecular: factor 25; scalar eddy viscosity: stable) and S1-S4 give no candidate.
+Recommendation: bench the line (zero judged attempts, so nothing for the ledger beyond the screen-grade note) or
+rewrite the charter in kind. A charter rewrite I can defend: "the spreading is set by the shear time of the mean
+profile" (S3's short-horizon limit, round/plane and wake/jet both about 0.85 independent of the threshold), but that
+is a different foundation and belongs in the backlog as its own charter, with a prior-art check first.
+
+### Where the line stood after S1-S3 (2026-12-11)
 
 - Free shear: three ways of reading "marginal" off the linear dynamics of the time-mean self-similar profile fail L5
   for one reason: the round jet's mean profile is linearly weak compared with the plane jet's, yet they spread
