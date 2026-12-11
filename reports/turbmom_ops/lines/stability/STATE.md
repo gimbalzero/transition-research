@@ -8,7 +8,8 @@ this file are screen-grade and are never quoted as results.
 - Lane: sketch (entry exam not attempted).
 - Lead session: launched 2026-12-11.
 - Prior art read: `prior_art.md`, `prior_art_reports/stability.md` (leads only; no source relied on yet).
-- Next: sketches S2, S3 below (S1 closed).
+- S1, S2, S3 closed (see log). Next: wait for the prior-art check on anisotropic/two-point wave operators and on
+  jet transient growth; then decide between open items (a) and (b) below, or recommend a change of foundation.
 
 ## Log
 
@@ -35,6 +36,29 @@ against N = 110). S grid 0.02-0.6, c in {0.25, 0.5, 1, 2, 4}, G* in {2, 3, 5, 10
   short horizons where every gain is set by the peak shear alone; if so, the "stability" content is nil and that is
   what is reported (a short-horizon gain is a shear-time rule, which the line must say plainly).
 
+**Outcome (screen-grade; `sketches/s3_transient_gain.py`, `.log`; N = 110 partial log covers the plane and round
+jets, gains within 1-2% of N = 80; the N = 110 run was cut by a worker restart before the wake): PASSES THE LETTER AT
+ONE CORNER POINT ONLY, DROPPED.** Of 30 (c, G*) pairs, only c = 0.25, G* = 2 puts all three in band (plane jet
+0.105, round jet 0.086 on the band's lower edge, wake 0.089). The neighbouring G* = 3 already fails (all three near
+0.06-0.07). That point is the shortest horizon and smallest threshold on the grid: T = 0.25/S, about 2.5 half-width
+times, where G = 2 is the first shear-driven growth and depends on the profile's peak shear, not on its stability.
+The trend confirms it: as the horizon shortens, round/plane rises (0.41 at c = 4 to 0.82-0.86 at c = 0.25) and
+wake/jet tends to 0.85; as the horizon lengthens, the plane jet's modal growth takes over and round/plane falls,
+as in S1 and S2. So, as declared beforehand, the only working regime is a shear-time rule with no stability
+content, two constants tuned on three flows. Keep: nothing for this charter. A short-horizon (rapid-distortion) gain
+as a spreading-rate rule is outside the charter; noted for the coordinator, not pursued here.
+
+### Where the line stands after S1-S3 (2026-12-11)
+
+- Free shear: three ways of reading "marginal" off the linear dynamics of the time-mean self-similar profile fail L5
+  for one reason: the round jet's mean profile is linearly weak compared with the plane jet's, yet they spread
+  alike. Only when the horizon is so short that stability plays no role do the ratios come out right.
+- Wall flows: the published negatives (molecular and scalar eddy-viscosity operators) stand; nothing tried here.
+- These are sketch negatives, not judged negatives; the turnover count is unchanged (0 judged).
+- Open, in decreasing order of promise for this charter: (a) an anisotropic or two-point operator on the wave,
+  which would have to change the round/plane ordering by an order of magnitude (a hard test I can set cheaply:
+  what operator change is needed for S2's round/plane ratio to reach 0.78?); (b) the entry exam with a
+  marginality-plus-maximum-transport statement (Malkus) under such an operator. Prior-art check on (a) requested.
 ### S2 (2026-12-11, declared before running; time box 2 h)
 
 **Idea (marginality for a spreading flow).** A parallel eigenvalue is the wrong measure in a flow that spreads: a
