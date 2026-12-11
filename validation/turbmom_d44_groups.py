@@ -132,9 +132,10 @@ if __name__ == "__main__":
         Pi = lam / (cs * B * np.sqrt(S))
         dPi = float(np.log(Pi[j1] / Pi[j0]) / np.log(cs[j1] / cs[j0]))
         side = "one-sided" if j0 == i else "centred"
-        E3[k] = dict(g=g, inferred=g / (2 + g), direct=phi2, dlnPi=dPi)
+        gtop = float(np.log(S[-1] / S[-2]) / np.log(cs[-1] / cs[-2]))
+        E3[k] = dict(g=g, inferred=g / (2 + g), direct=phi2, dlnPi=dPi, g_top=gtop)
         print(f"   {k:10s} g {g:5.2f} ({side}, c {cs[j0]:.2f}-{cs[j1]:.2f})  inferred phi/2 {g / (2 + g):.2f}  "
-              f"direct phi/2 {phi2:.3f}  d ln Pi/d ln beta {dPi:+.3f}")
+              f"direct phi/2 {phi2:.3f}  d ln Pi/d ln beta {dPi:+.3f}  top of scan (c {cs[-2]:.2f}-{cs[-1]:.2f}) g {gtop:.3f}")
 
     print("\n== R61's own internals at c = 1 (primary grid)")
     print("   row         lambda_E/W  v_E/u_m  v_E/U_s  u_m/U_s  W/y_1/2  Y_W      Y_h      (ML: low front lambda/W, v_E/u_m)")

@@ -3741,8 +3741,9 @@ At the fixed point Y = β Π √Φ(Y), so, holding Π,
 
     d ln S / d ln β = φ / (1 − φ/2).
 
-The loop gain is φ/2. As φ → 2 the sensitivity diverges, and for φ > 2 no finite self-consistent front exists
-(runaway). So R61's free-shear rates are the fixed points of a feedback whose gain is a property of each row's
+The loop gain is φ/2. As φ → 2 the sensitivity diverges (exact, at fixed Π). Not exact: what happens for φ > 2. A
+local φ > 2 at a fixed point makes that fixed point unstable under the iteration; it does not by itself show that no
+finite front exists, and nothing committed supports a runaway. So R61's free-shear rates are the fixed points of a feedback whose gain is a property of each row's
 shape. At fixed Π a sensitivity g = d ln S/d ln β implies φ/2 = g/(2 + g). Π varies with the shape, so on the
 oracle this is an inference, not a measurement; the groups script prints the direct φ/2 and the Π drift (section 6b).
 E3 is exact only for the similarity rows; the wall jet has no exact similarity (E1).
@@ -3803,7 +3804,7 @@ Wall jet: outer 1801/3601 differ by 0.6–2.3% in S, 1.5% in the c-bound. The ML
 
 **T1 (#55): FAIL.** The c = β/β_R61 that puts each row in its band:
 
-| Row | S at c = 1 | c-interval (primary) | other grids | g = d ln S/d ln β at c = 1 | loop gain φ/2 |
+| Row | S at c = 1 | c-interval (primary) | other grids | g = d ln S/d ln β at c = 1 | loop gain φ/2, inferred as g/(2 + g) at fixed Π |
 |---|---|---|---|---|---|
 | plane jet (passes) | 0.1052 | [0.956, 1.039] | g2 within 0.1% | 1.15 | 0.37 |
 | plane wake (passes) | 0.0663 | [0.943, 1.236] | g2 within 0.1% | 1.80 | 0.47 |
@@ -3944,5 +3945,6 @@ checks the E3 identity; the groups script prints g, the inferred and the direct 
 ### 10. After the tests (feedback)
 
 Ledger rows 55–58 added. #55 broken (T1, every grid). #57 broken for the four forms tested (T3). #56: FAIL robust for
-G4 and G5 on Y_W only. #58 strained (post hoc correlation), not shown to be the cause and not tested as a law. The next derivation, if any, should start from where ν_t sits
-inside the layer at fixed rate (the shape term), not from the front offset or β.
+G4 and G5 on Y_W only. #58 strained (post hoc correlation), not shown to be the cause and not tested as a law. Recommendation, not a result (it rests on the
+unproven post hoc correlation of the term table): a next derivation could start from where ν_t sits inside the layer at
+fixed rate (the shape term), rather than from the front offset or β.
