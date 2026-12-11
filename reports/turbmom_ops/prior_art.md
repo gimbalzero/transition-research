@@ -20,4 +20,24 @@ Each of these was found here as a judged negative. Whether it is textbook, and u
 
 ## Entries
 
-(none yet)
+### Line `stability` (2026-12-11) — [full report](prior_art_reports/stability.md)
+
+- Published, separately for wall flows (Malkus 1956) and free shear flows (Lessen 1974-1978). No source found applies
+  one marginality condition across both.
+- Known negative: measured channel profiles are far from marginal under the molecular operator (Reynolds & Tiederman
+  1967, factor 25 in Reynolds number) and are stable under scalar eddy-viscosity operators (del Álamo & Jiménez 2006,
+  Kashyap et al. 2024). **The charter's first channel sketch is therefore already answered for those two operators.**
+- Open: anisotropic or two-point operators, a transient-growth threshold (Markeviciute & Kerswell 2024), and whether
+  Lessen predicts the spreading rates or takes them from measurement (full text not read).
+
+### Line `nonlocal` (2026-12-11) — [full report](prior_art_reports/nonlocal.md)
+
+- Published. The exact kernel form is Kraichnan (1987) and Hamba (2004, 2005). The closest match to the charter is
+  Villermaux (2025): one non-local closure for jets, mixing layers, wake and wall flows, but with integration bounds
+  and the constant chosen per flow and no spreading rate predicted.
+- Measured kernels exist only for the channel at Re_τ 180 (Park & Mani; Liu et al.; Hamba 2025).
+- Untried, as far as a few hours of search shows: one kernel and one constant set on the plane-jet/round-jet pair or
+  the wake-to-jet ratio; any non-local model on adverse pressure gradient or recovery after reattachment; a
+  flow-derived width that passes the channel exam without wall distance.
+
+Both reports are leads, read mostly from abstracts. A lead must read the full text before citing a claim.
