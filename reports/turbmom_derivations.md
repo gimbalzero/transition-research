@@ -1638,3 +1638,12 @@ active dissipation length imposed in cpflow (D7 closure otherwise unchanged): Co
    the stress, i.e. to the stress gradient: a cap ∝ τ/|dτ/dy| is infinite in Couette, equals h(1 − y/h) in the
    channel, and is finite in the boundary layer. Not yet checked against the measured caps (D33–D35); next
    data-only screen, criterion to be fixed before computing.
+
+**D36 screen, fixed before computing** (`validation/turbmom_d36_stress_gradient_cap.py`, not yet written): model
+1/Λ_a² = 1/(2.86 y)² + 1/(c · τ/|dτ/dy|)² with Λ_a the measured active length (D35, F = 2) and τ, dτ/dy from each
+DNS profile. c is set from ONE case only (Lee–Moser channel Re_τ 1000, mean over y/ℓ 0.3–0.7 of the c that
+reproduces Λ_a pointwise), then held fixed. PASS requires all: (1) pipe (Re_τ ≥ 1000) and boundary layer
+(Re_τ ≥ 1000) predicted Λ_a within ±10% at every y/ℓ in 0.3–0.7; (2) Lee–Moser 5200 within ±10% at the same
+heights; (3) Couette (Re_τ 509, 989) predicted Λ_a within ±15% at y/h 0.3–0.7 (there τ/|dτ/dy| is infinite, so the
+prediction is 2.86 y; this tests whether the log-layer length alone is right in Couette, which D34 suggests it is
+not: Λ/y ≈ 4–4.5). If (3) fails, the cap form may still hold for (1)–(2); reported separately.
