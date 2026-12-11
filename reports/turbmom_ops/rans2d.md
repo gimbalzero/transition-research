@@ -59,6 +59,7 @@ Every row: two (or three) grids; "change" is the change between the two finest g
 | 3a | same | C_D (reference length 2) | 0.002860 (CFL3D, M 0.2, 545x385) | 0.002835 (137x97) | 0.002855 (273x193) | -0.18% | +0.7% (69x49 -> 137x97: +1.0%) | PASS (compressible reference; no incompressible C_D published) |
 | 3b | TMR backward step, SA | reattachment x_r/H | 6.066 (CFL3D C_f file, second-finest grid; TMR page: "near 6.1") | 6.304 (TMR level 4) | 6.193 (TMR level 3) | +2.1% | -1.8% | PASS at 2% between grids; 2.1% above CFL3D |
 | 3b | same | upstream C_f(x/H = -4) / U_c^2 | 0.002978 (CFL3D) | 0.003089 | 0.002991 | +0.4% | -3.2% | grid change > 2% |
+| 3b | same, TMR level 2 (fast path) | x_r/H; C_f(-4)/U_c^2 | 6.066; 0.002978 | 6.193; 0.002991 (level 3) | 6.111; 0.002975 (level 2) | +0.7%; -0.1% | -1.3%; -0.5% | PASS at 2% between grids; x_r not yet asymptotic (order 0.44) |
 
 Level 2 (424x224 cells after trimming, one level below TMR's reference grid) was out of reach with the
 default solver (5.1 s per outer iteration). It now runs with the fast path; see "Fast linear solver" below
@@ -169,8 +170,8 @@ somewhat lower; seconds unless noted):
 | TMR level (cells) | default, CFL 50 (published) | default, CFL 200 | fast, CFL 50 | fast, CFL 200 |
 |---|---|---|---|---|
 | 4 (106x56) | 442 it, 42 | 253 it, 24 | 422 it, 16 | 293 it, 13 |
-| 3 (212x112) | 1199 it, 820 | not run (about 250 it x 0.7 s) | 1021 it, 249 | 343 it, 93 |
-| 2 (424x224) | 5.1 s/it; not run (est. 2-3.5 h) | not run (est. 1200-1500 it x 5.1 s = 1.7-2 h) | eta 1e-2: limit cycle, dvel 2-4e-2 after 1800 it (stopped) | 1155 it, 1185 (eta 1e-2: 1480 it, 1438) |
+| 3 (212x112) | 1199 it, 820 | not run | 1021 it, 249 | 343 it, 93 |
+| 2 (424x224) | 5.1 s/it; not run (est. 2-3.5 h) | not run (est. 1200-1500 it x 5.1 s = 1.7-2 h) | eta 1e-2: limit cycle, dvel 2-4e-2 after 1800 it (stopped) | 1155 it, 1185-1242 (three runs, identical values; eta 1e-2: 1480 it, 1438) |
 | 1 (848x448) | - | - | - | not reached (> 12 s/it, 5.9 GB) |
 
 Per outer iteration on level 2: default 5.1 s (2.4 s per coupled SuperLU solve); fast about 1.0 s
@@ -192,7 +193,21 @@ outer tolerance is 1e-8 on the relative change per iteration, so differences of 
 
 **Three grids** (`validation/turbmom_rans2d_backstep_l2.log`; levels 4, 3, 2, fast path, CFL 200):
 
-L2TABLE
+| level | cells | it | x_r/H | vs CFL3D 6.066 | C_f(-4)/U_c^2 | vs CFL3D 0.002978 | min C_f |
+|---|---|---|---|---|---|---|---|
+| 4 | 106x56 | 293 | 6.3043 | +3.9% | 0.003089 | +3.7% | -0.0017943 |
+| 3 | 212x112 | 343 | 6.1929 | +2.1% | 0.002991 | +0.4% | -0.0018337 |
+| 2 | 424x224 | 1155 | 6.1107 | +0.7% | 0.002975 | -0.1% | -0.0018523 |
+
+Changes between levels 3 and 2: x_r -1.33%, C_f(-4)/U_c^2 -0.52%, min C_f +1.0%. Every step number now passes
+the project's two-resolution rule (< 2%); the upstream C_f, which failed it between levels 4 and 3 (3.2%), passes
+between 3 and 2. The x_r sequence is not in the asymptotic range: the observed order is 0.44 (changes -0.111,
+-0.082), so the Richardson value 5.880 (-3.1% from CFL3D) and the fine-grid GCI of 4.7% are not reliable error
+bars. Read the level-2 value as "within 0.7% of CFL3D's second-finest-grid value, still moving about 1% per
+level". min C_f converges at observed order 1.09 (extrapolated -0.001869, GCI 1.1%). A level-1 run would settle
+the order but needs more than 12 s per outer iteration (5.9 GB) with the fast path: hours, not attempted to the
+end. Note that the Cartesian set-up keeps the x = 0 wall-normal distribution everywhere and starts the inflow
+at x = -110 (see "Reading the step rows"), so it is not TMR's grid sequence point for point.
 
 ## What the separated-flow benchmark cases need
 

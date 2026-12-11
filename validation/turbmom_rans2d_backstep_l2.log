@@ -1,0 +1,10 @@
+TMR backward-facing step, SA-noft2, Re_H = 36000, rans2d.py with rans2d_fast (eta 1e-3)
+reference: CFL3D C_f file (second-finest TMR grid): x_r/H = 6.066, C_f(-4) = 0.002978
+level    cells iters    x_r/H vs CFL3D   C_f(-4) U_c(-4) C_f/U_c^2 vs CFL3D    min C_f sep x/H final dvel    dturb
+    4   106x56   293   6.3043  +0.0393  0.003463  1.0589  0.003089  +0.0372 -0.0017943   0.794    3.3e-09  7.4e-09
+    3  212x112   343   6.1929  +0.0209  0.003336  1.0561  0.002991  +0.0043 -0.0018337   0.875    2.0e-09  9.7e-09
+    2  424x224  1155   6.1107  +0.0074  0.003311  1.0550  0.002975  -0.0009 -0.0018523   0.922    1.0e-08  8.7e-09
+levels 4 -> 3: x_r -0.0177, C_f(-4) -0.0368, C_f/U_c^2 -0.0317, min C_f +0.0220
+levels 3 -> 2: x_r -0.0133, C_f(-4) -0.0073, C_f/U_c^2 -0.0052, min C_f +0.0101
+three-grid x_r/H: observed order 0.44, Richardson extrapolation 5.87995 vs CFL3D -0.0307, GCI(fine) 0.0472
+three-grid min C_f: observed order 1.09, Richardson extrapolation -0.00186877, GCI(fine) 0.0111
