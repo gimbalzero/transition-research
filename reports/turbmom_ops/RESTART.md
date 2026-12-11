@@ -566,3 +566,11 @@ them runs on the child setting.
 **18:00 UTC, 2026-12-11.** Owner: only the coordinator runs on the stronger model; leads and everything below run on
 the child setting (in both skills). Owner assigned Codex as second-opinion judge; task posted in Slack (D44, then
 D43). Status summary posted in Slack. D45 reserved for the wildcard line's class statement (wake/plane-jet ratio).
+
+**20:50 UTC, 2026-12-11. After the usage-limit stop (18:00-20:40).** Every session and agent stopped at about
+18:00 UTC on the shared five-hour limit; restarted at 20:45. Second opinions on D44 and D43 merged (both SOUND WITH
+LIMITS, record in second_opinion.md); D44 has its verification row. Scout report stored (ideas/scout_2026-12-11.md,
+backlog I7-I10). CI: run 48823336398 ended failed (fast solver, shards 1 and 3); a newer run on b37f7d0 is in
+progress. Fast-solver diagnosis (agent, worktree branch infra/fast-solver-robustness) found 2 failures in 20
+perturbed runs at CFL 200, one of them a silent wrong fixed point; resumed. Reserved: D45 (wildcard), D46 (nonlocal).
+Strategy review 2 written. Next: fast-solver fix, benchmark audit against the scout's frame points, usage rationing.
