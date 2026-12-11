@@ -9,8 +9,9 @@ this file are screen-grade and are never quoted as results.
   judged SOUND WITH LIMITS twice; second opinion (different model family) pending; text items of report 2 done at
   dd3570d.
 - Audition 2 (one-dimensional turbulence, backlog I8): DROPPED 2026-12-11 by its declared kill rule, step 1 (prior art).
-- Audition 3 of 6: extra-strain sensitivity (backlog I6): KEEP (screen-grade) on its declared test; prior-art report
-  read (a is fitted, not published; form untried in the literature as far as found); open: mixing layer, wall jet, the axis (|Omega| -> 0), and which base carries it to the wall rows. (The scale-source statement I9 was already
+- Audition 3 of 6: extra-strain sensitivity (backlog I6): DROPPED 2026-12-11. It passed its declared similarity test
+  (unbounded and axis-bounded forms), but a post hoc check against the HCG round-jet nu_t shows it gets there by an
+  axis-concentrated suppression the data do not show. Prior art: a is fitted, form untried; open: mixing layer, wall jet, the axis (|Omega| -> 0), and which base carries it to the wall rows. (The scale-source statement I9 was already
   done as D47 by another lead; its multi-intensity extension was offered and declined as low-yield.)
 
 ## Log
@@ -219,3 +220,33 @@ unbounded one then survives only with the axis cusp, which R10 and the data reje
 which would test a patch of the benched incumbent, and the committed wall-jet numbers are machine-sensitive at
 present (coordinator, 2026-12-11). It is tested once the line has its own base.
 **Radial jet:** after this, if cheap.
+
+**Outcome, axis-bounded form (screen-grade).** `sketches/a3_bounded.py` (+ `.log`): F = 1/(1 + a e_hat) puts all five
+rows in band for a = 4-12 (a = 6: round 0.0979, wake 0.0687, ratios 0.654 / 0.932), a = 16 overshoots the wake/plane
+row (1.015 is in band, the wake's 0.1066 is not). `a3_bounded_profiles.py`: monotone to 1.8 y_half, two resolutions
+agree; nu_t on the axis = 1/(1 + a) of the base. Mixing layer (`a3_mix_bounded.py`): S(a)/S(0) = 0.86 (r 0), 0.96
+(r 0.6), 0.99 (r 0.9) at a = 4-8.
+
+**Post hoc data check, NOT declared before running (`sketches/a3_hcg_shape.py`, + `.log`).** Measured round-jet
+nu_t (HCG 1994 LDA fits, committed) against the uniform-base model shape, e from the measured profile with S = 0.094:
+
+| xi | data nu_t/nu_t(1) | model a = 4 | a = 6 | a = 12 |
+|---|---|---|---|---|
+| 0.2 | 0.960 | 0.403 | 0.320 | 0.211 |
+| 0.5 | 0.989 | 0.671 | 0.587 | 0.446 |
+| 1.0 | 1.000 | 1 | 1 | 1 |
+| 1.6 | 0.705 | 0.633 | 0.546 | 0.405 |
+
+**Decision: DROP audition 3 (reason stated as post hoc, not as the declared kill).** The rows need the wake's
+nu_t/(U_s y_half) about twice the jets' (the data agree: plane-jet R_T about 31, wake 13.5-18.5, Pope via the
+prior-art report), and the measured jet nu_t is flat across the core. A local factor of e = 2|dU/dx|/|dU/dy|
+reaches the rows only by suppressing nu_t near the axis about threefold, because e grows without bound as
+dU/dy -> 0; the data show no such dip (within 4% at xi 0.2-1.0). Any monotone F of local e has this property; an F
+flat in e over the jet would be a near-step at e = 0, i.e. a jet/wake switch (R4). A different base shape could
+cancel F inside the jet only by being shaped against F, which leaves the wake/jet level difference to the base.
+**Of general use (for the ledger, screen-grade evidence):** the wake/jet difference is a flow-wide level of
+nu_t/(U_s y_half), not a local response to the extra strain; whatever supplies it (history of the turbulence, a
+flow-wide functional) must act uniformly across the layer.
+
+Auditions so far: 1 class bound (D45, judged), 2 ODT dropped (prior art), 3 extra strain dropped (data). Three left
+before the slot returns to the backlog.
