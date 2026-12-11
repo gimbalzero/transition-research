@@ -68,28 +68,37 @@ checked by a *judge* before anyone runs it, run by an isolated worker, and audit
 Nothing counts as established until an independent replay in a fresh checkout reproduces every log.
 
 ```mermaid
-flowchart LR
+flowchart TB
     classDef idea fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B,stroke-width:1.5px
     classDef agent fill:#FFF7ED,stroke:#EA580C,color:#431407,stroke-width:1.5px
     classDef work fill:#ECFDF5,stroke:#059669,color:#022C22,stroke-width:1.5px
     classDef gate fill:#FEF2F2,stroke:#DC2626,color:#450A0A,stroke-width:1.5px
     classDef done fill:#F0F9FF,stroke:#0284C7,color:#082F49,stroke-width:1.5px
 
-    A(["💡 Candidate claim<br/>derivation first<br/><i>turbmom_derivations.md</i>"]):::idea
-    B["🧭 Discriminator · DESIGN<br/>rival explanations +<br/>smallest separating runs"]:::agent
-    C["🧊 Parent freezes<br/>RNN.md: rule, constants,<br/>one decisive criterion"]:::idea
-    D{"⚖️ Judge · GATE<br/>frozen & testable?"}:::gate
-    E["🔬 Research session<br/>own branch, own container<br/>runs only what was frozen"]:::work
-    F{"⚖️ Judge · AUDIT<br/>wrong? overclaimed?<br/>not what was frozen?"}:::gate
-    G["🔁 Verifier<br/>fresh worktree replay<br/>every .log + pytest"]:::work
-    H(["✅ main · PASS<br/>verification.md"]):::done
+    subgraph PRE["① Before anything runs"]
+      direction LR
+      A(["💡 Candidate claim<br/>derivation first"]):::idea
+      B["🧭 Discriminator<br/>rivals + separating runs"]:::agent
+      C["🧊 Parent freezes<br/>RNN.md + one criterion"]:::idea
+      D{"⚖️ Judge GATE<br/>frozen & testable?"}:::gate
+      A --> B --> C --> D
+      D -- "not testable" --> C
+    end
 
-    A --> B --> C --> D
-    D -- "NOT TESTABLE" --> C
-    D -- "FROZEN" --> E --> F
-    F -- "claims withdrawn<br/>or limited" --> E
-    F -- "UPHELD" --> G --> H
-    H -. "next claim" .-> A
+    subgraph POST["② Run, attack, replay"]
+      direction LR
+      E["🔬 Research session<br/>own branch & container"]:::work
+      F{"⚖️ Judge AUDIT<br/>overclaimed?"}:::gate
+      G["🔁 Verifier<br/>fresh-worktree replay"]:::work
+      H(["✅ main · PASS<br/>→ next claim"]):::done
+      E --> F
+      F -- "upheld" --> G --> H
+      F -. "claims withdrawn" .-> E
+    end
+
+    PRE == "frozen: launch at the pinned SHA" ==> POST
+    style PRE fill:#FAFAFB,stroke:#CBD5E1
+    style POST fill:#FAFAFB,stroke:#CBD5E1
 ```
 
 ### One result, end to end
@@ -154,7 +163,7 @@ Claude Code and Codex work in the same repository from **byte-identical** instru
 checker in CI fails on any difference.
 
 ```mermaid
-flowchart TB
+flowchart LR
     classDef src fill:#ECFDF5,stroke:#059669,color:#022C22,stroke-width:1.5px
     classDef link fill:#F8FAFC,stroke:#64748B,color:#0F172A,stroke-dasharray:4 3
     classDef gen fill:#FFF7ED,stroke:#EA580C,color:#431407

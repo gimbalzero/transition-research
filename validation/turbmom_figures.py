@@ -58,12 +58,15 @@ def scorecard():
         models[mname]["channel186"] = val
     bl = {"Stress-length principle": re.findall(r"(\d+):([+-][\d.]+)%", (V / "turbmom_scorecard.log").read_text().split("ZPG boundary layer")[1].splitlines()[0]),
           "Spalart–Allmaras": re.findall(r"Re_theta\s+(\d+)\s+cf DNS [\d.]+ model [\d.]+ \(\s*([+-][\d.]+)%", (V / "turbmom_bl_march.log").read_text().split("== stress_length")[0])}
-    panels = [("channel", "Channel"), ("open_channel", "Open channel"), ("pipe", "Pipe"), ("couette", "Couette"), ("bl", "Boundary layer (ZPG, marched)")]
+    panels = [("channel", "Channel"), ("open_channel", "Open channel"), ("pipe", "Pipe"), ("couette", "Plane Couette"),
+              ("bl", "Boundary layer (ZPG, marched)")]
     colors = dict(zip(models, (C1, C2, C3)))
-    fig, axs = plt.subplots(1, 5, figsize=(11.5, 2.9), sharey=True)
+    plt.rcParams.update({"font.size": 10.5})
+    fig, axg = plt.subplots(2, 3, figsize=(10.5, 6.4), sharey=True)
+    axs = axg.ravel()
     rows = []
     for ax, (g, title) in zip(axs, panels):
-        ax.axhspan(-2, 2, color=GRID, lw=0, zorder=0)
+        ax.axhspan(-2, 2, color="#eef0f3", lw=0, zorder=0)
         ax.axhline(0, color=INK2, lw=0.8, zorder=1)
         for mname, col in colors.items():
             if g == "bl":
@@ -73,19 +76,34 @@ def scorecard():
             if not pts:
                 continue
             x, y = np.array(pts).T
-            ax.plot(x, y, "-o", color=col, lw=2, ms=4.5, mec="white", mew=1.0, label=mname, zorder=3)
+            ax.plot(x, y, "-", color=col, lw=2, zorder=3, solid_capstyle="round")
+            ax.plot(x, y, "o", color=col, ms=8, mec="white", mew=1.5, zorder=4)
             rows += [(g, mname, xi, yi) for xi, yi in zip(x, y)]
-        ax.set_xscale("log"); ax.set_title(title, fontsize=9, color=INK, loc="left")
-        ax.set_xlabel(r"$Re_\theta$" if g == "bl" else r"$Re_\tau$")
-        ax.grid(axis="y", color=GRID, lw=0.6); ax.set_ylim(-20, 18)
+        ax.set_xscale("log"); ax.set_title(title, fontsize=11.5, color=INK, loc="left", pad=6)
+        ax.set_xlabel(r"$Re_\theta$" if g == "bl" else r"$Re_\tau$", color=INK2)
+        ax.grid(axis="y", color=GRID, lw=0.6); ax.set_ylim(-20, 12)
         ax.set_xticks([t for t in (200, 500, 1000, 2000, 4000, 10000) if ax.get_xlim()[0] <= t <= ax.get_xlim()[1]])
         ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
         ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
-    axs[0].set_ylabel("Drag error vs DNS (%)")
-    axs[0].legend(frameon=False, fontsize=8, loc="lower left")
-    fig.suptitle("One set of constants, every flow: drag error of the stress-length principle and two transport models "
-                 "(grey band ±2%)", fontsize=9, color=INK, x=0.01, ha="left")
-    fig.tight_layout()
+        ax.tick_params(length=3)
+    for ax in (axs[0], axs[3]):
+        ax.set_ylabel("Drag error vs DNS (%)")
+    axs[4].text(0.97, 0.06, "k–ω not run on the\nmarched boundary layer", transform=axs[4].transAxes, ha="right",
+                va="bottom", fontsize=9, color=INK2)
+    # the sixth slot carries the legend and the reading key
+    leg = axs[5]; leg.axis("off")
+    for i, (mname, col) in enumerate(colors.items()):
+        yv = 0.82 - 0.15 * i
+        leg.plot([0.04, 0.16], [yv, yv], "-", color=col, lw=2, transform=leg.transAxes, clip_on=False)
+        leg.plot([0.10], [yv], "o", color=col, ms=8, mec="white", mew=1.5, transform=leg.transAxes, clip_on=False)
+        leg.text(0.21, yv, mname, transform=leg.transAxes, va="center", fontsize=11, color=INK)
+    leg.add_patch(plt.Rectangle((0.04, 0.27), 0.12, 0.08, transform=leg.transAxes, color="#eef0f3", lw=0))
+    leg.text(0.21, 0.31, "±2% of DNS", transform=leg.transAxes, va="center", fontsize=11, color=INK)
+    leg.text(0.04, 0.10, "One set of constants for every flow;\nnothing refitted per case.", transform=leg.transAxes,
+             fontsize=9.5, color=INK2, va="center")
+    fig.suptitle("Drag error across five wall flows: the stress-length principle against two standard models",
+                 fontsize=12.5, color=INK, x=0.012, ha="left", y=0.985)
+    fig.tight_layout(rect=(0, 0, 1, 0.96), h_pad=2.2, w_pad=1.2)
     for ext in ("pdf", "png"):
         fig.savefig(OUT / f"turbmom_scorecard.{ext}", dpi=200)
     (OUT / "turbmom_scorecard.csv").write_text("flow,model,Re,drag_error_pct\n" + "\n".join(f"{a},{b},{c:g},{d:g}" for a, b, c, d in rows))

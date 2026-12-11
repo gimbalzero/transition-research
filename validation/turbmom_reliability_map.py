@@ -48,29 +48,52 @@ COL = dict(wall=C1, free=C2, curv=C3)
 NAME = dict(wall="Wall-bounded, no streamline curvature: drag", free="Free and wall jets, wakes, mixing layers: spreading rate",
             curv="Streamline curvature and rotation: wall friction")
 
-fig, ax = plt.subplots(figsize=(8.8, 9.2))
-ax.axvspan(-5, 5, color=GRID, lw=0, zorder=0)
+plt.rcParams.update({"font.size": 10})
+GROUPS = ["wall", "free", "curv"]
+HEAD = dict(wall="Wall-bounded flows without streamline curvature  ·  drag",
+            free="Jets, wakes and mixing layers  ·  spreading rate against the measured range",
+            curv="Streamline curvature and rotation  ·  wall friction")
+XMAX = 80
+# lay out rows group by group, with a heading line above each group
+layout = []                                   # (kind, payload)
+for g in GROUPS:
+    layout.append(("head", g))
+    layout += [("row", r) for r in ROWS if r[3] == g]
+    layout.append(("gap", None))
+layout.pop()
+n = len(layout)
+fig, ax = plt.subplots(figsize=(12, 0.34 * n + 1.4))
+ax.axvspan(-5, 5, color="#eef0f3", lw=0, zorder=0)
 ax.axvline(0, color=INK2, lw=0.8, zorder=1)
-for i, (lab, lo, hi, g, q, src) in enumerate(ROWS):
-    yv = len(ROWS) - 1 - i
+labels, ticks = [], []
+for i, (kind, pay) in enumerate(layout):
+    yv = n - 1 - i
+    if kind == "head":
+        ax.plot([-82], [yv], "s", ms=10, color=COL[pay], zorder=4, clip_on=False)
+        ax.text(-79, yv, HEAD[pay], ha="left", va="center", fontsize=11, fontweight="bold", color=INK, zorder=4,
+                bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
+        continue
+    if kind == "gap":
+        continue
+    lab, lo, hi, g, q, src = pay
+    ticks.append(yv); labels.append(lab)
+    hi_c = min(hi, XMAX)
     if hi - lo < 0.6:
-        ax.plot([lo], [yv], "o", ms=7, color=COL[g], mec="white", mew=1.5, zorder=3)
+        ax.plot([lo], [yv], "o", ms=9, color=COL[g], mec="white", mew=1.5, zorder=3)
     else:
-        ax.plot([lo, hi], [yv, yv], "-", lw=7, color=COL[g], solid_capstyle="round", zorder=3)
-ax.set_yticks(range(len(ROWS)))
-ax.set_yticklabels([r[0] for r in ROWS][::-1])
-ax.set_xlabel("Error against DNS or measurement, constants frozen (%); grey band ±5%")
-ax.set_xlim(-85, 75)
-for i, r in enumerate(ROWS):
-    if r[2] > 75:
-        ax.annotate(f"→ {r[2]:.0f}%", (75, len(ROWS) - 1 - i), xytext=(-2, 6), textcoords='offset points', ha='right', fontsize=7, color=INK2)
+        ax.plot([lo, hi_c], [yv, yv], "-", lw=8, color=COL[g], solid_capstyle="round", zorder=3)
+    if hi > XMAX:
+        ax.annotate(f"to {hi:.0f}%  ▸", (XMAX, yv), xytext=(-4, 9), textcoords="offset points", ha="right",
+                    fontsize=8.5, color=INK2)
+ax.set_yticks(ticks); ax.set_yticklabels(labels, color=INK)
+ax.tick_params(axis="y", length=0, pad=8)
+ax.set_ylim(-0.8, n - 0.2)
+ax.set_xlim(-85, XMAX)
+ax.spines["left"].set_visible(False)
+ax.set_xlabel("Error against DNS or measurement, constants frozen (%).  Shaded band: ±5%", color=INK2)
 ax.grid(axis="x", color=GRID, lw=0.6)
-for g in COL:
-    ax.plot([], [], "-", lw=7, color=COL[g], label=NAME[g])
-ax.legend(loc="upper center", bbox_to_anchor=(0.35, -0.09), ncol=1, frameon=False, fontsize=8)
-
-ax.set_title("Where the stress-length principle is reliable", loc="left", color=INK, fontsize=10.5)
-fig.tight_layout()
+fig.suptitle("Where the stress-length principle can be trusted", x=0.012, ha="left", color=INK, fontsize=14, y=0.995)
+fig.tight_layout(rect=(0, 0, 1, 0.985))
 for ext in ("pdf", "png"):
     fig.savefig(OUT / f"turbmom_reliability_map.{ext}", dpi=200)
 with open(OUT / "turbmom_reliability_map.csv", "w") as f:
