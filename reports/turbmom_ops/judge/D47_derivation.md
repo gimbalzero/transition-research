@@ -87,3 +87,5 @@ NOT CHECKED: an independent quadrature of y(S) (my brentq bracket failed, so I u
 
 Files: /tmp/claude-0/s/755704392552/scratchpad/wt_d47/reports/turbmom_derivations.md (D47 at 4250-4336), /tmp/claude-0/s/755704392552/scratchpad/wt_d47/validation/turbmom_d47_scale_source.py, /tmp/claude-0/s/755704392552/scratchpad/wt_d47/validation/turbmom_d47_scale_source.log, my rerun script /tmp/claude-0/s/755704392552/scratchpad/d47chk.py
 ```
+
+Parent note (2026-12-11): revision 3 (2484df2) applies report 3's five fixes. It was not sent to the judge again. The parent replayed the log at merge and checked by reading that the heading and the falsifier carry A0, that the wording is "selected, if a log layer exists", and that the entry states that with a zero-flux wall the example produces no log layer.
