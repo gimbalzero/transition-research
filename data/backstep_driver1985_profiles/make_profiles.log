@@ -1,0 +1,28 @@
+LDV profiles (raw/bakstp1.dat):
+  alpha 0: 22 stations, 569 points; x/H = -4, -2, -1, 0, 1, 1.5, 2, 2.5, 3, 4, 5, 5.5, 6, 6.5, 7, 8, 10, 12, 14, 16, 20, 32
+  alpha 6: 22 stations, 534 points; x/H = -4, -2, -1, 0, 1, 1.5, 2, 3, 4, 5, 6, 7.1, 7.6, 8.1, 8.6, 9.1, 10, 12, 14, 16, 20, 32
+  cross-check with TMR profiles.exp.dat: 129 of 129 points identical, 0 differ or missing
+Table 1: 7 roof angles; alpha 0: x_r/H = 6.26 +- 0.1
+Table 2: 212 C_p values
+Table 3: 21 C_f points (alpha 0), 20 (alpha 6)
+Table 4: 327 Pitot points in 20 profiles
+  Table 4a alpha 0 x/H -4 step_z0 : theta = 1.90 mm, Ue = 44.879 m/s
+  Table 4a alpha 0 x/H -4 step_zm2: theta = 1.85 mm, Ue = 44.045 m/s
+  Table 4a alpha 0 x/H -4 step_zp2: theta = 1.83 mm, Ue = 44.242 m/s
+  Table 4a alpha 0 x/H -4 opp_z0  : theta = 1.72 mm, Ue = 43.852 m/s
+  Table 4a alpha 0 x/H -4 opp_zm2 : theta = 1.63 mm, Ue = 43.961 m/s
+  Table 4b alpha 0 x/H 36 step_z0 : theta = 4.09 mm, Ue = 41.063 m/s
+  Table 4b alpha 0 x/H 36 step_zm2: theta = 3.83 mm, Ue = 41.298 m/s
+  Table 4b alpha 0 x/H 36 step_zp2: theta = 3.84 mm, Ue = 41.346 m/s
+  Table 4b alpha 0 x/H 36 opp_z0  : theta = 2.98 mm, Ue = 41.437 m/s
+  Table 4b alpha 0 x/H 36 opp_zm2 : theta = 2.85 mm, Ue = 41.140 m/s
+  Table 4c alpha 6 x/H -4 step_z0 : theta = 1.93 mm, Ue = 43.598 m/s
+  Table 4c alpha 6 x/H -4 step_zm2: theta = 1.94 mm, Ue = 43.795 m/s
+  Table 4c alpha 6 x/H -4 step_zp2: theta = 1.86 mm, Ue = 43.821 m/s
+  Table 4c alpha 6 x/H -4 opp_z0  : theta = 1.70 mm, Ue = 44.159 m/s
+  Table 4c alpha 6 x/H -4 opp_zm2 : theta = 2.21 mm, Ue = 43.823 m/s
+  Table 4d alpha 6 x/H 36 step_z0 : theta = 8.67 mm, Ue = 33.432 m/s
+  Table 4d alpha 6 x/H 36 step_zm2: theta = 8.31 mm, Ue = 33.801 m/s
+  Table 4d alpha 6 x/H 36 step_zp2: theta = 8.22 mm, Ue = 33.785 m/s
+  Table 4d alpha 6 x/H 36 opp_z0  : theta = 6.54 mm, Ue = 33.678 m/s
+  Table 4d alpha 6 x/H 36 opp_zm2 : theta = 6.58 mm, Ue = 33.236 m/s

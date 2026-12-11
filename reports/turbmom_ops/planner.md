@@ -18,7 +18,6 @@ Gain = expected bar points (p_success × the weight of the rows the item, or the
 | 1 | `freeshear-law`: One free-shear law (same constants) passing the plane wake, round jet, wall jet and ratios together with the jets | law | 1.36 | 10 | 0.136 | opens rows in 'Jets, wakes, mixing layers, wall jet' directly; p 0.10: R62-R97 negatives; nu_t/(sqrt(k) T) differs twofold between mixing layer and wake (D30) |
 | 2 | `couette-core-law`: Derive and test a Couette-core dissipation-length law (no finite cap of the 2b form exists there), frozen before the solve | law | 0.91 | 8 | 0.113 | opens rows in 'Pipes, channels, Couette flows' directly; p 0.15: D34-D37, R87, R89 negatives; no outer-cap form has served Couette and the channel together; couette-re-source closed negative (no open second source): derive against digitised Pirozzoli 509/989 + LM501, treat HO 1975 as a declared-uncertain check |
 | 3 | `urans`: Unsteady 2-D RANS capability (shedding wake mean) for the cylinder rows | capability | 0.22 | 30 | 0.007 | needed by sep-cylinder-law; p 0.30: time accuracy plus averaging; a steady RANS answer is a different quantity |
-| 4 | `vault-first-seal`: Parent seals the first held-out vault (targets no session has seen) with tools/vault.py | benchmark | 0.00 | 1 | 0.000 | no bar rows reachable (0 gain); p 0.80: tool and rules exist; needs targets not yet read by any session |
 
 ## Running
 
@@ -36,4 +35,4 @@ Gain = expected bar points (p_success × the weight of the rows the item, or the
 | `sep-naca4412-law`: Law test: NACA 4412 trailing-edge separation x_sep/c near maximum lift (C-grid, far field) | law | 1.00 | 8 | 0.125 | opens rows in 'Separated flows: stall, bluff bodies' directly; p 0.20: APG boundary layers fail for the best rule on 9 of 25 rows; tunnel effects on the target; waits on rans2d-curvilinear |
 | `sep-cylinder-law`: Law test: circular cylinder Re_D 3900 recirculation length L_r/D | law | 0.75 | 6 | 0.125 | opens rows in 'Separated flows: stall, bluff bodies' directly; p 0.15: URANS of the cylinder is sensitive to the closure's wake spreading, a failing family; waits on urans |
 
-Done: apg-inner-outer-law, apg-saturation-law, capW-kkh, couette-re-source, kkh-moving-score, parnaudeau2008, r61-heldout-attrib, r99-reverse, rans2d, scorecard-k, sep-bench-v2. Dropped: none.
+Done: apg-inner-outer-law, apg-saturation-law, capW-kkh, couette-re-source, kkh-moving-score, parnaudeau2008, r61-heldout-attrib, r99-reverse, rans2d, scorecard-k, sep-bench-v2, vault-first-seal. Dropped: none.

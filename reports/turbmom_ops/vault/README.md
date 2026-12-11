@@ -69,5 +69,12 @@ prediction or a `null` value counts as failed (cannot run), as in the progress b
 
 ## Vaults
 
-None sealed yet. The parent seals the first one; this infrastructure session sealed nothing. `python tools/vault.py
-status` lists them.
+| Vault | Sealed | Targets | State |
+|---|---|---|---|
+| `heldout1` | 2026-12-11 | 9: plane channel U_b+ at two Reynolds numbers; radial free jet spreading; radial wall jet growth; asymptotic suction boundary layer (Re_theta at two suction ratios, H12); sink-flow boundary layer C_f at two acceleration parameters | SEALED (blind) |
+
+The plaintext and the sourcing notes are in the owner's Drive folder "turbmom papers" (`vault_heldout1_plaintext.json`,
+`vault_heldout1_notes.md`). The sources are added to the paper register at the reveal, not before. Two rows rest on a
+single laboratory with an assumed band, and four rows need solver set-ups that do not exist yet (a radial wall-jet
+march; a boundary-layer march with wall suction): a rule that cannot run a row scores it as failed. A reservation
+that names this vault states which rows it can run before the reveal. `python tools/vault.py status` lists vaults.

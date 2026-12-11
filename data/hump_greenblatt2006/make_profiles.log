@@ -1,0 +1,10 @@
+PIV profiles: 492 points
+  x/c = 0.65:  50 points, y/c 0.1170 .. 0.1579, x/c spread 0.6498 .. 0.6501
+  x/c = 0.66:  50 points, y/c 0.1138 .. 0.1579, x/c spread 0.6597 .. 0.6600
+  x/c = 0.80:  56 points, y/c 0.0263 .. 0.1616, x/c spread 0.8006 .. 0.8006
+  x/c = 0.90:  64 points, y/c 0.0067 .. 0.1616, x/c spread 0.8994 .. 0.8994
+  x/c = 1.00:  67 points, y/c 0.0031 .. 0.1650, x/c spread 0.9988 .. 0.9988
+  x/c = 1.10:  67 points, y/c 0.0031 .. 0.1650, x/c spread 1.0997 .. 1.0997
+  x/c = 1.20:  69 points, y/c 0.0034 .. 0.1656, x/c spread 1.2010 .. 1.2010
+  x/c = 1.30:  69 points, y/c 0.0034 .. 0.1656, x/c spread 1.2998 .. 1.2998
+Inflow profile: 100 points, y = 0.267 .. 63.132 mm, U = 17.12 .. 34.74 m/s
