@@ -1,0 +1,87 @@
+# CI design (2026-12-11 redesign)
+
+Workflows: `.github/workflows/ci.yml` (every push and pull request) and `.github/workflows/nightly.yml` (03:17 UTC
+daily, on main). The old `tests.yml` is removed.
+
+## Why it was redesigned (state on 2026-12-11)
+- **Red and unnoticed.** Main had been red since about 03:00 UTC. In the 24 h before the redesign there were
+  606 runs, and 219 failed. No session noticed, because nothing watched CI.
+- **The failure was a test defect, not drift.** `tests/test_r91_normal_stress.py` compared a solver output with a
+  constant frozen on one CPU using `==`. GitHub runners vary in CPU, and the last bit differed (1e-15 relative).
+  The test passed or failed depending on which machine ran it. CI and the local venv had the same numpy 2.5.5 and
+  scipy 1.18.1.
+- **Two environments.** pytest ran unpinned packages on Python 3.10 and 3.12, while the published logs use Python
+  3.13 and `requirements-turbmom.txt`.
+- **Every merge ran twice.** The parent pushes each merge to `main` and to its own branch, giving identical runs on
+  the same commit.
+- **Old logs were never re-run** unless a session did it by hand. A shared-code edit could silently change a
+  verified result that nobody touched.
+- **Hard rules were enforced only by people:**
+  - a script without a log;
+  - a data folder without a citation;
+  - a model identifier or a personal address in a file;
+  - a verification row naming a log that does not exist.
+- **The slow tests belong to the paused project.** The hyptran tests take about 60 of the 140 s.
+
+## ci.yml
+| Job | Runs when | What |
+|---|---|---|
+| plan | always | `tools/ci_plan.py`: skip, base, and which groups to run |
+| integrity | not skipped | `tools/check_repo.py`: hard rules, derived files current (README progress block, blame.md), agent parity; byte-compile |
+| tests-turbmom | turbmom side changed | pytest without the hyptran test files, pinned env |
+| tests-hyptran | hyptran side changed, or data/environment/CI changed | the hyptran test files |
+| verify-logs | a `validation/turbmom*` file changed | `verify_logs.py --changed BASE` |
+| gate | always | **the one check to read**: red if any job failed or was cancelled; skipped jobs are fine |
+
+- **Skip.** A push to a non-main branch whose commit is already on main runs nothing (the main run covers it).
+- **Base.**
+  - Branches and pull requests diff against `origin/main`.
+  - Main diffs against the **last commit whose CI passed**, so the changes of a failed, cancelled or coalesced run
+    are checked again in the next run. If no green run exists, main diffs against the push's `before`.
+- **Docs-only pushes** run integrity only. These are files under `reports/`, `.md`, and figures. Exception: the
+  two JSON files that feed generated pages count as code.
+- **Concurrency.**
+  - On a branch, a newer push cancels the older run.
+  - On main, a running job is never cancelled. Queued main runs coalesce into the newest one, whose base is the last
+    green commit, so nothing goes unchecked.
+- **One environment:** Python 3.13 + `requirements-turbmom.txt` in every job, single-threaded BLAS. Each run prints
+  the CPU model.
+
+## nightly.yml
+| Job | What |
+|---|---|
+| full-tests | every test and `check_repo.py` in the pinned env |
+| replay | one seventh of all validation scripts with a committed log (`verify_logs.py --all --shard I/7`, I = day of year mod 7). Every log is re-run each week. Manual run: input `all` or `I/N` |
+| canary | turbmom tests with the newest numpy/scipy, unpinned. It informs and never blocks: a canary failure means a pin change needs care |
+| report | scheduled runs only: opens or updates one issue labelled `ci-nightly` when full-tests or replay fail, and closes it on recovery |
+
+The replay is the expensive part: 207 scripts, about 30 per night, capped at 340 minutes. The first runs measure its
+real cost. If it is too high, raise the shard count.
+
+## Rules for sessions
+- **A red gate on main stops the line.** The parent fixes it before merging anything else. A failure is fixed,
+  never skipped, disabled or quarantined.
+- **Frozen floating-point references.** Compare across machines with a relative tolerance of 1e-12. Use exact `==`
+  only between two runs in the same process (option off vs option absent). "Bit-identical" in the hard rules means
+  within one machine and environment.
+- **A new validation script needs a committed `.log`, or a name the checker treats as a helper** (`*_common.py`,
+  `*_jobs.py`).
+- A new data directory needs a README with the citation.
+- Run `python tools/check_repo.py` before pushing. It is fast and catches what the integrity job would.
+
+## Deliberately not automated
+- **Merging research branches to main.** The judge audit and the verification verdict are judgements; the parent
+  merges.
+- **Recording PASS in `verification.md`.** The parent records it after a fresh-worktree replay. The nightly replay
+  supports the ledger but does not write it.
+- **Bot commits to main** (for example regenerating README blocks). They would race the parent's pushes. CI fails
+  on stale derived files instead, and the author regenerates them.
+- **Branch protection that requires `gate` on main.** It would reject the parent's direct pushes. The heartbeat
+  watches the gate instead.
+
+## Heartbeat duty
+Each heartbeat:
+1. Reads the latest `ci` run on main:
+   `gh api "repos/gimbalzero/transition-research/actions/workflows/ci.yml/runs?branch=main&per_page=1"`.
+2. Checks for an open `ci-nightly` issue.
+3. If either is red, fixes it first.

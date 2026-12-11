@@ -159,16 +159,36 @@ def run_parallel(scripts, timeout, jobs):
     return ok
 
 
+def all_scripts():
+    """Every validation/turbmom_*.py that has a committed .log, sorted (helper modules have none)."""
+    return sorted(str(p.relative_to(ROOT)) for p in (ROOT / "validation").glob("turbmom*.py")
+                  if p.with_suffix(".log").exists())
+
+
+def shard(scripts, spec):
+    """'i/n': the scripts whose position in the sorted list is i mod n (0 <= i < n)."""
+    i, n = (int(x) for x in spec.split("/"))
+    if not 0 <= i < n:
+        raise SystemExit(f"bad shard {spec}")
+    return [s for k, s in enumerate(sorted(scripts)) if k % n == i]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scripts", nargs="*")
     ap.add_argument("--changed", metavar="BASE")
+    ap.add_argument("--all", action="store_true", help="every validation script with a committed log")
+    ap.add_argument("--shard", metavar="I/N", help="keep only shard I of N of the selected scripts (nightly rotation)")
     ap.add_argument("--timeout", type=int, default=3600)
     ap.add_argument("--jobs", type=int, default=1,
                     help="run this many scripts at once, each in its own temporary git worktree (default 1). "
                          "Use 3 on a 4-CPU container; keep 1 for scripts that already use every CPU (scorecards).")
     a = ap.parse_args()
-    scripts = list(a.scripts) + (changed_scripts(a.changed) if a.changed else [])
+    scripts = list(a.scripts) + (changed_scripts(a.changed) if a.changed else []) + (all_scripts() if a.all else [])
+    scripts = sorted(set(scripts))
+    if a.shard:
+        scripts = shard(scripts, a.shard)
+        print(f"shard {a.shard}: {len(scripts)} scripts")
     if not scripts:
         print("nothing to verify")
         return 0

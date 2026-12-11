@@ -1,0 +1,157 @@
+"""Mechanical checks of the repository's hard rules (AGENTS.md). Run in CI on every push.
+
+  python tools/check_repo.py          # exit 1 on any violation
+
+Checks (each prints its own failures):
+  logs       every validation/turbmom_*.py that is a script (not a helper module) has a committed .log
+  sources    nothing is tracked under data/sources/ (copyrighted PDFs), and no PDF is tracked outside
+             reports/figures/ (our own figures)
+  citations  every directory under data/ has a README (the citation and the conversions)
+  model-ids  no model identifier appears in tracked text files
+  emails     no personal e-mail address appears in tracked text files
+  ledger     every log named in reports/turbmom_ops/verification.md exists
+  derived    generated files are current: README progress block, blame.md, Codex agent TOMLs
+"""
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# validation files that are helpers imported by scripts, or produce figures rather than a log
+HELPERS = re.compile(r"_common\.py$|_jobs\.py$|^turbmom_figures\.py$|^turbmom_baselines\.py$|"
+                     r"^turbmom_reliability_map\.py$")
+MODEL_ID = re.compile(r"\bclaude-(?:opus|sonnet|haiku|fable)-\d|\b(?:Opus|Sonnet|Haiku|Fable) \d(?:\.\d)?\b|"
+                      r"\bgpt-\d|\bo\d-(?:mini|preview)\b")
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@(?:gmail|googlemail|yahoo|outlook|hotmail|live|icloud|proton|protonmail)"
+                   r"\.(?:com|me|net)\b", re.I)
+TEXT_SUFFIX = {".md", ".py", ".txt", ".json", ".toml", ".yml", ".yaml", ".log", ".mmd", ".csv", ".cfg", ".ini", ""}
+# files allowed to name a model: this checker itself
+MODEL_ID_OK = {"tools/check_repo.py", "tests/test_check_repo.py"}
+
+
+def tracked():
+    out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout
+    return [p for p in out.decode().split("\0") if p]
+
+
+def check_logs(files):
+    bad = []
+    for f in files:
+        p = Path(f)
+        if p.parent.as_posix() == "validation" and p.name.startswith("turbmom") and p.suffix == ".py":
+            if not HELPERS.search(p.name) and p.with_suffix(".log").as_posix() not in files:
+                bad.append(f"{f}: no committed .log")
+    return bad
+
+
+def check_sources(files):
+    bad = [f"{f}: tracked under data/sources/ (gitignored, copyrighted)" for f in files if f.startswith("data/sources/")]
+    bad += [f"{f}: PDF outside reports/figures/" for f in files
+            if f.lower().endswith(".pdf") and not f.startswith(("reports/figures/", "data/sources/"))]
+    return bad
+
+
+def check_citations(files):
+    dirs = {f.split("/")[1] for f in files if f.startswith("data/") and f.count("/") >= 2}
+    have = {f.split("/")[1] for f in files if f.startswith("data/") and f.count("/") >= 2
+            and Path(f).name.lower().startswith("readme")}
+    return [f"data/{d}/: no README (citation and conversions)" for d in sorted(dirs - have) if d != "sources"]
+
+
+def _text_files(files):
+    for f in files:
+        p = ROOT / f
+        if p.suffix.lower() in TEXT_SUFFIX and p.is_file() and not p.is_symlink() and p.stat().st_size < 5_000_000:
+            try:
+                yield f, p.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+
+
+def check_text(files):
+    bad = []
+    for f, text in _text_files(files):
+        if f not in MODEL_ID_OK:
+            m = MODEL_ID.search(text)
+            if m:
+                bad.append(f"{f}: model identifier '{m.group(0)}'")
+        m = EMAIL.search(text)
+        if m and f not in MODEL_ID_OK:
+            bad.append(f"{f}: personal e-mail address")
+    return bad
+
+
+def ledger_names(text):
+    """For each PASS row of verification.md, the log names in its second column as lists of candidate paths.
+    Short forms take the row's prefix: 'turbmom_r89_step1, zsf' -> turbmom_r89_zsf (or turbmom_zsf)."""
+    rows = []
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.split("|")]
+        if len(cells) < 4 or not cells[1] or cells[1].startswith("-") or "PASS" not in cells[3]:
+            continue
+        prefix = "turbmom_"
+        for tok in re.split(r",\s*|;\s*|\s+\+\s+", cells[2]):
+            tok = tok.strip().strip("`")
+            if not re.fullmatch(r"[a-z][a-z0-9_]{1,}", tok) or tok.startswith("test_") or tok in ("pytest", "infra"):
+                continue
+            m = re.match(r"(turbmom_r\d+_)", tok if tok.startswith("turbmom") else "turbmom_" + tok)
+            if m:
+                prefix = m.group(1)
+            full = tok if tok.startswith("turbmom") else "turbmom_" + tok
+            rows.append((full, [full] + ([] if tok.startswith("turbmom") else [prefix + tok])))
+    return rows
+
+
+def check_ledger(files):
+    """Every log a PASS row of verification.md names must be tracked."""
+    v = ROOT / "reports/turbmom_ops/verification.md"
+    if not v.exists():
+        return []
+    logs = {Path(f).stem for f in files if f.startswith("validation/") and f.endswith(".log")}
+
+    def found(c):           # exact, or an abbreviation of a longer name (d28 -> turbmom_d28_v2_share_vs_ylambda)
+        return c in logs or any(n.startswith(c + "_") for n in logs)
+
+    return [f"verification.md PASS row names {name}, but no matching validation/*.log is tracked"
+            for name, cands in ledger_names(v.read_text()) if not any(found(c) for c in cands)]
+
+
+def check_derived():
+    bad = []
+    for cmd, what in ((["tools/progress.py", "--check"], "README progress block"),
+                      (["tools/blame.py", "--check"], "blame.md"),
+                      (["tools/check_agent_setup.py"], "agent setup")):
+        if (ROOT / cmd[0]).exists():
+            r = subprocess.run([sys.executable, *cmd], cwd=ROOT, capture_output=True, text=True)
+            if r.returncode:
+                bad.append(f"{what} is stale or broken: {(r.stdout + r.stderr).strip().splitlines()[-1:]}")
+    return bad
+
+
+CHECKS = {"logs": check_logs, "sources": check_sources, "citations": check_citations, "text": check_text,
+          "ledger": check_ledger}
+
+
+def main(argv):
+    files = tracked()
+    fs = set(files)
+    failures = 0
+    for name, fn in CHECKS.items():
+        bad = fn(fs if name in ("logs", "ledger") else files)
+        print(f"[{'FAIL' if bad else 'ok'}] {name}" + (f" ({len(bad)})" if bad else ""))
+        for b in bad:
+            print("   ", b)
+        failures += len(bad)
+    if "--no-derived" not in argv:
+        bad = check_derived()
+        print(f"[{'FAIL' if bad else 'ok'}] derived")
+        for b in bad:
+            print("   ", b)
+        failures += len(bad)
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

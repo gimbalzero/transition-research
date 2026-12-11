@@ -16,17 +16,28 @@ def _run(kind, kl):
     return SG.similarity(kind, closure="kl", kl=kl, L=REF[kind][0], n=401, iters=150, inner=50, tol=1e-10)
 
 
+# The frozen references were computed on one CPU; another CPU's vector code can change the last bit (CI saw
+# 1e-15 relative on K.max). Exactness is therefore asserted within one machine (option off vs option absent), and
+# the cross-machine regression guard is relative 1e-12, far below any change a code edit would make.
+RTOL = 1e-12
+
+
+def _close(a, b):
+    return abs(float(a) - b) <= RTOL * abs(b)
+
+
 def test_option_off_bit_identical():
     for kind, (_, S, Kmax) in REF.items():
         r = _run(kind, KL)
-        assert float(r["S"]) == S and float(r["K"].max()) == Kmax
+        assert _close(r["S"], S) and _close(r["K"].max(), Kmax)
         r0 = _run(kind, {**KL, "cn": 0.0})
-        assert float(r0["S"]) == S
+        assert float(r0["S"]) == float(r["S"]) and float(r0["K"].max()) == float(r["K"].max())
 
 
 def test_wake_ignores_term():
     r = _run("plane_wake", {**KL, "cn": 0.37})
-    assert float(r["S"]) == REF["plane_wake"][1]
+    assert float(r["S"]) == float(_run("plane_wake", KL)["S"])
+    assert _close(r["S"], REF["plane_wake"][1])
 
 
 def test_term_lowers_jets():

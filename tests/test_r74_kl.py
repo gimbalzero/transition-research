@@ -10,9 +10,10 @@ from turbmom import sigma as SG  # noqa: E402
 def test_default_paths_unchanged():
     assert SG.similarity.__defaults__ is not None
     a = SG.similarity("plane_jet", closure="principle", n=401, iters=200)
-    assert a["S"] == 0.18142496441033593
+    # frozen on one CPU; relative 1e-12 absorbs last-bit differences between CPUs (see test_r91_normal_stress)
+    assert abs(a["S"] / 0.18142496441033593 - 1) <= 1e-12
     b = SG.similarity("plane_jet", closure="komega", n=401, iters=200)
-    assert b["S"] == 0.10660797438293884
+    assert abs(b["S"] / 0.10660797438293884 - 1) <= 1e-12
 
 
 def test_kl_plane_wake_calibration():

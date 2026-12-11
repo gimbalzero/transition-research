@@ -204,6 +204,7 @@ charter, no proposals.
 
 ## Heartbeat (owner-approved 2026-12-11)
 A scheduled task ("turbmom research heartbeat", every 2 hours at :44 UTC) wakes the parent session. Each firing:
+first check CI (the latest `ci` run's `gate` on main and any open `ci-nightly` issue; see [ci.md](ci.md)): a red gate stops the line and is fixed before anything is merged;
 process child reports and notifications; nudge or archive stalled children; run the planner (once it exists) and
 launch the top open item without a running session, within the concurrency budget and under the paper-first rules;
 update the progress bar and the paper register/Drive; commit and push; notify the owner only for a verified

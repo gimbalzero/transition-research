@@ -27,3 +27,6 @@ description: Known errors and their fixes in this project (environment, solvers,
 | Picard similarity solve cycles near a range edge | an iterate oscillates between two states | log the bounds of the cycle; try relax 0.2 inside the main pool |
 | Uncommitted edits in validation/ vanished | verify_logs runs `git checkout -- validation/` to restore the files scripts rewrite | commit before verifying, or verify in a separate worktree |
 | Numbers drift after a fresh container install | unpinned packages | install from requirements-turbmom.txt; compare with the ENV line in verification.md |
+| CI `gate` red, a test fails only in CI with a last-digit difference | an exact `==` against a constant frozen on another CPU | compare across machines with relative 1e-12; exact only within one process (reports/turbmom_ops/ci.md) |
+| CI `integrity` fails | a hard rule (missing .log, data README, model id, ledger name) or a stale derived file | run `python tools/check_repo.py` locally; regenerate with `tools/progress.py --write` / `tools/blame.py --write` |
+| CI run on your branch shows only `plan` and `gate` | the commit is already on main, or the push changed docs only | expected (reports/turbmom_ops/ci.md) |

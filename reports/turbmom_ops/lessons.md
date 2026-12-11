@@ -89,3 +89,7 @@ Each lesson: evidence, then the change made. The parent updates this after every
 - (2026-12-11) Search before reserving. R102 repeated R73's band split of the principle's Couette drag and claimed that
   no attribution existed. Before writing "no X exists" in a reservation, grep the results, logs and findings for the
   flow, the closure and the quantity. Add a SEEN list of the committed numbers that bear on the prediction.
+- (2026-12-11) Watch CI. Main was red for two hours (219 failed runs) and no session noticed. The heartbeat now reads
+  the gate first. The cause was a test that compared a solver output with a constant frozen on one CPU using `==`:
+  GitHub runners differ in CPU, so the last bit differs. Freeze references with a relative tolerance (1e-12), and use
+  exact equality only within one process.

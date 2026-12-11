@@ -1,6 +1,6 @@
 # transition-research
 
-[![tests](https://github.com/gimbalzero/transition-research/actions/workflows/tests.yml/badge.svg)](https://github.com/gimbalzero/transition-research/actions/workflows/tests.yml)
+[![tests](https://github.com/gimbalzero/transition-research/actions/workflows/ci.yml/badge.svg)](https://github.com/gimbalzero/transition-research/actions/workflows/ci.yml)
 
 I am working on these research projects with Claude. Each project is run as a series of small, frozen, audited
 experiments under one set of written rules.
