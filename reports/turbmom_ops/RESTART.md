@@ -574,3 +574,20 @@ backlog I7-I10). CI: run 48823336398 ended failed (fast solver, shards 1 and 3);
 progress. Fast-solver diagnosis (agent, worktree branch infra/fast-solver-robustness) found 2 failures in 20
 perturbed runs at CFL 200, one of them a silent wrong fixed point; resumed. Reserved: D45 (wildcard), D46 (nonlocal).
 Strategy review 2 written. Next: fast-solver fix, benchmark audit against the scout's frame points, usage rationing.
+
+**Status note, 2026-12-11 22:50 UTC (heartbeat).** Bar 45.2%, held-out 1/8, unchanged. Merged since the last note:
+D45 (wildcard; bound for local rules scaled on centreline difference and half-width), D47 (scale-source statement,
+narrowed after three judgements), the fast-solver divergence guard, the k-omega 2006 port and the airfoil-grid
+checkpoint (both unfinished infrastructure). Lines: `stability` and `nonlocal` are benched on their leads'
+recommendations; only `wildcard` is active, auditioning backlog I6 (extra-strain factor; passed one screen-grade
+sketch, its parameter is fitted, and it has no wall-distance-free base yet). Auditions killed by their own rules:
+I7 (vorticity-gradient length), I11 (shear-time gain), I8 (one-dimensional turbulence, on the published record).
+Second opinions wanted from Codex on D45, D46, D47. **CI on main is red and blocked:** the run on b37f7d0 has one
+replay shard still in progress since 18:40 UTC (it times out at 340 minutes) and main runs are never cancelled, so
+the run on the fast-solver fix (30ff024) is queued behind it. That old run also shows two more logs that differ on
+the runner: `turbmom_rans2d_curv_channel` (iteration counts and residual-level noise; the friction coefficient
+agrees) and `turbmom_r61_gridcheck_wj_outer` (the wall-jet spreading rate at fixed resolution differs by a few tenths
+of a percent between machines). An agent is diagnosing both on branch `infra/runner-dependent-logs`. Next: get CI
+green, then audit the benchmark against the scout's frame points; the next strategy review is due at the next
+heartbeat.
+
