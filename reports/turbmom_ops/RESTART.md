@@ -61,6 +61,10 @@ geometries without retuning.
 | Session | Branch | Task |
 |---|---|---|
 | session_017M8mhtHmG9ACqrvhpR9Esv | research/turbmom-scorecard-sep | (launched 12:21 from fae08a2) reference models (SA, k-omega) on the separated rows in scorecard format: step level 2/3, hump, hill; the bar wires it in through extra_logs |
+| (launched 15:20 from the commit that adds these rows) | research/turbmom-d43-recovery-layer | D43, derivation only: the layer that grows from the floor after reattachment on the step (D42 section 8) and the untested shear-layer side of the ownership question; assumption tests on committed step and hump profiles; no solver on a proposed law |
+| (launched 15:20) | research/turbmom-d44-freeshear | D44, derivation only: starting from the converged Result 61 free-shear rows (4/11), which exact statement and which assumption fail for the round jet, the mixing layers and the wall-jet spreading; search R62-R97 first; no law test |
+| (launched 15:20) | research/turbmom-data-highre-wall | data: ZPG and APG boundary-layer profiles with shear stress at Re_tau above 1000 (D41's open need), lawful open sources only, cited and registered |
+| (launched 15:20) | research/turbmom-infra-curv-cgrid | infra: C-grid with far field for rans2d_curv and the NACA 4412 near maximum lift with SA, checked against the NASA TMR reference; measured separation target with its spread |
 | session_017M8mhtdTBqEdz6WcVQ77Z9 | research/turbmom-r61-walljet-grid | grid study merged and verified; follow-up running: validation/turbmom_r61_free_converged.py (11 free-shear rows at converged settings, scorecard format) for the bar's extra_logs |
 
 CI BLOCKED, 12:55 UTC (owner action needed): GitHub Actions refuses to start jobs ("recent account payments have
