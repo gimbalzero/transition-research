@@ -19,3 +19,7 @@ JUDGE REPORT mode=DERIVATION item=D46 commit=93615324cd36053b0ee3a8bc47958b3f635
 **What the result may not claim.** Equal turbulence statistics, a finite-deficit growth error bound, or an impossibility result for a closure class.
 
 **Not checked.** Original paper digitizations and convergence of a marched wake as the deficit falls. I had seen Claude’s assignment and its summary of the verdict, and wrote this assessment before opening the first judge’s report.
+
+## Differences from the first judge
+
+We agree on SOUND WITH LIMITS, the similarity-row identity, the distinction between equation symmetry and attractor selection, and the status of A2 as a data check. I additionally find a sign inconsistency in the printed deficit equation and distinguish equation-level order from convergence of the growth rate. I restrict the first judge’s statement about coefficient independence to closures for which the two rates have the same scaling with that coefficient.
