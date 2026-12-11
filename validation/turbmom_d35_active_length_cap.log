@@ -1,64 +1,65 @@
+F = 2
 mid-layer (y/l 0.4-0.6) means; l = delta99, h, R or Couette half-gap
 family          case                        Re_tau    Lc(k)  Lc(k_a)   k_a/k nu_t/u_tau l
-boundary layer  Schlatter–Örlü 0670            252    0.527    0.437   0.895    0.0726
-boundary layer  Schlatter–Örlü 1000            359    0.550    0.428   0.862    0.0732
-boundary layer  Schlatter–Örlü 1410            492    0.556    0.414   0.840    0.0718
-boundary layer  Schlatter–Örlü 2000            671    0.552    0.396   0.821    0.0691
-boundary layer  Schlatter–Örlü 2540            830    0.556    0.391   0.811    0.0689
-boundary layer  Schlatter–Örlü 3030            974    0.560    0.382   0.796    0.0674
-boundary layer  Schlatter–Örlü 3270           1043    0.560    0.381   0.795    0.0675
-boundary layer  Schlatter–Örlü 3630           1145    0.554    0.375   0.791    0.0667
-boundary layer  Schlatter–Örlü 3970           1245    0.560    0.372   0.783    0.0662
-boundary layer  Schlatter–Örlü 4060           1272    0.564    0.373   0.780    0.0662
-boundary layer  Sillero et al. 4000           1307    0.542    0.371   0.796    0.0646
-boundary layer  Sillero et al. 6500           1989    0.552    0.367   0.783    0.0670
-channel         Lee–Moser 1000                1001    0.730    0.491   0.801    0.0773
-channel         Lee–Moser 5200                5186    0.845    0.516   0.766    0.0819
-pipe            Pirozzoli pipe 180             180    0.569    0.484   0.910    0.0752
-pipe            Pirozzoli pipe 500             495    0.592    0.427   0.825    0.0663
-pipe            Pirozzoli pipe 1140           1137    0.665    0.402   0.748    0.0631
-pipe            Pirozzoli pipe 2000           1976    0.692    0.400   0.729    0.0646
-pipe            Pirozzoli pipe 3000           3028    0.713    0.417   0.736    0.0681
-pipe            Pirozzoli pipe 6000           6019    0.785    0.431   0.715    0.0699
-Couette         Pirozzoli Couette 171          170    2.944    1.117   0.786    0.2115
-Couette         Pirozzoli Couette 260          258      inf    1.098   0.712    0.2058
-Couette         Pirozzoli Couette 507          509      inf    1.250   0.616    0.2207
-Couette         Pirozzoli Couette 986          989      inf    1.264   0.580    0.2220
+boundary layer  Schlatter–Örlü 0670            252    0.527    0.817   1.265    0.0726
+boundary layer  Schlatter–Örlü 1000            359    0.550    0.797   1.219    0.0732
+boundary layer  Schlatter–Örlü 1410            492    0.556    0.765   1.187    0.0718
+boundary layer  Schlatter–Örlü 2000            671    0.552    0.724   1.161    0.0691
+boundary layer  Schlatter–Örlü 2540            830    0.556    0.714   1.146    0.0689
+boundary layer  Schlatter–Örlü 3030            974    0.560    0.694   1.126    0.0674
+boundary layer  Schlatter–Örlü 3270           1043    0.560    0.691   1.124    0.0675
+boundary layer  Schlatter–Örlü 3630           1145    0.554    0.679   1.119    0.0667
+boundary layer  Schlatter–Örlü 3970           1245    0.560    0.674   1.107    0.0662
+boundary layer  Schlatter–Örlü 4060           1272    0.564    0.674   1.103    0.0662
+boundary layer  Sillero et al. 4000           1307    0.542    0.670   1.126    0.0646
+boundary layer  Sillero et al. 6500           1989    0.552    0.664   1.108    0.0670
+channel         Lee–Moser 1000                1001    0.730    0.941   1.133    0.0773
+channel         Lee–Moser 5200                5186    0.845    1.005   1.084    0.0819
+pipe            Pirozzoli pipe 180             180    0.569    0.924   1.287    0.0752
+pipe            Pirozzoli pipe 500             495    0.592    0.791   1.167    0.0663
+pipe            Pirozzoli pipe 1140           1137    0.665    0.737   1.057    0.0631
+pipe            Pirozzoli pipe 2000           1976    0.692    0.732   1.031    0.0646
+pipe            Pirozzoli pipe 3000           3028    0.713    0.767   1.040    0.0681
+pipe            Pirozzoli pipe 6000           6019    0.785    0.799   1.011    0.0699
+Couette         Pirozzoli Couette 171          170    2.944      inf   1.111    0.2115
+Couette         Pirozzoli Couette 260          258      inf      inf   1.006    0.2058
+Couette         Pirozzoli Couette 507          509      inf      inf   0.871    0.2207
+Couette         Pirozzoli Couette 986          989      inf      inf   0.821    0.2220
 
 Lc(k_a) profiles at y/l   0.1   0.2   0.3   0.4   0.5   0.6   0.7   0.8   0.9
-Schlatter–Örlü 0670        0.125 0.332 0.414 0.438 0.441 0.432 0.416 0.400 0.396
-Schlatter–Örlü 1000        0.166 0.351 0.409 0.430 0.432 0.423 0.405 0.387 0.378
-Schlatter–Örlü 1410        0.198 0.346 0.393 0.411 0.418 0.413 0.395 0.377 0.366
-Schlatter–Örlü 2000        0.211 0.329 0.374 0.393 0.397 0.398 0.387 0.366 0.360
-Schlatter–Örlü 2540        0.213 0.316 0.364 0.387 0.396 0.392 0.373 0.358 0.347
-Schlatter–Örlü 3030        0.210 0.315 0.356 0.377 0.385 0.385 0.376 0.354 0.341
-Schlatter–Örlü 3270        0.209 0.311 0.353 0.372 0.385 0.386 0.371 0.355 0.342
-Schlatter–Örlü 3630        0.210 0.315 0.349 0.370 0.376 0.379 0.368 0.359 0.342
-Schlatter–Örlü 3970        0.206 0.308 0.351 0.369 0.375 0.374 0.368 0.357 0.350
-Schlatter–Örlü 4060        0.205 0.310 0.351 0.366 0.378 0.374 0.368 0.357 0.350
-Sillero et al. 4000        0.204 0.309 0.350 0.363 0.376 0.373 0.365 0.349 0.340
-Sillero et al. 6500        0.201 0.307 0.352 0.369 0.367 0.366 0.362 0.346 0.331
-Lee–Moser 1000             0.201 0.326 0.413 0.466 0.496 0.510 0.517 0.515 0.511
-Lee–Moser 5200             0.186 0.331 0.427 0.489 0.524 0.535 0.544 0.546 0.547
-Pirozzoli pipe 180         0.076 0.251 0.391 0.458 0.491 0.504 0.504 0.489 0.464
-Pirozzoli pipe 500         0.178 0.315 0.376 0.411 0.432 0.438 0.446 0.448 0.459
-Pirozzoli pipe 1140        0.187 0.294 0.360 0.391 0.406 0.411 0.414 0.406 0.406
-Pirozzoli pipe 2000        0.173 0.283 0.350 0.388 0.405 0.408 0.407 0.405 0.405
-Pirozzoli pipe 3000        0.168 0.281 0.353 0.399 0.420 0.432 0.431 0.423 0.409
-Pirozzoli pipe 6000        0.174 0.291 0.368 0.410 0.432 0.452 0.455 0.442 0.416
-Pirozzoli Couette 171      0.094 0.332 0.641 0.918 1.136 1.298 1.411 1.480 1.506
-Pirozzoli Couette 260      0.132 0.425 0.693 0.908 1.103 1.283 1.443 1.568 1.630
-Pirozzoli Couette 507      0.207 0.442 0.647 0.887 1.209 1.655 2.265 2.984 3.432
-Pirozzoli Couette 986      0.223 0.415 0.622 0.878 1.223 1.691 2.321 3.041 3.514
+Schlatter–Örlü 0670        0.261 0.904 0.919 0.861 0.817 0.773 0.729 0.692 0.680
+Schlatter–Örlü 1000        0.453 1.058 0.900 0.840 0.795 0.755 0.708 0.668 0.649
+Schlatter–Örlü 1410        0.956 1.011 0.840 0.792 0.766 0.735 0.690 0.651 0.627
+Schlatter–Örlü 2000        4.345 0.882 0.777 0.747 0.720 0.705 0.675 0.631 0.616
+Schlatter–Örlü 2540          inf 0.798 0.747 0.731 0.718 0.693 0.648 0.616 0.594
+Schlatter–Örlü 3030        2.583 0.794 0.722 0.708 0.696 0.679 0.653 0.610 0.583
+Schlatter–Örlü 3270        2.557 0.773 0.716 0.697 0.695 0.681 0.645 0.610 0.584
+Schlatter–Örlü 3630        3.140 0.795 0.704 0.692 0.677 0.668 0.639 0.618 0.584
+Schlatter–Örlü 3970        1.548 0.757 0.708 0.689 0.674 0.659 0.639 0.614 0.599
+Schlatter–Örlü 4060        1.386 0.764 0.708 0.683 0.681 0.658 0.639 0.614 0.600
+Sillero et al. 4000        1.332 0.760 0.705 0.676 0.676 0.657 0.634 0.600 0.582
+Sillero et al. 6500        1.068 0.748 0.712 0.690 0.658 0.643 0.627 0.595 0.566
+Lee–Moser 1000             1.071 0.857 0.916 0.940 0.945 0.938 0.928 0.909 0.893
+Lee–Moser 5200             0.662 0.894 0.972 1.009 1.013 0.992 0.983 0.971 0.960
+Pirozzoli pipe 180         0.137 0.523 0.834 0.915 0.933 0.924 0.901 0.859 0.804
+Pirozzoli pipe 500         0.551 0.795 0.785 0.791 0.796 0.785 0.786 0.782 0.795
+Pirozzoli pipe 1140        0.666 0.689 0.735 0.741 0.739 0.730 0.726 0.704 0.699
+Pirozzoli pipe 2000        0.506 0.642 0.706 0.735 0.737 0.724 0.712 0.702 0.698
+Pirozzoli pipe 3000        0.469 0.633 0.714 0.760 0.770 0.772 0.758 0.735 0.704
+Pirozzoli pipe 6000        0.511 0.676 0.758 0.788 0.795 0.815 0.805 0.770 0.718
+Pirozzoli Couette 171      0.176 0.899   inf   inf   inf   inf 7.849 5.135 4.143
+Pirozzoli Couette 260      0.283   inf   inf   inf   inf   inf 10.803 7.013 5.303
+Pirozzoli Couette 507      1.725   inf   inf   inf   inf   inf   inf   inf   inf
+Pirozzoli Couette 986        inf 3.527 5.266   inf   inf   inf   inf   inf   inf
 
 k   channel         trend per e-fold +0.0704 (2 cases)
 k   pipe            trend per e-fold +0.0733 (5 cases)
 k   boundary layer  trend per e-fold -0.0015 (10 cases)
 k   channel(1000)/BL(1990) 1.321   pipe(2000)/BL(1990) 1.254
-ka  channel         trend per e-fold +0.0151 (2 cases)
-ka  pipe            trend per e-fold +0.0026 (5 cases)
-ka  boundary layer  trend per e-fold -0.0360 (10 cases)
-ka  channel(1000)/BL(1990) 1.337   pipe(2000)/BL(1990) 1.090
-Couette Lc(k_a): 1.117 1.098 1.250 1.264
+ka  channel         trend per e-fold +0.0388 (2 cases)
+ka  pipe            trend per e-fold +0.0054 (5 cases)
+ka  boundary layer  trend per e-fold -0.0772 (10 cases)
+ka  channel(1000)/BL(1990) 1.418   pipe(2000)/BL(1990) 1.104
+Couette Lc(k_a): inf inf inf inf
 
-D35 criterion (i)+(ii): NOT MET;  (iii) Couette cap finite in 4 of 4 cases
+D35 criterion (i)+(ii): NOT MET;  (iii) Couette cap finite in 0 of 4 cases

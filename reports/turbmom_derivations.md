@@ -1605,3 +1605,17 @@ reading.
 Verdict as fixed: reading not confirmed. What it established: the Re growth of the outer dissipation length is
 inactive energy, and a closure without inactive energy should take an Re-independent cap. What remains: one cap
 for channel, pipe and boundary layer is off by 25% for the channel, and Couette has none.
+
+**D35 correction (found before any further use; the result above is superseded).** The formula as written,
+k_a = √(ν_t ε/(C C_D)), belongs to equal transport and dissipation lengths; with D7's transport length = ½ Λ
+(the closure every wall result uses) it is k_a = √(2 ν_t ε/(C C_D)). Only the second gives the log-layer values the
+entry itself claimed (k_a+ = 4.17, Λ_a = 2.86 y); the first gives 1.70 y and was compared against a 2.86 y
+reference, an inconsistent test. Rerun with the factor 2 (script prints F; log now F = 2):
+- k_a/k at mid-height is 1.01–1.29, falling with Re in every family (channel 1.13 → 1.08, pipe 1.17 → 1.01,
+  boundary layer 1.27 → 1.11). Active energy is close to the total, not 20–30% below it as the first run said.
+- Trends per e-fold: pipe +0.005 (passes (i)), channel +0.039 (fails (i), two cases), boundary layer −0.077.
+- Ratios: pipe(2000)/boundary layer 1.10 (passes), channel(1000)/boundary layer 1.42 (fails). Couette: no finite
+  cap at mid-gap in any case.
+Verdict unchanged (NOT MET), conclusion changed: the active-energy reading removes the pipe's trend but only half of
+the channel's, and the boundary layer's active cap still falls with Re (its approach to similarity). The claim
+"the Re trend was inactive energy" is withdrawn as too strong; inactive energy is part of it. Lesson recorded.

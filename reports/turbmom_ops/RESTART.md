@@ -356,3 +356,8 @@ disappears (+0.015, +0.003 per e-fold): the trend was inactive energy, which the
 still does not serve all: boundary layer 0.37 δ, pipe 0.40–0.43 R, channel 0.49–0.52 h; Couette has none. Next:
 why the channel's active cap is 25% above the pipe's (ν_t at mid-height differs the same way). Next free result
 number: 98.
+
+**D35 corrected (02:40 UTC).** The active-energy formula lacked D7's factor 2; corrected: pipe trend vanishes
+(+0.005/e-fold) but the channel keeps half of its trend (+0.039), the boundary layer's active cap falls with Re
+(−0.077), ratios channel/BL 1.42, pipe/BL 1.10, Couette no cap. "The trend was inactive energy" withdrawn as too
+strong. Next free result number: 98.
