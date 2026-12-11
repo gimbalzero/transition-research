@@ -1516,3 +1516,37 @@ interface 0.68 b → 0.98. Round jet: Λ = 1.16 half-widths, interface 1.99 → 
 taking its turbulent thickness as 0.79 δ) and 0.70 (channel, Re_τ 950). So "cap = 0.71 × turbulent thickness"
 holds for wall flows only, and in the wake forcing moves the ratio by a factor of two (as D30 found for Λ/T). The
 turbulent extent does not set Λ by itself either. The reading is kept as a wall-flow description, not a candidate.
+
+## D34. Outer cap across channel, pipe, boundary layer and Couette: internal flows grow with Re, the boundary layer does not, Couette has no cap
+
+Data: Codex queue item 3b (merged; Lee & Moser channel Re_τ 1000/5200 budgets; Pirozzoli pipe 2021 and Couette 2014
+with dissipation reconstructed from published balances; Klebanoff intermittency). Table:
+`validation/turbmom_d33_outer_cap_from_true_eps.log` (L_c from 1/Λ² = 1/(2.86y)² + 1/L_c², mid-layer values).
+
+| Flow | Re_τ → L_c (in h, R or δ, mid-layer) |
+|---|---|
+| Channel (two codes) | 550: 0.66 · 950: 0.70 · 1000: 0.73 · 2000: 0.80 · 5200: 0.85 |
+| Pipe | 500: 0.60 · 1140: 0.68 · 2000: 0.71 · 3000: 0.73 · 6000: 0.79 |
+| Boundary layer | 360–1990: 0.55–0.57, no trend |
+| Plane Couette | no cap: Λ/y = 4.0–4.5 across the core at Re_τ 510–990 (2.5–3.1 at 170–260), above the log-layer 2.86 everywhere |
+
+1. Channel and pipe rise together, about 0.05 per e-fold of Re_τ at high Re, pipe about 8% below channel at the
+   same Re_τ. Two independent channel codes agree (0.70 and 0.73 near Re_τ 1000). The boundary layer stays at 0.56.
+   So the channel/boundary-layer gap grows with Re (1.3 at 1000, 1.45 at 2000) and **no single outer cap of the
+   form a × (thickness) can serve both**: Result 97's finding (caps differ by family) is now a measured fact with
+   its Re dependence.
+2. Couette's dissipation length exceeds the log-layer value at every height and grows with Re. Couette is the flow
+   every model in the scorecard under-predicts (k-ω −9 to −13%, the principle −3 to −7%). A Λ that is too short
+   means k too small, ν_t too small, friction too low: the sign matches.
+3. **Physical reading (Townsend's inactive motion).** The flows whose Λ grows with Re (channel, pipe, Couette) are
+   the ones known to carry very-large-scale motions whose energy grows with Re. Those motions add mostly u² and w²,
+   dissipate little locally and carry little stress. Λ = C_D k^1.5/ε counts their energy and so lengthens; the
+   boundary layer's outer region, intermittent and entraining, holds less of it. This is the same mechanism D30
+   found in free shear (two-dimensional rollers lengthen Λ and carry little stress). If correct, a length built on
+   the active energy (v², or the stress) instead of k should lose the Re trend and come together across families.
+   **Test to run next (data only, cheap):** repeat the L_c table with k replaced by 1.5 v² in Λ and in the log-layer
+   reference, for every case whose files carry v² (all except the reconstructed Couette and pipe sets, which do
+   carry vrms in their profiles). Fixed in advance: success means the internal-flow trend falls below 0.02 per
+   e-fold and the channel/boundary-layer ratio at Re_τ ≈ 2000 falls below 1.15.
+4. Caveats: pipe and Couette ε are reconstructions from digitised balances (2% thinning checks pass on 98 of 100
+   points); Couette Λ at the highest Re rests on a production-excess curve.

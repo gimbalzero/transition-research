@@ -338,3 +338,10 @@ boundary layer at every Re_τ 360–1990, and 0.66 → 0.70 → 0.80 h in the ch
 rising). Candidate reading, not adopted: cap = 0.71 × thickness of turbulent fluid (intermittency), which matches
 both at Re_τ ≈ 1000. Waiting on Codex item 3b (Lee–Moser 5200, pipe, Couette budgets; BL intermittency).
 Next free result number: 98.
+
+**2026-12-11 00:55 UTC, D34.** Codex 3b merged. Outer cap L_c rises with Re in channel (0.66 → 0.85, Re_τ 550 →
+5200) and pipe (0.60 → 0.79), stays at 0.56 δ in the boundary layer, and Couette has none (Λ/y 4.0–4.5, above the
+log value everywhere, growing with Re; matches the sign of every model's Couette friction deficit). Reading:
+inactive very-large-scale energy lengthens Λ = C_D k^1.5/ε (same mechanism as rollers in free shear, D30). Next,
+fixed in advance: repeat the table with 1.5 v² in place of k; success = internal trend < 0.02 per e-fold and
+channel/BL < 1.15 at Re_τ ≈ 2000. No Result 98 until a candidate survives this. Next free result number: 98.

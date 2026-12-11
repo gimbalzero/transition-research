@@ -52,3 +52,13 @@ for name, mean, budget in lee_moser_cases():
     print("thinning change %: " + " ".join(
         f"{100 * abs(v - 1):5.2f}" if np.isfinite(v) else "  n/a" for v in ratios
     ))
+
+print()
+print("pipe (Pirozzoli 2021, reconstructed eps), y/R: " + " ".join("%5.2f" % v for v in yb[1:]))
+for m in re.finditer(r"^Pirozzoli pipe (\d+): Re_tau ([\d.]+);.*\n(?:.*\n)*?Lambda/R\s+([\d. ]+)\n", txt, re.M):
+    lam = np.array([float(v) for v in m.group(3).split()])
+    show(("pipe " + m.group(1), "%.0f" % float(m.group(2))), yb[1:], lam[1:], "R")
+print()
+print("plane Couette (Pirozzoli 2014, reconstructed eps), Lambda/y at y/h: " + " ".join("%5.2f" % v for v in yb))
+for m in re.finditer(r"^Pirozzoli Couette (\d+): Re_tau ([\d.]+);.*\n(?:.*\n)*?Lambda/y\s+([\d. ]+)\n", txt, re.M):
+    print("%-26s Re_tau %6.0f  Lambda/y: %s" % ("Couette " + m.group(1), float(m.group(2)), m.group(3).strip()))
