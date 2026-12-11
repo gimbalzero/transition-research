@@ -60,8 +60,8 @@ geometries without retuning.
 ## In flight (launched 2026-12-11 06:42 UTC from main a450c44; all opus/medium; archive each after merge)
 | Session | Branch | Task |
 |---|---|---|
-| session_017M8mhvG2PfKHFM1kZYCmCS | research/turbmom-infra-rans2d-speed | faster linear solve in rans2d (option only); step on TMR level 2 |
-| session_017M8mhtdTBqEdz6WcVQ77Z9 | research/turbmom-r61-walljet-grid | R61 wall-jet grid convergence and starred similarity rows |
+| session_017M8mhtHmG9ACqrvhpR9Esv | research/turbmom-scorecard-sep | (launched 12:21 from fae08a2) reference models (SA, k-omega) on the separated rows in scorecard format: step level 2/3, hump, hill; the bar wires it in through extra_logs |
+| session_017M8mhtdTBqEdz6WcVQ77Z9 | research/turbmom-r61-walljet-grid | grid study merged and verified; follow-up running: validation/turbmom_r61_free_converged.py (11 free-shear rows at converged settings, scorecard format) for the bar's extra_logs |
 | session_017M8mhv8DbAGfn6KPjenoKZ | research/turbmom-d42-step-ownership | D42 (launched 07:09 from 456acc3): which wall owns the separated shear layer; data-only tests on D&S profiles and the SA step field, then derivation; ledger rows from #40; judge DERIVATION on return |
 
 Parent, 10:50 UTC: the bar now reads Result 61 from its grid-checked per-row log (verified): 46% -> 44% (wall-jet y_m
@@ -87,6 +87,10 @@ Merged 07:05 UTC (sessions archived):
 - Body-fitted 2-D RANS merged and verified (src/turbmom/rans2d_curv.py, reports/turbmom_ops/rans2d_curv.md): SA on
   the TMR hump within 0.1% of CFL3D on 409x109; periodic hill capability only. Not done: NACA 4412 (C-grid),
   cylinder (URANS), k-omega port.
+- rans2d fast linear solve merged (src/turbmom/rans2d_fast.py; step on TMR level 2: SA x_r/H 6.11); replay running.
+- D42 (step ownership): negative, judge SOUND WITH LIMITS, fixes with the session. Robust finding: after
+  reattachment the measured mixing length is 1.4-4.3 kappa*y (0.8 upstream): a wall-distance-capped length cannot
+  give the recovery region.
 - Vault heldout1 sealed (9 targets; plaintext on Drive). A reservation that uses it names the rows it can run.
 
 ## Latest (2026-12-11 06:15 UTC: screens, 2-D solver, derivations in flight)
