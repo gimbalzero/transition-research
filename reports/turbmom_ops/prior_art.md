@@ -58,3 +58,14 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
   differ between the wake (0.207) and the jet boundary (0.0682).
 - Fixed-constant transport models, which are outside the class, under-spread the far wake by about 30% while
   matching the jet (Bardina et al. 1997).
+
+### Line `nonlocal`: scale-free Hilbert closure; temporal vs spatial jets (2026-12-11) — [full report](prior_art_reports/nonlocal_hilbert_and_temporal_spatial.md)
+
+- The linear version is published (Epps & Cushman-Roisin 2018): the friction velocity is imposed, the domain is simply
+  truncated at the wall, and the constant is fitted (0.192); κ is not derived. Tested on a boundary layer and Couette
+  only. A quadratic scale-free non-local closure exists (Cushman-Roisin & Jenkins 2006, closed access, not read): it is
+  the nearest published form and should be obtained and tested as published. No Hilbert-squared form, wall mirroring
+  or free-shear test was found.
+- Temporal and spatial wakes are stated equivalent only at small deficit (Ghosal & Rogers 1997), with non-unique
+  self-similar states. No published equivalence for jets, and no published comparison of eddy viscosity per
+  (velocity × width) between temporal and spatial plane jets on the same profile was found.
