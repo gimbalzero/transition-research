@@ -1,0 +1,65 @@
+D44 T1 / T3 / E3 from the oracle scan (validation/turbmom_d44_oracle.json); beta_R61 = 0.390604
+Diagnostic (ledger #55, #57). Intervals: the c (or beta_G) that puts the row inside its band.
+
+== T1: c-interval per row and grid (c = beta / beta_R61; S rises with c on every scan unless marked)
+   plane_jet  S(c=1) 0.1052  g1 [0.956, 1.039]
+   plane_wake S(c=1) 0.0663  g1 [0.943, 1.236]
+   round_jet  S(c=1) 0.0855  g1 [1.006, 1.201]
+   ml0.0      S(c=1) 0.0469  n9601 [1.140,   –  ]; n4801 [1.118,   –  ]; richardson [1.161,   –  ]; n2401 [1.068,   –  ]
+   ml0.6      S(c=1) 0.0535  n9601 [1.059,   –  ]; n4801 [1.036,   –  ]; richardson [1.080,   –  ]; n2401 [0.986,   –  ]
+   ml0.9      S(c=1) 0.0540  n9601 [1.053,   –  ]; n4801 [1.031,   –  ]; richardson [1.075,   –  ]; n2401 [0.979,   –  ]
+   wall_jet   S(c=1) 0.0597  n3601 [1.719,   –  ]; n1801 [1.693,   –  ]
+
+   primary grids (g1; ML n 9601; wall jet 3601): intersection [1.719, 1.039] -> EMPTY
+   all grid combinations (128): non-empty in 0
+     ML n4801     , wall jet n3601: [1.719, 1.039] EMPTY
+     ML richardson, wall jet n3601: [1.719, 1.039] EMPTY
+   binding rows (primary): highest lower bound wall_jet (1.719), lowest upper bound plane_jet (1.039)
+   T1 PASS on the passing rows alone (plane jet, plane wake): [0.956, 1.039]
+
+== E3: sensitivity g = d ln S / d ln beta at c = 1 and the loop gain phi/2 = g/(2 + g)
+   plane_jet  g  1.15  loop gain 0.37   (at the top of the scan, c 1.35-1.50: g  1.75, loop gain 0.47)
+   plane_wake g  1.80  loop gain 0.47   (at the top of the scan, c 1.35-1.50: g  3.30, loop gain 0.62)
+   round_jet  g  0.84  loop gain 0.30   (at the top of the scan, c 1.35-1.50: g  1.43, loop gain 0.42)
+   ml0.0      g  1.65  loop gain 0.45   (at the top of the scan, c 1.20-1.30: g  2.36, loop gain 0.54)
+   ml0.6      g  1.89  loop gain 0.49   (at the top of the scan, c 1.20-1.30: g  2.76, loop gain 0.58)
+   ml0.9      g  1.91  loop gain 0.49   (at the top of the scan, c 1.20-1.30: g  2.79, loop gain 0.58)
+   wall_jet   g  0.45  loop gain 0.18   (at the top of the scan, c 1.50-1.75: g  0.35, loop gain 0.15)
+
+== R61's own internals at c = 1 (primary grid)
+   row         lambda_E/W  v_E/u_m  v_E/U_s  u_m/U_s  W/y_1/2  Y_W      Y_h      (ML: low front lambda/W, v_E/u_m)
+   plane_jet   0.1241      0.3177   0.0480   0.1512   1.395    0.1276   0.1779
+   plane_wake  0.2081      0.5328   0.0984   0.1847   1.484    0.1645   0.2441
+   round_jet   0.0963      0.2465   0.0301   0.1220   1.683    0.1362   0.2291
+   ml0.0       0.1576      0.4035   0.0366   0.0908   2.208    0.1248   0.2757   (low 0.0850, 0.2177)
+   ml0.6       0.1338      0.3425   0.0320   0.0936   2.201    0.1254   0.2760   (low 0.1134, 0.2903)
+   ml0.9       0.1260      0.3226   0.0303   0.0938   2.201    0.1254   0.2761   (low 0.1217, 0.3115)
+   wall_jet    0.1005      0.2572   0.0258   0.1003   1.474    0.1171   0.1727
+
+== Term by term at matched S: R61 (oracle solution at the band edge) / data (committed shapes, same S;
+   wall jet: mean of the three EKP stations). A ratio 1 means the term is right at that rate.
+   row         S edge  W/y_1/2      v_E/U_s      u_m/U_s      v_E/u_m      Y_h = nu_t(y_1/2)/(u_m y_1/2)
+   plane_jet   0.100  1.383/3.229=0.43  0.046/0.057=0.81  0.148/0.155=0.95  0.308/0.366=0.84  0.171/0.200=0.85
+   plane_jet   0.110  1.405/3.229=0.44  0.050/0.062=0.81  0.154/0.162=0.95  0.326/0.384=0.85  0.184/0.210=0.88
+   plane_wake  0.060  1.460/2.578=0.57  0.088/0.155=0.57  0.176/0.176=1.00  0.498/0.880=0.57  0.227/0.246=0.92
+   plane_wake  0.105  1.592/2.578=0.62  0.169/0.271=0.63  0.232/0.233=1.00  0.725/1.164=0.62  0.335/0.326=1.03
+   round_jet   0.086  1.685/2.725=0.62  0.030/0.025=1.20  0.122/0.131=0.94  0.247/0.193=1.28  0.230/0.205=1.12
+   round_jet   0.102  1.748/2.725=0.64  0.036/0.030=1.20  0.132/0.142=0.93  0.272/0.210=1.29  0.262/0.223=1.17
+   ml0.0       0.060  2.239/3.631=0.62  0.049/0.083=0.59  0.102/0.099=1.03  0.477/0.835=0.57  0.297/0.202=1.47
+   ml0.0       0.110  (band edge outside the scan)
+   ml0.6       0.060  2.213/3.631=0.61  0.036/0.062=0.59  0.099/0.097=1.02  0.367/0.635=0.58  0.285/0.190=1.50
+   ml0.6       0.110  (band edge outside the scan)
+   ml0.9       0.060  2.212/3.631=0.61  0.034/0.056=0.60  0.099/0.097=1.02  0.343/0.579=0.59  0.284/0.189=1.50
+   ml0.9       0.110  (band edge outside the scan)
+   wall_jet    0.073  1.958/2.534=0.77  0.036/0.036=1.00  0.110/0.132=0.83  0.331/0.273=1.21  0.241/0.178=1.36
+   wall_jet    0.081  (band edge outside the scan)
+
+== T3: beta_G = (lambda_E/W)_req / G at the band edges (oracle solution), primary grids
+   G1 = v_E/u_m (R61)           plane_jet [0.374, 0.406]  plane_wake [0.369, 0.483]  round_jet [0.393, 0.469]  ml0.0 [0.446,   –  ]  ml0.6 [0.414,   –  ]  ml0.9 [0.411,   –  ]  wall_jet [0.672,   –  ]
+                                intersection [0.672, 0.406] -> EMPTY (band edge outside the scan for: ml0.0, ml0.6, ml0.9, wall_jet)
+   G2 = v_E/U_s                 plane_jet [2.530, 2.628]  plane_wake [2.094, 2.086]  round_jet [3.212, 3.543]  ml0.0 [4.353,   –  ]  ml0.6 [4.187,   –  ]  ml0.9 [4.173,   –  ]  wall_jet [6.130,   –  ]
+                                intersection [6.130, 2.086] -> EMPTY (band edge outside the scan for: ml0.0, ml0.6, ml0.9, wall_jet)
+   G3 = u_m/U_s                 plane_jet [0.780, 0.857]  plane_wake [1.043, 1.510]  round_jet [0.794, 0.962]  ml0.0 [2.075,   –  ]  ml0.6 [1.537,   –  ]  ml0.9 [1.431,   –  ]  wall_jet [2.033,   –  ]
+                                intersection [2.075, 0.857] -> EMPTY (band edge outside the scan for: ml0.0, ml0.6, ml0.9, wall_jet)
+   G = 1 (lambda_E = beta W)    plane_jet [0.115, 0.132]  plane_wake [0.184, 0.352]  round_jet [0.097, 0.127]  ml0.0 [0.212,   –  ]  ml0.6 [0.152,   –  ]  ml0.9 [0.141,   –  ]  wall_jet [0.223,   –  ]
+                                intersection [0.223, 0.127] -> EMPTY (band edge outside the scan for: ml0.0, ml0.6, ml0.9, wall_jet)
