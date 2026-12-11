@@ -1,4 +1,8 @@
-"""Separated-flow benchmark rows (progress family "sep") scored for the REFERENCE models: Spalart-Allmaras (SA-noft2)
+"""UNFINISHED (2026-12-11): moved out of validation/ because it has no log. Its only full run was killed after the
+step and hill cases; see reports/turbmom_ops/scorecard_sep.md ("How to finish"). Split it into per-case validation
+scripts with their own logs before any number from it is published.
+
+Separated-flow benchmark rows (progress family "sep") scored for the REFERENCE models: Spalart-Allmaras (SA-noft2)
 and Wilcox k-omega 2006. No project rule, no tuning: the bands are the frozen ones in
 reports/turbmom_ops/progress_benchmark.json (family "sep", "targets"). Write-up: reports/turbmom_ops/scorecard_sep.md.
 
@@ -29,7 +33,7 @@ relative change of the turbulence scalars both below 1e-8 before the iteration c
 start-up phase at 1e-6, 2000 in the final phase; hill: 3000 per solve; k-omega: 4000 per solve), and for the hill also the body-force loop
 ending on its own test (|U_b - 1| < 1e-5 before the final tight solve) within its 12 rounds.
 
-Usage: python validation/turbmom_scorecard_sep.py [case ...]  (cases: step hump hill; default all). The full run
+Usage: python tools/unfinished/scorecard_sep_unfinished.py [case ...]  (cases: step hump hill; default all). The full run
 takes about 5.2 h on one core (measured 2026-12-11: step 2.2 h, hill 2.9 h; the hump was not reached). Split it per case before use; timings go to stderr.
 """
 import os
@@ -39,9 +43,9 @@ import warnings
 
 import numpy as np
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(HERE, "..", "src"))
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+sys.path.insert(0, os.path.join(ROOT, "validation"))
+sys.path.insert(0, os.path.join(ROOT, "src"))
 from turbmom import rans2d as R  # noqa: E402
 from turbmom import rans2d_curv as C  # noqa: E402
 import turbmom_rans2d_backstep as B  # noqa: E402
