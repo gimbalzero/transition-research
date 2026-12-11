@@ -11,13 +11,33 @@ Each of these was found here as a judged negative. Whether it is textbook, and u
 
 | Negative | Where | Suspected prior art (unverified, from memory) | Checked |
 |---|---|---|---|
-| One spreading constant cannot serve the plane jet and the round jet | D44, Results 54-68 | the "round jet / plane jet anomaly" of two-equation models | no |
-| The wake needs more eddy viscosity per width than the jets | D30, D44 | weak-shear / far-wake corrections | no |
-| The outer length under adverse pressure gradient is shorter at fixed δ99 | D40, D41 | defect-layer scalings with a pressure-gradient velocity scale | no |
-| The length after reattachment exceeds κy and recovers slowly | D42, D43 | slow recovery of the reattached layer; the dip below the log law | no |
-| Models under-predict plane Couette drag | D34-D37 | | no |
-| Spreading rates depend on initial conditions | Result 64 and the free-shear targets | non-universality of self-similar states | no |
+| No single free-shear constant serves all seven free-shear rows (decided by wall jet and mixing layer; D44 finds the plane and round jets alone compatible, so the plane/round claim rests on Results 54-68 only) | D44, Results 54-68 | the "round jet / plane jet anomaly" of two-equation models | shallow leads only: [report](prior_art_reports/neg_plane_round_jet.md) |
+| The wake needs more eddy viscosity per width than the jets | D30, D44 | weak-shear / far-wake corrections | shallow leads only: [report](prior_art_reports/neg_wake_eddy_viscosity.md) |
+| The outer length under adverse pressure gradient is shorter at fixed δ99 | D40, D41 | defect-layer scalings with a pressure-gradient velocity scale | shallow leads only: [report](prior_art_reports/neg_apg_outer_length.md) |
+| The length after reattachment exceeds κy and recovers slowly | D42, D43 | slow recovery of the reattached layer; the dip below the log law | shallow leads only: [report](prior_art_reports/neg_reattachment_recovery.md) |
+| Models under-predict plane Couette drag | D34-D37 | | shallow leads only: [report](prior_art_reports/neg_couette_drag.md) |
+| Spreading rates depend on initial conditions | Result 64 and the free-shear targets | non-universality of self-similar states | shallow leads only: [report](prior_art_reports/neg_initial_conditions.md) |
 
 ## Entries
 
-(none yet)
+### Line `stability` (2026-12-11) — [full report](prior_art_reports/stability.md)
+
+- Published, separately for wall flows (Malkus 1956) and free shear flows (Lessen 1974-1978). No source found applies
+  one marginality condition across both.
+- Known negative: measured channel profiles are far from marginal under the molecular operator (Reynolds & Tiederman
+  1967, factor 25 in Reynolds number) and are stable under scalar eddy-viscosity operators (del Álamo & Jiménez 2006,
+  Kashyap et al. 2024). **The charter's first channel sketch is therefore already answered for those two operators.**
+- Open: anisotropic or two-point operators, a transient-growth threshold (Markeviciute & Kerswell 2024), and whether
+  Lessen predicts the spreading rates or takes them from measurement (full text not read).
+
+### Line `nonlocal` (2026-12-11) — [full report](prior_art_reports/nonlocal.md)
+
+- Published. The exact kernel form is Kraichnan (1987) and Hamba (2004, 2005). The closest match to the charter is
+  Villermaux (2025): one non-local closure for jets, mixing layers, wake and wall flows, but with integration bounds
+  and the constant chosen per flow and no spreading rate predicted.
+- Measured kernels exist only for the channel at Re_τ 180 (Park & Mani; Liu et al.; Hamba 2025).
+- Untried, as far as a few hours of search shows: one kernel and one constant set on the plane-jet/round-jet pair or
+  the wake-to-jet ratio; any non-local model on adverse pressure gradient or recovery after reattachment; a
+  flow-derived width that passes the channel exam without wall distance.
+
+Both reports are leads, read mostly from abstracts. A lead must read the full text before citing a claim.
