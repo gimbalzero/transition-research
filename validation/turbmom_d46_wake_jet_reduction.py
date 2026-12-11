@@ -26,6 +26,9 @@ u_jet = -(u_wake - Uinf)                       # = w(t, y): a jet of excess w in
 eq_jet = sp.diff(u_jet, t) - sp.diff(-T(t, y), y)
 print("E1 wake equation + jet equation (must be 0):", sp.simplify(eq_wake + eq_jet))
 print("E1 jet velocity after the map:", u_jet, " (stress maps to -T, the reflected stress)")
+print("E1 scope: this checks the mapped MEAN momentum equation only (it is built from the substitution, so it is a")
+print("   consistency check, not a proof). The full statement rests on Galilean invariance and x-reflection symmetry of")
+print("   the Navier-Stokes equations (R1, R2 for a closure); it gives one equation set, not one attractor.")
 
 # ---------------- E2 ----------------
 xi = sp.symbols("xi", real=True)
@@ -43,10 +46,12 @@ print("E2 hence |u'v'|/U_s^2 = S_T xi f, S_T = (1/U_s) db/dt")
 # ---------------- E3 ----------------
 # spatial plane wake, deficit w = U_s(x) g(y/b(x)), U_s b = const (drag integral at leading order)
 eps = sp.symbols("epsilon", positive=True)  # U_s / U_inf
-print("E3 spatial wake: (U_inf - w) dw/dx + V dw/dy = d tau/dy; with t = x/U_inf the leading order is E2's equation;")
+print("E3 (reasoning, not a computed check) spatial wake: (U_inf - w) dw/dx + V dw/dy = d tau/dy; with t = x/U_inf the leading order is E2's equation;")
 print("   remainder relative to the leading term is O(w/U_inf) = O(epsilon) (u dw/dx and V dw/dy both carry one factor w).")
 print("   So S = (U_inf/U_s) db/dx -> S_T of the same closure as epsilon -> 0, provided the closure, written for the")
 print("   spatial flow, maps to its temporal form under x = U_inf t at leading order (assumption A1 of D46).")
+print("   Scored row: S:plane_wake comes from sigma.similarity with w = xi f, already the linearised temporal")
+print("   equation, so for that row S_wake = S_T of the closure's similarity form exactly; O(epsilon) concerns S:wake_march.")
 
 # ---------------- E4 ----------------
 # spatial plane jet: u du/dx + v du/dy = d tau/dy, U_s ~ x^-1/2, b = S x  ->  tau/U_s^2 = (S/2) f F (Villermaux eq. 10;
@@ -69,8 +74,9 @@ print("\nE5 numbers")
 jet_lo, jet_hi = 0.100, 0.110
 wake_lo, wake_hi = 0.060, 0.105
 ratio_lo = 0.55
-print("   wake/plane-jet band lower edge %.2f; required S_T/S_spatial >= %.2f (row), and both rates in band" % (ratio_lo, ratio_lo))
-print("   R79 temporal jets: S_T 0.0715 (vRH 2014), 0.0711 (Cimarelli 2021) [validation/turbmom_r79_temporal_jet.log];")
+print("   ratio band lower edge %.2f = rounded %.3f = wake-band low / jet-band high (a quotient of band extremes, not a measured ratio)" % (ratio_lo, wake_lo / jet_hi))
+print("   R79 temporal jets (momentum-balance S on digitised uv): S_T 0.0715 (vRH 2014), 0.0711 (Cimarelli 2021)")
+print("   [validation/turbmom_r79_temporal_jet.log]; vRH from db/dt gives 0.094 or 0.187 by flux normalisation (README)")
 print("   against the plane-jet band 0.100-0.110: S_T/S_spatial = %.2f-%.2f" % (0.0711 / jet_hi, 0.0715 / jet_lo))
 # uniform nu_t = c U_s y_half
 k = np.arctanh(1 / np.sqrt(2))
@@ -94,4 +100,6 @@ def shoot(kind, c=1.0):
 sj, st = shoot("jet"), shoot("temporal")
 print("   shooting: S_jet = %.4f c, S_temporal = %.4f c, ratio %.4f" % (sj, st, st / sj))
 fF2 = np.trapezoid(0.5 * fg * F, X); xf = np.trapezoid(X * fg, X)
-print("   same stress profile, Gaussian shape (least-squares of the two identities): S_T/S_jet = <fF/2>/<xi f> = %.4f" % (fF2 / xf))
+a, c_ = 0.5 * fg * F, X * fg
+print("   same stress profile, Gaussian shape: S_T/S_jet by ratio of integrals %.4f, least squares %.4f, ratio of peaks %.4f"
+      % (fF2 / xf, np.trapezoid(a * c_, X) / np.trapezoid(c_ * c_, X), a.max() / c_.max()))
