@@ -206,3 +206,16 @@ what the charter's "foundation" must be.
 **Next for the line (paper first, not yet started).** The base. F(e) is an ingredient; the foundation must give a
 nu_t defined on every row without wall distance, reduce to something like U_s y_half in free layers, and pass the
 entry exam. Until a base is chosen, nothing from audition 3 goes to the claim lane.
+
+### 2026-12-11, audition 3 continued: axis-bounded F (declared before running)
+
+**Form.** e_hat = e / sqrt(1 + e^2) = sqrt(|S|^2 - |Omega|^2)/|S| in [0, 1): no new constant; e_hat -> 1 where
+dU/dy -> 0 (jet axis), so F = 1/(1 + a e_hat) >= 1/(1 + a) and nu_t stays finite on the axis; e_hat ~ e for small e.
+**Test (same as the first, screen-grade):** uniform base, for each a tune the base constant so S_plane = 0.105; KEEP
+if some a puts plane jet, round jet, wake and both ratios in band together with monotone profiles; also re-run the
+mixing-layer reduction (e_hat = 2|eta|/sqrt(1 + 4 eta^2)) and report it. KILL the bounded form otherwise (the
+unbounded one then survives only with the axis cusp, which R10 and the data reject: that would end audition 3).
+**Wall jet: deferred, with reason.** It needs a base defined at the wall; the only one available is Result 61's,
+which would test a patch of the benched incumbent, and the committed wall-jet numbers are machine-sensitive at
+present (coordinator, 2026-12-11). It is tested once the line has its own base.
+**Radial jet:** after this, if cheap.
