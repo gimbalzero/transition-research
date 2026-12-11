@@ -17,25 +17,23 @@ Gain = expected bar points (p_success × the weight of the rows the item, or the
 |---|---|---|---|---|---|---|
 | 1 | `freeshear-law`: One free-shear law (same constants) passing the plane wake, round jet, wall jet and ratios together with the jets | law | 1.36 | 10 | 0.136 | opens rows in 'Jets, wakes, mixing layers, wall jet' directly; p 0.10: R62-R97 negatives; nu_t/(sqrt(k) T) differs twofold between mixing layer and wake (D30) |
 | 2 | `couette-core-law`: Derive and test a Couette-core dissipation-length law (no finite cap of the 2b form exists there), frozen before the solve | law | 0.91 | 8 | 0.113 | opens rows in 'Pipes, channels, Couette flows' directly; p 0.15: D34-D37, R87, R89 negatives; no outer-cap form has served Couette and the channel together; couette-re-source closed negative (no open second source): derive against digitised Pirozzoli 509/989 + LM501, treat HO 1975 as a declared-uncertain check |
-| 3 | `vault-first-seal`: Parent seals the first held-out vault (targets no session has seen) with tools/vault.py | benchmark | 0.00 | 1 | 0.000 | no bar rows reachable (0 gain); p 0.80: tool and rules exist; needs targets not yet read by any session |
-| 4 | `r61-gridcheck`: Re-score Result 61 in the per-row scorecard_k format with the two-grid check (the bar's caveat) | benchmark | 0.00 | 2 | 0.000 | no bar rows reachable (0 gain); p 0.90: harness exists (scorecard_k); integrity item: it can only lower the bar, so its gain is 0 here |
+| 3 | `rans2d-curvilinear`: Extend the 2-D RANS solver to body-fitted structured grids (periodic hill, NASA hump, TMR grids) | capability | 1.25 | 12 | 0.104 | needed by sep-hill-hump-law, sep-naca4412-law; p 0.50: metric terms and periodic/contoured boundaries on top of an unverified Cartesian code |
+| 4 | `urans`: Unsteady 2-D RANS capability (shedding wake mean) for the cylinder rows | capability | 0.22 | 30 | 0.007 | needed by sep-cylinder-law; p 0.30: time accuracy plus averaging; a steady RANS answer is a different quantity |
+| 5 | `vault-first-seal`: Parent seals the first held-out vault (targets no session has seen) with tools/vault.py | benchmark | 0.00 | 1 | 0.000 | no bar rows reachable (0 gain); p 0.80: tool and rules exist; needs targets not yet read by any session |
+| 6 | `r61-gridcheck`: Re-score Result 61 in the per-row scorecard_k format with the two-grid check (the bar's caveat) | benchmark | 0.00 | 2 | 0.000 | no bar rows reachable (0 gain); p 0.90: harness exists (scorecard_k); integrity item: it can only lower the bar, so its gain is 0 here |
 
 ## Running
 
 | Item | Kind | Gain (pts) | Cost (h) | Pts/h | Why |
 |---|---|---|---|---|---|
-| `apg-inner-outer-law`: Derive one APG wall-layer law on the R61 base that fixes the near-wall p+ deficit (x 600: -18 to -26%) and the strong-APG outer excess (m18n +7 to +14) together, frozen before the march | law | 0.99 | 10 | 0.099 | opens rows in 'Boundary layers, with pressure gradient' directly; p 0.15: x 600 failure is the local near-wall p+ deficit (a-priori = marched); downstream rows pass partly by inner/outer cancellation; DNS near-wall response grows with p+ (no saturation) with an upstream/downstream history split; R73/R81/R84/R86 single-lever negatives |
-| `rans2d`: Steady 2-D incompressible RANS solver (Cartesian, backward-facing step first) with the principle as closure; reproduce the TMR Spalart-Allmaras step before using it | capability | 1.36 | 16 | 0.085 | needed by rans2d-curvilinear, sep-step-law, urans; p 0.50: no elliptic streamwise solver exists in src/turbmom; verification standard (reproduce TMR SA) is demanding |
+| `sep-step-law`: Law test: principle on the backward-facing step, x_r/H frozen from a derivation before the 2-D solve | law | 1.25 | 4 | 0.312 | opens rows in 'Separated flows: stall, bluff bodies' directly; p 0.25: reattachment is set by free-shear-layer spreading, where the best rule passes 5/11 rows |
 
 ## Waiting on a dependency
 
 | Item | Kind | Gain (pts) | Cost (h) | Pts/h | Why |
 |---|---|---|---|---|---|
-| `sep-step-law`: Law test: principle on the backward-facing step, x_r/H frozen from a derivation before the 2-D solve | law | 1.25 | 4 | 0.312 | opens rows in 'Separated flows: stall, bluff bodies' directly; p 0.25: reattachment is set by free-shear-layer spreading, where the best rule passes 5/11 rows; waits on rans2d |
 | `sep-hill-hump-law`: Law test: periodic hill x_reat and NASA hump bubble length with the frozen rule | law | 1.50 | 6 | 0.250 | opens rows in 'Separated flows: stall, bluff bodies' directly; p 0.15: standard RANS over-predicts the hump bubble by about 35% (outside the band, per the proposal); waits on rans2d-curvilinear |
 | `sep-naca4412-law`: Law test: NACA 4412 trailing-edge separation x_sep/c near maximum lift (C-grid, far field) | law | 1.00 | 8 | 0.125 | opens rows in 'Separated flows: stall, bluff bodies' directly; p 0.20: APG boundary layers fail for the best rule on 9 of 25 rows; tunnel effects on the target; waits on rans2d-curvilinear |
 | `sep-cylinder-law`: Law test: circular cylinder Re_D 3900 recirculation length L_r/D | law | 0.75 | 6 | 0.125 | opens rows in 'Separated flows: stall, bluff bodies' directly; p 0.15: URANS of the cylinder is sensitive to the closure's wake spreading, a failing family; waits on urans |
-| `rans2d-curvilinear`: Extend the 2-D RANS solver to body-fitted structured grids (periodic hill, NASA hump, TMR grids) | capability | 1.25 | 12 | 0.104 | needed by sep-hill-hump-law, sep-naca4412-law; p 0.50: metric terms and periodic/contoured boundaries on top of an unverified Cartesian code; waits on rans2d |
-| `urans`: Unsteady 2-D RANS capability (shedding wake mean) for the cylinder rows | capability | 0.22 | 30 | 0.007 | needed by sep-cylinder-law; p 0.30: time accuracy plus averaging; a steady RANS answer is a different quantity; waits on rans2d |
 
-Done: apg-saturation-law, capW-kkh, couette-re-source, kkh-moving-score, parnaudeau2008, r61-heldout-attrib, r99-reverse, scorecard-k, sep-bench-v2. Dropped: none.
+Done: apg-inner-outer-law, apg-saturation-law, capW-kkh, couette-re-source, kkh-moving-score, parnaudeau2008, r61-heldout-attrib, r99-reverse, rans2d, scorecard-k, sep-bench-v2. Dropped: none.

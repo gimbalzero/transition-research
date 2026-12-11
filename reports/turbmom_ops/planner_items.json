@@ -14,9 +14,10 @@
       "p_basis": "no elliptic streamwise solver exists in src/turbmom; verification standard (reproduce TMR SA) is demanding",
       "cost_hours": 16,
       "depends_on": [],
-      "status": "running",
+      "status": "done",
       "evidence": [
-        "reports/turbmom_ops/separated_benchmark_proposal.md"
+        "reports/turbmom_ops/rans2d.md",
+        "reports/turbmom_ops/verification.md"
       ]
     },
     {
@@ -74,7 +75,7 @@
         "rans2d",
         "sep-bench-v2"
       ],
-      "status": "open",
+      "status": "running",
       "evidence": [
         "data/backstep_driver1985"
       ]
@@ -393,15 +394,15 @@
         }
       ],
       "p_success": 0.15,
-      "p_basis": "x 600 failure is the local near-wall p+ deficit (a-priori = marched); downstream rows pass partly by inner/outer cancellation; DNS near-wall response grows with p+ (no saturation) with an upstream/downstream history split; R73/R81/R84/R86 single-lever negatives",
+      "p_basis": "D38 negative (judge SOUND WITH LIMITS): stress-gradient factors, bounded local damping and ZPG-moving outer limits cannot fix both; A14 (buffer) and A15 (outer edge cap) broken. Open: gradient response of c_eff that keeps ZPG; literature p+ damping (blocked only by the no-new-constant rule).",
       "cost_hours": 10,
       "depends_on": [],
-      "status": "running",
+      "status": "done",
       "evidence": [
-        "validation/turbmom_apg_x600_apriori.log",
-        "validation/turbmom_apg_lplus_saturation.log",
-        "reports/turbmom_results/R81.md",
-        "reports/turbmom_results/R84.md"
+        "reports/turbmom_derivations.md",
+        "reports/turbmom_ops/judge/D38_derivation.md",
+        "validation/turbmom_d38_apg_bands.log",
+        "validation/turbmom_d38_inner_transport.log"
       ]
     },
     {
