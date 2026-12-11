@@ -85,3 +85,26 @@ Pirozzoli 509. Written before any of these quantities was computed from the LM f
 - **Prediction if the anomaly is a digitisation artefact:** LM r ≲ 1.2 at y/h 0.6–0.95 on both routes (the HO 2000
   pattern, 0.65–1.20), and a visible y⁺(P − ε) mismatch in the core.
 - Neither outcome changes a rule; the result updates ledger #1's Couette row only.
+
+### Follow-up 2 result (validation/turbmom_hunt1_couette_lm501.py + .log, verify_logs OK)
+r = q_GD/q_meas (= σ_eff), flux from the centre, LM 100π / 20π, tabulated-transport route (the residual route
+agrees within 0.03):
+
+| y/h | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 | 0.95 |
+|---|---|---|---|---|---|---|
+| LM 501, 100π | 1.05 | 1.40 | 1.83 | 2.29 | 2.67 | 2.82 |
+| LM 503, 20π | 1.03 | 1.36 | 1.77 | 2.20 | 2.59 | 2.66 |
+| Pirozzoli 509 (digitised) | – | 1.37 | 1.74 | 2.15 | 2.32 | 2.55 |
+| Hoyas–Oberlack 1975 (tabulated) | 0.51 | 0.65 | 0.80 | 0.97 | 1.16 | 1.20 |
+
+- **The pre-registered "digitised source right" prediction holds** (LM within 0.3 of Pirozzoli at every station).
+  The Couette anomaly is real at Re_τ ≈ 500. The withdrawal recorded in follow-up 1 is reversed: it rested on the
+  assumption that the digitised source was unreliable, which a tabulated, closed budget now contradicts.
+- Pointwise y⁺(P − ε) differs between LM and the digitised curve by up to a factor 2 near its zero crossing (y/h
+  0.2–0.5, where it is small) and by 10–17% at y/h 0.7–0.95; the integrated flux, which r uses, agrees.
+- Resolution: stride-2 thinning changes r by at most 0.6%.
+- Open: at Re_τ 1975 the Hoyas–Oberlack budget gives σ_eff ≤ 1.2. Whether σ_eff in the Couette core falls with Re
+  or the HO budget (which closes only to 14% in the core) is the outlier is not separated, the same open question
+  as R100/R101 for the core length. Both anomalies (core length excess, σ_eff > 1) appear together at 500 and are
+  weak together on HO 2000.
+- My earlier statement to the owner that the Couette anomaly was withdrawn was wrong; it is reinstated at Re_τ ≈ 500.

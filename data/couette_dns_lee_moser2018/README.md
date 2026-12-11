@@ -18,4 +18,4 @@ u_τ, so no unit conversion is needed between them.
 Used by Result 101 (reports/turbmom_results/R101.md).
 
 `*_stdev.txt` files (added after the R101 gate): the authors' estimated standard deviations of the same statistics
-(same columns, no balance column), used by R101 as the measurement (sampling) spread.
+(same columns as the profiles, including the balance column), used by R101 as the measurement (sampling) spread.
