@@ -16,5 +16,10 @@ x/H = 6.1." Freestream nu~/nu = 3 (CFL3D, FUN3D). Grids: 4-zone structured, nest
 Files
 - `backstep_cfl3d_cf_sa.dat`: CFL3D SA skin friction on the bottom wall vs x/H (second-finest grid).
 - `cf.exp.dat`: Driver & Seegmiller C_f data, bottom wall (x/H, C_f, error).
+- `backstep_cfl3d_vel_sa.dat`, `backstep_cfl3d_uv_sa.dat`: CFL3D SA profiles u/U_ref and u'v'/U_ref^2 at x/H = -4,
+  1, 4, 6, 10 (Tecplot-interpolated onto preset points, per TMR; the x/H = -4 u'v' extraction is at the nearest cell
+  centre, x/H = -3.954); `backstep_cfl3d_cp_sa.dat`: CFL3D SA C_p (shifted to about 0 near x/H = 40). Added
+  2026-12-11, same page. Code baseline only; the measured profiles are in data/backstep_driver1985_profiles and
+  the comparison at matching stations is validation/turbmom_step_profile_sa_baseline.log.
 
 Used by validation/turbmom_rans2d_backstep.py. Grid lines: `grid_{2,3,4}levdn_{x,y}.txt`, extracted with `python -I extract_grid.py <backstep5_Nlevdn.p2dfmt> <prefix>` from the TMR grid archive https://www.nasa.gov/wp-content/uploads/2026/02/backstep-grids.zip (level 4 = coarsest 33x33/13x33/49x57/17x57; level 2 = 129x129/49x129/193x225/65x225).
