@@ -349,3 +349,10 @@ channel/BL < 1.15 at Re_τ ≈ 2000. No Result 98 until a candidate survives thi
 +0.079 per e-fold) and the channel/BL gap (1.3); mid-layer v²/k is Re-independent (0.40–0.45). Next idea to derive
 before testing: the core's transported-energy balance (internal flows import energy at mid-height; the BL exports
 it to its edge). Next free result number: 98.
+
+**2026-12-11 02:20 UTC, D35 (test NOT MET, partial).** Codex 3c merged. With the active energy implied by the
+closure's own transport law (k_a = √(ν_t ε/(C C_D)), no new constant), the channel/pipe Re trend of the outer cap
+disappears (+0.015, +0.003 per e-fold): the trend was inactive energy, which the model's k does not contain. One cap
+still does not serve all: boundary layer 0.37 δ, pipe 0.40–0.43 R, channel 0.49–0.52 h; Couette has none. Next:
+why the channel's active cap is 25% above the pipe's (ν_t at mid-height differs the same way). Next free result
+number: 98.

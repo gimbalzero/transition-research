@@ -1589,3 +1589,19 @@ wall-budget set. Success requires all three: (i) channel and pipe trends below 0
 (ii) channel(1000)/boundary-layer(1990) and pipe(2000)/boundary-layer(1990) ratios within 0.87–1.15;
 (iii) a finite cap in Couette, or else Couette is reported as the exception. Failure of (i) or (ii) withdraws the
 reading.
+
+**D35 test result: NOT MET (partial)** (`validation/turbmom_d35_active_length_cap.py` + `.log`).
+- (i) MET: with the active energy k_a, the internal-flow Re trend disappears: channel +0.015 per e-fold (2 cases),
+  pipe +0.003 (5 cases), against +0.070 and +0.073 with the DNS k. The mechanism of D35 (inactive energy lengthens
+  the DNS Λ; the model's k has none) accounts for the trend D33–D34 measured. k_a/k at mid-height falls with Re
+  (channel 0.80 → 0.77, pipe 0.83 → 0.72), as inactive energy grows.
+- (ii) NOT MET: pipe(2000)/boundary layer(1990) = 1.09 passes, channel(1000)/boundary layer = 1.34 fails. The active
+  outer caps are boundary layer 0.37 δ (still drifting down, −0.036 per e-fold: the slow approach of the boundary
+  layer to similarity), pipe 0.40–0.43 R, channel 0.49–0.52 h. The pipe and the boundary layer nearly agree; the
+  channel is 20–25% above both. Channel and pipe differ in measured ν_t at mid-height (0.077–0.082 against
+  0.063–0.070 u_τ ℓ), so this is a real difference between the two internal flows, not a reduction artefact.
+- (iii) Couette: L_c,a at mid-gap is 1.10–1.26 half-gaps, but the profile keeps rising toward the centre (to
+  3.5 at Re_τ 990): Couette has no outer cap even in active terms.
+Verdict as fixed: reading not confirmed. What it established: the Re growth of the outer dissipation length is
+inactive energy, and a closure without inactive energy should take an Re-independent cap. What remains: one cap
+for channel, pipe and boundary layer is off by 25% for the channel, and Couette has none.
