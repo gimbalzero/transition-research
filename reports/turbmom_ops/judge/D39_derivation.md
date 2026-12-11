@@ -39,3 +39,84 @@ What holds:
 WHAT THE RESULT MAY CLAIM (once fixed): the step tests R61 plus premises P1-P4 and G2, with no fitted constant on the step. The reduction is exact in parallel flows and at the formula level in the ZPG BL.
 WHAT IT MAY NOT CLAIM: that it is a test of R61 alone; that the outcome was blind or predicted; that a pass separates the rule from SA; that the 2-D rule reduces to R61 in jets, wakes or mixing layers.
 NOT CHECKED: the papers.md entries; the R61/R60 tables beyond the lines quoted; the D&S data README band history; rans2d.md runtimes. I did not solve the step, by design.
+
+---
+
+# Judge, DERIVATION mode: D39 re-review (commit 55ebdf7), stored verbatim
+
+JUDGE REPORT  mode=DERIVATION (re-review)  item=D39  commit=55ebdf7 (extracted to /tmp/claude-0/s/755704392552/scratchpad/wt_d39b)
+VERDICT: UNSOUND
+The earlier findings are fixed as stated, but the frozen P5 front contradicts the entry's own "exact" channel reduction, which makes the mandatory channel pre-check unpassable as written. The flat-plate 2% pre-check is also not well-defined. On the step itself only small forks remain.
+
+What I ran: `python3 tools/verify_logs.py --jobs 2 validation/turbmom_d39_step_rule.py` returned OK. I read the D39 entry (`reports/turbmom_derivations.md` 2132-2440), `src/turbmom/r61_2d.py`, the check script and log, the ledger diff in `reports/turbmom_ops/discriminator/assumptions.md`, `R104_design.md`, R52.md, R61.md, and the rans2d flat-plate and backstep scripts. Findings 1-2 are by hand argument from the text; I ran no new numerics.
+
+FIXES VERIFIED (each against the entry text)
+- Reading B is stated in G3 and matches check E1, which covers the band.
+- The front is labelled premise P5, with ledger row A22 present.
+- Section 4 and G2 say no free-flow reduction is claimed.
+- Forks (a), (b), (d), (f), (g) are closed in the text: per-segment tau_o in G7, the omega rule in G7, one lambda_E per front point in G6, solver settings and the FAIL rule in section 6.
+- Fork (c) is closed: grid-point front, with E1b in the log at 1.3e-2.
+- Fork (e) is mostly closed in G9; residue is in finding 3.
+- The 7-15 range is withdrawn and the sign is stated as not derived, with both directions listed.
+- The freeze-order limitation is recorded in G4.
+- Minor items are fixed: G1 wording, A20 now lists favourable-gradient layers, finite-Re D is under P4, E2 is labelled near-tautological.
+- The solver settings match the committed SA backstep script (`nut_relax` 0.3, cfl 50, Anderson 8, tol 1e-8, 4000 iterations).
+- The 6.0-6.6 band is in `data/backstep_driver1985/README.md` lines 41-42.
+
+FINDINGS (most serious first)
+1. **P5 puts a front on every ray, including in the channel, so the "exact" channel reduction is false for the frozen rule.**
+   - G2 takes P0 as the maximum total pressure on the ray. At the sample holding that maximum, |u| = U_I exactly, so a qualifying sample always exists. "s_F = infinity" (G2, G5) can never occur in a moving fluid.
+   - In the periodic channel p is uniform across y, so U_I is the centreline velocity and s_F is at or before the centre. v_E = 0, so lambda_E = 0.
+   - G5 then gives omega = (s_F - y)/s_F <= 1 - eta, which is below th^p = (1 - eta)^0.639 everywhere, and G3 gives l = 0 beyond s_F. So l is strictly below R61's at every interior point.
+   - R52.md:52 says the opposite for the channel: "there is no TNTI, so omega = 1".
+   - Checks C and D pass only because they hard-code omega = 1 and no front (script `part_C`; `R61Wall2D`, "flows with no front").
+   - Section 4's "Exact: the parallel channel and Couette" and ledger row 22's "Holds" column therefore describe the wall-owned formula, not the frozen rule G1-G9.
+   - Consequence: section 6 requires "the channel case of check D reproduced by the full closure". Implementer A applies G2 literally and the pre-check fails. Implementer B adds a "no front when the ray ends on a wall" exception; every step column ends on a wall, so that changes the whole step closure.
+   - The size of the channel C_f change was not computed.
+2. **The flat-plate pre-check is not well-defined.** The line is "within 2% of R61's march C_f at matched Re_theta 2000-4000 (a consistency check)". It leaves open:
+   - the metric: maximum over the range, at stations, or a mean;
+   - how Re_theta and the C_f reference velocity are computed in rans2d (integration limit, U_e or U_I or inflow velocity);
+   - which march is the reference (dx, start profile; R61 row 2 quotes a 0.41-point dx sensitivity);
+   - whether both grids must each pass and whether they must agree with each other;
+   - what follows if it fails: stop, law fail, or revise;
+   - the tolerance for "reproduced" in the channel pre-check.
+   - The TMR plate also has a symmetry stretch at x < 0 (`validation/turbmom_rans2d_flatplate.py`), so points there have their foot at the wall's end point. That is neither a face foot nor the "convex vertex" of P2, so the rule is undefined for them.
+   - 2% is of the order of the effects being frozen (E1b 1.3% of nu_t; SA plate grid error 0.4-1%). No link from a 2% plate C_f error to x_r is given.
+3. **Remaining forks on the step (each small, each real).**
+   (i) G7 writes tau_hat = |tau_M(x)|/tau_o with tau_o "tau_M at the maximum", which is signed. Read literally, tau_hat is negative in negative-stress segments, and `front_owned_length` clips it to 0, giving l = 0. With |tau_o| it is positive. The orientation of t on lip rays is also unspecified, so the literal reading is orientation-dependent.
+   (ii) "Sample points where S_tn changes sign" does not say whether s_k is the last sample before or the first after the change. This moves ownership, W and the segment bounds by one cell.
+   (iii) The difference stencil for n_out = grad(|u| - 0.99 U_I) is not given. U_I carries a per-ray P0, so it jumps across foot changes and between fan rays.
+   (iv) The initial nu_t for run A (run B's SA field or zero) is not stated. The entry itself says the closure is non-smooth and may not have a unique iterate path.
+   (v) Lip rays: the first sample position and "the cell that holds" the vertex are open, as is bilinear interpolation next to solid cells. G9's "only the stress segments, s_F and tau_o are needed there" conflicts with G6, which also needs W, u_m and v_E there.
+   (vi) "Ownership map" is not defined: owner type only, or also s_F and segment index. A one-cell flicker with the residual at 1e-8 is a FAIL as written.
+   (vii) The interpolation for the x_r zero is unstated (trivial).
+4. **An omitted limit: rays from the vertical step face.** These are rows running to the outlet at x = 50H inside the floor layer. By finding 1 they always get a "front", at the row's total-pressure maximum, tens of H downstream. That is not an interface. W, v_E and lambda_E there have no R61 meaning, and length jumps across the 45-degree line and the fan boundary follow. The entry's "On the step every region is wall-bounded" does not examine this. It is defined, so not a fork, but it is an unstated artefact of P5.
+5. **Ledger and code text lag the entry.**
+   - Row 18's "Holds" column still says "reduces to R52/R61 ownership in channel, Couette, BL, wall jet, free flows (D39 checks C-E)". Section 4 says the wall jet and free flows are not shown.
+   - The `r61_2d.py` docstring says "owner = nearest point of the 99% front"; G4 says the front point of the point's own ray.
+6. **There is no prediction.** The entry gives no number or uncertainty ("prediction: not derivable"). The three uncertainties are listed separately, but there is no rule for an x_r within the 1.8% numerical error of a band edge. SA passes the same criterion (6.19), which the entry admits.
+
+REQUIRED FIXES
+- Resolve finding 1 in the rule text. Either state when a ray has no front without creating a step-specific switch, or withdraw the exact-channel claim and the channel pre-check for the full closure. Correct section 4 and ledger rows 18 and 22 to match.
+- Define the plate pre-check fully: metric, Re_theta and C_f definitions, reference march, grid requirement, failure consequence, treatment of wall-end feet.
+- Close forks 3(i)-(vi).
+
+WHAT THE RESULT MAY CLAIM (once fixed): a pass or fail of R61 + P1-P5 on D&S x_r, with no constant fitted on the step. Reduction is exact only at the formula level in parallel flows (with omega = 1 imposed) and in the ZPG march.
+WHAT IT MAY NOT CLAIM:
+- that the outcome was predicted or blind;
+- that it tests R61 alone;
+- that the frozen 2-D rule reduces to R61 in the channel, Couette, wall jet or any free flow;
+- that a pass separates the rule from SA;
+- that runs C and D or observables O2, O3, O5 are evidence for the law;
+- that P1 was chosen blind.
+
+NOT CHECKED:
+- the size of the channel C_f change under literal P5 (no new code was run);
+- `rans2d._wall_distance` segment order for the tie rule;
+- `papers.md` entries;
+- the discriminator's observable values against the data files;
+- runtime feasibility of per-cell lip rays;
+- the 273x193 plate script (about 40 minutes).
+The step was not solved, by design.
+
+Parent note: still UNSOUND. Findings returned to the D39 session; no result is reserved and no step solve is launched until a re-review passes. Finding 1 is the substantive one: the ray-based front premise (P5) is not the R61 rule in a channel, so either the front must be defined by something that is absent in a channel without a per-flow switch, or the 2-D rule is a different rule from R61 and must be scored on the wall rows as such.
