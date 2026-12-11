@@ -12,6 +12,13 @@ L3 log layer S = u_tau/(kappa y) for any kappa: momentum q**2*m(q/u_tau) - u_tau
 V  nu_t = (q^2/S) G^p, G = nu S/q^2: momentum gives q^2 = [(S*nu)**(p/(p - 1))/u_tau**(2/(p - 1))]
    with S = u_tau/(kappa y): q^2 depends on y (and on nu) for p != 0: the intensity drifts across the log layer,
    the physical cost of this escape. The energy step of the judge's construction is not re-checked here.
+F1 first integral check d(w^2/2)/dS - 2S(1-S)^2 (must be 0): 0
+   C = 0 branch as S -> 0: |S'|/S^2 = |w|/(S(1-S)) -> sqrt(2) = kappa (log layer, kappa = sqrt 2)
+   numerical, C = 0e+00: kappa_eff at y+ - y0 = 1e2, 1e3, 1e4: 1.4172 1.4145 1.4142
+   numerical, C = 1e-08: kappa_eff at y+ - y0 = 1e2, 1e3, 1e4: 1.4174 1.4291 3.0863
+   C = 0 is a separatrix: any C != 0 leaves the log layer (C > 0: S decays exponentially; C < 0: turning point).
+   So with the molecular stress kept, kappa is selected (sqrt 2 here) if a log layer exists, and its existence
+   depends on the inner solution landing on C = 0.
 L4 Rhines-type length in a log layer: L = sqrt(kappa)*sqrt(q)*y/(sqrt(c)*sqrt(u_tau)) ; momentum then fixes kappa = [C**2*q**3/(c*u_tau**3)]
    (for a given q: the energy equation of such a rule is not checked here)
    at an inflection point U'' = 0, L -> infinity (mixing-layer centre, jet and wake inflections): the source is
