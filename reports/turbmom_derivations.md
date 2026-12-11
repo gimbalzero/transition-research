@@ -1875,3 +1875,28 @@ It opens no Couette–Poiseuille data file.
 ### 10. After the test
 
 Pending.
+
+### D37 assumption test A: Couette at Re_τ 2000 with tabulated budgets (fixed before computing)
+
+**Type.** Assumption test, not a law test. It tests A9's Couette consequence, which is also the Couette part of ledger
+#2b: where τ has no zero, there is no hierarchy top and so no finite L_c of the 2b formula. Any result here is about
+A9 and #2b in Couette only. It is not evidence for the CP3 prediction.
+
+**Data.** Hoyas & Oberlack (2024), Re_τ 1974, `data/couette_budget_hoyas2024`. ε is half the sum of the tabulated
+uu, vv and ww dissipations; this is measured, not reconstructed like the Pirozzoli Couette ε of D34–D35. Mean
+stress and dU/dy come from `data/couette_dns/Cou2000.16pi.avg.txt`. Both halves of the gap are folded about the
+centre, using the distance to the nearer wall.
+
+**Reduction.** The D35 reduction unchanged: F = 2, C = 0.1374, C_D = 0.8371, and r(y) = Λ_a/(2.86y) at y/h = 0.4, 0.5,
+0.6. Every-second-row thinning repeats it; a change above 2% makes the test unevaluable.
+
+**Predictions.**
+- **A9:** r ≥ 0.95 at all three stations. The 5% allowance covers a measurement spread of 2% and a numerical error
+  of 2%. With r ≥ 0.95, any implied cap is longer than 4.3h at y = 0.5h.
+- **Rival R_2h**, the symmetric two-hierarchy decomposition H3 that A9 rejects (λ_top = 2h, so
+  L_c = c_L·2h = 1.93h with c_L = 0.963): r = 0.86, 0.80, 0.75 at y/h = 0.4, 0.5, 0.6.
+
+**Verdict rule.**
+- PASS (A9 holds where tested): r ≥ 0.95 at all three stations.
+- FAIL (A9 broken in Couette): r < 0.95 at any station.
+- In addition, R_2h is ruled out if r > 0.90 at all three stations.
