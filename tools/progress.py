@@ -51,12 +51,45 @@ def read_table(log, column):
     return rows
 
 
+def read_rows(log, column, families):
+    """Per-row table (scorecard_k format): family key -> rows passed. ✓ passes; * or † (or ✗, –) does not."""
+    got = {f["key"]: 0 for f in families}
+    seen = {f["key"]: 0 for f in families}
+    col = None
+    for ln in (ROOT / log).read_text().splitlines():
+        cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if ln.startswith("| Row |"):
+            col = cells.index(column) if column in cells else None
+            continue
+        if col is None or not ln.startswith("|") or ln.startswith("|---"):
+            if col is not None and not ln.startswith("|"):
+                break
+            continue
+        for f in families:
+            if any(cells[0].startswith(pfx) for pfx in f.get("row_prefixes", [])):
+                seen[f["key"]] += 1
+                c = cells[col]
+                got[f["key"]] += int("✓" in c and "*" not in c and "†" not in c)
+                break
+    if col is None:
+        raise SystemExit(f"progress: no column '{column}' in {log}")
+    for f in families:
+        if seen[f["key"]] != sum(f["rows"].values()):
+            raise SystemExit(f"progress: {log} has {seen[f['key']]} rows for family {f['key']}, "
+                             f"benchmark has {sum(f['rows'].values())}")
+    return got
+
+
 def heldout(log):
     m = re.findall(r"held-out flags:.*\((\d+)/(\d+) pass\)", (ROOT / log).read_text())
     return (int(m[-1][0]), int(m[-1][1])) if m else None
 
 
 def score(rule, families):
+    if rule.get("format") == "rows":
+        got = read_rows(rule["log"], rule["column"], families)
+        fam = [(f, got[f["key"]], sum(f["rows"].values())) for f in families]
+        return sum(p / n if n else 0.0 for _, p, n in fam) / len(fam), fam
     table = read_table(rule["log"], rule["column"])
     fam = []
     for f in families:
@@ -81,8 +114,11 @@ def compute():
     spec = json.loads(SPEC.read_text())
     vtext = VERIFY.read_text()
     out = []
+    ok = {r["label"] for r in spec["rules"] if verified(r["verified_as"], vtext) and "fallback_for" not in r}
     for rule in spec["rules"]:
         if not verified(rule["verified_as"], vtext):
+            continue
+        if rule.get("fallback_for") in ok:  # a fallback is read only while its primary log is unverified
             continue
         total, fam = score(rule, spec["families"])
         ho = None
@@ -96,7 +132,7 @@ def render():
     spec, res = compute()
     ours = [r for r in res if not r["rule"].get("reference")]
     best = max(ours, key=lambda r: r["total"])
-    default = ours[0]
+    default = next(r for r in ours if "default" in r["rule"]["label"] or "fallback" in r["rule"]["label"])
     ref = [r for r in res if r["rule"].get("reference")]
     pct = lambda x: f"{100 * x:3.0f}%"
     L = [BEGIN,
@@ -120,8 +156,14 @@ def render():
     L.append(f"  {'Default rule (' + default['rule']['label'].split(' (')[0] + ')':<44} "
              f"{bar(default['total'], 20)} {pct(default['total'])}")
     for r in ref:
-        L.append(f"  {'Reference: ' + r['rule']['label'].split(',')[0]:<44} {bar(r['total'], 20)} {pct(r['total'])}")
+        L.append(f"  {'Reference: ' + r['rule']['label'].split(', reference')[0]:<44} {bar(r['total'], 20)} "
+                 f"{pct(r['total'])}")
     L.append("```")
+    if best["rule"].get("no_grid_check"):
+        L.append("")
+        L.append(f"Caveat: {best['rule']['label']}'s scorecard log has no per-row grid check, so values whose two grids "
+                 "differ by more than 2% cannot be excluded for it as they are for the models in "
+                 "[scorecard_k](reports/turbmom_results/scorecard_k.md). Its number may be optimistic.")
     L.append("")
     L.append("**How the number is made.** Each flow family counts equally. A family's score is the share of its "
              "benchmark rows that one frozen rule gets inside the measured range (±3% of DNS or ±5% of LES for drag; "

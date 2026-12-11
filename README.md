@@ -32,6 +32,8 @@ experiments under one set of written rules.
   Reference: k-ω (2006)                        █████░░░░░░░░░░░░░░░  23%
 ```
 
+Caveat: Result 61's scorecard log has no per-row grid check, so values whose two grids differ by more than 2% cannot be excluded for it as they are for the models in [scorecard_k](reports/turbmom_results/scorecard_k.md). Its number may be optimistic.
+
 **How the number is made.** Each flow family counts equally. A family's score is the share of its benchmark rows that one frozen rule gets inside the measured range (±3% of DNS or ±5% of LES for drag; the spread across experiments for spreading rates). The same rule and constants must be used for every family: taking the best rule per family is not allowed. Rows the rule cannot run, and values whose solver did not converge, count as failures. Families with no benchmark yet (separated flows) score 0, so the bar cannot reach 100% by ignoring them. Only logs recorded as PASS in [verification.md](reports/turbmom_ops/verification.md) are read. The bar can go down: adding a hard family, or a failed re-check, lowers it. Definition: [progress_benchmark.json](reports/turbmom_ops/progress_benchmark.json); history: [progress_history.md](reports/turbmom_ops/progress_history.md).
 
 **What it does not measure.** It counts outcomes, not understanding: a rule can pass rows for the wrong reason, which is why held-out checks are shown separately and every result is audited. 100% on benchmark v1 would mean the stated families are covered, not that turbulence is solved.
