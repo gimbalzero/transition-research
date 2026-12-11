@@ -8,7 +8,8 @@ this file are screen-grade and are never quoted as results.
 - Lane: sketch (entry exam not attempted).
 - Lead session: launched 2026-12-11.
 - Prior art read: `prior_art.md`, `prior_art_reports/stability.md` (leads only; no source relied on yet).
-- S1, S2, S3 closed (see log). Next: wait for the prior-art check on anisotropic/two-point wave operators and on
+- S1, S2, S3 closed (see log). The round-jet statement is screen-grade and stays out of the ledger unless it goes
+  through a derivation and the judge (coordinator, 2026-12-11). Next: wait for the prior-art check on anisotropic/two-point wave operators and on
   jet transient growth; then decide between open items (a) and (b) below, or recommend a change of foundation.
 
 ## Log
