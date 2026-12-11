@@ -1,0 +1,8 @@
+Periodic hill Re_h 10595, SA-noft2, rans2d_curv.py (algebraic body-fitted grid, periodic in x)
+  grid 96x64 (first cell 0.002 h): U_b 1.000007, body force 0.007887, final change dvel 4.5e-09, nu~ 8.5e-09
+    separation x/h 0.2358, reattachment x/h 7.7314; all wall-shear zeros: 0.236 7.731
+  grid 192x128 (first cell 0.001 h): U_b 0.999954, body force 0.008056, final change dvel 2.4e-09, nu~ 9.5e-09
+    separation x/h 0.2224, reattachment x/h 7.7573; all wall-shear zeros: 0.222 7.757
+
+  grid change: separation -5.71%, reattachment +0.34%, body force +2.15%
+  for orientation (closure targets, not code references): DNS x_sep/h 0.19, x_reat/h 4.51; LES 0.19, 4.69
