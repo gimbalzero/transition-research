@@ -70,8 +70,8 @@ in opposite directions.
 window 496–989, every primary family rises at y/ℓ = 0.1. At y/ℓ = 0.3
 all five decrease, with unequal rates. At y/ℓ = 0.5 the ZPG boundary
 layer is nearly flat while the four internal-flow series decrease.
-The table gives the two-grid-envelope midpoint rounded to three
-decimals. The full intervals are in the log.
+The table gives the midpoint of the native and thinned grid envelope,
+rounded to three decimals. The full intervals are in the log.
 
 | Primary DNS archive | y/ℓ = 0.1 | y/ℓ = 0.3 | y/ℓ = 0.5 |
 | --- | ---: | ---: | ---: |
