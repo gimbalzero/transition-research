@@ -198,3 +198,37 @@ stress from the DNS mean profile and compare with the DNS turbulent stress τ �
 ±15% of a Reynolds-independent constant over 50 < y⁺ and y/h < 0.8 in all of them (the constant then replaces
 (2κ/π)²). Drop if the ratio drifts with y/h by more than that, which would mean the outer flow dominates the integral
 in the wrong way. Script `sketches/s5_hilbert.py`. Time box one hour.
+
+**Outcome of S5 (2026-12-11, screen-grade; `sketches/s5_hilbert.out`).** FAIL by the declared test, but the most
+informative sketch so far.
+- Check: H[ln y] near the wall of a large mirrored box is −1.56 to −1.70 (π/2 = 1.571 expected): the log-layer
+  identity holds numerically.
+- Channel, ratio model/DNS of −u′v′⁺ with C = (2κ/π)², κ = 0.40: 1.01-1.15 over y/h 0.1-0.5 at every Re_τ 550-4179,
+  with no length and no fitted constant; then 0.79-0.92 at 0.6, 0.66-0.77 at 0.7, 0.48-0.57 at 0.8. At y⁺ = 50 it is
+  1.42 at every Re (the mirror makes the wall a kink, and the buffer layer leaks into H).
+- Pipe (planar formula on the radial line, a declared simplification): 1.15-1.48 over y/h 0.1-0.6, falling with Re
+  (pipe 1132: 1.34-1.48; pipe 12055: 1.15-1.25); the pipe and channel constants differ by 20-35%.
+- Why the outer layer fails, structurally: H of a profile even about the centreline is odd and linear there, so H² is
+  quadratic, while the exact stress is linear (1 − η). A square of one order-zero operator cannot have the right
+  centreline behaviour. Any fix needs an even, finite second factor, and I found none that is not a global velocity
+  (which breaks the log layer) or a fit.
+- Decision: **drop the squared Hilbert form**. **Keep** the facts: a scale-free, wall-as-mirror kernel reproduces
+  the channel's log and inner-outer stress to ±15% over y/h 0.05-0.5 with κ alone; and its failure mode (centreline
+  quadratic, pipe geometry) is specific. Asked the coordinator for a prior-art check (Hilbert / order-1 fractional
+  closures with no velocity scale) before any further sketch on it.
+
+## Where the line stands after S1-S5 (for the coordinator's review)
+
+1. The closest published form (Villermaux 2025) fails with one constant (S1, S2).
+2. Charter test 1 is answered: windows on the cross-stream profile need the wall distance for the wall rows and put
+   the mixing layer on the wrong side of the jets (S3, S4).
+3. A scale-free kernel can produce the log layer without wall distance (S5, and S3 part B), but neither form found
+   gets the channel's outer layer.
+4. On paper: no closure on the cross-stream mean profile can pass L5 (wake/jet), local or non-local, because a
+   temporal wake is exactly a temporal jet and the spatial far wake is its limit. The data (Result 79) say the
+   temporal jet carries about 1.7 times the spatial jet's ν_t per U_s b. The jet/wake row is a spatial-development
+   effect, which a kernel in y cannot see.
+Next candidates (none started): (a) a two-dimensional kernel along the mean streamlines that sees non-uniform
+advection (the core outruns the edge in a spatial jet, not in its temporal twin), declared as a sketch with the R79
+ratio 1.7 as its decisive number; (b) the Hilbert closure's outer-layer fix, only if the prior-art check finds the
+square form unpublished and a principled even factor exists.
