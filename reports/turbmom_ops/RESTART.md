@@ -394,3 +394,16 @@ not the 15–27% of D36, which came from Pirozzoli's digitised ε. **Caveat for 
 from that digitised reconstruction, and the same source gave the unconfirmed HUNT #1 Couette anomaly. R99's
 "core excess ≈ 3.2 points" should be re-checked against tabulated ε before anything relies on it (different
 Re_τ: 509/989 against 1975).
+
+**2026-12-11 03:50 UTC. D37 closed as OPEN** (merged at 7dbaa16; both scripts replay).
+- What stands: the exact identity Λ_a ≡ K φ^¼ l_m (K = 7.128), and the cap-existence condition given D35.
+- A9 ("the hierarchy ends at the total-stress zero") is cpflow's existing cap 'W' restated (2W = y₀ exactly), so it
+  is not new.
+- No committed dataset separates it from the U-max, gap and half-gap rivals by more than the 12.8% resolution, so
+  no prediction is frozen.
+- What would test it: budgets from a Couette-type CP DNS (Zhang 2024 or Cheng 2023). That would test 'W' against
+  "no cap" for same-sign stress.
+- Available assumption tests of 'W': KKH CP1 (y₀ against gap) and CP3 (total-stress against Reynolds-stress zero).
+- The Hoyas–Oberlack Couette test (Re_τ 1975) is evidence against 'W' in Couette.
+- Next: an assumption test of 'W' on the KKH budgets (ERCOFTAC case046); a request for CP budgets from the authors;
+  re-checking R99's core excess against tabulated ε.
