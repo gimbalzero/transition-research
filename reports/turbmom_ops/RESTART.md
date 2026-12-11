@@ -555,3 +555,14 @@ replay finishes). The three line leads were launched from 4578a81, before the hi
 `stability`, `nonlocal`, `wildcard` (session ids in lines.json). At the rewrite, each lead must push, then reset to its
 rewritten `line/<id>` branch. Six shallow literature checks of past negatives are stored as leads only
 (prior_art_reports/neg_*.md): a fast cheaper agent finds where to look but did not read a paper.
+
+**17:50 UTC, 2026-12-11. Local gate complete; CI still red.** All 27 logs changed since fb0cfea replay OK locally
+with pinned packages. On the CI runner the fast solver fails (singular factor in two logs, different iteration
+counts in D42). Not reproduced here, including with AMD-type BLAS kernels. Until explained: the fast-solver rows stay
+PROVISIONAL, and the converged free-shear log is NOT wired into the bar (it must first pass on the runner).
+Owner settings today: line leads run on the coordinator's model and are permanent peers; everything started below
+them runs on the child setting.
+
+**18:00 UTC, 2026-12-11.** Owner: only the coordinator runs on the stronger model; leads and everything below run on
+the child setting (in both skills). Owner assigned Codex as second-opinion judge; task posted in Slack (D44, then
+D43). Status summary posted in Slack. D45 reserved for the wildcard line's class statement (wake/plane-jet ratio).
