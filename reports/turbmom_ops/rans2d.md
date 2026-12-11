@@ -15,8 +15,11 @@ records PASS.
   sensitivity of Wilcox's first-point omega condition, which the 1-D code shares; it is not a 2-D error.
 - TMR flat plate with SA on the TMR grids: C_f(0.97) = 0.002723 (-0.2% vs FUN3D incompressible),
   C_D = 0.002855 (-0.2% vs CFL3D compressible), grid change 0.15% / 0.7%.
-- TMR backward step with SA: x_r/H = 6.19 on TMR level 3 (+2.1% vs CFL3D's 6.07, 1.8% from level 4).
-  Finer levels need an iterative linear solver (level 2: about 3 h on one core).
+- TMR backward step with SA: x_r/H = 6.19 on TMR level 3 (+2.1% vs CFL3D's 6.07, 1.8% from level 4) and
+  6.11 on TMR level 2 (+0.7%, -1.3% from level 3), run with the optional fast linear solver (next section).
+- Fast path (2026-12-11, `src/turbmom/rans2d_fast.py`, opt-in): level 3 in about 1.5 min instead of 13 min,
+  level 2 in about 20 min instead of an estimated 2-3.5 h; converged values agree with the default solver to
+  1e-5 relative or better. Level 1 is still out of reach (see "Fast linear solver").
 - Curved-wall separated flows (hump, hill, airfoil, cylinder) need a body-fitted extension (see the last section).
 
 ## Design
@@ -56,12 +59,11 @@ Every row: two (or three) grids; "change" is the change between the two finest g
 | 3a | same | C_D (reference length 2) | 0.002860 (CFL3D, M 0.2, 545x385) | 0.002835 (137x97) | 0.002855 (273x193) | -0.18% | +0.7% (69x49 -> 137x97: +1.0%) | PASS (compressible reference; no incompressible C_D published) |
 | 3b | TMR backward step, SA | reattachment x_r/H | 6.066 (CFL3D C_f file, second-finest grid; TMR page: "near 6.1") | 6.304 (TMR level 4) | 6.193 (TMR level 3) | +2.1% | -1.8% | PASS at 2% between grids; 2.1% above CFL3D |
 | 3b | same | upstream C_f(x/H = -4) / U_c^2 | 0.002978 (CFL3D) | 0.003089 | 0.002991 | +0.4% | -3.2% | grid change > 2% |
+| 3b | same, TMR level 2 (fast path) | x_r/H; C_f(-4)/U_c^2 | 6.066; 0.002978 | 6.193; 0.002991 (level 3) | 6.111; 0.002975 (level 2) | +0.7%; -0.1% | -1.3%; -0.5% | PASS at 2% between grids; x_r not yet asymptotic (order 0.44) |
 
-Not run: the step on TMR level 2 (424x224 cells after trimming, one level below TMR's reference grid). One
-outer iteration takes 5.3 s there, so the 1200-2400 iterations seen on level 3 mean 2-3.5 h on one core; it was
-started and stopped after 32 min to stay within the session budget. Command:
-`python validation/turbmom_rans2d_backstep.py 3 2`. Until it runs, x_r is grid-checked at levels 4/3 only
-(1.8% change), and the upstream C_f is not grid-converged at 2% (3.2% change).
+Level 2 (424x224 cells after trimming, one level below TMR's reference grid) was out of reach with the
+default solver (5.1 s per outer iteration). It now runs with the fast path; see "Fast linear solver" below
+for the three-grid table.
 
 Reading the k-omega row: Wilcox's smooth-wall condition omega = 6 nu/(beta y1^2) at the first point makes the
 discrete solution depend on the first point's height in both codes. komega.py moves -4.7% / -2.2% / -1.2% when it
@@ -87,7 +89,10 @@ U_c = 1.056 at x/H = -4, and C_f is compared after referring it to that velocity
 | turbmom_rans2d_flatplate.py | TMR 69x49 (274 it), 137x97 (444 it) | 16 s + 213 s |
 | turbmom_rans2d_flatplate_273.py | TMR 273x193 (787 it, about 5.4 s per iteration) | 71 min (too long for routine verification; run alone) |
 | turbmom_rans2d_backstep.py | TMR levels 4 (442 it), 3 (1199 it) | 40 s + 797 s |
-| (not run) | TMR step level 2 | estimated 2-3.5 h (5.3 s per iteration) |
+| turbmom_rans2d_fast.py | step levels 4 (both solvers, CFL 50 and 200) and 3 (fast, CFL 50 and 200) | about 7 min |
+| turbmom_rans2d_fast_l3ref.py | step level 3, default solver, more digits | 13 min |
+| turbmom_rans2d_backstep_l2.py | step levels 4, 3, 2, fast path, CFL 200 | about 25 min (run alone) |
+| tests/test_rans2d_fast.py | 4 tests | 2 s |
 | tests/test_rans2d.py | 4 tests | 22 s |
 
 ## Limitations
@@ -97,7 +102,8 @@ U_c = 1.056 at x/H = -4, and C_f is compared after referring it to that velocity
   cylinder are not.
 - **Cost**: each outer iteration factorises the coupled (u, v, p) system with SuperLU. On one core: 24k cells
   (TMR step level 3) about 0.7 s per iteration and 1200 iterations; 52k cells (flat plate 273x193) several s per
-  iteration. Finer grids (step level 1, 400k cells) are out of reach without an iterative solver.
+  iteration with the default solver. The fast path (below) brings step level 2 (95k cells) to about 20 min;
+  step level 1 (380k cells) needs more than 12 s per outer iteration even with it, i.e. hours.
 - **Convergence**: the segregated turbulence update makes the outer iteration linear and sometimes oscillatory.
   Robust recipe used for the separated case: SA `cfl=3`, `nut_relax=0.3`, momentum pseudo-time `cfl=50`,
   Anderson depth 8 (plain Picard limit-cycles at 4e-3 on step level 3). Newton is implemented for the first-order
@@ -116,6 +122,97 @@ U_c = 1.056 at x/H = -4, and C_f is compared after referring it to that velocity
 - **Steady only**: no time accuracy (URANS). Bluff bodies with shedding (cylinder) need it.
 - **Boundary conditions**: velocity inlet + fixed-pressure outlet; no characteristic or total-pressure inflow.
   Inflow profiles can be prescribed per face (Side.un, Side.ut, Side.scal).
+
+## Fast linear solver (`rans2d_fast`, optional, 2026-12-11)
+
+Infrastructure only; no physics changed. Branch `research/turbmom-infra-rans2d-speed`.
+
+**Hook.** `Solver.linsolve` (default `None`) is the only change to `rans2d.py`: when set, the coupled u-v-p
+solve in `iterate` and the scalar solve in `scalar_step` call `linsolve(A, rhs, x0, tag)` instead of
+`spsolve` (x0 = the current state, tag = "flow" or the scalar's node map). With `None` the code path is the
+same calls as before, so every existing log replays unchanged (checked with verify_logs, below).
+
+**Method (`rans2d_fast.install(solver, eta=1e-3)`).** Per system kind (flow, each scalar):
+1. a geometric nested-dissection ordering of the unknowns, computed once from the MAC positions (separator =
+   unknowns within half a cell of the cut, which decouples the halves for this stencil; tested);
+2. SuperLU on the permuted matrix with its own ordering off and pivot threshold 0.01;
+3. the factors are reused across outer iterations as the right preconditioner of a small restarted GMRES on the
+   current matrix, started from the current state; refactorise when GMRES needs more than 12 iterations or does
+   not converge in 40;
+4. the solve stops when the residual has dropped by `eta` from its value at the current state. That initial
+   residual is the residual of the discrete steady equations (the pseudo-time term vanishes at the current
+   state), so a converged outer iteration satisfies the same discrete equations as the default path; only the
+   path to the fixed point changes. `eta=0` gives a fresh factorisation and a direct solve every call.
+
+**Second change: momentum pseudo-time CFL 200 instead of 50.** It is an iteration-path parameter (the
+pseudo-time term vanishes at convergence) and cuts the outer iterations 1.7x (level 4) to 3x (level 3), with
+either solver. The published backstep script keeps CFL 50; the new scripts use 200.
+
+**What was measured and rejected.**
+- Reusing a stale default (COLAMD) LU as a GMRES preconditioner: 30-140 GMRES iterations per solve early
+  in the run (the matrix changes a lot between Picard/Anderson iterates), 6-11 near convergence. Useful only
+  with a cheaper factorisation and an inexact stop.
+- Better orderings than geometric nested dissection: leaf size, choosing the cut by smallest separator, and
+  SuperLU's MMD orderings change fill by less than 5% (42-44M nonzeros at level 2) or are far slower to compute.
+- Threads: SuperLU's triangular solve gives no speed-up with 4 threads in one process; OpenBLAS threads do not
+  help the factorisation. The method is single-core; four cores run four cases.
+- `eta` 0.1 and 0.3: Anderson stalls at dvel 1e-5 (the inexact map is too noisy). 1e-2 and 1e-3 both converge;
+  1e-3 needs fewer outer iterations on level 2 (1155 vs 1480) and is the default.
+- scipy's `gmres`: 40 ms overhead per iteration at level 3 and frequent false non-convergence on the scalar
+  systems; replaced by a 40-line right-preconditioned FGMRES (`rans2d_fast.fgmres`).
+- Not tried: a pressure-Schur (SIMPLE-type) or AMG preconditioner (pyamg is not in requirements-turbmom.txt and
+  was not added), and Newton-Krylov (the existing exact-Jacobian Newton diverges with the lagged second-order
+  correction; the outer iteration count is set by the segregated SA update, not by the linear solver).
+
+**Timings** (one core per case; measured while 3-4 cases ran at once on 4 cores, so single-case times are
+somewhat lower; seconds unless noted):
+
+| TMR level (cells) | default, CFL 50 (published) | default, CFL 200 | fast, CFL 50 | fast, CFL 200 |
+|---|---|---|---|---|
+| 4 (106x56) | 442 it, 42 | 253 it, 24 | 422 it, 16 | 293 it, 13 |
+| 3 (212x112) | 1199 it, 820 | not run | 1021 it, 249 | 343 it, 93 |
+| 2 (424x224) | 5.1 s/it; not run (est. 2-3.5 h) | not run (est. 1200-1500 it x 5.1 s = 1.7-2 h) | eta 1e-2: limit cycle, dvel 2-4e-2 after 1800 it (stopped) | 1155 it, 1185-1242 (three runs, identical values; eta 1e-2: 1480 it, 1438) |
+| 1 (848x448) | - | - | - | not reached (> 12 s/it, 5.9 GB) |
+
+Per outer iteration on level 2: default 5.1 s (2.4 s per coupled SuperLU solve); fast about 1.0 s
+(nested-dissection factorisation 2.0 s, done about every 20-40 iterations; triangular solve 0.065 s, about 6
+per flow solve; assembly and the scalar step about 0.3 s, unchanged Python in rans2d.py).
+
+**Agreement** (`validation/turbmom_rans2d_fast.log`; level-3 default values from
+`validation/turbmom_rans2d_fast_l3ref.log`):
+
+| level | run | it | x_r/H | C_f(-4) | min C_f | largest relative difference from default |
+|---|---|---|---|---|---|---|
+| 4 | default CFL 50 | 442 | 6.30433 | 0.0034634 | -0.0017943 | - |
+| 4 | fast CFL 200 | 293 | 6.30433 | 0.0034634 | -0.0017943 | 4e-9 |
+| 3 | default CFL 50 | 1199 | 6.19290 | 0.0033359 | -0.0018337 | - |
+| 3 | fast CFL 200 | 343 | 6.19290 | 0.0033359 | -0.0018337 | 1.0e-5 (min C_f), 1.2e-7 (x_r) |
+
+All four solver/CFL combinations on level 4 and both fast runs on level 3 agree to 4 significant digits (the
+outer tolerance is 1e-8 on the relative change per iteration, so differences of order 1e-5 are expected).
+
+**Verification on this branch** (session-side; the parent's verification.md entry is still due): verify_logs OK
+for turbmom_rans2d_laminar, _channel, _flatplate, _backstep (default path, edited script: run() gained optional
+arguments), _fast, _fast_l3ref and _backstep_l2; pytest 204 passed, 1 skipped. Not replayed: _flatplate_273
+(71 min; default path, same calls as before).
+
+**Three grids** (`validation/turbmom_rans2d_backstep_l2.log`; levels 4, 3, 2, fast path, CFL 200):
+
+| level | cells | it | x_r/H | vs CFL3D 6.066 | C_f(-4)/U_c^2 | vs CFL3D 0.002978 | min C_f |
+|---|---|---|---|---|---|---|---|
+| 4 | 106x56 | 293 | 6.3043 | +3.9% | 0.003089 | +3.7% | -0.0017943 |
+| 3 | 212x112 | 343 | 6.1929 | +2.1% | 0.002991 | +0.4% | -0.0018337 |
+| 2 | 424x224 | 1155 | 6.1107 | +0.7% | 0.002975 | -0.1% | -0.0018523 |
+
+Changes between levels 3 and 2: x_r -1.33%, C_f(-4)/U_c^2 -0.52%, min C_f +1.0%. Every step number now passes
+the project's two-resolution rule (< 2%); the upstream C_f, which failed it between levels 4 and 3 (3.2%), passes
+between 3 and 2. The x_r sequence is not in the asymptotic range: the observed order is 0.44 (changes -0.111,
+-0.082), so the Richardson value 5.880 (-3.1% from CFL3D) and the fine-grid GCI of 4.7% are not reliable error
+bars. Read the level-2 value as "within 0.7% of CFL3D's second-finest-grid value, still moving about 1% per
+level". min C_f converges at observed order 1.09 (extrapolated -0.001869, GCI 1.1%). A level-1 run would settle
+the order but needs more than 12 s per outer iteration (5.9 GB) with the fast path: hours, not attempted to the
+end. Note that the Cartesian set-up keeps the x = 0 wall-normal distribution everywhere and starts the inflow
+at x = -110 (see "Reading the step rows"), so it is not TMR's grid sequence point for point.
 
 ## What the separated-flow benchmark cases need
 

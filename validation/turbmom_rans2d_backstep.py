@@ -31,7 +31,9 @@ def zeros(x, f):
     return [float(x[k] - f[k] * (x[k + 1] - x[k]) / (f[k + 1] - f[k])) for k in i]
 
 
-def run(level):
+def run(level, fast=None, verbose=False, cfl=50.0):
+    """fast: None (default, direct SuperLU every iteration) or a dict of rans2d_fast.install options;
+    cfl: momentum pseudo-time CFL (an iteration-path parameter; the converged state does not depend on it)."""
     xf = np.loadtxt(os.path.join(DATA, f"grid_{level}levdn_x.txt"))
     yf = np.loadtxt(os.path.join(DATA, f"grid_{level}levdn_y.txt"))
     xf = xf[np.searchsorted(xf, X0 - 1e-9):]
@@ -43,9 +45,14 @@ def run(level):
                {"nut": np.full(ny, 3 * nu)})
     s = R.Solver(xf, yf, nu, W=W, E=R.Side.uniform(ny, R.OUTLET), S=R.Side.uniform(nx, R.WALL),
                  N=R.Side.uniform(nx, R.WALL), solid=solid, closure=R.SA(cfl=3.0), nut_relax=0.3)
+    hook = None
+    if fast is not None:
+        from turbmom import rans2d_fast
+        hook = rans2d_fast.install(s, **fast)
     t = time.time()
-    it = s.solve(iters=4000, tol=1e-8, anderson=8, cfl=50.0)
-    print(f"[level {level}] {nx}x{ny} cells, {it} iterations, {time.time() - t:.0f} s", file=sys.stderr)
+    it = s.solve(iters=4000, tol=1e-8, anderson=8, cfl=cfl, verbose=verbose)
+    wall = time.time() - t
+    print(f"[level {level}] {nx}x{ny} cells, {it} iterations, {wall:.0f} s", file=sys.stderr)
     # bottom-wall shear: downstream floor (S side, x > 0) and upstream floor (top of the step block, y = 1)
     cf = 2 * s.wall_shear("S")
     m = xc > 0
@@ -62,7 +69,7 @@ def run(level):
     i4 = int(np.argmin(np.abs(xc + 4.0)))
     ucore = float(np.interp(5.0, yc, uc[i4]))           # channel-centre velocity at x/H = -4 (upstream 1 < y < 9)
     return dict(n=f"{nx}x{ny}", it=it, xr=xr, zeros=z, cfm4=cfm4, ucore=ucore, res=s.history[-1],
-                cfmin=float(cf[m & (xc < 10)].min()))
+                cfmin=float(cf[m & (xc < 10)].min()), wall=wall, stats=hook.stats() if hook else None)
 
 
 def main():

@@ -195,6 +195,9 @@ class Solver:
         self.nut = np.zeros((nx, ny))
         self.nut_relax = nut_relax    # under-relaxation of the eddy viscosity passed to momentum
         self.history = []
+        # optional linear-solver hook f(A, rhs, x0, tag) -> x, tag "flow" or the scalar's NodeMap;
+        # None (default) = direct SuperLU solve of every system (see rans2d_fast.install)
+        self.linsolve = None
 
     # ---------------- boundary types on the ghost ring ----------------
     def _build_types(self):
@@ -762,6 +765,8 @@ class Solver:
             D = np.ones(n); D[fi] = 0.0
             A = sp.diags(D) @ A + sp.csr_matrix((np.ones(len(fi)), (fi, fi)), shape=(n, n))
             rhs[fi] = val[mask]
+        if self.linsolve is not None:
+            return self.linsolve(A, rhs, phi.ravel(), m).reshape(nx, ny)
         return spla.spsolve(A.tocsc(), rhs).reshape(nx, ny)
 
     def _dc_scalar(self, pe, Fx, Fy):
@@ -794,7 +799,10 @@ class Solver:
     # ---------------- driver ----------------
     def iterate(self, cfl=np.inf, relax=1.0, newton=False):
         A, rhs = self.assemble(cfl, newton)
-        x = spla.spsolve(A, rhs)
+        if self.linsolve is None:
+            x = spla.spsolve(A, rhs)
+        else:
+            x = self.linsolve(A, rhs, np.concatenate([self.u, self.v, self.p]), "flow")
         nu_, nv_ = self.mu.n, self.mv.n
         un, vn, pn = x[:nu_], x[nu_:nu_ + nv_], x[nu_ + nv_:]
         du = np.max(np.abs(un - self.u)) if nu_ else 0.0
