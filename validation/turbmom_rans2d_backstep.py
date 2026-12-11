@@ -58,7 +58,10 @@ def run(level):
     ut = 0.5 * (U[1:nx + 1, j1 + 1] + U[2:nx + 2, j1 + 1])
     cf_up = 2 * nu * ut / (yc[j1] - 1.0)
     cfm4 = float(np.interp(-4.0, xc, cf_up))
-    return dict(n=f"{nx}x{ny}", it=it, xr=xr, zeros=z, cfm4=cfm4, res=s.history[-1],
+    uc = s.cell_u()
+    i4 = int(np.argmin(np.abs(xc + 4.0)))
+    ucore = float(np.interp(5.0, yc, uc[i4]))           # channel-centre velocity at x/H = -4 (upstream 1 < y < 9)
+    return dict(n=f"{nx}x{ny}", it=it, xr=xr, zeros=z, cfm4=cfm4, ucore=ucore, res=s.history[-1],
                 cfmin=float(cf[m & (xc < 10)].min()))
 
 
@@ -72,11 +75,16 @@ def main():
     print(f"reference SA: TMR page 'near x/H = 6.1'; CFL3D C_f file (second-finest grid): x_r/H = {xr_c:.3f},"
           f" C_f(x/H = -4) = {cf_c4:.6f}")
     rows = [run(lv) for lv in levels]
+    print("C_f(-4): upstream floor at x/H = -4, by the inflow velocity; U_c(-4): channel-centre velocity there;")
+    print("C_f/U_c^2: the same C_f referred to the local centre velocity (TMR sets the back pressure so that the")
+    print("upstream Mach number, not the inflow velocity, takes the reference value)")
     print(f"{'TMR level':>9} {'cells':>8} {'iters':>5} {'x_r/H':>7} {'vs CFL3D':>8} {'C_f(-4)':>9} {'vs CFL3D':>8}"
-          f" {'min C_f':>9} {'final dvel':>10} {'dturb':>8}")
+          f" {'U_c(-4)':>7} {'C_f/U_c^2':>9} {'vs CFL3D':>8} {'min C_f':>9} {'final dvel':>10} {'dturb':>8}")
     for lv, r in zip(levels, rows):
+        cfl = r['cfm4'] / r['ucore'] ** 2
         print(f"{lv:>9} {r['n']:>8} {r['it']:5d} {r['xr']:7.3f} {r['xr'] / xr_c - 1:+8.4f} {r['cfm4']:9.6f}"
-              f" {r['cfm4'] / cf_c4 - 1:+8.4f} {r['cfmin']:9.6f} {r['res'][0]:10.1e} {r['res'][1]:8.1e}")
+              f" {r['cfm4'] / cf_c4 - 1:+8.4f} {r['ucore']:7.4f} {cfl:9.6f} {cfl / cf_c4 - 1:+8.4f}"
+              f" {r['cfmin']:9.6f} {r['res'][0]:10.1e} {r['res'][1]:8.1e}")
         print(f"          wall-shear sign changes on the floor (x/H): {', '.join(f'{z:.3f}' for z in r['zeros'][:6])}")
     if len(rows) >= 2:
         a, b = rows[-2], rows[-1]
