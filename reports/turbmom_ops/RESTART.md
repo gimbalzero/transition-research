@@ -60,7 +60,6 @@ geometries without retuning.
 ## In flight (launched 2026-12-11 06:42 UTC from main a450c44; all opus/medium; archive each after merge)
 | Session | Branch | Task |
 |---|---|---|
-| session_017M8mhsZPpjFZUWXYZe5kns | research/turbmom-d39-step-derivation | D39: R61 in 2-D for the step; judge UNSOUND three times (judge/D39_derivation.md); last revision round (ownership is not R61's zero-stress split on Couette-Poiseuille; the front test is a global switch); closes as a scoped negative if the fourth review fails; design in discriminator/R104_design.md |
 | session_017M8mhv3L9Kuo4rmM954yeQ | research/turbmom-infra-rans2d-curv | body-fitted 2-D RANS (new module rans2d_curv.py): TMR hump, then periodic hill |
 | session_017M8mhvG2PfKHFM1kZYCmCS | research/turbmom-infra-rans2d-speed | faster linear solve in rans2d (option only); step on TMR level 2 |
 | session_017M8mhtdTBqEdz6WcVQ77Z9 | research/turbmom-r61-walljet-grid | R61 wall-jet grid convergence and starred similarity rows |
@@ -76,6 +75,10 @@ Merged 07:05 UTC (sessions archived):
   5-20% long on fixed LES profiles; A15's scaling fails again; A23 strained, not broken. With D38, both
   no-new-constant routes to the APG rows are closed; the next APG step needs a new derivation of the outer length
   (it is also too long in ZPG, absorbed by beta), screened on the ZPG march first.
+- D39 (negative, sound with limits; merged 07:10): of the two ownership forms and two fronts examined, none is R61 on
+  every scored row and also defined on the step without new choices. No step solve. Open needs N1-N8 in D39 section 5;
+  leads: ownership by the nearest wall among those passing the stress-sign test (N8), a separation cut of stress
+  regions (N1), a local front criterion (N4). src/turbmom/r61_2d.py keeps only formula-level pieces.
 - Vault heldout1 sealed (9 targets; plaintext on Drive). A reservation that uses it names the rows it can run.
 
 ## Latest (2026-12-11 06:15 UTC: screens, 2-D solver, derivations in flight)
