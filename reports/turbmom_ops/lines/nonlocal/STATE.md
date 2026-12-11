@@ -143,3 +143,58 @@ jet and wake (structural remark above).
   is Reynolds-independent in outer units; (ii) the free-shear order mixing layer < round jet < plane jet < wake in
   ν_t/(U_s δ_ω) is the one any kernel must reproduce, and a window on the cross-stream profile gets the mixing layer
   on the wrong side of the jets.
+
+### 2026-12-11, sketch S4 declared (before running): charter test 1 completed for the boundary layer and free shear
+
+Same window operator and c = κ² as S3 part A. Implied half-width s_imp at each height for the ZPG boundary layer
+(Schlatter and Örlü, Re_θ 4061 and 1410; ν_t = −uv/(dU/dy) from the DNS, window cut at the wall, free end at U_e), and
+for the four free-shear shapes with the band-midpoint ν_t (exact momentum identities, as in S3). Script
+`sketches/s4_implied_span_bl_free.py`.
+**Test (decisive for the window reading of the charter).** Express s_imp in the candidate flow scales: δ_ω (velocity
+difference / maximum shear of the layer), the distance to the nearest zero of the shear or wall, and the local
+von Kármán length |U′/U″|. Keep the window reading if one of them gives s_imp/scale within ±25% across the stress-
+carrying part (stress > 30% of its peak) of the channel (S3), the boundary layer and all four free flows. Otherwise
+the window reading is dropped, and the line moves to kernels that are not windows on the cross-stream profile.
+Expectation: none collapses all six; the wall rows need s ≈ y, which no free-shear scale gives.
+
+**Outcome of S4 (2026-12-11, screen-grade; `sketches/s4_implied_span_bl_free.out`).** No scale collapses the implied
+span: s/δ_ω spreads by 35× in the channel and 6-14× in the boundary layer; distance to the nearest wall or shear zero
+by 1.6× (channel) and 2.4-2.5× (BL) and 12-21× in the jets; the von Kármán length by 1.6-4.3× in wall flows and
+60-900× in free shear. In free shear s/δ_ω is 0.40-0.60 (mixing layer), 0.45-0.80 (round jet), 0.52-0.84 (plane
+jet), 0.79-1.04 (wake): the same order as S3. **Window reading dropped** (charter test 1 answered: on the cross-stream
+profile, only the wall distance collapses the wall rows, and not well in the outer layer).
+
+**Paper note after S4: what separates jet and wake.** A temporal wake is exactly a temporal jet (Galilean shift
+by U_∞ and the reflection x → −x; no small-deficit assumption needed). So a closure on the mean field cannot tell a
+temporal wake from a temporal jet, and the spatial far wake is the temporal wake in the limit U_s/U_∞ → 0. Data
+(Result 79): the temporal jets give S_T = 0.071-0.072, inside the plane-wake band 0.060-0.105 in the same
+normalisation, while the spatial plane jet is 0.100-0.110. With the same ν_t/(U_s b) the exact similarity identities
+give S_T/S_spatial = ⟨fF/2⟩/⟨ξf⟩ = 0.39 for a Gaussian shape; the data give 0.68. So the temporal jet carries about
+1.7 times the spatial jet's eddy viscosity per U_s b on the same mean profile. The wake/jet row is therefore the
+spatial-versus-temporal difference of one flow (plus the initial-condition spread inside the wake band). A kernel in y
+cannot see it; what can is whatever the spatial jet has and its temporal twin has not: non-uniform streamwise
+advection (the edge fluid is slow, the core fast), the axial strain ∂U/∂x, the entrainment inflow. Caveat: the
+temporal DNS are at low Reynolds number (Re_λ 50-100).
+
+### 2026-12-11, sketch S5 declared (before running): a scale-free kernel for the entry exam (Hilbert closure)
+
+Idea (paper). The only order-zero, scale-free, odd linear operator on a line is the Hilbert transform H. With the
+wall acting as a mirror (U extended evenly through each wall, so the channel becomes periodic with period 4h), the
+Hilbert transform of a log profile is exactly constant: H[(u_τ/κ) ln|y|] = (π/2)(u_τ/κ) sgn y. So the closure
+
+    −u′v′ = (2κ/π)² · H[U] · |H[U]|   (sign: that of dU/dy in a wall layer)
+
+has no length and no velocity scale except U itself, gives constant stress with the given κ in a log layer, and
+vanishes on a channel centreline by symmetry (H of an even function is odd), where the total stress also vanishes.
+Walls enter only as the boundary of the integral (the mirror), never as a distance. Known on paper already: (i) it
+fails L5 by the structural remark (wake/jet = 0.39 like every profile closure); (ii) on a mixing layer H[U] grows
+like ln|y| outside the layer, so a mirror-free free stream needs care; (iii) near a wall H[U] ~ y ln y, so the
+stress goes like y² ln² y, not y³ (R7): a viscous damping question for later. Prior art to ask for: Epps and
+Cushman-Roisin's order-1 fractional Laplacian (they report the log law with u_τ as velocity scale); a Hilbert form
+squared with no velocity scale was not in the report.
+**Decisive a-priori test.** On the channel DNS at Re_τ 550, 2000, 4179 and the pipe DNS (same formula on the radial
+line, mirrored through the wall and the axis, no area weighting: a declared simplification), compute the closure's
+stress from the DNS mean profile and compare with the DNS turbulent stress τ − dU⁺/dy⁺. Keep if the ratio is within
+±15% of a Reynolds-independent constant over 50 < y⁺ and y/h < 0.8 in all of them (the constant then replaces
+(2κ/π)²). Drop if the ratio drifts with y/h by more than that, which would mean the outer flow dominates the integral
+in the wrong way. Script `sketches/s5_hilbert.py`. Time box one hour.
