@@ -40,4 +40,10 @@ Each of these was found here as a judged negative. Whether it is textbook, and u
   the wake-to-jet ratio; any non-local model on adverse pressure gradient or recovery after reattachment; a
   flow-derived width that passes the channel exam without wall distance.
 
+**Corrected by the `nonlocal` lead after reading Villermaux (2025) in full (2026-12-11):** (a) its wall form uses a
+different transfer velocity from its free-shear form (a symmetric window about y, not a one-sided average) and
+assumes constant total stress even in the channel; (b) in the wake the paper drops a factor F(0) = 1/(2√(πa)), about
+4, and its wake diffusivity is a quarter of Schlichting's for the same data, so the wake constant cannot be taken from
+the paper; (c) only the mixing-layer rate is argued from first principles, through an asserted factor of 2.
+
 Both reports are leads, read mostly from abstracts. A lead must read the full text before citing a claim.
