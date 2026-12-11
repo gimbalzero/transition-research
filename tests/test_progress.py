@@ -15,7 +15,9 @@ def test_progress_rules():
     sys.path.insert(0, str(ROOT / "tools"))
     import progress
     spec, res = progress.compute()
-    assert any(f["rows"] == {} for f in spec["families"])  # an unbenchmarked family still counts
+    sep = next(f for f in spec["families"] if f["key"] == "sep")
+    assert sum(sep["rows"].values()) == 5            # v2: separated rows frozen before any solver exists
     for r in res:
+        assert dict((f["key"], p) for f, p, _ in r["fam"])["sep"] == 0   # no solver can run them yet: failed
         assert 0.0 <= r["total"] <= 1.0
         assert r["total"] <= (len(spec["families"]) - 1) / len(spec["families"])

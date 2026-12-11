@@ -1,149 +1,209 @@
 {
-  "version": 1,
-  "frozen": "2026-12-11",
-  "note": "Benchmark v1 for the README progress bar. Families are weighted equally. A family's score is rows passed / rows in the benchmark (a row the rule cannot run counts as failed; a value marked * (solver stop test not met) counts as failed). A family with no benchmark rows yet scores 0 and still counts. Only logs that reports/turbmom_ops/verification.md records as PASS are read. Changing this file starts a new version; record it in the history. Per-row logs (scorecard_k format) are matched by row_prefixes; a cell passes only with ✓ and without * (stop test not met) or † (primary and coarse grids differ by more than 2%).",
-  "families": [
+ "version": 2,
+ "frozen": "2026-12-11 (v2: separated rows added; v1 rows unchanged)",
+ "note": "Benchmark v1 for the README progress bar. Families are weighted equally. A family's score is rows passed / rows in the benchmark (a row the rule cannot run counts as failed; a value marked * (solver stop test not met) counts as failed). A family with no benchmark rows yet scores 0 and still counts. Only logs that reports/turbmom_ops/verification.md records as PASS are read. Changing this file starts a new version; record it in the history. Per-row logs (scorecard_k format) are matched by row_prefixes; a cell passes only with ✓ and without * (stop test not met) or † (primary and coarse grids differ by more than 2%). v2 (2026-12-11): the separated-flow family gets five frozen rows, one geometric length per case (reports/turbmom_ops/separated_benchmark_proposal.md, rows 1, 2, 4, 6, 7). No solver can run them yet, so they count as failed; v1 rows and bands are unchanged.",
+ "families": [
+  {
+   "key": "wall",
+   "name": "Pipes, channels, Couette flows",
+   "rows": {
+    "channel": 5,
+    "pipe": 6,
+    "open channel": 6,
+    "plane Couette": 6,
+    "Couette-Poiseuille, fixed wall": 3,
+    "Couette-Poiseuille, moving wall": 3
+   },
+   "row_prefixes": [
+    "channel, Re_tau",
+    "pipe, Re_tau",
+    "open channel, Re_tau",
+    "plane Couette, Re_tau",
+    "Couette-Poiseuille (KKH)"
+   ]
+  },
+  {
+   "key": "bl",
+   "name": "Boundary layers, with pressure gradient",
+   "rows": {
+    "ZPG boundary layer": 9,
+    "APG boundary layers, x = 600": 5,
+    "APG boundary layers, x 1500-2300": 20
+   },
+   "row_prefixes": [
+    "ZPG boundary layer (marched",
+    "APG boundary layer (marched"
+   ]
+  },
+  {
+   "key": "free",
+   "name": "Jets, wakes, mixing layers, wall jet",
+   "rows": {
+    "plane jet": 1,
+    "round jet": 1,
+    "plane wake": 1,
+    "plane wake, marched": 1,
+    "mixing layer r = 0": 1,
+    "mixing layer r = 0.6": 1,
+    "mixing layer r = 0.9": 1,
+    "wall jet S": 1,
+    "wall jet y_m/y_1/2": 1,
+    "wake / plane jet": 1,
+    "round / plane jet": 1
+   },
+   "row_prefixes": [
+    "plane jet, self-similar",
+    "round jet, self-similar",
+    "plane wake, self-similar",
+    "plane wake, marched",
+    "mixing layer, r = 0 (marched)",
+    "mixing layer, r = 0.6 (marched)",
+    "mixing layer, r = 0.9 (marched)",
+    "wall jet, marched",
+    "ratio, self-similar"
+   ]
+  },
+  {
+   "key": "sep",
+   "name": "Separated flows: stall, bluff bodies",
+   "rows": {
+    "backward-facing step x_r": 1,
+    "periodic hill x_reat": 1,
+    "NASA hump bubble length": 1,
+    "NACA 4412 x_sep": 1,
+    "cylinder Re_D 3900 L_r": 1
+   },
+   "row_prefixes": [
+    "backward-facing step",
+    "periodic hill",
+    "NASA hump",
+    "NACA 4412",
+    "circular cylinder"
+   ],
+   "targets": [
     {
-      "key": "wall",
-      "name": "Pipes, channels, Couette flows",
-      "rows": {
-        "channel": 5,
-        "pipe": 6,
-        "open channel": 6,
-        "plane Couette": 6,
-        "Couette-Poiseuille, fixed wall": 3,
-        "Couette-Poiseuille, moving wall": 3
-      },
-      "row_prefixes": [
-        "channel, Re_tau",
-        "pipe, Re_tau",
-        "open channel, Re_tau",
-        "plane Couette, Re_tau",
-        "Couette-Poiseuille (KKH)"
-      ]
+     "row": "backward-facing step x_r",
+     "quantity": "x_r/H, mean zero of bottom-wall C_f",
+     "band": [
+      6.0,
+      6.6
+     ],
+     "source": "data/backstep_driver1985 (Driver & Seegmiller 1985)"
     },
     {
-      "key": "bl",
-      "name": "Boundary layers, with pressure gradient",
-      "rows": {
-        "ZPG boundary layer": 9,
-        "APG boundary layers, x = 600": 5,
-        "APG boundary layers, x 1500-2300": 20
-      },
-      "row_prefixes": [
-        "ZPG boundary layer (marched",
-        "APG boundary layer (marched"
-      ]
+     "row": "periodic hill x_reat",
+     "quantity": "x_reat/H at Re_H 10595, zero of lower-wall shear",
+     "band": [
+      4.4,
+      4.8
+     ],
+     "source": "data/periodic_hill_breuer2009 (Krank et al. DNS; Breuer et al. 2009 LES)"
     },
     {
-      "key": "free",
-      "name": "Jets, wakes, mixing layers, wall jet",
-      "rows": {
-        "plane jet": 1,
-        "round jet": 1,
-        "plane wake": 1,
-        "plane wake, marched": 1,
-        "mixing layer r = 0": 1,
-        "mixing layer r = 0.6": 1,
-        "mixing layer r = 0.9": 1,
-        "wall jet S": 1,
-        "wall jet y_m/y_1/2": 1,
-        "wake / plane jet": 1,
-        "round / plane jet": 1
-      },
-      "row_prefixes": [
-        "plane jet, self-similar",
-        "round jet, self-similar",
-        "plane wake, self-similar",
-        "plane wake, marched",
-        "mixing layer, r = 0 (marched)",
-        "mixing layer, r = 0.6 (marched)",
-        "mixing layer, r = 0.9 (marched)",
-        "wall jet, marched",
-        "ratio, self-similar"
-      ]
+     "row": "NASA hump bubble length",
+     "quantity": "L_b/c = x_reat - x_sep (zeros of C_f)",
+     "band": [
+      0.4,
+      0.49
+     ],
+     "source": "data/hump_greenblatt2006 (Greenblatt et al. 2006; Uzun & Malik)"
     },
     {
-      "key": "sep",
-      "name": "Separated flows: stall, bluff bodies",
-      "rows": {},
-      "row_prefixes": []
+     "row": "NACA 4412 x_sep",
+     "quantity": "x_sep/c, upper surface, alpha 13.87 deg, Re 1.52e6",
+     "band": [
+      0.78,
+      0.87
+     ],
+     "source": "data/naca4412_coles_wadcock1979 (Coles & Wadcock 1979; Wadcock 1987)"
+    },
+    {
+     "row": "cylinder Re_D 3900 L_r",
+     "quantity": "L_r/D, base to zero of mean centreline velocity",
+     "band": [
+      1.3,
+      1.6
+     ],
+     "source": "data/cylinder_re3900_parnaudeau2008 (Parnaudeau et al. 2008 via Pereira et al., Ali et al.); band covers both secondary readings 1.51 and 1.56; the paper itself is still to be checked"
     }
-  ],
-  "rules": [
-    {
-      "label": "Stress-length principle (the default)",
-      "log": "validation/turbmom_scorecard_k.log",
-      "verified_as": "turbmom_scorecard_k",
-      "column": "Principle",
-      "format": "rows"
-    },
-    {
-      "label": "Result 52",
-      "log": "validation/turbmom_scorecard_unified.log",
-      "verified_as": "scorecard_unified",
-      "column": "Result 52"
-    },
-    {
-      "label": "Result 61",
-      "log": "validation/turbmom_unify_r61_scorecard.log",
-      "verified_as": "turbmom_unify_r61_scorecard",
-      "column": "r61",
-      "heldout_log": "validation/turbmom_heldout_r61.log",
-      "heldout_verified_as": "heldout_r61",
-      "no_grid_check": true
-    },
-    {
-      "label": "K2 (c1.0)",
-      "log": "validation/turbmom_scorecard_k.log",
-      "verified_as": "turbmom_scorecard_k",
-      "column": "K2 c1.0",
-      "format": "rows"
-    },
-    {
-      "label": "K2B (c1.0)",
-      "log": "validation/turbmom_scorecard_k.log",
-      "verified_as": "turbmom_scorecard_k",
-      "column": "K2B c1.0",
-      "format": "rows"
-    },
-    {
-      "label": "K1",
-      "log": "validation/turbmom_scorecard_k.log",
-      "verified_as": "turbmom_scorecard_k",
-      "column": "K1",
-      "format": "rows"
-    },
-    {
-      "label": "k-ω (2006), reference model",
-      "log": "validation/turbmom_scorecard_k.log",
-      "verified_as": "turbmom_scorecard_k",
-      "column": "k-w 2006",
-      "format": "rows",
-      "reference": true
-    },
-    {
-      "label": "Spalart–Allmaras, reference model",
-      "log": "validation/turbmom_scorecard_k.log",
-      "verified_as": "turbmom_scorecard_k",
-      "column": "S-A",
-      "format": "rows",
-      "reference": true
-    },
-    {
-      "label": "Stress-length principle (grouped log, fallback)",
-      "log": "validation/turbmom_scorecard_unified.log",
-      "verified_as": "scorecard_unified",
-      "column": "Principle",
-      "fallback_for": "Stress-length principle (the default)"
-    },
-    {
-      "label": "k-ω (2006), reference model (grouped log, fallback)",
-      "log": "validation/turbmom_scorecard_unified.log",
-      "verified_as": "scorecard_unified",
-      "column": "k-w 2006",
-      "reference": true,
-      "fallback_for": "k-ω (2006), reference model"
-    }
-  ]
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "label": "Stress-length principle (the default)",
+   "log": "validation/turbmom_scorecard_k.log",
+   "verified_as": "turbmom_scorecard_k",
+   "column": "Principle",
+   "format": "rows"
+  },
+  {
+   "label": "Result 52",
+   "log": "validation/turbmom_scorecard_unified.log",
+   "verified_as": "scorecard_unified",
+   "column": "Result 52"
+  },
+  {
+   "label": "Result 61",
+   "log": "validation/turbmom_unify_r61_scorecard.log",
+   "verified_as": "turbmom_unify_r61_scorecard",
+   "column": "r61",
+   "heldout_log": "validation/turbmom_heldout_r61.log",
+   "heldout_verified_as": "heldout_r61",
+   "no_grid_check": true
+  },
+  {
+   "label": "K2 (c1.0)",
+   "log": "validation/turbmom_scorecard_k.log",
+   "verified_as": "turbmom_scorecard_k",
+   "column": "K2 c1.0",
+   "format": "rows"
+  },
+  {
+   "label": "K2B (c1.0)",
+   "log": "validation/turbmom_scorecard_k.log",
+   "verified_as": "turbmom_scorecard_k",
+   "column": "K2B c1.0",
+   "format": "rows"
+  },
+  {
+   "label": "K1",
+   "log": "validation/turbmom_scorecard_k.log",
+   "verified_as": "turbmom_scorecard_k",
+   "column": "K1",
+   "format": "rows"
+  },
+  {
+   "label": "k-ω (2006), reference model",
+   "log": "validation/turbmom_scorecard_k.log",
+   "verified_as": "turbmom_scorecard_k",
+   "column": "k-w 2006",
+   "format": "rows",
+   "reference": true
+  },
+  {
+   "label": "Spalart–Allmaras, reference model",
+   "log": "validation/turbmom_scorecard_k.log",
+   "verified_as": "turbmom_scorecard_k",
+   "column": "S-A",
+   "format": "rows",
+   "reference": true
+  },
+  {
+   "label": "Stress-length principle (grouped log, fallback)",
+   "log": "validation/turbmom_scorecard_unified.log",
+   "verified_as": "scorecard_unified",
+   "column": "Principle",
+   "fallback_for": "Stress-length principle (the default)"
+  },
+  {
+   "label": "k-ω (2006), reference model (grouped log, fallback)",
+   "log": "validation/turbmom_scorecard_unified.log",
+   "verified_as": "scorecard_unified",
+   "column": "k-w 2006",
+   "reference": true,
+   "fallback_for": "k-ω (2006), reference model"
+  }
+ ],
+ "frozen_v1": "2026-12-11"
 }

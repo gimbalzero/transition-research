@@ -9,3 +9,4 @@ Rows are never edited after the fact.
 |---|---|---|---|---|---|---|
 | 2026-12-11 | v1 | 46% | Result 61 | 31% | 1/8 | Bar introduced. Four families weighted equally; separated flows have no benchmark yet and score 0. Starting value from logs verified up to Result 99 |
 | 2026-12-11 | v1 | 46% | Result 61 | 28% | 1/8 | Scorecard K verified (fresh worktree 0ab9d2d). Default rule, k-ω and S-A now read from its per-row table, where a value whose two grids differ by more than 2% counts as failed: default 31% → 28%. S-A added as a reference (26%); K-series rules scored (K2B 29%, K2 18%, K1 15%). Result 61's log has no per-row grid check (caveat shown) |
+| 2026-12-11 | v2 | 46% | Result 61 | 28% | 1/8 | Separated flows get five frozen rows (step x_r, hill x_reat, hump L_b, NACA 4412 x_sep, cylinder L_r; bands in progress_benchmark.json). No solver can run them, so they count as failed and the bar is unchanged. Frozen before any model was run on them |

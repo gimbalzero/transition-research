@@ -74,6 +74,8 @@ def read_rows(log, column, families):
     if col is None:
         raise SystemExit(f"progress: no column '{column}' in {log}")
     for f in families:
+        if seen[f["key"]] == 0:          # the log has no row of this family: the rule cannot run it (failed)
+            continue
         if seen[f["key"]] != sum(f["rows"].values()):
             raise SystemExit(f"progress: {log} has {seen[f['key']]} rows for family {f['key']}, "
                              f"benchmark has {sum(f['rows'].values())}")
@@ -169,7 +171,7 @@ def render():
              "benchmark rows that one frozen rule gets inside the measured range (±3% of DNS or ±5% of LES for drag; "
              "the spread across experiments for spreading rates). The same rule and constants must be used for every "
              "family: taking the best rule per family is not allowed. Rows the rule cannot run, and values whose "
-             "solver did not converge, count as failures. Families with no benchmark yet (separated flows) score 0, "
+             "solver did not converge, count as failures. Rows no solver can run yet (separated flows) count as failed, "
              "so the bar cannot reach 100% by ignoring them. Only logs recorded as PASS in "
              "[verification.md](reports/turbmom_ops/verification.md) are read. The bar can go down: adding a hard "
              "family, or a failed re-check, lowers it. Definition: "

@@ -6,248 +6,412 @@
       "id": "rans2d",
       "title": "Steady 2-D incompressible RANS solver (Cartesian, backward-facing step first) with the principle as closure; reproduce the TMR Spalart-Allmaras step before using it",
       "kind": "capability",
-      "families": ["sep"],
+      "families": [
+        "sep"
+      ],
       "blocks": [],
       "p_success": 0.5,
       "p_basis": "no elliptic streamwise solver exists in src/turbmom; verification standard (reproduce TMR SA) is demanding",
       "cost_hours": 16,
       "depends_on": [],
       "status": "running",
-      "evidence": ["reports/turbmom_ops/separated_benchmark_proposal.md"]
+      "evidence": [
+        "reports/turbmom_ops/separated_benchmark_proposal.md"
+      ]
     },
     {
       "id": "sep-bench-v2",
       "title": "Adopt the separated-flow rows (step x_r, hill x_reat, hump L_b, NACA 4412 x_sep, cylinder L_r) as benchmark v2 in progress_benchmark.json",
       "kind": "benchmark",
-      "families": ["sep"],
+      "families": [
+        "sep"
+      ],
       "blocks": [],
       "p_success": 0.9,
       "p_basis": "targets and bands already recorded in five data directories; parent decision plus a history row",
       "cost_hours": 1.5,
       "depends_on": [],
-      "status": "open",
-      "evidence": ["reports/turbmom_ops/separated_benchmark_proposal.md"]
+      "status": "done",
+      "evidence": [
+        "reports/turbmom_ops/separated_benchmark_proposal.md",
+        "reports/turbmom_ops/progress_benchmark.json"
+      ]
     },
     {
       "id": "parnaudeau2008",
       "title": "Obtain Parnaudeau et al. 2008 (Phys. Fluids 20, 085101) and settle the cylinder L_r (1.51 +- 0.02 vs 1.56 +- 0.21 in secondary sources) before freezing that row",
       "kind": "data",
-      "families": ["sep"],
+      "families": [
+        "sep"
+      ],
       "blocks": [],
       "p_success": 0.5,
       "p_basis": "journal paper; open copy not yet found (turbmom-get-papers)",
       "cost_hours": 0.5,
       "depends_on": [],
       "status": "open",
-      "evidence": ["data/cylinder_re3900_parnaudeau2008/README.md"]
+      "evidence": [
+        "data/cylinder_re3900_parnaudeau2008/README.md"
+      ]
     },
     {
       "id": "sep-step-law",
       "title": "Law test: principle on the backward-facing step, x_r/H frozen from a derivation before the 2-D solve",
       "kind": "law",
-      "families": ["sep"],
-      "blocks": [{"family": "sep", "fraction": 0.2}],
+      "families": [
+        "sep"
+      ],
+      "blocks": [
+        {
+          "family": "sep",
+          "fraction": 0.2
+        }
+      ],
       "p_success": 0.25,
       "p_basis": "reattachment is set by free-shear-layer spreading, where the best rule passes 5/11 rows",
       "cost_hours": 4,
-      "depends_on": ["rans2d", "sep-bench-v2"],
+      "depends_on": [
+        "rans2d",
+        "sep-bench-v2"
+      ],
       "status": "open",
-      "evidence": ["data/backstep_driver1985"]
+      "evidence": [
+        "data/backstep_driver1985"
+      ]
     },
     {
       "id": "rans2d-curvilinear",
       "title": "Extend the 2-D RANS solver to body-fitted structured grids (periodic hill, NASA hump, TMR grids)",
       "kind": "capability",
-      "families": ["sep"],
+      "families": [
+        "sep"
+      ],
       "blocks": [],
       "p_success": 0.5,
       "p_basis": "metric terms and periodic/contoured boundaries on top of an unverified Cartesian code",
       "cost_hours": 12,
-      "depends_on": ["rans2d"],
+      "depends_on": [
+        "rans2d"
+      ],
       "status": "open",
-      "evidence": ["reports/turbmom_ops/separated_benchmark_proposal.md"]
+      "evidence": [
+        "reports/turbmom_ops/separated_benchmark_proposal.md"
+      ]
     },
     {
       "id": "sep-hill-hump-law",
       "title": "Law test: periodic hill x_reat and NASA hump bubble length with the frozen rule",
       "kind": "law",
-      "families": ["sep"],
-      "blocks": [{"family": "sep", "fraction": 0.4}],
+      "families": [
+        "sep"
+      ],
+      "blocks": [
+        {
+          "family": "sep",
+          "fraction": 0.4
+        }
+      ],
       "p_success": 0.15,
       "p_basis": "standard RANS over-predicts the hump bubble by about 35% (outside the band, per the proposal)",
       "cost_hours": 6,
-      "depends_on": ["rans2d-curvilinear", "sep-bench-v2"],
+      "depends_on": [
+        "rans2d-curvilinear",
+        "sep-bench-v2"
+      ],
       "status": "open",
-      "evidence": ["data/periodic_hill_breuer2009", "data/hump_greenblatt2006"]
+      "evidence": [
+        "data/periodic_hill_breuer2009",
+        "data/hump_greenblatt2006"
+      ]
     },
     {
       "id": "sep-naca4412-law",
       "title": "Law test: NACA 4412 trailing-edge separation x_sep/c near maximum lift (C-grid, far field)",
       "kind": "law",
-      "families": ["sep"],
-      "blocks": [{"family": "sep", "fraction": 0.2}],
+      "families": [
+        "sep"
+      ],
+      "blocks": [
+        {
+          "family": "sep",
+          "fraction": 0.2
+        }
+      ],
       "p_success": 0.2,
       "p_basis": "APG boundary layers fail for the best rule on 9 of 25 rows; tunnel effects on the target",
       "cost_hours": 8,
-      "depends_on": ["rans2d-curvilinear", "sep-bench-v2"],
+      "depends_on": [
+        "rans2d-curvilinear",
+        "sep-bench-v2"
+      ],
       "status": "open",
-      "evidence": ["data/naca4412_coles_wadcock1979"]
+      "evidence": [
+        "data/naca4412_coles_wadcock1979"
+      ]
     },
     {
       "id": "urans",
       "title": "Unsteady 2-D RANS capability (shedding wake mean) for the cylinder rows",
       "kind": "capability",
-      "families": ["sep"],
+      "families": [
+        "sep"
+      ],
       "blocks": [],
       "p_success": 0.3,
       "p_basis": "time accuracy plus averaging; a steady RANS answer is a different quantity",
       "cost_hours": 30,
-      "depends_on": ["rans2d"],
+      "depends_on": [
+        "rans2d"
+      ],
       "status": "open",
-      "evidence": ["reports/turbmom_ops/separated_benchmark_proposal.md"]
+      "evidence": [
+        "reports/turbmom_ops/separated_benchmark_proposal.md"
+      ]
     },
     {
       "id": "sep-cylinder-law",
       "title": "Law test: circular cylinder Re_D 3900 recirculation length L_r/D",
       "kind": "law",
-      "families": ["sep"],
-      "blocks": [{"family": "sep", "fraction": 0.2}],
+      "families": [
+        "sep"
+      ],
+      "blocks": [
+        {
+          "family": "sep",
+          "fraction": 0.2
+        }
+      ],
       "p_success": 0.15,
       "p_basis": "URANS of the cylinder is sensitive to the closure's wake spreading, a failing family",
       "cost_hours": 6,
-      "depends_on": ["urans", "parnaudeau2008", "sep-bench-v2"],
+      "depends_on": [
+        "urans",
+        "parnaudeau2008",
+        "sep-bench-v2"
+      ],
       "status": "open",
-      "evidence": ["data/cylinder_re3900_parnaudeau2008/README.md"]
+      "evidence": [
+        "data/cylinder_re3900_parnaudeau2008/README.md"
+      ]
     },
     {
       "id": "couette-re-source",
       "title": "Couette budget at Re_tau 1000-2000 from a second source, to separate Reynolds number from the Hoyas-Oberlack source (R100 vs R101)",
       "kind": "data",
-      "families": ["wall"],
+      "families": [
+        "wall"
+      ],
       "blocks": [],
       "p_success": 0.4,
       "p_basis": "R101 settled source at Re_tau 500 only; a tabulated second budget near 1000-2000 is not yet located",
       "cost_hours": 2,
       "depends_on": [],
       "status": "open",
-      "evidence": ["reports/turbmom_results/R100.md", "reports/turbmom_results/R101.md", "data/couette_budget_hoyas2024"]
+      "evidence": [
+        "reports/turbmom_results/R100.md",
+        "reports/turbmom_results/R101.md",
+        "data/couette_budget_hoyas2024"
+      ]
     },
     {
       "id": "capW-kkh",
       "title": "Assumption test of cap 'W' (ledger #9) on the KKH Couette-Poiseuille cases: y0 against gap (CP1), total vs Reynolds-stress zero (CP3)",
       "kind": "assumption-test",
-      "families": ["wall"],
+      "families": [
+        "wall"
+      ],
       "blocks": [],
       "p_success": 0.6,
       "p_basis": "profiles committed; whether the dissipation needed is in the committed files or only in the ERCOFTAC archive is unchecked",
       "cost_hours": 1.5,
       "depends_on": [],
       "status": "open",
-      "evidence": ["reports/turbmom_ops/discriminator/assumptions.md", "data/couette_poiseuille_kkh/README_source.txt"]
+      "evidence": [
+        "reports/turbmom_ops/discriminator/assumptions.md",
+        "data/couette_poiseuille_kkh/README_source.txt"
+      ]
     },
     {
       "id": "r99-reverse",
       "title": "Reverse-order R99 additivity run: core length from DNS with the outer cap kept (ledger #2/#2b)",
       "kind": "assumption-test",
-      "families": ["wall"],
+      "families": [
+        "wall"
+      ],
       "blocks": [],
       "p_success": 0.8,
       "p_basis": "one cpflow change on committed inputs; R99 ran one order only (judge limit)",
       "cost_hours": 1,
       "depends_on": [],
       "status": "open",
-      "evidence": ["reports/turbmom_results/R99.md", "reports/turbmom_ops/judge/R99_audit.md"]
+      "evidence": [
+        "reports/turbmom_results/R99.md",
+        "reports/turbmom_ops/judge/R99_audit.md"
+      ]
     },
     {
       "id": "couette-core-law",
       "title": "Derive and test a Couette-core dissipation-length law (no finite cap of the 2b form exists there), frozen before the solve",
       "kind": "law",
-      "families": ["wall"],
-      "blocks": [{"family": "wall", "rows": ["plane Couette", "Couette-Poiseuille, moving wall"]}],
+      "families": [
+        "wall"
+      ],
+      "blocks": [
+        {
+          "family": "wall",
+          "rows": [
+            "plane Couette",
+            "Couette-Poiseuille, moving wall"
+          ]
+        }
+      ],
       "p_success": 0.15,
       "p_basis": "D34-D37, R87, R89 negatives; no outer-cap form has served Couette and the channel together",
       "cost_hours": 8,
-      "depends_on": ["couette-re-source", "capW-kkh", "r99-reverse"],
+      "depends_on": [
+        "couette-re-source",
+        "capW-kkh",
+        "r99-reverse"
+      ],
       "status": "open",
-      "evidence": ["reports/turbmom_ops/discriminator/assumptions.md"]
+      "evidence": [
+        "reports/turbmom_ops/discriminator/assumptions.md"
+      ]
     },
     {
       "id": "r61-heldout-attrib",
       "title": "Attribute Result 61's held-out failures (HCG peak stress -29%, nu_t -21%; round wake S 0.052; mixing-layer r_m 0.011) to ledger assumptions #4/#5, data only",
       "kind": "assumption-test",
-      "families": ["free"],
+      "families": [
+        "free"
+      ],
       "blocks": [],
       "p_success": 0.7,
       "p_basis": "every input is in the committed held-out log and data directories (lesson 23: parent screen)",
       "cost_hours": 1.5,
       "depends_on": [],
       "status": "open",
-      "evidence": ["validation/turbmom_heldout_r61.log", "reports/turbmom_results/R61.md"]
+      "evidence": [
+        "validation/turbmom_heldout_r61.log",
+        "reports/turbmom_results/R61.md"
+      ]
     },
     {
       "id": "freeshear-law",
       "title": "One free-shear law (same constants) passing the plane wake, round jet, wall jet and ratios together with the jets",
       "kind": "law",
-      "families": ["free"],
-      "blocks": [{"family": "free", "rows": ["round jet", "plane wake", "plane wake, marched", "wall jet S", "wake / plane jet", "round / plane jet"]}],
+      "families": [
+        "free"
+      ],
+      "blocks": [
+        {
+          "family": "free",
+          "rows": [
+            "round jet",
+            "plane wake",
+            "plane wake, marched",
+            "wall jet S",
+            "wake / plane jet",
+            "round / plane jet"
+          ]
+        }
+      ],
       "p_success": 0.1,
       "p_basis": "R62-R97 negatives; nu_t/(sqrt(k) T) differs twofold between mixing layer and wake (D30)",
       "cost_hours": 10,
-      "depends_on": ["r61-heldout-attrib"],
+      "depends_on": [
+        "r61-heldout-attrib"
+      ],
       "status": "open",
-      "evidence": ["reports/turbmom_ops/discriminator/assumptions.md"]
+      "evidence": [
+        "reports/turbmom_ops/discriminator/assumptions.md"
+      ]
     },
     {
       "id": "apg-saturation-law",
       "title": "Derive a saturating pressure-gradient damping of the near-wall length (R73, R81: 16/20 APG rows, overshoot on m18n) and test it frozen",
       "kind": "law",
-      "families": ["bl"],
-      "blocks": [{"family": "bl", "rows": ["APG boundary layers, x = 600", "APG boundary layers, x 1500-2300"]}],
+      "families": [
+        "bl"
+      ],
+      "blocks": [
+        {
+          "family": "bl",
+          "rows": [
+            "APG boundary layers, x = 600",
+            "APG boundary layers, x 1500-2300"
+          ]
+        }
+      ],
       "p_success": 0.15,
       "p_basis": "R81's gain was a cancellation (near-wall l short, outer l long); R86 negative",
       "cost_hours": 8,
       "depends_on": [],
       "status": "open",
-      "evidence": ["reports/turbmom_results/R73.md", "reports/turbmom_results/R81.md", "reports/turbmom_results/R86.md"]
+      "evidence": [
+        "reports/turbmom_results/R73.md",
+        "reports/turbmom_results/R81.md",
+        "reports/turbmom_results/R86.md"
+      ]
     },
     {
       "id": "r61-gridcheck",
       "title": "Re-score Result 61 in the per-row scorecard_k format with the two-grid check (the bar's caveat)",
       "kind": "benchmark",
-      "families": ["wall", "bl", "free"],
+      "families": [
+        "wall",
+        "bl",
+        "free"
+      ],
       "blocks": [],
       "p_success": 0.9,
       "p_basis": "harness exists (scorecard_k); integrity item: it can only lower the bar, so its gain is 0 here",
       "cost_hours": 2,
       "depends_on": [],
       "status": "open",
-      "evidence": ["reports/turbmom_results/scorecard_k.md"]
+      "evidence": [
+        "reports/turbmom_results/scorecard_k.md"
+      ]
     },
     {
       "id": "vault-first-seal",
       "title": "Parent seals the first held-out vault (targets no session has seen) with tools/vault.py",
       "kind": "benchmark",
-      "families": ["wall", "bl", "free", "sep"],
+      "families": [
+        "wall",
+        "bl",
+        "free",
+        "sep"
+      ],
       "blocks": [],
       "p_success": 0.8,
       "p_basis": "tool and rules exist; needs targets not yet read by any session",
       "cost_hours": 1,
       "depends_on": [],
       "status": "open",
-      "evidence": ["reports/turbmom_ops/vault/README.md"]
+      "evidence": [
+        "reports/turbmom_ops/vault/README.md"
+      ]
     },
     {
       "id": "scorecard-k",
       "title": "Converged per-row scorecard (K-series, baselines, discriminating rows) verified PASS",
       "kind": "benchmark",
-      "families": ["wall", "bl", "free"],
+      "families": [
+        "wall",
+        "bl",
+        "free"
+      ],
       "blocks": [],
       "p_success": 1.0,
       "p_basis": "done",
       "cost_hours": 4,
       "depends_on": [],
       "status": "done",
-      "evidence": ["reports/turbmom_results/scorecard_k.md", "validation/turbmom_scorecard_k.log"]
+      "evidence": [
+        "reports/turbmom_results/scorecard_k.md",
+        "validation/turbmom_scorecard_k.log"
+      ]
     }
   ]
 }
