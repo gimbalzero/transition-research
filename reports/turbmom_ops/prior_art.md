@@ -95,3 +95,17 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
 - The closest fixed-horizon rapid-distortion closure is Mann (1994) for the atmospheric surface layer (read through
   Kelly 2018 only): the eddy lifetime constant is fitted per site and the length is a separate input.
 
+### Backlog I8: one-dimensional turbulence, constants across flows (2026-12-11) — [full report](prior_art_reports/odt_constants_across_flows.md)
+
+- In every source read, wall flows and free flows use different constants, and most free flows use a different
+  large-eddy suppression rule from wall flows. No paper was found that carries one set from a wall flow to two free
+  flows.
+- One report with one formulation (Kerstein et al. 2001, SAND2001-8108, read): C = 3.78 (temporal mixing layer),
+  5.55 (temporal wake), 12.73 (channel); Z = 0.02 (free) and 98 (channel). The free-flow values were set by matching
+  the DNS growth rates; the report says these "are not stringent tests". Its suppression rule (median shear) needs no
+  origin, width or elapsed time, and is the same for all three flows.
+- Jets use an elapsed-time rule with an adjustable coefficient and a (virtual) origin (Lignell et al. 2018; Klein et
+  al. 2019, read). Pipe and channel cap the eddy size at a calibrated fraction of the domain.
+- Untried, as far as found: one C, one Z and one origin-free suppression rule applied to a channel and two free flows
+  with spreading rates predicted, not fitted. The two JFM papers (1999, 2001) were not read.
+
