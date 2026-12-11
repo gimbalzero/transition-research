@@ -1932,3 +1932,158 @@ tabulated dissipation. It says nothing about Couette–Poiseuille flows or the p
 **Reading after the D37 revision.** The rival R_2h is exactly cap 'W' in Couette (2W = 2h, H4). Test A is therefore
 evidence against cap 'W' in Couette at Re_τ 1975 with tabulated ε, consistent with R99. It is consistent with both
 A9c variants and does not separate them.
+
+## D38 (2026-12-11). One APG change to Result 61's wall-region length, inner and outer together? Status: BROKEN a priori (negative derivation): assumption A14 (local damping, buffer band) and A15 (R61's entrainment edge in wall regions). No law frozen for the goal; one conditional prediction recorded (expected FAIL)
+
+Planner item `apg-inner-outer-law`. Check scripts (data only, no solver, no march, no scorecard):
+`validation/turbmom_d38_apg_bands.py` and `validation/turbmom_d38_inner_transport.py`, each with its `.log`.
+
+### 1. Question and literature
+
+Question: from the inner-layer momentum balance and the outer stress budget, is there ONE change to R61's
+wall-region length (no switch, no per-flow option, no new constant, parallel flows and ZPG unchanged) that brings the
+APG rows at x = 600 (R61: −17.6 to −26.3%) and x 1500–2300 (m18n +6.7 to +13.9%) inside ±5% of the LES?
+
+R61's wall length in an APG layer, read from the code path (`bl.march(..., r60_beta, r60_geometric=True)`,
+`bl.stress_length_nut(..., s=0.5, tau_forcing)`): τ̂ = (τ_w + y dp/dx)/τ_w ≥ 1, capped at 1, so
+l = κ y (1 − e^{−y⁺/A}) · min(1, 1 − y/(c_eff δ99)), c_eff = 1 + β v_E/u_m. **In an APG, R61's length carries no
+pressure-gradient term at all near the wall**; its only response is through c_eff (the edge).
+
+Literature (not re-read in this session unless stated):
+- Townsend (1961), *Equilibrium layers and wall turbulence*, JFM 11, 97–120: a linear-stress inner layer whose mean
+  velocity follows from the k equation with an energy flux; the defect law fails in strong APG because the layer is not
+  constant-stress (abstract checked; the flux constant was not obtained).
+- Kays & Crawford damping A/(1 + 20.59 p⁺) and Kays–Moffat lag (used in R73, R81); Cebeci–Smith and Nickels bounded
+  forms (R81: leave the near-wall l about 15% short).
+- APG budgets: an outer peak of production and stress that grows with the gradient, and turbulent transport toward the
+  wall (Bobke et al. 2017; Gungor et al. 2022 JFM; Kitsios et al. 2017, arXiv 1708.03039, near-wall dissipation excess
+  in strong APG). Cited for the sign of the transport, not for numbers.
+- Outer mixing length ≈ 0.085–0.09 δ in ZPG (Escudier; Michel); R82/R84: the measured outer l is flat and follows the
+  outer vorticity thickness.
+
+### 2. Governing equations
+
+Two-dimensional incompressible boundary-layer equations, ν = 1 units: u u_x + v u_y = −p_x + τ_y, u_x + v_y = 0,
+τ = (1 + ν_t) u_y. Closure under study: R61's ν_t = l²|u_y| with the length above. Similarity, R61's free-flow rules
+and the parallel-flow balance τ̂ = exact linear stress are untouched.
+
+### 3. Exact consequences
+
+- **E1 (inner balance).** Integrating the momentum equation from the wall: τ⁺(y⁺) = 1 + p⁺y⁺ + I⁺(y⁺), with
+  I⁺ = ∫₀^{y⁺}(U⁺∂U⁺/∂x⁺ + V⁺∂U⁺/∂y⁺)dy⁺ = O(y⁺²). The forcing-set stress τ̂ = 1 + p⁺y⁺ is therefore the stress to
+  first order in y, and only there. At the m18n edge it would read 1 + p⁺δ⁺ ≈ 15, while the true stress has a peak
+  τ_R/τ_w = 1.4–4.4 at η ≈ 0.3 and falls to 0 (`turbmom_d38_apg_bands.log`, `turbmom_d38_inner_transport.log`).
+- **E2 (identity; sympy in the check script).** For any stress linear from its wall value, τ = 1 + a y, the principle's
+  factor τ^p equals (1 − g)^{−p} with g ≡ y τ′/τ. So the channel-calibrated τ^p is a stress-gradient factor: it
+  shortens the length where the stress falls (g < 0) and, continued to g > 0, lengthens it where the stress rises.
+  Channel check: max |(1−g)^{−p} − τ^p| = 1.1e-16.
+- **E3 (bounds and limits).** g → 0 at the wall; g < 1 for every positive stress concave on (0, y], so (1 − g)^{−p}
+  is finite. g ≤ 0 wherever the stress does not rise: parallel flows, ZPG, favourable gradients (including the R86
+  sink flows), and the APG layer above its stress peak. Any factor max((1 − g)^{−p}, 1) is therefore exactly 1 in
+  all of those, so parallel flows, ZPG and sink flows are unchanged by it (bit-identical whenever the computed g ≤ 0).
+- **E4 (where a fixed-stress estimate is valid).** Where τ is fixed by the wall balance (E1), a change of l changes
+  S at fixed τ, and the drag change is −2ΔU⁺/U_e⁺ with ΔU⁺ = ∫ΔS dy⁺. In the outer layer τ is not local: it is set
+  by the integral momentum balance and responds to l itself. Method check on R61 (not a law test): at x = 600 the
+  fixed-stress estimate over y⁺ < 50 alone gives −19.2 / −23.0 / −24.1 / −26.8 / −26.3% against R61's marched
+  −17.6 / −22.0 / −21.2 / −26.1 / −26.3% (|Δ| ≤ 2.9 points). Over the whole layer it fails: m18n x 1500–2300 a-priori
+  totals −12.1 to +0.4% against marched +6.7 to +13.9%. **So the inner band of a law can be predicted without a march;
+  the outer band cannot.**
+
+### 4. Closure assumptions (new ledger rows 14–16)
+
+| # | Statement | Physics | Expected failure | Ledger |
+|---|---|---|---|---|
+| A14 | The buffer-layer length is the local one, κy(1 − e^{−y⁺√τ̂/A}); in R61 with τ̂ capped at 1 | viscous blocking set by the local stress (ledger #7) | buffer layer under APG, where energy arrives from above | new #14 (R61's form of #7) |
+| A15 | The wall-region outer length is R61's edge cap κy(1 − y/(c_eff δ99)), c_eff = 1 + β v_E/u_m | the entrainment front limits the eddies | where c_eff grows with the gradient while the measured l/δ does not | new #15 |
+| A16 | Below the stress peak the length is lengthened by energy transport from above by the factor Φ = max((1 − g)^{−p}, 1), p the channel's 0.639 (E2's continuation; Townsend-type flux ∝ τ^{3/2}) | turbulent transport toward the wall makes P/ε < 1, and l/(κy) = ε/P when ε = τ^{3/2}/(κy) | buffer layer; history (the flux lags) | new #16 |
+
+### 5. Derived results (assumption tests, data only; not evidence for any law)
+
+**A15, the outer band** (`turbmom_d38_apg_bands.log`). l_LES/l_R61 at η = 0.5–0.7 is 0.75–0.86 in ZPG (Schlatter &
+Örlü, Re_θ 1007–3969) and 0.55–0.76 in every APG layer and station, x = 600 included. In absolute terms both are flat
+near 0.08–0.09 δ99. Most of R61's outer excess is therefore **shared with ZPG**, where β's calibration absorbs it
+against the inner deficit (fixed-stress bands in ZPG: inner −0.6 to −3.4, log −2.4 to −3.0, outer +1.7 to +6.0). The
+APG-specific part (ratio APG/ZPG ≈ 0.75–0.95) follows R61's c_eff growth (marched 1.13–1.21, against 1.118 in ZPG,
+`turbmom_unify_r61.log`), which the measured flat l/δ does not show. **A15 broken in APG.** A factor driven by the
+stress gradient cannot remove that part without changing ZPG: above the stress peak g < 0 in both flows (E3).
+
+**A16, the inner band** (`turbmom_d38_inner_transport.log`, 648 station samples per y⁺ at x ≥ 500). M = (l_LES/l_R61)/(the
+same ratio in ZPG at that y⁺). Median M/Φ:
+- y⁺ 30: 0.97–1.07 with Φ from the forcing set (Φ_f), 1.06–1.15 with Φ from the LES total stress (Φ_t);
+- y⁺ 50: Φ_t 0.89–1.01; Φ_f 0.66–0.97 (overshoots at p⁺ > 0.01);
+- y⁺ 20: 1.10–1.30; y⁺ 10: 1.14–1.47, rising with p⁺; the upstream/downstream split is small (1.40 against 1.47 at p⁺ > 0.02).
+
+So A16, with no new constant, accounts for the APG length excess in the overlap (y⁺ 30–50, within about 10%). It
+does not account for the buffer band, where an extra 14–47% remains that grows with p⁺. This is R81's finding again:
+no bounded local form closes the buffer. **A14 broken in the buffer**, and A16 cannot replace it.
+
+**Candidate law L (the only one-change form the derivation supplies).** F = Φ(g) · min(min(τ̂,1)^p, 1 − y/(c_eff δ99)),
+Φ = max((1 − g)^{−p}, 1), g = yτ′/τ from the march's momentum-balance stress τ = (1 + ν_t)u_y (lagged one Picard
+iteration). Amplification multiplies (it is not a limit); limits still compose by min. By E3 it is exactly R61 in
+parallel flows, ZPG and favourable gradients. Calibrated constants: none new (p from the channel; κ, A, c, β as R61).
+Reading Φ_f (g from the forcing set) is **excluded by E1**: it lengthens the whole outer layer without bound
+(Φ_f ≈ 15^0.64 ≈ 5.6 at the m18n edge).
+
+### 6. Prediction (conditional; recorded for L, expected to FAIL)
+
+Method: E4's increment. Predicted marched error = R61's marched x = 600 error + [fixed-stress estimate of L − that of
+R61] over y⁺ < 50 or η < 0.3 (below the stress peak, η_peak = 0.28–0.32 at x = 600).
+
+| Row (x = 600) | R61 marched | increment | **L predicted** |
+|---|---|---|---|
+| b1n | −17.6 | +5.9 | **−11.7** |
+| b2n | −22.0 | +7.9 | **−14.1** |
+| m13n | −21.2 | +9.9 | **−11.4** |
+| m16n | −26.1 | +11.7 | **−14.4** |
+| m18n | −26.3 | +10.6 | **−15.7** |
+
+- **Prediction uncertainty:** ±3 points per row. This combines the realized fraction of an inner increment (on R61,
+  the fixed-stress inner band matches the march to ≤ 2.9 points at a level of 20–27, about ±12% of an increment of
+  6–12 points, so ±1.5) with the stress used for g (LES total stress against the march's lagged flux, and the 5-point
+  smoothing of τ′: ±2).
+- **Measurement spread:** a single LES, with no second source committed. Not quantified.
+- **Numerical error:** the base values are R61's dx 0.02 marches, which are not step-converged (lesson 24: 1–5
+  points). Must be re-solved at dx 0.005/0.0025.
+- **Falsified if** L's marched x = 600 error at the converged step lies outside [prediction ± 3] by more than the
+  two-step change.
+- **Consequence for the goal:** even at the edge of its interval (−8.4) plus 5 points of numerical error, L does not
+  reach −5% on four of five rows. The x = 600 criterion is predicted to FAIL.
+- **Downstream (x 1500–2300), sign only:** L lengthens l below the stress peak and nothing above it, so C_f rises.
+  m18n is already +10 to +14 under R61, so it is predicted to stay above +5%. R73 and R81 saw the same thing with
+  every correct near-wall fix. No number is given, because E4 forbids a fixed-stress estimate of the outer response.
+- **R86 self-similar check:** sink flows have g ≤ 0, so L equals R61 there (E3, exact). Kitsios β 1/39 would change,
+  but cannot be predicted without a march. Not applicable as a blind number.
+
+**Recommendation to the parent: do not reserve a law test of L.** Its own derivation predicts failure on both
+criteria. The x = 600 numbers are recorded only so that a run, if made, can falsify A16's overlap claim.
+
+### 7. SEEN
+
+R61.md and `turbmom_unify_r61{,_scorecard}.log` (all APG rows, c_eff, v_E/u_m); R60.md (APG diagnosis); R73, R81,
+R84 and R86 (verdicts and findings); `turbmom_apg_x600_apriori.log`; `turbmom_apg_lplus_saturation.log`;
+`turbmom_scorecard_k.log` APG rows; every Bobke et al. (2017) LES station at x ≥ 500 and x ≈ 600 (profiles U, uv,
+and C_f only through u_τ normalisation); Schlatter & Örlü ZPG profiles at Re_θ 1007/2001/3969. The prediction is
+**not blind** in the strict sense: L was shaped after the Bobke rows had been seen by this and earlier results, and
+the increment uses the LES profiles at the scored stations. Nothing was fitted to them: L has no new constant, and
+Φ_t was chosen over Φ_f on E1, not on the scores.
+
+### 8. Unresolved
+
+- The buffer-band excess (y⁺ ≤ 20, 14–47%, rising with p⁺). Local stress, bounded forms (R81) and the transport factor
+  (A16) all miss it. It needs either a non-local energy supply into the buffer (a transported quantity, outside R61's
+  algebraic form) or a lag (R81's Kays–Moffat form, which has literature constants). Settled only by a law with its own
+  near-wall energy budget, tested against the Bobke budgets (P, ε, turbulent transport at y⁺ 5–30).
+- The outer band: an outer limit that stays flat near 0.08–0.09 δ99 in both ZPG and APG means replacing A15. That
+  moves ZPG, which carries β's calibration, so it cannot satisfy "ZPG unchanged". R84's plateau forms were the
+  attempts, and they cost 1.45 points of ZPG near the inflow and were not step-converged. A joint re-derivation of the
+  ZPG inner and outer cancellation would be a new item, not a change to R61.
+
+### 9. Check scripts
+
+`validation/turbmom_d38_apg_bands.py` (A15 and E4 bands, ZPG baseline) and `validation/turbmom_d38_inner_transport.py`
+(E2/E3 algebra, the A16 test, the §6 increment). Both are data-only, run in seconds, and are reproduced by
+`tools/verify_logs.py`.
+
+### 10. After the test
+
+No test has been run. Ledger rows 14–16 have been added with this entry's evidence.
