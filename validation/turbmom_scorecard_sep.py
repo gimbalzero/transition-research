@@ -14,17 +14,23 @@ Cases (each on a primary and a coarse grid; the coarse grid is the grid check):
                         over the crest section brought to 1 by rescaling the body force.
   NACA 4412, cylinder   no solver (see the notes printed with the table).
 The SA runs use exactly the settings of the published solver scripts (so their values reproduce those logs). The
-k-omega runs use the same grids, phases and iteration settings with rans2d.KOmega2006 / rans2d_curv.KOmega2006
-(stress limiter on) and the TMR free-stream values for two-equation models (k = 9e-9 a^2, omega = 1e-6 rho a^2/mu,
-i.e. mu_t/mu = 0.009) at the TMR Mach number of each case.
+k-omega runs use rans2d.KOmega2006 / rans2d_curv.KOmega2006 (stress limiter on; the curvilinear port matches rans2d
+on a Cartesian channel to solver tolerance, validation/turbmom_rans2d_curv_komega_channel.log) on the same grids,
+with the TMR free-stream values for two-equation models (k = 9e-9 a^2, omega = 1e-6 rho a^2/mu, i.e. mu_t/mu = 0.009)
+at the TMR Mach number of each case. Each k-omega run starts from the converged SA solution on the same grid
+(kw_start) and uses one iteration recipe for all cases (KW_* below: turbulence pseudo-time CFL 1, nu_t relaxation
+0.3, momentum pseudo-time CFL 50, Anderson depth 8); started from uniform flow, the hump diverged in the start-up
+phase and the step limit-cycled with the SA recipe. Start state and pseudo-time steps change the iteration path, not
+the converged discrete solution. The k-omega primary grid is run only if the k-omega coarse run meets its stop test
+(kw_pair); a diverged run (singular factor) is caught and reported without a value.
 
 Stop test of every run: the solver's own exit test, i.e. the relative velocity change per outer iteration and the
 relative change of the turbulence scalars both below 1e-8 before the iteration cap (step: 4000; hump: 1500 in the
-start-up phase at 1e-6, 2000 in the final phase; hill: 3000 per solve), and for the hill also the body-force loop
+start-up phase at 1e-6, 2000 in the final phase; hill: 3000 per solve; k-omega: 4000 per solve), and for the hill also the body-force loop
 ending on its own test (|U_b - 1| < 1e-5 before the final tight solve) within its 12 rounds.
 
 Usage: python validation/turbmom_scorecard_sep.py [case ...]  (cases: step hump hill; default all). The full run
-takes about 1.5-2 h on one core (run alone; timings go to stderr).
+takes about 2-2.5 h on one core (run alone; timings go to stderr).
 """
 import os
 import sys
@@ -67,6 +73,28 @@ def kw_start(sa, kw, w_floor):
     w = np.maximum(np.sqrt(np.maximum(g["S2"], 0.0) / 0.09), w_floor)
     k = np.maximum(nut * w, 1e-20)
     kw.set_state(np.concatenate([sa.u, sa.v, sa.p, k.ravel(), w.ravel()]))
+
+
+def attempt(fn, *a, **k):
+    """Run one solve; a diverged run (singular factor or non-finite state) returns (None, record without value)."""
+    try:
+        return fn(*a, **k)
+    except (RuntimeError, FloatingPointError, ValueError, np.linalg.LinAlgError) as e:
+        print(f"  [run failed: {type(e).__name__}: {e}]", file=sys.stderr)
+        return None, dict(value=float("nan"), it=0, hist=(float("nan"), float("nan")), stop=False, grid="-",
+                          failed=f"diverged ({type(e).__name__}: {e})")
+
+
+def kw_pair(run_coarse, run_prim):
+    """k-omega on the coarse grid first; the primary grid is attempted only if the coarse run meets its stop test
+    (a non-converged or diverged coarse run already marks the cell *, and the primary grid costs 3-4x more)."""
+    sc, coarse = attempt(run_coarse)
+    if coarse["stop"]:
+        _, prim = attempt(run_prim)
+    else:
+        prim = dict(value=float("nan"), it=0, hist=(float("nan"), float("nan")), stop=False, grid="-",
+                    failed="not attempted: the coarse k-omega run did not meet its stop test")
+    return dict(coarse=coarse, prim=prim)
 
 
 def met(hist):
@@ -121,7 +149,7 @@ def case_step():
     sc, out_sc = step_run("3", "sa")
     sp_, out_sp = step_run("2", "sa")
     out["sa"] = dict(coarse=out_sc, prim=out_sp)
-    out["kw"] = dict(coarse=step_run("3", "kw", start=sc)[1], prim=step_run("2", "kw", start=sp_)[1])
+    out["kw"] = kw_pair(lambda: step_run("3", "kw", start=sc), lambda: step_run("2", "kw", start=sp_))
     return out
 
 
@@ -181,7 +209,7 @@ def case_hump():
     sc, out_sc = hump_run("205x55", "sa")
     sp_, out_sp = hump_run("409x109", "sa", start=sc)
     return dict(sa=dict(coarse=out_sc, prim=out_sp),
-                kw=dict(coarse=hump_run("205x55", "kw", start=sc)[1], prim=hump_run("409x109", "kw", start=sp_)[1]))
+                kw=kw_pair(lambda: hump_run("205x55", "kw", start=sc), lambda: hump_run("409x109", "kw", start=sp_)))
 
 
 # ------------------------------------------------------------------------------------------------ hill
@@ -250,8 +278,8 @@ def case_hill():
     sc, out_sc = hill_run(nxa, nya, da, "sa")
     sp_, out_sp = hill_run(nxb, nyb, db, "sa", start=sc)
     return dict(sa=dict(coarse=out_sc, prim=out_sp),
-                kw=dict(coarse=hill_run(nxa, nya, da, "kw", start=sc)[1],
-                        prim=hill_run(nxb, nyb, db, "kw", start=sp_)[1]))
+                kw=kw_pair(lambda: hill_run(nxa, nya, da, "kw", start=sc),
+                           lambda: hill_run(nxb, nyb, db, "kw", start=sp_)))
 
 
 # ------------------------------------------------------------------------------------------------ table
@@ -281,6 +309,8 @@ def cell(res, band):
 
 
 def fmt_run(r):
+    if "failed" in r:
+        return r["failed"]
     return (f"{r['grid']}: {r['value']:.4f} ({r['it']} it, final change {r['hist'][0]:.1e} / {r['hist'][1]:.1e},"
             f" stop test {'met' if r['stop'] else 'NOT met'})")
 
@@ -321,15 +351,15 @@ def main():
             print(f"  {name.split(' (')[0]}, {LABEL[m]}: primary {fmt_run(p)}; coarse {fmt_run(c)};"
                   f" grid change {ch:+.2%}")
             if key == "hump":
-                for r in (p, c):
+                for r in (r_ for r_ in (p, c) if "failed" not in r_):
                     print(f"      {r['grid']}: x_sep/c {r['sep']:.4f}, x_reat/c {r['reat']:.4f},"
                           f" C_f sign changes in 0.3-1.6: {r['nzero']}, inflow speed {r['uin']:.4f}")
             if key == "hill":
-                for r in (p, c):
+                for r in (r_ for r_ in (p, c) if "failed" not in r_):
                     print(f"      {r['grid']}: x_sep/H {r['sep']:.4f}, wall-shear zeros"
                           f" {' '.join(f'{z:.3f}' for z in r['zeros'])}, U_b {r['ub']:.6f}, body force {r['fx']:.6f}")
             if key == "step":
-                for r in (p, c):
+                for r in (r_ for r_ in (p, c) if "failed" not in r_):
                     print(f"      {r['grid']}: floor wall-shear sign changes x/H {' '.join(f'{z:.3f}' for z in r['zeros'])}")
     print("  NACA 4412 and circular cylinder: '–' for both models. rans2d is Cartesian (no curved walls); rans2d_curv is a")
     print("    single structured block without a C-grid branch cut or far-field boundary (needed for the airfoil) and is")
