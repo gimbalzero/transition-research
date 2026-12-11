@@ -1,0 +1,79 @@
+
+== E1/E2 identity and log-layer limit (sympy)
+Lambda_a == K (nu_t^3/eps)^(1/4), K = C_D^(1/4) (F/C)^(3/4)              OK
+Lambda_a == K phi^(1/4) l_m with l_m = sqrt(nu_t/S), phi = P/eps         OK
+constants C = 0.1374, C_D = 0.8371, F = 2:  K = 7.1281,  kappa_0 = 2.86/K = 0.4012
+kappa_0 within 0.38-0.42 (the log-law kappa the 2.86 y branch implies)   OK
+log layer: Lambda_a = K kappa y (= 2.86 y iff kappa = kappa_0)           OK
+1/L_c^2 = (1/K^2)[1/(phi^(1/2) l_m^2) - 1/(kappa_0 y)^2]                 OK
+
+== E3 centreline and Couette-centre limits
+channel/pipe centre: nu_t -> 1/a1 (finite), P -> 0                       OK
+channel/pipe centre: l_m -> infinity but nu_t^3/eps_c finite (Lambda_a finite, eps_c = import) OK
+Couette: l_m = sqrt(tau)/S = nu_t/u_tau  (tau = u_tau^2)                 OK
+
+== E4 transport import at a symmetry plane (m = 0) or axis (m = 1)
+m = 0: T(centre) = -f1
+import at the centre = -(1+m) dF/dr  (m = 0)                             OK
+m = 1: T(centre) = -2*f1
+import at the centre = -(1+m) dF/dr  (m = 1)                             OK
+
+== H1 attached-eddy hierarchy with linear total stress (A9)
+I(s) = s lambda/y_0 and tau(lambda) = 0 force lambda_top = y_0, I(s) = s OK
+with I(s) = s: tau/tau_w = 1 - y/y_0 exactly                             OK
+
+== H2 plane Couette-Poiseuille: two hierarchies meeting at the zero-stress plane
+y < y_0: fixed-wall hierarchy alone = exact stress                       OK
+y > y_0: moving-wall hierarchy alone = exact stress                      OK
+
+== H3 plane Couette (tau uniform): symmetric overlapping decomposition
+two same-sign hierarchies, equal tops: lambda = 2h (the only symmetric solution) OK
+A9 (no zero-stress plane -> no top) instead takes Couette as lambda_top -> infinity; the decomposition is not unique (one hierarchy with lambda -> infinity also gives tau = 1).
+
+== D decomposition on SEEN DNS at y/l = 0.4, 0.5, 0.6 (u_tau = 1, wall units)
+Lambda_a/(2.86 y) = phi^(1/4) * sqrt(tau_t/tau_w) * S_log/S * (kappa/kappa_0 = 1);  S_log = 1/(kappa_0 y)
+case                      Re_tau |    phi sq_tau Slog/S | La/2.86y     Lc_a    eps_l  nut/u l identity
+Lee–Moser 1000              1001 |  0.944  0.700  0.802 |   0.555    0.941    1.115   0.0602 2.2e-16
+Lee–Moser 5200              5186 |  0.906  0.702  0.844 |   0.580    1.005    1.160   0.0665 2.2e-16
+Hoyas–Jiménez 2000          2004 |  0.915  0.702  0.820 |   0.565    0.965    1.170   0.0650 2.2e-16
+Hoyas–Jiménez 550            547 |  0.950  0.696  0.821 |   0.566    0.968    1.060   0.0605 2.2e-16
+Hoyas–Jiménez 950            934 |  0.953  0.699  0.801 |   0.554    0.938    1.111   0.0590 3.3e-16
+Pirozzoli pipe 180           180 |  0.911  0.684  0.819 |   0.548    0.924    1.429   0.0577 2.2e-16
+Pirozzoli pipe 500           495 |  1.026  0.695  0.698 |   0.490    0.791    1.266   0.0547 2.2e-16
+Pirozzoli pipe 1140         1137 |  1.030  0.698  0.658 |   0.465    0.737    1.373   0.0479 2.2e-16
+Pirozzoli pipe 2000         1976 |  0.947  0.704  0.663 |   0.463    0.732    1.582   0.0501 2.2e-16
+Pirozzoli pipe 3000         3028 |  0.890  0.704  0.699 |   0.479    0.767    1.696   0.0519 2.2e-16
+Pirozzoli pipe 6000         6019 |  0.901  0.703  0.720 |   0.494    0.799    1.679   0.0530 4.4e-16
+El Khoury 180                181 |  0.727  0.680  0.847 |   0.534    0.890    1.580   0.0621 2.2e-16
+El Khoury 360                361 |  0.849  0.690  0.750 |   0.499    0.810    1.564   0.0532 2.2e-16
+El Khoury 550                550 |  0.870  0.693  0.707 |   0.476    0.760    1.594   0.0470 2.2e-16
+El Khoury 1000               999 |  0.823  0.689  0.695 |   0.458    0.723    1.711   0.0478 4.4e-16
+Sillero et al. 4000         1307 |  1.067  0.779  0.542 |   0.431    0.670    0.831   0.0322 2.2e-16
+Sillero et al. 6500         1989 |  1.058  0.812  0.517 |   0.428    0.664    1.070   0.0338 2.2e-16
+Pirozzoli Couette 171        170 |  0.880  0.986  1.087 |   1.038      inf    3.611   0.3173 4.4e-16
+Pirozzoli Couette 260        258 |  0.953  0.990  1.049 |   1.026      inf    3.481   0.3384 2.2e-16
+Pirozzoli Couette 507        509 |  1.010  0.996  1.097 |   1.095      inf    2.697   0.5317 2.2e-16
+Pirozzoli Couette 986        989 |  1.020  0.997  1.099 |   1.099      inf    2.832   0.5464 2.2e-16
+identity E1 reproduces the D35 Lambda_a to 1e-10 in every case           OK
+(eps_l and nut/u l are the y/l = 0.9 values: eps l/u_tau^3 and nu_t/(u_tau l), the nearest to the centre)
+channel/pipe at Re_tau ~ 1000 (2 channel, 2 pipe cases): Lambda_a ratio 1.202 = phi^(1/4) 1.006 x sqrt(tau) 1.008 x S_log/S 1.185
+channel/pipe at y/l = 0.9: eps l/u^3 ratio 0.722, nu_t/(u l) ratio 1.246
+sqrt(tau) factor identical in channel and pipe (exact linear stress, viscous part < 1%) OK
+
+== P frozen prediction: Kuroda-Kasagi-Hirata CP3 (CP1, CP2 secondary) (data/couette_poiseuille_kkh, NOT opened)
+c_L (designated: channel, all 5 cases, y/h 0.4-0.6): 0.941 1.005 0.965 0.968 0.938  mean 0.963  min 0.938  max 1.005
+CP1: y_0 = 1.556 delta, y_0+ = 230; low-Re factor pipe 1.163, BL 1.157 -> band x[1, 1.163]
+     A9 prediction  L_c,a/y_0 = 1.053  (band 0.892-1.226)  = 1.64 delta (band 1.39-1.91)
+     rival R1 (cap scales with half-gap delta): L_c,a/y_0 = 0.573-0.788;  rival R2 (Couette-like): no cap
+CP2: y_0 = 1.813 delta, y_0+ = 276; low-Re factor pipe 1.134, BL 1.150 -> band x[1, 1.150]
+     A9 prediction  L_c,a/y_0 = 1.047  (band 0.892-1.213)  = 1.90 delta (band 1.62-2.20)
+     rival R1 (cap scales with half-gap delta): L_c,a/y_0 = 0.492-0.669;  rival R2 (Couette-like): no cap
+CP3: y_0 = 1.974 delta, y_0+ = 304; low-Re factor pipe 1.119, BL 1.142 -> band x[1, 1.142]
+     A9 prediction  L_c,a/y_0 = 1.043  (band 0.892-1.205)  = 2.06 delta (band 1.76-2.38)
+     rival R1 (cap scales with half-gap delta): L_c,a/y_0 = 0.452-0.610;  rival R2 (Couette-like): no cap
+CP1: A9 band and rival R1 band do not overlap                            OK
+CP2: A9 band and rival R1 band do not overlap                            OK
+CP3: A9 band and rival R1 band do not overlap                            OK
+
+FROZEN (decisive): KKH CP3, fixed-wall side, mean over y/y_0 = 0.4, 0.5, 0.6 of the D35 active cap (F = 2):
+  L_c,a / y_0 = 1.04, falsified if outside 0.89-1.20  (i.e. L_c,a = 2.06 delta, band 1.76-2.38 delta)

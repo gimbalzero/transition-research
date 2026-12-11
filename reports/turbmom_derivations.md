@@ -1665,3 +1665,186 @@ makes Couette worse (−23.1% against −14.4%) and at 258 barely helps (−12.3
 lengths, cpflow's D7 energy equation gives −3.9%/−2.9% at Re_τ 509/989 and −0.9% for the channel, a FAIL by the
 frozen test, not distinguishable. "Most of the deficit is the length" and "the residual is core energy transport"
 are withdrawn as findings; they remain hypotheses.
+
+## D37 (2026-12-11). What sets the outer cap L_c of the active dissipation length? Status: READY TO FREEZE (judge DERIVATION pending)
+
+Check script: `validation/turbmom_d37_cap_hierarchy.py` (+ `.log`; replays with `tools/verify_logs.py`). Every number
+below is in that log. No solver was run, and no Couette–Poiseuille profile or budget was opened.
+
+### 1. Question and literature
+
+Question: in 1/Λ² = 1/(2.86y)² + 1/L_c², with Λ the active dissipation length of D35 (F = 2), what sets L_c, using
+only the governing equations plus stated closures?
+
+What is known:
+- **Mixing-length outer limits (empirical).** Nikuradse's pipe formula l_m/R = 0.14 − 0.08(1−y/R)² − 0.06(1−y/R)⁴;
+  Escudier's l_m = min(κy, 0.09δ) and Michel's 0.085δ tanh(κy/0.085δ) for boundary layers. These are fits per flow
+  family. None is derived, and none says why plane Couette has no limit.
+- **Integral length-scale prescriptions.** Blackadar (1962, J. Geophys. Res. 67) l = κz/(1 + κz/λ₀). Mellor &
+  Yamada (1982, Rev. Geophys. 20, 851) use a diagnostic l₀ = α∫zq dz/∫q dz, usually quoted with α ≈ 0.1 (I could not
+  confirm the value of α from the source in this session). Rotta (1951) and the Mellor–Yamada q²l equation transport
+  kL and need a wall-proximity function. Any energy-weighted centroid gives Couette a finite l₀ of order αh,
+  because q is nearly uniform across Couette's core. These prescriptions therefore predict a Couette cap, which the
+  SEEN data contradict.
+- **ε/ω equations.** Their outer behaviour is set by calibrated C_ε2, σ_ε (or β, σ_ω). The committed k-ω 2006
+  underpredicts Couette drag by 7.6–13.3% (`validation/turbmom_scorecard_unified.log`). So the standard length
+  equations do not supply the missing physics either.
+- **Attached eddies.** Townsend (1976): a self-similar hierarchy of wall-attached eddies, top size ~δ. Perry & Chong
+  (1982) and Perry & Marusic (1995): Reynolds stress built as ∫ I(y/λ) dλ/λ over a hierarchy. Woodcock & Marusic
+  (2015, Phys. Fluids 27) give its statistics. Inactive motion (Townsend; Bradshaw 1967) is the k that carries no
+  stress. D35 already separated it out through k_a.
+- **Pipe ≠ channel in the outer region.** Monty, Hutchins, Ng, Marusic & Chong (2009, JFM 632, 431) measured outer
+  structural differences between pipe, channel and boundary layer at matched Re. She, Chen & Hussain (2017, JFM 827,
+  322) fit a stress-length (mixing-length) "core layer" with separate parameters for channel and pipe. The
+  difference is documented but not derived.
+- **Couette rollers.** Pirozzoli, Bernardini & Orlandi (2014, JFM 758, 327): gap-spanning large-scale streamwise
+  rollers in plane Couette flow.
+
+### 2. Governing equations
+
+Steady, fully developed, incompressible flow, statistically homogeneous in x and z.
+- Mean momentum: plane flows have dτ/dy = dP/dx (constant), so the total stress τ = ν dU/dy − ⟨uv⟩ is **linear in
+  y** (channel, Couette, Couette–Poiseuille). In the pipe, d(rτ)/dr = r dP/dx, so τ = τ_w(1 − y/R): linear too. The
+  boundary layer's stress is not exactly linear (mean advection).
+- k budget: 0 = P − ε + T + D_ν, with P = −⟨uv⟩ dU/dy and T the turbulent and pressure transport. In outer units,
+  away from the wall, D_ν is negligible.
+- The closure under study (D7 + D35): ε = C_D k^{3/2}/Λ and ν_t = C√k·(Λ/2). The active energy is
+  k_a = (F ν_t ε/(C C_D))^{1/2} with F = 2, and Λ_a = C_D k_a^{3/2}/ε. Constants are C = 0.1374 and C_D = 0.8371 (D7,
+  unchanged).
+
+### 3. Exact consequences (no closure)
+
+- **E1 (identity: the active length is a mixing length).**
+  Λ_a = K (ν_t³/ε)^{1/4} = K φ^{1/4} l_m,
+  where K = C_D^{1/4}(F/C)^{3/4} = 7.128, φ = P/ε and l_m = (ν_t/S)^{1/2} = |⟨uv⟩|^{1/2}/S is Prandtl's mixing length.
+  Equivalently Λ_a/(2.86y) = φ^{1/4} · (τ_t/τ_w)^{1/2} · (S_log/S), with S_log = u_τ/(κ₀y). The identity reproduces
+  the D35 Λ_a to machine precision in all 21 cases.
+- **E2 (log-layer limit and the cap condition).** With φ = 1 and l_m = κy, Λ_a = Kκy. This equals 2.86y iff
+  κ = κ₀ ≡ 2.86/K = 0.401, so the D7 constants and the 2.86y branch are mutually consistent. Then
+  1/L_c² = K⁻²[1/(φ^{1/2} l_m²) − 1/(κ₀y)²], so **a finite cap exists iff φ^{1/4} l_m < κ₀y**. The cap is not an
+  independent property of the flow. It is the outer departure of the mixing length from κy, weighted by (P/ε)^{1/4}.
+- **E3 (centres).** At a channel or pipe centre, τ ∝ (1−η) and S ∝ (1−η): ν_t is finite, P → 0 and l_m → ∞, but
+  Λ_a = K(ν_t,c³/ε_c)^{1/4} stays finite, with ε_c supplied entirely by transport import. In Couette, τ = τ_w
+  everywhere in the outer region, so l_m = ν_t/u_τ and S is finite at the centre.
+- **E4 (geometry of import).** With an odd flux F ≈ f₁r, the import at a symmetry plane (m = 0) or axis (m = 1) is
+  T_c = −(1+m)f₁. For the same flux slope, a pipe axis receives twice the import of a channel mid-plane.
+- **E5 (channel and pipe).** Their τ/τ_w(η) is identical, so at equal η, Λ_a(channel)/Λ_a(pipe) can differ only
+  through φ and S. Measured at Re_τ ≈ 1000 (two codes each), the ratio is 1.202 = φ^{1/4} 1.006 × √τ 1.008 ×
+  S_log/S 1.185. **The 1.30 cap difference is entirely the pipe's larger outer velocity gradient (its stronger
+  wake).** The stress has no part in it, and neither does P/ε. Near the centre (y/ℓ = 0.9) the pipe dissipates more
+  (ε ratio channel/pipe 0.72) and has less eddy viscosity (ν_t ratio 1.25), which is the sign E4 suggests.
+- **E6 (all families, mid-layer y/ℓ 0.4–0.6).** Λ_a/2.86y: channel 0.55–0.58; pipe 0.46–0.55; boundary layer 0.43;
+  Couette 1.03–1.10. Couette is the only flow where S_log/S > 1 (1.05–1.10) and √τ ≈ 1. In the boundary layer
+  S_log/S = 0.52–0.54: it has the strongest wake.
+- **H1 (hierarchy algebra; exact given A9's representation).** If τ(y)/τ_w = ∫_{y/λ}^{1} I(s) ds/s, a single
+  hierarchy of top size λ, and τ is linear with its zero at y₀, then differentiating gives I(s) = sλ/y₀, and
+  τ(λ) = 0 gives λ = y₀. **The shape I(s) = s and the top λ_top = y₀ are forced, and unique.** Every plane
+  linear-stress flow therefore has the same eddy shape and differs only in λ_top = distance to the zero-stress plane.
+- **H2.** In plane Couette–Poiseuille, two hierarchies with tops y₀ (fixed wall) and 2δ − y₀ (moving wall), meeting
+  at y₀ without overlap, reproduce the exact linear stress on both sides.
+- **H3.** In plane Couette (τ uniform) the decomposition is not unique. The symmetric two-hierarchy solution has
+  λ = 2h; a single hierarchy with λ → ∞ also gives τ = 1. The algebra cannot pick between them. A9 makes the choice
+  (below).
+
+### 4. Closure assumptions
+
+| # | Statement | Physics | Expected failure | Ledger |
+|---|---|---|---|---|
+| A9 | **The attached hierarchy of a wall ends only at a plane where the total stress changes sign: λ_top = y₀ (distance to the zero-stress plane), λ_top = ∞ if τ never vanishes. In plane linear-stress flows the active outer statistics are similar in y/λ_top: S y/u_τ = G(y/λ_top) and ε y/u_τ³ = Ĵ(y/λ_top), the same G and Ĵ for every such flow.** | Eddies attached to one wall carry one sign of stress. Beyond y₀ the stress has the other wall's sign, so the eddies there belong to the other wall. With no sign change (Couette), same-sign structures from both walls merge into gap-spanning rollers. H1 makes the eddy shape I(s) = s identical across these flows. | (a) Low Re, where viscous stress shifts the zero of ⟨uv⟩ away from that of τ. (b) An opposite wall inside the hierarchy (y₀ ≈ 2δ): impermeability could cap it. (c) Non-plane geometry (pipe: E4/E5) and free edges (boundary layer), which fail as SEEN. | new #9 |
+| A10 | Axisymmetric convergence shortens the active length: the pipe's larger outer S (E5) is tied to its axis import (E4) | E4 kinematics | Not derived to a number; stated so that the pipe row is attributed, not hidden | new #10 |
+| A11 | A free, intermittent edge or an outer stress maximum (boundary layer, APG) ends the hierarchy before τ → 0 | D33 intermittency, Kitsios APG stress peak | Not derived to a number | new #11 |
+| — | #2 (wall branch 2.86y) and #6 (one C_D) are used unchanged | | | #2, #6 |
+
+What A9 explains and fails on the SEEN rows:
+- **Channel** (λ_top = h): calibration.
+- **Couette** (λ_top = ∞): no cap, as observed. The algebra (H3) also allows λ = 2h, which A9 rejects. Had 2h been
+  the rule, Couette would show a cap of about 1.9h, which is not seen (Λ_a/2.86y = 1.03–1.10).
+- **Pipe** (λ_top = R): predicts 0.94–1.01R against 0.72–0.80R measured. **Fails (−25%).** Attributed to A10: E5
+  shows the whole gap is S, i.e. the outer gradient, not the stress.
+- **ZPG boundary layer**: τ → 0 near δ, so A9 predicts ≈ 0.97δ against 0.66δ. **Fails.** Attributed to A11.
+- **Strong APG** (0.15δ): **fails.** Attributed to A11.
+
+**A9 alone explains 2 of the 6 SEEN families.** It is offered as the plane-flow part of the cap, and it is tested
+exactly where A10 and A11 are absent.
+
+### 5. Derived results
+
+- By A9 (similarity in y/λ_top) and E1, Λ_a = y·f(y/λ_top), so **L_c = λ_top · g(y/λ_top)**. The cap scales with
+  the distance to the zero-stress plane, and the shape function g is the channel's. The channel profile of L_c,a is
+  flat (0.91–0.95h for Lee–Moser 1000 and 0.97–1.01h for 5200 over y/h 0.3–0.8, `turbmom_d35_active_length_cap.log`), so g is nearly constant on 0.3–0.8.
+- **Limits:** Couette–Poiseuille with y₀ → ∞ goes to Couette (no cap). y₀ = h is the channel. y₀ → 2δ (zero stress
+  at the moving wall) gives a fixed-wall hierarchy that spans the gap.
+- **Calibrated constants: 1.** c_L = g averaged over y/λ 0.4–0.6, from the designated channel set (Lee–Moser
+  1000/5200 and Hoyas–Jiménez 550/950/2000): mean 0.963, range 0.938–1.005.
+- **Ranges (not fitted constants).** A low-Re factor, taken from the SEEN pipe and boundary-layer rise of L_c,a
+  between Re_τ ≈ y₀⁺ and 550–1000. There is no channel ε at Re_τ < 547 in the repository. The factor runs
+  1.000–1.142 at y₀⁺ = 304. The D7 constants C, C_D and 2.86 are not re-tuned. The count of calibrated constants is
+  1.
+- **Unresolved by A9:** the value of g (needs G and Ĵ, which the equations do not give); the pipe (A10); the
+  boundary layer and APG (A11).
+
+### 6. Prediction (frozen; decisive)
+
+**Case:** Kuroda, Kasagi & Hirata plane Couette–Poiseuille DNS **CP3** (`data/couette_poiseuille_kkh`): U_wδ/ν = 3000,
+Re_τ,f = 154, Re_τ,m = 17.7. The total-stress zero is at y₀ = 1.974δ from the fixed wall (README), so the fixed
+wall's hierarchy spans essentially the whole gap. This is the case where A9 is most strained (failure (b): the
+opposite wall sits at the hierarchy top), and the committed k-ω 2006 misses the moving-wall Re_τ by +72.6% there.
+
+**Quantity:** the D35 active cap (F = 2, C and C_D as D35), measured from the fixed wall. ν_t = −⟨uv⟩/(dU/dy) and
+ε is the DNS dissipation of k from the KKH budget files (ERCOFTAC case 046 archive, not yet downloaded). Take the
+mean of L_c,a at y/y₀ = 0.4, 0.5, 0.6, which is y = 0.79, 0.99, 1.18δ.
+
+**Prediction:** **L_c,a / y₀ = 1.04, band 0.89–1.21**, i.e. **L_c,a = 2.06δ (1.76–2.38δ)**. The band is the
+channel's spread of c_L times the low-Re factor, ±5% for the convergence of a 1990-era 128×97×128 DNS and for the
+reduction.
+
+**Falsified if** the measured mean lies outside 0.89–1.21 y₀, or if there is no finite cap at the three stations.
+
+Rivals the same measurement separates:
+- **R1:** the cap scales with the half-gap δ, as in a channel. This predicts 0.45–0.61 y₀.
+- **R2:** Couette-like, because a wall moves. This predicts no cap.
+- **R3:** the opposite wall bounds the eddies. This predicts a cap of order the distance to the moving wall, about
+  1δ, which falls inside R1's band.
+
+Secondary consequences (not decisive): CP1 (y₀ = 1.556δ) 1.05 (0.89–1.23) y₀; CP2 (least converged) 1.05
+(0.89–1.21) y₀.
+
+### 7. SEEN (opened before writing items 4–6)
+
+- Entries D33–D36.
+- `reports/turbmom_ops/independent_active_caps.md`.
+- `validation/turbmom_d35_active_length_cap.{py,log}` and `turbmom_d35_independent_active_caps.py`.
+- The channel, pipe, ZPG and Couette budget data those scripts read; the decomposition is reduced in this
+  entry's log.
+- `reports/turbmom_ops/discriminator/assumptions.md`.
+- `validation/turbmom_scorecard_unified.log`, including the KKH CP1–CP3 drag rows: k-ω 2006 CP3 moving wall +72.6%,
+  principle +55.3%.
+- `data/couette_poiseuille_kkh/README_source.txt`, in full. It gives the case parameters, the total-stress zeros
+  1.556/1.813/1.974δ, the ⟨uv⟩ zeros, the U maxima, the wall-gradient checks and the column list.
+- The first four comment lines of `kkh_cp1.dat`. No profile values.
+- The first 2500 characters of the README of each other `data/couette_poiseuille*` directory (parameters only).
+- Not opened: any KKH profile or budget values, any Couette–Poiseuille cap, any solver run.
+
+### 8. Unresolved
+
+- g itself, which needs the outer G and Ĵ.
+- Why the pipe's outer gradient is 18.5% larger (A10). E4 gives a sign only. A pipe-versus-channel core energy
+  balance (the import ε_c − P with measured T) would settle whether axis convergence is the cause.
+- The boundary-layer and APG caps (A11).
+- Whether a wall at the hierarchy top caps it: CP3 tests this.
+- A channel ε at Re_τ ≈ 180–300 would remove most of the low-Re band.
+
+### 9. Check script
+
+`validation/turbmom_d37_cap_hierarchy.py`. It checks the following, with sympy where possible:
+- E1–E4 and H1–H3.
+- The E1 identity against D35, numerically, for all 21 cases.
+- The E5 decomposition.
+- That the A9 and R1 bands do not overlap, for CP1–CP3.
+- It prints the frozen number.
+
+It opens no Couette–Poiseuille data file.
+
+### 10. After the test
+
+Pending.
