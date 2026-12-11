@@ -113,6 +113,11 @@ the branch or hand back its changes through that runtime’s normal review flow.
    parallelism guidance in `turbmom-run-result`. Record the exact verified SHA,
    PASS/DIFF/FAIL and the verifier’s ENV line in [verification.md](verification.md).
    Fix or revert a failed verification before using the result as evidence.
+   Then run `python tools/progress.py --write`. If the README progress number or the benchmark version
+   changed, add a row to [progress_history.md](progress_history.md) in the same commit. A new scorecard log
+   (a new unified rule, or a new flow family) enters the bar only by adding it to
+   [progress_benchmark.json](progress_benchmark.json); a new family or changed row set is a new benchmark version.
+   `tests/test_progress.py` fails if the README block is stale.
 3. After every three merges, also re-run the unified scorecard verifier.
    Capture recurring process issues in [lessons.md](lessons.md).
    Notify the owner only for a verified groundbreaking result, in two sentences.

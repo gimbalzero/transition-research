@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "frozen": "2026-12-11",
+  "note": "Benchmark v1 for the README progress bar. Families are weighted equally. A family's score is rows passed / rows in the benchmark (a row the rule cannot run counts as failed; a value marked * (solver stop test not met) counts as failed). A family with no benchmark rows yet scores 0 and still counts. Only logs that reports/turbmom_ops/verification.md records as PASS are read. Changing this file starts a new version; record it in the history.",
+  "families": [
+    {"key": "wall", "name": "Pipes, channels, Couette flows",
+     "rows": {"channel": 5, "pipe": 6, "open channel": 6, "plane Couette": 6,
+              "Couette-Poiseuille, fixed wall": 3, "Couette-Poiseuille, moving wall": 3}},
+    {"key": "bl", "name": "Boundary layers, with pressure gradient",
+     "rows": {"ZPG boundary layer": 9, "APG boundary layers, x = 600": 5,
+              "APG boundary layers, x 1500-2300": 20}},
+    {"key": "free", "name": "Jets, wakes, mixing layers, wall jet",
+     "rows": {"plane jet": 1, "round jet": 1, "plane wake": 1, "plane wake, marched": 1,
+              "mixing layer r = 0": 1, "mixing layer r = 0.6": 1, "mixing layer r = 0.9": 1,
+              "wall jet S": 1, "wall jet y_m/y_1/2": 1, "wake / plane jet": 1, "round / plane jet": 1}},
+    {"key": "sep", "name": "Separated flows: stall, bluff bodies",
+     "rows": {}}
+  ],
+  "rules": [
+    {"label": "Stress-length principle (the default)", "log": "validation/turbmom_scorecard_unified.log",
+     "verified_as": "scorecard_unified", "column": "Principle"},
+    {"label": "Result 52", "log": "validation/turbmom_scorecard_unified.log",
+     "verified_as": "scorecard_unified", "column": "Result 52"},
+    {"label": "Result 61", "log": "validation/turbmom_unify_r61_scorecard.log",
+     "verified_as": "turbmom_unify_r61_scorecard", "column": "r61",
+     "heldout_log": "validation/turbmom_heldout_r61.log", "heldout_verified_as": "heldout_r61"},
+    {"label": "k-ω (2006), reference model", "log": "validation/turbmom_scorecard_unified.log",
+     "verified_as": "scorecard_unified", "column": "k-w 2006", "reference": true}
+  ]
+}
