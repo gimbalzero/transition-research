@@ -2,7 +2,7 @@
 
 Failure-cause table. For each group of benchmark rows that the best single rule (and the default) fails, which ledger assumption (reports/turbmom_ops/discriminator/assumptions.md) is responsible. kind: measured = an oracle or assumption test put a number on it (cite the log); hypothesis = named, not yet tested (becomes a planner item); unknown = no candidate yet. Attribution is per solver/closure: a number measured in one closure does not transfer to another. Never mark 'measured' without a committed log.
 
-Causes: 10 measured, 4 hypothesis, 2 unknown.
+Causes: 11 measured, 4 hypothesis, 1 unknown.
 
 ## plane Couette drag (6 rows) (wall)
 
@@ -10,10 +10,10 @@ Rows failed: R61 5/6, default 5/6
 
 | Assumption | Kind | Closure | Size | Evidence |
 |---|---|---|---|---|
+| P1 (principle: l = kappa y D in Couette, no outer change) | measured | principle (sigma 'principle') | R73 a-priori band split (-2dU/U, drag points) at Re_tau 509: damping +1.05, log -3.85, mid 0.2-0.6 -1.01, outer >=0.6 -3.33 (total -7.14). Outer band -3.3 to -3.8 at 509-1033, -1.4 at 1975, about 0 at 170-258; l_DNS/y at the centreline 0.53-0.65 vs 0.40 (spanwise rollers). The log-band deficit (-3 to -4) also occurs in the channel, where the damping band cancels it, so the Couette-specific residual is the outer band. | validation/turbmom_wall_residuals_r73.log<br>reports/turbmom_results/R73.md |
 | 2b | measured | cpflow D7 (k-L) | outer cap W costs 8.1-9.0 drag points (DEF - R1) at Re_tau 500-2000 | validation/turbmom_r99_couette_decomposition.log<br>validation/turbmom_r100_couette_tabulated.log<br>validation/turbmom_r101_couette_lm501.log |
 | 2 | measured | cpflow D7 (k-L) | core length excess (Lam_DNS vs 2.86y beyond y/h 0.45) worth +3.3 to +3.6 points at Re_tau ~500; +0.7 to +1.5 at 1975 (HO) | validation/turbmom_r101_couette_lm501.log<br>validation/turbmom_r100_eps_convention.log |
 | 1 | measured | data (DNS) | sigma_eff 1.4-2.8 in the core at Re_tau ~500; a core nu_t multiplier moves drag by only 0.6 point in cpflow (R99 R4) | validation/turbmom_hunt1_couette_lm501.log<br>validation/turbmom_r99_couette_decomposition.log |
-| stress-length principle | unknown | principle / R61 | no oracle decomposition exists for the principle solver; the cpflow numbers above do not transfer | none |
 
 ## Couette-Poiseuille moving wall CP2/CP3 (2 rows) (wall)
 

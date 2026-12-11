@@ -60,9 +60,9 @@ geometries without retuning.
 ## Latest (2026-12-11, R101, HUNT follow-up 2, heartbeat, failure-cause table)
 - R101 (assumption test, PASS in verification): the R100 Couette core-length effect reproduces at matched Re on Lee & Moser 2018 Re_tau 501 tabulated budgets. R2-R1 = +3.59 drag points (100pi), +4.15 (20pi). Judge audit: UPHELD WITH LIMITS. Re vs source for the HO 1975 weakness is still not separated: needs a Couette budget near Re_tau 1000-2000.
 - HUNT #1 follow-up 2: sigma_eff in the LM 100pi Couette core = 1.05 to 2.82 (y/h 0.5 to 0.95), matching Pirozzoli. The anomaly against assumption #1 stands (the earlier withdrawal was wrong).
-- Failure-cause table: `reports/turbmom_ops/blame.json` -> `blame.md` (`python tools/blame.py --write|--check|--open`; `tests/test_blame.py`). Each cause is measured, hypothesis or unknown, and a measured cause needs a committed log. `--open` lists the untested causes: the planner's input. Biggest gap: no oracle decomposition exists for the principle solver on Couette (all measured attributions are in cpflow D7).
+- Failure-cause table: `reports/turbmom_ops/blame.json` -> `blame.md` (`python tools/blame.py --write|--check|--open`; `tests/test_blame.py`). Each cause is measured, hypothesis or unknown, and a measured cause needs a committed log. `--open` lists the untested causes: the planner's input. The principle's Couette deficit is attributed by R73 (outer band eta >= 0.6: -3.3 to -3.8 points at Re_tau 509-1033). R102 was reserved for the same split and withdrawn at the gate as a duplicate.
 - Heartbeat: scheduled task every 2 h into the parent session (see orchestration.md#heartbeat).
-- In flight: planner + sealed vault child (research/turbmom-infra-planner) and 2-D RANS solver child (research/turbmom-infra-rans2d). Next free result number: 102.
+- In flight: planner + sealed vault child (research/turbmom-infra-planner) and 2-D RANS solver child (research/turbmom-infra-rans2d). Next free result number: 103 (102 withdrawn).
 
 ## Latest (2026-12-11, R100 and the progress bar)
 - R100 (assumption test of ledger #2/#2b): R99's Couette core-length share is NOT CONFIRMED on tabulated

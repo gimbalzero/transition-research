@@ -86,3 +86,6 @@ Each lesson: evidence, then the change made. The parent updates this after every
   Couette profiles" is supported; "Couette has no outer limit" is a separate claim that needs its own argument.
 - (2026-12-11) A branch cut before a correction carries the uncorrected formula. On merge, diff the shared
   functions it imports (Codex 3d used D35's F = 1 because it branched before the fix).
+- (2026-12-11) Search before reserving. R102 repeated R73's band split of the principle's Couette drag and claimed that
+  no attribution existed. Before writing "no X exists" in a reservation, grep the results, logs and findings for the
+  flow, the closure and the quantity. Add a SEEN list of the committed numbers that bear on the prediction.
