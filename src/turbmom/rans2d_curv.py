@@ -36,7 +36,7 @@ right-handed, i.e. j to the left of i):
 Closures: ``Laminar`` (from rans2d) and ``SA`` (rans2d's Spalart-Allmaras "SA-noft2", with the scalar gradient and
 pseudo-time rate taken from this grid). Closures that use only ``scalar_step``, ``scalar_map``, ``wall_dist``,
 ``nu`` and ``grads`` run unchanged; rans2d closures that index Cartesian arrays (``xce``, ``dx``) need a subclass
-as here (KOmega2006 is not ported).
+as here. ``KOmega2006`` is rans2d's Wilcox (2006) k-omega with the same subclassing (added 2026-12-11, opt-in).
 """
 from __future__ import annotations
 
@@ -49,9 +49,10 @@ import scipy.sparse.linalg as spla
 from . import sa as _sa
 from .rans2d import INLET, OUTLET, SYM, WALL, Laminar, _tvd  # noqa: F401  (Laminar re-exported)
 from .rans2d import SA as _SA2D
+from .rans2d import KOmega2006 as _KW2D
 
-__all__ = ["WALL", "INLET", "OUTLET", "SYM", "CSide", "Solver", "SA", "Laminar", "cartesian_vertices",
-           "read_plot3d_2d"]
+__all__ = ["WALL", "INLET", "OUTLET", "SYM", "CSide", "Solver", "SA", "KOmega2006", "Laminar",
+           "cartesian_vertices", "read_plot3d_2d"]
 
 
 # --------------------------------------------------------------------------------------------
@@ -939,4 +940,48 @@ class SA(_SA2D):
         new = np.maximum(new, 0.0)
         ch = float(np.max(np.abs(new - nt)) / max(np.max(np.abs(new)), 1e-300))
         st["nut"] = new
+        return ch
+
+
+class KOmega2006(_KW2D):
+    """rans2d's Wilcox (2006) k-omega (constants komega.W06, cross diffusion, stress limiter C_lim = 7/8; omega =
+    6 nu/(beta d^2) held in the wall-adjacent cells; k = 0 at walls) on the curvilinear grid: same steady
+    equations; the scalar gradients come from ``Solver.central_grad`` and the pseudo-time rate from the face mass
+    fluxes (``conv_rate``), as for ``SA``. Wall-adjacent cells = cells with a WALL face (no solid blocks here).
+    Inlet values from CSide.scal['k'], ['w']."""
+
+    def _wall_cells(self, sol):
+        nx, ny = sol.nx, sol.ny
+        mask = np.zeros((nx, ny), bool)
+        if sol.sides["S"] is not None:
+            mask[:, 0] |= np.asarray(sol.sides["S"].kind) == WALL
+        if sol.sides["N"] is not None:
+            mask[:, -1] |= np.asarray(sol.sides["N"].kind) == WALL
+        if not sol.periodic_x:
+            if sol.sides["W"] is not None:
+                mask[0, :] |= np.asarray(sol.sides["W"].kind) == WALL
+            if sol.sides["E"] is not None:
+                mask[-1, :] |= np.asarray(sol.sides["E"].kind) == WALL
+        self.mask = mask
+        self.wwall = 6.0 * sol.nu / (self.c["b"] * np.maximum(sol.wall_dist, 1e-30) ** 2)
+
+    def step(self, sol, st, g):
+        c = self.c
+        k, w = st["k"], st["w"]
+        nut = self.nut(sol, st, g)
+        Pk = nut * g["S2"]
+        rate = c["bs"] * w + np.sqrt(g["S2"]) + sol.conv_rate()
+        mk = sol.scalar_map("k", wall="zero")
+        mw = sol.scalar_map("w", wall="neumann")
+        kn = sol.scalar_step(k, mk, sol.nu + c["ss"] * k / w, Pk, c["bs"] * w, rate / self.cfl)
+        kn = np.maximum(kn, 1e-20)
+        gkx, gky = sol.central_grad(mk.values(kn.ravel()))
+        gwx, gwy = sol.central_grad(mw.values(w.ravel()))
+        cd = c["sd"] / w * np.maximum(gkx * gwx + gky * gwy, 0.0)
+        Pw = c["a"] * w / np.maximum(k, 1e-30) * Pk
+        wn = sol.scalar_step(w, mw, sol.nu + c["s"] * kn / w, Pw + cd, c["b"] * w, rate / self.cfl,
+                             fixed=(self.mask, self.wwall))
+        wn = np.maximum(wn, 1e-12)
+        ch = max(float(np.max(np.abs(kn - k)) / np.max(kn)), float(np.max(np.abs(wn - w) / wn)))
+        st["k"], st["w"] = kn, wn
         return ch
