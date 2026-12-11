@@ -1,0 +1,31 @@
+R100 post-audit diagnostic: R2 - R1 under three eps conventions (Couette 1975, n 800 and 1600)
+
+raw       eps factor 1.0000 (prodmatch median ratio 1.1829); Lam_DNS/(a y) at y/h 0.5/0.7/0.9: 1.069 1.122 1.086
+  R1   n   800 err  -2.859  converged True
+  R2   n   800 err  -1.391  converged True
+  ORA  n   800 err  -1.308  converged True
+  R1   n  1600 err  -2.853  converged True
+  R2   n  1600 err  -1.384  converged True
+  ORA  n  1600 err  -1.302  converged True
+  n   800: R2 - R1 = +1.468  R2 - ORA = -0.083  -> NOT CONFIRMED by the frozen R2 - R1 clause
+  n  1600: R2 - R1 = +1.469  R2 - ORA = -0.083  -> NOT CONFIRMED by the frozen R2 - R1 clause
+
+frozen    eps factor 1.0789 (prodmatch median ratio 1.1829); Lam_DNS/(a y) at y/h 0.5/0.7/0.9: 1.049 1.101 1.066
+  R1   n   800 err  -2.859  converged True
+  R2   n   800 err  -1.725  converged True
+  ORA  n   800 err  -2.300  converged True
+  R1   n  1600 err  -2.853  converged True
+  R2   n  1600 err  -1.719  converged True
+  ORA  n  1600 err  -2.294  converged True
+  n   800: R2 - R1 = +1.134  R2 - ORA = +0.575  -> NOT CONFIRMED by the frozen R2 - R1 clause
+  n  1600: R2 - R1 = +1.134  R2 - ORA = +0.575  -> NOT CONFIRMED by the frozen R2 - R1 clause
+
+prodmatch eps factor 1.1829 (prodmatch median ratio 1.1829); Lam_DNS/(a y) at y/h 0.5/0.7/0.9: 1.025 1.076 1.042
+  R1   n   800 err  -2.859  converged True
+  R2   n   800 err  -2.136  converged True
+  ORA  n   800 err  -3.503  converged True
+  R1   n  1600 err  -2.853  converged True
+  R2   n  1600 err  -2.129  converged True
+  ORA  n  1600 err  -3.497  converged True
+  n   800: R2 - R1 = +0.724  R2 - ORA = +1.368  -> NOT CONFIRMED by the frozen R2 - R1 clause
+  n  1600: R2 - R1 = +0.724  R2 - ORA = +1.368  -> NOT CONFIRMED by the frozen R2 - R1 clause

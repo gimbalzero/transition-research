@@ -57,6 +57,16 @@ geometries without retuning.
   and were resumed at 06:31.
 - Result 61's checks passed on re-verification (both scripts reproduce; 74 tests pass).
 
+## Latest (2026-12-11, R100 and the progress bar)
+- R100 (assumption test of ledger #2/#2b): R99's Couette core-length share is NOT CONFIRMED on tabulated
+  Hoyas–Oberlack dissipation at Re_τ 1975: R2 − R1 = +1.13 (frozen ε convention), +0.72 to +1.47 across three
+  conventions, against R99's +3.2 at 509/989. The outer cap remains the dominant term (DEF − R1 = −8.07, the R89 prior).
+  Not separated: digitised source vs Reynolds number. Judge: UPHELD WITH LIMITS. Ledger #2 wording narrowed.
+- README progress bar (tools/progress.py, benchmark v1): 46% (Result 61); default principle 31%; held-out 1/8.
+  After each verified merge run `python tools/progress.py --write` and log changes in progress_history.md.
+- Next: separate source from Re (Pirozzoli 509/989 vs HO budgets at a matched Re, if HO lower-Re budgets exist); the
+  cap 'W' test on KKH budgets; a separated-flow benchmark family (it scores 0 in the bar). Next free result number: 101.
+
 ## Latest (07:00 UTC 2026-12-10)
 - Results 62, 63 and 64 are merged. 62 and 63 are negative. 64 is data-first: the round wake is decay-fed (P/eps
   0.09-0.33), its dissipation length is SHORTER than its width (not longer), and its similarity state amplifies any
