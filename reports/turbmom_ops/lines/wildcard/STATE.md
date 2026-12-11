@@ -9,8 +9,9 @@ this file are screen-grade and are never quoted as results.
 - Lead session: launched 2026-12-11.
 - Entry exam: not attempted. Audition 1 is an impossibility statement, not a transport rule, so the entry exam
   (channel and pipe from the foundation) does not apply to it; flagged to the coordinator.
-- Next: run the audition-1 test below; ask the coordinator for a prior-art check; if it survives, write it as a
-  derivation entry for the judge.
+- Audition 1: KEEP (screen-grade). Coordinator reserved D45 for it and ruled: claim lane as derivation + judge
+  DERIVATION; entry exam not applicable; needs second-opinion judge ("judged, second opinion pending").
+- Next: write D45 (draft in `A1_class_bound_draft.md`) with its check script; wait for the prior-art report.
 
 ## Log
 
@@ -43,3 +44,11 @@ shapes), solve both similarity problems by shooting for S with f(1) = 1/2, and r
 Limits known in advance: the theorem does not cover a velocity or length scale that is a functional of the profile
 (W, sqrt(tau_R): Result 58's numerical territory), a transported field, a non-local kernel, or a rule that senses
 the jet's non-parallel strain (dU/dx, V).
+
+**Outcome (2026-12-11, screen-grade).** 300 random members (smooth, rough, front-like, axis power laws, sharp steps
+in xi and in f; m = 1, 2 and random 0.4-4): 295 solved, all converged at two tolerances (within 0.2%), 5 solver
+failures (rough, near-singular N). **None outside (1/4, 1/2).** Attained range 0.29-0.497 (median 0.451); the upper
+end is approached by top-hat-like members, as the proof says. Uniform nu_t reproduces the closed forms (ratio
+0.446). Log: `sketches/a1_class_bound.log`. **KEEP**: goes to the claim lane as D45.
+Open checks: the nonlocal lead's screen figure 0.50 for nu_t = c U_s b (asked which width b; with b = y_half the
+closed form is 0.446); the coordinator's prior-art report.
