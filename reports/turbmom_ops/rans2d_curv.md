@@ -15,6 +15,11 @@ verification.md records PASS.
   Poiseuille on a sheared (parallelogram) periodic grid: order 2.00.
 - Cartesian identity with rans2d (periodic channel, Re_tau 550, SA, two grids): C_f agrees to 6.5e-8 / 7.6e-8 at
   iteration tolerance 1e-8 and to 3.7e-10 / 1.8e-9 at 1e-10, i.e. the two codes solve the same discrete equations.
+  These difference sizes depend on the rounding path (CI runner: 8.2e-11 / 2.9e-8 at 1e-8), so since 2026-12-11 the log
+  states them only as within fixed bounds (|C_f rel diff| < 1e-6, du < 1e-6, dnu~ < 1e-5, |v| < 1e-8). On some rounding
+  paths (numpy AVX-512 kernels disabled; 4 of 24 solves with the initial SA state perturbed by 1e-13) one of the two
+  codes misses its stop test on the 96-cell grid at SA cfl 1 with Anderson 8, and the log row then reads 'no' / 'NO'
+  (see the script's docstring).
 - NASA TMR hump, SA, TMR grids 205x55 and 409x109 vs CFL3D (817x217): separation x/c 0.6624 / 0.6615 (CFL3D
   0.6609: +0.24% / +0.09%), reattachment 1.2732 / 1.2680 (CFL3D 1.2667: +0.51% / +0.10%); grid change -0.14% /
   -0.41%. PASS on the task's 2% standard. C_f and C_p along the wall follow CFL3D (table below); one stated gap: the

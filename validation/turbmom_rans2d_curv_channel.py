@@ -6,8 +6,9 @@ curvilinear discretisation reduces to rans2d's discrete equations (see the modul
 C_f = 2/U_b+^2 must agree to the iteration tolerance (code-vs-code identity, not a discretisation agreement).
 
 The log states only what reproduces across machines: C_f of both codes, and a pass/fail check of the code-vs-code
-differences against fixed bounds (BOUNDS). The iteration counts are printed under `iters` (solver-path numbers that
-tools/verify_logs.py does not compare). The size of the differences themselves is set by where each iteration
+differences against fixed bounds (BOUNDS). The iteration counts are printed inline after the word `iters` at the end of
+each row (solver-path numbers that tools/verify_logs.py does not compare; inline so that a change in their width
+does not change the line's layout). The size of the differences themselves is set by where each iteration
 stops and changes with the rounding path: across a GitHub runner, this container and runs with the initial SA state
 scaled by 1 + 1e-13 N(0,1), |C_f rel diff| ranged 8e-11 to 8e-8, max du/u 2e-10 to 7e-8, max dnu~ 9e-10 to 9e-7 and
 max |v| 1e-12 to 5e-10, and the 1e-10 rows were not always below the 1e-8 rows. The bounds sit at least 10 times
@@ -15,8 +16,11 @@ above the largest of these. 'stop test met' says whether each code met its stop 
 (6000 rans2d, 8000 rans2d_curv); a row that misses it is not converged and its C_f is not a result. On some rounding
 paths the rans2d SA iteration at cfl 1 with Anderson depth 8 does not converge on the 96-cell grid: with numpy's
 AVX-512 kernels disabled (NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR") it reached the 6000 cap at C_f
-0.005773 (2.4% low), and rans2d's divergence guard (solve(guard={})) raised FloatingPointError at iteration 347. Such
-a run prints 'no' and 'NO' here and the log replay reports it.
+0.005773 (2.4% low), and rans2d's divergence guard (solve(guard={})) raised FloatingPointError at iteration 347;
+with the initial SA state scaled by 1 + 1e-13 N(0,1) (seeds 1-4, 12 solves per code on that grid), rans2d reached
+its cap in 2 (C_f 0.005307, 0.000062) and rans2d_curv in 2 (C_f 0.005622, 0.005161). Every 192-cell solve
+converged in these runs. A run that
+misses the stop test prints 'no' and 'NO' here, and the log replay reports it as a difference.
 """
 import os
 import sys
@@ -59,14 +63,15 @@ def main():
     print("  SA stepping in rans2d_curv: 'destruction' = rans2d's linearisation; 'full' = the module default")
     print("  within bounds: |C_f curv / C_f rans2d - 1| < {:.0e}, max |du|/u < {:.0e}, max |dnu~|/nu~ < {:.0e},"
           " max |v| < {:.0e} (all four)".format(*BOUNDS))
-    print(f"  {'cells':>5} {'y1+':>4} {'stepping':>11} {'tol':>6} {'2d iters':>8} {'curv iters':>10} {'C_f rans2d':>12}"
-          f" {'C_f curv':>12}  stop test met  within bounds")
+    print(f"  {'cells':>5} {'y1+':>4} {'stepping':>11} {'tol':>6} {'C_f rans2d':>12} {'C_f curv':>12}  stop test met"
+          "  within bounds  iteration counts")
     for ny, y1 in ((96, 0.5), (192, 0.25)):
         for lin, tol in (("destruction", 1e-8), ("destruction", 1e-10), ("full", 1e-10)):
             ita, itb, cfa, cfb, du, dn, vm, oka, okb = run(ny, y1, tol, lin)
             ok = all(abs(d) < b for d, b in zip((cfb / cfa - 1, du, dn, vm), BOUNDS))
-            print(f"  {ny:5d} {y1:4.2f} {lin:>11} {tol:6.0e} {ita:8d} {itb:10d} {cfa:12.9f} {cfb:12.9f}  "
-                  + f"{'yes' if oka else 'no':>4}/{'yes' if okb else 'no':<3}       " + ("yes" if ok else "NO"))
+            print(f"  {ny:5d} {y1:4.2f} {lin:>11} {tol:6.0e} {cfa:12.9f} {cfb:12.9f}  "
+                  + f"{'yes' if oka else 'no':>4}/{'yes' if okb else 'no':<3}       " + ("yes" if ok else "NO ")
+                  + f"            rans2d iters {ita}, curv iters {itb}")
             print(f"  ({ny} {lin} {tol:.0e}: rel diff {cfb / cfa - 1:.1e}, du {du:.1e}, dnu~ {dn:.1e}, |v| {vm:.1e})",
                   file=sys.stderr)
 
