@@ -80,3 +80,18 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
   of a plane jet or plane wake, and no round/plane comparison, was found.
 - Lessen 1974-78 could not be opened lawfully. Whether those papers predict the spreading rates or take them from
   measurement is still unknown; no citing paper quoting his numbers was found.
+
+### Backlog I11: short-horizon (rapid-distortion) gain and shear-time rules (2026-12-11) — [full report](prior_art_reports/sheartime_rapid_distortion.md)
+
+- No paper was found that predicts a jet, wake or mixing-layer spreading rate, or a ratio between two of them, from a
+  linear or rapid-distortion gain over a fixed horizon (moderate confidence).
+- The nearest published shear-time rule is the realizable k–ε model (Shih et al. 1994, read): C_μ falls with Sk/ε,
+  one constant set, and the paper reports mixing layer 0.151, plane jet 0.105, round jet 0.094. No wake was tested and
+  the wall cases start at y⁺ = 80 with supplied values. It is a transported-scale model, not a wall-distance-free rule
+  by itself.
+- Rapid-distortion structure models (Hunt & Carruthers 1990, read in part) say the coefficients depend on the initial
+  anisotropy and so can differ between flows; no spreading rates are given. Kassinos & Reynolds was tested on
+  homogeneous flows only (abstracts).
+- The closest fixed-horizon rapid-distortion closure is Mann (1994) for the atmospheric surface layer (read through
+  Kelly 2018 only): the eddy lifetime constant is fitted per site and the length is a separate input.
+
