@@ -46,3 +46,10 @@ NOT CHECKED:
 - E4 beyond the committed finite-difference check on a Gaussian.
 
 Paths: /tmp/claude-0/s/755704392552/scratchpad/clone/reports/turbmom_derivations.md (D46 at line ~3950), /tmp/claude-0/s/755704392552/scratchpad/clone/validation/turbmom_d46_wake_jet_reduction.py
+
+
+---
+
+## Parent note (2026-12-11, at 16dccab)
+
+The lead applied the required fixes at d354a72 (head of line/nonlocal 16dccab). The parent replayed `turbmom_d46_wake_jet_reduction` in a fresh worktree at 16dccab with pinned packages (OK), spot-checked the entry against the report's list (item 6 headed "Prediction: none"; "one equation set"; R1 and R2 in the assumption table; 0.55 stated as a quotient of band extremes; 0.393 labelled a ratio of integrals with 0.408 and 0.436 added; the scored wake row stated as the linearised equation; the vRH caveat; a "May not be read as" paragraph) and merged. Not re-judged. One addition the judge did not check: the conversion of Ghosal & Rogers' beta to S (S_T about beta/2) is the lead's approximation. Second opinion pending.

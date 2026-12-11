@@ -73,15 +73,21 @@
       "id": "nonlocal",
       "name": "Non-local stress",
       "foundation": "The stress at a point is an integral of the mean strain over a neighbourhood sized by the flow itself",
-      "status": "active",
+      "status": "bench",
       "branch": "line/nonlocal",
       "session": "session_017M8mhuhZGPwrbNVvKNvG8C",
       "rule": null,
       "constants": null,
       "switches": null,
       "entry_exam": "not attempted",
-      "attempts": [],
-      "note": "Charter: lines/nonlocal/CHARTER.md. Sketch lane until the entry exam is passed."
+      "attempts": [
+        {
+          "id": "D46",
+          "verdict": "open",
+          "judged": true
+        }
+      ],
+      "note": "Benched 2026-12-11 on its lead's recommendation after D46 (a reduction, no rule): six sketches closed (Villermaux as published, profile window, streamline kernel, Hilbert form, recovery memory), no candidate for the entry exam. Return conditions: Cushman-Roisin & Jenkins 2006 obtained, or a measured momentum kernel above Re_tau 180 or in free shear. Session kept."
     },
     {
       "id": "wildcard",
