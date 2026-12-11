@@ -1561,3 +1561,31 @@ and pipe, ε/k^1.5 at mid-height falls with Re (Λ grows about 0.07 of the thick
 growing together; in the boundary layer it does not. Candidate causes not yet tested: the energy flux carried
 into the core by transport (the core is a sink of transported energy in internal flows, and the boundary layer
 exports energy to its edge, D32 item 4), and the slow approach of the internal flows to high-Re similarity.
+
+## D35. The DNS dissipation length counts energy the model's k never has; the length the model needs is the "active" one
+
+**What Codex 3c shows** (`validation/turbmom_midlayer_budget_trends.log`, merged, replayed). At y/ℓ = 0.5:
+channel k+ rises +0.13 per e-fold of Re_τ while ε ℓ/u_τ³ is nearly constant (+0.04), so Λ = C_D k^1.5/ε grows
+(+0.09 in ln). The boundary layer gains k at the same rate, but its outer-scaled ε and production rise too
+(+0.88, +0.65 per e-fold), which cancels the length growth. Mid-height transport: channels import, the boundary
+layer exports.
+
+**Derivation.** Outer similarity says the mean-flow quantities at fixed y/ℓ are Re-independent in outer units:
+production, the eddy viscosity ν_t = |uv|/(dU/dy) in u_τ ℓ, and (for the channel, where ε ≈ P + small import)
+the dissipation. The k that grows with Re at fixed y/ℓ is the part attached-eddy theory calls inactive: it
+carries no stress, so it cannot appear in ν_t. A closure with ν_t = C C_D k²/ε (Result 74 and every K-candidate)
+has no inactive energy in its k. So comparing its Λ with the DNS Λ built on the DNS k is comparing two different
+quantities, and part of the measured outer-cap Re trend (D33–D34) is that mismatch, not a property the model must
+reproduce. The quantity the model needs is the active energy implied by its own transport law:
+  k_a = (ν_t ε / (C C_D))^½,  Λ_a = C_D k_a^1.5/ε,
+with ν_t and ε measured. In the log layer this gives k_a+ = 1/√(C C_D) = 4.17 and Λ_a = 2.92 y (the D7 value 2.86 y
+within 2%), so it needs no new constant. (In the boundary layer the outer ε and P still rise with Re at Re_τ
+below 2000, which reads as the known slow approach of the boundary layer to outer similarity, Coles' wake
+parameter rising up to Re_θ ≈ 5000.)
+
+**Test fixed before running** (`validation/turbmom_d35_active_length_cap.py`, not yet written when this was
+committed): L_c,a from 1/Λ_a² = 1/(2.86 y)² + 1/L_c,a², mean over y/ℓ 0.4–0.6, for every case in the
+wall-budget set. Success requires all three: (i) channel and pipe trends below 0.02 per e-fold (Re_τ > 450);
+(ii) channel(1000)/boundary-layer(1990) and pipe(2000)/boundary-layer(1990) ratios within 0.87–1.15;
+(iii) a finite cap in Couette, or else Couette is reported as the exception. Failure of (i) or (ii) withdraws the
+reading.
