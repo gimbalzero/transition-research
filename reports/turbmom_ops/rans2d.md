@@ -191,6 +191,11 @@ per flow solve; assembly and the scalar step about 0.3 s, unchanged Python in ra
 All four solver/CFL combinations on level 4 and both fast runs on level 3 agree to 4 significant digits (the
 outer tolerance is 1e-8 on the relative change per iteration, so differences of order 1e-5 are expected).
 
+**Verification on this branch** (session-side; the parent's verification.md entry is still due): verify_logs OK
+for turbmom_rans2d_laminar, _channel, _flatplate, _backstep (default path, edited script: run() gained optional
+arguments), _fast, _fast_l3ref and _backstep_l2; pytest 204 passed, 1 skipped. Not replayed: _flatplate_273
+(71 min; default path, same calls as before).
+
 **Three grids** (`validation/turbmom_rans2d_backstep_l2.log`; levels 4, 3, 2, fast path, CFL 200):
 
 | level | cells | it | x_r/H | vs CFL3D 6.066 | C_f(-4)/U_c^2 | vs CFL3D 0.002978 | min C_f |
