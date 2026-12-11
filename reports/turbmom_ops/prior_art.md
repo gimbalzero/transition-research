@@ -11,12 +11,12 @@ Each of these was found here as a judged negative. Whether it is textbook, and u
 
 | Negative | Where | Suspected prior art (unverified, from memory) | Checked |
 |---|---|---|---|
-| One spreading constant cannot serve the plane jet and the round jet | D44, Results 54-68 | the "round jet / plane jet anomaly" of two-equation models | no |
-| The wake needs more eddy viscosity per width than the jets | D30, D44 | weak-shear / far-wake corrections | no |
-| The outer length under adverse pressure gradient is shorter at fixed δ99 | D40, D41 | defect-layer scalings with a pressure-gradient velocity scale | no |
-| The length after reattachment exceeds κy and recovers slowly | D42, D43 | slow recovery of the reattached layer; the dip below the log law | no |
-| Models under-predict plane Couette drag | D34-D37 | | no |
-| Spreading rates depend on initial conditions | Result 64 and the free-shear targets | non-universality of self-similar states | no |
+| One spreading constant cannot serve the plane jet and the round jet | D44, Results 54-68 | the "round jet / plane jet anomaly" of two-equation models | shallow leads only: [report](prior_art_reports/neg_plane_round_jet.md) |
+| The wake needs more eddy viscosity per width than the jets | D30, D44 | weak-shear / far-wake corrections | shallow leads only: [report](prior_art_reports/neg_wake_eddy_viscosity.md) |
+| The outer length under adverse pressure gradient is shorter at fixed δ99 | D40, D41 | defect-layer scalings with a pressure-gradient velocity scale | shallow leads only: [report](prior_art_reports/neg_apg_outer_length.md) |
+| The length after reattachment exceeds κy and recovers slowly | D42, D43 | slow recovery of the reattached layer; the dip below the log law | shallow leads only: [report](prior_art_reports/neg_reattachment_recovery.md) |
+| Models under-predict plane Couette drag | D34-D37 | | shallow leads only: [report](prior_art_reports/neg_couette_drag.md) |
+| Spreading rates depend on initial conditions | Result 64 and the free-shear targets | non-universality of self-similar states | shallow leads only: [report](prior_art_reports/neg_initial_conditions.md) |
 
 ## Entries
 
