@@ -4026,8 +4026,9 @@ D45's closed forms (relayed by the coordinator, reproduced here independently); 
 
 **8. Unresolved.** (iii) Whether any closure on the cross-stream mean profile (local or non-local in y, with A1)
 can reach S_T/S_spatial ≥ 0.55. The symmetry does not settle it: a non-local closure can in principle distinguish
-the slightly different spatial and temporal similarity shapes. D45 bounds the local class scaled on U_s and y_1/2
-below 1/2. A bound for non-local operators would settle (iii). What carries the difference physically (axial strain
+the slightly different spatial and temporal similarity shapes. D45 (line/wildcard 50331cc) bounds the local similarity class scaled on U_s and y_1/2:
+1/4 < S_T/S_spatial < 1/2 (upper end sharp, top-hat), so that class cannot meet 0.55; profile functionals (δ_ω-based
+widths, Villermaux's ṽ, any kernel in y) are not covered. A bound for non-local operators would settle (iii). What carries the difference physically (axial strain
 ∂U/∂x, non-uniform advection, entrainment inflow, Reynolds number of the DNS) is not addressed.
 
 **9. Check script.** `validation/turbmom_d46_wake_jet_reduction.py`, `.log` (sympy E1, E2; E4 by finite
