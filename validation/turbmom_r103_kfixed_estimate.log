@@ -1,0 +1,17 @@
+couette509 R1:-7.15 DEF:-15.98 R2:-3.83 Xb_mult:-11.78 Xc_addinc:-10.31 Xd_blendR2:-14.14 Xa_fullDNS:-5.61  logged {'DEF': -16.02, 'R1': -7.15, 'R2': -3.83, 'ORA': -3.88}
+  fwd cap DEF->R1 +8.83  fwd core R1->R2 +3.33
+  Xb_mult: rev core DEF->X +4.20  rev cap X->R2 +7.95  interaction I=(X-DEF)-(R2-R1) +0.88
+  Xc_addinc: rev core DEF->X +5.68  rev cap X->R2 +6.48  interaction I=(X-DEF)-(R2-R1) +2.35
+  Xd_blendR2: rev core DEF->X +1.84  rev cap X->R2 +10.32  interaction I=(X-DEF)-(R2-R1) -1.49
+  Xa_fullDNS: rev core DEF->X +10.37  rev cap X->R2 +1.78  interaction I=(X-DEF)-(R2-R1) +7.04
+couette989 R1:-6.43 DEF:-14.73 R2:-3.22 Xb_mult:-10.62 Xc_addinc:-9.21 Xd_blendR2:-12.93 Xa_fullDNS:-4.87  logged {'DEF': -14.76, 'R1': -6.43, 'R2': -3.22, 'ORA': -2.91}
+  fwd cap DEF->R1 +8.30  fwd core R1->R2 +3.21
+  Xb_mult: rev core DEF->X +4.11  rev cap X->R2 +7.40  interaction I=(X-DEF)-(R2-R1) +0.90
+  Xc_addinc: rev core DEF->X +5.53  rev cap X->R2 +5.98  interaction I=(X-DEF)-(R2-R1) +2.32
+  Xd_blendR2: rev core DEF->X +1.80  rev cap X->R2 +9.71  interaction I=(X-DEF)-(R2-R1) -1.41
+  Xa_fullDNS: rev core DEF->X +9.86  rev cap X->R2 +1.65  interaction I=(X-DEF)-(R2-R1) +6.65
+--- vel-space interaction (wall units) and shares by region
+couette509 dvel cap fwd -1.057 core fwd -0.360 core rev(b) -0.523  I_vel -0.163
+  g at 0.45/0.7/1.0: [0.841 0.707 0.573]  m max 1.353
+couette989 dvel cap fwd -1.059 core fwd -0.373 core rev(b) -0.543  I_vel -0.170
+  g at 0.45/0.7/1.0: [0.841 0.707 0.573]  m max 1.36

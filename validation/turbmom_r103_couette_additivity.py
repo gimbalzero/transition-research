@@ -25,7 +25,7 @@ GRIDS = (800, 1600)
 R99_REF = {("couette509", "DEF"): -16.02, ("couette509", "R1"): -7.15, ("couette509", "R2"): -3.83,
            ("couette989", "DEF"): -14.76, ("couette989", "R1"): -6.43, ("couette989", "R2"): -3.22}
 B_PRED = {"couette509": -11.78, "couette989": -10.62}        # discriminator k-fixed estimate (SEEN)
-XD_GAP = {"couette509": 2.36, "couette989": 2.21}             # k-fixed X_b - X_d
+XD_GAP = {"couette509": 2.36, "couette989": 2.31}             # gate 3 correction             # k-fixed X_b - X_d
 PRINCIPLE = {"couette509": -7.0, "couette989": -6.3}
 KW2006 = {"couette509": -13.3, "couette989": -12.5}
 LINES = []
@@ -121,6 +121,9 @@ def main():
             out(f"C4 {t:12s} {nm:5s} C_f change {100 * dd:6.3f}% {'ok' if good else 'FAIL'}")
     ok &= c4
     out(f"controls: {'ALL PASS' if ok else 'FAILURE (verdict void)'}")
+    R101_REF = {"DEF": -15.14, "R1": -6.17, "R2": -2.58}
+    out("LM501 reproduction (reported only, gate 8): " + "  ".join(
+        f"{k} {E[('LM501_100pi', k)]:+.2f} (R101 {v:+.2f})" for k, v in R101_REF.items()))
 
     out("\nInteraction I = (X_b - DEF) - (R2 - R1), points")
     I = {}
@@ -132,6 +135,13 @@ def main():
             Iv = (vel["X_b"] - vel["DEF"]) - (vel["R2"] - vel["R1"])
             out(f"{t:12s} n {n:5d}  cap DEF->R1 {e['R1'] - e['DEF']:+6.2f}  core fwd R1->R2 {e['R2'] - e['R1']:+6.2f}  "
                 f"core rev DEF->X_b {e['X_b'] - e['DEF']:+6.2f}  I {I[(t, n)]:+6.3f}  (velocity units I_v {Iv:+6.3f})")
+
+    out("\nDiagnostic (not a criterion): model k at y/h 0.1-0.9, n 1600")
+    diag = np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9])
+    for t in ("couette509", "couette989"):
+        for nm in plan[t]:
+            r = S[(t, nm, 1600)]["r"]
+            out(f"{t:12s} {nm:5s} k " + " ".join(f"{v:6.3f}" for v in np.interp(diag, r["s"], r["k"])))
 
     out("\nAgainst baselines (n 1600)")
     for t in ("couette509", "couette989"):
@@ -147,16 +157,19 @@ def main():
     A_ok = all(abs(I[(t, 1600)]) <= 0.3 for t in B_PRED)
     B_ok = all(abs(E[(t, "X_b")] - B_PRED[t]) <= 0.3 for t in B_PRED)
     C_ok = any(abs(E[(t, "X_b")] - B_PRED[t]) >= 0.6 for t in B_PRED) and not A_ok
-    grid = any(abs(I[(t, 1600)] - I[(t, 800)]) > 0.1 for t in B_PRED)
-    v = "ADDITIVE (A)" if A_ok else "ALGEBRAIC INTERACTION (B)" if B_ok else "K RESPONSE (C)" if C_ok else "UNRESOLVED"
+    grid = any(abs(I[(t, 1600)] - I[(t, 800)]) > 0.1 or abs(S[(t, "X_b", 1600)]["err"] - S[(t, "X_b", 800)]["err"]) > 0.1
+               for t in B_PRED)
+    v = "ADDITIVE (A)" if A_ok else "ALGEBRAIC INTERACTION (B)" if B_ok else "DEPARTS FROM THE K-FIXED ESTIMATE (C)" if C_ok else "UNRESOLVED"
     if grid:
         v = "GRID-LIMITED (" + v + ")"
     if not ok:
-        v = "VOID (control failed): " + v
+        v = "VOID (control failed; would have been " + v + ")"
     out(f"VERDICT: {v}")
 
     out("\nReported, not part of the verdict")
-    out(f"F: I(509) - I(989) = {I[('couette509', 1600)] - I[('couette989', 1600)]:+.3f} (B 0.02; flag above 0.3)")
+    dF = I[('couette509', 1600)] - I[('couette989', 1600)]
+    out(f"F: I(509) - I(989) = {dF:+.3f} (B -0.02; flag if |.| > 0.3: {'FLAG' if abs(dF) > 0.3 else 'no flag'})")
+    out("D: rival D predicts the same as B in every cell; a B outcome does not exclude D")
     for t in B_PRED:
         gap = E[(t, "X_b")] - E[(t, "X_d")]
         out(f"D: {t} X_b - X_d = {gap:+.2f} (k-fixed {XD_GAP[t]:.2f} +- 0.4)")

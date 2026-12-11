@@ -63,3 +63,8 @@ SEEN (data-only k-fixed reduction, scratchpad est.py, using R98.cases(), R1's nu
 - Read: logs and write-ups of R99, R100, R101 and the R99 audit.
 
 NOT CHECKED: no solver run; the LM 501 estimate is scaled, not computed; the 9-point interpolation of R1's nut/DNS ratio is the main error source in the estimates; the derivations file and the ledger text beyond its numbering were not read.
+
+## Parent note (not part of the verbatim report)
+The judge gate (judge/R103_gate.md finding 3) found an arithmetic slip above: the k-fixed X_b − X_d at 989 is
+−10.62 − (−12.93) = 2.31, not 2.21; and B gives I(509) − I(989) = −0.02, not 0.02. R103.md uses the corrected values.
+The SEEN script is committed as validation/turbmom_r103_kfixed_estimate.py.
