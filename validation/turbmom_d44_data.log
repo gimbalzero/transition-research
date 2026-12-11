@@ -1,0 +1,42 @@
+D44 data test T2: required nu_t at the half-width in Result 61's scales (u_m, W); data only, no solver.
+Ledger #56. Intervals: the row's spreading-rate band (measurement spread), sqrt(S) scaling at fixed shape.
+
+plane jet (GW): Gaussian tail ln f = -0.348 xi^2 + -0.977 beyond 2.5; measured -uv/Uc^2 peak 0.0234
+round jet (HCG fit): eta_1/2 0.0936; fit -uv/Uc^2 peak 0.0209
+
+wall jet (EKP) stations: x/b, y_1/2 (mm), y0/y_1/2, delta_e/y_1/2 (Gaussian tail), u_m/U_m, nu_t(y_1/2)/(U_m y_1/2)
+     100  83.69  0.107  2.367  0.1292  0.02532
+     150  115.60  0.104  2.635  0.1262  0.02168
+     200  159.06  0.096  2.908  0.1418  0.02352
+   dy_1/2/dx 0.0665, 0.0785, 0.0905; d ln Q / d ln x 0.392, 0.407, 0.418
+
+| Row | S (lo / geo-mid / hi) | W/y_1/2 | u_m/U_s | v_E/U_s | G1 = v_E/u_m | G3 = u_m/U_s | G4 stretch | G5 dlnQ/dlnx | nu_t(y_1/2)/(U_s y_1/2) | Y_W = nu_t/(u_m W) | Y_h = nu_t/(u_m y_1/2) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| plane jet | 0.1000 / 0.1049 / 0.1100 | 3.2288 / 3.2288 / 3.2288 | 0.1547 / 0.1584 / 0.1622 | 0.0566 / 0.0593 / 0.0622 | 0.3658 / 0.3746 / 0.3836 | 0.1547 / 0.1584 / 0.1622 | 0.0000 / 0.0000 / 0.0000 | 0.5000 / 0.5000 / 0.5000 | 0.0309 / 0.0324 / 0.0340 | 0.0619 / 0.0634 / 0.0649 | 0.1999 / 0.2048 / 0.2097 |
+| round jet | 0.0860 / 0.0937 / 0.1020 | 2.7254 / 2.7254 / 2.7254 | 0.1306 / 0.1363 / 0.1422 | 0.0252 / 0.0274 / 0.0299 | 0.1930 / 0.2014 / 0.2101 | 0.1306 / 0.1363 / 0.1422 | 0.0226 / 0.0246 / 0.0268 | 1.0000 / 1.0000 / 1.0000 | 0.0267 / 0.0291 / 0.0317 | 0.0751 / 0.0784 / 0.0818 | 0.2048 / 0.2137 / 0.2230 |
+| plane wake | 0.0600 / 0.0794 / 0.1050 | 2.5776 / 2.5776 / 2.5776 | 0.1758 / 0.2022 / 0.2326 | 0.1547 / 0.2046 / 0.2706 | 0.8797 / 1.0118 / 1.1637 | 0.1758 / 0.2022 / 0.2326 | 0.0000 / 0.0000 / 0.0000 | 0.5000 / 0.5000 / 0.5000 | 0.0433 / 0.0573 / 0.0757 | 0.0955 / 0.1099 / 0.1263 | 0.2462 / 0.2832 / 0.3257 |
+| ml0 | 0.0600 / 0.0812 / 0.1100 | 3.6305 / 3.6305 / 3.6305 | 0.0990 / 0.1152 / 0.1341 | 0.0827 / 0.1119 / 0.1515 | 0.8347 / 0.9712 / 1.1301 | 0.0990 / 0.1152 / 0.1341 | 0.0000 / 0.0000 / 0.0000 | 1.0000 / 1.0000 / 1.0000 | 0.0200 / 0.0271 / 0.0367 | 0.0557 / 0.0649 / 0.0755 | 0.2024 / 0.2355 / 0.2740 |
+| ml0.6 | 0.0600 / 0.0812 / 0.1100 | 3.6305 / 3.6305 / 3.6305 | 0.0968 / 0.1126 / 0.1311 | 0.0615 / 0.0833 / 0.1128 | 0.6354 / 0.7394 / 0.8603 | 0.0968 / 0.1126 / 0.1311 | 0.0000 / 0.0000 / 0.0000 | 1.0000 / 1.0000 / 1.0000 | 0.0184 / 0.0249 / 0.0337 | 0.0523 / 0.0609 / 0.0709 | 0.1900 / 0.2211 / 0.2572 |
+| ml0.9 | 0.0600 / 0.0812 / 0.1100 | 3.6305 / 3.6305 / 3.6305 | 0.0966 / 0.1125 / 0.1309 | 0.0559 / 0.0757 / 0.1026 | 0.5788 / 0.6735 / 0.7838 | 0.0966 / 0.1125 / 0.1309 | 0.0000 / 0.0000 / 0.0000 | 1.0000 / 1.0000 / 1.0000 | 0.0183 / 0.0247 / 0.0335 | 0.0521 / 0.0606 / 0.0705 | 0.1891 / 0.2200 / 0.2560 |
+| wall jet | 0.0665 / 0.0785 / 0.0905 | 2.2600 / 2.5311 / 2.8115 | 0.1292 / 0.1262 / 0.1418 | 0.0312 / 0.0369 / 0.0404 | 0.2415 / 0.2928 / 0.2851 | 0.1292 / 0.1262 / 0.1418 | 0.0000 / 0.0000 / 0.0000 | 0.3918 / 0.4071 / 0.4180 | 0.0253 / 0.0217 / 0.0235 | 0.0867 / 0.0679 / 0.0590 | 0.1959 / 0.1718 / 0.1659 |
+(wall jet: the three entries are the stations x/b 100 / 150 / 200, not a band)
+
+T2: does one group order the required Y across the seven rows? (monotone selection through the intervals)
+   G1 v_E/u_m (R61's group)                                   Y_W: FAIL (no monotone selection)
+   G1 v_E/u_m (R61's group)                                   Y_h: FAIL (no monotone selection)
+      order by G: round jet 0.201, wall jet 0.273, plane jet 0.375, ml0.9 0.679, ml0.6 0.745, ml0 0.979, plane wake 1.018
+   G2 v_E/U_s (entrainment / velocity difference)             Y_W: FAIL (no monotone selection)
+   G2 v_E/U_s (entrainment / velocity difference)             Y_h: FAIL (no monotone selection)
+      order by G: round jet 0.028, wall jet 0.036, plane jet 0.059, ml0.9 0.078, ml0.6 0.086, ml0 0.115, plane wake 0.210
+   G3 u_m/U_s                                                 Y_W: FAIL (no monotone selection)
+   G3 u_m/U_s                                                 Y_h: FAIL (no monotone selection)
+      order by G: ml0.9 0.113, ml0.6 0.114, ml0 0.116, wall jet 0.132, round jet 0.136, plane jet 0.158, plane wake 0.204
+   G4 axisymmetric stretching |V/r|/|dU/dr| at y_1/2          Y_W: FAIL (tied rows do not overlap)
+   G4 axisymmetric stretching |V/r|/|dU/dr| at y_1/2          Y_h: FAIL (tied rows do not overlap)
+      order by G: plane jet 0.000, plane wake 0.000, ml0 0.000, ml0.6 0.000, ml0.9 0.000, wall jet 0.000, round jet 0.025
+   G5 d ln Q / d ln x (mass-flux growth at fixed momentum flux) Y_W: FAIL (tied rows do not overlap)
+   G5 d ln Q / d ln x (mass-flux growth at fixed momentum flux) Y_h: FAIL (tied rows do not overlap)
+      order by G: wall jet 0.406, plane jet 0.500, plane wake 0.500, round jet 1.000, ml0 1.000, ml0.6 1.000, ml0.9 1.000
+
+   one constant Y_W for all seven rows (no group): intersection [0.0955, 0.0649] EMPTY
+   one constant Y_h for all seven rows (no group): intersection [0.2462, 0.1959] EMPTY

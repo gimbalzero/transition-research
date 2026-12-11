@@ -92,7 +92,10 @@ def ml_job(r, c, n):
     vE_hi, vE_lo = float(np.interp(hi1, eta, F)), -float(np.interp(lo1, eta, F))
     W = hi1 - lo1
     y01, y09 = np.interp(0.1, g, eta), np.interp(0.9, g, eta)
+    kp = int(np.argmax(np.where(inside, tau, 0.0)))
+    nut_c = float(tau[kp] / max(du[kp], 1e-30))          # nu_t at the stress peak (exact balance stress / shear)
     return dict(kind="ml", r=r, c=c, n=n, S=float(q["S"]), conv=bool(q["converged"]), it=int(q["iters"]),
+                Y_W=nut_c / (float(um) * float(W)), Y_h=nut_c / (float(um) * 0.5 * float(y09 - y01)),
                 lamW_hi=float(q["lamE_hi"]), lamW_lo=float(q["lamE_lo"]), vE_um_hi=float(q["vE_um_hi"]),
                 vE_um_lo=float(q["vE_um_lo"]), vE_hi=vE_hi, vE_lo=vE_lo, um=float(um), W=float(W),
                 W_y=float(W / (y09 - y01)), dU=1 - r)
@@ -108,10 +111,13 @@ def wj_job(c, n_out):
     im = int(np.argmax(u))
     st = np.abs(nut * np.gradient(u, y))
     tmax_out = float(st[im:].max())
+    yh1 = walljet.edge(y, u, 0.5)[0]
+    nut_h = float(np.interp(yh1, y, nut))
     return dict(kind="wall_jet", c=c, n_out=n_out, S=float(np.polyfit(x[k], yh[k], 1)[0]),
                 ym=float(h[-1]["ym"] / h[-1]["yh"]), lamW=float(h[-1]["lamE"] / h[-1]["W"]),
                 vE_um=float(h[-1]["vE_um"]), guard=bool(h[-1]["guard"]), W_yh=float(h[-1]["W"] / h[-1]["yh"]),
-                um_Um=float(np.sqrt(tmax_out) / um_vel))
+                um_Um=float(np.sqrt(tmax_out) / um_vel),
+                Y_W=nut_h / (np.sqrt(tmax_out) * float(h[-1]["W"])), Y_h=nut_h / (np.sqrt(tmax_out) * yh1))
 
 
 def job(*a):
@@ -207,6 +213,7 @@ if __name__ == "__main__":
                         f"{'' if m else ' (S not monotone in c)'}" for nm, (a, b, m) in iv.items())
         print(f"   {key:10s} {txt}")
     res["rows"] = {k: dict(c=v["c"], S=v["S"]) for k, v in rows.items()}
+    res["extra"] = {k: {nm: v[nm] for nm in ("S4801", "S2401", "Srich", "S1801") if nm in v} for k, v in rows.items()}
     res["T1"] = {k: {nm: list(v) for nm, v in iv.items()} for k, iv in T1.items()}
     json.dump(dict(res, sol={k: v["sol"] for k, v in rows.items()}),
               open(Path(__file__).with_suffix(".json"), "w"), indent=1, default=float)
