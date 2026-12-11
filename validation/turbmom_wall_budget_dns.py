@@ -20,7 +20,7 @@ def friction_reynolds(eta, yplus):
     return float(np.median(yplus[valid] / eta[valid]))
 
 
-def schlatter_cases():
+def schlatter_cases(*, include_transport=False):
     for budget_path in sorted((BUDGET / "zpg").glob("bud_*_dns_k.prof")):
         label = budget_path.name.split("_")[1]
         profile = np.loadtxt(DATA / "bl_dns" / f"vel_{label}_dns.prof", comments="%")
@@ -31,10 +31,13 @@ def schlatter_cases():
         eta, yplus = profile[:, :2].T
         variance = (profile[:, 3:6] ** 2).sum(axis=1)
         mean = (eta, yplus, variance / 2, -profile[:, 6], profile[:, 12])
-        yield f"Schlatter–Örlü {label}", mean, (budget[:, 0], -budget[:, 4], budget[:, 3])
+        terms = (budget[:, 0], -budget[:, 4], budget[:, 3])
+        if include_transport:
+            terms += (budget[:, 1], budget[:, 5] + budget[:, 6])
+        yield f"Schlatter–Örlü {label}", mean, terms
 
 
-def sillero_cases():
+def sillero_cases(*, include_transport=False):
     folder = BUDGET / "zpg_sillero"
     for profile_path in sorted(folder.glob("*.prof")):
         profile = np.loadtxt(profile_path, comments="%")
@@ -51,10 +54,14 @@ def sillero_cases():
         mean = (profile[:, 0], profile[:, 1], variance / 2, -profile[:, 5], profile[:, 17])
         eps = -0.5 * sum(table[:, 6] for table in components)
         prod = 0.5 * sum(table[:, 2] for table in components)
-        yield f"Sillero et al. {profile_path.stem.split('.')[-1]}", mean, (reference[:, 0], eps, prod)
+        terms = (reference[:, 0], eps, prod)
+        if include_transport:
+            transport = 0.5 * sum(table[:, 4] + table[:, 5] for table in components)
+            terms += (reference[:, 1], transport)
+        yield f"Sillero et al. {profile_path.stem.split('.')[-1]}", mean, terms
 
 
-def lee_moser_cases():
+def lee_moser_cases(*, include_transport=False):
     folder = BUDGET / "channel_lee_moser"
     for label in (1000, 5200):
         prefix = f"LM_Channel_{label}"
@@ -65,7 +72,10 @@ def lee_moser_cases():
             raise ValueError(f"Mean, stress and budget wall units differ for {prefix}")
         eta, yplus = profile[:, :2].T
         mean = (eta, yplus, stress[:, 8], -stress[:, 5], profile[:, 3])
-        yield f"Lee–Moser {label}", mean, (eta, budget[:, 7], budget[:, 2])
+        terms = (eta, budget[:, 7], budget[:, 2])
+        if include_transport:
+            terms += (budget[:, 1], budget[:, 3] + budget[:, 6])
+        yield f"Lee–Moser {label}", mean, terms
 
 
 def pirozzoli_couette_cases(stride):
