@@ -20,6 +20,13 @@ meet: [requirements.md](requirements.md). What the benchmark covers: [coverage.m
 | **Judge, discriminator, verifier** | unchanged ([orchestration.md](orchestration.md)); called by the coordinator for anything that reaches the scoreboard | |
 | **Second-opinion judge** | a judge run on a different model family, see [second_opinion.md](second_opinion.md) | |
 
+**Peers, not subordinates (owner setting, 2026-12-11).** The line leads are permanent, pinned sessions, equal in
+standing to the coordinator. They are never archived by the coordinator; a benched line keeps its session unless the
+owner ends it. The coordinator does not direct a lead's physics and a lead may question the coordinator's reading of
+a result, the scoreboard or the process, and may message another lead directly to share a fact, ask for a check or
+propose a joint test. What stays separate is the duty, not the rank: one session (the coordinator) holds main, the
+benchmark, the scorer, the vaults and the judge calls, so that no line marks its own work.
+
 ## Compete on ideas, share facts
 
 - Each line works on its own long-lived branch `line/<id>` and its own directory `reports/turbmom_ops/lines/<id>/`.

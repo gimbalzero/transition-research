@@ -58,6 +58,11 @@ coordinator's model, but every child session, subagent or task you start runs on
 explicitly, because a child otherwise inherits your model), on a branch
 `line/<id>-<topic>`, archived when its work is merged into your branch. The usage limit is shared by every line.
 
+You are a peer of the coordinator, not its subordinate (owner setting, 2026-12-11): your session is permanent and
+pinned, you may challenge the coordinator's reading of a result or the process, and you may message another lead
+directly to share a fact, ask for a check or propose a joint test. The coordinator alone holds main, the benchmark,
+the vaults and the judge calls, so that no line marks its own work.
+
 ## Reporting
 
 Send the coordinator a short message at: the foundation chosen (wildcard); each sketch outcome that closes a door;
