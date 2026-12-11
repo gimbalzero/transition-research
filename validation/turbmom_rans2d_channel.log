@@ -1,0 +1,13 @@
+2-D RANS (rans2d.py) vs 1-D solvers, periodic channel Re_tau = 550, C_f = 2/U_b+^2
+
+SA (sa.py): 1-D default grid C_f = 0.005893; 1-D finer grid (n 800, y1+ 0.025) = 0.005893 (+0.0001)
+  2-D cells   y1+ iters   C_f 2-D vs 1-D default C_f 1-D same pts 2-D vs same pts final dvel    dturb
+         96  0.50  1500  0.005915        +0.0038         0.005873         +0.0071    2.0e-11  9.8e-10
+        192  0.25  1778  0.005899        +0.0011         0.005890         +0.0017    3.4e-11  7.2e-10
+
+k-omega 2006 (komega.py): 1-D default grid C_f = 0.005951; 1-D finer grid (n 800, y1+ 0.025) = 0.005951 (+0.0002)
+  2-D cells   y1+ iters   C_f 2-D vs 1-D default C_f 1-D same pts 2-D vs same pts final dvel    dturb
+         96  0.50  1751  0.005720        -0.0388         0.005669         +0.0089    3.3e-11  9.2e-10
+        192  0.25  2311  0.005835        -0.0195         0.005822         +0.0022    1.4e-11  8.6e-10
+        160  0.10  1601  0.005897        -0.0090         0.005879         +0.0030    4.4e-11  9.8e-10
+        240  0.10  3004  0.005902        -0.0082         0.005894         +0.0013    7.4e-11  8.9e-10

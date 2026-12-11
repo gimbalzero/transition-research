@@ -1,0 +1,11 @@
+TMR backward-facing step, SA-noft2, Re_H = 36000, incompressible 2-D RANS (rans2d.py)
+reference SA: TMR page 'near x/H = 6.1'; CFL3D C_f file (second-finest grid): x_r/H = 6.066, C_f(x/H = -4) = 0.002978
+C_f(-4): upstream floor at x/H = -4, by the inflow velocity; U_c(-4): channel-centre velocity there;
+C_f/U_c^2: the same C_f referred to the local centre velocity (TMR sets the back pressure so that the
+upstream Mach number, not the inflow velocity, takes the reference value)
+TMR level    cells iters   x_r/H vs CFL3D   C_f(-4) vs CFL3D U_c(-4) C_f/U_c^2 vs CFL3D   min C_f final dvel    dturb
+        4   106x56   442   6.304  +0.0393  0.003463  +0.1630  1.0589  0.003089  +0.0372 -0.001794    9.7e-09  6.8e-09
+          wall-shear sign changes on the floor (x/H): 0.794, 6.304
+        3  212x112  1199   6.193  +0.0209  0.003336  +0.1201  1.0561  0.002991  +0.0043 -0.001834    9.3e-09  8.8e-09
+          wall-shear sign changes on the floor (x/H): 0.875, 6.193
+two finest grids: x_r differ -0.0177, C_f(-4) differ -0.0368

@@ -1,0 +1,145 @@
+# 2-D steady incompressible RANS solver (infrastructure): `src/turbmom/rans2d.py`
+
+Status: infrastructure for the "Separated flows" family of the progress bar. No new physics, no tuning, no claim
+about any rule. Branch `research/turbmom-infra-rans2d`. All numbers below are PROVISIONAL until verification.md
+records PASS.
+
+## Summary
+
+- Steps 1 and 2 of the brief are verified; step 3 is done for the flat plate (3 TMR grids) and partly for the
+  backward step (2 coarse TMR levels).
+- Laminar: Poiseuille is second order. Gartling's Re 800 step: x_r = 12.16 h against 12.20 h (-0.3%).
+  Note the brief's "~6.0 h" is 6.1 H (channel heights) = 12.2 h (step heights).
+- Channel at Re_tau 550: SA matches sa.py to +0.11% in C_f. k-omega 2006 matches komega.py on identical
+  wall-normal points to within 0.3%, but sits -0.8% from komega.py's default grid. That gap is the grid
+  sensitivity of Wilcox's first-point omega condition, which the 1-D code shares; it is not a 2-D error.
+- TMR flat plate with SA on the TMR grids: C_f(0.97) = 0.002723 (-0.2% vs FUN3D incompressible),
+  C_D = 0.002855 (-0.2% vs CFL3D compressible), grid change 0.15% / 0.7%.
+- TMR backward step with SA: x_r/H = 6.19 on TMR level 3 (+2.1% vs CFL3D's 6.07, 1.8% from level 4).
+  Finer levels need an iterative linear solver (level 2: about 3 h on one core).
+- Curved-wall separated flows (hump, hill, airfoil, cylinder) need a body-fitted extension (see the last section).
+
+## Design
+
+| Item | Choice |
+|---|---|
+| Equations | steady 2-D incompressible RANS, Boussinesq eddy viscosity, full stress (nu + nu_t)(du_i/dx_j + du_j/dx_i); the -2/3 k delta_ij part is absorbed in the (modified) pressure |
+| Grid | tensor-product Cartesian grid with arbitrary stretching; rectangular domain plus blocks of `solid` cells (no-slip on every fluid-solid face) |
+| Variables | staggered (MAC): u on x-faces, v on y-faces, p and turbulence scalars at cell centres; no checkerboarding, no Rhie-Chow |
+| Coupling | u, v, p assembled into one sparse system per outer iteration (Picard: mass fluxes and nu_t lagged), solved by SuperLU (`scipy.sparse.linalg.spsolve`); optional local pseudo-time term (`cfl`) |
+| Turbulence | segregated, one implicit pseudo-time step per outer iteration (first-order upwind convection, central diffusion, production explicit, destruction implicit/linearised); nu_t passed to momentum under-relaxed (`nut_relax`) |
+| Acceleration | optional Anderson mixing on the whole state (u, v, p, scalars); guarded against breakdown |
+| Convection (momentum) | first-order upwind implicit + deferred correction to a limited second-order face value (van Leer limiter on the gradient ratio, written for non-uniform spacing); first order at the first face next to a boundary (stencil leaves the one-cell ghost layer) |
+| Boundaries | one ghost ring of mirror cells; per-face kinds WALL (optional tangential speed), INLET (Dirichlet u, v, scalars), OUTLET (fixed p at the ghost centre, zero-gradient velocity/scalars), SYM; periodic in x with a body force |
+| Wall treatment | wall-resolved (y+ ~ 1 or below), no wall functions; wall distance = exact distance to all WALL faces and fluid-solid faces |
+| Closures | interface: `names`, `init(sol)`, `nut(sol, st, grads)`, `step(sol, st, grads)`; helpers `Solver.scalar_step` (implicit transport operator with the right ghost/wall relation for each scalar) and `Solver.wall_dist` |
+| Provided closures | `Laminar`; `SA` = standard Spalart-Allmaras without trip, the TMR "SA-noft2" (constants from sa.py; TMR note 1(c) for negative S~, option `clip="sa1d"` for sa.py's 0.3 Omega clip); `KOmega2006` = Wilcox 2006 with komega.W06 constants, cross diffusion, stress limiter C_lim = 7/8 (option `limiter=False`), f_beta = 1 in 2-D, omega = 6 nu/(beta d^2) held in wall-adjacent cells (Wilcox's smooth-wall value, as komega.py) |
+| Project closures | not implemented. closures.py / sigma.py (algebraic nu_t from wall distance and shear) fit `nut()` directly; the k-L closure of klwidth.py fits `step()` via `scalar_step` (k and L transported, sources from `grads`) |
+| Newton option | `newton=True` adds the exact Jacobian of the first-order convection (checked against finite differences to 2.5e-7). With the lagged second-order correction it diverges, so it is off by default |
+
+No existing module or default was changed.
+
+## Verification table
+
+Every row: two (or three) grids; "change" is the change between the two finest grids.
+
+| # | Case | Quantity | Reference | Ours, coarse | Ours, fine | Error (fine) | Grid change | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| 1a | Periodic Poiseuille, stretched grid | max error of u / u_max | exact | 9.6e-3 (ny 20) | 2.5e-3 (ny 40) | observed order 1.96 | - | PASS |
+| 1b | Inlet/outlet Poiseuille, uniform grid | u error; dp/dx error | exact | 6.9e-3; -1.7% (ny 10) | 2.1e-3; -0.44% (ny 20) | second order | - | PASS |
+| 1c | Laminar step, Re 800 (Gartling) | lower reattachment x_r/h | 12.20 (Gartling); 11.48-12.20 (7 solvers) | 12.12 (300x80) | 12.16 (450x120) | -0.3% | +0.38% | PASS |
+| 1c | same | upper bubble length / h | 11.26 (Gartling) | 11.30 (300x80) | 11.27 (450x120) | +0.1% | -0.2% | PASS |
+| 2a | Channel Re_tau 550, SA | C_f vs sa.py (default grid) | 0.005893 | 0.005915 (96 cells) | 0.005899 (192 cells) | +0.11% | -0.27% | PASS (< 0.5%) |
+| 2b | Channel Re_tau 550, k-omega 2006 | C_f vs komega.py on the same wall-normal points | 0.005822 / 0.005879 / 0.005894 | 0.005835 (192, y1+ 0.25) | 0.005902 (240, y1+ 0.1) | +0.13% | - | PASS (< 0.5%) |
+| 2b | same | C_f vs komega.py default grid | 0.005951 | 0.005897 (160, y1+ 0.1) | 0.005902 (240, y1+ 0.1) | -0.82% | +0.08% | FAIL at 0.5%: closure wall-condition sensitivity, see below |
+| 3a | TMR flat plate, SA | C_f at x = 0.97 | 0.0027291 (FUN3D incompressible, 545x385); on the same grids 0.0027266 (137x97), 0.0027285 (273x193) | 0.002719 (137x97) | 0.002723 (273x193) | -0.21% vs finest FUN3D; -0.20% vs FUN3D on 273x193 | +0.15% (69x49 -> 137x97: +0.08%) | PASS |
+| 3a | same | C_D (reference length 2) | 0.002860 (CFL3D, M 0.2, 545x385) | 0.002835 (137x97) | 0.002855 (273x193) | -0.18% | +0.7% (69x49 -> 137x97: +1.0%) | PASS (compressible reference; no incompressible C_D published) |
+| 3b | TMR backward step, SA | reattachment x_r/H | 6.066 (CFL3D C_f file, second-finest grid; TMR page: "near 6.1") | 6.304 (TMR level 4) | 6.193 (TMR level 3) | +2.1% | -1.8% | PASS at 2% between grids; 2.1% above CFL3D |
+| 3b | same | upstream C_f(x/H = -4) / U_c^2 | 0.002978 (CFL3D) | 0.003089 | 0.002991 | +0.4% | -3.2% | grid change > 2% |
+
+Not run: the step on TMR level 2 (424x224 cells after trimming, one level below TMR's reference grid). One
+outer iteration takes 5.3 s there, so the 1200-2400 iterations seen on level 3 mean 2-3.5 h on one core; it was
+started and stopped after 32 min to stay within the session budget. Command:
+`python validation/turbmom_rans2d_backstep.py 3 2`. Until it runs, x_r is grid-checked at levels 4/3 only
+(1.8% change), and the upstream C_f is not grid-converged at 2% (3.2% change).
+
+Reading the k-omega row: Wilcox's smooth-wall condition omega = 6 nu/(beta y1^2) at the first point makes the
+discrete solution depend on the first point's height in both codes. komega.py moves -4.7% / -2.2% / -1.2% when it
+is run on the 2-D grid's wall-normal points (y1+ = 0.25 / 0.125 / 0.05 at the first point) instead of its default
+grid (first point y+ 0.05, 400 geometric points). On identical points the 2-D and 1-D codes agree to +0.13% to
++0.30% (192 and 240 cells), i.e. the 2-D discretisation of the closure matches; the residual -0.8% against the
+default 1-D grid is the closure's own wall-resolution sensitivity, which needs a finer first cell than the 2-D
+runs could converge (320 cells diverged).
+
+Reading the step rows: x_r is a solver-vs-solver comparison (TMR's own references are compressible codes at
+M = 0.128 on finer grids; the TMR page itself says the SA reference is "representative, not truth"). The inflow
+is a uniform velocity at x/H = -110 where TMR's walls start (TMR: farfield inflow at -130 with symmetry up to
+-110 and a back pressure set to the upstream Mach number); the confined core therefore accelerates to
+U_c = 1.056 at x/H = -4, and C_f is compared after referring it to that velocity (by the inflow velocity it is
+12% high).
+
+## Runtimes (one core, OMP_NUM_THREADS=1)
+
+| Script | Cases | Wall time |
+|---|---|---|
+| turbmom_rans2d_laminar.py | Poiseuille (5 solves), Gartling step at 150x40, 300x80, 450x120 | 21 s + 147 s + about 6 min |
+| turbmom_rans2d_channel.py | SA 2 grids, k-omega 4 grids, 1-D references | about 3 min (each 2-D channel 10-50 s, 1500-3000 iterations) |
+| turbmom_rans2d_flatplate.py | TMR 69x49 (274 it), 137x97 (444 it) | 16 s + 213 s |
+| turbmom_rans2d_flatplate_273.py | TMR 273x193 (787 it, about 5.4 s per iteration) | 71 min (too long for routine verification; run alone) |
+| turbmom_rans2d_backstep.py | TMR levels 4 (442 it), 3 (1199 it) | 40 s + 797 s |
+| (not run) | TMR step level 2 | estimated 2-3.5 h (5.3 s per iteration) |
+| tests/test_rans2d.py | 4 tests | 22 s |
+
+## Limitations
+
+- **Geometry**: Cartesian tensor-product grids with solid blocks only. Curved walls cannot be represented at
+  y+ ~ 1 (a staircase is not acceptable). The backward step is exact; the NASA hump, periodic hill, airfoil and
+  cylinder are not.
+- **Cost**: each outer iteration factorises the coupled (u, v, p) system with SuperLU. On one core: 24k cells
+  (TMR step level 3) about 0.7 s per iteration and 1200 iterations; 52k cells (flat plate 273x193) several s per
+  iteration. Finer grids (step level 1, 400k cells) are out of reach without an iterative solver.
+- **Convergence**: the segregated turbulence update makes the outer iteration linear and sometimes oscillatory.
+  Robust recipe used for the separated case: SA `cfl=3`, `nut_relax=0.3`, momentum pseudo-time `cfl=50`,
+  Anderson depth 8 (plain Picard limit-cycles at 4e-3 on step level 3). Newton is implemented for the first-order
+  convection but diverges with the lagged second-order correction.
+- **Accuracy**: momentum convection is first order at faces next to a boundary; turbulence convection is
+  first order everywhere (as in the TMR CFL3D/FUN3D reference runs). In blocked cells, nu_t is taken as 0 in
+  corner averages next to a solid wall (exact at the wall, approximate at the first cell).
+- **Wilcox omega wall condition**: omega = 6 nu/(beta d^2) held in the wall cell makes k-omega results depend
+  on the first-cell height (the 1-D komega.py has the same sensitivity: it moves 1.2% in C_f between its own
+  default points and the 2-D cell centres). For k-omega, compare at first-cell centre y+ <= 0.05, or use a
+  smooth-wall condition that is less sensitive (e.g. Menter's omega_wall = 10 * 6 nu/(beta1 d1^2)) — not
+  implemented.
+- **Incompressible only**: the TMR references are compressible codes at M = 0.2 (flat plate) and M = 0.128 (step).
+  On the flat plate the incompressible FUN3D C_f(0.97) is 0.85% above the compressible one; there is no
+  incompressible drag reference, so C_D is compared with the compressible value.
+- **Steady only**: no time accuracy (URANS). Bluff bodies with shedding (cylinder) need it.
+- **Boundary conditions**: velocity inlet + fixed-pressure outlet; no characteristic or total-pressure inflow.
+  Inflow profiles can be prescribed per face (Side.un, Side.ut, Side.scal).
+
+## What the separated-flow benchmark cases need
+
+| Case | What is missing | Effort (rough) |
+|---|---|---|
+| Backward-facing step (Driver & Seegmiller) | nothing: runs now (Cartesian + solid block); needs the finest grids for a 2% x_r and an iterative linear solver to make them affordable | small |
+| Periodic hill (Re_h 10595) | body-fitted grid (curvilinear finite volume: metric terms, contravariant fluxes, or a non-orthogonal collocated scheme with Rhie-Chow); periodic x with a body force already exists | large (new discretisation) |
+| NASA wall-mounted hump | body-fitted grid as above; TMR provides grids and SA/SST reference solutions (solver-vs-solver check possible) | large |
+| Airfoil near stall (e.g. NACA 4412, TMR) | body-fitted C-grid, far-field boundary conditions, lift/drag integration; high cost at y+ ~ 1 | large |
+| Circular cylinder | body-fitted O-grid and time accuracy (URANS) for shedding; steady RANS is not meaningful at most Re | large |
+| Project closures | wrap as closure objects: algebraic nu_t (closures.py, sigma.py) via `nut()` with `wall_dist` and `grads`; non-local rules that need wall-normal lines need a line-search on the grid; the k-L closure (klwidth.py) via `step()` with `scalar_step` | small to medium each |
+| Speed | replace the direct LU by preconditioned GMRES (ILU or algebraic multigrid on the pressure Schur complement), or a full Newton including the turbulence equations | medium |
+
+## Data and scripts
+
+- `validation/turbmom_rans2d_laminar.py` / `.log`, `validation/turbmom_rans2d_channel.py` / `.log`,
+  `validation/turbmom_rans2d_flatplate.py` / `.log` (69x49, 137x97), `validation/turbmom_rans2d_flatplate_273.py` /
+  `.log` (273x193, 71 min), `validation/turbmom_rans2d_backstep.py` / `.log` (TMR levels 4, 3).
+- `tools/verify_logs.py` replay on 2026-12-11: OK for laminar, channel, flatplate and backstep (the 273x193 log
+  was not replayed: 71 min).
+- `tests/test_rans2d.py` (about 22 s): Poiseuille order and force balance, inlet/outlet mass balance, SA channel
+  vs sa.py, TMR flat plate on the 69x49 grid vs FUN3D-incompressible on the same grid.
+- `data/tmr_flatplate/`, `data/tmr_backstep/`, `data/gartling_bfs/`: references with READMEs and citations.
+  turbmodels.larc.nasa.gov was unreachable on 2026-12-11 (503 and a certificate for a redirect host); the TMR
+  pages and data came from the TMBWG mirror (tmbwg.github.io/turbmodels) and the TMR grid archives on
+  nasa.gov. Gartling's values are quoted from Katsoudas et al. (2025), Table 2 (the 1990 paper itself was not
+  obtained).
