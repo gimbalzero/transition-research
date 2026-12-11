@@ -1,0 +1,12 @@
+validation: Bickley jet sinuous about 4.0 (Tatsumi & Kakutani); round jet n=1 37.6 (Lessen & Singh)
+-- N = 80
+/home/user/transition-research/reports/turbmom_ops/lines/stability/sketches/s1_uniform_nut.py:12: RuntimeWarning: overflow encountered in power
+  sech2 = (lambda y: 1 / np.cosh(y) ** 2, lambda y: -2 * np.sinh(y) / np.cosh(y) ** 3)
+plane jet sinuous [b, U_c]       Re_c =    4.017   alpha_c =  0.173
+plane jet varicose [b, U_c]      Re_c =   88.151   alpha_c =  0.430
+round jet n=1 [r0, U_c]          Re_c =   37.683   alpha_c =  0.451
+plane wake sinuous [y1/2, U_s]   Re_c =    3.756   alpha_c =  0.176
+plane wake varicose [y1/2, U_s]  Re_c =   52.995   alpha_c =  0.416
+-- N = 120
+plane jet sinuous [b, U_c]       Re_c =    4.017   alpha_c =  0.173
+plane jet varicose [b, U_c]      Re_c =   88.151   alpha_c =  0.430

@@ -8,9 +8,39 @@ this file are screen-grade and are never quoted as results.
 - Lane: sketch (entry exam not attempted).
 - Lead session: launched 2026-12-11.
 - Prior art read: `prior_art.md`, `prior_art_reports/stability.md` (leads only; no source relied on yet).
-- Next: sketch S1 below.
+- Next: sketches S1 and S2 below.
 
 ## Log
+
+### S2 (2026-12-11, declared before running; time box 2 h)
+
+**Idea (marginality for a spreading flow).** A parallel eigenvalue is the wrong measure in a flow that spreads: a
+wave of fixed frequency meets a thicker layer downstream and its growth stops. The statement tried here: the mean
+flow spreads at the rate that limits the net linear amplification of every wave to a fixed amount, ln G = N.
+Simplest version: no eddy viscosity on the wave (Rayleigh), leading-order slowly-varying gain, most amplified mode.
+For a self-similar flow with width b and local frequency Omega = omega b / U_s growing as x^p,
+ln G = J / (p S_b), with J = integral over the unstable band of (-alpha_i b) dOmega/Omega (spatial; jets, p = 3/2
+plane, 2 round) or of (omega_i b / U_s) dk/k (temporal reading; small-deficit wake and mixing layer, p = 1).
+So S_b = J / (p N): one constant N, and the ratios between flows carry no constant at all.
+
+**Read before relying.** Markeviciute & Kerswell 2024 (arXiv 2206.09681v3, read in full): their transient-growth
+threshold is a diagnostic that takes the DNS mean profile, the DNS eddy-turnover time and the DNS streak amplitude
+as inputs, in a channel only. As published it is not a rule that predicts anything (fails R9), so it is not used.
+
+**Requirements on paper.** R1 (wave growth is frame-independent in the temporal reading; jets are in still fluid),
+R3 (scales from the profile), R4 (one N; p follows from the momentum integral of each flow, not from a label, but
+this must be restated without the similarity exponent before any derivation), R8 (profiles are the similarity
+profiles), R9 hold. R5, R7 not addressed. R10: not defined for a parallel wall flow as it stands. That is the open
+problem for the entry exam and is not hidden.
+
+**Decisive test.** Rayleigh shooting (validated against the collocation solver of S1). Profiles: sech^2 plane jet
+(sinuous, varicose), Schlichting round jet (n=1, n=0), Gaussian wake (sinuous, varicose), tanh layer. Compute J,
+then the N each flow needs to sit in its public band (plane jet 0.100-0.110, round jet 0.086-0.102, plane wake
+0.060-0.105, mixing layer 0.06-0.11).
+- **Alive** if one N puts all four in band, i.e. the four N intervals overlap (equivalently the constant-free
+  ratios round/plane and wake/jet fall in 0.78-1.02 and 0.55-1.05).
+- **Dead** if they do not overlap; then say which flow is out and by how much.
+- Expectation written beforehand: uncertain. The tanh layer alone suggests N near 4-7.
 
 ### S1 (2026-12-11, declared before running; time box 2 h)
 
