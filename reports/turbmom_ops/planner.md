@@ -18,9 +18,8 @@ Gain = expected bar points (p_success × the weight of the rows the item, or the
 | 1 | `couette-re-source`: Couette budget at Re_tau 1000-2000 from a second source, to separate Reynolds number from the Hoyas-Oberlack source (R100 vs R101) | data | 0.36 | 2 | 0.181 | needed by couette-core-law; p 0.40: R101 settled source at Re_tau 500 only; a tabulated second budget near 1000-2000 is not yet located |
 | 2 | `freeshear-law`: One free-shear law (same constants) passing the plane wake, round jet, wall jet and ratios together with the jets | law | 1.36 | 10 | 0.136 | opens rows in 'Jets, wakes, mixing layers, wall jet' directly; p 0.10: R62-R97 negatives; nu_t/(sqrt(k) T) differs twofold between mixing layer and wake (D30) |
 | 3 | `apg-saturation-law`: Derive a saturating pressure-gradient damping of the near-wall length (R73, R81: 16/20 APG rows, overshoot on m18n) and test it frozen | law | 0.99 | 8 | 0.124 | opens rows in 'Boundary layers, with pressure gradient' directly; p 0.15: R81's gain was a cancellation (near-wall l short, outer l long); R86 negative |
-| 4 | `kkh-moving-score`: Scoring decision: replace the ill-conditioned KKH moving-wall Re_tau rows by a well-conditioned observable (zero-stress plane y0 = tf/a, or tau_m/tau_f with propagated target error); drop abs() that hides wrong-sign stress; state the CP2 header-a inconsistency in the target | benchmark | 0.00 | 1 | 0.000 | no bar rows reachable (0 gain); p 0.90: data-only arithmetic done; needs a written scoring decision before any re-score (option, defaults kept) |
-| 5 | `vault-first-seal`: Parent seals the first held-out vault (targets no session has seen) with tools/vault.py | benchmark | 0.00 | 1 | 0.000 | no bar rows reachable (0 gain); p 0.80: tool and rules exist; needs targets not yet read by any session |
-| 6 | `r61-gridcheck`: Re-score Result 61 in the per-row scorecard_k format with the two-grid check (the bar's caveat) | benchmark | 0.00 | 2 | 0.000 | no bar rows reachable (0 gain); p 0.90: harness exists (scorecard_k); integrity item: it can only lower the bar, so its gain is 0 here |
+| 4 | `vault-first-seal`: Parent seals the first held-out vault (targets no session has seen) with tools/vault.py | benchmark | 0.00 | 1 | 0.000 | no bar rows reachable (0 gain); p 0.80: tool and rules exist; needs targets not yet read by any session |
+| 5 | `r61-gridcheck`: Re-score Result 61 in the per-row scorecard_k format with the two-grid check (the bar's caveat) | benchmark | 0.00 | 2 | 0.000 | no bar rows reachable (0 gain); p 0.90: harness exists (scorecard_k); integrity item: it can only lower the bar, so its gain is 0 here |
 
 ## Running
 
@@ -40,4 +39,4 @@ Gain = expected bar points (p_success × the weight of the rows the item, or the
 | `rans2d-curvilinear`: Extend the 2-D RANS solver to body-fitted structured grids (periodic hill, NASA hump, TMR grids) | capability | 1.25 | 12 | 0.104 | needed by sep-hill-hump-law, sep-naca4412-law; p 0.50: metric terms and periodic/contoured boundaries on top of an unverified Cartesian code; waits on rans2d |
 | `urans`: Unsteady 2-D RANS capability (shedding wake mean) for the cylinder rows | capability | 0.22 | 30 | 0.007 | needed by sep-cylinder-law; p 0.30: time accuracy plus averaging; a steady RANS answer is a different quantity; waits on rans2d |
 
-Done: capW-kkh, parnaudeau2008, r61-heldout-attrib, r99-reverse, scorecard-k, sep-bench-v2. Dropped: none.
+Done: capW-kkh, kkh-moving-score, parnaudeau2008, r61-heldout-attrib, r99-reverse, scorecard-k, sep-bench-v2. Dropped: none.

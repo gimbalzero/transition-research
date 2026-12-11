@@ -241,12 +241,13 @@
       ],
       "blocks": [],
       "p_success": 0.9,
-      "p_basis": "data-only arithmetic done; needs a written scoring decision before any re-score (option, defaults kept)",
+      "p_basis": "decided: CP2/CP3 moving-wall rows reported, not counted as evidence (findings, KKH line). A well-conditioned replacement (y0 = tf/a) only repeats the fixed-wall row, so no new row is added; scorecard code unchanged (abs() note kept in the conditioning log docstring).",
       "cost_hours": 1.0,
       "depends_on": [],
-      "status": "open",
+      "status": "done",
       "evidence": [
-        "validation/turbmom_kkh_conditioning.log"
+        "validation/turbmom_kkh_conditioning.log",
+        "reports/Turbulent momentum transport findings.md"
       ]
     },
     {
