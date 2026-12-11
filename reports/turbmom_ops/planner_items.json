@@ -14,9 +14,10 @@
       "p_basis": "no elliptic streamwise solver exists in src/turbmom; verification standard (reproduce TMR SA) is demanding",
       "cost_hours": 16,
       "depends_on": [],
-      "status": "running",
+      "status": "done",
       "evidence": [
-        "reports/turbmom_ops/separated_benchmark_proposal.md"
+        "reports/turbmom_ops/rans2d.md",
+        "reports/turbmom_ops/verification.md"
       ]
     },
     {
@@ -74,7 +75,7 @@
         "rans2d",
         "sep-bench-v2"
       ],
-      "status": "open",
+      "status": "running",
       "evidence": [
         "data/backstep_driver1985"
       ]
