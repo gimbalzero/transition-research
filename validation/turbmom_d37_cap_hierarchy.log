@@ -60,26 +60,30 @@ channel/pipe at Re_tau ~ 1000 (2 channel, 2 pipe cases): Lambda_a ratio 1.202 = 
 channel/pipe at y/l = 0.9: eps l/u^3 ratio 0.722, nu_t/(u l) ratio 1.246
 sqrt(tau) factor identical in channel and pipe (exact linear stress, viscous part < 1%) OK
 
-== P frozen prediction: Kuroda-Kasagi-Hirata CP3 (CP1, CP2 secondary) (data/couette_poiseuille_kkh, NOT opened)
-c_L (designated: channel, all 5 cases, y/h 0.4-0.6): 0.941 1.005 0.965 0.968 0.938  mean 0.963  min 0.938  max 1.005
-measurement spread (independent DNS, same quantity): 0.0027, 0.0185 -> +-0.019
-numerical error of the later reduction: bound +-0.020 (thinning test; committed thinning changes < 0.001)
-CP1: y_0 = 1.556 delta, y_0+ = 230; low-Re factor pipe 1.163, BL 1.157 -> x[1, 1.163]
-     A9 prediction  L_c,a/y_0 = 1.053, prediction interval 0.938-1.168; falsified outside 0.902-1.213
-     in delta: 1.64 (interval 1.46-1.82; falsified outside 1.40-1.89)
-     rival R1 (cap scales with half-gap delta): L_c,a/y_0 = 0.603-0.751;  rival R2: no finite cap
-CP2: y_0 = 1.813 delta, y_0+ = 276; low-Re factor pipe 1.134, BL 1.150 -> x[1, 1.150]
-     A9 prediction  L_c,a/y_0 = 1.047, prediction interval 0.938-1.156; falsified outside 0.902-1.200
-     in delta: 1.90 (interval 1.70-2.09; falsified outside 1.64-2.18)
-     rival R1 (cap scales with half-gap delta): L_c,a/y_0 = 0.518-0.637;  rival R2: no finite cap
-CP3: y_0 = 1.974 delta, y_0+ = 304; low-Re factor pipe 1.119, BL 1.142 -> x[1, 1.142]
-     A9 prediction  L_c,a/y_0 = 1.043, prediction interval 0.938-1.147; falsified outside 0.902-1.192
-     in delta: 2.06 (interval 1.85-2.27; falsified outside 1.78-2.35)
-     rival R1 (cap scales with half-gap delta): L_c,a/y_0 = 0.475-0.581;  rival R2: no finite cap
-CP1: A9 falsification band and rival R1 interval do not overlap          OK
-CP2: A9 falsification band and rival R1 interval do not overlap          OK
-CP3: A9 falsification band and rival R1 interval do not overlap          OK
+== L limits
+wall limit: Lambda/(2.86 y) -> 1 as y -> 0 for any finite cap            OK
+y_0 -> infinity (Couette limit of cap = c_L y_0): Lambda -> 2.86 y       OK
+y_0 -> h (channel): cap = c_L h                                          OK
+laminar limit: Lambda_a = K (nu_t^3/eps)^(1/4) -> 0 as nu_t -> 0 (active cap undefined, not infinite) OK
+linear stress with an interior zero: cpflow cap 'W' = y_0/2, so the dissipation cap 2W = y_0 (A9 with c_L = 1) OK
+plane Couette: cap 'W' gives 2W = 2h (the R_2h rival of test A); A9 gives no top OK
+Couette-type region of the larger-stress wall: 2W = -h*y_ext*(3*h - 2*y_ext)/(h - y_ext)**2 ; A9-ext: y_ext ; A9-inf: none
+Couette-type: 2W -> 2h as y_ext -> infinity while A9-ext -> infinity (the two rules separate) OK
+c_L (channel active cap / h) by Re_tau: 547: 0.968, 934: 0.938, 1001: 0.941, 2004: 0.965, 5186: 1.005
+trend: +0.0227 per e-fold of Re_tau (5 cases, 2 codes); residual rms 0.0162; values not monotonic
+high-Re limit of c_L: NOT established (one case above Re_tau 2004); extrapolated 1e4: 1.008, 1e5: 1.060
+measurement spread of an active cap between independent DNS: Re_tau 180 pipe pair 0.037; Re_tau 1000 pipe pair 0.019
+  the Re_tau 1000 pair differs in phi by 0.20 and in eps l/u^3 (y/l 0.9) by 0.25: these cancel in the cap
 
-FROZEN (decisive): KKH CP3, fixed-wall side, mean over y/y_0 = 0.4, 0.5, 0.6 of the D35 active cap (F = 2):
-  L_c,a / y_0 = 1.043; prediction interval 0.938-1.147; measurement spread +-0.019; numerical error <= 0.020
-  falsified if the measured mean lies outside 0.902-1.192 y_0 (= 1.78-2.35 delta) or has no finite cap
+== R rival separation, committed Couette-Poiseuille inventory (README values; no CP data file opened)
+smallest separation a cap test can resolve without any low-Re correction: 0.128 (c_L range 0.071 + spread 0.037 + numerical 0.020)
+case  A9 total-stress zero | uv zero (reading B) | U max | 2W (cap 'W') | gap 2d | half-gap d   (relative to A9)
+CP1   1.556 | +0.011 | -0.055 | +0.000 | +0.285 | -0.357
+CP2   1.813 | +0.047 | -0.085 | +0.000 | +0.103 | -0.448
+CP3   1.974 | no zero -> no cap | +0.000 | +0.000 | +0.013 | -0.493
+separated from U max: none; from the gap: ['CP1']; from cap 'W': none (same rule); from the half-gap: all
+reading B (zero of -<uv>) separated from A9: CP3 only (qualitative: finite cap vs none); CP2 by +0.047
+no committed case separates A9 from U max or from cap 'W'                OK
+other directories: Corenflos (hot-wire, no eps); CPQS (zero-stress plane at the wall by design, no eps); Cheng 2023, Zhang 2024 (tables only). None has budgets.
+
+D37 status: OPEN. A9 with an interior zero is cpflow's cap 'W'; the rules differ only for same-sign stress (Couette-type), where no committed blind budget data exist.

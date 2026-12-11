@@ -9,8 +9,9 @@ Checks, in order (entry D37 in reports/turbmom_derivations.md):
   H2  plane Couette-Poiseuille: two non-overlapping hierarchies reproduce the exact linear stress
   H3  plane Couette, symmetric overlapping decomposition gives lambda = 2h (and why A9 discards it)
   D   decomposition of Lambda_a/(2.86 y) into phi^(1/4), sqrt(tau/tau_w) and S_log/S on SEEN DNS (no prediction data)
-  P   the frozen prediction for Kuroda-Kasagi-Hirata CP3 (CP1, CP2 secondary) (no CP data file is opened; y_0 is the README value)
-No solver is run.  No constant is fitted beyond c_L (channel, designated) and the low-Re band (pipe, boundary layer).
+  L   limits: wall, laminar/low-Re, high-Re trend of c_L, y_0 -> infinity, y_0 -> h; A9 == cpflow cap 'W' (2W = y_0)
+  R   rival separation on the committed Couette-Poiseuille inventory (README values only; no CP data file is opened)
+No solver is run.  Revised after the judge's DERIVATION report (UNSOUND): no prediction is frozen; the entry is OPEN.
 """
 import sys
 from pathlib import Path
@@ -183,62 +184,74 @@ print("channel/pipe at y/l = 0.9: eps l/u^3 ratio %.3f, nu_t/(u l) ratio %.3f" %
 check("sqrt(tau) factor identical in channel and pipe (exact linear stress, viscous part < 1%)",
       abs(cm["sq"] / pm["sq"] - 1) < 0.01)
 
-# ---------------------------------------------------------------- P
-section("P frozen prediction: Kuroda-Kasagi-Hirata CP3 (CP1, CP2 secondary) (data/couette_poiseuille_kkh, NOT opened)")
-cl = np.array([r["lc"] for f, r in rows.values() if f == "channel"])
-print("c_L (designated: channel, all 5 cases, y/h 0.4-0.6): " + " ".join("%.3f" % v for v in cl)
-      + "  mean %.3f  min %.3f  max %.3f" % (cl.mean(), cl.min(), cl.max()))
+# ---------------------------------------------------------------- L
+section("L limits")
+yv, Lc, y0s, hs, tw, Gs = sp.symbols("y L_c y_0 h tau_w G", positive=True)
+lam_f = 1 / sp.sqrt(1 / (A * yv)**2 + 1 / Lc**2)
+check("wall limit: Lambda/(2.86 y) -> 1 as y -> 0 for any finite cap", sp.limit(lam_f / (A * yv), yv, 0) == 1)
+CLs = sp.Symbol("c_L", positive=True)
+check("y_0 -> infinity (Couette limit of cap = c_L y_0): Lambda -> 2.86 y",
+      sp.simplify(sp.limit(lam_f.subs(Lc, CLs * y0s), y0s, sp.oo) - A * yv) == 0)
+check("y_0 -> h (channel): cap = c_L h", sp.simplify((CLs * y0s).subs(y0s, hs) - CLs * hs) == 0)
+# laminar / low-Re limit: nu_t -> 0 at fixed eps gives Lambda_a -> 0 (r -> 0): the active cap is undefined there
+check("laminar limit: Lambda_a = K (nu_t^3/eps)^(1/4) -> 0 as nu_t -> 0 (active cap undefined, not infinite)",
+      sp.limit(K * (nut**3 / eps)**sp.Rational(1, 4), nut, 0) == 0)
+# A9 (total-stress zero inside the region) is cpflow's cap 'W': W = int_0^{y_0} |tau| dy / tau_w = y_0/2, L_eps cap = 2W
+W = sp.integrate(tw * (1 - yv / y0s), (yv, 0, y0s)) / tw
+check("linear stress with an interior zero: cpflow cap 'W' = y_0/2, so the dissipation cap 2W = y_0 (A9 with c_L = 1)",
+      sp.simplify(2 * W - y0s) == 0)
+Wc = sp.integrate(tw, (yv, 0, hs)) / tw
+check("plane Couette: cap 'W' gives 2W = 2h (the R_2h rival of test A); A9 gives no top", sp.simplify(2 * Wc - 2 * hs) == 0)
+# Couette-type (same-sign) stress tau = tau_w (1 - y/y_ext), y_ext = tau_w/G > 2h: 'W' region [0, s_sp]
+ye = sp.symbols("y_ext", positive=True)
+t2 = 1 - 2 * hs / ye
+ssp = 2 * hs / (1 + t2)
+W_ct = sp.simplify(sp.integrate(1 - yv / ye, (yv, 0, ssp)))
+print("Couette-type region of the larger-stress wall: 2W = %s ; A9-ext: y_ext ; A9-inf: none" % sp.simplify(2 * W_ct))
+check("Couette-type: 2W -> 2h as y_ext -> infinity while A9-ext -> infinity (the two rules separate)",
+      sp.limit(2 * W_ct, ye, sp.oo) == 2 * hs)
 
+cl_rows = sorted((r["rt"], r["lc"]) for f, r in rows.values() if f == "channel")
+x = np.log([a for a, _ in cl_rows])
+cv = np.array([b for _, b in cl_rows])
+slope, icpt = np.polyfit(x, cv, 1)
+print("c_L (channel active cap / h) by Re_tau: " + ", ".join("%.0f: %.3f" % ab for ab in cl_rows))
+print("trend: %+.4f per e-fold of Re_tau (5 cases, 2 codes); residual rms %.4f; values not monotonic" % (
+    slope, float(np.sqrt(np.mean((cv - (icpt + slope * x))**2)))))
+print("high-Re limit of c_L: NOT established (one case above Re_tau 2004); extrapolated 1e4: %.3f, 1e5: %.3f" % (
+    icpt + slope * np.log(1e4), icpt + slope * np.log(1e5)))
+lo_pair = abs(rows["El Khoury 180"][1]["lc"] / rows["Pirozzoli pipe 180"][1]["lc"] - 1)
+hi_pair = abs(rows["El Khoury 1000"][1]["lc"] / rows["Pirozzoli pipe 1140"][1]["lc"] - 1)
+print("measurement spread of an active cap between independent DNS: Re_tau 180 pipe pair %.3f; Re_tau 1000 pipe pair "
+      "%.3f" % (lo_pair, hi_pair))
+print("  the Re_tau 1000 pair differs in phi by %.2f and in eps l/u^3 (y/l 0.9) by %.2f: these cancel in the cap" % (
+    abs(rows["El Khoury 1000"][1]["phi"] / rows["Pirozzoli pipe 1140"][1]["phi"] - 1),
+    abs(rows["El Khoury 1000"][1]["epsl"] / rows["Pirozzoli pipe 1140"][1]["epsl"] - 1)))
 
-def lowre_factor(fam, target):
-    """Cap at Re_tau = target over the family's cap at 550-1000 (log interpolation); pipe and BL only."""
-    d = sorted((r["rt"], r["lc"]) for f, r in rows.values() if f == fam and np.isfinite(r["lc"]))
-    x = np.log([a for a, _ in d])
-    yv = np.array([b for _, b in d])
-    ref = np.mean([b for a, b in d if 540 < a < 1050])
-    return float(np.interp(np.log(target), x, yv) / ref)
-
-
-# boundary-layer low-Re rows come from the D35 Schlatter set (SEEN)
-for name, mean, bud in M.schlatter_cases():
-    rt, res = caps(mean, bud, F)
-    rows[name] = ("bl", dict(rt=rt, lc=res["ka"]))
-
-Y0 = {"CP1": (1.556, 148.0), "CP2": (1.813, 152.0), "CP3": (1.974, 154.0)}  # README: y_0/delta, Re_tau,f
-# measurement spread of the target, from committed data: the largest disagreement between independent DNS of the
-# same active cap at near-matched Re (channel: Hoyas-Jimenez 934 vs Lee-Moser 1001; pipe: El Khoury 999 vs Pirozzoli 1137)
-pairs = [("Hoyas–Jiménez 950", "Lee–Moser 1000"), ("El Khoury 1000", "Pirozzoli pipe 1140")]
-spreads = [abs(rows[a][1]["lc"] / rows[b][1]["lc"] - 1) for a, b in pairs]
-MEAS = max(spreads)
-NUM = 0.02  # frozen bound on the reduction's numerical error (every-second-row thinning); above it: unevaluable
-print("measurement spread (independent DNS, same quantity): " + ", ".join("%.4f" % v for v in spreads)
-      + " -> +-%.3f" % MEAS)
-print("numerical error of the later reduction: bound +-%.3f (thinning test; committed thinning changes < 0.001)" % NUM)
-pred = {}
-for case, (y0d, rtf) in Y0.items():
-    y0p = y0d * rtf
-    fp, fb = lowre_factor("pipe", y0p), lowre_factor("bl", y0p)
-    fmax = max(1.0, fp, fb)
-    lo, hi = cl.min(), cl.max() * fmax          # prediction interval (assumptions and constants only)
-    cen = 0.5 * (lo + hi)
-    flo, fhi = lo * (1 - MEAS - NUM), hi * (1 + MEAS + NUM)
-    pred[case] = (cen, lo, hi, flo, fhi, y0d)
-    print("%s: y_0 = %.3f delta, y_0+ = %.0f; low-Re factor pipe %.3f, BL %.3f -> x[1, %.3f]" % (
-        case, y0d, y0p, fp, fb, fmax))
-    print("     A9 prediction  L_c,a/y_0 = %.3f, prediction interval %.3f-%.3f; falsified outside %.3f-%.3f" % (
-        cen, lo, hi, flo, fhi))
-    print("     in delta: %.2f (interval %.2f-%.2f; falsified outside %.2f-%.2f)" % (
-        cen * y0d, lo * y0d, hi * y0d, flo * y0d, fhi * y0d))
-    print("     rival R1 (cap scales with half-gap delta): L_c,a/y_0 = %.3f-%.3f;  rival R2: no finite cap" % (
-        lo / y0d, hi / y0d))
-
-for case in Y0:
-    cen, lo, hi, flo, fhi, y0d = pred[case]
-    check("%s: A9 falsification band and rival R1 interval do not overlap" % case, hi / y0d * (1 + MEAS + NUM) < flo)
-cen, lo, hi, flo, fhi, y0d = pred["CP3"]
+# ---------------------------------------------------------------- R
+section("R rival separation, committed Couette-Poiseuille inventory (README values; no CP data file opened)")
+# KKH README: zero of total stress, zero of -<uv>, U maximum, all in delta from the fixed wall; gap = 2 delta
+KKH = {"CP1": (1.556, 1.573, 1.471), "CP2": (1.813, 1.899, 1.659), "CP3": (1.974, None, 1.974)}
+NEED = slope * 0 + (cv.max() / cv.min() - 1) + lo_pair + 0.02  # c_L range + low-Re measurement spread + numerical
+print("smallest separation a cap test can resolve without any low-Re correction: %.3f "
+      "(c_L range %.3f + spread %.3f + numerical 0.020)" % (NEED, cv.max() / cv.min() - 1, lo_pair))
+print("case  A9 total-stress zero | uv zero (reading B) | U max | 2W (cap 'W') | gap 2d | half-gap d   (relative to A9)")
+sep = {}
+for c, (y0v, yuv, yum) in KKH.items():
+    rel = {"uv": None if yuv is None else yuv / y0v - 1, "Umax": yum / y0v - 1, "2W": 0.0,
+           "gap": 2 / y0v - 1, "half": 1 / y0v - 1}
+    sep[c] = rel
+    print("%s   %.3f | %s | %+.3f | %+.3f | %+.3f | %+.3f" % (
+        c, y0v, "no zero -> no cap" if rel["uv"] is None else "%+.3f" % rel["uv"], rel["Umax"], rel["2W"],
+        rel["gap"], rel["half"]))
+ok_um = [c for c in KKH if abs(sep[c]["Umax"]) > NEED]
+ok_gap = [c for c in KKH if abs(sep[c]["gap"]) > NEED]
+print("separated from U max: %s; from the gap: %s; from cap 'W': none (same rule); from the half-gap: all" % (
+    ok_um or "none", ok_gap or "none"))
+print("reading B (zero of -<uv>) separated from A9: CP3 only (qualitative: finite cap vs none); CP2 by %+.3f" % sep["CP2"]["uv"])
+check("no committed case separates A9 from U max or from cap 'W'", not ok_um)
+print("other directories: Corenflos (hot-wire, no eps); CPQS (zero-stress plane at the wall by design, no eps); "
+      "Cheng 2023, Zhang 2024 (tables only). None has budgets.")
 print()
-print("FROZEN (decisive): KKH CP3, fixed-wall side, mean over y/y_0 = 0.4, 0.5, 0.6 of the D35 active cap (F = 2):")
-print("  L_c,a / y_0 = %.3f; prediction interval %.3f-%.3f; measurement spread +-%.3f; numerical error <= %.3f" % (
-    cen, lo, hi, MEAS, NUM))
-print("  falsified if the measured mean lies outside %.3f-%.3f y_0 (= %.2f-%.2f delta) or has no finite cap" % (
-    flo, fhi, flo * y0d, fhi * y0d))
+print("D37 status: OPEN. A9 with an interior zero is cpflow's cap 'W'; the rules differ only for same-sign stress "
+      "(Couette-type), where no committed blind budget data exist.")
