@@ -2,7 +2,7 @@
 
 Failure-cause table. For each group of benchmark rows that the best single rule (and the default) fails, which ledger assumption (reports/turbmom_ops/discriminator/assumptions.md) is responsible. kind: measured = an oracle or assumption test put a number on it (cite the log); hypothesis = named, not yet tested (becomes a planner item); unknown = no candidate yet. Attribution is per solver/closure: a number measured in one closure does not transfer to another. Never mark 'measured' without a committed log.
 
-Causes: 14 measured, 3 hypothesis, 1 unknown.
+Causes: 15 measured, 2 hypothesis, 1 unknown.
 
 ## plane Couette drag (6 rows) (wall)
 
@@ -29,7 +29,7 @@ Rows failed: every model fails: R61 -26.3% to -17.6%, default -21.8% to -16.2%, 
 
 | Assumption | Kind | Closure | Size | Evidence |
 |---|---|---|---|---|
-| inflow/history | hypothesis | all | first station after the x = 347 inflow; every closure fails in the same direction, which points to the inflow state rather than the closure | reports/turbmom_results/scorecard_k.md |
+| near-wall p+ response (principle damping, no p+ term) | measured | principle / R61 | a-priori near-wall deficit on the LES profile at x 600 itself (no march, no inflow): drag proxy -17.6 to -21.8%, against the marched principle error -16.2 to -21.8% (ratio 0.90-1.01). Kays-Crawford damping cuts it to -3.9 to -7.2% a priori, as R73 found marched. Inflow nu_t is unused by the principle and R61; S-A starts from the LES nu_t and fails alike. Downstream the marched error is only 20-60% of the a-priori deficit (outer-layer compensation), so the passing x 1500-2300 rows partly rest on cancellation. Saturation is the wrong fix (validation/turbmom_apg_lplus_saturation.log). | validation/turbmom_apg_x600_apriori.log<br>validation/turbmom_scorecard_k.log<br>reports/turbmom_results/R73.md |
 | 11 | hypothesis | D7 | APG outer cap 0.14-0.16 delta (strong APG) not derived | reports/turbmom_ops/independent_active_caps.md |
 
 ## APG boundary layers x 1500-2300 (4 of 20 rows for R61) (bl)
