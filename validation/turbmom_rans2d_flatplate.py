@@ -7,7 +7,8 @@ C_D = (1/2) int_0^2 C_f dx (reference length 2). Grids: the TMR 69x49, 137x97 an
 Incompressible, Re = 5e6 per unit length, velocity inlet u = 1 with nu~ = 3 nu, pressure
 outlet at x = 2 and at y = 1, symmetry on y = 0 for x < 0, no-slip plate for 0 < x < 2.
 
-Usage: python validation/turbmom_rans2d_flatplate.py [grid ...]   (grids: 69, 137, 273; default 69 137 273)
+Usage: python validation/turbmom_rans2d_flatplate.py [grid ...]   (grids: 69, 137, 273; default 69 137;
+the 273x193 grid runs in turbmom_rans2d_flatplate_273.py, about 40 min)
 """
 import os
 import sys
@@ -49,7 +50,7 @@ def run(level):
 
 
 def main():
-    levels = sys.argv[1:] or ["69", "137", "273"]
+    levels = sys.argv[1:] or ["69", "137"]
     ref = np.loadtxt(os.path.join(DATA, "cf_incomp_results_sa.dat"), comments=("#", "v", "z"), max_rows=5)
     cf_inc = ref[0, 3]
     print("TMR flat plate, SA-noft2, Re = 5e6/unit length, incompressible 2-D RANS (rans2d.py)")
