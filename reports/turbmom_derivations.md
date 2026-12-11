@@ -4236,7 +4236,7 @@ sketches S1-S6 (screen-grade, not used as evidence).
 **8. Unresolved.** (iii) Whether any closure on the cross-stream mean profile (local or non-local in y, with R1, R2,
 A1) can reach S_T/S_spatial ≥ 0.55. The symmetry does not settle it: a non-local closure can in principle
 distinguish the slightly different spatial and temporal similarity shapes. D45 (line/wildcard 50331cc) bounds the
-local similarity class scaled on U_s and y_1/2: 1/4 < S_T/S_spatial < 1/2 (upper end sharp, top-hat), so that class
+local similarity class scaled on U_s and y_1/2: 1/4 < S_T/S_spatial < 1/2 (upper end numerically approached by a top-hat profile; D45), so that class
 cannot meet 0.55; profile functionals (δ_ω-based widths, Villermaux's ṽ, any kernel in y) are not covered. What
 carries the difference physically (axial strain ∂U/∂x, non-uniform advection, entrainment inflow, the DNS Reynolds
 number, initial conditions) is not addressed.
@@ -4246,5 +4246,102 @@ measured physical bound; an impossibility for any class; that A1 holds for every
 
 **9. Check script.** `validation/turbmom_d46_wake_jet_reduction.py`, `.log` (sympy E1 consistency and E2; E3 as
 recorded reasoning; E4 by finite differences; E5 closed forms, shooting and the three weightings). No solver is run.
+
+**10. After the test.** (empty)
+
+## D47 (2026-12-11). The scale-source statement: with the molecular stress neglected (A0), a single-intensity, S-homogeneous, ν-free closure leaves the log layer undetermined. Status: OPEN, revision 3 after judge DERIVATION report 3 (SOUND WITH LIMITS on revision 2; text fixes and the F1 wall check applied); revision 2 followed report 2 (SOUND WITH LIMITS on revision 1; its item 1 adds hypothesis A0 and a second result, F1; report 1 found the first statement UNSOUND; `reports/turbmom_ops/judge/D47_derivation.md`). Backlog I9 (scout's "I8"); written by the benched `nonlocal` lead on branch `line/scalesource`. A class statement about R3 and L1; no rule is proposed. The list of scale sources in item 5 is a conjecture, not a result.
+
+**1. Question and literature.** A rule passes the entry exam (L1, L2) only if its solution in a parallel
+constant-stress layer is a log layer with a determinate κ. For which closures is κ undetermined when the wall
+distance is not an input? Literature: textbook in spirit (Pope 2000, ch. 10: one-equation models need a prescribed
+length; two-equation models carry one). No source is known to the author for the statement in this form.
+
+**2. Governing equations.** Parallel, statistically steady flow, total stress constant: ν dU/dy + τ_t = u_τ² (the
+overlap of channel, pipe and boundary layer). The closure's intensity equation in parallel flow:
+0 = production − dissipation + ∂/∂y(diffusive flux).
+
+**3. Exact consequences.** (`validation/turbmom_d47_scale_source.py`, `.log`.)
+- The class 𝒦₀ (definition). Steady, ν-free, one intensity q [L T⁻¹]; the eddy viscosity ν_t, the dissipation ε and
+  the diffusivity D_q are functions of τ, q and S = |dU/dy| only (no gradients of τ or q inside them); transport is in
+  divergence form, ∂/∂y(D_q ∂(q²/2)/∂y); the stress is ν_t S; production is ν_t S².
+- L1 (dimensional lemma). From τ [L² T⁻²], q [L T⁻¹] and S [T⁻¹] the dimension matrix has a one-dimensional null space
+  (τ^(−1/2) q): no dimensionless group contains S. Hence in 𝒦₀: ν_t = (q²/S) m(Π), ε = q² S g(Π),
+  D_q = (q²/S) h(Π), Π = q/u_τ. (With ν, S also enters through νS/q²; that case is outside 𝒦₀, see item 8.)
+- L2 (degeneracy, under A0). With the molecular stress dropped from the mean momentum equation, momentum reads
+  q² m(Π) = u_τ², with no S. Under A2 it fixes Π* uniquely, so q is constant and the
+  divergence-form transport term vanishes. The intensity equation is then S(y) · q² [m(Π*) − g(Π*)] = 0. So either
+  m(Π*) ≠ g(Π*), and no constant-stress equilibrium exists, or m(Π*) = g(Π*), and every S(y) is a solution.
+- L3. The log layer S = u_τ/(κy) is a member of that family for every κ: κ is undetermined.
+- **Statement 1 (what is shown).** In a parallel constant-stress layer whose mean momentum equation is taken without
+  the molecular stress (A0), a steady closure in 𝒦₀ (ν-free, single intensity, S-homogeneous, divergence-form
+  transport) leaves κ undetermined: under A2 either no equilibrium exists or every S(y) is a solution.
+- F1 (judge report 2, item 1; checked here). Keep the molecular stress: ν dU/dy + ν_t S = u_τ². Example in 𝒦₀:
+  m = 1, g = Π², h = 1 (A2 holds, Π* = 1). In wall units momentum gives q⁺² = 1 − S⁺, and the energy equation becomes
+  S²(1 − S) = ½((1 − S)S′/S)′, with the exact first integral w² = 2S² − (8/3)S³ + S⁴ + 2C, w = (1 − S)S′/S (sympy).
+  On C = 0, S → 1/(√2 y⁺) as S → 0: a log layer with κ = √2 and q⁺ → 1 (no intensity drift). Numerically (LSODA from
+  S⁺ = 0.05) κ_eff = 1.4172, 1.4145, 1.4142 at 10², 10³, 10⁴ wall units on C = 0; with C = 10⁻⁸ it leaves the log layer
+  (3.09 at 10⁴). (These abscissae are distances in the integration variable from the start at S⁺ = 0.05, not
+  wall distances; two solver tolerances agree to four digits in the log.) C = 0 is a separatrix: C > 0 gives S decaying exponentially, C < 0 a turning point. The judge's
+  general form, κ² = (G′ − F′)/H at Π*, is not re-derived here.
+- F1-wall (judge report 3, item 3; checked here). In F1 the momentum relation q⁺² = 1 − S⁺ is exact from the wall,
+  so the ODE and its first integral hold across the whole layer, with S⁺ = 1 (q = 0) at the wall. There
+  w²(S = 1) = 1/3 + 2C. A zero-flux wall condition for q² (w = 0, the usual condition for a transported intensity)
+  gives C = −1/6. Then w² = f(S) + 2C with f(S) = 2S² − (8/3)S³ + S⁴, f′(S) = 4S(1 − S)² ≥ 0, so f(S) − 1/3 < 0
+  for S < 1: S cannot fall below 1, and the only solution is S⁺ ≡ 1, q ≡ 0, the laminar profile. On C = 0 the wall
+  flux is non-zero (|w| = 1/√3) and S′ is singular at the wall. **So with a zero-flux wall this example does not
+  produce a log layer at all;** it reaches the separatrix only with a prescribed non-zero intensity flux at the wall.
+  F1 remains an example that the molecular term can select κ when a log layer exists, not an example of a closure
+  that produces one.
+- **Statement 2 (what F1 shows).** A ν-free closure in 𝒦₀ can have its κ selected through the molecular term of the
+  mean momentum equation: the residual production − dissipation is carried by the O(ν S/u_τ²) molecular share of the
+  stress and balanced by transport. The log layer is then a separatrix of the layer's ODE: it exists only if the solution
+  from the wall lands on C = 0. So Statement 1 holds only when the molecular stress is
+  neglected exactly (A0).
+
+**4. Closure assumptions.**
+| | Statement | Why | Where it fails |
+|---|---|---|---|
+| A0 | The molecular stress is neglected exactly in the overlap's mean momentum equation | the usual high-Re overlap assumption | F1: keeping it can select κ |
+| A1 | The overlap is parallel, at constant total stress, and the closure is ν-free there | exact to O(y/h) for the mean equations; ν-freeness is a property of the closure | near the centre, in pressure gradient, in the buffer layer; any closure with singular dependence on νS/q² (item 8) |
+| A2 | Π² m(Π) is monotone | true of the eddy-viscosity closures used in this project | several equilibria in Π: a discrete set of Π*, still with S free |
+| A3 | Membership in 𝒦₀ as defined in item 3 | definition | gradients of τ or q inside ν_t, ε or D_q; non-divergence transport; several intensities; any scale source of item 5 |
+Nothing is calibrated.
+
+**5. Conjecture (not shown): the scale sources.** A wall-distance-free rule with a determinate log layer must leave
+𝒦₀ in some way. Ways known to the author, neither proved exhaustive nor disjoint:
+1. a transported variable carrying a scale independently of S (ε, ω, L, ν̃: the reference models);
+2. higher derivatives of the mean (U″, ∇×Ω̄: von Kármán's length; backlog I7);
+3. a non-local functional of the mean or the stress (line `nonlocal`);
+4. an operator of the mean with its own scale (line `stability`; it overlaps 3);
+5. singular dependence on viscosity through νS/q² (judge report 1, item 1: the power-law construction can select κ, if a log layer exists; in that construction q⁺ then depends on y⁺ and on ν across the log layer, as the check log's momentum
+   step shows; the energy step is the judge's, not re-checked here). Drift is shown for that construction only: F1 selects κ (if a log layer exists) with no drift;
+5a. the molecular term of the mean momentum equation itself (F1), for a ν-free closure;
+6. non-divergence second derivatives of the intensities (judge report 1, item 2: a term such as (q³/S) q″ brings κ
+   in explicitly; whether consistent solutions exist is not shown);
+7. several intensities with non-divergence coupling (the judge finds the conclusion survives with divergence-form
+   transport; not proved here);
+8. the geometry, explicitly (the wall distance; the layer width).
+Example of source 2, algebra only: with L = (q/(c|U″|))^½ and U″ = −κS²/u_τ in a log layer, L ∝ y and momentum fixes
+κ = C²(q/u_τ)³/c for a given q (check log, L4); the rule's own energy equation is not checked. The relation it
+uses between profile curvature and eddy size is that of the log profile; outside a logarithmic profile (a wake
+component, an inflection point where U″ = 0) the length is set by the profile shape. No sketch numbers are used here.
+
+**6. Prediction: none; this is a class statement.** Falsifier of Statement 1: a closure in 𝒦₀ with a determinate
+log layer when the molecular stress is neglected (A0). L1-L3 say none exists under A0 and A2. Without A0 the
+statement does not hold (F1).
+
+**7. SEEN.** The scout's I8 charter; the I7 audition and the `nonlocal` sketches (screen-grade; not used); D45, D46
+(free shear, different scope); judge report 1 on this entry.
+
+**8. Unresolved.** (a) Exhaustiveness of item 5. (b) The viscous class: with νS/q² the dimensional lemma no longer
+removes S, and items 5.5 and 5a show that κ can be selected, if a log layer exists, with and without drift of the intensities.
+(b′) The general κ formula; and whether some other closure of this kind reaches the separatrix from a physical wall
+condition (F1 does not, see F1-wall). (c) Several intensities (item 5.7).
+(d) The scout's corollary on velocity-difference criteria. (e) Whether source 2 can transfer through a carried
+enstrophy-type variable (which would make it source 1).
+
+**9. Check script.** `validation/turbmom_d47_scale_source.py`, `.log` (sympy: null spaces; the 𝒦₀ closure with an
+arbitrary S(y); the log-layer family; the momentum step of the viscous example; F1's first integral, its limit and
+a two-case ODE integration; the source-2 algebra). No flow solver.
 
 **10. After the test.** (empty)
