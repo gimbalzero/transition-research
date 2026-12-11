@@ -49,7 +49,7 @@
       "p_basis": "journal paper; open copy not yet found (turbmom-get-papers)",
       "cost_hours": 0.5,
       "depends_on": [],
-      "status": "open",
+      "status": "done",
       "evidence": [
         "data/cylinder_re3900_parnaudeau2008/README.md"
       ]

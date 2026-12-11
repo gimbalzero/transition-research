@@ -38,3 +38,27 @@ and is listed for the parent's decision) and C_d = 0.96-1.00 (0.98 +- 0.01 widen
 body" row. The mean near wake here is the average of vortex shedding over a transitional shear layer, so a steady
 2-D RANS solution is not the same quantity; scoring needs unsteady (at least 2-D URANS, properly 3-D) computation.
 Dropped: the square cylinder (Lyn et al. 1995): no open source was read this session.
+
+## Primary source checked (2026-12-11)
+Parnaudeau, P., Carlier, J., Heitz, D. & Lamballais, E. (2008), Experimental and numerical studies of the flow over
+a circular cylinder at Reynolds number 3900, Phys. Fluids 20, 085101, doi:10.1063/1.2957018 (PDF in the owner's
+Drive, "turbmom papers"). L_r is defined as the distance from the cylinder base to the sign change of the centreline
+mean streamwise velocity (p. 085101-9). Table II (p. 085101-10), as printed:
+
+| Source | Re | St | L_r/D | U_min/U_c |
+|---|---|---|---|---|
+| PIV (this paper) | 3900 | – | 1.51 | −0.34 |
+| HWA (this paper) | 3900 | 0.208 ± 0.002 | – | – |
+| HR LES (this paper) | 3900 | 0.208 ± 0.001 | 1.56 | −0.26 |
+| Lourenco & Shih (PIV) | 3900 | – | 1.18 | −0.25 |
+| Kravchenko & Moin, case II | 3900 | 0.210 | 1.37 | −0.35 |
+| Ma et al., case II | 3900 | 0.219 | 1.59 | – |
+| Norberg (LDV) | 3000 / 5000 | – | 1.66 / 1.40 | −0.44 / −0.45 |
+| Dong et al. PIV / DNS | 4000 / 3900 | – / 0.203 | 1.47 / 1.36 | −0.252 / −0.291 |
+
+Resolution of the secondary-source disagreement: 1.51 is the paper's PIV value and 1.56 its HR LES value. The
+paper prints no ±0.02; it gives the LES a relative uncertainty of about ±10% for 52 shedding periods (p. -9, -12),
+and notes that a 2πD span shortens L_r by 10%. It gives no C_d. The frozen benchmark band 1.3-1.6
+(progress_benchmark.json v2) stands: it contains the PIV and LES values and the resolved simulations of Kravchenko &
+Moin, Ma et al. and Dong et al.; Lourenco & Shih (1.18, attributed by the paper to earlier transition or
+unconverged statistics) lies outside.
