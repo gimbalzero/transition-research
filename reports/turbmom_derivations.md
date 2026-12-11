@@ -1655,3 +1655,13 @@ long at y/ℓ 0.3–0.5 and 5–35% short at 0.7. Dropped. One useful by-product
 length is the log-layer 2.86 y within 5% out to y/h 0.4 at every Re, and only beyond that runs 15–27% longer at
 Re_τ 509/989. So D34's "Λ/y ≈ 4–4.5 everywhere" was the DNS-k length; the active Couette length departs from the
 wall law only in the core half, where Result 98 also found the missing energy.
+
+**D36 correction after the Result 98 judge audit.** Items 1–2 of D36 overstate what Result 98 shows. (a) The oracle
+replaces the whole length, not only the cap, and inside the 0.05–0.10 blend the DNS length falls below the wall law
+(Λ/y 1.98 at y/h 0.05, Re_τ 509), where model ν_t is 17% low: part of the residual may be the blend, not the core.
+(b) The 12-point gain is against cpflow's default D7 (−16.0/−14.8%), about 9 points worse than the scorecard
+principle on the same rows (−7.0/−6.3%); it is not shown for the principle's solver. (c) At Re_τ 170 the oracle
+makes Couette worse (−23.1% against −14.4%) and at 258 barely helps (−12.3% against −14.1%). What stands: with DNS
+lengths, cpflow's D7 energy equation gives −3.9%/−2.9% at Re_τ 509/989 and −0.9% for the channel, a FAIL by the
+frozen test, not distinguishable. "Most of the deficit is the length" and "the residual is core energy transport"
+are withdrawn as findings; they remain hypotheses.

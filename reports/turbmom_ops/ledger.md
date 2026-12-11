@@ -93,3 +93,4 @@ R84 (outer length with edge fall-off, negative as committed): 63 min wall; scree
 | 96 | 2026-12-10 21:35–21:48 UTC (about 15 min; compute 3 min), child opus/medium, branch research/turbmom-r96 cb211f2, status table | | | |
 
 | 97 | 2026-12-10 22:12–22:52 UTC (about 40 min; compute 14 min; 9 min lost to a wait that did not return), child opus/medium, branch research/turbmom-r97 fc67352, decisive PASS (jets) | | | |
+| 98 | 2026-12-11 02:43–02:51 UTC (about 20 min by the child; compute < 1 min), child opus/medium, branch research/turbmom-r98 5a87c93, FAIL (not distinguishable); three judge gates before launch | | | |
