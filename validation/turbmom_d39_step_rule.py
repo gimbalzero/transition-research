@@ -70,8 +70,9 @@ def part_C():
 
 
 def part_C2():
-    print("C2. channel under the first-revision front (P0 = max total pressure on the ray, withdrawn): s_F = centre,")
-    print("    v_E = 0, so omega = 1 - eta and l = kappa D y min((1-eta)^p, 1-eta); C_f change against R61 (rans1d)")
+    print("C2. channel with a front placed at the centre (a milder form of the withdrawn ray-maximum front, which put")
+    print("    s_F at the first 0.99 U_c cell, before the centre, with l = 0 beyond): v_E = 0, omega = 1 - eta,")
+    print("    l = kappa D y min((1-eta)^p, 1-eta); C_f change against R61 (rans1d, default grid, one grid only)")
     base = unify.closure_parallel_r60({"q": 0.3524})
 
     def lit(yp, eta, S, ctx):
@@ -82,7 +83,7 @@ def part_C2():
     for Re in (550.0, 2000.0, 5200.0):
         c0 = 2 / rans1d.solve(base, "channel", Re)["Ub"] ** 2
         c1 = 2 / rans1d.solve(lit, "channel", Re)["Ub"] ** 2
-        print(f"   Re_tau {Re:6.0f}: C_f R61 {c0:.6f}, withdrawn ray-max front {c1:.6f} ({c1 / c0 - 1:+.4f})")
+        print(f"   Re_tau {Re:6.0f}: C_f R61 {c0:.6f}, centre front {c1:.6f} ({c1 / c0 - 1:+.4f})")
 
 
 def run_channel(ny, y1p):

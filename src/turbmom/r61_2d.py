@@ -1,4 +1,5 @@
-"""D39: Result 61's rule written for a general 2-D steady flow (new module; option only, every default elsewhere
+"""D39 (closed as a negative derivation: the line constructions do not extend uniquely; the formulas below are the
+parts that do, at formula level): Result 61's rule written for a general 2-D steady flow (new module; option only, every default elsewhere
 unchanged). See reports/turbmom_derivations.md, entry D39, for the definitions and the choices made.
 
 The pieces, all in the notation of D39 (nu = kinematic viscosity, lengths and stresses dimensional):
