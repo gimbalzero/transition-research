@@ -9,8 +9,8 @@ this file are screen-grade and are never quoted as results.
   judged SOUND WITH LIMITS twice; second opinion (different model family) pending; text items of report 2 done at
   dd3570d.
 - Audition 2 (one-dimensional turbulence, backlog I8): DROPPED 2026-12-11 by its declared kill rule, step 1 (prior art).
-- Audition 3 of 6: the scale-source class statement (backlog I9), declared below; asked the coordinator whether any
-  line has claimed it.
+- Audition 3 of 6: extra-strain sensitivity (backlog I6), declared below. (The scale-source statement I9 was already
+  done as D47 by another lead; its multi-intensity extension was offered and declined as low-yield.)
 
 ## Log
 
@@ -115,3 +115,30 @@ and dissipation time scales are 1/S; (c) a rule with a realisability limiter in 
 maximum-entropy profile with S and tau as the only data. KILL if any member fixes S(y) (finite kappa) in the
 constant-stress layer. KEEP if every candidate has S(y) arbitrary or no solution, and the invariance argument has
 no gap. Time box two hours.
+
+**Audition 3 as first declared (I9) withdrawn before any work:** I9 is D47 on main (another lead, judged three
+times). Not pursued here.
+
+### 2026-12-11, audition 3: extra-strain sensitivity through |S|/|Omega| (backlog I6)
+
+**Idea.** Multiply the eddy viscosity by a function of the invariant ratio of strain rate to vorticity,
+F(e), e = sqrt(|S|^2/|Omega|^2 - 1) (Galilean invariant, frame-indifferent except under system rotation; in a thin
+layer e = 2|dU/dx|/|dU/dy|; e = 0 in every parallel flow, so channel, pipe and Couette are untouched). In the
+similarity variables of D45: plane jet e = 2 S |f/(2p) - xi|, round jet e = 2 S |f/p - xi|, small-deficit wake
+e = 0 (O(U_s/U_inf)), with p = -f'. D45 says a class-C rule needs the wake's nu_t, relative to the jets', raised by
+> 1.09 (plane) and > 1.18 (round); the round/plane row (0.82-1.0) needs the round jet's lowered by >= 6% relative to
+the plane jet's (uniform nu_t gives 1.066). F decreasing in e gives that order. Why it differs in kind from the
+benched lines: local, no wall distance, no kernel, no eigenproblem; a modifier that a base foundation must carry,
+so if it survives the line's foundation is "base rule x F(e)" and the base still owes the entry exam.
+Requirements: R1, R2 (invariant ratio), R3 (dimensionless), R4 (no flow label), R6 (F > 0) met on paper; R10:
+defined wherever |Omega| > 0 (needs a form for |Omega| -> 0 on a jet axis: e -> infinity there).
+
+**Decisive test (written before running), sketch lane, screen-grade.** Script `sketches/a3_extra_strain.py`:
+similarity solves of plane jet, round jet and plane wake with nu_t = U_s y_half N0(xi, f) F(e), S solved
+self-consistently (e depends on S), for N0 in {uniform, f, the top-hat step of D45 part 4 at A = 100} and
+F in {1/(1 + a e), exp(-a e)}, scanning a in [0, 50].
+- KEEP if, for at least one N0 and one F family, one value of a puts wake/plane jet >= 0.55 AND round/plane jet in
+  0.82-1.00 at the same time, with no profile pathology (f monotone, no front inside xi = 1.8).
+- KILL otherwise. Also record whether the plane jet's own S can still be put in 0.100-0.110 by the base constant
+  (it can, by scaling N0, since all three S scale together only at a = 0: report S_plane at the passing a).
+- The mixing layer is not in the test (its e depends on the virtual origin; noted as the known gap of I6).
