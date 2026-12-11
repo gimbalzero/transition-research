@@ -143,3 +143,19 @@ U_c = 1.056 at x/H = -4, and C_f is compared after referring it to that velocity
   pages and data came from the TMBWG mirror (tmbwg.github.io/turbmodels) and the TMR grid archives on
   nasa.gov. Gartling's values are quoted from Katsoudas et al. (2025), Table 2 (the 1990 paper itself was not
   obtained).
+
+## References used (with DOI and open copy)
+
+| Used for | Citation | DOI | Open copy |
+|---|---|---|---|
+| TMR cases, reference solutions, grids | Rumsey, C. L., et al., NASA Langley Turbulence Modeling Resource, https://turbmodels.larc.nasa.gov (pages: 2DZP flat plate verification and SA results; 2DBFS backward step and SA results; grids). Taken from the TMBWG mirror and the nasa.gov grid archives on 2026-12-11 | none (website) | https://tmbwg.github.io/turbmodels/ ; grids https://www.nasa.gov/wp-content/uploads/2026/02/flatplategrids-grids.zip , https://www.nasa.gov/wp-content/uploads/2026/02/backstep-grids.zip |
+| SA model (constants via sa.py; TMR "SA-noft2", note 1(c)) | Spalart, P. R. & Allmaras, S. R., "A one-equation turbulence model for aerodynamic flows", AIAA Paper 92-0439, 1992; also La Recherche Aerospatiale 1994(1), 5-21 | 10.2514/6.1992-439 | no open copy found (equations on the TMR SA page: https://tmbwg.github.io/turbmodels/spalart.html) |
+| k-omega 2006 (constants via komega.py; stress limiter, cross diffusion) | Wilcox, D. C., "Formulation of the k-omega turbulence model revisited", AIAA J. 46(11), 2823-2838, 2008; Wilcox, D. C., Turbulence Modeling for CFD, 3rd ed., DCW Industries, 2006 | 10.2514/1.36541 (paper); book has none | no open copy (equations on the TMR Wilcox page: https://tmbwg.github.io/turbmodels/wilcox.html) |
+| Backward step experiment and case definition (cited for the TMR case; experimental data file committed, not used for scoring) | Driver, D. M. & Seegmiller, H. L., "Features of a reattaching turbulent shear layer in divergent channel flow", AIAA J. 23(2), 163-171, 1985 | 10.2514/3.8890 | no open copy |
+| Laminar step benchmark | Gartling, D. K., "A test problem for outflow boundary conditions - flow over a backward-facing step", Int. J. Numer. Methods Fluids 11(7), 953-967, 1990 | 10.1002/fld.1650110704 | no open copy (values taken via Katsoudas et al., below) |
+| Source of the quoted Gartling/Erturk/other Re 800 values | Katsoudas, Chrimatopoulos, Xenos & Tzirtzilakis, "A Finite Volume and Levenberg-Marquardt Optimization Framework for Benchmarking MHD Flows over Backward-Facing Steps", Mathematics 13, 2953, 2025 | journal DOI not checked | https://arxiv.org/pdf/2507.16509 |
+| Spread of laminar step values (quoted in data/gartling_bfs) | Erturk, E., "Numerical solutions of 2-D steady incompressible flow over a backward-facing step, Part I: High Reynolds number solutions", Computers & Fluids 37, 633-655, 2008 | 10.1016/j.compfluid.2007.09.003 | not verified; repository record https://acikerisim.gtu.edu.tr/items/ec35353d-70f6-40ca-8ff3-5d493d464603/full |
+| TMR step page cross-reference (inflow at x/H = -4 gives nearly identical results) | NASA/TM-2008-215537 (Rumsey, C. L., November 2008), as cited on the TMR step SA page | none | NTRS, report number NASA/TM-2008-215537 (URL not checked) |
+
+Not used: Armaly et al. (1983) (named in the brief; the laminar check uses Gartling's 2-D benchmark, because Armaly's
+experiment is three-dimensional at Re 800).
