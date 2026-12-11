@@ -562,3 +562,7 @@ counts in D42). Not reproduced here, including with AMD-type BLAS kernels. Until
 PROVISIONAL, and the converged free-shear log is NOT wired into the bar (it must first pass on the runner).
 Owner settings today: line leads run on the coordinator's model and are permanent peers; everything started below
 them runs on the child setting.
+
+**18:00 UTC, 2026-12-11.** Owner: only the coordinator runs on the stronger model; leads and everything below run on
+the child setting (in both skills). Owner assigned Codex as second-opinion judge; task posted in Slack (D44, then
+D43). Status summary posted in Slack. D45 reserved for the wildcard line's class statement (wake/plane-jet ratio).

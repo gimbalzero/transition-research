@@ -39,3 +39,10 @@ Open the repository in the other runtime on branch `main` and paste:
 
 The coordinator merges the branch, records the outcome in the verification table and, where the two judges differ,
 treats the stricter reading as the standing one until the difference is resolved.
+
+## Assignment (owner decision, 2026-12-11)
+
+The other runtime (Codex) is the standing second-opinion judge. Its first task (D44, then D43, DERIVATION mode,
+reports on branch `codex/second-opinion-2026-12-11`) was posted in `#transition-research` at about 18:00 UTC.
+Its queue after that: D45 when it exists, and any result that would move the bar or pass a held-out check. It acts
+when the owner runs it; until its report exists an item is "judged, second opinion pending".
