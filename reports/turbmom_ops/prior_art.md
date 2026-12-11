@@ -11,7 +11,7 @@ Each of these was found here as a judged negative. Whether it is textbook, and u
 
 | Negative | Where | Suspected prior art (unverified, from memory) | Checked |
 |---|---|---|---|
-| One spreading constant cannot serve the plane jet and the round jet | D44, Results 54-68 | the "round jet / plane jet anomaly" of two-equation models | shallow leads only: [report](prior_art_reports/neg_plane_round_jet.md) |
+| No single free-shear constant serves all seven free-shear rows (decided by wall jet and mixing layer; D44 finds the plane and round jets alone compatible, so the plane/round claim rests on Results 54-68 only) | D44, Results 54-68 | the "round jet / plane jet anomaly" of two-equation models | shallow leads only: [report](prior_art_reports/neg_plane_round_jet.md) |
 | The wake needs more eddy viscosity per width than the jets | D30, D44 | weak-shear / far-wake corrections | shallow leads only: [report](prior_art_reports/neg_wake_eddy_viscosity.md) |
 | The outer length under adverse pressure gradient is shorter at fixed δ99 | D40, D41 | defect-layer scalings with a pressure-gradient velocity scale | shallow leads only: [report](prior_art_reports/neg_apg_outer_length.md) |
 | The length after reattachment exceeds κy and recovers slowly | D42, D43 | slow recovery of the reattached layer; the dip below the log law | shallow leads only: [report](prior_art_reports/neg_reattachment_recovery.md) |

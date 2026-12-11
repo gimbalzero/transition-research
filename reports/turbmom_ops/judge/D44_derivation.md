@@ -80,3 +80,78 @@ WHAT THE RESULT MAY CLAIM: under R61's statement, no single c puts the seven row
 WHAT IT MAY NOT CLAIM: that #56 is broken for G1-G3; that E3 or the loop gains were verified; that #58 is the cause; that beta cannot change the shape; any impossibility result for front-offset rules, mixing lengths or groups beyond those listed. The 6c wording "of the forms examined" is adequate on that last point.
 
 NOT CHECKED: the oracle replay (running in the background, about an hour); the R61 solver internals beyond where beta enters; the data READMEs behind the scorecard bands (bands taken from `scorecard.py`); grid convergence of wall-jet y_m at c > 1 (no committed second grid).
+
+
+---
+
+## Report 2 (re-review at 27e3848, 2026-12-11)
+
+JUDGE REPORT  mode=DERIVATION (re-review)  item=D44  commit=27e3848
+VERDICT: SOUND WITH LIMITS
+All seven required fixes are met in the entry, ledger rows 55-58 and the groups script/log; three small wording residues remain in the entry, and three files outside the entry still state what the entry has withdrawn.
+
+What I ran
+- `git diff 9cf41e9..27e3848` on the entry, the ledger and `validation/turbmom_d44_groups.{py,log,json}`, plus a full read of the revised entry.
+- `python3 tools/verify_logs.py --jobs 2 validation/turbmom_d44_groups.py validation/turbmom_d44_data.py` in a scratch clone detached at 27e3848: both OK.
+- Hand checks of the new numbers against the committed `validation/turbmom_d44_oracle.log`.
+
+THE SEVEN FIXES
+1. T2 / #56 by group: MET. The header, 6b, 6c, section 10 and the ledger status ("broken for G4, G5 on Y_W; not decided for G1-G3") all agree. Monotone-only testing, G taken as a point, and T2's post hoc status are stated.
+2. E3 "confirmed" / "measured loop gains": MET, one label left (finding 2). The direct phi/2, the Pi drift and the wall jet's not-exact, one-sided status are in the log and the text.
+   - With the drift included, g = phi(1 + dlnPi/dlnbeta)/(1 - phi/2) reproduces 1.15 (plane jet) and 1.80 (wake).
+   - The "underpredicts g by 4-24%" figure checks out.
+3. c = 2 runaway: MET. The sentence is deleted; SEEN records the probes as "not logged and not used as evidence".
+4. #58 as cause: MET in the header, 6c, section 5, the table heading, section 10 and the ledger. "Measured" front is replaced by "data-side (assumed or extrapolated)".
+5. E4: MET. "Only rescales" is marked not exact; the scan numbers 1.3742 to 1.5405 and 0.1662 to 0.2870 match the oracle log.
+6. T1 details: MET.
+   - The n 2401 overlap is corrected.
+   - The round-jet bound is tied to its cycle (7 of 8 stop tests unmet, confirmed in the oracle log).
+   - Wall-jet y_m is marked single-grid, and "any beta" is now "within the scan c 1-1.75".
+   - The unmet stop tests are listed (plane jet 0.85, 1.05, 1.10; wake 0.85, 1.00, confirmed).
+7. T3 high-front choice and inverted wake interval: MET, with the four-of-six group count stated.
+
+FINDINGS (most serious first)
+1. Three files at this commit contradict the revised entry. They came in with the merge of main (7e5b283, 80acce4), not from the revision itself.
+   - `README.md:70`: "the shape of the length across the layer is what breaks".
+   - `reports/turbmom_ops/lines/nonlocal/CHARTER.md:11`: "the wrong length shape, not the constant, is what breaks (D44)", and "0.43-0.77 of the measured width".
+   - `reports/turbmom_ops/prior_art.md:14`: cites D44 for "one spreading constant cannot serve the plane jet and the round jet". D44 says the opposite: the round jet is compatible on [1.006, 1.039] and its bound is not distinguishable from c >= 1.
+2. The T1 table (derivations.md:3806) still heads a column "loop gain phi/2" with the inferred values (0.37, 0.47, ...) and no "inferred" label. The paragraph below it says the loop gain is not measured.
+3. E3 (derivations.md:3744-3745), under "Exact consequences": "for phi > 2 no finite self-consistent front exists (runaway)". This is unchanged from 9cf41e9 and I missed it in report 1.
+   - It is not exact. Local phi > 2 at a fixed point of Y = beta Pi sqrt(Phi(Y)) means the fixed point exists with negative sensitivity and is unstable under iteration.
+   - Non-existence needs a global statement about Phi that the entry does not make.
+   - After fix 3, nothing committed supports it.
+4. Ledger #57 says "plane jet against wake or round jet decides". That holds for G2, G3 and G = 1, and it echoes loose wording in my report 1.
+   - Under G1 (R61's own rule) the plane jet, wake and round jet intersect on [0.393, 0.406].
+   - Emptiness there is decided by the wall jet (0.672) and mixing layer r = 0 (0.446); r = 0.6 and 0.9 (0.414, 0.411) are within 1-2% of 0.406.
+5. "g 0.45 -> 0.35" (derivations.md, wall-jet bullet): the revised groups script no longer prints the top-of-scan g. I recomputed 0.352 from the oracle log, so the number is right, but no committed log now prints it.
+6. Section 10's closing sentence directs the next derivation to "the shape term, not the front offset or beta". That is a direction resting on #58, which the same paragraph says is not shown to be the cause. It is a recommendation, not a result.
+
+NEW OVERCLAIMS FROM THE REVISION: none found in the entry, ledger or script. Every changed sentence is weaker than or equal to what the logs support. The only excess statements at this commit are those in finding 1.
+
+STILL REQUIRED (text only; none changes a verdict in the entry)
+a. Label the T1 column as inferred at fixed Pi.
+b. Move or qualify "for phi > 2 no finite self-consistent front exists".
+c. Correct the #57 parenthesis for G1.
+d. Bring `README.md:70`, the nonlocal charter line 11 and `prior_art.md:14` into line with the entry before D44 is recorded as judged.
+
+WHAT THE RESULT MAY CLAIM
+- Under R61's statement no single c puts the seven rows in band on any grid run, decided by wall-jet S and mixing layer r = 0 with 16-21% band margin.
+- The same holds for the four T3 readings.
+- g differs by row (0.45-1.91).
+- #56 fails for the tied groups G4 and G5 on Y_W.
+
+WHAT IT MAY NOT CLAIM
+- That #58, or the length shape, is the cause.
+- That the plane and round jets are incompatible under one beta.
+- That #56 is broken for G1-G3, or for G4 and G5 independent of the width convention. On Y_h the tied rows are 8-12% apart, and the Y_W widths are assumed or extrapolated tails.
+- That mixing layers r = 0.6 and 0.9 individually exclude the plane jet's beta.
+- That the wall jet's two rows are incompatible beyond the scan, or on more than one grid for y_m.
+- Any loop-gain value as measured, any runaway, or any class or impossibility statement.
+
+NOT CHECKED
+- The oracle replay (about 39 min; its log is unchanged since 54ba20f and was not in this diff).
+- A re-run of the +/-3%, 8%, 15% T2 widening: the entry quotes my report 1 computation, which no committed script reproduces.
+- R61 solver internals.
+- The data READMEs behind the bands.
+
+Scratch clone used for the replay: /tmp/claude-0/s/755704392552/scratchpad/c27 (the project tree was not touched).

@@ -67,7 +67,7 @@ geometries (square duct, annulus, supersonic channel and pipe).
 
 | Where | What was found | Source |
 |---|---|---|
-| Free shear | No single value of the edge constant passes the plane jet, round jet, wake, mixing layers and wall jet together; the shape of the length across the layer is what breaks | D44 (judge review pending) |
+| Free shear | No single value of the edge constant puts the plane jet, round jet, wake, mixing layers and wall jet in their bands together, on any grid run. The wall-jet spreading and the mixing layer decide it; the two jets alone are compatible. The cause is not established | D44 (judged sound with limits; merge pending) |
 | Adverse pressure gradient | The measured outer length is 15–25% shorter than without pressure gradient at the same thickness; none of the forms tried captures it | D40, D41, [high-Re data](validation/turbmom_highre_wall_targets.log) |
 | Separated shear layer | No wall form of the rule supplies the length there | D39, D43 |
 | After reattachment | The measured length is 1.2–1.4 κy at 0.15–0.6 step heights, far downstream of the step (one experiment; a thinner wall layer is not excluded) | D42, D43 |

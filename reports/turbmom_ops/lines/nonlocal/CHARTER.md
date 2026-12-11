@@ -7,8 +7,8 @@ boundaries of the integral and not as a distance function.
 
 **Why this is different in kind.** Every rule tried so far is local in the strain. Today's failures are all
 statements about what a local rule cannot see: the length after reattachment remembers the shear layer above it
-(D42, D43); the free-shear front sits at 0.43-0.77 of the measured width and the wrong length shape, not the
-constant, is what breaks (D44); the outer length under adverse pressure gradient shortens at fixed thickness (D41).
+(D42, D43); no single free-shear constant puts the seven free-shear rows in band, decided by the wall jet and the mixing
+layer, with the cause not established (D44); the outer length under adverse pressure gradient shortens at fixed thickness (D41).
 
 **Known prior art to check first** (prior-art agent, before the first derivation): non-local and fractional-gradient
 mixing-length models (for example Egolf's difference-quotient model, Hamba's non-local eddy viscosity from DNS,
