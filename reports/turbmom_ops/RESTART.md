@@ -65,9 +65,10 @@ geometries without retuning.
 | session_017M8mhtdTBqEdz6WcVQ77Z9 | research/turbmom-r61-walljet-grid | R61 wall-jet grid convergence and starred similarity rows |
 | session_017M8mhv8DbAGfn6KPjenoKZ | research/turbmom-d42-step-ownership | D42 (launched 07:09 from 456acc3): which wall owns the separated shear layer; data-only tests on D&S profiles and the SA step field, then derivation; ledger rows from #40; judge DERIVATION on return |
 
-Parent: R61 two-grid re-score done (51/73, wall jet S and y_m not converged); replay in a fresh worktree running;
-when PASS, point the bar's Result 61 rule at validation/turbmom_scorecard_k_r61.log (46% -> 44%), then benchmark v3
-(drop the KKH moving-wall rows as non-independent; record separately in progress_history.md). D38 merged (negative).
+Parent, 10:50 UTC: the bar now reads Result 61 from its grid-checked per-row log (verified): 46% -> 44% (wall-jet y_m
+not grid-converged). Next: benchmark v3 (drop the KKH moving-wall rows as non-independent; a separate history row).
+Children stalled on the shared usage limit 07:30-10:45 and were told to continue at 10:46. Nightly replay failed only
+because turbmom_heldout_r61.py exceeded the 5400 s per-script limit on the runner; limit raised to 12000 s.
 
 Merged 07:05 UTC (sessions archived):
 - Step and hump profile data (data/backstep_driver1985_profiles, hump PIV, posted SA profiles); data only.

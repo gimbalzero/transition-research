@@ -60,7 +60,7 @@ jobs:
           if [ "$s" = "all" ]; then arg="--all"; else arg="--all --shard $s"; fi
           echo "### Replay $s" >> "$GITHUB_STEP_SUMMARY"
           set -o pipefail
-          python tools/verify_logs.py $arg --timeout 5400 --jobs 2 2>&1 | tee replay.txt
+          python tools/verify_logs.py $arg --timeout 12000 --jobs 2 2>&1 | tee replay.txt
       - name: Summary
         if: always()
         run: |

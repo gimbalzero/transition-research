@@ -145,12 +145,12 @@
   },
   {
    "label": "Result 61",
-   "log": "validation/turbmom_unify_r61_scorecard.log",
-   "verified_as": "turbmom_unify_r61_scorecard",
-   "column": "r61",
+   "log": "validation/turbmom_scorecard_k_r61.log",
+   "verified_as": "turbmom_scorecard_k_r61",
+   "column": "Result 61",
+   "format": "rows",
    "heldout_log": "validation/turbmom_heldout_r61.log",
-   "heldout_verified_as": "heldout_r61",
-   "no_grid_check": true
+   "heldout_verified_as": "heldout_r61"
   },
   {
    "label": "K2 (c1.0)",
