@@ -203,10 +203,10 @@
       ],
       "blocks": [],
       "p_success": 0.4,
-      "p_basis": "R101 settled source at Re_tau 500 only; a tabulated second budget near 1000-2000 is not yet located",
+      "p_basis": "searched 2026-12-11, negative: no open tabulated Couette k-budget at Re_tau 1000-2000 outside Hoyas-Oberlack (Pirozzoli site CC BY: means only, 171-986; Kraheberger 2018 Re_tau 1026 and Avsarkisov 2014: means only; Lee & Moser 2018 <= 500; Andreolli 2021/2024 <= 500). Indirect evidence: R99 on digitised Pirozzoli gives the same core share at 509 and 989 (+3.3/+3.2), and R101 validated that route on tabulated LM501; a drop to +0.7-1.5 between 989 and 1975 would need a sharp Re effect, so the Hoyas-Oberlack epsilon convention/conversion is the more likely cause (inference, not tested). Routes left: author requests (Pirozzoli Re_tau 986 budget; Hoyas Re_tau 1000 budget), listed on the Wanted doc.",
       "cost_hours": 2,
       "depends_on": [],
-      "status": "open",
+      "status": "done",
       "evidence": [
         "reports/turbmom_results/R100.md",
         "reports/turbmom_results/R101.md",
@@ -284,7 +284,7 @@
         }
       ],
       "p_success": 0.15,
-      "p_basis": "D34-D37, R87, R89 negatives; no outer-cap form has served Couette and the channel together",
+      "p_basis": "D34-D37, R87, R89 negatives; no outer-cap form has served Couette and the channel together; couette-re-source closed negative (no open second source): derive against digitised Pirozzoli 509/989 + LM501, treat HO 1975 as a declared-uncertain check",
       "cost_hours": 8,
       "depends_on": [
         "couette-re-source",
