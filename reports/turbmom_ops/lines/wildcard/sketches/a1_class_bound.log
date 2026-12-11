@@ -1,0 +1,12 @@
+uniform nu_t: S_jet/N 3.107278 (closed form 3.107278), S_wake/N 1.386294 (closed form 1.386294), ratio 0.44614
+member 59 rough m=0.45: solver failed (ValueError)
+/usr/local/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:163: UserWarning: lsoda: Repeated convergence failures (perhaps bad Jacobian or tolerances).
+  solver._y, solver.t = integrator.run(
+/home/user/transition-research/reports/turbmom_ops/lines/wildcard/sketches/a1_class_bound.py:49: RuntimeWarning: overflow encountered in exp
+  s = smooth(rng.uniform(0.2, 3.0)); return "smooth", (lambda xi, f: np.exp(s(xi, f))), m
+/home/user/transition-research/reports/turbmom_ops/lines/wildcard/sketches/a1_class_bound.py:22: RuntimeWarning: invalid value encountered in scalar divide
+  return [-(S * max(w, 0.0) / N(xi, f)) ** (1.0 / m), f]
+member 113 rough m=0.59: solver failed (ValueError)
+member 126 smooth m=1.00: solver failed (ValueError)
+/home/user/transition-research/reports/turbmom_ops/lines/wildcard/sketches/a1_class_bound.py:62: RuntimeWarning: overflow encountered in exp
+  s = smooth(rng.uniform(1.0, 6.0)); return "rough", (lambda xi, f: np.exp(s(xi, f))), m
