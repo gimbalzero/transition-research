@@ -83,7 +83,7 @@ Columns:
 | DTIC-ADA099637 | DTIC report ADA099637, equilibrium-layer report with an "Equilibrium Layer Data" appendix. details? | doi? | wanted (R86) | ? |
 | Durbin1991 | Durbin, P. A. (1991). Theor. Comput. Fluid Dyn. 3, 1 (elliptic relaxation, ν_t = C_μ v² T). details? | doi? | D27, D28; RESTART; not obtained | ? |
 | ElKhoury2013 | El Khoury, G. K., Schlatter, P., Noorani, A., Fischer, P. F., Brethouwer, G. & Johansson, A. V. (2013). Direct numerical simulation of turbulent pipe flow at moderately high Reynolds numbers. Flow Turbul. Combust. 91, 475–495 | 10.1007/s10494-013-9482-8 | data/wall_budget_dns/pipe_el_khoury; D32; codex_queue | ? |
-| Eriksson1998 | Eriksson, J. G., Karlsson, R. I. & Persson, J. (1998). Exp. Fluids 25, 50–60 (plane wall jet, LDV). Data: ERCOFTAC Classic Collection case 055. details? | http://cfd.mace.manchester.ac.uk/ercoftac/doku.php?id=cases:case055 | data/wall_jet_ercoftac; data/wall_jet_gupta2020 (EKP1 rows); R33, R51, R76, R80; validation/turbmom_wall_jet.py | ? |
+| Eriksson1998 | Eriksson, J. G., Karlsson, R. I. & Persson, J. (1998). Exp. Fluids 25, 50–60 (plane wall jet, LDV). Data: ERCOFTAC Classic Collection case 055. details? | http://cfd.mace.manchester.ac.uk/ercoftac/doku.php?id=cases:case055 | D44; data/wall_jet_ercoftac; data/wall_jet_gupta2020 (EKP1 rows); R33, R51, R76, R80; validation/turbmom_wall_jet.py | ? |
 | Escudier1966 | Escudier (1966), mixing length with an outer limit. details? | doi? | R80, R82, R84; src/turbmom/sigma.py ("esc" option) | ? |
 | Everitt1978 | Everitt, K. W. & Robins, A. G. (1978). J. Fluid Mech. 88 (plane jet in co-flow). details? | 10.1017/S0022112078002281 | wanted (data/plane_jet_coflow; R83; D19; codex_queue item 6b) | ? |
 | Ewing1995a | Ewing, D. W., George, W. K., Moser, R. D. & Rogers, M. M. (1995). A similarity hypothesis for the two-point correlation tensor in a temporally evolving plane wake. CTR Annual Research Briefs 1995, 163– | doi? | R72, R78 | ? |
@@ -107,7 +107,7 @@ Columns:
 | Granville1989 | Granville (1989), pressure-gradient damping. details? | doi? | wanted (R81) | ? |
 | Grant1958 | Grant, H. L. (1958). J. Fluid Mech. 4 (cylinder-wake correlations). details? | doi? | wanted (R72, R78) | ? |
 | Gupta2020 | Gupta, A., Choudhary, H., Singh, A. K., Prabhakaran, T. & Dixit, S. A. (2020). Scaling mean velocity in two-dimensional turbulent wall jets. J. Fluid Mech. 891, A11 | 10.1017/jfm.2020.132 ; arXiv:1905.00248 | data/wall_jet_gupta2020 (Table 1); R76 | ? |
-| Gutmark1976 | Gutmark, E. & Wygnanski, I. (1976). J. Fluid Mech. 73, 465–495 (plane jet; AGARD SHL31). details? | doi? | data/free_shear_agard; overlay in data/plane_jet_temporal; R24, R47, R51, R58, R64, R66, R72, R75, R78, R79; D30; wanted for intermittency; D41 | ? |
+| Gutmark1976 | Gutmark, E. & Wygnanski, I. (1976). J. Fluid Mech. 73, 465–495 (plane jet; AGARD SHL31). details? | doi? | D44; data/free_shear_agard; overlay in data/plane_jet_temporal; R24, R47, R51, R58, R64, R66, R72, R75, R78, R79; D30; wanted for intermittency; D41 | ? |
 | Hanjalic1972 | Hanjalić, K. & Launder, B. E. (1972). J. Fluid Mech. 51, 301 (asymmetric channel). details? | doi? | derivations (cited from memory) | ? |
 | Hanjalic1980 | Hanjalić & Launder (1980), dissipation-equation modification. details? | doi? | D18 literature check | ? |
 | Hasan2023 | Hasan, Larsson, Pirozzoli & Pecnik (2023), compressible damping A+ → A+ + 19.3 M_τ. details? | doi? | R42; validation/turbmom_compressible_lowre.py | ? |
@@ -124,7 +124,7 @@ Columns:
 | Hunt1984 | Hunt (1984). details? | doi? | D27 literature check; not obtained | ? |
 | Hunt1987 | Hunt, J. C. R., Spalart, P. R. & Mansour, N. N. (1987). CTR Summer Program 1987 (NASA NTRS 19880013720), wall-blocking dissipation length. details? | https://ntrs.nasa.gov/citations/19880013720 | D27, D28; RESTART | ? |
 | Hussain1986 | Hussain, A. K. M. F. (1986). J. Fluid Mech. 173, 303–356. details? | doi? | R78 (abstract only) | ? |
-| Hussein1994 | Hussein, H. J., Capp, S. P. & George, W. K. (1994). Velocity measurements in a high-Reynolds-number, momentum-conserving, axisymmetric, turbulent jet. J. Fluid Mech. 258, 31–75 | 10.1017/S002211209400323X | data/round_jet_hcg1994; data/free_shear_agard (SHL30); R18, R24, R51, R58, R61–R64, R66, R68, R72, R90, R91; D30; heldout; D41 | Drive |
+| Hussein1994 | Hussein, H. J., Capp, S. P. & George, W. K. (1994). Velocity measurements in a high-Reynolds-number, momentum-conserving, axisymmetric, turbulent jet. J. Fluid Mech. 258, 31–75 | 10.1017/S002211209400323X | D44; data/round_jet_hcg1994; data/free_shear_agard (SHL30); R18, R24, R51, R58, R61–R64, R66, R68, R72, R90, R91; D30; heldout; D41 | Drive |
 | Hutchinson2021 | Hutchinson, A. J., Hale, N., Born, K. & Mason, D. P. (2021). Prandtl's extended mixing length model applied to the two-dimensional turbulent classical far wake. Cited in R47 as "Hale et al. (2021, Proc. R. Soc. A)" | arXiv:2101.08550 | R47 (plane-wake data quoted via its fig. 3), R78 | ? |
 | Jelly2018 | Jelly, T. O. & Busse, A. (2018). J. Fluid Mech. 852, 710–724 (highly skewed roughness). details? | 10.1017/jfm.2018.541 | wanted (data/rough_wall, data/rough_wall_transitional; R49) | Drive (found open 2026-12-11: Glasgow eprints 164495 accepted version) |
 | Jelly2022 | Jelly et al. (2022). J. Fluid Mech. 951, A1 (spanwise effective slope). details? | doi? | data/rough_wall_transitional (obtained, not usable) | ? |
@@ -145,7 +145,7 @@ Columns:
 | Kurth2023 | Kurth et al. (2023), GPPS paper on roughness skewness (PDF present in data/sources/; not cited in any text). details? | doi? | none yet (PDF only) | Drive |
 | Langelandsvik2008 | Langelandsvik, L. I., Kunkel, G. J. & Smits, A. J. (2008). J. Fluid Mech. 595, 323–339 (commercial steel pipe). details? | 10.1017/S0022112007009305 | wanted (data/rough_wall) | ? |
 | LaRue1974 | LaRue, J. C. & Libby, P. A. (1974). Phys. Fluids 17, 1956 (plane-wake intermittency; also 1976), via Pope (2000) fig. 5.40. details? | doi? | data/intermittency_free_shear (gamma_pw_larue_libby.csv); R75 | ? |
-| Launder1973 | Launder, B. E., Morse, A., Rodi, W. & Spalding, D. B. (1973; cited also as 1972). Prediction of free shear flows: a comparison of the performance of six turbulence models. Free Turbulent Shear Flows, Vol. 1, NASA SP-321 (NTRS 19730019433) | https://ntrs.nasa.gov/citations/19730019433 | R78; derivations (D18) | ? |
+| Launder1973 | Launder, B. E., Morse, A., Rodi, W. & Spalding, D. B. (1973; cited also as 1972). Prediction of free shear flows: a comparison of the performance of six turbulence models. Free Turbulent Shear Flows, Vol. 1, NASA SP-321 (NTRS 19730019433) | https://ntrs.nasa.gov/citations/19730019433 | D44; R78; derivations (D18) | ? |
 | Launder1975 | Launder, Reece & Rodi (1975), LRR-IP pressure-strain constants. details? | doi? | validation/turbmom_r68_phi.py | ? |
 | Launder1983 | Launder & Rodi (1983), wall-jet review (dy_1/2/dx = 0.073). details? | doi? | validation/turbmom_wall_jet.py | ? |
 | Lee2015 | Lee, M. & Moser, R. D. (2015). J. Fluid Mech. 774 (channel DNS up to Re_τ ≈ 5200). Files from Bachant mirror and archived UT Austin page. details? | 10.1017/jfm.2015.268 | data/wall_budget_dns/channel_lee_moser; D32, D33 | Drive (owner upload 2026-12-11; arXiv 1410.7809) |
@@ -166,7 +166,7 @@ Columns:
 | McKeon2004a | McKeon, B. J., Li, J., Jiang, W., Morrison, J. F. & Smits, A. J. (2004). Further observations on the mean velocity distribution in fully developed pipe flow. J. Fluid Mech. 501, 135–147. Data: Princeton Gas Dynamics Lab | 10.1017/S0022112003007304 ; https://smits.princeton.edu/mckeon | data/superpipe_mckeon2004; R77 | ? |
 | McKeon2004b | McKeon et al. (2004). Friction factors for smooth pipe flow. J. Fluid Mech. 511, 41–44 | doi? | wanted (R77) | ? |
 | Mehta1986 | Mehta & Westphal (1986). NASA TM (on NTRS, not fetched). details? | doi? | wanted (R83) | ? |
-| Mehta1991 | Mehta, R. D. (1991). Effect of velocity ratio on plane mixing layer development: influence of the splitter plate wake. Exp. Fluids 10, 194–204 (AGARD SHL02) | doi? | data/mixing_layer_mehta1991; R83, R85 | ? |
+| Mehta1991 | Mehta, R. D. (1991). Effect of velocity ratio on plane mixing layer development: influence of the splitter plate wake. Exp. Fluids 10, 194–204 (AGARD SHL02) | doi? | D44; data/mixing_layer_mehta1991; R83, R85 | ? |
 | Mellor1982 | Mellor & Yamada (1982). Rev. Geophys. 20, 851. details? | doi? | derivations (outer-length prescriptions) | ? |
 | Menter1994 | Menter (1994), SST model (eddy-viscosity limiter). details? | doi? | R88; derivations (stress-energy bound) | ? |
 | Mi2001 | Mi, J., Nobes, D. S. & Nathan, G. J. (2001). J. Fluid Mech. 432. details? | doi? | wanted (R78) | ? |
@@ -181,7 +181,7 @@ Columns:
 | Monty2009 | Monty, J. P., Hutchins, N., Ng, H. C. H., Marusic, I. & Chong, M. S. (2009). J. Fluid Mech. 632, 431 (pipe vs channel outer region). details? | doi? | derivations | ? |
 | Moser1987 | Moser, R. D. & Moin, P. (1987). Curved channel DNS. NASA TM-85974 | https://ntrs.nasa.gov/citations/19850003008 | data/curved_channel_dns README; R30, R38, R46; validation/turbmom_convex_curvature.py, turbmom_rotcurv_rule.py | ? |
 | Moser1994 | Moser, R. D. & Rogers, M. M. (1994). NASA TM-108815 (preliminary plane-wake DNS; scanned, no text layer). details? | doi? | R51, R70, R79 (superseded by Moser et al. 1998) | ? |
-| Moser1998 | Moser, R. D., Rogers, M. M. & Ewing, D. W. (1998). Self-similarity of time-evolving plane wakes. J. Fluid Mech. 367, 255–289; also TAM Report 829, UILU-ENG-1996-6016, University of Illinois (1996) | doi? | data/plane_wake_moser1998; R47, R51, R55, R61–R63, R70, R78, R79, R83; D30; heldout | Drive |
+| Moser1998 | Moser, R. D., Rogers, M. M. & Ewing, D. W. (1998). Self-similarity of time-evolving plane wakes. J. Fluid Mech. 367, 255–289; also TAM Report 829, UILU-ENG-1996-6016, University of Illinois (1996) | doi? | D44; data/plane_wake_moser1998; R47, R51, R55, R61–R63, R70, R78, R79, R83; D30; heldout | Drive |
 | Mumford1982 | Mumford, J. C. (1982), plane-jet large eddies. details? | doi? | R78; wanted | ? |
 | Mumford1983 | Mumford, J. C. (1983). J. Fluid Mech. 137 (plane-wake large eddies). details? | doi? | wanted (R72, R78) | ? |
 | Nagib2007 | Nagib, H. M., Chauhan, K. A. & Monkewitz, P. A. (2007). Approach to an asymptotic state for zero pressure gradient turbulent boundary layers. Phil. Trans. R. Soc. A 365, 755–770 | 10.1098/rsta.2006.1948 | data/bl_zpg_oilfilm_nagib2007 (primary C_f, read via Nagib2024); R77, R95; scorecard | ? |
@@ -210,13 +210,13 @@ Columns:
 | Pirozzoli2023 | Pirozzoli, S. (2023). Searching for the log law in open channel flow. J. Fluid Mech. 971, A15 | 10.1017/jfm.2023.616 ; https://newton.dma.uniroma1.it/open_channel/ | data/open_channel_dns; R51, R80; scorecard | ? |
 | Pirozzoli2024 | Pirozzoli, S. (2024). On the streamwise velocity variance in the near-wall region of turbulent flows. J. Fluid Mech. 989, A5 | 10.1017/jfm.2024.467 ; https://newton.dma.uniroma1.it/pipe/ | data/pipe_dns (Re_τ 500–12000); R20, R51, R67, R80; scorecard; D41 | ? |
 | Pirozzoli2025 | Pirozzoli, S. & Wei, T. (2025). On pressure fluctuations in the near-wall region of turbulent flows. J. Fluid Mech. 1010, A10 | 10.1017/jfm.2025.264 | data/pipe_dns (2024–2025 release); scorecard | ? |
-| Pope1978 | Pope, S. B. (1978). AIAA J. 16, 279–281 (vortex-stretching term in the ε equation). details? | 10.2514/3.7521 | R78 (listing only); D18 | ? |
+| Pope1978 | Pope, S. B. (1978). AIAA J. 16, 279–281 (vortex-stretching term in the ε equation). details? | 10.2514/3.7521 | D44; R78 (listing only); D18 | ? |
 | Pope2000 | Pope, S. B. (2000). Turbulent Flows (book); ch. 5 public figure set (pope.mae.cornell.edu). details? | doi? | data/intermittency_free_shear (figs. 5.40, 5.43); R18, R64, R75, R78; validation/turbmom_free_shear.py, turbmom_round_wake_budget.py | ? |
 | Porpora2026 | Porpora, G., Soldati, G., Palumbo, A., Di Mascio, A. & Pirozzoli, S. (2026). Curvature effects on wall pressure fluctuations in moderate-Reynolds-number channel flow. AIAA Journal, 1–18 | 10.2514/1.J067160 ; https://newton.dma.uniroma1.it/curved_channel/ | data/curved_channel_dns; R17, R30, R38, R46 | ? |
 | Pot1979 | Pot (1979). NLR TR-79063 (plane wake). details? | doi? | R47 | ? |
 | Pozuelo2022 | Pozuelo et al. (2022), KTH pressure-gradient boundary layers. details? | doi? | R14 | ? |
 | Prabhu1972 | Prabhu, A. & Narasimha, R. (1972). J. Fluid Mech. 54. details? | doi? | R78 (abstract only) | ? |
-| Prandtl1942 | Prandtl, L. (1942). ZAMM 22 (free-shear eddy viscosity ν_t ∝ b ΔU). details? | doi? | R56, R57, R63, R78; wanted; D41 (named only, not read) | ? |
+| Prandtl1942 | Prandtl, L. (1942). ZAMM 22 (free-shear eddy viscosity ν_t ∝ b ΔU). details? | doi? | D44; R56, R57, R63, R78; wanted; D41 (named only, not read) | ? |
 | Prandtl1945 | Prandtl, L. (1945). Nachr. Akad. Wiss. Göttingen (one-equation model). details? | doi? | R78; derivations; wanted | ? |
 | Ramaprian1982 | Ramaprian, Patel & Sastry (1982), plane wake. details? | doi? | R47 | ? |
 | Ramaprian1985 | Ramaprian, B. R. & Chandrasekhara, M. S. (1985). J. Fluids Eng. 107 (plane jet). details? | doi? | overlay in data/plane_jet_temporal; R51, R79; wanted (R85) | ? |
@@ -278,7 +278,7 @@ Columns:
 | Weygandt1989 | Weygandt, J. H. & Mehta, R. D. (1989). Asymptotic behavior of a flat plate wake. JIAA TR-95, Stanford University (NASA-CR-185917) | https://ntrs.nasa.gov/api/citations/19890019956/downloads/19890019956.pdf | data/plane_wake_weygandt_mehta1989; R47, R51, R64, R66, R70, R85; validation/turbmom_wake.py; D41 | ? |
 | Weygandt1993 | Weygandt & Mehta (1993), flat-plate wake experiment (as cited by Moser et al. 1998). details? | doi? | data/plane_wake_moser1998 README; R55 | ? |
 | Wilcox1988 | Wilcox (1988), k–ω model constants. details? | doi? | src/turbmom/komega.py | ? |
-| Wilcox2006 | Wilcox (2006), k–ω model (cross-diffusion, stress limiter, f_β). details? | doi? | src/turbmom/sigma.py, komega.py; R62, R77, R78 | ? |
+| Wilcox2006 | Wilcox (2006), k–ω model (cross-diffusion, stress limiter, f_β). details? | doi? | D44; src/turbmom/sigma.py, komega.py; R62, R77, R78 | ? |
 | Wilcox2008 | Wilcox, D. C. (2008). AIAA J. 46. details? | doi? | R78; D18; wanted | ? |
 | Wolfshtein1969 | Wolfshtein (1969), one-equation k–L model. details? | doi? | derivations | ? |
 | Woodcock2015 | Woodcock & Marusic (2015). Phys. Fluids 27. details? | doi? | derivations | ? |
