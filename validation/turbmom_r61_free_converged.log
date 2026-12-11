@@ -1,0 +1,32 @@
+Result 61 free-shear rows at grid-converged settings (scorecard model 'r61'; reports/turbmom_ops/r61_gridcheck.md)
+cell: primary value, * = the primary solve's stop test was not met, † = primary and coarse differ by more than 2%, ✓/✗ = inside/outside the band; – = no solver on this path
+
+| Row | Quantity | Target | Flag | Result 61 |
+|---|---|---|---|---|
+| plane jet, self-similar | spreading rate S | 0.100-0.110 | no | 0.1051 ✓ |
+| round jet, self-similar | spreading rate S | 0.086-0.102 | no | 0.0859* ✗ |
+| plane wake, self-similar | spreading rate S | 0.060-0.105 | yes | 0.0662 ✓ |
+| plane wake, marched in physical coordinates, y_1/2 15-30 | spreading rate S | 0.060-0.105 | yes | – |
+| mixing layer, r = 0 (marched) | spreading rate S | 0.06-0.11 | yes | 0.0494† ✗ |
+| mixing layer, r = 0.6 (marched) | spreading rate S | 0.06-0.11 | yes | 0.0562† ✗ |
+| mixing layer, r = 0.9 (marched) | spreading rate S | 0.06-0.11 | yes | 0.0567† ✗ |
+| wall jet, marched | spreading rate S | 0.073-0.081 | yes | 0.0591 ✗ |
+| wall jet, marched | y_m/y_1/2 | 0.13-0.17 | yes | 0.147 ✓ |
+| ratio, self-similar | S_wake / S_plane jet | 0.55-1.05 | no | 0.630 ✓ |
+| ratio, self-similar | S_round / S_plane | 0.82-1.0 | no | 0.817* ✗ |
+
+rows passed (✓ without * or †): 4/11
+
+notes (primary / coarse; reason for each mark)
+  plane jet: g2 0.10512 / g1 0.10521 (-0.08%); stop test met g2 True, g1 True
+  round jet: relax 0.05, iterates 550-650: g2 mean 0.08589 (cycle 0.08573-0.08605) / g1 mean 0.08589 (cycle 0.08573-0.08605); relax 0.1 g1 mean 0.08604 (cycle 0.08573-0.08636)
+    value 0.08589 ± 0.00016 (larger of half the relax-0.05 cycle and the relax 0.1 -> 0.05 shift of the mean); '*': no fixed point (period-4 cycle of the production site), stop test unmet by construction; ON THE BAND EDGE within its uncertainty, marked ✗ (outside the band at the estimate)
+  plane wake: g2 0.06623 (stop test met True, 220 iterates) / g1 0.06630 (stop test met False, last-40 spread 3.4e-07) (-0.10%)
+  plane wake, marched: no physical-coordinate march on the r52 path
+  mixing layer r = 0: n 4801 0.04938 / n 2401 0.05414 (-8.8%: † grids differ > 2%); Richardson (order 1) 2b - a = 0.04462; n 9601 0.04688; stop tests met True
+  mixing layer r = 0.6: n 4801 0.05620 / n 2401 0.06132 (-8.3%: † grids differ > 2%); Richardson (order 1) 2b - a = 0.05108; n 9601 0.05346; stop tests met True
+  mixing layer r = 0.9: n 4801 0.05668 / n 2401 0.06220 (-8.9%: † grids differ > 2%); Richardson (order 1) 2b - a = 0.05117; n 9601 0.05405; stop tests met True
+  wall jet S: outer 7201 0.05910 / 3601 0.05970 (-1.02%), dx 0.005; momentum monotone True/True
+  wall jet y_m/y_1/2: 7201 0.1467 / 3601 0.1460 (+0.51%)
+  wake / plane jet: 0.6301 / 0.6302
+  round / plane jet: 0.8171 / 0.8164; '*' inherited from the round jet
