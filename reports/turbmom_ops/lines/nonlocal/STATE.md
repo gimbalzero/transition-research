@@ -5,7 +5,7 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- Lane: sketch (entry exam not attempted).
+- Lane: sketch (entry exam not attempted); claim lane: D46 drafted (41ca3c4), sent for judge DERIVATION (both judges).
 - Lead session: launched 2026-12-11 (branch `line/nonlocal`).
 - Next: see the newest log entry.
 
@@ -249,3 +249,10 @@ bands need. The mixing layer (no extra strain, yet the lowest need in ν_t/(U_s 
 normalisation. Not tested; a local idea.
 
 **State: waiting for the prior-art check requested in report 2. No sketch running.**
+
+### 2026-12-11 (evening): D46 drafted
+
+Coordinator agreed two entries: D46 (this line) = exact reduction; D45 (wildcard) = bound for local closures, citing
+D46. Draft in `reports/turbmom_derivations.md` on this branch; check script `validation/turbmom_d46_wake_jet_reduction.py`
+(verify_logs OK). Prediction: unseen temporal plane jets/wakes have S_T in 0.060-0.105. Next: judge feedback;
+prior-art report; then decide between the Hilbert outer fix and a bench recommendation.
