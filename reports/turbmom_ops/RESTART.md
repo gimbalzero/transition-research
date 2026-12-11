@@ -105,6 +105,14 @@ Merged 07:05 UTC (sessions archived):
   only m18n downstream improves; in free shear a lag lowers S, and every failing free-shear row is already low. The
   x = 600 deficit has no history signature (D38 Part 2). Only the step recovery has the sign of a carried length
   (D42), and it has no R61 target state (D39).
+- Screen, 14:50 UTC (do not launch): carrying the length itself, U.grad(l) = (l_eq - l)/T with l_eq the full R61
+  length. Not tested before in that form (R53/R54 carried a length with walls as the only limiter; both negative).
+  Screen-grade, data only, scratch scripts not committed: the sign is right on both sides (longer after
+  reattachment, shorter in APG), but with an eddy-turnover T the growth per turnover is the same in all five Bobke
+  APG cases (0.044-0.047; ZPG 0.033), so the lag cannot order the measured outer deficits (-7% to -16%), and it
+  shortens the ZPG outer length by 8-15% at three turnovers. On the step the excess decays over 2-8 turnovers
+  depending on height, which looks like an internal layer growing from the wall rather than relaxation along a
+  streamline. If the recovery region is pursued, start from the wall-grown internal layer (D42 section 8).
 - Vault heldout1 sealed (9 targets; plaintext on Drive). A reservation that uses it names the rows it can run.
 
 ## Latest (2026-12-11 06:15 UTC: screens, 2-D solver, derivations in flight)
