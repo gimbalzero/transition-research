@@ -1,0 +1,116 @@
+Result 98: Couette oracle (frozen setup, reports/turbmom_results/R98.md)
+D7: C 0.1374, C_D 0.8371, log-layer dissipation length 2.86 y; cpflow kappa 0.401, A 25.2
+
+DNS active dissipation length Lam_DNS/h (D35, F = 2) and targets
+y/h                   0.05   0.10   0.20   0.30   0.40   0.50   0.60   0.70   0.80   0.90   0.98
+couette170     Lam/h  0.044  0.150  0.482  0.863  1.205  1.496  1.741  1.940  2.090  2.187  2.218
+               Lam/y  0.871  1.498  2.412  2.877  3.012  2.992  2.902  2.771  2.613  2.429  2.264
+couette258     Lam/h  0.060  0.201  0.574  0.907  1.196  1.469  1.728  1.969  2.175  2.316  2.365
+               Lam/y  1.209  2.011  2.868  3.023  2.991  2.937  2.880  2.812  2.719  2.573  2.413
+couette509     Lam/h  0.099  0.282  0.589  0.869  1.179  1.553  2.004  2.523  3.054  3.463  3.622
+               Lam/y  1.978  2.822  2.943  2.897  2.947  3.106  3.339  3.604  3.817  3.848  3.696
+couette989     Lam/h  0.140  0.296  0.565  0.847  1.172  1.563  2.025  2.550  3.075  3.492  3.658
+               Lam/y  2.798  2.958  2.823  2.823  2.929  3.126  3.376  3.642  3.843  3.880  3.732
+channel1000    Lam/h  0.137  0.276  0.476  0.626  0.726  0.789  0.823  0.842  0.845  0.843  0.843
+               Lam/y  2.743  2.764  2.379  2.087  1.815  1.577  1.371  1.202  1.056  0.937  0.861
+couette170     Pirozzoli Couette 171: computed Re_tau 170.447; budget points 64 (y/h 0.0006-0.9848); target U_c+ (DNS last row) 17.5738; turbmom.data Re_tau 170.447
+couette258     Pirozzoli Couette 260: computed Re_tau 258.425; budget points 64 (y/h 0.0004-0.9887); target U_c+ (DNS last row) 18.5489; turbmom.data Re_tau 258.425
+couette509     Pirozzoli Couette 507: computed Re_tau 509.474; budget points 128 (y/h 0.0002-0.9849); target U_c+ (DNS last row) 19.8793; turbmom.data Re_tau 509.474
+couette989     Pirozzoli Couette 986: computed Re_tau 989.393; budget points 256 (y/h 0.0001-0.9923); target U_c+ (DNS last row) 21.5544; turbmom.data Re_tau 989.393
+channel1000    Lee–Moser 1000: computed Re_tau 1000.512; budget points 255 (y/h 0.0000-0.9969); target U_b+ (LM, to centre) 19.9896; integral to data end only 19.9194; Lam_DNS held at 0.8434 h beyond y/h 0.90
+
+Solves (cpflow, yp1 0.3, ret = Re_tau).  err = drag error %; conv = stop test met; grid = |C_f,800/C_f,1600 - 1|
+case           length       n   Re_tau      vel+  C_f x1e3   err %    it  conv mask
+couette170     D7         800   170.45   18.9973   5.54172  -14.42    55  True    0
+couette170     D7        1600   170.45   18.9972   5.54179  -14.42    55  True    0
+couette170     oracle     800   170.45   20.0444   4.97789  -23.13    55  True    0
+couette170     oracle    1600   170.45   20.0443   4.97793  -23.13    55  True    0
+couette258     D7         800   258.42   20.0118   4.99412  -14.09    55  True    0
+couette258     D7        1600   258.42   20.0116   4.99423  -14.08    55  True    0
+couette258     oracle     800   258.42   19.8122   5.09523  -12.35    55  True    0
+couette258     oracle    1600   258.42   19.8118   5.09543  -12.34    55  True    0
+couette509     D7         800   509.47   21.6925   4.25021  -16.02    55  True    0
+couette509     D7        1600   509.47   21.6921   4.25037  -16.02    55  True    0
+couette509     oracle     800   509.47   20.2773   4.86418   -3.89    55  True    0
+couette509     oracle    1600   509.47   20.2769   4.86438   -3.88    55  True    0
+couette989     D7         800   989.39   23.3462   3.66943  -14.76    55  True    0
+couette989     D7        1600   989.39   23.3456   3.66960  -14.76    55  True    0
+couette989     oracle     800   989.39   21.8751   4.17953   -2.91    55  True    0
+couette989     oracle    1600   989.39   21.8746   4.17976   -2.91    55  True    0
+channel1000    D7         800  1000.51   19.9905   5.00476   -0.01    55  True    0
+channel1000    D7        1600  1000.51   19.9900   5.00500   -0.00    55  True    0
+channel1000    oracle     800  1000.51   20.0761   4.96217   -0.86    55  True    0
+channel1000    oracle    1600  1000.51   20.0756   4.96240   -0.85    55  True    0
+
+Grid convergence of C_f (criterion: within 2% between n 800 and 1600, decisive cases)
+couette170     D7       change  0.001%  converged  (diagnostic)
+couette170     oracle   change  0.001%  converged  (diagnostic)
+couette258     D7       change  0.002%  converged  (diagnostic)
+couette258     oracle   change  0.004%  converged  (diagnostic)
+couette509     D7       change  0.004%  converged
+couette509     oracle   change  0.004%  converged
+couette989     D7       change  0.005%  converged
+couette989     oracle   change  0.005%  converged
+channel1000    D7       change  0.005%  converged
+channel1000    oracle   change  0.005%  converged
+
+Diagnostics at y/h 0.1-0.9 (n 1600; k in u_tau^2, nu_t in u_tau h)
+y/h                       0.10   0.20   0.30   0.40   0.50   0.60   0.70   0.80   0.90
+couette170     DNS k      5.190  4.685  4.257  4.024  3.878  3.780  3.711  3.665  3.639
+couette170     DNS k_a    2.427  3.804  4.221  4.299  4.318  4.347  4.388  4.432  4.463
+couette170     DNS nu_t  0.0161 0.0647 0.1218 0.1716 0.2135 0.2493 0.2791 0.3022 0.3172
+couette170     D7     k   2.963  3.642  3.828  3.910  3.956  3.984  4.001  4.013  4.019
+couette170     D7     nut0.0164 0.0534 0.0920 0.1258 0.1535 0.1754 0.1927 0.2062 0.2170
+couette170     oracle k   2.540  3.583  3.818  3.908  3.955  3.982  3.999  4.010  4.016
+couette170     oracle nut0.0081 0.0465 0.1006 0.1527 0.1974 0.2346 0.2642 0.2862 0.3003
+couette170     model k/k_a  1.047  0.942  0.904  0.909  0.916  0.916  0.911  0.905  0.900
+couette170     model nut/DNS  0.504  0.719  0.826  0.890  0.925  0.941  0.946  0.947  0.947
+couette258     DNS k      5.345  4.668  4.390  4.247  4.152  4.080  4.019  3.973  3.942
+couette258     DNS k_a    3.288  4.201  4.220  4.163  4.161  4.227  4.333  4.442  4.524
+couette258     DNS nu_t  0.0251 0.0808 0.1279 0.1677 0.2058 0.2440 0.2815 0.3148 0.3382
+couette258     D7     k   3.450  3.842  3.951  4.002  4.030  4.048  4.060  4.067  4.071
+couette258     D7     nut0.0232 0.0645 0.1027 0.1342 0.1594 0.1796 0.1956 0.2085 0.2188
+couette258     oracle k   3.357  3.840  3.954  4.005  4.033  4.050  4.061  4.067  4.071
+couette258     oracle nut0.0163 0.0673 0.1182 0.1617 0.2014 0.2384 0.2723 0.3013 0.3210
+couette258     model k/k_a  1.021  0.914  0.937  0.962  0.969  0.958  0.937  0.916  0.900
+couette258     model nut/DNS  0.648  0.833  0.924  0.965  0.979  0.977  0.967  0.957  0.949
+couette509     DNS k      5.389  5.078  4.965  4.860  4.741  4.616  4.501  4.408  4.351
+couette509     DNS k_a    4.191  4.133  4.005  3.999  4.091  4.274  4.515  4.783  4.993
+couette509     DNS nu_t  0.0397 0.0822 0.1195 0.1619 0.2158 0.2846 0.3683 0.4588 0.5315
+couette509     D7     k   3.844  4.009  4.061  4.085  4.100  4.108  4.114  4.118  4.120
+couette509     D7     nut0.0331 0.0743 0.1089 0.1378 0.1617 0.1813 0.1971 0.2099 0.2202
+couette509     oracle k   3.848  4.013  4.064  4.089  4.102  4.110  4.114  4.117  4.118
+couette509     oracle nut0.0330 0.0796 0.1201 0.1637 0.2161 0.2790 0.3516 0.4257 0.4828
+couette509     model k/k_a  0.918  0.971  1.015  1.022  1.003  0.962  0.911  0.861  0.825
+couette509     model nut/DNS  0.831  0.968  1.005  1.011  1.001  0.981  0.955  0.928  0.908
+couette989     DNS k      5.486  5.415  5.329  5.194  5.027  4.847  4.683  4.555  4.476
+couette989     DNS k_a    4.169  3.932  3.876  3.932  4.087  4.324  4.629  4.937  5.187
+couette989     DNS nu_t  0.0415 0.0769 0.1145 0.1596 0.2171 0.2894 0.3769 0.4693 0.5463
+couette989     D7     k   4.008  4.088  4.114  4.127  4.134  4.138  4.141  4.143  4.144
+couette989     D7     nut0.0381 0.0763 0.1098 0.1385 0.1624 0.1819 0.1978 0.2105 0.2208
+couette989     oracle k   4.009  4.089  4.116  4.129  4.135  4.139  4.141  4.143  4.143
+couette989     oracle nut0.0399 0.0784 0.1180 0.1636 0.2184 0.2831 0.3565 0.4299 0.4883
+couette989     model k/k_a  0.962  1.040  1.062  1.050  1.012  0.957  0.895  0.839  0.799
+couette989     model nut/DNS  0.961  1.019  1.030  1.025  1.006  0.978  0.946  0.916  0.894
+channel1000    DNS k      3.482  2.964  2.564  2.200  1.859  1.538  1.242  0.993  0.820
+channel1000    DNS k_a    3.777  3.231  2.838  2.463  2.104  1.766  1.475  1.238  1.081
+channel1000    DNS nu_t  0.0369 0.0588 0.0725 0.0783 0.0786 0.0751 0.0702 0.0646 0.0602
+channel1000    D7     k   3.496  3.161  2.807  2.455  2.110  1.779  1.473  1.215  1.036
+channel1000    D7     nut0.0345 0.0606 0.0749 0.0810 0.0818 0.0791 0.0746 0.0694 0.0652
+channel1000    oracle k   3.500  3.167  2.809  2.454  2.105  1.766  1.449  1.174  0.976
+channel1000    oracle nut0.0347 0.0581 0.0721 0.0781 0.0786 0.0751 0.0696 0.0629 0.0572
+channel1000    model k/k_a  0.927  0.980  0.990  0.996  1.000  1.000  0.982  0.949  0.903
+channel1000    model nut/DNS  0.940  0.989  0.995  0.998  1.000  1.000  0.991  0.974  0.950
+
+Checks of the decisive numbers (reported, not in the verdict)
+couette509 oracle n 1600, relax 0.2, tol 1e-12: it 144, converged True, U_c+ 20.27689 (relax 0.4: 20.27689)
+couette509 target read at mid-gap (DNS last two rows extrapolated linearly to y/h 1): U_c+ 19.8898; oracle drag error -3.78%
+couette989 target read at mid-gap (DNS last two rows extrapolated linearly to y/h 1): U_c+ 21.5620; oracle drag error -2.84%
+channel1000 target with U_b+ integrated only to the data end (y+ 997.4): 19.9194; oracle drag error -1.55%
+
+Verdict by the frozen criterion (n 1600 values; band +-3%)
+couette509     oracle   -3.88%   like-for-like default D7  -16.02%   change +12.13 points
+couette989     oracle   -2.91%   like-for-like default D7  -14.76%   change +11.85 points
+channel1000    oracle   -0.85%   like-for-like default D7   -0.00%   change  -0.85 points
+oracle cases converged: True; channel control within band: True (margin 2.15 points); Couette within band: [False, True]
+VERDICT: FAIL (margin 0.88 points)  -- not distinguishable (margin < 2.4 points)
