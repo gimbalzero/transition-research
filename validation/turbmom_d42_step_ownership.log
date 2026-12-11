@@ -1,0 +1,335 @@
+D42: which wall (or none) owns the separated shear layer behind a step. Assumption tests, data only.
+No new closure is solved; the SA fields are the committed rans2d SA model on the committed set-ups.
+==============================================================================================================
+PART A. Measured mixing length in the separated shear layer (D&S 1985, alpha = 0; ledger #40)
+  l = sqrt(|u'v'|)/|dU/dy| (E1 central difference); band = interior points with -u'v' >= 0.5 x station max, y/H < 3
+  sampling sigma_uv = sqrt((uu vv + uv^2)/N), N = 10,000 (lower bound; LDV systematic error not published)
+
+A1. Sign changes (y/H) of -u'v' and of dU/dy (E1), y/H < 8.2; '*' = bracketing |uv| both > 2 sigma_uv
+  x/H  zeros of -uv                       zeros of dU/dy             counter-gradient pts (y/H; -uv*dUdy<0, |uv|>2s)
+  1.0  0.13*, 0.26*, 2.77, 5.50*, 6.75*   0.40, 3.06                 0.30, 0.40, core y>=2.4: 2 pts, max|-uv| 0.59e-3
+  1.5  2.65*                              0.27, 3.01                 0.15, 0.20, core y>=2.4: 1 pts, max|-uv| 0.07e-3
+  2.0  0.14*, 7.54                        0.18, 3.01                 0.15, core y>=2.4: 6 pts, max|-uv| 0.50e-3
+  2.5  2.44                               3.04                       core y>=2.4: 1 pts, max|-uv| 0.57e-3    
+  3.0  2.58*                              3.04                       core y>=2.4: 1 pts, max|-uv| 0.69e-3    
+  4.0                                     3.14, 3.40, 3.87           core y>=2.4: 2 pts, max|-uv| 0.65e-3    
+  5.0  2.50                               3.20, 3.20, 6.01           core y>=2.4: 5 pts, max|-uv| 0.73e-3    
+  5.5  2.25*                              6.01                       core y>=2.4: 7 pts, max|-uv| 0.79e-3    
+  6.0  2.63*                              6.03                       core y>=2.4: 6 pts, max|-uv| 0.76e-3    
+  6.5  2.33*                              6.03                       core y>=2.4: 7 pts, max|-uv| 0.74e-3    
+  7.0  2.19*                                                         core y>=2.4: 7 pts, max|-uv| 0.16e-3    
+  8.0  2.26*                              6.04                       core y>=2.4: 7 pts, max|-uv| 0.79e-3    
+ 10.0  2.35*                              6.03                       core y>=2.4: 7 pts, max|-uv| 0.95e-3    
+
+A2. Mixing length at the -u'v' peak and over the band; ratios to four candidate scales
+  x/H  y_pk  l_pk/H  samp%  E2-E1% d_om/H |    l/y l/d_lip l/d_om l/(9-y) | band medians:    l/y l/d_lip l/d_om l/(9-y)  n E2-E1% med
+  1.0  0.90  0.0383   1.03   +18.0  0.477 |  0.043  0.0381  0.080  0.0047 |                0.043  0.0381  0.080  0.0047  3       10.5
+  1.5  0.90  0.0482   1.08    +4.6  0.636 |  0.054  0.0321  0.076  0.0060 |                0.057  0.0322  0.076  0.0060  4        6.8
+  2.0  0.90  0.0585   1.09    +0.9  0.771 |  0.065  0.0292  0.076  0.0072 |                0.077  0.0299  0.078  0.0073  5        1.1
+  2.5  0.60  0.0724   1.20    +7.2  0.919 |  0.121  0.0286  0.079  0.0086 |                0.092  0.0273  0.075  0.0083  6        5.8
+  3.0  0.50  0.0884   1.15    +5.8  0.980 |  0.177  0.0291  0.090  0.0104 |                0.123  0.0263  0.081  0.0095  6        3.3
+  4.0  0.40  0.0970   1.15    +7.4  1.019 |  0.243  0.0240  0.095  0.0113 |                0.214  0.0235  0.093  0.0111  6        4.4
+  5.0  0.30  0.1205   1.19    +3.8  1.130 |  0.402  0.0239  0.107  0.0138 |                0.258  0.0230  0.102  0.0136  8        1.5
+  5.5  0.30  0.1299   1.20    +1.6  1.159 |  0.433  0.0234  0.112  0.0149 |                0.317  0.0217  0.104  0.0137  7        2.4
+  6.0  0.50  0.1407   1.19    +1.6  1.215 |  0.281  0.0234  0.116  0.0166 |                0.328  0.0241  0.120  0.0169  8        1.8
+  6.5  0.50  0.1536   1.16    +0.7  1.182 |  0.307  0.0236  0.130  0.0181 |                0.307  0.0236  0.130  0.0181  7        0.7
+  7.0  0.40  0.1674   1.19    +2.8  1.263 |  0.418  0.0238  0.133  0.0195 |                0.279  0.0216  0.120  0.0180  8        2.5
+  8.0  0.40  0.1977   1.19    -3.3  1.287 |  0.494  0.0246  0.154  0.0230 |                0.337  0.0210  0.131  0.0198  9        1.9
+ 10.0  0.60  0.1940   1.29    -1.1  1.305 |  0.323  0.0194  0.149  0.0231 |                0.286  0.0178  0.136  0.0213 10        2.3
+
+A3. Spread of each ratio across the 13 stations x/H 1-10 (min, max, max/min, coefficient of variation)
+  lower wall y               peak: 0.0426-0.4942  x11.60  CV 0.58   band median: 0.0426-0.3367  x 7.90  CV 0.52
+  lip distance d_lip         peak: 0.0194-0.0381  x 1.97  CV 0.18   band median: 0.0178-0.0381  x 2.15  CV 0.21
+  vorticity thickness d_om   peak: 0.0758-0.1536  x 2.03  CV 0.25   band median: 0.0745-0.1364  x 1.83  CV 0.22
+  upper wall 9-y             peak: 0.0047-0.0231  x 4.88  CV 0.44   band median: 0.0047-0.0213  x 4.49  CV 0.41
+  band-median spread over x/H 1-5: y: x6.06  lip: x1.66  om: x1.37  up: x2.87
+  band-median spread over x/H 5.5-10: y: x1.21  lip: x1.36  om: x1.31  up: x1.55
+  l_pk/(kappa d_lip) = 0.047-0.093  (a wall-owned kappa d with the lip as foot is 11-21 x the measured peak length)
+  l_pk/(kappa y)     = 0.104-1.205
+
+A4. Near-floor and outer l/(kappa y) after reattachment (x_r/H = 6.26 +- 0.10): lowest LDV heights
+  (E1; E2 in brackets)
+  x/H  6.5: y=0.15:3.08(3.17)  y=0.20:1.96(2.23)  y=0.30:1.38(1.38)  y=0.50:0.75(0.75)  y=1.00:0.27(0.27)
+  x/H  7.0: y=0.15:4.27(4.59)  y=0.20:2.02(2.62)  y=0.30:1.53(1.49)  y=0.50:0.75(0.78)  y=1.00:0.28(0.29)
+  x/H  8.0: y=0.15:3.47(3.42)  y=0.20:2.70(2.55)  y=0.30:1.64(1.67)  y=0.50:0.82(0.86)  y=1.00:0.35(0.34)
+  x/H 10.0: y=0.15:2.41(2.41)  y=0.20:2.22(2.21)  y=0.30:1.94(1.85)  y=0.50:1.02(1.04)  y=1.00:0.38(0.39)
+
+A4b. Robustness of l/(kappa d) near the wall (d/H = 0.15 unless stated)
+    x/H   below   above     E1  maxadj |S|+dUdx   (one-sided slope below/above, E1 central, largest adjacent slope, and sqrt(dU/dy^2 + 4 dU/dx^2) with dU/dx from the neighbour stations; V-gradient terms omitted)
+   -4.0    0.66    1.12   0.83    0.66      nan
+   -2.0    0.80    0.83   0.82    0.80     0.82
+   -1.0    0.74    0.94   0.83    0.74     0.83
+    6.5    4.93    2.24   3.08    2.24     2.73
+    7.0   24.56    2.34   4.27    2.34     3.42
+    8.0    3.35    3.60   3.47    3.35     3.17
+   10.0    2.32    2.49   2.41    2.32     2.33
+   12.0    2.12    2.28   2.20    2.12     2.17
+   14.0    4.07    1.36   2.03    1.36     2.02
+   16.0    1.24    2.90   1.74    1.24     1.74
+   20.0    0.97    1.57   1.20    0.97     1.20
+   32.0    1.10    1.49   1.27    1.10      nan
+  other heights (E1), x/H 6.5-10: y=0.2: 1.96,2.02,2.70,2.22; y=0.3: 1.38,1.53,1.64,1.94
+  limits: one experiment; LDV systematic uncertainty not published; no velocity-bias correction (ERCOFTAC)
+
+A5. Carried-stress test (ledger #42): measured -u'v' against the parallel-flow stress tau_c = tau_w + y dp/dx (x 1e-3, U_ref^2)
+    x/H   tau_w        dp/dx | y=0.15: -uv  tau_c[min,max]  supplied (-uv-tau_c)/|tau_w|  y=0.50: -uv  tau_c[min,max]  supplied (-uv-tau_c)/|tau_w|
+    2.0  -0.095 -2.425+-3.18 |   0.17  -0.46[-0.95, 0.04]  +3.70    +6.6     2.33  -1.31[-2.92, 0.30]  +1.56   +38.2
+    3.0  -0.309  2.567+-4.24 |   1.95   0.08[-0.62, 0.77]  +0.96    +6.1    10.16   0.97[-1.21, 3.16]  +0.90   +29.7
+    4.0  -0.490 37.100+-6.36 |   4.45   5.07[ 4.04, 6.11]  -0.14    -1.3    11.11  18.06[14.80,21.32]  -0.63   -14.2
+    5.0  -0.355 35.250+-6.36 |   7.11   4.93[ 3.92, 5.95]  +0.31    +6.1     9.29  17.27[14.03,20.51]  -0.86   -22.4
+    6.5   0.061 13.000+-6.36 |   3.68   2.01[ 1.04, 2.99]  +0.45   +27.2     8.35   6.56[ 3.36, 9.76]  +0.21   +29.1
+    7.0   0.200  7.067+-4.24 |   3.65   1.26[ 0.55, 1.97]  +0.65   +11.9     7.36   3.73[ 1.54, 5.93]  +0.49   +18.1
+    8.0   0.511  3.650+-3.18 |   3.32   1.06[ 0.52, 1.60]  +0.68    +4.4     6.53   2.34[ 0.68, 3.99]  +0.64    +8.2
+   10.0   0.662 -1.450+-3.18 |   1.84   0.44[-0.09, 0.98]  +0.76    +2.1     4.51  -0.06[-1.71, 1.59]  +1.01    +6.9
+  supplied = 1 - tau_c/(-uv): the share of the local stress that the wall-to-point momentum balance does not account for (0 in any parallel flow)
+
+==============================================================================================================
+PART C. Candidates on the parallel scored rows at formula level (ledger #41): owner and d_o against Result 61's zero-stress split (sigma.parallel j0)
+row                                      rule  nodes differing (owner or d_o)  max |tau|/tau_w there  y/delta there
+KKH CP1 (y0/delta 1.556)                   P1                             225               3.56e-01 1.0026, 1.0052, 1.0079 ...
+KKH CP1 (y0/delta 1.556)                   N8                               0                      -              -
+KKH CP1 (y0/delta 1.556)                    C                               0                      -              -
+KKH CP2 (y0/delta 1.813)                   P1                             363               4.47e-01 1.0026, 1.0052, 1.0079 ...
+KKH CP2 (y0/delta 1.813)                   N8                               1               3.36e-04         1.8136
+KKH CP2 (y0/delta 1.813)                    C                               1               3.36e-04         1.8136
+KKH CP3 (y0/delta 1.974)                   P1                             513               4.92e-01 1.0026, 1.0052, 1.0079 ...
+KKH CP3 (y0/delta 1.974)                   N8                               1               8.78e-05         1.9742
+KKH CP3 (y0/delta 1.974)                    C                               1               8.78e-05         1.9742
+channel, full gap (two walls)              P1                               0                      -              -
+channel, full gap (two walls)              N8                               0                      -              -
+channel, full gap (two walls)               C                               0                      -              -
+Couette, full gap                          P1                               0                      -              -
+Couette, full gap                          N8                               0                      -              -
+Couette, full gap                           C                               0                      -              -
+Couette, tau slightly linear (+-1e-3)      P1                               0                      -              -
+Couette, tau slightly linear (+-1e-3)      N8                               0                      -              -
+Couette, tau slightly linear (+-1e-3)       C                               0                      -              -
+channel/pipe half (scored form)            P1                               0                      -              -
+channel/pipe half (scored form)            N8                               0                      -              -
+channel/pipe half (scored form)             C                               0                      -              -
+open channel / Couette half (scored)       P1                               0                      -              -
+open channel / Couette half (scored)       N8                               0                      -              -
+open channel / Couette half (scored)        C                               0                      -              -
+boundary layer (tau > 0 to the edge)       P1                               0                      -              -
+boundary layer (tau > 0 to the edge)       N8                               0                      -              -
+boundary layer (tau > 0 to the edge)        C                               0                      -              -
+  (P1 in KKH: owner -1 = unowned over delta < y < y0; N8 and C differ from j0 only at the node on the far side of the zero: sigma.parallel gives the node nearer the zero to the lower wall)
+  KKH CP1: P1 unowned share of the gap (y0 - delta)/(2 delta) = 0.278; nodes 225
+  KKH CP2: P1 unowned share of the gap (y0 - delta)/(2 delta) = 0.406; nodes 363
+  KKH CP3: P1 unowned share of the gap (y0 - delta)/(2 delta) = 0.487; nodes 513
+
+C3. Carried-stress cut on the scored APG layers (Bobke et al. 2017 LES; ledger #42): max_y (-u'v' - tau_F)/tau_w, tau_F = tau_w + y dp/dx
+     case     x=600    x=1500    x=1800    x=2100    x=2300   all stations: share > 0, x of first > 0
+      b1n     -0.23     -0.12     -0.10     -0.10     -0.09   0.05, 2398
+      b2n     -0.28     -0.11     -0.12     -0.11     +0.15   0.13, 2222
+     m13n     -0.25     -0.10     -0.09     -0.09     -0.06   0.03, 2442
+     m16n     -0.32     -0.04     -0.09     +0.02     +0.24   0.14, 2090
+     m18n     -0.32     -0.08     -0.04     +0.24     +0.80   0.23, 2002
+    (> 0: the local stress exceeds the forcing-set stress, so a parameter-free carried-stress cut would disown the point; compare A5's last column on the step)
+
+C2. Flat-plate pre-check (TMR SA flat plate, 137x97 grid, committed set-up of turbmom_rans2d_flatplate.py): first sign change of S_xy above the plate, against delta99 and c_eff delta99 (c_eff = 1.118, R61 ZPG)
+         x  delta99 y(S_xy=0)  ratio nu_t>0 edge
+     0.101  0.00253   0.00389  1.536     372.551
+     0.251  0.00480   0.00714  1.486     196.177
+     0.506  0.00841   0.01316  1.565     112.080
+     0.951  0.01432   0.02385  1.666       1.499
+     1.506  0.02122   0.03471  1.635       1.459
+    (ratio < 1.118 would put the segment-test cut inside R61's wall band delta99 < y < c_eff delta99)
+
+==============================================================================================================
+PART B. Stress-sign regions and ownership candidates on the committed SA step field (ledger #41-#43)
+
+B0. TMR level 4: 106x56 cells, 442 iterations, final residuals 9.7e-09, 6.8e-09; floor C_f sign changes x/H = 0.794, 6.304; x_r/H = 6.304
+B1. Frame: cells in the box -3.0 < x/H < 15.0 where sign(S_xy) != sign(S_sn): 65/3568 = 0.0182; weighted by |nu_t S_xy|: 0.0100
+    zeros (y/H) of S_xy | S_sn | u at stations (bubble: the extra S_sn zeros sit where the flow turns vertical, theta near 90 deg, cos 2theta < 0)
+    x/H  1.0: 0.080, 3.020           | 0.084, 0.439, 0.662, 3.018         | 0.547
+    x/H  2.0: 0.043, 2.867           | 0.043, 2.825                       | 0.509
+    x/H  3.0: 0.033, 3.049           | 0.033, 0.371, 0.500, 2.947         | 0.438
+    x/H  4.0: 0.028, 3.390           | 0.028, 0.259, 0.383, 3.283         | 0.320
+    x/H  5.0: 0.020, 5.504           | 0.020, 0.121, 0.185, 4.092         | 0.161
+    x/H  6.0: 0.007, 5.886           | 0.007, 5.779                       | 0.017
+    x/H  8.0: 6.096                  | 6.048                              | 
+
+B2. [4, sxy] sign regions (4-connected fluid cells, whole domain): label, sign, cells, x-range, y-range, max|S|/max|S_xy|, faces touched
+      1 +   2900  x  -108.32  44.29  y 0.001 5.500  5.65e-01  dn,face,up
+      4 +     63  x  -108.32 -13.96  y 5.500 8.533  6.54e-06  -
+      8 -   1751  x  -108.32  44.29  y 1.467 8.999  1.00e+00  roof
+     11 -    184  x     0.08   6.25  y 0.001 0.147  8.25e-02  dn,face
+    + 7 small regions (< 0.5% of cells; 30 cells; their max|S|/max|S_xy| up to 9.1e-03)
+B3. [4, sxy] owner/d_o at the shear-layer centre: model peak of nu_t S_xy (y/H < 3) and the measured -u'v' peak height (Part A)
+     x/H y_mod          P1         N8c         N8f         N8n         N8p          Ct          Cw   |  measured y_pk:          P1         N8c         N8f         N8n         N8p          Ct          Cw
+     1.0  1.02    up  0.92    up  0.92    up  0.92  none          up  0.92    up  0.92    up  0.92   |   0.90   none        none        face  0.92  face  0.92  face  0.92  face  0.92    dn  0.91
+     1.5  1.00  none        none          up  1.42  none          up  1.42    up  1.42    dn  1.00   |   0.90   none        none        face  1.42  face  1.42  face  1.42  face  1.42    dn  0.91
+     2.0  0.97  none        none        face  1.92  face  1.92  face  1.92  face  1.92    dn  0.97   |   0.90   none        none        face  1.92  face  1.92  face  1.92  face  1.92    dn  0.91
+     2.5  0.91  none        none        face  2.42  face  2.42  face  2.42  face  2.42    dn  0.91   |   0.60   none        none        face  2.42  face  2.42  face  2.42  face  2.42    dn  0.56
+     3.0  0.85  none        none        face  2.92  face  2.92  face  2.92  face  2.92    dn  0.85   |   0.50   none        none        face  2.92  face  2.92  face  2.92  face  2.92    dn  0.44
+     4.0  0.78  none        none        face  3.92  face  3.92    dn  2.62    dn  2.54    dn  0.78   |   0.40   none        none        face  3.92  face  3.92    dn  2.54    dn  2.46    dn  0.44
+     5.0  0.68  none        none        face  4.92  face  4.92    dn  1.65    dn  1.57    dn  0.68   |   0.30   none        none        face  4.92  face  4.92    dn  1.53    dn  1.45    dn  0.32
+     5.5  0.68  none        none        face  5.42  face  5.42    dn  1.21    dn  1.14    dn  0.68   |   0.30   none        none        face  5.42  face  5.42    dn  1.05    dn  0.97    dn  0.32
+     6.0  0.68  none        none        face  5.92  face  5.92    dn  0.84    dn  0.80    dn  0.68   |   0.50   none        none        face  5.92  face  5.92    dn  0.66    dn  0.60    dn  0.44
+     6.5  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68   |   0.50     dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44
+     7.0  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68   |   0.40     dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44
+     8.0  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68   |   0.40     dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44
+    10.0  0.78    dn  0.78    dn  0.78    dn  0.78    dn  0.78    dn  0.78    dn  0.78    dn  0.78   |   0.60     dn  0.56    dn  0.56    dn  0.56    dn  0.56    dn  0.56    dn  0.56    dn  0.56
+B4. [4, sxy] census in the box: fraction of fluid cells owned by up/face/dn/roof/none; same-sign neighbour pairs with a d_o jump (> 2 spacings) and owned<->unowned edges, by zone (lip: -0.5<x<1.5, 0.5<y<1.5; reatt: |x-x_r|<1, y<2; core: y>2; other)
+      P1  up:0.069 face:0.020 dn:0.268 roof:0.300 none:0.343   jumps[lip:0 reatt:0 core:0 other:0]  edges[lip:28 reatt:35 core:65 other:18]
+     N8c  up:0.069 face:0.020 dn:0.279 roof:0.318 none:0.314   jumps[lip:0 reatt:0 core:0 other:0]  edges[lip:28 reatt:35 core:9 other:18]
+     N8f  up:0.229 face:0.165 dn:0.279 roof:0.318 none:0.009   jumps[lip:0 reatt:35 core:3 other:13]  edges[lip:0 reatt:0 core:14 other:7]
+     N8n  up:0.039 face:0.165 dn:0.279 roof:0.318 none:0.198   jumps[lip:0 reatt:15 core:0 other:2]  edges[lip:20 reatt:32 core:7 other:60]
+     N8p  up:0.118 face:0.101 dn:0.463 roof:0.318 none:0.000   jumps[lip:0 reatt:4 core:0 other:19]  edges[lip:0 reatt:0 core:0 other:0]
+      Ct  up:0.117 face:0.097 dn:0.468 roof:0.318 none:0.000   jumps[lip:0 reatt:0 core:0 other:0]  edges[lip:0 reatt:0 core:0 other:0]
+      Cw  up:0.069 face:0.020 dn:0.593 roof:0.318 none:0.000   jumps[lip:0 reatt:0 core:0 other:0]  edges[lip:0 reatt:0 core:0 other:0]
+B5. [4, sxy] lip fan (x > 0, y > 1, within 0.5 H of the lip, 30 cells): owner shares; and the column just above reattachment
+      P1  up:30 face:0 dn:0 roof:0 none:0
+     N8c  up:30 face:0 dn:0 roof:0 none:0
+     N8f  up:30 face:0 dn:0 roof:0 none:0
+     N8n  up:0 face:0 dn:0 roof:0 none:30
+     N8p  up:30 face:0 dn:0 roof:0 none:0
+      Ct  up:30 face:0 dn:0 roof:0 none:0
+      Cw  up:30 face:0 dn:0 roof:0 none:0
+    x/H  5.75 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:n,n,n,n,n,n  N8c:n,n,n,n,n,n  N8f:u,f,f,f,u,u  N8n:n,f,f,f,n,n  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
+    x/H  6.75 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:d,d,d,d,d,d  N8c:d,d,d,d,d,d  N8f:d,d,d,d,d,d  N8n:d,d,d,d,d,d  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
+    A4 points on the SA sign field (owner): (6.5,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (7,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (10,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (6.5,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn
+
+B2. [4, ssn] sign regions (4-connected fluid cells, whole domain): label, sign, cells, x-range, y-range, max|S|/max|S_xy|, faces touched
+      1 +   2839  x  -108.32  44.29  y 0.001 5.500  5.65e-01  dn,face,up
+      4 +     64  x  -108.32 -13.96  y 5.500 8.533  6.56e-06  -
+      8 -   1758  x  -108.32  44.29  y 1.467 8.999  1.00e+00  roof
+     11 -    219  x     0.08   6.25  y 0.001 0.965  8.25e-02  dn,face
+    + 14 small regions (< 0.5% of cells; 48 cells; their max|S|/max|S_xy| up to 9.1e-03)
+B3. [4, ssn] owner/d_o at the shear-layer centre: model peak of nu_t S_xy (y/H < 3) and the measured -u'v' peak height (Part A)
+     x/H y_mod          P1         N8c         N8f         N8n         N8p          Ct          Cw   |  measured y_pk:          P1         N8c         N8f         N8n         N8p          Ct          Cw
+     1.0  1.02    up  0.92    up  0.92    up  0.92  none          up  0.92    up  0.92    up  0.92   |   0.90   none        none          up  0.92  none        face  0.92  face  0.92    dn  0.91
+     1.5  1.00  none        none          up  1.42  none          up  1.42    up  1.42    dn  1.00   |   0.90   none        none          up  1.42  none        face  1.42  face  1.42    dn  0.91
+     2.0  0.97  none        none          up  1.92  none        face  1.92  face  1.92    dn  0.97   |   0.90   none        none          up  1.92  none        face  1.92  face  1.92    dn  0.91
+     2.5  0.91  none        none          up  2.42  none        face  2.42  face  2.42    dn  0.91   |   0.60   none        none        none        none          dn  8.45  face  2.45    dn  0.56
+     3.0  0.85  none        none          up  2.92  none        face  2.92  face  2.92    dn  0.85   |   0.50   none        none        none        none        none        none        none      
+     4.0  0.78  none        none          up  3.92  none          dn  2.62    dn  2.54    dn  0.78   |   0.40   none        none          up  3.96  none          dn  2.54    dn  2.46    dn  0.44
+     5.0  0.68  none        none          up  4.93  none          dn  1.65    dn  1.57    dn  0.68   |   0.30   none        none          up  4.96  none          dn  1.53    dn  1.45    dn  0.32
+     5.5  0.68  none        none          up  5.43  none          dn  1.21    dn  1.14    dn  0.68   |   0.30   none        none          up  5.46  none          dn  1.05    dn  0.97    dn  0.32
+     6.0  0.68  none        none          up  5.93  none          dn  0.84    dn  0.80    dn  0.68   |   0.50   none        none          up  5.94  none          dn  0.66    dn  0.60    dn  0.44
+     6.5  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68   |   0.50     dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44
+     7.0  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68   |   0.40     dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44
+     8.0  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68    dn  0.68   |   0.40     dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44    dn  0.44
+    10.0  0.78    dn  0.78    dn  0.78    dn  0.78    dn  0.78    dn  0.78    dn  0.78    dn  0.78   |   0.60     dn  0.56    dn  0.56    dn  0.56    dn  0.56    dn  0.56    dn  0.56    dn  0.56
+B4. [4, ssn] census in the box: fraction of fluid cells owned by up/face/dn/roof/none; same-sign neighbour pairs with a d_o jump (> 2 spacings) and owned<->unowned edges, by zone (lip: -0.5<x<1.5, 0.5<y<1.5; reatt: |x-x_r|<1, y<2; core: y>2; other)
+      P1  up:0.069 face:0.016 dn:0.269 roof:0.301 none:0.346   jumps[lip:0 reatt:0 core:0 other:0]  edges[lip:26 reatt:35 core:67 other:15]
+     N8c  up:0.069 face:0.016 dn:0.280 roof:0.320 none:0.316   jumps[lip:0 reatt:0 core:0 other:0]  edges[lip:26 reatt:35 core:9 other:15]
+     N8f  up:0.261 face:0.064 dn:0.280 roof:0.320 none:0.075   jumps[lip:0 reatt:29 core:3 other:0]  edges[lip:12 reatt:14 core:12 other:30]
+     N8n  up:0.039 face:0.064 dn:0.280 roof:0.320 none:0.297   jumps[lip:0 reatt:5 core:0 other:0]  edges[lip:28 reatt:42 core:7 other:56]
+     N8p  up:0.119 face:0.065 dn:0.469 roof:0.320 none:0.027   jumps[lip:27 reatt:5 core:0 other:82]  edges[lip:0 reatt:4 core:0 other:40]
+      Ct  up:0.117 face:0.091 dn:0.467 roof:0.320 none:0.004   jumps[lip:0 reatt:0 core:0 other:0]  edges[lip:0 reatt:0 core:0 other:0]
+      Cw  up:0.069 face:0.020 dn:0.587 roof:0.320 none:0.004   jumps[lip:0 reatt:0 core:0 other:0]  edges[lip:0 reatt:0 core:0 other:0]
+B5. [4, ssn] lip fan (x > 0, y > 1, within 0.5 H of the lip, 30 cells): owner shares; and the column just above reattachment
+      P1  up:30 face:0 dn:0 roof:0 none:0
+     N8c  up:30 face:0 dn:0 roof:0 none:0
+     N8f  up:30 face:0 dn:0 roof:0 none:0
+     N8n  up:0 face:0 dn:0 roof:0 none:30
+     N8p  up:30 face:0 dn:0 roof:0 none:0
+      Ct  up:30 face:0 dn:0 roof:0 none:0
+      Cw  up:30 face:0 dn:0 roof:0 none:0
+    x/H  5.75 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:n,n,n,n,n,n  N8c:n,n,n,n,n,n  N8f:n,u,u,u,u,u  N8n:n,n,n,n,n,n  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
+    x/H  6.75 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:d,d,d,d,d,d  N8c:d,d,d,d,d,d  N8f:d,d,d,d,d,d  N8n:d,d,d,d,d,d  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
+    A4 points on the SA sign field (owner): (6.5,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (7,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (10,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (6.5,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn
+
+B0. TMR level 3: 212x112 cells, 1199 iterations, final residuals 9.3e-09, 8.8e-09; floor C_f sign changes x/H = 0.875, 6.193; x_r/H = 6.193
+B1. Frame: cells in the box -3.0 < x/H < 15.0 where sign(S_xy) != sign(S_sn): 263/14448 = 0.0182; weighted by |nu_t S_xy|: 0.0101
+    zeros (y/H) of S_xy | S_sn | u at stations (bubble: the extra S_sn zeros sit where the flow turns vertical, theta near 90 deg, cos 2theta < 0)
+    x/H  1.0: 0.057, 2.734           | 0.059, 0.456, 0.626, 2.733         | 0.539
+    x/H  2.0: 0.035, 2.677           | 0.035, 2.658                       | 0.500
+    x/H  3.0: 0.027, 2.754           | 0.027, 0.368, 0.451, 2.703         | 0.421
+    x/H  4.0: 0.022, 2.929           | 0.022, 0.240, 0.333, 2.866         | 0.293
+    x/H  5.0: 0.016, 6.379           | 0.016, 0.106, 0.148, 4.738, 5.376, 6.258 | 0.127
+    x/H  6.0: 0.004, 6.589           | 0.004, 6.518                       | 0.009
+    x/H  8.0: 6.641                  | 6.611                              | 
+
+B2. [3, sxy] sign regions (4-connected fluid cells, whole domain): label, sign, cells, x-range, y-range, max|S|/max|S_xy|, faces touched
+      1 +  11561  x  -109.18  46.92  y 0.000 6.230  5.37e-01  dn,face,up
+      3 +    360  x  -109.18  -7.70  y 5.254 8.884  1.06e-05  -
+      5 -   6992  x  -109.18  46.92  y 1.116 9.000  1.00e+00  roof
+      7 -    691  x     0.04   6.12  y 0.000 0.292  3.99e-02  dn,face
+    + 4 small regions (< 0.5% of cells; 108 cells; their max|S|/max|S_xy| up to 6.4e-03)
+B3. [3, sxy] owner/d_o at the shear-layer centre: model peak of nu_t S_xy (y/H < 3) and the measured -u'v' peak height (Part A)
+     x/H y_mod          P1         N8c         N8f         N8n         N8p          Ct          Cw   |  measured y_pk:          P1         N8c         N8f         N8n         N8p          Ct          Cw
+     1.0  1.00  none        none          up  1.04  none          up  1.04    up  1.04    dn  1.00   |   0.90   none        none        face  1.04  face  1.04  face  1.04  face  1.04    dn  0.90
+     1.5  0.98  none        none        face  1.46  face  1.46  face  1.46  face  1.46    dn  0.98   |   0.90   none        none        face  1.46  face  1.46  face  1.46  face  1.46    dn  0.90
+     2.0  0.94  none        none        face  1.96  face  1.96  face  1.96  face  1.96    dn  0.94   |   0.90   none        none        face  1.96  face  1.96  face  1.96  face  1.96    dn  0.90
+     2.5  0.87  none        none        face  2.46  face  2.46  face  2.46  face  2.46    dn  0.87   |   0.60   none        none        face  2.46  face  2.46  face  2.46  face  2.46    dn  0.59
+     3.0  0.80  none        none        face  2.96  face  2.96  face  2.96  face  2.96    dn  0.80   |   0.50   none        none        face  2.96  face  2.96  face  2.96  face  2.96    dn  0.47
+     4.0  0.71  none        none        face  3.96  face  3.96    dn  2.36    dn  2.32    dn  0.71   |   0.40   none        none        face  3.96  face  3.96    dn  2.29    dn  2.25    dn  0.41
+     5.0  0.71  none        none        face  4.96  face  4.96    dn  1.44    dn  1.40    dn  0.71   |   0.30   none        none          up  5.01  none          dn  1.28    dn  1.24    dn  0.29
+     5.5  0.71  none        none        face  5.46  face  5.46    dn  1.03    dn  1.00    dn  0.71   |   0.30   none        none          up  5.50  none          dn  0.80    dn  0.77    dn  0.29
+     6.0  0.71  none        none        face  5.96  face  5.96    dn  0.75    dn  0.74    dn  0.71   |   0.50   none        none        face  5.96  face  5.96    dn  0.53    dn  0.51    dn  0.47
+     6.5  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71   |   0.50     dn  0.47    dn  0.47    dn  0.47    dn  0.47    dn  0.47    dn  0.47    dn  0.47
+     7.0  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71   |   0.40     dn  0.41    dn  0.41    dn  0.41    dn  0.41    dn  0.41    dn  0.41    dn  0.41
+     8.0  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71   |   0.40     dn  0.41    dn  0.41    dn  0.41    dn  0.41    dn  0.41    dn  0.41    dn  0.41
+    10.0  0.76    dn  0.76    dn  0.76    dn  0.76    dn  0.76    dn  0.76    dn  0.76    dn  0.76   |   0.60     dn  0.59    dn  0.59    dn  0.59    dn  0.59    dn  0.59    dn  0.59    dn  0.59
+B4. [3, sxy] census in the box: fraction of fluid cells owned by up/face/dn/roof/none; same-sign neighbour pairs with a d_o jump (> 2 spacings) and owned<->unowned edges, by zone (lip: -0.5<x<1.5, 0.5<y<1.5; reatt: |x-x_r|<1, y<2; core: y>2; other)
+      P1  up:0.067 face:0.019 dn:0.282 roof:0.295 none:0.337   jumps[lip:0 reatt:0 core:0 other:0]  edges[lip:56 reatt:70 core:136 other:33]
+     N8c  up:0.067 face:0.019 dn:0.294 roof:0.318 none:0.302   jumps[lip:0 reatt:0 core:0 other:0]  edges[lip:56 reatt:70 core:21 other:33]
+     N8f  up:0.234 face:0.143 dn:0.294 roof:0.318 none:0.012   jumps[lip:0 reatt:70 core:5 other:29]  edges[lip:0 reatt:0 core:36 other:21]
+     N8n  up:0.040 face:0.143 dn:0.294 roof:0.318 none:0.206   jumps[lip:0 reatt:27 core:0 other:3]  edges[lip:39 reatt:67 core:18 other:129]
+     N8p  up:0.112 face:0.095 dn:0.474 roof:0.318 none:0.000   jumps[lip:0 reatt:24 core:0 other:90]  edges[lip:0 reatt:0 core:0 other:0]
+      Ct  up:0.112 face:0.094 dn:0.476 roof:0.318 none:0.000   jumps[lip:0 reatt:0 core:0 other:0]  edges[lip:0 reatt:0 core:0 other:0]
+      Cw  up:0.067 face:0.020 dn:0.595 roof:0.318 none:0.000   jumps[lip:0 reatt:0 core:0 other:0]  edges[lip:0 reatt:0 core:0 other:0]
+B5. [3, sxy] lip fan (x > 0, y > 1, within 0.5 H of the lip, 122 cells): owner shares; and the column just above reattachment
+      P1  up:122 face:0 dn:0 roof:0 none:0
+     N8c  up:122 face:0 dn:0 roof:0 none:0
+     N8f  up:122 face:0 dn:0 roof:0 none:0
+     N8n  up:0 face:0 dn:0 roof:0 none:122
+     N8p  up:122 face:0 dn:0 roof:0 none:0
+      Ct  up:122 face:0 dn:0 roof:0 none:0
+      Cw  up:122 face:0 dn:0 roof:0 none:0
+    x/H  5.71 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:n,n,n,n,n,n  N8c:n,n,n,n,n,n  N8f:u,u,f,f,u,u  N8n:n,n,f,f,n,n  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
+    x/H  6.71 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:d,d,d,d,d,d  N8c:d,d,d,d,d,d  N8f:d,d,d,d,d,d  N8n:d,d,d,d,d,d  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
+    A4 points on the SA sign field (owner): (6.5,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (7,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (10,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (6.5,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn
+
+B2. [3, ssn] sign regions (4-connected fluid cells, whole domain): label, sign, cells, x-range, y-range, max|S|/max|S_xy|, faces touched
+      1 +  11315  x  -109.18  46.92  y 0.000 6.230  5.37e-01  dn,face,up
+      3 +    360  x  -109.18  -7.70  y 5.254 8.884  1.07e-05  -
+      9 -   7022  x  -109.18  46.92  y 1.116 9.000  1.00e+00  roof
+     11 -    830  x     0.04   6.12  y 0.000 0.983  3.99e-02  dn,face
+    + 15 small regions (< 0.5% of cells; 185 cells; their max|S|/max|S_xy| up to 6.4e-03)
+B3. [3, ssn] owner/d_o at the shear-layer centre: model peak of nu_t S_xy (y/H < 3) and the measured -u'v' peak height (Part A)
+     x/H y_mod          P1         N8c         N8f         N8n         N8p          Ct          Cw   |  measured y_pk:          P1         N8c         N8f         N8n         N8p          Ct          Cw
+     1.0  1.00  none        none          up  1.04  none          up  1.04    up  1.04    dn  1.00   |   0.90   none        none          up  1.05  none        face  1.05  face  1.05    dn  0.90
+     1.5  0.98  none        none          up  1.46  none        face  1.46  face  1.46    dn  0.98   |   0.90   none        none          up  1.46  none        face  1.46  face  1.46    dn  0.90
+     2.0  0.94  none        none          up  1.96  none        face  1.96  face  1.96    dn  0.94   |   0.90   none        none          up  1.96  none        face  1.96  face  1.96    dn  0.90
+     2.5  0.87  none        none          up  2.46  none        face  2.46  face  2.46    dn  0.87   |   0.60   none        none          up  2.49  none        face  2.49  face  2.49    dn  0.59
+     3.0  0.80  none        none          up  2.96  none        face  2.96  face  2.96    dn  0.80   |   0.50   none        none        none        none          dn  6.93  face  3.00    dn  0.47
+     4.0  0.71  none        none          up  3.97  none          dn  2.36    dn  2.32    dn  0.71   |   0.40   none        none          up  4.00  none          dn  2.29    dn  2.25    dn  0.41
+     5.0  0.71  none        none          up  4.97  none          dn  1.44    dn  1.40    dn  0.71   |   0.30   none        none          up  5.01  none          dn  1.28    dn  1.24    dn  0.29
+     5.5  0.71  none        none          up  5.47  none          dn  1.03    dn  1.00    dn  0.71   |   0.30   none        none          up  5.50  none          dn  0.80    dn  0.77    dn  0.29
+     6.0  0.71  none        none          up  5.97  none          dn  0.75    dn  0.74    dn  0.71   |   0.50   none        none          up  5.98  none          dn  0.53    dn  0.51    dn  0.47
+     6.5  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71   |   0.50     dn  0.47    dn  0.47    dn  0.47    dn  0.47    dn  0.47    dn  0.47    dn  0.47
+     7.0  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71   |   0.40     dn  0.41    dn  0.41    dn  0.41    dn  0.41    dn  0.41    dn  0.41    dn  0.41
+     8.0  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71    dn  0.71   |   0.40     dn  0.41    dn  0.41    dn  0.41    dn  0.41    dn  0.41    dn  0.41    dn  0.41
+    10.0  0.76    dn  0.76    dn  0.76    dn  0.76    dn  0.76    dn  0.76    dn  0.76    dn  0.76   |   0.60     dn  0.59    dn  0.59    dn  0.59    dn  0.59    dn  0.59    dn  0.59    dn  0.59
+B4. [3, ssn] census in the box: fraction of fluid cells owned by up/face/dn/roof/none; same-sign neighbour pairs with a d_o jump (> 2 spacings) and owned<->unowned edges, by zone (lip: -0.5<x<1.5, 0.5<y<1.5; reatt: |x-x_r|<1, y<2; core: y>2; other)
+      P1  up:0.067 face:0.014 dn:0.281 roof:0.296 none:0.342   jumps[lip:0 reatt:0 core:0 other:0]  edges[lip:52 reatt:70 core:139 other:27]
+     N8c  up:0.067 face:0.014 dn:0.293 roof:0.320 none:0.306   jumps[lip:0 reatt:0 core:0 other:0]  edges[lip:52 reatt:70 core:20 other:27]
+     N8f  up:0.264 face:0.051 dn:0.293 roof:0.320 none:0.073   jumps[lip:0 reatt:69 core:5 other:0]  edges[lip:28 reatt:27 core:32 other:62]
+     N8n  up:0.040 face:0.051 dn:0.293 roof:0.320 none:0.297   jumps[lip:0 reatt:8 core:0 other:0]  edges[lip:56 reatt:86 core:17 other:111]
+     N8p  up:0.112 face:0.062 dn:0.482 roof:0.320 none:0.023   jumps[lip:76 reatt:23 core:0 other:266]  edges[lip:0 reatt:7 core:0 other:76]
+      Ct  up:0.112 face:0.089 dn:0.475 roof:0.320 none:0.004   jumps[lip:0 reatt:0 core:0 other:0]  edges[lip:0 reatt:0 core:0 other:0]
+      Cw  up:0.067 face:0.020 dn:0.589 roof:0.320 none:0.004   jumps[lip:0 reatt:0 core:0 other:0]  edges[lip:0 reatt:0 core:0 other:0]
+B5. [3, ssn] lip fan (x > 0, y > 1, within 0.5 H of the lip, 122 cells): owner shares; and the column just above reattachment
+      P1  up:122 face:0 dn:0 roof:0 none:0
+     N8c  up:122 face:0 dn:0 roof:0 none:0
+     N8f  up:122 face:0 dn:0 roof:0 none:0
+     N8n  up:0 face:0 dn:0 roof:0 none:122
+     N8p  up:122 face:0 dn:0 roof:0 none:0
+      Ct  up:122 face:0 dn:0 roof:0 none:0
+      Cw  up:122 face:0 dn:0 roof:0 none:0
+    x/H  5.71 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:n,n,n,n,n,n  N8c:n,n,n,n,n,n  N8f:n,u,u,u,u,u  N8n:n,n,n,n,n,n  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
+    x/H  6.71 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:d,d,d,d,d,d  N8c:d,d,d,d,d,d  N8f:d,d,d,d,d,d  N8n:d,d,d,d,d,d  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
+    A4 points on the SA sign field (owner): (6.5,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (7,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (10,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (6.5,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn
+
+B6. Owner-map agreement (fraction of level-3 box cells): level 3 vs level 4 (sxy; level-4 cell containing the level-3 centre), and sxy vs ssn (level 3)
+      P1  grid (owner only; d_o is geometric given the owner): 0.971   frame (owner, and d_o within 5%): 0.992
+     N8c  grid (owner only; d_o is geometric given the owner): 0.974   frame (owner, and d_o within 5%): 0.990
+     N8f  grid (owner only; d_o is geometric given the owner): 0.958   frame (owner, and d_o within 5%): 0.858
+     N8n  grid (owner only; d_o is geometric given the owner): 0.959   frame (owner, and d_o within 5%): 0.905
+     N8p  grid (owner only; d_o is geometric given the owner): 0.981   frame (owner, and d_o within 5%): 0.948
+      Ct  grid (owner only; d_o is geometric given the owner): 0.985   frame (owner, and d_o within 5%): 0.966
+      Cw  grid (owner only; d_o is geometric given the owner): 0.989   frame (owner, and d_o within 5%): 0.994
