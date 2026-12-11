@@ -67,3 +67,44 @@ NOT CHECKED
 
 Files: /home/user/transition-research/reports/turbmom_derivations.md (D45, lines 3952 onward at 50331cc), /home/user/transition-research/validation/turbmom_d45_class_bound.py and .log, /home/user/transition-research/src/turbmom/scorecard.py, /home/user/transition-research/data/plane_wake_moser1998/README.md.
 ```
+
+## Report 2 (2026-12-11, revision 1 at ba17a63)
+
+```
+JUDGE REPORT  mode=DERIVATION  item=D45  commit=ba17a63 (revision 1, second narrow judgement)
+VERDICT: SOUND WITH LIMITS
+All seven fixes from report 1 were made, and the proof now uses only the stated hypotheses. Two small text problems remain (findings 1 and 2). Neither changes the theorem or the corollary.
+
+FINDINGS (most serious first)
+1. The sign convention is still inconsistent in one place. §2 (derivations.md, the "Governing equations" paragraph) still says "scaled stress g(ξ) = τ/U_s²", which is signed. With τ = −⟨u′v′⟩, τ is negative in the jet for ξ > 0, but the E1 table gives g = S_j F f/2 > 0. §4 then redefines g as "|τ|/U_s² = g(ξ) = T(...)". So E1 and the proof are consistent with the §4 magnitude definition, but §2 contradicts it. This is the residue of report-1 finding 1. It does not affect the proof, because the proof uses only §4.
+2. One reason in the not-members table is wrong. The row "a shape with ν_t → 0 ... on the axis" says "H2 fails at ξ = 0". Take N(ξ, f) = ξ: then Φ(ξ, q, cξq) = cq, which is Lipschitz, so H2 holds. That form is excluded by a different hypothesis: T(0, q, p) ≡ 0 breaks "T strictly increasing in p" at ξ = 0. H2 does fail for N ∝ ξ², for example. The error only narrows the class, so no claim is widened, but the stated reason is wrong for some members of that row.
+3. The part-5 numbers (0.355 and 0.280) have no two-tolerance check. The repository rule says every reported number needs one, and parts 3 and 4 now have it. Part 5 runs at a single rtol of 1e-11, edge threshold 1e-12. Cross-check: the wake's b/y_½ = 2.26739 matches Schlichting's (1 − η^{3/2})² profile (I re-derived η_½ = 0.4411). The numbers are informational only (see c).
+4. Part 3 is unchanged. Its random members are still all separable, N(ξ, f)|p|^m (the docstring and the smooth() code show this), and the intermediate lemma f_j ≥ f_w is still not checked numerically. §9 now says plainly "an error detector for the proof, not a sample spanning C", so fix 7 is met by labelling. A minor slip: §9 says "four Fourier terms", but smooth() also carries a fifth, linear term A[4]·ξ.
+
+Rulings
+(a) Fixes.
+- Fix 1: done. H1 is stated as a hypothesis, f and p are defined as magnitudes, and the stress sign follows the down-gradient rule. E1 and the proof are consistent, apart from §2 (finding 1).
+- Fix 2: done. The members are restricted to N or L continuous, Lipschitz in f and bounded below (including at ξ = 0), plus powers N pᵐ. H2 is the exact composite Lipschitz condition the proof uses: uniqueness of the wake solution, and L with c = S_w in both directions. I re-checked that each listed member family satisfies H2, and that the strict inequality and the monotonicity follow from T strictly increasing with T(·, ·, 0) = 0.
+- Fix 3: done. The edge-width forms (Prandtl 1942, Schlichting) are listed as outside C.
+- Fix 4: done. "0.57" is replaced by 0.55 (the row edge) and 0.545, and the paragraph is marked as context pending D46 and not used in the proof.
+- Fix 5: done. The wording is now "numerically approached", with two tolerances.
+- Fix 6: done. S:wake_march is named as not covered.
+- Fix 7: done by labelling (finding 4).
+(b) The rewording introduced no new error in the theorem, the proof or the corollary, and widened no claim. Finding 2 is a narrowing.
+(c) Part 5 is labelled outside C in the log, the docstring, the table and §9. It is not cited in the theorem or the corollary. "At one β" is honest: one shared β cancels from the ratio, so the numbers are β-independent. The computation is consistent: S ∝ β²(b/y_½)².
+(d) Part 4 now re-solves at rtol 1e-9 and 1e-7. Ratio changes are 3.4e-7 to 2.9e-6, well under 2%. This is a solver-tolerance check, which suits adaptive shooting. It supports "approached", not a proof of sharpness, and the entry claims no more than that.
+
+What I ran: `tools/verify_logs.py --jobs 2 validation/turbmom_d45_class_bound.py` in the worktree at ba17a63, with OMP_NUM_THREADS=1: OK. I also diffed the script and log between 50331cc and ba17a63.
+
+WHAT THE RESULT MAY CLAIM: For every T in C (H1, H2, continuity, strict monotonicity in p), 1/4 < S_w/S_j < 1/2 and 1/4 < S_w/S_r < 1/2 strictly, for any constants. Therefore no member passes S:plane_wake together with S:plane_jet or S:round_jet, and every member fails ratio:wake_jet, under benchmark v3 bands. There are no calibrated constants. The margins are 9% (plane jet) and 18% (round jet).
+
+WHAT IT MAY NOT CLAIM: Anything about rules built on an edge width or a profile functional, or about transported, non-local or advection-sensing rules (R61 included). Part 5 is one illustrative form, not a theorem about edge-width rules. It may also not claim:
+- S:wake_march, the mixing layers or the wall jet;
+- a proved sharp ½, or any sharpness at ¼;
+- any support from D46;
+- the "impossibility result" status before the second-opinion judge from a different model family, which the entry itself marks pending.
+
+NOT CHECKED: D46 (by instruction). Steps that report 1 verified and the text has not changed: E3, E2, the round-jet case and the bands. The wildcard sketch. Schlichting's jet edge ratios b/y_½ 2.531 and 2.770 against the published solutions. I compared the text only against what I read in the worktree.
+
+Files: /tmp/claude-0/s/755704392552/scratchpad/wt_d45/reports/turbmom_derivations.md (D45, line 3952 onward), /tmp/claude-0/s/755704392552/scratchpad/wt_d45/validation/turbmom_d45_class_bound.py and .log, /home/user/transition-research/reports/turbmom_ops/judge/D45_derivation.md.
+```
