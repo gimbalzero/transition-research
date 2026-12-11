@@ -243,10 +243,9 @@
       "p_basis": "one cpflow change on committed inputs; R99 ran one order only (judge limit)",
       "cost_hours": 1,
       "depends_on": [],
-      "status": "open",
+      "status": "done",
       "evidence": [
-        "reports/turbmom_results/R99.md",
-        "reports/turbmom_ops/judge/R99_audit.md"
+        "reports/turbmom_results/R103.md"
       ]
     },
     {

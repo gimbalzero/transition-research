@@ -96,3 +96,6 @@ Each lesson: evidence, then the change made. The parent updates this after every
 - (2026-12-11) Blame a cause only in the closure that has it. The first failure-cause table attributed Result 61's
   held-out misses to "one C for all free-shear layers" (#4), but R61 is a mixing-length rule with no C and no T.
   Before writing a cause, check that the assumption exists in that rule's equations.
+- (2026-12-11) Say in the reservation when a test is only a consistency check. R103's prediction was a frozen-k
+  linearisation of the same solver, and k was already known to be steady, so the outcome was nearly certain. Such a
+  run checks the bookkeeping; it does not discriminate. Spend sessions on tests whose rivals predict differently.

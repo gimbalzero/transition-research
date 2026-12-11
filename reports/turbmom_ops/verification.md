@@ -76,3 +76,4 @@ Replayed with `tools/verify_logs.py --jobs 3`.
 | Suite | `python -m pytest -q` | PASS (106 passed, 1 skipped) |
 | infra (planner + vault) | tests/test_planner.py, tests/test_vault.py; full pytest 196 passed, 1 skipped | PASS | 2026-12-11 | parent | fresh worktree at 4538f93, pinned env; no log, solver or default changed; planner.md --check current |
 | infra (CI redesign) | ci.yml, nightly.yml, tools/check_repo.py, tools/ci_plan.py, tests/test_ci_tools.py | PASS | 2026-12-11 | parent | first ci run on main at d3047fa green (gate, 2.6 min); the duplicate branch run skipped as designed; nightly not yet run |
+| 103 | turbmom_r103_couette_additivity, turbmom_r103_kfixed_estimate | PASS | 2026-12-11 | parent | fresh worktree at 46f0613, pinned env (python 3.13.18, numpy 2.5.5, scipy 1.18.1); judge audit re-ran both OK |

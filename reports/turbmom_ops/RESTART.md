@@ -62,7 +62,8 @@ geometries without retuning.
 - HUNT #1 follow-up 2: sigma_eff in the LM 100pi Couette core = 1.05 to 2.82 (y/h 0.5 to 0.95), matching Pirozzoli. The anomaly against assumption #1 stands (the earlier withdrawal was wrong).
 - Failure-cause table: `reports/turbmom_ops/blame.json` -> `blame.md` (`python tools/blame.py --write|--check|--open`; `tests/test_blame.py`). Each cause is measured, hypothesis or unknown, and a measured cause needs a committed log. `--open` lists the untested causes: the planner's input. The principle's Couette deficit is attributed by R73 (outer band eta >= 0.6: -3.3 to -3.8 points at Re_tau 509-1033). R102 was reserved for the same split and withdrawn at the gate as a duplicate.
 - Heartbeat: scheduled task every 2 h into the parent session (see orchestration.md#heartbeat).
-- In flight: planner + sealed vault child (research/turbmom-infra-planner) and 2-D RANS solver child (research/turbmom-infra-rans2d). Next free result number: 103 (102 withdrawn).
+- R103 (assumption test, PASS, audit UPHELD WITH LIMITS): in cpflow D7 the Couette cap and core-length contributions are not additive in the drag metric (I +0.88/+0.90); inside the frozen-k window; nearly guaranteed in advance, so not a test of k response. Benchmark v2: five separated rows frozen (bar unchanged). CI redesigned (reports/turbmom_ops/ci.md). Planner merged. Next free result number: 104.
+- In flight (older line): planner + sealed vault child (research/turbmom-infra-planner) and 2-D RANS solver child (research/turbmom-infra-rans2d). Next free result number: 103 (102 withdrawn).
 
 ## Latest (2026-12-11, R100 and the progress bar)
 - R100 (assumption test of ledger #2/#2b): R99's Couette core-length share is NOT CONFIRMED on tabulated
