@@ -69,6 +69,22 @@ def part_C():
               f" at eta = 1: R61 {nut1[~m][0]:.2e}, 2-D {nut2[~m][0]:.2e} (tau floor 1e-12 vs clip 0)")
 
 
+def part_C2():
+    print("C2. channel under the first-revision front (P0 = max total pressure on the ray, withdrawn): s_F = centre,")
+    print("    v_E = 0, so omega = 1 - eta and l = kappa D y min((1-eta)^p, 1-eta); C_f change against R61 (rans1d)")
+    base = unify.closure_parallel_r60({"q": 0.3524})
+
+    def lit(yp, eta, S, ctx):
+        tau = np.minimum(np.maximum(ctx["tau"], 1e-12), 1.0)
+        D = 1.0 - np.exp(-yp * np.sqrt(tau) / M.A)
+        l = M.KAPPA * D * yp * np.minimum(tau ** M.P, np.clip(1.0 - eta, 0.0, 1.0))
+        return l**2 * np.abs(S)
+    for Re in (550.0, 2000.0, 5200.0):
+        c0 = 2 / rans1d.solve(base, "channel", Re)["Ub"] ** 2
+        c1 = 2 / rans1d.solve(lit, "channel", Re)["Ub"] ** 2
+        print(f"   Re_tau {Re:6.0f}: C_f R61 {c0:.6f}, withdrawn ray-max front {c1:.6f} ({c1 / c0 - 1:+.4f})")
+
+
 def run_channel(ny, y1p):
     yf = R.two_sided(-1, 1, ny, y1p / RE)
     s = R.Solver(np.linspace(0, 0.4, 5), yf, nu=1 / RE, S=R.Side.uniform(4, R.WALL), N=R.Side.uniform(4, R.WALL),
@@ -194,5 +210,5 @@ def part_G():
 
 if __name__ == "__main__":
     print("D39: Result 61's rule in a general 2-D steady flow; consistency checks (no step solve)")
-    for fpart in (part_A, part_B, part_C, part_D, part_E, part_F, part_G):
+    for fpart in (part_A, part_B, part_C, part_C2, part_D, part_E, part_F, part_G):
         fpart()

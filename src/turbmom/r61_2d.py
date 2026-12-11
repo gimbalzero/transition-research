@@ -8,15 +8,17 @@ The pieces, all in the notation of D39 (nu = kinematic viscosity, lengths and st
       th          = clip(tau_F/tau_w, 0, 1)  ('clip', primary: R61's code)  or  min(|.|, 1) ('abs', labelled)
       D           = 1 - exp(-d sqrt(|tau_w(f)| th) / (nu A))       R61's damping in local forcing-set units
       l           = kappa D d min(th^p, omega)
-  front-owned point (owner = nearest point of the 99% front, d_v = distance to its virtual position):
+  front-owned point (owner = its nearest front point f_F, d_v = |x - f_F| + lambda_E(f_F); omega = d_w/(d_w + d_v)):
       l           = kappa D d_v min(tau_hat^p, omega),  tau_hat = |tau_M| / tau_o
   omega (ray-chord form) = d_opp / (d_o + d_opp), so that d_o omega is the harmonic length (R52's 1-D statement);
                         omega = 1 when the opposite side is a non-owning wall or nothing.
   nu_t = l^2 |S|, |S| = sqrt(2 S_ij S_ij)  (D39 choice C4; = |dU/dy| in every thin or parallel layer)
-  front (premise P5): first ray sample with |u| >= 0.99 U_I, U_I = sqrt(2 (P0 - p)), P0 = max total pressure on the ray
+  front (premise P5): first cell centre on a wall-face ray with |u| >= 0.99 U_I, U_I = sqrt(2 (P0 - p)),
+                        P0 = total pressure of the irrotational inflow stream (none: no front, omega = 1)
   lambda_E = beta v_E W / u_m at the front point (R52/R61; walls: lambda = 0)
 
-The rans2d closure R61Wall2D implements the wall-owned branch for flows with no front (parallel channel limit)
+The rans2d closure R61Wall2D implements the rule in a periodic channel, where there is no irrotational stream and so
+no front (D39 G2): the wall-owned branch with omega = 1
 on the S and N sides of a rans2d grid. It is the consistency check of D39's reduction, not the law-test closure.
 """
 from __future__ import annotations
