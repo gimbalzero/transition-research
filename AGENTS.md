@@ -37,7 +37,14 @@ when creating a skill. For workflow changes, review both parent adapters in the 
 | `turbmom-parent-orchestrate` | You are the parent: launching, monitoring, resuming and merging sessions |
 | `turbmom-troubleshooting` | Something failed. Known errors and fixes, read before debugging |
 
-## Judge
+## Discriminator and judge
+
+`.claude/agents/turbmom-discriminator.md` defines a rival-explanation designer with its own isolated context. Before a
+result is reserved, the parent asks it (DESIGN mode) for the rival explanations of the candidate claim and the
+smallest set of runs that separates them, with a prediction per rival; the parent freezes those runs into the
+reservation. In HUNT mode it searches committed data for anomalies against one standing assumption. Its reports are
+stored verbatim in `reports/turbmom_ops/discriminator/`. It never runs the decisive test and never judges.
+
 
 `.claude/agents/turbmom-judge.md` defines a neutral, adversarial judge that runs with its own isolated context. The
 parent calls it in GATE mode on every reservation before launching a session, and in AUDIT mode on every result

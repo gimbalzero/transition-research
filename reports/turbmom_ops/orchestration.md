@@ -120,6 +120,25 @@ the branch or hand back its changes through that runtime’s normal review flow.
    Capture recurring process issues in [lessons.md](lessons.md).
    Notify the owner only for a verified groundbreaking result, in two sentences.
 
+## Discriminator, then judge
+
+Sequence for every new test: **discriminator DESIGN → parent freezes → judge GATE → worker runs → judge AUDIT.**
+
+- **Design.** Give `turbmom-discriminator` the mode, commit, the candidate claim, the change, and what has already
+  been seen. It returns rival explanations (physics and artefacts), the smallest set of single-change runs that
+  separates them with a prediction and uncertainty per rival, the controls and the baseline, and a SEEN list.
+- **Freeze.** The parent writes the selected runs into the reservation: case, metric, baseline, the rival ×
+  run prediction table copied from the report, and the SEEN list as declared evidence. The verdict is stated per
+  rival (which rivals the outcome rules out), not only pass/fail.
+- **Then** gate, run and audit as below. The audit also scores the discriminator's predictions (inside or outside
+  their stated uncertainty); the parent keeps that score in `reports/turbmom_ops/discriminator/calibration.md`.
+- **Hunt.** Between results, run HUNT on one standing assumption at a time (the list is in
+  `reports/turbmom_ops/discriminator/assumptions.md`). An anomaly larger than its uncertainty becomes a derivation
+  entry before any new rule is proposed.
+- **Record.** Save each report unedited as `reports/turbmom_ops/discriminator/RNN_design.md` or
+  `hunt_<topic>.md`, with the parent's reply below it.
+- **Other runtimes.** A Codex parent runs the same charter (the body of the agent file) as a separate fresh agent.
+
 ## Judge
 
 The judge is the project subagent `turbmom-judge` (`.claude/agents/turbmom-judge.md`): fresh context, read-only by
