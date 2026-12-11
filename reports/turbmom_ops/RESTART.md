@@ -384,3 +384,13 @@ spread and the numerical error are stated separately. Negatives are scoped to th
 and re-run at F = 2: the active cap is about 1.0h in the channel (flat, two codes) and 0.72R in the pipe at Re_τ
 1000; mild APG 0.64δ, strong APG 0.15δ; the tested formula has no finite Couette solution. In flight: D37 (derive
 the outer cap; child session_017M8mhrjSYCYzNmBXbEXkfy, branch research/turbmom-d37). Next free result number: 100.
+
+**2026-12-11 03:45 UTC.** D37's first draft was judged UNSOUND (judge/D37_derivation.md). The CP3 case does not
+separate A9 from cpflow's existing cap 'W', from the U-max distance or from the gap width. A9 can be read two ways,
+and the calibration was undercounted. It is back with its author. Side result (the D37 author's assumption test of
+#2b on branch research/turbmom-d37, criterion fixed first): on the tabulated Hoyas–Oberlack Couette budgets at Re_τ
+1975, the 2b cap formula again has no finite L_c. But the active length exceeds 2.86y by only 1–8% at y/h 0.4–0.6,
+not the 15–27% of D36, which came from Pirozzoli's digitised ε. **Caveat for R98/R99:** their Λ_DNS core excess came
+from that digitised reconstruction, and the same source gave the unconfirmed HUNT #1 Couette anomaly. R99's
+"core excess ≈ 3.2 points" should be re-checked against tabulated ε before anything relies on it (different
+Re_τ: 509/989 against 1975).
