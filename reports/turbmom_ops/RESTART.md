@@ -63,6 +63,14 @@ geometries without retuning.
 | session_017M8mhtHmG9ACqrvhpR9Esv | research/turbmom-scorecard-sep | (launched 12:21 from fae08a2) reference models (SA, k-omega) on the separated rows in scorecard format: step level 2/3, hump, hill; the bar wires it in through extra_logs |
 | session_017M8mhtdTBqEdz6WcVQ77Z9 | research/turbmom-r61-walljet-grid | grid study merged and verified; follow-up running: validation/turbmom_r61_free_converged.py (11 free-shear rows at converged settings, scorecard format) for the bar's extra_logs |
 
+CI BLOCKED, 12:55 UTC (owner action needed): GitHub Actions refuses to start jobs ("recent account payments have
+failed or your spending limit needs to be increased"; Billing & plans). Last green run on main: fb0cfea (05:59). The
+run at 5805694 failed for solver-path numbers and a per-script timeout (fixed in 8e6df48, see ci.md), and e008014
+failed on a stale planner file (fixed in e9acc21); the fixes cannot be confirmed on the runner until billing is
+restored. Until then the parent runs the gate locally before each merge: check_repo, full pytest, and verify_logs
+on every log changed since fb0cfea, in a fresh worktree with the pinned packages. The parent container had numpy
+2.5.5 instead of the pinned 2.5.3 for today's verifications; reinstall the pin and re-run before trusting them.
+
 Parent, 10:50 UTC: the bar now reads Result 61 from its grid-checked per-row log (verified): 46% -> 44% (wall-jet y_m
 not grid-converged). Benchmark v3 then stops counting the KKH moving-wall rows (non-independent): 44% -> 45%,
 a counting fix recorded as its own history row.
