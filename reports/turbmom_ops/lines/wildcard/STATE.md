@@ -174,3 +174,19 @@ Caveats (each is a door the line must check before a derivation):
    here (C0 U_s y_half) is defined only in free layers. A foundation that carries F(e) to every row must supply a base
    defined everywhere without wall distance, and still owes the entry exam.
 4. The base shape (uniform N0) was the only one scanned in the second pass.
+
+**Audition 3, mixing layer (2026-12-11, screen-grade).** `sketches/a3_mix.py` (+ `.log`): spatial mixing layer in
+eta = y/x (dividing streamline at eta = 0, as `sigma.mixing_layer_kl`), e = 2|eta| exactly for U = U(y/x); base
+nu_t uniform, set per r to S = 0.085 at a = 0, then a switched on with the base fixed. S(a = 5)/S(0) = 0.84 (r = 0),
+0.96 (r = 0.6), 0.99 (r = 0.9); a = 8: 0.78, 0.93, 0.99. So F(e) does not push the mixing layers out of their band
+by itself (from mid-band all stay inside 0.06-0.11); whether they land in band depends on the base, whose mapping
+between jets and mixing layers this sketch does not fix (that is caveat 3 again). The e of the mixing layer depends
+on where the layer sits relative to the splitter (the thin-layer equations leave the lateral position open); the
+eta = 0 dividing-streamline convention was used. Wall jet: not tested (needs a base defined at the wall).
+
+**Where audition 3 stands.** The free-shear ingredient survives every sketch test it was given. Before a derivation:
+(i) the prior-art report (is a = 5 Bradshaw's published constant? has |S|/|Omega| been used this way?); (ii) a base
+defined on every row without wall distance; (iii) the axis. Candidate bases to examine on paper next: any rule
+whose nu_t is set by a flow-wide velocity difference and width would fall into D45's functional class with F(e)
+supplying the wake/jet separation; a wall-distance-free base for the wall rows is the line's real problem and is
+what the charter's "foundation" must be.
