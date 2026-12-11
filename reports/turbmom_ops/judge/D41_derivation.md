@@ -114,3 +114,5 @@ NOT CHECKED
 - pytest and `check_agent_setup.py`.
 
 Parent note: SOUND WITH LIMITS; required fixes sent to the D41 session. Two points the parent takes from the report for the next step: the a1 (stress/energy) ratio carries most of the APG shortening on the held-out DNS (finding 1), so the energy route is not closed; and the low-Re drift of all three scalings flattens above Re_tau about 1000 (finding 6), so a high-Re ZPG and APG data set is needed before any outer form is called broken on Reynolds-number grounds.
+
+Parent note, 07:25 UTC: the revision (cd8de6a) is limited to the judge's items; the parent checked them against the list and merged without a second full review.
