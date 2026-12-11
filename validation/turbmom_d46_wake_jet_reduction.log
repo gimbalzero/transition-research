@@ -1,0 +1,18 @@
+D46 check script
+E1 wake equation + jet equation (must be 0): 0
+E1 jet velocity after the map: w(t, y)  (stress maps to -T, the reflected stress)
+E2 dU/dt - d(tau)/dy with tau = -U_s b'(t) xi f (must be 0): 0
+E2 hence |u'v'|/U_s^2 = S_T xi f, S_T = (1/U_s) db/dt
+E3 spatial wake: (U_inf - w) dw/dx + V dw/dy = d tau/dy; with t = x/U_inf the leading order is E2's equation;
+   remainder relative to the leading term is O(w/U_inf) = O(epsilon) (u dw/dx and V dw/dy both carry one factor w).
+   So S = (U_inf/U_s) db/dx -> S_T of the same closure as epsilon -> 0, provided the closure, written for the
+   spatial flow, maps to its temporal form under x = U_inf t at leading order (assumption A1 of D46).
+E4 max |lhs - d tau/dy| / max|lhs| = 1.04e-08 (finite differences)
+
+E5 numbers
+   wake/plane-jet band lower edge 0.55; required S_T/S_spatial >= 0.55 (row), and both rates in band
+   R79 temporal jets: S_T 0.0715 (vRH 2014), 0.0711 (Cimarelli 2021) [validation/turbmom_r79_temporal_jet.log];
+   against the plane-jet band 0.100-0.110: S_T/S_spatial = 0.65-0.71
+   uniform nu_t = c U_s y_1/2, closed forms: S_jet = 3.1073 c, S_temporal = S_wake = 1.3863 c, ratio 0.4461
+   shooting: S_jet = 3.1073 c, S_temporal = 1.3863 c, ratio 0.4461
+   same stress profile, Gaussian shape (least-squares of the two identities): S_T/S_jet = <fF/2>/<xi f> = 0.3927

@@ -3948,3 +3948,78 @@ Ledger rows 55–58 added. #55 broken (T1, every grid). #57 broken for the four 
 G4 and G5 on Y_W only. #58 strained (post hoc correlation), not shown to be the cause and not tested as a law. Recommendation, not a result (it rests on the
 unproven post hoc correlation of the term table): a next derivation could start from where ν_t sits inside the layer at
 fixed rate (the shape term), rather than from the front offset or β.
+
+## D46 (2026-12-11). The wake/plane-jet row as a temporal/spatial jet ratio: what any closure on the mean field must do to pass it. Status: OPEN (draft by the `nonlocal` line lead, branch `line/nonlocal`; for judge DERIVATION). An exact reduction, not an impossibility result; item (iii) is stated open. Companion: D45 (wildcard line), a bound for local closures scaled on U_s and y_1/2.
+
+**1. Question and literature.** The benchmark's ratio row asks wake/plane jet = S_wake/S_jet in 0.55-1.05, with
+S_jet = dy_1/2/dx and S_wake = (U_∞/U_s) dy_1/2/dx (`src/turbmom/scorecard.py`, `sigma.similarity`). Question: what
+does the row demand of a closure, using exact steps only? Literature: the far plane wake and the temporal wake are
+treated as equivalent in the small-deficit limit in every DNS of the temporal wake (Moser, Rogers & Ewing 1998;
+`data/plane_wake_moser1998`); the temporal plane jet DNS are van Reeuwijk & Holzner (2014) and Cimarelli et al. (2021)
+(`data/plane_jet_temporal`, Result 79). Pope (2000) tabulates the uniform-ν_t similarity solutions used in E5. The
+equivalence of the temporal jet and the temporal wake under a Galilean shift is elementary; I found no paper that
+uses it to restate the jet/wake ratio row (prior-art check on spatial vs temporal jets requested, pending).
+
+**2. Governing equations.** Incompressible Reynolds-averaged momentum, thin-layer (boundary-layer) form, constant
+density, no pressure gradient, high Reynolds number (viscous stress neglected in the similarity region).
+Temporal flows: homogeneous in x, ∂U/∂t = ∂τ/∂y with τ = −u′v′, V = 0. Spatial flows: U∂U/∂x + V∂U/∂y = ∂τ/∂y,
+∂U/∂x + ∂V/∂y = 0. Symmetries: Galilean invariance of the Navier-Stokes equations, and reflection x → −x (u → −u,
+u′v′ → −u′v′).
+
+**3. Exact consequences** (each checked in `validation/turbmom_d46_wake_jet_reduction.py`, `.log`).
+- E1. A temporal plane wake U = U_∞ − w(t, y) maps to a temporal plane jet of excess velocity w(t, y) in fluid at
+  rest, under the frame change U → U − U_∞ followed by x → −x. This holds for the instantaneous Navier-Stokes
+  equations and so for every statistic, at any deficit (no small-deficit assumption). Hence any closure that is a
+  functional of the mean field and its history in time, and is itself Galilean invariant and reflection-symmetric
+  (R1, R2), gives the same evolution for the two: they are one problem.
+- E2. Temporal plane jet in self-similar form, U = U_s(t) f(y/b), with ∫U dy conserved (U_s b = const):
+  |u′v′|/U_s² = S_T ξ f, S_T = (1/U_s) db/dt, b = y_1/2. (sympy, residual 0.)
+- E3. Spatial plane wake: with t = x/U_∞ the momentum equation reduces to E2's at leading order; the remainder is
+  O(U_s/U_∞) (both U∂w/∂x − U_∞∂w/∂x and V∂w/∂y carry one factor of w). In that limit the band's
+  S_wake = (U_∞/U_s) dy_1/2/dx = (1/U_s) dy_1/2/dt = S_T, the same definition as E2.
+- E4. Spatial plane jet: |u′v′|/U_s² = (S/2) f F, F = ∫₀^ξ f (finite-difference residual 1e-8 on a Gaussian).
+- Consequence (i) + (ii). For a closure obeying A1 below, S_wake(closure) = S_T(closure) in the far-wake limit, and the
+  ratio row is equivalent to S_T/S_spatial ≥ 0.55 (and ≤ 1.05) for that closure, with both S in their own bands.
+
+**4. Closure assumptions.**
+| | Statement | Why | Where it should fail |
+|---|---|---|---|
+| A1 | The closure, written for the spatial far wake, maps to its temporal form under x = U_∞ t at leading order in U_s/U_∞ (it sees x only through advection by U_∞, plus O(U_s/U_∞) terms) | true of every eddy-viscosity, transport-equation and stress-transport model written in Galilean-invariant form; the turbulence of a far wake is advected at U_∞ to that order | a closure that uses U itself (not Galilean invariant), a fixed streamwise length, or the distance from a virtual origin |
+| A2 | Data mapping: the temporal-jet DNS in self-similar state are representative of the temporal flow class at high Re | needed only to state the ratio the data imply | low Re_λ (50-100 in R79); initial conditions (the MRE forced and unforced wakes differ by 1.7× in S) |
+A1 is a property of a closure, not of the turbulence, and is checkable for each candidate. Nothing is calibrated.
+
+**5. Derived results** (E5 of the check log). Numbers only; no constants calibrated.
+- Required by the row: S_T/S_spatial ≥ 0.55. Data (A2): R79's temporal jets S_T = 0.0715 and 0.0711 against the
+  plane-jet band 0.100-0.110 give 0.65-0.71, and they lie inside the plane-wake band 0.060-0.105, as E1+E3 require.
+- Uniform ν_t = c U_s y_1/2: S_jet = 4 artanh²(1/√2) c = 3.107 c, S_T = 2 ln2 c = 1.386 c, ratio 0.446 (closed forms
+  and shooting agree; D45's value).
+- Same stress profile shape assigned to both (Gaussian f): S_T/S_jet = ⟨fF/2⟩/⟨ξf⟩ = 0.393.
+- Reading: a closure passes the row only if it gives the temporal jet about 1.2-1.8 times the eddy viscosity per
+  U_s y_1/2 that the uniform-ν_t or fixed-shape readings would, relative to the spatial jet, on nearly the same
+  profile.
+
+**6. Prediction (blind, falsifiable; data only).** Any self-similar temporal plane jet or temporal plane wake not yet
+in this repository (candidates: da Silva & Pereira 2008, temporal plane jet DNS, whose S has not been read here; the
+temporal jets of Watanabe et al.) has S_T inside the spatial far-wake band, 0.060-0.105.
+- Prediction uncertainty: the band itself (initial-condition spread of the wake class; E1 makes the two classes
+  one).
+- Measurement spread: the S definition (momentum-balance fit against db/dt; R79 found 3% between them), ±5%.
+- Numerical error: none (no solver).
+Falsified if a self-similar temporal plane jet or wake has S_T outside 0.060-0.105 by more than 5%: then the
+spatial wake band does not cover the temporal class, which breaks E3's use under A2 (or shows the band is too
+narrow).
+
+**7. SEEN.** R79 (both temporal jets, both MRE wakes and their S); the plane-jet and plane-wake bands and Result 55;
+D45's closed forms (relayed by the coordinator, reproduced here independently); line `nonlocal` sketches S1-S5
+(screen-grade, not used as evidence). Not seen: any S from da Silva & Pereira (2008) or Watanabe et al.
+
+**8. Unresolved.** (iii) Whether any closure on the cross-stream mean profile (local or non-local in y, with A1)
+can reach S_T/S_spatial ≥ 0.55. The symmetry does not settle it: a non-local closure can in principle distinguish
+the slightly different spatial and temporal similarity shapes. D45 bounds the local class scaled on U_s and y_1/2
+below 1/2. A bound for non-local operators would settle (iii). What carries the difference physically (axial strain
+∂U/∂x, non-uniform advection, entrainment inflow, Reynolds number of the DNS) is not addressed.
+
+**9. Check script.** `validation/turbmom_d46_wake_jet_reduction.py`, `.log` (sympy E1, E2; E4 by finite
+differences; E5 closed forms and shooting). No solver is run.
+
+**10. After the test.** (empty)
