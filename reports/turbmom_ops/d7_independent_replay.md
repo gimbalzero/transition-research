@@ -54,3 +54,25 @@ DNS manifest and bulk integration in `turbmom.data`, and the
 published [D7](../../validation/turbmom_d7_same_width.log) and
 [R94](../../validation/turbmom_r94_ducts.log) reference logs. The
 reference values are comparison targets for reproduction.
+
+## Replay result
+
+The independent [solver](../../validation/turbmom_d7_independent.py)
+reproduced all 11 R94 to-wall bulk-velocity errors within 0.039 percentage
+points and all nine published historical D7 errors within 0.027 points.
+It used the committed [channel](../../data/channel_dns) and
+[pipe](../../data/pipe_dns) DNS profiles through `turbmom.data`. No constants
+or wall conditions were adjusted after the comparison.
+
+The largest 800-to-1600-cell change for the to-wall reading was 0.0224
+points, just over the frozen 0.02-point grid criterion. The replay retained
+both grids and added 3200 cells. The 1600-to-3200 changes were at most
+0.0056 points for the to-wall reading and 0.0005 for the historical patch.
+The [committed log](../../validation/turbmom_d7_independent.log) shows every
+case on all three grids, including the two lowest-Reynolds-number cases
+with no published historical reference.
+
+The R94 to-wall calculation was within 0.9% of DNS bulk velocity in ten
+cases. Its error was −4.49% at channel Reτ = 180, which also agrees with
+the published R94 error. These results confirm the reproducibility of the
+written closure and its two wall treatments on these duct cases.
