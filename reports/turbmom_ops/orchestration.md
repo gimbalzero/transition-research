@@ -120,7 +120,16 @@ the branch or hand back its changes through that runtime’s normal review flow.
    (a new unified rule, or a new flow family) enters the bar only by adding it to
    [progress_benchmark.json](progress_benchmark.json); a new family or changed row set is a new benchmark version.
    `tests/test_progress.py` fails if the README block is stale.
-3. After every three merges, also re-run the unified scorecard verifier.
+3. **Update the plan.** After each merge, update [planner_items.json](planner_items.json): set the merged item's
+   status, add its evidence, revise p_success and cost_hours where the result taught something, and add the new items
+   it opened. Then run `python tools/planner.py --write`. `tests/test_planner.py` fails if
+   [planner.md](planner.md) is stale or an item is invalid. Launch from the top of the planner's queue unless the owner
+   directs otherwise, and say in the launch note when you skip an item and why. The ranking is expected bar points per
+   hour from hand estimates. It prompts judgement and does not replace it.
+4. **Held-out vault.** Blind targets for a frozen rule live in the sealed vault ([vault/README.md](vault/README.md),
+   `tools/vault.py`). Only the parent seals or reveals. It reveals only after the rule's reservation is committed. A
+   revealed vault is never used as blind again.
+5. After every three merges, also re-run the unified scorecard verifier.
    Capture recurring process issues in [lessons.md](lessons.md).
    Notify the owner only for a verified groundbreaking result, in two sentences.
 

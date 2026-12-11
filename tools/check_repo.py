@@ -10,7 +10,7 @@ Checks (each prints its own failures):
   model-ids  no model identifier appears in tracked text files
   emails     no personal e-mail address appears in tracked text files
   ledger     every log named in reports/turbmom_ops/verification.md exists
-  derived    generated files are current: README progress block, blame.md, Codex agent TOMLs
+  derived    generated files are current: README progress block, blame.md, planner.md, Codex agent TOMLs
 """
 import re
 import subprocess
@@ -122,6 +122,7 @@ def check_derived():
     bad = []
     for cmd, what in ((["tools/progress.py", "--check"], "README progress block"),
                       (["tools/blame.py", "--check"], "blame.md"),
+                      (["tools/planner.py", "--check"], "planner.md"),
                       (["tools/check_agent_setup.py"], "agent setup")):
         if (ROOT / cmd[0]).exists():
             r = subprocess.run([sys.executable, *cmd], cwd=ROOT, capture_output=True, text=True)
