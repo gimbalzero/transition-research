@@ -1,0 +1,11 @@
+TMR backward step, SA: default direct solver (published recipe, CFL 50) vs rans2d_fast (eta 1e-2) and
+the momentum pseudo-time CFL 200; values, and relative differences from the level's default CFL-50 run
+level   solver  CFL iters      x_r/H    C_f(-4)    min C_f    U_c(-4)    d x_r/H  d C_f(-4)  d min C_f  d U_c(-4)
+    4  default   50   442    6.30433  0.0034634 -0.0017943   1.058898   +0.0e+00   +0.0e+00   +0.0e+00   +0.0e+00
+    4  default  200   253    6.30433  0.0034634 -0.0017943   1.058898   -1.5e-09   +9.3e-10   +6.0e-09   -8.7e-12
+    4     fast   50   396    6.30433  0.0034634 -0.0017943   1.058898   +4.1e-09   +2.3e-09   -2.9e-09   +8.6e-13
+    4     fast  200   280    6.30433  0.0034634 -0.0017943   1.058898   -1.6e-09   +1.2e-09   +3.2e-09   +3.3e-12
+    3  default   50  1199    6.19290  0.0033359 -0.0018337   1.056116  (from the reference log)
+    3     fast   50  1288    6.19290  0.0033359 -0.0018337   1.056116   -1.3e-07   -3.7e-06   +1.0e-05   -2.5e-07
+    3     fast  200   366    6.19290  0.0033359 -0.0018337   1.056116   -1.2e-07   -3.7e-06   +1.0e-05   -2.5e-07
+largest relative difference 1.0e-05: all runs agree to 4 significant digits
