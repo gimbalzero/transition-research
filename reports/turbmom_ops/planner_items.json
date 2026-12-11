@@ -439,7 +439,7 @@
       "p_basis": "tool and rules exist; needs targets not yet read by any session",
       "cost_hours": 1,
       "depends_on": [],
-      "status": "open",
+      "status": "done",
       "evidence": [
         "reports/turbmom_ops/vault/README.md"
       ]
