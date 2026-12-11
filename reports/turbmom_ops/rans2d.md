@@ -4,6 +4,21 @@ Status: infrastructure for the "Separated flows" family of the progress bar. No 
 about any rule. Branch `research/turbmom-infra-rans2d`. All numbers below are PROVISIONAL until verification.md
 records PASS.
 
+## Summary
+
+- Steps 1 and 2 of the brief are verified; step 3 is done for the flat plate (3 TMR grids) and partly for the
+  backward step (2 coarse TMR levels).
+- Laminar: Poiseuille is second order. Gartling's Re 800 step: x_r = 12.16 h against 12.20 h (-0.3%).
+  Note the brief's "~6.0 h" is 6.1 H (channel heights) = 12.2 h (step heights).
+- Channel at Re_tau 550: SA matches sa.py to +0.11% in C_f. k-omega 2006 matches komega.py on identical
+  wall-normal points to within 0.3%, but sits -0.8% from komega.py's default grid. That gap is the grid
+  sensitivity of Wilcox's first-point omega condition, which the 1-D code shares; it is not a 2-D error.
+- TMR flat plate with SA on the TMR grids: C_f(0.97) = 0.002723 (-0.2% vs FUN3D incompressible),
+  C_D = 0.002855 (-0.2% vs CFL3D compressible), grid change 0.15% / 0.7%.
+- TMR backward step with SA: x_r/H = 6.19 on TMR level 3 (+2.1% vs CFL3D's 6.07, 1.8% from level 4).
+  Finer levels need an iterative linear solver (level 2: about 3 h on one core).
+- Curved-wall separated flows (hump, hill, airfoil, cylinder) need a body-fitted extension (see the last section).
+
 ## Design
 
 | Item | Choice |
@@ -42,7 +57,11 @@ Every row: two (or three) grids; "change" is the change between the two finest g
 | 3b | TMR backward step, SA | reattachment x_r/H | 6.066 (CFL3D C_f file, second-finest grid; TMR page: "near 6.1") | 6.304 (TMR level 4) | 6.193 (TMR level 3) | +2.1% | -1.8% | PASS at 2% between grids; 2.1% above CFL3D |
 | 3b | same | upstream C_f(x/H = -4) / U_c^2 | 0.002978 (CFL3D) | 0.003089 | 0.002991 | +0.4% | -3.2% | grid change > 2% |
 
-The level-2 step (one level below TMR's reference grid) is recorded in the addendum when it finishes.
+Not run: the step on TMR level 2 (424x224 cells after trimming, one level below TMR's reference grid). One
+outer iteration takes 5.3 s there, so the 1200-2400 iterations seen on level 3 mean 2-3.5 h on one core; it was
+started and stopped after 32 min to stay within the session budget. Command:
+`python validation/turbmom_rans2d_backstep.py 3 2`. Until it runs, x_r is grid-checked at levels 4/3 only
+(1.8% change), and the upstream C_f is not grid-converged at 2% (3.2% change).
 
 Reading the k-omega row: Wilcox's smooth-wall condition omega = 6 nu/(beta y1^2) at the first point makes the
 discrete solution depend on the first point's height in both codes. komega.py moves -4.7% / -2.2% / -1.2% when it
@@ -68,7 +87,7 @@ U_c = 1.056 at x/H = -4, and C_f is compared after referring it to that velocity
 | turbmom_rans2d_flatplate.py | TMR 69x49 (274 it), 137x97 (444 it) | 16 s + 213 s |
 | turbmom_rans2d_flatplate_273.py | TMR 273x193 (787 it, about 5.4 s per iteration) | 71 min (too long for routine verification; run alone) |
 | turbmom_rans2d_backstep.py | TMR levels 4 (442 it), 3 (1199 it) | 40 s + 797 s |
-| turbmom_rans2d_backstep_l2.py | TMR level 2 | see addendum |
+| (not run) | TMR step level 2 | estimated 2-3.5 h (5.3 s per iteration) |
 | tests/test_rans2d.py | 4 tests | 22 s |
 
 ## Limitations
@@ -113,7 +132,10 @@ U_c = 1.056 at x/H = -4, and C_f is compared after referring it to that velocity
 ## Data and scripts
 
 - `validation/turbmom_rans2d_laminar.py` / `.log`, `validation/turbmom_rans2d_channel.py` / `.log`,
-  `validation/turbmom_rans2d_flatplate.py` / `.log`, `validation/turbmom_rans2d_backstep.py` / `.log`.
+  `validation/turbmom_rans2d_flatplate.py` / `.log` (69x49, 137x97), `validation/turbmom_rans2d_flatplate_273.py` /
+  `.log` (273x193, 71 min), `validation/turbmom_rans2d_backstep.py` / `.log` (TMR levels 4, 3).
+- `tools/verify_logs.py` replay on 2026-12-11: OK for laminar, channel, flatplate and backstep (the 273x193 log
+  was not replayed: 71 min).
 - `tests/test_rans2d.py` (about 22 s): Poiseuille order and force balance, inlet/outlet mass balance, SA channel
   vs sa.py, TMR flat plate on the 69x49 grid vs FUN3D-incompressible on the same grid.
 - `data/tmr_flatplate/`, `data/tmr_backstep/`, `data/gartling_bfs/`: references with READMEs and citations.
