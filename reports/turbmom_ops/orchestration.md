@@ -117,9 +117,47 @@ the branch or hand back its changes through that runtime’s normal review flow.
    Capture recurring process issues in [lessons.md](lessons.md).
    Notify the owner only for a verified groundbreaking result, in two sentences.
 
+## Paper first (the research loop)
+
+Every proposed law starts as a pen-and-paper derivation from the governing equations. Simulations and data test
+a prediction the derivation produced. They do not shape the law.
+
+```
+ derive ─▶ judge DERIVATION ─▶ discriminator DESIGN ─▶ freeze prediction ─▶ judge GATE ─▶ run ─▶ judge AUDIT
+   ▲                                                                                              │
+   └──────────── attribution: which assumption broke? (assumption test, ledger update) ◀──────────┘
+```
+
+1. **Derive.** Write the entry with `reports/turbmom_ops/derivation_template.md`. It separates exact consequences,
+   closure assumptions (each with physics and expected failure) and calibrated constants, derives scalings,
+   coefficients and limits, and ends with one falsifiable prediction whose uncertainty is carried through from the
+   assumptions. A check script verifies the algebra and limits. Time box: one session. If no falsifiable number
+   comes out, the entry is OPEN with the reason, and nothing is run.
+2. **Judge DERIVATION.** `turbmom-judge` checks that every step follows, every assumption is stated, every
+   constant's origin is honest, the check script reproduces, and the prediction is blind (SEEN list). Proceed only
+   on `SOUND` or `SOUND WITH LIMITS`.
+3. **Discriminator DESIGN.** It takes the derivation's assumptions as the rivals' starting point, and picks the
+   case and runs where a broken assumption would show. Runs are written as formulas, not words.
+4. **Freeze, gate, run, audit**, as below. The frozen prediction is the derivation's number and uncertainty, not a
+   discriminator estimate from data.
+5. **Attribution.** After a failure, the parent names the assumption that broke, using an assumption test
+   (below). It records the break in the assumption ledger and returns to step 1. A law is never rescued by adding a
+   constant without a new derivation.
+
+**Two kinds of run, never mixed:**
+- **Law test.** A law with a judged derivation, a prediction frozen from that derivation, and a case that could
+  falsify it. Only law tests can count as evidence for a law.
+- **Assumption test** (diagnostic: oracles, data reductions, budgets). It names one ledger assumption and the
+  derivation it serves, and reports whether that assumption holds where tested. It never counts as evidence for a
+  law. Results 98 and 99 are of this kind.
+
+**Assumption ledger.** `reports/turbmom_ops/discriminator/assumptions.md` holds the current state of the theory.
+Each assumption records where it holds and where it breaks, with the evidence. HUNT mode, assumption tests and
+failed law tests update it.
+
 ## Discriminator, then judge
 
-Sequence for every new test: **discriminator DESIGN → parent freezes → judge GATE → worker runs → judge AUDIT.**
+Sequence for every new test: **(derivation → judge DERIVATION →) discriminator DESIGN → parent freezes → judge GATE → worker runs → judge AUDIT → attribution.** The bracketed steps are required for a law test; an assumption test starts at DESIGN and names its ledger assumption.
 
 - **Design.** Give `turbmom-discriminator` the mode, commit, the candidate claim, the change, and what has already
   been seen. It returns rival explanations (physics and artefacts), the smallest set of single-change runs that

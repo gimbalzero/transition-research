@@ -10,6 +10,13 @@ Run `date -u` at every phase boundary and keep the times for the run report.
    `reports/turbmom_ops/orchestration.md`. Confirm your reservation and assigned base. Read AGENTS.md, `reports/turbmom_session_brief.md`,
    `reports/turbmom_ops/lessons.md`, the result files your task names, and only the code they cite. Load
    `turbmom-env-setup`.
+0b. **Paper first.** Find out what kind of run this is (see `orchestration.md#paper-first-the-research-loop`):
+   - A **law test** must cite a derivation entry (DNN) that the judge rated SOUND. The frozen prediction is that
+     entry's number and uncertainty. Do not re-tune it.
+   - An **assumption test** names its ledger assumption. Report whether that assumption holds where tested, and do
+     not claim anything about a law.
+
+   On a failure, end the write-up with "Assumption that broke:" and the evidence. Never end with a new constant.
 1. **Screen first** (`turbmom-quick-screen`) if the rule is new. A rule that fails a data-only or fast-mode screen
    can be reported in an hour instead of four.
 2. **Rule commit (before any held-out solve).** In RNN.md write:

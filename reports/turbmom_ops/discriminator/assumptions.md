@@ -1,12 +1,18 @@
-# Standing assumptions of the current rule, for HUNT mode (one at a time)
+# Assumption ledger (the current state of the theory)
 
-1. Turbulent energy is carried by gradient diffusion, ν_t/σ_k ∂k/∂y, σ_k = 1 (Result 98 suggests a missing import
-   into the Couette core).
-2. The dissipation length has a wall branch 2.86 y (D7) up to its outer cap.
-3. The transport length is half the dissipation length near walls (D7), with share Φ = ½/(1 + 0.175 Λ/y) (K2).
-4. One coefficient C for all free-shear layers (D30 found ν_t/(√k T) 0.06 in mixing layers, 0.10–0.13 in wakes and
-   plane jets).
-5. The outer length is the stress-weighted width T (with G for round flows) in free shear.
-6. Dissipation is ε = C_D k^1.5/Λ with one C_D in every flow.
-7. Near-wall damping by y* = y √|τ|/ν (R87).
-8. Local production enters the k equation as ν_t (dU/dy)²; normal-stress production only through c_n in still-air jets.
+Every closure assumption of the current k–L (D7) rule and its free-shear extensions. Each one is a hypothesis the
+equations do not supply. Update the Status and Evidence columns after every HUNT, assumption test or failed law
+test. A derivation (paper first) cites the assumptions it uses by number. A new assumption is added here before it
+is used.
+
+| # | Assumption | Physics behind it | Holds (evidence) | Breaks or strained (evidence) | Status |
+|---|---|---|---|---|---|
+| 1 | Turbulent energy is carried by gradient diffusion ν_t/σ_k ∂k/∂y, σ_k = 1 | eddies mix k down its gradient like momentum | wall flows' drag (scorecard) | DNS active energy rises into the Couette core while model k stays flat (D35, R98); a core ν_t multiplier moves Couette by only 0.6 point (R99 R4, reading A) | untested decisively |
+| 2 | The dissipation length has a wall branch 2.86y (D7) | log layer: k⁺ = 4.17, ε = u_τ³/κy | DNS to y/h ≈ 0.4 in channel, pipe, BL, Couette (D33–D36) | Couette core: active length 15–27% above 2.86y beyond y/h 0.4 (D36, R99) | holds near walls |
+| 2b | The dissipation length has an outer cap (1/Λ² = 1/(2.86y)² + 1/L_c²) | eddies cannot exceed the layer | BL: L_c 0.55–0.57δ, Re-independent (D33) | channel and pipe L_c rises with Re (D34); Couette has no cap; removing it recovers 8.3–8.9 drag points (R99 R1) | **broken in Couette**; not universal |
+| 3 | Transport length = ½ dissipation length near walls; share Φ = ½/(1+0.175Λ/y) (K2) | D7 split; 0.175 calibrated (R97) | jets (R97) | wake and mixing layer regress (R97 audit) | strained; 0.175 calibrated |
+| 4 | One coefficient C for all free-shear layers | one eddy structure | — | ν_t/(√k T): mixing layer 0.06, wakes and plane jets 0.10–0.13 (D30) | strained |
+| 5 | Outer length = stress-weighted width T (G for round flows) | the layer's own scale | — | Λ/T ranges 0.61–1.34 across free layers (D30) | strained |
+| 6 | ε = C_D k^1.5/Λ with one C_D in every flow | energy cascade at the large-eddy rate | wall log layer | — | untested off-wall |
+| 7 | Near-wall damping by y* = y√\|τ\|/ν (R87) | viscous blocking scales with the local stress | wall flows | — | holds where tested |
+| 8 | Production = ν_t (dU/dy)²; normal-stress production only through c_n in still-air jets | shear-dominated layers | — | — | untested |

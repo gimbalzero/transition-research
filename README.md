@@ -63,7 +63,7 @@ the near-wall length, and the core energy.
 
 ## How the research is run
 
-Each result goes through the same pipeline. A claim is attacked by a *discriminator* before the test is frozen,
+**Paper first.** Every proposed law starts as a pen-and-paper derivation from the governing equations, which separates what follows exactly, what is assumed (and why), and what is calibrated. It ends in one frozen prediction for a case that could prove it wrong. Then the test is designed by a *discriminator*,
 checked by a *judge* before anyone runs it, run by an isolated worker, and audited by the judge again afterwards.
 Nothing counts as established until an independent replay in a fresh checkout reproduces every log.
 
@@ -75,31 +75,45 @@ flowchart TB
     classDef gate fill:#FEF2F2,stroke:#DC2626,color:#450A0A,stroke-width:1.5px
     classDef done fill:#F0F9FF,stroke:#0284C7,color:#082F49,stroke-width:1.5px
 
-    subgraph PRE["① Before anything runs"]
+    subgraph PAPER["① Paper first"]
       direction LR
-      A(["💡 Candidate claim<br/>derivation first"]):::idea
-      B["🧭 Discriminator<br/>rivals + separating runs"]:::agent
-      C["🧊 Parent freezes<br/>RNN.md + one criterion"]:::idea
-      D{"⚖️ Judge GATE<br/>frozen & testable?"}:::gate
-      A --> B --> C --> D
-      D -- "not testable" --> C
+      P1["📝 Derivation<br/>exact · assumed · calibrated"]:::idea
+      P2["🧮 Check script<br/>algebra + limits"]:::work
+      P3{"⚖️ Judge DERIVATION<br/>sound & blind?"}:::gate
+      P4["🎯 Frozen prediction<br/>number ± uncertainty"]:::idea
+      P1 --> P2 --> P3 --> P4
+      P3 -- "unsound" --> P1
     end
 
-    subgraph POST["② Run, attack, replay"]
+    subgraph DESIGN["② Design the test that could break it"]
       direction LR
-      E["🔬 Research session<br/>own branch & container"]:::work
-      F{"⚖️ Judge AUDIT<br/>overclaimed?"}:::gate
-      G["🔁 Verifier<br/>fresh-worktree replay"]:::work
-      H(["✅ main · PASS<br/>→ next claim"]):::done
-      E --> F
-      F -- "upheld" --> G --> H
-      F -. "claims withdrawn" .-> E
+      D1["🧭 Discriminator<br/>broken assumptions = rivals"]:::agent
+      D2["🧊 Reservation RNN.md"]:::idea
+      D3{"⚖️ Judge GATE"}:::gate
+      D1 --> D2 --> D3
+      D3 -- "not testable" --> D2
     end
 
-    PRE == "frozen: launch at the pinned SHA" ==> POST
-    style PRE fill:#FAFAFB,stroke:#CBD5E1
-    style POST fill:#FAFAFB,stroke:#CBD5E1
+    subgraph RUN["③ Run, attack, replay"]
+      direction LR
+      E["🔬 Worker session<br/>DNS / experiment comparison"]:::work
+      F{"⚖️ Judge AUDIT"}:::gate
+      G["🔁 Fresh replay"]:::work
+      H(["✅ survived · main"]):::done
+      X["🔎 Which assumption broke?<br/>assumption ledger"]:::agent
+      E --> F -- "upheld" --> G --> H
+      F -- "prediction failed" --> X
+    end
+
+    PAPER ==> DESIGN ==> RUN
+    style PAPER fill:#FAFAFB,stroke:#CBD5E1
+    style DESIGN fill:#FAFAFB,stroke:#CBD5E1
+    style RUN fill:#FAFAFB,stroke:#CBD5E1
 ```
+
+A failed prediction goes back to step ① with the broken assumption named. It is never patched with a new constant.
+Diagnostics (oracle runs, DNS budget reductions) are **assumption tests**: they find which assumption broke, and
+never count as evidence for a law.
 
 ### One result, end to end
 
@@ -113,7 +127,10 @@ sequenceDiagram
     participant V as 🔁 Verifier
     participant M as 🌳 main
 
-    P->>X: claim + commit + what was already seen
+    P->>P: derivation DNN (exact · assumed · calibrated) + check script
+    P->>J: DERIVATION DNN
+    J-->>P: SOUND + frozen prediction may stand
+    P->>X: derivation + its assumptions + what was already seen
     X-->>P: rivals A–S, runs R1–R4, prediction per rival
     P->>M: commit RNN.md reservation (frozen)
     P->>J: GATE RNN.md
@@ -127,6 +144,7 @@ sequenceDiagram
     P->>V: replay every log in a fresh worktree
     V-->>P: OK
     P->>M: merge + verification PASS + calibrate discriminator
+    Note over P,M: failed prediction → name the broken assumption → ledger → new derivation
 ```
 
 ### Rules that hold every session

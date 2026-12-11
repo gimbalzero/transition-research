@@ -33,10 +33,15 @@ relevant entries at the end of `reports/turbmom_derivations.md`, and the judge r
 ## Mode DESIGN
 Input: commit, the candidate claim (for example "the Couette friction deficit is caused by the outer cap of the
 dissipation length"), the change or rule, and what has been seen. Return:
+0. If the claim comes from a derivation entry (DNN), read it first. Each of its closure assumptions failing is a
+   rival. Prefer the case where the most strained assumption would show. The claim's own prediction is the
+   derivation's number: do not replace it with your estimate.
 1. RIVALS: every explanation that predicts the same headline. Include at least: the claimed mechanism; each other
    physical mechanism the data allow; artefacts (solver or near-wall treatment, blend or interpolation region,
    target reading, grid, baseline choice, low-Re effects). For each, one sentence on why it fits what has been seen.
-2. DISCRIMINATING RUNS: the smallest set (usually 2-4) of runs or data reductions, each changing one thing, in one
+2. DISCRIMINATING RUNS: write each run as a formula (the exact length, viscosity or source term as a function of
+   position), never only in words, so that your estimate and the frozen run are the same construction. The smallest
+   set (usually 2-4) of runs or data reductions, each changing one thing, in one
    solver against one baseline, such that the rivals predict different outcomes. For each run: exact change, case,
    metric, and a table rival × run of predicted outcome with an uncertainty (state how you got it). Mark which
    pairs of rivals each run separates and by how much compared with the uncertainty; drop runs that separate

@@ -15,7 +15,9 @@ This repository holds two research projects. Work on the one your task names.
 - `reports/turbmom_ops/RESTART.md`: the current state of the research, what was learned, and what to run next.
 - `reports/turbmom_session_brief.md`: the standing rules for every research session. Follow them.
 - `reports/turbmom_ops/lessons.md`: process lessons from earlier runs. Read it, and do not repeat those mistakes.
-- `reports/turbmom_derivations.md`: the derivation log (derive first, experiment only for survivors).
+- `reports/turbmom_derivations.md`: the derivation log. **Paper first:** every law starts as a derivation from the
+  governing equations ([template](reports/turbmom_ops/derivation_template.md),
+  [loop](reports/turbmom_ops/orchestration.md#paper-first-the-research-loop)); experiments test its frozen prediction.
 - `reports/Turbulent momentum transport findings.md` (synthesis) and `... plan.md` (index of results).
 - Load the matching project skill before doing the task. For parent sessions, use the skill for your runtime and
   follow the shared [orchestration runbook](reports/turbmom_ops/orchestration.md).
@@ -58,11 +60,15 @@ stored verbatim in `reports/turbmom_ops/discriminator/`. It never runs the decis
 
 
 `.claude/agents/turbmom-judge.md` defines a neutral, adversarial judge that runs with its own isolated context. The
-parent calls it in GATE mode on every reservation before launching a session, and in AUDIT mode on every result
+parent calls it in DERIVATION mode on every derivation before a prediction is frozen, in GATE mode on every reservation before launching a session, and in AUDIT mode on every result
 before recording a verification verdict. Its reports are stored verbatim in `reports/turbmom_ops/judge/`. It never
 proposes physics. See [the judge steps](reports/turbmom_ops/orchestration.md#judge).
 
 ## Hard rules
+- Paper first. No solver is run on a proposed law until its derivation entry separates the exact consequences, the
+  closure assumptions and the calibrated constants, ends in a blind falsifiable prediction, and passes the judge in
+  DERIVATION mode. Diagnostics (oracles, budgets) are assumption tests: each names its ledger assumption and never
+  counts as evidence for a law. After a failure, name the assumption that broke before proposing anything new.
 - Commit the rule, its constants and pass criteria before solving held-out cases. Negative results are reported as
   negative.
 - Defaults stay unchanged. New ingredients go behind options; parallel wall flows must stay bit-identical to the
