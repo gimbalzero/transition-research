@@ -90,6 +90,13 @@ Merged 07:05 UTC (sessions archived):
 - D42 (step ownership): negative, judge SOUND WITH LIMITS, revised and merged 12:40 (replay running). Robust finding: after
   reattachment the measured mixing length is 1.4-4.3 kappa*y (0.8 upstream): a wall-distance-capped length cannot
   give the recovery region.
+- Screen, 12:50 UTC (do not launch): a streamline lag of the stress toward R61's length was already tested on the
+  principle and failed (R14, R15, R41, R48, R50; R53/R54 for a carried length). A screen-grade march with existing
+  options (bl.march history=('sigma', 1) with r60_beta; scratch, not committed, one step size in APG) shows the same
+  on R61: APG x = 600 gets worse (-17.6 -> -20.1, -26.3 -> -30.1), ZPG Re_theta 2001 leaves its band (-1.8 -> -3.7),
+  only m18n downstream improves; in free shear a lag lowers S, and every failing free-shear row is already low. The
+  x = 600 deficit has no history signature (D38 Part 2). Only the step recovery has the sign of a carried length
+  (D42), and it has no R61 target state (D39).
 - Vault heldout1 sealed (9 targets; plaintext on Drive). A reservation that uses it names the rows it can run.
 
 ## Latest (2026-12-11 06:15 UTC: screens, 2-D solver, derivations in flight)
