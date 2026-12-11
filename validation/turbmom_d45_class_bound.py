@@ -6,6 +6,7 @@ Checks (no solver is run on any benchmark row; these are the similarity ODEs of 
   3. random members of class C, tau/U_s^2 = N(xi, f) |f'|^(m-1) f', solved by shooting at two tolerances, for the
      plane wake, the plane jet and the round jet: every ratio S_wake/S_jet and S_wake/S_round inside (1/4, 1/2);
      S_round/S_plane inside (1/2, 2);
+  5. the edge-width mixing length (Schlichting's published form, outside C).
   4. the upper end 1/2 is approached (sharp steps in N near xi = 1); a family on the lower side (1/4 not claimed sharp).
 Run: python validation/turbmom_d45_class_bound.py  (a few minutes, single thread)."""
 import warnings
@@ -129,11 +130,35 @@ print("   upper end: N large on xi < 1 - delta, 1 beyond (profile flat, then fal
 for A, d in ((1e1, 0.2), (1e2, 0.1), (1e3, 0.05), (1e4, 0.02)):
     N = lambda t, fv, A=A, d=d: 1.0 + (A - 1.0) * sig(-(t - (1 - d)) / (0.1 * d))
     S = {k: solve_S(k, N, 1.0, 1e-9) for k in ("wake", "jet", "round")}
-    print(f"     A {A:7.0f} delta {d:5.2f}: wake/plane jet {S['wake']/S['jet']:.4f}  wake/round jet {S['wake']/S['round']:.4f}")
+    T = {k: solve_S(k, N, 1.0, 1e-7) for k in ("wake", "jet", "round")}
+    dt = max(abs(S['wake'] / S[k] / (T['wake'] / T[k]) - 1) for k in ("jet", "round"))
+    print(f"     A {A:7.0f} delta {d:5.2f}: wake/plane jet {S['wake']/S['jet']:.4f}  wake/round jet {S['wake']/S['round']:.4f}"
+          f"  tolerance change {dt:.1e}")
 print("   lower side: N = 1 on xi < delta, large beyond (profile falls near the axis; the 1/4 end is not claimed sharp):")
 for A, d in ((1e1, 0.2), (1e2, 0.1), (1e3, 0.05), (1e4, 0.02)):
     N = lambda t, fv, A=A, d=d: 1.0 + (A - 1.0) * sig((t - d) / (0.1 * d))
     S = {k: solve_S(k, N, 1.0, 1e-9) for k in ("wake", "jet", "round")}
-    print(f"     A {A:7.0f} delta {d:5.2f}: wake/plane jet {S['wake']/S['jet']:.4f}  wake/round jet {S['wake']/S['round']:.4f}")
+    T = {k: solve_S(k, N, 1.0, 1e-7) for k in ("wake", "jet", "round")}
+    dt = max(abs(S['wake'] / S[k] / (T['wake'] / T[k]) - 1) for k in ("jet", "round"))
+    print(f"     A {A:7.0f} delta {d:5.2f}: wake/plane jet {S['wake']/S['jet']:.4f}  wake/round jet {S['wake']/S['round']:.4f}"
+          f"  tolerance change {dt:.1e}")
+# ---------- 5. edge-width mixing length (outside class C: a profile functional) ----------
+def edge(kind, S):
+    def rhs(t, y):
+        fv, I = y; fv = max(fv, 0.0)
+        w = {"jet": 0.5 * I * fv, "round": (I * fv / t) if t > 0 else 0.0, "wake": t * fv}[kind]
+        return [-np.sqrt(S * max(w, 0.0)), fv * (t if kind == "round" else 1.0)]
+    ev = lambda t, y: y[0] - 1e-12
+    ev.terminal = True
+    return solve_ivp(rhs, (0.0, 10.0), [1.0, 0.0], rtol=1e-11, atol=1e-14, events=ev).t_events[0][0]
+print("5. edge-width mixing length l = beta b, b = the layer's full width (Schlichting's form; outside class C):")
+one = lambda t, fv: 1.0
+E = {}
+for k in ("wake", "jet", "round"):
+    Sk = solve_S(k, one, 2.0, 1e-11); E[k] = (Sk, edge(k, Sk))
+    print(f"   {k:5s} S/l^2 (l in y_half units) {Sk:.5f}  edge b/y_half {E[k][1]:.5f}")
+print(f"   Schlichting's wake (1 - eta^1.5)^2 gives b/y_half = {1 / (1 - 2 ** -0.5) ** (2 / 3):.5f}")
+for k, nm in (("jet", "plane"), ("round", "round")):
+    print(f"   wake/{nm} jet at one beta: {E['wake'][0] * E['wake'][1] ** 2 / (E[k][0] * E[k][1] ** 2):.4f}")
 print("rows: plane jet 0.100-0.110, round jet 0.086-0.102, plane wake 0.060-0.105 -> a rule passing the wake with a jet")
 print(f"needs wake/plane jet >= {0.060/0.110:.4f} or wake/round jet >= {0.060/0.102:.4f}; class C bound: < 0.5")

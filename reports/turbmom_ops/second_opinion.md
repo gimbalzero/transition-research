@@ -39,3 +39,17 @@ Open the repository in the other runtime on branch `main` and paste:
 
 The coordinator merges the branch, records the outcome in the verification table and, where the two judges differ,
 treats the stricter reading as the standing one until the difference is resolved.
+
+## Assignment (owner decision, 2026-12-11)
+
+The other runtime (Codex) is the standing second-opinion judge. Its first task (D44, then D43, DERIVATION mode,
+reports on branch `codex/second-opinion-2026-12-11`) was posted in `#transition-research` at about 18:00 UTC.
+Its queue after that: D45 when it exists, and any result that would move the bar or pass a held-out check. It acts
+when the owner runs it; until its report exists an item is "judged, second opinion pending".
+
+## Record
+
+| Item | First judge | Second opinion | Standing reading |
+|---|---|---|---|
+| D44 | SOUND WITH LIMITS (27e3848) | SOUND WITH LIMITS (b37f7d0) | The scoped negative T1 stands. T3 constrains alternatives only along the Result 61 solution branch, not a re-solved alternative. The logged secant is not the fixed-shape gain of E3. |
+| D43 | SOUND WITH LIMITS (2195184) | SOUND WITH LIMITS (b37f7d0) | The x/H 32 excess stands. E2's log limit also needs small viscous shear and a small pressure-gradient term; E3's check covers the convective term only; the first S-a clause mixes two stress normalisations (it did not fire). |

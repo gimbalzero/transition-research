@@ -27,9 +27,12 @@ def test_three_negatives_in_a_row_require_a_change_and_tenure_protects_a_young_l
     spec = copy.deepcopy(SPEC)
     ln = next(x for x in spec["lines"] if x["id"] == "stability")
     ln["attempts"] = [{"id": f"D{i}", "verdict": "negative", "judged": True} for i in range(3)]
+    # the young line is set up here, so the test does not depend on the live standing of any line
+    young = next(x for x in spec["lines"] if x["id"] == "wildcard")
+    young["status"], young["attempts"] = "active", []
     act = "\n".join(lines.actions(spec))
     assert "`stability`: 3 negatives in a row" in act
-    assert "`nonlocal`: 0 of 3 attempts used; cannot be displaced yet." in act
+    assert "`wildcard`: 0 of 3 attempts used; cannot be displaced yet." in act
 
 
 def test_more_active_lines_than_slots_or_a_per_flow_switch_is_rejected():

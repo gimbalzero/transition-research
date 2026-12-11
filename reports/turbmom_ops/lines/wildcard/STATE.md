@@ -60,3 +60,9 @@ closed form is 0.446); the coordinator's prior-art report.
 at 0.33-0.39; θ is near 1 wherever the profile falls near the axis). Named classic members: uniform ν_t 0.446,
 constant mixing length l = β y_half 0.443, ν_t ∝ f 0.456. The nonlocal lead's 0.50 (Villermaux closure, width
 δ_ω) is outside class C (a profile functional), consistent.
+
+**D45 judge report 1 (2026-12-11): SOUND WITH LIMITS.** Fixes 1-7 applied (reflection invariance H1 and the sign
+convention; members restricted to N, L Lipschitz and bounded below incl. the axis; edge-width classical forms listed
+as not covered; the 0.57 context sentence corrected to 0.55 and marked context; "sharp" -> "numerically approached",
+part 4 now at two tolerances; S:wake_march named as not covered; random members described as an error detector).
+Optional check done: Schlichting's edge-width mixing length gives 0.355 / 0.280 (outside C, further below).

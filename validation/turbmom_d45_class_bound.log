@@ -23,14 +23,21 @@
    nu_t ~ defect f (Goertler-type shape)          wake/plane jet 0.4559  wake/round jet 0.4322  round/plane jet 1.0550
 4. approach to the ends (eddy viscosity, m = 1); N = 1 + (A - 1) sigmoid, sigmoid width delta/10:
    upper end: N large on xi < 1 - delta, 1 beyond (profile flat, then falls near xi = 1; theta -> 1):
-     A      10 delta  0.20: wake/plane jet 0.4727  wake/round jet 0.4563
-     A     100 delta  0.10: wake/plane jet 0.4899  wake/round jet 0.4831
-     A    1000 delta  0.05: wake/plane jet 0.4966  wake/round jet 0.4942
-     A   10000 delta  0.02: wake/plane jet 0.4989  wake/round jet 0.4981
+     A      10 delta  0.20: wake/plane jet 0.4727  wake/round jet 0.4563  tolerance change 2.9e-06
+     A     100 delta  0.10: wake/plane jet 0.4899  wake/round jet 0.4831  tolerance change 7.6e-07
+     A    1000 delta  0.05: wake/plane jet 0.4966  wake/round jet 0.4942  tolerance change 1.1e-06
+     A   10000 delta  0.02: wake/plane jet 0.4989  wake/round jet 0.4981  tolerance change 3.4e-07
    lower side: N = 1 on xi < delta, large beyond (profile falls near the axis; the 1/4 end is not claimed sharp):
-     A      10 delta  0.20: wake/plane jet 0.4195  wake/round jet 0.3933
-     A     100 delta  0.10: wake/plane jet 0.4011  wake/round jet 0.3813
-     A    1000 delta  0.05: wake/plane jet 0.3952  wake/round jet 0.3792
-     A   10000 delta  0.02: wake/plane jet 0.3930  wake/round jet 0.3791
+     A      10 delta  0.20: wake/plane jet 0.4195  wake/round jet 0.3933  tolerance change 8.4e-07
+     A     100 delta  0.10: wake/plane jet 0.4011  wake/round jet 0.3813  tolerance change 3.1e-07
+     A    1000 delta  0.05: wake/plane jet 0.3952  wake/round jet 0.3792  tolerance change 9.1e-07
+     A   10000 delta  0.02: wake/plane jet 0.3930  wake/round jet 0.3791  tolerance change 1.5e-06
+5. edge-width mixing length l = beta b, b = the layer's full width (Schlichting's form; outside class C):
+   wake  S/l^2 (l in y_half units) 0.77208  edge b/y_half 2.26739
+   jet   S/l^2 (l in y_half units) 1.74470  edge b/y_half 2.53103
+   round S/l^2 (l in y_half units) 1.85074  edge b/y_half 2.76977
+   Schlichting's wake (1 - eta^1.5)^2 gives b/y_half = 2.26739
+   wake/plane jet at one beta: 0.3551
+   wake/round jet at one beta: 0.2796
 rows: plane jet 0.100-0.110, round jet 0.086-0.102, plane wake 0.060-0.105 -> a rule passing the wake with a jet
 needs wake/plane jet >= 0.5455 or wake/round jet >= 0.5882; class C bound: < 0.5
