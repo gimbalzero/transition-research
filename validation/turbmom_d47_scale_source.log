@@ -1,0 +1,15 @@
+D47 check script (scale source)
+L1 dimension matrix (L,T) x (tau, q, S): [[2, 1, 0], [-2, -1, -1]]
+   null space (exponents of dimensionless groups): [[-1/2, 1, 0]]
+   S exponent in every group: [0] -> S appears in no dimensionless group
+   with nu (tau, q, S, nu): [[-1/2, 1, 0, 0], [-1, 0, 1, 1]] -> S enters only together with nu
+L2 momentum with the general nu_t: q**2*m(q/u_tau) - u_tau**2  (S cancels: fixes q/u_tau only)
+   energy equation at constant q: q**2*(-g(q/u_tau) + m(q/u_tau))*S(y)  = S(y) * [q^2 m - q^2 g]: zero for every S(y) once m(Pi) = g(Pi)
+   momentum fixes Pi* = q/u_tau by Pi*^2 m(Pi*) = 1 (unique if Pi^2 m(Pi) is monotone, so q is constant and the
+   diffusion term vanishes); energy then needs m(Pi*) = g(Pi*), a condition on the closure, not on S. Either it
+   fails (no constant-stress equilibrium at all) or it holds (S(y) entirely free). Neither fixes kappa.
+L3 log layer S = u_tau/(kappa y) for any kappa: momentum q**2*m(q/u_tau) - u_tau**2 (same as before: no kappa)
+L4 Rhines-type length in a log layer: L = sqrt(kappa)*sqrt(q)*y/(sqrt(c)*sqrt(u_tau)) ; momentum then fixes kappa = [C**2*q**3/(c*u_tau**3)]
+   at an inflection point U'' = 0, L -> infinity (mixing-layer centre, jet and wake inflections): the source is
+   tied to the curvature of the mean profile, which is a property of the log shape in a wall layer and of the
+   profile shape (not the eddies) in free shear.

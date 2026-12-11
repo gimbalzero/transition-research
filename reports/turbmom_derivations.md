@@ -4054,3 +4054,81 @@ measured physical bound; an impossibility for any class; that A1 holds for every
 recorded reasoning; E4 by finite differences; E5 closed forms, shooting and the three weightings). No solver is run.
 
 **10. After the test.** (empty)
+
+## D47 (provisional number; 2026-12-11). The scale-source statement: what a wall-distance-free rule needs to produce a log layer. Status: OPEN (draft for judge DERIVATION; backlog I9, scout's "I8"; written by the benched `nonlocal` lead on branch `line/scalesource`). A class statement about R3 and L1; no rule is proposed.
+
+**1. Question and literature.** A rule passes the entry exam (L1, L2) only if its solution in a parallel
+constant-stress layer is a log layer with a determinate κ. Which local quantities can supply the length that this
+requires, if the wall distance is not an input? Literature: textbook in spirit (Pope 2000, ch. 10: one-equation
+models need a prescribed length; two-equation models exist to carry one). The scout found no statement in this form,
+and none is known to the author. No source is cited for the statement itself.
+
+**2. Governing equations.** Parallel, statistically steady flow with no pressure gradient across the layer: total
+stress constant, ν dU/dy + τ_t = u_τ² (the overlap of channel, pipe and boundary layer at high Re). Transport
+equations of the closure's intensities in parallel flow: 0 = production − dissipation + ∂/∂y(diffusive flux).
+
+**3. Exact consequences.** (`validation/turbmom_d47_scale_source.py`, `.log`.)
+- L1 (dimensional lemma). With local quantities τ [L² T⁻²], intensities q_i [L T⁻¹] and the mean strain
+  S = |dU/dy| [T⁻¹], the dimension matrix has a one-dimensional null space (τ^(−1/2) q): **no dimensionless group
+  contains S.** With ν, S enters only as ν S/q².
+- L2 (degeneracy). Take the most general closure built from these quantities, the class 𝒦: eddy viscosity
+  ν_t = (q²/S) m(Π), dissipation ε = q² S g(Π), diffusivity (q²/S) h(Π), with Π the dimensionless intensity ratios
+  (L1 forces these forms in the ν-free limit; several intensities add only more ratios). Mean momentum gives
+  q² m(Π) = u_τ²: it fixes Π* and contains no S. If Π² m(Π) is monotone, q is constant, so every diffusion term
+  vanishes. Each intensity equation then reads S(y) · [q² m(Π*) − q² g(Π*)] = 0 (production and dissipation are both
+  linear in S, the only rate). So either m(Π*) ≠ g(Π*), and there is no constant-stress equilibrium at all, or
+  m(Π*) = g(Π*), and every S(y) is a solution. (sympy, with S an arbitrary function.)
+- L3. The log layer S = u_τ/(κy) is one member of that family for any κ: κ is not determined.
+- Consequence. No closure in 𝒦 has a determinate log layer. A wall-distance-free rule that passes L1 must take a
+  length or a time scale from outside 𝒦, and at high Re only these remain:
+  1. a transported variable that carries a scale independently of S (ε, ω, L, ν̃: the reference models; SA also
+     uses the wall distance);
+  2. higher derivatives of the mean (U″, ∇×Ω̄: von Kármán 1930; backlog I7, the Rhines length);
+  3. a non-local functional of the mean or of the stress (line `nonlocal`: windows, kernels, the Hilbert form S5);
+  4. an operator of the mean whose eigen- or response problem has its own scale (line `stability`);
+  5. the geometry, explicitly (the wall distance: the incumbent; the layer width).
+  Sources 1-4 are what "wall-distance-free" can mean. Viscosity supplies only ν/u_τ, a length that cannot be the
+  outer-layer length at high Re.
+
+**4. Closure assumptions.**
+| | Statement | Why | Where it fails |
+|---|---|---|---|
+| A1 | The overlap is parallel and at constant total stress, ν-free | exact to O(y/h) and O(1/y⁺) in channel, pipe and ZPG layer | near the centre (O(η)), in pressure gradient, in the buffer layer |
+| A2 | Π² m(Π) is monotone (momentum fixes Π uniquely) | true for every eddy-viscosity closure used here | a closure with several equilibria in Π: then a discrete set of Π*, still with S free |
+| A3 | The class 𝒦: no other local quantity enters | definition of the class | any of sources 1-5 |
+Nothing is calibrated; no constant enters the statement.
+
+**5. Derived results.**
+- What the statement closes (as classes, not as tested rules): structure-only rules that relate the stress tensor to
+  the intensities without a scale; rapid-distortion-plus-renewal rules whose renewal rate is S; equilibrium or
+  maximum-entropy statements with no scale; any "q equals the velocity difference across the eddy" criterion whose
+  eddy size is not itself set by a source 1-5 (the scout's corollary that such criteria are degenerate at first order
+  in the log layer is not checked here).
+- The I7 near-miss placed. Backlog I7 (audition killed, `line/vortgrad`, screen-grade) used source 2: L =
+  (q/(c|∇×Ω̄|))^½ with measured q. In a log layer U″ = −κS²/u_τ, so L ∝ y and κ = C²(q/u_τ)³/c is fixed (L4 of the
+  check log): the source does supply the missing scale, which is why the coefficient was flat (max/min 1.10-1.12) in
+  channel and pipe without the wall distance. It does not transfer because the scale it supplies is the curvature of
+  the mean profile, and the relation between curvature and eddy size is the log law's own: in the ZPG and APG outer
+  layers the wake component changes U″ at fixed eddy size (spreads 1.6 and 3.3 in the audition), and in free shear U″
+  vanishes at the inflection points inside the stress-carrying region, where the length diverges. Source 2 therefore
+  works where the profile is logarithmic and only there. This is a reading of a screen-grade audition, not evidence.
+- The `nonlocal` sketches placed: the fastest-turnover window (S3) and the Hilbert form (S5) found the log layer
+  through source 3; S5's κ came from the integral's mirror boundary, not from the wall distance.
+
+**6. Prediction: none; this is a class statement.** Falsifier: one closure in 𝒦 (local, built only from τ,
+intensities with no independent length or time, S and ν) with a determinate log layer at high Re. L1-L3 say none
+exists under A1-A3. A counterexample would break A2 or A3, and the entry would name which.
+
+**7. SEEN.** The scout's I8 charter; the I7 audition output (`line/vortgrad`, screen-grade); the `nonlocal` sketches
+S3, S5; D45 and D46 (free-shear statements, different scope: this entry concerns the wall layer).
+
+**8. Unresolved.** (a) Whether source 2 can be made to transfer by a carried enstrophy-type variable (the scout's
+claim-lane form for I7), which would turn it into source 1. (b) The scout's corollary on velocity-difference
+criteria. (c) Viscous rules: with ν the class has the extra group νS/q², and a rule could in principle make the
+viscous sublayer set the outer length; L1 says the outer length would then scale with ν/u_τ, which L3 of the
+requirements (no Reynolds drift of the outer length) rules out. Not worked out in detail.
+
+**9. Check script.** `validation/turbmom_d47_scale_source.py`, `.log` (sympy: null spaces, the general closure with
+arbitrary S(y), the log-layer family, the Rhines example). No solver is run.
+
+**10. After the test.** (empty)
