@@ -279,8 +279,7 @@
         {
           "family": "wall",
           "rows": [
-            "plane Couette",
-            "Couette-Poiseuille, moving wall"
+            "plane Couette"
           ]
         }
       ],
