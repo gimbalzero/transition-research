@@ -220,3 +220,56 @@ def test_nut_option_keys():
     assert SC.row_key(m, "sim", "plane_jet", SC.FULL) != SC.row_key(m61, "sim", "plane_jet", SC.FULL)
     assert SC.row_key(m, "walljet", None, SC.FULL) != SC.row_key(m61, "walljet", None, SC.FULL)
     assert SC.row_key(m, "zpg", None, SC.FULL) == SC.row_key(m61, "zpg", None, SC.FULL)    # bl.march takes no nut
+
+
+# ------------------------------------------------------------------------------------------------
+# K-series rows and paths (infra task reports/turbmom_ops/infra_scorecard_baselines.md)
+# ------------------------------------------------------------------------------------------------
+def test_rows_k_opt_in():
+    """The K-series rows are a separate list: ROWS, GROUPS and the default tables are unchanged."""
+    assert len(SC.ROWS) == 74 and not set(SC.ROW) & set(SC.ROW_K)
+    assert [r.key for r in SC.ROWS_K] == ["bhi:cf:15000", "bhi:cf:27000", "bhi:cf:50000", "bhi:H:15000", "bhi:H:27000",
+                                          "bhi:H:50000", "rm:mix0.6", "rm:mix0.9"]
+    assert SC.ROWS_ALL == SC.ROWS + SC.ROWS_K
+    raw = {("zpghi", None): dict(Re_theta=[15000, 27000, 50000], cf_err=[0.01, -0.02, 0.0], H_err=[0.0, 0.03, 0.0]),
+           ("mix", 0.6): dict(S=0.07, rm=0.015, conv=True)}
+    V = SC.values(raw)
+    assert V["bhi:cf:27000"][0] == pytest.approx(-2.0) and V["rm:mix0.6"][0] == 0.015
+    T = {t["row"].key: t for t in SC.table(V, SC.ROWS_ALL)}
+    assert T["bhi:cf:15000"]["passed"] and not T["bhi:cf:27000"]["passed"] and not T["bhi:H:27000"]["passed"]
+    assert T["rm:mix0.6"]["passed"] and T["S:mix0.6"]["passed"]
+    assert len(SC.table(V)) == 74                                             # default row list
+    r = SC._result("x", "full", {}, raw)
+    assert SC.markdown({"x": r}).count("\n") == len(SC.GROUPS) + 2
+    assert "rm:mix0.6" not in SC.jobs(SC.FULL) and ("zpghi", None) not in SC.jobs(SC.FULL)
+    assert ("zpghi", None) in SC.jobs(dict(SC.FULL, zpghi=True))
+
+
+def test_parallel_grid_option_default_identical():
+    """cfg par_n absent = the unchanged default grids (600 for the principle, komega's own 400)."""
+    m = SC.resolve("principle")
+    assert SC._job(m, "parallel", "channel550", dict(SC.FULL)) == SC._job(m, "parallel", "channel550", dict(SC.FULL, par_n=600))
+    k = SC.resolve("komega")
+    assert SC._job(k, "parallel", "channel550", dict(SC.FULL)) == SC._job(k, "parallel", "channel550", dict(SC.FULL, par_n=400))
+
+
+def test_kl_ducts_reproduce_results_96_97():
+    """K1 (R96 ducts json), K2 c 1.0 (R97 ducts json, both readings) and the R74 constants (D7, R94) channel 550:
+    bulk-velocity errors converted to drag errors."""
+    drag = lambda e_ub: (1 + e_ub / 100) ** -2 - 1
+    cfg = dict(SC.FULL, **SC.KL_CFG)
+    v = lambda m: SC._job(m, "parallel", "channel550", cfg)["err"]
+    assert v(SC.resolve("k1")) == pytest.approx(drag(3.8996557018092792), abs=1e-6)
+    assert v(SC.k2(1.0)) == pytest.approx(drag(6.862143171427326), abs=1e-6)
+    assert v(SC.k2(1.0, damped=True)) == pytest.approx(drag(1.4170203447896101), abs=1e-6)
+    assert v(SC.resolve("r74")) == pytest.approx(drag(0.91), abs=2e-4)
+    assert SC._job(SC.k2(1.0), "parallel", "couette509", cfg) is None              # cpflow has no share option
+    assert SC._job(SC.k2(1.0), "kkh", "CP1", cfg) is None
+
+
+def test_kl_shared_jobs_run_once():
+    """K2 at two caps shares its free-shear jobs (the cap acts only on walls): one similarity solve."""
+    cfg = dict(ONLY, sim=("plane_wake",), kl_sim_n=401)
+    res = SC.score_many({"a": SC.k2(1.0), "b": SC.k2(1.65)}, "full", cfg=cfg, processes=1, rows=SC.ROWS_ALL)
+    assert SC.LAST_RUN["run"] == 1
+    assert res["a"]["values"]["S:plane_wake"] == res["b"]["values"]["S:plane_wake"]
