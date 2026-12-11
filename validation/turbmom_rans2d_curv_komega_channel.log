@@ -1,0 +1,6 @@
+rans2d_curv.KOmega2006 vs rans2d.KOmega2006: periodic channel Re_tau = 550, same Cartesian grid
+  cells  y1+    tol it 2d it curv   C_f rans2d     C_f curv  rel diff  max du/u  max dk/k  max dw/w
+     96 0.50  1e-08  1723    1801  0.005719631  0.005719633   2.5e-07   2.9e-07   1.8e-06   5.2e-11
+     96 0.50  1e-10  1791    1900  0.005719632  0.005719632  -1.2e-09   1.4e-09   6.4e-09   4.9e-13
+    160 0.10  1e-08  1495    1624  0.005896864  0.005896863  -1.9e-07   2.2e-07   1.5e-06   2.4e-12
+    160 0.10  1e-10  1624    1666  0.005896863  0.005896863  -2.8e-09   3.1e-09   2.0e-08   2.4e-12
