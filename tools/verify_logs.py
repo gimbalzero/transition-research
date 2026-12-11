@@ -137,6 +137,27 @@ def env_line():
     return ", ".join(v) + f", commit {c}"
 
 
+def pin_mismatches():
+    """Installed packages that differ from requirements-turbmom.txt. A verification on other versions is not the
+    pinned environment: say so in the record."""
+    out = []
+    req = ROOT / "requirements-turbmom.txt"
+    if not req.exists():
+        return out
+    for ln in req.read_text().splitlines():
+        m = re.match(r"\s*([A-Za-z0-9_.-]+)==([^\s#]+)", ln)
+        if not m:
+            continue
+        try:
+            from importlib.metadata import version
+            have = version(m.group(1))
+        except Exception:
+            have = "missing"
+        if have != m.group(2):
+            out.append(f"{m.group(1)} {have} installed, {m.group(2)} pinned (requirements-turbmom.txt)")
+    return out
+
+
 def _worktrees(n):
     """n isolated copies of the current state (HEAD + tracked edits + untracked files), one per worker, so parallel
     scripts cannot overwrite each other's logs, json or figures and the restore step of one cannot touch another."""
@@ -222,6 +243,8 @@ def main():
         print("nothing to verify")
         return 0
     print("ENV  " + env_line())
+    for w in pin_mismatches():
+        print("WARN " + w)
     if a.jobs > 1 and len(scripts) > 1:
         ok = run_parallel(scripts, a.timeout, a.jobs)
     else:

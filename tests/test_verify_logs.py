@@ -37,3 +37,8 @@ def test_backstep_table_from_ci():
     b = "        3  212x112  1081   6.193  +0.0209  0.003336  +0.1201  1.0561  0.002991  +0.0043 -0.001834    1.0e-08  8.8e-09"
     assert V.differing([head, a], [head, b]) == []
     assert V.differing([head, a], [head, b.replace("6.193", "6.393")]) != []
+
+
+def test_pinned_environment_is_installed():
+    """The container that verifies logs must hold the pinned packages (a drift went unnoticed on 2026-12-11)."""
+    assert V.pin_mismatches() == []
