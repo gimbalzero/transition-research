@@ -82,7 +82,7 @@ Merged 07:05 UTC (sessions archived):
 - D41 (negative, sound with limits; merged 07:25): on fixed profiles none of three outer forms (geometric l/delta99,
   Clauser, nu_t = N u_m delta99) stays within about 5% across ZPG Re_tau 250-1270 and APG; N differs channel/pipe by
   about 1.2x. Open: the stress/energy ratio a1 drops 6-10% in APG on the held-out DNS (energy route not closed);
-  the Re drift flattens above Re_tau about 1000, so high-Re ZPG/APG data are needed (planner: apg-highre-data).
+  the Re drift flattens above Re_tau about 1000, so high-Re ZPG/APG data are needed (data hunt not launched yet: the shared usage limit showed a warning at 07:23 UTC).
 - Vault heldout1 sealed (9 targets; plaintext on Drive). A reservation that uses it names the rows it can run.
 
 ## Latest (2026-12-11 06:15 UTC: screens, 2-D solver, derivations in flight)
