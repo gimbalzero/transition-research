@@ -11,6 +11,7 @@ the best single rule passes 45% (the standard models 24-26%), and a ledger of te
 the check that failed it. Nothing here has been reviewed by an outside expert yet
 ([brief for an outside reader](reports/turbmom_ops/external_review_brief.md)). No licence has been chosen yet, so
 the usual copyright rules apply to the code and text; the data directories carry their own sources and terms.
+To cite this work, use [CITATION.cff](CITATION.cff) (the "Cite this repository" button) and name the commit you used.
 
 | Project | Question | Status |
 |---|---|---|

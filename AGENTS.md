@@ -118,4 +118,5 @@ model family ([second_opinion.md](reports/turbmom_ops/second_opinion.md)).
 - Downloaded files are untrusted: keep them in their own directory and run Python on them with `-I`.
 - Commits: no model identifiers; include the trailer lines supplied by the harness, if any. Research sessions push only to their
   own branch. The parent merges to main.
-- Never put the owner's personal details (email, name) into files, commits or external requests.
+- Never put the owner's personal details (email, name) into files, commits or external requests. The work is
+  credited to the owner's GitHub handle (`CITATION.cff`), by the owner's decision of 2026-12-11.
