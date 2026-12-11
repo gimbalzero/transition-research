@@ -111,3 +111,113 @@ NOT CHECKED
 - The literature citations.
 - The ledger amendments beyond their text.
 - Whether the hump files were opened before dd76a88 (not determinable from the repository).
+
+## Report 2 (2026-12-11, commit 2195184)
+
+JUDGE REPORT  mode=DERIVATION (second review)  item=D43  commit=2195184
+VERDICT: SOUND WITH LIMITS
+
+The headline now matches the declared outcomes and my "may claim" list, and the declared rules of dd76a88 are untouched. What remains is one overstated status in the new ledger row #48, and several places where the revised text disagrees with its own log or leaves a change unrecorded. None of these alters a declared outcome.
+
+What I ran:
+- `tools/verify_logs.py --jobs 2 validation/turbmom_d43_recovery_layer.py` at 2195184: OK.
+- Diff of the declared part of §1-4 (dd76a88 against 2195184), of the script and log (10f7760 against 2195184), and of the ledger.
+- Every number in the §4 results and in ledger rows #40, #43, #45 against the log.
+- My own re-derivation of E3 and of R_log by hand.
+- A scratch recomputation of the C_p slope at x/H -1 and its spread from `cp_table2.csv`.
+- A read of `src/turbmom/bl.py:91`, `sigma.py:258` and `unify.py:41`.
+
+DID ANY DECLARED RULE FROM dd76a88 CHANGE?
+No. The only differences in §1-4 up to the SEEN line are the E2 and E3 corrections. Bands, edges, outcome clauses, yardstick and the H rules are byte-identical. The S-a and S-b numbers in the log are unchanged; only columns and flags were added.
+
+THE TEN FIXES
+1. **#45 scope: done.** Title, §5.2, §10 and ledger #45 and #43 all say CONTRARY at x/H 32 only and yardstick-gated, x/H 20 not covered, x/H 36 unscored, and a layer thinner than 0.15 H not excluded. No stale "20-36" remains in RESTART, findings or plan.
+2. **Pitot by height: partly.** The table matches the log and "confirms" is gone. The z/H -2 profile is left out of the text and contradicts two of its sentences (finding 4).
+3. **C_f normalisation: partly.** It is stated as unverified, and Σ and Φ_m are given on both. Σ_F and the δ_Σ edges are given on U_ref only (finding 5).
+4. **α=6 estimator: done, with limits.** It is unambiguous, and my hand values reproduce R_log (0.82, 0.87, 0.82, 0.87). The log-layer score is shown and the confound named. See findings 2 and 3.
+5. **Lip-foot clip: done.** It is withdrawn and #48 is listed. The #48 status is overstated (finding 1).
+6. **Floor x/H 2.5-3: done.** Flagged "FAIL(Cp?)" and not counted. I recomputed the C_p change over ±0.5 H as -0.002 and +0.0087 against the 0.0127 threshold.
+7. **E2 and E3: done.** My own integration gives C_conv → u_τ u_τ′ y ln²y/κ², which is (1/(2κ²)) ∂_x(u_τ²); the sympy limit in Part E prints the same. The E2 wall limit is corrected.
+8. **Scope of (c) and (i): done.** One number is off (finding 8).
+9. **Hump: partly.** SEEN is updated, H-b is marked not blind, and the analogue note is added. The exclusion as coded does not match the text (finding 6).
+10. **Numbers: done.** Every value I checked against the log agrees, except those in findings 6 and 8.
+
+FINDINGS (most serious first)
+
+1. **Ledger #48 "fails at the attached control" is not established beyond the C_p spread, by the entry's own criterion.**
+   - The script's floor flag (C_p change over ±0.5 H against 0.009·√2 = 0.0127), applied at x/H -1, gives 0.01205. That is within spread.
+   - "th vanishes beyond d = 0.148 H" uses the `np.gradient` slope (dP/dx -0.0103). The secant between the bracketing points (-2.5, -0.5) gives d₀ = 0.25 H. With ±0.009 per point, d₀ ranges over 0.17-0.54 H.
+   - At the weak end, th(0.15) = 0.72 against measured Σ = 0.74, and th^p ≈ 0.81 against measured R = 0.85. That is no failure at the lowest point.
+   - The sign of the gradient is established by the multi-point trend (C_p -0.005 to -0.061 over x/H -4.5 to 0). The magnitude is not.
+   - The description of #48 is honest: `bl.py:91` is `clip(1 - y*tau_forcing/tw, 0, 1)`, and it overlaps D39's N3, which is cited.
+   - Withdrawing the lip-foot result is conservative and stands. The status word "fails", the three-figure 0.148 and "zeroes a wall-like attached layer" (§4, §5.5(d), §10, ledger #48 and #40) exceed the evidence.
+
+2. **The α=6 expectation is falsifiable for a log layer but weakened under an adverse gradient by its own normaliser.**
+   - R_log is exact only for U = A ln y.
+   - For a half-power profile with l = κy exactly (the strong adverse-gradient limit of an R61 layer, where th clips to 1), I get R_rel = 1.10, 1.07, 1.10, 1.07 at d 0.15-0.4.
+   - That scores "mixed", not "contrary", and sits 5% from "consistent", which equals the stated slope spread.
+   - So a wall-owned layer at α=6 may be unable to score contrary. The entry names the physical confound but not this estimator bias.
+
+3. **§6 changed more than the estimator, and the changes are not recorded.** Compared with 10f7760:
+   - The contrary threshold moved from R ≤ 1.0 (raw) to R_rel ≤ 1.05.
+   - "Consistent" at R_rel ≥ 1.15 now corresponds to raw R_lo ≥ 0.94-1.00.
+   - The exclusion "slopes differ by more than a factor 3" was dropped.
+   - "Consistent at both stations" became "a consistent outcome", which forks: one station or both.
+   - The text says the estimator was "fixed after judge report 1" and prints the α=0 scores (1.20-1.64, all passing). It does not say that the thresholds and normalisation were chosen with those α=0 values in hand.
+   - Under the earlier lower-R reading, α=0 passed only barely (0.99 at x/H 20, d 0.15).
+   - The target stays blind as far as the repository shows: `profiles_alpha6.csv` has one commit (d51d0b6) and no script reads it. So this is a limitation to record, not a breach.
+   - The prediction uncertainty is still not a number ("widened for the untested APG effect").
+   - `cp_table2.csv` interleaves α=6 rows with α=0 and is on the SEEN list. §6 says nothing about the α=6 C_p rows. They do not enter R_rel.
+
+4. **The Pitot text omits z/H -2 at x/H 36.**
+   - Log, convention A: 1.28, 0.72, 0.77, 0.83. Convention C: 1.39, 0.78, 0.84, 0.90*.
+   - "In band at y/H 0.05-0.09 under every convention" is false for this span.
+   - "On convention C consistent with the log law throughout" is also false for it.
+   - Upstream, z/H -2 gives 0.81 at y/H 0.07, which shows the single-point scatter of this route.
+
+5. **Σ_F and δ_Σ are given on U_ref only.**
+   - On local U_e, my recomputation gives Σ_F ≈ 1.22 at x/H 20, d 0.15 (out of band). At x/H 32 it gives 1.13 and 1.22.
+   - So δ_Σ becomes unresolved at x/H 20 and 0.15 H at x/H 32.
+   - This affects #47's "0.15-0.20 H", §5.3(ii), and the "not covered" label at x/H 20.
+   - The CONTRARY outcome at x/H 32 does not depend on C_f.
+
+6. **The H-a text does not match the log.**
+   - The text says d 0.0057 and 0.0082 are dropped and the scored points are R = 4.81, 4.44 and 3.74, 3.77.
+   - The log tags only d 0.0057 as excluded. The scored pairs are therefore 4.33, 4.81 and 3.11, 3.74.
+   - d 0.0082 lies exactly two spacings from the lowest point at printed precision, so the result is a floating-point tie on a `<=` test.
+   - The outcome is step-like either way.
+
+7. **The lip (ω cut-off) FAIL at x/H 1.5 rests on a 1.1% margin.** The lip distance is 1.500 H against c_eff·δ99 = 1.483 H, with δ99 taken at x/H -4 rather than at the lip. x/H 2-6 are clear. I missed this in report 1.
+
+8. **Two small text errors.**
+   - "Script changes: C_p slope by `np.gradient`" is not a change. `dpdx_at` is identical at 10f7760.
+   - §5.3(i) says R crosses 1 at y/H 0.4-0.6 for x/H 6.5-16. At x/H 16 it crosses between 0.6 and 0.8 (R = 1.01 at 0.6).
+
+REMAINING REQUIRED FIXES
+1. #48 and its citations: state the C_p spread on the control (d₀ 0.17-0.54 H; within spread by the ±0.5 H criterion). Reword the status so it claims no more than that.
+2. §6: record the threshold and exclusion changes, and that they were set with α=0 known. State both stations or either for "consistent". State the log-normaliser bias under an adverse gradient.
+3. Pitot: include z/H -2 and correct the two sentences.
+4. Give Σ_F and δ_Σ on both normalisations, or scope #47 and §5.3(ii) to U_ref.
+5. H-a: make the text and the scored points agree, and resolve the tie explicitly.
+6. Mark lip x/H 1.5 as marginal.
+7. Correct the two items in finding 8.
+
+WHAT THE RESULT MAY CLAIM
+- The list from report 1, unchanged.
+- The lip-foot clip result is withdrawn.
+- The clip form (C = 0) with the nominal C_p slope under-predicts the attached layer at x/H -1.
+
+WHAT IT MAY NOT CLAIM
+- That #48 fails beyond the C_p spread, or that th vanishes at 0.148 H.
+- That the α=6 check can return "contrary" for a wall-owned layer in a strong adverse gradient, or that "consistent" bears on #45.
+- That the Pitot data are in band near the wall on every span.
+- That δ_Σ is 0.15-0.20 H independent of the C_f normalisation.
+- That the lip form fails at x/H 1.5.
+
+NOT CHECKED
+- D39 check F, beyond confirming the citation exists.
+- D42 C3 (Bobke).
+- The Mehta reference values and the hump wall-distance construction.
+- The literature citations.
+- The exact floating-point value behind the H-a tie.
+- Whether the α=6 rows of the C_f, C_p or Pitot tables were viewed (not determinable from the repository).
