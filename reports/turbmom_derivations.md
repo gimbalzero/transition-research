@@ -1619,3 +1619,22 @@ reference, an inconsistent test. Rerun with the factor 2 (script prints F; log n
 Verdict unchanged (NOT MET), conclusion changed: the active-energy reading removes the pipe's trend but only half of
 the channel's, and the boundary layer's active cap still falls with Re (its approach to similarity). The claim
 "the Re trend was inactive energy" is withdrawn as too strong; inactive energy is part of it. Lesson recorded.
+
+## D36. Result 98 outcome: Couette's friction deficit is mostly the dissipation length; the rest is energy transport into the core
+
+Result 98 (frozen criterion: FAIL, margin 0.88 points, below 2.4 so "not distinguishable"; replay OK). With the DNS
+active dissipation length imposed in cpflow (D7 closure otherwise unchanged): Couette drag −3.9% (Re_τ 509) and
+−2.9% (989), channel control −0.9%; the same solver with D7's own length gives −16.0%, −14.8%, 0.0%. So:
+1. About 12 of the 15 points of Couette deficit are the length. Couette needs a dissipation length that keeps
+   growing across the gap with no outer cap (Λ/y ≈ 4–4.5 in the core, D34), where the channel's is capped.
+2. The remaining 3–4 points sit in the core: with the right length, model ν_t matches DNS within 3% at y/h 0.2–0.6
+   but is 9–11% low at 0.9, because model k stays flat (4.1) while the DNS active energy rises to 5.0–5.2 toward
+   mid-gap. The DNS core has ε > P and imports energy by transport; gradient diffusion with σ_k = 1 does not supply
+   it. Couette's large streamwise rollers (known to span the gap) are the obvious carrier: a transport that is not
+   down the local k gradient.
+3. What a rule must therefore do in Couette, and not do in the channel: (a) no outer cap on Λ where the stress does
+   not fall (Couette's stress is uniform; the channel's falls to zero at the centre, the boundary layer's at its
+   edge); (b) more energy transport into a core of uniform stress. Item (a) suggests the cap is tied to the fall of
+   the stress, i.e. to the stress gradient: a cap ∝ τ/|dτ/dy| is infinite in Couette, equals h(1 − y/h) in the
+   channel, and is finite in the boundary layer. Not yet checked against the measured caps (D33–D35); next
+   data-only screen, criterion to be fixed before computing.
