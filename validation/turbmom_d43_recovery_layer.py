@@ -30,6 +30,10 @@ from turbmom import rans2d_curv as RC  # noqa: E402
 KAPPA, A_PLUS, P_EXP, C_EFF = CONST["kappa"], CONST["A"], CONST["p"], CONST["c"]
 RE_H = 36000.0
 X_R = 6.26
+UE_REF = {float(r["x_H"]): float(r["Ue_Uref"]) for r in csv.DictReader(
+    l for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data",
+                                 "backstep_driver1985_profiles", "stations.csv")) if not l.startswith("#"))
+          if r["alpha"] == "0"}
 DS = os.path.join(HERE, "..", "data", "backstep_driver1985_profiles")
 HUMP = os.path.join(HERE, "..", "data", "hump_greenblatt2006")
 MEHTA = os.path.join(HERE, "..", "data", "mixing_layer_mehta1991")
@@ -89,6 +93,19 @@ def part_e():
     S_e2 = sp.sqrt(tau) / (k * y)
     print(f"  E2: with l = kappa y and stress tau: Phi_m = {sp.simplify(k * y * S_e2 / ut)}, "
           f"Sigma^(1/2) = sqrt(tau)/u_tau; both -> 1 as tau -> u_tau^2")
+    # E3 (corrected after judge report 1): in a log layer U = u_tau(x) (ln(y u_tau/nu)/kappa + B), the
+    # convective part of C, int_0^y d_x(U^2) dy' + U V, is of order y d_x(u_tau^2) ln^2 y, so C/tau_w -> 0.
+    x_, nu, B = sp.symbols("x nu B", positive=True)
+    utx = sp.Function("u")(x_)
+    yy = sp.symbols("yy", positive=True)
+    Ul = utx * (sp.log(yy * utx / nu) / k + B)
+    conv = sp.integrate(sp.diff(Ul**2, x_), (yy, 0, y))
+    V = -sp.integrate(sp.diff(Ul, x_), (yy, 0, y))
+    Cc = sp.simplify(conv + Ul.subs(yy, y) * V)
+    lead = sp.limit(sp.simplify(Cc / (y * sp.log(y) ** 2)), y, 0)
+    print(f"  E3: C_conv/(y ln^2 y) as y -> 0 = {sp.simplify(lead)}  (finite: C = O(y d_x(u_tau^2) ln^2 y),"
+          " so C/tau_w -> 0)")
+    print("  E2 limit applies for y+ >> A (D -> 1), not at the wall itself")
     print("  E4: parallel rows have d(tau_w)/dx = 0 and attached layers tau_w > 0: no reattachment point exists, so a")
     print("      construction triggered only by a negative-to-positive sign change of tau_w along a wall is absent there.")
 
@@ -182,6 +199,7 @@ def part_sa(P, cft, cps):
         cf, du = cf_at(cft, x)
         ok = cf > 0 and du < 0.3
         ut = np.sqrt(cf / 2) if cf > 0 else np.nan
+        ue_r = UE_REF.get(x, 1.0)
         dpdx = dpdx_at(cpt, x)
         X = x - X_R
         u1 = float(np.interp(1.0 + off, y, U))
@@ -190,7 +208,8 @@ def part_sa(P, cft, cps):
         Dp = 1 - np.exp(-yplus / A_PLUS) if ok else np.nan
         print(f"\n  x/H {x:5.1f}: Cf {cf:+.5f} (dCf/Cf {du:.2f}), u_tau {ut:.4f}, dP/dx {dpdx:+.4f}, y+ at d=0.15:"
               f" {yplus:6.0f} (D {Dp:.4f}); delta_ref = {dref:.3f} H (X = {X:.2f})")
-        print(f"   {'d':>5} {'R(E1)':>6} {'R(E2)':>6} {'Sig':>6} {'Phi':>6} {'SigF':>6}  {'-uv*1e3':>7}")
+        print(f"   {'d':>5} {'R(E1)':>6} {'R(E2)':>6} {'Sig':>6} {'Phi':>6} {'SigF':>6}  {'-uv*1e3':>7}"
+              f"   | C_f on local U_e (U_e/U_ref {ue_r:.3f}): {'Sig_e':>6} {'Phi_e':>6}")
         mk = {"R": [], "Phi": [], "SigF": []}
         Rs = []
         eR = 0.15
@@ -215,7 +234,8 @@ def part_sa(P, cft, cps):
             mk["Phi"].append((dd, abs(Phi - 1) <= ePhi if ok else None))
             mk["SigF"].append((dd, abs(SigF - 1) <= eS if ok and np.isfinite(SigF) else None))
             f = lambda v: f"{v:6.2f}" if np.isfinite(v) else f"{'-':>6}"
-            print(f"   {dd:5.2f} {R1:6.2f} {R2:6.2f} {f(Sig)} {f(Phi)} {f(SigF)}  {1e3 * uvi[j]:7.2f}")
+            print(f"   {dd:5.2f} {R1:6.2f} {R2:6.2f} {f(Sig)} {f(Phi)} {f(SigF)}  {1e3 * uvi[j]:7.2f}"
+                  f"   |                                {f(Sig / ue_r**2)} {f(Phi / ue_r)}")
         ed = {}
         for kk, lst in mk.items():
             if not lst or lst[0][1] is None:
@@ -234,6 +254,8 @@ def part_sa(P, cft, cps):
         contrary = x > 0 and dref >= 0.3 and len(above) > 0 and all(above)
         oc = ("resolved" if resolved else "CONTRARY to #45" if contrary else
               "unresolved" if ed["R"] == "unres" else "-")
+        if oc == "unresolved" and ed["SigF"] not in ("unres", "n/e"):
+            oc = "not covered by the declared outcomes (delta_SigF resolved, delta_R not); listed as unresolved"
         edges[x] = (ed, dref, oc)
         print(f"   edges: delta_R {ed['R']}, delta_Phi {ed['Phi']}, delta_SigF {ed['SigF']}  -> {oc}")
     print("\n  S-a summary (edges in H; 'unres' = lowest evaluable height out of band; n/e = not evaluable):")
@@ -253,8 +275,12 @@ def part_pitot(cft):
     ue = {(r["table"], r["profile"]): float(r["Ue_ms"]) for r in th}
     ue_ref = ue[("a", "step_z0")]
     out = {}
+    print("  C: C_f taken on the local U_e (u_tau/U_e = sqrt(Cf/2)); the C_f reference velocity is not stated in")
+    print("  raw/bakstp2.dat Table 3, so A/B (C_f on U_ref) and C bracket it. '*' = inside the declared band 1 +- e,")
+    print("  e = 0.10 + dCf/Cf/2")
     for tab, x, xcf, ldv in (("a", -4, -3.956, 1.0), ("b", 36, 35.994, 0.944)):
         cf, du = cf_at(cft, xcf)
+        eb = 0.10 + du / 2
         for prof in ("step_z0", "step_zm2", "step_zp2"):
             d = [r for r in rr if r["table"] == tab and r["profile"] == prof]
             y = np.array([float(r["y_mm"]) for r in d]) / 12.7
@@ -264,18 +290,19 @@ def part_pitot(cft):
             ly = np.log(y)
             sl = slope_e1(ly, u)
             ratA = ue[(tab, prof)] / ue_ref
-            for lab, rat in (("A", ratA), ("B", ldv)):
+            for lab, rat in (("A", ratA), ("B", ldv), ("C", 1.0)):
                 ute = np.sqrt(cf / 2) / rat
                 phi = KAPPA * sl / ute
                 sel = (y[1:-1] >= 0.05) & (y[1:-1] <= 0.6)
                 yp = y[1:-1] * np.sqrt(cf / 2) * RE_H
-                txt = " ".join(f"{a:.2f}:{b:.2f}" for a, b in zip(y[1:-1][sel], phi[sel]))
-                if prof == "step_z0" or lab == "A":
+                txt = " ".join(f"{a:.2f}:{b:.2f}{'*' if abs(b - 1) <= eb else ' '}"
+                               for a, b in zip(y[1:-1][sel], phi[sel]))
+                if prof == "step_z0" or lab in ("A", "C"):
                     print(f"   x/H {x:3d} {prof:<8} {lab}: Cf {cf:.5f} Ue/Uref {rat:.3f}  y/H:Phi  {txt}"
                           f"  (y+ {yp[sel].min():.0f}-{yp[sel].max():.0f})")
                 out[(x, prof, lab)] = (np.median(phi[sel]), phi[sel].min(), phi[sel].max())
     print("   medians of Phi over y/H 0.05-0.6: " + "; ".join(f"x/H {k[0]} {k[1]} {k[2]} {v[0]:.2f} ({v[1]:.2f}-{v[2]:.2f})"
-                                                           for k, v in out.items() if k[2] == "A" or k[1] == "step_z0"))
+                                                           for k, v in out.items() if k[2] in ("A", "C") or k[1] == "step_z0"))
     return out
 
 
@@ -322,6 +349,11 @@ def part_sb(P, cft, cps, mref):
     d0_up = tw_up / abs(dp_up) if dp_up < 0 else np.inf
     d99_up, f_up = pitot_delta99("a", "step_z0")
     d99_r = max(pitot_delta99("a", "opp_z0")[0], pitot_delta99("b", "opp_z0")[0])
+    tw_c = cf_at(cft, -1.0)[0] / 2
+    dp_c = dpdx_at(cpt, -1.0)
+    print(f"  control for the clip form: at x/H -1 (attached, S-a 'resolved' wall-like at d 0.15-0.3) th = clip(1 + d"
+          f" dP/dx/tau_w) vanishes beyond d = {tw_c / -dp_c:.3f} H: the clip form (C = 0, bl.py:91) zeroes a wall-like"
+          f" layer, so the lip-foot clip column below is WITHDRAWN as an ownership test")
     print(f"  lip foot (end of the upstream wall): tau_w {tw_up:.5f}, dP/dx {dp_up:+.4f} (C_p x/H -0.5 to 0) ->"
           f" th_up = 0 beyond d0 = {d0_up:.3f} H (clip reading); delta99_up {d99_up:.3f} H"
           f"{'' if f_up else ' (lower bound)'} -> omega_up = 0 beyond c_eff delta99 = {C_EFF * d99_up:.3f} H")
@@ -346,7 +378,8 @@ def part_sb(P, cft, cps, mref):
             floor = "sign?"
         elif tw < 0 and dpdx > 0:
             y0 = -tw / dpdx
-            floor = "FAIL" if y0 < r["lo"] else "not test"
+            dcp = float(np.interp(x + 0.5, xs, cs) - np.interp(x - 0.5, xs, cs))
+            floor = ("FAIL" if abs(dcp) > 0.009 * np.sqrt(2) else "FAIL(Cp?)") if y0 < r["lo"] else "not test"
         elif tw < 0 and dpdx <= 0:
             y0 = np.inf
             floor = "not test"
@@ -367,6 +400,8 @@ def part_sb(P, cft, cps, mref):
               f" {cf:+9.5f} {dpdx:+7.4f} {y0:8.3f} {floor:>9} {dlmin:8.3f} {lipc:>9} {lipa:>8} {roof:>6}"
               f" {res[x]['lpk_b']:6.3f} {res[x]['lb_b']:6.3f} {q:5.2f} {r['hi'] / r['lo']:5.2f} {dl[1] / dl[0]:5.2f}"
               f" {(9 - r['hi']) / (9 - r['lo']):6.2f}")
+    print("  (FAIL(Cp?) = the C_p change over +-0.5 H is within the stated C_p uncertainty (+-0.009 per point), so the"
+          " sign of dP/dx is not established)")
     print("  (* = the half-stress band reaches the lowest LDV point: y_lo is that point and b_uv a lower bound;"
           " 'sign?' = C_f interpolated between table points of opposite sign)")
     m1 = np.array([v[1] for v in mref])
@@ -389,7 +424,9 @@ def part_sb(P, cft, cps, mref):
         v = np.array([res[x][key] for x in idx])
         print(f"  l_pk/(kappa d), {name:<13}: {v.min():.3f}-{v.max():.3f}, max/min x{v.max() / v.min():.2f}")
     for key in ("floor", "lipc", "lipa", "roof"):
-        print(f"  b1 {key:<5}: FAIL at x/H {[x for x in SB_STATIONS if res[x][key] == 'FAIL']}")
+        print(f"  b1 {key:<5}: FAIL at x/H {[x for x in SB_STATIONS if res[x][key] == 'FAIL']}"
+              f"{'  (withdrawn, see control)' if key == 'lipc' else ''}"
+              f"{'; within C_p spread at ' + str([x for x in SB_STATIONS if res[x][key] == 'FAIL(Cp?)']) if key == 'floor' else ''}")
     return res, (mlo, mhi, wlo, whi)
 
 
@@ -455,19 +492,22 @@ def part_h(mref):
         print(f"   x/c {s}: Cf {c:+.5f} +- {cu:.5f}, u_tau {ut:.4f}, dP/dx {dpdx(s):+.4f}; lowest PIV d = {d[0]:.4f} c"
               f" (y+ {d[0] * ut / nu if c > 0 else np.nan:.0f}), spacing {np.median(np.diff(y)):.4f} c, U(lowest) {U[0]:.3f}")
         rows = []
+        dx_ = np.median(np.diff(y))
+        near = lambda dd: dd <= d[0] + 2 * dx_ + 1e-9
         for j in range(min(14, len(di))):
             R = np.sqrt(abs(st_[j])) / abs(s1[j]) / (KAPPA * di[j]) if s1[j] > 0 else np.nan
             Sig = st_[j] / ut**2 if c > 0 else np.nan
             Phi = KAPPA * di[j] * s1[j] / ut if c > 0 else np.nan
-            rows.append((di[j], R, Sig, Phi, s1[j] > 0))
+            rows.append((di[j], R, Sig, Phi, s1[j] > 0, near(di[j])))
             print(f"     d {di[j]:.4f} (d/h {di[j] / 0.128:.3f}): R {R:6.2f}  Sig {Sig:6.2f}  Phi {Phi:6.2f}"
-                  f"  -uv {1e3 * st_[j]:.2f}e-3{'' if s1[j] > 0 else '  [slope <= 0, excluded]'}")
-        valid = [r for r in rows if r[4] and np.isfinite(r[1])]
-        out_a[s] = valid
-    def outcome(skip):
+                  f"  -uv {1e3 * st_[j]:.2f}e-3{'' if s1[j] > 0 else '  [slope <= 0, excluded]'}"
+                  f"{'  [within 2 PIV spacings of the lowest point, excluded by the declared rule]' if near(di[j]) else ''}")
+        out_a[s] = ([r for r in rows if r[4] and np.isfinite(r[1]) and not r[5]],
+                    [r for r in rows if r[4] and np.isfinite(r[1])])
+    def outcome(which):
         cls = []
         for s in (1.2, 1.3):
-            v = out_a[s][skip:skip + 2]
+            v = out_a[s][which][:2]
             if len(v) < 2:
                 cls.append("insufficient")
             elif all(r[1] > 1.27 for r in v):
@@ -480,9 +520,11 @@ def part_h(mref):
                "contrary" if all(c == "wall-like" for c in cls) else "mixed")
         return cls, tot
     cls, tot = outcome(0)
-    print(f"   H-a outcome (declared rule, lowest two valid points): x/c 1.2 {cls[0]}, 1.3 {cls[1]} -> {tot}")
-    cls2, tot2 = outcome(2)
-    print(f"   sensitivity (labelled, not the declared rule): skipping the two lowest valid points: {cls2} -> {tot2}")
+    print(f"   H-a outcome (declared rule: lowest two valid points after the declared exclusion): x/c 1.2 {cls[0]},"
+          f" 1.3 {cls[1]} -> {tot}")
+    cls2, tot2 = outcome(1)
+    print(f"   sensitivity (labelled, not the declared rule): without the 2-spacing exclusion: {cls2} -> {tot2}")
+    print("   note: x/c 1.2-1.3 is 0.7-1.5 h past reattachment, the analogue of D&S x/H 7-8 (imported stress), not of x/H 20-32")
     # H-b
     print("\n  H-b (#40, #46) shear-layer stations: band of -uv >= half peak (d < 0.25 c), th_floor zero d0, width ratio")
     mlo = min(min(v[1], v[2]) for v in mref)
@@ -515,6 +557,31 @@ def part_h(mref):
     return out_a, hres
 
 
+def part_alpha6(P):
+    """D43 section 6 (revised after judge report 1): the alpha = 6 estimator fixed unambiguously, its score on an
+    exact log layer, and the alpha = 0 values under it. alpha = 6 data are NOT read here."""
+    print("\n" + "=" * 112)
+    print("PART A6. Estimator for the alpha = 6 expectation (D43 section 6); alpha = 6 data not read")
+    print("  R_lo = sqrt(-uv)/(kappa d max(s_below, s_above)) with one-sided slopes s to the adjacent LDV points (the")
+    print("  lower R); R_log = the same estimator applied to an exact log layer U = A ln y on the same three heights;")
+    print("  R_rel = R_lo/R_log (an exact log layer with l = kappa y scores R_rel = 1 at every height)")
+    def rlog(dm, d0, dp):
+        sb, sa = np.log(d0 / dm) / (d0 - dm), np.log(dp / d0) / (dp - d0)
+        return (1 / d0) / max(sb, sa)
+    for x in (20, 32):
+        p = P[x]
+        y, U, uv = p["y_H"], p["U"], p["uv"]
+        txt = []
+        for dd in (0.15, 0.2, 0.3, 0.4):
+            k = int(np.argmin(np.abs(y - dd)))
+            sb = (U[k] - U[k - 1]) / (y[k] - y[k - 1])
+            sa = (U[k + 1] - U[k]) / (y[k + 1] - y[k])
+            Rlo = np.sqrt(abs(uv[k])) / (KAPPA * dd * max(sb, sa))
+            Rl = rlog(y[k - 1], y[k], y[k + 1])
+            txt.append(f"d {dd}: R_lo {Rlo:.2f} R_log {Rl:.2f} R_rel {Rlo / Rl:.2f}")
+        print(f"  alpha = 0, x/H {x}: " + "; ".join(txt))
+
+
 def main():
     part_e()
     P = ds_profiles()
@@ -527,6 +594,7 @@ def main():
     tick("S-b done")
     part_h(mref)
     tick("H done")
+    part_alpha6(P)
 
 
 if __name__ == "__main__":
