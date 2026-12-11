@@ -40,4 +40,43 @@ Each of these was found here as a judged negative. Whether it is textbook, and u
   the wake-to-jet ratio; any non-local model on adverse pressure gradient or recovery after reattachment; a
   flow-derived width that passes the channel exam without wall distance.
 
+**Corrected by the `nonlocal` lead after reading Villermaux (2025) in full (2026-12-11):** (a) its wall form uses a
+different transfer velocity from its free-shear form (a symmetric window about y, not a one-sided average) and
+assumes constant total stress even in the channel; (b) in the wake the paper drops a factor F(0) = 1/(2√(πa)), about
+4, and its wake diffusivity is a quarter of Schlichting's for the same data, so the wake constant cannot be taken from
+the paper; (c) only the mixing-layer rate is argued from first principles, through an asserted factor of 2.
+
 Both reports are leads, read mostly from abstracts. A lead must read the full text before citing a claim.
+
+### Line `wildcard`: bound on the wake/plane-jet spreading ratio (2026-12-11) — [full report](prior_art_reports/wildcard_wake_jet_bound.md)
+
+- The class bound itself (ratio strictly inside (1/4, 1/2) for every local shape law scaled on U_s and y_half) was
+  not found published. Townsend, Tennekes & Lumley, Rodi and George could not be opened, so this is moderate
+  confidence.
+- Two members of the class are published and were read: the uniform eddy-viscosity solutions (Pope ch. 5, via lecture
+  notes) give a ratio of 0.446 at equal R_T, and Schlichting (NACA TM-1218) states that the mixing-length constant must
+  differ between the wake (0.207) and the jet boundary (0.0682).
+- Fixed-constant transport models, which are outside the class, under-spread the far wake by about 30% while
+  matching the jet (Bardina et al. 1997).
+
+### Line `nonlocal`: scale-free Hilbert closure; temporal vs spatial jets (2026-12-11) — [full report](prior_art_reports/nonlocal_hilbert_and_temporal_spatial.md)
+
+- The linear version is published (Epps & Cushman-Roisin 2018): the friction velocity is imposed, the domain is simply
+  truncated at the wall, and the constant is fitted (0.192); κ is not derived. Tested on a boundary layer and Couette
+  only. A quadratic scale-free non-local closure exists (Cushman-Roisin & Jenkins 2006, closed access, not read): it is
+  the nearest published form and should be obtained and tested as published. No Hilbert-squared form, wall mirroring
+  or free-shear test was found.
+- Temporal and spatial wakes are stated equivalent only at small deficit (Ghosal & Rogers 1997), with non-unique
+  self-similar states. No published equivalence for jets, and no published comparison of eddy viscosity per
+  (velocity × width) between temporal and spatial plane jets on the same profile was found.
+
+### Line `stability`: transient-growth thresholds in free shear; Lessen (2026-12-11) — [full report](prior_art_reports/stability_transient_growth_and_lessen.md)
+
+- No paper was found that uses a transient-growth or resolvent-gain threshold to predict a spreading rate or any mean
+  quantity of a jet, wake or mixing layer. The nearest precedent (Markeviciute & Kerswell 2024) is a channel
+  diagnostic with DNS input.
+- Resolvent work on turbulent round jets (Pickering et al. 2020, 2021, read) finds the mean stable, gains and mode
+  shapes dependent on the eddy-viscosity model, and that model's coefficient fitted to data. No turbulent-mean study
+  of a plane jet or plane wake, and no round/plane comparison, was found.
+- Lessen 1974-78 could not be opened lawfully. Whether those papers predict the spreading rates or take them from
+  measurement is still unknown; no citing paper quoting his numbers was found.

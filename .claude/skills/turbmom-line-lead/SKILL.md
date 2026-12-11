@@ -53,8 +53,14 @@ coordinator obtains and stores. Derivation and result numbers are reserved throu
 
 ## Children
 
-At most one child session at a time (model and effort as the owner set them in the parent skill), on a branch
+At most one child session at a time, on model `opus` with effort `medium` (owner setting, 2026-12-11: you and
+everything you start run on `opus` at `medium`; pass both explicitly), on a branch
 `line/<id>-<topic>`, archived when its work is merged into your branch. The usage limit is shared by every line.
+
+You are a peer of the coordinator, not its subordinate (owner setting, 2026-12-11): your session is permanent and
+pinned, you may challenge the coordinator's reading of a result or the process, and you may message another lead
+directly to share a fact, ask for a check or propose a joint test. The coordinator alone holds main, the benchmark,
+the vaults and the judge calls, so that no line marks its own work.
 
 ## Reporting
 
