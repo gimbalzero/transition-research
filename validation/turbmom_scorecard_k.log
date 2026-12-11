@@ -1,0 +1,149 @@
+K-series scorecard with baselines (src/turbmom/scorecard.py): the same rows, data and targets for every model
+  Principle  = {'path': 'sigma', 'closure': 'principle'}
+  k-w 2006   = {'path': 'komega'}
+  S-A        = {'path': 'sa'}
+  R74 consts = {'path': 'kl', 'C': 0.1374, 'CD': 0.8371, 'sk': 1.0, 'cn': None, 'G': None, 'mix_f': 1.0, 'wall_const': None, 'eps_cap': None, 'bl_lam': 1.0, 'share': None}
+  K1         = {'path': 'kl', 'C': 0.12365999999999999, 'CD': 0.8371, 'sk': 1.0, 'cn': 0.37, 'G': 'self', 'mix_f': 1.4142135623730951, 'wall_const': {'C': 0.12365999999999999, 'CD': 0.8371}, 'eps_cap': 1.0, 'bl_lam': 0.7071067811865475, 'share': None}
+  K2 c1.0    = {'path': 'kl', 'C': 0.10305, 'CD': 0.8371, 'sk': 1.0, 'cn': 0.37, 'G': 'self', 'mix_f': 1.4142135623730951, 'wall_const': None, 'eps_cap': 1.0, 'bl_lam': 1.0, 'share': {'phi_inf': 0.5, 'xi': 0.175, 'damped': False}}
+  K2 c1.65   = {'path': 'kl', 'C': 0.10305, 'CD': 0.8371, 'sk': 1.0, 'cn': 0.37, 'G': 'self', 'mix_f': 1.4142135623730951, 'wall_const': None, 'eps_cap': 1.65, 'bl_lam': 1.0, 'share': {'phi_inf': 0.5, 'xi': 0.175, 'damped': False}}
+  K2B c1.0   = {'path': 'kl', 'C': 0.10305, 'CD': 0.8371, 'sk': 1.0, 'cn': 0.37, 'G': 'self', 'mix_f': 1.4142135623730951, 'wall_const': None, 'eps_cap': 1.0, 'bl_lam': 1.0, 'share': {'phi_inf': 0.5, 'xi': 0.175, 'damped': True}}
+primary configuration: scorecard full mode (the published grids) + {"kl_mix": [2401, 4801], "kl_n": 1600, "kl_sim_n": 2001, "mix_rm": true, "zhi_dx": 0.01, "zhi_end": 52000.0, "zhi_n": 640, "zpghi": true}
+coarse configuration (grid check): full mode + {"apg_dx": 0.04, "kkh_n": 601, "kl_mix": [1201, 2401], "kl_n": 800, "kl_sim_n": 1001, "mix_dx": 0.02, "mix_n": 401, "mix_rm": true, "par_n": 200, "sim_n": 501, "wj_dx": 0.01, "wm_dx": 0.02, "zhi_dx": 0.02, "zhi_n": 320, "zpg_dx": 0.04, "zpghi": true}
+pass: inside the band; DNS +-3% and LES +-5% are harness tolerances; high-Re BL C_f +-1.5%, H +-2% (Result 95)
+cell: value, * = a solver stop test was not met, † = primary and coarse differ by more than 2%, ✓/✗ = inside/outside; – = no solver on this path (see notes)
+discriminating = k-w 2006 fails the row (outside the band or no value)
+
+1. Every row (primary configuration)
+
+| Row | Quantity | Target | discriminating | Principle | k-w 2006 | S-A | R74 consts | K1 | K2 c1.0 | K2 c1.65 | K2B c1.0 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| channel, Re_tau 186 | drag error % | DNS (±3%) | yes | +1.7% ✓ | +6.6% ✗ | -3.0% ✗ | +1.0% ✓ | -6.3% ✗ | -12.8% ✗ | +0.7% ✓ | -2.5% ✓ |
+| channel, Re_tau 550 | drag error % | DNS (±3%) | no | -1.7% ✓ | -0.5% ✓ | -1.4% ✓ | -1.8% ✓ | -7.4% ✗ | -12.4% ✗ | -2.1% ✓ | -2.8% ✓ |
+| channel, Re_tau 934 | drag error % | DNS (±3%) | no | +0.2% ✓ | +0.6% ✓ | +1.5% ✓ | +0.1% ✓ | -5.1% ✗ | -10.0% ✗ | -0.1% ✓ | -0.6% ✓ |
+| channel, Re_tau 2000 | drag error % | DNS (±3%) | no | +0.6% ✓ | +0.2% ✓ | +2.5% ✓ | +0.5% ✓ | -4.3% ✗ | -8.8% ✗ | +0.3% ✓ | -0.1% ✓ |
+| channel, Re_tau 4179 | drag error % | DNS (±3%) | no | -0.5% ✓ | -1.2% ✓ | +1.8% ✓ | -0.6% ✓ | -5.0% ✗ | -9.2% ✗ | -0.8% ✓ | -1.1% ✓ |
+| pipe, Re_tau 496 | drag error % | DNS (±3%) | no | +0.1% ✓ | +2.9% ✓ | +1.3% ✓ | -0.9% ✓ | -7.7% ✗ | -13.7% ✗ | -1.1% ✓ | -4.0% ✗ |
+| pipe, Re_tau 1132 | drag error % | DNS (±3%) | no | +1.4% ✓ | +2.6% ✓ | +4.5% ✗ | +0.6% ✓ | -5.4% ✗ | -10.8% ✗ | +0.4% ✓ | -1.5% ✓ |
+| pipe, Re_tau 1972 | drag error % | DNS (±3%) | no | +1.9% ✓ | +2.4% ✓ | +5.5% ✗ | +1.0% ✓ | -4.6% ✗ | -9.7% ✗ | +0.9% ✓ | -0.8% ✓ |
+| pipe, Re_tau 3027 | drag error % | DNS (±3%) | no | +1.4% ✓ | +1.6% ✓ | +5.2% ✗ | +0.6% ✓ | -4.7% ✗ | -9.6% ✗ | +0.5% ✓ | -1.1% ✓ |
+| pipe, Re_tau 6008 | drag error % | DNS (±3%) | no | +1.4% ✓ | +1.1% ✓ | +5.4% ✗ | +0.6% ✓ | -4.4% ✗ | -8.9% ✗ | +0.5% ✓ | -0.9% ✓ |
+| pipe, Re_tau 12055 | drag error % | DNS (±3%) | no | +0.8% ✓ | +0.3% ✓ | +4.9% ✗ | +0.1% ✓ | -4.5% ✗ | -8.8% ✗ | -0.0% ✓ | -1.3% ✓ |
+| open channel, Re_tau 181 | drag error % | DNS (±3%) | yes | +3.5% ✗ | +8.6% ✗ | -1.5% ✓ | +2.8% ✓ | -4.7% ✗ | -11.4% ✗ | +2.4% ✓ | -0.9% ✓ |
+| open channel, Re_tau 541 | drag error % | DNS (±3%) | no | +1.0% ✓ | +2.3% ✓ | +1.2% ✓ | +0.9% ✓ | -4.8% ✗ | -10.1% ✗ | +0.6% ✓ | -0.1% ✓ |
+| open channel, Re_tau 994 | drag error % | DNS (±3%) | no | +1.5% ✓ | +1.8% ✓ | +2.8% ✓ | +1.4% ✓ | -3.9% ✗ | -8.8% ✗ | +1.1% ✓ | +0.7% ✓ |
+| open channel, Re_tau 1996 | drag error % | DNS (±3%) | no | +1.4% ✓ | +1.0% ✓ | +3.3% ✗ | +1.2% ✓ | -3.6% ✗ | -8.1% ✗ | +1.0% ✓ | +0.6% ✓ |
+| open channel, Re_tau 3009 | drag error % | DNS (±3%) | no | +0.4% ✓ | -0.3% ✓ | +2.5% ✓ | +0.2% ✓ | -4.4% ✗ | -8.7% ✗ | +0.0% ✓ | -0.3% ✓ |
+| open channel, Re_tau 6010 | drag error % | DNS (±3%) | no | +1.1% ✓ | +0.2% ✓ | +3.5% ✗ | +1.0% ✓ | -3.3% ✗ | -7.4% ✗ | +0.8% ✓ | +0.5% ✓ |
+| plane Couette, Re_tau 170 | drag error % | DNS (±3%) | yes | -3.5% ✗ | -9.8% ✗ | -16.9% ✗ | -14.4% ✗ | -20.5% ✗ | – | – | – |
+| plane Couette, Re_tau 258 | drag error % | DNS (±3%) | yes | -3.9% ✗ | -10.4% ✗ | -15.7% ✗ | -14.1% ✗ | -19.8% ✗ | – | – | – |
+| plane Couette, Re_tau 509 | drag error % | DNS (±3%) | yes | -7.0% ✗ | -13.3% ✗ | -16.8% ✗ | -16.0% ✗ | -21.2% ✗ | – | – | – |
+| plane Couette, Re_tau 989 | drag error % | DNS (±3%) | yes | -6.3% ✗ | -12.5% ✗ | -15.1% ✗ | -14.8% ✗ | -19.6% ✗ | – | – | – |
+| plane Couette, Re_tau 1033 | drag error % | DNS (±3%) | yes | -5.5% ✗ | -11.8% ✗ | -14.4% ✗ | -14.0% ✗ | -18.9% ✗ | – | – | – |
+| plane Couette, Re_tau 1975 | drag error % | DNS (±3%) | yes | -2.7% ✓ | -8.9% ✗ | -11.0% ✗ | -10.9% ✗ | -15.7% ✗ | – | – | – |
+| Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | Re_tau 148 | no | -0.1% ✓ | -0.3% ✓ | – | +0.2% ✓ | -0.5% ✓ | – | – | – |
+| Couette-Poiseuille (KKH), CP1 | Re_tau error % (moving wall) | Re_tau 79.0 | no | +0.1% ✓ | +0.8% ✓ | – | -0.9% ✓ | +1.7% ✓ | – | – | – |
+| Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | Re_tau 152 | no | -0.3% ✓ | -0.1% ✓ | – | -0.1% ✓ | -1.2% ✓ | – | – | – |
+| Couette-Poiseuille (KKH), CP2 | Re_tau error % (moving wall) | Re_tau 49.0 | yes | +11.2% ✗ | +9.0% ✗ | – | +9.5% ✗ | +18.2% ✗ | – | – | – |
+| Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | Re_tau 154 | no | -1.1% ✓ | -1.5% ✓ | – | -0.7% ✓ | -2.6% ✓ | – | – | – |
+| Couette-Poiseuille (KKH), CP3 | Re_tau error % (moving wall) | Re_tau 17.7 | yes | +55.3% ✗ | +72.6% ✗ | – | +32.7% ✗ | +114.0% ✗ | – | – | – |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 1007 | C_f error % | DNS (±3%) | no | -6.3% ✗ | -2.8% ✓ | -7.0% ✗ | +3.5% ✗ | -12.5% ✗ | -8.3% ✗ | +3.5% ✗ | +0.1% ✓ |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 1421 | C_f error % | DNS (±3%) | no | -5.3% ✗ | -1.3% ✓ | -4.4% ✗ | +5.2% ✗ | -10.3% ✗ | -6.2% ✗ | +5.1% ✗ | +2.3% ✓ |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 2001 | C_f error % | DNS (±3%) | no | -3.5% ✗ | +1.5% ✓ | -1.2%† ✓ | +7.1% ✗ | -8.1% ✗ | -4.0% ✗ | +7.0% ✗ | +4.4% ✗ |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 2537 | C_f error % | DNS (±3%) | no | -2.2% ✓ | +2.9% ✓ | +1.1%† ✓ | +8.3% ✗ | -6.7% ✗ | -2.6% ✓ | +8.2% ✗ | +5.7% ✗ |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 3032 | C_f error % | DNS (±3%) | yes | -1.5% ✓ | +3.5% ✗ | +2.7%† ✓ | +9.0% ✗ | -5.9% ✗ | -1.8% ✓ | +8.9% ✗ | +6.4% ✗ |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 3274 | C_f error % | DNS (±3%) | yes | -0.9% ✓ | +4.1% ✗ | +3.8%† ✗ | +9.6% ✗ | -5.2% ✗ | -1.2% ✓ | +9.5% ✗ | +7.0% ✗ |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 3626 | C_f error % | DNS (±3%) | yes | -0.7% ✓ | +4.1% ✗ | +4.6%† ✗ | +9.7% ✗ | -5.0% ✗ | -1.0% ✓ | +9.6% ✗ | +7.2% ✗ |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 3969 | C_f error % | DNS (±3%) | yes | -0.2% ✓ | +4.6% ✗ | +5.7%† ✗ | +10.3% ✗ | -4.4% ✗ | -0.4% ✓ | +10.1% ✗ | +7.7% ✗ |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 4061 | C_f error % | DNS (±3%) | yes | -0.1% ✓ | +4.6% ✗ | +6.0%† ✗ | +10.3% ✗ | -4.3% ✗ | -0.3% ✓ | +10.2% ✗ | +7.8% ✗ |
+| APG boundary layer (marched from x = 347), b1n x = 600 | C_f error % | LES (±5%) | yes | -16.2% ✗ | -9.5% ✗ | -16.0% ✗ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), b1n x = 1500 | C_f error % | LES (±5%) | no | -8.7% ✗ | +3.3% ✓ | -4.3% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), b1n x = 1800 | C_f error % | LES (±5%) | yes | -7.1% ✗ | +5.9% ✗ | -2.1% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), b1n x = 2100 | C_f error % | LES (±5%) | yes | -6.4% ✗ | +6.9% ✗ | -0.9% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), b1n x = 2300 | C_f error % | LES (±5%) | yes | -5.8% ✗ | +7.6% ✗ | +0.0% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), b2n x = 600 | C_f error % | LES (±5%) | yes | -19.0% ✗ | -10.9%† ✗ | -19.2% ✗ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), b2n x = 1500 | C_f error % | LES (±5%) | yes | -8.4%† ✗ | +8.5% ✗ | -5.2% ✗ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), b2n x = 1800 | C_f error % | LES (±5%) | yes | -7.2%† ✗ | +11.1% ✗ | -3.1% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), b2n x = 2100 | C_f error % | LES (±5%) | yes | -7.2%† ✗ | +11.5% ✗ | -2.1% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), b2n x = 2300 | C_f error % | LES (±5%) | yes | -6.1%† ✗ | +12.2% ✗ | -0.8% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), m13n x = 600 | C_f error % | LES (±5%) | yes | -18.8%† ✗ | -11.7%† ✗ | -19.3% ✗ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), m13n x = 1500 | C_f error % | LES (±5%) | no | -8.4% ✗ | -4.0% ✓ | -3.5% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), m13n x = 1800 | C_f error % | LES (±5%) | no | -8.1% ✗ | -0.8% ✓ | -2.2% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), m13n x = 2100 | C_f error % | LES (±5%) | no | -7.3% ✗ | +2.2% ✓ | -0.7% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), m13n x = 2300 | C_f error % | LES (±5%) | no | -7.9% ✗ | +2.5% ✓ | -1.1% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), m16n x = 600 | C_f error % | LES (±5%) | yes | -21.8%† ✗ | -10.5%† ✗ | -22.4% ✗ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), m16n x = 1500 | C_f error % | LES (±5%) | yes | -7.8%† ✗ | +12.8%† ✗ | -4.3% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), m16n x = 1800 | C_f error % | LES (±5%) | yes | -7.4%† ✗ | +14.0% ✗ | -2.6% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), m16n x = 2100 | C_f error % | LES (±5%) | yes | -7.8% ✗ | +13.3% ✗ | -1.5% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), m16n x = 2300 | C_f error % | LES (±5%) | yes | -8.4%† ✗ | +11.5% ✗ | -2.0% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), m18n x = 600 | C_f error % | LES (±5%) | yes | -21.2%† ✗ | -10.0%† ✗ | -21.5% ✗ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), m18n x = 1500 | C_f error % | LES (±5%) | yes | -5.1%† ✗ | +20.6%† ✗ | -5.2% ✗ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), m18n x = 1800 | C_f error % | LES (±5%) | yes | -4.1%† ✓ | +22.6%† ✗ | -2.3% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), m18n x = 2100 | C_f error % | LES (±5%) | yes | -2.9% ✓ | +23.4%† ✗ | +0.3% ✓ | – | – | – | – | – |
+| APG boundary layer (marched from x = 347), m18n x = 2300 | C_f error % | LES (±5%) | yes | -8.8%† ✗ | +14.0% ✗ | -4.9% ✓ | – | – | – | – | – |
+| plane jet, self-similar | spreading rate S | 0.100-0.110 | no | 0.1814 ✗ | 0.1069* ✓ | 0.1434 ✗ | 0.1751 ✗ | 0.1343 ✗ | 0.1031 ✓ | 0.1031 ✓ | 0.1031 ✓ |
+| round jet, self-similar | spreading rate S | 0.086-0.102 | no | 0.1239 ✗ | 0.0913* ✓ | 0.3738*† ✗ | 0.2330 ✗ | 0.1256 ✗ | 0.0953 ✓ | 0.0953 ✓ | 0.0953 ✓ |
+| plane wake, self-similar | spreading rate S | 0.060-0.105 | yes | 0.0695 ✓ | 0.1103* ✗ | 0.3108*† ✗ | 0.0850 ✓ | 0.0716 ✓ | 0.0534 ✗ | 0.0534 ✗ | 0.0534 ✗ |
+| plane wake, marched in physical coordinates, y_1/2 15-30 | spreading rate S | 0.060-0.105 | yes | 0.0684 ✓ | 0.0370 ✗ | 0.1189 ✗ | – | – | – | – | – |
+| mixing layer, r = 0 (marched) | spreading rate S | 0.06-0.11 | yes | 0.0769† ✓ | 0.1338† ✗ | 0.1533† ✗ | 0.0514 ✗ | 0.0826 ✓ | 0.0642 ✓ | 0.0642 ✓ | 0.0642 ✓ |
+| mixing layer, r = 0.6 (marched) | spreading rate S | 0.06-0.11 | yes | 0.0580 ✗ | 0.0458 ✗ | 0.0672 ✓ | 0.0521 ✗ | 0.0832 ✓ | 0.0648 ✓ | 0.0648 ✓ | 0.0648 ✓ |
+| mixing layer, r = 0.9 (marched) | spreading rate S | 0.06-0.11 | yes | 0.0580 ✗ | 0.0435 ✗ | 0.0666 ✓ | 0.0521 ✗ | 0.0832 ✓ | 0.0649 ✓ | 0.0649 ✓ | 0.0649 ✓ |
+| wall jet, marched | spreading rate S | 0.073-0.081 | yes | 0.0694 ✗ | 0.0991 ✗ | – | – | – | – | – | – |
+| wall jet, marched | y_m/y_1/2 | 0.13-0.17 | yes | 0.117† ✗ | 0.103† ✗ | – | – | – | – | – | – |
+| ratio, self-similar | S_wake / S_plane jet | 0.55-1.05 | no | 0.38 ✗ | 1.03* ✓ | 2.17*† ✗ | 0.49 ✗ | 0.53 ✗ | 0.52 ✗ | 0.52 ✗ | 0.52 ✗ |
+| ratio, self-similar | S_round / S_plane | 0.82-1.0 | no | 0.68 ✗ | 0.85* ✓ | 2.61*† ✗ | 1.33 ✗ | 0.94 ✓ | 0.92 ✓ | 0.92 ✓ | 0.92 ✓ |
+| ZPG boundary layer, high Re, Re_theta 15000 | C_f error % | oil film (±1.5%) | yes | -0.0% ✓ | +3.3% ✗ | +10.6%† ✗ | +9.6% ✗ | -3.5% ✗ | +0.1% ✓ | +9.5% ✗ | +7.4% ✗ |
+| ZPG boundary layer, high Re, Re_theta 27000 | C_f error % | oil film (±1.5%) | yes | +0.6% ✓ | +3.6% ✗ | +17.3%† ✗ | +9.8% ✗ | -2.7% ✗ | +0.7% ✓ | +9.8% ✗ | +7.7% ✗ |
+| ZPG boundary layer, high Re, Re_theta 50000 | C_f error % | oil film (±1.5%) | yes | +1.2% ✓ | +4.0% ✗ | +26.1%† ✗ | +10.0% ✗ | -2.0% ✗ | +1.3% ✓ | +10.0% ✗ | +8.0% ✗ |
+| ZPG boundary layer, high Re, Re_theta 15000 | H error % | H fit (±2%) | yes | -1.1% ✓ | -2.7% ✗ | -1.1% ✓ | -5.0% ✗ | +0.2% ✓ | -1.2% ✓ | -5.1% ✗ | -0.2% ✓ |
+| ZPG boundary layer, high Re, Re_theta 27000 | H error % | H fit (±2%) | yes | -1.1% ✓ | -2.7% ✗ | -0.4% ✓ | -4.9% ✗ | +0.2% ✓ | -1.2% ✓ | -4.9% ✗ | -0.3% ✓ |
+| ZPG boundary layer, high Re, Re_theta 50000 | H error % | H fit (±2%) | yes | -1.0% ✓ | -2.6% ✗ | +0.5% ✓ | -4.7% ✗ | +0.2% ✓ | -1.1% ✓ | -4.7% ✗ | -0.3% ✓ |
+| mixing layer, r = 0.6 | momentum-thickness growth r_m | 0.014-0.022 | yes | 0.0122 ✗ | 0.0095 ✗ | 0.0142 ✓ | 0.0110 ✗ | 0.0176 ✓ | 0.0137 ✗ | 0.0137 ✗ | 0.0137 ✗ |
+| mixing layer, r = 0.9 | momentum-thickness growth r_m | 0.014-0.022 | yes | 0.0122 ✗ | 0.0091 ✗ | 0.0141 ✓ | 0.0110 ✗ | 0.0176 ✓ | 0.0137 ✗ | 0.0137 ✗ | 0.0137 ✗ |
+
+2. Counts: rows passed / rows scored; the same on the discriminating rows; rows passed that are also grid-converged
+
+| Model | passed / scored | discriminating: passed / scored | passed and grid-converged | rows not grid-converged |
+|---|---|---|---|---|
+| Principle | 38/82 | 18/50 | 36 | 15 |
+| k-w 2006 | 32/82 | 0/50 | 32 | 10 |
+| S-A | 37/74 | 22/46 | 34 | 15 |
+| R74 consts | 22/54 | 3/27 | 22 | 0 |
+| K1 | 14/54 | 9/27 | 14 | 0 |
+| K2 c1.0 | 18/42 | 14/19 | 18 | 0 |
+| K2 c1.65 | 23/42 | 5/19 | 23 | 0 |
+| K2B c1.0 | 27/42 | 8/19 | 27 | 0 |
+
+3. Discriminating rows passed per model (rows k-w 2006 fails)
+   Principle  par:channel186, par:couette1975, zpg:3032, zpg:3274, zpg:3626, zpg:3969, zpg:4061, apg:m18n:1800, apg:m18n:2100, S:plane_wake, S:wake_march, S:mix0, bhi:cf:15000, bhi:cf:27000, bhi:cf:50000, bhi:H:15000, bhi:H:27000, bhi:H:50000
+   S-A        par:open_channel181, zpg:3032, apg:b1n:1800, apg:b1n:2100, apg:b1n:2300, apg:b2n:1800, apg:b2n:2100, apg:b2n:2300, apg:m16n:1500, apg:m16n:1800, apg:m16n:2100, apg:m16n:2300, apg:m18n:1800, apg:m18n:2100, apg:m18n:2300, S:mix0.6, S:mix0.9, bhi:H:15000, bhi:H:27000, bhi:H:50000, rm:mix0.6, rm:mix0.9
+   R74 consts par:channel186, par:open_channel181, S:plane_wake
+   K1         S:plane_wake, S:mix0, S:mix0.6, S:mix0.9, bhi:H:15000, bhi:H:27000, bhi:H:50000, rm:mix0.6, rm:mix0.9
+   K2 c1.0    zpg:3032, zpg:3274, zpg:3626, zpg:3969, zpg:4061, S:mix0, S:mix0.6, S:mix0.9, bhi:cf:15000, bhi:cf:27000, bhi:cf:50000, bhi:H:15000, bhi:H:27000, bhi:H:50000
+   K2 c1.65   par:channel186, par:open_channel181, S:mix0, S:mix0.6, S:mix0.9
+   K2B c1.0   par:channel186, par:open_channel181, S:mix0, S:mix0.6, S:mix0.9, bhi:H:15000, bhi:H:27000, bhi:H:50000
+
+4. Grid check: rows whose primary and coarse values differ by more than 2% (primary / coarse)
+   Principle  apg:b2n:1500 -8.4% / -11.4%; apg:b2n:1800 -7.2% / -9.9%; apg:b2n:2100 -7.2% / -9.7%; apg:b2n:2300 -6.1% / -8.4%; apg:m13n:600 -18.8% / -20.6%; apg:m16n:600 -21.8% / -24.3%; apg:m16n:1500 -7.8% / -11.8%; apg:m16n:1800 -7.4% / -11.0%; apg:m16n:2300 -8.4% / -5.9%; apg:m18n:600 -21.2% / -23.2%; apg:m18n:1500 -5.1% / -11.0%; apg:m18n:1800 -4.1% / -10.2%; apg:m18n:2300 -8.8% / -6.0%; S:mix0 0.0769 / 0.0274; ym:wall_jet 0.117 / 0.122
+   k-w 2006   apg:b2n:600 -10.9% / -8.1%; apg:m13n:600 -11.7% / -9.6%; apg:m16n:600 -10.5% / -5.3%; apg:m16n:1500 +12.8% / +15.4%; apg:m18n:600 -10.0% / -4.5%; apg:m18n:1500 +20.6% / +25.6%; apg:m18n:1800 +22.6% / +26.0%; apg:m18n:2100 +23.4% / +26.0%; S:mix0 0.1338 / 0.1440; ym:wall_jet 0.103 / 0.100
+   S-A        zpg:2001 -1.2% / +1.7%; zpg:2537 +1.1% / +5.0%; zpg:3032 +2.7% / +7.4%; zpg:3274 +3.8% / +8.8%; zpg:3626 +4.6% / +10.1%; zpg:3969 +5.7% / +11.8%; zpg:4061 +6.0% / +12.1%; S:round_jet 0.3738 / 0.5574; S:plane_wake 0.3108 / 0.0584; S:mix0 0.1533 / 0.1900; ratio:wake_jet 2.17 / 0.41; ratio:round_plane 2.61 / 3.89; bhi:cf:15000 +10.6% / +19.2%; bhi:cf:27000 +17.3% / +28.3%; bhi:cf:50000 +26.1% / +34.8%
+   R74 consts none
+   K1         none
+   K2 c1.0    none
+   K2 c1.65   none
+   K2B c1.0   none
+
+5. Reproduction
+   Principle  against turbmom_scorecard_unified.json: bit-identical on 74/74 existing rows, within the verify_logs tolerance on 74/74
+   k-w 2006   against turbmom_scorecard_unified.json: bit-identical on 74/74 existing rows, within the verify_logs tolerance on 74/74
+   K-series against the published json (Results 74, 96, 97; verify_logs tolerance 0.1 point or 1%; U_b errors converted to drag errors, (1 + e)^-2 - 1):
+   R74 consts 7/7 rows agree
+   K1         27/27 rows agree
+   K2 c1.0    20/20 rows agree
+   K2 c1.65   5/5 rows agree
+   K2B c1.0   20/20 rows agree
+
+6. Notes
+   K-series recipes are Results 95-97's: ducts klwidth form d7 (grid 1600), Couette and Couette-Poiseuille cpflow cap W, boundary layer klbl wall='klwidth' from the Re_theta 670 DNS (Result 95 grid C), free shear similarity 'kl' (n 2001), mixing layer mixing_layer_kl at n 2401/4801 with Richardson (2b - a).
+   No solver on main for: K-series APG boundary layer, marched plane wake and wall jet (no k-L closure in sigma.march or walljet.march); K2 Couette and Couette-Poiseuille (cpflow has no share option); S-A Couette-Poiseuille (no two-wall S-A solver) and wall jet (sigma.march 'sa' is free-shear only). Those cells are '–'.
+   S-A boundary layers use bl.march closure 'sa' (as Result 77), which Result 77 found not grid-converged in C_f.
+   Low-Re ZPG rows: K-series marched from the Re_theta 670 DNS (Result 88/95 inflow), the other paths from 677.
