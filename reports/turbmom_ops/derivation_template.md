@@ -16,8 +16,15 @@ Every proposed law starts here. No solver is run on a law until its entry passes
    (the data, the commit and the flow it was calibrated on). The count of calibrated constants is stated.
 6. **Prediction.** One quantitative prediction for a case that could prove the law wrong, chosen where an assumption
    is most strained. Preferably a case that a standard model (k-ω 2006, SA) fails. The number comes from the
-   derivation alone. Its uncertainty is carried through from the stated ranges of the assumptions and constants.
-   State the outcome that would falsify it.
+   derivation alone. State three uncertainties **separately**; never merge them into one band:
+   - **prediction uncertainty**: carried through from the stated ranges of the assumptions and constants (what the
+     theory does not pin down);
+   - **measurement spread**: of the target, from committed data (disagreement between experiments or DNS, definition
+     conventions);
+   - **numerical error**: of the eventual computation (two-grid change, solver or treatment difference).
+   The falsifying outcome is stated against all three: the law fails if the measured value lies outside the
+   prediction interval by more than the measurement spread plus the numerical error. A wide prediction interval is
+   itself a finding: it says where the theory is too loose to be tested.
 7. **SEEN.** Every data set, log or result on the prediction case that the author looked at before writing items
    4–6.
 8. **Unresolved.** What the equations do not settle, and what would settle it.

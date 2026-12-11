@@ -33,7 +33,9 @@ Input: a derivation entry DNN and its commit. Try to show the derivation is wron
    what data, which commit). A calibrated constant presented as derived is a serious finding.
 4. Limits: check the derived law's behaviour in each limit the entry claims (wall, edge, centreline, high Re,
    laminar) and in any obvious limit it omits.
-5. Prediction: is it a single number with an uncertainty that follows from the stated assumptions? Is the case one
+5. Prediction: is it a single number with an uncertainty that follows from the stated assumptions? Are the
+   prediction uncertainty, the measurement spread of the target and the numerical error stated separately, and is
+   the falsifying outcome defined against all three? A merged band is a finding. Is the case one
    that could falsify the law? Is it blind (SEEN list against `git log` of the data and logs touched)? Would a
    standard model already pass it (then it does not discriminate)?
 6. Unresolved: is what the equations leave open stated plainly?
@@ -63,9 +65,11 @@ Input: a result number and commit. Try to break it:
    including the ones the write-up puts in a footnote.
 3. Reproduces? Run `tools/verify_logs.py` on the result's scripts (skip any that need more than about ten minutes
    and say which). Check the two-grid agreement within 2% for each reported number.
-4. Margin real? Compare each claimed improvement with (a) the measurement spread, (b) the known difference between
+4. Margin real? Keep the prediction uncertainty, the measurement spread and the numerical error separate. Compare each claimed improvement with (a) the measurement spread, (b) the known difference between
    the two near-wall treatments (up to 2.4 points) and between solvers, (c) the grid change. A pass by less than
    these is "not distinguishable", not a pass.
+   Scope of a negative: a failure refutes the formula as tested on the data tested. A claim about every possible form
+   ("no outer limit exists") needs a separate argument, and its absence is a finding.
 5. Baselines: does the write-up show a standard model (k-omega, Spalart-Allmaras, mixing length) on the same rows?
    If not, say the result has no baseline. If committed baseline numbers exist elsewhere, quote them.
 6. Regressions: which flows that earlier candidates passed are not shown here? Missing rows are findings.

@@ -49,9 +49,9 @@ budgets instead of assuming it:
 | Finding | Number | Source |
 |---|---|---|
 | Near the wall, Λ follows one log law everywhere | Λ = 2.86 y (k⁺ = 4.17) | D7 |
-| The outer cap on Λ is **not universal**. In the channel it grows with Re | 0.66 h → 0.85 h (Re_τ 550 → 5200) | D33–D34 |
+| The outer cap on Λ is **not universal**. With total k it grows with Re in the channel; with the active energy it is flat at about one half-height, and the pipe sits 30% lower | total k: 0.66 h → 0.85 h (Re_τ 550 → 5200); active: 0.94–1.0 h channel, 0.72 R pipe at Re_τ 1000 | D33–D35, Codex 3d |
 | In the boundary layer it does not grow | 0.55–0.57 δ at every Re_τ 360–1990 | D33 |
-| Plane Couette flow has **no cap at all** | Λ/y 4.0–4.5, above the log value everywhere | D34 |
+| In plane Couette flow the tested cap formula **has no finite solution** (strong evidence against that formula there; other outer limits are not ruled out) | Λ/y 4.0–4.5, above the log value everywhere | D34 |
 | Every model under-predicts Couette drag | principle −3 to −7%, k-ω −9 to −13%, Spalart–Allmaras −11 to −17% | scorecard |
 | Taking Λ from DNS in the energy equation recovers most of the Couette drag deficit | −16.0% → −3.9% (Re_τ 509), −14.8% → −2.9% (Re_τ 989) | R98 |
 | Free layers fix Λ relative to their own thickness, each flow at its own value | Λ/T: wake 0.61, mixing layer 0.68, round jet 0.76, plane jet 1.25–1.34 | D30 |
