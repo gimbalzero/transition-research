@@ -1,0 +1,133 @@
+Result 103: cap/core additivity in cpflow D7 plane Couette (reservation reports/turbmom_results/R103.md)
+a = 2 LW7 = 2.858388; grids (800, 1600); scored at n 1600
+
+Lengths Lam_u/h at y/h (n-independent)
+y/h                   0.10   0.30   0.45   0.60   0.80   1.00
+couette509   g       0.990  0.919  0.841  0.759  0.658  0.573
+couette509   m       1.000  1.000  1.056  1.168  1.335  1.268
+couette509   DEFo    0.283  0.788  1.082  1.302  1.505  1.639
+couette509   R2      0.286  0.858  1.358  2.004  3.054  3.624
+couette509   X_b     0.283  0.788  1.142  1.521  2.010  2.078
+couette509   X_d     0.283  0.788  1.124  1.415  1.673  1.751
+couette989   g       0.990  0.919  0.841  0.759  0.658  0.573
+couette989   m       1.000  1.000  1.056  1.181  1.345  1.282
+couette989   DEFo    0.283  0.788  1.082  1.302  1.505  1.639
+couette989   R2      0.286  0.858  1.358  2.025  3.075  3.663
+couette989   X_b     0.283  0.788  1.143  1.538  2.024  2.100
+couette989   X_d     0.283  0.788  1.124  1.423  1.677  1.755
+
+Solves: err = drag error % (R99 metric); vel = U_c+ ; conv = stop test met
+couette509   DEF     800 vel   21.6925 C_f  4.25021e-3 err  -16.02 it    55 conv True mask 0
+couette509   DEFo    800 vel   21.6925 C_f  4.25021e-3 err  -16.02 it    55 conv True mask 0
+couette509   R1      800 vel   20.6313 C_f  4.69870e-3 err   -7.16 it    55 conv True mask 0
+couette509   R2      800 vel   20.2719 C_f  4.86678e-3 err   -3.84 it    55 conv True mask 0
+couette509   X_b     800 vel   21.1691 C_f  4.46298e-3 err  -11.81 it    55 conv True mask 0
+couette509   X_d     800 vel   21.4584 C_f  4.34344e-3 err  -14.18 it    55 conv True mask 0
+couette509   DEF    1600 vel   21.6921 C_f  4.25037e-3 err  -16.02 it    55 conv True mask 0
+couette509   DEFo   1600 vel   21.6921 C_f  4.25037e-3 err  -16.02 it    55 conv True mask 0
+couette509   R1     1600 vel   20.6309 C_f  4.69888e-3 err   -7.15 it    55 conv True mask 0
+couette509   R2     1600 vel   20.2715 C_f  4.86697e-3 err   -3.83 it    55 conv True mask 0
+couette509   X_b    1600 vel   21.1687 C_f  4.46315e-3 err  -11.81 it    55 conv True mask 0
+couette509   X_d    1600 vel   21.4580 C_f  4.34360e-3 err  -14.17 it    55 conv True mask 0
+couette989   DEF     800 vel   23.3462 C_f  3.66943e-3 err  -14.76 it    55 conv True mask 0
+couette989   DEFo    800 vel   23.3462 C_f  3.66943e-3 err  -14.76 it    55 conv True mask 0
+couette989   R1      800 vel   22.2837 C_f  4.02768e-3 err   -6.44 it    55 conv True mask 0
+couette989   R2      800 vel   21.9111 C_f  4.16582e-3 err   -3.23 it    55 conv True mask 0
+couette989   X_b     800 vel   22.8030 C_f  3.84631e-3 err  -10.65 it    55 conv True mask 0
+couette989   X_d     800 vel   23.1036 C_f  3.74688e-3 err  -12.96 it    55 conv True mask 0
+couette989   DEF    1600 vel   23.3456 C_f  3.66960e-3 err  -14.76 it    55 conv True mask 0
+couette989   DEFo   1600 vel   23.3456 C_f  3.66960e-3 err  -14.76 it    55 conv True mask 0
+couette989   R1     1600 vel   22.2831 C_f  4.02789e-3 err   -6.43 it    55 conv True mask 0
+couette989   R2     1600 vel   21.9105 C_f  4.16604e-3 err   -3.22 it    55 conv True mask 0
+couette989   X_b    1600 vel   22.8025 C_f  3.84651e-3 err  -10.65 it    55 conv True mask 0
+couette989   X_d    1600 vel   23.1030 C_f  3.74707e-3 err  -12.96 it    55 conv True mask 0
+LM501_100pi  DEF     800 vel   21.6526 C_f  4.26588e-3 err  -15.15 it    55 conv True mask 0
+LM501_100pi  R1      800 vel   20.5914 C_f  4.71692e-3 err   -6.18 it    55 conv True mask 0
+LM501_100pi  R2      800 vel   20.2080 C_f  4.89759e-3 err   -2.58 it    55 conv True mask 0
+LM501_100pi  X_b     800 vel   21.0949 C_f  4.49444e-3 err  -10.60 it    55 conv True mask 0
+LM501_100pi  DEF    1600 vel   21.6522 C_f  4.26604e-3 err  -15.14 it    55 conv True mask 0
+LM501_100pi  R1     1600 vel   20.5910 C_f  4.71710e-3 err   -6.17 it    55 conv True mask 0
+LM501_100pi  R2     1600 vel   20.2076 C_f  4.89778e-3 err   -2.58 it    55 conv True mask 0
+LM501_100pi  X_b    1600 vel   21.0945 C_f  4.49461e-3 err  -10.60 it    55 conv True mask 0
+channel1000  DEF     800 vel   19.9905 C_f  5.00476e-3 err   -0.01 it    55 conv True mask 0
+channel1000  DEF    1600 vel   19.9900 C_f  5.00500e-3 err   -0.00 it    55 conv True mask 0
+
+Controls
+C1 couette509   DEF   -16.02 R99  -16.02 diff +0.004 ok
+C1 couette509   R1     -7.15 R99   -7.15 diff -0.003 ok
+C1 couette509   R2     -3.83 R99   -3.83 diff -0.002 ok
+C1 couette989   DEF   -14.76 R99  -14.76 diff +0.003 ok
+C1 couette989   R1     -6.43 R99   -6.43 diff -0.004 ok
+C1 couette989   R2     -3.22 R99   -3.22 diff -0.005 ok
+C2 couette509   DEFo - DEF +0.0000 ok
+C2 couette989   DEFo - DEF +0.0000 ok
+C3 channel1000 DEF -0.004 ok
+C4 couette509   DEF   C_f change  0.004% ok
+C4 couette509   DEFo  C_f change  0.004% ok
+C4 couette509   R1    C_f change  0.004% ok
+C4 couette509   R2    C_f change  0.004% ok
+C4 couette509   X_b   C_f change  0.004% ok
+C4 couette509   X_d   C_f change  0.004% ok
+C4 couette989   DEF   C_f change  0.005% ok
+C4 couette989   DEFo  C_f change  0.005% ok
+C4 couette989   R1    C_f change  0.005% ok
+C4 couette989   R2    C_f change  0.005% ok
+C4 couette989   X_b   C_f change  0.005% ok
+C4 couette989   X_d   C_f change  0.005% ok
+C4 LM501_100pi  DEF   C_f change  0.004% ok
+C4 LM501_100pi  R1    C_f change  0.004% ok
+C4 LM501_100pi  R2    C_f change  0.004% ok
+C4 LM501_100pi  X_b   C_f change  0.004% ok
+C4 channel1000  DEF   C_f change  0.005% ok
+controls: ALL PASS
+LM501 reproduction (reported only, gate 8): DEF -15.14 (R101 -15.14)  R1 -6.17 (R101 -6.17)  R2 -2.58 (R101 -2.58)
+
+Interaction I = (X_b - DEF) - (R2 - R1), points
+couette509   n   800  cap DEF->R1  +8.86  core fwd R1->R2  +3.32  core rev DEF->X_b  +4.20  I +0.883  (velocity units I_v -0.164)
+couette509   n  1600  cap DEF->R1  +8.86  core fwd R1->R2  +3.32  core rev DEF->X_b  +4.20  I +0.883  (velocity units I_v -0.164)
+couette989   n   800  cap DEF->R1  +8.32  core fwd R1->R2  +3.21  core rev DEF->X_b  +4.11  I +0.900  (velocity units I_v -0.171)
+couette989   n  1600  cap DEF->R1  +8.32  core fwd R1->R2  +3.21  core rev DEF->X_b  +4.11  I +0.900  (velocity units I_v -0.171)
+LM501_100pi  n   800  cap DEF->R1  +8.97  core fwd R1->R2  +3.59  core rev DEF->X_b  +4.55  I +0.953  (velocity units I_v -0.174)
+LM501_100pi  n  1600  cap DEF->R1  +8.97  core fwd R1->R2  +3.59  core rev DEF->X_b  +4.55  I +0.953  (velocity units I_v -0.174)
+
+Diagnostic (not a criterion): model k at y/h 0.1-0.9, n 1600
+couette509   DEF   k  3.844  4.009  4.061  4.085  4.100  4.108  4.114  4.118  4.120
+couette509   DEFo  k  3.844  4.009  4.061  4.085  4.100  4.108  4.114  4.118  4.120
+couette509   R1    k  3.846  4.013  4.064  4.089  4.103  4.111  4.116  4.119  4.121
+couette509   R2    k  3.846  4.013  4.065  4.089  4.103  4.110  4.115  4.117  4.118
+couette509   X_b   k  3.844  4.010  4.062  4.088  4.102  4.111  4.117  4.120  4.122
+couette509   X_d   k  3.844  4.010  4.061  4.087  4.101  4.110  4.115  4.119  4.121
+couette989   DEF   k  4.008  4.088  4.114  4.127  4.134  4.138  4.141  4.143  4.144
+couette989   DEFo  k  4.008  4.088  4.114  4.127  4.134  4.138  4.141  4.143  4.144
+couette989   R1    k  4.009  4.090  4.116  4.128  4.135  4.140  4.142  4.144  4.145
+couette989   R2    k  4.009  4.090  4.116  4.129  4.135  4.139  4.141  4.143  4.143
+couette989   X_b   k  4.008  4.088  4.115  4.128  4.135  4.140  4.143  4.144  4.145
+couette989   X_d   k  4.008  4.088  4.114  4.127  4.135  4.139  4.142  4.144  4.145
+
+Against baselines (n 1600)
+couette509   DEF   err  -16.02  -DEF   +0.00  -principle   -9.02  -kw2006   -2.72
+couette509   DEFo  err  -16.02  -DEF   +0.00  -principle   -9.02  -kw2006   -2.72
+couette509   R1    err   -7.15  -DEF   +8.86  -principle   -0.15  -kw2006   +6.15
+couette509   R2    err   -3.83  -DEF  +12.18  -principle   +3.17  -kw2006   +9.47
+couette509   X_b   err  -11.81  -DEF   +4.20  -principle   -4.81  -kw2006   +1.49
+couette509   X_d   err  -14.17  -DEF   +1.84  -principle   -7.17  -kw2006   -0.87
+couette989   DEF   err  -14.76  -DEF   +0.00  -principle   -8.46  -kw2006   -2.26
+couette989   DEFo  err  -14.76  -DEF   +0.00  -principle   -8.46  -kw2006   -2.26
+couette989   R1    err   -6.43  -DEF   +8.32  -principle   -0.13  -kw2006   +6.07
+couette989   R2    err   -3.22  -DEF  +11.53  -principle   +3.08  -kw2006   +9.28
+couette989   X_b   err  -10.65  -DEF   +4.11  -principle   -4.35  -kw2006   +1.85
+couette989   X_d   err  -12.96  -DEF   +1.80  -principle   -6.66  -kw2006   -0.46
+
+Verdict (frozen windows, n 1600, Pirozzoli 509 and 989)
+couette509: X_b -11.81  additive prediction -12.69  B prediction -11.78  |I| 0.883  |X_b - B| 0.031
+couette989: X_b -10.65  additive prediction -11.55  B prediction -10.62  |I| 0.900  |X_b - B| 0.027
+VERDICT: ALGEBRAIC INTERACTION (B)
+
+Reported, not part of the verdict
+F: I(509) - I(989) = -0.017 (B -0.02; flag if |.| > 0.3: no flag)
+D: rival D predicts the same as B in every cell; a B outcome does not exclude D
+D: couette509 X_b - X_d = +2.36 (k-fixed 2.36 +- 0.4)
+D: couette989 X_b - X_d = +2.31 (k-fixed 2.31 +- 0.4)
+G: LM501_100pi I = +0.953 (scaled B estimate +1.0 +- 0.4)
+
+run time 1 s
