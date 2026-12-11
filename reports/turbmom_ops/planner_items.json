@@ -363,15 +363,17 @@
           ]
         }
       ],
-      "p_success": 0.15,
-      "p_basis": "R81's gain was a cancellation (near-wall l short, outer l long); R86 negative",
+      "p_success": 0.05,
+      "p_basis": "screened SKIP (2026-12-11): saturation is the wrong sign. DNS near-wall l+ response to p+ grows (implied linear B 16 -> 27 at y+ 10, 42 -> 61 at y+ 20 on scored stations x>=1100; flat ~20 upstream = history, not saturation). Bounded forms F2-F4 already screened in R81; R81.md:129-133 refutes the premise. Open lever is the outer length in strong APG (m18n +7 to +14 on r61), no derivation yet.",
       "cost_hours": 8,
       "depends_on": [],
-      "status": "open",
+      "status": "done",
       "evidence": [
         "reports/turbmom_results/R73.md",
         "reports/turbmom_results/R81.md",
-        "reports/turbmom_results/R86.md"
+        "reports/turbmom_results/R86.md",
+        "validation/turbmom_apg_lplus_saturation.log",
+        "reports/turbmom_results/R81.md"
       ]
     },
     {
