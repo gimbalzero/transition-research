@@ -69,3 +69,14 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
 - Temporal and spatial wakes are stated equivalent only at small deficit (Ghosal & Rogers 1997), with non-unique
   self-similar states. No published equivalence for jets, and no published comparison of eddy viscosity per
   (velocity × width) between temporal and spatial plane jets on the same profile was found.
+
+### Line `stability`: transient-growth thresholds in free shear; Lessen (2026-12-11) — [full report](prior_art_reports/stability_transient_growth_and_lessen.md)
+
+- No paper was found that uses a transient-growth or resolvent-gain threshold to predict a spreading rate or any mean
+  quantity of a jet, wake or mixing layer. The nearest precedent (Markeviciute & Kerswell 2024) is a channel
+  diagnostic with DNS input.
+- Resolvent work on turbulent round jets (Pickering et al. 2020, 2021, read) finds the mean stable, gains and mode
+  shapes dependent on the eddy-viscosity model, and that model's coefficient fitted to data. No turbulent-mean study
+  of a plane jet or plane wake, and no round/plane comparison, was found.
+- Lessen 1974-78 could not be opened lawfully. Whether those papers predict the spreading rates or take them from
+  measurement is still unknown; no citing paper quoting his numbers was found.
