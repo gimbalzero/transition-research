@@ -45,6 +45,10 @@ import turbmom_rans2d_curv_hill_common as HI  # noqa: E402
 TOL = 1e-8
 MODELS = ("sa", "kw")
 LABEL = {"sa": "S-A", "kw": "k-w 2006"}
+# k-omega iteration recipe, the same for every case (iteration path only; the converged state does not depend on it):
+# turbulence pseudo-time CFL, nu_t relaxation, momentum pseudo-time CFL, iteration cap per solve. Each k-omega run
+# starts from the converged SA solution on the same grid (kw_start). SA keeps the published scripts' settings.
+KW_CFL, KW_RELAX, KW_MCFL, KW_ITERS = 1.0, 0.3, 50.0, 4000
 
 
 def tmr_kw_freestream(mach, re_per_length):
@@ -54,16 +58,32 @@ def tmr_kw_freestream(mach, re_per_length):
     return 9e-9 * a2, 1e-6 * a2 * re_per_length
 
 
+def kw_start(sa, kw, w_floor):
+    """Start state of a k-omega run from a converged SA solution on the same grid: u, v, p copied; omega from local
+    equilibrium of production and dissipation (P_k = nu_t S^2 = beta* k omega with nu_t = k/omega gives omega =
+    sqrt(S^2/beta*)), floored at the free-stream value; k = nu_t(SA) omega. Iteration path only."""
+    g = sa.grads()
+    nut = sa.closure.nut(sa, sa.st, g)
+    w = np.maximum(np.sqrt(np.maximum(g["S2"], 0.0) / 0.09), w_floor)
+    k = np.maximum(nut * w, 1e-20)
+    kw.set_state(np.concatenate([sa.u, sa.v, sa.p, k.ravel(), w.ravel()]))
+
+
 def met(hist):
     return bool(hist[0] < TOL and hist[1] < TOL)
+
+
+def verbose(n):
+    return n if os.environ.get("SEP_VERBOSE") else False
 
 
 # ------------------------------------------------------------------------------------------------ step
 STEP_MACH = 0.128
 
 
-def step_run(level, model):
-    """The Cartesian TMR step of turbmom_rans2d_backstep.run (identical calls for SA) with the closure chosen."""
+def step_run(level, model, start=None):
+    """The Cartesian TMR step of turbmom_rans2d_backstep.run with rans2d_fast and momentum CFL 200 (identical calls
+    for SA, as turbmom_rans2d_backstep_l2.py); k-omega with the recipe above, started from the SA solution."""
     from turbmom import rans2d_fast
     xf = np.loadtxt(os.path.join(B.DATA, f"grid_{level}levdn_x.txt"))
     yf = np.loadtxt(os.path.join(B.DATA, f"grid_{level}levdn_y.txt"))
@@ -72,33 +92,37 @@ def step_run(level, model):
     nx, ny = len(xf) - 1, len(yf) - 1
     xc, yc = 0.5 * (xf[1:] + xf[:-1]), 0.5 * (yf[1:] + yf[:-1])
     solid = (xc[:, None] < 0) & (yc[None, :] < 1)
+    k0, w0 = tmr_kw_freestream(STEP_MACH, B.RE)
     if model == "sa":
-        scal, closure = {"nut": np.full(ny, 3 * nu)}, R.SA(cfl=3.0)
+        scal, closure, relax = {"nut": np.full(ny, 3 * nu)}, R.SA(cfl=3.0), 0.3
     else:
-        k0, w0 = tmr_kw_freestream(STEP_MACH, B.RE)
-        scal, closure = {"k": np.full(ny, k0), "w": np.full(ny, w0)}, R.KOmega2006(cfl=3.0)
+        scal, closure, relax = {"k": np.full(ny, k0), "w": np.full(ny, w0)}, R.KOmega2006(cfl=KW_CFL), KW_RELAX
     W = R.Side(np.where(yc > 1, R.INLET, R.WALL), np.where(yc > 1, 1.0, 0.0), np.zeros(ny), scal)
     s = R.Solver(xf, yf, nu, W=W, E=R.Side.uniform(ny, R.OUTLET), S=R.Side.uniform(nx, R.WALL),
-                 N=R.Side.uniform(nx, R.WALL), solid=solid, closure=closure, nut_relax=0.3)
+                 N=R.Side.uniform(nx, R.WALL), solid=solid, closure=closure, nut_relax=relax)
     rans2d_fast.install(s, eta=1e-3)
+    if start is not None:
+        kw_start(start, s, w0)
     t = time.time()
-    iters = 4000
-    it = s.solve(iters=iters, tol=TOL, anderson=8, cfl=200.0,
-                 verbose=200 if os.environ.get("SEP_VERBOSE") else False)
+    iters = 4000 if model == "sa" else KW_ITERS
+    it = s.solve(iters=iters, tol=TOL, anderson=8, cfl=200.0 if model == "sa" else KW_MCFL, verbose=verbose(200))
     print(f"  [step level {level} {model}: {nx}x{ny}, {it} it, {time.time() - t:.0f} s]", file=sys.stderr)
     cf = 2 * s.wall_shear("S")
     m = xc > 0
     z = B.zeros(xc[m], cf[m])
     xr = [x for x in z if 0.5 < x < 30]
     finite = bool(np.all(np.isfinite(cf)))
-    return dict(value=max(xr) if xr and finite else float("nan"), zeros=z[:6], it=it, cap=iters,
-                hist=s.history[-1], stop=met(s.history[-1]) and it < iters and finite, grid=f"{nx}x{ny}")
+    return s, dict(value=max(xr) if xr and finite else float("nan"), zeros=z[:6], it=it,
+                   hist=s.history[-1], stop=met(s.history[-1]) and it < iters and finite, grid=f"{nx}x{ny}")
 
 
-def case_step(model):
-    coarse = step_run("3", model)
-    prim = step_run("2", model)
-    return dict(prim=prim, coarse=coarse)
+def case_step():
+    out = {}
+    sc, out_sc = step_run("3", "sa")
+    sp_, out_sp = step_run("2", "sa")
+    out["sa"] = dict(coarse=out_sc, prim=out_sp)
+    out["kw"] = dict(coarse=step_run("3", "kw", start=sc)[1], prim=step_run("2", "kw", start=sp_)[1])
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ hump
@@ -112,10 +136,56 @@ def hump_solver(name, model):
         scal, closure = dict(nut=3 * HU.NU), C.SA(cfl=3.0)
     else:
         k0, w0 = tmr_kw_freestream(HUMP_MACH, 1.0 / HU.NU)
-        scal, closure = dict(k=k0, w=w0), C.KOmega2006(cfl=3.0)
+        scal, closure = dict(k=k0, w=w0), C.KOmega2006(cfl=KW_CFL)
     return C.Solver(X, Y, nu=HU.NU, W=C.CSide.uniform(ny, C.INLET, u=1.0, p0=HU.P0, **scal),
                     E=C.CSide.uniform(ny, C.OUTLET), S=C.CSide.uniform(nx, C.WALL), N=C.CSide.uniform(nx, C.SYM),
-                    closure=closure, nut_relax=0.3, p0_relax=0.0, lu_reuse=10, lin_tol=1e-10)
+                    closure=closure, nut_relax=0.3 if model == "sa" else KW_RELAX, p0_relax=0.0, lu_reuse=10,
+                    lin_tol=1e-10)
+
+
+def hump_run(name, model, start=None):
+    """SA: turbmom_rans2d_curv_hump_common.run (identical calls; start = the coarser SA solution or None).
+    k-omega: start = the SA solution on the same grid; one phase with the total-pressure inflow, recipe above."""
+    warnings.filterwarnings("ignore", category=RuntimeWarning)
+    s = hump_solver(name, model)
+    t = time.time()
+    ok1, it1 = True, 0
+    if model == "sa":
+        if start is None:
+            s.u[:] = 1.0
+            s.set_state(s.get_state())
+            it1 = s.solve(iters=1500, tol=1e-6, cfl=lambda k: min(50.0, 1.05**k), anderson=8, anderson_start=100,
+                          verbose=verbose(50))
+            ok1 = it1 < 1500
+        else:
+            HU.prolong(start, s)
+        s.p0_relax = 0.1
+        s.closure.cfl, s.nut_relax = 10.0, 0.5
+        cap = 2000
+    else:
+        for cu, cv, ci, gi, n, p0 in s._p0in:              # inflow speed from the SA solution
+            s.muvp.slots[cu], s.muvp.slots[cv] = start.muvp.slots[cu], start.muvp.slots[cv]
+        kw_start(start, s, tmr_kw_freestream(HUMP_MACH, 1.0 / HU.NU)[1])
+        s.p0_relax = 0.1
+        cap = KW_ITERS
+    it2 = s.solve(iters=cap, tol=TOL, cfl=50.0 if model == "sa" else KW_MCFL, anderson=8, verbose=verbose(50))
+    print(f"  [hump {name} {model}: phase 1 {it1} it, phase 2 {it2} it, {time.time() - t:.0f} s]", file=sys.stderr)
+    r = HU.results(s)
+    finite = bool(np.all(np.isfinite(r["cf"])))
+    return s, dict(value=r["reat"] - r["sep"], sep=r["sep"], reat=r["reat"], nzero=r["nzero"], it=it1 + it2,
+                   hist=s.history[-1], stop=ok1 and it2 < cap and met(s.history[-1]) and finite, grid=name,
+                   uin=r["uin"])
+
+
+def case_hump():
+    sc, out_sc = hump_run("205x55", "sa")
+    sp_, out_sp = hump_run("409x109", "sa", start=sc)
+    return dict(sa=dict(coarse=out_sc, prim=out_sp),
+                kw=dict(coarse=hump_run("205x55", "kw", start=sc)[1], prim=hump_run("409x109", "kw", start=sp_)[1]))
+
+
+# ------------------------------------------------------------------------------------------------ hill
+HILL_GRIDS = ((96, 64, 2e-3), (192, 128, 1e-3))
 
 
 def inject(sc, sf):
@@ -127,77 +197,42 @@ def inject(sc, sf):
     return np.concatenate(out)
 
 
-def hump_run(name, model, start=None):
-    """turbmom_rans2d_curv_hump_common.run with the closure chosen (identical calls for SA)."""
-    warnings.filterwarnings("ignore", category=RuntimeWarning)
-    s = hump_solver(name, model)
-    vb = 50 if os.environ.get("SEP_VERBOSE") else False
-    t = time.time()
-    ok1 = True
-    if start is None:
-        s.u[:] = 1.0
-        s.set_state(s.get_state())
-        it1 = s.solve(iters=1500, tol=1e-6, cfl=lambda k: min(50.0, 1.05**k), anderson=8, anderson_start=100,
-                      verbose=vb)
-        ok1 = it1 < 1500
-    else:
-        q = start.muvp.slots[0] / 2.0
-        for cu, cv, ci, gi, n, p0 in s._p0in:
-            s.muvp.slots[cu], s.muvp.slots[cv] = -2 * q * n[0], -2 * q * n[1]
-        s.set_state(inject(start, s))
-        it1 = 0
-    s.p0_relax = 0.1
-    s.closure.cfl, s.nut_relax = 10.0, 0.5
-    it2 = s.solve(iters=2000, tol=TOL, cfl=50.0, anderson=8, verbose=vb)
-    print(f"  [hump {name} {model}: phase 1 {it1} it, phase 2 {it2} it, {time.time() - t:.0f} s]", file=sys.stderr)
-    r = HU.results(s)
-    finite = bool(np.all(np.isfinite(r["cf"])))
-    return s, dict(value=r["reat"] - r["sep"], sep=r["sep"], reat=r["reat"], nzero=r["nzero"], it=it1 + it2,
-                   hist=s.history[-1], stop=ok1 and it2 < 2000 and met(s.history[-1]) and finite, grid=name,
-                   uin=r["uin"])
-
-
-def case_hump(model):
-    sc, coarse = hump_run("205x55", model)
-    _, prim = hump_run("409x109", model, start=sc)
-    return dict(prim=prim, coarse=coarse)
-
-
-# ------------------------------------------------------------------------------------------------ hill
-HILL_GRIDS = ((96, 64, 2e-3), (192, 128, 1e-3))
-
-
 def hill_run(nx, ny, dy1, model, start=None):
-    """turbmom_rans2d_curv_hill_common.run with the closure chosen (identical calls for SA), also returning
-    whether the body-force loop ended on its own test."""
+    """SA: turbmom_rans2d_curv_hill_common.run (identical calls; start = the coarser SA solution or None), also
+    returning whether the body-force loop ended on its own test. k-omega: start = the SA solution on the same grid
+    (same body force), then the same force loop with the recipe above."""
     warnings.filterwarnings("ignore", category=RuntimeWarning)
     X, Y = HI.grid(nx, ny, dy1)
     nu = 1.0 / HI.RE
-    if model == "sa":
-        closure = C.SA(cfl=3.0)
-    else:
-        closure = C.KOmega2006(cfl=3.0)
+    closure = C.SA(cfl=3.0) if model == "sa" else C.KOmega2006(cfl=KW_CFL)
     s = C.Solver(X, Y, nu=nu, S=C.CSide.uniform(nx, C.WALL), N=C.CSide.uniform(nx, C.WALL), periodic_x=True,
-                 fx=0.0075, closure=closure, nut_relax=0.3, lu_reuse=10, lin_tol=1e-10)
-    if start is None:
+                 fx=0.0075, closure=closure, nut_relax=0.3 if model == "sa" else KW_RELAX, lu_reuse=10,
+                 lin_tol=1e-10)
+    if model == "kw":
+        s.fx = start.fx
+        kw_start(start, s, 1e-3)
+    elif start is None:
         s.u[:] = 1.0
         s.set_state(s.get_state())
     else:
         s.fx = start.fx
         s.set_state(inject(start, s))
-    vb = 100 if os.environ.get("SEP_VERBOSE") else False
     t = time.time()
     it, loop_ok, caps_ok = 0, False, True
+    cap = 3000 if model == "sa" else KW_ITERS
     for k in range(12):
         last = abs(HI.bulk(s) - 1.0) < 1e-5 and k > 0
         tol = TOL if last else 1e-6
-        first = start is None and k == 0
-        if not first:
-            s.closure.cfl, s.nut_relax = 10.0, 0.5
-        n = s.solve(iters=3000, tol=tol, cfl=(lambda q: min(50.0, 1.05**q)) if first else 50.0,
-                    anderson=8, anderson_start=100 if first else 0, verbose=vb)
+        if model == "sa":
+            first = start is None and k == 0
+            if not first:
+                s.closure.cfl, s.nut_relax = 10.0, 0.5
+            n = s.solve(iters=cap, tol=tol, cfl=(lambda q: min(50.0, 1.05**q)) if first else 50.0,
+                        anderson=8, anderson_start=100 if first else 0, verbose=verbose(100))
+        else:
+            n = s.solve(iters=cap, tol=tol, cfl=KW_MCFL, anderson=8, verbose=verbose(100))
         it += n
-        caps_ok &= n < 3000
+        caps_ok &= n < cap
         if last:
             loop_ok = True
             break
@@ -210,11 +245,13 @@ def hill_run(nx, ny, dy1, model, start=None):
                    grid=f"{nx}x{ny}")
 
 
-def case_hill(model):
+def case_hill():
     (nxa, nya, da), (nxb, nyb, db) = HILL_GRIDS
-    sc, coarse = hill_run(nxa, nya, da, model)
-    _, prim = hill_run(nxb, nyb, db, model, start=sc)
-    return dict(prim=prim, coarse=coarse)
+    sc, out_sc = hill_run(nxa, nya, da, "sa")
+    sp_, out_sp = hill_run(nxb, nyb, db, "sa", start=sc)
+    return dict(sa=dict(coarse=out_sc, prim=out_sp),
+                kw=dict(coarse=hill_run(nxa, nya, da, "kw", start=sc)[1],
+                        prim=hill_run(nxb, nyb, db, "kw", start=sp_)[1]))
 
 
 # ------------------------------------------------------------------------------------------------ table
@@ -254,10 +291,11 @@ def main():
     for key in ("step", "hill", "hump"):
         if key not in want:
             continue
+        t = time.time()
+        res = CASES[key]()
         for m in MODELS:
-            t = time.time()
-            out[(key, m)] = CASES[key](m)
-            print(f"[{key} {m} done in {time.time() - t:.0f} s]", file=sys.stderr)
+            out[(key, m)] = res[m]
+        print(f"[{key} done in {time.time() - t:.0f} s]", file=sys.stderr)
     print("Separated-flow benchmark (family 'sep'): reference models on the frozen bands of"
           " reports/turbmom_ops/progress_benchmark.json")
     print("  S-A = Spalart-Allmaras SA-noft2; k-w 2006 = Wilcox (2006) k-omega with stress limiter; primary grid value")
