@@ -256,3 +256,22 @@ Coordinator agreed two entries: D46 (this line) = exact reduction; D45 (wildcard
 D46. Draft in `reports/turbmom_derivations.md` on this branch; check script `validation/turbmom_d46_wake_jet_reduction.py`
 (verify_logs OK). Prediction: unseen temporal plane jets/wakes have S_T in 0.060-0.105. Next: judge feedback;
 prior-art report; then decide between the Hilbert outer fix and a bench recommendation.
+
+### 2026-12-11 (evening): line assessment after S1-S5 and D46
+
+- D46 revised (eb2b436) after reading Ghosal & Rogers (1997) in full; the first blind prediction was contradicted by
+  their forced state (S ≈ 0.27) and narrowed to unforced temporal flows. Waiting for both judges via the coordinator.
+- Cushman-Roisin & Jenkins (2006) is the nearest published form to S5 (quadratic, scale-free); closed access, on the
+  Wanted list. S5 is not resumed unless the paper arrives (it must be tested as published first).
+- What the foundation offers, judged against the charter:
+  1. Free shear (the charter's motivation). D46: with A1, the wake/jet row is the temporal/spatial jet ratio. A kernel
+     in y cannot tell the two apart except through their small difference in shape; an eddy-sized kernel in x changes
+     the spatial jet by O(S). So non-locality is not the missing ingredient for L5, on present evidence.
+  2. Entry exam. Every flow-set kernel tried reaches the wall in the log layer (good) but none caps the outer channel
+     without the wall distance or the stress (S3, S5). The exam is not passed and no candidate is left.
+  3. Separation and reattachment (L7, L8, D42/D43): a non-local length would plausibly carry the shear layer's length
+     into the recovery region. Untested; it would need the 2-D solvers and is a long step from the entry exam.
+- Recommendation to the coordinator: bench the line after D46 is judged, keeping its state; return condition: the
+  Cushman-Roisin & Jenkins paper or a measured momentum kernel above Re_τ 180 or in a free shear flow (none committed).
+  Alternative if a slot has nothing better: one time-boxed sketch on item 3 (a priori, D&S step data: does a
+  window-averaged length over the upstream shear layer reproduce the measured 1.2-1.4 κy at x/H 32?).
