@@ -144,7 +144,7 @@ MMD_ATA 0.41 s, cell-interleaved (u, v, p) COLAMD 0.35 s, MMD_AT_PLUS_A 158 s (2
   `validation/turbmom_rans2d_curv_hill.py` / `.log` (helper `turbmom_rans2d_curv_hill_common.py`).
 - `data/tmr_hump/`: TMR 409x109 grid (coarser levels are its subsets), neutral map file, CFL3D SA C_f and C_p,
   CFL3D input file; README with citation.
-- verify_logs replay: `python tools/verify_logs.py --jobs 3` on order, channel and hump: all OK (2026-12-11). The hill log was written by the final script; __HILLV__
+- verify_logs replay: `python tools/verify_logs.py --jobs 3` on order, channel and hump: all OK (2026-12-11). hill: OK (replayed separately, about 12 min). Full pytest: 206 passed, 1 skipped (295 s).
 
 ## References used (with DOI and open copy)
 
