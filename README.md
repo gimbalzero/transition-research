@@ -1,12 +1,221 @@
-# hyptran
+# transition-research
 
 [![tests](https://github.com/gimbalzero/transition-research/actions/workflows/tests.yml/badge.svg)](https://github.com/gimbalzero/transition-research/actions/workflows/tests.yml)
+
+Two research projects in one repository, both run by a small team of AI research agents (Claude Code and Codex)
+under one set of written rules.
+
+| Project | Question | Status |
+|---|---|---|
+| **turbmom** | Can one physical rule predict how turbulent eddies carry momentum (the velocity profile and drag) in pipes, channels, boundary layers, jets, wakes and mixing layers, from geometry, fluid properties and the driving force alone, with no per-flow tuning? | **Active.** 98 numbered results, each frozen before it was run |
+| **hyptran** | Can second-mode transition on hypersonic cones be predicted from the free-stream disturbance environment, without fitting an onset threshold to the case being predicted? | Paused. Held-out onset within 0.30 stations RMS ([details](#hyptran-paused)) |
+
+---
+
+## turbmom: one rule for turbulent momentum transport
+
+### Where it stands
+
+**Wall flows: solved to within a few percent, with one set of constants.** The *stress-length principle* has
+five constants, fixed once:
+
+$$\ell = \kappa\, D\, d\, \tau^{p}\,(r/R)^{q}$$
+
+It predicts drag in channels, pipes and open channels to within about 2% of DNS from Re_τ ≈ 200 to 12 000, and
+holds on held-out geometries (square ducts, annuli, Couette–Poiseuille families, supersonic channels and pipes).
+On every wall flow tested it matches or beats Spalart–Allmaras and k-ω (2006).
+
+![Drag error of the stress-length principle, Spalart–Allmaras and k-ω across five wall flows](reports/figures/turbmom_scorecard.png)
+
+**Free shear: open.** Jets, wakes and mixing layers do not yet follow one rule. The data show why:
+
+- **Spreading rates depend on how the flow started.** The plane-wake spreading rate is 0.072–0.103 across 13 bodies,
+  the round wake's 0.27–0.68, and the mixing layer's 0.014–0.022. Targets are therefore ranges, not numbers.
+- **The round wake runs on decay, not production** (P/ε 0.09–0.33). Its similarity state amplifies any closure
+  constant by ε/P, so its rate needs the inlet intensity as an input (Result 64).
+- **Every local eddy-viscosity shape law has been ruled out** (Results 54–59, 62, 63, 65–68), along with whole
+  families of transported closures.
+
+**Where the principle can be trusted, and where it cannot:**
+
+![Reliability map: error of the stress-length principle per flow family, constants frozen](reports/figures/turbmom_reliability_map.png)
+
+### The current frontier: the turbulence length scale
+
+Most remaining errors trace back to one quantity, the **dissipation length** Λ = C_D k^1.5/ε. It sets how
+far an eddy carries momentum before its energy is dissipated. Recent results measured it directly in DNS energy
+budgets instead of assuming it:
+
+| Finding | Number | Source |
+|---|---|---|
+| Near the wall, Λ follows one log law everywhere | Λ = 2.86 y (k⁺ = 4.17) | D7 |
+| The outer cap on Λ is **not universal**. In the channel it grows with Re | 0.66 h → 0.85 h (Re_τ 550 → 5200) | D33–D34 |
+| In the boundary layer it does not grow | 0.55–0.57 δ at every Re_τ 360–1990 | D33 |
+| Plane Couette flow has **no cap at all** | Λ/y 4.0–4.5, above the log value everywhere | D34 |
+| Every model under-predicts Couette drag | principle −3 to −7%, k-ω −9 to −13%, Spalart–Allmaras −11 to −17% | scorecard |
+| Taking Λ from DNS in the energy equation recovers most of the Couette drag deficit | −16.0% → −3.9% (Re_τ 509), −14.8% → −2.9% (Re_τ 989) | R98 |
+| Free layers fix Λ relative to their own thickness, each flow at its own value | Λ/T: wake 0.61, mixing layer 0.68, round jet 0.76, plane jet 1.25–1.34 | D30 |
+
+**Result 99 (running)** splits R98's gain into four parts: removing the outer cap, the length excess in the core,
+the near-wall length, and the core energy.
+
+---
+
+## How the research is run
+
+Each result goes through the same pipeline. A claim is attacked by a *discriminator* before the test is frozen,
+checked by a *judge* before anyone runs it, run by an isolated worker, and audited by the judge again afterwards.
+Nothing counts as established until an independent replay in a fresh checkout reproduces every log.
+
+```mermaid
+flowchart LR
+    classDef idea fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B,stroke-width:1.5px
+    classDef agent fill:#FFF7ED,stroke:#EA580C,color:#431407,stroke-width:1.5px
+    classDef work fill:#ECFDF5,stroke:#059669,color:#022C22,stroke-width:1.5px
+    classDef gate fill:#FEF2F2,stroke:#DC2626,color:#450A0A,stroke-width:1.5px
+    classDef done fill:#F0F9FF,stroke:#0284C7,color:#082F49,stroke-width:1.5px
+
+    A(["💡 Candidate claim<br/>derivation first<br/><i>turbmom_derivations.md</i>"]):::idea
+    B["🧭 Discriminator · DESIGN<br/>rival explanations +<br/>smallest separating runs"]:::agent
+    C["🧊 Parent freezes<br/>RNN.md: rule, constants,<br/>one decisive criterion"]:::idea
+    D{"⚖️ Judge · GATE<br/>frozen & testable?"}:::gate
+    E["🔬 Research session<br/>own branch, own container<br/>runs only what was frozen"]:::work
+    F{"⚖️ Judge · AUDIT<br/>wrong? overclaimed?<br/>not what was frozen?"}:::gate
+    G["🔁 Verifier<br/>fresh worktree replay<br/>every .log + pytest"]:::work
+    H(["✅ main · PASS<br/>verification.md"]):::done
+
+    A --> B --> C --> D
+    D -- "NOT TESTABLE" --> C
+    D -- "FROZEN" --> E --> F
+    F -- "claims withdrawn<br/>or limited" --> E
+    F -- "UPHELD" --> G --> H
+    H -. "next claim" .-> A
+```
+
+### One result, end to end
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant P as 🧑‍✈️ Parent session
+    participant X as 🧭 Discriminator
+    participant J as ⚖️ Judge
+    participant W as 🔬 Worker session
+    participant V as 🔁 Verifier
+    participant M as 🌳 main
+
+    P->>X: claim + commit + what was already seen
+    X-->>P: rivals A–S, runs R1–R4, prediction per rival
+    P->>M: commit RNN.md reservation (frozen)
+    P->>J: GATE RNN.md
+    J-->>P: FROZEN WITH LIMITS + may / may-not-claim lists
+    P->>W: launch at the frozen SHA (branch research/turbmom-rNN)
+    W->>W: build option (default path bit-identical) + test
+    W->>W: solve at two grids (agree within 2%)
+    W-->>P: verdict + logs pushed to own branch
+    P->>J: AUDIT result
+    J-->>P: upheld / withdrawn claims
+    P->>V: replay every log in a fresh worktree
+    V-->>P: OK
+    P->>M: merge + verification PASS + calibrate discriminator
+```
+
+### Rules that hold every session
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontSize':'15px','cScale0':'#4F46E5','cScaleLabel0':'#ffffff','cScale1':'#EEF2FF','cScale2':'#ECFDF5','cScale3':'#FFF7ED','cScale4':'#FEF2F2','cScale5':'#F0F9FF','cScale6':'#F8FAFC','cScaleLabel1':'#1E1B4B','cScaleLabel2':'#022C22','cScaleLabel3':'#431407','cScaleLabel4':'#450A0A','cScaleLabel5':'#082F49'}}}%%
+mindmap
+  root((turbmom<br/>rules))
+    Freeze first
+      rule, constants and pass criterion committed before any held-out solve
+      negative results reported as negative
+    One code path
+      defaults never change
+      new physics behind options
+      wall flows bit-identical
+    Evidence
+      two grids agree within 2%
+      every number has a replayable .log
+      PROVISIONAL until verification PASS
+    Adversaries
+      discriminator designs the decisive runs
+      judge gates and audits
+      baseline rows that k-ω fails must be included
+    Data hygiene
+      copyrighted PDFs never committed
+      downloaded files run isolated
+```
+
+---
+
+## Two runtimes, one setup (Claude Code ⇄ Codex)
+
+Claude Code and Codex work in the same repository from **byte-identical** instructions, skills and agents. A
+checker in CI fails on any difference.
+
+```mermaid
+flowchart TB
+    classDef src fill:#ECFDF5,stroke:#059669,color:#022C22,stroke-width:1.5px
+    classDef link fill:#F8FAFC,stroke:#64748B,color:#0F172A,stroke-dasharray:4 3
+    classDef gen fill:#FFF7ED,stroke:#EA580C,color:#431407
+    classDef ci fill:#FEF2F2,stroke:#DC2626,color:#450A0A,stroke-width:1.5px
+
+    subgraph Instructions
+      AG["AGENTS.md<br/>(the one file)"]:::src
+      CL["CLAUDE.md"]:::link
+      CL -. symlink .-> AG
+    end
+    subgraph Skills["Skills (8)"]
+      CS[".claude/skills/&lt;name&gt;/<br/>only copy"]:::src
+      AS[".agents/skills/&lt;name&gt;"]:::link
+      AS -. symlink .-> CS
+    end
+    subgraph Agents["Agents (5)"]
+      CA[".claude/agents/&lt;name&gt;.md<br/>discriminator · judge · researcher<br/>screener · verifier"]:::src
+      SY["tools/sync_agents.py"]:::gen
+      XA[".codex/agents/&lt;name&gt;.toml<br/>generated, never edited"]:::gen
+      CA --> SY --> XA
+    end
+    CK{{"tools/check_agent_setup.py<br/>CI + tests/test_agent_setup.py<br/>fails on any byte difference"}}:::ci
+    AG --> CK
+    CS --> CK
+    XA --> CK
+    style Instructions fill:#F8FAFC,stroke:#CBD5E1
+    style Skills fill:#F8FAFC,stroke:#CBD5E1
+    style Agents fill:#F8FAFC,stroke:#CBD5E1
+```
+
+| Agent | Role | Never does |
+|---|---|---|
+| `turbmom-discriminator` | DESIGN: lists rival explanations and the smallest runs that separate them. HUNT: searches data for cases where an assumption should fail | run the decisive test; judge |
+| `turbmom-judge` | GATE: is the reservation frozen and testable? AUDIT: is the result wrong or overclaimed? | propose physics or fixes |
+| `turbmom-researcher` | runs one assigned result on its own branch | push to main |
+| `turbmom-screener` | read-only check of a rule against existing evidence | spend compute on a full run |
+| `turbmom-verifier` | independent replay of logs and tests at a pinned commit | edit results |
+
+To start: read [AGENTS.md](AGENTS.md), then [RESTART.md](reports/turbmom_ops/RESTART.md) and the
+[orchestration runbook](reports/turbmom_ops/orchestration.md).
+
+### Where things live
+
+| Path | Contents |
+|---|---|
+| `src/turbmom/` | solvers: the stress-length principle, k–L/k-ω/SA closures, parallel flows (`cpflow.py`), marched boundary layers, similarity free shear, the scorecard |
+| `validation/` | one script per result or derivation, each with a committed `.log` that `tools/verify_logs.py` replays |
+| `reports/turbmom_results/RNN.md` | each result: reservation frozen first, results appended below it |
+| `reports/turbmom_derivations.md` | derivation log (D1–D36) |
+| `reports/turbmom_ops/` | restart notes, runbook, verification ledger, judge and discriminator reports |
+| `data/` | cited DNS and experimental datasets (CSV + README + generator) |
+
+---
+
+## hyptran (paused)
 
 Research code for predicting second-mode transition on hypersonic cones from a specified
 freestream disturbance environment, without fitting an onset threshold to the case being
 predicted. See `reports/Oblique noise receptivity plan.md` for the plan and evidence.
 
-## Status (step 1: solver verification)
+### Status (step 1: solver verification)
 
 | Component | Check | Result |
 |---|---|---|
@@ -32,14 +241,4 @@ live in `data/`; see `data/README.md` and `hyptran.data`.
 Run the tests with `.venv/bin/python -m pytest -q`, and the cone check with
 `.venv/bin/python -u validation/schuabb_nfactor.py` (about 11 minutes; uses single-threaded BLAS).
 
-## Research agent setup
-
-Claude Code and Codex can run the turbulent momentum workflow in the same repository.
-Start with [AGENTS.md](AGENTS.md) and the [orchestration runbook](reports/turbmom_ops/orchestration.md).
-Both runtimes share the research skills; each has its own parent orchestration skill.
-
-To try it from a fresh checkout with subagents available:
-
-> Load `turbmom-parent-orchestrate`. Delegate a read-only screen of a proposed rule to one agent,
-> then have a second agent check the decisive test and data sources. Use the current restart notes.
-> Return the recommendation and handoff fields. Leave the working tree unchanged.
+Resume notes: `reports/Hypersonic resume notes.md`.
