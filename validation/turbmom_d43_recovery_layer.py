@@ -209,8 +209,8 @@ def part_sa(P, cft, cps):
         print(f"\n  x/H {x:5.1f}: Cf {cf:+.5f} (dCf/Cf {du:.2f}), u_tau {ut:.4f}, dP/dx {dpdx:+.4f}, y+ at d=0.15:"
               f" {yplus:6.0f} (D {Dp:.4f}); delta_ref = {dref:.3f} H (X = {X:.2f})")
         print(f"   {'d':>5} {'R(E1)':>6} {'R(E2)':>6} {'Sig':>6} {'Phi':>6} {'SigF':>6}  {'-uv*1e3':>7}"
-              f"   | C_f on local U_e (U_e/U_ref {ue_r:.3f}): {'Sig_e':>6} {'Phi_e':>6}")
-        mk = {"R": [], "Phi": [], "SigF": []}
+              f"   | C_f on local U_e (U_e/U_ref {ue_r:.3f}): {'Sig_e':>6} {'Phi_e':>6} {'SigF_e':>6}")
+        mk = {"R": [], "Phi": [], "SigF": [], "SigFe": []}
         Rs = []
         eR = 0.15
         ePhi = 0.10 + du / 2
@@ -227,15 +227,18 @@ def part_sa(P, cft, cps):
                 Phi = KAPPA * dd * s1[j] / ut
                 tF = ut**2 + dd * dpdx
                 SigF = uvi[j] / tF if tF > 0 else np.nan
+                tFe = (ut * ue_r)**2 + dd * dpdx
+                SigFe = uvi[j] / tFe if tFe > 0 else np.nan
             else:
-                Sig = Phi = SigF = np.nan
+                Sig = Phi = SigF = SigFe = np.nan
+            mk["SigFe"].append((dd, abs(SigFe - 1) <= eS if ok and np.isfinite(SigFe) else None))
             mk["R"].append((dd, 0.70 <= R1 <= 1 + eR))
             Rs.append(R1)
             mk["Phi"].append((dd, abs(Phi - 1) <= ePhi if ok else None))
             mk["SigF"].append((dd, abs(SigF - 1) <= eS if ok and np.isfinite(SigF) else None))
             f = lambda v: f"{v:6.2f}" if np.isfinite(v) else f"{'-':>6}"
             print(f"   {dd:5.2f} {R1:6.2f} {R2:6.2f} {f(Sig)} {f(Phi)} {f(SigF)}  {1e3 * uvi[j]:7.2f}"
-                  f"   |                                {f(Sig / ue_r**2)} {f(Phi / ue_r)}")
+                  f"   |                                {f(Sig / ue_r**2)} {f(Phi / ue_r)} {f(SigFe)}")
         ed = {}
         for kk, lst in mk.items():
             if not lst or lst[0][1] is None:
@@ -257,7 +260,8 @@ def part_sa(P, cft, cps):
         if oc == "unresolved" and ed["SigF"] not in ("unres", "n/e"):
             oc = "not covered by the declared outcomes (delta_SigF resolved, delta_R not); listed as unresolved"
         edges[x] = (ed, dref, oc)
-        print(f"   edges: delta_R {ed['R']}, delta_Phi {ed['Phi']}, delta_SigF {ed['SigF']}  -> {oc}")
+        print(f"   edges: delta_R {ed['R']}, delta_Phi {ed['Phi']}, delta_SigF {ed['SigF']} (C_f on local U_e:"
+              f" {ed['SigFe']})  -> {oc}")
     print("\n  S-a summary (edges in H; 'unres' = lowest evaluable height out of band; n/e = not evaluable):")
     print(f"  {'x/H':>5} {'X=x-xr':>7} {'d_ref':>6} {'d_R':>6} {'d_Phi':>6} {'d_SigF':>6}  outcome (declared rule)")
     for x in SA_STATIONS:
@@ -351,9 +355,14 @@ def part_sb(P, cft, cps, mref):
     d99_r = max(pitot_delta99("a", "opp_z0")[0], pitot_delta99("b", "opp_z0")[0])
     tw_c = cf_at(cft, -1.0)[0] / 2
     dp_c = dpdx_at(cpt, -1.0)
-    print(f"  control for the clip form: at x/H -1 (attached, S-a 'resolved' wall-like at d 0.15-0.3) th = clip(1 + d"
-          f" dP/dx/tau_w) vanishes beyond d = {tw_c / -dp_c:.3f} H: the clip form (C = 0, bl.py:91) zeroes a wall-like"
-          f" layer, so the lip-foot clip column below is WITHDRAWN as an ownership test")
+    ca, cb = float(np.interp(-2.5, xs, cs)), float(np.interp(-0.5, xs, cs))
+    dcp = cb - ca
+    sec = [tw_c / (abs(dcp + e) / 2 / 2.0) for e in (0.0, 0.009 * np.sqrt(2), -0.009 * np.sqrt(2))]
+    print(f"  control for the clip form at x/H -1 (attached; S-a 'resolved' wall-like at d 0.15-0.3): th = clip(1 + d"
+          f" dP/dx/tau_w) vanishes beyond d0 = {tw_c / -dp_c:.2f} H with the nominal (np.gradient) slope, {sec[0]:.2f} H"
+          f" with the secant over x/H -2.5 to -0.5, and {min(sec[1:]):.2f}-{max(sec[1:]):.2f} H within the C_p spread"
+          f" (C_p change {dcp:+.4f} against 0.009 sqrt 2 = 0.0127: magnitude not established). The clip form with the"
+          f" nominal slope under-predicts this attached layer, so the lip-foot clip column below is WITHDRAWN")
     print(f"  lip foot (end of the upstream wall): tau_w {tw_up:.5f}, dP/dx {dp_up:+.4f} (C_p x/H -0.5 to 0) ->"
           f" th_up = 0 beyond d0 = {d0_up:.3f} H (clip reading); delta99_up {d99_up:.3f} H"
           f"{'' if f_up else ' (lower bound)'} -> omega_up = 0 beyond c_eff delta99 = {C_EFF * d99_up:.3f} H")
@@ -493,7 +502,7 @@ def part_h(mref):
               f" (y+ {d[0] * ut / nu if c > 0 else np.nan:.0f}), spacing {np.median(np.diff(y)):.4f} c, U(lowest) {U[0]:.3f}")
         rows = []
         dx_ = np.median(np.diff(y))
-        near = lambda dd: dd <= d[0] + 2 * dx_ + 1e-9
+        near = lambda dd: dd <= d[0] + 2 * dx_ * (1 + 1e-3)   # "within 2 spacings" inclusive; 0.1% tolerance resolves the tie
         for j in range(min(14, len(di))):
             R = np.sqrt(abs(st_[j])) / abs(s1[j]) / (KAPPA * di[j]) if s1[j] > 0 else np.nan
             Sig = st_[j] / ut**2 if c > 0 else np.nan
@@ -580,6 +589,13 @@ def part_alpha6(P):
             Rl = rlog(y[k - 1], y[k], y[k + 1])
             txt.append(f"d {dd}: R_lo {Rlo:.2f} R_log {Rl:.2f} R_rel {Rlo / Rl:.2f}")
         print(f"  alpha = 0, x/H {x}: " + "; ".join(txt))
+    hp = []
+    for dm, d0, dp in ((0.1, 0.15, 0.2), (0.15, 0.2, 0.3), (0.2, 0.3, 0.4), (0.3, 0.4, 0.5)):
+        sb, sa = (np.sqrt(d0) - np.sqrt(dm)) / (d0 - dm), (np.sqrt(dp) - np.sqrt(d0)) / (dp - d0)
+        r_hp = (0.5 / np.sqrt(d0)) / max(sb, sa)
+        hp.append(f"d {d0}: {r_hp / rlog(dm, d0, dp):.2f}")
+    print("  normaliser bias: a half-power profile U = A y^(1/2) with l = kappa y exactly (strong-APG limit) scores R_rel "
+          + ", ".join(hp) + " on the alpha = 0 grid (an exact log layer scores 1.00)")
 
 
 def main():
