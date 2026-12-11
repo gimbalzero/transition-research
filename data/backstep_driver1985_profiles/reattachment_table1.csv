@@ -1,0 +1,9 @@
+# Table 1 of raw/bakstp2.dat: reattachment length from oil-flow interferometry (zero C_f)
+roof_angle_deg,xr_H,dxr_H
+-2,5.82,0.08
+0,6.26,0.1
+2,6.72,0.1
+4,7.44,0.25
+6,8.3,0.15
+8,9.22,0.24
+10,10.18,0.5
