@@ -37,7 +37,7 @@
    jet   S/l^2 (l in y_half units) 1.74470  edge b/y_half 2.53103
    round S/l^2 (l in y_half units) 1.85074  edge b/y_half 2.76977
    Schlichting's wake (1 - eta^1.5)^2 gives b/y_half = 2.26739
-   wake/plane jet at one beta: 0.3551
-   wake/round jet at one beta: 0.2796
+   wake/plane jet at one beta: 0.3551  (rtol 1e-8: 0.3551, change 5.5e-08)
+   wake/round jet at one beta: 0.2796  (rtol 1e-8: 0.2796, change 7.6e-08)
 rows: plane jet 0.100-0.110, round jet 0.086-0.102, plane wake 0.060-0.105 -> a rule passing the wake with a jet
 needs wake/plane jet >= 0.5455 or wake/round jet >= 0.5882; class C bound: < 0.5

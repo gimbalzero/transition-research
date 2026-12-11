@@ -143,14 +143,14 @@ for A, d in ((1e1, 0.2), (1e2, 0.1), (1e3, 0.05), (1e4, 0.02)):
     print(f"     A {A:7.0f} delta {d:5.2f}: wake/plane jet {S['wake']/S['jet']:.4f}  wake/round jet {S['wake']/S['round']:.4f}"
           f"  tolerance change {dt:.1e}")
 # ---------- 5. edge-width mixing length (outside class C: a profile functional) ----------
-def edge(kind, S):
+def edge(kind, S, rtol=1e-11):
     def rhs(t, y):
         fv, I = y; fv = max(fv, 0.0)
         w = {"jet": 0.5 * I * fv, "round": (I * fv / t) if t > 0 else 0.0, "wake": t * fv}[kind]
         return [-np.sqrt(S * max(w, 0.0)), fv * (t if kind == "round" else 1.0)]
     ev = lambda t, y: y[0] - 1e-12
     ev.terminal = True
-    return solve_ivp(rhs, (0.0, 10.0), [1.0, 0.0], rtol=1e-11, atol=1e-14, events=ev).t_events[0][0]
+    return solve_ivp(rhs, (0.0, 10.0), [1.0, 0.0], rtol=rtol, atol=1e-14, events=ev).t_events[0][0]
 print("5. edge-width mixing length l = beta b, b = the layer's full width (Schlichting's form; outside class C):")
 one = lambda t, fv: 1.0
 E = {}
@@ -158,7 +158,11 @@ for k in ("wake", "jet", "round"):
     Sk = solve_S(k, one, 2.0, 1e-11); E[k] = (Sk, edge(k, Sk))
     print(f"   {k:5s} S/l^2 (l in y_half units) {Sk:.5f}  edge b/y_half {E[k][1]:.5f}")
 print(f"   Schlichting's wake (1 - eta^1.5)^2 gives b/y_half = {1 / (1 - 2 ** -0.5) ** (2 / 3):.5f}")
+E7 = {k: (solve_S(k, one, 2.0, 1e-8),) for k in ("wake", "jet", "round")}
+E7 = {k: (v[0], edge(k, v[0], 1e-8)) for k, v in E7.items()}
 for k, nm in (("jet", "plane"), ("round", "round")):
-    print(f"   wake/{nm} jet at one beta: {E['wake'][0] * E['wake'][1] ** 2 / (E[k][0] * E[k][1] ** 2):.4f}")
+    q = E['wake'][0] * E['wake'][1] ** 2 / (E[k][0] * E[k][1] ** 2)
+    q7 = E7['wake'][0] * E7['wake'][1] ** 2 / (E7[k][0] * E7[k][1] ** 2)
+    print(f"   wake/{nm} jet at one beta: {q:.4f}  (rtol 1e-8: {q7:.4f}, change {abs(q / q7 - 1):.1e})")
 print("rows: plane jet 0.100-0.110, round jet 0.086-0.102, plane wake 0.060-0.105 -> a rule passing the wake with a jet")
 print(f"needs wake/plane jet >= {0.060/0.110:.4f} or wake/round jet >= {0.060/0.102:.4f}; class C bound: < 0.5")
