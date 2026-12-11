@@ -232,3 +232,20 @@ Next candidates (none started): (a) a two-dimensional kernel along the mean stre
 advection (the core outruns the edge in a spatial jet, not in its temporal twin), declared as a sketch with the R79
 ratio 1.7 as its decisive number; (b) the Hilbert closure's outer-layer fix, only if the prior-art check finds the
 square form unpublished and a principled even factor exists.
+
+### 2026-12-11, candidate (a) checked on paper before any sketch: dropped
+
+A kernel of eddy size along the mean streamlines averages ν ∝ U_s b over the last turnover. In a spatial plane jet
+the eddy travels about b per turnover, over which U_s b (∝ x^½) changes by about S/2 ≈ 5%; in a round jet, a
+temporal jet or a wake U_s b is constant along the path. So an eddy-sized streamwise kernel separates the spatial jet
+from its temporal twin by O(S) ≈ 5-10%, against the 1.7 needed. A longer kernel (memory over 1/S eddy lengths) is the
+streamline lag and relaxation already in the ledger, or the initial state. Not run.
+
+Observation passed to the coordinator as a seed for the backlog (outside this charter, which is non-local): the
+extra-strain ratio |∂U/∂x|/|∂U/∂y| at the centre of the layer is about S/2 = 0.05 in the plane jet, S ≈ 0.09 in the
+round jet and → 0 in the far wake and the temporal jet; with Bradshaw's (1973) rule of thumb (an extra strain of e/S
+changes the stress by about 10 e/S) that is a 50% and 90% reduction, in the order wake > plane jet > round jet that the
+bands need. The mixing layer (no extra strain, yet the lowest need in ν_t/(U_s δ_ω)) does not fit this order in that
+normalisation. Not tested; a local idea.
+
+**State: waiting for the prior-art check requested in report 2. No sketch running.**
