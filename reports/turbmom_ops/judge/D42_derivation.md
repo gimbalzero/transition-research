@@ -112,3 +112,5 @@ NOT CHECKED
 - The D39 judge reports beyond their verdict lines.
 
 Parent note: SOUND WITH LIMITS; fixes a-e sent to the session. The robust finding, confirmed by the judge's own recomputation with five estimators and an upstream control: downstream of reattachment (x/H 6.5-10, y/H 0.15-0.3) the measured gradient mixing length is 1.4-4.3 times kappa*y, against 0.8 in the upstream boundary layer, relaxing to 1.2-1.3 by x/H 20-32. One experiment, LDV uncertainty unpublished.
+
+Parent note, 12:40 UTC: the revision (5c54f5e) is limited to fixes a-e; the parent spot-checked them (ranking withdrawn, A4b robustness block in the log, shear-layer side marked not tested, expectation no longer called blind) and merged without a second full review.
