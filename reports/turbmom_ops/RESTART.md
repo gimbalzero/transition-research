@@ -345,3 +345,7 @@ log value everywhere, growing with Re; matches the sign of every model's Couette
 inactive very-large-scale energy lengthens Λ = C_D k^1.5/ε (same mechanism as rollers in free shear, D30). Next,
 fixed in advance: repeat the table with 1.5 v² in place of k; success = internal trend < 0.02 per e-fold and
 channel/BL < 1.15 at Re_τ ≈ 2000. No Result 98 until a candidate survives this. Next free result number: 98.
+**D34 test NEGATIVE:** replacing k by 1.5 v² in the dissipation length leaves the channel/pipe Re trend (+0.035 to
++0.079 per e-fold) and the channel/BL gap (1.3); mid-layer v²/k is Re-independent (0.40–0.45). Next idea to derive
+before testing: the core's transported-energy balance (internal flows import energy at mid-height; the BL exports
+it to its edge). Next free result number: 98.

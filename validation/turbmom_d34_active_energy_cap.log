@@ -1,0 +1,31 @@
+mid-layer (y/delta 0.4-0.6) outer cap, in delta / h / R;  a_v = 0.863
+family          case                      Re_tau    Lc(k)   Lc(kv)   v2/k
+boundary layer  Schlatter–Örlü 0670          252    0.527    0.286  0.408
+boundary layer  Schlatter–Örlü 1000          359    0.550    0.333  0.425
+boundary layer  Schlatter–Örlü 1410          492    0.556    0.358  0.434
+boundary layer  Schlatter–Örlü 2000          671    0.552    0.364  0.438
+boundary layer  Schlatter–Örlü 2540          830    0.556    0.364  0.436
+boundary layer  Schlatter–Örlü 3030          974    0.560    0.361  0.434
+boundary layer  Schlatter–Örlü 3270         1043    0.560    0.360  0.433
+boundary layer  Schlatter–Örlü 3630         1145    0.554    0.359  0.435
+boundary layer  Schlatter–Örlü 3970         1245    0.560    0.355  0.431
+boundary layer  Schlatter–Örlü 4060         1272    0.564    0.358  0.431
+boundary layer  Sillero et al. 4000         1307    0.542    0.339  0.431
+boundary layer  Sillero et al. 6500         1989    0.552    0.336  0.424
+channel         Lee–Moser 1000              1001    0.730    0.442  0.404
+channel         Lee–Moser 5200              5186    0.845    0.572  0.402
+pipe            Pirozzoli pipe 180           180    0.569    0.325  0.414
+pipe            Pirozzoli pipe 500           495    0.592    0.424  0.447
+pipe            Pirozzoli pipe 1140         1137    0.665    0.483  0.435
+pipe            Pirozzoli pipe 2000         1976    0.692    0.433  0.413
+pipe            Pirozzoli pipe 3000         3028    0.713    0.449  0.412
+pipe            Pirozzoli pipe 6000         6019    0.785    0.541  0.411
+
+k   channel         trend per e-fold +0.070  (Re_tau > 450, 2 cases)
+k   pipe            trend per e-fold +0.073  (Re_tau > 450, 5 cases)
+k   boundary layer  trend per e-fold -0.002  (Re_tau > 450, 10 cases)
+k   pipe(2000)/boundary layer(1990) = 1.254;  channel(1000)/boundary layer(1990) = 1.321
+kv  channel         trend per e-fold +0.079  (Re_tau > 450, 2 cases)
+kv  pipe            trend per e-fold +0.035  (Re_tau > 450, 5 cases)
+kv  boundary layer  trend per e-fold -0.017  (Re_tau > 450, 10 cases)
+kv  pipe(2000)/boundary layer(1990) = 1.288;  channel(1000)/boundary layer(1990) = 1.316

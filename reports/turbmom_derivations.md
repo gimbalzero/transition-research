@@ -1550,3 +1550,14 @@ with dissipation reconstructed from published balances; Klebanoff intermittency)
    e-fold and the channel/boundary-layer ratio at Re_τ ≈ 2000 falls below 1.15.
 4. Caveats: pipe and Couette ε are reconstructions from digitised balances (2% thinning checks pass on 98 of 100
    points); Couette Λ at the highest Re rests on a production-excess curve.
+
+**D34 test result: NEGATIVE** (`validation/turbmom_d34_active_energy_cap.py` + `.log`; criterion as fixed above).
+With k_v = 1.5 v² in Λ (log-layer reference from D28's v²/k = 0.30, not fitted per case): internal-flow trend per
+e-fold +0.035 (pipe, 5 cases) and +0.079 (channel, 2 cases), above 0.02; pipe(2000)/boundary layer(1990) = 1.29 and
+channel(1000)/boundary layer = 1.32, above 1.15. Nothing improved. The reason is in the same table: the mid-layer
+v²/k is 0.40–0.45 in every case and does not change with Re, so the wall-normal share cannot carry the trend. The
+"inactive u², w² energy lengthens Λ" reading, in the form tested, is withdrawn. What remains measured: in channel
+and pipe, ε/k^1.5 at mid-height falls with Re (Λ grows about 0.07 of the thickness per e-fold), with all components
+growing together; in the boundary layer it does not. Candidate causes not yet tested: the energy flux carried
+into the core by transport (the core is a sink of transported energy in internal flows, and the boundary layer
+exports energy to its edge, D32 item 4), and the slow approach of the internal flows to high-Re similarity.
