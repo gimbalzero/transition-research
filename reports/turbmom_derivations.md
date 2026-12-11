@@ -1837,10 +1837,13 @@ converged) 1.05 y₀ (0.938–1.156).
 - `validation/turbmom_d35_active_length_cap.{py,log}` and `turbmom_d35_independent_active_caps.py`.
 - The channel, pipe, ZPG and Couette budget data those scripts read; the decomposition is reduced in this
   entry's log.
-- `reports/turbmom_ops/discriminator/assumptions.md`, including the HUNT #1 row merged from main at 4490b8c: effective
-  σ_k ≈ 0.6–0.75 in channel and boundary-layer outer layers, ≈ 2.5 in the Couette core. D37 does not use the core
-  energy balance quantitatively. A10 is a hypothesis about sign only, and HUNT #1 bears on it.
-  `hunt_k_diffusion.md` itself was not opened.
+- `reports/turbmom_ops/discriminator/assumptions.md`, including the HUNT #1 row merged from main (4490b8c), and the
+  parent's later correction (main 607f10f). Effective σ_k is ≈ 0.6–0.75 in the channel and boundary-layer outer layers.
+  The Couette-core value of ≈ 2.5 came from digitised Pirozzoli data and is unreliable. Tabulated Hoyas–Oberlack
+  Couette budgets at Re_τ 2000 (`data/couette_budget_hoyas2024`) give ≈ 0.3–0.8, the same sign as the other flows.
+  D37 does not use the core energy balance quantitatively, and A10 is a hypothesis about sign only.
+  `hunt_k_diffusion.md` and `data/couette_budget_hoyas2024` were not opened. The Hoyas–Oberlack budgets could test
+  D37's Couette consequence (no finite L_c of this formula) at Re_τ 2000.
 - `validation/turbmom_scorecard_unified.log`, including the KKH CP1–CP3 drag rows: k-ω 2006 CP3 moving wall +72.6%,
   principle +55.3%.
 - `data/couette_poiseuille_kkh/README_source.txt`, in full. It gives the case parameters, the total-stress zeros
