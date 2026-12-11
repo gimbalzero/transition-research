@@ -1,0 +1,91 @@
+D41 edge alignment audit, fixed profiles, 10 ZPG / 25 Bobke / 3 Kitsios beta 1
+First crossings use D41's archive edge velocities; method has no fitted threshold.
+
+Published archive edges
+  Change in edge thickness: ZPG +0.00 to +0.00%; Bobke +0.00 to +0.00%; Kitsios beta 1 +0.00 to +0.00%
+  Re_tau outside ZPG [252, 1270]: Bobke 0/25, Kitsios 0/3
+  Bobke median model/data, eta = .3/.5/.7
+    raw: A26 0.919/0.891/0.904  A27 1.104/1.059/1.075  A28 0.954/1.153/1.344
+    Re-matched: A26 0.923/0.892/0.891  A27 1.130/1.070/1.048  A28 0.966/1.176/1.313
+    Re-matched A26 at eta .5: [0.840, 1.001], under unity 24/25
+    Largest median change with every second sample: 0.56%
+  Kitsios beta 1 median model/data, eta = .3/.5/.7
+    raw: A26 0.930/0.905/0.905  A27 1.133/1.102/1.103  A28 0.999/1.190/1.326
+    Re-matched: A26 0.911/0.907/0.885  A27 1.100/1.091/1.057  A28 0.973/1.183/1.239
+    Re-matched A26 at eta .5: [0.904, 0.913], under unity 3/3
+    Largest median change with every second sample: 0.57%
+  Bobke median |log(model/data)| across all heights, A26/A27/A28
+    raw: 0.102/0.075/0.156; without b1n,b2n,m13n,m16n,m18n: A27,A27,A27,A27,A27
+    Re-matched: 0.105/0.072/0.175; without b1n,b2n,m13n,m16n,m18n: A27,A27,A27,A27,A27
+
+Common first crossing at 0.990 Ue
+  Change in edge thickness: ZPG -0.08 to +0.09%; Bobke -0.00 to +0.00%; Kitsios beta 1 -0.96 to -0.14%
+  Re_tau outside ZPG [252, 1272]: Bobke 0/25, Kitsios 0/3
+  Bobke median model/data, eta = .3/.5/.7
+    raw: A26 0.919/0.891/0.903  A27 1.104/1.059/1.075  A28 0.954/1.153/1.344
+    Re-matched: A26 0.923/0.893/0.892  A27 1.130/1.070/1.048  A28 0.967/1.176/1.314
+    Re-matched A26 at eta .5: [0.841, 1.002], under unity 24/25
+    Largest median change with every second sample: 0.56%
+  Kitsios beta 1 median model/data, eta = .3/.5/.7
+    raw: A26 0.925/0.899/0.892  A27 1.134/1.100/1.096  A28 0.990/1.172/1.295
+    Re-matched: A26 0.910/0.902/0.868  A27 1.101/1.090/1.047  A28 0.960/1.168/1.217
+    Re-matched A26 at eta .5: [0.894, 0.912], under unity 3/3
+    Largest median change with every second sample: 0.54%
+  Bobke median |log(model/data)| across all heights, A26/A27/A28
+    raw: 0.102/0.075/0.156; without b1n,b2n,m13n,m16n,m18n: A27,A27,A27,A27,A27
+    Re-matched: 0.105/0.072/0.174; without b1n,b2n,m13n,m16n,m18n: A27,A27,A27,A27,A27
+
+Threshold sensitivity on profiles with all crossings on both grids
+  m18n x=2295: missing crossings [0.995], max(U/Ue) 0.994760; native grid
+  Common coverage: 10 ZPG / 24 Bobke / 3 Kitsios beta 1
+
+Common first crossing at 0.985 Ue
+  Change in edge thickness: ZPG -5.25 to -4.23%; Bobke -3.63 to -2.87%; Kitsios beta 1 -4.16 to -3.37%
+  Re_tau outside ZPG [239, 1217]: Bobke 0/24, Kitsios 0/3
+  Bobke median model/data, eta = .3/.5/.7
+    raw: A26 0.929/0.910/0.922  A27 1.098/1.076/1.094  A28 0.953/1.168/1.378
+    Re-matched: A26 0.931/0.911/0.905  A27 1.117/1.078/1.062  A28 0.971/1.189/1.324
+    Re-matched A26 at eta .5: [0.855, 1.038], under unity 20/24
+    Largest median change with every second sample: 0.53%
+  Kitsios beta 1 median model/data, eta = .3/.5/.7
+    raw: A26 0.937/0.918/0.921  A27 1.136/1.110/1.113  A28 0.997/1.201/1.337
+    Re-matched: A26 0.920/0.919/0.902  A27 1.098/1.095/1.073  A28 0.962/1.186/1.265
+    Re-matched A26 at eta .5: [0.916, 0.922], under unity 3/3
+    Largest median change with every second sample: 0.32%
+  Bobke median |log(model/data)| across all heights, A26/A27/A28
+    raw: 0.086/0.090/0.165; without b1n,b2n,m13n,m16n,m18n: A26,A26,A26,A27,A27
+    Re-matched: 0.091/0.081/0.185; without b1n,b2n,m13n,m16n,m18n: A26,A27,A26,A27,A27
+
+Common first crossing at 0.990 Ue
+  Change in edge thickness: ZPG -0.08 to +0.09%; Bobke -0.00 to +0.00%; Kitsios beta 1 -0.96 to -0.14%
+  Re_tau outside ZPG [252, 1272]: Bobke 0/24, Kitsios 0/3
+  Bobke median model/data, eta = .3/.5/.7
+    raw: A26 0.919/0.891/0.905  A27 1.106/1.064/1.078  A28 0.958/1.155/1.342
+    Re-matched: A26 0.929/0.894/0.892  A27 1.131/1.071/1.050  A28 0.979/1.178/1.329
+    Re-matched A26 at eta .5: [0.841, 1.002], under unity 23/24
+    Largest median change with every second sample: 0.50%
+  Kitsios beta 1 median model/data, eta = .3/.5/.7
+    raw: A26 0.925/0.899/0.892  A27 1.134/1.100/1.096  A28 0.990/1.172/1.295
+    Re-matched: A26 0.910/0.902/0.868  A27 1.101/1.090/1.047  A28 0.960/1.168/1.217
+    Re-matched A26 at eta .5: [0.894, 0.912], under unity 3/3
+    Largest median change with every second sample: 0.54%
+  Bobke median |log(model/data)| across all heights, A26/A27/A28
+    raw: 0.102/0.079/0.157; without b1n,b2n,m13n,m16n,m18n: A27,A27,A27,A27,A27
+    Re-matched: 0.102/0.078/0.174; without b1n,b2n,m13n,m16n,m18n: A27,A27,A26,A27,A27
+
+Common first crossing at 0.995 Ue
+  Change in edge thickness: ZPG +6.56 to +9.32%; Bobke +3.98 to +7.46%; Kitsios beta 1 +3.74 to +4.62%
+  Re_tau outside ZPG [276, 1356]: Bobke 0/24, Kitsios 0/3
+  Bobke median model/data, eta = .3/.5/.7
+    raw: A26 0.897/0.872/0.864  A27 1.106/1.067/1.039  A28 0.948/1.141/1.273
+    Re-matched: A26 0.927/0.879/0.856  A27 1.135/1.065/1.050  A28 1.000/1.186/1.320
+    Re-matched A26 at eta .5: [0.824, 0.966], under unity 24/24
+    Largest median change with every second sample: 0.44%
+  Kitsios beta 1 median model/data, eta = .3/.5/.7
+    raw: A26 0.909/0.877/0.827  A27 1.144/1.104/1.042  A28 0.987/1.174/1.214
+    Re-matched: A26 0.900/0.875/0.817  A27 1.117/1.086/1.011  A28 0.967/1.162/1.176
+    Re-matched A26 at eta .5: [0.864, 0.879], under unity 3/3
+    Largest median change with every second sample: 0.71%
+  Bobke median |log(model/data)| across all heights, A26/A27/A28
+    raw: 0.128/0.070/0.138; without b1n,b2n,m13n,m16n,m18n: A27,A27,A27,A27,A27
+    Re-matched: 0.129/0.088/0.158; without b1n,b2n,m13n,m16n,m18n: A27,A27,A27,A27,A27
