@@ -91,7 +91,7 @@ def caps(T1, G, cap):
 
 def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=2.0, n=800, ret=None,
           yp1=0.3, tol=1e-10, maxit=6000, relax=0.4, freeze=300, eps_cap=None, const=None, wfac=1.0,
-          oracle=None):
+          oracle=None, nut_scale=None):
     """Re: 1/nu (half gap 1). Vectors may be scalars (one component). ret: friction Reynolds number used only to
     size the first cell (yp1 wall units); default 0.1 Re.
     const: None (default) -> klwidth's constants. A dict (Result 96, candidate K1) with any of C, CD, kappa, A: those
@@ -100,7 +100,11 @@ def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=
     oracle: None (default) -> the D7 length above. A callable (Result 98, diagnostic) Lam_u(y) -> undamped
     dissipation length in half-gap units at distance y from the owning wall; it replaces the whole length expression,
     outer cap included: Lam = D(y*) Lam_u(y), transport length L = Lam/2, dissipation length Lam (D7 split).
-    cap, wfac and nexp then do not act on the length (cap still sets the region split); eps_cap must be None."""
+    cap, wfac and nexp then do not act on the length (cap still sets the region split); eps_cap must be None.
+    nut_scale: None (default) -> unchanged. A callable (Result 99, diagnostic, reading A) s(y) -> multiplier on nu_t at
+    distance y from the owning wall: s nu_t replaces nu_t wherever nu_t appears (momentum mu = nu + s nu_t, S, the
+    production nu_t S^2 and the k diffusion). The sink C_D k^1.5/L_eps is unchanged (a nu_t multiplier, not an energy
+    change). The returned nut is the scaled one."""
     C, CD, A, CK7, LW7 = _KW.C, _KW.CD, _KW.A, _KW.CK7, _KW.LW7
     if oracle is not None and eps_cap is not None:
         raise ValueError("oracle replaces the whole dissipation length; eps_cap must be None")
@@ -151,6 +155,11 @@ def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=
             return 0.5 * D * np.asarray(oracle(y), float)
         return D * np.where(np.isfinite(cp), blend(LW7 * y, np.where(np.isfinite(cp), cp, 1.0), nexp), LW7 * y)
 
+    def scaled(nut, y):
+        if nut_scale is None:
+            return nut
+        return nut * np.asarray(nut_scale(y), float)
+
     def elength2(y, cp, ta, L):
         """the dissipation length L_eps (D7: 2 L)."""
         if eps_cap is None:
@@ -170,12 +179,12 @@ def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=
     for it in range(maxit):
         if it == freeze:                       # stop the node at the split flipping owner (limit cycle)
             mask[0] = s <= ssp
-        nut = C * np.sqrt(k) * length(y, cp, ta)
+        nut = scaled(C * np.sqrt(k) * length(y, cp, ta), y)
         U, tau, T, Gm = momentum(nut)
         y, cp, ssp, cc = geometry(T, Gm)
         ta = np.linalg.norm(tau, axis=1)
         L = length(y, cp, ta)
-        nut = C * np.sqrt(k) * L
+        nut = scaled(C * np.sqrt(k) * L, y)
         S = ta / (nu + nut)
         df = 0.5 * (nut[1:] + nut[:-1]) + nu
         g = df / np.diff(s)
@@ -194,7 +203,7 @@ def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=
         hist.append(err); th.append((np.linalg.norm(T), np.linalg.norm(T - 2 * Gm)))
         if err < tol:
             break
-    nut = C * np.sqrt(k) * length(y, cp, ta)
+    nut = scaled(C * np.sqrt(k) * length(y, cp, ta), y)
     U, tau, T, Gm = momentum(nut)
     y, cp, ssp, cc = geometry(T, Gm)
     ta = np.linalg.norm(tau, axis=1)
