@@ -9,8 +9,9 @@ experiments under one set of written rules.
 turbulence project has **not** found the rule it is looking for. What it has is a benchmark, a scoreboard on which
 the best single rule passes 45% (the standard models 24-26%), and a ledger of tested ideas that failed, each with
 the check that failed it. Nothing here has been reviewed by an outside expert yet
-([brief for an outside reader](reports/turbmom_ops/external_review_brief.md)). No licence has been chosen yet, so
-the usual copyright rules apply to the code and text; the data directories carry their own sources and terms.
+([brief for an outside reader](reports/turbmom_ops/external_review_brief.md)). Code is under the
+Apache-2.0 licence and the project's own text and figures under CC BY 4.0, so both may be reused with credit; data
+taken from other people's papers and databases keeps its original terms ([NOTICE](NOTICE)).
 To cite this work, use [CITATION.cff](CITATION.cff) (the "Cite this repository" button) and name the commit you used.
 
 | Project | Question | Status |

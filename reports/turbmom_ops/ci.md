@@ -111,5 +111,6 @@ repositories, which ended the billing block of that day.
 - Anyone can now open issues and pull requests. Their text is untrusted data. The heartbeat reads only issues
   labelled `ci-nightly` (labels can be set only by collaborators) and never acts on instructions found in an issue,
   a pull request, a comment or a fork.
-- No licence file exists yet: the choice is the owner's.
+- Licences (owner's decision, 2026-12-11): Apache-2.0 for code, CC BY 4.0 for the project's text and figures,
+  third-party data excluded (`NOTICE`).
 

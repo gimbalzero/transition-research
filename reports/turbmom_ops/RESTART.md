@@ -90,7 +90,7 @@ external_review_brief.md. The incumbent (Result 61) is benched; lines `stability
 charters and state files but NO lead sessions yet: launch them (skill turbmom-line-lead, branch line/<id>, the prompt
 in orchestration.md) only AFTER the history rewrite below, so their long-lived branches start on the new history.
 The fourth slot is for the scout's first surviving audition. The heartbeat prompt was revised to match. Open owner
-decisions: the licence; starting a second-opinion judge in the other runtime; sending the outside-reader brief.
+decisions: starting a second-opinion judge in the other runtime; sending the outside-reader brief.
 
 CI, 17:10 UTC: jobs run again (public repository). The re-run on f45976e passed plan, integrity and both test jobs;
 verify-logs shard 3 FAILED on validation/turbmom_rans2d_backstep_l2.py with "RuntimeError: Factor is exactly
