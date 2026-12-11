@@ -7,7 +7,7 @@ reused nested-dissection LU factors, stopped when the residual of the system has
 the current state. Level 2 (424x224 cells) was out of reach with the default path (about 5 s per outer iteration).
 Agreement of the two paths on levels 4 and 3: validation/turbmom_rans2d_fast.py.
 
-Long run (about 30-40 min on one core); run alone: python validation/turbmom_rans2d_backstep_l2.py
+Long run (about 25 min on one core: level 2 alone about 20 min); run alone: python validation/turbmom_rans2d_backstep_l2.py
 """
 import math
 import os
@@ -55,7 +55,7 @@ def main():
                 fx = f3 + e32 / (2.0 ** p - 1)
                 gci = 1.25 * abs(e32 / f3) / (2.0 ** p - 1)
                 extra = f" vs CFL3D {fx / xr_c - 1:+.4f}" if key == "xr" else ""
-                print(f"three-grid {name}: observed order {p:.2f}, Richardson extrapolation {fx:.4f}{extra},"
+                print(f"three-grid {name}: observed order {p:.2f}, Richardson extrapolation {fx:.6g}{extra},"
                       f" GCI(fine) {gci:.4f}")
             else:
                 print(f"three-grid {name}: not monotone or not converging (changes {e21:+.5f}, {e32:+.5f});"
