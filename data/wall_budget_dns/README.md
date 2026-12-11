@@ -49,12 +49,23 @@ Repeat interpolation on thinned source grids and disclose unresolved points.
   byte for byte before whitespace normalization. The archived [original
   Re_τ = 5200 k budget](https://web.archive.org/web/20190419184311id_/http://turbulence.ices.utexas.edu:80/channel2015/data/LM_Channel_5200_RSTE_k_prof.dat)
   matched the same checksum.
+- [Pirozzoli et al., JFM 758 (2014)](couette_pirozzoli/README.md),
+  four Couette cases. Recover dissipation from the digitized DNS
+  production excess and matching mean and stress profiles.
+- [Pirozzoli et al., JFM 926 (2021)](pipe_pirozzoli2021/README.md),
+  six pipe cases. Recover dissipation from the digitized DNS
+  production-to-loss ratio, including the radial viscous diffusion
+  computed from the matching kinetic energy profiles.
 
 Source tables are preserved with line endings and trailing whitespace normalized.
 The archives give wall units. Define the stress width as in D8,
 W = ∫(ν U_y − uv) dy / τ_wall over the published profile.
+For pipe flow the integrand carries the radial area weight 1 − y/R.
 In the reduction, the production from the measured shear component and
-the published budget production are printed separately. The 0.05 point
+the published budget production are printed separately where available.
+The Couette and pipe reconstructions share one production estimate
+from the differentiated mean velocity and the published Reynolds stress.
+The 0.05 point
 is included as an extra diagnostic. Thinning every second source sample
 checks interpolation sensitivity. It cannot establish DNS grid convergence.
 
@@ -101,24 +112,21 @@ The [Klebanoff ZPG profile](../zpg_klebanoff1955/README.md) tabulates
 the published turbulent occupancy fit and records the source thickness
 convention.
 
-## Remaining source gaps
+## Couette and pipe extensions
 
-- [Pirozzoli pipe DNS](https://newton.dma.uniroma1.it/pipe/) publishes the
-  matching mean and Reynolds stresses for the existing pipe profiles.
-  The current and 2021 profile releases expose no pointwise k dissipation.
-  The [2021 paper](https://arxiv.org/abs/2103.13383) plots a combination
-  that includes viscous diffusion in figure 13.
-  The El Khoury et al. article was identified ([DOI](https://doi.org/10.1007/s10494-013-9482-8));
-  no paired archive was recovered from the available KTH paths.
-- [Pirozzoli Couette DNS](https://newton.dma.uniroma1.it/couette/) publishes
-  mean/stress profiles without budgets. The UT Austin DNS host returned
-  HTTP 503; the original Darmstadt Couette data landing path returned 404.
-- [Pirozzoli open-channel DNS](https://newton.dma.uniroma1.it/open_channel/)
-  publishes profiles and global flow properties, including the peak
-  dissipation and its location. The peak does not supply a wall-normal
-  dissipation profile.
+At the highest-Re Couette case, Λ/h is 2.132 at y/h = 0.50,
+above the D33 maximum 2.86y/h = 1.43 at that station. In the three
+highest-Re pipe cases, B/D27 is 0.788–0.821 at y/R = 0.50.
+The pointwise pipe and Couette dissipation values are reconstructions
+from published DNS curves and mean profiles. Both curves and profile
+grids were thinned. All 40 Couette points and 58 of 60 pipe points
+pass the 2% B/D27 check. The two exceptions occur near the wall of the
+lowest-Re pipe case and are flagged in the log.
 
-The ZPG and plane-channel reductions are complete. Pipe, Couette and
-open-channel pointwise tests need paired budget data.
+The El Khoury pipe study and the Hoyas–Oberlack Couette study have
+potential comparison profiles. The available links did not yield their
+matched pointwise budgets. The [Pirozzoli open-channel archive](https://newton.dma.uniroma1.it/open_channel/)
+supplies the peak dissipation and its location. A full open-channel
+comparison still needs wall-normal dissipation data.
 
 Replay with `python tools/verify_logs.py --jobs 2 validation/turbmom_wall_budget_dns.py validation/turbmom_d33_outer_cap_from_true_eps.py`.

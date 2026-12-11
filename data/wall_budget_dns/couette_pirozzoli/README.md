@@ -20,3 +20,16 @@ the source profiles and the digitized curves, recompute the derivatives,
 and compare the reductions with the same 2% sensitivity criterion.
 The reconstructed production and dissipation share the measured mean
 profile. Figure 9 provides the budget difference directly.
+
+`excess_*.csv` stores the vector paths in physical plot coordinates.
+The paths and the ASCII profiles use different wall-normal samples.
+The reduction interpolates them in wall units and checks sensitivity by
+thinning each grid separately. All 40 reported B/D27 points change by
+less than 0.34%. For case C4 at y/h = 0.50, Λ/h is 2.132 and B/D27 is
+0.755. The unbounded term in the D33 form is 2.86y/h = 1.43 there,
+so the reconstructed value admits no finite positive cap in that form.
+
+Regenerate the CSVs with PyMuPDF installed using
+`python -I data/wall_budget_dns/couette_pirozzoli/make_profiles.py path/to/paper.pdf`.
+The linked author manuscript (`paper/paper.pdf`) has SHA-256
+`ae34edf4defb31821030aded8fa99f996b026b224afb7bc0c818415d99059a6b`.

@@ -68,11 +68,56 @@ def lee_moser_cases():
         yield f"Lee–Moser {label}", mean, (eta, budget[:, 7], budget[:, 2])
 
 
-def reduce_case(mean, budget, stride):
+def pirozzoli_couette_cases(stride):
+    for label in (171, 260, 507, 986):
+        profile = np.loadtxt(DATA / "couette_dns" / f"coue{label}.dat", skiprows=18)[::stride]
+        eta, yplus, u, urms, vrms, wrms, uv = np.vstack((np.zeros(7), profile)).T
+        shear = np.gradient(u, yplus, edge_order=2)
+        shear[0] = 1.0
+        production = -uv * shear
+        variance_curvature = np.gradient(np.gradient(vrms**2, yplus, edge_order=2), yplus, edge_order=2)
+        k = (urms**2 + vrms**2 + wrms**2) / 2
+
+        path = BUDGET / "couette_pirozzoli" / f"excess_{label}.csv"
+        budget_yplus, excess = np.loadtxt(path, delimiter=",", skiprows=1)[::stride].T
+        inside = budget_yplus <= yplus[-1]
+        budget_yplus, excess = budget_yplus[inside], excess[inside]
+        budget_production = np.interp(budget_yplus, yplus, production)
+        eps = budget_production - excess / budget_yplus
+        eps -= np.interp(budget_yplus, yplus, variance_curvature)
+        budget_eta = budget_yplus / friction_reynolds(eta, yplus)
+        yield f"Pirozzoli Couette {label}", (eta, yplus, k, -uv, shear), (budget_eta, eps, budget_production)
+
+
+def pirozzoli_pipe_cases(stride):
+    folder = BUDGET / "pipe_pirozzoli2021"
+    cases = ((180, 180.3), (500, 495.3), (1140, 1136.6),
+             (2000, 1976.0), (3000, 3028.1), (6000, 6019.4))
+    for label, retau in cases:
+        profile = np.loadtxt(folder / f"Pipe_profiles_Retau{label}.dat", comments="%")[::stride]
+        yplus, u, _, uu, vv, ww, tau, _ = np.vstack((np.zeros(8), profile)).T
+        eta = yplus / retau
+        shear = np.gradient(u, yplus, edge_order=2)
+        shear[0] = 1.0
+        production = tau * shear
+        k = (uu + vv + ww) / 2
+        k_gradient = np.gradient(k, yplus, edge_order=2)
+        diffusion = np.gradient(k_gradient, yplus, edge_order=2) - k_gradient / (retau - yplus)
+
+        budget_eta, excess = np.loadtxt(folder / f"ratio_{label}.csv", delimiter=",", skiprows=1)[::stride].T
+        if np.any(excess <= -1) or budget_eta[-1] > eta[-1]:
+            raise ValueError(f"Unusable pipe budget ratios or grid for {label}")
+        budget_production = np.interp(budget_eta, eta, production)
+        eps = budget_production / (1 + excess) + np.interp(budget_eta, eta, diffusion)
+        yield f"Pirozzoli pipe {label}", (eta, yplus, k, tau, shear), (budget_eta, eps, budget_production)
+
+
+def reduce_case(mean, budget, stride, *, radial=False):
     eta, yplus, k, tau, shear = (column[::stride] for column in mean)
     eta_budget, eps, production = (column[::stride] for column in budget)
     retau = friction_reynolds(eta, yplus)
-    width = np.trapezoid(tau + shear, yplus) / (tau[0] + shear[0])
+    area_weight = 1 - eta if radial else 1
+    width = np.trapezoid((tau + shear) * area_weight, yplus) / (tau[0] + shear[0])
     if POINTS[0] < max(eta[0], eta_budget[0]) or POINTS[-1] > min(eta[-1], eta_budget[-1]):
         raise ValueError("Extrapolation would be needed at a requested point")
     k, tau, shear = [np.interp(POINTS, eta, quantity) for quantity in (k, tau, shear)]
@@ -109,8 +154,8 @@ def case_lines(name, fine, change, thickness):
     yield f"\n{name}: Re_tau {fine['Re_tau']:.1f}; W/{thickness} {fine['W/delta']:.3f}"
     for label, values in fine.items():
         if isinstance(values, np.ndarray):
-            if thickness == "h":
-                label = label.replace("/delta", "/h")
+            if thickness != "delta99":
+                label = label.replace("/delta", f"/{thickness}")
             yield f"{label:19s}" + " ".join(f"{v:6.3f}" for v in values)
     yield f"{'thinning change %':19s}" + " ".join(f"{100*v:6.2f}" for v in change)
     yield f"{'<=2% change':19s}" + " ".join(f"{'yes' if v <= 0.02 else 'no':>6s}" for v in change)
@@ -144,6 +189,28 @@ def main():
         coarse = reduce_case(mean, budget, 2)
         change = np.abs(coarse["B/D27"] / fine["B/D27"] - 1)
         lines.extend(case_lines(name, fine, change, "h"))
+
+    lines.append("\nPlane Couette dissipation from published DNS production excess (Pirozzoli et al.)")
+    lines.append("Both production columns use the matching differentiated DNS mean profile.")
+    lines.append("y/h                " + " ".join(f"{x:6.2f}" for x in POINTS))
+    for (name, mean, budget), (_, mean_thin, budget_thin) in zip(
+        pirozzoli_couette_cases(1), pirozzoli_couette_cases(2), strict=True
+    ):
+        fine = reduce_case(mean, budget, 1)
+        coarse = reduce_case(mean_thin, budget_thin, 1)
+        change = np.abs(coarse["B/D27"] / fine["B/D27"] - 1)
+        lines.extend(case_lines(name, fine, change, "h"))
+
+    lines.append("\nPipe dissipation from published DNS production-to-loss ratio (Pirozzoli et al. 2021)")
+    lines.append("Both production columns use the matching differentiated DNS mean profile.")
+    lines.append("y/R                " + " ".join(f"{x:6.2f}" for x in POINTS))
+    for (name, mean, budget), (_, mean_thin, budget_thin) in zip(
+        pirozzoli_pipe_cases(1), pirozzoli_pipe_cases(2), strict=True
+    ):
+        fine = reduce_case(mean, budget, 1, radial=True)
+        coarse = reduce_case(mean_thin, budget_thin, 1, radial=True)
+        change = np.abs(coarse["B/D27"] / fine["B/D27"] - 1)
+        lines.extend(case_lines(name, fine, change, "R"))
     output = "\n".join(lines) + "\n"
     print(output, end="")
     Path(__file__).with_suffix(".log").write_text(output)
