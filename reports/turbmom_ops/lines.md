@@ -27,6 +27,10 @@ a result, the scoreboard or the process, and may message another lead directly t
 propose a joint test. What stays separate is the duty, not the rank: one session (the coordinator) holds main, the
 benchmark, the scorer, the vaults and the judge calls, so that no line marks its own work.
 
+**Trial period (2026-12-11).** The structure on this page is frozen until each active line has three judged attempts.
+Until then only faults are fixed (a rule that cannot be followed, a broken tool); roles, lanes, slots and stages are
+not redesigned. At the end of the trial the strategy review judges the structure on what the lines produced.
+
 ## Compete on ideas, share facts
 
 - Each line works on its own long-lived branch `line/<id>` and its own directory `reports/turbmom_ops/lines/<id>/`.
