@@ -1,0 +1,38 @@
+D43 far-recovery audit: Driver-Seegmiller LDV, same four heights at x/H 20 and 32
+D43 kappa 0.401; raw envelope perturbs reported U by half a rounding increment and uv by +/-2 sigma.
+ a    x  target  stride   y    neighbours    one-sided slopes   R_lo   R_log  log score  half score  raw envelope
+ 0   20   0.15   1    0.15  0.10/0.20  +0.520/+0.320   0.991  0.822   1.205   1.091   [0.907, 1.078]
+ 0   20   0.20   1    0.20  0.15/0.30  +0.320/+0.220   1.269  0.869   1.460   1.360   [1.136, 1.415]
+ 0   20   0.30   1    0.30  0.20/0.40  +0.220/+0.180   1.347  0.822   1.638   1.483   [1.231, 1.471]
+ 0   20   0.40   1    0.40  0.30/0.50  +0.180/+0.160   1.398  0.869   1.609   1.499   [1.274, 1.535]
+   0 deg, x/H 20, stride 1: log consistent; half-power sensitivity consistent; valid 4/4
+ 0   32   0.15   1    0.15  0.10/0.20  +0.460/+0.340   1.126  0.822   1.369   1.239   [1.033, 1.225]
+ 0   32   0.20   1    0.20  0.15/0.30  +0.340/+0.240   1.165  0.869   1.341   1.249   [1.055, 1.288]
+ 0   32   0.30   1    0.30  0.20/0.40  +0.240/+0.170   1.180  0.822   1.435   1.299   [1.089, 1.276]
+ 0   32   0.40   1    0.40  0.30/0.50  +0.170/+0.170   1.322  0.869   1.522   1.417   [1.204, 1.453]
+   0 deg, x/H 32, stride 1: log consistent; half-power sensitivity consistent; valid 4/4
+ 6   20   0.15   1    0.15  0.10/0.20  +0.180/+0.220   2.254  0.822   2.742   2.482   [1.939, 2.624]
+ 6   20   0.20   1    0.20  0.15/0.30  +0.220/+0.130   1.828  0.869   2.103   1.959   [1.581, 2.118]
+ 6   20   0.30   1    0.30  0.20/0.40  +0.130/+0.150   2.153  0.822   2.619   2.371   [1.931, 2.403]
+ 6   20   0.40   1    0.40  0.30/0.50  +0.150/+0.160   1.653  0.869   1.902   1.772   [1.494, 1.831]
+   6 deg, x/H 20, stride 1: log consistent; half-power sensitivity consistent; valid 4/4
+   at kappa 0.410: log consistent; smallest raw envelope floor 1.461
+ 6   32   0.15   1    0.15  0.10/0.20  +0.200/+0.160   1.783  0.822   2.169   1.963   [1.465, 2.155]
+ 6   32   0.20   1    0.20  0.15/0.30  +0.160/+0.170   1.954  0.869   2.249   2.095   [1.727, 2.202]
+ 6   32   0.30   1    0.30  0.20/0.40  +0.170/+0.140   1.400  0.822   1.703   1.542   [1.241, 1.574]
+ 6   32   0.40   1    0.40  0.30/0.50  +0.140/+0.100   1.358  0.869   1.563   1.456   [1.194, 1.543]
+   6 deg, x/H 32, stride 1: log consistent; half-power sensitivity consistent; valid 4/4
+   at kappa 0.410: log consistent; smallest raw envelope floor 1.167
+ 6   20   0.15   2   unavailable wider stencil
+ 6   20   0.20   2    0.20  0.10/0.40  +0.200/+0.140   2.011  0.721   2.787   2.355   [1.807, 2.229]
+ 6   20   0.30   2    0.30  0.15/0.50  +0.160/+0.155   2.019  0.721   2.799   2.365   [1.854, 2.194]
+ 6   20   0.40   2    0.40  0.20/0.60  +0.140/+0.160   1.653  0.721   2.292   1.937   [1.539, 1.772]
+   6 deg, x/H 20, stride 2: log consistent; half-power sensitivity consistent; valid 3/4
+   at kappa 0.410: log consistent; smallest raw envelope floor 1.505
+ 6   32   0.15   2   unavailable wider stencil
+ 6   32   0.20   2    0.20  0.10/0.40  +0.180/+0.155   1.846  0.721   2.559   2.162   [1.637, 2.072]
+ 6   32   0.30   2    0.30  0.15/0.50  +0.167/+0.120   1.428  0.721   1.980   1.673   [1.289, 1.574]
+ 6   32   0.40   2    0.40  0.20/0.60  +0.155/+0.100   1.227  0.721   1.700   1.437   [1.119, 1.337]
+   6 deg, x/H 32, stride 2: log consistent; half-power sensitivity consistent; valid 3/4
+   at kappa 0.410: log consistent; smallest raw envelope floor 1.094
+6-degree overall outcome by D43 section 6: consistent

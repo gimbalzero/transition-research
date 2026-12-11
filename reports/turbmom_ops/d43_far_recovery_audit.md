@@ -32,3 +32,46 @@ and its interpretation.
   `R_lo`. Use D42's ±2σ covariance perturbation and the source table's
   0.001 `U_ref` rounding increment. The envelope leaves systematic LDV
   errors and shot-to-shot variability unquantified.
+
+The reservation quoted `κ = 0.410` from D42. The primary audit uses
+`κ = 0.401` to match D43's script and its published 0° control. The log
+also applies the reserved value as a sensitivity. It scales the ratios
+by `0.401/0.410` and leaves every 6° station outcome unchanged.
+
+## Results
+
+Both 6° stations are **consistent** under the outcome rule in D43 §6.
+All eight native points are valid. The normalized log-profile scores
+span **1.56–2.74**. The raw `R_lo` values independently sit above one
+at every measured height, spanning **1.36–2.25**.
+
+| `x/H` | `R_lo` at `y/H` 0.15, 0.20, 0.30, 0.40 | Log-normalized score range | Half-power score range |
+|---:|---|---:|---:|
+| 20 | 2.254, 1.828, 2.153, 1.653 | 1.902–2.742 | 1.772–2.482 |
+| 32 | 1.783, 1.954, 1.400, 1.358 | 1.563–2.249 | 1.456–2.095 |
+
+A wider stencil leaves three valid heights at each 6° station. The
+lowest height, `y/H = 0.15`, has only one measured point below it. Both
+alternate-stencil station outcomes are consistent under either profile
+normalization. The lower end of the rounding and stress-sampling
+envelope is **1.194** on the native stencil and **1.119** on the wider
+stencil. With `κ = 0.410` these are **1.167** and **1.094**. Neither
+envelope includes systematic LDV error. These are changes to finite
+differences on the measured profile, with no flow solver involved.
+
+The 0° control reproduces D43's published scores. At x/H 20 and y/H
+0.15, its **0.991** raw ratio gives a **1.205** normalized score. The
+normalized criterion alone can therefore count a point below the
+physical bound as consistent. In the 6° case the raw ratios support
+the bound excess without relying on either profile normalization.
+
+The 6° stations are **11.7 H** and **23.7 H** downstream of measured
+reattachment, using `x_r/H = 8.30` from the [oil-flow table](../../data/backstep_driver1985_profiles/reattachment_table1.csv).
+The measurements establish the excess at the sampled heights of this
+experiment. Pressure-gradient effects and recovery history remain
+coupled, and a wall-like layer below the lowest tested height remains
+possible. Source: Driver & Seegmiller (1985), [committed LDV tables](../../data/backstep_driver1985_profiles/README.md).
+
+The [audit script](../../validation/turbmom_d43_far_recovery_audit.py)
+and [log](../../validation/turbmom_d43_far_recovery_audit.log) include the
+native positions, one-sided slopes, and every scoring sensitivity.
