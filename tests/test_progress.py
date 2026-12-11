@@ -32,3 +32,14 @@ def test_excluded_quantities_are_not_counted(tmp_path, monkeypatch):
     monkeypatch.setattr(P, "ROOT", tmp_path)
     fam = [{"key": "w", "rows": {"flow": 1}, "row_prefixes": ["flow"], "exclude_quantities": ["(moving wall)"]}]
     assert P.read_rows("x.log", "A", fam) == {"w": 1}
+
+
+def test_extra_log_overrides_rows(tmp_path, monkeypatch):
+    import progress as P
+    head = "| Row | Quantity | Target | Flag | A |\n|---|---|---|---|---|\n"
+    (tmp_path / "x.log").write_text(head + "| flow, a | S | 1 | no | 0.1 ✓ |\n| flow, b | S | 1 | no | 0.1 ✗ |\n\n")
+    (tmp_path / "y.log").write_text(head + "| flow, a | S | 1 | no | 0.2† ✓ |\n\n")
+    monkeypatch.setattr(P, "ROOT", tmp_path)
+    fam = [{"key": "w", "rows": {"flow": 2}, "row_prefixes": ["flow"]}]
+    assert P.read_rows("x.log", "A", fam) == {"w": 1}
+    assert P.read_rows("x.log", "A", fam, [("y.log", "A")]) == {"w": 0}

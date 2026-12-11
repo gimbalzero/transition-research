@@ -51,11 +51,9 @@ def read_table(log, column):
     return rows
 
 
-def read_rows(log, column, families):
-    """Per-row table (scorecard_k format): family key -> rows passed. ✓ passes; * or † (or ✗, –) does not."""
-    got = {f["key"]: 0 for f in families}
-    seen = {f["key"]: 0 for f in families}
-    col = None
+def row_marks(log, column, families):
+    """Per-row table (scorecard_k format): {(family key, row, quantity): passed}. ✓ passes; * or † (or ✗, –) does not."""
+    marks, col = {}, None
     for ln in (ROOT / log).read_text().splitlines():
         cells = [c.strip() for c in ln.strip().strip("|").split("|")]
         if ln.startswith("| Row |"):
@@ -69,14 +67,28 @@ def read_rows(log, column, families):
             if any(cells[0].startswith(pfx) for pfx in f.get("row_prefixes", [])):
                 if any(x in cells[1] for x in f.get("exclude_quantities", [])):
                     break                # reported in the log, not counted by this benchmark version
-                seen[f["key"]] += 1
                 c = cells[col]
-                got[f["key"]] += int("✓" in c and "*" not in c and "†" not in c)
+                marks[(f["key"], cells[0], cells[1])] = "✓" in c and "*" not in c and "†" not in c
                 break
     if col is None:
         raise SystemExit(f"progress: no column '{column}' in {log}")
+    return marks
+
+
+def read_rows(log, column, families, extra=()):
+    """Family key -> rows passed, from a per-row table. `extra` is a list of (log, column): a row that also appears
+    there (same row name and quantity) is taken from the later log (a re-score of those rows at converged settings,
+    or rows the main log cannot hold)."""
+    marks = row_marks(log, column, families)
+    for xlog, xcol in extra:
+        marks.update(row_marks(xlog, xcol, families))
+    got = {f["key"]: 0 for f in families}
+    seen = {f["key"]: 0 for f in families}
+    for (key, _, _), ok in marks.items():
+        seen[key] += 1
+        got[key] += int(ok)
     for f in families:
-        if seen[f["key"]] == 0:          # the log has no row of this family: the rule cannot run it (failed)
+        if seen[f["key"]] == 0:          # no log has a row of this family: the rule cannot run it (failed)
             continue
         if seen[f["key"]] != sum(f["rows"].values()):
             raise SystemExit(f"progress: {log} has {seen[f['key']]} rows for family {f['key']}, "
@@ -89,9 +101,11 @@ def heldout(log):
     return (int(m[-1][0]), int(m[-1][1])) if m else None
 
 
-def score(rule, families):
+def score(rule, families, vtext=None):
     if rule.get("format") == "rows":
-        got = read_rows(rule["log"], rule["column"], families)
+        extra = [(x["log"], x["column"]) for x in rule.get("extra_logs", [])
+                 if vtext is None or verified(x["verified_as"], vtext)]   # an unverified extra log is not read
+        got = read_rows(rule["log"], rule["column"], families, extra)
         fam = [(f, got[f["key"]], sum(f["rows"].values())) for f in families]
         return sum(p / n if n else 0.0 for _, p, n in fam) / len(fam), fam
     table = read_table(rule["log"], rule["column"])
@@ -124,7 +138,7 @@ def compute():
             continue
         if rule.get("fallback_for") in ok:  # a fallback is read only while its primary log is unverified
             continue
-        total, fam = score(rule, spec["families"])
+        total, fam = score(rule, spec["families"], vtext)
         ho = None
         if rule.get("heldout_log") and verified(rule["heldout_verified_as"], vtext):
             ho = heldout(rule["heldout_log"])
