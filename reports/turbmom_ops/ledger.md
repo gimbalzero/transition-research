@@ -96,3 +96,4 @@ R84 (outer length with edge fall-off, negative as committed): 63 min wall; scree
 | 98 | 2026-12-11 02:43–02:51 UTC (about 20 min by the child; compute < 1 min), child opus/medium, branch research/turbmom-r98 5a87c93, FAIL (not distinguishable); three judge gates before launch | | | |
 | 99 | 2026-12-11 03:08–03:14 UTC (about 6 min; compute 1.6 s), child opus/medium, branch research/turbmom-r99 a5530e9, CORE SUPPORTED (diagnostic, partly seen); discriminator design + one gate | | | |
 | 100 | 2026-12-11 03:53–03:59 UTC (about 6 min; compute under 1 s), child opus/medium, branch research/turbmom-r100 e3b42b5, CORE SHARE NOT CONFIRMED (assumption test); one gate, one audit; would have fitted lesson 23 (run in the parent) | | | |
+| 101 | 2026-12-11 04:33–04:37 UTC (about 25 min incl. data search, gate and fixes; compute about 1 s), run in the parent (lesson 23), REPRODUCED AT MATCHED RE (assumption test); one gate, one audit | | | |
