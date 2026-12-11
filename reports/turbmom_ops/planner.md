@@ -15,23 +15,22 @@ Gain = expected bar points (p_success × the weight of the rows the item, or the
 
 | # | Item | Kind | Gain (pts) | Cost (h) | Pts/h | Why |
 |---|---|---|---|---|---|---|
-| 1 | `freeshear-law`: One free-shear law (same constants) passing the plane wake, round jet, wall jet and ratios together with the jets | law | 1.36 | 10 | 0.136 | opens rows in 'Jets, wakes, mixing layers, wall jet' directly; p 0.10: R62-R97 negatives; nu_t/(sqrt(k) T) differs twofold between mixing layer and wake (D30) |
-| 2 | `couette-core-law`: Derive and test a Couette-core dissipation-length law (no finite cap of the 2b form exists there), frozen before the solve | law | 0.87 | 8 | 0.108 | opens rows in 'Pipes, channels, Couette flows' directly; p 0.15: D34-D37, R87, R89 negatives; no outer-cap form has served Couette and the channel together; couette-re-source closed negative (no open second source): derive against digitised Pirozzoli 509/989 + LM501, treat HO 1975 as a declared-uncertain check |
-| 3 | `urans`: Unsteady 2-D RANS capability (shedding wake mean) for the cylinder rows | capability | 0.22 | 30 | 0.007 | needed by sep-cylinder-law; p 0.30: time accuracy plus averaging; a steady RANS answer is a different quantity |
+| 1 | `sep-hill-hump-law`: Law test: periodic hill x_reat and NASA hump bubble length with the frozen rule | law | 1.50 | 6 | 0.250 | opens rows in 'Separated flows: stall, bluff bodies' directly; p 0.15: standard RANS over-predicts the hump bubble by about 35% (outside the band, per the proposal) |
+| 2 | `freeshear-law`: One free-shear law (same constants) passing the plane wake, round jet, wall jet and ratios together with the jets | law | 1.36 | 10 | 0.136 | opens rows in 'Jets, wakes, mixing layers, wall jet' directly; p 0.10: R62-R97 negatives; nu_t/(sqrt(k) T) differs twofold between mixing layer and wake (D30) |
+| 3 | `sep-naca4412-law`: Law test: NACA 4412 trailing-edge separation x_sep/c near maximum lift (C-grid, far field) | law | 1.00 | 8 | 0.125 | opens rows in 'Separated flows: stall, bluff bodies' directly; p 0.20: APG boundary layers fail for the best rule on 9 of 25 rows; tunnel effects on the target |
+| 4 | `couette-core-law`: Derive and test a Couette-core dissipation-length law (no finite cap of the 2b form exists there), frozen before the solve | law | 0.87 | 8 | 0.108 | opens rows in 'Pipes, channels, Couette flows' directly; p 0.15: D34-D37, R87, R89 negatives; no outer-cap form has served Couette and the channel together; couette-re-source closed negative (no open second source): derive against digitised Pirozzoli 509/989 + LM501, treat HO 1975 as a declared-uncertain check |
+| 5 | `urans`: Unsteady 2-D RANS capability (shedding wake mean) for the cylinder rows | capability | 0.22 | 30 | 0.007 | needed by sep-cylinder-law; p 0.30: time accuracy plus averaging; a steady RANS answer is a different quantity |
 
 ## Running
 
 | Item | Kind | Gain (pts) | Cost (h) | Pts/h | Why |
 |---|---|---|---|---|---|
 | `sep-step-law`: Law test: principle on the backward-facing step, x_r/H frozen from a derivation before the 2-D solve | law | 0.75 | 4 | 0.188 | opens rows in 'Separated flows: stall, bluff bodies' directly; p 0.15: D39 negative (judge: sound with limits): of the forms examined, R61 does not extend uniquely to enclosed 2-D flow; needs an ownership rule (N8, N1) and a front criterion (N4) first; reattachment is set by free-shear-layer spreading, where the best rule passes 5/11 rows |
-| `rans2d-curvilinear`: Extend the 2-D RANS solver to body-fitted structured grids (periodic hill, NASA hump, TMR grids) | capability | 1.25 | 12 | 0.104 | needed by sep-hill-hump-law, sep-naca4412-law; p 0.50: metric terms and periodic/contoured boundaries on top of an unverified Cartesian code |
 
 ## Waiting on a dependency
 
 | Item | Kind | Gain (pts) | Cost (h) | Pts/h | Why |
 |---|---|---|---|---|---|
-| `sep-hill-hump-law`: Law test: periodic hill x_reat and NASA hump bubble length with the frozen rule | law | 1.50 | 6 | 0.250 | opens rows in 'Separated flows: stall, bluff bodies' directly; p 0.15: standard RANS over-predicts the hump bubble by about 35% (outside the band, per the proposal); waits on rans2d-curvilinear |
-| `sep-naca4412-law`: Law test: NACA 4412 trailing-edge separation x_sep/c near maximum lift (C-grid, far field) | law | 1.00 | 8 | 0.125 | opens rows in 'Separated flows: stall, bluff bodies' directly; p 0.20: APG boundary layers fail for the best rule on 9 of 25 rows; tunnel effects on the target; waits on rans2d-curvilinear |
 | `sep-cylinder-law`: Law test: circular cylinder Re_D 3900 recirculation length L_r/D | law | 0.75 | 6 | 0.125 | opens rows in 'Separated flows: stall, bluff bodies' directly; p 0.15: URANS of the cylinder is sensitive to the closure's wake spreading, a failing family; waits on urans |
 
-Done: apg-inner-outer-law, apg-saturation-law, capW-kkh, couette-re-source, kkh-moving-score, parnaudeau2008, r61-gridcheck, r61-heldout-attrib, r99-reverse, rans2d, scorecard-k, sep-bench-v2, vault-first-seal. Dropped: none.
+Done: apg-inner-outer-law, apg-saturation-law, capW-kkh, couette-re-source, kkh-moving-score, parnaudeau2008, r61-gridcheck, r61-heldout-attrib, r99-reverse, rans2d, rans2d-curvilinear, scorecard-k, sep-bench-v2, vault-first-seal. Dropped: none.

@@ -94,7 +94,7 @@
       "depends_on": [
         "rans2d"
       ],
-      "status": "running",
+      "status": "done",
       "evidence": [
         "reports/turbmom_ops/separated_benchmark_proposal.md"
       ]

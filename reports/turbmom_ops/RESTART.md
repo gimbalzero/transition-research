@@ -60,7 +60,6 @@ geometries without retuning.
 ## In flight (launched 2026-12-11 06:42 UTC from main a450c44; all opus/medium; archive each after merge)
 | Session | Branch | Task |
 |---|---|---|
-| session_017M8mhv3L9Kuo4rmM954yeQ | research/turbmom-infra-rans2d-curv | body-fitted 2-D RANS (new module rans2d_curv.py): TMR hump, then periodic hill |
 | session_017M8mhvG2PfKHFM1kZYCmCS | research/turbmom-infra-rans2d-speed | faster linear solve in rans2d (option only); step on TMR level 2 |
 | session_017M8mhtdTBqEdz6WcVQ77Z9 | research/turbmom-r61-walljet-grid | R61 wall-jet grid convergence and starred similarity rows |
 | session_017M8mhv8DbAGfn6KPjenoKZ | research/turbmom-d42-step-ownership | D42 (launched 07:09 from 456acc3): which wall owns the separated shear layer; data-only tests on D&S profiles and the SA step field, then derivation; ledger rows from #40; judge DERIVATION on return |
@@ -85,6 +84,9 @@ Merged 07:05 UTC (sessions archived):
   Clauser, nu_t = N u_m delta99) stays within about 5% across ZPG Re_tau 250-1270 and APG; N differs channel/pipe by
   about 1.2x. Open: the stress/energy ratio a1 drops 6-10% in APG on the held-out DNS (energy route not closed);
   the Re drift flattens above Re_tau about 1000, so high-Re ZPG/APG data are needed (data hunt not launched yet: the shared usage limit showed a warning at 07:23 UTC).
+- Body-fitted 2-D RANS merged and verified (src/turbmom/rans2d_curv.py, reports/turbmom_ops/rans2d_curv.md): SA on
+  the TMR hump within 0.1% of CFL3D on 409x109; periodic hill capability only. Not done: NACA 4412 (C-grid),
+  cylinder (URANS), k-omega port.
 - Vault heldout1 sealed (9 targets; plaintext on Drive). A reservation that uses it names the rows it can run.
 
 ## Latest (2026-12-11 06:15 UTC: screens, 2-D solver, derivations in flight)
