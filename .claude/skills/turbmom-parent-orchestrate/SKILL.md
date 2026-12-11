@@ -1,9 +1,22 @@
 ---
 name: turbmom-parent-orchestrate
-description: For the parent (orchestrating) session - launching research child sessions, the launch prompt template, monitoring without polling, resuming after usage limits, merging results to main, background verification, and the self-improving timing loop. Use whenever you coordinate other sessions.
+description: For the parent (orchestrating) session in either runtime (Claude Code or Codex) - launching research child sessions or subagents, the launch prompt template, monitoring without polling, resuming after usage limits, merging results to main, background verification, and the self-improving timing loop. Use whenever you coordinate other sessions.
 ---
-# Claude parent orchestration
+# Parent orchestration (shared by Claude Code and Codex; one file, byte-identical in both runtimes)
 
+The policy is in `reports/turbmom_ops/orchestration.md` (sync, assignment, discriminator → freeze → judge gate →
+run → judge audit, integration, replay). This skill holds the runtime-specific steps. Use the section for the
+runtime you are in; do not delete the other.
+
+## Project agents (both runtimes)
+The same agents exist in both runtimes, generated from one source: `.claude/agents/<name>.md` (Claude Code) and
+`.codex/agents/<name>.toml` (Codex; written by `python tools/sync_agents.py`, never edited by hand). Their
+instructions are byte-identical. Agents: `turbmom-discriminator` (DESIGN/HUNT), `turbmom-judge` (GATE/AUDIT),
+`turbmom-researcher` (one assigned result), `turbmom-screener` (read-only screen), `turbmom-verifier`
+(independent replay). After editing any agent or skill, run `python tools/sync_agents.py` and
+`python tools/check_agent_setup.py`; CI fails on any difference.
+
+## Claude Code runtime
 Read `reports/turbmom_ops/orchestration.md` for the shared assignment, handoff, integration and replay workflow.
 
 ## Launch
@@ -33,3 +46,30 @@ Read `reports/turbmom_ops/orchestration.md` for the shared assignment, handoff, 
 Use the shared runbook's integration steps. Review child changes to shared
 solvers with the available code-review skill. Archive finished child sessions
 after their branches have been integrated and record their timing in the ledger.
+
+## Codex runtime
+Read `reports/turbmom_ops/orchestration.md` and follow the shared workflow.
+The terminal, app and hosted Codex can expose different agent controls.
+Use the controls available in the current session.
+
+- Run or delegate a cheap screen before assigning full solves. Where custom
+  project agents are supported, use `turbmom_screener` for a read-only screen,
+  `turbmom_researcher` for a result, and `turbmom_verifier` for independent
+  replay. On a surface with built-in subagents, give them the same roles and
+  the relevant skill paths. With a single agent, run the same steps serially.
+- Fetch and check for overlapping assignments using the shared runbook. Publish the reservation to
+  `research/turbmom-rNN` for a new numbered result before starting a worker.
+- Create a separate worktree for each writing worker in a shared checkout.
+  Pass its absolute path explicitly. A child starts from the same workspace
+  unless the runtime gives it a different checkout. Put verification in
+  another clean worktree pinned to the commit being verified.
+- Give the worker its result ID, base SHA, branch, worktree, relevant result
+  files, proposed rule, decisive criterion, held-out data and CPU budget.
+  Ask for rule-commit, blocker, decisive-failure and final status updates.
+  Wait for completion using the session’s agent tools. Resume interrupted
+  work from the latest checkpoint after refreshing remote state and confirming the assignment.
+- Use a separately assigned Cloud task for work that needs an independent
+  checkout or a lifecycle separate from the parent thread. Start it from the
+  pushed revision containing the instructions and give it the same handoff
+  fields. Use GitHub to exchange results with Claude across environments.
+  Follow the shared runbook for integration and replay.

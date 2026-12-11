@@ -1,5 +1,8 @@
 # transition-research: project instructions
 
+This file is read by both runtimes: Codex reads `AGENTS.md`, Claude Code reads `CLAUDE.md`, which is a symlink to
+this file. Skills and agents are byte-identical across the two runtimes (see Runtime parity below).
+
 This repository holds two research projects. Work on the one your task names.
 
 1. **turbmom (active): one physical principle for turbulent momentum transport.** Predict how eddies carry momentum
@@ -21,10 +24,9 @@ This repository holds two research projects. Work on the one your task names.
 
 ## Skills
 
-Claude discovers skills in `.claude/skills/`. Codex discovers them in `.agents/skills/`. The research skills
-share one copy under `.claude/skills/`. Edit that shared file from either runtime and add its Codex link
-when creating a skill. For workflow changes, review both parent adapters in the same change. See
-[skill maintenance](reports/turbmom_ops/orchestration.md#maintain-the-skills).
+Both runtimes load the same skill files: `.claude/skills/<name>/` is the only copy, and `.agents/skills/<name>`
+(Codex) is a symlink to it. There are no runtime-specific skills; where steps differ by runtime (the parent skill),
+one shared file holds a section per runtime. See [skill maintenance](reports/turbmom_ops/orchestration.md#maintain-the-skills).
 
 | Skill | Use when |
 |---|---|
@@ -36,6 +38,15 @@ when creating a skill. For workflow changes, review both parent adapters in the 
 | `turbmom-get-papers` | Obtaining PDFs: what works, what is blocked, Drive limits |
 | `turbmom-parent-orchestrate` | You are the parent: launching, monitoring, resuming and merging sessions |
 | `turbmom-troubleshooting` | Something failed. Known errors and fixes, read before debugging |
+
+## Runtime parity (Claude Code and Codex)
+
+- `CLAUDE.md` is a symlink to `AGENTS.md`: one file, identical bytes.
+- Skills: one copy in `.claude/skills/`; `.agents/skills/` holds symlinks only.
+- Agents: one source per agent in `.claude/agents/<name>.md`; `python tools/sync_agents.py` writes
+  `.codex/agents/<name>.toml` with the same name, description and instructions byte for byte. Never edit the TOML.
+- `python tools/check_agent_setup.py` (run in CI) fails on any difference. Run it before every commit that touches
+  this file, a skill or an agent.
 
 ## Discriminator and judge
 

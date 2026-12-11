@@ -73,18 +73,15 @@ Agents check Slack at these milestones when they are active.
 
 ## Maintain the skills
 
-- Shared skills live in `.claude/skills/<name>/`. Both runtimes edit that
-  directory. For a new, renamed, or removed skill, add, rename, or remove its
-  matching directory link in `.agents/skills/` in the same commit. To add one,
-  run `ln -s ../../.claude/skills/<name> .agents/skills/<name>` from the repo
-  root, replacing `<name>` with the skill name, and update the AGENTS.md list.
-- Each runtime has its own `turbmom-parent-orchestrate` skill for tool-specific
-  steps. Put shared policy in this runbook. When either adapter changes the
-  workflow, inspect the other adapter and update its equivalent steps and any
-  affected commands, scripts, or agent roles in the same change.
-- Run `python tools/check_agent_setup.py` before publishing skill changes.
-  CI checks that both runtimes expose the same skill names and that shared
-  skills resolve to the same files.
+- One copy of every skill, in `.claude/skills/<name>/`. Codex reaches it through the symlink
+  `.agents/skills/<name>` (create with `ln -s ../../.claude/skills/<name> .agents/skills/<name>` in the same commit as
+  a new skill; remove it with the skill). No runtime-specific copies: where steps differ by runtime, one shared file
+  has a section per runtime (`turbmom-parent-orchestrate`). Update the AGENTS.md skill table.
+- One source per agent, `.claude/agents/<name>.md`; regenerate Codex's `.codex/agents/<name>.toml` with
+  `python tools/sync_agents.py`.
+- `CLAUDE.md` is a symlink to `AGENTS.md`.
+- Run `python tools/check_agent_setup.py` before publishing; CI enforces byte identity of instructions, skills and
+  agents across the two runtimes.
 
 ## Run and hand off
 
