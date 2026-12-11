@@ -26,6 +26,7 @@ def test_streak_counts_negatives_back_from_the_latest_attempt():
 def test_three_negatives_in_a_row_require_a_change_and_tenure_protects_a_young_line():
     spec = copy.deepcopy(SPEC)
     ln = next(x for x in spec["lines"] if x["id"] == "stability")
+    ln["status"] = "active"
     ln["attempts"] = [{"id": f"D{i}", "verdict": "negative", "judged": True} for i in range(3)]
     # the young line is set up here, so the test does not depend on the live standing of any line
     young = next(x for x in spec["lines"] if x["id"] == "wildcard")
@@ -38,6 +39,8 @@ def test_three_negatives_in_a_row_require_a_change_and_tenure_protects_a_young_l
 def test_more_active_lines_than_slots_or_a_per_flow_switch_is_rejected():
     spec = copy.deepcopy(SPEC)
     spec["slots"] = 1
+    for ln in spec["lines"][:2]:  # two active lines set up here, independent of the live standing
+        ln["status"] = "active"
     assert any("active lines for 1 slots" in e for e in lines.validate(spec))
     spec = copy.deepcopy(SPEC)
     spec["lines"][0]["switches"] = 1

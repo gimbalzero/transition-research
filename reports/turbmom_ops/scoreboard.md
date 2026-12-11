@@ -7,7 +7,7 @@ Rules: [lines.md](lines.md). Slots: 4. A score appears only for a rule whose log
 | Line | Foundation | Status | Benchmark | Rows passed (wall · bl · free · sep) | Held-out | Constants | Entry exam | Attempts | Negatives in a row |
 |---|---|---|---|---|---|---|---|---|---|
 | `incumbent` | Algebraic length (Result 61) | bench | 45.2% | 20/26 · 23/34 · 4/11 · 0/5 | 1/8 | 5 | passed | 7 (7 judged) | 7 |
-| `stability` | Marginal stability of the mean flow | active | no verified rule | – | – | – | not attempted | 0 (0 judged) | 0 |
+| `stability` | Marginal stability of the mean flow | bench | no verified rule | – | – | – | not attempted | 0 (0 judged) | 0 |
 | `nonlocal` | Non-local stress | bench | no verified rule | – | – | – | not attempted | 1 (1 judged) | 0 |
 | `wildcard` | Wildcard (rotating) | active | no verified rule | – | – | – | not attempted | 0 (0 judged) | 0 |
 | reference | k-ω (2006), reference model | – | 23.9% | 18/26 · 9/34 · 0/11 · 0/5 | – | – | – | – | – |
@@ -15,13 +15,12 @@ Rules: [lines.md](lines.md). Slots: 4. A score appears only for a rule whose log
 
 ## Turnover actions required by the rules
 
-- `stability`: 0 of 3 attempts used; cannot be displaced yet.
 - `wildcard`: 0 of 3 attempts used; cannot be displaced yet.
-- 2 free slot(s): the scout's next surviving audition takes one.
+- 3 free slot(s): the scout's next surviving audition takes one.
 
 ## Notes
 
 - `incumbent`: Benched 2026-12-11 under the three-negatives rule; holds the best score and stays on the scoreboard as the score to beat.
-- `stability`: Charter: lines/stability/CHARTER.md. Sketch lane until the entry exam is passed.
+- `stability`: Benched 2026-12-11 on its lead's recommendation with no judged attempt: four readings of marginality on the time-mean free-shear profile (sketches S1-S4, screen-grade, on line/stability) all mis-order the round and plane jets, and no operator was found under which measured channel profiles are near marginal. Returns if such an operator is found. Charter: lines/stability/CHARTER.md.
 - `nonlocal`: Benched 2026-12-11 on its lead's recommendation after D46 (a reduction, no rule): six sketches closed (Villermaux as published, profile window, streamline kernel, Hilbert form, recovery memory), no candidate for the entry exam. Return conditions: Cushman-Roisin & Jenkins 2006 obtained, or a measured momentum kernel above Re_tau 180 or in free shear. Session kept.
 - `wildcard`: Charter: lines/wildcard/CHARTER.md. The foundation is chosen in the first session and recorded here.
