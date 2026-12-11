@@ -21,7 +21,8 @@ def hoyas_jimenez_cases():
         eta, yplus = profile[:, :2].T
         k = 0.5 * np.sum(profile[:, 3:6]**2, axis=1)
         terms = (budget[:, 0], -budget[:, 2], budget[:, 3], budget[:, 1], budget[:, 5] + budget[:, 6])
-        yield f"Hoyas–Jiménez {name.split('Re')[1]}", (eta, yplus, k), terms
+        mean = (eta, yplus, k, -profile[:, 10], profile[:, 6])
+        yield f"Hoyas–Jiménez {name.split('Re')[1]}", mean, terms
 
 
 def sample_case(mean, budget, stride):

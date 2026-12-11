@@ -1,0 +1,35 @@
+Independent DNS active-energy caps using the unchanged D35 reduction
+ell = h for channel, R for pipe, delta99 for boundary layer
+inf = no finite D35 cap. Percentage is native-to-thinned change in the active mean.
+case                              Re_tau   Lc(k)/ell Lc(ka)/ell   ka/k   active points (0.4, 0.5, 0.6)      change
+Hoyas–Jiménez 550                  546.7      0.651      0.502   0.862           0.477  0.506  0.521      0.020%
+Hoyas–Jiménez 950                  934.0      0.690      0.490   0.825           0.463  0.498  0.510      0.005%
+Hoyas–Jiménez 2000                2004.3      0.793      0.500   0.777           0.477  0.502  0.522      0.012%
+El Khoury 180                      181.1      0.480      0.469   0.987           0.456  0.474  0.479      0.012%
+El Khoury 360                      361.2      0.505      0.435   0.915           0.426  0.441  0.438      0.005%
+El Khoury 550                      550.1      0.514      0.412   0.876           0.412  0.414  0.410      0.003%
+El Khoury 1000                     999.0      0.535      0.396   0.836           0.384  0.404  0.400      0.001%
+Kitsios beta1 x268.9               756.7      0.527      0.357   0.789           0.362  0.358  0.350      0.051%
+Kitsios beta1 x280.0               775.7      0.530      0.356   0.786           0.364  0.355  0.349      0.068%
+Kitsios beta1 x291.1               801.4      0.527      0.356   0.788           0.361  0.358  0.349      0.069%
+Kitsios beta39 x310.7             1515.6        inf      0.082   0.522           0.092  0.078  0.076      0.003%
+Kitsios beta39 x329.8             1475.8        inf      0.093   0.605           0.098  0.091  0.091      0.053%
+Kitsios beta39 x348.9             1438.4      0.781      0.097   0.671           0.104  0.106  0.082      0.008%
+Lee–Moser 1000                    1000.5      0.730      0.491   0.801           0.466  0.496  0.510      0.006%
+Schlatter–Örlü 3030                974.2      0.560      0.382   0.796           0.377  0.385  0.385      0.011%
+Sillero et al. 6500               1989.5      0.552      0.367   0.783           0.369  0.367  0.366      0.004%
+Pirozzoli pipe 1140               1136.6      0.665      0.402   0.748           0.391  0.406  0.411      0.008%
+
+Active cap ratios using each case's own outer unit
+Hoyas–Jiménez 950 / Lee–Moser 1000: 0.998 (thinning change 0.001%)
+Hoyas–Jiménez 950 / Schlatter–Örlü 3030: 1.282 (thinning change 0.006%)
+Hoyas–Jiménez 2000 / Sillero et al. 6500: 1.362 (thinning change 0.008%)
+Hoyas–Jiménez 950 / El Khoury 1000: 1.238 (thinning change 0.004%)
+Lee–Moser 1000 / El Khoury 1000: 1.240 (thinning change 0.006%)
+El Khoury 1000 / Pirozzoli pipe 1140: 0.984 (thinning change 0.007%)
+
+D35 cap trends per e-fold in Re_tau (Re_tau > 450)
+Hoyas–Jiménez k (3 cases): +0.1111 (two-grid +0.1113)
+Hoyas–Jiménez ka (3 cases): +0.0001 (two-grid +0.0001)
+El Khoury k (2 cases): +0.0339 (two-grid +0.0339)
+El Khoury ka (2 cases): -0.0269 (two-grid -0.0269)

@@ -27,3 +27,44 @@ result. Compare the second channel code with the existing Lee–Moser
 channel caps and the established near-Re-matched ZPG comparison. Compare
 any verified pressure-gradient rows with the ZPG reference using the
 source's thickness convention and report any limits on that alignment.
+
+## Results
+
+The [replayable table](../../validation/turbmom_d35_independent_active_caps.log)
+contains three Hoyas–Jiménez channels, four El Khoury pipes and six
+Kitsios pressure-gradient stations. All 13 active cap means change
+by less than 0.07% after thinning the extraction grids. This checks
+interpolation and derivative sensitivity on the published profiles.
+
+| DNS | Re_τ or stations | Mean active cap in local outer units |
+| --- | --- | ---: |
+| Hoyas–Jiménez channel | 547, 934, 2004 | 0.502h, 0.490h, 0.500h |
+| El Khoury pipe | 181, 361, 550, 999 | 0.469R, 0.435R, 0.412R, 0.396R |
+| Kitsios mild APG | three β ≈ 1 stations | 0.356–0.357δ99 |
+| Kitsios strong APG | three nominal β ≈ 39 stations | 0.082–0.097δ99 |
+
+**The channel excess survives the independent comparison.** Around
+Re_τ = 1000 the Hoyas–Jiménez active cap is 0.998 times Lee–Moser's
+and 1.238 times the El Khoury pipe cap. Lee–Moser gives 1.240 against
+the same pipe at almost identical Re_τ. The near-matched channel/ZPG
+ratio is 1.282 around Re_τ = 1000 and 1.362 around 2000. The channel
+active-cap slope is +0.0001 per e-fold in Re_τ over the three cases.
+
+The independent pipe cap agrees with Pirozzoli near Re_τ = 1000
+to about 2%. The El Khoury active-cap slope is −0.0269 per e-fold
+between the two cases above Re_τ = 450, outside the original D35
+absolute slope criterion of 0.02. That estimate spans Re_τ 550–999.
+
+The mild APG cap is close to the ZPG reference. In the strong APG
+cases, the active cap is much smaller in the archived δ99 convention.
+For two of the strong APG stations the total-k cap is nonfinite at
+one or more of the three scoring heights. The [archived pressure-gradient profiles
+and budgets](../../data/apg_kitsios2017/README.md) are matched pointwise
+and use the same conversion as their published mean profiles.
+
+The [Spalart sink-flow report](https://ntrs.nasa.gov/citations/19880004901)
+plots dissipation for K = 1.5 × 10⁻⁶ in figure 10 and defines its edge
+at 99.5% of U_e. The repo entry supplies integral targets. No sink-flow
+cap is reported from those targets.
+
+Replay with `python tools/verify_logs.py validation/turbmom_d35_independent_active_caps.py`.
