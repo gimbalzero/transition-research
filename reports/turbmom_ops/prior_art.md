@@ -47,3 +47,14 @@ assumes constant total stress even in the channel; (b) in the wake the paper dro
 the paper; (c) only the mixing-layer rate is argued from first principles, through an asserted factor of 2.
 
 Both reports are leads, read mostly from abstracts. A lead must read the full text before citing a claim.
+
+### Line `wildcard`: bound on the wake/plane-jet spreading ratio (2026-12-11) — [full report](prior_art_reports/wildcard_wake_jet_bound.md)
+
+- The class bound itself (ratio strictly inside (1/4, 1/2) for every local shape law scaled on U_s and y_half) was
+  not found published. Townsend, Tennekes & Lumley, Rodi and George could not be opened, so this is moderate
+  confidence.
+- Two members of the class are published and were read: the uniform eddy-viscosity solutions (Pope ch. 5, via lecture
+  notes) give a ratio of 0.446 at equal R_T, and Schlichting (NACA TM-1218) states that the mixing-length constant must
+  differ between the wake (0.207) and the jet boundary (0.0682).
+- Fixed-constant transport models, which are outside the class, under-spread the far wake by about 30% while
+  matching the jet (Bardina et al. 1997).
