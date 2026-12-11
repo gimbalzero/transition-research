@@ -1,0 +1,15 @@
+rans2d_curv: order of accuracy on skewed grids (laminar)
+
+(a) Kovasznay flow Re 40, Dirichlet velocity on all sides; L2 errors (pressure mean removed)
+            grid    n iters        e_u        e_v        e_p  ord u  ord v  ord p  max|div| net bdry flux
+         uniform   16    28  8.813e-03  3.393e-03  1.212e-02                        < 1e-10       < 1e-10
+         uniform   32    25  1.943e-03  7.654e-04  4.599e-03   2.18   2.15   1.40   < 1e-10       < 1e-10
+         uniform   64    21  4.310e-04  1.900e-04  1.607e-03   2.17   2.01   1.52   < 1e-10       < 1e-10
+  distorted 0.05   16    34  1.093e-02  4.647e-03  1.364e-02                        < 1e-10       1.5e-03
+  distorted 0.05   32    29  2.515e-03  1.031e-03  5.173e-03   2.12   2.17   1.40   < 1e-10       2.0e-04
+  distorted 0.05   64    25  6.108e-04  2.782e-04  1.924e-03   2.04   1.89   1.43   < 1e-10       2.6e-05
+
+(b) Poiseuille, periodic, sheared grid x = xi + 0.3 y; max |u - u_exact| / u_max
+  ny  10  error 1.000e-02  max|v| < 1e-12
+  ny  20  error 2.500e-03  max|v| < 1e-12  order 2.00
+  ny  40  error 6.250e-04  max|v| < 1e-12  order 2.00

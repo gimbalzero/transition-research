@@ -1,0 +1,29 @@
+Result 61 grid check, part 3: the wall jet's outer wall-normal spacing to convergence (reports/turbmom_ops/r61_gridcheck.md).
+bands: S 0.073-0.081, y_m/y_1/2 0.13-0.17; scorecard: 226 points above 2000, dx_frac 0.005 (primary) / 0.01 (coarse)
+
+1. Points above y = 2000 (274 below), x_end 6e5
+   n_out  cell ratio  S (dx 0.005)  S (dx 0.0025)  y_m/y_1/2 (dx 0.005)  de/y_1/2  u/U_m at 2.4 y_1/2
+   226    1.03436     0.06713         -            0.1356                1.841     0.00000
+   451    1.01703     0.06521         -            0.1365                1.774     0.00000
+   901    1.00848     0.06377       0.06262        0.1382                1.720     0.00000
+   1801   1.00423     0.06108       0.06103        0.1431                1.662     0.00000
+   3601   1.00211     0.05970       0.05980        0.1460                1.620     0.00000
+   7201   1.00106     0.05910         -            0.1467                1.617     0.00000
+   successive changes in S: -2.9%, -2.2%, -4.2%, -2.3%, -1.0%
+   successive changes in y_m/y_1/2: +0.7%, +1.2%, +3.6%, +2.0%, +0.5%
+   S Richardson on n_out 226/451/901: order 0.41, extrapolated 0.05945
+   S Richardson on n_out 451/901/1801: order -0.90, extrapolated 0.06686
+   S Richardson on n_out 901/1801/3601: order 0.97, extrapolated 0.05827
+   S Richardson on n_out 1801/3601/7201: order 1.18, extrapolated 0.05862
+   y_m/y_1/2 Richardson on n_out 226/451/901: order -0.88, extrapolated 0.1345
+   y_m/y_1/2 Richardson on n_out 451/901/1801: order -1.56, extrapolated 0.1357
+   y_m/y_1/2 Richardson on n_out 901/1801/3601: order 0.80, extrapolated 0.1498
+   y_m/y_1/2 Richardson on n_out 1801/3601/7201: order 1.92, extrapolated 0.1470
+   step check (dx 0.005 vs 0.0025): n_out 901: -1.8%; n_out 1801: -0.1%; n_out 3601: +0.2%
+
+2. Fitting window on the resolved grid (n_out 3601, dx 0.005, x_end 2.4e6)
+   x  1.5e+05-3e+05     S 0.06190   Re_m    8705-10791
+   x    3e+05-6e+05     S 0.05984   Re_m   10791-13844
+   x    6e+05-1.2e+06   S 0.05771   Re_m   13844-18150
+   x  1.2e+06-2.4e+06   S 0.05605   Re_m   18150-24174
+   local S / y_m/y_1/2 at x 3e5, 6e5, 1.2e6, 2.4e6: 0.0614 / 0.151; 0.0589 / 0.146; 0.0577 / 0.140; 0.0560 / 0.134

@@ -1,0 +1,38 @@
+Result 61 grid check, part 1: the wall jet's streamwise step and fitting window (reports/turbmom_ops/r61_gridcheck.md).
+model r61: {'path': 'r52', 'beta': 0.3906038890506286, 'r60': True, 'geometric': True, 'axis': 'production'}
+bands: S 0.073-0.081, y_m/y_1/2 0.13-0.17; scorecard primary wj_dx 0.005, coarse 0.01; x_end 6e5, fit x > x_end/2
+
+1. Streamwise step on the scorecard grid (501 points), x_end 6e5
+   dx_frac   S        y_m/y_1/2  de/y_1/2  u/U_m at 2.4 y_1/2  lam_E/W  momentum monotone
+   0.01      0.07889  0.1184     2.386     0.0096              0.150    True
+   0.0085    0.06667  0.1342     1.847     0.0000              0.122    True
+   0.0075    0.06682  0.1331     1.835     0.0000              0.117    True
+   0.005     0.06708  0.1317     1.853     0.0000              0.120    True
+   0.0025    0.06726  0.1352     1.858     0.0000              0.120    True
+   0.00125   0.06731  0.1347     1.863     0.0000              0.121    True
+   finest three (0.005, 0.0025, 0.00125): differences +0.00018, +0.00005; observed order 1.78, Richardson S 0.06734
+   y_m/y_1/2 finest three: 0.1317 0.1352 0.1347; not monotone
+
+2. Downstream fitting window (records of the x_end 2.4e6 marches; the scorecard window is (3e5, 6e5])
+   window x          dx 0.005    dx 0.0025   Re_m at window ends
+    1.5e+05-3e+05    0.06886     0.06909        9046-11371
+      3e+05-6e+05    0.06714     0.06729       11371-14778
+      6e+05-1.2e+06  0.06545     0.06554       14778-19631
+    1.2e+06-2.4e+06  0.06387     0.06391       19631-26419
+   at the end (x 2.4e6): dx 0.005: y_m/y_1/2 0.1230, de/y_1/2 1.880; dx 0.0025: y_m/y_1/2 0.1227, de/y_1/2 1.885
+
+3. Local S = dy_1/2/dx against Re_m (dx 0.0025, x_end 2.4e6; every 8th record)
+   x      12006  Re_m    5701  S_local 0.0880  y_m/y_1/2 0.175  de/y_1/2 2.113
+   x      20534  Re_m    6071  S_local 0.0897  y_m/y_1/2 0.160  de/y_1/2 1.996
+   x      35111  Re_m    6608  S_local 0.0790  y_m/y_1/2 0.150  de/y_1/2 1.847
+   x      60022  Re_m    7269  S_local 0.0728  y_m/y_1/2 0.149  de/y_1/2 1.810
+   x     102654  Re_m    8209  S_local 0.0707  y_m/y_1/2 0.150  de/y_1/2 1.815
+   x     175528  Re_m    9559  S_local 0.0695  y_m/y_1/2 0.146  de/y_1/2 1.824
+   x     300144  Re_m   11429  S_local 0.0683  y_m/y_1/2 0.138  de/y_1/2 1.844
+   x     513289  Re_m   13949  S_local 0.0670  y_m/y_1/2 0.135  de/y_1/2 1.858
+   x     877640  Re_m   17274  S_local 0.0656  y_m/y_1/2 0.132  de/y_1/2 1.869
+   x    1500893  Re_m   21617  S_local 0.0642  y_m/y_1/2 0.126  de/y_1/2 1.873
+
+4. The dx 0.01 outlier: 1% edge de/y_1/2 along the march (every 10th record)
+   dx 0.01  2.37 2.28 2.27 2.41 2.44 2.40 2.42 2.43
+   dx 0.005 2.00 1.93 1.86 1.82 1.82 1.79 1.82 1.81

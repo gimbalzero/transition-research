@@ -60,14 +60,15 @@ geometries without retuning.
 ## In flight (launched 2026-12-11 06:42 UTC from main a450c44; all opus/medium; archive each after merge)
 | Session | Branch | Task |
 |---|---|---|
-| session_017M8mhv3L9Kuo4rmM954yeQ | research/turbmom-infra-rans2d-curv | body-fitted 2-D RANS (new module rans2d_curv.py): TMR hump, then periodic hill |
 | session_017M8mhvG2PfKHFM1kZYCmCS | research/turbmom-infra-rans2d-speed | faster linear solve in rans2d (option only); step on TMR level 2 |
 | session_017M8mhtdTBqEdz6WcVQ77Z9 | research/turbmom-r61-walljet-grid | R61 wall-jet grid convergence and starred similarity rows |
-| session_017M8mhr1LUcsGFWj4jozPVm | research/turbmom-d41-outer-length | D41 (launched 07:02 from ec59c96): outer length of the wall layer from first principles, ZPG and APG together; derivation only; judge DERIVATION on return |
+| session_017M8mhv8DbAGfn6KPjenoKZ | research/turbmom-d42-step-ownership | D42 (launched 07:09 from 456acc3): which wall owns the separated shear layer; data-only tests on D&S profiles and the SA step field, then derivation; ledger rows from #40; judge DERIVATION on return |
 
-Parent: R61 two-grid re-score done (51/73, wall jet S and y_m not converged); replay in a fresh worktree running;
-when PASS, point the bar's Result 61 rule at validation/turbmom_scorecard_k_r61.log (46% -> 44%), then benchmark v3
-(drop the KKH moving-wall rows as non-independent; record separately in progress_history.md). D38 merged (negative).
+Parent, 10:50 UTC: the bar now reads Result 61 from its grid-checked per-row log (verified): 46% -> 44% (wall-jet y_m
+not grid-converged). Benchmark v3 then stops counting the KKH moving-wall rows (non-independent): 44% -> 45%,
+a counting fix recorded as its own history row.
+Children stalled on the shared usage limit 07:30-10:45 and were told to continue at 10:46. Nightly replay failed only
+because turbmom_heldout_r61.py exceeded the 5400 s per-script limit on the runner; limit raised to 12000 s.
 
 Merged 07:05 UTC (sessions archived):
 - Step and hump profile data (data/backstep_driver1985_profiles, hump PIV, posted SA profiles); data only.
@@ -79,6 +80,13 @@ Merged 07:05 UTC (sessions archived):
   every scored row and also defined on the step without new choices. No step solve. Open needs N1-N8 in D39 section 5;
   leads: ownership by the nearest wall among those passing the stress-sign test (N8), a separation cut of stress
   regions (N1), a local front criterion (N4). src/turbmom/r61_2d.py keeps only formula-level pieces.
+- D41 (negative, sound with limits; merged 07:25): on fixed profiles none of three outer forms (geometric l/delta99,
+  Clauser, nu_t = N u_m delta99) stays within about 5% across ZPG Re_tau 250-1270 and APG; N differs channel/pipe by
+  about 1.2x. Open: the stress/energy ratio a1 drops 6-10% in APG on the held-out DNS (energy route not closed);
+  the Re drift flattens above Re_tau about 1000, so high-Re ZPG/APG data are needed (data hunt not launched yet: the shared usage limit showed a warning at 07:23 UTC).
+- Body-fitted 2-D RANS merged and verified (src/turbmom/rans2d_curv.py, reports/turbmom_ops/rans2d_curv.md): SA on
+  the TMR hump within 0.1% of CFL3D on 409x109; periodic hill capability only. Not done: NACA 4412 (C-grid),
+  cylinder (URANS), k-omega port.
 - Vault heldout1 sealed (9 targets; plaintext on Drive). A reservation that uses it names the rows it can run.
 
 ## Latest (2026-12-11 06:15 UTC: screens, 2-D solver, derivations in flight)

@@ -191,8 +191,51 @@ def part_a():
         txt = "  ".join(f"y={yy:.2f}:{ll / (KAPPA * yy):.2f}({mm / (KAPPA * yy):.2f})" for yy, ll, mm in zip(y, l1, l2)
                         if yy in (0.15, 0.2, 0.3, 0.5, 1.0))
         print(f"  x/H {x:4.1f}: {txt}")
+    part_a4b(read_profiles())
     part_a5(read_profiles())
     return res
+
+
+def part_a4b(P):
+    """Robustness of the near-floor l/(kappa d) after reattachment (judge D42 finding 2): one-sided slopes, the
+    largest adjacent slope, |S| with dU/dx from neighbouring stations, other heights, an upstream control at the same
+    wall distance, and the downstream relaxation. d = y (floor) downstream, d = y - 1 upstream (wall at y/H = 1)."""
+    xs = sorted(P)
+
+    def at(x, y):
+        p = P[x]
+        k = int(np.argmin(np.abs(p["y_H"] - y)))
+        return p, k
+
+    print("\nA4b. Robustness of l/(kappa d) near the wall (d/H = 0.15 unless stated)")
+    print(f"  {'x/H':>5} {'below':>7} {'above':>7} {'E1':>6} {'maxadj':>7} {'|S|+dUdx':>8}   (one-sided slope below/above, E1"
+          f" central, largest adjacent slope, and sqrt(dU/dy^2 + 4 dU/dx^2) with dU/dx from the neighbour stations;"
+          f" V-gradient terms omitted)")
+    for x in (-4, -2, -1, 6.5, 7, 8, 10, 12, 14, 16, 20, 32):
+        d0 = 0.15
+        y0 = d0 + (1.0 if x < 0 else 0.0)
+        p, k = at(x, y0)
+        if abs(p["y_H"][k] - y0) > 1e-6 or k == 0 or k == len(p["y_H"]) - 1:
+            print(f"  {x:5.1f}  no LDV point at d = {d0}")
+            continue
+        y, U, uv = p["y_H"], p["U"], p["uv"]
+        sb = (U[k] - U[k - 1]) / (y[k] - y[k - 1])
+        sa = (U[k + 1] - U[k]) / (y[k + 1] - y[k])
+        e1 = slope_e1(y[k - 1:k + 2], U[k - 1:k + 2])[0]
+        mx = max(abs(sb), abs(sa))
+        q = np.sqrt(abs(uv[k])) / (KAPPA * d0)
+        i = xs.index(x)
+        dudx = np.nan
+        if 0 < i < len(xs) - 1:
+            ua = [float(np.interp(y[k], P[xs[i + s]]["y_H"], P[xs[i + s]]["U"])) for s in (-1, 1)]
+            dudx = (ua[1] - ua[0]) / (xs[i + 1] - xs[i - 1])
+        smag = np.sqrt(e1**2 + 4 * dudx**2) if np.isfinite(dudx) else np.nan
+        f = lambda g: q / abs(g) if g != 0 else np.inf
+        print(f"  {x:5.1f} {f(sb):7.2f} {f(sa):7.2f} {f(e1):6.2f} {f(mx):7.2f} {f(smag):8.2f}")
+    print("  other heights (E1), x/H 6.5-10: " + "; ".join(
+        f"y={yy}: " + ",".join(f"{np.sqrt(abs(P[x]['uv'][at(x, yy)[1]])) / abs(slope_e1(P[x]['y_H'][at(x, yy)[1] - 1:at(x, yy)[1] + 2], P[x]['U'][at(x, yy)[1] - 1:at(x, yy)[1] + 2])[0]) / (KAPPA * yy):.2f}" for x in (6.5, 7, 8, 10))
+        for yy in (0.2, 0.3)))
+    print("  limits: one experiment; LDV systematic uncertainty not published; no velocity-bias correction (ERCOFTAC)")
 
 
 def read_table(name):
@@ -553,6 +596,12 @@ def part_b(res_a):
                 js = [int(np.argmin(np.abs(yc - yy))) for yy in (0.05, 0.2, 0.5, 0.8, 1.2, 2.0)]
                 txt = "  ".join(f"{k}:" + ",".join(NAMES[own[k][0][i, jj]][0] for jj in js) for k in own)
                 print(f"    x/H {xc[i]:5.2f} (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): {txt}")
+            pts = [(6.5, 0.15), (7.0, 0.15), (8.0, 0.15), (10.0, 0.15), (6.5, 0.3), (8.0, 0.3)]
+            txt = []
+            for xp, yp in pts:
+                i, j = int(np.argmin(np.abs(xc - xp))), int(np.argmin(np.abs(yc - yp)))
+                txt.append(f"({xp:g},{yp:g}): " + ",".join(f"{k}={NAMES[own[k][0][i, j]]}" for k in own))
+            print("    A4 points on the SA sign field (owner): " + "; ".join(txt))
     # grid and frame comparison of the owner maps (common window via nearest cell of level 4 on level 3 centres)
     print("\nB6. Owner-map agreement (fraction of level-3 box cells): level 3 vs level 4 (sxy; level-4 cell containing"
           " the level-3 centre), and sxy vs ssn (level 3)")

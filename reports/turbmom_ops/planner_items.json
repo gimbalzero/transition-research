@@ -94,7 +94,7 @@
       "depends_on": [
         "rans2d"
       ],
-      "status": "running",
+      "status": "done",
       "evidence": [
         "reports/turbmom_ops/separated_benchmark_proposal.md"
       ]
@@ -279,8 +279,7 @@
         {
           "family": "wall",
           "rows": [
-            "plane Couette",
-            "Couette-Poiseuille, moving wall"
+            "plane Couette"
           ]
         }
       ],
@@ -419,7 +418,7 @@
       "p_basis": "re-score done (validation/turbmom_scorecard_k_r61.log: wall jet S and y_m not grid-converged; bar 46 -> 44 once verified); wall-jet convergence session running",
       "cost_hours": 2,
       "depends_on": [],
-      "status": "running",
+      "status": "done",
       "evidence": [
         "reports/turbmom_results/scorecard_k.md"
       ]

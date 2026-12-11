@@ -1,0 +1,26 @@
+Result 61 grid check, part 4: the starred similarity rows, round jet and plane wake (reports/turbmom_ops/r61_gridcheck.md).
+bands: round jet 0.086-0.102, plane wake 0.060-0.105; scorecard values 0.0855* and 0.0663* (relax 0.2, 900 iterates, g1)
+
+   plane_wake g1 relax 0.2  iterates 300  stop test met False
+      last 40: S min 0.066301 max 0.066301 mean 0.066301; spread 5.1e-06; period 2; last S 0.066301
+      w_o_new/w_max over the last 40: 0.949; relative change of w_o_new between iterates up to 1.6e-04
+      final cycle (S / w_o_new/w_max): 0.06630/0.949  0.06630/0.949  0.06630/0.949  0.06630/0.949
+   plane_wake g2 relax 0.2  iterates 220  stop test met True
+      last 40: S min 0.066233 max 0.066237 mean 0.066234; spread 5.3e-05; period 1; last S 0.066233
+      w_o_new/w_max over the last 40: 0.949; relative change of w_o_new between iterates up to 2.2e-07
+      final cycle (S / w_o_new/w_max): 0.06623/0.949  0.06623/0.949  0.06623/0.949  0.06623/0.949
+   round_jet  g1 relax 0.2  iterates 300  stop test met False
+      last 40: S min 0.085537 max 0.086637 mean 0.086157; spread 1.3e-02; period none (< 40 or drifting); last S 0.085537
+      w_o_new/w_max over the last 40: 0.432, 0.433, 0.772, 0.773, 0.774; relative change of w_o_new between iterates up to 7.9e-01
+      final cycle (S / w_o_new/w_max): 0.08605/0.773  0.08640/0.772  0.08664/0.433  0.08554/0.774  0.08605/0.773  0.08640/0.772  0.08663/0.432  0.08554/0.774
+   round_jet  g2 relax 0.2  iterates 300  stop test met False
+      last 40: S min 0.085537 max 0.086635 mean 0.086155; spread 1.3e-02; period none (< 40 or drifting); last S 0.085537
+      w_o_new/w_max over the last 40: 0.432, 0.772, 0.773, 0.774; relative change of w_o_new between iterates up to 7.9e-01
+      final cycle (S / w_o_new/w_max): 0.08605/0.773  0.08640/0.772  0.08663/0.432  0.08554/0.774  0.08605/0.773  0.08640/0.772  0.08663/0.432  0.08554/0.774
+   round_jet  g1 relax 0.1  iterates 600  stop test met False
+      last 40: S min 0.085733 max 0.086363 mean 0.086040; spread 7.3e-03; period none (< 40 or drifting); last S 0.086248
+      w_o_new/w_max over the last 40: 0.428, 0.429, 0.430, 0.772, 0.773; relative change of w_o_new between iterates up to 8.0e-01
+      final cycle (S / w_o_new/w_max): 0.08573/0.773  0.08594/0.772  0.08610/0.772  0.08624/0.428  0.08573/0.773  0.08594/0.773  0.08611/0.772  0.08625/0.772
+
+plane wake g1 / g2 mean of last 40: 0.066301 / 0.066234 (-0.101%)
+round jet relax 0.2 band g1 0.08554-0.08664, g2 0.08554-0.08663

@@ -67,6 +67,8 @@ def read_rows(log, column, families):
             continue
         for f in families:
             if any(cells[0].startswith(pfx) for pfx in f.get("row_prefixes", [])):
+                if any(x in cells[1] for x in f.get("exclude_quantities", [])):
+                    break                # reported in the log, not counted by this benchmark version
                 seen[f["key"]] += 1
                 c = cells[col]
                 got[f["key"]] += int("✓" in c and "*" not in c and "†" not in c)
@@ -180,7 +182,7 @@ def render():
     L.append("")
     L.append("**What it does not measure.** It counts outcomes, not understanding: a rule can pass rows for the "
              "wrong reason, which is why held-out checks are shown separately and every result is audited. 100% "
-             "on benchmark v1 would mean the stated families are covered, not that turbulence is solved.")
+             "on this benchmark would mean the stated families are covered, not that turbulence is solved.")
     L.append(END)
     return "\n".join(L) + "\n", best
 

@@ -54,6 +54,23 @@ A4. Near-floor and outer l/(kappa y) after reattachment (x_r/H = 6.26 +- 0.10): 
   x/H  8.0: y=0.15:3.47(3.42)  y=0.20:2.70(2.55)  y=0.30:1.64(1.67)  y=0.50:0.82(0.86)  y=1.00:0.35(0.34)
   x/H 10.0: y=0.15:2.41(2.41)  y=0.20:2.22(2.21)  y=0.30:1.94(1.85)  y=0.50:1.02(1.04)  y=1.00:0.38(0.39)
 
+A4b. Robustness of l/(kappa d) near the wall (d/H = 0.15 unless stated)
+    x/H   below   above     E1  maxadj |S|+dUdx   (one-sided slope below/above, E1 central, largest adjacent slope, and sqrt(dU/dy^2 + 4 dU/dx^2) with dU/dx from the neighbour stations; V-gradient terms omitted)
+   -4.0    0.66    1.12   0.83    0.66      nan
+   -2.0    0.80    0.83   0.82    0.80     0.82
+   -1.0    0.74    0.94   0.83    0.74     0.83
+    6.5    4.93    2.24   3.08    2.24     2.73
+    7.0   24.56    2.34   4.27    2.34     3.42
+    8.0    3.35    3.60   3.47    3.35     3.17
+   10.0    2.32    2.49   2.41    2.32     2.33
+   12.0    2.12    2.28   2.20    2.12     2.17
+   14.0    4.07    1.36   2.03    1.36     2.02
+   16.0    1.24    2.90   1.74    1.24     1.74
+   20.0    0.97    1.57   1.20    0.97     1.20
+   32.0    1.10    1.49   1.27    1.10      nan
+  other heights (E1), x/H 6.5-10: y=0.2: 1.96,2.02,2.70,2.22; y=0.3: 1.38,1.53,1.64,1.94
+  limits: one experiment; LDV systematic uncertainty not published; no velocity-bias correction (ERCOFTAC)
+
 A5. Carried-stress test (ledger #42): measured -u'v' against the parallel-flow stress tau_c = tau_w + y dp/dx (x 1e-3, U_ref^2)
     x/H   tau_w        dp/dx | y=0.15: -uv  tau_c[min,max]  supplied (-uv-tau_c)/|tau_w|  y=0.50: -uv  tau_c[min,max]  supplied (-uv-tau_c)/|tau_w|
     2.0  -0.095 -2.425+-3.18 |   0.17  -0.46[-0.95, 0.04]  +3.70    +6.6     2.33  -1.31[-2.92, 0.30]  +1.56   +38.2
@@ -172,6 +189,7 @@ B5. [4, sxy] lip fan (x > 0, y > 1, within 0.5 H of the lip, 30 cells): owner sh
       Cw  up:30 face:0 dn:0 roof:0 none:0
     x/H  5.75 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:n,n,n,n,n,n  N8c:n,n,n,n,n,n  N8f:u,f,f,f,u,u  N8n:n,f,f,f,n,n  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
     x/H  6.75 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:d,d,d,d,d,d  N8c:d,d,d,d,d,d  N8f:d,d,d,d,d,d  N8n:d,d,d,d,d,d  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
+    A4 points on the SA sign field (owner): (6.5,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (7,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (10,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (6.5,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn
 
 B2. [4, ssn] sign regions (4-connected fluid cells, whole domain): label, sign, cells, x-range, y-range, max|S|/max|S_xy|, faces touched
       1 +   2839  x  -108.32  44.29  y 0.001 5.500  5.65e-01  dn,face,up
@@ -212,6 +230,7 @@ B5. [4, ssn] lip fan (x > 0, y > 1, within 0.5 H of the lip, 30 cells): owner sh
       Cw  up:30 face:0 dn:0 roof:0 none:0
     x/H  5.75 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:n,n,n,n,n,n  N8c:n,n,n,n,n,n  N8f:n,u,u,u,u,u  N8n:n,n,n,n,n,n  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
     x/H  6.75 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:d,d,d,d,d,d  N8c:d,d,d,d,d,d  N8f:d,d,d,d,d,d  N8n:d,d,d,d,d,d  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
+    A4 points on the SA sign field (owner): (6.5,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (7,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (10,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (6.5,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn
 
 B0. TMR level 3: 212x112 cells, 1199 iterations, final residuals 9.3e-09, 8.8e-09; floor C_f sign changes x/H = 0.875, 6.193; x_r/H = 6.193
 B1. Frame: cells in the box -3.0 < x/H < 15.0 where sign(S_xy) != sign(S_sn): 263/14448 = 0.0182; weighted by |nu_t S_xy|: 0.0101
@@ -263,6 +282,7 @@ B5. [3, sxy] lip fan (x > 0, y > 1, within 0.5 H of the lip, 122 cells): owner s
       Cw  up:122 face:0 dn:0 roof:0 none:0
     x/H  5.71 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:n,n,n,n,n,n  N8c:n,n,n,n,n,n  N8f:u,u,f,f,u,u  N8n:n,n,f,f,n,n  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
     x/H  6.71 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:d,d,d,d,d,d  N8c:d,d,d,d,d,d  N8f:d,d,d,d,d,d  N8n:d,d,d,d,d,d  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
+    A4 points on the SA sign field (owner): (6.5,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (7,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (10,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (6.5,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn
 
 B2. [3, ssn] sign regions (4-connected fluid cells, whole domain): label, sign, cells, x-range, y-range, max|S|/max|S_xy|, faces touched
       1 +  11315  x  -109.18  46.92  y 0.000 6.230  5.37e-01  dn,face,up
@@ -303,6 +323,7 @@ B5. [3, ssn] lip fan (x > 0, y > 1, within 0.5 H of the lip, 122 cells): owner s
       Cw  up:122 face:0 dn:0 roof:0 none:0
     x/H  5.71 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:n,n,n,n,n,n  N8c:n,n,n,n,n,n  N8f:n,u,u,u,u,u  N8n:n,n,n,n,n,n  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
     x/H  6.71 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:d,d,d,d,d,d  N8c:d,d,d,d,d,d  N8f:d,d,d,d,d,d  N8n:d,d,d,d,d,d  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
+    A4 points on the SA sign field (owner): (6.5,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (7,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (10,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (6.5,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn
 
 B6. Owner-map agreement (fraction of level-3 box cells): level 3 vs level 4 (sxy; level-4 cell containing the level-3 centre), and sxy vs ssn (level 3)
       P1  grid (owner only; d_o is geometric given the owner): 0.971   frame (owner, and d_o within 5%): 0.992

@@ -2586,7 +2586,316 @@ It is data only, runs in seconds, and is reproduced by `tools/verify_logs.py`.
 
 No law test. Ledger: rows 23, 24 and 25 added, and row 15's evidence extended.
 
-## D42 (2026-12-11). Which wall, if any, owns the separated shear layer and the recirculation region behind a step, by one statement that is Result 61's zero-stress split on every parallel scored row and in the boundary layer? Status: NEGATIVE (scoped): of the ownership forms examined, none is both R61 on the scored rows and consistent with the measured step lengths without a new constant. Broken: ledger #43 (fluid joined to a wall by same-sign stress has a wall-scaled length). Nothing frozen; no law test reserved.
+## D41 (2026-12-11). What sets the mixing length in the outer part of a wall layer (η = y/δ99 ≈ 0.3–1), in zero and adverse pressure gradient together, and does the same statement carry to channels, pipes and free shear layers? Status: NEGATIVE (scoped, fixed profiles): no single-constant outer statement examined holds across ZPG Re, APG and the flow families. A31 (one outer ν_t constant across wall flows) is broken. A28 (a geometric outer length, R61's family) is broken in APG and drifts with Re in ZPG. A27 (Clauser α) is broken across ZPG Re and families. A26 (outer ν_t ∝ u_m δ99) is strained, with a systematic APG offset. No law frozen; no prediction. Revised after judge DERIVATION: SOUND WITH LIMITS
+
+Check script and assumption tests (data only; no solver, no march, no scorecard): `validation/turbmom_d41_outer_length.py`
+with its `.log` (4 s; reproduced by `tools/verify_logs.py`). Every number below is printed there.
+
+**Revision note.** The first version (045ee9b) was ruled SOUND WITH LIMITS (`reports/turbmom_ops/judge/D41_derivation.md`).
+This revision makes the required fixes:
+1. A29 is relabelled with its size in ν_t units, with the Kitsios split. "Moves the question to L_ε" is dropped.
+2. "Mechanism" and "answer from the equations" are replaced by "E2 decomposition". The front and "any Y" statements are
+   withdrawn.
+3. The unknown LES/DNS spread and the three δ99 conventions are stated. The 5% bar is declared post hoc.
+4. Part 6 now computes the principle's own ν_t (l√τ) beside the mixed l²S_DNS. Its premises are stated.
+5. A27 is scoped to Re_τ ≤ 1270, and α_gen is labelled as this entry's extension.
+6. "Decisive" is dropped for channel/pipe. Within-family scatter and a channel/pipe processing check are added.
+7. The conditions of E1–E5 are stated, and the header is corrected.
+8. The smaller items, SEEN and citation status are fixed. Planner context:
+D38 and D40 closed the no-new-constant routes through R61's entrainment length. This entry asks the prior question:
+what sets the outer length at all.
+
+### 1. Question and literature
+
+Question: starting from the mean-momentum (and turbulence-energy) equations, what sets the outer mixing length of a wall
+layer, in ZPG and APG together? Does the same statement give a form for the channel and pipe core and for free shear
+layers, with no per-flow switch and no new fitted constant per flow?
+
+The obstacle (D38, D40, ledger #15): on fixed DNS/LES profiles, R61's outer form κy(Y − y)/Y is too long. The ratio
+l_DNS/l_R61 is 0.75–0.88 in ZPG and drifts with Re (absorbed by the calibrated β). It is a further 5–20% long in APG,
+while v_E/u_m rises.
+
+Literature. **None of the four classic sources below was read in this session; they are named only.** The α range and
+the attributions are therefore unverified here:
+- **Prandtl (1942)**: in free shear layers ν_t = κ₁ b ΔU, a velocity scale times a width, not a length times the local
+  shear.
+- **Clauser (1956)**: the outer part of a boundary layer behaves like a wake with a constant ν_t = α U_e δ*,
+  α ≈ 0.016–0.018, found in ZPG and two equilibrium APG layers.
+- **Cebeci & Smith (1974)**: α U_e δ* times Klebanoff's intermittency, matched to an inner mixing length.
+- **Klebanoff (1955)**: intermittency γ = ½ erfc[5(y/δ − 0.78)] (`data/zpg_klebanoff1955`).
+- **Perry & Schofield (1973)**: an APG outer defect law whose velocity scale comes from the maximum Reynolds shear
+  stress (named only; via a 2026-12-11 web search).
+- **Wei & Knopp (2023)** (JFM 958 A9, abstract via search only): outer scaling of the APG mean-momentum equation
+  centred on the location of the maximum Reynolds shear stress.
+- **Already in this project:**
+  - R82: λ times the vorticity thickness U_e/max S tracks the measured l/δ from ZPG to m18n on fixed profiles, but as a
+    replacement for the cap it makes the march ill-posed. Clauser in the Zagarola–Smits scale keeps the APG excess.
+  - R84: the Cebeci–Smith outer ν_t (and Klebanoff and Escudier fall-offs) left the ZPG march step-dependent by 8–25%
+    on the sigma path. Only outer forms that reach zero continuously at Y were step-converged.
+
+  This entry does not repeat those march tests.
+
+### 2. Governing equations
+
+Steady two-dimensional incompressible boundary-layer equations, with u u_x + v u_y = U_e U_e′ + τ_y, u_x + v_y = 0, and
+τ = ν u_y − ⟨uv⟩. The turbulence-energy balance u k_x + v k_y = P − ε + T_y with P = −⟨uv⟩ u_y. Parallel flows:
+τ = 1 − η (channel), r/R (pipe). Free flows: the same momentum equation with the inviscid outer stream.
+
+### 3. Exact consequences and their conditions (E2, E3, E5 algebra checked by sympy in Part 1; E1 and E4 not checked numerically)
+
+- **E1 (definitions).** l ≡ (−⟨uv⟩)^{1/2}/S and ν_t ≡ −⟨uv⟩/S, so l² = ν_t/S (definitions, exact). Within the
+  boundary-layer approximation, with the normal-stress terms dropped, the stress is fixed by the momentum equation
+  integrated from the edge: τ(y) = −∫_y^∞ (u u_x + v u_y − U_e U_e′) dy′. This needs the stream development u_x, not a
+  single profile, and the script does not evaluate it. S is fixed by the profile. So the "outer mixing length" carries no information beyond ν_t: a closure for l is a closure for ν_t, and the
+  two differ only in which quantity is held invariant when the flow changes.
+- **E2 (band identity; sympy).** For any band a < y < b,
+  N̄ ≡ ∫ν_t S dy / ∫S dy = ∫(−⟨uv⟩) dy / (U(b) − U(a)).
+  The shear-weighted outer eddy viscosity is therefore the stress integral over the velocity drop across the band. The
+  conditions: the identity concerns the shear-weighted **band mean** only (A26 is tested pointwise), and needs S of one
+  sign in the band. The sympy check is a tautology of the definition. In outer units, N̄/(u_m δ) = I_τ/D_m, with I_τ = ∫(−⟨uv⟩/τ_R) dη and D_m = ΔU/u_m. So "ν_t/(u_m δ) is
+  invariant" is the same statement as "the outer velocity drop in u_m units follows the outer stress integral": a
+  defect law in the stress-peak velocity scale, the scale Perry–Schofield chose. That equivalence is by analogy to a
+  source named only.
+- **E3 (energy identity; sympy).** l = a₁^{3/2} L_ε (ε/P) and ν_t = a₁² (k²/ε)(ε/P), with a₁ = −⟨uv⟩/k and
+  L_ε = k^{3/2}/ε. Any change of l splits exactly into a structure part (a₁), a dissipation-length part (L_ε) and an
+  energy-imbalance part (ε/P). Exact only with P ≡ −⟨uv⟩S. The ZPG rows use the budget P (1–3% off); the Kitsios
+  rows use −⟨uv⟩S.
+- **E4 (similarity; asymptotic, not exact).** In a self-similar outer layer with scales (U_s, δ), ν_t/(U_s δ) and l/δ are functions of η
+  alone. The equations admit a one-parameter family of equilibria (Clauser β; Rotta's defect law), and they do **not**
+  say which scale pair makes the outer function the same across β. So every outer law is a closure (A26–A28).
+- **E5 (zero-stress surface; sympy).** Where τ ≈ c y and S ≈ s y (channel centreline, jet or wake axis), ν_t → c/s,
+  which is finite and nonzero, while l → ∞. So a closure stated as a length either diverges there or forces ν_t → 0
+  (R61's blind failure: "ν_t vanishes on the axis and at the front, where the data are flat"). A closure stated as a
+  velocity times a width is regular on both sides of such a surface. This holds for linear zeros, and the inference is
+  for closures of the form ν_t = l²|S|. It is why the cross-family test below is done in ν_t units.
+
+### 4. Closure assumptions (ledger rows 26–31)
+
+| # | Statement | Physics | Expected failure | Ledger |
+|---|---|---|---|---|
+| A26 | Outer ν_t = N u_m W Γ(η): u_m = √(peak total stress of the owned region), W = owned width (δ99 in a BL), one N | the large outer eddies have the layer's own velocity and size, not the local shear (Prandtl 1942, Clauser 1956, with the Perry–Schofield velocity) | where the outer layer is not in equilibrium with its own stress peak (history), and low Re | #26 |
+| A27 | Outer ν_t = α U_e δ* (Clauser), α constant | wake-like outer layer, defect-integral velocity×length | low Re; strong APG (δ*/δ grows) | #27 |
+| A28 | Outer length is geometric: l/δ99 = f(η) (R61's κy(1 − y/Y) and R82/R84 plateaus are of this kind) | eddy size set by the layer thickness | APG, where S rises at fixed thickness | #28 |
+| A29 | The structure parameter a₁ = −⟨uv⟩/k is the same in ZPG and APG outer layers | Bradshaw's a₁ ≈ 0.15 (here 2a₁ convention: −⟨uv⟩/k ≈ 0.3) | strong non-equilibrium | #29 |
+| A30 | The outer fall-off Γ(η) is Klebanoff's γ(y/δ99), the same in ZPG and APG | ν_t lives in the turbulent fraction of time | near the edge; δ convention | #30 |
+| A31 | One N across flow families: BL (ZPG, APG), channel, pipe, and free shear layers with W the owned width | one principle | channel vs pipe at identical τ(η); free layers with different intermittency | #31 |
+
+Constants: every constant (N, α, f) is fixed on **one** case, the ZPG DNS at Re_θ 2001, the designated case of R61's
+β. The tests use **three per-height values per form** (η 0.3, 0.5, 0.7), each from that case. So each form is tested
+at fixed height with its own value, which is weaker than "one N" with a fixed Γ(η). Values: at η 0.3/0.5/0.7, N = 0.0728/0.0698/
+0.0546, α = 0.0177/0.0169/0.0132, l/δ99 = 0.0796/0.0874/0.0872 (log, Part 2).
+
+### 5. Assumption tests (data only; not evidence for any law)
+
+The metric is model ν_t / data ν_t on the fixed profile (for A28, (l_ref/l)²). "Raw" uses the Re_θ 2001 constant.
+"Norm" divides by the same model's ZPG ratio at matched Re_τ, as D40's A25 normalisation.
+
+Spread and conventions:
+- Processing spread (S from a 5-point smoothed gradient): ≤ 1.1% in N for the boundary layers and ≤ 0.3% for channel
+  and pipe (Part 8).
+- **Measurement spread: unknown.** There is a single LES (Bobke) and a single DNS per case, and no committed spread.
+- **Three δ99 conventions are mixed:** the Schlatter file's own value, the Bobke database value (definition not in its
+  README), and Kitsios at 0.99 of max U. N scales as 1/δ99 and is read at η δ99, so a convention difference enters
+  directly.
+- **The 5% bar used below is an undeclared post hoc threshold.** It borrows D38's ±5% C_f row band, which applies to
+  drag, not to fixed-profile ν_t. So the broken/strained labels below are judgements on that threshold, not tests
+  against a pre-declared criterion.
+
+**ZPG, Re_τ 360 → 1270 (Part 2), change in ν_t units at η .3/.5/.7.** All three scalings flatten above Re_τ ≈ 1000,
+so these drifts are a low-Re effect within Re_τ ≤ 1270; nothing here says how the forms behave at higher Re:
+- A26: −12/−9/−4%;
+- A27: −22/−20/−15%;
+- A28: −25/−21/−16%.
+
+R61's own parabola on the Re_θ 2001 profile is 1.11/1.27/1.20 long in l (1.22/1.61/1.45 in ν_t). That is the ZPG excess
+β absorbs.
+
+**APG, 25 Bobke stations (Part 3), model/data ν_t, min/median/max:**
+
+| | η 0.3 raw | η 0.5 raw | η 0.7 raw | η 0.5 norm |
+|---|---|---|---|---|
+| A26 (N u_m δ99) | 0.85/0.92/0.99 | 0.84/0.89/0.95 | 0.85/0.90/1.00 | 0.84/0.89/1.00 |
+| A27 (α U_e δ*) | 1.00/1.10/1.27 | 0.98/1.06/1.23 | 1.00/1.08/1.26 | 0.96/1.07/1.33 |
+| A28 (l/δ99) | 0.77/0.95/1.09 | 1.04/1.15/1.42 | 1.20/1.34/1.69 | 1.04/1.18/1.45 |
+| R61 (station c_eff) | 0.98/1.19/1.40 | 1.76/1.99/2.53 | 1.87/2.23/2.96 | 1.13/1.28/1.60 |
+
+- Median |log(model/data)| over the stations and the three heights: A27 0.075, A26 0.102, A28 0.156, R61 0.685.
+- Kitsios β 1 (held out from every D41 choice): A26 0.89–0.93, A27 1.09–1.14, A28 0.99–1.33, the same pattern as
+  Bobke.
+- Kitsios β 39 is reported only. δ99 lies in a rotational free stream there, the outer ν_t is nearly zero, and the
+  ratios run to 10²: no claim.
+
+Reading:
+- A28 fails in APG (+15% median at η 0.5, up to +42%; +34% at η 0.7), as D38/D40 found for R61, and drifts −21% with
+  Re in ZPG.
+- A27 is the closest in APG **on the raw ratios** (median +6% at η 0.5). Under norm its medians are +13/+7/+5% at
+  η .3/.5/.7, comparable in size to A26's −8/−11/−11%. It drifts −20% with Re in ZPG (Re_τ ≤ 1270).
+- A26 has the smallest Re drift. It leaves a **systematic** APG offset: the LES carries 0–19% more ν_t per u_m δ99 than
+  ZPG (median 8–11% across η 0.3–0.7). The station maxima of model/data are 0.99/0.95/1.00 raw and 1.01/1.00/1.00 norm,
+  so a few stations reach no offset. The sign is the same in Kitsios β 1 (0.89–0.93). In l at fixed S that is about
+  −6% (A26 too short), against R61's +13% (D40) or +28% in ν_t (norm).
+- No scaling is within 5% everywhere. A26 and A27 err in opposite directions in APG.
+
+**E2 decomposition, band η 0.3–0.7 (Part 5).** This is an identity that holds for any closure; it describes, it does
+not explain.
+- ZPG: I_τ 0.23–0.26, D_m 3.16–3.94, N̄/(u_m δ) 0.066–0.073.
+- APG: I_τ 0.32–0.37 (+40%: the stress peak moves out), D_m 4.24–5.25, N̄/(u_m δ) 0.069–0.081.
+- I_τ, the LES −⟨uv⟩ integral normalised by each profile's own peak stress (the wall in ZPG, an outer peak in APG), is
+  about 40% larger in APG. That is a statement about the stress-profile shape, partly by construction of the
+  normalisation. The momentum integral of E1 was not evaluated.
+- The velocity drop across the band in u_m units grows almost as much, so ν_t/(u_m δ) moves by only 0–17% while l/δ
+  falls (l² = ν_t/S, and S in the band rises).
+- Why D_m grows nearly as fast as I_τ is the open closure question (E4). The decomposition does not answer it.
+
+**A29, energy route (Part 4). A29 is not supported at the 5% level; a₁ carries a large part of the APG shortening.**
+- On 20 Bobke stations (b2n excluded, vv defective), a₁(APG)/a₁(ZPG at matched Re_τ) = 0.92–1.00, median 0.966. As a
+  factor on l that is 0.89–1.00. In ν_t units (a₁², at fixed k²/ε and ε/P) it is 0.85–1.01, median 0.93. This mixes
+  the resolved LES k with a DNS ZPG reference.
+- Kitsios β 1 (DNS, held out): a₁^{3/2} is 0.90–0.94 at all three heights. At η 0.5 it equals the whole net shortening
+  of l, since L_ε 0.95–0.96 × ε/P 1.05–1.06 ≈ 1.00 (measured l/δ 0.080 against 0.087). At η 0.3 and 0.7 it is the
+  largest shortening factor.
+- So on the one held-out DNS with ε, the APG shortening is mostly a change in stress per unit energy, not in L_ε. The
+  energy route is not closed by this entry.
+- The ZPG identity check (budget P against −⟨uv⟩S) closes to 1–3%.
+
+**A30, intermittency (Part 7).**
+- γ(.7)/γ(.5) = 0.73 against N(.7)/N(.5) = 0.73–0.79 (ZPG) and 0.74–0.82 (APG). This is consistent to η 0.7, but it
+  rests on one ratio where γ has dropped only 27%.
+- At η 0.85: γ ratio 0.32 against 0.48–0.57 measured, so Klebanoff's γ in δ99 units falls ~1.7× too fast there (δ
+  convention or interface spread).
+- ZPG and APG agree with each other (medians 0.775/0.766 and 0.542/0.526), so the fall-off is not where APG differs.
+
+**A31, one statement across families (Part 6).** N at η 0.5 (W = owned width, u_m from the peak total stress):
+
+| Flow | N | l/W | α_gen |
+|---|---|---|---|
+| BL ZPG Re_θ 2001 (calibration) | 0.070 | 0.087 | 0.017 |
+| BL APG (Part 3) | 0.073–0.083 | 0.074–0.086 | 0.014–0.017 |
+| channel Re_τ 547–4179 | 0.078–0.087 | 0.112–0.122 | 0.030–0.036 |
+| pipe Re_τ 496–12055 | 0.064–0.073 | 0.091–0.104 | 0.021–0.025 |
+| plane jet / round jet / plane wake / mixing layer | 0.123 / 0.071 / 0.087 / 0.106 | 0.128 / 0.096 / 0.144 / 0.149 | 0.042 / 0.017 / 0.025 / 0.070 |
+
+- Spread at η 0.5, in ν_t units: N 1.34× over the wall flows and 1.91× over all; l/W 1.96× and 2.90×; α_gen 2.10× and
+  4.21×. α_gen (Clauser's integral extended to ducts and free flows) is this entry's extension. The "all" figures
+  include the synthesised free-shear profiles.
+- So E5's choice (a velocity×width) is the most nearly universal of the three, but it is not one constant.
+- Within the wall flows, **channel and pipe have identical τ(η) = 1 − η and W, yet N_channel/N_pipe = 1.13–1.30** at
+  near-matched Re_τ (four pairs, η 0.3–0.7). A26 has no ingredient that separates them. Limits:
+  - Within-family scatter at η 0.5 is 1.10× (channel) and 1.14× (pipe), not monotone in Re. The unpaired minimum ratio
+    is 1.07.
+  - The fourth pair is not matched in Re (4179 against 6008).
+  - The DNS spread is not separated (§8). Processing spread is ≤ 0.3%.
+- A single cap N u_τ h, with N = 0.0698 from the ZPG BL at η 0.5, would bind in the duct core. Premises: min-type
+  blending, N flat at its η 0.5 value with no Γ, and the range counted from η 0.2. The principle's own ν_t in its own
+  parallel solution (l√τ, viscous part neglected) is 0.080/0.091/0.071 u_τ h at η 0.3/0.5/0.7, the same for channel and
+  pipe. It exceeds the cap on all of η 0.3–0.7 (only marginally at 0.7: 0.071 against 0.070), and on 61–62% of η ≥ 0.2.
+  So the parallel flows could not stay bit-identical. (The first version quoted the mixed quantity l_principle² S_DNS,
+  0.096–0.128 at η 0.5 and 60–73%, as "the principle's own ν_t". That was mislabelled.)
+- Free-shear values come from fitted or synthesised profiles (the wake is a Gaussian with momentum-balance stress, so its
+  N is flat by construction). They are formula-level evidence only.
+
+### 6. Result (negative, scoped)
+
+**What the identities and the data show (an E2 decomposition, not a mechanism).**
+- The length is not an independent quantity. E1 makes l² = ν_t/S, and E2 writes the band-mean ν_t as the stress
+  integral over the velocity drop. This holds for any closure.
+- On the fixed Bobke and Kitsios β 1 profiles (β 39 excluded) and the ZPG DNS, the outer ν_t stays close to u_m δ99:
+  within −16% to +6% raw, with a weaker Re drift (Re_τ ≤ 1270) than either length scaling tested. It is not invariant:
+  the APG offset is about −11%. Meanwhile S in the outer band rises under APG.
+- The fixed-height geometric scaling tested (A28, constants per height from ZPG) is long in APG by 15–34% at the median
+  at η 0.5–0.7. R61's parabola was tested only with its station c_eff, as in D40.
+- Why the outer velocity drop grows with the outer stress integral is not settled here. On the one held-out DNS with ε,
+  most of the shortening of l is in a₁ (A29).
+
+**What breaks.**
+- **A31** (one N across wall flows): channel/pipe 1.13–1.30 at identical stress profile. One N would cap the principle
+  in both, so no single-constant ν_t statement of this kind keeps the parallel flows unchanged.
+- **A28** in APG and across ZPG Re.
+- **A27** across ZPG Re_τ 360–1270 (−20%, a low-Re effect) and across the wall flows (α_gen 2.1×; 4.2× with the
+  synthesised free-shear profiles, α_gen being this entry's extension).
+- **A26** is strained, not broken: it carries a systematic APG offset of −11% (median) in ν_t (about −6% in l at fixed
+  S) that it cannot remove with its per-height constants. The offset has one sign in 25 LES stations and in the Kitsios
+  DNS, but its size is about twice the ±3% sensitivity used in the D40 review, and the LES spread is unknown.
+- **A29** is not supported at 5%: a₁ is 7% lower in ν_t units at the Bobke median (15% at the minimum), and on Kitsios
+  β 1 it accounts for most of the shortening of l.
+- **A27** is broken in the sense of drifting −20% over Re_τ 360–1270 (a low-Re range, its own expected failure). It is
+  closest in APG on the raw ratios.
+
+**Scope.** Fixed profiles only. No march was run, and no C_f is estimated. The outer band has no fixed-stress estimate
+(D38 E4). The tested families are the forms A26–A28 with constants fixed on ZPG Re_θ 2001. The negative does **not**
+cover:
+- an outer ν_t with an extra ingredient that separates channel from pipe;
+- an outer ν_t that carries history (the APG offset could be a lag);
+- k-carrying closures, where the outer ν_t = a₁²(k²/ε)(ε/P) follows from transported k (E3). A29's 7–15% ν_t change
+  and the Kitsios split say the a₁ factor would have to respond to the gradient;
+- Re_τ > 1270.
+
+**No prediction is frozen.** Option (a) was not forced, for four reasons:
+- No single-constant form passes the (post hoc) 5% bar on the APG profiles.
+- The one form with the smallest drift (A26) cannot keep channel and pipe unchanged under min-type blending.
+- ν_t-type outer forms of this class (Cebeci–Smith) were ill-posed in the sigma-path ZPG march (R84). A26 would need its
+  well-posedness shown first.
+- Any of A26–A28 replaces β and changes ZPG. Per the standing rule, the ZPG march would have to be re-screened before
+  anything is proposed. That was not done here, since no new-law march is allowed in this session.
+
+**What a fix needs (not tested here).**
+- An outer statement in ν_t units (E5: regular at zero-stress surfaces), with the stress-peak velocity (A26: the least
+  Re drift).
+- An ingredient that gives the channel about 1.2× the pipe's N at the same τ(η).
+- A fall-off that reaches zero continuously at the edge (R84 well-posedness).
+- An APG response of about +11% in N relative to ZPG. A27 overshoots it by the same amount, so the defect integral and
+  the stress peak bracket the data.
+
+These are four requirements, and a form built to meet them after seeing these numbers would be fitted. It must come
+from a derivation (D42 or later), not from this table.
+
+### 7. SEEN
+
+- D38 and D40 and their judge reports; R61.md; R81, R82 and R84 (index lines, findings, and R82/R84 details on the
+  Clauser and Cebeci–Smith forms, read **after** Parts 2–6 had been computed);
+- `bl.py` (by D40's description) and `principle.py`;
+- the Schlatter & Örlü ZPG profiles and k budgets; every Bobke station at x 600–2300 (U, uv, uu, vv, ww);
+- Kitsios β 1 and β 39 profiles and ε (D40 had shown its l/δ99; N and the energy split were first computed here);
+- the channel (Hoyas–Jiménez, Lozano-Durán–Jiménez) and pipe (Pirozzoli) DNS;
+- the AGARD plane-jet, round-jet and mixing-layer data and the Weygandt–Mehta wake via `turbmom_unify_invariant.py`;
+- Klebanoff's γ fit; one web search (Perry–Schofield, Wei–Knopp abstracts).
+
+Not blind:
+- The candidate scalings were listed from the literature and E5 before the tables were printed, but D38/D40's outer-band
+  numbers were known.
+- A quick screen of the same normalisations (session scratch) preceded the committed script.
+- The order "R82/R84 read after Parts 2–6" cannot be verified from a commit and counts for nothing.
+- "Kitsios held out" is weak: D40 had already shown its l/δ99, and R82 had already tested the Clauser form on these
+  flows.
+
+Nothing was fitted to APG, channel, pipe or free-shear data. The per-height constants are fixed on ZPG Re_θ 2001.
+
+### 8. Unresolved
+
+- Why channel and pipe differ by 1.2× in outer ν_t at identical τ(η): curvature of the outer eddies, axis convergence
+  (ledger #10), or the inactive-motion share. The pipe/channel DNS spread is not separated from this here.
+- Whether A26's APG offset is a history lag (the Bobke cases differ in upstream history) or an
+  equilibrium function of the stress-peak position y_R. Separating them needs the self-similar Kitsios layers at more
+  β, of which only β 1 is usable.
+- The edge fall-off beyond η 0.7, where Klebanoff's γ in δ99 units is ~1.7× too steep.
+- Why a₁ falls in APG (A29), which on Kitsios β 1 carries most of the shortening of l.
+- The LES/DNS measurement spread and a common δ99 convention.
+- High Re: all three scalings flatten above Re_τ ≈ 1000, so a high-Re ZPG and APG set is needed before any outer form
+  is called broken on Reynolds-number grounds.
+- Whether any outer ν_t form is well posed in the R61 (bl.py) march. R84's ill-posedness was on the sigma path.
+
+### 9. Check script
+
+`validation/turbmom_d41_outer_length.py`: sympy E2, E3, E5; ZPG Re trends; model/data ν_t ratios on Bobke, Kitsios,
+ZPG; the energy split; the E2 band decomposition; the cross-family table; the "would one cap bind" check on the principle;
+the intermittency fall-off; processing spread. It reuses D40's station functions and the R51 loaders. It is data only.
+The "would one cap bind" check is computed with the principle's own ν_t (l√τ) and, labelled, with l²S_DNS.
+
+### 10. After the test
+
+No law test. Ledger: rows 26–31 added; row 15's evidence extended by the A28/A26 contrast.
+
+## D42 (2026-12-11). Which wall, if any, owns the separated shear layer and the recirculation region behind a step, by one statement that is Result 61's zero-stress split on every parallel scored row and in the boundary layer? Status: NEGATIVE (scoped): of the ownership forms examined, every form that is R61 on the parallel rows gives the floor the near-floor fluid after reattachment, where the measured length is above the κy bound of any wall-owned R61 length. The parameter-free carried-stress cut that would remove it acts on scored APG stations. Broken: ledger #43 in the recovery region only. Nothing frozen; no law test reserved. Revised after judge DERIVATION: SOUND WITH LIMITS (`reports/turbmom_ops/judge/D42_derivation.md`).
 
 Planner item `sep-step-law`, derivation stage, after D39 (closed negative). Check script
 `validation/turbmom_d42_step_ownership.py` (log alongside). It holds assumption tests only: measured profiles,
@@ -2595,7 +2904,9 @@ no step solve uses any form of R61. Ledger rows #40–#44 (rows 26–39 are rese
 
 **Scope.** The question is ownership: which wall's distance d_o and wall data a point uses. The front (D39 N4/N5) is
 treated only in §5.4, where I state what an ownership rule needs from it. R61's wall formula (D39 §3) is used for one
-fact only: its wall-owned length is bounded above by κ d_o, since D ≤ 1 and min(τ̂^p, ω) ≤ 1.
+fact only: its wall-owned length is bounded above by κ d_o, since D ≤ 1 and min(τ̂^p, ω) ≤ 1. The bound can show
+a failure only where the measured length is ABOVE it. Where the bound is above the measured length, R61's actual
+length (th, ω, D) would have to be evaluated, and it is not evaluated here.
 
 ### 1. Question and literature
 
@@ -2640,14 +2951,21 @@ Literature:
 - Every wall is an infinite plane and the stress depends on y only. "Wall" read as a component, a face or a point
   therefore gives the same answer.
 - P1 (D39: nearest wall, owned only if it passes) leaves δ < y < y₀ unowned.
-- Check C1 (log, Part C) confirms this node by node against `sigma.parallel`'s own j0, on the scorecard's KKH grids
-  (cosine, 1201 nodes) and on the full-gap channel and Couette.
+- What is code and what is paper:
+  - Code (C1): a 1-D transcription (`own1d`) of P1, N8 and C. It is compared node by node with the split index j0
+    returned by `sigma.parallel` (one-iteration call), with d_w rebuilt as `sigma.parallel` builds it. Inputs are
+    prescribed stress profiles: KKH τ = a(y₀ − y) with the tabulated y₀ on the scorecard's cosine grid (1201 nodes),
+    and the full-gap channel and Couette.
+  - Paper only: the equality of the component, face, normal-foot and point readings in a parallel field. The 2-D
+    classifier was not run on a parallel field.
 - **One-node exception.** On CP2 and CP3, N8 and C differ from j0 at exactly one node: the first node past the zero.
   There `sigma.parallel` gives the node nearer the zero to the lower wall although its stress has the upper wall's
   sign. |τ|/τ_w = 3.4×10⁻⁴ (CP2) and 8.8×10⁻⁵ (CP3) at that node.
+- The same can happen on CP1: "0 nodes" there is an accident of grid and prescribed y₀. The scored solve iterates the
+  wall stress, so its zero sits elsewhere, and `sigma.py` picks the node with the smaller |τ|.
 - A sign-based 2-D rule reproduces this discrete convention only with an asymmetric tie rule (lower wall first),
-  which is not frame-free. So "bit-level at formula" holds on every parallel row except one node of CP2 and one of
-  CP3. The drag effect of that node is not computed (§8).
+  which is not frame-free. So "bit-level at formula" holds on every parallel row except possibly one node at the zero of
+  each KKH case. That is checked on prescribed profiles, not on the scored solves. The drag effect of that node is not computed (§8).
 - Half-domain rows (channel, pipe, open channel, Couette, boundary layer as scored: one wall) are identical under
   every rule.
 
@@ -2655,8 +2973,8 @@ Literature:
 - With ν_t ≥ 0 the model's S_tn and its stress share a sign. Measured −u′v′ and dU/dy do not.
 - Counter-gradient points (|u′v′| > 2σ_sampling) sit at y/H 0.30–0.40 (x/H 1) and 0.15–0.20 (x/H 1.5–2), between
   the −u′v′ zero (0.13–0.26) and the dU/dy zero (0.18–0.40) (A1).
-- Above the shear layer, the measured −u′v′ changes sign at y/H 2.2–2.8 at 11 of the 12 stations x/H ≥ 1.5
-  (significant at 8). Above that height |u′v′| ≤ 0.95×10⁻³, up to 21% of the station's peak (at x/H 10). The U maximum, by contrast, jumps from y/H ≈ 3 (x/H ≤ 5) to
+- Above the shear layer, the measured −u′v′ changes sign at y/H 2.19–2.65 at 10 of the 12 stations x/H ≥ 1.5
+  (none at x/H 2 or 4; significant at 8). Above that height |u′v′| ≤ 0.95×10⁻³, up to 21% of the station's peak (at x/H 10). The U maximum, by contrast, jumps from y/H ≈ 3 (x/H ≤ 5) to
   ≈ 6 (x/H ≥ 5.5).
 - The SA zero of S_xy jumps the same way: 2.7–3.4 at x/H ≤ 4, then 5.5–6.6 (B1).
 - So the "zero-stress line" in the nearly irrotational core is ill-conditioned in both the data and the model.
@@ -2674,7 +2992,9 @@ Literature:
 **E4. Carried-stress identity.**
 - Integrate the tangential momentum along the face normal from the foot to the point:
   τ_tn(d) = τ_w + d (∂_t p − g_t) + C(d), where C = ∫₀^d [∂_t(U_t² + ⟨u_t²⟩) + ∂_n(U_t U_n) + …] dn′.
-- C is the convective and normal-stress supply. In every parallel flow C ≡ 0. τ_F = τ_w + d(∂_t p − g_t) is exactly
+- C is a residual: everything not in τ_w + d ∂_t p. It holds convection, ∂⟨u_t²⟩/∂t, the cross-stream variation
+  of ∂_t p, and the viscous stress (dropped in the data test, where y⁺ ≈ 40–140). The identity is exact only as the
+  definition of C. In every parallel flow C ≡ 0. τ_F = τ_w + d(∂_t p − g_t) is exactly
   R61's forcing-set stress (th = τ_F/τ_w).
 - So "the region carries its wall's stress" has one precise meaning: C = 0 along the wall normal. It is defined only
   for a point with a normal foot inside a face. A point whose nearest point is a vertex has no normal line to that
@@ -2697,33 +3017,53 @@ Literature:
 | vorticity thickness δ_ω | ×1.83 | ×1.37 | ×1.31 | (l/δ_ω 0.075–0.15) |
 | upper wall 9 − y | ×4.49 | ×2.87 | ×1.55 | 0.011–0.056 |
 
-- Over the separated part (x/H 1–5), δ_ω organises l best. No constant is fitted and no winner is claimed. After
-  reattachment all four ratios are similarly flat.
-- With the lip as foot, a wall-owned κ d is 11–21× the measured peak length. For any rule that gives the shear layer
-  to the lip or the face (d_o ≈ x), the wall branch could match only if ω supplied a factor 0.05–0.09.
+- No scale is shown to organise l. The δ_ω ratio is not an independent length test. l_pk = √(−uv)/(dU/dy at the
+  peak) and δ_ω = ΔU/max(dU/dy) share the denominator, so l_pk/δ_ω ≈ √(−uv_pk)/ΔU, a stress intensity (to within
+  0–8% at x/H 1–5). Its spread ×1.37 against the lip's ×1.66 (×1.49 against ×1.82 with E2) is not a
+  distinguishable ranking. Only the lower-wall ratio (×6.06) is clearly not constant over x/H 1–5.
+- With the lip as foot, κ d is 11–21× the measured peak length. κ d_o is only an upper bound of R61's wall length.
+  A bound above the measurement is not a contradiction. For rules that give the shear layer to the lip or the face
+  (d_o ≈ x), R61's actual factor (D min(th^p, ω)) would have to be about 0.05–0.09. That factor was not evaluated,
+  so this side is NOT TESTED.
 
 **Test A4/A5 (#43, #42): after reattachment** (x_r/H = 6.26):
-- Measured l/(κy) at y/H 0.15 is 2.41–4.27 (E2: 2.41–4.59) at x/H 6.5–10. It is 1.4–2.7 at y/H 0.2–0.3,
-  0.75–1.02 at y/H 0.5, and 0.27–0.38 at y/H 1.
-- No wall-owned R61 length (≤ κ y) reaches the near-floor values.
+- Measured l/(κy) at y/H 0.15, x/H 6.5–10 is 2.41–4.27 by E1 (E2: 2.41–4.59).
+- At x/H 6.5 and 7 the profile is flat just below the point, so the slope is poorly resolved. One-sided slopes give
+  2.24–4.93 (x/H 6.5) and 2.34–24.6 (x/H 7) (A4b). The upper end is set by the estimator. **The floor across every
+  estimator is about 2.2**:
+  - largest adjacent slope 2.24, 2.34, 3.35, 2.32;
+  - √((dU/dy)² + 4(dU/dx)²) with dU/dx from the neighbouring stations: 2.4–3.4.
+- At other heights: 1.4–2.7 at y/H 0.2–0.3, 0.75–1.02 at y/H 0.5, and 0.27–0.38 at y/H 1.
+- Control, the same estimator on the upstream layer at d = 0.15H (x/H −2, −1): 0.82–0.83 (A4b).
+- Downstream: 2.2 at x/H 12, falling to 1.2–1.3 at x/H 20–32 (A4b).
+- Limits:
+  - one experiment, four stations;
+  - LDV systematic uncertainty not published;
+  - no velocity-bias correction (ERCOFTAC).
+- Ownership of these points is classified on the SA sign field, not on data. The log prints the owner at
+  (6.5, 0.15), (7, 0.15), (8, 0.15), (10, 0.15), (6.5, 0.3) and (8, 0.3) under every rule, frame and grid (B5): all are floor-owned (dn) in every case.
+- No wall-owned R61 length (≤ κ y) reaches the near-floor values. Here the measured length is ABOVE the bound,
+  which is a failure for any form that gives this fluid to the floor.
 - Carried-stress test (E4 on the data; τ_c = τ_w + y dp/dx from the source C_f and C_p tables, with their stated
-  uncertainty). At y/H 0.15, x/H 6.5–10, the share of −u′v′ that the wall-to-point balance does not account for is
-  +0.45 to +0.76, i.e. +2.1 to +27 τ_w. The measured stress lies above the upper end of the τ_c band at every one of
-  these points.
+  uncertainty). At y/H 0.15, x/H 6.5–10, the residual share of −u′v′ is +0.45 to +0.76. The measured stress lies
+  above the upper end of the τ_c band at all four points.
+- The band covers only C_f and C_p (chord dC_p/dx, ±0.009 uncorrelated). It carries no LDV uncertainty. In τ_w
+  units the residual is +2.1 to +12 at x/H 7–10. At x/H 6.5, τ_w is interpolated near zero (C_f uncertainty
+  28–37%), so the value "+27 τ_w" carries only its sign.
 - Under the bubble the stress has the wrong sign for the floor altogether: τ_w < 0, −u′v′ > 0 from y/H 0.15 at
   x/H ≥ 2.5.
 
 **Test B (#41, #43, #44): ownership classified on the committed SA step field** (levels 4 and 3; Part B).
 - Seven readings × two frames. On the shear-layer centre line (B3, both grids), the readings give:
 
-| rule | x/H 1.5–6 (separated shear layer) | x/H ≥ 6.5 (recovery) | lip fan (x > 0, y > 1, r < 0.5H) |
+| rule | x/H 1–6 (separated shear layer) | x/H ≥ 6.5 (recovery) | lip fan (x > 0, y > 1, r < 0.5H) |
 |---|---|---|---|
-| P1, N8c (wall = component) | unowned | dn, d_o = y | up through the lip vertex, all cells |
-| N8f (wall = face) | face (Cartesian) or up (streamline frame), d_o ≈ x | dn, y | up, vertex foot |
+| P1, N8c (wall = component) | unowned (at x/H 1 up on level 4, none on level 3) | dn, d_o = y | up through the lip vertex, all cells |
+| N8f (wall = face) | up at x/H 1–1.5, then face (Cartesian) or up (streamline frame), d_o ≈ x | dn, y | up, vertex foot |
 | N8n (face with a normal foot, E4) | unowned at x/H 1 (and 1.5 on level 4), then face with d_o = x from x/H 1.5–2 to 6, where the centre is below y = 1; in the streamline frame mostly unowned | dn, y | unowned (30/30 and 122/122 cells) |
-| N8p (wall = point) | face to x/H 3, then the floor beyond reattachment, d_o 2.6 → 0.8 | dn, y | up, vertex |
+| N8p (wall = point) | up (lip) at x/H 1–1.5 on level 4 (face at 1.5 on level 3), face to x/H 3, then the floor beyond reattachment, d_o 2.6 → 0.8 | dn, y | up, vertex |
 | Ct (connectivity, touched portions) | as N8p within 0.1 H | dn, y | up |
-| Cw (connectivity, whole wall) | dn, d_o = y | dn, y | up |
+| Cw (connectivity, whole wall) | up 0.92 at x/H 1 (level 4), otherwise dn, d_o = y | dn, y | up |
 
 - Discontinuities (B4, same-sign neighbour pairs only, both grids):
   - P1/N8c have owned↔unowned edges at the lip fan and across the reattachment column;
@@ -2740,11 +3080,15 @@ Literature:
 
 **Test C3 (#42): the parameter-free carried-stress cut on the scored APG layers.**
 - On Bobke LES, max_y(−u′v′ − τ_F)/τ_w is −0.32 to −0.04 at the scored x = 600, 1500 and 1800 (cut inactive).
-- It is positive at scored x = 2100 (m16n +0.02, m18n +0.24) and x = 2300 (b2n +0.15, m16n +0.24, m18n +0.80), where
-  the pressure gradient relaxes downstream.
+- It is positive at scored x = 2100 (m18n +0.24) and x = 2300 (b2n +0.15, m16n +0.24, m18n +0.80), where the
+  pressure gradient relaxes downstream.
+- m16n at x = 2100 (+0.02) is not counted. With a locally smoothed dU_e/dx (the judge's recomputation) the five values
+  become −0.03, +0.26, +0.16, +0.21 and +1.00, so it is not distinguishable from zero.
+- x = 2300 is 200 units from the end of the data (x_max 2499). Any outflow influence was not examined.
 - Under a parameter-free cut these points leave R61's wall region.
-- Only a threshold between +0.80 and the step's smallest margin (x/H 10, y/H 0.15: +2.1, or +1.3 at the low end of
-  τ_c) separates the two flows. That threshold is a new constant, and its margin shrinks downstream.
+- Only a threshold between +0.80–1.00 (m18n, x = 2300, depending on the dp/dx smoothing) and the step's smallest
+  margin separates the two flows. The step's smallest margin is x/H 10, y/H 0.15: +2.1, or +1.3 at the low end of τ_c.
+- The window is narrow. The threshold would be a new calibrated constant, and its margin shrinks downstream.
 
 ### 5. Derivation: is there a physical statement that selects one rule?
 
@@ -2754,13 +3098,19 @@ Literature:
 - Joined can mean the segment (N8) or the region (C).
 - So the scored rows fix the class but not its member (#41 holds; #44 states that the member is not fixed).
 
-**5.2 The step separates the members and none fits.** Of the forms examined, against the measured lengths
-(post hoc, not blind):
-- **Shear layer.** N8f, N8n, N8p, Ct and Cw own the separated shear layer. They give κ d_o of 11–21× the measured l
-  (lip or face) or 2–10× it (floor, Cw, x/H 1–3). Only P1 and N8c leave it unowned over 1.5 ≲ x/H < x_r, and they own
-  the lip fan through the vertex with a geometric switch at d_lip = y (the D39 P2 problem).
-- **Recovery region.** Every form owns the near-floor fluid at x/H 6.5–10, where the measured l is 2.4–4.3 κy. No
-  wall-owned R61 length can reach that.
+**5.2 The step separates the members.** Of the forms examined, against the measured lengths (post hoc, not
+blind). The two sides are different kinds of evidence:
+- **Recovery region: failure.** Every form owns the near-floor fluid at x/H 6.5–10 on the SA sign field. There the
+  measured l is about 2.2 κy or more at y/H 0.15 under every estimator, and 1.4–2.7 κy at y/H 0.2–0.3. No wall-owned
+  R61 length (≤ κy) can reach that. #43 is broken here, for every form examined.
+- **Shear layer: not tested.**
+  - N8f, N8n (Cartesian frame), N8p, Ct and Cw own the separated shear layer, with κ d_o of 11–21× the measured l
+    (lip or face) or 2–10× it (floor, Cw, x/H 1–3). That is only an upper bound above the measurement, not a
+    failure, since R61's th, ω and D were not evaluated.
+  - P1, N8c and N8n in the streamline frame leave the shear layer unowned over most of 1.5 ≲ x/H < x_r. Their outcome
+    depends on the front, which is not evaluated.
+  - P1 and N8c also own the lip fan through the vertex, with a geometric switch at d_lip = y (the D39 P2 problem).
+- The forms therefore differ on the shear layer (#44), but the data here cannot rank them there.
 
 **5.3 The statement "a region belongs to the wall whose stress it carries".**
 - E4 gives this statement its only exact content: C = 0 along the normal. It selects the normal-foot face reading
@@ -2786,15 +3136,16 @@ Literature:
 **5.5 The assumption that broke.**
 - #43: fluid joined to a wall by same-sign stress, along a straight segment or within a connected region, has that
   wall's scaled length, bounded by κ d_o.
-- Behind the step this fails on both sides:
-  - too long in the separated layer, if the face, lip or floor owns it;
-  - too short near the floor after reattachment, where every form gives ownership to the floor.
-- The measured near-floor stress after reattachment is mostly imported (A5): C/τ = 0.45–0.76.
-- That points to a premise that is not an ownership rule at all: the length is carried from where the eddies were
-  made (history, or a transported length scale), and the wall regains the length only through a layer that grows
-  from reattachment.
-- The data say this already: l/(κy) falls from 2.4–4.3 at y/H 0.15 to 0.27–0.38 at y/H 1. Bradshaw & Wong's abstract
-  likewise describes slow relaxation.
+- It fails in the recovery region after reattachment. There every form examined gives the floor the near-floor
+  fluid, and the measured length is above the κ d_o bound (about 2.2× or more at y/H 0.15; 1.4–2.7× at y/H 0.2–0.3).
+- In the separated shear layer #43 is not tested (5.2).
+- The measured near-floor stress after reattachment is mostly not accounted for by the wall-to-point balance (A5):
+  the residual share is 0.45–0.76.
+- **Inference, not measurement.** The residual and the profile shape suggest that the length there is carried from
+  where the eddies were made (history, or a transported length scale), and that the wall regains it through a layer
+  that grows from reattachment. Two data facts support this:
+  - l/(κy) at y/H 0.15 relaxes from about 2.2 at x/H 12 to 1.2–1.3 at x/H 20–32;
+  - Bradshaw & Wong's abstract describes slow relaxation.
 - Such a premise needs at least a growth law, and probably a constant. It is outside "ownership without a new
   constant".
 
@@ -2802,16 +3153,31 @@ Literature:
 
 None for a law. Nothing is frozen and no step solve is reserved.
 
-One blind data expectation is recorded for the next derivation as an assumption check (#43). It is not a law test.
-- On the α = 6° D&S profiles (x_r/H = 8.30), at the stations with x/H > x_r up to 10 (x/H 8.6, 9.1, 10), the
-  measured l/(κy) at y/H = 0.15 lies in [1.5, 6].
-- Prediction uncertainty: the α = 0 range 2.41–4.59 (E1 and E2), widened for an untested α effect. It is not derived
-  from a law.
-- Measurement and estimation spread: sampling about 1–2% plus the E1/E2 spread (up to 18%), computed on the α = 6
-  data by the same script functions.
+One data expectation is recorded for the next derivation as an assumption check (#43). It is **not blind**, and it
+is not a law test.
+- Why not blind: the SEEN log `validation/turbmom_step_profile_targets.log` prints the α = 6 near-floor velocities
+  at these stations: U(y/H 0.10) = 0.176, 0.178, 0.220 at x/H 8.6, 9.1, 10, and U_min = 0.158 at (8.6, 0.15). The
+  α = 6 profile file itself has not been opened.
+- Points:
+  - (8.6, 0.15) is a velocity minimum, where l is ill-conditioned, so x/H 8.6 is dropped;
+  - y/H 0.15 is also dropped, because U_min sits at y/H 0.10–0.15 at nearby stations;
+  - the expectation uses x/H 9.1 and 10 at y/H 0.2 and 0.3 (four points), where the α = 0 recovery gives 1.4–2.7.
+- **Expectation:** measured l/(κy) ≥ 1.2 at each point, using the lower of the two one-sided slope estimates
+  (A4b's estimator).
+- Outcome for every value, per point. v is the one-sided range, and a point is ill-conditioned if either one-sided
+  slope is ≤ 0 or v exceeds 6:
+  - v entirely ≥ 1.2: consistent;
+  - v entirely < 1.0: contrary;
+  - otherwise: inconclusive;
+  - ill-conditioned points are excluded and reported.
+- Overall:
+  - all valid points consistent: the near-floor excess is not α = 0-specific;
+  - all valid points contrary: #43's recovery evidence is α = 0-only, and the ledger is amended;
+  - any mix, or fewer than two valid points: no conclusion, reported as mixed.
+- Prediction uncertainty: the α = 0 range at these heights (1.4–2.7), widened for an untested α effect. It is not
+  derived from a law.
+- Measurement spread: sampling about 1–2% plus the one-sided slope range.
 - Numerical error: none (data only).
-- It fails if every one of the three stations is below 1 after the E1/E2 spread is allowed for. That would mean the
-  near-floor excess at α = 0 is not a general feature of reattachment, and #43's evidence is α = 0 only.
 
 ### 7. SEEN
 
@@ -2819,8 +3185,12 @@ One blind data expectation is recorded for the next derivation as an assumption 
 - R52/R60/R61 as cited in D39;
 - the D&S α = 0 profiles and the C_f/C_p tables, opened and used here;
 - the data README, which shows α = 6 summary numbers (dδ_ω/dx 0.195, peak −uv 10.4×10⁻³ at x/H 5, U_min −0.152 at
-  x/H 4, x_r/H 8.30) but no α = 6 l or near-floor stress;
-- `turbmom_step_profile_targets.log`, `turbmom_rans2d_backstep.log` and `turbmom_rans2d_flatplate.log`;
+  x/H 4, x_r/H 8.30);
+- `turbmom_step_profile_targets.log`. Its α = 6 table prints, per station, U_min and its height, U at y/H 0.10,
+  the −uv peak and its height, ΔU and δ_ω. It includes U_min 0.158 at (8.6, 0.15) and U(0.10) 0.176, 0.178, 0.220 at
+  x/H 8.6, 9.1, 10. It prints no α = 6 l and no stress or slope at y/H 0.2–0.3;
+- `turbmom_rans2d_backstep.log` and `turbmom_rans2d_flatplate.log`;
+- the judge's D42 report (robustness numbers quoted in A4);
 - the Bobke LES profiles (C3);
 - the Bradshaw & Wong abstract, from a search snippet.
 
@@ -2845,14 +3215,14 @@ One blind data expectation is recorded for the next derivation as an assumption 
 
 `validation/turbmom_d42_step_ownership.py` (about 18 min on one core, most of it the SA level-3 solve; verify_logs
 OK). Parts:
-- A1–A5: data;
+- A1–A5, A4b: data (A4b: one-sided slopes, upstream control, relaxation);
 - C1: formula-level parallel rows against `sigma.parallel` j0;
 - C2: flat plate;
 - C3: APG LES;
-- B0–B6: the SA step at two grids and two frames: regions, centre line, census, lip fan, reattachment column, grid
-  and frame agreement.
+- B0–B6: the SA step at two grids and two frames: regions, centre line, census, lip fan, reattachment column, the
+  owners at the A4 points, and grid and frame agreement.
 
 ### 10. After the test
 
 No law test. Ledger rows #40–#44 added. N8 is closed for the forms examined. The next step derivation should start
-from #43: a carried, history-dependent length, not an ownership rule.
+from #43 in the recovery region: a carried length (an inference to be tested), not an ownership rule.
