@@ -92,49 +92,9 @@ the near-wall length, and the core energy.
 checked by a *judge* before anyone runs it, run by an isolated worker, and audited by the judge again afterwards.
 Nothing counts as established until an independent replay in a fresh checkout reproduces every log.
 
-```mermaid
-flowchart TB
-    classDef idea fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B,stroke-width:1.5px
-    classDef agent fill:#FFF7ED,stroke:#EA580C,color:#431407,stroke-width:1.5px
-    classDef work fill:#ECFDF5,stroke:#059669,color:#022C22,stroke-width:1.5px
-    classDef gate fill:#FEF2F2,stroke:#DC2626,color:#450A0A,stroke-width:1.5px
-    classDef done fill:#F0F9FF,stroke:#0284C7,color:#082F49,stroke-width:1.5px
+![The research loop: paper first, design the test that could break it, then run, attack and replay](reports/figures/diagrams/research_loop.png)
 
-    subgraph PAPER["① Paper first"]
-      direction LR
-      P1["📝 Derivation<br/>exact · assumed · calibrated"]:::idea
-      P2["🧮 Check script<br/>algebra + limits"]:::work
-      P3{"⚖️ Judge DERIVATION<br/>sound & blind?"}:::gate
-      P4["🎯 Frozen prediction<br/>number ± uncertainty"]:::idea
-      P1 --> P2 --> P3 --> P4
-      P3 -- "unsound" --> P1
-    end
-
-    subgraph DESIGN["② Design the test that could break it"]
-      direction LR
-      D1["🧭 Discriminator<br/>broken assumptions = rivals"]:::agent
-      D2["🧊 Reservation RNN.md"]:::idea
-      D3{"⚖️ Judge GATE"}:::gate
-      D1 --> D2 --> D3
-      D3 -- "not testable" --> D2
-    end
-
-    subgraph RUN["③ Run, attack, replay"]
-      direction LR
-      E["🔬 Worker session<br/>DNS / experiment comparison"]:::work
-      F{"⚖️ Judge AUDIT"}:::gate
-      G["🔁 Fresh replay"]:::work
-      H(["✅ survived · main"]):::done
-      X["🔎 Which assumption broke?<br/>assumption ledger"]:::agent
-      E --> F -- "upheld" --> G --> H
-      F -- "prediction failed" --> X
-    end
-
-    PAPER ==> DESIGN ==> RUN
-    style PAPER fill:#FAFAFB,stroke:#CBD5E1
-    style DESIGN fill:#FAFAFB,stroke:#CBD5E1
-    style RUN fill:#FAFAFB,stroke:#CBD5E1
-```
+<sub>Diagram source: [research_loop.mmd](reports/figures/diagrams/research_loop.mmd)</sub>
 
 A failed prediction goes back to step ① with the broken assumption named. It is never patched with a new constant.
 Diagnostics (oracle runs, DNS budget reductions) are **assumption tests**: they find which assumption broke, and
@@ -142,61 +102,15 @@ never count as evidence for a law.
 
 ### One result, end to end
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant P as 🧑‍✈️ Parent session
-    participant X as 🧭 Discriminator
-    participant J as ⚖️ Judge
-    participant W as 🔬 Worker session
-    participant V as 🔁 Verifier
-    participant M as 🌳 main
+![One result, end to end: who sends what to whom](reports/figures/diagrams/one_result.png)
 
-    P->>P: derivation DNN (exact · assumed · calibrated) + check script
-    P->>J: DERIVATION DNN
-    J-->>P: SOUND + frozen prediction may stand
-    P->>X: derivation + its assumptions + what was already seen
-    X-->>P: rivals A–S, runs R1–R4, prediction per rival
-    P->>M: commit RNN.md reservation (frozen)
-    P->>J: GATE RNN.md
-    J-->>P: FROZEN WITH LIMITS + may / may-not-claim lists
-    P->>W: launch at the frozen SHA (branch research/turbmom-rNN)
-    W->>W: build option (default path bit-identical) + test
-    W->>W: solve at two grids (agree within 2%)
-    W-->>P: verdict + logs pushed to own branch
-    P->>J: AUDIT result
-    J-->>P: upheld / withdrawn claims
-    P->>V: replay every log in a fresh worktree
-    V-->>P: OK
-    P->>M: merge + verification PASS + calibrate discriminator
-    Note over P,M: failed prediction → name the broken assumption → ledger → new derivation
-```
+<sub>Diagram source: [one_result.mmd](reports/figures/diagrams/one_result.mmd)</sub>
 
 ### Rules that hold every session
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontSize':'15px','cScale0':'#4F46E5','cScaleLabel0':'#ffffff','cScale1':'#EEF2FF','cScale2':'#ECFDF5','cScale3':'#FFF7ED','cScale4':'#FEF2F2','cScale5':'#F0F9FF','cScale6':'#F8FAFC','cScaleLabel1':'#1E1B4B','cScaleLabel2':'#022C22','cScaleLabel3':'#431407','cScaleLabel4':'#450A0A','cScaleLabel5':'#082F49'}}}%%
-mindmap
-  root((turbmom<br/>rules))
-    Freeze first
-      rule, constants and pass criterion committed before any held-out solve
-      negative results reported as negative
-    One code path
-      defaults never change
-      new physics behind options
-      wall flows bit-identical
-    Evidence
-      two grids agree within 2%
-      every number has a replayable .log
-      PROVISIONAL until verification PASS
-    Adversaries
-      discriminator designs the decisive runs
-      judge gates and audits
-      baseline rows that k-ω fails must be included
-    Data hygiene
-      copyrighted PDFs never committed
-      downloaded files run isolated
-```
+![The rules every session follows](reports/figures/diagrams/research_map.png)
+
+<sub>Diagram source: [research_map.mmd](reports/figures/diagrams/research_map.mmd)</sub>
 
 ---
 
@@ -205,28 +119,9 @@ mindmap
 I work with Claude. Claude acts as the parent: it writes derivations, freezes predictions and merges results.
 Specialised agents with their own isolated context check that work.
 
-```mermaid
-flowchart LR
-    classDef me fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B,stroke-width:1.5px
-    classDef agent fill:#FFF7ED,stroke:#EA580C,color:#431407,stroke-width:1.5px
-    classDef gate fill:#FEF2F2,stroke:#DC2626,color:#450A0A,stroke-width:1.5px
-    classDef work fill:#ECFDF5,stroke:#059669,color:#022C22,stroke-width:1.5px
+![The research team: me, the Claude parent session, and its agents](reports/figures/diagrams/team.png)
 
-    ME(["🧑‍🔬 Me<br/>direction & decisions"]):::me
-    P["🤖 Claude · parent<br/>derive · freeze · merge"]:::me
-    DI["🧭 Discriminator<br/>rival explanations"]:::agent
-    JU{{"⚖️ Judge<br/>derivation · gate · audit"}}:::gate
-    RS["🔬 Research sessions<br/>one result each"]:::work
-    SC["🔍 Screener<br/>quick evidence check"]:::work
-    VE["🔁 Verifier<br/>independent replay"]:::work
-
-    ME <--> P
-    P --> DI
-    P --> JU
-    P --> RS
-    P --> SC
-    P --> VE
-```
+<sub>Diagram source: [team.mmd](reports/figures/diagrams/team.mmd)</sub>
 
 | Agent | Role | Never does |
 |---|---|---|

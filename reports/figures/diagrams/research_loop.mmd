@@ -1,0 +1,41 @@
+flowchart TB
+    classDef idea fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B,stroke-width:1.5px
+    classDef agent fill:#FFF7ED,stroke:#EA580C,color:#431407,stroke-width:1.5px
+    classDef work fill:#ECFDF5,stroke:#059669,color:#022C22,stroke-width:1.5px
+    classDef gate fill:#FEF2F2,stroke:#DC2626,color:#450A0A,stroke-width:1.5px
+    classDef done fill:#F0F9FF,stroke:#0284C7,color:#082F49,stroke-width:1.5px
+
+    subgraph PAPER["① Paper first"]
+      direction LR
+      P1["📝 Derivation<br/>exact · assumed · calibrated"]:::idea
+      P2["🧮 Check script<br/>algebra + limits"]:::work
+      P3{"⚖️ Judge DERIVATION<br/>sound & blind?"}:::gate
+      P4["🎯 Frozen prediction<br/>number ± uncertainty"]:::idea
+      P1 --> P2 --> P3 --> P4
+      P3 -- "unsound" --> P1
+    end
+
+    subgraph DESIGN["② Design the test that could break it"]
+      direction LR
+      D1["🧭 Discriminator<br/>broken assumptions = rivals"]:::agent
+      D2["🧊 Reservation RNN.md"]:::idea
+      D3{"⚖️ Judge GATE"}:::gate
+      D1 --> D2 --> D3
+      D3 -- "not testable" --> D2
+    end
+
+    subgraph RUN["③ Run, attack, replay"]
+      direction LR
+      E["🔬 Worker session<br/>DNS / experiment comparison"]:::work
+      F{"⚖️ Judge AUDIT"}:::gate
+      G["🔁 Fresh replay"]:::work
+      H(["✅ survived · main"]):::done
+      X["🔎 Which assumption broke?<br/>assumption ledger"]:::agent
+      E --> F -- "upheld" --> G --> H
+      F -- "prediction failed" --> X
+    end
+
+    PAPER ==> DESIGN ==> RUN
+    style PAPER fill:#FAFAFB,stroke:#CBD5E1
+    style DESIGN fill:#FAFAFB,stroke:#CBD5E1
+    style RUN fill:#FAFAFB,stroke:#CBD5E1

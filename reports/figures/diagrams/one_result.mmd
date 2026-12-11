@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    participant P as 🧑‍✈️ Parent session
+    participant X as 🧭 Discriminator
+    participant J as ⚖️ Judge
+    participant W as 🔬 Worker session
+    participant V as 🔁 Verifier
+    participant M as 🌳 main
+
+    P->>P: derivation DNN (exact · assumed · calibrated) + check script
+    P->>J: DERIVATION DNN
+    J-->>P: SOUND + frozen prediction may stand
+    P->>X: derivation + its assumptions + what was already seen
+    X-->>P: rivals A–S, runs R1–R4, prediction per rival
+    P->>M: commit RNN.md reservation (frozen)
+    P->>J: GATE RNN.md
+    J-->>P: FROZEN WITH LIMITS + may / may-not-claim lists
+    P->>W: launch at the frozen SHA (branch research/turbmom-rNN)
+    W->>W: build option (default path bit-identical) + test
+    W->>W: solve at two grids (agree within 2%)
+    W-->>P: verdict + logs pushed to own branch
+    P->>J: AUDIT result
+    J-->>P: upheld / withdrawn claims
+    P->>V: replay every log in a fresh worktree
+    V-->>P: OK
+    P->>M: merge + verification PASS + calibrate discriminator
+    Note over P,M: failed prediction → name the broken assumption → ledger → new derivation

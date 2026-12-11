@@ -1,0 +1,20 @@
+flowchart LR
+    classDef me fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B,stroke-width:1.5px
+    classDef agent fill:#FFF7ED,stroke:#EA580C,color:#431407,stroke-width:1.5px
+    classDef gate fill:#FEF2F2,stroke:#DC2626,color:#450A0A,stroke-width:1.5px
+    classDef work fill:#ECFDF5,stroke:#059669,color:#022C22,stroke-width:1.5px
+
+    ME(["🧑‍🔬 Me<br/>direction & decisions"]):::me
+    P["🤖 Claude · parent<br/>derive · freeze · merge"]:::me
+    DI["🧭 Discriminator<br/>rival explanations"]:::agent
+    JU{{"⚖️ Judge<br/>derivation · gate · audit"}}:::gate
+    RS["🔬 Research sessions<br/>one result each"]:::work
+    SC["🔍 Screener<br/>quick evidence check"]:::work
+    VE["🔁 Verifier<br/>independent replay"]:::work
+
+    ME <--> P
+    P --> DI
+    P --> JU
+    P --> RS
+    P --> SC
+    P --> VE
