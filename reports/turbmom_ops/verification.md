@@ -57,6 +57,7 @@ caught even for older results.
 | 99 | turbmom_r99_couette_decomposition, turbmom_r98_couette_oracle; tests/test_r99_nut_scale.py, test_r98_oracle.py, test_agent_setup.py 7 passed | PASS | 2026-12-11 | parent | fresh worktree at 49226b5, pinned env (numpy 2.5.5); both logs OK. Child reported pytest 142 passed, 1 skipped. Judge audit: UPHELD WITH LIMITS (judge/R99_audit.md): partly seen; no additivity shown (one order only); R3 estimate misses. |
 | 100 | turbmom_r100_couette_tabulated; post-audit turbmom_r100_eps_convention; pytest 144 passed, 1 skipped | PASS | 2026-12-11 | parent | fresh worktree at 6304d22, pinned env (numpy 2.5.5); log OK; eps-convention log OK at a337f47. Judge audit: UPHELD WITH LIMITS (judge/R100_audit.md): NOT CONFIRMED in all three eps conventions, by 0.03 point at the raw one; source vs Re not separated. |
 | 101 | turbmom_r101_couette_lm501; HUNT #1 follow-up 2 turbmom_hunt1_couette_lm501 | PASS | 2026-12-11 | parent | fresh worktree at 330c65b, pinned env (numpy 2.5.5); both logs OK. Judge audit: UPHELD WITH LIMITS (judge/R101_audit.md): box spread > sampling spread; tests eps only to the 1/4 power (follow-up 2 then tested the transport directly). |
+| infra (scorecard K) | turbmom_scorecard_k; tests/test_scorecard.py 20 passed | PASS | 2026-12-11 | parent | fresh worktree at 0ab9d2d, pinned env (numpy 2.5.5); log OK (about 60 min on 1 job). Principle and k-w 2006 bit-identical to scorecard_unified on 74 rows. |
 
 ## Independent derivation replay (Codex, 2026-12-10)
 

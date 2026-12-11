@@ -28,8 +28,9 @@ experiments under one set of written rules.
   Separated flows: stall, bluff bodies         ░░░░░░░░░░░░░░░░░░░░   0%  no benchmark yet
   Blind held-out checks (never tuned on)       ██░░░░░░░░░░░░░░░░░░  12%  1/8 checks
 
-  Default rule (Stress-length principle)       ██████░░░░░░░░░░░░░░  31%
+  Default rule (Stress-length principle)       ██████░░░░░░░░░░░░░░  28%
   Reference: k-ω (2006)                        █████░░░░░░░░░░░░░░░  23%
+  Reference: Spalart–Allmaras                  █████░░░░░░░░░░░░░░░  26%
 ```
 
 Caveat: Result 61's scorecard log has no per-row grid check, so values whose two grids differ by more than 2% cannot be excluded for it as they are for the models in [scorecard_k](reports/turbmom_results/scorecard_k.md). Its number may be optimistic.
