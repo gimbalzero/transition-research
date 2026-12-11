@@ -21,11 +21,11 @@ Files
 - `cf_incomp_results_sa.dat`: C_f at x = 0.97 vs grid from incompressible codes (FUN3D incompressible,
   SC/TETRA), SA. FUN3D incompressible: 545x385 2.729090e-3, 273x193 2.728461e-3, 137x97 2.726642e-3,
   69x49 2.720381e-3. No incompressible drag is given on the page.
-- `grid_137x97_{x,y}.txt`, `grid_69x49_{x,y}.txt`: the 1-D coordinate lines of the TMR grids
-  `flatplate_clust2_2levelsdown_137x97.p2dfmt` and `flatplate_clust2_3levelsdown_69x49.p2dfmt`
-  (tensor-product grids; extracted with `python -I extract_grid.py <file> <prefix>`, which checks the
-  tensor-product property). The 273x193 file is only on GitHub as a gzip and was not fetched; the
-  validation script uses the 137x97 grid bisected in both directions instead (not identical to TMR's
-  273x193, which has the same points at every other index but its own intermediate points).
+- `grid_273x193_{x,y}.txt`, `grid_137x97_{x,y}.txt`, `grid_69x49_{x,y}.txt`: the 1-D coordinate lines of
+  the TMR grids `flatplate_clust2_1leveldown_273x193.p2dfmt` (from the TMR grid archive
+  https://www.nasa.gov/wp-content/uploads/2026/02/flatplategrids-grids.zip),
+  `flatplate_clust2_2levelsdown_137x97.p2dfmt` and `flatplate_clust2_3levelsdown_69x49.p2dfmt` (mirror).
+  Tensor-product grids; extracted with `python -I extract_grid.py <file> <prefix>`, which checks the
+  tensor-product property. The grids are nested (every other point of the next finer grid).
 
 Conversions: none (values copied verbatim).

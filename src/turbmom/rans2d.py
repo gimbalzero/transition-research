@@ -149,9 +149,14 @@ def _tvd(pU, pC, pD, xU, xC, xD, xf):
 class Solver:
     def __init__(self, xf, yf, nu, W=None, E=None, S=None, N=None, periodic_x=False,
                  fx=0.0, fy=0.0, p_out=0.0, closure=None, second_order=True,
-                 turb_second_order=False):
+                 turb_second_order=False, solid=None, nut_relax=1.0):
         self.xf, self.yf = np.asarray(xf, float), np.asarray(yf, float)
         nx, ny = len(xf) - 1, len(yf) - 1
+        self.solid = np.zeros((nx, ny), bool) if solid is None else np.asarray(solid, bool)
+        self.fluid_ext = np.zeros((nx + 2, ny + 2), bool)
+        self.fluid_ext[1:-1, 1:-1] = ~self.solid
+        self.solid_ext = np.zeros((nx + 2, ny + 2), bool)
+        self.solid_ext[1:-1, 1:-1] = self.solid
         self.nx, self.ny, self.nu = nx, ny, float(nu)
         self.fx, self.fy, self.p_out = fx, fy, p_out
         self.periodic_x = periodic_x
@@ -178,6 +183,7 @@ class Solver:
         self.p = np.zeros(self.mp.n)
         self.st = self.closure.init(self)
         self.nut = np.zeros((nx, ny))
+        self.nut_relax = nut_relax    # under-relaxation of the eddy viscosity passed to momentum
         self.history = []
 
     # ---------------- boundary types on the ghost ring ----------------
@@ -199,13 +205,22 @@ class Solver:
         nx, ny, per = self.nx, self.ny, self.periodic_x
         # ---- u: faces a = -1..nx+1 (stored at a+1), rows b = 0..ny+1
         mu = NodeMap((nx + 3, ny + 2))
+        F = self.fluid_ext
         for b in range(1, ny + 1):
             for a in range(1, nx):
-                mu.kind[a + 1, b] = UNK
+                if F[a, b] and F[a + 1, b]:
+                    mu.kind[a + 1, b] = UNK
+                elif F[a, b] or F[a + 1, b]:
+                    mu.kind[a + 1, b] = FIX                  # fluid-solid face: no-slip, c0 = 0
             for a, side in ((0, "W"), (nx, "E")):
                 if per:
-                    if a == nx:
+                    if a == nx and F[nx, b] and F[1, b]:
                         mu.kind[a + 1, b] = UNK
+                    elif a == nx and (F[nx, b] or F[1, b]):
+                        mu.kind[a + 1, b] = FIX
+                    continue
+                if not F[1 if a == 0 else nx, b]:
+                    mu.kind[a + 1, b] = FIX
                     continue
                 kd, un, ut = self._side_face(side, b - 1)
                 if kd == OUTLET:
@@ -236,13 +251,30 @@ class Solver:
                     mu.kind[ai, b], mu.c0[ai, b] = FIX, np.mean(uts)
                 else:
                     mu.set_rel(ai, b, (ai, inner), 0.0, 1.0)
+        # u inside solid blocks: mirror of the fluid node across the horizontal wall
+        yw = self.yf
+        for ai, b in zip(*np.nonzero(mu.kind[:, 1:-1] == NONE)):
+            b = b + 1
+            for nb_, wall_y in ((b + 1, yw[b - 1 + 1] if b + 1 <= ny else None), (b - 1, yw[b - 1] if b - 1 >= 1 else None)):
+                if wall_y is not None and mu.kind[ai, nb_] == UNK:
+                    c1 = -abs(self.yce[b] - wall_y) / abs(self.yce[nb_] - wall_y)
+                    mu.set_rel(ai, b, (ai, nb_), 0.0, c1)
+                    break
+            else:
+                mu.kind[ai, b] = FIX
         self.mu = mu
         # ---- v: columns a = 0..nx+1, faces b = -1..ny+1 (stored at b+1)
         mv = NodeMap((nx + 2, ny + 3))
         for a in range(1, nx + 1):
             for b in range(1, ny):
-                mv.kind[a, b + 1] = UNK
+                if F[a, b] and F[a, b + 1]:
+                    mv.kind[a, b + 1] = UNK
+                elif F[a, b] or F[a, b + 1]:
+                    mv.kind[a, b + 1] = FIX
             for b, side in ((0, "S"), (ny, "N")):
+                if not F[a, 1 if b == 0 else ny]:
+                    mv.kind[a, b + 1] = FIX
+                    continue
                 kd, un, ut = self._side_face(side, a - 1)
                 if kd == OUTLET:
                     mv.kind[a, b + 1] = UNK
@@ -269,10 +301,20 @@ class Solver:
                     mv.kind[a, bi], mv.c0[a, bi] = FIX, np.mean([u for k, u in zip(kinds, uts) if k == INLET])
                 else:
                     mv.set_rel(a, bi, (inner, bi), 0.0, 1.0)
+        xw = self.xf
+        for a, bi in zip(*np.nonzero(mv.kind[1:-1, :] == NONE)):
+            a = a + 1
+            for nb_, wall_x in ((a + 1, xw[a] if a + 1 <= nx else None), (a - 1, xw[a - 1] if a - 1 >= 1 else None)):
+                if wall_x is not None and mv.kind[nb_, bi] == UNK:
+                    c1 = -abs(self.xce[a] - wall_x) / abs(self.xce[nb_] - wall_x)
+                    mv.set_rel(a, bi, (nb_, bi), 0.0, c1)
+                    break
+            else:
+                mv.kind[a, bi] = FIX
         self.mv = mv
         # ---- p (cells)
         mp = NodeMap((nx + 2, ny + 2))
-        mp.kind[1:-1, 1:-1] = UNK
+        mp.kind[1:-1, 1:-1] = np.where(self.solid, NONE, UNK)
         mp.number()
         T = self.T
         for a in range(nx + 2):
@@ -336,6 +378,11 @@ class Solver:
                     segs.append((xf[k], yf[0], xf[k + 1], yf[0]))
                 else:
                     segs.append((xf[k], yf[-1], xf[k + 1], yf[-1]))
+        S_ = self.solid
+        for i, j in zip(*np.nonzero(S_[:-1, :] != S_[1:, :])):          # vertical interfaces x = xf[i+1]
+            segs.append((xf[i + 1], yf[j], xf[i + 1], yf[j + 1]))
+        for i, j in zip(*np.nonzero(S_[:, :-1] != S_[:, 1:])):          # horizontal interfaces y = yf[j+1]
+            segs.append((xf[i], yf[j + 1], xf[i + 1], yf[j + 1]))
         X, Y = np.meshgrid(self.xce[1:-1], self.yce[1:-1], indexing="ij")
         d = np.full(X.shape, np.inf)
         for x0, y0, x1, y1 in segs:
@@ -343,6 +390,7 @@ class Solver:
             L2 = tx * tx + ty * ty
             t = np.clip(((X - x0) * tx + (Y - y0) * ty) / L2, 0.0, 1.0)
             d = np.minimum(d, np.hypot(X - x0 - t * tx, Y - y0 - t * ty))
+        d[self.solid] = 1.0                # placeholder inside blocks (never used)
         return d
 
     # ---------------- fields on the extended grids ----------------
@@ -636,11 +684,14 @@ class Solver:
         return corr
 
     # ---------------- generic scalar transport (for closures) ----------------
-    def scalar_step(self, phi, m, gam, Su, Sp, dt_inv, fixed=None, second_order=None):
+    def scalar_step(self, phi, m, gam, Su, Sp, dt_inv, fixed=None, second_order=None, wall="zero",
+                    solid_value=0.0):
         """One implicit step of  d(phi)/dtau + div(F phi) - div(gam grad phi) = Su - Sp*phi
         (per unit volume; Sp >= 0). gam: interior diffusivity (nx, ny), faces by arithmetic
         mean with the ghost values from map m (ghost diffusivity copied from the interior).
-        fixed: (mask, values) cells held at a value. Returns the new interior field."""
+        fixed: (mask, values) cells held at a value. Solid cells are held at solid_value, and a solid
+        neighbour acts as a wall ('zero': Dirichlet 0 at the face, 'neumann': zero flux). Returns
+        the new interior field."""
         nx, ny = self.nx, self.ny
         Fx, Fy = self.face_fluxes()
         vol = self.dx[:, None] * self.dy[None, :]
@@ -669,8 +720,21 @@ class Solver:
         for coef, di, dj in ((aE, 1, 0), (aW, -1, 0), (aN, 0, 1), (aS, 0, -1)):
             Ii, Jj = (I + di).ravel(), (J + dj).ravel()
             c = coef.ravel()
-            k = m.kind[Ii, Jj]
+            k = m.kind[Ii, Jj].copy()
             r = idx.ravel()
+            sw = self.solid_ext[Ii, Jj]
+            if np.any(sw):
+                # solid neighbour: ghost = c1 * phi_P with the wall between the two centres
+                Ip, Jp = I.ravel()[sw], J.ravel()[sw]
+                if di:
+                    xw = np.where(di > 0, self.xf[Ip], self.xf[Ip - 1])
+                    rat = np.abs(self.xce[Ii[sw]] - xw) / np.abs(self.xce[Ip] - xw)
+                else:
+                    yw_ = self.yf[Jp] if dj > 0 else self.yf[Jp - 1]
+                    rat = np.abs(self.yce[Jj[sw]] - yw_) / np.abs(self.yce[Jp] - yw_)
+                c1s = -rat if wall == "zero" else np.ones_like(rat)
+                A_rows.append(r[sw]); A_cols.append(r[sw]); A_vals.append(-c[sw] * c1s)
+                k[sw] = NONE
             su = k == UNK
             A_rows.append(r[su]); A_cols.append(m.idx[Ii[su], Jj[su]]); A_vals.append(-c[su])
             sr = k == REL
@@ -678,8 +742,12 @@ class Solver:
             sel = (k == REL) | (k == FIX)
             rhs[r[sel]] += c[sel] * m.c0[Ii[sel], Jj[sel]]
         A = sp.csr_matrix((np.concatenate(A_vals), (np.concatenate(A_rows), np.concatenate(A_cols))), shape=(n, n))
-        if fixed is not None:
-            mask, val = fixed
+        if fixed is not None or np.any(self.solid):
+            if fixed is None:
+                mask, val = self.solid, np.full((nx, ny), solid_value)
+            else:
+                mask = fixed[0] | self.solid
+                val = np.where(self.solid, solid_value, fixed[1])
             fi = idx[mask]
             D = np.ones(n); D[fi] = 0.0
             A = sp.diags(D) @ A + sp.csr_matrix((np.ones(len(fi)), (fi, fi)), shape=(n, n))
@@ -727,7 +795,9 @@ class Solver:
         g = self.grads()
         dturb = self.closure.step(self, self.st, g) if self.closure.names else 0.0
         g = self.grads()
-        self.nut = self.closure.nut(self, self.st, g)
+        new = self.closure.nut(self, self.st, g)
+        new[self.solid] = 0.0
+        self.nut = self.nut + self.nut_relax * (new - self.nut)
         return max(du, dv), dturb
 
     def get_state(self):
@@ -740,6 +810,7 @@ class Solver:
         for i, k in enumerate(self.closure.names):
             self.st[k] = np.maximum(X[n3 + i * m:n3 + (i + 1) * m].reshape(self.nx, self.ny), 1e-20 if k == "k" else (1e-12 if k == "w" else 0.0))
         self.nut = self.closure.nut(self, self.st, self.grads())
+        self.nut[self.solid] = 0.0
 
     def solve(self, iters=500, tol=1e-9, cfl=np.inf, relax=1.0, verbose=False, monitor=None,
               min_iters=3, anderson=0, anderson_start=0, newton=False):
@@ -894,7 +965,10 @@ class KOmega2006:
         if not sol.periodic_x:
             mask[0, :] |= sol.sides["W"].kind == WALL
             mask[-1, :] |= sol.sides["E"].kind == WALL
-        self.mask = mask
+        Sd = sol.solid
+        mask[:-1, :] |= Sd[1:, :]; mask[1:, :] |= Sd[:-1, :]
+        mask[:, :-1] |= Sd[:, 1:]; mask[:, 1:] |= Sd[:, :-1]
+        self.mask = mask & ~Sd
         self.wwall = 6.0 * sol.nu / (self.c["b"] * np.maximum(sol.wall_dist, 1e-30) ** 2)
 
     def nut(self, sol, st, g):
@@ -921,7 +995,7 @@ class KOmega2006:
         cd = c["sd"] / w * np.maximum(gkx * gwx + gky * gwy, 0.0)
         Pw = c["a"] * w / np.maximum(k, 1e-30) * Pk
         wn = sol.scalar_step(w, mw, sol.nu + c["s"] * kn / w, Pw + cd, c["b"] * w, rate / self.cfl,
-                             fixed=(self.mask, self.wwall))
+                             fixed=(self.mask, self.wwall), wall="neumann", solid_value=1.0)
         wn = np.maximum(wn, 1e-12)
         ch = max(float(np.max(np.abs(kn - k)) / np.max(kn)), float(np.max(np.abs(wn - w) / wn)))
         st["k"], st["w"] = kn, wn

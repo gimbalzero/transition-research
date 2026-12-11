@@ -2,8 +2,8 @@
 
 Solver-vs-solver check of src/turbmom/rans2d.py against the TMR reference solutions
 (data/tmr_flatplate/README.md): skin friction at x = 0.97 and plate drag
-C_D = (1/2) int_0^2 C_f dx (reference length 2). Grids: the TMR 69x49 and 137x97 grids
-(exact coordinates) and the 137x97 grid bisected in both directions (273x193-equivalent).
+C_D = (1/2) int_0^2 C_f dx (reference length 2). Grids: the TMR 69x49, 137x97 and 273x193 grids
+(exact coordinates).
 Incompressible, Re = 5e6 per unit length, velocity inlet u = 1 with nu~ = 3 nu, pressure
 outlet at x = 2 and at y = 1, symmetry on y = 0 for x < 0, no-slip plate for 0 < x < 2.
 
@@ -24,12 +24,8 @@ X97 = 0.970084071
 
 
 def grid(level):
-    if level in ("69", "137"):
-        n = {"69": "69x49", "137": "137x97"}[level]
-        return (np.loadtxt(os.path.join(DATA, f"grid_{n}_x.txt")), np.loadtxt(os.path.join(DATA, f"grid_{n}_y.txt")))
-    x, y = grid("137")
-    bis = lambda a: np.sort(np.concatenate([a, 0.5 * (a[1:] + a[:-1])]))
-    return bis(x), bis(y)
+    n = {"69": "69x49", "137": "137x97", "273": "273x193"}[level]
+    return (np.loadtxt(os.path.join(DATA, f"grid_{n}_x.txt")), np.loadtxt(os.path.join(DATA, f"grid_{n}_y.txt")))
 
 
 def run(level):

@@ -78,14 +78,18 @@ def main():
         print(f"   ny {ny:3d}: u error {err:.3e}, dp/dx error {edp:+.3e}")
     print("2. laminar backward-facing step, Re = 800 (U_mean H / nu), lengths in H (= 2 step heights)")
     print("   reference Gartling (1990): see data/gartling_bfs/README.md")
-    rows = [bfs(150, 40, 0.02), bfs(300, 80, 0.01)]
+    rows = [bfs(150, 40, 0.02), bfs(300, 80, 0.01), bfs(450, 120, 0.02 / 3)]
     print(f"   {'grid':>8} {'iters':>5} {'x_r lower':>9} {'x_s upper':>9} {'x_r upper':>9} {'final dvel':>10}")
     for r in rows:
         print(f"   {r['n']:>8} {r['it']:5d} {r['xr']:9.3f} {r['xs_up']:9.3f} {r['xr_up']:9.3f} {r['res']:10.1e}")
-    a, b = rows
-    print(f"   grid change: x_r lower {b['xr'] / a['xr'] - 1:+.4f}, x_s upper {b['xs_up'] / a['xs_up'] - 1:+.4f},"
+    a, b = rows[-2:]
+    print(f"   grid change (two finest): x_r lower {b['xr'] / a['xr'] - 1:+.4f}, x_s upper {b['xs_up'] / a['xs_up'] - 1:+.4f},"
           f" x_r upper {b['xr_up'] / a['xr_up'] - 1:+.4f}")
-    print(f"   lower reattachment in step heights (fine grid): x_r/h = {2 * b['xr']:.2f}")
+    print(f"   lower reattachment in step heights (finest grid): x_r/h = {2 * b['xr']:.2f};"
+          f" upper bubble length {b['xr_up'] - b['xs_up']:.3f} H = {2 * (b['xr_up'] - b['xs_up']):.2f} h")
+    x = [r["xr"] for r in rows]
+    p = np.log((x[1] - x[0]) / (x[2] - x[1])) / np.log(1.5) if (x[2] - x[1]) * (x[1] - x[0]) > 0 else float("nan")
+    print(f"   x_r lower: observed order (approx., grid ratios 2 and 1.5) {p:.2f}")
 
 
 if __name__ == "__main__":
