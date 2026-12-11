@@ -1,0 +1,28 @@
+Wygnanski et al. plane wake, half-deficit width
+  unforced: n=10, S 0.0718 to 0.1026
+  forced: n=3, S 0.1029 to 0.1447
+Weygandt and Mehta far-wake station pairs: 0.0792, 0.0852, 0.0853
+Moser et al. temporal plane wake beta/2: 0.060, 0.105, 0.290
+Johansson et al. high-local-Re round wake, converted from a and b
+  disk: S 0.6786; momentum check a^2 b 1.0007
+  Gourlay temporal DNS: S 0.2674; momentum check a^2 b 1.0161
+Bell and Mehta archive, native thickness slopes from dashed fits
+  untripped: 0.02316
+  tripped: 0.01852
+Erf profile: D_10-90/delta 1.81239; delta_omega/delta 1.77245
+Mehta archive, native thickness slopes and erf-profile 10-90 estimates
+  U2/U1=0.5: ddelta/dx 0.03182; S_10-90 0.0865
+  U2/U1=0.6: ddelta/dx 0.02347; S_10-90 0.0851
+  U2/U1=0.7: ddelta/dx 0.01683; S_10-90 0.0864
+  U2/U1=0.8: ddelta/dx 0.01236; S_10-90 0.1008
+  U2/U1=0.9: ddelta/dx 0.00732; S_10-90 0.1260
+Oster and Wygnanski unforced spatial mixing layer, U2/U1=0.6
+  From x=300.5: dtheta/dx 0.00789; r_m with U_c/dU=2: 0.01579
+  From x=896.1: dtheta/dx 0.00843; r_m with U_c/dU=2: 0.01685
+Rogers and Moser archive, shared comparison windows (slopes, not original fit windows)
+  unforced, t=110 to 145: r_m 0.0139; r_omega 0.0823
+  unforced, t=120 to 145: r_m 0.0138; r_omega 0.1006
+  weak forcing, t=110 to 145: r_m 0.0133; r_omega 0.0342
+  weak forcing, t=120 to 145: r_m 0.0137; r_omega 0.0307
+  strong forcing, t=110 to 145: r_m 0.0191; r_omega 0.0930
+  strong forcing, t=120 to 145: r_m 0.0183; r_omega 0.0920
