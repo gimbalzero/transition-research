@@ -61,3 +61,12 @@ already read the archived upstream and near-floor velocity summary.
 Run the [audit script](../../validation/turbmom_d42_recovery_audit.py)
 to reproduce the [log](../../validation/turbmom_d42_recovery_audit.log)
 with signed stresses, slopes, and the outcomes for both windows.
+
+## Verification
+
+The full merged D42 check and the new audit both replayed with the pinned
+packages. Regenerating the two LDV tables and the reattachment table from
+the raw archive produced byte-identical copies. The local repository
+checks passed, and pytest reported **218 passed, 1 skipped**. GitHub
+Actions rejected job startup because of the repository's billing limit.
+[Actions run](https://github.com/gimbalzero/transition-research/actions/runs/48790272138)
