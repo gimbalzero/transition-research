@@ -1900,3 +1900,32 @@ centre, using the distance to the nearer wall.
 - PASS (A9 holds where tested): r ≥ 0.95 at all three stations.
 - FAIL (A9 broken in Couette): r < 0.95 at any station.
 - In addition, R_2h is ruled out if r > 0.90 at all three stations.
+
+**Result A: PASS (A9 holds where tested).** Script: `validation/turbmom_d37_couette_ho2000.py` + `.log`.
+
+| y/h | r = Λ_a/(2.86y), both halves | rival R_2h |
+|---|---|---|
+| 0.4 | 1.013 / 1.014 | 0.860 |
+| 0.5 | 1.049 / 1.050 | 0.803 |
+| 0.6 | 1.083 / 1.084 | 0.747 |
+
+- There is no finite L_c of the 2b formula at any of the three stations.
+- R_2h is ruled out (r > 0.90 everywhere). This also rules out D37's own H3 alternative (symmetric hierarchies with
+  λ_top = 2h).
+- Thinning changes r by less than 0.0001.
+
+Disclosed reduction details not fixed in advance:
+1. **Wall units differ between the files.** The mean file's centre y⁺ is 1975.3; the budget file's is 2013.2.
+   Primary: ε converted to mean-file units by (2013.2/1975.3)⁴ = 1.079, with the same ν and h. Variant with ε
+   unconverted: r = 1.033, 1.069, 1.105, also PASS. This 1.9% is a unit-convention spread.
+2. **Mean-file coverage.** The mean file covers only 0 ≤ y/h ≤ 1. Each half of the full-gap budget is paired with
+   that profile, and the two halves agree to 0.1%. The first draft of the script folded the mean profile onto the
+   upper half, clamped its interpolation and gave a spurious upper-half r ≈ 2. That draft was corrected before this
+   record and was never logged.
+
+Comparison with the Pirozzoli Couette (reconstructed ε, D36): this run, with measured ε, gives a smaller excess over
+2.86y, +1 to +8% at y/h 0.4–0.6 against D36's 15–27% "beyond y/h 0.4" at Re_τ 509/989. Both runs agree on no finite
+cap. The size of the excess may depend on the source or the Reynolds number, and it is not attributed here.
+
+Scope: this supports A9's Couette consequence (no finite L_c of this formula) at a third Reynolds number, now with
+tabulated dissipation. It says nothing about the CP3 prediction or the pipe, boundary-layer and APG rows.

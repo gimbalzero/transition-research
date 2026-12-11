@@ -1,0 +1,19 @@
+Hoyas & Oberlack Couette; D35 reduction F = 2, C = 0.1374, C_D = 0.8371
+wall units differ: centre y+ budget file 2013.2, mean file 1975.3; eps converted by (ratio)^4 = 1.0789 (primary); unconverted variant shown below
+y+ at y/h 0.4, 0.5, 0.6 (mean-file wall units): lower 790.1 987.7 1185.2, upper 790.1 987.7 1185.2
+eps from tabulated budgets (sign check: eps > 0 at all stations: True)
+ y/h   r_lower  r_upper  r_mean | thinned r_mean  change
+ 0.4    1.013    1.014    1.014 |    1.014        +0.0000
+ 0.5    1.049    1.050    1.049 |    1.049        -0.0000
+ 0.6    1.083    1.084    1.084 |    1.084        -0.0000
+ y/h 0.4: implied L_c,a = none (r >= 1)
+ y/h 0.5: implied L_c,a = none (r >= 1)
+ y/h 0.6: implied L_c,a = none (r >= 1)
+rival R_2h (L_c = 1.93 h): r = 0.860 0.803 0.747
+unit-convention sensitivity (eps unconverted): r_mean = 1.033 1.069 1.105 (change +0.0192)
+
+thinning: max change 0.0000 -> evaluable
+A9 with the unconverted variant: PASS
+A9 (r >= 0.95 at all three stations, mean of both halves): PASS
+A9 per half: lower PASS, upper PASS
+R_2h ruled out (r > 0.90 at all three): YES
