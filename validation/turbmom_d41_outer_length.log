@@ -1,0 +1,209 @@
+Part 1. Exact identities (sympy)
+  E2: int nu_t S dy - int (-uv) dy = 0 ; denominator int_a^b S dy = U(b) - U(a): 0
+  E3: sqrt(tau)/S - a1^(3/2) L_eps eps/P = 0 ; tau/S - a1^2 (k^2/eps)(eps/P) = 0
+  E5: tau = c y, S = s y:  lim nu_t = c/s ; lim l = oo
+
+Part 2. ZPG DNS (Schlatter & Orlu 2010): outer quantities against Re (fixed profiles)
+  Re_theta Re_tau | eta .3: l/d99  N=nu_t/(u_m d99)  alpha=nu_t/(U_e d*) | eta .5: same | eta .7: same | eta .85: N
+      677    252 | 0.0886 0.0787 0.0215 | 0.0969 0.0738 0.0201 | 0.0952 0.0542 0.0148 | 0.0391
+     1007    360 | 0.0869 0.0786 0.0203 | 0.0940 0.0742 0.0192 | 0.0907 0.0549 0.0142 | 0.0391
+     1421    493 | 0.0835 0.0759 0.0190 | 0.0914 0.0730 0.0183 | 0.0885 0.0547 0.0137 | 0.0386
+     2001    671 | 0.0796 0.0728 0.0177 | 0.0874 0.0698 0.0169 | 0.0872 0.0546 0.0132 | 0.0384
+     2537    831 | 0.0777 0.0710 0.0168 | 0.0871 0.0702 0.0166 | 0.0837 0.0526 0.0125 | 0.0369
+     3032    975 | 0.0762 0.0697 0.0162 | 0.0849 0.0684 0.0160 | 0.0845 0.0535 0.0125 | 0.0369
+     3274   1043 | 0.0758 0.0694 0.0160 | 0.0852 0.0688 0.0159 | 0.0836 0.0531 0.0123 | 0.0375
+     3626   1146 | 0.0750 0.0689 0.0158 | 0.0833 0.0673 0.0155 | 0.0828 0.0528 0.0121 | 0.0379
+     3969   1245 | 0.0753 0.0693 0.0158 | 0.0828 0.0671 0.0153 | 0.0828 0.0528 0.0120 | 0.0384
+     4061   1270 | 0.0754 0.0694 0.0158 | 0.0835 0.0679 0.0154 | 0.0830 0.0530 0.0120 | 0.0386
+  eta 0.3: l/d99 (A28; as nu_t, squared)  change Re_tau 360 -> 1270 (nu_t units): -0.247
+  eta 0.3: N (A26)                        change Re_tau 360 -> 1270 (nu_t units): -0.117
+  eta 0.3: alpha (A27)                    change Re_tau 360 -> 1270 (nu_t units): -0.222
+  eta 0.5: l/d99 (A28; as nu_t, squared)  change Re_tau 360 -> 1270 (nu_t units): -0.211
+  eta 0.5: N (A26)                        change Re_tau 360 -> 1270 (nu_t units): -0.085
+  eta 0.5: alpha (A27)                    change Re_tau 360 -> 1270 (nu_t units): -0.195
+  eta 0.7: l/d99 (A28; as nu_t, squared)  change Re_tau 360 -> 1270 (nu_t units): -0.164
+  eta 0.7: N (A26)                        change Re_tau 360 -> 1270 (nu_t units): -0.036
+  eta 0.7: alpha (A27)                    change Re_tau 360 -> 1270 (nu_t units): -0.151
+  constants fixed on Re_theta 2001: eta 0.3: l/d99 0.0796 N 0.0728 alpha 0.0177; eta 0.5: l/d99 0.0874 N 0.0698 alpha 0.0169; eta 0.7: l/d99 0.0872 N 0.0546 alpha 0.0132
+  R61 outer length on the same profile (c = 1.118): l_R61/l_DNS eta 0.3: 1.105 eta 0.5: 1.267 eta 0.7: 1.204; as nu_t (l^2 S): 1.222 1.606 1.449
+
+Part 3. Model nu_t / data nu_t on fixed profiles (constant fixed on ZPG Re_theta 2001; R61 with its station c_eff from D40)
+  'raw' = with the Re_theta 2001 constant; 'norm' = divided by the same model's ZPG ratio at matched Re_tau (removes the ZPG Re drift, as D40's A25)
+  ZPG profiles (raw):
+   Re_theta   677: A26 0.925 A27 0.822 A28 0.807 R61 0.891 | A26 0.946 A27 0.842 A28 0.814 R61 1.290 | A26 1.007 A27 0.896 A28 0.838 R61 1.212
+   Re_theta  1007: A26 0.926 A27 0.869 A28 0.840 R61 0.998 | A26 0.941 A27 0.883 A28 0.865 R61 1.388 | A26 0.993 A27 0.932 A28 0.923 R61 1.338
+   Re_theta  1421: A26 0.959 A27 0.928 A28 0.910 R61 1.106 | A26 0.956 A27 0.926 A28 0.915 R61 1.470 | A26 0.997 A27 0.965 A28 0.970 R61 1.405
+   Re_theta  2001: A26 1.000 A27 1.000 A28 1.000 R61 1.222 | A26 1.000 A27 1.000 A28 1.000 R61 1.606 | A26 1.000 A27 1.000 A28 1.000 R61 1.449
+   Re_theta  2537: A26 1.025 A27 1.049 A28 1.049 R61 1.283 | A26 0.995 A27 1.018 A28 1.008 R61 1.619 | A26 1.037 A27 1.062 A28 1.085 R61 1.572
+   Re_theta  3032: A26 1.045 A27 1.087 A28 1.091 R61 1.334 | A26 1.020 A27 1.062 A28 1.061 R61 1.704 | A26 1.020 A27 1.062 A28 1.065 R61 1.542
+   Re_theta  3274: A26 1.048 A27 1.100 A28 1.105 R61 1.350 | A26 1.014 A27 1.064 A28 1.054 R61 1.693 | A26 1.028 A27 1.079 A28 1.088 R61 1.576
+   Re_theta  3626: A26 1.057 A27 1.117 A28 1.127 R61 1.378 | A26 1.037 A27 1.096 A28 1.102 R61 1.771 | A26 1.033 A27 1.092 A28 1.110 R61 1.608
+   Re_theta  3969: A26 1.050 A27 1.117 A28 1.117 R61 1.366 | A26 1.041 A27 1.107 A28 1.117 R61 1.794 | A26 1.034 A27 1.100 A28 1.108 R61 1.606
+   Re_theta  4061: A26 1.049 A27 1.118 A28 1.115 R61 1.363 | A26 1.028 A27 1.096 A28 1.097 R61 1.762 | A26 1.030 A27 1.099 A28 1.105 R61 1.601
+  Bobke APG stations, eta .3 | .5 | .7 (raw):
+   b1n x=596    beta  1.06 Ret  314 c_eff 1.145: A26 0.887 A27 1.016 A28 0.910 R61 1.079 | A26 0.903 A27 1.035 A28 1.060 R61 1.762 | A26 0.944 A27 1.081 A28 1.195 R61 1.872
+   b1n x=1504   beta  0.96 Ret  596 c_eff 1.164: A26 0.908 A27 1.099 A28 0.954 R61 1.198 | A26 0.850 A27 1.028 A28 1.067 R61 1.824 | A26 0.859 A27 1.038 A28 1.222 R61 2.011
+   b1n x=1797   beta  0.92 Ret  671 c_eff 1.162: A26 0.914 A27 1.104 A28 0.962 R61 1.208 | A26 0.867 A27 1.047 A28 1.102 R61 1.880 | A26 0.856 A27 1.033 A28 1.213 R61 1.987
+   b1n x=2105   beta  0.84 Ret  752 c_eff 1.168: A26 0.922 A27 1.120 A28 0.988 R61 1.245 | A26 0.892 A27 1.083 A28 1.156 R61 1.988 | A26 0.870 A27 1.057 A28 1.229 R61 2.044
+   b1n x=2295   beta  0.67 Ret  797 c_eff 1.148: A26 0.920 A27 1.108 A28 0.990 R61 1.233 | A26 0.876 A27 1.054 A28 1.110 R61 1.859 | A26 0.889 A27 1.070 A28 1.269 R61 2.002
+   b2n x=596    beta  1.57 Ret  311 c_eff 1.151: A26 0.901 A27 1.060 A28 0.941 R61 1.117 | A26 0.912 A27 1.073 A28 1.108 R61 1.854 | A26 0.970 A27 1.141 A28 1.297 R61 2.061
+   b2n x=1504   beta  2.07 Ret  586 c_eff 1.202: A26 0.960 A27 1.180 A28 1.003 R61 1.287 | A26 0.854 A27 1.049 A28 1.107 R61 1.984 | A26 0.892 A27 1.096 A28 1.415 R61 2.556
+   b2n x=1797   beta  2.00 Ret  677 c_eff 1.208: A26 0.989 A27 1.202 A28 1.086 R61 1.401 | A26 0.891 A27 1.084 A28 1.176 R61 2.125 | A26 0.854 A27 1.039 A28 1.260 R61 2.311
+   b2n x=2105   beta  1.73 Ret  757 c_eff 1.130: A26 0.960 A27 1.166 A28 1.028 R61 1.266 | A26 0.880 A27 1.069 A28 1.171 R61 1.914 | A26 0.918 A27 1.115 A28 1.430 R61 2.145
+   b2n x=2295   beta  1.10 Ret  813 c_eff 1.175: A26 0.937 A27 1.122 A28 1.009 R61 1.278 | A26 0.880 A27 1.053 A28 1.153 R61 2.002 | A26 0.898 A27 1.074 A28 1.360 R61 2.305
+   m13n x=596   beta  1.61 Ret  311 c_eff 1.148: A26 0.894 A27 1.069 A28 0.926 R61 1.098 | A26 0.916 A27 1.096 A28 1.142 R61 1.906 | A26 0.975 A27 1.166 A28 1.344 R61 2.123
+   m13n x=1504  beta  1.09 Ret  609 c_eff 1.160: A26 0.875 A27 1.046 A28 0.876 R61 1.098 | A26 0.854 A27 1.021 A28 1.079 R61 1.837 | A26 0.867 A27 1.036 A28 1.271 R61 2.070
+   m13n x=1797  beta  1.01 Ret  693 c_eff 1.167: A26 0.906 A27 1.078 A28 0.947 R61 1.193 | A26 0.859 A27 1.022 A28 1.100 R61 1.889 | A26 0.867 A27 1.032 A28 1.251 R61 2.076
+   m13n x=2105  beta  0.92 Ret  771 c_eff 1.180: A26 0.881 A27 1.043 A28 0.888 R61 1.128 | A26 0.837 A27 0.991 A28 1.041 R61 1.817 | A26 0.870 A27 1.030 A28 1.243 R61 2.131
+   m13n x=2295  beta  0.77 Ret  825 c_eff 1.176: A26 0.872 A27 1.037 A28 0.879 R61 1.114 | A26 0.855 A27 1.017 A28 1.078 R61 1.872 | A26 0.904 A27 1.075 A28 1.340 R61 2.276
+   m16n x=596   beta  2.24 Ret  305 c_eff 1.156: A26 0.919 A27 1.117 A28 0.978 R61 1.162 | A26 0.926 A27 1.126 A28 1.179 R61 1.988 | A26 0.979 A27 1.190 A28 1.389 R61 2.242
+   m16n x=1504  beta  2.36 Ret  593 c_eff 1.181: A26 0.944 A27 1.146 A28 0.970 R61 1.230 | A26 0.898 A27 1.090 A28 1.222 R61 2.135 | A26 0.950 A27 1.153 A28 1.495 R61 2.568
+   m16n x=1797  beta  2.10 Ret  683 c_eff 1.166: A26 0.935 A27 1.135 A28 0.952 R61 1.199 | A26 0.900 A27 1.092 A28 1.220 R61 2.092 | A26 0.922 A27 1.119 A28 1.459 R61 2.414
+   m16n x=2105  beta  1.69 Ret  772 c_eff 1.198: A26 0.920 A27 1.096 A28 0.930 R61 1.193 | A26 0.909 A27 1.083 A28 1.233 R61 2.202 | A26 0.914 A27 1.089 A28 1.384 R61 2.481
+   m16n x=2295  beta  0.98 Ret  835 c_eff 1.168: A26 0.874 A27 1.038 A28 0.856 R61 1.079 | A26 0.891 A27 1.059 A28 1.189 R61 2.045 | A26 0.883 A27 1.049 A28 1.328 R61 2.210
+   m18n x=596   beta  2.24 Ret  305 c_eff 1.151: A26 0.925 A27 1.126 A28 0.993 R61 1.175 | A26 0.944 A27 1.149 A28 1.207 R61 2.020 | A26 1.001 A27 1.218 A28 1.406 R61 2.234
+   m18n x=1504  beta  4.25 Ret  561 c_eff 1.190: A26 0.987 A27 1.269 A28 1.066 R61 1.358 | A26 0.952 A27 1.225 A28 1.381 R61 2.440 | A26 0.980 A27 1.260 A28 1.685 R61 2.958
+   m18n x=1797  beta  3.56 Ret  651 c_eff 1.198: A26 0.979 A27 1.236 A28 1.022 R61 1.311 | A26 0.954 A27 1.205 A28 1.415 R61 2.527 | A26 0.933 A27 1.177 A28 1.535 R61 2.753
+   m18n x=2105  beta  2.54 Ret  743 c_eff 1.183: A26 0.849 A27 0.996 A28 0.770 R61 0.980 | A26 0.890 A27 1.044 A28 1.198 R61 2.100 | A26 0.906 A27 1.063 A28 1.442 R61 2.493
+   m18n x=2295  beta  0.97 Ret  838 c_eff 1.193: A26 0.906 A27 1.030 A28 0.869 R61 1.112 | A26 0.866 A27 0.984 A28 1.152 R61 2.044 | A26 0.883 A27 1.003 A28 1.383 R61 2.450
+  Summary over the 25 Bobke stations: min / median / max of model/data nu_t
+   eta 0.3 raw : A26 0.849/0.919/0.989  A27 0.996/1.104/1.269  A28 0.770/0.954/1.086  R61 0.980/1.193/1.401
+   eta 0.3 norm: A26 0.839/0.923/1.011  A27 0.974/1.130/1.330  A28 0.753/0.966/1.205  R61 0.784/1.001/1.230
+   eta 0.5 raw : A26 0.837/0.891/0.954  A27 0.984/1.059/1.225  A28 1.041/1.153/1.415  R61 1.762/1.988/2.527
+   eta 0.5 norm: A26 0.840/0.892/1.001  A27 0.964/1.070/1.331  A28 1.036/1.176/1.454  R61 1.126/1.284/1.600
+   eta 0.7 raw : A26 0.854/0.904/1.001  A27 1.003/1.075/1.260  A28 1.195/1.344/1.685  R61 1.872/2.234/2.958
+   eta 0.7 norm: A26 0.850/0.891/1.002  A27 0.945/1.048/1.332  A28 1.177/1.313/1.715  R61 1.294/1.560/2.079
+  |log(model/data)| median over the 25 stations and eta .3/.5/.7 (raw; smaller is more invariant): A26 0.102 A27 0.075 A28 0.156 R61 0.685
+  Kitsios et al. 2017 (held out from every D41 choice; beta 39: delta99 in a rotational free stream, reported only):
+   beta1 x=268.9  beta  1.08 Ret   757: raw A26 0.930 A27 1.133 A28 0.999 | A26 0.905 A27 1.102 A28 1.185 | A26 0.905 A27 1.103 A28 1.328   norm A26 0.917 A27 1.103 A28 0.973 | A26 0.907 A27 1.091 A28 1.180 | A26 0.887 A27 1.067 A28 1.269
+   beta1 x=280.0  beta  1.05 Ret   776: raw A26 0.926 A27 1.136 A28 0.994 | A26 0.910 A27 1.117 A28 1.215 | A26 0.886 A27 1.087 A28 1.288   norm A26 0.911 A27 1.100 A28 0.962 | A26 0.913 A27 1.103 A28 1.209 | A26 0.864 A27 1.044 A28 1.219
+   beta1 x=291.1  beta  1.05 Ret   801: raw A26 0.930 A27 1.132 A28 1.013 | A26 0.900 A27 1.096 A28 1.190 | A26 0.913 A27 1.111 A28 1.326   norm A26 0.911 A27 1.088 A28 0.974 | A26 0.904 A27 1.080 A28 1.183 | A26 0.885 A27 1.057 A28 1.239
+   beta39 x=310.7 beta 38.25 Ret  1516: raw A26 3.219 A27 2.844 A28 10.062 | A26 32.271 A27 28.508 A28 11.232 | A26 513.607 A27 453.716 A28 115.271   norm A26 3.070 A27 2.544 A28 9.025 | A26 31.385 A27 26.002 A28 10.237 | A26 498.528 A27 413.024 A28 104.338
+   beta39 x=329.8 beta 43.06 Ret  1476: raw A26 2.936 A27 2.630 A28 8.899 | A26 18.687 A27 16.735 A28 8.111 | A26 319.121 A27 285.797 A28 72.032   norm A26 2.800 A27 2.352 A28 7.981 | A26 18.174 A27 15.264 A28 7.393 | A26 309.752 A27 260.165 A28 65.200
+   beta39 x=348.9 beta 48.38 Ret  1438: raw A26 2.753 A27 2.523 A28 8.061 | A26 11.628 A27 10.655 A28 6.793 | A26 207.629 A27 190.269 A28 47.813   norm A26 2.626 A27 2.257 A28 7.230 | A26 11.308 A27 9.719 A28 6.192 | A26 201.534 A27 173.204 A28 43.278
+
+Part 4. Energy identity E3, l = a1^1.5 L_eps (eps/P): which factor moves (A29)
+  ZPG (Schlatter & Orlu budgets, data/wall_budget_dns/zpg): eta .3 | .5 | .7 : a1  L_eps/d99  P/eps  l/d99  l/(a1^1.5 L_eps eps/P) [budget P vs -uv S]
+   Re_theta   677: 0.307 0.506 0.982 0.089 1.014 | 0.319 0.597 1.133 0.097 1.020 | 0.309 0.574 1.065 0.095 1.027
+   Re_theta  1007: 0.305 0.520 1.021 0.087 1.010 | 0.313 0.619 1.173 0.094 1.016 | 0.309 0.599 1.159 0.091 1.022
+   Re_theta  1421: 0.299 0.529 1.043 0.083 1.009 | 0.305 0.625 1.169 0.091 1.014 | 0.302 0.605 1.160 0.089 1.020
+   Re_theta  2001: 0.293 0.532 1.071 0.080 1.009 | 0.296 0.618 1.150 0.087 1.012 | 0.296 0.608 1.142 0.087 1.018
+   Re_theta  2537: 0.287 0.540 1.077 0.078 1.008 | 0.293 0.624 1.151 0.087 1.013 | 0.291 0.606 1.158 0.084 1.018
+   Re_theta  3032: 0.281 0.545 1.076 0.076 1.008 | 0.288 0.627 1.153 0.085 1.012 | 0.288 0.614 1.143 0.085 1.017
+   Re_theta  3274: 0.279 0.552 1.083 0.076 1.008 | 0.287 0.624 1.139 0.085 1.012 | 0.286 0.617 1.150 0.084 1.017
+   Re_theta  3626: 0.278 0.548 1.082 0.075 1.008 | 0.284 0.621 1.140 0.083 1.012 | 0.286 0.615 1.152 0.083 1.016
+   Re_theta  3969: 0.278 0.551 1.077 0.075 1.008 | 0.282 0.628 1.152 0.083 1.012 | 0.285 0.615 1.148 0.083 1.016
+   Re_theta  4061: 0.277 0.553 1.078 0.075 1.008 | 0.283 0.632 1.154 0.083 1.011 | 0.284 0.620 1.149 0.083 1.016
+  Kitsios beta 1 (eps from the archive budgets; held out):
+   beta1 x=268.9: 0.275 0.536 0.97 0.0796 (ZPG matched Re_tau: 0.290 0.537 1.07 0.0785; factors a1^1.5 0.923 L_eps 0.999 eps/P 1.109) | 0.278 0.594 1.08 0.0803 (ZPG matched Re_tau: 0.294 0.622 1.15 0.0873; factors a1^1.5 0.920 L_eps 0.955 eps/P 1.061) | 0.278 0.597 1.16 0.0757 (ZPG matched Re_tau: 0.293 0.607 1.15 0.0852; factors a1^1.5 0.922 L_eps 0.983 eps/P 0.996)
+   beta1 x=280.0: 0.273 0.539 0.96 0.0799 (ZPG matched Re_tau: 0.289 0.538 1.08 0.0783; factors a1^1.5 0.917 L_eps 1.003 eps/P 1.119) | 0.278 0.594 1.10 0.0793 (ZPG matched Re_tau: 0.294 0.622 1.15 0.0872; factors a1^1.5 0.922 L_eps 0.955 eps/P 1.046) | 0.277 0.599 1.14 0.0768 (ZPG matched Re_tau: 0.293 0.606 1.15 0.0848; factors a1^1.5 0.921 L_eps 0.988 eps/P 1.014)
+   beta1 x=291.1: 0.275 0.537 0.98 0.0791 (ZPG matched Re_tau: 0.288 0.539 1.08 0.0780; factors a1^1.5 0.935 L_eps 0.996 eps/P 1.097) | 0.280 0.591 1.09 0.0802 (ZPG matched Re_tau: 0.293 0.623 1.15 0.0872; factors a1^1.5 0.932 L_eps 0.949 eps/P 1.054) | 0.273 0.594 1.12 0.0757 (ZPG matched Re_tau: 0.292 0.606 1.16 0.0843; factors a1^1.5 0.903 L_eps 0.980 eps/P 1.033)
+  Bobke a1 = -uv/k at eta .3 .5 .7 against ZPG at matched Re_tau (b2n excluded: vv defective):
+   b1n x=596    beta  1.06: a1 0.303 0.307 0.303  ratio to ZPG 0.991 0.975 0.980
+   b1n x=1504   beta  0.96: a1 0.283 0.292 0.290  ratio to ZPG 0.957 0.978 0.971
+   b1n x=1797   beta  0.92: a1 0.282 0.289 0.291  ratio to ZPG 0.961 0.978 0.983
+   b1n x=2105   beta  0.84: a1 0.279 0.286 0.285  ratio to ZPG 0.962 0.973 0.972
+   b1n x=2295   beta  0.67: a1 0.281 0.287 0.286  ratio to ZPG 0.977 0.979 0.978
+   m13n x=596   beta  1.61: a1 0.300 0.303 0.298  ratio to ZPG 0.981 0.960 0.964
+   m13n x=1504  beta  1.09: a1 0.283 0.290 0.291  ratio to ZPG 0.960 0.972 0.978
+   m13n x=1797  beta  1.01: a1 0.282 0.289 0.288  ratio to ZPG 0.964 0.981 0.977
+   m13n x=2105  beta  0.92: a1 0.277 0.288 0.285  ratio to ZPG 0.957 0.981 0.975
+   m13n x=2295  beta  0.77: a1 0.274 0.281 0.281  ratio to ZPG 0.956 0.960 0.964
+   m16n x=596   beta  2.24: a1 0.295 0.301 0.296  ratio to ZPG 0.965 0.952 0.958
+   m16n x=1504  beta  2.36: a1 0.278 0.291 0.284  ratio to ZPG 0.941 0.972 0.951
+   m16n x=1797  beta  2.10: a1 0.274 0.285 0.286  ratio to ZPG 0.938 0.966 0.967
+   m16n x=2105  beta  1.69: a1 0.278 0.287 0.283  ratio to ZPG 0.962 0.975 0.967
+   m16n x=2295  beta  0.98: a1 0.276 0.281 0.285  ratio to ZPG 0.962 0.960 0.978
+   m18n x=596   beta  2.24: a1 0.296 0.300 0.294  ratio to ZPG 0.966 0.948 0.951
+   m18n x=1504  beta  4.25: a1 0.277 0.280 0.281  ratio to ZPG 0.934 0.932 0.939
+   m18n x=1797  beta  3.56: a1 0.271 0.283 0.285  ratio to ZPG 0.922 0.954 0.961
+   m18n x=2105  beta  2.54: a1 0.286 0.293 0.291  ratio to ZPG 0.984 0.994 0.990
+   m18n x=2295  beta  0.97: a1 0.272 0.290 0.292  ratio to ZPG 0.950 0.992 1.004
+  a1(APG)/a1(ZPG): min 0.922 median 0.966 max 1.004; as a factor on l (^1.5): 0.885-1.005
+
+Part 5. E2 on the band eta 0.3-0.7: Nbar = int(-uv)dy/(U(.7d)-U(.3d)); Nbar/(u_m d99) = I_tau / D_m, I_tau = int (-uv)/tau_R d eta, D_m = (U(.7d)-U(.3d))/u_m
+  ZPG:
+   Re_theta   677: I_tau 0.2287 D_m 3.157 Nbar/(u_m d) 0.0725 (direct shear-weighted mean 0.0724)
+   Re_theta  1007: I_tau 0.2453 D_m 3.372 Nbar/(u_m d) 0.0727 (direct shear-weighted mean 0.0727)
+   Re_theta  1421: I_tau 0.2505 D_m 3.521 Nbar/(u_m d) 0.0711 (direct shear-weighted mean 0.0711)
+   Re_theta  2001: I_tau 0.2519 D_m 3.659 Nbar/(u_m d) 0.0688 (direct shear-weighted mean 0.0688)
+   Re_theta  2537: I_tau 0.2549 D_m 3.749 Nbar/(u_m d) 0.0680 (direct shear-weighted mean 0.0680)
+   Re_theta  3032: I_tau 0.2555 D_m 3.825 Nbar/(u_m d) 0.0668 (direct shear-weighted mean 0.0668)
+   Re_theta  3274: I_tau 0.2570 D_m 3.850 Nbar/(u_m d) 0.0667 (direct shear-weighted mean 0.0667)
+   Re_theta  3626: I_tau 0.2576 D_m 3.892 Nbar/(u_m d) 0.0662 (direct shear-weighted mean 0.0662)
+   Re_theta  3969: I_tau 0.2585 D_m 3.928 Nbar/(u_m d) 0.0658 (direct shear-weighted mean 0.0658)
+   Re_theta  4061: I_tau 0.2594 D_m 3.937 Nbar/(u_m d) 0.0659 (direct shear-weighted mean 0.0659)
+  APG (Bobke):
+   b1n x=596    beta  1.06: I_tau 0.3205 D_m 4.235 Nbar/(u_m d) 0.0757 (direct 0.0757)
+   b1n x=1504   beta  0.96: I_tau 0.3579 D_m 4.576 Nbar/(u_m d) 0.0782 (direct 0.0782)
+   b1n x=1797   beta  0.92: I_tau 0.3564 D_m 4.559 Nbar/(u_m d) 0.0782 (direct 0.0782)
+   b1n x=2105   beta  0.84: I_tau 0.3536 D_m 4.631 Nbar/(u_m d) 0.0764 (direct 0.0764)
+   b1n x=2295   beta  0.67: I_tau 0.3528 D_m 4.593 Nbar/(u_m d) 0.0768 (direct 0.0768)
+   b2n x=596    beta  1.57: I_tau 0.3268 D_m 4.402 Nbar/(u_m d) 0.0742 (direct 0.0742)
+   b2n x=1504   beta  2.07: I_tau 0.3650 D_m 4.732 Nbar/(u_m d) 0.0771 (direct 0.0771)
+   b2n x=1797   beta  2.00: I_tau 0.3592 D_m 4.833 Nbar/(u_m d) 0.0743 (direct 0.0743)
+   b2n x=2105   beta  1.73: I_tau 0.3626 D_m 4.785 Nbar/(u_m d) 0.0758 (direct 0.0758)
+   b2n x=2295   beta  1.10: I_tau 0.3631 D_m 4.712 Nbar/(u_m d) 0.0771 (direct 0.0771)
+   m13n x=596   beta  1.61: I_tau 0.3328 D_m 4.489 Nbar/(u_m d) 0.0741 (direct 0.0741)
+   m13n x=1504  beta  1.09: I_tau 0.3599 D_m 4.570 Nbar/(u_m d) 0.0788 (direct 0.0788)
+   m13n x=1797  beta  1.01: I_tau 0.3603 D_m 4.549 Nbar/(u_m d) 0.0792 (direct 0.0792)
+   m13n x=2105  beta  0.92: I_tau 0.3577 D_m 4.507 Nbar/(u_m d) 0.0794 (direct 0.0794)
+   m13n x=2295  beta  0.77: I_tau 0.3582 D_m 4.546 Nbar/(u_m d) 0.0788 (direct 0.0788)
+   m16n x=596   beta  2.24: I_tau 0.3359 D_m 4.591 Nbar/(u_m d) 0.0732 (direct 0.0732)
+   m16n x=1504  beta  2.36: I_tau 0.3611 D_m 4.864 Nbar/(u_m d) 0.0742 (direct 0.0742)
+   m16n x=1797  beta  2.10: I_tau 0.3624 D_m 4.885 Nbar/(u_m d) 0.0742 (direct 0.0742)
+   m16n x=2105  beta  1.69: I_tau 0.3593 D_m 4.776 Nbar/(u_m d) 0.0752 (direct 0.0752)
+   m16n x=2295  beta  0.98: I_tau 0.3622 D_m 4.767 Nbar/(u_m d) 0.0760 (direct 0.0760)
+   m18n x=596   beta  2.24: I_tau 0.3310 D_m 4.595 Nbar/(u_m d) 0.0720 (direct 0.0720)
+   m18n x=1504  beta  4.25: I_tau 0.3647 D_m 5.254 Nbar/(u_m d) 0.0694 (direct 0.0694)
+   m18n x=1797  beta  3.56: I_tau 0.3652 D_m 5.226 Nbar/(u_m d) 0.0699 (direct 0.0699)
+   m18n x=2105  beta  2.54: I_tau 0.3637 D_m 4.673 Nbar/(u_m d) 0.0778 (direct 0.0778)
+   m18n x=2295  beta  0.97: I_tau 0.3664 D_m 4.521 Nbar/(u_m d) 0.0810 (direct 0.0810)
+  APG ranges: I_tau 0.3205-0.3664, D_m 4.235-5.254, Nbar/(u_m d) 0.0694-0.0810
+
+Part 6. One statement across flow families (A31). Owned region: from the inner bounding surface (wall, symmetry plane; mixing layer: stress peak) to its outer end (BL: delta99; channel/pipe: centre; free flows: where |U - U_edge| = 1% of its inner value).
+  N = nu_t/(u_m W), Ns = nu_t/(u_m W_s) with W_s = int tau dy / tau_max (R60's width), l/W, alpha_gen = nu_t / int |U_edge - U| dy;  at eta = (y - y0)/W = .3 | .5 | .7
+   BL ZPG Re_theta 2001           W_s/W 0.603: N 0.0728 Ns 0.1207 l/W 0.0796 a 0.0177 | N 0.0698 Ns 0.1157 l/W 0.0874 a 0.0169 | N 0.0546 Ns 0.0904 l/W 0.0872 a 0.0132
+   channel Re_tau 2004            W_s/W 0.500: N 0.0736 Ns 0.1472 l/W 0.0883 a 0.0289 | N 0.0799 Ns 0.1598 l/W 0.1135 a 0.0314 | N 0.0725 Ns 0.1451 l/W 0.1327 a 0.0285
+   channel Re_tau 547             W_s/W 0.499: N 0.0739 Ns 0.1480 l/W 0.0896 a 0.0286 | N 0.0793 Ns 0.1588 l/W 0.1135 a 0.0306 | N 0.0709 Ns 0.1419 l/W 0.1313 a 0.0274
+   channel Re_tau 934             W_s/W 0.499: N 0.0709 Ns 0.1421 l/W 0.0854 a 0.0271 | N 0.0784 Ns 0.1572 l/W 0.1120 a 0.0300 | N 0.0692 Ns 0.1387 l/W 0.1276 a 0.0264
+   channel Re_tau 4179            W_s/W 0.502: N 0.0797 Ns 0.1589 l/W 0.0953 a 0.0328 | N 0.0865 Ns 0.1725 l/W 0.1224 a 0.0356 | N 0.0753 Ns 0.1502 l/W 0.1376 a 0.0310
+   pipe Re_tau 1132               W_s/W 0.499: N 0.0599 Ns 0.1199 l/W 0.0720 a 0.0192 | N 0.0656 Ns 0.1313 l/W 0.0934 a 0.0210 | N 0.0569 Ns 0.1141 l/W 0.1052 a 0.0182
+   pipe Re_tau 12055              W_s/W 0.501: N 0.0683 Ns 0.1363 l/W 0.0816 a 0.0229 | N 0.0684 Ns 0.1365 l/W 0.0965 a 0.0229 | N 0.0581 Ns 0.1159 l/W 0.1059 a 0.0195
+   pipe Re_tau 1972               W_s/W 0.500: N 0.0614 Ns 0.1229 l/W 0.0737 a 0.0198 | N 0.0643 Ns 0.1288 l/W 0.0913 a 0.0208 | N 0.0559 Ns 0.1119 l/W 0.1027 a 0.0181
+   pipe Re_tau 3027               W_s/W 0.501: N 0.0660 Ns 0.1318 l/W 0.0790 a 0.0219 | N 0.0665 Ns 0.1328 l/W 0.0941 a 0.0221 | N 0.0568 Ns 0.1135 l/W 0.1038 a 0.0188
+   pipe Re_tau 496                W_s/W 0.499: N 0.0655 Ns 0.1311 l/W 0.0795 a 0.0222 | N 0.0666 Ns 0.1334 l/W 0.0957 a 0.0226 | N 0.0587 Ns 0.1175 l/W 0.1090 a 0.0199
+   pipe Re_tau 6008               W_s/W 0.498: N 0.0661 Ns 0.1328 l/W 0.0792 a 0.0229 | N 0.0732 Ns 0.1471 l/W 0.1041 a 0.0254 | N 0.0627 Ns 0.1260 l/W 0.1152 a 0.0218
+   plane jet (G&W 1976)           W_s/W 0.702: N 0.0995 Ns 0.1416 l/W 0.1249 a 0.0342 | N 0.1231 Ns 0.1752 l/W 0.1281 a 0.0423 | N 0.1415 Ns 0.2015 l/W 0.1426 a 0.0487
+   round jet (HCG fits)           W_s/W 0.487: N 0.0437 Ns 0.0897 l/W 0.0948 a 0.0103 | N 0.0705 Ns 0.1447 l/W 0.0960 a 0.0166 | N 0.0862 Ns 0.1769 l/W 0.0890 a 0.0203
+   plane wake (Gaussian, W&M S)   W_s/W 0.410: N 0.0867 Ns 0.2115 l/W 0.3361 a 0.0252 | N 0.0867 Ns 0.2115 l/W 0.1440 a 0.0252 | N 0.0867 Ns 0.2115 l/W 0.0913 a 0.0252
+   mixing layer (B&M, low side)   W_s/W 0.517: N 0.1225 Ns 0.2371 l/W 0.1376 a 0.0812 | N 0.1055 Ns 0.2041 l/W 0.1490 a 0.0699 | N 0.0930 Ns 0.1799 l/W 0.1930 a 0.0616
+  spread (max/min) at eta .5 over the listed profiles:
+   N     (l/W squared, nu_t units): wall flows 1.34x, all 1.91x
+   Ns    (l/W squared, nu_t units): wall flows 1.49x, all 1.83x
+   lW    (l/W squared, nu_t units): wall flows 1.96x, all 2.90x
+   alpha (l/W squared, nu_t units): wall flows 2.10x, all 4.21x
+  channel/pipe at near-matched Re_tau (identical tau(eta) = 1 - eta and W): N_channel/N_pipe at eta .3 .5 .7
+   channel Re_tau 547 / pipe Re_tau 496: 1.129 1.191 1.207
+   channel Re_tau 934 / pipe Re_tau 1132: 1.184 1.197 1.215
+   channel Re_tau 2004 / pipe Re_tau 1972: 1.198 1.242 1.297
+   channel Re_tau 4179 / pipe Re_tau 6008: 1.206 1.182 1.202
+  Principle's own nu_t (length() on the DNS S, default constants) against a single cap N u_tau h with N = 0.0698 (ZPG BL, eta .5):
+   channel Re_tau 2004 : principle nu_t/(u_tau h) at eta .3 .5 .7 0.0866 0.1028 0.0696; fraction of eta >= 0.2 where it exceeds the cap: 0.64
+   channel Re_tau 547  : principle nu_t/(u_tau h) at eta .3 .5 .7 0.0837 0.1020 0.0694; fraction of eta >= 0.2 where it exceeds the cap: 0.61
+   channel Re_tau 934  : principle nu_t/(u_tau h) at eta .3 .5 .7 0.0891 0.1038 0.0718; fraction of eta >= 0.2 where it exceeds the cap: 0.64
+   channel Re_tau 4179 : principle nu_t/(u_tau h) at eta .3 .5 .7 0.0805 0.0958 0.0673; fraction of eta >= 0.2 where it exceeds the cap: 0.60
+   pipe    Re_tau 1132 : principle nu_t/(u_tau h) at eta .3 .5 .7 0.1059 0.1247 0.0871; fraction of eta >= 0.2 where it exceeds the cap: 0.73
+   pipe    Re_tau 12055: principle nu_t/(u_tau h) at eta .3 .5 .7 0.0942 0.1220 0.0878; fraction of eta >= 0.2 where it exceeds the cap: 0.72
+   pipe    Re_tau 1972 : principle nu_t/(u_tau h) at eta .3 .5 .7 0.1038 0.1279 0.0898; fraction of eta >= 0.2 where it exceeds the cap: 0.72
+   pipe    Re_tau 3027 : principle nu_t/(u_tau h) at eta .3 .5 .7 0.0970 0.1245 0.0893; fraction of eta >= 0.2 where it exceeds the cap: 0.72
+   pipe    Re_tau 496  : principle nu_t/(u_tau h) at eta .3 .5 .7 0.0937 0.1205 0.0834; fraction of eta >= 0.2 where it exceeds the cap: 0.69
+   pipe    Re_tau 6008 : principle nu_t/(u_tau h) at eta .3 .5 .7 0.0966 0.1121 0.0800; fraction of eta >= 0.2 where it exceeds the cap: 0.71
+
+Part 7. Outer fall-off against Klebanoff's gamma (A30): N(eta)/N(0.5) against gamma(eta)/gamma(0.5)
+  Klebanoff: gamma(.7)/gamma(.5) 0.732, gamma(.85)/gamma(.5) 0.318
+  ZPG (10)       : N(.7)/N(.5) 0.734-0.787 (median 0.775); N(.85)/N(.5) 0.526-0.573 (median 0.542)
+  APG Bobke (25) : N(.7)/N(.5) 0.735-0.816 (median 0.766); N(.85)/N(.5) 0.478-0.566 (median 0.526)
+
+Part 8. Processing spread: S from a 5-point smoothed U (moving average of the gradient) instead of the raw gradient; max |relative change| of N at eta .3 .5 .7 over the 25 Bobke stations and 10 ZPG profiles
+  max |dN/N| = 0.0106

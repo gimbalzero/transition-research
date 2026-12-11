@@ -35,12 +35,12 @@ Columns:
 | Bardina1997 | Bardina, J. E., Huang, P. G. & Coakley, T. J. (1997). Turbulence modeling validation, testing, and development. NASA TM-110446 (NTRS 19970017828) | https://ntrs.nasa.gov/citations/19970017828 | R78 (model performance in free shear flows) | ? |
 | Barros2018 | Barros, J. M., Schultz, M. P. & Flack, K. A. (2018). Measurements of skin-friction of systematically generated surface roughness. Int. J. Heat Fluid Flow | 10.1016/j.ijheatfluidflow.2018.04.015 | data/rough_wall_transitional (fig. 3 digitised, table 1); R49 | ? |
 | Batchelor1962 | Batchelor & Gill (1962), stability of the far jet. details? | doi? | R69 | ? |
-| Bell1990 | Bell, J. H. & Mehta, R. D. (1990). AIAA J. 28, 2034–2042 (two-stream mixing layer, U2/U1 = 0.6; AGARD SHL01). details? | doi? | data/free_shear_agard; R24, R51, R58, R66, R68, R83; validation/turbmom_jet_profiles.py, turbmom_unify_invariant.py | ? |
+| Bell1990 | Bell, J. H. & Mehta, R. D. (1990). AIAA J. 28, 2034–2042 (two-stream mixing layer, U2/U1 = 0.6; AGARD SHL01). details? | doi? | data/free_shear_agard; R24, R51, R58, R66, R68, R83; validation/turbmom_jet_profiles.py, turbmom_unify_invariant.py; D41 | ? |
 | Bevilaqua1978 | Bevilaqua, P. M. & Lykoudis, P. S. (1978), axisymmetric wake. details? | 10.1017/S002211207800275X | R78 (abstract only); older round-wake data (data/round_wake_johansson2003 README) | ? |
 | Birch1973 | Birch, S. F. & Eggers, J. M. (1973). A critical review of the experimental data for developed free turbulent shear layers. NASA SP-321 (NTRS 19730019424) | https://ntrs.nasa.gov/citations/19730019424 | R78 | ? |
 | Bisset2002 | Bisset, D. K., Hunt, J. C. R. & Rogers, M. M. (2002). The turbulent/non-turbulent interface bounding a far wake. J. Fluid Mech. 451, 383–410 (preprint NASA NTRS 20010089652) | https://ntrs.nasa.gov/citations/20010089652 | data/intermittency_free_shear; R75, R78; validation/turbmom_r75_intermittency.py, turbmom_r78_sigmaI_screen.py | ? |
 | Blackadar1962 | Blackadar (1962). J. Geophys. Res. 67 (mixing length l = κz/(1 + κz/λ0)). details? | doi? | derivations (outer-length prescriptions) | ? |
-| Bobke2017 | Bobke, A., Vinuesa, R., Örlü, R. & Schlatter, P. (2017). History effects and near equilibrium in adverse-pressure-gradient turbulent boundary layers. J. Fluid Mech. 820, 667–692. Data: KTH/FAU simulation database | 10.1017/jfm.2017.236 ; https://www.lstm.tf.fau.de/database/simulation-database/ | data/apg_bl_dns; R14, R15, R48, R50–R54, R57, R60, R67, R73, R80–R82, R84; D38, D40; scorecard | ? |
+| Bobke2017 | Bobke, A., Vinuesa, R., Örlü, R. & Schlatter, P. (2017). History effects and near equilibrium in adverse-pressure-gradient turbulent boundary layers. J. Fluid Mech. 820, 667–692. Data: KTH/FAU simulation database | 10.1017/jfm.2017.236 ; https://www.lstm.tf.fau.de/database/simulation-database/ | data/apg_bl_dns; R14, R15, R48, R50–R54, R57, R60, R67, R73, R80–R82, R84; D38, D40; scorecard; D41 | ? |
 | Borrell2013 | Borrell, G., Sillero, J. A. & Jiménez, J. (2013). A code for direct numerical simulation of turbulent boundary layers at high Reynolds numbers in BG/P supercomputers. Computers & Fluids 80, 37–43 | doi? | cited in data/wall_budget_dns/zpg_sillero file headers | ? |
 | Bradbury1965 | Bradbury, L. J. S. (1965). J. Fluid Mech. 23, 31 (still-air plane jet). details? | doi? | wanted (R51, R85; data/intermittency_free_shear README) | ? |
 | Bradbury1967 | Bradbury, L. J. S. & Riley, J. (1967). J. Fluid Mech. 27, 381–394 (plane jet in a moving stream). details? | 10.1017/S0022112067000400 | data/plane_jet_coflow (via Gaskin & Wood 2001 replot); R83; D19; codex_queue item 6b | ? |
@@ -58,7 +58,7 @@ Columns:
 | Cantwell1981 | Cantwell, B. J. (1981). Organized motion in turbulent flow. Annu. Rev. Fluid Mech. 13, 457–515 | doi? | R78 | ? |
 | CantwellND | Cantwell & Coles, cylinder near wake (AGARD case CMP10). details? | doi? | R47 (checked, not usable: x/d ≤ 8) | ? |
 | Cazalbou1994 | Cazalbou, J.-B., Spalart, P. R. & Bradshaw, P. (1994). On the behavior of two-equation models at the edge of a turbulent region. Phys. Fluids 6, 1797. | doi? | D40 §8 (front speed of diffusion models scales with √k; named only, not read) | ? |
-| Cebeci1974 | Cebeci & Smith (1974), outer eddy viscosity. details? | doi? | R81; src/turbmom/sigma.py ("cs" outer length option) | ? |
+| Cebeci1974 | Cebeci & Smith (1974), outer eddy viscosity. details? | doi? | R81; src/turbmom/sigma.py ("cs" outer length option); D41 | ? |
 | Cebeci1978 | Cebeci & Chang (1978), roughness shift Δy+. details? | doi? | R39 (reference model); validation/turbmom_rough_wall.py | ? |
 | Cess1958 | Cess (1958), channel eddy viscosity. details? | doi? | src/turbmom/closures.py (baseline closure) | ? |
 | Chan2015 | Chan, L., MacDonald, M., Chung, D., Hutchins, N. & Ooi, A. (2015). A systematic investigation of roughness height and wavelength in turbulent pipe flow in the transitionally rough regime. J. Fluid Mech. 771, 743–777 | 10.1017/jfm.2015.172 | wanted (data/rough_wall, data/rough_wall_transitional); k_s value quoted via MacDonald 2016; R49 | Drive (owner upload 2026-12-11; Minerva Access accepted version) |
@@ -67,7 +67,7 @@ Columns:
 | Cimarelli2021 | Cimarelli, A., Mollicone, J.-P., van Reeuwijk, M. & De Angelis, E. (2021). Spatially evolving cascades in temporal planar jets. J. Fluid Mech. 910, A19 | 10.1017/jfm.2020.1002 | data/plane_jet_temporal; R79, R83, R85 | ? |
 | Cimbala1988 | Cimbala, J. M., Nagib, H. M. & Roshko, A. (1988). J. Fluid Mech. 190. details? | doi? | wanted (R78) | ? |
 | Clauser1954 | Clauser, F. H. (1954). Turbulent boundary layers in adverse pressure gradients. J. Aero. Sci. 21, 91–108 | doi? | wanted (R86) | ? |
-| Clauser1956 | Clauser (1956). details? | doi? | derivations | ? |
+| Clauser1956 | Clauser (1956). details? | doi? | derivations; D41 | ? |
 | Colebrook1939 | Colebrook (1939), rough-pipe friction law. details? | doi? | R39 (reference); validation/turbmom_rough_wall.py | ? |
 | Coleman2017 | Coleman, G. N., Pirozzoli, S., Quadrio, M. & Spalart, P. R. (2017). Direct numerical simulation and theory of a wall-bounded flow with zero skin friction. Flow Turbul. Combust. 99, 553–564. Profiles: NASA Turbulence Modeling Resource | 10.1007/s10494-017-9834-x ; https://turbmodels.larc.nasa.gov/Other_DNS_Data/couette_poiseuille_zero_cf.html | data/couette_poiseuille (Table 1); data/couette_poiseuille_cpqs; R32, R80, R89, R92, R93 | ? |
 | Coles1968 | Coles, D. E. & Hirst, E. A. (eds.) (1968). Computation of Turbulent Boundary Layers, AFOSR-IFP-Stanford Conference, Vol. II | doi? | wanted (R86: equilibrium flows 2200–2500) | ? |
@@ -107,7 +107,7 @@ Columns:
 | Granville1989 | Granville (1989), pressure-gradient damping. details? | doi? | wanted (R81) | ? |
 | Grant1958 | Grant, H. L. (1958). J. Fluid Mech. 4 (cylinder-wake correlations). details? | doi? | wanted (R72, R78) | ? |
 | Gupta2020 | Gupta, A., Choudhary, H., Singh, A. K., Prabhakaran, T. & Dixit, S. A. (2020). Scaling mean velocity in two-dimensional turbulent wall jets. J. Fluid Mech. 891, A11 | 10.1017/jfm.2020.132 ; arXiv:1905.00248 | data/wall_jet_gupta2020 (Table 1); R76 | ? |
-| Gutmark1976 | Gutmark, E. & Wygnanski, I. (1976). J. Fluid Mech. 73, 465–495 (plane jet; AGARD SHL31). details? | doi? | data/free_shear_agard; overlay in data/plane_jet_temporal; R24, R47, R51, R58, R64, R66, R72, R75, R78, R79; D30; wanted for intermittency | ? |
+| Gutmark1976 | Gutmark, E. & Wygnanski, I. (1976). J. Fluid Mech. 73, 465–495 (plane jet; AGARD SHL31). details? | doi? | data/free_shear_agard; overlay in data/plane_jet_temporal; R24, R47, R51, R58, R64, R66, R72, R75, R78, R79; D30; wanted for intermittency; D41 | ? |
 | Hanjalic1972 | Hanjalić, K. & Launder, B. E. (1972). J. Fluid Mech. 51, 301 (asymmetric channel). details? | doi? | derivations (cited from memory) | ? |
 | Hanjalic1980 | Hanjalić & Launder (1980), dissipation-equation modification. details? | doi? | D18 literature check | ? |
 | Hasan2023 | Hasan, Larsson, Pirozzoli & Pecnik (2023), compressible damping A+ → A+ + 19.3 M_τ. details? | doi? | R42; validation/turbmom_compressible_lowre.py | ? |
@@ -116,7 +116,7 @@ Columns:
 | Heskestad1965 | Heskestad, G. (1965). J. Appl. Mech. 32 (still-air plane jet). details? | doi? | wanted (data/free_shear_r85 README; R85) | ? |
 | Hickey2013 | Hickey et al. (2013), temporal plane jet. details? | doi? | wanted (R79) | ? |
 | Ho1982 | Ho & Huang (1982), forced mixing layer. details? | doi? | wanted (R70) | ? |
-| Hoyas2006 | Hoyas, S. & Jiménez, J. (2006). Scaling of velocity fluctuations in turbulent channels up to Re_τ = 2000. Phys. Fluids 18, 011702. Data: UPM torroja archive | doi? ; torroja.dmt.upm.es | data/channel_dns; scorecard (src/turbmom/data.py); R28, R30, R80 | ? |
+| Hoyas2006 | Hoyas, S. & Jiménez, J. (2006). Scaling of velocity fluctuations in turbulent channels up to Re_τ = 2000. Phys. Fluids 18, 011702. Data: UPM torroja archive | doi? ; torroja.dmt.upm.es | data/channel_dns; scorecard (src/turbmom/data.py); R28, R30, R80; D41 | ? |
 | Hoyas2008 | Hoyas, S. & Jiménez, J. (2008). Reynolds number effects on the Reynolds-stress budgets in turbulent channels. Phys. Fluids 20, 101511 | doi? | data/channel_dns (budget files); data/wall_budget_dns channel extension; D33 | ? |
 | Hoyas2024 | Hoyas, S. & Oberlack, M. (2024). Turbulent Couette flow up to Re_τ = 2000. J. Fluid Mech. 987, R9. Data: TU Darmstadt FDY DNS database | 10.1017/jfm.2024.369 | data/couette_budget_hoyas2024; data/couette_dns (Cou1000, Cou2000); R12, R51, R67, R80, R92, R100; D37; HUNT #1 | Drive |
 | Huffman1972 | Huffman & Bradshaw (1972). details? | doi? | wanted (R81) | ? |
@@ -124,7 +124,7 @@ Columns:
 | Hunt1984 | Hunt (1984). details? | doi? | D27 literature check; not obtained | ? |
 | Hunt1987 | Hunt, J. C. R., Spalart, P. R. & Mansour, N. N. (1987). CTR Summer Program 1987 (NASA NTRS 19880013720), wall-blocking dissipation length. details? | https://ntrs.nasa.gov/citations/19880013720 | D27, D28; RESTART | ? |
 | Hussain1986 | Hussain, A. K. M. F. (1986). J. Fluid Mech. 173, 303–356. details? | doi? | R78 (abstract only) | ? |
-| Hussein1994 | Hussein, H. J., Capp, S. P. & George, W. K. (1994). Velocity measurements in a high-Reynolds-number, momentum-conserving, axisymmetric, turbulent jet. J. Fluid Mech. 258, 31–75 | 10.1017/S002211209400323X | data/round_jet_hcg1994; data/free_shear_agard (SHL30); R18, R24, R51, R58, R61–R64, R66, R68, R72, R90, R91; D30; heldout | Drive |
+| Hussein1994 | Hussein, H. J., Capp, S. P. & George, W. K. (1994). Velocity measurements in a high-Reynolds-number, momentum-conserving, axisymmetric, turbulent jet. J. Fluid Mech. 258, 31–75 | 10.1017/S002211209400323X | data/round_jet_hcg1994; data/free_shear_agard (SHL30); R18, R24, R51, R58, R61–R64, R66, R68, R72, R90, R91; D30; heldout; D41 | Drive |
 | Hutchinson2021 | Hutchinson, A. J., Hale, N., Born, K. & Mason, D. P. (2021). Prandtl's extended mixing length model applied to the two-dimensional turbulent classical far wake. Cited in R47 as "Hale et al. (2021, Proc. R. Soc. A)" | arXiv:2101.08550 | R47 (plane-wake data quoted via its fig. 3), R78 | ? |
 | Jelly2018 | Jelly, T. O. & Busse, A. (2018). J. Fluid Mech. 852, 710–724 (highly skewed roughness). details? | 10.1017/jfm.2018.541 | wanted (data/rough_wall, data/rough_wall_transitional; R49) | Drive (found open 2026-12-11: Glasgow eprints 164495 accepted version) |
 | Jelly2022 | Jelly et al. (2022). J. Fluid Mech. 951, A1 (spanwise effective slope). details? | doi? | data/rough_wall_transitional (obtained, not usable) | ? |
@@ -136,9 +136,9 @@ Columns:
 | Karlsson1993 | Karlsson et al. (1993), wall jet y_max/z_T = 0.17. details? | doi? | data/wall_jet_gupta2020 README (assumed ratio) | ? |
 | Kays1975 | Kays & Moffat (1975), pressure-gradient lag length (4000 viscous lengths). details? | doi? | R81; src/turbmom/sigma.py (lag option) | ? |
 | Kays1980 | Kays & Crawford (1980), pressure-gradient van Driest modification (B = 7.1 × 4.25; adverse 7.1 × 2.9). details? | doi? | R73, R81; src/turbmom/principle.py, sigma.py | ? |
-| Kitsios2017a | Kitsios, V. et al. (2017). Direct numerical simulation of a self-similar adverse pressure gradient turbulent boundary layer at the verge of separation. J. Fluid Mech. 829, 392–419 | doi? | data/apg_kitsios2017; R80, R82, R84, R86; D35 | ? |
-| Kitsios2017b | Kitsios, V., Sekimoto, A., Atkinson, C., Sillero, J. A., Borrell, G., Gungor, A. G., Jiménez, J. & Soria, J. Statistics and TKE budgets of β = 0, 1, 39 turbulent boundary layer DNS. Monash University figshare dataset (article 8790785), CC BY 4.0. Dataset year not stated in repo | 10.26180/5d1f2b59e66ea | data/apg_kitsios2017 (profiles and dissipation budgets); R80, R82, R84, R86; D35 | ? |
-| Klebanoff1955 | Klebanoff, P. S. (1955). Characteristics of Turbulence in a Boundary Layer with Zero Pressure Gradient. NACA Report 1247 | https://ntrs.nasa.gov/citations/19930092249 | data/zpg_klebanoff1955 (intermittency fit); R84; codex_queue | ? |
+| Kitsios2017a | Kitsios, V. et al. (2017). Direct numerical simulation of a self-similar adverse pressure gradient turbulent boundary layer at the verge of separation. J. Fluid Mech. 829, 392–419 | doi? | data/apg_kitsios2017; R80, R82, R84, R86; D35; D41 | ? |
+| Kitsios2017b | Kitsios, V., Sekimoto, A., Atkinson, C., Sillero, J. A., Borrell, G., Gungor, A. G., Jiménez, J. & Soria, J. Statistics and TKE budgets of β = 0, 1, 39 turbulent boundary layer DNS. Monash University figshare dataset (article 8790785), CC BY 4.0. Dataset year not stated in repo | 10.26180/5d1f2b59e66ea | data/apg_kitsios2017 (profiles and dissipation budgets); R80, R82, R84, R86; D35; D41 | ? |
+| Klebanoff1955 | Klebanoff, P. S. (1955). Characteristics of Turbulence in a Boundary Layer with Zero Pressure Gradient. NACA Report 1247 | https://ntrs.nasa.gov/citations/19930092249 | data/zpg_klebanoff1955 (intermittency fit); R84; codex_queue; D41 | ? |
 | Klein2003 | Klein, M., Sadiki, A. & Janicka, J. (2003), plane jet. details? | doi? | wanted (data/free_shear_r85 README; R85) | ? |
 | Kuroda1990 | Kuroda, A. (1990). Dr. Eng. thesis, University of Tokyo. details? | doi? | data/couette_poiseuille_kkh (reference requested by the database) | ? |
 | Kuroda1993 | Kuroda, A., Kasagi, N. & Hirata, M. (1993). Direct numerical simulation of turbulent plane Couette-Poiseuille flows: effect of mean shear on the near-wall turbulence structures. Proc. 9th Symp. Turbulent Shear Flows, Kyoto, pp. 8.4.1–8.4.6. Data: ERCOFTAC case 046 / THTLAB PC12__PG.WL1–3 | http://cfd.mace.manchester.ac.uk/ercoftac/doku.php?id=cases:case046 ; http://thtlab.jp/DNS/dns_database.html | data/couette_poiseuille_kkh; R40, R80, R89; src/turbmom/sigma.py (two-wall KKH rows) | ? |
@@ -151,7 +151,7 @@ Columns:
 | Lee2015 | Lee, M. & Moser, R. D. (2015). J. Fluid Mech. 774 (channel DNS up to Re_τ ≈ 5200). Files from Bachant mirror and archived UT Austin page. details? | 10.1017/jfm.2015.268 | data/wall_budget_dns/channel_lee_moser; D32, D33 | Drive (owner upload 2026-12-11; arXiv 1410.7809) |
 | Lee2018 | Lee, M. & Moser, R. D. (2018). Extreme-scale motions in turbulent plane Couette flows. J. Fluid Mech. 842, 128–145 | 10.1017/jfm.2018.131 ; https://lee.me.uh.edu/?p=142 | data/couette_dns_lee_moser2018; R101 | Drive |
 | Liu2026 | Liu & Sarkar (2026), round-wake LES (cross-stream integral scale). details? | arXiv:2607.10028 | data/integral_scales_free_shear README; R72 | ? |
-| Lozano-Duran2014 | Lozano-Durán, A. & Jiménez, J. (2014). Effect of the computational domain on direct simulations of turbulent channels up to Re_τ = 4200. Phys. Fluids 26, 011702 | doi? ; torroja.dmt.upm.es | data/channel_dns (Re_τ 4200); scorecard (src/turbmom/data.py) | ? |
+| Lozano-Duran2014 | Lozano-Durán, A. & Jiménez, J. (2014). Effect of the computational domain on direct simulations of turbulent channels up to Re_τ = 4200. Phys. Fluids 26, 011702 | doi? ; torroja.dmt.upm.es | data/channel_dns (Re_τ 4200); scorecard (src/turbmom/data.py); D41 | ? |
 | Luchini2017 | Luchini (2017), pipe/channel outer wake. details? | doi? | derivations | ? |
 | Lusher2026 | Lusher, D. J., Sansica, A., Coleman, G. N. & Spalart, P. R. (2026). Theor. Comput. Fluid Dyn. 40, 21 (temporal mixing layer rolling into two vortices). Statistics: JAXA DNS database. details? | 10.1007/s00162-026-00788-y ; jaxa-dns-database.jaxa.jp/vortex.html | data/free_shear_r85 (lusher2026_jaxa_timeseries.csv); R85 | ? |
 | MacDonald2016 | MacDonald, M., Chan, L., Chung, D., Hutchins, N. & Ooi, A. (2016). Turbulent flow over transitionally rough surfaces with varying roughness densities. J. Fluid Mech. 804, 130–161 | arXiv:2012.04130 | data/rough_wall_transitional (table 1); R49 | ? |
@@ -201,13 +201,14 @@ Columns:
 | Österlund2000 | Österlund, Johansson, Nagib & Hites (2000). Phys. Fluids (oil-film c_f reproducibility ±1%). details? | doi? | data/bl_zpg_oilfilm_nagib2007 README | ? |
 | Örlü2017 | Örlü et al. (2017), CICLoPE pipe friction and profiles. details? | doi? | wanted (R77) | ? |
 | Pantano2002 | Pantano, C. & Sarkar, S. (2002). J. Fluid Mech. 451. details? | doi? | wanted (data/free_shear_r85 README; R85) | ? |
+| Perry1973 | Perry, A. E. & Schofield, W. H. (1973). Mean velocity and shear stress distributions in turbulent boundary layers. Phys. Fluids 16, 2068–2074 | doi? | D41 (APG outer defect law in the maximum-shear-stress velocity scale; named only, via a web search; no open copy found) | ? |
 | Perry1982 | Perry & Chong (1982), attached-eddy hierarchy. details? | doi? | derivations | ? |
 | Perry1995 | Perry & Marusic (1995), attached-eddy model. details? | doi? | derivations | ? |
 | Pirozzoli2014 | Pirozzoli, S., Bernardini, M. & Orlandi, P. (2014). Turbulence statistics in Couette flow at high Reynolds number. J. Fluid Mech. 758, 327–343 | 10.1017/jfm.2014.529 ; https://newton.dma.uniroma1.it/couette/ | data/couette_dns; data/wall_budget_dns/couette_pirozzoli; R51, R67, R80, R92, R93, R100; D27, D33; scorecard | Drive (owner upload 2026-12-11) |
 | Pirozzoli2018 | Pirozzoli, S., Modesti, D., Orlandi, P. & Grasso, F. (2018). Turbulence and secondary motions in square duct flow. J. Fluid Mech. 840, 631–655 | 10.1017/jfm.2018.66 ; https://newton.dma.uniroma1.it/square_duct/ | data/square_duct_dns; R19, R45, R87 | ? |
 | Pirozzoli2021 | Pirozzoli, S., Romero, J., Fatica, M., Verzicco, R. & Orlandi, P. (2021). One-point statistics for turbulent pipe flow up to Re_τ ≈ 6000. J. Fluid Mech. 926, A28 | 10.1017/jfm.2021.727 ; arXiv:2103.13383 | data/pipe_dns (2021 series); data/wall_budget_dns/pipe_pirozzoli2021; D33; codex_queue | ? |
 | Pirozzoli2023 | Pirozzoli, S. (2023). Searching for the log law in open channel flow. J. Fluid Mech. 971, A15 | 10.1017/jfm.2023.616 ; https://newton.dma.uniroma1.it/open_channel/ | data/open_channel_dns; R51, R80; scorecard | ? |
-| Pirozzoli2024 | Pirozzoli, S. (2024). On the streamwise velocity variance in the near-wall region of turbulent flows. J. Fluid Mech. 989, A5 | 10.1017/jfm.2024.467 ; https://newton.dma.uniroma1.it/pipe/ | data/pipe_dns (Re_τ 500–12000); R20, R51, R67, R80; scorecard | ? |
+| Pirozzoli2024 | Pirozzoli, S. (2024). On the streamwise velocity variance in the near-wall region of turbulent flows. J. Fluid Mech. 989, A5 | 10.1017/jfm.2024.467 ; https://newton.dma.uniroma1.it/pipe/ | data/pipe_dns (Re_τ 500–12000); R20, R51, R67, R80; scorecard; D41 | ? |
 | Pirozzoli2025 | Pirozzoli, S. & Wei, T. (2025). On pressure fluctuations in the near-wall region of turbulent flows. J. Fluid Mech. 1010, A10 | 10.1017/jfm.2025.264 | data/pipe_dns (2024–2025 release); scorecard | ? |
 | Pope1978 | Pope, S. B. (1978). AIAA J. 16, 279–281 (vortex-stretching term in the ε equation). details? | 10.2514/3.7521 | R78 (listing only); D18 | ? |
 | Pope2000 | Pope, S. B. (2000). Turbulent Flows (book); ch. 5 public figure set (pope.mae.cornell.edu). details? | doi? | data/intermittency_free_shear (figs. 5.40, 5.43); R18, R64, R75, R78; validation/turbmom_free_shear.py, turbmom_round_wake_budget.py | ? |
@@ -215,7 +216,7 @@ Columns:
 | Pot1979 | Pot (1979). NLR TR-79063 (plane wake). details? | doi? | R47 | ? |
 | Pozuelo2022 | Pozuelo et al. (2022), KTH pressure-gradient boundary layers. details? | doi? | R14 | ? |
 | Prabhu1972 | Prabhu, A. & Narasimha, R. (1972). J. Fluid Mech. 54. details? | doi? | R78 (abstract only) | ? |
-| Prandtl1942 | Prandtl, L. (1942). ZAMM 22 (free-shear eddy viscosity ν_t ∝ b ΔU). details? | doi? | R56, R57, R63, R78; wanted | ? |
+| Prandtl1942 | Prandtl, L. (1942). ZAMM 22 (free-shear eddy viscosity ν_t ∝ b ΔU). details? | doi? | R56, R57, R63, R78; wanted; D41 | ? |
 | Prandtl1945 | Prandtl, L. (1945). Nachr. Akad. Wiss. Göttingen (one-equation model). details? | doi? | R78; derivations; wanted | ? |
 | Ramaprian1982 | Ramaprian, Patel & Sastry (1982), plane wake. details? | doi? | R47 | ? |
 | Ramaprian1985 | Ramaprian, B. R. & Chandrasekhara, M. S. (1985). J. Fluids Eng. 107 (plane jet). details? | doi? | overlay in data/plane_jet_temporal; R51, R79; wanted (R85) | ? |
@@ -231,7 +232,7 @@ Columns:
 | Sadeghi2018 | Sadeghi, H., Oberlack, M. & Gauding, M. (2018). J. Fluid Mech. 854 (temporal plane jet). details? | doi? | wanted (R79) | ? |
 | Samie2018 | Samie et al. (2018). J. Fluid Mech. 851 (Melbourne, Re_τ 6000–20000). details? | doi? | wanted (R77) | ? |
 | Schlatter2009 | Schlatter et al. (2009). Bulletin APS 54:19, page 59. details? | doi? | cited in data/bl_dns and data/wall_budget_dns/zpg file headers | ? |
-| Schlatter2010 | Schlatter, P. & Örlü, R. (2010). J. Fluid Mech. 659 (ZPG boundary-layer DNS). Data: KTH archive. details? | https://www.mech.kth.se/~pschlatt/DATA/ | data/bl_dns; data/wall_budget_dns/zpg; R15, R48, R67, R80–R82, R84, R88, R94; D8; scorecard | ? |
+| Schlatter2010 | Schlatter, P. & Örlü, R. (2010). J. Fluid Mech. 659 (ZPG boundary-layer DNS). Data: KTH archive. details? | https://www.mech.kth.se/~pschlatt/DATA/ | data/bl_dns; data/wall_budget_dns/zpg; R15, R48, R67, R80–R82, R84, R88, R94; D8; scorecard; D41 | ? |
 | Schwarz1961 | Schwarz & Cosart (1961), wall jet. details? | doi? | data/wall_jet_gupta2020 (SC1 rows) | ? |
 | Shah2010 | Shah (2010), AFMC paper on equilibrium boundary layers (owner upload; lists Re_θ and β_max only). details? | doi? | R86 (not usable) | ? |
 | She2017 | She, Z.-S., Chen, X. & Hussain, F. (2017). J. Fluid Mech. 827, 322. details? | doi? | derivations | ? |
@@ -271,9 +272,10 @@ Columns:
 | Verzicco1996 | Verzicco & Orlandi (1996), staggered finite-difference solver. details? | doi? | data/pipe_dns README (solver reference) | ? |
 | Wang2026 | Wang, T., Zhang, C. & Zhao, Y. (2026). Asymmetric particle transport in turbulent flows within concentric annular ducts. J. Fluid Mech. 1037, A18 | 10.1017/jfm.2026.11697 ; arXiv:2605.26981 | data/annulus_wang2026; R40, R87, R90, R93 | ? |
 | WatanabeND | Watanabe et al., temporal jets. details? | doi? | wanted (R79) | ? |
+| Wei2023 | Wei, T. & Knopp, T. (2023). Outer scaling of the mean momentum equation for turbulent boundary layers under adverse pressure gradient. J. Fluid Mech. 958, A9 | https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/outer-scaling-of-the-mean-momentum-equation-for-turbulent-boundary-layers-under-adverse-pressure-gradient/5463DD82D193A315C0313F9C646B8423 | D41 (abstract only, via a web search; open-access status not checked) | ? |
 | Weisbrot1988 | Weisbrot & Wygnanski (1988), forced mixing layer. details? | doi? | wanted (R70) | ? |
 | Westerweel2009 | Westerweel, J., Fukushima, C., Pedersen, J. M. & Hunt, J. C. R. (2009). Momentum and scalar transport at the turbulent/non-turbulent interface of a jet. J. Fluid Mech. 631, 199–230 | doi? | data/intermittency_free_shear; R75, R78 | ? |
-| Weygandt1989 | Weygandt, J. H. & Mehta, R. D. (1989). Asymptotic behavior of a flat plate wake. JIAA TR-95, Stanford University (NASA-CR-185917) | https://ntrs.nasa.gov/api/citations/19890019956/downloads/19890019956.pdf | data/plane_wake_weygandt_mehta1989; R47, R51, R64, R66, R70, R85; validation/turbmom_wake.py | ? |
+| Weygandt1989 | Weygandt, J. H. & Mehta, R. D. (1989). Asymptotic behavior of a flat plate wake. JIAA TR-95, Stanford University (NASA-CR-185917) | https://ntrs.nasa.gov/api/citations/19890019956/downloads/19890019956.pdf | data/plane_wake_weygandt_mehta1989; R47, R51, R64, R66, R70, R85; validation/turbmom_wake.py; D41 | ? |
 | Weygandt1993 | Weygandt & Mehta (1993), flat-plate wake experiment (as cited by Moser et al. 1998). details? | doi? | data/plane_wake_moser1998 README; R55 | ? |
 | Wilcox1988 | Wilcox (1988), k–ω model constants. details? | doi? | src/turbmom/komega.py | ? |
 | Wilcox2006 | Wilcox (2006), k–ω model (cross-diffusion, stress limiter, f_β). details? | doi? | src/turbmom/sigma.py, komega.py; R62, R77, R78 | ? |
