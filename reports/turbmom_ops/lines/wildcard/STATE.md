@@ -11,7 +11,10 @@ this file are screen-grade and are never quoted as results.
   (channel and pipe from the foundation) does not apply to it; flagged to the coordinator.
 - Audition 1: KEEP (screen-grade). Coordinator reserved D45 for it and ruled: claim lane as derivation + judge
   DERIVATION; entry exam not applicable; needs second-opinion judge ("judged, second opinion pending").
-- Next: write D45 (draft in `A1_class_bound_draft.md`) with its check script; wait for the prior-art report.
+- D45 written on this branch (`reports/turbmom_derivations.md`), check script `validation/turbmom_d45_class_bound.py`
+  + `.log`; prior-art report read (`prior_art_reports/wildcard_wake_jet_bound.md`); cites D46 (nonlocal, exact
+  reduction). Sent to the coordinator for judge DERIVATION and the second-opinion judge.
+- Next: answer the judges; then audition 2 (a transport foundation; the entry exam is owed by it).
 
 ## Log
 
@@ -52,3 +55,8 @@ end is approached by top-hat-like members, as the proof says. Uniform nu_t repro
 0.446). Log: `sketches/a1_class_bound.log`. **KEEP**: goes to the claim lane as D45.
 Open checks: the nonlocal lead's screen figure 0.50 for nu_t = c U_s b (asked which width b; with b = y_half the
 closed form is 0.446); the coordinator's prior-art report.
+
+**D45 (2026-12-11).** Upper end ½ sharp (top-hat family 0.4989); the lower end ¼ is valid but not sharp (members stop
+at 0.33-0.39; θ is near 1 wherever the profile falls near the axis). Named classic members: uniform ν_t 0.446,
+constant mixing length l = β y_half 0.443, ν_t ∝ f 0.456. The nonlocal lead's 0.50 (Villermaux closure, width
+δ_ω) is outside class C (a profile functional), consistent.
