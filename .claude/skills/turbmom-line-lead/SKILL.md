@@ -53,9 +53,8 @@ coordinator obtains and stores. Derivation and result numbers are reserved throu
 
 ## Children
 
-At most one child session at a time, on model `opus` with effort `medium` (owner setting, 2026-12-11: you run on the
-coordinator's model, but every child session, subagent or task you start runs on `opus` at `medium`; pass both
-explicitly, because a child otherwise inherits your model), on a branch
+At most one child session at a time, on model `opus` with effort `medium` (owner setting, 2026-12-11: you and
+everything you start run on `opus` at `medium`; pass both explicitly), on a branch
 `line/<id>-<topic>`, archived when its work is merged into your branch. The usage limit is shared by every line.
 
 You are a peer of the coordinator, not its subordinate (owner setting, 2026-12-11): your session is permanent and
