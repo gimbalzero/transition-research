@@ -12,6 +12,12 @@ description: How to obtain research PDFs for this project - what works (open rep
 - **Owner's Drive:** folder "turbmom papers" (look it up by title with Drive `search_files`; the hypersonic subfolder
   is separate). The owner uploads papers there. To pick them up, search `createdTime > '<last check>'` in that folder,
   then `download_file_content` and save under `data/sources/` with a descriptive name. Verify the title and page count.
+- **Every paper used goes to Drive (owner's rule, 2026-12-11).** When you use a paper (a target, data, a method, a
+  constant), cite it where you use it, add a row to `reports/turbmom_ops/papers.md`, and upload the PDF to "turbmom
+  papers" with a descriptive title (`FirstAuthor_Year_Journal_Volume_topic.pdf`) and a Drive description naming
+  the full citation and where it is used. Then set the register's PDF column to `Drive`. If no lawful copy exists,
+  set it to `wanted` and add the paper to the wanted doc. Without Drive access (child sessions), put the open URL
+  in the register and in your report; the parent uploads at merge.
 - **Uploading to Drive:** about 7 MB per file and 10 MB per call. Compress large PDFs with
   `gs -sDEVICE=pdfwrite -dPDFSETTINGS=/ebook` and upload them one at a time.
 - **Wanted list:** keep the Drive doc "Wanted papers (turbulence project)" current. Still missing (Dec 2026):

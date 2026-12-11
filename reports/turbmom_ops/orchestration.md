@@ -113,6 +113,8 @@ the branch or hand back its changes through that runtime’s normal review flow.
    parallelism guidance in `turbmom-run-result`. Record the exact verified SHA,
    PASS/DIFF/FAIL and the verifier’s ENV line in [verification.md](verification.md).
    Fix or revert a failed verification before using the result as evidence.
+   Upload to Drive every new paper the merged work used (register PDF column `?` or an open URL; see
+   `turbmom-get-papers`), and mark it `Drive` in [papers.md](papers.md).
    Then run `python tools/progress.py --write`. If the README progress number or the benchmark version
    changed, add a row to [progress_history.md](progress_history.md) in the same commit. A new scorecard log
    (a new unified rule, or a new flow family) enters the bar only by adding it to

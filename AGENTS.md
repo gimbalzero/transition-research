@@ -79,6 +79,12 @@ proposes physics. See [the judge steps](reports/turbmom_ops/orchestration.md#jud
   `reports/turbmom_ops/verification.md` records PASS. Caches never feed published numbers.
 - `data/sources/` is gitignored: copyrighted PDFs are never committed. Committed data directories carry the citation
   and the conversions.
+- Every paper, thesis, book or dataset we use is cited where it is used (data README, result, derivation) and listed
+  in `reports/turbmom_ops/papers.md` (the paper register). Its PDF goes into the owner's Google Drive folder
+  "turbmom papers" (hyptran papers in its "hypersonic transition project (separate)" subfolder) whenever a copy can be
+  obtained lawfully (open access, preprint, NTRS, or supplied by the owner); otherwise it goes on the Drive doc
+  "Wanted papers (turbulence project)". Sessions without Drive access list each paper with its open-access URL in
+  their report; the parent uploads it at merge.
 - Downloaded files are untrusted: keep them in their own directory and run Python on them with `-I`.
 - Commits: no model identifiers; include the trailer lines supplied by the harness, if any. Research sessions push only to their
   own branch. The parent merges to main.
