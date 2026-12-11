@@ -37,10 +37,22 @@ Repeat interpolation on thinned source grids and disclose unresolved points.
   budget files use slightly different streamwise averaging windows at
   the same nominal station, with matching Re_τ within 0.1%. Interpolate each
   on its own y/δ99 grid and preserve that averaging-window limitation.
+- [Lee & Moser, JFM 774 (2015)](https://doi.org/10.1017/jfm.2015.268),
+  nominal Re_τ = 1000 and 5200 plane channels. `channel_lee_moser/` holds
+  the mean, velocity fluctuation and k-budget tables. Use columns 4 of the
+  mean, 9 and 6 of the fluctuations, and 8 and 3 of the budget for
+  dU⁺/dy⁺, k⁺, uv⁺, positive ε⁺ and production, respectively. All three
+  profile grids match exactly. Here the outer length is the half-depth h.
+  The Texas archive returned HTTP 503. The six raw files from the
+  [pinned Bachant mirror](https://github.com/petebachant/boundary-layer-turbulence-modeling/tree/3d8e583d585a543c5ba3537756c132ea8dd4cde0/data/lee-moser-channel)
+  matched the [independent published checksums](https://github.com/ritikmangotra22/pressure-strain-ml-baselines/blob/5b2752d5ccbc7e714eee9b79531ddd4a33513196/data/raw/lee_moser_2015/SHA256SUMS.txt)
+  byte for byte before whitespace normalization. The archived [original
+  Re_τ = 5200 k budget](https://web.archive.org/web/20190419184311id_/http://turbulence.ices.utexas.edu:80/channel2015/data/LM_Channel_5200_RSTE_k_prof.dat)
+  matched the same checksum.
 
 Source tables are preserved with line endings and trailing whitespace normalized.
-Both archives give wall units. Define the planar boundary-layer width
-as in D8, W = ∫(ν U_y − uv) dy / τ_wall over the published profile.
+The archives give wall units. Define the stress width as in D8,
+W = ∫(ν U_y − uv) dy / τ_wall over the published profile.
 In the reduction, the production from the measured shear component and
 the published budget production are printed separately. The 0.05 point
 is included as an extra diagnostic. Thinning every second source sample
@@ -64,11 +76,38 @@ diagnostic prints |uv|²/(sqrt(k) W ε) at the same wall stations. These
 wall-region values provide a comparison for the free-layer observation,
 with W defined from the wall stress.
 
+## Channel extension
+
+The same reduction and D33 inversion give the following pointwise caps.
+The Hoyas–Jiménez rows are the original D33 comparisons.
+
+| Channel DNS | Re_τ | L_c/h at y/h = 0.40 | 0.50 | 0.60 |
+| --- | ---: | ---: | ---: | ---: |
+| Hoyas–Jiménez | 550 | 0.636 | 0.661 | 0.656 |
+| Hoyas–Jiménez | 950 | 0.682 | 0.696 | 0.690 |
+| Lee–Moser | 1001 | 0.726 | 0.737 | 0.726 |
+| Hoyas–Jiménez | 2000 | 0.804 | 0.798 | 0.777 |
+| Lee–Moser | 5186 | 0.856 | 0.850 | 0.829 |
+
+The cap rises again from Re_τ ≈ 2000 to ≈ 5200 at these stations.
+The shift is about 6.5% at y/h = 0.50. All 20 new B/D27 comparisons
+change by at most 0.02% when thinned, and the finite pointwise caps
+change by at most 0.15%. At Re_τ ≈ 5200 and y/h = 0.10, Λ exceeds
+2.86y, so the assumed D33 form has no finite positive cap there. The
+result supports a mid-channel trend through the sampled Reynolds numbers.
+The comparison uses two DNS archives and finite-Re profiles.
+
+The [Klebanoff ZPG profile](../zpg_klebanoff1955/README.md) tabulates
+the published turbulent occupancy fit and records the source thickness
+convention.
+
 ## Remaining source gaps
 
 - [Pirozzoli pipe DNS](https://newton.dma.uniroma1.it/pipe/) publishes the
   matching mean and Reynolds stresses for the existing pipe profiles.
-  The index and those profile files expose no pointwise k dissipation.
+  The current and 2021 profile releases expose no pointwise k dissipation.
+  The [2021 paper](https://arxiv.org/abs/2103.13383) plots a combination
+  that includes viscous diffusion in figure 13.
   The El Khoury et al. article was identified ([DOI](https://doi.org/10.1007/s10494-013-9482-8));
   no paired archive was recovered from the available KTH paths.
 - [Pirozzoli Couette DNS](https://newton.dma.uniroma1.it/couette/) publishes
@@ -79,7 +118,7 @@ with W defined from the wall stress.
   dissipation and its location. The peak does not supply a wall-normal
   dissipation profile.
 
-The tested ZPG portion is complete. Pipe, Couette and open-channel
-pointwise tests are blocked on paired budget data.
+The ZPG and plane-channel reductions are complete. Pipe, Couette and
+open-channel pointwise tests need paired budget data.
 
-Replay with `python tools/verify_logs.py --jobs 2 validation/turbmom_wall_budget_dns.py`.
+Replay with `python tools/verify_logs.py --jobs 2 validation/turbmom_wall_budget_dns.py validation/turbmom_d33_outer_cap_from_true_eps.py`.

@@ -54,6 +54,20 @@ def sillero_cases():
         yield f"Sillero et al. {profile_path.stem.split('.')[-1]}", mean, (reference[:, 0], eps, prod)
 
 
+def lee_moser_cases():
+    folder = BUDGET / "channel_lee_moser"
+    for label in (1000, 5200):
+        prefix = f"LM_Channel_{label}"
+        profile = np.loadtxt(folder / f"{prefix}_mean_prof.dat", comments="%")
+        stress = np.loadtxt(folder / f"{prefix}_vel_fluc_prof.dat", comments="%")
+        budget = np.loadtxt(folder / f"{prefix}_RSTE_k_prof.dat", comments="%")
+        if any(not np.array_equal(profile[:, :2], table[:, :2]) for table in (stress, budget)):
+            raise ValueError(f"Mean, stress and budget wall units differ for {prefix}")
+        eta, yplus = profile[:, :2].T
+        mean = (eta, yplus, stress[:, 8], -stress[:, 5], profile[:, 3])
+        yield f"Lee–Moser {label}", mean, (eta, budget[:, 7], budget[:, 2])
+
+
 def reduce_case(mean, budget, stride):
     eta, yplus, k, tau, shear = (column[::stride] for column in mean)
     eta_budget, eps, production = (column[::stride] for column in budget)
@@ -91,6 +105,17 @@ def reduce_case(mean, budget, stride):
     }
 
 
+def case_lines(name, fine, change, thickness):
+    yield f"\n{name}: Re_tau {fine['Re_tau']:.1f}; W/{thickness} {fine['W/delta']:.3f}"
+    for label, values in fine.items():
+        if isinstance(values, np.ndarray):
+            if thickness == "h":
+                label = label.replace("/delta", "/h")
+            yield f"{label:19s}" + " ".join(f"{v:6.3f}" for v in values)
+    yield f"{'thinning change %':19s}" + " ".join(f"{100*v:6.2f}" for v in change)
+    yield f"{'<=2% change':19s}" + " ".join(f"{'yes' if v <= 0.02 else 'no':>6s}" for v in change)
+
+
 def main():
     lines = ["Published ZPG DNS dissipation; comparisons fixed before reduction",
              "Sillero budgets use minus half the sum of the three normal-stress dissipation terms.",
@@ -105,18 +130,20 @@ def main():
         stable_values.extend(fine["B/D27"][resolved])
         if fine["Re_tau"] >= 1200:
             high_re_profiles.append(fine["B/D27"])
-        lines.append(f"\n{name}: Re_tau {fine['Re_tau']:.1f}; W/delta99 {fine['W/delta']:.3f}")
-        for label, values in fine.items():
-            if isinstance(values, np.ndarray):
-                lines.append(f"{label:19s}" + " ".join(f"{v:6.3f}" for v in values))
-        lines.append(f"{'thinning change %':19s}" + " ".join(f"{100*v:6.2f}" for v in change))
-        lines.append(f"{'<=2% change':19s}" + " ".join(f"{'yes' if ok else 'no':>6s}" for ok in resolved))
+        lines.extend(case_lines(name, fine, change, "delta99"))
     lines.append(f"\nResolved B/D27 range: {min(stable_values):.3f} to {max(stable_values):.3f} "
                  f"({len(stable_values)} rows)")
     high_re = np.array(high_re_profiles)
     for i, eta in enumerate(POINTS):
         lines.append(f"Re_tau >= 1200, y/delta99 {eta:.2f}: B/D27 "
                      f"{high_re[:, i].min():.3f} to {high_re[:, i].max():.3f}")
+    lines.append("\nPublished plane-channel DNS dissipation (Lee–Moser)")
+    lines.append("y/h                " + " ".join(f"{x:6.2f}" for x in POINTS))
+    for name, mean, budget in lee_moser_cases():
+        fine = reduce_case(mean, budget, 1)
+        coarse = reduce_case(mean, budget, 2)
+        change = np.abs(coarse["B/D27"] / fine["B/D27"] - 1)
+        lines.extend(case_lines(name, fine, change, "h"))
     output = "\n".join(lines) + "\n"
     print(output, end="")
     Path(__file__).with_suffix(".log").write_text(output)
