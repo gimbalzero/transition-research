@@ -1,0 +1,5 @@
+TMR flat plate, SA-noft2, Re = 5e6/unit length, incompressible 2-D RANS (rans2d.py)
+reference C_f(0.97): FUN3D incompressible, 545x385 grid = 0.002729; CFL3D compressible M=0.2, 545x385 = 0.002706
+reference C_D (compressible M=0.2, 545x385): CFL3D 0.002860, FUN3D 0.002852
+  grid (cells)  iters  C_f(0.97) err vs inc       C_D err vs CFL3D nut/nu max final dvel final dturb
+       272x192    787   0.002723    -0.0021  0.002855      -0.0018      381.1    8.3e-12     7.6e-10

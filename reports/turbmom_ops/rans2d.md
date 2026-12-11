@@ -37,13 +37,12 @@ Every row: two (or three) grids; "change" is the change between the two finest g
 | 2a | Channel Re_tau 550, SA | C_f vs sa.py (default grid) | 0.005893 | 0.005915 (96 cells) | 0.005899 (192 cells) | +0.11% | -0.27% | PASS (< 0.5%) |
 | 2b | Channel Re_tau 550, k-omega 2006 | C_f vs komega.py on the same wall-normal points | 0.005822 / 0.005879 / 0.005894 | 0.005835 (192, y1+ 0.25) | 0.005902 (240, y1+ 0.1) | +0.13% | - | PASS (< 0.5%) |
 | 2b | same | C_f vs komega.py default grid | 0.005951 | 0.005897 (160, y1+ 0.1) | 0.005902 (240, y1+ 0.1) | -0.82% | +0.08% | FAIL at 0.5%: closure wall-condition sensitivity, see below |
-| 3a | TMR flat plate, SA | C_f at x = 0.97 | 0.0027291 (FUN3D incompressible, 545x385); same grids 0.0027204 / 0.0027266 | 0.002717 (69x49) | 0.002719 (137x97) | -0.37% (vs finest FUN3D); -0.28% (vs FUN3D on 137x97) | +0.08% | PASS |
-| 3a | same | C_D (reference length 2) | 0.002860 (CFL3D, M 0.2) | 0.002806 (69x49) | 0.002835 (137x97) | -0.9% | +1.0% | converged within 2%; compressible reference only |
+| 3a | TMR flat plate, SA | C_f at x = 0.97 | 0.0027291 (FUN3D incompressible, 545x385); on the same grids 0.0027266 (137x97), 0.0027285 (273x193) | 0.002719 (137x97) | 0.002723 (273x193) | -0.21% vs finest FUN3D; -0.20% vs FUN3D on 273x193 | +0.15% (69x49 -> 137x97: +0.08%) | PASS |
+| 3a | same | C_D (reference length 2) | 0.002860 (CFL3D, M 0.2, 545x385) | 0.002835 (137x97) | 0.002855 (273x193) | -0.18% | +0.7% (69x49 -> 137x97: +1.0%) | PASS (compressible reference; no incompressible C_D published) |
 | 3b | TMR backward step, SA | reattachment x_r/H | 6.066 (CFL3D C_f file, second-finest grid; TMR page: "near 6.1") | 6.304 (TMR level 4) | 6.193 (TMR level 3) | +2.1% | -1.8% | PASS at 2% between grids; 2.1% above CFL3D |
 | 3b | same | upstream C_f(x/H = -4) / U_c^2 | 0.002978 (CFL3D) | 0.003089 | 0.002991 | +0.4% | -3.2% | grid change > 2% |
 
-The 273x193 flat plate and the level-2 step (one level below TMR's reference grid) are recorded in the
-addendum below when they finish.
+The level-2 step (one level below TMR's reference grid) is recorded in the addendum when it finishes.
 
 Reading the k-omega row: Wilcox's smooth-wall condition omega = 6 nu/(beta y1^2) at the first point makes the
 discrete solution depend on the first point's height in both codes. komega.py moves -4.7% / -2.2% / -1.2% when it
@@ -67,7 +66,7 @@ U_c = 1.056 at x/H = -4, and C_f is compared after referring it to that velocity
 | turbmom_rans2d_laminar.py | Poiseuille (5 solves), Gartling step at 150x40, 300x80, 450x120 | 21 s + 147 s + about 6 min |
 | turbmom_rans2d_channel.py | SA 2 grids, k-omega 4 grids, 1-D references | about 3 min (each 2-D channel 10-50 s, 1500-3000 iterations) |
 | turbmom_rans2d_flatplate.py | TMR 69x49 (274 it), 137x97 (444 it) | 16 s + 213 s |
-| turbmom_rans2d_flatplate_273.py | TMR 273x193 | see addendum |
+| turbmom_rans2d_flatplate_273.py | TMR 273x193 (787 it, about 5.4 s per iteration) | 71 min (too long for routine verification; run alone) |
 | turbmom_rans2d_backstep.py | TMR levels 4 (442 it), 3 (1199 it) | 40 s + 797 s |
 | turbmom_rans2d_backstep_l2.py | TMR level 2 | see addendum |
 | tests/test_rans2d.py | 4 tests | 22 s |
