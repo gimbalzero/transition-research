@@ -91,3 +91,23 @@ def test_curved_channel_inlet_outlet_mass_and_symmetry():
     assert abs(fout - fin) < 1e-10 * fin
     assert np.abs(s.F[s._side_faces("N")]).max() < 1e-12
     assert s.continuity_residual() < 1e-10
+
+
+def test_lu_reuse_same_fixed_point():
+    """GMRES preconditioned with a reused LU factor converges to the direct-solve solution (SA, curved channel)."""
+    nx, ny = 24, 16
+    X, Y = np.meshgrid(np.linspace(-1, 2, nx + 1), R.geometric(0.0, 1.0, ny, 2e-3), indexing="ij")
+    bump = 0.1 * np.exp(-((X[:, :1] - 0.5) / 0.3) ** 2)
+    Y = bump + (1 - bump) * Y
+    out = []
+    for k in (0, 6):
+        s = C.Solver(X, Y, nu=1e-4, W=C.CSide.uniform(ny, C.INLET, u=1.0, nut=3e-4), E=C.CSide.uniform(ny, C.OUTLET),
+                     S=C.CSide.uniform(nx, C.WALL), N=C.CSide.uniform(nx, C.SYM), closure=C.SA(cfl=3.0),
+                     nut_relax=0.5, lu_reuse=k)
+        s.u[:] = 1.0
+        s.set_state(s.get_state())
+        s.solve(iters=600, tol=1e-10, cfl=50, anderson=8)
+        out.append(s.u.copy())
+        if k:
+            assert s.lin_stats["gmres"] > 0
+    assert np.abs(out[0] - out[1]).max() < 1e-7

@@ -13,7 +13,8 @@ is p_inf = p0 - 1/2. C_p = (p - p_inf) / (1/2), C_f = tau_w / (1/2). SA-noft2 wi
 Start-up: uniform u = 1, nu~ = 3 nu; phase 1 with a fixed inflow speed 1.0 (pseudo-time CFL ramp 1.05^k up to 50,
 Anderson depth 8 from iteration 100) until the iteration change is below 1e-6; phase 2 switches the total-pressure
 inflow on (speed relaxed by p0_relax per iteration) and iterates to 1e-8 (rans2d's convergence measure). The finer
-grid starts from the coarser solution (injection: each coarse cell covers 2 x 2 fine cells).
+grid starts from the coarser solution (injection: each coarse cell covers 2 x 2 fine cells). Linear solves: LU factor
+reused for up to 10 outer iterations as the preconditioner of GMRES (relative residual 1e-10); same fixed point.
 """
 import os
 import sys
@@ -45,7 +46,7 @@ def solver(name, p0_relax=0.0):
     nx, ny = X.shape[0] - 1, X.shape[1] - 1
     return C.Solver(X, Y, nu=NU, W=C.CSide.uniform(ny, C.INLET, u=1.0, p0=P0, nut=3 * NU),
                     E=C.CSide.uniform(ny, C.OUTLET), S=C.CSide.uniform(nx, C.WALL), N=C.CSide.uniform(nx, C.SYM),
-                    closure=C.SA(cfl=3.0), nut_relax=0.3, p0_relax=p0_relax)
+                    closure=C.SA(cfl=3.0), nut_relax=0.3, p0_relax=p0_relax, lu_reuse=10, lin_tol=1e-10)
 
 
 def prolong(sc, sf):
@@ -77,7 +78,8 @@ def run(name, start=None, log=sys.stderr):
     s.p0_relax = 0.1
     it2 = s.solve(iters=2000, tol=1e-8, cfl=50.0, anderson=8, verbose=50)
     dt = time.time() - t
-    print(f"[{name}] phase 1 {it1} it, phase 2 {it2} it, {dt:.0f} s, {dt / max(it1 + it2, 1):.2f} s/it", file=log)
+    print(f"[{name}] phase 1 {it1} it, phase 2 {it2} it, {dt:.0f} s, {dt / max(it1 + it2, 1):.2f} s/it,"
+          f" linear solves {s.lin_stats}", file=log)
     return s, it1 + it2, dt
 
 
