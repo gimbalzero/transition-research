@@ -56,3 +56,34 @@ Files: /tmp/claude-0/s/755704392552/scratchpad/wt_d47/reports/turbmom_derivation
 ```
 
 Parent note: finding 4 is out of date. von Kármán (1930) was registered in the paper register on main at a49983d, after the judged commit was cut.
+
+## Report 3 (2026-12-11, revision 2 at 5190e1c)
+
+```
+JUDGE REPORT  mode=DERIVATION  item=D47  commit=5190e1c (revision 2)
+VERDICT: SOUND WITH LIMITS
+Statement 1 is now complete under A0-A3, and Statement 2 is mostly worded with care. But the heading and item 6 still state the result without A0, and the F1 numbers have no committed convergence check.
+
+FINDINGS (most serious first)
+1. The heading and the falsifier still contradict F1. Heading (derivations.md:4250): "a single-intensity, S-homogeneous, ν-free closure leaves the log layer undetermined". It carries no A0. Item 6 (:4319-4320): "Falsifier: a closure in 𝒦₀ with a determinate log layer. L1-L3 say none exists under A2." F1 is a closure in 𝒦₀ that selects κ. Both sentences claim more than Statement 1.
+2. "Determinate" is stronger than Statement 2's "selected if a log layer exists". 5.5 (:4306-4307) says "F1 is a determinate κ with no drift", and 8(b) (:4326) says "items 5.5 and 5a show a determinate κ is possible". Statement 2 itself (:4283-4287) is properly conditional: it says "can", "exists only if the inner solution lands on C = 0, which F1 does not show", and it rests on one example stated as existential.
+3. The wall boundary conditions are not stated, and the "inner/outer" framing hides that the question can be decided. Momentum q⁺² = 1 − S⁺ is exact from the wall, so the F1 ODE and its first integral hold over the whole layer, with S = 1 at the wall. I evaluated the first integral there: w²(S=1) = 1/3 + 2C. A zero-flux wall condition (w = 0) gives C = −1/6, which is not the separatrix. On C = 0 the wall flux is nonzero (|w| = 1/√3) and S′ is singular at the wall. The entry flags existence as open (:4286, 8(b′)), but it does not say which wall conditions are meant, and "outer equations" (:4285) is a misnomer.
+4. (c) Convergence: the committed script runs one tolerance with one method (LSODA, rtol 1e-12). The log shows no two-resolution check. I reran four ways (LSODA at 1e-12 and 1e-9, DOP853, Radau) and all agree to 4 digits: C=0 gives 1.4172/1.4145/1.4142, and C=1e-8 gives 1.4174/1.4291/3.0863. So the numbers stand, but the project rule is not met in the committed log.
+5. Labels: "y+ − y0 = 1e2…" in the log and "10², 10³, 10⁴ wall units" at :4280 are values of the integration variable, counted from S = 0.05 at t = 1. They are not wall distances, because no wall is constructed. The script prints a stale "revision 1" header. Its docstring omits F1 and V. Docstring L4 asserts that every free shear layer has U″ = 0 "inside its stress-carrying region", which the script does not show.
+
+Checks I made myself:
+- First integral: re-derived by hand from m=1, g=Π², h=1, ν kept: S²(1−S) = ½((1−S)S′/S)′, and w ww′ gives w² = 2S² − (8/3)S³ + S⁴ + 2C. It is correct.
+- κ_eff: on C=0, κ_eff = √(2 − 8S/3 + S²)/(1−S) ≈ √2(1 + S/3). At t=1e2 (S ≈ 0.0063) this gives 1.4172, which matches.
+- The general formula κ² = (G′−F′)/H is marked "not re-derived here" (:4281-4282) and is listed in 8(b′). That is adequate.
+- (a) Statement 1 is complete: under A0, Π*²m(Π*)=1 has a unique root by A2, so q is constant, transport vanishes and the energy residual is S·q²(m−g). A0 sits in the statement (:4273-4275) and in the table (:4292). "Production" is now defined (:4264).
+- (e) Report 2 finding 2 is resolved: a grep finds no "most general", "supplies the missing" or "more ratios". Finding 3 is resolved: 5.5 now limits the drift cost to the power-law construction. Report 2 finding 4 (von Kármán) is in papers.md:427.
+- verify_logs: OK.
+
+WHAT IT MAY CLAIM: under A0 (molecular stress dropped exactly), a steady 𝒦₀ closure under A2 has either no constant-stress equilibrium or an arbitrary S(y), so κ is undetermined. With the molecular stress kept, one 𝒦₀ example has a one-parameter family of solutions, of which only C = 0 is logarithmic, with κ = √2 and q⁺ → 1.
+
+WHAT IT MAY NOT CLAIM: the heading or item 6 without A0. That F1 produces a log layer, or that κ is "determinate", from any wall condition. That F1's behaviour is generic in 𝒦₀, or that the κ² formula is established. That the ODE numbers are convergence-checked in the committed log.
+
+NOT CHECKED: an independent quadrature of y(S) (my brentq bracket failed, so I used the asymptotic expansion instead); items 5.6, 5.7 and 8(c)-(e); prior art; files outside D47, the script, the log and papers.md.
+
+Files: /tmp/claude-0/s/755704392552/scratchpad/wt_d47/reports/turbmom_derivations.md (D47 at 4250-4336), /tmp/claude-0/s/755704392552/scratchpad/wt_d47/validation/turbmom_d47_scale_source.py, /tmp/claude-0/s/755704392552/scratchpad/wt_d47/validation/turbmom_d47_scale_source.log, my rerun script /tmp/claude-0/s/755704392552/scratchpad/d47chk.py
+```
