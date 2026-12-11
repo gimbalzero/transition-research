@@ -21,3 +21,14 @@ def test_progress_rules():
         assert dict((f["key"], p) for f, p, _ in r["fam"])["sep"] == 0   # no solver can run them yet: failed
         assert 0.0 <= r["total"] <= 1.0
         assert r["total"] <= (len(spec["families"]) - 1) / len(spec["families"])
+
+
+def test_excluded_quantities_are_not_counted(tmp_path, monkeypatch):
+    import progress as P
+    log = tmp_path / "x.log"
+    log.write_text("| Row | Quantity | Target | Flag | A |\n|---|---|---|---|---|\n"
+                   "| flow, a | err (fixed wall) | 1 | no | +0.1% ✓ |\n"
+                   "| flow, a | err (moving wall) | 1 | no | +0.1% ✓ |\n\n")
+    monkeypatch.setattr(P, "ROOT", tmp_path)
+    fam = [{"key": "w", "rows": {"flow": 1}, "row_prefixes": ["flow"], "exclude_quantities": ["(moving wall)"]}]
+    assert P.read_rows("x.log", "A", fam) == {"w": 1}

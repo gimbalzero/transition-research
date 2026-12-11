@@ -1,7 +1,7 @@
 {
- "version": 2,
- "frozen": "2026-12-11 (v2: separated rows added; v1 rows unchanged)",
- "note": "Benchmark v1 for the README progress bar. Families are weighted equally. A family's score is rows passed / rows in the benchmark (a row the rule cannot run counts as failed; a value marked * (solver stop test not met) counts as failed). A family with no benchmark rows yet scores 0 and still counts. Only logs that reports/turbmom_ops/verification.md records as PASS are read. Changing this file starts a new version; record it in the history. Per-row logs (scorecard_k format) are matched by row_prefixes; a cell passes only with ✓ and without * (stop test not met) or † (primary and coarse grids differ by more than 2%). v2 (2026-12-11): the separated-flow family gets five frozen rows, one geometric length per case (reports/turbmom_ops/separated_benchmark_proposal.md, rows 1, 2, 4, 6, 7). No solver can run them yet, so they count as failed; v1 rows and bands are unchanged.",
+ "version": 3,
+ "frozen": "2026-12-11 (v3: KKH moving-wall rows no longer counted; v2: separated rows added)",
+ "note": "Benchmark v1 for the README progress bar. Families are weighted equally. A family's score is rows passed / rows in the benchmark (a row the rule cannot run counts as failed; a value marked * (solver stop test not met) counts as failed). A family with no benchmark rows yet scores 0 and still counts. Only logs that reports/turbmom_ops/verification.md records as PASS are read. Changing this file starts a new version; record it in the history. Per-row logs (scorecard_k format) are matched by row_prefixes; a cell passes only with ✓ and without * (stop test not met) or † (primary and coarse grids differ by more than 2%). v2 (2026-12-11): the separated-flow family gets five frozen rows, one geometric length per case (reports/turbmom_ops/separated_benchmark_proposal.md, rows 1, 2, 4, 6, 7). No solver can run them yet, so they count as failed; v1 rows and bands are unchanged. v3 (2026-12-11): the three Couette-Poiseuille (KKH) moving-wall rows are no longer counted. The moving-wall Re_tau is computed from the fixed-wall one and the pressure gradient, not solved, so it is not an independent row, and it amplifies the fixed-wall error 3.5x, 9.6x and 76x (validation/turbmom_kkh_conditioning.log: a perfect model would score +8.4% and -15.4% on CP2 and CP3). The rows stay in the logs.",
  "families": [
   {
    "key": "wall",
@@ -11,9 +11,11 @@
     "pipe": 6,
     "open channel": 6,
     "plane Couette": 6,
-    "Couette-Poiseuille, fixed wall": 3,
-    "Couette-Poiseuille, moving wall": 3
+    "Couette-Poiseuille, fixed wall": 3
    },
+   "exclude_quantities": [
+    "(moving wall)"
+   ],
    "row_prefixes": [
     "channel, Re_tau",
     "pipe, Re_tau",

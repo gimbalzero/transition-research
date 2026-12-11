@@ -66,7 +66,8 @@ geometries without retuning.
 | session_017M8mhv8DbAGfn6KPjenoKZ | research/turbmom-d42-step-ownership | D42 (launched 07:09 from 456acc3): which wall owns the separated shear layer; data-only tests on D&S profiles and the SA step field, then derivation; ledger rows from #40; judge DERIVATION on return |
 
 Parent, 10:50 UTC: the bar now reads Result 61 from its grid-checked per-row log (verified): 46% -> 44% (wall-jet y_m
-not grid-converged). Next: benchmark v3 (drop the KKH moving-wall rows as non-independent; a separate history row).
+not grid-converged). Benchmark v3 then stops counting the KKH moving-wall rows (non-independent): 44% -> 45%,
+a counting fix recorded as its own history row.
 Children stalled on the shared usage limit 07:30-10:45 and were told to continue at 10:46. Nightly replay failed only
 because turbmom_heldout_r61.py exceeded the 5400 s per-script limit on the runner; limit raised to 12000 s.
 
