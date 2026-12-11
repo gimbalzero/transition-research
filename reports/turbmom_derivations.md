@@ -2585,3 +2585,274 @@ It is data only, runs in seconds, and is reproduced by `tools/verify_logs.py`.
 ### 10. After the test
 
 No law test. Ledger: rows 23, 24 and 25 added, and row 15's evidence extended.
+
+## D42 (2026-12-11). Which wall, if any, owns the separated shear layer and the recirculation region behind a step, by one statement that is Result 61's zero-stress split on every parallel scored row and in the boundary layer? Status: NEGATIVE (scoped): of the ownership forms examined, none is both R61 on the scored rows and consistent with the measured step lengths without a new constant. Broken: ledger #43 (fluid joined to a wall by same-sign stress has a wall-scaled length). Nothing frozen; no law test reserved.
+
+Planner item `sep-step-law`, derivation stage, after D39 (closed negative). Check script
+`validation/turbmom_d42_step_ownership.py` (log alongside). It holds assumption tests only: measured profiles,
+the committed SA step and flat-plate fields, and formula-level parallel rows. No new closure is solved anywhere, and
+no step solve uses any form of R61. Ledger rows #40–#44 (rows 26–39 are reserved for D41).
+
+**Scope.** The question is ownership: which wall's distance d_o and wall data a point uses. The front (D39 N4/N5) is
+treated only in §5.4, where I state what an ownership rule needs from it. R61's wall formula (D39 §3) is used for one
+fact only: its wall-owned length is bounded above by κ d_o, since D ≤ 1 and min(τ̂^p, ω) ≤ 1.
+
+### 1. Question and literature
+
+D39 §5 left N8 open: an ownership rule that reduces to R61's zero-stress split on every parallel row and defines
+the step's shear layer. The judge proposed one candidate: "the nearest wall among those that pass the stress-sign
+segment test". D39 N1 asked for an assumption test of wall-scaled against free-scaled lengths in the shear layer,
+on the Driver & Seegmiller profiles, before any law.
+
+Literature:
+- Bradshaw & Wong (1972, JFM 52, 113–135), reattachment and relaxation of a shear layer behind a step. Read from
+  the abstract only. It reports that the eddy length scale drops sharply after reattachment, which it attributes to
+  the large eddies being split in two, and that relaxation is slow.
+- Eaton & Johnston (1981) review reattaching flows. Recalled from D39's literature list, not re-read.
+- I found no published ownership rule for multi-wall algebraic models in separated flow. Baldwin–Lomax-type models
+  use the nearest wall and need ad hoc fixes (D39 §1).
+- The data are Driver & Seegmiller (1985), through the NASA/ERCOFTAC tables (data README). The APG check uses
+  Bobke et al. (2017).
+
+### 2. Governing equations
+
+- Steady 2-D incompressible RANS: ∂_j(U_i U_j) = −∂_i p + ∂_j(2ν S_ij − ⟨u_i u_j⟩).
+- Model stress: −⟨u_i u_j⟩ = 2ν_t S_ij, with ν_t ≥ 0 (Boussinesq; rans2d SA).
+- Wall frame at a foot f: the tangent t and the normal n of the face at f. The wall stress is τ_w = ν ∂_n U_t.
+- Geometry: the TMR step (H = 1). The faces are:
+  - up: y = 1, x < 0;
+  - face: x = 0, 0 < y < 1;
+  - dn: y = 0, x > 0;
+  - roof: y = 9.
+- The lower contour (up + face + dn) is one connected solid boundary, with a convex vertex at the lip (0, 1) and a
+  concave corner at (0, 0).
+
+### 3. Exact consequences (no closure)
+
+**E1. Parallel flows (formula level).**
+- With τ(y) = τ_w + y dp/dx between walls at y = 0 and y = 2δ, the set of points whose segment from the lower wall
+  keeps one stress sign is [0, y₀]. The set for the upper wall is [y₀, 2δ].
+- So, for any y₀, three rules give the same assignment, which is R61's zero-stress split (`sigma.parallel`):
+  - the nearest wall among the passing walls (N8);
+  - the same-sign region with the nearest touched wall (connectivity, C);
+  - the split itself.
+- With no zero (Couette), both walls pass and the nearest wall splits at mid-gap. That is again R61.
+- Every wall is an infinite plane and the stress depends on y only. "Wall" read as a component, a face or a point
+  therefore gives the same answer.
+- P1 (D39: nearest wall, owned only if it passes) leaves δ < y < y₀ unowned.
+- Check C1 (log, Part C) confirms this node by node against `sigma.parallel`'s own j0, on the scorecard's KKH grids
+  (cosine, 1201 nodes) and on the full-gap channel and Couette.
+- **One-node exception.** On CP2 and CP3, N8 and C differ from j0 at exactly one node: the first node past the zero.
+  There `sigma.parallel` gives the node nearer the zero to the lower wall although its stress has the upper wall's
+  sign. |τ|/τ_w = 3.4×10⁻⁴ (CP2) and 8.8×10⁻⁵ (CP3) at that node.
+- A sign-based 2-D rule reproduces this discrete convention only with an asymmetric tie rule (lower wall first),
+  which is not frame-free. So "bit-level at formula" holds on every parallel row except one node of CP2 and one of
+  CP3. The drag effect of that node is not computed (§8).
+- Half-domain rows (channel, pipe, open channel, Couette, boundary layer as scored: one wall) are identical under
+  every rule.
+
+**E2. Stress sign = shear sign in the model, not in the data.**
+- With ν_t ≥ 0 the model's S_tn and its stress share a sign. Measured −u′v′ and dU/dy do not.
+- Counter-gradient points (|u′v′| > 2σ_sampling) sit at y/H 0.30–0.40 (x/H 1) and 0.15–0.20 (x/H 1.5–2), between
+  the −u′v′ zero (0.13–0.26) and the dU/dy zero (0.18–0.40) (A1).
+- Above the shear layer, the measured −u′v′ changes sign at y/H 2.2–2.8 at 11 of the 12 stations x/H ≥ 1.5
+  (significant at 8). Above that height |u′v′| ≤ 0.95×10⁻³, up to 21% of the station's peak (at x/H 10). The U maximum, by contrast, jumps from y/H ≈ 3 (x/H ≤ 5) to
+  ≈ 6 (x/H ≥ 5.5).
+- The SA zero of S_xy jumps the same way: 2.7–3.4 at x/H ≤ 4, then 5.5–6.6 (B1).
+- So the "zero-stress line" in the nearly irrotational core is ill-conditioned in both the data and the model.
+- A sign rule is evaluated on the model stress.
+
+**E3. Frame.**
+- The shear component in a frame rotated by θ is S_xy cos 2θ − S_xx sin 2θ (incompressible).
+- The streamline frame flips the sign of the Cartesian shear where the flow turns vertical: inside the bubble, and
+  along the face.
+- On the SA field the sign differs in 1.8% of the box cells (1.0% stress-weighted) at both grids (B1). These cells
+  form an extra slab at y/H ≈ 0.37–0.66 under the shear layer at x/H 1–5. That slab joins the near-floor negative
+  region to y/H 0.97–0.98 (B2, ssn).
+- Every wall here is axis-parallel, so the wall frame of every face is the Cartesian frame.
+
+**E4. Carried-stress identity.**
+- Integrate the tangential momentum along the face normal from the foot to the point:
+  τ_tn(d) = τ_w + d (∂_t p − g_t) + C(d), where C = ∫₀^d [∂_t(U_t² + ⟨u_t²⟩) + ∂_n(U_t U_n) + …] dn′.
+- C is the convective and normal-stress supply. In every parallel flow C ≡ 0. τ_F = τ_w + d(∂_t p − g_t) is exactly
+  R61's forcing-set stress (th = τ_F/τ_w).
+- So "the region carries its wall's stress" has one precise meaning: C = 0 along the wall normal. It is defined only
+  for a point with a normal foot inside a face. A point whose nearest point is a vertex has no normal line to that
+  face.
+
+### 4. Assumption tests (data only; each names its ledger row; none is evidence for a law)
+
+**Test A (#40): wall-scaled or free-scaled length in the shear layer.**
+- Measured l = √|u′v′|/|dU/dy| at 13 stations, x/H 1–10, α = 0. The α = 6° profiles were not opened.
+- Uncertainty of l:
+  - sampling 1.0–1.3% (N = 10,000, a lower bound);
+  - derivative-estimator spread E1/E2 0.7–18% at the peak, with band medians 0.7–10.5% and the largest at x/H 1;
+  - the LDV systematic uncertainty is not published.
+- Spread across stations of each ratio (band medians, max/min; A3):
+
+| scale | x/H 1–10 | x/H 1–5 | x/H 5.5–10 | l/(κ d) at the peak |
+|---|---|---|---|---|
+| lower wall y | ×7.90 | ×6.06 | ×1.21 | 0.10–1.21 |
+| lip distance | ×2.15 | ×1.66 | ×1.36 | **0.047–0.093** |
+| vorticity thickness δ_ω | ×1.83 | ×1.37 | ×1.31 | (l/δ_ω 0.075–0.15) |
+| upper wall 9 − y | ×4.49 | ×2.87 | ×1.55 | 0.011–0.056 |
+
+- Over the separated part (x/H 1–5), δ_ω organises l best. No constant is fitted and no winner is claimed. After
+  reattachment all four ratios are similarly flat.
+- With the lip as foot, a wall-owned κ d is 11–21× the measured peak length. For any rule that gives the shear layer
+  to the lip or the face (d_o ≈ x), the wall branch could match only if ω supplied a factor 0.05–0.09.
+
+**Test A4/A5 (#43, #42): after reattachment** (x_r/H = 6.26):
+- Measured l/(κy) at y/H 0.15 is 2.41–4.27 (E2: 2.41–4.59) at x/H 6.5–10. It is 1.4–2.7 at y/H 0.2–0.3,
+  0.75–1.02 at y/H 0.5, and 0.27–0.38 at y/H 1.
+- No wall-owned R61 length (≤ κ y) reaches the near-floor values.
+- Carried-stress test (E4 on the data; τ_c = τ_w + y dp/dx from the source C_f and C_p tables, with their stated
+  uncertainty). At y/H 0.15, x/H 6.5–10, the share of −u′v′ that the wall-to-point balance does not account for is
+  +0.45 to +0.76, i.e. +2.1 to +27 τ_w. The measured stress lies above the upper end of the τ_c band at every one of
+  these points.
+- Under the bubble the stress has the wrong sign for the floor altogether: τ_w < 0, −u′v′ > 0 from y/H 0.15 at
+  x/H ≥ 2.5.
+
+**Test B (#41, #43, #44): ownership classified on the committed SA step field** (levels 4 and 3; Part B).
+- Seven readings × two frames. On the shear-layer centre line (B3, both grids), the readings give:
+
+| rule | x/H 1.5–6 (separated shear layer) | x/H ≥ 6.5 (recovery) | lip fan (x > 0, y > 1, r < 0.5H) |
+|---|---|---|---|
+| P1, N8c (wall = component) | unowned | dn, d_o = y | up through the lip vertex, all cells |
+| N8f (wall = face) | face (Cartesian) or up (streamline frame), d_o ≈ x | dn, y | up, vertex foot |
+| N8n (face with a normal foot, E4) | unowned at x/H 1 (and 1.5 on level 4), then face with d_o = x from x/H 1.5–2 to 6, where the centre is below y = 1; in the streamline frame mostly unowned | dn, y | unowned (30/30 and 122/122 cells) |
+| N8p (wall = point) | face to x/H 3, then the floor beyond reattachment, d_o 2.6 → 0.8 | dn, y | up, vertex |
+| Ct (connectivity, touched portions) | as N8p within 0.1 H | dn, y | up |
+| Cw (connectivity, whole wall) | dn, d_o = y | dn, y | up |
+
+- Discontinuities (B4, same-sign neighbour pairs only, both grids):
+  - P1/N8c have owned↔unowned edges at the lip fan and across the reattachment column;
+  - N8f has d_o jumps (x → y) across reattachment;
+  - N8p has jumps in the bubble and near the lip;
+  - N8n has an edge along the ray x = 0 above the lip, and an edge or jump at reattachment;
+  - connectivity is continuous by construction.
+- Grid: owner maps agree between levels 3 and 4 in 0.96–0.99 of the box cells for every rule (B6).
+- On the centre line, the owner at x/H 1 is grid-dependent for P1/N8c: d_lip ≈ y there, so level 4 gives up and
+  level 3 gives none.
+- Frame: N8f's owner changes from face to up in the streamline frame, with almost the same d_o. N8n's face
+  ownership mostly disappears in that frame (owner-map agreement 0.905 against 0.99 for P1, N8c and Cw; B6). N8p loses ownership
+  at x/H 2.5–3 under the slab of E3.
+
+**Test C3 (#42): the parameter-free carried-stress cut on the scored APG layers.**
+- On Bobke LES, max_y(−u′v′ − τ_F)/τ_w is −0.32 to −0.04 at the scored x = 600, 1500 and 1800 (cut inactive).
+- It is positive at scored x = 2100 (m16n +0.02, m18n +0.24) and x = 2300 (b2n +0.15, m16n +0.24, m18n +0.80), where
+  the pressure gradient relaxes downstream.
+- Under a parameter-free cut these points leave R61's wall region.
+- Only a threshold between +0.80 and the step's smallest margin (x/H 10, y/H 0.15: +2.1, or +1.3 at the low end of
+  τ_c) separates the two flows. That threshold is a new constant, and its margin shrinks downstream.
+
+### 5. Derivation: is there a physical statement that selects one rule?
+
+**5.1 What the parallel rows fix.**
+- By E1, every rule of the form "nearest among the walls joined to the point by same-sign stress" is R61 on the
+  parallel rows, under any reading of "wall" and any reading of "joined".
+- Joined can mean the segment (N8) or the region (C).
+- So the scored rows fix the class but not its member (#41 holds; #44 states that the member is not fixed).
+
+**5.2 The step separates the members and none fits.** Of the forms examined, against the measured lengths
+(post hoc, not blind):
+- **Shear layer.** N8f, N8n, N8p, Ct and Cw own the separated shear layer. They give κ d_o of 11–21× the measured l
+  (lip or face) or 2–10× it (floor, Cw, x/H 1–3). Only P1 and N8c leave it unowned over 1.5 ≲ x/H < x_r, and they own
+  the lip fan through the vertex with a geometric switch at d_lip = y (the D39 P2 problem).
+- **Recovery region.** Every form owns the near-floor fluid at x/H 6.5–10, where the measured l is 2.4–4.3 κy. No
+  wall-owned R61 length can reach that.
+
+**5.3 The statement "a region belongs to the wall whose stress it carries".**
+- E4 gives this statement its only exact content: C = 0 along the normal. It selects the normal-foot face reading
+  (N8n), which removes the vertex feet and the slanted feet without a choice.
+- Applied strictly (C = 0), it disowns every non-parallel flow, the ZPG boundary layer included: there C = −τ_w at
+  the edge.
+- In its parameter-free inequality form, R42′: owned only if τ_M ≤ τ_F, i.e. the stress is not imported.
+  - It is inactive on parallel rows: |τ_M| = |τ| ν_t/(ν + ν_t) < |τ_F|.
+  - It would disown the step's shear layer and recovery near the floor (A5).
+  - But it acts on scored APG stations (C3).
+- A threshold separating the two would be a new calibrated constant.
+- So the carried-stress premise either changes R61 on scored rows or needs a constant (#42).
+
+**5.4 What any ownership rule needs from the front (not addressed further).**
+- Every rule that leaves the shear layer unowned (P1, N8c, and N8n above y = 1) has an owned↔unowned edge inside a
+  same-sign region:
+  - the ray x = 0 above the lip;
+  - the lip-fan parabola for N8c;
+  - the column above reattachment.
+- The length is continuous only if the front-owned length equals the wall length on that edge. That is a condition
+  on N4/N5.
+
+**5.5 The assumption that broke.**
+- #43: fluid joined to a wall by same-sign stress, along a straight segment or within a connected region, has that
+  wall's scaled length, bounded by κ d_o.
+- Behind the step this fails on both sides:
+  - too long in the separated layer, if the face, lip or floor owns it;
+  - too short near the floor after reattachment, where every form gives ownership to the floor.
+- The measured near-floor stress after reattachment is mostly imported (A5): C/τ = 0.45–0.76.
+- That points to a premise that is not an ownership rule at all: the length is carried from where the eddies were
+  made (history, or a transported length scale), and the wall regains the length only through a layer that grows
+  from reattachment.
+- The data say this already: l/(κy) falls from 2.4–4.3 at y/H 0.15 to 0.27–0.38 at y/H 1. Bradshaw & Wong's abstract
+  likewise describes slow relaxation.
+- Such a premise needs at least a growth law, and probably a constant. It is outside "ownership without a new
+  constant".
+
+### 6. Prediction
+
+None for a law. Nothing is frozen and no step solve is reserved.
+
+One blind data expectation is recorded for the next derivation as an assumption check (#43). It is not a law test.
+- On the α = 6° D&S profiles (x_r/H = 8.30), at the stations with x/H > x_r up to 10 (x/H 8.6, 9.1, 10), the
+  measured l/(κy) at y/H = 0.15 lies in [1.5, 6].
+- Prediction uncertainty: the α = 0 range 2.41–4.59 (E1 and E2), widened for an untested α effect. It is not derived
+  from a law.
+- Measurement and estimation spread: sampling about 1–2% plus the E1/E2 spread (up to 18%), computed on the α = 6
+  data by the same script functions.
+- Numerical error: none (data only).
+- It fails if every one of the three stations is below 1 after the E1/E2 spread is allowed for. That would mean the
+  near-floor excess at α = 0 is not a general feature of reattachment, and #43's evidence is α = 0 only.
+
+### 7. SEEN
+
+- D39 and its four judge reports;
+- R52/R60/R61 as cited in D39;
+- the D&S α = 0 profiles and the C_f/C_p tables, opened and used here;
+- the data README, which shows α = 6 summary numbers (dδ_ω/dx 0.195, peak −uv 10.4×10⁻³ at x/H 5, U_min −0.152 at
+  x/H 4, x_r/H 8.30) but no α = 6 l or near-floor stress;
+- `turbmom_step_profile_targets.log`, `turbmom_rans2d_backstep.log` and `turbmom_rans2d_flatplate.log`;
+- the Bobke LES profiles (C3);
+- the Bradshaw & Wong abstract, from a search snippet.
+
+`profiles_alpha6.csv` was not opened.
+
+### 8. Unresolved
+
+- The KKH one-node tie: does a node-level difference at |τ|/τ_w ≤ 3.4×10⁻⁴ change R_f or R_m? It needs one
+  `sigma.parallel` solve per case with split = j0 − 1. It is not run here.
+- C2 (flat plate, done here as a pre-check): on the committed SA flat plate (137×97), the 2-D S_xy (which includes
+  ∂v/∂x < 0 above the layer) first changes sign at 1.49–1.67 δ99 for x 0.1–1.5. That is above R61's band edge
+  c_eff δ99 = 1.118 δ99, so the segment test does not cut R61's boundary-layer band on this field. The margin was
+  checked on SA, not on R61's own 2-D field. (The log's "ν_t > 0 edge" column is a free-stream ν_t threshold
+  artefact at x ≤ 0.5 and carries no information.)
+- Concave corners: equidistant faces with different wall data (the bisector at (0, 0)) make the wall length
+  discontinuous under every face reading.
+- Whether a history premise (the length carried along streamlines, or an internal layer from reattachment) can be
+  written with no new constant, and whether it reduces to R61 on the scored APG stations where C3 found imported
+  stress.
+
+### 9. Check script
+
+`validation/turbmom_d42_step_ownership.py` (about 18 min on one core, most of it the SA level-3 solve; verify_logs
+OK). Parts:
+- A1–A5: data;
+- C1: formula-level parallel rows against `sigma.parallel` j0;
+- C2: flat plate;
+- C3: APG LES;
+- B0–B6: the SA step at two grids and two frames: regions, centre line, census, lip fan, reattachment column, grid
+  and frame agreement.
+
+### 10. After the test
+
+No law test. Ledger rows #40–#44 added. N8 is closed for the forms examined. The next step derivation should start
+from #43: a carried, history-dependent length, not an ownership rule.
