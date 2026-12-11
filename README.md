@@ -91,6 +91,10 @@ Because one family of rule kept hitting dead ends, the work now runs as several 
 built on a different foundation, competing on one scoreboard and sharing every fact (data, solvers, tested-and-failed
 ideas) at once. Rules: [lines.md](reports/turbmom_ops/lines.md). Standing: [scoreboard.md](reports/turbmom_ops/scoreboard.md).
 
+![How an idea becomes a line and reaches the scoreboard: scout, requirements check, sketch lane, entry exam, claim lane, sealed set, turnover and strategy review](reports/figures/diagrams/lines.png)
+
+<sub>Diagram source: [lines.mmd](reports/figures/diagrams/lines.mmd)</sub>
+
 | Line | Foundation | Status |
 |---|---|---|
 | `incumbent` | An algebraic mixing length from wall distance (Result 61) | benched after seven negatives; holds the 45% to beat |
@@ -142,10 +146,11 @@ never count as evidence for a law.
 
 ## The research team
 
-I work with Claude. Claude acts as the parent: it writes derivations, freezes predictions and merges results.
-Specialised agents with their own isolated context check that work.
+I work with Claude. One Claude session acts as the coordinator: it owns the main branch, the scoreboard and the
+sealed sets, merges results, and proposes no physics. Each research line has its own permanent lead session.
+Specialised agents with their own isolated context check the work and feed it new ideas.
 
-![The research team: me, the Claude parent session, and its agents](reports/figures/diagrams/team.png)
+![The research team: me, the coordinator, the line leads, the scout and prior-art checker, the judge, discriminator and verifier, a second-opinion judge and an outside researcher](reports/figures/diagrams/team.png)
 
 <sub>Diagram source: [team.mmd](reports/figures/diagrams/team.mmd)</sub>
 

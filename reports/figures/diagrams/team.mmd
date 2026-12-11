@@ -3,18 +3,32 @@ flowchart LR
     classDef agent fill:#FFF7ED,stroke:#EA580C,color:#431407,stroke-width:1.5px
     classDef gate fill:#FEF2F2,stroke:#DC2626,color:#450A0A,stroke-width:1.5px
     classDef work fill:#ECFDF5,stroke:#059669,color:#022C22,stroke-width:1.5px
+    classDef out fill:#F5F3FF,stroke:#7C3AED,color:#2E1065,stroke-width:1.5px
 
     ME(["🧑‍🔬 Me<br/>direction & decisions"]):::me
-    P["🤖 Claude · parent<br/>derive · freeze · merge"]:::me
+    CO["🤖 Coordinator<br/>main · scoreboard · sealed sets<br/>proposes no physics"]:::me
+
+    subgraph LINES["Research lines · one foundation each"]
+        L1["🧪 Line lead · stability"]:::work
+        L2["🧪 Line lead · nonlocal"]:::work
+        L3["🧪 Line lead · wildcard"]:::work
+        L4["➕ free slot"]:::work
+    end
+
+    SCOUT["🔭 Scout<br/>new foundations for the backlog"]:::agent
+    PA["📚 Prior-art checker<br/>what is already known"]:::agent
     DI["🧭 Discriminator<br/>rival explanations"]:::agent
     JU{{"⚖️ Judge<br/>derivation · gate · audit"}}:::gate
-    RS["🔬 Research sessions<br/>one result each"]:::work
-    SC["🔍 Screener<br/>quick evidence check"]:::work
-    VE["🔁 Verifier<br/>independent replay"]:::work
+    VE["🔁 Verifier<br/>independent replay"]:::agent
+    J2{{"⚖️ Second-opinion judge<br/>different model family"}}:::out
+    EX(["👩‍🏫 Outside researcher"]):::out
 
-    ME <--> P
-    P --> DI
-    P --> JU
-    P --> RS
-    P --> SC
-    P --> VE
+    ME <--> CO
+    CO <--> LINES
+    SCOUT --> CO
+    CO --> PA
+    CO --> DI
+    CO --> JU
+    CO --> VE
+    CO -.-> J2
+    ME -.-> EX

@@ -1,0 +1,34 @@
+flowchart TB
+    classDef idea fill:#FFF7ED,stroke:#EA580C,color:#431407,stroke-width:1.5px
+    classDef sketch fill:#FEFCE8,stroke:#CA8A04,color:#422006,stroke-width:1.5px
+    classDef claim fill:#ECFDF5,stroke:#059669,color:#022C22,stroke-width:1.5px
+    classDef gate fill:#FEF2F2,stroke:#DC2626,color:#450A0A,stroke-width:1.5px
+    classDef board fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B,stroke-width:1.5px
+    classDef shared fill:#F5F3FF,stroke:#7C3AED,color:#2E1065,stroke-width:1.5px
+
+    SRC["Data anomalies · failed ideas as constraints<br/>other fields · owner and coordinator"]:::idea
+    BL["🔭 Scout → idea backlog<br/>one-page charters"]:::idea
+    REQ{{"Requirements check on paper<br/>+ prior-art check"}}:::gate
+    AUD["Audition · about two hours<br/>one cheap decisive test"]:::sketch
+
+    subgraph LINE["A research line · four slots"]
+        SK["✏️ Sketch lane<br/>time-boxed · numbers never count"]:::sketch
+        EXAM{{"Entry exam<br/>channel and pipe"}}:::gate
+        CL["📐 Claim lane<br/>derivation → judge → frozen test<br/>→ run → audit → replay"]:::claim
+    end
+
+    SB["🏁 Scoreboard<br/>verified logs only"]:::board
+    HO{{"🔒 Sealed held-out set<br/>no line has seen it"}}:::gate
+    COM["📒 Shared at once<br/>data · solvers · judged negatives"]:::shared
+    TURN["Three judged negatives in a row<br/>→ new foundation or bench"]:::gate
+    WIN["Leader: promising → leading → closing<br/>other lines turn into attackers"]:::board
+    REV["🧭 Strategy review<br/>is anything moving? is the question wrong?<br/>reports to the owner unprompted"]:::board
+
+    SRC --> BL --> REQ --> AUD --> SK
+    SK --> EXAM --> CL --> SB
+    CL --> COM
+    SK --> COM
+    COM --> BL
+    SB --> HO --> WIN
+    CL --> TURN --> BL
+    SB --> REV --> BL
