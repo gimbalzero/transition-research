@@ -59,21 +59,27 @@
       "id": "stability",
       "name": "Marginal stability of the mean flow",
       "foundation": "The stress is whatever keeps the mean profile at the edge of instability; no wall distance enters",
-      "status": "bench",
+      "status": "active",
       "branch": "line/stability",
       "session": "session_017M8mhshLZEaMtUU2pdGBmw",
       "rule": null,
       "constants": null,
       "switches": null,
       "entry_exam": "not attempted",
-      "attempts": [],
-      "note": "Benched 2026-12-11 on its lead's recommendation with no judged attempt: four readings of marginality on the time-mean free-shear profile (sketches S1-S4, screen-grade, on line/stability) all mis-order the round and plane jets, and no operator was found under which measured channel profiles are near marginal. Returns if such an operator is found. Charter: lines/stability/CHARTER.md."
+      "attempts": [
+        {
+          "id": "D49",
+          "verdict": "open",
+          "judged": true
+        }
+      ],
+      "note": "Reactivated 2026-12-12 by the coordinator for attempt D49 (class statement on operators of the measured mean), drafted after sketches S5-S7; benched 2026-12-11 on its lead's recommendation with no judged attempt. Judge report 1 on D49: UNSOUND (E1's optimum does not exist inviscidly; 'no constant' and 'D47 source 4 exists' overclaim; R1/R2 numbers fail the 2% rule; P2 at 4200 undecidable within drift)."
     },
     {
       "id": "nonlocal",
       "name": "Non-local stress",
       "foundation": "The stress at a point is an integral of the mean strain over a neighbourhood sized by the flow itself",
-      "status": "active",
+      "status": "bench",
       "branch": "line/nonlocal",
       "session": "session_017M8mhuhZGPwrbNVvKNvG8C",
       "rule": null,
@@ -88,11 +94,11 @@
         },
         {
           "id": "D50",
-          "verdict": "open",
+          "verdict": "negative",
           "judged": true
         }
       ],
-      "note": "Reactivated 2026-12-12 by the coordinator for attempt D50 (the axis identity for the spatial/temporal jet factor), drafted at ef1d0e2 after sketches S7-S13; benched 2026-12-11 on its lead's recommendation after D46. Judge report 1 on D50: UNSOUND (P1 and P2 not blind and contradicted by committed data; the one-mixing-length reading unsupported); the axis identity E1 stands."
+      "note": "Benched again 2026-12-12 on its lead's recommendation after D50 (NEGATIVE: the one-axis-mixing-length reading of the spatial/temporal factor refuted by committed HCG data; the axis identity E1, E2 and the measured F 1.65-1.71 survive). Return conditions as before plus a spatial plane-jet DNS mean profile with a resolved axis. Reactivated for D50 the same day; first benched 2026-12-11 after D46."
     },
     {
       "id": "wildcard",

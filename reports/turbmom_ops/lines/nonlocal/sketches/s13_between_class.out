@@ -1,0 +1,25 @@
+source                                           class               S    k_ax    k_pk  A:S/sqrt(k_ax)  B:S/sqrt(k_pk)
+GW76 (S 0.100)                                   spatial        0.1000  0.0759  0.0846  0.363          0.344
+Stanley DNS (S 0.105 band mid; v' as published)  spatial        0.1050  0.0898  0.0965  0.350          0.338
+Stanley DNS (v' -20%)                            spatial        0.1050  0.0789  0.0858  0.374          0.359
+vRH 2014                                         temporal jet   0.0715  0.1102  0.1287  0.215          0.199
+Cimarelli 2021                                   temporal jet   0.0711  0.1070  0.1267  0.217          0.200
+Er 2023 (centreplane only)                       temporal jet   0.0590  0.0745     -    0.216          -
+MRE unforced                                     temporal wake  0.0600  0.0595  0.0815  0.246          0.210
+MRE weakly forced                                temporal wake  0.1050  0.1745  0.1985  0.251          0.236
+
+between-class factor F = median(spatial) / median(temporal)
+  A axis  temporal=jets        F = 1.68
+  A axis  temporal=jets+wakes  F = 1.67
+  B peak  temporal=jets        F = 1.72
+  B peak  temporal=jets+wakes  F = 1.68
+
+mixing length per sqrt(k) at xi = 1 (Gaussian f): l_k = nu_t/(sqrt(k_ax) y_half)
+  GW76 (S 0.100)                                   0.106
+  Stanley DNS (S 0.105 band mid; v' as published)  0.102
+  Stanley DNS (v' -20%)                            0.109
+  vRH 2014                                         0.155
+  Cimarelli 2021                                   0.157
+  Er 2023 (centreplane only)                       0.156
+  MRE unforced                                     0.177
+  MRE weakly forced                                0.181

@@ -1,1 +1,6 @@
 plane_jet  n 1001: S 0.1069  k_peak/Us^2 0.0763  |uv|_peak 0.0214  a1 0.284  (y_half in xi units 1.000, converged False, 135 s)
+plane_wake n 1001: S 0.1103  k_peak/Us^2 0.2431  |uv|_peak 0.0561  a1 0.247  (y_half in xi units 1.000, converged False, 122 s)
+plane_jet  n 2001: S 0.1069  k_peak/Us^2 0.0763  |uv|_peak 0.0214  a1 0.284  (y_half in xi units 1.000, converged False, 235 s)
+plane_wake n 2001: S 0.1103  k_peak/Us^2 0.2429  |uv|_peak 0.0561  a1 0.248  (y_half in xi units 1.000, converged False, 212 s)
+n 1001  wake/jet: S 1.033  k_peak 3.19  a1 0.87   (data temporal/spatial jet: S 0.65-0.71, k 1.50-1.52, a1 1.09-1.15)
+n 2001  wake/jet: S 1.031  k_peak 3.18  a1 0.87   (data temporal/spatial jet: S 0.65-0.71, k 1.50-1.52, a1 1.09-1.15)

@@ -5,9 +5,15 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- Lane: sketch (entry exam not attempted); claim lane: D46 revision 1 at d354a72 (judge 1: SOUND WITH LIMITS on eb2b436, fixes applied); second-opinion judge pending. S6 run and dropped. Bench decision pending D46.
-- Lead session: launched 2026-12-11 (branch `line/nonlocal`).
-- Next: see the newest log entry.
+- Line benched for the scoreboard (2026-12-11, on the lead's recommendation; return conditions in lines.json).
+  Sketch-lane work continues at the owner's request of 2026-12-12 (S7-S12, R1), screen-grade.
+- Claim lane: D46 merged (second opinion SOUND WITH LIMITS); D47 (scale-source statement) merged.
+- Shared data produced: data/plane_jet_spatial_stanley2002 (merged), data/plane_jet_temporal_er2023 (for review).
+- Open questions: D46 (iii); why the temporal plane-jet DNS split into two intensity families (vRH/Cimarelli
+  0.107-0.110 against Er/dSP about 0.073 on the centreplane); the 15% offset between the temporal jet and MRE wake
+  values of S/√k_axis (S12). The dSP paper (wanted) is the next source to read.
+- Next candidate, not started: a profile functional that reads the outer tail (S7 lead); judged likely to be a fit
+  with only two flow classes, so not started without a physical definition of the tail weight.
 
 ## Reading notes (sources read in full before use)
 
@@ -381,3 +387,147 @@ jet. Measure from its similarity solutions: S, k_peak/U_s², a₁ at the stress 
 **Decision.** Compare its ratios (wake/jet) with S9's data ratios (temporal/spatial jet: k ×1.50-1.52, a₁ ×1.09-1.15,
 S_T/S 0.65-0.71 on the momentum-balance values). Report which of k, a₁, S k-ω gets right and which it misses by more
 than 20%. This is a diagnostic of a reference model, screen-grade, no claim for this line.
+
+### 2026-12-12, sketch S11 declared: S9's rival, technique and source rather than flow class (coordinator's request)
+
+Rival: the ×1.5 in k_peak/U_s² between temporal (DNS) and spatial (hot-wire) plane jets comes from technique,
+normalisation or Reynolds number. **Disclosure:** the overlay values of vRH fig. 4(e) (GW76 hot wire, Ramaprian &
+Chandrasekhara 1985 spatial, da Silva & Pereira 2008 temporal DNS) were printed in this session (during S7) before
+this declaration, so the test is not blind; it is stated here before being computed.
+**Test.** From the committed data only: peak √k/U_c and k_peak/U_c² for each source, grouped (spatial: GW76 table,
+GW76 overlay, RC overlay; temporal DNS: vRH panel e, Cimarelli fig. 4, dSP overlay). Within-class spread = max/min of
+k_peak inside each class; between-class gap = ratio of the class medians.
+**Decision.** S9's conclusion survives only if each within-class spread is below the square root of the between-class
+gap (so the classes separate). Otherwise S9 is withdrawn as undecided: the committed data cannot separate the flow
+class from the source. A within-technique comparison (spatial DNS such as Stanley, Sarkar & Mellado 2002, not
+committed) would then be needed.
+
+**Outcome of S11 (2026-12-12, screen-grade; `sketches/s11_source_spread.out`). S9 WITHDRAWN as undecided.**
+Peak k/U_c²: spatial 0.070 (RC85), 0.081-0.085 (GW76 hot wire), spread 1.20; temporal DNS 0.127-0.129 (vRH,
+Cimarelli) but 0.073 (da Silva & Pereira 2008 overlay), spread 1.75. Median gap 1.57, √gap 1.25: the temporal class
+spread exceeds it, so by the declared rule the committed data cannot separate the flow class from the source. One
+temporal DNS (dSP) sits with the spatial experiments. Caveat: the dSP overlay's normalisation is taken from vRH's
+figure, where the GW76 symbols match the SHL31 table within 2-4%, so it is probably right but is not checked against
+the dSP paper (not read). What would decide it: a spatial plane-jet DNS or LES with k and u′v′ (Stanley, Sarkar &
+Mellado 2002; wanted, not committed), or the dSP paper's own statistics. The intensity-vs-structure question is
+therefore open again; S9's conclusion and its implication for this line are withdrawn.
+
+**S10 partial (n = 1001 only; both solves flag converged = False, so read with care).** k-ω 2006 as published:
+plane jet S 0.107, k_peak/U_s² 0.076, a₁ 0.284 (close to GW76's 0.085 and 0.277); plane wake (its temporal jet, D46)
+S 0.110, k_peak/U_s² 0.243, a₁ 0.247. Wake/jet: S 1.03, k_peak 3.19, a₁ 0.87. Against the temporal/spatial data
+(S 0.65-0.71 on momentum-balance values; k 0.9-1.6 after S11), k-ω puts three times the spatial jet's intensity into
+its temporal jet and so spreads it as fast as the spatial jet. It passes the wake/jet row by over-energising the wake.
+The n = 2001 runs are pending.
+
+**S11 follow-up (reading, 2026-12-12).** Stanley, Sarkar & Mellado (2002, JFM 450, 377-407; open PDF from the
+authors' group site, read in the parts used: §3 and figs. 11-14, tables 1-3). Their spatial plane-jet DNS (Re_h 3000,
+Re_δU 4838 at x/h 12, near-self-similar at x/h 10.5-12) "compare[s] reasonably well" with GW76 and RC85 in u′², w′²
+and u′v′, with v′² about 20% higher (attributed to their inflow forcing). So within the spatial class a DNS agrees
+with the hot-wire and second experiment: the technique rival does not explain the spatial value (k_peak/U_c² about
+0.08, perhaps +5% from v′²). The unresolved disagreement is inside the temporal DNS class (vRH 0.129, Cimarelli 0.127
+against the dSP overlay 0.073). The dSP paper (Phys. Fluids 20, 055101, 2008; erratum 21, 019902, 2009) has no open
+copy found; it goes on the Wanted list. S9 stays withdrawn until that is resolved.
+
+**Outcome of S10 (2026-12-12, screen-grade; `sketches/s10_komega_gap.out`, n = 1001 and 2001 agree within 0.2%).**
+k-ω 2006 as published (similarity, `sigma.similarity(kind, closure="komega")`): plane jet S 0.1069, k_peak/U_s² 0.076,
+a₁ 0.284; plane wake = its temporal jet (D46) S 0.1103, k_peak/U_s² 0.243, a₁ 0.248. Wake/jet: S 1.03, k_peak 3.18,
+a₁ 0.87. Against the data: its spatial jet matches GW76 and the Stanley DNS (k 0.085-0.097, a₁ about 0.27); its
+temporal jet carries 0.243 against 0.073-0.129 in the temporal DNS, i.e. 2-3 times too much energy, and spreads 50%
+faster than the temporal-jet DNS (0.110 against 0.071). It passes the wake/jet row because the wake band (0.060-0.105)
+reaches almost up to its over-energised value. This is the reference model; no claim for this line.
+`converged = False` on every solve: S stationary to 7 digits; the stop test's ν_t and edge terms sit at a 2e-4 noise
+floor (`sketches/s10_conv_verbose.py`); reported to the coordinator for the numerics audit.
+
+**Note (2026-12-12): Reynolds number inside the temporal DNS class.** Re_λ: Cimarelli 2021 about 50, vRH 2014 about
+100, da Silva & Pereira 2008 about 120 (Crossref abstract; paper not read). Their k_peak/U_c²: 0.127, 0.129, 0.073.
+Not monotone in Re_λ (50 and 100 agree), so Reynolds number alone does not explain dSP's low value; initial
+conditions or the dSP normalisation remain the candidates. Nothing follows until the dSP paper is read.
+
+### 2026-12-12, reading R1 (no test declared; a data reading, screen-grade): a fourth temporal plane-jet DNS
+
+Er, Laval & Vassilicos (2023), "Length scales and the turbulent/non-turbulent interface of a temporally developing
+turbulent jet", J. Fluid Mech. 970, A33, doi:10.1017/jfm.2023.654; open accepted version on HAL
+(https://hal.science/hal-04201069/file/Er-JFM-2023-Accepted-Version.pdf). Read: §2, §4, §5.1-5.2, figs 2-4. Temporal
+planar jet, five-member ensemble, Re_λ 45-65 at the centreplane; self-similar for t/T_ref 30-100.
+- Fig. 4a (read by eye from the 130-dpi render, ±0.005): centreplane K₀/u₀² ≈ 0.072-0.075 and K₀/R₀ ≈ 2.5, where
+  R₀ = ⟨u′v′⟩_max, so R₀/u₀² ≈ 0.029.
+- §5.1: dδ²/dt = A U_J H_J with A ≈ 0.058 and u₀δ = U_J H_J/2 (fig. 4b normalisation), so
+  S_T = (1/u₀) dδ/dt = A U_J H_J/(2 u₀ δ) ≈ 0.058. (The factor uses fig. 4b's (u₀δ)/(U_J H_J/2) ≈ 0.98; not checked
+  against their eq. 3.6, which I did not read.)
+Comparison on the centreplane (k_axis/U_c²): vRH 0.110, Cimarelli 0.107; Er 0.072-0.075; dSP about 0.073 (overlay
+at y/b 0.27); spatial GW76 overlay and RC85 0.06-0.08, Stanley DNS 0.090 (0.08 with its v′ corrected).
+Reading: the temporal DNS split into two families. vRH and Cimarelli (sharing an author) are about 1.5 times more
+energetic. Er (an independent group) and dSP sit with the spatial jets. All four temporal DNS have S_T 0.058-0.072,
+below the spatial jet's 0.10-0.11. So the jet/wake gap in S is robust across the temporal sources, but the intensity
+difference is not: on Er's numbers the temporal jet has the spatial jet's intensity and about 1.2 times its peak
+shear stress (0.029 against 0.0234), i.e. a different stress structure. With S9 already withdrawn, this reverses the
+lean of S9: the gap may sit in the structure (a₁), not the intensity. Undecided until the families are explained
+(initial conditions, domain size, averaging window). Nothing here is evidence.
+
+**Reading R1, continued (2026-12-12; arithmetic on the values above, screen-grade).** vRH (§3-4, arXiv v3, read
+in the parts used) note their "slightly higher turbulence levels ... compared to those observed by others" and put it
+down to initial conditions (non-universal self-similarity); their statistics are from t/t* 150-300 in a domain 3 times
+dSP's. The ratio of growth rate to centreplane intensity removes that spread:
+- temporal: S_T/√(k_axis)/U_c = 0.216 (vRH: 0.0715, k 0.110), 0.217 (Cimarelli: 0.0711, 0.107), 0.216 (Er: 0.059,
+  0.0735). k varies by 1.5 times across the three; the ratio by 1%.
+- spatial: 0.36-0.38 (GW76: S 0.100-0.105, k_axis 0.076; Stanley: k about 0.08).
+So within the temporal class the initial-condition spread in S is carried entirely by the intensity (S_T ∝ q_axis),
+and at equal intensity the spatial jet spreads 1.7 times faster than the temporal one. If this holds, the jet/wake
+row needs two things a closure can be tested on separately: (i) growth proportional to the carried intensity at fixed
+flow class (a closure carrying q gets this; a profile closure cannot follow initial conditions at all); (ii) a factor
+1.7 between spatial and temporal growth at equal q, which is D46's open item restated per unit intensity.
+Caveats: three temporal sources, two of them from one group; Er's S_T is derived from the paper's A and fig. 4b
+(eq. 3.6 not read); dSP has no S here. Kinematic remark, not checked: 0.216/0.37 = 0.58 is close to the usual
+convection velocity of large structures in plane jets (about 0.6 U_c), i.e. the spatial jet grows per unit time in
+the frame of its large eddies about as its temporal twin does. A lead, not a result.
+
+### 2026-12-12, sketch S12 declared (before computing): does the temporal wake obey the temporal jet's S/√k_axis?
+
+By D46 E1 the temporal plane wake is the temporal plane jet (one equation set). If R1's regularity is a property of
+the class, the MRE wakes obey it too. **Prediction (frozen here):** S = 0.216 √(k_axis)/U₀ within ±10% for both MRE
+cases, with k_axis = (u′² + v′² + w′²)/2 at y = 0 from `data/plane_wake_moser1998/fig5_normal_stresses.csv` (already
+in units of U₀²) and S from the benchmark/R79 normalisation (unforced 0.060, weakly forced 0.105). Disclosure: I have
+seen these normal-stress files (S4, S9) but have not computed the axis k or this ratio. **Decision:** both within
+±10%: the regularity holds across jet and wake temporal data (four groups, three initial-condition levels) and is
+worth a derivation entry; one or both outside: it is a coincidence of the three jet sources, record and drop.
+
+**Outcome of S12 (2026-12-12, screen-grade). FAILS as declared; recorded and the class claim dropped.**
+MRE axis values (digitised by eye earlier, ±0.003): unforced k_axis 0.0595, S/√k_axis 0.246; weakly forced
+k_axis 0.1745, S/√k_axis 0.251. Predicted S from the jets' 0.216: 0.053 and 0.090, i.e. −12% and −14%, outside the
+declared ±10%. So R1's 0.216 is not shown to be a property of the temporal class. What remains, as an observation and
+not a claim: inside each family the ratio is flat across a large intensity range (jets: 0.214-0.217 over k ×1.5;
+MRE wakes: 0.246-0.251 over k ×2.9), and the two families differ by 15% although their equations are identical (E1).
+Candidates for the offset: the digitised MRE axis values, the profile-shape difference between the DNS, or the
+normalisation of the different studies. The statement "growth per unit intensity is flat within a family under
+initial-condition changes" stays a lead for a closure that carries q (D47 source 1), with no claim attached.
+
+**R1, rivals recorded (coordinator, 2026-12-12).** (1) Reynolds number: Er's ensemble is at Re_λ 45-65, below vRH
+(about 100) and dSP (about 120). A Re dependence of k would rival both "two families" and "structure, not intensity".
+Against it, on the committed numbers: Cimarelli is at Re_λ about 50, like Er, but sits with vRH (k_axis 0.107 against
+Er's 0.0745), and dSP at the highest Re_λ sits with Er. So k is not monotone in Re_λ across these four; the rival is
+not excluded, because the four also differ in initial conditions, domain and averaging window. (2) Caution (a): with
+ν_t ∝ √k y_1/2 at a fixed profile shape, S ∝ √k/U_c follows dimensionally, so the 1% flatness inside a family is
+close to an identity and carries little information. The informative number is the factor between classes.
+
+### 2026-12-12, sketch S13 declared (before computing): the between-class factor under identical definitions
+
+Caution (b). For every source, compute S/√k with S = growth of the velocity half-width (spatial dy_1/2/dx; temporal
+(1/U_c) dy_1/2/dt), k = (u′² + v′² + w′²)/2 over U_c², taken (A) on the axis and (B) at its peak where the source
+gives a profile (Er gives the centreplane only, so it enters (A) only). Then the between-class factor F = median
+spatial / median temporal, for (A) and (B), with the temporal set taken as the jets alone and as jets plus MRE wakes.
+Also the mixing length per √k from the exact identities (D46 E2, E4) at ξ = 1: ℓ_k = ν_t/(√k y_1/2), using a Gaussian
+f for every flow (one shape for all, so the identities alone carry the class difference).
+**Decision.** F survives caution (b) if all four variants (A/B × jets/jets+wakes) lie within 1.4-2.0. Then draft the
+derivation entry as the coordinator described (momentum and k equations, committed script, Stanley and Er data). If
+any variant falls below 1.3, F is not robust; record and stop.
+
+**Outcome of S13 (2026-12-12, screen-grade; `sketches/s13_between_class.out`). F survives caution (b).**
+F = 1.68 (axis k, temporal jets), 1.67 (axis, jets + MRE wakes), 1.72 (peak k, jets), 1.68 (peak, jets + wakes): all
+inside 1.4-2.0. With peak k the MRE wakes move toward the jets (0.210, 0.236 against 0.199-0.200), so part of S12's
+15% offset was the axis-versus-peak choice. Half-width convention is the same in every source (U = U_c/2). Mixing
+length per √k at ξ = 1 from the identities with one Gaussian shape: spatial 0.10-0.11, temporal jets 0.155-0.157,
+MRE wakes 0.177-0.181. Side note (S10 numbers, not computed here): k-ω 2006's own ratio is 0.107/√0.0763 = 0.387
+(jet) against 0.110/√0.2431 = 0.223 (its temporal jet), F = 1.74: k-ω gets the factor and misses the wake's
+intensity level.
+Per the coordinator's instruction, the next step is a derivation entry (momentum and k equations, committed script,
+Stanley and Er data), with a blind check declared inside it.
