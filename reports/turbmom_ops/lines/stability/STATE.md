@@ -88,6 +88,29 @@ Re_tau 550 (too short a log layer, 0.25). So the optimal disturbance is about 1.
 relative to the log layer. A compromise a = 0.26 keeps |error| under 15% for y+ > 40 at both Re, but then
 kappa = a w/y_c is about 0.33, outside L1 (0.38-0.41). Drop the envelope width as the length.
 
+### S8 (2026-12-12, declared before running; time box 2 h) — attempt-2 sketch, separated family
+
+Proposed to the coordinator as the line's attempt 2 (sketch first). **Idea:** in the separated shear layer behind the
+step, the mixing length is a fixed fraction of the width of the local inviscid Kelvin-Helmholtz eigenfunction of the
+measured mean profile (no wall distance, no layer-width definition; Gaster, Kit & Wygnanski 1985 report that local
+linear theory on the measured mean reproduces mode shapes). One constant shared with the free mixing layer.
+**Rival:** a layer width (vorticity thickness), for which D43 found "mixed" scaling.
+
+**Data (committed, a priori):** Driver & Seegmiller (1985) alpha = 0 LDV profiles, stations x/H 1, 1.5, 2, 2.5, 3, 4,
+5, 5.5, 6 (reattachment 6.26); Mehta (1991) r = 0.5 similarity profile (`data/mixing_layer_mehta1991/SHL02_C01.dat`,
+U* = (U-U2)/dU, Uo = dU). No held-out data. Definitions fixed now: l_m = sqrt(-uv)/|dU/dy| at the height of peak -uv
+(U' from a smoothing spline); delta_omega = (U_e - U_min)/max|U'|; w_KH = half-power width of the energy envelope
+(|u|^2 + |v|^2) of the most amplified temporal mode (max omega_i over alpha), from a primitive-variable operator on
+the spline profile with walls at y = 0 and y = 4H and a small viscosity (Re = 2e4 on H, U_ref) for regularisation.
+
+**Decisive test** (`sketches/s8_kh_width.py`):
+- **Alive** if (i) l_m/w_KH stays within +-15% of its mean over the nine stations, (ii) the free layer's l_m/w_KH is
+  within 15% of that mean, and (iii) the max/min spread of l_m/w_KH over the stations is smaller than that of
+  l_m/delta_omega.
+- **Dead** otherwise. If dead, I recommend benching the line (message to the coordinator, 2026-12-12).
+- Expectation written beforehand: uncertain; the KH width probably tracks delta_omega closely, so (iii) is the
+  likely failure.
+
 ### S7 (2026-12-12, declared before running; time box 1 h) — does the operator's wall-distance surrogate see Couette?
 
 **Seed.** S6: the optimal-streak wavelength of the molecular operator satisfies lambda_z/y_c = 4.3-5.1 from the log
