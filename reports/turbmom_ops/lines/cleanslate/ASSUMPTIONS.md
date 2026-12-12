@@ -511,3 +511,43 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
       - In sharp layers, an imposed E is recovered to within 7.4%, in the measured cases from below.
     - *What a fail means:* as stated for T7r in amendment 8.
 
+12. 2026-12-12, outcome of the single run of T7u. Coordinator GO at 19:40 UTC. The F_x tolerance change was accepted,
+    with a near-line rule added: a graded F_x median within 15% of a line, or an E median within 8% of one, is
+    reported as inconclusive. Script at d61cc14, unchanged; log `sketches/t7u_cell_torque.log`. All **screen-grade
+    and semi-blind**. The verdicts below apply the frozen rules and then the near-line rule.
+    - **T7u(a), recirculation: FAIL.**
+      - Median F_N = 0.723 and F_x = 0.199 over 29 cases. Resolution variants: F_N 0.723 / 0.723; F_x 0.175 / 0.202.
+      - Neither F_x nor F_N is near a line.
+      - In the reversed-flow region, the normal-stress-difference torque is about 0.7 times the ∂_yy R₁₂ torque,
+        whatever the region rule (T7r gave 0.78).
+      - The cases split by geometry. The steep α = 0.5 hills give F_N 0.14-0.35 in their small recirculation cells,
+        the gentler hills 0.49-1.14.
+    - **T7u(a), separated shear layer (U ≥ 0, lower layer): PARTIAL.**
+      - Median F_N = 0.205 and F_x = 0.045 over 29 cases. Variants: F_N 0.205 / 0.208, F_x 0.048 / 0.045. Not near
+        a line.
+      - Here too the cases split by geometry. Most give F_N 0.15-0.29; the long steep α = 0.5 hills give 0.38-0.85.
+    - **T7u(b), separated shear layer: INCONCLUSIVE (resolution)**, by the frozen rule.
+      - Median E = 0.224, but the x-variant gives 0.286, a change of 0.062 against the allowed 0.045. The 0.286 is
+        also within 8% of the 0.30 pass line.
+      - Every variant is below the pass line.
+      - Ungraded: median rms(I_TB)/rms(I_T) = 1.05 and corr(I_TB, I_T) = 0.97. With ν_t taken from the data, the
+        scalar eddy viscosity reproduces the shear-layer torque to about 20-30% in rms.
+    - **T7u(b), recirculation: INCONCLUSIVE (resolution)**, by the frozen rule.
+      - Median E = 2.56; variants 4.35 (x) and 2.86 (y). Only 21 cases have enough valid cells.
+      - **Every variant lies at least 3.6 times above the 0.70 fail line.**
+      - Ungraded: rms(I_TB)/rms(I_T) = 2.37 and corr = 0.36. A pointwise scalar ν_t taken from the data gives a
+        reversed-flow torque more than twice the true one and weakly correlated with it.
+      - Caution: in the recirculation ν_t = −R₁₂/(U,y + V,x) divides by a weaker strain, so E there combines the
+        misalignment that A19 asserts away with the ill-conditioning of that division. The test does not separate
+        the two.
+    - **Recovery: not covered.**
+    - **Reading** (screen-grade, for the ledger, not a law).
+      - Rows A37 §3 and A19 are **tested in the recirculation and contradicted** there. The torque carried by the
+        normal-stress difference is of the same order as the shear term's. A scalar eddy viscosity, even at the
+        data's own ν_t level, does not reproduce that torque; resolution is not settled, but every variant is far
+        beyond the fail line.
+      - In the separated shear layer, N carries about 20% (most hills) to 85% (long steep hills) of the shear term,
+        and the Boussinesq choice tracks the torque to about 20-30%.
+      - So the part of a 2-D closure that no parallel or thin-layer row can test (A36, A37) is a leading-order part
+        of the reversed-flow region in these 29 flows.
+
