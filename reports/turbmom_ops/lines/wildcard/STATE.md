@@ -3120,3 +3120,40 @@ matched d/δ_ω).
 - Within the stations it orders weakly (pooled ρ of d/L +0.01).
 - It is recorded only so that it is not lost. Any use needs a paper argument that it is not a restatement of the
   statistic.
+
+## Diagnostic d3: one C in −uv = C (k²/ε) dU/dy across classes? (frozen before any computation; coordinator 18:58Z)
+
+**Assumption tested:** "the stress-strain relation −uv = C k²/ε · dU/dy holds with one C across attached layers,
+bubbles, step and crest separations." This is a diagnostic. It is not evidence for a law.
+
+**Data, with k and ε both tabulated:**
+- **Attached:** Kitsios 2017 β = 1 and β = 39, the 6 stations that are part of the a17 reference. ε is the
+  pseudo-dissipation from the committed `.eps` files (the sign flipped to positive).
+  - **Sillero ZPG and Bobke APG carry no ε**, so they are excluded. The attached class is therefore APG only.
+  - The points used are the a17 `wall_set` region: y⁺ ≥ 30 and 0.1 ≤ y/δ99 ≤ 0.9.
+- **Coleman A-C:** ε = ν⟨ω′ω′⟩, the identity accepted at 18:55Z.
+- **Step:** the LMK k-budget dissipation.
+- **Xiao:** the tabulated dissipation.
+- Stations as in a29.
+
+**Window for separated stations:** raw native points within ±δ_ω of the stress peak, the same region as the statistic.
+
+**Point quantities**, with signs taken in the sense of the strain:
+- C_eff = (−uv)·ε/(k²·|U′|);
+- P/ε = (−uv)|U′|/ε;
+- l_m/L = (√(−uv)/|U′|)/(k^{3/2}/ε).
+
+Only points with −uv > 0, k > 0, ε > 0 and |U′| > 0 are used. The station value is the median over its points.
+
+**Rule:**
+- **The assumption HOLDS if** the class medians of C_eff (attached, Coleman, step, Xiao) agree within a factor of
+  1.3 (max/min ≤ 1.3), **and** within each class the ratio p75/p25 of the station values is ≤ 2 (for the step, with
+  2 stations, max/min).
+- **It FAILS otherwise.**
+
+**Reported:**
+- the class medians of P/ε and l_m/L;
+- the group C_eff·(P/ε), with its class max/min compared with that of C_eff, to say which group is more constant;
+- the per-class IQRs.
+
+**Script:** `sketches/d3_ceff.py`, committed before its single run, after the coordinator's acknowledgement.
