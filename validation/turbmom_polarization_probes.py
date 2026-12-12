@@ -65,3 +65,15 @@ assert weights*delta == sp.zeros(3, 1)
 assert max(map(abs, matrix*delta)) > 1
 print("Explicit four-scale pair: stress, dissipation and one probe matched.")
 print(f"Maximum remaining probe contrast (before dividing by N): {float(max(map(abs, matrix*delta))):.8f}")
+
+for width in (0, 1):
+    tail_bound = off_diagonal_bound / 32**(2*width)
+    tail = matrix.copy()
+    for i in range(tail.rows):
+        for j in range(tail.cols):
+            if abs(i-j) <= width:
+                tail[i, j] = 0
+    assert max(sum(abs(value) for value in row) for row in tail.tolist()) <= tail_bound
+    if width == 1:
+        assert tail_bound < sp.Rational(35, 100_000)
+    print(f"Truncating to {width} neighboring scales: uniform error constant {tail_bound}")

@@ -59,6 +59,19 @@ Suppose a predictor reads the full scalar spectrum and \(d<N\) linear summaries 
 
 A related statement holds for a continuous, possibly nonlinear ray encoder whose \(d<N\) outputs can be combined with the full oblique polarization only after encoding. On the boundary \(\|\delta\|_\infty=1\), which is homeomorphic to \(S^{N-1}\) by an antipodal radial map, Borsuk–Ulam gives two opposite spectra with the same encoding. The same error bound follows. A joint encoder with access to the polarized interacting modes at encoding time lies outside this result. Neither claim assumes that a practical approximate closure must resolve infinitely many scales for one restricted ensemble.
 
+## 5. A reduced prediction with a derived error bound
+
+The same cancellation gives a constructive approximation. Retain the polarization exchange resolved by radius, but use only the interactions with \(r\) neighboring scale indices on either side of a probe. If \(H^{[r]}\) is the matrix obtained from \(H\) by deleting entries with \(|i-j|>r\), then the geometric tail bounds give
+
+$$
+\left\|(H-H^{[r]})\delta\right\|_\infty
+\le \frac{366}{32^{2r}(32^2-1)}\|\delta\|_\infty.
+$$
+
+For the diagonal approximation, the absolute error bound is \(122/341\) times \(\|\delta\|_\infty\), compared with an exact diagonal coefficient \(116/51\). Retaining the two immediate neighbors (\(r=1\)) reduces the error bound below \(0.00035\|\delta\|_\infty\). The normalization by \(N\) for the physical ray variance choices in §3 applies equally to response and error. This approximation predicts the probe contrast, not the full nonlinear stress in broadband turbulence.
+
+The model ingredient is therefore precise. Keep the polarization information separately across scales, then truncate this *combined* interaction using an error bound. Averaging away the scale labels destroys the information. Keeping the two pressure-projected routes together is what makes the truncation safe in this setting.
+
 ## Scope and checks
 
 This result concerns the initial Euler shear-stress curvature of Gaussian ensembles, where the exact pressure-projected pair kernel applies. It shows why a bounded number of separately compressed polarization inputs cannot give uniform exactness, even if the encoder knows the full scalar spectrum. It does not derive late-time turbulent transport. Scale-dependent polarization and spectral modelling are established in the [closest prior work](polarization_radius.md). Publication priority for this quantitative construction remains unverified.
