@@ -9,14 +9,13 @@ Rules: [lines.md](lines.md). Slots: 4. A score appears only for a rule whose log
 | `incumbent` | Algebraic length (Result 61) | bench | 45.2% | 20/26 · 23/34 · 4/11 · 0/5 | 1/8 | 5 | passed | 7 (7 judged) | 7 |
 | `stability` | Marginal stability of the mean flow | active | no verified rule | – | – | – | not attempted | 1 (1 judged) | 0 |
 | `nonlocal` | Non-local stress | bench | no verified rule | – | – | – | not attempted | 2 (2 judged) | 1 |
-| `wildcard` | Wildcard (rotating) | active | no verified rule | – | – | – | not attempted | 2 (2 judged) | 1 |
+| `wildcard` | Wildcard (rotating) | active | no verified rule | – | – | – | not attempted | 3 (3 judged) | 0 |
 | reference | k-ω (2006), reference model | – | 23.9% | 18/26 · 9/34 · 0/11 · 0/5 | – | – | – | – | – |
 | reference | Spalart–Allmaras, reference model | – | 26.4% | 9/26 · 18/34 · 2/11 · 0/5 | – | – | – | – | – |
 
 ## Turnover actions required by the rules
 
 - `stability`: 1 of 3 attempts used; cannot be displaced yet.
-- `wildcard`: 2 of 3 attempts used; cannot be displaced yet.
 - 2 free slot(s): the scout's next surviving audition takes one.
 
 ## Notes
@@ -24,4 +23,4 @@ Rules: [lines.md](lines.md). Slots: 4. A score appears only for a rule whose log
 - `incumbent`: Benched 2026-12-11 under the three-negatives rule; holds the best score and stays on the scoreboard as the score to beat.
 - `stability`: Reactivated 2026-12-12 by the coordinator for attempt D49 (class statement on operators of the measured mean), drafted after sketches S5-S7; benched 2026-12-11 on its lead's recommendation with no judged attempt. Judge report 1 on D49: UNSOUND (E1's optimum does not exist inviscidly; 'no constant' and 'D47 source 4 exists' overclaim; R1/R2 numbers fail the 2% rule; P2 at 4200 undecidable within drift).
 - `nonlocal`: Benched again 2026-12-12 on its lead's recommendation after D50 (NEGATIVE: the one-axis-mixing-length reading of the spatial/temporal factor refuted by committed HCG data; the axis identity E1, E2 and the measured F 1.65-1.71 survive). Return conditions as before plus a spatial plane-jet DNS mean profile with a resolved axis. Reactivated for D50 the same day; first benched 2026-12-11 after D46.
-- `wildcard`: Charter: lines/wildcard/CHARTER.md. Attempt 1 (D45) is a judged bound on a class of rules, not a rule; second opinion pending. Audition 2 (transport foundation) owes the entry exam. Attempt 2 (D48, round/plane class theorem for the defect-only members C_f): judge report 1 SOUND WITH LIMITS (proof holds for C_f; headline, 'subclass', 'infimum = 1' and the full-class numerical claim overstate; zero margin against the committed row edge only); fixes and a round-wake corollary requested. Report 2 on revision 1: SOUND WITH LIMITS; text fixes checked by the coordinator; merged 2026-12-12 as a judged negative (class theorem; round-wake identity credited to R61/R62). Second opinion (Codex) owed.
+- `wildcard`: Charter: lines/wildcard/CHARTER.md. Attempt 1 (D45) is a judged bound on a class of rules, not a rule; second opinion pending. Audition 2 (transport foundation) owes the entry exam. Attempt 2 (D48, round/plane class theorem for the defect-only members C_f): judge report 1 SOUND WITH LIMITS (proof holds for C_f; headline, 'subclass', 'infimum = 1' and the full-class numerical claim overstate; zero margin against the committed row edge only); fixes and a round-wake corollary requested. Report 2 on revision 1: SOUND WITH LIMITS; text fixes checked by the coordinator; merged 2026-12-12 as a judged negative (class theorem; round-wake identity credited to R61/R62). Second opinion (Codex) owed. Attempt 3 (D51, C_mono extension): judge report 1 SOUND WITH LIMITS (proof holds; coverage table credits published rules outside class C, (W) unchecked for members, second-opinion flag missing); fixes requested. Foundation to close after D51 merges (close-out in STATE.md); scout run for a new wildcard foundation.
