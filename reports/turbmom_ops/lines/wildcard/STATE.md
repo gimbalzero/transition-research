@@ -1695,3 +1695,25 @@ The gate is "on" where I > 0, i.e. where |Ω| has an interior maximum.
   Below 1, it would help.
 
 Script: `sketches/a16_gate_I.py`, committed before its run. If it dies, I22 closes unbuilt.
+
+**Audition 16 (I22 gate) verdict, by the declared rule: DIES on G1 and G2 (screen-grade).** The script is
+`sketches/a16_gate_I.py` (committed at d375038 before the run) with its `.log`.
+
+**G2 is decisive and robust.** The resolved step DNS has a median column-maximum I of 1.82 (x/h 4 and 6: 1.24 and
+2.39), against 0.53 in the hump WRLES fresh layer. The hill gives 3.83 (Re_H 5600) and 2.33 (Re_H 10595). The gate
+fires harder on the step and the hill than on the hump, so it cannot explain the hump/step stress gap.
+
+**G1 kills too, but on a weak threshold.**
+- The first hump columns (x/c 0.70-0.73) have I = 0.06-0.08, so I_h,min = 0.06.
+- Rows that reach it: channel HJ 550 (0.12) and HJ 2000 (3.13, at η = 1.00); ZPG Schlatter 3030 and Sillero 4000
+  and 6000 (0.07-0.14, all at η 0.10); Bobke m18n (0.07).
+- The channel-centre value is an artefact of l = |uv|/(√k|S|) as S → 0.
+- Reading, not a rescue: from x/c 0.74 the hump has I ≥ 0.35, which no wall row reaches except that channel-centre
+  artefact. So G1 rests on the earliest hump columns. G2 decides anyway.
+
+**G3 (reported, not scored).** Where the gate is on in the Bobke APG cases, the measured l_m/δ₉₉ is 0.83-0.94 times
+the ZPG value at the same η. A stress raise by the gate there would push the wrong way for L4.
+
+**I22 is closed unbuilt.** The fact to carry (screen-grade): an interior maximum of |Ω|, measured by I with a
+data-matched √k/ω length, is stronger in the step and hill separated layers than in the hump's fresh layer, so it
+does not order the hump/step gap. Where it fires in APG layers, the measured length is already below the ZPG value.
