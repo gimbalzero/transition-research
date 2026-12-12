@@ -3157,3 +3157,39 @@ Only points with −uv > 0, k > 0, ε > 0 and |U′| > 0 are used. The station v
 - the per-class IQRs.
 
 **Script:** `sketches/d3_ceff.py`, committed before its single run, after the coordinator's acknowledgement.
+
+**d3 result (frozen at f1c1b1e, GO 18:59Z; one run).**
+- **Script:** `sketches/d3_ceff.py`, committed at fb29a65. The log labels were added at 7e39d83 before the run.
+- **Log:** `.log`, on the pinned interpreter.
+- **Label:** the attached class is APG-only (Kitsios), and the regions differ between the attached class and the
+  others.
+
+**By the frozen rule: the assumption FAILS.**
+- The class medians of C_eff span **1.58x**, against ≤ 1.3 required:
+
+  | Class | C_eff |
+  |---|---|
+  | Coleman | 0.054 |
+  | Attached (Kitsios) | 0.066 |
+  | Xiao | 0.077 |
+  | Step | 0.086 |
+
+- The within-class spreads all pass (1.00-1.34).
+- P/ε: Coleman 0.58, attached 1.05, Xiao 0.96, step 1.47.
+- C_eff·(P/ε) is *less* constant (3.86x). **C_eff alone is the more constant group.**
+
+**Reading:**
+- C_eff does not track the statistic. The step has the *largest* C (0.086) and reads 1.06, while Xiao reads 1.86 with
+  C 0.077.
+- The class-level failure is driven mainly by the bubbles' low C (0.054) at low P/ε (0.58).
+
+**Reported, post-hoc, not evidence:** l_m/L is almost constant across all four classes: 0.129, 0.132, 0.146 and
+0.150, a spread of **1.16x**.
+- So the mixing length follows k^{3/2}/ε with one constant, about 0.14, in attached layers, bubbles, the step and the
+  crest separations alike.
+- If that holds, the a17 excess (g = l_m/ℓ_τ) does **not** come from l_m against the turbulence length. It must come
+  from the **stress-profile curvature scale ℓ_τ** against L: how sharply the stress peaks, relative to the eddy size.
+- That places the excess in the *shape of the stress profile*, a nonlocal (transport-shaped) property. It does not
+  place it in the constitutive relation or in the scale field alone.
+- This is a pointer for the nonlocal line, not a claim. It needs its own frozen test, with the l_m/L constancy
+  declared in advance. It is screen-grade here, on mixed regions.
