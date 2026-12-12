@@ -20,3 +20,15 @@ change in the phase-averaged K force through cubic order on suppressing those
 interactions. Test for a nonzero fifth-order difference, determine its sign
 from the equations, and bound the higher terms. No case data, phase
 measurements, tuned constants or held-out cases enter this test.
+
+## Discriminator added after the diffusion calculation
+
+The diffusion calculation gave a positive fifth-order correction. Now
+replace each phase process, independently, with a uniform reset at Poisson
+rate D. It has identical two-time velocity-driving correlations at every
+lag. Any difference at fifth order would show that specifying a forcing
+spectrum and a decorrelation rate still leaves an input gap. Test equality
+of the leading triple, the cubic force and the fifth-order correction.
+The second phase harmonic decays at D under resets and at 4D under
+diffusion, so only histories with two unmatched copies of one phase can
+distinguish the drivers at this order.
