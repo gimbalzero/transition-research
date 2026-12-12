@@ -1,0 +1,955 @@
+Result 106, configuration R1: every listed cap x10, tolerances and grids unchanged; economy rule
+base commit c44ceff52451b27c264c4c5974ddaacc8789adc9; scorecard cfg = scorecard_k PRIMARY (full mode) + {}
+cap multipliers: {"bl.march": 10, "brentq": 10, "cpflow.solve": 10, "klbl.march": 10, "klwidth.solve": 10, "komega.solve": 10, "rans1d.solve": 10, "sa.solve": 10, "sigma.march": 10, "sigma.mixing_layer_kl": 10, "sigma.parallel": 10, "sigma.parallel_komega": 10, "sigma.similarity": 10, "unify.mixing_layer": 10, "unify.symmetric": 10}
+
+1. Row values (repr, the scorer's values() on this configuration's jobs; note = scorer note)
+   Principle:
+     par:channel186         1.6601681022367698
+     par:channel550         -1.6706391433897294
+     par:channel934         0.24365851476586542
+     par:channel2000        0.6116705974008818
+     par:channel4179        -0.4793638427682545
+     par:pipe496            0.14588481423505328
+     par:pipe1132           1.4471490968280376
+     par:pipe1972           1.871398498489829
+     par:pipe3027           1.4328664133814062
+     par:pipe6008           1.3913269069933065
+     par:pipe12055          0.8172062941456337
+     par:open_channel181    3.4976290479052263
+     par:open_channel541    1.019099118197464
+     par:open_channel994    1.4920218434185895
+     par:open_channel1996   1.3553713405733747
+     par:open_channel3009   0.373294603039942
+     par:open_channel6010   1.1102929225857316
+     par:couette170         -3.5053257423099393
+     par:couette258         -3.907871101440996
+     par:couette509         -6.958383375735233
+     par:couette989         -6.252625516508459
+     par:couette1033        -5.4660233018605675
+     par:couette1975        -2.679359512137236
+     kkh:CP1:fixed          -0.06963883807368232
+     kkh:CP2:fixed          -0.3155722734071498
+     kkh:CP3:fixed          -1.1260883445870395
+     zpg:1007               -6.276340485125531
+     zpg:1421               -5.340136774515713
+     zpg:2001               -3.4592393169587288
+     zpg:2537               -2.20184030331404
+     zpg:3032               -1.5129765340495704
+     zpg:3274               -0.9342276619257794
+     zpg:3626               -0.74517826449505
+     zpg:3969               -0.21649532053539255
+     zpg:4061               -0.1218426212259649
+     apg:b1n:600            -16.143516210030683
+     apg:b1n:1500           -8.695588166710333
+     apg:b1n:1800           -7.07207301166436
+     apg:b1n:2100           -6.4015315887642865
+     apg:b1n:2300           -5.750101074891334
+     apg:b2n:600            -19.027574778685253
+     apg:b2n:1500           -8.350079405422173
+     apg:b2n:1800           -7.224393978436872
+     apg:b2n:2100           -7.230275940374675
+     apg:b2n:2300           -6.085703844529111
+     apg:m13n:600           -18.755330128737814
+     apg:m13n:1500          -8.423445869465162
+     apg:m13n:1800          -8.130595303083233
+     apg:m13n:2100          -7.3175730222163065
+     apg:m13n:2300          -7.8786505811766165
+     apg:m16n:600           -21.81067686407374
+     apg:m16n:1500          -7.79995746740113
+     apg:m16n:1800          -7.374924145186467
+     apg:m16n:2100          -7.753234785821361
+     apg:m16n:2300          -8.374637816722963
+     apg:m18n:600           -21.158727666707446
+     apg:m18n:1500          -5.058675663119572
+     apg:m18n:1800          -4.08332466783996
+     apg:m18n:2100          -2.927878290272179
+     apg:m18n:2300          -8.767702508048236
+     S:plane_jet            0.18139747812205348
+     S:round_jet            0.12390640242983099
+     S:plane_wake           0.0694628521393274
+     S:wake_march           0.06839830800064849
+     S:mix0                 0.07689456860157323
+     S:mix0.6               0.05803137143825671
+     S:mix0.9               0.0580013623819043
+     ratio:wake_jet         0.3829317411600907
+     ratio:round_plane      0.6830657389098895
+   k-w 2006:
+     par:channel186         6.564292225510404
+     par:channel550         -0.45174944375471204
+     par:channel934         0.5990591176894489
+     par:channel2000        0.22151785591351114
+     par:channel4179        -1.237587767081605
+     par:pipe496            2.940489759167697
+     par:pipe1132           2.6275986787331673
+     par:pipe1972           2.370785387801666
+     par:pipe3027           1.564571639882284
+     par:pipe6008           1.1402152013342493
+     par:pipe12055          0.3450059224839208
+     par:open_channel181    8.634325620411998
+     par:open_channel541    2.30790296086294
+     par:open_channel994    1.7697838010777511
+     par:open_channel1996   0.9638140763799319
+     par:open_channel3009   -0.25395348456696
+     par:open_channel6010   0.22855841579014768
+     par:couette170         -9.8190766780617
+     par:couette258         -10.439394857312202
+     par:couette509         -13.329696217612941
+     par:couette989         -12.510453583368008
+     par:couette1033        -11.761934947857423
+     par:couette1975        -8.90987301766043
+     kkh:CP1:fixed          -0.2833087500358489
+     kkh:CP2:fixed          -0.06298979301714303
+     kkh:CP3:fixed          -1.5069685946861422
+     zpg:1007               -2.8317721300299636
+     zpg:1421               -1.321332869930869
+     zpg:2001               1.5488562763851244
+     zpg:2537               2.9337080021664352
+     zpg:3032               3.5251249095825887
+     zpg:3274               4.051775184959738
+     zpg:3626               4.132413372899757
+     zpg:3969               4.564525793518981
+     zpg:4061               4.635950924887844
+     apg:b1n:600            -9.826875127462598
+     apg:b1n:1500           3.229484947650385
+     apg:b1n:1800           5.841974544209783
+     apg:b1n:2100           6.898544904869208
+     apg:b1n:2300           7.58766977117431
+     apg:b2n:600            -11.380861172036127
+     apg:b2n:1500           8.334675222229947
+     apg:b2n:1800           10.939800090986985
+     apg:b2n:2100           11.350335963320092
+     apg:b2n:2300           12.141539370392419
+     apg:m13n:600           -12.129689037078617
+     apg:m13n:1500          -4.072324517750092
+     apg:m13n:1800          -0.8740014529003304
+     apg:m13n:2100          2.2061683217313055
+     apg:m13n:2300          2.4946501027728107
+     apg:m16n:600           -11.468269129264764
+     apg:m16n:1500          12.570644476572323
+     apg:m16n:1800          13.789422646428772
+     apg:m16n:2100          13.069679317414874
+     apg:m16n:2300          11.280528411841019
+     apg:m18n:600           -11.017459349512482
+     apg:m18n:1500          20.193764515667546
+     apg:m18n:1800          22.256833226795614
+     apg:m18n:2100          23.060589799366404
+     apg:m18n:2300          13.760633139579227
+     S:plane_jet            0.10686137877023841   [stop test not met]
+     S:round_jet            0.0912754301544128   [stop test not met]
+     S:plane_wake           0.11041646042261001   [stop test not met]
+     S:wake_march           0.036993030854217825
+     S:mix0                 0.13383797751848894
+     S:mix0.6               0.04578078554789503
+     S:mix0.9               0.04353710879673248
+     ratio:wake_jet         1.0332681619242003   [stop test not met; stop test not met]
+     ratio:round_plane      0.8541479738031754   [stop test not met; stop test not met]
+   S-A:
+     par:channel186         -3.013328613221622
+     par:channel550         -1.4216846311737363
+     par:channel934         1.452105623441069
+     par:channel2000        2.5262541503001446
+     par:channel4179        1.7641077110956083
+     par:pipe496            1.3391466035295396
+     par:pipe1132           4.497656296553965
+     par:pipe1972           5.463665640656301
+     par:pipe3027           5.238553688978764
+     par:pipe6008           5.4005672973271635
+     par:pipe12055          4.911432360716339
+     par:open_channel181    -1.4887756912976724
+     par:open_channel541    1.2327034049948393
+     par:open_channel994    2.796624871275877
+     par:open_channel1996   3.282766273230253
+     par:open_channel3009   2.5018940792782995
+     par:open_channel6010   3.5102274782314202
+     par:couette170         -16.85361766145752
+     par:couette258         -15.699370943551639
+     par:couette509         -16.83962537181971
+     par:couette989         -15.146721009162366
+     par:couette1033        -14.37347275817431
+     par:couette1975        -10.988931168471206
+     zpg:1007               -6.995841459682772
+     zpg:1421               -4.365822822686372
+     zpg:2001               -1.1878330871034959
+     zpg:2537               1.119233532348174
+     zpg:3032               2.727000504015775
+     zpg:3274               3.7593753012241216
+     zpg:3626               4.574673477845903
+     zpg:3969               5.708787816685668
+     zpg:4061               5.9662196574601145
+     apg:b1n:600            -16.03241532358147
+     apg:b1n:1500           -4.329262180619187
+     apg:b1n:1800           -2.0668016728512595
+     apg:b1n:2100           -0.8958548208009565
+     apg:b1n:2300           0.0348387548633422
+     apg:b2n:600            -19.222635219495643
+     apg:b2n:1500           -5.243015115252858
+     apg:b2n:1800           -3.09655117020764
+     apg:b2n:2100           -2.1430556381360155
+     apg:b2n:2300           -0.7944989537104208
+     apg:m13n:600           -19.339462524463634
+     apg:m13n:1500          -3.4871177356395555
+     apg:m13n:1800          -2.1709450825118104
+     apg:m13n:2100          -0.7393832562564762
+     apg:m13n:2300          -1.082971744737371
+     apg:m16n:600           -22.351361789346814
+     apg:m16n:1500          -4.2560162722535155
+     apg:m16n:1800          -2.611440079231442
+     apg:m16n:2100          -1.501440012464994
+     apg:m16n:2300          -1.9524772508380583
+     apg:m18n:600           -21.462363432239474
+     apg:m18n:1500          -5.223946624522147
+     apg:m18n:1800          -2.297728808071964
+     apg:m18n:2100          0.25308300834741004
+     apg:m18n:2300          -4.891797611540339
+     S:plane_jet            0.14342781132084115
+     S:round_jet            0.3699998921989073   [stop test not met]
+     S:plane_wake           0.3094050447246148   [stop test not met]
+     S:wake_march           0.11893726757898755
+     S:mix0                 0.1532573720011479
+     S:mix0.6               0.06719492741320962
+     S:mix0.9               0.06657319837869179
+     ratio:wake_jet         2.1572179194207357   [stop test not met]
+     ratio:round_plane      2.5796941945327134   [stop test not met]
+   Result 61:
+     par:channel186         1.6601681022999193
+     par:channel550         -1.6706391433379042
+     par:channel934         0.24365851481513712
+     par:channel2000        0.6116705974459347
+     par:channel4179        -0.47936384272715404
+     par:pipe496            0.1401367280649657
+     par:pipe1132           1.4420285518650156
+     par:pipe1972           1.8666169927599174
+     par:pipe3027           1.4283441377377804
+     par:pipe6008           1.3871373807295306
+     par:pipe12055          0.8133267207035999
+     par:open_channel181    3.4976290479698413
+     par:open_channel541    1.0190991182508213
+     par:open_channel994    1.4920218434680832
+     par:open_channel1996   1.3553713406187162
+     par:open_channel3009   0.373294603082841
+     par:open_channel6010   1.1102929226259217
+     par:couette170         -3.5053257422573036
+     par:couette258         -3.907871101391458
+     par:couette509         -6.958383375691202
+     par:couette989         -6.252625516467358
+     par:couette1033        -5.466023301819423
+     par:couette1975        -2.679359512097712
+     kkh:CP1:fixed          -0.06963883807368232
+     kkh:CP2:fixed          -0.3155722734071498
+     kkh:CP3:fixed          -1.1260883445870395
+     zpg:1007               -4.787593891431008
+     zpg:1421               -3.567990402960264
+     zpg:2001               -1.789291572100682
+     zpg:2537               -0.6471823984503078
+     zpg:3032               -0.060067854079015603
+     zpg:3274               0.4661930066543363
+     zpg:3626               0.6314592332796298
+     zpg:3969               1.0676350843108473
+     zpg:4061               1.2094872186988015
+     apg:b1n:600            -17.614673556019877
+     apg:b1n:1500           -2.9387931271965484
+     apg:b1n:1800           -1.392393014304727
+     apg:b1n:2100           -0.8985296687779587
+     apg:b1n:2300           -0.3311498107095301
+     apg:b2n:600            -21.99503622778096
+     apg:b2n:1500           1.2807859709354164
+     apg:b2n:1800           2.5845509563918956
+     apg:b2n:2100           2.589112498759172
+     apg:b2n:2300           4.0837128987771365
+     apg:m13n:600           -21.18766894824433
+     apg:m13n:1500          -1.6602927047418725
+     apg:m13n:1800          -1.7118246330078635
+     apg:m13n:2100          -1.3759802305240654
+     apg:m13n:2300          -2.2542607250517377
+     apg:m16n:600           -26.061988007067605
+     apg:m16n:1500          4.390468571989015
+     apg:m16n:1800          4.31810978061542
+     apg:m16n:2100          3.972283697239787
+     apg:m16n:2300          2.871752349102752
+     apg:m18n:600           -26.257376552910394
+     apg:m18n:1500          10.449489449083016
+     apg:m18n:1800          13.311162457315007
+     apg:m18n:2100          13.890735536939403
+     apg:m18n:2300          6.667899504155783
+     S:plane_jet            0.10520779162222751
+     S:round_jet            0.08553757822349498   [stop test not met]
+     S:plane_wake           0.06630128912757094   [stop test not met]
+     S:mix0                 0.063078776416584
+     S:mix0.6               0.07105852097986115
+     S:mix0.9               0.07207384162350787
+     ratio:wake_jet         0.6301937157434193   [stop test not met]
+     ratio:round_plane      0.8130346327450451   [stop test not met]
+   K1:
+     par:channel186         -6.310454148528799
+     par:channel550         -7.3657087240930785
+     par:channel934         -5.133449348606545
+     par:channel2000        -4.341332729969105
+     par:channel4179        -5.025234854610416
+     par:pipe496            -7.697065299120254
+     par:pipe1132           -5.446070433853468
+     par:pipe1972           -4.609119851584332
+     par:pipe3027           -4.731840880761595
+     par:pipe6008           -4.360383284349534
+     par:pipe12055          -4.533431507475772
+     par:open_channel181    -4.716890236071536
+     par:open_channel541    -4.849302316714654
+     par:open_channel994    -3.9100106141554236
+     par:open_channel1996   -3.635347932537969
+     par:open_channel3009   -4.364531958312423
+     par:open_channel6010   -3.347350136269689
+     par:couette170         -20.54585737316339
+     par:couette258         -19.82224988303508
+     par:couette509         -21.1559770008417
+     par:couette989         -19.6152852658645
+     par:couette1033        -18.88394832149255
+     par:couette1975        -15.672624639666012
+     kkh:CP1:fixed          -0.5286538786477668
+     kkh:CP2:fixed          -1.157948499732675
+     kkh:CP3:fixed          -2.5851793958065916
+     zpg:1007               -12.542841375270285
+     zpg:1421               -10.32757421718159
+     zpg:2001               -8.084850097589747
+     zpg:2537               -6.663549218231212
+     zpg:3032               -5.857964637054691
+     zpg:3274               -5.240757188207312
+     zpg:3626               -4.970678322691857
+     zpg:3969               -4.39517897348769
+     zpg:4061               -4.283248380221072
+     S:plane_jet            0.1342906582185286
+     S:round_jet            0.12564359459414684
+     S:plane_wake           0.07155603521102037
+     S:mix0                 0.08260457197610484
+     S:mix0.6               0.08316058100144359
+     S:mix0.9               0.08320965014460671
+     ratio:wake_jet         0.532844474517197
+     ratio:round_plane      0.9356093436498721
+   K2 c1.0:
+     par:channel186         -12.784159046412213
+     par:channel550         -12.430626997954509
+     par:channel934         -9.96288420651461
+     par:channel2000        -8.82025523767902
+     par:channel4179        -9.16019378757249
+     par:pipe496            -13.686603864987523
+     par:pipe1132           -10.835826331653509
+     par:pipe1972           -9.702941579520708
+     par:pipe3027           -9.59390649836257
+     par:pipe6008           -8.92241244725861
+     par:pipe12055          -8.802317802728176
+     par:open_channel181    -11.355914788846222
+     par:open_channel541    -10.065705394550905
+     par:open_channel994    -8.76527477891459
+     par:open_channel1996   -8.148303354443886
+     par:open_channel3009   -8.662739564554567
+     par:open_channel6010   -7.413906911558687
+     zpg:1007               -8.269925333800266
+     zpg:1421               -6.154509758811355
+     zpg:2001               -3.986620030153465
+     zpg:2537               -2.6086313583706167
+     zpg:3032               -1.8411858918364388
+     zpg:3274               -1.2277751509887191
+     zpg:3626               -0.9853494420757003
+     zpg:3969               -0.41944413858531204
+     zpg:4061               -0.3113102023604597
+     S:plane_jet            0.10312593805407062
+     S:round_jet            0.09533988433900913
+     S:plane_wake           0.05338978311453526
+     S:mix0                 0.06420798511739557
+     S:mix0.6               0.06480730068377112
+     S:mix0.9               0.06485345075565313
+     ratio:wake_jet         0.5177143997133109
+     ratio:round_plane      0.9244995598393574
+   K2B c1.0:
+     par:channel186         -2.4766041208716505
+     par:channel550         -2.7749205883259798
+     par:channel934         -0.584142813727484
+     par:channel2000        -0.08901158786449592
+     par:channel4179        -1.1198851616007754
+     par:pipe496            -3.9964311724693946
+     par:pipe1132           -1.5171137993363337
+     par:pipe1972           -0.7952759969361844
+     par:pipe3027           -1.0709794575692988
+     par:pipe6008           -0.9264658998022868
+     par:pipe12055          -1.332014149447136
+     par:open_channel181    -0.8838775167178903
+     par:open_channel541    -0.1317110597925386
+     par:open_channel994    0.6725693077635153
+     par:open_channel1996   0.6493153472770574
+     par:open_channel3009   -0.2938247464690069
+     par:open_channel6010   0.4812074514726872
+     zpg:1007               0.12811291313734596
+     zpg:1421               2.334811379493429
+     zpg:2001               4.390797022184545
+     zpg:2537               5.6853889967825255
+     zpg:3032               6.372104538137369
+     zpg:3274               6.975328282391935
+     zpg:3626               7.1571791237936555
+     zpg:3969               7.699341019879258
+     zpg:4061               7.798604974140777
+     S:plane_jet            0.10312593805407062
+     S:round_jet            0.09533988433900913
+     S:plane_wake           0.05338978311453526
+     S:mix0                 0.06420798511739557
+     S:mix0.6               0.06480730068377112
+     S:mix0.9               0.06485345075565313
+     ratio:wake_jet         0.5177143997133109
+     ratio:round_plane      0.9244995598393574
+
+2. Loops per job (cap, tolerance, solves or steps, at_cap = ended at the cap without meeting the stop test; iteration counts are solver-path numbers)
+   K1|apg|b1n: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|apg|b2n: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|apg|m13n: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|apg|m16n: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|apg|m18n: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|kkh|CP1: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|kkh|CP2: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|kkh|CP3: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|mix|0.0: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|mix|0.6: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|mix|0.9: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|channel186: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|channel2000: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|channel4179: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|channel550: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|channel934: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|couette1033: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|couette170: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|couette1975: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|couette258: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|couette509: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|couette989: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|open_channel181: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|open_channel1996: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|open_channel3009: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|open_channel541: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|open_channel6010: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|open_channel994: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|pipe1132: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|pipe12055: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|pipe1972: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|pipe3027: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|pipe496: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|parallel|pipe6008: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|sim|plane_jet: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|sim|plane_wake: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|sim|round_jet: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|wakemarch|None: result taken from R0 (economy rule; loops as in the R0 log)
+   K1|zpg|None: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|apg|b1n: same computation as K1|apg|b1n
+   K2 c1.0|apg|b2n: same computation as K1|apg|b2n
+   K2 c1.0|apg|m13n: same computation as K1|apg|m13n
+   K2 c1.0|apg|m16n: same computation as K1|apg|m16n
+   K2 c1.0|apg|m18n: same computation as K1|apg|m18n
+   K2 c1.0|kkh|CP1: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|kkh|CP2: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|kkh|CP3: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|mix|0.0: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|mix|0.6: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|mix|0.9: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|channel186: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|channel2000: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|channel4179: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|channel550: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|channel934: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|couette1033: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|couette170: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|couette1975: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|couette258: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|couette509: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|couette989: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|open_channel181: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|open_channel1996: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|open_channel3009: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|open_channel541: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|open_channel6010: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|open_channel994: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|pipe1132: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|pipe12055: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|pipe1972: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|pipe3027: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|pipe496: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|parallel|pipe6008: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|sim|plane_jet: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|sim|plane_wake: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|sim|round_jet: result taken from R0 (economy rule; loops as in the R0 log)
+   K2 c1.0|wakemarch|None: same computation as K1|wakemarch|None
+   K2 c1.0|zpg|None: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|apg|b1n: same computation as K1|apg|b1n
+   K2B c1.0|apg|b2n: same computation as K1|apg|b2n
+   K2B c1.0|apg|m13n: same computation as K1|apg|m13n
+   K2B c1.0|apg|m16n: same computation as K1|apg|m16n
+   K2B c1.0|apg|m18n: same computation as K1|apg|m18n
+   K2B c1.0|kkh|CP1: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|kkh|CP2: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|kkh|CP3: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|mix|0.0: same computation as K2 c1.0|mix|0.0
+   K2B c1.0|mix|0.6: same computation as K2 c1.0|mix|0.6
+   K2B c1.0|mix|0.9: same computation as K2 c1.0|mix|0.9
+   K2B c1.0|parallel|channel186: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|channel2000: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|channel4179: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|channel550: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|channel934: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|couette1033: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|couette170: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|couette1975: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|couette258: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|couette509: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|couette989: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|open_channel181: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|open_channel1996: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|open_channel3009: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|open_channel541: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|open_channel6010: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|open_channel994: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|pipe1132: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|pipe12055: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|pipe1972: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|pipe3027: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|pipe496: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|parallel|pipe6008: result taken from R0 (economy rule; loops as in the R0 log)
+   K2B c1.0|sim|plane_jet: same computation as K2 c1.0|sim|plane_jet
+   K2B c1.0|sim|plane_wake: same computation as K2 c1.0|sim|plane_wake
+   K2B c1.0|sim|round_jet: same computation as K2 c1.0|sim|round_jet
+   K2B c1.0|wakemarch|None: same computation as K1|wakemarch|None
+   K2B c1.0|zpg|None: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|apg|b1n: sigma.march                 cap      500 tol 1e-08 calls   1 solves    159 at_cap      0 iters 411  n_y 320, y1 0.3, dx_frac 0.02, steps 159, closure principle
+   Principle|apg|b2n: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|apg|m13n: sigma.march                 cap      500 tol 1e-08 calls   1 solves    134 at_cap      0 iters 79  n_y 320, y1 0.3, dx_frac 0.02, steps 134, closure principle
+   Principle|apg|m16n: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|apg|m18n: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|kkh|CP1: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|kkh|CP2: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|kkh|CP3: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|mix|0.0: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|mix|0.6: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|mix|0.9: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|channel186: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|channel2000: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|channel4179: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|channel550: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|channel934: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|couette1033: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|couette170: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|couette1975: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|couette258: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|couette509: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|couette989: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|open_channel181: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|open_channel1996: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|open_channel3009: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|open_channel541: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|open_channel6010: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|open_channel994: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|pipe1132: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|pipe12055: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|pipe1972: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|pipe3027: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|pipe496: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|parallel|pipe6008: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|sim|plane_jet: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|sim|plane_wake: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|sim|round_jet: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|wakemarch|None: result taken from R0 (economy rule; loops as in the R0 log)
+   Principle|zpg|None: sigma.march                 cap      500 tol 1e-08 calls   1 solves   3529 at_cap     10 iters 500  n_y 320, y1 0.3, dx_frac 0.02, steps 3529, closure principle, spread_at_cap 3.40e-06
+   Result 61|apg|b1n: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|apg|b2n: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|apg|m13n: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|apg|m16n: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|apg|m18n: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|kkh|CP1: same computation as Principle|kkh|CP1
+   Result 61|kkh|CP2: same computation as Principle|kkh|CP2
+   Result 61|kkh|CP3: same computation as Principle|kkh|CP3
+   Result 61|mix|0.0: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|mix|0.6: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|mix|0.9: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|channel186: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|channel2000: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|channel4179: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|channel550: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|channel934: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|couette1033: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|couette170: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|couette1975: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|couette258: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|couette509: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|couette989: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|open_channel181: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|open_channel1996: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|open_channel3009: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|open_channel541: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|open_channel6010: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|open_channel994: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|pipe1132: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|pipe12055: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|pipe1972: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|pipe3027: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|pipe496: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|parallel|pipe6008: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|sim|plane_jet: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|sim|plane_wake: unify.symmetric             cap     9000 tol 1e-06 calls   1 solves      1 at_cap      1 iters 9000  n_y 6000, y1 0.002, warm False, spread_at_cap 3.95e-06
+   Result 61|sim|plane_wake: brentq                      cap     1000 tol 1e-12 calls   1 solves   9000 at_cap      0 iters 15
+   Result 61|sim|round_jet: unify.symmetric             cap     9000 tol 1e-06 calls   1 solves      1 at_cap      1 iters 9000  n_y 6000, y1 0.002, warm False, spread_at_cap 1.27e-02
+   Result 61|sim|round_jet: brentq                      cap     1000 tol 1e-12 calls   1 solves   9000 at_cap      0 iters 16
+   Result 61|wakemarch|None: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 61|zpg|None: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|apg|b1n: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|apg|b2n: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|apg|m13n: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|apg|m16n: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|apg|m18n: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|kkh|CP1: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|kkh|CP2: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|kkh|CP3: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|mix|0.0: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|mix|0.6: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|mix|0.9: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|channel186: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|channel2000: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|channel4179: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|channel550: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|channel934: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|couette1033: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|couette170: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|couette1975: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|couette258: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|couette509: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|couette989: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|open_channel181: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|open_channel1996: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|open_channel3009: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|open_channel541: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|open_channel6010: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|open_channel994: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|pipe1132: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|pipe12055: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|pipe1972: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|pipe3027: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|pipe496: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|parallel|pipe6008: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|sim|plane_jet: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|sim|plane_wake: sigma.similarity            cap    40000 tol 1e-07 calls   1 solves      1 at_cap      1 iters 40000  n_y 1001, y1 0.005, closure sa, warm False, spread_at_cap 7.44e-01
+   S-A|sim|plane_wake: sigma.similarity.bisection  cap       80 tol 1e-10 calls   1 solves  40000 at_cap      0 iters 38  n_y 1001
+   S-A|sim|round_jet: sigma.similarity            cap    40000 tol 1e-07 calls   1 solves      1 at_cap      1 iters 40000  n_y 1001, y1 0.005, closure sa, warm False, spread_at_cap 2.23e-01
+   S-A|sim|round_jet: sigma.similarity.bisection  cap       80 tol 1e-10 calls   1 solves  40000 at_cap      0 iters 38  n_y 1001
+   S-A|wakemarch|None: result taken from R0 (economy rule; loops as in the R0 log)
+   S-A|zpg|None: bl.march                    cap      400 tol 1e-09 calls   1 solves   4930 at_cap   4921 iters 400  n_y 320, y1 0.3, dx_frac 0.02, steps 4930, closure sa, spread_at_cap 5.06e-02
+   k-w 2006|apg|b1n: sigma.march                 cap      500 tol 1e-08 calls   1 solves    159 at_cap      0 iters 260  n_y 320, y1 0.3, dx_frac 0.02, steps 159, closure komega
+   k-w 2006|apg|b2n: sigma.march                 cap      500 tol 1e-08 calls   1 solves    118 at_cap      0 iters 266  n_y 320, y1 0.3, dx_frac 0.02, steps 118, closure komega
+   k-w 2006|apg|m13n: sigma.march                 cap      500 tol 1e-08 calls   1 solves    133 at_cap      0 iters 264  n_y 320, y1 0.3, dx_frac 0.02, steps 133, closure komega
+   k-w 2006|apg|m16n: sigma.march                 cap      500 tol 1e-08 calls   1 solves     90 at_cap      0 iters 273  n_y 320, y1 0.3, dx_frac 0.02, steps 90, closure komega
+   k-w 2006|apg|m18n: sigma.march                 cap      500 tol 1e-08 calls   1 solves     87 at_cap      0 iters 273  n_y 320, y1 0.3, dx_frac 0.02, steps 87, closure komega
+   k-w 2006|kkh|CP1: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|kkh|CP2: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|kkh|CP3: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|mix|0.0: sigma.march                 cap      500 tol 1e-08 calls   1 solves    149 at_cap      0 iters 141  n_y 801, y1 0.0014999999999999458, dx_frac 0.01, steps 149, closure komega
+   k-w 2006|mix|0.6: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|mix|0.9: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|channel186: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|channel2000: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|channel4179: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|channel550: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|channel934: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|couette1033: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|couette170: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|couette1975: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|couette258: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|couette509: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|couette989: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|open_channel181: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|open_channel1996: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|open_channel3009: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|open_channel541: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|open_channel6010: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|open_channel994: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|pipe1132: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|pipe12055: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|pipe1972: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|pipe3027: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|pipe496: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|parallel|pipe6008: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|sim|plane_jet: sigma.similarity            cap    30000 tol 1e-07 calls   1 solves      1 at_cap      1 iters 30000  n_y 1001, y1 0.005, closure komega, warm False, spread_at_cap 2.13e-09
+   k-w 2006|sim|plane_jet: sigma.similarity.bisection  cap       80 tol 1e-10 calls   1 solves  30000 at_cap      0 iters 38  n_y 1001
+   k-w 2006|sim|plane_wake: sigma.similarity            cap    30000 tol 1e-07 calls   1 solves      1 at_cap      1 iters 30000  n_y 1001, y1 0.005, closure komega, warm False, spread_at_cap 1.94e-08
+   k-w 2006|sim|plane_wake: sigma.similarity.bisection  cap       80 tol 1e-10 calls   1 solves  30000 at_cap      0 iters 38  n_y 1001
+   k-w 2006|sim|round_jet: sigma.similarity            cap    30000 tol 1e-07 calls   1 solves      1 at_cap      1 iters 30000  n_y 1001, y1 0.005, closure komega, warm False, spread_at_cap 7.09e-10
+   k-w 2006|sim|round_jet: sigma.similarity.bisection  cap       80 tol 1e-10 calls   1 solves  30000 at_cap      0 iters 38  n_y 1001
+   k-w 2006|wakemarch|None: result taken from R0 (economy rule; loops as in the R0 log)
+   k-w 2006|zpg|None: sigma.march                 cap      500 tol 1e-08 calls   1 solves   3398 at_cap      0 iters 189  n_y 320, y1 0.3, dx_frac 0.02, steps 3398, closure komega
+
+3. Knob check (solver-reported against configured: caps, grid n, first cell, max_step, dx_frac, edge function)
+   every recorded loop reports the configured value
+
+4. Economy rule: jobs re-run in R1 and jobs whose R1 result is their R0 result
+   K1|apg|b1n: R1 = R0 (no solver)
+   K1|apg|b2n: R1 = R0 (no solver)
+   K1|apg|m13n: R1 = R0 (no solver)
+   K1|apg|m16n: R1 = R0 (no solver)
+   K1|apg|m18n: R1 = R0 (no solver)
+   K1|kkh|CP1: R1 = R0 (no solve or step at its cap in R0)
+   K1|kkh|CP2: R1 = R0 (no solve or step at its cap in R0)
+   K1|kkh|CP3: R1 = R0 (no solve or step at its cap in R0)
+   K1|mix|0.0: R1 = R0 (no solve or step at its cap in R0)
+   K1|mix|0.6: R1 = R0 (no solve or step at its cap in R0)
+   K1|mix|0.9: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|channel186: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|channel2000: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|channel4179: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|channel550: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|channel934: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|couette1033: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|couette170: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|couette1975: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|couette258: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|couette509: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|couette989: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|open_channel181: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|open_channel1996: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|open_channel3009: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|open_channel541: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|open_channel6010: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|open_channel994: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|pipe1132: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|pipe12055: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|pipe1972: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|pipe3027: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|pipe496: R1 = R0 (no solve or step at its cap in R0)
+   K1|parallel|pipe6008: R1 = R0 (no solve or step at its cap in R0)
+   K1|sim|plane_jet: R1 = R0 (no solve or step at its cap in R0)
+   K1|sim|plane_wake: R1 = R0 (no solve or step at its cap in R0)
+   K1|sim|round_jet: R1 = R0 (no solve or step at its cap in R0)
+   K1|wakemarch|None: R1 = R0 (no solver)
+   K1|zpg|None: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|apg|b1n: R1 = R0 (no solver)
+   K2 c1.0|apg|b2n: R1 = R0 (no solver)
+   K2 c1.0|apg|m13n: R1 = R0 (no solver)
+   K2 c1.0|apg|m16n: R1 = R0 (no solver)
+   K2 c1.0|apg|m18n: R1 = R0 (no solver)
+   K2 c1.0|kkh|CP1: R1 = R0 (no solver)
+   K2 c1.0|kkh|CP2: R1 = R0 (no solver)
+   K2 c1.0|kkh|CP3: R1 = R0 (no solver)
+   K2 c1.0|mix|0.0: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|mix|0.6: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|mix|0.9: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|channel186: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|channel2000: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|channel4179: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|channel550: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|channel934: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|couette1033: R1 = R0 (no solver)
+   K2 c1.0|parallel|couette170: R1 = R0 (no solver)
+   K2 c1.0|parallel|couette1975: R1 = R0 (no solver)
+   K2 c1.0|parallel|couette258: R1 = R0 (no solver)
+   K2 c1.0|parallel|couette509: R1 = R0 (no solver)
+   K2 c1.0|parallel|couette989: R1 = R0 (no solver)
+   K2 c1.0|parallel|open_channel181: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|open_channel1996: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|open_channel3009: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|open_channel541: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|open_channel6010: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|open_channel994: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|pipe1132: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|pipe12055: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|pipe1972: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|pipe3027: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|pipe496: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|parallel|pipe6008: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|sim|plane_jet: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|sim|plane_wake: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|sim|round_jet: R1 = R0 (no solve or step at its cap in R0)
+   K2 c1.0|wakemarch|None: R1 = R0 (no solver)
+   K2 c1.0|zpg|None: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|apg|b1n: R1 = R0 (no solver)
+   K2B c1.0|apg|b2n: R1 = R0 (no solver)
+   K2B c1.0|apg|m13n: R1 = R0 (no solver)
+   K2B c1.0|apg|m16n: R1 = R0 (no solver)
+   K2B c1.0|apg|m18n: R1 = R0 (no solver)
+   K2B c1.0|kkh|CP1: R1 = R0 (no solver)
+   K2B c1.0|kkh|CP2: R1 = R0 (no solver)
+   K2B c1.0|kkh|CP3: R1 = R0 (no solver)
+   K2B c1.0|mix|0.0: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|mix|0.6: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|mix|0.9: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|channel186: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|channel2000: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|channel4179: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|channel550: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|channel934: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|couette1033: R1 = R0 (no solver)
+   K2B c1.0|parallel|couette170: R1 = R0 (no solver)
+   K2B c1.0|parallel|couette1975: R1 = R0 (no solver)
+   K2B c1.0|parallel|couette258: R1 = R0 (no solver)
+   K2B c1.0|parallel|couette509: R1 = R0 (no solver)
+   K2B c1.0|parallel|couette989: R1 = R0 (no solver)
+   K2B c1.0|parallel|open_channel181: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|open_channel1996: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|open_channel3009: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|open_channel541: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|open_channel6010: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|open_channel994: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|pipe1132: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|pipe12055: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|pipe1972: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|pipe3027: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|pipe496: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|parallel|pipe6008: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|sim|plane_jet: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|sim|plane_wake: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|sim|round_jet: R1 = R0 (no solve or step at its cap in R0)
+   K2B c1.0|wakemarch|None: R1 = R0 (no solver)
+   K2B c1.0|zpg|None: R1 = R0 (no solve or step at its cap in R0)
+   Principle|apg|b1n: re-run (at cap in R0: sigma.march)
+   Principle|apg|b2n: R1 = R0 (no solve or step at its cap in R0)
+   Principle|apg|m13n: re-run (at cap in R0: sigma.march)
+   Principle|apg|m16n: R1 = R0 (no solve or step at its cap in R0)
+   Principle|apg|m18n: R1 = R0 (no solve or step at its cap in R0)
+   Principle|kkh|CP1: R1 = R0 (no solve or step at its cap in R0)
+   Principle|kkh|CP2: R1 = R0 (no solve or step at its cap in R0)
+   Principle|kkh|CP3: R1 = R0 (no solve or step at its cap in R0)
+   Principle|mix|0.0: R1 = R0 (no solve or step at its cap in R0)
+   Principle|mix|0.6: R1 = R0 (no solve or step at its cap in R0)
+   Principle|mix|0.9: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|channel186: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|channel2000: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|channel4179: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|channel550: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|channel934: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|couette1033: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|couette170: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|couette1975: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|couette258: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|couette509: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|couette989: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|open_channel181: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|open_channel1996: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|open_channel3009: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|open_channel541: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|open_channel6010: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|open_channel994: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|pipe1132: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|pipe12055: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|pipe1972: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|pipe3027: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|pipe496: R1 = R0 (no solve or step at its cap in R0)
+   Principle|parallel|pipe6008: R1 = R0 (no solve or step at its cap in R0)
+   Principle|sim|plane_jet: R1 = R0 (no solve or step at its cap in R0)
+   Principle|sim|plane_wake: R1 = R0 (no solve or step at its cap in R0)
+   Principle|sim|round_jet: R1 = R0 (no solve or step at its cap in R0)
+   Principle|wakemarch|None: R1 = R0 (no solve or step at its cap in R0)
+   Principle|zpg|None: re-run (at cap in R0: sigma.march)
+   Result 61|apg|b1n: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|apg|b2n: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|apg|m13n: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|apg|m16n: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|apg|m18n: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|kkh|CP1: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|kkh|CP2: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|kkh|CP3: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|mix|0.0: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|mix|0.6: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|mix|0.9: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|channel186: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|channel2000: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|channel4179: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|channel550: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|channel934: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|couette1033: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|couette170: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|couette1975: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|couette258: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|couette509: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|couette989: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|open_channel181: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|open_channel1996: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|open_channel3009: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|open_channel541: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|open_channel6010: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|open_channel994: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|pipe1132: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|pipe12055: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|pipe1972: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|pipe3027: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|pipe496: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|parallel|pipe6008: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|sim|plane_jet: R1 = R0 (no solve or step at its cap in R0)
+   Result 61|sim|plane_wake: re-run (at cap in R0: unify.symmetric)
+   Result 61|sim|round_jet: re-run (at cap in R0: unify.symmetric)
+   Result 61|wakemarch|None: R1 = R0 (no solver)
+   Result 61|zpg|None: R1 = R0 (no solve or step at its cap in R0)
+   S-A|apg|b1n: R1 = R0 (no solve or step at its cap in R0)
+   S-A|apg|b2n: R1 = R0 (no solve or step at its cap in R0)
+   S-A|apg|m13n: R1 = R0 (no solve or step at its cap in R0)
+   S-A|apg|m16n: R1 = R0 (no solve or step at its cap in R0)
+   S-A|apg|m18n: R1 = R0 (no solve or step at its cap in R0)
+   S-A|kkh|CP1: R1 = R0 (no solver)
+   S-A|kkh|CP2: R1 = R0 (no solver)
+   S-A|kkh|CP3: R1 = R0 (no solver)
+   S-A|mix|0.0: R1 = R0 (no solve or step at its cap in R0)
+   S-A|mix|0.6: R1 = R0 (no solve or step at its cap in R0)
+   S-A|mix|0.9: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|channel186: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|channel2000: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|channel4179: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|channel550: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|channel934: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|couette1033: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|couette170: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|couette1975: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|couette258: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|couette509: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|couette989: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|open_channel181: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|open_channel1996: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|open_channel3009: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|open_channel541: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|open_channel6010: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|open_channel994: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|pipe1132: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|pipe12055: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|pipe1972: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|pipe3027: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|pipe496: R1 = R0 (no solve or step at its cap in R0)
+   S-A|parallel|pipe6008: R1 = R0 (no solve or step at its cap in R0)
+   S-A|sim|plane_jet: R1 = R0 (no solve or step at its cap in R0)
+   S-A|sim|plane_wake: re-run (at cap in R0: sigma.similarity)
+   S-A|sim|round_jet: re-run (at cap in R0: sigma.similarity)
+   S-A|wakemarch|None: R1 = R0 (no solve or step at its cap in R0)
+   S-A|zpg|None: re-run (at cap in R0: bl.march)
+   k-w 2006|apg|b1n: re-run (at cap in R0: sigma.march)
+   k-w 2006|apg|b2n: re-run (at cap in R0: sigma.march)
+   k-w 2006|apg|m13n: re-run (at cap in R0: sigma.march)
+   k-w 2006|apg|m16n: re-run (at cap in R0: sigma.march)
+   k-w 2006|apg|m18n: re-run (at cap in R0: sigma.march)
+   k-w 2006|kkh|CP1: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|kkh|CP2: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|kkh|CP3: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|mix|0.0: re-run (at cap in R0: sigma.march)
+   k-w 2006|mix|0.6: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|mix|0.9: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|channel186: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|channel2000: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|channel4179: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|channel550: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|channel934: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|couette1033: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|couette170: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|couette1975: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|couette258: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|couette509: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|couette989: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|open_channel181: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|open_channel1996: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|open_channel3009: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|open_channel541: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|open_channel6010: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|open_channel994: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|pipe1132: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|pipe12055: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|pipe1972: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|pipe3027: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|pipe496: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|parallel|pipe6008: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|sim|plane_jet: re-run (at cap in R0: sigma.similarity)
+   k-w 2006|sim|plane_wake: re-run (at cap in R0: sigma.similarity)
+   k-w 2006|sim|round_jet: re-run (at cap in R0: sigma.similarity)
+   k-w 2006|wakemarch|None: R1 = R0 (no solve or step at its cap in R0)
+   k-w 2006|zpg|None: re-run (at cap in R0: sigma.march)
