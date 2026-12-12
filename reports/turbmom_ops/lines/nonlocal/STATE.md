@@ -500,3 +500,23 @@ MRE wakes: 0.246-0.251 over k ×2.9), and the two families differ by 15% althoug
 Candidates for the offset: the digitised MRE axis values, the profile-shape difference between the DNS, or the
 normalisation of the different studies. The statement "growth per unit intensity is flat within a family under
 initial-condition changes" stays a lead for a closure that carries q (D47 source 1), with no claim attached.
+
+**R1, rivals recorded (coordinator, 2026-12-12).** (1) Reynolds number: Er's ensemble is at Re_λ 45-65, below vRH
+(about 100) and dSP (about 120). A Re dependence of k would rival both "two families" and "structure, not intensity".
+Against it, on the committed numbers: Cimarelli is at Re_λ about 50, like Er, but sits with vRH (k_axis 0.107 against
+Er's 0.0745), and dSP at the highest Re_λ sits with Er. So k is not monotone in Re_λ across these four; the rival is
+not excluded, because the four also differ in initial conditions, domain and averaging window. (2) Caution (a): with
+ν_t ∝ √k y_1/2 at a fixed profile shape, S ∝ √k/U_c follows dimensionally, so the 1% flatness inside a family is
+close to an identity and carries little information. The informative number is the factor between classes.
+
+### 2026-12-12, sketch S13 declared (before computing): the between-class factor under identical definitions
+
+Caution (b). For every source, compute S/√k with S = growth of the velocity half-width (spatial dy_1/2/dx; temporal
+(1/U_c) dy_1/2/dt), k = (u′² + v′² + w′²)/2 over U_c², taken (A) on the axis and (B) at its peak where the source
+gives a profile (Er gives the centreplane only, so it enters (A) only). Then the between-class factor F = median
+spatial / median temporal, for (A) and (B), with the temporal set taken as the jets alone and as jets plus MRE wakes.
+Also the mixing length per √k from the exact identities (D46 E2, E4) at ξ = 1: ℓ_k = ν_t/(√k y_1/2), using a Gaussian
+f for every flow (one shape for all, so the identities alone carry the class difference).
+**Decision.** F survives caution (b) if all four variants (A/B × jets/jets+wakes) lie within 1.4-2.0. Then draft the
+derivation entry as the coordinator described (momentum and k equations, committed script, Stanley and Er data). If
+any variant falls below 1.3, F is not robust; record and stop.
