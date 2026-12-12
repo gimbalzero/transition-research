@@ -1,0 +1,36 @@
+g1 g2 dw pooled/0deg/6deg 5 5 2
+  s1 Delaunay 2.38852 minimum 2.02144 threshold 1.92000 survives
+  s2 Delaunay 2.77842 minimum 2.24864 threshold 1.92000 survives
+  m Delaunay 1.81183 minimum 1.53663 threshold 1.66277 sensitive
+g1 g2 buv pooled/0deg/6deg 11 10 7
+  s1 Delaunay 2.11663 minimum 1.66699 threshold 1.92000 sensitive
+  s2 Delaunay 1.38556 minimum 1.02838 threshold 1.92000 below
+  m Delaunay 0.97201 minimum 0.76986 threshold 1.66277 below
+g1 g2 th pooled/0deg/6deg 4 4 2
+  s1 Delaunay 2.56354 minimum 2.29323 threshold 1.92000 survives
+  s2 Delaunay 3.13863 minimum 2.92738 threshold 1.92000 survives
+  m Delaunay 2.02243 minimum 1.90894 threshold 1.66277 survives
+g1 g2 g4 dw pooled/0deg/6deg 4 4 0
+  s1 Delaunay 2.20543 minimum 1.99682 threshold 1.92000 survives
+  s2 Delaunay 2.60690 minimum 2.15277 threshold 1.92000 survives
+  m Delaunay 1.67179 minimum 1.50418 threshold 1.66277 sensitive
+g1 g2 g4 buv pooled/0deg/6deg 7 6 0
+  s1 Delaunay 1.87826 minimum 1.25976 threshold 1.92000 below
+  s2 Delaunay 1.28237 minimum 0.74172 threshold 1.92000 below
+  m Delaunay 0.91464 minimum 0.63235 threshold 1.66277 below
+g1 g2 g4 th pooled/0deg/6deg 3 3 0
+  s1 Delaunay 2.43163 minimum 2.19928 threshold 1.92000 survives
+  s2 Delaunay 3.10595 minimum 2.84901 threshold 1.92000 survives
+  m Delaunay 2.03377 minimum 1.92674 threshold 1.66277 survives
+g1 g2 g3 dw pooled/0deg/6deg 1 0 0
+  s1 unscored
+  s2 unscored
+  m unscored
+g1 g2 g3 buv pooled/0deg/6deg 2 0 2
+  s1 unscored
+  s2 unscored
+  m unscored
+g1 g2 g3 th pooled/0deg/6deg 0 0 0
+  s1 unscored
+  s2 unscored
+  m unscored
