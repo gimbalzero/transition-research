@@ -981,3 +981,9 @@ give the Couette-core rise of τ/k.
 
 Audition count since the class-statement foundation closed: 9 ideas, of which only I16 passed an audition (then
 D52, a judged negative).
+Shared fact received after the I17 drop (HUNT `discriminator/hunt_hump_wall_length.md`, main c28d347):
+- The SA stress deficit at the hump peak is not caused by a wall cap: l/(κd) is 0.16-0.71 there.
+- The near-wall excess over κd in the lower flank and after reattachment is shared with the step.
+
+This is consistent with step 0's outcome. A stress-transport model on the hump has to win through stress
+production in the curved separating layer, and the EB-SMC result shows that it did not. The I17 drop stands.
