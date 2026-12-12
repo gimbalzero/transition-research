@@ -124,9 +124,17 @@ def channel_case(args):
     re_, eta, yp, U, uv = load(fname)
     sp_ = CubicSpline(eta, U)
     betas = np.geomspace(0.8, 2 * np.pi * re_ / 30, nb)
-    Tp = np.geomspace(5, 150 * re_, 60)                      # horizons to 150 h/u_tau
-    outs = {keep: M.optimal_map(lambda e: sp_(np.clip(e, 0, 1), 1), re_, N, betas, Tp, keep=keep)
-            for keep in ((200, 300) if nb == 48 else (200,))}
+    TA = np.geomspace(5, 150 * re_, 60)                      # horizons to 150 h/u_tau, grid A
+    TB = np.geomspace(6, 150 * re_, 41)                      # grid B (different points)
+    Tu = np.unique(np.concatenate([TA, TB]))
+    outs = {}
+    for keep in ((200, 300) if nb == 48 else (200,)):
+        full = M.optimal_map(lambda e: sp_(np.clip(e, 0, 1), 1), re_, N, betas, Tu, keep=keep)
+        for tag, grid in (("A", TA), ("B", TB)):
+            if tag == "B" and keep != 200:
+                continue
+            gs = set(np.round(grid, 9))
+            outs[(keep, tag)] = [r for r in full if round(r[0], 9) in gs]
     dU = CubicSpline(yp, U)(yp, 1)
     lm = np.sqrt(np.maximum(-uv, 0)) / np.maximum(dU, 1e-12) / re_
     return fname, re_, N, nb, outs, CubicSpline(eta, lm), sp_
@@ -160,12 +168,12 @@ def part4():
         results = pool.map(channel_case, CASES)
     S = {}
     for fname, re_, N, nb, outs, lmsp, Usp in results:
-        for keep, out in outs.items():
+        for (keep, tg), out in outs.items():
             for filt in (True, False):
                 R = table(re_, out, lmsp, Usp, filt)
-                key = (round(re_), N, nb, keep, filt)
+                key = (round(re_), N, nb, keep, tg, filt)
                 S[key] = windows(R, re_)
-                if filt and keep == 200 and nb == 48:
+                if filt and keep == 200 and nb == 48 and tg == "A":
                     print(f"   Re_tau {re_:.0f}, N {N}, {nb} beta values, keep {keep}, first-reach filter")
                     print("        T+     beta* h   y_c/h    y_c+   w/y_c  lz/y_c  T U'(y_c)   l_m/w   l_m/lz")
                     for r in R:
@@ -173,16 +181,24 @@ def part4():
     print("   summaries (log window y+ >= 60, y/h <= 0.15; core y/h 0.35-0.55; P1 window y+ >= 60, y/h <= 0.5)")
     for key in sorted(S):
         s = S[key]
-        print(f"   Re {key[0]} N {key[1]} beta {key[2]} keep {key[3]} filter {'on ' if key[4] else 'off'}: "
+        print(f"   Re {key[0]} N {key[1]} beta {key[2]} keep {key[3]} T-grid {key[4]} filter {'on ' if key[5] else 'off'}: "
               f"n_log {s['nlog']}, n_core {s['ncore']}, l_m/w log {s['log_lw']:.3f} core {s['core_lw']:.3f} "
               f"ratio {s['log_lw']/s['core_lw']:.3f}; w/y_c log {s['log_wy']:.3f} core {s['core_wy']:.3f}; "
               f"lambda_z/y_c {s['lz_min']:.2f}-{s['lz_max']:.2f}; max y_c/h {s['ycmax']:.3f}")
-    for re_, (n1, n2) in ((550, (120, 160)), (1995, (200, 260))):
-        k = [kk for kk in S if abs(kk[0] - re_) < 60 and kk[2] == 48 and kk[3] == 200 and kk[4]]
-        a = S[[kk for kk in k if kk[1] == n1][0]]
-        b = S[[kk for kk in k if kk[1] == n2][0]]
-        for q in ("log_lw", "core_lw", "log_wy", "core_wy"):
-            print(f"   change N {n1} -> {n2} at Re ~{re_}: {q} {a[q]:.3f} -> {b[q]:.3f} ({100*(b[q]/a[q]-1):+.1f}%)")
+    qs = ("log_lw", "core_lw", "log_wy", "core_wy", "lz_min", "lz_max")
+    print("   convergence: largest relative change of each quantity against the reference (finest N, 48 beta, keep 200,")
+    print("   T-grid A, filter on) over the four axes N, beta grid, T-grid, mode count")
+    for re_ref, nref, nlow in ((546, 160, 120), (2004, 260, 200)):
+        ref = [k for k in S if abs(k[0] - re_ref) < 10 and k[1] == nref and k[2] == 48 and k[3] == 200 and k[4] == "A" and k[5]][0]
+        alts = {"N": (nlow, 48, 200, "A"), "beta": (nref, 32, 200, "A"), "T": (nref, 48, 200, "B"), "keep": (nref, 48, 300, "A")}
+        for q in qs:
+            parts = []
+            for ax, (n_, b_, kp, tg) in alts.items():
+                k = [kk for kk in S if abs(kk[0] - re_ref) < 10 and kk[1] == n_ and kk[2] == b_ and kk[3] == kp and kk[4] == tg and kk[5]][0]
+                parts.append((ax, 100 * (S[k][q] / S[ref][q] - 1)))
+            worst = max(abs(v) for _, v in parts)
+            print(f"   Re ~{re_ref} {q:8s} ref {S[ref][q]:.3f}  " + "  ".join(f"{a} {v:+.1f}%" for a, v in parts)
+                  + f"  -> {'PASS 2%' if worst <= 2 else 'FAIL 2%'}")
 
 
 if __name__ == "__main__":
