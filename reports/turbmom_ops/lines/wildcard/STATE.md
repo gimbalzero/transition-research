@@ -1315,3 +1315,39 @@ is inside and at least one pair involving the hill is scored. Otherwise the resu
 - per-point ratios and x locations;
 - the same with δ_ω in place of b_uv, as a control that should fail;
 - the number of independent samples (columns closer than one δ_ω count as one).
+
+**Audition 12 verdict, by the declared rule: SURVIVES (screen-grade, with thin margins).** The script is
+`sketches/a12_lm_buv.py` (committed at 4a9ace9 before the run) with its `.log`.
+
+Rule width b_uv, matched medians:
+
+| Pair | n | Median |
+|---|---|---|
+| hill/step | 4 | 1.42 |
+| hill/hump PIV | 3 | 1.13 |
+| hill/hump WRLES | 2 | not scored |
+| step/hump PIV | 6 | 0.75 (hump/step 1.33) |
+| step/hump WRLES | 3 | 0.68 (hump/step 1.47) |
+
+All scored pairs are inside [0.60, 1.66].
+
+The control with δ_ω dies: hill/step 1.93 and step/WRLES 0.60. That is consistent with D53.
+
+Reading:
+- l_m/b_uv lies in 0.10-0.18 on the step, 0.13-0.25 on the hump (PIV), 0.14-0.20 on the hump (WRLES) and 0.16-0.20
+  on the hill.
+- The step is the low outlier by about 1.3-1.5x. The rule passes only because the threshold allows ×1.44 true
+  spread plus the data error.
+- The WRLES confirms the PIV's level for this measure. The hump/step ratio is 1.47 (WRLES) against 1.33 (PIV), so
+  the PIV is not biased high here.
+- The pairs with a DNS or LES member are judged at the lenient 1.66. A strict threshold for hill/step (DNS against
+  LDV: 1.44 × √(1/0.9) = 1.52) would still pass at 1.42.
+- Matched counts are small (3-6).
+
+Caveats:
+- One definition (interpolated b_uv) in all flows.
+- b_uv has no unique 2-D definition (D39), so a rule l_m = b_uv · F is a layer-scaled algebraic length. It meets
+  R11's problem before any claim: it would need a field definition of the half-stress width.
+
+The fact to carry (screen-grade): across step, hump and hill, l_m/b_uv at matched (d_pk/b_uv, λ) varies by at most
+about 1.5x. That is far less than −uv/ΔU², ν_t/(ΔU δ) or l_m/δ_ω, which vary by 2-3x.
