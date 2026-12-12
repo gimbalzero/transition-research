@@ -49,3 +49,64 @@ grid A done
   [step (321, 233) komega bc B m 1] its 81 ch 9e-07 86s ratios 0.729 0.367 0.405
   [step (321, 233) komega bc B m 3] its 92 ch 1e-06 97s ratios 0.710 0.306 0.298
   [step (321, 233) komega bc B m 10] its 101 ch 9e-07 115s ratios 0.703 0.289 0.278
+  [step (321, 233) SA bc A m 0.1] its 400 ch 1e+00 224s ratios 3.335 2.542 2.464
+  [step (321, 233) SA bc A m 0.3] its 400 ch 7e-01 216s ratios 2.023 1.775 1.637
+  [step (321, 233) SA bc A m 1] its 400 ch 8e-01 199s ratios 1.158 1.035 0.791
+  [step (321, 233) SA bc A m 3] its 400 ch 8e-01 187s ratios 0.989 0.836 0.504
+  [step (321, 233) SA bc A m 10] its 400 ch 9e-01 193s ratios 0.975 0.811 0.451
+  [step (321, 233) SA bc B m 0.1] its 400 ch 1e-01 224s ratios 8.370 2.616 2.490
+  [step (321, 233) SA bc B m 0.3] its 400 ch 1e-01 213s ratios 8.358 1.911 1.671
+  [step (321, 233) SA bc B m 1] its 400 ch 7e-02 202s ratios 8.352 1.493 1.057
+  [step (321, 233) SA bc B m 3] its 400 ch 7e-02 209s ratios 8.351 1.412 0.927
+  [step (321, 233) SA bc B m 10] its 400 ch 8e-02 219s ratios 8.351 1.402 0.904
+grid B done
+
+==== hump: model/data of peak -uv (and -uv/dU^2, nu_t/(dU d_w) model | data) by inflow factor m
+  SA     bc wall m 0.1  [it 400/400, ch 2e+00/2e+00] x 0.80: 1.54 (B 1.47 FLAG) uv/dU2 0.0214|0.0138 nut 0.0216|0.0153 ; x 0.90: 1.32 (B 1.28 FLAG) uv/dU2 0.0153|0.0116 nut 0.0163|0.0125 ; x 1.00: 1.33 (B 1.34) uv/dU2 0.0183|0.0137 nut 0.0185|0.0144
+  SA     bc wall m 0.3  [it 400/400, ch 2e+00/2e+00] x 0.80: 0.85 (B 0.78 FLAG) uv/dU2 0.0117|0.0138 nut 0.0122|0.0153 ; x 0.90: 0.84 (B 0.80 FLAG) uv/dU2 0.0097|0.0116 nut 0.0102|0.0125 ; x 1.00: 0.93 (B 0.92) uv/dU2 0.0127|0.0137 nut 0.0132|0.0144
+  SA     bc wall m 1    [it 400/400, ch 3e+00/1e+00] x 0.80: 0.44 (B 0.40 FLAG) uv/dU2 0.0061|0.0138 nut 0.0067|0.0153 ; x 0.90: 0.57 (B 0.55 FLAG) uv/dU2 0.0066|0.0116 nut 0.0063|0.0125 ; x 1.00: 0.64 (B 0.63) uv/dU2 0.0088|0.0137 nut 0.0093|0.0144
+  SA     bc wall m 3    [it 400/400, ch 4e+00/8e-01] x 0.80: 0.32 (B 0.30 FLAG) uv/dU2 0.0044|0.0138 nut 0.0049|0.0153 ; x 0.90: 0.48 (B 0.48) uv/dU2 0.0056|0.0116 nut 0.0050|0.0125 ; x 1.00: 0.54 (B 0.54) uv/dU2 0.0074|0.0137 nut 0.0078|0.0144
+  SA     bc wall m 10   [it 400/400, ch 2e+00/8e-01] x 0.80: 0.29 (B 0.28 FLAG) uv/dU2 0.0040|0.0138 nut 0.0043|0.0153 ; x 0.90: 0.46 (B 0.46) uv/dU2 0.0054|0.0116 nut 0.0045|0.0125 ; x 1.00: 0.51 (B 0.51) uv/dU2 0.0070|0.0137 nut 0.0074|0.0144
+  komega bc wall m 0.1  [it 91/85, ch 1e-06/9e-07] x 0.80: 0.34 (B 0.32 FLAG) uv/dU2 0.0047|0.0138 nut 0.0048|0.0153 ; x 0.90: 0.64 (B 0.63 FLAG) uv/dU2 0.0074|0.0116 nut 0.0045|0.0125 ; x 1.00: 0.53 (B 0.48 FLAG) uv/dU2 0.0073|0.0137 nut 0.0072|0.0144
+  komega bc wall m 0.3  [it 90/83, ch 1e-06/9e-07] x 0.80: 0.30 (B 0.31 FLAG) uv/dU2 0.0041|0.0138 nut 0.0040|0.0153 ; x 0.90: 0.59 (B 0.60 FLAG) uv/dU2 0.0069|0.0116 nut 0.0035|0.0125 ; x 1.00: 0.44 (B 0.44) uv/dU2 0.0061|0.0137 nut 0.0058|0.0144
+  komega bc wall m 1    [it 90/80, ch 9e-07/8e-07] x 0.80: 0.26 (B 0.28 FLAG) uv/dU2 0.0036|0.0138 nut 0.0031|0.0153 ; x 0.90: 0.55 (B 0.58 FLAG) uv/dU2 0.0063|0.0116 nut 0.0025|0.0125 ; x 1.00: 0.37 (B 0.39 FLAG) uv/dU2 0.0051|0.0137 nut 0.0046|0.0144
+  komega bc wall m 3    [it 108/85, ch 9e-07/9e-07] x 0.80: 0.24 (B 0.26 FLAG) uv/dU2 0.0033|0.0138 nut 0.0024|0.0153 ; x 0.90: 0.51 (B 0.55 FLAG) uv/dU2 0.0060|0.0116 nut 0.0018|0.0125 ; x 1.00: 0.33 (B 0.36 FLAG) uv/dU2 0.0045|0.0137 nut 0.0037|0.0144
+  komega bc wall m 10   [it 141/106, ch 9e-07/9e-07] x 0.80: 0.23 (B 0.25 FLAG) uv/dU2 0.0032|0.0138 nut 0.0018|0.0153 ; x 0.90: 0.49 (B 0.54 FLAG) uv/dU2 0.0057|0.0116 nut 0.0014|0.0125 ; x 1.00: 0.30 (B 0.35 FLAG) uv/dU2 0.0041|0.0137 nut 0.0031|0.0144
+
+==== step: model/data of peak -uv (and -uv/dU^2, nu_t/(dU d_w) model | data) by inflow factor m
+  SA     bc A    m 0.1  [it 400/400, ch 6e-01/1e+00] x 3.00: 3.36 (B 3.33) uv/dU2 0.0238|0.0071 nut 0.0208|0.0081 ; x 4.00: 2.52 (B 2.54) uv/dU2 0.0226|0.0090 nut 0.0196|0.0097 ; x 6.00: 2.46 (B 2.46) uv/dU2 0.0310|0.0126 nut 0.0240|0.0128
+  SA     bc A    m 0.3  [it 400/400, ch 1e+00/7e-01] x 3.00: 1.97 (B 2.02 FLAG) uv/dU2 0.0140|0.0071 nut 0.0139|0.0081 ; x 4.00: 1.65 (B 1.78 FLAG) uv/dU2 0.0148|0.0090 nut 0.0135|0.0097 ; x 6.00: 1.51 (B 1.64 FLAG) uv/dU2 0.0191|0.0126 nut 0.0152|0.0128
+  SA     bc A    m 1    [it 400/400, ch 8e-01/8e-01] x 3.00: 1.13 (B 1.16 FLAG) uv/dU2 0.0080|0.0071 nut 0.0084|0.0081 ; x 4.00: 1.01 (B 1.03 FLAG) uv/dU2 0.0090|0.0090 nut 0.0090|0.0097 ; x 6.00: 0.77 (B 0.79 FLAG) uv/dU2 0.0097|0.0126 nut 0.0097|0.0128
+  SA     bc A    m 3    [it 400/400, ch 9e-01/8e-01] x 3.00: 0.98 (B 0.99) uv/dU2 0.0069|0.0071 nut 0.0073|0.0081 ; x 4.00: 0.82 (B 0.84 FLAG) uv/dU2 0.0074|0.0090 nut 0.0075|0.0097 ; x 6.00: 0.49 (B 0.50 FLAG) uv/dU2 0.0062|0.0126 nut 0.0062|0.0128
+  SA     bc A    m 10   [it 400/400, ch 9e-01/9e-01] x 3.00: 0.96 (B 0.98) uv/dU2 0.0068|0.0071 nut 0.0072|0.0081 ; x 4.00: 0.79 (B 0.81 FLAG) uv/dU2 0.0071|0.0090 nut 0.0073|0.0097 ; x 6.00: 0.43 (B 0.45 FLAG) uv/dU2 0.0055|0.0126 nut 0.0053|0.0128
+  SA     bc B    m 0.1  [it 400/400, ch 3e-01/1e-01] x 3.00: 8.71 (B 8.37 FLAG) uv/dU2 0.0619|0.0071 nut 0.0626|0.0081 ; x 4.00: 2.65 (B 2.62) uv/dU2 0.0238|0.0090 nut 0.0205|0.0097 ; x 6.00: 2.50 (B 2.49) uv/dU2 0.0316|0.0126 nut 0.0243|0.0128
+  SA     bc B    m 0.3  [it 400/400, ch 2e-01/1e-01] x 3.00: 8.70 (B 8.36 FLAG) uv/dU2 0.0618|0.0071 nut 0.0616|0.0081 ; x 4.00: 2.01 (B 1.91 FLAG) uv/dU2 0.0181|0.0090 nut 0.0165|0.0097 ; x 6.00: 1.72 (B 1.67 FLAG) uv/dU2 0.0217|0.0126 nut 0.0188|0.0128
+  SA     bc B    m 1    [it 400/400, ch 1e-01/7e-02] x 3.00: 8.70 (B 8.35 FLAG) uv/dU2 0.0618|0.0071 nut 0.0612|0.0081 ; x 4.00: 1.65 (B 1.49 FLAG) uv/dU2 0.0148|0.0090 nut 0.0140|0.0097 ; x 6.00: 1.17 (B 1.06 FLAG) uv/dU2 0.0148|0.0126 nut 0.0144|0.0128
+  SA     bc B    m 3    [it 400/400, ch 2e-01/7e-02] x 3.00: 8.70 (B 8.35 FLAG) uv/dU2 0.0618|0.0071 nut 0.0611|0.0081 ; x 4.00: 1.59 (B 1.41 FLAG) uv/dU2 0.0143|0.0090 nut 0.0136|0.0097 ; x 6.00: 1.06 (B 0.93 FLAG) uv/dU2 0.0134|0.0126 nut 0.0132|0.0128
+  SA     bc B    m 10   [it 400/400, ch 6e+00/8e-02] x 3.00: 201.00 (B 8.35 FLAG) uv/dU2 1.4276|0.0071 nut 0.3797|0.0081 ; x 4.00: 156.61 (B 1.40 FLAG) uv/dU2 1.4063|0.0090 nut 0.5609|0.0097 ; x 6.00: 208.30 (B 0.90 FLAG) uv/dU2 2.6290|0.0126 nut 1.8300|0.0128
+  komega bc A    m 0.1  [it 71/74, ch 9e-07/9e-07] x 3.00: 3.06 (B 2.79 FLAG) uv/dU2 0.0217|0.0071 nut 0.0247|0.0081 ; x 4.00: 3.00 (B 2.71 FLAG) uv/dU2 0.0269|0.0090 nut 0.0287|0.0097 ; x 6.00: 3.43 (B 3.01 FLAG) uv/dU2 0.0433|0.0126 nut 0.0394|0.0128
+  komega bc A    m 0.3  [it 91/98, ch 1e-06/9e-07] x 3.00: 1.34 (B 1.29 FLAG) uv/dU2 0.0095|0.0071 nut 0.0109|0.0081 ; x 4.00: 1.08 (B 1.00 FLAG) uv/dU2 0.0097|0.0090 nut 0.0102|0.0097 ; x 6.00: 0.90 (B 0.82 FLAG) uv/dU2 0.0114|0.0126 nut 0.0096|0.0128
+  komega bc A    m 1    [it 125/128, ch 9e-07/1e-06] x 3.00: 0.95 (B 1.01 FLAG) uv/dU2 0.0067|0.0071 nut 0.0077|0.0081 ; x 4.00: 0.58 (B 0.61 FLAG) uv/dU2 0.0052|0.0090 nut 0.0054|0.0097 ; x 6.00: 0.27 (B 0.28 FLAG) uv/dU2 0.0034|0.0126 nut 0.0032|0.0128
+  komega bc A    m 3    [it 145/146, ch 9e-07/9e-07] x 3.00: 0.89 (B 0.98 FLAG) uv/dU2 0.0063|0.0071 nut 0.0072|0.0081 ; x 4.00: 0.49 (B 0.56 FLAG) uv/dU2 0.0044|0.0090 nut 0.0046|0.0097 ; x 6.00: 0.10 (B 0.10 FLAG) uv/dU2 0.0013|0.0126 nut 0.0010|0.0128
+  komega bc A    m 10   [it 159/161, ch 1e-06/9e-07] x 3.00: 0.86 (B 0.97 FLAG) uv/dU2 0.0061|0.0071 nut 0.0070|0.0081 ; x 4.00: 0.46 (B 0.54 FLAG) uv/dU2 0.0041|0.0090 nut 0.0043|0.0097 ; x 6.00: 0.05 (B 0.03 FLAG) uv/dU2 0.0006|0.0126 nut 0.0002|0.0128
+  komega bc B    m 0.1  [it 44/45, ch 6e-07/8e-07] x 3.00: 1.87 (B 1.77 FLAG) uv/dU2 0.0133|0.0071 nut 0.0150|0.0081 ; x 4.00: 1.77 (B 1.67 FLAG) uv/dU2 0.0159|0.0090 nut 0.0167|0.0097 ; x 6.00: 1.90 (B 1.77 FLAG) uv/dU2 0.0240|0.0126 nut 0.0236|0.0128
+  komega bc B    m 0.3  [it 58/62, ch 9e-07/8e-07] x 3.00: 0.95 (B 0.92 FLAG) uv/dU2 0.0067|0.0071 nut 0.0077|0.0081 ; x 4.00: 0.76 (B 0.71 FLAG) uv/dU2 0.0068|0.0090 nut 0.0072|0.0097 ; x 6.00: 0.81 (B 0.78 FLAG) uv/dU2 0.0102|0.0126 nut 0.0083|0.0128
+  komega bc B    m 1    [it 79/81, ch 1e-06/9e-07] x 3.00: 0.67 (B 0.73 FLAG) uv/dU2 0.0048|0.0071 nut 0.0054|0.0081 ; x 4.00: 0.35 (B 0.37 FLAG) uv/dU2 0.0032|0.0090 nut 0.0031|0.0097 ; x 6.00: 0.39 (B 0.40 FLAG) uv/dU2 0.0049|0.0126 nut 0.0031|0.0128
+  komega bc B    m 3    [it 97/92, ch 9e-07/1e-06] x 3.00: 0.62 (B 0.71 FLAG) uv/dU2 0.0044|0.0071 nut 0.0049|0.0081 ; x 4.00: 0.27 (B 0.31 FLAG) uv/dU2 0.0024|0.0090 nut 0.0023|0.0097 ; x 6.00: 0.28 (B 0.30 FLAG) uv/dU2 0.0035|0.0126 nut 0.0010|0.0128
+  komega bc B    m 10   [it 125/101, ch 1e-06/9e-07] x 3.00: 0.60 (B 0.70 FLAG) uv/dU2 0.0043|0.0071 nut 0.0048|0.0081 ; x 4.00: 0.24 (B 0.29 FLAG) uv/dU2 0.0022|0.0090 nut 0.0020|0.0097 ; x 6.00: 0.25 (B 0.28 FLAG) uv/dU2 0.0032|0.0126 nut 0.0002|0.0128
+
+VERDICT (declared kill rule, grid A; step bottom A):
+  komega m 0.1  hump 0.80/0.90 0.34 0.64  step 3/4/6 3.06 3.00 3.43  step ok False  hump<0.8 True
+  komega m 0.3  hump 0.80/0.90 0.30 0.59  step 3/4/6 1.34 1.08 0.90  step ok False  hump<0.8 True
+  komega m 1    hump 0.80/0.90 0.26 0.55  step 3/4/6 0.95 0.58 0.27  step ok False  hump<0.8 True
+  komega m 3    hump 0.80/0.90 0.24 0.51  step 3/4/6 0.89 0.49 0.10  step ok False  hump<0.8 True
+  komega m 10   hump 0.80/0.90 0.23 0.49  step 3/4/6 0.86 0.46 0.05  step ok False  hump<0.8 True
+  -> komega: step never within +-20% at x/H 3, 4, 6: kill rule not decidable as declared
+  SA     m 0.1  hump 0.80/0.90 1.54 1.32  step 3/4/6 3.36 2.52 2.46  step ok False  hump<0.8 False
+  SA     m 0.3  hump 0.80/0.90 0.85 0.84  step 3/4/6 1.97 1.65 1.51  step ok False  hump<0.8 False
+  SA     m 1    hump 0.80/0.90 0.44 0.57  step 3/4/6 1.13 1.01 0.77  step ok False  hump<0.8 True
+  SA     m 3    hump 0.80/0.90 0.32 0.48  step 3/4/6 0.98 0.82 0.49  step ok False  hump<0.8 True
+  SA     m 10   hump 0.80/0.90 0.29 0.46  step 3/4/6 0.96 0.79 0.43  step ok False  hump<0.8 True
+  -> SA: step never within +-20% at x/H 3, 4, 6: kill rule not decidable as declared
+
+SECOND READING (step): Le, Moin & Kim peak -uv/dU^2 at x/h 4, 6 (Re_h 5100): 0.0087 0.0122

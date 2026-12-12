@@ -698,3 +698,62 @@ the inflow column (x/c 0.60) has a local minimum of ∂U/∂y at η ≈ 0.022 wh
 solutions differ from x/c 0.60 onward. **Amendment.** The inflow reduction is bounded by the mixing-length value of
 an attached layer, ν_t,in = min(−u′v′/(∂U/∂y), κ η √(−u′v′)) with κ 0.41, applied after amendment 1's mask. The wall
 distance enters only this inflow data reduction, not either closure. Everything else is unchanged.
+
+### I21b outcome (2026-12-12; screen-grade, sketch lane; amendments 1-2 applied)
+
+Outputs: `sketches/i21b/run_i21b.out` (grids A and B, every m, verdict block), `conv_komega.out`, `conv_sa.out`
+(hump, m = 1). Ratios are model/data for the peak of −u′v′. Grid A is listed, with grid B in brackets where it matters.
+
+**Verdict under the declared kill rule: not decidable, for both closures.** The rule needs some m that puts the step
+within ±20% at x/H 3, 4 and 6 with bottom treatment A. No m does, for either model. The other branch (both flows within
+±20% at one m) does not fire either. Nothing is killed and nothing is attributed to mean-flow coupling.
+
+Hump, x/c 0.80 / 0.90 / 1.00 (data −u′v′/ΔU² 0.0138 / 0.0116 / 0.0137):
+| m | k-ω 2006 | SA |
+|---|---|---|
+| 0.1 | 0.34 / 0.64 / 0.53 | 1.54 / 1.32 / 1.33 |
+| 0.3 | 0.30 / 0.59 / 0.44 | 0.85 / 0.84 / 0.93 (B 0.78 / 0.80 / 0.92) |
+| 1 | 0.26 / 0.55 / 0.37 (B 0.28 / 0.58 / 0.39) | 0.44 / 0.57 / 0.64 (B 0.40 / 0.55 / 0.63) |
+| 3 | 0.24 / 0.51 / 0.33 | 0.32 / 0.48 / 0.54 |
+| 10 | 0.23 / 0.49 / 0.30 | 0.29 / 0.46 / 0.51 |
+
+Step, x/H 3 / 4 / 6, bottom A (data −u′v′/ΔU² 0.0071 / 0.0090 / 0.0126; Le, Moin & Kim 0.0087 at x/h 4 and 0.0122
+at x/h 6):
+| m | k-ω 2006 | SA |
+|---|---|---|
+| 0.1 | 3.06 / 3.00 / 3.43 | 3.36 / 2.52 / 2.46 |
+| 0.3 | 1.34 / 1.08 / 0.90 | 1.97 / 1.65 / 1.51 |
+| 1 | 0.95 / 0.58 / 0.27 | 1.13 / 1.01 / 0.77 |
+| 3 | 0.89 / 0.49 / 0.10 | 0.98 / 0.82 / 0.49 |
+| 10 | 0.86 / 0.46 / 0.05 | 0.96 / 0.79 / 0.43 |
+Bottom B: k-ω m = 0.3 gives 0.95 / 0.76 / 0.81. SA bottom B is unusable: 8.7 at x/H 3 for every m, from
+Dirichlet ν_t = −u′v′/∂U/∂y on the 0.1H row inside the bubble, and m = 10 diverges.
+
+ν_t/(ΔU δ_ω) follows −u′v′/ΔU² within 10-20% in every SA case. k-ω's ν_t at the hump peak is 3-9× below the data at
+x/c 0.90 even where its stress is 0.5-0.6: the k-ω stress peak sits off the measured one.
+
+**Convergence (2% criterion): mostly not met; flagged.**
+- k-ω, hump, m = 1, x/c 0.80. η 160 / 320 / 640 gives 0.262 / 0.283 / 0.292 (last step 3%); ξ ×1 / ×2 / ×4 gives
+  0.262 / 0.259 / 0.261 (1%).
+- SA, same point. η gives 0.440 / 0.463 / 0.467 (1%), but ξ ×1 / ×2 / ×4 gives 0.440 / 0.390 / 0.369, a 5-11% drift
+  that is not converged.
+- A against B: within 2-10% on the hump and within 0-15% on the step. The FLAG marks in the output are honest.
+- The conclusions below rest on factor-2 to factor-4 gaps, not on 2% numbers.
+
+**Reading (screen-grade).**
+1. **k-ω 2006 cannot carry the hump stress with the exact mean field.** At x/c 0.80 it gives 0.23-0.34 of the data
+   for every inflow state, a 50-fold range of time scale. Its hump response to m is weak (0.34 → 0.23), while the
+   step's is strong (3.1 → 0.86). With the mean field frozen, the I21 hump deficit of k-ω is in the closure (source,
+   sink and transport), not in mean-flow coupling. Formally this is not a kill, because the step is not matched within
+   ±20% at any m either.
+2. **SA reaches the hump only with an inflated inflow ν̃.** At m = 0.3 (ν̃_in 3.3× the measured-stress value) it gives
+   0.85 / 0.84. That same m puts the step at 1.5-2.0×. The step wants m ≈ 1-3 and the hump wants m ≈ 0.3: the
+   inherited-scale mismatch of I21 again (hump about 3× the step), now with exact convection and diffusion.
+3. **Both closures lose the step stress by x/H 6 at m ≥ 1** (k-ω 0.27 → 0.05, SA 0.77 → 0.43). Near reattachment
+   (D&S x_r ≈ 6.3) the frozen transport destroys stress faster than the data shows. The near-wall bottom treatment at
+   0.1H is the main suspect: A and B differ, and B is broken for SA.
+4. Neglected terms (declared): streamwise diffusion, mixed metric terms, SA wall distance d = η, first-order upwind.
+   The ξ drift of SA (11%) is the size of the upwind error; it does not change any factor-2 statement.
+
+Hill not run (declared). Earlier I21b numbers (up to commit 34a7b90) are superseded. SA's earlier hump ratio of about
+0.99 came from the spurious inflow spike that amendment 2 removed.
