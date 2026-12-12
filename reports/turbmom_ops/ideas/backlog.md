@@ -28,3 +28,16 @@ Status values: `waiting`, `prior-art checked`, `auditioning`, `admitted as <line
 | I18 | **Large-scale coherent motions are part of the solution, not of the closure** (scout 2026-12-12c, Charter B): a small-scale eddy viscosity plus solved self-sustaining large-scale states (Rawat, Cossu, Hwang & Rincon 2015). Wall family (Couette) only; needs a 3-D solver the repository lacks; R3 at risk (filter width). Kill test (necessary condition only): uu/k and ww/vv trends toward the Couette centre in 6 datasets. [Scout report](scout_2026-12-12c.md) | scout 2026-12-12 | open; not assigned (cost: no 3-D solver) |
 
 The scout appends below this line.
+
+## Carried facts for the next scout call (coordinator, 2026-12-12)
+
+All of these are screen-grade unless marked judged. Read them before proposing a charter.
+1. **Judged (D52):** in the plane Couette core, τ/k is not a local function of P/ε. The link τ/k = a√(P/ε) drifts about 50% across the core, and the dissipation length drifts by 10-26%.
+2. **No single-energy local link fits both channel and Couette.** In the channel outer layer τ/k is near-constant while τ/⟨vv⟩ drifts; the Couette core shows the reverse (A8).
+3. **Constant-ratio superposition fails channel and Couette together.** This is Bradshaw's interaction hypothesis (F2).
+4. **An LRR-IP elliptic relaxation of the uv redistribution misses the Couette-core τ/k rise** (I17). The uv budget is near-degenerate there, so a 10-25% redistribution error becomes about a 50% error in τ (scout 2026-12-12c, anomaly 2).
+5. **Hump, full 2-D PIV** ([hunt_hump_wall_length.md](../discriminator/hunt_hump_wall_length.md), [hunt_hump_transport_2dpiv.md](../discriminator/hunt_hump_transport_2dpiv.md)):
+   - At the separated-layer stress peak, l ≤ 0.7κd, so a wall cap is not what fails there, and SA's peak length is 1.2-1.6 times too short.
+   - In the lower flank (x/c 1.0-1.1), l is 1.6-1.9κd with the full strain, while uv advection is small against production (|A/P| ≤ 0.16). The local uv-to-strain relation holds; what is non-local is the turbulence scale (vv stays at shear-layer level as S·d falls).
+   - Along flank streamlines that plunge toward the wall, ν_t = −uv/S stays at 15-34e-4 while d falls fourfold. The eddy viscosity follows the fluid, not the wall distance.
+   - After reattachment (x/c 1.2) the local assumption fails outright (A/P −0.5, A_k/P_k −1.4).
