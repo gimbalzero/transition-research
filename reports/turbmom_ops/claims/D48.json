@@ -4,13 +4,23 @@
  "judge": "reports/turbmom_ops/judge/D48_derivation.md",
  "coverage": {
   "status": "partial",
-  "missing": "E5 (the definitions match the scored row: a code reading, no log line); the d2 comparison; the screen-grade position-dependent sketches of section 8 (excluded by rule)"
+  "missing": "E5 (the definitions match the scored row: a code reading, no log line); the d2 comparison; the section 10 Statement (S_round wake = S_plane wake for class C) and its no-geometry-factor Consequence; the screen-grade position-dependent sketches of section 8 (excluded by rule)"
  },
  "claims": [
   {
    "id": "D48.H",
    "kind": "assumption",
    "statement": "Hypotheses of the class C_f: thin shear layer at high Reynolds number; self-similar far-field plane and round jets with constant momentum flux; scaled stress g = T(f, -f') with T continuous, T(q,0) = 0, strictly increasing and unbounded in its second argument; no explicit dependence on position (D48 sections 2 and 4)."
+  },
+  {
+   "id": "D48.U",
+   "kind": "assumption",
+   "statement": "Uniform eddy viscosity nu_t = N U_s y_half: the one member of C_f used in E4."
+  },
+  {
+   "id": "D48.W",
+   "kind": "assumption",
+   "statement": "Section 10 scope: small-deficit self-similar plane and round wakes (a scope separate from the jets of D48.H)."
   },
   {
    "id": "D48.E1-E2",
@@ -45,7 +55,8 @@
    "id": "D48.E4",
    "kind": "conditional",
    "under": [
-    "D48.H"
+    "D48.H",
+    "D48.U"
    ],
    "proof": "numeric",
    "statement": "E4, uniform eddy viscosity: S_p = 3.1073 N and S_r = 3.3137 N, ratio 1.0664 (closed forms in the derivation; the log line checks the numbers).",
@@ -73,7 +84,7 @@
     "D48.H"
    ],
    "proof": "paper",
-   "statement": "Theorem: for every member of C_f, S_round/S_plane > 1, for any constants (D48 section 5, steps i-v). Consequence: every member fails the benchmark row round/plane (0.82-1.00) at its upper edge. Not formalised; second opinion pending."
+   "statement": "Theorem: for every member of C_f whose plane-jet and round-jet similarity problems have solutions, S_round/S_plane > 1, for any constants (D48 section 5, steps i-v). Consequence: every such member fails the benchmark row round/plane (0.82-1.00) at its upper edge. Not formalised; second opinion pending."
   },
   {
    "id": "D48.T.w1",
@@ -121,16 +132,22 @@
    "id": "D48.wake",
    "kind": "conditional",
    "under": [
-    "D48.H"
+    "D48.W"
    ],
    "proof": "symbolic",
-   "statement": "Section 10: the small-deficit plane and round wake similarity forms satisfy the momentum equation identically (symbolic residual 0), with S = B U_inf/(2A) and B U_inf/(3A).",
+   "statement": "Section 10 identity (exact within its scope, no closure): the small-deficit plane and round wake similarity forms satisfy the momentum equation identically (symbolic residual 0), with S = B U_inf/(2A) and B U_inf/(3A).",
    "evidence": [
     {
      "log": "validation/turbmom_d48_round_plane.log",
-     "match": "(?:plane|round) wake: S = .*; residual (?P<v>\\S+)",
+     "match": "plane wake: S = .*; residual (?P<v>\\S+)",
      "text": "0",
-     "count": 2
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d48_round_plane.log",
+     "match": "round wake: S = .*; residual (?P<v>\\S+)",
+     "text": "0",
+     "count": 1
     }
    ]
   }

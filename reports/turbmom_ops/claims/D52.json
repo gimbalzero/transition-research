@@ -23,6 +23,11 @@
    "statement": "A3: the link tau/k = a sqrt(P/eps), so nu_t = a^2 k^2/eps."
   },
   {
+   "id": "D52.A3abc",
+   "kind": "assumption",
+   "statement": "A3a-c: the modelling steps behind the link (the equilibrium uv budget with a linear return term and the stated pressure-strain and vv/k closures, D52 section 3)."
+  },
+  {
    "id": "D52.A4",
    "kind": "assumption",
    "statement": "A4: gradient diffusion of k with nu_k = nu_t/sigma_k."
@@ -50,11 +55,11 @@
    "id": "D52.E2",
    "kind": "conditional",
    "under": [
-    "D52.A3",
+    "D52.A3abc",
     "D52.C"
    ],
    "proof": "symbolic",
-   "statement": "E2: tau^2 - A k^2 (P/eps) = 0 on the equilibrium uv-budget solution.",
+   "statement": "E2: tau^2 - A k^2 (P/eps) = 0 on the equilibrium uv-budget solution. This is the derivation of the link A3 from A3a-c, not a consequence of A3.",
    "evidence": [
     {
      "log": "validation/turbmom_d52_algebra.log",

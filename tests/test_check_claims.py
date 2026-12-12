@@ -39,6 +39,11 @@ def test_evidence_bounds(tmp_path):
     assert cc.check_evidence({"log": "v/a.log", "match": r"residual (?P<v>\S+)", "text": "0"}, r, text_only=True)[0] == []
     assert cc.check_evidence({"log": "v/a.log", "match": r"absent (?P<v>\S+)", "text": "0"}, r)[0]
     assert cc.check_evidence({"log": "v/none.log", "match": r"ratio is (?P<v>x)", "text": "x"}, r)[0]
+    assert cc.check_evidence({"log": "v/a.log", "match": r"(?:ratio)?(?P<v>0)", "text": "0"}, r)[0]   # optional anchor
+    assert cc.check_evidence({"log": "v/a.log", "match": r"ratio|(?P<v>0)", "text": "0"}, r)[0]      # alternation
+    assert cc.check_evidence({"log": str(r / "v" / "a.log"), "match": r"ratio (?P<v>{NUM})", "min": 0}, r)[0]  # absolute
+    assert cc.check_evidence({"log": "v/../v/a.log", "match": r"ratio (?P<v>{NUM})", "min": 0}, r)[0]
+    assert cc.check_evidence({"log": "v/a.log", "match": r"ratio (?P<v>\S+)", "text": "1.25"}, r, text_only=True)[0]
     (r / "v" / "b.log").write_text("ratio 2\n")                    # a log without a script
     assert cc.check_evidence({"log": "v/b.log", "match": r"ratio (?P<v>{NUM})", "min": 0}, r)[0]
     (r / "v" / "b.py").write_text("")                              # an empty script does not count
@@ -122,7 +127,9 @@ def test_prediction(tmp_path):
             "frozen_contains": "prediction: ratio in 1.2-1.6", "pass": {"min": 1.2, "max": 1.6}, "evidence": [ev(min=0)]}
     assert cc.check_claim(dict(base, outcome="pass"), r) == ([], True)
     assert cc.check_claim(dict(base, outcome="fail"), r)[0]                              # outcome contradicts the log
-    assert cc.check_claim(dict(base, outcome="fail", **{"pass": {"max": 1.3}}), r)[0] == []
+    assert cc.check_claim(dict(base, outcome="fail", **{"pass": {"max": 1.2}}), r)[0] == []
+    assert cc.check_claim(dict(base, outcome="fail", **{"pass": {"max": 1.3}}), r)[0]    # the bound 1.3 was never frozen
+    assert cc.check_claim(dict(base, outcome="fail", **{"pass": {"min": 1.6, "max": 1.2}}), r)[0]  # inverted band
     assert cc.check_claim(dict(base, outcome="pass", **{"pass": {"min": -1e300}}), r)[0]  # a vacuous band
     assert cc.check_claim(dict(base, outcome="pass", frozen_contains="prediction: ratio in 1.0-2.0"), r)[0]
     assert cc.check_claim(dict(base, outcome="pass", frozen_contains="ratio"), r)[0]     # too short, no number
@@ -135,6 +142,39 @@ def test_prediction(tmp_path):
     shallow = tmp_path / "shallow"
     subprocess.run(["git", "clone", "-q", "--depth", "1", r.as_uri(), str(shallow)], check=True, capture_output=True)
     assert cc.check_claim(dict(base, outcome="pass"), shallow)[0]                        # a shallow clone fails closed
+
+
+ADV = ROOT / "reports" / "turbmom_ops" / "judge" / "scripts" / "claims_layer" / "adv2_lean"
+
+
+@pytest.mark.parametrize("name,theorem", [("exit", "one_eq_two"), ("guard", "one_eq_two"), ("hijack", "one_eq_two"),
+                                          ("skip", "uses"), ("impl", None), ("decoy", None)])
+def test_judge_adversarial_lean_files_are_refused(tmp_path, name, theorem):
+    """Report 2's files (fake axiom report, swallowed output, redefined command, kernel bypass, stub, decoy name)."""
+    src = (ADV / f"{name}.lean").read_text()
+    (tmp_path / "p.lean").write_text(src)
+    import re
+    names = [theorem] if theorem else ["Nat.add_comm", "X.foo"] if name == "decoy" else re.findall(r"theorem\s+([\w.']+)", src)
+    assert names
+    for th in names:
+        sp = {"file": "p.lean", "theorem": th}
+        errs = cc.check_lean_text(sp, tmp_path)
+        if not errs and LEAN:
+            errs = cc.check_lean_compiled([("c", sp)], tmp_path, LEAN)
+        assert errs or not LEAN, (name, th)
+        for trust in ("compiler",):
+            assert cc.check_lean_text(dict(sp, trust=trust), tmp_path) or (
+                LEAN and cc.check_lean_compiled([("c", dict(sp, trust=trust))], tmp_path, LEAN)) or not LEAN
+
+
+@pytest.mark.skipif(not LEAN, reason="Lean is not installed")
+def test_lean_name_must_be_the_files_own_theorem(tmp_path):
+    (tmp_path / "p.lean").write_text("namespace X\ndef foo : Nat := 1\n-- theorem foo\n-- theorem add_comm\n"
+                                     "theorem ok : 1 = 1 := rfl\nend X\n")
+    run = lambda th: cc.check_lean_compiled([("c", {"file": "p.lean", "theorem": th})], tmp_path, LEAN)
+    assert run("X.ok") == []
+    assert run("X.foo")                                  # a def, not a theorem
+    assert run("Nat.add_comm")                           # a core theorem, not this file's
 
 
 def test_coverage(tmp_path):
@@ -151,6 +191,15 @@ def test_coverage(tmp_path):
     put(coverage={"status": "partial"})
     assert cc.check_file(f, r)[0]
     put(coverage={"status": "partial", "missing": "the proof of step 3"})
+    assert cc.check_file(f, r)[0] == []
+    (r / "reports" / "turbmom_ops" / "judge").mkdir(parents=True)
+    j = r / "reports" / "turbmom_ops" / "judge" / "X.md"
+    j.write_text("VERDICT: NOT UPHELD")
+    put(coverage={"status": "full", "judge": "src.md"})
+    assert cc.check_file(f, r)[0]                                                        # not a judge report
+    put(coverage={"status": "full", "judge": "reports/turbmom_ops/judge/X.md"})
+    assert cc.check_file(f, r)[0]                                                        # the report does not say so
+    j.write_text("CLAIMS COVERAGE: FULL X")
     assert cc.check_file(f, r)[0] == []
 
 
