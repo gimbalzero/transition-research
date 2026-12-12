@@ -61,6 +61,19 @@ l_m = sqrt(-uv)/(dU/dy) from the same DNS file; then compare a w with l_m over 0
   core (long-horizon optima are large-scale outer modes centred near y/h 0.2-0.3, Butler & Farrell; del Alamo &
   Jimenez), which would fail (i).
 
+**Interim (screen-grade; `s5_re550_n120.log`, `s5_re550_n160.log`, `s5_re2000_n200.log`), 2026-12-12.**
+- Re_tau 550: the map reaches y/h 0.53-0.55 (i: yes). a = 0.246 (N 160; 0.25 at N 120). a w / l_m = 0.93-1.11 over
+  y/h 0.17-0.55 (ii: yes). The optimum's w/y_c is 1.2-1.6 in the log layer and falls to about 0.95 at the centre,
+  where l_m/w stays near 0.23-0.26: the core length comes out without any extra ingredient.
+- Re_tau 2000 (N 200): the declared horizon range (T+ up to 3e4, only 15 h/u_tau) stops the map at y/h 0.25, still
+  climbing; a w / l_m = 1.06-1.19 on y/h 0.16-0.25. a = 0.289, 18% above Re_tau 550 (iii fails by the letter).
+  l_m/w is not constant across the declared log window at Re_tau 2000 (0.15 at y+ 30 to 0.34 at y+ 100), so the fit
+  depends on the buffer-layer end of the window.
+- Follow-up (declared now, before running): Re_tau 2000 at N 200 and N 260 with horizons to T+ 2e5 (100 h/u_tau,
+  about the outer-unit range the Re_tau 550 sweep covered). The verdict on (i) and (iii) is taken from these runs;
+  if the N 260 run moves a by more than 5% from N 200, resolution is the issue and is reported as such. The window
+  and the 10% tolerance stay as declared.
+
 ### S4 (2026-12-11, declared before running; time box 1 h) — open item (a), two-point (scale-dependent) wave operator
 
 **Prior art.** `prior_art_reports/stability_transient_growth_and_lessen.md` (coordinator, read): nothing published

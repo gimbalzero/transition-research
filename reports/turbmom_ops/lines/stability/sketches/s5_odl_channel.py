@@ -23,7 +23,7 @@ def run(re, N):
     Re = float(re)
     nu = 1 / Re
     betas = np.geomspace(0.8, 2 * np.pi * Re / 30, 28)
-    Tp = np.geomspace(5, 3e4, 30)
+    Tp = np.geomspace(5, float(sys.argv[3]) if len(sys.argv) > 3 else 3e4, 30 if len(sys.argv) <= 3 else 36)
     res = {}
     for b in betas:
         y, om, V, w = C.operator(N, b, 0.0, nu, Usp)
