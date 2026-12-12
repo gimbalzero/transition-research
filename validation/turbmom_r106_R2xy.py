@@ -1,5 +1,5 @@
 """Result 106, configuration R2xy (marched rows only): y and step refined together (R2y grids and R2x steps), caps
-as R1, for every marched job with a row where |d(R2y,B)| + |d(R2x,B)| > 1% (turbmom_r106_classify).  Vf = R2xy for
+as R1, for every marched job with a row where |d(R2y,B)| + |d(R2x,B)| > 1% (turbmom_r106_classify_common).  Vf = R2xy for
 those rows only; the other rows of the same job keep Vf = B + (R2y - B) + (R2x - B) (their R2xy values are printed).
 
     python validation/turbmom_r106_R2xy.py [--jobs 4]   -> .log, .json
@@ -10,8 +10,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import turbmom_r106_common as C  # noqa: E402
-import turbmom_r106_runner as RN  # noqa: E402
-import turbmom_r106_classify as K  # noqa: E402
+import turbmom_r106_run_common as RN  # noqa: E402
+import turbmom_r106_classify_common as K  # noqa: E402
 
 
 def main():

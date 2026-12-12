@@ -16,7 +16,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import turbmom_r106_common as C  # noqa: E402
-import turbmom_r106_runner as RN  # noqa: E402
+import turbmom_r106_run_common as RN  # noqa: E402
 
 
 def committed():

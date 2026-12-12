@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import turbmom_r106_common as C  # noqa: E402
-import turbmom_r106_classify as K  # noqa: E402
+import turbmom_r106_classify_common as K  # noqa: E402
 
 SC, V = C.SC, C.V
 d = K.d

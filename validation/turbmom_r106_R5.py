@@ -1,7 +1,7 @@
 """Result 106, configuration R5 (iterative, non-marched rows only): R1 settings (every listed cap x10) started with
 the warm-start option from the R2y solution of the same job interpolated onto the primary grid; for cpflow the
 ownership freeze at iteration 3000 instead of 300.  Run for every job with a row where |d(R1,R0)| > 2%,
-|d(R2y,B)| > 2%, |d(R2x,B)| > 2% (0 for rows with no step knob) or a * persists in R1 (turbmom_r106_classify).
+|d(R2y,B)| > 2%, |d(R2x,B)| > 2% (0 for rows with no step knob) or a * persists in R1 (turbmom_r106_classify_common).
 Ratio rows trigger no R5 of their own.  K-series Richardson pair: both solves of the pair are warm-started, each from
 the R2y solve of the same pair position (2401 from 4801, 4801 from 9601).  Couette-Poiseuille rows (brentq over
 many inner solves): every inner solve starts from the R2y job's last inner solve (the one nearest the root).
@@ -14,8 +14,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import turbmom_r106_common as C  # noqa: E402
-import turbmom_r106_runner as RN  # noqa: E402
-import turbmom_r106_classify as K  # noqa: E402
+import turbmom_r106_run_common as RN  # noqa: E402
+import turbmom_r106_classify_common as K  # noqa: E402
 
 
 def main():

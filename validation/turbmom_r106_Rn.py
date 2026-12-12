@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import turbmom_r106_common as C  # noqa: E402
-import turbmom_r106_runner as RN  # noqa: E402
+import turbmom_r106_run_common as RN  # noqa: E402
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--jobs", type=int, default=4); a = ap.parse_args()
