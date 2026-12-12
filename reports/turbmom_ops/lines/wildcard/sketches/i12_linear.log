@@ -1,0 +1,1 @@
+settings {'N': 120, 'keep': 200, 'bratio': 1.25, 'nT': 31, 'completion': 'linear'}
