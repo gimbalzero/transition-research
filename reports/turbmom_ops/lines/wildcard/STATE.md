@@ -1880,3 +1880,40 @@ deficit the established models show.
 
 Not a derivation entry. The outcome is neither "empty" nor a clean "separates". A decisive class statement would
 need the hill alone: (P) and (F) are both outside the bracket in every window, with small peak counts (n 3-5).
+
+### Paper only: refutable ordering hypotheses for the hill and hump excess over the attached-layer surface (a17)
+
+**The fact to explain.** At matched local Π-state (a, b), the step's separated layer sits on the attached-layer
+surface (about 1.1x), while the hill (1.6-2.3x) and the hump (about 1.4-2x) carry more length. Three flows cannot
+discriminate any single-parameter ordering, so each hypothesis below names what a **held-back fourth flow** must
+show.
+
+| # | Non-local quantity (what a transported field would carry) | {hill, hump} vs {step} | Prediction for a 4th flow that refutes it |
+|---|---|---|---|
+| H1 | **Upstream acceleration history**: the maximum acceleration parameter K = (ν/U_e²)dU_e/dx before separation, or the resulting depressed state (low Re_θ and low a₁ = \|uv\|/k at separation) | Hill and hump separate just after strong favourable pressure gradients over a convex crest (hump K up to 5e-6, scout 2026-12-12e). The step separates from a ZPG layer (Re_θ 667 DNS; D&S) | **Refuted if** a pressure-induced separation from a ZPG-type inflow (no upstream acceleration) also shows the excess. The curved backward-facing step (smooth ramp, ZPG inflow) should then sit on the attached surface, like the step |
+| H2 | **Separation type**: a smooth surface with a free, pressure-induced separation point, against a fixed geometric edge | Hill and hump: smooth, pressure-induced. Step: a sharp edge | **Refuted if** the curved step (smooth, pressure-induced, ZPG inflow) sits on the attached surface (H2 predicts excess), or if a sharp-edge flow shows excess. H1 and H2 make opposite predictions on the curved step, so **that one flow separates them** |
+| H3 | **Layer age** x_s/θ₀ (D53: age narrows the hump/step gap to 1.19-1.30, n 2-6) | Hill and hump layers are older in θ₀ units at matched stations; θ₀ on the hump is uncertain by about 2x | **Refuted if** a flow at matched age, inside one flow's own streamwise development (e.g. hill stations x/H 0.5 against 2), shows an excess that does not grow with age. It can be tested on the hill DNS alone: does g/g_wall rise monotonically with x_s/θ₀? (From the a17 peaks it is non-monotone: Re 10595 gives 0.50, 0.49, 0.43, 0.36, 0.51 at x/H 0.5-4, a weak hint against H3.) |
+| H4 | **State at separation**: shape factor H and k/\|uv\| of the separating layer | Step inflow H ≈ 1.52 (DNS stat-inf, x/h −3). Hill crest H and k/\|uv\| are computable from the DNS station at x/H 0.05. Hump: PIV region 1 is partial and the WRLES column at x/c 0.65 is usable. **Not yet computed** | **Refuted if** a strong-APG attached layer near incipient separation (Kitsios β = 39, Bobke m18n; high H, k/\|uv\| raised) shows no excess. These layers are in the a17 reference set and lie on the attached surface by construction, so H4 in the form "high H at separation gives excess" is **already strained by committed data**. A sharper form would need the separated layer *downstream* of such a state |
+| H5 | **Bubble geometry**: bubble height over length, or the shear-layer curvature imposed by the bubble | The hill bubble is long and thin (0.2-4.5 H); the hump bubble is about 0.45c long and thin; the step bubble is about 6.3h long with height h | **Refuted if** a flow with a step-like bubble aspect (height/length about 1/6) but smooth separation shows the excess, or a thin bubble from an edge does not. The curved step's bubble aspect is between the two |
+
+**Fourth flows: availability.**
+- **Committed:**
+  - Kitsios β = 1 and β = 39, and Bobke (attached, strong APG). These test H4 only and already strain it.
+  - Hill at the second Re, and the hill's own stations (H3, within one flow).
+  - The NACA 4412 is committed as **surface C_p only** (`data/naca4412_coles_wadcock1979`), so it is unusable for
+    stresses. TMR case 2DN44 lists Coles & Wadcock flying-hot-wire profiles with Reynolds stresses. Whether they are
+    posted is unverified, and the data are "somewhat weak" per TMR (tunnel and normalisation issues).
+- **Not committed, decisive:** the **curved backward-facing step**. Its LES (Bentaleb, Lardeau & Leschziner 2012)
+  has a smooth ramp, pressure-induced separation and a ZPG-type inflow. **It separates H1 from H2 in one case.** Its
+  availability (TMR or ERCOFTAC) is unverified, and fetching it would be a data-infrastructure step.
+- The NACA 4412 trailing-edge separation (leading-edge acceleration, then a long APG, then smooth separation) is
+  predicted by H1 and H2 alike to show the excess. It is confirmatory, not discriminating.
+
+**Proposal (for the coordinator).**
+- Hold back the curved backward-facing step as the fourth case.
+- Write the H1 and H2 predictions on its a17 reading, g_sep/g_wall at matched (a, b), *before* obtaining it:
+  - H1: ≤ 1.3 (on the attached surface, like the step);
+  - H2: ≥ 1.5 (like the hill and hump).
+- H3 can be tested now on the hill's own stations, data only, with the rule declared first. H4 is already strained
+  by the APG reference set.
+- Nothing has been run for this entry.
