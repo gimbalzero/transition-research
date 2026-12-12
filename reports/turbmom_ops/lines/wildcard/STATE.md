@@ -342,3 +342,14 @@ member of C_f is <= 1). Full class C: numerical only (minimisers 1.0028-1.0166; 
    proportional to the spreading rate cannot fix the jet ratios monotonically; the modifier must carry information
    not proportional to S (history, initial conditions, or a shape functional whose ratio between flows is not
    fixed by similarity).
+
+### 2026-12-12, D48 extension in progress (sketch lane, declared before running)
+
+**Claim to test.** The q-parametrised system (X, R) with X' = G(q, X, R) = 1/Phi(X, f, f R), R' = (S f/2) G (plane) is
+cooperative in (X, -R) exactly when G is non-increasing in X, i.e. Phi(xi, f, s) non-decreasing in xi: at fixed
+defect and stress the eddy viscosity (or mixing length) does not increase outward. For such members a first-violation
+argument closes at every crossing type (R crossing: R_r' < S_p f/2 G(X_r) <= S_p f/2 G(X_p) = R_p'; X crossing: X_r' >= X_p'
+with strictness from R), leaving only the ordering near the axis, which leading-order asymptotics give for members
+regular at the axis. **Test:** `sketches/a4_monotone.py`, 80 random members with N(xi, f) non-increasing in xi
+(sharp steps, power fall-off, two plateaus, arbitrary f-dependence), m = 1, 2. KILL the extension if any gives
+S_round/S_plane <= 1. The minimisers' extreme shapes (huge-tiny-huge in xi) are non-monotone and outside it.
