@@ -808,3 +808,38 @@ is close to Townsend's attached eddies, which is why prior art was requested.
 
 The first cheap decisive test, to be declared before running: the wall jet offset, and τ/k in the channel against
 Couette from a two-family overlap with one overlap shape.
+
+**F2 paper check, continued (2026-12-12): how it differs from the incumbent and from D42/D43, and R10.**
+
+*Result 61 (zero-stress split).* R61 partitions the flow at τ = 0 into owning regions. Each region has its own
+length, the regions do not overlap, and the stress is ν_t S with ν_t = l²|S|. So τ = 0 wherever S = 0, and the
+stress sign is the sign of S. F2 differs in four ways:
+1. It splits at the sign change of ω (S = 0), not of τ.
+2. Families overlap and their stresses add with sign, so τ is a sum, not ν_t S.
+3. Energy adds without sign, so τ/k varies by itself where families overlap: it falls toward a channel or jet
+   centreline, and in a single-family flow it stays near its family value.
+4. τ ≠ 0 where S = 0, as in the wall jet's measured offset.
+
+*The D7 principle.* D7 is one length for the duct core and free shear; it contains no superposition. F2 shares
+nothing with it beyond the free-shear/duct analogy.
+
+*D42/D43 (wall ownership).* Their negative is that every ownership form that is R61 on parallel rows gives the floor
+the near-floor fluid after reattachment, where the measured length is above κy. In F2 nothing is owned by a wall.
+The separated shear layer and the reversed-flow floor layer have opposite ω and form two families. After
+reattachment the new floor layer has the same ω sign as the shear layer above it. That family's energy and length
+reach the floor by transport, so l > κy near the floor is allowed, not excluded. Whether F2 then just reduces to
+"transported k with a long length" in the recovery is open. The signed sum only bites where the signs differ.
+
+*R10, honestly.* There are two candidate family definitions:
+- (A) Connected regions of one ω sign. This is local and frame-free in 2-D. On its own it makes the post-reattachment
+  shear layer and the floor layer one family, and it needs a rule for how far each family's stress reaches into the
+  other sign's region (the overlap). That reach is the open constitutive question.
+- (B) Families tagged by origin and advected. This needs a production-assignment rule and is closer to a transported
+  multi-scale model.
+
+The prior-art report should decide which of these is new. 3-D (ω is a vector) is not addressed: R2 is open for any
+flow without a single dominant vorticity component.
+
+*The incumbent's exclusion.* F2 contains no algebraic length from wall distance, unless the overlap reach is written
+as one. The constitutive rule for the reach must not be "distance to the sign change", which would be R61's d_o
+again.
