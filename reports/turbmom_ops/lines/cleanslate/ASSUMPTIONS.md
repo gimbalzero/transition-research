@@ -551,3 +551,16 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
       - So the part of a 2-D closure that no parallel or thin-layer row can test (A36, A37) is a leading-order part
         of the reversed-flow region in these 29 flows.
 
+13. 2026-12-12. **T6b frozen (SEMI-BLIND).** It tests the premise behind T6's A15 reading: that the unforced and
+    weakly forced MRE wakes share a mean shape. The test uses the mean-deficit profiles the coordinator digitised from
+    TAM 829 fig. 4 (`data/plane_wake_moser1998/fig4_mean_deficit.csv`, on main). The coordinator had already reported
+    a maximum difference of 1.8% of the peak deficit, so the outcome is largely known.
+    - *Statistic:* M is the maximum over weakly forced stations of \|ΔdU/U0\|, with the unforced profile
+      interpolated, over the common range only, in units of the peak deficit.
+    - *Tolerance:* the amendment-4 tolerance. **Pass:** M ≤ 0.02. **Fail:** M ≥ 0.05.
+    - *Resolution:* every other unforced point; a change of more than 0.005 makes it inconclusive.
+    - *Reported:* the reading uncertainty and the README's unreadable gap (y/b 0.75-1.20 for the dashed line).
+    - *If it passes,* T6's wake pair becomes a committed-data instance of A15 failing for the normal stresses: the same
+      mean shape within 2%, but v'² differing by 2.4 times after growth-rate scaling. That reading is limited to the
+      stations compared.
+
