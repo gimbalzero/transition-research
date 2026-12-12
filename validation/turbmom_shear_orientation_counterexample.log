@@ -1,0 +1,25 @@
+wave covariance budget residual: 0
+pressure Poisson residual: 0
+pressure-strain independent check residual: 0
+A: initial variance difference residual: 0
+A: initial covariance residual: 0
+A: initial covariance dissipation residual: 0
+A: initial covariance rate residual: 0
+A: covariance rate divided by SK = -1
+B: initial variance difference residual: 0
+B: initial covariance residual: 0
+B: initial covariance dissipation residual: 0
+B: initial covariance rate residual: 0
+B: covariance rate divided by SK = 7/25
+M_j recurrence residual: 0
+N_j recurrence residual: 0
+degree 2: lower-order moments match; degree-2 projection = 1/30
+degree 4: lower-order moments match; degree-4 projection = 1/630
+degree 6: lower-order moments match; degree-6 projection = 1/12012
+pressure Green function away from source residual: 0
+pressure Green function derivative jump residual: 0
+carrier zeroth kernel moment residual: 0
+carrier first kernel moment residual: 0
+absolute second kernel moment residual: 0
+remote covariance tendency residual: 0
+two-height covariance flux readout residual: 0
