@@ -23,7 +23,8 @@ def edge(y, u, frac):
     return float(np.interp(frac * um, [u[j], u[j - 1]], [y[j], y[j - 1]])), float(y[im]), float(um)
 
 
-def nut_r52(y, u, conv, lamE, const=None, r60=False, geometric=False, region=False, site=None, site_mode=None):
+def nut_r52(y, u, conv, lamE, const=None, r60=False, geometric=False, region=False, site=None, site_mode=None,
+            retaken=False):
     """Result 52 (src/turbmom/unify.py): inner region [0, y0) owned by the wall, l = kappa y D
     min(tau^p, omega), omega = 1 - y/Ye' (tau / tau_w); outer region owned by the TNTI, whose virtual
     position is Ye' = delta_e + lamE: l = kappa D d_o min(tau_hat^p, omega), d_o = Ye' - y, omega = y/Ye'
@@ -38,7 +39,9 @@ def nut_r52(y, u, conv, lamE, const=None, r60=False, geometric=False, region=Fal
     wall-owned inner region keeps l^2 |du/dy|.
     site_mode (Result 105; None = unchanged): None takes the outer-stress site tau_o at the argmax of |tau du/dy| over
     the outer region (info["site"] reports that index); "frozen" uses the held grid index `site` instead, retaking the
-    argmax when `site` is None or lies outside the outer region (info["retake"] True); "smooth" (control, changes the
+    argmax when `site` is None or lies outside the outer region (info["retake"] True) unless `retaken` (a retake was
+    already made in this step: the index is then held anyway, info["exit2"] True; parent clarification of R105, Q2);
+    "smooth" (control, changes the
     rule) tau_o = sum |tau| w / sum w, w = (|S tau| / max)^8 over the outer region."""
     from .unify import length
     k = {**CONST, **(const or {})}
@@ -57,12 +60,14 @@ def nut_r52(y, u, conv, lamE, const=None, r60=False, geometric=False, region=Fal
     if outer.any():
         io = np.flatnonzero(outer)
         isite = int(io[int(np.argmax(np.abs(S[io] * tb[io])))])
-        retake = False
-        if site_mode == "frozen":
-            if site is None or not outer[site]:
-                retake = site is not None
-            else:
+        retake = exit2 = False
+        if site_mode == "frozen" and site is not None:
+            if outer[site]:
                 isite = int(site)
+            elif retaken:
+                isite, exit2 = int(site), True
+            else:
+                retake = True
         if site_mode == "smooth":
             g = np.abs(S[io] * tb[io]); w = (g / max(float(g.max()), 1e-300)) ** 8
             tau_o = max(float(np.sum(np.abs(tb[io]) * w) / np.sum(w)), 1e-30)
@@ -71,7 +76,7 @@ def nut_r52(y, u, conv, lamE, const=None, r60=False, geometric=False, region=Fal
         tmax = float(np.abs(tb[io]).max())
     else:
         tau_o = tmax = 1e-30
-        isite, retake = None, False
+        isite, retake, exit2 = None, False, False
     th = np.abs(tb) / tau_o
     d_o = Yv - y
     D_out = 1 - np.exp(-np.maximum(d_o, 0.0) * np.sqrt(np.abs(tb)) / k["A"])
@@ -87,7 +92,7 @@ def nut_r52(y, u, conv, lamE, const=None, r60=False, geometric=False, region=Fal
     nut = l**2 * np.abs(S)
     if nuR is not None:
         nut = np.where(inner, nut, np.where(y < Yv, nuR, 0.0))
-    return nut, dict(y0=y0, de=de, um=np.sqrt(tmax), W=W, nuR=nuR, site=isite, retake=retake)
+    return nut, dict(y0=y0, de=de, um=np.sqrt(tmax), W=W, nuR=nuR, site=isite, retake=retake, exit2=exit2)
 
 
 def nut_principle(y, u, nut_prev, const=None, s=0.5, conv=None, outer=None, alpha=None):
@@ -199,14 +204,15 @@ def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60,
       relax: weight w of the new eddy viscosity in the per-step Picard loop, nut <- (1 - w) nut + w neq (None: the
         0.5/0.5 of the default; the start-up loop before the march is never changed).
       site (with r52_beta): None, "frozen" (the outer-stress site index taken at the first iterate of each step and
-        held for that step, retaken if it leaves the outer region; each retake counted) or "smooth" (control only).
+        held for that step, retaken at most once per step if it leaves the outer region, then held; retakes and
+        second exits counted) or "smooth" (control only).
       state_out_x: after the first step at or past this x, the full march state (field, edge length, every lagged
         quantity, records so far) is returned in final["state"]; state_in: start from such a state (the inflow u0
         and the start-up are then not used) and record only the records after it.
       lamE_hist: (x, lambda_E) arrays; lambda_E(x) is prescribed, linear in x between the given points (np.interp),
         in place of the edge-length feedback (with r52_beta).
       diag: per-step log in final["steps"] (x, iterations, r = max|u - u_prev|/U_m at the last iterate, site
-        changes, retakes) and the interpolated y_m ("ymi") in each record."""
+        changes, retakes, second exits held after a retake) and the interpolated y_m ("ymi") in each record."""
     n = len(y); u = u0.copy(); v = np.zeros(n)
     w_new = 0.5 if relax is None else float(relax)
     if state_in is not None:
@@ -234,7 +240,7 @@ def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60,
         yh, ym, um = edge(y, u, 0.5)
         dx = dx_frac * yh
         uo = u.copy()
-        held = None; n_site = 0; n_retake = 0; last_site = None
+        held = None; n_site = 0; n_retake = 0; n_exit2 = 0; last_site = None
         for it in range(picard):
             up_ = u.copy()
             aw, ae = _diffusion(y, 1.0 + nut)
@@ -252,9 +258,9 @@ def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60,
                     neq, info = nut_r52(y, u, conv, lamE, const, r60=r60, geometric=r60_geometric, region=nut_region)
                 else:
                     neq, info = nut_r52(y, u, conv, lamE, const, r60=r60, geometric=r60_geometric, region=nut_region,
-                                        site=held, site_mode=site)
+                                        site=held, site_mode=site, retaken=n_retake > 0)
                     if site == "frozen":
-                        held = info["site"]; n_retake += bool(info["retake"])
+                        held = info["site"]; n_retake += bool(info["retake"]); n_exit2 += bool(info["exit2"])
                 if diag:
                     n_site += int(last_site is not None and info["site"] != last_site); last_site = info["site"]
             else:
@@ -268,7 +274,7 @@ def march(y, u0, x_end, dx_frac=0.04, picard=40, ptol=1e-8, const=None, nrec=60,
             if np.max(np.abs(u - up_)) < ptol * um:
                 break
         if diag:
-            steps.append((x + dx, it + 1, float(np.max(np.abs(u - up_)) / um), n_site, n_retake))
+            steps.append((x + dx, it + 1, float(np.max(np.abs(u - up_)) / um), n_site, n_retake, n_exit2))
         if history is not None:
             qhist = qnew
         dudx = (u - uo) / dx

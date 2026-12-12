@@ -83,7 +83,7 @@ def analyse(hist, fin, scheme, restarted=False, label=""):
     M = np.array([b["M"] for b in hist])
     st = fin["steps"]
     sx = np.array([s[0] for s in st]); it = np.array([s[1] for s in st]); r = np.array([s[2] for s in st])
-    sc = np.array([s[3] for s in st]); rt = np.array([s[4] for s in st]) if st and len(st[0]) > 4 else np.zeros(len(st))
+    sc = np.array([s[3] for s in st]); rt = np.array([s[4] for s in st]); e2 = np.array([s[5] for s in st])
     pop = np.ones(len(st), bool) if restarted else (sx >= X_POP)
     frac = float(np.mean(r[pop] < 1e-8)) if pop.any() else float("nan")
     maxr = float(r[pop].max()) if pop.any() else float("nan")
@@ -105,7 +105,7 @@ def analyse(hist, fin, scheme, restarted=False, label=""):
     out = dict(label=label, restarted=restarted, n_steps=int(pop.sum()), frac=frac, maxr=maxr, converged=converged,
                scheme=scheme, cap_hits=int(np.sum(it[pop] >= SCHEMES[scheme].get("picard", 40))), it_max=int(it.max()),
                site_changes=int(sc[pop].sum()), site_steps=int(np.sum(sc[pop] > 0)),
-               retakes=int(rt[pop].sum()), retake2_steps=int(np.sum(rt[pop] >= 2)),
+               retakes=int(rt[pop].sum()), retake2_steps=int(np.sum(rt[pop] >= 2)), exit2=int(e2[pop].sum()),
                flagged=not ok, S_raw=S_raw, S_scorer=(S_raw if ok else float("nan")), S_loc=loc,
                ym_node=float(hist[-1]["ym"] / hist[-1]["yh"]), ym_interp=float(hist[-1]["ymi"] / hist[-1]["yh"]),
                x=x.tolist(), yh=yh.tolist(), deh=deh, states=states, state=run_state,
@@ -124,7 +124,7 @@ def report(a, cap=None):
     L.append(f"  steps in population iters {a['n_steps']}; fraction with r < 1e-8 {a['frac']:.4f}; max r dvel {a['maxr']:.2e}; "
              f"steps at the cap iters {a['cap_hits']} (largest count iters {a['it_max']})")
     L.append(f"  site changes iters {a['site_changes']} in steps iters {a['site_steps']}; frozen-site retakes iters {a['retakes']}, "
-             f"steps with two or more retakes iters {a['retake2_steps']}")
+             f"second exits held after a retake iters {a['exit2']}")
     L.append(f"  converged run: {'yes' if a['converged'] else 'no'}; flagged (momentum test fails): {'yes' if a['flagged'] else 'no'}")
     L.append(f"  S raw fit {fmt(a['S_raw'])}; S as the scorer reports it {fmt(a['S_scorer'])}; local S "
              + ", ".join(f"[{lo/1e5:g},{hi/1e5:g}]e5 {fmt(s)}" for (lo, hi), s in zip(WINDOWS, a["S_loc"])))

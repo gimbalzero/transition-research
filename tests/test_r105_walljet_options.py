@@ -22,7 +22,7 @@ def test_diag_and_explicit_defaults_leave_march_unchanged():
     h0, f0 = walljet.march(Y, U0, XE, **KW)
     h1, f1 = walljet.march(Y, U0, XE, diag=True, relax=None, site=None, lamE_hist=None, **KW)
     assert _same(h0, h1) and np.array_equal(f0["u"], f1["u"]) and np.array_equal(f0["nut"], f1["nut"])
-    assert len(f1["steps"]) > 0 and all(len(s) == 5 for s in f1["steps"])
+    assert len(f1["steps"]) > 0 and all(len(s) == 6 for s in f1["steps"])
 
 
 def test_restart_is_bit_identical():
