@@ -503,5 +503,14 @@ any station (measured 0.112-0.160).
 
 **Step 3 (report only).** Free-shear L_exc/b from R64's shapes against R71's L_nu/b.
 
+**Amendment after the prior-art report (`prior_art_reports/parcel_excursion_length_I13.md`, main 5491622), before
+any run.** (a) Operational BL89 codes cap the length near the ground with the surface distance; step 1 tests whether
+U = 0 alone suffices, unchanged. (b) Rodier 2017's power average of l_up and l_down is bracketed by G and M; no third
+variant. (c) A-priori expectation, not used for thresholds: c about 0.75-0.8 (Heisel et al. 2020's momentum-zone
+jump 1.7 u_τ over 0.75 z with √k ≈ 2.2 u_τ, the prior-art agent's arithmetic). (d) Relatives: Prandtl's extended
+mixing length (Hutchinson 2021) adds a U″ term to a prescribed length (here the span is solved from c√k); Egolf's
+difference-quotient model uses velocity differences over a prescribed span (here the span is the unknown, set by
+k); the von Kármán length is local in U′/U″ (here the length is a finite-span level set, saturating at walls and
+free streams).
 **Border with `nonlocal` (D47 source 3):** l is an implicit level-set functional of U (the span is the unknown),
 not a linear kernel on the strain; the sketch keeps it that way. Everything is screen-grade.
