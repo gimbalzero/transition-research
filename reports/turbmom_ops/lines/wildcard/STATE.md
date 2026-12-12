@@ -1451,3 +1451,22 @@ is enough to move hill/step from 1.42 (b_uv) to 1.76 (L_lc). The verdict stands 
 another estimator is planned unless the coordinator asks for one. Paper result (unchanged by the data): L_lc is the
 only candidate field length that reduces to b_uv inside a layer, and it needs a companion length (log layer, channel
 centre, jet axis).
+
+### Audition 14 (declared before running): the L_lc test with the resolved step DNS in place of the D&S LDV
+
+The data are Le, Moin & Kim 1997 (`data/backstep_le_moin_kim1997`, committed at 8b57eb6/46daf92). Only x/h 4 and 6
+lie inside the separated layer (x_R ≈ 6.28 h). Those two columns are the "step" flow; the other flows are unchanged
+from audition 13 (hump PIV, WRLES, hill Re_H 10595). The interval [0.60, 1.66] and the ≥ 3 matched-point rule are
+unchanged, and L_lc and b_uv are computed by the same code as a13.
+
+Stated in advance:
+- A death here closes L_lc as a b_uv surrogate. A survival only reopens it as a component, since it still fails R4
+  and R10 alone.
+- With two step columns, no pair that includes the step can reach 3 matched points (the step side has 2). So the
+  declared rule is expected to return **INCONCLUSIVE** by construction. I am running it anyway, because the rule,
+  not my expectation, decides.
+- The step columns' L_lc/b_uv and l_m/L_lc are reported against the D&S values, as a resolution check outside the
+  rule.
+
+Script: `sketches/a14_Llc_lmk.py`. It reuses a13's functions with the step loader swapped, and is committed before
+its verdict run.
