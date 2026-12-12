@@ -36,6 +36,21 @@ predictive content is everywhere else (outer layer, pipe, free shear, pressure g
 optimum can be placed; whether the map reaches the channel core is part of the test. R7/R5: viscous sublayer not
 reached by the optimum (y_c+ >= 9 seen): a damping statement would be needed; not tested here.
 
+**Operator (stated per the coordinator, 2026-12-12).** Molecular viscosity only on the disturbance, no eddy viscosity:
+a Cess-type nu_t in the operator would put the wall distance back in and make the test circular. Published prior
+art with nu_t (del Alamo & Jimenez 2006; Pujals et al. 2009; Hwang & Cossu 2010) already gives optimal spanwise
+spacing proportional to y in the log region; ours differs in having no nu_t and in turning the size into the
+closure's length.
+
+**How ODL differs from I11 in kind.** I11 took a time scale (a short-horizon gain) and set a spreading rate from it;
+it needed an eddy viscosity on the disturbance and one horizon constant, and died because wall and free shear needed
+horizons 15x apart. ODL takes no time scale and no horizon constant: every horizon is swept, each picks its own
+height, and the only output used is the disturbance's size, which becomes the mixing length of the closure.
+
+**Data and definitions (fixed before the run).** Committed channel profiles only (`data/channel_dns`, Hoyas &
+Jimenez Re_tau 550 and 2000; no held-out data). Mixing length l_m = sqrt(-uv)/|dU/dy| from the same DNS file.
+Windows as declared below. Every number is screen-grade.
+
 **Decisive test** (`sketches/s5_odl_channel.py`): measured channel profiles Re_tau 550 and 2000; horizon sweep T+
 5 to 3e4; a fixed by least squares on 30 < y+ < 0.15 Re_tau against the measured mixing length
 l_m = sqrt(-uv)/(dU/dy) from the same DNS file; then compare a w with l_m over 0.15 < y/h < 0.6.
