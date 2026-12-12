@@ -1470,3 +1470,70 @@ Stated in advance:
 
 Script: `sketches/a14_Llc_lmk.py`. It reuses a13's functions with the step loader swapped, and is committed before
 its verdict run.
+
+**Audition 14 result.** Script `sketches/a14_Llc_lmk.py` (committed at 60c34f0 before the run) with its `.log`.
+- **By the letter of the declared code, the verdict prints SURVIVES**, because the hill–hump pairs (1.10 and 1.22,
+  unchanged from a13) are scored and inside the interval.
+- **But no pair with the step was scored.** step–hill had 0 matched points and step–hump 1 each, as stated in
+  advance. The step question, which is the whole point of a14, is therefore **INCONCLUSIVE**. I report it as
+  INCONCLUSIVE, not as a survival: it does not reopen L_lc.
+- **Resolution check, outside the rule:**
+  - The resolved DNS step layer gives L_lc/b_uv = 0.430 (x/h 4) and 0.435 (x/h 6), from 86 and 81 core points.
+    That matches the hump (0.435-0.450), the hill (0.424) and the Gaussian value (0.425).
+  - The D&S LDV gave 0.38-0.59.
+  - So the D&S scatter disappears with resolved data, which supports the resolution hypothesis. It is still a
+    hypothesis: two points, a different Re (5100) and a different inflow.
+  - The single unscored step ratios of l_m/L_lc are 0.68 (against the hump PIV) and 0.84 (against the WRLES).
+
+### Paper only: the companion problem for L_lc (coordinator's request)
+
+Requirements: (i) reduce to a known scoring form on parallel wall flows; (ii) use L_lc only as a cap or source in
+free or separated layers, with no switch and no wall distance; (iii) not ruled out, and not I19 prior art.
+
+1. **Cap form, l = min(l_t, c L_lc) with l_t = √k/ω or k^{3/2}/ε. (i) fails.** In channel and pipe flow the shear
+   stress is linear: τ = τ_w(1 − y/h), so −(ln τ)″ = 1/(h − y)² and L_lc = h − y is finite and → 0 at the centre.
+   The cap acts in the whole channel core and forces ν_t → 0 at the centreline, so the model does not reduce to its
+   base form on the channel and pipe rows. This holds for any monotone use of L_lc. It acts like a distance to the
+   τ = 0 line, which is R61's zero-stress ownership in field form (D42/D43 ground).
+2. **Use the stress curvature itself, not ln|τ|.** Let L_c = √(τ_s/(−∇²τ_s)), defined where ∇²τ_s < 0 and ∞
+   otherwise. Then L_lc² · (1 + 1/Π) = L_c², with Π = −ττ″/τ′², the "peakedness" of τ. In a Gaussian layer core
+   L_c = L_lc = σ. Built on the **total** shear stress τ_tot,s = −(a_ij − 2νS_ij)S_ij/|S|, which is exactly linear
+   in channel and pipe flow and constant in Couette flow, ∇²τ_tot = 0 on every parallel wall flow, so L_c = ∞
+   there. As a **cap** this meets (i) exactly and (ii). But a cap can only lower the length, and D53 and the hump
+   data say that local rules give the separated hump layer too little stress (SA gives about half). **A cap is the
+   wrong direction.** It also cannot be turned into a floor smoothly, because L_c jumps from finite to ∞ at the edge
+   of its domain.
+3. **Source form (the candidate that meets (i)-(iii) on paper).** Let g = max(0, −∇²τ_tot,s/τ_tot,s) (units 1/L²;
+   zero on every parallel wall flow, in log layers and on the jet axis, where τ is linear). Add to the ω equation of
+   a wall-distance-free k-ω base
+       S_ω = −C_s ω · (l_t² g) · (c² − l_t² g)₊,  with l_t = √k/ω.
+   It vanishes where g = 0 and only raises l_t toward c·L_c = c/√g in shear-layer cores, where the stress is locally
+   concave. It is continuous in its local arguments: a ramp, not a switch.
+   - (i): the model reduces **exactly** to the base k-ω on channel, pipe and Couette, because τ_tot is linear or
+     constant there. It does not reduce exactly on the BL rows: the ZPG and APG outer layers have concave τ, so the
+     term acts there. That is a risk to L3 and L4.
+   - (ii): there is no wall distance in the closure. The only use of wall distance is the k-ω ω wall boundary
+     condition at the first cell, which is a boundary condition, not a closure term; that must be stated. There is
+     no switch.
+   - (iii): it is not a local algebraic shape law, not wall ownership and not a stress lag. It is not I19's two-band
+     energy. Prior art is **unknown**: a stress-curvature source in a length or ω equation needs a prior-art check
+     before any derivation. It is related in spirit to SAS/von Kármán-length sources (I7 ground), but built on the
+     stress, not the velocity.
+   - Constants: c ≈ 0.3-0.46 from a12/a13 (l_m/L_lc), and C_s new, so two new constants.
+   - The risks:
+     - g comes from second derivatives of the solution's own stress, so it is implicit and noisy;
+     - it acts in BL outer layers;
+     - it says nothing yet on why the step and the hump differ at matched local state (D53). It is a local source,
+       although the stress it raises is then transported.
+   - Round/plane: the model is outside classes C, C_f and C_mono (it is transported), so D45/D48/D51 do not decide
+     it.
+
+**Verdict on paper:**
+- (1), the cap with L_lc, is killed by (i) on the channel and pipe.
+- (2), the cap with L_c, meets (i) and (ii) but works in the wrong direction.
+- (3), the source, meets (i) on parallel wall flows and meets (ii). For (iii) it needs a prior-art check, and it
+  risks the BL rows.
+
+Nothing is run. If the coordinator wants (3) pursued, the next steps are a prior-art request, then a sketch with a
+declared kill test: the hump separated-layer stress level in a 2-D solve against SA, with the BL rows unchanged
+within 2%.
