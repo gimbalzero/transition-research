@@ -284,3 +284,22 @@ full (Xu and Xu 2026; Labarre et al. 2025; Luchini 2017), She, Chen and Hussain 
   together was found; transport models (k-ω, Spalart-Allmaras) are scored that way.
 - Would lower the rating: the full text of Johnson-King 1985 or Galbraith, Sjolander and Head 1977 (not read)
   showing the same stress-power form.
+
+## The benchmark as a contribution, and the separated-flow table (2026-12-12, stage after; both N2, shallow)
+
+Report: [prior_art_reports/benchmark_and_separated_table.md](prior_art_reports/benchmark_and_separated_table.md)
+(verbatim). One source read substantially in full (Rumsey and Coleman 2022); both ratings are capped by depth.
+
+- **Benchmark.** Testing one model with frozen constants across wall, free-shear and separated flows is a long
+  tradition (Stanford 1968 and 1980-81; Bradshaw, Launder and Lumley 1996; Bardina et al. 1997; the NASA 2022
+  Collaborative Testing Challenge), and each found that no model covers the range. A single score over held-out
+  cases is published for separated flows and ducts only (McConkey et al. 2026). Not found together: equal weight
+  per family, band-based passes, a sealed held-out set and standard models scored by the same rule.
+- **Check owed before the 24-26% reference scores are quoted against the literature:** Wilcox 2008 reports k-ω 2006
+  free-shear spreading rates close to the measured ones (snippet, unverified); our 0/11 free-shear rows for that
+  model are stop-test flags, not wrong values (carried fact 11).
+- **Separated-flow table.** The two directions are published separately: stress under-predicted in the hump's
+  separated layer (Rumsey 2009; Rumsey and Coleman 2022), and model eddy viscosity above DNS in flat-plate bubbles
+  (Coleman, Rumsey and Spalart 2018). One model-free statistic placing smooth-crest, sharp-step and flat-plate
+  separations on one scale was not found; Abe 2017, Wu and Piomelli, Fröhlich 2005, Breuer 2009 and Jakirlić were
+  not read.
