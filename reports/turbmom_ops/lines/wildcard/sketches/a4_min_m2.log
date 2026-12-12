@@ -1,3 +1,4 @@
 min over N(xi), m 2.0, seed 1: S_round/S_plane 1.01055 (rtol 1e-7: 1.01055); log N nodes [12.0, 12.0, 12.0, -12.0, 12.0, 12.0, -12.0, 12.0, -12.0]
 min over N(f), m 2.0, seed 1: S_round/S_plane 1.00525 (rtol 1e-7: 1.00525); log N nodes [-9.68, -12.0, 5.31, -12.0, -1.72, 3.3, 1.67, 12.0, -11.98]
 min over N(xi), m 2.0, seed 2: S_round/S_plane 1.01055 (rtol 1e-7: 1.01055); log N nodes [11.9, 12.0, 12.0, -12.0, 12.0, 12.0, 12.0, 12.0, 9.46]
+min over N(f), m 2.0, seed 2: S_round/S_plane 1.00422 (rtol 1e-7: 1.00422); log N nodes [-12.0, -12.0, -12.0, -12.0, -12.0, -12.0, -12.0, 12.0, -12.0]

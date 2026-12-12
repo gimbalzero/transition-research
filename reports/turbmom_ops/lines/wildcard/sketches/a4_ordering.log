@@ -1,0 +1,6 @@
+uniform                    at S = S_plane: min over f of X_round - X_plane +0.00002; X_round at f = 1/2 1.0327; S_round/S_plane 1.06643
+nu ~ f^3                   at S = S_plane: min over f of X_round - X_plane +0.00003; X_round at f = 1/2 1.0183; S_round/S_plane 1.03693
+nu ~ exp(8(f-1))           at S = S_plane: min over f of X_round - X_plane +0.00004; X_round at f = 1/2 1.0100; S_round/S_plane 1.02001
+mixing length const        at S = S_plane: min over f of X_round - X_plane +0.00001; X_round at f = 1/2 1.0199; S_round/S_plane 1.06078
+step(f) at 0.8             at S = S_plane: min over f of X_round - X_plane +0.00003; X_round at f = 1/2 1.0099; S_round/S_plane 1.01995
+step(f) at 0.8, reversed   at S = S_plane: min over f of X_round - X_plane +0.00000; X_round at f = 1/2 1.0309; S_round/S_plane 1.06268

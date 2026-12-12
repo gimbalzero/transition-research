@@ -282,3 +282,24 @@ and over mixing-length powers m in {1, 2}, from several starts (Nelder-Mead), tw
   mean) before writing a derivation entry. If the infimum is 1 approached only by top-hats, say so: the bound
   touches the row's upper edge (1.0), so the contradiction with the row is by the open inequality only, and the
   margin against the measured jets comes from the bands (round <= 0.102 vs plane >= 0.100 allows 1.02).
+
+**Audition 4, results so far (2026-12-12, screen-grade).** No member of class C found with S_round/S_plane <= 1:
+- minimisation over N(xi) (9 nodes; m = 1, three seeds: 1.00594, 1.00594, 1.01660; m = 2: 1.01055 twice) and over
+  N(f) (m = 1: 1.00382; m = 2: 1.00525, 1.00422); minima sit on extreme on/off shapes, i.e. the top-hat limit
+  (logs `sketches/a4_min_*.log`);
+- a designed counter-example (`a4_designed.py`: f-threshold collapse at different positions in the two jets, then
+  a second drop in the window where the round jet's moving average exceeds the plane jet's): best 1.0027;
+- random members and the joint N(xi, f) search still running.
+**Proof found for the defect-only subclass** (stress a function of f and the gradient, no explicit xi: uniform nu_t,
+any nu_t(f), constant mixing length l = beta y_half). Independent variable q = 1 - f; X(q) the position; Q = F/2
+(plane) or G/X (round), so that the stress argument is S f Q in both. Plane: X' = 1/Phi(f, S f Q), Q' = X' f/2,
+cooperative in (X, -Q). Round: same X', Q' = X'(f - theta_r/2) < X' f/2 because theta_r > f. If S_r <= S_plane the
+round jet is a strict supersolution of the plane system, so X_round(q) > X_plane(q) up to f = 1/2 (Kamke), against
+both reaching 1/2 at xi = 1. Hence S_round > S_plane. With explicit xi dependence the plane system's -Q equation
+depends on X with no sign, and the argument fails; there the result is numerical only.
+Numerical check of the ordering (`a4_ordering.py`, + `.log`): six defect-only members, X_round - X_plane >= 0 at
+every f at the plane jet's S; S_round/S_plane 1.020-1.066.
+Consequence if it survives the judge: every defect-only local similarity closure fails the round/plane row
+(0.82-1.0), independently of the wake band; the classical round-jet/plane-jet anomaly is a theorem for that
+subclass. Margin: the bound is the row's edge (1.0), so the statement is "fails the row", and the individual jet
+rows can still both pass (round 0.101 with plane 0.1005 is allowed by the bands).
