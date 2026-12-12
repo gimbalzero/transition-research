@@ -110,6 +110,12 @@ the spline profile with walls at y = 0 and y = 4H and a small viscosity (Re = 2e
 - **Dead** otherwise. If dead, I recommend benching the line (message to the coordinator, 2026-12-12).
 - Expectation written beforehand: uncertain; the KH width probably tracks delta_omega closely, so (iii) is the
   likely failure.
+- Addendum (written before the results were read, answering the coordinator's checklist): uv is the CSV column `uv`
+  (u'v' over U_ref^2, negative in the shear layer; -uv is used) and, for Mehta, column 6 (u'v'/dU^2). The free-layer
+  reference is Mehta 1991 r = 0.5, not Rogers & Moser 1994: the committed R&M directory holds normal stresses only,
+  no U or uv profile. The width is the half-power level of |u|^2 + |v|^2 of the most amplified temporal mode over a
+  geometric alpha grid. (iii) in numbers: max/min of l_m/w_KH over the nine stations must be smaller than max/min of
+  l_m/delta_omega over the same stations.
 
 ### S7 (2026-12-12, declared before running; time box 1 h) — does the operator's wall-distance surrogate see Couette?
 
