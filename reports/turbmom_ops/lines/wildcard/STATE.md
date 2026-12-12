@@ -1717,3 +1717,74 @@ the ZPG value at the same η. A stress raise by the gate there would push the wr
 **I22 is closed unbuilt.** The fact to carry (screen-grade): an interior maximum of |Ω|, measured by I with a
 data-matched √k/ω length, is stronger in the step and hill separated layers than in the hump's fresh layer, so it
 does not order the hump/step gap. Where it fires in APG layers, the measured length is already below the ZPG value.
+
+### Synthesis, paper only: what D53 and auditions 10-16 jointly require of a field quantity X with l_m ≈ c·X
+
+**Facts used** (all screen-grade except D53, which is judged):
+- **F1 (D53).** At matched (d_pk/δ, λ) the separated-layer stress, ν_t and l_m/δ_ω differ between hump and step by
+  2-2.5x.
+- **F2 (a12, a12b).** l_m/b_uv is not excluded across step, hump PIV, hump WRLES and hill. It varies by at most
+  about 1.5x, and its median is 1.02 on the unseen hill at Re 5600.
+- **Corollary of F1 and F2.** The hump/step gap sits in b_uv/δ_ω, the width of the *stress* profile relative to the
+  width of the *velocity* profile. From the a12 log: b_uv/δ_ω is 0.49-0.71 on the step (D&S) and 0.66-1.0 on the
+  hump.
+- **F3 (a13, a14).** L_lc = (−∇² ln|τ|)^{−1/2} at the stress peak is b_uv/2.355 within 3% wherever the stress
+  profile is resolved: hump PIV and WRLES, hill, step DNS.
+- **F4 (a15).** In the ZPG and APG outer layers the total stress is concave over 91-100% of η 0.1-0.6, and
+  √(τ/|τ″|) there is 4-5x (ZPG) or 1.7-2.4x (APG) larger than l_m/c, with c = 0.46 from the hill.
+- **F5 (a16).** An interior maximum of |Ω| is stronger in the step and the hill than in the hump. It does not order
+  the gap.
+
+**Required properties of X:**
+- **(P1)** In separated or free layers X ∝ b_uv, which by F1 means it is built from the *stress* field, not from
+  the velocity field alone. Any X from U and its derivatives alone gives δ_ω-type widths, and D53 excludes those.
+- **(P2)** In ZPG and APG outer layers, c·X ≲ 1.2 l_m, the inert side.
+- **(P3)** On parallel wall flows, X is inert exactly (no switch, no wall distance).
+- **(P4)** With l_m = c·X, the rule is equivalent to the relation G ≡ l_m/X = c. At the stress peak, with
+  X = √(τ/|τ″|), that is |τ″| = c²(∂U/∂y)².
+
+**(i) Pointwise functions of U, τ and their derivatives up to second order: not provably empty. It reduces to a
+finite, testable class statement.** In a thin layer at high Re the arguments are τ, τ′, τ″, U′ and U″: five
+quantities with two dimensions (velocity, length). By Buckingham, any pointwise rule l_m = X·F(·) of order ≤ 2 is
+G = F(Π₁, Π₂, Π₃), with three independent dimensionless groups, for example:
+- Π₁ = ττ″/τ′² (peakedness);
+- Π₂ = τ′²/(τU′²);
+- Π₃ = τU″/(τ′U′).
+
+At a stress peak (τ′ = 0) the set collapses to two quantities, G = |τ″|/U′² and J = τU″²/U′⁴, so the rule is
+G = F(J). P1 and P2 are incompatible **only if** some ZPG or APG outer points and some separated-layer points share
+(Π₁, Π₂, Π₃) while needing different G. F4 shows the needed G differs by about 20x (G_sep ≈ c² ≈ 0.21 against G_ZPG
+≈ (c/4.5)² ≈ 0.01). Whether the Π values overlap has not been computed.
+
+**What a proof (derivation entry) would need:**
+- (a) **Exact part:** the Buckingham reduction above, including the viscous group τ/(νU′) as a fourth group, or
+  declared negligible above y⁺ 30. This can be machine-checked by enumerating monomials in sympy.
+- (b) **Data part:** a D53-style joint match in (Π₁, Π₂, Π₃) between ZPG/APG outer points (Sillero, Bobke,
+  Kitsios) and separated-layer points (hill DNS, hump WRLES, step DNS), using resolved DNS or LES only. Second
+  derivatives on LDV or PIV are not usable (a13).
+- (c) **Error budget** for the Savitzky-Golay second and first derivatives, from window forks.
+- (d) **Threshold:** "F within ×1.2 of each" gives a G ratio above 1.44, with no PIV error once DNS/LES only are used.
+
+If the Π-space overlaps with the G ratio ≫ 1.44, class (i) is empty, up to the matched region. If the Π-space does
+not overlap, a local rule G = F(Π) exists in principle, and the test has found its seed.
+
+**(ii) A transported scalar X (or a transported l): not incompatible, but sharply constrained.**
+- **Equilibrium.** If X's sources and sinks are pointwise functions in class (i), then wherever advection and
+  diffusion are small against them X sits at its local equilibrium X_eq, which is itself a class-(i) function.
+  ZPG and APG outer layers are close to local equilibrium (slow streamwise development) and parallel wall flows are
+  exactly at equilibrium. So **P2 and P3 bind X_eq**: X_eq must be inert there.
+- **Non-equilibrium.** **P1 must then be met out of equilibrium:** in a fresh separated layer X must differ from
+  X_eq because of what it carried from upstream. That agrees with D53's weak age ordering (age gives 1.19-1.30)
+  and with I19's failure: two bands relaxing together stayed at equilibrium in the Couette core.
+- **The requirement**, then, is a transported X whose equilibrium is inert in attached outer layers and whose
+  non-equilibrium excess in a fresh separated layer scales with b_uv.
+- **Testable a priori without a solver:** compute X_eq from the candidate's source/sink balance on the separated
+  data and check that it is *not* ≈ b_uv/c. Otherwise the transport adds nothing and the rule falls back to (i). The
+  nonlocal lead's I21 (transport along the measured path with a swept inherited time scale) is this test for one
+  family.
+
+**Summary.**
+- (i) is a finite class, G = F(Π₁, Π₂, Π₃). Whether it is empty is one D53-style data test away. That would merit a
+  derivation entry, with the Buckingham reduction machine-checked and a match on resolved DNS/LES.
+- (ii) is open, but only for transported quantities whose separated-layer values are carried non-equilibrium
+  values, not local ones.
