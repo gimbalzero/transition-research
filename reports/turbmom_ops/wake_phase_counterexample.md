@@ -71,3 +71,16 @@ An evolution equation for shear stress has production $-\overline{v'^2}\,U_y$ fo
 **Exact conclusion.** The missing information for this class of instantaneous maps is the signed cross-component covariance, equivalently the real cross-spectrum that carries momentum. Energy in coherent modes alone is insufficient. The result does not show that one extra scalar or one universal phase law predicts late-time turbulence or every benchmark case.
 
 **Check.** `validation/turbmom_wake_phase_counterexample.py` verifies solenoidality, both variances, the signed covariance, and the half-width derivative difference symbolically. It also checks the added harmonic and its orthogonality. The expected residuals are zero. The separate [archived wake comparison](matched_temporal_wakes.md) tests relevance to published turbulent wakes, outside this proof.
+
+
+## Judge audit qualifiers (added at import, 2026-12-12)
+
+Judge AUDIT report 1 on the imported notes ([report](judge/phase_import_notes_audit.md)): UPHELD WITH LIMITS. The
+headline numbers reproduce from an independent implementation. Common scope: this is a statement about maps from
+instantaneous reduced statistics to stress or its time derivatives, over all admissible initial states. It says nothing
+about whether the states a statistically stationary flow visits are restricted enough to make such a map exact, nothing
+about late-time or finite-amplitude turbulence, and it does not show that a rule taking geometry, fluid properties and
+forcing as inputs fails on the benchmark flows. No priority is claimed.
+- The second-harmonic stress kA²φ' is hard-coded in the script (`second_mode_shear`), not computed from its
+  streamfunction, so "checks the added harmonic" overstates the check. The judge verified the stress by hand: it is
+  correct.

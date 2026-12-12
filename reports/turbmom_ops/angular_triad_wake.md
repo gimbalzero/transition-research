@@ -88,3 +88,15 @@ This provides a calculation of phase sensitivity from the initial disturbance fi
 ## Relation to earlier work
 
 The nonlinear transverse cascade in homogeneous shear is established. [Mamatsashvili et al.](https://doi.org/10.1088/1742-6596/708/1/012001) identify angular redistribution in homogeneous-shear DNS. Here the narrower result is the sign-selective change in the width of a nonuniform wake with identical initial mean and stress, plus a condition fixing the first order at which such a change is possible. No priority claim is made. The same exact nonlinear transfer without a wake envelope is treated in [the equal-radius note](angular_triad_stress.md).
+
+
+## Judge audit qualifiers (added at import, 2026-12-12)
+
+Judge AUDIT report 1 on the imported notes ([report](judge/phase_import_notes_audit.md)): UPHELD WITH LIMITS. The
+headline numbers reproduce from an independent implementation. Common scope: this is a statement about maps from
+instantaneous reduced statistics to stress or its time derivatives, over all admissible initial states. It says nothing
+about whether the states a statistically stationary flow visits are restricted enough to make such a map exact, nothing
+about late-time or finite-amplitude turbulence, and it does not show that a rule taking geometry, fluid properties and
+forcing as inputs fails on the benchmark flows. No priority is claimed.
+- The "wake" is a periodic cosine profile in 2-D. The result is an initial acceleration that grows like N, with no
+  finite-time estimate. "Positive" uses the convention u = −ψ_y.

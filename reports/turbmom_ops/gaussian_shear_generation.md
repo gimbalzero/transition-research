@@ -76,3 +76,15 @@ Thus retaining only one of the conjugate routes leaves a spurious leading term i
 ## Verification and scope
 
 The calculation in validation/turbmom_gaussian_shear_generation.py computes the full differentiated vorticity convolution, verifies the Gaussian pair formula, and checks that total energy and enstrophy have zero curvature. An independent physical-grid calculation evaluates both derivatives of the quadratic advection and averages using Gaussian quadrature exact for the quartic expression. It agrees in the sign-reversal example. No archived turbulence data enter the derivation. Angular transfer is established in the literature cited by the [equal-radius note](angular_triad_stress.md). This finite-support curvature test specifies the missing spectral routes exactly. Its priority has not been established.
+
+
+## Judge audit qualifiers (added at import, 2026-12-12)
+
+Judge AUDIT report 1 on the imported notes ([report](judge/phase_import_notes_audit.md)): UPHELD WITH LIMITS. The
+headline numbers reproduce from an independent implementation. Common scope: this is a statement about maps from
+instantaneous reduced statistics to stress or its time derivatives, over all admissible initial states. It says nothing
+about whether the states a statistically stationary flow visits are restricted enough to make such a map exact, nothing
+about late-time or finite-amplitude turbulence, and it does not show that a rule taking geometry, fluid properties and
+forcing as inputs fails on the benchmark flows. No priority is claimed.
+- At t = 0 the Gaussian pair kernel is the exact quasi-normal initial transfer (the Proudman & Reid 1954 and Orszag 1970
+  lineage; see [prior art](prior_art.md#phase-correlation-claims-from-the-imported-workstream-2026-12-12)).

@@ -77,3 +77,16 @@ The model ingredient is therefore precise. Keep the polarization information sep
 This result concerns the initial Euler shear-stress curvature of Gaussian ensembles, where the exact pressure-projected pair kernel applies. It shows why a bounded number of separately compressed polarization inputs cannot give uniform exactness, even if the encoder knows the full scalar spectrum. It does not derive late-time turbulent transport. Scale-dependent polarization and spectral modelling are established in the [closest prior work](polarization_radius.md). Publication priority for this quantitative construction remains unverified.
 
 The check in validation/turbmom_polarization_probes.py verifies the zero-response polarization directly from pressure projection, the closed form of \(h\), the inequalities via polynomial arithmetic, and an explicit moment-matched pair on a finite set of radii. No turbulence data are used.
+
+
+## Judge audit qualifiers (added at import, 2026-12-12)
+
+Judge AUDIT report 1 on the imported notes ([report](judge/phase_import_notes_audit.md)): UPHELD WITH LIMITS. The
+headline numbers reproduce from an independent implementation. Common scope: this is a statement about maps from
+instantaneous reduced statistics to stress or its time derivatives, over all admissible initial states. It says nothing
+about whether the states a statistically stationary flow visits are restricted enough to make such a map exact, nothing
+about late-time or finite-amplitude turbulence, and it does not show that a rule taking geometry, fluid properties and
+forcing as inputs fails on the benchmark flows. No priority is claimed.
+- The section numbering skips §4. "The model ingredient is therefore precise" is a statement about this
+  initial-curvature Gaussian ensemble, not a general modelling prescription. The lower bound reads 1/(4(d+1)) for fixed d
+  (taking N = d+1), relative to a per-scale variance of 1/N.

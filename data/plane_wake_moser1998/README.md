@@ -35,7 +35,8 @@ about +-0.003. The strongly forced curves leave the axes and are not digitised.
 `fig8_coherent_energy.csv` is a spot digitization of the solid, dashed, and dotted curves on
 TAM 829 printed page 17 (PDF page 17), read from the owner-supplied scan. The figure reports
 cross-stream integrated energy in modes with `|k_x| > 4 |k_z|`, divided by total integrated
-fluctuation energy. Here `tau` is the authors' time `t U_q² / m`, with `U_q` the initial
+fluctuation energy. Here `tau` is the authors' time `t U_d² / m` (the paper's symbol is `U_d`; corrected after
+the judge audit of the import, which had `U_q`), with `U_d` the initial
 maximum deficit and `m` the conserved integrated deficit. Read the axis frame at 0 and 150
 in time and 0 and 1 in energy fraction. For dashed curves the centre of nearby ink within
 about ±1.5 time units was used. The conservative reading allowance is ±0.02 in the fraction,

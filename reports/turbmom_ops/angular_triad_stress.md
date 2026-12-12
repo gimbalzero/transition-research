@@ -51,3 +51,16 @@ This does not derive a sustained turbulent wake growth rate. The phase correlati
 The broad angular-transfer mechanism is established in homogeneous shear turbulence. Mamatsashvili et al. (2016) demonstrate a nonlinear transverse cascade in DNS. Their abstract describes spectral redistribution and its role in sustaining homogeneous shear turbulence. This calculation supplies a specific equal-radius triad and an exact matched-spectrum stress test. The search was limited and does not establish priority for that construction. [Published transverse-cascade study](https://doi.org/10.1088/1742-6596/708/1/012001)
 
 The check in validation/turbmom_angular_triad_stress.py recomputes the exact Fourier sums and independently evaluates the initial nonlinear term on a periodic grid. It checks all initial shell-energy rates and the opposite stress rates against the derived numbers. The numerical calculation is a check of the formula on its own initial conditions.
+
+
+## Judge audit qualifiers (added at import, 2026-12-12)
+
+Judge AUDIT report 1 on the imported notes ([report](judge/phase_import_notes_audit.md)): UPHELD WITH LIMITS. The
+headline numbers reproduce from an independent implementation. Common scope: this is a statement about maps from
+instantaneous reduced statistics to stress or its time derivatives, over all admissible initial states. It says nothing
+about whether the states a statistically stationary flow visits are restricted enough to make such a map exact, nothing
+about late-time or finite-amplitude turbulence, and it does not show that a rule taking geometry, fluid properties and
+forcing as inputs fails on the benchmark flows. No priority is claimed.
+- The example is homogeneous with zero mean flow (∂yC = 0), so no mean momentum crosses a shear layer in it. The
+  Question's wording about the "flux of streamwise momentum across a shear layer" describes the motivation, not this
+  example. The extension to imposed uniform shear is not checked by the script.

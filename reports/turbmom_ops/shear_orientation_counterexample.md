@@ -126,3 +126,13 @@ The earlier [wake construction](wake_phase_counterexample.md) showed that equal 
 The broad mechanism is established. Kassinos, Reynolds & Rogers (2001), abstract checked, explicitly connect wavevector anisotropy with the nonlocal pressure–strain term and use structure tensors to describe information missing from Reynolds stresses. Hunt & Carruthers (1990), as reviewed in the repository, discuss the dependence of rapid-distortion responses on initial structure. The exact two-ensemble example and restricted moment argument here are documented as diagnostics. Priority has not been established. [Kassinos et al.](https://doi.org/10.1017/S0022112000002615) · [Rapid-distortion literature review](prior_art_reports/sheartime_rapid_distortion.md)
 
 For a temporal wake, the base shear varies with height and pressure must satisfy the full nonlocal Poisson equation. Nonlinear transfer couples scales. The result therefore does not assign the observed wake spreading gap to a measured fourth moment. Section 4 gives that rapid-pressure term for a spatially varying mean and identifies the scale-separation condition. The remaining task is to evolve the pressure source and nonlinear transfer together without prescribing a spectrum from the answer. The symbolic check is in validation/turbmom_shear_orientation_counterexample.py.
+
+
+## Judge audit qualifiers (added at import, 2026-12-12)
+
+Judge AUDIT report 1 on the imported notes ([report](judge/phase_import_notes_audit.md)): UPHELD WITH LIMITS. The
+headline numbers reproduce from an independent implementation. Common scope: this is a statement about maps from
+instantaneous reduced statistics to stress or its time derivatives, over all admissible initial states. It says nothing
+about whether the states a statistically stationary flow visits are restricted enough to make such a map exact, nothing
+about late-time or finite-amplitude turbulence, and it does not show that a rule taking geometry, fluid properties and
+forcing as inputs fails on the benchmark flows. No priority is claimed.

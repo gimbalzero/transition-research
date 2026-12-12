@@ -44,3 +44,21 @@ The missing check is contemporaneous raw velocity fields or published cross-spec
 ## Reproduction
 
 Run `validation/turbmom_matched_temporal_wakes.py`; it uses the published rates from the source text, the existing Fig. 5 digitization and the new Fig. 8 spot readings. The source and reading conventions are in [the data README](../../data/plane_wake_moser1998/README.md).
+
+
+## Judge audit qualifiers (added at import, 2026-12-12)
+
+Judge AUDIT report 1 on the imported notes ([report](judge/phase_import_notes_audit.md)): UPHELD WITH LIMITS. The
+headline numbers reproduce from an independent implementation. Common scope: this is a statement about maps from
+instantaneous reduced statistics to stress or its time derivatives, over all admissible initial states. It says nothing
+about whether the states a statistically stationary flow visits are restricted enough to make such a map exact, nothing
+about late-time or finite-amplitude turbulence, and it does not show that a rule taking geometry, fluid properties and
+forcing as inputs fails on the benchmark flows. No priority is claimed.
+- Moser, Rogers & Ewing conclude (TAM 829 p. 18) that the unforced wake "is not exactly self-similar after all", because
+  its coherent fraction keeps rising. That weakens β = 0.12 as a similarity constant.
+- The reservation (981ebbb) asked for spanwise/streamwise energy markers. The note reports v'²/(2k) and the Fig. 8
+  coherent fraction instead; this change was not declared at the time.
+- The pre-squash commits (9029332..a49f046) are not in this repository, so the order "reservation, then Fig. 8 reading"
+  cannot be checked from the repository. This note is a diagnostic only and freezes no prediction.
+- What survives: two DNS temporal wakes share Re_m and have similar mean shapes at plot resolution, yet their β differs
+  by 1.75×. A rule whose only inputs are m, ν and the far-field mean profile cannot match both.

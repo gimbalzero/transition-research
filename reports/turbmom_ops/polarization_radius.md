@@ -82,3 +82,13 @@ Let a proposed summary use a fixed finite set of linear weights on the ray polar
 The dependence of turbulence statistics on wavenumber direction and velocity polarization is established. Kassinos, Reynolds & Rogers (2001) describe structure tensors that retain directional information beyond Reynolds stresses. Zhu, Cambon, Godeferd & Salhi (2019) retain a wavevector-dependent polarization spectrum and close nonlinear transfer with an anisotropic EDQNM model. The full spectral state used in that work distinguishes the input pair above. The specific constraint derived here is on compressing that state to fixed, scale-integrated moments while demanding exact initial nonlinear stress prediction. The targeted literature check did not establish priority for either the explicit construction or the finite-summary obstruction. [Structure tensors](https://doi.org/10.1017/S0022112000002615) · [Spectral model](https://doi.org/10.1017/jfm.2019.101)
 
 Verification uses validation/turbmom_polarization_radius.py. The calculation is for homogeneous initial responses and supplies no late-time wake law by itself.
+
+
+## Judge audit qualifiers (added at import, 2026-12-12)
+
+Judge AUDIT report 1 on the imported notes ([report](judge/phase_import_notes_audit.md)): UPHELD WITH LIMITS. The
+headline numbers reproduce from an independent implementation. Common scope: this is a statement about maps from
+instantaneous reduced statistics to stress or its time derivatives, over all admissible initial states. It says nothing
+about whether the states a statistically stationary flow visits are restricted enough to make such a map exact, nothing
+about late-time or finite-amplitude turbulence, and it does not show that a rule taking geometry, fluid properties and
+forcing as inputs fails on the benchmark flows. No priority is claimed.

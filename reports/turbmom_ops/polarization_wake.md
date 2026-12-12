@@ -113,3 +113,16 @@ statistics, including individual sideband energies, and the lower-degree
 response need not agree beyond the first mean time derivative. The example
 does not establish a universal spreading rate, a long-time effect, or
 publication priority for the construction.
+
+
+## Judge audit qualifiers (added at import, 2026-12-12)
+
+Judge AUDIT report 1 on the imported notes ([report](judge/phase_import_notes_audit.md)): UPHELD WITH LIMITS. The
+headline numbers reproduce from an independent implementation. Common scope: this is a statement about maps from
+instantaneous reduced statistics to stress or its time derivatives, over all admissible initial states. It says nothing
+about whether the states a statistically stationary flow visits are restricted enough to make such a map exact, nothing
+about late-time or finite-amplitude turbulence, and it does not show that a rule taking geometry, fluid properties and
+forcing as inputs fails on the benchmark flows. No priority is claimed.
+- Only the ε⁴ coefficient is isolated. The ε² terms in U_tt and U_ttt may already differ between the two ensembles (as
+  noted above), so the nonlinear polarization response is not shown to be the only difference. The numerical check
+  covers only the cos y Fourier coefficient.
