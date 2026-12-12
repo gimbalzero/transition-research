@@ -37,3 +37,4 @@ grid A done
   [hump (161, 320) SA bc wall m 0.1] its 800 ch 7e-02 209s ratios 2.269 1.855 1.754
   [hump (161, 320) SA bc wall m 0.3] its 800 ch 2e-01 210s ratios 1.698 1.427 1.439
   [hump (161, 320) SA bc wall m 1] its 800 ch 4e-01 206s ratios 1.196 1.052 1.140
+  [hump (161, 320) SA bc wall m 3] its 800 ch 8e-01 207s ratios 0.838 0.829 0.913
