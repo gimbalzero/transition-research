@@ -676,3 +676,5 @@ Since the last note:
 - R106 has pushed its results and verdict to its branch (ca26ef6) but has not yet reported.
 
 Next: R106 replay, judge AUDIT and merge, then the judged rescoring.
+
+**Status note, 2026-12-12 12:45 UTC (heartbeat, sixth strategy review written).** The bar is at 45.2% and held-out at 1/8; CI is green. R106's results are on its branch at eaa2b6d. Its would-be bar (reported, not applied) lowers Result 61 from 45% to 27%, mainly through a node test on the 25 APG cells. A judge AUDIT is running, and the coordinator is replaying the R106 logs at eaa2b6d (task output in the scratchpad). Nothing changes on the bar until the judged rescoring.

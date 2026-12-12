@@ -3,6 +3,27 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-12, about 12:50 UTC (sixth entry)
+
+1. **Movement.** There has been none for a sixth review: the bar is at 45.2% and held-out at 1/8.
+   - R106, the numerics audit of every scored row other than the wall jet, has written its results to its branch (eaa2b6d). They are under judge AUDIT now, and the coordinator is replaying its logs.
+   - Its reported, not applied, would-be bar lowers Result 61 from 45% to 27%. The cause is mostly its 25 APG boundary-layer cells: they fail a node test (interpolated δ99 at the edge moves 1 + e by 2.3-4.2%), and 9 of them also fail the grid test. Its mixing layers and round jet fail as well.
+   - The Principle stays at 29%. S-A's round jet and plane wake are not solutions in any tested sense, and k-ω's m13n APG rows move by up to 11% on the refined grid.
+   - If the audit upholds this, the instrument has been flattering the best rule by about 18 points.
+2. **Negatives in a row.** There are no new physics attempts since the fifth review, because all challenger lines are benched.
+   - New facts: the full 2-D hump PIV field is committed. Its HUNT follow-up found that in the separated-layer flank the stress-to-strain relation is local while the turbulence scale is not: ν_t follows the fluid as streamlines plunge toward the wall. At x/c 1.2 the stress shows history.
+   - R105's control replays are complete.
+3. **Due for change.** Nothing changes until R106 is judged. If it is upheld, the incumbent's boundary-layer advantage (23/34 against the Principle's 7/34) is largely a numerics artefact: Result 61's APG rows are not converged in the node sense. The "best rule" may then be closer to the Principle than the scoreboard shows.
+4. **The frame.** The question for the judged rescoring is whether the NODE test measures convergence of the model equations or a change in how the scored quantity is read (an interpolated δ99 against a grid-node value).
+   - If it is the latter, the right fix is to read δ99 by interpolation for every column and rescore, not to fail the cells.
+   - Either way, the bar must be computed from converged, consistently read values before any physics claim is weighed against it.
+5. **Recommendation.** Make the judged R106 AUDIT the gate for everything else.
+   - (i) If it is upheld, run one judged rescoring. It reads every scored quantity the same way for every column (interpolated, converged) and labels each failing row as physics, numerics or infrastructure; the bar moves only through it.
+   - (ii) If the rescoring lowers Result 61 substantially, re-ask which rule is the incumbent, and re-read D44 and the line return conditions against the corrected rows.
+   - (iii) Keep the lines benched until then. The separated-family fact from the hump (a carried eddy viscosity in the flank) is the first input to the next scout call.
+   - This is no change of goal or benchmark; it is a change in the instrument's numerics, pending a judge.
+   - The owner is told, because no line has moved the bar for six reviews, and because the audit may lower the published bar substantially.
+
 ## 2026-12-12, about 08:50 UTC (fifth entry)
 
 1. **Movement.** There has been no movement for a fifth review: the bar is at 45.2% and the held-out score at 1/8.
