@@ -875,3 +875,22 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
       retained stress gradient. It fails in the bubble and recovery. F2 is edge-dependent and is partly set by the
       transpiration geometry.
 
+25. 2026-12-12. **T13 frozen (A28 in its k-based form, ε = C k^{3/2}/ℓ with ℓ a fixed fraction of the outer length
+    and one C).** Script `sketches/t13_k_based_dissipation.py`.
+    - *Blindness:* **SEMI-BLIND** for the channel, because T11 printed C = εh/k^{3/2} (ungraded, −18% to −24% over
+      Re_τ 550-5200). **BLIND** for the pipe: only loader shapes and the Re_τ values from the grids were seen.
+    - *Statistic:* C = εh/k^{3/2} at y/h ∈ {0.2, 0.3, 0.4, 0.5, 0.6, 0.8}. D is the spread across Reynolds numbers
+      within each geometry.
+    - *Data:*
+      - Channel: Re_τ 550, 950 and 2000 (Hoyas & Jiménez) and 1000 and 5200 (Lee & Moser).
+      - Pipe: Re_τ 360, 550 and 1000 (El Khoury et al.). Re_τ 180 is reported, ungraded.
+      - Couette: not graded. Only Re_τ ≈ 500 has ε committed directly. Pirozzoli's Couette ε would have to be
+        reconstructed from digitised production excess, which is not done here.
+    - **Pass:** D ≤ 0.10 everywhere in a geometry. **Fail:** D ≥ 0.20 anywhere in it.
+    - *Ungraded:* the slope d ln C/d ln Re_τ at each point.
+    - *Resolution:* the 2% thinned-grid rule.
+    - *Meaning:*
+      - Fail: a k-length closure whose length is a fixed fraction of h needs a Reynolds-dependent constant over this
+        range, because k carries Re-dependence that ε does not (T3, T11).
+      - Pass in the pipe but not in the channel would point to a geometry difference.
+
