@@ -5,9 +5,13 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- **Foundation closing** (coordinator, 2026-12-12, option 1): after D51 is judged and merged, this foundation closes
-  with the output below. The slot rotates to a new foundation chosen by the scout. The lead stays available for
-  D51's judge fixes.
+- **Reactivated (coordinator, 2026-12-12, main c286fcc) for an audition of backlog I16**: "geometry sets the
+  dissipation, transported energy sets the departure" (charter `reports/turbmom_ops/ideas/scout_2026-12-12b.md` §A).
+  Declared at 9f3ffba before running. **SURVIVES all three decisive steps** (2026-12-12, screen-grade; below).
+  Admitted as the wildcard foundation (main f0c3f22). **D52 (fb451c0) judged UNSOUND** (report on main 3d0a2cd).
+  Finding 1 confirmed by the lead, nonlinearly: the closure has no Couette core mechanism. Recommended to the
+  coordinator: close D52 as a judged negative with that argument as its content (waiting for the go).
+- Earlier this session: benched after I13 and I12 were killed; seed I15 passed on. Output on main: D45, D48, D51.
 
 ## Close-out (2026-12-12)
 
@@ -17,11 +21,11 @@ this file are screen-grade and are never quoted as results.
 |---|---|---|
 | D45 | Class C (local similarity closures: stress a fixed function of y/y_½, the defect and its gradient, scaled on U_s and y_½): ¼ < S_wake/S_jet < ½, for plane and round jets, for any constants; the rows need ≥ 0.545 / 0.588 | on main; judged SOUND WITH LIMITS twice; second opinion owed |
 | D48 | C_f (defect-only members of C): S_round > S_plane; fails the round/plane row at its committed edge (zero margin). §10 corollary: for class C and any profile functional without the r metric, round wake = plane wake exactly (criterion d2 needs 2.6-9.4) | on main (5f8cf2a); judged SOUND WITH LIMITS twice; second opinion owed |
-| D51 | C_mono (the members of C with H2 dropped, not a subset of C as D45 defines it, whose ν_t or l does not increase outward at fixed defect, regular axis): S_round > S_plane; covers uniform ν_t, l = β y_½, intermittency-weighted shapes | on this branch (b8d19ab); with the judge |
+| D51 | C_mono (the members of C with H2 dropped, not a subset of C as D45 defines it, whose ν_t or l does not increase outward at fixed defect, regular axis): S_round > S_plane; covers uniform ν_t, l = β y_½, intermittency-weighted shapes | on main (merged at e927121); judged SOUND WITH LIMITS twice; second opinion owed |
 
 ### Proved versus screen-grade
 
-- **Proved (judged or with the judge):** the three statements above, each with a check script and a replayed log.
+- **Proved (judged; second opinions owed):** the three statements above, each with a check script and a replayed log.
 - **Screen-grade only (sketches; never evidence):**
   - full class C with rising shapes stays above 1 on round/plane: minimisers 1.0018-1.0166;
   - extra-strain factor F(e) passes the five similarity rows (a = 4-12), but only through an axis dip in ν_t that the
@@ -475,3 +479,265 @@ and nu_t,inf 1e-3..1e2 nu); its r = 0 value is free-stream sensitive.
    similarity closure (D45, D48, D51). The remaining candidates are initial-condition content (coherent structures;
    R55: plane-wake S 0.060-0.105 at the same mean profile) and the spatial/temporal distinction, which other lines
    hold (sheartime I11; nonlocal D46/D50).
+
+### 2026-12-12, new foundation I13, audition 1 (declared before running; waits for the prior-art report)
+
+**Rule (sketch form).** At a point, along the wall-normal line through fluid only (1-D rows) or the measured profile
+line (step), let l₊ and l₋ be the distances in the two directions at which the total variation of U,
+∫|dU/dy′| dy′, first reaches c√k(y). A wall ends the line (U = 0 there; if the variation to the wall is below
+c√k, l = distance to the wall on that side); in the channel and Couette the line continues through the centre into
+the other half. L_nu = ν_t/√k = C l. Two combination rules, **both declared as separate variants**: (G) geometric
+mean l = √(l₊ l₋); (M) minimum l = min(l₊, l₋) (BL89's original). k = ½(u′² + v′² + w′²); for the step, w′² is not
+measured and is set to (u′² + v′²)/2, so k = ¾(u′² + v′²).
+
+**Step 1 (decisive), a priori on committed DNS, no solver.** Data: channel Hoyas & Jiménez Re_τ 2000
+(`data/channel_dns/hoyas_jimenez_Re2000.prof`), pipe Re_τ 2000 (`data/pipe_dns/Pipe_profiles_Retau2000.dat`), Couette
+Re_τ about 2000 (`data/couette_dns/Cou2000.16pi.avg.txt`). Measured L_nu = (−uv/(dU/dy))/√k. For each variant, fit
+(c, C) by least squares in log L_nu on the channel, y/h 0.1-0.6. With no refit, compute max |L_pred/L_data − 1| over
+(i) channel y/h 0.6-0.9, (ii) pipe y/R 0.1-0.9 (from the wall), (iii) Couette core y/h 0.3-0.7.
+**KILL** if, for both variants, any of (i)-(ii) exceeds 10% or (iii) exceeds 15%.
+
+**Step 2 (decisive), D&S step** (`data/backstep_driver1985_profiles/profiles_alpha0.csv`), with the step-1 (c, C)
+of each surviving variant. Model mixing length l_m = √(ν_t/|∂U/∂y|) = √(C √k l/|∂U/∂y|), from measured U and k.
+**KILL** if l_m/(κ y) at y/H 0.15 (κ = 0.41) is not above 1.5 at every station x/H 6.5-10 (measured ≥ 2.2, ledger
+#43), or if the separated-layer l_m,pk/b_uv at x/H 1-4 (b_uv the half-stress width of #46) falls outside 0.08-0.2 at
+any station (measured 0.112-0.160).
+
+**Step 3 (report only).** Free-shear L_exc/b from R64's shapes against R71's L_nu/b.
+
+**Amendment after the prior-art report (`prior_art_reports/parcel_excursion_length_I13.md`, main 5491622), before
+any run.** (a) Operational BL89 codes cap the length near the ground with the surface distance; step 1 tests whether
+U = 0 alone suffices, unchanged. (b) Rodier 2017's power average of l_up and l_down is bracketed by G and M; no third
+variant. (c) A-priori expectation, not used for thresholds: c about 0.75-0.8 (Heisel et al. 2020's momentum-zone
+jump 1.7 u_τ over 0.75 z with √k ≈ 2.2 u_τ, the prior-art agent's arithmetic). (d) Relatives: Prandtl's extended
+mixing length (Hutchinson 2021) adds a U″ term to a prescribed length (here the span is solved from c√k); Egolf's
+difference-quotient model uses velocity differences over a prescribed span (here the span is the unknown, set by
+k); the von Kármán length is local in U′/U″ (here the length is a finite-span level set, saturating at walls and
+free streams).
+**Border with `nonlocal` (D47 source 3):** l is an implicit level-set functional of U (the span is the unknown),
+not a linear kernel on the strain; the sketch keeps it that way. Everything is screen-grade.
+
+**Outcome of I13 audition 1 (2026-12-12, screen-grade; `sketches/i13_step1.py` + `.log`, information-only
+`i13_step1_c075.py` + `.log`). KILLED at step 1, both variants.** Fit on the channel Re_τ 2000, y/h 0.1-0.6:
+G c = 0.056, C = 4.46 (rms log residual 0.019); M c = 0.257, C = 1.04 (0.014). Without refit, max |L_pred/L_data − 1|:
+
+| Check (tolerance) | G | M |
+|---|---|---|
+| channel y/h 0.6-0.9 (10%) | 1.42 | 0.64 |
+| pipe Re_τ 2000, y/R 0.1-0.9 (10%) | 1.32 | 0.78 |
+| Couette core y/h 0.3-0.7 (15%) | 0.34 | 0.27 |
+
+Information only, c fixed at the a-priori 0.75 and C refit: the outer overshoot remains (channel y/h 0.7-0.9 +37 to
++48%; pipe y/R 0.9 +55 to +71%); M holds the Couette core within −7 to +16%. Cause (structural): toward a centreline
+U flattens, so the distance over which U changes by c√k grows without bound, while the measured L_nu saturates near
+0.1h; the excursion length needs the outer cap the charter hoped to avoid (BL89 codes cap it with the surface
+distance, prior art (a)). Step 2 not run (the declared order: step 1 decides first). Of general use (screen-grade):
+a velocity-difference level-set length with k-limited span overshoots the outer L_nu of channel and pipe by 40-140%
+for every c, with either combination rule.
+
+### 2026-12-12, I12 audition: operator-defined wall distance (declared before running)
+
+**Definition (mine; may differ from D49's).** At one streamwise station take the measured mean U(y) between the
+two walls and form the α = 0 linear operator with molecular viscosity only (meanop's equations: u, v, w, p ~
+exp(iβz), lift-up by U′), on the full wall-to-wall domain (no symmetry assumed; a sketch-file generalisation of
+`meanop.streak_modes` with the two walls at the measured positions). **Floor branch:** for a horizon T and
+wavenumber β, the gain is the optimal ratio of the response energy **inside the floor region** (from the floor up
+to 1.0H above it) at time T to the initial energy over the whole domain. β*(T) is the grid maximum refined by a
+parabola in (ln β, ln G) (meanop's rule); y_c(T) is the peak height of the response envelope above the floor
+(meanop.envelope's rule, applied to the floor region). Horizon rule: T U_ref/H on a geometric grid 0.3-300
+(31 points); d_op at height y is λ_z/4.7 = 2π/(4.7 β*) at the T where y_c(T) = y, interpolated in ln T; if y_c(T)
+is not monotone through y, the first crossing is used and the non-monotonicity is reported. Units H, U_ref,
+Re_H = 36,000 (TMR).
+**Profile completion (declared):** the measured U from y = 0.1H above each wall inward (D&S data reach 0.1H above
+the floor and 8.2H; the roof at 9H); below 0.1H above each wall, Spalding's composite law with u_τ/U_ref = √(|Cf|/2)
+from `cf_table3.csv` (interpolated in x; the upstream Cf for the roof), blended linearly to the first measured point
+over 0.05-0.1H. The upstream reference station x/H = −4 has its floor at y_H = 1.
+
+**Measured length.** l = √(−uv)/|∂U/∂y| at 0.15H above the floor (central difference of the measured U, linear
+interpolation to the height; the left- and right-sided slopes are reported as the estimator spread).
+
+**Decisive test.** A_op(x) = [l/(κ d_op)](x, 0.15H) / [l/(κ d_op)](x/H = −4, 0.15H), κ = 0.41, at x/H = 6.5, 7, 8, 10.
+With the plain wall distance the same ratio is about 2.7 (ledger #43: ≥ 2.2 against 0.82-0.83 upstream).
+- **KILL** if A_op lies outside [0.67, 1.5] at any of the four stations (the operator distance does not remove the
+  recovery-region anomaly).
+- **KILL** if the floor branch is not unique: more than one local maximum of G over β at the T where y_c = 0.15H, at
+  any station (reported as a finding).
+- **KILL (instrument)** if A_op is not converged: change > 2% between N 160 and 240, keep 200 and 300 modes, β grid
+  ratio ×1.25 and ×1.12, T grid 31 and 46 points; or not robust: change > 10% when the near-wall completion is
+  replaced by a linear profile below the first measured point (the quantity would then depend on unmeasured data).
+- **Couette core (coordinator's request):** with meanop's symmetric operator at Re_τ about 550 (where D49's λ_z/y_c
+  is converged: channel `hoyas_jimenez_Re550.prof`, Couette `couette_dns/coue507.dat`), d_op(Couette)/d_op(channel)
+  at y/h 0.3 and 0.5. **KILL** if below 1.2 at either height (measured l_m ratio 1.3-1.9; screen sketch S7 suggests
+  1.10-1.19). Same convergence requirement.
+Reported, not decisive: d_op in the separated shear layer at x/H 1-4 (whether it is defined at all with reversed
+flow below), and d_op/y across the log region at x/H = −4 (should be near 1 if 4.7 is right there).
+
+**Outcome of the I12 audition (2026-12-12, screen-grade; `sketches/i12_dop.py`, `i12_couette.py`; logs
+`i12_trial.log`, `i12_base.log`, `i12_linear.log`, `i12_cou_a.log`). KILLED on every declared count.**
+
+| x/H | d_op(0.15H)/y | l/(κy) measured | l/(κ d_op) | A_op (band 0.67-1.5) | plain-distance ratio | local maxima in β |
+|---|---|---|---|---|---|---|
+| −4 (reference) | 1.049 | 0.83 | 0.79 | 1 | 1 | 1 |
+| 6.5 | undefined (y_c never reaches 0.15H) | 3.08 | – | – | 3.70 | – |
+| 7 | 0.322 | 4.27 | 13.2 | 16.7 | 5.12 | 2 |
+| 8 | 0.289 | 3.47 | 12.0 | 15.1 | 4.16 | 2 |
+| 10 | 0.468 | 2.41 | 5.1 | 6.5 | 2.89 | 2 |
+
+(The measured l/(κy) here uses the central slope at 0.15H; the one-sided estimators span 0.14-1.51 H at x/H 7, as
+ledger #43 warns.) The operator distance **shrinks** near the floor after reattachment (d_op/y 0.29-0.47, the
+opposite of the needed ~2.7), so the anomaly grows instead of vanishing; the floor branch is **not unique** (two
+local maxima of G over β at every recovery station); the instrument is **not robust** to the unmeasured near-wall
+profile (linear completion: d_op at x/H 8 moves −38%, and the upstream value becomes undefined). Upstream it works
+(d_op/y = 1.05 at x/H −4: the 4.7 calibration holds in the attached layer). **Couette core** (meanop symmetric
+operator, N 100, Re_τ 547 / 509): d_op(Couette)/d_op(channel) = 1.119 at y/h 0.3 and 1.084 at 0.5, below the declared
+1.2 (measured l_m ratio 1.3-1.9), consistent with the dropped stability sketch S7 (1.10-1.19). **Convergence:** the
+fine-setting run (N 160, 300 modes, β ×1.12, 46 horizons) died with the container and was not repeated; the margins
+(A_op 4-11 times outside the band; Couette 7-10% below the threshold) exceed the drifts D49 reports (≤ 5% at Re_τ
+2004, ≤ 1.3% at 546) by a wide factor, so the verdict does not rest on resolution. Of general use (screen-grade): the
+α = 0 molecular optimal-streak scale of the measured mean shortens near the wall after reattachment (the strong
+near-floor shear of the recovering layer sets small streaks), the opposite of the measured length.
+
+### 2026-12-12, I16 audition (declared before running; waits for the prior-art report)
+
+**Premise tested a priori.** The dissipation length L_a := τ^{3/2}/ε (τ = −uv, the measured shear stress; ε the
+true or budget-residual dissipation of k) is geometric and wall-owned, L_a = κ_a d D min(τ̂, 1) with τ̂ = τ/τ_w at
+the wall foot. The solved P/ε (the claim-lane question) is not tested here: this audition only tests whether L_a is
+geometric where the charter says it is.
+
+**How it differs (to be stated to a judge).**
+- *From Result 61 / the incumbent:* R61 prescribes the mixing length (algebraic, in effect P = ε). Here the
+  dissipation length is prescribed and l_m = L_a ε/P is an output of a transported τ, so L7 and L9 can appear without
+  a geometric trigger. It is still a wall-distance construction: the line's own charter excluded "an algebraic length
+  from wall distance". The coordinator assigned it knowing this; the difference in kind is that the length carrying
+  the wall distance is the dissipation length, not the mixing length.
+- *From the stress-lag screens (R14/15/41/48/50, the 2026-12-11 screen):* those lag the stress toward R61's mixing
+  length (p = 0.639) along streamlines, with advection only. Here the equilibrium is set on the dissipation length
+  with p = 1 on τ̂, and cross-stream turbulent transport is an essential term. Whether that changes the stress-lag
+  failures (APG x = 600; free-shear S) is not tested by this audition.
+- *From D38 A16 / ledger #16:* A16 uses the algebraic proxy (1 − g)^{−p} for ε/P, which is singular on the step
+  (g ≈ 0.8-1.0). Here ε/P comes from transport, not from a proxy.
+- *From I15:* the cap min(τ̂, 1) stays.
+- *R10 at the lip* is a known open risk (charter): near the lip L_a = κ d_lip is about 7-14 times too long; not tested.
+
+**Step 1 (decisive): D&S α = 6° (`data/backstep_driver1985_profiles/profiles_alpha6.csv`, x_r = 8.3H).** At x/H 9.1,
+10, 12, 14 (the stations present nearest these; listed in the log), y/H 0.15 and 0.2: L_a/(κy) and P/ε, with ε the
+residual of the 2-D k budget, ε = P − U ∂k/∂x − V ∂k/∂y − ∂T_x/∂x − ∂T_y/∂y (viscous diffusion neglected; checked
+small) and P = −uu ∂U/∂x − uv (∂U/∂y + ∂V/∂x) − vv ∂V/∂y. Four declared estimator variants, each reported:
+(i) w′² = v′² / ½(u′² + v′²) / u′² (in k and in the triple flux); (ii) v′w′² = ½ or 1 × v′u′²; (iii) pressure transport
+0 or −40% of the turbulent transport; (iv) central or forward x-differences. **KILL** if L_a/(κy) lies outside
+[0.6, 1.7] at 2 or more of the 4 stations at y/H 0.15, or if P/ε > 0.6 at y/H 0.15 at 2 or more stations, for the
+central variant (w′² = ½(u′² + v′²), factor ½, pressure 0, central differences); the other variants are the reported
+spread, and a verdict that flips across variants is reported as such.
+**Step 2 (decisive): Hoyas-Oberlack Couette Re_τ 2000 (`data/couette_budget_hoyas2024`, ε_k = ½ sum of the uu, vv,
+ww dissipations; τ from `data/couette_dns/Cou2000.16pi.avg.txt`).** τ^{3/2}/(ε κ d) at y/h 0.3-0.95 (d the distance
+to the nearer wall; τ̂ = 1 in Couette); **KILL** if more than 2 of the points (every 0.05 in y/h, 14 points) fall
+outside [0.85, 1.2].
+**Step 3 (decisive): channel Hoyas-Jiménez Re_τ 550, 950, 2000 (`.kbal` dissipation; τ from `.prof`).**
+L_a/(κ y τ̂) with τ̂ = τ/τ_w = −uv⁺ in wall units, at η 0.1-0.7 (every 0.05); **KILL** if any point falls outside
+[0.92, 1.15]. (Thresholds as in the charter; not loosened.)
+**Report only:** pipe and ZPG layer, if budgets are committed.
+
+**Outcome of the I16 audition (2026-12-12, screen-grade; `sketches/i16_steps23.py` + `.log`, `i16_step1.py` + `.log`).
+SURVIVES (KEEP).** Prior-art report read before running (`prior_art_reports/dissipation_length_transport_I16.md`,
+main 8a23090); the test was run as committed.
+
+- **Step 3, channel (Hoyas & Jiménez, true ε):** L_a/(κ y τ̂) at η 0.1-0.7 is 0.981-1.114 (Re_τ 547), 1.022-1.082
+  (934), 1.041-1.055 (2004); none outside [0.92, 1.15]. Pass.
+- **Step 2, Couette (Hoyas & Oberlack Re_τ 1975, true ε):** τ^{3/2}/(ε κ d) at y/h 0.30-0.95 is 1.071-1.078 at 0.3-0.45,
+  falling to 0.839 at 0.95; one of 14 points outside [0.85, 1.2] (allowed: 2). Pass. The whole Couette core excess of
+  l/y is then ε/P, as the charter says.
+- **Step 1, D&S α = 6° (ε from the 2-D k-budget residual; central variant decides, 24 variants reported):**
+
+| x/H | y/H | L_a/(κy) central (24-variant range) | P/ε central (range) | τ̂ |
+|---|---|---|---|---|
+| 9.1 | 0.15 | 0.88 (0.70-1.08) | 0.22 (0.21-0.34) | 31 |
+| 10 | 0.15 | 0.68 (0.63-0.84) | 0.22 (0.20-0.29) | 13 |
+| 12 | 0.15 | 0.76 (0.75-0.95) | 0.35 (0.35-0.50) | 5.7 |
+| 14 | 0.15 | 0.15 (0.13-0.23) | −0.12 (−0.18 to −0.10) | 1.3 |
+| 9.1 / 10 / 12 / 14 | 0.2 | 0.96 / 0.75 / 0.55 / 0.49 | 0.52 / 0.47 / 0.39 / 0.29 | |
+
+  At y/H 0.15: 1 station outside [0.6, 1.7] (x/H 14), 0 with P/ε > 0.6. Pass; no verdict flips across the 24
+  variants. The excess after reattachment is a production deficit (P/ε 0.2-0.35) at a wall-sized dissipation length
+  (L_a/(κy) 0.7-0.9). τ̂ = 6-40 confirms the floor is on the min(τ̂, 1) = 1 branch.
+
+**Risks to carry into the claim lane (screen-grade; not tested here):**
+1. *Downstream adverse point* (the charter's): at x/H 14 L_a/(κy) is 0.15-0.49 with P ≈ 0 or negative; the rule
+   would make l too long there unless the solved P/ε comes out high.
+2. *The stress-energy link* (prior art (b), Michelassi, Durbin & Mansour 1996): in the step recovery v2f had P, ε and
+   advection right and still too low ν_t, because τ/k was wrong. Transporting τ directly may sidestep it; this a-priori
+   test cannot show it.
+3. *R10 at the lip* (charter): L_a = κ d_lip is 7-14 times too long near the lip; a free-shear branch for L_a is needed.
+4. *How it differs from Yap's correction* (prior art (a)): Yap adds a source to the ε equation only where the
+   transported length exceeds κd after reattachment (a one-sided cap). Here the dissipation length is set two-sided
+   and everywhere (L_a = κ_a d D min(τ̂, 1)), with no length equation, and the mixing length is free to exceed κd
+   through ε/P; Yap's cap would remove exactly the excess the data show.
+5. Still a wall-distance construction (charter exclusion noted in the declaration; the coordinator assigned it).
+
+### 2026-12-12, D52 (claim lane, paper first)
+
+Key design finding while deriving (recorded in D52 E6): a transported τ, or k with a structural τ = a k, gives no
+energy flux in plane Couette (τ constant), so the Couette mechanism needs k transported independently of τ. The
+first candidate link, ν_t = C √k L_a, fails a priori in the step recovery (C_eff 0.40-0.56 in channel and Couette,
+0.91-1.61 in the recovery: ν_t 2-3 times too low, the Michelassi-Durbin-Mansour failure; `sketches/i16_link.*`,
+screen-grade, declared in D52 SEEN). The link adopted, τ/k = a √(P/ε), is the local equilibrium of the uv budget with
+Rotta + IP (D52 E2; a = 0.30 from textbook constants, 0.25 measured in the log layer); it predicts τ/k 0.20 in the
+Couette core (measured 0.20) and 0.12-0.15 in the recovery (measured 0.14-0.15), and it removes the channel-centre
+singularity (S ∝ (1 − η)^{3/2}). Two new calibrated constants (a, σ_k). Frozen criterion: Couette friction at
+Re_τ 507, 986, 1975 within ±3% with constants fixed on the channel only, and above the equilibrium limit.
+
+**D52 judge report 1: UNSOUND (2026-12-12).** The decisive finding (1): with τ = τ_w, k = τ_w/a is an exact core
+solution; the departure is driven only by the near-wall layer. Lead's answer (paper): with k = (τ_w/a) u, s = ln y,
+L_a = κy and the link ν_t = a²k²L_a/τ^{3/2} (= C_μ k²/ε), the Couette k equation reduces exactly to the autonomous
+d/ds(u² u_s) = μ (1 − u⁻²), μ = σ_k a/κ²; u = 1 is a saddle, departures decay as (y_w/y)^m, m = √(2aσ_k)/κ = 1.4-2.9 for
+the ledger #1 range σ_eff 0.65-2.8 (a = 0.25). The centre departure is about δ_w (y_w⁺/Re_τ)^m, 0.4-2% of the wall
+layer's at Re_τ 500; the measured core (P/ε 0.65, u ≈ 1.24) needs m < ~0.3, i.e. σ_k < ~0.03. Generic for closures
+with ε/k ~ √τ/L_a and diffusivity ~ √τ L_a/σ in a constant-stress layer (both scale as 1/y²). The Couette core import
+must be non-gradient (large-scale rolls), as ledger #1's σ_eff > 1 already suggests. Other judge findings (link is
+constant-C_μ k-ε = MDM/v2f with frozen v²/k; Wolfshtein two-layer omitted; E5 false: ν_t diverges at the centreline;
+R5/R7 untreated; R10 unmet; Re_τ 1975 seen and passed by the incumbent; entry exam ambiguous) accepted.
+
+**D52 revision 1: judged-negative entry (2026-12-12, coordinator's "go").** D52 rewritten as NEGATIVE, paper only, for
+judge report 2. Prediction withdrawn. Contents: exact vs closure table (only E1 exact); link named ν_t = C_μ k²/ε
+(C_μ = a²), MDM 1996 and Wolfshtein/two-layer addressed; E5 corrected (ν_t ∝ (1 − η)^{−1/2}); wall limit stated, not
+repaired; R10 not met, scoped to wall flows. The autonomous reduction is checked by sympy (residual 0, check script
+part 7). Size bound corrected against my earlier note above: from the committed budgets (centre P/ε 0.631 at Re_τ
+500, 0.456 at 1975, so δ_c 0.26 and 0.48), with an order-1 wall departure and both walls, σ_k ≲ 0.18-0.27 (Re_τ 500)
+and ≲ 0.04-0.05 (Re_τ 1975); ledger #1 gives 1.4-2.8 and 0.3-1.2. "σ_k < ~0.03" above assumed m < 0.3 and is
+superseded. Re_τ trend: core P/ε falls 0.631 → 0.456 while the inherited departure decays as Re_τ^{−m}; the drag
+deficit in the scorecard shrinks in percentage with Re_τ for every model (log lines 55-58), so the entry does not
+claim the drag deficit grows. Non-gradient transport (rolls) is labelled a hypothesis. Wolfshtein 1969 and Chen &
+Patel 1988 need register entries (coordinator).
+
+**D52 revision 2 (2026-12-12, after judge report 2 UNSOUND and the HO data audit, main 9ce003e).** The negative is
+now a nonlinear, σ_k-free statement. The first integral p²/2 − μF(u) = const (F = u³/3 − u) and F′ = u² − 1 > 0
+together give: in a symmetric core with P < ε at the centre, u ≥ u_c everywhere. So the closure's core P/ε is
+largest at the centre for any σ_k, a or δ_w. The measured profile has the opposite shape in all four sources (LM
+100π and 20π at Re_τ 500; HO at 1975 with mean-file and with budget production): δ is within ±0.06 at y/h 0.2-0.3
+and +0.15 to +0.48 at the centre. The departure is generated in the outer half of the gap.
+
+Changes from revision 1:
+- The σ_k "bounds" are withdrawn as bounds. The nonlinear one- and two-wall values are kept for the record and
+  reproduce the judge's figures, with a shooting check.
+- The Re_τ trend claim is dropped.
+- §6 is restricted: exact statements need G > 0, a single root of H and the restoring sign; linear statements need
+  only the linearisation.
+- The R56 attribution is fixed (the column was Result 56, not a second k-ω column), and so is the line number of
+  the ww budget file's header.
+
+Recorded as a fragility of the I16 audition (from the audit): step 2 passed 1/14 outside with no conversion, which
+is correct. If the dissipation were 7.3% higher, the step would be killed, which is within the audit's hypothesis
+H1. A d37-style conversion gives 3 points outside. The audition pass is therefore not robust evidence, though D52
+revision 2 no longer uses it.
+
+**D52 judge report 3: SOUND WITH LIMITS (main 3aa9c05); revision 3 = text fixes (2026-12-12).** The lemma holds, but
+the lesson changes. Read directly, the measured k already has the lemma's shape: k⁺ falls toward the centre (LM
+5.14 → 4.35, HO 5.48 → 4.42). What the data contradict is the link A3: (τ/k)/√(P/ε) rises by about 50% (0.191 →
+0.288 LM, 0.172 → 0.262 HO). A1 drifts by 10-26%. That is the MDM pattern. So A1-A4 jointly are refuted, and
+gradient diffusion is not singled out. The roll-transport pointer is withdrawn. Check script part 11 reproduces the
+judge's numbers. Other fixes: §6 gains condition 5 (P/ε decreasing in u) and transported-ε closures among the
+exclusions; the data claim is narrowed to the committed budgets; the word "bound" is gone from the script output.
+
+**I16 foundation: CLOSED.** It reopens only if I have a different link that passes the measured shape of τ/k against
+P/ε a priori (screen-grade, declared here first). The fact to carry: in the Couette core τ/k is not a local function
+of P/ε. At fixed P/ε ≈ 1 (y/h 0.2-0.5) τ/k ≈ 0.19-0.21, while at the centre (P/ε 0.6-0.76) it is 0.23. A local link
+τ/k = f(P/ε) fitted on equilibrium layers gives a√(P/ε) ≈ 0.15-0.17 there. I have no candidate link at present.
