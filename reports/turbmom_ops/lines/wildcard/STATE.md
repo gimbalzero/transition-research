@@ -1222,3 +1222,35 @@ needed.
 - its channel C_f misses the DNS value by more than 5%.
 
 A variant survives only if neither holds. All numbers are screen-grade.
+
+**Audition 11 (I19) verdict, by the declared rule: both variants DIE (screen-grade).** The script is
+`sketches/a11_i19_twoband.py`, committed before the run at 45a72aa, with a vectorised banded solve and an explicit
+2% grid check added at d71a623, also before the run. The log is `.log`. Both grids (161 and 321 points) agree to 4
+digits.
+
+| Variant | Couette τ/k, y/h 0.3 → 0.97 | Rise (measured +0.034) | Channel C_f (Re_τ 550) |
+|---|---|---|---|
+| (a) Kim & Chen 1987 as published, ν_t = 0.09 k²/ε_P | 0.306 → 0.303 | −0.003 | −7.6% |
+| (b) ν_t = 0.09 k_P²/ε_P | 0.249 → 0.246 | −0.002 | −10.4% |
+
+- Both fail both conditions.
+- k_P/k is 0.81 at y/h 0.5 in the Couette core.
+
+Reading:
+- **Couette core.** With standard wall functions, the core stays at its log-layer equilibrium (τ/k ≈ √C_μ in (a)).
+  The paper argument shows that the transported ε_P, ε_T are pushed off equilibrium by the centre condition, but in
+  this model that push changes τ/k by less than 0.003. The two bands relax together, and the k_P/k partition is
+  nearly uniform across the core. So the "imported large eddies oriented by the local shear" mechanism does not
+  appear with these equations and constants.
+- **Channel C_f.** The miss may partly come from my wall-function implementation; it is the same in both flows.
+  But the rise condition kills both variants on its own, whatever the wall treatment.
+
+Caveats:
+- The equations are as reproduced in the prior-art report, not read by me from the source.
+- One published model only.
+- Wall functions at y⁺ = 50, not wall-integrated.
+- Screen-grade.
+
+**I19 is dropped**, by the declared rule. The fact to carry (screen-grade): a published two-band model (Kim & Chen
+1987), and its k_P-only ν_t variant, keep the Couette core at τ/k equilibrium within 0.003, so the split spectrum
+alone does not produce the core rise.
