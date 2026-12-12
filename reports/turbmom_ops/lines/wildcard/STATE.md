@@ -878,7 +878,7 @@ asking the scout for new charters, seeded with the three carried facts:
 
 ### 2026-12-12, audition 9 = I17 (assigned by the coordinator): transported stress with elliptic relaxation
 
-Charter: `reports/turbmom_ops/ideas/scout_2026-12-12c.md`, Charter A (main ab8cac0). The order is as follows.
+Charter: `reports/turbmom_ops/ideas/scout_2026-12-12c.md`, Charter A (main e755ec7). The order is as follows.
 - Step 0: the prior-art read (an EB-RSM or Durbin-RSM result on the hump or hill). It was requested from the
   prior-art agent and is pending.
 - Step 1: then the scout's kill test, run exactly as declared. The script is `sketches/a9_i17_ellrelax.py`,
