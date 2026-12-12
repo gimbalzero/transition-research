@@ -412,3 +412,20 @@ march artefacts and are not used for the decision (r >= 0.6 decides it).
 Of general use (fact about a committed reference model, screen-grade): k-omega 2006's mixing-layer misses at
 r = 0.6 and 0.9 (0.044 against 0.06-0.11) are not a free-stream artefact (insensitive across k_inf 1e-8..1e-4 U^2
 and nu_t,inf 1e-3..1e2 nu); its r = 0 value is free-stream sensitive.
+
+### 2026-12-12, choosing audition 6: paper screens (no audition spent)
+
+1. **No a-priori omega test:** the committed temporal mixing-layer and wake DNS directories hold normal stresses but
+   no epsilon budgets; the planned diagnosis of k-omega's r >= 0.6 failure cannot be done on committed data.
+2. **"Intensity times half-width", nu_t = c sqrt(k_R) y_half, dies on paper.** With the measured k_R/tau_R (R58 log:
+   plane jet 3.61, round jet 4.16, plane wake 3.32, mixing layer 3.50) and tau_R = gamma S U_s^2 (gamma = peak g/S:
+   plane 0.218, round 0.201, wake 0.515), uniform shapes give S = K^2 c^2 rho gamma, so the predicted ratios use no
+   measured S: wake/plane 0.432, round/plane 1.207 (bands 0.55-1.05, 0.82-1.0). Reason: k/tau_R is nearly
+   universal, so sqrt(k_R) is sqrt(tau_R) in disguise (Result 56/58's scale).
+3. **What is left (constraint map, screen-grade synthesis).** A positive free-shear mechanism must supply a transport
+   length L_nu/width larger in wakes than jets (R71/R72: plane wake 0.189, plane jet 0.116, round jet 0.121, mixing
+   layer 0.130, round wake 0.25-0.42) that is not proportional to S (homogeneity lemma), not a geometry factor
+   (round/plane remark), not the axis age, not sqrt(k) (tracks tau), not the integral scale (R72), and not a local
+   similarity closure (D45, D48, D51). The remaining candidates are initial-condition content (coherent structures;
+   R55: plane-wake S 0.060-0.105 at the same mean profile) and the spatial/temporal distinction, which other lines
+   hold (sheartime I11; nonlocal D46/D50).
