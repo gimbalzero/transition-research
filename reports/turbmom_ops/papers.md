@@ -74,6 +74,7 @@ Columns:
 | Barros2018 | Barros, J. M., Schultz, M. P. & Flack, K. A. (2018). Measurements of skin-friction of systematically generated surface roughness. Int. J. Heat Fluid Flow | 10.1016/j.ijheatfluidflow.2018.04.015 | data/rough_wall_transitional (fig. 3 digitised, table 1); R49 | ? |
 | Batchelor1962 | Batchelor & Gill (1962), stability of the far jet. details? | doi? | R69 | ? |
 | Bell1990 | Bell, J. H. & Mehta, R. D. (1990). AIAA J. 28, 2034–2042 (two-stream mixing layer, U2/U1 = 0.6; AGARD SHL01). details? | doi? | data/free_shear_agard; R24, R51, R58, R66, R68, R83; validation/turbmom_jet_profiles.py, turbmom_unify_invariant.py; D41 | ? |
+| Besnard1996 | Besnard, D. C., Harlow, F. H., Rauenzahn, R. M. & Zemach, C. (1996). Spectral transport model for turbulence. Theor. Comput. Fluid Dyn. 8, 1-35 | 10.1007/BF00312400 | prior_art (I19); not read | wanted |
 | Bevilaqua1978 | Bevilaqua, P. M. & Lykoudis, P. S. (1978), axisymmetric wake. details? | 10.1017/S002211207800275X | R78 (abstract only); older round-wake data (data/round_wake_johansson2003 README) | ? |
 | Biferale2012 | Biferale, L., Musacchio, S. & Toschi, F. (2012). Inverse energy cascade in three-dimensional isotropic turbulence. Phys. Rev. Lett. 108, 164501 | https://arxiv.org/abs/1111.1412 | prior_art (phase import, claim A); abstract only | open copy located |
 | Birch1973 | Birch, S. F. & Eggers, J. M. (1973). A critical review of the experimental data for developed free turbulent shear layers. NASA SP-321 (NTRS 19730019424) | https://ntrs.nasa.gov/citations/19730019424 | R78 | ? |
@@ -105,12 +106,15 @@ Columns:
 | Cebeci1978 | Cebeci & Chang (1978), roughness shift Δy+. details? | doi? | R39 (reference model); validation/turbmom_rough_wall.py | ? |
 | Cess1958 | Cess (1958), channel eddy viscosity. details? | doi? | src/turbmom/closures.py (baseline closure) | ? |
 | Chan2015 | Chan, L., MacDonald, M., Chung, D., Hutchins, N. & Ooi, A. (2015). A systematic investigation of roughness height and wavelength in turbulent pipe flow in the transitionally rough regime. J. Fluid Mech. 771, 743–777 | 10.1017/jfm.2015.172 | wanted (data/rough_wall, data/rough_wall_transitional); k_s value quoted via MacDonald 2016; R49 | Drive (owner upload 2026-12-11; Minerva Access accepted version) |
+| Chaouat2005 | Chaouat, B. & Schiestel, R. (2005). A new partially integrated transport model for subgrid-scale stresses and dissipation rate for turbulent developing flows. Phys. Fluids 17, 065106 | doi? | prior_art (I19); not read | wanted |
 | Chauhan2009 | Chauhan, Monkewitz & Nagib (2009). details? | doi? | R95; RESTART (BL friction sources) | ? |
+| Chen1985 | Chen, C. P. (1985). Multiple-scale turbulence closure modeling of confined recirculating flows. NASA CR-178536 | https://ntrs.nasa.gov/citations/19860003084 | prior_art (I19): step 6.7H | open NTRS (upload) |
 | Cheng2023 | Cheng, W., Pullin, D. I., Samtaney, R. & Luo, X. (2023). Numerical simulation of turbulent, plane parallel Couette-Poiseuille flow. J. Fluid Mech. 955, A4 | 10.1017/jfm.2022.1023 | data/couette_poiseuille_cheng2023; R43, R89, R92, R93; D37 | ? |
 | ChoiLvovNazarenko2005 | Choi, Y., Lvov, Y. V. & Nazarenko, S. Joint statistics of amplitudes and phases in wave turbulence (venue not confirmed) | https://arxiv.org/abs/math-ph/0412046 | prior_art (phase import, claim B); abstract only | open copy located |
 | Cichowlas2005 | Cichowlas, C., Bonaïti, P., Debbasch, F. & Brachet, M. (2005). Effective dissipation and turbulence in spectrally truncated Euler flows. Phys. Rev. Lett. 95, 264502 | https://arxiv.org/abs/nlin/0410064 | prior_art (phase import, claim A); abstract only | open copy located |
 | Cimarelli2021 | Cimarelli, A., Mollicone, J.-P., van Reeuwijk, M. & De Angelis, E. (2021). Spatially evolving cascades in temporal planar jets. J. Fluid Mech. 910, A19 | 10.1017/jfm.2020.1002 | data/plane_jet_temporal; R79, R83, R85 | ? |
 | Cimbala1988 | Cimbala, J. M., Nagib, H. M. & Roshko, A. (1988). J. Fluid Mech. 190. details? | doi? | wanted (R78) | ? |
+| Clark1995 | Clark, T. T. & Zemach, C. (1995). A spectral model applied to homogeneous turbulence. Phys. Fluids 7(7), 1674-1694 | doi? | prior_art (I19); not read | wanted |
 | Clauser1954 | Clauser, F. H. (1954). Turbulent boundary layers in adverse pressure gradients. J. Aero. Sci. 21, 91–108 | doi? | wanted (R86) | ? |
 | Clauser1956 | Clauser (1956). details? | doi? | derivations; D41 (named only, not read) | ? |
 | Colebrook1939 | Colebrook (1939), rough-pipe friction law. details? | doi? | R39 (reference); validation/turbmom_rough_wall.py | ? |
@@ -128,6 +132,7 @@ Columns:
 | Deo2005 | Deo, R. C. (2005). PhD thesis, University of Adelaide (plane jet). details? | doi? | wanted (data/free_shear_r85 README; R85) | ? |
 | Dong2017 | Dong, S., Lozano-Durán, A., Sekimoto, A. & Jiménez, J. (2017). Coherent structures in statistically stationary homogeneous shear turbulence. J. Fluid Mech. 816, 167-208 | 10.1017/jfm.2017.78 | prior_art (wildcard); abstract only | ? |
 | DTIC-ADA099637 | DTIC report ADA099637, equilibrium-layer report with an "Equilibrium Layer Data" appendix. details? | doi? | wanted (R86) | ? |
+| Duncan1993 | Duncan, B. S., Liou, W. W. & Shih, T. H. (1993). A multiple-scale turbulence model for incompressible flow. NASA TM-106113 | https://ntrs.nasa.gov/citations/19940008912 | prior_art (I19): Table 2 jet spreading | open NTRS (upload) |
 | Durbin1991 | Durbin, P. A. (1991). Theor. Comput. Fluid Dyn. 3, 1 (elliptic relaxation, ν_t = C_μ v² T). details? | doi? | D27, D28; RESTART; not obtained | ? |
 | ElKhoury2013 | El Khoury, G. K., Schlatter, P., Noorani, A., Fischer, P. F., Brethouwer, G. & Johansson, A. V. (2013). Direct numerical simulation of turbulent pipe flow at moderately high Reynolds numbers. Flow Turbul. Combust. 91, 475–495 | 10.1007/s10494-013-9482-8 | data/wall_budget_dns/pipe_el_khoury; D32; codex_queue | ? |
 | Eriksson1998 | Eriksson, J. G., Karlsson, R. I. & Persson, J. (1998). Exp. Fluids 25, 50–60 (plane wall jet, LDV). Data: ERCOFTAC Classic Collection case 055. details? | http://cfd.mace.manchester.ac.uk/ercoftac/doku.php?id=cases:case055 | D44; data/wall_jet_ercoftac; data/wall_jet_gupta2020 (EKP1 rows); R33, R51, R76, R80; validation/turbmom_wall_jet.py | ? |
@@ -136,6 +141,7 @@ Columns:
 | Ewing1995a | Ewing, D. W., George, W. K., Moser, R. D. & Rogers, M. M. (1995). A similarity hypothesis for the two-point correlation tensor in a temporally evolving plane wake. CTR Annual Research Briefs 1995, 163– | doi? | R72, R78 | ? |
 | Ewing1995b | Ewing, D. (1995). PhD thesis, SUNY Buffalo. details? | doi? | wanted (R72) | ? |
 | Ewing2007 | Ewing, George, Rogers & Moser (2007). J. Fluid Mech. 577 (two-point similarity of the MRE wakes). details? | doi? | wanted (R72) | ? |
+| Fabris1981 | Fabris, G., Harsha, P. T. & Edelman, R. B. (1981). Multiple-scale turbulence modeling of boundary layer flows for scramjet applications. NASA CR-3433 | https://ntrs.nasa.gov/citations/19810014878 | prior_art (I19): HLS equations and constants; round jet | open NTRS (upload) |
 | Fekete1970 | Fekete (1970), co-flowing jet. details? | doi? | named in D19 literature check; not obtained | ? |
 | Fiorini2017 | Fiorini, T. (2017). PhD thesis, University of Bologna (CICLoPE pipe). details? | doi? | wanted (R77) | ? |
 | Flack2010 | Flack, K. A. & Schultz, M. P. (2010). Review of hydraulic roughness scales in the fully rough regime. J. Fluids Eng. 132, 041203 | 10.1115/1.4001492 | wanted (data/rough_wall, data/rough_wall_transitional) | Drive (owner upload 2026-12-11) |
@@ -155,10 +161,12 @@ Columns:
 | Granville1989 | Granville (1989), pressure-gradient damping. details? | doi? | wanted (R81) | ? |
 | Grant1958 | Grant, H. L. (1958). J. Fluid Mech. 4 (cylinder-wake correlations). details? | doi? | wanted (R72, R78) | ? |
 | Gubinelli2005 | Gubinelli, M. Rooted trees for 3d Navier-Stokes equation (venue not confirmed) | https://arxiv.org/abs/math-ph/0511041 | prior_art (phase import, claim A); abstract only | open copy located |
+| Gul2024 | Gul, M. Z., Yangaz, M. U. & Sen, S. (2024). A two-time-scale turbulence model and its application in free shear flows. Appl. Sci. 14(3), 1133 | 10.3390/app14031133 | prior_art (I19): k-ε-τ round/plane claim | open access |
 | Gupta2020 | Gupta, A., Choudhary, H., Singh, A. K., Prabhakaran, T. & Dixit, S. A. (2020). Scaling mean velocity in two-dimensional turbulent wall jets. J. Fluid Mech. 891, A11 | 10.1017/jfm.2020.132 ; arXiv:1905.00248 | data/wall_jet_gupta2020 (Table 1); R76 | ? |
 | Gutmark1976 | Gutmark, E. & Wygnanski, I. (1976). J. Fluid Mech. 73, 465–495 (plane jet; AGARD SHL31). details? | doi? | D44; data/free_shear_agard; overlay in data/plane_jet_temporal; R24, R47, R51, R58, R64, R66, R72, R75, R78, R79; D30; wanted for intermittency; D41 | ? |
 | Hanjalic1972 | Hanjalić, K. & Launder, B. E. (1972). J. Fluid Mech. 51, 301 (asymmetric channel). details? | doi? | derivations (cited from memory) | ? |
-| Hanjalic1980 | Hanjalić & Launder (1980), dissipation-equation modification. details? | doi? | D18 literature check | ? |
+| Hanjalic1980 | Hanjalić, K. & Launder, B. E. (1980). Sensitizing the dissipation equation to irrotational strains. J. Fluids Eng. 102, 34–40 | 10.1115/1.3240621 | D18 literature check; prior_art (I19) | ? |
+| Hanjalic1980HLS | Hanjalić, K., Launder, B. E. & Schiestel, R. (1980). Multiple-time-scale concepts in turbulent transport modelling. In Turbulent Shear Flows 2 (Bradbury et al., eds.), Springer, 36-49 | doi? | prior_art (I19); not read | wanted |
 | Hasan2023 | Hasan, Larsson, Pirozzoli & Pecnik (2023), compressible damping A+ → A+ + 19.3 M_τ. details? | doi? | R42; validation/turbmom_compressible_lowre.py | ? |
 | Hayakawa1989 | Hayakawa, M. & Hussain, F. (1989). J. Fluid Mech. 206, 375–404. details? | doi? | R78 (abstract only) | ? |
 | Head1958 | Head, M. R. (1958). Entrainment in the turbulent boundary layer. ARC R&M 3152. | doi? | D40 §1 (v_E = d[U_e(δ − δ*)]/dx is Head's entrainment rate; named only, not re-read) | ? |
@@ -188,11 +196,16 @@ Columns:
 | Karlsson1993 | Karlsson et al. (1993), wall jet y_max/z_T = 0.17. details? | doi? | data/wall_jet_gupta2020 README (assumed ratio) | ? |
 | Kays1975 | Kays & Moffat (1975), pressure-gradient lag length (4000 viscous lengths). details? | doi? | R81; src/turbmom/sigma.py (lag option) | ? |
 | Kays1980 | Kays & Crawford (1980), pressure-gradient van Driest modification (B = 7.1 × 4.25; adverse 7.1 × 2.9). details? | doi? | R73, R81; src/turbmom/principle.py, sigma.py | ? |
+| Kim1990 | Kim, S.-W. (1990). Numerical investigation of separated transonic turbulent flows with a multiple-time-scale turbulence model. NASA TM-102499 | https://ntrs.nasa.gov/citations/19900012646 | prior_art (I19); abstract only | open NTRS |
+| Kim1991 | Kim, S.-W. (1991). Calculation of divergent channel flows with a multiple-time-scale turbulence model. AIAA J. 29, 547 | 10.2514/3.10618 | prior_art (I19); not read | wanted |
 | Kim1992 | Kim, S. K., Chung, M. K. & Cho, J. R. (1992). Analysis of the effect of initial conditions on the initial development of a turbulent jet. NASA report, NTRS 19930018245 | https://ntrs.nasa.gov/citations/19930018245 | prior_art (wildcard audition 4); abstract only | ? |
+| KimChen1987 | Kim, S.-W. & Chen, C.-P. (1987). A multiple-time-scale turbulence model based on variable partitioning of turbulent kinetic energy spectrum. NASA CR-179222 | https://ntrs.nasa.gov/citations/19880003372 | prior_art (I19): constants; step 6.3H | open NTRS (upload) |
+| KimChen1989 | Kim, S.-W. & Chen, C.-P. (1989). A multiple-time-scale turbulence model based on variable partitioning of the turbulent kinetic energy spectrum. Numer. Heat Transfer B 16(2), 193-211 | 10.1080/10407798908944935 | prior_art (I19); not read | wanted |
 | Kitsios2017a | Kitsios, V. et al. (2017). Direct numerical simulation of a self-similar adverse pressure gradient turbulent boundary layer at the verge of separation. J. Fluid Mech. 829, 392–419 | doi? | data/apg_kitsios2017; R80, R82, R84, R86; D35; D41 | ? |
 | Kitsios2017b | Kitsios, V., Sekimoto, A., Atkinson, C., Sillero, J. A., Borrell, G., Gungor, A. G., Jiménez, J. & Soria, J. Statistics and TKE budgets of β = 0, 1, 39 turbulent boundary layer DNS. Monash University figshare dataset (article 8790785), CC BY 4.0. Dataset year not stated in repo | 10.26180/5d1f2b59e66ea | data/apg_kitsios2017 (profiles and dissipation budgets); R80, R82, R84, R86; D35; D41 | ? |
 | Klebanoff1955 | Klebanoff, P. S. (1955). Characteristics of Turbulence in a Boundary Layer with Zero Pressure Gradient. NACA Report 1247 | https://ntrs.nasa.gov/citations/19930092249 | data/zpg_klebanoff1955 (intermittency fit); R84; codex_queue; D41 | ? |
 | Klein2003 | Klein, M., Sadiki, A. & Janicka, J. (2003), plane jet. details? | doi? | wanted (data/free_shear_r85 README; R85) | ? |
+| Klein2012 | Klein, T. S. (2012). The development and application of two-time-scale turbulence models for non-equilibrium flows. PhD thesis, Univ. of Manchester (author unverified) | https://core.ac.uk/download/40017564.pdf | prior_art (I19); abstract only | open copy located |
 | Klewicki2009 | Klewicki, J., Fife, P. & Wei, T. (2009). On the logarithmic mean profile. J. Fluid Mech. 638, 73 | 10.1017/S002211200999084X | prior_art (exact constraints); abstract | wanted |
 | Klewicki2014 | Klewicki, J., Philip, J., Marusic, I., Chauhan, K. & Morrill-Winter, C. (2014). Self-similarity in the inertial region of wall turbulence. Phys. Rev. E 90, 063015 | 10.1103/PhysRevE.90.063015 ; hdl.handle.net/11343/214555 | prior_art (exact constraints); abstract page read | ? |
 | Kraichnan1957 | Kraichnan, R. H. (1957). Relation of fourth-order to second-order moments in stationary isotropic turbulence. Phys. Rev. 107, 1485-1490 | doi? | prior_art (phase import, claim B); not read | wanted |
@@ -287,6 +300,7 @@ Columns:
 | Rodi1991 | Rodi, W. (1991). Experience with two-layer models combining the k-ε model with a one-equation model near the wall. AIAA Paper 91-0216 | doi? | prior_art (I16); not read | wanted |
 | Rodier2017 | Rodier, Q., Masson, V., Couvreux, F. & Paci, A. (2017). Evaluation of a buoyancy and shear based mixing length for a turbulence scheme. Front. Earth Sci. 5:65 | 10.3389/feart.2017.00065; https://www.frontiersin.org/articles/10.3389/feart.2017.00065/full | scout I13; prior_art (I13) | in Drive (2026-12-12) |
 | Sandham1990 | Sandham, N. D. & Reynolds, W. C. (1990). Compressible mixing layer: linear theory and direct simulation. AIAA J. 28, 618–624 (snippet only) | https://eprints.soton.ac.uk/168677 | prior_art (stability attempt 2, KH width) | ? |
+| Schiestel1987 | Schiestel, R. (1987). Multiple-time-scale modeling of turbulent flows in one-point closures. Phys. Fluids 30(3), 722-731 | 10.1063/1.866322 | prior_art (I19); not read | wanted |
 | Scoccimarro1998 | Scoccimarro, R. et al. (1998). Nonlinear evolution of the bispectrum of cosmological perturbations. Astrophys. J. 496, 586-604 | https://arxiv.org/abs/astro-ph/9704075 | prior_art (phase import, claim A); abstract only | open copy located |
 | Seis2015 | Seis, C. (2015). Scaling bounds on dissipation in turbulent flows. J. Fluid Mech. 777, 591–603 | 10.1017/jfm.2015.384 ; arXiv:1501.00831 | prior_art (exact constraints); abstract | ? |
 | Sinai2005 | Sinai, Ya. G. (2005). Power series for solutions of the 3D-Navier-Stokes system on R^3. J. Stat. Phys. 121, 779-803 | doi? | prior_art (phase import, claim A); not read | wanted |
@@ -296,8 +310,10 @@ Columns:
 | ThieleJakirlic2007 | Thiele, F. & Jakirlić, S. (2007). Report on the 12th ERCOFTAC/IAHR/COST workshop on refined turbulence modelling (NASA hump, EB-SMC result). ERCOFTAC Bulletin 75 | https://www.ercoftac.org/downloads/sig15/report_12th_sig15_workshop_berlin_ercoftac_bulletin_no75_2007.pdf | prior_art (I17 step 0: EB-SMC hump bubble ≈0.63c, figure reading); read pp. 1-5 | open |
 | Troutt1984 | Troutt, T. R., Scheelke, B. & Norman, T. R. (1984). Organized structures in a reattaching separated flow field. J. Fluid Mech. 143, 413–427 (abstract only) | doi? | prior_art (stability attempt 2, KH width) | wanted |
 | Waleffe1992 | Waleffe, F. (1992). The nature of triad interactions in homogeneous turbulence. Phys. Fluids A 4, 350-363 | https://doi.org/10.1063/1.858309 | prior_art (phase import, claim A); abstract only | wanted |
+| Walters2008 | Walters, D. K. & Cokljat, D. (2008). A three-equation eddy-viscosity model for RANS simulations of transitional flow. J. Fluids Eng. 130(12), 121401 | 10.1115/1.2979230 | prior_art (I19); not read | wanted |
 | WegtMadutaJakirlic2022 | Wegt, S., Maduta, R. & Jakirlić, S. (2022). EB-RSM hybrid study, ECCOMAS 2022 abstract | https://congress.cimne.com/eccomas2022/admin/files/fileabstract/a2029.pdf | prior_art (I17); abstract | open |
 | Weir1981 | Weir, A. D., Wood, D. H. & Bradshaw, P. (1981). Interacting turbulent shear layers in a plane jet. J. Fluid Mech. 107, 237-260 | 10.1017/S0022112081001766 | prior_art (wildcard); abstract only | wanted |
+| Wilcox1988MS | Wilcox, D. C. (1988). Multiscale model for turbulent flows. AIAA J. 26(11), 1311-1320 | 10.2514/3.10042 | prior_art (I19); not read | wanted |
 | Woodruff2014hill | NASA report NTRS 20140003898 (periodic hill: LES x_r 4.68-4.72; RANS 6-8) | https://ntrs.nasa.gov/citations/20140003898 | prior_art (I17; scout 2026-12-12c) | open (NTRS) |
 | Wyld1961 | Wyld, H. W. (1961). Formulation of the theory of turbulence in an incompressible fluid. Ann. Phys. 14, 143-165 | https://doi.org/10.1016/0003-4916(61)90056-2 | prior_art (phase import, claim A); not read | wanted |
 | Zare2017 | Zare, A., Jovanović, M. R. & Georgiou, T. T. (2017). Colour of turbulence. J. Fluid Mech. 812, 636-680 | arXiv:1602.05105 | prior_art (I10); read §§1-6 | ? |
