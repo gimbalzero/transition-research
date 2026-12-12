@@ -2432,3 +2432,46 @@ The coordinator's "35" counts the 29 Xiao hills plus six of the others; I use al
 **If H6 dies, that will be said plainly.** The on/off variable is then still open.
 
 Script: `sketches/a24_h6_wallblock.py`, to be committed before its single run, after the coordinator's go.
+
+**H6 preconditions and disclosed adaptations.** These were recorded after the coordinator's GO (18:07Z) and before
+the scoring script's single run. The loaders are in `sketches/a24_common.py`. The preconditions come from
+`sketches/a24_precondition.py`, with its `.log`. No g_sep/g_wall value had been computed when they were recorded.
+
+**Exclusions by the frozen rule, decided from file headers:**
+- Weygandt & Mehta 1989: the committed files are peak-value tables, not profiles.
+- Delville SHL04: no U column.
+- Oster SHL03: U and u'v' are separate AGARD-digitised curves at different y.
+- Stanley 2002: no U.
+- Er 2023: no profiles.
+
+**Remaining flows:**
+- **Tier A plane:** RM94 SHL05 cases 1-3 (13, 9 and 13 profiles; the primary set is the later half, 7, 5 and 7) and
+  Mehta C01-C05 (8 stations each).
+- **Round jet:** HCG.
+- **Tier B:** vRH14 (panels b and c on their common y grid) and Cimarelli 2021 fig. 4.
+  - For Cimarelli the shear stress is the cross-stream flux column `phi13`.
+  - Its ν = 1 (Kolmogorov units).
+
+**ν:**
+- SHL05: 1/800 (Re on the initial θ and ΔU).
+- Data without their own Reynolds number in their units: 1e-9, which stands for "viscous stress negligible".
+
+**Conventions:** uv is sign-fixed so that −uv > 0 at the |uv| peak (production positive), and y is mirrored so that U
+increases with y. Both are needed because SHL05 labels its column "(negative) Reynolds stress".
+
+**−y forks:** the HCG, vRH and Cimarelli files hold only one side, so the −y fork does not exist for them.
+
+**Data rule:** every primary station of every remaining flow has ≥ 8 raw points within ±δ_ω (minimum 9; Mehta C05
+at x = 144 cm).
+
+**Part 2 wall check:**
+- It passes everywhere the reader gives a wall, except the **curved step**, where |y[0] − wall| reaches
+  **0.05 δ_ω**, so it fails the 0.01 check. The primary uses y[0], as frozen. The fork uses the reader's wall.
+- For information: the Xiao columns have |U[0]|/U_max up to 0.10 at y[0] = y_wall, from the immersed-boundary first
+  cell. This does not change d_wall.
+- The upper wall is detected (U_top ≈ 0) for the Krank and Xiao hills only.
+
+**Count:** 37 cases and 678 stations. The coordinator's "35" could not be reconstructed, so the leave-one-case-out
+range of ρ is reported instead of a second pool.
+
+**Script:** `sketches/a24_h6_wallblock.py`, committed before its single run.
