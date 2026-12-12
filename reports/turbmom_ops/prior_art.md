@@ -157,3 +157,26 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
   length (SAS); Heisel et al. 2020 uniform momentum zones (ΔU_m ≈ 1.7 u_τ over H_m ≈ 0.75 z in the log region).
 - Not found (moderate search): an implicit span ΔU = c√k with k transported; a wall-distance-free combination; any
   test on a wall flow, Couette, separation or free shear.
+
+### Stability attempt 2: mixing length from the width of the local Kelvin-Helmholtz eigenfunction (2026-12-12) — [full report](prior_art_reports/kh_eigenfunction_length_stability2.md)
+- No closure found that takes its mixing length from a local stability eigenfunction width (moderate search).
+  Relatives: coherent-structure wave models (Liu; Liou & Morris), where the eigenfunction shapes the coherent
+  stresses and the background turbulence is closed separately; Sandham & Reynolds 1990 scale mixing-layer growth
+  trends with the linear amplification rate.
+- For a tanh profile the eigenfunction width is a fixed multiple of δ_ω, so in a free mixing layer l_m = c w_KH is
+  the same statement as l_m ∝ δ_ω; the two can differ only where the profile is not tanh (wall, bubble,
+  reattachment).
+- Known limits: reverse flow above about 15-20% of U∞ makes the profile absolutely unstable and local convective
+  theory stops applying; near reattachment the structures are inherited (Troutt et al. 1984); global amplitude is
+  poorly predicted even when local shapes match (Gaster, Kit & Wygnanski 1985).
+
+### Backlog I14: exact constraints on momentum transport from the nonlinear term (2026-12-12) — [full report](prior_art_reports/exact_nonlinear_constraints.md)
+- Upper-bound theory (Busse 1970; Doering & Constantin 1992-1995; Kerswell 1998; Plasting & Kerswell 2003, Couette
+  c_ε ≤ 0.008553): the bounds tend to a constant while measured friction keeps falling; against the committed
+  Pirozzoli Couette data the bound is 11-16 times too high (prior-art agent's arithmetic). Extra integral constraints
+  barely tighten it (Kerswell & Soward 1996).
+- Exact identities (FIK 2002, Renard & Deck 2016, Ricco & Skote 2022) decompose C_f but need the stress profile.
+  Klewicki's κ = 0.382 needs an added self-similarity hypothesis. Extremum closures: Malkus refuted; Camassa-Holm
+  closures fit α.
+- No rigorous bound found for jets, wakes or mixing layers. Untried: free-shear bounds; a bound with an added
+  momentum or stress-transport constraint within a factor of 2 of data.

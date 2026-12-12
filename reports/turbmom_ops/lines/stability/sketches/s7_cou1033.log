@@ -1,0 +1,27 @@
+couette1033 Re_tau 1033 N 200 (alpha = 0, molecular viscosity only)
+  T+      20.0  beta h   94.38  y_c/h 0.015  lambda_z/y_c   4.47
+  T+      28.9  beta h   76.70  y_c/h 0.015  lambda_z/y_c   5.50
+  T+      41.8  beta h   76.70  y_c/h 0.018  lambda_z/y_c   4.62
+  T+      60.4  beta h   62.34  y_c/h 0.018  lambda_z/y_c   5.69
+  T+      87.3  beta h   50.66  y_c/h 0.021  lambda_z/y_c   5.97
+  T+     126.2  beta h   50.66  y_c/h 0.021  lambda_z/y_c   5.97
+  T+     182.4  beta h   41.17  y_c/h 0.024  lambda_z/y_c   6.34
+  T+     263.7  beta h   33.46  y_c/h 0.031  lambda_z/y_c   5.98
+  T+     381.1  beta h   27.19  y_c/h 0.035  lambda_z/y_c   6.52
+  T+     550.8  beta h   22.10  y_c/h 0.049  lambda_z/y_c   5.81
+  T+     796.2  beta h   17.96  y_c/h 0.065  lambda_z/y_c   5.42
+  T+    1150.9  beta h   14.59  y_c/h 0.082  lambda_z/y_c   5.23
+  T+    1663.5  beta h   11.86  y_c/h 0.109  lambda_z/y_c   4.86
+  T+    2404.5  beta h    9.64  y_c/h 0.131  lambda_z/y_c   4.96
+  T+    3475.6  beta h    7.83  y_c/h 0.156  lambda_z/y_c   5.15
+  T+    5023.8  beta h    6.37  y_c/h 0.191  lambda_z/y_c   5.17
+  T+    7261.6  beta h    6.37  y_c/h 0.210  lambda_z/y_c   4.70
+  T+   10496.1  beta h    5.17  y_c/h 0.250  lambda_z/y_c   4.86
+  T+   15171.6  beta h    4.20  y_c/h 0.293  lambda_z/y_c   5.10
+  T+   21929.6  beta h    3.42  y_c/h 0.339  lambda_z/y_c   5.43
+  T+   31697.9  beta h    2.78  y_c/h 0.400  lambda_z/y_c   5.66
+  T+   45817.4  beta h    2.26  y_c/h 0.464  lambda_z/y_c   6.00
+  T+   66226.2  beta h    2.26  y_c/h 0.532  lambda_z/y_c   5.23
+  T+   95726.0  beta h    1.83  y_c/h 0.647  lambda_z/y_c   5.30
+  T+  138366.2  beta h    1.83  y_c/h 0.859  lambda_z/y_c   3.99
+  T+  200000.0  beta h    1.49  y_c/h 0.984  lambda_z/y_c   4.28

@@ -1,0 +1,86 @@
+plane jet
+  S = 0.0200  R =  176.28  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [6.03300000e+01 1.61692000e+03 1.12486097e+06 5.44485269e+11
+ 1.27573445e+23]
+  S = 0.0260  R =  135.70  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [2.37800000e+01 2.94440000e+02 4.03585200e+04 7.63656630e+08
+ 2.73429916e+17]
+  S = 0.0338  R =  104.46  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.11800000e+01 7.74200000e+01 3.02895000e+03 4.69881546e+06
+ 1.13041143e+13]
+  S = 0.0438  R =   80.41  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [6.14000000e+00 2.68300000e+01 4.02060000e+02 9.04342700e+04
+ 4.57191459e+09]
+  S = 0.0570  R =   61.90  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [3.95000000e+00 1.15100000e+01 8.34900000e+01 4.20789000e+03
+ 1.07738345e+07]
+  S = 0.0740  R =   47.65  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [2.840000e+00 6.150000e+00 2.459000e+01 3.890600e+02 9.975911e+04]
+  S = 0.0961  R =   36.68  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [2.1500e+00 3.9100e+00 1.0360e+01 6.9800e+01 2.9901e+03]
+  S = 0.1249  R =   28.24  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [  1.73   2.74   5.69  22.46 327.84]
+  S = 0.1622  R =   21.74  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [ 1.48  2.1   3.6   9.34 60.49]
+  S = 0.2107  R =   16.73  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [ 1.33  1.71  2.58  4.74 16.76]
+  S = 0.2737  R =   12.88  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.22 1.45 1.96 2.94 6.37]
+  S = 0.3556  R =    9.92  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.14 1.28 1.57 2.11 3.1 ]
+  S = 0.4619  R =    7.63  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.09 1.17 1.33 1.6  2.08]
+  S = 0.6000  R =    5.88  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.06 1.1  1.17 1.33 1.62]
+round jet
+  S = 0.0200  R =  257.44  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [2.7280000e+01 1.0968000e+02 4.8768000e+02 5.3018500e+03 6.3567916e+05]
+  S = 0.0260  R =  198.17  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.396000e+01 5.015000e+01 1.916500e+02 1.219700e+03 5.088764e+04]
+  S = 0.0338  R =  152.55  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [   7.79   23.75   79.39  329.08 5424.55]
+  S = 0.0438  R =  117.44  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [  4.74  12.03  34.92 109.01 772.19]
+  S = 0.0570  R =   90.40  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [  3.18   6.71  16.63  43.   148.57]
+  S = 0.0740  R =   69.59  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [ 2.31  4.15  8.65 18.9  42.04]
+  S = 0.0961  R =   53.57  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [ 1.8   2.81  4.94  9.17 17.58]
+  S = 0.1249  R =   41.24  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.48 2.05 3.18 5.14 8.3 ]
+  S = 0.1622  R =   31.74  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.29 1.61 2.21 3.14 4.38]
+  S = 0.2107  R =   24.44  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.17 1.34 1.67 2.16 2.69]
+  S = 0.2737  R =   18.81  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.09 1.18 1.35 1.6  1.86]
+  S = 0.3556  R =   14.48  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.05 1.09 1.17 1.28 1.39]
+  S = 0.4619  R =   11.15  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.02 1.04 1.07 1.11 1.16]
+  S = 0.6000  R =    8.58  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.01 1.02 1.02 1.03 1.04]
+plane wake
+  S = 0.0200  R =   69.31  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [3.56100000e+01 6.25620000e+02 2.20478990e+05 2.74040480e+10
+ 4.23352729e+20]
+  S = 0.0260  R =   53.36  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.49600000e+01 1.32430000e+02 1.03511400e+04 6.32576680e+07
+ 2.36245486e+15]
+  S = 0.0338  R =   41.07  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [7.96000000e+00 3.96500000e+01 9.77020000e+02 5.90037800e+05
+ 2.15269647e+11]
+  S = 0.0438  R =   31.62  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [4.74000000e+00 1.54900000e+01 1.58530000e+02 1.62481700e+04
+ 1.70826302e+08]
+  S = 0.0570  R =   24.34  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [3.2000000e+00 7.4200000e+00 3.9170000e+01 1.0382300e+03 7.2861193e+05]
+  S = 0.0740  R =   18.74  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [2.370000e+00 4.190000e+00 1.341000e+01 1.278600e+02 1.151309e+04]
+  S = 0.0961  R =   14.42  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [  1.86   2.9    5.91  26.26 505.  ]
+  S = 0.1249  R =   11.10  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [ 1.54  2.13  3.17  8.02 49.11]
+  S = 0.1622  R =    8.55  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.33 1.65 2.18 3.33 8.87]
+  S = 0.2107  R =    6.58  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.19 1.36 1.65 2.27 3.43]
+  S = 0.2737  R =    5.06  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.1  1.2  1.39 1.7  2.2 ]
+  S = 0.3556  R =    3.90  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.06 1.12 1.22 1.38 1.57]
+  S = 0.4619  R =    3.00  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.04 1.07 1.13 1.19 1.24]
+  S = 0.6000  R =    2.31  G(T=c/S) for c = [0.25 0.5  1.   2.   4.  ]: [1.02 1.04 1.06 1.08 1.05]
+
+S solving G(c/S; k/S) = G*, and whether all three flows are in band
+c = 0.25 G* =    2.0  plane jet: 0.105  round jet: 0.086  plane wake: 0.089  round/plane 0.82  wake/jet 0.85  ALL IN BAND
+c = 0.25 G* =    3.0  plane jet: 0.071  round jet: 0.060  plane wake: 0.060  round/plane 0.84  wake/jet 0.85  
+c = 0.25 G* =    5.0  plane jet: 0.050  round jet: 0.043  plane wake: 0.043  round/plane 0.86  wake/jet 0.86  
+c = 0.25 G* =   10.0  plane jet: 0.035  round jet: 0.030  plane wake: 0.031  round/plane 0.85  wake/jet 0.87  
+c = 0.25 G* =   30.0  plane jet: 0.024  round jet: -  plane wake: 0.021  round/plane nan  wake/jet 0.87  
+c = 0.25 G* =  100.0  plane jet: -  round jet: -  plane wake: -  round/plane nan  wake/jet nan  
+c = 0.50 G* =    2.0  plane jet: 0.173  round jet: 0.128  plane wake: 0.133  round/plane 0.74  wake/jet 0.77  
+c = 0.50 G* =    3.0  plane jet: 0.117  round jet: 0.092  plane wake: 0.094  round/plane 0.79  wake/jet 0.80  
+c = 0.50 G* =    5.0  plane jet: 0.083  round jet: 0.067  plane wake: 0.068  round/plane 0.80  wake/jet 0.82  
+c = 0.50 G* =   10.0  plane jet: 0.060  round jet: 0.048  plane wake: 0.051  round/plane 0.79  wake/jet 0.85  
+c = 0.50 G* =   30.0  plane jet: 0.043  round jet: 0.031  plane wake: 0.036  round/plane 0.73  wake/jet 0.86  
+c = 0.50 G* =  100.0  plane jet: 0.032  round jet: 0.021  plane wake: 0.028  round/plane 0.64  wake/jet 0.86  
+c = 1.00 G* =    2.0  plane jet: 0.268  round jet: 0.178  plane wake: 0.176  round/plane 0.66  wake/jet 0.66  
+c = 1.00 G* =    3.0  plane jet: 0.187  round jet: 0.130  plane wake: 0.130  round/plane 0.70  wake/jet 0.69  
+c = 1.00 G* =    5.0  plane jet: 0.134  round jet: 0.096  plane wake: 0.103  round/plane 0.71  wake/jet 0.77  
+c = 1.00 G* =   10.0  plane jet: 0.098  round jet: 0.070  plane wake: 0.081  round/plane 0.72  wake/jet 0.83  
+c = 1.00 G* =   30.0  plane jet: 0.071  round jet: 0.046  plane wake: 0.061  round/plane 0.65  wake/jet 0.86  
+c = 1.00 G* =  100.0  plane jet: 0.055  round jet: 0.032  plane wake: 0.048  round/plane 0.57  wake/jet 0.86  
+c = 2.00 G* =    2.0  plane jet: 0.374  round jet: 0.225  plane wake: 0.237  round/plane 0.60  wake/jet 0.63  
+c = 2.00 G* =    3.0  plane jet: 0.271  round jet: 0.168  plane wake: 0.174  round/plane 0.62  wake/jet 0.64  
+c = 2.00 G* =    5.0  plane jet: 0.206  round jet: 0.127  plane wake: 0.144  round/plane 0.61  wake/jet 0.70  
+c = 2.00 G* =   10.0  plane jet: 0.159  round jet: 0.093  plane wake: 0.119  round/plane 0.59  wake/jet 0.75  
+c = 2.00 G* =   30.0  plane jet: 0.117  round jet: 0.064  plane wake: 0.094  round/plane 0.55  wake/jet 0.81  
+c = 2.00 G* =  100.0  plane jet: 0.091  round jet: 0.045  plane wake: 0.077  round/plane 0.49  wake/jet 0.85  
+c = 4.00 G* =    2.0  plane jet: 0.482  round jet: 0.260  plane wake: 0.295  round/plane 0.54  wake/jet 0.61  
+c = 4.00 G* =    3.0  plane jet: 0.363  round jet: 0.199  plane wake: 0.228  round/plane 0.55  wake/jet 0.63  
+c = 4.00 G* =    5.0  plane jet: 0.299  round jet: 0.154  plane wake: 0.190  round/plane 0.51  wake/jet 0.64  
+c = 4.00 G* =   10.0  plane jet: 0.242  round jet: 0.117  plane wake: 0.159  round/plane 0.48  wake/jet 0.66  
+c = 4.00 G* =   30.0  plane jet: 0.187  round jet: 0.082  plane wake: 0.135  round/plane 0.44  wake/jet 0.72  
+c = 4.00 G* =  100.0  plane jet: 0.150  round jet: 0.062  plane wake: 0.115  round/plane 0.41  wake/jet 0.77  

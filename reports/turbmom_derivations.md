@@ -4755,3 +4755,112 @@ tolerance change ≤ 5.2·10⁻⁶; (4) the non-monotone member 1.00594 (not cov
 
 As D48; Prandtl, L. (1942), ZAMM 22 (Prandtl1942); Schlichting, H. (1949), NACA TM-1218 (Schlichting1949).
 D45 (class C), D48 (C_f).
+
+## D49 (2026-12-12). What size does the optimal streak of the measured channel mean set, and does one constant turn it into the mixing length? Status: NEGATIVE (scoped diagnostic; revision 3 after judge DERIVATION report 2, SOUND WITH LIMITS, fixes applied; revision 2 followed report 1, UNSOUND; `reports/turbmom_ops/judge/D49_derivation.md`; same judged attempt). Line `stability`, branch `line/stability`. No rule and no prediction. Draft 1's predictions P1/P2 are withdrawn.
+
+**1. Question and literature.** D47 item 5 lists "an operator of the mean with its own scale" as a possible scale
+source. This entry asks a narrower diagnostic question on committed channel DNS: for the streamwise-uniform optimal
+disturbance of the measured mean, with molecular viscosity on the disturbance, do its height and size give a length
+that one constant turns into the measured mixing length, in the log layer and in the core? Literature: Butler &
+Farrell (1993) and del Álamo & Jiménez (2006) (optimal streak spacing proportional to y; the latter with a Cess
+eddy viscosity in the operator, which carries the wall distance and is excluded here, B2); Pujals et al. (2009);
+Hwang & Cossu (2010); Markeviciute & Kerswell (2024, arXiv 2206.09681v3, read in full; a channel transient-growth
+threshold with DNS inputs). Related, not re-derived here and not part of the result: Zare, Jovanović & Georgiou
+(2017, JFM 812; §§1-4 read) show that the full velocity covariance of the channel at Re_τ 186 and one wavenumber
+pair k = (2.5, 7) cannot be reproduced by white-in-time forcing of the molecular-viscosity operator about the
+turbulent mean (their §2.3, §4.1); the result concerns the covariance matrix, not any single stress (prior-art
+report `forced_linear_response_I10.md`). Result 69 (`validation/turbmom_r69_rayleigh.log`) already found the
+channel means at Re_τ 950, 2000 and 4200 inviscidly stable and the measured round jet's m = 1 temporal growth about
+0.07 of the plane jet's sinuous growth.
+
+**2. Governing equations.** Incompressible Navier-Stokes linearised about the measured channel mean U(y) (Hoyas &
+Jiménez 2008, Re_τ 546 and 2004 from the file headers; walls at y = 0, 2h). Disturbances with α = 0:
+u, v, w, p ∝ exp(iβz); viscosity 1/Re_τ on the disturbance (units h, u_τ). Optimal energy gain over a horizon T from
+the eigenvector expansion (Schmid & Henningson 2001, ch. 4).
+
+**3. Exact consequences** (check script part 1).
+- E1 (a symmetry only). With α = 0 and no viscosity, about U′ = u_τ/(κy), the streak equations are invariant under
+  (y, z, t) → λ(y, z, t) (sympy residuals 0). **This gives no length**: with α = ν = 0 the pressure solves
+  p″ − β²p = 0 with p_y(0) = 0 and decay, so p = 0; v and w are frozen and u = u₀ − U′(y₀)v₀t, so the energy gain is at
+  least (u_τT/(κy₀))², unbounded as y₀ → 0 at any horizon. The inviscid problem has no optimum; viscosity selects
+  the height map, as the horizon map below confirms (T U′(y_c) is not constant across the log window).
+
+**4. Assumptions and analysis choices** (diagnostic; nothing closes the mean equations).
+| | Statement | Note |
+|---|---|---|
+| B1 | Linear disturbances about the time-mean profile | standard in transient-growth work |
+| B2 | Molecular viscosity only on the disturbance | a flow-derived ν_t in the operator is not covered |
+| B3 | α = 0 streaks | oblique optima not tested |
+| B4 | Size = half-power width w of the optimal response's energy envelope (peak by a parabola through three nodes, edges by linear interpolation), or the spanwise wavelength λ_z = 2π/β* (β* by a parabola in ln β, ln G) | the interpolation was added in revision 2 after the judge found node read-out |
+| B5 | l_m = √(−uv)/|dU/dy| from the same DNS file, evaluated at the optimum's height y_c (an analysis choice) | the measured l_m at y/h 0.5, Re_τ 2004, is 0.1135 h, as in `validation/turbmom_highre_wall_targets.log` (0.1137) |
+| B6 | Map T → (y_c, w, λ_z): for each horizon, the β of largest energy gain; **first-reach filter**: a horizon is kept only if its optimum is higher than every earlier one | the filter and the windows below were chosen **after** sketch S5 had shown l_m/w rising from about 0.15 at y+ 30 to 0.34 at y+ 100; they are post hoc. Results without the filter are reported |
+| B7 | Windows: log y+ ≥ 60, y/h ≤ 0.15; core y/h 0.35-0.55 | post hoc (B6) |
+Nothing is calibrated.
+
+**5. Derived results** (check script part 4; `validation/turbmom_d49_operator_scale.log`). Convergence is tested on
+four axes against a reference (finest N, 48 β values, 200 modes, horizon grid A, filter on): N (120 vs 160 at
+Re_τ 546; 200 vs 260 at 2004), the β grid (32 vs 48 values), the horizon grid (A: 60 horizons, B: 41 different
+horizons, both to 150 h/u_τ) and the mode count (200 vs 300). A number is kept only if every axis changes it by ≤ 2%.
+
+| quantity (reference) | Re_τ 546 | Re_τ 2004 | worst change over N, β, T, modes |
+|---|---|---|---|
+| optima in the log window / core window | 2 / 13 | 17 / 9 | |
+| l_m/w, log window | 0.248 | 0.283 | 0.6% / 0.6% |
+| l_m/w, core | 0.227 | 0.224 | 0.4% / 0.2% |
+| w/y_c, log window | 1.586 | 1.368 | 1.5% / 0.2% |
+| w/y_c, core | 1.037 | 1.062 | 0.3% / 1.2% |
+- The mode count changes the number of optima in the Re_τ 2004 log window from 17 to 15; the values above stay
+  within 0.6%. The spanwise wavelength is not reported: its range fails the 2% rule on the horizon grid and the mode
+  count (log).
+- R1. On the measured means, with molecular viscosity only and no wall distance in the operator, the optimum's height
+  advances with the horizon, and its width is roughly proportional to its height (w/y_c 1.37-1.59 in the log window,
+  1.04-1.06 in the core). Below the windows, near y+ 19 at Re_τ 2004, w/y_c jumps from about 1.7 to 3.9 between
+  neighbouring horizons, where a second lobe of the response's energy crosses the half-power level; the envelope
+  width is not a smooth function of height there. The horizon at which the optimum reaches a height is not
+  self-similar (log, column T U′(y_c)), consistent with E1's remark that viscosity selects the map.
+- R2 (Re_τ 2004 only). The width flattens toward the centre (w/y_c falls 22% from the log window to the core), but
+  the mixing length flattens more: one constant a in l_m = a w would have to be 0.283 in the log window and 0.224 in
+  the core. That is 21% below the log value (26% above the core value; ratio 1.264) at the declared window, and the
+  ratio is at least 1.16 (a gap of at least 16%) for every lower edge of the log window from y+ 30 to 100 (window
+  sensitivity table in the log: lower edge y+ 30: 1.163 (25 optima); 40: 1.222 (22); 50: 1.261 (18); 60: 1.264 (17); 80: 1.268 (14); 100: 1.265 (12)). The gap exceeds the measurement spread of the outer length between
+  independent sources at matched Re_τ, at most 3.2% (`validation/turbmom_highre_wall_targets.log`, spread table), and
+  the numerical changes (≤ 0.6%).
+- Re_τ 546 is not decided: its ratio depends on the declared lower edge, which was chosen after sketch S5
+  (lower edge y+ 30: 1.021 (7 optima); 40: 1.055 (5); 50: 1.083 (3); 60: 1.095 (2); 80 and 100: none). Footnote: judge report 2 recomputed 1.003 at the y+ 30 edge from the printed table. The difference is one
+  optimum printed as y_c+ 30.0 whose unrounded height is just below 30: the script excludes it (7 optima), the table
+  reading includes it (8 optima; its l_m/w is 0.200). Same filter, same core set (13 optima, mean 0.227). It is one
+  more sign that the Re_τ 546 ratio is set by the edge; at the declared edge the log window holds only two optima.
+- The first-reach filter does not change any Re_τ 2004 number above.
+- Free shear (context only, part 3): the inviscid spatial amplification of the similarity profiles ranks the round
+  jet far below the plane jet (J ratio 0.131, peak spatial rate per half-width 0.267, unchanged between two
+  continuation densities and two far-field truncations), in line with Result 69's temporal ratio (about 0.07) on the
+  measured profiles. No spreading criterion is evaluated here.
+
+**Statement (what is shown, within B1-B7).** For the α = 0 optimal streak of the measured channel mean with molecular viscosity only, sized by its
+energy-envelope width w (B4) and mapped to height by B6, one constant does not turn w into the measured mixing
+length over both the log window and the core at Re_τ 2004: the required constants differ by 21% at the declared
+window and by at least 16% for any lower edge of the log window from y+ 30 to 100. The operator's width does flatten
+toward the centre, by less than the mixing length does. Re_τ 546 is not decided. Nothing is claimed about operators with an eddy viscosity, oblique
+optima, other size or map definitions, or a determinate log layer (κ is not addressed; E1 gives no length).
+
+**6. Prediction.** None. Draft 1 proposed P1 (λ_z/y_c band at Re_τ 950 and 4200) and P2 (a log/core ratio bound);
+both were reshaped after in-sample data were seen (P1's window narrowed from y+ ≥ 30 to y+ ≥ 60 after a value of 6.94
+at y+ 31.5; P2's bound lowered after Re_τ 550 gave 1.11), P1 was a read-out of the β grid, and P2's 4200 bound lay
+within the numerical drift of what `validation/turbmom_highre_wall_targets.log` implies (judge report 1, items 4-5).
+They are withdrawn.
+
+**7. SEEN.** Channel Re_τ 546 and 2004 operator maps (sketches S5, S6 on `line/stability`); Couette Re_τ 1033 and
+1975 maps (S7); Result 69 (Rayleigh, channels 950/2000/4200 and measured jets); Result 80, Result 90 (free-shear
+bands), `validation/turbmom_unify_invariant.log`, D5, D7, D27-D28, D33-D37, D41 and
+`validation/turbmom_highre_wall_targets.log` (measured mixing and outer lengths, including Re_τ 950 and 4200).
+
+**8. Unresolved.** (a) Oblique optima (B3). (b) Operators with a flow-derived eddy viscosity free of wall distance.
+(c) Other functionals of the operator (e.g. the horizon scale T U′(y_c), which is not self-similar here). (d) Pipe
+and boundary layer. (e) Re_τ ≫ 2000.
+
+**9. Check script.** `validation/turbmom_d49_operator_scale.py`, `.log`; module `src/turbmom/meanop.py` (new,
+diagnostic only; nothing imports it except this script; no default changed). Part 1 (sympy, E1 and the no-optimum
+remark), part 3 (Rayleigh continuation for the similarity jets: J and peak rate at two densities and two far-field
+truncations; context for item 1, not a result here), part 4 (channel maps with the convergence matrix).
+
+**10. After the test.** (empty)

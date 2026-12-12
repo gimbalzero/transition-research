@@ -643,3 +643,11 @@ judged negatives, second opinions owed). D49 revision 3 in progress. I13 killed 
 NON-UNIQUE written, controls replaying; R106 R1 logged. The review recommends moving effort to the separated family
 and a sound instrument: the wildcard slot auditions I12; one judged rescoring after R105/R106 that labels each
 failing row as physics, numerics or missing infrastructure.
+
+**Status note, 2026-12-12 06:45 UTC (heartbeat; no strategy review at this firing).** Bar 45.2%, held-out 1/8,
+unchanged. CI green on main (a3d749d). Since 04:45: D49 merged (stability, judged scoped negative); stability's
+attempt-2 sketch S8 (KH eigenfunction width in the separated layer) died by its declared rule and the line is benched
+on its lead's recommendation; the owner's question on exact nonlinear constraints was checked against the literature
+and logged as backlog I14, not admitted (published bounds miss Couette friction by 11-16 times). Only `wildcard` is
+active (I12 audition, sketches pushed, report awaited). R105 control replays and R106 (preliminary verdict pushed,
+R5 running) have not reported finals.
