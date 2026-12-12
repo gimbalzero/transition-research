@@ -224,3 +224,21 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
 - Fell out of use for sensitivity to the initial k partition, constants that do not transfer between groups (C_p1 0.21,
   1.6 or 2.2), and wall functions.
 - Not found: ν_t from k_P alone; a wall-distance-free, wall-integrated form; any hump, hill or Couette test.
+
+## Stress-curvature ω source (wildcard companion candidate, 2026-12-12)
+
+Full report: [prior_art_reports/stress_curvature_source.md](prior_art_reports/stress_curvature_source.md). The
+candidate died at its a-priori test (wildcard audition 15) before this report arrived; the entry is kept so that
+nobody re-derives it.
+
+- It is Rotta's (1968) third-derivative term in another form: his kL equation has a natural length
+  L² ∝ |U′/U‴|, which equals the stress-curvature length when ν_t is uniform (the checker's own arithmetic).
+- Menter and Egorov dropped that term as non-intuitive and numerically problematic and used U″ instead, which gives
+  the von Kármán length and the SAS and KSKL models. Their source has the opposite sign: it raises ω.
+- k-kL (Abdol-Hamid 2013) keeps the von Kármán length with a wall-distance cap: step reattachment 6.3H, hump
+  reattachment 1.24c against 1.1c on the TMR page, with poor steady convergence.
+- Separation corrections that lower ω exist (Rumsey 2009, a P/ε factor; GEKO's C_SEP, which needs wall distance);
+  results are not consistent across flows.
+- Not found: a source built on ∇²τ_tot/τ_tot or ∇² ln τ, a source that vanishes identically on parallel wall
+  flows, or any test of a stress-curvature model on the round/plane jet pair.
+
