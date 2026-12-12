@@ -666,3 +666,13 @@ Next, per the fifth review:
 - judge R106, then one judged rescoring that labels each row as physics, numerics or infrastructure;
 - commit the full 2-D hump PIV field;
 - the owner to run the Codex second opinions for D45, D48 and D51.
+
+**Status note, 2026-12-12 10:45 UTC (heartbeat; no strategy review at this firing).** The bar is at 45.2% and held-out at 1/8, both unchanged. CI is green at 7d779c8.
+
+Since the last note:
+- The full 2-D hump PIV field is committed (data/hump_greenblatt2006_2dpiv, check log reproduces).
+- The HUNT follow-up on that field: in the lower flank the uv-to-strain relation is local, but the scale is not. Along plunging streamlines ν_t follows the fluid, not d. At x/c 1.2 the stress shows history. These are listed as carried facts in the backlog.
+- R105's control replays are complete (30 OK, 2 pre-existing DIFF), and its child is archived.
+- R106 has pushed its results and verdict to its branch (ca26ef6) but has not yet reported.
+
+Next: R106 replay, judge AUDIT and merge, then the judged rescoring.
