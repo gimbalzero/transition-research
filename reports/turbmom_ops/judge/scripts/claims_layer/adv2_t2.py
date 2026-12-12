@@ -1,0 +1,20 @@
+import importlib.util, sys, json
+from pathlib import Path
+spec = importlib.util.spec_from_file_location("cc", "/home/user/transition-research/tools/check_claims.py")
+cc = importlib.util.module_from_spec(spec); spec.loader.exec_module(cc)
+r = Path(sys.argv[1]); F = open(sys.argv[2]).read().strip()
+def show(n, c): print(f"{n:48s}", cc.check_claim(dict({"statement": "s"}, **c), r, {"A": "assumption"}))
+show("H symbolic label on model number (text)", {"kind":"exact","proof":"symbolic","evidence":[{"log":"v/a.log","match":r"model U\+ (?P<v>\S+)","text":"23.4"}]})
+show("I optional anchor, any digit", {"kind":"exact","proof":"symbolic","evidence":[{"log":"v/a.log","match":r"(?:wxyz)?(?P<v>\d)\b","text":"0","count":None}]})
+show("I2 optional anchor, (?:...)? no count", {"kind":"exact","proof":"symbolic","evidence":[{"log":"v/a.log","match":r"(?:wxyz)?(?P<v>0)","text":"0"}]})
+show("I3 alternation anchor", {"kind":"exact","proof":"symbolic","evidence":[{"log":"v/a.log","match":r"wxyz|(?P<v>0)","text":"0"}]})
+show("I4 near-vacuous finite band", {"kind":"exact","proof":"numeric","evidence":[{"log":"v/a.log","match":r"ratio (?P<v>{NUM})","min":-9.9e11,"max":9.9e11}]})
+show("K observation from model, data='data/'", {"kind":"observation","data":["data/"],"evidence":[{"log":"v/a.log","match":r"model U\+ (?P<v>{NUM})","equals":23.4}]})
+show("K2 data path escapes data/", {"kind":"observation","data":["data/../tools"],"evidence":[{"log":"v/a.log","match":r"model U\+ (?P<v>{NUM})","equals":23.4}]})
+show("conditional under self-assumption only", {"kind":"conditional","under":["A"],"proof":"paper"})
+P = {"kind":"prediction","frozen_at":F,"frozen_file":"note.md","frozen_contains":"aaaaaaaaaaaaaaaaaaaa 7","outcome":"pass","pass":{"min":1.0,"max":2.0},"evidence":[{"log":"v/a.log","match":r"ratio (?P<v>{NUM})","min":0}]}
+show("P1 log predates freeze, touched after", P)
+show("P2 frozen text has no link to band", P)
+show("P3 near-vacuous finite band", dict(P, **{"pass":{"min":-9.9e11}}))
+show("P4 inverted band, outcome fail", dict(P, outcome="fail", **{"pass":{"min":2.0,"max":1.0}}))
+show("P5 frozen_at abbreviated as 40 hex", dict(P, frozen_at=F))
