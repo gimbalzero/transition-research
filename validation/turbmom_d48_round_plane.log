@@ -1,0 +1,21 @@
+1. uniform nu_t: S/N plane 3.107278, round 3.313708, round/plane 1.06643
+2. E3 (theta_r > f) on test profiles:
+   gaussian     min (theta_r - f)/(1 - f) where 1 - f > 1e-3: 0.4427; positive: True
+   sech2        min (theta_r - f)/(1 - f) where 1 - f > 1e-3: 0.4245; positive: True
+   near top-hat min (theta_r - f)/(1 - f) where 1 - f > 1e-3: 0.9524; positive: True
+   linear       min (theta_r - f)/(1 - f) where 1 - f > 1e-3: 0.3281; positive: True
+3. ordering at the plane jet's S (proof steps iv-v):
+   uniform nu_t                   max(R_round - R_plane) -7.81e-05  min(X_round - X_plane) +1.68e-05  X_round(1/2) 1.0327  S_round/S_plane 1.06643
+   nu_t ~ f^3                     max(R_round - R_plane) -4.91e-05  min(X_round - X_plane) +2.64e-05  X_round(1/2) 1.0183  S_round/S_plane 1.03693
+   nu_t ~ exp(8(f-1))             max(R_round - R_plane) -3.34e-05  min(X_round - X_plane) +3.80e-05  X_round(1/2) 1.0100  S_round/S_plane 1.02001
+   mixing length l = beta y_half  max(R_round - R_plane) -2.50e-05  min(X_round - X_plane) +5.75e-06  X_round(1/2) 1.0199  S_round/S_plane 1.06078
+   step up at f = 0.8             max(R_round - R_plane) -4.31e-03  min(X_round - X_plane) +3.04e-05  X_round(1/2) 1.0099  S_round/S_plane 1.01995
+   step down at f = 0.8           max(R_round - R_plane) -6.99e-04  min(X_round - X_plane) +1.88e-06  X_round(1/2) 1.0309  S_round/S_plane 1.06268
+   gradient power m = 3           max(R_round - R_plane) -9.78e-06  min(X_round - X_plane) +3.05e-06  X_round(1/2) 1.0143  S_round/S_plane 1.05863
+4. 60 random members of C_f (seed 48): solved 60, failures 0; S_round/S_plane min 1.01174 max 1.12627; at or below 1: 0; largest tolerance change 2.2e-05
+5. approach to 1 (N = 1 + (A-1) step at f = 1 - delta: the profile creeps from 1 to 1 - delta, then collapses to 1/2 near xi = 1):
+   A      10 delta 0.20: S_round/S_plane 1.02547
+   A     100 delta 0.10: S_round/S_plane 1.00974
+   A    1000 delta 0.05: S_round/S_plane 1.00442
+   A   10000 delta 0.02: S_round/S_plane 1.00171
+row: round/plane 0.82-1.00 (scorecard ratio:round_plane); theorem: every member of C_f gives > 1

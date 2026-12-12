@@ -8,7 +8,8 @@ this file are screen-grade and are never quoted as results.
 - Lane: sketch. Attempt 1 = D45 (on main, judged SOUND WITH LIMITS twice, second opinion pending).
 - Auditions: 1 D45 (kept, claim lane); 2 ODT dropped (prior art); 3 extra strain dropped (data); 4 declared below
   (round/plane anomaly theorem for class C). Paper screens of 2026-12-12 recorded below (no audition spent).
-- Next: run audition 4's search, then the proof attempt.
+- Audition 4 written as D48 (derivation log, this branch); sent to the coordinator for judge DERIVATION.
+- Next: answer the judge; joint N(xi, f) search (screen-grade) running; then audition 5.
 
 ## Log
 
@@ -303,3 +304,8 @@ Consequence if it survives the judge: every defect-only local similarity closure
 (0.82-1.0), independently of the wake band; the classical round-jet/plane-jet anomaly is a theorem for that
 subclass. Margin: the bound is the row's edge (1.0), so the statement is "fails the row", and the individual jet
 rows can still both pass (round 0.101 with plane 0.1005 is allowed by the bands).
+
+**D48 (2026-12-12).** The theorem for the defect-only subclass C_f, proved by a scalar comparison in R = S Q along
+q = 1 - f (the Kamke version in (X, -Q) failed at the axis when S_r < S_p; replaced). Check script
+`validation/turbmom_d48_round_plane.py` (+ `.log`). Every committed round/plane value classified in SEEN (none from a
+member of C_f is <= 1). Full class C: numerical only (minimisers 1.0028-1.0166; designed member 1.0027).
