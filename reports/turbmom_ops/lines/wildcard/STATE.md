@@ -2895,3 +2895,42 @@ Both come from a24_common's truncation at argmax U, which a17 did not apply. Eve
 No variable tested orders this:
 - K_max, age, d_wall/δ_ω alone, reverse flow and inherited fraction all failed;
 - the instrument cannot read measured data.
+
+## Common-density control (frozen before any computation; coordinator request 18:45Z)
+
+**Question.** Is the DNS/LES contrast an artefact of different sampling density? The contrast is bubbles about 0.7,
+the step about 1.05, and crest separations 1.4-2.2. The a27 read-back showed a low bias from sparse sampling even
+without noise.
+
+**Cases:**
+- Coleman A, B and C (bubbles);
+- step DNS;
+- Krank hills 5600 and 10595, hump WRLES and curved step (crest separations);
+- RM94 case 2 (free shear, reported only).
+
+The stations are those of a24/a27 (RM94 case 2: its primary stations).
+
+**Native density.** For every station, the raw points within ±δ_ω of the stress peak, counted with the a24
+`raw_points_in_window`. The tabulation reports min, median and max per case.
+
+**Common density.**
+- **N_c** = the smallest per-case median of in-window points over the 8 cases, which is the sparsest case's density.
+  It is also run at **N_c/2**, rounded down.
+- **Subsampling:** each station is re-gridded to evenly spaced y with spacing h = 2δ_ω/N_c over its whole segment, so
+  that ±δ_ω holds about N_c points. U and uv are linearly interpolated from the native profile.
+- The re-gridded station is read by the unchanged a27 path: the three windows, the per-flow statistic, the data rule
+  (≥ 8 points) and R-rel.
+
+**Pass rule, declared now, at N_c:**
+- **The contrast survives** if all of these hold:
+  - each Coleman case reads ≤ 0.9;
+  - the step reads ≤ 1.2;
+  - each crest separation (both hills, the hump and the curved step) reads ≥ 1.3;
+  - every one of these 8 readings passes R-rel.
+- **Otherwise the ordering is a sampling artefact,** with the failing items named.
+- **N_c/2:** reported with the same rule, as a stress test. Stations that fail the data rule there are reported as
+  unscorable.
+- **RM94 case 2:** reported with its R-rel status, with no threshold.
+
+**Script:** `sketches/a28_common_density.py`, committed before its single run, after the coordinator's
+acknowledgement.
