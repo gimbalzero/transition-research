@@ -1917,3 +1917,37 @@ show.
 - H3 can be tested now on the hill's own stations, data only, with the rule declared first. H4 is already strained
   by the APG reference set.
 - Nothing has been run for this entry.
+
+### FROZEN before any curved-step data is seen: the H1/H2 test on the curved backward-facing step (fourth flow)
+
+Written before any search for, or look at, curved-step data. The station list is not known.
+
+- **Reading, applied unchanged:**
+  - the functions `fields`, `sep_set`, `load` (the attached-layer reference: Sillero, Bobke, Kitsios exactly as in
+    a17) and the matching code of `sketches/a17_class_i.py` at 8b290d1;
+  - windows 0.1 (primary), 0.05 and 0.2;
+  - the curved step added as one more separated flow.
+- **Stations, by rule.** Every posted profile station whose x lies strictly between the mean separation and
+  reattachment points. These points are the zero crossings of the posted wall C_f, or, if no C_f is posted, the
+  values stated by the data source. Each column runs from the wall up to the U_max point; separated-column handling
+  is as in `sep_set`. ν = 1/Re in the data's own normalisation, as stated by the source.
+- **Decision statistic.** The (F) full-match median of g_sep/g_wall at window 0.1, with ≥ 10 matched points. If (F)
+  is unscored and (P) is scored (≥ 3 matched peaks), the (P) median at window 0.1 is used instead. Windows 0.05 and
+  0.2 are reported, not decisive.
+- **Predictions:**
+  - H1 (upstream acceleration history): g_sep/g_wall ≤ 1.3, on the attached surface like the step.
+  - H2 (smooth, pressure-induced separation): ≥ 1.5, like the hill and hump.
+  - 1.3-1.5 is **undecided**.
+- **Precondition, checked on the data before the reading is run (step 2).** H1 and H2 separate only if the inflow
+  upstream of separation is ZPG-like without strong acceleration. K = (ν/U_e²) dU_e/dx is computed from the posted
+  data upstream of separation.
+  - If max K > 1e-6 over the last 5 step heights (or chord equivalent) before separation, the test is recorded as
+    **non-discriminating**, whatever the ratio.
+  - If no U_e(x) can be formed, the test is recorded as **unverified inflow**.
+- **What refutes both:**
+  - (a) A strong within-bubble split: the median over the upstream half of the stations is ≤ 1.3 and over the
+    downstream half ≥ 1.5, or the reverse. Neither a carried inflow state (H1) nor separation type (H2) predicts
+    such a split.
+  - (b) A ratio below 1/1.3 ≈ 0.77, i.e. *less* length than attached layers. Both hypotheses predict ≥ about 1.
+- **If the posted data lack uv**, or lack the mean-velocity resolution for second derivatives (fewer than 20 points
+  across ±δ_ω at the stress peak), the test is not run, and I say so and stop.
