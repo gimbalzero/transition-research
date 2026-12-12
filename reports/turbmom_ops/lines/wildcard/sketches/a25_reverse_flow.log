@@ -1,0 +1,10 @@
+hill 5600      n   2  r_b IQR +0.102..+0.161  lambda IQR +1.235..+1.393  statistic median 1.60
+hill 10595     n   2  r_b IQR +0.062..+0.134  lambda IQR +1.142..+1.320  statistic median 1.74
+hump WRLES     n   8  r_b IQR +0.038..+0.142  lambda IQR +1.078..+1.333  statistic median 1.44
+step DNS       n   2  r_b IQR +0.045..+0.127  lambda IQR +1.107..+1.306  statistic median 1.06
+curved step    n  28  r_b IQR +0.032..+0.075  lambda IQR +1.065..+1.163  statistic median 1.38
+Coleman        n  47  r_b IQR +0.001..+0.007  lambda IQR +1.001..+1.014  statistic median 0.69
+Xiao           n 175  r_b IQR +0.059..+0.146  lambda IQR +1.125..+1.343  statistic median 1.70
+r_b IQR overlap Coleman vs curved step: False -> survives the screen
+reported: Spearman rho(r_b, statistic) over all 264 matched stations +0.29
+reported: within Xiao matched stations rho(r_b, statistic) -0.46 (n 175)

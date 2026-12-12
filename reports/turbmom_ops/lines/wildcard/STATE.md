@@ -2531,3 +2531,503 @@ range of ρ is reported instead of a second pool.
   the splitter-plate wake at r = 0.9, or measurement noise? A decisive next test needs wall-free DNS with uv profiles
   that are not in the repository yet (the Moser, Rogers & Ewing wake profiles; a spatial or temporal plane jet or wake
   DNS with tabulated U and uv). Its reliability rule (window stability) must be frozen before it is read.
+
+**Point drawn from the a24 log, beyond the frozen verdict (no new run).** At the same median d_wall/δ_ω (0.64), the
+curved step reads 1.45 and Coleman C reads 0.68. The pooled ρ +0.64 is carried mainly by the 549 Xiao stations. So
+d_wall/δ_ω **cannot be the only variable**: two separated layers at equal wall proximity differ by 2x. Whatever turns
+the excess off in the flat-plate bubbles is something besides wall distance.
+
+**Sketch a25 (declared before the run; screen-grade).** Question: does the strength of the reverse flow separate
+Coleman A/B/C from the curved step at matched wall proximity?
+- **Measures:** λ = ΔU/(U_max + U_min) and the reverse-flow fraction r_b = −U_min/U_max, read per station from the
+  `sep_set` columns. These are not Galilean-invariant in free shear, so this is a wall-flow screen only.
+- **Station set:** stations with d_wall/δ_ω in [0.5, 0.8] from the a24 Part 2 set: Coleman A/B/C, the curved step,
+  the step DNS and the Xiao hills.
+- **Decisive test:** if the inter-quartile ranges of r_b for the Coleman stations and the curved-step stations
+  overlap, reverse-flow strength is **killed** as the second variable. If they are disjoint, it survives the screen,
+  and the Xiao and step stations are then checked for whether r_b orders the statistic (Spearman, reported).
+
+**Sketch a25 result (screen-grade, one run, `sketches/a25_reverse_flow.py`, with `.log`).**
+
+By the declared rule, reverse-flow strength **survives the screen**. At d_wall/δ_ω between 0.5 and 0.8:
+- the Coleman r_b IQR is 0.001-0.007 (statistic 0.69), against 0.032-0.075 for the curved step (statistic 1.38). They
+  are disjoint;
+- the Coleman bubbles have essentially no reverse flow.
+
+The reported extras do not support it as *the* variable:
+- the step DNS has an r_b (0.05-0.13) like the hills' but reads 1.06;
+- within the Xiao matched stations, ρ(r_b, statistic) is **−0.46**;
+- over all 264 matched stations it is +0.29.
+
+Against the a24 free-shear readings, the same group in λ form fails outright (not a separate run):
+- a jet into still fluid has λ = 1 exactly, like the Coleman bubbles (λ = 1.00-1.01), yet the jets read 1.7-2.4 and
+  Coleman reads 0.7;
+- λ and r_b are frame-dependent in free shear in any case.
+
+**Reading:** "no reverse flow" marks the Coleman bubbles, but it does not order the excess, so it is a marker, not the
+variable.
+
+**Where this leaves the line (synthesis, paper-level, no new run).** The a17 excess is present, at about 1.4-2.4, in
+every *freshly produced* free shear layer in the data:
+- the DNS mixing layers and the jets;
+- the shear layer shed at a smooth-crest separation.
+
+It is absent or reversed in three places:
+1. Attached layers. They are the reference by construction.
+2. The flat-plate bubbles, where the stress-carrying layer is the upstream boundary layer lifted off a shallow,
+   nearly stagnant bubble.
+3. The sharp-edge step at about 1.1. Its shear layer at the scored stations, x/h 6-7, is near reattachment.
+
+**Candidate organising idea (H7, not yet a hypothesis on paper):** the excess marks turbulence *produced in an
+inflectional free shear layer*, as against turbulence *inherited from or bounded by a wall layer*.
+- An R11-compatible carrier would be a transported "origin" or production-history scalar, not a wall distance.
+- Known tension: a19 found the excess largest just after separation. If the earliest layer still carried mostly
+  inherited turbulence, H7 would predict the opposite. H7 survives only if the a17 window at the stress peak sees the
+  thin new layer from the start.
+- This needs a derivation entry before any test, and is not yet one.
+
+## Ninth test (frozen; blind): does the free-shear default persist in a free shear layer that shares a wall? (plane wall jet)
+
+**Why.** The a24 reframing says the excess is the free-shear default and that wall layers suppress it (the H7 draft is
+in `drafts/H7_draft.md`; it is not a hypothesis yet). A plane wall jet has an outer free shear layer and an inner wall
+layer in one profile, with no separation and no reverse flow.
+
+**Rival R5:** "the excess needs separation or reversed flow". It predicts the outer layer near the attached level.
+
+**Data, chosen by rule.** `data/wall_jet_ercoftac` (Karlsson, Eriksson & Persson 1998, ERCOFTAC C055, LDV in water),
+tables 1-9 at x/b = 0, 5, 10, 20, 40, 70, 100, 150 and 200, with columns Y (mm), U, V, std and uv, and ν = 1.041e-6
+m²/s. Nothing but the README header and file list has been opened by this line.
+- **Primary stations:** x/b 40-200 (5 stations).
+- **Reported:** x/b 20, and the near-nozzle stations 0-10.
+- Gupta 2020 has no profiles, so it is excluded.
+
+**Instrument.** The a24 code path, unchanged: the a17 functions, the reference surface, the windows (0.1 primary) and
+the per-flow statistic (the (F) median if there are at least 10 matched points, else the (P) median with at least 3).
+Each station is split at argmax U:
+- **Outer layer:** from y_m outward. It is oriented by `a24_common.orient(kind="jet")`, which takes the half-profile
+  from the U maximum, mirrors y so that U increases, and sign-fixes uv.
+- **Inner layer:** from the wall to y_m. It is used as the wall cases were, truncated at argmax U with raw uv.
+- **Data rule:** at least 8 raw points within ±δ_ω of the layer's stress peak.
+
+**Predictions (window 0.1, primary stations pooled per layer):**
+- **Outer layer:** the free-shear default predicts **≥ 1.4**. It is **refuted if ≤ 1.1**, which would support R5.
+  1.1-1.4 is undecided.
+- **Inner layer (secondary, lower confidence):** a wall layer, predicted **≤ 1.2**. Refuted if ≥ 1.4.
+- If a layer is unscorable, that part is INCONCLUSIVE.
+
+**Not discriminated here:** H6-continuous (d_wall/δ_ω) and H7 both predict a high outer layer. This test is about R5
+and the free-shear default, not H6 against H7.
+
+Script: `sketches/a26_walljet.py`, to be committed before its single run, after the coordinator's acknowledgement.
+
+**Audition 26 (ninth test, plane wall jet, frozen at 8510473, GO 18:14Z), one scored run.** The script
+`sketches/a26_walljet.py` was committed at 38dd381 before the run.
+- **Disclosure:** the first invocation crashed while loading, before any statistic was computed. Table 1 (x/b = 0)
+  has no uv column.
+- **Loader fix** (a77590c): stations without uv are skipped. The log is `.log`.
+
+**By the frozen rule (window 0.1, primary x/b 40-200):**
+- **The outer layer reads 1.05, which is ≤ 1.1. The free-shear default is REFUTED on this test, and R5 ("the excess
+  needs separation or reversed flow") is favoured.**
+  - It is scored on 3 of the 5 primary stations: x/b 40, 100 and 200 (95 matched points).
+  - x/b 70 and 150 fail the data rule with 0 points. Their tables contain duplicated y rows (2 and 1), so the
+    `np.gradient` in the δ_ω step returns NaN. This is a handling defect of the shared code, recorded here, not
+    re-run.
+- **The inner layer is INCONCLUSIVE.** No station has 8 raw points within ±δ_ω of the inner stress peak.
+- **Forks:**
+  - Outer layer: 0.27 (window 0.05), 1.53 (window 0.2).
+  - x/b 20: 0.45, 1.26 and 1.26.
+  - x/b 10: 0.33, 1.19 and 1.36.
+
+**Reading:**
+1. The frozen verdict stands: on this flow the outer free-shear layer does not show the excess at the primary window.
+2. **Both refuting readings in the line (Mehta C05 in a24, this wall jet) come from measured profiles, and both are
+   window-unstable.** This one swings 0.27-1.53 across the forks. Every DNS or analytic-fit reading has stayed within
+   about ±25% across the forks: the RM94 DNS 1.40-2.80 and HCG 1.69-1.93.
+   - The statistic uses τ″, a second derivative of measured uv.
+   - The instrument is plausibly not usable on measured profiles at this density, without a reliability rule frozen in
+     advance.
+   - That is an observation about the instrument, not a rescue. The verdicts stand as frozen.
+3. Consequence for the line: the statement "the excess is the free-shear default" now rests on DNS and analytic-fit
+   data only. Those are the RM94 mixing layers and the round-jet fits, plus the digitised jets, which are tier B.
+   - It is contradicted at the primary window by the two measured flows read.
+   - **Before any further measured-data test, a reliability rule must be frozen.** For example: a flow counts only if
+     its three window readings agree within a factor of 1.3. Under that rule both refuting readings would have been
+     classed as unreliable, along with Mehta C03-C05, and all three DNS mixing layers would have passed. That is said
+     here *after* seeing them, so any such rule is not blind for these data.
+
+**Diagnostic d1 (for H7 point (c); declared before the run; it is not evidence for any law).** The ledger assumption
+it tests, H7-A1: the separated layer reads like free shear when the turbulence it **inherits** at separation is weak
+against what it **produces** afterwards.
+
+**Quantity:** Q_in = max(−uv) over the profile at separation, divided by the median over the scored stations of
+max(−uv). Both are in the flow's own normalisation, so Q_in is scale-free.
+
+Inherited stations:
+
+| Flow | Inherited station |
+|---|---|
+| Krank hill | station 1 (x/H 0.05; separation ≈ 0.2) |
+| Hump | column 0.66 (separation 0.665) |
+| Curved step | column 0.80 (separation 0.812) |
+| Coleman A, B, C | the column nearest x_sep |
+| Xiao | column k = 0 (at x_sep) |
+| LMK step | x/h = −3, the only upstream profile (3h before the edge; disclosed) |
+
+The scored stations are those of a24 Part 2.
+
+- **What H7 needs:** Q_in clearly lower in the smooth-crest flows (excess) than in the step and the Coleman bubbles
+  (no excess).
+- **What kills H7-A1 on paper:** the step's Q_in inside the range of the smooth-crest flows, or Coleman's below it.
+
+**d1 result** (`sketches/d1_inherited.py`, with `.log`; diagnostic):
+
+| Flow | Q_in |
+|---|---|
+| Krank hill 5600 / 10595 | 0.38 / 0.35 |
+| Hump | 0.69 |
+| Curved step | 0.29 |
+| Xiao | 0.38-1.11 (median 0.62) |
+| Coleman A / B / C | 1.26 / 0.99 / 0.97 |
+| Step | **0.21** |
+
+**H7-A1 FAILS as an answer to (c).**
+- The step has the *lowest* inherited-to-produced ratio of all flows: its new layer dominates its inherited turbulence
+  more than any hill's does. Yet it reads 1.1.
+- The Xiao range (up to 1.11) overlaps Coleman (about 1) while reading 1.4-2.2.
+- The inherited fraction marks Coleman but orders nothing else.
+- Caveat: the step's inherited profile is at x/h = −3, not at the edge.
+
+**Diagnostic d2 (declared before the run).** Is the step anomalous at all, or only scored late?
+- The step's two scored stations are at x/L_R ≈ 0.64 and 0.96, near reattachment. The a24 within-case trend says the
+  statistic falls toward reattachment.
+- **Reading:** the per-station statistic (a24 Part 2 rule, window 0.1) of the Krank hills and the Xiao hills at
+  x/L_bubble ≥ 0.6, against the step's 1.06.
+- **If** the hills' late stations have a median ≤ 1.25, the step is **not anomalous**: it was scored only where hills
+  also read low, and point (c) dissolves into station placement. **If** that median is ≥ 1.4, the step is anomalous
+  and (c) stands unanswered.
+
+**d2 result** (`sketches/d2_late_stations.py`, with `.log`; diagnostic).
+- The hills' stations at x/L ≥ 0.6 have a per-station median of **1.79** (IQR 1.62-1.98, n 232). This sample is
+  essentially all Xiao.
+- Stations at x/L < 0.6: median 1.90.
+- **The step is anomalous.** Its 1.06 is not explained by late placement. Hills at the same bubble fraction read about
+  1.8.
+- Caveat: the Krank reattachment from "last C_f < 0" (7.3, 7.2) catches the windward secondary bubble. It does not
+  change the late sample, which is all Xiao.
+
+**H7 outcome (paper): H7 does not survive points (b) and (c).**
+- **(c):**
+  - The step sheds a layer that is *more* production-dominated than any hill's (d1: Q_in 0.21).
+  - It is scored at bubble fractions where hills read 1.8 (d2).
+  - So no inherited-against-produced quantity separates it, and station placement does not either.
+  - The step-against-hill difference is **unexplained by anything tested**.
+- **(b):** the only answer H7 had depended on H7-A1 (fresh production dominating early), which d1 refutes as an
+  ordering. So (b) is unanswered too.
+- **(a):** moot.
+
+**The anomaly as it now stands.** Both sides separate a boundary layer, and both separated layers are dominated by new
+production:
+- the sharp-edge step at Re_h 5100 reads about 1.1 over 2 stations;
+- the smooth-crest flows read 1.4-2.4, and so do the wall-free DNS mixing layers.
+
+**Differences not yet examined, listed without ranking:**
+1. A fixed separation point (sharp edge) against a moving, pressure-driven separation. The layer is born thin with a
+   near-wall origin in the step, and APG-thickened in the hills.
+2. The step's very low inflow Re_θ (about 670) and its spanwise-periodic small domain.
+3. Only 2 step stations, at x/h 4 and 6. The curved step, rounded but with step-like geometry, reads 1.45.
+
+None is a hypothesis yet.
+
+## Instrument check (frozen before any computation; coordinator request 18:16Z). No new flows.
+
+**Environment.** `.venv` has numpy 2.5.5, but `requirements-turbmom.txt` pins numpy==2.5.3. The system interpreter
+has exactly the pinned versions: numpy 2.5.3, scipy 1.18.1. So the committed logs (system interpreter) *are* on the
+pinned versions, and the `.venv` is the one that drifts. This is reported to the coordinator. The instrument check runs
+on the pinned versions (system interpreter) with `OMP_NUM_THREADS=1`.
+
+### Reliability rule (R-rel)
+
+A per-flow reading counts only if:
+- it is finite at all three windows (0.05, 0.1, 0.2); and
+- max/min over the three windows is **≤ 1.3**.
+
+The value carried is the window-0.1 reading, as before.
+
+### Synthetic read-back (validates or rejects R-rel)
+
+**Truth profiles:**
+- **S1, analytic temporal mixing layer:** U = ½ erf(η) and −uv = A exp(−η²). This is the exact self-similar
+  momentum balance, ∂U/∂t = −∂uv/∂y with δ ∝ t.
+- **S2:** the RM94 SHL05 case-1 last profile (uvw.13).
+
+The truth is the a24 per-flow statistic read on the dense, noise-free profile: 2000 points for S1, the native grid for
+S2.
+
+**Degraded reads.**
+- Resample to N points evenly spaced over ±2 δ_ω about the stress peak, with N ∈ {15, 25, 40}.
+- Add Gaussian noise: to uv, σ_uv ∈ {0, 3%, 6%} of the peak; to U, σ_U = 0.5% of ΔU.
+- 20 realisations per setting. The seeds are fixed (0..19).
+- Each realisation is read at the three windows by the unchanged a24 code. The data rule (≥ 8 points) applies.
+
+**Validation criteria for R-rel**, pooled over all noisy settings (σ_uv > 0):
+- **(V1):** among reads that pass R-rel, |reading(0.1)/truth − 1| ≤ 0.25 in at least 90%.
+- **(V2):** among reads with |reading/truth − 1| > 0.25, R-rel rejects at least 70%.
+
+The two criteria are judged separately.
+
+**Outcomes:**
+- **V1 and V2 hold:** R-rel is adopted.
+- **V1 fails:** R-rel is not a sufficient filter. Readings on noisy or measured data are declared **unusable**, and only
+  noise-free readings (DNS, LES and analytic fits) count.
+- **V1 holds and V2 fails:** R-rel is adopted, and it is reported as conservative in the wrong direction (it lets
+  through less than it should not).
+
+### Re-tabulation (no new data)
+
+Every existing per-flow reading in carried facts 17-23 is recomputed by one script at the three windows, with station
+and point counts, and marked pass or fail under R-rel:
+- a17: hill 5600 and 10595, hump WRLES, step DNS (2 stations);
+- a18: curved step;
+- a20 and a22: Coleman C, A and B;
+- a23: the 29 Xiao hills;
+- a24: the 8 Tier-A flows, the round jet and the 2 Tier-B jets;
+- a26: wall-jet outer.
+
+**Data class:** DNS/LES/fit or measured. Any difference from a logged value is reported.
+
+**Conclusions re-examined under R-rel:**
+1. the excess in smooth-crest separations;
+2. flat-plate bubbles below the surface;
+3. the step at about 1.1;
+4. the H6 refutation (Mehta C05);
+5. free-shear flows carry the excess;
+6. the wall-jet refutation;
+7. a23 level and dose-response.
+
+For each: survives, falls, or becomes "no reliable reading".
+
+**Scripts:**
+- `sketches/a27_synthetic_readback.py`;
+- `sketches/a27_retabulate.py`.
+
+Both are committed before their single runs, after the coordinator's acknowledgement.
+
+**Audition 27 (instrument check, frozen at db38adc, GO 18:19Z).** The scripts were committed at 07adcb2 and 9f1ddcb
+before their single runs. 9f1ddcb added the coordinator's V1/V2 split and the version headers before any run.
+Interpreter: python 3.13.18, numpy 2.5.3, scipy 1.18.1 (the pin).
+
+**Synthetic read-back** (`a27_synthetic_readback.log`).
+- **By the frozen rule: V1 FAILS.** None of the 240 noisy reads passes R-rel, so V1 is undefined, and undefined is
+  not ≥ 0.9. V2 holds at 1.00. **Outcome as frozen: readings on noisy or measured data are UNUSABLE; only noise-free
+  readings count (DNS, LES, analytic fits).**
+- **Split by data class (coordinator addition):**
+
+  | Setting | Reads | Pass R-rel | Off by > 25% |
+  |---|---|---|---|
+  | Measured-like: N 15-25, uv noise 3-6% | 160 | 0 | 155 |
+  | DNS-like: N 40, uv noise 0 (U noise 0.5% still on) | 40 | 1 | 22 |
+
+  **R-rel can certify neither class from resampled profiles.**
+- **The finding that matters: sparse sampling biases the statistic LOW, with or without noise.**
+  - Noise-free N = 15 reads 0.53-0.65 against truths of 1.29 and 1.51; N = 25 reads about 0.72; N = 40 reads about
+    1.0-1.1.
+  - Adding noise *raises* the N = 40 reading: 1.14-1.57.
+  - The cause is plausibly the linear interpolation of sparse points onto the 600-point grid, which flattens U″ and
+    τ″ between the nodes.
+  - **So a low reading on sparse data is what the artefact produces.** Both measured refutations (Mehta C05 1.05 and
+    the wall jet 1.05) are artefact-compatible.
+- **Dense truths:**
+  - S1 (analytic) forks 1.40 / 1.29 / 1.41, max/min 1.09.
+  - S2 (RM94 uvw.13, DNS) forks 2.17 / 1.51 / 1.35, max/min 1.60. That **fails R-rel even noise-free and dense**: the
+    free-shear DNS reading is window-sensitive in its *value*.
+
+**Re-tabulation** (`a27_retabulate.log`, window 0.1, with forks and R-rel).
+
+| Flow | Class | Reading (forks) | R-rel |
+|---|---|---|---|
+| Hills 5600 / 10595 | DNS | 1.63 / 1.77 | PASS |
+| Hump WRLES | LES | 1.46 | PASS |
+| Curved step | LES | 1.50 | PASS |
+| **Step DNS** | DNS | **1.04 (1.08, 1.08)**; 2 stations, 212 points | **PASS** |
+| Coleman A / B / C | DNS | 0.75 / 0.70 / 0.68 | PASS |
+| Xiao | DNS | 1.41-2.19 | PASS 28/29 (alph15-10929-2024 fails at 1.36) |
+| RM94 case 2 | DNS | 1.46 | PASS |
+| RM94 cases 1 / 3 | DNS | 1.56 (1.96, 1.40) / 2.24 (2.80, 1.87) | fail; every fork ≥ 1.40 |
+| HCG round-jet fit | fit | 1.69 | PASS |
+| Cimarelli | digitised | 2.04 | PASS, but does not count under the V1 outcome |
+| vRH14 | digitised | | fail |
+| Mehta C01-C05 | measured | max/min 1.4-3774 | fail, all five |
+| Wall-jet outer | measured | max/min 5.7 | fail |
+
+Differences from logged values:
+- Step 1.04 here against a17's 1.09.
+- Hump 1.46 against 1.44.
+
+Both come from a24_common's truncation at argmax U, which a17 did not apply. Every other value matches its log.
+
+**Which conclusions survive (noise-free readings only, as frozen):**
+1. **Smooth-crest separations carry the excess: SURVIVES.** Hills, hump, curved step and 28/29 Xiao all pass at
+   1.41-2.19.
+2. **Flat-plate bubbles sit below the attached surface: SURVIVES.** 0.68-0.75, all pass.
+3. **Step at about 1.1: SURVIVES as a reliable reading** (1.04-1.08). It is still 2 stations of one DNS. **The step
+   anomaly is real for this DNS.**
+4. **H6 refutation by Mehta C05: FALLS.** There is no reliable reading. The verdict stays as recorded, but its
+   evidence is void. H6 as a *single* wall-distance variable is still dead on reliable data: curved step 1.50 against
+   Coleman C 0.68 at equal d_wall/δ_ω, and both pass.
+5. **Free-shear flows carry the excess: SURVIVES qualitatively, not in value.**
+   - Reliable: RM94 case 2 at 1.46 and the HCG fit at 1.69.
+   - RM94 cases 1 and 3 fail R-rel, but all their forks are ≥ 1.40.
+   - "≥ 1.4" holds for every DNS and fit fork. The magnitude is window-dependent.
+6. **Wall-jet refutation of the free-shear default: FALLS.** No reliable reading, and it is artefact-compatible.
+7. **a23:** the level result **SURVIVES** (28/29 pass, all ≥ 1.41). The dose-response refutation stands, on the same
+   noise-free readings.
+
+**Net:** the DNS/LES-only picture is what survives:
+
+| Separation class | Reading |
+|---|---|
+| Free shear and smooth-crest separations | about 1.4-2.2 |
+| Sharp-edge step | about 1.05 |
+| Flat-plate bubbles | about 0.7 |
+| Attached layers | 1 by construction |
+
+No variable tested orders this:
+- K_max, age, d_wall/δ_ω alone, reverse flow and inherited fraction all failed;
+- the instrument cannot read measured data.
+
+## Common-density control (frozen before any computation; coordinator request 18:45Z)
+
+**Question.** Is the DNS/LES contrast an artefact of different sampling density? The contrast is bubbles about 0.7,
+the step about 1.05, and crest separations 1.4-2.2. The a27 read-back showed a low bias from sparse sampling even
+without noise.
+
+**Cases:**
+- Coleman A, B and C (bubbles);
+- step DNS;
+- Krank hills 5600 and 10595, hump WRLES and curved step (crest separations);
+- RM94 case 2 (free shear, reported only).
+
+The stations are those of a24/a27 (RM94 case 2: its primary stations).
+
+**Native density.** For every station, the raw points within ±δ_ω of the stress peak, counted with the a24
+`raw_points_in_window`. The tabulation reports min, median and max per case.
+
+**Common density.**
+- **N_c** = the smallest per-case median of in-window points over the 8 cases, which is the sparsest case's density.
+  It is also run at **N_c/2**, rounded down.
+- **Subsampling:** each station is re-gridded to evenly spaced y with spacing h = 2δ_ω/N_c over its whole segment, so
+  that ±δ_ω holds about N_c points. U and uv are linearly interpolated from the native profile.
+- The re-gridded station is read by the unchanged a27 path: the three windows, the per-flow statistic, the data rule
+  (≥ 8 points) and R-rel.
+
+**Pass rule, declared now, at N_c:**
+- **The contrast survives** if all of these hold:
+  - each Coleman case reads ≤ 0.9;
+  - the step reads ≤ 1.2;
+  - each crest separation (both hills, the hump and the curved step) reads ≥ 1.3;
+  - every one of these 8 readings passes R-rel.
+- **Otherwise the ordering is a sampling artefact,** with the failing items named.
+- **N_c/2:** reported with the same rule, as a stress test. Stations that fail the data rule there are reported as
+  unscorable.
+- **RM94 case 2:** reported with its R-rel status, with no threshold.
+
+**Script:** `sketches/a28_common_density.py`, committed before its single run, after the coordinator's
+acknowledgement.
+
+## Next foundation for `wildcard`: one page, paper only (coordinator request 18:46Z)
+
+**Which requirement kills each of the six variables tried for the excess on/off.** The lesson is that most should have
+been rejected on paper, before any data.
+
+| Variable | Requirement (requirements.md) | Data verdict |
+|---|---|---|
+| K_max = (ν/U_e²) dU_e/dx (a23) | **R1/R10**: needs an edge velocity U_e, which is undefined in enclosed and free flows; **R4**: "upstream of separation" is a flow label | dose-response refuted |
+| Age x_s/θ0 (a19) | **R4/R10**: needs a separation point and an upstream θ0, which are labels, undefined without separation | dead (H3) |
+| d_wall/δ_ω (H6, a24) | **R10**: ambiguous with two walls, and δ_ω needs a profile extremum pair; **L8**: no wall-distance form in the separated layer | dead as a single variable (curved step 1.50 against Coleman 0.68 at equal value) |
+| Reverse-flow fraction r_b and λ (a25) | **R1**: built from the velocity itself, not its differences, so frame-dependent | does not order |
+| Inherited fraction Q_in (d1) | **R4**: needs the separation station; non-local by label | does not order |
+| Acceleration history and crest geometry (H1, R1-rival; a20, a24) | **R4**: a geometry or history label | contradicted by the wall-free DNS |
+
+**What kind of object has not been tried.** Every candidate was a *scalar read off the mean profile or the geometry at
+a labelled station*. None was a *field* defined everywhere by an operator acting on turbulence quantities.
+Requirements R1, R2, R4, R10 and R11 together point to exactly that class:
+- an elliptic or integral field with wall boundary conditions;
+- whose length scale comes from the turbulence (for example L = k^{3/2}/ε), not from the mean profile.
+
+The prior candidates read the mean profile; this class does not. The obvious member is an elliptic blocking field:
+- **Equation:** L² ∇²φ − φ = −1 in the fluid, with φ = 0 at walls.
+- **Behaviour:** φ → 1 where the wall is many L away.
+- This is Durbin's elliptic relaxation, as a scalar.
+
+**Checked against requirements on paper:**
+- **R1, R2:** pass; a scalar Helmholtz problem.
+- **R3:** L comes from k and ε.
+- **R4:** no label; the only input is the wall boundary condition.
+- **R7:** φ ~ y/L near a wall, so it can deliver the y³ stress falloff with the right coupling.
+- **R10:** defined in enclosed flows, free flows, corners and reversed flow.
+- **R11:** one elliptic solve per iteration in 1-D and 2-D from the same operator.
+- **Avoids** the judged negatives "walls as the only limiter on a carried length" (Results 53, 54, 62): φ does not
+  limit a length, it gates the free-shear default.
+- **Risk, named:** if L is taken from a transported k-ε pair, carried fact 16 (transported time-scale history dead by
+  declared rule) presses on it. The proposal must say φ carries *geometry seen through the turbulence scale*, not
+  history.
+
+**Why it is not already dead.** H6 died because d_wall/δ_ω is the same for the curved step and Coleman C (0.64), yet
+they read 1.50 and 0.68. φ measures wall distance in units of the **turbulence** length L, not δ_ω.
+- In the Coleman bubble, the stress-carrying turbulence is the lifted, thick upstream boundary layer, with a large L.
+- In the curved-step layer, the new turbulence is thin, with a small L.
+- So d/L could differ between them by a large factor where d/δ_ω does not.
+
+**First decisive test (to be frozen, not run).** Compute d_wall/L, with L = k^{3/2}/ε at the stress peak, on the
+committed DNS that carry k and ε (or dissipation).
+- Xiao and Krank carry it. Whether Coleman and the curved step do must be checked from the READMEs first.
+- If d/L does **not** separate Coleman C from the curved step by at least 2x at matched d/δ_ω, φ is dead on paper's
+  first contact, as H6 was.
+
+**Recommendation for the series:** close the excess series as phenomenology. Keep the common-density-checked DNS/LES
+table as a standing consistency exam. Open this elliptic-field foundation only through the claim lane:
+1. a charter;
+2. the prior-art check (Durbin 1991, 1993; Manceau and Hanjalić's elliptic blending);
+3. the d/L test, frozen first.
+
+**Audition 28 (common-density control, frozen at 404a8d2, GO 18:46Z), one run.** Script committed at 6fc7c47; log
+`a28_common_density.log`; pinned interpreter.
+
+**Native in-window points per station** (min / median / max):
+
+| Case | Points |
+|---|---|
+| Coleman A | 127 / 153 / 154 |
+| Coleman B | 162 / 165 / 166 |
+| Coleman C | 186 / 200 / 201 |
+| Step | 145 / 146 (2 stations) |
+| Hill 5600 | 49 / 103 / 123 |
+| Hill 10595 | 92 / 203 / 229 |
+| Hump | 17 / 68 / 117 |
+| Curved step | 26 / 85 / 90 |
+| RM94 case 2 | 155 / 169 / 181 |
+
+**By the frozen rule: the contrast SURVIVES** at N_c = 68 (the hump's median) and also at N_c/2 = 34. All 8 readings
+pass R-rel.
+
+| Case | At N_c = 68 | At N_c/2 = 34 |
+|---|---|---|
+| Coleman A/B/C | 0.74 / 0.70 / 0.67 | 0.67-0.74 |
+| Step | 1.04 | 1.09 |
+| Hills | 1.64 / 1.81 | 1.68 / 1.74 |
+| Hump | 1.44 | 1.45 |
+| Curved step | 1.51 | 1.51 |
+
+The window-0.05 fork drops at 34 points, but R-rel still passes everywhere.
+
+**Reported, outside the rule:** RM94 case 2 falls to **1.35** at 68 points and **1.21** at 34, from 1.46 native. Its
+window-0.05 fork stays the highest. The free-shear DNS value is density-sensitive below about 70 points across ±δ_ω,
+while the wall-bounded DNS/LES cases are not. So conclusion 5 ("free shear carries the excess") should be held
+qualitatively, and only at native DNS density.
+
+**Net:**
+- The DNS/LES contrast of bubbles 0.7, step 1.05 and crest separations 1.4-1.8 is **free of the sampling bias**
+  within this range of density.
+- The measured data that failed a27 had about 8-50 points in the window, so they sit below this range. That is
+  consistent with the a27 low bias.
