@@ -949,3 +949,35 @@ Papers to register (for the coordinator): Thiele & Jakirlić 2007; Johansson & D
 Manceau, Wang & Laurence 2001 (JFM 438, 307); Parneix, Laurence & Durbin 1996 (CTR, NTRS 19970014655); Wegt, Maduta
 & Jakirlić 2022 (ECCOMAS abstract); Woodruff (NTRS 20140003898); Stoellinger, Heinz & Saha 2015 (NNFM 130);
 Borello & Orlandi 2011 (FTC). The full register lines are in my report to the coordinator.
+
+**Audition 9 (I17) kill test: KILLED on (a), (b) and (c); (d) passes.** Screen-grade; `sketches/a9_i17_ellrelax.py`
+(committed at 25f2984 before running) + `.log`.
+- **Fit (HJ 2000, y/h 0.1-0.7).** C1 = 6.0 (on the script's declared bound), C2 = −0.13, C_L = 0.075. The fitted
+  τ/k is within 4% across y/h 0.1-0.6 and 5% low at 0.7. Four of five starts converge to the same point.
+- **(a) Channel.** HJ 550 misses by more than 10% at 5 of 5 points (−11 to −20%). HJ 950 passes (−1 to −7%).
+- **(b) Couette, LM 500.** Both boxes miss by more than 15% at 7 of 9 points. The prediction is right at y/h 0.2-0.3
+  (−2 to −3%) and then falls to 0.09-0.10 at the centre, against a measured 0.23.
+- **(c) Rise toward the centre.** The predicted change in τ/k from y/h 0.3 to 0.97 is −0.090 (100π) and −0.094 (20π),
+  against a measured +0.034. The model trends the wrong way.
+- **(d) C_L.** C_L = 0.075 ≥ 0.05, so the fit does not reduce to the local link.
+
+Post-hoc diagnostic (`sketches/a9_i17_posthoc.py` + `.log`, run after the verdict, not part of the test). Other
+constants do not change the sign of the trend:
+- C1 above the bound (10 and 20) still falls in the Couette core.
+- Textbook constants (C1 1.8, C2 0.6, C_L 0.1-0.4; Durbin's C1 1.22) give negative τ in the Couette core and wrong
+  channel values. This is the near-degeneracy of anomaly 2: uv = (k/ε)(P_uv + k f + T_uv), so small errors in f
+  become large errors in τ.
+
+Reading: with measured k, ε, ⟨vv⟩, S and T_uv as inputs, the elliptic relaxation of the uv redistribution makes τ/k
+fall toward the Couette centre, not rise. The screened-Poisson average of the source does not carry the same-sign
+shear "adding up" that the charter proposed. The fact to carry, screen-grade and within this test's frozen-input
+form: an elliptic relaxation of the Durbin 1993 form on the uv redistribution, with LRR-IP homogeneous part, does not
+give the Couette-core rise of τ/k.
+
+**I17 status:**
+- The separated-family half is closed by prior art (step 0).
+- The wall-family half is killed by the declared test.
+- I17 is therefore dropped.
+
+Audition count since the class-statement foundation closed: 9 ideas, of which only I16 passed an audition (then
+D52, a judged negative).
