@@ -104,7 +104,20 @@ restriction to C_f is essential (it would not contradict the theorem).
 
 ### 7. SEEN
 
-D45 (statement, check script, part 4 top-hat family: round/plane → 1.0016); the wildcard sketches a4_* (screen-grade).
+Searched on 2026-12-12 (lessons.md, 4b31a3a): `grep -i "round/plane|round_plane|S:round_jet"` over validation/*.log,
+reports/turbmom_results/*.md, data/*/README* and reports/turbmom_derivations.md. Every committed round/plane value
+found, and why it does not bear on the theorem:
+
+| Source | Closure | round/plane | In C_f? |
+|---|---|---|---|
+| D45 check log (`validation/turbmom_d45_class_bound.log`), Result 56 closed forms | uniform ν_t = c U_s y_½; l = β y_½; ν_t ∝ f | 1.066, 1.061, 1.055 | yes; consistent (> 1) |
+| Results 56, 58, 59 (`turbmom_unify_region.log`, `turbmom_shape_apriori.log`, `turbmom_region_apriori.log`) | ν_t = Λ W √τ_R F(q̂): W and τ_R are functionals of the profile | 0.29-0.90 (0.44 uniform F; 0.70 measured shapes; 0.90 sfrac^0.75) | no (functional prefactor; these also give wake/jet up to 1.07, which D45 excludes for class C, consistent with their being outside it) |
+| the principle and Results 52-54, 57, 60-63 (`turbmom_unify_*.log`, `turbmom_finite_eddy.log`, `turbmom_freeshear_*.log`, `turbmom_entrain_apriori.log`, `turbmom_heldout_r61.log`) | stress fraction τ/τ_R, distance to the region front, axis factor (r/R)^q, entrainment front, carried history | 0.41-0.97 (R61 0.81-0.82) | no (functionals of the profile and explicit position) |
+| Results 36, 41, 53, 54, 62, 65, 74, 90, 96, 97 and the scorecards (`turbmom_scorecard_k.log`, `turbmom_r62_wakes.log`, `turbmom_r65_cmu_state.log`, `turbmom_r74_kwidth.log`, `turbmom_r90_*.log`, `turbmom_r96_freeshear.log`, `turbmom_r97_freeshear.log`) | transported fields: k-ω 2006, SA, k-L, H-σ, the K series | k-ω 0.85; others as logged | no (transported fields) |
+
+Also seen: D45 (statement, check part 4: the top-hat family's round/plane → 1.0016), the prior-art report
+`round_plane_class_statement.md`, and the wildcard sketches a4_* (screen-grade). No committed member of C_f gives
+round/plane ≤ 1.
 
 ### 8. Unresolved
 
