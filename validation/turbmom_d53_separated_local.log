@@ -1,0 +1,85 @@
+0. invariance under U -> aU, lengths -> bL, p -> a^2 p, uv -> a^2 uv (sympy; 0 = invariant):
+   s1 = -uv/DU^2: 0
+   s2 = nu_t/(DU delta): 0
+   g1 = d_pk/delta: 0
+   g3 = (delta/DU^2) dp/ds: 0
+   g4 = delta/R: 0
+   age = x_s/theta0: 0
+   g2 = lambda = DU/(Umax+Umin): ratio of velocities, invariant under U -> aU (0 = 0 )
+1. per-column layer quantities (data step)
+   theta0 used: hump 0.003 c; step alpha0 0.150 H, alpha6 0.152 H (x/H = -4 Pitot)
+   flow   x      DU     lam   d_w     b_uv    th_ml   -uv/DU2  nut/(DU dw)  dpk/dw  age   dp/dx    curv
+   hump    0.700 1.174 1.09 0.0168 0.0089 0.0056 0.0074  0.0075      1.49   11.7 -0.013 +1.14
+   hump    0.725 1.172 1.09 0.0204 0.0141 0.0065 0.0099  0.0103      2.05   20.0 -0.258 +0.61
+   hump    0.751 1.180 1.12 0.0285 0.0172 0.0080 0.0113  0.0113      2.05   28.7 -0.030 -0.06
+   hump    0.776 1.212 1.17 0.0328 0.0246 0.0097 0.0111  0.0116      2.02   37.0 -0.146 +0.07
+   hump    0.801 1.251 1.26 0.0406 0.0319 0.0117 0.0130  0.0132      1.87   45.2 -0.181 +0.39
+   hump    0.825 1.296 1.38 0.0504 0.0343 0.0136 0.0145  0.0150      1.59   53.5 -0.195 +0.07
+   hump    0.850 1.330 1.48 0.0611 0.0490 0.0152 0.0130  0.0130      1.36   61.7 -0.100 -0.55
+   hump    0.875 1.356 1.54 0.0621 0.0590 0.0161 0.0120  0.0136      1.36   69.9 +0.108 -1.17
+   hump    0.899 1.378 1.60 0.0669 0.0639 0.0169 0.0118  0.0136      1.24   78.1 +0.308 -1.16
+   hump    0.924 1.383 1.61 0.0759 0.0712 0.0179 0.0126  0.0153      1.06   86.3 +0.426 -1.08
+   hump    0.950 1.362 1.58 0.0763 0.0590 0.0176 0.0149  0.0164      0.96   94.8 +0.711 -1.79
+   hump    0.974 1.342 1.51 0.0788 0.0712 0.0181 0.0151  0.0165      0.82  103.1 +0.820 -1.94
+   hump    0.999 1.311 1.42 0.0816 0.0687 0.0187 0.0177  0.0212      0.73  111.3 +1.162 -0.37
+   hump    1.026 1.264 1.33 0.0827 0.0662 0.0192 0.0167  0.0168      0.75  120.3 +1.085 -1.89
+   hump    1.050 1.198 1.19 0.0786 0.0712 0.0191 0.0175  0.0224      0.60  128.5 +1.186 -2.74
+   hump    1.075 1.150 1.11 0.0879 0.0614 0.0198 0.0213  0.0247      0.48  136.7 +0.857 +2.10
+   hump    1.100 1.083 1.00 0.0929 0.0590 0.0200 0.0233  0.0251      0.56  144.9 +0.555 +5.01
+   step0   1.000 1.044 1.07 0.5269 0.2000 0.2018 0.0065  0.0065      1.71    6.7 -0.003 -0.06
+   step0   1.500 1.100 1.19 0.6538 0.3000 0.2200 0.0058  0.0058      1.38   10.0 -0.003 -0.03
+   step0   2.000 1.137 1.30 0.8050 0.4000 0.2378 0.0053  0.0053      1.12   13.4 -0.002 -0.04
+   step0   2.500 1.186 1.44 0.9517 0.5000 0.2522 0.0053  0.0058      0.63   16.7 +0.002 -0.53
+   step0   3.000 1.196 1.49 1.0157 0.5000 0.2548 0.0071  0.0076      0.49   20.1 +0.006 -0.74
+   step0   4.000 1.157 1.42 1.0377 0.5000 0.2705 0.0090  0.0093      0.39   26.7 +0.037 +0.00
+   step0   5.000 1.005 1.07 1.1469 0.7000 0.2926 0.0114  0.0118      0.26   33.4 +0.035 +0.38
+   step0   5.500 0.912 0.90 1.1730 0.6000 0.2992 0.0120  0.0124      0.26   36.8 +0.032 +0.39
+   step0   6.000 0.807 0.73 1.2158 0.6500 0.2997 0.0127  0.0131      0.41   40.1 +0.026 +0.34
+   step6   1.000 0.931 0.89 0.5108 0.1000 0.2023 0.0068  0.0070      1.96    6.6 -0.002 -0.07
+   step6   1.500 1.012 1.05 0.6846 0.3000 0.2237 0.0064  0.0065      1.31    9.9 -0.003 -0.03
+   step6   2.000 1.073 1.20 0.8399 0.4500 0.2473 0.0053  0.0053      1.07   13.2 -0.004 -0.01
+   step6   3.000 1.128 1.36 1.1719 0.7500 0.2801 0.0050  0.0050      0.60   19.7 +0.003 -0.06
+   step6   4.000 1.120 1.37 1.1915 0.8000 0.2933 0.0074  0.0075      0.59   26.3 +0.017 -0.07
+   step6   5.000 1.074 1.29 1.2862 0.7000 0.3105 0.0090  0.0090      0.47   32.9 +0.024 -0.04
+   step6   6.000 0.984 1.11 1.4605 0.9000 0.3293 0.0090  0.0090      0.41   39.5 +0.021 +0.01
+
+2. joint exact match in (d_pk/delta, lambda): hump/step ratio at hump points inside the step hull (Delaunay linear interpolation)
+   delta_omega s1: n  5  median 2.39  range 1.18-3.26  at the uv error edge 1.99  counts (> 1.44)
+   delta_omega s2: n  5  median 2.78  range 1.18-3.27  at the uv error edge 2.32  counts (> 1.44)
+   b_uv        s1: n 11  median 2.12  range 1.21-2.40  at the uv error edge 1.76  counts (> 1.44)
+   b_uv        s2: n 11  median 1.39  range 1.03-2.41  at the uv error edge 1.15  EXCLUDED from the claim (<= 1.44)
+   theta_ml    s1: n  4  median 2.56  range 2.24-3.21  at the uv error edge 2.14  counts (> 1.44)
+   theta_ml    s2: n  4  median 3.14  range 2.89-3.73  at the uv error edge 2.62  counts (> 1.44)
+
+3. joint exact match in (d_pk/delta, lambda, dp/ds group): hump/step ratio at hump points inside the step hull (Delaunay linear interpolation)
+   delta_omega s1: 1 matched points (< 3): not scored
+   delta_omega s2: 1 matched points (< 3): not scored
+   b_uv        s1: 2 matched points (< 3): not scored
+   b_uv        s2: 2 matched points (< 3): not scored
+   theta_ml    s1: 0 matched points (< 3): not scored
+   theta_ml    s2: 0 matched points (< 3): not scored
+
+4. single-group matching, s1 (interpolation in the group; collapse = all ratios in [0.8, 1.2])
+   delta_omega g1  : n 14  median 2.55  range 1.24-3.44
+   delta_omega g2  : n 12  median 1.95  range 0.97-3.20
+   delta_omega g3  : n  8  median 1.66  range 1.20-2.02
+   delta_omega g4  : n 16  median 1.83  range 0.82-3.32
+   delta_omega age : n  4  median 1.30  range 0.94-1.50
+   b_uv        g1  : n 17  median 2.24  range 1.20-3.35
+   b_uv        g2  : n 12  median 1.95  range 0.97-3.20
+   b_uv        g3  : n  6  median 1.49  range 1.13-1.69
+   b_uv        g4  : n 16  median 1.64  range 0.82-2.90
+   b_uv        age : n  4  median 1.30  range 0.94-1.50
+   theta_ml    g1  : n 10  median 2.98  range 1.14-4.60
+   theta_ml    g2  : n 12  median 1.95  range 0.97-3.20
+   theta_ml    g3  : n  8  median 1.67  range 1.40-2.18
+   theta_ml    g4  : n 17  median 1.79  range 0.81-2.81
+   theta_ml    age : n  4  median 1.30  range 0.94-1.50
+
+5. age sensitivity to the hump theta0 (0.002-0.004 c), s1, delta_omega:
+   theta0 0.002: n 2  median 1.26
+   theta0 0.003: n 4  median 1.30
+   theta0 0.004: n 6  median 1.19
+
+summary: readings that count against the class (raw median > 1.44): ['2.delta_omega/s1', '2.delta_omega/s2', '2.b_uv/s1', '2.theta_ml/s1', '2.theta_ml/s2']
+         readings excluded: ['2.b_uv/s2']

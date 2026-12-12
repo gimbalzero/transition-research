@@ -1162,3 +1162,6 @@ The check script is `validation/turbmom_d53_separated_local.py`, with paths rela
    of each experiment (U → aU, lengths → bL, p → a²p, uv → a²uv), so the two data sets can be compared without
    shared reference scales. The matching argument (F(g_h) = F(g_s) when g_h = g_s, so the ratio is 1 up to data
    error) is stated as logic, not computed.
+D53 written (`reports/turbmom_derivations.md`), with check script `validation/turbmom_d53_separated_local.py` (+ log;
+committed at dc6098f before its first run; verify_logs OK). The claim is scoped to (d_pk/δ, λ) jointly, with 5 of
+6 readings above 1.44 raw. b_uv/s2 (1.39) is excluded, and g3 jointly is the open residual (0-2 hull points).
