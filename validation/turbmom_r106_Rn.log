@@ -1,0 +1,57 @@
+Result 106, configuration Rn: Result 61 ZPG/APG, interpolated delta99 in the edge cap, primary grid, caps as R1
+base commit c44ceff52451b27c264c4c5974ddaacc8789adc9; scorecard cfg = scorecard_k PRIMARY (full mode) + {"bl_edge": "interp"}
+cap multipliers: {"bl.march": 10, "brentq": 10, "cpflow.solve": 10, "klbl.march": 10, "klwidth.solve": 10, "komega.solve": 10, "rans1d.solve": 10, "sa.solve": 10, "sigma.march": 10, "sigma.mixing_layer_kl": 10, "sigma.parallel": 10, "sigma.parallel_komega": 10, "sigma.similarity": 10, "unify.mixing_layer": 10, "unify.symmetric": 10}
+
+1. Row values (repr, the scorer's values() on this configuration's jobs; note = scorer note)
+   Principle:
+   k-w 2006:
+   S-A:
+   Result 61:
+     zpg:1007               -6.121223709462287
+     zpg:1421               -5.031276833717325
+     zpg:2001               -3.3473261870437976
+     zpg:2537               -2.2364342840369367
+     zpg:3032               -1.6470228259937714
+     zpg:3274               -1.1260369673695814
+     zpg:3626               -0.9885143979529221
+     zpg:3969               -0.5418145996630597
+     zpg:4061               -0.42405241809252425
+     apg:b1n:600            -19.501770383340666
+     apg:b1n:1500           -5.314354355620276
+     apg:b1n:1800           -3.8301100303575697
+     apg:b1n:2100           -3.3269890139927205
+     apg:b1n:2300           -2.7112724833166846
+     apg:b2n:600            -24.191919687799558
+     apg:b2n:1500           -1.8245202149508644
+     apg:b2n:1800           -0.5283479119374213
+     apg:b2n:2100           -0.4878082551753593
+     apg:b2n:2300           1.1142157856587787
+     apg:m13n:600           -23.51874434825907
+     apg:m13n:1500          -4.330164511482149
+     apg:m13n:1800          -4.343476945704916
+     apg:m13n:2100          -4.015331938724254
+     apg:m13n:2300          -4.814908953010644
+     apg:m16n:600           -28.78321948425453
+     apg:m16n:1500          0.9129244474934683
+     apg:m16n:1800          0.9351098988969797
+     apg:m16n:2100          0.7236181144744558
+     apg:m16n:2300          -0.1678430310700696
+     apg:m18n:600           -28.856739877064065
+     apg:m18n:1500          5.849641152909046
+     apg:m18n:1800          8.946360827261813
+     apg:m18n:2100          9.808344587121587
+     apg:m18n:2300          3.257272811393719
+   K1:
+   K2 c1.0:
+   K2B c1.0:
+
+2. Loops per job (cap, tolerance, solves or steps, at_cap = ended at the cap without meeting the stop test; iteration counts are solver-path numbers)
+   Result 61|apg|b1n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap      0 iters 18  n_y 320, y1 0.3, dx_frac 0.02, steps 87878, edge interp, closure stress_length
+   Result 61|apg|b2n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap      0 iters 19  n_y 320, y1 0.3, dx_frac 0.02, steps 87878, edge interp, closure stress_length
+   Result 61|apg|m13n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap      0 iters 19  n_y 320, y1 0.3, dx_frac 0.02, steps 87878, edge interp, closure stress_length
+   Result 61|apg|m16n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap      0 iters 19  n_y 320, y1 0.3, dx_frac 0.02, steps 87878, edge interp, closure stress_length
+   Result 61|apg|m18n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap      0 iters 19  n_y 320, y1 0.3, dx_frac 0.02, steps 87878, edge interp, closure stress_length
+   Result 61|zpg|None: bl.march                    cap      400 tol 1e-09 calls   1 solves   5009 at_cap      0 iters 20  n_y 320, y1 0.3, dx_frac 0.02, steps 5009, edge interp, closure stress_length
+
+3. Knob check (solver-reported against configured: caps, grid n, first cell, max_step, dx_frac, edge function)
+   every recorded loop reports the configured value
