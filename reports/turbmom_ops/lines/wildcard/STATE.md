@@ -2300,3 +2300,27 @@ Adaptations of the frozen rule to this data set, made before the scoring run and
 **Scoring script:** `sketches/a23_param_hills_frozen.py`. It is the a20 statistic per case (a17 functions,
 reference and windows), Spearman ρ(K_max, statistic) over separating cases, the level test, and curvature × θ
 reported. Committed before its single run.
+
+**Audition 23 (seventh test, 29 parameterized hills, frozen at 47893b2), one run.** The script is
+`sketches/a23_param_hills_frozen.py` (committed at b5733e8 before the run) with its `.log`.
+
+**By the frozen rule:**
+- **Dose-response is REFUTED:** Spearman ρ(K_max, statistic) = **−0.25** over 29 cases (≤ +0.3). The forks give
+  −0.30 (window 0.05) and +0.14 (window 0.2).
+- **Level is SUPPORTED:** all 27 cases with K_max > 1e-6 have a statistic ≥ 1.3 (range 1.41-2.19). None is ≤ 1.1.
+- Reported: ρ(curvature × θ at separation, statistic) = +0.14 (+0.10, +0.13); no ordering.
+
+**Reading:**
+- Every hill in the family carries the excess, at 1.4-2.2. Its size is not graded by the magnitude of K_max over a
+  1174x range, and not by shoulder curvature × θ.
+- The two cases with K_max < 1e-6 (alph05-4071-4048 and -3036, 1.9e-7 and 7.2e-7) also carry it (2.03, 2.19).
+  **Caveat:** for them U_e is the column maximum of U, the declared fallback since no wall C_p is posted. On short,
+  tall α = 0.5 domains that maximum may sit in the core rather than at the layer edge, so these two K values are the
+  least trustworthy in the set.
+- The highest values, 2.0-2.2, are the α = 0.5 crest bubbles: short, young bubbles just after separation. That is
+  consistent with a19 (the excess is largest just after separation).
+- Combined with a20 and a22: the excess behaves like an **on/off property of hill-type, accelerated, smooth-crest
+  separations** (present at about 1.4-2.2 in all 32 such cases), not like a dose-response in the acceleration
+  parameter. The flat-plate bubbles (no acceleration, 0.68-0.75) and the sharp-edge step (about 1.1) lack it.
+- A carried field that "remembers" K would need to saturate. A threshold-like quantity is still consistent with all
+  cases; a graded K-memory is not.
