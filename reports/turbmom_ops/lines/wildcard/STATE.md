@@ -2531,3 +2531,18 @@ range of ρ is reported instead of a second pool.
   the splitter-plate wake at r = 0.9, or measurement noise? A decisive next test needs wall-free DNS with uv profiles
   that are not in the repository yet (the Moser, Rogers & Ewing wake profiles; a spatial or temporal plane jet or wake
   DNS with tabulated U and uv). Its reliability rule (window stability) must be frozen before it is read.
+
+**Point drawn from the a24 log, beyond the frozen verdict (no new run).** At the same median d_wall/δ_ω (0.64), the
+curved step reads 1.45 and Coleman C reads 0.68. The pooled ρ +0.64 is carried mainly by the 549 Xiao stations. So
+d_wall/δ_ω **cannot be the only variable**: two separated layers at equal wall proximity differ by 2x. Whatever turns
+the excess off in the flat-plate bubbles is something besides wall distance.
+
+**Sketch a25 (declared before the run; screen-grade).** Question: does the strength of the reverse flow separate
+Coleman A/B/C from the curved step at matched wall proximity?
+- **Measures:** λ = ΔU/(U_max + U_min) and the reverse-flow fraction r_b = −U_min/U_max, read per station from the
+  `sep_set` columns. These are not Galilean-invariant in free shear, so this is a wall-flow screen only.
+- **Station set:** stations with d_wall/δ_ω in [0.5, 0.8] from the a24 Part 2 set: Coleman A/B/C, the curved step,
+  the step DNS and the Xiao hills.
+- **Decisive test:** if the inter-quartile ranges of r_b for the Coleman stations and the curved-step stations
+  overlap, reverse-flow strength is **killed** as the second variable. If they are disjoint, it survives the screen,
+  and the Xiao and step stations are then checked for whether r_b orders the statistic (Spearman, reported).
