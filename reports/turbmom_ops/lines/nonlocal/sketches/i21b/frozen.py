@@ -74,7 +74,7 @@ def eta_grad(F, phi):
     return np.gradient(phi, F.eta, axis=1)
 
 
-def solve_komega(F, k_in, w_in, bc_bot, kbot=None, wbot=None, iters=4000, cfl=50.0, tol=1e-6, verbose=False):
+def solve_komega(F, k_in, w_in, bc_bot, kbot=None, wbot=None, iters=4000, cfl=1000.0, tol=1e-6, verbose=False):
     nx, ny = F.shape
     k = np.maximum(np.tile(k_in, (nx, 1)), 1e-10); w = np.maximum(np.tile(w_in, (nx, 1)), 1e-6)
     dt = F.dtau(cfl)
@@ -97,7 +97,7 @@ def solve_komega(F, k_in, w_in, bc_bot, kbot=None, wbot=None, iters=4000, cfl=50
     return dict(k=k, w=w, nut=k / wt, iters=it + 1, change=ch)
 
 
-def solve_sa(F, n_in, bc_bot, nbot=None, iters=4000, cfl=50.0, tol=1e-6, verbose=False):
+def solve_sa(F, n_in, bc_bot, nbot=None, iters=4000, cfl=1000.0, tol=1e-6, verbose=False):
     nx, ny = F.shape
     n = np.maximum(np.tile(n_in, (nx, 1)), 0.0); dt = F.dtau(cfl)
     for it in range(iters):

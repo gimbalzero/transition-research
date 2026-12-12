@@ -91,6 +91,8 @@ def run_case(name, F, uv, kk, targets, near, bcs):
                     else:
                         r = frozen.solve_sa(F, n_in, "neumann")
                 res[(model, bc, m)] = (peak_ratios(F, r, uv, targets, near), r["iters"], r["change"], time.time() - t)
+                print("  [%s %s %s bc %s m %g] its %d ch %.0e %.0fs ratios %s" % (name, F.shape, model, bc, m, r["iters"], r["change"], time.time() - t,
+                      " ".join("%.3f" % d["r"] for d in res[(model, bc, m)][0])), flush=True)
     return res
 
 if __name__ == "__main__":
