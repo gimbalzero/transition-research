@@ -1627,3 +1627,27 @@ arrives and the coordinator says go).** Script `sketches/a15_concavity_apriori.p
   ⅓.
 - **K3:** hump WRLES x/c 0.70-1.10 (a12 columns), step DNS x/h 4 and 6, hill Re_H 5600 x/H 0.5-4. K3 dies if
   c·L_lc < l_m/1.2 at more than ⅓ of the pooled points.
+
+**Audition 15 (a priori, the stress-concavity source) verdict, by the declared rule: DIES (screen-grade).** The
+script is `sketches/a15_concavity_apriori.py` (committed at 8a9173e before the run) with its `.log`. The result is
+identical at ε_τ = 0.01, 0.001 and 0.1: the regularisation does not enter in the bands tested, apart from one
+b2n median.
+
+c = 0.460, fixed on the hill Re_H 10595 peaks.
+
+| Test | Result | Detail |
+|---|---|---|
+| K1, ZPG BL | **DIES** | τ_tot is concave over 91-100% of η 0.1-0.6, and c·L_c exceeds 1.2 l_m at 100% of the points. The median c·L_c/l_m is 4.0-5.1, so the source would raise the outer length by about 4-5x. That decides it, not marginally |
+| K2, APG BL | **DIES** | 5 of 5 cases, with median c·L_c/l_m 1.7-2.4. **Caveat:** the declared "last station" (`idx[-1]`) has β = −1.23 to +0.15, not the cases' nominal APG β. So K2 did not sample the strong-APG region it was meant for. It dies anyway, and K1 decides alone |
+| K3, separated peaks | **passes** | c·L_lc/l_m is 1.25 (WRLES, n 21, 1.00-1.52), 1.45 (step DNS, n 2) and 1.11 (hill 5600, n 5). No point is below 0.83. The target length can reach the measured value in every separated layer |
+
+Reading: a source that drives the length toward c·√(τ/(−τ″)) does the right thing in separated and free shear
+layers, but the ZPG boundary layer's total stress is concave over its whole outer region. There L_c is 4-5 times
+the measured mixing length divided by c, so any source of this form that is strong enough to matter in the
+separated layer would wreck the ZPG outer layer (L3) unless its strength factor (l_t/L_c)² suppresses it. That
+factor is about (l_m/(c⁻¹·4.5 l_m))² ≈ 0.01 at equilibrium, but the source would grow as l rises. **Companion (3)
+is dropped.**
+
+The fact to carry (screen-grade): concavity of the stress profile does not distinguish a separated or free shear
+layer from the outer part of an attached boundary layer. Both are concave. What differs is c·L_c/l_m: about 1.1-1.5
+in separated layers and about 4-5 in the ZPG outer layer.
