@@ -564,3 +564,19 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
       mean shape within 2%, but v'² differing by 2.4 times after growth-rate scaling. That reading is limited to the
       stations compared.
 
+14. 2026-12-12, outcome of the single run of T6b. Coordinator GO at 19:47 UTC, with two wording conditions. Script at
+    3644faf, unchanged; log `sketches/t6b_wake_mean_premise.log`. Screen-grade and semi-blind.
+    - **T6b PASS by the frozen rule.** M = 0.0181 of the peak deficit, at y/b = 0.70; the combined reading uncertainty
+      there is 0.021. rms over 19 stations is 0.0101. The thinned grid gives the same M.
+    - **Wording condition 1.** The 0.02 pass line sits at about the reading uncertainty of a difference (1-1.5% per
+      curve). The pass means **no difference resolved by the digitisation**, not "equal to 2%".
+    - **Wording condition 2.** The compared stations are y/b 0.05-0.70 and 1.25-1.45; the outer flank 0.75-1.20 is
+      unreadable for the dashed curve and **is not compared**. The largest difference found is at the last inner
+      station, 0.70. The unforced/strongly forced pair has its largest difference at the same height. So the region
+      where the weak pair would most likely differ is exactly the one not compared.
+    - **Consequence for T6's A15 reading.** Over the compared stations, the unforced and weakly forced wakes show no
+      mean-shape difference resolvable at about 2%. Their β-scaled v'² differs by 2.4 times (T6). This is a
+      committed-data instance, limited to those stations and to the digitisation's resolution, of a mean shape that
+      does not fix the normal stresses (A15 for non-momentum components). The momentum flux −u'v' collapses under
+      the growth-rate scaling, as A36 requires (README, fig. 6d).
+
