@@ -363,3 +363,19 @@ parts of five others.
   6 step heights (hot-wire uncertainty ±18% there); Castro and Haque 1987 report stresses well above plane-layer
   values; Le and Moin 1995 show the step DNS near its plateau by one to two step heights and decaying after
   reattachment.
+
+## Nonlocal diagnostic: is the separated layer's excess stress carried by v′² at fixed −uv/v′²? (2026-12-12, stage before; N2, shallow)
+
+Report: [prior_art_reports/nonlocal_uv_over_v2.md](prior_art_reports/nonlocal_uv_over_v2.md) (verbatim). One source
+read in full (Guerin, Knopp et al. 2024); parts of four others.
+
+- **Published:** pressure-strain feeds v′² in separated shear layers (Fröhlich et al. 2005 for the hill; Le and Moin
+  1995 for the step); the separated layer's structure differs from the attached one (Guerin et al. 2024: R_uv 0.5-0.6
+  in a step's separated layer against 0.4 attached; Eisfeld 2021: plane-layer anisotropies).
+- **Values (reviewer's arithmetic from Eisfeld's tables):** −uv/v′² is 0.66-0.69 in the plane mixing layer and 0.68
+  in the boundary layer, so this ratio hardly separates the two flow types; R_uv and −uv/k do.
+- **Pitfalls:** in 2-D the exact production of −uv is u′²∂V/∂x + v′²∂U/∂y, and the item uses only the thin-layer
+  part; curvature, re-entrainment (Castro and Haque 1987) and low-frequency motion are published rival causes of
+  elevated normal stresses.
+- **Not found:** −uv/v′², v′²/ΔU² and R_uv at the stress peak compared on one footing across hump, step and hill
+  against the plane layer.

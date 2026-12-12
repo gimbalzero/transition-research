@@ -559,6 +559,22 @@
       "difference": "one curve -uv_max/dU^2 = f(int dx/delta_omega) claimed across step, hump, crest and flat-plate separations; nearest work not excluded",
       "report": "reports/turbmom_ops/prior_art_reports/nonlocal_C-SL.md",
       "second_check": null
+    },
+    {
+      "item": "nonlocal-uv-over-v2",
+      "kind": "idea",
+      "title": "Data check: is the separated shear layer's excess stress carried by v'2 at the plane layer's -uv/v'2?",
+      "stage": "before",
+      "date": "2026-12-12",
+      "commit": "ad41265",
+      "rating": "N2",
+      "confidence": "medium",
+      "depth": "shallow",
+      "read_in_full": 1,
+      "nearest": "Guerin, Knopp et al. 2024 (R_uv 0.5-0.6 in a step's separated layer vs 0.4 attached) with Eisfeld 2021 (mixing-layer anisotropies) and Froehlich et al. 2005 (pressure-strain feeds v'2 in the hill shear layer)",
+      "difference": "a test of whether the 1.2-1.4x excess in -uv/dU^2 is carried by v'2/dU^2 at fixed -uv/v'2, across hump, step and hill against the plane layer; nearest work not excluded",
+      "report": "reports/turbmom_ops/prior_art_reports/nonlocal_uv_over_v2.md",
+      "second_check": null
     }
   ],
   "owed": [
