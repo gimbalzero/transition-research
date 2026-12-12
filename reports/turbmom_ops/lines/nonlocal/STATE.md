@@ -757,3 +757,39 @@ x/c 0.90 even where its stress is 0.5-0.6: the k-ω stress peak sits off the mea
 
 Hill not run (declared). Earlier I21b numbers (up to commit 34a7b90) are superseded. SA's earlier hump ratio of about
 0.99 came from the spurious inflow spike that amendment 2 removed.
+
+### Candidate for review (2026-12-12; paper-first, NOT frozen, novelty check requested): what replaces the inherited scale
+
+**What I21 and I21b leave.** No upstream-inherited turbulence scale fits both the hump and the step: the hump needs
+about 3× the step's. With the mean field frozen, k-ω's hump deficit does not respond to the inflow state. The measured
+numbers point another way. In the I21b reductions, the peak −u′v′/ΔU² of the separated layer is 0.0138 / 0.0116 /
+0.0137 on the hump (x/c 0.80 / 0.90 / 1.00, separation at about 0.66), and 0.0071 / 0.0090 / 0.0126 on the step (x/H
+3 / 4 / 6, separation at 0). For comparison, the self-similar plane mixing layer is about 0.010-0.013 (literature range;
+the exact source still has to be fixed). These are the only numbers I have seen; they are disclosed here, and no other
+reduction was made.
+
+**Candidate (C-SL).** In a separated shear layer, the peak stress is not inherited from the upstream boundary layer.
+It relaxes toward the free-mixing-layer equilibrium −u′v′/ΔU² = c_ml, set by the layer's own ΔU and δ_ω (a non-local,
+two-point quantity, in the spirit of Villermaux 2025). The relaxation runs over a development distance counted in the
+layer's own thickness, ζ = ∫ dx/δ_ω from separation, with one universal shape f(ζ) whose start is set by the
+separating boundary layer: f(0) = (−u′v′/ΔU²) of the boundary layer at separation, measured on the ΔU and δ_ω of the
+layer. The hump separates with a thick layer that has been decelerating, so ζ grows fast and it is near equilibrium by
+x/c 0.80. The step separates with a thin layer, so it is still relaxing at x/H 3-4.
+
+**Paper-first route.** The derivation would start from the exact shear-stress transport in shear-layer coordinates
+(ξ, η/δ_ω), with the mean-flow similarity broken only by δ_ω(x). The closure assumptions, to be stated: pressure-strain
+and turbulent transport take their mixing-layer self-similar form scaled on ΔU and δ_ω (one constant each, taken from
+the mixing layer, not from these flows); the wall is felt only through ΔU(x). The output is a blind prediction of the
+peak −u′v′/ΔU² against ζ on flows not used here.
+
+**Falsifiable before any solver (data only).** Compute ζ(x) and the peak −u′v′/ΔU² along each committed separated flow
+(hump WRLES, step D&S and LMK, Krank hill, Xiao hills, Coleman bubbles) and test collapse onto one curve. Kill: a
+spread above ±20% at matched ζ across two or more geometries. Held out: the Xiao hills and the Coleman bubbles, not
+looked at before the freeze.
+
+**Known risks.**
+- Coleman flat-plate bubbles lose thin-layer validity before separation (fact 39).
+- k^1.5/ε lengths drift with Re (fact 38). C-SL uses δ_ω, not k^1.5/ε, which is deliberate.
+- The relaxation of mixing layers from initial conditions is classical: Bradshaw 1966 on the development length of a
+  free shear layer, and the Wygnanski and Oster papers on initial-condition effects. Novelty is likely low (N1-N2),
+  except perhaps in its use as the separated-flow closure.
