@@ -342,3 +342,33 @@ Script `sketches/s7_profile_gain.py`. Time box one hour.
   points at the entrainment region: the spatial jet's tail is fed by the entrainment inflow V, which the temporal jet
   does not have. A non-local functional that weights the tail is the one form of this line not yet tried; whether it
   can do so without the fragility the gain implies is the open question. Not pursued further today.
+
+### 2026-12-12, candidate S8 checked on paper: entrainment-velocity functional, dropped before running
+
+Idea from S7's lead: let ν_t depend on the entrainment ratio E = |V_e|/U_s, a non-local integral of ∂U/∂x across the
+half-layer (E ≈ S F(∞)/2 ≈ 0.056 for a Gaussian spatial plane jet; 0 for the temporal jet and → 0 for the far wake).
+Dropped on paper: (1) it is the integral of Bradshaw's extra strain (∂V/∂y = −∂U/∂x), i.e. backlog I6 moved from the
+point to the layer; (2) in the round jet V ∝ 1/r outside the layer, so an edge value of E needs a chosen radius (an R10
+choice); (3) it says nothing about the mixing layer, which needs the least ν_t per U_s δ_ω while having E → 0 in its
+small-ΔU temporal form. Not run.
+
+### 2026-12-12, sketch S9 declared (before running): is the jet/wake gap in the intensity or in the structure?
+
+Data first, no closure. The structure ratio a₁ = |u′v′|/k at the stress peak and its profile over ξ 0.5-1.5, for the
+spatial plane jet (GW76, AGARD SHL31: u′, v′, w′, u′v′), the temporal plane jets (vRH: digitised u′v′ and e;
+Cimarelli fig. 4: rms values, its flux φ₁₃) and the temporal plane wake (MRE unforced and weakly forced: normal
+stresses digitised; u′v′ from the identity with S = 0.060 and 0.105). Also k_peak/U_s².
+**Decision.** If a₁ agrees within ±15% between spatial and temporal flows while k_peak/U_s² differs by more than 30%,
+the gap is in the intensity: a closure must carry an energy-like variable (D47's source 1) to see it, and profile or
+kernel closures cannot. If a₁ differs by more than 30%, the gap is in the structure of the stress. Otherwise
+undecided. Script `sketches/s9_structure_ratio.py`. Time box one hour.
+
+**Outcome of S9 (2026-12-12, screen-grade; `sketches/s9_structure_ratio.out`). The gap is in the intensity.**
+Temporal against spatial plane jet: a₁ at the stress peak ×1.09 (Cimarelli) and ×1.15 (vRH), inside ±15%; k_peak/U_s²
+×1.50 and ×1.52 (0.127-0.129 against GW76's 0.085). By the declared rule the jet/wake gap is carried by the turbulence
+intensity, not by the structure of the stress: a closure that sees it must carry an energy-like variable (D47's
+source 1) or otherwise know the intensity. The temporal-wake class itself spreads both ways with initial conditions
+(MRE unforced: a₁ ×1.38 at k ×0.96; weakly forced: a₁ ×1.07 at k ×2.35; wake u′v′ from the identity with a Gaussian
+shape, so shape-assisted). Consequence for this line: a kernel on the mean profile is the wrong object for L5; the
+intensity difference between the temporal and spatial jet is what has to be predicted, which is an energy-budget
+question (advection by the spatial jet's decelerating core and entrainment inflow against pure time decay).
