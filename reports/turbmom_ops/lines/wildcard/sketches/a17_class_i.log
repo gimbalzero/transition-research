@@ -1,0 +1,53 @@
+0. dimension matrix rank 2, null space dimension 3 (5 quantities - 2 dimensions = 3)
+   D * [a b s] = [0, 0, 0, 0, 0, 0] (all 0: dimensionless); rank of [a b s] = 3 (3: a basis of the null space)
+
+========== window 0.1 delta  (primary) ==========
+viscous group nu_t/nu, median: wall 73; hill 5600 164; hill 10595 307; hump WRLES 828; step DNS 49
+(P) wall-row interior stress peaks (concave): 36 of 39 rows: b -0.03 g 0.23, b -0.00 g 0.20, b -0.00 g 0.23, b -0.03 g 0.22, b -0.03 g 0.23, b -0.01 g 0.24, b 0.01 g 0.23, b 0.00 g 0.21, b -0.02 g 0.19, b 0.04 g 0.32, b 0.03 g 0.29, b -0.03 g 0.34, b -0.02 g 0.24, b -0.02 g 0.27, b -0.00 g 0.29, b -0.02 g 0.22, b 0.03 g 0.22, b 0.03 g 0.33, b 0.01 g 0.26, b 0.01 g 0.26, b 0.05 g 0.19, b 0.05 g 0.24, b 0.01 g 0.24, b -0.03 g 0.27, b 0.00 g 0.27, b 0.02 g 0.22, b 0.02 g 0.28, b -0.02 g 0.34, b -0.01 g 0.27, b 0.07 g 0.40, b -0.00 g 0.26, b 0.00 g 0.21, b -0.01 g 0.18, b 0.04 g 0.21, b 0.05 g 0.21, b 0.05 g 0.21
+   hill 5600  : matched 3  median g_sep/g_wall 1.71  OUTSIDE [0.69, 1.44]   peaks (b -0.08, g 0.40) (b -0.02, g 0.51) (b 0.04, g 0.35) (b 0.12, g 0.35) (b 0.01, g 0.40)
+   hill 10595 : matched 5  median g_sep/g_wall 1.95  OUTSIDE [0.69, 1.44]   peaks (b -0.03, g 0.50) (b 0.01, g 0.49) (b 0.04, g 0.43) (b -0.02, g 0.36) (b 0.02, g 0.51)
+   hump WRLES : matched 6  median g_sep/g_wall 1.96  OUTSIDE [0.69, 1.44]   peaks (b -0.19, g 0.21) (b 0.07, g 0.33) (b 0.03, g 0.37) (b 0.05, g 0.39) (b 0.11, g 0.38) (b 0.08, g 0.41) (b 0.11, g 0.39) (b 0.14, g 0.38) (b 0.13, g 0.42) (b 0.10, g 0.38) (b 0.08, g 0.38) (b 0.10, g 0.35) (b 0.07, g 0.39) (b -0.08, g 0.39) (b -0.06, g 0.43) (b -0.12, g 0.48) (b -0.08, g 0.39) (b 0.16, g 0.35) (b 0.02, g 0.49) (b 0.14, g 0.38) (b 0.06, g 0.61) (b 0.08, g 0.42) (b 0.05, g 0.64)
+   step DNS   : matched 1 (< 3): not scored   peaks (b 0.04, g 0.25) (b 0.14, g 0.47)
+(F) wall reference points: 7022, concave 78%
+    leave-one-out error of the wall surface (200 samples): median 0.14, 90th pct 0.51
+   hill 5600  : concave 952 of 1798, matched 494  median 1.63  IQR 1.22-2.07  OUTSIDE
+   hill 10595 : concave 868 of 1670, matched 420  median 1.77  IQR 1.32-2.32  OUTSIDE
+   hump WRLES : concave 737 of 1763, matched 416  median 1.44  IQR 1.09-1.75  inside
+   step DNS   : concave 205 of 365, matched 116  median 1.09  IQR 0.90-1.44  inside
+    wall (a, b) range among concave points: a -0.53..0.40, b -0.65..0.18
+VERDICT window 0.1: (P) {'hill 5600': 1.705604671978582, 'hill 10595': 1.9492307686516928, 'hump WRLES': 1.957538493418562}  (F) {'hill 5600': 1.6263001120760177, 'hill 10595': 1.7691050121326017, 'hump WRLES': 1.4392297448264273, 'step DNS': 1.0913765881273276} -> NOT EXCLUDED for hump WRLES, step DNS
+hump vs step peaks (reported): hump (-0.19,0.21) (0.07,0.33) (0.03,0.37) (0.05,0.39) (0.11,0.38) (0.08,0.41) (0.11,0.39) (0.14,0.38) (0.13,0.42) (0.10,0.38) (0.08,0.38) (0.10,0.35) (0.07,0.39) (-0.08,0.39) (-0.06,0.43) (-0.12,0.48) (-0.08,0.39) (0.16,0.35) (0.02,0.49) (0.14,0.38) (0.06,0.61) (0.08,0.42) (0.05,0.64) | step (0.04,0.25) (0.14,0.47)
+
+========== window 0.05 delta ==========
+viscous group nu_t/nu, median: wall 73; hill 5600 165; hill 10595 307; hump WRLES 828; step DNS 49
+(P) wall-row interior stress peaks (concave): 36 of 39 rows: b -0.03 g 0.23, b 0.01 g 0.21, b 0.02 g 0.27, b -0.02 g 0.24, b -0.04 g 0.24, b 0.02 g 0.25, b 0.02 g 0.23, b -0.02 g 0.21, b -0.04 g 0.17, b 0.07 g 0.40, b 0.03 g 0.37, b -0.03 g 0.40, b -0.02 g 0.25, b -0.03 g 0.29, b 0.01 g 0.31, b 0.01 g 0.23, b 0.04 g 0.24, b 0.03 g 0.39, b 0.01 g 0.26, b 0.01 g 0.27, b 0.06 g 0.20, b 0.13 g 0.27, b 0.05 g 0.31, b -0.08 g 0.31, b 0.01 g 0.27, b 0.05 g 0.22, b 0.01 g 0.23, b 0.03 g 0.42, b -0.02 g 0.31, b 0.09 g 0.51, b -0.00 g 0.27, b 0.00 g 0.20, b -0.01 g 0.20, b 0.04 g 0.22, b 0.07 g 0.24, b 0.04 g 0.22
+   hill 5600  : matched 3  median g_sep/g_wall 1.70  OUTSIDE [0.69, 1.44]   peaks (b -0.08, g 0.40) (b -0.04, g 0.60) (b 0.05, g 0.32) (b 0.14, g 0.36) (b 0.00, g 0.43)
+   hill 10595 : matched 5  median g_sep/g_wall 1.98  OUTSIDE [0.69, 1.44]   peaks (b -0.03, g 0.50) (b -0.01, g 0.51) (b 0.04, g 0.44) (b -0.06, g 0.37) (b -0.01, g 0.60)
+   hump WRLES : matched 15  median g_sep/g_wall 1.24  inside [0.69, 1.44]   peaks (b -0.19, g 0.21) (b 0.07, g 0.33) (b 0.03, g 0.37) (b 0.05, g 0.39) (b 0.11, g 0.38) (b 0.08, g 0.41) (b 0.11, g 0.39) (b 0.14, g 0.38) (b 0.13, g 0.42) (b 0.10, g 0.38) (b 0.08, g 0.38) (b 0.10, g 0.35) (b 0.07, g 0.39) (b -0.08, g 0.39) (b -0.06, g 0.43) (b -0.12, g 0.48) (b -0.08, g 0.39) (b 0.16, g 0.35) (b 0.02, g 0.49) (b 0.14, g 0.38) (b 0.06, g 0.61) (b 0.08, g 0.42) (b 0.05, g 0.64)
+   step DNS   : matched 1 (< 3): not scored   peaks (b 0.12, g 0.30) (b 0.17, g 0.59)
+(F) wall reference points: 7022, concave 73%
+    leave-one-out error of the wall surface (200 samples): median 0.24, 90th pct 0.91
+   hill 5600  : concave 948 of 1798, matched 551  median 1.74  IQR 1.31-2.40  OUTSIDE
+   hill 10595 : concave 863 of 1672, matched 467  median 1.92  IQR 1.35-2.73  OUTSIDE
+   hump WRLES : concave 737 of 1763, matched 496  median 1.42  IQR 1.09-1.82  inside
+   step DNS   : concave 202 of 364, matched 126  median 1.12  IQR 0.79-1.44  inside
+    wall (a, b) range among concave points: a -0.61..0.40, b -0.56..0.26
+VERDICT window 0.05: (P) {'hill 5600': 1.703665468861604, 'hill 10595': 1.9766239046125635, 'hump WRLES': 1.2376816407123061}  (F) {'hill 5600': 1.736195908975672, 'hill 10595': 1.9168935963079725, 'hump WRLES': 1.4196644236269853, 'step DNS': 1.1239216331729702} -> NOT EXCLUDED for hump WRLES, step DNS
+hump vs step peaks (reported): hump (-0.19,0.21) (0.07,0.33) (0.03,0.37) (0.05,0.39) (0.11,0.38) (0.08,0.41) (0.11,0.39) (0.14,0.38) (0.13,0.42) (0.10,0.38) (0.08,0.38) (0.10,0.35) (0.07,0.39) (-0.08,0.39) (-0.06,0.43) (-0.12,0.48) (-0.08,0.39) (0.16,0.35) (0.02,0.49) (0.14,0.38) (0.06,0.61) (0.08,0.42) (0.05,0.64) | step (0.12,0.30) (0.17,0.59)
+
+========== window 0.2 delta ==========
+viscous group nu_t/nu, median: wall 74; hill 5600 165; hill 10595 306; hump WRLES 830; step DNS 49
+(P) wall-row interior stress peaks (concave): 37 of 39 rows: b -1.07 g 0.05, b -0.03 g 0.22, b -0.01 g 0.20, b -0.01 g 0.22, b -0.03 g 0.21, b -0.04 g 0.21, b -0.01 g 0.21, b 0.01 g 0.23, b 0.00 g 0.22, b -0.01 g 0.23, b 0.02 g 0.24, b 0.01 g 0.21, b -0.00 g 0.31, b -0.02 g 0.23, b -0.01 g 0.25, b -0.01 g 0.26, b -0.01 g 0.25, b 0.01 g 0.24, b 0.02 g 0.26, b 0.01 g 0.24, b 0.01 g 0.24, b 0.03 g 0.22, b 0.01 g 0.22, b -0.01 g 0.24, b 0.00 g 0.25, b 0.00 g 0.24, b 0.01 g 0.22, b 0.04 g 0.27, b -0.04 g 0.27, b 0.04 g 0.27, b -0.02 g 0.33, b -0.00 g 0.23, b -0.01 g 0.22, b -0.01 g 0.19, b 0.03 g 0.20, b 0.03 g 0.21, b 0.04 g 0.21
+   hill 5600  : matched 4  median g_sep/g_wall 1.64  OUTSIDE [0.69, 1.44]   peaks (b -0.09, g 0.43) (b -0.01, g 0.49) (b 0.02, g 0.39) (b 0.07, g 0.33) (b 0.01, g 0.39)
+   hill 10595 : matched 3  median g_sep/g_wall 2.29  OUTSIDE [0.69, 1.44]   peaks (b -0.03, g 0.50) (b 0.03, g 0.49) (b 0.05, g 0.42) (b 0.02, g 0.37) (b 0.07, g 0.43)
+   hump WRLES : matched 6  median g_sep/g_wall 1.65  OUTSIDE [0.69, 1.44]   peaks (b -0.19, g 0.21) (b 0.07, g 0.33) (b 0.03, g 0.37) (b 0.05, g 0.39) (b 0.11, g 0.38) (b 0.08, g 0.41) (b 0.11, g 0.39) (b 0.14, g 0.38) (b 0.13, g 0.40) (b 0.10, g 0.38) (b 0.08, g 0.39) (b 0.09, g 0.36) (b 0.06, g 0.40) (b -0.03, g 0.38) (b -0.04, g 0.42) (b -0.06, g 0.45) (b -0.05, g 0.37) (b 0.11, g 0.34) (b 0.04, g 0.46) (b 0.11, g 0.34) (b 0.07, g 0.48) (b 0.07, g 0.40) (b 0.05, g 0.64)
+   step DNS   : matched 1 (< 3): not scored   peaks (b 0.02, g 0.25) (b 0.10, g 0.39)
+(F) wall reference points: 7022, concave 78%
+    leave-one-out error of the wall surface (200 samples): median 0.11, 90th pct 0.34
+   hill 5600  : concave 951 of 1787, matched 453  median 1.88  IQR 1.59-2.54  OUTSIDE
+   hill 10595 : concave 863 of 1667, matched 401  median 1.94  IQR 1.65-2.60  OUTSIDE
+   hump WRLES : concave 764 of 1750, matched 304  median 1.50  IQR 1.22-1.76  OUTSIDE
+   step DNS   : concave 200 of 365, matched 81  median 1.13  IQR 0.97-1.25  inside
+    wall (a, b) range among concave points: a -3.19..4.12, b -3202.07..0.16
+VERDICT window 0.2: (P) {'hill 5600': 1.6445226202543601, 'hill 10595': 2.290688194519139, 'hump WRLES': 1.6465223046345874}  (F) {'hill 5600': 1.8759186248367126, 'hill 10595': 1.937005435222414, 'hump WRLES': 1.49882719146078, 'step DNS': 1.1339838124795574} -> NOT EXCLUDED for step DNS
+hump vs step peaks (reported): hump (-0.19,0.21) (0.07,0.33) (0.03,0.37) (0.05,0.39) (0.11,0.38) (0.08,0.41) (0.11,0.39) (0.14,0.38) (0.13,0.40) (0.10,0.38) (0.08,0.39) (0.09,0.36) (0.06,0.40) (-0.03,0.38) (-0.04,0.42) (-0.06,0.45) (-0.05,0.37) (0.11,0.34) (0.04,0.46) (0.11,0.34) (0.07,0.48) (0.07,0.40) (0.05,0.64) | step (0.02,0.25) (0.10,0.39)

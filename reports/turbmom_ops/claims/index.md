@@ -12,6 +12,7 @@ lemmas. Read the `paper` column and the coverage column first.
 |---|---|---|---|---|---|---|---|---|
 | [D48](D48.json) | partial: missing E5 (the definitions match the scored row: a code reading, no log line); the d2 comparison; the section 10 Statement (S_round wake = S_plane wake for class C) and its no-geometry-factor Consequence; the screen-grade position-dependent sketches of section 8 (excluded by rule) | 0 | 1 | 4 | 3 | 3 | 0 | 0 / 0 / 0 |
 | [D52](D52.json) | partial: missing E4-E6 and the corrected E5 (nu_t diverges at the channel centre); section 5.4 (which assumption the data contradict: A3 by about 50%, A1 by 10-26%); the withdrawn sigma_k bounds | 0 | 4 | 0 | 1 | 6 | 1 | 0 / 0 / 0 |
+| [D53](D53.json) | partial: missing the s2 readings for delta_omega and theta_ml; the (g1, g2, g4) curvature joint matches (delta/R estimate unvalidated); the single-group and age readings; the marginal readings and the per-reading bias tolerances (section 4); the pressure-gradient joint test, which could not be scored | 0 | 3 | 3 | 0 | 3 | 2 | 0 / 0 / 0 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -46,6 +47,22 @@ lemmas. Read the `paper` column and the coverage column first.
 | D52.E7 | conditional | symbolic | yes | The Couette-core k equation is autonomous in s = ln y (symbolic residual 0) and has the stated first integral (residual 0). |
 | D52.L | conditional | paper | no | Lemma: for every sigma_k > 0 and every wall-layer state, the closure's departure from equilibrium in a symmetric Couette core never grows toward the centre (D52 section 4). Read with D52.O, the closure (A1-A4 jointly) is refuted on those data. |
 | D52.O | observation |  | yes | In the committed Couette DNS budgets, P/eps at the centre (y/h 1.0) is at most 0.76 in all four readings, and at y/h 0.5 it is between 0.84 and 1.06 in all four: P/eps is lower at the centre than at mid-height. |
+
+## D53
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D53.A-err | assumption |  | no | Error budget: the hump PIV uv is high by at most 20% and the Driver & Seegmiller step LDV uv is low by at most 10% (the 10% band is assumed, not measured); a single F is required to reproduce each flow within a factor 1.2. These set the thresholds 1.92 (s1, s2) and 1.66 (m). |
+| D53.A-D3 | assumption |  | no | A-D3: linear Delaunay interpolation of the step surface in (d_pk/delta, lambda) is accurate enough; its error is not budgeted (leave-one-out median 15-20%, maximum 44-49%), hence medians are used. |
+| D53.A-abs | assumption |  | no | The hump PIV uv levels are taken as absolute, although the source README says they should be used qualitatively; if the hump bias exceeds 21-60% (by reading), the claim reduces to a statement about the measured data set. |
+| D53.E1 | exact | symbolic | yes | E1: the measure s1 = -uv_pk/DU^2 is invariant under each experiment's rescaling U -> aU, lengths -> bL, p -> a^2 p, uv -> a^2 uv. |
+| D53.E1b | exact | symbolic | yes | E1: the mixing-length measure m = l_m/delta is invariant under the same rescaling. |
+| D53.E1c | exact | symbolic | yes | E1: the wall-proximity group g1 = d_pk/delta is invariant under the same rescaling. |
+| D53.C1 | conditional | numeric | no | C_loc(delta_omega, s1) is excluded on the hump PIV and step LDV: the median hump/step ratio of -uv_pk/DU^2 at matched (d_pk/delta_omega, lambda) exceeds 1.92 (n 5, about 2 independent; the evidence sits at the hump reattachment end). |
+| D53.C2 | conditional | numeric | no | C_loc(delta_omega, m) is excluded: the median ratio of l_m/delta_omega at matched (d_pk/delta_omega, lambda) exceeds 1.66 (n 5, about 2 independent). |
+| D53.C3 | conditional | numeric | no | C_loc(theta_ml, s1) is excluded: median ratio above 1.92 (n 4, about 1 independent sample). |
+| D53.O1 | observation |  | yes | Not excluded: the mixing length scaled with b_uv; the median hump/step ratio of l_m/b_uv at matched (d_pk/b_uv, lambda) is 0.97 (n 11, about 5 independent), inside the 1.66 threshold. |
+| D53.O2 | observation |  | yes | Not excluded: nu_t/(DU b_uv) at matched (d_pk/b_uv, lambda), median ratio 1.39 (n 11), inside 1.92. |
 
 ## wake_proof
 

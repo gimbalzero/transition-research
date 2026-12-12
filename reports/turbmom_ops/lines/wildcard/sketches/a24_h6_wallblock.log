@@ -1,0 +1,90 @@
+
+==================== window 0.1 (primary) ====================
+PART 1 (blind): wall-free flows; statistic = (F) median if >= 10 matched points, else (P) median if >= 3 peaks
+  RM94 SHL05 case1           tier A       primary:  1.56 (F, 618 pts, 7 stations)   all stations:  1.53 (F, 940 pts, 13 stations)
+  RM94 SHL05 case2           tier A       primary:  1.46 (F, 450 pts, 5 stations)   all stations:  1.39 (F, 641 pts, 9 stations)
+  RM94 SHL05 case3           tier A       primary:  2.24 (F, 516 pts, 7 stations)   all stations:  1.85 (F, 875 pts, 13 stations)
+  Mehta SHL02 C01            tier A       primary:  1.72 (F, 519 pts, 8 stations)   all stations:  1.72 (F, 519 pts, 8 stations)
+  Mehta SHL02 C02            tier A       primary:  1.65 (F, 587 pts, 8 stations)   all stations:  1.65 (F, 587 pts, 8 stations)
+  Mehta SHL02 C03            tier A       primary:  1.28 (F, 661 pts, 8 stations)   all stations:  1.28 (F, 661 pts, 8 stations)
+  Mehta SHL02 C04            tier A       primary:  1.35 (F, 795 pts, 8 stations)   all stations:  1.35 (F, 795 pts, 8 stations)
+  Mehta SHL02 C05            tier A       primary:  1.05 (F, 696 pts, 8 stations)   all stations:  1.05 (F, 696 pts, 8 stations)
+  HCG94 round jet            tier A-round primary:  1.69 (F, 172 pts, 1 stations)   all stations:  1.69 (F, 172 pts, 1 stations)
+  vRH14 temporal jet         tier B       primary:  2.41 (F, 14 pts, 1 stations)   all stations:  2.41 (F, 14 pts, 1 stations)
+  Cimarelli21 temporal jet   tier B       primary:  2.04 (F, 105 pts, 1 stations)   all stations:  2.04 (F, 105 pts, 1 stations)
+PART 2 (semi-blind): 676 scored stations in 37 cases
+  pooled Spearman rho(d_wall/delta_omega, statistic) = +0.64  (fork, reader wall: +0.64); leave-one-case-out range +0.62..+0.67
+  5 equal-count bins of d_wall/delta_omega: [0.40-0.64] median 1.47; [0.64-0.79] median 1.67; [0.79-0.99] median 1.73; [0.99-1.37] median 1.90; [1.37-6.04] median 2.08  -> monotone (tol 0.05): True
+  Coleman A     :  19 stations  d_wall/delta_omega  0.49 (median)  statistic 0.75 (median)
+  Coleman B     :  19 stations  d_wall/delta_omega  0.62 (median)  statistic 0.69 (median)
+  Coleman C     :  19 stations  d_wall/delta_omega  0.64 (median)  statistic 0.68 (median)
+  curved step   :  35 stations  d_wall/delta_omega  0.64 (median)  statistic 1.45 (median)
+  hill 10595    :   5 stations  d_wall/delta_omega  0.91 (median)  statistic 1.75 (median)
+  hill 5600     :   5 stations  d_wall/delta_omega  0.99 (median)  statistic 1.65 (median)
+  hump WRLES    :  23 stations  d_wall/delta_omega  0.95 (median)  statistic 1.48 (median)
+  step DNS      :   2 stations  d_wall/delta_omega  0.59 (median)  statistic 1.06 (median)
+  Xiao (29 cases pooled): 549 stations  d_wall/delta_omega median 0.97  statistic median 1.86
+  within-case (hills with >= 5 scored stations): 31 cases; rho > 0 in 26, rho <= 0 in 5; median rho +0.29
+    alph05-10071-2024 -0.12, alph05-10071-3036 +0.21, alph05-10071-4048 +0.81, alph05-4071-2024 -0.07, alph05-4071-3036 +0.20, alph05-4071-4048 -0.49, alph05-7071-2024 +0.08, alph05-7071-3036 +0.16, alph05-7071-4048 +0.09, alph075-80355-3036 +0.40, alph10-12-2024 +0.39, alph10-12-3036 +0.56, alph10-12-4048 +0.36, alph10-6-2024 +0.14, alph10-6-3036 +0.62, alph10-6-4048 +0.76, alph10-9-2024 +0.38, alph10-9-3036 +0.39, alph10-9-4048 +0.68, alph125-99645-3036 +0.29, alph15-10929-2024 +0.30, alph15-10929-3036 +0.02, alph15-10929-4048 +0.14, alph15-13929-2024 +0.12, alph15-13929-3036 -0.29, alph15-13929-4048 +0.35, alph15-7929-2024 -0.03, alph15-7929-3036 +0.41, alph15-7929-4048 +0.81, hill 10595 +0.10, hill 5600 +0.30
+
+==================== window 0.05 ====================
+PART 1 (blind): wall-free flows; statistic = (F) median if >= 10 matched points, else (P) median if >= 3 peaks
+  RM94 SHL05 case1           tier A       primary:  1.96 (F, 547 pts, 7 stations)   all stations:  1.66 (F, 873 pts, 13 stations)
+  RM94 SHL05 case2           tier A       primary:  1.75 (F, 445 pts, 5 stations)   all stations:  1.60 (F, 654 pts, 9 stations)
+  RM94 SHL05 case3           tier A       primary:  2.80 (F, 461 pts, 7 stations)   all stations:  2.10 (F, 829 pts, 13 stations)
+  Mehta SHL02 C01            tier A       primary:  1.21 (F, 499 pts, 8 stations)   all stations:  1.21 (F, 499 pts, 8 stations)
+  Mehta SHL02 C02            tier A       primary:  1.09 (F, 573 pts, 8 stations)   all stations:  1.09 (F, 573 pts, 8 stations)
+  Mehta SHL02 C03            tier A       primary:  0.49 (F, 574 pts, 8 stations)   all stations:  0.49 (F, 574 pts, 8 stations)
+  Mehta SHL02 C04            tier A       primary:  0.20 (F, 672 pts, 8 stations)   all stations:  0.20 (F, 672 pts, 8 stations)
+  Mehta SHL02 C05            tier A       primary:  0.00 (F, 667 pts, 8 stations)   all stations:  0.00 (F, 667 pts, 8 stations)
+  HCG94 round jet            tier A-round primary:  1.91 (F, 169 pts, 1 stations)   all stations:  1.91 (F, 169 pts, 1 stations)
+  vRH14 temporal jet         tier B       primary:  1.02 (F, 48 pts, 1 stations)   all stations:  1.02 (F, 48 pts, 1 stations)
+  Cimarelli21 temporal jet   tier B       primary:  2.01 (F, 93 pts, 1 stations)   all stations:  2.01 (F, 93 pts, 1 stations)
+PART 2 (semi-blind): 676 scored stations in 37 cases
+  pooled Spearman rho(d_wall/delta_omega, statistic) = +0.67  (fork, reader wall: +0.67); leave-one-case-out range +0.65..+0.72
+  5 equal-count bins of d_wall/delta_omega: [0.40-0.64] median 1.52; [0.64-0.79] median 1.74; [0.79-0.99] median 1.92; [0.99-1.37] median 2.07; [1.37-6.04] median 2.37  -> monotone (tol 0.05): True
+  Coleman A     :  19 stations  d_wall/delta_omega  0.49 (median)  statistic 0.77 (median)
+  Coleman B     :  19 stations  d_wall/delta_omega  0.62 (median)  statistic 0.71 (median)
+  Coleman C     :  19 stations  d_wall/delta_omega  0.64 (median)  statistic 0.76 (median)
+  curved step   :  35 stations  d_wall/delta_omega  0.64 (median)  statistic 1.53 (median)
+  hill 10595    :   5 stations  d_wall/delta_omega  0.91 (median)  statistic 1.97 (median)
+  hill 5600     :   5 stations  d_wall/delta_omega  0.99 (median)  statistic 1.76 (median)
+  hump WRLES    :  23 stations  d_wall/delta_omega  0.95 (median)  statistic 1.35 (median)
+  step DNS      :   2 stations  d_wall/delta_omega  0.59 (median)  statistic 1.12 (median)
+  Xiao (29 cases pooled): 549 stations  d_wall/delta_omega median 0.97  statistic median 2.03
+  within-case (hills with >= 5 scored stations): 31 cases; rho > 0 in 25, rho <= 0 in 6; median rho +0.50
+    alph05-10071-2024 -0.05, alph05-10071-3036 +0.71, alph05-10071-4048 +0.92, alph05-4071-2024 -0.22, alph05-4071-3036 -0.08, alph05-4071-4048 -0.88, alph05-7071-2024 +0.29, alph05-7071-3036 +0.50, alph05-7071-4048 -0.08, alph075-80355-3036 +0.82, alph10-12-2024 +0.49, alph10-12-3036 +0.58, alph10-12-4048 +0.45, alph10-6-2024 +0.32, alph10-6-3036 +0.73, alph10-6-4048 +0.85, alph10-9-2024 +0.46, alph10-9-3036 +0.39, alph10-9-4048 +0.62, alph125-99645-3036 +0.44, alph15-10929-2024 +0.55, alph15-10929-3036 +0.59, alph15-10929-4048 +0.66, alph15-13929-2024 +0.64, alph15-13929-3036 +0.61, alph15-13929-4048 +0.64, alph15-7929-2024 +0.27, alph15-7929-3036 +0.70, alph15-7929-4048 +0.82, hill 10595 -0.30, hill 5600 +0.30
+
+==================== window 0.2 ====================
+PART 1 (blind): wall-free flows; statistic = (F) median if >= 10 matched points, else (P) median if >= 3 peaks
+  RM94 SHL05 case1           tier A       primary:  1.40 (F, 681 pts, 7 stations)   all stations:  1.40 (F, 993 pts, 13 stations)
+  RM94 SHL05 case2           tier A       primary:  1.46 (F, 425 pts, 5 stations)   all stations:  1.45 (F, 597 pts, 9 stations)
+  RM94 SHL05 case3           tier A       primary:  1.87 (F, 538 pts, 7 stations)   all stations:  1.72 (F, 907 pts, 13 stations)
+  Mehta SHL02 C01            tier A       primary:  1.57 (F, 1059 pts, 8 stations)   all stations:  1.57 (F, 1059 pts, 8 stations)
+  Mehta SHL02 C02            tier A       primary:  1.50 (F, 978 pts, 8 stations)   all stations:  1.50 (F, 978 pts, 8 stations)
+  Mehta SHL02 C03            tier A       primary:  1.42 (F, 973 pts, 8 stations)   all stations:  1.42 (F, 973 pts, 8 stations)
+  Mehta SHL02 C04            tier A       primary:  1.90 (F, 928 pts, 8 stations)   all stations:  1.90 (F, 928 pts, 8 stations)
+  Mehta SHL02 C05            tier A       primary:  1.69 (F, 880 pts, 8 stations)   all stations:  1.69 (F, 880 pts, 8 stations)
+  HCG94 round jet            tier A-round primary:  1.93 (F, 139 pts, 1 stations)   all stations:  1.93 (F, 139 pts, 1 stations)
+  vRH14 temporal jet         tier B       primary:  2.84 (F, 129 pts, 1 stations)   all stations:  2.84 (F, 129 pts, 1 stations)
+  Cimarelli21 temporal jet   tier B       primary:  2.33 (F, 107 pts, 1 stations)   all stations:  2.33 (F, 107 pts, 1 stations)
+PART 2 (semi-blind): 677 scored stations in 37 cases
+  pooled Spearman rho(d_wall/delta_omega, statistic) = +0.57  (fork, reader wall: +0.57); leave-one-case-out range +0.53..+0.58
+  5 equal-count bins of d_wall/delta_omega: [0.40-0.64] median 1.63; [0.64-0.79] median 1.87; [0.79-0.99] median 2.08; [0.99-1.38] median 2.28; [1.38-6.85] median 2.23  -> monotone (tol 0.05): True
+  Coleman A     :  19 stations  d_wall/delta_omega  0.49 (median)  statistic 0.72 (median)
+  Coleman B     :  19 stations  d_wall/delta_omega  0.62 (median)  statistic 0.68 (median)
+  Coleman C     :  19 stations  d_wall/delta_omega  0.64 (median)  statistic 0.64 (median)
+  curved step   :  35 stations  d_wall/delta_omega  0.64 (median)  statistic 1.46 (median)
+  hill 10595    :   5 stations  d_wall/delta_omega  0.91 (median)  statistic 1.97 (median)
+  hill 5600     :   5 stations  d_wall/delta_omega  0.99 (median)  statistic 1.92 (median)
+  hump WRLES    :  23 stations  d_wall/delta_omega  0.95 (median)  statistic 1.56 (median)
+  step DNS      :   2 stations  d_wall/delta_omega  0.59 (median)  statistic 1.10 (median)
+  Xiao (29 cases pooled): 550 stations  d_wall/delta_omega median 0.97  statistic median 2.13
+  within-case (hills with >= 5 scored stations): 31 cases; rho > 0 in 25, rho <= 0 in 6; median rho +0.50
+    alph05-10071-2024 +0.23, alph05-10071-3036 +0.67, alph05-10071-4048 +0.58, alph05-4071-2024 -0.18, alph05-4071-3036 -0.33, alph05-4071-4048 -0.73, alph05-7071-2024 -0.65, alph05-7071-3036 +0.05, alph05-7071-4048 -0.05, alph075-80355-3036 +0.50, alph10-12-2024 +0.40, alph10-12-3036 +0.66, alph10-12-4048 +0.43, alph10-6-2024 +0.19, alph10-6-3036 +0.61, alph10-6-4048 +0.74, alph10-9-2024 +0.08, alph10-9-3036 +0.68, alph10-9-4048 +0.80, alph125-99645-3036 +0.76, alph15-10929-2024 -0.42, alph15-10929-3036 +0.60, alph15-10929-4048 +0.59, alph15-13929-2024 +0.10, alph15-13929-3036 +0.11, alph15-13929-4048 +0.64, alph15-7929-2024 +0.56, alph15-7929-3036 +0.88, alph15-7929-4048 +0.93, hill 10595 +0.80, hill 5600 +0.40
+
+==================== FROZEN-RULE REPORT (window 0.1) ====================
+Part 1: scorable Tier-A plane flows 8 of 8: RM94 SHL05 case1 1.56, RM94 SHL05 case2 1.46, RM94 SHL05 case3 2.24, Mehta SHL02 C01 1.72, Mehta SHL02 C02 1.65, Mehta SHL02 C03 1.28, Mehta SHL02 C04 1.35, Mehta SHL02 C05 1.05  -> H6 REFUTED by ['Mehta SHL02 C05']
+        round jet (separate): 1.69; Tier B: vRH14 temporal jet 2.41, Cimarelli21 temporal jet 2.04
+Part 2 pooled: rho +0.64, monotone True -> SUPPORTED (rho >= +0.6 and monotone)
+Part 2 within-case: 26 of 31 positive -> SUPPORTED (positive in >= 2/3)

@@ -1,0 +1,178 @@
+{
+ "id": "D53",
+ "source": "reports/turbmom_derivations.md#D53",
+ "judge": "reports/turbmom_ops/judge/D53_derivation.md",
+ "coverage": {
+  "status": "partial",
+  "missing": "the s2 readings for delta_omega and theta_ml; the (g1, g2, g4) curvature joint matches (delta/R estimate unvalidated); the single-group and age readings; the marginal readings and the per-reading bias tolerances (section 4); the pressure-gradient joint test, which could not be scored"
+ },
+ "claims": [
+  {
+   "id": "D53.A-err",
+   "kind": "assumption",
+   "statement": "Error budget: the hump PIV uv is high by at most 20% and the Driver & Seegmiller step LDV uv is low by at most 10% (the 10% band is assumed, not measured); a single F is required to reproduce each flow within a factor 1.2. These set the thresholds 1.92 (s1, s2) and 1.66 (m)."
+  },
+  {
+   "id": "D53.A-D3",
+   "kind": "assumption",
+   "statement": "A-D3: linear Delaunay interpolation of the step surface in (d_pk/delta, lambda) is accurate enough; its error is not budgeted (leave-one-out median 15-20%, maximum 44-49%), hence medians are used."
+  },
+  {
+   "id": "D53.A-abs",
+   "kind": "assumption",
+   "statement": "The hump PIV uv levels are taken as absolute, although the source README says they should be used qualitatively; if the hump bias exceeds 21-60% (by reading), the claim reduces to a statement about the measured data set."
+  },
+  {
+   "id": "D53.E1",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E1: the measure s1 = -uv_pk/DU^2 is invariant under each experiment's rescaling U -> aU, lengths -> bL, p -> a^2 p, uv -> a^2 uv.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d53_separated_local.log",
+     "match": "s1 = -uv/DU\\^2: (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D53.E1b",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E1: the mixing-length measure m = l_m/delta is invariant under the same rescaling.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d53_separated_local.log",
+     "match": "m = l_m/delta = sqrt\\(-uv\\)/\\(dUdy delta\\): (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D53.E1c",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E1: the wall-proximity group g1 = d_pk/delta is invariant under the same rescaling.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d53_separated_local.log",
+     "match": "g1 = d_pk/delta: (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D53.C1",
+   "kind": "conditional",
+   "proof": "numeric",
+   "under": [
+    "D53.A-err",
+    "D53.A-D3",
+    "D53.A-abs"
+   ],
+   "data": [
+    "data/hump_greenblatt2006_2dpiv/PIV_noflow_1all.dat",
+    "data/backstep_driver1985_profiles/profiles_alpha0.csv",
+    "data/backstep_driver1985_profiles/profiles_alpha6.csv"
+   ],
+   "statement": "C_loc(delta_omega, s1) is excluded on the hump PIV and step LDV: the median hump/step ratio of -uv_pk/DU^2 at matched (d_pk/delta_omega, lambda) exceeds 1.92 (n 5, about 2 independent; the evidence sits at the hump reattachment end).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d53_separated_local.log",
+     "match": "delta_omega s1: n  5 \\(independent 2\\)  median (?P<v>{NUM})",
+     "count": 1,
+     "min": 1.92
+    }
+   ]
+  },
+  {
+   "id": "D53.C2",
+   "kind": "conditional",
+   "proof": "numeric",
+   "under": [
+    "D53.A-err",
+    "D53.A-D3",
+    "D53.A-abs"
+   ],
+   "data": [
+    "data/hump_greenblatt2006_2dpiv/PIV_noflow_1all.dat",
+    "data/backstep_driver1985_profiles/profiles_alpha0.csv",
+    "data/backstep_driver1985_profiles/profiles_alpha6.csv"
+   ],
+   "statement": "C_loc(delta_omega, m) is excluded: the median ratio of l_m/delta_omega at matched (d_pk/delta_omega, lambda) exceeds 1.66 (n 5, about 2 independent).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d53_separated_local.log",
+     "match": "delta_omega m: n  5 \\(independent 2\\)  median (?P<v>{NUM})",
+     "count": 1,
+     "min": 1.66
+    }
+   ]
+  },
+  {
+   "id": "D53.C3",
+   "kind": "conditional",
+   "proof": "numeric",
+   "under": [
+    "D53.A-err",
+    "D53.A-D3",
+    "D53.A-abs"
+   ],
+   "data": [
+    "data/hump_greenblatt2006_2dpiv/PIV_noflow_1all.dat",
+    "data/backstep_driver1985_profiles/profiles_alpha0.csv",
+    "data/backstep_driver1985_profiles/profiles_alpha6.csv"
+   ],
+   "statement": "C_loc(theta_ml, s1) is excluded: median ratio above 1.92 (n 4, about 1 independent sample).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d53_separated_local.log",
+     "match": "theta_ml    s1: n  4 \\(independent 1\\)  median (?P<v>{NUM})",
+     "count": 1,
+     "min": 1.92
+    }
+   ]
+  },
+  {
+   "id": "D53.O1",
+   "kind": "observation",
+   "data": [
+    "data/hump_greenblatt2006_2dpiv/PIV_noflow_1all.dat",
+    "data/backstep_driver1985_profiles/profiles_alpha0.csv",
+    "data/backstep_driver1985_profiles/profiles_alpha6.csv"
+   ],
+   "statement": "Not excluded: the mixing length scaled with b_uv; the median hump/step ratio of l_m/b_uv at matched (d_pk/b_uv, lambda) is 0.97 (n 11, about 5 independent), inside the 1.66 threshold.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d53_separated_local.log",
+     "match": "b_uv        m: n 11 \\(independent 5\\)  median (?P<v>{NUM})",
+     "count": 1,
+     "min": 0.6,
+     "max": 1.66
+    }
+   ]
+  },
+  {
+   "id": "D53.O2",
+   "kind": "observation",
+   "data": [
+    "data/hump_greenblatt2006_2dpiv/PIV_noflow_1all.dat",
+    "data/backstep_driver1985_profiles/profiles_alpha0.csv",
+    "data/backstep_driver1985_profiles/profiles_alpha6.csv"
+   ],
+   "statement": "Not excluded: nu_t/(DU b_uv) at matched (d_pk/b_uv, lambda), median ratio 1.39 (n 11), inside 1.92.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d53_separated_local.log",
+     "match": "b_uv        s2: n 11 \\(independent 5\\)  median (?P<v>{NUM})",
+     "count": 1,
+     "min": 0.5,
+     "max": 1.92
+    }
+   ]
+  }
+ ]
+}
