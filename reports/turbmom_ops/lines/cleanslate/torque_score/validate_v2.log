@@ -1,0 +1,31 @@
+# python 3.13.18, numpy 2.5.3, sympy 1.14.0
+# torque_score manufactured-field validation; only the Xiao column layout is read
+a=3 V1 shear: scored cases 29; E 0.0123 ref 0.0000; ratio 0.9946; checks [True, True, True]
+a=3 V1 recirc: scored cases 29; E 0.0133 ref 0.0000; ratio 0.9943; checks [True, True, True]
+a=3 V2 shear: scored cases 29; E 0.1191 ref 0.1184; ratio 1.0982; checks [True, True]
+a=3 V2 recirc: scored cases 29; E 0.0987 ref 0.0976; ratio 1.0373; checks [True, True]
+a=3 V3 shear: scored cases 29; E 0.5518 ref 0.5512; ratio 1.3658; checks [True, True]
+a=3 V3 recirc: scored cases 29; E 0.6780 ref 0.6806; ratio 1.5641; checks [True, True]
+a=3 V4 shear: scored cases 29; E 0.5293 ref 0.5232; ratio 1.3750; checks [True, True]
+a=3 V4 recirc: scored cases 29; E 0.6562 ref 0.6806; ratio 1.5456; checks [True, True]
+a=3 G1 V1 shear: E base/x/y 0.012/0.045/0.012 grades ['PASS', 'PASS', 'PASS'] verdict PASS; check True
+a=3 G1 V1 recirc: E base/x/y 0.013/0.043/0.014 grades ['PASS', 'PASS', 'PASS'] verdict PASS; check True
+a=3 G2 V4 shear: E base/x/y 0.529/0.513/0.531 grades ['PARTIAL', 'PARTIAL', 'PARTIAL'] verdict PARTIAL; check True
+a=3 G2 V4 recirc: E base/x/y 0.656/0.603/0.658 grades ['NEAR', 'PARTIAL', 'NEAR'] verdict INCONCLUSIVE (resolution); check True
+a=3 G2 V3 shear: E base/x/y 0.552/0.561/0.554 grades ['PARTIAL', 'PARTIAL', 'PARTIAL'] verdict PARTIAL; check True
+a=3 G2 V3 recirc: E base/x/y 0.678/0.673/0.680 grades ['NEAR', 'NEAR', 'NEAR'] verdict NEAR; check True
+a=8 V1 shear: scored cases 18; E 0.0262 ref 0.0000; ratio 0.9988; checks [True, True, True]
+a=8 V1 recirc: scored cases 14; E 0.0382 ref 0.0000; ratio 0.9727; checks [True, True, True]
+a=8 V2 shear: scored cases 29; E 0.1126 ref 0.1114; ratio 1.0915; checks [True, True]
+a=8 V2 recirc: scored cases 29; E 0.0959 ref 0.0947; ratio 1.0368; checks [True, True]
+a=8 V3 shear: scored cases 29; E 0.5534 ref 0.5519; ratio 1.1459; checks [True, True]
+a=8 V3 recirc: scored cases 29; E 0.6915 ref 0.6914; ratio 0.9442; checks [True, True]
+a=8 V4 shear: scored cases 18; E 0.6138 ref 0.5922; ratio 1.5886; checks [True, True]
+a=8 V4 recirc: scored cases 14; E 0.7941 ref 0.8630; ratio 1.7068; checks [True, True]
+a=8 G1 V1 shear: E base/x/y 0.026/0.086/0.026 grades ['PASS', 'PASS', 'PASS'] verdict PASS; check True
+a=8 G1 V1 recirc: E base/x/y 0.038/0.123/0.039 grades ['PASS', 'PASS', 'PASS'] verdict PASS; check True
+a=8 G2 V4 shear: E base/x/y 0.614/0.546/0.620 grades ['PARTIAL', 'PARTIAL', 'PARTIAL'] verdict PARTIAL; check True
+a=8 G2 V4 recirc: E base/x/y 0.794/0.636/0.823 grades ['FAIL', 'PARTIAL', 'FAIL'] verdict INCONCLUSIVE (resolution); check True
+a=8 G2 V3 shear: E base/x/y 0.553/0.567/0.558 grades ['PARTIAL', 'PARTIAL', 'PARTIAL'] verdict PARTIAL; check True
+a=8 G2 V3 recirc: E base/x/y 0.691/0.690/0.696 grades ['NEAR', 'NEAR', 'NEAR'] verdict NEAR; check True
+VALIDATION: PASS

@@ -12,11 +12,15 @@ Cases (data field -> closure), reference E from exact analytic cell integrals on
       D = A_a exp(-eta^2/0.2)(1 + 0.5 sin 1.7x), A_3 = 0.03, A_8 = 0.25
   V4  data N = N_B + D         -> closure: boussinesq_oracle               ; need |E/E_ref - 1| <= 0.10
 Every check in both regions with >= 5 scored cases.
-Version 2 adds grade-level checks of graded() (all 29 layouts, both regions, a = 3 and 8):
-  G1  V1 (exact eddy viscosity, oracle) must grade PASS;
-  G2  V3 and V4 (imposed N, E_ref 0.55-0.86) must not grade PASS.
+Version 3 (after the independent review, reports/turbmom_ops/reviews/torque_score_cdc8d9a.md): every grade check
+goes through graded() (two grades: T on the torque, N on the normal-stress part; coverage >= 0.80 for PASS):
+  G1a exact analytic closure, field 1 -> overall PASS;      G1b oracle, field 1 -> T and N grades PASS;
+  G2a exact N_B closure vs imposed-N data -> not PASS;      G2b oracle vs imposed-N data -> not PASS;
+  G3  masked wrong closure (N = 0, NaN where |N| > 0.3 max) -> not PASS;
+  G4  N-only error (N = 0, exact R12) -> not PASS.
 History: version 1 (validate_v1.log) passed V1-V4; graded() then used a max(20%, 0.02) resolution rule, which a
-smoke run showed marks the exact V1 closure inconclusive (x-variant floor up to 0.12); graded() now uses grade agreement.
+smoke run showed marks the exact V1 closure inconclusive (x-variant floor up to 0.12); graded() now uses grade agreement. Version 2 log: validate_v2.log (PASS). Version 3 follows the review's named
+changes (coverage, N-grade, linspace y-integral, oracle stresses only with allow_dns_stresses, V3 through graded()).
 Last line: "VALIDATION: PASS" or "VALIDATION: FAIL".
 """
 import os
@@ -91,7 +95,7 @@ def run(a, case):
             clo = lambda ctx: {"N": f["NB"](ctx["x"], ctx["y"], *cc), "R12": f["Rp"](ctx["x"], ctx["y"], *cc)}
         else:
             clo = lambda ctx: {"N": f["NB"](ctx["x"], ctx["y"], *cc), "R12": f["R"](ctx["x"], ctx["y"], *cc)}
-        rows = TS.cells(TS.prepare(cols, clo), 1)
+        rows = TS.cells(TS.prepare(cols, clo, allow_dns_stresses=(case in ("V1", "V4"))), 1)
         ref = []
         for r in rows:
             ITd = exact_IT(f, cc, r, "NB", "R", plusD)
@@ -140,50 +144,43 @@ def build_cases(a, plusD):
 
 
 def grade_checks(a):
+    """All grade checks go through TS.graded() (review defect 4)."""
     ok = True
-    f, cs = build_cases(a, False)
-    v, _ = TS.graded([(n, c) for n, c, _ in cs], TS.boussinesq_oracle)
-    for reg in v:
-        good = v[reg]["verdict"] == "PASS"
-        print(f"a={a} G1 V1 {reg}: E base/x/y {v[reg]['base']['E']:.3f}/{v[reg]['xres']['E']:.3f}/"
-              f"{v[reg]['yres']['E']:.3f} grades {v[reg]['grades']} verdict {v[reg]['verdict']}; check {good}")
-        ok &= good
-    f, cs = build_cases(a, True)
-    exact = lambda cc: (lambda ctx: {"N": f["NB"](ctx["x"], ctx["y"], *cc), "R12": f["R"](ctx["x"], ctx["y"], *cc)})
-    for label, clo_of in (("V4", lambda cc: TS.boussinesq_oracle), ("V3", exact)):
-        per_case = []
-        for n, c, cc in cs:
-            per_case.append((n, c, clo_of(cc)))
-        # graded() takes one closure; for V3 the closure depends on the case, so wrap it
-        if label == "V4":
-            v, _ = TS.graded([(n, c) for n, c, _ in per_case], TS.boussinesq_oracle)
-        else:
-            lookup = {n: clo for n, _, clo in per_case}
-            current = {}
+    f, cs1 = build_cases(a, False)
+    _, cs2 = build_cases(a, True)
+    exact = {n: (lambda ctx, cc=cc: {"N": f["NB"](ctx["x"], ctx["y"], *cc), "R12": f["R"](ctx["x"], ctx["y"], *cc)})
+             for n, _, cc in cs1}
+    n_only = {n: (lambda ctx, cc=cc: {"N": np.zeros_like(ctx["y"]), "R12": f["R"](ctx["x"], ctx["y"], *cc)})
+              for n, _, cc in cs1}
 
-            def clo(ctx):
-                return current["f"](ctx)
-            vals = {}
-            for variant, (s, ys) in {"base": (1, 1), "xres": (2, 1), "yres": (1, 2)}.items():
-                res = {"shear": [], "recirc": []}
-                for n, c, _ in per_case:
-                    current["f"] = lookup[n]
-                    rows = TS.cells(TS.prepare(c, clo, s, ys), s)
-                    for reg in res:
-                        st = TS.case_stats(rows, reg)
-                        if st is not None and np.isfinite(st["E"]):
-                            res[reg].append(st["E"])
-                vals[variant] = {r: float(np.median(e)) for r, e in res.items()}
-            v = {}
-            for reg in ("shear", "recirc"):
-                g = [TS._grade(vals[k][reg], 0.30, 0.70) for k in ("base", "xres", "yres")]
-                v[reg] = {"base": {"E": vals["base"][reg]}, "xres": {"E": vals["xres"][reg]},
-                          "yres": {"E": vals["yres"][reg]}, "grades": g,
-                          "verdict": g[0] if len(set(g)) == 1 else "INCONCLUSIVE (resolution)"}
+    def masked_factory(cc):
+        def clo(ctx):
+            Nx = f["NB"](ctx["x"], ctx["y"], *cc)
+            m = np.abs(Nx) > 0.3 * np.nanmax(np.abs(Nx))
+            return {"N": np.where(m, np.nan, 0.0), "R12": np.where(m, np.nan, f["R"](ctx["x"], ctx["y"], *cc))}
+        return clo
+    masked = {n: masked_factory(cc) for n, _, cc in cs1}
+    c1 = [(n, c) for n, c, _ in cs1]
+    c2 = [(n, c) for n, c, _ in cs2]
+    checks = [
+        ("G1a exact closure, field 1: overall PASS", c1, exact, False, lambda r: r["verdict"] == "PASS"),
+        ("G1b oracle, field 1: T and N grades PASS", c1, TS.boussinesq_oracle, True,
+         lambda r: r["T_grade"] == "PASS" and r["N_grade"] == "PASS"),
+        ("G2a exact-N_B closure vs imposed-N data (V3): not PASS", c2, exact, False, lambda r: r["verdict"] != "PASS"),
+        ("G2b oracle vs imposed-N data (V4): not PASS", c2, TS.boussinesq_oracle, True,
+         lambda r: r["verdict"] != "PASS"),
+        ("G3 masked wrong closure (N = 0, NaN where |N| > 0.3 max): not PASS", c1, masked, False,
+         lambda r: r["verdict"] != "PASS"),
+        ("G4 N-only error (N = 0, exact R12): not PASS", c1, n_only, False, lambda r: r["verdict"] != "PASS"),
+    ]
+    for label, cases, clo, allow, cond in checks:
+        v, _ = TS.graded(cases, clo, allow_dns_stresses=allow)
         for reg in v:
-            good = v[reg]["verdict"] != "PASS"
-            print(f"a={a} G2 {label} {reg}: E base/x/y {v[reg]['base']['E']:.3f}/{v[reg]['xres']['E']:.3f}/"
-                  f"{v[reg]['yres']['E']:.3f} grades {v[reg]['grades']} verdict {v[reg]['verdict']}; check {good}")
+            r = v[reg]
+            good = bool(cond(r))
+            print(f"a={a} {label} [{reg}]: E {r['base']['E']:.3f}/{r['xres']['E']:.3f}/{r['yres']['E']:.3f} "
+                  f"E_N {r['base']['E_N']:.3f} T {r['T_grade']} N {r['N_grade']} coverage {r['coverage']:.2f} "
+                  f"-> {r['verdict']}; check {good}")
             ok &= good
     return ok
 
