@@ -1,0 +1,32 @@
+Result 105 stage 2, run A, G(1801), dx 0.005
+reference scheme (stage 1): Cb
+run A baseline cap 40, G(1801), dx 0.005
+  steps in population iters 4088; fraction with r < 1e-8 0.0971; max r dvel 1.10e-03; steps at the cap iters 3714 (largest count iters 40)
+  site changes iters 10567 in steps iters 3481; frozen-site retakes iters 0, second exits held after a retake iters 0
+  converged run: no; flagged (momentum test fails): no
+  S raw fit 0.06122; S as the scorer reports it 0.06122; local S [1.5,3]e5 0.06274, [3,6]e5 0.06138, [6,12]e5 n/a
+  y_m/y_1/2 node 0.14297, interpolated 0.14305; scorer node value 0.14297
+  state of the run (records x >= 0.75 x_end): sharp; final de/y_1/2 1.6655
+  de/y_1/2 records 1-10: 1.736 1.739 1.728 1.734 1.735 1.730 1.735 1.723 1.728 1.728
+  de/y_1/2 records 11-20: 1.726 1.736 1.732 1.738 1.726 1.729 1.740 1.735 1.735 1.723
+  de/y_1/2 records 21-30: 1.735 1.730 1.739 1.726 1.743 1.740 1.731 1.716 1.692 1.708
+  de/y_1/2 records 31-40: 1.702 1.675 1.684 1.668 1.669 1.658 1.645 1.638 1.649 1.646
+  de/y_1/2 records 41-50: 1.639 1.641 1.652 1.637 1.628 1.626 1.650 1.634 1.654 1.635
+  de/y_1/2 records 51-60: 1.639 1.652 1.640 1.633 1.641 1.639 1.637 1.643 1.635 1.649
+  de/y_1/2 records 61-70: 1.636 1.649 1.635 1.645 1.662 1.662 1.639 1.644 1.644 1.658
+  de/y_1/2 records 71-80: 1.659 1.660 1.655 1.660 1.646 1.662 1.649 1.656 1.639 1.666
+run A reference Cb, G(1801), dx 0.005
+  steps in population iters 3970; fraction with r < 1e-8 0.9912; max r dvel 2.99e-07; steps at the cap iters 353 (largest count iters 1000)
+  site changes iters 0 in steps iters 0; frozen-site retakes iters 0, second exits held after a retake iters 0
+  converged run: yes; flagged (momentum test fails): no
+  S raw fit 0.06374; S as the scorer reports it 0.06374; local S [1.5,3]e5 0.06540, [3,6]e5 0.06383, [6,12]e5 n/a
+  y_m/y_1/2 node 0.13855, interpolated 0.13851; scorer node value 0.13855
+  state of the run (records x >= 0.75 x_end): sharp; final de/y_1/2 1.7345
+  de/y_1/2 records 1-10: 1.850 1.869 1.799 1.867 1.809 1.809 1.866 1.802 1.867 1.817
+  de/y_1/2 records 11-20: 1.869 1.815 1.816 1.858 1.802 1.782 1.749 1.762 1.783 1.753
+  de/y_1/2 records 21-30: 1.754 1.762 1.771 1.767 1.791 1.754 1.759 1.770 1.770 1.754
+  de/y_1/2 records 31-40: 1.751 1.732 1.765 1.775 1.712 1.723 1.711 1.707 1.731 1.732
+  de/y_1/2 records 41-50: 1.709 1.718 1.701 1.702 1.701 1.716 1.706 1.719 1.728 1.706
+  de/y_1/2 records 51-60: 1.710 1.702 1.706 1.741 1.732 1.732 1.736 1.743 1.733 1.722
+  de/y_1/2 records 61-70: 1.714 1.715 1.712 1.726 1.728 1.718 1.730 1.732 1.720 1.725
+  de/y_1/2 records 71-80: 1.747 1.728 1.731 1.751 1.727 1.753 1.744 1.732 1.736 1.735
