@@ -46,9 +46,19 @@ Opened 2026-12-12.
     three resolution variants to agree on the grade. v2 (a90c009) adds grade checks and passes.
   - Not run on DNS data; that is for the coordinator's replay and independent look.
 
+## 2026-12-12: formal review point (20 rows with an outcome)
+
+Tests T9-T15 have run (amendments 17-30). Isolation was lifted at 20:15 UTC. `REVIEW_INPUT.md` gives, for the review
+at 20:44 UTC:
+- which rows the project had already tested;
+- which rows qualify assumptions in use: k⁺ = 4.17 (D7), k-based lengths, one κ (L1), the thin-layer march near
+  separation, 2-D extensions of 1-D rules, self-similar targets, and the Couette and duct data bands;
+- the unused quantities: the torque T, εh/u_τ³, the y⁺ ≈ 120 cut-off, and the dissipation anisotropy ratio ρ;
+- the recommendation: narrow the line to a service role plus one prior-art-checked selection candidate.
+
+A post-hoc check (`sketches/diag_hj_production_check.log`) confirms that the Hoyas-Jiménez channel budget
+production matches −uv dU/dy to within 1.6%. T10 relied on this.
+
 ## Next
 
-1. Coordinator: replay `torque_score/validate.py`, have it looked at independently, offer it to the lines.
-2. A30 and A32 freezes.
-3. Formal review at twenty rows with an outcome (coordinator's reading). Count now: 10 tested + A36/A37 paper rows,
-   plus T8 (inconclusive) and T6b.
+No new freezes until the coordinator's review is written.

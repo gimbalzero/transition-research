@@ -1,0 +1,9 @@
+diag_hj_production_check.py:17: RuntimeWarning: divide by zero encountered in divide
+  r = kb[:, 3] / Pp
+diag_hj_production_check.py:17: RuntimeWarning: invalid value encountered in divide
+  r = kb[:, 3] / Pp
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# POST-HOC CHECK, SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+Re_tau 550: budget production / (-uv dU/dy) over y+>=30, y/h<=0.8: median 1.0054, range 0.9960-1.0157
+Re_tau 950: budget production / (-uv dU/dy) over y+>=30, y/h<=0.8: median 0.9999, range 0.9995-1.0004
+Re_tau 2000: budget production / (-uv dU/dy) over y+>=30, y/h<=0.8: median 1.0075, range 0.9998-1.0142
