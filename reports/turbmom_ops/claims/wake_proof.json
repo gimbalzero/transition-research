@@ -1,0 +1,478 @@
+{
+ "id": "wake_proof",
+ "source": "reports/turbmom_ops/wake_proof/README.md",
+ "judge": "reports/turbmom_ops/judge/phase_import_wake_proof_audit.md",
+ "coverage": {
+  "status": "partial",
+  "missing": "every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row"
+ },
+ "claims": [
+  {
+   "id": "WP.main",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "The existence statements of the six wake_proof notes, for a restricted laminar shear family. All analytic steps are written proofs; full formal verification of the analytic chain remains open. Judge: UPHELD WITH LIMITS; no bearing on stationary turbulence."
+  },
+  {
+   "id": "WP.Coupled.inputs",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Coupled.lean",
+    "theorem": "Coupled.inputs"
+   },
+   "statement": "Lean theorem `Coupled.inputs` in Coupled.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Coupled.coefficients",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Coupled.lean",
+    "theorem": "Coupled.coefficients"
+   },
+   "statement": "Lean theorem `Coupled.coefficients` in Coupled.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Coupled.triad",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Coupled.lean",
+    "theorem": "Coupled.triad"
+   },
+   "statement": "Lean theorem `Coupled.triad` in Coupled.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Coupled.averages",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Coupled.lean",
+    "theorem": "Coupled.averages"
+   },
+   "statement": "Lean theorem `Coupled.averages` in Coupled.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Coupled.tail",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Coupled.lean",
+    "theorem": "Coupled.tail"
+   },
+   "statement": "Lean theorem `Coupled.tail` in Coupled.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Coupled.cubic_values",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Coupled.lean",
+    "theorem": "Coupled.cubic_values",
+    "trust": "compiler"
+   },
+   "statement": "Lean theorem `Coupled.cubic_values` in Coupled.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Coupled.sweep",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Coupled.lean",
+    "theorem": "Coupled.sweep"
+   },
+   "statement": "Lean theorem `Coupled.sweep` in Coupled.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Feedback.inputs",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
+    "theorem": "Feedback.inputs"
+   },
+   "statement": "Lean theorem `Feedback.inputs` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Feedback.projected_paths",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
+    "theorem": "Feedback.projected_paths"
+   },
+   "statement": "Lean theorem `Feedback.projected_paths` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Feedback.parity",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
+    "theorem": "Feedback.parity"
+   },
+   "statement": "Lean theorem `Feedback.parity` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Feedback.cubic_choice",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
+    "theorem": "Feedback.cubic_choice"
+   },
+   "statement": "Lean theorem `Feedback.cubic_choice` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Feedback.shell_pairs",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
+    "theorem": "Feedback.shell_pairs"
+   },
+   "statement": "Lean theorem `Feedback.shell_pairs` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Feedback.tail_constant",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
+    "theorem": "Feedback.tail_constant"
+   },
+   "statement": "Lean theorem `Feedback.tail_constant` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Feedback.steady_paths",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
+    "theorem": "Feedback.steady_paths"
+   },
+   "statement": "Lean theorem `Feedback.steady_paths` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Feedback.steady_sum",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
+    "theorem": "Feedback.steady_sum"
+   },
+   "statement": "Lean theorem `Feedback.steady_sum` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Feedback.residual_ball",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
+    "theorem": "Feedback.residual_ball"
+   },
+   "statement": "Lean theorem `Feedback.residual_ball` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Feedback.crossover_endpoints",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
+    "theorem": "Feedback.crossover_endpoints"
+   },
+   "statement": "Lean theorem `Feedback.crossover_endpoints` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Feedback.derivative_weight",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
+    "theorem": "Feedback.derivative_weight"
+   },
+   "statement": "Lean theorem `Feedback.derivative_weight` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Generated.triple_lower",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Generated.lean",
+    "theorem": "Generated.triple_lower"
+   },
+   "statement": "Lean theorem `Generated.triple_lower` in Generated.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Generated.four_inputs",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Generated.lean",
+    "theorem": "Generated.four_inputs"
+   },
+   "statement": "Lean theorem `Generated.four_inputs` in Generated.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Generated.opposite_pair",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Generated.lean",
+    "theorem": "Generated.opposite_pair"
+   },
+   "statement": "Lean theorem `Generated.opposite_pair` in Generated.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Generated.force_bound",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Generated.lean",
+    "theorem": "Generated.force_bound"
+   },
+   "statement": "Lean theorem `Generated.force_bound` in Generated.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Generated.triple_bound",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Generated.lean",
+    "theorem": "Generated.triple_bound"
+   },
+   "statement": "Lean theorem `Generated.triple_bound` in Generated.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Generated.total_bound",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Generated.lean",
+    "theorem": "Generated.total_bound"
+   },
+   "statement": "Lean theorem `Generated.total_bound` in Generated.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Generated.interval",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Generated.lean",
+    "theorem": "Generated.interval"
+   },
+   "statement": "Lean theorem `Generated.interval` in Generated.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Generated.positive_gap",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Generated.lean",
+    "theorem": "Generated.positive_gap"
+   },
+   "statement": "Lean theorem `Generated.positive_gap` in Generated.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Return.upperJ0",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Return.lean",
+    "theorem": "PhaseReturn.upperJ0"
+   },
+   "statement": "Lean theorem `PhaseReturn.upperJ0` in Return.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Return.lowerJ1",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Return.lean",
+    "theorem": "PhaseReturn.lowerJ1"
+   },
+   "statement": "Lean theorem `PhaseReturn.lowerJ1` in Return.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Return.margins",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Return.lean",
+    "theorem": "PhaseReturn.margins"
+   },
+   "statement": "Lean theorem `PhaseReturn.margins` in Return.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Spectrum.initial",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Spectrum.lean",
+    "theorem": "Spectrum.initial"
+   },
+   "statement": "Lean theorem `Spectrum.initial` in Spectrum.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Spectrum.decreasing",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Spectrum.lean",
+    "theorem": "Spectrum.decreasing"
+   },
+   "statement": "Lean theorem `Spectrum.decreasing` in Spectrum.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Spectrum.seventh",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Spectrum.lean",
+    "theorem": "Spectrum.seventh"
+   },
+   "statement": "Lean theorem `Spectrum.seventh` in Spectrum.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Spectrum.tails",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Spectrum.lean",
+    "theorem": "Spectrum.tails"
+   },
+   "statement": "Lean theorem `Spectrum.tails` in Spectrum.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Spectrum.late_sign",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Spectrum.lean",
+    "theorem": "Spectrum.late_sign"
+   },
+   "statement": "Lean theorem `Spectrum.late_sign` in Spectrum.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Wake.short_words",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Wake.lean",
+    "theorem": "Wake.short_words"
+   },
+   "statement": "Lean theorem `Wake.short_words` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Wake.fourth_order",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Wake.lean",
+    "theorem": "Wake.fourth_order"
+   },
+   "statement": "Lean theorem `Wake.fourth_order` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Wake.exact_memory",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Wake.lean",
+    "theorem": "Wake.exact_memory"
+   },
+   "statement": "Lean theorem `Wake.exact_memory` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Wake.first_possible",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Wake.lean",
+    "theorem": "Wake.first_possible"
+   },
+   "statement": "Lean theorem `Wake.first_possible` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Wake.brownian_bound",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Wake.lean",
+    "theorem": "Wake.brownian_bound"
+   },
+   "statement": "Lean theorem `Wake.brownian_bound` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Wake.sign_margin",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Wake.lean",
+    "theorem": "Wake.sign_margin"
+   },
+   "statement": "Lean theorem `Wake.sign_margin` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Wake.first_one",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Wake.lean",
+    "theorem": "Wake.first_one"
+   },
+   "statement": "Lean theorem `Wake.first_one` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Wake.rates_capped",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Wake.lean",
+    "theorem": "Wake.rates_capped"
+   },
+   "statement": "Lean theorem `Wake.rates_capped` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Wake.coeff_bound",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Wake.lean",
+    "theorem": "Wake.coeff_bound"
+   },
+   "statement": "Lean theorem `Wake.coeff_bound` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Wake.finite_certificate",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Wake.lean",
+    "theorem": "Wake.finite_certificate"
+   },
+   "statement": "Lean theorem `Wake.finite_certificate` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Wake.schedule_counts",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Wake.lean",
+    "theorem": "Wake.schedule_counts"
+   },
+   "statement": "Lean theorem `Wake.schedule_counts` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  },
+  {
+   "id": "WP.Wake.path_equivalence",
+   "kind": "exact",
+   "proof": "lean",
+   "lean": {
+    "file": "reports/turbmom_ops/wake_proof/Wake.lean",
+    "theorem": "Wake.path_equivalence"
+   },
+   "statement": "Lean theorem `Wake.path_equivalence` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
+  }
+ ]
+}
