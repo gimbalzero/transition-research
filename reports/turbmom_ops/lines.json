@@ -73,7 +73,7 @@
       "id": "nonlocal",
       "name": "Non-local stress",
       "foundation": "The stress at a point is an integral of the mean strain over a neighbourhood sized by the flow itself",
-      "status": "bench",
+      "status": "active",
       "branch": "line/nonlocal",
       "session": "session_017M8mhuhZGPwrbNVvKNvG8C",
       "rule": null,
@@ -85,9 +85,14 @@
           "id": "D46",
           "verdict": "open",
           "judged": true
+        },
+        {
+          "id": "D50",
+          "verdict": "open",
+          "judged": false
         }
       ],
-      "note": "Benched 2026-12-11 on its lead's recommendation after D46 (a reduction, no rule): six sketches closed (Villermaux as published, profile window, streamline kernel, Hilbert form, recovery memory), no candidate for the entry exam. Return conditions: Cushman-Roisin & Jenkins 2006 obtained, or a measured momentum kernel above Re_tau 180 or in free shear. Session kept."
+      "note": "Reactivated 2026-12-12 by the coordinator for attempt D50 (the axis identity for the spatial/temporal jet factor), drafted at ef1d0e2 after sketches S7-S13; benched 2026-12-11 on its lead's recommendation after D46."
     },
     {
       "id": "wildcard",
