@@ -309,3 +309,40 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
    A37 written out for the 2-D families in [A37_two_dimensional_freedom.md](A37_two_dimensional_freedom.md) (exact,
    symbolic check `sketches/a37_check.py`).
 
+7. 2026-12-12, two tests frozen (scripts committed with this amendment; each runs once after the coordinator's
+   acknowledgement). Screen-grade.
+
+   **T5b (A16 with declared non-local inputs u_τ, h; A23): re-freeze of the defective T5.** Identical to T5 except
+   that dU⁺/dy⁺ is tabulated: Lee-Moser mean column 4; Hoyas-Jiménez column 7 (−Ω_z⁺, equal to dU⁺/dy⁺ in parallel
+   flow, sign normalised to positive). The balance-derived shear is printed beside it, for information only. Same
+   points, D, pass (D ≤ 0.10 everywhere) and fail (D ≥ 0.30 anywhere), and the same 2% resolution rule.
+   *Disclosure:* T5's log shows the balance-derived G for all five cases. The tabulated-shear G was seen only for
+   Lee-Moser 1000 and 5200 at a few heights (T1 log), and for Lee-Moser at y/h = 0.5 through T5's information line.
+
+   **T7 (A37 §3; A19). Is the torque in a separation bubble the thin-layer torque, and does a scalar eddy viscosity
+   give the normal-stress difference there?**
+   - *Data:* `data/periodic_hills_parameterized_xiao2020` (29 DNS at Re_H 5600). Each case has 21 vertical columns
+     at x_sep + kL/20 across the main bubble, as its README defines it, on a shared Cartesian y grid.
+   - *Reduction:* columns k = 2…18. x-derivatives use three-point non-uniform differences with columns k ± 1, each
+     interpolated linearly onto column k's y points. y-derivatives use centred differences.
+   - *Region:* y ≥ (first fluid point + 0.05 H) and \|u'v'\| ≥ 0.1 × the column's maximum.
+   - *(a) Thin-layer torque:* per case, F_N = rms(∂_xy(u'u' − v'v'))/rms(∂_yy u'v') and
+     F_x = rms(∂_xx u'v')/rms(∂_yy u'v').
+     - *Pass:* median over the 29 cases F_N ≤ 0.10 and F_x ≤ 0.10. In that case the bubble's torque is thin-layer
+       and A37 §3's concern does not bite in these flows.
+     - *Fail:* median F_N ≥ 0.30. In that case N carries a leading share of the torque, which no parallel row
+       constrains.
+   - *(b) Boussinesq N:* ν_t = −u'v'/(∂_yU + ∂_xV), taken at points where \|∂_yU + ∂_xV\| ≥ 0.1 × the column's
+     maximum in the region. N_B = −4ν_t ∂_xU. Per case, E = rms(N_B − N)/rms(N).
+     - *Pass:* median E ≤ 0.30.
+     - *Fail:* median E ≥ 0.70.
+   - *Resolution:* recompute with neighbours k ± 2 (columns 3…17) and every other y point. A median that changes by
+     more than 20% makes that sub-test inconclusive. The 20% tolerance is declared because second derivatives are
+     taken on columns about 0.2 H apart.
+   - *Nothing in the Xiao columns has been looked at except their layout:* column count, x positions and the shared
+     y grid of one case.
+
+   **Wake mean profiles (T6).** Per the coordinator, "same mean shape" for the MRE pair should not rest on a README.
+   Asked the coordinator whether the mean-deficit profiles (MRE fig. 4 or the source database) can be obtained
+   lawfully and digitised; T6's A15 reading stays conditional until then.
+
