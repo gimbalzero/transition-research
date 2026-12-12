@@ -774,3 +774,37 @@ Fact to carry (screen-grade): in the channel outer layer (y/h 0.1-0.6) τ/k is n
 through a local structural constant in both flows. Together with the D52 fact (τ/k is not a function of P/ε), and
 the paper note that τ/k ≠ f(η) across the two flows, no single-energy local link of the forms τ/k = f(η) or
 τ/⟨vv⟩ = const holds across channel and Couette.
+
+### 2026-12-12, candidate foundation F2 (paper check only; prior art requested from the coordinator)
+
+**Signed superposition of eddy families.** The flow is split into families, each a region of one sign of mean
+vorticity ω = −∂U/∂y. Each family carries stress of its own sign and energy; families spread beyond their source
+region and overlap. The total τ is the signed sum and k is the unsigned sum. Structural analogy:
+- **Opposite-signed pairs** (τ → 0 at the symmetry line while k stays finite): channel, pipe, plane and round jet,
+  wake.
+- **A single family:** Couette, mixing layer.
+- **Two families meeting at U_max:** the wall jet, with the inner wall layer and the outer shear layer. Overlap gives
+  τ ≠ 0 where S = 0, which is the measured offset of τ = 0 from U_max (counter-gradient zone, R6/L6) with no extra
+  ingredient.
+
+Requirements, on paper:
+- **R1-R3:** pass if each family is defined by the sign of a vorticity invariant (in 2-D the mean ω_z; in 3-D,
+  needs work) and the family's scales come from the flow.
+- **R4:** pass if the split is by vorticity sign, not by flow label. Risk: one family in Couette makes Couette ≈ a
+  single mixing layer of stress, and the Couette τ/k rise must then come from the inactive part of k.
+- **R5:** pass if inherited from a transported or limited family energy.
+- **R6:** the counter-gradient case is stated, as above.
+- **R7:** needs the near-wall family form.
+- **R8:** the momentum integral is unaffected if τ enters the mean momentum equation only.
+- **R9:** pass.
+- **R10:** defined wherever ω has a sign structure, including separation (shear layer plus reversed-flow wall
+  layer). This is the main open point. The family extents need a rule, either transported or by an integral over
+  the source region, and the nonlocal line's foundation (a non-local strain integral) must not be what this
+  becomes. The difference I intend: a family is a signed population with its own energy, not a kernel average of the
+  strain.
+
+Ledger: it avoids a local algebraic shape law and wall ownership, since sources are vorticity regions, not walls. It
+is close to Townsend's attached eddies, which is why prior art was requested.
+
+The first cheap decisive test, to be declared before running: the wall jet offset, and τ/k in the channel against
+Couette from a two-family overlap with one overlap shape.
