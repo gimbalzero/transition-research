@@ -1,0 +1,5 @@
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# synthetic tooling check (cleanslate); never a result, never evidence for a law
+(1) max relative Xi error on the pipe grid 3.69e-03 -> True
+(2) plateau finder ratio 14.4074 vs brute force 14.4074 -> True
+SYNTHETIC CHECK: PASS

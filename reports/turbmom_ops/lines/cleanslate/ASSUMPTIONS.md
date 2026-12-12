@@ -972,3 +972,26 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
       about 5-25% (maximum) or 2-7% (rms) of its own size at Re_τ ≤ 519, as judged by its diagonal asymmetry. Any rule
       scored on the square-duct secondary flow should carry that band.
 
+29. 2026-12-12. **T15 frozen (A24: does an overlap layer with y dU/dy = u_τ/κ exist? A25: is its level universal?).**
+    Script `sketches/t15_overlap_layer.py`, with the synthetic check `sketches/t15_synthetic_check.py` and its log.
+    - *Blindness:* blind to the Ξ values. Only column layouts were seen.
+    - *Indicator:* Ξ = y⁺ dU⁺/dy⁺. If a plateau exists, 1/κ is its level, and κ is a number **fitted** to the data
+      named here, not taken from the literature.
+    - *Data* (Re_τ ≥ 2000 only):
+      - channel, Lee & Moser 5200, tabulated dU⁺/dy⁺;
+      - channel, Hoyas & Jiménez 2000, −Ω_z⁺;
+      - ZPG boundary layer, Sillero Re_θ 6500 (Re_τ ≈ 2000), `dumdy`;
+      - pipe, Pirozzoli Re_τ 6008. This file has U⁺ only, so Ξ comes from a three-point non-uniform derivative.
+    - *Window:* 30 ≤ y⁺ and y/δ ≤ 0.25. The plateau is the widest contiguous range whose Ξ spread is ≤ 5% (±2.5%).
+    - **A24, per flow:** PASS if the plateau spans a ratio y₂/y₁ ≥ 3 (half a decade); FAIL if the ratio is < 1.5. The
+      verdict is over all four flows.
+    - **A25:** compares the plateau levels of the flows that pass A24. PASS if their spread is ≤ 3%; FAIL if it is
+      ≥ 8%; NOT EVALUATED if fewer than two flows pass A24.
+    - *Resolution:* every other source point; the grades must not change.
+    - *Synthetic check* (committed before it was run): PASS. On the pipe grid, the numerical Ξ of a manufactured
+      log-plus-wake profile is within 0.37% of exact. The plateau finder agrees with a brute-force search.
+    - *Meaning:*
+      - A24 fail: there is no half-decade overlap at Re_τ ≈ 2000-6000 in these flows, so the log law used as a rule's
+        wall constraint (L1 of requirements.md) is a statement about a range the data do not show at this tolerance.
+      - A25 fail: the overlap constant differs between flows, so one κ cannot serve channel, pipe and boundary layer.
+
