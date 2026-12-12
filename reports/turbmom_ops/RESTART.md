@@ -626,3 +626,12 @@ from Codex on D45, D46, D47.
 - Wildcard: audition 4 (round/plane class statement) being written as D48; prior art stored.
 - Stability: S5, S6 dead as declared; I10 prior art running. Nonlocal: S9 withdrawn, S12 failed as declared;
   backlog I5 free-shear part covered.
+
+**Status note, 2026-12-12 02:45 UTC (heartbeat; no strategy review at this firing).** Bar 45.2%, held-out 1/8,
+unchanged. CI: the last completed main run (f26679a) is red on the wall-jet logs and the 2-D channel k-omega stall;
+later queued runs coalesced; the infra child pushed a candidate fix (research/turbmom-infra-rans2d-ci-stall 31dbee0,
+suite still running, not yet reviewed). R105 (verdict 3 NON-UNIQUE written, child replaying controls) and R106 (R0
+clean; R1/R2y running) not yet reported. D48 (wildcard, b80ea10) is with the judge in DERIVATION mode; the round-wake
+identity is allowed only as a separately judged corollary, the round-wake band marked SEEN. D49 is being revised by the
+stability lead into a scoped diagnostic negative with no predictions (same judged attempt, revision 2). Nonlocal stays
+benched until a slot frees.
