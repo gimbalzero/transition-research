@@ -12,6 +12,7 @@ this file are screen-grade and are never quoted as results.
 - D48 merged to main at 5f8cf2a (judged SOUND WITH LIMITS twice; attempt 2; second opinion owed). C_mono extension
   parked (`D48_extension_draft.md`): it would be a third negative on the same row.
 - Audition 5 (transported scale via k-omega; free-stream hypothesis H5): DROPPED 2026-12-12 (below). One audition left.
+- D51 (C_mono, attempt 3) written on this branch; sent for judge DERIVATION. Audition 6 after it.
 
 ## Log
 
