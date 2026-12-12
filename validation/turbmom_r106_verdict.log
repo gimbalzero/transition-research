@@ -567,4 +567,15 @@ values: error rows in %, spreading rates and ratios as they are; comparisons use
 | k-ω (2006), reference model | 18/26 -> 18/26 | 9/34 -> 5/34 | 0/11 -> 0/11 | 0/5 -> 0/5 | 24% -> 21% |
 | Spalart–Allmaras, reference model | 9/26 -> 10/26 | 18/34 -> 16/34 | 2/11 -> 2/11 | 0/5 -> 0/5 | 26% -> 26% |
 
+7b. Alternative convention (REPORTED, NOT APPLIED; judge AUDIT report 1, finding 1): every in-scope cell scored on its Vf whatever its label (inside the band and no scorer * in R1 or R2y); other rows as in 7. 'lost by convention' = committed passes that 7 counts as failed only because the cell is NOT CONVERGED while its Vf stays in the band.
+| Rule | wall now -> Vf-scored | bl now -> Vf-scored | free now -> Vf-scored | sep now -> Vf-scored | total now -> Vf-scored | lost by convention |
+|---|---|---|---|---|---|---|
+| Stress-length principle (the default) | 20/26 -> 20/26 | 7/34 -> 10/34 | 2/11 -> 2/11 | 0/5 -> 0/5 | 29% -> 31% | 1 |
+| Result 61 | 20/26 -> 20/26 | 23/34 -> 24/34 | 4/11 -> 3/11 | 0/5 -> 0/5 | 45% -> 44% | 18 |
+| K2 (c1.0) | 0/26 -> 0/26 | 6/34 -> 6/34 | 6/11 -> 6/11 | 0/5 -> 0/5 | 18% -> 18% | 0 |
+| K2B (c1.0) | 16/26 -> 16/26 | 2/34 -> 2/34 | 6/11 -> 6/11 | 0/5 -> 0/5 | 30% -> 30% | 0 |
+| K1 | 3/26 -> 3/26 | 0/34 -> 0/34 | 5/11 -> 5/11 | 0/5 -> 0/5 | 14% -> 14% | 0 |
+| k-ω (2006), reference model | 18/26 -> 18/26 | 9/34 -> 5/34 | 0/11 -> 0/11 | 0/5 -> 0/5 | 24% -> 21% | 0 |
+| Spalart–Allmaras, reference model | 9/26 -> 10/26 | 18/34 -> 25/34 | 2/11 -> 2/11 | 0/5 -> 0/5 | 26% -> 33% | 7 |
+
 8. Claim under test (every in-scope cell CONVERGED with no CLASSIFICATION CHANGES): REFUTED (63 of 383 cells not CONVERGED; 54 cells with a classification change)

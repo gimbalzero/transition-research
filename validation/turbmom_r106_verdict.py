@@ -404,6 +404,40 @@ def main():
         P(f"| {rule['label']} | " + " | ".join(f"{now[f['key']][0]}/{now[f['key']][1]} -> {would[f['key']][0]}/{would[f['key']][1]}" for f in fams)
           + f" | {100 * tn:.0f}% -> {100 * tw:.0f}% |")
     P("")
+    # added after the judge AUDIT (report 1, finding 1): the same table under the alternative convention, and the
+    # passes lost only by the convention; reported, not applied, and not part of the verdict
+    P("7b. Alternative convention (REPORTED, NOT APPLIED; judge AUDIT report 1, finding 1): every in-scope cell scored on"
+      " its Vf whatever its label (inside the band and no scorer * in R1 or R2y); other rows as in 7. 'lost by"
+      " convention' = committed passes that 7 counts as failed only because the cell is NOT CONVERGED while its Vf stays"
+      " in the band.")
+    P("| Rule | " + " | ".join(f"{f['key']} now -> Vf-scored" for f in fams) + " | total now -> Vf-scored | lost by convention |")
+    P("|---|" + "---|" * (len(fams) + 2))
+    for rule in rules:
+        col = rule["column"]
+        alt, lost = {}, []
+        for f in fams:
+            n = sum(f["rows"].values()); p_a = 0
+            for r in SC.ROWS:
+                lab = f"{r.flow}, {r.case}"
+                if not any(lab.startswith(px) for px in f.get("row_prefixes", [])) or any(x in r.quantity for x in f.get("exclude_quantities", [])):
+                    continue
+                m = marks(cc[col].get(r.key, "–"))
+                cp = m["band"] and not m["star"] and not m["dagger"]
+                c = res[col].get(r.key)
+                if c is None or c["label"] in ("NOT TESTED (KNOB)", "INCOMPLETE"):
+                    p_a += cp
+                    continue
+                vb = r.lo <= c["Vf"] <= r.hi and not (D.note("R1", col, r.key) or D.note("R2y", col, r.key))
+                p_a += vb
+                if c["label"] == "NOT CONVERGED" and cp and vb:
+                    lost.append(r.key)
+            alt[f["key"]] = (p_a, n)
+        ta = sum(p / n for p, n in alt.values()) / len(fams)
+        now = bar[col]["now"]
+        bar[col].update(alt=alt, total_alt=ta, lost_by_convention=lost)
+        P(f"| {rule['label']} | " + " | ".join(f"{now[f['key']][0]}/{now[f['key']][1]} -> {alt[f['key']][0]}/{alt[f['key']][1]}" for f in fams)
+          + f" | {100 * bar[col]['total_now']:.0f}% -> {100 * ta:.0f}% | {len(lost)} |")
+    P("")
     # ------------------------------------------------------------------ claim
     allc = [c for col in C.COLS for c in res[col].values()]
     nconv = sum(c["label"] == "CONVERGED" for c in allc)
