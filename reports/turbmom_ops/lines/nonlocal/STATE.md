@@ -372,3 +372,12 @@ source 1) or otherwise know the intensity. The temporal-wake class itself spread
 shape, so shape-assisted). Consequence for this line: a kernel on the mean profile is the wrong object for L5; the
 intensity difference between the temporal and spatial jet is what has to be predicted, which is an energy-budget
 question (advection by the spatial jet's decelerating core and entrainment inflow against pure time decay).
+
+### 2026-12-12, sketch S10 declared (before running): does k-ω 2006 (reference, as published) get the intensity gap?
+
+S9 says the spatial/temporal jet difference is an intensity difference (k_peak/U_s² ×1.5, a₁ ×1.1). k-ω 2006 carries
+k. By D46 its small-deficit plane wake (scored row, `sigma.similarity(..., closure="komega")`) is its temporal plane
+jet. Measure from its similarity solutions: S, k_peak/U_s², a₁ at the stress peak, for plane jet and plane wake.
+**Decision.** Compare its ratios (wake/jet) with S9's data ratios (temporal/spatial jet: k ×1.50-1.52, a₁ ×1.09-1.15,
+S_T/S 0.65-0.71 on the momentum-balance values). Report which of k, a₁, S k-ω gets right and which it misses by more
+than 20%. This is a diagnostic of a reference model, screen-grade, no claim for this line.
