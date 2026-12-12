@@ -1,0 +1,11 @@
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+# T15: is there an overlap layer with constant y+ dU+/dy+, and is its level the same across flows? (A24, A25)
+channel LM 5200: widest +-2.5% plateau y+ 194.1-1049.9 (ratio 5.41), level Xi 2.6026 (1/Xi = 0.3842) -> A24 PASS
+channel HJ 2000: widest +-2.5% plateau y+ 51.3-122.8 (ratio 2.40), level Xi 2.3493 (1/Xi = 0.4257) -> A24 PARTIAL
+ZPG Sillero 6500: widest +-2.5% plateau y+ 52.8-126.7 (ratio 2.40), level Xi 2.3241 (1/Xi = 0.4303) -> A24 PARTIAL
+pipe Pirozzoli 6008: widest +-2.5% plateau y+ 203.5-736.0 (ratio 3.62), level Xi 2.7596 (1/Xi = 0.3624) -> A24 PASS
+A25 levels of the A24-PASS flows -> PARTIAL
+thinned grid: A24 {'channel LM 5200': 'PASS', 'channel HJ 2000': 'PARTIAL', 'ZPG Sillero 6500': 'PARTIAL', 'pipe Pirozzoli 6008': 'PASS'}; A25 PARTIAL
+VERDICT T15 A24 (screen-grade): PARTIAL
+VERDICT T15 A25 (screen-grade): PARTIAL

@@ -995,3 +995,44 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
         wall constraint (L1 of requirements.md) is a statement about a range the data do not show at this tolerance.
       - A25 fail: the overlap constant differs between flows, so one κ cannot serve channel, pipe and boundary layer.
 
+30. 2026-12-12, outcome of the single run of T15. Coordinator GO at 20:14 UTC. Script at 4cf7df4, unchanged; log
+    `sketches/t15_overlap_layer.log`. Screen-grade. The thinned grid gives the same grades.
+    - **A24 PARTIAL.** Per flow, with the post-hoc details from `sketches/diag_t15_plateaus.py` and `.log`:
+
+      | Flow | Plateau y⁺ | Plateau y/δ | Ratio | Level Ξ (1/Ξ) | Spread; rms | Grade |
+      |---|---|---|---|---|---|---|
+      | channel LM, Re_τ 5200 | 194-1050 | 0.037-0.202 | 5.41 | 2.603 (0.384) | 0.050; 0.010 | PASS |
+      | pipe Pirozzoli, Re_τ 6008 | 204-736 | 0.034-0.123 | 3.62 | 2.760 (0.362) | 0.050; 0.012 | PASS |
+      | channel HJ, Re_τ 2000 | 51-123 | 0.026-0.061 | 2.40 | 2.349 (0.426) | 0.049; 0.016 | PARTIAL |
+      | ZPG Sillero, Re_θ 6500 | 53-127 | 0.027-0.064 | 2.40 | 2.324 (0.430) | 0.048; 0.015 | PARTIAL |
+
+      A half-decade plateau within ±2.5% exists at Re_τ ≈ 5000-6000. At Re_τ ≈ 2000 the plateau spans only a factor
+      of 2.4, and it sits lower (y⁺ 50-125, y/δ < 0.065).
+    - **A25 PARTIAL.** The two passing flows' levels differ by 5.9%: 2.603 in the channel against 2.760 in the pipe,
+      i.e. 1/Ξ = 0.384 against 0.362. That is between the 3% pass line and the 8% fail line.
+      - As the coordinator noted, a plateau defined by a 5% spread fixes its level only to about ±2.5%. The 3% pass
+        line therefore sits at the resolution of the plateau definition, and a pass could not have been told from
+        noise. The 5.9% difference is about twice that resolution.
+      - The flows that only partly pass at Re_τ ≈ 2000 sit 10-16% above the higher-Re levels (1/Ξ 0.43), but over a
+        lower y⁺ range.
+    - **Ungraded: slope of Ξ against y/δ** (the coordinator's request; the published alternative to a plateau is
+      Ξ = 1/κ + c·y/δ). Ξ rises with y/δ in every flow:
+
+      | Flow | c over the T15 window | intercept | c over y/δ 0.05-0.25 | intercept |
+      |---|---|---|---|---|
+      | channel LM 5200 | +0.96 | 2.48 | +0.51 | 2.55 |
+      | pipe | +1.95 | 2.59 | +1.77 | 2.62 |
+      | channel HJ 2000 | +1.52 | 2.40 | +1.79 | 2.36 |
+      | ZPG | +3.84 | 2.24 | +4.95 | 2.05 |
+
+      With a linear term, the channel and pipe intercepts come within 2-6% of each other (1/intercept 0.38-0.40).
+      The ZPG layer's slope is 2.5-10 times larger, with a lower intercept. So the "κ" one reads depends on whether a
+      plateau or a linear term is assumed. That is a modelling choice the data at these Re_τ do not settle.
+    - **Rows A24, A25:** tested.
+      - A24 holds over half a decade only at Re_τ ≳ 5000. In the outer part of the window Ξ has a measurable linear
+        rise in y/δ in all four flows.
+      - A25: channel and pipe overlap levels differ by about 6% as plateaus, about 2-6% with a linear term. The ZPG
+        layer differs more, in slope and in intercept. One κ for all wall flows holds only to about 5-10% on these
+        data.
+      - κ values here are **fitted** to the named data.
+
