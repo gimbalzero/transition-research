@@ -46,6 +46,9 @@ for case, xs, lb in (("C", -1.439, 1.838), ("A", -0.849, 1.272), ("B", -1.198, 1
     Cc = S.columns(case); keys = np.array(sorted(Cc)); nu = S.nu(case)
     for x in [float(keys[np.argmin(abs(keys - (xs + k * lb / 20)))]) for k in range(1, 20)]:
         c = Cc[x]; rows.append(station("Coleman", f"Coleman {case}", x, c["y"], c["U"], c["uv"], (c["uu"] + c["vv"] + c["ww"]) / 2, nu * c["omega2"], nu))
+print("Coleman eps = nu <w'w'> (declared identity, accepted by the coordinator 18:55Z): it equals the pseudo-dissipation only up to the inhomogeneous term nu d2<u_i u_j>/dx_i dx_j, negligible away from walls at high Re but NOT checked here.")
+print("control: no case with a tabulated eps also tabulates vorticity variance (Xiao: U, V, uu, vv, ww, uv, dissipation; LMK: profiles and budgets, no vorticity), so the eps / nu<w'w'> ratio cannot be checked on these data.")
+print("change from the one-page proposal: the decisive pair Coleman C vs curved step is replaced by Coleman vs Xiao at matched d/delta_omega 0.5-0.8 (the curved step has no eps).")
 print(f"nu used: Coleman A {S.nu('A'):.3e}, B {S.nu('B'):.3e}, C {S.nu('C'):.3e}")
 ok = [r for r in rows if np.isfinite(r["s"]) and np.isfinite(r["dL"])]
 print(f"stations scored: {len(ok)} of {len(rows)}")
