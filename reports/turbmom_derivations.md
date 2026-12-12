@@ -4464,11 +4464,11 @@ horizons, both to 150 h/u_τ) and the mode count (200 vs 300). A number is kept 
   the mixing length flattens more: one constant a in l_m = a w would have to be 0.283 in the log window and 0.224 in
   the core. That is 21% below the log value (26% above the core value; ratio 1.264) at the declared window, and the
   ratio is at least 1.16 (a gap of at least 16%) for every lower edge of the log window from y+ 30 to 100 (window
-  sensitivity table in the log: {SENS2004}). The gap exceeds the measurement spread of the outer length between
+  sensitivity table in the log: lower edge y+ 30: 1.163 (25 optima); 40: 1.222 (22); 50: 1.261 (18); 60: 1.264 (17); 80: 1.268 (14); 100: 1.265 (12)). The gap exceeds the measurement spread of the outer length between
   independent sources at matched Re_τ, at most 3.2% (`validation/turbmom_highre_wall_targets.log`, spread table), and
   the numerical changes (≤ 0.6%).
 - Re_τ 546 is not decided: its ratio depends on the declared lower edge, which was chosen after sketch S5
-  ({SENS546}); at the declared edge the log window holds only two optima.
+  (lower edge y+ 30: 1.021 (7 optima); 40: 1.055 (5); 50: 1.083 (3); 60: 1.095 (2); 80 and 100: none); at the declared edge the log window holds only two optima.
 - The first-reach filter does not change any Re_τ 2004 number above.
 - Free shear (context only, part 3): the inviscid spatial amplification of the similarity profiles ranks the round
   jet far below the plane jet (J ratio 0.131, peak spatial rate per half-width 0.267, unchanged between two

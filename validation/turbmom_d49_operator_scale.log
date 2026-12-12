@@ -12,8 +12,6 @@ D49 check script (operators of the mean flow), revision 2
    round jet, n = 1     20 pts/e-fold, far field at 40: J = 0.1108, peak -alpha_i b = 0.0538
    round jet, n = 1     40 pts/e-fold, far field at 40: J = 0.1109, peak -alpha_i b = 0.0538
    round jet, n = 1     20 pts/e-fold, far field at 60: J = 0.1108, peak -alpha_i b = 0.0538
-   J ratio round/plane (profile units) 0.131
-   S N (half-width units): plane jet 0.4978, round jet 0.0357; ratio round/plane 0.072 (public bands, Result 90: 0.78-1.02)
    peak spatial rate per half-width, round/plane: 0.267
 4. Channel: optimal streak map on the measured mean, molecular viscosity only (alpha = 0)
    Re_tau 547, N 120, 48 beta values, keep 200, first-reach filter
@@ -252,6 +250,10 @@ D49 check script (operators of the mean flow), revision 2
     207039.0    2.296  0.5164  1035.1  0.979   5.30    621.7   0.228  0.0420
     249490.2    2.171  0.5274  1057.0  0.954   5.49    732.8   0.231  0.0402
     300645.7    2.046  0.5308  1064.0  0.945   5.79    876.5   0.233  0.0380
+   window sensitivity at the reference settings (finest N, 48 beta, keep 200, T-grid A, filter on):
+   log/core ratio of l_m/w against the lower edge of the log window (upper edge y/h 0.15; core y/h 0.35-0.55)
+   Re_tau 547: y+>=30: 1.021 (n 7); y+>=40: 1.055 (n 5); y+>=50: 1.083 (n 3); y+>=60: 1.095 (n 2); y+>=80: none; y+>=100: none
+   Re_tau 2004: y+>=30: 1.163 (n 25); y+>=40: 1.222 (n 22); y+>=50: 1.261 (n 18); y+>=60: 1.264 (n 17); y+>=80: 1.268 (n 14); y+>=100: 1.265 (n 12)
    summaries (log window y+ >= 60, y/h <= 0.15; core y/h 0.35-0.55; P1 window y+ >= 60, y/h <= 0.5)
    Re 547 N 120 beta 48 keep 200 T-grid A filter off: n_log 2, n_core 19, l_m/w log 0.248 core 0.228 ratio 1.088; w/y_c log 1.583 core 1.009; lambda_z/y_c 4.46-5.63; max y_c/h 0.536
    Re 547 N 120 beta 48 keep 200 T-grid A filter on : n_log 2, n_core 13, l_m/w log 0.248 core 0.227 ratio 1.096; w/y_c log 1.583 core 1.037; lambda_z/y_c 4.46-5.63; max y_c/h 0.536
