@@ -5,6 +5,7 @@ k = k_P + k_T; (b) the untried variant nu_t = 0.09 k_P^2/eps_P. 1-D plane Couett
 (Re_tau 550), standard wall functions at y+ = 50 in the driver (identical in both flows), wall units (u_tau = nu = 1).
 The closure object (TwoBand) holds fields only: no wall distance."""
 import numpy as np
+from scipy.linalg import solve_banded
 R = "../../../../../data/"
 KAP, E_WF = 0.41, 9.0
 
@@ -41,22 +42,17 @@ def solve(model, flow, Ret, n, yw=50.0, iters=60000):
     for it in range(iters):
         nt = model.nut(f); S = tau / (1 + nt); P = nt * S ** 2
         src = model.sources(f, P); old = {q: f[q].copy() for q in f}
-        dt = 0.3 * (f["kP"] + f["kT"]) / np.maximum(f["eP"], 1e-12)
+        dt = 2.0 * (f["kP"] + f["kT"]) / np.maximum(f["eP"], 1e-12)
         for q in model.names:
             G = 1 + nt / model.sig[q]; Gf = 0.5 * (G[1:] + G[:-1]); dy = np.diff(y)
-            a = np.zeros(n); b = np.zeros(n); c = np.zeros(n); d = np.zeros(n)
-            for i in range(1, n - 1):
-                vol = 0.5 * (y[i + 1] - y[i - 1]); aw = Gf[i - 1] / dy[i - 1] / vol; ae = Gf[i] / dy[i] / vol
-                a[i] = -aw; c[i] = -ae; b[i] = 1 / dt[i] + aw + ae + src[q][1][i]; d[i] = f[q][i] / dt[i] + src[q][0][i]
-            # centre (i = n-1): zero gradient (symmetry); half volume
-            vol = 0.5 * dy[-1]; aw = Gf[-1] / dy[-1] / vol
-            a[-1] = -aw; b[-1] = 1 / dt[-1] + aw + src[q][1][-1]; d[-1] = f[q][-1] / dt[-1] + src[q][0][-1]
+            vol = np.empty(n); vol[1:-1] = 0.5 * (y[2:] - y[:-2]); vol[0] = 0.5 * dy[0]; vol[-1] = 0.5 * dy[-1]
+            aw = np.zeros(n); ae = np.zeros(n)
+            aw[1:] = Gf / dy / vol[1:]; ae[:-1] = Gf / dy / vol[:-1]
+            a = -aw; c = -ae; b = 1 / dt + aw + ae + src[q][1]; d = f[q] / dt + src[q][0]
             if q in ("eP", "eT"):                                    # wall function: Dirichlet eps
-                b[0] = 1; c[0] = 0; d[0] = ew * (1.0 if flow == "couette" else 1.0)
-            else:                                                    # zero flux at the wall-function point
-                vol = 0.5 * dy[0]; ae = Gf[0] / dy[0] / vol
-                b[0] = 1 / dt[0] + ae + src[q][1][0]; c[0] = -ae; d[0] = f[q][0] / dt[0] + src[q][0][0]
-            f[q] = np.maximum(tdma(a, b, c, d), 1e-10)
+                a[0] = 0; b[0] = 1; c[0] = 0; d[0] = ew
+            ab = np.vstack([np.r_[0, c[:-1]], b, np.r_[a[1:], 0]])
+            f[q] = np.maximum(solve_banded((1, 1), ab, d), 1e-10)
         ch = max(np.max(np.abs(f[q] - old[q]) / (np.abs(old[q]) + 1e-12)) for q in f)
         if ch < 1e-9: break
     nt = model.nut(f); S = tau / (1 + nt)
@@ -89,10 +85,10 @@ for var in ("a", "b"):
         print(f"({var}) n {n}: Couette tau/k y/h 0.3 {t3:.3f}, 0.97 {t97:.3f}, rise {t97 - t3:+.4f}; kP/k at 0.5 {res[n][8]:.2f}; "
               f"channel C_f {Cf:.5f} ({100 * (Cf / Cf_dns - 1):+.1f}%); iters {it}/{itc}, last change {ch:.1e}/{chc:.1e}")
     r1, r2 = res[161], res[321]
-    conv = abs(r2[3] / r1[3] - 1) < 0.02 and abs(r2[2] - r1[2]) < 0.02 * max(abs(r2[0]), 1e-9) * 10
+    conv = abs(r2[3] / r1[3] - 1) < 0.02 and abs(r2[0] / r1[0] - 1) < 0.02 and abs(r2[1] / r1[1] - 1) < 0.02
     dies = r2[2] <= 0.010 or abs(r2[3] / Cf_dns - 1) > 0.05
     verdict[var] = dies
-    print(f"({var}) grid check: C_f change {100 * (r2[3] / r1[3] - 1):+.2f}%, rise change {r2[2] - r1[2]:+.4f} -> "
+    print(f"({var}) grid check: C_f change {100 * (r2[3] / r1[3] - 1):+.2f}%, tau/k changes {100 * (r2[0] / r1[0] - 1):+.2f}%/{100 * (r2[1] / r1[1] - 1):+.2f}%, rise change {r2[2] - r1[2]:+.4f} -> "
           f"{'converged' if conv else 'NOT converged within 2%'}; KILL RULE: rise {r2[2]:+.4f} (dies if <= +0.010), "
           f"C_f miss {100 * (r2[3] / Cf_dns - 1):+.1f}% (dies if |.| > 5%) -> {'DIES' if dies else 'SURVIVES'}")
 print("VERDICT (declared rule, screen-grade): " + "; ".join(f"({v}) {'DIES' if d else 'SURVIVES'}" for v, d in verdict.items()))
