@@ -531,3 +531,10 @@ MRE wakes 0.177-0.181. Side note (S10 numbers, not computed here): k-ω 2006's o
 intensity level.
 Per the coordinator's instruction, the next step is a derivation entry (momentum and k equations, committed script,
 Stanley and Er data), with a blind check declared inside it.
+
+### 2026-12-12: D50 drafted, judged UNSOUND, closed as NEGATIVE (45bc333)
+
+D50 (axis identity F = 2 (κ_S/κ_T)(Λ₀,S/Λ₀,T); reading "one axis mixing length per √k, flatter spatial axis") was
+judged UNSOUND: P1 was contradicted by committed HCG data (Λ₀ 0.092-0.095 against 0.16-0.22) and P2 was settled by the
+R74 log (F_kL 2.18), neither listed as SEEN. Closed as a negative; E1, E2 and the measured F (1.65-1.71) survive.
+Lesson: grep data/ and validation/ for a predicted quantity before freezing it. Recommendation sent: bench the line again.
