@@ -269,3 +269,18 @@ Report: [prior_art_reports/dissipation_length_relation_F27.md](prior_art_reports
 - It implies a C_μ that rises with P/ε, opposite to Rodi's g(P/ε), realizable k-ε and the SST limiter.
 - Known objection: any l_m² stress vanishes where dU/dy = 0, and l_m/L diverges toward a channel centre.
 - The relation was refuted here by its own frozen test (carried fact 28) before this report arrived.
+
+## Result 61, the best single rule (2026-12-12, stage after; novelty N2, standard depth)
+
+Report: [prior_art_reports/result61_rule.md](prior_art_reports/result61_rule.md) (verbatim). Three sources read in
+full (Xu and Xu 2026; Labarre et al. 2025; Luchini 2017), She, Chen and Hussain 2017 in large part.
+
+- The parts are published. The damping in local stress units is the Cebeci-Smith pressure-gradient damping with a
+  cap (N1 for that part). A power of the stress ratio on κy is in Xu and Xu 2026 for channel, open channel and
+  pipe, with constants fitted per flow.
+- Not found: one stress-ratio exponent and one radius factor with one constant set carried to pressure-gradient
+  layers and free shear; the production-site axis factor; the entrainment-set edge length (searched shallowly).
+- Scoring: no algebraic model with one constant set scored on wall flows, pressure-gradient layers and free shear
+  together was found; transport models (k-ω, Spalart-Allmaras) are scored that way.
+- Would lower the rating: the full text of Johnson-King 1985 or Galbraith, Sjolander and Head 1977 (not read)
+  showing the same stress-power form.
