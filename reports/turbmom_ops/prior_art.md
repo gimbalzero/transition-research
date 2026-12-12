@@ -136,3 +136,14 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
 - Not found: a proof that every position-free closure local in (f, f′) orders the two rates, or a statement that the
   ordering is a property of the similarity equations (moderate confidence; Wilcox, Rodi 1975 and Pope 2000 §5.4 not
   opened).
+
+### Backlog I10: stress as the forced linear response of the mean (2026-12-12) — [full report](prior_art_reports/forced_linear_response_I10.md)
+
+- Published negative: white-in-time forcing of the molecular-viscosity linearized NS about the turbulent channel mean
+  cannot reproduce the DNS covariance (Zare, Jovanović & Georgiou 2017, §2.3, §4.1). Jovanović & Bamieh 2005 concerns
+  laminar base flows (secondary source only).
+- Every model that matches the stresses fits something per flow or per Re: coloured forcing (Zare 2017), Cess νT
+  constants and forcing variance (Moarref & Jovanović 2012, mean updated once), or the mean itself (Hwang & Eckhardt
+  2020 prescribe it). RNL is self-sustaining with no fitted forcing but gives κ 0.77 and C 14 (Farrell et al. 2016).
+- Not found: a forward self-consistent solution with the forcing level fixed by an energy constraint; one forcing law
+  across flows; any spreading-rate prediction for a jet, wake or mixing layer.
