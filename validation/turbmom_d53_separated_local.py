@@ -2,7 +2,8 @@
 Exact part (sympy): every group and measure is invariant under each experiment's own rescaling, so hump and step can
 be compared without shared reference scales. Data part (screen data, committed files only): per-column layer
 quantities; joint exact matching by Delaunay interpolation in (d_pk/delta, lambda) and in (d_pk/delta, lambda,
-(delta/DU^2) dp/ds); single-group matching; age x_s/theta0; the claim threshold at the error edge (raw ratio > 1.44).
+(delta/DU^2) dp/ds) and (.., delta/R); single groups; age x_s/theta0. Revision 1: thresholds 1.92 (s1, s2) and 1.66
+(l_m/delta) for 'F between the flows' plus hump uv x1.2 and step uv /0.9; per-point locations; leave-one-out error.
 Paths are relative to this file; run from anywhere."""
 import csv, sys
 from pathlib import Path
@@ -46,7 +47,7 @@ def column(y, U, V, uv, d):
     half = np.where(-uv > 0.5 * upk)[0]; buv = y[half.max()] - y[half.min()] if len(half) > 1 else np.nan
     seg = slice(kmin, kmax + 1); f = (U[seg] - Umin) * (Umax - U[seg]) / DU ** 2; th = np.trapezoid(f, y[seg])
     nut = upk / dU[kp]
-    return dict(DU=DU, lam=DU / (Umax + Umin), dw=dw, buv=buv, th=th, s1=upk / DU ** 2, nut=nut, dpk=d[kp],
+    return dict(DU=DU, lam=DU / (Umax + Umin), dw=dw, buv=buv, th=th, s1=upk / DU ** 2, nut=nut, lm=np.sqrt(upk) / dU[kp], dpk=d[kp],
                 phi=np.arctan2(V[kp], U[kp]), ypk=y[kp])
 
 pts = []
@@ -88,44 +89,63 @@ for p in pts:
 
 H = [p for p in pts if p["flow"] == "hump"]; Sx = [p for p in pts if p["flow"] != "hump"]
 W = {"dw": "delta_omega", "buv": "b_uv", "th": "theta_ml"}
+THR = {"s1": 1.44 * 1.2 / 0.9, "s2": 1.44 * 1.2 / 0.9, "m": 1.44 * np.sqrt(1.2 / 0.9)}
+print(f"\nthresholds (revision 1; F between the flows within x1.2 each, hump uv x1.2, step uv /0.9): s1, s2 {THR['s1']:.2f}; l_m/delta {THR['m']:.2f}")
 def meas(p, w, which):
-    return p["s1"] if which == "s1" else p["nut"] / (p["DU"] * p[w])
+    return {"s1": p["s1"], "s2": p["nut"] / (p["DU"] * p[w]), "m": p["lm"] / p[w]}[which]
 def grp(p, w, g):
     return {"g1": p["dpk"] / p[w], "g2": p["lam"], "g3": p[w] / p["DU"] ** 2 * p["dpdx"], "g4": p[w] * p["curv"], "age": p["age"]}[g]
-EDGE = 1.2 * 1.2
+def indep(xs, dws):
+    """count of independent samples: hump columns closer than one local delta_omega are one sample"""
+    o = np.argsort(xs); xs, dws = np.asarray(xs)[o], np.asarray(dws)[o]; n = 0; last = -1e9
+    for x, d in zip(xs, dws):
+        if x - last >= d: n += 1; last = x
+    return n
 claim = []
-for gs_, lab in ((("g1", "g2"), "2. joint exact match in (d_pk/delta, lambda)"), (("g1", "g2", "g3"), "3. joint exact match in (d_pk/delta, lambda, dp/ds group)")):
+for gs_, lab in ((("g1", "g2"), "2. joint exact match in (d_pk/delta, lambda)"),
+                 (("g1", "g2", "g4"), "3b. joint exact match in (d_pk/delta, lambda, delta/R)"),
+                 (("g1", "g2", "g3"), "3. joint exact match in (d_pk/delta, lambda, dp/ds group)")):
     print(f"\n{lab}: hump/step ratio at hump points inside the step hull (Delaunay linear interpolation)")
     for w in W:
-        G = np.array([[grp(p, w, g) for g in gs_] for p in Sx])
-        try:
-            sc = G.std(0); sc[sc == 0] = 1
-            for which in ("s1", "s2"):
+        G = np.array([[grp(p, w, g) for g in gs_] for p in Sx]); sc = G.std(0); sc[sc == 0] = 1
+        for which in ("s1", "s2", "m"):
+            try:
                 f = LinearNDInterpolator(G / sc, np.array([meas(p, w, which) for p in Sx]))
-                r = np.array([meas(h, w, which) / f(*(np.array([grp(h, w, g) for g in gs_]) / sc)) for h in H])
-                r = r[np.isfinite(r)]
-                if len(r) < 3:
-                    print(f"   {W[w]:11} {which}: {len(r)} matched points (< 3): not scored"); continue
-                med = float(np.median(r)); ok = med > EDGE
-                print(f"   {W[w]:11} {which}: n {len(r):2d}  median {med:.2f}  range {r.min():.2f}-{r.max():.2f}  at the uv error edge {med / 1.2:.2f}  "
-                      f"{'counts (> 1.44)' if ok else 'EXCLUDED from the claim (<= 1.44)'}")
-                claim.append((lab[:2], w, which, ok))
-        except Exception as e:
-            print(f"   {W[w]:11}: triangulation failed ({type(e).__name__}): not scored")
-print("\n4. single-group matching, s1 (interpolation in the group; collapse = all ratios in [0.8, 1.2])")
+            except Exception as e:
+                print(f"   {W[w]:11} {which}: triangulation failed ({type(e).__name__}): not scored"); continue
+            rr = [(h["x"], meas(h, w, which) / float(f(*(np.array([grp(h, w, g) for g in gs_]) / sc))), h["dw"]) for h in H]
+            rr = [t for t in rr if np.isfinite(t[1])]
+            if len(rr) < 3:
+                print(f"   {W[w]:11} {which}: {len(rr)} matched points (< 3): not scored"); continue
+            r = np.array([t[1] for t in rr]); med = float(np.median(r)); ok = med > THR[which]
+            ni = indep([t[0] for t in rr], [t[2] for t in rr])
+            print(f"   {W[w]:11} {which}: n {len(r):2d} (independent {ni})  median {med:.2f}  range {r.min():.2f}-{r.max():.2f}  "
+                  f"{'counts (> %.2f)' % THR[which] if ok else 'NOT excluded (<= %.2f)' % THR[which]}")
+            print("      points x/c:ratio  " + "  ".join(f"{x:.3f}:{q:.2f}" for x, q, _ in sorted(rr)))
+            claim.append((lab.split(".")[0], w, which, ok))
+# leave-one-out interpolation error of the step surface in (g1, g2), reported, not budgeted
+print("\n2L. leave-one-out error of the step interpolation in (g1, g2), s1 (|predicted/measured - 1|, step points inside the hull of the rest):")
+for w in W:
+    G = np.array([[grp(p, w, g) for g in ("g1", "g2")] for p in Sx]); sc = G.std(0); v = np.array([p["s1"] for p in Sx]); e = []
+    for j in range(len(Sx)):
+        m_ = np.arange(len(Sx)) != j
+        q = float(LinearNDInterpolator(G[m_] / sc, v[m_])(*(G[j] / sc)))
+        if np.isfinite(q): e.append(abs(q / v[j] - 1))
+    print(f"   {W[w]:11}: n {len(e)}  median {np.median(e):.2f}  max {np.max(e):.2f}")
+print("\n4. single groups, scored as an exclusion (median s1 ratio > %.2f); interpolation in the group:" % THR["s1"])
 for w in W:
     for g in ("g1", "g2", "g3", "g4", "age"):
         gs = np.array([grp(p, w, g) for p in Sx]); ms = np.array([meas(p, w, "s1") for p in Sx]); o = np.argsort(gs); gs, ms = gs[o], ms[o]
         r = np.array([meas(p, w, "s1") / np.interp(grp(p, w, g), gs, ms) for p in H if gs[0] <= grp(p, w, g) <= gs[-1]])
         if len(r) < 3:
             print(f"   {W[w]:11} {g:4}: {len(r)} matched (< 3)"); continue
-        col = bool(np.all((r >= 0.8) & (r <= 1.2)))
-        print(f"   {W[w]:11} {g:4}: n {len(r):2d}  median {np.median(r):.2f}  range {r.min():.2f}-{r.max():.2f}{'  COLLAPSE' if col else ''}")
+        print(f"   {W[w]:11} {g:4}: n {len(r):2d}  median {np.median(r):.2f}  range {r.min():.2f}-{r.max():.2f}  "
+              f"{'excluded' if np.median(r) > THR['s1'] else 'NOT excluded'}")
 print("\n5. age sensitivity to the hump theta0 (0.002-0.004 c), s1, delta_omega:")
 for t in (0.002, 0.003, 0.004):
     for p in H: p["age"] = (p["x"] - 0.665) / t
     gs = np.array([p["age"] for p in Sx]); ms = np.array([p["s1"] for p in Sx]); o = np.argsort(gs); gs, ms = gs[o], ms[o]
     r = np.array([p["s1"] / np.interp(p["age"], gs, ms) for p in H if gs[0] <= p["age"] <= gs[-1]])
     print(f"   theta0 {t}: n {len(r)}  median {np.median(r) if len(r) else np.nan:.2f}")
-print("\nsummary: readings that count against the class (raw median > 1.44):", [f"{c[0]}{W[c[1]]}/{c[2]}" for c in claim if c[3]])
-print("         readings excluded:", [f"{c[0]}{W[c[1]]}/{c[2]}" for c in claim if not c[3]])
+print("\nsummary: joint readings that exclude:", [f"{c[0]}:{W[c[1]]}/{c[2]}" for c in claim if c[3]])
+print("         joint readings scored but not excluding:", [f"{c[0]}:{W[c[1]]}/{c[2]}" for c in claim if not c[3]])
