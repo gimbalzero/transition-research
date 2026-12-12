@@ -210,3 +210,17 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
   coefficients of ⟨u_x u_y⟩, +34 and −398): the principle is the closure problem (Millionshchikov; Proudman & Reid
   1954; Ogura 1963; Orszag 1970; Kraichnan's few-mode tests). Only the explicit opposite-sign witness appears new;
   Monin & Yaglom vol. 2 not checked.
+
+## Two-band energy (backlog I19), 2026-12-12 — [report](prior_art_reports/two_band_energy_I19.md)
+- Known since 1978-80 as the multiple-time-scale (split-spectrum) model: Launder & Schiestel 1978, Hanjalić, Launder &
+  Schiestel 1980 (Turbulent Shear Flows 2; not J. Fluids Eng. 102, which is Hanjalić & Launder on irrotational
+  strains). Later variants: Fabris et al. 1981, Chen 1985, Schiestel 1987, Kim & Chen 1987/89, Duncan, Liou & Shih 1993.
+  Every one read builds ν_t from the total k, and all use wall functions or a y-based near-wall layer.
+- Round/plane jet: not fixed with one constant set. In Duncan's Table 2 the round jet spreads faster than the plane in
+  HLS (0.106/0.076), Kim-Chen and Duncan, as in k-ε. HLS's round-jet gain partly came from added irrotational-strain
+  terms.
+- Backward-facing step: better than k-ε (Kim & Chen 6.3H, Chen 6.7H, against k-ε 5.2H; measured 7 ± 1H); recovery
+  still under-predicted.
+- Fell out of use for sensitivity to the initial k partition, constants that do not transfer between groups (C_p1 0.21,
+  1.6 or 2.2), and wall functions.
+- Not found: ν_t from k_P alone; a wall-distance-free, wall-integrated form; any hump, hill or Couette test.
