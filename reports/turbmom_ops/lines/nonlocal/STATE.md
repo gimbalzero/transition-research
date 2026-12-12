@@ -1124,3 +1124,55 @@ Consequences, fixed now:
    mean-field archive `hill_LES_avgresults.dat.zip` from the same LES is fetched as part of item (3).
 
 Nothing else changes.
+
+### I23 outcome (2026-12-12; screen-grade diagnostic; script 944c6fb, one run, output `sketches/i23/i23.out`)
+
+Data: new committed directories `data/curvedstep_budgets_lardeau_les` and `data/periodic_hill_les_temmerman_budgets`
+(d789dc1), plus LMK rs22. LMK's sign convention was read from its own balance: all columns are gain-signed, ε is
+negative, and the residual is about 0.
+
+**Declared verdict: H-Π KILLED for both crest flows at both stations** (curved-step LES and periodic-hill LES, against
+the LMK step DNS at s = 0.64 and 0.96). The crest Π = φ + D_p, in δ_ω/ΔU³ units, is 0.55× and 0.37× the step's (curved
+step) and 0.88× and 0.61× (hill). The kill "crest Π ≤ 1.0 × step" fires everywhere. Π is the largest gain term in all
+flows.
+
+**What the budgets show instead.** Terms × δ_ω/ΔU³ at the −u′v′ peak (window 0.1):
+| s | Flow | v′²/ΔU² | gain G | ε₂₂ | v′²/ε₂₂ (δ_ω/ΔU units) |
+|---|---|---|---|---|---|
+| 0.64 | step | 0.0110 | 0.0038 | 0.0025 | 4.4 |
+| 0.64 | curved step | 0.0153 | 0.0023 | 0.0011 | 14 |
+| 0.64 | hill | 0.0274 | 0.0030 | 0.0017 | 16 |
+| 0.96 | step | 0.0153 | 0.0060 | 0.0033 | 4.6 |
+| 0.96 | curved step | 0.0196 | 0.0023 | 0.0011 | 18 |
+| 0.96 | hill | 0.0372 | 0.0036 | 0.0017 | 22 |
+
+The crest layers carry 1.3-2.5× the step's v′² (inside these data sets alone; I22 had about 1.5 across data) while
+being supplied and drained LESS per ΔU³/δ_ω. The excess sits in a 3-5× longer residence time of v′², not in a larger
+supply. That is a time-scale (scale-equation) property, not a redistribution property.
+
+**Caveats, all decisive for how far this goes.**
+1. ε₂₂ in both crest sets is the budget remainder (resolved ε is quoted at 50-70% of it). The residence time inherits
+   every error of the other terms. Even so, G itself is lower in the crest, and G does not depend on ε.
+2. The normalisation uses δ_ω, which differs strongly: LMK about 1.1h at Re_h 5100 against 0.25-0.35H in the crest
+   LES. A δ_ω-free check (v′²/ε₂₂ against the local S⁻¹ = 1/max ∂U/∂y, which is the same thing since
+   δ_ω/ΔU = 1/max ∂U/∂y) gives the identical ratio, so the statement is "per mean-shear time". Re differs: 5100
+   against 10595 and 13700.
+3. LMK does not split Π. The crest sets do: φ dominates on the hill (φ 0.0022 against D_p 0.0001 at s = 0.64), while
+   on the curved step φ ≈ D_p.
+4. The 50%-share rule was written for a positive gain difference. Here dG < 0, so the shares are reported, not used.
+   The kill rests on the ratio rule alone.
+
+**Reading for the line (screen-grade, not evidence).** Four routes are now closed on the crest excess:
+- inherited scale (I21);
+- frozen-field transport (I21b, k-ω);
+- relaxation to the free layer (C-SL);
+- more pressure redistribution (I23).
+
+What remains is a longer v′² residence time per shear time in smooth-crest separated layers. In closure terms, that is
+the ε (or ω) equation: the crest layer dissipates more slowly per unit shear than the sharp-step layer does. That brings
+the line back to the scale equation, from budget data this time. Fact 28 withdrew the earlier pointer to the scale
+equation; this one does not depend on that relation.
+
+**Next, if admitted.** A check on the k budget, with the same stations and rule, whether the longer residence time
+holds for k/ε and not just v′². The crest k budgets are committed; LMK rskk exists. It is to be declared before
+reading.
