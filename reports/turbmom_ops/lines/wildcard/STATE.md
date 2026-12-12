@@ -1282,3 +1282,36 @@ been seen. Every threshold below is set after seeing them.
    widths, and other local groups (Re, extra strain rates) are not covered.
 D53 revision 1 written (scope narrowed; thresholds 1.92/1.66; joint curvature tested; l_m/b_uv NOT excluded, median 0.97 = a surviving local seed; evidence for δ_ω/θ_ml at the hump reattachment end only).
 D53 revision 2 (text fixes after judge report 2, SOUND WITH LIMITS); m added to the sympy invariance check.
+
+### 2026-12-12, audition 12 (sketch lane, time box 2 h): is l_m = b_uv · F(d_pk/b_uv, λ) one local rule across step, hump and hill? Declared before any code
+
+Script: `sketches/a12_lm_buv.py`, committed before its verdict run. Screen-grade.
+
+*One definition everywhere* (same code for every flow):
+- **Column quantities.** ΔU = U_max − U_min over the column. The peak is k_pk = argmax(−uv).
+- **b_uv.** The distance between the two **interpolated** crossings of −uv = ½ peak, searching outward from the peak
+  along the contiguous region where −uv > 0. The crossing is linear interpolation between neighbouring points.
+- **Mixing length.** l_m = √(−uv_pk)/(∂U/∂y)_pk, with 1-2-1 smoothing of ∂U/∂y. The measure is m_b = l_m/b_uv.
+- **Groups.** g1 = d_pk/b_uv (d is the distance from the peak to the wall below); g2 = λ = ΔU/(U_max + U_min).
+
+*Flows.*
+- Step: Driver & Seegmiller, α = 0 and 6°, x/H 1-6.
+- Hump, reading A: Greenblatt 2006 2-D PIV, x/c 0.70-1.10 every 0.025.
+- Hump, reading B: Uzun & Malik 2017 WRLES (`data/hump_uzun2017_wrles`), x/c 0.70-1.10 every 0.02.
+- Hill: Krank et al. 2018 DNS (`data/periodic_hill_krank2018`), Re_H 10595, stations inside the bubble (x/H 0.5, 1,
+  2, 3, 4). The column runs from the bottom wall up to the U_max point, so the top-wall layer is excluded.
+
+*Matching.* Pairwise, in (g1, g2), by Delaunay linear interpolation on the reference flow's points (each axis
+scaled by the reference's std), evaluated at the other flow's points inside the reference hull. The reference is
+the flow with more points. The pairs are: hill–step, hill–hump(A), hill–hump(B), hump(A)–step and hump(B)–step. A
+pair is scored if it has ≥ 3 matched points.
+
+*Kill rule.* The rule l_m = b_uv · F(g1, g2) **dies** if any scored pair's median matched ratio lies outside
+[1/1.66, 1.66] = [0.60, 1.66]. The 1.66 is D53's m threshold: F within ×1.2 of each flow, hump uv ×1.2, step uv
+÷0.9. It is applied to every pair, which is lenient for the DNS and LES pairs. It **survives** if every scored pair
+is inside and at least one pair involving the hill is scored. Otherwise the result is INCONCLUSIVE.
+
+*Reported, not in the rule:*
+- per-point ratios and x locations;
+- the same with δ_ω in place of b_uv, as a control that should fail;
+- the number of independent samples (columns closer than one δ_ω count as one).
