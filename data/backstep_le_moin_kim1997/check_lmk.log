@@ -1,0 +1,6 @@
+x/h  -3.0: n 123, y_top 4.938, int U dy 4.7410; theta 0.1409 (file 0.1357), delta* 0.2132 (file 0.2061); c_f +4.71e-03; peak -uv 0.0023 at y/h 0.218, 50 points above half level
+x/h   4.0: n 193, y_top 5.938, int U dy 4.7432; theta 0.1774 (file 0.1722), delta* 1.0709 (file 1.0634); c_f -2.76e-03; peak -uv 0.0115 at y/h 0.736, 86 points above half level
+x/h   6.0: n 193, y_top 5.938, int U dy 4.7446; theta 0.2882 (file 0.2765), delta* 0.9164 (file 0.8993); c_f -3.13e-04; peak -uv 0.0110 at y/h 0.613, 81 points above half level
+x/h  10.0: n 193, y_top 5.938, int U dy 4.7468; theta 0.3600 (file 0.3400), delta* 0.7105 (file 0.6841); c_f +2.45e-03; peak -uv 0.0069 at y/h 0.850, 99 points above half level
+x/h  15.0: n 193, y_top 5.938, int U dy 4.7479; theta 0.3551 (file 0.3440), delta* 0.6057 (file 0.5888); c_f +2.92e-03; peak -uv 0.0045 at y/h 0.963, 114 points above half level
+x/h  19.0: n 193, y_top 5.938, int U dy 4.7481; theta 0.3629 (file 0.3516), delta* 0.5886 (file 0.5704); c_f +3.01e-03; peak -uv 0.0036 at y/h 1.038, 120 points above half level
