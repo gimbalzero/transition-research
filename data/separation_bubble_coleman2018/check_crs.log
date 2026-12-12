@@ -1,0 +1,7 @@
+case A: nu = theta/Rtheta 2.5000e-05 (spread 0.00%); Re = 1/nu 40000; C_f sign changes at x [-0.849, 0.423]; inflow d995 0.1321, Rtheta 601
+case B: nu = theta/Rtheta 2.5000e-05 (spread 0.00%); Re = 1/nu 40000; C_f sign changes at x [-1.198, 0.217]; inflow d995 0.1289, Rtheta 576
+case C: nu = theta/Rtheta 1.2500e-05 (spread 0.00%); Re = 1/nu 80000; C_f sign changes at x [-1.439, -1.202, -1.189, 0.399]; inflow d995 0.1255, Rtheta 1106
+Case C: separation x -1.439; inflow delta_995 0.1255; K over x -2.067..-1.439: max -1.72e-07 at x -1.636, min -5.66e-07;  max K anywhere upstream of separation 1.72e-07 at x -13.282
+Case C x -1.2: peak -uv 0.0016 at y 0.314, delta_omega 0.475, points within +-delta_omega 191
+Case C x -0.5: peak -uv 0.0017 at y 0.372, delta_omega 0.611, points within +-delta_omega 203
+Case C x 0.2: peak -uv 0.0018 at y 0.372, delta_omega 0.623, points within +-delta_omega 204
