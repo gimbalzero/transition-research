@@ -59,3 +59,57 @@ WHAT IT MAY NOT CLAIM:
 NOT CHECKED: whether the 26/9 edge counts and the "22 of 33" figure are right; run times; the test suite; how the solvers handle loops internally beyond their signatures.
 
 Files: /home/user/transition-research/reports/turbmom_results/R106.md, /home/user/transition-research/tools/verify_logs.py, /home/user/transition-research/validation/turbmom_scorecard_mlconv.log, /home/user/transition-research/validation/turbmom_r61_free_converged.log, /home/user/transition-research/validation/turbmom_scorecard_k.log
+
+## Report 2 (commit d0e490b, 2026-12-12)
+
+JUDGE REPORT  mode=GATE  item=R106 (revision 2)  commit=d0e490b
+VERDICT: NOT FROZEN
+Most of report 1 is fixed. Revision 2 still leaves forks that change a cell's tag or classification: the NODE, WALL-y1 and CYCLE tags are not tied to the CONVERGED test; the KNOB step-count test is undefined because marched steps are solution-adaptive; and the `*` rule in CLASSIFICATION CHANGES has two readings.
+
+What I did: read R106.md, R106_gate.md, R106_design.md, assumptions.md row 60, scorecard.py (lines 205-216, 318-448, 536-626, 899-960), turbmom_scorecard_k.py (lines 33-56), sigma.similarity (lines 1260-1305), and the grid functions in bl, rans1d, komega and sa. I inspected the four JSONs with python, ran git log on the JSONs and on src/turbmom, and grepped validation/ for r106 files (none exist). I ran no scripts.
+
+REPORT-1 FINDINGS
+- 1 (tolerance): fixed. Comparisons now use repr values at relative 1e-9 (R106.md:76-77, 117).
+- 2 (knob not reaching the solver): partly fixed. KNOB covers R2y/R2x/R2xy only (R106.md:114); R1 caps are not covered. See new findings 2 and 3.
+- 3 (plane/round jet label): fixed (R106.md:136-137).
+- 4 (R2xy trigger): fixed (R106.md:107-108).
+- 5 (`*` for marched rows): fixed for marched rows (R106.md:126-127). New fork in new finding 4.
+- 6 (k-ω mixing-layer control): fixed (R106.md:141-142). Note: mlconv compares n 801 with 2401, while R2y runs n 1601.
+- 7 (seen list): partly fixed. See new finding 5.
+- 8 (tag gaps): fixed.
+- 9 (fixed-count loops): fixed, but the list is incomplete (new finding 7).
+- 10 (economy rule): fixed. The caps enter only as range() bounds (grep of sigma, unify, komega, sa, rans1d), so the economy rule is sound.
+- 11 (precision): fixed.
+- 12 (Rn, Rw): partly fixed. The tags now exist but create new finding 1. Caps for Rn and Rw are unstated.
+- 13 (ledger): fixed (assumptions.md:84).
+- 14 ("identical"): fixed and declared (R106.md:139-140). The JSON values differ between the two solvers at about 1e-11, so per-solver reproduction is the only coherent reading.
+- 15: still consistent.
+
+NEW FINDINGS
+1. CONVERGED and the tags disagree. CONVERGED "needs all of" a list (R106.md:117-119) that does not include NODE, WALL-y1 or CYCLE. Those three appear only as NOT CONVERGED tags (R106.md:120-124); the design's tag list (R106_design.md:66) had neither NODE nor WALL-y1. Take a cell that meets every listed condition but has Rw shifting 3%, or a `*` that persists with a steady spread.
+   - Reading A: the cell is CONVERGED.
+   - Reading B: the cell is NOT CONVERGED with tag WALL-y1 or CYCLE.
+   This decides the k-ω similarity cells. Their S is stationary while the stop test sits at a noise floor (R106.md:38-39). With R0 and R1 spreads both near zero, "at least half" holds, so the CYCLE condition is met.
+2. KNOB has no defined target for step counts. Marched steps are solution-adaptive: dx = dx_frac·W (sigma.py:852), dx_frac·max(θ,50)·10 (bl.py:191, klbl.py:171), with a solution-dependent stop. "The logged step count must double" (R106.md:99-100) and "not the configured refined value" (R106.md:114) give no tolerance.
+   - Reading A (exactly 2N): every marched cell is NOT TESTED.
+   - Reading B (approximately 2N): the cut-off is unstated.
+   - Reading C: check the reported dx_frac instead.
+3. "Its ×10 cap" when the R1 cap does not reach the solver. Take a loop at its cap in R0 whose R1 cap was not applied. The solver reports the old cap and the value is bit-identical.
+   - Reading A: the loop is at its cap, but not at a ×10 cap, so the cell fails CONVERGED with no tag.
+   - Reading B: "its R1 cap" is read loosely, d = 0, and the cell is CONVERGED.
+   It is also unstated whether the tolerance and cap test (R106.md:118-119) applies to the loops in the R2y, R2x and R2xy runs or only to R1.
+4. "`*` ... evaluated on the R1 and R2y runs" (R106.md:126-127) can mean either run or both runs. The two readings give different bar marks for Vf, and so different CLASSIFICATION CHANGES.
+5. The seen rule names a source that does not exist. It takes `*` cells from "the stop-test notes" in the two JSONs (R106.md:41-44), but the JSONs contain only values, coarse values and not_grid_ok. `grep -c "stop test"` returns 0 for both JSONs; the notes are only in the .log files (for example scorecard_k.log:83-93). A harness that reads the JSONs as written marks every `*` cell blind.
+6. A machine difference makes a cell NOT CONVERGED. Any R0 that differs from the JSON by more than 1e-9 gets the MACHINE tag, which by the definitions means NOT CONVERGED. The same test is the only bit-identity check for the two 3 h scripts (R106.md:143-145). The file does not say how to tell a machine difference from a changed default, or whether the run stops when that check fails.
+7. Grid and loop details:
+   - kl_n 3200 (R106.md:96) breaks the stated rule n' = 2n−1 (that rule gives 3199).
+   - Rw uses n' = 2n with yp_first 0.025, so WALL-y1 mixes the near-wall spacing effect with ordinary y refinement.
+   - The list of fixed-count loops leaves out the k-ω similarity inner `range(20)` (sigma.py:1281).
+   - R5 does not say which fields are interpolated or how, and no warm-start option is listed under the frozen implementation.
+
+WHAT THE RESULT MAY CLAIM (once fixed): for each cell, the shifts under ×10 caps and the separate y and step refinements on the frozen configurations, with seen and blind cells reported separately.
+WHAT IT MAY NOT CLAIM: the overall claim, which is already refuted (R106.md:49-51); rescoring; independence from y_max, L, the cpflow freeze, the inner loops or yp_first outside the k-ω and S-A parallel rows; a single branch for marched rows; the Result 52 grouped column.
+
+NOT CHECKED: the 26/9 edge counts; run times; whether the remeshed mixing layer keeps n; whether every listed cap matches the solver defaults beyond the spot checks of rans1d, komega, sa, unify and bl; the test suite.
+
+Files: /home/user/transition-research/reports/turbmom_results/R106.md, /home/user/transition-research/src/turbmom/sigma.py, /home/user/transition-research/validation/turbmom_scorecard_k.json, /home/user/transition-research/validation/turbmom_scorecard_k.log
