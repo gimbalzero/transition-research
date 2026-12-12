@@ -1,3 +1,6 @@
+# UNFINISHED (2026-12-12): not a validation script and it has no committed log. The 113x33 run stops at its
+# iteration cap without converging (final velocity change about 1e-2), so its forces differ between machines.
+# See reports/turbmom_ops/rans2d_curv.md.
 """NASA TMR NACA 4412 near maximum lift (case 2DN44), SA-noft2, curvilinear 2-D RANS (rans2d_curv.py with the C-grid
 options of rans2d_airfoil.py): CAPABILITY RUN on the coarsest TMR level 113x33 only. NOT grid-converged and NOT a
 verification: the 225x65 and 449x129 levels were not completed (225x65 diverged at the trailing edge; see
@@ -6,13 +9,13 @@ reports/turbmom_ops/rans2d_curv.md). No project closure is run.
 Two far-field variants on the same grid: point-vortex corrected far field (main) and uniform free stream (domain
 sensitivity of a 100-chord domain). Reference for orientation only: CFL3D SA on 897x257 (TMR page: C_L 1.7210,
 C_D 0.02861; x_sep/c = 0.7892 from the TMR upper-surface C_f file). Set-up and numerics:
-validation/turbmom_rans2d_curv_naca4412_common.py.
+tools/unfinished/rans2d_curv_naca4412_common.py.
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import turbmom_rans2d_curv_naca4412_common as N  # noqa: E402
+import rans2d_curv_naca4412_common as N  # noqa: E402
 
 
 def main():

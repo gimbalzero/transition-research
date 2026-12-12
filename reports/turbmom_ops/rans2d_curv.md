@@ -216,7 +216,7 @@ Krylov path here is rans2d_curv's own (SuperLU + scipy GMRES); it does not use r
 
 ### Single-level capability run (113x33, NOT grid-converged, NOT a verification)
 
-`validation/turbmom_rans2d_curv_naca4412.py` / `.log` (about 6 min): SA-noft2, first-order phase 150 iterations, second order 500.
+`tools/unfinished/rans2d_curv_naca4412_unfinished.py` (no committed log since 2026-12-12: the run stops at its iteration cap unconverged, final velocity change about 1e-2, and its forces differ between machines by 1-2% in C_L and 4% in C_D; the numbers below are from one machine and are not a result) (about 6 min): SA-noft2, first-order phase 150 iterations, second order 500.
 
 | Quantity | 113x33, vortex far field | 113x33, no vortex | CFL3D 897x257 | Status |
 |---|---|---|---|---|
