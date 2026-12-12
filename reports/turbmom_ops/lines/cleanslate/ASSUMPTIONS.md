@@ -286,3 +286,26 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
      within ±18%**. A15 reading, conditional on the READMEs' statement that the mean shapes collapse: the wake pair is
      a mean-shape-equal pair whose normal stresses differ after every scaling the momentum balance supplies.
 
+6. 2026-12-12, after T4-T6. Isolation lifted by the coordinator (19:25 UTC); the negatives ledger
+   `reports/turbmom_ops/discriminator/assumptions.md` (project rows #1-#60) read for the first time. Which of this
+   ledger's rows the project had already tested (P = project row numbers; "—" = no project test found there):
+
+   | This ledger | Project rows | Relation |
+   |---|---|---|
+   | A4, A5, A6 (initial field), A7, A30, A32, A33 | — | not tested by the project |
+   | A8 (box) | #2 ("box changes it by up to 7%", Lee-Moser Couette) | consistent with T4 (core shear up to ~8%) |
+   | A15, A36, A37 | requirements.md input-sufficiency facts; D39 (#18-#22) | A36/A37 are new rows here; D39's finding (no unique 2-D form of a 1-D rule) is what A37 §4 predicts for any 1-D rule |
+   | A16, A18 (locality) | #14, #15, #31 | #31: channel/pipe at identical τ(η) and W differ 1.13-1.30 in N; T1 shows the same separation above y⁺ ≈ 120 (pipe below channel) |
+   | A17 (wall distance) | #18-#22, #40-#44 | tested and broken in 2-D by the project (ownership); not re-tested here |
+   | A19 (Boussinesq) | #8 (untested) | untested in both ledgers |
+   | A22 (inner scaling) | #2 (k⁺ = 4.17 in the log layer), #7 | **T3 contradicts a fixed log-layer k⁺**: at y⁺ = 100, k⁺ = 2.84 (Re_τ 550), 3.48 (1000), 4.09 (2000), 4.78 (5200), monotone; reported to the coordinator |
+   | A23, A25, A26 (outer scaling, universality) | #12, #26-#28, #31, #4, #55 | tested and broken or strained by the project; T5 here was defective |
+   | A28 (ε from k and one length) | #2, #6 | partly tested by the project |
+   | A29 (P = ε) | #16 (P/ε < 1 assumed below the stress peak) | T2: P/ε 0.88-0.91 at y⁺ ≈ 50-64 in four flows, consistent with #16's premise |
+   | A31 (gradient transport of k) | #1 | tested and broken by the project off the log layer; not re-tested |
+   | A34 (forgetting the start) | requirements.md data fact (MRE wake β 1.75×) | T6 adds that the β-scaled v'² still differs by 2.4× |
+
+   Ledger now: 37 rows; tested by this line: A8, A18, A22, A29, A6/A34 (T1-T4, T6); defective: T5 (A16 non-local, A23).
+   A37 written out for the 2-D families in [A37_two_dimensional_freedom.md](A37_two_dimensional_freedom.md) (exact,
+   symbolic check `sketches/a37_check.py`).
+

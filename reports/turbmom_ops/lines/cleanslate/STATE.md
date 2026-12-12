@@ -36,7 +36,12 @@ after growth-rate scaling), mixing layer PARTIAL (±18%). Novelty: A18 N1, A22 N
 
 ## Next
 
-1. Open the negatives ledger (allowed since 19:25) and mark which ledger rows the project already tested.
-2. Coordinator's request: on paper, what A37 leaves free in each 2-D family (thin layer, separated flow) and which
-   single scalar field a rule must choose there.
-3. Re-freeze T5 with a well-conditioned shear.
+Done: negatives ledger read and cross-referenced (amendment 6); A37 written out
+(`A37_two_dimensional_freedom.md`, symbolic check): in 2-D the stress acts on the mean velocity only through one
+scalar, the turbulent torque T = ∂xy(τxx−τyy) − (∂xx−∂yy)τxy; Airy stresses are invisible; thin layers see only τxy
+(N at O(δ/L)); separated flows need T, i.e. a relation N↔τxy that no parallel row tests.
+
+1. Check which committed 2-D data (periodic hill, step, hump, Coleman bubble) carry N, τxy on a grid fine enough for
+   T; if any, freeze a sketch test: T from data against the T implied by a scalar eddy viscosity (A19) on the same
+   mean field.
+2. Re-freeze T5 with a well-conditioned shear (file dU/dy or mean-profile derivative; report the balance residual).
