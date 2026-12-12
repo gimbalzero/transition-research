@@ -59,7 +59,7 @@
       "id": "stability",
       "name": "Marginal stability of the mean flow",
       "foundation": "The stress is whatever keeps the mean profile at the edge of instability; no wall distance enters",
-      "status": "active",
+      "status": "bench",
       "branch": "line/stability",
       "session": "session_017M8mhshLZEaMtUU2pdGBmw",
       "rule": null,
@@ -73,7 +73,7 @@
           "judged": true
         }
       ],
-      "note": "Reactivated 2026-12-12 by the coordinator for attempt D49 (class statement on operators of the measured mean), drafted after sketches S5-S7; benched 2026-12-11 on its lead's recommendation with no judged attempt. Judge report 1 on D49: UNSOUND (E1's optimum does not exist inviscidly; 'no constant' and 'D47 source 4 exists' overclaim; R1/R2 numbers fail the 2% rule; P2 at 4200 undecidable within drift). D49 report 2 (revision 2) SOUND WITH LIMITS; revision 3 fixes checked by the coordinator, log replayed OK at e5dbb2c; merged 2026-12-12 as a judged scoped diagnostic negative (Re_tau 2004: one constant cannot map the optimal-streak width to l_m in both log window and core, gap >= 16% for any log-window edge y+ 30-100; Re_tau 546 not decided)."
+      "note": "Reactivated 2026-12-12 by the coordinator for attempt D49 (class statement on operators of the measured mean), drafted after sketches S5-S7; benched 2026-12-11 on its lead's recommendation with no judged attempt. Judge report 1 on D49: UNSOUND (E1's optimum does not exist inviscidly; 'no constant' and 'D47 source 4 exists' overclaim; R1/R2 numbers fail the 2% rule; P2 at 4200 undecidable within drift). D49 report 2 (revision 2) SOUND WITH LIMITS; revision 3 fixes checked by the coordinator, log replayed OK at e5dbb2c; merged 2026-12-12 as a judged scoped diagnostic negative (Re_tau 2004: one constant cannot map the optimal-streak width to l_m in both log window and core, gap >= 16% for any log-window edge y+ 30-100; Re_tau 546 not decided). Benched again 2026-12-12 on its lead's declared recommendation after attempt 2's sketch S8 died by its declared rule (screen-grade: the KH eigenfunction width of the measured step profiles does not track l_m; from x/H 3 the most amplified mode is a near-wall mode, and stations 2.5-4 are in the absolutely unstable range). Operators of the mean have now failed in free shear (S1-S4), the outer wall cap (D49, judged), Couette (S7) and the separated layer (S8). The one positive, an operator-supplied log-layer length, is with I12 (wildcard slot). Return condition: a concrete new use of the mean-flow operator that decides a scored row, proposed with an a-priori test."
     },
     {
       "id": "nonlocal",
