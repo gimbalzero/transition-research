@@ -741,3 +741,544 @@ exclusions; the data claim is narrowed to the committed budgets; the word "bound
 P/ε a priori (screen-grade, declared here first). The fact to carry: in the Couette core τ/k is not a local function
 of P/ε. At fixed P/ε ≈ 1 (y/h 0.2-0.5) τ/k ≈ 0.19-0.21, while at the centre (P/ε 0.6-0.76) it is 0.23. A local link
 τ/k = f(P/ε) fitted on equilibrium layers gives a√(P/ε) ≈ 0.15-0.17 there. I have no candidate link at present.
+
+### 2026-12-12, audition 8 (sketch lane, declared before running): the stress-structure link τ = ⟨vv⟩ g(η)
+
+Motivation (looked at while choosing; SEEN, screen-grade): in the Lee-Moser Re_τ 500 Couette core (100π) τ/⟨vv⟩ is
+0.79-0.86 from y/h 0.1 to the centre, while τ/k drifts 0.175→0.229 and η = Sk/ε 5.2→2.8. Paper note: since
+P/ε = (τ/k)η, τ/k rises while η falls in the Couette core but falls with η toward the channel centre, so **no local
+link τ/k = f(η) (equivalently f(P/ε)) fits both flows**. The idea: the stress is set by the wall-normal energy, not
+the total energy, τ = ⟨vv⟩ g(η), with g saturating (g → c_v for η ≳ 2.5, g → 0 as η → 0 at a symmetry line). This
+moves the non-local question to what sets ⟨vv⟩/k (pressure redistribution, wall blocking), which a later foundation
+would have to answer (v² transport is v2f's; MDM 1996 applies and must be checked by prior art).
+
+Test (one script, `sketches/a8_tau_vv.py`, committed data only): τ/⟨vv⟩ and η on
+(i) channel Hoyas-Jiménez Re_τ 550 and 2000, y/h 0.1-0.9 (ε from `.kbal`);
+(ii) Couette Lee-Moser 500 (100π and 20π) and Hoyas-Oberlack 2000 (mean file; budget ε, with the audit caveat),
+y/h 0.1-1.0;
+(iii) backstep Driver-Seegmiller 6°, τ/⟨vv⟩ only (no ε), at y = 0.15-0.6 H above the floor for x/H ≥ 6 and in
+the shear layer for x/H < 6.
+**Kill** if either: (a) in the regions with η > 2.5 (channel log/outer, Couette core), τ/⟨vv⟩ varies by more than
+±15% about one value across channel and Couette; or (b) the step recovery's τ/⟨vv⟩ at 0.15-0.6 H differs from that
+value by more than ±25% at more than a third of the points. Screen-grade; not evidence.
+
+**Audition 8: KILLED on both conditions (screen-grade; `sketches/a8_tau_vv.py` + `.log`).**
+- (a) Where η > 2.5, τ/⟨vv⟩ runs from 0.52 to 0.86 across channel and Couette, a half-range of 25% (kill threshold
+  15%). The Couette core is flat: 0.79-0.86 in LM 500, 0.72-0.76 in HO 2000. But the channel drifts down with y even
+  at η > 2.5: 0.83 → 0.52 at Re_τ 550 and 0.74 → 0.52 at 2000.
+- (b) The step recovery (x/H ≥ 6, 0.15-0.6 H) gives τ/⟨vv⟩ 0.06-0.52. All 48/48 points are more than 25% from the
+  common value, and the separated shear layer gives 0.52-0.68.
+
+Fact to carry (screen-grade): in the channel outer layer (y/h 0.1-0.6) τ/k is nearly constant (0.24-0.29) while
+τ/⟨vv⟩ drifts. In the Couette core the reverse holds: τ/⟨vv⟩ is flat while τ/k drifts. So neither k nor ⟨vv⟩ fixes τ
+through a local structural constant in both flows. Together with the D52 fact (τ/k is not a function of P/ε), and
+the paper note that τ/k ≠ f(η) across the two flows, no single-energy local link of the forms τ/k = f(η) or
+τ/⟨vv⟩ = const holds across channel and Couette.
+
+### 2026-12-12, candidate foundation F2 (paper check only; prior art requested from the coordinator)
+
+**Signed superposition of eddy families.** The flow is split into families, each a region of one sign of mean
+vorticity ω = −∂U/∂y. Each family carries stress of its own sign and energy; families spread beyond their source
+region and overlap. The total τ is the signed sum and k is the unsigned sum. Structural analogy:
+- **Opposite-signed pairs** (τ → 0 at the symmetry line while k stays finite): channel, pipe, plane and round jet,
+  wake.
+- **A single family:** Couette, mixing layer.
+- **Two families meeting at U_max:** the wall jet, with the inner wall layer and the outer shear layer. Overlap gives
+  τ ≠ 0 where S = 0, which is the measured offset of τ = 0 from U_max (counter-gradient zone, R6/L6) with no extra
+  ingredient.
+
+Requirements, on paper:
+- **R1-R3:** pass if each family is defined by the sign of a vorticity invariant (in 2-D the mean ω_z; in 3-D,
+  needs work) and the family's scales come from the flow.
+- **R4:** pass if the split is by vorticity sign, not by flow label. Risk: one family in Couette makes Couette ≈ a
+  single mixing layer of stress, and the Couette τ/k rise must then come from the inactive part of k.
+- **R5:** pass if inherited from a transported or limited family energy.
+- **R6:** the counter-gradient case is stated, as above.
+- **R7:** needs the near-wall family form.
+- **R8:** the momentum integral is unaffected if τ enters the mean momentum equation only.
+- **R9:** pass.
+- **R10:** defined wherever ω has a sign structure, including separation (shear layer plus reversed-flow wall
+  layer). This is the main open point. The family extents need a rule, either transported or by an integral over
+  the source region, and the nonlocal line's foundation (a non-local strain integral) must not be what this
+  becomes. The difference I intend: a family is a signed population with its own energy, not a kernel average of the
+  strain.
+
+Ledger: it avoids a local algebraic shape law and wall ownership, since sources are vorticity regions, not walls. It
+is close to Townsend's attached eddies, which is why prior art was requested.
+
+The first cheap decisive test, to be declared before running: the wall jet offset, and τ/k in the channel against
+Couette from a two-family overlap with one overlap shape.
+
+**F2 paper check, continued (2026-12-12): how it differs from the incumbent and from D42/D43, and R10.**
+
+*Result 61 (zero-stress split).* R61 partitions the flow at τ = 0 into owning regions. Each region has its own
+length, the regions do not overlap, and the stress is ν_t S with ν_t = l²|S|. So τ = 0 wherever S = 0, and the
+stress sign is the sign of S. F2 differs in four ways:
+1. It splits at the sign change of ω (S = 0), not of τ.
+2. Families overlap and their stresses add with sign, so τ is a sum, not ν_t S.
+3. Energy adds without sign, so τ/k varies by itself where families overlap: it falls toward a channel or jet
+   centreline, and in a single-family flow it stays near its family value.
+4. τ ≠ 0 where S = 0, as in the wall jet's measured offset.
+
+*The D7 principle.* D7 is one length for the duct core and free shear; it contains no superposition. F2 shares
+nothing with it beyond the free-shear/duct analogy.
+
+*D42/D43 (wall ownership).* Their negative is that every ownership form that is R61 on parallel rows gives the floor
+the near-floor fluid after reattachment, where the measured length is above κy. In F2 nothing is owned by a wall.
+The separated shear layer and the reversed-flow floor layer have opposite ω and form two families. After
+reattachment the new floor layer has the same ω sign as the shear layer above it. That family's energy and length
+reach the floor by transport, so l > κy near the floor is allowed, not excluded. Whether F2 then just reduces to
+"transported k with a long length" in the recovery is open. The signed sum only bites where the signs differ.
+
+*R10, honestly.* There are two candidate family definitions:
+- (A) Connected regions of one ω sign. This is local and frame-free in 2-D. On its own it makes the post-reattachment
+  shear layer and the floor layer one family, and it needs a rule for how far each family's stress reaches into the
+  other sign's region (the overlap). That reach is the open constitutive question.
+- (B) Families tagged by origin and advected. This needs a production-assignment rule and is closer to a transported
+  multi-scale model.
+
+The prior-art report should decide which of these is new. 3-D (ω is a vector) is not addressed: R2 is open for any
+flow without a single dominant vorticity component.
+
+*The incumbent's exclusion.* F2 contains no algebraic length from wall distance, unless the overlap reach is written
+as one. The constitutive rule for the reach must not be "distance to the sign change", which would be R61's d_o
+again.
+
+**F2: DROPPED on paper (2026-12-12), after the prior-art report (main 49a3438).** The stress side is Bradshaw's
+interaction hypothesis (Bradshaw, Dean & McEligot 1973; Morel & Torda 1974). The untried content is the unsigned k
+sum and Couette treated as a same-sign two-family case. That content fails a paper test on committed data:
+- **Setup.** Let each family carry a fixed structure ratio τ_f/k_f = a, with τ = Σ s_f a k_f and k = Σ k_f.
+- **Channel.** The two opposite-signed families give τ/k = a(k₁ − k₂)/(k₁ + k₂) ≤ a, and k₂ = (k − τ/a)/2 ≥ 0
+  needs a ≥ max τ/k. The channel gives 0.291 (Re_τ 550, y/h 0.4) and 0.256 (Re_τ 2000)
+  (`sketches/a8_tau_vv.log`, screen-grade).
+- **Couette.** The same-sign families give τ/k = a exactly, everywhere. Measured τ/k is 0.175-0.229 (LM 500) and
+  0.177-0.228 (HO 2000), drifting by 30% and below the channel's lower limit on a.
+- **Conclusion.** F2 with a constant family ratio is refuted by channel and Couette together. Rescuing it needs
+  inactive (stress-free, unsigned) energy: at least 21% of k at the Couette centre and 40% at y/h 0.1, but about 0
+  at the channel's y/h 0.3-0.4. That energy would be a new constitutive function, Townsend's active/inactive split,
+  with no rule on offer. The interaction failures in the literature (Dean & Bradshaw 1976, the jet-axis
+  interaction) add to this.
+- **Status.** This is not a judged negative, and it is too small to go to the ledger. It is recorded here.
+
+Auditions so far, counted for the charter's six-audition rule:
+- ODT (dropped)
+- extra strain (dropped)
+- k-ω free stream (dropped)
+- I13 (killed)
+- I12 (killed)
+- I16 (survived the audition, then judged negative as D52)
+- A8 (killed)
+- F2 (dropped on paper)
+
+Not counting I16, that is seven ideas with no survivor since the class-statement foundation closed. I recommend
+asking the scout for new charters, seeded with the three carried facts:
+1. τ/k is not a function of P/ε in the Couette core;
+2. no single-energy local link fits channel and Couette;
+3. a signed superposition with a constant structure ratio fails channel and Couette together.
+
+### 2026-12-12, audition 9 = I17 (assigned by the coordinator): transported stress with elliptic relaxation
+
+Charter: `reports/turbmom_ops/ideas/scout_2026-12-12c.md`, Charter A (main e755ec7). The order is as follows.
+- Step 0: the prior-art read (an EB-RSM or Durbin-RSM result on the hump or hill). It was requested from the
+  prior-art agent and is pending.
+- Step 1: then the scout's kill test, run exactly as declared. The script is `sketches/a9_i17_ellrelax.py`,
+  committed before it is run.
+- The audition is judged on τ/k, not on Π_uv, because of anomaly 2 (the uv budget is near-degenerate).
+
+Kill test as declared by the scout (copied):
+- **Model.** Measured k, ε, ⟨vv⟩, S and T_uv (turbulent plus pressure transport) are the inputs. The equations are
+  0 = −⟨vv⟩S + k f − ε uv/k + T_uv and L²f″ − f = −[Π^h + ε uv/k]/k, with Π^h = −C1(ε/k)uv − C2 P_uv,
+  L = C_L max(k^{3/2}/ε, C_η(ν³/ε)^{1/4}) and C_η = 80.
+- **Boundary conditions.** f is the measured value at y⁺ = 50. At the centre, f′ = 0 (Couette) or f = 0 (channel).
+- **Fit.** (C1, C2, C_L) on HJ 2000 τ/k at y/h 0.1-0.7.
+- **Kill** if any of the following:
+  - (a) HJ 550 or HJ 950 misses τ/k by more than 10% at more than 2 of y/h 0.2-0.6;
+  - (b) either LM Couette box misses τ/k by more than 15% at 3 or more of y/h 0.2, 0.3, …, 0.9, 0.97;
+  - (c) the predicted Couette rise of τ/k from y/h 0.3 to 0.97 is below half the measured +0.034;
+  - (d) the best-fit C_L is below 0.05.
+- **My implementation choices (declared before running):**
+  - Eliminating uv turns the system into the linear BVP L²f″ − C1 f = −[(1 − C1)(P_uv + T_uv) − C2 P_uv]/k, solved
+    by finite differences on a uniform y⁺ grid from y⁺ 50 to the centre.
+  - The fit is least squares on the relative τ/k error at y/h 0.10, 0.15, …, 0.70, by Nelder-Mead from 5 starts.
+  - The LM files stop at y/δ 0.9937, so the profiles are extended to y/h 1 by symmetry (last value held).
+  - The HO uv file is not used. The audit marks its T-diff column broken, and it is report-only in the charter.
+
+**Helmholtz-kernel question (for the gate).** The operator L²∇² − 1 acting on f is a screened-Poisson (Helmholtz)
+kernel, so f is a kernel average of the local source. On that point the 2026-12-12 discard of non-local fluidity
+applies in form. The difference in kind, as I intend it:
+- The kernel acts on the redistribution term inside a transported stress equation, not on the mean strain to give
+  τ. τ stays the solution of its own transport equation, with exact production and advection.
+- The kernel's length is k^{3/2}/ε from transported fields, not a fluidity length.
+- The physical content is the pressure Poisson equation with a wall image: the impermeability condition on the
+  pressure, not a smoothing hypothesis.
+
+If the judge rules that the discard covers any Helmholtz operator on any term, I17 falls under it. This is to be
+stated at the gate. The non-local fluidity discard's own text has to be read before the gate; it has not been read
+yet.
+Read since: the discard is `ideas/scout_2026-12-12.md` line 120. Non-local fluidity was dropped because "the local
+part is a1(Sl/√k); the non-local part is a Helmholtz kernel (`nonlocal`)", i.e. because it duplicates the `nonlocal`
+line's object, a kernel on the strain that gives the transport coefficient. I17's kernel gives the pressure
+redistribution f_ij inside a transported stress equation; τ is not a kernel average of anything. That is the
+distinction to put to the gate. Whether it differs enough is the coordinator's and the judge's call.
+
+**I17 step 0 result (prior-art agent, 2026-12-12; its report is summarised here, with sources).** The coordinator
+can store it verbatim. Sources and what was read:
+- **Hump.** Thiele & Jakirlić (2007), ERCOFTAC Bulletin 75 (12th SIG15 workshop), pp. 1-5 read. Manceau's
+  elliptic-blending second-moment closure (EB-SMC, Manceau 2005, presumably standard constants) puts the baseline
+  hump at separation x/c ≈ 0.67 and reattachment ≈ 1.30. The experiment gives 0.67 and 1.11.
+  - The predicted bubble is ≈ 0.63c against 0.44c measured, i.e. above the charter's 0.55c threshold.
+  - The suction case also reattaches too late (≈ 1.13 against 0.94).
+  - All values were read from a low-resolution figure, ±0.02 at best.
+  - The report attributes the long bubble to low shear stress in the separated shear layer, "almost independent of
+    the modelling level adopted".
+- **Hill.** No published EB-RSM or Durbin-RSM reattachment value was found. The 10th workshop report on HAL was
+  blocked to the agent.
+- **Manceau, Wang & Laurence 2001.** Abstract only: the assumptions are broadly consistent; the correlation is
+  anisotropic, against the model's isotropic kernel.
+- **Parneix, Laurence & Durbin 1996 (CTR).** Abstract only: the elliptic-relaxation SMC under-predicts the step
+  backflow.
+- **Couette.** No published plane-Couette result was found for an elliptic-relaxation RSM or for v2f, at moderate
+  confidence.
+
+**Consequence, per the coordinator's order: the separated-family half of I17's claim is CLOSED.** A published
+EB-RSM, with presumably standard constants, gives a hump bubble above 0.55c. The figure reading should be checked
+against the workshop cross-plots before this enters the ledger. The audition goes on for the wall family (Couette)
+only.
+
+Papers to register (for the coordinator): Thiele & Jakirlić 2007; Johansson & Davidson 2006 (ERCOFTAC Bull. 69);
+Manceau, Wang & Laurence 2001 (JFM 438, 307); Parneix, Laurence & Durbin 1996 (CTR, NTRS 19970014655); Wegt, Maduta
+& Jakirlić 2022 (ECCOMAS abstract); Woodruff (NTRS 20140003898); Stoellinger, Heinz & Saha 2015 (NNFM 130);
+Borello & Orlandi 2011 (FTC). The full register lines are in my report to the coordinator.
+
+**Audition 9 (I17) kill test: KILLED on (a), (b) and (c); (d) passes.** Screen-grade; `sketches/a9_i17_ellrelax.py`
+(committed at 25f2984 before running) + `.log`.
+- **Fit (HJ 2000, y/h 0.1-0.7).** C1 = 6.0 (on the script's declared bound), C2 = −0.13, C_L = 0.075. The fitted
+  τ/k is within 4% across y/h 0.1-0.6 and 5% low at 0.7. Four of five starts converge to the same point.
+- **(a) Channel.** HJ 550 misses by more than 10% at 5 of 5 points (−11 to −20%). HJ 950 passes (−1 to −7%).
+- **(b) Couette, LM 500.** Both boxes miss by more than 15% at 7 of 9 points. The prediction is right at y/h 0.2-0.3
+  (−2 to −3%) and then falls to 0.09-0.10 at the centre, against a measured 0.23.
+- **(c) Rise toward the centre.** The predicted change in τ/k from y/h 0.3 to 0.97 is −0.090 (100π) and −0.094 (20π),
+  against a measured +0.034. The model trends the wrong way.
+- **(d) C_L.** C_L = 0.075 ≥ 0.05, so the fit does not reduce to the local link.
+
+Post-hoc diagnostic (`sketches/a9_i17_posthoc.py` + `.log`, run after the verdict, not part of the test). Other
+constants do not change the sign of the trend:
+- C1 above the bound (10 and 20) still falls in the Couette core.
+- Textbook constants (C1 1.8, C2 0.6, C_L 0.1-0.4; Durbin's C1 1.22) give negative τ in the Couette core and wrong
+  channel values. This is the near-degeneracy of anomaly 2: uv = (k/ε)(P_uv + k f + T_uv), so small errors in f
+  become large errors in τ.
+
+Reading: with measured k, ε, ⟨vv⟩, S and T_uv as inputs, the elliptic relaxation of the uv redistribution makes τ/k
+fall toward the Couette centre, not rise. The screened-Poisson average of the source does not carry the same-sign
+shear "adding up" that the charter proposed. The fact to carry, screen-grade and within this test's frozen-input
+form: an elliptic relaxation of the Durbin 1993 form on the uv redistribution, with LRR-IP homogeneous part, does not
+give the Couette-core rise of τ/k.
+
+**I17 status:**
+- The separated-family half is closed by prior art (step 0).
+- The wall-family half is killed by the declared test.
+- I17 is therefore dropped.
+
+Audition count since the class-statement foundation closed: 9 ideas, of which only I16 passed an audition (then
+D52, a judged negative).
+Shared fact received after the I17 drop (HUNT `discriminator/hunt_hump_wall_length.md`, main c28d347):
+- The SA stress deficit at the hump peak is not caused by a wall cap: l/(κd) is 0.16-0.71 there.
+- The near-wall excess over κd in the lower flank and after reattachment is shared with the step.
+
+This is consistent with step 0's outcome. A stress-transport model on the hump has to win through stress
+production in the curved separating layer, and the EB-SMC result shows that it did not. The I17 drop stands.
+
+## BENCHED (2026-12-12, coordinator; main 3fa1c7b)
+
+**Return condition** (the coordinator's): a charter whose a-priori test reproduces both the rise of τ/k across the
+Couette core (+0.034 from y/h 0.3 to 0.97, LM 500) and the channel τ/k with one constant set; or a charter aimed at
+a separated row and tested against committed hump or step profiles.
+
+**For a successor: state at bench time.**
+- **Delivered to main.** D45, D48 and D51 (class statements; second opinions still owed), and D52 (judged negative,
+  revision 3, SOUND WITH LIMITS; I16 closed).
+- **Carried facts** (screen-grade unless a judged entry is cited):
+  1. In the Couette core, τ/k is not a function of P/ε (D52 §5.4, judged). The link drifts by about 50% and A1 by
+     10-26%.
+  2. No single-energy local link fits channel and Couette together:
+     - τ/k = f(Sk/ε) fails, since P/ε = (τ/k)η moves the opposite way in the two flows;
+     - τ/⟨vv⟩ constant fails (audition 8);
+     - in the channel outer layer τ/k is flat while τ/⟨vv⟩ drifts, and the Couette core shows the reverse.
+  3. A signed superposition with a constant family structure ratio fails channel and Couette together (F2).
+  4. With measured inputs, Durbin-1993 elliptic relaxation of the uv redistribution (LRR-IP homogeneous part) makes
+     τ/k fall toward the Couette centre, not rise (I17). The uv budget is near-degenerate there (anomaly 2), so
+     closures of this type amplify errors.
+  5. The HO 2000 Couette budgets are internally inconsistent in the core (audit, main 9ce003e). The LM 500 budgets
+     are the reliable Couette ε data.
+- **Unverified and must be checked before any ledger use:** the Thiele & Jakirlić (2007, ERCOFTAC Bull. 75, Fig. 5)
+  figure readings for Manceau's EB-SMC on the hump (separation ≈ 0.67, reattachment ≈ 1.30 against 1.11; suction
+  ≈ 1.13 against 0.94; ±0.02 at best, with EB-SMC and LES sharing a symbol). Check them against the SIG15 workshop
+  cross-plots.
+- **Open, not pursued:**
+  - Townsend's active/inactive energy split as the missing second ingredient behind facts 2 and 3. It needs a rule
+    for the inactive energy: at least 21-40% of k in the Couette core and about 0 in the channel log layer.
+  - Charter B (I18, coherent motions resolved), which needs a 3-D solver.
+- **Sketches.** All are in `sketches/` with logs and are screen-grade: a1-a5, cmono, i12, i13, i16, a8, a9.
+
+## REACTIVATED (2026-12-12 ~17:00 UTC, coordinator): audition 10 = I20, sketch lane, time box 2 h
+
+The claim (charter C2, `ideas/scout_2026-12-12d.md`, main 46ae0a8): the separated-layer stress is not a function of
+the local layer state; hump and step differ at matched local state and line up better by age x_s/θ0.
+
+**Decisive test (declared before computing; the scout's kill rule, made operational).** Script
+`sketches/a10_i20_separated.py`, committed before it is run.
+
+*Data.*
+- Hump: `data/hump_greenblatt2006_2dpiv` (regions 1-3), columns at x/c 0.70-1.10 every 0.025 (region seams
+  avoided), wall distance d from `Coords_backend.dat` / the floor.
+- Step: `data/backstep_driver1985_profiles` α = 0 and α = 6°, stations 1 ≤ x/H ≤ 6 (before reattachment), y < 3 H.
+- Mehta r = 0.5 (`data/mixing_layer_mehta1991`): reported as the plane-layer reference, not part of the kill
+  rule.
+
+*Per column.*
+- ΔU = U_max − U_min.
+- Stress peak at k_pk = argmax(−uv).
+- Widths: δ_ω = ΔU / max(∂U/∂y), with 1-2-1 smoothing, above the U_min point; b_uv = the width where −uv > ½ peak;
+  θ_ml = ∫(U − U_min)(U_max − U)/ΔU² dy, taken from U_min up to U_max.
+- Measures: s1 = −uv_pk/ΔU²; s2 = ν_t/(ΔU δ) with ν_t = −uv_pk / (smoothed ∂U/∂y at k_pk), for each width δ.
+- Local groups:
+  - g1 = d_pk/δ, the wall distance of the peak over the width;
+  - g2 = λ = ΔU/(U_max + U_min);
+  - g3 = (δ/ΔU²) dp/ds, with dp/ds = ½ dC_p/dx from the wall C_p (hump `noflow_cp.exp.dat` in c; step
+    `cp_table2.csv` in H), in units of the reference velocity of each data set;
+  - g4 = δ/R, with 1/R = dφ/dx and φ = atan(V/U) at the stress peak, differenced between neighbouring columns
+    (step: stations; hump: ±0.025c).
+- Age: a = x_s/θ0. Hump: x_s = x − 0.665c, θ0 = 0.003c (range 0.002-0.004). Step: x_s = x, θ0 from
+  `pitot_theta_ue.csv` at the step lip. (The scout used 0.15 H for α = 0; the script prints what it uses.)
+
+*Matching.*
+- For each group g and each width, take the overlap of the hump and step g-ranges.
+- Interpolate the step measure against g, using the step points sorted by g and the α = 0 and α = 6 sets pooled,
+  at each hump point inside the overlap.
+- Hump/step ratio for that (group, width, measure) = the median over the matched hump points. It needs at least 3
+  matched points; otherwise the entry is "no overlap" and is reported, not scored.
+- Primary joint match, as in the scout's anomaly 1: hump and step points with |ln((d_pk/δ)_h/(d_pk/δ)_s)| ≤ 0.25
+  and |λ_h − λ_s| ≤ 0.2. The ratio is the median over all such pairs, per width and measure.
+
+*Verdict (scout's rule).*
+- **DIES** if either:
+  - the primary joint-match ratio of s1 or s2 is below 1.4 for any width;
+  - any single group g1-g4 collapses both flows, i.e. every matched hump/step ratio for that group lies in
+    [0.8, 1.2] for s1 under at least one width. That group is then reported as the seed of a local rule.
+- **SURVIVES** if the joint ratio is ≥ 1.4 for every width and both measures, and the age collapse is better than
+  every local group. Age collapse is |median ln(hump/step ratio matched in a)|, and it must be smaller than the same
+  statistic for each of g1-g4 under each width, for s1.
+- Otherwise (no death and no survival): INCONCLUSIVE, reported as such.
+
+*Weak points, stated in advance:*
+- two experiments;
+- PIV uv error up to 20%;
+- hump θ0 uncertain by about 2x;
+- hump slot or cavity not excluded;
+- hump region 1 reaches only about 0.074c above the wall (U_max may be truncated at x/c ≤ 0.73);
+- the step α = 6 (diverging roof) has its own pressure gradient.
+
+Process note: before this commit, the script was executed once with all output discarded (an unintended smoke run; exit 0, no numbers seen). The committed script is the one run for the verdict.
+
+**Audition 10 (I20) verdict, by the declared rule: SURVIVES (screen-grade).** `sketches/a10_i20_separated.py`
+(committed at b13ace6) + `.log`; post-hoc sensitivity in `a10_i20_posthoc.py` + `.log`.
+- **Joint match** (d_pk/δ within ±25%, λ within ±0.2). The hump/step median ratio is:
+
+  | width | s1 = −uv_pk/ΔU² | s2 = ν_t/(ΔU δ) |
+  |---|---|---|
+  | δ_ω | 2.35 | 2.52 |
+  | b_uv | 2.18 | 1.46 |
+  | θ_ml | 2.36 | 2.93 |
+
+  All are ≥ 1.4, with 15-38 pairs per entry and pair ranges down to 0.95-1.15.
+- **Single groups** (s1). No group collapses both flows within ±20%. The |median ln ratio| is:
+
+  | group | value |
+  |---|---|
+  | g1 = d_pk/δ | 0.81-1.09 |
+  | g2 = λ | 0.67 |
+  | g3 = (δ/ΔU²) dp/ds | 0.40-0.51 (only 6-8 matched points) |
+  | g4 = δ/R | 0.49-0.60 |
+  | age x_s/θ0 | 0.26 (median ratio 1.30, only 4 matched points) |
+
+  Age is the best of the five but is not a collapse.
+
+**Weak points (stated with the result):**
+- There are two experiments.
+- PIV uv error is up to 20%. If the hump uv were 20% high, the b_uv/s2 joint ratio would drop to 1.22, below 1.4;
+  that is the one fragile reading. The other readings stay ≥ 2.1.
+- Hump θ0 is uncertain by about 2x. Over θ0 0.002-0.004c, the age match has only 2-6 points and median 1.19-1.30, so
+  the age "collapse" is weak and thin.
+- The step b_uv is quantised by the 0.1 H profile spacing.
+- The hump curvature g4 comes from noisy V differences.
+- The hump slot or cavity is not excluded. Region 1 reaches only 0.074c above the wall, so U_max at x/c ≤ 0.73 may
+  be truncated.
+- The step α = 6 has its own pressure gradient. Its dp/dx is small, about 0.02, against 0.1-1.2 on the hump; that is
+  why g3 overlaps at so few points.
+
+**Reading.** At matched wall proximity and velocity ratio, the hump's separated layer carries about 2-2.5 times the
+stress of the step's, by every width and both measures. No single local group, whether pressure gradient, curvature,
+proximity or λ, brings the two flows within ±20%. The local layer state does not fix the stress. Age since
+separation (x_s/θ0) narrows the gap to about 1.2-1.3x but does not close it, and its overlap is thin. So a
+history (transported) quantity is indicated but not identified. The largest residual local candidate is the
+pressure gradient (g3, ratio 1.5-1.7). It is the only group that differs systematically between the two flows: the
+hump layer separates and develops under a strong adverse gradient, and the step layer under almost none.
+
+**Proposed derivation entry (claim lane, class statement), for the coordinator to reserve.** "D-next: no closure
+whose separated-shear-layer stress is a function only of local mean-flow invariants, wall distance and same-station
+layer quantities (ΔU, δ by any of the three widths, λ, d_pk/δ, (δ/ΔU²) dp/ds, δ/R) can match the committed hump
+and step profiles together within the PIV error."
+- **Exact content.** A matching argument: if s = F(local groups) for one F, then equal arguments give equal s.
+- **The data part.** The committed script and log, made machine-checkable (R11). It is an assumption test on two
+  experiments, not a proof.
+- **Scope.**
+  - The class is functions of the listed groups only.
+  - A function of several groups jointly needs joint matches. The script matches only (d_pk/δ, λ) jointly, and the
+    pressure-gradient group is thinly matched. The entry must either match (d_pk/δ, λ, dp/ds) jointly or scope the
+    claim to the groups matched.
+  - The b_uv/s2 reading must carry the uv-error caveat.
+- **Judge risks.**
+  - Two experiments, and PIV-against-LDV systematic differences.
+  - θ0.
+  - The slot.
+  - Whether "local" should include the wall-normal pressure gradient (curvature) at the stress peak rather than the
+    wall C_p.
+
+### D53 (reserved 2026-12-12): the I20 class statement, claim lane. Choices declared before the check script runs
+
+The check script is `validation/turbmom_d53_separated_local.py`, with paths relative to the script file. The choices:
+1. **Matching is exact and joint, by interpolation, not by bins.** The step points (α = 0 and 6 pooled) are
+   triangulated in the plane (g1 = d_pk/δ, g2 = λ). Each step measure is linearly interpolated (Delaunay) to every
+   hump point inside the step hull, and the ratio is taken there. This replaces audition 10's ±25% / ±0.2 bins, and
+   it assumes F is continuous and sampled well enough by the step (assumption A-D3). A 3-group joint match in
+   (g1, g2, g3) is attempted the same way in 3-D. With too few points (< 3 inside the hull), the claim is scoped to
+   (g1, g2) and g3 is named as the open residual. Single groups g3 and g4 are reported separately as in audition 10.
+2. **Claim threshold, at the error edge.** The statement is that no F of the class reproduces both flows within
+   ±20%, the same tolerance as the collapse criterion. The hump uv may be up to 20% high, so a matched ratio counts
+   against the class only if ratio/1.2 > 1.2, i.e. raw ratio > 1.44. The claim is made per (width, measure) reading
+   on the median of the matched ratios. Every reading is reported. Readings that fail 1.44 are excluded from the
+   claim and named, not dropped silently. No measure is dropped in advance.
+3. **Exact part, by machine.** Sympy shows that every group and measure is invariant under the separate rescalings
+   of each experiment (U → aU, lengths → bL, p → a²p, uv → a²uv), so the two data sets can be compared without
+   shared reference scales. The matching argument (F(g_h) = F(g_s) when g_h = g_s, so the ratio is 1 up to data
+   error) is stated as logic, not computed.
+D53 written (`reports/turbmom_derivations.md`), with check script `validation/turbmom_d53_separated_local.py` (+ log;
+committed at dc6098f before its first run; verify_logs OK). The claim is scoped to (d_pk/δ, λ) jointly, with 5 of
+6 readings above 1.44 raw. b_uv/s2 (1.39) is excluded, and g3 jointly is the open residual (0-2 hull points).
+
+### 2026-12-12, audition 11 = I19 (two-band energy), sketch lane, time box 3 h; declared before any code is run
+
+**Paper check: does D52's lemma extend?** No, and it gives no kill without a run. In a constant-stress layer
+(τ = τ_w), with gradient diffusion and ν_t = C k²/ε_P (or C k_P²/ε_P), write k_i = k_i(s), ε_i = e_i(s)/y with
+s = ln y. Every term of the four equations then scales as 1/y (k equations) or 1/y² (ε equations):
+- P = τ²/ν_t = τ² e_P/(C k² y);
+- the diffusion terms are d/dy(ν_t dk/dy) = y⁻¹ d/ds(C k² e_P⁻¹ k_s) / … (same power);
+- so the core system is autonomous in s, as in D52.
+
+There are two differences.
+- **(i) No monotonicity lemma.** The system has order 8, not 2, and D52's monotonicity used a 1-D first integral. A
+  multi-field autonomous system can approach its fixed point non-monotonically.
+- **(ii) The centre now forces a departure.** ε is transported, so the Couette centre symmetry needs ε′ = 0 at
+  y = h. The equilibrium log solution has ε ∝ 1/y, i.e. ε′ ≠ 0, so it does not satisfy the centre condition, and
+  the core must depart from equilibrium near the centre. In D52, ε = τ^{3/2}/(κd) was prescribed with d the
+  distance to the nearest wall, so the centre kink was built in and no centre condition acted on ε.
+
+So the core of this model can have a departure of its own, driven by the centre, and D52 §6 already excluded
+transported-ε closures. Whether that departure raises τ/k toward the centre is not settled on paper, so a run is
+needed.
+
+**Implementation (sketch, `sketches/a11_i19_twoband.py`).**
+- **Model (a): Kim & Chen 1987, as published** (NASA CR-179222), taken from the prior-art report (main 1514b55; the
+  agent read the scanned pages).
+  - Fields k_P, k_T, ε_P, ε_T, with P = ν_t S².
+  - Equations: k_P: P − ε_P; k_T: ε_P − ε_T; ε_P: (0.21 P² + 1.24 P ε_P − 1.84 ε_P²)/k_P;
+    ε_T: (0.29 ε_P² + 1.28 ε_P ε_T − 1.66 ε_T²)/k_T.
+  - Diffusion: ν_t/σ with σ_k 0.75 and σ_ε 1.15. ν_t = 0.09 k²/ε_P, with k = k_P + k_T.
+  - Why this model: it is the one model with a complete published constant set for wall flows (wall functions,
+    channel tested) and the best published step result (6.3 H). HLS has flow-dependent coefficient functions and
+    free-shear correction terms; Chen 1985 is close to it; Duncan 1993 is free-shear only.
+  - Risk: I have not read the equations from the source myself. They are as reproduced in the prior-art report.
+- **Model (b): the same equations and constants with ν_t = 0.09 k_P²/ε_P** (the untried variant).
+- **Wall treatment (Kim & Chen use standard wall functions; it is applied identically in both flows and lives in
+  the 1-D driver, not in the closure).**
+  - The domain starts at y⁺ = 50.
+  - ε_P = ε_T = u_τ³/(κ y) there, with κ 0.41.
+  - The k fluxes are zero there, the standard wall-function condition.
+  - U(y_w) = u_τ(ln(E y⁺)/κ) with E = 9.0.
+  - This uses y, in the driver's wall function, as the published model does. The closure object itself has fields
+    only.
+- **Flows.**
+  - Couette at Re_τ 500: τ = τ_w, half gap, symmetric centre (all fields with zero gradient).
+  - Channel at Re_τ 550: τ = τ_w(1 − y/h), symmetric centre.
+  - Steady state is reached by pseudo-time marching. Two grids (n and 2n), and the verdict uses the fine grid if
+    the two agree within 2%.
+- **Measured references.**
+  - Couette τ/k rises by +0.034 from y/h 0.3 to 0.97 (LM 100π).
+  - Channel C_f = 2/U_b², with U_b from the HJ 550 profile.
+
+**Kill rule (the coordinator's, per variant).** The variant dies if either:
+- its Couette-core τ/k (k = k_P + k_T for both variants, so it compares with measured k) changes by ≤ +0.010 from
+  y/h 0.3 to 0.97;
+- its channel C_f misses the DNS value by more than 5%.
+
+A variant survives only if neither holds. All numbers are screen-grade.
+
+**Audition 11 (I19) verdict, by the declared rule: both variants DIE (screen-grade).** The script is
+`sketches/a11_i19_twoband.py`, committed before the run at 45a72aa, with a vectorised banded solve and an explicit
+2% grid check added at d71a623, also before the run. The log is `.log`. Both grids (161 and 321 points) agree to 4
+digits.
+
+| Variant | Couette τ/k, y/h 0.3 → 0.97 | Rise (measured +0.034) | Channel C_f (Re_τ 550) |
+|---|---|---|---|
+| (a) Kim & Chen 1987 as published, ν_t = 0.09 k²/ε_P | 0.306 → 0.303 | −0.003 | −7.6% |
+| (b) ν_t = 0.09 k_P²/ε_P | 0.249 → 0.246 | −0.002 | −10.4% |
+
+- Both fail both conditions.
+- k_P/k is 0.81 at y/h 0.5 in the Couette core.
+
+Reading:
+- **Couette core.** With standard wall functions, the core stays at its log-layer equilibrium (τ/k ≈ √C_μ in (a)).
+  The paper argument shows that the transported ε_P, ε_T are pushed off equilibrium by the centre condition, but in
+  this model that push changes τ/k by less than 0.003. The two bands relax together, and the k_P/k partition is
+  nearly uniform across the core. So the "imported large eddies oriented by the local shear" mechanism does not
+  appear with these equations and constants.
+- **Channel C_f.** The miss may partly come from my wall-function implementation; it is the same in both flows.
+  But the rise condition kills both variants on its own, whatever the wall treatment.
+
+Caveats:
+- The equations are as reproduced in the prior-art report, not read by me from the source.
+- One published model only.
+- Wall functions at y⁺ = 50, not wall-integrated.
+- Screen-grade.
+
+**I19 is dropped**, by the declared rule. The fact to carry (screen-grade): a published two-band model (Kim & Chen
+1987), and its k_P-only ν_t variant, keep the Couette core at τ/k equilibrium within 0.003, so the split spectrum
+alone does not produce the core rise.
+
+### D53 revision 1: data-step choices, declared before the revised check script runs (after judge report 1, main 431f1a4)
+
+Dating, stated plainly: all the numbers of audition 10 (593dcde), of D53 r0 (02d2f27) and of the judge's report have
+been seen. Every threshold below is set after seeing them.
+
+1. **Threshold.** "One F reproduces both flows within ±20%" means F lies between the flows, within a factor of 1.2
+   of each, so the true ratio can be up to 1.2² = 1.44.
+   - The data errors are multiplicative: hump PIV uv up to +20% (×1.2), and step LDV uv up to −10% (÷0.9; a ±10%
+     band is used elsewhere for the LDV; the README's 2-2.6% sampling error is a lower bound).
+   - So a measured s-ratio excludes F only if raw > 1.44 × 1.2 / 0.9 = **1.92**. The same factor applies to s1 and
+     s2, since ν_t = −uv/∂U∂y carries the same uv error.
+   - **Mixing-length measure** m = l_m/δ with l_m = √(−uv_pk)/(∂U/∂y)_pk. uv enters as a square root, so the error
+     factor is √(1.2/0.9) = 1.155 and the exclusion needs raw > 1.44 × 1.155 = **1.66**.
+   - The interpolation error (A-D3) is not budgeted. It is reported, by leave-one-out on the step points in the
+     (g1, g2) plane, and named as unbudgeted.
+2. **Joint curvature.** A (g1, g2, g4) Delaunay match is added (part 3b), scored like (g1, g2) with the same
+   threshold, and needs ≥ 3 matched points. If it is not scored, curvature jointly is named as an open residual
+   beside the pressure gradient.
+3. **Single groups.** Scored at the same thresholds as an exclusion (median ratio > 1.92 for s1). The [0.8, 1.2]
+   "collapse" test is dropped as an exclusion. g3 and g4 singly are expected not to exclude; that is reported.
+4. **Where the evidence sits.** For every joint reading, the x/c (hump) and the matched ratio of each point are
+   printed, together with the count of independent samples, taking columns closer than one δ_ω as one sample.
+5. **Class membership.** The members are pruned to rules whose output is s1, s2 or l_m/δ as a function of (g1, g2)
+   for δ ∈ {δ_ω, b_uv, θ_ml}. The mixing-length measure is computed (item 1). Rules corrected by g3 or g4, other
+   widths, and other local groups (Re, extra strain rates) are not covered.
+D53 revision 1 written (scope narrowed; thresholds 1.92/1.66; joint curvature tested; l_m/b_uv NOT excluded, median 0.97 = a surviving local seed; evidence for δ_ω/θ_ml at the hump reattachment end only).
+D53 revision 2 (text fixes after judge report 2, SOUND WITH LIMITS); m added to the sympy invariance check.
