@@ -3542,3 +3542,62 @@ acknowledgement.
 - **A decisive version needs pure-strain cells from independent geometries.** Candidates: stagnation and
   reattachment regions in the other DNS (the Coleman bubbles, the curved step, the hump), read with the same rule.
 - That would be a new freeze, and it is the cheapest next test of the whole class.
+
+## Audition 32: K2 on near-pure-strain cells from independent geometries (frozen before any data is read; admitted 21:02Z)
+
+**Geometries (5):** Coleman A, B and C; the Bentaleb curved step; the Uzun hump WRLES. The committed columns carry U,
+V, uu, vv and uv. The Xiao hills are not used.
+
+**Reference scales**, for comparability across flows: U_ref is each flow's reference velocity, and L_b is the bubble
+length.
+- **Coleman:** U_ref = 1 (inflow). x_s and L_b are as in a20/a22: C −1.439 and 1.838 Y; A −0.849 and 1.272; B −1.198
+  and 1.415.
+- **Curved step:** U_ref = U_in, with x_s 0.812 and reattachment 4.348 H, so L_b = 3.536 H.
+- **Hump:** U_ref = U_∞, with x_s = 0.665c.
+  - Reattachment is fixed by rule at run time: the first x > 0.665 where the reader's surface C_f turns from negative
+    to positive and stays positive for 0.02c.
+  - L_b is reattachment − 0.665.
+
+**Cells (stencil).**
+- **Spacing:** columns as committed: Δx = 0.05 Y (Coleman), 0.1 H (curved step), 0.01c (hump).
+- **Derivatives:** at column j, U_x and V_x use the tool's three-point non-uniform formula over columns j−1, j, j+1,
+  with neighbours interpolated to the y points of column j. U_y and V_y use `np.gradient` in y.
+- **A cell:** column j, centred at y_c, height h = 0.05 L_b. Quantities are averaged over the column-j points within
+  y_c ± h/2. Cells tile y from the wall exclusion up to the height of max U over the lower half of the column, as in
+  the torque tool.
+- **Domain:** columns with x between x_s − 0.5 L_b and reattachment + 0.5 L_b, clipped to the available columns.
+- **Angle:** s, t, w, |S|, |Ω|, a = (N/2, R12) and 2Δ exactly as in a31.
+
+**Reliability (scaled):**
+- |S|·L_b/U_ref ≥ 0.4. This is a31's |S| ≥ 0.1 U_b/H with L_b ≈ 4H.
+- |a|/U_ref² ≥ 0.001.
+- **Noise rule:** each flow's |S| floor is raised to 5 × the median continuity residual |U_x + V_y| over its domain,
+  if that is larger. Δ is ill-conditioned as S → 0, so the floor must exceed the data's gradient error.
+- **Coleman check (reported):** the median |ω_computed − Ω_z,tabulated|/|Ω_z| over reliable cells, where
+  ω = V_x − U_y.
+
+**Wall exclusion.** The **primary** reading excludes cells whose centre lies within **0.05 L_b** of the wall.
+Without exclusion is reported.
+
+**Predictions, written first:**
+- **Class bound** (S,Ω closures with b2/b1 analytic, hence bounded, at Ω = 0): tan 2Δ ≤ 1.33 r, the channel-fitted
+  linear law and the largest of the three a31 baselines at small r. That gives |Δ| ≤ ½ arctan(1.33 r), which is
+  ≤ 7.4° at r = 0.2 and ≤ 3.8° at r = 0.1. The bound at each geometry's median r is printed.
+- **History or transport effect** (stress axes relaxing along streamlines from an upstream shear state): |Δ| of order
+  the upstream shear-layer misalignment, which is 20-40° (channel/shear-region tan 2Δ 0.8-1.4). It persists at r → 0
+  and does not scale with r.
+
+**Rule.** K2 cells are reliable cells with r < 0.2. A geometry counts if it has ≥ 5 K2 cells. The statistic is the
+**median over geometries of the per-geometry median |Δ|**.
+- **Class KILL** (for S,Ω closures with b2/b1 bounded at Ω = 0): at least 3 counting geometries, and that median of
+  medians **≥ 15°**.
+- **Class not killed:** at least 3 counting geometries, and the median of medians < 15°.
+- **NOT EVALUATED:** fewer than 3 counting geometries.
+- **Reported:** per-geometry n, r distribution, |Δ| median and IQR, the class bound at that r, and the region
+  (recirc, U < 0, or not). Both wall-exclusion settings are reported. The verdict is on the primary (excluded) setting.
+
+**Novelty:** a BEFORE check is running at the coordinator's end. There will be no write-up beyond the sketch log until
+it is rated.
+
+**Script:** `sketches/a32_k2_independent.py`, committed before its single run, after the coordinator's
+acknowledgement. The queue is read immediately before the run.
