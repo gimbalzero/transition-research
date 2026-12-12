@@ -5,9 +5,15 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- Lane: sketch (entry exam not attempted); claim lane: D46 revision 1 at d354a72 (judge 1: SOUND WITH LIMITS on eb2b436, fixes applied); second-opinion judge pending. S6 run and dropped. Bench decision pending D46.
-- Lead session: launched 2026-12-11 (branch `line/nonlocal`).
-- Next: see the newest log entry.
+- Line benched for the scoreboard (2026-12-11, on the lead's recommendation; return conditions in lines.json).
+  Sketch-lane work continues at the owner's request of 2026-12-12 (S7-S12, R1), screen-grade.
+- Claim lane: D46 merged (second opinion SOUND WITH LIMITS); D47 (scale-source statement) merged.
+- Shared data produced: data/plane_jet_spatial_stanley2002 (merged), data/plane_jet_temporal_er2023 (for review).
+- Open questions: D46 (iii); why the temporal plane-jet DNS split into two intensity families (vRH/Cimarelli
+  0.107-0.110 against Er/dSP about 0.073 on the centreplane); the 15% offset between the temporal jet and MRE wake
+  values of S/√k_axis (S12). The dSP paper (wanted) is the next source to read.
+- Next candidate, not started: a profile functional that reads the outer tail (S7 lead); judged likely to be a fit
+  with only two flow classes, so not started without a physical definition of the tail weight.
 
 ## Reading notes (sources read in full before use)
 
