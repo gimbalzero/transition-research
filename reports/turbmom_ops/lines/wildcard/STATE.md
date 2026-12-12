@@ -1351,3 +1351,18 @@ Caveats:
 
 The fact to carry (screen-grade): across step, hump and hill, l_m/b_uv at matched (d_pk/b_uv, λ) varies by at most
 about 1.5x. That is far less than −uv/ΔU², ν_t/(ΔU δ) or l_m/δ_ω, which vary by 2-3x.
+
+### Audition 12b: F fixed first, then a prediction (the coordinator's additions (a) and (b)), declared before running
+
+Order of events: audition 12 ran (a9cabf6) before the coordinator's additions arrived. In it, F was not fixed on one
+flow, and the hill at Re_H 10595 has been seen. So 12b uses a flow that has **not** been looked at: the hill at Re_H
+5600, from the same files (no Re 5600 number has been computed or seen).
+- **F's arguments:** g1 = d_pk/b_uv and g2 = λ, with b_uv from interpolated half-level crossings, as in a12.
+- **F is fixed** as the Delaunay-linear surface (axes scaled by the pooled std) through the pooled points of the
+  step (D&S α = 0 and 6) and the hump PIV (reading A). No constant is fitted; F is the measured surface.
+- **Prediction:** m_b = l_m/b_uv at the Re_H 5600 hill stations x/H 0.5, 1, 2, 3, 4 that fall inside the F hull.
+- **Kill:** the rule dies if the median of measured/predicted at the Re 5600 hill lies outside [0.60, 1.66], the
+  same threshold as a12. It is INCONCLUSIVE with fewer than 3 points inside the hull.
+- **Reported, not in the rule:**
+  - the leave-one-out error of F on its own points (|predicted/measured − 1| per point, median and maximum);
+  - the same prediction for the hump WRLES and the Re 10595 hill, both already seen.
