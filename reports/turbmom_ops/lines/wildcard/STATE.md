@@ -1165,3 +1165,60 @@ The check script is `validation/turbmom_d53_separated_local.py`, with paths rela
 D53 written (`reports/turbmom_derivations.md`), with check script `validation/turbmom_d53_separated_local.py` (+ log;
 committed at dc6098f before its first run; verify_logs OK). The claim is scoped to (d_pk/δ, λ) jointly, with 5 of
 6 readings above 1.44 raw. b_uv/s2 (1.39) is excluded, and g3 jointly is the open residual (0-2 hull points).
+
+### 2026-12-12, audition 11 = I19 (two-band energy), sketch lane, time box 3 h; declared before any code is run
+
+**Paper check: does D52's lemma extend?** No, and it gives no kill without a run. In a constant-stress layer
+(τ = τ_w), with gradient diffusion and ν_t = C k²/ε_P (or C k_P²/ε_P), write k_i = k_i(s), ε_i = e_i(s)/y with
+s = ln y. Every term of the four equations then scales as 1/y (k equations) or 1/y² (ε equations):
+- P = τ²/ν_t = τ² e_P/(C k² y);
+- the diffusion terms are d/dy(ν_t dk/dy) = y⁻¹ d/ds(C k² e_P⁻¹ k_s) / … (same power);
+- so the core system is autonomous in s, as in D52.
+
+There are two differences.
+- **(i) No monotonicity lemma.** The system has order 8, not 2, and D52's monotonicity used a 1-D first integral. A
+  multi-field autonomous system can approach its fixed point non-monotonically.
+- **(ii) The centre now forces a departure.** ε is transported, so the Couette centre symmetry needs ε′ = 0 at
+  y = h. The equilibrium log solution has ε ∝ 1/y, i.e. ε′ ≠ 0, so it does not satisfy the centre condition, and
+  the core must depart from equilibrium near the centre. In D52, ε = τ^{3/2}/(κd) was prescribed with d the
+  distance to the nearest wall, so the centre kink was built in and no centre condition acted on ε.
+
+So the core of this model can have a departure of its own, driven by the centre, and D52 §6 already excluded
+transported-ε closures. Whether that departure raises τ/k toward the centre is not settled on paper, so a run is
+needed.
+
+**Implementation (sketch, `sketches/a11_i19_twoband.py`).**
+- **Model (a): Kim & Chen 1987, as published** (NASA CR-179222), taken from the prior-art report (main 1514b55; the
+  agent read the scanned pages).
+  - Fields k_P, k_T, ε_P, ε_T, with P = ν_t S².
+  - Equations: k_P: P − ε_P; k_T: ε_P − ε_T; ε_P: (0.21 P² + 1.24 P ε_P − 1.84 ε_P²)/k_P;
+    ε_T: (0.29 ε_P² + 1.28 ε_P ε_T − 1.66 ε_T²)/k_T.
+  - Diffusion: ν_t/σ with σ_k 0.75 and σ_ε 1.15. ν_t = 0.09 k²/ε_P, with k = k_P + k_T.
+  - Why this model: it is the one model with a complete published constant set for wall flows (wall functions,
+    channel tested) and the best published step result (6.3 H). HLS has flow-dependent coefficient functions and
+    free-shear correction terms; Chen 1985 is close to it; Duncan 1993 is free-shear only.
+  - Risk: I have not read the equations from the source myself. They are as reproduced in the prior-art report.
+- **Model (b): the same equations and constants with ν_t = 0.09 k_P²/ε_P** (the untried variant).
+- **Wall treatment (Kim & Chen use standard wall functions; it is applied identically in both flows and lives in
+  the 1-D driver, not in the closure).**
+  - The domain starts at y⁺ = 50.
+  - ε_P = ε_T = u_τ³/(κ y) there, with κ 0.41.
+  - The k fluxes are zero there, the standard wall-function condition.
+  - U(y_w) = u_τ(ln(E y⁺)/κ) with E = 9.0.
+  - This uses y, in the driver's wall function, as the published model does. The closure object itself has fields
+    only.
+- **Flows.**
+  - Couette at Re_τ 500: τ = τ_w, half gap, symmetric centre (all fields with zero gradient).
+  - Channel at Re_τ 550: τ = τ_w(1 − y/h), symmetric centre.
+  - Steady state is reached by pseudo-time marching. Two grids (n and 2n), and the verdict uses the fine grid if
+    the two agree within 2%.
+- **Measured references.**
+  - Couette τ/k rises by +0.034 from y/h 0.3 to 0.97 (LM 100π).
+  - Channel C_f = 2/U_b², with U_b from the HJ 550 profile.
+
+**Kill rule (the coordinator's, per variant).** The variant dies if either:
+- its Couette-core τ/k (k = k_P + k_T for both variants, so it compares with measured k) changes by ≤ +0.010 from
+  y/h 0.3 to 0.97;
+- its channel C_f misses the DNS value by more than 5%.
+
+A variant survives only if neither holds. All numbers are screen-grade.
