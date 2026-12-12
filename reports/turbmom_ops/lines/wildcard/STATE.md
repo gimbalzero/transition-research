@@ -2084,3 +2084,37 @@ coordinator's description.
   crossing and reattachment at the last; the brief re-attachment at −1.20 is ignored.
 - ν = 1/80000. The column runs from the wall to the U_max point.
 - Script: `sketches/a20_bubble_frozen.py` (the a18 code path), committed before its single run.
+
+**Audition 20 (frozen H1/H2 reading on the flat-plate bubble, Coleman et al. Case C), one run.** The script is
+`sketches/a20_bubble_frozen.py` (committed at 7daeb8c before the run) with its `.log`.
+- **Decision statistic** (F, window 0.1): **0.68** (n 5528). Upstream and downstream halves are both 0.68 to 0.68,
+  so there is no split.
+- **Forks:** (F) 0.74 at window 0.05 and 0.63 at window 0.2. (P) 0.85, 0.93 and 0.78 (n 14-19), reported only.
+- **By the frozen rule:** 0.68 < 0.77, so **refuter (b) holds: both H1 and H2 are refuted as frozen.**
+  - H2 (smooth, pressure-induced separation gives the excess) is clearly refuted: there is no excess at all.
+  - H1 predicted "on the attached surface" (≤ 1.3, i.e. about 1). The bubble instead carries *less* length than
+    attached layers at matched (a, b), by about 30%. H1 holds in the weak sense (no excess without acceleration) but
+    not in the frozen, full sense. The script's printed label "H1 SUPPORTED" is superseded by refuter (b), which the
+    frozen rule lists separately. That is recorded here, not edited in the log.
+
+**Combined reading of the five separated flows** (screen-grade):
+
+| Flow | Separation | Upstream acceleration | Ratio |
+|---|---|---|---|
+| hill | smooth | strong convex-crest acceleration | 1.6-2.3 |
+| hump | smooth | strong convex-crest acceleration | about 1.4-2 |
+| curved step | smooth | strong convex-shoulder acceleration (K 6.9e-6) | 1.50 |
+| step DNS | sharp edge | none (ZPG inflow) | about 1.1 |
+| flat-plate bubble | smooth | none (decelerating, K ≤ 1.7e-7) | **0.68** |
+
+- **The excess appears in exactly the three flows with strong upstream acceleration**, and is absent in the two
+  without. Smoothness of separation does not order it (the bubble is smooth and has no excess).
+- This is H1's direction. But H1 as frozen predicted the no-acceleration flows would sit *on* the attached
+  surface, and the bubble sits 30% *below* it.
+- So the ordering variable that survives is upstream acceleration history. The attached-layer surface is not the
+  zero point: the bubble's 0.68 shows that a second effect pushes a ZPG-fed separated layer below the attached
+  layers. Possible readings are the low Re (Re_θ about 1100) or the very thick layer (δ_ω about 0.5-0.6 Y against a
+  domain height of 1, so top-boundary proximity). Neither is tested.
+
+**Next discriminating case** (not run): a sharp edge after strong acceleration. H1 predicts the excess; the
+separation-type alternative is already refuted. A held-back sixth flow would test H1 directly.
