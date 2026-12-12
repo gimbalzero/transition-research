@@ -180,3 +180,15 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
   closures fit α.
 - No rigorous bound found for jets, wakes or mixing layers. Untried: free-shear bounds; a bound with an added
   momentum or stress-transport constraint within a factor of 2 of data.
+
+### Backlog I16: wall-owned dissipation length with transported stress (2026-12-12) — [full report](prior_art_reports/dissipation_length_transport_I16.md)
+- The frame is Bradshaw, Ferriss & Atwell 1967 (τ transport, prescribed dissipation length). Menter 1993 eq. 18
+  writes the same imbalance as τ = √(P/ε) a1 k (SST limiter). A one-sided cap of the transported length at the log
+  length after reattachment is the Yap correction (Eisfeld & Rumsey: improves C_f after the step, worsens the hump).
+  Two-layer models prescribe l_ε ∝ y near the wall.
+- Slow recovery after reattachment is generic (Menter 1993: "all models fail"). Michelassi, Durbin & Mansour 1996
+  (v2f vs Le-Moin-Kim DNS): the modelled k budget (P, ε, advection) is right in the recovery, yet ν_t is too low,
+  so the failure there sat in the stress-energy link, not in ε/P.
+- Not found: a dissipation length scaled by the stress ratio min(τ/τ_w, 1); an always-on algebraic wall dissipation
+  length inside τ transport in the reattached region; a published reading of the recovery excess as ε/P > 1 at a
+  wall-sized length; any test of these models on Couette core mixing lengths.
