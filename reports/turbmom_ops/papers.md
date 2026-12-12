@@ -75,7 +75,7 @@ Columns:
 | Corenflos1993b | Corenflos, Rida, Monnier, Dupont, Dang Tran & Stanislas (1993). Experimental and numerical study of a plane Couette-Poiseuille flow as a test case for turbulence modelling. Proc. 5th Int. Symp. Refined Flow Modelling and Turbulence Measurements, Paris. Data: ERCOFTAC Classic Collection case 036 | http://cfd.mace.manchester.ac.uk/ercoftac/doku.php?id=cases:case036 | data/couette_poiseuille_corenflos; R89, R92, R93 | ? |
 | Corrsin1974 | Corrsin, S. (1974). Adv. Geophys. 18A. details? | doi? | wanted (R78) | ? |
 | Dairay2015 | Dairay, T., Obligado, M. & Vassilicos, J. C. (2015). J. Fluid Mech. (non-equilibrium wake). details? | doi? | R72, R78 (abstract only); wanted | ? |
-| DaSilva2008 | da Silva, C. B. & Pereira, J. C. F. (2008). Phys. Fluids (temporal plane jet DNS). details? | doi? | overlay in data/plane_jet_temporal (vrh2014 fig. 4); R79; D19 (not obtained) | ? |
+| DaSilva2008 | da Silva, C. B. & Pereira, J. C. F. (2008). Invariants of the velocity-gradient, rate-of-strain, and rate-of-rotation tensors across the turbulent/nonturbulent interface in jets. Phys. Fluids 20, 055101; erratum Phys. Fluids 21, 019902 (2009) | 10.1063/1.2912513; erratum 10.1063/1.3059631 | overlay in data/plane_jet_temporal (vrh2014 fig. 4); R79; D19; line nonlocal S11 (not obtained) | wanted (no open copy found) |
 | DaSilva2014 | da Silva, C. B., Hunt, J. C. R., Eames, I. & Westerweel, J. (2014). Annu. Rev. Fluid Mech. 46, 567–590. details? | doi? | wanted (R78) | ? |
 | DelAlamo2006 | del Alamo & Jiménez (2006), constants of the Cess eddy viscosity. details? | doi? | src/turbmom/closures.py | ? |
 | DelvilleND | Delville, J., Garem, H. & Bonnet, J.-P., plane mixing layer, CEAT Poitiers, AGARD AR-345 case SHL04. details? | https://torroja.dmt.upm.es/turbdata/agard/chapter6/SHL04/ | data/free_shear_r85/delville_shl04; data/integral_scales_free_shear/delville_shl04; R72, R85 | ? |
@@ -250,7 +250,7 @@ Columns:
 | Sreenivasan1981 | Sreenivasan (1981). AIAA J. (plane wake). details? | doi? | R47 | ? |
 | Sreenivasan1982 | Sreenivasan & Narasimha (1982). J. Fluids Eng. (plane wake). details? | doi? | R47 | ? |
 | Stanley1999 | Stanley & Sarkar (1999), LBNL preprint on eScholarship (spatial plane jet DNS; normal stresses only). details? | doi? | R85 (obtained, not usable) | ? |
-| Stanley2002 | Stanley, S. A., Sarkar, S. & Mellado, J. P. (2002). J. Fluid Mech. 450 (spatial plane jet DNS). details? | doi? | wanted (R79, R83, R85; D19) | ? |
+| Stanley2002 | Stanley, S. A., Sarkar, S. & Mellado, J. P. (2002). A study of the flow-field evolution and mixing in a planar turbulent jet using direct numerical simulation. J. Fluid Mech. 450, 377–407 | 10.1017/S0022112001006644; https://maeresearch.ucsd.edu/groups/cfdlab/cfdpapers/Stanley_etal_JFM_2002.pdf (authors' group copy) | R79, R83, R85; D19; line nonlocal S11 (read §3, figs 11-14, tables 1-3) | in Drive (2026-12-12) |
 | Sumitani1993 | Sumitani, Y. & Kasagi, N. (1993). A direct numerical simulation of turbulent channel flow with injection and suction. AIAA Paper 93-3101 | doi? | data/channel_injection_suction (reference requested by the database) | ? |
 | Sumitani1995 | Sumitani, Y. & Kasagi, N. (1995). Direct numerical simulation of turbulent transport with uniform wall injection and suction. AIAA J. 33(12). Data: THTLAB database CH122_BS.WL1 | http://thtlab.jp/DNS/CH122_BS.WL1 | data/channel_injection_suction (not yet used in a result) | ? |
 | Tailland1967 | Tailland & Mathieu (1967), wall jet. details? | doi? | data/wall_jet_gupta2020 (TM1–3 rows) | ? |
