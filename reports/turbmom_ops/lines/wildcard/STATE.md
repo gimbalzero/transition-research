@@ -707,3 +707,24 @@ superseded. Re_τ trend: core P/ε falls 0.631 → 0.456 while the inherited dep
 deficit in the scorecard shrinks in percentage with Re_τ for every model (log lines 55-58), so the entry does not
 claim the drag deficit grows. Non-gradient transport (rolls) is labelled a hypothesis. Wolfshtein 1969 and Chen &
 Patel 1988 need register entries (coordinator).
+
+**D52 revision 2 (2026-12-12, after judge report 2 UNSOUND and the HO data audit, main 9ce003e).** The negative is
+now a nonlinear, σ_k-free statement. The first integral p²/2 − μF(u) = const (F = u³/3 − u) and F′ = u² − 1 > 0
+together give: in a symmetric core with P < ε at the centre, u ≥ u_c everywhere. So the closure's core P/ε is
+largest at the centre for any σ_k, a or δ_w. The measured profile has the opposite shape in all four sources (LM
+100π and 20π at Re_τ 500; HO at 1975 with mean-file and with budget production): δ is within ±0.06 at y/h 0.2-0.3
+and +0.15 to +0.48 at the centre. The departure is generated in the outer half of the gap.
+
+Changes from revision 1:
+- The σ_k "bounds" are withdrawn as bounds. The nonlinear one- and two-wall values are kept for the record and
+  reproduce the judge's figures, with a shooting check.
+- The Re_τ trend claim is dropped.
+- §6 is restricted: exact statements need G > 0, a single root of H and the restoring sign; linear statements need
+  only the linearisation.
+- The R56 attribution is fixed (the column was Result 56, not a second k-ω column), and so is the line number of
+  the ww budget file's header.
+
+Recorded as a fragility of the I16 audition (from the audit): step 2 passed 1/14 outside with no conversion, which
+is correct. If the dissipation were 7.3% higher, the step would be killed, which is within the audit's hypothesis
+H1. A d37-style conversion gives 3 points outside. The audition pass is therefore not robust evidence, though D52
+revision 2 no longer uses it.

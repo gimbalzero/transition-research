@@ -7,17 +7,36 @@
    numeric a from C1 = 1.8, C2 = 0.6, vv/k = 0.4 (textbook values): 0.29814239699997197
 7. Couette k equation in s = ln y minus [d/ds(u^2 u_s) - mu (1 - u^-2)], mu = sigma_k a/kappa^2: 0
    linearised source mu (1 - u^-2) at u = 1 + delta: 2*a*delta*sigma_k/kappa**2  -> delta_ss = 2 mu delta, saddle, m = sqrt(2 mu)
+   first integral: p dp/du - mu (u^2 - 1) for p = -sqrt(2 mu/3)(u - 1) sqrt(u + 2): 0
+   nonlinear/linear integrand ratio sqrt(3) u^2/sqrt(u + 2) - 1 >= 0 for u >= 1: value at u = 1: 0 ; derivative positive: True
    a 0.25, sigma_k 0.65: m = 1.39; centre/wall departure ratio (y_w+/Re_tau)^m at Re_tau 500: 0.0200 (y_w+ 30) - 0.0407 (y_w+ 50); at Re_tau 1975: 0.00296 - 0.00603
    a 0.25, sigma_k 1.0: m = 1.72; centre/wall departure ratio (y_w+/Re_tau)^m at Re_tau 500: 0.0078 (y_w+ 30) - 0.0189 (y_w+ 50); at Re_tau 1975: 0.00073 - 0.00176
    a 0.25, sigma_k 2.8: m = 2.89; centre/wall departure ratio (y_w+/Re_tau)^m at Re_tau 500: 0.0003 (y_w+ 30) - 0.0013 (y_w+ 50); at Re_tau 1975: 0.00001 - 0.00002
 8. E5 corrected: nu_t (1 - eta)^(1/2) as eta -> 1: a**2*h*k**2*kappa_a/tau_w**(3/2) (finite and nonzero, so nu_t diverges)
-9. committed Couette budgets, P/eps:
-   y/h 0.5: Re_tau 500 (Lee & Moser, 100 pi box) 1.054; Re_tau 1975 (Hoyas & Oberlack) 0.845
-   y/h 0.8: Re_tau 500 (Lee & Moser, 100 pi box) 0.732; Re_tau 1975 (Hoyas & Oberlack) 0.516
-   y/h 0.9: Re_tau 500 (Lee & Moser, 100 pi box) 0.658; Re_tau 1975 (Hoyas & Oberlack) 0.475
-   y/h 0.95: Re_tau 500 (Lee & Moser, 100 pi box) 0.638; Re_tau 1975 (Hoyas & Oberlack) 0.471
-   y/h 1.0: Re_tau 500 (Lee & Moser, 100 pi box) 0.631; Re_tau 1975 (Hoyas & Oberlack) 0.456
-   size bound, Re_tau 500: centre P/eps 0.631 -> delta_c 0.259; m needed (y_w+ 30-50) 0.48-0.59; sigma_k = (m kappa)^2/(2a) at a 0.25, kappa 0.41: 0.078-0.116
-   size bound, Re_tau 500, both walls (delta_c <= 2 delta_w (y_w/h)^m, delta_w 1): m needed 0.73-0.89; sigma_k 0.178-0.265
-   size bound, Re_tau 1975: centre P/eps 0.456 -> delta_c 0.480; m needed (y_w+ 30-50) 0.18-0.20; sigma_k = (m kappa)^2/(2a) at a 0.25, kappa 0.41: 0.010-0.013
-   size bound, Re_tau 1975, both walls (delta_c <= 2 delta_w (y_w/h)^m, delta_w 1): m needed 0.34-0.39; sigma_k 0.039-0.051
+9. committed Couette budgets, P/eps (budget eps; production from the budget, or for HO also -uv dU/dy from the mean file):
+   y/h 0.5: LM 100PI 1.054; LM 020PI 1.059; HO budget P 0.845; HO mean-file P 1.030
+   y/h 0.8: LM 100PI 0.732; LM 020PI 0.711; HO budget P 0.516; HO mean-file P 0.821
+   y/h 0.9: LM 100PI 0.658; LM 020PI 0.629; HO budget P 0.475; HO mean-file P 0.774
+   y/h 0.95: LM 100PI 0.638; LM 020PI 0.607; HO budget P 0.471; HO mean-file P 0.759
+   y/h 1.0: LM 100PI 0.631; LM 020PI 0.600; HO budget P 0.456; HO mean-file P 0.757
+   two-wall quadrature check: shooting from the centre with mu 1.3202 over ln(500/40) gives delta_w = 1.0000 (target 1)
+   sigma_k needed = mu kappa^2/a (kappa 0.41; the bound is on a sigma_k = mu kappa^2; a 0.25 shown, a 0.298 scales by 0.84):
+   Re_tau 500, LM 100pi: centre P/eps 0.631, delta_c 0.259, delta_w 0.5, y_w+ 30-50: linear 0.018-0.028; one wall 0.057-0.086; two walls 0.192-0.287
+   Re_tau 500, LM 100pi: centre P/eps 0.631, delta_c 0.259, delta_w 1.0, y_w+ 30-50: linear 0.078-0.116; one wall 0.386-0.577; two walls 0.716-1.069
+   Re_tau 500, LM 100pi: centre P/eps 0.631, delta_c 0.259, delta_w 2.0, y_w+ 30-50: linear 0.178-0.265; one wall 1.762-2.630; two walls 2.437-3.638
+   Re_tau 500, LM 20pi: centre P/eps 0.600, delta_c 0.290, delta_w 0.5, y_w+ 30-50: linear 0.013-0.019; one wall 0.041-0.061; two walls 0.161-0.241
+   Re_tau 500, LM 20pi: centre P/eps 0.600, delta_c 0.290, delta_w 1.0, y_w+ 30-50: linear 0.065-0.097; one wall 0.341-0.510; two walls 0.669-0.998
+   Re_tau 500, LM 20pi: centre P/eps 0.600, delta_c 0.290, delta_w 2.0, y_w+ 30-50: linear 0.158-0.236; one wall 1.664-2.485; two walls 2.356-3.518
+   Re_tau 1975, HO budget P: centre P/eps 0.456, delta_c 0.480, delta_w 0.5, y_w+ 30-50: linear 0.000-0.000; one wall 0.000-0.000; two walls 0.006-0.008
+   Re_tau 1975, HO budget P: centre P/eps 0.456, delta_c 0.480, delta_w 1.0, y_w+ 30-50: linear 0.010-0.013; one wall 0.072-0.093; two walls 0.205-0.266
+   Re_tau 1975, HO budget P: centre P/eps 0.456, delta_c 0.480, delta_w 2.0, y_w+ 30-50: linear 0.039-0.051; one wall 0.551-0.715; two walls 0.904-1.172
+   Re_tau 1975, HO mean-file P: centre P/eps 0.757, delta_c 0.150, delta_w 0.5, y_w+ 30-50: linear 0.028-0.036; one wall 0.071-0.092; two walls 0.153-0.198
+   Re_tau 1975, HO mean-file P: centre P/eps 0.757, delta_c 0.150, delta_w 1.0, y_w+ 30-50: linear 0.069-0.090; one wall 0.274-0.355; two walls 0.426-0.552
+   Re_tau 1975, HO mean-file P: centre P/eps 0.757, delta_c 0.150, delta_w 2.0, y_w+ 30-50: linear 0.129-0.167; one wall 0.995-1.291; two walls 1.274-1.652
+10. F'(u) for F = u^3/3 - u: u**2 - 1 (> 0 for u > 1, so delta(y) >= delta_c across the core)
+    first integral of the symmetric core solution: d/ds[(u^2 u_s)^2/2 - mu F(u)] along solutions = 0
+    measured departure delta = (P/eps)^(-1/2) - 1 (E3 read on the DNS), from the wall layer to the centre:
+    LM 100pi, Re_tau 500: y+ 30: -0.045; y+ 50: +0.047; y+ 100: +0.005; y/h 0.2: +0.005; y/h 0.3: -0.038; y/h 0.5: -0.026; y/h 0.8: +0.169; y/h 1.0: +0.259
+    LM 20pi, Re_tau 500: y+ 30: -0.044; y+ 50: +0.047; y+ 100: +0.002; y/h 0.2: +0.002; y/h 0.3: -0.042; y/h 0.5: -0.028; y/h 0.8: +0.186; y/h 1.0: +0.290
+    HO mean-file P, Re_tau 1975: y+ 30: -0.052; y+ 50: +0.045; y+ 100: +0.022; y/h 0.2: -0.055; y/h 0.3: -0.055; y/h 0.5: -0.015; y/h 0.8: +0.103; y/h 1.0: +0.150
+    HO budget P, Re_tau 1975: y+ 30: -0.039; y+ 50: +0.056; y+ 100: +0.027; y/h 0.2: -0.057; y/h 0.3: -0.038; y/h 0.5: +0.088; y/h 0.8: +0.392; y/h 1.0: +0.480
