@@ -3031,3 +3031,466 @@ qualitatively, and only at native DNS density.
   within this range of density.
 - The measured data that failed a27 had about 8-50 points in the window, so they sit below this range. That is
   consistent with the a27 low bias.
+
+## Sketch audition 29: d/L (elliptic-blocking first contact), frozen before any computation
+
+The prior art is on main (8878f35): `elliptic_blocking_field.md`. It identifies the field as the Manceau-Hanjalić
+elliptic-blending α. Nobody has evaluated α or d/L on DNS to separate crest separations from flat-plate bubbles. This
+audition is screen-grade.
+
+**(1) Where k and ε come from; exclusions by rule.** A case is included only if both k and ε are tabulated.
+- **Xiao (29 hills):** k = (uu + vv + ww)/2 and ε = |dissipation| from the committed columns. These are the same
+  stations as a23/a24.
+- **LMK step:** k = (urms² + vrms² + wrms²)/2. ε is minus the "Viscous Dissipation term" (column 6) of the k budget
+  `rskk-nnn.dat` at x/h = 4 and 6.
+- **Coleman A, B and C:** k from uu, vv and ww. ε = ν⟨ω′_j ω′_j⟩, from the tabulated vorticity variance.
+  - This is the standard identity: ε minus ν⟨ω′ω′⟩ is a viscous-diffusion term of the Reynolds stress that is
+    negligible away from the viscous sublayer.
+  - It is declared here before any value is computed, and nothing is fitted.
+  - **Disclosure:** it is an identity-based ε, not a tabulated ε. If the coordinator rejects it, the test is not
+    executable, because Coleman is half of every contrast.
+- **Excluded by rule** (no ε anywhere in the committed or source files):
+  - the **curved step** (its source holds velocity and stress only);
+  - the **Krank hills**;
+  - the **hump WRLES** (its source file holds velocity and stress only).
+- **Consequence:** the decisive pair "Coleman C against curved step" from the one-page proposal **cannot be
+  evaluated**. It is replaced, below, by Coleman against the Xiao stations at matched d/δ_ω. The H6 counterexample
+  holds there too: in a25 the Xiao stations read 1.70 where the bubbles read 0.69, at d/δ_ω between 0.5 and 0.8.
+
+**(2) Quantities at each station's stress peak** (`sep_set` peak; a24 Part 2 stations):
+- **L** = k^{3/2}/ε, with C_L = 1, since a constant cancels in every ratio below. The Kolmogorov bound (ν³/ε)^{1/4}
+  is reported, not applied.
+- **d** = d_wall (the a24 rule).
+- **Reported:** d/L, L/δ_ω, the a24 per-station statistic, and a **1-D column α**. The column α solves
+  α − L(y)² α″ = 1 with α(0) = 0 and α′(top) = 0, with L(y) = k^{3/2}/ε along the column, read at the peak.
+- This is a 1-D approximation. The 2-D solve is not done in this sketch, and the column α is reported, not decisive.
+
+**(3) Frozen rules.** Both must hold, or the field is **dead on first contact**.
+- **S1 (separation):** take stations with d/δ_ω in [0.5, 0.8].
+  - Requirement: median d/L over the Xiao stations ≥ **2×** the median d/L over the pooled Coleman stations, and in
+    that direction (Xiao larger).
+- **S2 (ordering):** over all scored stations, the per-class medians of d/L must order as
+  **Coleman < step < Xiao**, the same order as the statistic.
+- **Reported, not decisive:**
+  - the pooled Spearman ρ(d/L, statistic) over all stations;
+  - the same ρ within the Xiao stations;
+  - the same over column α.
+
+**(4) The rival, "relabelling".**
+- At equal d/δ_ω, d/L = (d/δ_ω)/(L/δ_ω). So any S1 separation **is** a difference in L/δ_ω between the classes.
+- If L/δ_ω were the same in both classes, d/L would separate nothing, as H6 did not.
+- What the test asks, therefore, is whether the turbulence length decouples from the shear-layer thickness, with the
+  bubbles' turbulence large and the crest layers' small against δ_ω.
+- The median L/δ_ω per class is reported, so a pass can be read as exactly that and nothing more.
+- A pass does not show that α is the operative variable. It shows only that a d/L-type field is not dead on first
+  contact.
+
+**Script:** `sketches/a29_d_over_L.py`, committed before its single run, after the coordinator's acknowledgement.
+
+**Sketch audition 29 result (frozen at 31705ea, GO 18:55Z; one run).**
+- **Script:** `sketches/a29_d_over_L.py`, committed at 61dbbea. The log statements were added at 609545e before the
+  run.
+- **Log:** `.log`, on the pinned interpreter.
+- **Coordinator's control:** no case with a tabulated ε also tabulates vorticity variance, so the ε/ν⟨ω′ω′⟩ check is
+  not possible. This is stated in the log.
+- **Change from the proposal:** the pair is Coleman against Xiao (not the curved step). This is labelled in the log.
+
+**By the frozen rule: the d/L-type field is DEAD on first contact.** S1 and S2 both FAIL, in the *opposite* direction
+from the one declared.
+- At matched d/δ_ω between 0.5 and 0.8, median d/L is **0.47 for Xiao against 1.07 for Coleman**, a ratio of 0.44
+  where ≥ 2 was required.
+- The class medians of d/L order as Coleman 1.05 > step 0.83 > Xiao 0.56. This is the exact reverse of the required
+  order.
+- Pooled ρ(d/L, statistic) is +0.01; within Xiao it is +0.23; ρ(1-D α, statistic) is +0.15.
+- The 1-D column α at the peak: Coleman 0.92, step 0.68, Xiao 0.52. The bubbles are the *least* blocked by this
+  measure.
+
+**Relabelling check, as frozen:** L/δ_ω at the peak is Coleman **0.58**, step **0.73** and Xiao **1.57** (1.46 at
+matched d/δ_ω).
+- The turbulence length does decouple from δ_ω between the classes, but in the direction opposite to the bubble
+  story.
+- The bubbles' turbulence is *small* against their shear thickness, and the crest layers' is *large*.
+- My paper premise was "lifted thick BL, so large L". It was wrong.
+
+**Post-hoc observation (not evidence, not a hypothesis yet):**
+- Across the three classes, L/δ_ω orders exactly with the statistic: (0.58, 0.70), (0.73, 1.06), (1.57, 1.86).
+- **Circularity warning:** the statistic is g = l_m/ℓ_τ, a mixing length against the stress-profile width. L/δ_ω is a
+  turbulence length against the shear-layer width. Both measure eddy size against layer width, so this ordering may
+  be the same quantity read twice.
+- Within the stations it orders weakly (pooled ρ of d/L +0.01).
+- It is recorded only so that it is not lost. Any use needs a paper argument that it is not a restatement of the
+  statistic.
+
+## Diagnostic d3: one C in −uv = C (k²/ε) dU/dy across classes? (frozen before any computation; coordinator 18:58Z)
+
+**Assumption tested:** "the stress-strain relation −uv = C k²/ε · dU/dy holds with one C across attached layers,
+bubbles, step and crest separations." This is a diagnostic. It is not evidence for a law.
+
+**Data, with k and ε both tabulated:**
+- **Attached:** Kitsios 2017 β = 1 and β = 39, the 6 stations that are part of the a17 reference. ε is the
+  pseudo-dissipation from the committed `.eps` files (the sign flipped to positive).
+  - **Sillero ZPG and Bobke APG carry no ε**, so they are excluded. The attached class is therefore APG only.
+  - The points used are the a17 `wall_set` region: y⁺ ≥ 30 and 0.1 ≤ y/δ99 ≤ 0.9.
+- **Coleman A-C:** ε = ν⟨ω′ω′⟩, the identity accepted at 18:55Z.
+- **Step:** the LMK k-budget dissipation.
+- **Xiao:** the tabulated dissipation.
+- Stations as in a29.
+
+**Window for separated stations:** raw native points within ±δ_ω of the stress peak, the same region as the statistic.
+
+**Point quantities**, with signs taken in the sense of the strain:
+- C_eff = (−uv)·ε/(k²·|U′|);
+- P/ε = (−uv)|U′|/ε;
+- l_m/L = (√(−uv)/|U′|)/(k^{3/2}/ε).
+
+Only points with −uv > 0, k > 0, ε > 0 and |U′| > 0 are used. The station value is the median over its points.
+
+**Rule:**
+- **The assumption HOLDS if** the class medians of C_eff (attached, Coleman, step, Xiao) agree within a factor of
+  1.3 (max/min ≤ 1.3), **and** within each class the ratio p75/p25 of the station values is ≤ 2 (for the step, with
+  2 stations, max/min).
+- **It FAILS otherwise.**
+
+**Reported:**
+- the class medians of P/ε and l_m/L;
+- the group C_eff·(P/ε), with its class max/min compared with that of C_eff, to say which group is more constant;
+- the per-class IQRs.
+
+**Script:** `sketches/d3_ceff.py`, committed before its single run, after the coordinator's acknowledgement.
+
+**d3 result (frozen at f1c1b1e, GO 18:59Z; one run).**
+- **Script:** `sketches/d3_ceff.py`, committed at fb29a65. The log labels were added at 7e39d83 before the run.
+- **Log:** `.log`, on the pinned interpreter.
+- **Label:** the attached class is APG-only (Kitsios), and the regions differ between the attached class and the
+  others.
+
+**By the frozen rule: the assumption FAILS.**
+- The class medians of C_eff span **1.58x**, against ≤ 1.3 required:
+
+  | Class | C_eff |
+  |---|---|
+  | Coleman | 0.054 |
+  | Attached (Kitsios) | 0.066 |
+  | Xiao | 0.077 |
+  | Step | 0.086 |
+
+- The within-class spreads all pass (1.00-1.34).
+- P/ε: Coleman 0.58, attached 1.05, Xiao 0.96, step 1.47.
+- C_eff·(P/ε) is *less* constant (3.86x). **C_eff alone is the more constant group.**
+
+**Reading:**
+- C_eff does not track the statistic. The step has the *largest* C (0.086) and reads 1.06, while Xiao reads 1.86 with
+  C 0.077.
+- The class-level failure is driven mainly by the bubbles' low C (0.054) at low P/ε (0.58).
+
+**Reported, post-hoc, not evidence:** l_m/L is almost constant across all four classes: 0.129, 0.132, 0.146 and
+0.150, a spread of **1.16x**.
+- So the mixing length follows k^{3/2}/ε with one constant, about 0.14, in attached layers, bubbles, the step and the
+  crest separations alike.
+- If that holds, the a17 excess (g = l_m/ℓ_τ) does **not** come from l_m against the turbulence length. It must come
+  from the **stress-profile curvature scale ℓ_τ** against L: how sharply the stress peaks, relative to the eddy size.
+- That places the excess in the *shape of the stress profile*, a nonlocal (transport-shaped) property. It does not
+  place it in the constitutive relation or in the scale field alone.
+- This is a pointer for the nonlocal line, not a claim. It needs its own frozen test, with the l_m/L constancy
+  declared in advance. It is screen-grade here, on mixed regions.
+
+## Thirtieth audition: l_m/L ≈ 0.14 as a constitutive statement (frozen before any value is opened; coordinator 19:01Z)
+
+**Statement under test:** −uv = (c·L·U′)² with L = k^{3/2}/ε. Equivalently l_m/L = c, which is the same as
+C_eff = c²·(S k/ε).
+- **Post-hoc origin:** d3 gave 0.129-0.150 on the Kitsios, Coleman, step and Xiao data. The prediction band is set
+  from those numbers.
+- **What it would give:** if it holds, it replaces the stress relation only. k and ε would still need their own
+  equations. Carried fact 16 (transported time-scale history) stands untouched.
+- **What it would not give:** it says nothing about how k and ε are predicted.
+
+**Exact identity (paper):** l_m/L = (−uv/k)^{3/2}/(P/ε). This follows from P = (−uv)U′.
+- So a constant l_m/L is the same as a fixed product of the structure parameter and ε/P.
+- **Rival (a), the equilibrium identity:** where P = ε and −uv/k ≈ 0.3, l_m/L = 0.3^{3/2} ≈ 0.164, trivially.
+- Constancy is non-trivial only where P/ε is far from 1 *and* −uv/k compensates. P/ε and −uv/k are reported per
+  class, with the hard regions (the channel centre and the mixing-layer edge) separately.
+
+**Correction to d3, disclosed.** d3 stated that "Sillero and Bobke carry no ε". That is wrong for Sillero:
+`data/wall_budget_dns/zpg_sillero` holds the Sillero 4000 and 6500 component budgets.
+- The d3 verdict stands as frozen, on the data it used.
+- The ZPG attached class enters this test as a blind class.
+
+**Blind classes, chosen by rule: k and ε tabulated from the same run and station, and not read by d3.** Only file lists
+and headers have been opened.
+1. **Channel:**
+   - Lee & Moser Re_τ 1000 and 5200 (`wall_budget_dns/channel_lee_moser`, RSTE_k dissipation);
+   - Hoyas & Jiménez Re_τ 550, 950 and 2000 (`channel_dns/*.bal.kbal`).
+   - Re_τ 180 has no k budget and is excluded.
+2. **Pipe:** El Khoury Re_τ 180, 360, 550 and 1000 (`wall_budget_dns/pipe_el_khoury`). ε is half the trace of
+   D_RR, D_TT and D_ZZ.
+3. **Couette:** Lee & Moser 2018 Re_τ 500, both boxes (`couette_dns_lee_moser2018`, RSTE_k).
+4. **ZPG boundary layer:**
+   - Schlatter & Örlü (`wall_budget_dns/zpg` k budgets, with the matching `bl_dns` velocity profiles at the same
+     Re_θ);
+   - Sillero Re_θ 4000 and 6500 (`wall_budget_dns/zpg_sillero` component budgets and `.prof`).
+5. **Mixing layer:** Rogers & Moser SHL05 cases 1-3, the later-half profiles (the ε column of `uvw.N`).
+
+**Excluded by rule:**
+- open channel (ε only as scalar peak values);
+- Pirozzoli pipe (ε reconstructed from a published balance ratio, not tabulated);
+- Pirozzoli Couette (excess only);
+- Hoyas 2024 Couette (its README records non-closing vv and ww budgets);
+- Rkein APG and Eitel-Amor (no ε in the committed files);
+- curved and rotating channels (extra-strain flows, not among the requested classes);
+- every jet and wake (no committed budgets);
+- Kitsios (read by d3).
+
+**Regions:**
+- **Wall flows:** y⁺ ≥ 30 and 0.1 ≤ y/δ ≤ 0.9 (δ = h, R or δ99), for the class value. The channel and pipe centre,
+  y/δ > 0.9, is reported separately.
+- **Mixing layer:** ±δ_ω about the stress peak for the class value. The edges are reported separately.
+- **Rival (b), window selection:** l_m/L is also reported by decile of y/δ, or of (y − y_pk)/δ_ω for the mixing
+  layer, across the whole layer.
+
+**Point quantities:** l_m = √(−uv)/|U′|, using the Reynolds shear stress only; L = k^{3/2}/ε. The station value is
+the median over the region, and the class value is the median over its stations.
+
+**Prediction:**
+- **Pass:** every class median of l_m/L lies within **0.12-0.16**.
+- **Refuted:** any class median outside **0.10-0.18**, **or** any within-class p75/p25 of station values above
+  **1.5**. Where a class has fewer than 4 stations, max/min is used.
+- **Otherwise:** undecided.
+
+**Script:** `sketches/a30_lm_over_L.py`, committed before its single run, after the coordinator's acknowledgement.
+
+**Audition 30 result (frozen at 27c3f55, GO 19:02Z; one run).**
+- **Script:** `sketches/a30_lm_over_L.py`, committed at 5525ff9. The coordinator's labels and off-equilibrium
+  reporting were added at 90db7e0 before the run.
+- **Log:** `.log`, on the pinned interpreter.
+
+**By the frozen rule: REFUTED.** Two items fail:
+- **Couette** is outside 0.10-0.18, at **0.085** (both boxes 0.084 and 0.086; −uv/k 0.20; P/ε 0.98).
+- The **mixing-layer** within-class spread is **1.96** (> 1.5).
+
+| Class | l_m/L | Spread | P/ε | −uv/k |
+|---|---|---|---|---|
+| Channel | 0.140 | 1.08 | 0.96 | 0.26 |
+| Pipe | 0.171 | 1.16 | 0.88 | 0.27 |
+| ZPG BL | 0.139 | 1.09 | 1.07 | 0.28 |
+| Mixing layer | 0.140 | 1.96 | 1.25 | 0.31 |
+
+**Coordinator label (i), the off-equilibrium points** (|P/ε − 1| > 0.3), as the fraction of points and l_m/L on those
+points:
+
+| Class | Fraction | l_m/L |
+|---|---|---|
+| Channel | 0.21 | 0.194 |
+| Pipe | 0.18 | 0.219 |
+| Couette | 0.07 | 0.160 |
+| ZPG | 0.00 | 0.231 (n 3) |
+| Mixing layer | 0.74 | 0.132 |
+
+**Reading:**
+- **The wall classes sit near 0.14 only where P ≈ ε,** which is the equilibrium identity, rival (a).
+  - Off equilibrium, l_m/L rises to 0.19-0.23 in the channel and pipe outer layer.
+  - The deciles climb from 0.13 to 0.4-0.5 at the centre.
+- **Couette breaks it even at equilibrium** (P/ε 0.98). Its structure parameter −uv/k is 0.20, against 0.26-0.28 in
+  the other wall flows. So (−uv/k)^{3/2} sets the value, as the exact identity says.
+- **The mixing layer splits by forcing:**
+  - cases 1 and 2 (unforced and weakly forced) read 0.13-0.17;
+  - case 3 (strongly forced) reads **0.05-0.08**, with −uv/k as low as 0.11-0.21.
+- So l_m/L is not one constant. It tracks (−uv/k)^{3/2}/(P/ε), as it must by the identity, and both factors vary
+  between flows. The near-constancy across the d3 classes was the four classes happening to share both factors.
+
+**Consequence:**
+- The pointer offered in d3 to the nonlocal line ("l_m follows k^{3/2}/ε with one constant") is **withdrawn**.
+- The constitutive question reduces to the structure parameter −uv/k and to P/ε, which are already standard objects.
+- The excess series closes with no surviving constitutive candidate from this line.
+
+## Next-foundation proposals (eighth strategy review, 20:47Z): two candidates, half a page each. Not frozen; for the novelty rating.
+
+**Constraints taken as given:**
+- The rule must return both N = R11 − R22 and R12 in 2-D.
+- It is screened on the torque score (carried fact 37) before any solve.
+- Facts 31-33: normal-stress torque is about 0.7 of the shear term in reversed flow, and thin-layer rows do not test
+  it.
+- Facts 38-42: k-based lengths drift about 10% per e-fold of Re_τ, and one κ holds to 5-10%.
+- From this line (a27-a30, d3): no k^{3/2}/ε length and no profile-station scalar.
+
+Both candidates below therefore use **mean-field-only** inputs. That is also what the torque-score `ctx` supplies.
+
+### F1. A quadratic constitutive relation with a field-defined von Kármán length
+
+**Rule.** R = (2/3)k_* I − 2 l²|S| S + c_N l² (SΩ − ΩS). The scalar l comes from the mean field alone, as a
+von Kármán-type length l = κ |S|/|∇|S||, with a wall-asymptotic factor to meet R7.
+- In 2-D this gives R12 = −l²|S| (U_y + V_x) and **N = c_N · l² · (rotation-strain commutator)₁₁₋₂₂**.
+- In simple shear this reduces to N/(−R12) = c_N: a single constant for the normal-stress difference.
+- N enters T only through the commutator. The trace k_* does not enter T in 2-D, so no k equation is needed for the
+  torque.
+
+**Requirements.**
+- **R1-R3 hold:** only mean gradients and the second derivative of |S|.
+- **R4:** no label.
+- **R10:** defined everywhere except where ∇|S| = 0. There l must be regularised (for example capped by the distance
+  to the nearest |S| maximum), and that cap is the named risk.
+- **R11:** one tensor expression.
+- **Avoids:** walls as the only limiter, and k-based lengths.
+
+**Prior-art exposure (for the rating, not a self-rating):** SAS / von Kármán length (Menter-Egorov) and quadratic
+nonlinear eddy viscosity (Speziale; Craft-Launder-Suga).
+
+**Cheapest decisive test.**
+1. **Paper and data check, first:** in the channel outer layer and in the Xiao shear layer, is the DNS N/(−R12) one
+   number within a factor of 1.3? Committed DNS only. If not, a single c_N is dead before the torque score.
+2. **Then the torque score** on the 29 Xiao cases, with c_N fixed from the channel and the T- and N-grades as the
+   tool defines them.
+   - The tool's ctx has first derivatives only. ∇|S| needs U_yy along each column, and its x-part is not available.
+   - A declared screen-grade approximation (y-part only) would be stated at the freeze.
+
+### F2. A self-consistent equilibrium algebraic stress (EARSM anisotropy) with a mean-field time scale
+
+**Rule.** Take the anisotropy from the explicit algebraic stress solution (Wallin-Johansson form), as a function of
+the normalised strain and rotation Sτ and Ωτ.
+- The time scale τ is not taken from k and ε. It is fixed by the **equilibrium closure condition P = ε**, solved
+  pointwise, which makes the anisotropy a function of the rotation-to-strain ratio |Ω|/|S| alone.
+- The magnitude comes from a field length, for example the F1 length, or the trace from a wall-free constraint.
+- **Result:** N/R12 varies with |Ω|/|S|. Reversed-flow regions, where the strain and rotation balance differs from
+  simple shear, get a different N/R12 from the attached layer **without a switch**.
+
+**Requirements.**
+- **R1-R4 hold**, and R11 holds: the anisotropy is an algebraic tensor function.
+- **R6:** realisability is inherited from the EARSM form.
+- **R7:** needs the same wall factor as F1.
+- **Named risk:** P = ε is exactly the equilibrium assumption that a30 found fails off-equilibrium (channel centre,
+  mixing-layer edge). F2 predicts N/R12 correctly only where P ≈ ε.
+- Facts 31-33 put the decisive torque where it may not hold: reversed flow, where the normal-stress torque is about
+  0.7 of the shear term.
+
+**Prior-art exposure:** Wallin-Johansson 2000 and Gatski-Speziale 1993. Their self-consistent (P/ε-coupled) forms
+already exist, so the novelty would be only the mean-field-only time scale.
+
+**Cheapest decisive test.** An a-priori check of the anisotropy *shape* alone, with no magnitude.
+- On the 29 Xiao cases, compare N_DNS/R12_DNS against the F2 prediction from |Ω|/|S| of the DNS mean field, cell by
+  cell, in the `shear` and `recirc` regions of the torque tool. This uses its region definitions, but its code is not
+  edited.
+- If the predicted N/R12 is not within a factor of 1.5 in the recirc cells, F2 is dead before any magnitude is
+  chosen.
+- Only then the full torque score.
+
+**Order and cost.** F2's shape test takes about an hour and is the most discriminating, because it tests the
+normal-stress part where facts 31-33 say it matters. F1's N/R12 check takes about half an hour. Both need the novelty
+rating first.
+
+### Paper point (coordinator 20:49Z): what F1 and F2 predict for the stress-strain principal-axis angle
+
+**Setting.** A 2-D mean flow. In-plane strain S = [[s, t], [t, −s]], with s = U_x and t = (U_y + V_x)/2. Rotation
+Ω = [[0, w], [−w, 0]], with w = (U_y − V_x)/2. Magnitudes |S| = 2√(s² + t²) and |Ω| = 2|w|. In-plane stress deviator
+a = (N/2, R12).
+
+**Class lemma (exact algebra).** In 2-D every symmetric traceless in-plane tensor built from S and Ω lies in
+span{S, [S, Ω]}.
+- Cayley-Hamilton gives S², Ω² ∝ I.
+- SΩS is antisymmetric.
+- Higher products reduce to these.
+- Computed directly: SΩ − ΩS = 2w·[[−t, s], [s, t]]. This is S rotated by 90° in the 2θ (deviator) plane, so it is
+  orthogonal to S.
+
+So any such closure has a = α(inv)·(−S) + γ(inv)·[S, Ω], and the misalignment Δ between the stress principal axes
+and those of −S obeys
+
+    tan 2Δ = (γ/α) · |Ω| · (sign of w),   with α, γ functions of the invariants |S|², |Ω|² only.
+
+**Consequence for the whole class:**
+- Δ is **odd in w**: the stress axes always lead or lag in the sense of the mean rotation.
+- Δ is **zero** where w = 0, in pure strain, for example at a stagnation or reattachment point.
+- N/R12 follows from Δ and the strain-axis angle: N/(2R12) = cot 2θ_R, with θ_R = θ_S + Δ, and tan 2θ_S = t/s.
+
+**F1** (α = l²|S|, γ = c_N l²): **tan 2Δ = (c_N/2)·|Ω|/|S|.**
+- The angle is linear in the rotation-to-strain ratio, with one constant.
+- In simple shear (|Ω| = |S|), N/(−R12) = c_N and tan 2Δ = c_N/2. So c_N is fixed by the channel outer layer.
+- Strong rotation (|Ω| ≫ |S|) drives Δ → 45°.
+
+**F2** (Wallin-Johansson anisotropy, β1 S* + β4 [S*, Ω*]; the β3 term (Ω*² − II/3) is in-plane isotropic in 2-D, so
+it does not enter N or R12): **tan 2Δ = |Ω*|/N_WJ.**
+- β4/β1 = 1/N_WJ, where N_WJ(II_S*, II_Ω*) is the root of the Wallin-Johansson cubic.
+- With τ fixed pointwise by P = ε, that is −β1 II_S* = 1, both |S*| and |Ω*| become functions of |Ω|/|S|. So
+  **tan 2Δ = G_WJ(|Ω|/|S|)**, a fixed function with **no free constant** beyond C1.
+- Unlike F1, G_WJ saturates at large |Ω|/|S|, because N_WJ grows with |Ω*|.
+- The curve G_WJ will be computed symbolically and committed at the freeze, before any DNS cell is read.
+
+**What DNS would have to show to kill each.** These are to be measured cell by cell on the torque tool's `shear` and
+`recirc` regions of the 29 Xiao hills; nothing has been measured yet.
+- **Kills the whole S,Ω class (F1 and F2 together):**
+  - in a clear majority of cells with reliable stresses, sign(Δ_DNS) ≠ sign(w); or
+  - a misalignment |Δ_DNS| ≳ 15° where |Ω|/|S| < 0.2.
+- **Kills F1:** tan 2Δ_DNS/(|Ω|/|S|) is not one constant. Concretely, its recirc-cell median differs from the
+  channel-fixed c_N/2 by more than 1.5x, or it varies by more than 1.5x between the shear and recirc regions.
+- **Kills F2:** the recirc-cell median of tan 2Δ_DNS lies outside 1/1.5 to 1.5 times G_WJ(|Ω|/|S|) at those cells'
+  ratios, or the DNS shows no saturation where G_WJ requires it.
+
+These thresholds are proposals for the freeze, not frozen.
+
+**Disclosure (data fact from the coordinator, 20:55Z):** the Xiao "dissipation" column is **undefined at source**.
+a29 (d/L) and d3 (C_eff) used it for the Xiao class.
+- **a29:** its verdict rested on Xiao against Coleman, so it is **VOID**, not reversed. The d/L idea is untested, not
+  dead.
+- **d3:** its Xiao class (C_eff 0.077, l_m/L 0.150) is void. The attached (Kitsios), Coleman and step numbers stand. Without
+  Xiao, the d3 class-median spread is 0.054-0.086 (1.59x), still a FAIL, but it now rests on three classes.
+- **a30:** did not use Xiao, so it is unaffected.
+
+## Audition 31: the class-level test of S,Ω algebraic closures (frozen before any DNS cell is read)
+
+**Ratings** (on main, `prior_art_reports/wildcard_F1_F2.md`): F1 is N2 (QCR form) and F2 is N1 (classical). Not
+found: an a-priori test of the stress-strain axis angle against |Ω|/|S| on separated-flow DNS. Only the class-level
+test is released.
+
+**The test.** In 2-D every closure built from S and Ω alone has the stress deviator in span{S, [S, Ω]} (the lemma
+above). So tan 2Δ = (γ/α)|Ω|·sign(w), with γ/α a function of |S|² and |Ω|² only.
+
+**Baselines,** computed before any data, in `sketches/a31_curves.py` and `.log`:
+- **F2** (WJ 2000, C1 = 1.8, τ fixed by P = ε):
+  - tan 2Δ = G_WJ(r) with r = |Ω|/|S|;
+  - values 0.064 / 0.129 / 0.339 / 0.598 / 0.836 / 1.206 / 3.54 at r = 0.1 / 0.2 / 0.5 / 0.8 / 1.0 / 1.2 / 1.5;
+  - **F2 has no P = ε state for r ≥ r_max = 1.559**, so it is undefined there;
+  - in simple shear, N/(−R12) = 1.67.
+- **QCR** (Spalart 2000, c_cr1 = 0.3):
+  - tan 2Δ = 0.084 / 0.166 / 0.380 / 0.530 / 0.600 / 0.652 / 0.706 / 0.759 / 0.805 / 0.832 at r = 0.1 … 5;
+  - it saturates;
+  - in simple shear, N/(−R12) = 1.20, as published.
+- **Correction to the paper point:** F2 does not saturate. It diverges toward r_max and is undefined beyond it.
+  Saturation is QCR's.
+
+**Cells.** The torque tool's cells and regions (`torque_score.cells`, unchanged and imported):
+- the DNS stresses are read via `prepare(..., allow_dns_stresses=True)` with a null closure. This is a **data
+  reading, not a closure**, and is labelled as such;
+- each cell is evaluated at column j+1, at mid-height (y1 + y2)/2;
+- U_x, U_y, V_x and V_y are as in the tool's ctx;
+- s = U_x, t = (U_y + V_x)/2, w = (U_y − V_x)/2, |S| = 2√(s² + t²), |Ω| = 2|w|;
+- the stress deviator is (N/2, R12) = ((uu − vv)/2, uv);
+- 2Δ = angle(N/2, R12) − angle(−s, −t), wrapped to (−π, π].
+
+**Reliable cell**, defined now in units of U_b and H: **|S| ≥ 0.1** and **|a| = √((N/2)² + R12²) ≥ 0.001**, with
+all quantities finite. Coverage is reported as reliable cells over tool cells, per region.
+
+**Attached reference.**
+- Lee & Moser channel Re_τ 1000 and 5200, outer layer y/δ 0.2-0.8. Here s = 0 and r = 1.
+- Measured: tan 2Δ_DNS, its sign against w, and N/(−R12).
+- **The reference sign** σ_ref = the majority sign of Δ·w in the channel.
+
+**Clusters** (discriminator points D, F and G):
+- α = 0.5 (the crest-bubble cluster);
+- α = 0.75-1.0;
+- α = 1.25-1.5.
+
+Also reported per geometry: the case name without its height field, at most about 11 geometries. Re_t in the
+recirculation cells **cannot be checked**, since the Xiao ε is undefined. This is stated.
+
+**Kills.** A kill counts only if it holds **pooled AND in at least 2 of the 3 clusters**. A cluster with fewer than
+10 qualifying cells does not count; if fewer than 2 clusters qualify, the item is NOT EVALUATED.
+- **K1 (class, sign):** among recirc reliable cells, the fraction with sign(Δ·w) = σ_ref is **< 0.5**.
+- **K2 (class, pure strain):** among reliable cells (both regions) with r < 0.2, the median |Δ| is **≥ 15°**.
+- **K-F2:**
+  - Among recirc reliable cells with r < r_max, the median of tan 2Δ_DNS/G_WJ(r) lies outside **[1/1.5, 1.5]**. A
+    negative ratio counts as outside.
+  - **Or** more than 50% of recirc reliable cells have r ≥ r_max, so F2 is undefined over the recirculation (R10).
+- **QCR:** reported under the same rule as K-F2, as the published baseline. It is not a kill target of this line.
+- **Reported:** the shear region under every rule; the N/(−R12) and tan 2Δ distributions; per-geometry medians.
+- **Not in this freeze:** F1 (it needs c_N from the channel and is held).
+
+**Script:** `sketches/a31_class_angle.py`, committed before its single run, after the coordinator's
+acknowledgement.

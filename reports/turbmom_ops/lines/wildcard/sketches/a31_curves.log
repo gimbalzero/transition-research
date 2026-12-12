@@ -1,0 +1,15 @@
+python 3.13.18, numpy 2.5.3, scipy 1.18.1
+r = |Omega|/|S|   F2 (WJ, P=eps): |S*|   tan2Delta   check(tensor, P/eps)      QCR c_cr1=0.3: tan2Delta
+    0.0              2.598     0.0000      0.0000, 1.000            0.0000
+    0.1              2.603     0.0643      0.0643, 1.000            0.0844
+    0.2              2.620     0.1294      0.1294, 1.000            0.1664
+    0.5              2.743     0.3386      0.3386, 1.000            0.3795
+    0.8              3.027     0.5979      0.5979, 1.000            0.5301
+    1.0              3.387     0.8362      0.8362, 1.000            0.6000
+    1.2              4.070     1.2060      1.2060, 1.000            0.6519
+    1.5              9.546     3.5355      3.5355, 1.000            0.7060
+    2.0                nan        nan         nan, nan            0.7589
+    3.0                nan        nan         nan, nan            0.8050
+    5.0                nan        nan         nan, nan            0.8321
+F2 has a P = eps state only for r < r_max = 1.5588; beyond it F2 is undefined (rotation-dominated cells are not scored by F2, and are counted)
+simple shear (r = 1): F2 N/(-R12) = 2 tan2Delta = 1.672; QCR N/(-R12) = 1.200

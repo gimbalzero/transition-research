@@ -1,0 +1,65 @@
+python 3.13.18, numpy 2.5.3, scipy 1.18.1
+label (i): blindness is limited; the log-layer value is textbook (about 0.16), so only points with P/eps away from 1 carry information; reported per class: fraction of scored points with |P/eps - 1| > 0.3 and the l_m/L median on those points alone.
+label (ii): d3's statement that Sillero carries no eps was wrong (wall_budget_dns/zpg_sillero has component budgets); d3's verdict stands on its data.
+/home/user/transition-research/reports/turbmom_ops/lines/wildcard/sketches/a30_lm_over_L.py:56: RuntimeWarning: All-NaN slice encountered
+  dec = [np.nanmedian(lm[(z >= a) & (z < a + 0.5)]) if np.any((z >= a) & (z < a + 0.5)) else np.nan for a in np.arange(-2.5, 2.5, 0.5)]
+Station values (region: wall y+ >= 30, 0.1 <= y/delta <= 0.9; mixing layer |y - y_pk| <= delta_omega):
+   channel       Lee–Moser 1000                   l_m/L 0.140  P/eps 0.97  -uv/k 0.263  (tau/k)^1.5/(P/eps) 0.138  | centre/edge l_m/L 0.406 P/eps 0.04
+   channel       Lee–Moser 5200                   l_m/L 0.132  P/eps 0.95  -uv/k 0.240  (tau/k)^1.5/(P/eps) 0.123  | centre/edge l_m/L 0.395 P/eps 0.03
+   channel       Hoyas-Jimenez 550                l_m/L 0.158  P/eps 0.93  -uv/k 0.280  (tau/k)^1.5/(P/eps) 0.160  | centre/edge l_m/L 0.423 P/eps 0.05
+   channel       Hoyas-Jimenez 950                l_m/L 0.145  P/eps 0.97  -uv/k 0.270  (tau/k)^1.5/(P/eps) 0.144  | centre/edge l_m/L 0.412 P/eps 0.04
+   channel       Hoyas-Jimenez 2000               l_m/L 0.135  P/eps 0.96  -uv/k 0.249  (tau/k)^1.5/(P/eps) 0.129  | centre/edge l_m/L 0.389 P/eps 0.04
+   channel       CLASS median l_m/L 0.140  spread 1.08  P/eps 0.96  -uv/k 0.263
+   channel       off-equilibrium (|P/eps - 1| > 0.3): mean fraction of scored points 0.21; l_m/L median on those points 0.194 (n 234)
+   channel       by y/delta deciles 0-0.1 .. 0.9-1.0: 0.099 0.134 0.134 0.137 0.140 0.146 0.156 0.181 0.233 0.406
+   pipe          El Khoury 180                    l_m/L 0.201  P/eps 0.77  -uv/k 0.267  (tau/k)^1.5/(P/eps) 0.180  | centre/edge l_m/L 0.601 P/eps 0.03
+   pipe          El Khoury 360                    l_m/L 0.178  P/eps 0.86  -uv/k 0.280  (tau/k)^1.5/(P/eps) 0.172  | centre/edge l_m/L 0.467 P/eps 0.04
+   pipe          El Khoury 550                    l_m/L 0.164  P/eps 0.90  -uv/k 0.279  (tau/k)^1.5/(P/eps) 0.165  | centre/edge l_m/L 0.447 P/eps 0.03
+   pipe          El Khoury 1000                   l_m/L 0.143  P/eps 0.94  -uv/k 0.264  (tau/k)^1.5/(P/eps) 0.144  | centre/edge l_m/L 0.481 P/eps 0.03
+   pipe          CLASS median l_m/L 0.171  spread 1.16  P/eps 0.88  -uv/k 0.273
+   pipe          off-equilibrium (|P/eps - 1| > 0.3): mean fraction of scored points 0.18; l_m/L median on those points 0.219 (n 173)
+   pipe          by y/delta deciles 0-0.1 .. 0.9-1.0: 0.048 0.150 0.163 0.170 0.171 0.174 0.185 0.215 0.279 0.474
+   Couette       Lee-Moser Couette 500 020PI      l_m/L 0.084  P/eps 0.98  -uv/k 0.199  (tau/k)^1.5/(P/eps) 0.091  | centre/edge l_m/L 0.177 P/eps 0.61
+   Couette       Lee-Moser Couette 500 100PI      l_m/L 0.086  P/eps 0.98  -uv/k 0.201  (tau/k)^1.5/(P/eps) 0.092  | centre/edge l_m/L 0.171 P/eps 0.64
+   Couette       CLASS median l_m/L 0.085  spread 1.02  P/eps 0.98  -uv/k 0.200
+   Couette       off-equilibrium (|P/eps - 1| > 0.3): mean fraction of scored points 0.07; l_m/L median on those points 0.160 (n 12)
+   Couette       by y/delta deciles 0-0.1 .. 0.9-1.0: 0.050 0.084 0.080 0.079 0.083 0.093 0.111 0.134 0.158 0.174
+   ZPG BL        Schlatter–Örlü 0670              l_m/L 0.167  P/eps 1.00  -uv/k 0.307  (tau/k)^1.5/(P/eps) 0.170  | centre/edge l_m/L 4.612 P/eps 0.00
+   ZPG BL        Schlatter–Örlü 1000              l_m/L 0.160  P/eps 1.03  -uv/k 0.306  (tau/k)^1.5/(P/eps) 0.164  | centre/edge l_m/L 4.873 P/eps 0.00
+   ZPG BL        Schlatter–Örlü 1410              l_m/L 0.154  P/eps 1.05  -uv/k 0.299  (tau/k)^1.5/(P/eps) 0.156  | centre/edge l_m/L 139.373 P/eps 0.00
+   ZPG BL        Schlatter–Örlü 2000              l_m/L 0.148  P/eps 1.07  -uv/k 0.294  (tau/k)^1.5/(P/eps) 0.149  | centre/edge l_m/L 96.656 P/eps 0.00
+   ZPG BL        Schlatter–Örlü 2540              l_m/L 0.143  P/eps 1.08  -uv/k 0.288  (tau/k)^1.5/(P/eps) 0.144  | centre/edge l_m/L 25.626 P/eps 0.00
+   ZPG BL        Schlatter–Örlü 3030              l_m/L 0.140  P/eps 1.08  -uv/k 0.283  (tau/k)^1.5/(P/eps) 0.140  | centre/edge l_m/L 9.347 P/eps 0.00
+   ZPG BL        Schlatter–Örlü 3270              l_m/L 0.137  P/eps 1.08  -uv/k 0.281  (tau/k)^1.5/(P/eps) 0.137  | centre/edge l_m/L 6.156 P/eps 0.00
+   ZPG BL        Schlatter–Örlü 3630              l_m/L 0.137  P/eps 1.08  -uv/k 0.281  (tau/k)^1.5/(P/eps) 0.138  | centre/edge l_m/L 3.916 P/eps 0.00
+   ZPG BL        Schlatter–Örlü 3970              l_m/L 0.137  P/eps 1.08  -uv/k 0.280  (tau/k)^1.5/(P/eps) 0.138  | centre/edge l_m/L 2.113 P/eps 0.00
+   ZPG BL        Schlatter–Örlü 4060              l_m/L 0.136  P/eps 1.08  -uv/k 0.279  (tau/k)^1.5/(P/eps) 0.136  | centre/edge l_m/L 1.870 P/eps 0.00
+   ZPG BL        Sillero et al. 4000              l_m/L 0.138  P/eps 1.04  -uv/k 0.276  (tau/k)^1.5/(P/eps) 0.140  | centre/edge l_m/L 0.336 P/eps 0.02
+   ZPG BL        Sillero et al. 6500              l_m/L 0.134  P/eps 1.03  -uv/k 0.273  (tau/k)^1.5/(P/eps) 0.138  | centre/edge l_m/L 0.707 P/eps 0.04
+   ZPG BL        CLASS median l_m/L 0.139  spread 1.09  P/eps 1.07  -uv/k 0.282
+   ZPG BL        off-equilibrium (|P/eps - 1| > 0.3): mean fraction of scored points 0.00; l_m/L median on those points 0.231 (n 3)
+   ZPG BL        by y/delta deciles 0-0.1 .. 0.9-1.0: 0.094 0.142 0.141 0.137 0.137 0.137 0.138 0.144 0.163 0.231
+   mixing layer  RM94 case1 uvw.7                 l_m/L 0.140  P/eps 1.40  -uv/k 0.318  (tau/k)^1.5/(P/eps) 0.128  | centre/edge l_m/L 4.596 P/eps 0.00
+   mixing layer  RM94 case1 uvw.8                 l_m/L 0.140  P/eps 1.28  -uv/k 0.308  (tau/k)^1.5/(P/eps) 0.134  | centre/edge l_m/L 2.656 P/eps 0.00
+   mixing layer  RM94 case1 uvw.9                 l_m/L 0.144  P/eps 1.21  -uv/k 0.315  (tau/k)^1.5/(P/eps) 0.146  | centre/edge l_m/L 1.835 P/eps 0.00
+   mixing layer  RM94 case1 uvw.10                l_m/L 0.141  P/eps 1.25  -uv/k 0.309  (tau/k)^1.5/(P/eps) 0.137  | centre/edge l_m/L 0.610 P/eps 0.00
+   mixing layer  RM94 case1 uvw.11                l_m/L 0.149  P/eps 1.36  -uv/k 0.331  (tau/k)^1.5/(P/eps) 0.140  | centre/edge l_m/L 1.466 P/eps 0.00
+   mixing layer  RM94 case1 uvw.12                l_m/L 0.157  P/eps 1.47  -uv/k 0.358  (tau/k)^1.5/(P/eps) 0.145  | centre/edge l_m/L 0.583 P/eps 0.00
+   mixing layer  RM94 case1 uvw.13                l_m/L 0.153  P/eps 1.51  -uv/k 0.352  (tau/k)^1.5/(P/eps) 0.139  | centre/edge l_m/L 0.327 P/eps 0.00
+   mixing layer  RM94 case2 uvw.5                 l_m/L 0.128  P/eps 1.24  -uv/k 0.267  (tau/k)^1.5/(P/eps) 0.112  | centre/edge l_m/L 0.368 P/eps 0.01
+   mixing layer  RM94 case2 uvw.6                 l_m/L 0.143  P/eps 1.10  -uv/k 0.262  (tau/k)^1.5/(P/eps) 0.122  | centre/edge l_m/L 0.491 P/eps 0.00
+   mixing layer  RM94 case2 uvw.7                 l_m/L 0.165  P/eps 1.04  -uv/k 0.296  (tau/k)^1.5/(P/eps) 0.155  | centre/edge l_m/L 0.309 P/eps 0.01
+   mixing layer  RM94 case2 uvw.8                 l_m/L 0.159  P/eps 1.18  -uv/k 0.327  (tau/k)^1.5/(P/eps) 0.158  | centre/edge l_m/L 0.253 P/eps 0.02
+   mixing layer  RM94 case2 uvw.9                 l_m/L 0.141  P/eps 1.39  -uv/k 0.341  (tau/k)^1.5/(P/eps) 0.143  | centre/edge l_m/L 0.295 P/eps 0.02
+   mixing layer  RM94 case3 uvw.7                 l_m/L 0.065  P/eps 1.64  -uv/k 0.295  (tau/k)^1.5/(P/eps) 0.098  | centre/edge l_m/L 0.903 P/eps 0.01
+   mixing layer  RM94 case3 uvw.8                 l_m/L 0.078  P/eps 2.24  -uv/k 0.313  (tau/k)^1.5/(P/eps) 0.078  | centre/edge l_m/L 0.214 P/eps 0.01
+   mixing layer  RM94 case3 uvw.9                 l_m/L 0.076  P/eps 1.72  -uv/k 0.254  (tau/k)^1.5/(P/eps) 0.074  | centre/edge l_m/L 0.229 P/eps 0.04
+   mixing layer  RM94 case3 uvw.10                l_m/L 0.066  P/eps 0.98  -uv/k 0.143  (tau/k)^1.5/(P/eps) 0.055  | centre/edge l_m/L 0.280 P/eps 0.01
+   mixing layer  RM94 case3 uvw.11                l_m/L 0.051  P/eps 0.77  -uv/k 0.111  (tau/k)^1.5/(P/eps) 0.048  | centre/edge l_m/L 0.366 P/eps 0.01
+   mixing layer  RM94 case3 uvw.12                l_m/L 0.068  P/eps 1.00  -uv/k 0.140  (tau/k)^1.5/(P/eps) 0.052  | centre/edge l_m/L 0.460 P/eps 0.00
+   mixing layer  RM94 case3 uvw.13                l_m/L 0.073  P/eps 1.17  -uv/k 0.208  (tau/k)^1.5/(P/eps) 0.081  | centre/edge l_m/L 0.342 P/eps 0.01
+   mixing layer  CLASS median l_m/L 0.140  spread 1.96  P/eps 1.25  -uv/k 0.308
+   mixing layer  off-equilibrium (|P/eps - 1| > 0.3): mean fraction of scored points 0.74; l_m/L median on those points 0.132 (n 2501)
+   mixing layer  by (y - y_pk)/delta_omega bins -2.5 .. 2.5 step 0.5: 29.789 3.311 0.244 0.203 0.121 0.107 0.223 0.350 1.922 16.370
+
+FROZEN-RULE REPORT: class medians channel 0.140 (spread 1.08), pipe 0.171 (spread 1.16), Couette 0.085 (spread 1.02), ZPG BL 0.139 (spread 1.09), mixing layer 0.140 (spread 1.96) -> REFUTED (outside 0.10-0.18: ['Couette'], spread > 1.5: ['mixing layer'])

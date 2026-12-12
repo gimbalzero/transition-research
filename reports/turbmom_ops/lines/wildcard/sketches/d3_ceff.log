@@ -1,0 +1,9 @@
+python 3.13.18, numpy 2.5.3, scipy 1.18.1
+labels: the attached class is APG-only (Kitsios beta 1 and 39; Sillero and Bobke carry no eps). Regions differ: attached uses the a17 wall_set region (y+ >= 30, 0.1 <= y/delta99 <= 0.9); Coleman, step and Xiao use raw points within +-delta_omega of the stress peak.
+attached (Kitsios)   stations    6  C_eff median 0.0659 (spread 1.27)  P/eps 1.05  C*P/eps 0.0673  l_m/L 0.129
+Coleman              stations   57  C_eff median 0.0544 (spread 1.25)  P/eps 0.58  C*P/eps 0.0334  l_m/L 0.132
+step                 stations    2  C_eff median 0.0859 (spread 1.00)  P/eps 1.47  C*P/eps 0.1289  l_m/L 0.146
+Xiao                 stations  551  C_eff median 0.0774 (spread 1.34)  P/eps 0.96  C*P/eps 0.0806  l_m/L 0.150
+C_eff class medians max/min 1.58 (<= 1.3 required); within-class spreads all <= 2: True
+reported: C_eff*(P/eps) class medians max/min 3.86 -> more constant group: C_eff
+VERDICT (frozen): assumption FAILS
