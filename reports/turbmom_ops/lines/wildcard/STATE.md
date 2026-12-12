@@ -2118,3 +2118,51 @@ coordinator's description.
 
 **Next discriminating case** (not run): a sharp edge after strong acceleration. H1 predicts the excess; the
 separation-type alternative is already refuted. A held-back sixth flow would test H1 directly.
+
+### Paper: what strong upstream acceleration leaves in the separating layer, and whether a field could carry it
+
+The five flows' (F) statistics at window 0.1 (a17/a18/a20) are, fixed now for ordering: bubble 0.68 < step DNS
+1.09 < hump WRLES 1.44 < curved step 1.50 < hill 1.70 (the mean of Re 5600 at 1.63 and Re 10595 at 1.77). Hump and
+curved step are close (0.06 apart).
+
+**Confounds, kept in view.** The three excess flows share strong acceleration, convex wall curvature at separation
+and a smooth wall. The bubble's 0.68 shows the attached-layer surface is not the zero point.
+
+| Candidate left by acceleration | Mechanism by which it would raise l_m above the local surface | Carried by a reference transported closure? |
+|---|---|---|
+| a₁ = \|uv\|/k (stress per energy) | Strong FPG starves production, and stress relaxes faster than k. At sudden separation the shear jumps while the large eddies inherited from upstream are "fresh" and efficient. The prediction is high a₁ just after separation, with a stress raise per unit k | **It is the same quantity I21 killed.** Without ε, the k-ω time ratio S/ω = S·ν_t/k = \|uv\|/k = a₁. An inherited S·T is exactly I21's T₀·S₀, which SA, k-ε and k-ω cannot carry to the needed level (the hump needs 1.7-5x the step's). **Not new** |
+| Anisotropy vv/uu at the stress peak | Acceleration damps vv relative to uu (the wall-normal component is suppressed). After separation the shear layer has to rebuild vv, and pressure redistribution of an anisotropic inheritance is out of equilibrium. Which way this moves l_m is not settled on paper | Not by SA, k-ε or k-ω (isotropic ν_t). Carried by RSMs (I17/EB-RSM, whose hump bubble is too long, step 0). Partly new |
+| Thinness of the stress-carrying layer, b_uv/δ_ω, at the first separated station | After a thin, accelerated boundary layer separates, the stress sits in a narrow sub-layer of a wider velocity layer. That is D53's location of the gap | Not carried by any reference model. **Circularity risk:** b_uv/δ_ω enters the measured excess itself (F2/D53), so it is only usable *upstream* of the stations being scored |
+| Shape factor H and Re_θ at separation | A thin, full (low-H) layer separating suddenly, against a thick, already-decelerated (high-H) layer | Integral quantities. Not a field property; they need a layer definition (R11 problem) |
+| Upstream K_max (the acceleration itself) | It is the cause, not the carried state | Not a field state. A transported closure would need a field that remembers K, i.e. one of the rows above |
+
+Conclusion on paper: of the field-carryable candidates, a₁ is I21's dead quantity in another form; anisotropy is
+partly new (RSM ground) and its direction is unsettled; stress-layer thinness is new but circular unless taken
+upstream.
+
+### Audition 21 (declared before any computation): which upstream-state group orders the five ratios?
+
+- **Target ordering (fixed above):** bubble < step DNS < hump < curved step < hill.
+- **Station rule (one station per flow):** the first posted profile or committed column strictly downstream of
+  mean separation:
+  - hill Re 10595: station x/H 0.5;
+  - hump WRLES: column x/c 0.66;
+  - curved step: column x/H 0.9;
+  - step DNS: x/h 4 (the first station posted, far from separation; a declared weakness);
+  - bubble: column x/Y −1.40.
+- **Three candidate groups**, each evaluated at the stress peak (argmax −uv) of that column:
+  - **G1** = vv/uu, the anisotropy;
+  - **G2** = a₁ = \|uv\|/k (reported, but **expected dead by I21's result**; it is kept as a control);
+  - **G3** = upstream K_max = max of (ν/U_e²)dU_e/dx over the whole posted upstream region before separation,
+    with U_e = √(1 − C_p) from each flow's posted wall C_p:
+    - hill Re 10595: over x/H 4.6-9 and 0-0.195 (the windward side and crest, periodic);
+    - hump: Uzun C_p over x/c ≤ 0.659;
+    - curved step: x/H ≤ 0.812;
+    - bubble: Ũ_e over x ≤ −1.439;
+    - step DNS: no upstream C_p is posted, so K = 0 by the source's ZPG inflow (declared).
+- **Score.** A group "orders" the flows if its values are strictly monotone (increasing or decreasing) along the
+  target ordering. **Chance level:** a random variable orders five points monotonically with probability
+  2/120 ≈ 1.7%, so three candidates give about 5%. A hit **generates a hypothesis; it confirms nothing.**
+- Also reported: Spearman ρ for each group.
+
+Script: `sketches/a21_upstream_order.py`, committed before its run.
