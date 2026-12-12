@@ -676,3 +676,16 @@ for a closure if, for every m in the sweep, the frozen-field hump stress is belo
 and 0.90 while the step is within ±20% at x/H 3, 4 and 6 (bottom treatment A; B reported). If instead some m
 reproduces both flows within ±20%, the baselines' failure lies in the mean-flow coupling, not the stress model, and
 this is reported as such.
+
+### I21b amendment 1 (2026-12-12, declared before the rerun; disclosed after seeing grid-A/B and convergence outputs)
+
+What was seen: grid A results for every case, part of grid B, and a convergence study at m = 1 on the hump.
+- k-ω converges: η 160/320/640 gives 0.264/0.285/0.294 at x/c 0.80; ξ ×2 and ×4 give 0.260 and 0.262.
+- SA is non-monotone in η: 0.985/1.303/1.178. Its values are stationary in iteration count (1.303 at both 300 and
+  1200 iterations at η 320), so its failing stop test is a local oscillation.
+Cause: the declared inflow ν_t,in = −u′v′/(∂U/∂y) is ill-conditioned at the boundary-layer edge, where ∂U/∂y → 0.
+Its maximum is 5.6·10⁻³, 5.4·10⁻² and 1.7·10⁻² on the three η grids. SA carries that edge value into the layer.
+**Amendment.** ν_t,in = −u′v′/(∂U/∂y) only where −u′v′ ≥ 0.05 of its inflow peak and ∂U/∂y > 0. Elsewhere
+ν̃_in = 3ν (SA's standard free-stream value) and ω_in = k_in/ν_t,in with ν_t,in = ν. The sweep m and everything else
+are unchanged. The SA iteration cap is 400; its values are stationary by 300. Results before this amendment are
+superseded and kept in the history for the record (commits up to 34a7b90). The kill rule is unchanged.

@@ -49,6 +49,11 @@ def step_field(grid):
     F = frozen.Field(x, eta, U, V, np.zeros_like(x), 1 / 36000.0, dist)
     return F, uv, kk, st
 
+def inflow_nut(uv0, dU0, nu):
+    """Amendment 1: -uv/dU/dy where -uv >= 0.05 of its peak and dU/dy > 0; elsewhere nu (SA inflow then 3 nu)."""
+    good = (-uv0 >= 0.05 * np.max(-uv0)) & (dU0 > 0)
+    return np.where(good, nut_meas(uv0, dU0, nu), nu)
+
 def peak_ratios(F, res, uv_meas, targets, near):
     out = []
     for xt in targets:
@@ -66,7 +71,8 @@ def peak_ratios(F, res, uv_meas, targets, near):
 
 def run_case(name, F, uv, kk, targets, near, bcs):
     nu = F.nu
-    i0 = 0; nti = nut_meas(uv[i0], F.Uy[i0] + F.Vx[i0], nu); k_in = np.maximum(kk[i0], 1e-10)
+    i0 = 0; k_in = np.maximum(kk[i0], 1e-10)
+    nti = inflow_nut(uv[i0], F.Uy[i0] + F.Vx[i0], nu)                    # amendment 1
     res = {}
     for model in ("komega", "SA"):
         for bc in bcs:
@@ -83,7 +89,7 @@ def run_case(name, F, uv, kk, targets, near, bcs):
                     else:
                         r = frozen.solve_komega(F, k_in, w_in, "neumann")
                 else:
-                    n_in = nti / m
+                    n_in = np.where(nti > nu, nti / m, 3 * nu)
                     if bc == "wall":
                         r = frozen.solve_sa(F, n_in, "dirichlet", nbot=np.zeros(len(F.x)))
                     elif bc == "B":

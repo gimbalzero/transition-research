@@ -97,7 +97,7 @@ def solve_komega(F, k_in, w_in, bc_bot, kbot=None, wbot=None, iters=800, cfl=100
     return dict(k=k, w=w, nut=k / wt, iters=it + 1, change=ch)
 
 
-def solve_sa(F, n_in, bc_bot, nbot=None, iters=800, cfl=1000.0, tol=1e-6, verbose=False):
+def solve_sa(F, n_in, bc_bot, nbot=None, iters=400, cfl=1000.0, tol=1e-6, verbose=False):
     nx, ny = F.shape
     n = np.maximum(np.tile(n_in, (nx, 1)), 0.0); dt = F.dtau(cfl)
     for it in range(iters):

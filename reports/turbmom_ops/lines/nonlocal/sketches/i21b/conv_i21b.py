@@ -21,12 +21,12 @@ def hump_field(nxf, ny, eta_top=0.25, eta1=5e-6):
 model = sys.argv[1]
 for nxf, ny in ((1, 160), (1, 320), (1, 640), (2, 160), (4, 160)):
     t = time.time(); F, uv, kk = hump_field(nxf, ny)
-    nti = R.nut_meas(uv[0], F.Uy[0] + F.Vx[0], F.nu); k_in = np.maximum(kk[0], 1e-10)
+    nti = R.inflow_nut(uv[0], F.Uy[0] + F.Vx[0], F.nu); k_in = np.maximum(kk[0], 1e-10)
     if model == "komega":
         wb = 60 * F.nu / (frozen.B0 * F.eta[1] ** 2) * np.ones(len(F.x))
         r = frozen.solve_komega(F, k_in, np.maximum(k_in / nti, 1e-3), "dirichlet", kbot=np.zeros(len(F.x)), wbot=wb)
     else:
-        r = frozen.solve_sa(F, nti, "dirichlet", nbot=np.zeros(len(F.x)))
+        r = frozen.solve_sa(F, np.where(nti > F.nu, nti, 3 * F.nu), "dirichlet", nbot=np.zeros(len(F.x)), iters=400)
     pr = R.peak_ratios(F, r, uv, (0.80, 0.90, 1.00), 0.002)
     print("%-6s xi x%d (nx %d) ny %d: its %d ch %.0e  ratios %s  (%.0fs)" % (model, nxf, len(F.x), ny, r["iters"], r["change"],
           " ".join("%.3f" % d["r"] for d in pr), time.time() - t), flush=True)
