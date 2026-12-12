@@ -115,3 +115,69 @@ Files:
 - /tmp/claude-0/s/755704392552/scratchpad/wt_d52/data/couette_dns_lee_moser2018/
 - /tmp/claude-0/s/755704392552/scratchpad/wt_d52/validation/turbmom_scorecard_unified.log
 - /tmp/claude-0/s/755704392552/scratchpad/wt_d52/reports/turbmom_ops/discriminator/assumptions.md (line 10)
+
+## Report 3 (DERIVATION, revision 2, commit f6ca5c0, 2026-12-12)
+
+JUDGE REPORT  mode=DERIVATION  item=D52 (revision 2)  commit=f6ca5c0
+VERDICT: SOUND WITH LIMITS
+The §4.3 lemma is correct, and it excludes the measured core P/ε shape for the closure as a whole (A1-A4), for every σ_k, a and δ_w. But the data do not single out gradient diffusion as the assumption that broke. Read directly, the measured k already has the shape the lemma allows. The link A3 is what the data contradict.
+
+FINDINGS (most serious first)
+1. The departure in §5.2 is not a measured departure of k, and the broken assumption is misattributed (derivations.md §5.2 last three sentences, §6 hypothesis, §10).
+   - δ = (P/ε)^(−1/2) − 1 uses E3, so it assumes the link A3 holds on the DNS.
+   - Read directly from the committed fluctuation files, u = ak/τ_w is already in the allowed shape: it falls monotonically toward the centre, so u ≥ u_c, which is the lemma's shape for any a.
+     - LM 100π (vel_fluc col 9): k⁺ goes 5.14 → 4.35 from y/h 0.2 to 0.994.
+     - HO mean file (k⁺ = ½Σu′²): 5.48 → 4.42.
+   - The closure's τ/k = a/u is then largest at the centre, as measured: τ/k goes 0.190 → 0.229 (LM) and 0.182 → 0.228 (HO).
+   - What fails is the link, by about 50%. τ/k / √(P/ε) goes 0.191 → 0.288 (LM 100π) and 0.172 → 0.262 (HO, mean-file P).
+   - A1 also drifts. εκy⁺ goes 0.97 → 1.10 (LM) and 0.94 → 1.26 (HO) between y/h 0.2 and the centre.
+   - This is the MDM pattern that §1 itself cites. "A gradient-diffusion closure of this class cannot generate a departure there" is true only of the conjunction. The §6/§10 pointer toward non-gradient transport is not supported by these data.
+   - Script: /tmp/claude-0/s/755704392552/scratchpad/j3.py and j4.py, run with -I on the committed files.
+2. §6 is missing a condition. "Hence P/ε largest at the centre" needs P/ε to be a decreasing function of u, which conditions 1-4 do not give. Also, two-equation k-ε with transported ε is not named among the exclusions, although §1 identifies the closure with the C_μ k²/ε form.
+3. The headline overstates its data base.
+   - "Every committed Couette DNS": only the LM 500 and HO 2000 budgets carry ε. The Pirozzoli files (coue*.dat) and Cou1000 do not.
+   - "P/ε about 1 at y/h 0.2-0.5" is false for the HO budget-P reading at 0.5 (0.845).
+   - The two HO readings share one ε, from a possibly different sample (audit H1). The mean-file reading combines two samples. That makes them two readings of one dataset, not independent sources.
+4. Residual wording: log line 23 and script line 122 still say "the bound is on a sigma_k".
+
+VERIFIED
+- verify_logs returned OK at f6ca5c0.
+- §4.3 holds, re-derived by hand:
+  - p dp/du = μ(u² − 1) gives p²/2 − μF = const.
+  - With p = 0 at u_c > 1, F(1) = −2/3 < F(u_c) forbids crossing u = 1, and F′ > 0 then gives u ≥ u_c.
+  - u is strictly monotone: dp/ds > 0 for u > 1, so p cannot vanish twice.
+  - P/ε = u⁻² follows from E3 with τ = τ_w.
+  - The restoring sign H′(1) > 0 is required, and it is stated.
+  - The symmetry assumption is harmless. Without it the trajectory crosses the centre with p ≠ 0, u is monotone from wall to wall, and the data shape is still excluded.
+- Data reading: every number in the §5.1/§5.2 tables matches the log and my recomputation.
+  - Centre rows: uu 388, vv 402, ww 401; mean file 401; headers 71/85/84.
+  - Ratios: 0.456 and 0.757 (HO); 0.631 and 0.600 (LM).
+  - The y/h 0.2-0.3 rows are at y⁺ ≥ 100, where D ≈ 0.98 and A2 applies.
+  - The contrast is far outside the LM sampling spread: the stdev files give about 1% on P and ε.
+  - Mixing Re_τ 500 and 509 in y⁺ placement is negligible.
+- Report-2 fixes:
+  - Fix 1 met: values labelled non-bounds, shooting check reproduces δ_w = 1.0000.
+  - Fix 2 met: conflict declared, both readings carried.
+  - Fix 3 met: no Re trend claimed.
+  - Fix 4 met except finding 2 above.
+  - Fix 5 met: Result 56 is path 'sigma', closure 'region' (log line 2), with −12.3 to −7.6%; ww line 84; a scaling 0.84; δ_w stated as an assumption.
+
+REQUIRED FIXES (text only, before the ledger entry)
+1. Rename the §5.2 δ as the P/ε-implied departure. State that the measured k obeys the lemma's shape and the link A3 drifts by about 50% (A1 by 10-26%). Name the conjunction A1-A4 as what is refuted, and do not name A4 alone. Remove or requalify "cannot generate a departure there" and the §10 question.
+2. Add to §6 that P/ε must be decreasing in u, and add transported-ε closures to the exclusions.
+3. Narrow "every committed Couette DNS" to the committed budgets (LM 500 in two boxes, HO 2000), and fix "about 1 at 0.5".
+4. Remove "bound" from the script output.
+
+WHAT IT MAY CLAIM: within A1-A4 with L_a = κy to the centre, the core equation is autonomous with a saddle at P = ε. Any centre with P < ε forces the closure's P/ε to be largest at the centre, for every σ_k > 0, a > 0 and wall state. The committed LM 500 and HO 2000 budgets show the opposite, in each box and on both HO production readings, so the closure as a whole is refuted on those data.
+
+WHAT IT MAY NOT CLAIM: that gradient diffusion (A4) is the assumption that broke; that a k departure is generated in the outer half; any σ_k bound; any Re_τ trend; anything about closures outside §6's conditions (including transported ε) or outside wall flows.
+
+NOT CHECKED: no solver was run. I did not check the Pirozzoli or Cou1000 k profiles, or whether k-ω or the principle reproduce the measured P/ε shape. I did not open the papers.
+
+Files:
+- /tmp/claude-0/s/755704392552/scratchpad/wt_d52/reports/turbmom_derivations.md (4868-5070)
+- /tmp/claude-0/s/755704392552/scratchpad/wt_d52/validation/turbmom_d52_algebra.py
+- /tmp/claude-0/s/755704392552/scratchpad/wt_d52/data/couette_dns_lee_moser2018/
+- /tmp/claude-0/s/755704392552/scratchpad/wt_d52/data/couette_budget_hoyas2024/
+- /tmp/claude-0/s/755704392552/scratchpad/wt_d52/data/couette_dns/Cou2000.16pi.avg.txt
+- /tmp/claude-0/s/755704392552/scratchpad/wt_d52/reports/turbmom_ops/hoyas2000_budget_audit.md
