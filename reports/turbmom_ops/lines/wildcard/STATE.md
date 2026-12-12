@@ -2166,3 +2166,49 @@ upstream.
 - Also reported: Spearman ρ for each group.
 
 Script: `sketches/a21_upstream_order.py`, committed before its run.
+
+**Audition 21 result, by the declared rule: NO group orders all five (screen-grade).** The script is
+`sketches/a21_upstream_order.py` (committed at ca8eb74 before the run) with its `.log`.
+
+| Flow | Excess | G1 vv/uu | G2 a₁ | G3 K_max upstream |
+|---|---|---|---|---|
+| bubble | 0.68 | 0.342 | 0.186 | 1.7e-7 |
+| step DNS | 1.09 | 0.477 | 0.366 | 0 (declared) |
+| hump | 1.44 | 0.255 | 0.554 | 6.5e-6 |
+| curved step | 1.50 | 0.060 | 0.367 | 6.9e-6 |
+| hill | 1.70 | 0.457 | 0.376 | 1.1e-4 |
+
+- Spearman ρ: G1 −0.20, G2 +0.70, G3 +0.90.
+- **G3 fails only at the bottom pair.** The bubble (1.7e-7) and the step (0) are both below the 1e-6
+  "no-acceleration" level used in the freezes, and their order among themselves is noise or definitional. The three
+  accelerated flows are ordered by K_max (6.5e-6 < 6.9e-6 < 1.1e-4) in the same order as their excess (1.44 < 1.50
+  < 1.70).
+- This is a hypothesis-generating near-hit, not a hit.
+- G1 is not monotone. G2 (I21's quantity) correlates but does not order the flows.
+
+### FROZEN (sixth case), pushed and waiting for the coordinator's go before any further data is read
+
+**Case: Coleman, Rumsey & Spalart Cases A and B, the bubble columns.**
+- Their *fields* have never been downloaded or read.
+- I have seen only their committed surface files, used for C_f zero crossings and Re_θ: A at −0.849..0.423 and B at
+  −1.198..0.217, both at Re 40000 (half of C's), with inflow Re_θ 601 and 576.
+- Their K has not been computed.
+
+**Reading.** Exactly a20 (the a18/a17 code path), windows 0.1 primary, 0.05 and 0.2. Stations at 1/20 of each
+bubble's length between its first and last C_f zero crossings, mapped to columns extracted the same way as Case C
+(0.05 grid). ν = 1/40000.
+
+**Precondition (computed after the go, before the run).** Max K over each case's last 5 inflow δ₉₉.₅ before
+separation must be ≤ 1e-6. If it is not, that case is non-discriminating for the K hypothesis.
+
+**Predictions.**
+- **(K-hyp)** "Excess needs strong upstream acceleration": the statistic is ≤ 1.3 for A and for B. **Refuted** if
+  either is ≥ 1.5. 1.3-1.5 is undecided.
+- **(Offset)** "ZPG-fed bubbles sit below the attached surface", the second effect seen in C: A < 0.9 and B < 0.9.
+  **Refuted** if either is ≥ 1.0.
+- **(Re/top boundary, reported only)** A and B are at half C's Re. If they fall below C's 0.68, the low-Re reading of
+  the offset gains weight; if they sit at or above it, it loses. This is not scored.
+
+**What refutes both K-hyp and Offset at once:** a statistic ≥ 1.5 in either case.
+
+**Stop conditions:** no uv, fewer than 20 points across ±δ_ω, or no lawful access.
