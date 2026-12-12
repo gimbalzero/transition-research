@@ -255,3 +255,34 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
      say they are not truly self-similar. No other committed pair meets the rule; parallel-flow pairs can only
      bear on the normal stresses (A36).
 
+5. 2026-12-12, outcomes of the single runs of T4-T6 (coordinator GO 19:25 UTC; scripts at dbc2c0e, unchanged; logs in
+   `sketches/`). All **screen-grade**. Verdicts follow the frozen rules.
+   - **T4 PARTIAL** (A8). Couette Re_τ 501/503, 20π vs 100π box. U⁺ agrees to 0.25% everywhere; −u'v'⁺ to 0.6%;
+     the normal stresses and k to 2.8% or better, all within 1.7 of the authors' combined standard deviations;
+     ε to 3.4% (z ≤ 2.75). Production fails the pass rule at 25 of 113 points, all in the core (y/δ ≳ 0.8), by up to
+     8.4% with z up to 6.9, i.e. beyond sampling error but below the 10% fail line: the box length changes the core
+     mean shear (P⁺ = −u'v'⁺ dU⁺/dy⁺ with −u'v'⁺ equal to 0.6%) by up to about 8% while the mean velocity agrees to
+     0.25%. Row A8 verdict: **tested; holds to 3% for velocity, stresses and dissipation; the core shear depends on
+     the box by up to ~8% (significant)**. A15 reading: no mean-equal, stress-different pair (no normal stress
+     fails).
+   - **T5 FAIL by the frozen rule, but the test is defective; no verdict on A23 or A16.** D = 0.47 to 2.89. The
+     failure is caused by the frozen reduction, not by the data's physics: dU⁺/dy⁺ was taken from the exact balance
+     as (1 − y/h) − (−u'v'⁺), a small difference of two numbers near 1 in the outer region at high Re_τ. The log's
+     information line shows it: Lee-Moser 5200 at y/h = 0.5, dU⁺/dy⁺ = 0.00115 from the file and 0.00341 from the
+     balance (a factor of 3); for Lee-Moser 1000 they agree to 0.4%. A post-hoc diagnostic (not part of any frozen
+     test, run after T5 to explain it) gives the residual of the total-stress balance in the Lee-Moser 5200 files
+     as −2.1 × 10⁻³ τ_w, nearly uniform over 0.3 ≤ y/h ≤ 0.7, against dU⁺/dy⁺ ≈ 1 × 10⁻³ there; for Lee-Moser 1000
+     it is 10⁻⁵ to 2 × 10⁻⁴. The Hoyas-Jiménez Re_τ 2000 values at y/h = 0.7-0.8 (G = 0.12, 0.30) jump in the same
+     way. Lesson recorded: an exact identity used as a data reduction can be ill-conditioned; check the condition
+     number (here the ratio of the balance residual to the term solved for) before freezing. Rows A16 (non-local
+     inputs) and A23 stay **untested**; a corrected test (dU⁺/dy⁺ from the files or from the mean profile, with the
+     balance residual reported) needs a new freeze.
+   - **T6 wake FAIL; mixing layer PARTIAL** (A6, A34). Wake, after rescaling by the growth rate: Q(u'²) = 1.12,
+     Q(w'²) = 0.82, Q(v'²) = 2.36 (unscaled v'² ratio 4.1); thinned within 0.5%. The weakly forced wake carries
+     2.4 times the wall-normal energy that the growth rate accounts for, so its self-similar state remembers the start
+     in more than one number. Mixing layer at equal growth rate: Q = 0.98 (u'²), 1.18 (v'²), 0.87 (w'²): the
+     component split differs by up to 18% at the same growth rate. Rows A6/A34 verdict: **tested; the start is not
+     carried by the growth rate alone in the temporal wake (v'² off by 2.4×); in the mixing layer the difference is
+     within ±18%**. A15 reading, conditional on the READMEs' statement that the mean shapes collapse: the wake pair is
+     a mean-shape-equal pair whose normal stresses differ after every scaling the momentum balance supplies.
+

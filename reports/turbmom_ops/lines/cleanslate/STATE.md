@@ -29,6 +29,14 @@ Opened 2026-12-12.
 T4-T6 frozen in ledger amendment 3, with exact rows A36 (the parallel-flow mean fixes −u'v' exactly, so A15 can be
 refuted there only through the normal stresses) and A37 (in 2-D the realised mean fixes the stress only up to one
 scalar field). T4: Couette 20π vs 100π (A8). T5: ν_t/(u_τ h) vs y/h across Re_τ 550-5200 (A16 with non-local inputs,
-A23). T6: forced vs unforced wake and mixing layer normal stresses after growth-rate scaling (A6, A34). Waiting for
-the coordinator's acknowledgement before running them; after that freeze is acknowledged, open the negatives ledger
-and mark which rows the project already tested.
+A23). T6: forced vs unforced wake and mixing layer normal stresses after growth-rate scaling (A6, A34). Coordinator GO
+19:25 UTC; run once each (amendment 5, screen-grade): T4 PARTIAL (box changes the Couette core shear by ~8%, all
+else ≤ 3%); T5 defective (ill-conditioned reduction; A16/A23 untested; re-freeze needed); T6 wake FAIL (v'² 2.4× off
+after growth-rate scaling), mixing layer PARTIAL (±18%). Novelty: A18 N1, A22 N0; A36, A37 sent for checking.
+
+## Next
+
+1. Open the negatives ledger (allowed since 19:25) and mark which ledger rows the project already tested.
+2. Coordinator's request: on paper, what A37 leaves free in each 2-D family (thin layer, separated flow) and which
+   single scalar field a rule must choose there.
+3. Re-freeze T5 with a well-conditioned shear.
