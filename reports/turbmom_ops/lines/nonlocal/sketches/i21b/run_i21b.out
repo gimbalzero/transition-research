@@ -37,3 +37,15 @@ grid A done
   [hump (161, 320) SA bc wall m 0.1] its 400 ch 2e+00 109s ratios 1.472 1.282 1.336
   [hump (161, 320) SA bc wall m 0.3] its 400 ch 2e+00 108s ratios 0.775 0.803 0.915
   [hump (161, 320) SA bc wall m 1] its 400 ch 1e+00 105s ratios 0.403 0.553 0.634
+  [hump (161, 320) SA bc wall m 3] its 400 ch 8e-01 107s ratios 0.302 0.483 0.542
+  [hump (161, 320) SA bc wall m 10] its 400 ch 8e-01 106s ratios 0.281 0.463 0.514
+  [step (321, 233) komega bc A m 0.1] its 74 ch 9e-07 73s ratios 2.787 2.705 3.012
+  [step (321, 233) komega bc A m 0.3] its 98 ch 9e-07 100s ratios 1.286 1.000 0.821
+  [step (321, 233) komega bc A m 1] its 128 ch 1e-06 119s ratios 1.006 0.611 0.284
+  [step (321, 233) komega bc A m 3] its 146 ch 9e-07 136s ratios 0.979 0.557 0.098
+  [step (321, 233) komega bc A m 10] its 161 ch 9e-07 156s ratios 0.968 0.540 0.031
+  [step (321, 233) komega bc B m 0.1] its 45 ch 8e-07 45s ratios 1.767 1.667 1.767
+  [step (321, 233) komega bc B m 0.3] its 62 ch 8e-07 62s ratios 0.923 0.706 0.778
+  [step (321, 233) komega bc B m 1] its 81 ch 9e-07 86s ratios 0.729 0.367 0.405
+  [step (321, 233) komega bc B m 3] its 92 ch 1e-06 97s ratios 0.710 0.306 0.298
+  [step (321, 233) komega bc B m 10] its 101 ch 9e-07 115s ratios 0.703 0.289 0.278
