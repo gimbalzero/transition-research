@@ -623,3 +623,56 @@ and for k at the u′v′ peak.
   three closures). The remaining candidates are cross-stream transport (13-40% of production at the step peak,
   unmeasured on the hump) and a second population (backlog I22). These are screen-grade numbers; nothing goes on the
   scoreboard.
+
+### I21b declared (2026-12-12, before any code or run): frozen-mean-field transport of SA and k-ω 2006
+
+**Question.** With the measured mean velocity frozen, do the baselines' full transport equations (production,
+destruction, gradient diffusion across the layer, convection by the measured U and V) give the measured stress on the
+hump and on the step? Only the turbulence equations are solved; there is no momentum equation.
+
+**Models (published constants).**
+- k-ω 2006: U·∇k = P − β* k ω + ∇·((ν + σ* k/ω)∇k); U·∇ω = α (ω/ω̃) S² − β₀ ω² + (σ_d/ω) ∇k·∇ω +
+  ∇·((ν + σ k/ω)∇ω). Here ν_t = k/ω̃, ω̃ = max(ω, C_lim √(2S_ijS_ij/β*)), P = ν_t 2S_ijS_ij, and the constants are
+  β* 0.09, β₀ 0.0708, α 13/25, σ* 0.6, σ 0.5, σ_d 1/8 when ∇k·∇ω > 0, C_lim 7/8, f_β = 1 (2-D).
+- SA (standard, with f_v1, f_v2, f_w; no trip term): U·∇ν̃ = c_b1 S̃ ν̃ − c_w1 f_w (ν̃/d)² +
+  (1/σ)[∇·((ν + ν̃)∇ν̃) + c_b2 |∇ν̃|²], with S̃ from the vorticity magnitude.
+- Modelled stress −u′v′ = ν_t (∂U/∂y + ∂V/∂x), with ν_t = ν̃ f_v1 for SA.
+
+**Geometry and grid.** Wall-following coordinates (ξ = x, η = distance above the bottom boundary, y = y_b(x) + η,
+s = dy_b/dx). The operators are written exactly for convection (U ∂_ξ + (V − sU) ∂_η) and for the strain (metric
+terms included). Diffusion is kept across the layer only, as (1 + s²) ∂_η(Γ ∂_η), and the cross-diffusion term of
+k-ω uses η-derivatives only. Streamwise diffusion and the mixed metric terms are dropped (thin-layer; declared).
+- Hump (WRLES columns, x/c 0.60-1.40 every 0.01c): η geometric from the wall (first point 5·10⁻⁶ c) to 0.25c, with
+  160 points (grid A) or 320 points with ξ halved by linear interpolation of the columns (grid B). ν = 1/936000.
+  Wall: k = 0, ω = 60ν/(β₀ η₁²), ν̃ = 0. SA wall distance d = η (vertical distance; declared approximation).
+- Step (Driver & Seegmiller α 0): x/H 0-8 from the stations 0, 1, 1.5, 2, 2.5, 3, 4, 5, 5.5, 6, 6.5, 7, 8; U and V
+  linear in x between stations and in y between the 0.1H data points. V is measured, so continuity is not used.
+  y/H 0.1-3.0 above the floor, Δx 0.05 / Δy 0.025 (grid A) and half of both (grid B). ν = 1/36000 (Re_H about
+  36,000). The near wall is not resolved by the LDV (first point 0.1H), so the bottom boundary sits at y = 0.1H with
+  two declared treatments: (A) zero gradient for k, ω and ν̃; (B) Dirichlet from the data on that row (k =
+  0.75(u′² + v′²), ν_t = −u′v′/∂U/∂y floored at ν). The spread between A and B is reported. At x = 0, y < 1 lies the
+  step face: U = V = 0 there and zero gradient. SA wall distance: min of y, and of the distance to the step face or
+  corner.
+- Numerics: steady solve by implicit pseudo-time iteration, with first-order upwind convection in both directions
+  (backflow is handled elliptically by the upwinding), central diffusion and linearised destruction. Inflow
+  Dirichlet where U > 0 at the first column, zero gradient at the top and outlet and wherever the flow leaves.
+  Converged when the maximum relative change per iteration is below 10⁻⁶.
+- Hill (Krank 2018, 10 stations): not run. The stations are about one hill height apart over a separated layer that
+  develops within one height, so a march between them would be set by the interpolation, not the data.
+
+**Inflow states.** Hump at x/c 0.60, step at x/H 0 (y ≥ 1.1). k from the data: WRLES k, or 0.75(u′² + v′²) on the
+step. ν_t,in = −u′v′/(∂U/∂y), floored at ν. The inflow time scale is swept: ω_in = m · k/ν_t,in and ν̃_in =
+ν_t,in/m, with m ∈ {0.1, 0.3, 1, 3, 10} (m = 1 is the state consistent with the measured stress).
+
+**Reported quantities.** Peak −u′v′/ΔU² and ν_t/(ΔU δ_ω), model and data, at hump x/c 0.80, 0.90, 1.00 and step
+x/H 3, 4, 6 (ΔU = U_max − U_min of the measured column; δ_ω = ΔU/max|∂U/∂y|; ν_t at the measured peak). Second
+reading on the step: the Le, Moin & Kim DNS peak −u′v′/ΔU² at x/h 4 and 6, listed beside the D&S data (different
+Re_h, 5100 against 36,000).
+
+**Convergence.** Grids A and B must agree within 2% on the reported model ratios; otherwise the number is flagged.
+
+**Kill rule (coordinator's, numbers fixed).** "Cross-stream gradient-diffusion transport within the closure" is dead
+for a closure if, for every m in the sweep, the frozen-field hump stress is below 0.8 of the WRLES data at x/c 0.80
+and 0.90 while the step is within ±20% at x/H 3, 4 and 6 (bottom treatment A; B reported). If instead some m
+reproduces both flows within ±20%, the baselines' failure lies in the mean-flow coupling, not the stress model, and
+this is reported as such.
