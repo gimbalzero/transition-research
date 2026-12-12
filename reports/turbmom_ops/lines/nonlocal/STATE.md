@@ -457,3 +457,20 @@ difference is not: on Er's numbers the temporal jet has the spatial jet's intens
 shear stress (0.029 against 0.0234), i.e. a different stress structure. With S9 already withdrawn, this reverses the
 lean of S9: the gap may sit in the structure (a₁), not the intensity. Undecided until the families are explained
 (initial conditions, domain size, averaging window). Nothing here is evidence.
+
+**Reading R1, continued (2026-12-12; arithmetic on the values above, screen-grade).** vRH (§3-4, arXiv v3, read
+in the parts used) note their "slightly higher turbulence levels ... compared to those observed by others" and put it
+down to initial conditions (non-universal self-similarity); their statistics are from t/t* 150-300 in a domain 3 times
+dSP's. The ratio of growth rate to centreplane intensity removes that spread:
+- temporal: S_T/√(k_axis)/U_c = 0.216 (vRH: 0.0715, k 0.110), 0.217 (Cimarelli: 0.0711, 0.107), 0.214 (Er: 0.058,
+  0.0735). k varies by 1.5 times across the three; the ratio by 1%.
+- spatial: 0.36-0.38 (GW76: S 0.100-0.105, k_axis 0.076; Stanley: k about 0.08).
+So within the temporal class the initial-condition spread in S is carried entirely by the intensity (S_T ∝ q_axis),
+and at equal intensity the spatial jet spreads 1.7 times faster than the temporal one. If this holds, the jet/wake
+row needs two things a closure can be tested on separately: (i) growth proportional to the carried intensity at fixed
+flow class (a closure carrying q gets this; a profile closure cannot follow initial conditions at all); (ii) a factor
+1.7 between spatial and temporal growth at equal q, which is D46's open item restated per unit intensity.
+Caveats: three temporal sources, two of them from one group; Er's S_T is derived from the paper's A and fig. 4b
+(eq. 3.6 not read); dSP has no S here. Kinematic remark, not checked: 0.216/0.37 = 0.58 is close to the usual
+convection velocity of large structures in plane jets (about 0.6 U_c), i.e. the spatial jet grows per unit time in
+the frame of its large eddies about as its temporal twin does. A lead, not a result.
