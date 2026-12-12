@@ -24,16 +24,28 @@ Opened 2026-12-12.
 - Coordinator's instruction: stay isolated until the next three tests are frozen; then read the negatives ledger and
   mark which rows the project already tested. A18 and A22 paper negatives are with the novelty check.
 
-## Next (after T7u, amendment 12)
+## 2026-12-12: T6b and the torque prior-art result
 
-T7u (semi-blind, screen-grade) results:
-- (a) recirculation FAIL: the N torque is about 0.7 times the shear term's.
-- (a) separated shear layer PARTIAL: about 0.2 for most hills, up to 0.85 for the long steep ones.
-- (b) shear layer inconclusive by resolution: E 0.22-0.29, all below the pass line; torque ratio 1.05, correlation 0.97.
-- (b) recirculation inconclusive by resolution: every variant has E ≥ 2.5, against a fail line of 0.70.
+- T6b PASS (amendment 14). The MRE unforced and weakly forced wakes show no mean-shape difference that the
+  digitisation can resolve (outer flank y/b 0.75-1.20 not compared), yet their v'² differs by 2.4× after β scaling.
+  This is a committed-data case of A15 failing for the normal stresses.
+- Prior art on "the torque T as a 2-D closure target": **N1** (`reports/turbmom_ops/prior_art_reports/cleanslate_torque_target.md`).
+  - Perot & Moin 1996 and Perot 1999 already propose ψ₃ (with ∇²ψ₃ = T) as the transported quantity.
+  - Force-vector ML closures have a known failure: small force errors give large velocity errors.
+  - Not found: T itself used as an a-priori score of arbitrary closures on a fixed mean field in separated flow; a
+    normal/shear split of T inside 2-D recirculation (that sub-part N2, provisional).
 
-1. Wait for the coordinator's digitised MRE fig. 4 profiles (T6 A15 reading).
-2. Candidate next rows: A6 (initial-field dependence; no data yet); A33 (similarity, free shear); A30 and A32
-   (isotropy, pressure-strain).
-3. Possible second product (charter): the well-defined target in 2-D is the torque T. Before proposing anything, ask the
-   coordinator for a prior-art check on "T as the closure target" beyond Perot & Moin 1996.
+## Next
+
+1. **Second product: no law proposed now.** A transport or constitutive law for T would restate the turbulent-potential
+   programme (N1) unless it differs in a named way, and the ledger names no such way yet. What is not found in the
+   literature is the scoring method (T7u). Offered to the coordinator as a shared tool: an a-priori cell-torque score
+   for any closure on a fixed DNS mean field, validated on manufactured fields. It would be shared as a fact or tool,
+   not as a claim.
+2. Continue the ledger on untested rows with committed data:
+   - A33 (free-shear self-similarity: profile collapse across stations);
+   - A30 (small-scale isotropy of ε_ij: needs component dissipation budgets; Sillero `.bal.uu/vv/ww` and Hoyas-Jiménez
+     budgets may carry them);
+   - A32 (pressure-strain as a local function).
+   Each test is frozen, validated where it involves derivatives, and sent before it is run.
+3. Charter review point: the lane is reviewed after twenty ledger rows. 37 rows are written and 10 are tested.
