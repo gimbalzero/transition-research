@@ -520,3 +520,14 @@ f for every flow (one shape for all, so the identities alone carry the class dif
 **Decision.** F survives caution (b) if all four variants (A/B × jets/jets+wakes) lie within 1.4-2.0. Then draft the
 derivation entry as the coordinator described (momentum and k equations, committed script, Stanley and Er data). If
 any variant falls below 1.3, F is not robust; record and stop.
+
+**Outcome of S13 (2026-12-12, screen-grade; `sketches/s13_between_class.out`). F survives caution (b).**
+F = 1.68 (axis k, temporal jets), 1.67 (axis, jets + MRE wakes), 1.72 (peak k, jets), 1.68 (peak, jets + wakes): all
+inside 1.4-2.0. With peak k the MRE wakes move toward the jets (0.210, 0.236 against 0.199-0.200), so part of S12's
+15% offset was the axis-versus-peak choice. Half-width convention is the same in every source (U = U_c/2). Mixing
+length per √k at ξ = 1 from the identities with one Gaussian shape: spatial 0.10-0.11, temporal jets 0.155-0.157,
+MRE wakes 0.177-0.181. Side note (S10 numbers, not computed here): k-ω 2006's own ratio is 0.107/√0.0763 = 0.387
+(jet) against 0.110/√0.2431 = 0.223 (its temporal jet), F = 1.74: k-ω gets the factor and misses the wake's
+intensity level.
+Per the coordinator's instruction, the next step is a derivation entry (momentum and k equations, committed script,
+Stanley and Er data), with a blind check declared inside it.
