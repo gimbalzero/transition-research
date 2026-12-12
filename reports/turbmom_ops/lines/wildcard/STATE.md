@@ -3301,3 +3301,77 @@ points:
 - The pointer offered in d3 to the nonlocal line ("l_m follows k^{3/2}/ε with one constant") is **withdrawn**.
 - The constitutive question reduces to the structure parameter −uv/k and to P/ε, which are already standard objects.
 - The excess series closes with no surviving constitutive candidate from this line.
+
+## Next-foundation proposals (eighth strategy review, 20:47Z): two candidates, half a page each. Not frozen; for the novelty rating.
+
+**Constraints taken as given:**
+- The rule must return both N = R11 − R22 and R12 in 2-D.
+- It is screened on the torque score (carried fact 37) before any solve.
+- Facts 31-33: normal-stress torque is about 0.7 of the shear term in reversed flow, and thin-layer rows do not test
+  it.
+- Facts 38-42: k-based lengths drift about 10% per e-fold of Re_τ, and one κ holds to 5-10%.
+- From this line (a27-a30, d3): no k^{3/2}/ε length and no profile-station scalar.
+
+Both candidates below therefore use **mean-field-only** inputs. That is also what the torque-score `ctx` supplies.
+
+### F1. A quadratic constitutive relation with a field-defined von Kármán length
+
+**Rule.** R = (2/3)k_* I − 2 l²|S| S + c_N l² (SΩ − ΩS). The scalar l comes from the mean field alone, as a
+von Kármán-type length l = κ |S|/|∇|S||, with a wall-asymptotic factor to meet R7.
+- In 2-D this gives R12 = −l²|S| (U_y + V_x) and **N = c_N · l² · (rotation-strain commutator)₁₁₋₂₂**.
+- In simple shear this reduces to N/(−R12) = c_N: a single constant for the normal-stress difference.
+- N enters T only through the commutator. The trace k_* does not enter T in 2-D, so no k equation is needed for the
+  torque.
+
+**Requirements.**
+- **R1-R3 hold:** only mean gradients and the second derivative of |S|.
+- **R4:** no label.
+- **R10:** defined everywhere except where ∇|S| = 0. There l must be regularised (for example capped by the distance
+  to the nearest |S| maximum), and that cap is the named risk.
+- **R11:** one tensor expression.
+- **Avoids:** walls as the only limiter, and k-based lengths.
+
+**Prior-art exposure (for the rating, not a self-rating):** SAS / von Kármán length (Menter-Egorov) and quadratic
+nonlinear eddy viscosity (Speziale; Craft-Launder-Suga).
+
+**Cheapest decisive test.**
+1. **Paper and data check, first:** in the channel outer layer and in the Xiao shear layer, is the DNS N/(−R12) one
+   number within a factor of 1.3? Committed DNS only. If not, a single c_N is dead before the torque score.
+2. **Then the torque score** on the 29 Xiao cases, with c_N fixed from the channel and the T- and N-grades as the
+   tool defines them.
+   - The tool's ctx has first derivatives only. ∇|S| needs U_yy along each column, and its x-part is not available.
+   - A declared screen-grade approximation (y-part only) would be stated at the freeze.
+
+### F2. A self-consistent equilibrium algebraic stress (EARSM anisotropy) with a mean-field time scale
+
+**Rule.** Take the anisotropy from the explicit algebraic stress solution (Wallin-Johansson form), as a function of
+the normalised strain and rotation Sτ and Ωτ.
+- The time scale τ is not taken from k and ε. It is fixed by the **equilibrium closure condition P = ε**, solved
+  pointwise, which makes the anisotropy a function of the rotation-to-strain ratio |Ω|/|S| alone.
+- The magnitude comes from a field length, for example the F1 length, or the trace from a wall-free constraint.
+- **Result:** N/R12 varies with |Ω|/|S|. Reversed-flow regions, where the strain and rotation balance differs from
+  simple shear, get a different N/R12 from the attached layer **without a switch**.
+
+**Requirements.**
+- **R1-R4 hold**, and R11 holds: the anisotropy is an algebraic tensor function.
+- **R6:** realisability is inherited from the EARSM form.
+- **R7:** needs the same wall factor as F1.
+- **Named risk:** P = ε is exactly the equilibrium assumption that a30 found fails off-equilibrium (channel centre,
+  mixing-layer edge). F2 predicts N/R12 correctly only where P ≈ ε.
+- Facts 31-33 put the decisive torque where it may not hold: reversed flow, where the normal-stress torque is about
+  0.7 of the shear term.
+
+**Prior-art exposure:** Wallin-Johansson 2000 and Gatski-Speziale 1993. Their self-consistent (P/ε-coupled) forms
+already exist, so the novelty would be only the mean-field-only time scale.
+
+**Cheapest decisive test.** An a-priori check of the anisotropy *shape* alone, with no magnitude.
+- On the 29 Xiao cases, compare N_DNS/R12_DNS against the F2 prediction from |Ω|/|S| of the DNS mean field, cell by
+  cell, in the `shear` and `recirc` regions of the torque tool. This uses its region definitions, but its code is not
+  edited.
+- If the predicted N/R12 is not within a factor of 1.5 in the recirc cells, F2 is dead before any magnitude is
+  chosen.
+- Only then the full torque score.
+
+**Order and cost.** F2's shape test takes about an hour and is the most discriminating, because it tests the
+normal-stress part where facts 31-33 say it matters. F1's N/R12 check takes about half an hour. Both need the novelty
+rating first.
