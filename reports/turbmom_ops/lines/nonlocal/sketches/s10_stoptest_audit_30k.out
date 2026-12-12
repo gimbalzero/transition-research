@@ -1,0 +1,1 @@
+plane_jet  n 1001 iters 30000: converged False, S 0.1068614 | last 500 its: max|dS/S| per it 2.4e-10 (tol 1e-7) pass | xe range 3.45e-05, max step between prints 8.0e-06 (tol 1e-6) FAIL | dN 3.7e-05-3.8e-05 (tol 1e-5) FAIL

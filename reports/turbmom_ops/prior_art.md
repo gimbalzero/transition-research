@@ -124,3 +124,59 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
 - Not found: a local strain/vorticity-ratio factor fitted with one function to the round jet, plane jet and wake
   together (moderate confidence, searches only).
 
+
+### Wildcard audition 4: round/plane jet ordering for closures local in (f, f′) (2026-12-12) — [full report](prior_art_reports/round_plane_class_statement.md)
+
+- Published: the anomaly itself (Pope 1978: mean-flow and Reynolds-stress closures both give round > plane, about
+  +15% against −15% measured); mixing-length calibration with a smaller constant for axisymmetric flows (Launder et
+  al. 1973, Table 1: λ 0.11 against 0.125 on y_G). Every published fix leaves the local class (centreline dU/dx
+  terms, retuned C_ε1, Pope's vortex-stretching term, strain-dependent C_μ).
+- Uniform ν_t at equal R_T gives round/plane 3.314/3.107 = 1.067 (the agent's arithmetic from Pope 2000 eq. 5.104,
+  seen as a snippet only).
+- Not found: a proof that every position-free closure local in (f, f′) orders the two rates, or a statement that the
+  ordering is a property of the similarity equations (moderate confidence; Wilcox, Rodi 1975 and Pope 2000 §5.4 not
+  opened).
+
+### Backlog I10: stress as the forced linear response of the mean (2026-12-12) — [full report](prior_art_reports/forced_linear_response_I10.md)
+
+- Published negative: white-in-time forcing of the molecular-viscosity linearized NS about the turbulent channel mean
+  cannot reproduce the DNS covariance (Zare, Jovanović & Georgiou 2017, §2.3, §4.1). Jovanović & Bamieh 2005 concerns
+  laminar base flows (secondary source only).
+- Every model that matches the stresses fits something per flow or per Re: coloured forcing (Zare 2017), Cess νT
+  constants and forcing variance (Moarref & Jovanović 2012, mean updated once), or the mean itself (Hwang & Eckhardt
+  2020 prescribe it). RNL is self-sustaining with no fitted forcing but gives κ 0.77 and C 14 (Farrell et al. 2016).
+- Not found: a forward self-consistent solution with the forcing level fixed by an energy constraint; one forcing law
+  across flows; any spreading-rate prediction for a jet, wake or mixing layer.
+
+### Backlog I13: energy-limited parcel excursion length (2026-12-12) — [full report](prior_art_reports/parcel_excursion_length_I13.md)
+- Published only for the atmosphere: Bougeault & Lacarrère 1989 (buoyancy brake); Rodier et al. 2017 (shear brake,
+  C0 = 0.5 from two neutral LES; power-average combination of l_up and l_down). In neutral flow BL89's length is
+  unbounded (Honnert et al. 2021); operational codes still cap it near the ground by the surface distance.
+- Engineering relatives: Prandtl's extended (finite-displacement) mixing length with a U″ term (Hutchinson et al.
+  2021, far wake); Egolf's difference-quotient model (Couette, channel core, jet, cylinder wake); the von Kármán
+  length (SAS); Heisel et al. 2020 uniform momentum zones (ΔU_m ≈ 1.7 u_τ over H_m ≈ 0.75 z in the log region).
+- Not found (moderate search): an implicit span ΔU = c√k with k transported; a wall-distance-free combination; any
+  test on a wall flow, Couette, separation or free shear.
+
+### Stability attempt 2: mixing length from the width of the local Kelvin-Helmholtz eigenfunction (2026-12-12) — [full report](prior_art_reports/kh_eigenfunction_length_stability2.md)
+- No closure found that takes its mixing length from a local stability eigenfunction width (moderate search).
+  Relatives: coherent-structure wave models (Liu; Liou & Morris), where the eigenfunction shapes the coherent
+  stresses and the background turbulence is closed separately; Sandham & Reynolds 1990 scale mixing-layer growth
+  trends with the linear amplification rate.
+- For a tanh profile the eigenfunction width is a fixed multiple of δ_ω, so in a free mixing layer l_m = c w_KH is
+  the same statement as l_m ∝ δ_ω; the two can differ only where the profile is not tanh (wall, bubble,
+  reattachment).
+- Known limits: reverse flow above about 15-20% of U∞ makes the profile absolutely unstable and local convective
+  theory stops applying; near reattachment the structures are inherited (Troutt et al. 1984); global amplitude is
+  poorly predicted even when local shapes match (Gaster, Kit & Wygnanski 1985).
+
+### Backlog I14: exact constraints on momentum transport from the nonlinear term (2026-12-12) — [full report](prior_art_reports/exact_nonlinear_constraints.md)
+- Upper-bound theory (Busse 1970; Doering & Constantin 1992-1995; Kerswell 1998; Plasting & Kerswell 2003, Couette
+  c_ε ≤ 0.008553): the bounds tend to a constant while measured friction keeps falling; against the committed
+  Pirozzoli Couette data the bound is 11-16 times too high (prior-art agent's arithmetic). Extra integral constraints
+  barely tighten it (Kerswell & Soward 1996).
+- Exact identities (FIK 2002, Renard & Deck 2016, Ricco & Skote 2022) decompose C_f but need the stress profile.
+  Klewicki's κ = 0.382 needs an added self-similarity hypothesis. Extremum closures: Malkus refuted; Camassa-Holm
+  closures fit α.
+- No rigorous bound found for jets, wakes or mixing layers. Untried: free-shear bounds; a bound with an added
+  momentum or stress-transport constraint within a factor of 2 of data.

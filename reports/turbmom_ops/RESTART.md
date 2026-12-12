@@ -613,3 +613,41 @@ fix) is still in progress; the wall-jet grid check and the Result 61 scorecard l
 settles them. Third strategy review: audit the numerics behind every scored row after R105. Second opinions wanted
 from Codex on D45, D46, D47.
 
+
+### Status note, 01:50 UTC 2026-12-12
+- R106 (numerics audit of every scored row except the wall jet) reserved, gated five times (NOT FROZEN ×4, then
+  FROZEN WITH LIMITS at c506348) and launched at c44ceff as session_017M8mhsXmb3aetsKwB8TXfB on branch
+  research/turbmom-r106-numerics-audit. Inventory behind it: `numerics_inventory.md`. Committed logs already show
+  Result 61's mixing layers move about 14% under n 2401, so the bar is expected to move once R105 and R106 are judged
+  and a separate rescoring change is made.
+- R105 stage 2 running (session_017M8mhsE6xPFiNcPc3NvStK).
+- Codex second opinions on D46 and D47 merged (both SOUND WITH LIMITS); fixes applied at 925c244. D45's is still owed.
+- New shared data: Stanley 2002 spatial plane-jet DNS, Er 2023 temporal plane-jet DNS.
+- Wildcard: audition 4 (round/plane class statement) being written as D48; prior art stored.
+- Stability: S5, S6 dead as declared; I10 prior art running. Nonlocal: S9 withdrawn, S12 failed as declared;
+  backlog I5 free-shear part covered.
+
+**Status note, 2026-12-12 02:45 UTC (heartbeat; no strategy review at this firing).** Bar 45.2%, held-out 1/8,
+unchanged. CI: the last completed main run (f26679a) is red on the wall-jet logs and the 2-D channel k-omega stall;
+later queued runs coalesced; the infra child pushed a candidate fix (research/turbmom-infra-rans2d-ci-stall 31dbee0,
+suite still running, not yet reviewed). R105 (verdict 3 NON-UNIQUE written, child replaying controls) and R106 (R0
+clean; R1/R2y running) not yet reported. D48 (wildcard, b80ea10) is with the judge in DERIVATION mode; the round-wake
+identity is allowed only as a separately judged corollary, the round-wake band marked SEEN. D49 is being revised by the
+stability lead into a scoped diagnostic negative with no predictions (same judged attempt, revision 2). Nonlocal stays
+benched until a slot frees.
+
+**Status note, 2026-12-12 04:45 UTC (heartbeat, fourth strategy review written).** Bar 45.2%, held-out 1/8,
+unchanged for four reviews; the owner is told. CI green on main (c33ac6a and the seven runs before it) after the
+2-D channel stall fix (infra, merged at 13a7b6c). Merged since the last note: D48 and D51 (wildcard class theorems,
+judged negatives, second opinions owed). D49 revision 3 in progress. I13 killed (kill re-checked). R105 verdict 3
+NON-UNIQUE written, controls replaying; R106 R1 logged. The review recommends moving effort to the separated family
+and a sound instrument: the wildcard slot auditions I12; one judged rescoring after R105/R106 that labels each
+failing row as physics, numerics or missing infrastructure.
+
+**Status note, 2026-12-12 06:45 UTC (heartbeat; no strategy review at this firing).** Bar 45.2%, held-out 1/8,
+unchanged. CI green on main (a3d749d). Since 04:45: D49 merged (stability, judged scoped negative); stability's
+attempt-2 sketch S8 (KH eigenfunction width in the separated layer) died by its declared rule and the line is benched
+on its lead's recommendation; the owner's question on exact nonlinear constraints was checked against the literature
+and logged as backlog I14, not admitted (published bounds miss Couette friction by 11-16 times). Only `wildcard` is
+active (I12 audition, sketches pushed, report awaited). R105 control replays and R106 (preliminary verdict pushed,
+R5 running) have not reported finals.

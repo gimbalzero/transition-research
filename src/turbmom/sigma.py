@@ -1317,6 +1317,8 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
                S_drift=float((last.max() - last.min()) / S), S_last=np.array(Shist[-10:]))
     if closure == "sigma":
         out["Sig"] = Sig; out["Sig_eq"] = (Lam * fp) ** 2
+    if closure == "komega":                                    # additive output (line nonlocal, S10); no number changes
+        out["K"] = K; out["W"] = W
     if closure == "carried":
         out["Sig"] = Sig; out["Lam"] = Lc; out["fp"] = fp
     if closure == "region":

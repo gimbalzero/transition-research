@@ -1,0 +1,12 @@
+spatial
+   GW76 table (hot wire)      peak sqrt(k)/U_c 0.291   k/U_c^2 0.0846
+   GW76 overlay (hot wire)    peak sqrt(k)/U_c 0.284   k/U_c^2 0.0807
+   RC85 overlay (spatial)     peak sqrt(k)/U_c 0.265   k/U_c^2 0.0702
+   within-class spread (max/min of k) 1.20, median 0.0807
+temporal DNS
+   vRH14 panel e              peak sqrt(k)/U_c 0.359   k/U_c^2 0.1287
+   Cimarelli21 fig 4          peak sqrt(k)/U_c 0.356   k/U_c^2 0.1267
+   dSP08 overlay              peak sqrt(k)/U_c 0.271   k/U_c^2 0.0734
+   within-class spread (max/min of k) 1.75, median 0.1267
+between-class gap (median ratio) 1.57; sqrt(gap) 1.25
+decision: S9 survives iff every within-class spread < sqrt(gap): False

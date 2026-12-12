@@ -46,7 +46,7 @@ print("E2 hence |u'v'|/U_s^2 = S_T xi f, S_T = (1/U_s) db/dt")
 # ---------------- E3 ----------------
 # spatial plane wake, deficit w = U_s(x) g(y/b(x)), U_s b = const (drag integral at leading order)
 eps = sp.symbols("epsilon", positive=True)  # U_s / U_inf
-print("E3 (reasoning, not a computed check) spatial wake: (U_inf - w) dw/dx + V dw/dy = d tau/dy; with t = x/U_inf the leading order is E2's equation;")
+print("E3 (reasoning, not a computed check) spatial wake: (U_inf - w) dw/dx + V dw/dy = -d tau/dy (U = U_inf - w, tau = -<uv>); with t = x/U_inf the leading order is E2's equation;")
 print("   remainder relative to the leading term is O(w/U_inf) = O(epsilon) (u dw/dx and V dw/dy both carry one factor w).")
 print("   So S = (U_inf/U_s) db/dx -> S_T of the same closure as epsilon -> 0, provided the closure, written for the")
 print("   spatial flow, maps to its temporal form under x = U_inf t at leading order (assumption A1 of D46).")
