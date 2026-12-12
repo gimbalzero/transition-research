@@ -5,16 +5,10 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- **BENCHED (coordinator confirmation, 2026-12-12, main e3009c4).** No candidate in the separated/wall families
-  that the lead believed in and the charter allows. Seed passed on (screen-grade arithmetic, untested, incumbent
-  territory): the recovery-region excess (#43) coincides with τ/τ_w = 1.7-6.5, and R61's min(τ̂, 1)^p cap removes
-  exactly that; uncapped, l/(κy) = Σ^0.639 ≈ 1.4-3.3 against the measured 2.2+. Recorded as backlog I15 with its
-  known conflict: removing the cap everywhere is Result 56's APG runaway (V2 / amendment 1), and a reattachment-only
-  trigger is D42/D43 ground.
-- Auditions of this slot after the class-statement close-out: I13 (parcel excursion length) killed at step 1; I12
-  (operator-defined wall distance) killed. Both recorded below.
-- Output on main: D45, D48 (with the round-wake corollary), D51; the constraint map is in the close-out below.
-- Nothing running; the branch holds everything. A benched line keeps its branch and state (lines.md).
+- **Reactivated (coordinator, 2026-12-12, main c286fcc) for an audition of backlog I16**: "geometry sets the
+  dissipation, transported energy sets the departure" (charter `reports/turbmom_ops/ideas/scout_2026-12-12b.md` §A).
+  Declared below; **waiting for the prior-art report before running**. Screen-grade throughout.
+- Earlier this session: benched after I13 and I12 were killed; seed I15 passed on. Output on main: D45, D48, D51.
 
 ## Close-out (2026-12-12)
 
@@ -599,3 +593,43 @@ fine-setting run (N 160, 300 modes, β ×1.12, 46 horizons) died with the contai
 2004, ≤ 1.3% at 546) by a wide factor, so the verdict does not rest on resolution. Of general use (screen-grade): the
 α = 0 molecular optimal-streak scale of the measured mean shortens near the wall after reattachment (the strong
 near-floor shear of the recovering layer sets small streaks), the opposite of the measured length.
+
+### 2026-12-12, I16 audition (declared before running; waits for the prior-art report)
+
+**Premise tested a priori.** The dissipation length L_a := τ^{3/2}/ε (τ = −uv, the measured shear stress; ε the
+true or budget-residual dissipation of k) is geometric and wall-owned, L_a = κ_a d D min(τ̂, 1) with τ̂ = τ/τ_w at
+the wall foot. The solved P/ε (the claim-lane question) is not tested here: this audition only tests whether L_a is
+geometric where the charter says it is.
+
+**How it differs (to be stated to a judge).**
+- *From Result 61 / the incumbent:* R61 prescribes the mixing length (algebraic, in effect P = ε). Here the
+  dissipation length is prescribed and l_m = L_a ε/P is an output of a transported τ, so L7 and L9 can appear without
+  a geometric trigger. It is still a wall-distance construction: the line's own charter excluded "an algebraic length
+  from wall distance". The coordinator assigned it knowing this; the difference in kind is that the length carrying
+  the wall distance is the dissipation length, not the mixing length.
+- *From the stress-lag screens (R14/15/41/48/50, the 2026-12-11 screen):* those lag the stress toward R61's mixing
+  length (p = 0.639) along streamlines, with advection only. Here the equilibrium is set on the dissipation length
+  with p = 1 on τ̂, and cross-stream turbulent transport is an essential term. Whether that changes the stress-lag
+  failures (APG x = 600; free-shear S) is not tested by this audition.
+- *From D38 A16 / ledger #16:* A16 uses the algebraic proxy (1 − g)^{−p} for ε/P, which is singular on the step
+  (g ≈ 0.8-1.0). Here ε/P comes from transport, not from a proxy.
+- *From I15:* the cap min(τ̂, 1) stays.
+- *R10 at the lip* is a known open risk (charter): near the lip L_a = κ d_lip is about 7-14 times too long; not tested.
+
+**Step 1 (decisive): D&S α = 6° (`data/backstep_driver1985_profiles/profiles_alpha6.csv`, x_r = 8.3H).** At x/H 9.1,
+10, 12, 14 (the stations present nearest these; listed in the log), y/H 0.15 and 0.2: L_a/(κy) and P/ε, with ε the
+residual of the 2-D k budget, ε = P − U ∂k/∂x − V ∂k/∂y − ∂T_x/∂x − ∂T_y/∂y (viscous diffusion neglected; checked
+small) and P = −uu ∂U/∂x − uv (∂U/∂y + ∂V/∂x) − vv ∂V/∂y. Four declared estimator variants, each reported:
+(i) w′² = v′² / ½(u′² + v′²) / u′² (in k and in the triple flux); (ii) v′w′² = ½ or 1 × v′u′²; (iii) pressure transport
+0 or −40% of the turbulent transport; (iv) central or forward x-differences. **KILL** if L_a/(κy) lies outside
+[0.6, 1.7] at 2 or more of the 4 stations at y/H 0.15, or if P/ε > 0.6 at y/H 0.15 at 2 or more stations, for the
+central variant (w′² = ½(u′² + v′²), factor ½, pressure 0, central differences); the other variants are the reported
+spread, and a verdict that flips across variants is reported as such.
+**Step 2 (decisive): Hoyas-Oberlack Couette Re_τ 2000 (`data/couette_budget_hoyas2024`, ε_k = ½ sum of the uu, vv,
+ww dissipations; τ from `data/couette_dns/Cou2000.16pi.avg.txt`).** τ^{3/2}/(ε κ d) at y/h 0.3-0.95 (d the distance
+to the nearer wall; τ̂ = 1 in Couette); **KILL** if more than 2 of the points (every 0.05 in y/h, 14 points) fall
+outside [0.85, 1.2].
+**Step 3 (decisive): channel Hoyas-Jiménez Re_τ 550, 950, 2000 (`.kbal` dissipation; τ from `.prof`).**
+L_a/(κ y τ̂) with τ̂ = τ/τ_w = −uv⁺ in wall units, at η 0.1-0.7 (every 0.05); **KILL** if any point falls outside
+[0.92, 1.15]. (Thresholds as in the charter; not loosened.)
+**Report only:** pipe and ZPG layer, if budgets are committed.
