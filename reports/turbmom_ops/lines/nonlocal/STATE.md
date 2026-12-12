@@ -1018,3 +1018,24 @@ the plane layer.
 - The fragility to the choice of plane-layer reference means the next step needs a v′² budget with its own reference
   inside one data set (pressure-strain, transport and production of v′²), not another cross-data ratio.
 - Committed data with v′² budgets: none found yet. To be checked before anything is declared.
+
+### Survey (2026-12-12, on paper; nothing downloaded): public separated-flow data with Reynolds-stress budgets
+
+| Source | Budgets | Group | Notes and URLs |
+|---|---|---|---|
+| Le, Moin & Kim 1997 step DNS | **Yes: u′², v′², w′², u′v′ and k budgets, already committed** | step | `data/backstep_le_moin_kim1997/rs{11,22,33,12,kk}-nnn.dat`, x/h −3, 4, 6, 10, 15, 19 (x/h 4 and 6 are in the bubble) |
+| Bentaleb, Lardeau & Leschziner 2012 curved-step LES (TMR) | **Yes: all components**, `curvedbackstep_budgets_all.dat.zip` | crest | https://www.nasa.gov/wp-content/uploads/2025/11/curvedbackstep-budgets-all-dat.zip. Size not stated. Its velocity and stress field is already committed (columns.csv). |
+| 2-D periodic hill LES (TMR "2Dhill_periodic"; source to be confirmed from its README) | **Yes**: `hill_LES_budgets_all.dat.zip` and `hill_LES_budgets_k.dat.zip` | crest | https://www.nasa.gov/wp-content/uploads/2025/11/hill-les-budgets-all-dat.zip. Size not stated. |
+| Coleman, Rumsey & Spalart 2018 bubble DNS (TMR) | k budget only (`btkeofxy_CaseC_TMR.dat.zip`), Case C. No per-component budget is stated. | bubble | https://tmbwg.github.io/turbmodels/Other_DNS_Data/separation_bubble_2d.html |
+| Uzun & Malik hump WRLES (TMR) | **No**: means, stresses and velocity derivatives only | crest | https://tmbwg.github.io/turbmodels/Other_LES_Data/nasa_hump_uzun_2017.html |
+| Krank 2018 hill DNS (mediaTUM) | Not determined: the site blocks automated access. Search snippets describe profiles only (2 files, 382 KB). | crest | https://mediatum.ub.tum.de/1415670 |
+| Converging-diverging channel DNS, Re 12600 (TMR) | Yes, `conv-div-budgets.dat.zip` | attached APG with a small bubble | listed on the TMR large-files page |
+
+Source of the list: the TMR large-files page https://www.nasa.gov/reference/turbulence-modeling-resource-large-files/.
+Uzun & Malik also have a 2026 NASA TM on Reynolds-stress budgets from a Gaussian-bump DNS
+(https://ntrs.nasa.gov/api/citations/20260004880/downloads/NASA-TM-20260004880.pdf), data availability unknown.
+
+**Reading.** A v′² budget inside one data set is available for two crest flows (the curved step and the periodic-hill
+LES) and for the step, which is already committed. The I22 contrast, crest v′² against step v′², could then be tested
+budget term by budget term (production, pressure-strain, transport, dissipation) with no cross-data plane-layer
+reference.
