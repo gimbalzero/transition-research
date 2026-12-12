@@ -19,7 +19,15 @@ Columns:
   the source is on a not-obtained list. "abstract only" means only the abstract was read.
 - **PDF**: whether the PDF is in the Drive folder. Left as `?` for the parent to fill in.
 
-| Er2023 | Er, S., Laval, J.-P. & Vassilicos, J. C. (2023). Length scales and the turbulent/non-turbulent interface of a temporally developing turbulent jet. J. Fluid Mech. 970, A33 | 10.1017/jfm.2023.654; https://hal.science/hal-04201069/file/Er-JFM-2023-Accepted-Version.pdf (accepted version) | line nonlocal R1 reading (fig. 4a, §5.1; temporal plane-jet DNS ensemble) | in Drive (2026-12-12) |
+| Er2023 | Er, S., Laval, J.-P. & Vassilicos, J. C. (2023). Length scales and the turbulent/non-turbulent interface of a temporally developing turbulent jet. J. Fluid Mech. 970, A33 | 10.1017/jfm.2023.654; https://hal.science/hal-04201069/file/Er-JFM-2023-Accepted-Version.pdf (accepted version) | data/plane_jet_temporal_er2023 (fig. 4a); line nonlocal R1 reading (fig. 4a, §5.1; temporal plane-jet DNS ensemble) | in Drive (2026-12-12) |
+| Farrell2016 | Farrell, B. F., Ioannou, P. J., Jiménez, J., Constantinou, N. C., Lozano-Durán, A. & Nikolaidis, M.-A. (2016). A statistical state dynamics-based study of the structure and mechanism of large-scale motions in plane Poiseuille flow. J. Fluid Mech. 809, 290-315 | arXiv:1512.06018 | prior_art (I10); read via ar5iv | ? |
+| FarrellIoannou1998 | Farrell, B. F. & Ioannou, P. J. (1998). Perturbation structure and spectra in turbulent channel flow. Theor. Comput. Fluid Dyn. 11, 237-250 | 10.1007/s001620050091 | prior_art (I10); not opened | wanted |
+| Gayme2010 | Gayme, D. F., McKeon, B. J., Papachristodoulou, A., Bamieh, B. & Doyle, J. C. (2010). A streamwise constant model of turbulence in plane Couette flow. J. Fluid Mech. 665, 99-119 | https://authors.library.caltech.edu/21931 | prior_art (I10); abstract only | ? |
+| Holford2023a | Holford, J., Lee, M. & Hwang, Y. (2023). Optimal white-noise stochastic forcing for linear models of turbulent channel flow. J. Fluid Mech. 961, A32 | 10.1017/jfm.2023.234 ; https://spiral.imperial.ac.uk/entities/publication/78b219d0-d09b-49ba-a011-0c54cbdff28d | prior_art (I10); abstract only | ? |
+| Holford2023b | Holford, J., Lee, M. & Hwang, Y. (2023). A data-driven quasi-linear approximation for turbulent channel flow. arXiv:2305.15043 | arXiv:2305.15043 | prior_art (I10); abstract only | ? |
+| HwangEckhardt2020 | Hwang, Y. & Eckhardt, B. (2020). Attached eddy model revisited using a minimal quasi-linear approximation. J. Fluid Mech. 894, A23 | 10.1017/jfm.2020.285 ; https://spiral.imperial.ac.uk/entities/publication/1c17c428-0c31-4ba2-8fa1-3b11fb6cfb20 | prior_art (I10); read pp.1-8 | ? |
+| JovanovicBamieh2001 | Jovanović, M. R. & Bamieh, B. (2001). Modeling flow statistics using the linearized Navier-Stokes equations. Proc. 40th IEEE CDC, 4944-4949 | https://experts.umn.edu/en/publications/modeling-flow-statistics-using-the-linearized-navier-stokes-equat/ | prior_art (I10); abstract only | ? |
+| JovanovicBamieh2005 | Jovanović, M. R. & Bamieh, B. (2005). Componentwise energy amplification in channel flows. J. Fluid Mech. 534, 145-183 | 10.1017/S0022112005004295 | prior_art (I10); secondary only, laminar base flow | ? |
 | Key | Full citation | DOI or URL | Used for | PDF |
 |---|---|---|---|---|
 | Abrahamsson1994 | Abrahamsson et al. (1994), plane wall jet spreading rate 0.081. details? | doi? | quoted reference in validation/turbmom_wall_jet.py | ? |
@@ -161,6 +169,7 @@ Columns:
 | MacDonald2017 | MacDonald, Chung, Hutchins, Chan, Ooi & García-Mayoral (2017). J. Fluid Mech. 816, 5–42. details? | 10.1017/jfm.2017.69 | wanted (data/rough_wall) | ? |
 | Maciel2018 | Maciel et al. (2018), Clauser outer eddy viscosity in the Zagarola–Smits scale. details? | doi? | R82 | ? |
 | Mani2021 | Mani & Park (2021). Phys. Rev. Fluids 6 (macroscopic forcing method). details? | arXiv:1905.08342 | R78 (non-locality) | ? |
+| ManticLugo2016 | Mantič-Lugo, V. & Gallaire, F. (2016). Saturation of the response to stochastic forcing in two-dimensional backward-facing step flow: a self-consistent approximation. Phys. Rev. Fluids 1, 083602 | https://infoscience.epfl.ch/record/224911/files/PhysRevFluids.1.083602.pdf | prior_art (I10); abstract only | ? |
 | Marasli1989 | Marasli, B., Champagne, F. H. & Wygnanski, I. (1989). Modal decomposition of velocity signals in a plane, turbulent wake. J. Fluid Mech. 198, 255–273 (the 2026-12-11 wanted list gave "JFM 207" in error; the 1992 follow-up "Effect of travelling waves on the growth of a plane turbulent wake" is JFM 235) | doi? | R47, R51, R70; wanted (R85) | ? |
 | Marusic2013 | Marusic et al. (2013). J. Fluid Mech. 716, R3 (log-region bounds). details? | doi? | R77 | ? |
 | Marusic2024 | Marusic group (2024). TNTI in an adverse-pressure-gradient turbulent boundary layer at high Re (PIV). arXiv 2412.10645. details? | https://arxiv.org/abs/2412.10645 | D40 §1 (abstract only: the TNTI spans a wider y range in APG than ZPG) | ? |
@@ -173,6 +182,8 @@ Columns:
 | Mellor1982 | Mellor & Yamada (1982). Rev. Geophys. 20, 851. details? | doi? | derivations (outer-length prescriptions) | ? |
 | Menter1994 | Menter (1994), SST model (eddy-viscosity limiter). details? | doi? | R88; derivations (stress-energy bound) | ? |
 | Mi2001 | Mi, J., Nobes, D. S. & Nathan, G. J. (2001). J. Fluid Mech. 432. details? | doi? | wanted (R78) | ? |
+| Moarref2012 | Moarref, R. & Jovanović, M. R. (2012). Model-based design of transverse wall oscillations for turbulent drag reduction. J. Fluid Mech. 707, 205-240 | arXiv:1206.0101 | prior_art (I10); read §§1-4 | ? |
+| Moarref2014 | Moarref, R., Jovanović, M. R., Tropp, J. A., Sharma, A. S. & McKeon, B. J. (2014). A low-order decomposition of turbulent channel flow via resolvent analysis and convex optimization. Phys. Fluids 26, 051701 | arXiv:1401.6417 | prior_art (I10); abstract only | ? |
 | Modesti2016 | Modesti, D. & Pirozzoli, S. (2016). Reynolds and Mach number effects in compressible turbulent channel flow. Int. J. Heat Fluid Flow 59, 33–49 | 10.1016/j.ijheatfluidflow.2016.01.007 | data/compressible_dns (supchan); R22; validation/turbmom_compressible.py | ? |
 | Modesti2018 | Modesti, D., Pirozzoli, S., Orlandi, P. & Grasso, F. (2018). On the role of secondary motions in turbulent square duct flow. J. Fluid Mech. 847, R1 | 10.1017/jfm.2018.391 | data/square_duct_dns (reference of the archive) | ? |
 | Modesti2019a | Modesti, D. & Pirozzoli, S. (2019). Direct numerical simulation of supersonic pipe flow at moderate Reynolds number. Int. J. Heat Fluid Flow 76, 100–112 | 10.1016/j.ijheatfluidflow.2019.02.001 | data/compressible_dns (suppipe); validation/turbmom_compressible.py | ? |
@@ -200,6 +211,11 @@ Columns:
 | Orlandi2025 | Orlandi, P., Soldati, G. & Pirozzoli, S. (2025). Effects of curvature on turbulent flow in concentric annuli and curved channels. J. Fluid Mech. 1009, A29 | 10.1017/jfm.2025.238 | data/annulus_dns; R25, R26, R35, R38, R46, R87, R90, R92, R93, R96 | ? |
 | Oster1977 | Oster et al. (1977), forced mixing layer (flapping ribbon). details? | doi? | R78 (quoted) | ? |
 | Oster1982 | Oster, D. & Wygnanski, I. (1982). J. Fluid Mech. 123, 91–130 (AGARD SHL03). details? | doi? | data/free_shear_r85 (oster1982_shl03); R70, R85 | ? |
+| Palya2026 | Palya, A., Hutchins, N. & Illingworth, S. J. (2026). A simplified resolvent model for connecting linear amplifications to linear mechanisms in channel flow. J. Fluid Mech. 1038 | https://www.cambridge.org/core/product/03351DB11E947FA642AEF262C426EDE2/core-reader | prior_art (I10); secondary source for JB2005 | ? |
+| Ran2021 | Ran, W., Zare, A. & Jovanović, M. R. (2021). Model-based design of riblets for turbulent drag reduction. J. Fluid Mech. 906, A7 | arXiv:2002.01671 | prior_art (I10); abstract only | ? |
+| SkouloudisHwang2021 | Skouloudis, N. & Hwang, Y. (2021). Scaling of turbulence intensities up to Re_tau=10^6 with a resolvent-based quasilinear approximation. Phys. Rev. Fluids 6(3). details? | doi? | prior_art (I10); citation only | ? |
+| Zare2017 | Zare, A., Jovanović, M. R. & Georgiou, T. T. (2017). Colour of turbulence. J. Fluid Mech. 812, 636-680 | arXiv:1602.05105 | prior_art (I10); read §§1-6 | ? |
+| Zare2020 | Zare, A., Georgiou, T. T. & Jovanović, M. R. (2020). Stochastic dynamical modeling of turbulent flows. Annu. Rev. Control Robot. Auton. Syst. 3, 195-219 | arXiv:1908.09487 | prior_art (I10); abstract only | ? |
 | Österlund1999 | Österlund, J. M. (1999). Experimental studies of zero pressure-gradient turbulent boundary-layer flow. PhD thesis, KTH Stockholm. Profile database zpg_v1 | https://www.mech.kth.se/~jens/zpg/art/zpg.pdf ; https://www.mech.kth.se/~jens/zpg/ | data/bl_zpg_oilfilm_nagib2007 (osterlund_cases.csv, H target); R95 | ? |
 | Österlund2000 | Österlund, Johansson, Nagib & Hites (2000). Phys. Fluids (oil-film c_f reproducibility ±1%). details? | doi? | data/bl_zpg_oilfilm_nagib2007 README | ? |
 | Örlü2017 | Örlü et al. (2017), CICLoPE pipe friction and profiles. details? | doi? | wanted (R77) | ? |
