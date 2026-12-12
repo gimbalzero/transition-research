@@ -1,0 +1,33 @@
+# A phase prediction with nonlinear feedback in three dimensions
+
+Private calculation on the periodic cube. The target is the x component of the
+mean momentum equation at K = (0,2,0). Test whether the complete initial
+two-point velocity covariance and mean determine its evolution. Use projected
+Navier–Stokes with viscosity one in diffusion units and zero forcing.
+
+## Prediction fixed before the numerical check
+
+Choose real positive-frequency Fourier coefficients ε times the polarization
+below, include the conjugate negatives, and take signs s = +1 and −1.
+
+| mode | wavevector | polarization |
+| --- | --- | --- |
+| mean | (0,2,0) | (1,0,0) |
+| p | (1,1,0) | (1,−1,0) |
+| q | (0,1,1) | (0,1,−1) |
+| r | (−1,0,−1) | (0,s,0) |
+
+Each coefficient is transverse. The three disturbance vectors span space.
+Define the force F_s as the K Fourier coefficient of −∂y average_xz(u v),
+where u and v are the x and y velocities. Write Δ for plus minus minus.
+At x = exp(−2t), predict
+
+    exp(4t) ΔF / ε³ = −2 − (2/3)x + (8/3)x² + remainder.
+
+The corresponding coefficient of the mean velocity difference is
+
+    exp(4t) ΔU / ε³ = −2t − (1−x)/3 + 2(1−x²)/3 + integrated remainder.
+
+For ε min(t,1) ≤ 10⁻⁶ the remainder in the force should be bounded in
+magnitude by 0.007 min(t,1). Check at t = 1/4, ε = 3·10⁻⁶ on two Fourier
+grids. Also probe ε = 0.02 outside that bound as a diagnostic. No fitting.
