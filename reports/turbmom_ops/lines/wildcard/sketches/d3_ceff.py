@@ -5,6 +5,7 @@ import numpy as np
 import scipy, sys
 print(f"python {sys.version.split()[0]}, numpy {np.__version__}, scipy {scipy.__version__}")
 import a24_common as C
+print("labels: the attached class is APG-only (Kitsios beta 1 and 39; Sillero and Bobke carry no eps). Regions differ: attached uses the a17 wall_set region (y+ >= 30, 0.1 <= y/delta99 <= 0.9); Coleman, step and Xiao use raw points within +-delta_omega of the stress peak.")
 def pts(y, U, uv, k, eps, mask):
     dU = np.gradient(U, y); t = -uv * np.sign(dU); a = np.abs(dU)
     m = mask & (t > 0) & (k > 0) & (eps > 0) & (a > 0)
