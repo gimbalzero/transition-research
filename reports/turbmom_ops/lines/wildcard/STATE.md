@@ -2212,3 +2212,13 @@ separation must be ≤ 1e-6. If it is not, that case is non-discriminating for t
 **What refutes both K-hyp and Offset at once:** a statistic ≥ 1.5 in either case.
 
 **Stop conditions:** no uv, fewer than 20 points across ±δ_ω, or no lawful access.
+
+**Sixth case, step 2 done** (data at 5d7a1a5, fetched after the coordinator's go). Recorded **before** the run:
+- **Precondition: PASSES for both cases.** Max K upstream of separation is 6.9e-8 (A) and 4.6e-8 (B), and K is
+  negative over the last 5 δ₉₉.₅.
+- **Stations:** x = x_sep + k·L/20 for k = 1…19, mapped to the nearest committed column (0.05 Y grid).
+  - A: x_sep −0.849, L 1.272.
+  - B: x_sep −1.198, L 1.415.
+- ν = 1/40000. Separated-layer resolution: 147-171 points across ±δ_ω.
+- Script: `sketches/a22_coleman_AB_frozen.py`, the a20 code path with only the case, the stations and ν changed.
+  Committed before its single run.
