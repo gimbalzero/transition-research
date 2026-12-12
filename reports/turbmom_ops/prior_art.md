@@ -192,3 +192,8 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
 - Not found: a dissipation length scaled by the stress ratio min(τ/τ_w, 1); an always-on algebraic wall dissipation
   length inside τ transport in the reattached region; a published reading of the recovery excess as ε/P > 1 at a
   wall-sized length; any test of these models on Couette core mixing lengths.
+
+## Signed superposition of eddy families (wildcard F2), 2026-12-12 — [report](prior_art_reports/signed_eddy_families_F2.md)
+- Known for 50 years as Bradshaw's interaction (superposition) hypothesis: Bradshaw, Dean & McEligot 1973 (duct, two wall layers with signed BFA stresses added); Morel, Torda & Bradshaw 1973 and Morel & Torda 1974 (jets and wakes, one simple layer on each side of a velocity extremum, overlap stresses summed; a1 = 0.15, L/δ = 0.09, G(y/δ), with the spreading rate dδ/dx an input, an R4/R9 problem).
+- Known failures: Dean & Bradshaw 1976 (eruptions across the duct centre; superposition only a first approximation); stronger interaction in jets and wakes (centre-line stress ~0.55 τ_max); Weir, Wood & Bradshaw 1981 (triple products near the jet axis greatly altered). The attached-eddy model (Townsend; Perry & Marusic 1995; Perry, Marusic & Jones 2002) gives stress given the mean, not a predictive momentum closure.
+- Not found: k as a separately conserved unsigned sum; Couette as a same-sign two-family case; families tied to vorticity layers; the scheme on Couette or on a separated step; one constant set with no dδ/dx input.
