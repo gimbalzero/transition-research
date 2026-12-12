@@ -1843,3 +1843,40 @@ the forks are **0.05δ and 0.2δ**.
 **Reported, not scored:** the hump and step peak positions (b, g) relative to each other, given D53.
 
 Script: `sketches/a17_class_i.py`, committed before its run.
+
+**Audition 17 verdict, by the declared rule: class (i) is NOT EXCLUDED on these data. Three window choices give
+consistent readings. Screen-grade.** The script is `sketches/a17_class_i.py` (committed at 8b290d1 before the run)
+with its `.log`.
+
+The exact part holds. Sympy gives a dimension matrix of rank 2 and a null space of dimension 3, and (a, b, s) is a
+basis of it. The viscous group ν_t/ν has medians 49-830 (wall 73, step DNS 49), so it is negligible as declared.
+
+Median g_sep/g_wall (bracket [0.69, 1.44]):
+
+| Flow | (P) peaks, w = 0.1 / 0.05 / 0.2 | (F) full (a, b) match, w = 0.1 / 0.05 / 0.2 |
+|---|---|---|
+| hill 5600 | 1.71 / 1.70 / 1.64 (n 3-4) | 1.63 / 1.74 / 1.88 |
+| hill 10595 | 1.95 / 1.98 / 2.29 (n 3-5) | 1.77 / 1.92 / 1.94 |
+| hump WRLES | 1.96 / **1.24** / 1.65 (n 6-15) | **1.44 / 1.42** / 1.50 |
+| step DNS | not scored (1 match) | **1.09 / 1.12 / 1.13** (n 81-126) |
+
+- The wall reference is 36-37 APG/ZPG rows with interior concave peaks: g ≈ 0.19-0.40 at b ≈ 0. The separated peaks
+  are g ≈ 0.35-0.64.
+- The leave-one-out error of the wall surface is median 11-24% (90th percentile 34-91%).
+
+**Reading.**
+- **The resolved step DNS layer sits on the attached-layer surface** (ratio about 1.1 in every window). A local
+  order-≤2 rule s = F(a, b) fixed on ZPG and APG outer layers reproduces the step's separated layer.
+- **The hill is off it by 1.6-2.3x** in every reading and window.
+- **The hump is marginal:** 1.24-1.96 at the peaks depending on the window, and 1.42-1.50 in the full match.
+- So class (i) is not empty as a whole, but it cannot serve the hill (and probably the hump) together with
+  attached layers.
+- That is D53's hump/step split seen in Π-space: the step behaves like an attached outer layer, while the hill and
+  hump carry 1.6-2x more length than their local (a, b) state implies.
+
+**Candidate seed, reported without fitting:** the attached-layer surface g_wall(a, b) itself, i.e. l_m ≈ g_wall ·
+√(τ/|τ″|). It would predict the step and under-predict the hill and hump layers by about 1.6-2x. That is the same
+deficit the established models show.
+
+Not a derivation entry. The outcome is neither "empty" nor a clean "separates". A decisive class statement would
+need the hill alone: (P) and (F) are both outside the bracket in every window, with small peak counts (n 3-5).
