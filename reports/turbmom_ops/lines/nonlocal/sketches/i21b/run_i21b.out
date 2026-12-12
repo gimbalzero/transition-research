@@ -1,1 +1,3 @@
   [hump (81, 160) komega bc wall m 0.1] its 91 ch 1e-06 8s ratios 0.337 0.639 0.531
+  [hump (81, 160) komega bc wall m 0.3] its 90 ch 1e-06 8s ratios 0.298 0.590 0.443
+  [hump (81, 160) komega bc wall m 1] its 90 ch 9e-07 8s ratios 0.262 0.545 0.371
