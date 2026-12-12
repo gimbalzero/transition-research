@@ -1,0 +1,22 @@
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+# T4: Couette 20pi vs 100pi boxes (A8; A15 for non-momentum stresses)
+Re_tau from grids: 20pi 502.63, 100pi 501.37
+U    max rel 0.0025 at y/delta=0.994; points failing pass-rule 0/113; longest run rel>0.10&z>5: 0; thinned max rel 0.0024
+uu   max rel 0.0282 at y/delta=0.994; points failing pass-rule 0/113; longest run rel>0.10&z>5: 0; thinned max rel 0.0282; max z 1.26 (thinned 1.26)
+vv   max rel 0.0162 at y/delta=0.880; points failing pass-rule 0/113; longest run rel>0.10&z>5: 0; thinned max rel 0.0162; max z 1.67 (thinned 1.67)
+ww   max rel 0.0188 at y/delta=0.968; points failing pass-rule 0/113; longest run rel>0.10&z>5: 0; thinned max rel 0.0188; max z 0.94 (thinned 0.94)
+-uv  max rel 0.0060 at y/delta=0.012; points failing pass-rule 0/113; longest run rel>0.10&z>5: 0; thinned max rel 0.0053; max z 0.40 (thinned 0.37)
+k    max rel 0.0143 at y/delta=0.994; points failing pass-rule 0/113; longest run rel>0.10&z>5: 0; thinned max rel 0.0143; max z 0.87 (thinned 0.87)
+P    max rel 0.0844 at y/delta=0.981; points failing pass-rule 25/113; longest run rel>0.10&z>5: 0; thinned max rel 0.0844; max z 6.93 (thinned 6.90)
+eps  max rel 0.0343 at y/delta=0.994; points failing pass-rule 0/113; longest run rel>0.10&z>5: 0; thinned max rel 0.0342; max z 2.75 (thinned 2.75)
+  y/delta=0.050: U:12.74/12.74  uu:9.045/8.972  vv:0.6788/0.6775  ww:2.417/2.414  -uv:0.8566/0.8559  k:6.071/6.032  P:0.1229/0.1233  eps:0.09998/0.1001
+  y/delta=0.102: U:14.8/14.8  uu:7.198/7.111  vv:1.119/1.12  ww:2.612/2.61  -uv:0.9529/0.9526  k:5.464/5.42  P:0.045/0.0451  eps:0.04938/0.04954
+  y/delta=0.200: U:16.4/16.4  uu:6.75/6.642  vv:1.231/1.238  ww:2.393/2.394  -uv:0.9763/0.9759  k:5.187/5.137  P:0.02338/0.02337  eps:0.02347/0.0236
+  y/delta=0.395: U:18.08/18.08  uu:6.819/6.691  vv:1.186/1.2  ww:1.986/1.997  -uv:0.9882/0.9873  k:4.996/4.944  P:0.01218/0.01223  eps:0.01094/0.01109
+  y/delta=0.601: U:19.04/19.04  uu:6.592/6.452  vv:1.164/1.182  ww:1.693/1.713  -uv:0.9943/0.9926  k:4.724/4.673  P:0.00665/0.006831  eps:0.006985/0.007156
+  y/delta=0.806: U:19.56/19.59  uu:6.296/6.136  vv:1.171/1.19  ww:1.516/1.543  -uv:0.9974/0.9952  k:4.491/4.434  P:0.003911/0.004162  eps:0.005549/0.005728
+  y/delta=0.994: U:19.89/19.93  uu:6.182/6.01  vv:1.177/1.196  ww:1.461/1.488  -uv:0.9983/0.996  k:4.41/4.347  P:0.003118/0.003392  eps:0.005192/0.005373
+VERDICT T4 A8 (screen-grade): PARTIAL
+A15 reading: U+ same to 2% everywhere: True; normal stresses or k failing: [] -> no such pair
+Resolution note: the grid is shared, so thinning removes comparison points only; max statistics are reported for both grids.

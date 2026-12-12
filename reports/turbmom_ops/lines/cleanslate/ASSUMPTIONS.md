@@ -1,0 +1,311 @@
+# Assumption ledger of line `cleanslate`
+
+Started 2026-12-12 by the line lead. Written on paper first, from the incompressible Navier-Stokes equations, before
+reading any other line's work, the derivation log, the numbered results, the findings synthesis, the prior-art log or
+the novelty register (charter isolation rule). The lead has read the turbulence literature in training; that prior is
+not claimed away. It is listed here, row by row, so that each piece of it can be tested or dropped.
+
+**Status words.** *Exact*: follows from the equations, boundary conditions and definitions with no further statement.
+*Derived under conditions*: follows exactly once named earlier rows are granted. *Assumption*: an added statement
+that the equations do not supply. *Premise*: an assumption about physics or numerics that this line does not try to
+test (it sits below the level of the project). **Verdict** is filled only by a frozen, declared test; until then it is
+*untested*. All test numbers are **screen-grade** (sketch lane). No constant from the literature is used anywhere in
+this file: every number below is either derived, a declared test tolerance (marked as such), or a property of a named
+committed data file.
+
+## 0. The starting point
+
+    ∂_t u_i + u_j ∂_j u_i = −∂_i p + ν ∂_j ∂_j u_i + f_i,     ∂_i u_i = 0,
+
+with ρ = 1, no slip u_i = U^wall_i on solid walls, a stated inflow, outflow, periodic or far-field condition on every
+other boundary, and an initial field u_i(x, 0). The problem data are: the geometry, ν, the forcing f_i (or the imposed
+flow rate or pressure drop), the wall velocities, the inflow or far-field state and the initial field. Nothing else is
+given.
+
+## 1. The ledger, in the order the usual treatment adds each statement
+
+| # | Statement (exact wording used for testing) | Where the field uses it | Status | Verdict |
+|---|---|---|---|---|
+| A1 | The fluid is a Newtonian, incompressible, constant-property continuum; the equations of §0 hold. | everything | premise | not tested by this line |
+| A2 | For the problem data of interest a solution exists for all time, and DNS of the committed data approximates it (grid and time-step converged as their authors state). | every DNS target | premise (open mathematically in 3-D; numerically supported by each source's own resolution check) | not tested |
+| A3 | **Choice of average.** The predicted object is an average ⟨·⟩ with three properties: linear; commutes with ∂_t and ∂_{x_i}; idempotent on products, ⟨⟨a⟩b⟩ = ⟨a⟩⟨b⟩. An ensemble average over a measure on initial fields has all three exactly. A time average has them only if the long-time limit exists (A5) and then ∂_t⟨·⟩ = 0. An average over homogeneous directions commutes only with derivatives along them. A spatial filter of finite width (LES) is not idempotent and does not commute with ∂ near walls. | the RANS equations | exact for ensemble averages (by definition); derived under A5 for time averages; fails for filters | — |
+| A4 | **Ergodicity.** The time average at a point, the average over homogeneous directions and the ensemble average are equal. | every comparison of DNS (time and plane averages), experiment (time averages) and a model (ensemble statement) | assumption | untested |
+| A5 | **Statistical stationarity.** For steady problem data the long-time average exists and is finite. | every steady RANS row | assumption | untested |
+| A6 | **Uniqueness of the long-time state.** The long-time statistics do not depend on the initial field. Strictly false for pipe and plane Couette flow, whose laminar solution is linearly stable at every Reynolds number, so it is a second long-time state. The usable form is: the turbulent statistics are the same from every initial field that does not decay to the laminar state. | every model that is solved as a boundary-value problem with no history | assumption (the strict form is false by an exact argument; the restricted form is an assumption) | untested |
+| A7 | **Statistical symmetry.** The statistics inherit the symmetries of the problem data (homogeneity along periodic directions, reflection symmetry of a symmetric channel, steadiness of steady data); no symmetry is broken in the mean. | 1-D mean profiles, 2-D mean fields of spanwise-homogeneous flows | assumption | untested |
+| A8 | **Independence from artificial data.** The statistics do not depend on the periodic box length, the inflow-generation method, the tripping or the finite averaging time, beyond a stated sampling error. | every DNS and LES target | assumption | untested |
+| A9 | **Reynolds decomposition.** u_i = U_i + u'_i with U_i = ⟨u_i⟩, ⟨u'_i⟩ = 0. | the mean equations | exact (definition, given A3) | — |
+| A10 | **Mean momentum equation.** ∂_t U_i + U_j ∂_j U_i = −∂_i P + ν ∂_j∂_j U_i + F_i − ∂_j ⟨u'_i u'_j⟩, ∂_i U_i = 0. | everything below | exact given A3, A9 | — |
+| A11 | **Closure problem.** The mean equations have six more unknowns than equations. The exact equations for ⟨u'_i u'_j⟩ add third moments, the pressure-velocity correlation and the dissipation tensor; every finite level of moments adds unknowns. | the reason any rule is needed | exact | — |
+| A12 | **No finite statistic suffices in general.** The instantaneous mean, the Reynolds stress, the dissipation tensor, the spectrum, the full two-point covariance, or finitely many moments of the mean profile, even with their history, do not fix the stress tendency or the momentum flux in general (exact counterexamples recorded in `requirements.md`, judged 2026-12-12). | — | exact (as a statement about general fields) | — |
+| A13 | **Parallel-flow momentum balance.** In a statistically steady, streamwise-homogeneous flow between walls, ν dU/dy − ⟨u'v'⟩ = τ_w (1 − y/h) for the pressure-driven channel of half-height h; = τ_w (constant) in plane Couette flow; = τ_w (1 − y/R) in the pipe of radius R (y = R − r). The total stress is fixed by the data; only its split between viscous and turbulent parts is unknown. | every wall row; the R8 requirement | derived under A3-A5, A7 | — |
+| A14 | **Wall asymptotics.** Near a smooth wall −⟨u'v'⟩ = O(y³), k = O(y²), ε → finite, from no slip and continuity. | wall damping functions; R7 | exact (Taylor expansion with no slip and ∂_i u_i = 0) | — |
+| A15 | **Existence of a mean-flow closure.** There is a map from the mean field (U_i over the domain) and the problem data to ⟨u'_i u'_j⟩. Given A6 and A8, the statistics are a function of the problem data, so a map from the *problem data* to the stress exists exactly; a map from the *mean field* alone exists only if different problem data never give the same mean field with different stresses. | the idea that a RANS model can exist at all | derived (map from problem data) under A6, A8; assumption (map from the mean field alone) | untested |
+| A16 | **Locality.** The stress at x depends only on the mean field in an arbitrarily small neighbourhood of x (U and finitely many of its derivatives at x), plus fixed constants and ν. | every algebraic and every differential closure; R4 allows declared non-local inputs | assumption | untested |
+| A17 | **Wall distance as an input.** The rule may use d(x), the distance to the nearest wall. It is a non-local geometric quantity, not a property of the mean flow at x; with two walls, corners or a separated layer it is a choice. | mixing length, damping functions, low-Reynolds models | assumption | untested |
+| A18 | **Three-input local algebraic class.** −⟨u'v'⟩ = f(y, \|dU/dy\|, ν) in a parallel flow. By dimensional analysis (three inputs, two dimensions) this is exactly equivalent to N = F(ζ), with N = ν_t/ν = −⟨u'v'⟩/(ν dU/dy) and ζ = y² \|dU/dy\|/ν. The mixing length and its damped forms are members. **Paper result (exact):** in a symmetric pressure-driven channel, at the centre plane ζ → 0 while N stays finite and positive (⟨u'v'⟩ and dU/dy both vanish linearly there); at the wall ζ → 0 and N → 0 (A14). So F(0) would have to be both 0 and positive: no member of the class holds over the whole channel. | mixing length, Prandtl-van Driest | exact negative over the whole channel; on the wall-side branch alone it is an assumption | whole channel: fails (derived). Wall-side branch: **test T1** |
+| A19 | **Gradient transport, scalar eddy viscosity.** −⟨u'_i u'_j⟩ + (2/3) k δ_ij = 2 ν_t S_ij with a scalar ν_t ≥ 0. Consequences that are exact once it is granted: the anisotropy is aligned with the strain; in parallel flow the three normal stresses are equal; ⟨u'v'⟩ = 0 wherever dU/dy = 0. | all one- and two-equation models, the reference models | assumption | untested |
+| A20 | **Velocity-scale times length-scale form.** ν_t = u_s ℓ. Vacuous as a definition (any ν_t can be written so); becomes an assumption only when u_s and ℓ are specified. | mixing length, k-ℓ, k-ε | exact as definition; assumption once specified | — |
+| A21 | **Thin-layer approximation.** In a slowly developing layer, ∂_x ≪ ∂_y, V ≪ U, and the mean pressure is constant across the layer. | boundary-layer and free-shear marching | derived under conditions (asymptotic, for δ/L → 0 at large Re); fails near separation and reattachment | untested on data here |
+| A22 | **Inner (wall) scaling.** Near the wall, the statistics in wall units (u_τ, ν/u_τ) are functions of y⁺ alone, independent of the outer length and of Re_τ. **Paper result (exact, from A13):** the total stress in wall units at fixed y⁺ is 1 − y⁺/Re_τ in the channel, so inner scaling of the total stress fails at fixed y⁺ by y⁺/Re_τ. The assumption can hold only for statistics whose Re_τ-dependence is smaller than that. | law of the wall, wall functions, friction laws | assumption (for U⁺ and k⁺); exact negative for the total stress at O(y⁺/Re_τ) | **test T3** |
+| A23 | **Outer (defect) scaling.** (U_ref − U)/u_τ and the stresses in units of u_τ² are functions of y/δ alone at large Re. | defect law, outer length laws | assumption | untested |
+| A24 | **Overlap.** If A22 and A23 both hold over a common range of y as Re_τ → ∞, then y dU/dy = u_τ/κ there, with κ a number the equations do not supply. The logarithmic form is derived; κ is a constant to be counted as fitted, with its data. | log law; every wall model's κ | derived under A22, A23 and the existence of an overlap; κ is fitted | untested |
+| A25 | **Universality of constants.** κ, the additive constant and every closure constant are the same in channel, pipe, Couette flow and boundary layers, and between wall and free-shear flows. | all models with one constant set; R4 | assumption | untested |
+| A26 | **Reynolds-number independence at high Re.** Outer-scaled statistics and spreading rates tend to limits as Re → ∞. | free-shear spreading rates; outer length laws | assumption | untested |
+| A27 | **Scale separation.** The energy-containing and dissipating scales are separated by a range that does not depend on the geometry. | cascade arguments, local isotropy, k-ε | assumption (a condition on Re, not a consequence of the equations) | untested |
+| A28 | **Dissipation set by the large scales.** ε stays finite as ν → 0 at fixed large-scale data, and ε = (k^{3/2}/ℓ) × (a number the equations do not supply). | k-ε, k-ℓ, every length-from-ε model | assumption; the number is fitted | untested |
+| A29 | **Local equilibrium.** Production equals dissipation at each point: P = −⟨u'v'⟩ dU/dy = ε, so the transport terms of the k equation are negligible. | algebraic models; wall functions; the log-layer argument for ℓ | assumption | **test T2** |
+| A30 | **Small-scale isotropy.** ε_ij = (2/3) ε δ_ij. | Reynolds-stress models | assumption | untested |
+| A31 | **Gradient transport of turbulent energy and of the stresses.** The triple-correlation flux is −(ν_t/σ) ∇k (or the stress analogue). | the diffusion term of every transport model | assumption | untested |
+| A32 | **Pressure-strain as a local function of the stress and the mean gradient.** | Reynolds-stress models | assumption | untested |
+| A33 | **Self-similarity of free-shear flows.** Far downstream the mean and stress profiles collapse with one velocity scale and one width δ(x). Given similarity, momentum-flux conservation (exact) fixes the power laws: δ ∝ x for jets, wakes and mixing layers in the far field. | spreading-rate rows | assumption (similarity); derived under it (power laws) | untested |
+| A34 | **Forgetting of the start.** The far-field spreading rate does not depend on the inflow or initial condition. Data fact already judged (`requirements.md`): Moser, Rogers & Ewing's forced and unforced temporal wakes share Re and have similar mean shapes, yet their spreading differs by 1.75×. | spreading-rate rows with one target | assumption; a judged data fact contradicts it for the temporal wake | contradicted (judged fact, not this line's test) |
+| A35 | **Stationary statistics of the data equal the model's target.** The finite-time averages in the committed files are within their stated sampling error of the long-time limit. | every target | assumption (premise for the data) | checked case by case with the files' own error bars where they exist |
+
+## 2. The three tests (frozen before any of them is run)
+
+Chosen because (i) each is a statement every inherited rule leans on, so its failure would change what any line may
+assume, and (ii) committed DNS files answer it with a few minutes of data reduction and no solver. Rows not chosen:
+A6 and A8 need runs from different initial fields or boxes (one pair of boxes exists for Couette flow, and is the next
+candidate); A19 is already decided in parallel flow by any normal-stress profile and matters for momentum only in
+2-D flows; A33-A34 have digitized data of limited extent.
+
+Common rules for all three:
+- Scripts in `reports/turbmom_ops/lines/cleanslate/sketches/`, run with `python -I`, reading only the committed files
+  named below; output a `.log` next to the script. Nothing is fitted. Every number is **screen-grade**.
+- Each profile is used on its own source grid; interpolation, where needed, is linear in y on that grid.
+- **Resolution check:** every statistic is recomputed on the source grid thinned to every other point. If it moves
+  by more than 2% (relative), the statistic is reported as unresolved and the verdict for that sub-test is
+  *inconclusive*, not pass or fail.
+- The pass and fail numbers are declared tolerances of this ledger, not physical constants.
+
+### T1. Is there one local algebraic function on the wall side? (rows A16, A17, A18)
+
+*Statement tested.* On the wall-side branch of each flow, N = ν_t/ν is the same function F(ζ) of ζ = y²\|dU/dy\|/ν
+in every parallel wall flow, where y is the distance to the nearest wall.
+
+*Data.*
+- Plane channel Re_τ ≈ 1000 and 5200: `data/wall_budget_dns/channel_lee_moser/LM_Channel_{1000,5200}_{mean,vel_fluc}_prof.dat`
+  (dU⁺/dy⁺ from the mean file column 4, u'v'⁺ from the fluctuation file column 6).
+- Plane Couette Re_τ ≈ 500, 100π box: `data/couette_dns_lee_moser2018/LM_Couette_R0500_100PI_{mean,vel_fluc}_prof.txt`.
+- Pipe Re_τ ≈ 1000: `data/wall_budget_dns/pipe_el_khoury/pipe_1000.dat` (−u'v'⁺ = `uzur+`, dU⁺/dy⁺ = −`dUzdr+`).
+
+*Reduction.* In wall units N = −u'v'⁺/(dU⁺/dy⁺) and ζ = (y⁺)² dU⁺/dy⁺. The wall-side branch of a flow is the range
+from the wall to the first local maximum of ζ(y); its upper end is reported (y⁺ and y/δ) per flow. Only points with
+N ≥ 1 are used (turbulent stress at least the viscous stress, so that the division is not dominated by the sublayer).
+Bins in ln ζ of width 0.1. In each bin holding points of at least two flows, take each flow's median N and form
+R = max/min across flows. R_max is the largest R over all such bins.
+
+*Pass:* R_max ≤ 1.25. *Fail:* R_max ≥ 2.0. Between: partial, reported with the ζ range (and the y⁺, y/δ of each flow)
+where R ≤ 1.25 holds. Also reported, not graded: the largest ζ up to which all four flows agree to R ≤ 1.25.
+
+*What each outcome would mean.* Pass: a three-input local algebraic stress exists on the wall side of these four
+flows, with the outer cut-off (the first maximum of ζ) as the only non-local ingredient. Fail: on the wall side the
+same local inputs give different stresses in channel, pipe and Couette flow, so the wall-side stress needs an input
+outside A18 (a derivative beyond the first, a transported quantity, or a non-local one).
+
+### T2. Does production balance dissipation point by point? (row A29)
+
+*Statement tested.* P/ε = 1 at each point of the log and outer regions of parallel wall flows and the boundary layer.
+
+*Data.*
+- Channel Re_τ ≈ 1000 and 5200: `LM_Channel_{1000,5200}_RSTE_k_prof.dat` (production column 3; dissipation column 8,
+  sign normalised to positive).
+- Couette Re_τ ≈ 500, 100π box: `LM_Couette_R0500_100PI_RSTE_k_prof.txt` (production column 3, dissipation column 8).
+- Pipe Re_τ ≈ 1000: `pipe_el_khoury/pipe_1000.dat`, P⁺ = `uzur+` × (−`dUzdr+`), ε⁺ = −(`D_RR+` + `D_TT+` + `D_ZZ+`)/2.
+- Zero-pressure-gradient boundary layer, Re_θ ≈ 4060: `data/wall_budget_dns/zpg/bud_4060_dns_k.prof` (production
+  column 4, dissipation column 5 with reversed sign; δ = δ99 of the file's grid).
+
+A check run first: ε > 0 at every point used after sign normalisation; otherwise the file is reported unusable.
+
+*Points.* Log region: y/δ ∈ {0.05, 0.10, 0.15, 0.20}, kept only where y⁺ ≥ 30. Outer region: y/δ ∈ {0.3, 0.4, 0.5}.
+δ is the half-height (channel, Couette), the radius (pipe), δ99 (boundary layer).
+
+*Pass (per region, graded separately):* \|P/ε − 1\| ≤ 0.10 at every point of every flow. *Fail:* \|P/ε − 1\| ≥ 0.25 at
+any point. Between: partial, with the points listed.
+
+*What each outcome would mean.* Pass in a region: a rule may set the turbulence scale from the local mean shear there
+without carrying transport. Fail: at those points the energy that sets the stress arrives from elsewhere, so a purely
+local energy statement is wrong there and some non-local input (transport, history, a carried quantity) is required.
+
+### T3. Is the inner mean profile independent of the Reynolds number? (row A22)
+
+*Statement tested.* In the plane channel, U⁺(y⁺) and k⁺(y⁺) do not depend on Re_τ for y⁺ ≤ 100.
+
+*Data.* Channels at Re_τ ≈ 550, 950, 2000 (`data/channel_dns/hoyas_jimenez_Re{550,950,2000}.prof`, U⁺ column 3 and
+u'⁺, v'⁺, w'⁺ columns 4-6, k⁺ = (u'⁺² + v'⁺² + w'⁺²)/2) and Re_τ ≈ 1000, 5200 (`LM_Channel_{1000,5200}_{mean,vel_fluc}_prof.dat`,
+U⁺ column 3, k⁺ column 9). Five Reynolds numbers, two independent codes and groups.
+
+*Points.* y⁺ ∈ {5, 10, 15, 30, 50, 100}. At each point the spread D = (max − min)/mean across the five cases.
+
+*Pass:* U⁺: D ≤ 0.01 at y⁺ ≤ 30 and ≤ 0.02 at y⁺ = 50, 100. k⁺: D ≤ 0.03 at every point. *Fail:* U⁺: D ≥ 0.05 at any
+point. k⁺: D ≥ 0.10 at any point. U⁺ and k⁺ are graded separately. Also reported, not graded: whether the spread is
+monotone in Re_τ (a trend, not noise) and its size compared with the exact total-stress effect y⁺/Re_τ of row A22.
+
+*What each outcome would mean.* Pass on U⁺: a wall boundary condition written in y⁺ alone (wall function, law of the
+wall) is consistent with the data in this range. Fail on k⁺ with pass on U⁺: the mean profile is inner-scaled while
+the energy is not, so any rule that takes its velocity scale from k at the wall (k⁺ fixed at the wall or in the
+log layer) carries an Re_τ dependence that the mean flow does not show.
+
+## 3. Freeze
+
+This file is frozen at the commit that adds it. The tests above are not run until the coordinator acknowledges the
+commit. Changes after the freeze are made as dated amendments below, never by editing §2.
+
+## Amendments
+
+1. 2026-12-12, before any test was run (coordinator GO received; scripts committed before their single run).
+   T3 resolution check: the 2% thinned-grid test is applied to each case's interpolated U⁺ and k⁺ (the measured
+   statistics), not to the spread D, whose relative change has no meaning when D is near zero; the thinned D is
+   printed for information. T1 and T2 apply the check to R_max and to each P/ε as written. Implementation notes, no
+   change of rule: the T1 "first local maximum of ζ" is the first source point whose ζ exceeds both neighbours;
+   Lee-Moser uv is read from the fluctuation file (column 6, sign reversed to give −u'v'⁺); the y⁺ = 0 wall point is
+   excluded before forming N.
+
+2. 2026-12-12, outcomes of the single runs of T1-T3 (scripts at 7a7330a, unchanged; logs in `sketches/`). All
+   **screen-grade**. Procedural note: the first invocation with `python -I script.py` stopped at the import of the
+   shared loader (`-I` removes the script's directory from the path) before any number was computed; the same
+   committed scripts were then run once each with the directory added explicitly
+   (`python -I -c "import sys,runpy; sys.path.insert(0,'.'); runpy.run_path(...)"`). No thinned-grid check moved a
+   statistic by more than 2% (largest 0.13%), so no sub-test is inconclusive.
+   - **T1 FAIL** (A18, wall-side branch). R_max = 5.41 (thinned 5.41). The four flows agree within R ≤ 1.25 from the
+     lowest common bin (ζ ≈ 66, y⁺ ≈ 14) up to ζ ≈ 300 (y⁺ ≈ 120 in every flow); beyond that they separate in the
+     order of y/δ at equal ζ (at ζ ≈ 570: channel 1000 N = 61 at y/δ = 0.21, channel 5200 N = 83 at y/δ = 0.04,
+     Couette N = 110 at y/δ = 0.51, pipe N = 53 at y/δ = 0.20). Reading: on the wall side, the local inputs
+     (y, |dU/dy|, ν) fix the stress only below y⁺ ≈ 120; above, a further input that varies with y/δ, or with the
+     flow at equal y/δ, is needed. Row A18 verdict: **tested, fails** beyond y⁺ ≈ 120 (holds to R ≤ 1.25 below it).
+   - **T2 PARTIAL in both regions** (A29). Log region: max |P/ε − 1| = 0.124 (pipe 1000, y/δ = 0.05); 3 of 19 points
+     beyond 0.10, none beyond 0.25; all three exceedances are at y⁺ ≈ 50-64 with P/ε ≈ 0.88-0.90. Outer region
+     (0.3-0.5): max 0.178 (pipe, y/δ = 0.5, P/ε = 0.82); 4 of 15 beyond 0.10, none beyond 0.25; the sign of the
+     imbalance differs by flow at y/δ = 0.5 (pipe 0.82, channel 5200 0.92, Couette 1.05, boundary layer 1.15).
+     Row A29 verdict: **tested, holds to ±18% on 0.05 ≤ y/δ ≤ 0.5 in five flows, not to ±10%**; the departure in the
+     outer region changes sign between flows.
+   - **T3 U⁺ PASS, k⁺ FAIL** (A22). U⁺: max spread 0.57% over Re_τ 550-5200 at y⁺ ≤ 100, not monotone in Re_τ (the
+     two codes interleave). k⁺: spread 19.3-52.4% at every point from y⁺ = 5 to 100, monotone increasing with Re_τ at
+     every point (y⁺ = 15: 4.68 at 550 to 5.75 at 5200; y⁺ = 100: 2.84 to 4.78). Row A22 verdict: **tested; inner
+     scaling holds for U⁺ to 0.6% and fails for k⁺ by 20-50%** on 5 ≤ y⁺ ≤ 100.
+
+3. 2026-12-12, two exact rows added on paper and the second round of tests frozen (T4-T6), before any of them is
+   run and before the negatives ledger is opened. Scripts are committed with this amendment; each runs once after
+   the coordinator's acknowledgement.
+
+   **New rows.**
+
+   | # | Statement | Status |
+   |---|---|---|
+   | A36 | **In a fully developed parallel flow the mean profile fixes the momentum flux exactly.** From A13, −⟨u'v'⟩(y) = ν U'(0)(1 − y/h) − ν U'(y) in the channel (U'(0) and h replaced by the Couette and pipe forms of A13); in a temporally developing 1-D flow, ⟨u'v'⟩(y, t) = ∫ ∂_t U dy from the symmetry plane or free stream. So on every *realised* parallel state a map from the mean field to −⟨u'v'⟩ exists and is a non-local functional, and for steady parallel flows it uses the mean field at one time only. The content of a closure in parallel flows is therefore not whether that map exists (A15) but which mean profile the flow selects. Parallel-flow data can refute A15 for the momentum flux only through the normal stresses, which do not enter the streamwise momentum balance there. | exact |
+   | A37 | **In a steady 2-D mean flow the mean velocity fixes the Reynolds stress only up to one scalar field.** With U and V known, the two mean momentum equations constrain the four unknown fields P, τ_xx, τ_yy, τ_xy (τ_zz does not enter); absorbing the isotropic part into P leaves three fields (P*, τ_xx − τ_yy, τ_xy) under two equations, so one scalar field (with its boundary data) is free. Even exact knowledge of the realised mean does not determine the stress in 2-D. A rule must choose that free field, and that choice is a statement beyond the equations. | exact |
+
+   **T4. Does the periodic box length change the Couette statistics? (rows A8; A15 for non-momentum stresses)**
+   Data: `data/couette_dns_lee_moser2018/LM_Couette_R0500_{020PI,100PI}_{mean,vel_fluc,vel_fluc_stdev,RSTE_k,RSTE_k_stdev}`.
+   Quantities U⁺, u'u'⁺, v'v'⁺, w'w'⁺, −u'v'⁺, k⁺, P⁺, ε⁺ at every grid point with y⁺ ≥ 5. rel = \|a − b\|/(\|a + b\|/2);
+   z = \|a − b\|/√(σ_a² + σ_b²) from the authors' standard-deviation files (none exists for U⁺).
+   *Pass (A8 holds):* every quantity at every point has rel ≤ 0.02 or z ≤ 3. *Fail:* some quantity has rel > 0.10 and
+   z > 5 on 5 or more consecutive grid points. Otherwise partial, with the failing quantities and heights.
+   *A15 reading:* if U⁺ agrees to 2% everywhere while a normal stress or k fails, the pair is a mean-equal,
+   stress-different pair for the non-momentum components (−u'v' is tied to U by A36 and cannot differ).
+   Resolution check: the comparison is pointwise on one shared grid, so thinning only removes comparison points; it is
+   reported for information and cannot make T4 inconclusive.
+
+   **T5. With u_τ and h as declared non-local inputs, is the outer eddy viscosity independent of Re_τ? (rows A16
+   with declared non-local inputs, A23)** Data: channels Re_τ 550, 950, 2000 (`data/channel_dns/hoyas_jimenez_Re*.prof`,
+   −u'v'⁺ from column 11, sign normalised to positive) and 1000, 5200 (Lee & Moser, as T1). G = ν_t/(u_τ h) =
+   N/Re_τ, with dU⁺/dy⁺ taken from the exact balance A13, dU⁺/dy⁺ = (1 − y/h) − (−u'v'⁺), so that no derivative is
+   taken numerically; Re_τ from the grid (y⁺/(y/h) at the last point). Points y/h ∈ {0.2, 0.3, …, 0.8}.
+   D = (max − min)/mean across the five cases. *Pass:* D ≤ 0.10 at every point. *Fail:* D ≥ 0.30 at any point.
+   Resolution: every other source point; a change of more than 2% in any case's G makes T5 inconclusive.
+   *Disclosure:* the T1 log printed N for Lee-Moser 1000 and 5200 at a few outer heights (for example N ≈ 76 at
+   y/h ≈ 0.35 in channel 1000, i.e. G ≈ 0.076); two of the five cases are therefore partly seen. The Hoyas-Jiménez
+   cases are not.
+
+   **T6. Does the initial condition enter the self-similar state only through the growth rate? (rows A6, A34; A15
+   for non-momentum stresses)** Data: `data/plane_wake_moser1998/fig5_normal_stresses.csv` (unforced and weakly
+   forced temporal wakes, stresses/U0², growth rates β = 0.12 and 0.21 as tabulated in that directory's README, a
+   property of the named data, not a model constant) and `data/mixing_layer_rogers_moser1994/fig14_normal_stresses.csv`
+   (TBL and FTBL temporal mixing layers, stresses/ΔU², growth rates both ≈ 0.014 per that README). For each of
+   u'², v'², w'²: integral I over the common digitised range (linear interpolation, 400 points). Wake:
+   Q = (I_wf/0.21)/(I_unf/0.12), i.e. the stresses rescaled by the growth rate, the scaling that the momentum balance
+   makes exact for −u'v' (A36). Mixing layer: Q = I_FTBL/I_TBL. *Pass:* all three Q in [0.85, 1.15]. *Fail:* any Q
+   outside [0.67, 1.5]. Each flow graded separately. Resolution (digitised by eye, reading error ±0.0007 to ±0.002):
+   every other digitised point; a change of any Q by more than 5% makes that flow inconclusive.
+   *Meaning:* pass says that the memory of the start is carried by one number, the growth rate, which is itself fixed
+   once the shear stress level is (A36), so a rule needs one extra input, not a history. Fail says that the
+   self-similar state remembers its start in more than one number. *Disclosure:* the wake README states that U0²
+   scaling does not collapse the stresses and that U0²β collapses −u'v'; the β-scaled normal stresses are not stated
+   there, and no value of the two csv files has been looked at.
+
+   **Rows not tested this round.** A4 (ergodicity): every committed DNS file averages over time and the homogeneous
+   directions together, and no file gives the two separately, so no committed data can test it; it stays untested.
+   A6 in its initial-field form for wall flows: no committed pair of runs from different initial fields.
+
+4. 2026-12-12, before T4-T6 are run.
+   - **Novelty ratings** (independent prior-art check run by the coordinator; shallow search): A18 paper negative
+     **N1** (the textbook objection that a mixing length gives zero eddy viscosity at a velocity maximum, generalised
+     by one step of dimensional analysis). A22 paper negative **N0** (the exact channel balance; first inner
+     correction in Afzal & Yajnik 1973, Monkewitz & Nagib 2023). Both stand as ledger rows; neither is new.
+   - **A15: tolerance and pairs, stated by rule** (the coordinator's request, answered from file lists and READMEs
+     only). *Same mean field* means: same geometry and the same imposed Reynolds number, and the mean velocity in
+     the problem's own units agrees to 2% (relative) at every point with y⁺ ≥ 5 (wall flows) or over the
+     similarity profile (free shear). *Pairs compared*: every committed pair of runs of one geometry at one Reynolds
+     number that differ only in artificial data (box) or in the initial field. From the data listing these are:
+     (i) Lee-Moser Couette 20π / 100π (T4; mean checked from the files); (ii) Moser-Rogers-Ewing unforced /
+     weakly forced wake and (iii) Rogers-Moser TBL / FTBL mixing layer (T6; the mean profiles are not committed, so
+     "same mean" rests on the READMEs' statement that the mean shapes collapse, and T6's A15 reading is
+     conditional on it). The strongly forced cases (GTBL, strongly forced wake) are excluded because their READMEs
+     say they are not truly self-similar. No other committed pair meets the rule; parallel-flow pairs can only
+     bear on the normal stresses (A36).
+
+5. 2026-12-12, outcomes of the single runs of T4-T6 (coordinator GO 19:25 UTC; scripts at dbc2c0e, unchanged; logs in
+   `sketches/`). All **screen-grade**. Verdicts follow the frozen rules.
+   - **T4 PARTIAL** (A8). Couette Re_τ 501/503, 20π vs 100π box. U⁺ agrees to 0.25% everywhere; −u'v'⁺ to 0.6%;
+     the normal stresses and k to 2.8% or better, all within 1.7 of the authors' combined standard deviations;
+     ε to 3.4% (z ≤ 2.75). Production fails the pass rule at 25 of 113 points, all in the core (y/δ ≳ 0.8), by up to
+     8.4% with z up to 6.9, i.e. beyond sampling error but below the 10% fail line: the box length changes the core
+     mean shear (P⁺ = −u'v'⁺ dU⁺/dy⁺ with −u'v'⁺ equal to 0.6%) by up to about 8% while the mean velocity agrees to
+     0.25%. Row A8 verdict: **tested; holds to 3% for velocity, stresses and dissipation; the core shear depends on
+     the box by up to ~8% (significant)**. A15 reading: no mean-equal, stress-different pair (no normal stress
+     fails).
+   - **T5 FAIL by the frozen rule, but the test is defective; no verdict on A23 or A16.** D = 0.47 to 2.89. The
+     failure is caused by the frozen reduction, not by the data's physics: dU⁺/dy⁺ was taken from the exact balance
+     as (1 − y/h) − (−u'v'⁺), a small difference of two numbers near 1 in the outer region at high Re_τ. The log's
+     information line shows it: Lee-Moser 5200 at y/h = 0.5, dU⁺/dy⁺ = 0.00115 from the file and 0.00341 from the
+     balance (a factor of 3); for Lee-Moser 1000 they agree to 0.4%. A post-hoc diagnostic (not part of any frozen
+     test, run after T5 to explain it) gives the residual of the total-stress balance in the Lee-Moser 5200 files
+     as −2.1 × 10⁻³ τ_w, nearly uniform over 0.3 ≤ y/h ≤ 0.7, against dU⁺/dy⁺ ≈ 1 × 10⁻³ there; for Lee-Moser 1000
+     it is 10⁻⁵ to 2 × 10⁻⁴. The Hoyas-Jiménez Re_τ 2000 values at y/h = 0.7-0.8 (G = 0.12, 0.30) jump in the same
+     way. Lesson recorded: an exact identity used as a data reduction can be ill-conditioned; check the condition
+     number (here the ratio of the balance residual to the term solved for) before freezing. Rows A16 (non-local
+     inputs) and A23 stay **untested**; a corrected test (dU⁺/dy⁺ from the files or from the mean profile, with the
+     balance residual reported) needs a new freeze.
+   - **T6 wake FAIL; mixing layer PARTIAL** (A6, A34). Wake, after rescaling by the growth rate: Q(u'²) = 1.12,
+     Q(w'²) = 0.82, Q(v'²) = 2.36 (unscaled v'² ratio 4.1); thinned within 0.5%. The weakly forced wake carries
+     2.4 times the wall-normal energy that the growth rate accounts for, so its self-similar state remembers the start
+     in more than one number. Mixing layer at equal growth rate: Q = 0.98 (u'²), 1.18 (v'²), 0.87 (w'²): the
+     component split differs by up to 18% at the same growth rate. Rows A6/A34 verdict: **tested; the start is not
+     carried by the growth rate alone in the temporal wake (v'² off by 2.4×); in the mixing layer the difference is
+     within ±18%**. A15 reading, conditional on the READMEs' statement that the mean shapes collapse: the wake pair is
+     a mean-shape-equal pair whose normal stresses differ after every scaling the momentum balance supplies.
+
+6. 2026-12-12, after T4-T6. Isolation lifted by the coordinator (19:25 UTC); the negatives ledger
+   `reports/turbmom_ops/discriminator/assumptions.md` (project rows #1-#60) read for the first time. Which of this
+   ledger's rows the project had already tested (P = project row numbers; "—" = no project test found there):
+
+   | This ledger | Project rows | Relation |
+   |---|---|---|
+   | A4, A5, A6 (initial field), A7, A30, A32, A33 | — | not tested by the project |
+   | A8 (box) | #2 ("box changes it by up to 7%", Lee-Moser Couette) | consistent with T4 (core shear up to ~8%) |
+   | A15, A36, A37 | requirements.md input-sufficiency facts; D39 (#18-#22) | A36/A37 are new rows here; D39's finding (no unique 2-D form of a 1-D rule) is what A37 §4 predicts for any 1-D rule |
+   | A16, A18 (locality) | #14, #15, #31 | #31: channel/pipe at identical τ(η) and W differ 1.13-1.30 in N; T1 shows the same separation above y⁺ ≈ 120 (pipe below channel) |
+   | A17 (wall distance) | #18-#22, #40-#44 | tested and broken in 2-D by the project (ownership); not re-tested here |
+   | A19 (Boussinesq) | #8 (untested) | untested in both ledgers |
+   | A22 (inner scaling) | #2 (k⁺ = 4.17 in the log layer), #7 | **T3 contradicts a fixed log-layer k⁺**: at y⁺ = 100, k⁺ = 2.84 (Re_τ 550), 3.48 (1000), 4.09 (2000), 4.78 (5200), monotone; reported to the coordinator |
+   | A23, A25, A26 (outer scaling, universality) | #12, #26-#28, #31, #4, #55 | tested and broken or strained by the project; T5 here was defective |
+   | A28 (ε from k and one length) | #2, #6 | partly tested by the project |
+   | A29 (P = ε) | #16 (P/ε < 1 assumed below the stress peak) | T2: P/ε 0.88-0.91 at y⁺ ≈ 50-64 in four flows, consistent with #16's premise |
+   | A31 (gradient transport of k) | #1 | tested and broken by the project off the log layer; not re-tested |
+   | A34 (forgetting the start) | requirements.md data fact (MRE wake β 1.75×) | T6 adds that the β-scaled v'² still differs by 2.4× |
+
+   Ledger now: 37 rows; tested by this line: A8, A18, A22, A29, A6/A34 (T1-T4, T6); defective: T5 (A16 non-local, A23).
+   A37 written out for the 2-D families in [A37_two_dimensional_freedom.md](A37_two_dimensional_freedom.md) (exact,
+   symbolic check `sketches/a37_check.py`).
+
