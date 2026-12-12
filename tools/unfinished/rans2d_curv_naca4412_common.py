@@ -35,12 +35,12 @@ import warnings
 
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 from turbmom import rans2d_airfoil as A  # noqa: E402
 from turbmom import rans2d_curv as C  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "..", "data", "tmr_naca4412")
+DATA = os.path.join(HERE, "..", "..", "data", "tmr_naca4412")
 ALPHA = 13.87
 NU = 1.0 / 1.52e6
 LEVELS = {"113x33": 4, "225x65": 2, "449x129": 1}
