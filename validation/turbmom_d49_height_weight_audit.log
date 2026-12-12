@@ -1,0 +1,26 @@
+D49 map reweighting: log/core l_m/w on common intervals without extrapolation
+Re_tau 547: core interval 0.3500-0.5356
+  y+  30 y    : log 0.2370 core 0.2231 ratio 1.0627 grid change 0.29%, error floor 2.82%
+  y+  30 ln(y): log 0.2330 core 0.2229 ratio 1.0453 grid change 0.30%, error floor 1.99%
+  y+  40 y    : log 0.2428 core 0.2231 ratio 1.0886 grid change 0.28%, error floor 4.03%
+  y+  40 ln(y): log 0.2413 core 0.2229 ratio 1.0826 grid change 0.30%, error floor 3.75%
+  y+  50 y    : log 0.2465 core 0.2231 ratio 1.1049 grid change 0.25%, error floor 4.77%
+  y+  50 ln(y): log 0.2460 core 0.2229 ratio 1.1034 grid change 0.26%, error floor 4.70%
+  y+  60 y    : log 0.2488 core 0.2231 ratio 1.1154 grid change 0.20%, error floor 5.24%
+  y+  60 ln(y): log 0.2487 core 0.2229 ratio 1.1156 grid change 0.20%, error floor 5.25%
+  y+  80 y    : log 0.2500 core 0.2231 ratio 1.1208 grid change 0.34%, error floor 5.48%
+  y+  80 ln(y): log 0.2500 core 0.2229 ratio 1.1216 grid change 0.34%, error floor 5.52%
+  y+ 100: empty log interval
+Re_tau 2004: core interval 0.3500-0.5308
+  y+  30 y    : log 0.2755 core 0.2217 ratio 1.2426 grid change 0.02%, error floor 10.62%
+  y+  30 ln(y): log 0.2638 core 0.2215 ratio 1.1908 grid change 0.07%, error floor 8.50%
+  y+  40 y    : log 0.2795 core 0.2217 ratio 1.2606 grid change 0.01%, error floor 11.33%
+  y+  40 ln(y): log 0.2771 core 0.2215 ratio 1.2512 grid change 0.03%, error floor 10.96%
+  y+  50 y    : log 0.2813 core 0.2217 ratio 1.2685 grid change 0.00%, error floor 11.64%
+  y+  50 ln(y): log 0.2824 core 0.2215 ratio 1.2749 grid change 0.02%, error floor 11.88%
+  y+  60 y    : log 0.2819 core 0.2217 ratio 1.2711 grid change 0.00%, error floor 11.74%
+  y+  60 ln(y): log 0.2841 core 0.2215 ratio 1.2826 grid change 0.02%, error floor 12.18%
+  y+  80 y    : log 0.2818 core 0.2217 ratio 1.2709 grid change 0.00%, error floor 11.73%
+  y+  80 ln(y): log 0.2846 core 0.2215 ratio 1.2847 grid change 0.01%, error floor 12.26%
+  y+ 100 y    : log 0.2811 core 0.2217 ratio 1.2676 grid change 0.03%, error floor 11.59%
+  y+ 100 ln(y): log 0.2836 core 0.2215 ratio 1.2805 grid change 0.03%, error floor 12.09%
