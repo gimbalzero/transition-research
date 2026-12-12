@@ -436,3 +436,24 @@ floor (`sketches/s10_conv_verbose.py`); reported to the coordinator for the nume
 100, da Silva & Pereira 2008 about 120 (Crossref abstract; paper not read). Their k_peak/U_c²: 0.127, 0.129, 0.073.
 Not monotone in Re_λ (50 and 100 agree), so Reynolds number alone does not explain dSP's low value; initial
 conditions or the dSP normalisation remain the candidates. Nothing follows until the dSP paper is read.
+
+### 2026-12-12, reading R1 (no test declared; a data reading, screen-grade): a fourth temporal plane-jet DNS
+
+Er, Laval & Vassilicos (2023), "Length scales and the turbulent/non-turbulent interface of a temporally developing
+turbulent jet", J. Fluid Mech. 970, A33, doi:10.1017/jfm.2023.654; open accepted version on HAL
+(https://hal.science/hal-04201069/file/Er-JFM-2023-Accepted-Version.pdf). Read: §2, §4, §5.1-5.2, figs 2-4. Temporal
+planar jet, five-member ensemble, Re_λ 45-65 at the centreplane; self-similar for t/T_ref 30-100.
+- Fig. 4a (read by eye from the 130-dpi render, ±0.005): centreplane K₀/u₀² ≈ 0.072-0.075 and K₀/R₀ ≈ 2.5, where
+  R₀ = ⟨u′v′⟩_max, so R₀/u₀² ≈ 0.029.
+- §5.1: dδ²/dt = A U_J H_J with A ≈ 0.058 and u₀δ = U_J H_J/2 (fig. 4b normalisation), so
+  S_T = (1/u₀) dδ/dt = A U_J H_J/(2 u₀ δ) ≈ 0.058. (The factor uses fig. 4b's (u₀δ)/(U_J H_J/2) ≈ 0.98; not checked
+  against their eq. 3.6, which I did not read.)
+Comparison on the centreplane (k_axis/U_c²): vRH 0.110, Cimarelli 0.107; Er 0.072-0.075; dSP about 0.073 (overlay
+at y/b 0.27); spatial GW76 overlay and RC85 0.06-0.08, Stanley DNS 0.090 (0.08 with its v′ corrected).
+Reading: the temporal DNS split into two families. vRH and Cimarelli (sharing an author) are about 1.5 times more
+energetic. Er (an independent group) and dSP sit with the spatial jets. All four temporal DNS have S_T 0.058-0.072,
+below the spatial jet's 0.10-0.11. So the jet/wake gap in S is robust across the temporal sources, but the intensity
+difference is not: on Er's numbers the temporal jet has the spatial jet's intensity and about 1.2 times its peak
+shear stress (0.029 against 0.0234), i.e. a different stress structure. With S9 already withdrawn, this reverses the
+lean of S9: the gap may sit in the structure (a₁), not the intensity. Undecided until the families are explained
+(initial conditions, domain size, averaging window). Nothing here is evidence.
