@@ -62,3 +62,24 @@ stable in sign, report raw results and separately check linear
 interpolation on full and half grids to 2% for central estimates.
 Seen before declaration: D52 and its audit, including P/ε, earlier
 τ/k comparisons, R67 summary and I17 negative. No fresh targets.
+
+## Decision — dropped at audition
+
+[Check](../../../../../validation/turbmom_alignment_transport.py) and
+[output](../../../../../validation/turbmom_alignment_transport.log).
+On the native grid the 20π box needs C=5.360 at y/h=0.500 and 2.723 at
+0.956. Its adverse envelopes are [4.404,6.472] and [2.229,3.308].
+The 100π box needs 5.364 and 2.878 with envelopes [4.740,6.058] and
+[2.480,3.333]. The larger lower endpoint exceeds the smaller upper
+endpoint by at least 33% on all six samplings. The sign is stable.
+Interpolated estimates change by less than 0.05% on alternating grids.
+These are station checks, not a DNS grid refinement. Both boxes share
+one code and Reynolds number.
+
+A1 fails the declared test with the true variances and energy supplied.
+The missing combined term cannot be represented by a single constant
+times the inverse energy lifetime times ρ in both locations. A different
+mean-streamline relaxation time multiplier common to all points cannot
+help since Dρ vanishes. This test cannot distinguish redistribution from
+spatial transport. It does not rule out transported phase information.
+No score, no derivation admission, no change to a benched line.

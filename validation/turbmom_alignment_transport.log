@@ -1,0 +1,21 @@
+020PI sampling, y/h, inferred C [lo, hi], interpolated C, relative gap
+1/0 0.500159 5.35997 [4.40391, 6.47165] 5.36105
+1/0 0.955869 2.72339 [2.22930, 3.30779] 2.73175
+relative gap +0.33138, interpolation drift 0.000000
+2/0 0.500159 5.35997 [4.40391, 6.47165] 5.36104
+2/0 0.955869 2.72339 [2.22930, 3.30779] 2.73281
+relative gap +0.33138, interpolation drift 0.000387
+2/1 0.489276 5.43264 [4.46256, 6.55915] 5.36104
+2/1 0.943273 2.74132 [2.24459, 3.32874] 2.73302
+relative gap +0.34062, interpolation drift 0.000465
+100PI sampling, y/h, inferred C [lo, hi], interpolated C, relative gap
+1/0 0.500159 5.36366 [4.74043, 6.05841] 5.36465
+1/0 0.955869 2.87828 [2.48001, 3.33327] 2.88631
+relative gap +0.42216, interpolation drift 0.000000
+2/0 0.500159 5.36366 [4.74043, 6.05841] 5.36465
+2/0 0.955869 2.87828 [2.48001, 3.33327] 2.88730
+relative gap +0.42216, interpolation drift 0.000343
+2/1 0.489276 5.43093 [4.78602, 6.15038] 5.36440
+2/1 0.943273 2.89550 [2.50331, 3.34296] 2.88744
+relative gap +0.43167, interpolation drift 0.000393
+screen only: reject A1
