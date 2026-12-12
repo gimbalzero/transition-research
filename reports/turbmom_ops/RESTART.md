@@ -591,3 +591,15 @@ of a percent between machines). An agent is diagnosing both on branch `infra/run
 green, then audit the benchmark against the scout's frame points; the next strategy review is due at the next
 heartbeat.
 
+**Status note, 2026-12-12 00:15 UTC.** The diagnosis of the runner-dependent logs
+([walljet_march_convergence.md](walljet_march_convergence.md)) found that `walljet.march`'s per-step Picard iteration
+hits its cap of 40 in most steps, that the scored Result 61 wall-jet values change with the cap (S from failing to
+inside its band, y_m/y_1/2 from passing to failing, in the diagnosing agent's own runs, not in a committed log), and
+that the peak height is read at a grid node. The wall-jet rows of every model are therefore marked NOT CONVERGED in
+verification.md, `r61_gridcheck.md`'s wall-jet conclusions are withdrawn, and D44's statement that the wall-jet
+spreading decides the free-shear incompatibility is open. The scorer, the bands and the bar are unchanged. Next: a
+claim-lane result that makes the march converge behind an option (defaults unchanged), interpolates the peak,
+passes the two-resolution check and rescores the wall-jet rows of all three models; reservation and judge GATE
+first. The curv_channel and D42 log fixes are merged. Also open: the coarse channel grid can run to its iteration
+cap on some rounding paths.
+

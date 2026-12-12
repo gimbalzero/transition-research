@@ -47,6 +47,8 @@ To cite this work, use [CITATION.cff](CITATION.cff) (the "Cite this repository" 
 **What it does not measure.** It counts outcomes, not understanding: a rule can pass rows for the wrong reason, which is why held-out checks are shown separately and every result is audited. 100% on this benchmark would mean the stated families are covered, not that turbulence is solved.
 <!-- progress:end -->
 
+> **Caveat, 2026-12-12.** The wall-jet rows are under re-check: the marching solver's inner iteration does not converge at its default setting, and the scored wall-jet values change when it is made to ([diagnosis](reports/turbmom_ops/walljet_march_convergence.md)). The bar above still uses the old values. It will be recomputed when the re-check is judged, and it may go down. Findings that lean on the wall-jet spreading (the free-shear row of the table below) are open until then.
+
 ### Where it stands (2026-12-11)
 
 **No single rule covers the benchmark.** The best one, Result 61, is an algebraic mixing length with five constants
