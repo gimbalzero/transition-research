@@ -3,6 +3,43 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-12, about 16:45 UTC (seventh entry)
+
+1. **Movement.** There has been none for a seventh review: the bar is at 45.2% and held-out at 1/8; CI is green.
+   - R106 was judged UPHELD WITH LIMITS. Its would-be bar is a convention, not a finding: scored on the refined
+     values, Result 61 stays at about 44%. 8 of its 11 logs reproduce. R1, R2y and R5 timed out under CPU contention
+     and are replaying again without a time cap. Merge follows.
+   - The phase-correlation import (owner-authorised) is merged and judged UPHELD WITH LIMITS. It adds exact
+     input-sufficiency facts to requirements.md and scores nothing.
+2. **Negatives in a row.** There are no new physics attempts, because all three challenger lines are benched. Over
+   the last 48 hours the lines produced judged negatives only: D45, D48, D49, D51 and D52, plus the killed auditions
+   I12, I13, I16 (as D52), I17, A8 and F2. They are useful as constraints and moved nothing.
+3. **Due for change: yes, the direction.** Separated flows are a quarter of the bar and score 0/5 for every column.
+   - The reason is not physics alone. The 2-D solvers exist and are verified: rans2d for the step, rans2d_curv for
+     the hill and hump. S-A's step x_r is grid-converged (6.30 and 6.19 H, within 2%), and the hump matches CFL3D
+     within 2% on two grids.
+   - No per-row scorecard log feeds the separated rows into the bar, so even the reference models read 0. The
+     incumbent, Result 61, has no unique 2-D definition (D39), so it cannot score there at all.
+   - Every line so far has worked inside the other three families, where a row is worth 0.74-2.27 points. A perfect
+     rule there tops out near 75%.
+4. **The frame.** The bar is the right goal, but the work has been aimed at the part of it that is already mostly
+   solved.
+   - The hump HUNTs give the first data-backed constraint on the separated family: in the flank the stress-to-strain
+     relation is local, the scale is not, and ν_t follows the fluid.
+   - The exact phase facts say an exact closure needs more than reduced statistics. They do not block a stationary
+     rule.
+5. **Recommendation: change of direction, toward the separated family.**
+   - (i) Commission an infrastructure child, with no physics, to score the step, hill and hump rows for every column
+     that has a 2-D definition: the references, and the Principle if it extends. Use frozen bands, the two-grid check
+     and committed logs. This makes the bar honest about who can win there; it does not move the best single rule.
+   - (ii) The next line must be a rule defined in 2-D from the start, whose first test is the committed hump and step
+     profiles. The scout has been asked for such charters (16:30). The best survivor of its kill test is admitted as
+     the only active line; the benched lines stay benched.
+   - (iii) Finish R106, then the judged rescoring with one reading convention.
+   - (iv) Separately decide whether the cylinder row needs an unsteady solver. Without one, 100% is unreachable by
+     construction.
+   - This changes direction, not the goal or the benchmark. The owner is told.
+
 ## 2026-12-12, about 12:50 UTC (sixth entry)
 
 1. **Movement.** There has been none for a sixth review: the bar is at 45.2% and held-out at 1/8.
