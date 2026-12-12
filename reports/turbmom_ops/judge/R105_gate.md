@@ -45,3 +45,58 @@ WORDING GAPS TO CLOSE: one grid definition plus a baseline value; precedence amo
 
 NOT CHECKED: sigma.py 860-940 in detail; run times; tests; I ran no scripts (GATE mode needs none).
 ```
+
+## Report 2 (2026-12-12, revision 2 at 529542c)
+
+```
+JUDGE REPORT  mode=GATE  item=R105  commit=529542c
+VERDICT: NOT FROZEN
+Reason: when the reference run is C(a) or C(b), verdicts 4 and 5 call for runs that are not frozen, and B1 can only produce verdicts 3 or 5 under the plain scheme, so the ordered list cannot always be decided from the frozen runs.
+
+FINDINGS (most serious first)
+1. Runs needed by the verdicts are missing. R105.md defines S* as coming from "A cap 1000 ... otherwise C(b) ... otherwise C(a)". But C is run only on (G0, 0.005) (R105.md, run C). Verdict 4 ("reference scheme's S on (G0,0.0025) or on G(1801)"), verdict 5 (G0 at 0.0025) and the separate outer-grid report (G(226) and G(1801)) therefore have no runs when the reference is C(a) or C(b). F repeats only the A cap-1000 run, so verdict 5's check "F agree with S*" compares against a different scheme. B1 runs only the plain cap-1000 scheme. The diagnosis says about 9% of steps cycle at cap 400. If that holds, B1 will not be a converged run, and both verdict 3 and verdict 5 become unreachable whenever A fails and C(b) succeeds. Upheld is not rigged out, but it is reachable only if the plain scheme converges.
+2. The order contradicts itself. Verdict 3 does not exclude a flagged B1, yet verdict 6 lists "a flagged B ... run" as UNDECIDED. Under first-match-wins, verdict 3 fires first. Verdict 1's sentence "not solved by any scheme tried" is false when the trigger is "reference run is flagged", and false when B1 or F is a converged run.
+3. Verdict 4 does not require the refined-grid reference runs to be converged runs. Reading A: an unconverged cap-1000 run on a refined grid still counts. Reading B: it does not.
+4. Verdict 2 is labelled R3, but A cap 1000 and C(a) share the same fixed-point equations: under-relaxation does not change the fixed point (walljet.py:199). Two converged runs that disagree are therefore two fixed points, which is R2. The order is decidable, but the label claims more than it can show. The file also does not say which verdicts refute the claim; only verdict 3 says so.
+5. Verdict 5 can be reached with only one scheme converged. That is not enough for the claim's "does not depend on the iteration scheme". It also needs no outer-grid convergence, while r61_gridcheck shows 0.0586 at N_out 7201.
+6. Smaller forks:
+   - Option (a) does not say whether the 30-iteration initial loop (walljet.py:172) also changes.
+   - The flag on B1 does not say whether records before the restart belong to its history (the flag uses M[5:]).
+   - The 0.5% in verdict 5 is not tied to the 2% formula.
+   - The "base commit" for the bit-identity control is unnamed.
+   - The list of logs under 30 minutes is chosen after the fact.
+   - R105.md says sigma.py gets "a Picard-cap option". It already has one (sigma.py:672, `picard=50, ptol=1e-8`).
+7. The tested assumption is not a row in discriminator/assumptions.md, so this assumption test cites no ledger entry.
+
+CLOSED from report 1 (verified):
+- Item 1: G0 and G(N) are defined, and the baseline is a same-machine cap-40 run.
+- Item 2: the 2.0-2.1 band, record position, step population, ptol, a catch-all and the flag handling are all present.
+- Item 3: there is now a precedence order.
+- Item 5: E has readings.
+- Item 6: F is added.
+- Item 7: options (b), the parabola and the restart point are defined.
+- Item 8: the controls are now checks.
+- Item 10: the seen section now holds the omitted numbers.
+- Item 9: R104_design.md at 529542c has sha1 cf754108, identical to bfcf298. R105_design.md is the 7ad99bc text with a new heading and a note; the fenced report is unchanged.
+- Items 4 and 2 are only partly closed: see findings 1 and 2.
+- Verdict 3 before 4 and 5 is defensible: a converged sharp B1 on the scored grid refutes the claim at that grid, whatever happens under refinement.
+
+(d) No change to a default, the scorer, a band or the bar. All new options sit behind defaults, and the bit-identity check is frozen.
+
+WORDING GAPS TO CLOSE:
+- Which scheme B, F and the A refinement runs use when the reference is C(a) or C(b), or what verdict follows when those runs do not exist.
+- Whether verdict 3 excludes a flagged B1.
+- The convergence requirement in verdict 4.
+- Which verdicts refute the claim.
+- The scope of option (a).
+- B1's record history for the flag.
+- The 0.5% formula.
+- The base commit.
+
+WHAT THE RESULT MAY CLAIM: per-step convergence and the cap, scheme and restart dependence of r61 S and y_m on G0.
+WHAT IT MAY NOT CLAIM: outer-grid-converged values; rescored rows; blindness; scheme independence from one converged scheme.
+
+NOT CHECKED: I ran no scripts. I did not check run times, the test suite, or sigma.py past the stop test.
+
+Files: /home/user/transition-research/reports/turbmom_results/R105.md, /home/user/transition-research/src/turbmom/walljet.py, /home/user/transition-research/src/turbmom/sigma.py, /home/user/transition-research/reports/turbmom_ops/discriminator/R104_design.md
+```
