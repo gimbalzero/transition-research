@@ -1,0 +1,9 @@
+degree 3: constant -194/225, cosine -13/9
+degree 5: constant 154723248919/83587140000, cosine 6390357331/1837080000
+For all 0 < eps <= 1/50: derivative < -1, unique zero in (-0.602,-0.592).
+eps=0.0001 norm=0.001575 force error=1.38682e-12 derivative error=6.79542e-11
+intercept=-0.862222204 slope=-1.444444410
+zero estimate=-0.596923078 radius=9.60106e-13
+eps=0.02 norm=0.323926 force error=0.0064679 derivative error=0.316927
+intercept=-0.861481806 slope=-1.443053028
+zero estimate=-0.596985550 radius=0.0044821

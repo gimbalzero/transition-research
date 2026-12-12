@@ -651,3 +651,40 @@ on its lead's recommendation; the owner's question on exact nonlinear constraint
 and logged as backlog I14, not admitted (published bounds miss Couette friction by 11-16 times). Only `wildcard` is
 active (I12 audition, sketches pushed, report awaited). R105 control replays and R106 (preliminary verdict pushed,
 R5 running) have not reported finals.
+
+**Status note, 2026-12-12 08:45 UTC (heartbeat, fifth strategy review written).** The bar is 45.2% and held-out 1/8, both unchanged. CI is green.
+
+Merged since the last note:
+- R105 (wall-jet march NON-UNIQUE; assumption 59 broken; coordinator replay 10/10 OK);
+- D52 (wildcard I16 closure; a judged negative after three judge reports);
+- the Hoyas-Oberlack Couette-2000 budget data audit (ledger #1's Couette-2000 entries unreliable; data README warning);
+- the scout report c (I17, I18) and the hump HUNT (a κd cap is not what fails at the hump stress peak).
+
+I17 was killed (prior art plus its kill test), and A8 and F2 were killed or dropped. All three challenger lines are benched with return conditions. R106 is running its last check (R5), and R105's six long control replays are pending; archive the R105 child after they are recorded.
+
+Next, per the fifth review:
+- judge R106, then one judged rescoring that labels each row as physics, numerics or infrastructure;
+- commit the full 2-D hump PIV field;
+- the owner to run the Codex second opinions for D45, D48 and D51.
+
+**Status note, 2026-12-12 10:45 UTC (heartbeat; no strategy review at this firing).** The bar is at 45.2% and held-out at 1/8, both unchanged. CI is green at 7d779c8.
+
+Since the last note:
+- The full 2-D hump PIV field is committed (data/hump_greenblatt2006_2dpiv, check log reproduces).
+- The HUNT follow-up on that field: in the lower flank the uv-to-strain relation is local, but the scale is not. Along plunging streamlines ν_t follows the fluid, not d. At x/c 1.2 the stress shows history. These are listed as carried facts in the backlog.
+- R105's control replays are complete (30 OK, 2 pre-existing DIFF), and its child is archived.
+- R106 has pushed its results and verdict to its branch (ca26ef6) but has not yet reported.
+
+Next: R106 replay, judge AUDIT and merge, then the judged rescoring.
+
+**Status note, 2026-12-12 12:45 UTC (heartbeat, sixth strategy review written).** The bar is at 45.2% and held-out at 1/8; CI is green. R106's results are on its branch at eaa2b6d. Its would-be bar (reported, not applied) lowers Result 61 from 45% to 27%, mainly through a node test on the 25 APG cells. A judge AUDIT is running, and the coordinator is replaying the R106 logs at eaa2b6d (task output in the scratchpad). Nothing changes on the bar until the judged rescoring.
+
+**Status note, 2026-12-12 14:45 UTC (heartbeat, status only).**
+- The bar is at 45.2% and held-out at 1/8; CI is green at a10a218.
+- **Phase-correlation import (owner-authorised).** The separate workstream's phase work is merged (200a03b). Both judge AUDITs ruled UPHELD WITH LIMITS. It is not a rule and nothing is scored. It adds a section to requirements.md, "Exact input-sufficiency facts".
+  - The cubic sign result holds for equal triad amplitudes only.
+  - The freeze order cannot be verified after the squash.
+  - None of it bears on stationary flows driven by geometry, fluid properties and a mean drive.
+  - The 1.75× β difference between Moser's forced and unforced temporal wakes is recorded as a data fact for wake rules.
+- **R106.** Text fixes are pushed (7cf7086). The child's and the coordinator's replays are still running. Merge after both, then a judged rescoring with one convention.
+- **Next.** The seventh strategy review is at about 16:45.

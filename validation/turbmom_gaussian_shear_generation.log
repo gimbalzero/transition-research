@@ -1,0 +1,15 @@
+general full shear curvature: 8*n_r*(29*n_p - 19*n_q)/4225
+full Euler: energy curvature 0, enstrophy curvature 0
+full Euler: shear covariance curvature -216/4225 (-0.05112426)
+general original bispectrum rate: -n_r*(n_p - n_q)/2
+original triad: mean bispectrum starts at zero, rate 3/2
+original triad: shear covariance curvature contribution -36/169
+other triads: shear covariance curvature contribution 684/4225
+sign-reversal example: original triad -4/169, full equation 88/12675
+independent physical-grid Gaussian quadrature: +0.00694280
+arbitrary-spectrum pair kernel for (2, 3), (3, -2): 0
+arbitrary-spectrum pair kernel for (2, 3), (-5, -1): 232/4225
+arbitrary-spectrum pair kernel for (3, -2), (-5, -1): -152/4225
+pair-kernel minus full Gaussian convolution: 0
+shear covariance: opposite long-wave poles cancel, finite limit -48*a*b**3*(a - b)*(a + b)/(a**2 + b**2)**4
+normal stress difference: opposite long-wave poles cancel, finite limit 32*b**4*(5*a**2 - b**2)/(a**2 + b**2)**4

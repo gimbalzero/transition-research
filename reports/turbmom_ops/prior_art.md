@@ -197,3 +197,16 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
 - Known for 50 years as Bradshaw's interaction (superposition) hypothesis: Bradshaw, Dean & McEligot 1973 (duct, two wall layers with signed BFA stresses added); Morel, Torda & Bradshaw 1973 and Morel & Torda 1974 (jets and wakes, one simple layer on each side of a velocity extremum, overlap stresses summed; a1 = 0.15, L/δ = 0.09, G(y/δ), with the spreading rate dδ/dx an input, an R4/R9 problem).
 - Known failures: Dean & Bradshaw 1976 (eruptions across the duct centre; superposition only a first approximation); stronger interaction in jets and wakes (centre-line stress ~0.55 τ_max); Weir, Wood & Bradshaw 1981 (triple products near the jet axis greatly altered). The attached-eddy model (Townsend; Perry & Marusic 1995; Perry, Marusic & Jones 2002) gives stress given the mean, not a predictive momentum closure.
 - Not found: k as a separately conserved unsigned sum; Couette as a same-sign two-family case; families tied to vorticity layers; the scheme on Couette or on a separated step; one constant set with no dδ/dx input.
+
+## Phase-correlation claims from the imported workstream, 2026-12-12 — [report](prior_art_reports/phase_correlation_claims.md)
+- Claim A (four-mode random-phase start; the generated triad correlation changes sign at t = 0.2235 in the full equations
+  but stays positive under Galerkin truncation; cubic coefficient 440 − 222m² against 160): the method is standard
+  (Wyld/MSR, DIA, one-loop bispectrum, Picard tree series of Sinai, Gubinelli, Morosi & Pizzocchero). Moffatt 2014
+  says truncated and full triad evolutions differ markedly but states no sign reversal; Biferale et al. 2012 reverse the
+  flux by helical decimation, a different mechanism. Not found: C(t), the crossing, the coefficients, or any sign
+  reversal by truncation of a generated phase correlation. Web search only; Kraichnan 1963 and Orszag & Bissonnette
+  1967 not read.
+- Claim B (two ensembles with equal two-point covariance, energy and dissipation in every realization; opposite t²
+  coefficients of ⟨u_x u_y⟩, +34 and −398): the principle is the closure problem (Millionshchikov; Proudman & Reid
+  1954; Ogura 1963; Orszag 1970; Kraichnan's few-mode tests). Only the explicit opposite-sign witness appears new;
+  Monin & Yaglom vol. 2 not checked.

@@ -1,0 +1,9 @@
+case,tau,coherent_energy_fraction
+unf,45,0.135
+unf,70,0.163
+unf,90,0.190
+wf,70,0.539
+wf,90,0.575
+wf,110,0.594
+sf,45,0.655
+sf,55,0.643

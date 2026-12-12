@@ -1,0 +1,21 @@
+D=0 triple=1/2 cubic=-194/225
+  fifth with 0 eddy vertices: 1287609031/1705860000 (+0.754815185)
+  fifth with 2 eddy vertices: 2936872/2679075 (+1.096226123)
+  reset minus diffusion: feedback +0.000000000, total +0.000000000
+D=1 triple=22/135 cubic=-592/1155
+  fifth with 0 eddy vertices: 21841598692297/79713650016000 (+0.274000735)
+  fifth with 2 eddy vertices: 8636034267607871/28885709492640000 (+0.298972551)
+  reset minus diffusion: feedback +0.019358375, total +0.033892267
+D=2 triple=17/216 cubic=-259/720
+  fifth with 0 eddy vertices: 352026403/2515968000 (+0.139916884)
+  fifth with 2 eddy vertices: 3425957301996343/25560004377600000 (+0.134035865)
+  reset minus diffusion: feedback +0.008647201, total +0.016663866
+D=10 triple=101/16632 cubic=-81/800
+  fifth with 0 eddy vertices: 902810411/73801728000 (+0.012232917)
+  fifth with 2 eddy vertices: 55685776739907703/5979616966971648000 (+0.009312599)
+  reset minus diffusion: feedback +0.000221534, total +0.000582761
+Rational degrees 27/29. Proved C5 > 1/(D+2)^2 and C5' < 0 for D >= 0.
+Limit D^2 C5: 16757996/16372125
+Reset minus diffusion fifth-order feedback > 23/100 D/(D+2)^4 for D>0.
+Reset minus diffusion fifth-order total > 3/4 D/(D+2)^4 for D>0.
+Uniform normalized tail bounds at eps <= 1e-6: feedback < 0.004, triple < 0.0003, total force < 0.000002.
