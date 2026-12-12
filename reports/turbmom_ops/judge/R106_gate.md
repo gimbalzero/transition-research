@@ -113,3 +113,44 @@ WHAT IT MAY NOT CLAIM: the overall claim, which is already refuted (R106.md:49-5
 NOT CHECKED: the 26/9 edge counts; run times; whether the remeshed mixing layer keeps n; whether every listed cap matches the solver defaults beyond the spot checks of rans1d, komega, sa, unify and bl; the test suite.
 
 Files: /home/user/transition-research/reports/turbmom_results/R106.md, /home/user/transition-research/src/turbmom/sigma.py, /home/user/transition-research/validation/turbmom_scorecard_k.json, /home/user/transition-research/validation/turbmom_scorecard_k.log
+
+## Report 3 (commit e9373e8, 2026-12-12)
+
+JUDGE REPORT  mode=GATE  item=R106 (revision 3)  commit=e9373e8
+VERDICT: NOT FROZEN
+Revision 3 fixes every finding in report 2. Some choices are still left to the implementer, and they change a cell's label or tag. The worst is the KNOB grid-size test on the rans1d-family wall grids, which as written marks every k-ω and S-A wall cell NOT TESTED. Rw also has no defined meaning for the k-ω Couette-Poiseuille rows.
+
+What I did: read R106.md (whole file), R106_gate.md, and the d0e490b→e9373e8 diff. Read scorecard.py lines 209-220, 300-450, 500-630 and 899-961, plus turbmom_scorecard_k.py lines 32-56. Checked the grid functions (rans1d.grid, bl.make_grid, klwidth.grid, sigma.similarity) and the solver default caps. Inspected both scorecard JSONs and the scorecard_k.log table. Ran git log on the JSONs against src/turbmom. Ran no scripts.
+
+REPORT-2 FINDINGS
+- 1 (tags vs CONVERGED): fixed. R106.md:127-139 makes every tag a cause, and STALL is defined.
+- 2 (KNOB on adaptive steps): fixed. R106.md:105-107 checks the reported step parameter.
+- 3 (×10 cap reaching the solver): fixed. R106.md:124-128 applies KNOB and the cap test to every run that uses the R1 caps.
+- 4 (`*` R1/R2y): fixed. R106.md:146-147 says "R1 or R2y".
+- 5 (seen rule source): fixed. R106.md:42-47 now reads the .log marks.
+- 6 (MACHINE): fixed. R106.md:140-144 compares against a re-run at the base commit. A limit remains (finding 7).
+- 7 (grids and loops): partly fixed. kl_n 3199, Rw on the R2y size, range(20) and warm start are all fixed. New problems are in findings 1 and 5.
+
+NEW FINDINGS (most serious first)
+1. Fork in the KNOB grid size for wall rows. rans1d.grid (rans1d.py:26-29) returns [0]+geomspace(yp_first, Re, n), so the y array has n+1 points. R106.md:79-81 sets "grid size = length of its y array", and Rw (R106.md:110) is configured as "2n − 1 points".
+   - Reading A: the configured value is 2n−1 points. The reported length is 2n, so every k-ω, S-A and Principle wall cell in R2y and Rw is KNOB, NOT TESTED.
+   - Reading B: the configured value is the geomspace count. No KNOB is raised.
+2. Rw is undefined for k-ω Couette-Poiseuille. R106.md:109 lists Couette-Poiseuille, but the k-ω KKH rows use the 1−cos(πs) grid with parallel_komega (scorecard.py:341-346), and that grid has no yp_first. S-A has no KKH row (scorecard.py:583). The three k-ω fixed-wall KKH cells could be skipped, could get a modified cos grid, or could be NOT TESTED, and each choice gives a different label. Report 2 missed this; it was already in revision 2.
+3. KNOB does not cover the Rw and Rn knobs. The reported quantities are grid size, step, count, caps and tolerances (R106.md:79). Neither yp_first nor the δ99 option is among them, and the bit-identity test covers only R2y and R2x (R106.md:125). If yp_first never reaches the solver, Rw equals R2y bit for bit and WALL-y1 is silently absent. This is the same failure mode as report-1 finding 2.
+4. Rn's method is left open. "`bl._delta99_interp`, or an equivalent parabolic or linear interpolation" (R106.md:73-74) is a choice, and the choice can move NODE across 2%. bl._delta99_interp exists (bl.py:66).
+5. The CYCLE spread is undefined for derived values.
+   - Ratio rows inherit the components' notes (scorecard.py:944-946) and have no iterates of their own.
+   - The K-series mixing-layer S is the Richardson value 2b−a from two solves (scorecard.py:624-627).
+   - "Last 10 iterates of the scored quantity" (R106.md:133) therefore has more than one reading for these rows: ratio of paired iterates, propagated component spreads, or inherited component tags.
+6. "Nested" is false for some grids. bl.make_grid(n) is [0]+geomspace(n−1) (bl.py:30-31), so primary n=320 nests at 638, not at the listed 639. This affects bl and klbl. klwidth.grid re-selects the tanh stretching b with n (klwidth.py:54-68), so kl_n 3199 is not nested either. The listed numbers decide what is run, so this is a limit, not a fork. The result may not call these R2y runs nested refinements.
+7. Tags mix cap effects with grid effects. R2y, R2x, Rn and Rw use the R1 caps (R106.md:112), but GRID-y, GRID-x, GRID-xy and NODE are measured against R0 (R106.md:131,138). A cap shift between 0.1% and 2% adds to each of them, so the tags cannot be attributed to grid or node alone.
+8. MACHINE can label code drift as machine. Both JSONs predate sigma.py commit 26c458d ("no number changes"; git log 21557e4..e9373e8 -- src/turbmom). The procedure would label any drift since then as "machine". Bit-identity of defaults is therefore shown against the base commit, not against the committed JSON.
+9. Unchanged and consistent: no rescoring and no default change; zpghi and r_m rows fall outside the bar's row prefixes. The R1 caps match the solver defaults and call sites I checked: rans1d 200, komega 4e4, sa call 4e5, sigma.parallel 2e5, parallel_komega call 4e4, march 50, bl 40, klbl 80, klwidth 3000, cpflow 6000, symmetric call 900, mixing_layer 4e5, mixing_layer_kl 2e5, KL_SIM 3000. The R2y counts are 2n−1 for sim, kkh, mix, kl_sim, kl_mix and the wake grid.
+
+WHAT THE RESULT MAY CLAIM (once 1-5 are fixed): the per-cell shifts under ×10 caps, the listed y and step refinements, the δ99 interpolation and yp_first 0.025, with seen and blind cells reported separately.
+
+WHAT IT MAY NOT CLAIM: the overall claim (already refuted, R106.md:51); nested refinement for the bl, klbl and kl wall grids; that GRID or NODE tags are caused by the grid or node alone; bit-identity against the committed JSON (only against the base commit); independence from y_max, L, the freeze, the fixed-count inner loops, or yp_first outside the listed rows; a single branch for marched rows; any rescoring.
+
+NOT CHECKED: the 26/9 edge counts; run times; the test suite; whether _sa_bl_inflow and _apg_inflow use bl.make_grid; whether unify.mixing_layer's grid is nested at 2401; whether sigma.march with remesh keeps n.
+
+Files: /home/user/transition-research/reports/turbmom_results/R106.md, /home/user/transition-research/src/turbmom/rans1d.py, /home/user/transition-research/src/turbmom/bl.py, /home/user/transition-research/src/turbmom/klwidth.py, /home/user/transition-research/src/turbmom/scorecard.py
