@@ -3,6 +3,39 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-12, about 04:45 UTC (fourth entry)
+
+1. **Movement.** None for a fourth review: bar 45.2%, held-out 1/8. The numbers behind the bar have weakened. R105
+   (wall-jet march, verdict written, controls replaying) reports NON-UNIQUE: the scored wall-jet S depends on the
+   inner scheme, the step and the outer grid (0.064-0.076), so those rows stay NOT CONVERGED. R106 (all other scored
+   rows) has R0 clean and R1 logged; its claim is already refuted for the mixing layers by a committed log. The
+   expected net effect of the coming judged rescoring is down by about 1-2 points.
+2. **Negatives in a row.** Since the third review: D48 and D51 (`wildcard`, class theorems on the round/plane jet
+   row, merged as judged negatives) and D50 (`nonlocal`, closed negative); D49 (`stability`) revised twice and now
+   a scoped diagnostic negative (report 2 SOUND WITH LIMITS, revision 3 in progress); I13 (parcel excursion length)
+   killed at its declared a-priori test, kill re-checked by the coordinator and robust to the fitting choice. No
+   positive mechanism has reached the entry exam since the line structure was adopted.
+3. **Due for change.** `wildcard` has three judged attempts (D45, D48, D51), all class statements; its foundation is
+   closed and its slot is free. `nonlocal` is benched (return condition: a spatial plane-jet DNS with a resolved
+   axis; one lawful source checked, figures only). `stability` is finishing D49. The scout, asked for a positive
+   mechanism outside every exclusion, returned one charter (I13, now dead) and the reading that the committed data
+   leave no allowed lever for the wake/jet split outside the spatial/temporal route already held by `nonlocal`.
+4. **The frame.** Two findings change where effort pays. (a) Bar arithmetic: a runnable separated row is worth
+   5 points, a free-shear row 2.27, a wall row 0.96, a boundary-layer row 0.74; the separated family is 0/5 and
+   the free-shear rows Result 61 fails are mostly numerics (mixing layers once converged, the wall jet, a round-jet
+   row decided by a cycling iterate at the 0.1-0.4% level) or infrastructure (the marched plane wake has no march
+   on Result 61's path). (b) Every class statement this week narrows the space for local similarity closures on
+   free shear, the family where the lines have spent most of their time, without adding a candidate.
+5. **Recommendation.** Point effort at the separated family and at a sound instrument, not at more free-shear class
+   statements. Concretely: (i) the `wildcard` slot auditions backlog I12 (an operator-defined wall distance, defined
+   in any geometry; relevant to D39's non-uniqueness of Result 61 in enclosed 2-D flow), with a declared a-priori
+   test on the committed backward-facing-step profiles and the convergence limits D49's judge set on λ_z; (ii) after
+   R105 and R106 are judged, one judged rescoring that also states, row by row, which failures are numerics or
+   missing infrastructure (the marched plane wake among them), with no row changed except through the judged
+   result; (iii) no further class statement on the jet rows is admitted unless it covers a rule someone has proposed.
+   This changes the direction of the lines, not the goal or the benchmark. The owner is told, because no line has
+   moved the bar or the held-out score for four reviews and because the review recommends a change of direction.
+
 ## 2026-12-12, about 00:50 UTC (third entry)
 
 1. **Movement.** None for a third review. The bar is 45.2% and held-out 1/8. The bar now carries a caveat: the

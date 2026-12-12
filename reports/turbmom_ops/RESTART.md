@@ -635,3 +635,11 @@ clean; R1/R2y running) not yet reported. D48 (wildcard, b80ea10) is with the jud
 identity is allowed only as a separately judged corollary, the round-wake band marked SEEN. D49 is being revised by the
 stability lead into a scoped diagnostic negative with no predictions (same judged attempt, revision 2). Nonlocal stays
 benched until a slot frees.
+
+**Status note, 2026-12-12 04:45 UTC (heartbeat, fourth strategy review written).** Bar 45.2%, held-out 1/8,
+unchanged for four reviews; the owner is told. CI green on main (c33ac6a and the seven runs before it) after the
+2-D channel stall fix (infra, merged at 13a7b6c). Merged since the last note: D48 and D51 (wildcard class theorems,
+judged negatives, second opinions owed). D49 revision 3 in progress. I13 killed (kill re-checked). R105 verdict 3
+NON-UNIQUE written, controls replaying; R106 R1 logged. The review recommends moving effort to the separated family
+and a sound instrument: the wildcard slot auditions I12; one judged rescoring after R105/R106 that labels each
+failing row as physics, numerics or missing infrastructure.
