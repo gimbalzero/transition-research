@@ -1,0 +1,7 @@
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# synthetic tooling check (cleanslate); never a result, never evidence for a law
+# sympy 1.14.0; only the layout of Coleman case C is read
+upstream: stations 50; F1 0.1260 ref 0.1261; F2 0.1666 ref 0.1667; checks [np.True_, np.True_, True]
+bubble: stations 36; F1 0.2589 ref 0.2591; F2 0.1949 ref 0.1950; checks [np.True_, np.True_, True]
+recovery: stations 31; F1 0.1573 ref 0.1575; F2 0.3355 ref 0.3355; checks [np.True_, np.True_, True]
+SYNTHETIC CHECK: PASS

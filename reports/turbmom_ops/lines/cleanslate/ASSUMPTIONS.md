@@ -793,3 +793,85 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
     - **Row A28:** tested. In the outer-scaled form ε = u_τ³/h × f(y/h) it **holds to 8%** over Re_τ 550-5200. In the
       k-based form with an outer length it **drifts by 18-24%** (ungraded).
 
+23. 2026-12-12. **T12 frozen (A21: the thin-layer approximation).** Script `sketches/t12_thin_layer.py`, with the
+    synthetic check `sketches/t12_synthetic_check.py` and its log.
+    - *Blindness:* blind to values. Only the layout of the Coleman columns was looked at: 121 stations at
+      Δx ≈ 0.05 Y, a shared y grid, and P present in cases B and C.
+    - *Equation and terms.* The steady 2-D mean x-momentum equation is
+      U U_x + V U_y = −P_x + ∂_y(νU_y − R₁₂) − ∂_x R₁₁ + νU_xx.
+      The thin-layer form keeps U U_x + V U_y = −dP_e/dx + ∂_y(νU_y − R₁₂) and drops two terms:
+      - (i) ∂_x R₁₁;
+      - (ii) the change of the pressure gradient across the layer, P_x(y) − P_x(δ). The y-momentum equation ties this
+        to R₂₂ and to streamline curvature.
+
+      νU_xx is reported, ungraded.
+    - *Ratios*, per station over 0 < y ≤ δ₉₉.₅(x):
+      - F1 = rms ∂_x R₁₁ / rms ∂_y(νU_y − R₁₂);
+      - F2 = rms(P_x(y) − P_x(δ)) / rms ∂_y(νU_y − R₁₂).
+    - *Geometry.* The Coleman flow is a flat plate: separation is forced by suction and blowing on the top boundary.
+      **No wall curvature or slope enters.** The hills are not used here; their columns start at separation and carry
+      no P.
+    - *Regions*, by the surface C_f of each case: upstream of the first downward zero, the bubble (to the last upward
+      zero), and recovery.
+    - *Cases:* B and C are graded. Case A has no P, so it gets F1 only, ungraded.
+    - *Grade*, per region and case, on the medians over stations:
+      - **PASS:** F1 ≤ 0.10 and F2 ≤ 0.10.
+      - **FAIL:** either ≥ 0.30.
+      - A median within 8% of a line counts as NEAR.
+      - The base grid, the x-variant (stations ±2) and the y-variant (every other point) must agree on the grade.
+      - The region's verdict is the weaker of the two cases.
+    - *Synthetic check* (committed before it was run).
+      - Manufactured fields on case C's layout, against exact derivatives. They PASS in all three regions: F1 and F2
+        within 0.2% of reference.
+      - v1 crashed because of a sign error in the manufactured C_f, which left no bubble stations; it is kept as
+        `t12_synthetic_check_v1_CRASH.log`.
+      - The manufactured layer is smoother than a real separated layer. Resolution on real data is checked by the
+        grade-agreement rule, not by the synthetic check.
+    - *Meaning:*
+      - Pass in a region: thin-layer marching is consistent with the data there.
+      - Fail upstream: the adverse-gradient layer just before separation already violates the thin-layer form at a
+        level a marched solver cannot absorb.
+      - Fail in the bubble or recovery: expected, and this measures by how much.
+
+24. 2026-12-12, outcome of the single run of T12. Coordinator GO at 20:08 UTC. Script at fdbf31b, unchanged; log
+    `sketches/t12_thin_layer.log`. Screen-grade.
+    - **T12 FAIL in all three regions**, by the frozen rule, for both graded cases (B, C). Base, x and y variants
+      agree everywhere.
+
+      | Region | Case B: F1, F2 | Case C: F1, F2 |
+      |---|---|---|
+      | upstream | 0.18, 0.42 | 0.16, 0.47 |
+      | bubble | 0.22, 0.33 | 0.26, 0.37 |
+      | recovery | 0.16, 1.12 | 0.17, 1.30 |
+
+      - Case A, F1 only and ungraded: 0.065 upstream, 0.87 in the bubble, 0.060 in recovery.
+      - νU_xx is negligible: at most 0.0014 of the retained term.
+    - **How the layer edge is found** (the coordinator's point 1). δ₉₉.₅ is taken from the surface file. It is the
+      99.5% thickness of the *generalised* velocity, the integral of the vorticity from the wall (Coleman et al. 2018,
+      eq. 3.1, per the source README). It is not a thickness on U, which is not uniform above the layer under the
+      transpiration profile.
+      - **F2 is very sensitive to this edge** (post-hoc diagnostic `sketches/diag_t12_upstream.py` and `.log`). With
+        the reference edge and rms layer at 0.5, 0.8, 1.0 and 1.2 δ, upstream F2 is 0.02-0.03, 0.16-0.24, 0.42-0.47
+        and 0.63-0.67. F1 changes much less: 0.10-0.12, 0.16-0.17, 0.16-0.18 and 0.16-0.18.
+      - The across-layer change of P_x therefore sits in the outer part of the layer, where the retained term
+        ∂_y(νU_y − R₁₂) goes to zero.
+      - Only about 11-15% of that change (median 0.15 in B, 0.11 in C) is what the thin-layer y-momentum, P + R₂₂ =
+        const, would give. The rest comes from the mean-flow (streamline-curvature) terms. These are set by a pressure
+        field that the top-boundary transpiration imposes at a distance Y of order 4-10 δ.
+    - **Upstream region on its own** (the coordinator's point 2). The verdict there is FAIL by the rule, but it has
+      to be read with the profile along x (diagnostic b):
+      - Far upstream (x ≈ −3.9) the thin-layer form holds: F1 ≈ 0.08 and F2 ≈ 0.01 in both cases.
+      - Both ratios grow steadily toward separation. F1 reaches 0.33-0.39 and F2 0.8-1.1 in the last 1-1.5 Y before
+        separation.
+      - The median over the upstream stations is dominated by that approach region.
+      - So the upstream fail is **not** a failure of the method on a near-equilibrium layer. The method passes it
+        (x ≈ −3.9) and fails it progressively as the layer approaches separation.
+      - Part of the F2 excess is specific to this configuration: an imposed outer pressure field with a length scale
+        of a few δ.
+      - F1 (∂_x R₁₁ against the stress gradient), which does not depend on the edge, exceeds 0.30 over the last
+        about 1 Y. That is a physical departure from the thin-layer form before separation.
+    - **Row A21:** tested. The thin-layer x-momentum form holds far upstream (F1 ≈ 0.08, F2 ≈ 0.01). It degrades
+      steadily through the adverse-gradient approach to separation, where ∂_x R₁₁ reaches about 0.3-0.4 of the
+      retained stress gradient. It fails in the bubble and recovery. F2 is edge-dependent and is partly set by the
+      transpiration geometry.
+

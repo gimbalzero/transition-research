@@ -1,0 +1,16 @@
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# POST-HOC DIAGNOSTIC, SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+case B: x_sep -1.198
+  (a) edge 0.5 delta: upstream: F1 0.118 F2 0.025  bubble: F1 0.218 F2 0.042  recovery: F1 0.066 F2 0.084
+  (a) edge 0.8 delta: upstream: F1 0.173 F2 0.162  bubble: F1 0.216 F2 0.119  recovery: F1 0.151 F2 0.470
+  (a) edge 1.0 delta: upstream: F1 0.183 F2 0.424  bubble: F1 0.220 F2 0.331  recovery: F1 0.158 F2 1.116
+  (a) edge 1.2 delta: upstream: F1 0.183 F2 0.631  bubble: F1 0.220 F2 0.531  recovery: F1 0.158 F2 1.793
+  (b) upstream along x: x=-3.90: F1 0.082 F2 0.014; x=-3.60: F1 0.093 F2 0.044; x=-3.30: F1 0.110 F2 0.107; x=-3.00: F1 0.133 F2 0.210; x=-2.70: F1 0.167 F2 0.344; x=-2.40: F1 0.196 F2 0.521; x=-2.10: F1 0.248 F2 0.681; x=-1.80: F1 0.292 F2 0.816; x=-1.50: F1 0.318 F2 0.955; x=-1.20: F1 0.331 F2 0.811
+  (c) upstream: rms(-dR22_x)/rms(P_x(y)-P_x(delta)) median 0.145 (range 0.120-1.178)
+case C: x_sep -1.439
+  (a) edge 0.5 delta: upstream: F1 0.102 F2 0.022  bubble: F1 0.257 F2 0.082  recovery: F1 0.080 F2 0.072
+  (a) edge 0.8 delta: upstream: F1 0.155 F2 0.240  bubble: F1 0.258 F2 0.178  recovery: F1 0.159 F2 0.557
+  (a) edge 1.0 delta: upstream: F1 0.164 F2 0.468  bubble: F1 0.255 F2 0.368  recovery: F1 0.169 F2 1.295
+  (a) edge 1.2 delta: upstream: F1 0.164 F2 0.669  bubble: F1 0.255 F2 0.617  recovery: F1 0.169 F2 1.998
+  (b) upstream along x: x=-3.90: F1 0.081 F2 0.013; x=-3.60: F1 0.101 F2 0.048; x=-3.30: F1 0.109 F2 0.132; x=-3.00: F1 0.134 F2 0.268; x=-2.70: F1 0.160 F2 0.452; x=-2.40: F1 0.224 F2 0.707; x=-2.10: F1 0.301 F2 0.949; x=-1.80: F1 0.354 F2 1.099; x=-1.50: F1 0.385 F2 1.065
+  (c) upstream: rms(-dR22_x)/rms(P_x(y)-P_x(delta)) median 0.113 (range 0.090-1.301)
