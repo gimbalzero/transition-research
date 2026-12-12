@@ -1,4 +1,4 @@
-"""Draft check script for the C_mono entry (renamed to validation/turbmom_dNN_cmono.py once a number is reserved).
+"""D51 check script: the round jet spreads faster than the plane jet for every member of C_mono.
 
 C_mono: members of D45's class C whose nu_t (or l) does not increase outward at fixed defect (Phi non-decreasing in xi),
 with a regular axis. Checks (similarity ODEs; no benchmark row is solved):
@@ -6,7 +6,10 @@ with a regular axis. Checks (similarity ODEs; no benchmark row is solved):
   2. proof steps (ii)-(iii): at S_tilde = S_plane (1 + eps), X_round > X_plane and R_round < R_plane along q, for eps 1e-2
      and 0 (the limit), named members;
   3. 60 seeded random members of C_mono: S_round/S_plane > 1 at two tolerances;
-  4. a member that violates (M) (non-monotone, from the D48 sketches) for contrast: not covered, value reported.
+  4. a member that violates (M) (non-monotone, from the D48 sketches) for contrast: not covered, value reported;
+  5. whether the committed measured nu_t profiles meet (M) as functions of position (HCG 1994 round jet; Gutmark &
+     Wygnanski 1976 plane jet, AGARD SHL31): reported, not assumed.
+Run: python validation/turbmom_d51_cmono.py   (about 10 minutes, single thread).
 """
 import warnings
 import numpy as np
@@ -96,3 +99,26 @@ nodes = np.linspace(0, 1.6, 9); c = np.array([-7.6, 10.46, 12.0, -12.0, 12.0, -0
 N = lambda x, f: np.exp(np.interp(x, nodes, c))
 print(f"4. not covered (violates M: huge-tiny-huge in xi, the D48 sketch minimiser): S_round/S_plane "
       f"{solve_S('round', N, 1.0) / solve_S('plane', N, 1.0):.5f} (reported only)")
+
+# 5
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+blocks, cur = {}, None
+for line in open(ROOT / "data" / "free_shear_agard" / "SHL31_planejet.dat"):
+    if line.startswith("# eta"):
+        cur = line.split()[-1]; blocks[cur] = []
+    elif not line.startswith("#") and line.strip() and cur:
+        blocks[cur].append([float(v) for v in line.split()])
+bk = {kk: np.array(v) for kk, v in blocks.items()}
+xi = np.linspace(0, min(bk["U"][:, 1].max(), bk["u'v'"][:, 1].max()), 300)
+U = np.interp(xi, bk["U"][:, 1], bk["U"][:, 2]); uv = np.abs(np.interp(xi, bk["u'v'"][:, 1], bk["u'v'"][:, 2]))
+x = xi / np.interp(0.5, U[::-1], xi[::-1]); nut_p = uv / np.maximum(-np.gradient(U, x), 1e-9)
+d = np.genfromtxt(ROOT / "data" / "round_jet_hcg1994" / "profiles_lda.csv", delimiter=",", names=True)
+xr = d["eta"] / np.interp(0.5, d["U_Uc"][::-1], d["eta"][::-1]); pr = -np.gradient(d["U_Uc"], xr)
+nut_r = np.where(pr > 1e-6, d["uv_Uc2"] / np.maximum(pr, 1e-12), np.nan)
+print("5. measured nu_t / nu_t(xi = 1) as a function of position (condition M needs it non-increasing in xi):")
+for nm, xx, nn in (("plane jet, Gutmark & Wygnanski 1976 (SHL31)", x, nut_p), ("round jet, HCG 1994 LDA fits", xr, nut_r)):
+    i1 = np.argmin(np.abs(xx - 1)); g = [0.2, 0.3, 0.5, 0.7, 1.0, 1.3, 1.6]
+    v = [nn[np.argmin(np.abs(xx - q))] / nn[i1] for q in g]
+    rises = [f"{g[i]}->{g[i + 1]}" for i in range(len(g) - 1) if v[i + 1] > v[i]]
+    print(f"   {nm:45s} " + " ".join(f"{q}:{w:.3f}" for q, w in zip(g, v)) + f"   rises: {rises or 'none'}")

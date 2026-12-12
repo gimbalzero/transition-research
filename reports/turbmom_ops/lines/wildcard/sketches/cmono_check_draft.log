@@ -20,3 +20,5 @@
    l ~ 1 - 0.5 xi               eps 0e+00: max(R_r - R_p) -4.18e-06  min(X_r - X_p) +1.41e-06
    nu ~ (1 + xi)^-3 exp(2 f)    eps 1e-02: max(R_r - R_p) -1.01e-03  min(X_r - X_p) +5.91e-04
    nu ~ (1 + xi)^-3 exp(2 f)    eps 0e+00: max(R_r - R_p) -4.40e-05  min(X_r - X_p) +9.55e-06
+3. 60 random members of C_mono (seed 49): S_round/S_plane min 1.01426 max 1.10508; at or below 1: 0; largest tolerance change 5.2e-06
+4. not covered (violates M: huge-tiny-huge in xi, the D48 sketch minimiser): S_round/S_plane 1.00594 (reported only)
