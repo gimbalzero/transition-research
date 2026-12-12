@@ -399,11 +399,27 @@
       "difference": "alpha as the sole gate in an algebraic or one-equation closure scored on walls, jets and wakes together not found",
       "report": "reports/turbmom_ops/prior_art_reports/elliptic_blocking_field.md",
       "second_check": null
+    },
+    {
+      "item": "F27-lmL",
+      "kind": "observation",
+      "title": "Mixing length follows the dissipation length k^1.5/eps with one constant in attached and separated layers (refuted by its frozen test, fact 28)",
+      "stage": "before",
+      "date": "2026-12-12",
+      "commit": "8f45d9a",
+      "rating": "N2",
+      "confidence": "medium",
+      "depth": "shallow",
+      "read_in_full": 1,
+      "nearest": "Rodi 1972 / Launder et al. 1973 C_mu = 0.09 g(P/eps); Bradshaw, Ferriss and Atwell 1967 dissipation length; textbook l_m = C_mu^0.75 k^1.5/eps in equilibrium",
+      "difference": "one constant claimed out of equilibrium and in separation, implying C_mu rising with Sk/eps; nearest work not excluded",
+      "report": "reports/turbmom_ops/prior_art_reports/dissipation_length_relation_F27.md",
+      "second_check": null
     }
   ],
   "owed": [
-    "Stage `before`, in progress: item F27-lmL (mixing length over dissipation length; refuted by its frozen test, carried fact 28).",
-    "Not yet rated at all: Result 61 (the best single rule), the benchmark and scoreboard as a contribution, the separated-flow consistency table (carried fact 25), D52, D53. These need full checks, not stored-text ratings.",
-    "Every entry below at depth `stored` is a rating of an earlier report's text, with no new search; five negatives are N1 at low confidence because their searches were shallow."
+    "Stage `after`, in progress: Result 61 (the best single rule); the benchmark and scoreboard as a contribution; the separated-flow consistency table (carried fact 25).",
+    "Not yet rated: D52, D53.",
+    "Every entry at depth `stored` is a rating of an earlier report's text, with no new search; five negatives are N1 at low confidence because their searches were shallow."
   ]
 }

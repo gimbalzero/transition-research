@@ -258,3 +258,14 @@ checker read four sources in full and the rest as abstracts; primary papers were
   one-equation or algebraic closure scored on walls, jets and wakes together.
 - Away from walls these models are said to revert to their homogeneous form (unverified), so the round-jet anomaly
   would persist.
+
+## Mixing length set by the dissipation length, item F27-lmL (2026-12-12, stage before; novelty N2, shallow)
+
+Report: [prior_art_reports/dissipation_length_relation_F27.md](prior_art_reports/dissipation_length_relation_F27.md)
+(verbatim). One source read in full (Launder, Morse, Rodi and Spalding 1973).
+
+- Each part is published: Prandtl's mixing-length stress; l_m = C_μ^{3/4} k^{3/2}/ε in the equilibrium log layer;
+  Bradshaw's dissipation length. The relation as a law out of equilibrium was not found.
+- It implies a C_μ that rises with P/ε, opposite to Rodi's g(P/ε), realizable k-ε and the SST limiter.
+- Known objection: any l_m² stress vanishes where dU/dy = 0, and l_m/L diverges toward a channel centre.
+- The relation was refuted here by its own frozen test (carried fact 28) before this report arrived.

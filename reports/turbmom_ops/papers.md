@@ -185,6 +185,7 @@ Columns:
 | Hoyas2006 | Hoyas, S. & Jiménez, J. (2006). Scaling of velocity fluctuations in turbulent channels up to Re_τ = 2000. Phys. Fluids 18, 011702. Data: UPM torroja archive | doi? ; torroja.dmt.upm.es | data/channel_dns; scorecard (src/turbmom/data.py); R28, R30, R80; D41 | ? |
 | Hoyas2008 | Hoyas, S. & Jiménez, J. (2008). Reynolds number effects on the Reynolds-stress budgets in turbulent channels. Phys. Fluids 20, 101511 | doi? | data/channel_dns (budget files); data/wall_budget_dns channel extension; D33 | ? |
 | Hoyas2024 | Hoyas, S. & Oberlack, M. (2024). Turbulent Couette flow up to Re_τ = 2000. J. Fluid Mech. 987, R9. Data: TU Darmstadt FDY DNS database | 10.1017/jfm.2024.369 | data/couette_budget_hoyas2024; data/couette_dns (Cou1000, Cou2000); R12, R51, R67, R80, R92, R100; D37; HUNT #1 | Drive |
+| Hu2025APS | Hu, X., Nair, S. S., Wadhai, V. A., Kunz, R. F., Park, G. I. & Yang, X. I. A. (2025). Turbulence characteristics of separated flows. APS DFD 78, K32.4 | https://meetings-archive.aps.org/dfd/2025/k32/4 | prior_art (F27-lmL): abstract only | none (abstract) |
 | Huffman1972 | Huffman & Bradshaw (1972). details? | doi? | wanted (R81) | ? |
 | Hunt1978 | Hunt, J. C. R. & Graham, J. M. R. (1978). J. Fluid Mech. 84, 209 (shear-free blocking). details? | doi? | D27 literature check; not obtained | ? |
 | Hunt1984 | Hunt (1984). details? | doi? | D27 literature check; not obtained | ? |
@@ -219,6 +220,7 @@ Columns:
 | Klein2012 | Klein, T. S. (2012). The development and application of two-time-scale turbulence models for non-equilibrium flows. PhD thesis, Univ. of Manchester (author unverified) | https://core.ac.uk/download/40017564.pdf | prior_art (I19); abstract only | open copy located |
 | Klewicki2009 | Klewicki, J., Fife, P. & Wei, T. (2009). On the logarithmic mean profile. J. Fluid Mech. 638, 73 | 10.1017/S002211200999084X | prior_art (exact constraints); abstract | wanted |
 | Klewicki2014 | Klewicki, J., Philip, J., Marusic, I., Chauhan, K. & Morrill-Winter, C. (2014). Self-similarity in the inertial region of wall turbulence. Phys. Rev. E 90, 063015 | 10.1103/PhysRevE.90.063015 ; hdl.handle.net/11343/214555 | prior_art (exact constraints); abstract page read | ? |
+| Kolmogorov1942 | Kolmogorov, A. N. (1942). Equations of turbulent motion of an incompressible fluid. Izv. Akad. Nauk SSSR Ser. Fiz. 6 (details unverified) | none found | prior_art (F27-lmL): not seen | wanted |
 | Kraichnan1957 | Kraichnan, R. H. (1957). Relation of fourth-order to second-order moments in stationary isotropic turbulence. Phys. Rev. 107, 1485-1490 | doi? | prior_art (phase import, claim B); not read | wanted |
 | Kraichnan1963 | Kraichnan, R. H. (1963). Direct-interaction approximation for a system of several interacting simple shear waves. Phys. Fluids 6, 1603-1609 | doi? | prior_art (phase import, claims A and B); not read | wanted |
 | Kuroda1990 | Kuroda, A. (1990). Dr. Eng. thesis, University of Tokyo. details? | doi? | data/couette_poiseuille_kkh (reference requested by the database) | ? |
