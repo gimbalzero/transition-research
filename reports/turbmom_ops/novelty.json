@@ -467,7 +467,7 @@
   ],
   "owed": [
     "R61: obtain and read Johnson-King 1985 and Galbraith, Sjolander and Head 1977; either could lower the rating to N1 for the wall part.",
-    "benchmark-v3: before the 24-26% reference scores are quoted against the literature, converge the k-omega 2006 free-shear runs that are failed only by the stop-test flag (carried fact 11) and compare with Wilcox 2008.",
+    "benchmark-v3: the 24-26% reference scores are not to be quoted against the literature until Result 106 (numerics audit, in verification) is merged and the single judged rescoring is done: it found the k-omega 2006 similarity solves STALL at the stop test with values stationary, so their four in-band free-shear cells are counted as failures by a flag, not by a wrong value; compare with Wilcox 2008 then.",
     "benchmark-v3 and F25-sep-table are capped at N2 by a shallow search; a standard-depth check (Abe 2017, Wu and Piomelli, Breuer 2009, Fröhlich 2005, Jakirlić; the official Closure Challenge page) is owed if either is to be written up.",
     "Not yet rated: D52, D53.",
     "Every entry at depth `stored` is a rating of an earlier report's text, with no new search; five negatives are N1 at low confidence because their searches were shallow."
