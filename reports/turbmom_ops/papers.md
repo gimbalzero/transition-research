@@ -19,6 +19,7 @@ Columns:
   the source is on a not-obtained list. "abstract only" means only the abstract was read.
 - **PDF**: whether the PDF is in the Drive folder. Left as `?` for the parent to fill in.
 
+| Er2023 | Er, S., Laval, J.-P. & Vassilicos, J. C. (2023). Length scales and the turbulent/non-turbulent interface of a temporally developing turbulent jet. J. Fluid Mech. 970, A33 | 10.1017/jfm.2023.654; https://hal.science/hal-04201069/file/Er-JFM-2023-Accepted-Version.pdf (accepted version) | data/plane_jet_temporal_er2023 (fig. 4a); line nonlocal R1 reading (fig. 4a, §5.1; temporal plane-jet DNS ensemble) | in Drive (2026-12-12) |
 | Key | Full citation | DOI or URL | Used for | PDF |
 |---|---|---|---|---|
 | Abrahamsson1994 | Abrahamsson et al. (1994), plane wall jet spreading rate 0.081. details? | doi? | quoted reference in validation/turbmom_wall_jet.py | ? |
@@ -75,7 +76,7 @@ Columns:
 | Corenflos1993b | Corenflos, Rida, Monnier, Dupont, Dang Tran & Stanislas (1993). Experimental and numerical study of a plane Couette-Poiseuille flow as a test case for turbulence modelling. Proc. 5th Int. Symp. Refined Flow Modelling and Turbulence Measurements, Paris. Data: ERCOFTAC Classic Collection case 036 | http://cfd.mace.manchester.ac.uk/ercoftac/doku.php?id=cases:case036 | data/couette_poiseuille_corenflos; R89, R92, R93 | ? |
 | Corrsin1974 | Corrsin, S. (1974). Adv. Geophys. 18A. details? | doi? | wanted (R78) | ? |
 | Dairay2015 | Dairay, T., Obligado, M. & Vassilicos, J. C. (2015). J. Fluid Mech. (non-equilibrium wake). details? | doi? | R72, R78 (abstract only); wanted | ? |
-| DaSilva2008 | da Silva, C. B. & Pereira, J. C. F. (2008). Phys. Fluids (temporal plane jet DNS). details? | doi? | overlay in data/plane_jet_temporal (vrh2014 fig. 4); R79; D19 (not obtained) | ? |
+| DaSilva2008 | da Silva, C. B. & Pereira, J. C. F. (2008). Invariants of the velocity-gradient, rate-of-strain, and rate-of-rotation tensors across the turbulent/nonturbulent interface in jets. Phys. Fluids 20, 055101; erratum Phys. Fluids 21, 019902 (2009) | 10.1063/1.2912513; erratum 10.1063/1.3059631 | overlay in data/plane_jet_temporal (vrh2014 fig. 4); R79; D19; line nonlocal S11 (not obtained) | wanted (no open copy found) |
 | DaSilva2014 | da Silva, C. B., Hunt, J. C. R., Eames, I. & Westerweel, J. (2014). Annu. Rev. Fluid Mech. 46, 567–590. details? | doi? | wanted (R78) | ? |
 | DelAlamo2006 | del Alamo & Jiménez (2006), constants of the Cess eddy viscosity. details? | doi? | src/turbmom/closures.py | ? |
 | DelvilleND | Delville, J., Garem, H. & Bonnet, J.-P., plane mixing layer, CEAT Poitiers, AGARD AR-345 case SHL04. details? | https://torroja.dmt.upm.es/turbdata/agard/chapter6/SHL04/ | data/free_shear_r85/delville_shl04; data/integral_scales_free_shear/delville_shl04; R72, R85 | ? |
@@ -133,9 +134,11 @@ Columns:
 | Johansson2006 | Johansson, P. B. V. & George, W. K. (2006). J. Fluid Mech. 555 (two-point, POD). details? | doi? | wanted (R72) | ? |
 | Johnston1972 | Johnston, Halleen & Lezius (1972), rotating channel (zero absolute vorticity). details? | doi? | R28 | ? |
 | Jones1972 | Jones & Launder (1972), sink-flow boundary layers. details? | doi? | spread for data/sink_flow_spalart1986; R86 | ? |
+| Kamke1932 | Kamke, E. (1932). Zur Theorie der Systeme gewöhnlicher Differentialgleichungen II. Acta Math. 58. details? (comparison theorem for cooperative systems) | doi? | prior_art (wildcard audition 4); not opened | wanted |
 | Karlsson1993 | Karlsson et al. (1993), wall jet y_max/z_T = 0.17. details? | doi? | data/wall_jet_gupta2020 README (assumed ratio) | ? |
 | Kays1975 | Kays & Moffat (1975), pressure-gradient lag length (4000 viscous lengths). details? | doi? | R81; src/turbmom/sigma.py (lag option) | ? |
 | Kays1980 | Kays & Crawford (1980), pressure-gradient van Driest modification (B = 7.1 × 4.25; adverse 7.1 × 2.9). details? | doi? | R73, R81; src/turbmom/principle.py, sigma.py | ? |
+| Kim1992 | Kim, S. K., Chung, M. K. & Cho, J. R. (1992). Analysis of the effect of initial conditions on the initial development of a turbulent jet. NASA report, NTRS 19930018245 | https://ntrs.nasa.gov/citations/19930018245 | prior_art (wildcard audition 4); abstract only | ? |
 | Kitsios2017a | Kitsios, V. et al. (2017). Direct numerical simulation of a self-similar adverse pressure gradient turbulent boundary layer at the verge of separation. J. Fluid Mech. 829, 392–419 | doi? | data/apg_kitsios2017; R80, R82, R84, R86; D35; D41 | ? |
 | Kitsios2017b | Kitsios, V., Sekimoto, A., Atkinson, C., Sillero, J. A., Borrell, G., Gungor, A. G., Jiménez, J. & Soria, J. Statistics and TKE budgets of β = 0, 1, 39 turbulent boundary layer DNS. Monash University figshare dataset (article 8790785), CC BY 4.0. Dataset year not stated in repo | 10.26180/5d1f2b59e66ea | data/apg_kitsios2017 (profiles and dissipation budgets); R80, R82, R84, R86; D35; D41 | ? |
 | Klebanoff1955 | Klebanoff, P. S. (1955). Characteristics of Turbulence in a Boundary Layer with Zero Pressure Gradient. NACA Report 1247 | https://ntrs.nasa.gov/citations/19930092249 | data/zpg_klebanoff1955 (intermittency fit); R84; codex_queue; D41 | ? |
@@ -145,7 +148,7 @@ Columns:
 | Kurth2023 | Kurth et al. (2023), GPPS paper on roughness skewness (PDF present in data/sources/; not cited in any text). details? | doi? | none yet (PDF only) | Drive |
 | Langelandsvik2008 | Langelandsvik, L. I., Kunkel, G. J. & Smits, A. J. (2008). J. Fluid Mech. 595, 323–339 (commercial steel pipe). details? | 10.1017/S0022112007009305 | wanted (data/rough_wall) | ? |
 | LaRue1974 | LaRue, J. C. & Libby, P. A. (1974). Phys. Fluids 17, 1956 (plane-wake intermittency; also 1976), via Pope (2000) fig. 5.40. details? | doi? | data/intermittency_free_shear (gamma_pw_larue_libby.csv); R75 | ? |
-| Launder1973 | Launder, B. E., Morse, A., Rodi, W. & Spalding, D. B. (1973; cited also as 1972). Prediction of free shear flows: a comparison of the performance of six turbulence models. Free Turbulent Shear Flows, Vol. 1, NASA SP-321 (NTRS 19730019433) | https://ntrs.nasa.gov/citations/19730019433 | D44; R78; derivations (D18); prior_art (I6), pp. 361-372 read | in Drive (2026-12-12) |
+| Launder1973 | Launder, B. E., Morse, A., Rodi, W. & Spalding, D. B. (1973; cited also as 1972). Prediction of free shear flows: a comparison of the performance of six turbulence models. Free Turbulent Shear Flows, Vol. 1, NASA SP-321 (NTRS 19730019433) | https://ntrs.nasa.gov/citations/19730019433 | D44; R78; derivations (D18); prior_art (I6), pp. 361-372 read; prior_art (wildcard audition 4) | in Drive (2026-12-12) |
 | Launder1975 | Launder, Reece & Rodi (1975), LRR-IP pressure-strain constants. details? | doi? | validation/turbmom_r68_phi.py | ? |
 | Launder1983 | Launder & Rodi (1983), wall-jet review (dy_1/2/dx = 0.073). details? | doi? | validation/turbmom_wall_jet.py | ? |
 | Lee2015 | Lee, M. & Moser, R. D. (2015). J. Fluid Mech. 774 (channel DNS up to Re_τ ≈ 5200). Files from Bachant mirror and archived UT Austin page. details? | 10.1017/jfm.2015.268 | data/wall_budget_dns/channel_lee_moser; D32, D33 | Drive (owner upload 2026-12-11; arXiv 1410.7809) |
@@ -210,8 +213,8 @@ Columns:
 | Pirozzoli2023 | Pirozzoli, S. (2023). Searching for the log law in open channel flow. J. Fluid Mech. 971, A15 | 10.1017/jfm.2023.616 ; https://newton.dma.uniroma1.it/open_channel/ | data/open_channel_dns; R51, R80; scorecard | ? |
 | Pirozzoli2024 | Pirozzoli, S. (2024). On the streamwise velocity variance in the near-wall region of turbulent flows. J. Fluid Mech. 989, A5 | 10.1017/jfm.2024.467 ; https://newton.dma.uniroma1.it/pipe/ | data/pipe_dns (Re_τ 500–12000); R20, R51, R67, R80; scorecard; D41 | ? |
 | Pirozzoli2025 | Pirozzoli, S. & Wei, T. (2025). On pressure fluctuations in the near-wall region of turbulent flows. J. Fluid Mech. 1010, A10 | 10.1017/jfm.2025.264 | data/pipe_dns (2024–2025 release); scorecard | ? |
-| Pope1978 | Pope, S. B. (1978). An explanation of the turbulent round-jet/plane-jet anomaly. AIAA J. 16(3), 279–281 (vortex-stretching term in the ε equation; read in full 2026-12-11) | 10.2514/3.7521; https://tcg.mae.cornell.edu/pubs/Pope_AIAAJ_78.pdf (author copy) | D44; R78 (listing only); D18; prior_art (I6) | in Drive (2026-12-12) |
-| Pope2000 | Pope, S. B. (2000). Turbulent Flows (book); ch. 5 public figure set (pope.mae.cornell.edu). details? | doi? | data/intermittency_free_shear (figs. 5.40, 5.43); R18, R64, R75, R78; validation/turbmom_free_shear.py, turbmom_round_wake_budget.py | ? |
+| Pope1978 | Pope, S. B. (1978). An explanation of the turbulent round-jet/plane-jet anomaly. AIAA J. 16(3), 279–281 (vortex-stretching term in the ε equation; read in full 2026-12-11) | 10.2514/3.7521; https://tcg.mae.cornell.edu/pubs/Pope_AIAAJ_78.pdf (author copy) | D44; R78 (listing only); D18; prior_art (I6); prior_art (wildcard audition 4) | in Drive (2026-12-12) |
+| Pope2000 | Pope, S. B. (2000). Turbulent Flows (book); ch. 5 public figure set (pope.mae.cornell.edu). details? | doi? | data/intermittency_free_shear (figs. 5.40, 5.43); R18, R64, R75, R78; validation/turbmom_free_shear.py, turbmom_round_wake_budget.py; prior_art (wildcard audition 4) | ? |
 | Porpora2026 | Porpora, G., Soldati, G., Palumbo, A., Di Mascio, A. & Pirozzoli, S. (2026). Curvature effects on wall pressure fluctuations in moderate-Reynolds-number channel flow. AIAA Journal, 1–18 | 10.2514/1.J067160 ; https://newton.dma.uniroma1.it/curved_channel/ | data/curved_channel_dns; R17, R30, R38, R46 | ? |
 | Pot1979 | Pot (1979). NLR TR-79063 (plane wake). details? | doi? | R47 | ? |
 | Pozuelo2022 | Pozuelo et al. (2022), KTH pressure-gradient boundary layers. details? | doi? | R14 | ? |
@@ -250,7 +253,7 @@ Columns:
 | Sreenivasan1981 | Sreenivasan (1981). AIAA J. (plane wake). details? | doi? | R47 | ? |
 | Sreenivasan1982 | Sreenivasan & Narasimha (1982). J. Fluids Eng. (plane wake). details? | doi? | R47 | ? |
 | Stanley1999 | Stanley & Sarkar (1999), LBNL preprint on eScholarship (spatial plane jet DNS; normal stresses only). details? | doi? | R85 (obtained, not usable) | ? |
-| Stanley2002 | Stanley, S. A., Sarkar, S. & Mellado, J. P. (2002). J. Fluid Mech. 450 (spatial plane jet DNS). details? | doi? | wanted (R79, R83, R85; D19) | ? |
+| Stanley2002 | Stanley, S. A., Sarkar, S. & Mellado, J. P. (2002). A study of the flow-field evolution and mixing in a planar turbulent jet using direct numerical simulation. J. Fluid Mech. 450, 377–407 | 10.1017/S0022112001006644; https://maeresearch.ucsd.edu/groups/cfdlab/cfdpapers/Stanley_etal_JFM_2002.pdf (authors' group copy) | data/plane_jet_spatial_stanley2002 (figs 12-13); R79, R83, R85; D19; line nonlocal S11 (read §3, figs 11-14, tables 1-3) | in Drive (2026-12-12) |
 | Sumitani1993 | Sumitani, Y. & Kasagi, N. (1993). A direct numerical simulation of turbulent channel flow with injection and suction. AIAA Paper 93-3101 | doi? | data/channel_injection_suction (reference requested by the database) | ? |
 | Sumitani1995 | Sumitani, Y. & Kasagi, N. (1995). Direct numerical simulation of turbulent transport with uniform wall injection and suction. AIAA J. 33(12). Data: THTLAB database CH122_BS.WL1 | http://thtlab.jp/DNS/CH122_BS.WL1 | data/channel_injection_suction (not yet used in a result) | ? |
 | Tailland1967 | Tailland & Mathieu (1967), wall jet. details? | doi? | data/wall_jet_gupta2020 (TM1–3 rows) | ? |

@@ -124,3 +124,15 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
 - Not found: a local strain/vorticity-ratio factor fitted with one function to the round jet, plane jet and wake
   together (moderate confidence, searches only).
 
+
+### Wildcard audition 4: round/plane jet ordering for closures local in (f, f′) (2026-12-12) — [full report](prior_art_reports/round_plane_class_statement.md)
+
+- Published: the anomaly itself (Pope 1978: mean-flow and Reynolds-stress closures both give round > plane, about
+  +15% against −15% measured); mixing-length calibration with a smaller constant for axisymmetric flows (Launder et
+  al. 1973, Table 1: λ 0.11 against 0.125 on y_G). Every published fix leaves the local class (centreline dU/dx
+  terms, retuned C_ε1, Pope's vortex-stretching term, strain-dependent C_μ).
+- Uniform ν_t at equal R_T gives round/plane 3.314/3.107 = 1.067 (the agent's arithmetic from Pope 2000 eq. 5.104,
+  seen as a snippet only).
+- Not found: a proof that every position-free closure local in (f, f′) orders the two rates, or a statement that the
+  ordering is a property of the similarity equations (moderate confidence; Wilcox, Rodi 1975 and Pope 2000 §5.4 not
+  opened).

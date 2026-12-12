@@ -4145,6 +4145,8 @@ wake/jet pair.
 
 ## D46 (2026-12-11). The wake/plane-jet row as a temporal/spatial jet ratio: what any closure on the mean field must do to pass it. Status: OPEN, revision 1 after judge DERIVATION report 1 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D46_derivation.md`; fixes 1-9 applied). Draft by the `nonlocal` line lead, branch `line/nonlocal`. An exact reduction, not an impossibility result; item (iii) is open. Companion: D45 (wildcard line), a bound for local closures scaled on U_s and y_1/2.
 
+**Second opinion (2026-12-12, Codex, `reports/turbmom_ops/judge/D46_second_opinion.md`): SOUND WITH LIMITS.** Standing reading in `reports/turbmom_ops/second_opinion.md`. The E3 line of `validation/turbmom_d46_wake_jet_reduction.log` printed +∂ᵧτ where the convention of §2 gives −∂ᵧτ; corrected at 925c244 (log replayed OK).
+
 **1. Question and literature.** The benchmark's ratio row asks wake/plane jet = S_wake/S_jet in 0.55-1.05, with
 S_jet = dy_1/2/dx and S_wake = (U_∞/U_s) dy_1/2/dx (`src/turbmom/scorecard.py`, `sigma.similarity`). The lower edge
 0.55 is 0.060/0.110 = 0.545 rounded (Result 55): the quotient of the extremes of two independent bands, not a
@@ -4251,6 +4253,8 @@ recorded reasoning; E4 by finite differences; E5 closed forms, shooting and the 
 
 ## D47 (2026-12-11). The scale-source statement: with the molecular stress neglected (A0), a single-intensity, S-homogeneous, ν-free closure leaves the log layer undetermined. Status: OPEN, revision 3 after judge DERIVATION report 3 (SOUND WITH LIMITS on revision 2; text fixes and the F1 wall check applied); revision 2 followed report 2 (SOUND WITH LIMITS on revision 1; its item 1 adds hypothesis A0 and a second result, F1; report 1 found the first statement UNSOUND; `reports/turbmom_ops/judge/D47_derivation.md`). Backlog I9 (scout's "I8"); written by the benched `nonlocal` lead on branch `line/scalesource`. A class statement about R3 and L1; no rule is proposed. The list of scale sources in item 5 is a conjecture, not a result.
 
+**Second opinion (2026-12-12, Codex, `reports/turbmom_ops/judge/D47_second_opinion.md`): SOUND WITH LIMITS.** A2 now reads strict monotonicity (a unique positive root), with S > 0 (925c244). On the F1 branch that gives κ = √2, q⁺² grows as (y⁺)^½ near the wall, which no-slip fluctuations exclude; F1 is a formal asymptote only.
+
 **1. Question and literature.** A rule passes the entry exam (L1, L2) only if its solution in a parallel
 constant-stress layer is a log layer with a determinate κ. For which closures is κ undetermined when the wall
 distance is not an input? Literature: textbook in spirit (Pope 2000, ch. 10: one-equation models need a prescribed
@@ -4303,7 +4307,7 @@ overlap of channel, pipe and boundary layer). The closure's intensity equation i
 |---|---|---|---|
 | A0 | The molecular stress is neglected exactly in the overlap's mean momentum equation | the usual high-Re overlap assumption | F1: keeping it can select κ |
 | A1 | The overlap is parallel, at constant total stress, and the closure is ν-free there | exact to O(y/h) for the mean equations; ν-freeness is a property of the closure | near the centre, in pressure gradient, in the buffer layer; any closure with singular dependence on νS/q² (item 8) |
-| A2 | Π² m(Π) is monotone | true of the eddy-viscosity closures used in this project | several equilibria in Π: a discrete set of Π*, still with S free |
+| A2 | Π² m(Π) is strictly monotone (a unique positive root), with S > 0 | true of the eddy-viscosity closures used in this project | several equilibria in Π: a discrete set of Π*, still with S free |
 | A3 | Membership in 𝒦₀ as defined in item 3 | definition | gradients of τ or q inside ν_t, ε or D_q; non-divergence transport; several intensities; any scale source of item 5 |
 Nothing is calibrated.
 
