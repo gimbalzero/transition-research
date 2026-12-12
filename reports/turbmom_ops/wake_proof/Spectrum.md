@@ -31,3 +31,16 @@ is chosen. Predict that for N initial wavevector pairs the exact cubic
 coefficient needs only O(N) fixed-size calculations, even when many
 external pairs resonate. Test against direct convolution, including
 a dense set of all nonzero vectors in the unit lattice cube modulo sign.
+
+## Finite-time test before evaluating the heat integrals
+
+The graph sum matched the cubic term in all four initial checks, including
+the dense unit cube. For a fourth mode of amplitude m at n=1, the next
+coefficient divided by ν is −4320 + (6913/3)m², from the time recursion.
+It is positive at m²=220/111 where the cubic term vanishes. This suggests
+a sign change as time passes for m just above threshold.
+
+Set ν=1 in diffusion units and multiply every input by the same ε. Test
+m=1.41 and 1.5 at t=0.001, 0.1, 0.5, 1 and 2 using the full six-leaf
+heat integrals. Seek strict sign reversal with a remainder bound and
+compare the same inputs with the original-modes-only calculation.
