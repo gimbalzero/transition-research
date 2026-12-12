@@ -2738,3 +2738,77 @@ production:
 3. Only 2 step stations, at x/h 4 and 6. The curved step, rounded but with step-like geometry, reads 1.45.
 
 None is a hypothesis yet.
+
+## Instrument check (frozen before any computation; coordinator request 18:16Z). No new flows.
+
+**Environment.** `.venv` has numpy 2.5.5, but `requirements-turbmom.txt` pins numpy==2.5.3. The system interpreter
+has exactly the pinned versions: numpy 2.5.3, scipy 1.18.1. So the committed logs (system interpreter) *are* on the
+pinned versions, and the `.venv` is the one that drifts. This is reported to the coordinator. The instrument check runs
+on the pinned versions (system interpreter) with `OMP_NUM_THREADS=1`.
+
+### Reliability rule (R-rel)
+
+A per-flow reading counts only if:
+- it is finite at all three windows (0.05, 0.1, 0.2); and
+- max/min over the three windows is **≤ 1.3**.
+
+The value carried is the window-0.1 reading, as before.
+
+### Synthetic read-back (validates or rejects R-rel)
+
+**Truth profiles:**
+- **S1, analytic temporal mixing layer:** U = ½ erf(η) and −uv = A exp(−η²). This is the exact self-similar
+  momentum balance, ∂U/∂t = −∂uv/∂y with δ ∝ t.
+- **S2:** the RM94 SHL05 case-1 last profile (uvw.13).
+
+The truth is the a24 per-flow statistic read on the dense, noise-free profile: 2000 points for S1, the native grid for
+S2.
+
+**Degraded reads.**
+- Resample to N points evenly spaced over ±2 δ_ω about the stress peak, with N ∈ {15, 25, 40}.
+- Add Gaussian noise: to uv, σ_uv ∈ {0, 3%, 6%} of the peak; to U, σ_U = 0.5% of ΔU.
+- 20 realisations per setting. The seeds are fixed (0..19).
+- Each realisation is read at the three windows by the unchanged a24 code. The data rule (≥ 8 points) applies.
+
+**Validation criteria for R-rel**, pooled over all noisy settings (σ_uv > 0):
+- **(V1):** among reads that pass R-rel, |reading(0.1)/truth − 1| ≤ 0.25 in at least 90%.
+- **(V2):** among reads with |reading/truth − 1| > 0.25, R-rel rejects at least 70%.
+
+The two criteria are judged separately.
+
+**Outcomes:**
+- **V1 and V2 hold:** R-rel is adopted.
+- **V1 fails:** R-rel is not a sufficient filter. Readings on noisy or measured data are declared **unusable**, and only
+  noise-free readings (DNS, LES and analytic fits) count.
+- **V1 holds and V2 fails:** R-rel is adopted, and it is reported as conservative in the wrong direction (it lets
+  through less than it should not).
+
+### Re-tabulation (no new data)
+
+Every existing per-flow reading in carried facts 17-23 is recomputed by one script at the three windows, with station
+and point counts, and marked pass or fail under R-rel:
+- a17: hill 5600 and 10595, hump WRLES, step DNS (2 stations);
+- a18: curved step;
+- a20 and a22: Coleman C, A and B;
+- a23: the 29 Xiao hills;
+- a24: the 8 Tier-A flows, the round jet and the 2 Tier-B jets;
+- a26: wall-jet outer.
+
+**Data class:** DNS/LES/fit or measured. Any difference from a logged value is reported.
+
+**Conclusions re-examined under R-rel:**
+1. the excess in smooth-crest separations;
+2. flat-plate bubbles below the surface;
+3. the step at about 1.1;
+4. the H6 refutation (Mehta C05);
+5. free-shear flows carry the excess;
+6. the wall-jet refutation;
+7. a23 level and dose-response.
+
+For each: survives, falls, or becomes "no reliable reading".
+
+**Scripts:**
+- `sketches/a27_synthetic_readback.py`;
+- `sketches/a27_retabulate.py`.
+
+Both are committed before their single runs, after the coordinator's acknowledgement.
