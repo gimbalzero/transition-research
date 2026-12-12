@@ -463,6 +463,38 @@
       "difference": "one model-free statistic placing smooth-crest, sharp-step and flat-plate separations on one scale; nearest work not excluded",
       "report": "reports/turbmom_ops/prior_art_reports/benchmark_and_separated_table.md",
       "second_check": null
+    },
+    {
+      "item": "CS-A18",
+      "kind": "negative",
+      "title": "No closure -u'v' = f(y, dU/dy, nu) can hold across a whole symmetric channel (clean-slate ledger row A18)",
+      "stage": "after",
+      "date": "2026-12-12",
+      "commit": "78f1af7",
+      "rating": "N1",
+      "confidence": "medium",
+      "depth": "shallow",
+      "read_in_full": 0,
+      "nearest": "Textbook objection that mixing-length eddy viscosity vanishes at a velocity maximum (Pope 2000 ch. 10, unverified wording); finite centreline value in DNS, Xu and Xu 2026",
+      "difference": "generalised to any function of y^2 dU/dy / nu by dimensional analysis; equivalent after rearrangement",
+      "report": "reports/turbmom_ops/prior_art_reports/cleanslate_A18_A22.md",
+      "second_check": null
+    },
+    {
+      "item": "CS-A22",
+      "kind": "negative",
+      "title": "Inner scaling of the total stress fails at fixed y+ by exactly y+/Re_tau (clean-slate ledger row A22)",
+      "stage": "after",
+      "date": "2026-12-12",
+      "commit": "78f1af7",
+      "rating": "N0",
+      "confidence": "high",
+      "depth": "shallow",
+      "read_in_full": 0,
+      "nearest": "Exact channel balance tau+ = 1 - y+/Re_tau; first inner correction in Afzal and Yajnik 1973 and Monkewitz and Nagib 2023",
+      "difference": "none",
+      "report": "reports/turbmom_ops/prior_art_reports/cleanslate_A18_A22.md",
+      "second_check": null
     }
   ],
   "owed": [
