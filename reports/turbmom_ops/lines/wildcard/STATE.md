@@ -875,3 +875,43 @@ asking the scout for new charters, seeded with the three carried facts:
 1. τ/k is not a function of P/ε in the Couette core;
 2. no single-energy local link fits channel and Couette;
 3. a signed superposition with a constant structure ratio fails channel and Couette together.
+
+### 2026-12-12, audition 9 = I17 (assigned by the coordinator): transported stress with elliptic relaxation
+
+Charter: `reports/turbmom_ops/ideas/scout_2026-12-12c.md`, Charter A (main ab8cac0). The order is as follows.
+- Step 0: the prior-art read (an EB-RSM or Durbin-RSM result on the hump or hill). It was requested from the
+  prior-art agent and is pending.
+- Step 1: then the scout's kill test, run exactly as declared. The script is `sketches/a9_i17_ellrelax.py`,
+  committed before it is run.
+- The audition is judged on τ/k, not on Π_uv, because of anomaly 2 (the uv budget is near-degenerate).
+
+Kill test as declared by the scout (copied):
+- **Model.** Measured k, ε, ⟨vv⟩, S and T_uv (turbulent plus pressure transport) are the inputs. The equations are
+  0 = −⟨vv⟩S + k f − ε uv/k + T_uv and L²f″ − f = −[Π^h + ε uv/k]/k, with Π^h = −C1(ε/k)uv − C2 P_uv,
+  L = C_L max(k^{3/2}/ε, C_η(ν³/ε)^{1/4}) and C_η = 80.
+- **Boundary conditions.** f is the measured value at y⁺ = 50. At the centre, f′ = 0 (Couette) or f = 0 (channel).
+- **Fit.** (C1, C2, C_L) on HJ 2000 τ/k at y/h 0.1-0.7.
+- **Kill** if any of the following:
+  - (a) HJ 550 or HJ 950 misses τ/k by more than 10% at more than 2 of y/h 0.2-0.6;
+  - (b) either LM Couette box misses τ/k by more than 15% at 3 or more of y/h 0.2, 0.3, …, 0.9, 0.97;
+  - (c) the predicted Couette rise of τ/k from y/h 0.3 to 0.97 is below half the measured +0.034;
+  - (d) the best-fit C_L is below 0.05.
+- **My implementation choices (declared before running):**
+  - Eliminating uv turns the system into the linear BVP L²f″ − C1 f = −[(1 − C1)(P_uv + T_uv) − C2 P_uv]/k, solved
+    by finite differences on a uniform y⁺ grid from y⁺ 50 to the centre.
+  - The fit is least squares on the relative τ/k error at y/h 0.10, 0.15, …, 0.70, by Nelder-Mead from 5 starts.
+  - The LM files stop at y/δ 0.9937, so the profiles are extended to y/h 1 by symmetry (last value held).
+  - The HO uv file is not used. The audit marks its T-diff column broken, and it is report-only in the charter.
+
+**Helmholtz-kernel question (for the gate).** The operator L²∇² − 1 acting on f is a screened-Poisson (Helmholtz)
+kernel, so f is a kernel average of the local source. On that point the 2026-12-12 discard of non-local fluidity
+applies in form. The difference in kind, as I intend it:
+- The kernel acts on the redistribution term inside a transported stress equation, not on the mean strain to give
+  τ. τ stays the solution of its own transport equation, with exact production and advection.
+- The kernel's length is k^{3/2}/ε from transported fields, not a fluidity length.
+- The physical content is the pressure Poisson equation with a wall image: the impermeability condition on the
+  pressure, not a smoothing hypothesis.
+
+If the judge rules that the discard covers any Helmholtz operator on any term, I17 falls under it. This is to be
+stated at the gate. The non-local fluidity discard's own text has to be read before the gate; it has not been read
+yet.
