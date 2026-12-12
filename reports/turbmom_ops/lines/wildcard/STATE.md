@@ -1430,3 +1430,5 @@ not predicted on paper. Only a solve would tell, and none is run here.
 - **Rule** (as in a12): pairwise Delaunay matching. The rule dies if any scored pair's median lies outside
   [0.60, 1.66]. It survives if every scored pair is inside and a hill pair is scored.
 - **Reported:** L_lc/b_uv per flow (median and range), and the leave-one-out error of the step+hump-PIV surface.
+
+Process note (audition 13): the first run (6ff194b) lost the pairwise verdict section to a script-assembly bug. It printed only L_lc/b_uv, the per-column values and the leave-one-out error, and no pair medians. The fix restores the pair loop unchanged from a12, and it was committed before the verdict run. The per-column l_m/L_lc values had been seen.

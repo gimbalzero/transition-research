@@ -76,3 +76,24 @@ for j in range(len(ref)):
     m = np.arange(len(ref)) != j; q = float(LinearNDInterpolator(G[m] / sc, v[m])(*(G[j] / sc)))
     if np.isfinite(q): e.append(abs(q / v[j] - 1))
 print(f"\nleave-one-out error of the step + hump-PIV surface in (d_pk/L_lc, lambda): n {len(e)} median {np.median(e):.2f} max {np.max(e):.2f}")
+
+def pair(ref, oth, width):
+    Rf = [p for p in pts[ref] if np.isfinite(p[width])]; Ot = [p for p in pts[oth] if np.isfinite(p[width])]
+    G = np.array([[p["d"] / p[width], p["lam"]] for p in Rf]); sc = G.std(0)
+    f = LinearNDInterpolator(G / sc, np.array([p["lm"] / p[width] for p in Rf]))
+    r = [(p["x"], (p["lm"] / p[width]) / float(f(*(np.array([p["d"] / p[width], p["lam"]]) / sc)))) for p in Ot]
+    return [t for t in r if np.isfinite(t[1])]
+LO, HI = 1 / 1.66, 1.66
+for width, lab in (("L", "L_lc (the rule)"), ("b", "b_uv (a12, for reference)")):
+    print(f"\nwidth {lab}: matched ratio m(other)/m(reference) in (d_pk/delta, lambda)")
+    dies = False; hill_scored = False
+    for oth, ref in (("hill", "step"), ("hill", "humpA"), ("hill", "humpB"), ("humpA", "step"), ("humpB", "step")):
+        if len(pts[oth]) > len(pts[ref]): ref, oth = oth, ref
+        r = pair(ref, oth, width)
+        if len(r) < 3:
+            print(f"  {oth:5} vs {ref:5}: {len(r)} matched (< 3): not scored  " + " ".join(f"{x:.2f}:{q:.2f}" for x, q in r)); continue
+        med = float(np.median([q for _, q in r])); out = not (LO <= med <= HI)
+        dies |= out; hill_scored |= "hill" in (oth, ref)
+        print(f"  {oth:5} vs {ref:5}: n {len(r)}  median {med:.2f}  {'OUTSIDE' if out else 'inside'} [{LO:.2f}, {HI:.2f}]   points " + " ".join(f"{x:.2f}:{q:.2f}" for x, q in r))
+    v = "DIES" if dies else ("SURVIVES" if hill_scored else "INCONCLUSIVE")
+    print(f"  -> {'VERDICT (declared rule)' if width == 'L' else 'reference (a12 rule)'}: {v} (screen-grade)")
