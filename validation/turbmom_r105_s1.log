@@ -3,7 +3,7 @@ cap 1000 = picard 1000, ptol 1e-9; step population: steps with x >= 1e5; converg
 population with r < 1e-8 and every other step r < 1e-5
 run P plain cap 1000, G0, dx 0.005
   steps in population iters 3522; fraction with r < 1e-8 0.9943; max r dvel 2.97e-05; steps at the cap iters 33 (largest count iters 1000)
-  site changes iters 1979 in steps iters 918; frozen-site retakes iters 0, steps with two or more retakes iters 0
+  site changes iters 1979 in steps iters 918; frozen-site retakes iters 0, second exits held after a retake iters 0
   converged run: no; flagged (momentum test fails): no
   S raw fit 0.07590; S as the scorer reports it 0.07590; local S [1.5,3]e5 0.07826, [3,6]e5 0.07597, [6,12]e5 n/a
   y_m/y_1/2 node 0.12258, interpolated 0.12199; scorer node value 0.12258
@@ -18,7 +18,7 @@ run P plain cap 1000, G0, dx 0.005
   de/y_1/2 records 71-80: 2.219 2.285 2.234 2.235 2.236 2.273 2.260 2.247 2.255 2.258
 run Cb cap 1000 frozen site, G0, dx 0.005
   steps in population iters 3512; fraction with r < 1e-8 0.9966; max r dvel 3.78e-07; steps at the cap iters 24 (largest count iters 1000)
-  site changes iters 0 in steps iters 0; frozen-site retakes iters 0, steps with two or more retakes iters 0
+  site changes iters 0 in steps iters 0; frozen-site retakes iters 0, second exits held after a retake iters 0
   converged run: yes; flagged (momentum test fails): no
   S raw fit 0.07617; S as the scorer reports it 0.07617; local S [1.5,3]e5 0.07854, [3,6]e5 0.07632, [6,12]e5 n/a
   y_m/y_1/2 node 0.12221, interpolated 0.12174; scorer node value 0.12221
@@ -33,7 +33,7 @@ run Cb cap 1000 frozen site, G0, dx 0.005
   de/y_1/2 records 71-80: 2.252 2.246 2.283 2.230 2.241 2.254 2.308 2.257 2.274 2.275
 run Ca cap 1000 under-relaxed 0.75/0.25, G0, dx 0.005
   steps in population iters 3516; fraction with r < 1e-8 0.9721; max r dvel 9.55e-06; steps at the cap iters 169 (largest count iters 1000)
-  site changes iters 1438 in steps iters 904; frozen-site retakes iters 0, steps with two or more retakes iters 0
+  site changes iters 1438 in steps iters 904; frozen-site retakes iters 0, second exits held after a retake iters 0
   converged run: no; flagged (momentum test fails): no
   S raw fit 0.07579; S as the scorer reports it 0.07579; local S [1.5,3]e5 0.07825, [3,6]e5 0.07589, [6,12]e5 n/a
   y_m/y_1/2 node 0.12251, interpolated 0.12202; scorer node value 0.12251
@@ -48,7 +48,7 @@ run Ca cap 1000 under-relaxed 0.75/0.25, G0, dx 0.005
   de/y_1/2 records 71-80: 2.221 2.229 2.277 2.257 2.241 2.246 2.238 2.262 2.265 2.241
 run Cc cap 1000 smooth site (control), G0, dx 0.005
   steps in population iters 3786; fraction with r < 1e-8 0.9995; max r dvel 2.65e-08; steps at the cap iters 5 (largest count iters 1000)
-  site changes iters 401 in steps iters 274; frozen-site retakes iters 0, steps with two or more retakes iters 0
+  site changes iters 401 in steps iters 274; frozen-site retakes iters 0, second exits held after a retake iters 0
   converged run: yes; flagged (momentum test fails): no
   S raw fit 0.06858; S as the scorer reports it 0.06858; local S [1.5,3]e5 0.07033, [3,6]e5 0.06864, [6,12]e5 n/a
   y_m/y_1/2 node 0.12941, interpolated 0.13157; scorer node value 0.12941
