@@ -2244,3 +2244,35 @@ separation must be ≤ 1e-6. If it is not, that case is non-discriminating for t
 - The ordering variable consistent with all eight cases is upstream acceleration history.
 - **Untested:** a sharp edge after strong acceleration (the positive side of K) and convex curvature without
   acceleration (the curvature confound).
+
+### FROZEN (seventh test): dose-response in K_max within one family of parameterized periodic hills
+
+Written before any search for, or look at, the candidate (Xiao, Wu, Laizet & Duan 2020, Comput. Fluids 200,
+104431; parameterized-hill DNS). I have not opened any page or file of it.
+
+- **Reading, unchanged:** the a17 functions, attached reference and matching, with the a20 statistic (the (F) median
+  of g_sep/g_wall at window 0.1, ≥ 10 matched points; (P) as fallback; windows 0.05 and 0.2 reported).
+- **Cases:** every posted geometry that separates. A geometry separates if its bottom-wall C_f (or τ_w) has a mean
+  negative region, with separation at the first downward zero crossing after the crest and reattachment at the next
+  upward crossing. Geometries without a crossing are listed as non-separating and are not scored. If several
+  Reynolds numbers are posted, the one shared by the most geometries is used.
+- **Stations:** posted profile stations strictly inside each bubble. If a field is posted, columns at 1/20 of the
+  bubble length (k = 1…19), extracted with the same column rule as the Coleman data. Each column runs from the wall
+  to the U_max point. ν = 1/Re in the data's own normalisation.
+- **K_max**, as in audition 21: the maximum of (ν/U_e²)dU_e/dx over the bottom wall, from the previous
+  reattachment (going backward around the period) to separation.
+  - U_e = √(1 − C_p) from the posted wall C_p.
+  - If no wall C_p is posted, U_e(x) is the column maximum of U at each available x.
+- **Predictions:**
+  - **(Dose-response)** The Spearman ρ between K_max and the statistic across separating cases is ≥ +0.8, with at
+    least 4 separating cases. **Refuted if ρ ≤ +0.3.** 0.3-0.8 is undecided.
+  - **(Level)** Every case with K_max > 1e-6 has a statistic ≥ 1.3. **Refuted if any such case is ≤ 1.1.**
+- **Minimum spread:** if max/min of K_max over the separating cases is < 2, the dose-response test is
+  **non-discriminating**. The level test is still scored.
+- **Fewer than 4 separating cases:** dose-response is not scored. The level test is still scored.
+- **Curvature reading (reported, not scored):** the wall curvature at separation (1/R from the posted geometry, or
+  by finite differences of the wall line) times θ at separation, where θ is computed from the column nearest x_sep
+  between the wall and the U_max point. It is reported per case alongside K_max and the statistic, with the Spearman
+  ρ of the statistic against it.
+- **Stop:** no uv, fewer than 20 points across ±δ_ω, or no lawful access. In that case I report and propose the
+  next-best family actually posted on TMR or ERCOFTAC.
