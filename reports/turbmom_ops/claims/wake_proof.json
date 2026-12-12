@@ -2,12 +2,16 @@
  "id": "wake_proof",
  "source": "reports/turbmom_ops/wake_proof/README.md",
  "judge": "reports/turbmom_ops/judge/phase_import_wake_proof_audit.md",
+ "coverage": {
+  "status": "partial",
+  "missing": "every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row"
+ },
  "claims": [
   {
    "id": "WP.main",
    "kind": "exact",
    "proof": "paper",
-   "statement": "Existence statements of the wake_proof notes for a restricted laminar shear family (README, Spectrum, Coupled, Feedback, Generated, Return). The analytic steps are written proofs; the Lean files below check only the integer and rational arithmetic lemmas they use. Judge: UPHELD WITH LIMITS; no bearing on stationary turbulence."
+   "statement": "The existence statements of the six wake_proof notes, for a restricted laminar shear family. All analytic steps are written proofs; full formal verification of the analytic chain remains open. Judge: UPHELD WITH LIMITS; no bearing on stationary turbulence."
   },
   {
    "id": "WP.Coupled.inputs",
@@ -15,9 +19,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Coupled.lean",
-    "theorem": "inputs"
+    "theorem": "Coupled.inputs"
    },
-   "statement": "Lean theorem `inputs` in Coupled.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Coupled.inputs` in Coupled.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Coupled.coefficients",
@@ -25,9 +29,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Coupled.lean",
-    "theorem": "coefficients"
+    "theorem": "Coupled.coefficients"
    },
-   "statement": "Lean theorem `coefficients` in Coupled.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Coupled.coefficients` in Coupled.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Coupled.triad",
@@ -35,9 +39,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Coupled.lean",
-    "theorem": "triad"
+    "theorem": "Coupled.triad"
    },
-   "statement": "Lean theorem `triad` in Coupled.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Coupled.triad` in Coupled.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Coupled.averages",
@@ -45,9 +49,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Coupled.lean",
-    "theorem": "averages"
+    "theorem": "Coupled.averages"
    },
-   "statement": "Lean theorem `averages` in Coupled.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Coupled.averages` in Coupled.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Coupled.tail",
@@ -55,9 +59,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Coupled.lean",
-    "theorem": "tail"
+    "theorem": "Coupled.tail"
    },
-   "statement": "Lean theorem `tail` in Coupled.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Coupled.tail` in Coupled.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Coupled.cubic_values",
@@ -65,10 +69,10 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Coupled.lean",
-    "theorem": "cubic_values",
+    "theorem": "Coupled.cubic_values",
     "trust": "compiler"
    },
-   "statement": "Lean theorem `cubic_values` in Coupled.lean: an arithmetic lemma as stated in the file (its role is given in the matching note). Proved by native_decide: it trusts the Lean compiler, not only the kernel."
+   "statement": "Lean theorem `Coupled.cubic_values` in Coupled.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Coupled.sweep",
@@ -76,9 +80,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Coupled.lean",
-    "theorem": "sweep"
+    "theorem": "Coupled.sweep"
    },
-   "statement": "Lean theorem `sweep` in Coupled.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Coupled.sweep` in Coupled.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Feedback.inputs",
@@ -86,9 +90,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
-    "theorem": "inputs"
+    "theorem": "Feedback.inputs"
    },
-   "statement": "Lean theorem `inputs` in Feedback.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Feedback.inputs` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Feedback.projected_paths",
@@ -96,9 +100,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
-    "theorem": "projected_paths"
+    "theorem": "Feedback.projected_paths"
    },
-   "statement": "Lean theorem `projected_paths` in Feedback.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Feedback.projected_paths` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Feedback.parity",
@@ -106,9 +110,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
-    "theorem": "parity"
+    "theorem": "Feedback.parity"
    },
-   "statement": "Lean theorem `parity` in Feedback.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Feedback.parity` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Feedback.cubic_choice",
@@ -116,9 +120,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
-    "theorem": "cubic_choice"
+    "theorem": "Feedback.cubic_choice"
    },
-   "statement": "Lean theorem `cubic_choice` in Feedback.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Feedback.cubic_choice` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Feedback.shell_pairs",
@@ -126,9 +130,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
-    "theorem": "shell_pairs"
+    "theorem": "Feedback.shell_pairs"
    },
-   "statement": "Lean theorem `shell_pairs` in Feedback.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Feedback.shell_pairs` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Feedback.tail_constant",
@@ -136,9 +140,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
-    "theorem": "tail_constant"
+    "theorem": "Feedback.tail_constant"
    },
-   "statement": "Lean theorem `tail_constant` in Feedback.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Feedback.tail_constant` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Feedback.steady_paths",
@@ -146,9 +150,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
-    "theorem": "steady_paths"
+    "theorem": "Feedback.steady_paths"
    },
-   "statement": "Lean theorem `steady_paths` in Feedback.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Feedback.steady_paths` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Feedback.steady_sum",
@@ -156,9 +160,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
-    "theorem": "steady_sum"
+    "theorem": "Feedback.steady_sum"
    },
-   "statement": "Lean theorem `steady_sum` in Feedback.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Feedback.steady_sum` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Feedback.residual_ball",
@@ -166,9 +170,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
-    "theorem": "residual_ball"
+    "theorem": "Feedback.residual_ball"
    },
-   "statement": "Lean theorem `residual_ball` in Feedback.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Feedback.residual_ball` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Feedback.crossover_endpoints",
@@ -176,9 +180,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
-    "theorem": "crossover_endpoints"
+    "theorem": "Feedback.crossover_endpoints"
    },
-   "statement": "Lean theorem `crossover_endpoints` in Feedback.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Feedback.crossover_endpoints` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Feedback.derivative_weight",
@@ -186,9 +190,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Feedback.lean",
-    "theorem": "derivative_weight"
+    "theorem": "Feedback.derivative_weight"
    },
-   "statement": "Lean theorem `derivative_weight` in Feedback.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Feedback.derivative_weight` in Feedback.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Generated.triple_lower",
@@ -196,9 +200,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Generated.lean",
-    "theorem": "triple_lower"
+    "theorem": "Generated.triple_lower"
    },
-   "statement": "Lean theorem `triple_lower` in Generated.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Generated.triple_lower` in Generated.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Generated.four_inputs",
@@ -206,9 +210,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Generated.lean",
-    "theorem": "four_inputs"
+    "theorem": "Generated.four_inputs"
    },
-   "statement": "Lean theorem `four_inputs` in Generated.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Generated.four_inputs` in Generated.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Generated.opposite_pair",
@@ -216,9 +220,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Generated.lean",
-    "theorem": "opposite_pair"
+    "theorem": "Generated.opposite_pair"
    },
-   "statement": "Lean theorem `opposite_pair` in Generated.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Generated.opposite_pair` in Generated.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Generated.force_bound",
@@ -226,9 +230,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Generated.lean",
-    "theorem": "force_bound"
+    "theorem": "Generated.force_bound"
    },
-   "statement": "Lean theorem `force_bound` in Generated.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Generated.force_bound` in Generated.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Generated.triple_bound",
@@ -236,9 +240,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Generated.lean",
-    "theorem": "triple_bound"
+    "theorem": "Generated.triple_bound"
    },
-   "statement": "Lean theorem `triple_bound` in Generated.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Generated.triple_bound` in Generated.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Generated.total_bound",
@@ -246,9 +250,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Generated.lean",
-    "theorem": "total_bound"
+    "theorem": "Generated.total_bound"
    },
-   "statement": "Lean theorem `total_bound` in Generated.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Generated.total_bound` in Generated.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Generated.interval",
@@ -256,9 +260,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Generated.lean",
-    "theorem": "interval"
+    "theorem": "Generated.interval"
    },
-   "statement": "Lean theorem `interval` in Generated.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Generated.interval` in Generated.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Generated.positive_gap",
@@ -266,9 +270,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Generated.lean",
-    "theorem": "positive_gap"
+    "theorem": "Generated.positive_gap"
    },
-   "statement": "Lean theorem `positive_gap` in Generated.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Generated.positive_gap` in Generated.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Return.upperJ0",
@@ -276,9 +280,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Return.lean",
-    "theorem": "upperJ0"
+    "theorem": "PhaseReturn.upperJ0"
    },
-   "statement": "Lean theorem `upperJ0` in Return.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `PhaseReturn.upperJ0` in Return.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Return.lowerJ1",
@@ -286,9 +290,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Return.lean",
-    "theorem": "lowerJ1"
+    "theorem": "PhaseReturn.lowerJ1"
    },
-   "statement": "Lean theorem `lowerJ1` in Return.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `PhaseReturn.lowerJ1` in Return.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Return.margins",
@@ -296,9 +300,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Return.lean",
-    "theorem": "margins"
+    "theorem": "PhaseReturn.margins"
    },
-   "statement": "Lean theorem `margins` in Return.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `PhaseReturn.margins` in Return.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Spectrum.initial",
@@ -306,9 +310,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Spectrum.lean",
-    "theorem": "initial"
+    "theorem": "Spectrum.initial"
    },
-   "statement": "Lean theorem `initial` in Spectrum.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Spectrum.initial` in Spectrum.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Spectrum.decreasing",
@@ -316,9 +320,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Spectrum.lean",
-    "theorem": "decreasing"
+    "theorem": "Spectrum.decreasing"
    },
-   "statement": "Lean theorem `decreasing` in Spectrum.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Spectrum.decreasing` in Spectrum.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Spectrum.seventh",
@@ -326,9 +330,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Spectrum.lean",
-    "theorem": "seventh"
+    "theorem": "Spectrum.seventh"
    },
-   "statement": "Lean theorem `seventh` in Spectrum.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Spectrum.seventh` in Spectrum.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Spectrum.tails",
@@ -336,9 +340,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Spectrum.lean",
-    "theorem": "tails"
+    "theorem": "Spectrum.tails"
    },
-   "statement": "Lean theorem `tails` in Spectrum.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Spectrum.tails` in Spectrum.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Spectrum.late_sign",
@@ -346,9 +350,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Spectrum.lean",
-    "theorem": "late_sign"
+    "theorem": "Spectrum.late_sign"
    },
-   "statement": "Lean theorem `late_sign` in Spectrum.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Spectrum.late_sign` in Spectrum.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Wake.short_words",
@@ -356,9 +360,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Wake.lean",
-    "theorem": "short_words"
+    "theorem": "Wake.short_words"
    },
-   "statement": "Lean theorem `short_words` in Wake.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Wake.short_words` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Wake.fourth_order",
@@ -366,9 +370,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Wake.lean",
-    "theorem": "fourth_order"
+    "theorem": "Wake.fourth_order"
    },
-   "statement": "Lean theorem `fourth_order` in Wake.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Wake.fourth_order` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Wake.exact_memory",
@@ -376,9 +380,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Wake.lean",
-    "theorem": "exact_memory"
+    "theorem": "Wake.exact_memory"
    },
-   "statement": "Lean theorem `exact_memory` in Wake.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Wake.exact_memory` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Wake.first_possible",
@@ -386,9 +390,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Wake.lean",
-    "theorem": "first_possible"
+    "theorem": "Wake.first_possible"
    },
-   "statement": "Lean theorem `first_possible` in Wake.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Wake.first_possible` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Wake.brownian_bound",
@@ -396,9 +400,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Wake.lean",
-    "theorem": "brownian_bound"
+    "theorem": "Wake.brownian_bound"
    },
-   "statement": "Lean theorem `brownian_bound` in Wake.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Wake.brownian_bound` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Wake.sign_margin",
@@ -406,9 +410,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Wake.lean",
-    "theorem": "sign_margin"
+    "theorem": "Wake.sign_margin"
    },
-   "statement": "Lean theorem `sign_margin` in Wake.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Wake.sign_margin` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Wake.first_one",
@@ -416,9 +420,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Wake.lean",
-    "theorem": "first_one"
+    "theorem": "Wake.first_one"
    },
-   "statement": "Lean theorem `first_one` in Wake.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Wake.first_one` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Wake.rates_capped",
@@ -426,9 +430,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Wake.lean",
-    "theorem": "rates_capped"
+    "theorem": "Wake.rates_capped"
    },
-   "statement": "Lean theorem `rates_capped` in Wake.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Wake.rates_capped` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Wake.coeff_bound",
@@ -436,9 +440,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Wake.lean",
-    "theorem": "coeff_bound"
+    "theorem": "Wake.coeff_bound"
    },
-   "statement": "Lean theorem `coeff_bound` in Wake.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Wake.coeff_bound` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Wake.finite_certificate",
@@ -446,9 +450,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Wake.lean",
-    "theorem": "finite_certificate"
+    "theorem": "Wake.finite_certificate"
    },
-   "statement": "Lean theorem `finite_certificate` in Wake.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Wake.finite_certificate` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Wake.schedule_counts",
@@ -456,9 +460,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Wake.lean",
-    "theorem": "schedule_counts"
+    "theorem": "Wake.schedule_counts"
    },
-   "statement": "Lean theorem `schedule_counts` in Wake.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Wake.schedule_counts` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   },
   {
    "id": "WP.Wake.path_equivalence",
@@ -466,9 +470,9 @@
    "proof": "lean",
    "lean": {
     "file": "reports/turbmom_ops/wake_proof/Wake.lean",
-    "theorem": "path_equivalence"
+    "theorem": "Wake.path_equivalence"
    },
-   "statement": "Lean theorem `path_equivalence` in Wake.lean: an arithmetic lemma as stated in the file (its role is given in the matching note)."
+   "statement": "Lean theorem `Wake.path_equivalence` in Wake.lean: an arithmetic lemma as stated in the file. Whether it is the lemma the note needs is not checked here."
   }
  ]
 }

@@ -2,6 +2,10 @@
  "id": "D52",
  "source": "reports/turbmom_derivations.md#D52",
  "judge": "reports/turbmom_ops/judge/D52_derivation.md",
+ "coverage": {
+  "status": "partial",
+  "missing": "E4-E6 and the corrected E5 (nu_t diverges at the channel centre); section 5.4 (which assumption the data contradict: A3 by about 50%, A1 by 10-26%); the withdrawn sigma_k bounds"
+ },
  "claims": [
   {
    "id": "D52.A1",
@@ -24,10 +28,15 @@
    "statement": "A4: gradient diffusion of k with nu_k = nu_t/sigma_k."
   },
   {
+   "id": "D52.C",
+   "kind": "assumption",
+   "statement": "Constants a, kappa, sigma_k (and C1, C2, vv/k behind a) are calibrated or textbook values, not derived."
+  },
+  {
    "id": "D52.E1",
    "kind": "exact",
    "proof": "symbolic",
-   "statement": "E1: sqrt(tau)/S - L_a eps/P = 0 under A1 and A3.",
+   "statement": "E1: sqrt(tau)/S - L_a eps/P = 0 (the only statement D52 calls exact).",
    "evidence": [
     {
      "log": "validation/turbmom_d52_algebra.log",
@@ -38,10 +47,52 @@
    ]
   },
   {
-   "id": "D52.E7",
-   "kind": "exact",
+   "id": "D52.E2",
+   "kind": "conditional",
+   "under": [
+    "D52.A3",
+    "D52.C"
+   ],
    "proof": "symbolic",
-   "statement": "Under A1-A4 the Couette-core k equation is autonomous in s = ln y (symbolic residual 0) and has the stated first integral (residual 0).",
+   "statement": "E2: tau^2 - A k^2 (P/eps) = 0 on the equilibrium uv-budget solution.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d52_algebra.log",
+     "match": "2\\. E2: tau\\^2 - A k\\^2 \\(P/eps\\) on the equilibrium uv-budget solution = (?P<v>\\S+) ;",
+     "text": "0",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D52.E3",
+   "kind": "conditional",
+   "under": [
+    "D52.A1",
+    "D52.A3"
+   ],
+   "proof": "symbolic",
+   "statement": "E3: S = tau^(5/2)/(L_a a^2 k^2) equals (P/eps) sqrt(tau)/L_a.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d52_algebra.log",
+     "match": "3\\. E3: S = .*\\[= \\(P/eps\\) sqrt\\(tau\\)/L_a: (?P<v>\\w+) \\]",
+     "text": "True",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D52.E7",
+   "kind": "conditional",
+   "under": [
+    "D52.A1",
+    "D52.A2",
+    "D52.A3",
+    "D52.A4"
+   ],
+   "proof": "symbolic",
+   "statement": "The Couette-core k equation is autonomous in s = ln y (symbolic residual 0) and has the stated first integral (residual 0).",
    "evidence": [
     {
      "log": "validation/turbmom_d52_algebra.log",
@@ -65,44 +116,79 @@
   },
   {
    "id": "D52.L",
-   "kind": "exact",
+   "kind": "conditional",
+   "under": [
+    "D52.A1",
+    "D52.A2",
+    "D52.A3",
+    "D52.A4"
+   ],
    "proof": "paper",
-   "statement": "Lemma: for every sigma_k > 0 and every wall-layer state, the closure's departure from equilibrium in a symmetric Couette core never grows toward the centre (D52 section 4)."
+   "statement": "Lemma: for every sigma_k > 0 and every wall-layer state, the closure's departure from equilibrium in a symmetric Couette core never grows toward the centre (D52 section 4). Read with D52.O, the closure (A1-A4 jointly) is refuted on those data."
   },
   {
    "id": "D52.O",
    "kind": "observation",
-   "statement": "Committed Couette DNS budgets have P/eps below 0.76 at the centre in all four readings (Lee & Moser two boxes; Hoyas & Oberlack two production readings), against 0.85-1.13 at y/h 0.2-0.5: the departure is largest at the centre, the opposite of the lemma.",
+   "data": [
+    "data/couette_dns_lee_moser2018",
+    "data/couette_budget_hoyas2024"
+   ],
+   "statement": "In the committed Couette DNS budgets, P/eps at the centre (y/h 1.0) is at most 0.76 in all four readings, and at y/h 0.5 it is between 0.84 and 1.06 in all four: P/eps is lower at the centre than at mid-height.",
    "evidence": [
     {
      "log": "validation/turbmom_d52_algebra.log",
      "match": "y/h 1\\.0: LM 100PI (?P<v>{NUM});",
      "max": 0.76,
+     "min": 0.4,
      "count": 1
     },
     {
      "log": "validation/turbmom_d52_algebra.log",
      "match": "y/h 1\\.0: .*LM 020PI (?P<v>{NUM});",
      "max": 0.76,
+     "min": 0.4,
      "count": 1
     },
     {
      "log": "validation/turbmom_d52_algebra.log",
      "match": "y/h 1\\.0: .*HO budget P (?P<v>{NUM});",
      "max": 0.76,
+     "min": 0.4,
      "count": 1
     },
     {
      "log": "validation/turbmom_d52_algebra.log",
      "match": "y/h 1\\.0: .*HO mean-file P (?P<v>{NUM})",
      "max": 0.76,
+     "min": 0.4,
      "count": 1
     },
     {
      "log": "validation/turbmom_d52_algebra.log",
      "match": "y/h 0\\.5: LM 100PI (?P<v>{NUM});",
-     "min": 0.85,
-     "max": 1.13,
+     "min": 0.84,
+     "max": 1.06,
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d52_algebra.log",
+     "match": "y/h 0\\.5: .*LM 020PI (?P<v>{NUM});",
+     "min": 0.84,
+     "max": 1.06,
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d52_algebra.log",
+     "match": "y/h 0\\.5: .*HO budget P (?P<v>{NUM});",
+     "min": 0.84,
+     "max": 1.06,
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d52_algebra.log",
+     "match": "y/h 0\\.5: .*HO mean-file P (?P<v>{NUM})",
+     "min": 0.84,
+     "max": 1.06,
      "count": 1
     }
    ]

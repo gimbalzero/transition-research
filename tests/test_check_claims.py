@@ -1,7 +1,11 @@
 """tools/check_claims.py: the claims checker rejects what it must and accepts the committed files."""
 import importlib.util
+import os
+import shutil
 import subprocess
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("check_claims", ROOT / "tools" / "check_claims.py")
@@ -28,37 +32,79 @@ def test_evidence_bounds(tmp_path):
     assert cc.check_evidence(ev(min=1.3), r)[0]                    # one match below the bound
     assert cc.check_evidence(ev(max=2.0, count=3), r)[0]           # wrong count
     assert cc.check_evidence(ev(), r)[0]                           # no bound given
-    assert cc.check_evidence({"log": "v/a.log", "match": r"residual (?P<v>\S+)", "text": "0"}, r)[0] == []
+    assert cc.check_evidence(ev(min=-1e308), r)[0]                 # a vacuous bound
+    assert cc.check_evidence(ev(min=float("-inf")), r)[0]
+    assert cc.check_evidence({"log": "v/a.log", "match": r"(?P<v>\d)", "min": 0}, r)[0]   # no literal anchor
+    assert cc.check_evidence(ev(min=1.0), r, text_only=True)[0]    # symbolic evidence is an exact text
+    assert cc.check_evidence({"log": "v/a.log", "match": r"residual (?P<v>\S+)", "text": "0"}, r, text_only=True)[0] == []
     assert cc.check_evidence({"log": "v/a.log", "match": r"absent (?P<v>\S+)", "text": "0"}, r)[0]
-    assert cc.check_evidence({"log": "v/none.log", "match": r"(?P<v>x)", "text": "x"}, r)[0]
+    assert cc.check_evidence({"log": "v/none.log", "match": r"ratio is (?P<v>x)", "text": "x"}, r)[0]
     (r / "v" / "b.log").write_text("ratio 2\n")                    # a log without a script
     assert cc.check_evidence({"log": "v/b.log", "match": r"ratio (?P<v>{NUM})", "min": 0}, r)[0]
+    (r / "v" / "b.py").write_text("")                              # an empty script does not count
+    assert cc.check_evidence({"log": "v/b.log", "match": r"ratio (?P<v>{NUM})", "min": 0}, r)[0]
+    (r / "v" / "a.log").write_text("ratio inf\n")
+    assert cc.check_evidence({"log": "v/a.log", "match": r"ratio (?P<v>\S+)", "min": 0}, r)[0]
 
 
 def test_kinds(tmp_path):
     r = make(tmp_path)
-    ok = lambda c: cc.check_claim(dict({"statement": "s"}, **c), r)
-    assert ok({"kind": "assumption"}) == ([], [], False)
+    kinds = {"A": "assumption", "E": "exact"}
+    ok = lambda c: cc.check_claim(dict({"statement": "s"}, **c), r, kinds)
+    res = {"log": "v/a.log", "match": r"residual (?P<v>\S+)", "text": "0"}
+    assert ok({"kind": "assumption"}) == ([], False)
     assert ok({"kind": "assumption", "evidence": [ev(min=1)]})[0]  # an assumption is never evidenced
-    assert ok({"kind": "exact", "proof": "paper"}) == ([], [], False)
-    assert ok({"kind": "exact", "proof": "numeric", "evidence": [ev(min=1)]}) == ([], [], False)
-    assert ok({"kind": "exact", "proof": "symbolic", "evidence": [ev(min=1)]}) == ([], [], True)
+    assert ok({"kind": "exact", "proof": "paper"}) == ([], False)
+    assert ok({"kind": "exact", "proof": "numeric", "evidence": [ev(min=1)]}) == ([], False)
+    assert ok({"kind": "exact", "proof": "symbolic", "evidence": [res]}) == ([], True)
+    assert ok({"kind": "exact", "proof": "symbolic", "evidence": [ev(min=1)]})[0]   # a number in a band is not symbolic
     assert ok({"kind": "exact", "proof": "symbolic"})[0]
-    assert ok({"kind": "observation"})[0]
+    assert ok({"kind": "exact", "proof": "paper", "under": ["A"]})[0]               # rests on an assumption: conditional
+    assert ok({"kind": "conditional", "proof": "paper", "under": ["A"]}) == ([], False)
+    assert ok({"kind": "conditional", "proof": "paper"})[0]
+    assert ok({"kind": "conditional", "proof": "paper", "under": ["E"]})[0]         # `under` must name assumptions
+    assert ok({"kind": "observation", "evidence": [ev(min=1)]})[0]                  # no data named
+    assert ok({"kind": "observation", "evidence": [ev(min=1)], "data": ["v"]})[0]   # not under data/
+    (r / "data" / "x").mkdir(parents=True)
+    assert ok({"kind": "observation", "evidence": [ev(min=1)], "data": ["data/x"]}) == ([], True)
     assert ok({"kind": "theorem"})[0]
-    assert cc.check_claim({"kind": "exact", "proof": "paper"}, r)[0]  # no statement
+    assert cc.check_claim({"kind": "exact", "proof": "paper"}, r)[0]                # no statement
 
 
-def test_lean(tmp_path):
+def test_lean_text(tmp_path):
     r = make(tmp_path)
-    assert cc.check_lean({"file": "p.lean", "theorem": "one"}, r) == []
-    assert cc.check_lean({"file": "p.lean", "theorem": "two"}, r) == []
-    assert cc.check_lean({"file": "p.lean", "theorem": "none"}, r)
-    assert cc.check_lean({"file": "p.lean", "theorem": "big"}, r)                       # undeclared native_decide
-    assert cc.check_lean({"file": "p.lean", "theorem": "big", "trust": "compiler"}, r) == []
-    assert cc.check_lean({"file": "p.lean", "theorem": "one", "trust": "compiler"}, r)
-    (r / "p.lean").write_text("theorem one : 1 = 2 := by sorry\n")
-    assert cc.check_lean({"file": "p.lean", "theorem": "one"}, r)
+    (r / "p.lean").write_text("namespace N\ntheorem one : 1 = 1 := rfl\ntheorem one' : 2 = 2 := rfl\nend N\n")
+    assert cc.check_lean_text({"file": "p.lean", "theorem": "N.one"}, r) == []
+    assert cc.check_lean_text({"file": "p.lean", "theorem": "N.on"}, r)
+    assert cc.check_lean_text({"file": "p.lean", "theorem": "N.two"}, r)
+    assert cc.check_lean_text({"file": "q.lean", "theorem": "N.one"}, r)
+    assert cc.check_lean_text({"file": "p.lean", "theorem": "N.one", "trust": "me"}, r)
+
+
+LEAN = shutil.which("lean") or shutil.which("lean", path=os.path.expanduser("~/.elan/bin"))
+
+
+@pytest.mark.skipif(not LEAN, reason="Lean is not installed (the CI lean job runs the real files)")
+def test_lean_axioms_come_from_lean(tmp_path):
+    """The judge's adversarial files: text scans miss these; Lean's own axiom report does not."""
+    r = make(tmp_path)
+    (r / "p.lean").write_text(
+        'def s := "/-"\naxiom bad : False\n-- -/\n'
+        "theorem hidden : 1 = 2 := bad.elim\n"
+        "theorem helper : (10 : Nat) < 20 := by native_decide\n"
+        "theorem via_helper : (10 : Nat) < 20 := helper\n"
+        "theorem native : (10 : Nat) < 20 := by decide +native\n"
+        "theorem clean : 1 = 1 := rfl\n"
+        "theorem gap : 1 = 1 := by sorry\n")
+    run = lambda th, **kw: cc.check_lean_compiled([("c", dict({"file": "p.lean", "theorem": th}, **kw))], r, LEAN)
+    assert run("gap")                                   # the file has a sorry: nothing in it is accepted
+    (r / "p.lean").write_text((r / "p.lean").read_text().replace("theorem gap : 1 = 1 := by sorry\n", ""))
+    assert run("clean") == []
+    assert run("hidden")                                # depends on the axiom `bad`
+    assert run("via_helper") and run("native")          # compiler trust, undeclared
+    assert run("via_helper", trust="compiler") == []
+    assert run("clean", trust="compiler")
+    assert run("absent")
 
 
 def test_prediction(tmp_path):
@@ -66,23 +112,46 @@ def test_prediction(tmp_path):
     g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a], cwd=r,
                                   capture_output=True, text=True, check=True).stdout.strip()
     g("init", "-q")
-    (r / "note.md").write_text("frozen: ratio in 1.2-1.6\n")
-    g("add", "note.md")
+    (r / "note.md").write_text("frozen prediction: ratio in 1.2-1.6\n")
+    g("add", "note.md", "v/a.py")
     g("commit", "-qm", "freeze")
     sha = g("rev-parse", "HEAD")
     g("add", "-A")
     g("commit", "-qm", "run")
     base = {"kind": "prediction", "statement": "s", "frozen_at": sha, "frozen_file": "note.md",
-            "frozen_contains": "ratio in 1.2-1.6", "pass": {"min": 1.2, "max": 1.6}, "evidence": [ev(min=0)]}
-    assert cc.check_claim(dict(base, outcome="pass"), r) == ([], [], True)
+            "frozen_contains": "prediction: ratio in 1.2-1.6", "pass": {"min": 1.2, "max": 1.6}, "evidence": [ev(min=0)]}
+    assert cc.check_claim(dict(base, outcome="pass"), r) == ([], True)
     assert cc.check_claim(dict(base, outcome="fail"), r)[0]                              # outcome contradicts the log
     assert cc.check_claim(dict(base, outcome="fail", **{"pass": {"max": 1.3}}), r)[0] == []
-    assert cc.check_claim(dict(base, outcome="pass", frozen_contains="ratio in 1.0-2.0"), r)[0]  # text not frozen
+    assert cc.check_claim(dict(base, outcome="pass", **{"pass": {"min": -1e300}}), r)[0]  # a vacuous band
+    assert cc.check_claim(dict(base, outcome="pass", frozen_contains="prediction: ratio in 1.0-2.0"), r)[0]
+    assert cc.check_claim(dict(base, outcome="pass", frozen_contains="ratio"), r)[0]     # too short, no number
     assert cc.check_claim(dict(base, outcome="pass", frozen_at="0" * 40), r)[0]
     assert cc.check_claim(dict(base, outcome="pass", frozen_file="v/a.log"), r)[0]       # file came after the freeze
+    assert cc.check_claim(dict(base, outcome="pass", frozen_at=g("rev-parse", "HEAD")), r)[0]  # log not after freeze
     untested = {k: v for k, v in base.items() if k != "evidence"}
-    assert cc.check_claim(dict(untested, outcome="untested"), r) == ([], [], False)
+    assert cc.check_claim(dict(untested, outcome="untested"), r) == ([], False)
     assert cc.check_claim(dict(base, outcome="untested"), r)[0]
+    shallow = tmp_path / "shallow"
+    subprocess.run(["git", "clone", "-q", "--depth", "1", r.as_uri(), str(shallow)], check=True, capture_output=True)
+    assert cc.check_claim(dict(base, outcome="pass"), shallow)[0]                        # a shallow clone fails closed
+
+
+def test_coverage(tmp_path):
+    r = make(tmp_path)
+    (r / "src.md").write_text("x")
+    import json
+    f = r / "X.json"
+    d = {"id": "X", "source": "src.md", "claims": [{"id": "X.1", "kind": "assumption", "statement": "s"}]}
+    put = lambda **kw: f.write_text(json.dumps(dict(d, **kw)))
+    put()
+    assert cc.check_file(f, r)[0]                                                        # coverage is required
+    put(coverage={"status": "full"})
+    assert cc.check_file(f, r)[0]                                                        # full needs a judge report
+    put(coverage={"status": "partial"})
+    assert cc.check_file(f, r)[0]
+    put(coverage={"status": "partial", "missing": "the proof of step 3"})
+    assert cc.check_file(f, r)[0] == []
 
 
 def test_committed_claims_pass():

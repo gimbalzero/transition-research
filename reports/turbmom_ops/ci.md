@@ -31,7 +31,7 @@ daily, on main). The old `tests.yml` is removed.
 | tests-turbmom | turbmom side changed | pytest without the hyptran test files, pinned env |
 | tests-hyptran | hyptran side changed, or data/environment/CI changed | the hyptran test files |
 | verify-logs | a `validation/turbmom*` file changed | `verify_logs.py --changed BASE --shard I/4` on four runners (every changed log is replayed; the split only makes slow logs fit the job limit). Per-script limit 12000 s |
-| lean | not skipped | Installs Lean 4.19.0 and runs `tools/check_claims.py --lean`: every Lean file a claims file cites must compile with no `sorry` |
+| lean | not skipped | Installs Lean 4.19.0 and runs `tools/check_claims.py --lean`: every Lean theorem a claims file cites must compile, with no `sorry` and no axioms beyond the standard three (Lean's own report) |
 | gate | always | **the one check to read**: red if any job failed or was cancelled; skipped jobs are fine |
 
 - **Skip.** A push to a non-main branch whose commit is already on main runs nothing (the main run covers it).
