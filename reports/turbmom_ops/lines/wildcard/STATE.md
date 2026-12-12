@@ -7,7 +7,7 @@ this file are screen-grade and are never quoted as results.
 
 - **Current audition (coordinator, 2026-12-12 strategy review): backlog I12**, an operator-defined wall distance
   d_op = λ_z/4.7 from the α = 0 molecular optimal streak of the measured mean (`src/turbmom/meanop.py`, main
-  47251b5). Declared below, before any run. Screen-grade throughout.
+  47251b5). Declared at 61a5ad1 before any run. **KILLED** (2026-12-12, screen-grade; below).
 - I13 (parcel excursion length): killed at step 1, recorded below. Previous foundation (class statements) closed
   with D45, D48, D51 (all on main); close-out below.
 
@@ -569,3 +569,28 @@ With the plain wall distance the same ratio is about 2.7 (ledger #43: ≥ 2.2 ag
   1.10-1.19). Same convergence requirement.
 Reported, not decisive: d_op in the separated shear layer at x/H 1-4 (whether it is defined at all with reversed
 flow below), and d_op/y across the log region at x/H = −4 (should be near 1 if 4.7 is right there).
+
+**Outcome of the I12 audition (2026-12-12, screen-grade; `sketches/i12_dop.py`, `i12_couette.py`; logs
+`i12_trial.log`, `i12_base.log`, `i12_linear.log`, `i12_cou_a.log`). KILLED on every declared count.**
+
+| x/H | d_op(0.15H)/y | l/(κy) measured | l/(κ d_op) | A_op (band 0.67-1.5) | plain-distance ratio | local maxima in β |
+|---|---|---|---|---|---|---|
+| −4 (reference) | 1.049 | 0.83 | 0.79 | 1 | 1 | 1 |
+| 6.5 | undefined (y_c never reaches 0.15H) | 3.08 | – | – | 3.70 | – |
+| 7 | 0.322 | 4.27 | 13.2 | 16.7 | 5.12 | 2 |
+| 8 | 0.289 | 3.47 | 12.0 | 15.1 | 4.16 | 2 |
+| 10 | 0.468 | 2.41 | 5.1 | 6.5 | 2.89 | 2 |
+
+(The measured l/(κy) here uses the central slope at 0.15H; the one-sided estimators span 0.14-1.51 H at x/H 7, as
+ledger #43 warns.) The operator distance **shrinks** near the floor after reattachment (d_op/y 0.29-0.47, the
+opposite of the needed ~2.7), so the anomaly grows instead of vanishing; the floor branch is **not unique** (two
+local maxima of G over β at every recovery station); the instrument is **not robust** to the unmeasured near-wall
+profile (linear completion: d_op at x/H 8 moves −38%, and the upstream value becomes undefined). Upstream it works
+(d_op/y = 1.05 at x/H −4: the 4.7 calibration holds in the attached layer). **Couette core** (meanop symmetric
+operator, N 100, Re_τ 547 / 509): d_op(Couette)/d_op(channel) = 1.119 at y/h 0.3 and 1.084 at 0.5, below the declared
+1.2 (measured l_m ratio 1.3-1.9), consistent with the dropped stability sketch S7 (1.10-1.19). **Convergence:** the
+fine-setting run (N 160, 300 modes, β ×1.12, 46 horizons) died with the container and was not repeated; the margins
+(A_op 4-11 times outside the band; Couette 7-10% below the threshold) exceed the drifts D49 reports (≤ 5% at Re_τ
+2004, ≤ 1.3% at 546) by a wide factor, so the verdict does not rest on resolution. Of general use (screen-grade): the
+α = 0 molecular optimal-streak scale of the measured mean shortens near the wall after reattachment (the strong
+near-floor shear of the recovering layer sets small streaks), the opposite of the measured length.

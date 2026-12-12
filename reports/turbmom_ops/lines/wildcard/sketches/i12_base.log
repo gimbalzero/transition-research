@@ -1,1 +1,8 @@
 settings {'N': 120, 'keep': 200, 'bratio': 1.25, 'nT': 31, 'completion': 'spalding'}
+x/H  -4.0: d_op(0.15H) 0.1573 H (d_op/y 1.049); local maxima in beta 1.0; y_c monotone False; l 0.0513 (one-sided 0.0407-0.0691); l/(kappa y) 0.83; l/(kappa d_op) 0.79 (64 s)
+x/H   6.5: d_op(0.15H) nan H (d_op/y nan); local maxima in beta nan; y_c monotone False; l 0.1896 (one-sided 0.1379-0.3033); l/(kappa y) 3.08; l/(kappa d_op) nan (65 s)
+x/H   7.0: d_op(0.15H) 0.0484 H (d_op/y 0.322); local maxima in beta 2.0; y_c monotone False; l 0.2627 (one-sided 0.1438-1.5104); l/(kappa y) 4.27; l/(kappa d_op) 13.24 (65 s)
+x/H  10.0: d_op(0.15H) 0.0702 H (d_op/y 0.468); local maxima in beta 2.0; y_c monotone False; l 0.1479 (one-sided 0.1430-0.1532); l/(kappa y) 2.41; l/(kappa d_op) 5.14 (64 s)
+  A_op(x/H 6.5) = nan   (plain distance: 3.698)
+  A_op(x/H 7.0) = 16.665   (plain distance: 5.124)
+  A_op(x/H 10.0) = 6.464   (plain distance: 2.886)

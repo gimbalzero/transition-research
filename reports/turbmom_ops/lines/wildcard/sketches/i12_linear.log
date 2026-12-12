@@ -1,1 +1,4 @@
 settings {'N': 120, 'keep': 200, 'bratio': 1.25, 'nT': 31, 'completion': 'linear'}
+x/H  -4.0: d_op(0.15H) nan H (d_op/y nan); local maxima in beta nan; y_c monotone False; l 0.0513 (one-sided 0.0407-0.0691); l/(kappa y) 0.83; l/(kappa d_op) nan (64 s)
+x/H   8.0: d_op(0.15H) 0.0268 H (d_op/y 0.178); local maxima in beta 2.0; y_c monotone False; l 0.2134 (one-sided 0.2058-0.2216); l/(kappa y) 3.47; l/(kappa d_op) 19.44 (65 s)
+  A_op(x/H 8.0) = nan   (plain distance: 4.163)
