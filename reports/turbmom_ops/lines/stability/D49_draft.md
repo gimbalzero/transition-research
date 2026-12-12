@@ -44,12 +44,17 @@ Nothing is calibrated in the statements below.
 **5. Derived results** (check script parts 3 and 4; committed channel DNS of Hoyas & Jiménez 2008 at Re_τ 550 and
 2000; numbers from `validation/turbmom_d49_operator_scale.log`).
 - R1 (the log scale is supplied). On the measured channel mean, with molecular viscosity only and no wall distance,
-  the optimal streak's height y_c advances with the horizon T, and its size grows with it: {R1_NUMBERS}.
-  This is E1 seen on data: a wall-distance-free length ∝ y (I8/D47 source 4 is real).
+  the optimal streak's height y_c advances with the horizon T, and its size grows with it. On the advancing branch
+  in the log window (y+ ≥ 60, y/h ≤ 0.15): w/y_c averages 1.44 (Re_τ 550) and 1.31 (2000), and λ_z/y_c lies in
+  {LZ_RANGE} over y+ ≥ 60, y/h ≤ 0.5. So the operator supplies a length ∝ y with no wall distance (D47 source 4 exists).
+  E1 explains the size ratio only in part: the horizon at which the optimum reaches y_c is not self-similar on data
+  (T/t_s, t_s = 1/U′(y_c), rises from 22 to 102 across the Re_τ 2000 log window), so molecular viscosity, not the
+  inviscid scaling alone, selects which optimum lives at which height.
 - R2 (the outer cap is not supplied). Toward the centre the optimum keeps growing in proportion to its height (λ_z/y_c
-  stays {LZ_RANGE} up to y/h 0.5), or nearly so (w/y_c {WY_LOG} in the log window, {WY_CORE} in the core), while the
-  measured mixing length saturates: l_m/w is {LW_LOG} in the log window (y+ ≥ 60, y/h ≤ 0.15, Re_τ 2000) and
-  {LW_CORE} in the core (y/h 0.35-0.55) at both Re_τ. Ratio log/core {RATIO}. So no single constant turns either size
+  stays in {LZ_RANGE} up to y/h 0.5), or nearly so (w/y_c 1.31-1.44 in the log window, 1.06-1.07 in the core), while the
+  measured mixing length saturates: l_m/w is 0.296-0.310 in the log window at Re_τ 2000 (0.26-0.27 at 550, whose log window is short) and
+  0.226-0.234 in the core (y/h 0.35-0.55) at both Re_τ. Ratio log/core 1.31-1.36 at Re_τ 2000, 1.11-1.17 at 550 (two
+  resolutions each). So no single constant turns either size
   into the mixing length of both regions; a constant fitted in the log layer misses the core by about 30%, and one
   that splits the difference gives κ ≈ 0.33 (outside L1).
 - R3 (stresses under unfitted forcing): not re-derived. Zare, Jovanović & Georgiou (2017), §2.3 and §4.1: with
@@ -73,11 +78,12 @@ free-shear ordering, from somewhere else.
 Jiménez) and 4200 (Lozano-Durán & Jiménez 2014), with the script's settings (N chosen so that the first point is
 below y+ 0.5 and two resolutions agree within 2% on the core value; α = 0; horizons to 100 h/u_τ; the advancing
 branch only):
-- P1. λ_z/y_c ∈ [4.0, 5.6] for every advancing optimum with y_c+ ≥ 30 and y_c/h ≤ 0.5.
-- P2. The log/core ratio of l_m/w (log window y+ ≥ 60, y/h ≤ 0.15; core y/h 0.35-0.55) is ≥ 1.15 at both Re_τ.
+- P1. λ_z/y_c ∈ [4.0, 6.2] for every advancing optimum with y_c+ ≥ 60 and y_c/h ≤ 0.5, at both Re_τ.
+- P2. The log/core ratio of l_m/w (log window y+ ≥ 60, y/h ≤ 0.15; core y/h 0.35-0.55) is ≥ 1.10 at Re_τ 950 and
+  ≥ 1.20 at Re_τ 4200 (it rose from 1.11-1.17 at 550 to 1.31-1.36 at 2000 as the log window lengthened).
 Uncertainties, kept apart: prediction uncertainty: P1's band is the spread seen at 550 and 2000 widened by the
-β-grid quantisation (about ±10%); P2's bound is set below the observed 1.31 by the log-window resolution change
-(4.5% at Re_τ 2000) plus the 550-to-2000 change. Measurement spread: DNS statistics of −uv and dU/dy near the
+β-grid quantisation (about ±10%); P2's bounds sit below the values at the neighbouring Re_τ by about the log-window
+resolution change (4.5% at Re_τ 2000, 3.5% at 550). Measurement spread: DNS statistics of −uv and dU/dy near the
 centre (B5), not quantified here. Numerical error: the two-resolution change of the script, reported in its log.
 **Falsifier:** P1 or P2 failing at either Re_τ beyond those errors; P2 failing would mean the operator does supply
 an outer cap at high Re_τ, and the statement's second half would be wrong.
