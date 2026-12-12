@@ -73,7 +73,7 @@
       "id": "nonlocal",
       "name": "Non-local stress",
       "foundation": "The stress at a point is an integral of the mean strain over a neighbourhood sized by the flow itself",
-      "status": "active",
+      "status": "bench",
       "branch": "line/nonlocal",
       "session": "session_017M8mhuhZGPwrbNVvKNvG8C",
       "rule": null,
@@ -88,11 +88,11 @@
         },
         {
           "id": "D50",
-          "verdict": "open",
+          "verdict": "negative",
           "judged": true
         }
       ],
-      "note": "Reactivated 2026-12-12 by the coordinator for attempt D50 (the axis identity for the spatial/temporal jet factor), drafted at ef1d0e2 after sketches S7-S13; benched 2026-12-11 on its lead's recommendation after D46. Judge report 1 on D50: UNSOUND (P1 and P2 not blind and contradicted by committed data; the one-mixing-length reading unsupported); the axis identity E1 stands."
+      "note": "Benched again 2026-12-12 on its lead's recommendation after D50 (NEGATIVE: the one-axis-mixing-length reading of the spatial/temporal factor refuted by committed HCG data; the axis identity E1, E2 and the measured F 1.65-1.71 survive). Return conditions as before plus a spatial plane-jet DNS mean profile with a resolved axis. Reactivated for D50 the same day; first benched 2026-12-11 after D46."
     },
     {
       "id": "wildcard",
