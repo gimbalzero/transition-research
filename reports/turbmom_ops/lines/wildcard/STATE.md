@@ -1951,3 +1951,17 @@ Written before any search for, or look at, curved-step data. The station list is
   - (b) A ratio below 1/1.3 ≈ 0.77, i.e. *less* length than attached layers. Both hypotheses predict ≥ about 1.
 - **If the posted data lack uv**, or lack the mean-velocity resolution for second derivatives (fewer than 20 points
   across ±δ_ω at the stress peak), the test is not run, and I say so and stop.
+
+**Curved step, step 2 done** (data at 2969312). Recorded **before** the frozen reading is run:
+- **Precondition result.** Max K over the last 5 H before separation is **6.9e-6** (at the ramp shoulder,
+  x/H 0.01), which is above 1e-6. **By the frozen rule the test is NON-DISCRIMINATING, whatever the ratio.** The
+  curved step's inflow is not ZPG-like at separation: like the hump crest, it accelerates strongly over a convex
+  shoulder. So H1 and H2 both predict the excess here.
+- **Station adaptation.** TMR posts a field, not profile stations. The stations are therefore the committed
+  `columns.csv` columns (every 0.1 H) strictly between the τ_w zero crossings, 0.812 < x/H < 4.348. That is 35
+  columns, x/H 0.9-4.3, decided now and before the run.
+- ν = 1/13700. Everything else is unchanged from cbbe050.
+
+The reading is run once anyway, as the coordinator ordered. Its ratio is reported as information, not as a
+decision. One reading of it is logically informative even though the test cannot separate H1 from H2: a ratio
+≤ 1.3 would go against H1 (acceleration present, yet no excess) as well as H2.
