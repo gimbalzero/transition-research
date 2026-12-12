@@ -154,4 +154,10 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
 
 ## Amendments
 
-(none)
+1. 2026-12-12, before any test was run (coordinator GO received; scripts committed before their single run).
+   T3 resolution check: the 2% thinned-grid test is applied to each case's interpolated U⁺ and k⁺ (the measured
+   statistics), not to the spread D, whose relative change has no meaning when D is near zero; the thinned D is
+   printed for information. T1 and T2 apply the check to R_max and to each P/ε as written. Implementation notes, no
+   change of rule: the T1 "first local maximum of ζ" is the first source point whose ζ exceeds both neighbours;
+   Lee-Moser uv is read from the fluctuation file (column 6, sign reversed to give −u'v'⁺); the y⁺ = 0 wall point is
+   excluded before forming N.
