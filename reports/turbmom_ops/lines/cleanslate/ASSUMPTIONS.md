@@ -653,3 +653,45 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
       as a uniform factor in the channel ρ.
     - *No synthetic check:* T9 takes no derivatives.
 
+18. 2026-12-12, outcome of the single run of T9. Coordinator GO at 19:55 UTC. Script at 721dd09, unchanged; log
+    `sketches/t9_dissipation_isotropy.log`. Screen-grade.
+    - **T9 PARTIAL** (A30).
+      - In the graded region (y⁺ ≥ 30, y/δ 0.1-0.5), ρ = \|d\|/\|b\| runs from 0.014 to 0.373.
+      - No point reaches the 0.60 fail line; many exceed the 0.20 pass line.
+      - The thinned grid changes ρ by at most 0.002.
+      - Every dissipation column is one-signed.
+      - By component:
+        - channel 12: 0.17-0.37;
+        - ZPG 11: 0.15-0.30;
+        - ZPG 22: 0.19-0.31;
+        - ZPG 33: 0.01-0.37, smallest near the wall and largest at y/δ = 0.5, where b₃₃ itself is small.
+      - Ungraded near the wall: at y⁺ = 5, ρ ≈ 1.0-1.5, so the dissipation is as anisotropic as the stresses. At
+        y⁺ = 15, ρ = 0.04-0.05 for channel 12 and 0.81-0.88 for the ZPG diagonals.
+    - **Reynolds-number trend at fixed y/δ** (the coordinator's item 1; local isotropy is a high-Re statement).
+      - Channel 12, from Re_τ 550 to 950 to 2000:
+
+        | y/δ | 550 | 950 | 2000 |
+        |---|---|---|---|
+        | 0.2 | 0.36 | 0.30 | 0.21 |
+        | 0.3 | 0.33 | 0.27 | 0.18 |
+        | 0.5 | 0.32 | 0.25 | 0.17 |
+
+        At y/δ = 0.1 the trend is not monotone (0.33, 0.37, 0.30).
+      - ZPG, from Re_θ 4000 to 6500:
+        - 11 and 22 fall at y/δ 0.1-0.2 (for example 22: 0.31 → 0.22), are flat at 0.3, and are flat or slightly up
+          at 0.5;
+        - 33 is mixed (0.22 → 0.37 at y/δ 0.5).
+      - Reading: in the channel the dissipation becomes more isotropic relative to the stresses as Re rises, as the
+        high-Re statement expects. **The Partial at these Reynolds numbers does not refute the high-Re limit.** The
+        boundary layer shows the same trend only in the inner part of its outer region.
+    - **Normalisation check** (the coordinator's item 2; post-hoc diagnostic, `sketches/diag_t9_normalisation.py`
+      and `.log`, not part of the frozen test).
+      - The committed files hold no same-run k budget for the Sillero diagonals. Half the sum of the three Sillero
+        "Dissip" columns at Re_θ 4000 is therefore compared with the k-budget ε of a different DNS (Schlatter & Örlü,
+        Re_θ 4060) at the same y/δ99. The ratio is 0.92-0.95. There is no factor-2 convention error; the 5-8% gap is
+        between codes, Reynolds numbers and δ99 definitions.
+      - The Hoyas-Jiménez k-budget dissipation (Re_τ 950) agrees with Lee-Moser Re_τ 1000 to 0.5-3.3%.
+      - **The factor convention of the channel ε₁₂ (u'v' budget) cannot be verified from committed data.** The
+        channel ρ therefore carries that assumption. The physically expected pattern (ρ ≈ 1.5 at y⁺ = 5, small at
+        y⁺ = 15) is consistent with it but does not prove it.
+
