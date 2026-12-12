@@ -3,6 +3,68 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-12, about 20:50 UTC (eighth entry; includes the clean-slate line's formal review)
+
+1. **Movement.** None, for an eighth review: the bar is 45.2% and held-out 1/8. Main CI is green through dceadcd.
+   The nightly replay is red on one log (`turbmom_unify_length`, three diagnostic lines of Result 53's unconverged
+   wall-jet march that differ between machines, known since 2026-12-09); the script is being changed to stop
+   printing machine-dependent numbers, and no line result is merged until that is in. R106's last three logs are
+   still replaying (about four hours, on a loaded machine).
+2. **Negatives in a row.** Since 16:45 nothing reached the claim lane. In the sketch lane:
+   - `wildcard`: the separated-flow series (auditions 24-30, facts 22-28) ended without a rule. Wall blocking, the
+     elliptic blocking field, a one-constant C_μ relation and a constant l_m/L were each refuted or voided by their
+     own frozen tests. What stands is a table: on DNS and LES, flat-plate bubbles, the sharp step and smooth-crest
+     separations fall in three groups of one shear-layer statistic.
+   - `nonlocal`: three ways of closing the separated layer's −uv as one scalar failed: an inherited upstream scale
+     (I21), the same with the measured mean field frozen (I21b: not decidable, and k-ω's hump deficit does not
+     respond to a hundredfold change of the inflow scale), and relaxation to the free-mixing-layer value (C-SL,
+     closed by its own pre-freeze check: the hump sits 1.2-1.4 times above it).
+   - `cleanslate` (opened 16:55 at the owner's request): twenty ledger rows with an outcome, none of them a rule.
+3. **Due for change: yes, and the three lines now say the same thing from three sides.**
+   - In reversed flow the normal-stress part of the turbulent torque is about 0.7 of the shear part (29 hills, facts
+     31-32), and a scalar eddy viscosity fitted to the DNS shear fails the normal-stress grade in both regions
+     (fact 37). No parallel or thin-layer row of the benchmark tests that part at all.
+   - The thin-layer momentum equation loses leading terms before separation (fact 39), so a marched rule cannot
+     reach the bubble.
+   - The separated layer is not a relaxing mixing layer and does not inherit its scale from upstream (nonlocal).
+   - So every candidate so far, which sets one scalar (a length or an eddy viscosity) and returns −uv, is aimed at
+     the wrong object for a quarter of the bar. The object a rule must return in 2-D is the pair (normal-stress
+     difference, shear stress), or their torque.
+4. **The frame, and how new any of it is.** The novelty register has 36 items: N0 2, N1 15, N2 19, none at N3 or
+   N4. The 2-D freedom and the torque as a closure target are published (Perot and Moin 1996, N1); the three
+   separated-layer ideas rated today are N2 at shallow depth with published counterexamples to their expected
+   shape. The one part no search found is the method: scoring an arbitrary closure by its torque on a fixed DNS
+   mean field. Stated plainly: the project has rediscovered why the field moved from eddy-viscosity models to
+   stress-transport models for separated flow, and has not yet produced anything a reviewer would call new.
+5. **Clean-slate line, formal review at twenty rows** (input: `lines/cleanslate/REVIEW_INPUT.md`; all screen-grade).
+   - Kill condition (no row contradicts what other lines assume, and no new well-defined quantity): NOT met. Rows
+     that qualify standing assumptions: a fixed log-layer k⁺ (it grows 2.84 to 4.78 over Re_τ 550-5200), one κ
+     (channel and pipe plateaus differ 5.9%; a half-decade plateau needs Re_τ near 5000), k-based lengths with one
+     constant (−10% per e-fold of Re_τ), the thin-layer march near separation, 1-D-validated rules carried to 2-D,
+     self-similar free-shear targets (normal stresses remember the start), the duct secondary-flow band. No row
+     contradicts the incumbent's inner-plus-outer structure. Quantities no line uses: the torque, εh/u_τ³, the
+     y⁺ ≈ 120 locality limit, the dissipation-to-stress anisotropy ratio.
+   - What it did not do: find an assumption "humanity got wrong". Every row that failed was already known to fail
+     in the literature or in this project; the lane's value was in measuring how much, on committed data, with
+     frozen tests, and in building the torque score.
+   - Decision: the line continues, narrowed as its lead proposes. No more textbook rows; no closure law for the
+     torque. It maintains the torque score and the drift facts as pre-solve checks for the other lines.
+
+**Recommendation: one joint next step, in the claim lane, on the object the three lines converged on.**
+   - (i) Make the torque score claim-grade and use it as a reference table first: run the published closures the
+     repository already has, and one published stress-transport or explicit algebraic stress closure with its
+     authors' constants, through it on the hills, and add a second geometry (the Coleman bubbles, which have the
+     pressure field). Frozen bands, two resolutions, committed logs, judge at the gate. This says how far the
+     published state of the art is from the data a priori, which the project has never measured, and it is the
+     part rated not found in print.
+   - (ii) `nonlocal` and `wildcard` take their next foundation only among rules that return both stress components
+     in 2-D; a candidate is screened on the torque score before any solve. The nonlocal lead's v′² question is
+     admitted as that line's first step, with the three design changes from its prior-art report.
+   - (iii) Finish the nightly fix and R106, then the judged rescoring.
+   - (iv) The owner is told: eight reviews without movement; the direction changes from "a better length" to "a
+     rule for two stress components"; nothing so far is rated new; and the open owner decisions (the unsteady
+     solver for the cylinder row, the licence, the outside reviewer, the second-opinion judge) are unchanged.
+
 ## 2026-12-12, about 16:45 UTC (seventh entry)
 
 1. **Movement.** There has been none for a seventh review: the bar is at 45.2% and held-out at 1/8; CI is green.
