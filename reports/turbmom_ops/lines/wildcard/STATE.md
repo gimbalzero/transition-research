@@ -3193,3 +3193,67 @@ Only points with −uv > 0, k > 0, ε > 0 and |U′| > 0 are used. The station v
   place it in the constitutive relation or in the scale field alone.
 - This is a pointer for the nonlocal line, not a claim. It needs its own frozen test, with the l_m/L constancy
   declared in advance. It is screen-grade here, on mixed regions.
+
+## Thirtieth audition: l_m/L ≈ 0.14 as a constitutive statement (frozen before any value is opened; coordinator 19:01Z)
+
+**Statement under test:** −uv = (c·L·U′)² with L = k^{3/2}/ε. Equivalently l_m/L = c, which is the same as
+C_eff = c²·(S k/ε).
+- **Post-hoc origin:** d3 gave 0.129-0.150 on the Kitsios, Coleman, step and Xiao data. The prediction band is set
+  from those numbers.
+- **What it would give:** if it holds, it replaces the stress relation only. k and ε would still need their own
+  equations. Carried fact 16 (transported time-scale history) stands untouched.
+- **What it would not give:** it says nothing about how k and ε are predicted.
+
+**Exact identity (paper):** l_m/L = (−uv/k)^{3/2}/(P/ε). This follows from P = (−uv)U′.
+- So a constant l_m/L is the same as a fixed product of the structure parameter and ε/P.
+- **Rival (a), the equilibrium identity:** where P = ε and −uv/k ≈ 0.3, l_m/L = 0.3^{3/2} ≈ 0.164, trivially.
+- Constancy is non-trivial only where P/ε is far from 1 *and* −uv/k compensates. P/ε and −uv/k are reported per
+  class, with the hard regions (the channel centre and the mixing-layer edge) separately.
+
+**Correction to d3, disclosed.** d3 stated that "Sillero and Bobke carry no ε". That is wrong for Sillero:
+`data/wall_budget_dns/zpg_sillero` holds the Sillero 4000 and 6500 component budgets.
+- The d3 verdict stands as frozen, on the data it used.
+- The ZPG attached class enters this test as a blind class.
+
+**Blind classes, chosen by rule: k and ε tabulated from the same run and station, and not read by d3.** Only file lists
+and headers have been opened.
+1. **Channel:**
+   - Lee & Moser Re_τ 1000 and 5200 (`wall_budget_dns/channel_lee_moser`, RSTE_k dissipation);
+   - Hoyas & Jiménez Re_τ 550, 950 and 2000 (`channel_dns/*.bal.kbal`).
+   - Re_τ 180 has no k budget and is excluded.
+2. **Pipe:** El Khoury Re_τ 180, 360, 550 and 1000 (`wall_budget_dns/pipe_el_khoury`). ε is half the trace of
+   D_RR, D_TT and D_ZZ.
+3. **Couette:** Lee & Moser 2018 Re_τ 500, both boxes (`couette_dns_lee_moser2018`, RSTE_k).
+4. **ZPG boundary layer:**
+   - Schlatter & Örlü (`wall_budget_dns/zpg` k budgets, with the matching `bl_dns` velocity profiles at the same
+     Re_θ);
+   - Sillero Re_θ 4000 and 6500 (`wall_budget_dns/zpg_sillero` component budgets and `.prof`).
+5. **Mixing layer:** Rogers & Moser SHL05 cases 1-3, the later-half profiles (the ε column of `uvw.N`).
+
+**Excluded by rule:**
+- open channel (ε only as scalar peak values);
+- Pirozzoli pipe (ε reconstructed from a published balance ratio, not tabulated);
+- Pirozzoli Couette (excess only);
+- Hoyas 2024 Couette (its README records non-closing vv and ww budgets);
+- Rkein APG and Eitel-Amor (no ε in the committed files);
+- curved and rotating channels (extra-strain flows, not among the requested classes);
+- every jet and wake (no committed budgets);
+- Kitsios (read by d3).
+
+**Regions:**
+- **Wall flows:** y⁺ ≥ 30 and 0.1 ≤ y/δ ≤ 0.9 (δ = h, R or δ99), for the class value. The channel and pipe centre,
+  y/δ > 0.9, is reported separately.
+- **Mixing layer:** ±δ_ω about the stress peak for the class value. The edges are reported separately.
+- **Rival (b), window selection:** l_m/L is also reported by decile of y/δ, or of (y − y_pk)/δ_ω for the mixing
+  layer, across the whole layer.
+
+**Point quantities:** l_m = √(−uv)/|U′|, using the Reynolds shear stress only; L = k^{3/2}/ε. The station value is
+the median over the region, and the class value is the median over its stations.
+
+**Prediction:**
+- **Pass:** every class median of l_m/L lies within **0.12-0.16**.
+- **Refuted:** any class median outside **0.10-0.18**, **or** any within-class p75/p25 of station values above
+  **1.5**. Where a class has fewer than 4 stations, max/min is used.
+- **Otherwise:** undecided.
+
+**Script:** `sketches/a30_lm_over_L.py`, committed before its single run, after the coordinator's acknowledgement.
