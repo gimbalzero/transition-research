@@ -26,6 +26,9 @@ Opened 2026-12-12.
 
 ## Next
 
-Freeze tests T4-T6. Coordinator's suggested rows: A15 (does the mean field alone fix the stress: look for pairs with
-the same mean and different stress), A6/A8/A34 (state dependence: the Couette 20π/100π pair; forced vs unforced),
-A16 with declared non-local inputs, A4. Then open the negatives ledger.
+T4-T6 frozen in ledger amendment 3, with exact rows A36 (the parallel-flow mean fixes −u'v' exactly, so A15 can be
+refuted there only through the normal stresses) and A37 (in 2-D the realised mean fixes the stress only up to one
+scalar field). T4: Couette 20π vs 100π (A8). T5: ν_t/(u_τ h) vs y/h across Re_τ 550-5200 (A16 with non-local inputs,
+A23). T6: forced vs unforced wake and mixing layer normal stresses after growth-rate scaling (A6, A34). Waiting for
+the coordinator's acknowledgement before running them; after that freeze is acknowledged, open the negatives ledger
+and mark which rows the project already tested.

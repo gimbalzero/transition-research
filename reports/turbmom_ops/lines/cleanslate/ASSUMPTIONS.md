@@ -185,3 +185,56 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
      every point (y⁺ = 15: 4.68 at 550 to 5.75 at 5200; y⁺ = 100: 2.84 to 4.78). Row A22 verdict: **tested; inner
      scaling holds for U⁺ to 0.6% and fails for k⁺ by 20-50%** on 5 ≤ y⁺ ≤ 100.
 
+3. 2026-12-12, two exact rows added on paper and the second round of tests frozen (T4-T6), before any of them is
+   run and before the negatives ledger is opened. Scripts are committed with this amendment; each runs once after
+   the coordinator's acknowledgement.
+
+   **New rows.**
+
+   | # | Statement | Status |
+   |---|---|---|
+   | A36 | **In a fully developed parallel flow the mean profile fixes the momentum flux exactly.** From A13, −⟨u'v'⟩(y) = ν U'(0)(1 − y/h) − ν U'(y) in the channel (U'(0) and h replaced by the Couette and pipe forms of A13); in a temporally developing 1-D flow, ⟨u'v'⟩(y, t) = ∫ ∂_t U dy from the symmetry plane or free stream. So on every *realised* parallel state a map from the mean field to −⟨u'v'⟩ exists and is a non-local functional, and for steady parallel flows it uses the mean field at one time only. The content of a closure in parallel flows is therefore not whether that map exists (A15) but which mean profile the flow selects. Parallel-flow data can refute A15 for the momentum flux only through the normal stresses, which do not enter the streamwise momentum balance there. | exact |
+   | A37 | **In a steady 2-D mean flow the mean velocity fixes the Reynolds stress only up to one scalar field.** With U and V known, the two mean momentum equations constrain the four unknown fields P, τ_xx, τ_yy, τ_xy (τ_zz does not enter); absorbing the isotropic part into P leaves three fields (P*, τ_xx − τ_yy, τ_xy) under two equations, so one scalar field (with its boundary data) is free. Even exact knowledge of the realised mean does not determine the stress in 2-D. A rule must choose that free field, and that choice is a statement beyond the equations. | exact |
+
+   **T4. Does the periodic box length change the Couette statistics? (rows A8; A15 for non-momentum stresses)**
+   Data: `data/couette_dns_lee_moser2018/LM_Couette_R0500_{020PI,100PI}_{mean,vel_fluc,vel_fluc_stdev,RSTE_k,RSTE_k_stdev}`.
+   Quantities U⁺, u'u'⁺, v'v'⁺, w'w'⁺, −u'v'⁺, k⁺, P⁺, ε⁺ at every grid point with y⁺ ≥ 5. rel = \|a − b\|/(\|a + b\|/2);
+   z = \|a − b\|/√(σ_a² + σ_b²) from the authors' standard-deviation files (none exists for U⁺).
+   *Pass (A8 holds):* every quantity at every point has rel ≤ 0.02 or z ≤ 3. *Fail:* some quantity has rel > 0.10 and
+   z > 5 on 5 or more consecutive grid points. Otherwise partial, with the failing quantities and heights.
+   *A15 reading:* if U⁺ agrees to 2% everywhere while a normal stress or k fails, the pair is a mean-equal,
+   stress-different pair for the non-momentum components (−u'v' is tied to U by A36 and cannot differ).
+   Resolution check: the comparison is pointwise on one shared grid, so thinning only removes comparison points; it is
+   reported for information and cannot make T4 inconclusive.
+
+   **T5. With u_τ and h as declared non-local inputs, is the outer eddy viscosity independent of Re_τ? (rows A16
+   with declared non-local inputs, A23)** Data: channels Re_τ 550, 950, 2000 (`data/channel_dns/hoyas_jimenez_Re*.prof`,
+   −u'v'⁺ from column 11, sign normalised to positive) and 1000, 5200 (Lee & Moser, as T1). G = ν_t/(u_τ h) =
+   N/Re_τ, with dU⁺/dy⁺ taken from the exact balance A13, dU⁺/dy⁺ = (1 − y/h) − (−u'v'⁺), so that no derivative is
+   taken numerically; Re_τ from the grid (y⁺/(y/h) at the last point). Points y/h ∈ {0.2, 0.3, …, 0.8}.
+   D = (max − min)/mean across the five cases. *Pass:* D ≤ 0.10 at every point. *Fail:* D ≥ 0.30 at any point.
+   Resolution: every other source point; a change of more than 2% in any case's G makes T5 inconclusive.
+   *Disclosure:* the T1 log printed N for Lee-Moser 1000 and 5200 at a few outer heights (for example N ≈ 76 at
+   y/h ≈ 0.35 in channel 1000, i.e. G ≈ 0.076); two of the five cases are therefore partly seen. The Hoyas-Jiménez
+   cases are not.
+
+   **T6. Does the initial condition enter the self-similar state only through the growth rate? (rows A6, A34; A15
+   for non-momentum stresses)** Data: `data/plane_wake_moser1998/fig5_normal_stresses.csv` (unforced and weakly
+   forced temporal wakes, stresses/U0², growth rates β = 0.12 and 0.21 as tabulated in that directory's README, a
+   property of the named data, not a model constant) and `data/mixing_layer_rogers_moser1994/fig14_normal_stresses.csv`
+   (TBL and FTBL temporal mixing layers, stresses/ΔU², growth rates both ≈ 0.014 per that README). For each of
+   u'², v'², w'²: integral I over the common digitised range (linear interpolation, 400 points). Wake:
+   Q = (I_wf/0.21)/(I_unf/0.12), i.e. the stresses rescaled by the growth rate, the scaling that the momentum balance
+   makes exact for −u'v' (A36). Mixing layer: Q = I_FTBL/I_TBL. *Pass:* all three Q in [0.85, 1.15]. *Fail:* any Q
+   outside [0.67, 1.5]. Each flow graded separately. Resolution (digitised by eye, reading error ±0.0007 to ±0.002):
+   every other digitised point; a change of any Q by more than 5% makes that flow inconclusive.
+   *Meaning:* pass says that the memory of the start is carried by one number, the growth rate, which is itself fixed
+   once the shear stress level is (A36), so a rule needs one extra input, not a history. Fail says that the
+   self-similar state remembers its start in more than one number. *Disclosure:* the wake README states that U0²
+   scaling does not collapse the stresses and that U0²β collapses −u'v'; the β-scaled normal stresses are not stated
+   there, and no value of the two csv files has been looked at.
+
+   **Rows not tested this round.** A4 (ergodicity): every committed DNS file averages over time and the homogeneous
+   directions together, and no file gives the two separately, so no committed data can test it; it stays untested.
+   A6 in its initial-field form for wall flows: no committed pair of runs from different initial fields.
+
