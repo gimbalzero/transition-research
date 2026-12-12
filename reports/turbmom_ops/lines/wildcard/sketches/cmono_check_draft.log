@@ -1,0 +1,22 @@
+1. axis asymptotics (proof step i): ratios to the leading-order forms at q = 1e-6, 1e-5, 1e-4
+   nu ~ 1/(1 + 2 xi)            plane X/lead [0.9988, 0.9963, 0.9887]  R/((S/2) lead) [0.9988, 0.9963, 0.9887]
+   nu ~ 1/(1 + 2 xi)            round X/lead [0.9988, 0.9963, 0.9887]  R/((S/2) lead) [0.9988, 0.9963, 0.9887]
+   nu ~ exp(-xi^2) (1 + f)      plane X/lead [0.9999, 1.0, 1.0]  R/((S/2) lead) [0.9999, 1.0, 0.9999]
+   nu ~ exp(-xi^2) (1 + f)      round X/lead [0.9999, 1.0, 1.0]  R/((S/2) lead) [0.9999, 1.0, 0.9999]
+   nu step down x0.1 at xi 0.5  plane X/lead [1.0, 1.0, 1.0]  R/((S/2) lead) [1.0, 1.0, 1.0]
+   nu step down x0.1 at xi 0.5  round X/lead [1.0, 1.0, 1.0]  R/((S/2) lead) [1.0, 1.0, 1.0]
+   l ~ 1 - 0.5 xi               plane X/lead [0.9972, 0.9996, 0.9997]  R/((S/2) lead) [0.9972, 0.9996, 0.9996]
+   l ~ 1 - 0.5 xi               round X/lead [0.9958, 0.9997, 0.9997]  R/((S/2) lead) [0.9957, 0.9997, 0.9996]
+   nu ~ (1 + xi)^-3 exp(2 f)    plane X/lead [0.9967, 0.9896, 0.9684]  R/((S/2) lead) [0.9967, 0.9896, 0.9684]
+   nu ~ (1 + xi)^-3 exp(2 f)    round X/lead [0.9967, 0.9896, 0.9684]  R/((S/2) lead) [0.9967, 0.9896, 0.9684]
+2. ordering along q (proof steps ii-iii): round at S_plane against plane at S_plane (1 + eps)
+   nu ~ 1/(1 + 2 xi)            eps 1e-02: max(R_r - R_p) -2.66e-04  min(X_r - X_p) +3.60e-04
+   nu ~ 1/(1 + 2 xi)            eps 0e+00: max(R_r - R_p) -1.23e-05  min(X_r - X_p) +5.91e-06
+   nu ~ exp(-xi^2) (1 + f)      eps 1e-02: max(R_r - R_p) -5.78e-04  min(X_r - X_p) +3.65e-04
+   nu ~ exp(-xi^2) (1 + f)      eps 0e+00: max(R_r - R_p) -2.75e-05  min(X_r - X_p) +6.04e-06
+   nu step down x0.1 at xi 0.5  eps 1e-02: max(R_r - R_p) -1.49e-04  min(X_r - X_p) +7.10e-04
+   nu step down x0.1 at xi 0.5  eps 0e+00: max(R_r - R_p) -7.12e-06  min(X_r - X_p) +1.17e-05
+   l ~ 1 - 0.5 xi               eps 1e-02: max(R_r - R_p) -1.02e-04  min(X_r - X_p) +8.31e-05
+   l ~ 1 - 0.5 xi               eps 0e+00: max(R_r - R_p) -4.18e-06  min(X_r - X_p) +1.41e-06
+   nu ~ (1 + xi)^-3 exp(2 f)    eps 1e-02: max(R_r - R_p) -1.01e-03  min(X_r - X_p) +5.91e-04
+   nu ~ (1 + xi)^-3 exp(2 f)    eps 0e+00: max(R_r - R_p) -4.40e-05  min(X_r - X_p) +9.55e-06
