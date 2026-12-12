@@ -59,15 +59,21 @@
       "id": "stability",
       "name": "Marginal stability of the mean flow",
       "foundation": "The stress is whatever keeps the mean profile at the edge of instability; no wall distance enters",
-      "status": "bench",
+      "status": "active",
       "branch": "line/stability",
       "session": "session_017M8mhshLZEaMtUU2pdGBmw",
       "rule": null,
       "constants": null,
       "switches": null,
       "entry_exam": "not attempted",
-      "attempts": [],
-      "note": "Benched 2026-12-11 on its lead's recommendation with no judged attempt: four readings of marginality on the time-mean free-shear profile (sketches S1-S4, screen-grade, on line/stability) all mis-order the round and plane jets, and no operator was found under which measured channel profiles are near marginal. Returns if such an operator is found. Charter: lines/stability/CHARTER.md."
+      "attempts": [
+        {
+          "id": "D49",
+          "verdict": "open",
+          "judged": false
+        }
+      ],
+      "note": "Reactivated 2026-12-12 by the coordinator for attempt D49 (class statement on operators of the measured mean), drafted after sketches S5-S7; benched 2026-12-11 on its lead's recommendation with no judged attempt."
     },
     {
       "id": "nonlocal",

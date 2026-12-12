@@ -7,7 +7,7 @@ Rules: [lines.md](lines.md). Slots: 4. A score appears only for a rule whose log
 | Line | Foundation | Status | Benchmark | Rows passed (wall · bl · free · sep) | Held-out | Constants | Entry exam | Attempts | Negatives in a row |
 |---|---|---|---|---|---|---|---|---|---|
 | `incumbent` | Algebraic length (Result 61) | bench | 45.2% | 20/26 · 23/34 · 4/11 · 0/5 | 1/8 | 5 | passed | 7 (7 judged) | 7 |
-| `stability` | Marginal stability of the mean flow | bench | no verified rule | – | – | – | not attempted | 0 (0 judged) | 0 |
+| `stability` | Marginal stability of the mean flow | active | no verified rule | – | – | – | not attempted | 1 (0 judged) | 0 |
 | `nonlocal` | Non-local stress | bench | no verified rule | – | – | – | not attempted | 2 (2 judged) | 1 |
 | `wildcard` | Wildcard (rotating) | active | no verified rule | – | – | – | not attempted | 1 (1 judged) | 0 |
 | reference | k-ω (2006), reference model | – | 23.9% | 18/26 · 9/34 · 0/11 · 0/5 | – | – | – | – | – |
@@ -15,12 +15,13 @@ Rules: [lines.md](lines.md). Slots: 4. A score appears only for a rule whose log
 
 ## Turnover actions required by the rules
 
+- `stability`: 1 of 3 attempts used; cannot be displaced yet.
 - `wildcard`: 1 of 3 attempts used; cannot be displaced yet.
-- 3 free slot(s): the scout's next surviving audition takes one.
+- 2 free slot(s): the scout's next surviving audition takes one.
 
 ## Notes
 
 - `incumbent`: Benched 2026-12-11 under the three-negatives rule; holds the best score and stays on the scoreboard as the score to beat.
-- `stability`: Benched 2026-12-11 on its lead's recommendation with no judged attempt: four readings of marginality on the time-mean free-shear profile (sketches S1-S4, screen-grade, on line/stability) all mis-order the round and plane jets, and no operator was found under which measured channel profiles are near marginal. Returns if such an operator is found. Charter: lines/stability/CHARTER.md.
+- `stability`: Reactivated 2026-12-12 by the coordinator for attempt D49 (class statement on operators of the measured mean), drafted after sketches S5-S7; benched 2026-12-11 on its lead's recommendation with no judged attempt.
 - `nonlocal`: Benched again 2026-12-12 on its lead's recommendation after D50 (NEGATIVE: the one-axis-mixing-length reading of the spatial/temporal factor refuted by committed HCG data; the axis identity E1, E2 and the measured F 1.65-1.71 survive). Return conditions as before plus a spatial plane-jet DNS mean profile with a resolved axis. Reactivated for D50 the same day; first benched 2026-12-11 after D46.
 - `wildcard`: Charter: lines/wildcard/CHARTER.md. Attempt 1 (D45) is a judged bound on a class of rules, not a rule; second opinion pending. Audition 2 (transport foundation) owes the entry exam.
