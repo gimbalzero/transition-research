@@ -69,11 +69,11 @@
       "attempts": [
         {
           "id": "D49",
-          "verdict": "open",
+          "verdict": "negative",
           "judged": true
         }
       ],
-      "note": "Reactivated 2026-12-12 by the coordinator for attempt D49 (class statement on operators of the measured mean), drafted after sketches S5-S7; benched 2026-12-11 on its lead's recommendation with no judged attempt. Judge report 1 on D49: UNSOUND (E1's optimum does not exist inviscidly; 'no constant' and 'D47 source 4 exists' overclaim; R1/R2 numbers fail the 2% rule; P2 at 4200 undecidable within drift)."
+      "note": "Reactivated 2026-12-12 by the coordinator for attempt D49 (class statement on operators of the measured mean), drafted after sketches S5-S7; benched 2026-12-11 on its lead's recommendation with no judged attempt. Judge report 1 on D49: UNSOUND (E1's optimum does not exist inviscidly; 'no constant' and 'D47 source 4 exists' overclaim; R1/R2 numbers fail the 2% rule; P2 at 4200 undecidable within drift). D49 report 2 (revision 2) SOUND WITH LIMITS; revision 3 fixes checked by the coordinator, log replayed OK at e5dbb2c; merged 2026-12-12 as a judged scoped diagnostic negative (Re_tau 2004: one constant cannot map the optimal-streak width to l_m in both log window and core, gap >= 16% for any log-window edge y+ 30-100; Re_tau 546 not decided)."
     },
     {
       "id": "nonlocal",
