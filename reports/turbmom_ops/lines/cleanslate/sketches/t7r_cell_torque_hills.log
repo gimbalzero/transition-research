@@ -1,0 +1,42 @@
+t7r_cell_torque_hills.py:134: RuntimeWarning: All-NaN slice encountered
+  med[reg] = (np.nanmedian(a[:, 0]), np.nanmedian(a[:, 1]), np.nanmedian(a[:, 2]), len(lst))
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+# T7r: cell-integrated torque and the scalar-eddy-viscosity N in 29 periodic-hill bubbles (A37, A19)
+alph05-10071-2024  shear: F_N=0.161 F_x=0.036 E=nan (cells 88, valid-B 0)  recirc: F_N=0.750 F_x=0.161 E=nan (cells 31, valid-B 0)
+alph05-10071-3036  shear: F_N=0.853 F_x=0.175 E=nan (cells 120, valid-B 0)  recirc: < 5 cells
+alph05-10071-4048  shear: F_N=0.747 F_x=0.163 E=nan (cells 180, valid-B 0)  recirc: < 5 cells
+alph05-4071-2024  shear: F_N=0.207 F_x=0.097 E=nan (cells 63, valid-B 0)  recirc: < 5 cells
+alph05-4071-3036  shear: F_N=0.261 F_x=0.090 E=nan (cells 125, valid-B 0)  recirc: < 5 cells
+alph05-4071-4048  shear: F_N=0.276 F_x=0.077 E=nan (cells 188, valid-B 0)  recirc: < 5 cells
+alph05-7071-2024  shear: F_N=0.385 F_x=0.105 E=nan (cells 66, valid-B 0)  recirc: < 5 cells
+alph05-7071-3036  shear: F_N=0.494 F_x=0.130 E=nan (cells 120, valid-B 0)  recirc: < 5 cells
+alph05-7071-4048  shear: F_N=0.505 F_x=0.126 E=nan (cells 181, valid-B 0)  recirc: < 5 cells
+alph075-80355-3036  shear: F_N=0.205 F_x=0.037 E=nan (cells 145, valid-B 0)  recirc: F_N=0.486 F_x=0.110 E=nan (cells 23, valid-B 0)
+alph10-12-2024  shear: F_N=0.184 F_x=0.031 E=nan (cells 77, valid-B 0)  recirc: F_N=0.817 F_x=0.266 E=nan (cells 17, valid-B 0)
+alph10-12-3036  shear: F_N=0.236 F_x=0.039 E=nan (cells 129, valid-B 0)  recirc: F_N=0.722 F_x=0.240 E=nan (cells 18, valid-B 0)
+alph10-12-4048  shear: F_N=0.242 F_x=0.041 E=nan (cells 185, valid-B 0)  recirc: F_N=0.700 F_x=0.208 E=nan (cells 18, valid-B 0)
+alph10-6-2024  shear: F_N=0.209 F_x=0.036 E=nan (cells 91, valid-B 0)  recirc: F_N=0.722 F_x=0.257 E=nan (cells 14, valid-B 0)
+alph10-6-3036  shear: F_N=0.258 F_x=0.046 E=nan (cells 146, valid-B 0)  recirc: F_N=0.601 F_x=0.191 E=nan (cells 16, valid-B 0)
+alph10-6-4048  shear: F_N=0.265 F_x=0.046 E=nan (cells 203, valid-B 0)  recirc: F_N=0.496 F_x=0.173 E=nan (cells 17, valid-B 0)
+alph10-9-2024  shear: F_N=0.173 F_x=0.031 E=nan (cells 83, valid-B 0)  recirc: F_N=0.718 F_x=0.197 E=nan (cells 16, valid-B 0)
+alph10-9-3036  shear: F_N=0.226 F_x=0.041 E=nan (cells 138, valid-B 0)  recirc: F_N=0.782 F_x=0.277 E=nan (cells 16, valid-B 0)
+alph10-9-4048  shear: F_N=0.245 F_x=0.043 E=nan (cells 186, valid-B 0)  recirc: F_N=0.607 F_x=0.258 E=nan (cells 18, valid-B 0)
+alph125-99645-3036  shear: F_N=0.178 F_x=0.042 E=nan (cells 131, valid-B 0)  recirc: F_N=0.713 F_x=0.265 E=nan (cells 12, valid-B 0)
+alph15-10929-2024  shear: F_N=0.174 F_x=0.043 E=nan (cells 64, valid-B 1)  recirc: F_N=1.038 F_x=0.335 E=nan (cells 7, valid-B 0)
+alph15-10929-3036  shear: F_N=0.165 F_x=0.045 E=nan (cells 118, valid-B 1)  recirc: F_N=0.982 F_x=0.264 E=nan (cells 7, valid-B 0)
+alph15-10929-4048  shear: F_N=0.178 F_x=0.049 E=nan (cells 166, valid-B 1)  recirc: F_N=0.971 F_x=0.269 E=nan (cells 7, valid-B 0)
+alph15-13929-2024  shear: F_N=0.158 F_x=0.039 E=nan (cells 63, valid-B 0)  recirc: F_N=0.973 F_x=0.299 E=nan (cells 8, valid-B 0)
+alph15-13929-3036  shear: F_N=0.151 F_x=0.042 E=nan (cells 72, valid-B 1)  recirc: F_N=1.048 F_x=0.256 E=nan (cells 8, valid-B 0)
+alph15-13929-4048  shear: F_N=0.171 F_x=0.043 E=nan (cells 160, valid-B 0)  recirc: F_N=0.818 F_x=0.181 E=nan (cells 9, valid-B 0)
+alph15-7929-2024  shear: F_N=0.164 F_x=0.037 E=nan (cells 67, valid-B 0)  recirc: F_N=1.179 F_x=0.446 E=nan (cells 7, valid-B 0)
+alph15-7929-3036  shear: F_N=0.182 F_x=0.045 E=nan (cells 131, valid-B 0)  recirc: F_N=1.156 F_x=0.314 E=nan (cells 7, valid-B 0)
+alph15-7929-4048  shear: F_N=0.198 F_x=0.048 E=nan (cells 173, valid-B 0)  recirc: F_N=0.948 F_x=0.179 E=nan (cells 8, valid-B 0)
+
+shear: cases 29; median F_N=0.207 F_x=0.043 E=nan; x-res 0.207 0.045 nan; y-res 0.208 0.043 nan; max change 0.7% 5.0% nan%
+VERDICT T7r(a) thin-layer torque, shear (screen-grade): PARTIAL
+VERDICT T7r(b) scalar-eddy-viscosity N, shear (screen-grade): INCONCLUSIVE (resolution)
+recirc: cases 21; median F_N=0.782 F_x=0.257 E=nan; x-res 0.782 0.215 nan; y-res 0.784 0.251 nan; max change 0.2% 16.4% nan%
+VERDICT T7r(a) thin-layer torque, recirc (screen-grade): FAIL
+VERDICT T7r(b) scalar-eddy-viscosity N, recirc (screen-grade): INCONCLUSIVE (resolution)
+VERDICT T7r recovery region: NOT COVERED (no committed columns downstream of reattachment at this spacing)

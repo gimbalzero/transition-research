@@ -398,3 +398,38 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
      - (b) pass: the alignment choice is adequate in the bubble, so a rule's 2-D error there lies in its ν_t level.
      - (a) pass: A37 §3's concern does not bite in these flows.
 
+9. 2026-12-12, outcomes of the single runs of T5b and T7r. The coordinator acknowledged T5b and T7r at 19:33 UTC.
+   Scripts are at c75dcd6 (T5b) and 9357ab4 (T7r), unchanged; logs are in `sketches/`. All **screen-grade**. Perot &
+   Moin (1996) is cited in the A37 note under the register key `PerotMoin1996`.
+   - **T5b PASS** (A16 with declared non-local inputs u_τ and h; A23).
+     - Across channels at Re_τ 550, 950, 1000, 2000 and 5200 (two codes), G = ν_t/(u_τ h) spreads by
+       D = 5.9-9.3% at every y/h from 0.2 to 0.8. The largest spread is at y/h = 0.8.
+     - G rises from about 0.06 at y/h = 0.2 to about 0.08 at 0.4-0.5, then falls to 0.064-0.070 at 0.8.
+     - No resolution flag.
+     - The balance-derived shear printed beside the tabulated one confirms T5's defect: Lee-Moser 5200 is off by a
+       factor of 1.6-3.9, and Hoyas-Jiménez 2000 by up to 4.4 at y/h = 0.8.
+     - Row A23, restricted to ν_t in the plane channel, is **tested; it holds to 9%** over Re_τ 550-5200 at
+       0.2 ≤ y/h ≤ 0.8. With T1, this gives one picture: below y⁺ ≈ 120 the stress is a local function of
+       (y, |dU/dy|, ν); above, ν_t scales with u_τ h and is a function of y/h. At y/h ≈ 0.2 the two descriptions
+       overlap only at low Re_τ. Read across flows, T1 already shows that the outer function differs between channel,
+       pipe and Couette at equal y/δ, so the outer function is not universal across geometries.
+   - **T7r(a) thin-layer torque.**
+     - Recirculation: **FAIL.** Median F_N = 0.78 and F_x = 0.26 over 21 cases; resolution changes are 0.2% and 16%,
+       both within tolerance.
+     - U ≥ 0 region: PARTIAL by the frozen rule, with median F_N = 0.21 and F_x = 0.04 over 29 cases (changes 0.7%,
+       5%). **This region is not the separated shear layer alone.** A post-hoc diagnostic (`sketches/diag_t7r_mask.log`,
+       not part of the test) shows that the |R₁₂| ≥ 0.1 × column-maximum criterion keeps about half the points of the
+       upper half of the channel. Those points lie in the core and the upper-wall boundary layer, which is thin-layer,
+       so the U ≥ 0 statistic mixes that layer with the separated shear layer.
+     - So in the recirculation the normal-stress difference carries a torque of about 0.8 times the shear term's.
+       In the U ≥ 0 part of the flow taken as a whole it carries about 0.2 times. The separated shear layer on its own
+       is **not graded**.
+   - **T7r(b) scalar-eddy-viscosity torque: NOT EVALUATED.** The log prints "inconclusive (resolution)", but the
+     cause is different: the frozen corner mask admitted 0-1 cells per case. The diagnostic shows why. The column
+     maximum of \|U,y + V,x\| sits in the upper-wall boundary layer (for example U,y = −18.3 at y − y₀ = 3.02 in case
+     alph10-9-3036, against U,y ≈ 1.2 at the R₁₂ peak), so 10% of it excludes the whole bubble. This is a design
+     error in the frozen mask, of the same kind as T5's: a normalisation anchored to the wrong part of the flow. Rows
+     A19 and A37 §3(b) stay **untested**.
+   - Lesson for the line: before freezing, find where every max- or column-based normaliser actually sits in the data
+     layout (structure only, not values).
+

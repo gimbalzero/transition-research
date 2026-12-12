@@ -1,0 +1,5 @@
+diag: column 11 max|U_y| at y-y0= 3.024 value -18.34
+diag: |uv| max at y-y0= 0.866 U_y there 1.19
+diag alph10-9-3036: max|uv| lower half 0.0339, upper half 0.0104; upper-half points with |uv|>=0.1 max: 92/192
+diag alph05-10071-3036: max|uv| lower half 0.0348, upper half 0.0151; upper-half points with |uv|>=0.1 max: 88/164
+diag alph15-7929-2024: max|uv| lower half 0.0631, upper half 0.0425; upper-half points with |uv|>=0.1 max: 48/125
