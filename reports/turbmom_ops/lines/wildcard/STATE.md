@@ -2619,3 +2619,39 @@ Each station is split at argmax U:
 and the free-shear default, not H6 against H7.
 
 Script: `sketches/a26_walljet.py`, to be committed before its single run, after the coordinator's acknowledgement.
+
+**Audition 26 (ninth test, plane wall jet, frozen at 8510473, GO 18:14Z), one scored run.** The script
+`sketches/a26_walljet.py` was committed at 38dd381 before the run.
+- **Disclosure:** the first invocation crashed while loading, before any statistic was computed. Table 1 (x/b = 0)
+  has no uv column.
+- **Loader fix** (a77590c): stations without uv are skipped. The log is `.log`.
+
+**By the frozen rule (window 0.1, primary x/b 40-200):**
+- **The outer layer reads 1.05, which is ≤ 1.1. The free-shear default is REFUTED on this test, and R5 ("the excess
+  needs separation or reversed flow") is favoured.**
+  - It is scored on 3 of the 5 primary stations: x/b 40, 100 and 200 (95 matched points).
+  - x/b 70 and 150 fail the data rule with 0 points. Their tables contain duplicated y rows (2 and 1), so the
+    `np.gradient` in the δ_ω step returns NaN. This is a handling defect of the shared code, recorded here, not
+    re-run.
+- **The inner layer is INCONCLUSIVE.** No station has 8 raw points within ±δ_ω of the inner stress peak.
+- **Forks:**
+  - Outer layer: 0.27 (window 0.05), 1.53 (window 0.2).
+  - x/b 20: 0.45, 1.26 and 1.26.
+  - x/b 10: 0.33, 1.19 and 1.36.
+
+**Reading:**
+1. The frozen verdict stands: on this flow the outer free-shear layer does not show the excess at the primary window.
+2. **Both refuting readings in the line (Mehta C05 in a24, this wall jet) come from measured profiles, and both are
+   window-unstable.** This one swings 0.27-1.53 across the forks. Every DNS or analytic-fit reading has stayed within
+   about ±25% across the forks: the RM94 DNS 1.40-2.80 and HCG 1.69-1.93.
+   - The statistic uses τ″, a second derivative of measured uv.
+   - The instrument is plausibly not usable on measured profiles at this density, without a reliability rule frozen in
+     advance.
+   - That is an observation about the instrument, not a rescue. The verdicts stand as frozen.
+3. Consequence for the line: the statement "the excess is the free-shear default" now rests on DNS and analytic-fit
+   data only. Those are the RM94 mixing layers and the round-jet fits, plus the digitised jets, which are tier B.
+   - It is contradicted at the primary window by the two measured flows read.
+   - **Before any further measured-data test, a reliability rule must be frozen.** For example: a flow counts only if
+     its three window readings agree within a factor of 1.3. Under that rule both refuting readings would have been
+     classed as unreliable, along with Mehta C03-C05, and all three DNS mixing layers would have passed. That is said
+     here *after* seeing them, so any such rule is not blind for these data.

@@ -1,0 +1,37 @@
+
+========== window 0.1 (primary) ==========
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:1328: RuntimeWarning: divide by zero encountered in divide
+  a = -(dx2) / (dx1 * (dx1 + dx2))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:1329: RuntimeWarning: divide by zero encountered in divide
+  b = (dx2 - dx1) / (dx1 * dx2)
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:1330: RuntimeWarning: divide by zero encountered in divide
+  c = dx1 / (dx2 * (dx1 + dx2))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:1339: RuntimeWarning: invalid value encountered in add
+  out[tuple(slice1)] = a * f[tuple(slice2)] + b * f[tuple(slice3)] \
+  outer primary          : statistic  1.05 (F, 95 pts, 3 stations)   [x/b 40: 32 pts; x/b 70: 0 pts in window (data rule fails); x/b 100: 13 pts; x/b 150: 0 pts in window (data rule fails); x/b 200: 16 pts]
+  outer x/b 20           : statistic  1.26 (F, 155 pts, 1 stations)   [x/b 20: 19 pts]
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:1356: RuntimeWarning: divide by zero encountered in scalar divide
+  out[tuple(slice1)] = (f[tuple(slice2)] - f[tuple(slice3)]) / dx_n
+  outer near nozzle 0-10 : statistic  1.19 (F, 176 pts, 1 stations)   [x/b 5: 0 pts in window (data rule fails); x/b 10: 13 pts]
+  inner primary          : statistic   nan (-, 0 pts, 0 stations)   [x/b 40: 0 pts in window (data rule fails); x/b 70: 0 pts in window (data rule fails); x/b 100: 0 pts in window (data rule fails); x/b 150: 4 pts in window (data rule fails); x/b 200: 7 pts in window (data rule fails)]
+  inner x/b 20           : statistic   nan (-, 0 pts, 0 stations)   [x/b 20: 6 pts in window (data rule fails)]
+  inner near nozzle 0-10 : statistic   nan (-, 0 pts, 0 stations)   [x/b 5: 0 pts in window (data rule fails); x/b 10: 3 pts in window (data rule fails)]
+
+========== window 0.05 ==========
+  outer primary          : statistic  0.27 (F, 94 pts, 3 stations)   [x/b 40: 32 pts; x/b 70: 0 pts in window (data rule fails); x/b 100: 13 pts; x/b 150: 0 pts in window (data rule fails); x/b 200: 16 pts]
+  outer x/b 20           : statistic  0.45 (F, 136 pts, 1 stations)   [x/b 20: 19 pts]
+  outer near nozzle 0-10 : statistic  0.33 (F, 165 pts, 1 stations)   [x/b 5: 0 pts in window (data rule fails); x/b 10: 13 pts]
+  inner primary          : statistic   nan (-, 0 pts, 0 stations)   [x/b 40: 0 pts in window (data rule fails); x/b 70: 0 pts in window (data rule fails); x/b 100: 0 pts in window (data rule fails); x/b 150: 4 pts in window (data rule fails); x/b 200: 7 pts in window (data rule fails)]
+  inner x/b 20           : statistic   nan (-, 0 pts, 0 stations)   [x/b 20: 6 pts in window (data rule fails)]
+  inner near nozzle 0-10 : statistic   nan (-, 0 pts, 0 stations)   [x/b 5: 0 pts in window (data rule fails); x/b 10: 3 pts in window (data rule fails)]
+
+========== window 0.2 ==========
+  outer primary          : statistic  1.53 (F, 101 pts, 3 stations)   [x/b 40: 32 pts; x/b 70: 0 pts in window (data rule fails); x/b 100: 13 pts; x/b 150: 0 pts in window (data rule fails); x/b 200: 16 pts]
+  outer x/b 20           : statistic  1.26 (F, 215 pts, 1 stations)   [x/b 20: 19 pts]
+  outer near nozzle 0-10 : statistic  1.36 (F, 192 pts, 1 stations)   [x/b 5: 0 pts in window (data rule fails); x/b 10: 13 pts]
+  inner primary          : statistic   nan (-, 0 pts, 0 stations)   [x/b 40: 0 pts in window (data rule fails); x/b 70: 0 pts in window (data rule fails); x/b 100: 0 pts in window (data rule fails); x/b 150: 4 pts in window (data rule fails); x/b 200: 7 pts in window (data rule fails)]
+  inner x/b 20           : statistic   nan (-, 0 pts, 0 stations)   [x/b 20: 6 pts in window (data rule fails)]
+  inner near nozzle 0-10 : statistic   nan (-, 0 pts, 0 stations)   [x/b 5: 0 pts in window (data rule fails); x/b 10: 3 pts in window (data rule fails)]
+
+FROZEN-RULE REPORT (window 0.1, primary x/b 40-200): outer 1.05 -> free-shear default REFUTED (<= 1.1; R5 favoured); inner nan -> wall-layer prediction INCONCLUSIVE (unscorable)
+forks: outer w0.05: 0.27, outer w0.2: 1.53, inner w0.05: nan, inner w0.2: nan
