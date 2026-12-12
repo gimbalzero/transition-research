@@ -7,9 +7,12 @@ this file are screen-grade and are never quoted as results.
 
 - **New foundation for the slot (coordinator, 2026-12-12): backlog I13**, the energy-limited parcel excursion length
   (Bougeault & Lacarrère 1989; Rodier et al. 2017; charter `reports/turbmom_ops/ideas/scout_2026-12-12.md` §A).
-  Audition 1 of the new foundation: **KILLED at step 1** (2026-12-12, screen-grade; below). Reported to the
-  coordinator.
-- Previous foundation (class statements): closing with D45, D48, D51 (D51 merge pending); close-out below.
+  Audition 1 of the new foundation: **KILLED at step 1** (2026-12-12, screen-grade; below). Marked killed in the
+  backlog by the coordinator (main 7cedc0b).
+- Previous foundation (class statements): **closed** with D45, D48, D51; D51 merged to main at e927121. Close-out
+  below.
+- **Standing by** for the coordinator's slot decision at the next strategy review (about 04:45 UTC 2026-12-12). No
+  audition is running; nothing is in flight on this branch.
 
 ## Close-out (2026-12-12)
 
@@ -19,11 +22,11 @@ this file are screen-grade and are never quoted as results.
 |---|---|---|
 | D45 | Class C (local similarity closures: stress a fixed function of y/y_½, the defect and its gradient, scaled on U_s and y_½): ¼ < S_wake/S_jet < ½, for plane and round jets, for any constants; the rows need ≥ 0.545 / 0.588 | on main; judged SOUND WITH LIMITS twice; second opinion owed |
 | D48 | C_f (defect-only members of C): S_round > S_plane; fails the round/plane row at its committed edge (zero margin). §10 corollary: for class C and any profile functional without the r metric, round wake = plane wake exactly (criterion d2 needs 2.6-9.4) | on main (5f8cf2a); judged SOUND WITH LIMITS twice; second opinion owed |
-| D51 | C_mono (the members of C with H2 dropped, not a subset of C as D45 defines it, whose ν_t or l does not increase outward at fixed defect, regular axis): S_round > S_plane; covers uniform ν_t, l = β y_½, intermittency-weighted shapes | on this branch (b8d19ab); with the judge |
+| D51 | C_mono (the members of C with H2 dropped, not a subset of C as D45 defines it, whose ν_t or l does not increase outward at fixed defect, regular axis): S_round > S_plane; covers uniform ν_t, l = β y_½, intermittency-weighted shapes | on main (merged at e927121); judged SOUND WITH LIMITS twice; second opinion owed |
 
 ### Proved versus screen-grade
 
-- **Proved (judged or with the judge):** the three statements above, each with a check script and a replayed log.
+- **Proved (judged; second opinions owed):** the three statements above, each with a check script and a replayed log.
 - **Screen-grade only (sketches; never evidence):**
   - full class C with rising shapes stays above 1 on round/plane: minimisers 1.0018-1.0166;
   - extra-strain factor F(e) passes the five similarity rows (a = 4-12), but only through an axis dip in ν_t that the
