@@ -161,3 +161,27 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
    change of rule: the T1 "first local maximum of ζ" is the first source point whose ζ exceeds both neighbours;
    Lee-Moser uv is read from the fluctuation file (column 6, sign reversed to give −u'v'⁺); the y⁺ = 0 wall point is
    excluded before forming N.
+
+2. 2026-12-12, outcomes of the single runs of T1-T3 (scripts at 7a7330a, unchanged; logs in `sketches/`). All
+   **screen-grade**. Procedural note: the first invocation with `python -I script.py` stopped at the import of the
+   shared loader (`-I` removes the script's directory from the path) before any number was computed; the same
+   committed scripts were then run once each with the directory added explicitly
+   (`python -I -c "import sys,runpy; sys.path.insert(0,'.'); runpy.run_path(...)"`). No thinned-grid check moved a
+   statistic by more than 2% (largest 0.13%), so no sub-test is inconclusive.
+   - **T1 FAIL** (A18, wall-side branch). R_max = 5.41 (thinned 5.41). The four flows agree within R ≤ 1.25 from the
+     lowest common bin (ζ ≈ 66, y⁺ ≈ 14) up to ζ ≈ 300 (y⁺ ≈ 120 in every flow); beyond that they separate in the
+     order of y/δ at equal ζ (at ζ ≈ 570: channel 1000 N = 61 at y/δ = 0.21, channel 5200 N = 83 at y/δ = 0.04,
+     Couette N = 110 at y/δ = 0.51, pipe N = 53 at y/δ = 0.20). Reading: on the wall side, the local inputs
+     (y, |dU/dy|, ν) fix the stress only below y⁺ ≈ 120; above, a further input that varies with y/δ, or with the
+     flow at equal y/δ, is needed. Row A18 verdict: **tested, fails** beyond y⁺ ≈ 120 (holds to R ≤ 1.25 below it).
+   - **T2 PARTIAL in both regions** (A29). Log region: max |P/ε − 1| = 0.124 (pipe 1000, y/δ = 0.05); 3 of 19 points
+     beyond 0.10, none beyond 0.25; all three exceedances are at y⁺ ≈ 50-64 with P/ε ≈ 0.88-0.90. Outer region
+     (0.3-0.5): max 0.178 (pipe, y/δ = 0.5, P/ε = 0.82); 4 of 15 beyond 0.10, none beyond 0.25; the sign of the
+     imbalance differs by flow at y/δ = 0.5 (pipe 0.82, channel 5200 0.92, Couette 1.05, boundary layer 1.15).
+     Row A29 verdict: **tested, holds to ±18% on 0.05 ≤ y/δ ≤ 0.5 in five flows, not to ±10%**; the departure in the
+     outer region changes sign between flows.
+   - **T3 U⁺ PASS, k⁺ FAIL** (A22). U⁺: max spread 0.57% over Re_τ 550-5200 at y⁺ ≤ 100, not monotone in Re_τ (the
+     two codes interleave). k⁺: spread 19.3-52.4% at every point from y⁺ = 5 to 100, monotone increasing with Re_τ at
+     every point (y⁺ = 15: 4.68 at 550 to 5.75 at 5200; y⁺ = 100: 2.84 to 4.78). Row A22 verdict: **tested; inner
+     scaling holds for U⁺ to 0.6% and fails for k⁺ by 20-50%** on 5 ≤ y⁺ ≤ 100.
+

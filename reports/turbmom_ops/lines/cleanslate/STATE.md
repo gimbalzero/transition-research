@@ -17,11 +17,15 @@ Opened 2026-12-12.
     fail ≥ 0.25, log and outer regions graded separately.
   - T3 (A22): Re_τ-spread of U⁺ and k⁺ at y⁺ ≤ 100 over five channels. U⁺ pass ≤ 1-2%, fail ≥ 5%; k⁺ pass ≤ 3%,
     fail ≥ 10%.
-- Waiting for the coordinator's acknowledgement of the freeze commit before running any test.
+- Coordinator ACK 19:19 UTC. Scripts committed at 7a7330a before their single run; outcomes (amendment 2 of the
+  ledger, screen-grade): T1 FAIL (one F(ζ) only below y⁺ ≈ 120; R_max 5.4); T2 PARTIAL (P/ε within ±18%, not ±10%,
+  over 0.05-0.5 δ; the outer imbalance changes sign between flows); T3 U⁺ PASS (0.6%), k⁺ FAIL (20-52%, monotone in
+  Re_τ).
+- Coordinator's instruction: stay isolated until the next three tests are frozen; then read the negatives ledger and
+  mark which rows the project already tested. A18 and A22 paper negatives are with the novelty check.
 
 ## Next
 
-After acknowledgement: run T1-T3 (scripts and logs in `sketches/`), record verdicts in the ledger's Verdict column
-as dated amendments, report to the coordinator. Next test candidate after these: A8 with the Couette 20π/100π pair.
-Ledger is at 35 rows written but 0 tested; the charter's twenty-row threshold for reading the negatives ledger is read
-here as twenty rows written (it is met); ask the coordinator to confirm that reading before opening it.
+Freeze tests T4-T6. Coordinator's suggested rows: A15 (does the mean field alone fix the stress: look for pairs with
+the same mean and different stress), A6/A8/A34 (state dependence: the Couette 20π/100π pair; forced vs unforced),
+A16 with declared non-local inputs, A4. Then open the negatives ledger.
