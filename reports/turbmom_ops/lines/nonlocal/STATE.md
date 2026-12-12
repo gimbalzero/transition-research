@@ -885,3 +885,70 @@ accepted before any declaration:
    re-entrainment at the low-speed edge (Castro & Haque 1987), and low-frequency motion. The freeze must name what
    separates them, or say that the diagnostic cannot.
 Holding for the 20:44 UTC review.
+
+### I22 declared (2026-12-12, before any reduction of these quantities): where the separated-layer stress excess sits
+
+Admitted by the eighth strategy review as the line's first step. Diagnostic only (sketch lane, screen-grade). The
+assumption tested: "the separated-layer excess of −u′v′ (fact 25; C-SL residue, fact 43) is supplied through v′² with
+the stress-strain structure of the plane mixing layer". It is never evidence for a law.
+
+**Data (DNS/LES only).** For each source, "stations" are the columns read at the −u′v′ peak.
+| Group | Source | Stations |
+|---|---|---|
+| Crest | hump WRLES `hump_uzun2017_wrles` | x/c 0.70-1.05, every 0.05 |
+| Crest | curved step LES `curvedstep_bentaleb2012_les` | columns inside the bubble, every 0.5H |
+| Crest | Krank hill DNS `periodic_hill_krank2018` | stations inside the bubble; ∂V/∂x not available, see below |
+| Crest (kill-only, ordering public) | Xiao hills `periodic_hills_parameterized_xiao2020` | columns k = 5-15 of all 29 cases |
+| Sharp step | LMK DNS `backstep_le_moin_kim1997` | x/h 4 and 6; ∂V/∂x not available |
+| Flat-plate bubbles | Coleman A-C `separation_bubble_coleman2018` | columns inside each bubble, every 0.25 x/Y |
+| Plane layer (reference) | Rogers & Moser TBL `mixing_layer_rogers_moser1994` | centreline only |
+
+For Rogers & Moser, u′², v′² and k at ξ = 0 come from fig. 14. −u′v′ at the centreline comes from the exact
+self-similar identity r_ω/(2π) = 0.0107 (no −u′v′ profile is committed). The literature value −u′v′/v′² ≈ 0.66-0.69
+(Eisfeld 2021, via the prior-art report) is a second reference.
+
+**Definitions (from the C-SL addendum).**
+- ΔU = U_max − U_min over the column. The shear-layer part is the region above the height of U_min.
+- δ_ω = ΔU / max ∂U/∂y over that part.
+- The peak is the maximum of −u′v′ in that part.
+- Peak quantities are averages over ±w δ_ω around the peak, with w ∈ {0.05, 0.1, 0.2}. A station counts only if the
+  three windows agree (max/min ≤ 1.3), per fact 24.
+
+**Quantities at the peak.**
+- A = −u′v′/v′²
+- R = −u′v′/√(u′² v′²)
+- B = −u′v′/k
+- V = v′²/ΔU² and S = −u′v′/ΔU²
+- F = u′² ∂V/∂x / (v′² ∂U/∂y), the share of the first production term. Central differences use the neighbouring
+  columns, only where the column spacing is ≤ 0.5 δ_ω. Elsewhere F is "not available".
+- Y_v = (y at max v′² − y at peak −u′v′)/δ_ω, the offset of the v′² maximum.
+
+Medians and ranges are reported per group.
+
+**Outcomes and what each would mean (fixed now).** The crest-group median and the plane-layer reference are
+compared; the flat-plate and step groups are reported beside them.
+- **O1, the excess is in v′²:** A and R of the crest group within ±15% of the plane layer, and V_crest/V_ml ≥ 1.15.
+  Meaning: the structure is that of a free layer, and the extra stress comes with extra v′². The next step is the v′²
+  supply (budget data needed).
+- **O2, the excess is in the structure:** A or R of the crest group differs from the plane layer by more than 20%.
+  Meaning: the stress-strain structure itself changes, and the v′² route is not the first lever.
+- **O3, null on these ratios:** A, R and B all within ±15%, and V_crest/V_ml < 1.15. Since −u′v′/v′² barely
+  distinguishes flow types (0.66-0.69 in both the plane layer and the boundary layer), O3 alone means the one-point
+  structure ratios do not locate the excess.
+- Anything else is reported as mixed. No verdict is stretched to fit.
+
+**First production term.** If |F| ≥ 0.2 at the crest-group median, the thin-layer production v′² ∂U/∂y misses ≥ 20%
+and the 2-D term is part of the answer.
+
+**Rivals (prior-art report) and what separates them here.**
+- **Curvature** (Castro & Bradshaw 1976) predicts that the V excess grows with |F|, that is, with streamline turning.
+  Test: Spearman ρ(F, V/V_ml) over crest stations where F is available; ρ ≥ 0.6 favours curvature.
+- **Re-entrainment at the low-speed edge** (Castro & Haque 1987) predicts the v′² maximum below the stress peak
+  (Y_v ≤ −0.3 at the crest median).
+- **Low-frequency motion of the bubble** cannot be separated with one-point statistics. The diagnostic says so and
+  does not claim it.
+- **Pressure-strain** cannot be identified without a budget. The diagnostic only locates the excess. It does not
+  attribute it to pressure-strain.
+
+**Not done.** No solver, no closure, no fit. Only the Xiao hills enter as kill-only; nothing else is held out. Numbers
+are screen-grade.
