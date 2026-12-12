@@ -1,0 +1,19 @@
+D50 check script
+E1 temporal: S_T = Lambda0*sqrt(k0)*kappa/U_s ; spatial: S_S = 2*Lambda0*sqrt(k0)*kappa/U_s
+   F = 2*Lambda_S*kappa_S/(Lambda_T*kappa_T)
+E2 uniform nu_t: 2 kappa_sech/kappa_gauss = 2.2414; 1/0.4461 = 2.2416
+D1 curvature sensitivity, fit range 0 < xi <= 0.3: GW76 0.433, vRH fit 1.095, Cimarelli 1.530, ratio GW/median(T) 0.330
+D1 curvature sensitivity, fit range 0 < xi <= 0.4: GW76 0.881, vRH fit 1.096, Cimarelli 1.485, ratio GW/median(T) 0.683
+D1 curvature sensitivity, fit range 0 < xi <= 0.5: GW76 0.952, vRH fit 1.097, Cimarelli 1.511, ratio GW/median(T) 0.730
+D1 curvature sensitivity, fit range 0 < xi <= 0.6: GW76 0.912, vRH fit 1.100, Cimarelli 1.474, ratio GW/median(T) 0.709
+D1 curvature sensitivity, fit range 0 < xi <= 0.7: GW76 1.074, vRH fit 1.105, Cimarelli 1.429, ratio GW/median(T) 0.848
+D1 axis curvature |f''(0)| (fit of f against xi^2 on 0 < xi <= 0.5): GW76 0.952, vRH fit 1.097, Cimarelli 1.511; Gaussian 1.386
+   source          class   S       k_axis  k_peak  kappa   Lambda0 = S/(c sqrt(k_axis) kappa), c = 2 (S) or 1 (T)
+   GW76            S      0.1000  0.0759  0.0846  0.952   0.191
+   Stanley DNS     S      0.1050  0.0898  0.0965  0.952   0.184  (kappa of GW76 used: no U profile)
+   vRH 2014        T      0.0715  0.1102  0.1287  1.097   0.196
+   Cimarelli 2021  T      0.0711  0.1070  0.1267  1.511   0.144
+   Er 2023         T      0.0590  0.0745    -     1.097   0.197  (kappa of the vRH fit used: profile not digitised)
+   F (axis k) 1.65; F (peak k) 1.71; kappa_S/kappa_T 0.730; implied Lambda0_S/Lambda0_T = F/(2 kappa ratio) = 1.130 (axis k)
+   median Lambda0: spatial 0.187, temporal 0.196, ratio 0.954
+E3 stress-weighted width (Gaussian f): W_T 1.4003, W_S 1.2620, W_S/W_T 0.9013; 2 W_S/W_T = 1.803 (F of Lambda0 = C W at kappa_S = kappa_T)
