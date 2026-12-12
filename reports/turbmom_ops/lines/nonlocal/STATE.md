@@ -5,10 +5,300 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- Lane: sketch (entry exam not attempted).
-- Lead session: not yet launched.
-- Next: prior-art check of the charter, then the first cheap decisive test.
+- Lane: sketch (entry exam not attempted); claim lane: D46 revision 1 at d354a72 (judge 1: SOUND WITH LIMITS on eb2b436, fixes applied); second-opinion judge pending. S6 run and dropped. Bench decision pending D46.
+- Lead session: launched 2026-12-11 (branch `line/nonlocal`).
+- Next: see the newest log entry.
+
+## Reading notes (sources read in full before use)
+
+### Villermaux (2025), C. R. Mécanique 353, 879-899, doi 10.5802/crmeca.316 (CC BY) — read in full 2026-12-11
+
+What the paper states (equation numbers are the paper's):
+- Closure: −u′v′ = ṽ ℓ ∂u/∂y (16-18). ℓ is a mean free path, ṽ a transfer velocity obtained by integrating u.
+- Jets (17, 23): ṽ = flat average of u from the axis to y (area average in the round jet); ℓ = a x. Both jets then
+  have the same Gaussian profile u ∝ exp(−η²/4a), η = y/x (22, 25). Only the round jet is given a value: a ≈ 0.004
+  with "α = 1/6" for the radius. No plane-jet value is given.
+- Mixing layers (33, 44) and wake (52): the integral runs from y outward to infinity, so ṽ = Δu/2, or the centreline
+  deficit. ℓ = a Δu t (temporal), a (Δu/u₀) x (spatial), a (x d)^½ (wake). Profiles: error function, Gaussian.
+- The constant: a = 0.1²/π = 0.0032 (temporal layer, from a Kelvin-Helmholtz growth argument with a factor-2
+  thickening that is argued, not derived); a = 0.09²/π = 0.00257 (spatial layer, set from Brown and Roshko);
+  a ≈ 0.011 C_D/2 (wake, set from Schlichting's figure). Section 6 argues ℓ = L/(10π) from a mixing-transition
+  picture (R_λ = 100, Re = 10⁴); L is "the integral scale" and is a different length in each flow.
+- Rule (20), ṽ = max{area average of u, u_∞}, is the only general statement; the text says the bounds "need to be
+  discussed for each flow" and the conclusion says "the spatial integration range depends on the flow
+  configuration".
+- Wall (65-72): ℓ = y "exactly" (by an argument, not a derivation); ṽ = average of u(y+ξ) − u(y) over ±ℓ = ℓ²u″/6
+  to leading order; constant total stress u⋆² = −y³ u′u″/6, hence κ = 6^(−½) = 0.408. Channel: the same equation
+  with u′ = 0 on the centreline, giving the closed form (71); the additive constant is set by u⁺(y⁺ = 1) = 5.2
+  (72). Compared with Nikuradse's pipe profiles by eye only. No friction law is tested.
+
+Points where the prior-art report needs correcting or sharpening (told to the coordinator):
+- The wall form is not "the same kernel bounded by the wall": it is a different ṽ (symmetric window, velocity
+  difference from the centre point) from the free-shear ṽ (one-sided flat average), and it uses the total stress as
+  constant even in the channel.
+- In the wake the paper replaces the centreline deficit by u_∞ (x/d)^(−½), dropping F(0) = 1/(2√(πa)), which is
+  about 4, not of order one. Its wake diffusivity a u_∞ d = 0.0055 u_∞ C_D d is one quarter of Schlichting's
+  0.0222 u_∞ C_D d for the same data. The wake constant cannot be taken from the paper.
+- The paper predicts no spreading rate from first principles except the mixing layer's (through the argued factor 2).
 
 ## Log
 
-(none yet)
+### 2026-12-11, sketches S1 and S2 declared (before running): Villermaux's closure as published, one constant
+
+An idea already published is tested as published (charter). Screen-grade throughout. No held-out data.
+Script: `sketches/s1_s2_villermaux_as_published.py`. Time box: one hour for both.
+
+**S1, wall form as published.** Equations (71)-(72) with κ = 6^(−½) and u⁺(y⁺ = 1) = 5.2, evaluated at the
+Reynolds numbers of the committed channel and pipe DNS; the bulk velocity is integrated from the closed form (the
+pipe uses the area average of the same profile, as the paper's figure 4 does). Measure: drag error
+(U_b,DNS/U_b,model)² − 1 and the centreline velocity. Test: within ±3% drag on every channel and pipe row.
+Paper expectation before running: the form (71) lies below its own log law at the centre (4.44 against 5.2) where
+the DNS lies above, so the drag should come out high by roughly 10% at Re_τ 2000. Even a pass would not pass the
+charter's entry exam: ℓ = y is wall distance by fiat.
+
+**S2, free-shear form with one constant.** The paper's lengths are a x, a Δu t, a (x d)^½: not one statement. The
+one-constant reading tested here: ℓ = c δ_ω, with δ_ω = (velocity difference across the layer)/(maximum mean shear)
+in every flow, and the paper's own ṽ per flow (reading P). The paper's value is c = 1/(10π). Measures and bands
+(the benchmark's): plane jet S 0.100-0.110, round jet 0.086-0.102, plane wake 0.060-0.105, mixing layer (Pope's S)
+0.06-0.11, wake/plane jet 0.55-1.05, round/plane jet 0.82-1.0. Test: is there one c with all six in band.
+Paper expectation before running (closed forms): jets S = c √(8e ln2) = 3.88 c for both (0.124 at the paper's c);
+wake S = 1.94 c (0.062); mixing layer S = 1.02 π c (0.102); so wake/jet = 0.50 and round/plane = 1.00 for every c:
+the first ratio is out of band whatever c is, and no c puts both jets and the wake in band.
+Second reading (U), on paper only: if the bounds are not chosen per flow, i.e. one Galilean-invariant rule for ṽ,
+then ṽ is the layer's velocity difference in every flow and the closure is Prandtl's 1942 ν_t = c Δu δ, which the
+ledger already holds as a negative (local ν_t shape law, wake/jet 0.41-0.48). The script evaluates it for the
+record.
+
+**Outcome of S1 and S2 (2026-12-11, screen-grade; output in `sketches/s1_s2_villermaux_as_published.out`).**
+- S1 FAIL, as expected on paper. Drag is high on every row: channel +3.5% to +14% (Re_τ 550 to 180), pipe +6.5% to
+  +9.4%. The centreline velocity is 1.1 to 2.7 wall units low. Cause: the closed form (71) assumes constant total
+  stress up to the centreline and so falls below its own log law at the centre, where the DNS rises above it; in
+  the pipe the same planar profile is used. Drop the published wall form. (It would not have passed the entry exam
+  in any case: ℓ = y.)
+- S2 FAIL, as expected on paper. Reading P: both jets have the same Gaussian, so round/plane = 1.00, and
+  wake/plane jet = 0.50 for every c (band 0.55-1.05). At the paper's c = 1/(10π): jets 0.124 (bands end at 0.110
+  and 0.102), wake 0.062, mixing layer 0.102. Best single c (0.0258): 4 of 6 in band. Reading U (one rule for ṽ):
+  Prandtl's 1942 form; wake/jet 0.42, round/plane 1.09, and the mixing layer is double the jets' need.
+- What this says about the published idea: its apparent agreement across flows comes from three per-flow choices
+  (the bounds of ṽ, the definition of ℓ, the constant). With those removed it is a constant eddy viscosity across the
+  layer, which the ledger already holds as a negative. The one thing reading P adds is that a transfer velocity
+  averaged from the momentum-rich side moves wake/jet from 0.42 to 0.50, in the right direction and not far enough.
+- Keep or drop: **drop** Villermaux's forms as candidates. **Keep** one structural remark for the line (below).
+
+**Structural remark (paper, not a result).** A plane jet and a plane far wake have nearly the same profile shape in
+similarity variables. Any Galilean-invariant closure that builds the eddy viscosity from the cross-stream profile at
+one station (local or non-local in y, any kernel) therefore gives nearly the same ν_t/(U_s b) in both, while the rows
+need the wake's to be about twice the jet's (Result 57 found this for one operator; S2 reading U shows it again).
+So non-locality across the layer alone cannot pass L5. Whatever separates the jet from the wake must come from
+outside the cross-stream profile: the streamwise direction (history, or the mean strain ∂U/∂x = −∂V/∂y that a
+spatial jet has and a far wake does not), or a carried state. Result 79 (temporal jet between wake and spatial jet)
+is the data on this. The line's kernel has to be two-dimensional (or space-time) to have a chance on L5.
+
+### 2026-12-11, sketch S3 declared (before running): what eddy span do the measured stress and strain imply, and does the fastest-turnover span supply it? (charter test 1)
+
+Screen-grade, a priori on committed profiles (no solver, no held-out data). Time box two hours.
+Script: `sketches/s3_implied_span.py`.
+
+**Operator.** The eddy at y spans the window J(y; s) = [y − s, y + s] cut at walls (no fluid beyond a wall; the
+window is not mirrored). Its velocity is the spread of the mean velocity over the window, σ_U(y; s) = standard
+deviation of U over J (Result 57's velocity; Galilean invariant, finite on centrelines). Its size is half the window
+length, w/2. ν_t = c (w/2) σ_U. What is new against Result 57 is the span: not l/κ from a wall-distance length, but
+set by the flow.
+**Flow-set span (the candidate).** Turnover rate Ω(y; s) = σ_U/(w/2). s*(y) is the largest s with
+Ω ≥ (1 − γ) max_s Ω: the largest eddy that still turns over at nearly the fastest rate available at y. On paper, in
+a pure log layer, Ω rises with s up to s = y (the window reaches the wall, where the spread is exactly u_τ/κ for any
+window [0, a]) and then falls as 1/(y + s): s* = y(1 + γ)/(1 − γ), a wall-attached eddy without a distance function,
+and ν_t ∝ y u_τ. At an inflection (mixing layer) Ω falls from s = 0, about as 1 − 0.1 (s/σ)², so s* = σ √(10γ).
+Constants: c (set by κ in the log layer) and γ.
+**Part A (data first).** With c set in the log layer of the channel at Re_τ 2000, the span s_imp(y) for which
+c (w/2) σ_U equals the DNS ν_t = −uv/(dU/dy), tabulated against y/h for channels (Re_τ 550-4179), and the same for a
+ZPG boundary layer and for the mixing layer, plane jet and wake on their similarity shapes with the ν_t the
+benchmark bands need (ν_t/(U_s δ_ω): mixing layer 0.0093-0.017, plane jet 0.022-0.024, wake 0.031-0.054).
+**Part B (the candidate).** ν_t from s* against the DNS ν_t for γ = 0.02, 0.05, 0.1, 0.2.
+**Test.** Keep if one (c, γ) gives the channel's ν_t within ±20% over 0.2 < y/h < 0.8 at Re_τ 2000 and 4179 and the
+mixing layer's ν_t inside its band. Otherwise drop the fastest-turnover span and say what the implied span of part A
+does scale with.
+**Paper expectation.** Fail in the channel's outer layer: for a window reaching the wall the spread is u_τ/κ at
+every height, so ν_t stays near κ u_τ y where the DNS has about κ u_τ y (1 − y/h); about twice too large at mid
+height. The mixing layer should fit for γ near 0.07-0.12. Free-shear ν_t per width will come out nearly equal for
+jet and wake (structural remark above).
+
+**Outcome of S3 (2026-12-11, screen-grade; `sketches/s3_implied_span.out`).**
+- Part A (data). With c = κ² the channel DNS needs a window half-width s_imp ≈ 0.96 y for y/h ≤ 0.1, falling to
+  0.72 y at y/h = 0.5 and 0.61 y at 0.9 (so s_imp/h saturates near 0.55-0.6 at the centre), the same at Re_τ 550,
+  2000 and 4179 within 0.03. Roughly s_imp/h ≈ η − 0.4 η²: a wall-attached eddy whose reach is cut by about the
+  same factor as the incumbent's stress factor τ^p.
+- Part B (candidate). The fastest-turnover span does find the wall without a distance function: s*/y = 1.04-1.2 in
+  the log layer, for every γ, as predicted on paper (the spread of a log profile over [0, a] does not depend on a).
+  But it stays wall-attached across the whole channel: ν_t is 1.3-1.5 times the DNS at y/h 0.05-0.2 and 2-4.5 times
+  at 0.4-0.8, for every γ. Even in the log layer the ratio is 1.25-1.45 because a wall-attached window includes the
+  buffer layer, whose velocity sits below the log law and inflates the spread (a low-Reynolds-number dependence that
+  only fades as ln y⁺ grows).
+- Free shear (data). The benchmark bands need, in ν_t/(U_s δ_ω) weighted by stress: mixing layer 0.009-0.017,
+  round jet 0.017-0.020, plane jet 0.021-0.023, plane wake 0.031-0.054. So the mixing layer needs the least and the
+  wake the most (wake/plane jet ≥ 1.34). The window operator gives mixing layer > jets for every γ (ratio 1.3) and
+  wake/jet 1.10-1.26. Wrong order for the mixing layer, too small a spread for the wake.
+- Decision: **drop** the fastest-turnover span (fails the test: outer channel 2-4.5×; mixing layer high). **Keep** the
+  facts: (i) a flow-defined window can be wall-attached in a log layer without wall distance, and the implied span
+  is Reynolds-independent in outer units; (ii) the free-shear order mixing layer < round jet < plane jet < wake in
+  ν_t/(U_s δ_ω) is the one any kernel must reproduce, and a window on the cross-stream profile gets the mixing layer
+  on the wrong side of the jets.
+
+### 2026-12-11, sketch S4 declared (before running): charter test 1 completed for the boundary layer and free shear
+
+Same window operator and c = κ² as S3 part A. Implied half-width s_imp at each height for the ZPG boundary layer
+(Schlatter and Örlü, Re_θ 4061 and 1410; ν_t = −uv/(dU/dy) from the DNS, window cut at the wall, free end at U_e), and
+for the four free-shear shapes with the band-midpoint ν_t (exact momentum identities, as in S3). Script
+`sketches/s4_implied_span_bl_free.py`.
+**Test (decisive for the window reading of the charter).** Express s_imp in the candidate flow scales: δ_ω (velocity
+difference / maximum shear of the layer), the distance to the nearest zero of the shear or wall, and the local
+von Kármán length |U′/U″|. Keep the window reading if one of them gives s_imp/scale within ±25% across the stress-
+carrying part (stress > 30% of its peak) of the channel (S3), the boundary layer and all four free flows. Otherwise
+the window reading is dropped, and the line moves to kernels that are not windows on the cross-stream profile.
+Expectation: none collapses all six; the wall rows need s ≈ y, which no free-shear scale gives.
+
+**Outcome of S4 (2026-12-11, screen-grade; `sketches/s4_implied_span_bl_free.out`).** No scale collapses the implied
+span: s/δ_ω spreads by 35× in the channel and 6-14× in the boundary layer; distance to the nearest wall or shear zero
+by 1.6× (channel) and 2.4-2.5× (BL) and 12-21× in the jets; the von Kármán length by 1.6-4.3× in wall flows and
+60-900× in free shear. In free shear s/δ_ω is 0.40-0.60 (mixing layer), 0.45-0.80 (round jet), 0.52-0.84 (plane
+jet), 0.79-1.04 (wake): the same order as S3. **Window reading dropped** (charter test 1 answered: on the cross-stream
+profile, only the wall distance collapses the wall rows, and not well in the outer layer).
+
+**Paper note after S4: what separates jet and wake.** A temporal wake is exactly a temporal jet (Galilean shift
+by U_∞ and the reflection x → −x; no small-deficit assumption needed). So a closure on the mean field cannot tell a
+temporal wake from a temporal jet, and the spatial far wake is the temporal wake in the limit U_s/U_∞ → 0. Data
+(Result 79): the temporal jets give S_T = 0.071-0.072, inside the plane-wake band 0.060-0.105 in the same
+normalisation, while the spatial plane jet is 0.100-0.110. With the same ν_t/(U_s b) the exact similarity identities
+give S_T/S_spatial = ⟨fF/2⟩/⟨ξf⟩ = 0.39 for a Gaussian shape; the data give 0.68. So the temporal jet carries about
+1.7 times the spatial jet's eddy viscosity per U_s b on the same mean profile. The wake/jet row is therefore the
+spatial-versus-temporal difference of one flow (plus the initial-condition spread inside the wake band). A kernel in y
+cannot see it; what can is whatever the spatial jet has and its temporal twin has not: non-uniform streamwise
+advection (the edge fluid is slow, the core fast), the axial strain ∂U/∂x, the entrainment inflow. Caveat: the
+temporal DNS are at low Reynolds number (Re_λ 50-100).
+
+### 2026-12-11, sketch S5 declared (before running): a scale-free kernel for the entry exam (Hilbert closure)
+
+Idea (paper). The only order-zero, scale-free, odd linear operator on a line is the Hilbert transform H. With the
+wall acting as a mirror (U extended evenly through each wall, so the channel becomes periodic with period 4h), the
+Hilbert transform of a log profile is exactly constant: H[(u_τ/κ) ln|y|] = (π/2)(u_τ/κ) sgn y. So the closure
+
+    −u′v′ = (2κ/π)² · H[U] · |H[U]|   (sign: that of dU/dy in a wall layer)
+
+has no length and no velocity scale except U itself, gives constant stress with the given κ in a log layer, and
+vanishes on a channel centreline by symmetry (H of an even function is odd), where the total stress also vanishes.
+Walls enter only as the boundary of the integral (the mirror), never as a distance. Known on paper already: (i) it
+fails L5 by the structural remark (wake/jet = 0.39 like every profile closure); (ii) on a mixing layer H[U] grows
+like ln|y| outside the layer, so a mirror-free free stream needs care; (iii) near a wall H[U] ~ y ln y, so the
+stress goes like y² ln² y, not y³ (R7): a viscous damping question for later. Prior art to ask for: Epps and
+Cushman-Roisin's order-1 fractional Laplacian (they report the log law with u_τ as velocity scale); a Hilbert form
+squared with no velocity scale was not in the report.
+**Decisive a-priori test.** On the channel DNS at Re_τ 550, 2000, 4179 and the pipe DNS (same formula on the radial
+line, mirrored through the wall and the axis, no area weighting: a declared simplification), compute the closure's
+stress from the DNS mean profile and compare with the DNS turbulent stress τ − dU⁺/dy⁺. Keep if the ratio is within
+±15% of a Reynolds-independent constant over 50 < y⁺ and y/h < 0.8 in all of them (the constant then replaces
+(2κ/π)²). Drop if the ratio drifts with y/h by more than that, which would mean the outer flow dominates the integral
+in the wrong way. Script `sketches/s5_hilbert.py`. Time box one hour.
+
+**Outcome of S5 (2026-12-11, screen-grade; `sketches/s5_hilbert.out`).** FAIL by the declared test, but the most
+informative sketch so far.
+- Check: H[ln y] near the wall of a large mirrored box is −1.56 to −1.70 (π/2 = 1.571 expected): the log-layer
+  identity holds numerically.
+- Channel, ratio model/DNS of −u′v′⁺ with C = (2κ/π)², κ = 0.40: 1.01-1.15 over y/h 0.1-0.5 at every Re_τ 550-4179,
+  with no length and no fitted constant; then 0.79-0.92 at 0.6, 0.66-0.77 at 0.7, 0.48-0.57 at 0.8. At y⁺ = 50 it is
+  1.42 at every Re (the mirror makes the wall a kink, and the buffer layer leaks into H).
+- Pipe (planar formula on the radial line, a declared simplification): 1.15-1.48 over y/h 0.1-0.6, falling with Re
+  (pipe 1132: 1.34-1.48; pipe 12055: 1.15-1.25); the pipe and channel constants differ by 20-35%.
+- Why the outer layer fails, structurally: H of a profile even about the centreline is odd and linear there, so H² is
+  quadratic, while the exact stress is linear (1 − η). A square of one order-zero operator cannot have the right
+  centreline behaviour. Any fix needs an even, finite second factor, and I found none that is not a global velocity
+  (which breaks the log layer) or a fit.
+- Decision: **drop the squared Hilbert form**. **Keep** the facts: a scale-free, wall-as-mirror kernel reproduces
+  the channel's log and inner-outer stress to ±15% over y/h 0.05-0.5 with κ alone; and its failure mode (centreline
+  quadratic, pipe geometry) is specific. Asked the coordinator for a prior-art check (Hilbert / order-1 fractional
+  closures with no velocity scale) before any further sketch on it.
+
+## Where the line stands after S1-S5 (for the coordinator's review)
+
+1. The closest published form (Villermaux 2025) fails with one constant (S1, S2).
+2. Charter test 1 is answered: windows on the cross-stream profile need the wall distance for the wall rows and put
+   the mixing layer on the wrong side of the jets (S3, S4).
+3. A scale-free kernel can produce the log layer without wall distance (S5, and S3 part B), but neither form found
+   gets the channel's outer layer.
+4. On paper: no closure on the cross-stream mean profile can pass L5 (wake/jet), local or non-local, because a
+   temporal wake is exactly a temporal jet and the spatial far wake is its limit. The data (Result 79) say the
+   temporal jet carries about 1.7 times the spatial jet's ν_t per U_s b. The jet/wake row is a spatial-development
+   effect, which a kernel in y cannot see.
+Next candidates (none started): (a) a two-dimensional kernel along the mean streamlines that sees non-uniform
+advection (the core outruns the edge in a spatial jet, not in its temporal twin), declared as a sketch with the R79
+ratio 1.7 as its decisive number; (b) the Hilbert closure's outer-layer fix, only if the prior-art check finds the
+square form unpublished and a principled even factor exists.
+
+### 2026-12-11, candidate (a) checked on paper before any sketch: dropped
+
+A kernel of eddy size along the mean streamlines averages ν ∝ U_s b over the last turnover. In a spatial plane jet
+the eddy travels about b per turnover, over which U_s b (∝ x^½) changes by about S/2 ≈ 5%; in a round jet, a
+temporal jet or a wake U_s b is constant along the path. So an eddy-sized streamwise kernel separates the spatial jet
+from its temporal twin by O(S) ≈ 5-10%, against the 1.7 needed. A longer kernel (memory over 1/S eddy lengths) is the
+streamline lag and relaxation already in the ledger, or the initial state. Not run.
+
+Observation passed to the coordinator as a seed for the backlog (outside this charter, which is non-local): the
+extra-strain ratio |∂U/∂x|/|∂U/∂y| at the centre of the layer is about S/2 = 0.05 in the plane jet, S ≈ 0.09 in the
+round jet and → 0 in the far wake and the temporal jet; with Bradshaw's (1973) rule of thumb (an extra strain of e/S
+changes the stress by about 10 e/S) that is a 50% and 90% reduction, in the order wake > plane jet > round jet that the
+bands need. The mixing layer (no extra strain, yet the lowest need in ν_t/(U_s δ_ω)) does not fit this order in that
+normalisation. Not tested; a local idea.
+
+**State: waiting for the prior-art check requested in report 2. No sketch running.**
+
+### 2026-12-11 (evening): D46 drafted
+
+Coordinator agreed two entries: D46 (this line) = exact reduction; D45 (wildcard) = bound for local closures, citing
+D46. Draft in `reports/turbmom_derivations.md` on this branch; check script `validation/turbmom_d46_wake_jet_reduction.py`
+(verify_logs OK). Prediction: unseen temporal plane jets/wakes have S_T in 0.060-0.105. Next: judge feedback;
+prior-art report; then decide between the Hilbert outer fix and a bench recommendation.
+
+### 2026-12-11 (evening): line assessment after S1-S5 and D46
+
+- D46 revised (eb2b436) after reading Ghosal & Rogers (1997) in full; the first blind prediction was contradicted by
+  their forced state (S ≈ 0.27) and narrowed to unforced temporal flows. Waiting for both judges via the coordinator.
+- Cushman-Roisin & Jenkins (2006) is the nearest published form to S5 (quadratic, scale-free); closed access, on the
+  Wanted list. S5 is not resumed unless the paper arrives (it must be tested as published first).
+- What the foundation offers, judged against the charter:
+  1. Free shear (the charter's motivation). D46: with A1, the wake/jet row is the temporal/spatial jet ratio. A kernel
+     in y cannot tell the two apart except through their small difference in shape; an eddy-sized kernel in x changes
+     the spatial jet by O(S). So non-locality is not the missing ingredient for L5, on present evidence.
+  2. Entry exam. Every flow-set kernel tried reaches the wall in the log layer (good) but none caps the outer channel
+     without the wall distance or the stress (S3, S5). The exam is not passed and no candidate is left.
+  3. Separation and reattachment (L7, L8, D42/D43): a non-local length would plausibly carry the shear layer's length
+     into the recovery region. Untested; it would need the 2-D solvers and is a long step from the entry exam.
+- Recommendation to the coordinator: bench the line after D46 is judged, keeping its state; return condition: the
+  Cushman-Roisin & Jenkins paper or a measured momentum kernel above Re_τ 180 or in a free shear flow (none committed).
+  Alternative if a slot has nothing better: one time-boxed sketch on item 3 (a priori, D&S step data: does a
+  window-averaged length over the upstream shear layer reproduce the measured 1.2-1.4 κy at x/H 32?).
+
+### 2026-12-11, sketch S6 declared (before running): does fading upstream memory explain the recovery excess (L7)?
+
+Coordinator decision: one time-boxed a-priori sketch on L7, then the bench decision when D46 is judged. Data only
+(Driver & Seegmiller 1985, α = 0, `data/backstep_driver1985_profiles/profiles_alpha0.csv`); no held-out data.
+Script `sketches/s6_recovery_memory.py`. Time box one hour.
+**Quantity.** R(x, y) = l/(κ y), l = √(−uv)/|dU/dy|, slope by D43's E1 three-point formula (E2 local quadratic as
+the reading-error check), κ = 0.401, y from the step-side floor, at y/H = 0.15, 0.2, 0.3, 0.4, 0.6 (interpolated),
+stations x/H 8, 10, 12, 14, 16, 20, 32. Excess E = R − 1.
+**Hypothesis (any kernel of the line's kind).** The length at (x, y) is a non-negative-weighted average along x of
+upstream lengths, with a kernel that depends on x − x′ (or on eddy turnovers) and fades, relaxing toward a local
+wall-attached value κy. Then at fixed y the excess is non-increasing downstream, and between stations it decays by
+a factor exp(−Δx/L) with one memory length L.
+**Decisive numbers.** (1) E(32)/E(20) at each height: memory predicts < 1 beyond the reading error (the E1-E2
+difference). (2) Fit L per height from E(x) over x/H 10-32 (log-linear); a single kernel needs the L to agree within
+a factor 2 across the five heights.
+**Keep** if both hold at four of five heights. **Drop** if E(32) ≥ E(20) within reading error at three or more
+heights, or the L spread exceeds 2×. Known caveats (D43, both judges): the excess is resolved only at the sampled
+heights; a thinner wall layer below 0.15 H is not excluded; the C_f reference velocity is unverified (does not enter R).
+
+**Outcome of S6 (2026-12-11, screen-grade; `sketches/s6_recovery_memory.out`). DROP.** By the declared rule both
+tests fail. E(32) ≥ E(20) within reading error at four of five heights: the excess grows at y/H 0.15 (0.23 → 0.29) and
+0.6 (0.04 → 0.27), and falls only within error at 0.2 and 0.3. The fitted memory lengths spread by 5.8× (L/H 12, 16,
+25, 72, and growth at 0.6). At x/H 32 the ratio l/(κy) is nearly uniform, 1.27-1.38 over y/H 0.15-0.6, while at
+x/H 20 it ranges from 1.04 to 1.48. That looks like a different equilibrium of the recovering layer (a uniform
+factor, as if κ were about 0.52, or an origin shift of y), not the fading imprint of the shear layer. A fading
+upstream kernel of the line's kind does not explain the L7 excess on these data. Stopped here as instructed.

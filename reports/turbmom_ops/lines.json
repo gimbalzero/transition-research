@@ -59,7 +59,7 @@
       "id": "stability",
       "name": "Marginal stability of the mean flow",
       "foundation": "The stress is whatever keeps the mean profile at the edge of instability; no wall distance enters",
-      "status": "active",
+      "status": "bench",
       "branch": "line/stability",
       "session": "session_017M8mhshLZEaMtUU2pdGBmw",
       "rule": null,
@@ -67,21 +67,27 @@
       "switches": null,
       "entry_exam": "not attempted",
       "attempts": [],
-      "note": "Charter: lines/stability/CHARTER.md. Sketch lane until the entry exam is passed."
+      "note": "Benched 2026-12-11 on its lead's recommendation with no judged attempt: four readings of marginality on the time-mean free-shear profile (sketches S1-S4, screen-grade, on line/stability) all mis-order the round and plane jets, and no operator was found under which measured channel profiles are near marginal. Returns if such an operator is found. Charter: lines/stability/CHARTER.md."
     },
     {
       "id": "nonlocal",
       "name": "Non-local stress",
       "foundation": "The stress at a point is an integral of the mean strain over a neighbourhood sized by the flow itself",
-      "status": "active",
+      "status": "bench",
       "branch": "line/nonlocal",
       "session": "session_017M8mhuhZGPwrbNVvKNvG8C",
       "rule": null,
       "constants": null,
       "switches": null,
       "entry_exam": "not attempted",
-      "attempts": [],
-      "note": "Charter: lines/nonlocal/CHARTER.md. Sketch lane until the entry exam is passed."
+      "attempts": [
+        {
+          "id": "D46",
+          "verdict": "open",
+          "judged": true
+        }
+      ],
+      "note": "Benched 2026-12-11 on its lead's recommendation after D46 (a reduction, no rule): six sketches closed (Villermaux as published, profile window, streamline kernel, Hilbert form, recovery memory), no candidate for the entry exam. Return conditions: Cushman-Roisin & Jenkins 2006 obtained, or a measured momentum kernel above Re_tau 180 or in free shear. Session kept."
     },
     {
       "id": "wildcard",
@@ -94,8 +100,14 @@
       "constants": null,
       "switches": null,
       "entry_exam": "not attempted",
-      "attempts": [],
-      "note": "Charter: lines/wildcard/CHARTER.md. The foundation is chosen in the first session and recorded here."
+      "attempts": [
+        {
+          "id": "D45",
+          "verdict": "open",
+          "judged": true
+        }
+      ],
+      "note": "Charter: lines/wildcard/CHARTER.md. Attempt 1 (D45) is a judged bound on a class of rules, not a rule; second opinion pending. Audition 2 (transport foundation) owes the entry exam."
     }
   ]
 }

@@ -1,9 +1,10 @@
 rans2d_curv vs rans2d: periodic channel Re_tau = 550, SA-noft2, same Cartesian grid
   SA stepping in rans2d_curv: 'destruction' = rans2d's linearisation; 'full' = the module default
-  cells  y1+    stepping    tol it 2d it curv   C_f rans2d     C_f curv  rel diff  max du/u  max dnu~   max|v|
-     96 0.50 destruction  1e-08  1459    2002  0.005914788  0.005914788  -6.5e-08   5.6e-08   6.8e-07  1.1e-10
-     96 0.50 destruction  1e-10  1539    2044  0.005914788  0.005914788  -3.7e-10   4.3e-10   3.4e-09  3.5e-12
-     96 0.50        full  1e-10  1539    4331  0.005914788  0.005914788  -8.7e-10   5.2e-10   2.2e-09  7.5e-12
-    192 0.25 destruction  1e-08  1716    1544  0.005899290  0.005899290   7.6e-08   6.7e-08   9.0e-07  7.5e-11
-    192 0.25 destruction  1e-10  1819    1684  0.005899290  0.005899290  -1.8e-09   1.5e-09   1.9e-08  1.3e-11
-    192 0.25        full  1e-10  1819    3154  0.005899290  0.005899290  -5.3e-10   4.4e-10   7.6e-09  7.1e-12
+  within bounds: |C_f curv / C_f rans2d - 1| < 1e-06, max |du|/u < 1e-06, max |dnu~|/nu~ < 1e-05, max |v| < 1e-08 (all four)
+  cells  y1+    stepping    tol   C_f rans2d     C_f curv  stop test met  within bounds  iteration counts
+     96 0.50 destruction  1e-08  0.005914788  0.005914788   yes/yes       yes            rans2d iters 1459, curv iters 2002
+     96 0.50 destruction  1e-10  0.005914788  0.005914788   yes/yes       yes            rans2d iters 1539, curv iters 2044
+     96 0.50        full  1e-10  0.005914788  0.005914788   yes/yes       yes            rans2d iters 1539, curv iters 4331
+    192 0.25 destruction  1e-08  0.005899290  0.005899290   yes/yes       yes            rans2d iters 1716, curv iters 1544
+    192 0.25 destruction  1e-10  0.005899290  0.005899290   yes/yes       yes            rans2d iters 1819, curv iters 1684
+    192 0.25        full  1e-10  0.005899290  0.005899290   yes/yes       yes            rans2d iters 1819, curv iters 3154

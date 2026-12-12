@@ -80,3 +80,47 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
   of a plane jet or plane wake, and no round/plane comparison, was found.
 - Lessen 1974-78 could not be opened lawfully. Whether those papers predict the spreading rates or take them from
   measurement is still unknown; no citing paper quoting his numbers was found.
+
+### Backlog I11: short-horizon (rapid-distortion) gain and shear-time rules (2026-12-11) — [full report](prior_art_reports/sheartime_rapid_distortion.md)
+
+- No paper was found that predicts a jet, wake or mixing-layer spreading rate, or a ratio between two of them, from a
+  linear or rapid-distortion gain over a fixed horizon (moderate confidence).
+- The nearest published shear-time rule is the realizable k–ε model (Shih et al. 1994, read): C_μ falls with Sk/ε,
+  one constant set, and the paper reports mixing layer 0.151, plane jet 0.105, round jet 0.094. No wake was tested and
+  the wall cases start at y⁺ = 80 with supplied values. It is a transported-scale model, not a wall-distance-free rule
+  by itself.
+- Rapid-distortion structure models (Hunt & Carruthers 1990, read in part) say the coefficients depend on the initial
+  anisotropy and so can differ between flows; no spreading rates are given. Kassinos & Reynolds was tested on
+  homogeneous flows only (abstracts).
+- The closest fixed-horizon rapid-distortion closure is Mann (1994) for the atmospheric surface layer (read through
+  Kelly 2018 only): the eddy lifetime constant is fitted per site and the length is a separate input.
+
+### Backlog I8: one-dimensional turbulence, constants across flows (2026-12-11) — [full report](prior_art_reports/odt_constants_across_flows.md)
+
+- In every source read, wall flows and free flows use different constants, and most free flows use a different
+  large-eddy suppression rule from wall flows. No paper was found that carries one set from a wall flow to two free
+  flows.
+- One report with one formulation (Kerstein et al. 2001, SAND2001-8108, read): C = 3.78 (temporal mixing layer),
+  5.55 (temporal wake), 12.73 (channel); Z = 0.02 (free) and 98 (channel). The free-flow values were set by matching
+  the DNS growth rates; the report says these "are not stringent tests". Its suppression rule (median shear) needs no
+  origin, width or elapsed time, and is the same for all three flows.
+- Jets use an elapsed-time rule with an adjustable coefficient and a (virtual) origin (Lignell et al. 2018; Klein et
+  al. 2019, read). Pipe and channel cap the eddy size at a calibrated fraction of the domain.
+- Untried, as far as found: one C, one Z and one origin-free suppression rule applied to a channel and two free flows
+  with spreading rates predicted, not fitted. The two JFM papers (1999, 2001) were not read.
+
+### Backlog I6: extra-strain sensitivity, a strain-to-vorticity factor on the eddy viscosity (2026-12-11) — [full report](prior_art_reports/extra_strain_sensitivity.md)
+
+- Bradshaw (1973, AGARDograph 169) could not be opened. "α of order 10" is confirmed only secondhand and for
+  curvature strains (Lucarelli et al. 2018, read; their own data give α of order 1). Values for lateral divergence
+  or streamwise strain, and whether one α serves all extra strains, are unverified. A value near 5 for a spreading
+  jet is therefore not a published constant.
+- Published jet corrections built on dU/dx use centreline quantities, not a local invariant (Launder et al.,
+  McGuirk & Rodi, Morse; through Pope 1978, read). Pope calls them "action at a distance".
+- Pope's vortex-stretching term (C_ε3 = 0.79, fitted) fixes the round jet and is identically zero in planar flows,
+  so it cannot move the wake against the plane jet; it is reported to worsen the radial jet (Rubel 1985, secondhand).
+- Rotation and curvature corrections (Spalart–Shur, SST-RC, Hellsten, Kato–Launder): no published spreading rates on
+  the canonical free shear flows were found.
+- Not found: a local strain/vorticity-ratio factor fitted with one function to the round jet, plane jet and wake
+  together (moderate confidence, searches only).
+

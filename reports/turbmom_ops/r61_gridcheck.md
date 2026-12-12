@@ -226,3 +226,5 @@ from `turbmom_unify_r61_scorecard.log`: 5/11.
     cycle at relax 0.2.
 - Papers used: Gupta et al. 2020 (arXiv:1905.00248) and Eriksson, Karlsson & Persson 1998 (ERCOFTAC case 055), both
   already in the register through `data/wall_jet_gupta2020` and `data/wall_jet_ercoftac`. No new papers.
+
+**Note, 2026-12-12.** The wall-jet conclusions in this file rest on marching steps whose inner iteration did not converge ([diagnosis](walljet_march_convergence.md)). They are withdrawn until a judged result re-establishes the wall-jet rows.

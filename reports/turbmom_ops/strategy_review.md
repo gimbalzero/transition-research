@@ -3,6 +3,33 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-12, about 00:50 UTC (third entry)
+
+1. **Movement.** None for a third review. The bar is 45.2% and held-out 1/8. The bar now carries a caveat: the
+   wall-jet rows are marked NOT CONVERGED ([walljet_march_convergence.md](walljet_march_convergence.md)), so one
+   passing free-shear row of the best rule is in doubt and the bar may go down when R105 is judged.
+2. **Negatives in a row.** Since the second review: five ideas tried and dropped by their own rules without reaching
+   the entry exam (I7 vorticity-gradient length, I11 shear-time gain, I8 one-dimensional turbulence on the published
+   record, I6 extra-strain factor, and the `stability` foundation after four sketches). Three class statements were
+   written and judged (D45, D46, D47); each holds only in a narrowed form and none has its second opinion yet.
+3. **Due for change.** `stability` and `nonlocal` are on the bench on their leads' recommendations. Only `wildcard`
+   is active (one judged attempt, D45). Three slots are open and no audition has survived to fill one.
+4. **The frame.** The instrument is weaker than the second review feared, and the evidence is now in hand, not
+   suspected. (a) A scored row of the best rule is the 40th iterate of an inner iteration that does not converge;
+   making it converge moves both wall-jet values across their band edges (diagnosis, not yet a result). (b) Five
+   committed logs differed on the CI machine; two were print formatting, one was an unconverged run the coordinator
+   should not have merged, and two are the wall jet. (c) The outer iteration of the step solver diverges on some
+   rounding paths at the settings two scripts use. (d) From the lines: a constant spreading rate of 0.100 sits in
+   three free-shear bands, so those rows test an idea weakly; and the wake against jet difference looks like a
+   flow-wide level of eddy viscosity, about a factor of two, not a local response (screen-grade). No one has shown
+   that the remaining scored rows are converged in the sense R105 applies to the wall jet.
+5. **Recommendation.** Treat the bar as provisional and audit the numerics behind every scored row before counting
+   any further audition: for each solver path on the scorecard, log the inner-iteration residuals at the scored
+   settings and state whether each row is a converged solution, as R105 does for the wall jet. Run it as one
+   claim-lane result after R105, with the plan judged first. This is a recommendation to re-check the benchmark's
+   numbers, not to change the goal or the direction of the lines. The owner is told, because no line has moved the
+   bar or the held-out score for three reviews and because this concerns the benchmark.
+
 ## 2026-12-11, about 20:50 UTC (second entry)
 
 1. **Movement.** None on the scoreboard: 45.2% and held-out 1/8, as at the first entry. Two reviews without movement

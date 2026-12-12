@@ -15,6 +15,11 @@ verification.md records PASS.
   Poiseuille on a sheared (parallelogram) periodic grid: order 2.00.
 - Cartesian identity with rans2d (periodic channel, Re_tau 550, SA, two grids): C_f agrees to 6.5e-8 / 7.6e-8 at
   iteration tolerance 1e-8 and to 3.7e-10 / 1.8e-9 at 1e-10, i.e. the two codes solve the same discrete equations.
+  These difference sizes depend on the rounding path (CI runner: 8.2e-11 / 2.9e-8 at 1e-8), so since 2026-12-11 the log
+  states them only as within fixed bounds (|C_f rel diff| < 1e-6, du < 1e-6, dnu~ < 1e-5, |v| < 1e-8). On some rounding
+  paths (numpy AVX-512 kernels disabled; 4 of 24 solves with the initial SA state perturbed by 1e-13) one of the two
+  codes misses its stop test on the 96-cell grid at SA cfl 1 with Anderson 8, and the log row then reads 'no' / 'NO'
+  (see the script's docstring).
 - NASA TMR hump, SA, TMR grids 205x55 and 409x109 vs CFL3D (817x217): separation x/c 0.6624 / 0.6615 (CFL3D
   0.6609: +0.24% / +0.09%), reattachment 1.2732 / 1.2680 (CFL3D 1.2667: +0.51% / +0.10%); grid change -0.14% /
   -0.41%. PASS on the task's 2% standard. C_f and C_p along the wall follow CFL3D (table below); one stated gap: the
@@ -128,7 +133,7 @@ MMD_ATA 0.41 s, cell-interleaved (u, v, p) COLAMD 0.35 s, MMD_AT_PLUS_A 158 s (2
 | Case | Status | What is missing |
 |---|---|---|
 | Periodic hill, Re_h 10595 | runs: set-up in validation/turbmom_rans2d_curv_hill_common.py (ERCOFTAC polynomial contour, algebraic grid bent to the wall normal near the floor, body force rescaled by U_b^-2 between warm-started solves). SA: x_sep/h 0.236 / 0.222, x_reat/h 7.731 / 7.757 (96x64 / 192x128); reattachment converged (+0.34%), separation not (-5.7%: it needs a finer streamwise grid at the crest, e.g. 384x128, about 4 s per iteration). U_b ends at 0.99995 on the fine grid (the force loop's last check precedes the final tight solve) | No solver-vs-solver reference is committed (TMR has none for this case); a published SA result on a stated grid would give the code check that the hump has. The ERCOFTAC/Breuer grids are not committed (the algebraic grid here is our own). The reference DNS/LES values (x_reat/H 4.51-4.69) are measured targets for a closure, not code checks: SA is expected to miss them. |
-| NACA 4412 near maximum lift (TMR) | not started | C-grid topology: a branch cut (wake line) where the block meets itself with reversed index, which the ghost-ring map can express as a new "cut" boundary kind (ghost = mirror-indexed interior cell, like periodicity); far-field boundary (freestream velocity with a point-vortex correction, or a large domain with Dirichlet inflow / pressure outflow); lift and drag integration (pressure plus shear around the surface, both available per face). Cost: TMR's NACA 4412 grids are 449x129 and finer, about 1.5-3 s per outer iteration at 409x109-like sizes with the present direct LU; an iterative coupled solver (AMG/Schur-complement preconditioned GMRES) is needed for the finest levels. |
+| NACA 4412 near maximum lift (TMR) | capability in progress, NOT finished (see the section "C-grid airfoil (NACA 4412)" below) | C-grid, wake cut, far field, TMR grid reader, forces and x_sep are in; SA runs on 113x33 only; 225x65 diverges at the trailing edge; 449x129 not attempted; no two-grid agreement yet |
 | Circular cylinder (Re_D 3900) | not started | O-grid (periodic in the angular index: supported) with far field; the mean wake comes from vortex shedding, so a steady RANS solve is a different quantity: needs time accuracy (dual time stepping on top of the present pseudo-time iteration: add a physical d/dt term and iterate each step to convergence). Out of scope here. |
 | Speed | partial | `lu_reuse` (frozen LU + GMRES) gives 1.5x. The direct LU dominates: 0.4 s (205x55) and about 3 s (409x109) per factorisation on one core; 817x217 (176k cells) would need about 20-30 s per factorisation and is out of reach for routine verification. Next step: a block preconditioner (SIMPLE-type Schur complement with algebraic multigrid on the pressure block) or a Newton-Krylov solve including SA. |
 | Project closures | not started | Algebraic nu_t rules (closures.py, sigma.py) plug into `nut()` with `wall_dist` and `grads`; transported closures (klwidth.py) into `step()` with `scalar_step`, as for rans2d. Rules that need wall-normal lines can use the grid's j-lines on these body-fitted grids (j = 0 is the wall). |
@@ -158,3 +163,88 @@ MMD_ATA 0.41 s, cell-interleaved (u, v, p) COLAMD 0.35 s, MMD_AT_PLUS_A 158 s (2
 | Periodic hill geometry and definition | ERCOFTAC knowledge base wiki, UFR 3-30 "Test Case" page (polynomial contour, Re definition), read 2026-12-11; Mellen, Fröhlich & Rodi (2000) and Almeida et al. (1993) as cited there | none (website) | https://kbwiki.ercoftac.org/w/index.php?title=UFR_3-30_Test_Case |
 | Periodic hill resolved-simulation values (orientation only) | Breuer, Peller, Rapp & Manhart, Comput. Fluids 38(2), 433-457, 2009; Krank, Kronbichler & Wall DNS (data/periodic_hill_breuer2009) | see data/periodic_hill_breuer2009 | arXiv:1705.08813 |
 
+## C-grid airfoil (NACA 4412, TMR 2DN44): capability in progress, NOT finished (2026-12-11)
+
+Branch `research/turbmom-infra-curv-cgrid`. No project law was run. The single-level result below is NOT
+grid-converged and NOT a verification.
+
+### What is in (all behind options; defaults unchanged, tests/test_rans2d_curv.py passes unchanged)
+
+| Piece | Where | Option |
+|---|---|---|
+| Wake cut (one-to-one, reversed i on side S: face k = face nx-1-k) | rans2d_curv: ghost centre = partner centre, ghost value = partner value (uvp and scalar maps), far-upwind index across the cut for the convection stencil, Rhie-Chow on cut faces, the two copies of a cut face share one face gradient (exactly conservative) | `CSide` kind `CUT` on side S |
+| Per-face outflow pressure; boundary values changed after construction; hook per outer iteration | rans2d_curv | `CSide.pout`, `Solver.set_boundary_values`, `bc_hook` |
+| Far field: inflow faces fixed velocity, outflow faces fixed static pressure (classified once by U_inf . n); optional point vortex at the quarter chord with Gamma = C_L/2 following the lift (relaxed 0.2) and Bernoulli outflow pressure | rans2d_airfoil.FarField | `vortex=True/False` |
+| C-grid split, airfoil set-up, C_p, C_f (signed LE to TE), C_L, C_D (pressure, viscous), x_sep | rans2d_airfoil.cgrid_split, Airfoil | - |
+| TMR grids | data/tmr_naca4412 (449x129 committed; 225x65, 113x33 are every 2nd / 4th point, checked); read with the existing `read_plot3d_2d` | - |
+| Implicit corrections (same discrete equations, only the iteration changes): Rhie-Chow gradient term; face pressure and face velocity skew corrections; non-orthogonal diffusion and the nu_t transpose stress (momentum and scalars) | rans2d_curv.assemble, scalar_step | `rc_implicit`, `implicit_skew` |
+| kappa-scheme convection (unlimited; kappa = 1/3 as CFL3D on this case), as deferred correction or in the matrix | rans2d_curv | `dc_kappa`, `dc_implicit` |
+| Wall / inflow ghost pressure by linear extrapolation along the grid line (fixed ghost-map row, no lagged gradient) | rans2d_curv._pline | `p_extrap="line"` |
+| GMRES on the full matrix preconditioned by the LU of the compact matrix (inexact); per-cell pseudo-time CFL array; faces without deferred correction | rans2d_curv | `prec_compact`, `cfl` array, `dc_off` (experimental; not used by the committed script) |
+
+Tests (tests/test_rans2d_curv_cgrid.py, 4 tests, 9 s): every implicit option reproduces the lagged default's
+solution on the distorted-grid Kovasznay problem to 1e-12 and the implicit kappa scheme equals the deferred one;
+cut detection on the TMR grid, closed airfoil surface, opposite fluxes on the two copies of each cut face;
+free-stream preservation on the 113x33 C-grid across the cut with the far field and all options on (to 1e-8 from
+a perturbed start); point-vortex velocity.
+
+### Instabilities found (why the implicit options exist)
+
+On the TMR C-grid the lagged terms that converge on the hump and hill grids make plain Picard diverge:
+1. Rhie-Chow gradient term (lagged cell gradient): blow-up near the leading edge in the start-up at Re 1.5e6
+   (laminar at Re 1e3 converges). Implicit: cured.
+2. Deferred correction across j-faces in the far wake (x > 5 c), where the free stream crosses cells of aspect
+   ratio up to 3000 at 14 deg: divergence for van Leer and for unlimited kappa = 1/3, at any pseudo-time CFL >= 2.
+   Implicit kappa scheme: cured. (On a separate block with the same far-wake geometry but no cut, the lagged
+   pressure skew correction alone also diverges; the issue is the skewed, stretched cells, not the cut.)
+3. Trailing edge: the lagged non-orthogonal diffusion with the large wall-normal gradients on the skewed last
+   cells of the upper surface (vertex dual cells there are thin slivers) gives velocity changes of order 1-50 per
+   iteration at the TE cells. Implicit: cured on 113x33.
+4. With the corrections in the matrix but only a compact-stencil preconditioner (inexact GMRES), the far field
+   below the cut oscillates; with the LU of the full matrix (reused 20 iterations) the 113x33 solve converges
+   (without vortex to dvel 2e-5 in 200 phase-2 iterations; with the vortex feedback the change stalls at about 1e-2
+   while C_L, C_D and x_sep are steady to 1e-4 over the last 100 iterations).
+5. Still open: on 225x65 the first-order phase diverges at the trailing edge (last upper-surface cell, i = 175)
+   after about 110 iterations, with the SA change at 1.0; starting second order directly (CFL ramp to 50) or with
+   CFL 10 also ends in a singular factor. The SA scalar's non-orthogonal diffusion was made implicit afterwards
+   (the 225x65 rerun after that change diverged the same way). Cause not identified.
+
+Cost: the full-stencil matrix has about 3x the nonzeros of the compact one; SuperLU on it takes 0.8 s (113x33),
+7.8 s (225x65, 36M nonzeros in the factors) and 54 s (449x129, 208M, about 2.5 GB). A geometric nested-dissection
+ordering with SuperLU's own ordering off was far slower (stopped after 12 min on 225x65) and was removed. Note: the
+Krylov path here is rans2d_curv's own (SuperLU + scipy GMRES); it does not use rans2d_fast.
+
+### Single-level capability run (113x33, NOT grid-converged, NOT a verification)
+
+`tools/unfinished/rans2d_curv_naca4412_unfinished.py` (no committed log since 2026-12-12: the run stops at its iteration cap unconverged, final velocity change about 1e-2, and its forces differ between machines by 1-2% in C_L and 4% in C_D; the numbers below are from one machine and are not a result) (about 6 min): SA-noft2, first-order phase 150 iterations, second order 500.
+
+| Quantity | 113x33, vortex far field | 113x33, no vortex | CFL3D 897x257 | Status |
+|---|---|---|---|---|
+| C_L | 1.4582 | 1.4565 | 1.7210 (FUN3D 1.7170) | one grid only; -15%, not grid-converged |
+| C_D | 0.02770 | 0.02924 | 0.02861 | one grid only |
+| C_Dp / C_Dv | 0.01376 / 0.01394 | 0.01528 / 0.01396 | 0.02156 / 0.00704 | C_Dv twice the reference: suspect (below) |
+| x_sep/c | 0.5653 | 0.5665 | 0.7892 | one grid only; far upstream of the reference |
+
+Far-field sensitivity on 113x33 (no vortex vs vortex): C_L -0.11%, x_sep +0.21%, C_D +5.5%.
+Suspect, not explained: upstream of x/c = 0.5 the upper-surface C_f is 2.5-3 times CFL3D's (0.033 vs 0.011 at
+x/c = 0.1) and C_Dv is twice CFL3D's; C_p on the upper surface is 0.3 less negative than CFL3D's. The 113x33 grid
+has 65 points on the airfoil and a first cell at y = 3.3e-5 (y+ of order 5 under the suction peak), so a large grid
+error is expected, but a factor 3 in C_f should be checked on 225x65 (or on the flat plate with a comparably coarse
+wall spacing) before any number from this capability is used.
+
+### What remains (to be reassigned)
+
+1. Make 225x65 converge (open item 5 above): find what diverges at the trailing edge in phase 1 (candidates: the
+   SA source / wall distance at the sharp TE cells, the cut-wall corner ghosts, the first-order start itself).
+2. Run 225x65 and 449x129 and check the 2% agreement for C_L, C_D, x_sep/c, C_p and C_f stations; compare with the
+   TMR CFL3D/FUN3D numbers (897x257). 449x129 with the full-matrix LU costs about 54 s per factorisation and about
+   2.5 GB: a cheaper preconditioner (or fewer refactorisations) is needed to keep a replay under about 60 min.
+3. Check the C_f level (factor 3 on 113x33, above).
+4. The measured target is recorded (data/naca4412_coles_wadcock1979/README.md, section "Spread of the x_sep/c
+   target": band 0.77-0.88, measurement 0.80-0.85, tunnel / incidence about +-0.03 c kept separate).
+
+Sources (open URLs): TMR 2DN44 pages https://tmbwg.github.io/turbmodels/naca4412sep_val.html and
+naca4412sep_val_sa.html, grids https://www.nasa.gov/wp-content/uploads/2026/02/naca4412sep-grids.zip; Wadcock
+NASA CR-152263 https://ntrs.nasa.gov/api/citations/19790012839/downloads/19790012839.pdf; Wadcock NASA CR-177450
+https://ntrs.nasa.gov/api/citations/19880003089/downloads/19880003089.pdf; Jespersen, Pulliam & Childs NAS-2016-01
+(named, not read) https://tmbwg.github.io/turbmodels/Papers/NAS_Technical_Report_NAS-2016-01.pdf.

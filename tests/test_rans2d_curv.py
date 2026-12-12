@@ -75,6 +75,23 @@ def test_channel_matches_rans2d():
     assert np.abs(ub - ua).max() / ua.max() < 1e-6
 
 
+def test_komega_channel_matches_rans2d():
+    """Same periodic channel (Re_tau 550, k-omega 2006) in rans2d and rans2d_curv: identical to the iteration
+    tolerance (port of KOmega2006, validation/turbmom_rans2d_curv_komega_channel.py)."""
+    nx, ny, re = 4, 96, 550.0
+    yf = R.two_sided(-1, 1, ny, 0.5 / re)
+    xf = np.linspace(0, 0.4, nx + 1)
+    a = R.Solver(xf, yf, nu=1 / re, S=R.Side.uniform(nx, R.WALL), N=R.Side.uniform(nx, R.WALL), periodic_x=True,
+                 fx=1.0, closure=R.KOmega2006(cfl=1.0))
+    a.solve(iters=4000, tol=1e-9, anderson=8)
+    X, Y = C.cartesian_vertices(xf, yf)
+    b = C.Solver(X, Y, nu=1 / re, S=C.CSide.uniform(nx, C.WALL), N=C.CSide.uniform(nx, C.WALL), periodic_x=True,
+                 fx=1.0, closure=C.KOmega2006(cfl=1.0))
+    b.solve(iters=4000, tol=1e-9, anderson=8)
+    ua, ub = a.cell_u()[1], b.u.reshape(nx, ny)[1]
+    assert np.abs(ub - ua).max() / ua.max() < 1e-6
+
+
 def test_curved_channel_inlet_outlet_mass_and_symmetry():
     """Laminar flow through a channel with a bump on the lower wall and a slip upper wall: the converged face
     fluxes conserve mass to round-off and the slip wall carries no normal flux."""

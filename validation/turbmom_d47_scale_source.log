@@ -1,0 +1,31 @@
+D47 check script (scale source), revision 3
+L1 dimension matrix (L,T) x (tau, q, S): [[2, 1, 0], [-2, -1, -1]]
+   null space (exponents of dimensionless groups): [[-1/2, 1, 0]]
+   S exponent in every group: [0] -> S appears in no dimensionless group
+   with nu (tau, q, S, nu): [[-1/2, 1, 0, 0], [-1, 0, 1, 1]] -> S enters only together with nu
+L2 momentum with the general nu_t: q**2*m(q/u_tau) - u_tau**2  (S cancels: fixes q/u_tau only)
+   energy equation at constant q: q**2*(-g(q/u_tau) + m(q/u_tau))*S(y)  = S(y) * [q^2 m - q^2 g]: zero for every S(y) once m(Pi) = g(Pi)
+   momentum fixes Pi* = q/u_tau by Pi*^2 m(Pi*) = 1 (unique if Pi^2 m(Pi) is monotone, so q is constant and the
+   diffusion term vanishes); energy then needs m(Pi*) = g(Pi*), a condition on the closure, not on S. Either it
+   fails (no constant-stress equilibrium at all) or it holds (S(y) entirely free). Neither fixes kappa.
+L3 log layer S = u_tau/(kappa y) for any kappa: momentum q**2*m(q/u_tau) - u_tau**2 (same as before: no kappa)
+V  nu_t = (q^2/S) G^p, G = nu S/q^2: momentum gives q^2 = [(S*nu)**(p/(p - 1))/u_tau**(2/(p - 1))]
+   with S = u_tau/(kappa y): q^2 depends on y (and on nu) for p != 0: the intensity drifts across the log layer,
+   the physical cost of this escape. The energy step of the judge's construction is not re-checked here.
+F1 first integral check d(w^2/2)/dS - 2S(1-S)^2 (must be 0): 0
+   C = 0 branch as S -> 0: |S'|/S^2 = |w|/(S(1-S)) -> sqrt(2) = kappa (log layer, kappa = sqrt 2)
+   numerical, C = 0e+00, rtol 1e-12: kappa_eff at integration distance 1e2, 1e3, 1e4 from S = 0.05: 1.4172 1.4145 1.4142
+   numerical, C = 0e+00, rtol 1e-10: kappa_eff at integration distance 1e2, 1e3, 1e4 from S = 0.05: 1.4172 1.4145 1.4142
+   numerical, C = 1e-08, rtol 1e-12: kappa_eff at integration distance 1e2, 1e3, 1e4 from S = 0.05: 1.4174 1.4291 3.0863
+   numerical, C = 1e-08, rtol 1e-10: kappa_eff at integration distance 1e2, 1e3, 1e4 from S = 0.05: 1.4174 1.4291 3.0863
+   C = 0 is a separatrix: any C != 0 leaves the log layer (C > 0: S decays exponentially; C < 0: turning point).
+   So with the molecular stress kept, kappa is selected (sqrt 2 here) if a log layer exists, and its existence
+   depends on the solution from the wall landing on C = 0.
+F1-wall: S = 1 at the wall (q = 0); w^2(S=1) = 1/3 + 2C; zero-flux wall (w = 0) -> C = -1/6
+   f'(S) = 4*S*(S - 1)**2 >= 0, so f(S) - 1/3 < 0 for S < 1: only S = 1 (laminar) solves it
+   on C = 0 the wall flux is |w| = sqrt(3)/3 (non-zero): this example gives no log layer from a zero-flux wall
+L4 Rhines-type length in a log layer: L = sqrt(kappa)*sqrt(q)*y/(sqrt(c)*sqrt(u_tau)) ; momentum then fixes kappa = [C**2*q**3/(c*u_tau**3)]
+   (for a given q: the energy equation of such a rule is not checked here)
+   at an inflection point U'' = 0, L -> infinity (mixing-layer centre, jet and wake inflections): the source is
+   tied to the curvature of the mean profile, which is a property of the log shape in a wall layer and of the
+   profile shape (not the eddies) in free shear.

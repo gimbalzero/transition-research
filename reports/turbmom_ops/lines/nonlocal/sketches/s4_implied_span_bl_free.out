@@ -1,0 +1,8 @@
+c = kappa^2; stress-carrying part (tau > 0.3 peak)
+channel 2000       s/d_omega 0.214-7.429 (max/min 34.66) | s/d_zero 0.754-1.245 (max/min 1.65) | s/l_vK 0.574-0.913 (max/min 1.59)
+BL bl1270          s/d_omega 0.187-2.605 (max/min 13.94) | s/d_zero 0.386-0.971 (max/min 2.52) | s/l_vK 0.247-1.071 (max/min 4.33)
+BL bl493           s/d_omega 0.249-1.456 (max/min 5.85) | s/d_zero 0.394-0.940 (max/min 2.39) | s/l_vK 0.297-1.218 (max/min 4.10)
+plane jet          s/d_omega 0.524-0.835 (max/min 1.59) | s/d_zero 0.488-8.505 (max/min 17.42) | s/l_vK 0.128-8.283 (max/min 64.51)
+round jet          s/d_omega 0.452-0.795 (max/min 1.76) | s/d_zero 0.412-8.612 (max/min 20.92) | s/l_vK 0.028-8.413 (max/min 297.38)
+plane wake         s/d_omega 0.790-1.039 (max/min 1.32) | s/d_zero 0.767-9.231 (max/min 12.04) | s/l_vK 0.107-8.914 (max/min 83.24)
+mixing layer       s/d_omega 0.397-0.598 (max/min 1.51) | s/d_zero 0.000-0.000 (max/min 1.51) | s/l_vK 0.002-2.326 (max/min 932.40)

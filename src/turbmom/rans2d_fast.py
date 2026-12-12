@@ -26,6 +26,14 @@ What it does (per linear system kind: the coupled flow system and each scalar ma
 
 The converged state agrees with the default path to the outer tolerance (checked in
 validation/turbmom_rans2d_fast.py), not bit-for-bit.
+
+Robustness. The outer iteration (SA with Anderson acceleration at a large momentum CFL) is not unconditionally
+stable: on some rounding paths the explicit cb2 |grad nu~|^2 source of the SA step grows without bound and the
+state diverges, on either linear-solver path (reports/turbmom_ops/rans2d.md). install() therefore also switches on
+the divergence guard of rans2d.Solver.solve (reset to the best iterate, Anderson history cleared, error after
+repeated resets). A linear system with non-finite entries raises FloatingPointError (the guard's signal) instead
+of SuperLU's misleading "exactly singular"; a finite matrix that the nested-dissection LU cannot pivot is solved
+with the default path's direct solver.
 """
 import time
 
@@ -132,23 +140,42 @@ class LaggedLU:
         self.eta, self.kmax, self.maxiter, self.restart, self.pivot = eta, kmax, maxiter, restart, pivot
         self.lu = None
         self.refactor = True
-        self.stats = dict(calls=0, factors=0, gmres_its=0, fallbacks=0, t_factor=0.0, t_gmres=0.0)
+        self.stats = dict(calls=0, factors=0, gmres_its=0, fallbacks=0, direct=0, t_factor=0.0, t_gmres=0.0)
 
     def _factor(self, Ap):
+        """Nested-dissection LU of the permuted matrix. Returns False (factors dropped) when SuperLU finds no
+        pivot under the natural ordering and the small pivot threshold; the caller then solves directly."""
         t = time.time()
-        self.lu = spla.splu(Ap, permc_spec="NATURAL", diag_pivot_thresh=self.pivot)
+        try:
+            self.lu = spla.splu(Ap, permc_spec="NATURAL", diag_pivot_thresh=self.pivot)
+        except RuntimeError:                  # "Factor is exactly singular" under this ordering
+            self.lu, self.refactor = None, True
+            return False
+        finally:
+            self.stats["t_factor"] += time.time() - t
         self.stats["factors"] += 1
-        self.stats["t_factor"] += time.time() - t
         self.refactor = False
+        return True
+
+    def _direct(self, A, b):
+        """The default path's solve (SuperLU with COLAMD ordering and partial pivoting) of the current system."""
+        self.stats["direct"] += 1
+        return spla.spsolve(sp.csc_matrix(A), b)
 
     def __call__(self, A, b, x0):
         p = self.perm
         st = self.stats
         st["calls"] += 1
-        Ap = sp.csc_matrix(A)[p][:, p].tocsc()
+        A = sp.csc_matrix(A)
+        if not (np.all(np.isfinite(A.data)) and np.all(np.isfinite(b))):
+            # a non-finite system has no meaningful solution (SuperLU reports it as exactly singular): the outer
+            # iteration has diverged; say so (rans2d.Solver.solve(guard=...) catches this and resets)
+            raise FloatingPointError(f"rans2d_fast: non-finite linear system ({A.shape[0]} unknowns)")
+        Ap = A[p][:, p].tocsc()
         bp = b[p]
         if self.refactor or self.lu is None or self.eta <= 0:
-            self._factor(Ap)
+            if not self._factor(Ap):
+                return self._direct(A, b)
             if self.eta <= 0:                 # exact mode: fresh factors and a direct solve every call
                 y = self.lu.solve(bp)
                 x = np.empty_like(y)
@@ -166,7 +193,8 @@ class LaggedLU:
         if not ok or not np.all(np.isfinite(y)):
             # stale factors: refactorise on the current matrix and solve directly
             st["fallbacks"] += 1
-            self._factor(Ap)
+            if not self._factor(Ap):
+                return self._direct(A, b)
             y = self.lu.solve(bp)
         elif nit > self.kmax:
             self.refactor = True
@@ -200,7 +228,11 @@ class FastLinear:
         return {("flow" if k == "flow" else "scalar"): v.stats for k, v in self.solvers.items()}
 
 
-def install(solver, **kw):
-    """Attach the fast linear solver to a rans2d.Solver (sets solver.linsolve) and return the hook object."""
+def install(solver, guard=True, **kw):
+    """Attach the fast linear solver to a rans2d.Solver (sets solver.linsolve) and return the hook object.
+    guard: also switch on the divergence guard of rans2d.Solver.solve (True: its default settings, a dict: those
+    settings, False: leave solver.guard as it is). The guard never changes a run in which it does not fire."""
     solver.linsolve = FastLinear(solver, **kw)
+    if guard is not False and solver.guard is None:
+        solver.guard = {} if guard is True else dict(guard)
     return solver.linsolve

@@ -139,7 +139,7 @@ C2. Flat-plate pre-check (TMR SA flat plate, 137x97 grid, committed set-up of tu
 ==============================================================================================================
 PART B. Stress-sign regions and ownership candidates on the committed SA step field (ledger #41-#43)
 
-B0. TMR level 4: 106x56 cells, 442 iterations, final residuals 9.7e-09, 6.8e-09; floor C_f sign changes x/H = 0.794, 6.304; x_r/H = 6.304
+B0. TMR level 4: 106x56 cells, iters 442, final dvel 9.7e-09, dturb 6.8e-09; floor C_f sign changes x/H = 0.794, 6.304; x_r/H = 6.304
 B1. Frame: cells in the box -3.0 < x/H < 15.0 where sign(S_xy) != sign(S_sn): 65/3568 = 0.0182; weighted by |nu_t S_xy|: 0.0100
     zeros (y/H) of S_xy | S_sn | u at stations (bubble: the extra S_sn zeros sit where the flow turns vertical, theta near 90 deg, cos 2theta < 0)
     x/H  1.0: 0.080, 3.020           | 0.084, 0.439, 0.662, 3.018         | 0.547
@@ -232,7 +232,7 @@ B5. [4, ssn] lip fan (x > 0, y > 1, within 0.5 H of the lip, 30 cells): owner sh
     x/H  6.75 (y/H 0.05,0.2,0.5,0.8,1.2,2.0 -> owner initial): P1:d,d,d,d,d,d  N8c:d,d,d,d,d,d  N8f:d,d,d,d,d,d  N8n:d,d,d,d,d,d  N8p:d,d,d,d,d,d  Ct:d,d,d,d,d,d  Cw:d,d,d,d,d,d
     A4 points on the SA sign field (owner): (6.5,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (7,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (10,0.15): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (6.5,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn; (8,0.3): P1=dn,N8c=dn,N8f=dn,N8n=dn,N8p=dn,Ct=dn,Cw=dn
 
-B0. TMR level 3: 212x112 cells, 1199 iterations, final residuals 9.3e-09, 8.8e-09; floor C_f sign changes x/H = 0.875, 6.193; x_r/H = 6.193
+B0. TMR level 3: 212x112 cells, iters 1199, final dvel 9.3e-09, dturb 8.8e-09; floor C_f sign changes x/H = 0.875, 6.193; x_r/H = 6.193
 B1. Frame: cells in the box -3.0 < x/H < 15.0 where sign(S_xy) != sign(S_sn): 263/14448 = 0.0182; weighted by |nu_t S_xy|: 0.0101
     zeros (y/H) of S_xy | S_sn | u at stations (bubble: the extra S_sn zeros sit where the flow turns vertical, theta near 90 deg, cos 2theta < 0)
     x/H  1.0: 0.057, 2.734           | 0.059, 0.456, 0.626, 2.733         | 0.539
