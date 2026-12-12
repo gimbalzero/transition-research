@@ -125,7 +125,13 @@ def part4():
         print(f"   Re_tau {re_}, N {N}")
         print("      T+        beta h   y_c/h   y_c+    w/y_c  lz/y_c  T/t_s   l_m/w   l_m/lz")
         rows = []
+        last = -1.0
         for T, b, G, yc, wd in out:
+            # keep the first horizon that reaches each new height: past it the optimum stalls at one y_c
+            # while its wavelength keeps growing (the global long-time optimum), which is not a map to height
+            if yc <= last:
+                continue
+            last = yc
             lz = 2 * np.pi / b
             lm = float(lmsp(yc))
             ts = re_ / float(Usp(yc, 1))
@@ -136,23 +142,26 @@ def part4():
         core = (R[:, 0] >= 0.35) & (R[:, 0] <= 0.55)
         wide = (R[:, 1] >= 30) & (R[:, 0] <= 0.55)
         s = dict(log_lw=R[logw, 5].mean() if logw.any() else np.nan, core_lw=R[core, 5].mean() if core.any() else np.nan,
+                 log_wy=R[logw, 2].mean() if logw.any() else np.nan, core_wy=R[core, 2].mean() if core.any() else np.nan,
                  lz_min=R[wide, 3].min(), lz_max=R[wide, 3].max(), ycmax=R[:, 0].max(),
                  ts_min=R[logw, 4].min() if logw.any() else np.nan, ts_max=R[logw, 4].max() if logw.any() else np.nan)
         summary[(re_, N)] = s
         print(f"      summary: max y_c/h {s['ycmax']:.3f}; lambda_z/y_c over y+ >= 30, y/h <= 0.55: "
               f"{s['lz_min']:.2f}-{s['lz_max']:.2f}; mean l_m/w log (y+ >= 60, y/h <= 0.15) {s['log_lw']:.3f}, "
-              f"core (y/h 0.35-0.55) {s['core_lw']:.3f}; T/t_s in log window {s['ts_min']:.1f}-{s['ts_max']:.1f}")
+              f"core (y/h 0.35-0.55) {s['core_lw']:.3f}; mean w/y_c log {s['log_wy']:.2f}, core {s['core_wy']:.2f}; "
+              f"T/t_s in log window {s['ts_min']:.1f}-{s['ts_max']:.1f}")
     for re_, (n1, n2) in ((550, (120, 160)), (2000, (200, 260))):
         a, b = summary[(re_, n1)], summary[(re_, n2)]
         print(f"   resolution change Re_tau {re_} (N {n1} -> {n2}): core l_m/w {a['core_lw']:.3f} -> {b['core_lw']:.3f}; "
               f"log l_m/w {a['log_lw']:.3f} -> {b['log_lw']:.3f}")
-    s = summary[(2000, 260)]
-    print(f"   statement check (Re_tau 2000, N 260): log/core ratio of l_m/w = {s['log_lw']/s['core_lw']:.3f} "
-          f"(> 1 means the operator's size grows faster than the mixing length toward the centre: no outer cap)")
+    for key in ((2000, 200), (2000, 260)):
+        s = summary[key]
+        print(f"   statement check (Re_tau {key[0]}, N {key[1]}): log/core ratio of l_m/w = {s['log_lw']/s['core_lw']:.3f} "
+              f"(> 1: the operator's size grows faster than the mixing length toward the centre, i.e. no outer cap)")
 
 
 if __name__ == "__main__":
-    print("D49 check script (operators of the mean flow), draft 1")
+    print("D49 check script (operators of the mean flow), draft 2")
     part1()
     part2()
     part3()
