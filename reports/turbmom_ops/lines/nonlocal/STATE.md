@@ -873,3 +873,15 @@ failed route closed.
 - **Kill:** −u′v′/v′² differing by more than 20% between the separated layers and the mixing layer. In that case
   the excess is in the stress-strain structure, not in v′², and the pressure route is not the first lever.
 - **Risk:** the measured v′² of the mixing layer is digitised by eye (±0.0007), and fact 24's density rule applies.
+
+**Novelty check on the −u′v′/v′² diagnostic: N2** (`prior_art_reports/nonlocal_uv_over_v2.md` on main). Design changes
+accepted before any declaration:
+1. −u′v′/v′² is about 0.66-0.69 in the plane mixing layer and about 0.68 in the boundary layer (Eisfeld 2021 tables),
+   so "unchanged within 20%" alone says little. The diagnostic reports −u′v′/v′², R_uv = −u′v′/(u′v′)_rms and −u′v′/k.
+   The freeze states in advance which pattern would mean what.
+2. The production of −u′v′ in 2-D is u′² ∂V/∂x + v′² ∂U/∂y. The first term is included, not bounded away (facts 31-32
+   and 39: thin-layer forms fail in and near these bubbles).
+3. A v′² excess does not by itself point at pressure-strain. Published rivals: curvature (Castro & Bradshaw 1976),
+   re-entrainment at the low-speed edge (Castro & Haque 1987), and low-frequency motion. The freeze must name what
+   separates them, or say that the diagnostic cannot.
+Holding for the 20:44 UTC review.
