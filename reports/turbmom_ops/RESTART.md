@@ -678,3 +678,13 @@ Since the last note:
 Next: R106 replay, judge AUDIT and merge, then the judged rescoring.
 
 **Status note, 2026-12-12 12:45 UTC (heartbeat, sixth strategy review written).** The bar is at 45.2% and held-out at 1/8; CI is green. R106's results are on its branch at eaa2b6d. Its would-be bar (reported, not applied) lowers Result 61 from 45% to 27%, mainly through a node test on the 25 APG cells. A judge AUDIT is running, and the coordinator is replaying the R106 logs at eaa2b6d (task output in the scratchpad). Nothing changes on the bar until the judged rescoring.
+
+**Status note, 2026-12-12 14:45 UTC (heartbeat, status only).**
+- The bar is at 45.2% and held-out at 1/8; CI is green at a10a218.
+- **Phase-correlation import (owner-authorised).** The separate workstream's phase work is merged (200a03b). Both judge AUDITs ruled UPHELD WITH LIMITS. It is not a rule and nothing is scored. It adds a section to requirements.md, "Exact input-sufficiency facts".
+  - The cubic sign result holds for equal triad amplitudes only.
+  - The freeze order cannot be verified after the squash.
+  - None of it bears on stationary flows driven by geometry, fluid properties and a mean drive.
+  - The 1.75× β difference between Moser's forced and unforced temporal wakes is recorded as a data fact for wake rules.
+- **R106.** Text fixes are pushed (7cf7086). The child's and the coordinator's replays are still running. Merge after both, then a judged rescoring with one convention.
+- **Next.** The seventh strategy review is at about 16:45.
