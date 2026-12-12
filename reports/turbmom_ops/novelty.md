@@ -37,6 +37,7 @@ Rules enforced by this tool:
 |---|---|---|---|---|---|---|---|---|---|---|
 | D45 | derivation | Class bound on the wake/plane-jet spreading ratio over all local eddy-viscosity and mixing-length shape laws | before | **N2** known parts, new combination or domain | medium | stored (0) | Pope 2000 ch. 5 uniform eddy-viscosity jet and wake solutions (via Stern lecture notes); Schlichting 1942 lectures NACA TM-1218 (different mixing-length constants for wake and jet boundary) | a bound over the whole local class not found; only individual members are published | [report](prior_art_reports/wildcard_wake_jet_bound.md) |  |
 | D48 | derivation | Round jet spreads faster than plane jet for every closure local in f and f-prime (class statement) | before | **N2** known parts, new combination or domain | medium | stored (1) | Pope 1978 AIAA J. 16 (round-jet/plane-jet anomaly in mean-flow and Reynolds-stress closures); Launder et al. 1973 (smaller mixing-length constant for axisymmetric flows) | a proof that the ordering holds for the whole position-free local class not found | [report](prior_art_reports/round_plane_class_statement.md) |  |
+| F27-lmL | observation | Mixing length follows the dissipation length k^1.5/eps with one constant in attached and separated layers (refuted by its frozen test, fact 28) | before | **N2** known parts, new combination or domain | medium | shallow (1) | Rodi 1972 / Launder et al. 1973 C_mu = 0.09 g(P/eps); Bradshaw, Ferriss and Atwell 1967 dissipation length; textbook l_m = C_mu^0.75 k^1.5/eps in equilibrium | one constant claimed out of equilibrium and in separation, implying C_mu rising with Sk/eps; nearest work not excluded | [report](prior_art_reports/dissipation_length_relation_F27.md) |  |
 | I10 | idea | Reynolds stress as the forced linear response of the mean flow, solved self-consistently | before | **N2** known parts, new combination or domain | medium | stored (0) | Hwang and Eckhardt 2020 JFM 894 A23 minimal quasi-linear approximation (mean prescribed); Zare, Jovanovic and Georgiou 2017 JFM 812 | forward fixed point with forcing fixed by an energy constraint, one forcing law across flows, and free-shear use not found | [report](prior_art_reports/forced_linear_response_I10.md) |  |
 | I11 | idea | Short-horizon rapid-distortion gain to predict free-shear spreading rates and their ratios | before | **N2** known parts, new combination or domain | medium | stored (1) | Shih et al. 1994 NASA TM-106721, realizable k-epsilon (C_mu falls with Sk/eps, one constant set, round/plane fixed, no wake) | a fixed-horizon RDT or optimal gain predicting plane/round and wake/jet ratios together not found | [report](prior_art_reports/sheartime_rapid_distortion.md) |  |
 | I13 | idea | Energy-limited parcel excursion length, the span over which U changes by c times sqrt(k) | before | **N2** known parts, new combination or domain | medium | stored (0) | Bougeault and Lacarrere 1989 and Rodier et al. 2017 Front. Earth Sci. 5:65 (atmospheric parcel length with shear brake) | applied to engineering wall, separated and free shear flows with no wall distance; not found | [report](prior_art_reports/parcel_excursion_length_I13.md) |  |
@@ -61,13 +62,13 @@ Rules enforced by this tool:
 | wildcard-stress-curvature | idea | Stress-curvature source in the omega equation, vanishing in parallel wall flows | before | **N1** published in another form | medium | stored (0) | Rotta 1968 kL equation third-derivative term (natural length proportional to sqrt of U-prime over U-triple-prime), via Menter 2013 and Davidson 2006 | source in Laplacian of tau over tau differs from Rotta where eddy viscosity varies; vanishing on parallel wall flows not found | [report](prior_art_reports/stress_curvature_source.md) |  |
 | neg-initial-conditions | negative | Free-shear spreading rates depend on initial conditions and a single self-similar state may not exist | after | **N0** published as stated | medium | stored (0) | George 1989, self-preservation of turbulent flows and its relation to initial conditions (Advances in Turbulence); Bell and Mehta 1990 AIAA J. 28 | none | [report](prior_art_reports/neg_initial_conditions.md) |  |
 
-Items rated: 25. N0 1, N1 11, N2 13, N3 0, N4 0.
+Items rated: 26. N0 1, N1 11, N2 14, N3 0, N4 0.
 
 ## Open obligations
 
-- Stage `before`, in progress: item F27-lmL (mixing length over dissipation length; refuted by its frozen test, carried fact 28).
-- Not yet rated at all: Result 61 (the best single rule), the benchmark and scoreboard as a contribution, the separated-flow consistency table (carried fact 25), D52, D53. These need full checks, not stored-text ratings.
-- Every entry below at depth `stored` is a rating of an earlier report's text, with no new search; five negatives are N1 at low confidence because their searches were shallow.
+- Stage `after`, in progress: Result 61 (the best single rule); the benchmark and scoreboard as a contribution; the separated-flow consistency table (carried fact 25).
+- Not yet rated: D52, D53.
+- Every entry at depth `stored` is a rating of an earlier report's text, with no new search; five negatives are N1 at low confidence because their searches were shallow.
 
 ## History
 
@@ -98,3 +99,4 @@ Items rated: 25. N0 1, N1 11, N2 13, N3 0, N4 0.
 | 2026-12-12 | I19 | before | N1 | stored | `8f45d9a` |
 | 2026-12-12 | wildcard-stress-curvature | before | N1 | stored | `8f45d9a` |
 | 2026-12-12 | wildcard-elliptic-blocking | before | N1 | stored | `8f45d9a` |
+| 2026-12-12 | F27-lmL | before | N2 | shallow | `8f45d9a` |
