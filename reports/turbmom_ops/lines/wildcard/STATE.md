@@ -5,16 +5,60 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- Lane: sketch. Foundation not yet settled (auditions allowed by the charter; this is audition 1 of 6).
-- Lead session: launched 2026-12-11.
-- Entry exam: not attempted. Audition 1 is an impossibility statement, not a transport rule, so the entry exam
-  (channel and pipe from the foundation) does not apply to it; flagged to the coordinator.
-- Audition 1: KEEP (screen-grade). Coordinator reserved D45 for it and ruled: claim lane as derivation + judge
-  DERIVATION; entry exam not applicable; needs second-opinion judge ("judged, second opinion pending").
-- D45 written on this branch (`reports/turbmom_derivations.md`), check script `validation/turbmom_d45_class_bound.py`
-  + `.log`; prior-art report read (`prior_art_reports/wildcard_wake_jet_bound.md`); cites D46 (nonlocal, exact
-  reduction). Sent to the coordinator for judge DERIVATION and the second-opinion judge.
-- Next: answer the judges; then audition 2 (a transport foundation; the entry exam is owed by it).
+- **Foundation closing** (coordinator, 2026-12-12, option 1): after D51 is judged and merged, this foundation closes
+  with the output below. The slot rotates to a new foundation chosen by the scout. The lead stays available for
+  D51's judge fixes.
+
+## Close-out (2026-12-12)
+
+### Output
+
+| Item | What it says | Status |
+|---|---|---|
+| D45 | Class C (local similarity closures: stress a fixed function of y/y_½, the defect and its gradient, scaled on U_s and y_½): ¼ < S_wake/S_jet < ½, for plane and round jets, for any constants; the rows need ≥ 0.545 / 0.588 | on main; judged SOUND WITH LIMITS twice; second opinion owed |
+| D48 | C_f (defect-only members of C): S_round > S_plane; fails the round/plane row at its committed edge (zero margin). §10 corollary: for class C and any profile functional without the r metric, round wake = plane wake exactly (criterion d2 needs 2.6-9.4) | on main (5f8cf2a); judged SOUND WITH LIMITS twice; second opinion owed |
+| D51 | C_mono (the members of C with H2 dropped, not a subset of C as D45 defines it, whose ν_t or l does not increase outward at fixed defect, regular axis): S_round > S_plane; covers uniform ν_t, l = β y_½, intermittency-weighted shapes | on this branch (b8d19ab); with the judge |
+
+### Proved versus screen-grade
+
+- **Proved (judged or with the judge):** the three statements above, each with a check script and a replayed log.
+- **Screen-grade only (sketches; never evidence):**
+  - full class C with rising shapes stays above 1 on round/plane: minimisers 1.0018-1.0166;
+  - extra-strain factor F(e) passes the five similarity rows (a = 4-12), but only through an axis dip in ν_t that the
+    HCG data do not show;
+  - layer-integrated energy budget raises the wake level only 1.05-1.25;
+  - the homogeneity lemma: a monotone factor of any layer scalar proportional to S cannot pass both jet ratio rows;
+  - geometry factors: a factor common to jets and wakes cannot pass both round/plane rows (proved for C_f bases in
+    D48 §10);
+  - axis age orders the flows wrongly;
+  - ν_t = c √k_R y_½ with the measured k_R/τ_R gives wake/plane 0.432, round/plane 1.207;
+  - k-omega 2006: its r ≥ 0.6 mixing-layer under-spread is not a free-stream artefact;
+  - ODT as published needs different constants for wall and free flows (prior art).
+
+### Constraint map for the next foundation (free shear)
+
+What the rows need, relative to a local similarity closure scaled on U_s and y_½: the wake's eddy-viscosity level
+above the plane jet's by more than 1.09 (data: about 2); the round jet's below the plane jet's (data: about 0.85-0.94
+of the class-C ratio); the round wake's 2.6-9.4 times the plane wake's. The measured transport length L_ν/width is
+0.189 (plane wake), 0.116 (plane jet), 0.121 (round jet), 0.130 (mixing layer), 0.25-0.42 (round wake) (R71/R72).
+The information that sets it is ruled out, so far, as:
+- a local function of position, defect and gradient (D45, D48, D51);
+- a monotone factor of any layer scalar proportional to S (homogeneity lemma; screen-grade);
+- a geometry factor common to jets and wakes (D48 §10 for C_f bases);
+- the turbulence intensity (k/τ_R is nearly universal, 3.3-4.2);
+- the integral scale (R72), the axis age, and the extra strain acting locally.
+What is left: initial-condition content (coherent structures; R55: the plane-wake S spans 0.060-0.105 at the same
+mean profile) and the spatial/temporal distinction (D46; held by `nonlocal` and `sheartime`).
+
+### Open questions a next foundation must answer
+
+1. What sets L_ν/width per flow class, given that it is not k, not the integral scale, not age and not local?
+2. How does the rule raise the round wake 3-9 times above the plane wake while lowering the round jet below the plane
+   jet (opposite directions in the same geometry)?
+3. How does it carry information not proportional to S into a self-similar state (history, initial conditions)
+   without a flow label?
+4. Wall rows: which of D47's scale sources (a transported scale, U″, a non-local functional, an operator of the mean)
+   does it use for the entry exam, given that the free-shear mechanism must not disturb the wall rows?
 
 ## Log
 
@@ -66,3 +110,368 @@ convention; members restricted to N, L Lipschitz and bounded below incl. the axi
 as not covered; the 0.57 context sentence corrected to 0.55 and marked context; "sharp" -> "numerically approached",
 part 4 now at two tolerances; S:wake_march named as not covered; random members described as an error detector).
 Optional check done: Schlichting's edge-width mixing length gives 0.355 / 0.280 (outside C, further below).
+
+### 2026-12-11, audition 2: one-dimensional turbulence (ODT, Kerstein 1999), backlog I8
+
+**Idea.** Along a line across the shear, the profile evolves by molecular diffusion plus instantaneous eddy events
+(triplet maps on an interval [y0, y0 + l]); the event rate is set by the shear energy inside the interval minus a
+viscous penalty, lambda ~ (C/l^2) (E_kin(l) - Z nu^2/l^2)^(1/2). No length and no wall distance are prescribed;
+the stress is the mean momentum displaced by the maps. Why it differs in kind: no eddy viscosity; sizes selected by
+the flow; outside D45's class C (non-local and stochastic); scale source 3 of the scout's I9 (a non-local
+functional of the instantaneous profile). Requirements: R1, R5, R8 met by construction; R3/R4 at risk in free
+flows (published versions add large-eddy suppression by elapsed time or a width fraction, which would need a flow
+label or an origin); R2/R10 at risk in 2-D rows; R7 to check.
+
+**Decisive test (written before running), in two steps, two hours total.**
+1. Prior-art read (agent, through the coordinator): in Kerstein 1999 (JFM 392), Kerstein et al. 2001 (JFM 447),
+   Echekki et al. 2001, Schmidt et al. 2003, Lignell et al. 2013/2018: are the constants (C, Z, and any
+   large-eddy suppression parameter) one set across a wall flow (channel or pipe) and at least two of: plane jet,
+   round jet, plane wake, mixing layer? KILL if the published sets differ by more than 30% between wall and free
+   flows, or if free flows need a suppression rule tied to a flow label, an origin, or a per-flow constant.
+2. If step 1 survives: a minimal ODT channel (temporal, periodic, Re_tau 395-590, constants as published) run in
+   the sketch lane, screen-grade: KILL if the published constants do not give kappa within 0.36-0.43 and the friction
+   within 5% of DNS. Then, with the same constants, the temporal plane jet and the temporal plane wake (D46 makes
+   them one problem), screen-grade, for the wake/jet ratio.
+
+**Outcome of audition 2 (2026-12-11): DROP, by step 1 of the declared rule.** Prior-art report
+`reports/turbmom_ops/prior_art_reports/odt_constants_across_flows.md`: in one formulation (Kerstein et al. 2001,
+SAND2001-8108) C = 12.73 (channel, Re_tau 590) against 3.78 (temporal mixing layer) and 5.55 (temporal wake), and
+Z = 98 against 0.02; free-flow C was set by matching DNS growth rates. Later jet papers add an elapsed-time
+large-eddy suppression rule with an adjustable coefficient and a virtual origin (Lignell 2018, Klein 2019). The
+published sets differ by far more than 30% between wall and free flows: the kill condition. Of general use (for the
+ledger, as prior art, not judged): ODT as published does not meet R4 (one constant set) across wall and free flows;
+the origin-free median-shear suppression of the 2001 report exists, so "one C, one Z, origin-free suppression on a
+channel and two free flows" is untried, not ruled out. No solver was run.
+
+### 2026-12-11, audition 3: the scale-source statement (backlog I9, scout's I8), a class statement
+
+**Idea.** In a parallel constant-stress layer (tau = u_tau^2, molecular terms negligible), take any closure whose
+local inputs are the stress, the mean strain S = dU/dy (not its derivatives), the viscosity, and transported fields
+whose equations carry no independent length or time scale (every source term is built from S, the transported
+fields and tau; transport terms are divergences of fluxes of those fields). Claim on paper: the equations are
+invariant under any change of the cross-stream coordinate that preserves dU = S dy, so uniform fields with an
+arbitrary S(y) solve them; the log layer (L1) is then either undetermined or absent, whatever the constants. A
+wall-distance-free rule therefore needs one of four scale sources: a transported scale variable, higher mean
+derivatives (U'', von Karman), a non-local functional of the mean, or an operator of the mean.
+Requirements: not a rule; R3 and L1 are its subject. Why worth it here: it closes two of this line's own suggestion
+classes (stress-structure-only rules; maximum-entropy statements without a scale) for every line at once.
+
+**Decisive test (written before running): one counter-example kills it.** On paper and in a short script, try to
+build a member of the class with a determinate log layer: (a) k-equation closures with nu_t = c k/S and
+epsilon = c' k S, with turbulent diffusion; (b) a stress-transport (Reynolds-stress) closure whose pressure-strain
+and dissipation time scales are 1/S; (c) a rule with a realisability limiter in S and k; (d) an equilibrium
+maximum-entropy profile with S and tau as the only data. KILL if any member fixes S(y) (finite kappa) in the
+constant-stress layer. KEEP if every candidate has S(y) arbitrary or no solution, and the invariance argument has
+no gap. Time box two hours.
+
+**Audition 3 as first declared (I9) withdrawn before any work:** I9 is D47 on main (another lead, judged three
+times). Not pursued here.
+
+### 2026-12-11, audition 3: extra-strain sensitivity through |S|/|Omega| (backlog I6)
+
+**Idea.** Multiply the eddy viscosity by a function of the invariant ratio of strain rate to vorticity,
+F(e), e = sqrt(|S|^2/|Omega|^2 - 1) (Galilean invariant, frame-indifferent except under system rotation; in a thin
+layer e = 2|dU/dx|/|dU/dy|; e = 0 in every parallel flow, so channel, pipe and Couette are untouched). In the
+similarity variables of D45: plane jet e = 2 S |f/(2p) - xi|, round jet e = 2 S |f/p - xi|, small-deficit wake
+e = 0 (O(U_s/U_inf)), with p = -f'. D45 says a class-C rule needs the wake's nu_t, relative to the jets', raised by
+> 1.09 (plane) and > 1.18 (round); the round/plane row (0.82-1.0) needs the round jet's lowered by >= 6% relative to
+the plane jet's (uniform nu_t gives 1.066). F decreasing in e gives that order. Why it differs in kind from the
+benched lines: local, no wall distance, no kernel, no eigenproblem; a modifier that a base foundation must carry,
+so if it survives the line's foundation is "base rule x F(e)" and the base still owes the entry exam.
+Requirements: R1, R2 (invariant ratio), R3 (dimensionless), R4 (no flow label), R6 (F > 0) met on paper; R10:
+defined wherever |Omega| > 0 (needs a form for |Omega| -> 0 on a jet axis: e -> infinity there).
+
+**Decisive test (written before running), sketch lane, screen-grade.** Script `sketches/a3_extra_strain.py`:
+similarity solves of plane jet, round jet and plane wake with nu_t = U_s y_half N0(xi, f) F(e), S solved
+self-consistently (e depends on S), for N0 in {uniform, f, the top-hat step of D45 part 4 at A = 100} and
+F in {1/(1 + a e), exp(-a e)}, scanning a in [0, 50].
+- KEEP if, for at least one N0 and one F family, one value of a puts wake/plane jet >= 0.55 AND round/plane jet in
+  0.82-1.00 at the same time, with no profile pathology (f monotone, no front inside xi = 1.8).
+- KILL otherwise. Also record whether the plane jet's own S can still be put in 0.100-0.110 by the base constant
+  (it can, by scaling N0, since all three S scale together only at a = 0: report S_plane at the passing a).
+- The mixing layer is not in the test (its e depends on the virtual origin; noted as the known gap of I6).
+
+**Outcome of audition 3, sketch (2026-12-11, screen-grade; never to be quoted as a result).** Scripts
+`sketches/a3_extra_strain.py` (+ `.log`; first pass, a scan with the base constant fixed at a = 0), `a3_scan2.py`
+(+ `.log`; for each a the base constant is tuned so S_plane = 0.105), `a3_res.py` (+ `.log`; two resolutions).
+Uniform base nu_t = C0 U_s y_half, F = 1/(1 + a e):
+
+| a | C0 | S_plane | S_round | S_wake | wake/plane | round/plane |
+|---|---|---|---|---|---|---|
+| 0 | 0.0338 | 0.105 | 0.112 | 0.047 | 0.446 | 1.066 |
+| 3 | 0.0418 | 0.105 | 0.1025 | 0.058 | 0.552 | 0.976 |
+| 4 | 0.0444 | 0.105 | 0.1003 | 0.0616 | 0.587 | 0.956 |
+| 5 | 0.0470 | 0.105 | 0.0986 | 0.0652 | 0.621 | 0.939 |
+| 8 | 0.0550 | 0.105 | 0.0949 | 0.0762 | 0.726 | 0.904 |
+
+For a = 4-8 all five free-shear similarity rows (plane jet, round jet, plane wake, both ratios) are in band with one
+base constant; a = 5 at n = 1001 and 2001 agrees within 0.1%. **KEEP by the declared rule.** The passing range brackets
+Bradshaw's rule of thumb (an extra-strain sensitivity about ten times the strain ratio: a e = 10 |dU/dx|/|dU/dy| is
+a = 5), to be checked by the prior-art report, which would make a a published constant rather than a fitted one.
+The earlier "rescaled base" lines in `a3_extra_strain.log` are wrong (a stale constant in the script); ignore them.
+The exp(-a e) family crashed in the first pass (solver bracket) and was not tested.
+
+Caveats (each is a door the line must check before a derivation):
+1. Not tested: the mixing layers (e depends on the position relative to the virtual origin) and the wall jet; the
+   marched wake. These are the free-shear rows D44 says fail.
+2. The axis: e -> infinity where dU/dy -> 0, so nu_t -> 0 on a jet axis (a sqrt(xi) cusp in the profile); R10 and
+   the published data (nu_t finite on the axis) both object. A form of F bounded below, or e built so it stays finite,
+   changes the numbers.
+3. A modifier, not a foundation: it vanishes in parallel flows, so the wall rows depend on the base. The base used
+   here (C0 U_s y_half) is defined only in free layers. A foundation that carries F(e) to every row must supply a base
+   defined everywhere without wall distance, and still owes the entry exam.
+4. The base shape (uniform N0) was the only one scanned in the second pass.
+
+**Audition 3, mixing layer (2026-12-11, screen-grade).** `sketches/a3_mix.py` (+ `.log`): spatial mixing layer in
+eta = y/x (dividing streamline at eta = 0, as `sigma.mixing_layer_kl`), e = 2|eta| exactly for U = U(y/x); base
+nu_t uniform, set per r to S = 0.085 at a = 0, then a switched on with the base fixed. S(a = 5)/S(0) = 0.84 (r = 0),
+0.96 (r = 0.6), 0.99 (r = 0.9); a = 8: 0.78, 0.93, 0.99. So F(e) does not push the mixing layers out of their band
+by itself (from mid-band all stay inside 0.06-0.11); whether they land in band depends on the base, whose mapping
+between jets and mixing layers this sketch does not fix (that is caveat 3 again). The e of the mixing layer depends
+on where the layer sits relative to the splitter (the thin-layer equations leave the lateral position open); the
+eta = 0 dividing-streamline convention was used. Wall jet: not tested (needs a base defined at the wall).
+
+**Where audition 3 stands.** The free-shear ingredient survives every sketch test it was given. Before a derivation:
+(i) the prior-art report (is a = 5 Bradshaw's published constant? has |S|/|Omega| been used this way?); (ii) a base
+defined on every row without wall distance; (iii) the axis. Candidate bases to examine on paper next: any rule
+whose nu_t is set by a flow-wide velocity difference and width would fall into D45's functional class with F(e)
+supplying the wake/jet separation; a wall-distance-free base for the wall rows is the line's real problem and is
+what the charter's "foundation" must be.
+
+**I6 prior-art report (2026-12-11, `prior_art_reports/extra_strain_sensitivity.md`, via the coordinator).**
+- a = 5 is NOT a published constant: Bradshaw 1973 could not be opened; "alpha of order 10" is secondhand and for
+  curvature strains; Bradshaw's form is linear (1 + alpha e), not 1/(1 + a e). Count a as one fitted constant
+  (with the base constant, two in free shear).
+- Published dU/dx jet corrections use centreline quantities (Launder et al., McGuirk & Rodi, Morse); Pope 1978
+  called them "action at a distance". Pope's C_eps3 vortex-stretching term fixes the round jet but is zero in 2-D,
+  so it cannot separate the wake from the plane jet; reported to worsen the radial jet (Rubel 1985). Hellsten's
+  Ri = (W/S)(W/S - 1) is a function of the same ratio as e.
+- Not found: a local strain/vorticity-ratio factor on nu_t fitted with one function to round jet, plane jet and wake
+  together.
+- To do in the sketch lane: the radial jet (lateral divergence) with the same a, as a check where Pope's fix fails.
+
+**Next for the line (paper first, not yet started).** The base. F(e) is an ingredient; the foundation must give a
+nu_t defined on every row without wall distance, reduce to something like U_s y_half in free layers, and pass the
+entry exam. Until a base is chosen, nothing from audition 3 goes to the claim lane.
+
+### 2026-12-11, audition 3 continued: axis-bounded F (declared before running)
+
+**Form.** e_hat = e / sqrt(1 + e^2) = sqrt(|S|^2 - |Omega|^2)/|S| in [0, 1): no new constant; e_hat -> 1 where
+dU/dy -> 0 (jet axis), so F = 1/(1 + a e_hat) >= 1/(1 + a) and nu_t stays finite on the axis; e_hat ~ e for small e.
+**Test (same as the first, screen-grade):** uniform base, for each a tune the base constant so S_plane = 0.105; KEEP
+if some a puts plane jet, round jet, wake and both ratios in band together with monotone profiles; also re-run the
+mixing-layer reduction (e_hat = 2|eta|/sqrt(1 + 4 eta^2)) and report it. KILL the bounded form otherwise (the
+unbounded one then survives only with the axis cusp, which R10 and the data reject: that would end audition 3).
+**Wall jet: deferred, with reason.** It needs a base defined at the wall; the only one available is Result 61's,
+which would test a patch of the benched incumbent, and the committed wall-jet numbers are machine-sensitive at
+present (coordinator, 2026-12-11). It is tested once the line has its own base.
+**Radial jet:** after this, if cheap.
+
+**Outcome, axis-bounded form (screen-grade).** `sketches/a3_bounded.py` (+ `.log`): F = 1/(1 + a e_hat) puts all five
+rows in band for a = 4-12 (a = 6: round 0.0979, wake 0.0687, ratios 0.654 / 0.932), a = 16 overshoots the wake/plane
+row (1.015 is in band, the wake's 0.1066 is not). `a3_bounded_profiles.py`: monotone to 1.8 y_half, two resolutions
+agree; nu_t on the axis = 1/(1 + a) of the base. Mixing layer (`a3_mix_bounded.py`): S(a)/S(0) = 0.86 (r 0), 0.96
+(r 0.6), 0.99 (r 0.9) at a = 4-8.
+
+**Post hoc data check, NOT declared before running (`sketches/a3_hcg_shape.py`, + `.log`).** Measured round-jet
+nu_t (HCG 1994 LDA fits, committed) against the uniform-base model shape, e from the measured profile with S = 0.094:
+
+| xi | data nu_t/nu_t(1) | model a = 4 | a = 6 | a = 12 |
+|---|---|---|---|---|
+| 0.2 | 0.960 | 0.403 | 0.320 | 0.211 |
+| 0.5 | 0.989 | 0.671 | 0.587 | 0.446 |
+| 1.0 | 1.000 | 1 | 1 | 1 |
+| 1.6 | 0.705 | 0.633 | 0.546 | 0.405 |
+
+**Decision: DROP audition 3 (reason stated as post hoc, not as the declared kill).** The rows need the wake's
+nu_t/(U_s y_half) about twice the jets' (the data agree: plane-jet R_T about 31, wake 13.5-18.5, Pope via the
+prior-art report), and the measured jet nu_t is flat across the core. A local factor of e = 2|dU/dx|/|dU/dy|
+reaches the rows only by suppressing nu_t near the axis about threefold, because e grows without bound as
+dU/dy -> 0; the data show no such dip (within 4% at xi 0.2-1.0). Any monotone F of local e has this property; an F
+flat in e over the jet would be a near-step at e = 0, i.e. a jet/wake switch (R4). A different base shape could
+cancel F inside the jet only by being shaped against F, which leaves the wake/jet level difference to the base.
+**Of general use (for the ledger, screen-grade evidence):** the wake/jet difference is a flow-wide level of
+nu_t/(U_s y_half), not a local response to the extra strain; whatever supplies it (history of the turbulence, a
+flow-wide functional) must act uniformly across the layer.
+
+Auditions so far: 1 class bound (D45, judged), 2 ODT dropped (prior art), 3 extra strain dropped (data). Three left
+before the slot returns to the backlog.
+
+### 2026-12-12, paper screens (no audition spent; each killed on paper, numbers screen-grade)
+
+Question for all three: what supplies the wake's uniform, layer-wide nu_t/(U_s y_half) level, about twice the jets'?
+1. **Layer-integrated energy budget** (d/dx of the layer's k flux = integrated production - dissipation, nu_t =
+   c sqrt(k_layer) y_half, eps = c_D k^1.5/y_half): wake/jet level 1.05-1.25 depending on the assumed k shape
+   (g = f^2, f, sqrt f); needed 1.7-2.3. Too weak; the round jet swings 0.95-1.46 with the shape. Dropped.
+2. **Layer-weighted extra strain** ebar = int e P / int P (finite on the axis, zero in parallel flows): ebar plane
+   0.132, round 0.125 (full axisymmetric invariant with S_rr, S_tt from continuity; 0.115 with dU/dx only), so a
+   factor F(ebar) lowers the plane jet more than the round jet: round/plane 1.08-1.10 for every strength. Dropped.
+   Side finding: audition 3 used e = 2|dU/dx|/|dU/dr| for the round jet; the full invariant
+   sqrt(2(S_xx^2 + S_rr^2 + S_tt^2))/|dU/dr| is lower near the axis (0.306 vs 0.352 at xi 0.3) and higher at
+   xi = 1 (0.068 vs 0.029). Audition 3's round-jet numbers are therefore approximate; its drop reason (an axis dip
+   that the data do not show) is unaffected, since the plane jet alone shows it.
+3. **Lagrangian age on the axis** in local mean-flow time units: temporal flows and the wake 1/(2S) (6.3 at
+   S 0.08), plane jet 2/(3S) (6.4), round jet 1/(2S) (5.3). Order wake ~ plane > round; the rows need wake >> plane
+   > round. Dropped.
+
+### 2026-12-12, audition 4: the round/plane jet anomaly as a theorem for class C
+
+**Idea.** D45's own numbers: every class-C member gave S_round/S_plane > 1 (random members 1.014-1.142; the top-hat
+family tends to 1 from above, 0.4989/0.4981 = 1.0016; uniform nu_t 1.066). Conjecture: for every member of class C
+(D45 section 4, same hypotheses), S_round > S_plane. Measured: round/plane 0.82-1.0 (row), round 0.086-0.102 against
+plane 0.100-0.110. If true, class C fails the round/plane row by itself, independently of the wake band, and the
+classical "round-jet/plane-jet anomaly" (Pope 1978) is explained for all local similarity closures at once.
+Requirements: not a rule (as D45).
+
+**Decisive test (written before running), sketch lane.** Script `sketches/a4_round_plane.py`:
+(a) the 60 seeded members of D45 plus 300 new random members, and (b) a direct minimisation of S_round/S_plane over
+eddy-viscosity shapes N(xi) (piecewise-linear in log N, 12 nodes on [0, 2.5]) and over N(f) (12 nodes on [1/2, 1]),
+and over mixing-length powers m in {1, 2}, from several starts (Nelder-Mead), two tolerances at the minimum.
+- KILL if any converged member gives S_round/S_plane <= 1 (the conjecture is false; report the member).
+- KEEP if the minimum stays above 1; then attempt the proof (a comparison argument on the disc mean vs the line
+  mean) before writing a derivation entry. If the infimum is 1 approached only by top-hats, say so: the bound
+  touches the row's upper edge (1.0), so the contradiction with the row is by the open inequality only, and the
+  margin against the measured jets comes from the bands (round <= 0.102 vs plane >= 0.100 allows 1.02).
+
+**Audition 4, results so far (2026-12-12, screen-grade).** No member of class C found with S_round/S_plane <= 1:
+- minimisation over N(xi) (9 nodes; m = 1, three seeds: 1.00594, 1.00594, 1.01660; m = 2: 1.01055 twice) and over
+  N(f) (m = 1: 1.00382; m = 2: 1.00525, 1.00422); minima sit on extreme on/off shapes, i.e. the top-hat limit
+  (logs `sketches/a4_min_*.log`);
+- a designed counter-example (`a4_designed.py`: f-threshold collapse at different positions in the two jets, then
+  a second drop in the window where the round jet's moving average exceeds the plane jet's): best 1.0027;
+- random members and the joint N(xi, f) search still running.
+**Proof found for the defect-only subclass** (stress a function of f and the gradient, no explicit xi: uniform nu_t,
+any nu_t(f), constant mixing length l = beta y_half). Independent variable q = 1 - f; X(q) the position; Q = F/2
+(plane) or G/X (round), so that the stress argument is S f Q in both. Plane: X' = 1/Phi(f, S f Q), Q' = X' f/2,
+cooperative in (X, -Q). Round: same X', Q' = X'(f - theta_r/2) < X' f/2 because theta_r > f. If S_r <= S_plane the
+round jet is a strict supersolution of the plane system, so X_round(q) > X_plane(q) up to f = 1/2 (Kamke), against
+both reaching 1/2 at xi = 1. Hence S_round > S_plane. With explicit xi dependence the plane system's -Q equation
+depends on X with no sign, and the argument fails; there the result is numerical only.
+Numerical check of the ordering (`a4_ordering.py`, + `.log`): six defect-only members, X_round - X_plane >= 0 at
+every f at the plane jet's S; S_round/S_plane 1.020-1.066.
+Consequence if it survives the judge: every defect-only local similarity closure fails the round/plane row
+(0.82-1.0), independently of the wake band; the classical round-jet/plane-jet anomaly is a theorem for that
+subclass. Margin: the bound is the row's edge (1.0), so the statement is "fails the row", and the individual jet
+rows can still both pass (round 0.101 with plane 0.1005 is allowed by the bands).
+
+**D48 (2026-12-12).** The theorem for the defect-only subclass C_f, proved by a scalar comparison in R = S Q along
+q = 1 - f (the Kamke version in (X, -Q) failed at the axis when S_r < S_p; replaced). Check script
+`validation/turbmom_d48_round_plane.py` (+ `.log`). Every committed round/plane value classified in SEEN (none from a
+member of C_f is <= 1). Full class C: numerical only (minimisers 1.0028-1.0166; designed member 1.0027).
+
+### 2026-12-12, paper observations while D48 is judged (no audition spent)
+
+1. **Round wake = plane wake for every class-C closure.** The small-deficit round wake integrates to g = S eta f
+   with S = (U_inf/U_s) dr_half/dx, the plane wake's equation (R62 notes it; tests/test_scorecard.py checks it bit
+   for bit). So every member of D45's class C, and every closure that is a fixed functional of the similarity
+   profile computed without the axisymmetric metric, gives round/plane wake = 1 exactly; public band 2.6-9.4 (R62).
+   Proposed to the coordinator as a corollary to D48; asked whether a line may use the round wake (a held-out
+   check, public band, not in the vault).
+2. **A geometry factor shared by jets and wakes cannot pass both round/plane rows.** Round/plane jet needs the
+   round flow's nu_t level at about 0.8-0.94 of the class-C value (uniform nu_t gives 1.066 against 0.82-1.0);
+   round/plane wake needs 2.6-9.4. A rule whose round/plane difference enters only through a factor of the
+   geometry (metric-weighted widths, a hydraulic radius b/2 vs b, a dimension-dependent constant) applies the same
+   factor to the jet and the wake of the same geometry, so it fails one of the two rows. Example dropped on paper:
+   a length from the turbulent region's hydraulic radius (b for a plane layer, b/2 for a round one) lowers the round
+   jet in the right direction and the round wake in the wrong one. The round/plane distinction must interact with
+   the jet/wake distinction (advection of the flow's own momentum, or history).
+
+3. **Layer scalars proportional to S cannot pass both jet ratio rows with a monotone factor** (paper, screen-grade
+   numbers). Candidate: the production-weighted mean-shear decay rate seen by fluid particles,
+   Lambda_bar = <(D ln|dU/dy|/Dt)/|dU/dy|> (Galilean invariant; distinguishes spatial from temporal evolution, D46):
+   plane -0.112, round -0.094, wake -0.153 at S 0.105 / 0.095 / 0.08. The order is right for both rows to first
+   order. But in similarity every such scalar is S times a shape constant (Lambda_hat: plane 1.067, round 0.989,
+   wake 1.913), so a factor phi(Lambda_bar) on a class-C base feeds back: S_i = K_i phi(S_i Lambda_hat_i). With
+   z = S Lambda_hat, each flow solves psi(z) = phi(z)/z = 1/(K_i Lambda_hat_i): plane 0.3017, round 0.3051, wake 0.3772.
+   The rows need z_round <= 0.927 z_plane and z_wake >= 0.986 z_plane, while psi_round and psi_wake both exceed
+   psi_plane: a monotone psi moves both the same way, so one row fails. Both pass only if psi has a local minimum
+   at the plane jet's state (a tuned, non-monotone phi with multiple roots). The same homogeneity argument covers the
+   layer-weighted extra strain (paper screen 2) and any power-law factor (exponent 1/(1 - n) amplifies the class-C
+   base for n < 1 and inverts it for n > 1). Dropped. **General lesson:** a flow-wide modifier that is itself
+   proportional to the spreading rate cannot fix the jet ratios monotonically; the modifier must carry information
+   not proportional to S (history, initial conditions, or a shape functional whose ratio between flows is not
+   fixed by similarity).
+
+### 2026-12-12, D48 extension in progress (sketch lane, declared before running)
+
+**Claim to test.** The q-parametrised system (X, R) with X' = G(q, X, R) = 1/Phi(X, f, f R), R' = (S f/2) G (plane) is
+cooperative in (X, -R) exactly when G is non-increasing in X, i.e. Phi(xi, f, s) non-decreasing in xi: at fixed
+defect and stress the eddy viscosity (or mixing length) does not increase outward. For such members a first-violation
+argument closes at every crossing type (R crossing: R_r' < S_p f/2 G(X_r) <= S_p f/2 G(X_p) = R_p'; X crossing: X_r' >= X_p'
+with strictness from R), leaving only the ordering near the axis, which leading-order asymptotics give for members
+regular at the axis. **Test:** `sketches/a4_monotone.py`, 80 random members with N(xi, f) non-increasing in xi
+(sharp steps, power fall-off, two plateaus, arbitrary f-dependence), m = 1, 2. KILL the extension if any gives
+S_round/S_plane <= 1. The minimisers' extreme shapes (huge-tiny-huge in xi) are non-monotone and outside it.
+**Outcome (screen-grade):** 80 of 80 solved, S_round/S_plane 1.014-1.124, none <= 1 (`sketches/a4_monotone.log`).
+KEEP. The extension "C_mono: members of class C with Phi non-decreasing in xi (nu_t or l non-increasing outward at
+fixed defect), regular at the axis" is a candidate D48 addendum or its own entry, after the current re-check.
+Proof outline above; still to write: the axis ordering for regular members (leading order in S, next order in
+theta_r < theta_p when S_r = S_p) and Lipschitz conditions away from the axis.
+
+### 2026-12-12, audition 5: history through a transported scale, and what breaks k-omega's mixing layers
+
+**Why.** The line's negatives say a memoryless rule cannot pass the jet/wake rows; the information must not be
+proportional to S (history). The committed unified scorecard shows a transported scale already does it: k-omega 2006
+(wall-distance-free) passes plane jet 0.1069, round jet 0.0913, wake/plane 1.03, round/plane 0.85 (plane wake 0.1103,
+just out, unconverged), but fails all three mixing layers (0.134 / 0.046 / 0.044 at r = 0 / 0.6 / 0.9, a factor 3
+across r against one band 0.06-0.11) and the wall jet. Result 74's k-W closure does the opposite (jets 0.175 / 0.233,
+round/plane 1.33; round/plane wake 1.70 with no input). Hypothesis H5: k-omega's mixing-layer spread across r is
+free-stream sensitivity (its free stream here: k_inf = 1e-8 U^2, nu_t,inf = 1e-3 nu), not a failure of the
+transported-scale mechanism. If so, a transported scale with a free-stream-independent edge treatment is a candidate
+foundation for the line (D47 source 1; wall-distance-free, so the entry exam is reachable).
+
+**Decisive test (written before running), screen-grade, committed solvers only (`sigma.march`, closure komega,
+the scorecard's mixing-layer set-up).** Scan the free-stream levels k_inf/U^2 in {1e-8, 1e-6, 1e-4} and
+nu_t,inf/nu in {1e-3, 1e0, 1e2} for the three mixing layers.
+- KILL H5 if the spread across r (max S / min S over r = 0, 0.6, 0.9) stays above 1.8 (the band's own ratio
+  0.11/0.06) for every free-stream setting: then the r-dependence is not a free-stream artefact, and the
+  transported-scale route inherits it.
+- KEEP if some setting brings the spread below 1.8; then check the same setting on the plane jet, round jet and wake
+  before anything else, and ask for a prior-art check (Kok 2000 TNT; Wilcox 2006/2008 on free-stream sensitivity;
+  Menter's SST) before a second sketch.
+
+**C_mono ordering check (2026-12-12, screen-grade, `sketches/a4_mono_ordering.py` + `.log`).** At the plane jet's S,
+five members with N(xi, f) non-increasing in xi (1/(1 + 2 xi); exp(-xi^2) f; a tenfold step down at xi 0.5;
+l ~ 1 - 0.5 xi; (1 + xi)^-3 exp(2 f)): R_round < R_plane and X_round > X_plane along q to f = 0.45, X_round(1/2)
+1.012-1.023, S_round/S_plane 1.041-1.062. The proof's ordering holds on every member tested. The extension stays
+parked (coordinator, 2026-12-12: a third negative on the same row; weigh against a positive mechanism).
+
+**Outcome of audition 5 (2026-12-12, screen-grade; `sketches/a5_fs_scan.py`, logs `a5_fs_base.log`, `a5_fs_k*.log`).**
+k-omega 2006 mixing layers (scorecard set-up, fast mode n 401, dx 0.02), S at r = 0 / 0.6 / 0.9:
+
+| k_inf/U^2 | nu_t,inf/nu | r = 0 | r = 0.6 | r = 0.9 | spread |
+|---|---|---|---|---|---|
+| 1e-8 | 1e-3 (scorecard) | 0.144 | 0.046 | 0.043 | 3.33 |
+| 1e-8 | 1e0 / 1e2 | 0.487 / 0.654 | 0.067 / 0.071 | 0.055 / 0.070 | 8.9 / 9.4 |
+| 1e-6 | 1e-3 / 1e0 / 1e2 | 0.133 / 0.183 / 0.487 | 0.046 / 0.045 / 0.066 | 0.044 / 0.043 / 0.055 | 3.0 / 4.3 / 8.9 |
+| 1e-4 | 1e-3 / 1e0 / 1e2 | 0.046 / 0.129 / 0.173 | 0.047 / 0.046 / 0.045 | 0.044 / 0.044 / 0.043 | 1.06 / 2.95 / 4.0 |
+
+By the letter of the declared rule one setting keeps H5 (k_inf 1e-4 U^2, nu_t,inf 1e-3 nu: spread 1.06), but there
+all three layers are below the band (0.044-0.047), and k_inf is absolute, so at r = 0.9 (Delta U = 0.1) it is
+1e-2 Delta U^2: a turbulent free stream comparable to the layer's own, not the quiet stream of the rows.
+Across the grid: r = 0.6 and 0.9 stay at 0.043-0.071, nearly insensitive to the free stream and mostly below the
+band; r = 0 swings 0.045-0.654. Under any quiet free stream r = 0 is too fast (0.13-0.14) and r >= 0.6 too slow
+(0.044). **Decision: DROP (stated beyond the letter of the rule).** Free-stream sensitivity explains the r = 0 value
+only; the under-spreading at r >= 0.6 is the model's own, so the transported-scale route via k-omega 2006 inherits
+the mixing-layer failure. The r = 0 runs end in 0-3 s with the larger free streams; those values are possibly
+march artefacts and are not used for the decision (r >= 0.6 decides it).
+Of general use (fact about a committed reference model, screen-grade): k-omega 2006's mixing-layer misses at
+r = 0.6 and 0.9 (0.044 against 0.06-0.11) are not a free-stream artefact (insensitive across k_inf 1e-8..1e-4 U^2
+and nu_t,inf 1e-3..1e2 nu); its r = 0 value is free-stream sensitive.
+
+### 2026-12-12, choosing audition 6: paper screens (no audition spent)
+
+1. **No a-priori omega test:** the committed temporal mixing-layer and wake DNS directories hold normal stresses but
+   no epsilon budgets; the planned diagnosis of k-omega's r >= 0.6 failure cannot be done on committed data.
+2. **"Intensity times half-width", nu_t = c sqrt(k_R) y_half, dies on paper.** With the measured k_R/tau_R (R58 log:
+   plane jet 3.61, round jet 4.16, plane wake 3.32, mixing layer 3.50) and tau_R = gamma S U_s^2 (gamma = peak g/S:
+   plane 0.218, round 0.201, wake 0.515), uniform shapes give S = K^2 c^2 rho gamma, so the predicted ratios use no
+   measured S: wake/plane 0.432, round/plane 1.207 (bands 0.55-1.05, 0.82-1.0). Reason: k/tau_R is nearly
+   universal, so sqrt(k_R) is sqrt(tau_R) in disguise (Result 56/58's scale).
+3. **What is left (constraint map, screen-grade synthesis).** A positive free-shear mechanism must supply a transport
+   length L_nu/width larger in wakes than jets (R71/R72: plane wake 0.189, plane jet 0.116, round jet 0.121, mixing
+   layer 0.130, round wake 0.25-0.42) that is not proportional to S (homogeneity lemma), not a geometry factor
+   (round/plane remark), not the axis age, not sqrt(k) (tracks tau), not the integral scale (R72), and not a local
+   similarity closure (D45, D48, D51). The remaining candidates are initial-condition content (coherent structures;
+   R55: plane-wake S 0.060-0.105 at the same mean profile) and the spatial/temporal distinction, which other lines
+   hold (sheartime I11; nonlocal D46/D50).
