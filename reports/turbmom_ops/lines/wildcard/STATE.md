@@ -2990,3 +2990,44 @@ table as a standing consistency exam. Open this elliptic-field foundation only t
 1. a charter;
 2. the prior-art check (Durbin 1991, 1993; Manceau and Hanjalić's elliptic blending);
 3. the d/L test, frozen first.
+
+**Audition 28 (common-density control, frozen at 404a8d2, GO 18:46Z), one run.** Script committed at 6fc7c47; log
+`a28_common_density.log`; pinned interpreter.
+
+**Native in-window points per station** (min / median / max):
+
+| Case | Points |
+|---|---|
+| Coleman A | 127 / 153 / 154 |
+| Coleman B | 162 / 165 / 166 |
+| Coleman C | 186 / 200 / 201 |
+| Step | 145 / 146 (2 stations) |
+| Hill 5600 | 49 / 103 / 123 |
+| Hill 10595 | 92 / 203 / 229 |
+| Hump | 17 / 68 / 117 |
+| Curved step | 26 / 85 / 90 |
+| RM94 case 2 | 155 / 169 / 181 |
+
+**By the frozen rule: the contrast SURVIVES** at N_c = 68 (the hump's median) and also at N_c/2 = 34. All 8 readings
+pass R-rel.
+
+| Case | At N_c = 68 | At N_c/2 = 34 |
+|---|---|---|
+| Coleman A/B/C | 0.74 / 0.70 / 0.67 | 0.67-0.74 |
+| Step | 1.04 | 1.09 |
+| Hills | 1.64 / 1.81 | 1.68 / 1.74 |
+| Hump | 1.44 | 1.45 |
+| Curved step | 1.51 | 1.51 |
+
+The window-0.05 fork drops at 34 points, but R-rel still passes everywhere.
+
+**Reported, outside the rule:** RM94 case 2 falls to **1.35** at 68 points and **1.21** at 34, from 1.46 native. Its
+window-0.05 fork stays the highest. The free-shear DNS value is density-sensitive below about 70 points across ±δ_ω,
+while the wall-bounded DNS/LES cases are not. So conclusion 5 ("free shear carries the excess") should be held
+qualitatively, and only at native DNS density.
+
+**Net:**
+- The DNS/LES contrast of bubbles 0.7, step 1.05 and crest separations 1.4-1.8 is **free of the sampling bias**
+  within this range of density.
+- The measured data that failed a27 had about 8-50 points in the window, so they sit below this range. That is
+  consistent with the a27 low bias.
