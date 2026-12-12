@@ -915,3 +915,60 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
       The pipe shows the same slope near the wall-side outer layer over its shorter range. The drift is carried by k,
       which keeps growing with Re_τ (T3), not by ε.
 
+27. 2026-12-12. **T14 frozen (A7: statistical symmetry; with A35, the convergence of the averages).** Script
+    `sketches/t14_duct_diagonal_symmetry.py`.
+    - *Blindness:* blind to values. Only the npz keys and shapes were seen.
+    - *Data:* the square-duct quadrant maps at Re_τ 150, 227, 519 and 1055 (Pirozzoli et al. 2018). Per the README
+      they are folded by the authors onto one quadrant "using the duct symmetries".
+    - *What is tested:* the diagonal reflection y ↔ z. Under it, U(y, z) = U(z, y), V(y, z) = W(z, y) and
+      uv(y, z) = uw(z, y). The ratios are:
+      - a_U, the maximum U asymmetry over max U;
+      - a_S, the secondary-flow asymmetry over max \|V, W\|. This is the stringent one, since the secondary flow is
+        1-2% of bulk;
+      - a_uv, the uv/uw asymmetry over max \|uv\|.
+    - **NOT TESTABLE** if a_U < 1e-10 in every case, meaning the files are also folded over the diagonal.
+    - **Pass:** a_U ≤ 0.005, a_S ≤ 0.10 and a_uv ≤ 0.05 in every case.
+    - **Fail:** a_U ≥ 0.015, a_S ≥ 0.30 or a_uv ≥ 0.15 in any case.
+    - *Reported:* rms values, and the result without the outermost row and column. No resolution variant: the
+      comparison is pointwise on one grid.
+    - *Meaning:*
+      - Pass: the averaged statistics carry the diagonal symmetry to the stated level.
+      - Fail: either the symmetry is broken in the mean (A7), or the averages are not converged at the level of the
+        secondary flow (A35). The test does not separate the two; a drop of the asymmetry with Re would point to
+        averaging.
+
+28. 2026-12-12, outcome of the single run of T14. Coordinator GO at 20:11 UTC. Script at 37fbd5f, unchanged; log
+    `sketches/t14_duct_diagonal_symmetry.log`. Screen-grade.
+    - **T14 FAIL by the frozen rule.** It is triggered by a single statistic, a_uv = 0.157 at Re_τ 150, against a
+      fail line of 0.15. The files are not diagonal-folded: a_U ≫ 1e-10, so the test applies.
+
+      | Re_τ | a_U (max / rms) | a_S (max / rms) | a_uv (max) |
+      |---|---|---|---|
+      | 150 | 0.0118 / 0.0043 | 0.254 / 0.068 | 0.157 |
+      | 227 | 0.0065 / 0.0020 | 0.093 / 0.029 | 0.078 |
+      | 519 | 0.0024 / 0.0008 | 0.049 / 0.016 | 0.030 |
+      | 1055 | 0.0143 / 0.0064 | not available | not available |
+
+      At Re_τ 1055 the secondary-flow and uv columns are not available, as the README says.
+    - **Where the maxima sit** (post-hoc diagnostic `sketches/diag_t14_locations.py` and `.log`, the coordinator's
+      request).
+      - At Re_τ 150, 227 and 1055 every maximum is in the **near-wall** zone (within 0.2 h of one wall), away from
+        the corner. At Re_τ 519 the S maximum is in the core.
+      - The **corner** zone has the smallest asymmetry: rms a_U 0.0005-0.0014, rms a_S 0.007-0.014.
+      - Zone rms values are 3-10 times below the maxima. At Re_τ 150 they are near-wall 0.054/0.080/0.042 (U/S/uv),
+        bisector 0.035/0.057/0.041 and core 0.036/0.066/0.040; the U values there are ×0.1.
+      - So the poorly resolved corner is **not** where the asymmetry is. It is spread along the walls and through
+        the core.
+    - **What the data say about averaging and the fold.** The source README reads: "Statistics averaged in time and
+      along the duct, and folded onto the lower-left quadrant (−1 < y/h, z/h < 0) using the duct symmetries." It
+      gives no averaging time, and it does not say whether the diagonal was used in the fold. The data show it was
+      not. The paper was not read.
+    - **Reading.** The asymmetry falls by a factor of 5-10 from Re_τ 150 to 519 (a_U 0.0118 → 0.0024, a_S
+      0.25 → 0.05), then rises at 1055 (a_U 0.014). A broken mean symmetry (A7) would not change like that with Re.
+      Unconverged averages (A35) would, with a different averaging effort per case. The frozen test cannot separate
+      the two, so the FAIL is recorded as a fail of "**A7 or A35** at the level of the secondary flow". On this
+      evidence, finite averaging is the more likely of the two.
+    - **What it means for use of these data:** the duct secondary flow, which is only 1-2% of bulk, is uncertain to
+      about 5-25% (maximum) or 2-7% (rms) of its own size at Re_τ ≤ 519, as judged by its diagonal asymmetry. Any rule
+      scored on the square-duct secondary flow should carry that band.
+
