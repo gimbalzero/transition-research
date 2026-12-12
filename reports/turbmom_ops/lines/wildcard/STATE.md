@@ -1610,3 +1610,20 @@ arrives and the coordinator says go).** Script `sketches/a15_concavity_apriori.p
 - Channel and Couette are not tested: g = 0 there exactly (a), so the source is inactive by construction. A channel
   DNS check of |τ_tot″| ≈ 0 is reported as a sanity check.
 - Screen-grade.
+
+**a15 details, fixed before the script runs (after the coordinator's go):**
+- **Regularisation:** L_c = √(max(τ_tot, ε_τ k)/(−τ_tot″)) where τ_tot″ < 0, and ∞ (inactive) otherwise. Primary
+  value **ε_τ = 0.01**; also reported at 0.001 and 0.1.
+- **Wall-layer derivatives** (ZPG, APG):
+  - τ_tot = −uv + ∂U/∂y in wall units, interpolated onto 600 uniform points in η = y/δ₉₉ over [0, 1.2];
+  - τ″ from a Savitzky-Golay filter (cubic, window 0.1 δ₉₉, i.e. 51 points);
+  - l_m = √(−uv)/|∂U/∂y| from the raw data, interpolated to the same η.
+- **Separated-layer peaks** (K3, and the hill that fixes c): at the stress peak τ′ = 0, so −τ″/τ = −(ln τ)″, i.e.
+  L_c = L_lc. It is computed by a13's code (quadratic fit of ln(−uv) over the half-level core), and viscous stress is
+  neglected there.
+- **K1 pooling:** the five Sillero profiles (Re_θ 4000, 4500, 5000, 5500, 6000) are pooled over η 0.1-0.6. K1 dies
+  if more than ⅓ of the pooled points have c·L_c > 1.2 l_m; per-profile fractions are also reported.
+- **K2:** Bobke b1n, b2n, m13n, m16n, m18n, last station (`idx[-1]`), η 0.1-0.6. K2 dies if 3 or more cases exceed
+  ⅓.
+- **K3:** hump WRLES x/c 0.70-1.10 (a12 columns), step DNS x/h 4 and 6, hill Re_H 5600 x/H 0.5-4. K3 dies if
+  c·L_lc < l_m/1.2 at more than ⅓ of the pooled points.
