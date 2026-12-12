@@ -1,0 +1,26 @@
+# Judge reports on D48 (stored verbatim)
+
+## Report 1 (DERIVATION, b80ea10, 2026-12-12)
+
+```
+JUDGE REPORT  mode=DERIVATION  item=D48  commit=b80ea102bbe376016a18d56176ca3769e2b0a140
+VERDICT: SOUND WITH LIMITS
+The proof for C_f holds; I re-derived every step and found no gap. The headline, the claim that C_f is a "subclass" of D45's class C, the "infimum = 1" sentence and part of the numerical support for the full class say more than the committed evidence shows.
+
+FINDINGS (most serious first)
+ 1. The status line says more than the evidence (derivations.md:4401): "for the full class C, numerically no member found at or below 1." The search over joint N(xi, f) has no output: `sketches/a4_joint.log` is empty (0 bytes), and so is `a4_random.log`. Outside C_f, the evidence for class C is N(xi) alone (a4_min_xi_m1/m2: 1.0059-1.0166) plus one hand-designed N(xi, f) member (a4_designed.log: 1.0027). These are sketch-lane numbers, yet the headline states them without the "screen-grade" tag. Sec. 8 itself is honest ("Whether some N(xi, f) gives <= 1 is open"). The title asks about "every local similarity closure", but the proof covers C_f only.
+ 2. "Subclass" is not accurate as written (4444-4447). C_f is said to carry "same ... hypotheses H1-H2" and then "No Lipschitz condition is needed". Without H2, C_f contains members (non-Lipschitz N(f)) that are not in D45's class C (D45 H2, line ~4015). The proof does not need H2, so the result stands. The wording should make C_f the defect-only members of C with H2 dropped.
+ 3. "The infimum of S_r/S_p over C_f is 1" (4494) is not proven. The theorem gives >= 1. Getting arbitrarily close to 1 rests on four numerical points (1.0255 down to 1.0017, check part 5). This is a conjecture and should be labelled as one.
+ 4. The margin is zero by construction. The theorem's bound (1) equals the row's upper edge (scorecard.py:115, band 0.82-1.0, pass if lo <= v <= hi, line 996). C_f members reach about 1.0017, a miss far smaller than any measurement spread. The two jet bands (0.100-0.110 and 0.086-0.102) allow a ratio of up to 1.02. The "fails the row" corollary therefore holds against the committed row only, not against the measured jet bands. The entry says so (4496-4498, 4528). Any later use must keep that limit. R18.md:26 gives a measured ratio of 0.85-0.94, which supports the row edge but was not used in the entry.
+ 5. Proof steps I checked by hand, since the script does not check them. These are: the integrated momentum equations (plane |tau|/U_s^2 = S F f/2, round S G f/xi, re-derived from the thin-layer equations and continuity); E2 and E3; the change of variable to q; strictness in (iii), which needs S_r > 0 (implicit in (i), "g > 0"); the set argument in (iv), whose closedness, left-openness and supremum steps are all valid, needing only continuity at q = 0 and differentiability on (0, 1/2]; and (v), the improper integral of a positive continuous integrand. Two facts are used without being stated: Phi is jointly continuous (standard, given that T is continuous, strictly increasing and unbounded), and S > 0. Neither is a gap.
+ 6. Consistency with the scorecard holds. At scorecard.py:944 the row is S:round_jet/S:plane_jet. sigma.similarity (sigma.py:1121-1144) fixes S by f(1) = 1/2 and uses w = I f/2 (plane) and I f/xi (round). These match E1 and E5.
+ 7. The check script is an illustration, not a proof. Part 3's margins for X_round - X_plane (1.9e-6 to 3.8e-5) are at the resolution of the interpolation grid (dt = 4e-5). The analytic steps (iii)-(v) are not tested. Replay: `tools/verify_logs.py --jobs 2 validation/turbmom_d48_round_plane.py` gave "OK". Every number in sec. 9 matches the log.
+ 8. SEEN is honest but incomplete. I grepped validation/*.log and got 31 files. Every committed round/plane value I found is for a closure outside C_f or is above 1. Not named: turbmom_scorecard_unified.log (Result 56 at 3.03*, Principle at 0.68), turbmom_r61_free_converged.log (0.817), and the prior-art report neg_plane_round_jet.md. None of them contradicts the theorem.
+ 9. Falsifiability: the statement is a theorem. It is falsified only by a converged counterexample in C_f, which would mean the proof has an error. Sec. 6 states this. It uses data only through the committed row edge. No constants are calibrated, and the statement holds for any T in the class.
+
+WHAT THE RESULT MAY CLAIM: for every eddy viscosity, mixing length or power closure in which the scaled stress is T(f, -f') with no explicit y/y_half (continuous, strictly increasing and unbounded in the gradient, T(q, 0) = 0), S_round > S_plane whenever both similarity solutions exist. Every such member therefore fails the committed row ratio:round_plane (0.82-1.0).
+
+WHAT IT MAY NOT CLAIM: anything about members with explicit position dependence, or about "every local similarity closure"; that the full class C was searched numerically; that the infimum is exactly 1; that the jet rows are failed; a margin against the measured jet bands.
+
+NOT CHECKED: Pope 1978/2000 and Launder et al. quotes against the primary sources (I checked only that the prior-art report contains them); the lessons.md commit 4b31a3a; whether the plane-jet band's data sources support 0.100-0.110; the a4_* sketch scripts (not re-run, as they are screen-grade).
+```
