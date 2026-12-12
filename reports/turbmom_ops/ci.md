@@ -27,10 +27,11 @@ daily, on main). The old `tests.yml` is removed.
 | Job | Runs when | What |
 |---|---|---|
 | plan | always | `tools/ci_plan.py`: skip, base, and which groups to run |
-| integrity | not skipped | `tools/check_repo.py`: hard rules, derived files current (README progress block, blame.md), agent parity; byte-compile |
+| integrity | not skipped | `tools/check_repo.py`: hard rules, derived files current (README progress block, blame.md), agent parity; `tools/check_claims.py` (claims files against their evidence, [design](claims/README.md)); byte-compile |
 | tests-turbmom | turbmom side changed | pytest without the hyptran test files, pinned env |
 | tests-hyptran | hyptran side changed, or data/environment/CI changed | the hyptran test files |
 | verify-logs | a `validation/turbmom*` file changed | `verify_logs.py --changed BASE --shard I/4` on four runners (every changed log is replayed; the split only makes slow logs fit the job limit). Per-script limit 12000 s |
+| lean | not skipped | Installs Lean 4.19.0 and runs `tools/check_claims.py --lean`: every Lean file a claims file cites must compile with no `sorry` |
 | gate | always | **the one check to read**: red if any job failed or was cancelled; skipped jobs are fine |
 
 - **Skip.** A push to a non-main branch whose commit is already on main runs nothing (the main run covers it).

@@ -33,3 +33,10 @@ Every proposed law starts here. No solver is run on a law until its entry passes
    solver on the prediction case.
 10. **After the test (feedback).** If the prediction failed, name the assumption that broke and the evidence, then
     update the assumption ledger. A failed law returns to item 4; it is not patched with a new constant.
+
+## Claims file (required from 2026-12-12)
+
+Each derivation sent to the judge has a claims file, `reports/turbmom_ops/claims/<id>.json`
+([format](claims/README.md)). It lists every exact consequence, closure assumption, data observation and frozen
+prediction of the entry, each with its kind and its evidence. `python tools/check_claims.py` must pass before the
+judge is called, and the judge checks that the kinds match the entry's own ledger.

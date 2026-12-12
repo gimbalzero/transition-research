@@ -1,0 +1,120 @@
+{
+ "id": "D48",
+ "source": "reports/turbmom_derivations.md#D48",
+ "judge": "reports/turbmom_ops/judge/D48_derivation.md",
+ "claims": [
+  {
+   "id": "D48.H",
+   "kind": "assumption",
+   "statement": "Hypotheses of the class C_f: self-similar far-field plane and round jets with constant momentum flux; scaled stress g = T(f, -f') with T continuous, T(q,0) = 0, strictly increasing and unbounded in its second argument; no explicit dependence on position (D48 section 4)."
+  },
+  {
+   "id": "D48.E1-E2",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "Integrated similarity momentum equations g = f R for both jets, with dR_p/dxi = S_p f/2 and dR_r/dxi = S_r (f - theta_r/2) (D48 section 3)."
+  },
+  {
+   "id": "D48.E3",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "For f strictly decreasing, the disc mean theta_r exceeds f on (0, 1]."
+  },
+  {
+   "id": "D48.E3.w",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Witness for E3: (theta_r - f)/(1 - f) is positive on four test profiles.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d48_round_plane.log",
+     "match": "min \\(theta_r - f\\)/\\(1 - f\\) where 1 - f > 1e-3: (?P<v>{NUM}); positive: True",
+     "min": 0.0,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "D48.T",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "Theorem: for every member of C_f, S_round/S_plane > 1, for any constants (D48 section 5, steps i-v). Not yet formalised; second opinion pending."
+  },
+  {
+   "id": "D48.T.w1",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Witness: 60 random members of C_f all solve and give S_round/S_plane above 1.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d48_round_plane.log",
+     "match": "solved 60, failures 0; S_round/S_plane min (?P<v>{NUM})",
+     "min": 1.0,
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d48_round_plane.log",
+     "match": "at or below 1: (?P<v>\\d+);",
+     "equals": 0,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D48.T.w2",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Witness: seven named members, including uniform eddy viscosity (1.06643, Pope's 3.314/3.107), give S_round/S_plane above 1.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d48_round_plane.log",
+     "match": "X_round\\(1/2\\) {NUM}  S_round/S_plane (?P<v>{NUM})",
+     "min": 1.0,
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": "D48.T.w3",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Witness that the bound 1 is approached but not reached within the family tried (step members).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d48_round_plane.log",
+     "match": "delta {NUM}: S_round/S_plane (?P<v>{NUM})",
+     "min": 1.0,
+     "max": 1.03,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "D48.row",
+   "kind": "observation",
+   "statement": "The benchmark row round/plane has upper edge 1.00, so every member of C_f fails it at that edge.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d48_round_plane.log",
+     "match": "row: round/plane 0\\.82-(?P<v>{NUM}) ",
+     "equals": 1.0,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D48.wake",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "Small-deficit plane and round wake similarity relations of section 10 satisfy the momentum equation identically (symbolic residual 0).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d48_round_plane.log",
+     "match": "(?:plane|round) wake: S = .*; residual (?P<v>\\S+)",
+     "text": "0",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

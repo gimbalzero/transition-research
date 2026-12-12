@@ -1,0 +1,111 @@
+{
+ "id": "D52",
+ "source": "reports/turbmom_derivations.md#D52",
+ "judge": "reports/turbmom_ops/judge/D52_derivation.md",
+ "claims": [
+  {
+   "id": "D52.A1",
+   "kind": "assumption",
+   "statement": "A1: eps = tau^(3/2)/L_a."
+  },
+  {
+   "id": "D52.A2",
+   "kind": "assumption",
+   "statement": "A2: in the core L_a = kappa y."
+  },
+  {
+   "id": "D52.A3",
+   "kind": "assumption",
+   "statement": "A3: the link tau/k = a sqrt(P/eps), so nu_t = a^2 k^2/eps."
+  },
+  {
+   "id": "D52.A4",
+   "kind": "assumption",
+   "statement": "A4: gradient diffusion of k with nu_k = nu_t/sigma_k."
+  },
+  {
+   "id": "D52.E1",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E1: sqrt(tau)/S - L_a eps/P = 0 under A1 and A3.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d52_algebra.log",
+     "match": "1\\. E1: sqrt\\(tau\\)/S - L_a eps/P = (?P<v>\\S+)",
+     "text": "0",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D52.E7",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "Under A1-A4 the Couette-core k equation is autonomous in s = ln y (symbolic residual 0) and has the stated first integral (residual 0).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d52_algebra.log",
+     "match": "7\\. Couette k equation in s = ln y minus .*: (?P<v>\\S+)\\n",
+     "text": "0",
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d52_algebra.log",
+     "match": "first integral: p dp/du - mu \\(u\\^2 - 1\\) for .*: (?P<v>\\S+)\\n",
+     "text": "0",
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d52_algebra.log",
+     "match": "first integral of the symmetric core solution: .* along solutions = (?P<v>\\S+)\\n",
+     "text": "0",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D52.L",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "Lemma: for every sigma_k > 0 and every wall-layer state, the closure's departure from equilibrium in a symmetric Couette core never grows toward the centre (D52 section 4)."
+  },
+  {
+   "id": "D52.O",
+   "kind": "observation",
+   "statement": "Committed Couette DNS budgets have P/eps below 0.76 at the centre in all four readings (Lee & Moser two boxes; Hoyas & Oberlack two production readings), against 0.85-1.13 at y/h 0.2-0.5: the departure is largest at the centre, the opposite of the lemma.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d52_algebra.log",
+     "match": "y/h 1\\.0: LM 100PI (?P<v>{NUM});",
+     "max": 0.76,
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d52_algebra.log",
+     "match": "y/h 1\\.0: .*LM 020PI (?P<v>{NUM});",
+     "max": 0.76,
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d52_algebra.log",
+     "match": "y/h 1\\.0: .*HO budget P (?P<v>{NUM});",
+     "max": 0.76,
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d52_algebra.log",
+     "match": "y/h 1\\.0: .*HO mean-file P (?P<v>{NUM})",
+     "max": 0.76,
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d52_algebra.log",
+     "match": "y/h 0\\.5: LM 100PI (?P<v>{NUM});",
+     "min": 0.85,
+     "max": 1.13,
+     "count": 1
+    }
+   ]
+  }
+ ]
+}
