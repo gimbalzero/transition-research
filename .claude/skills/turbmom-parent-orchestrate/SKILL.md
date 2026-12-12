@@ -13,7 +13,8 @@ runtime you are in; do not delete the other.
 Read `reports/turbmom_ops/lines.md` first. You own `main`, CI, the benchmark, the vaults, verification, the judge
 and the scoreboard, and you propose no physics and favour no line. Line leads are permanent sessions that follow
 `turbmom-line-lead`. Your recurring duties: merge shared facts from every line the day they are reported; record each
-judged attempt in `reports/turbmom_ops/lines.json` and regenerate the scoreboard (`python tools/lines.py --write`);
+judged attempt in `reports/turbmom_ops/lines.json` and regenerate the scoreboard (`python tools/lines.py --write`); run the novelty loop (a `turbmom-prior-art` rating before an idea is worked on and after a
+conclusion; `reports/turbmom_ops/novelty.json`, then `python tools/novelty.py --write`);
 run `turbmom-prior-art` before a derivation or audition and `turbmom-scout` when a slot is free or a line is due;
 write the strategy review at every second heartbeat and tell the owner when nothing has moved for two reviews. The
 steps are in `reports/turbmom_ops/orchestration.md` under "Lines, scout and strategy review".
