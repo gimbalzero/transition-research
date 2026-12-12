@@ -2475,3 +2475,59 @@ at x = 144 cm).
 range of ρ is reported instead of a second pool.
 
 **Script:** `sketches/a24_h6_wallblock.py`, committed before its single run.
+
+**Audition 24 (eighth test, H6 wall blocking, frozen at 0dc586c), one run.** The script is
+`sketches/a24_h6_wallblock.py`, committed at 5db2e8d before the run, with its `.log`.
+
+**By the frozen rule (window 0.1):**
+- **Part 1: H6 is REFUTED.** All 8 Tier-A plane flows are scorable. Mehta SHL02 C05 (r = 0.9) reads **1.05**, which
+  is ≤ 1.1. The others:
+
+  | Flow | Statistic |
+  |---|---|
+  | RM94 SHL05 case 1 | 1.56 |
+  | RM94 SHL05 case 2 | 1.46 |
+  | RM94 SHL05 case 3 | 2.24 |
+  | Mehta C01 (r = 0.5) | 1.72 |
+  | Mehta C02 | 1.65 |
+  | Mehta C03 | 1.28 |
+  | Mehta C04 | 1.35 |
+
+  Reported separately:
+  - The HCG round jet reads 1.69.
+  - Tier B: vRH14 2.41 and Cimarelli21 2.04. Neither is ≤ 1.1 in all three windows.
+- **Part 2, semi-blind: H6 is supported as frozen.**
+  - The pooled ρ(d_wall/δ_ω, statistic) is **+0.64** over 676 stations in 37 cases. The reader-wall fork gives +0.64,
+    and leave-one-case-out gives +0.62 to +0.67.
+  - The bin medians are monotone: 1.47, 1.67, 1.73, 1.90, 2.08.
+  - Within-case, ρ is positive in **26 of 31** hills (median +0.29).
+  - Forks: window 0.05 gives ρ +0.67 and 25/31; window 0.2 gives ρ +0.57 and 25/31.
+
+**Reading:**
+- **H6 as frozen is dead.** One Tier-A plane flow sits at the attached level. The frozen rule wins, and this is not
+  re-litigated here.
+- **The refuting flow is the least stable reading in the set.**
+  - Across the window forks Mehta C05 reads 0.00, 1.05 and 1.69. The Mehta measured profiles as a group swing
+    0.00-1.21 at window 0.05 against 1.42-1.90 at window 0.2.
+  - The DNS mixing layers move 1.40-2.80 across the forks and never fall below 1.40.
+  - At the primary window the Mehta statistic falls monotonically with the velocity ratio: 1.72, 1.65, 1.28, 1.35 and
+    1.05 for r = 0.5 to 0.9. Mehta's own title points at the splitter-plate wake, whose influence grows as r → 1.
+  - These are post-hoc observations. They do not change the verdict.
+- **What the test did establish, with all three windows agreeing:**
+  - **Wall-free flows with no acceleration history carry the excess.** All three DNS mixing layers read ≥ 1.40, the
+    round jet 1.69-1.93, and both digitised jets ≥ 1.02 (≥ 2.0 in two of three windows).
+  - This contradicts **R2, the weak H1**, which needs acceleration and predicted ≤ 1.1. R2 is dead for the DNS flows.
+  - It also contradicts **R1, crest geometry**, which predicted no excess without a crest.
+  - Within-case trends are positive in about 80% of the hills, where crest geometry is fixed. That is a second
+    strike against R1.
+- **Re-framing that the data now force:** the a17 "excess" is the **free-shear default**. What needs explaining is
+  its *suppression* in the attached layers that define the reference surface, and in the flat-plate bubbles
+  (0.68-0.75, d_wall/δ_ω ≈ 0.5-0.64).
+  - The ordering with d_wall/δ_ω is strong, pooled and within-case.
+  - The frozen saturating form fails on one measured flow.
+  - R4 ("detached shear per se") is not separated from a wall-distance variable: Part 1 is mostly high, and the
+    within-case trends are positive.
+- **The open question is narrower:** is a wall-free layer that reads at the attached level (Mehta C05) physical, from
+  the splitter-plate wake at r = 0.9, or measurement noise? A decisive next test needs wall-free DNS with uv profiles
+  that are not in the repository yet (the Moser, Rogers & Ewing wake profiles; a spatial or temporal plane jet or wake
+  DNS with tabulated U and uv). Its reliability rule (window stability) must be frozen before it is read.
