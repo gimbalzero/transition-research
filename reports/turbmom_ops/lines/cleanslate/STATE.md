@@ -62,3 +62,10 @@ production matches −uv dU/dy to within 1.6%. T10 relied on this.
 ## Next
 
 No new freezes until the coordinator's review is written.
+
+## 2026-12-12: after the formal review (eighth strategy review)
+
+The line continues, narrowed: no more textbook rows and no closure law for T. Task: make torque_score claim-grade as a
+reference table. The plan is `PLAN_torque_reference.md`, a draft for the discriminator and the judge; nothing has
+been run on DNS data. Its key new element is a closure-free noise floor from the exact identity
+∬T dA = ∮(ΩU − ν∇Ω)·n ds. The selection-principle statement has gone to the coordinator for the prior-art agent.
