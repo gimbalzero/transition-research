@@ -651,3 +651,18 @@ on its lead's recommendation; the owner's question on exact nonlinear constraint
 and logged as backlog I14, not admitted (published bounds miss Couette friction by 11-16 times). Only `wildcard` is
 active (I12 audition, sketches pushed, report awaited). R105 control replays and R106 (preliminary verdict pushed,
 R5 running) have not reported finals.
+
+**Status note, 2026-12-12 08:45 UTC (heartbeat, fifth strategy review written).** The bar is 45.2% and held-out 1/8, both unchanged. CI is green.
+
+Merged since the last note:
+- R105 (wall-jet march NON-UNIQUE; assumption 59 broken; coordinator replay 10/10 OK);
+- D52 (wildcard I16 closure; a judged negative after three judge reports);
+- the Hoyas-Oberlack Couette-2000 budget data audit (ledger #1's Couette-2000 entries unreliable; data README warning);
+- the scout report c (I17, I18) and the hump HUNT (a κd cap is not what fails at the hump stress peak).
+
+I17 was killed (prior art plus its kill test), and A8 and F2 were killed or dropped. All three challenger lines are benched with return conditions. R106 is running its last check (R5), and R105's six long control replays are pending; archive the R105 child after they are recorded.
+
+Next, per the fifth review:
+- judge R106, then one judged rescoring that labels each row as physics, numerics or infrastructure;
+- commit the full 2-D hump PIV field;
+- the owner to run the Codex second opinions for D45, D48 and D51.

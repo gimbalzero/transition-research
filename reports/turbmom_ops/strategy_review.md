@@ -3,6 +3,36 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-12, about 08:50 UTC (fifth entry)
+
+1. **Movement.** There has been no movement for a fifth review: the bar is at 45.2% and the held-out score at 1/8.
+   - R105 is merged as a negative. The wall-jet march has two converged states, so those rows stay NOT CONVERGED and assumption 59 is broken.
+   - R106, the numerics audit of every other scored row, is still running its last check (R5).
+   - A data audit found that the Hoyas-Oberlack Couette Re_τ 2000 budgets are internally inconsistent. Ledger #1's Couette-2000 entries are now marked unreliable. No scored row uses those budgets.
+2. **Negatives in a row.** Since the fourth review:
+   - I12 and I13 were killed.
+   - I16 survived its audition, became D52, and was judged negative after three reports: the closure as a whole (A1-A4) is refuted on the committed Couette budgets.
+   - A8 was killed, F2 was dropped on paper (it is Bradshaw's 1973 interaction hypothesis), and I17 was killed: its separated half by prior art (a published EB-SMC hump bubble of about 0.63c) and its wall half by its declared test.
+   - The `wildcard` line has run nine auditions since its class-statement foundation closed. One passed (I16) and was then judged negative.
+   - D49 (`stability`) was merged as a scoped negative.
+3. **Due for change.** All three challenger lines are now benched, each with a written return condition:
+   - `stability`: a concrete operator use that decides a scored row. The cylinder route via the self-consistent model was reviewed and declined: there is no committed mean field, the stress is mostly incoherent at Re 3900, and there is no solver.
+   - `nonlocal`: a plane-jet DNS with a resolved axis.
+   - `wildcard`: a charter whose a-priori test gets both the channel τ/k and the Couette-core τ/k rise with one constant set, or one aimed at a separated row.
+   - No candidate in the backlog meets any of these. I18 (solved large-scale motions) needs a 3-D solver that does not exist.
+4. **The frame.** This week's negatives are consistent and now quantitative:
+   - In the Couette core, τ/k is not a local function of P/ε (judged).
+   - No single-energy local link fits the channel and Couette together.
+   - Neither superposition with a constant structure ratio nor LRR-IP elliptic relaxation of the uv redistribution reproduces the Couette-core τ/k rise. The uv budget is nearly degenerate, which amplifies a 10-25% error in the redistribution into a 50% error in τ.
+   - On the separated family, the hump HUNT refuted the idea that a wall-distance cap is what fails. The measured length is 16-71% of κd at the stress peak, and SA's own peak length is 1.2-1.6 times too short with no cap active. Published RSMs fail the hump bubble too.
+   - Together: the cheap closure classes are exhausted on the rows that decide the bar. What is left is either a different kind of object (solved coherent motions, I18), or an honest account of what the instrument can score.
+5. **Recommendation.** Stop opening new lines until the instrument is sound. Then spend effort where the bar is currently wrong, not where a rule is missing:
+   - (i) When R106 reports: judge it, then run one judged rescoring that labels every failing row as physics, numerics or missing infrastructure (the marched plane wake among them). No row is changed except through that judged result.
+   - (ii) Obtain the full 2-D hump PIV field. It is published on the CFDVAL2004 page and not yet committed. It would decide whether the near-wall excess over κd in separated flow is a length or a transport effect, the one separated-family question the data can still answer cheaply.
+   - (iii) Ask the owner to run the Codex second opinions owed on D45, D48 and D51.
+   - (iv) Reopen a line only when its return condition is met. A scout call seeded with the five carried facts and the hump HUNT may be made once (i) has landed.
+   This changes the direction (consolidation instead of new auditions), not the goal or the benchmark. The owner is told, because no line has moved the bar or the held-out score for five reviews, all three challenger lines are benched, and the review recommends a change of direction.
+
 ## 2026-12-12, about 04:45 UTC (fourth entry)
 
 1. **Movement.** None for a fourth review: bar 45.2%, held-out 1/8. The numbers behind the bar have weakened. R105
