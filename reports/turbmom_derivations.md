@@ -4350,75 +4350,50 @@ a two-case ODE integration; the source-2 algebra). No flow solver.
 
 **10. After the test.** (empty)
 
-## D50 (2026-12-12). The spatial/temporal plane-jet factor on the axis: what carries it, the mixing length or the profile curvature? Status: OPEN (draft by the `nonlocal` lead on branch `line/nonlocal`, for judge DERIVATION; nothing run on the predictions). Follows D46 (reduction of the wake/jet row to S_T/S_spatial) and D45; screen-grade background in `lines/nonlocal/STATE.md` (S9-S13, R1).
+## D50 (2026-12-12). The spatial/temporal plane-jet factor on the axis: what carries it, the mixing length or the profile curvature? Status: NEGATIVE (closed by its author after judge DERIVATION report 1, UNSOUND, `reports/turbmom_ops/judge/D50_derivation.md`). The reading "one axis mixing length per √k in both classes, with a flatter spatial axis" is refuted: its primary prediction P1 is contradicted by committed data, and its secondary prediction P2 was already settled by a committed log. What survives is the identity E1, the check E2 and the measured F. Revision 1 of the `nonlocal` lead, branch `line/nonlocal`.
 
-**1. Question and literature.** At equal turbulence intensity, the spatial plane jet spreads faster than the temporal
-plane jet (equivalently, by D46 E1, the small-deficit wake). The factor F = (S/√k₀)_spatial / (S/√k₀)_temporal, with
-k₀ the turbulent kinetic energy on the axis over U_s², is about 1.7 in the committed data. Which part of the closure
-problem carries it? Literature: Ghosal & Rogers (1997) and van Reeuwijk & Holzner (2014) on initial-condition-dependent
-temporal states; Stanley, Sarkar & Mellado (2002) and Er, Laval & Vassilicos (2023) for the DNS used here; Pope (2000)
-for uniform-ν_t solutions. No source found that states the axis identity below or compares the two classes this way.
+**1. Question.** At equal turbulence intensity the spatial plane jet spreads faster than the temporal one: F =
+(S/√k₀)_spatial / (S/√k₀)_temporal ≈ 1.7, with k₀ the turbulent kinetic energy on the axis (D46 reduced the wake/jet row
+to this pair). Is the factor carried by the axis mixing length or by the shape of the mean profile? D46 E1 makes the
+temporal wake and the temporal jet one equation set; the MRE wake values sit 12-14% from the temporal jets (S12,
+screen-grade), so they are left out here.
 
-**2. Governing equations.** As D46 §2: thin-layer mean momentum, temporal and spatial; the k equation enters only
-through the realised k (nothing below depends on how k is computed). Similarity forms with half-width y_1/2 (U = U_s/2),
-f(0) = 1, f smooth and even, κ ≡ |f″(0)|. Definition: Λ₀ ≡ ν_t(0)/(√k₀ y_1/2), the axis mixing length per unit
-intensity, for data or for any closure with ν_t finite on the axis.
+**2. Governing equations and definitions.** D46 §2: thin-layer mean momentum, normal-stress terms neglected,
+self-similarity. f(0) = 1, κ ≡ |f″(0)|, ν_t(0) finite. Dimensional definitions: Λ₀ ≡ ν_t(0)/(√k₀ y_1/2) with k₀
+dimensional; written with k₀ in units of U_s², S = √k₀ Λ₀ κ (temporal) and 2√k₀ Λ₀ κ (spatial).
 
-**3. Exact consequences** (`validation/turbmom_d50_axis_factor.py`, `.log`).
-- E1 (axis identity, sympy). Expanding the identities of D46 (E2: |u′v′|/U_s² = S_T ξ f; E4: (S/2) f F) and
-  τ = ν_t ∂U/∂y to first order in ξ: S_T = √k₀ Λ₀ κ_T / U_s and S_S = 2 √k₀ Λ₀ κ_S / U_s, hence
-  **F = 2 (κ_S/κ_T)(Λ₀,S/Λ₀,T)** exactly, for any closure and any data with ν_t(0) finite.
-- E2 (check). Uniform ν_t (sech² spatial, Gaussian temporal, Pope 2000): F = 2 κ_sech/κ_gauss = 2.2414 = 1/0.4461,
-  D45's ratio.
-- The round jet in still fluid has the same axis form (G = ∫ξf ≈ ξ²/2): S = 2 √k₀ Λ₀ κ / U_s (derived in §5; checked
-  in the script when the prediction is run, not before).
+**3. What holds** (`validation/turbmom_d50_axis_factor.py`, `.log`).
+- E1 (sympy). Under thin-layer self-similarity with ν_t(0) finite and f″(0) ≠ 0: F = 2 (κ_S/κ_T)(Λ₀,S/Λ₀,T). For
+  data, Λ₀ is defined through E1, so the identity holds by definition there; it is informative only when Λ₀ or κ is
+  measured independently.
+- E2. Uniform ν_t (sech² spatial, Gaussian temporal) gives F = 2.2414 = 1/0.4461, D45's ratio.
+- The round jet in still fluid has the same axis form, S = 2√k₀ Λ₀ κ (τ/U_s² = S G f/ξ with G ≈ ξ²/2; re-derived
+  by the judge, not checked in the script).
+- Measured F = 1.65 (axis k) and 1.71 (peak k) under the definitions of the script (GW76, Stanley DNS, vRH,
+  Cimarelli, Er; S of the half-width; the stated S values).
 
-**4. Assumptions.**
-| | Statement | Why | Where it fails |
-|---|---|---|---|
-| A1 | Self-similarity of mean, stress and k in each data set used | the sources state it for their windows | development regions; Er's K₀/R₀ drifts after t/T_ref 80 |
-| A2 | ν_t finite and the profile smooth on the axis (κ defined) | the data show flat ν_t near the axis (HCG; Result 57) | closures with ν_t(0) = 0 (E1 then reads 0 = 0) |
-| A3 | Curvature κ from a fit of f against ξ² on 0 < ξ ≤ 0.5 | a short range keeps the ξ⁴ term small | the GW76 table is coarse: κ moves 0.43-1.07 with the range (log) |
-| A4 | The data definitions are consistent: S of the half-width; k = (u′² + v′² + w′²)/2 on the axis (peak reported too) | stated per source in the script | Stanley's v′ (+20%, its forcing); Er centreplane only |
-Nothing is calibrated.
+**4. What failed.**
+- The data reduction does not separate Λ₀ from κ: Λ₀ was only inferred through E1, so "one Λ₀ ≈ 0.19" restated
+  κ_S/κ_T ≈ F/2. The curvatures were weak: the GW76 table gives κ 0.43-1.07 with the fit range (5 points at ξ ≤ 0.5,
+  three decimals); Stanley reused GW76's κ; vRH's (and Er's) κ came from R79's fitted c, not an axis measurement; the
+  two temporal curvatures differ by 38%. The band centre 0.187 was itself fitted at the freeze.
+- P1 (frozen: HCG round jet Λ₀ in 0.16-0.22) is contradicted by committed data that I did not list as SEEN:
+  `data/round_jet_hcg1994/README.md` gives ν_t/(√k r_1/2) = 0.10 on the axis, and the judge's evaluation with the
+  script's own fit gives Λ₀ = 0.092-0.095. The reading "one axis mixing length per √k" is refuted for the round jet.
+- P2 (frozen: Result 74's k-L, W ratio 0.85-0.95, κ ratio 0.95-1.20, F 1.6-2.2) was already settled by
+  `validation/turbmom_r74_kwidth.log` (not listed as SEEN): F_kL = 2.18, W_S/W_T = 1.016 (outside its band), implied
+  κ ratio 1.07. Recorded as a fact: this one-scale closure gives F about 2.2, the uniform-ν value, against 1.7 measured.
+- The class statement of the draft was inconsistent with its own E3 and is withdrawn. P3 (k-ε) is withdrawn as
+  non-discriminating (k-ω's 1.74 already seen; k-ε not implemented).
 
-**5. Derived results** (D1, E3 of the log; screen-grade inputs: GW76, Stanley, vRH, Cimarelli, Er directories).
-- F = 1.65 (axis k) and 1.71 (peak k).
-- Axis curvature (range 0.5): GW76 0.95; temporal vRH fit 1.10, Cimarelli 1.51. κ_S/κ_T = 0.73 (0.68-0.85 over fit
-  ranges 0.4-0.7). Implied Λ₀,S/Λ₀,T = F/(2κ_S/κ_T) = 1.13 (0.97-1.21). Median Λ₀: spatial 0.187, temporal 0.196.
-- Reading: within the curvature uncertainty, the data are consistent with **one axis mixing length per √k in both
-  classes (Λ₀ ≈ 0.19)**, with the factor carried by the profile: the spatial jet is flatter on the axis. They are not
-  consistent with equal curvature and equal Λ₀ (F would be 2.0), and only weakly consistent with Λ₀ carrying all of it.
-- E3: for a closure with Λ₀ = C W (Result 74's k-L, W the stress-weighted width), at equal Gaussian f the identities
-  alone give W_S/W_T = 0.901, i.e. F = 1.80 κ_S/κ_T.
-- Class statement (what follows): for every closure whose Λ₀ is the same functional of the normalised profile in both
-  classes, F = 2 κ_S/κ_T (1 + O(Δf)); such a closure passes the factor only if its solutions are flatter on the axis in
-  the spatial class by about the measured κ_S/κ_T ≈ 0.7-0.85. Uniform ν_t does the opposite (κ_S/κ_T = 1.12).
+**5. Lesson (process).** Before freezing a prediction, every committed file and log was not searched for the
+quantity (`grep` of data/ and validation/). Both predictions failed blindness that way.
 
-**6. Predictions (frozen here, before any run).**
-- P1 (data, primary). Round jet, Hussein, Capp & George (1994) LDA fits (`data/round_jet_hcg1994/profiles_lda.csv`):
-  Λ₀ = S/(2 √k₀ κ) with S = 0.094, k₀ and κ from the fits (κ on 0 < η/η_1/2 ≤ 0.5), lies in **0.16-0.22** (the
-  spatial plane-jet median 0.187 ± 15%), i.e. one axis mixing length per √k also for the round jet. SEEN: I have seen
-  the first rows of that file (U, k on the axis) but have not computed κ or Λ₀.
-  - Prediction uncertainty ±15% (the spread of Λ₀ between the plane sources). Measurement spread: HCG's LDA against
-    stationary hot wire (S 0.094 vs 0.102), ±8%. Numerical error: curvature fit range, reported as in D1.
-  - Falsified if Λ₀ lies outside 0.16-0.22 by more than the measurement spread.
-- P2 (closure, secondary, coordinator's request). Result 74's k-L (closure "kl", its published constants, sim_n of
-  the scorecard): its own Λ₀ ratio W_S/W_T in **0.85-0.95**, and its axis-curvature ratio κ_S/κ_T in **0.95-1.20**
-  (a one-scale closure without a shape mechanism does not flatten the spatial axis), hence F_kL in **1.6-2.2**. The
-  class statement is falsified if k-L's κ_S/κ_T < 0.9 while its Λ₀ ratio stays in 0.85-0.95.
-- P3 (out of class, tertiary). A standard k-ε (Launder & Spalding constants, as published) gives F in 1.5-2.0. Not
-  independent of the k-ω result already seen (F 1.74, S10), and k-ε is not in the code base: adding it is a separate
-  implementation behind an option.
+**6. SEEN** (complete, as far as the author knows): R79; D45; D46; S7-S13 and R1 of the `nonlocal` STATE (screen-grade);
+k-ω S10 numbers; the data directories of §3; `data/round_jet_hcg1994/README.md` and `profiles_lda.csv`;
+`validation/turbmom_r74_kwidth.log`; the first rows of Weygandt & Mehta (1989).
 
-**7. SEEN.** All data of §5; S9-S13 and R1 (screen-grade); k-ω's F = 1.74 (S10); the first rows of the HCG and
-Weygandt & Mehta files (the latter enters only as a consistency check, not used here).
+**7. Unresolved.** What carries the factor F ≈ 1.7. A spatial plane-jet mean profile with fine axis resolution, and the
+MRE mean profiles, would allow κ to be measured independently of E1.
 
-**8. Unresolved.** The curvature of the coarse GW76 table (A3); a spatial DNS mean profile with fine axis resolution
-would decide whether κ_S/κ_T ≈ 0.7-0.85 is real. Why the spatial jet is flatter on the axis (spatial development,
-entrainment) is not addressed. The Λ₀ of the MRE wakes needs their mean profiles (not committed).
-
-**9. Check script.** `validation/turbmom_d50_axis_factor.py`, `.log`: E1 (sympy), E2, D1 with the curvature
-sensitivity, E3. P1-P3 are not evaluated in it.
-
-**10. After the test.** (empty)
+**8. Check script.** As before; E1, E2, the measured F and the curvature sensitivity. No prediction is evaluated.
