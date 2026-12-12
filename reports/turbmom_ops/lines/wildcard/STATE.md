@@ -382,3 +382,9 @@ nu_t,inf/nu in {1e-3, 1e0, 1e2} for the three mixing layers.
 - KEEP if some setting brings the spread below 1.8; then check the same setting on the plane jet, round jet and wake
   before anything else, and ask for a prior-art check (Kok 2000 TNT; Wilcox 2006/2008 on free-stream sensitivity;
   Menter's SST) before a second sketch.
+
+**C_mono ordering check (2026-12-12, screen-grade, `sketches/a4_mono_ordering.py` + `.log`).** At the plane jet's S,
+five members with N(xi, f) non-increasing in xi (1/(1 + 2 xi); exp(-xi^2) f; a tenfold step down at xi 0.5;
+l ~ 1 - 0.5 xi; (1 + xi)^-3 exp(2 f)): R_round < R_plane and X_round > X_plane along q to f = 0.45, X_round(1/2)
+1.012-1.023, S_round/S_plane 1.041-1.062. The proof's ordering holds on every member tested. The extension stays
+parked (coordinator, 2026-12-12: a third negative on the same row; weigh against a positive mechanism).
