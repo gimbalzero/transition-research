@@ -302,3 +302,25 @@ tests fail. E(32) ≥ E(20) within reading error at four of five heights: the ex
 x/H 20 it ranges from 1.04 to 1.48. That looks like a different equilibrium of the recovering layer (a uniform
 factor, as if κ were about 0.52, or an origin shift of y), not the fading imprint of the shear layer. A fading
 upstream kernel of the line's kind does not explain the L7 excess on these data. Stopped here as instructed.
+
+### 2026-12-12, sketch S7 declared (before running): D46 item (iii), how different are the spatial and temporal jet profiles?
+
+Owner instruction of 2026-12-12: keep researching autonomously; the coordinator is told. The line stays benched for
+the scoreboard; this is sketch-lane work on D46's open item (iii), screen-grade.
+**Question.** A closure on the cross-stream mean profile (local or non-local in y), scaled by U_s and y_1/2, assigns
+ν_t/(U_s y_1/2) as a functional of the normalised profile f(ξ). If the measured spatial and temporal plane-jet
+profiles are nearly the same f, such a closure gives them nearly the same ν_t/(U_s y_1/2), while the momentum
+identities (D46 E2, E4) applied to the measured rates require ν_T/ν_S of about 1.35 on the axis rising outward. The
+ratio of the two relative differences is the sensitivity (gain) the closure functional must have.
+**Data.** Spatial: Gutmark & Wygnanski (1976), AGARD SHL31 (`data/free_shear_agard/SHL31_planejet.dat`), U/U_c vs
+y/y_1/2. Temporal: van Reeuwijk & Holzner (2014) U fit (R79, c = 0.146) and digitised panel b; Cimarelli et al.
+(2021) fig. 4 U (z in Kolmogorov units, normalised here by its own half-width).
+**Measures.** (1) δ_f = max |f_T − f_S| over 0 ≤ ξ ≤ 2, and the L2 difference. (2) Required ν_T/ν_S(ξ) from the
+identities with each flow's own measured f and the rates S_T = 0.071, S_S = 0.105 (spatial band midpoint; GW76
+reports 0.10). (3) Gain G = |ln(ν_T/ν_S)| / (δ_f in L2 relative norm), at ξ = 0.5, 1, 1.5.
+**Decision (declared).** If δ_f ≤ 0.03 (twice the digitising error) and G ≥ 10, record that (iii) is answered "only
+by a closure whose ν_t responds at least tenfold to profile-shape changes": fragile in the sense that the reading
+error of the data exceeds the shape signal, and recommend D46 (iii) be closed with that conditioning statement. If
+δ_f > 0.05, the shapes do differ and (iii) stays open: then report which feature (tails, curvature at the axis)
+carries the difference, as a lead for a non-local functional.
+Script `sketches/s7_profile_gain.py`. Time box one hour.
