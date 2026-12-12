@@ -431,3 +431,8 @@ faster than the temporal-jet DNS (0.110 against 0.071). It passes the wake/jet r
 reaches almost up to its over-energised value. This is the reference model; no claim for this line.
 `converged = False` on every solve: S stationary to 7 digits; the stop test's ν_t and edge terms sit at a 2e-4 noise
 floor (`sketches/s10_conv_verbose.py`); reported to the coordinator for the numerics audit.
+
+**Note (2026-12-12): Reynolds number inside the temporal DNS class.** Re_λ: Cimarelli 2021 about 50, vRH 2014 about
+100, da Silva & Pereira 2008 about 120 (Crossref abstract; paper not read). Their k_peak/U_c²: 0.127, 0.129, 0.073.
+Not monotone in Re_λ (50 and 100 agree), so Reynolds number alone does not explain dSP's low value; initial
+conditions or the dSP normalisation remain the candidates. Nothing follows until the dSP paper is read.
