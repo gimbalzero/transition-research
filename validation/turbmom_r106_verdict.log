@@ -1,5 +1,5 @@
 Result 106 verdict: convergence audit of the scored rows (frozen classification of reports/turbmom_results/R106.md)
-base commit c44ceff52451b27c264c4c5974ddaacc8789adc9; configurations read: R0, R1, R2y, R2x, R2xy, Rn, Rw
+base commit c44ceff52451b27c264c4c5974ddaacc8789adc9; configurations read: R0, R1, R2y, R2x, R2xy, Rn, Rw, R5
 d(a, b): error rows (1 + a)/(1 + b) - 1, else a/b - 1; B = R1 (R0 where the economy rule took R1 as R0); Vf = R2xy where run, marched rows B + (R2y - B) + (R2x - B), otherwise R2y; d(R2x, B) = 0 for rows with no step knob
 values: error rows in %, spreading rates and ratios as they are; comparisons use the full-precision JSON values
 
@@ -347,11 +347,11 @@ values: error rows in %, spreading rates and ratios as they are; comparisons use
 | S-A | zpg:3626 | +4.6%† ✗ | +4.575 | +4.575 | +4.569 | +2.215 | +2.210 | -2.26% | NOT CONVERGED | GRID-x | EDGE | band no -> yes |
 | S-A | zpg:3969 | +5.7%† ✗ | +5.709 | +5.709 | +5.702 | +3.040 | +3.035 | -2.53% | NOT CONVERGED | GRID-x | EDGE | - |
 | S-A | zpg:4061 | +6.0%† ✗ | +5.966 | +5.966 | +5.959 | +3.216 | +3.211 | -2.60% | NOT CONVERGED | GRID-x | EDGE | - |
-| S-A | S:round_jet | 0.3738*† ✗ | 0.37377 | 0.37000 | 0.26800 | (no step knob) | 0.26800 | -27.57% | NOT CONVERGED | CAP, GRID-y, CYCLE | - | - |
-| S-A | S:plane_wake | 0.3108*† ✗ | 0.31080 | 0.30941 | 0.25531 | (no step knob) | 0.25531 | -17.48% | NOT CONVERGED | CAP, GRID-y, CYCLE | - | - |
+| S-A | S:round_jet | 0.3738*† ✗ | 0.37377 | 0.37000 | 0.26800 | (no step knob) | 0.26800 | -27.57% | NOT CONVERGED | CAP, GRID-y, CYCLE, BRANCH | - | - |
+| S-A | S:plane_wake | 0.3108*† ✗ | 0.31080 | 0.30941 | 0.25531 | (no step knob) | 0.25531 | -17.48% | NOT CONVERGED | CAP, GRID-y, CYCLE, BRANCH | - | - |
 | S-A | S:mix0 | 0.1533† ✗ | 0.15326 | 0.15326 | 0.15178 | 0.12998 | 0.12985 | -15.27% | NOT CONVERGED | GRID-x | EDGE | - |
-| S-A | ratio:wake_jet | 2.17*† ✗ | 2.16693 | 2.15722 | 1.77917 | (no step knob) | 1.77917 | -17.52% | NOT CONVERGED | CAP, GRID-y, CYCLE | - | - |
-| S-A | ratio:round_plane | 2.61*† ✗ | 2.60600 | 2.57969 | 1.86764 | (no step knob) | 1.86764 | -27.60% | NOT CONVERGED | CAP, GRID-y, CYCLE | - | - |
+| S-A | ratio:wake_jet | 2.17*† ✗ | 2.16693 | 2.15722 | 1.77917 | (no step knob) | 1.77917 | -17.52% | NOT CONVERGED | CAP, GRID-y, CYCLE, BRANCH | - | - |
+| S-A | ratio:round_plane | 2.61*† ✗ | 2.60600 | 2.57969 | 1.86764 | (no step knob) | 1.86764 | -27.60% | NOT CONVERGED | CAP, GRID-y, CYCLE, BRANCH | - | - |
 | Result 61 | zpg:1007 | -4.8% ✗ | -4.788 | -4.788 | -5.658 | -4.800 | -5.671 | -0.93% | CONVERGED | - | - | - |
 | Result 61 | zpg:1421 | -3.6% ✗ | -3.568 | -3.568 | -4.473 | -3.579 | -4.484 | -0.95% | CONVERGED | - | - | - |
 | Result 61 | zpg:2001 | -1.8% ✓ | -1.789 | -1.789 | -2.706 | -1.798 | -2.715 | -0.94% | CONVERGED | - | EDGE | - |
@@ -404,7 +404,7 @@ values: error rows in %, spreading rates and ratios as they are; comparisons use
 | k-w 2006 (blind) | 52 | 47 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 5 |
 | k-w 2006 (seen) | 17 | 12 | 5 | 0 | 0 | 0 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 8 |
 | S-A (blind) | 52 | 44 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 10 |
-| S-A (seen) | 14 | 6 | 8 | 0 | 0 | 4 | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 6 | 5 |
+| S-A (seen) | 14 | 6 | 8 | 0 | 0 | 4 | 4 | 4 | 0 | 4 | 4 | 0 | 0 | 0 | 6 | 5 |
 | Result 61 (blind) | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Result 61 (seen) | 42 | 12 | 30 | 0 | 0 | 0 | 12 | 0 | 0 | 2 | 0 | 25 | 0 | 2 | 7 | 13 |
 | K1 (blind) | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -459,23 +459,27 @@ values: error rows in %, spreading rates and ratios as they are; comparisons use
    S-A apg:m18n:1800: NOT CONVERGED GRID-y; d(R1,R0) +0.00%, d(R2y,B) +3.81%, d(R2x,B) -0.00%, d(Vf,B) +3.81% [Vf R2xy]; R2xy +1.421
    S-A apg:m18n:2100: NOT CONVERGED GRID-y; d(R1,R0) +0.00%, d(R2y,B) +3.65%, d(R2x,B) -0.00%, d(Vf,B) +3.65% [Vf R2xy]; R2xy +3.909
    S-A apg:m18n:2300: NOT CONVERGED GRID-y; d(R1,R0) +0.00%, d(R2y,B) +3.26%, d(R2x,B) -0.00%, d(Vf,B) +3.26% [Vf R2xy]; R2xy -1.792
-   S-A S:round_jet: NOT CONVERGED CAP,GRID-y,CYCLE; d(R1,R0) -1.01%, d(R2y,B) -27.57%, d(R2x,B) +0.00%, d(Vf,B) -27.57% [Vf R2y]
+   S-A S:round_jet: NOT CONVERGED CAP,GRID-y,CYCLE,BRANCH; d(R1,R0) -1.01%, d(R2y,B) -27.57%, d(R2x,B) +0.00%, d(Vf,B) -27.57% [Vf R2y]; R5 0.24970
        at R1 cap: R1 sigma.similarity (1 at cap 40000)
        at R1 cap: R2y sigma.similarity (1 at cap 40000)
        stop test: R1 last-10 spread 2.2e-01
-   S-A S:plane_wake: NOT CONVERGED CAP,GRID-y,CYCLE; d(R1,R0) -0.45%, d(R2y,B) -17.48%, d(R2x,B) +0.00%, d(Vf,B) -17.48% [Vf R2y]
+       branch: S:round_jet: R5 0.24970 vs R1 0.37000
+   S-A S:plane_wake: NOT CONVERGED CAP,GRID-y,CYCLE,BRANCH; d(R1,R0) -0.45%, d(R2y,B) -17.48%, d(R2x,B) +0.00%, d(Vf,B) -17.48% [Vf R2y]; R5 0.15608
        at R1 cap: R1 sigma.similarity (1 at cap 40000)
        at R1 cap: R2y sigma.similarity (1 at cap 40000)
        stop test: R1 last-10 spread 7.4e-01
+       branch: S:plane_wake: R5 0.15608 vs R1 0.30941
    S-A S:mix0: NOT CONVERGED GRID-x; d(R1,R0) +0.00%, d(R2y,B) -0.96%, d(R2x,B) -15.19%, d(Vf,B) -15.27% [Vf R2xy]; R2xy 0.12985
-   S-A ratio:wake_jet: NOT CONVERGED CAP,GRID-y,CYCLE; d(R1,R0) -0.45%, d(R2y,B) -17.52%, d(R2x,B) +0.00%, d(Vf,B) -17.52% [Vf R2y]
+   S-A ratio:wake_jet: NOT CONVERGED CAP,GRID-y,CYCLE,BRANCH; d(R1,R0) -0.45%, d(R2y,B) -17.52%, d(R2x,B) +0.00%, d(Vf,B) -17.52% [Vf R2y]
        at R1 cap: R1 sigma.similarity (1 at cap 40000)
        at R1 cap: R2y sigma.similarity (1 at cap 40000)
        stop test: inherited: R1 last-10 spread 7.4e-01
-   S-A ratio:round_plane: NOT CONVERGED CAP,GRID-y,CYCLE; d(R1,R0) -1.01%, d(R2y,B) -27.60%, d(R2x,B) +0.00%, d(Vf,B) -27.60% [Vf R2y]
+       branch: S:plane_wake: R5 0.15608 vs R1 0.30941
+   S-A ratio:round_plane: NOT CONVERGED CAP,GRID-y,CYCLE,BRANCH; d(R1,R0) -1.01%, d(R2y,B) -27.60%, d(R2x,B) +0.00%, d(Vf,B) -27.60% [Vf R2y]
        at R1 cap: R1 sigma.similarity (1 at cap 40000)
        at R1 cap: R2y sigma.similarity (1 at cap 40000)
        stop test: inherited: R1 last-10 spread 2.2e-01
+       branch: S:round_jet: R5 0.24970 vs R1 0.37000
    Result 61 apg:b1n:600: NOT CONVERGED NODE; d(R1,R0) +0.00%, d(R2y,B) -1.89%, d(R2x,B) -0.00%, d(Vf,B) -1.89% [Vf R2xy]; Rn -19.502; R2xy -19.171
    Result 61 apg:b1n:1500: NOT CONVERGED NODE; d(R1,R0) +0.00%, d(R2y,B) -1.49%, d(R2x,B) +0.00%, d(Vf,B) -1.48% [Vf R2xy]; Rn -5.314; R2xy -4.379
    Result 61 apg:b1n:1800: NOT CONVERGED NODE; d(R1,R0) +0.00%, d(R2y,B) -1.42%, d(R2x,B) -0.00%, d(Vf,B) -1.42% [Vf R2xy]; Rn -3.830; R2xy -2.796
@@ -501,13 +505,13 @@ values: error rows in %, spreading rates and ratios as they are; comparisons use
    Result 61 apg:m18n:1800: NOT CONVERGED GRID-y,NODE; d(R1,R0) +0.00%, d(R2y,B) -2.42%, d(R2x,B) -0.00%, d(Vf,B) -2.42% [Vf R2xy]; Rn +8.946; R2xy +10.567
    Result 61 apg:m18n:2100: NOT CONVERGED GRID-y,NODE; d(R1,R0) +0.00%, d(R2y,B) -2.06%, d(R2x,B) -0.00%, d(Vf,B) -2.06% [Vf R2xy]; Rn +9.808; R2xy +11.548
    Result 61 apg:m18n:2300: NOT CONVERGED NODE; d(R1,R0) +0.00%, d(R2y,B) -1.72%, d(R2x,B) -0.00%, d(Vf,B) -1.72% [Vf R2xy]; Rn +3.257; R2xy +4.834
-   Result 61 S:round_jet: NOT CONVERGED CYCLE; d(R1,R0) -0.00%, d(R2y,B) -0.00%, d(R2x,B) +0.00%, d(Vf,B) -0.00% [Vf R2y]
+   Result 61 S:round_jet: NOT CONVERGED CYCLE; d(R1,R0) -0.00%, d(R2y,B) -0.00%, d(R2x,B) +0.00%, d(Vf,B) -0.00% [Vf R2y]; R5 0.08554
        at R1 cap: R1 unify.symmetric (1 at cap 9000)
        at R1 cap: R2y unify.symmetric (1 at cap 9000)
        stop test: R1 last-10 spread 1.3e-02
-   Result 61 S:mix0: NOT CONVERGED GRID-y; d(R1,R0) +0.00%, d(R2y,B) -14.17%, d(R2x,B) +0.00%, d(Vf,B) -14.17% [Vf R2y]
-   Result 61 S:mix0.6: NOT CONVERGED GRID-y; d(R1,R0) +0.00%, d(R2y,B) -13.71%, d(R2x,B) +0.00%, d(Vf,B) -13.71% [Vf R2y]
-   Result 61 S:mix0.9: NOT CONVERGED GRID-y; d(R1,R0) +0.00%, d(R2y,B) -13.70%, d(R2x,B) +0.00%, d(Vf,B) -13.70% [Vf R2y]
+   Result 61 S:mix0: NOT CONVERGED GRID-y; d(R1,R0) +0.00%, d(R2y,B) -14.17%, d(R2x,B) +0.00%, d(Vf,B) -14.17% [Vf R2y]; R5 0.06308
+   Result 61 S:mix0.6: NOT CONVERGED GRID-y; d(R1,R0) +0.00%, d(R2y,B) -13.71%, d(R2x,B) +0.00%, d(Vf,B) -13.71% [Vf R2y]; R5 0.07106
+   Result 61 S:mix0.9: NOT CONVERGED GRID-y; d(R1,R0) +0.00%, d(R2y,B) -13.70%, d(R2x,B) +0.00%, d(Vf,B) -13.70% [Vf R2y]; R5 0.07207
    Result 61 ratio:round_plane: NOT CONVERGED CYCLE; d(R1,R0) -0.00%, d(R2y,B) +0.08%, d(R2x,B) +0.00%, d(Vf,B) +0.08% [Vf R2y]
        at R1 cap: R1 unify.symmetric (1 at cap 9000)
        at R1 cap: R2y unify.symmetric (1 at cap 9000)
@@ -548,6 +552,8 @@ values: error rows in %, spreading rates and ratios as they are; comparisons use
    Rn: bl.march 0/444399 at cap in 0/6 calls
       knob mismatches: 0
    Rw: komega.solve 0/23 at cap in 0/23 calls; sa.solve 0/23 at cap in 0/23 calls
+      knob mismatches: 0
+   R5: brentq 0/18000 at cap in 0/2 calls; sigma.similarity 5/5 at cap in 5/5 calls; sigma.similarity.bisection 0/170000 at cap in 0/5 calls; unify.mixing_layer 0/3 at cap in 0/3 calls; unify.symmetric 2/2 at cap in 2/2 calls
       knob mismatches: 0
 
 7. What the bar would read (REPORTED, NOT APPLIED): every NOT CONVERGED cell counted as failed, every CONVERGED cell scored on its Vf (band, the scorer's * from R1 or R2y); NOT TESTED (KNOB) and INCOMPLETE cells keep their committed mark; wall-jet rows (R105) and every out-of-scope row keep their committed mark; separated rows count as failed (no solver).

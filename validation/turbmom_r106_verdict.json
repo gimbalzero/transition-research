@@ -3790,7 +3790,7 @@
     "R2x": null,
     "Vf": 0.10695176975828649,
     "Vf_src": "R2y",
-    "R5": null,
+    "R5": 0.10686141225034507,
     "Rn": null,
     "Rw": null,
     "R2xy": null,
@@ -3823,7 +3823,7 @@
     "R2x": null,
     "Vf": 0.09150864267516855,
     "Vf_src": "R2y",
-    "R5": null,
+    "R5": 0.09127542103022858,
     "Rn": null,
     "Rw": null,
     "R2xy": null,
@@ -3856,7 +3856,7 @@
     "R2x": null,
     "Vf": 0.11035835305649348,
     "Vf_src": "R2y",
-    "R5": null,
+    "R5": 0.11041636333464443,
     "Rn": null,
     "Rw": null,
     "R2xy": null,
@@ -4007,7 +4007,7 @@
     "R2x": null,
     "Vf": 1.0318515841851514,
     "Vf_src": "R2y",
-    "R5": null,
+    "R5": 1.0332669296562462,
     "Rn": null,
     "Rw": null,
     "R2xy": null,
@@ -4040,7 +4040,7 @@
     "R2x": null,
     "Vf": 0.8556066242006114,
     "Vf_src": "R2y",
-    "R5": null,
+    "R5": 0.8541476208118692,
     "Rn": null,
     "Rw": null,
     "R2xy": null,
@@ -5818,7 +5818,7 @@
     "R2x": null,
     "Vf": 0.26800280640012203,
     "Vf_src": "R2y",
-    "R5": null,
+    "R5": 0.24969525752527622,
     "Rn": null,
     "Rw": null,
     "R2xy": null,
@@ -5826,7 +5826,8 @@
     "tags": [
      "CAP",
      "GRID-y",
-     "CYCLE"
+     "CYCLE",
+     "BRANCH"
     ],
     "notes": [],
     "knob": [],
@@ -5839,7 +5840,9 @@
      "R2y sigma.similarity (1 at cap 40000)"
     ],
     "cycle": "R1 last-10 spread 2.2e-01",
-    "branch": [],
+    "branch": [
+     "S:round_jet: R5 0.24970 vs R1 0.37000"
+    ],
     "committed_pass": false,
     "new_pass": false,
     "changes": [],
@@ -5853,7 +5856,7 @@
     "R2x": null,
     "Vf": 0.2553075998848488,
     "Vf_src": "R2y",
-    "R5": null,
+    "R5": 0.15608243466799698,
     "Rn": null,
     "Rw": null,
     "R2xy": null,
@@ -5861,7 +5864,8 @@
     "tags": [
      "CAP",
      "GRID-y",
-     "CYCLE"
+     "CYCLE",
+     "BRANCH"
     ],
     "notes": [],
     "knob": [],
@@ -5874,7 +5878,9 @@
      "R2y sigma.similarity (1 at cap 40000)"
     ],
     "cycle": "R1 last-10 spread 7.4e-01",
-    "branch": [],
+    "branch": [
+     "S:plane_wake: R5 0.15608 vs R1 0.30941"
+    ],
     "committed_pass": false,
     "new_pass": false,
     "changes": [],
@@ -6012,7 +6018,8 @@
     "tags": [
      "CAP",
      "GRID-y",
-     "CYCLE"
+     "CYCLE",
+     "BRANCH"
     ],
     "notes": [],
     "knob": [],
@@ -6025,7 +6032,9 @@
      "R2y sigma.similarity (1 at cap 40000)"
     ],
     "cycle": "inherited: R1 last-10 spread 7.4e-01",
-    "branch": [],
+    "branch": [
+     "S:plane_wake: R5 0.15608 vs R1 0.30941"
+    ],
     "committed_pass": false,
     "new_pass": false,
     "changes": [],
@@ -6047,7 +6056,8 @@
     "tags": [
      "CAP",
      "GRID-y",
-     "CYCLE"
+     "CYCLE",
+     "BRANCH"
     ],
     "notes": [],
     "knob": [],
@@ -6060,7 +6070,9 @@
      "R2y sigma.similarity (1 at cap 40000)"
     ],
     "cycle": "inherited: R1 last-10 spread 2.2e-01",
-    "branch": [],
+    "branch": [
+     "S:round_jet: R5 0.24970 vs R1 0.37000"
+    ],
     "committed_pass": false,
     "new_pass": false,
     "changes": [],
@@ -7871,7 +7883,7 @@
     "R2x": null,
     "Vf": 0.08553715202957739,
     "Vf_src": "R2y",
-    "R5": null,
+    "R5": 0.08553837899271007,
     "Rn": null,
     "Rw": null,
     "R2xy": null,
@@ -7904,7 +7916,7 @@
     "R2x": null,
     "Vf": 0.06623301003002732,
     "Vf_src": "R2y",
-    "R5": null,
+    "R5": 0.06630126256393336,
     "Rn": null,
     "Rw": null,
     "R2xy": null,
@@ -7936,7 +7948,7 @@
     "R2x": null,
     "Vf": 0.05414160391073126,
     "Vf_src": "R2y",
-    "R5": null,
+    "R5": 0.0630787751653652,
     "Rn": null,
     "Rw": null,
     "R2xy": null,
@@ -7971,7 +7983,7 @@
     "R2x": null,
     "Vf": 0.06131546549231327,
     "Vf_src": "R2y",
-    "R5": null,
+    "R5": 0.07105851994920298,
     "Rn": null,
     "Rw": null,
     "R2xy": null,
@@ -8005,7 +8017,7 @@
     "R2x": null,
     "Vf": 0.0622023941755211,
     "Vf_src": "R2y",
-    "R5": null,
+    "R5": 0.07207384063962151,
     "Rn": null,
     "Rw": null,
     "R2xy": null,
