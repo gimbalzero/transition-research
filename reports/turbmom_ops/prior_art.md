@@ -242,3 +242,19 @@ nobody re-derives it.
 - Not found: a source built on ∇²τ_tot/τ_tot or ∇² ln τ, a source that vanishes identically on parallel wall
   flows, or any test of a stress-curvature model on the round/plane jet pair.
 
+
+## Elliptic wall-blocking field as the attached/detached discriminator (2026-12-12)
+
+Report: [prior_art_reports/elliptic_blocking_field.md](prior_art_reports/elliptic_blocking_field.md) (verbatim). The
+checker read four sources in full and the rest as abstracts; primary papers were blocked.
+
+- The proposed field is the published elliptic-blending parameter α (α − L²∇²α = 1, α = 0 at walls, L from
+  k^{3/2}/ε with a Kolmogorov floor): Manceau and Hanjalić 2002, from Durbin's elliptic relaxation.
+- It is already used in eddy-viscosity models (BL-v²/k, Lag-EB k-ε) as a gate on terms that are not wall terms.
+- Known problems: the operator acts in the log layer, not only the sublayer; EB-SMC over-predicts the hump bubble
+  (1.30 against 1.11, a figure reading, unverified); v2-f recovers slowly after step reattachment.
+- Not found: any score on the flat-plate bubbles or on free shear flows; any α profile across a detached shear
+  layer; α evaluated on DNS to separate crest separations from flat-plate bubbles; α as the sole gate in a
+  one-equation or algebraic closure scored on walls, jets and wakes together.
+- Away from walls these models are said to revert to their homogeneous form (unverified), so the round-jet anomaly
+  would persist.
