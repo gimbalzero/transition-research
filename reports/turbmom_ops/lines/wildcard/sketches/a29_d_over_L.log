@@ -1,0 +1,13 @@
+python 3.13.18, numpy 2.5.3, scipy 1.18.1
+Coleman eps = nu <w'w'> (declared identity, accepted by the coordinator 18:55Z): it equals the pseudo-dissipation only up to the inhomogeneous term nu d2<u_i u_j>/dx_i dx_j, negligible away from walls at high Re but NOT checked here.
+control: no case with a tabulated eps also tabulates vorticity variance (Xiao: U, V, uu, vv, ww, uv, dissipation; LMK: profiles and budgets, no vorticity), so the eps / nu<w'w'> ratio cannot be checked on these data.
+change from the one-page proposal: the decisive pair Coleman C vs curved step is replaced by Coleman vs Xiao at matched d/delta_omega 0.5-0.8 (the curved step has no eps).
+nu used: Coleman A 2.500e-05, B 2.500e-05, C 1.250e-05
+stations scored: 608 of 610
+Coleman  n   57  median: statistic 0.701  d/delta_omega 0.614  d/L 1.053  L/delta_omega 0.585  alpha(1-D) 0.917  eta/L 0.005
+step     n    2  median: statistic 1.061  d/delta_omega 0.585  d/L 0.828  L/delta_omega 0.725  alpha(1-D) 0.682  eta/L 0.007
+Xiao     n  549  median: statistic 1.857  d/delta_omega 0.967  d/L 0.557  L/delta_omega 1.566  alpha(1-D) 0.524  eta/L 0.003
+matched d/delta_omega 0.5-0.8: Xiao n 175 median d/L 0.466 (L/delta_omega 1.459); Coleman n 47 median d/L 1.066 (L/delta_omega 0.582); ratio 0.44
+S1 (Xiao >= 2x Coleman at matched d/delta_omega): FAIL;  S2 (Coleman < step < Xiao in d/L medians 1.053, 0.828, 0.557): FAIL
+reported: pooled rho(d/L, statistic) +0.01; within Xiao +0.23; pooled rho(alpha, statistic) +0.15
+VERDICT (frozen): d/L-type field DEAD on first contact

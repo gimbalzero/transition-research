@@ -3086,3 +3086,37 @@ audition is screen-grade.
   contact.
 
 **Script:** `sketches/a29_d_over_L.py`, committed before its single run, after the coordinator's acknowledgement.
+
+**Sketch audition 29 result (frozen at 31705ea, GO 18:55Z; one run).**
+- **Script:** `sketches/a29_d_over_L.py`, committed at 61dbbea. The log statements were added at 609545e before the
+  run.
+- **Log:** `.log`, on the pinned interpreter.
+- **Coordinator's control:** no case with a tabulated ε also tabulates vorticity variance, so the ε/ν⟨ω′ω′⟩ check is
+  not possible. This is stated in the log.
+- **Change from the proposal:** the pair is Coleman against Xiao (not the curved step). This is labelled in the log.
+
+**By the frozen rule: the d/L-type field is DEAD on first contact.** S1 and S2 both FAIL, in the *opposite* direction
+from the one declared.
+- At matched d/δ_ω between 0.5 and 0.8, median d/L is **0.47 for Xiao against 1.07 for Coleman**, a ratio of 0.44
+  where ≥ 2 was required.
+- The class medians of d/L order as Coleman 1.05 > step 0.83 > Xiao 0.56. This is the exact reverse of the required
+  order.
+- Pooled ρ(d/L, statistic) is +0.01; within Xiao it is +0.23; ρ(1-D α, statistic) is +0.15.
+- The 1-D column α at the peak: Coleman 0.92, step 0.68, Xiao 0.52. The bubbles are the *least* blocked by this
+  measure.
+
+**Relabelling check, as frozen:** L/δ_ω at the peak is Coleman **0.58**, step **0.73** and Xiao **1.57** (1.46 at
+matched d/δ_ω).
+- The turbulence length does decouple from δ_ω between the classes, but in the direction opposite to the bubble
+  story.
+- The bubbles' turbulence is *small* against their shear thickness, and the crest layers' is *large*.
+- My paper premise was "lifted thick BL, so large L". It was wrong.
+
+**Post-hoc observation (not evidence, not a hypothesis yet):**
+- Across the three classes, L/δ_ω orders exactly with the statistic: (0.58, 0.70), (0.73, 1.06), (1.57, 1.86).
+- **Circularity warning:** the statistic is g = l_m/ℓ_τ, a mixing length against the stress-profile width. L/δ_ω is a
+  turbulence length against the shear-layer width. Both measure eddy size against layer width, so this ordering may
+  be the same quantity read twice.
+- Within the stations it orders weakly (pooled ρ of d/L +0.01).
+- It is recorded only so that it is not lost. Any use needs a paper argument that it is not a restatement of the
+  statistic.
