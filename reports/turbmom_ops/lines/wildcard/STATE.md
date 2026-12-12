@@ -1965,3 +1965,22 @@ Written before any search for, or look at, curved-step data. The station list is
 The reading is run once anyway, as the coordinator ordered. Its ratio is reported as information, not as a
 decision. One reading of it is logically informative even though the test cannot separate H1 from H2: a ratio
 ≤ 1.3 would go against H1 (acceleration present, yet no excess) as well as H2.
+
+**Audition 18 (frozen H1/H2 reading on the curved step), one run.** The script is
+`sketches/a18_curvedstep_frozen.py` (committed at 2580b25 before the run) with its `.log`.
+- **By the frozen rule: NON-DISCRIMINATING.** The precondition failed (inflow K up to 6.9e-6 at the ramp
+  shoulder), as recorded before the run.
+- **Ratio, reported as information:**
+  - (F) median 1.50 at window 0.1 (n 1355), which sits exactly on the H2 edge; 1.53 at 0.05 and 1.60 at 0.2.
+  - (P) 1.49, 1.26 and 1.55 (n 16, 33 and 8).
+  - Within the bubble, the upstream half is 1.67 (1.65, 1.90) and the downstream half 1.34 (1.33, 1.28). That is
+    not a split by the frozen definition (no half ≤ 1.3 with the other ≥ 1.5 at window 0.1).
+  - The ratio is not below 0.77.
+- **Reading.** The curved step carries the excess, like the hill and hump, and it also separates after a strong
+  convex-shoulder acceleration. That is consistent with H1 and H2 alike, so it discriminates nothing.
+- **What it does add.** All three flows that separate after strong acceleration over a smooth convex surface (hill,
+  hump, curved step) carry the excess. The one sharp-edge flow from a ZPG layer (step DNS) does not.
+- **A weak hint against H3 (age):** the excess is larger in the upstream half of the bubble (1.67) than in the
+  downstream half (1.34).
+- **To separate H1 from H2,** a fourth flow is still needed: either smooth, pressure-induced separation with no
+  upstream acceleration (e.g. a long, slowly diverging diffuser), or a sharp edge preceded by strong acceleration.
