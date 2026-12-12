@@ -1,9 +1,23 @@
 # What the 2-D mean equations leave free in the Reynolds stress (row A37, on paper)
 
 Line `cleanslate`, 2026-12-12, at the coordinator's request. Exact algebra only; every step is checked symbolically
-by [`sketches/a37_check.py`](sketches/a37_check.py) ([log](sketches/a37_check.log)). No data, no constants. Novelty is
-for the independent check to rate: the counting below is the turbulence form of the Airy stress function of plane
-elasticity, so a low rating is expected for the algebra. What may be of use to the project is the last section.
+by [`sketches/a37_check.py`](sketches/a37_check.py) ([log](sketches/a37_check.log)). No data, no constants.
+
+**Prior art (independent check, rated N1).** Perot & Moin (1996), "A new approach to turbulence modeling",
+*Proceedings of the CTR Summer Program 1996*, pp. 35-46 (open: NTRS 19970014654), read in full on 2026-12-12. They
+split the Reynolds force by a Helmholtz decomposition f = ∇·R = ∇φ + ∇×ψ: the turbulent pressure φ is absorbed in the
+mean pressure, and the turbulent vorticity ψ carries the stress's effect on the mean flow. For 2-D mean flows their
+eq. 7, ∇²ψ₃ = R₁₂,₂₂ − R₁₂,₁₁ + (R₁₁ − R₂₂),₁₂, is the torque T below: **T = ∇²ψ₃**, and their notation is used where
+it is the same object (R_ij = ⟨u'_i u'_j⟩ = τ_ij here). With one inhomogeneous direction ψ₃ = R₁₂, which is §2's thin-layer
+limit. They computed φ and ψ from DNS of a separating boundary layer and a backward-facing step. They found ψ₃
+enhanced in the separated shear layer by the streamwise inhomogeneity, and noted that the double differentiation
+"is only marginally resolved by the mesh". From the eddy-viscosity form they derive ψ ≈ ν_T ∇×u (their eq. 10b,
+neglecting second derivatives of ν_T) and call the DNS "consistent" with it by inspection of contours. Sliwinski &
+Rigas (2023) count four unknown fields for two equations (cited by the coordinator's check, not read here).
+**What this line adds** is not the algebra. It is a quantitative data comparison in separated flow: test T7r compares
+the torque that a scalar eddy viscosity implies, with ν_T taken from the data's own R₁₂ and strain, against the data's
+torque. It does so over 29 DNS bubbles, region by region, in a cell-integrated form that needs no second derivative.
+The independent check did not find this done, but did not search for it specifically.
 
 ## 1. The general statement
 

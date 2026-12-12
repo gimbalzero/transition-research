@@ -1,4 +1,6 @@
-"""cleanslate T7 (rows A37 section 3, A19), frozen in amendment 7. Screen-grade.
+"""WITHDRAWN 2026-12-12 before it was run; replaced by t7r_cell_torque_hills.py (amendment 8).
+
+cleanslate T7 (rows A37 section 3, A19), frozen in amendment 7. Screen-grade.
 
 Data: data/periodic_hills_parameterized_xiao2020 (29 DNS, Re_H 5600; 21 vertical columns per case at x_sep + k L/20
 across the main bubble as defined by its README; shared Cartesian y grid). For each case, columns k = 2..18:

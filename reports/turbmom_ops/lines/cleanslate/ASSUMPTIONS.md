@@ -346,3 +346,55 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
    Asked the coordinator whether the mean-deficit profiles (MRE fig. 4 or the source database) can be obtained
    lawfully and digitised; T6's A15 reading stays conditional until then.
 
+8. 2026-12-12. **T7 withdrawn before it was run** (it was frozen at c75dcd6 and never acknowledged or executed; the
+   script is kept, marked withdrawn). Reason: the coordinator's freeze requirements for the torque test (19:29 UTC)
+   crossed with T7's freeze. They ask for (1) a stated formation of T and a resolution rule, with an integrated form
+   preferred; (2) a comparison of the data's T against the T a scalar eddy viscosity implies on the same mean field,
+   with ν_t from the data's own τ_xy and strain; (3) regions graded separately; (4) a statement of what a fail would and
+   would not mean. T7 met (1) only pointwise, compared N rather than T, and pooled regions. T5b (amendment 7) stands
+   unchanged. Perot & Moin (1996) read in full before this freeze; cited in `A37_two_dimensional_freedom.md`. Their
+   notation: T = ∇²ψ₃, R_ij = ⟨u'_i u'_j⟩.
+
+   **T7r (A37 §3; A19), replacing T7.** Script `sketches/t7r_cell_torque_hills.py`, committed with this amendment.
+   Before freezing it was smoke-tested only on synthetic columns, with no committed data read.
+   - *Formation (integrated, first derivatives only).* Over a cell [x_j, x_{j+2}] × [y₁, y₂]:
+     - I_N = N(j+2, y₂) − N(j+2, y₁) − N(j, y₂) + N(j, y₁), with N = R₁₁ − R₂₂;
+     - I_yy = ∫[R₁₂,y(x, y₂) − R₁₂,y(x, y₁)] dx (trapezoid on columns j, j+1, j+2);
+     - I_xx = ∫[R₁₂,x(x_{j+2}, y) − R₁₂,x(x_j, y)] dy, with R₁₂,x centred from columns j ± 1;
+     - I_T = I_N + I_yy − I_xx = ∬T dA exactly.
+   - *Scalar eddy viscosity on the same mean field.* At each cell corner, ν_t = −R₁₂/(U,y + V,x) and
+     N_B = −4ν_t U,x; I_NB is the corner sum of N_B. Its R₁₂ is the data's by construction, so its cell torque differs
+     from the data's only by I_NB − I_N. The test therefore isolates the N-R₁₂ relation, not the level of ν_t. A cell
+     enters (b) only if all four corners have \|U,y + V,x\| ≥ 0.1 × the maximum of column j+1.
+   - *Data and cells.* `data/periodic_hills_parameterized_xiao2020`, 29 DNS at Re_H 5600, 21 columns over the main
+     bubble. x-edges at columns j and j+2 (j = 2…16). Cells are 0.2 H tall, stacked from 0.05 H above the highest
+     first fluid point of the nearby columns. A cell is kept if \|R₁₂\| at its centre is at least 0.1 × the column
+     maximum.
+   - *Regions*, by the sign of U at the cell centre:
+     - separated shear layer (U ≥ 0);
+     - recirculation (U < 0);
+     - recovery: **not covered**. No committed columns lie downstream of reattachment at this spacing; the Krank
+       stations are 1 H apart, Le-Moin-Kim has six stations, and the Coleman columns are about 1 Y apart. It is graded
+       "not covered".
+   - *Statistics* per case and region, counted only with at least 5 cells:
+     - F_N = rms I_N / rms I_yy;
+     - F_x = rms I_xx / rms I_yy;
+     - E = rms(I_NB − I_N) / rms I_T.
+     Each is graded on its median over cases.
+   - *(a) Thin-layer torque.* **Pass:** median F_N ≤ 0.10 and median F_x ≤ 0.10. **Fail:** median F_N ≥ 0.30.
+   - *(b) Scalar-eddy-viscosity torque.* **Pass:** median E ≤ 0.30. **Fail:** median E ≥ 0.70.
+   - *Resolution.* Two variants: (x) x-derivatives from columns j ± 2; (y) every other y point. A median that moves by
+     more than max(20% of itself, 0.02 absolute) under either variant makes that sub-test and region inconclusive.
+     The pointwise forms are not graded.
+   - *What a fail would mean, and would not.*
+     - (a) fail: in these bubbles the normal-stress difference supplies 30% or more of the torque. A rule validated
+       only on parallel and thin-layer rows has then not been tested on a leading part of what it puts into a
+       separated flow (A36, A37). This does **not** mean that such a rule fails the separated rows: its implied N may
+       happen to be right. Nor does it say anything about its shear-stress level.
+     - (b) fail: even with the exact ν_t level, the scalar eddy viscosity's choice of the free scalar puts a torque
+       error of 70% or more of the torque itself into the bubble. A thin-layer rule wrapped in a Boussinesq tensor
+       inherits that error. A fail does **not** say what the right N-R₁₂ relation is, and does not test any rule's
+       ν_t level.
+     - (b) pass: the alignment choice is adequate in the bubble, so a rule's 2-D error there lies in its ν_t level.
+     - (a) pass: A37 §3's concern does not bite in these flows.
+
