@@ -741,3 +741,23 @@ exclusions; the data claim is narrowed to the committed budgets; the word "bound
 P/ε a priori (screen-grade, declared here first). The fact to carry: in the Couette core τ/k is not a local function
 of P/ε. At fixed P/ε ≈ 1 (y/h 0.2-0.5) τ/k ≈ 0.19-0.21, while at the centre (P/ε 0.6-0.76) it is 0.23. A local link
 τ/k = f(P/ε) fitted on equilibrium layers gives a√(P/ε) ≈ 0.15-0.17 there. I have no candidate link at present.
+
+### 2026-12-12, audition 8 (sketch lane, declared before running): the stress-structure link τ = ⟨vv⟩ g(η)
+
+Motivation (looked at while choosing; SEEN, screen-grade): in the Lee-Moser Re_τ 500 Couette core (100π) τ/⟨vv⟩ is
+0.79-0.86 from y/h 0.1 to the centre, while τ/k drifts 0.175→0.229 and η = Sk/ε 5.2→2.8. Paper note: since
+P/ε = (τ/k)η, τ/k rises while η falls in the Couette core but falls with η toward the channel centre, so **no local
+link τ/k = f(η) (equivalently f(P/ε)) fits both flows**. The idea: the stress is set by the wall-normal energy, not
+the total energy, τ = ⟨vv⟩ g(η), with g saturating (g → c_v for η ≳ 2.5, g → 0 as η → 0 at a symmetry line). This
+moves the non-local question to what sets ⟨vv⟩/k (pressure redistribution, wall blocking), which a later foundation
+would have to answer (v² transport is v2f's; MDM 1996 applies and must be checked by prior art).
+
+Test (one script, `sketches/a8_tau_vv.py`, committed data only): τ/⟨vv⟩ and η on
+(i) channel Hoyas-Jiménez Re_τ 550 and 2000, y/h 0.1-0.9 (ε from `.kbal`);
+(ii) Couette Lee-Moser 500 (100π and 20π) and Hoyas-Oberlack 2000 (mean file; budget ε, with the audit caveat),
+y/h 0.1-1.0;
+(iii) backstep Driver-Seegmiller 6°, τ/⟨vv⟩ only (no ε), at y = 0.15-0.6 H above the floor for x/H ≥ 6 and in
+the shear layer for x/H < 6.
+**Kill** if either: (a) in the regions with η > 2.5 (channel log/outer, Couette core), τ/⟨vv⟩ varies by more than
+±15% about one value across channel and Couette; or (b) the step recovery's τ/⟨vv⟩ at 0.15-0.6 H differs from that
+value by more than ±25% at more than a third of the points. Screen-grade; not evidence.
