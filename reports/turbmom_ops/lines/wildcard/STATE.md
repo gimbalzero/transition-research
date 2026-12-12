@@ -1079,3 +1079,67 @@ the local layer state; hump and step differ at matched local state and line up b
 - the step α = 6 (diverging roof) has its own pressure gradient.
 
 Process note: before this commit, the script was executed once with all output discarded (an unintended smoke run; exit 0, no numbers seen). The committed script is the one run for the verdict.
+
+**Audition 10 (I20) verdict, by the declared rule: SURVIVES (screen-grade).** `sketches/a10_i20_separated.py`
+(committed at b13ace6) + `.log`; post-hoc sensitivity in `a10_i20_posthoc.py` + `.log`.
+- **Joint match** (d_pk/δ within ±25%, λ within ±0.2). The hump/step median ratio is:
+
+  | width | s1 = −uv_pk/ΔU² | s2 = ν_t/(ΔU δ) |
+  |---|---|---|
+  | δ_ω | 2.35 | 2.52 |
+  | b_uv | 2.18 | 1.46 |
+  | θ_ml | 2.36 | 2.93 |
+
+  All are ≥ 1.4, with 15-38 pairs per entry and pair ranges down to 0.95-1.15.
+- **Single groups** (s1). No group collapses both flows within ±20%. The |median ln ratio| is:
+
+  | group | value |
+  |---|---|
+  | g1 = d_pk/δ | 0.81-1.09 |
+  | g2 = λ | 0.67 |
+  | g3 = (δ/ΔU²) dp/ds | 0.40-0.51 (only 6-8 matched points) |
+  | g4 = δ/R | 0.49-0.60 |
+  | age x_s/θ0 | 0.26 (median ratio 1.30, only 4 matched points) |
+
+  Age is the best of the five but is not a collapse.
+
+**Weak points (stated with the result):**
+- There are two experiments.
+- PIV uv error is up to 20%. If the hump uv were 20% high, the b_uv/s2 joint ratio would drop to 1.22, below 1.4;
+  that is the one fragile reading. The other readings stay ≥ 2.1.
+- Hump θ0 is uncertain by about 2x. Over θ0 0.002-0.004c, the age match has only 2-6 points and median 1.19-1.30, so
+  the age "collapse" is weak and thin.
+- The step b_uv is quantised by the 0.1 H profile spacing.
+- The hump curvature g4 comes from noisy V differences.
+- The hump slot or cavity is not excluded. Region 1 reaches only 0.074c above the wall, so U_max at x/c ≤ 0.73 may
+  be truncated.
+- The step α = 6 has its own pressure gradient. Its dp/dx is small, about 0.02, against 0.1-1.2 on the hump; that is
+  why g3 overlaps at so few points.
+
+**Reading.** At matched wall proximity and velocity ratio, the hump's separated layer carries about 2-2.5 times the
+stress of the step's, by every width and both measures. No single local group, whether pressure gradient, curvature,
+proximity or λ, brings the two flows within ±20%. The local layer state does not fix the stress. Age since
+separation (x_s/θ0) narrows the gap to about 1.2-1.3x but does not close it, and its overlap is thin. So a
+history (transported) quantity is indicated but not identified. The largest residual local candidate is the
+pressure gradient (g3, ratio 1.5-1.7). It is the only group that differs systematically between the two flows: the
+hump layer separates and develops under a strong adverse gradient, and the step layer under almost none.
+
+**Proposed derivation entry (claim lane, class statement), for the coordinator to reserve.** "D-next: no closure
+whose separated-shear-layer stress is a function only of local mean-flow invariants, wall distance and same-station
+layer quantities (ΔU, δ by any of the three widths, λ, d_pk/δ, (δ/ΔU²) dp/ds, δ/R) can match the committed hump
+and step profiles together within the PIV error."
+- **Exact content.** A matching argument: if s = F(local groups) for one F, then equal arguments give equal s.
+- **The data part.** The committed script and log, made machine-checkable (R11). It is an assumption test on two
+  experiments, not a proof.
+- **Scope.**
+  - The class is functions of the listed groups only.
+  - A function of several groups jointly needs joint matches. The script matches only (d_pk/δ, λ) jointly, and the
+    pressure-gradient group is thinly matched. The entry must either match (d_pk/δ, λ, dp/ds) jointly or scope the
+    claim to the groups matched.
+  - The b_uv/s2 reading must carry the uv-error caveat.
+- **Judge risks.**
+  - Two experiments, and PIV-against-LDV systematic differences.
+  - θ0.
+  - The slot.
+  - Whether "local" should include the wall-normal pressure gradient (curvature) at the stress peak rather than the
+    wall C_p.
