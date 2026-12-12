@@ -1537,3 +1537,76 @@ free or separated layers, with no switch and no wall distance; (iii) not ruled o
 Nothing is run. If the coordinator wants (3) pursued, the next steps are a prior-art request, then a sketch with a
 declared kill test: the hump separated-layer stress level in a 2-D solve against SA, with the BL rows unchanged
 within 2%.
+
+### Companion (3), paper only (coordinator's (a)-(c)); nothing is run until the prior-art report arrives
+
+**(a) Exact form.**
+- R_ij = ⟨u_i u_j⟩, S_ij = ½(∂_jU_i + ∂_iU_j), |S| = (2 S_ij S_ij)^{1/2}.
+- The total shear stress resolved on the strain is τ_s = −(R_ij − 2ν S_ij) S_ij/|S|.
+  - In a thin layer (S₁₂ = U′/2) this is τ_s = (−uv + νU′)·sgn(U′): the total shear-stress magnitude in the sense of
+    the strain.
+  - Equivalently, τ_s|S| = −R_ij S_ij + 2νS_ijS_ij, the total mean-energy drain (turbulence production plus viscous
+    dissipation of the mean flow).
+- g = max(0, −∇²τ_s)/τ_s where τ_s > 0, and g = 0 where τ_s ≤ 0 (counter-gradient zones).
+- ∇² is the scalar Laplacian of the scalar field τ_s in physical coordinates: ∂_xx + ∂_yy in plane flow, and
+  ∂_xx + r⁻¹∂_r(r∂_r) in axisymmetric flow.
+- **Invariance.** τ_s is built from R_ij and S_ij, so it is Galilean and rotation invariant. Its Laplacian is a
+  scalar, so it is invariant too. It is not invariant in rotating frames, which is not required.
+- **Where τ_s changes sign or touches 0:**
+  - Channel or pipe centre, and the jet axis: τ_s = |τ_xy| is V-shaped (convex kink), so ∇²τ_s ≥ 0 and g = 0.
+  - Edge tails: convex, so g = 0.
+  - Wall jet: τ_xy changes sign away from S = 0, so there is a band where τ_s < 0, and there g = 0. At the
+    crossing where τ_s → 0⁺ with linear τ_xy, g is 0/0.
+- **Open issue, not hidden.** A regularisation is needed there. The candidate is a k floor in the denominator,
+  g = max(0, −∇²τ_s)/max(τ_s, ε_τ k). It is a closure choice, and its value is not fixed.
+- Parallel wall flows (channel and pipe: τ linear or |linear|; Couette: τ constant) give ∇²τ_s = 0 away from the
+  centre kink, so g = 0. That reduction is exact.
+
+**(b) What the source does, on paper.** S_ω = −C_s ω (l_t² g)(c² − l_t² g)₊ drives l_t up toward c·L_c, with
+L_c = g^{−1/2}. Its strength scales with l_t² g = (l_t/L_c)², so it is weak where l_t ≪ L_c.
+- **ZPG boundary layer.**
+  - The momentum equation at the wall gives τ_tot ≈ τ_w − O(y³), so τ″ ~ −y. g is small near the wall and grows
+    outward. The outer τ is concave up to about the half-height and convex in the edge tail.
+  - With a cubic model τ/τ_w = 1 − 3η² + 2η³, L_c ≈ 0.41-0.57 δ over η 0.05-0.3, so c·L_c ≈ 0.12-0.26 δ for
+    c 0.3-0.46. The measured outer l is 0.074-0.086 δ₉₉ (L3).
+  - **So the source would raise the ZPG outer length above the measured value unless the strength factor keeps it
+    small: this is the main paper risk.**
+  - In the log layer, l_t = κy ≪ L_c, so the drive is (κy/L_c)² ≈ 0.01: weak.
+- **APG boundary layer.** The stress peak moves off the wall and the profile is concave around it, so g is large
+  and L_c is about the width of the peak. The source raises l there. L4 asks for a 15-25% *shorter* outer length at
+  β 2-3, so this is again a risk in the wrong direction unless c·L_c ≤ l_m there.
+- **Plane mixing layer.** τ is near-Gaussian, so L_c = σ = b_uv/2.355 in the core, and the source drives
+  l → c σ ≈ (0.13-0.20) b_uv for c 0.3-0.46. That is consistent with the separated-layer data by construction
+  (a12/a13).
+- **Plane jet.** Each half-layer has a concave stress peak, where the source acts. The axis is a convex kink with
+  g = 0, inactive.
+- **Round jet.** ∇²τ_s = τ″ + τ′/r.
+  - Near the axis τ ∝ r gives ∇²τ = a/r > 0, so g = 0: the same as the plane jet, inactive.
+  - At the peak τ′ = 0, the same as plane.
+  - Inner flank (τ′ > 0): the τ′/r term makes ∇²τ less negative, so g is smaller and L_c longer, but l_t/L_c is
+    smaller, so the drive is weaker.
+  - Outer flank (τ′ < 0): g is larger and L_c shorter, so c·L_c is lower and l is raised less.
+  - **Hypothesis on the direction:** the round jet gets a weaker or lower raise on its outer flank than the plane
+    jet, so it spreads relatively slower. That is the right direction for round/plane, since base models make the
+    round jet too fast. It is not shown; only a solve can say.
+  - The model is outside classes C, C_f and C_mono, so D45/D48/D51 do not decide it.
+
+**(c) The smallest decisive test, a priori, with no new solver feature (declared here; not run until the prior art
+arrives and the coordinator says go).** Script `sketches/a15_concavity_apriori.py`, to be committed before its run.
+- On committed fields, using thin-layer derivatives (∂_yy only, noted as an approximation), compute
+  L_c = √(τ_tot/(−τ_tot″)) where τ_tot″ < 0, and the measured l_m = √(−uv)/|U′|.
+- **c is fixed on one flow only:** c = median(l_m/L_c) at the stress peak of the hill DNS stations x/H 0.5-4
+  (Re_H 10595).
+- **K1 (wall flows must not be raised).** In the ZPG BL DNS (`data/bl_zpg_sillero2013`, the Re_θ 4000-6000
+  profiles) over η = y/δ₉₉ 0.1-0.6, the source raises l wherever c·L_c > l_m. It **dies** if c·L_c > 1.2 l_m over
+  more than a third of that band.
+- **K2 (APG).** The same test on the Bobke 2017 APG DNS (`data/apg_bl_dns`, b1n/b2n/m13n/m16n/m18n), η 0.1-0.6, at
+  the last station of each case. It **dies** if c·L_c > 1.2 l_m over more than a third of the band in three or more
+  of the five cases.
+- **K3 (separated layers must be reachable).** At the stress peak of the hump WRLES (x/c 0.70-1.10), the step DNS
+  (x/h 4, 6) and the hill Re_H 5600, the target must reach the measured length. It **dies** if
+  c·L_c < l_m/1.2 at more than a third of the points.
+- It **survives** only if K1, K2 and K3 all pass.
+- Channel and Couette are not tested: g = 0 there exactly (a), so the source is inactive by construction. A channel
+  DNS check of |τ_tot″| ≈ 0 is reported as a sanity check.
+- Screen-grade.
