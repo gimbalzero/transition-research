@@ -603,3 +603,13 @@ passes the two-resolution check and rescores the wall-jet rows of all three mode
 first. The curv_channel and D42 log fixes are merged. Also open: the coarse channel grid can run to its iteration
 cap on some rounding paths.
 
+**Status note, 2026-12-12 00:50 UTC (heartbeat, third strategy review written).** Bar 45.2% with the wall-jet
+caveat; held-out 1/8. R105 (wall-jet march convergence re-check) is reserved, gated FROZEN WITH LIMITS after four
+judge passes, and running in a child session on `research/turbmom-r105-walljet-convergence` (implementation
+committed at 0bdf0ca before stage 1). Backlog since the last note: I6 dropped by `wildcard` (it passed its test but
+contradicts the round-jet eddy-viscosity profile); `wildcard` is choosing audition 4 on paper. The airfoil
+coarse-grid log was withdrawn (unconverged; moved to tools/unfinished). CI: the run on f26679a (with the fast-solver
+fix) is still in progress; the wall-jet grid check and the Result 61 scorecard log will keep main red until R105
+settles them. Third strategy review: audit the numerics behind every scored row after R105. Second opinions wanted
+from Codex on D45, D46, D47.
+
