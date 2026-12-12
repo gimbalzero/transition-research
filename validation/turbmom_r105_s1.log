@@ -1,0 +1,68 @@
+Result 105 stage 1: scheme selection, r61 wall jet, grid G0, dx 0.005, x_end 6e5 (scorecard FULL job)
+cap 1000 = picard 1000, ptol 1e-9; step population: steps with x >= 1e5; converged run: >= 99% of the
+population with r < 1e-8 and every other step r < 1e-5
+run P plain cap 1000, G0, dx 0.005
+  steps in population iters 3522; fraction with r < 1e-8 0.9943; max r dvel 2.97e-05; steps at the cap iters 33 (largest count iters 1000)
+  site changes iters 1979 in steps iters 918; frozen-site retakes iters 0, second exits held after a retake iters 0
+  converged run: no; flagged (momentum test fails): no
+  S raw fit 0.07590; S as the scorer reports it 0.07590; local S [1.5,3]e5 0.07826, [3,6]e5 0.07597, [6,12]e5 n/a
+  y_m/y_1/2 node 0.12258, interpolated 0.12199; scorer node value 0.12258
+  state of the run (records x >= 0.75 x_end): soft; final de/y_1/2 2.2579
+  de/y_1/2 records 1-10: 1.890 1.858 1.899 1.866 1.858 1.851 1.845 1.843 1.836 1.838
+  de/y_1/2 records 11-20: 1.879 1.862 1.857 1.855 1.894 1.874 1.863 1.856 1.895 1.874
+  de/y_1/2 records 21-30: 1.861 1.890 1.949 1.933 1.968 2.032 2.037 2.058 2.076 2.106
+  de/y_1/2 records 31-40: 2.121 2.160 2.134 2.145 2.137 2.198 2.197 2.169 2.233 2.215
+  de/y_1/2 records 41-50: 2.208 2.177 2.176 2.238 2.171 2.174 2.183 2.172 2.176 2.194
+  de/y_1/2 records 51-60: 2.164 2.223 2.226 2.227 2.205 2.215 2.209 2.212 2.197 2.217
+  de/y_1/2 records 61-70: 2.213 2.209 2.202 2.206 2.264 2.221 2.269 2.219 2.216 2.233
+  de/y_1/2 records 71-80: 2.219 2.285 2.234 2.235 2.236 2.273 2.260 2.247 2.255 2.258
+run Cb cap 1000 frozen site, G0, dx 0.005
+  steps in population iters 3512; fraction with r < 1e-8 0.9966; max r dvel 3.78e-07; steps at the cap iters 24 (largest count iters 1000)
+  site changes iters 0 in steps iters 0; frozen-site retakes iters 0, second exits held after a retake iters 0
+  converged run: yes; flagged (momentum test fails): no
+  S raw fit 0.07617; S as the scorer reports it 0.07617; local S [1.5,3]e5 0.07854, [3,6]e5 0.07632, [6,12]e5 n/a
+  y_m/y_1/2 node 0.12221, interpolated 0.12174; scorer node value 0.12221
+  state of the run (records x >= 0.75 x_end): soft; final de/y_1/2 2.2755
+  de/y_1/2 records 1-10: 1.867 1.839 1.826 1.838 1.833 1.839 1.843 1.838 1.834 1.840
+  de/y_1/2 records 11-20: 1.886 1.864 1.853 1.845 1.979 1.878 1.865 1.852 1.901 1.875
+  de/y_1/2 records 21-30: 1.862 1.893 1.912 2.027 2.016 1.994 2.034 2.078 2.076 2.094
+  de/y_1/2 records 31-40: 2.131 2.169 2.137 2.146 2.143 2.199 2.214 2.190 2.246 2.205
+  de/y_1/2 records 41-50: 2.179 2.230 2.191 2.181 2.258 2.211 2.232 2.203 2.228 2.228
+  de/y_1/2 records 51-60: 2.199 2.234 2.263 2.206 2.214 2.205 2.213 2.217 2.257 2.241
+  de/y_1/2 records 61-70: 2.237 2.271 2.236 2.235 2.221 2.241 2.235 2.279 2.250 2.291
+  de/y_1/2 records 71-80: 2.252 2.246 2.283 2.230 2.241 2.254 2.308 2.257 2.274 2.275
+run Ca cap 1000 under-relaxed 0.75/0.25, G0, dx 0.005
+  steps in population iters 3516; fraction with r < 1e-8 0.9721; max r dvel 9.55e-06; steps at the cap iters 169 (largest count iters 1000)
+  site changes iters 1438 in steps iters 904; frozen-site retakes iters 0, second exits held after a retake iters 0
+  converged run: no; flagged (momentum test fails): no
+  S raw fit 0.07579; S as the scorer reports it 0.07579; local S [1.5,3]e5 0.07825, [3,6]e5 0.07589, [6,12]e5 n/a
+  y_m/y_1/2 node 0.12251, interpolated 0.12202; scorer node value 0.12251
+  state of the run (records x >= 0.75 x_end): soft; final de/y_1/2 2.2408
+  de/y_1/2 records 1-10: 1.869 1.835 1.912 1.857 1.852 1.848 1.842 1.842 1.838 1.831
+  de/y_1/2 records 11-20: 1.879 1.861 1.855 1.849 1.903 1.937 1.939 1.899 1.885 1.935
+  de/y_1/2 records 21-30: 1.967 1.960 1.969 2.029 2.028 2.089 2.161 2.092 2.153 2.136
+  de/y_1/2 records 31-40: 2.129 2.208 2.191 2.196 2.164 2.156 2.235 2.170 2.165 2.185
+  de/y_1/2 records 41-50: 2.187 2.220 2.189 2.168 2.175 2.214 2.186 2.206 2.209 2.189
+  de/y_1/2 records 51-60: 2.197 2.197 2.199 2.205 2.238 2.204 2.215 2.212 2.210 2.202
+  de/y_1/2 records 61-70: 2.220 2.256 2.197 2.219 2.213 2.214 2.248 2.214 2.204 2.220
+  de/y_1/2 records 71-80: 2.221 2.229 2.277 2.257 2.241 2.246 2.238 2.262 2.265 2.241
+run Cc cap 1000 smooth site (control), G0, dx 0.005
+  steps in population iters 3786; fraction with r < 1e-8 0.9995; max r dvel 2.65e-08; steps at the cap iters 5 (largest count iters 1000)
+  site changes iters 401 in steps iters 274; frozen-site retakes iters 0, second exits held after a retake iters 0
+  converged run: yes; flagged (momentum test fails): no
+  S raw fit 0.06858; S as the scorer reports it 0.06858; local S [1.5,3]e5 0.07033, [3,6]e5 0.06864, [6,12]e5 n/a
+  y_m/y_1/2 node 0.12941, interpolated 0.13157; scorer node value 0.12941
+  state of the run (records x >= 0.75 x_end): sharp; final de/y_1/2 1.9083
+  de/y_1/2 records 1-10: 1.822 1.820 1.818 1.812 1.816 1.833 1.832 1.836 1.834 1.827
+  de/y_1/2 records 11-20: 1.839 1.853 1.848 1.844 1.847 1.862 1.860 1.855 1.871 1.871
+  de/y_1/2 records 21-30: 1.861 1.853 1.880 1.863 1.883 1.875 1.856 1.883 1.859 1.837
+  de/y_1/2 records 31-40: 1.858 1.837 1.855 1.830 1.846 1.898 1.834 1.848 1.817 1.830
+  de/y_1/2 records 41-50: 1.841 1.856 1.892 1.825 1.830 1.836 1.838 1.842 1.841 1.840
+  de/y_1/2 records 51-60: 1.839 1.835 1.838 1.871 1.860 1.855 1.846 1.883 1.867 1.851
+  de/y_1/2 records 61-70: 1.893 1.866 1.889 1.873 1.906 1.878 1.898 1.878 1.895 1.878
+  de/y_1/2 records 71-80: 1.892 1.873 1.889 1.901 1.880 1.895 1.906 1.884 1.897 1.908
+candidates (first of P, Cb, Ca that is converged and not flagged):
+  P: converged no, flagged no
+  Cb: converged yes, flagged no
+  Ca: converged no, flagged no
+reference scheme: Cb

@@ -3,6 +3,135 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-12, about 16:45 UTC (seventh entry)
+
+1. **Movement.** There has been none for a seventh review: the bar is at 45.2% and held-out at 1/8; CI is green.
+   - R106 was judged UPHELD WITH LIMITS. Its would-be bar is a convention, not a finding: scored on the refined
+     values, Result 61 stays at about 44%. 8 of its 11 logs reproduce. R1, R2y and R5 timed out under CPU contention
+     and are replaying again without a time cap. Merge follows.
+   - The phase-correlation import (owner-authorised) is merged and judged UPHELD WITH LIMITS. It adds exact
+     input-sufficiency facts to requirements.md and scores nothing.
+2. **Negatives in a row.** There are no new physics attempts, because all three challenger lines are benched. Over
+   the last 48 hours the lines produced judged negatives only: D45, D48, D49, D51 and D52, plus the killed auditions
+   I12, I13, I16 (as D52), I17, A8 and F2. They are useful as constraints and moved nothing.
+3. **Due for change: yes, the direction.** Separated flows are a quarter of the bar and score 0/5 for every column.
+   - The reason is not physics alone. The 2-D solvers exist and are verified: rans2d for the step, rans2d_curv for
+     the hill and hump. S-A's step x_r is grid-converged (6.30 and 6.19 H, within 2%), and the hump matches CFL3D
+     within 2% on two grids.
+   - No per-row scorecard log feeds the separated rows into the bar, so even the reference models read 0. The
+     incumbent, Result 61, has no unique 2-D definition (D39), so it cannot score there at all.
+   - Every line so far has worked inside the other three families, where a row is worth 0.74-2.27 points. A perfect
+     rule there tops out near 75%.
+4. **The frame.** The bar is the right goal, but the work has been aimed at the part of it that is already mostly
+   solved.
+   - The hump HUNTs give the first data-backed constraint on the separated family: in the flank the stress-to-strain
+     relation is local, the scale is not, and ν_t follows the fluid.
+   - The exact phase facts say an exact closure needs more than reduced statistics. They do not block a stationary
+     rule.
+5. **Recommendation: change of direction, toward the separated family.**
+   - (i) Commission an infrastructure child, with no physics, to score the step, hill and hump rows for every column
+     that has a 2-D definition: the references, and the Principle if it extends. Use frozen bands, the two-grid check
+     and committed logs. This makes the bar honest about who can win there; it does not move the best single rule.
+   - (ii) The next line must be a rule defined in 2-D from the start, whose first test is the committed hump and step
+     profiles. The scout has been asked for such charters (16:30). The best survivor of its kill test is admitted as
+     the only active line; the benched lines stay benched.
+   - (iii) Finish R106, then the judged rescoring with one reading convention.
+   - (iv) Separately decide whether the cylinder row needs an unsteady solver. Without one, 100% is unreachable by
+     construction.
+   - This changes direction, not the goal or the benchmark. The owner is told.
+   - **Correction (same day, after the R107 GATE FAIL, `judge/R107_gate.md`).**
+     - The separated-row scoring had already been attempted on 2026-12-11 (`scorecard_sep.md`): S-A done, k-ω
+       unfinished. The k-ω hump diverges with every setting tried, and the S-A step pass rests on the fast solver
+       that fails on CI.
+     - Reference columns cannot move the headline bar, so (i) only adds context. R107 is withdrawn before launch.
+       The scoring path is built inside the first 2-D candidate rule's reservation, where it can move the bar.
+     - Recommendation (ii) stands unchanged and is now the whole recommendation.
+
+## 2026-12-12, about 12:50 UTC (sixth entry)
+
+1. **Movement.** There has been none for a sixth review: the bar is at 45.2% and held-out at 1/8.
+   - R106, the numerics audit of every scored row other than the wall jet, has written its results to its branch (eaa2b6d). They are under judge AUDIT now, and the coordinator is replaying its logs.
+   - Its reported, not applied, would-be bar lowers Result 61 from 45% to 27%. The cause is mostly its 25 APG boundary-layer cells: they fail a node test (interpolated δ99 at the edge moves 1 + e by 2.3-4.2%), and 9 of them also fail the grid test. Its mixing layers and round jet fail as well.
+   - The Principle stays at 29%. S-A's round jet and plane wake are not solutions in any tested sense, and k-ω's m13n APG rows move by up to 11% on the refined grid.
+   - If the audit upholds this, the instrument has been flattering the best rule by about 18 points.
+   - **Correction after the judge AUDIT (UPHELD WITH LIMITS, `judge/R106_audit.md`):** 18 of the 19 lost Result 61 passes are lost only by the "NOT CONVERGED fails" convention, because their refined values stay in band. The would-be bar cannot be adopted as is, and scored on the refined values Result 61's boundary layers stay at about 24/34. The expected correction is a few points, not 18.
+2. **Negatives in a row.** There are no new physics attempts since the fifth review, because all challenger lines are benched.
+   - New facts: the full 2-D hump PIV field is committed. Its HUNT follow-up found that in the separated-layer flank the stress-to-strain relation is local while the turbulence scale is not: ν_t follows the fluid as streamlines plunge toward the wall. At x/c 1.2 the stress shows history.
+   - R105's control replays are complete.
+3. **Due for change.** Nothing changes until R106 is judged. If it is upheld, the incumbent's boundary-layer advantage (23/34 against the Principle's 7/34) is largely a numerics artefact: Result 61's APG rows are not converged in the node sense. The "best rule" may then be closer to the Principle than the scoreboard shows.
+4. **The frame.** The question for the judged rescoring is whether the NODE test measures convergence of the model equations or a change in how the scored quantity is read (an interpolated δ99 against a grid-node value).
+   - If it is the latter, the right fix is to read δ99 by interpolation for every column and rescore, not to fail the cells.
+   - Either way, the bar must be computed from converged, consistently read values before any physics claim is weighed against it.
+5. **Recommendation.** Make the judged R106 AUDIT the gate for everything else.
+   - (i) If it is upheld, run one judged rescoring. It reads every scored quantity the same way for every column (interpolated, converged) and labels each failing row as physics, numerics or infrastructure; the bar moves only through it.
+   - (ii) If the rescoring lowers Result 61 substantially, re-ask which rule is the incumbent, and re-read D44 and the line return conditions against the corrected rows.
+   - (iii) Keep the lines benched until then. The separated-family fact from the hump (a carried eddy viscosity in the flank) is the first input to the next scout call.
+   - This is no change of goal or benchmark; it is a change in the instrument's numerics, pending a judge.
+   - The owner is told, because no line has moved the bar for six reviews, and because the audit may lower the published bar substantially.
+
+## 2026-12-12, about 08:50 UTC (fifth entry)
+
+1. **Movement.** There has been no movement for a fifth review: the bar is at 45.2% and the held-out score at 1/8.
+   - R105 is merged as a negative. The wall-jet march has two converged states, so those rows stay NOT CONVERGED and assumption 59 is broken.
+   - R106, the numerics audit of every other scored row, is still running its last check (R5).
+   - A data audit found that the Hoyas-Oberlack Couette Re_τ 2000 budgets are internally inconsistent. Ledger #1's Couette-2000 entries are now marked unreliable. No scored row uses those budgets.
+2. **Negatives in a row.** Since the fourth review:
+   - I12 and I13 were killed.
+   - I16 survived its audition, became D52, and was judged negative after three reports: the closure as a whole (A1-A4) is refuted on the committed Couette budgets.
+   - A8 was killed, F2 was dropped on paper (it is Bradshaw's 1973 interaction hypothesis), and I17 was killed: its separated half by prior art (a published EB-SMC hump bubble of about 0.63c) and its wall half by its declared test.
+   - The `wildcard` line has run nine auditions since its class-statement foundation closed. One passed (I16) and was then judged negative.
+   - D49 (`stability`) was merged as a scoped negative.
+3. **Due for change.** All three challenger lines are now benched, each with a written return condition:
+   - `stability`: a concrete operator use that decides a scored row. The cylinder route via the self-consistent model was reviewed and declined: there is no committed mean field, the stress is mostly incoherent at Re 3900, and there is no solver.
+   - `nonlocal`: a plane-jet DNS with a resolved axis.
+   - `wildcard`: a charter whose a-priori test gets both the channel τ/k and the Couette-core τ/k rise with one constant set, or one aimed at a separated row.
+   - No candidate in the backlog meets any of these. I18 (solved large-scale motions) needs a 3-D solver that does not exist.
+4. **The frame.** This week's negatives are consistent and now quantitative:
+   - In the Couette core, τ/k is not a local function of P/ε (judged).
+   - No single-energy local link fits the channel and Couette together.
+   - Neither superposition with a constant structure ratio nor LRR-IP elliptic relaxation of the uv redistribution reproduces the Couette-core τ/k rise. The uv budget is nearly degenerate, which amplifies a 10-25% error in the redistribution into a 50% error in τ.
+   - On the separated family, the hump HUNT refuted the idea that a wall-distance cap is what fails. The measured length is 16-71% of κd at the stress peak, and SA's own peak length is 1.2-1.6 times too short with no cap active. Published RSMs fail the hump bubble too.
+   - Together: the cheap closure classes are exhausted on the rows that decide the bar. What is left is either a different kind of object (solved coherent motions, I18), or an honest account of what the instrument can score.
+5. **Recommendation.** Stop opening new lines until the instrument is sound. Then spend effort where the bar is currently wrong, not where a rule is missing:
+   - (i) When R106 reports: judge it, then run one judged rescoring that labels every failing row as physics, numerics or missing infrastructure (the marched plane wake among them). No row is changed except through that judged result.
+   - (ii) Obtain the full 2-D hump PIV field. It is published on the CFDVAL2004 page and not yet committed. It would decide whether the near-wall excess over κd in separated flow is a length or a transport effect, the one separated-family question the data can still answer cheaply.
+   - (iii) Ask the owner to run the Codex second opinions owed on D45, D48 and D51.
+   - (iv) Reopen a line only when its return condition is met. A scout call seeded with the five carried facts and the hump HUNT may be made once (i) has landed.
+   This changes the direction (consolidation instead of new auditions), not the goal or the benchmark. The owner is told, because no line has moved the bar or the held-out score for five reviews, all three challenger lines are benched, and the review recommends a change of direction.
+
+## 2026-12-12, about 04:45 UTC (fourth entry)
+
+1. **Movement.** None for a fourth review: bar 45.2%, held-out 1/8. The numbers behind the bar have weakened. R105
+   (wall-jet march, verdict written, controls replaying) reports NON-UNIQUE: the scored wall-jet S depends on the
+   inner scheme, the step and the outer grid (0.064-0.076), so those rows stay NOT CONVERGED. R106 (all other scored
+   rows) has R0 clean and R1 logged; its claim is already refuted for the mixing layers by a committed log. The
+   expected net effect of the coming judged rescoring is down by about 1-2 points.
+2. **Negatives in a row.** Since the third review: D48 and D51 (`wildcard`, class theorems on the round/plane jet
+   row, merged as judged negatives) and D50 (`nonlocal`, closed negative); D49 (`stability`) revised twice and now
+   a scoped diagnostic negative (report 2 SOUND WITH LIMITS, revision 3 in progress); I13 (parcel excursion length)
+   killed at its declared a-priori test, kill re-checked by the coordinator and robust to the fitting choice. No
+   positive mechanism has reached the entry exam since the line structure was adopted.
+3. **Due for change.** `wildcard` has three judged attempts (D45, D48, D51), all class statements; its foundation is
+   closed and its slot is free. `nonlocal` is benched (return condition: a spatial plane-jet DNS with a resolved
+   axis; one lawful source checked, figures only). `stability` is finishing D49. The scout, asked for a positive
+   mechanism outside every exclusion, returned one charter (I13, now dead) and the reading that the committed data
+   leave no allowed lever for the wake/jet split outside the spatial/temporal route already held by `nonlocal`.
+4. **The frame.** Two findings change where effort pays. (a) Bar arithmetic: a runnable separated row is worth
+   5 points, a free-shear row 2.27, a wall row 0.96, a boundary-layer row 0.74; the separated family is 0/5 and
+   the free-shear rows Result 61 fails are mostly numerics (mixing layers once converged, the wall jet, a round-jet
+   row decided by a cycling iterate at the 0.1-0.4% level) or infrastructure (the marched plane wake has no march
+   on Result 61's path). (b) Every class statement this week narrows the space for local similarity closures on
+   free shear, the family where the lines have spent most of their time, without adding a candidate.
+5. **Recommendation.** Point effort at the separated family and at a sound instrument, not at more free-shear class
+   statements. Concretely: (i) the `wildcard` slot auditions backlog I12 (an operator-defined wall distance, defined
+   in any geometry; relevant to D39's non-uniqueness of Result 61 in enclosed 2-D flow), with a declared a-priori
+   test on the committed backward-facing-step profiles and the convergence limits D49's judge set on λ_z; (ii) after
+   R105 and R106 are judged, one judged rescoring that also states, row by row, which failures are numerics or
+   missing infrastructure (the marched plane wake among them), with no row changed except through the judged
+   result; (iii) no further class statement on the jet rows is admitted unless it covers a rule someone has proposed.
+   This changes the direction of the lines, not the goal or the benchmark. The owner is told, because no line has
+   moved the bar or the held-out score for four reviews and because the review recommends a change of direction.
+
 ## 2026-12-12, about 00:50 UTC (third entry)
 
 1. **Movement.** None for a third review. The bar is 45.2% and held-out 1/8. The bar now carries a caveat: the

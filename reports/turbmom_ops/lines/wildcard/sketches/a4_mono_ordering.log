@@ -1,0 +1,5 @@
+nu ~ 1/(1 + 2 xi)                max(R_r - R_p) -4.75e-05  min(X_r - X_p) +2.23e-05  X_r(1/2) 1.0234  S_r/S_p 1.06166
+nu ~ exp(-xi^2) f                max(R_r - R_p) -4.95e-05  min(X_r - X_p) +2.60e-05  X_r(1/2) 1.0149  S_r/S_p 1.04884
+nu step down at xi 0.5 (x0.1)    max(R_r - R_p) -2.82e-05  min(X_r - X_p) +4.66e-05  X_r(1/2) 1.0181  S_r/S_p 1.04860
+l ~ (1 - 0.5 xi)                 max(R_r - R_p) -1.92e-05  min(X_r - X_p) +6.48e-06  X_r(1/2) 1.0165  S_r/S_p 1.05946
+nu ~ (1+xi)^-3 exp(2 f)          max(R_r - R_p) -1.64e-04  min(X_r - X_p) +3.36e-05  X_r(1/2) 1.0124  S_r/S_p 1.04124

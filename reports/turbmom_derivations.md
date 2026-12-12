@@ -4397,3 +4397,981 @@ k-ω S10 numbers; the data directories of §3; `data/round_jet_hcg1994/README.md
 MRE mean profiles, would allow κ to be measured independently of E1.
 
 **8. Check script.** As before; E1, E2, the measured F and the curvature sensitivity. No prediction is evaluated.
+
+## D48 (2026-12-12). For the defect-only local similarity closures C_f, does the round jet always spread faster than the plane jet? Status: CLASS STATEMENT, revision 1 after judge DERIVATION report 1 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D48_derivation.md`; fixes 1-6 applied; §10 round-wake corollary added for re-check). Line `wildcard`, audition 4; second opinion pending. For C_f (the defect-only members of D45's class C, with H2 dropped), S_round/S_plane > 1 for any constants (proof), so every member of C_f fails the round/plane ratio row (0.82-1.0) at its committed upper edge. Members of C with explicit position dependence are not covered (screen-grade sketches only, §8). Nothing frozen; no law proposed.
+
+### 1. Question and literature
+
+The round-jet/plane-jet anomaly: "The discrepancy between calculated and measured values is found with both
+mean-flow and Reynolds-stress closures" (Pope 1978, p. 279, as quoted in the prior-art report
+`reports/turbmom_ops/prior_art_reports/round_plane_class_statement.md`). Measured: plane jet 0.100-0.110, round jet
+0.086-0.102 (benchmark), ratio row 0.82-1.0. Known so far (prior-art report, sources opened by the agent):
+- local mixing-length closures are calibrated per flow: Launder, Morse, Rodi & Spalding (1973, NASA SP-321, Table 1,
+  p. 408) give l_m = λ y_G with λ = 0.11 (axisymmetric) and 0.125 (plane), y_G the 10-90% width;
+- every published fix leaves the local class: centreline dU/dx corrections (Launder et al.; McGuirk & Rodi; Morse;
+  "action at a distance", Pope 1978), retuning C_ε1, and Pope's vortex-stretching term in the ε equation, which is
+  identically zero in plane flows;
+- uniform ν_t at equal R_T: round/plane = 3.314/3.107 = 1.067 (Pope 2000, eq. 5.104, seen as a snippet); this entry's
+  closed form (E4 below) reproduces it;
+- no published proof of an ordering for a class of local closures was found (moderate confidence; Wilcox, Rodi 1975
+  and Pope 2000 §5.4 not opened).
+Launder et al.'s λ y_G is a width other than y_½, hence a profile functional and outside the class treated here
+(§4); its calibration points the same way as the theorem.
+
+The proof uses an elementary scalar comparison (§5 iv). A first version used Kamke's comparison theorem for
+cooperative systems (Kamke 1932) in the variables (X, −Q); its ordering fails near the axis when S_r < S_p, and the
+scalar form in R = S Q replaced it. Kamke is cited for the record only.
+
+### 2. Governing equations
+
+As D45 §2: thin layer, high Reynolds number, self-similar far field; plane jet U_s² y_½ constant, round jet
+U_s r_½ constant; S = dy_½/dx. Integrated once (D45 E1): plane g = S F f/2, F = ∫₀^ξ f; round g = S G f/ξ,
+G = ∫₀^ξ f ξ′ dξ′; f(0) = 1, f(1) = ½; g = |τ|/U_s².
+
+### 3. Exact consequences (no closure)
+
+E1. Write R_p = S_p F/2 and R_r = S_r G/ξ. Then the integrated momentum equations read g = f R in both jets.
+E2. dR_p/dξ = S_p f/2; dR_r/dξ = S_r (f − G/ξ²) = S_r (f − θ_r/2), with θ_r = 2G/ξ² the disc mean of f
+(D45 E2).
+E3. For f strictly decreasing, θ_r(ξ) > f(ξ) on (0, 1], so f − θ_r/2 < f/2 there.
+E4. Uniform ν_t (sympy, check script part 1): S_p = 4 artanh²(1/√2) N = 3.1073 N, S_r = 8(√2 − 1) N = 3.3137 N,
+ratio 1.0664.
+E5. Definitions match the scored rows: `src/turbmom/scorecard.py:944` forms the ratio row from the self-similar S of
+`sigma.similarity`, S = dy_½/dx for both jets, with f(1) = ½. The proof uses the same S and the same y_½.
+
+### 4. The class (in place of closure assumptions: the result is about every member)
+
+**C_f**, the defect-only members of D45's class C with H2 dropped (same notation and H1): the scaled stress magnitude is
+g = T(f, −f′), with T continuous on [½, 1] × [0, ∞), T(q, 0) = 0, T strictly increasing in its second argument and
+unbounded. **No explicit dependence on ξ.** The inverse Φ(q, s), defined by T(q, Φ) = s, is then continuous and
+strictly increasing in s with Φ(q, 0) = 0, and jointly continuous in (q, s) (it is the inverse of a continuous function
+strictly increasing in its second argument; stated because the proof uses it in step (i)). No Lipschitz condition (D45's
+H2) is needed for this result; that is why C_f drops H2 and is not a subset of C as D45 defines it. S > 0 throughout:
+the similarity problems have positive spreading rates (f decreases, so S w > 0 is required by g > 0).
+
+Members: uniform ν_t = c U_s y_½; ν_t = U_s y_½ N(f) for any continuous N > 0 on [½, 1]; mixing length l = β y_½
+and l = y_½ L(f) with L > 0; T = N(f) pᵐ, m > 0. Membership check: write the stress in |U − U_ext|/U_s and the
+gradient in units of U_s/y_½; it is a member if y/y_½ does not appear.
+
+Not covered: everything outside D45's class C (D45 §4: functionals of the profile such as √τ_R, W or an edge
+width; transported fields; non-local kernels; rules that sense dU/dx, V or entrainment); and members of C with
+explicit position dependence N(ξ, f) or L(ξ, f) (screen-grade numerical evidence only, §8, not part of the claim).
+
+Calibrated constants: none. The statement holds for any constants inside T.
+
+### 5. Derived result
+
+**Theorem.** For every member of C_f whose plane-jet and round-jet similarity problems have solutions,
+S_round > S_plane.
+
+Proof.
+(i) Each solution is C¹ and strictly decreasing on (0, 1]: g = f R > 0 for ξ > 0 and T(f, ·) is strictly
+increasing with T(f, 0) = 0, so −f′ = Φ(f, f R) > 0 (D45 §5). Hence on q = 1 − f ∈ [0, ½] each profile has an
+inverse X(q) (the position at which f = 1 − q), continuous on [0, ½], X(0) = 0, X(½) = 1, differentiable on (0, ½]
+with X′(q) = 1/Φ(f, f R) > 0. R(q) is continuous on [0, ½] with R(0) = 0 and differentiable on (0, ½].
+(ii) By E2 and the chain rule, on (0, ½]:
+
+    plane:  R_p′(q) = S_p f / (2 Φ(f, f R_p)) =: h(q, R_p),
+    round:  R_r′(q) = S_r (f − θ_r/2) / Φ(f, f R_r).
+
+h is strictly decreasing in its second argument (Φ strictly increasing). **The plane jet's R obeys a scalar
+equation in which X does not appear**; this is where "no explicit ξ" is used.
+(iii) Suppose S_r ≤ S_p. By E3, S_r (f − θ_r/2) < S_p f/2 on (0, ½], so R_r′(q) < h(q, R_r(q)): R_r is a strict
+subsolution of the plane equation.
+(iv) Scalar comparison from the singular start. Let D = R_r − R_p: continuous on [0, ½], D(0) = 0,
+differentiable on (0, ½]. At any q ∈ (0, ½] with D(q) ≥ 0, (iii) and the monotonicity of h give
+R_r′ < h(q, R_r) ≤ h(q, R_p) = R_p′, i.e. D′(q) < 0. Suppose D(q₁) ≥ 0 for some q₁ ∈ (0, ½], and let
+A = {q ∈ (0, q₁] : D(q) ≥ 0}. A is closed in (0, q₁] and contains q₁. Every q ∈ A has D′(q) < 0, so D > D(q) ≥ 0
+on a left neighbourhood of q: A is open to the left. Hence A = (0, q₁] (if c = sup{q < q₁ : q ∉ A} existed, then
+c ∈ A by closedness, and a left neighbourhood of c would lie in A, contradicting the supremum). So D′ < 0 on
+(0, q₁], D is strictly decreasing there, and D(q₁) < lim_{q→0⁺} D(q) = D(0) = 0, contradicting D(q₁) ≥ 0. Hence
+R_r < R_p on (0, ½]. Only continuity at q = 0 is used; the right-hand sides may be unbounded there (both are,
+since Φ(1, 0) = 0).
+(v) Since 1/Φ(f, f R) is strictly decreasing in R, X_r′(q) > X_p′(q) on (0, ½]. Both X′ are positive and their
+integrals are finite (X(½) = 1), so X_r(½) − X_p(½) = ∫₀^½ (X_r′ − X_p′) dq > 0. But X_r(½) = X_p(½) = 1.
+Contradiction. Hence S_r > S_p. ∎
+
+Edge: the proof uses q ∈ [0, ½] only (f from 1 to ½, ξ from 0 to 1); the behaviour as f → 0 (q → 1) and beyond
+ξ = 1 does not enter.
+
+The theorem gives S_r/S_p > 1, hence inf ≥ 1. **Conjecture (not proved):** the infimum over C_f is 1, approached by
+top-hat-like members (check script part 5: 1.0255, 1.0097, 1.0044, 1.0017).
+
+**Corollary (rows).** Every member of C_f gives round/plane > 1, outside the committed row 0.82-1.0, for any
+constants. **Zero margin:** the bound coincides with the row's upper edge. The theorem fails the committed row edge
+only, not the measured jet bands: the two individual jet rows are not excluded (round 0.101 with plane 0.1005 lies
+inside both bands, ratio 1.005). Support for the edge: measured round/plane 0.85-0.94 (Result 18, `R18.md:26`).
+
+### 6. Prediction (what would prove it wrong)
+
+A converged member of C_f with S_round ≤ S_plane. For the full class C: a member at or below 1 would show that the
+restriction to C_f is essential (it would not contradict the theorem).
+
+### 7. SEEN
+
+Searched on 2026-12-12 (lessons.md, 4b31a3a): `grep -i "round/plane|round_plane|S:round_jet"` over validation/*.log,
+reports/turbmom_results/*.md, data/*/README* and reports/turbmom_derivations.md. Every committed round/plane value
+found, and why it does not bear on the theorem:
+
+| Source | Closure | round/plane | In C_f? |
+|---|---|---|---|
+| D45 check log (`validation/turbmom_d45_class_bound.log`), Result 56 closed forms | uniform ν_t = c U_s y_½; l = β y_½; ν_t ∝ f | 1.066, 1.061, 1.055 | yes; consistent (> 1) |
+| Results 56, 58, 59 (`turbmom_unify_region.log`, `turbmom_shape_apriori.log`, `turbmom_region_apriori.log`) | ν_t = Λ W √τ_R F(q̂): W and τ_R are functionals of the profile | 0.29-0.90 (0.44 uniform F; 0.70 measured shapes; 0.90 sfrac^0.75) | no (functional prefactor; these also give wake/jet up to 1.07, which D45 excludes for class C, consistent with their being outside it) |
+| the principle and Results 52-54, 57, 60-63 (`turbmom_unify_*.log`, `turbmom_finite_eddy.log`, `turbmom_freeshear_*.log`, `turbmom_entrain_apriori.log`, `turbmom_heldout_r61.log`) | stress fraction τ/τ_R, distance to the region front, axis factor (r/R)^q, entrainment front, carried history | 0.41-0.97 (R61 0.81-0.82) | no (functionals of the profile and explicit position) |
+| Results 36, 41, 53, 54, 62, 65, 74, 90, 96, 97 and the scorecards (`turbmom_scorecard_k.log`, `turbmom_r62_wakes.log`, `turbmom_r65_cmu_state.log`, `turbmom_r74_kwidth.log`, `turbmom_r90_*.log`, `turbmom_r96_freeshear.log`, `turbmom_r97_freeshear.log`) | transported fields: k-ω 2006, SA, k-L, H-σ, the K series | k-ω 0.85; others as logged | no (transported fields) |
+
+Also seen (judge report 1): `validation/turbmom_scorecard_unified.log`, `validation/turbmom_r61_free_converged.log`
+(round and plane jet rates of the unified scorecard and of Result 61; neither closure is in C_f), and the prior-art
+report `prior_art_reports/neg_plane_round_jet.md`.
+Also seen: D45 (statement, check part 4: the top-hat family's round/plane → 1.0016), the prior-art report
+`round_plane_class_statement.md`, and the wildcard sketches a4_* (screen-grade). No committed member of C_f gives
+round/plane ≤ 1.
+
+### 8. Unresolved
+
+- **Explicit position dependence (full class C).** With N(ξ, f) the plane jet's R equation depends on X and the
+  scalar comparison is not available. **Screen-grade** sketch evidence only, not part of the claim (wildcard sketches
+  a4_*): minimisers over N(ξ) reach 1.0059-1.0166, over N(f) 1.0028-1.0053, all on top-hat-like shapes; the joint N(ξ, f) search (`a4_joint.log`, two of four
+  runs finished before its time limit) 1.00179 and 1.00589; `a4_random.log` is empty (the run died); a member designed
+  to exploit the non-monotone feedback reaches 1.0027. Whether some N(ξ, f) gives ≤ 1 is open.
+- **Margin.** The bound is the row's upper edge (1.0); the theorem excludes the ratio row, not the two jet rows.
+- **Which way out.** A local rule passing the ratio row must leave C_f: explicit position dependence (open above),
+  a profile functional (Launder et al.'s y_G, Result 61's front: R61 reaches 0.81-0.82), a transported field
+  (k-ω 2006: 0.85), or a non-local operator.
+
+### 9. Check script
+
+`validation/turbmom_d48_round_plane.py` (+ `.log`): (1) uniform-ν_t closed forms (sympy) and the ratio 1.0664;
+(2) E3 on test profiles; (3) for defect-only members at the plane jet's S: R_round < R_plane and X_round > X_plane
+along q, and X_round(½) > 1; (4) S_round/S_plane > 1 for seeded random members of C_f at two tolerances; (5) the
+top-hat approach to 1. The full-class searches are screen-grade sketches (`reports/turbmom_ops/lines/wildcard/
+sketches/a4_*`), not part of the check.
+Results (log): uniform ν_t 3.107278 / 3.313708, ratio 1.06643 (= Pope's 3.314/3.107); E3 positive on four test
+profiles; at the plane jet's S, R_round < R_plane and X_round > X_plane along q for seven named members
+(uniform, ν_t ∝ f³, ∝ exp(8(f − 1)), constant mixing length, steps up and down at f = 0.8, gradient power 3),
+X_round(½) = 1.010-1.033; 60 random members 1.0117-1.1263, none ≤ 1, tolerance change ≤ 2.2·10⁻⁵; the top-hat
+family 1.0255, 1.0097, 1.0044, 1.0017.
+
+### 10. Corollary: the round wake (added after judge report 1; its own scope; a negative constraint only)
+
+**Identity first (exact, no closure).** Small-deficit far wakes, u = U_∞ − U_s(x) f(η), η = y/y_½ (plane) or
+r/r_½ (round), thin layer, high Reynolds number, τ = U_s² g(η). The momentum equation
+U_∞ ∂u/∂x = r^{−j} ∂(r^j τ)/∂r (j = 0 plane, j = 1 round), with U_s ∝ x^{−1/2}, y_½ ∝ x^{1/2} (plane) and
+U_s ∝ x^{−2/3}, r_½ ∝ x^{1/3} (round), integrates once (g = 0 on the axis by symmetry, r^j τ → 0) to
+
+    g(η) = S η f(η),   S = (U_∞/U_s) dy_½/dx  (plane)  or  (U_∞/U_s) dr_½/dx  (round),
+
+the same equation in both geometries (check script part 6, sympy: the residual of the PDE with this g is zero for
+both). The identity is not new: Result 61 states it (`R61.md:70`, "the same stress shape as the plane wake";
+`R61.md:85`, "the two similarity equations are identical except for the axis factor") and Result 62 uses it; it is
+restated here with a symbolic check. The definitions are those of `sigma.similarity` (`round_wake`: a = 3, b = ξ, momentum N f′ = −S ξ f, "the
+plane wake's"; tests/test_scorecard.py checks the bit-for-bit identity).
+
+**Statement.** For every closure that gives the scaled stress as a fixed functional of the similarity profile
+computed without the axisymmetric metric — every member of D45's class C (local in ξ, f, f′; H2 not needed) and of C_f (§4), and every functional
+of f on η ≥ 0 with the plane measure dη (for example a stress-weighted width ∫|g| dη / max|g|) — the round and plane
+wake problems are the same problem, so S_round wake = S_plane wake exactly.
+
+**Scope.** Covered: class C (D45 §4, H1; H2 not needed for the identity), C_f (§4), and any functional of the profile that uses dη only. Not covered:
+functionals using the metric (r dr weights, areas, the round jet's G-type integrals applied to the wake); transported
+fields (the advection terms differ: a = 3 vs 2 in sigma.py); non-local operators in physical space (they see the
+metric); any closure using U_∞, which R1 excludes (D45 E4); finite deficit.
+
+**Comparison (after the identity).** Result 62's criterion d2 (not a scorecard row): round/plane wake 2.6-9.4,
+from the measured round wake 0.27-0.68 and the plane-wake generator range 0.072-0.103 (Wygnanski, Champagne & Marasli
+1986); with the scorecard's plane-wake band 0.060-0.105 instead, 0.27/0.105 = 2.57 to 0.68/0.060 = 11.3. Also in
+RESTART.md. SEEN: Result 61 (where the round wake was used as held-out check d2), Result 62, RESTART.md,
+`data/round_wake_johansson2003/README.md`. Every
+covered closure gives 1. This is a negative constraint on a class, not a held-out test or a prediction; nothing is
+fitted. Result 62 found transported closures reach at most 1.4.
+
+**Consequence, for C_f bases only.** Let a closure be a C_f base whose round-flow stress is multiplied by a factor
+k of the geometry alone (a dimension-dependent constant, a hydraulic-radius length b/2 against b), the same for the
+round jet and the round wake. Scaling T by k scales S by k (g = kT₀ = S w ⇔ T₀ = (S/k) w), so the round/plane jet
+ratio becomes k r_jet and the round/plane wake ratio k. Passing the jet row needs k r_jet ≤ 1 and criterion d2
+needs k ≥ 2.6: incompatible whenever r_jet > 1/2.6. For a C_f base r_jet > 1 (§5), so no such k exists. For bases
+outside C_f this is not shown. A metric-weighted functional of the profile is not covered by this remark, because
+the jet and wake profiles differ; whether one can pass both is open.
+
+### References
+
+Pope, S. B. (1978), AIAA J. 16(3), 279-281 (Pope1978). Pope, S. B. (2000), Turbulent Flows, CUP, §5.4 (Pope2000).
+Launder, B. E., Morse, A., Rodi, W. & Spalding, D. B. (1973), NASA SP-321, 361-422 (Launder1973). Kamke, E. (1932),
+Acta Math. 58, 57-85 (Kamke1932; wanted, not used in the final proof). D45 (class C), D46 (temporal reduction).
+
+## D51 (2026-12-12). Does the round jet spread faster than the plane jet for every local similarity closure whose eddy viscosity (or mixing length) does not increase outward? Status: CLASS STATEMENT, revision 1 after judge DERIVATION report 1 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D51_derivation.md`; fixes 1-6 applied); second opinion pending. Line `wildcard`, attempt 3. For C_mono (the members of D45's class C with H2 dropped, hence not a subset of class C as D45 defines it, whose stress at fixed defect and gradient does not increase with y/y_½, with a regular axis and well-posed similarity problems), S_round/S_plane > 1 for any constants (proof), so every member fails the round/plane ratio row (0.82-1.0) at its committed upper edge. Extends D48 from defect-only shapes to position-dependent ones. Measured ν_t profiles used as position shapes are not covered (they rise locally, §7). Nothing frozen; no law proposed.
+
+### 1. Question and what this adds to D48
+
+D48 proved S_round > S_plane for C_f, the defect-only closures (stress a function of the defect f and its gradient,
+with no y/y_½ dependence). This entry adds position dependence: members whose stress does not increase outward at
+fixed defect and gradient (measured ν_t profiles fall toward the front overall, Result 58, but neither committed
+profile meets the condition strictly, §7). The published
+classical forms (Prandtl 1942, ν_t ∝ b ΔU; the mixing length l = β b of Schlichting 1949) are written on the layer width b, not on y_½;
+they are outside class C (D45 §4) and not claimed here. Their recasts on y_½ are in C_f and covered by D48. The
+members listed in §4 are constructed examples; no published rule is claimed as a member. Literature and the round-jet/plane-jet anomaly: as
+D48 §1 (Pope 1978; Launder et al. 1973; Pope 2000, §5.4; prior-art report
+`reports/turbmom_ops/prior_art_reports/round_plane_class_statement.md`). No published ordering theorem for a class
+of local closures was found there.
+
+### 2. Governing equations
+
+As D48 §2: thin layer, high Reynolds number, self-similar far field; plane jet U_s² y_½ constant, round jet U_s r_½
+constant; S = dy_½/dx; integrated once, g = f R with R = S F/2 (plane, F = ∫₀^ξ f) or R = S G/ξ (round,
+G = ∫₀^ξ f ξ′ dξ′); f(0) = 1, f(1) = ½. Definitions are those of the scored rows (`scorecard.py:944`, D48 E5).
+
+### 3. Exact consequences (no closure)
+
+E1-E3 of D48: dR_p/dξ = S f/2, dR_r/dξ = S (f − θ_r/2), θ_r = 2G/ξ² > f on (0, 1] for strictly decreasing f.
+E4. Homogeneity: replacing T by kT replaces S by kS (g = kT₀ = S w ⇔ T₀ = (S/k) w), so the ratio S_r/S_p does not
+depend on an overall constant.
+
+### 4. The class (in place of closure assumptions)
+
+**C_mono.** One function T(ξ, q, p) on [0, ∞) × [½, 1] × [0, ∞), continuous, with T(ξ, q, 0) = 0, strictly increasing
+and unbounded in p; the scaled stress magnitude is g = T(ξ, f, −f′) in both jets (H1 of D45: the magnitude of the
+excess, sign down-gradient), with the same constants. Let Φ(ξ, q, s) be the inverse in p (T(ξ, q, Φ) = s); it is
+continuous, strictly increasing in s, Φ(ξ, q, 0) = 0. Hypotheses:
+
+- **(M) non-increasing outward:** for every (q, p), T(ξ, q, p) is non-increasing in ξ (equivalently Φ(ξ, q, s) is
+  non-decreasing in ξ for every (q, s)). For an eddy viscosity ν_t = U_s y_½ N(ξ, f), T = N p and (M) reads
+  "N(ξ, q) non-increasing in ξ for each q"; for a mixing length l = y_½ L(ξ, f), T = L² p², "L(ξ, q) non-increasing in ξ".
+- **(A) regular axis:** T(ξ, q, p) = N₀ pᵐ (1 + o(1)) as (ξ, q, p) → (0, 1, 0), for some N₀ > 0 and m > 0.
+- **(W) well posed (a hypothesis, not verified member by member):** for each S > 0 in a neighbourhood of S_p each
+  jet's similarity problem from f(0) = 1 has a unique solution, it reaches f = ½ at a finite position (for the plane
+  jet at S̃ = S_p(1 + ε) as well), and X(q), R(q) depend on S continuously, uniformly in q ∈ [0, ½]. A sufficient
+  condition is that Φ be locally Lipschitz in (q, s) for s > 0 uniformly in ξ on [0, 1], together with the axis
+  form (A) (for m > 1 the right-hand side is not Lipschitz at the axis, so uniqueness there must be part of (W); (A) fixes
+  only the leading-order values).
+- Domain: T is needed for ξ ∈ [0, 1] only (the round jet reaches f = ½ at ξ = 1 and the plane jet at S̃ ≥ S_p no
+  later); D45's H2 is not kept (replaced by (W)); the theorem concerns members whose similarity problems have
+  solutions.
+- S > 0 (as D48).
+
+C_f satisfies (M) trivially; C_mono adds explicit position dependence at the price of (A) and (W).
+
+**Constructed members** (examples; constants arbitrary; no published rule is claimed):
+| Member | Form | (M) | (A) |
+|---|---|---|---|
+| intermittency-weighted eddy viscosity | ν_t = c U_s y_½ γ(ξ), γ continuous, positive, non-increasing (e.g. an erf or Gaussian fall-off) | γ non-increasing | N₀ = c γ(0), m = 1 |
+| intermittency-weighted mixing length | l = β y_½ γ(ξ)^a, a > 0 | as above | N₀ = β² γ(0)^{2a}, m = 2 |
+| separable products | ν_t = U_s y_½ N(ξ) M(f), N non-increasing and positive, M continuous and positive | yes | N₀ = N(0) M(1), m = 1 |
+| (contained, already in D48) uniform ν_t and l = β y_½ on y_½ | constant in ξ | yes | yes |
+(W) is not verified member by member: it is a hypothesis for every member (§4).
+
+**Not covered:** everything outside D45's class C (D45 §4 table: profile functionals such as √τ_R, W, an edge
+width, Launder et al.'s y_G; transported fields; non-local operators; rules sensing ∂U/∂x, V or entrainment);
+members of C that rise outward anywhere; members with ν_t → 0 on the axis (fail (A)); and **measured ν_t profiles
+used as functions of position**: on the committed data they rise locally (§7, check part 5). The same measured
+profile used as a function of the defect is in C_f and covered by D48.
+
+### 5. Derived result
+
+**Theorem.** For every member of C_mono whose plane- and round-jet similarity problems have solutions, S_round > S_plane.
+
+Proof. Notation of D48 §5: q = 1 − f ∈ [0, ½] (each profile is strictly decreasing, D48 §5 (i)); X(q) the
+position at which f = 1 − q; R(q) as in §2. With G(q, X, R) := 1/Φ(X, 1 − q, (1 − q) R) > 0,
+
+    X′ = G(q, X, R),   R_plane′ = S (f/2) G,   R_round′ = S (f − θ_r/2) G,
+
+G strictly decreasing in R (Φ strictly increasing in s) and, by (M), non-increasing in X. Suppose S_r ≤ S_p. Fix
+ε > 0 and let (X̃, R̃) be the plane jet at S̃ = S_p (1 + ε) > S_r.
+
+(i) Axis. By (A), near ξ = 0: F = ξ (1 + o(1)) and G/ξ = (ξ/2)(1 + o(1)), so in both jets the stress argument is
+f R = (S ξ/2)(1 + o(1)) and −f′ = (S ξ/(2N₀))^{1/m} (1 + o(1)). Hence q = κ(S) ξ^β (1 + o(1)) with β = 1 + 1/m and
+κ(S) = (S/(2N₀))^{1/m}/β, X(q) = (q/κ)^{1/β} (1 + o(1)), and R(q) = (S/2)(q/κ)^{1/β} (1 + o(1)) ∝ S^{m/(m+1)} q^{1/β}.
+κ increases with S, so S_r < S̃ gives X_r > X̃ and R_r < R̃ on some (0, δ). (Check part 1: the ratios to the
+leading-order forms approach 1 as q decreases for four members; for the mixing-length member the q = 10⁻⁶ value is
+interpolation-limited, §9.)
+
+(ii) First violation. Let D₁ = X_r − X̃, D₂ = R̃ − R_r and q* the supremum of δ ≤ ½ with D₁ > 0 and D₂ > 0 on
+(0, δ). Suppose one of them vanishes at q* (q* < ½, or q* = ½ with a zero there); both are ≥ 0 at q*.
+ - If D₂(q*) = 0: R_r′ = S_r (f − θ_r/2) G(q, X_r, R) < S̃ (f/2) G(q, X_r, R) ≤ S̃ (f/2) G(q, X̃, R) = R̃′, using
+   S_r < S̃, θ_r > f and G > 0, then (M) with X_r ≥ X̃. So D₂′(q*) > 0, impossible for a function positive on
+   (0, q*) that vanishes at q*.
+ - If D₁(q*) = 0 and D₂(q*) > 0: X_r′ = G(q, X, R_r) > G(q, X, R̃) = X̃′, so D₁′(q*) > 0, impossible likewise.
+Hence X_r > X̃ and R_r < R̃ on (0, ½].
+
+(iii) Limit. By (W), as ε → 0 the plane jet at S̃ tends to the plane jet at S_p uniformly on [0, ½]; so
+X_r ≥ X_p and R_r ≤ R_p on [0, ½].
+
+(iv) Endpoint. Both profiles reach f = ½ at ξ = 1: X_r(½) = X_p(½) = 1, so D₁ = X_r − X_p ≥ 0 vanishes at ½ and
+D₁′(½) ≤ 0, i.e. G(½, 1, R_r(½)) ≤ G(½, 1, R_p(½)), hence R_r(½) ≥ R_p(½); with (iii) R_r(½) = R_p(½). Then
+D₂ = R_p − R_r ≥ 0 vanishes at ½, so D₂′(½) ≤ 0: S_p (f/2) ≤ S_r (f − θ_r/2) at q = ½, i.e.
+(S_p − S_r) f/2 + S_r (θ_r − f)/2 ≤ 0, impossible since S_r ≤ S_p and θ_r(1) > f(1) = ½. Hence S_r > S_p. ∎
+
+The proof uses q ∈ [0, ½] only; the edge (f → 0) does not enter. (M) is used once, in (ii); (A) once, in (i); (W)
+once, in (iii).
+
+**Corollary (rows).** Every member of C_mono gives round/plane > 1, outside the committed ratio row 0.82-1.0, for any
+constants. **Zero margin**, as D48: the bound is the row's upper edge; the two individual jet rows are not excluded
+(round 0.101 with plane 0.1005 lies inside both bands). Support for the edge: measured round/plane 0.85-0.94
+(`R18.md:26`).
+
+Calibrated constants: none.
+
+### 6. Prediction (what would prove it wrong)
+
+A converged member of C_mono with S_round ≤ S_plane. Members violating (M) are not covered and do not falsify it.
+
+### 7. SEEN
+
+Searched on 2026-12-12 with the grep of `lessons.md` (`round/plane|round_plane|S:round_jet` over validation/*.log,
+reports/turbmom_results/*.md, data/*/README*, reports/turbmom_derivations.md); the files and their classification
+are D48 §7's table, unchanged: no committed rule in C_mono gives round/plane ≤ 1 (the committed values below 1 come
+from profile functionals, explicit front/axis-factor rules, entrainment rules and transported fields, all outside
+class C). Also seen: D48 (statement, proof, check script and log); `validation/turbmom_scorecard_unified.log`,
+`validation/turbmom_r61_free_converged.log`; the prior-art reports `round_plane_class_statement.md` and
+`neg_plane_round_jet.md`; Result 58 (measured ν_t shapes); `data/round_jet_hcg1994/` and
+`data/free_shear_agard/SHL31_planejet.dat` (check part 5); the wildcard sketches a4_* and `cmono_check_draft.*`
+(screen-grade).
+
+**Measured ν_t as position shapes (check part 5).** Round jet (HCG 1994): ν_t/ν_t(ξ = 1) rises from 0.960 at ξ 0.2
+to 1.014 at 0.7, then falls. Plane jet (Gutmark & Wygnanski 1976): falls overall from 1.49 at ξ 0.2 to 1.0 at ξ 1,
+with local rises (0.2 → 0.3 by 0.3%, 0.5 → 0.7 by 0.6%, and 1.3 → 1.6 by 17%). Neither meets (M); they are not
+claimed as members. Only ξ ≤ about 1 matters for the theorem (it uses q ≤ ½), where the plane jet's rises are small;
+the HCG near-axis values are ill-conditioned (−uv and dU/dr both vanish on the axis), so the round jet's rise from
+ξ 0.2 to 0.7 (5.6%) is itself uncertain.
+
+### 8. Unresolved
+
+- Members of class C that rise outward somewhere. Screen-grade only (D48 §8): minimisers over position shapes
+  reach 1.0059-1.0166, all with extreme rise-and-fall shapes; whether some gives ≤ 1 is open.
+- Whether (A) can be weakened (axis behaviours other than a power of the gradient).
+- The zero margin, as D48.
+
+### 9. Check script
+
+`validation/turbmom_d51_cmono.py` (+ `.log`): (1) the axis asymptotics of step (i); (2) the ordering of steps
+(ii)-(iii) at S̃ = S_p(1 + ε), ε = 10⁻² and 0, for five named members; (3) 60 seeded random members of C_mono at
+two tolerances; (4) a member violating (M), reported only; (5) the measured ν_t profiles against (M).
+Results (log): (1) X/lead and R/((S/2) lead) at q = 10⁻⁶, 10⁻⁵, 10⁻⁴ lie in 0.968-1.000 and approach 1 as q
+decreases for four members; for the mixing-length member (l² ∝ 1 − 0.5ξ, m = 2) the value at q = 10⁻⁶ (0.996-0.997)
+is limited by the interpolation of X(q) and does not continue the trend, while 10⁻⁵ and 10⁻⁴ give 0.9996-0.9997; (2) R_round < R_plane and X_round > X_plane along q for all five members, at
+ε = 10⁻² (margins up to 10⁻³) and at ε = 0 (margins 10⁻⁶-10⁻⁵, at the interpolation resolution of the paths); (3) 60 random members 1.0143-1.1051, none ≤ 1,
+tolerance change ≤ 5.2·10⁻⁶; (4) the non-monotone member 1.00594 (not covered); (5) as §7.
+
+### References
+
+As D48; Prandtl, L. (1942), ZAMM 22 (Prandtl1942); Schlichting, H. (1949), NACA TM-1218 (Schlichting1949).
+D45 (class C), D48 (C_f).
+
+## D49 (2026-12-12). What size does the optimal streak of the measured channel mean set, and does one constant turn it into the mixing length? Status: NEGATIVE (scoped diagnostic; revision 3 after judge DERIVATION report 2, SOUND WITH LIMITS, fixes applied; revision 2 followed report 1, UNSOUND; `reports/turbmom_ops/judge/D49_derivation.md`; same judged attempt). Line `stability`, branch `line/stability`. No rule and no prediction. Draft 1's predictions P1/P2 are withdrawn.
+
+**1. Question and literature.** D47 item 5 lists "an operator of the mean with its own scale" as a possible scale
+source. This entry asks a narrower diagnostic question on committed channel DNS: for the streamwise-uniform optimal
+disturbance of the measured mean, with molecular viscosity on the disturbance, do its height and size give a length
+that one constant turns into the measured mixing length, in the log layer and in the core? Literature: Butler &
+Farrell (1993) and del Álamo & Jiménez (2006) (optimal streak spacing proportional to y; the latter with a Cess
+eddy viscosity in the operator, which carries the wall distance and is excluded here, B2); Pujals et al. (2009);
+Hwang & Cossu (2010); Markeviciute & Kerswell (2024, arXiv 2206.09681v3, read in full; a channel transient-growth
+threshold with DNS inputs). Related, not re-derived here and not part of the result: Zare, Jovanović & Georgiou
+(2017, JFM 812; §§1-4 read) show that the full velocity covariance of the channel at Re_τ 186 and one wavenumber
+pair k = (2.5, 7) cannot be reproduced by white-in-time forcing of the molecular-viscosity operator about the
+turbulent mean (their §2.3, §4.1); the result concerns the covariance matrix, not any single stress (prior-art
+report `forced_linear_response_I10.md`). Result 69 (`validation/turbmom_r69_rayleigh.log`) already found the
+channel means at Re_τ 950, 2000 and 4200 inviscidly stable and the measured round jet's m = 1 temporal growth about
+0.07 of the plane jet's sinuous growth.
+
+**2. Governing equations.** Incompressible Navier-Stokes linearised about the measured channel mean U(y) (Hoyas &
+Jiménez 2008, Re_τ 546 and 2004 from the file headers; walls at y = 0, 2h). Disturbances with α = 0:
+u, v, w, p ∝ exp(iβz); viscosity 1/Re_τ on the disturbance (units h, u_τ). Optimal energy gain over a horizon T from
+the eigenvector expansion (Schmid & Henningson 2001, ch. 4).
+
+**3. Exact consequences** (check script part 1).
+- E1 (a symmetry only). With α = 0 and no viscosity, about U′ = u_τ/(κy), the streak equations are invariant under
+  (y, z, t) → λ(y, z, t) (sympy residuals 0). **This gives no length**: with α = ν = 0 the pressure solves
+  p″ − β²p = 0 with p_y(0) = 0 and decay, so p = 0; v and w are frozen and u = u₀ − U′(y₀)v₀t, so the energy gain is at
+  least (u_τT/(κy₀))², unbounded as y₀ → 0 at any horizon. The inviscid problem has no optimum; viscosity selects
+  the height map, as the horizon map below confirms (T U′(y_c) is not constant across the log window).
+
+**4. Assumptions and analysis choices** (diagnostic; nothing closes the mean equations).
+| | Statement | Note |
+|---|---|---|
+| B1 | Linear disturbances about the time-mean profile | standard in transient-growth work |
+| B2 | Molecular viscosity only on the disturbance | a flow-derived ν_t in the operator is not covered |
+| B3 | α = 0 streaks | oblique optima not tested |
+| B4 | Size = half-power width w of the optimal response's energy envelope (peak by a parabola through three nodes, edges by linear interpolation), or the spanwise wavelength λ_z = 2π/β* (β* by a parabola in ln β, ln G) | the interpolation was added in revision 2 after the judge found node read-out |
+| B5 | l_m = √(−uv)/|dU/dy| from the same DNS file, evaluated at the optimum's height y_c (an analysis choice) | the measured l_m at y/h 0.5, Re_τ 2004, is 0.1135 h, as in `validation/turbmom_highre_wall_targets.log` (0.1137) |
+| B6 | Map T → (y_c, w, λ_z): for each horizon, the β of largest energy gain; **first-reach filter**: a horizon is kept only if its optimum is higher than every earlier one | the filter and the windows below were chosen **after** sketch S5 had shown l_m/w rising from about 0.15 at y+ 30 to 0.34 at y+ 100; they are post hoc. Results without the filter are reported |
+| B7 | Windows: log y+ ≥ 60, y/h ≤ 0.15; core y/h 0.35-0.55 | post hoc (B6) |
+Nothing is calibrated.
+
+**5. Derived results** (check script part 4; `validation/turbmom_d49_operator_scale.log`). Convergence is tested on
+four axes against a reference (finest N, 48 β values, 200 modes, horizon grid A, filter on): N (120 vs 160 at
+Re_τ 546; 200 vs 260 at 2004), the β grid (32 vs 48 values), the horizon grid (A: 60 horizons, B: 41 different
+horizons, both to 150 h/u_τ) and the mode count (200 vs 300). A number is kept only if every axis changes it by ≤ 2%.
+
+| quantity (reference) | Re_τ 546 | Re_τ 2004 | worst change over N, β, T, modes |
+|---|---|---|---|
+| optima in the log window / core window | 2 / 13 | 17 / 9 | |
+| l_m/w, log window | 0.248 | 0.283 | 0.6% / 0.6% |
+| l_m/w, core | 0.227 | 0.224 | 0.4% / 0.2% |
+| w/y_c, log window | 1.586 | 1.368 | 1.5% / 0.2% |
+| w/y_c, core | 1.037 | 1.062 | 0.3% / 1.2% |
+- The mode count changes the number of optima in the Re_τ 2004 log window from 17 to 15; the values above stay
+  within 0.6%. The spanwise wavelength is not reported: its range fails the 2% rule on the horizon grid and the mode
+  count (log).
+- R1. On the measured means, with molecular viscosity only and no wall distance in the operator, the optimum's height
+  advances with the horizon, and its width is roughly proportional to its height (w/y_c 1.37-1.59 in the log window,
+  1.04-1.06 in the core). Below the windows, near y+ 19 at Re_τ 2004, w/y_c jumps from about 1.7 to 3.9 between
+  neighbouring horizons, where a second lobe of the response's energy crosses the half-power level; the envelope
+  width is not a smooth function of height there. The horizon at which the optimum reaches a height is not
+  self-similar (log, column T U′(y_c)), consistent with E1's remark that viscosity selects the map.
+- R2 (Re_τ 2004 only). The width flattens toward the centre (w/y_c falls 22% from the log window to the core), but
+  the mixing length flattens more: one constant a in l_m = a w would have to be 0.283 in the log window and 0.224 in
+  the core. That is 21% below the log value (26% above the core value; ratio 1.264) at the declared window, and the
+  ratio is at least 1.16 (a gap of at least 16%) for every lower edge of the log window from y+ 30 to 100 (window
+  sensitivity table in the log: lower edge y+ 30: 1.163 (25 optima); 40: 1.222 (22); 50: 1.261 (18); 60: 1.264 (17); 80: 1.268 (14); 100: 1.265 (12)). The gap exceeds the measurement spread of the outer length between
+  independent sources at matched Re_τ, at most 3.2% (`validation/turbmom_highre_wall_targets.log`, spread table), and
+  the numerical changes (≤ 0.6%).
+- Re_τ 546 is not decided: its ratio depends on the declared lower edge, which was chosen after sketch S5
+  (lower edge y+ 30: 1.021 (7 optima); 40: 1.055 (5); 50: 1.083 (3); 60: 1.095 (2); 80 and 100: none). Footnote: judge report 2 recomputed 1.003 at the y+ 30 edge from the printed table. The difference is one
+  optimum printed as y_c+ 30.0 whose unrounded height is just below 30: the script excludes it (7 optima), the table
+  reading includes it (8 optima; its l_m/w is 0.200). Same filter, same core set (13 optima, mean 0.227). It is one
+  more sign that the Re_τ 546 ratio is set by the edge; at the declared edge the log window holds only two optima.
+- The first-reach filter does not change any Re_τ 2004 number above.
+- Free shear (context only, part 3): the inviscid spatial amplification of the similarity profiles ranks the round
+  jet far below the plane jet (J ratio 0.131, peak spatial rate per half-width 0.267, unchanged between two
+  continuation densities and two far-field truncations), in line with Result 69's temporal ratio (about 0.07) on the
+  measured profiles. No spreading criterion is evaluated here.
+
+**Statement (what is shown, within B1-B7).** For the α = 0 optimal streak of the measured channel mean with molecular viscosity only, sized by its
+energy-envelope width w (B4) and mapped to height by B6, one constant does not turn w into the measured mixing
+length over both the log window and the core at Re_τ 2004: the required constants differ by 21% at the declared
+window and by at least 16% for any lower edge of the log window from y+ 30 to 100. The operator's width does flatten
+toward the centre, by less than the mixing length does. Re_τ 546 is not decided. Nothing is claimed about operators with an eddy viscosity, oblique
+optima, other size or map definitions, or a determinate log layer (κ is not addressed; E1 gives no length).
+
+**6. Prediction.** None. Draft 1 proposed P1 (λ_z/y_c band at Re_τ 950 and 4200) and P2 (a log/core ratio bound);
+both were reshaped after in-sample data were seen (P1's window narrowed from y+ ≥ 30 to y+ ≥ 60 after a value of 6.94
+at y+ 31.5; P2's bound lowered after Re_τ 550 gave 1.11), P1 was a read-out of the β grid, and P2's 4200 bound lay
+within the numerical drift of what `validation/turbmom_highre_wall_targets.log` implies (judge report 1, items 4-5).
+They are withdrawn.
+
+**7. SEEN.** Channel Re_τ 546 and 2004 operator maps (sketches S5, S6 on `line/stability`); Couette Re_τ 1033 and
+1975 maps (S7); Result 69 (Rayleigh, channels 950/2000/4200 and measured jets); Result 80, Result 90 (free-shear
+bands), `validation/turbmom_unify_invariant.log`, D5, D7, D27-D28, D33-D37, D41 and
+`validation/turbmom_highre_wall_targets.log` (measured mixing and outer lengths, including Re_τ 950 and 4200).
+
+**8. Unresolved.** (a) Oblique optima (B3). (b) Operators with a flow-derived eddy viscosity free of wall distance.
+(c) Other functionals of the operator (e.g. the horizon scale T U′(y_c), which is not self-similar here). (d) Pipe
+and boundary layer. (e) Re_τ ≫ 2000.
+
+**9. Check script.** `validation/turbmom_d49_operator_scale.py`, `.log`; module `src/turbmom/meanop.py` (new,
+diagnostic only; nothing imports it except this script; no default changed). Part 1 (sympy, E1 and the no-optimum
+remark), part 3 (Rayleigh continuation for the similarity jets: J and peak rate at two densities and two far-field
+truncations; context for item 1, not a result here), part 4 (channel maps with the convergence matrix).
+
+**10. After the test.** (empty)
+
+## D52 (2026-12-12). Geometry sets the dissipation, transported energy sets the departure: a k-transport closure with a wall-owned dissipation length L_a = κ d D min(τ̂, 1), the link τ/k = a √(P/ε), and the mixing length as an output. Status: NEGATIVE, revision 3 (text fixes after judge DERIVATION report 3, SOUND WITH LIMITS; reports 1 and 2 were UNSOUND; all in `reports/turbmom_ops/judge/D52_derivation.md`). Line `wildcard`, foundation I16. Paper only: no solver has been run on the law, and none will be. The draft's frozen prediction (Couette friction within ±3% at Re_τ 509, 989 and 1975) is withdrawn. What is shown: within the closure's assumptions A1-A4, the Couette core equation is autonomous in ln y and has a single saddle at P = ε, so the core has no departure mechanism of its own (§4). Exactly, and for every σ_k > 0 and every wall-layer state, the closure's departure from equilibrium in a symmetric core never grows toward the centre. The closure therefore predicts that P/ε in the core is largest at the centre whenever the centre has P < ε. The committed Couette budgets (Lee & Moser, Re_τ 500, two boxes; Hoyas & Oberlack, Re_τ 2000, two production readings of one dataset) show the opposite: P/ε is 0.85-1.13 at y/h 0.2-0.5 and has its minimum, 0.46-0.76, at the centre (§5). The closure as a whole (A1-A4 jointly) is refuted on those data. Read one assumption at a time (§5.4), the measured k already has the shape the lemma allows; what the data contradict is the link A3, by about 50% across the core, with A1 drifting by 10-26%. Gradient diffusion (A4) is not singled out. The σ_k values that revision 1 called bounds are withdrawn as bounds (§5.3). Scope: wall flows only, since R10 is not met (§7).
+
+### 1. Question and literature
+
+Can a single closure give (i) the wall rows, (ii) the extra drag of plane Couette flow (L9: every tested model gives
+too little, −3 to −17%), and (iii) the long mixing length after reattachment (L7, ledger #43), with no flow switch?
+The idea (backlog I16, charter `reports/turbmom_ops/ideas/scout_2026-12-12b.md` §A): the wall sets the dissipation
+length L_a, not the mixing length; k is transported; l_m = L_a ε/P then departs from L_a wherever energy is imported
+(P < ε) or exported.
+
+Literature (prior-art report `reports/turbmom_ops/prior_art_reports/dissipation_length_transport_I16.md`, main
+8a23090, sources as read by the agent):
+- **The closure is a known model, not a new one.** With P = τS and ν_t = τ/S, the link τ/k = a√(P/ε) is identical to
+  ν_t = C_μ k²/ε with C_μ = a² (≈ 0.0625 at a = 0.25; the standard 0.09 corresponds to a = 0.30, which is what E2's
+  textbook pressure-strain constants give). Under A3c (⟨vv⟩/k constant) it is the v2f link of Durbin with v²/k
+  frozen. Menter (1993, eq. 18) states the same identity, τ = √(P/ε) a₁k, as the reason k-ε lowers τ/k in adverse
+  pressure gradients. With ε = k^{3/2}/l_ε prescribed near the wall instead of ε = τ^{3/2}/L_a, a prescribed
+  dissipation length inside a k-transport model is the one-equation k-L model of Wolfshtein (1969) and the two-layer
+  models built on it (Chen & Patel 1988; Rodi 1991). Inside the constant-C_μ link, τ^{3/2}/L_a and k^{3/2}/l_ε differ
+  only by the factor (a√(P/ε))^{3/2}, i.e. by a P/ε-dependent rescaling of the dissipation length. The draft's claim
+  "not found: an always-on wall L_a inside a transport closure" overstated the novelty: a Wolfshtein/two-layer model
+  with the one-equation zone extended to the whole layer is the same structure.
+- **Michelassi, Durbin & Mansour (1996)** found in the step recovery that P, ε and advection were right while ν_t was
+  too low: the stress-energy link failed. That finding applies to D52 directly, since D52's link is the same
+  constant-C_μ relation; the draft's claimed difference ("lowers τ/k where P/ε < 1") is what every constant-C_μ k-ε
+  does.
+- Bradshaw, Ferriss & Atwell (1967) prescribe a dissipation length in a stress-transport model; Yap's correction caps
+  a transported length at κd after reattachment. No source tested these models on Couette core mixing lengths (prior
+  art report line 22).
+
+### 2. Governing equations
+
+Thin-layer mean momentum; the exact k equation Dk/Dt = P − ε − ∇·T + ν∇²k with P = −⟨u_i u_j⟩ ∂U_i/∂x_j; τ = −⟨uv⟩,
+S = |∂U/∂y|, so P = τS in a thin layer. In plane Couette flow, away from the viscous layer, dτ/dy = 0 exactly:
+τ = τ_w across the gap.
+
+### 3. What is exact and what is closure (fix 3)
+
+Only E1 is exact; it is a definition. Everything else holds inside the closure, with the assumptions named.
+
+| Item | Statement | Depends on |
+|---|---|---|
+| E1 | l_m := √τ/S = L_a ε/P, with ε := τ^{3/2}/L_a (defines L_a) and P = τS | definition only (exact) |
+| E2 | τ/k = a√(P/ε), a² = (1 − C₂)(⟨vv⟩/k)/C₁; textbook C₁ 1.8, C₂ 0.6, ⟨vv⟩/k 0.4 give a = 0.298 | A3a-c |
+| E3 | parallel flows: P/ε = (τ/(ak))², S = τ^{5/2}/(a² k² L_a) | E1 + E2 + A1 |
+| E4 | equilibrium log layer: l_m = κ_a y, so κ_a = κ | model-internal (A1, A2, A3, P = ε) |
+| E5 (corrected, fix 5) | channel centre, τ = τ_w(1 − η), L_a = κ_a h η(1 − η), k finite: S ∝ (1 − η)^{3/2}, and ν_t = τ/S ∝ (1 − η)^{−1/2} **diverges**, as does ν_k = ν_t/σ_k. The draft's "no singularity" was false. DNS ν_t is finite at the centre and the DNS S falls like (1 − η). | A1-A5 |
+| E6 | Couette: d/dy(ν_k dk/dy) = (τ_w^{3/2}/L_a)(1 − τ_w²/(ak)²); P < ε exactly where k > τ_w/a | A1-A5 |
+| §4 | the autonomous reduction, the saddle and m, the first integral, the monotonicity lemma | A1-A4 + L_a = κy + symmetric core |
+
+Check script: `validation/turbmom_d52_algebra.py` (+ `.log`), parts 1-6 (E1-E6), 7 and 10 (§4), 8 (E5 corrected), 9 and 10 (§5).
+
+Wall and laminar limits (judge 5b, R5/R7), stated and not repaired: ε = τ^{3/2}/L_a → 0 at the wall, unlike the
+DNS, where ε_w = 2ν(∂√k/∂y)² ≠ 0; so the model's k''(0) = 0 and k'(0) > 0 is generic, and τ does not fall like y³.
+The laminar limit is not addressed (L_a carries Result 61's damping D only). These are further reasons the closure
+could not have been a law; they do not affect §4, which concerns the core.
+
+### 4. The negative: Couette core in the closure
+
+Assumptions, all from the draft:
+- A1: ε = τ^{3/2}/L_a.
+- A2 in the core: L_a = κy for 0 < y ≤ h. Here d = y is the distance to the nearer wall, τ̂ = 1 and D = 1; h is the half gap.
+- A3: the link τ/k = a√(P/ε), so ν_t = a²k²/ε = a² k² L_a/τ^{3/2}.
+- A4: gradient diffusion, ν_k = ν_t/σ_k.
+- τ = τ_w, which is exact.
+
+Couette k is symmetric about the centre, so k′ = 0 at y = h.
+
+**4.1 Reduction (exact within A1-A4).** Put k = (τ_w/a) u(s) with s = ln y. The Couette k equation of E6 becomes
+
+    d/ds (u² du/ds) = μ (1 − u⁻²),      μ = σ_k a/κ²
+
+(check script part 7, residual 0). The equation is autonomous in s: the core has no length scale and no forcing of
+its own. Its only fixed point is u = 1, which means k = τ_w/a, P = ε and l_m = L_a. Linearising with u = 1 + δ gives
+δ_ss = 2μδ, a saddle with exponents ±m, where m = √(2μ) = √(2aσ_k)/κ. This holds only for |δ| ≪ 1.
+
+**4.2 First integral (exact within A1-A4).** Put p = u²u_s. Then p dp/du = μ(u² − 1), so along every solution
+
+    p²/2 − μ F(u) = const,     F(u) = u³/3 − u
+
+(check script parts 7 and 10). The one-wall separatrix is p = −√(2μ/3)(u − 1)√(u + 2). Its integrand exceeds the
+linear one by the factor √3u²/√(u + 2) ≥ 1 for u ≥ 1, so a departure of order 1 decays more slowly than the linear
+power law. In the symmetric core the centre condition p = 0 at u_c gives p² = 2μ(F(u) − F(u_c)).
+
+**4.3 Monotonicity (exact within A1-A4, nonlinear, any σ_k > 0).** Suppose the centre has P < ε, that is u_c > 1. The
+first integral requires F(u) ≥ F(u_c) everywhere on the core. F is increasing for u > 1, since F′ = u² − 1, and
+F(1) = −2/3 < F(u_c). The continuous solution therefore cannot reach u = 1 or fall below u_c, so u ≥ u_c on the whole
+core. In terms of observables, P/ε = (τ/(ak))² = u⁻² (E3), so P/ε ≤ (P/ε)_centre at every core point. **When the
+centre has P < ε, the closure's core P/ε is largest at the centre and the departure δ = u − 1 never grows toward the
+centre.** This holds for every σ_k > 0, every a and every wall-layer state δ_w; σ_k sets only how fast the departure
+decays. The restoring sign is d(ε − P)/dk > 0 at u = 1: the source μ(1 − u⁻²) increases with u. That sign is what
+makes u = 1 a saddle, not a centre. The statement needs A2 to hold on the core interval, which requires y⁺ beyond
+the damping layer (y⁺ ≳ 50).
+
+This confirms Finding 1 of report 1. k = τ_w/a is an exact core solution, L_a drops out, and any departure is
+inherited from the wall layer, which is the channel's.
+
+### 5. The comparison with the data
+
+**5.1 Centre P/ε (check script part 9, log lines 16-21).** ε comes from each budget. P comes from each budget, and
+for Hoyas & Oberlack (HO) also from −⟨uv⟩dU/dy in the mean file.
+
+| y/h | LM 100π, Re_τ 500 | LM 20π, Re_τ 500 | HO, mean-file P, Re_τ 1975 | HO, budget P, Re_τ 1975 |
+|---|---|---|---|---|
+| 0.5 | 1.054 | 1.059 | 1.030 | 0.845 |
+| 0.8 | 0.732 | 0.711 | 0.821 | 0.516 |
+| 0.9 | 0.658 | 0.629 | 0.774 | 0.475 |
+| 0.95 | 0.638 | 0.607 | 0.759 | 0.471 |
+| 1.0 | 0.631 | 0.600 | 0.757 | 0.456 |
+
+Sources, with each file's header columns:
+- `data/couette_dns_lee_moser2018/LM_Couette_R0500_{100PI,020PI}_RSTE_k_prof.txt`. Header line 73 gives column 3 as
+  Production and column 8 as Viscous_Dissipation. The last row, line 202, is at y/δ 0.9937 (the files do not compute
+  y/δ = 1). For 100π: P 3.392e-3, ε 5.373e-3, ratio 0.631. For 20π: 3.118e-3 / 5.192e-3 = 0.600.
+- `data/couette_budget_hoyas2024/Cou2000.16pi6pi.{uu,vv,ww}.txt`. The header lines are 71 (uu), 85 (vv) and 84 (ww).
+  Column 3 is dissip and column 4 is prod. The centre rows (y/h = 1.0) are at lines 388 (uu), 402 (vv) and 401 (ww).
+  I use the k-budget P = ½ Σ prod and ε = ½ Σ |dissip|.
+- `data/couette_dns/Cou2000.16pi.avg.txt`, with the header at line 84 and the centre row at line 401:
+  −⟨uv⟩⁺ = 1.00597 and dU⁺/dy⁺ = 1.17071e-3.
+
+**HO data caveat.** The coordinator's data audit (`reports/turbmom_ops/hoyas2000_budget_audit.md`, main 9ce003e)
+found the following:
+- The uu-budget production agrees with the mean flow for y/h ≤ 0.25. In the core it is 18-40% lower.
+- The uu y⁺ column is mislabelled; no unit conversion applies.
+- The vv, ww and uv budgets do not close.
+
+Which core shear is right is not settled. The paper's centreline slope Ψ favours the mean file, and that is a
+hypothesis. I carry both HO readings, 0.456-0.757 at the centre, and none of the conclusions below depends on which
+one is right.
+
+**5.2 The decisive comparison (check script part 10, log lines 39-42).** Read through E3, the P/ε-implied departure
+is δ_P := (P/ε)^{−1/2} − 1. It is what the closure's u − 1 would have to be for the closure to reproduce the measured
+P/ε; it is not a measured departure of k (that is §5.4):
+
+| source | y⁺ 30 | y⁺ 50 | y⁺ 100 | y/h 0.2 | y/h 0.3 | y/h 0.5 | y/h 0.8 | y/h 1.0 |
+|---|---|---|---|---|---|---|---|---|
+| LM 100π, 500 | −0.045 | +0.047 | +0.005 | +0.005 | −0.038 | −0.026 | +0.169 | +0.259 |
+| LM 20π, 500 | −0.044 | +0.047 | +0.002 | +0.002 | −0.042 | −0.028 | +0.186 | +0.290 |
+| HO mean-file P, 1975 | −0.052 | +0.045 | +0.022 | −0.055 | −0.055 | −0.015 | +0.103 | +0.150 |
+| HO budget P, 1975 | −0.039 | +0.056 | +0.027 | −0.057 | −0.038 | +0.088 | +0.392 | +0.480 |
+
+By §4.3 the closure requires δ_P(y) ≥ δ_P,c across the core. Every reading has δ_P,c = +0.15 to +0.48 at the centre
+and |δ_P| ≤ 0.06 at y/h 0.2-0.3 (y⁺ 100-600), well inside the core where A2 holds. So the measured P/ε profile is
+excluded for the closure as a whole, for every σ_k, every a and every wall-layer state. The data base is the
+committed budgets that carry ε: Lee & Moser at Re_τ 500 in two boxes, and Hoyas & Oberlack at Re_τ 2000 read with
+two productions. The two HO readings share one ε, possibly from a different sample than the mean file (audit H1), so
+they are two readings of one dataset, not independent sources. The other committed Couette files (Pirozzoli
+`coue*.dat`, Cou1000) carry no ε and are not used. The conclusion holds in each box and each reading separately, so
+it does not rest on comparing them or on the HO production conflict. It refutes the conjunction A1-A4; which
+assumption broke is §5.4.
+
+**5.3 What revision 1 called bounds (withdrawn as bounds; check script part 9, log lines 22-35).** As judge report
+2 showed, revision 1 applied the linear exponent where δ is of order 1. The nonlinear values are listed below for
+the record. They answer a question §5.2 makes moot: what σ_k would carry a wall-layer departure δ_w at y_w⁺ 30-50 to
+the measured centre value.
+- Method: one wall uses the separatrix of §4.2; two walls use the symmetric solution, by quadrature, checked against
+  a shooting solution of the full ODE (log line 22).
+- The quantity fixed is aσ_k = μκ². The values are shown at a = 0.25; a = 0.298 (E2) scales σ_k by 0.84.
+- For δ_w = 1 the values are: LM 100π, one wall 0.39-0.58, two walls 0.72-1.07; HO budget P, 0.07-0.09 and 0.21-0.27;
+  HO mean-file P, 0.27-0.36 and 0.43-0.55.
+- The values are very sensitive to δ_w. At δ_w = 2 the two-wall values are 2.4-3.6 (LM 100π) and 0.90-1.65 (HO).
+- δ_w is an assumption, not a result of the closure. The measured wall-layer departure is |δ| ≤ 0.06 at y⁺ 30-100
+  (table 5.2, P/ε-implied), far below the δ_w = 0.5-2 these numbers need.
+
+**5.4 The assumptions one at a time (check script part 11, log lines 43-49; the judge's report 3 found this).**
+Measured k⁺ (LM 100π: column 9 of `LM_Couette_R0500_100PI_vel_fluc_prof.txt`; HO: ½Σu′² from the mean file), the
+link read as (τ/k)/√(P/ε) (constant, = a, if A3 holds), and A1 read as εκy⁺ (= 1 if A1 holds with L_a = κy, τ = τ_w):
+
+| y/h | LM k⁺ | LM τ/k | LM A3 | LM A1 | HO k⁺ | HO τ/k | HO A3 | HO A1 |
+|---|---|---|---|---|---|---|---|---|
+| 0.2 | 5.14 | 0.190 | 0.191 | 0.97 | 5.48 | 0.182 | 0.172 | 0.94 |
+| 0.5 | 4.81 | 0.206 | 0.200 | 0.88 | 4.96 | 0.202 | 0.199 | 0.94 |
+| 0.8 | 4.44 | 0.224 | 0.262 | 0.95 | 4.52 | 0.222 | 0.245 | 1.07 |
+| 1.0 | 4.35 | 0.229 | 0.288 | 1.10 | 4.42 | 0.228 | 0.262 | 1.26 |
+
+(HO uses mean-file production and budget ε; LM 1.0 is the last row, y/δ 0.9937.) The measured k falls monotonically
+toward the centre, so u = ak/τ_w ≥ u_c: k already has the shape the lemma allows, for any a, and τ/k is largest at
+the centre as the closure says. What fails is the link A3: (τ/k)/√(P/ε) rises by about 50% from y/h 0.2 to the
+centre (0.191 → 0.288 LM; 0.172 → 0.262 HO). A1 drifts by 10-26% (εκy⁺ 0.88-1.10 LM, 0.93-1.26 HO). This is the
+pattern of Michelassi, Durbin & Mansour (1996) cited in §1: energy and dissipation near right, the stress-energy link
+wrong. Gradient diffusion (A4) is not singled out by these data, and nothing here shows a k departure generated in
+the outer half of the gap.
+
+No Re_τ trend is claimed. Re_τ 500 and 1975 come from different codes and boxes, which ledger #1 notes are not
+separated from Re. The HO production conflict also spans 0.456-0.757. Scorecard context: in
+`validation/turbmom_scorecard_unified.log` lines 55-58 (column order on line 8), the k-ω 2006 drag errors at Re_τ
+509, 989, 1033 and 1975 are −13.3, −12.5, −11.8 and −8.9%. Result 56 (path 'sigma', closure 'region'; log line 2)
+gives −12.3 to −7.6%, and the principle gives −7.0 to −2.7%.
+
+### 6. Generality: what carries over to other closures (scoped)
+
+**Exact (nonlinear) statements** hold for any closure with these properties:
+1. a constant-stress layer, τ = τ_w;
+2. a k equation in the core of the form d/ds(G(u) u_s) = μ H(u) in s = ln y, with G > 0;
+3. a single root of H at u = 1 with the restoring sign H′(1) > 0, that is d(ε − P)/dk > 0 at equilibrium;
+4. a symmetric core with k′ = 0 at the centre;
+5. P/ε a decreasing function of u in the core (in D52, P/ε = u⁻² by E3).
+
+For such a closure the first integral is (G u_s)²/2 = μ∫GH du + const. Wherever GH > 0, the same argument as §4.3
+gives a departure that never grows toward the centre; with condition 5 this makes P/ε largest at the centre when the
+centre has P < ε (without condition 5 the statement is about u only).
+
+D52's closure is the case G = u², H = 1 − u⁻². It comes from ε/k ∝ √τ/L_a with L_a ∝ y, gradient diffusion with
+ν_k ∝ √τ L_a/σ_k, and a local stress-energy link. Its constant-C_μ form is ν_t = C_μ k²/ε with ε = τ^{3/2}/L_a.
+
+**Linear statements.** Near u = 1, any closure that reduces to the same linearisation has power-law decay
+δ ∝ (y_w/y)^m with m set by the diffusion constant.
+
+This section does not cover:
+- two-equation closures with a transported ε (standard k-ε, k-ω), although D52's link is the C_μ k²/ε form: with ε
+  transported, the core is not autonomous in u alone;
+- transported-τ or stress-transport closures with non-local pressure terms;
+- non-local or two-constant energy fluxes (ledger #1's own finding);
+- links that depend on non-local quantities, such as elliptic relaxation without frozen v²/k;
+- L_a not proportional to y in the core;
+- a k equation whose source has more than one root.
+
+Proving these properties for any particular other closure is left to that closure.
+
+**What the data point to (§5.4), not a finding about other closures.** The assumption that fails most on these
+budgets is the local stress-energy link: (τ/k)/√(P/ε) varies by about 50% across the core. Revision 2's pointer to
+non-gradient (roll) transport is withdrawn: these data do not single out gradient diffusion.
+
+### 7. Requirements and scope
+
+R10 is not met: L_a has no free-shear form, and requirements.md rejects a candidate that cannot treat free shear.
+Every statement in this entry is scoped to wall flows, and within them to the Couette core.
+
+Report 1's other findings are moot with the prediction withdrawn: there is no predicted number, the case is not
+blind, the entry exam is ill-posed, and the constants and the units of the measurement spread were wrong. Those
+findings are recorded in the judge report and in `reports/turbmom_ops/lines/wildcard/STATE.md`. Two corrections are
+kept for the record: the Couette rows are at Re_τ 509.5 and 989.4; and the README's 0.07-0.31 is a shift in
+drag-error percentage points.
+
+### 8. SEEN, and a fragility of the audition
+
+**Audition (screen-grade):** `reports/turbmom_ops/lines/wildcard/sketches/i16_steps23.*`, `i16_step1.*` and
+`i16_link.*`. These read:
+- channel, Hoyas & Jiménez, Re_τ 550/950/2000;
+- Couette, the Hoyas & Oberlack Re_τ 1975 budget and `Cou2000.16pi.avg.txt`;
+- the D&S α = 6° profiles.
+
+**Fragility (from the data audit, §4 of that report).** Audition step 2 read the HO budget ε without unit
+conversion, which the audit finds correct. It passed with 1 of 14 points outside [0.85, 1.2] against a kill
+threshold of more than 2. The pass is fragile: if the core dissipation were 7.3% higher, the y/h 0.85 point would
+drop out and step 2 would be killed. The audit's hypothesis H1 (the budgets come from an earlier sample) puts that
+within reach. A d37-style conversion of all components by 1.0789, which the audit finds unjustified, already gives
+3 points outside. The audition pass is therefore not robust evidence. It no longer matters for D52, because §4-§5 do
+not use it.
+
+**For this revision:**
+- the Lee & Moser Re_τ 500 k budgets in both boxes;
+- the HO component budgets and the mean file;
+- the data audit;
+- `validation/turbmom_scorecard_unified.log`, R99 and ledger #1.
+
+No solve of the closure was done.
+
+### 9. Check script
+
+`validation/turbmom_d52_algebra.py` (+ `.log`, reproduced by `tools/verify_logs.py`):
+- Parts 1-6: E1-E6.
+- Part 7: the autonomous reduction (residual 0), the linearisation, the first integral (residual 0) and the
+  nonlinear/linear integrand ratio.
+- Part 8: E5 corrected.
+- Part 9: P/ε from the four sources, and the σ_k needed under the linear, one-wall and two-wall solutions for δ_w
+  0.5, 1 and 2, with the two-wall quadrature checked by shooting.
+- Part 10: the monotonicity lemma (F′ and the conserved quantity, sympy) and the P/ε-implied δ_P(y) profiles.
+- Part 11: the assumptions one at a time on the DNS (measured k⁺, the link A3, A1).
+
+### 10. After the judge
+
+After report 3 (SOUND WITH LIMITS) and these text fixes:
+- a ledger entry (written by the coordinator);
+- I16 closed in the line's STATE.md;
+- the question it leaves for any line: what sets τ/k in the Couette core, where (τ/k)/√(P/ε) rises by about 50%
+  toward the centre (§5.4), if not a local function of P/ε.
+
+Papers used here and not yet in the register:
+- Wolfshtein, M. (1969), "The velocity and temperature distribution in one-dimensional flow with turbulence
+  augmentation and pressure gradient", Int. J. Heat Mass Transfer 12, 301-318. Not read; cited for the model
+  structure only.
+- Chen, H. C. & Patel, V. C. (1988), AIAA J. 26, 641-648. Not read.
+- Durbin (v2f) and Menter (1993), as in the prior-art report.
+
+## D53 (2026-12-12). On committed hump and step data, is the separated-layer stress measure (−uv_pk/ΔU², ν_t/(ΔU δ) or l_m/δ) one function of the wall proximity d_pk/δ and the velocity ratio λ jointly? Status: OPEN, revision 2 (text fixes after judge DERIVATION report 2, SOUND WITH LIMITS; report 1 was UNSOUND on scope and text; both in `reports/turbmom_ops/judge/D53_derivation.md`). Class statement, not a law. Line `wildcard`, backlog I20, audition 10 (screen-grade, SURVIVED its declared rule; replayed by the coordinator at 593dcde). Nothing frozen; no law proposed.
+
+**Claim.** On the Greenblatt 2006 hump 2-D PIV and the Driver & Seegmiller 1985 step LDV, no single function F of
+(d_pk/δ, λ) gives the stress measures of both flows to within a factor of 1.2 of each. This holds for:
+- −uv_pk/ΔU² with δ = δ_ω, b_uv and θ_ml;
+- ν_t/(ΔU δ) and l_m/δ with δ = δ_ω and θ_ml.
+
+It holds with a +20% hump uv error and a −10% step uv error. It also holds jointly with the curvature group δ/R, for δ_ω and θ_ml. Here δ/R means δ/R as this script
+estimates it, and that estimate is unvalidated (§5).
+
+**Where the evidence sits.** For δ_ω and θ_ml it rests on the reattachment end of the hump (x/c 1.03-1.10): four
+adjacent columns, about one independent sample. The one early-layer match (x/c 0.70) is not above the threshold.
+
+**What is not excluded.**
+- The b_uv readings of ν_t and l_m. l_m/b_uv is not excluded (median ratio 0.97).
+- Single-group rules in the pressure-gradient or curvature group.
+- The pressure gradient jointly with (d_pk/δ, λ), which cannot be tested here.
+
+### 1. Question and literature
+
+The question is whether the stress in a separated shear layer is fixed by the same-station layer quantities
+(d_pk/δ, λ, ΔU, δ). The alternative is that it needs something else: another local group, a non-local quantity or a
+history (transported) variable. The test cases are the NASA hump (Greenblatt et al. 2006, 2-D PIV) and the
+backward-facing step (Driver & Seegmiller 1985, α = 0 and 6°). The scout's anomaly 1 (`ideas/scout_2026-12-12d.md`)
+found a 2-3x difference at similar d_pk/δ_ω and λ.
+
+Literature (all items from memory and **unread**; the prior-art agent has not been run):
+- Bradshaw (1966), JFM 26: a mixing layer develops from its initial boundary layer over hundreds of θ0.
+- Chandrsuda & Bradshaw (1981), JFM 110: the reattaching shear layer behind a step.
+- Castro & Haque (1987), JFM 179: a shear layer bounding a separation bubble carries higher stresses than a plane
+  mixing layer.
+- Mehta (1991), Exp. Fluids 10: initial-condition effects in plane mixing layers. The data are committed in
+  `data/mixing_layer_mehta1991`; the README was read, the paper was not.
+
+Revision 0 had a novelty sentence. It is dropped (judge finding 8).
+
+### 2. Definitions and the class
+
+The equations are the 2-D incompressible mean momentum and continuity equations; no closure is used. At each column
+(hump PIV column at fixed x; step LDV profile):
+
+- **Stress and velocity.**
+  - ΔU = U_max − U_min.
+  - The stress peak k_pk = argmax(−uv).
+  - (∂U/∂y)_pk is taken with 1-2-1 smoothing.
+  - ν_t = −uv_pk/(∂U/∂y)_pk.
+  - l_m = √(−uv_pk)/(∂U/∂y)_pk.
+- **Widths.**
+  - δ_ω = ΔU / max ∂U/∂y, taken above the U_min point.
+  - b_uv: the extent where −uv > ½ peak.
+  - θ_ml = ∫_{U_min}^{U_max} (U − U_min)(U_max − U)/ΔU² dy.
+- **Measures.** s1 = −uv_pk/ΔU²; s2 = ν_t/(ΔU δ); m = l_m/δ.
+- **Groups.**
+  - g1 = d_pk/δ. Here d is the wall distance of the peak: from the hump surface, from the floor for x/c > 1, and from
+    the step floor.
+  - g2 = λ = ΔU/(U_max + U_min).
+  - g3 = (δ/ΔU²) dp/ds, with dp/ds = ½ dC_p/dx at the wall.
+  - g4 = δ/R, with 1/R = dφ/dx, where φ = atan(V/U) at the stress peak.
+- **Age.** a = x_s/θ0. On the hump, x_s = x − 0.665c and θ0 = 0.003c (range 0.002-0.004). On the step, θ0 is taken
+  at x/H = −4: 0.150 H for α = 0 and 0.152 H for α = 6.
+
+**The class C_loc(δ, s)** is every rule whose separated-layer output s ∈ {s1, s2, m}, for the stated width δ, is
+s = F(g1, g2) with one flow-independent F. Wall distance enters only through g1.
+
+Members, pruned to what the measures test:
+- algebraic eddy-viscosity rules with ν_t = ΔU δ · F(g1, g2) (tested by s2);
+- mixing-length rules with l_m = δ · F(g1, g2) (tested by m);
+- stress-scaling rules with −uv_pk = ΔU² F(g1, g2) (tested by s1).
+
+R61's length in a separated layer belongs to the mixing-length member only if it reduces to δ · F(g1, g2) there,
+which is not shown. Not covered:
+- rules corrected by g3 or g4 jointly. The exception is the (g1, g2, g4) test below;
+- other widths;
+- other local groups, such as Reynolds number or extra strain rates;
+- algebraic stress models in general;
+- non-local rules (elliptic or integral) that are not transported.
+
+### 3. Exact consequences
+
+**E1 (invariance; check script part 0, log lines 1-9, all 0).** Every measure (s1, s2, m) and group is invariant under each
+experiment's own rescaling: U → aU, lengths → bL, p → a²p, uv → a²uv. So the two experiments can be compared
+without shared reference scales.
+
+**E2 (the matching argument; logic).** Suppose s = F(g) for one F and F reproduces each flow within a factor of 1.2.
+Then at equal g the true ratio s_hump/s_step lies in [1/1.44, 1.44]. A measured ratio excludes C_loc for that
+(δ, s) only if it exceeds 1.44 times the worst-case data error factor (§4).
+
+### 4. Error budget and threshold (judge findings 1, 5, 6)
+
+- **Hump uv.** The PIV uv error is up to 20%. The source warns, more strongly (`data/hump_greenblatt2006_2dpiv/
+  README.md` lines 59-61, quoting the source README): the turbulence data "should not be taken as absolute levels,
+  but rather should be used to assist in qualitative evaluation of turbulence models". D53 does rest on absolute hump
+  uv levels.
+- **Step uv.** The LDV error is taken as up to −10%. The ±10% band is the one used elsewhere for this LDV; the
+  README's 2-2.6% sampling error is a lower bound. A 10% band is an assumption, not a measured error.
+- **Threshold.** For s1 and s2, 1.44 × 1.2/0.9 = **1.92**. For m, where uv enters as a square root,
+  1.44 × √(1.2/0.9) = **1.66**.
+- **Interpolation (A-D3).** The error is not budgeted. Leave-one-out on the step surface in (g1, g2) gives a median
+  of 15-20% and a maximum of 44-49% (log lines 100-103). The step surface rests on 16 points, and a single wrong
+  interpolated value can move one matched ratio by up to about 1.5x. Medians are used for this reason, and the
+  per-point ratios are printed.
+- **Dating (judge finding 6).** The 1.44 threshold of revision 0 was set at 42ed390 (16:58:33). That was after the
+  audition verdict and its post-hoc log at 593dcde (16:57:13), which showed b_uv/s2 at 1.46 raw and "1.22 if 20%
+  high". The thresholds of this revision (102e709) were set after revision 0's numbers and the judge's report had
+  been seen. None of these thresholds is blind.
+- **If the hump levels are biased beyond 20%.** Each reading tolerates a different hump uv bias, with the step held
+  at −10% (judge report 2's values): (g1, g2, g4) δ_ω/m 21%; b_uv/s1 32%; (g1, g2, g4) δ_ω/s1 38%; δ_ω/m 42%;
+  δ_ω/s1 49%; θ_ml 52-96%. So the claim holds for a hump bias up to 21-60%, depending on the reading. If the hump uv
+  is only qualitatively right, the claim reduces to a statement about the measured data set, not about the flow.
+- **Marginal readings.** (g1, g2, g4) δ_ω/m is 1.672 against 1.66; single-group g2 is 1.95 against 1.92;
+  b_uv/s1 is 2.12. A step error of 12% instead of 10% flips the first two.
+- **Resolution error of the data step.** The step layer at x/H 1 spans about 4 profile points, and b_uv on the step
+  is a whole number of Δy = 0.1 H grid steps. The judge's forks (report 2; judge screen numbers, not evidence) move
+  b_uv/s1 from 2.12 to 1.98, and δ_ω and θ_ml by 3% or less.
+
+### 5. Results (check script, revision 1, log lines 47-127)
+
+**Joint (g1, g2)** (log lines 49-67). Each entry is n (independent samples), median, range and verdict. The
+thresholds are 1.92 for s1 and s2, and 1.66 for m.
+
+| width | s1 | s2 | m = l_m/δ |
+|---|---|---|---|
+| δ_ω | 5 (2), 2.39 (1.18-3.26), excludes | 5 (2), 2.78, excludes | 5 (2), 1.81 (1.09-1.90), excludes |
+| b_uv | 11 (5), 2.12 (1.21-2.40), excludes | 11 (5), 1.39, **not** excluded | 11 (5), **0.97** (0.84-1.57), **not** excluded |
+| θ_ml | 4 (1), 2.56 (2.24-3.21), excludes | 4 (1), 3.14, excludes | 4 (1), 2.02, excludes |
+
+**Joint (g1, g2, g4), curvature** (log lines 69-87). δ/R is this script's estimate: dφ/dx between columns
+0.025c apart. At x/c 1.050-1.100 it swings −2.74, +2.10, +5.01 per c, and the estimate is unvalidated.
+- δ_ω: s1 2.21, s2 2.61 and m 1.67 all exclude (n 4, 2 independent).
+- θ_ml: all three exclude (n 3, 1 independent).
+- b_uv: none excludes (s1 1.88).
+
+**Joint (g1, g2, g3), pressure gradient** (log lines 89-98): 0-2 matched points, not scored. This is the open
+residual.
+
+**Single groups** (log lines 105-120), scored as an exclusion at 1.92 for s1:
+- g1 excludes for all three widths (medians 2.24-2.98).
+- g2 excludes once: λ does not depend on the width, so the three entries are one reading, and it is marginal at
+  1.95 against 1.92.
+- g3 (1.49-1.67), g4 (1.64-1.83) and age (1.30) do not exclude.
+- The [0.8, 1.2] collapse test of revision 0 is dropped as an exclusion.
+
+**Age** (log lines 122-125): 1.19-1.30 over θ0 0.002-0.004c, with n 2-6.
+
+**Where the evidence sits (judge finding 4).**
+- For δ_ω and θ_ml, every excluding match is at hump x/c 1.026-1.100: four adjacent columns 0.025c apart, with
+  δ_ω ≈ 0.08c. That is about one independent sample at the reattachment end.
+- The one early-layer match (x/c 0.70, region 1, possibly truncated by A-D2) is 1.18 (s1), 1.18 (s2) and 1.09 (m),
+  all inside the error.
+- For b_uv/s1, matches run through the early layer at x/c 0.70-0.83, and the ratio grows downstream: 1.21, 1.59,
+  1.84, 1.94, 2.40, 2.19. The early points (x/c ≤ 0.75) are below 1.92.
+- So the exclusion is mainly a result about the reattaching end of the hump layer. In the young layer the two
+  flows are not shown to differ.
+
+**Data-step output, not a claim:** with the b_uv width, l_m/b_uv at matched (g1, g2) is not excluded: median ratio
+0.97 (0.84-1.57), and 0.91 with curvature added. b_uv/s2 (1.39) and (g1, g2, g4) b_uv/s1 (1.88) are not excluded
+either. The step b_uv is quantised: Δy = 0.1 H, so b_uv is a whole number of grid steps. With interpolated
+half-level crossings, the judge's fork moves the l_m/b_uv median from 0.97 to 1.16 (1.19 without smoothing, range
+to 1.69). Those are judge screen numbers.
+
+### 6. Falsifier and consequence
+
+The statement is refuted for a given (δ, s) if any of the following happens:
+- a corrected or independent hump stress data set reduces the reattachment-end ratios below threshold. The Uzun &
+  Malik WRLES is now committed (`data/hump_uzun2017_wrles`, eb75feb), and its use needs a declared revision;
+- the bias exceeds the levels in §4;
+
+There is no fitted function, so there is no prediction uncertainty. The measurement spread is as in §4. No solver
+is run, but the data step has a resolution error, given in §4 (the judge's forks: b_uv/s1 2.12 → 1.98, δ_ω and
+θ_ml ≤ 3%).
+
+**Consequence (judge finding 7).** A separated-row rule whose output is s1, s2 or m for δ_ω or θ_ml is not in
+C_loc(δ, s) as tested: three widths, the readings listed above, two experiments, the reattachment end of the hump.
+That is the whole consequence. The data leave open:
+- a joint pressure-gradient dependence;
+- other local groups or widths, including l_m = b_uv · F(g1, g2), which is not excluded;
+- non-local rules that are not transported;
+- history fields;
+- a hump uv bias beyond about 50%.
+
+It is not a statement about R11. R11 concerns how a rule is implemented, not whether it is local.
+
+### 7. SEEN
+
+- The scout's anomaly 1 and its scripts.
+- Audition 10's sketch and log.
+- D53 revision 0 and its log.
+- The judge's report 1 and its scripts (`judge/scripts/D53_r1_*.py`).
+- The data READMEs:
+  - `hump_greenblatt2006_2dpiv`
+  - `hump_greenblatt2006`
+  - `backstep_driver1985_profiles`
+  - `mixing_layer_mehta1991`
+- The hump HUNT (c28d347).
+
+### 8. Unresolved
+
+- The pressure gradient jointly with (g1, g2): needs a separated flow with step-like stress under hump-like
+  dp/ds, or the reverse.
+- The young-layer comparison (x/c < 0.8), where the matches are inside the error.
+- The hump uv absolute level: whether the WRLES confirms it.
+- Whether l_m = b_uv · F(g1, g2) is also not excluded on a third flow (the Krank et al. periodic-hill DNS, now
+  committed in `data/periodic_hill_krank2018`).
+- The prior art (§1, unread).
+
+### 9. Check script
+
+`validation/turbmom_d53_separated_local.py` with `.log`. The revision-1 script was committed at 0a15850, before its
+run; the choices were declared at 102e709. It uses file-relative paths. `tools/verify_logs.py` reports OK.
+
+The parts:
+- 0: sympy invariance of s1, s2, m and the groups.
+- 1: per-column quantities.
+- 2, 3b, 3: the joint matches, with per-point x/c and independent-sample counts.
+- 2L: leave-one-out interpolation error.
+- 4: single groups as exclusions.
+- 5: age sensitivity.
+
+### 10. After the judge
+
+If sound, add to the ledger: "on hump PIV and step LDV, the separated-layer −uv_pk/ΔU² is not one function of
+(d_pk/δ, λ) for δ_ω, b_uv or θ_ml, nor ν_t/(ΔUδ) or l_m/δ for δ_ω or θ_ml, within ×1.2 at +20%/−10% uv error.
+Evidence for δ_ω and θ_ml comes from the hump's reattachment end only. Three readings are marginal. l_m/b_uv is not
+excluded. The pressure
+gradient jointly is open."

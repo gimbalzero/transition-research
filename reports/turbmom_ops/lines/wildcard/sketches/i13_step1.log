@@ -1,0 +1,15 @@
+channel: points 317, U_c+ 24.29, sqrt(k)+ at y 0.5 1.398
+pipe: points 242, U_c+ 25.66, sqrt(k)+ at y 0.5 1.430
+couette: points 317, U_c+ 23.66, sqrt(k)+ at y 0.5 2.227
+
+variant G (geometric mean): fit c = 0.056, C = 4.4598, rms log residual on the fit range 0.019
+  channel y/h 0.6-0.9        max |L_pred/L_data - 1| 1.423 (tol 0.10) FAIL;  at ends +0.025 / +1.423
+  pipe y/R 0.1-0.9           max |L_pred/L_data - 1| 1.322 (tol 0.10) FAIL;  at ends +0.053 / +1.322
+  Couette core y/h 0.3-0.7   max |L_pred/L_data - 1| 0.339 (tol 0.15) FAIL;  at ends +0.339 / +0.159
+  variant G (geometric mean): fails step 1
+
+variant M (minimum): fit c = 0.257, C = 1.0432, rms log residual on the fit range 0.014
+  channel y/h 0.6-0.9        max |L_pred/L_data - 1| 0.636 (tol 0.10) FAIL;  at ends +0.030 / +0.636
+  pipe y/R 0.1-0.9           max |L_pred/L_data - 1| 0.783 (tol 0.10) FAIL;  at ends +0.041 / +0.783
+  Couette core y/h 0.3-0.7   max |L_pred/L_data - 1| 0.266 (tol 0.15) FAIL;  at ends +0.266 / +0.064
+  variant M (minimum): fails step 1

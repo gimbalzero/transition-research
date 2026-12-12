@@ -1,0 +1,21 @@
+rows: wake/plane >= 0.55 and round/plane 0.82-1.00 together (screen-grade sketch)
+uniform       1/(1+ae)  a   0.0: S_plane 0.1050 wake/plane 0.446 round/plane 1.066  conv True  mono True front 9.00  
+uniform       1/(1+ae)  a   1.0: S_plane 0.0975 wake/plane 0.480 round/plane 1.033  conv True  mono True front 9.00  
+uniform       1/(1+ae)  a   3.0: S_plane 0.0875 wake/plane 0.535 round/plane 0.988  conv True  mono True front 9.00  
+    rescaled base: S_plane 0.0936 S_round 0.0839 S_wake 0.0710 wake/plane 0.758 round/plane 0.896
+uniform       1/(1+ae)  a  10.0: S_plane 0.0693 wake/plane 0.676 round/plane 0.918  conv True  mono True front 9.00  PASS
+    rescaled base: S_plane 0.0790 S_round 0.0669 S_wake 0.0992 wake/plane 1.257 round/plane 0.847
+uniform       1/(1+ae)  a  30.0: S_plane 0.0496 wake/plane 0.945 round/plane 0.867  conv True  mono True front 9.00  PASS
+uniform       exp(-ae)  a   0.0: S_plane 0.1050 wake/plane 0.446 round/plane 1.066  conv True  mono True front 9.00  
+Traceback (most recent call last):
+  File "/home/user/transition-research/reports/turbmom_ops/lines/wildcard/sketches/a3_extra_strain.py", line 74, in <module>
+    Sj, fj, itj, cj = solve("jet", N0, Ff, a)
+                      ~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/user/transition-research/reports/turbmom_ops/lines/wildcard/sketches/a3_extra_strain.py", line 55, in solve
+    Snew = shootS(kind, N, S); fn = integrate(kind, Snew, N)
+  File "/home/user/transition-research/reports/turbmom_ops/lines/wildcard/sketches/a3_extra_strain.py", line 39, in shootS
+    return np.exp(brentq(g, -8, 6, xtol=1e-10))
+                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/optimize/_zeros_py.py", line 858, in brentq
+    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
+ValueError: f(a) and f(b) must have different signs

@@ -1,0 +1,31 @@
+Result 105 stage 2, run E: Principle and k-omega 2006 wall jet, sigma path, scorecard FULL configuration
+step population: steps with x >= 1e5; converged run: >= 99% with r < 1e-8, every other step r < 1e-5
+run principle, default (picard 50, ptol 1e-8)
+  steps in population iters 357; fraction with r < 1e-8 0.0000; max r dvel 4.65e-03; steps at the cap iters 357 (largest count iters 50)
+  converged run: no
+  S 0.06945; local S [1.5,3]e5 0.07121, [3,6]e5 0.06945, [6,12]e5 n/a
+  y_m/y_1/2 node 0.11744, interpolated 0.11937
+  de/y_1/2 over 598 records (one per step; all in the json): final 2.6289; records x >= 0.75 x_end 2.5763 to 2.6372; state of the run: soft
+run principle, picard 1000, ptol 1e-9
+  steps in population iters 357; fraction with r < 1e-8 0.7479; max r dvel 4.10e-03; steps at the cap iters 95 (largest count iters 1000)
+  converged run: no
+  S 0.06938; local S [1.5,3]e5 0.07061, [3,6]e5 0.06938, [6,12]e5 n/a
+  y_m/y_1/2 node 0.11750, interpolated 0.11912
+  de/y_1/2 over 598 records (one per step; all in the json): final 2.6225; records x >= 0.75 x_end 2.5779 to 2.6573; state of the run: soft
+run komega, default (picard 50, ptol 1e-8)
+  steps in population iters 254; fraction with r < 1e-8 1.0000; max r dvel 1.00e-08; steps at the cap iters 0 (largest count iters 50)
+  converged run: yes
+  S 0.09911; local S [1.5,3]e5 0.09918, [3,6]e5 0.09911, [6,12]e5 n/a
+  y_m/y_1/2 node 0.10271, interpolated 0.10103
+  de/y_1/2 over 461 records (one per step; all in the json): final 3.7250; records x >= 0.75 x_end 3.7062 to 3.7250; state of the run: soft
+run komega, picard 1000, ptol 1e-9
+  steps in population iters 254; fraction with r < 1e-8 1.0000; max r dvel 1.00e-09; steps at the cap iters 0 (largest count iters 204)
+  converged run: yes
+  S 0.09911; local S [1.5,3]e5 0.09918, [3,6]e5 0.09911, [6,12]e5 n/a
+  y_m/y_1/2 node 0.10271, interpolated 0.10103
+  de/y_1/2 over 461 records (one per step; all in the json): final 3.7250; records x >= 0.75 x_end 3.7063 to 3.7250; state of the run: soft
+Frozen readings for E (per model):
+  principle: default converged run no; picard-1000 converged run no; S and interpolated y_m agree within 2% yes; node/interpolated y_m default 0.11744/0.11937, picard 1000 0.11750/0.11912
+    wall-jet rows stay NOT CONVERGED
+  komega: default converged run yes; picard-1000 converged run yes; S and interpolated y_m agree within 2% yes; node/interpolated y_m default 0.10271/0.10103, picard 1000 0.10271/0.10103
+    wall-jet rows pass the E readings (default converged and within 2% of picard 1000)

@@ -99,3 +99,9 @@ Each lesson: evidence, then the change made. The parent updates this after every
 - (2026-12-11) Say in the reservation when a test is only a consistency check. R103's prediction was a frozen-k
   linearisation of the same solver, and k was already known to be steady, so the outcome was nearly certain. Such a
   run checks the bookkeeping; it does not discriminate. Spend sessions on tests whose rivals predict differently.
+- (2026-12-12) Before freezing a "blind" prediction, search the repository for the predicted quantity:
+  `grep -ri` over `data/*/README*`, `validation/*.log` and the derivation log for its symbol and its closure. D50's P1
+  (round-jet axis mixing length) was already stated in `data/round_jet_hcg1994/README.md`, and P2 (k-L factor) was
+  computable from `validation/turbmom_r74_kwidth.log`; both contradicted the frozen bands, and neither was in SEEN.
+  The R106 design found the same for mixing-layer convergence (`turbmom_scorecard_mlconv.log`). A prediction that a
+  committed file already settles is a reading of that file, not a test.

@@ -1,0 +1,7 @@
+/home/user/transition-research/src/turbmom/meanop.py:125: RuntimeWarning: divide by zero encountered in log
+  lg = np.log([res[b][j][0] for b in betas])
+channel: Re_tau 547; y_c range 0.021-0.536; d_op(0.3) 0.2913 (mono True), d_op(0.5) 0.5255 (mono True) (57 s)
+couette: Re_tau 509; y_c range 0.023-0.969; d_op(0.3) 0.3260 (mono True), d_op(0.5) 0.5697 (mono True) (58 s)
+d_op(Couette)/d_op(channel) at y/h 0.3: 1.119  (KILL if < 1.2)
+d_op(Couette)/d_op(channel) at y/h 0.5: 1.084  (KILL if < 1.2)
+settings N 100 keep 200 beta ratio 1.2 T points 40

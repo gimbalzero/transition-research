@@ -147,3 +147,80 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
   2020 prescribe it). RNL is self-sustaining with no fitted forcing but gives κ 0.77 and C 14 (Farrell et al. 2016).
 - Not found: a forward self-consistent solution with the forcing level fixed by an energy constraint; one forcing law
   across flows; any spreading-rate prediction for a jet, wake or mixing layer.
+
+### Backlog I13: energy-limited parcel excursion length (2026-12-12) — [full report](prior_art_reports/parcel_excursion_length_I13.md)
+- Published only for the atmosphere: Bougeault & Lacarrère 1989 (buoyancy brake); Rodier et al. 2017 (shear brake,
+  C0 = 0.5 from two neutral LES; power-average combination of l_up and l_down). In neutral flow BL89's length is
+  unbounded (Honnert et al. 2021); operational codes still cap it near the ground by the surface distance.
+- Engineering relatives: Prandtl's extended (finite-displacement) mixing length with a U″ term (Hutchinson et al.
+  2021, far wake); Egolf's difference-quotient model (Couette, channel core, jet, cylinder wake); the von Kármán
+  length (SAS); Heisel et al. 2020 uniform momentum zones (ΔU_m ≈ 1.7 u_τ over H_m ≈ 0.75 z in the log region).
+- Not found (moderate search): an implicit span ΔU = c√k with k transported; a wall-distance-free combination; any
+  test on a wall flow, Couette, separation or free shear.
+
+### Stability attempt 2: mixing length from the width of the local Kelvin-Helmholtz eigenfunction (2026-12-12) — [full report](prior_art_reports/kh_eigenfunction_length_stability2.md)
+- No closure found that takes its mixing length from a local stability eigenfunction width (moderate search).
+  Relatives: coherent-structure wave models (Liu; Liou & Morris), where the eigenfunction shapes the coherent
+  stresses and the background turbulence is closed separately; Sandham & Reynolds 1990 scale mixing-layer growth
+  trends with the linear amplification rate.
+- For a tanh profile the eigenfunction width is a fixed multiple of δ_ω, so in a free mixing layer l_m = c w_KH is
+  the same statement as l_m ∝ δ_ω; the two can differ only where the profile is not tanh (wall, bubble,
+  reattachment).
+- Known limits: reverse flow above about 15-20% of U∞ makes the profile absolutely unstable and local convective
+  theory stops applying; near reattachment the structures are inherited (Troutt et al. 1984); global amplitude is
+  poorly predicted even when local shapes match (Gaster, Kit & Wygnanski 1985).
+
+### Backlog I14: exact constraints on momentum transport from the nonlinear term (2026-12-12) — [full report](prior_art_reports/exact_nonlinear_constraints.md)
+- Upper-bound theory (Busse 1970; Doering & Constantin 1992-1995; Kerswell 1998; Plasting & Kerswell 2003, Couette
+  c_ε ≤ 0.008553): the bounds tend to a constant while measured friction keeps falling; against the committed
+  Pirozzoli Couette data the bound is 11-16 times too high (prior-art agent's arithmetic). Extra integral constraints
+  barely tighten it (Kerswell & Soward 1996).
+- Exact identities (FIK 2002, Renard & Deck 2016, Ricco & Skote 2022) decompose C_f but need the stress profile.
+  Klewicki's κ = 0.382 needs an added self-similarity hypothesis. Extremum closures: Malkus refuted; Camassa-Holm
+  closures fit α.
+- No rigorous bound found for jets, wakes or mixing layers. Untried: free-shear bounds; a bound with an added
+  momentum or stress-transport constraint within a factor of 2 of data.
+
+### Backlog I16: wall-owned dissipation length with transported stress (2026-12-12) — [full report](prior_art_reports/dissipation_length_transport_I16.md)
+- The frame is Bradshaw, Ferriss & Atwell 1967 (τ transport, prescribed dissipation length). Menter 1993 eq. 18
+  writes the same imbalance as τ = √(P/ε) a1 k (SST limiter). A one-sided cap of the transported length at the log
+  length after reattachment is the Yap correction (Eisfeld & Rumsey: improves C_f after the step, worsens the hump).
+  Two-layer models prescribe l_ε ∝ y near the wall.
+- Slow recovery after reattachment is generic (Menter 1993: "all models fail"). Michelassi, Durbin & Mansour 1996
+  (v2f vs Le-Moin-Kim DNS): the modelled k budget (P, ε, advection) is right in the recovery, yet ν_t is too low,
+  so the failure there sat in the stress-energy link, not in ε/P.
+- Not found: a dissipation length scaled by the stress ratio min(τ/τ_w, 1); an always-on algebraic wall dissipation
+  length inside τ transport in the reattached region; a published reading of the recovery excess as ε/P > 1 at a
+  wall-sized length; any test of these models on Couette core mixing lengths.
+
+## Signed superposition of eddy families (wildcard F2), 2026-12-12 — [report](prior_art_reports/signed_eddy_families_F2.md)
+- Known for 50 years as Bradshaw's interaction (superposition) hypothesis: Bradshaw, Dean & McEligot 1973 (duct, two wall layers with signed BFA stresses added); Morel, Torda & Bradshaw 1973 and Morel & Torda 1974 (jets and wakes, one simple layer on each side of a velocity extremum, overlap stresses summed; a1 = 0.15, L/δ = 0.09, G(y/δ), with the spreading rate dδ/dx an input, an R4/R9 problem).
+- Known failures: Dean & Bradshaw 1976 (eruptions across the duct centre; superposition only a first approximation); stronger interaction in jets and wakes (centre-line stress ~0.55 τ_max); Weir, Wood & Bradshaw 1981 (triple products near the jet axis greatly altered). The attached-eddy model (Townsend; Perry & Marusic 1995; Perry, Marusic & Jones 2002) gives stress given the mean, not a predictive momentum closure.
+- Not found: k as a separately conserved unsigned sum; Couette as a same-sign two-family case; families tied to vorticity layers; the scheme on Couette or on a separated step; one constant set with no dδ/dx input.
+
+## Phase-correlation claims from the imported workstream, 2026-12-12 — [report](prior_art_reports/phase_correlation_claims.md)
+- Claim A (four-mode random-phase start; the generated triad correlation changes sign at t = 0.2235 in the full equations
+  but stays positive under Galerkin truncation; cubic coefficient 440 − 222m² against 160): the method is standard
+  (Wyld/MSR, DIA, one-loop bispectrum, Picard tree series of Sinai, Gubinelli, Morosi & Pizzocchero). Moffatt 2014
+  says truncated and full triad evolutions differ markedly but states no sign reversal; Biferale et al. 2012 reverse the
+  flux by helical decimation, a different mechanism. Not found: C(t), the crossing, the coefficients, or any sign
+  reversal by truncation of a generated phase correlation. Web search only; Kraichnan 1963 and Orszag & Bissonnette
+  1967 not read.
+- Claim B (two ensembles with equal two-point covariance, energy and dissipation in every realization; opposite t²
+  coefficients of ⟨u_x u_y⟩, +34 and −398): the principle is the closure problem (Millionshchikov; Proudman & Reid
+  1954; Ogura 1963; Orszag 1970; Kraichnan's few-mode tests). Only the explicit opposite-sign witness appears new;
+  Monin & Yaglom vol. 2 not checked.
+
+## Two-band energy (backlog I19), 2026-12-12 — [report](prior_art_reports/two_band_energy_I19.md)
+- Known since 1978-80 as the multiple-time-scale (split-spectrum) model: Launder & Schiestel 1978, Hanjalić, Launder &
+  Schiestel 1980 (Turbulent Shear Flows 2; not J. Fluids Eng. 102, which is Hanjalić & Launder on irrotational
+  strains). Later variants: Fabris et al. 1981, Chen 1985, Schiestel 1987, Kim & Chen 1987/89, Duncan, Liou & Shih 1993.
+  Every one read builds ν_t from the total k, and all use wall functions or a y-based near-wall layer.
+- Round/plane jet: not fixed with one constant set. In Duncan's Table 2 the round jet spreads faster than the plane in
+  HLS (0.106/0.076), Kim-Chen and Duncan, as in k-ε. HLS's round-jet gain partly came from added irrotational-strain
+  terms.
+- Backward-facing step: better than k-ε (Kim & Chen 6.3H, Chen 6.7H, against k-ε 5.2H; measured 7 ± 1H); recovery
+  still under-predicted.
+- Fell out of use for sensitivity to the initial k partition, constants that do not transfer between groups (C_p1 0.21,
+  1.6 or 2.2), and wall functions.
+- Not found: ν_t from k_P alone; a wall-distance-free, wall-integrated form; any hump, hill or Couette test.

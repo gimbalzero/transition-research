@@ -1,0 +1,17 @@
+Result 105 verdict (r61 wall jet), frozen readings in order, first match wins
+  P: converged run no, flagged no, S 0.07590, interpolated y_m/y_1/2 0.12199
+  Cb: converged run yes, flagged no, S 0.07617, interpolated y_m/y_1/2 0.12174
+  Ca: converged run no, flagged no, S 0.07579, interpolated y_m/y_1/2 0.12202
+  Cc (control, never a reference): converged run yes, flagged no, S 0.06858, interpolated y_m/y_1/2 0.13157
+reference scheme Cb; S* 0.07617, ym* (interpolated) 0.12174
+  B1: converged run yes, flagged no, state sharp
+  D: state intermediate
+  G0, dx 0.0025: reference converged run yes, flagged no, S 0.07431; cap-40 baseline raw S 0.06726 (flagged no); within 2%: no
+  G(1801), dx 0.005: reference converged run yes, flagged no, S 0.06374; cap-40 baseline raw S 0.06122 (flagged no); within 2%: no
+  F1: converged run yes, flagged no, S 0.07622, |S - S*| <= 0.5%: yes
+  F2: converged run yes, flagged no, S 0.07620, |S - S*| <= 0.5%: yes
+  reference (G0, 0.0025) converged, unflagged and within 2% of (G0, 0.005) in S and interpolated y_m: no
+VERDICT 3: NON-UNIQUE (R2); D state intermediate
+Separate reports (not part of the verdict):
+  outer grid, reference scheme G(226) vs G(1801): S 0.07622 vs 0.06374, interpolated y_m 0.12129 vs 0.13851; converged runs yes/yes: the wall-jet values are not outer-grid converged
+  R6 for y_m (G0, 0.005): interpolated y_m/y_1/2 cap 40 0.13372, reference 0.12174; within 1%: no (node values 0.13168, 0.12221)

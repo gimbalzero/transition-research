@@ -1,0 +1,4 @@
+c = 0.10: plane jet Re_c    0.66 m 48.60-53.46; round jet Re_c    4.65 m 10.85-12.87; plane wake Re_c    0.55 m 23.88-41.80; mixing layer Re_c    1.31 m 12.61-23.12  | worst-case margin spread 3.78 (dead)
+c = 0.20: plane jet Re_c    1.66 m 19.29-21.21; round jet Re_c   11.72 m  4.31- 5.11; plane wake Re_c    1.39 m  9.48-16.59; mixing layer Re_c    3.29 m  5.00- 9.17  | worst-case margin spread 3.78 (dead)
+c = 0.50: plane jet Re_c    5.64 m  5.68- 6.25; round jet Re_c   39.77 m  1.27- 1.51; plane wake Re_c    4.73 m  2.79- 4.89; mixing layer Re_c   11.17 m  1.47- 2.70  | worst-case margin spread 3.78 (dead)
+(c >= 1 aborted by a numerical failure at very large effective Re; not needed: Re_eff = R (alpha y_1/2 / c)^(4/3) makes every Re_c scale as c^(4/3), so the margin ratios are independent of c, as the three rows show)

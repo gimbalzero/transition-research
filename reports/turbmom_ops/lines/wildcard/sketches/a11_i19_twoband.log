@@ -1,0 +1,8 @@
+measured: Couette LM 100pi tau/k y/h 0.3 0.195, 0.97 0.229, rise +0.0339; channel HJ Re_tau 547: U_b 18.401, C_f 0.00591
+(a) n 161: Couette tau/k y/h 0.3 0.306, 0.97 0.303, rise -0.0028; kP/k at 0.5 0.81; channel C_f 0.00546 (-7.6%); iters 381/391, last change 9.7e-10/9.7e-10
+(a) n 321: Couette tau/k y/h 0.3 0.306, 0.97 0.303, rise -0.0028; kP/k at 0.5 0.81; channel C_f 0.00546 (-7.6%); iters 381/391, last change 9.7e-10/9.7e-10
+(a) grid check: C_f change +0.00%, tau/k changes -0.00%/-0.00%, rise change +0.0000 -> converged; KILL RULE: rise -0.0028 (dies if <= +0.010), C_f miss -7.6% (dies if |.| > 5%) -> DIES
+(b) n 161: Couette tau/k y/h 0.3 0.249, 0.97 0.246, rise -0.0022; kP/k at 0.5 0.81; channel C_f 0.00529 (-10.4%); iters 437/445, last change 1.0e-09/9.8e-10
+(b) n 321: Couette tau/k y/h 0.3 0.249, 0.97 0.246, rise -0.0022; kP/k at 0.5 0.81; channel C_f 0.00529 (-10.4%); iters 437/445, last change 9.9e-10/9.8e-10
+(b) grid check: C_f change -0.00%, tau/k changes +0.00%/+0.00%, rise change -0.0000 -> converged; KILL RULE: rise -0.0022 (dies if <= +0.010), C_f miss -10.4% (dies if |.| > 5%) -> DIES
+VERDICT (declared rule, screen-grade): (a) DIES; (b) DIES

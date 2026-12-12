@@ -1,0 +1,53 @@
+Result 105 stage 2, grid G0, dx 0.005
+reference scheme (stage 1): Cb
+restart point: cap 40 at x = 300067.12, reference at x = 300115.81
+run A baseline cap 40, G0, dx 0.005
+  steps in population iters 3834; fraction with r < 1e-8 0.1307; max r dvel 1.27e-03; steps at the cap iters 3336 (largest count iters 40)
+  site changes iters 500 in steps iters 345; frozen-site retakes iters 0, second exits held after a retake iters 0
+  converged run: no; flagged (momentum test fails): no
+  S raw fit 0.06708; S as the scorer reports it 0.06708; local S [1.5,3]e5 0.06878, [3,6]e5 0.06715, [6,12]e5 n/a
+  y_m/y_1/2 node 0.13168, interpolated 0.13372; scorer node value 0.13168
+  state of the run (records x >= 0.75 x_end): sharp; final de/y_1/2 1.8531
+  de/y_1/2 records 1-10: 1.996 1.943 1.984 1.944 1.962 1.971 1.986 1.985 1.995 1.980
+  de/y_1/2 records 11-20: 1.931 1.914 1.912 1.898 1.889 1.878 1.868 1.886 1.882 1.871
+  de/y_1/2 records 21-30: 1.860 1.870 1.865 1.852 1.835 1.850 1.838 1.819 1.829 1.816
+  de/y_1/2 records 31-40: 1.815 1.811 1.812 1.806 1.808 1.794 1.802 1.788 1.796 1.807
+  de/y_1/2 records 41-50: 1.816 1.793 1.796 1.805 1.795 1.809 1.784 1.816 1.787 1.804
+  de/y_1/2 records 51-60: 1.789 1.809 1.805 1.811 1.807 1.806 1.798 1.812 1.815 1.809
+  de/y_1/2 records 61-70: 1.825 1.820 1.806 1.819 1.812 1.832 1.819 1.832 1.820 1.837
+  de/y_1/2 records 71-80: 1.814 1.834 1.838 1.833 1.840 1.854 1.832 1.843 1.849 1.853
+run A reference Cb, G0, dx 0.005
+  steps in population iters 3512; fraction with r < 1e-8 0.9966; max r dvel 3.78e-07; steps at the cap iters 24 (largest count iters 1000)
+  site changes iters 0 in steps iters 0; frozen-site retakes iters 0, second exits held after a retake iters 0
+  converged run: yes; flagged (momentum test fails): no
+  S raw fit 0.07617; S as the scorer reports it 0.07617; local S [1.5,3]e5 0.07854, [3,6]e5 0.07632, [6,12]e5 n/a
+  y_m/y_1/2 node 0.12221, interpolated 0.12174; scorer node value 0.12221
+  state of the run (records x >= 0.75 x_end): soft; final de/y_1/2 2.2755
+  de/y_1/2 records 1-10: 1.867 1.839 1.826 1.838 1.833 1.839 1.843 1.838 1.834 1.840
+  de/y_1/2 records 11-20: 1.886 1.864 1.853 1.845 1.979 1.878 1.865 1.852 1.901 1.875
+  de/y_1/2 records 21-30: 1.862 1.893 1.912 2.027 2.016 1.994 2.034 2.078 2.076 2.094
+  de/y_1/2 records 31-40: 2.131 2.169 2.137 2.146 2.143 2.199 2.214 2.190 2.246 2.205
+  de/y_1/2 records 41-50: 2.179 2.230 2.191 2.181 2.258 2.211 2.232 2.203 2.228 2.228
+  de/y_1/2 records 51-60: 2.199 2.234 2.263 2.206 2.214 2.205 2.213 2.217 2.257 2.241
+  de/y_1/2 records 61-70: 2.237 2.271 2.236 2.235 2.221 2.241 2.235 2.279 2.250 2.291
+  de/y_1/2 records 71-80: 2.252 2.246 2.283 2.230 2.241 2.254 2.308 2.257 2.274 2.275
+run B1 reference Cb from the cap-40 state
+  steps in population iters 1687; fraction with r < 1e-8 0.9982; max r dvel 1.36e-07; steps at the cap iters 5 (largest count iters 1000)
+  site changes iters 0 in steps iters 0; frozen-site retakes iters 0, second exits held after a retake iters 0
+  converged run: yes; flagged (momentum test fails): no
+  S raw fit 0.06757; S as the scorer reports it 0.06757; local S [1.5,3]e5 n/a, [3,6]e5 0.06763, [6,12]e5 n/a
+  y_m/y_1/2 node 0.13130, interpolated 0.13307; scorer node value 0.13130
+  state of the run (records x >= 0.75 x_end): sharp; final de/y_1/2 1.8755
+  de/y_1/2 records 1-10: 1.835 1.853 1.835 1.856 1.865 1.847 1.862 1.831 1.846 1.860
+  de/y_1/2 records 11-11: 1.875
+run B2 cap 40 from the reference-scheme state
+  steps in population iters 1531; fraction with r < 1e-8 0.1215; max r dvel 9.97e-04; steps at the cap iters 1347 (largest count iters 40)
+  site changes iters 162 in steps iters 111; frozen-site retakes iters 0, second exits held after a retake iters 0
+  converged run: no; flagged (momentum test fails): no
+  S raw fit 0.06933; S as the scorer reports it 0.06933; local S [1.5,3]e5 n/a, [3,6]e5 0.06996, [6,12]e5 n/a
+  y_m/y_1/2 node 0.13037, interpolated 0.13035; scorer node value 0.13037
+  state of the run (records x >= 0.75 x_end): sharp; final de/y_1/2 1.8563
+  de/y_1/2 records 1-10: 2.151 1.955 1.818 1.837 1.866 1.858 1.867 1.858 1.869 1.849
+  de/y_1/2 records 11-11: 1.856
+restart control, cap 40: restart reproduces the uninterrupted run bit for bit: yes
+restart control, Cb: restart reproduces the uninterrupted run bit for bit: yes

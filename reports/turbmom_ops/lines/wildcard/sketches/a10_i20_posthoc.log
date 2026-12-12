@@ -1,0 +1,6 @@
+hump theta0 0.002 c: age-matched s1 ratio n 2 median 1.26 range 1.10-1.43
+hump theta0 0.003 c: age-matched s1 ratio n 4 median 1.30 range 0.94-1.50
+hump theta0 0.004 c: age-matched s1 ratio n 6 median 1.19 range 1.13-1.86
+joint s2 ratio, width dw: median 2.52; if hump uv is 20% high: 2.10
+joint s2 ratio, width buv: median 1.46; if hump uv is 20% high: 1.22
+joint s2 ratio, width th: median 2.93; if hump uv is 20% high: 2.44

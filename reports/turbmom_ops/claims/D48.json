@@ -1,0 +1,138 @@
+{
+ "id": "D48",
+ "source": "reports/turbmom_derivations.md#D48",
+ "judge": "reports/turbmom_ops/judge/D48_derivation.md",
+ "coverage": {
+  "status": "partial",
+  "missing": "E5 (the definitions match the scored row: a code reading, no log line); the d2 comparison; the screen-grade position-dependent sketches of section 8 (excluded by rule)"
+ },
+ "claims": [
+  {
+   "id": "D48.H",
+   "kind": "assumption",
+   "statement": "Hypotheses of the class C_f: thin shear layer at high Reynolds number; self-similar far-field plane and round jets with constant momentum flux; scaled stress g = T(f, -f') with T continuous, T(q,0) = 0, strictly increasing and unbounded in its second argument; no explicit dependence on position (D48 sections 2 and 4)."
+  },
+  {
+   "id": "D48.E1-E2",
+   "kind": "conditional",
+   "under": [
+    "D48.H"
+   ],
+   "proof": "paper",
+   "statement": "Integrated similarity momentum equations g = f R for both jets, with dR_p/dxi = S_p f/2 and dR_r/dxi = S_r (f - theta_r/2) (D48 section 3)."
+  },
+  {
+   "id": "D48.E3",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "For f strictly decreasing, the disc mean theta_r exceeds f on (0, 1]."
+  },
+  {
+   "id": "D48.E3.w",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Witness for E3: (theta_r - f)/(1 - f) is positive on four test profiles.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d48_round_plane.log",
+     "match": "min \\(theta_r - f\\)/\\(1 - f\\) where 1 - f > 1e-3: (?P<v>{NUM}); positive: True",
+     "min": 0.0,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "D48.E4",
+   "kind": "conditional",
+   "under": [
+    "D48.H"
+   ],
+   "proof": "numeric",
+   "statement": "E4, uniform eddy viscosity: S_p = 3.1073 N and S_r = 3.3137 N, ratio 1.0664 (closed forms in the derivation; the log line checks the numbers).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d48_round_plane.log",
+     "match": "1\\. uniform nu_t: S/N plane (?P<v>{NUM}),",
+     "equals": 3.107278,
+     "tol": 1e-06,
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d48_round_plane.log",
+     "match": "1\\. uniform nu_t: .* round (?P<v>{NUM}),",
+     "equals": 3.313708,
+     "tol": 1e-06,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D48.T",
+   "kind": "conditional",
+   "under": [
+    "D48.H"
+   ],
+   "proof": "paper",
+   "statement": "Theorem: for every member of C_f, S_round/S_plane > 1, for any constants (D48 section 5, steps i-v). Consequence: every member fails the benchmark row round/plane (0.82-1.00) at its upper edge. Not formalised; second opinion pending."
+  },
+  {
+   "id": "D48.T.w1",
+   "kind": "conditional",
+   "under": [
+    "D48.H"
+   ],
+   "proof": "numeric",
+   "statement": "Witness for the theorem: 60 random members of C_f all solve and give S_round/S_plane above 1.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d48_round_plane.log",
+     "match": "solved 60, failures 0; S_round/S_plane min (?P<v>{NUM})",
+     "min": 1.0,
+     "max": 2.0,
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d48_round_plane.log",
+     "match": "at or below 1: (?P<v>\\d+);",
+     "equals": 0,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D48.T.w2",
+   "kind": "conditional",
+   "under": [
+    "D48.H"
+   ],
+   "proof": "numeric",
+   "statement": "Witness for the theorem: seven named members give S_round/S_plane above 1.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d48_round_plane.log",
+     "match": "X_round\\(1/2\\) {NUM}  S_round/S_plane (?P<v>{NUM})",
+     "min": 1.0,
+     "max": 2.0,
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": "D48.wake",
+   "kind": "conditional",
+   "under": [
+    "D48.H"
+   ],
+   "proof": "symbolic",
+   "statement": "Section 10: the small-deficit plane and round wake similarity forms satisfy the momentum equation identically (symbolic residual 0), with S = B U_inf/(2A) and B U_inf/(3A).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d48_round_plane.log",
+     "match": "(?:plane|round) wake: S = .*; residual (?P<v>\\S+)",
+     "text": "0",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

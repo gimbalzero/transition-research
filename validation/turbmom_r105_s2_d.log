@@ -1,0 +1,18 @@
+Result 105 stage 2, run D, G0, dx 0.005, cap 40, lambda_E(x) prescribed from the reference-scheme run
+prepended point x = 0, lambda_E 1371.9858 (the reference run's starting value)
+reference scheme: Cb; lambda_E records 81, x 0.0 to 600010.4
+run D cap 40, lambda_E prescribed
+  steps in population iters 3650; fraction with r < 1e-8 0.0003; max r dvel 3.57e-04; steps at the cap iters 3650 (largest count iters 40)
+  site changes iters 174 in steps iters 122; frozen-site retakes iters 0, second exits held after a retake iters 0
+  converged run: no; flagged (momentum test fails): no
+  S raw fit 0.07194; S as the scorer reports it 0.07194; local S [1.5,3]e5 0.07386, [3,6]e5 0.07205, [6,12]e5 n/a
+  y_m/y_1/2 node 0.12830, interpolated 0.12675; scorer node value 0.12830
+  state of the run (records x >= 0.75 x_end): intermediate; final de/y_1/2 2.0314
+  de/y_1/2 records 1-10: 1.987 1.986 2.051 2.097 2.059 2.067 2.062 2.002 2.089 2.052
+  de/y_1/2 records 11-20: 2.059 2.048 2.103 2.072 2.045 2.063 2.079 2.076 2.164 2.105
+  de/y_1/2 records 21-30: 2.122 2.167 2.142 2.112 2.039 1.975 1.955 1.944 1.948 1.944
+  de/y_1/2 records 31-40: 1.957 1.943 1.956 1.939 1.955 1.966 1.962 1.958 1.968 1.968
+  de/y_1/2 records 41-50: 1.951 1.958 1.963 1.964 1.971 1.967 1.971 1.967 1.974 1.972
+  de/y_1/2 records 51-60: 1.970 1.971 1.967 1.960 1.974 1.975 1.969 1.961 1.987 1.981
+  de/y_1/2 records 61-70: 1.984 1.992 1.976 1.995 1.979 1.997 1.983 2.005 2.001 2.004
+  de/y_1/2 records 71-80: 2.019 2.003 2.013 2.014 2.001 2.014 2.030 2.025 2.018 2.031

@@ -1,0 +1,11 @@
+Normalized contrasts, force then streamwise velocity
+Cubic prediction  -1.42334193 -0.20974274
+a=3e-06 cutoff=3  -1.42334193 -0.20974274
+a=3e-06 cutoff=5  -1.42334193 -0.20974274
+a=0.02 cutoff=3  -1.42322139 -0.20973254
+a=0.02 cutoff=5  -1.42322554 -0.20973307
+Second mean amplitude, normalized individual force at t=8
+cutoff=3 sign=+1 full=-1.500000 shell=-1.500000
+cutoff=3 sign=-1 full=0.500000 shell=0.500000
+cutoff=5 sign=+1 full=-1.500000 shell=-1.500000
+cutoff=5 sign=-1 full=0.500000 shell=0.500000
