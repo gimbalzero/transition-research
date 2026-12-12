@@ -1,16 +1,15 @@
 """D49 check script: what the linear operator of the measured mean flow supplies, and what it does not.
 
-  1  Exact (sympy): the inviscid streak operator about a log layer, U' = u_tau/(kappa y), is invariant under
-     y -> l y, z -> l z, t -> l t, and kappa enters only through t -> kappa t. Hence the optimal disturbance's size
-     over its height is a pure number of the log profile, free of wall distance and of kappa.
-  2  Exact (sympy): uniform-nu_t similarity relations S R_T = k (plane jet, round jet, plane wake), R_T on y_1/2.
+  1  Exact (sympy): the inviscid streak equations about a log layer, U' = u_tau/(kappa y), are invariant under
+     (y, z, t) -> lambda (y, z, t). A symmetry only: for alpha = 0 and no viscosity the pressure vanishes, v and w are
+     frozen and u grows as U' v0 t, so the gain is unbounded as the initial v0 moves to the wall: no inviscid optimum
+     exists, and viscosity is what selects one.
   3  Inviscid spatial amplification of the self-similar plane jet (sech^2, sinuous) and round jet (Schlichting,
-     n = 1): J = int (-alpha_i b) dOmega/Omega and the peak spatial rate (profile units), and the spreading ratio
-     round/plane that any criterion S = J/(p N) with one N would give.
+     n = 1): J and the peak spatial rate, at two continuation densities and two far-field truncations.
   4  Channel, measured mean (Hoyas & Jimenez 2008, Re_tau 550 and 2000), molecular viscosity only, alpha = 0: the
-     optimal-response map T+ -> (y_c, w, lambda_z) at two resolutions each, against the DNS mixing length
-     l_m = sqrt(-uv)/|dU/dy| from the same file.
-No benchmark row is solved. Run: python validation/turbmom_d49_operator_scale.py (about 20-30 min, 4 processes).
+     optimal-response map T+ -> (y_c, w, lambda_z), with the first-reach filter and without it, at two resolutions,
+     two beta grids and two mode truncations, against l_m = sqrt(-uv)/|dU/dy| from the same file.
+No benchmark row is solved. Run: python validation/turbmom_d49_operator_scale.py (about 30-40 min, 4 processes).
 """
 import os
 import sys
@@ -53,7 +52,16 @@ def part1():
     ut_, vt_ = sp.Function("ut"), sp.Function("vt")          # u(y, t) = ut(y, t/kappa)
     e0 = sp.diff(ut_(y, t / kap), t) + Up * vt_(y, t / kap)
     e0k = sp.simplify((kap * e0).subs(t, kap * tk).doit())
-    print("   kappa * (u-equation) with t = kappa tau:", e0k, "-> free of kappa: kappa rescales time, not length")
+    print("   kappa * (u-equation) with t = kappa tau:", e0k, "-> kappa rescales time in the u-equation (v, w equations")
+    print("   need p rescaled by kappa as well; not used below)")
+    # no inviscid optimum: alpha = 0 => p'' - beta^2 p = 0 with p_y = 0 at the wall and p -> 0: p = 0
+    P = sp.Function("P")
+    sol = sp.dsolve(sp.diff(P(y), y, 2) - b**2 * P(y), P(y))
+    print("   alpha = 0, inviscid: pressure equation solution", sol.rhs, "; p_y(0) = 0 and decay give p = 0")
+    y0, tt = sp.symbols("y_0 t", positive=True)
+    ugain = (Up.subs(y, y0) * tt) ** 2
+    print("   then v, w are frozen and u = u0 - U'(y0) v0 t: energy gain >=", ugain,
+          "-> unbounded as y_0 -> 0 at any fixed t: no finite inviscid optimum")
 
 
 def part2():
@@ -84,85 +92,101 @@ def part3():
     out = {}
     for name, prof, kind, a0, g, Y in (("plane jet, sinuous", sech2, "sinuous", 1.0, 0.4751 + 0.1590j, 14.0),
                                        ("round jet, n = 1", schl, 1, 0.7, 0.3692 + 0.0332j, 40.0)):
-        for npts in (20, 40):
-            J, gmax = M.spatial_gain_integral(*prof, kind, a0, g, Y, npts=npts)
-            print(f"   {name:20s} {npts} pts/e-fold: J = {J:.4f}, peak -alpha_i b = {gmax:.4f}")
+        for npts, YY in ((20, Y), (40, Y), (20, 1.5 * Y)):
+            J, gmax = M.spatial_gain_integral(*prof, kind, a0, g, YY, npts=npts)
+            print(f"   {name:20s} {npts} pts/e-fold, far field at {YY:.0f}: J = {J:.4f}, peak -alpha_i b = {gmax:.4f}")
         out[name] = (J, gmax)
     h_p, h_r = 0.8814, np.sqrt(np.sqrt(2) - 1)        # y_1/2 in profile units
     Sp = out["plane jet, sinuous"][0] / 1.5 * h_p
     Sr = out["round jet, n = 1"][0] / 2.0 * h_r
+    print(f"   J ratio round/plane (profile units) {out['round jet, n = 1'][0]/out['plane jet, sinuous'][0]:.3f}")
     print(f"   S N (half-width units): plane jet {Sp:.4f}, round jet {Sr:.4f}; ratio round/plane {Sr/Sp:.3f} "
-          f"(public bands give 0.78-1.02)")
+          f"(public bands, Result 90: 0.78-1.02)")
     print(f"   peak spatial rate per half-width, round/plane: {out['round jet, n = 1'][1]/h_r/(out['plane jet, sinuous'][1]/h_p):.3f}")
 
 
-def load(re_):
-    rows = [l.split() for l in (ROOT / f"data/channel_dns/hoyas_jimenez_Re{re_}.prof").read_text().splitlines()
-            if l.strip() and not l.lstrip().startswith("%")]
-    a = np.array(rows, float)
-    return a[:, 0], a[:, 1], a[:, 2], a[:, 10]
+def load(fname):
+    """Columns located by the header names (the Hoyas & Jimenez and Lozano-Duran & Jimenez files differ in width)."""
+    text = (ROOT / "data/channel_dns" / fname).read_text().splitlines()
+    head = [l for l in text if l.lstrip().startswith("%") and "y/h" in l][-1].lstrip("% ").split()
+    rows = np.array([l.split() for l in text if l.strip() and not l.lstrip().startswith("%")], float)
+    col = {n: k for k, n in enumerate(head)}
+    re_ = rows[-1, col["y+"]] / rows[-1, col["y/h"]]
+    return re_, rows[:, col["y/h"]], rows[:, col["y+"]], rows[:, col["U+"]], rows[:, col["uv'+"]]
+
+
+CASES = [("hoyas_jimenez_Re550.prof", 120, 48), ("hoyas_jimenez_Re550.prof", 160, 48), ("hoyas_jimenez_Re550.prof", 160, 32),
+         ("hoyas_jimenez_Re2000.prof", 200, 48), ("hoyas_jimenez_Re2000.prof", 260, 48), ("hoyas_jimenez_Re2000.prof", 260, 32)]
 
 
 def channel_case(args):
-    re_, N = args
-    eta, yp, U, uv = load(re_)
+    fname, N, nb = args
+    re_, eta, yp, U, uv = load(fname)
     sp_ = CubicSpline(eta, U)
-    betas = np.geomspace(0.8, 2 * np.pi * re_ / 30, 26)
-    Tp = np.geomspace(5, 2e5, 34)
-    out = M.optimal_map(lambda e: sp_(np.clip(e, 0, 1), 1), float(re_), N, betas, Tp)
+    betas = np.geomspace(0.8, 2 * np.pi * re_ / 30, nb)
+    Tp = np.geomspace(5, 150 * re_, 60)                      # horizons to 150 h/u_tau
+    outs = {keep: M.optimal_map(lambda e: sp_(np.clip(e, 0, 1), 1), re_, N, betas, Tp, keep=keep)
+            for keep in ((200, 300) if nb == 48 else (200,))}
     dU = CubicSpline(yp, U)(yp, 1)
     lm = np.sqrt(np.maximum(-uv, 0)) / np.maximum(dU, 1e-12) / re_
-    return re_, N, out, CubicSpline(eta, lm), sp_
+    return fname, re_, N, nb, outs, CubicSpline(eta, lm), sp_
+
+
+def table(re_, out, lmsp, Usp, filt):
+    rows, last = [], -1.0
+    for T, b, G, yc, wd in out:
+        if filt and yc <= last:
+            continue
+        last = max(last, yc)
+        lz = 2 * np.pi / b
+        lm = float(lmsp(yc))
+        rows.append((T, b, yc, yc * re_, wd / yc, lz / yc, T * float(Usp(yc, 1)) / re_, lm / wd, lm / lz))
+    return np.array(rows)
+
+
+def windows(R, re_):
+    logw = (R[:, 3] >= 60) & (R[:, 2] <= 0.15)
+    core = (R[:, 2] >= 0.35) & (R[:, 2] <= 0.55)
+    p1 = (R[:, 3] >= 60) & (R[:, 2] <= 0.5)
+    m = lambda k, w: R[w, k].mean() if w.any() else np.nan
+    return dict(nlog=int(logw.sum()), ncore=int(core.sum()), log_lw=m(7, logw), core_lw=m(7, core),
+                log_wy=m(4, logw), core_wy=m(4, core), lz_min=R[p1, 5].min() if p1.any() else np.nan,
+                lz_max=R[p1, 5].max() if p1.any() else np.nan, ycmax=R[:, 2].max())
 
 
 def part4():
-    print("4. Channel: optimal streak map on the measured mean, molecular viscosity only")
-    cases = [(550, 120), (550, 160), (2000, 200), (2000, 260)]
+    print("4. Channel: optimal streak map on the measured mean, molecular viscosity only (alpha = 0)")
     with Pool(4) as pool:
-        results = pool.map(channel_case, cases)
-    summary = {}
-    for re_, N, out, lmsp, Usp in results:
-        print(f"   Re_tau {re_}, N {N}")
-        print("      T+        beta h   y_c/h   y_c+    w/y_c  lz/y_c  T/t_s   l_m/w   l_m/lz")
-        rows = []
-        last = -1.0
-        for T, b, G, yc, wd in out:
-            # keep the first horizon that reaches each new height: past it the optimum stalls at one y_c
-            # while its wavelength keeps growing (the global long-time optimum), which is not a map to height
-            if yc <= last:
-                continue
-            last = yc
-            lz = 2 * np.pi / b
-            lm = float(lmsp(yc))
-            ts = re_ / float(Usp(yc, 1))
-            rows.append((yc, yc * re_, wd / yc, lz / yc, T / ts, lm / wd, lm / lz))
-            print(f"   {T:9.1f} {b:8.2f} {yc:7.4f} {yc*re_:7.1f} {wd/yc:6.2f} {lz/yc:6.2f} {T/ts:6.1f} {lm/wd:7.3f} {lm/lz:7.4f}")
-        R = np.array(rows)
-        logw = (R[:, 1] >= 60) & (R[:, 0] <= 0.15)
-        core = (R[:, 0] >= 0.35) & (R[:, 0] <= 0.55)
-        wide = (R[:, 1] >= 60) & (R[:, 0] <= 0.5)
-        s = dict(log_lw=R[logw, 5].mean() if logw.any() else np.nan, core_lw=R[core, 5].mean() if core.any() else np.nan,
-                 log_wy=R[logw, 2].mean() if logw.any() else np.nan, core_wy=R[core, 2].mean() if core.any() else np.nan,
-                 lz_min=R[wide, 3].min(), lz_max=R[wide, 3].max(), ycmax=R[:, 0].max(),
-                 ts_min=R[logw, 4].min() if logw.any() else np.nan, ts_max=R[logw, 4].max() if logw.any() else np.nan)
-        summary[(re_, N)] = s
-        print(f"      summary: max y_c/h {s['ycmax']:.3f}; lambda_z/y_c over y+ >= 60, y/h <= 0.5 (P1 window): "
-              f"{s['lz_min']:.2f}-{s['lz_max']:.2f}; mean l_m/w log (y+ >= 60, y/h <= 0.15) {s['log_lw']:.3f}, "
-              f"core (y/h 0.35-0.55) {s['core_lw']:.3f}; mean w/y_c log {s['log_wy']:.2f}, core {s['core_wy']:.2f}; "
-              f"T/t_s in log window {s['ts_min']:.1f}-{s['ts_max']:.1f}")
-    for re_, (n1, n2) in ((550, (120, 160)), (2000, (200, 260))):
-        a, b = summary[(re_, n1)], summary[(re_, n2)]
-        print(f"   resolution change Re_tau {re_} (N {n1} -> {n2}): core l_m/w {a['core_lw']:.3f} -> {b['core_lw']:.3f}; "
-              f"log l_m/w {a['log_lw']:.3f} -> {b['log_lw']:.3f}")
-    for key in ((550, 120), (550, 160), (2000, 200), (2000, 260)):
-        s = summary[key]
-        print(f"   statement check (Re_tau {key[0]}, N {key[1]}): log/core ratio of l_m/w = {s['log_lw']/s['core_lw']:.3f} "
-              f"(> 1: the operator's size grows faster than the mixing length toward the centre, i.e. no outer cap)")
+        results = pool.map(channel_case, CASES)
+    S = {}
+    for fname, re_, N, nb, outs, lmsp, Usp in results:
+        for keep, out in outs.items():
+            for filt in (True, False):
+                R = table(re_, out, lmsp, Usp, filt)
+                key = (round(re_), N, nb, keep, filt)
+                S[key] = windows(R, re_)
+                if filt and keep == 200 and nb == 48:
+                    print(f"   Re_tau {re_:.0f}, N {N}, {nb} beta values, keep {keep}, first-reach filter")
+                    print("        T+     beta* h   y_c/h    y_c+   w/y_c  lz/y_c  T U'(y_c)   l_m/w   l_m/lz")
+                    for r in R:
+                        print(f"   {r[0]:9.1f} {r[1]:8.3f} {r[2]:7.4f} {r[3]:7.1f} {r[4]:6.3f} {r[5]:6.2f} {r[6]:8.1f} {r[7]:7.3f} {r[8]:7.4f}")
+    print("   summaries (log window y+ >= 60, y/h <= 0.15; core y/h 0.35-0.55; P1 window y+ >= 60, y/h <= 0.5)")
+    for key in sorted(S):
+        s = S[key]
+        print(f"   Re {key[0]} N {key[1]} beta {key[2]} keep {key[3]} filter {'on ' if key[4] else 'off'}: "
+              f"n_log {s['nlog']}, n_core {s['ncore']}, l_m/w log {s['log_lw']:.3f} core {s['core_lw']:.3f} "
+              f"ratio {s['log_lw']/s['core_lw']:.3f}; w/y_c log {s['log_wy']:.3f} core {s['core_wy']:.3f}; "
+              f"lambda_z/y_c {s['lz_min']:.2f}-{s['lz_max']:.2f}; max y_c/h {s['ycmax']:.3f}")
+    for re_, (n1, n2) in ((550, (120, 160)), (1995, (200, 260))):
+        k = [kk for kk in S if abs(kk[0] - re_) < 60 and kk[2] == 48 and kk[3] == 200 and kk[4]]
+        a = S[[kk for kk in k if kk[1] == n1][0]]
+        b = S[[kk for kk in k if kk[1] == n2][0]]
+        for q in ("log_lw", "core_lw", "log_wy", "core_wy"):
+            print(f"   change N {n1} -> {n2} at Re ~{re_}: {q} {a[q]:.3f} -> {b[q]:.3f} ({100*(b[q]/a[q]-1):+.1f}%)")
 
 
 if __name__ == "__main__":
-    print("D49 check script (operators of the mean flow), draft 3")
+    print("D49 check script (operators of the mean flow), revision 2")
     part1()
-    part2()
     part3()
     part4()

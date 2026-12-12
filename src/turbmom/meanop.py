@@ -85,27 +85,53 @@ def optimal_response(y, om, V, w, T, keep=200):
 
 
 def envelope(y, E):
-    """Lower half: centre = peak height (from the wall), width = extent where E >= half the peak."""
+    """Lower half: centre = peak height (from the wall), width = extent where E >= half the peak. The peak is
+    refined by a parabola through the three nodes around the largest value, and each half-power edge by linear
+    interpolation between the nodes that bracket it (not read on grid nodes)."""
     eta = 1 + y
     m = y <= 0
-    e, Eh = eta[m], E[m]
-    i = np.argmax(Eh)
-    above = e[Eh >= 0.5 * Eh[i]]
-    return e[i], above.max() - above.min()
+    e, Eh = eta[m][::-1], E[m][::-1]               # increasing eta
+    i = int(np.argmax(Eh))
+    if 0 < i < len(e) - 1:
+        c = np.polyfit(e[i - 1:i + 2], Eh[i - 1:i + 2], 2)
+        ec = -c[1] / (2 * c[0]) if c[0] < 0 else e[i]
+        ec = float(np.clip(ec, e[i - 1], e[i + 1]))
+        Ep = float(np.polyval(c, ec)) if c[0] < 0 else Eh[i]
+    else:
+        ec, Ep = e[i], Eh[i]
+    half = 0.5 * Ep
+    lo = i
+    while lo > 0 and Eh[lo - 1] >= half:
+        lo -= 1
+    e_lo = e[0] if lo == 0 else e[lo - 1] + (half - Eh[lo - 1]) * (e[lo] - e[lo - 1]) / (Eh[lo] - Eh[lo - 1])
+    hi = i
+    while hi < len(e) - 1 and Eh[hi + 1] >= half:
+        hi += 1
+    e_hi = e[-1] if hi == len(e) - 1 else e[hi] + (Eh[hi] - half) * (e[hi + 1] - e[hi]) / (Eh[hi] - Eh[hi + 1])
+    return float(ec), float(e_hi - e_lo)
 
 
-def optimal_map(dUdy, Re, N, betas, Tplus, parity=-1):
-    """For each horizon T+ the best beta, gain, centre y_c/h and width w/h (molecular viscosity 1/Re only)."""
+def optimal_map(dUdy, Re, N, betas, Tplus, parity=-1, keep=200):
+    """For each horizon T+: beta* (the best grid beta refined by a parabola in (ln beta, ln G) through it and its
+    neighbours), the gain, and the response's centre y_c/h and width w/h (at the best grid beta). Molecular
+    viscosity 1/Re only."""
     res = {}
     for b in betas:
         y, om, V, w = streak_modes(N, b, 1.0 / Re, dUdy, parity)
-        res[b] = [optimal_response(y, om, V, w, T / Re) for T in Tplus]
+        res[b] = [optimal_response(y, om, V, w, T / Re, keep=keep) for T in Tplus]
+    lb = np.log(np.asarray(betas))
     out = []
     for j, T in enumerate(Tplus):
-        bb = max(betas, key=lambda b: res[b][j][0])
-        G, E = res[bb][j]
+        lg = np.log([res[b][j][0] for b in betas])
+        k = int(np.argmax(lg))
+        bstar = float(betas[k])
+        if 0 < k < len(betas) - 1:
+            c = np.polyfit(lb[k - 1:k + 2], lg[k - 1:k + 2], 2)
+            if c[0] < 0:
+                bstar = float(np.exp(np.clip(-c[1] / (2 * c[0]), lb[k - 1], lb[k + 1])))
+        G, E = res[betas[k]][j]
         yc, wd = envelope(y, E)
-        out.append((T, bb, G, yc, wd))
+        out.append((T, bstar, G, yc, wd))
     return out
 
 
