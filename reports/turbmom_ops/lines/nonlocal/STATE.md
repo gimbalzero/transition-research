@@ -793,3 +793,22 @@ looked at before the freeze.
 - The relaxation of mixing layers from initial conditions is classical: Bradshaw 1966 on the development length of a
   free shear layer, and the Wygnanski and Oster papers on initial-condition effects. Novelty is likely low (N1-N2),
   except perhaps in its use as the separated-flow closure.
+
+### C-SL addendum (2026-12-12, after the coordinator's notes; still not frozen, novelty check pending)
+
+1. **Relation to the statistic of fact 17.** At the stress peak, −u′v′ = (l_m ∂U/∂y)², and with
+   max ∂U/∂y = ΔU/δ_ω this gives peak −u′v′/ΔU² ≈ (l_m/δ_ω)². This is a monotone relative of l_m/δ_ω, not of the
+   fact-17 excess, which divides l_m by the attached-layer surface F(a, b). The two are related but not the same.
+   The class ordering of facts 21-25 (crests high, step middle, flat-plate bubbles low) is public, though, and it
+   strongly constrains −u′v′/ΔU² as well. **The Xiao hills and the Coleman bubbles are therefore NOT held out.** On
+   them, C-SL can only be an exam on known data: it can be killed there but not confirmed. A blind case has to come
+   from outside data/ as it stands. If none can be found, the freeze will say that no blind case exists.
+2. **Definitions under reversed flow.** At each station, ΔU = U_max − U_min over the column, with U_min negative
+   inside a bubble. δ_ω = ΔU / max ∂U/∂y over the shear-layer part of the column: the wall region, where η < the height
+   of U_min, is excluded. Separation is where C_f = 0, or the step edge. ζ = ∫ dx/δ_ω from separation.
+3. **No free function in the initial condition.** C-SL is fixed as first-order relaxation,
+   φ(ζ) = c_ml − (c_ml − φ₀) e^(−ζ/ζ_r). Here φ₀ is the measured −u′v′/ΔU² of the separating layer at ζ = 0 (a datum,
+   not a parameter). c_ml is the mixing-layer DNS value, read before the freeze from a case not otherwise used. ζ_r is
+   the single constant: derived on paper or calibrated on one named flow and frozen. The shape is then one curve per φ₀.
+4. **Density rule (fact 24).** DNS and LES only, read with the three-window agreement rule. The D&S LDV step is a
+   second reading only.
