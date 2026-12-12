@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from . import numerics as _num
 from .data import bulk_velocity
 
 
@@ -29,19 +30,32 @@ def grid(Re_tau, n=600, yp_first=0.05):
     return yp
 
 
-def solve(closure, geometry, Re_tau, yp=None, iters=200, tol=1e-10):
+def solve(closure, geometry, Re_tau, yp=None, iters=200, tol=1e-10, init=None):
+    """init (R106 warm start; None = the laminar start): dict(yp, S) interpolated onto this grid."""
     yp = grid(Re_tau) if yp is None else np.asarray(yp, float)
     eta = yp / Re_tau
     tau = np.ones_like(eta) if geometry == "couette" else 1.0 - eta
     ctx = dict(geometry=geometry, Re_tau=Re_tau, tau=tau)
     S = tau.copy()                                   # laminar start
-    for _ in range(iters):
+    init = _num.take_init("rans1d.solve") if init is None else init
+    if init is not None:
+        S = _num.interp(yp, init["yp"], init["S"])
+    iters = _num.cap("rans1d.solve", iters)
+    lr = _num.loop("rans1d.solve", iters, tol, n_y=len(yp), y1=float(yp[1] - yp[0]), warm=init is not None)
+    hit, it = True, -1
+    for it in range(iters):
         nut = np.maximum(closure(yp, eta, S, ctx), 0.0)
         S_new = tau / (1.0 + nut)
+        if lr is not None:
+            lr.value(np.sum(0.5 * (S_new[1:] + S_new[:-1]) * np.diff(yp)))
         if np.max(np.abs(S_new - S)) < tol:
             S = S_new
+            hit = False
             break
         S = 0.5 * S + 0.5 * S_new
+    if lr is not None:
+        lr.end(it + 1, hit); lr.done()
+    _num.save("rans1d.solve", yp=yp, S=S)
     U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(yp))])
     nut = np.maximum(closure(yp, eta, S, ctx), 0.0)
     return dict(yp=yp, eta=eta, U=U, S=S, nut=nut, uv=-nut * S, tau=tau,

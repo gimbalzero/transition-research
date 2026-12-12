@@ -28,6 +28,7 @@ from scipy.optimize import brentq
 from scipy.linalg import solve_banded
 
 from .principle import CONST
+from . import numerics as _num
 
 KAPPA, P, Q_PIPE = CONST["kappa"], CONST["p"], 0.352
 AXI = ("round_jet", "round_wake")          # axisymmetric similarity flows
@@ -119,7 +120,7 @@ def _shoot(kind, S, Yv, w_o, q, kappa, p, xi_max, r_o=None, max_step=2e-3, nu=No
 
 
 def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0.5, verbose=False, tau_ref="work",
-              r60=False, W_measure="stress", axis="owner", max_step=2e-3, nxi=6000, nut="local"):
+              r60=False, W_measure="stress", axis="owner", max_step=2e-3, nxi=6000, nut="local", init=None):
     """Self-consistent S, front x01, extrapolation length lambda_E and stress scale w_o (stress shape at
     the point of largest |f'|), all lengths in y_1/2. q defaults to the pipe value for the round jet.
     kind: 'plane_jet', 'round_jet', 'plane_wake' (small deficit), or 'round_wake' (Result 61: the small-deficit
@@ -138,7 +139,10 @@ def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0
 
     nut (Result 63; 'local' = unchanged): 'region' makes the front-owned region's eddy viscosity uniform,
       nu_R = <lam sqrt(S w)> (Result 61's local nu_t = lam^2|f'| = lam sqrt(S w), averaged over the stress region
-      0 < xi < x01 with the geometry's weighting, xi d xi in axisymmetric flows), out to the virtual front Yv."""
+      0 < xi < x01 with the geometry's weighting, xi d xi in axisymmetric flows), out to the virtual front Yv.
+
+    R106 options (defaults unchanged): cap multipliers of the outer loop and of brentq (maxiter, default 100), loop
+    records, warm start init = dict(Yv, w_o, r_o, c_nu) (the iterated state; scalars in units of y_1/2)."""
     q = (Q_PIPE if kind in AXI else 0.0) if q is None else q
     if r60 and axis == "none":
         q = 0.0
@@ -148,13 +152,23 @@ def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0
     if r60 and axis == "production" and q:
         r_o = 1.2
     hist = []
+    init = _num.take_init("unify.symmetric") if init is None else init
+    if init is not None:
+        Yv, w_o, r_o = float(init["Yv"]), init["w_o"], init["r_o"]
+        c_nu = init["c_nu"] if region else c_nu
+    iters = _num.cap("unify.symmetric", iters)
+    lr = _num.loop("unify.symmetric", iters, tol, n_y=nxi, y1=max_step, warm=init is not None)
+    bmax = _num.cap("brentq", 100)
+    lbq = _num.loop("brentq", bmax, 1e-12)
     for it in range(iters):
         nuf = (lambda S: c_nu * np.sqrt(S)) if region else (lambda S: None)
 
         def miss(S):
             sol = _shoot(kind, S, Yv, w_o, q, kappa, p, 1.0, r_o, max_step, nuf(S))
             return (sol.sol(1.0)[0] if sol.t[-1] >= 1.0 - 1e-9 else 0.0) - 0.5
-        S = brentq(miss, 1e-6, 20.0, xtol=1e-12)
+        S, bq = brentq(miss, 1e-6, 20.0, xtol=1e-12, maxiter=bmax, full_output=True)
+        if lbq is not None:
+            lbq.end(bq.iterations, not bq.converged)
         sol = _shoot(kind, S, Yv, w_o, q, kappa, p, 12.0, r_o, max_step, nuf(S))
         xi = np.linspace(1e-6, sol.t[-1], nxi)
         z = sol.sol(xi); f = np.maximum(z[0], 0.0); I = z[1]
@@ -197,6 +211,8 @@ def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0
                 and (r_o is None or abs(r_new / r_o - 1) < tol)
                 and (c_new is None or abs(c_new / c_nu - 1) < tol))
         hist.append(S)
+        if lr is not None:
+            lr.value(S)
         if verbose:
             print(it, S, x01, lamE / x01, w_o_new / w_max)
         S_old = S
@@ -208,6 +224,9 @@ def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0
             r_o = (1 - relax) * r_o + relax * r_new
         if region:
             c_nu = (1 - relax) * c_nu + relax * c_new
+    if lr is not None:
+        lr.end(it + 1, not done); lr.done(n_xi_used=len(xi)); lbq.done()
+    _num.save("unify.symmetric", Yv=Yv, w_o=w_o, r_o=r_o, c_nu=c_nu)
     lam = _lam_sym(xi, Yv, np.clip(ws / w_o, 0, None), q, kappa, p, r_o)
     lam_r18 = kappa * np.maximum(1.118 * x01 - xi, 0) * (1.118 * x01 + xi) / (2 * 1.118 * x01) \
         * (np.minimum(xi / (1.118 * x01), 1) ** q if q else 1.0)
@@ -221,7 +240,7 @@ def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0
 # spatial mixing layer (U1 = 1 high side, U2 = r), pseudo-time as freeshear.mixing_layer
 # ------------------------------------------------------------------------------------------------
 def mixing_layer(beta, r=0.6, kappa=KAPPA, p=P, n=1201, L=None, iters=400000, tol=1e-9, tau_ref="work", r60=False,
-                 nut="local"):
+                 nut="local", init=None):
     """r60 (Result 60; False = Result 52 unchanged): W in lambda_E is the stress-weighted size of the layer's
     single stress region, int_{front}^{front} |tau| d eta / tau_R (planar), instead of the 1%-to-99% width.
     nut (Result 63; 'local' = unchanged): 'region' makes the layer's eddy viscosity uniform between the two virtual
@@ -236,6 +255,13 @@ def mixing_layer(beta, r=0.6, kappa=KAPPA, p=P, n=1201, L=None, iters=400000, to
     nuR = None
     region = nut == "region"
     dnu = 0.0
+    # R106 options (defaults unchanged): cap multiplier, loop record (S every iteration), warm start
+    # init = dict(eta, u, lam_lo, lam_hi, nuR) (u interpolated in eta)
+    init = _num.take_init("unify.mixing_layer") if init is None else init
+    if init is not None:
+        u = _num.interp(eta, init["eta"], init["u"]); lam_lo, lam_hi, nuR = init["lam_lo"], init["lam_hi"], init["nuR"]
+    iters = _num.cap("unify.mixing_layer", iters)
+    lr = _num.loop("unify.mixing_layer", iters, tol, n_y=n, y1=float(h), warm=init is not None)
     for it in range(iters):
         F = np.concatenate([[0], np.cumsum(0.5 * (u[1:] + u[:-1]) * h)]); F -= F[i0]
         du = np.gradient(u, h)
@@ -283,11 +309,18 @@ def mixing_layer(beta, r=0.6, kappa=KAPPA, p=P, n=1201, L=None, iters=400000, to
         A[1, -1] = 1; A[2, -2] = 0; rhs[-1] = 1.0
         un = solve_banded((1, 1), A, rhs)
         ch = np.max(np.abs(un - u)) / ((1 - r) * dt); u = un
+        if lr is not None:
+            gq = (u - r) / (1 - r)
+            lr.value(0.5 * (1 + r) / (1 - r) * (np.interp(0.9, gq, eta) - np.interp(0.1, gq, eta)))
         if it % 200 == 0:
             gg = (u - r) / (1 - r)
             S_hist = (S_hist + [0.5 * (1 + r) / (1 - r) * (np.interp(0.9, gg, eta) - np.interp(0.1, gg, eta))])[-10:]
         if ch < tol and abs(lh_new - lam_hi) < 1e-6 * W and abs(ll_new - lam_lo) < 1e-6 * W and dnu < 1e-6:
             break
+    if lr is not None:
+        lr.end(it + 1, not bool(ch < tol and abs(lh_new - lam_hi) < 1e-6 * W and abs(ll_new - lam_lo) < 1e-6 * W
+                                and dnu < 1e-6)); lr.done(converged_flag=bool(ch < tol))
+    _num.save("unify.mixing_layer", eta=eta, u=u, lam_lo=lam_lo, lam_hi=lam_hi, nuR=nuR)
     g = (u - r) / (1 - r)
     y01, y09 = np.interp(0.1, g, eta), np.interp(0.9, g, eta)
     Us, Uc = 1 - r, 0.5 * (1 + r)

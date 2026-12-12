@@ -200,3 +200,110 @@ def row_values(col, raw):
 def load(name):
     p = V / f"turbmom_r106_{name}.json"
     return json.loads(p.read_text()) if p.exists() else None
+
+
+# ------------------------------------------------------------------------------------------------
+# knob check (R106.md KNOB rule): solver-reported caps, grid n, first cell, edge function, step parameter
+# ------------------------------------------------------------------------------------------------
+GRID_Y1 = 0.3                                                   # bl.make_grid / _kl_inflow first cell (y1)
+
+
+def cap_expected(rec, mult):
+    """Configured cap of a recorded loop: the R1 table when the cap multipliers are on, else the default (R1 / 10);
+    loops not varied in R1 keep their own cap."""
+    key = (rec["loop"], rec.get("closure")) if rec["loop"] == "sigma.similarity" else rec["loop"]
+    if key not in R1_CAPS:
+        return None
+    c = R1_CAPS[key]
+    return c if mult.get(rec["loop"]) else c // 10
+
+
+def knob_check(name, col, kind, case, recs, mult):
+    """List of (loop, field, configured, solver-reported) that differ."""
+    g = expected(name, col, kind)
+    bad = []
+    for r in recs:
+        lp = r["loop"]
+        ce = cap_expected(r, mult)
+        if ce is not None and r["cap"] != ce:
+            bad.append((lp, "cap", ce, r["cap"]))
+        exp = {}
+        if lp in ("rans1d.solve", "komega.solve", "sa.solve") or (lp == "sigma.parallel" and kind == "parallel"):
+            exp = dict(n=g["par_n"], y1=g["par_yp1"])
+            got_n = r["n_y"] - 1                                    # rans1d.grid: n + 1 points
+        elif lp in ("sigma.parallel", "sigma.parallel_komega") and kind == "kkh":
+            exp = dict(n=g["kkh_n"]); got_n = r["n_y"]
+        elif lp == "sigma.march":
+            if kind in ("zpg", "apg"):
+                exp = dict(n=g["bl_n"], y1=GRID_Y1, dx=g["zpg_dx" if kind == "zpg" else "apg_dx"])
+            elif kind == "wakemarch":
+                exp = dict(n=g["wm_y"][0] + g["wm_y"][1] - 1, dx=g["wm_dx"])
+            else:
+                exp = dict(n=g["mix_n"], dx=g["mix_dx"])
+            got_n = r["n_y"]
+        elif lp == "bl.march":
+            exp = dict(n=g["bl_n"], y1=GRID_Y1, dx=g["zpg_dx" if kind == "zpg" else "apg_dx"])
+            if SC.resolve(COLS[col])["path"] == "r52":
+                exp["edge"] = g["bl_edge"]
+            got_n = r["n_y"]
+        elif lp == "klbl.march":
+            exp = dict(n=g["klbl_n"], y1=GRID_Y1, dx=g["zpg_dx"]); got_n = r["n_y"]
+        elif lp in ("klwidth.solve", "cpflow.solve"):
+            exp = dict(n=g["kl_n"]); got_n = r["n_y"]
+        elif lp == "sigma.similarity":
+            exp = dict(n=g["kl_sim_n"] if r.get("closure") == "kl" else g["sim_n"]); got_n = r["n_y"]
+        elif lp == "unify.symmetric":
+            exp = dict(n=g["r52_nxi"], y1=g["r52_max_step"]); got_n = r["n_xi_used"]
+        elif lp == "unify.mixing_layer":
+            exp = dict(n=g["r52_ml_n"]); got_n = r["n_y"]
+        elif lp == "sigma.mixing_layer_kl":
+            exp = dict(n=tuple(g["kl_mix"])); got_n = r["n_y"]
+        for f, e in exp.items():
+            if f == "n":
+                ok = (got_n in e) if isinstance(e, tuple) else (got_n == e)
+                if not ok:
+                    bad.append((lp, "n", e, got_n))
+            elif f == "y1":
+                if lp == "unify.symmetric":
+                    if r["y1"] != e:
+                        bad.append((lp, "max_step", e, r["y1"]))
+                elif abs(r["y1"] - e) > 1e-12 * e:
+                    bad.append((lp, "first cell", e, r["y1"]))
+            elif f == "dx":
+                if r.get("dx_frac") != e:
+                    bad.append((lp, "dx_frac", e, r.get("dx_frac")))
+            elif f == "edge":
+                if r.get("edge") != e:
+                    bad.append((lp, "edge", e, r.get("edge")))
+    return bad
+
+
+def loop_line(r):
+    """One printed line per loop record (iteration counts follow the word 'iters' so that verify_logs does not
+    compare them; they depend on the processor)."""
+    s = (f"{r['loop']:27s} cap {r['cap']:>8d} tol {r['tol']:.0e} calls {r['calls']:>3d} solves {r['solves']:>6d}"
+         f" at_cap {r['at_cap']:>6d} iters {r['it_max']}")
+    extra = []
+    for k in ("n_y", "y1", "dx_frac", "steps", "edge", "closure", "freeze", "warm"):
+        if r.get(k) is not None:
+            extra.append(f"{k} {r[k]}")
+    if r["at_cap"]:
+        extra.append(f"spread_at_cap {r['spread_max']:.2e}")
+    return s + ("  " + ", ".join(extra) if extra else "")
+
+
+def merge_records(recs):
+    """Aggregate the records of one job per loop (a job may call a solver several times)."""
+    out = {}
+    for r in recs:
+        k = (r["loop"], r.get("closure"), r.get("n_y"))
+        if k not in out:
+            out[k] = dict(r)
+            continue
+        o = out[k]
+        o["calls"] += r["calls"]; o["solves"] += r["solves"]; o["at_cap"] += r["at_cap"]
+        o["it_max"] = max(o["it_max"], r["it_max"]); o["it_sum"] += r["it_sum"]
+        o["spread_max"] = max(o["spread_max"], r["spread_max"])
+        if "steps" in r:
+            o["steps"] = o.get("steps", 0) + r["steps"]
+    return list(out.values())

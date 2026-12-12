@@ -22,6 +22,27 @@ L = []
 P = lambda s="": (print(s), L.append(s))
 
 
+LOOPS = [
+    "wall rows (par:): Principle sigma.parallel (closure principle); Result 61 rans1d.solve; k-w komega.solve; S-A sa.solve;"
+    " K1, K2, K2B klwidth.solve (channel, pipe, open channel); K1 cpflow.solve (plane Couette)",
+    "Couette-Poiseuille fixed wall (kkh:): Principle (= Result 61, one computation) brentq + sigma.parallel; k-w brentq +"
+    " sigma.parallel_komega; K1 cpflow.solve",
+    "ZPG (zpg:): Principle, k-w sigma.march (per step); Result 61, S-A bl.march (per step); K1, K2, K2B klbl.startup"
+    " (fixed cap 50, not varied) + klbl.march (per step)",
+    "APG (apg:): Principle, k-w sigma.march; Result 61, S-A bl.march (per step)",
+    "self-similar rows (S:plane_jet, S:round_jet, S:plane_wake): Principle, k-w, S-A, K-series sigma.similarity +"
+    " sigma.similarity.bisection (fixed cap 80, not varied); Result 61 unify.symmetric + brentq",
+    "marched wake (S:wake_march): Principle, k-w, S-A sigma.march (per step)",
+    "mixing layers (S:mix): Principle, k-w, S-A sigma.march (per step); Result 61 unify.mixing_layer; K-series"
+    " sigma.mixing_layer_kl (two solves, n pair)",
+    "ratio rows: the loops of their two S rows",
+    "fixed-count loops with no stop test (cannot end at a cap; not varied in R1): sigma.similarity inner sub-steps"
+    " (range(20) at sigma.py:1281 and 'inner'), sigma.march 60-iteration start-up, bl.march S-A 60-iteration"
+    " nu~ inversion, klbl start-up inner 30, cpflow ownership freeze (iteration 300; R5: 3000), klwidth.grid's"
+    " stretching search; adaptive ODE integration in unify._shoot (solve_ivp, no iteration cap)",
+]
+
+
 def table_cells(log, col):
     """{row key: cell text} from the per-row table of a scorecard_k-format log."""
     lines = (V / f"{log}.log").read_text().splitlines()
@@ -115,6 +136,10 @@ def main():
         out[c] = dict(seen={k: list(dict.fromkeys(v)) for k, v in seen[c].items()}, blind=bl, no_solver=nl)
     P("")
     P(f"total: {nseen} seen cells, {nblind} blind cells")
+    P("")
+    P("3. Instrumented loops per row kind (src/turbmom/numerics.py records; R106.md [gate 10])")
+    for ln in LOOPS:
+        P("   " + ln)
     (V / "turbmom_r106_seen.log").write_text("\n".join(L) + "\n")
     (V / "turbmom_r106_seen.json").write_text(json.dumps(out, indent=1) + "\n")
 

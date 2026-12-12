@@ -16,6 +16,7 @@ from __future__ import annotations
 import numpy as np
 from scipy.linalg import solve_banded
 
+from . import numerics as _num
 from .data import bulk_velocity
 from .rans1d import grid
 
@@ -28,7 +29,8 @@ def _fv1(chi):
     return chi**3 / (chi**3 + CV1**3)
 
 
-def solve(geometry, Re_tau, yp=None, iters=30000, dt=None, tol=1e-12, tau=None):
+def solve(geometry, Re_tau, yp=None, iters=30000, dt=None, tol=1e-12, tau=None, init=None):
+    """init (R106 warm start; None = the mixing-length-like start): dict(yp, nu) interpolated onto this grid."""
     yp = grid(Re_tau, n=400) if yp is None else np.asarray(yp, float)
     n = len(yp)
     eta = yp / Re_tau
@@ -42,6 +44,12 @@ def solve(geometry, Re_tau, yp=None, iters=30000, dt=None, tol=1e-12, tau=None):
     vol = np.empty(n); vol[1:-1] = 0.5 * (yp[2:] - yp[:-2]); vol[-1] = 0.5 * dyf[-1]; vol[0] = 1.0
     nu = KAP * yp * np.maximum(tau, 0) + 1e-3                         # start: mixing-length-like
     nu[0] = 0.0
+    init = _num.take_init("sa.solve") if init is None else init
+    if init is not None:
+        nu = _num.interp(yp, init["yp"], init["nu"]); nu[0] = 0.0
+    iters = _num.cap("sa.solve", iters)
+    lr = _num.loop("sa.solve", iters, tol, n_y=len(yp), y1=float(yp[1] - yp[0]), warm=init is not None)
+    hit = True
     for it in range(iters):
         chi = nu; fv1 = _fv1(chi); nut = nu * fv1
         S = tau / (1.0 + nut)
@@ -69,10 +77,17 @@ def solve(geometry, Re_tau, yp=None, iters=30000, dt=None, tol=1e-12, tau=None):
         rhs = nu / dtl + P + C
         ab[1, 0] = 1.0; rhs[0] = 0.0; ab[0, 1] = 0.0
         new = np.maximum(solve_banded((1, 1), ab, rhs), 0.0)
+        if lr is not None:
+            Sq = tau / (1.0 + new * _fv1(new))
+            lr.value(np.sum(0.5 * (Sq[1:] + Sq[:-1]) * np.diff(yp)))
         if np.max(np.abs(new - nu) / (1.0 + nu)) < tol:
             nu = new
+            hit = False
             break
         nu = new
+    if lr is not None:
+        lr.end(it + 1, hit); lr.done()
+    _num.save("sa.solve", yp=yp, nu=nu)
     nut = nu * _fv1(nu)
     S = tau / (1.0 + nut)
     U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(yp))])

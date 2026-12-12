@@ -18,6 +18,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from . import numerics as _num
+
 C, CD, KAP, A = 0.1374, 0.8371, 0.401, 25.2
 CK = 1.0 / np.sqrt(C * CD)
 LW = KAP / (C * np.sqrt(CK))
@@ -69,7 +71,7 @@ def grid(geom, n, ri=None, first=None):
 
 
 def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10, maxit=3000, yp1=0.3, damp="local", form="d5",
-          wmode="r87", ynear=False, eps_cap=None, wfac=1.0, const=None, share=None):
+          wmode="r87", ynear=False, eps_cap=None, wfac=1.0, const=None, share=None, init=None):
     """yp1: first-cell height in wall units of the estimated friction Reynolds number (mode 'bulk':
     the Dean correlation, Re_tau ~ 0.09 (2 Re_b)^0.88, times 1.5 for the faster inner wall).
     damp: 'wall' -> y+ = y u_tau(wall)/nu; 'local' -> y* = y sqrt(|tau|)/nu (the principle's form,
@@ -219,9 +221,18 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
 
     # initial guess: equilibrium k with the laminar-like start
     nut0 = nu * 50 * ((1 - s**2) if geom == "pipe" else np.sin(np.pi * (s - s[0]) / (s[-1] - s[0])) ** 2)
+    # R106 options (defaults unchanged): warm start init = dict(s, nut, k) interpolated in s, cap multiplier, record
+    init = _num.take_init("klwidth.solve") if init is None else init
+    if init is not None:
+        nut0 = _num.interp(s, init["s"], init["nut"])
     U, tau, G, Cc = momentum(nut0)
     y, tw, W, r0 = geometry(tau, G, Cc)
     k = ck * np.maximum(np.abs(tau), 0.05 * tw)
+    if init is not None:
+        k = _num.interp(s, init["s"], init["k"])
+    maxit = _num.cap("klwidth.solve", maxit)
+    lr = _num.loop("klwidth.solve", maxit, tol, n_y=len(s), y1=float(s[1] - s[0]), warm=init is not None)
+    hit = True
     hist = []
     for it in range(maxit):
         yp = y * np.sqrt(tw if damp == 'wall' else np.abs(tau)) / nu
@@ -249,14 +260,20 @@ def solve(geom, Re, mode="tau", n=600, nexp=1.5, ri=None, width=True, tol=1e-10,
         err = np.max(np.abs(kn - k)) / np.max(kn)
         k = 0.6 * k + 0.4 * kn
         hist.append(err)
+        if lr is not None:
+            lr.value(np.trapezoid(U * m, s) / area)
         if err < tol:
+            hit = False
             break
+    if lr is not None:
+        lr.end(it + 1, hit); lr.done()
     yp = y * np.sqrt(tw if damp == 'wall' else np.abs(tau)) / nu
     L = length(y, W, yp)
     nut = C * np.sqrt(k) * L
     U, tau, G, Cc = momentum(nut)
     y, tw, W, r0 = geometry(tau, G, Cc)
     Ub = np.trapezoid(U * m, s) / area
+    _num.save("klwidth.solve", s=s, nut=nut, k=k)
     out = dict(s=s, U=U, k=k, nut=nut, tau=tau, G=G, C=Cc, r0=r0, Ub=Ub, it=it, err=hist[-1],
                last=(min(hist[-20:]), max(hist[-20:])), converged=hist[-1] < tol)
     if geom == "pipe":

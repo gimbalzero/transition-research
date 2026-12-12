@@ -32,6 +32,7 @@ from __future__ import annotations
 import numpy as np
 
 from . import bl
+from . import numerics as _num
 
 D7 = dict(C=0.1374, CD=0.8371, sk=1.0, kappa=0.401, A=25.2, Y0=60.0, eps_ratio=2.0, n=2.0)
 
@@ -153,7 +154,8 @@ def march(u0, k0, y, x_end_theta=None, a1=None, dx_frac=0.02, picard=80, ptol=1e
     # initial nu_t and W: the rule on the inflow state (fixed point in W)
     W = 0.6 * float(bl._delta99_interp(y, u))
     nut = np.zeros(n)
-    for _ in range(50):
+    ls = _num.loop("klbl.startup", 50, 1e-10, n_y=n)            # R106 record (fixed cap, not varied)
+    for i_s in range(50):
         if wall == "klwidth":                          # fixed point in nu_t (D depends on the total stress)
             for _ in range(30):
                 nut, j0, L, S = nut_of(y, u, k, W, c, a1, wall, nut)
@@ -161,8 +163,16 @@ def march(u0, k0, y, x_end_theta=None, a1=None, dx_frac=0.02, picard=80, ptol=1e
             nut, j0, L, S = nut_of(y, u, k, W, c, a1)
         Wn = width(y, u, nut)
         if abs(Wn - W) < 1e-10 * W:
+            shit = False
             break
         W = Wn
+    else:
+        shit = True
+    if ls is not None:
+        ls.end(i_s + 1, shit); ls.done()
+    # R106 options (defaults unchanged): Picard cap multiplier and a per-step loop record (proxy: u[1])
+    picard = _num.cap("klbl.march", picard)
+    lr = _num.loop("klbl.march", picard, ptol, per_step=True, n_y=n, y1=float(y[1] - y[0]), dx_frac=dx_frac)
     out = dict(Re_theta=[], cf=[], H=[], x=[], W=[], it=[], d99=[], profiles={})
     rec = sorted(record or [])
     x = 0.0
@@ -189,8 +199,15 @@ def march(u0, k0, y, x_end_theta=None, a1=None, dx_frac=0.02, picard=80, ptol=1e
             k = _k_update(y, u, k, nut, W, c, wall, ux, ko, cw, ce, kin)
             nn, j0, L, S = nut_of(y, u, k, W, c, a1, wall, nut)
             nut = (1 - relax) * nut + relax * nn
+            if lr is not None:
+                lr.value(u[1])
             if np.max(np.abs(u - uprev)) < ptol:
+                phit = False
                 break
+        else:
+            phit = True
+        if lr is not None:
+            lr.end(it + 1, phit)
         dudx = (u - uo) / dx
         v = -np.concatenate([[0.0], np.cumsum(0.5 * (dudx[1:] + dudx[:-1]) * np.diff(y))])
         x += dx
@@ -205,6 +222,8 @@ def march(u0, k0, y, x_end_theta=None, a1=None, dx_frac=0.02, picard=80, ptol=1e
     for key in ("Re_theta", "cf", "H", "x", "W", "it", "d99"):
         out[key] = np.array(out[key])
     out["final"] = dict(y=y, u=u, k=k, nut=nut, W=W)
+    if lr is not None:
+        lr.done(steps=len(out["x"]))
     return out
 
 

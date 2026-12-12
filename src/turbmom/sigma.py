@@ -40,6 +40,7 @@ from scipy.linalg import solve_banded
 
 from .principle import CONST as _PC
 from . import finite_eddy as _FE
+from . import numerics as _num
 
 CONST = dict(kappa=_PC["kappa"], A=_PC["A"], p=_PC["p"], q=0.352, c=_PC["c"])
 INF = np.inf
@@ -451,7 +452,8 @@ def komega_nut(k, w, S):
 # parallel (fully developed) flows
 # ------------------------------------------------------------------------------------------------
 def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters=200000, tol=1e-11,
-             cfl=0.5, split=None, sig0=None, const=None, verbose=False, alpha=None, engulf=False, fe=None, lam=None):
+             cfl=0.5, split=None, sig0=None, const=None, verbose=False, alpha=None, engulf=False, fe=None, lam=None,
+             init=None):
     """Fully developed flow, wall at y[0]; at y[-1] a symmetry plane / axis / free-slip surface
     (upper='symmetry') or a second wall (upper='wall').  tau: forcing-set total stress at the
     nodes (dimensional; sign as dU/dy).  r: radius at the nodes (axisymmetric), None planar.
@@ -546,12 +548,24 @@ def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters
                 return l**2 * np.abs(S)
             U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))])
             return _FE.nut_fe(y, U, l, kap, fe, "wall", fe_hi)
+        # R106 options (defaults unchanged): cap multiplier, loop record, warm start init = dict(y, S)
+        init = _num.take_init("sigma.parallel") if init is None else init
+        if init is not None:
+            S = _num.interp(y, init["y"], init["S"])
+        iters = _num.cap("sigma.parallel", iters)
+        lr = _num.loop("sigma.parallel", iters, tol, n_y=n, y1=float(y[1] - y[0]), warm=init is not None)
+        hit = True
         for it in range(iters):
             nut = _nut(S)
             Sn = tau / (nu + nut)
+            if lr is not None:
+                lr.value(np.sum(0.5 * (Sn[1:] + Sn[:-1]) * np.diff(y)))
             if np.max(np.abs(Sn - S)) < tol * np.max(np.abs(tau / nu)):
-                S = Sn; break
+                S = Sn; hit = False; break
             S = 0.5 * S + 0.5 * Sn
+        if lr is not None:
+            lr.end(it + 1, hit); lr.done()
+        _num.save("sigma.parallel", y=y, S=S)
         nut = _nut(S); sig = nut * np.abs(S)
     elif closure == "sigma":
         # start from the local equilibrium (the principle)
@@ -615,7 +629,7 @@ def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters
                 sig_eq=(l * S) ** 2)
 
 
-def parallel_komega(y, tau, nu, upper="symmetry", r=None, iters=60000, tol=1e-10, cfl=0.5):
+def parallel_komega(y, tau, nu, upper="symmetry", r=None, iters=60000, tol=1e-10, cfl=0.5, init=None):
     """Wilcox (2006) k-omega for the same parallel problems (used for the two-wall KKH rows; the
     single-wall rows use src/turbmom/komega.py, model '2006')."""
     y = np.asarray(y, float); tau = np.asarray(tau, float); n = len(y)
@@ -631,6 +645,14 @@ def parallel_komega(y, tau, nu, upper="symmetry", r=None, iters=60000, tol=1e-10
     wwall = 6.0 * nu / (c["beta0"] * dy1**2)
     zero = np.zeros(n)
     bc_hi = "wall" if upper == "wall" else "flux"
+    # R106 options (defaults unchanged): cap multiplier, loop record, warm start init = dict(y, k, w, S)
+    init = _num.take_init("sigma.parallel_komega") if init is None else init
+    if init is not None:
+        k = _num.interp(y, init["y"], init["k"]); w = _num.interp(y, init["y"], init["w"])
+        S = _num.interp(y, init["y"], init["S"])
+    iters = _num.cap("sigma.parallel_komega", iters)
+    lr = _num.loop("sigma.parallel_komega", iters, tol, n_y=n, y1=float(y[1] - y[0]), warm=init is not None)
+    hit = True
     for it in range(iters):
         nut = komega_nut(k, w, S)
         S = tau / (nu + nut)
@@ -640,8 +662,14 @@ def parallel_komega(y, tau, nu, upper="symmetry", r=None, iters=60000, tol=1e-10
                              "wall", bc_hi, wwall=wwall)
         ch = max(np.max(np.abs(kn - k)) / (np.max(k) + 1e-300), np.max(np.abs(wn - w) / w))
         k, w = kn, wn
+        if lr is not None:
+            lr.value(np.sum(0.5 * (S[1:] + S[:-1]) * np.diff(y)))
         if ch < tol:
+            hit = False
             break
+    if lr is not None:
+        lr.end(it + 1, hit); lr.done()
+    _num.save("sigma.parallel_komega", y=y, k=k, w=w, S=S)
     nut = komega_nut(k, w, S); S = tau / (nu + nut)
     U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))])
     return dict(y=y, U=U, S=S, nut=nut, k=k, w=w, iters=it + 1)
@@ -845,6 +873,12 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
     x = x0; hist = []; step = 0; final_extra = {}
     recx = sorted(record_x or []); xrec = {}
     bc_s_lo = "zero" if lower in ("wall", "stream") else "flux"
+    # R106 options (defaults unchanged): Picard cap multiplier and a per-step loop record (scored-quantity proxy:
+    # the wall-adjacent velocity u[1] (wall), the axis velocity u[0] (symmetry), the mid-grid velocity (stream))
+    picard = _num.cap("sigma.march", picard)
+    lr = _num.loop("sigma.march", picard, ptol, per_step=True, n_y=n, y1=float(y[1] - y[0]), dx_frac=dx_frac,
+                   closure=closure, lower=lower)
+    iq = {"wall": 1, "symmetry": 0, "stream": n // 2}[lower]
     while x < x_end:
         # step from an integral width (insensitive to the profile tail): 10 x int|u - U_e|/max|u - U_e| dy
         dd = np.abs(u - Ue(x)) if lower != "stream" else np.minimum(np.abs(u - Ue(x)), np.abs(u - U_lo))
@@ -931,8 +965,15 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                                      bcl, "stream", kinf=kinf_, winf=winf, wwall=wwall, chi=chi)
                 nn = komega_nut(kk, ww, S)
             nut = 0.5 * nut + 0.5 * nn
+            if lr is not None:
+                lr.value(u[iq])
             if np.max(np.abs(u - up_)) < ptol * max(np.max(np.abs(u)), 1e-300):
+                hit = False
                 break
+        else:
+            hit = True
+        if lr is not None:
+            lr.end(it + 1, hit)
         if closure in ("region", "region_front"):
             tw_ = nu * (u[1] - u[0]) / (y[1] - y[0]) if lower == "wall" else 0.0
             if axisym:
@@ -1001,6 +1042,8 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                 y = ynew
                 m = (y.copy() if axisym else np.ones(n))
                 l, _e = geometry(u, None, v, 1.0, x)
+    if lr is not None:
+        lr.done(steps=step, n_y_end=len(y))
     final = dict(y=y, u=u, nut=nut, sig=sig, l=(lc if closure == "carried" else (lf if closure == "region_front" else l)),
                  v=v, x=x, xrec=xrec)
     if closure == "komega":
@@ -1101,7 +1144,7 @@ def _shoot_f(kind, S, xi, N, ns=None):
 
 def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3000, tol=1e-7,
                relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20,
-               engulf=False, fe=None, lam=None, kl=None):
+               engulf=False, fe=None, lam=None, kl=None, init=None):
     """Self-similar plane_jet / round_jet / plane_wake.  closure 'principle' (local equilibrium,
     Result 18), 'sigma' (the rule; advect=False drops advection, a diagnostic) or 'komega'
     (Wilcox 2006; free-stream K, W in similarity units).  Returns S (= dy_1/2/dx for jets,
@@ -1116,6 +1159,16 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
     zero = np.zeros(n)
     # Result 91 (option, off by default): normal-stress term of spatial jets, w += c_n xi K (kl = dict(..., cn=))
     cn = float((kl or {}).get("cn", 0.0)) if closure == "kl" and kind in ("plane_jet", "round_jet") else 0.0
+    # R106 options (defaults unchanged): cap multiplier, loop records (outer iteration: S per iterate; the 80-step
+    # bisection: fixed cap, not varied), warm start init = dict(xi, N, xe [, Sig, K, W, Lc]) interpolated in xi
+    init = _num.take_init("sigma.similarity") if init is None else init
+    if init is not None:
+        N = _num.interp(xi, init["xi"], init["N"]); xe = float(init["xe"])
+        Sig, K, W, Lc = [(None if init.get(q) is None else _num.interp(xi, init["xi"], init[q]))
+                         for q in ("Sig", "K", "W", "Lc")]
+    iters = _num.cap("sigma.similarity", iters)
+    lr = _num.loop("sigma.similarity", iters, tol, n_y=n, y1=float(h), closure=closure, warm=init is not None)
+    lb = _num.loop("sigma.similarity.bisection", 80, 1e-10, n_y=n)
     for it in range(iters):
         ns = cn * xi * K if (cn and K is not None) else None
         # S such that f(1) = 1/2 (f(1) decreases with S)
@@ -1127,7 +1180,7 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
             fhi, _ = _shoot_f(kind, S_old * 1.5, xi[: i1 + 1], N[: i1 + 1])
             if flo[-1] > 0.5 > fhi[-1]:
                 lo, hi = S_old / 1.5, S_old * 1.5
-        for _ in range(80):
+        for ib in range(80):
             mid = np.sqrt(lo * hi)
             fm, _ = _shoot_f(kind, mid, xi[: i1 + 1], N[: i1 + 1], None if ns is None else ns[: i1 + 1])
             if fm[-1] > 0.5:
@@ -1135,7 +1188,12 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
             else:
                 hi = mid
             if hi / lo < 1 + 1e-10:
+                bhit = False
                 break
+        else:
+            bhit = True
+        if lb is not None:
+            lb.end(ib + 1, bhit)
         S = np.sqrt(lo * hi)
         f, I = _shoot_f(kind, S, xi, N, ns)
         if kind == "plane_jet":
@@ -1293,12 +1351,17 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
             print(it, S, xe, dN)
         conv = S_old is not None and abs(S / S_old - 1) < tol and abs(xe_new - xe) < 1e-6 and dN < 1e-5
         S_old = S; Shist.append(S)
+        if lr is not None:
+            lr.value(S)
         if conv:
             break
         if closure != "komega":
             xe = 0.5 * xe + 0.5 * xe_new
         else:
             xe = xe_new                                        # (unused by k-omega)
+    if lr is not None:
+        lr.end(it + 1, not conv); lr.done(); lb.done()
+    _num.save("sigma.similarity", xi=xi, N=N, xe=xe, Sig=Sig, K=K, W=W, Lc=Lc)
     last = np.array(Shist[-200:])
     out = dict(S=S, xi=xi, f=f, N=N, xe=xe, x01=x01, iters=it + 1, converged=bool(conv),
                S_drift=float((last.max() - last.min()) / S), S_last=np.array(Shist[-10:]))
@@ -1337,7 +1400,7 @@ def geom_factor(r, tau):
     return float(la / lp)
 
 
-def mixing_layer_kl(kl, r=0.6, n=2401, L=None, iters=200000, tol=1e-9, Kinf=1e-8, dt_fac=0.5, verbose=False):
+def mixing_layer_kl(kl, r=0.6, n=2401, L=None, iters=200000, tol=1e-9, Kinf=1e-8, dt_fac=0.5, verbose=False, init=None):
     """Result 74: the spatial mixing layer (U1 = 1, U2 = r) in similarity form, eta = y/x, closed with
     nu_t = C sqrt(k) W and a transported k (eps = C_D k^1.5/W, diffusion nu_t/sk), W = half the layer's
     stress-weighted width, 0.5 int |tau| d eta / max |tau| (the analogue of the one-sided width of wakes and jets).
@@ -1353,6 +1416,13 @@ def mixing_layer_kl(kl, r=0.6, n=2401, L=None, iters=200000, tol=1e-9, Kinf=1e-8
     m = np.ones(n)
     i0 = n // 2
     hist = []
+    # R106 options (defaults unchanged): cap multiplier, loop record (S every iteration), warm start
+    # init = dict(eta, u, K, W) interpolated in eta
+    init = _num.take_init("sigma.mixing_layer_kl") if init is None else init
+    if init is not None:
+        u = _num.interp(eta, init["eta"], init["u"]); K = _num.interp(eta, init["eta"], init["K"]); Wd = float(init["W"])
+    iters = _num.cap("sigma.mixing_layer_kl", iters)
+    lr = _num.loop("sigma.mixing_layer_kl", iters, tol, n_y=n, y1=float(h), warm=init is not None)
     for it in range(iters):
         F = np.concatenate([[0.0], np.cumsum(0.5 * (u[1:] + u[:-1]) * h)])
         F -= F[i0]                                    # dividing streamline at eta = 0 (as mixing_layer_history)
@@ -1382,6 +1452,9 @@ def mixing_layer_kl(kl, r=0.6, n=2401, L=None, iters=200000, tol=1e-9, Kinf=1e-8
         Kn = np.maximum(tri(lo_, di, up_, rhs), Kinf)
         ch = max(float(np.max(np.abs(un - u))) / (1 - r), float(np.max(np.abs(Kn - K))) / float(Kn.max())) / dt
         u, K = un, Kn
+        if lr is not None:
+            g_ = (u - r) / (1 - r)
+            lr.value((0.5 * (1 + r) / (1 - r)) * float(np.interp(0.9, g_, eta) - np.interp(0.1, g_, eta)))
         if it % 10 == 0:
             g_ = (u - r) / (1 - r)
             hist.append((0.5 * (1 + r) / (1 - r)) * float(np.interp(0.9, g_, eta) - np.interp(0.1, g_, eta)))
@@ -1389,6 +1462,9 @@ def mixing_layer_kl(kl, r=0.6, n=2401, L=None, iters=200000, tol=1e-9, Kinf=1e-8
                 print(it, hist[-1], ch, Wd)
         if ch < tol:
             break
+    if lr is not None:
+        lr.end(it + 1, not bool(ch < tol)); lr.done()
+    _num.save("sigma.mixing_layer_kl", eta=eta, u=u, K=K, W=Wd)
     g_ = (u - r) / (1 - r)
     y01, y09 = float(np.interp(0.1, g_, eta)), float(np.interp(0.9, g_, eta))
     S = 0.5 * (1 + r) / (1 - r) * (y09 - y01)

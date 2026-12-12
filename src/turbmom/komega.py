@@ -13,6 +13,7 @@ from __future__ import annotations
 import numpy as np
 from scipy.linalg import solve_banded
 
+from . import numerics as _num
 from .data import bulk_velocity
 from .rans1d import grid
 
@@ -26,7 +27,8 @@ def _solve_tri(lo, di, up, rhs):
     return solve_banded((1, 1), ab, rhs)
 
 
-def solve(geometry, Re_tau, yp=None, model="1988", iters=40000, cfl=0.5, tol=1e-10, tau=None):
+def solve(geometry, Re_tau, yp=None, model="1988", iters=40000, cfl=0.5, tol=1e-10, tau=None, init=None):
+    """init (R106 warm start; None = the mixing-length start): dict(yp, k, w) interpolated onto this grid."""
     c = W88 if model == "1988" else W06
     yp = grid(Re_tau, n=400, yp_first=0.05) if yp is None else np.asarray(yp, float)
     n = len(yp); eta = yp / Re_tau
@@ -43,6 +45,13 @@ def solve(geometry, Re_tau, yp=None, model="1988", iters=40000, cfl=0.5, tol=1e-
     k = np.maximum(l**2 * S0**2 / np.sqrt(c["bs"]), 1e-8); k[0] = 0.0
     w = np.maximum(np.sqrt(k) / (c["bs"] ** 0.25 * np.maximum(l, 1e-3)), 1e-6)
     w[:2] = w_wall
+    init = _num.take_init("komega.solve") if init is None else init
+    if init is not None:
+        k = _num.interp(yp, init["yp"], init["k"]); w = _num.interp(yp, init["yp"], init["w"])
+        k[0] = 0.0; w[:2] = w_wall
+    iters = _num.cap("komega.solve", iters)
+    lr = _num.loop("komega.solve", iters, tol, n_y=len(yp), y1=float(yp[1] - yp[0]), warm=init is not None)
+    hit = True
     for it in range(iters):
         nut = k / w
         S = tau / (1 + nut)
@@ -70,8 +79,15 @@ def solve(geometry, Re_tau, yp=None, model="1988", iters=40000, cfl=0.5, tol=1e-
         lo[1] = 0.0
         w = np.maximum(_solve_tri(lo, di, up, rhs), 1e-10)
         ch = max(np.max(np.abs(k - kold) / (np.abs(k) + 1e-6)), np.max(np.abs(w - wold) / w))
+        if lr is not None:
+            Sq = tau / (1 + np.concatenate([[0.0], (k / w)[1:]]))
+            lr.value(np.sum(0.5 * (Sq[1:] + Sq[:-1]) * np.diff(yp)))
         if ch < tol:
+            hit = False
             break
+    if lr is not None:
+        lr.end(it + 1, hit); lr.done()
+    _num.save("komega.solve", yp=yp, k=k, w=w)
     nut = k / w; nut[0] = 0.0
     S = tau / (1 + nut)
     U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(yp))])
