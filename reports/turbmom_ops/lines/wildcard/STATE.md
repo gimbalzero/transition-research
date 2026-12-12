@@ -2934,3 +2934,59 @@ The stations are those of a24/a27 (RM94 case 2: its primary stations).
 
 **Script:** `sketches/a28_common_density.py`, committed before its single run, after the coordinator's
 acknowledgement.
+
+## Next foundation for `wildcard`: one page, paper only (coordinator request 18:46Z)
+
+**Which requirement kills each of the six variables tried for the excess on/off.** The lesson is that most should have
+been rejected on paper, before any data.
+
+| Variable | Requirement (requirements.md) | Data verdict |
+|---|---|---|
+| K_max = (ν/U_e²) dU_e/dx (a23) | **R1/R10**: needs an edge velocity U_e, which is undefined in enclosed and free flows; **R4**: "upstream of separation" is a flow label | dose-response refuted |
+| Age x_s/θ0 (a19) | **R4/R10**: needs a separation point and an upstream θ0, which are labels, undefined without separation | dead (H3) |
+| d_wall/δ_ω (H6, a24) | **R10**: ambiguous with two walls, and δ_ω needs a profile extremum pair; **L8**: no wall-distance form in the separated layer | dead as a single variable (curved step 1.50 against Coleman 0.68 at equal value) |
+| Reverse-flow fraction r_b and λ (a25) | **R1**: built from the velocity itself, not its differences, so frame-dependent | does not order |
+| Inherited fraction Q_in (d1) | **R4**: needs the separation station; non-local by label | does not order |
+| Acceleration history and crest geometry (H1, R1-rival; a20, a24) | **R4**: a geometry or history label | contradicted by the wall-free DNS |
+
+**What kind of object has not been tried.** Every candidate was a *scalar read off the mean profile or the geometry at
+a labelled station*. None was a *field* defined everywhere by an operator acting on turbulence quantities.
+Requirements R1, R2, R4, R10 and R11 together point to exactly that class:
+- an elliptic or integral field with wall boundary conditions;
+- whose length scale comes from the turbulence (for example L = k^{3/2}/ε), not from the mean profile.
+
+The prior candidates read the mean profile; this class does not. The obvious member is an elliptic blocking field:
+- **Equation:** L² ∇²φ − φ = −1 in the fluid, with φ = 0 at walls.
+- **Behaviour:** φ → 1 where the wall is many L away.
+- This is Durbin's elliptic relaxation, as a scalar.
+
+**Checked against requirements on paper:**
+- **R1, R2:** pass; a scalar Helmholtz problem.
+- **R3:** L comes from k and ε.
+- **R4:** no label; the only input is the wall boundary condition.
+- **R7:** φ ~ y/L near a wall, so it can deliver the y³ stress falloff with the right coupling.
+- **R10:** defined in enclosed flows, free flows, corners and reversed flow.
+- **R11:** one elliptic solve per iteration in 1-D and 2-D from the same operator.
+- **Avoids** the judged negatives "walls as the only limiter on a carried length" (Results 53, 54, 62): φ does not
+  limit a length, it gates the free-shear default.
+- **Risk, named:** if L is taken from a transported k-ε pair, carried fact 16 (transported time-scale history dead by
+  declared rule) presses on it. The proposal must say φ carries *geometry seen through the turbulence scale*, not
+  history.
+
+**Why it is not already dead.** H6 died because d_wall/δ_ω is the same for the curved step and Coleman C (0.64), yet
+they read 1.50 and 0.68. φ measures wall distance in units of the **turbulence** length L, not δ_ω.
+- In the Coleman bubble, the stress-carrying turbulence is the lifted, thick upstream boundary layer, with a large L.
+- In the curved-step layer, the new turbulence is thin, with a small L.
+- So d/L could differ between them by a large factor where d/δ_ω does not.
+
+**First decisive test (to be frozen, not run).** Compute d_wall/L, with L = k^{3/2}/ε at the stress peak, on the
+committed DNS that carry k and ε (or dissipation).
+- Xiao and Krank carry it. Whether Coleman and the curved step do must be checked from the READMEs first.
+- If d/L does **not** separate Coleman C from the curved step by at least 2x at matched d/δ_ω, φ is dead on paper's
+  first contact, as H6 was.
+
+**Recommendation for the series:** close the excess series as phenomenology. Keep the common-density-checked DNS/LES
+table as a standing consistency exam. Open this elliptic-field foundation only through the claim lane:
+1. a charter;
+2. the prior-art check (Durbin 1991, 1993; Manceau and Hanjalić's elliptic blending);
+3. the d/L test, frozen first.
