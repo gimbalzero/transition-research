@@ -142,3 +142,21 @@ FINDINGS (most serious first)
 NOT CHECKED: I ran no scripts, and did not check run times or the test suite.
 Files: /home/user/transition-research/reports/turbmom_results/R105.md, /home/user/transition-research/src/turbmom/scorecard.py, /home/user/transition-research/src/turbmom/walljet.py
 ```
+
+## Report 4 (2026-12-12, revision 4 at bb84cd0)
+
+```
+JUDGE REPORT  mode=GATE  item=R105  commit=bb84cd0
+VERDICT: FROZEN WITH LIMITS
+Both flag forks from report 3 are closed, and no choice is left after the fact.
+
+DIFF CHECK: git diff 20ed3aa bb84cd0 -- reports/turbmom_results/R105.md changes only the status line, the B1/B2 flag text (lines 83-85), the verdict 4 sentence (lines 104-105) and the new "Recorded limits" section (lines 116-122). Commit bb84cd0 also changes judge/R105_gate.md, which stores report 3. There is no change to code, scorer, defaults, bands or bar.
+
+FINDINGS
+1. Report-3 finding 1 is closed. R105.md:84-85 checks every post-restart record with none skipped. The stated inequality is the scorer's test (scorecard.py:437) without the [5:] offset.
+2. Report-3 finding 2 is closed. R105.md:104-105 always uses the baseline's raw-fit S. The raw fit is defined at R105.md:59-60.
+3. Cosmetic: R105.md:4 names only the [gate n] and [gate2 n] markers; [gate3 n] markers are now also used.
+
+RECORDED LIMITS: R105.md:116-122, as listed in report 3.
+NOT CHECKED: scripts, run times.
+```
