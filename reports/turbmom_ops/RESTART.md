@@ -613,3 +613,16 @@ fix) is still in progress; the wall-jet grid check and the Result 61 scorecard l
 settles them. Third strategy review: audit the numerics behind every scored row after R105. Second opinions wanted
 from Codex on D45, D46, D47.
 
+
+### Status note, 01:50 UTC 2026-12-12
+- R106 (numerics audit of every scored row except the wall jet) reserved, gated five times (NOT FROZEN ×4, then
+  FROZEN WITH LIMITS at c506348) and launched at c44ceff as session_017M8mhsXmb3aetsKwB8TXfB on branch
+  research/turbmom-r106-numerics-audit. Inventory behind it: `numerics_inventory.md`. Committed logs already show
+  Result 61's mixing layers move about 14% under n 2401, so the bar is expected to move once R105 and R106 are judged
+  and a separate rescoring change is made.
+- R105 stage 2 running (session_017M8mhsE6xPFiNcPc3NvStK).
+- Codex second opinions on D46 and D47 merged (both SOUND WITH LIMITS); fixes applied at 925c244. D45's is still owed.
+- New shared data: Stanley 2002 spatial plane-jet DNS, Er 2023 temporal plane-jet DNS.
+- Wildcard: audition 4 (round/plane class statement) being written as D48; prior art stored.
+- Stability: S5, S6 dead as declared; I10 prior art running. Nonlocal: S9 withdrawn, S12 failed as declared;
+  backlog I5 free-shear part covered.
