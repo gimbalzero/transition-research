@@ -1,0 +1,7 @@
+Stress and dissipation matches: moments at powers -2, 0 and 2 vanish exactly.
+Predicted normalized Fourier coefficient: 6020/8019.
+N=  8  direct 0.744196517  absolute error 6.521e-03
+N= 16  direct 0.749079428  absolute error 1.638e-03
+N= 32  direct 0.750307176  absolute error 4.099e-04
+N= 64  direct 0.750614550  absolute error 1.025e-04
+N=128  direct 0.750691421  absolute error 2.563e-05
