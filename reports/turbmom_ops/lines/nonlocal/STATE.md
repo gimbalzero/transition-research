@@ -412,3 +412,12 @@ S 0.110, k_peak/U_s² 0.243, a₁ 0.247. Wake/jet: S 1.03, k_peak 3.19, a₁ 0.8
 (S 0.65-0.71 on momentum-balance values; k 0.9-1.6 after S11), k-ω puts three times the spatial jet's intensity into
 its temporal jet and so spreads it as fast as the spatial jet. It passes the wake/jet row by over-energising the wake.
 The n = 2001 runs are pending.
+
+**S11 follow-up (reading, 2026-12-12).** Stanley, Sarkar & Mellado (2002, JFM 450, 377-407; open PDF from the
+authors' group site, read in the parts used: §3 and figs. 11-14, tables 1-3). Their spatial plane-jet DNS (Re_h 3000,
+Re_δU 4838 at x/h 12, near-self-similar at x/h 10.5-12) "compare[s] reasonably well" with GW76 and RC85 in u′², w′²
+and u′v′, with v′² about 20% higher (attributed to their inflow forcing). So within the spatial class a DNS agrees
+with the hot-wire and second experiment: the technique rival does not explain the spatial value (k_peak/U_c² about
+0.08, perhaps +5% from v′²). The unresolved disagreement is inside the temporal DNS class (vRH 0.129, Cimarelli 0.127
+against the dSP overlay 0.073). The dSP paper (Phys. Fluids 20, 055101, 2008; erratum 21, 019902, 2009) has no open
+copy found; it goes on the Wanted list. S9 stays withdrawn until that is resolved.
