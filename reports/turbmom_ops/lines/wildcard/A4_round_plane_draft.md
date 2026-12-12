@@ -91,7 +91,7 @@ Contradiction. Hence S_r > S_p. ∎
 Edge: the proof uses q ∈ [0, ½] only (f from 1 to ½, ξ from 0 to 1); the behaviour as f → 0 (q → 1) and beyond
 ξ = 1 does not enter.
 
-The infimum of S_r/S_p over C_f is 1, approached by top-hat-like members (D45 check part 4: 0.4989/0.4981 = 1.0016).
+The infimum of S_r/S_p over C_f is 1, approached by top-hat-like members (check script part 5: 1.0017 at the last step).
 
 **Corollary (rows).** Every member of C_f gives round/plane > 1, outside the row 0.82-1.0, for any constants. The
 two individual jet rows are not excluded (round 0.101 with plane 0.1005 lies inside both bands); the result is about
@@ -121,10 +121,14 @@ round/plane ≤ 1.
 
 ### 8. Unresolved
 
-- Explicit position dependence. The plane system's P′ then depends on X with no fixed sign and the comparison
-  fails. Numerically (screen-grade): minimisers over N(ξ) reach 1.0059-1.0166, over N(f) 1.0038-1.0053; a designed
-  member built on the system's negative feedback 1.0027; joint N(ξ, f) search: pending.
-- The margin is zero at the row's edge: the theorem excludes the ratio row but not the two jet rows.
+- **Explicit position dependence (full class C).** With N(ξ, f) the plane jet's R equation depends on X and the
+  scalar comparison is not available. Screen-grade evidence only, not part of the claim (wildcard sketches a4_*):
+  minimisers over N(ξ) reach 1.0059-1.0166, over N(f) 1.0028-1.0053, all on top-hat-like shapes; a member designed
+  to exploit the non-monotone feedback reaches 1.0027. Whether some N(ξ, f) gives ≤ 1 is open.
+- **Margin.** The bound is the row's upper edge (1.0); the theorem excludes the ratio row, not the two jet rows.
+- **Which way out.** A local rule passing the ratio row must leave C_f: explicit position dependence (open above),
+  a profile functional (Launder et al.'s y_G, Result 61's front: R61 reaches 0.81-0.82), a transported field
+  (k-ω 2006: 0.85), or a non-local operator.
 
 ### 9. Check script
 
@@ -133,6 +137,11 @@ round/plane ≤ 1.
 along q, and X_round(½) > 1; (4) S_round/S_plane > 1 for seeded random members of C_f at two tolerances; (5) the
 top-hat approach to 1. The full-class searches are screen-grade sketches (`reports/turbmom_ops/lines/wildcard/
 sketches/a4_*`), not part of the check.
+Results (log): uniform ν_t 3.107278 / 3.313708, ratio 1.06643 (= Pope's 3.314/3.107); E3 positive on four test
+profiles; at the plane jet's S, R_round < R_plane and X_round > X_plane along q for seven named members
+(uniform, ν_t ∝ f³, ∝ exp(8(f − 1)), constant mixing length, steps up and down at f = 0.8, gradient power 3),
+X_round(½) = 1.010-1.033; 60 random members 1.0117-1.1263, none ≤ 1, tolerance change ≤ 2.2·10⁻⁵; the top-hat
+family 1.0255, 1.0097, 1.0044, 1.0017.
 
 ### References
 

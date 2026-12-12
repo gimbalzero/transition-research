@@ -33,8 +33,8 @@ for k, p in {"gaussian": np.exp(-np.log(2) * x**2), "sech2": 1 / np.cosh(float(a
              "near top-hat": 1 - 0.5 * x**40, "linear": 1 - 0.5 * x}.items():
     Gp = np.concatenate([[0], np.cumsum(0.5 * (p[1:] * x[1:] + p[:-1] * x[:-1]) * np.diff(x))]) + 0.5 * x[0] ** 2
     d = 2 * Gp / x**2 - p
-    ok = (1 - p) > 1e-6        # where the profile has started to fall (theta_r - f is below round-off before that)
-    print(f"   {k:12s} min (theta_r - f)/(1 - f) where 1 - f > 1e-6: {np.min(d[ok] / (1 - p[ok])):.4f}; positive: {bool(np.min(d[ok]) > 0)}")
+    ok = (1 - p) > 1e-3        # where the profile has started to fall (quadrature error dominates closer to the axis)
+    print(f"   {k:12s} min (theta_r - f)/(1 - f) where 1 - f > 1e-3: {np.min(d[ok] / (1 - p[ok])):.4f}; positive: {bool(np.min(d[ok]) > 0)}")
 
 
 # ---------- solvers (as D45) ----------
