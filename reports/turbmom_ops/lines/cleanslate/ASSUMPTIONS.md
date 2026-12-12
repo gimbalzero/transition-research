@@ -625,3 +625,31 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
     - **Row A33.** For the mixing layer at r = 0.5-0.7, the stress profiles collapse in shape to S ≤ 0.07. Their peaks
       scatter by 4-17% between stations with no trend. Not graded beyond "inconclusive".
 
+17. 2026-12-12. **T9 frozen (A30: small-scale isotropy of the dissipation tensor).** Script
+    `sketches/t9_dissipation_isotropy.py`.
+    - *Blindness:* blind to values. Only file structure was looked at (headers, column names, READMEs; loader shapes
+      checked).
+    - *Statement in testable form:* local isotropy needs the dissipation anisotropy to be small compared with the
+      stress anisotropy.
+      - d_ij = ε_ij/(2ε) − δ_ij/3 and b_ij = ⟨u_i u_j⟩/(2k) − δ_ij/3, with ε = ε_kk/2.
+      - The statistic is ρ = \|d_ij\|/\|b_ij\|, which is sign-free.
+    - *Data:*
+      - Channel at Re_τ 550, 950 and 2000 (Hoyas & Jiménez). Component 12: ε from the k budget, ε₁₂ from the u'v'
+        budget, b₁₂ from uv'⁺ and the rms values.
+      - ZPG boundary layer at Re_θ 4000 and 6500 (Sillero et al.). Components 11, 22 and 33: ε_αα is −column 7
+        ("Dissip") of each diagonal budget, and ε is half their sum. b_αα comes from the rms columns of the 28-column
+        profile file. Each quantity is used on its own grid.
+    - *Graded points:* y/δ ∈ {0.1, 0.2, 0.3, 0.5}, kept where y⁺ ≥ 30. *Ungraded:* y⁺ = 5 and 15.
+    - **Pass:** every ρ ≤ 0.20. **Fail:** any ρ ≥ 0.60.
+    - *Resolution:* every other source point; a change of more than 0.02 absolute makes it inconclusive.
+    - *Structure check printed first:* each dissipation column must be one-signed over the graded range.
+    - *Meaning:*
+      - Pass: an isotropic dissipation tensor is consistent with these wall flows away from the wall. A rule may then
+        close ε_ij by ε alone there.
+      - Fail: the small scales carry anisotropy comparable to the large ones, so ε_ij needs its own anisotropy
+        closure, and A27 (scale separation) is also strained at these Reynolds numbers.
+    - *Conventions assumed:* the budget dissipation terms are ε_ij = 2ν⟨∂_k u_i ∂_k u_j⟩ with the same factor in the
+      k budget (Hoyas & Jiménez and Sillero conventions), and ρ is sign-free. A factor-2 error in ε₁₂ would show up
+      as a uniform factor in the channel ρ.
+    - *No synthetic check:* T9 takes no derivatives.
+
