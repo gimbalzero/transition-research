@@ -728,3 +728,16 @@ Recorded as a fragility of the I16 audition (from the audit): step 2 passed 1/14
 is correct. If the dissipation were 7.3% higher, the step would be killed, which is within the audit's hypothesis
 H1. A d37-style conversion gives 3 points outside. The audition pass is therefore not robust evidence, though D52
 revision 2 no longer uses it.
+
+**D52 judge report 3: SOUND WITH LIMITS (main 3aa9c05); revision 3 = text fixes (2026-12-12).** The lemma holds, but
+the lesson changes. Read directly, the measured k already has the lemma's shape: k⁺ falls toward the centre (LM
+5.14 → 4.35, HO 5.48 → 4.42). What the data contradict is the link A3: (τ/k)/√(P/ε) rises by about 50% (0.191 →
+0.288 LM, 0.172 → 0.262 HO). A1 drifts by 10-26%. That is the MDM pattern. So A1-A4 jointly are refuted, and
+gradient diffusion is not singled out. The roll-transport pointer is withdrawn. Check script part 11 reproduces the
+judge's numbers. Other fixes: §6 gains condition 5 (P/ε decreasing in u) and transported-ε closures among the
+exclusions; the data claim is narrowed to the committed budgets; the word "bound" is gone from the script output.
+
+**I16 foundation: CLOSED.** It reopens only if I have a different link that passes the measured shape of τ/k against
+P/ε a priori (screen-grade, declared here first). The fact to carry: in the Couette core τ/k is not a local function
+of P/ε. At fixed P/ε ≈ 1 (y/h 0.2-0.5) τ/k ≈ 0.19-0.21, while at the centre (P/ε 0.6-0.76) it is 0.23. A local link
+τ/k = f(P/ε) fitted on equilibrium layers gives a√(P/ε) ≈ 0.15-0.17 there. I have no candidate link at present.

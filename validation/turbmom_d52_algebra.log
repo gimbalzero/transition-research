@@ -20,7 +20,7 @@
    y/h 0.95: LM 100PI 0.638; LM 020PI 0.607; HO budget P 0.471; HO mean-file P 0.759
    y/h 1.0: LM 100PI 0.631; LM 020PI 0.600; HO budget P 0.456; HO mean-file P 0.757
    two-wall quadrature check: shooting from the centre with mu 1.3202 over ln(500/40) gives delta_w = 1.0000 (target 1)
-   sigma_k needed = mu kappa^2/a (kappa 0.41; the bound is on a sigma_k = mu kappa^2; a 0.25 shown, a 0.298 scales by 0.84):
+   sigma_k needed = mu kappa^2/a (kappa 0.41; what is fixed is a sigma_k = mu kappa^2; a 0.25 shown, a 0.298 scales by 0.84):
    Re_tau 500, LM 100pi: centre P/eps 0.631, delta_c 0.259, delta_w 0.5, y_w+ 30-50: linear 0.018-0.028; one wall 0.057-0.086; two walls 0.192-0.287
    Re_tau 500, LM 100pi: centre P/eps 0.631, delta_c 0.259, delta_w 1.0, y_w+ 30-50: linear 0.078-0.116; one wall 0.386-0.577; two walls 0.716-1.069
    Re_tau 500, LM 100pi: centre P/eps 0.631, delta_c 0.259, delta_w 2.0, y_w+ 30-50: linear 0.178-0.265; one wall 1.762-2.630; two walls 2.437-3.638
@@ -40,3 +40,10 @@
     LM 20pi, Re_tau 500: y+ 30: -0.044; y+ 50: +0.047; y+ 100: +0.002; y/h 0.2: +0.002; y/h 0.3: -0.042; y/h 0.5: -0.028; y/h 0.8: +0.186; y/h 1.0: +0.290
     HO mean-file P, Re_tau 1975: y+ 30: -0.052; y+ 50: +0.045; y+ 100: +0.022; y/h 0.2: -0.055; y/h 0.3: -0.055; y/h 0.5: -0.015; y/h 0.8: +0.103; y/h 1.0: +0.150
     HO budget P, Re_tau 1975: y+ 30: -0.039; y+ 50: +0.056; y+ 100: +0.027; y/h 0.2: -0.057; y/h 0.3: -0.038; y/h 0.5: +0.088; y/h 0.8: +0.392; y/h 1.0: +0.480
+11. assumptions one at a time on the DNS (k+ measured; link A3: (tau/k)/sqrt(P/eps), constant = a if A3 holds; A1 with L_a = kappa y, tau = tau_w: eps kappa y+, = 1 if A1 holds):
+    y/h 0.2: LM 100pi k+ 5.14, tau/k 0.190, A3 0.191, A1 0.97 | HO mean-file k+ 5.48, tau/k 0.182, A3 0.172, A1 0.94
+    y/h 0.3: LM 100pi k+ 5.04, tau/k 0.195, A3 0.188, A1 0.93 | HO mean-file k+ 5.32, tau/k 0.188, A3 0.177, A1 0.93
+    y/h 0.5: LM 100pi k+ 4.81, tau/k 0.206, A3 0.200, A1 0.88 | HO mean-file k+ 4.96, tau/k 0.202, A3 0.199, A1 0.94
+    y/h 0.8: LM 100pi k+ 4.44, tau/k 0.224, A3 0.262, A1 0.95 | HO mean-file k+ 4.52, tau/k 0.222, A3 0.245, A1 1.07
+    y/h 0.9: LM 100pi k+ 4.37, tau/k 0.228, A3 0.281, A1 1.01 | HO mean-file k+ 4.45, tau/k 0.226, A3 0.257, A1 1.15
+    y/h 1.0: LM 100pi k+ 4.35, tau/k 0.229, A3 0.288, A1 1.10 | HO mean-file k+ 4.42, tau/k 0.228, A3 0.262, A1 1.26

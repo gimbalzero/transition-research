@@ -14,7 +14,9 @@
   8. E5 corrected: nu_t = tau/S diverges like (1 - eta)^(-1/2) at the channel centre (sympy);
   9. the committed Couette budgets: P/eps in the core at Re_tau 500 (Lee & Moser 2018) and 1975 (Hoyas & Oberlack 2024),
      and the sigma_k needed for a wall-layer departure delta_w (linear, one-wall and two-wall nonlinear; not bounds);
-  10. monotonicity: in a symmetric core the departure never grows toward the centre (exact); measured delta(y) profiles.""" 
+  10. monotonicity: in a symmetric core the departure never grows toward the centre (exact); P/eps-implied delta(y) profiles;
+  11. the assumptions read one at a time on the DNS: measured k+ and u = a k/tau_w (lemma shape), the link A3 as
+      (tau/k)/sqrt(P/eps), and A1 as eps kappa y+ (both constant if the assumption holds).""" 
 import sympy as sp
 
 tau, S, La, k, a, C1, C2, vvk, eta, h, kap, y, tw, sig = sp.symbols("tau S L_a k a C1 C2 vvk eta h kappa_a y tau_w sigma_k", positive=True)
@@ -119,14 +121,14 @@ def shoot(mu_, dc, L):
     return solve_ivp(f, [0, L], [1 + dc, 0.0], rtol=1e-10, atol=1e-12).y[0, -1] - 1
 mu_t = mu_two_wall(0.259, 1.0, math.log(500 / 40))
 print(f"   two-wall quadrature check: shooting from the centre with mu {mu_t:.4f} over ln(500/40) gives delta_w = {shoot(mu_t, 0.259, math.log(500 / 40)):.4f} (target 1)")
-print("   sigma_k needed = mu kappa^2/a (kappa 0.41; the bound is on a sigma_k = mu kappa^2; a 0.25 shown, a 0.298 scales by 0.84):")
+print("   sigma_k needed = mu kappa^2/a (kappa 0.41; what is fixed is a sigma_k = mu kappa^2; a 0.25 shown, a 0.298 scales by 0.84):")
 cases = (("Re_tau 500, LM 100pi", 500.0, np.interp(1.0, *pe["LM 100PI"])), ("Re_tau 500, LM 20pi", 500.0, np.interp(1.0, *pe["LM 020PI"])),
          ("Re_tau 1975, HO budget P", 1975.0, np.interp(1.0, *pe["HO budget P"])), ("Re_tau 1975, HO mean-file P", 1975.0, np.interp(1.0, *pe["HO mean-file P"])))
 for lab, ret, pe_c in cases:
     dc = pe_c ** -0.5 - 1
     for dw in (0.5, 1.0, 2.0):
         if dw <= dc:
-            print(f"   {lab}: centre P/eps {pe_c:.3f}, delta_c {dc:.3f}, delta_w {dw}: delta_w <= delta_c, no bound"); continue
+            print(f"   {lab}: centre P/eps {pe_c:.3f}, delta_c {dc:.3f}, delta_w {dw}: delta_w <= delta_c, no solution"); continue
         out = []
         for name, fn in (("linear", mu_linear), ("one wall", mu_one_wall), ("two walls", mu_two_wall)):
             v = [fn(dc, dw, math.log(ret / yw)) * 0.41**2 / 0.25 for yw in (30, 50)]
@@ -150,3 +152,16 @@ for lab, key, ret in (("LM 100pi, Re_tau 500", "LM 100PI", 500.0), ("LM 20pi, Re
     d = lambda q: np.interp(q, yh, r) ** -0.5 - 1
     print(f"    {lab}: " + "; ".join(f"y+ {p_}: {d(p_ / ret):+.3f}" for p_ in yp_list) + "; "
           + "; ".join(f"y/h {q}: {d(q):+.3f}" for q in yh_list))
+
+# ---------- 11 ----------
+print("11. assumptions one at a time on the DNS (k+ measured; link A3: (tau/k)/sqrt(P/eps), constant = a if A3 holds;"
+      " A1 with L_a = kappa y, tau = tau_w: eps kappa y+, = 1 if A1 holds):")
+V_ = rows(ROOT / "couette_dns_lee_moser2018" / "LM_Couette_R0500_100PI_vel_fluc_prof.txt")   # y/delta, y+, uu, vv, ww, uv, uw, vw, k
+A_ = rows(ROOT / "couette_dns_lee_moser2018" / "LM_Couette_R0500_100PI_RSTE_k_prof.txt")
+for q in (0.2, 0.3, 0.5, 0.8, 0.9, 1.0):
+    kq, tq = np.interp(q, V_[:, 0], V_[:, 8]), -np.interp(q, V_[:, 0], V_[:, 5])
+    peq = np.interp(q, A_[:, 0], A_[:, 2] / np.abs(A_[:, 7])); eq = np.interp(q, A_[:, 0], np.abs(A_[:, 7])); ypq = np.interp(q, A_[:, 0], A_[:, 1])
+    kh = np.interp(q, M_[:, 0], 0.5 * (M_[:, 3] ** 2 + M_[:, 4] ** 2 + M_[:, 5] ** 2)); th = -np.interp(q, M_[:, 0], M_[:, 6])
+    pe_h = np.interp(q, *pe["HO mean-file P"]); eh = np.interp(q, yb, E2); yph = q * np.interp(q, M_[:, 0], M_[:, 1]) / q
+    print(f"    y/h {q}: LM 100pi k+ {kq:.2f}, tau/k {tq / kq:.3f}, A3 {tq / kq / np.sqrt(peq):.3f}, A1 {eq * 0.41 * ypq:.2f} | "
+          f"HO mean-file k+ {kh:.2f}, tau/k {th / kh:.3f}, A3 {th / kh / np.sqrt(pe_h):.3f}, A1 {eh * 0.41 * yph:.2f}")
