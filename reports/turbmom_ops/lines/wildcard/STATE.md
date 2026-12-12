@@ -1381,3 +1381,52 @@ Caveats:
 - The x/H 1 point misses by 1.6x, inside the error but not small.
 - The scatter of the prediction is within F's own leave-one-out error.
 - The R11 caveat stands: b_uv has no field definition.
+
+### 2026-12-12, paper step: field-defined lengths that reduce to b_uv (coordinator's step 1)
+
+Here τ_s = −a_ij S_ij/|S| is the stress projected on the strain, a frame-invariant scalar that equals −uv in a thin
+shear layer, and ' is the derivative normal to the layer (in 2-D, ∇ or ∇²).
+
+| Candidate | In a Gaussian-like shear layer | Log layer | Channel centre | Plane/round jet axis | Paper verdict |
+|---|---|---|---|---|---|
+| (A) stress-gradient length \|τ_s\|/\|∇τ_s\| | → ∞ at the stress peak (τ′ = 0) | ∞ (τ const) | 0 ← (1−η)h | 0 (τ = 0) | **drop**: singular exactly at the peak, where it is needed |
+| (A′) stress-curvature length √(\|τ_s\|/\|∇²τ_s\|) | = σ ∝ b_uv at the peak, but ∞ on the two inflection lines of τ inside every layer | ∞ | ∞ (τ″ = 0) | ∞/0 | **drop**: R10. It is singular on curves inside every layer, so it is not defined pointwise |
+| (B) log-curvature length L_lc = (−∇² ln\|τ_s\|)^(−1/2) | = σ = b_uv/2.355 **everywhere in the layer** for a Gaussian τ (−(ln τ)″ = 1/σ²) | ∞ (τ const) | h(1−η) → 0 at the centre | → distance to the axis (τ ∝ r near the axis) | **survives as a component only** (below) |
+| (C) shear-rate curvature length √(S/\|∇²S\|) or (−∇² ln S)^(−1/2) | ∝ δ_ω (the S width) | ∞ | S → 0 | 0 | **drop**: it reduces to δ_ω, which D53 excludes |
+| (D) energy log-curvature (−∇² ln k)^(−1/2) | ∝ the k width, which is wider than b_uv and not shown proportional to it | ∞ | undefined (k has a minimum, so (ln k)″ > 0) | finite (k > 0) | **drop** for now: undefined at the channel centre, and not b_uv |
+| (E) von Kármán length κ\|S\|/\|∇S\| (SAS/I7) | ∞ at the inflection (S′ = 0), which is the stress peak | κy | ∞ | ∞ | **drop**: singular at the peak. It is also another line's ground (I7) |
+
+**(B) against the requirements.**
+- R1 and R3: met.
+- R2: met with τ_s (invariant); not met with −uv.
+- R5 and R8: met.
+- R6: L ≥ 0, met where defined.
+- R7: τ ~ y³ gives −(ln τ)″ = 3/y², so L = y/√3 near a wall. That is finite and proportional to wall distance with no
+  d in the rule.
+- **R4 and R10 fail on their own:**
+  - L_lc is undefined where ln|τ_s| is convex: exponential or algebraic tails, and the log layer, where it is ∞.
+  - It vanishes at the channel centre and on the jet axis.
+  - So (B) must be combined with a second length, either min(L_lc, ·) or a harmonic sum. With κd that is the
+    incumbent's ground (ruled out as a foundation). With a transported k^{3/2}/ε, it becomes a transported model
+    with a shape cap.
+- R11: a pointwise field quantity, computable in `rans2d` from second derivatives of a field. It is noisy but
+  defined.
+- **Conclusion:** (B) is the only candidate that reproduces b_uv inside the layer with no layer search. It is not a
+  complete rule. It is a separated-layer and free-shear component that needs a companion length.
+
+**Round/plane (D45/D48/D51).** These classes are stress closures T(ξ, f, −f′) that are local in the similarity
+variable: the defect and its gradient. A length from −∇² ln|τ_s| depends on the solution's own stress curvature,
+which turns the similarity problem into a higher-order ODE for τ. So it is **outside** classes C, C_f and C_mono,
+and the round-faster-than-plane theorems do not apply to it. Near the axis L_lc ≈ r: in the round jet, ln τ ~ ln r
+with ∇² of the axisymmetric form, which differs from the plane case's ln y. So the ordering could differ, but it is
+not predicted on paper. Only a solve would tell, and none is run here.
+
+**Declared test (coordinator's step 2), before running.** Script `sketches/a13_Llc.py`, committed before its run.
+- **L_lc at the stress peak** of every column (step α 0 and 6, x/H 1-6; hump PIV; hump WRLES; hill Re_H 10595,
+  stations 2-6) is computed as follows: fit ln(−uv) by least squares with a quadratic in y over the contiguous
+  points where −uv > ½ peak, and set L_lc = (−2c₂)^(−1/2). This equals −(ln τ)″ smoothed over the core. Columns
+  with fewer than 4 points in the core, or with c₂ ≥ 0, are reported and skipped.
+- **The measure** is m_L = l_m/L_lc, with l_m as in a12. Groups: d_pk/L_lc and λ.
+- **Rule** (as in a12): pairwise Delaunay matching. The rule dies if any scored pair's median lies outside
+  [0.60, 1.66]. It survives if every scored pair is inside and a hill pair is scored.
+- **Reported:** L_lc/b_uv per flow (median and range), and the leave-one-out error of the step+hump-PIV surface.
