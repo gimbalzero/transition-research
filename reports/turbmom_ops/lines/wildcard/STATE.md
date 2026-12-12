@@ -920,3 +920,32 @@ part is a1(Sl/√k); the non-local part is a Helmholtz kernel (`nonlocal`)", i.e
 line's object, a kernel on the strain that gives the transport coefficient. I17's kernel gives the pressure
 redistribution f_ij inside a transported stress equation; τ is not a kernel average of anything. That is the
 distinction to put to the gate. Whether it differs enough is the coordinator's and the judge's call.
+
+**I17 step 0 result (prior-art agent, 2026-12-12; its report is summarised here, with sources).** The coordinator
+can store it verbatim. Sources and what was read:
+- **Hump.** Thiele & Jakirlić (2007), ERCOFTAC Bulletin 75 (12th SIG15 workshop), pp. 1-5 read. Manceau's
+  elliptic-blending second-moment closure (EB-SMC, Manceau 2005, presumably standard constants) puts the baseline
+  hump at separation x/c ≈ 0.67 and reattachment ≈ 1.30. The experiment gives 0.67 and 1.11.
+  - The predicted bubble is ≈ 0.63c against 0.44c measured, i.e. above the charter's 0.55c threshold.
+  - The suction case also reattaches too late (≈ 1.13 against 0.94).
+  - All values were read from a low-resolution figure, ±0.02 at best.
+  - The report attributes the long bubble to low shear stress in the separated shear layer, "almost independent of
+    the modelling level adopted".
+- **Hill.** No published EB-RSM or Durbin-RSM reattachment value was found. The 10th workshop report on HAL was
+  blocked to the agent.
+- **Manceau, Wang & Laurence 2001.** Abstract only: the assumptions are broadly consistent; the correlation is
+  anisotropic, against the model's isotropic kernel.
+- **Parneix, Laurence & Durbin 1996 (CTR).** Abstract only: the elliptic-relaxation SMC under-predicts the step
+  backflow.
+- **Couette.** No published plane-Couette result was found for an elliptic-relaxation RSM or for v2f, at moderate
+  confidence.
+
+**Consequence, per the coordinator's order: the separated-family half of I17's claim is CLOSED.** A published
+EB-RSM, with presumably standard constants, gives a hump bubble above 0.55c. The figure reading should be checked
+against the workshop cross-plots before this enters the ledger. The audition goes on for the wall family (Couette)
+only.
+
+Papers to register (for the coordinator): Thiele & Jakirlić 2007; Johansson & Davidson 2006 (ERCOFTAC Bull. 69);
+Manceau, Wang & Laurence 2001 (JFM 438, 307); Parneix, Laurence & Durbin 1996 (CTR, NTRS 19970014655); Wegt, Maduta
+& Jakirlić 2022 (ECCOMAS abstract); Woodruff (NTRS 20140003898); Stoellinger, Heinz & Saha 2015 (NNFM 130);
+Borello & Orlandi 2011 (FTC). The full register lines are in my report to the coordinator.
