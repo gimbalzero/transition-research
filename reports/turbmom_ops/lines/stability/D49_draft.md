@@ -46,12 +46,12 @@ Nothing is calibrated in the statements below.
 - R1 (the log scale is supplied). On the measured channel mean, with molecular viscosity only and no wall distance,
   the optimal streak's height y_c advances with the horizon T, and its size grows with it. On the advancing branch
   in the log window (y+ ≥ 60, y/h ≤ 0.15): w/y_c averages 1.44 (Re_τ 550) and 1.31 (2000), and λ_z/y_c lies in
-  {LZ_RANGE} over y+ ≥ 60, y/h ≤ 0.5. So the operator supplies a length ∝ y with no wall distance (D47 source 4 exists).
+  4.2-5.8 (both Re_τ, both resolutions) over y+ ≥ 60, y/h ≤ 0.5. So the operator supplies a length ∝ y with no wall distance (D47 source 4 exists).
   E1 explains the size ratio only in part: the horizon at which the optimum reaches y_c is not self-similar on data
   (T/t_s, t_s = 1/U′(y_c), rises from 22 to 102 across the Re_τ 2000 log window), so molecular viscosity, not the
   inviscid scaling alone, selects which optimum lives at which height.
 - R2 (the outer cap is not supplied). Toward the centre the optimum keeps growing in proportion to its height (λ_z/y_c
-  stays in {LZ_RANGE} up to y/h 0.5), or nearly so (w/y_c 1.31-1.44 in the log window, 1.06-1.07 in the core), while the
+  stays in 4.2-5.8 (both Re_τ, both resolutions) up to y/h 0.5), or nearly so (w/y_c 1.31-1.44 in the log window, 1.06-1.07 in the core), while the
   measured mixing length saturates: l_m/w is 0.296-0.310 in the log window at Re_τ 2000 (0.26-0.27 at 550, whose log window is short) and
   0.226-0.234 in the core (y/h 0.35-0.55) at both Re_τ. Ratio log/core 1.31-1.36 at Re_τ 2000, 1.11-1.17 at 550 (two
   resolutions each). So no single constant turns either size
