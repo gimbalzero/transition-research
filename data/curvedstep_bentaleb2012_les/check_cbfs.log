@@ -1,0 +1,7 @@
+1. max |k - (uu+vv+ww)/2| over columns: 5.0e-10
+2. int U dy over 111 columns x/H -3..8: min 8.2620 max 8.2647 (spread 0.03%; cell-centre columns miss the half cells at the walls)
+3. tau_w sign changes at x/H: [0.812, 4.348]
+4. K over x/H -4.19..0.81 (last 5 H before separation): max 6.91e-06 at x/H 0.01, min -5.29e-06; over x/H -5..-1 (upstream flat plate): max 1.34e-06
+5. x/H 1.0: peak -uv 0.0065 at d 0.054, delta_omega 0.080, points within +-delta_omega 29
+5. x/H 2.0: peak -uv 0.0159 at d 0.297, delta_omega 0.404, points within +-delta_omega 69
+5. x/H 3.0: peak -uv 0.0135 at d 0.631, delta_omega 0.832, points within +-delta_omega 89
