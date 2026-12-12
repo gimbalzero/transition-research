@@ -9,9 +9,10 @@ def path(kind, S, N, m, qg):
         fv, I = y
         w = 0.5 * I * fv if kind == "jet" else ((I * fv / t) if t > 0 else 0.0)
         return [-(S * max(w, 0.0) / N(t, fv)) ** (1.0 / m), fv * (t if kind == "round" else 1.0)]
-    t = np.linspace(0, 1.6, 40001)
-    s = solve_ivp(rhs, (0, 1.6), [1, 0], rtol=1e-11, atol=1e-14, t_eval=t, method="LSODA")
-    f, I = s.y
+    stop = lambda t, y: y[0] - 0.45        # the proof needs q <= 1/2 only; stop before the singular tail
+    stop.terminal = True
+    s = solve_ivp(rhs, (0, 1.6), [1, 0], rtol=1e-11, atol=1e-14, method="LSODA", events=stop, dense_output=True)
+    t = np.linspace(0, s.t[-1], 20001); f, I = s.sol(t)
     R = np.where(t > 0, S * (0.5 * I if kind == "jet" else I / np.maximum(t, 1e-300)), 0.0)
     return np.interp(qg, 1 - f, t), np.interp(qg, 1 - f, R)
 
