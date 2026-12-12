@@ -31,3 +31,15 @@ The corresponding coefficient of the mean velocity difference is
 For ε min(t,1) ≤ 10⁻⁶ the remainder in the force should be bounded in
 magnitude by 0.007 min(t,1). Check at t = 1/4, ε = 3·10⁻⁶ on two Fourier
 grids. Also probe ε = 0.02 outside that bound as a diagnostic. No fitting.
+
+## Additional prediction fixed after the first check
+
+The first check used mean coefficient ε. It revealed that the leading
+late-time difference in normalized force tends to −2. To resolve the sign
+of each force separately, use mean coefficient με with μ = 1/2, keeping
+all disturbance modes unchanged. The choice avoids a leading cancellation
+for the minus run at μ = 1. This is an analytic follow-up on the same
+example. The normalized individual force at late time should tend to
+−μ−s up to higher orders in ε. At t = 8 and ε = 10⁻⁶, predict −1.5 and
++0.5 within 0.01 when normalized by exp(4t)/ε³. Use both grids and read
+the slowly decaying Fourier modes separately.
