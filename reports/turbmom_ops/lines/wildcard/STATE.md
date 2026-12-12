@@ -2213,7 +2213,7 @@ separation must be ≤ 1e-6. If it is not, that case is non-discriminating for t
 
 **Stop conditions:** no uv, fewer than 20 points across ±δ_ω, or no lawful access.
 
-**Sixth case, step 2 done** (data at 5d7a1a5, fetched after the coordinator's go). Recorded **before** the run:
+**Sixth case, step 2 done** (data at 3240041 [corrected from a mistyped SHA], fetched after the coordinator's go). Recorded **before** the run:
 - **Precondition: PASSES for both cases.** Max K upstream of separation is 6.9e-8 (A) and 4.6e-8 (B), and K is
   negative over the last 5 δ₉₉.₅.
 - **Stations:** x = x_sep + k·L/20 for k = 1…19, mapped to the nearest committed column (0.05 Y grid).
@@ -2222,3 +2222,25 @@ separation must be ≤ 1e-6. If it is not, that case is non-discriminating for t
 - ν = 1/40000. Separated-layer resolution: 147-171 points across ±δ_ω.
 - Script: `sketches/a22_coleman_AB_frozen.py`, the a20 code path with only the case, the stations and ν changed.
   Committed before its single run.
+
+**Audition 22 (sixth case, Coleman A and B, frozen at 58e295b), one run.** The script is
+`sketches/a22_coleman_AB_frozen.py` (committed at c456b88 before the run) with its `.log`.
+- **A:** statistic **0.75** (F, window 0.1, n 4740). Forks 0.77 and 0.72; (P) 0.82, 0.82 and 0.86. Upstream and
+  downstream halves 0.73 and 0.75.
+- **B:** statistic **0.70** (n 6005). Forks 0.70 and 0.68; (P) 0.66, 0.64 and 0.73.
+
+**By the frozen rule:**
+- **K-hyp ("the excess needs strong upstream acceleration") survives:** both cases are ≤ 1.3, and neither is
+  ≥ 1.5.
+- **Offset ("ZPG-fed bubbles sit below the attached surface") survives:** both are < 0.9.
+- **Reported only:** neither falls below Case C's 0.68 (A 0.75, B 0.70 at half C's Re), so **the low-Re reading of
+  the offset gains no weight.** Three ZPG-fed bubbles at two Re and two pressure-gradient strengths all sit at
+  0.68-0.75.
+
+**Carried (screen-grade):**
+- Separated layers fed by a ZPG or decelerating inflow carry 0.68-0.75 of the attached-surface length (three
+  Coleman cases) or about 1.1 (the sharp-edge step DNS).
+- Separated layers after strong convex acceleration carry 1.44-1.70 (hump, curved step, hill).
+- The ordering variable consistent with all eight cases is upstream acceleration history.
+- **Untested:** a sharp edge after strong acceleration (the positive side of K) and convex curvature without
+  acceleration (the curvature confound).
