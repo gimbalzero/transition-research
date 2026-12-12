@@ -32,7 +32,7 @@ Held-out checks outside the bar: square duct, annulus, supersonic channel and pi
 
 | Class | Why it matters for "one rule" | Status |
 |---|---|---|
-| Streamline curvature and system rotation (curved channel, rotating channel, swirl) | the classic failure of eddy-viscosity rules; changes the stress without changing the strain | not started |
+| Streamline curvature and system rotation (curved channel, rotating channel, swirl) | the classic failure of eddy-viscosity rules; changes the stress without changing the strain | **no bar row, but data and solver paths exist** (corrected 2026-12-12 after the scout report): `data/curved_channel_dns`, `data/rotating_channel_dns`, `data/rotating_pipe_dns`, `src/turbmom/rotcurv.py`, `validation/turbmom_curved_channel*.py`, `turbmom_rotating_channel.py`, `turbmom_rotating_pipe.py`, `turbmom_curvature_law.py`, `turbmom_convex_curvature.py`. A candidate held-out class; adding rows is a benchmark change and needs a judged decision |
 | Wall roughness | changes the wall boundary condition of every wall flow | not started |
 | Compressibility beyond the two supersonic held-out checks; shock interaction | aerospace relevance | hyptran (paused) is about transition, not momentum transport |
 | Heat and scalar transport, buoyancy, stratification | the same eddies carry heat; a momentum rule that fails here is not a rule about eddies | not started |
