@@ -5,9 +5,11 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- **Foundation closing** (coordinator, 2026-12-12, option 1): after D51 is judged and merged, this foundation closes
-  with the output below. The slot rotates to a new foundation chosen by the scout. The lead stays available for
-  D51's judge fixes.
+- **New foundation for the slot (coordinator, 2026-12-12): backlog I13**, the energy-limited parcel excursion length
+  (Bougeault & Lacarrère 1989; Rodier et al. 2017; charter `reports/turbmom_ops/ideas/scout_2026-12-12.md` §A).
+  Audition 1 of the new foundation declared below. **Not started:** waiting for the prior-art report, which may
+  change the kill test.
+- Previous foundation (class statements): closing with D45, D48, D51 (D51 merge pending); close-out below.
 
 ## Close-out (2026-12-12)
 
@@ -475,3 +477,31 @@ and nu_t,inf 1e-3..1e2 nu); its r = 0 value is free-stream sensitive.
    similarity closure (D45, D48, D51). The remaining candidates are initial-condition content (coherent structures;
    R55: plane-wake S 0.060-0.105 at the same mean profile) and the spatial/temporal distinction, which other lines
    hold (sheartime I11; nonlocal D46/D50).
+
+### 2026-12-12, new foundation I13, audition 1 (declared before running; waits for the prior-art report)
+
+**Rule (sketch form).** At a point, along the wall-normal line through fluid only (1-D rows) or the measured profile
+line (step), let l₊ and l₋ be the distances in the two directions at which the total variation of U,
+∫|dU/dy′| dy′, first reaches c√k(y). A wall ends the line (U = 0 there; if the variation to the wall is below
+c√k, l = distance to the wall on that side); in the channel and Couette the line continues through the centre into
+the other half. L_nu = ν_t/√k = C l. Two combination rules, **both declared as separate variants**: (G) geometric
+mean l = √(l₊ l₋); (M) minimum l = min(l₊, l₋) (BL89's original). k = ½(u′² + v′² + w′²); for the step, w′² is not
+measured and is set to (u′² + v′²)/2, so k = ¾(u′² + v′²).
+
+**Step 1 (decisive), a priori on committed DNS, no solver.** Data: channel Hoyas & Jiménez Re_τ 2000
+(`data/channel_dns/hoyas_jimenez_Re2000.prof`), pipe Re_τ 2000 (`data/pipe_dns/Pipe_profiles_Retau2000.dat`), Couette
+Re_τ about 2000 (`data/couette_dns/Cou2000.16pi.avg.txt`). Measured L_nu = (−uv/(dU/dy))/√k. For each variant, fit
+(c, C) by least squares in log L_nu on the channel, y/h 0.1-0.6. With no refit, compute max |L_pred/L_data − 1| over
+(i) channel y/h 0.6-0.9, (ii) pipe y/R 0.1-0.9 (from the wall), (iii) Couette core y/h 0.3-0.7.
+**KILL** if, for both variants, any of (i)-(ii) exceeds 10% or (iii) exceeds 15%.
+
+**Step 2 (decisive), D&S step** (`data/backstep_driver1985_profiles/profiles_alpha0.csv`), with the step-1 (c, C)
+of each surviving variant. Model mixing length l_m = √(ν_t/|∂U/∂y|) = √(C √k l/|∂U/∂y|), from measured U and k.
+**KILL** if l_m/(κ y) at y/H 0.15 (κ = 0.41) is not above 1.5 at every station x/H 6.5-10 (measured ≥ 2.2, ledger
+#43), or if the separated-layer l_m,pk/b_uv at x/H 1-4 (b_uv the half-stress width of #46) falls outside 0.08-0.2 at
+any station (measured 0.112-0.160).
+
+**Step 3 (report only).** Free-shear L_exc/b from R64's shapes against R71's L_nu/b.
+
+**Border with `nonlocal` (D47 source 3):** l is an implicit level-set functional of U (the span is the unknown),
+not a linear kernel on the strain; the sketch keeps it that way. Everything is screen-grade.
