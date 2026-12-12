@@ -154,8 +154,8 @@ def symmetric(kind, beta, q=None, kappa=KAPPA, p=P, iters=300, tol=1e-6, relax=0
     hist = []
     init = _num.take_init("unify.symmetric") if init is None else init
     if init is not None:
-        Yv, w_o, r_o = float(init["Yv"]), init["w_o"], init["r_o"]
-        c_nu = init["c_nu"] if region else c_nu
+        Yv, w_o, r_o = float(init["Yv"]), init.get("w_o"), init.get("r_o")
+        c_nu = init.get("c_nu") if region else c_nu
     iters = _num.cap("unify.symmetric", iters)
     lr = _num.loop("unify.symmetric", iters, tol, n_y=nxi, y1=max_step, warm=init is not None)
     bmax = _num.cap("brentq", 100)
@@ -259,7 +259,7 @@ def mixing_layer(beta, r=0.6, kappa=KAPPA, p=P, n=1201, L=None, iters=400000, to
     # init = dict(eta, u, lam_lo, lam_hi, nuR) (u interpolated in eta)
     init = _num.take_init("unify.mixing_layer") if init is None else init
     if init is not None:
-        u = _num.interp(eta, init["eta"], init["u"]); lam_lo, lam_hi, nuR = init["lam_lo"], init["lam_hi"], init["nuR"]
+        u = _num.interp(eta, init["eta"], init["u"]); lam_lo, lam_hi, nuR = init.get("lam_lo"), init.get("lam_hi"), init.get("nuR")
     iters = _num.cap("unify.mixing_layer", iters)
     lr = _num.loop("unify.mixing_layer", iters, tol, n_y=n, y1=float(h), warm=init is not None)
     for it in range(iters):

@@ -143,6 +143,9 @@ def write(name, cfg, mult, jobs_out, extra_lines=(), extra_json=None, note=""):
         if "alias_of" in o:
             P(f"   {key}: same computation as {o['alias_of']}")
             continue
+        if o.get("from_R0"):
+            P(f"   {key}: result taken from R0 (economy rule; loops as in the R0 log)")
+            continue
         r = o["result"]
         if r is None:
             P(f"   {key}: no solver on this path (scorer returns None)")
@@ -173,3 +176,29 @@ def write(name, cfg, mult, jobs_out, extra_lines=(), extra_json=None, note=""):
         J.update(extra_json)
     (V / f"turbmom_r106_{name}.json").write_text(json.dumps(J, indent=0, default=str) + "\n")
     return vals, knob
+
+
+def r0_est():
+    J = C.load("R0")
+    return {k: o.get("sec", 0.0) for k, o in (J or {}).get("jobs", {}).items()}
+
+
+def has_solver(key, J0):
+    o = J0["jobs"].get(key)
+    return o is not None and o["result"] is not None
+
+
+def run_config(name, select, note, save=False, processes=4, inits=None, freeze=None, extra_lines=(), extra_json=None,
+               jobs_override=None):
+    """Plan, run and write one configuration over the jobs `select` keeps (and that have a solver in R0)."""
+    J0 = C.load("R0")
+    cfg, mult = C.config(name)
+    sel = lambda c, k, a: select(c, k, a) and has_solver(jkey(c, k, a), J0)
+    jobs, alias = plan(name, cfg, select=sel)
+    if jobs_override is not None:
+        jobs = [j for j in jobs if jkey(*j) in jobs_override]
+        alias = {a: b for a, b in alias.items() if b in jobs_override}
+    out, states = run(name, jobs, alias, cfg, mult, processes=processes, inits=inits, save=save, freeze=freeze, est=r0_est())
+    if save:
+        save_states(V / f"turbmom_r106_{name}_states.npz", states)
+    return write(name, cfg, mult, out, extra_lines=extra_lines, extra_json=extra_json, note=note)
