@@ -5,14 +5,16 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- **Recommendation to the coordinator (2026-12-12): bench the slot.** No candidate in the separated/wall families
-  that the lead believes in and the charter allows. Seed passed on (screen-grade arithmetic, untested, incumbent
+- **BENCHED (coordinator confirmation, 2026-12-12, main e3009c4).** No candidate in the separated/wall families
+  that the lead believed in and the charter allows. Seed passed on (screen-grade arithmetic, untested, incumbent
   territory): the recovery-region excess (#43) coincides with τ/τ_w = 1.7-6.5, and R61's min(τ̂, 1)^p cap removes
-  exactly that; uncapped, l/(κy) = Σ^0.639 ≈ 1.4-3.3 against the measured 2.2+.
+  exactly that; uncapped, l/(κy) = Σ^0.639 ≈ 1.4-3.3 against the measured 2.2+. Recorded as backlog I15 with its
+  known conflict: removing the cap everywhere is Result 56's APG runaway (V2 / amendment 1), and a reattachment-only
+  trigger is D42/D43 ground.
 - Auditions of this slot after the class-statement close-out: I13 (parcel excursion length) killed at step 1; I12
   (operator-defined wall distance) killed. Both recorded below.
 - Output on main: D45, D48 (with the round-wake corollary), D51; the constraint map is in the close-out below.
-- Waiting for the coordinator's confirmation; nothing running.
+- Nothing running; the branch holds everything. A benched line keeps its branch and state (lines.md).
 
 ## Close-out (2026-12-12)
 
