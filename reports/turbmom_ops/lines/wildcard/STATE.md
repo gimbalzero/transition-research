@@ -17,7 +17,7 @@ this file are screen-grade and are never quoted as results.
 |---|---|---|
 | D45 | Class C (local similarity closures: stress a fixed function of y/y_½, the defect and its gradient, scaled on U_s and y_½): ¼ < S_wake/S_jet < ½, for plane and round jets, for any constants; the rows need ≥ 0.545 / 0.588 | on main; judged SOUND WITH LIMITS twice; second opinion owed |
 | D48 | C_f (defect-only members of C): S_round > S_plane; fails the round/plane row at its committed edge (zero margin). §10 corollary: for class C and any profile functional without the r metric, round wake = plane wake exactly (criterion d2 needs 2.6-9.4) | on main (5f8cf2a); judged SOUND WITH LIMITS twice; second opinion owed |
-| D51 | C_mono (members of C whose ν_t or l does not increase outward at fixed defect, regular axis): S_round > S_plane; covers uniform ν_t, l = β y_½, intermittency-weighted shapes | on this branch (b8d19ab); with the judge |
+| D51 | C_mono (the members of C with H2 dropped, not a subset of C as D45 defines it, whose ν_t or l does not increase outward at fixed defect, regular axis): S_round > S_plane; covers uniform ν_t, l = β y_½, intermittency-weighted shapes | on this branch (b8d19ab); with the judge |
 
 ### Proved versus screen-grade
 

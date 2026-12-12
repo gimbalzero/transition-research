@@ -1,6 +1,7 @@
 """D51 check script: the round jet spreads faster than the plane jet for every member of C_mono.
 
-C_mono: members of D45's class C whose nu_t (or l) does not increase outward at fixed defect (Phi non-decreasing in xi),
+C_mono: the members of D45's class C with H2 dropped (not a subset of class C as D45 defines it) whose nu_t (or l)
+does not increase outward at fixed defect (Phi non-decreasing in xi),
 with a regular axis. Checks (similarity ODEs; no benchmark row is solved):
   1. axis asymptotics of proof step (i): X(q) (q/kappa)^(-1/beta) -> 1 and R(q) / ((S/2)(q/kappa)^(1/beta)) -> 1 as q -> 0;
   2. proof steps (ii)-(iii): at S_tilde = S_plane (1 + eps), X_round > X_plane and R_round < R_plane along q, for eps 1e-2

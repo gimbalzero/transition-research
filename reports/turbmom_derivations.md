@@ -4599,13 +4599,14 @@ Pope, S. B. (1978), AIAA J. 16(3), 279-281 (Pope1978). Pope, S. B. (2000), Turbu
 Launder, B. E., Morse, A., Rodi, W. & Spalding, D. B. (1973), NASA SP-321, 361-422 (Launder1973). Kamke, E. (1932),
 Acta Math. 58, 57-85 (Kamke1932; wanted, not used in the final proof). D45 (class C), D46 (temporal reduction).
 
-## D51 (2026-12-12). Does the round jet spread faster than the plane jet for every local similarity closure whose eddy viscosity (or mixing length) does not increase outward? Status: CLASS STATEMENT, revision 1 after judge DERIVATION report 1 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D51_derivation.md`; fixes 1-6 applied); second opinion pending. Line `wildcard`, attempt 3. For C_mono (members of D45's class C whose stress at fixed defect and gradient does not increase with y/y_½, with a regular axis and well-posed similarity problems), S_round/S_plane > 1 for any constants (proof), so every member fails the round/plane ratio row (0.82-1.0) at its committed upper edge. Extends D48 from defect-only shapes to position-dependent ones. Measured ν_t profiles used as position shapes are not covered (they rise locally, §7). Nothing frozen; no law proposed.
+## D51 (2026-12-12). Does the round jet spread faster than the plane jet for every local similarity closure whose eddy viscosity (or mixing length) does not increase outward? Status: CLASS STATEMENT, revision 1 after judge DERIVATION report 1 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D51_derivation.md`; fixes 1-6 applied); second opinion pending. Line `wildcard`, attempt 3. For C_mono (the members of D45's class C with H2 dropped, hence not a subset of class C as D45 defines it, whose stress at fixed defect and gradient does not increase with y/y_½, with a regular axis and well-posed similarity problems), S_round/S_plane > 1 for any constants (proof), so every member fails the round/plane ratio row (0.82-1.0) at its committed upper edge. Extends D48 from defect-only shapes to position-dependent ones. Measured ν_t profiles used as position shapes are not covered (they rise locally, §7). Nothing frozen; no law proposed.
 
 ### 1. Question and what this adds to D48
 
 D48 proved S_round > S_plane for C_f, the defect-only closures (stress a function of the defect f and its gradient,
 with no y/y_½ dependence). This entry adds position dependence: members whose stress does not increase outward at
-fixed defect and gradient, the shape measured ν_t profiles have away from the axis (Result 58; §7). The published
+fixed defect and gradient (measured ν_t profiles fall toward the front overall, Result 58, but neither committed
+profile meets the condition strictly, §7). The published
 classical forms (Prandtl 1942, ν_t ∝ b ΔU; the mixing length l = β b of Schlichting 1949) are written on the layer width b, not on y_½;
 they are outside class C (D45 §4) and not claimed here. Their recasts on y_½ are in C_f and covered by D48. The
 members listed in §4 are constructed examples; no published rule is claimed as a member. Literature and the round-jet/plane-jet anomaly: as
@@ -4640,7 +4641,8 @@ continuous, strictly increasing in s, Φ(ξ, q, 0) = 0. Hypotheses:
   jet's similarity problem from f(0) = 1 has a unique solution, it reaches f = ½ at a finite position (for the plane
   jet at S̃ = S_p(1 + ε) as well), and X(q), R(q) depend on S continuously, uniformly in q ∈ [0, ½]. A sufficient
   condition is that Φ be locally Lipschitz in (q, s) for s > 0 uniformly in ξ on [0, 1], together with the axis
-  form (A) (for m > 1 the right-hand side is not Lipschitz at the axis, and uniqueness there rests on (A)).
+  form (A) (for m > 1 the right-hand side is not Lipschitz at the axis, so uniqueness there must be part of (W); (A) fixes
+  only the leading-order values).
 - Domain: T is needed for ξ ∈ [0, 1] only (the round jet reaches f = ½ at ξ = 1 and the plane jet at S̃ ≥ S_p no
   later); D45's H2 is not kept (replaced by (W)); the theorem concerns members whose similarity problems have
   solutions.
@@ -4679,7 +4681,8 @@ G strictly decreasing in R (Φ strictly increasing in s) and, by (M), non-increa
 f R = (S ξ/2)(1 + o(1)) and −f′ = (S ξ/(2N₀))^{1/m} (1 + o(1)). Hence q = κ(S) ξ^β (1 + o(1)) with β = 1 + 1/m and
 κ(S) = (S/(2N₀))^{1/m}/β, X(q) = (q/κ)^{1/β} (1 + o(1)), and R(q) = (S/2)(q/κ)^{1/β} (1 + o(1)) ∝ S^{m/(m+1)} q^{1/β}.
 κ increases with S, so S_r < S̃ gives X_r > X̃ and R_r < R̃ on some (0, δ). (Check part 1: the ratios to the
-leading-order forms tend to 1 as q → 0 for five members.)
+leading-order forms approach 1 as q decreases for four members; for the mixing-length member the q = 10⁻⁶ value is
+interpolation-limited, §9.)
 
 (ii) First violation. Let D₁ = X_r − X̃, D₂ = R̃ − R_r and q* the supremum of δ ≤ ½ with D₁ > 0 and D₂ > 0 on
 (0, δ). Suppose one of them vanishes at q* (q* < ½, or q* = ½ with a zero there); both are ≥ 0 at q*.
@@ -4750,4 +4753,5 @@ tolerance change ≤ 5.2·10⁻⁶; (4) the non-monotone member 1.00594 (not cov
 
 ### References
 
-As D48. D45 (class C), D48 (C_f).
+As D48; Prandtl, L. (1942), ZAMM 22 (Prandtl1942); Schlichting, H. (1949), NACA TM-1218 (Schlichting1949).
+D45 (class C), D48 (C_f).
