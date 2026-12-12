@@ -1,0 +1,8 @@
+Analytic limit of both S/sqrt(e): 0.8825424
+e          plane      round      ratio - 1   scaled plane   scaled round
+1e-02   1.1670659  1.2055976  3.302e-02     0.1335615      0.1379711
+1e-04   0.9250508  0.9334320  9.060e-03     0.1058647      0.1068239
+1e-06   0.8887416  0.8902962  1.749e-03     0.1017095      0.1018874
+1e-08   0.8833758  0.8836160  2.719e-04     0.1010954      0.1011229
+1e-10   0.8826475  0.8826804  3.726e-05     0.1010120      0.1010158
+Tolerance check passed at every e (absolute differences below 1e-8).
