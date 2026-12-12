@@ -99,6 +99,14 @@ y/h 0.3-0.5: (A) R_op = [lambda_z/y_c]_Couette / [lambda_z/y_c]_channel at match
   R_op - 1 >= 0.5 (R_lm - 1), at both Re.
 - **Dead** if R_op is within 1 +- 0.15 (the surrogate is just the wall distance there) or moves the wrong way.
 
+**Outcome (screen-grade; `sketches/s7_cou1033.log`, `s7_cou1975.log`, channel from `s5_re550_n160_long.log` and
+`s5_re2000_n260_long.log`): DEAD.** At y/h 0.3-0.5, lambda_z/y_c is 5.1-6.0 (Couette 1033) and 5.2-5.3 (Couette 1975)
+against 4.3-4.9 (channel 550) and 4.4-5.0 (channel 2000). R_op is about 1.19 at Re_tau ~1000 and 1.10 at ~2000,
+while R_lm is 1.3-1.9. The surrogate moves the right way (larger in the Couette core) but by less than half of the
+mixing length's excess, and at Re_tau ~2000 by less than the 15% bar (comparable to the beta-grid quantisation of
+about 10%). The operator's wall-distance surrogate is close to the wall distance itself in both flows; it does not
+carry L9. Seed note for backlog I12 only; not pursued (I12 is unassigned and touches Result 61).
+
 ### I5 paper check (2026-12-12; no run) — the length from the width of the vorticity-bearing region
 
 Done on paper before any audition, as `requirements.md` asks. The statement "the length is set by the width of the
