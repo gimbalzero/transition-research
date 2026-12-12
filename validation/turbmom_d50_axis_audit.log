@@ -1,0 +1,14 @@
+Original F: axis all cases 1.6499; peak common four 1.7088
+Matched four-case comparison: axis 1.6484; peak 1.7088
+Effect of excluding Er at fixed axis energy: -0.0015
+Effect of switching axis to peak energy on the same cases: +0.0604
+vRH alternate growth 0.0937: F axis all 1.6412; axis common 1.4278; peak common 1.4794
+vRH alternate growth 0.1873: F axis all 1.6412; axis common 0.9126; peak common 0.9447
+Conditional common-Lambda curvature ratio required: 0.8250 (all axis), 0.8242 (matched axis)
+A single curvature ratio implies the following length ratios in E1:
+curvature ratio 0.330: 2.4999
+curvature ratio 0.683: 1.2079
+curvature ratio 0.730: 1.1301
+curvature ratio 0.709: 1.1636
+curvature ratio 0.848: 0.9728
+Finite-molecular-stress axis identity residual: 0 (c=1 temporal, c=2 spatial/round)
