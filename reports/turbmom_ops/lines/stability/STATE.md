@@ -74,6 +74,24 @@ l_m = sqrt(-uv)/(dU/dy) from the same DNS file; then compare a w with l_m over 0
   if the N 260 run moves a by more than 5% from N 200, resolution is the issue and is reported as such. The window
   and the 10% tolerance stay as declared.
 
+**Outcome (screen-grade; `s5_re2000_n200_long.log`, `s5_re2000_n260_long.log`): DEAD on (ii) and (iii).** With
+horizons to T+ 2e5 the Re_tau 2000 map reaches y/h 0.51 (i: yes). a = 0.289 at N 260 (0.298 at N 200, 3% apart), 17%
+above Re_tau 550 (iii fails). With that a, a w / l_m rises to 1.23-1.31 on y/h 0.31-0.51 (ii fails). The pattern
+under the numbers: l_m/w is about 0.30 in the genuine log layer (Re_tau 2000, y+ 60-200) and 0.22-0.23 in the core
+at both Re (550: 0.227-0.237; 2000: 0.220-0.228). The core ratio is Re-independent; the log ratio is not reached at
+Re_tau 550 (too short a log layer, 0.25). So the optimal disturbance is about 1.33 times too large in the core
+relative to the log layer. A compromise a = 0.26 keeps |error| under 15% for y+ > 40 at both Re, but then
+kappa = a w/y_c is about 0.33, outside L1 (0.38-0.41). Drop the envelope width as the length.
+
+### S6 (2026-12-12, declared before computing; uses the S5 runs, no new solve) — spanwise wavelength as the size
+
+**Idea.** The natural size of a streak is its spanwise wavelength lambda_z = 2 pi / beta of the optimum, the quantity
+the published eddy-viscosity studies find proportional to y. l = a' lambda_z(y_c). Same data, operator (molecular
+only), definitions and criteria as S5: a' fitted on 30 < y+ < 0.15 Re_tau at each Re; alive if a' lambda_z / l_m is
+within 20% on y/h 0.15-0.6 at both Re and a' agrees within 10% between Re. Caveat written now: beta sits on a
+geometric grid (ratio about 1.2), so lambda_z is quantised to about +-10%; a verdict within that margin is reported
+as undecided, not as a pass.
+
 ### S4 (2026-12-11, declared before running; time box 1 h) — open item (a), two-point (scale-dependent) wave operator
 
 **Prior art.** `prior_art_reports/stability_transient_growth_and_lessen.md` (coordinator, read): nothing published
