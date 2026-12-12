@@ -3424,3 +3424,73 @@ it does not enter N or R12): **tan 2Δ = |Ω*|/N_WJ.**
   ratios, or the DNS shows no saturation where G_WJ requires it.
 
 These thresholds are proposals for the freeze, not frozen.
+
+**Disclosure (data fact from the coordinator, 20:55Z):** the Xiao "dissipation" column is **undefined at source**.
+a29 (d/L) and d3 (C_eff) used it for the Xiao class.
+- **a29:** its verdict rested on Xiao against Coleman, so it is **VOID**, not reversed. The d/L idea is untested, not
+  dead.
+- **d3:** its Xiao class (C_eff 0.077, l_m/L 0.150) is void. The attached (Kitsios), Coleman and step numbers stand. Without
+  Xiao, the d3 class-median spread is 0.054-0.086 (1.59x), still a FAIL, but it now rests on three classes.
+- **a30:** did not use Xiao, so it is unaffected.
+
+## Audition 31: the class-level test of S,Ω algebraic closures (frozen before any DNS cell is read)
+
+**Ratings** (on main, `prior_art_reports/wildcard_F1_F2.md`): F1 is N2 (QCR form) and F2 is N1 (classical). Not
+found: an a-priori test of the stress-strain axis angle against |Ω|/|S| on separated-flow DNS. Only the class-level
+test is released.
+
+**The test.** In 2-D every closure built from S and Ω alone has the stress deviator in span{S, [S, Ω]} (the lemma
+above). So tan 2Δ = (γ/α)|Ω|·sign(w), with γ/α a function of |S|² and |Ω|² only.
+
+**Baselines,** computed before any data, in `sketches/a31_curves.py` and `.log`:
+- **F2** (WJ 2000, C1 = 1.8, τ fixed by P = ε):
+  - tan 2Δ = G_WJ(r) with r = |Ω|/|S|;
+  - values 0.064 / 0.129 / 0.339 / 0.598 / 0.836 / 1.206 / 3.54 at r = 0.1 / 0.2 / 0.5 / 0.8 / 1.0 / 1.2 / 1.5;
+  - **F2 has no P = ε state for r ≥ r_max = 1.559**, so it is undefined there;
+  - in simple shear, N/(−R12) = 1.67.
+- **QCR** (Spalart 2000, c_cr1 = 0.3):
+  - tan 2Δ = 0.084 / 0.166 / 0.380 / 0.530 / 0.600 / 0.652 / 0.706 / 0.759 / 0.805 / 0.832 at r = 0.1 … 5;
+  - it saturates;
+  - in simple shear, N/(−R12) = 1.20, as published.
+- **Correction to the paper point:** F2 does not saturate. It diverges toward r_max and is undefined beyond it.
+  Saturation is QCR's.
+
+**Cells.** The torque tool's cells and regions (`torque_score.cells`, unchanged and imported):
+- the DNS stresses are read via `prepare(..., allow_dns_stresses=True)` with a null closure. This is a **data
+  reading, not a closure**, and is labelled as such;
+- each cell is evaluated at column j+1, at mid-height (y1 + y2)/2;
+- U_x, U_y, V_x and V_y are as in the tool's ctx;
+- s = U_x, t = (U_y + V_x)/2, w = (U_y − V_x)/2, |S| = 2√(s² + t²), |Ω| = 2|w|;
+- the stress deviator is (N/2, R12) = ((uu − vv)/2, uv);
+- 2Δ = angle(N/2, R12) − angle(−s, −t), wrapped to (−π, π].
+
+**Reliable cell**, defined now in units of U_b and H: **|S| ≥ 0.1** and **|a| = √((N/2)² + R12²) ≥ 0.001**, with
+all quantities finite. Coverage is reported as reliable cells over tool cells, per region.
+
+**Attached reference.**
+- Lee & Moser channel Re_τ 1000 and 5200, outer layer y/δ 0.2-0.8. Here s = 0 and r = 1.
+- Measured: tan 2Δ_DNS, its sign against w, and N/(−R12).
+- **The reference sign** σ_ref = the majority sign of Δ·w in the channel.
+
+**Clusters** (discriminator points D, F and G):
+- α = 0.5 (the crest-bubble cluster);
+- α = 0.75-1.0;
+- α = 1.25-1.5.
+
+Also reported per geometry: the case name without its height field, at most about 11 geometries. Re_t in the
+recirculation cells **cannot be checked**, since the Xiao ε is undefined. This is stated.
+
+**Kills.** A kill counts only if it holds **pooled AND in at least 2 of the 3 clusters**. A cluster with fewer than
+10 qualifying cells does not count; if fewer than 2 clusters qualify, the item is NOT EVALUATED.
+- **K1 (class, sign):** among recirc reliable cells, the fraction with sign(Δ·w) = σ_ref is **< 0.5**.
+- **K2 (class, pure strain):** among reliable cells (both regions) with r < 0.2, the median |Δ| is **≥ 15°**.
+- **K-F2:**
+  - Among recirc reliable cells with r < r_max, the median of tan 2Δ_DNS/G_WJ(r) lies outside **[1/1.5, 1.5]**. A
+    negative ratio counts as outside.
+  - **Or** more than 50% of recirc reliable cells have r ≥ r_max, so F2 is undefined over the recirculation (R10).
+- **QCR:** reported under the same rule as K-F2, as the published baseline. It is not a kill target of this line.
+- **Reported:** the shear region under every rule; the N/(−R12) and tan 2Δ distributions; per-geometry medians.
+- **Not in this freeze:** F1 (it needs c_N from the channel and is held).
+
+**Script:** `sketches/a31_class_angle.py`, committed before its single run, after the coordinator's
+acknowledgement.
