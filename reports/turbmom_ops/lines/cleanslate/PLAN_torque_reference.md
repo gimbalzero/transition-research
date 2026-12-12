@@ -128,12 +128,49 @@ at their own ν_t. Their T-grade tests ν_t level and alignment together.
 **Never stated:** "closure X is right for separated flow" (a good torque score is necessary, not sufficient, as
 limit 6 of the tool's README says), or any number from mode O presented as the closure's prediction.
 
+## 3b. Which derivative orders the committed hill columns support (coordinator, 20:50 UTC)
+
+Layout facts (the data README and loader; no values):
+- Columns are about 0.21 H apart in x and sit on a shared Cartesian y grid with Δy ≈ 0.007 H.
+- y-derivatives of first and second order are well resolved.
+- x-derivatives use three-point non-uniform stencils over about 0.42 H.
+
+What each path needs:
+- **Stress path (the tool).** Corner values of N (order 0), R₁₂,y (order 1 in y) and R₁₂,x (order 1 in x). The
+  validated floor is E ≈ 0.01-0.04; F_x reads 5-14% low in sharp layers.
+- **Vorticity path, convective flux ∮ΩU·n ds.** It needs Ω = V,x − U,y on the cell boundary: one x-derivative (V,x)
+  and one y-derivative. This is the same order as the stress path, and it is supported.
+- **Vorticity path, viscous flux ∮ν∇Ω·n ds.** It needs Ω,x on vertical edges (V,xx and U,xy) and Ω,y on horizontal
+  edges (V,xy and U,yy).
+  - V,xx and V,xy are second- and mixed-order x-derivatives on three columns 0.42 H wide. **The committed columns
+    support these only coarsely.**
+  - They are weighted by ν = 1/Re_H = 1.8 × 10⁻⁴.
+  - Rule, frozen with stage 1: the viscous share of each cell's vorticity-flux torque is computed and reported. Cells
+    where it exceeds 10% of the convective flux are excluded from E_noise, and the coverage after that exclusion is
+    reported.
+  - The manufactured validation includes the viscous term at ν = 1/5600, and the sharp layer a = 8, so the coarse
+    second x-derivative is tested where it matters.
+- **Mode O, dissipation.** The Xiao columns carry a "dissipation" column (README). Before stage 1 is frozen, its
+  definition (ε of k, sign and normalisation) is checked against the source's README or header, structure only.
+  Without that check mode O is not run.
+
 ## 5. Order of work, each step frozen and sent before it runs
 
-1. Validate the noise identity on manufactured fields. Build the Coleman loader and region rule, and validate them
-   on manufactured columns.
-2. **On DNS data, noise floor only:** E_noise per region for the hills (3 cases) and the bubbles (B, C). Stop here
-   if every region is null.
-3. Mode O for k-ω and the EARSM (no solver).
-4. Fetch the full fields and validate the frozen-flow driver. Then mode F for SA and k-ω on two grids.
-5. The table, then judge AUDIT.
+**Staging (coordinator, 20:50 UTC).** The first reservation holds only work that needs no new solver code and no
+large download.
+
+*Stage 1, reservation 1 (Result 108):*
+1. The vorticity-flux noise identity in the tool's numerics, validated on the existing manufactured fields: E_noise
+   ≤ 0.05 at a = 3 and 8, with the viscous term at ν = 1/5600.
+2. E_noise per region on the committed hill columns, all 29 cases. These are columns, so no download is needed.
+3. Mode O for k-ω 2006 and the Wallin-Johansson EARSM on the hill columns: DNS k and ε, no solver, after the
+   dissipation-column check of §3b. The EARSM function is validated against its published homogeneous-shear values
+   first.
+4. The Coleman loader and region rule with manufactured-column validation, and E_noise on the committed Coleman B
+   and C columns. These are committed, so no download is needed. Mode O for Coleman only if a dissipation field is
+   committed; otherwise it is deferred.
+5. The stage-1 table: E_noise, and mode-O E and E_N with bands.
+
+*Stage 2, a second reservation, only if stage 1 is not null* (E_noise < 0.3 in at least one region and geometry):
+the full-field fetch, the frozen-flow driver, the transpiration boundary if needed, mode F for SA and k-ω on two
+grids, and the full table, then judge AUDIT.
