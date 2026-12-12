@@ -9,7 +9,9 @@ this file are screen-grade and are never quoted as results.
 - Auditions: 1 D45 (kept, claim lane); 2 ODT dropped (prior art); 3 extra strain dropped (data); 4 declared below
   (round/plane anomaly theorem for class C). Paper screens of 2026-12-12 recorded below (no audition spent).
 - Audition 4 written as D48 (derivation log, this branch); sent to the coordinator for judge DERIVATION.
-- Next: answer the judge; joint N(xi, f) search (screen-grade) running; then audition 5.
+- D48 merged to main at 5f8cf2a (judged SOUND WITH LIMITS twice; attempt 2; second opinion owed). C_mono extension
+  parked (`D48_extension_draft.md`): it would be a third negative on the same row.
+- Audition 5 of 6 declared 2026-12-12 (below): a positive mechanism, history through a transported scale.
 
 ## Log
 
@@ -358,3 +360,25 @@ KEEP. The extension "C_mono: members of class C with Phi non-decreasing in xi (n
 fixed defect), regular at the axis" is a candidate D48 addendum or its own entry, after the current re-check.
 Proof outline above; still to write: the axis ordering for regular members (leading order in S, next order in
 theta_r < theta_p when S_r = S_p) and Lipschitz conditions away from the axis.
+
+### 2026-12-12, audition 5: history through a transported scale, and what breaks k-omega's mixing layers
+
+**Why.** The line's negatives say a memoryless rule cannot pass the jet/wake rows; the information must not be
+proportional to S (history). The committed unified scorecard shows a transported scale already does it: k-omega 2006
+(wall-distance-free) passes plane jet 0.1069, round jet 0.0913, wake/plane 1.03, round/plane 0.85 (plane wake 0.1103,
+just out, unconverged), but fails all three mixing layers (0.134 / 0.046 / 0.044 at r = 0 / 0.6 / 0.9, a factor 3
+across r against one band 0.06-0.11) and the wall jet. Result 74's k-W closure does the opposite (jets 0.175 / 0.233,
+round/plane 1.33; round/plane wake 1.70 with no input). Hypothesis H5: k-omega's mixing-layer spread across r is
+free-stream sensitivity (its free stream here: k_inf = 1e-8 U^2, nu_t,inf = 1e-3 nu), not a failure of the
+transported-scale mechanism. If so, a transported scale with a free-stream-independent edge treatment is a candidate
+foundation for the line (D47 source 1; wall-distance-free, so the entry exam is reachable).
+
+**Decisive test (written before running), screen-grade, committed solvers only (`sigma.march`, closure komega,
+the scorecard's mixing-layer set-up).** Scan the free-stream levels k_inf/U^2 in {1e-8, 1e-6, 1e-4} and
+nu_t,inf/nu in {1e-3, 1e0, 1e2} for the three mixing layers.
+- KILL H5 if the spread across r (max S / min S over r = 0, 0.6, 0.9) stays above 1.8 (the band's own ratio
+  0.11/0.06) for every free-stream setting: then the r-dependence is not a free-stream artefact, and the
+  transported-scale route inherits it.
+- KEEP if some setting brings the spread below 1.8; then check the same setting on the plane jet, round jet and wake
+  before anything else, and ask for a prior-art check (Kok 2000 TNT; Wilcox 2006/2008 on free-stream sensitivity;
+  Menter's SST) before a second sketch.
