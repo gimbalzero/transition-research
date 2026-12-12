@@ -8,6 +8,8 @@ print(f"python {sys.version.split()[0]}, numpy {np.__version__}, scipy {scipy.__
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "../../../../.."))
 spec = importlib.util.spec_from_file_location("wb", os.path.join(ROOT, "validation/turbmom_wall_budget_dns.py")); WB = importlib.util.module_from_spec(spec); spec.loader.exec_module(WB)
 import a24_common as C
+print("label (i): blindness is limited; the log-layer value is textbook (about 0.16), so only points with P/eps away from 1 carry information; reported per class: fraction of scored points with |P/eps - 1| > 0.3 and the l_m/L median on those points alone.")
+print("label (ii): d3's statement that Sillero carries no eps was wrong (wall_budget_dns/zpg_sillero has component budgets); d3's verdict stands on its data.")
 D = os.path.join(ROOT, "data")
 def pt(k, tau, shear, eps):
     ok = (k > 0) & (tau > 0) & (shear > 0) & (eps > 0)
@@ -18,7 +20,8 @@ def wall_station(eta, yplus, k, tau, shear, eta_b, eps_b):
     eps = np.interp(eta, eta_b, eps_b); lm, pe, tk = pt(k, tau, shear, eps)
     reg = (yplus >= 30) & (eta >= 0.1) & (eta <= 0.9); cen = eta > 0.9
     dec = [np.nanmedian(lm[(eta >= a) & (eta < a + 0.1)]) if np.any((eta >= a) & (eta < a + 0.1)) else np.nan for a in np.arange(0, 1.0, 0.1)]
-    return dict(v=np.nanmedian(lm[reg]), pe=np.nanmedian(pe[reg]), tk=np.nanmedian(tk[reg]), centre=np.nanmedian(lm[cen]) if cen.any() else np.nan,
+    off = reg & (np.abs(pe - 1) > 0.3) & np.isfinite(lm)
+    return dict(offfrac=off.sum() / max((reg & np.isfinite(lm)).sum(), 1), offlm=lm[off], v=np.nanmedian(lm[reg]), pe=np.nanmedian(pe[reg]), tk=np.nanmedian(tk[reg]), centre=np.nanmedian(lm[cen]) if cen.any() else np.nan,
                 pe_c=np.nanmedian(pe[cen]) if cen.any() else np.nan, dec=dec)
 cls = {k: [] for k in ("channel", "pipe", "Couette", "ZPG BL", "mixing layer")}
 for name, mean, terms in WB.lee_moser_cases():
@@ -51,7 +54,8 @@ for case in ("case1", "case2", "case3"):
         ypk_raw = y[int(np.argmax(np.abs(uv)))]; z = (y - ypk_raw) / dw
         reg = np.abs(z) <= 1; edge = np.abs(z) > 1
         dec = [np.nanmedian(lm[(z >= a) & (z < a + 0.5)]) if np.any((z >= a) & (z < a + 0.5)) else np.nan for a in np.arange(-2.5, 2.5, 0.5)]
-        cls["mixing layer"].append((f"RM94 {case} {f}", dict(v=np.nanmedian(lm[reg]), pe=np.nanmedian(pe[reg]), tk=np.nanmedian(tk[reg]),
+        off = reg & (np.abs(pe - 1) > 0.3) & np.isfinite(lm)
+        cls["mixing layer"].append((f"RM94 {case} {f}", dict(offfrac=off.sum() / max((reg & np.isfinite(lm)).sum(), 1), offlm=lm[off], v=np.nanmedian(lm[reg]), pe=np.nanmedian(pe[reg]), tk=np.nanmedian(tk[reg]),
                                      centre=np.nanmedian(lm[edge]), pe_c=np.nanmedian(pe[edge]), dec=dec)))
 print("Station values (region: wall y+ >= 30, 0.1 <= y/delta <= 0.9; mixing layer |y - y_pk| <= delta_omega):")
 res = {}
@@ -64,6 +68,8 @@ for c, sts in cls.items():
     dec = np.nanmedian(np.array([s["dec"] for _, s in sts], dtype=float), axis=0)
     lab = "y/delta deciles 0-0.1 .. 0.9-1.0" if c != "mixing layer" else "(y - y_pk)/delta_omega bins -2.5 .. 2.5 step 0.5"
     print(f"   {c:13} CLASS median l_m/L {med:.3f}  spread {spread:.2f}  P/eps {np.nanmedian([s['pe'] for _, s in sts]):.2f}  -uv/k {np.nanmedian([s['tk'] for _, s in sts]):.3f}")
+    allo = np.concatenate([s["offlm"] for _, s in sts]); fr = np.mean([s["offfrac"] for _, s in sts])
+    print(f"   {c:13} off-equilibrium (|P/eps - 1| > 0.3): mean fraction of scored points {fr:.2f}; l_m/L median on those points {np.nanmedian(allo) if len(allo) else np.nan:.3f} (n {len(allo)})")
     print(f"   {c:13} by {lab}: " + " ".join(f"{d:.3f}" for d in dec))
 inside = all(0.12 <= m <= 0.16 for m, _ in res.values()); out = [c for c, (m, _) in res.items() if not (0.10 <= m <= 0.18)]
 wide = [c for c, (_, s) in res.items() if s > 1.5]
