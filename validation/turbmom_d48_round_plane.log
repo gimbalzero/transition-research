@@ -19,3 +19,6 @@
    A    1000 delta 0.05: S_round/S_plane 1.00442
    A   10000 delta 0.02: S_round/S_plane 1.00171
 row: round/plane 0.82-1.00 (scorecard ratio:round_plane); theorem: every member of C_f gives > 1
+6. small-deficit wakes: U_inf du/dx = r^-j d(r^j tau)/dr with u = U_s f(eta), tau = -U_s^2 S eta f(eta):
+   plane wake: S = (U_inf/U_s) d(half-width)/dx = B*U_inf/(2*A); residual 0
+   round wake: S = (U_inf/U_s) d(half-width)/dx = B*U_inf/(3*A); residual 0
