@@ -599,3 +599,29 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
       - Neither outcome tests other free-shear flows.
     - *No synthetic check:* T8 takes no derivatives, only running means, interpolation and peaks.
 
+16. 2026-12-12, outcome of the single run of T8 (coordinator GO 19:49 UTC; script at 520c7ab, unchanged; log
+    `sketches/t8_mixing_layer_similarity.log`). Screen-grade.
+    - **T8 INCONCLUSIVE (resolution), by the frozen rule.** At r = 0.7 the peak spread D changes by 0.024 for u'², 0.032
+      for v'² and 0.023 for \|u'v'\| when the running mean goes from 5 to 3 points. The allowed change is 0.02.
+    - Graded values with the 5-point mean (3-point in brackets):
+
+      | r | quantity | D | S |
+      |---|---|---|---|
+      | 0.5 | u'², v'², \|u'v'\| | 0.060, 0.067, 0.077 (0.043, 0.072, 0.082) | 0.033-0.053 |
+      | 0.6 | u'², v'², \|u'v'\| | 0.099, 0.136, 0.165 (0.100, 0.121, 0.166) | 0.027-0.060 |
+      | 0.7 | u'², v'², \|u'v'\| | 0.141, 0.141, 0.170 (0.111, 0.109, 0.147) | 0.049-0.071 |
+
+      - Under either smoothing, no graded D reaches the 0.25 fail line and every graded S is ≤ 0.071.
+      - **No peak is monotone in x at any r.** The station-to-station spread looks like scatter, not a drift toward a
+        different state.
+      - At r = 0.5 every graded value is within the pass lines under both smoothings.
+    - **Ungraded, r = 0.8 and 0.9.** D is 0.25-1.0 and S 0.12-0.56. The first station of the range (x = 111 cm)
+      carries peaks 1.3-2 times the later ones, consistent with the splitter-plate wake that the README names.
+    - **Measurement scatter (the coordinator's request).** No committed file (README, data headers, or the AGARD
+      source text) states the paper's uncertainty for the stresses, so D and S cannot be read against a quoted
+      scatter. That gap is recorded as open. The obtainable comparison is the r = 0.5 case, where the paper calls
+      the flow self-similar and D is 0.04-0.08: the station-to-station scatter of this facility is at least that
+      large. That reading is post hoc and is not graded.
+    - **Row A33.** For the mixing layer at r = 0.5-0.7, the stress profiles collapse in shape to S ≤ 0.07. Their peaks
+      scatter by 4-17% between stations with no trend. Not graded beyond "inconclusive".
+
