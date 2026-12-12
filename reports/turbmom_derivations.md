@@ -4864,3 +4864,133 @@ remark), part 3 (Rayleigh continuation for the similarity jets: J and peak rate 
 truncations; context for item 1, not a result here), part 4 (channel maps with the convergence matrix).
 
 **10. After the test.** (empty)
+
+## D52 (2026-12-12). Geometry sets the dissipation, transported energy sets the departure: a k-transport closure with a wall-owned dissipation length L_a = κ d D min(τ̂, 1), the link τ/k = a √(P/ε), and the mixing length as an output. Status: DRAFT for judge DERIVATION (line `wildcard`, foundation I16; number reserved by the coordinator 2026-12-12). Paper only: no solver has been run on the law. Frozen pass criterion: Couette friction at Re_τ 507, 986 and 1975 (§6).
+
+### 1. Question and literature
+
+Can a single closure give (i) the wall rows, (ii) the extra drag of plane Couette flow (L9: every model gives too
+little), and (iii) the long mixing length after reattachment (L7, ledger #43: l/(κy) ≥ 2.2 at y/H 0.15, x/H 6.5-10),
+with no flow switch and no geometric trigger? The idea (backlog I16, charter `reports/turbmom_ops/ideas/
+scout_2026-12-12b.md` §A): the wall sets the dissipation length, not the mixing length; the energy is transported;
+the mixing length follows from the exact identity l_m = L_a ε/P and departs from the wall value wherever energy is
+imported (P < ε) or exported.
+
+Literature (prior-art report `reports/turbmom_ops/prior_art_reports/dissipation_length_transport_I16.md`, main
+8a23090, sources as read by the agent): stress-transport with a prescribed dissipation length is Bradshaw, Ferriss &
+Atwell (1967); the identity is Menter (1993, eq. 18) in the form τ = √(P/ε) a₁ k; the Yap correction caps the
+transported length at κd after reattachment (improves C_f on the Driver & Seegmiller step, worsens the hump);
+Michelassi, Durbin & Mansour (1996) found that v2f had P, ε and advection right in a step recovery and still too
+low ν_t, i.e. the stress-energy link failed. Not found: a stress-ratio-scaled dissipation length; an always-on wall
+L_a inside a transport closure; any of these models tested on the Couette core. The link τ/k ∝ √(P/ε) is the local
+equilibrium of the shear-stress budget with Rotta's return and the isotropisation-of-production rapid term
+(the standard route to algebraic-stress C_μ functions).
+
+### 2. Governing equations
+
+Mean momentum (thin layer for the 1-D rows; 2-D later), continuity, and the exact k equation
+Dk/Dt = P − ε − ∇·T + ν∇²k with P = −⟨u_i u_j⟩ ∂U_i/∂x_j. Shear stress τ = −⟨uv⟩ (sign of ∂U/∂y), so P = τ S in a
+thin layer, S = |∂U/∂y|. The exact −⟨uv⟩ budget: 0 = (production ⟨vv⟩ S) + Π_uv − ε_uv − (transport) − D(uv)/Dt.
+
+### 3. Exact consequences (no closure; check script `validation/turbmom_d52_algebra.py`)
+
+E1. With the definitions ε := τ^{3/2}/L_a (defining L_a) and P = τS: l_m := √τ/S = L_a ε/P, identically.
+E2. If the −⟨uv⟩ budget is in local equilibrium with Π_uv = −C₁ (ε/k) τ − C₂ (⟨vv⟩ S) and ε_uv = 0 (closure
+    assumptions A3a-c, §4), then τ² = A k² (P/ε) with A = (1 − C₂)(⟨vv⟩/k)/C₁, i.e. τ/k = a √(P/ε), a² = A.
+    (Textbook C₁ = 1.8, C₂ = 0.6, ⟨vv⟩/k = 0.4 give a = 0.298.)
+E3. Parallel flows: combining E1 and E2, P/ε = (τ/(a k))² and S = (P/ε) √τ / L_a = τ^{5/2}/(a² k² L_a).
+E4. Equilibrium log layer (P = ε, τ = τ_w, k = τ_w/a, L_a = κ_a y): l_m = κ_a y, so κ_a = κ exactly (the log-law
+    slope fixes κ_a; it is not a separate constant).
+E5. Channel centre: τ = τ_w(1 − η), L_a = κ_a h η(1 − η) (τ̂ = 1 − η): S/(1 − η)^{3/2} → τ_w^{5/2}/(a² h k² κ_a), so
+    S → 0 at the centreline with k finite (no singularity, unlike a structural τ = a k).
+E6. Plane Couette (τ = τ_w constant, τ̂ = 1): the k equation becomes d/dy(ν_k dk/dy) = (τ_w^{3/2}/L_a)(1 − τ_w²/(a k)²);
+    energy is imported (P < ε) exactly where k > τ_w/a, and then l_m > L_a = κ d by E1. With a structural link
+    (τ = a k) or a transported τ, τ constant gives no gradient and no departure: the Couette mechanism needs k
+    transported independently of τ, which is why the link of E2 (and not τ = a k) is used.
+
+### 4. Closure assumptions (each with where it should fail; ledger links)
+
+| # | Assumption | Physics | Should fail where | Ledger / support |
+|---|---|---|---|---|
+| A1 | ε = τ^{3/2}/L_a (dissipation set by the local stress and a length) | the energy-containing eddies' cascade rate scales with their stress | where τ → 0 with k finite (channel centre η > 0.8: 0.74-0.78 of the value, charter); free shear | audition (screen-grade): channel 0.98-1.11, Couette 0.84-1.08 |
+| A2 | L_a = κ_a d D(y*) min(τ̂, 1); d = distance to the nearest wall foot, τ̂ = τ/τ_w at that foot, D Result 61's damping | wall-owned dissipation length, shortened where the stress is below the wall's | at a separation lip (L_a = κ d_lip is 7-14 times too long: R10, needs a free-shear branch); x/H 14 on the 6° step (L_a/(κy) 0.15-0.49 with P ≤ 0) | #43, D42/D43 ownership (a wall-distance construction) |
+| A3a | −⟨uv⟩ budget in local equilibrium (its advection and transport neglected) | | strong non-equilibrium (just after reattachment; P ≤ 0 points) | — |
+| A3b | Π_uv: Rotta return C₁ + isotropisation of production C₂ | standard linear pressure-strain | near walls (wall echo), strong curvature | — |
+| A3c | ⟨vv⟩/k constant | | near walls; the recovery region | screen check: τ/k 0.25 (channel), 0.20 (Couette core, pred. 0.20), 0.14-0.15 (step 6°, pred. 0.12-0.15) |
+| A4 | turbulent transport of k by gradient diffusion, ν_k = ν_t/σ_k | | Couette core and channel outer layer (ledger #1: σ_eff 0.6-0.75 in the channel outer layer; 1.4-2.8 in the Couette core at Re_τ 500, 0.65-1.2 at 2000) | #1 — **the main risk for the Couette prediction** |
+| A5 | ν_t = τ/S; stress along the mean gradient | | counter-gradient zones (wall jet) | R6 |
+
+Calibrated constants: a (≈ 0.25 from the channel log layer τ/k; E2 gives 0.30 from textbook pressure-strain
+constants), σ_k (fixed on the channel in the entry exam), A⁺ = 25.2 (Result 61's D, inherited). κ_a = κ = 0.41 by E4
+(not a free constant). The cap min(τ̂, 1) has no constant. Total new calibrated constants: 2 (a, σ_k).
+
+### 5. Derived results and how the law differs from its neighbours
+
+- Equilibrium limit: wherever P = ε, l_m = L_a = κ d D min(τ̂, 1): a Result-61-type length with p = 1 on τ̂.
+- Recovery (L7): with τ̂ ≫ 1 the floor sets L_a = κy; l_m/(κy) = ε/P, so the measured excess 2.2-4.3 requires the
+  solved P/ε ≈ 0.25-0.45 there (the audition's budget gives 0.22-0.35).
+- Couette (L9): E6; the drag follows from the solved k(y).
+- **Differences.** From Result 61 (the incumbent): R61 prescribes the mixing length (in effect P = ε); here the
+  dissipation length is prescribed and l_m is an output of a transported k. It is still a wall-distance
+  construction (the ground of D42/D43 and ledger #43: every ownership form gives the near-floor fluid to the floor;
+  that is fatal for a mixing length and is what L_a needs). From the stress-lag screens (Results 14, 15, 41, 48, 50
+  and the 2026-12-11 screen): those lag the stress toward R61's mixing length (p = 0.639) along streamlines with
+  advection only; here the equilibrium is on the dissipation length with p = 1 and cross-stream transport of k is
+  essential (E6). From D38 A16 / #16: A16's algebraic proxy (1 − g)^{−p} for ε/P is singular on the step; here ε/P
+  comes from transport. From I15: the cap stays. From Yap's correction: Yap caps the transported length one-sided,
+  at κd, after reattachment; here L_a is set everywhere and two-sided, there is no length equation, and l_m may
+  exceed κd through ε/P, which is the excess Yap would remove. From Michelassi, Durbin & Mansour (1996): their
+  failure was the stress-energy link (ν_t = C_μ v² T too low with P, ε right); here the link is E2, τ/k = a√(P/ε),
+  which lowers τ/k where P/ε < 1 as the step data do (A3c check). Whether it is right in a solved recovery is the
+  claim-lane question; the a-priori check is screen-grade.
+
+### 6. Prediction (frozen before any solve)
+
+**First claim-lane step (entry exam, not a prediction):** implement the closure as a new option of the 1-D path
+(`src/turbmom/`, defaults unchanged, existing logs bit-identical): transport k with ε = τ^{3/2}/L_a, the link E2,
+ν_t = τ/S, ν_k = ν_t/σ_k, L_a = κ y D(y*) min(τ̂, 1) (pipe: the same with d = R − r; no (r/R)^q factor). Fix a and σ_k
+on the channel at Re_τ 2000 only (friction and the log-layer k⁺); then pass the channel at Re_τ 550-5200 and the pipe
+at Re_τ 500-12000 with no refit, within the benchmark bands (±3% of DNS friction), two resolutions within 2%.
+
+**Blind prediction (frozen now):** with (a, σ_k, A⁺, κ) fixed by the entry exam on the channel only, plane Couette
+friction at Re_τ 507, 986 and 1975 lies within ±3% of the DNS (the benchmark band of the Couette rows), and above the
+drag of the same closure's equilibrium limit (P = ε everywhere, i.e. l_m = κ d D) at every one of the three.
+- Prediction uncertainty: carried by σ_k (A4; ledger #1 gives σ_eff from 0.65 to 2.8 in Couette cores); not reduced
+  to a number on paper. The direction (more drag than the equilibrium limit) follows from E6 for any σ_k > 0, given
+  that the solved k exceeds τ_w/a in the core.
+- Measurement spread: the DNS friction (Pirozzoli et al. 2014; Hoyas & Oberlack 2024); the definition uncertainty of
+  the last-row target is 0.07-0.31 points of U⁺ (`data/couette_dns/README.md`).
+- Numerical error: two-resolution change ≤ 2%.
+- **Falsified if** the Couette friction error lies outside ±3% at two or more of the three Re_τ (beyond the
+  numerical error), or if the drag is not above the equilibrium limit at any of them.
+The step recovery is not the blind case: its budget was seen in the audition (§7). It is reported after the
+Couette test, in 2-D only.
+
+### 7. SEEN
+
+The audition (screen-grade; `reports/turbmom_ops/lines/wildcard/sketches/i16_steps23.*`, `i16_step1.*`): channel
+Hoyas & Jiménez Re_τ 550/950/2000 `.prof` and `.kbal`; Couette Hoyas & Oberlack Re_τ 1975 budget and
+`Cou2000.16pi.avg.txt` (its U⁺ column, i.e. the Re_τ 1975 friction target, was in the file read); D&S α = 6°
+profiles. The link assumption test (screen-grade; `sketches/i16_link.*`): τ/k and C_eff = τ/(√k L_a S) on the same
+channel, Couette and step files. The Couette rows' committed model results (`validation/turbmom_scorecard_unified.log`
+and the D34-D37 / R99 logs: every model −3 to −17%). Ledger #1, #2b, #9, #16, #43; D38, D42, D43; the prior-art
+report above. Not seen: any solve of this closure.
+
+### 8. Unresolved
+
+- A4 (σ_k) in the Couette core is the weakest link; a two-constant energy flux (#1) may be needed, which would be a
+  new derivation, not a patch.
+- R10: a free-shear branch for L_a at a separation lip (D39's front question), needed before any 2-D separated row.
+- τ̂ at the foot needs an invariant stress in the wall-foot frame (D39 P4) in 2-D.
+- The x/H 14 adverse station and the P ≤ 0 points (A3a breaks there).
+- The free-shear rows are not addressed; L_a has no free-shear form yet.
+
+### 9. Check script
+
+`validation/turbmom_d52_algebra.py` (+ `.log`): E1-E6 by sympy (identity; the link from the uv budget; the
+parallel reduction; the log-layer limit κ_a = κ; the channel-centre limit S ∝ (1 − η)^{3/2}; the Couette source
+sign). No solver is run.
+
+### 10. After the test
+
+Pending the judge (DERIVATION), then the entry exam.

@@ -1,0 +1,16 @@
+channel Re_tau 2004 eta 0.1: tau/k 0.239  C_eff 0.494
+channel Re_tau 2004 eta 0.2: tau/k 0.250  C_eff 0.505
+channel Re_tau 2004 eta 0.3: tau/k 0.255  C_eff 0.521
+channel Re_tau 2004 eta 0.5: tau/k 0.254  C_eff 0.563
+channel Re_tau 2004 eta 0.7: tau/k 0.227  C_eff 0.736
+Couette Re_tau 1975 y/h 0.1: tau/k 0.177  C_eff 0.404
+Couette Re_tau 1975 y/h 0.3: tau/k 0.188  C_eff 0.414
+Couette Re_tau 1975 y/h 0.5: tau/k 0.202  C_eff 0.467
+Couette Re_tau 1975 y/h 0.7: tau/k 0.217  C_eff 0.527
+Couette Re_tau 1975 y/h 0.9: tau/k 0.226  C_eff 0.539
+step 6deg x/H  -4.0 y 0.15H: tau/k 0.200  C_eff 0.410  (l_m/(kappa y) 0.92)
+step 6deg x/H   9.1 y 0.15H: tau/k 0.151  C_eff 0.958  (l_m/(kappa y) 2.47)
+step 6deg x/H  10.0 y 0.15H: tau/k 0.149  C_eff 1.611  (l_m/(kappa y) 4.17)
+step 6deg x/H  12.0 y 0.15H: tau/k 0.140  C_eff 0.905  (l_m/(kappa y) 2.42)
+step 6deg x/H  14.0 y 0.15H: tau/k 0.036  C_eff 0.215  (l_m/(kappa y) 1.14)
+step 6deg x/H  20.0 y 0.15H: tau/k 0.107  C_eff 0.793  (l_m/(kappa y) 2.43)
