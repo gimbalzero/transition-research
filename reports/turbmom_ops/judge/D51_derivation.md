@@ -51,3 +51,59 @@ WHAT IT MAY NOT CLAIM: That Prandtl (1942), Görtler, Reichardt or Schlichting's
 
 NOT CHECKED: The primary sources for Prandtl, Görtler and Reichardt. Whether published intermittency-weighted jet rules exist. The a4/a5 sketch scripts (screen-grade, not re-run). Uniqueness under (W) for each listed member. The worktree at /tmp/claude-0/s/755704392552/scratchpad/wt_d51 has been removed.
 ```
+
+## Report 2 (DERIVATION re-check, revision 1 at 92d4f71, 2026-12-12)
+
+```
+JUDGE REPORT  mode=DERIVATION  item=D51  commit=92d4f71499d51389af17dcdff8e416772e21f699
+VERDICT: SOUND WITH LIMITS
+Report 1's findings are resolved or acceptably declared, and the proof is unchanged. Some wording is left over: the class is still called "members of D45's class C" although H2 is dropped; one step (i) sentence still claims what §9 now withdraws; and §1 attributes (M) to measured profiles that §7 says fail it.
+
+Line numbers below refer to reports/turbmom_derivations.md at 92d4f71. I read `git diff b8d19ab 92d4f71` in full: derivations, script, log, STATE.md, lines.json and scoreboard.
+
+RULING ON REPORT 1
+ 1. Coverage table credits published rules: RESOLVED. Görtler and Reichardt are gone. The table is now "Constructed members ... no published rule is claimed" (4651-4657), and §1 (4608-4611) puts Prandtl 1942 and Schlichting's l = β b outside class C. Prandtl1942 and Schlichting1949 are both in papers.md (lines 238 and 427). Residue: D51's References ("As D48", 4774) do not list them, and the papers.md "used in" columns do not name D51. This is minor.
+ 2. §1 contradiction: RESOLVED. The sentence "No local rule in use has that form" is removed.
+ 3. (W) unverified: RESOLVED AS DECLARED. Changes made:
+    - (W) is now labelled a hypothesis "not verified member by member" (4639).
+    - It adds that the solution reaches f = ½ (including the plane jet at S̃) and that the dependence on S is uniform in q (4640-4642).
+    - The table carries a note on (W) (4658).
+    - The domain is stated as ξ ∈ [0, 1], with H2 "not kept" (4644-4646).
+    Residue, see new findings 1 and 3.
+ 4. Second-opinion flag: RESOLVED (4602).
+ 5. Theorem qualifier: RESOLVED (4666). Because (W) now includes existence, the unqualified corollary (4703) is consistent.
+ 6. and 7. Data wording: RESOLVED. "Data scatter" is replaced by the actual rises (0.3%, 0.6%, 17%) and a round-jet caveat (4727-4731). I checked 1.014/0.960 = 1.056, which matches the stated 5.6%.
+ 8. Script labels and the axis-limit claim: RESOLVED in §9 and the log ("l^2 ~ 1 - 0.5 xi"; four members, with the mixing-length value at q = 1e-6 attributed to interpolation). The attribution is plausible: on the 20001-point path grid, q = 1e-6 at m = 2 falls only a few cells from the axis. The script does not test it; it only prints the caveat.
+
+NEW FINDINGS (most serious first)
+ 1. The class is misnamed. The status line (4602) defines C_mono as "members of D45's class C". D45 defines class C on ξ ∈ [0, 1] with H2 required (4024, 4034). D51 drops H2 (4645), so C_mono is not a subset of class C. D48 says exactly this about C_f ("with H2 dropped ... not a subset of C", 4449); D51 does not. The script docstring and the STATE.md D51 row repeat the misnaming.
+ 2. A stale claim in step (i). Line 4677 still reads "the ratios to the leading-order forms tend to 1 as q → 0 for five members". This contradicts the revised §9 (four members), and the log shows the mixing-length member at 0.9958-0.9972 for q = 1e-6.
+ 3. An unproved sufficient condition. Line 4642 says uniqueness at the axis for m > 1 "rests on (A)". (A) is a statement about values only (N₀pᵐ(1+o(1))). It controls neither the derivative of Φ near s = 0 nor any Lipschitz bound there, so the sentence is asserted, not shown. The proof does not depend on it, because (W) is a hypothesis, but it is stated as sufficient.
+ 4. A §1 overclaim. Line 4608 calls non-increase "the shape measured ν_t profiles have away from the axis". §7 (4727-4730) says neither measured profile meets (M), and that the round jet rises 5.6% over ξ 0.2-0.7, which is inside the range the theorem uses.
+ 5. Outside this derivation, on the branch's generated scoreboard: wildcard shows "Negatives in a row 0" after a third negative-type class statement. The line "wildcard: 2 of 3 attempts used" was removed, and no 3-of-3 turnover line replaced it. This is a tool or lines.json matter, recorded for the coordinator.
+
+Replay: in a fresh detached worktree at 92d4f71 under the scratchpad, I ran `.venv/bin/python tools/verify_logs.py --jobs 2 validation/turbmom_d51_cmono.py`. Result: OK in 35 s (the docstring says about 10 minutes). The worktree was then removed and pruned.
+
+WHAT THE RESULT MAY CLAIM: Take any T that is:
+ - continuous, and strictly increasing and unbounded in p;
+ - non-increasing in ξ;
+ - of axis form N₀pᵐ;
+ - well posed in the sense of (W), with S > 0.
+For every such T, S_round > S_plane for any constants. Every such member therefore fails the committed upper edge of ratio:round_plane (0.82-1.0), with zero margin.
+
+WHAT IT MAY NOT CLAIM:
+ - That C_mono is a subclass of D45's class C.
+ - That (W) holds for any listed member, or that (A) alone gives uniqueness at the axis.
+ - Coverage of any published rule (Prandtl, Schlichting, Görtler, Reichardt).
+ - That measured ν_t profiles have the (M) shape.
+ - Anything about shapes that rise outward.
+ - A margin against the individual jet bands.
+ - Settled status before the second opinion.
+
+NOT CHECKED:
+ - The primary sources for Prandtl 1942 and Schlichting 1949.
+ - Uniqueness under (A) at m > 1 in general.
+ - Whether the q = 1e-6 deviation is purely interpolation (no finer-grid run; that would need editing or a new script).
+ - The STATE.md close-out claims beyond D51's row (screen-grade and outside this item).
+ - The proof steps were not changed between b8d19ab and 92d4f71 (confirmed from the diff), so I did not re-derive them a second time; report 1's check stands.
+```
