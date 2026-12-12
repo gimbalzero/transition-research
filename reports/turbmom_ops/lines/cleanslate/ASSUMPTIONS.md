@@ -695,3 +695,55 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
         channel ρ therefore carries that assumption. The physically expected pattern (ρ ≈ 1.5 at y⁺ = 5, small at
         y⁺ = 15) is consistent with it but does not prove it.
 
+19. 2026-12-12. **T10 frozen (A32: pressure-strain as a local function of the stress and the mean gradient).** Script
+    `sketches/t10_pressure_strain_locality.py`.
+    - *Blindness:* blind to values. Only file structure and loader shapes were looked at.
+    - *Class tested:* Π₁₂/ε = G(b₁₁, b₂₂, b₁₂, η), with η = Sk/ε and G any function. No form is assumed and no
+      constant is fitted.
+    - *Method:* a counterexample hunt. Two states whose four inputs agree within 5% (relative) should have the same
+      Π₁₂/ε.
+    - *Data:* channels at Re_τ 550, 950 and 2000 (Hoyas & Jiménez .prof, .bal.kbal and .bal.uv; p-strain is
+      column 5).
+      - S = P/(−uv) from the k-budget production.
+      - b_ij and π = Π₁₂/ε carry the files' signs; ε = \|dissip\|.
+    - *Points:* graded y⁺ ≥ 30, y/h ≤ 0.8, \|π\| ≥ 0.05. Reported ungraded: y⁺ ≥ 5.
+    - *Pairs:* a pair counts only if it joins different Re_τ, or the same Re_τ with y⁺ differing by a factor of at
+      least 2.
+    - *Statistic:* δ = \|π₁ − π₂\|/mean\|π\| per pair. M is the maximum of δ.
+    - **Pass:** at least 10 matched pairs and M ≤ 0.20. **Fail:** at least 3 pairs with δ ≥ 0.50. Fewer than 10
+      pairs: **not evaluated**. Otherwise partial.
+    - *Resolution:* the thinned grid must give the same verdict, otherwise inconclusive.
+    - *Meaning and limits:*
+      - Pass: no counterexample in channel states away from the wall. That is weak support for locality, within one
+        flow family whose log and outer states are nearly self-similar.
+      - Fail: matched local states with different pressure-strain, i.e. pressure-strain depends on something
+        non-local (wall echo, outer geometry).
+      - Only the shear component is tested. No boundary-layer data are used: the ZPG p-strain of component 12 is not
+        committed.
+
+20. 2026-12-12, outcome of the single run of T10. Coordinator GO at 19:57 UTC. Script at f09978d, unchanged; log
+    `sketches/t10_pressure_strain_locality.log`. Screen-grade.
+    - **T10 PASS** (A32, graded region y⁺ ≥ 30). There are 61 matched pairs; the largest difference is M = 0.167,
+      below 0.20, and no pair reaches δ ≥ 0.5. The thinned grid gives the same verdict.
+    - *Ungraded, y⁺ ≥ 5:* PARTIAL. There are 92 pairs and M = 0.203, set by buffer-layer pairs at y⁺ ≈ 6-11.
+    - **Reach of the hunt** (the coordinator's request; post-hoc diagnostic `sketches/diag_t10_pairs.py` and `.log`,
+      using the frozen pairing function unchanged).
+      - All 61 graded pairs join **different Reynolds numbers**: 44 pairs Re_τ 550 with 950, and 17 pairs 950 with
+        2000. None joins two heights within one Re_τ.
+      - The pairs span y⁺ 32-797 and y/h 0.036-0.49. The y⁺ ratio within a pair reaches 5.2.
+      - Points per y/h bin: [0, 0.05): 4; [0.05, 0.1): 13; [0.1, 0.2): 18; [0.2, 0.4): 52; [0.4, 0.8): 35.
+      - So the hunt matched states across Reynolds number at different y⁺, mostly in the outer log and outer region.
+        It did not only match neighbouring log-layer points. It never matched points within one flow at different
+        heights, because inside one channel the local state changes with height faster than the 5% box allows.
+    - **A trend under the pass.** The largest-δ pairs are systematic, not random. At matched inputs the
+      higher-Re_τ, higher-y⁺ member has the larger Π₁₂/ε (1.37-1.38 against 1.17). The inputs of that member also
+      sit at the edge of the box: b₁₁ is about 5% higher and η about 4% higher. Whether this is the gradient of G
+      across the 5% box or a non-local effect is not separated. A tighter box would decide it, but it would find
+      fewer pairs.
+    - **Data convention** (the coordinator's request). The Hoyas-Jiménez u'v' budget lists "p-strain" and "p-diff"
+      as separate columns, so the pressure-velocity term is split into pressure-strain and pressure diffusion. T10
+      used **p-strain alone** (column 5). The header defines only t-diff explicitly; the split is read from the
+      column names.
+    - **Row A32:** tested and holds in the form tested, within 20%, for the shear component of channel states at
+      y⁺ ≥ 30 across Re_τ 550-2000. Support is weak: one flow family, one component.
+
