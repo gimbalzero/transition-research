@@ -433,3 +433,24 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
    - Lesson for the line: before freezing, find where every max- or column-based normaliser actually sits in the data
      layout (structure only, not values).
 
+10. 2026-12-12, **T7s frozen** (A37 §3; A19), a re-freeze of T7r after amendment 9. The script is
+    `sketches/t7s_cell_torque_lower_layer.py`. Before freezing it was smoke-tested on synthetic columns only. There
+    are two changes and one addition; everything else is as T7r.
+    - *Lower layer.* Cells must lie between 0.05 H above the highest first fluid point of the nearby columns and
+      y_top. Here y_top is the first height above column j+1's lower-half \|R₁₂\| peak where \|R₁₂\| falls below
+      0.1 × that peak. A cell is kept if \|R₁₂\| at its centre is at least 0.1 × the lower-half peak. This removes
+      the core and the upper-wall layer.
+    - *Mask for (b).* All four corners need \|U,y + V,x\| ≥ 0.1 × \|U,y + V,x\| at column j+1's lower-half R₁₂
+      peak, i.e. the shear layer's own strain.
+    - *Added, ungraded:* the median over cases of rms(I_TB)/rms(I_T) and of corr(I_TB, I_T), per region, where
+      I_TB = I_T − I_N + I_NB.
+    - *Statistics and thresholds* are unchanged.
+      - (a) pass: median F_N ≤ 0.10 and median F_x ≤ 0.10. Fail: median F_N ≥ 0.30.
+      - (b) pass: median E ≤ 0.30. Fail: median E ≥ 0.70. If fewer than 5 cases have at least 5 valid cells,
+        (b) is "not evaluated".
+      - Resolution: the T7r rule.
+      - Regions: separated shear layer (U ≥ 0, within the lower layer); recirculation (U < 0); recovery not covered.
+    - *Disclosure.* The T7r log showed per-case F_N and F_x for the recirculation and for the mixed U ≥ 0 region.
+      T7s(a) for the recirculation is therefore close to a re-grade of a seen number; the lower-layer cut barely
+      touches the U < 0 cells. T7s(a) for the separated shear layer and the whole of T7s(b) have not been seen.
+
