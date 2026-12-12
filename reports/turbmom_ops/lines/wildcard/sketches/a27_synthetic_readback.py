@@ -4,6 +4,8 @@ exact self-similar balance dU/dt = -d(uv)/dy). S2: RM94 SHL05 case1 uvw.13. Trut
 Degraded: N in {15, 25, 40} points evenly over +-2 delta_omega about the stress peak; uv noise {0, 3, 6}% of peak; U noise 0.5%
 dU; seeds 0..19. Criteria V1, V2 as frozen."""
 import numpy as np
+import scipy, sys
+print(f'python {sys.version.split()[0]}, numpy {np.__version__}, scipy {scipy.__version__}')
 from scipy.special import erf
 import a24_common as C
 import a27_common as R
@@ -37,6 +39,14 @@ v1 = sum(x[4] <= 0.25 for x in passed) / len(passed) if passed else np.nan
 v2 = sum(not x[3] for x in bad) / len(bad) if bad else np.nan
 print(f"\nnoisy reads {len(noisy)}; passing R-rel {len(passed)}; V1 (passing reads within 25%) = {v1:.2f} (needs >= 0.90) -> {'HOLDS' if v1 >= 0.9 else 'FAILS'}")
 print(f"reads off by > 25% (incl. non-finite): {len(bad)}; V2 (of those, rejected by R-rel) = {v2:.2f} (needs >= 0.70) -> {'HOLDS' if v2 >= 0.7 else 'FAILS'}")
+def vv(sel):
+    pa = [x for x in sel if x[3]]; ba = [x for x in sel if x[4] > 0.25]
+    a = sum(x[4] <= 0.25 for x in pa) / len(pa) if pa else np.nan; b = sum(not x[3] for x in ba) / len(ba) if ba else np.nan
+    return a, b, len(sel), len(pa), len(ba)
+for lab, sel in (("measured-like (N 15-25, noise 3-6%)", [x for x in rows if x[1] in (15, 25) and x[2] > 0]),
+                 ("DNS-like (N 40, noise 0)", [x for x in rows if x[1] == 40 and x[2] == 0])):
+    a, b, n, npass, nbad = vv(sel)
+    print(f"split (coordinator addition): {lab}: reads {n}, pass R-rel {npass}, V1 {a:.2f}; off > 25% {nbad}, V2 {b:.2f}")
 if not (v1 >= 0.9): print("OUTCOME: V1 fails -> R-rel not sufficient; noisy/measured readings UNUSABLE; only noise-free readings count")
 elif v2 >= 0.7: print("OUTCOME: V1 and V2 hold -> R-rel ADOPTED")
 else: print("OUTCOME: V1 holds, V2 fails -> R-rel adopted, reported as conservative in the wrong direction")

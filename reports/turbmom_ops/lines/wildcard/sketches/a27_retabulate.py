@@ -1,6 +1,8 @@
 """Audition 27b (frozen at db38adc): re-tabulate every existing per-flow reading of facts 17-23 at the three windows with
 station and point counts, data class, and R-rel (finite at all three windows and max/min <= 1.3). No new data."""
 import numpy as np
+import scipy, sys
+print(f'python {sys.version.split()[0]}, numpy {np.__version__}, scipy {scipy.__version__}')
 import a24_common as C
 import a27_common as R
 rows = []
