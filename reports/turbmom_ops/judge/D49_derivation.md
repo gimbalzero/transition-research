@@ -45,3 +45,63 @@ WHAT THE ENTRY MAY CLAIM: on the measured 550/2000 channel means, the molecular-
 WHAT IT MAY NOT CLAIM: E1 as an exact source of the log length; "no constant"; "D47 source 4 exists"; "the operator does not supply the outer cap" for operators in general; that R3 concerns the stresses; that P1/P2 are discriminating blind tests as written.
 
 NOT CHECKED: the Zare et al., Butler & Farrell and Markeviciute & Kerswell texts; a direct computation of the l_m windows at 950/4200 (I did not run new code, so the 1.23 figure is an inference from the committed log); the sensitivity of the meanop envelope to disjoint lobes.
+
+## Report 2 (DERIVATION re-check, revision 2 at 2b5112b, 2026-12-12)
+
+```
+JUDGE REPORT  mode=DERIVATION  item=D49 (revision 2)  commit=2b5112be35cb63988397a44dd870058ab433ada6
+VERDICT: SOUND WITH LIMITS
+The Re_tau 2004 negative holds and converges. The Re_tau 546 "9%" does not hold, because it disappears under the window used before the sketch. Two smaller items remain: a failing λ_z number is still printed, and the measurement spread is never stated.
+
+WHAT I RAN AND READ
+- `tools/verify_logs.py --jobs 4 validation/turbmom_d49_operator_scale.py` in a detached worktree at 2b5112b, with .venv python. Result: "OK", exit 0. The worktree has been removed.
+- Read: derivations.md:4401-4499, the script, src/turbmom/meanop.py, STATE.md, lines.json, scoreboard.md, data/channel_dns/README.md and validation/turbmom_highre_wall_targets.log.
+- Recomputed by awk from the committed log: the window means under other lower edges of the log window.
+
+REPORT 1 FINDINGS
+1. E1: resolved (4425-4428). I re-checked the no-optimum argument: p''-β²p=0, p_y(0)=0, so p=0 and the gain is unbounded as y0→0.
+2. "No constant" and "D47 source 4": resolved. The Statement (4476-4477) disclaims both. STATE.md:8 still says "class statement on operators of the mean" (wording only).
+3. Convergence: resolved for l_m/w and w/y_c. I recomputed every row of the log's matrix (4 axes, worst change 1.5%), and the ratios derived from them (2004: 1.257-1.269; 546: 1.087-1.106) also stay within 2%. Open: see F2.
+4, 5, 7. P1, P2 and their forks: resolved, by withdrawal (4479-4483).
+6. Post-hoc choices: declared (B6, B7), with results without the filter. Window sensitivity is not reported: see F1.
+8. R2 wording: resolved (4461-4464, 4472-4477).
+9. Zare et al.: resolved. It is scoped to the covariance matrix, Re_tau 186 and one wavenumber pair, and kept out of the result (4410-4414). I did not read the paper.
+10. Wake S convention and R4: removed. Result 69 is now cited, and the far-field Y is varied (log part 3). Residue: see F4.
+11. Header and κ: resolved; the entry and log both say revision 2, and κ≈0.33 is gone from the entry.
+
+FINDINGS
+1. The Re_tau 546 gap is created by the window.
+   - Recomputed from the log (reference N, filter on), the log/core ratio of l_m/w against the lower edge of the log window is:
+     - Re 546: 1.003 (y+≥30, 8 optima); 1.054 (≥40); 1.083 (≥50); 1.095 (≥60, 2 optima).
+     - Re 2004: 1.162 (≥30); 1.221 (≥40); 1.26-1.27 (≥50 to ≥100).
+   - The y+≥60 edge was adopted after S5 (B6). Under the earlier y+≥30 window the 546 gap is zero.
+   - The entry says "9% apart" and adds only the two-optima caveat (4463-4464). It does not report this sensitivity.
+   - The 2004 conclusion survives every edge I tried, with a gap of 16% or more. The "21%" figure is specific to the window.
+2. A non-converged number is still printed. The λ_z/y_c row (4454) and R1's "about 4.5-5.6" (4457) quote numbers that fail the 2% rule at 2004: T +2.3% and modes +4.1% (log, final lines). This breaks 4445, "a number is kept only if every axis changes it by ≤2%". The mode-count axis also changes the number of log-window optima at 2004 from 17 to 15. So individual map points are not converged, only the window means.
+3. Measurement spread is not stated.
+   - The entry gives no uncertainty for the measured l_m.
+   - From committed data: the spread of l/d between independent sources at matched Re_tau is at most 3.2% (highre_wall_targets.log:62-69).
+   - The entry's core l_m agrees with that log's quadratic-fit estimate for HJ2000. At y/h≈0.5: 0.225×0.507≈0.114 against 0.1137. At y/h≈0.3: 0.0897 against 0.0879 (y differs slightly).
+   - So the 2004 gap is large against both the numerical error (≤0.6%) and the committed spread (about 3%). The entry should say so, not leave it implicit.
+4. Minor items:
+   - "21% apart (ratio 1.264)" uses the log value as the base; the same ratio is 26% above the core value. State the convention.
+   - B5 does not say that l_m is evaluated at y_c (script `lmsp(yc)`). That is a third analysis choice inside the "size definition" scope.
+   - The log prints "S N ... ratio 0.072 (public bands, Result 90: 0.78-1.02)". This contradicts "No spreading criterion is evaluated here" (4470).
+   - part2() is dead code.
+   - The near-wall w/y_c jumps from 1.76 to 3.90 between adjacent horizons at 2004, y+ about 19. This lies outside the windows but shows that the half-power width is discontinuous on the map.
+
+WHAT THE RESULT MAY CLAIM
+At Re_tau 2004, for the α=0, molecular-viscosity optimal response of the HJ2008 mean, mapped by B6, the following holds. l_m(y_c)/w is 0.283 in the window y+≥60, y/h≤0.15 and 0.224 in the window y/h 0.35-0.55. These are converged within 1% on four axes. Under every lower log edge from y+ 30 to 100, the ratio between the two windows is at least 1.16. This is well above the numerical error and above the committed DNS spread of about 3%. So one constant does not map w to l_m in both regions.
+
+WHAT IT MAY NOT CLAIM
+- Any gap at Re_tau 546.
+- That the 13% cross-Re log value rests on more than two optima at 546.
+- A λ_z/y_c range.
+- Anything for other size definitions, other evaluation points, oblique optima, eddy-viscosity operators or other Re_tau.
+- Anything about κ or a log-layer source.
+
+NOT CHECKED
+- The texts of Zare et al. 2017, Butler & Farrell and del Álamo & Jiménez.
+- Upper-edge sensitivity of the log window (I varied only the lower edge).
+- Statistical uncertainty of HJ2008 itself, which no committed file gives.
+```
