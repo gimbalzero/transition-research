@@ -69,3 +69,15 @@ The line continues, narrowed: no more textbook rows and no closure law for T. Ta
 reference table. The plan is `PLAN_torque_reference.md`, a draft for the discriminator and the judge; nothing has
 been run on DNS data. Its key new element is a closure-free noise floor from the exact identity
 ∬T dA = ∮(ΩU − ν∇Ω)·n ds. The selection-principle statement has gone to the coordinator for the prior-art agent.
+
+## 2026-12-12 ~21:10 UTC: R108 prepared, awaiting the GATE
+
+- Discriminator DESIGN (`discriminator/torque_reference_design.md`) has been read. Stage 1 is rewritten as the R108
+  reservation (`R108_reservation.md`).
+  - The question: can the committed DNS torque grade a closure at all, and where?
+  - Runs: R1 (manufactured fields on the real layouts), R2 (E_noise on the data), R3 (code-to-code, Xiao against
+    Krank).
+  - Controls, floor, gradeability, nulls; clusters CREST/MAIN with the cluster bootstrap.
+- Scripts are in `r108/`, committed at 521348b and not run.
+- Mode O is out, because the Xiao dissipation column is undefined (data fact).
+- Selection principle: no new version beyond the stability line's work; the slot stays empty.
