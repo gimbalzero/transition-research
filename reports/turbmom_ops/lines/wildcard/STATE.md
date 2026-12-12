@@ -1077,3 +1077,5 @@ the local layer state; hump and step differ at matched local state and line up b
 - hump slot or cavity not excluded;
 - hump region 1 reaches only about 0.074c above the wall (U_max may be truncated at x/c ≤ 0.73);
 - the step α = 6 (diverging roof) has its own pressure gradient.
+
+Process note: before this commit, the script was executed once with all output discarded (an unintended smoke run; exit 0, no numbers seen). The committed script is the one run for the verdict.
