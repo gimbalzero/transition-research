@@ -1,2 +1,4 @@
 f0 0.97 fs 0.6 Nslow 0.3 x1 0.5 Nwin 0.03: S_round/S_plane 1.02434
 f0 0.97 fs 0.6 Nslow 0.3 x1 0.7 Nwin 0.03: S_round/S_plane 1.02434
+f0 0.97 fs 0.6 Nslow 1.0 x1 0.5 Nwin 0.03: S_round/S_plane 1.00583
+f0 0.97 fs 0.6 Nslow 3.0 x1 0.5 Nwin 0.03: S_round/S_plane 1.00308
