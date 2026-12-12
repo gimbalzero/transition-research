@@ -20,6 +20,7 @@ number against the committed log to 1% relative or 0.1 absolute.
 | 61 | turbmom_unify_r61, turbmom_unify_r61_scorecard | PASS | 2026-12-10 ~06:30 | parent (worktree) | pytest 74 |
 | 64 | turbmom_round_wake_budget | PASS | 2026-12-10 ~07:00 | parent | ENV numpy 2.5.3 / scipy 1.18.1; 4 s compute |
 | 53 (wall jet row only) | turbmom_unify_length | DIFF | 2026-12-09 | parent | edge/y1/2 1.33 vs 1.75 and alpha sweep shifted: not step-converged, so that row is excluded from claims |
+| 53 (log made reproducible) | turbmom_unify_length | regenerated, nightly confirmation owed | 2026-12-12 | parent | nightly replay (issue #9) DIFFed on the same three unconverged lines. The script no longer prints them (alpha 0.01/0.03 scan values, the count of steps at the Picard cap, the Result 53 wall-jet edge and momentum drift) and says so in the log; log and json regenerated from scratch in a fresh worktree, pinned env, single-threaded. Every other number is unchanged within the replay tolerance, but the Result 53 marched wall-jet spreading values still moved between machines (0.1050/0.1043 to 0.1354/0.0876, inside the absolute tolerance only because they are small): they remain NOT CONVERGED (Result 105) and excluded from claims |
 | 62 | turbmom_r62_heldout, turbmom_r62_wakes | PASS | 2026-12-10 | parent | fresh worktree at c3705e0, pinned env; pytest 76 passed |
 | 63 | turbmom_unify_r63, turbmom_unify_r63_screen | PASS | 2026-12-10 | parent | same run as R62 |
 | 65 | turbmom_r65_cmu_state | PASS | 2026-12-10 | parent | fresh worktree at e6f3899, pinned env |

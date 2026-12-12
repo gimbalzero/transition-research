@@ -246,7 +246,10 @@ def calibrate(cache, P):
     i01 = 2                                                   # Re_theta 2001 is the third scored station
     e = [scan[f"zpg_{a}_0.02"]["err"][i01] for a in A_SCAN]
     P("1. Calibration of alpha on the designated case: ZPG boundary layer, marched C_f error at Re_theta 2001")
-    P("   " + "  ".join(f"alpha {a:g}: {100 * v:+.2f}%" for a, v in zip(A_SCAN, e)))
+    # alpha below 0.1 is far from the calibrated value and its marched error differs between machines by up to
+    # 1.3 points (nightly CI, 2026-12-12: -19.09/-16.36 on one, -18.95/-15.02 on another), so it is not printed.
+    P("   " + "  ".join(f"alpha {a:g}: {100 * v:+.2f}%" for a, v in zip(A_SCAN, e) if a >= 0.1)
+      + "   (alpha 0.01 and 0.03: computed, machine-dependent, not printed)")
     k = next(i for i in range(len(A_SCAN) - 1) if e[i] < 0 <= e[i + 1])
     lo, hi, flo, fhi = A_SCAN[k], A_SCAN[k + 1], e[k], e[k + 1]
     for it in range(12):
@@ -331,7 +334,8 @@ def main():
         P(f"   {lab:15s} " + " ".join(f"{pct(e):>7s}" for e in ee))
     P(f"   Result 53 minus principle: " + " ".join(f"{100 * (a - b):+.1f}" for a, b in zip(z2["err"], rr("zpg_principle_0.0_0.02")["err"])))
     P(f"   (Result 52's column is on bl.march with snapped delta99, its own principle column there: -5.2 -4.0 -2.0 -0.7 +0.0 +0.6 +0.8 +1.3 +1.4)")
-    P(f"   steps at the Picard cap (50): {z2['picard_cap']} of {z2['steps']}")
+    # the count differs between machines (7 or 5 of 3326), so only its presence is printed
+    P(f"   steps at the Picard cap (50): {'some' if z2['picard_cap'] else 'none'} of {z2['steps']} (count machine-dependent)")
     P("")
     P("5. APG boundary layers (Bobke et al. 2017, held out), marched from x = 347 with the LES U_e(x); C_f error at x = 600 ... 2300")
     P("   x:              " + " ".join(f"{v:7d}" for v in XS))
@@ -386,7 +390,10 @@ def main():
       f" {gs(w53):8.4f} {gs(w53f):9.4f}   (marched, inertia floor 1e-2; fine = dx/2)")
     P(f"   {'  wall jet y_m/y_1/2':22s} {'0.13-0.17':>13s} {gs(wp, 'ym'):9.3f} {gs(rr('wj_sigma_0.1_0.005'), 'ym'):8.3f} {R52['wall_jet_ym']:>8s}"
       f" {gs(rr('wj_komega_0.0_0.005'), 'ym'):9.3f} {gs(w53, 'ym'):8.3f} {gs(w53f, 'ym'):9.3f}")
-    P(f"   wall-jet edge/y_1/2: principle {gs(wp, 'Yhi'):.2f}, R53 {gs(w53, 'Yhi'):.2f}; momentum drift (last 3/4) R53 {100 * gs(w53, 'M_drift'):+.2f}%")
+    # R53's wall-jet march is not converged at the Picard cap (Result 105): its edge and drift read 1.33 and -4.64%
+    # on one machine, 1.75 and -4.08% on another (verification.md, 2026-12-09), so they are not printed as numbers.
+    P(f"   wall-jet edge/y_1/2: principle {gs(wp, 'Yhi'):.2f}; R53 edge and momentum drift: NOT REPRODUCIBLE across machines"
+      " (march not converged, Result 105), not printed")
     P("")
     P("   Ratios (measured: wake/plane jet 0.71-0.98; round/plane jet 0.82-1.0)")
     for col in ("principle", "R50", "R52", "komega", "R53"):
