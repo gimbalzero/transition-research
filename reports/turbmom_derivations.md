@@ -4599,14 +4599,16 @@ Pope, S. B. (1978), AIAA J. 16(3), 279-281 (Pope1978). Pope, S. B. (2000), Turbu
 Launder, B. E., Morse, A., Rodi, W. & Spalding, D. B. (1973), NASA SP-321, 361-422 (Launder1973). Kamke, E. (1932),
 Acta Math. 58, 57-85 (Kamke1932; wanted, not used in the final proof). D45 (class C), D46 (temporal reduction).
 
-## D51 (2026-12-12). Does the round jet spread faster than the plane jet for every local similarity closure whose eddy viscosity (or mixing length) does not increase outward? Status: CLASS STATEMENT, DRAFT for judge DERIVATION (line `wildcard`, attempt 3; number reserved by the coordinator 2026-12-12). For C_mono (members of D45's class C whose stress at fixed defect and gradient does not increase with y/y_½, with a regular axis), S_round/S_plane > 1 for any constants (proof), so every member fails the round/plane ratio row (0.82-1.0) at its committed upper edge. Extends D48 from defect-only shapes to position-dependent ones. Measured ν_t profiles used as position shapes are not covered (they rise locally, §7). Nothing frozen; no law proposed.
+## D51 (2026-12-12). Does the round jet spread faster than the plane jet for every local similarity closure whose eddy viscosity (or mixing length) does not increase outward? Status: CLASS STATEMENT, revision 1 after judge DERIVATION report 1 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D51_derivation.md`; fixes 1-6 applied); second opinion pending. Line `wildcard`, attempt 3. For C_mono (members of D45's class C whose stress at fixed defect and gradient does not increase with y/y_½, with a regular axis and well-posed similarity problems), S_round/S_plane > 1 for any constants (proof), so every member fails the round/plane ratio row (0.82-1.0) at its committed upper edge. Extends D48 from defect-only shapes to position-dependent ones. Measured ν_t profiles used as position shapes are not covered (they rise locally, §7). Nothing frozen; no law proposed.
 
 ### 1. Question and what this adds to D48
 
 D48 proved S_round > S_plane for C_f, the defect-only closures (stress a function of the defect f and its gradient,
-with no y/y_½ dependence). No local rule in use has that form: published algebraic shapes and the measured jet and
-boundary-layer ν_t depend on position and fall toward the turbulent front (Result 58). This entry covers those whose
-stress does not increase outward at fixed defect and gradient. Literature and the round-jet/plane-jet anomaly: as
+with no y/y_½ dependence). This entry adds position dependence: members whose stress does not increase outward at
+fixed defect and gradient, the shape measured ν_t profiles have away from the axis (Result 58; §7). The published
+classical forms (Prandtl 1942, ν_t ∝ b ΔU; the mixing length l = β b of Schlichting 1949) are written on the layer width b, not on y_½;
+they are outside class C (D45 §4) and not claimed here. Their recasts on y_½ are in C_f and covered by D48. The
+members listed in §4 are constructed examples; no published rule is claimed as a member. Literature and the round-jet/plane-jet anomaly: as
 D48 §1 (Pope 1978; Launder et al. 1973; Pope 2000, §5.4; prior-art report
 `reports/turbmom_ops/prior_art_reports/round_plane_class_statement.md`). No published ordering theorem for a class
 of local closures was found there.
@@ -4634,20 +4636,26 @@ continuous, strictly increasing in s, Φ(ξ, q, 0) = 0. Hypotheses:
   non-decreasing in ξ for every (q, s)). For an eddy viscosity ν_t = U_s y_½ N(ξ, f), T = N p and (M) reads
   "N(ξ, q) non-increasing in ξ for each q"; for a mixing length l = y_½ L(ξ, f), T = L² p², "L(ξ, q) non-increasing in ξ".
 - **(A) regular axis:** T(ξ, q, p) = N₀ pᵐ (1 + o(1)) as (ξ, q, p) → (0, 1, 0), for some N₀ > 0 and m > 0.
-- **(W) well posed:** for each S > 0 each jet's profile from f(0) = 1 is unique and depends continuously on S (for
-  example Φ locally Lipschitz in (q, s) for s > 0, uniformly in ξ on [0, 1]).
+- **(W) well posed (a hypothesis, not verified member by member):** for each S > 0 in a neighbourhood of S_p each
+  jet's similarity problem from f(0) = 1 has a unique solution, it reaches f = ½ at a finite position (for the plane
+  jet at S̃ = S_p(1 + ε) as well), and X(q), R(q) depend on S continuously, uniformly in q ∈ [0, ½]. A sufficient
+  condition is that Φ be locally Lipschitz in (q, s) for s > 0 uniformly in ξ on [0, 1], together with the axis
+  form (A) (for m > 1 the right-hand side is not Lipschitz at the axis, and uniqueness there rests on (A)).
+- Domain: T is needed for ξ ∈ [0, 1] only (the round jet reaches f = ½ at ξ = 1 and the plane jet at S̃ ≥ S_p no
+  later); D45's H2 is not kept (replaced by (W)); the theorem concerns members whose similarity problems have
+  solutions.
 - S > 0 (as D48).
 
 C_f satisfies (M) trivially; C_mono adds explicit position dependence at the price of (A) and (W).
 
-**Rules covered, with the reason** (each written in y/y_½ and the defect, constants arbitrary):
-| Rule | Form | (M) | (A) |
+**Constructed members** (examples; constants arbitrary; no published rule is claimed):
+| Member | Form | (M) | (A) |
 |---|---|---|---|
-| Prandtl (1942) constant exchange on y_½, Görtler, Reichardt | ν_t = c U_s y_½ | constant in ξ | N₀ = c, m = 1 |
-| Prandtl mixing length on y_½ | l = β y_½ | constant | N₀ = β², m = 2 |
-| intermittency-weighted eddy viscosity | ν_t = c U_s y_½ γ(ξ), γ non-increasing (e.g. an erf or Gaussian fall-off) | γ non-increasing | γ(0) > 0 |
-| intermittency-weighted mixing length | l = β y_½ γ(ξ)^a, a > 0 | as above | as above |
-| any of the above times a defect factor | N(ξ) M(f), N non-increasing, M > 0 continuous | yes | M(1) N(0) > 0 |
+| intermittency-weighted eddy viscosity | ν_t = c U_s y_½ γ(ξ), γ continuous, positive, non-increasing (e.g. an erf or Gaussian fall-off) | γ non-increasing | N₀ = c γ(0), m = 1 |
+| intermittency-weighted mixing length | l = β y_½ γ(ξ)^a, a > 0 | as above | N₀ = β² γ(0)^{2a}, m = 2 |
+| separable products | ν_t = U_s y_½ N(ξ) M(f), N non-increasing and positive, M continuous and positive | yes | N₀ = N(0) M(1), m = 1 |
+| (contained, already in D48) uniform ν_t and l = β y_½ on y_½ | constant in ξ | yes | yes |
+(W) is not verified member by member: it is a hypothesis for every member (§4).
 
 **Not covered:** everything outside D45's class C (D45 §4 table: profile functionals such as √τ_R, W, an edge
 width, Launder et al.'s y_G; transported fields; non-local operators; rules sensing ∂U/∂x, V or entrainment);
@@ -4657,7 +4665,7 @@ profile used as a function of the defect is in C_f and covered by D48.
 
 ### 5. Derived result
 
-**Theorem.** For every member of C_mono, S_round > S_plane.
+**Theorem.** For every member of C_mono whose plane- and round-jet similarity problems have solutions, S_round > S_plane.
 
 Proof. Notation of D48 §5: q = 1 − f ∈ [0, ½] (each profile is strictly decreasing, D48 §5 (i)); X(q) the
 position at which f = 1 − q; R(q) as in §2. With G(q, X, R) := 1/Φ(X, 1 − q, (1 − q) R) > 0,
@@ -4717,8 +4725,10 @@ class C). Also seen: D48 (statement, proof, check script and log); `validation/t
 
 **Measured ν_t as position shapes (check part 5).** Round jet (HCG 1994): ν_t/ν_t(ξ = 1) rises from 0.960 at ξ 0.2
 to 1.014 at 0.7, then falls. Plane jet (Gutmark & Wygnanski 1976): falls overall from 1.49 at ξ 0.2 to 1.0 at ξ 1,
-with local rises (0.2 → 0.3 by 0.3%, 0.5 → 0.7, 1.3 → 1.6) at the level of the data scatter. Neither meets (M) strictly; they are not
-claimed as members.
+with local rises (0.2 → 0.3 by 0.3%, 0.5 → 0.7 by 0.6%, and 1.3 → 1.6 by 17%). Neither meets (M); they are not
+claimed as members. Only ξ ≤ about 1 matters for the theorem (it uses q ≤ ½), where the plane jet's rises are small;
+the HCG near-axis values are ill-conditioned (−uv and dU/dr both vanish on the axis), so the round jet's rise from
+ξ 0.2 to 0.7 (5.6%) is itself uncertain.
 
 ### 8. Unresolved
 
@@ -4732,9 +4742,10 @@ claimed as members.
 `validation/turbmom_d51_cmono.py` (+ `.log`): (1) the axis asymptotics of step (i); (2) the ordering of steps
 (ii)-(iii) at S̃ = S_p(1 + ε), ε = 10⁻² and 0, for five named members; (3) 60 seeded random members of C_mono at
 two tolerances; (4) a member violating (M), reported only; (5) the measured ν_t profiles against (M).
-Results (log): (1) X/lead and R/((S/2) lead) at q = 10⁻⁶, 10⁻⁵, 10⁻⁴ lie in 0.968-1.000 and tend to 1 as q → 0
-for all five members, both jets; (2) R_round < R_plane and X_round > X_plane along q for all five members, at
-ε = 10⁻² (margins up to 10⁻³) and at ε = 0 (margins 10⁻⁶-10⁻⁵); (3) 60 random members 1.0143-1.1051, none ≤ 1,
+Results (log): (1) X/lead and R/((S/2) lead) at q = 10⁻⁶, 10⁻⁵, 10⁻⁴ lie in 0.968-1.000 and approach 1 as q
+decreases for four members; for the mixing-length member (l² ∝ 1 − 0.5ξ, m = 2) the value at q = 10⁻⁶ (0.996-0.997)
+is limited by the interpolation of X(q) and does not continue the trend, while 10⁻⁵ and 10⁻⁴ give 0.9996-0.9997; (2) R_round < R_plane and X_round > X_plane along q for all five members, at
+ε = 10⁻² (margins up to 10⁻³) and at ε = 0 (margins 10⁻⁶-10⁻⁵, at the interpolation resolution of the paths); (3) 60 random members 1.0143-1.1051, none ≤ 1,
 tolerance change ≤ 5.2·10⁻⁶; (4) the non-monotone member 1.00594 (not covered); (5) as §7.
 
 ### References

@@ -51,11 +51,11 @@ def path(kind, S, N, m, qg):
 named = {"nu ~ 1/(1 + 2 xi)": (lambda x, f: 1 / (1 + 2 * x), 1.0),
          "nu ~ exp(-xi^2) (1 + f)": (lambda x, f: np.exp(-x * x) * (1 + f), 1.0),
          "nu step down x0.1 at xi 0.5": (lambda x, f: 0.1 + 0.9 / (1 + np.exp((x - 0.5) / 0.02)), 1.0),
-         "l ~ 1 - 0.5 xi": (lambda x, f: max(1 - 0.5 * x, 0.05), 2.0),
+         "l^2 ~ 1 - 0.5 xi (mixing length)": (lambda x, f: max(1 - 0.5 * x, 0.05), 2.0),
          "nu ~ (1 + xi)^-3 exp(2 f)": (lambda x, f: (1 + x) ** -3 * np.exp(2 * f), 1.0)}
 
 # 1
-print("1. axis asymptotics (proof step i): ratios to the leading-order forms at q = 1e-6, 1e-5, 1e-4")
+print("1. axis asymptotics (proof step i): ratios to the leading-order forms at q = 1e-6, 1e-5, 1e-4\n   (values at q = 1e-6 are limited by the interpolation of X(q) on the solution grid; the trend is what is checked)")
 qs = np.array([1e-6, 1e-5, 1e-4])
 for nm, (N, m) in named.items():
     S = solve_S("plane", N, m); N0 = N(0.0, 1.0); beta = 1 + 1 / m; kap = (S / (2 * N0)) ** (1 / m) / beta
@@ -66,7 +66,7 @@ for nm, (N, m) in named.items():
 
 # 2
 qg = np.linspace(0.002, 0.5, 120)
-print("2. ordering along q (proof steps ii-iii): round at S_plane against plane at S_plane (1 + eps)")
+print("2. ordering along q (proof steps ii-iii): round at S_plane against plane at S_plane (1 + eps)\n   (the eps = 0 margins, 1e-6 to 1e-5, are at the interpolation resolution of the paths)")
 for nm, (N, m) in named.items():
     S = solve_S("plane", N, m)
     Xr, Rr = path("round", S, N, m, qg)
