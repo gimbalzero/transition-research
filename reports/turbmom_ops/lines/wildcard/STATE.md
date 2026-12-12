@@ -1984,3 +1984,22 @@ decision. One reading of it is logically informative even though the test cannot
   downstream half (1.34).
 - **To separate H1 from H2,** a fourth flow is still needed: either smooth, pressure-induced separation with no
   upstream acceleration (e.g. a long, slowly diverging diffuser), or a sharp edge preceded by strong acceleration.
+
+### Audition 19: H3 (layer age) on the hill's own stations. Declared before any code; screen-grade
+
+- **Reading.** a17's (F) full match unchanged (functions, attached reference, window 0.1 primary; 0.05 and 0.2
+  reported). The per-station statistic is the median of g_sep/g_wall over that station's matched points (≥ 10
+  matched).
+- **Stations.** Hill DNS Re_H 5600 and 10595, x/H 0.5, 1, 2, 3, 4 (stations 2-6).
+- **Age.** a = (x − x_sep)/θ₀, with x_sep from each file header (0.17 H at 5600, 0.20 H at 10595). θ₀ is the
+  momentum thickness of station 1 (x/H 0.05, crest), computed from the profile between the wall and the U_max point.
+- **H3 prediction.** The excess grows with age.
+- **Kill rule.** H3 dies if, at window 0.1:
+  - (a) the Spearman rank correlation between age and the station statistic, pooled over both Re (10 points), is
+    ≤ 0; or
+  - (b) at both Re, the youngest station's statistic is ≥ the oldest station's.
+  H3 survives only if neither holds.
+- **Reported, not scored:** the same statistic against age for the hump WRLES (θ₀ = 0.003c; x_sep 0.665) and the
+  curved step (θ₀ = θ at x/H 0.812 from the wall file), at their a18/a17 columns.
+
+Script: `sketches/a19_hill_age.py`, committed before its run.
