@@ -793,3 +793,43 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
     - **Row A28:** tested. In the outer-scaled form ε = u_τ³/h × f(y/h) it **holds to 8%** over Re_τ 550-5200. In the
       k-based form with an outer length it **drifts by 18-24%** (ungraded).
 
+23. 2026-12-12. **T12 frozen (A21: the thin-layer approximation).** Script `sketches/t12_thin_layer.py`, with the
+    synthetic check `sketches/t12_synthetic_check.py` and its log.
+    - *Blindness:* blind to values. Only the layout of the Coleman columns was looked at: 121 stations at
+      Δx ≈ 0.05 Y, a shared y grid, and P present in cases B and C.
+    - *Equation and terms.* The steady 2-D mean x-momentum equation is
+      U U_x + V U_y = −P_x + ∂_y(νU_y − R₁₂) − ∂_x R₁₁ + νU_xx.
+      The thin-layer form keeps U U_x + V U_y = −dP_e/dx + ∂_y(νU_y − R₁₂) and drops two terms:
+      - (i) ∂_x R₁₁;
+      - (ii) the change of the pressure gradient across the layer, P_x(y) − P_x(δ). The y-momentum equation ties this
+        to R₂₂ and to streamline curvature.
+
+      νU_xx is reported, ungraded.
+    - *Ratios*, per station over 0 < y ≤ δ₉₉.₅(x):
+      - F1 = rms ∂_x R₁₁ / rms ∂_y(νU_y − R₁₂);
+      - F2 = rms(P_x(y) − P_x(δ)) / rms ∂_y(νU_y − R₁₂).
+    - *Geometry.* The Coleman flow is a flat plate: separation is forced by suction and blowing on the top boundary.
+      **No wall curvature or slope enters.** The hills are not used here; their columns start at separation and carry
+      no P.
+    - *Regions*, by the surface C_f of each case: upstream of the first downward zero, the bubble (to the last upward
+      zero), and recovery.
+    - *Cases:* B and C are graded. Case A has no P, so it gets F1 only, ungraded.
+    - *Grade*, per region and case, on the medians over stations:
+      - **PASS:** F1 ≤ 0.10 and F2 ≤ 0.10.
+      - **FAIL:** either ≥ 0.30.
+      - A median within 8% of a line counts as NEAR.
+      - The base grid, the x-variant (stations ±2) and the y-variant (every other point) must agree on the grade.
+      - The region's verdict is the weaker of the two cases.
+    - *Synthetic check* (committed before it was run).
+      - Manufactured fields on case C's layout, against exact derivatives. They PASS in all three regions: F1 and F2
+        within 0.2% of reference.
+      - v1 crashed because of a sign error in the manufactured C_f, which left no bubble stations; it is kept as
+        `t12_synthetic_check_v1_CRASH.log`.
+      - The manufactured layer is smoother than a real separated layer. Resolution on real data is checked by the
+        grade-agreement rule, not by the synthetic check.
+    - *Meaning:*
+      - Pass in a region: thin-layer marching is consistent with the data there.
+      - Fail upstream: the adverse-gradient layer just before separation already violates the thin-layer form at a
+        level a marched solver cannot absorb.
+      - Fail in the bubble or recovery: expected, and this measures by how much.
+
