@@ -326,3 +326,19 @@ member of C_f is <= 1). Full class C: numerical only (minimisers 1.0028-1.0166; 
    a length from the turbulent region's hydraulic radius (b for a plane layer, b/2 for a round one) lowers the round
    jet in the right direction and the round wake in the wrong one. The round/plane distinction must interact with
    the jet/wake distinction (advection of the flow's own momentum, or history).
+
+3. **Layer scalars proportional to S cannot pass both jet ratio rows with a monotone factor** (paper, screen-grade
+   numbers). Candidate: the production-weighted mean-shear decay rate seen by fluid particles,
+   Lambda_bar = <(D ln|dU/dy|/Dt)/|dU/dy|> (Galilean invariant; distinguishes spatial from temporal evolution, D46):
+   plane -0.112, round -0.094, wake -0.153 at S 0.105 / 0.095 / 0.08. The order is right for both rows to first
+   order. But in similarity every such scalar is S times a shape constant (Lambda_hat: plane 1.067, round 0.989,
+   wake 1.913), so a factor phi(Lambda_bar) on a class-C base feeds back: S_i = K_i phi(S_i Lambda_hat_i). With
+   z = S Lambda_hat, each flow solves psi(z) = phi(z)/z = 1/(K_i Lambda_hat_i): plane 0.3017, round 0.3051, wake 0.3772.
+   The rows need z_round <= 0.927 z_plane and z_wake >= 0.986 z_plane, while psi_round and psi_wake both exceed
+   psi_plane: a monotone psi moves both the same way, so one row fails. Both pass only if psi has a local minimum
+   at the plane jet's state (a tuned, non-monotone phi with multiple roots). The same homogeneity argument covers the
+   layer-weighted extra strain (paper screen 2) and any power-law factor (exponent 1/(1 - n) amplifies the class-C
+   base for n < 1 and inverts it for n > 1). Dropped. **General lesson:** a flow-wide modifier that is itself
+   proportional to the spreading rate cannot fix the jet ratios monotonically; the modifier must carry information
+   not proportional to S (history, initial conditions, or a shape functional whose ratio between flows is not
+   fixed by similarity).
