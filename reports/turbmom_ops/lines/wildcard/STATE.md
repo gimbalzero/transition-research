@@ -987,3 +987,35 @@ Shared fact received after the I17 drop (HUNT `discriminator/hunt_hump_wall_leng
 
 This is consistent with step 0's outcome. A stress-transport model on the hump has to win through stress
 production in the curved separating layer, and the EB-SMC result shows that it did not. The I17 drop stands.
+
+## BENCHED (2026-12-12, coordinator; main 3fa1c7b)
+
+**Return condition** (the coordinator's): a charter whose a-priori test reproduces both the rise of τ/k across the
+Couette core (+0.034 from y/h 0.3 to 0.97, LM 500) and the channel τ/k with one constant set; or a charter aimed at
+a separated row and tested against committed hump or step profiles.
+
+**For a successor: state at bench time.**
+- **Delivered to main.** D45, D48 and D51 (class statements; second opinions still owed), and D52 (judged negative,
+  revision 3, SOUND WITH LIMITS; I16 closed).
+- **Carried facts** (screen-grade unless a judged entry is cited):
+  1. In the Couette core, τ/k is not a function of P/ε (D52 §5.4, judged). The link drifts by about 50% and A1 by
+     10-26%.
+  2. No single-energy local link fits channel and Couette together:
+     - τ/k = f(Sk/ε) fails, since P/ε = (τ/k)η moves the opposite way in the two flows;
+     - τ/⟨vv⟩ constant fails (audition 8);
+     - in the channel outer layer τ/k is flat while τ/⟨vv⟩ drifts, and the Couette core shows the reverse.
+  3. A signed superposition with a constant family structure ratio fails channel and Couette together (F2).
+  4. With measured inputs, Durbin-1993 elliptic relaxation of the uv redistribution (LRR-IP homogeneous part) makes
+     τ/k fall toward the Couette centre, not rise (I17). The uv budget is near-degenerate there (anomaly 2), so
+     closures of this type amplify errors.
+  5. The HO 2000 Couette budgets are internally inconsistent in the core (audit, main 9ce003e). The LM 500 budgets
+     are the reliable Couette ε data.
+- **Unverified and must be checked before any ledger use:** the Thiele & Jakirlić (2007, ERCOFTAC Bull. 75, Fig. 5)
+  figure readings for Manceau's EB-SMC on the hump (separation ≈ 0.67, reattachment ≈ 1.30 against 1.11; suction
+  ≈ 1.13 against 0.94; ±0.02 at best, with EB-SMC and LES sharing a symbol). Check them against the SIG15 workshop
+  cross-plots.
+- **Open, not pursued:**
+  - Townsend's active/inactive energy split as the missing second ingredient behind facts 2 and 3. It needs a rule
+    for the inactive energy: at least 21-40% of k in the Couette core and about 0 in the channel log layer.
+  - Charter B (I18, coherent motions resolved), which needs a 3-D solver.
+- **Sketches.** All are in `sketches/` with logs and are screen-grade: a1-a5, cmono, i12, i13, i16, a8, a9.
