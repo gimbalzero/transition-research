@@ -83,6 +83,26 @@ Re_tau 550 (too short a log layer, 0.25). So the optimal disturbance is about 1.
 relative to the log layer. A compromise a = 0.26 keeps |error| under 15% for y+ > 40 at both Re, but then
 kappa = a w/y_c is about 0.33, outside L1 (0.38-0.41). Drop the envelope width as the length.
 
+### I5 paper check (2026-12-12; no run) — the length from the width of the vorticity-bearing region
+
+Done on paper before any audition, as `requirements.md` asks. The statement "the length is set by the width of the
+region that carries the mean vorticity" has three readings, and each reduces to something already known:
+1. **One global width per layer** (l = c W, W = width where |dU/dy| exceeds a fraction of its peak). In a free layer
+   this is Prandtl's 1942 closure with a shape factor. In a channel W is the half-height for every y: l is constant,
+   so there is no log layer (fails L1 and the entry exam). The I8 statement does not save it: the scale is the layer
+   width, which is the wrong scale in the log layer.
+2. **A local width** (the distance over which the vorticity falls by a fixed factor, |Omega / dOmega/dy|). This is
+   von Karman's 1930 length kappa |U'/U''|: l = y in the log layer, but l -> 0 at the channel centre, where U' -> 0
+   and U'' is finite, while the measured l_m stays near 0.11 h. It is also backlog I7's equilibrium limit, killed on
+   `line/vortgrad` (2026-12-11).
+3. **Distances to the vorticity edges on either side** (Result 61's two-edge harmonic form with vorticity contours as
+   edges). Toward the centre of a channel the edge is the centreline. Toward the wall the vorticity rises, so there
+   is no edge unless the wall itself is counted as one, which is the wall distance. That is the incumbent (Result 61),
+   and D43 already found the width scaling in the separated shear layer "mixed".
+
+**Verdict: not auditioned.** I5 has no reading that is both new and free of wall distance. The useful part, a layer
+width in free shear, is Prandtl 1942 or Result 61's edge distance, both already tested. Recorded for the coordinator.
+
 ### I10 prior-art read (2026-12-12; no run) — forced linear response of the mean as the stress
 
 Backlog I10 (stress as the forced linear response of the mean flow, energy-neutral forcing) uses this line's tools,
