@@ -4398,7 +4398,7 @@ MRE mean profiles, would allow κ to be measured independently of E1.
 
 **8. Check script.** As before; E1, E2, the measured F and the curvature sensitivity. No prediction is evaluated.
 
-## D48 (2026-12-12). Does every local similarity closure spread the round jet faster than the plane jet? Status: DRAFT for judge DERIVATION (line `wildcard`, audition 4; number reserved by the coordinator 2026-12-12); candidate class statement, not judged. For the defect-only subclass C_f of D45's class C (scaled stress a function of the defect and its gradient only), S_round/S_plane > 1 for any constants (proof); for the full class C, numerically no member found at or below 1. Every member of C_f fails the round/plane row (0.82-1.0). Nothing frozen; no law proposed.
+## D48 (2026-12-12). For the defect-only local similarity closures C_f, does the round jet always spread faster than the plane jet? Status: CLASS STATEMENT, revision 1 after judge DERIVATION report 1 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D48_derivation.md`; fixes 1-6 applied; §10 round-wake corollary added for re-check). Line `wildcard`, audition 4; second opinion pending. For C_f (the defect-only members of D45's class C, with H2 dropped), S_round/S_plane > 1 for any constants (proof), so every member of C_f fails the round/plane ratio row (0.82-1.0) at its committed upper edge. Members of C with explicit position dependence are not covered (screen-grade sketches only, §8). Nothing frozen; no law proposed.
 
 ### 1. Question and literature
 
@@ -4441,10 +4441,13 @@ E5. Definitions match the scored rows: `src/turbmom/scorecard.py:944` forms the 
 
 ### 4. The class (in place of closure assumptions: the result is about every member)
 
-**C_f** (a subclass of D45's class C; same notation and hypotheses H1-H2): the scaled stress magnitude is
+**C_f**, the defect-only members of D45's class C with H2 dropped (same notation and H1): the scaled stress magnitude is
 g = T(f, −f′), with T continuous on [½, 1] × [0, ∞), T(q, 0) = 0, T strictly increasing in its second argument and
 unbounded. **No explicit dependence on ξ.** The inverse Φ(q, s), defined by T(q, Φ) = s, is then continuous and
-strictly increasing in s with Φ(q, 0) = 0. No Lipschitz condition is needed for this result.
+strictly increasing in s with Φ(q, 0) = 0, and jointly continuous in (q, s) (it is the inverse of a continuous function
+strictly increasing in its second argument; stated because the proof uses it in step (i)). No Lipschitz condition (D45's
+H2) is needed for this result; that is why C_f drops H2 and is not a subset of C as D45 defines it. S > 0 throughout:
+the similarity problems have positive spreading rates (f decreases, so S w > 0 is required by g > 0).
 
 Members: uniform ν_t = c U_s y_½; ν_t = U_s y_½ N(f) for any continuous N > 0 on [½, 1]; mixing length l = β y_½
 and l = y_½ L(f) with L > 0; T = N(f) pᵐ, m > 0. Membership check: write the stress in |U − U_ext|/U_s and the
@@ -4491,11 +4494,13 @@ Contradiction. Hence S_r > S_p. ∎
 Edge: the proof uses q ∈ [0, ½] only (f from 1 to ½, ξ from 0 to 1); the behaviour as f → 0 (q → 1) and beyond
 ξ = 1 does not enter.
 
-The infimum of S_r/S_p over C_f is 1, approached by top-hat-like members (check script part 5: 1.0017 at the last step).
+The theorem gives S_r/S_p > 1, hence inf ≥ 1. **Conjecture (not proved):** the infimum over C_f is 1, approached by
+top-hat-like members (check script part 5: 1.0255, 1.0097, 1.0044, 1.0017).
 
-**Corollary (rows).** Every member of C_f gives round/plane > 1, outside the row 0.82-1.0, for any constants. The
-two individual jet rows are not excluded (round 0.101 with plane 0.1005 lies inside both bands); the result is about
-the ratio row.
+**Corollary (rows).** Every member of C_f gives round/plane > 1, outside the committed row 0.82-1.0, for any
+constants. **Zero margin:** the bound coincides with the row's upper edge. The theorem fails the committed row edge
+only, not the measured jet bands: the two individual jet rows are not excluded (round 0.101 with plane 0.1005 lies
+inside both bands, ratio 1.005). Support for the edge: measured round/plane 0.85-0.94 (Result 18, `R18.md:26`).
 
 ### 6. Prediction (what would prove it wrong)
 
@@ -4515,6 +4520,9 @@ found, and why it does not bear on the theorem:
 | the principle and Results 52-54, 57, 60-63 (`turbmom_unify_*.log`, `turbmom_finite_eddy.log`, `turbmom_freeshear_*.log`, `turbmom_entrain_apriori.log`, `turbmom_heldout_r61.log`) | stress fraction τ/τ_R, distance to the region front, axis factor (r/R)^q, entrainment front, carried history | 0.41-0.97 (R61 0.81-0.82) | no (functionals of the profile and explicit position) |
 | Results 36, 41, 53, 54, 62, 65, 74, 90, 96, 97 and the scorecards (`turbmom_scorecard_k.log`, `turbmom_r62_wakes.log`, `turbmom_r65_cmu_state.log`, `turbmom_r74_kwidth.log`, `turbmom_r90_*.log`, `turbmom_r96_freeshear.log`, `turbmom_r97_freeshear.log`) | transported fields: k-ω 2006, SA, k-L, H-σ, the K series | k-ω 0.85; others as logged | no (transported fields) |
 
+Also seen (judge report 1): `validation/turbmom_scorecard_unified.log`, `validation/turbmom_r61_free_converged.log`
+(round and plane jet rates of the unified scorecard and of Result 61; neither closure is in C_f), and the prior-art
+report `prior_art_reports/neg_plane_round_jet.md`.
 Also seen: D45 (statement, check part 4: the top-hat family's round/plane → 1.0016), the prior-art report
 `round_plane_class_statement.md`, and the wildcard sketches a4_* (screen-grade). No committed member of C_f gives
 round/plane ≤ 1.
@@ -4522,7 +4530,8 @@ round/plane ≤ 1.
 ### 8. Unresolved
 
 - **Explicit position dependence (full class C).** With N(ξ, f) the plane jet's R equation depends on X and the
-  scalar comparison is not available. Screen-grade evidence only, not part of the claim (wildcard sketches a4_*):
+  scalar comparison is not available. **Screen-grade** sketch evidence only, not part of the claim (wildcard sketches
+  a4_*; the random-member and joint N(ξ, f) logs were empty when this was written):
   minimisers over N(ξ) reach 1.0059-1.0166, over N(f) 1.0028-1.0053, all on top-hat-like shapes; a member designed
   to exploit the non-monotone feedback reaches 1.0027. Whether some N(ξ, f) gives ≤ 1 is open.
 - **Margin.** The bound is the row's upper edge (1.0); the theorem excludes the ratio row, not the two jet rows.
@@ -4542,6 +4551,41 @@ profiles; at the plane jet's S, R_round < R_plane and X_round > X_plane along q 
 (uniform, ν_t ∝ f³, ∝ exp(8(f − 1)), constant mixing length, steps up and down at f = 0.8, gradient power 3),
 X_round(½) = 1.010-1.033; 60 random members 1.0117-1.1263, none ≤ 1, tolerance change ≤ 2.2·10⁻⁵; the top-hat
 family 1.0255, 1.0097, 1.0044, 1.0017.
+
+### 10. Corollary: the round wake (added after judge report 1; its own scope; a negative constraint only)
+
+**Identity first (exact, no closure).** Small-deficit far wakes, u = U_∞ − U_s(x) f(η), η = y/y_½ (plane) or
+r/r_½ (round), thin layer, high Reynolds number, τ = U_s² g(η). The momentum equation
+U_∞ ∂u/∂x = r^{−j} ∂(r^j τ)/∂r (j = 0 plane, j = 1 round), with U_s ∝ x^{−1/2}, y_½ ∝ x^{1/2} (plane) and
+U_s ∝ x^{−2/3}, r_½ ∝ x^{1/3} (round), integrates once (g = 0 on the axis by symmetry, r^j τ → 0) to
+
+    g(η) = S η f(η),   S = (U_∞/U_s) dy_½/dx  (plane)  or  (U_∞/U_s) dr_½/dx  (round),
+
+the same equation in both geometries (check script part 6, sympy: the residual of the PDE with this g is zero for
+both). The definitions are those of `sigma.similarity` (`round_wake`: a = 3, b = ξ, momentum N f′ = −S ξ f, "the
+plane wake's"; tests/test_scorecard.py checks the bit-for-bit identity).
+
+**Statement.** For every closure that gives the scaled stress as a fixed functional of the similarity profile
+computed without the axisymmetric metric — every member of D45's class C (local in ξ, f, f′), and every functional
+of f on η ≥ 0 with the plane measure dη (for example a stress-weighted width ∫|g| dη / max|g|) — the round and plane
+wake problems are the same problem, so S_round wake = S_plane wake exactly.
+
+**Scope.** Covered: class C (D45 §4, with H1-H2) and any functional of the profile that uses dη only. Not covered:
+functionals using the metric (r dr weights, areas, the round jet's G-type integrals applied to the wake); transported
+fields (the advection terms differ: a = 3 vs 2 in sigma.py); non-local operators in physical space (they see the
+metric); any closure using U_∞, which R1 excludes (D45 E4); finite deficit.
+
+**Comparison (after the identity).** Public band of the round/plane wake ratio: 2.6-9.4 (Result 62, from the
+measured round wake 0.27-0.68 and plane wake 0.072-0.103; also in RESTART.md). SEEN: Result 62, RESTART.md. Every
+covered closure gives 1. This is a negative constraint on a class, not a held-out test or a prediction; nothing is
+fitted. Result 62 found transported closures reach at most 1.4.
+
+**Consequence with D48 §5 and the paper note in the wildcard STATE (2026-12-12).** The round/plane jet row needs
+the round flow's eddy-viscosity level below the class-C value (D48), the round/plane wake row needs it 2.6-9.4 times
+above it. A closure whose round/plane difference is a factor of the geometry alone (a dimension-dependent constant, a
+hydraulic-radius length b/2 against b) multiplies the jet and the wake of the same geometry by the same factor and
+cannot pass both ratio rows. A metric-weighted functional of the profile is not excluded by this remark, because the
+jet and wake profiles differ; whether one can pass both rows is open.
 
 ### References
 

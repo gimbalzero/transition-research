@@ -7,7 +7,8 @@ src/turbmom/sigma.py; no solver is run on a benchmark row):
   3. the proof's ordering at the plane jet's S, for named members: R_round < R_plane and X_round > X_plane along
      q = 1 - f, and X_round(1/2) > 1;
   4. S_round/S_plane > 1 for 60 seeded random members of C_f at two tolerances;
-  5. the top-hat approach to 1 (N(f) large above f = 1 - delta).
+  5. the top-hat approach to 1 (N(f) large above f = 1 - delta);
+  6. section 10: the plane and round small-deficit wakes reduce to the same equation g = S eta f (sympy).
 Run: python validation/turbmom_d48_round_plane.py   (a few minutes, single thread)."""
 import warnings
 import numpy as np
@@ -108,3 +109,12 @@ for A_, d in ((1e1, 0.2), (1e2, 0.1), (1e3, 0.05), (1e4, 0.02)):
     N = lambda f, A_=A_, d=d: 1 + (A_ - 1) / (1 + np.exp(-(f - 1 + d) / (0.1 * d)))
     print(f"   A {A_:7.0f} delta {d:4.2f}: S_round/S_plane {solve_S('round', N, 1.0) / solve_S('plane', N, 1.0):.5f}")
 print("row: round/plane 0.82-1.00 (scorecard ratio:round_plane); theorem: every member of C_f gives > 1")
+
+# ---------- 6 (section 10) ----------
+xx, rr, Ui, Aa, Bb = sp.symbols("x r U_inf A B", positive=True)
+ff = sp.Function("f")
+print("6. small-deficit wakes: U_inf du/dx = r^-j d(r^j tau)/dr with u = U_s f(eta), tau = -U_s^2 S eta f(eta):")
+for nm, ju, jb, j in (("plane wake", sp.Rational(-1, 2), sp.Rational(1, 2), 0), ("round wake", sp.Rational(-2, 3), sp.Rational(1, 3), 1)):
+    Us = Aa * xx**ju; bw = Bb * xx**jb; Sw = sp.simplify(Ui / Us * sp.diff(bw, xx)); et = rr / bw
+    res = sp.simplify(Ui * sp.diff(Us * ff(et), xx) - sp.diff(rr**j * Us**2 * (-Sw * et * ff(et)), rr) / rr**j)
+    print(f"   {nm}: S = (U_inf/U_s) d(half-width)/dx = {Sw}; residual {res}")
