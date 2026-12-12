@@ -43,43 +43,85 @@
    step6   5.000 1.074 1.29 1.2862 0.7000 0.3105 0.0090  0.0090      0.47   32.9 +0.024 -0.04
    step6   6.000 0.984 1.11 1.4605 0.9000 0.3293 0.0090  0.0090      0.41   39.5 +0.021 +0.01
 
+thresholds (revision 1; F between the flows within x1.2 each, hump uv x1.2, step uv /0.9): s1, s2 1.92; l_m/delta 1.66
+
 2. joint exact match in (d_pk/delta, lambda): hump/step ratio at hump points inside the step hull (Delaunay linear interpolation)
-   delta_omega s1: n  5  median 2.39  range 1.18-3.26  at the uv error edge 1.99  counts (> 1.44)
-   delta_omega s2: n  5  median 2.78  range 1.18-3.27  at the uv error edge 2.32  counts (> 1.44)
-   b_uv        s1: n 11  median 2.12  range 1.21-2.40  at the uv error edge 1.76  counts (> 1.44)
-   b_uv        s2: n 11  median 1.39  range 1.03-2.41  at the uv error edge 1.15  EXCLUDED from the claim (<= 1.44)
-   theta_ml    s1: n  4  median 2.56  range 2.24-3.21  at the uv error edge 2.14  counts (> 1.44)
-   theta_ml    s2: n  4  median 3.14  range 2.89-3.73  at the uv error edge 2.62  counts (> 1.44)
+   delta_omega s1: n  5 (independent 2)  median 2.39  range 1.18-3.26  counts (> 1.92)
+      points x/c:ratio  0.700:1.18  1.026:3.26  1.050:2.16  1.075:2.45  1.100:2.39
+   delta_omega s2: n  5 (independent 2)  median 2.78  range 1.18-3.27  counts (> 1.92)
+      points x/c:ratio  0.700:1.18  1.026:3.27  1.050:2.78  1.075:2.84  1.100:2.53
+   delta_omega m: n  5 (independent 2)  median 1.81  range 1.09-1.90  counts (> 1.66)
+      points x/c:ratio  0.700:1.09  1.026:1.81  1.050:1.90  1.075:1.82  1.100:1.65
+   b_uv        s1: n 11 (independent 5)  median 2.12  range 1.21-2.40  counts (> 1.92)
+      points x/c:ratio  0.700:1.21  0.725:1.59  0.751:1.84  0.776:1.94  0.801:2.40  0.825:2.19  0.999:2.12  1.026:2.40  1.050:1.73  1.075:2.37  1.100:2.15
+   b_uv        s2: n 11 (independent 5)  median 1.39  range 1.03-2.41  NOT excluded (<= 1.92)
+      points x/c:ratio  0.700:1.03  0.725:1.05  0.751:1.31  0.776:1.28  0.801:1.52  0.825:1.33  0.999:1.41  1.026:1.73  1.050:1.39  1.075:2.41  1.100:1.93
+   b_uv        m: n 11 (independent 5)  median 0.97  range 0.84-1.57  NOT excluded (<= 1.66)
+      points x/c:ratio  0.700:0.94  0.725:0.84  0.751:0.96  0.776:0.92  0.801:0.99  0.825:0.90  0.999:0.97  1.026:1.14  1.050:1.05  1.075:1.57  1.100:1.31
+   theta_ml    s1: n  4 (independent 1)  median 2.56  range 2.24-3.21  counts (> 1.92)
+      points x/c:ratio  1.026:3.21  1.050:2.24  1.075:2.51  1.100:2.62
+   theta_ml    s2: n  4 (independent 1)  median 3.14  range 2.89-3.73  counts (> 1.92)
+      points x/c:ratio  1.026:3.73  1.050:2.89  1.075:2.99  1.100:3.29
+   theta_ml    m: n  4 (independent 1)  median 2.02  range 1.91-2.08  counts (> 1.66)
+      points x/c:ratio  1.026:2.08  1.050:1.97  1.075:1.91  1.100:2.08
+
+3b. joint exact match in (d_pk/delta, lambda, delta/R): hump/step ratio at hump points inside the step hull (Delaunay linear interpolation)
+   delta_omega s1: n  4 (independent 2)  median 2.21  range 1.08-2.65  counts (> 1.92)
+      points x/c:ratio  0.700:1.08  1.026:2.65  1.050:2.11  1.075:2.30
+   delta_omega s2: n  4 (independent 2)  median 2.61  range 1.08-2.65  counts (> 1.92)
+      points x/c:ratio  0.700:1.08  1.026:2.59  1.050:2.65  1.075:2.62
+   delta_omega m: n  4 (independent 2)  median 1.67  range 1.04-1.83  counts (> 1.66)
+      points x/c:ratio  0.700:1.04  1.026:1.60  1.050:1.83  1.075:1.75
+   b_uv        s1: n  7 (independent 4)  median 1.88  range 1.13-2.35  NOT excluded (<= 1.92)
+      points x/c:ratio  0.700:1.13  0.725:1.50  0.751:1.80  0.776:1.88  0.801:2.17  1.026:2.35  1.075:2.17
+   b_uv        s2: n  7 (independent 4)  median 1.28  range 0.97-2.12  NOT excluded (<= 1.92)
+      points x/c:ratio  0.700:0.97  0.725:1.01  0.751:1.28  0.776:1.24  0.801:1.34  1.026:1.70  1.075:2.12
+   b_uv        m: n  7 (independent 4)  median 0.91  range 0.82-1.45  NOT excluded (<= 1.66)
+      points x/c:ratio  0.700:0.91  0.725:0.82  0.751:0.96  0.776:0.91  0.801:0.91  1.026:1.10  1.075:1.45
+   theta_ml    s1: n  3 (independent 1)  median 2.43  range 2.32-3.18  counts (> 1.92)
+      points x/c:ratio  1.026:3.18  1.050:2.32  1.075:2.43
+   theta_ml    s2: n  3 (independent 1)  median 3.11  range 2.99-3.73  counts (> 1.92)
+      points x/c:ratio  1.026:3.73  1.050:2.99  1.075:3.11
+   theta_ml    m: n  3 (independent 1)  median 2.03  range 1.98-2.09  counts (> 1.66)
+      points x/c:ratio  1.026:2.09  1.050:1.98  1.075:2.03
 
 3. joint exact match in (d_pk/delta, lambda, dp/ds group): hump/step ratio at hump points inside the step hull (Delaunay linear interpolation)
    delta_omega s1: 1 matched points (< 3): not scored
    delta_omega s2: 1 matched points (< 3): not scored
+   delta_omega m: 1 matched points (< 3): not scored
    b_uv        s1: 2 matched points (< 3): not scored
    b_uv        s2: 2 matched points (< 3): not scored
+   b_uv        m: 2 matched points (< 3): not scored
    theta_ml    s1: 0 matched points (< 3): not scored
    theta_ml    s2: 0 matched points (< 3): not scored
+   theta_ml    m: 0 matched points (< 3): not scored
 
-4. single-group matching, s1 (interpolation in the group; collapse = all ratios in [0.8, 1.2])
-   delta_omega g1  : n 14  median 2.55  range 1.24-3.44
-   delta_omega g2  : n 12  median 1.95  range 0.97-3.20
-   delta_omega g3  : n  8  median 1.66  range 1.20-2.02
-   delta_omega g4  : n 16  median 1.83  range 0.82-3.32
-   delta_omega age : n  4  median 1.30  range 0.94-1.50
-   b_uv        g1  : n 17  median 2.24  range 1.20-3.35
-   b_uv        g2  : n 12  median 1.95  range 0.97-3.20
-   b_uv        g3  : n  6  median 1.49  range 1.13-1.69
-   b_uv        g4  : n 16  median 1.64  range 0.82-2.90
-   b_uv        age : n  4  median 1.30  range 0.94-1.50
-   theta_ml    g1  : n 10  median 2.98  range 1.14-4.60
-   theta_ml    g2  : n 12  median 1.95  range 0.97-3.20
-   theta_ml    g3  : n  8  median 1.67  range 1.40-2.18
-   theta_ml    g4  : n 17  median 1.79  range 0.81-2.81
-   theta_ml    age : n  4  median 1.30  range 0.94-1.50
+2L. leave-one-out error of the step interpolation in (g1, g2), s1 (|predicted/measured - 1|, step points inside the hull of the rest):
+   delta_omega: n 8  median 0.16  max 0.48
+   b_uv       : n 10  median 0.20  max 0.49
+   theta_ml   : n 8  median 0.15  max 0.44
+
+4. single groups, scored as an exclusion (median s1 ratio > 1.92); interpolation in the group:
+   delta_omega g1  : n 14  median 2.55  range 1.24-3.44  excluded
+   delta_omega g2  : n 12  median 1.95  range 0.97-3.20  excluded
+   delta_omega g3  : n  8  median 1.66  range 1.20-2.02  NOT excluded
+   delta_omega g4  : n 16  median 1.83  range 0.82-3.32  NOT excluded
+   delta_omega age : n  4  median 1.30  range 0.94-1.50  NOT excluded
+   b_uv        g1  : n 17  median 2.24  range 1.20-3.35  excluded
+   b_uv        g2  : n 12  median 1.95  range 0.97-3.20  excluded
+   b_uv        g3  : n  6  median 1.49  range 1.13-1.69  NOT excluded
+   b_uv        g4  : n 16  median 1.64  range 0.82-2.90  NOT excluded
+   b_uv        age : n  4  median 1.30  range 0.94-1.50  NOT excluded
+   theta_ml    g1  : n 10  median 2.98  range 1.14-4.60  excluded
+   theta_ml    g2  : n 12  median 1.95  range 0.97-3.20  excluded
+   theta_ml    g3  : n  8  median 1.67  range 1.40-2.18  NOT excluded
+   theta_ml    g4  : n 17  median 1.79  range 0.81-2.81  NOT excluded
+   theta_ml    age : n  4  median 1.30  range 0.94-1.50  NOT excluded
 
 5. age sensitivity to the hump theta0 (0.002-0.004 c), s1, delta_omega:
    theta0 0.002: n 2  median 1.26
    theta0 0.003: n 4  median 1.30
    theta0 0.004: n 6  median 1.19
 
-summary: readings that count against the class (raw median > 1.44): ['2.delta_omega/s1', '2.delta_omega/s2', '2.b_uv/s1', '2.theta_ml/s1', '2.theta_ml/s2']
-         readings excluded: ['2.b_uv/s2']
+summary: joint readings that exclude: ['2:delta_omega/s1', '2:delta_omega/s2', '2:delta_omega/m', '2:b_uv/s1', '2:theta_ml/s1', '2:theta_ml/s2', '2:theta_ml/m', '3b:delta_omega/s1', '3b:delta_omega/s2', '3b:delta_omega/m', '3b:theta_ml/s1', '3b:theta_ml/s2', '3b:theta_ml/m']
+         joint readings scored but not excluding: ['2:b_uv/s2', '2:b_uv/m', '3b:b_uv/s1', '3b:b_uv/s2', '3b:b_uv/m']

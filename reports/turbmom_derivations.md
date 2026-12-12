@@ -5150,170 +5150,217 @@ Papers used here and not yet in the register:
 - Chen, H. C. & Patel, V. C. (1988), AIAA J. 26, 641-648. Not read.
 - Durbin (v2f) and Menter (1993), as in the prior-art report.
 
-## D53 (2026-12-12). Is the stress in a separated shear layer a function of the local layer state? Status: OPEN (class statement, not a law; for judge DERIVATION). Line `wildcard`, backlog I20, audition 10 (screen-grade, SURVIVED by its declared rule; re-checked by the coordinator at 593dcde). **Claim, scoped to what is matched:** no closure whose separated-layer stress measure is a single-valued function F of the wall proximity d_pk/δ and the velocity ratio λ, jointly, reproduces the committed hump and step data within ±20%. This holds for three widths with −uv_pk/ΔU², and for two of the three with ν_t/(ΔU δ), at the PIV error edge. The same holds for each of the single groups d_pk/δ, λ, (δ/ΔU²)dp/ds and δ/R taken alone. The pressure-gradient group cannot be matched jointly with the other two on these data (it overlaps at 0-2 points) and is named the open residual. Nothing frozen; no law proposed.
+## D53 (2026-12-12). On committed hump and step data, is the separated-layer stress measure (−uv_pk/ΔU², ν_t/(ΔU δ) or l_m/δ) one function of the wall proximity d_pk/δ and the velocity ratio λ jointly? Status: OPEN, revision 1 after judge DERIVATION report 1 (UNSOUND: scope and text; `reports/turbmom_ops/judge/D53_derivation.md`). Class statement, not a law. Line `wildcard`, backlog I20, audition 10 (screen-grade, SURVIVED its declared rule; replayed by the coordinator at 593dcde). Nothing frozen; no law proposed.
+
+**Claim.** On the Greenblatt 2006 hump 2-D PIV and the Driver & Seegmiller 1985 step LDV, no single function F of
+(d_pk/δ, λ) gives the stress measures of both flows to within a factor of 1.2 of each. This holds for:
+- −uv_pk/ΔU² with δ = δ_ω, b_uv and θ_ml;
+- ν_t/(ΔU δ) and l_m/δ with δ = δ_ω and θ_ml.
+
+It holds with a +20% hump uv error and a −10% step uv error. It also holds jointly with the curvature group δ/R,
+for δ_ω and θ_ml.
+
+**Where the evidence sits.** For δ_ω and θ_ml it rests on the reattachment end of the hump (x/c 1.03-1.10): four
+adjacent columns, about one independent sample. The one early-layer match (x/c 0.70) is not above the threshold.
+
+**What is not excluded.**
+- The b_uv readings of ν_t and l_m. l_m/b_uv agrees between the flows: median ratio 0.97.
+- Single-group rules in the pressure-gradient or curvature group.
+- The pressure gradient jointly with (d_pk/δ, λ), which cannot be tested here.
 
 ### 1. Question and literature
 
-Is the shear stress in a separated shear layer fixed by the layer's local state? By local state is meant the mean
-flow at the station, the wall distance, and the layer's own same-station quantities. Or does it need a history
-(transported) variable? The test cases are the NASA hump (Greenblatt et al. 2006, 2-D PIV) and the backward-facing
-step (Driver & Seegmiller 1985, α = 0 and 6°). The scout's anomaly 1 (`ideas/scout_2026-12-12d.md`, main 46ae0a8)
+The question is whether the stress in a separated shear layer is fixed by the same-station layer quantities
+(d_pk/δ, λ, ΔU, δ). The alternative is that it needs something else: another local group, a non-local quantity or a
+history (transported) variable. The test cases are the NASA hump (Greenblatt et al. 2006, 2-D PIV) and the
+backward-facing step (Driver & Seegmiller 1985, α = 0 and 6°). The scout's anomaly 1 (`ideas/scout_2026-12-12d.md`)
 found a 2-3x difference at similar d_pk/δ_ω and λ.
 
-Literature. Every item below is cited from memory and is **unread** unless marked. The prior-art agent can be run
-on request.
-- Bradshaw (1966), JFM 26: a mixing layer develops from its initial boundary layer over hundreds of θ0 (unread).
-- Chandrsuda & Bradshaw (1981), JFM 110: the reattaching shear layer behind a step; stress and structure change as
-  the layer approaches the wall (unread).
+Literature (all items from memory and **unread**; the prior-art agent has not been run):
+- Bradshaw (1966), JFM 26: a mixing layer develops from its initial boundary layer over hundreds of θ0.
+- Chandrsuda & Bradshaw (1981), JFM 110: the reattaching shear layer behind a step.
 - Castro & Haque (1987), JFM 179: a shear layer bounding a separation bubble carries higher stresses than a plane
-  mixing layer (unread).
-- Mehta (1991), Exp. Fluids 10: initial-condition (splitter-wake) effects on plane mixing layers. The data are
-  committed (`data/mixing_layer_mehta1991`); its README was read, the paper was not.
+  mixing layer.
+- Mehta (1991), Exp. Fluids 10: initial-condition effects in plane mixing layers. The data are committed in
+  `data/mixing_layer_mehta1991`; the README was read, the paper was not.
 
-Read together, these say that separated-layer stress depends on upstream history and on the separation geometry. As
-far as we know, no published work tests a local-state functional against two separated flows at matched local
-groups.
+Revision 0 had a novelty sentence. It is dropped (judge finding 8).
 
-### 2. Governing equations and definitions
+### 2. Definitions and the class
 
-The equations are the mean momentum and continuity equations of 2-D incompressible flow. No closure is used.
+The equations are the 2-D incompressible mean momentum and continuity equations; no closure is used. At each column
+(hump PIV column at fixed x; step LDV profile):
 
-At each column (a hump PIV column at fixed x, or a step LDV profile):
-- **Stress quantities.**
+- **Stress and velocity.**
   - ΔU = U_max − U_min.
   - The stress peak k_pk = argmax(−uv).
-  - ν_t = −uv_pk / (∂U/∂y)_pk, with 1-2-1 smoothing of ∂U/∂y.
+  - (∂U/∂y)_pk is taken with 1-2-1 smoothing.
+  - ν_t = −uv_pk/(∂U/∂y)_pk.
+  - l_m = √(−uv_pk)/(∂U/∂y)_pk.
 - **Widths.**
   - δ_ω = ΔU / max ∂U/∂y, taken above the U_min point.
-  - b_uv = the extent where −uv > ½ peak.
+  - b_uv: the extent where −uv > ½ peak.
   - θ_ml = ∫_{U_min}^{U_max} (U − U_min)(U_max − U)/ΔU² dy.
-- **Measures.** s1 = −uv_pk/ΔU²; s2 = ν_t/(ΔU δ).
-- **Local groups.**
-  - g1 = d_pk/δ, where d is the distance from the stress peak to the wall: the hump surface (`Coords_backend.dat`),
-    the hump floor for x/c > 1, or the step floor.
+- **Measures.** s1 = −uv_pk/ΔU²; s2 = ν_t/(ΔU δ); m = l_m/δ.
+- **Groups.**
+  - g1 = d_pk/δ. Here d is the wall distance of the peak: from the hump surface, from the floor for x/c > 1, and from
+    the step floor.
   - g2 = λ = ΔU/(U_max + U_min).
-  - g3 = (δ/ΔU²) dp/ds, with dp/ds = ½ dC_p/dx from the wall C_p.
-  - g4 = δ/R, with 1/R = dφ/dx and φ = atan(V/U) at the stress peak.
-- **Age.** a = x_s/θ0. On the hump, x_s = x − 0.665c and θ0 = 0.003c (range 0.002-0.004c). On the step, x_s = x and
-  θ0 is the momentum thickness at x/H = −4 (Pitot table): 0.150 H at α = 0 and 0.152 H at α = 6°.
+  - g3 = (δ/ΔU²) dp/ds, with dp/ds = ½ dC_p/dx at the wall.
+  - g4 = δ/R, with 1/R = dφ/dx, where φ = atan(V/U) at the stress peak.
+- **Age.** a = x_s/θ0. On the hump, x_s = x − 0.665c and θ0 = 0.003c (range 0.002-0.004). On the step, θ0 is taken
+  at x/H = −4: 0.150 H for α = 0 and 0.152 H for α = 6.
 
-**The class C_loc.** Every closure in which the separated-layer measure (s1 or s2, for a stated width) is
-s = F(g1, g2) for one function F that does not depend on the flow. The class contains:
-- every algebraic rule whose length or eddy viscosity in the layer is set by d, δ, ΔU and λ at the station: R61-type
-  lengths, Prandtl 1942 and Clauser layer eddy viscosities, the mixing length with a layer-scaled length, and
-  algebraic stress models with such a length;
-- with g3 and g4 taken singly, the same rules with a local pressure-gradient or curvature correction.
+**The class C_loc(δ, s)** is every rule whose separated-layer output s ∈ {s1, s2, m}, for the stated width δ, is
+s = F(g1, g2) with one flow-independent F. Wall distance enters only through g1.
 
-How wall distance enters: only through g1. A rule that uses d in another combination is in C_loc if that
-combination is a function of (g1, g2) at the stress peak.
+Members, pruned to what the measures test:
+- algebraic eddy-viscosity rules with ν_t = ΔU δ · F(g1, g2) (tested by s2);
+- mixing-length rules with l_m = δ · F(g1, g2) (tested by m);
+- stress-scaling rules with −uv_pk = ΔU² F(g1, g2) (tested by s1).
 
-### 3. Exact consequences (check script part 0, sympy)
+R61's length in a separated layer belongs to the mixing-length member only if it reduces to δ · F(g1, g2) there,
+which is not shown. Not covered:
+- rules corrected by g3 or g4 jointly. The exception is the (g1, g2, g4) test below;
+- other widths;
+- other local groups, such as Reynolds number or extra strain rates;
+- algebraic stress models in general;
+- non-local rules (elliptic or integral) that are not transported.
 
-**E1 (invariance).** Every measure and group is invariant under the separate rescaling of each experiment:
-U → aU, lengths → bL, p → a²p, uv → a²uv (log lines 1-8, all 0). So hump (scales c, U_∞) and step (scales H,
-U_ref) are compared without shared reference scales.
+### 3. Exact consequences
 
-**E2 (the matching argument; logic, not computed).** If s = F(g) for one F, then at equal g in the two flows the
-measured s must be equal. Up to the data error, the hump/step ratio of s at matched g is therefore 1. A matched
-ratio outside [0.8, 1.2] after allowing for the error excludes every F in C_loc for that (width, measure).
+**E1 (invariance; check script part 0, log lines 1-8, all 0).** Every measure and group is invariant under each
+experiment's own rescaling: U → aU, lengths → bL, p → a²p, uv → a²uv. So the two experiments can be compared
+without shared reference scales.
 
-### 4. Assumptions of the data step (none is a closure; these are assumptions of the test)
+**E2 (the matching argument; logic).** Suppose s = F(g) for one F and F reproduces each flow within a factor of 1.2.
+Then at equal g the true ratio s_hump/s_step lies in [1/1.44, 1.44]. A measured ratio excludes C_loc for that
+(δ, s) only if it exceeds 1.44 times the worst-case data error factor (§4).
 
-| # | Assumption | Where it should fail | Effect |
+### 4. Error budget and threshold (judge findings 1, 5, 6)
+
+- **Hump uv.** The PIV uv error is up to 20%. The source warns, more strongly (`data/hump_greenblatt2006_2dpiv/
+  README.md` lines 59-61, quoting the source README): the turbulence data "should not be taken as absolute levels,
+  but rather should be used to assist in qualitative evaluation of turbulence models". D53 does rest on absolute hump
+  uv levels.
+- **Step uv.** The LDV error is taken as up to −10%. The ±10% band is the one used elsewhere for this LDV; the
+  README's 2-2.6% sampling error is a lower bound. A 10% band is an assumption, not a measured error.
+- **Threshold.** For s1 and s2, 1.44 × 1.2/0.9 = **1.92**. For m, where uv enters as a square root,
+  1.44 × √(1.2/0.9) = **1.66**.
+- **Interpolation (A-D3).** The error is not budgeted. Leave-one-out on the step surface in (g1, g2) gives a median
+  of 15-20% and a maximum of 44-49% (log lines 99-102). The step surface rests on 16 points, and a single wrong
+  interpolated value can move one matched ratio by up to about 1.5x. Medians are used for this reason, and the
+  per-point ratios are printed.
+- **Dating (judge finding 6).** The 1.44 threshold of revision 0 was set at 42ed390 (16:58:33). That was after the
+  audition verdict and its post-hoc log at 593dcde (16:57:13), which showed b_uv/s2 at 1.46 raw and "1.22 if 20%
+  high". The thresholds of this revision (102e709) were set after revision 0's numbers and the judge's report had
+  been seen. None of these thresholds is blind.
+- **If the hump levels are biased beyond 20%.** The δ_ω and θ_ml s1 readings stand until the bias exceeds
+  2.39/(1.44/0.9) − 1 ≈ 49% and 2.56/1.6 − 1 ≈ 60% respectively, holding the step error at −10%. If the hump uv is
+  only qualitatively right, the claim reduces to a statement about the measured data set, not about the flow.
+
+### 5. Results (check script, revision 1, log lines 46-126)
+
+**Joint (g1, g2)** (log lines 48-66). Each entry is n (independent samples), median, range and verdict. The
+thresholds are 1.92 for s1 and s2, and 1.66 for m.
+
+| width | s1 | s2 | m = l_m/δ |
 |---|---|---|---|
-| A-D1 | The PIV −uv is correct within ±20% (source README); the step LDV within its stated accuracy | systematic PIV bias | the claim threshold is set at the edge: raw ratio > 1.44 = 1.2 × 1.2 |
-| A-D2 | The measured widths resolve the layer | step b_uv quantised by the 0.1 H profile spacing; hump region 1 reaches only 0.074c above the wall (U_max may be cut at x/c ≤ 0.73) | b_uv readings are the weakest |
-| A-D3 | F is continuous, and the step points sample it well enough for linear (Delaunay) interpolation in (g1, g2) | where the step has few points (the hull has 16 points) | ratios are taken only inside the step hull |
-| A-D4 | The hump layer is a separated shear layer and is not seeded by the open slot or cavity at x/c ≈ 0.65 | if the cavity seeds the layer (scout frame note 2) | then the hump/step difference could be an inflow effect; that is still non-local, but the reason changes |
-| A-D5 | θ0 on the hump is 0.003c, within ×2 | age only | age readings are reported over 0.002-0.004c |
+| δ_ω | 5 (2), 2.39 (1.18-3.26), excludes | 5 (2), 2.78, excludes | 5 (2), 1.81 (1.09-1.90), excludes |
+| b_uv | 11 (5), 2.12 (1.21-2.40), excludes | 11 (5), 1.39, **not** excluded | 11 (5), **0.97** (0.84-1.57), **not** excluded |
+| θ_ml | 4 (1), 2.56 (2.24-3.21), excludes | 4 (1), 3.14, excludes | 4 (1), 2.02, excludes |
 
-These are recorded here and have not been added to the ledger. They are assumptions of a data test, not closure
-assumptions.
+**Joint (g1, g2, g4), curvature** (log lines 68-86):
+- δ_ω: s1 2.21, s2 2.61 and m 1.67 all exclude (n 4, 2 independent).
+- θ_ml: all three exclude (n 3, 1 independent).
+- b_uv: none excludes (s1 1.88).
 
-### 5. Derived results (check script parts 2-5)
+**Joint (g1, g2, g3), pressure gradient** (log lines 88-97): 0-2 matched points, not scored. This is the open
+residual.
 
-**Joint exact match in (g1, g2)** (log lines 46-52): the hump/step median ratio at hump points inside the step hull.
+**Single groups** (log lines 104-119), scored as an exclusion at 1.92 for s1:
+- g1 and g2 exclude for all three widths (medians 1.95-2.98).
+- g3 (1.49-1.67), g4 (1.64-1.83) and age (1.30) do not exclude.
+- The [0.8, 1.2] collapse test of revision 0 is dropped as an exclusion.
 
-| width | s1: n, median (range), at the edge | s2: n, median (range), at the edge |
-|---|---|---|
-| δ_ω | 5, 2.39 (1.18-3.26), 1.99 | 5, 2.78 (1.18-3.27), 2.32 |
-| b_uv | 11, 2.12 (1.21-2.40), 1.76 | 11, 1.39 (1.03-2.41), 1.15: **excluded** |
-| θ_ml | 4, 2.56 (2.24-3.21), 2.14 | 4, 3.14 (2.89-3.73), 2.62 |
+**Age** (log lines 121-124): 1.19-1.30 over θ0 0.002-0.004c, with n 2-6.
 
-Five of six readings exceed 1.44 raw, i.e. 1.2 at the error edge. The b_uv/s2 reading does not, so it is excluded
-from the claim; it is not dropped silently. Under audition 10's binned match it was 1.46; the exact match gives 1.39.
-All counts are small (4-11 matched hump points).
+**Where the evidence sits (judge finding 4).**
+- For δ_ω and θ_ml, every excluding match is at hump x/c 1.026-1.100: four adjacent columns 0.025c apart, with
+  δ_ω ≈ 0.08c. That is about one independent sample at the reattachment end.
+- The one early-layer match (x/c 0.70, region 1, possibly truncated by A-D2) is 1.18 (s1), 1.18 (s2) and 1.09 (m),
+  all inside the error.
+- For b_uv/s1, matches run through the early layer at x/c 0.70-0.83, and the ratio grows downstream: 1.21, 1.59,
+  1.84, 1.94, 2.40, 2.19. The early points (x/c ≤ 0.75) are below 1.92.
+- So the exclusion is mainly a result about the reattaching end of the hump layer. In the young layer the two
+  flows are not shown to differ.
 
-**Joint match including g3** (log lines 54-60): 0-2 points inside the 3-D hull. It cannot be scored on these data:
-the step's wall pressure gradient is near zero, while the hump's is 0.1-1.2. **The pressure gradient is the open
-residual.** Taken singly, g3 leaves the ratio at 1.49-1.67 (n 6-8, log lines 65, 70, 75), above 1.44 but with the
-thinnest overlap. A rule F(g1, g2, g3) is **not** excluded by this entry.
+**The seed, reported as data-step output and not as a claim:** with the b_uv width, the mixing length l_m/b_uv is
+the same in both flows at matched (g1, g2), median ratio 0.97 (0.84-1.57), and 0.91 with curvature added. A
+mixing-length rule l_m = b_uv · F(g1, g2) is consistent with both data sets. It is **not** excluded, and it is the
+local candidate that survives on these data.
 
-**Single groups, s1** (log lines 62-77): no group collapses both flows within ±20%. The medians are 2.24-2.98 (g1),
-1.95 (g2), 1.49-1.67 (g3) and 1.64-1.83 (g4). Individual matched ratios reach down to 0.81-0.97 for g2 and g4, but
-none of the groups has all its ratios inside [0.8, 1.2].
+### 6. Falsifier and consequence
 
-**Age** (log lines 67, 72, 77, 79-82): median 1.30 (n 4). Over θ0 0.002-0.004c it is 1.19-1.30 (n 2-6). Age brings
-the two flows closest of all the variables tried, but it is not a collapse, and its overlap is thin.
+The statement is refuted for a given (δ, s) if any of the following happens:
+- a corrected or independent hump stress data set reduces the reattachment-end ratios below threshold. Candidates
+  are the Uzun & Malik WRLES, or the uv bias resolved;
+- the bias exceeds the levels in §4;
+- a third flow at matched (g1, g2) falls between hump and step within ×1.2. A candidate is the Krank et al.
+  periodic-hill DNS, which is not committed.
 
-**Mehta r = 0.5 reference** (README, not scored): plane-layer −uv/ΔU² ≈ 0.011-0.012. The hump at x/c 0.75-0.9 sits
-at 0.011-0.015; the step at x/H 1-3 sits at 0.005-0.007.
+There is no fitted function, so there is no prediction uncertainty. The measurement spread is as in §4. There is no
+numerical error (no solver).
 
-Constants calibrated: none. Thresholds: 1.2 (the ±20% collapse tolerance) and 1.2 (the PIV error), both stated
-before the check ran (STATE.md, 42ed390).
+**Consequence (judge finding 7).** A separated-row rule whose output is s1, s2 or m for δ_ω or θ_ml is not in
+C_loc(δ, s) as tested: three widths, the readings listed above, two experiments, the reattachment end of the hump.
+That is the whole consequence. The data leave open:
+- a joint pressure-gradient dependence;
+- other local groups or widths, including l_m = b_uv · F(g1, g2), which is not excluded;
+- non-local rules that are not transported;
+- history fields;
+- a hump uv bias beyond about 50%.
 
-### 6. Prediction (for a class statement: the consequence that could prove it wrong)
-
-The statement is refuted if either of the following holds:
-- a third separated flow with committed profiles (the periodic hill, once digitised) or a corrected hump data set
-  (for example the stereo PIV, or a re-reduced uv) gives a (g1, g2)-matched ratio to the step or the hump inside
-  [0.8, 1.2] at the error edge for s1 with δ_ω or θ_ml;
-- an independent hump measurement shows that the 2-D PIV −uv is high by more than 40%. That is the level at which
-  the δ_ω/s1 median of 2.39 falls to 1.7 and the b_uv/s1 median of 2.12 falls to 1.5, i.e. near the 1.44 line.
-
-Uncertainties, kept separate:
-- **Prediction uncertainty:** none. The statement contains no fitted function.
-- **Measurement spread:** PIV uv ±20% (A-D1); step width quantisation (A-D2); hump θ0 ×2 (age only).
-- **Numerical error:** none. No solver; the interpolation is linear inside the hull (A-D3).
-
-**Consequence (R11).** It follows from the class statement; it is not proved physics. An R11-compliant rule for the
-separated rows cannot be in C_loc. It needs either a transported (history) field, with age suggested but not
-identified, or a local dependence on the pressure gradient jointly with g1 and g2, which these data cannot test. The
-two-band energy rule I19 is one candidate of the first kind.
+It is not a statement about R11. R11 concerns how a rule is implemented, not whether it is local.
 
 ### 7. SEEN
 
-- The scout's anomaly 1 and scripts (`ideas/scout_scripts/scoutd_*.py`).
-- Audition 10's sketch and log (`reports/turbmom_ops/lines/wildcard/sketches/a10_i20_*`); the same data drive this
-  entry.
-- `data/hump_greenblatt2006_2dpiv` (README, reader, regions 1-3).
-- `data/hump_greenblatt2006/noflow_cp.exp.dat`.
-- `data/backstep_driver1985_profiles` (profiles α 0 and 6, `cp_table2.csv`, `pitot_theta_ue.csv`).
-- `data/mixing_layer_mehta1991/README.md`.
-- The hump HUNT (`discriminator/hunt_hump_wall_length.md`, c28d347).
+- The scout's anomaly 1 and its scripts.
+- Audition 10's sketch and log.
+- D53 revision 0 and its log.
+- The judge's report 1 and its scripts (`judge/scripts/D53_r1_*.py`).
+- The data READMEs:
+  - `hump_greenblatt2006_2dpiv`
+  - `hump_greenblatt2006`
+  - `backstep_driver1985_profiles`
+  - `mixing_layer_mehta1991`
+- The hump HUNT (c28d347).
 
 ### 8. Unresolved
 
-- The pressure-gradient group jointly with (g1, g2). Settling it needs a separated flow with a step-like (weak) wall
-  pressure gradient and a hump-like stress level, or the reverse: a step under imposed adverse pressure gradient.
-  Neither is committed.
-- Whether the hump cavity seeds the layer (A-D4).
-- Whether age, or another history variable, collapses the two flows. The overlap is 2-6 points.
-- A third flow, the periodic hill: no profiles are committed.
-- The prior-art items in §1, which are unread.
+- The pressure gradient jointly with (g1, g2): needs a separated flow with step-like stress under hump-like
+  dp/ds, or the reverse.
+- The young-layer comparison (x/c < 0.8), where the matches are inside the error.
+- The hump uv absolute level: whether the WRLES confirms it.
+- Whether l_m = b_uv · F(g1, g2) also holds on a third flow.
+- The prior art (§1, unread).
 
 ### 9. Check script
 
-`validation/turbmom_d53_separated_local.py` with `.log`. It was committed at dc6098f before its first run, uses paths
-relative to the file, and is replayed OK by `tools/verify_logs.py` from the repository root.
-- Part 0: sympy invariance (E1).
-- Part 1: per-column quantities.
-- Parts 2-3: joint exact matches.
-- Part 4: single groups.
-- Part 5: the age and θ0 sensitivity, and the summary of which readings count and which are excluded.
+`validation/turbmom_d53_separated_local.py` with `.log`. The revision-1 script was committed at 0a15850, before its
+run; the choices were declared at 102e709. It uses file-relative paths. `tools/verify_logs.py` reports OK.
+
+The parts:
+- 0: sympy invariance.
+- 1: per-column quantities.
+- 2, 3b, 3: the joint matches, with per-point x/c and independent-sample counts.
+- 2L: leave-one-out interpolation error.
+- 4: single groups as exclusions.
+- 5: age sensitivity.
 
 ### 10. After the judge
 
-If the statement is sound, the ledger gets: "separated-layer stress is not a function of (d_pk/δ, λ) jointly, nor
-of d_pk/δ, λ, the pressure-gradient group or δ/R singly, on hump and step (screen data, two experiments); the
-pressure gradient jointly is open". This points the separated rows at history fields, I19 among them.
+If sound, add to the ledger: "on hump PIV and step LDV, the separated-layer −uv_pk/ΔU² is not one function of
+(d_pk/δ, λ) for δ_ω, b_uv or θ_ml, nor ν_t/(ΔUδ) or l_m/δ for δ_ω or θ_ml, within ×1.2 at +20%/−10% uv error.
+Evidence for δ_ω and θ_ml comes from the hump's reattachment end only. l_m/b_uv is not excluded. The pressure
+gradient jointly is open."
