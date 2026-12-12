@@ -2026,3 +2026,47 @@ Script: `sketches/a19_hill_age.py`, committed before its run.
   from the sharp-edge ZPG step.
 - H3 is dropped. H1 against H2 still needs a fourth flow (a smooth separation without upstream acceleration, or a
   sharp edge after acceleration).
+
+### FROZEN before any flat-plate-bubble data is seen: the discriminating H1/H2 test (fifth case)
+
+Written before any search for, or look at, the candidate data sets (Coleman, Rumsey & Spalart 2018; Na & Moin
+1998; Wu, Meneveau & Mittal 2020). Nothing about their stations, fields or inflow is known to me beyond the
+coordinator's description.
+
+- **Reading, applied unchanged:** exactly the curved-step freeze (cbbe050) and the a18 code path.
+  - The a17 functions `fields`, `sep_set` and `load`, the attached-layer reference (Sillero, Bobke, Kitsios) and the
+    matching code are taken from `sketches/a17_class_i.py` at 8b290d1.
+  - Windows: 0.1 primary; 0.05 and 0.2 reported.
+- **Data choice, if more than one set qualifies:** the first in the order Coleman, Rumsey & Spalart 2018, then
+  Na & Moin 1998, then Wu, Meneveau & Mittal 2020, that has mean U and uv at the needed resolution. Fixed now.
+  - If the qualifying set has cases with and without suction, the base (no-control) case is used.
+  - If it has several bubble sizes, the largest (strongest) separation is used.
+- **Stations, by rule.**
+  - Every posted profile station strictly between the mean separation and reattachment points, both taken from the
+    zero crossings of the posted wall C_f or τ_w, else from the source's stated values.
+  - If a field is posted instead of stations: vertical columns at a uniform spacing of 1/20 of the bubble length
+    (separation to reattachment), strictly inside the bubble.
+  - Each column runs from the wall up to the U_max point, handled as in `sep_set`.
+  - ν = 1/Re in the data's own normalisation, as stated by the source.
+- **Decision statistic.** The (F) median of g_sep/g_wall at window 0.1 with ≥ 10 matched points, falling back to
+  (P) only if (F) is unscored.
+- **Predictions:**
+  - H1 (upstream acceleration history): ≤ 1.3.
+  - H2 (smooth, pressure-induced separation): ≥ 1.5.
+  - 1.3-1.5 is undecided.
+- **Refuters of both:**
+  - (a) A within-bubble split: the median over the upstream half of the stations ≤ 1.3 and over the downstream half
+    ≥ 1.5, or the reverse.
+  - (b) A statistic < 0.77.
+- **Precondition (checked on the data before the run).** K = (ν/U_e²) dU_e/dx upstream of separation, with U_e from
+  the posted edge or top-boundary velocity, or from C_p via U_e = √(1 − C_p). The reference length is the inflow
+  δ₉₉ if posted, else the source's reference length.
+  - If max K > 1e-6 over the last 5 reference lengths before separation, the result is **non-discriminating**,
+    whatever the ratio.
+  - Note, from the coordinator's description and not from the data: a transpiration-driven bubble may impose a
+    favourable gradient before the adverse one. The precondition decides.
+- **Stop conditions:**
+  - no uv;
+  - fewer than 20 points across ±δ_ω at the stress peak;
+  - no lawful access.
+  In any of these cases I say so and stop.
