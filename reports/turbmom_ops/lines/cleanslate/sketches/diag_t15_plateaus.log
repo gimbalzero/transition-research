@@ -1,0 +1,6 @@
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# POST-HOC DIAGNOSTIC, SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+channel LM 5200: plateau y+ 194.1-1049.9, y/delta 0.0374-0.2024; level 2.6026 (1/level 0.3842); spread 0.0496, rms 0.0102; slope dXi/d(y/delta) window +0.957 (intercept 2.477), 0.05-0.25 +0.505 (intercept 2.552)
+channel HJ 2000: plateau y+ 51.3-122.8, y/delta 0.0256-0.0613; level 2.3493 (1/level 0.4257); spread 0.0489, rms 0.0156; slope dXi/d(y/delta) window +1.524 (intercept 2.403), 0.05-0.25 +1.789 (intercept 2.362)
+ZPG Sillero 6500: plateau y+ 52.8-126.7, y/delta 0.0265-0.0637; level 2.3241 (1/level 0.4303); spread 0.0484, rms 0.0152; slope dXi/d(y/delta) window +3.843 (intercept 2.236), 0.05-0.25 +4.952 (intercept 2.053)
+pipe Pirozzoli 6008: plateau y+ 203.5-736.0, y/delta 0.0339-0.1225; level 2.7596 (1/level 0.3624); spread 0.0497, rms 0.0122; slope dXi/d(y/delta) window +1.946 (intercept 2.587), 0.05-0.25 +1.773 (intercept 2.616)
