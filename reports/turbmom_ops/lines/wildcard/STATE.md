@@ -1254,3 +1254,29 @@ Caveats:
 **I19 is dropped**, by the declared rule. The fact to carry (screen-grade): a published two-band model (Kim & Chen
 1987), and its k_P-only ν_t variant, keep the Couette core at τ/k equilibrium within 0.003, so the split spectrum
 alone does not produce the core rise.
+
+### D53 revision 1: data-step choices, declared before the revised check script runs (after judge report 1, main 431f1a4)
+
+Dating, stated plainly: all the numbers of audition 10 (593dcde), of D53 r0 (02d2f27) and of the judge's report have
+been seen. Every threshold below is set after seeing them.
+
+1. **Threshold.** "One F reproduces both flows within ±20%" means F lies between the flows, within a factor of 1.2
+   of each, so the true ratio can be up to 1.2² = 1.44.
+   - The data errors are multiplicative: hump PIV uv up to +20% (×1.2), and step LDV uv up to −10% (÷0.9; a ±10%
+     band is used elsewhere for the LDV; the README's 2-2.6% sampling error is a lower bound).
+   - So a measured s-ratio excludes F only if raw > 1.44 × 1.2 / 0.9 = **1.92**. The same factor applies to s1 and
+     s2, since ν_t = −uv/∂U∂y carries the same uv error.
+   - **Mixing-length measure** m = l_m/δ with l_m = √(−uv_pk)/(∂U/∂y)_pk. uv enters as a square root, so the error
+     factor is √(1.2/0.9) = 1.155 and the exclusion needs raw > 1.44 × 1.155 = **1.66**.
+   - The interpolation error (A-D3) is not budgeted. It is reported, by leave-one-out on the step points in the
+     (g1, g2) plane, and named as unbudgeted.
+2. **Joint curvature.** A (g1, g2, g4) Delaunay match is added (part 3b), scored like (g1, g2) with the same
+   threshold, and needs ≥ 3 matched points. If it is not scored, curvature jointly is named as an open residual
+   beside the pressure gradient.
+3. **Single groups.** Scored at the same thresholds as an exclusion (median ratio > 1.92 for s1). The [0.8, 1.2]
+   "collapse" test is dropped as an exclusion. g3 and g4 singly are expected not to exclude; that is reported.
+4. **Where the evidence sits.** For every joint reading, the x/c (hump) and the matched ratio of each point are
+   printed, together with the count of independent samples, taking columns closer than one δ_ω as one sample.
+5. **Class membership.** The members are pruned to rules whose output is s1, s2 or l_m/δ as a function of (g1, g2)
+   for δ ∈ {δ_ω, b_uv, θ_ml}. The mixing-length measure is computed (item 1). Rules corrected by g3 or g4, other
+   widths, and other local groups (Re, extra strain rates) are not covered.
