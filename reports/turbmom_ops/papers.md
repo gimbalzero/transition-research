@@ -28,7 +28,7 @@ Columns:
 | Busse1970 | Busse, F. H. (1970). Bounds for turbulent shear flow. J. Fluid Mech. 41, 219–240 (details unverified) | doi? | prior_art (exact constraints); not read | wanted |
 | Chen1998 | Chen, S., Foias, C., Holm, D. D., Olson, E., Titi, E. S. & Wynne, S. (1998). Camassa-Holm equations as a closure model for turbulent channel and pipe flow. Phys. Rev. Lett. 81, 5338 | 10.1103/PhysRevLett.81.5338 ; arXiv:chao-dyn/9804026 | prior_art (exact constraints); abstract | ? |
 | Chen1999 | Chen, S. et al. (1999). A connection between the Camassa–Holm equations and turbulent flows in channels and pipes. Phys. Fluids | arXiv:chao-dyn/9903033 | prior_art (exact constraints); abstract | ? |
-| ChenPatel1988 | Chen, H. C. & Patel, V. C. (1988). Near-wall turbulence models for complex flows including separation. AIAA J. 26(6) | doi? | prior_art (I16); not read | wanted |
+| ChenPatel1988 | Chen, H. C. & Patel, V. C. (1988). Near-wall turbulence models for complex flows including separation. AIAA J. 26(6), 641-648 | 10.2514/3.9948 | prior_art (I16); D52; not read | wanted |
 | Constantin1995 | Constantin, P. & Doering, C. R. (1995). Variational bounds on energy dissipation in incompressible flows. II. Channel flow. Phys. Rev. E 51, 3192–3198 | doi? | prior_art (exact constraints); abstract only | wanted |
 | Diwan2009 | Diwan, S. S. & Ramesh, O. N. (2009). On the origin of the inflectional instability of a laminar separation bubble. J. Fluid Mech. 629, 263–298 (abstract only) | https://eprints.iisc.ac.in/21840/ | prior_art (stability attempt 2, KH width) | ? |
 | Doering1992 | Doering, C. R. & Constantin, P. (1992). Energy dissipation in shear driven turbulence. Phys. Rev. Lett. 69, 1648 | doi? | prior_art (exact constraints); not read | wanted |
@@ -344,7 +344,7 @@ Columns:
 | Wilcox1988 | Wilcox (1988), k–ω model constants. details? | doi? | src/turbmom/komega.py | ? |
 | Wilcox2006 | Wilcox (2006), k–ω model (cross-diffusion, stress limiter, f_β). details? | doi? | D44; src/turbmom/sigma.py, komega.py; R62, R77, R78; rans2d_curv.KOmega2006; tools/unfinished/scorecard_sep_unfinished.py (unfinished) | ? |
 | Wilcox2008 | Wilcox, D. C. (2008). Formulation of the k-ω turbulence model revisited. AIAA J. 46(11), 2823–2838 | doi:10.2514/1.36541 | R78; D18; prior_art (I6); wanted | ? |
-| Wolfshtein1969 | Wolfshtein (1969), one-equation k–L model. details? | doi? | derivations | ? |
+| Wolfshtein1969 | Wolfshtein, M. (1969). The velocity and temperature distribution in one-dimensional flow with turbulence augmentation and pressure gradient. Int. J. Heat Mass Transfer 12(3), 301-318 | 10.1016/0017-9310(69)90012-X | derivations; D52 (two-layer k-l_ε neighbour); not read | wanted |
 | Woodcock2015 | Woodcock & Marusic (2015). Phys. Fluids 27. details? | doi? | derivations | ? |
 | Wygnanski1969 | Wygnanski, I. & Fiedler, H. (1969). J. Fluid Mech. 38, 577 (round jet). details? | doi? | data/round_jet_hcg1994 README (S = 0.086); R72, R75, R78; wanted | ? |
 | Wygnanski1970 | Wygnanski, I. & Fiedler, H. E. (1970). J. Fluid Mech. 41, 327–361 (single-stream mixing layer; AGARD SHL00). details? | doi? | data/free_shear_r85 (wygnanski_fiedler1970_shl00); data/intermittency_free_shear (via Pope fig. 5.43); R72, R75, R83, R85 | ? |

@@ -671,7 +671,8 @@ def _scales(y, u, lower, U_lo, U_hi):
 def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, axisym=False,
           sig0=None, k0=None, w0=None, x0=0.0, dx_frac=0.02, dx_max=None, picard=50, ptol=1e-8,
           remesh=False, record_every=1, kinf=0.0, nutinf_rel=1e-3, const=None, record_x=None,
-          stop=None, verbose=False, umin_rel=1e-6, dx_fn=None, alpha=None, l0=None, engulf=False, fe=None, lam=None):
+          stop=None, verbose=False, umin_rel=1e-6, dx_fn=None, alpha=None, l0=None, engulf=False, fe=None, lam=None,
+          diag=False):
     """March u (and sigma, or k-omega) from x0 to x_end.
     closure='carried' (Result 53): sigma and the carried length l (alpha; l0 initial length, default
     Result 50's length on u0).
@@ -679,8 +680,12 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
     callable x -> U_e(x); a pressure gradient -dp/dx = U_e dU_e/dx is applied for a callable).
     axisym: radius = y (axis at y[0] = 0, lower = 'symmetry').
     remesh: uniform grids that are stretched (x1.5) when an edge passes 75% of the domain.
+    diag (Result 105; False = unchanged): per-step log in final["steps"] (x, iterations, r = max|u - u_prev| / max|u|
+    at the last Picard iterate, the stop test's own measure) and, for lower='wall', the interpolated velocity-maximum
+    height "ymi" (walljet.ym_interp) and the 1% outer height "de" in each record.
     Returns (hist, final) with hist a list of per-step scale records."""
     k_ = {**CONST, **(const or {})}
+    steps = []
     y = np.asarray(y, float).copy(); n = len(y)
     u = np.asarray(u0, float).copy(); v = np.zeros(n)
     Ue = U_hi if callable(U_hi) else (lambda xx, U=U_hi: U)
@@ -933,6 +938,8 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
             nut = 0.5 * nut + 0.5 * nn
             if np.max(np.abs(u - up_)) < ptol * max(np.max(np.abs(u)), 1e-300):
                 break
+        if diag:
+            steps.append((xn, it + 1, float(np.max(np.abs(u - up_)) / max(np.max(np.abs(u)), 1e-300))))
         if closure in ("region", "region_front"):
             tw_ = nu * (u[1] - u[0]) / (y[1] - y[0]) if lower == "wall" else 0.0
             if axisym:
@@ -962,6 +969,10 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                            d99=float(np.interp(0.99 * ue_n, [u[j99 - 1], u[j99]], [y[j99 - 1], y[j99]])) if j99 > 0 else np.nan)
             if closure in ("region", "region_front"):
                 rec.update(W=RG.get("W", np.nan), tR=RG.get("tR", np.nan), cap=RG.get("cap", np.nan))
+            if diag and lower == "wall":
+                from .walljet import ym_interp, edge as _wj_edge
+                rec.update(ymi=ym_interp(y, u - ue_n, int(np.argmax(np.abs(u - ue_n) * (y > 0)))),
+                           de=_wj_edge(y, u - ue_n, 0.01)[0])
             hist.append(rec)
             if verbose and step % 50 == 0:
                 print(step, x, rec)
@@ -1007,6 +1018,8 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
         final.update(k=kk, w=ww)
     if closure == "sa":
         final.update(nt=nt)
+    if diag:
+        final["steps"] = steps
     return hist, final
 
 
