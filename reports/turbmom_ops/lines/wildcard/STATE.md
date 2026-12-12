@@ -2276,3 +2276,27 @@ Written before any search for, or look at, the candidate (Xiao, Wu, Laizet & Dua
   ρ of the statistic against it.
 - **Stop:** no uv, fewer than 20 points across ±δ_ω, or no lawful access. In that case I report and propose the
   next-best family actually posted on TMR or ERCOFTAC.
+
+**Seventh test, step 2 done** (data at bbd63c4, fetched after the coordinator's go). Recorded **before** the scoring
+run (`sketches/a23_precondition.py` + `.log`; no g statistic is computed there).
+
+Adaptations of the frozen rule to this data set, made before the scoring run and disclosed:
+- **Separation detection.** The immersed-boundary first fluid cell is unreliable (reversed flow at the crest in
+  some cases), so u_near is taken at y_wall + 0.02 H (vertical).
+- **Flickers.** Sign flickers shorter than 0.05 H are merged; without this the frozen "next upward crossing" gives
+  0.02 H "bubbles".
+- **α = 0.5.** The frozen "first downward crossing after the crest" selects the small crest bubble (L ≈ 0.55-0.68 H)
+  in 8 of the 9 α = 0.5 cases, and the main bubble in one (alph05-10071-2024, where the flow is already reversed at
+  the crest). This follows from the rule as written. It is a known inhomogeneity.
+- **Stations:** the committed columns k = 1…19 at 1/20 of the bubble length.
+
+**Preconditions.**
+- **All 29 cases separate.**
+- K_max ranges 1.9e-7 to 2.3e-4, a **spread of 1174x** (≥ 2 required), so the dose-response test is
+  discriminating.
+- 27 cases have K_max > 1e-6, so the level test applies to them.
+- ν = 1/5600. U_e is the column maximum of U, since no wall C_p is posted.
+
+**Scoring script:** `sketches/a23_param_hills_frozen.py`. It is the a20 statistic per case (a17 functions,
+reference and windows), Spearman ρ(K_max, statistic) over separating cases, the level test, and curvature × θ
+reported. Committed before its single run.
