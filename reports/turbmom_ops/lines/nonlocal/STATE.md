@@ -1095,3 +1095,32 @@ difference. The pressure-strain claim then waits for a source that splits the te
 
 **Not done.** No closure, no solver, nothing held out. Any closure idea that follows must return N and R12 and pass the
 torque score first.
+
+### I23 amendment 1 (2026-12-12; declared after reading only the two archives' header comments and variable lists, before any number)
+
+What the headers say (verbatim facts):
+- **Curved-step LES** (Lardeau et al.; `curvedbackstep_budgets_all.dat`): "dissipation not computed; taken to make
+  budget sum to zero". The budget reads 0 = P + T + φ + D_p + D_ν − ε − convection, so convection here is the loss
+  form D⟨⟩/Dt. Pressure-strain and pressure diffusion are split. Variables are given per component (k, uu, uv, vv, ww).
+- **Periodic-hill LES** (Temmerman, Leschziner et al.; `hill_LES_budgets_all.dat`): dissipation is "not computed;
+  taken to make budget sum to zero", and convection = −D⟨⟩/Dt (gain form). There is an extra `sgsterm` per component.
+  Pressure-strain and pressure diffusion are split.
+
+Consequences, fixed now:
+1. **The residual R is identically zero in both crest sets**, so the declared noise floor 2√(R_c² + R_s²) collapses
+   to the step's residual alone. Replacement floor: for each term, the three-window spread (max − min over
+   w ∈ {0.05, 0.1, 0.2}) in each flow, combined as 2√(spread_c² + spread_s² + R_s²). LMK's own residual stays in.
+   The void rule (|R| > 30% of the largest gain) applies to LMK only.
+2. **ε is not an independent measurement in the crest sets.** It absorbs every error, and for the hill also any SGS
+   imbalance not in `sgsterm`. ε is reported but never used to decide.
+3. **Term signs are normalised to gains per source:** curved-step convection is multiplied by −1; the hill's
+   convection and dissipation are used as given. The hill's `sgsterm` is reported separately and is not counted as
+   a gain unless it is positive. Then it is listed but does not enter the 50% share.
+4. **Pressure-strain is split in both crest sets,** so H-Π is tested on φ and D_p is a rival term. If LMK's rs22 does
+   not split them (unknown until read), the step's Π is compared with the crest φ + D_p, and the verdict carries the
+   caveat that the split exists on one side only.
+5. **Locating the −u′v′ peak and δ_ω needs U and u′v′**, which the budget files do not contain. For the curved step,
+   the committed `curvedstep_bentaleb2012_les/columns.csv` columns at the same x are used. For the hill, the TMR
+   mean-field archive `hill_LES_avgresults.dat.zip` from the same LES is fetched as part of item (3).
+
+Nothing else changes.
