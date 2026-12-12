@@ -5,10 +5,10 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- 2026-12-12: **D49 drafted** (reserved by the coordinator): class statement on operators of the mean, entry at the end of
+- 2026-12-12: **D49** (reserved by the coordinator; first drafted as a class statement, now a scoped diagnostic negative), entry in
   `reports/turbmom_derivations.md`, check script `validation/turbmom_d49_operator_scale.py` with committed log.
-  Judge report 1: UNSOUND. Revision 2 (scoped diagnostic negative, no predictions; every kept number converged to 2%
-  in N, beta grid, horizon grid and mode count) pushed for re-judging as the same attempt.
+  Judge report 1: UNSOUND. Report 2 on revision 2: SOUND WITH LIMITS; revision 3 applies its fixes (Re_tau 2004
+  negative only, window sensitivity table, measurement spread, wavelength dropped).
 
 - 2026-12-12: owner instruction to keep researching autonomously; sketch S5 declared below.
 

@@ -4398,7 +4398,7 @@ MRE mean profiles, would allow κ to be measured independently of E1.
 
 **8. Check script.** As before; E1, E2, the measured F and the curvature sensitivity. No prediction is evaluated.
 
-## D49 (2026-12-12). What size does the optimal streak of the measured channel mean set, and does one constant turn it into the mixing length? Status: NEGATIVE (scoped diagnostic; revision 2 after judge DERIVATION report 1, UNSOUND, `reports/turbmom_ops/judge/D49_derivation.md`; same judged attempt). Line `stability`, branch `line/stability`. No rule and no prediction. Draft 1's predictions P1/P2 are withdrawn.
+## D49 (2026-12-12). What size does the optimal streak of the measured channel mean set, and does one constant turn it into the mixing length? Status: NEGATIVE (scoped diagnostic; revision 3 after judge DERIVATION report 2, SOUND WITH LIMITS, fixes applied; revision 2 followed report 1, UNSOUND; `reports/turbmom_ops/judge/D49_derivation.md`; same judged attempt). Line `stability`, branch `line/stability`. No rule and no prediction. Draft 1's predictions P1/P2 are withdrawn.
 
 **1. Question and literature.** D47 item 5 lists "an operator of the mean with its own scale" as a possible scale
 source. This entry asks a narrower diagnostic question on committed channel DNS: for the streamwise-uniform optimal
@@ -4434,7 +4434,7 @@ the eigenvector expansion (Schmid & Henningson 2001, ch. 4).
 | B2 | Molecular viscosity only on the disturbance | a flow-derived ν_t in the operator is not covered |
 | B3 | α = 0 streaks | oblique optima not tested |
 | B4 | Size = half-power width w of the optimal response's energy envelope (peak by a parabola through three nodes, edges by linear interpolation), or the spanwise wavelength λ_z = 2π/β* (β* by a parabola in ln β, ln G) | the interpolation was added in revision 2 after the judge found node read-out |
-| B5 | l_m = √(−uv)/|dU/dy| from the same DNS file | |
+| B5 | l_m = √(−uv)/|dU/dy| from the same DNS file, evaluated at the optimum's height y_c (an analysis choice) | the measured l_m at y/h 0.5, Re_τ 2004, is 0.1135 h, as in `validation/turbmom_highre_wall_targets.log` (0.1137) |
 | B6 | Map T → (y_c, w, λ_z): for each horizon, the β of largest energy gain; **first-reach filter**: a horizon is kept only if its optimum is higher than every earlier one | the filter and the windows below were chosen **after** sketch S5 had shown l_m/w rising from about 0.15 at y+ 30 to 0.34 at y+ 100; they are post hoc. Results without the filter are reported |
 | B7 | Windows: log y+ ≥ 60, y/h ≤ 0.15; core y/h 0.35-0.55 | post hoc (B6) |
 Nothing is calibrated.
@@ -4451,19 +4451,25 @@ horizons, both to 150 h/u_τ) and the mode count (200 vs 300). A number is kept 
 | l_m/w, core | 0.227 | 0.224 | 0.4% / 0.2% |
 | w/y_c, log window | 1.586 | 1.368 | 1.5% / 0.2% |
 | w/y_c, core | 1.037 | 1.062 | 0.3% / 1.2% |
-| λ_z/y_c over y+ ≥ 60, y/h ≤ 0.5 | 4.46-5.64 | 4.68-5.25 | 1.3% / **4.1% (fails; extremes dropped)** |
+- The mode count changes the number of optima in the Re_τ 2004 log window from 17 to 15; the values above stay
+  within 0.6%. The spanwise wavelength is not reported: its range fails the 2% rule on the horizon grid and the mode
+  count (log).
 - R1. On the measured means, with molecular viscosity only and no wall distance in the operator, the optimum's height
   advances with the horizon, and its width is roughly proportional to its height (w/y_c 1.37-1.59 in the log window,
-  1.04-1.06 in the core). The spanwise wavelength is about 4.5-5.6 heights over y+ ≥ 60, y/h ≤ 0.5 (approximate: its
-  extremes at Re_τ 2004 move by up to 4.1% with the mode count, so no band is claimed). The horizon at which the
-  optimum reaches a height is not self-similar (log, column T U′(y_c)), consistent with E1's remark that viscosity
-  selects the map.
-- R2. The width flattens toward the centre (w/y_c falls 35% at Re_τ 546 and 22% at 2004 from the log window to the
-  core), but at Re_τ 2004 the mixing length flattens more: one constant a in l_m = a w would have to be 0.283 in the
-  log window and 0.224 in the core, 21% apart (ratio 1.264). At Re_τ 546 the two are 9% apart (ratio 1.095), but its
-  log window holds only two optima. The log-window value also differs between the two Re_τ (0.248 and 0.283, 13%).
-- The first-reach filter does not change any Re_τ 2004 number above; at 546 it moves the core values by up to 3%
-  (core w/y_c 1.009 without, 1.037 with).
+  1.04-1.06 in the core). Below the windows, near y+ 19 at Re_τ 2004, w/y_c jumps from about 1.7 to 3.9 between
+  neighbouring horizons, where a second lobe of the response's energy crosses the half-power level; the envelope
+  width is not a smooth function of height there. The horizon at which the optimum reaches a height is not
+  self-similar (log, column T U′(y_c)), consistent with E1's remark that viscosity selects the map.
+- R2 (Re_τ 2004 only). The width flattens toward the centre (w/y_c falls 22% from the log window to the core), but
+  the mixing length flattens more: one constant a in l_m = a w would have to be 0.283 in the log window and 0.224 in
+  the core. That is 21% below the log value (26% above the core value; ratio 1.264) at the declared window, and the
+  ratio is at least 1.16 (a gap of at least 16%) for every lower edge of the log window from y+ 30 to 100 (window
+  sensitivity table in the log: {SENS2004}). The gap exceeds the measurement spread of the outer length between
+  independent sources at matched Re_τ, at most 3.2% (`validation/turbmom_highre_wall_targets.log`, spread table), and
+  the numerical changes (≤ 0.6%).
+- Re_τ 546 is not decided: its ratio depends on the declared lower edge, which was chosen after sketch S5
+  ({SENS546}); at the declared edge the log window holds only two optima.
+- The first-reach filter does not change any Re_τ 2004 number above.
 - Free shear (context only, part 3): the inviscid spatial amplification of the similarity profiles ranks the round
   jet far below the plane jet (J ratio 0.131, peak spatial rate per half-width 0.267, unchanged between two
   continuation densities and two far-field truncations), in line with Result 69's temporal ratio (about 0.07) on the
@@ -4471,9 +4477,9 @@ horizons, both to 150 h/u_τ) and the mode count (200 vs 300). A number is kept 
 
 **Statement (what is shown, within B1-B7).** For the α = 0 optimal streak of the measured channel mean with molecular viscosity only, sized by its
 energy-envelope width w (B4) and mapped to height by B6, one constant does not turn w into the measured mixing
-length over both the log window and the core at Re_τ 2004: the required constants differ by 21%, and the log-window
-constant differs by 13% between Re_τ 546 and 2004. The operator's width does flatten toward the centre, by less
-than the mixing length does at Re_τ 2004. Nothing is claimed about operators with an eddy viscosity, oblique
+length over both the log window and the core at Re_τ 2004: the required constants differ by 21% at the declared
+window and by at least 16% for any lower edge of the log window from y+ 30 to 100. The operator's width does flatten
+toward the centre, by less than the mixing length does. Re_τ 546 is not decided. Nothing is claimed about operators with an eddy viscosity, oblique
 optima, other size or map definitions, or a determinate log layer (κ is not addressed; E1 gives no length).
 
 **6. Prediction.** None. Draft 1 proposed P1 (λ_z/y_c band at Re_τ 950 and 4200) and P2 (a log/core ratio bound);

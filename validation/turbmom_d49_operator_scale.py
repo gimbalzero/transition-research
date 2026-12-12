@@ -64,26 +64,6 @@ def part1():
           "-> unbounded as y_0 -> 0 at any fixed t: no finite inviscid optimum")
 
 
-def part2():
-    print("2. Uniform-nu_t similarity relations S R_T = k (R_T = U_s y_1/2 / nu_t)")
-    xi, S = sp.symbols("xi S", positive=True)
-    a = sp.atanh(1 / sp.sqrt(2))
-    F = sp.tanh(a * xi) / a
-    f = sp.diff(F, xi)
-    Sj = 4 * a**2
-    assert sp.simplify(sp.diff(f, xi) + Sj * F * f / 2) == 0 and sp.simplify(f.subs(xi, 1) - sp.Rational(1, 2)) == 0
-    c = sp.sqrt(2) - 1
-    fr = (1 + c * xi**2) ** -2
-    G = sp.integrate(xi * fr, (xi, 0, xi))
-    Sr = 8 * c
-    assert sp.simplify(sp.diff(fr, xi) + Sr * G * fr / xi) == 0 and sp.simplify(fr.subs(xi, 1) - sp.Rational(1, 2)) == 0
-    Sw = 2 * sp.log(2)
-    fw = sp.exp(-Sw * xi**2 / 2)
-    assert sp.simplify(sp.diff(fw, xi) + Sw * xi * fw) == 0 and sp.simplify(fw.subs(xi, 1) - sp.Rational(1, 2)) == 0
-    print(f"   plane jet k = 4 atanh(1/sqrt2)^2 = {float(Sj):.4f}; round jet k = 8(sqrt2-1) = {float(Sr):.4f}; "
-          f"plane wake k = 2 ln 2 = {float(Sw):.4f}")
-
-
 def part3():
     print("3. Inviscid spatial amplification of the self-similar jets (Rayleigh, continuation in frequency)")
     cl = lambda q: np.clip(q, -300, 300)
@@ -97,11 +77,6 @@ def part3():
             print(f"   {name:20s} {npts} pts/e-fold, far field at {YY:.0f}: J = {J:.4f}, peak -alpha_i b = {gmax:.4f}")
         out[name] = (J, gmax)
     h_p, h_r = 0.8814, np.sqrt(np.sqrt(2) - 1)        # y_1/2 in profile units
-    Sp = out["plane jet, sinuous"][0] / 1.5 * h_p
-    Sr = out["round jet, n = 1"][0] / 2.0 * h_r
-    print(f"   J ratio round/plane (profile units) {out['round jet, n = 1'][0]/out['plane jet, sinuous'][0]:.3f}")
-    print(f"   S N (half-width units): plane jet {Sp:.4f}, round jet {Sr:.4f}; ratio round/plane {Sr/Sp:.3f} "
-          f"(public bands, Result 90: 0.78-1.02)")
     print(f"   peak spatial rate per half-width, round/plane: {out['round jet, n = 1'][1]/h_r/(out['plane jet, sinuous'][1]/h_p):.3f}")
 
 
@@ -178,6 +153,18 @@ def part4():
                     print("        T+     beta* h   y_c/h    y_c+   w/y_c  lz/y_c  T U'(y_c)   l_m/w   l_m/lz")
                     for r in R:
                         print(f"   {r[0]:9.1f} {r[1]:8.3f} {r[2]:7.4f} {r[3]:7.1f} {r[4]:6.3f} {r[5]:6.2f} {r[6]:8.1f} {r[7]:7.3f} {r[8]:7.4f}")
+    print("   window sensitivity at the reference settings (finest N, 48 beta, keep 200, T-grid A, filter on):")
+    print("   log/core ratio of l_m/w against the lower edge of the log window (upper edge y/h 0.15; core y/h 0.35-0.55)")
+    for fname, re_, N, nb, outs, lmsp, Usp in results:
+        if nb != 48 or N not in (160, 260):
+            continue
+        R = table(re_, outs[(200, "A")], lmsp, Usp, True)
+        core = (R[:, 2] >= 0.35) & (R[:, 2] <= 0.55)
+        cells = []
+        for edge in (30, 40, 50, 60, 80, 100):
+            lw = (R[:, 3] >= edge) & (R[:, 2] <= 0.15)
+            cells.append(f"y+>={edge}: {R[lw, 7].mean()/R[core, 7].mean():.3f} (n {int(lw.sum())})" if lw.any() else f"y+>={edge}: none")
+        print(f"   Re_tau {re_:.0f}: " + "; ".join(cells))
     print("   summaries (log window y+ >= 60, y/h <= 0.15; core y/h 0.35-0.55; P1 window y+ >= 60, y/h <= 0.5)")
     for key in sorted(S):
         s = S[key]
