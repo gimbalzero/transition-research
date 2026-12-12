@@ -5,11 +5,14 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- **Current audition (coordinator, 2026-12-12 strategy review): backlog I12**, an operator-defined wall distance
-  d_op = λ_z/4.7 from the α = 0 molecular optimal streak of the measured mean (`src/turbmom/meanop.py`, main
-  47251b5). Declared at 61a5ad1 before any run. **KILLED** (2026-12-12, screen-grade; below).
-- I13 (parcel excursion length): killed at step 1, recorded below. Previous foundation (class statements) closed
-  with D45, D48, D51 (all on main); close-out below.
+- **Recommendation to the coordinator (2026-12-12): bench the slot.** No candidate in the separated/wall families
+  that the lead believes in and the charter allows. Seed passed on (screen-grade arithmetic, untested, incumbent
+  territory): the recovery-region excess (#43) coincides with τ/τ_w = 1.7-6.5, and R61's min(τ̂, 1)^p cap removes
+  exactly that; uncapped, l/(κy) = Σ^0.639 ≈ 1.4-3.3 against the measured 2.2+.
+- Auditions of this slot after the class-statement close-out: I13 (parcel excursion length) killed at step 1; I12
+  (operator-defined wall distance) killed. Both recorded below.
+- Output on main: D45, D48 (with the round-wake corollary), D51; the constraint map is in the close-out below.
+- Waiting for the coordinator's confirmation; nothing running.
 
 ## Close-out (2026-12-12)
 
