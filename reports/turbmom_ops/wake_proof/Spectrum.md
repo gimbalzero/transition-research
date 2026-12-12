@@ -14,3 +14,20 @@ The n=1 contribution −222 is already known. No measured input.
 Generalization to test: single-mode additivity survives for arbitrary
 external vectors outside the triad plane if no two signed external vectors
 sum to any signed target. Seek a failure when this restriction is removed.
+
+## Second prediction after the ray calculation
+
+The symbol calculation gave a positive suppression weight, 222 at n=1,
+increasing to 418, and the joint coefficient −17325652/41405 for n=1,2,3.
+For the extra vectors S and (0,2,0) with polarizations D and (1,0,1)
+the joint coefficient was 16771/75 versus additive 5882/25.
+This suggests an exact alternative for unrestricted finite spectra.
+
+Pair the six leaves of a surviving cubic term by opposite wavevectors.
+Each pair is an edge between two of the three measured factors (allow
+loops). No proper subset of p,q,−r sums to zero, so the graph must be
+connected. Two tree edges then have forced momenta once the last edge
+is chosen. Predict that for N initial wavevector pairs the exact cubic
+coefficient needs only O(N) fixed-size calculations, even when many
+external pairs resonate. Test against direct convolution, including
+a dense set of all nonzero vectors in the unit lattice cube modulo sign.
