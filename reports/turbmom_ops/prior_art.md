@@ -313,3 +313,18 @@ in full.
   length gives zero eddy viscosity at a velocity maximum, generalised by one step of dimensional analysis. N1.
 - **A22** (inner scaling of the total stress fails by y⁺/Re_τ): the exact channel balance; its role as the
   first correction to the inner expansion is in Afzal and Yajnik 1973 and Monkewitz and Nagib 2023. N0.
+
+## Clean-slate paper rows A36 and A37 (2026-12-12, stage after; both N1, shallow)
+
+Report: [prior_art_reports/cleanslate_A36_A37.md](prior_art_reports/cleanslate_A36_A37.md) (verbatim). One source
+read in full (Perot and Moin 1996), one nearly in full (Sliwinski and Rigas 2023).
+
+- **A36** (in parallel flow the realised mean fixes the shear stress exactly): the exact balance, used this way by
+  Wu et al. 2019; Perot and Moin 1996 state that with one inhomogeneous direction only R12 acts on the mean and R22
+  goes into an effective pressure. The "selection, not existence" wording was not found.
+- **A37** (in a steady 2-D mean flow one scalar field of the stress is left free): Perot and Moin 1996, eq. (7):
+  only one potential, with Lap ψ₃ = R12,22 − R12,11 + (R11 − R22),12, acts on a 2-D mean flow; Sliwinski and Rigas
+  2023 count four unknown fields for two equations; the data-assimilation literature (Foures et al. 2014) recovers
+  only the solenoidal part of the Reynolds force. The explicit count "one free scalar" was not found verbatim.
+- Not checked by this report: whether anyone has compared the data's torque with the torque a scalar eddy
+  viscosity implies on the same mean field in separated flows (the line's next test).

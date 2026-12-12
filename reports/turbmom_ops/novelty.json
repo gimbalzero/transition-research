@@ -495,6 +495,38 @@
       "difference": "none",
       "report": "reports/turbmom_ops/prior_art_reports/cleanslate_A18_A22.md",
       "second_check": null
+    },
+    {
+      "item": "CS-A36",
+      "kind": "observation",
+      "title": "In parallel flow the realised mean profile fixes the shear stress exactly; the question is which profile is selected (clean-slate row A36)",
+      "stage": "after",
+      "date": "2026-12-12",
+      "commit": "dbc2c0e",
+      "rating": "N1",
+      "confidence": "medium",
+      "depth": "shallow",
+      "read_in_full": 1,
+      "nearest": "Perot and Moin 1996 CTR Summer Program (one inhomogeneous direction: only R12 acts on the mean); exact balance used this way in Wu et al. 2019 JFM 869",
+      "difference": "the explicit selection-not-existence statement; equivalent after rearrangement",
+      "report": "reports/turbmom_ops/prior_art_reports/cleanslate_A36_A37.md",
+      "second_check": null
+    },
+    {
+      "item": "CS-A37",
+      "kind": "observation",
+      "title": "In a steady 2-D mean flow the mean velocity fixes the Reynolds stress only up to one scalar field (clean-slate row A37)",
+      "stage": "after",
+      "date": "2026-12-12",
+      "commit": "dbc2c0e",
+      "rating": "N1",
+      "confidence": "medium",
+      "depth": "shallow",
+      "read_in_full": 1,
+      "nearest": "Perot and Moin 1996 CTR Summer Program eq. (7) (one potential acts on a 2-D mean flow); Sliwinski and Rigas 2023 (four unknown fields for two equations)",
+      "difference": "the explicit count of one free scalar after absorbing the isotropic part into pressure; equivalent after rearrangement",
+      "report": "reports/turbmom_ops/prior_art_reports/cleanslate_A36_A37.md",
+      "second_check": null
     }
   ],
   "owed": [
