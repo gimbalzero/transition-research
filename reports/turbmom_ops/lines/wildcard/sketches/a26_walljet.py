@@ -12,8 +12,9 @@ def station(n):
     rows = [l.split() for l in open(C.R + f"wall_jet_ercoftac/table{n}.dat") if l.strip() and not l.startswith("#")]
     xb = [l for l in open(C.R + f"wall_jet_ercoftac/table{n}.dat") if "x/b" in l][0].split("=")[1].strip()
     a = np.array([[float(v) for v in r] for r in rows if len(r) == 6])
+    if a.size == 0: return None                     # x/b = 0 (table1) has no uv column: excluded (fix after a load crash, before any statistic)
     return xb, a[:, 0] * 1e-3, a[:, 1], a[:, 5]
-ST = [station(n) for n in range(1, 10)]
+ST = [s for s in (station(n) for n in range(1, 10)) if s is not None]
 PRIMARY = {"40", "70", "100", "150", "200"}
 res = {}
 for wf in (0.1, 0.05, 0.2):
