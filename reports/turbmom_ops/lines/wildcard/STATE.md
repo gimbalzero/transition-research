@@ -3257,3 +3257,47 @@ the median over the region, and the class value is the median over its stations.
 - **Otherwise:** undecided.
 
 **Script:** `sketches/a30_lm_over_L.py`, committed before its single run, after the coordinator's acknowledgement.
+
+**Audition 30 result (frozen at 27c3f55, GO 19:02Z; one run).**
+- **Script:** `sketches/a30_lm_over_L.py`, committed at 5525ff9. The coordinator's labels and off-equilibrium
+  reporting were added at 90db7e0 before the run.
+- **Log:** `.log`, on the pinned interpreter.
+
+**By the frozen rule: REFUTED.** Two items fail:
+- **Couette** is outside 0.10-0.18, at **0.085** (both boxes 0.084 and 0.086; −uv/k 0.20; P/ε 0.98).
+- The **mixing-layer** within-class spread is **1.96** (> 1.5).
+
+| Class | l_m/L | Spread | P/ε | −uv/k |
+|---|---|---|---|---|
+| Channel | 0.140 | 1.08 | 0.96 | 0.26 |
+| Pipe | 0.171 | 1.16 | 0.88 | 0.27 |
+| ZPG BL | 0.139 | 1.09 | 1.07 | 0.28 |
+| Mixing layer | 0.140 | 1.96 | 1.25 | 0.31 |
+
+**Coordinator label (i), the off-equilibrium points** (|P/ε − 1| > 0.3), as the fraction of points and l_m/L on those
+points:
+
+| Class | Fraction | l_m/L |
+|---|---|---|
+| Channel | 0.21 | 0.194 |
+| Pipe | 0.18 | 0.219 |
+| Couette | 0.07 | 0.160 |
+| ZPG | 0.00 | 0.231 (n 3) |
+| Mixing layer | 0.74 | 0.132 |
+
+**Reading:**
+- **The wall classes sit near 0.14 only where P ≈ ε,** which is the equilibrium identity, rival (a).
+  - Off equilibrium, l_m/L rises to 0.19-0.23 in the channel and pipe outer layer.
+  - The deciles climb from 0.13 to 0.4-0.5 at the centre.
+- **Couette breaks it even at equilibrium** (P/ε 0.98). Its structure parameter −uv/k is 0.20, against 0.26-0.28 in
+  the other wall flows. So (−uv/k)^{3/2} sets the value, as the exact identity says.
+- **The mixing layer splits by forcing:**
+  - cases 1 and 2 (unforced and weakly forced) read 0.13-0.17;
+  - case 3 (strongly forced) reads **0.05-0.08**, with −uv/k as low as 0.11-0.21.
+- So l_m/L is not one constant. It tracks (−uv/k)^{3/2}/(P/ε), as it must by the identity, and both factors vary
+  between flows. The near-constancy across the d3 classes was the four classes happening to share both factors.
+
+**Consequence:**
+- The pointer offered in d3 to the nonlocal line ("l_m follows k^{3/2}/ε with one constant") is **withdrawn**.
+- The constitutive question reduces to the structure parameter −uv/k and to P/ε, which are already standard objects.
+- The excess series closes with no surviving constitutive candidate from this line.
