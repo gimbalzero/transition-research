@@ -1281,3 +1281,4 @@ been seen. Every threshold below is set after seeing them.
    for δ ∈ {δ_ω, b_uv, θ_ml}. The mixing-length measure is computed (item 1). Rules corrected by g3 or g4, other
    widths, and other local groups (Re, extra strain rates) are not covered.
 D53 revision 1 written (scope narrowed; thresholds 1.92/1.66; joint curvature tested; l_m/b_uv NOT excluded, median 0.97 = a surviving local seed; evidence for δ_ω/θ_ml at the hump reattachment end only).
+D53 revision 2 (text fixes after judge report 2, SOUND WITH LIMITS); m added to the sympy invariance check.

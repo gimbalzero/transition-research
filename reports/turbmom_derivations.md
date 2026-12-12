@@ -5150,21 +5150,21 @@ Papers used here and not yet in the register:
 - Chen, H. C. & Patel, V. C. (1988), AIAA J. 26, 641-648. Not read.
 - Durbin (v2f) and Menter (1993), as in the prior-art report.
 
-## D53 (2026-12-12). On committed hump and step data, is the separated-layer stress measure (−uv_pk/ΔU², ν_t/(ΔU δ) or l_m/δ) one function of the wall proximity d_pk/δ and the velocity ratio λ jointly? Status: OPEN, revision 1 after judge DERIVATION report 1 (UNSOUND: scope and text; `reports/turbmom_ops/judge/D53_derivation.md`). Class statement, not a law. Line `wildcard`, backlog I20, audition 10 (screen-grade, SURVIVED its declared rule; replayed by the coordinator at 593dcde). Nothing frozen; no law proposed.
+## D53 (2026-12-12). On committed hump and step data, is the separated-layer stress measure (−uv_pk/ΔU², ν_t/(ΔU δ) or l_m/δ) one function of the wall proximity d_pk/δ and the velocity ratio λ jointly? Status: OPEN, revision 2 (text fixes after judge DERIVATION report 2, SOUND WITH LIMITS; report 1 was UNSOUND on scope and text; both in `reports/turbmom_ops/judge/D53_derivation.md`). Class statement, not a law. Line `wildcard`, backlog I20, audition 10 (screen-grade, SURVIVED its declared rule; replayed by the coordinator at 593dcde). Nothing frozen; no law proposed.
 
 **Claim.** On the Greenblatt 2006 hump 2-D PIV and the Driver & Seegmiller 1985 step LDV, no single function F of
 (d_pk/δ, λ) gives the stress measures of both flows to within a factor of 1.2 of each. This holds for:
 - −uv_pk/ΔU² with δ = δ_ω, b_uv and θ_ml;
 - ν_t/(ΔU δ) and l_m/δ with δ = δ_ω and θ_ml.
 
-It holds with a +20% hump uv error and a −10% step uv error. It also holds jointly with the curvature group δ/R,
-for δ_ω and θ_ml.
+It holds with a +20% hump uv error and a −10% step uv error. It also holds jointly with the curvature group δ/R, for δ_ω and θ_ml. Here δ/R means δ/R as this script
+estimates it, and that estimate is unvalidated (§5).
 
 **Where the evidence sits.** For δ_ω and θ_ml it rests on the reattachment end of the hump (x/c 1.03-1.10): four
 adjacent columns, about one independent sample. The one early-layer match (x/c 0.70) is not above the threshold.
 
 **What is not excluded.**
-- The b_uv readings of ν_t and l_m. l_m/b_uv agrees between the flows: median ratio 0.97.
+- The b_uv readings of ν_t and l_m. l_m/b_uv is not excluded (median ratio 0.97).
 - Single-group rules in the pressure-gradient or curvature group.
 - The pressure gradient jointly with (d_pk/δ, λ), which cannot be tested here.
 
@@ -5229,7 +5229,7 @@ which is not shown. Not covered:
 
 ### 3. Exact consequences
 
-**E1 (invariance; check script part 0, log lines 1-8, all 0).** Every measure and group is invariant under each
+**E1 (invariance; check script part 0, log lines 1-9, all 0).** Every measure (s1, s2, m) and group is invariant under each
 experiment's own rescaling: U → aU, lengths → bL, p → a²p, uv → a²uv. So the two experiments can be compared
 without shared reference scales.
 
@@ -5248,20 +5248,26 @@ Then at equal g the true ratio s_hump/s_step lies in [1/1.44, 1.44]. A measured 
 - **Threshold.** For s1 and s2, 1.44 × 1.2/0.9 = **1.92**. For m, where uv enters as a square root,
   1.44 × √(1.2/0.9) = **1.66**.
 - **Interpolation (A-D3).** The error is not budgeted. Leave-one-out on the step surface in (g1, g2) gives a median
-  of 15-20% and a maximum of 44-49% (log lines 99-102). The step surface rests on 16 points, and a single wrong
+  of 15-20% and a maximum of 44-49% (log lines 100-103). The step surface rests on 16 points, and a single wrong
   interpolated value can move one matched ratio by up to about 1.5x. Medians are used for this reason, and the
   per-point ratios are printed.
 - **Dating (judge finding 6).** The 1.44 threshold of revision 0 was set at 42ed390 (16:58:33). That was after the
   audition verdict and its post-hoc log at 593dcde (16:57:13), which showed b_uv/s2 at 1.46 raw and "1.22 if 20%
   high". The thresholds of this revision (102e709) were set after revision 0's numbers and the judge's report had
   been seen. None of these thresholds is blind.
-- **If the hump levels are biased beyond 20%.** The δ_ω and θ_ml s1 readings stand until the bias exceeds
-  2.39/(1.44/0.9) − 1 ≈ 49% and 2.56/1.6 − 1 ≈ 60% respectively, holding the step error at −10%. If the hump uv is
-  only qualitatively right, the claim reduces to a statement about the measured data set, not about the flow.
+- **If the hump levels are biased beyond 20%.** Each reading tolerates a different hump uv bias, with the step held
+  at −10% (judge report 2's values): (g1, g2, g4) δ_ω/m 21%; b_uv/s1 32%; (g1, g2, g4) δ_ω/s1 38%; δ_ω/m 42%;
+  δ_ω/s1 49%; θ_ml 52-96%. So the claim holds for a hump bias up to 21-60%, depending on the reading. If the hump uv
+  is only qualitatively right, the claim reduces to a statement about the measured data set, not about the flow.
+- **Marginal readings.** (g1, g2, g4) δ_ω/m is 1.672 against 1.66; single-group g2 is 1.95 against 1.92;
+  b_uv/s1 is 2.12. A step error of 12% instead of 10% flips the first two.
+- **Resolution error of the data step.** The step layer at x/H 1 spans about 4 profile points, and b_uv on the step
+  is a whole number of Δy = 0.1 H grid steps. The judge's forks (report 2; judge screen numbers, not evidence) move
+  b_uv/s1 from 2.12 to 1.98, and δ_ω and θ_ml by 3% or less.
 
-### 5. Results (check script, revision 1, log lines 46-126)
+### 5. Results (check script, revision 1, log lines 47-127)
 
-**Joint (g1, g2)** (log lines 48-66). Each entry is n (independent samples), median, range and verdict. The
+**Joint (g1, g2)** (log lines 49-67). Each entry is n (independent samples), median, range and verdict. The
 thresholds are 1.92 for s1 and s2, and 1.66 for m.
 
 | width | s1 | s2 | m = l_m/δ |
@@ -5270,20 +5276,23 @@ thresholds are 1.92 for s1 and s2, and 1.66 for m.
 | b_uv | 11 (5), 2.12 (1.21-2.40), excludes | 11 (5), 1.39, **not** excluded | 11 (5), **0.97** (0.84-1.57), **not** excluded |
 | θ_ml | 4 (1), 2.56 (2.24-3.21), excludes | 4 (1), 3.14, excludes | 4 (1), 2.02, excludes |
 
-**Joint (g1, g2, g4), curvature** (log lines 68-86):
+**Joint (g1, g2, g4), curvature** (log lines 69-87). δ/R is this script's estimate: dφ/dx between columns
+0.025c apart. At x/c 1.050-1.100 it swings −2.74, +2.10, +5.01 per c, and the estimate is unvalidated.
 - δ_ω: s1 2.21, s2 2.61 and m 1.67 all exclude (n 4, 2 independent).
 - θ_ml: all three exclude (n 3, 1 independent).
 - b_uv: none excludes (s1 1.88).
 
-**Joint (g1, g2, g3), pressure gradient** (log lines 88-97): 0-2 matched points, not scored. This is the open
+**Joint (g1, g2, g3), pressure gradient** (log lines 89-98): 0-2 matched points, not scored. This is the open
 residual.
 
-**Single groups** (log lines 104-119), scored as an exclusion at 1.92 for s1:
-- g1 and g2 exclude for all three widths (medians 1.95-2.98).
+**Single groups** (log lines 105-120), scored as an exclusion at 1.92 for s1:
+- g1 excludes for all three widths (medians 2.24-2.98).
+- g2 excludes once: λ does not depend on the width, so the three entries are one reading, and it is marginal at
+  1.95 against 1.92.
 - g3 (1.49-1.67), g4 (1.64-1.83) and age (1.30) do not exclude.
 - The [0.8, 1.2] collapse test of revision 0 is dropped as an exclusion.
 
-**Age** (log lines 121-124): 1.19-1.30 over θ0 0.002-0.004c, with n 2-6.
+**Age** (log lines 122-125): 1.19-1.30 over θ0 0.002-0.004c, with n 2-6.
 
 **Where the evidence sits (judge finding 4).**
 - For δ_ω and θ_ml, every excluding match is at hump x/c 1.026-1.100: four adjacent columns 0.025c apart, with
@@ -5295,22 +5304,22 @@ residual.
 - So the exclusion is mainly a result about the reattaching end of the hump layer. In the young layer the two
   flows are not shown to differ.
 
-**The seed, reported as data-step output and not as a claim:** with the b_uv width, the mixing length l_m/b_uv is
-the same in both flows at matched (g1, g2), median ratio 0.97 (0.84-1.57), and 0.91 with curvature added. A
-mixing-length rule l_m = b_uv · F(g1, g2) is consistent with both data sets. It is **not** excluded, and it is the
-local candidate that survives on these data.
+**Data-step output, not a claim:** with the b_uv width, l_m/b_uv at matched (g1, g2) is not excluded: median ratio
+0.97 (0.84-1.57), and 0.91 with curvature added. b_uv/s2 (1.39) and (g1, g2, g4) b_uv/s1 (1.88) are not excluded
+either. The step b_uv is quantised: Δy = 0.1 H, so b_uv is a whole number of grid steps. With interpolated
+half-level crossings, the judge's fork moves the l_m/b_uv median from 0.97 to 1.16 (1.19 without smoothing, range
+to 1.69). Those are judge screen numbers.
 
 ### 6. Falsifier and consequence
 
 The statement is refuted for a given (δ, s) if any of the following happens:
-- a corrected or independent hump stress data set reduces the reattachment-end ratios below threshold. Candidates
-  are the Uzun & Malik WRLES, or the uv bias resolved;
+- a corrected or independent hump stress data set reduces the reattachment-end ratios below threshold. The Uzun &
+  Malik WRLES is now committed (`data/hump_uzun2017_wrles`, eb75feb), and its use needs a declared revision;
 - the bias exceeds the levels in §4;
-- a third flow at matched (g1, g2) falls between hump and step within ×1.2. A candidate is the Krank et al.
-  periodic-hill DNS, which is not committed.
 
-There is no fitted function, so there is no prediction uncertainty. The measurement spread is as in §4. There is no
-numerical error (no solver).
+There is no fitted function, so there is no prediction uncertainty. The measurement spread is as in §4. No solver
+is run, but the data step has a resolution error, given in §4 (the judge's forks: b_uv/s1 2.12 → 1.98, δ_ω and
+θ_ml ≤ 3%).
 
 **Consequence (judge finding 7).** A separated-row rule whose output is s1, s2 or m for δ_ω or θ_ml is not in
 C_loc(δ, s) as tested: three widths, the readings listed above, two experiments, the reattachment end of the hump.
@@ -5342,7 +5351,8 @@ It is not a statement about R11. R11 concerns how a rule is implemented, not whe
   dp/ds, or the reverse.
 - The young-layer comparison (x/c < 0.8), where the matches are inside the error.
 - The hump uv absolute level: whether the WRLES confirms it.
-- Whether l_m = b_uv · F(g1, g2) also holds on a third flow.
+- Whether l_m = b_uv · F(g1, g2) is also not excluded on a third flow (the Krank et al. periodic-hill DNS, now
+  committed in `data/periodic_hill_krank2018`).
 - The prior art (§1, unread).
 
 ### 9. Check script
@@ -5351,7 +5361,7 @@ It is not a statement about R11. R11 concerns how a rule is implemented, not whe
 run; the choices were declared at 102e709. It uses file-relative paths. `tools/verify_logs.py` reports OK.
 
 The parts:
-- 0: sympy invariance.
+- 0: sympy invariance of s1, s2, m and the groups.
 - 1: per-column quantities.
 - 2, 3b, 3: the joint matches, with per-point x/c and independent-sample counts.
 - 2L: leave-one-out interpolation error.
@@ -5362,5 +5372,6 @@ The parts:
 
 If sound, add to the ledger: "on hump PIV and step LDV, the separated-layer −uv_pk/ΔU² is not one function of
 (d_pk/δ, λ) for δ_ω, b_uv or θ_ml, nor ν_t/(ΔUδ) or l_m/δ for δ_ω or θ_ml, within ×1.2 at +20%/−10% uv error.
-Evidence for δ_ω and θ_ml comes from the hump's reattachment end only. l_m/b_uv is not excluded. The pressure
+Evidence for δ_ω and θ_ml comes from the hump's reattachment end only. Three readings are marginal. l_m/b_uv is not
+excluded. The pressure
 gradient jointly is open."

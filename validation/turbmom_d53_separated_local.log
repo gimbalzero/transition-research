@@ -1,6 +1,7 @@
 0. invariance under U -> aU, lengths -> bL, p -> a^2 p, uv -> a^2 uv (sympy; 0 = invariant):
    s1 = -uv/DU^2: 0
    s2 = nu_t/(DU delta): 0
+   m = l_m/delta = sqrt(-uv)/(dUdy delta): 0
    g1 = d_pk/delta: 0
    g3 = (delta/DU^2) dp/ds: 0
    g4 = delta/R: 0

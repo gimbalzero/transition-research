@@ -17,7 +17,7 @@ import read_2dpiv as RP
 # ---------- 0. exact part ----------
 a_, b_ = sp.symbols("a b", positive=True)
 DU, d, dl, uv, dUdy, dpdx, curv, xs, th0 = sp.symbols("DU d delta uv dUdy dpdx curv x_s theta0")
-groups = {"s1 = -uv/DU^2": -uv / DU**2, "s2 = nu_t/(DU delta)": (-uv / dUdy) / (DU * dl), "g1 = d_pk/delta": d / dl,
+groups = {"s1 = -uv/DU^2": -uv / DU**2, "s2 = nu_t/(DU delta)": (-uv / dUdy) / (DU * dl), "m = l_m/delta = sqrt(-uv)/(dUdy delta)": sp.sqrt(-uv) / dUdy / dl, "g1 = d_pk/delta": d / dl,
           "g3 = (delta/DU^2) dp/ds": dl / DU**2 * dpdx, "g4 = delta/R": dl * curv, "age = x_s/theta0": xs / th0}
 scale = {DU: a_ * DU, d: b_ * d, dl: b_ * dl, uv: a_**2 * uv, dUdy: a_ / b_ * dUdy, dpdx: a_**2 / b_ * dpdx,
          curv: curv / b_, xs: b_ * xs, th0: b_ * th0}
