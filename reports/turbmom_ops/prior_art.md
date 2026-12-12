@@ -169,3 +169,14 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
 - Known limits: reverse flow above about 15-20% of U∞ makes the profile absolutely unstable and local convective
   theory stops applying; near reattachment the structures are inherited (Troutt et al. 1984); global amplitude is
   poorly predicted even when local shapes match (Gaster, Kit & Wygnanski 1985).
+
+### Backlog I14: exact constraints on momentum transport from the nonlinear term (2026-12-12) — [full report](prior_art_reports/exact_nonlinear_constraints.md)
+- Upper-bound theory (Busse 1970; Doering & Constantin 1992-1995; Kerswell 1998; Plasting & Kerswell 2003, Couette
+  c_ε ≤ 0.008553): the bounds tend to a constant while measured friction keeps falling; against the committed
+  Pirozzoli Couette data the bound is 11-16 times too high (prior-art agent's arithmetic). Extra integral constraints
+  barely tighten it (Kerswell & Soward 1996).
+- Exact identities (FIK 2002, Renard & Deck 2016, Ricco & Skote 2022) decompose C_f but need the stress profile.
+  Klewicki's κ = 0.382 needs an added self-similarity hypothesis. Extremum closures: Malkus refuted; Camassa-Holm
+  closures fit α.
+- No rigorous bound found for jets, wakes or mixing layers. Untried: free-shear bounds; a bound with an added
+  momentum or stress-transport constraint within a factor of 2 of data.
