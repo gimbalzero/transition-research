@@ -2655,3 +2655,27 @@ Script: `sketches/a26_walljet.py`, to be committed before its single run, after 
      its three window readings agree within a factor of 1.3. Under that rule both refuting readings would have been
      classed as unreliable, along with Mehta C03-C05, and all three DNS mixing layers would have passed. That is said
      here *after* seeing them, so any such rule is not blind for these data.
+
+**Diagnostic d1 (for H7 point (c); declared before the run; it is not evidence for any law).** The ledger assumption
+it tests, H7-A1: the separated layer reads like free shear when the turbulence it **inherits** at separation is weak
+against what it **produces** afterwards.
+
+**Quantity:** Q_in = max(−uv) over the profile at separation, divided by the median over the scored stations of
+max(−uv). Both are in the flow's own normalisation, so Q_in is scale-free.
+
+Inherited stations:
+
+| Flow | Inherited station |
+|---|---|
+| Krank hill | station 1 (x/H 0.05; separation ≈ 0.2) |
+| Hump | column 0.66 (separation 0.665) |
+| Curved step | column 0.80 (separation 0.812) |
+| Coleman A, B, C | the column nearest x_sep |
+| Xiao | column k = 0 (at x_sep) |
+| LMK step | x/h = −3, the only upstream profile (3h before the edge; disclosed) |
+
+The scored stations are those of a24 Part 2.
+
+- **What H7 needs:** Q_in clearly lower in the smooth-crest flows (excess) than in the step and the Coleman bubbles
+  (no excess).
+- **What kills H7-A1 on paper:** the step's Q_in inside the range of the smooth-crest flows, or Coleman's below it.
