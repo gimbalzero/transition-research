@@ -83,6 +83,25 @@ Re_tau 550 (too short a log layer, 0.25). So the optimal disturbance is about 1.
 relative to the log layer. A compromise a = 0.26 keeps |error| under 15% for y+ > 40 at both Re, but then
 kappa = a w/y_c is about 0.33, outside L1 (0.38-0.41). Drop the envelope width as the length.
 
+### I10 prior-art read (2026-12-12; no run) — forced linear response of the mean as the stress
+
+Backlog I10 (stress as the forced linear response of the mean flow, energy-neutral forcing) uses this line's tools,
+so I read its prior art before spending a sketch. Source: Zare, Jovanovic & Georgiou 2017, "Colour of turbulence",
+JFM 812, 636-680 (arXiv:1602.05105; ar5iv text read for sections 1-4, later sections only as a summary).
+- With the molecular-viscosity operator about the turbulent channel mean, white-in-time forcing **cannot** reproduce
+  the DNS one-point statistics. The obstruction is a sign condition: A X_dns + X_dns A* has eigenvalues of both signs
+  (section 4.1, Re_tau 186), while white forcing needs it negative semi-definite. Earlier statements: Jovanovic &
+  Bamieh 2001; Jovanovic & Georgiou 2010.
+- Every model in that paper that matches uu, vv, ww and -uv takes them as constraints, i.e. fits the forcing to DNS
+  second-order statistics (fails R9). Moarref et al. 2014 (resolvent, 12 modes): -uv within 25% with DNS-informed
+  weights.
+- Not covered there: white forcing with an eddy-viscosity operator against one-point stresses. But that needs a nu_t,
+  which brings back the scale-source problem (I8) that the whole idea was meant to avoid.
+- **Verdict on paper: I10 as stated (energy-neutral, i.e. white, forcing of the molecular operator) is a published
+  negative; the working published versions fit the forcing to DNS.** Not run. Papers to register: Zare2017
+  (10.1017/jfm.2016.682, read in part), Jovanovic2005 (Componentwise energy amplification in channel flows, JFM 534,
+  145-183; not read), Moarref2014 (not read).
+
 ### S6 (2026-12-12, declared before computing; uses the S5 runs, no new solve) — spanwise wavelength as the size
 
 **Idea.** The natural size of a streak is its spanwise wavelength lambda_z = 2 pi / beta of the optimum, the quantity
