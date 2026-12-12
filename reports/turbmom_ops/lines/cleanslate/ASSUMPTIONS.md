@@ -580,3 +580,22 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
       does not fix the normal stresses (A15 for non-momentum components). The momentum flux −u'v' collapses under
       the growth-rate scaling, as A36 requires (README, fig. 6d).
 
+15. 2026-12-12. **T8 frozen (A33: self-similarity of free-shear stress profiles).** Script
+    `sketches/t8_mixing_layer_similarity.py`.
+    - *Blindness:* only the file structure has been seen (stations, point counts, columns). No value has been looked
+      at by this line.
+    - *Data:* Mehta (1991), AGARD SHL02. Mixing layers at r = 0.5, 0.6, 0.7 are graded. r = 0.8 and 0.9 are
+      reported but ungraded, because per the README the paper calls only r ≤ 0.7 self-similar.
+    - *Stations:* x = 111-267 cm, the paper's linear-growth range.
+    - *Quantities:* u'², v'² and \|u'v'\| over Uo², against ζ. For each:
+      - D is the spread of the peak, taken as the maximum of a 5-point running mean, across the five stations;
+      - S is the largest station rms departure from the mean profile on \|ζ\| ≤ 1, in units of the mean peak.
+    - **Pass:** every graded D and S ≤ 0.10. **Fail:** any graded D ≥ 0.25.
+    - *Resolution:* a 3-point running mean; a change of more than 0.02 absolute makes it inconclusive.
+    - *Meaning:*
+      - Pass: A33 holds for the stresses of this flow in this range, in one facility.
+      - Fail: the stresses had not reached one similarity form over the stations in which the spreading rate is
+        measured. Spreading-rate targets would then rest on a state the profiles have not reached.
+      - Neither outcome tests other free-shear flows.
+    - *No synthetic check:* T8 takes no derivatives, only running means, interpolation and peaks.
+
