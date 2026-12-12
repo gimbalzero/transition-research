@@ -2706,3 +2706,35 @@ The scored stations are those of a24 Part 2.
 - **If** the hills' late stations have a median ≤ 1.25, the step is **not anomalous**: it was scored only where hills
   also read low, and point (c) dissolves into station placement. **If** that median is ≥ 1.4, the step is anomalous
   and (c) stands unanswered.
+
+**d2 result** (`sketches/d2_late_stations.py`, with `.log`; diagnostic).
+- The hills' stations at x/L ≥ 0.6 have a per-station median of **1.79** (IQR 1.62-1.98, n 232). This sample is
+  essentially all Xiao.
+- Stations at x/L < 0.6: median 1.90.
+- **The step is anomalous.** Its 1.06 is not explained by late placement. Hills at the same bubble fraction read about
+  1.8.
+- Caveat: the Krank reattachment from "last C_f < 0" (7.3, 7.2) catches the windward secondary bubble. It does not
+  change the late sample, which is all Xiao.
+
+**H7 outcome (paper): H7 does not survive points (b) and (c).**
+- **(c):**
+  - The step sheds a layer that is *more* production-dominated than any hill's (d1: Q_in 0.21).
+  - It is scored at bubble fractions where hills read 1.8 (d2).
+  - So no inherited-against-produced quantity separates it, and station placement does not either.
+  - The step-against-hill difference is **unexplained by anything tested**.
+- **(b):** the only answer H7 had depended on H7-A1 (fresh production dominating early), which d1 refutes as an
+  ordering. So (b) is unanswered too.
+- **(a):** moot.
+
+**The anomaly as it now stands.** Both sides separate a boundary layer, and both separated layers are dominated by new
+production:
+- the sharp-edge step at Re_h 5100 reads about 1.1 over 2 stations;
+- the smooth-crest flows read 1.4-2.4, and so do the wall-free DNS mixing layers.
+
+**Differences not yet examined, listed without ranking:**
+1. A fixed separation point (sharp edge) against a moving, pressure-driven separation. The layer is born thin with a
+   near-wall origin in the step, and APG-thickened in the hills.
+2. The step's very low inflow Re_θ (about 670) and its spanwise-periodic small domain.
+3. Only 2 step stations, at x/h 4 and 6. The curved step, rounded but with step-like geometry, reads 1.45.
+
+None is a hypothesis yet.
