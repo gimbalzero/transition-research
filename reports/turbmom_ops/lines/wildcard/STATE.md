@@ -2003,3 +2003,26 @@ decision. One reading of it is logically informative even though the test cannot
   curved step (θ₀ = θ at x/H 0.812 from the wall file), at their a18/a17 columns.
 
 Script: `sketches/a19_hill_age.py`, committed before its run.
+
+**Audition 19 (H3, age) verdict, by the declared rule: H3 DIES on (a) and (b) (screen-grade).** The script is
+`sketches/a19_hill_age.py` (committed at 0443052 before the run) with its `.log`.
+- **At window 0.1:**
+  - Hill 5600 (θ₀ = 0.082 H) at ages 4, 10, 22, 35 and 47 gives 1.97, 2.10, 1.52, 1.54 and 1.65.
+  - Hill 10595 (θ₀ = 0.0093 H) at ages 32, 86, 195, 303 and 411 gives 2.22, 2.08, 1.59, 1.73 and 1.75.
+  - Spearman ρ = −0.19. At both Re the youngest station is ≥ the oldest.
+- **The forks agree:** ρ = −0.43 (window 0.05) and −0.22 (window 0.2), and youngest ≥ oldest in both.
+- **What the excess tracks.** The two Re differ by about 9x in θ₀ and in age, yet their excess matches station for
+  station in x/H. So the excess follows position in the bubble, not age in θ₀ units. It is largest just after
+  separation (x/H 0.5-1) and falls by x/H 2.
+- **Reported, not scored:**
+  - The curved step rises from 1.26 at age 1 to 1.6-1.7 at ages 6-22, then falls to 1.2-1.4 by age 43.
+  - The hump WRLES stays at about 1.4-1.6 over ages 32-118.
+  - Neither grows with age.
+
+**Carried (screen-grade):**
+- The excess over the attached-layer surface is largest early in the separated layer and decays downstream.
+- It is not ordered by age in θ₀ units.
+- It is shared by every smooth separation after a convex-shoulder acceleration (hill, hump, curved step) and absent
+  from the sharp-edge ZPG step.
+- H3 is dropped. H1 against H2 still needs a fourth flow (a smooth separation without upstream acceleration, or a
+  sharp edge after acceleration).
