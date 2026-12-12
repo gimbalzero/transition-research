@@ -51,6 +51,7 @@ the same way; none is implemented here.
 """
 from __future__ import annotations
 
+from contextlib import nullcontext as _nullctx
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -198,6 +199,9 @@ class Solver:
         # optional linear-solver hook f(A, rhs, x0, tag) -> x, tag "flow" or the scalar's NodeMap;
         # None (default) = direct SuperLU solve of every system (see rans2d_fast.install)
         self.linsolve = None
+        # optional divergence guard of solve() (see solve(guard=...)); None (default) = off
+        self.guard = None
+        self.guard_events = []
 
     # ---------------- boundary types on the ghost ring ----------------
     def _build_types(self):
@@ -831,18 +835,54 @@ class Solver:
         self.nut[self.solid] = 0.0
 
     def solve(self, iters=500, tol=1e-9, cfl=np.inf, relax=1.0, verbose=False, monitor=None,
-              min_iters=3, anderson=0, anderson_start=0, newton=False):
+              min_iters=3, anderson=0, anderson_start=0, newton=False, guard=None):
         """Outer iterations until the max velocity change (relative to the max speed) and the
         closure's relative change are both below tol. cfl may be a callable of the iteration.
         anderson=m > 0 applies Anderson acceleration (depth m) to the fixed-point map of one
-        outer iteration on the full state (u, v, p, turbulence scalars), from anderson_start."""
+        outer iteration on the full state (u, v, p, turbulence scalars), from anderson_start.
+
+        guard (default None: the attribute self.guard, itself None = off): divergence guard, a dict with
+        'ratio' (default 100) and 'restarts' (default 5). The 2-norm of the fixed-point residual F = G(X) - X
+        on the full state is compared with its smallest value so far; when it is not finite or exceeds
+        'ratio' times that minimum, the state is reset to the iterate that gave the minimum, the Anderson
+        history is cleared and the iteration continues (an event is appended to self.guard_events). After
+        'restarts' resets, or a non-finite state with no finite iterate to return to, FloatingPointError is
+        raised instead of returning a diverged state. The guard only reads the iterates: a run in which it
+        never fires is bit-identical to the same run with guard off."""
         Xh, Fh = [], []
+        gd = self.guard if guard is None else guard
+        if gd is not None:
+            gd = dict(dict(ratio=100.0, restarts=5), **(gd if isinstance(gd, dict) else {}))
+            g_best, g_X, g_n = np.inf, None, 0
         for it in range(iters):
             c = cfl(it) if callable(cfl) else cfl
-            X0 = self.get_state() if anderson else None
+            X0 = self.get_state() if (anderson or gd is not None) else None
             nwt = newton(it) if callable(newton) else newton
-            dvel, dturb = self.iterate(c, relax, nwt)
-            if anderson and it >= anderson_start:
+            failed = False
+            with np.errstate(all="ignore") if gd is not None else _nullctx():
+                try:
+                    dvel, dturb = self.iterate(c, relax, nwt)
+                except FloatingPointError:       # a linear solver refused a non-finite system
+                    if gd is None:
+                        raise
+                    failed, dvel, dturb = True, np.inf, np.inf
+            reset = False
+            if gd is not None:
+                F = self.get_state() - X0
+                rn = float(np.linalg.norm(F)) if (not failed and np.all(np.isfinite(F))) else np.inf
+                if rn < g_best:
+                    g_best, g_X = rn, X0
+                elif not rn <= gd["ratio"] * g_best:
+                    g_n += 1
+                    self.guard_events.append(dict(it=it, residual=rn, best=g_best))
+                    if g_X is None or g_n > gd["restarts"]:
+                        raise FloatingPointError(
+                            f"rans2d.solve diverged at outer iteration {it}: fixed-point residual {rn:.3e} vs "
+                            f"smallest {g_best:.3e} ({g_n} guard resets)")
+                    self.set_state(g_X)
+                    Xh, Fh = [], []
+                    reset = True
+            if anderson and it >= anderson_start and not reset:
                 G = self.get_state()
                 F = G - X0
                 Xh.append(G); Fh.append(F)
@@ -864,7 +904,7 @@ class Solver:
             if verbose and (it % verbose == 0):
                 import sys
                 print(f"  it {it:5d}  dvel {res[0]:.3e}  dturb {res[1]:.3e}", file=sys.stderr, flush=True)
-            if it >= min_iters and res[0] < tol and res[1] < tol:
+            if it >= min_iters and res[0] < tol and res[1] < tol and not reset:
                 return it + 1
         return iters
 

@@ -109,3 +109,18 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
 - Untried, as far as found: one C, one Z and one origin-free suppression rule applied to a channel and two free flows
   with spreading rates predicted, not fitted. The two JFM papers (1999, 2001) were not read.
 
+### Backlog I6: extra-strain sensitivity, a strain-to-vorticity factor on the eddy viscosity (2026-12-11) — [full report](prior_art_reports/extra_strain_sensitivity.md)
+
+- Bradshaw (1973, AGARDograph 169) could not be opened. "α of order 10" is confirmed only secondhand and for
+  curvature strains (Lucarelli et al. 2018, read; their own data give α of order 1). Values for lateral divergence
+  or streamwise strain, and whether one α serves all extra strains, are unverified. A value near 5 for a spreading
+  jet is therefore not a published constant.
+- Published jet corrections built on dU/dx use centreline quantities, not a local invariant (Launder et al.,
+  McGuirk & Rodi, Morse; through Pope 1978, read). Pope calls them "action at a distance".
+- Pope's vortex-stretching term (C_ε3 = 0.79, fitted) fixes the round jet and is identically zero in planar flows,
+  so it cannot move the wake against the plane jet; it is reported to worsen the radial jet (Rubel 1985, secondhand).
+- Rotation and curvature corrections (Spalart–Shur, SST-RC, Hellsten, Kato–Launder): no published spreading rates on
+  the canonical free shear flows were found.
+- Not found: a local strain/vorticity-ratio factor fitted with one function to the round jet, plane jet and wake
+  together (moderate confidence, searches only).
+

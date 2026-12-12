@@ -196,6 +196,28 @@ for turbmom_rans2d_laminar, _channel, _flatplate, _backstep (default path, edite
 arguments), _fast, _fast_l3ref and _backstep_l2; pytest 204 passed, 1 skipped. Not replayed: _flatplate_273
 (71 min; default path, same calls as before).
 
+**Robustness at CFL 200: divergence guard (2026-12-11, branch `infra/fast-solver-robustness`).** On the CI runner
+`turbmom_rans2d_fast.py` and `turbmom_rans2d_backstep_l2.py` stopped with `RuntimeError: Factor is exactly singular`
+from `LaggedLU._factor`. Reproduced here by perturbing every linear right-hand side by a relative 1e-13..1e-10
+(seeded) on level 4: at CFL 200 the fast path failed in 2 of 20 runs (one "exactly singular", one run that met the
+stop test at x_r/H = 21.85 with max nu~ = 1.5e76, i.e. a diverged state accepted as converged), at CFL 50 in 0 of
+20; the default path at CFL 200 diverged in 1 of 10 (NaN to the 4000-iteration cap, no error raised). The
+unperturbed runs need 250-460 iterations and the perturbed ones that converge give the same x_r/H to 1e-8: the
+iteration path, not the answer, depends on rounding.
+Cause: the explicit cb2/sigma |grad nu~|^2 source of the SA step (`SA.step` in rans2d.py) is quadratic in the
+gradient and is not bounded by the pseudo-time step (dt = cfl/rate, rate without this term). Once a cell holds a
+nu~ far below its neighbours (after the clip at 0 or an Anderson extrapolation), dt*C grows from 1e-2 to 1e5 in 40
+iterations, at the same cells (i = 99, j = 17-29 on level 4) in every diverging run; velocity follows, and the
+scalar matrix finally holds 1026 non-finite entries, which SuperLU reports as "exactly singular".
+Safeguard (behind options; with `guard=None`, the default, the solver is unchanged): `Solver.solve(guard={...})`
+compares the 2-norm of the full-state fixed-point residual with its running minimum; above 100x that minimum (or
+non-finite) it resets to the best iterate and clears the Anderson history, and raises FloatingPointError after 5
+resets instead of returning. `rans2d_fast.install` switches it on; `LaggedLU` raises FloatingPointError on a
+non-finite system and solves a finite one that the nested-dissection LU cannot pivot with the default direct solve.
+In the unperturbed runs the ratio stays below 1.8 (9.7 in the slowest perturbed run that converged); in the
+diverging runs it passes 100 at iterations 131-155 and then grows without bound. With the guard the three diverging
+cases converge after one reset to x_r/H = 6.30433. A run in which the guard never fires is bit-identical.
+
 **Three grids** (`validation/turbmom_rans2d_backstep_l2.log`; levels 4, 3, 2, fast path, CFL 200):
 
 | level | cells | it | x_r/H | vs CFL3D 6.066 | C_f(-4)/U_c^2 | vs CFL3D 0.002978 | min C_f |

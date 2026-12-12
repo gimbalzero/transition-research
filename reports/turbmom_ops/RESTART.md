@@ -574,3 +574,42 @@ backlog I7-I10). CI: run 48823336398 ended failed (fast solver, shards 1 and 3);
 progress. Fast-solver diagnosis (agent, worktree branch infra/fast-solver-robustness) found 2 failures in 20
 perturbed runs at CFL 200, one of them a silent wrong fixed point; resumed. Reserved: D45 (wildcard), D46 (nonlocal).
 Strategy review 2 written. Next: fast-solver fix, benchmark audit against the scout's frame points, usage rationing.
+
+**Status note, 2026-12-11 22:50 UTC (heartbeat).** Bar 45.2%, held-out 1/8, unchanged. Merged since the last note:
+D45 (wildcard; bound for local rules scaled on centreline difference and half-width), D47 (scale-source statement,
+narrowed after three judgements), the fast-solver divergence guard, the k-omega 2006 port and the airfoil-grid
+checkpoint (both unfinished infrastructure). Lines: `stability` and `nonlocal` are benched on their leads'
+recommendations; only `wildcard` is active, auditioning backlog I6 (extra-strain factor; passed one screen-grade
+sketch, its parameter is fitted, and it has no wall-distance-free base yet). Auditions killed by their own rules:
+I7 (vorticity-gradient length), I11 (shear-time gain), I8 (one-dimensional turbulence, on the published record).
+Second opinions wanted from Codex on D45, D46, D47. **CI on main is red and blocked:** the run on b37f7d0 has one
+replay shard still in progress since 18:40 UTC (it times out at 340 minutes) and main runs are never cancelled, so
+the run on the fast-solver fix (30ff024) is queued behind it. That old run also shows two more logs that differ on
+the runner: `turbmom_rans2d_curv_channel` (iteration counts and residual-level noise; the friction coefficient
+agrees) and `turbmom_r61_gridcheck_wj_outer` (the wall-jet spreading rate at fixed resolution differs by a few tenths
+of a percent between machines). An agent is diagnosing both on branch `infra/runner-dependent-logs`. Next: get CI
+green, then audit the benchmark against the scout's frame points; the next strategy review is due at the next
+heartbeat.
+
+**Status note, 2026-12-12 00:15 UTC.** The diagnosis of the runner-dependent logs
+([walljet_march_convergence.md](walljet_march_convergence.md)) found that `walljet.march`'s per-step Picard iteration
+hits its cap of 40 in most steps, that the scored Result 61 wall-jet values change with the cap (S from failing to
+inside its band, y_m/y_1/2 from passing to failing, in the diagnosing agent's own runs, not in a committed log), and
+that the peak height is read at a grid node. The wall-jet rows of every model are therefore marked NOT CONVERGED in
+verification.md, `r61_gridcheck.md`'s wall-jet conclusions are withdrawn, and D44's statement that the wall-jet
+spreading decides the free-shear incompatibility is open. The scorer, the bands and the bar are unchanged. Next: a
+claim-lane result that makes the march converge behind an option (defaults unchanged), interpolates the peak,
+passes the two-resolution check and rescores the wall-jet rows of all three models; reservation and judge GATE
+first. The curv_channel and D42 log fixes are merged. Also open: the coarse channel grid can run to its iteration
+cap on some rounding paths.
+
+**Status note, 2026-12-12 00:50 UTC (heartbeat, third strategy review written).** Bar 45.2% with the wall-jet
+caveat; held-out 1/8. R105 (wall-jet march convergence re-check) is reserved, gated FROZEN WITH LIMITS after four
+judge passes, and running in a child session on `research/turbmom-r105-walljet-convergence` (implementation
+committed at 0bdf0ca before stage 1). Backlog since the last note: I6 dropped by `wildcard` (it passed its test but
+contradicts the round-jet eddy-viscosity profile); `wildcard` is choosing audition 4 on paper. The airfoil
+coarse-grid log was withdrawn (unconverged; moved to tools/unfinished). CI: the run on f26679a (with the fast-solver
+fix) is still in progress; the wall-jet grid check and the Result 61 scorecard log will keep main red until R105
+settles them. Third strategy review: audit the numerics behind every scored row after R105. Second opinions wanted
+from Codex on D45, D46, D47.
+

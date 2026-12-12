@@ -512,8 +512,10 @@ def part_b(res_a):
         F = solve_step(level)
         tick(f"SA level {level} solved ({F['it']} it)")
         nx, ny = F["solid"].shape
-        print(f"\nB0. TMR level {level}: {nx}x{ny} cells, {F['it']} iterations, final residuals {F['res'][0]:.1e},"
-              f" {F['res'][1]:.1e}; floor C_f sign changes x/H = {', '.join(f'{z:.3f}' for z in F['cfz'][:4])};"
+        # iteration count and final stop-test residuals depend on the processor and the BLAS build: labelled iters /
+        # dvel / dturb so that tools/verify_logs.py does not compare them (x_r/H and the sign changes are compared)
+        print(f"\nB0. TMR level {level}: {nx}x{ny} cells, iters {F['it']}, final dvel {F['res'][0]:.1e},"
+              f" dturb {F['res'][1]:.1e}; floor C_f sign changes x/H = {', '.join(f'{z:.3f}' for z in F['cfz'][:4])};"
               f" x_r/H = {F['xr']:.3f}")
         xc, yc, solid = F["xc"], F["yc"], F["solid"]
         box = (xc[:, None] > BOX[0]) & (xc[:, None] < BOX[1]) & ~solid
