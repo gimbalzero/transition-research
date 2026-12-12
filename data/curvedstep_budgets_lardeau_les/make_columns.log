@@ -1,0 +1,4 @@
+source curvedbackstep_budgets_all.dat sha256 7ed830e80004fb56479f898554082aa7b3c0d545b6e835ab0283b26d64ccb6f0 vars 37 I 768 J 160
+x_sep 0.8304 x_reat 4.3482 (tau_w < 0)
+wrote columns_budgets.csv 9 columns x 160 points; targets [1.0, 1.71, 2.0, 2.589, 3.0, 3.082, 4.0, 4.207, 5.0]
+output sha256 5af2d022a87a735377f711865e6eb1946e2e60ad9189931705ea2ea9b305185f
