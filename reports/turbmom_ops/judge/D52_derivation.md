@@ -50,3 +50,68 @@ WHAT IT MAY NOT CLAIM: that the Couette prediction is blind or derived; any dire
 NOT CHECKED: no solver was run. Finding 1 is my own linearisation on paper. I did not read the principle's σ-transport equation (the scorecard models 'Principle' and Result 53 both run on the 'sigma' path), the D38/D42/D43 texts in full, the MDM or Menter papers themselves (I relied only on the prior-art report), or ledger #2b beyond its row.
 
 Files: /tmp/claude-0/s/755704392552/scratchpad/wt_d52/reports/turbmom_derivations.md (lines 4868-4996), /tmp/claude-0/s/755704392552/scratchpad/wt_d52/validation/turbmom_d52_algebra.py, /tmp/claude-0/s/755704392552/scratchpad/wt_d52/reports/turbmom_results/R99.md, /tmp/claude-0/s/755704392552/scratchpad/wt_d52/validation/turbmom_scorecard_unified.log, /tmp/claude-0/s/755704392552/scratchpad/wt_d52/reports/turbmom_ops/lines/wildcard/sketches/i16_link.log
+
+## Report 2 (DERIVATION, revision 1, commit 2ab088d, 2026-12-12)
+
+JUDGE REPORT  mode=DERIVATION  item=D52 (revision 1)  commit=2ab088d
+VERDICT: UNSOUND
+The qualitative negative holds: the Couette core is autonomous, its fixed point is a saddle, and any departure there is inherited from the wall layer. The headline numbers do not hold. The σ_k "bounds" come from a linearisation applied where δ is of order 1, which makes them 4-7 times too tight. The Re_τ trend rests on a Re_τ 1975 production value that another committed file from the same authors contradicts by 40%.
+
+FINDINGS (most serious first)
+1. The bounds are not bounds (§4, §5; script lines 87-97). The exponent m = √(2μ) is valid only for δ ≪ 1, but the script applies it from δ_w = 1 down to δ_c = 0.26-0.48. I took the exact first integral by hand. With p = u²u_s, p dp/du = μ(u²−1), and the one-wall separatrix is u²u_s = −√(2μ/3)(u−1)√(u+2). Comparing the two integrands, the nonlinear one exceeds the linear one by the factor √3u²/√(u+2), which is ≥ 1 for u ≥ 1. So decay is always slower than linear, and the σ_k needed is always larger.
+   - In closed form the factor on σ_k is 6.96 at δ_c 0.48 and 4.97 at δ_c 0.26.
+   - One wall becomes ≈0.39-0.58 (Re_τ 500) and ≈0.07-0.09 (Re_τ 1975).
+   - Both walls (the turning-point integral, done by trapezoid quadrature, about ±3%) become ≈0.72-1.07 (500) and ≈0.21-0.27 (1975).
+   - Against ledger #1, the margins shrink from "5-16" to about 1.3-3.9, and from "6-31" to about 1.1-5.7. At 1975 the margin over the mid-gap value of 0.3 nearly vanishes.
+   - §4 itself says the exponents are "an estimate of the decay rate", but §5 still calls the numbers bounds.
+2. The Re_τ 1975 P/ε is not established (§5).
+   - In the Hoyas files, uu production (all of the k production) falls 18-40% below −uv·dU/dy from the committed Cou2000.16pi.avg.txt at y/h 0.5-1.0, while it matches within 1% at y/h ≤ 0.1. At the centre the values are 1.420e-3 against 2×1.1777e-3. (I read both files with awk.)
+   - The Lee & Moser budget at Re_τ 500 matches its mean profile exactly at the centre (3.392e-3).
+   - Using the mean-profile production with the budget ε gives a centre P/ε of 0.757, not 0.456. On that reading, non-equilibrium does not deepen with Re_τ.
+   - The Hoyas budget files also fail to close. The trace of the pressure-strain is about 0.48 of Σε in the core; the k residual is about 50% of ε at y/h 0.6-1.0. The uu file gives y⁺ = 2013 at the centre, against 1976 in the vv/ww files.
+   - None of this is disclosed.
+3. The trend is confounded (§5, header). Re_τ 500 comes from Lee & Moser 100π and Re_τ 1975 from Hoyas & Oberlack. Ledger #1 says explicitly "Re vs source not separated"; the entry omits this. The Lee & Moser 20π box gives a centre P/ε of 0.600 (last row of the 020PI file), against 0.631.
+   - "The gap widens with Re_τ" depends on range endpoints. At the low end the ratio goes from 5.3 to 5.9 even with the linear numbers, and ledger σ_eff itself falls with Re_τ.
+4. Generality (§6):
+   - "Decays as a power of y_w/y whose exponent is set by the diffusion constant" holds only in the linear regime.
+   - Condition 3 gives the other closures only the same linearisation, so only the linear statements carry over to them.
+   - The list omits the restoring-sign condition, d(ε−P)/dk > 0 at the fixed point.
+   - Monotonic decrease of δ_c with ln(Re_τ/y_w⁺) in the nonlinear problem is asserted, not shown.
+5. The scorecard is misattributed (§5). Lines 55-58 are correct, but the "two k-ω columns" are Result 56 (path 'sigma', closure 'region', log line 7) and k-ω 2006. Only one of them is k-ω.
+6. Minor:
+   - The ww header is at line 84, not 85.
+   - The header's "m ≈ 1.4-2.9 for ledger #1's σ_eff" omits the ledger's 0.3, which gives m = 0.94.
+   - The bound is really on aσ_k. It is taken at a = 0.25; E2's a = 0.298 scales it by 0.84. This is not stated.
+   - δ_w ≤ 1 at y_w⁺ 30-50 is an assumption, not a result of the closure, and in the nonlinear regime the bound is sensitive to it.
+
+REPORT-1 FIXES
+- Met: fix 1 (mechanism withdrawn, negative shown); fix 3 (table); fix 4 (C_μ k²/ε, MDM, Wolfshtein); fix 5 (E5 corrected, script part 8; wall limit stated; laminar declared not addressed); fix 6 (R10, scope); finding 9 corrections.
+- Moot: fixes 2, 7 and 8, with the prediction withdrawn.
+
+VERIFIED
+- verify_logs returned OK at 2ab088d.
+- I re-derived the reduction d/ds(u²u_s) = μ(1−u⁻²), μ = σ_k a/κ², by hand. u = 1 is the only fixed point, m = √(2aσ_k)/κ, and δ_c ≤ 2δ_w(y_w/h)^m holds in the linear case.
+- Lee & Moser header line 73 and row 202 are as cited (0.631).
+- The Hoyas lines 388 and 402 are as cited, and the ratio is 0.456 as computed.
+- Ledger #1's ranges (1.4-2.8; 0.65-1.2; 0.3-0.8) are quoted correctly.
+- Scorecard lines 55-58 give the numbers as quoted.
+
+REQUIRED FIXES
+1. Replace the linearised σ_k numbers with values from the nonlinear first integral (or the full BVP), checked in the script, or stop calling them bounds. Restate the factors against ledger #1.
+2. Resolve or declare the conflict between the Hoyas budget and mean-profile production, and the budget's non-closure. Carry the P/ε range (0.456-0.757) through the 1975 bound.
+3. Drop "deepens with Re_τ" and "gap widens", or qualify both as two-source comparisons not separated from Re.
+4. Restrict §6 to linear statements, or prove them nonlinearly; add the sign condition.
+5. Correct the k-ω attribution, the ww line number, the header's m range, and the dependence on a and δ_w.
+
+WHAT IT MAY CLAIM: within A1-A4, the Couette core equation is autonomous in ln y with a single saddle at P = ε. It has no departure mechanism of its own, and any departure is inherited from the wall layer. At Re_τ 500 a gradient-diffusion σ_k ≲ 1 is needed, against ledger values ≥ 1.4 (pending fix 1).
+WHAT IT MAY NOT CLAIM: the stated bounds or factors; a widening gap or deepening non-equilibrium with Re_τ; power-law decay for departures of order 1; anything outside wall flows.
+NOT CHECKED: no solver was run. The both-wall nonlinear numbers are my hand quadrature. I did not determine which Hoyas file is correct. I did not open the papers.
+
+Files:
+- /tmp/claude-0/s/755704392552/scratchpad/wt_d52/reports/turbmom_derivations.md (4868-5055)
+- /tmp/claude-0/s/755704392552/scratchpad/wt_d52/validation/turbmom_d52_algebra.py
+- /tmp/claude-0/s/755704392552/scratchpad/wt_d52/data/couette_budget_hoyas2024/
+- /tmp/claude-0/s/755704392552/scratchpad/wt_d52/data/couette_dns/Cou2000.16pi.avg.txt
+- /tmp/claude-0/s/755704392552/scratchpad/wt_d52/data/couette_dns_lee_moser2018/
+- /tmp/claude-0/s/755704392552/scratchpad/wt_d52/validation/turbmom_scorecard_unified.log
+- /tmp/claude-0/s/755704392552/scratchpad/wt_d52/reports/turbmom_ops/discriminator/assumptions.md (line 10)
