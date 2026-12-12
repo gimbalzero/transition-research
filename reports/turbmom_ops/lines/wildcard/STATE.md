@@ -309,3 +309,20 @@ rows can still both pass (round 0.101 with plane 0.1005 is allowed by the bands)
 q = 1 - f (the Kamke version in (X, -Q) failed at the axis when S_r < S_p; replaced). Check script
 `validation/turbmom_d48_round_plane.py` (+ `.log`). Every committed round/plane value classified in SEEN (none from a
 member of C_f is <= 1). Full class C: numerical only (minimisers 1.0028-1.0166; designed member 1.0027).
+
+### 2026-12-12, paper observations while D48 is judged (no audition spent)
+
+1. **Round wake = plane wake for every class-C closure.** The small-deficit round wake integrates to g = S eta f
+   with S = (U_inf/U_s) dr_half/dx, the plane wake's equation (R62 notes it; tests/test_scorecard.py checks it bit
+   for bit). So every member of D45's class C, and every closure that is a fixed functional of the similarity
+   profile computed without the axisymmetric metric, gives round/plane wake = 1 exactly; public band 2.6-9.4 (R62).
+   Proposed to the coordinator as a corollary to D48; asked whether a line may use the round wake (a held-out
+   check, public band, not in the vault).
+2. **A geometry factor shared by jets and wakes cannot pass both round/plane rows.** Round/plane jet needs the
+   round flow's nu_t level at about 0.8-0.94 of the class-C value (uniform nu_t gives 1.066 against 0.82-1.0);
+   round/plane wake needs 2.6-9.4. A rule whose round/plane difference enters only through a factor of the
+   geometry (metric-weighted widths, a hydraulic radius b/2 vs b, a dimension-dependent constant) applies the same
+   factor to the jet and the wake of the same geometry, so it fails one of the two rows. Example dropped on paper:
+   a length from the turbulent region's hydraulic radius (b for a plane layer, b/2 for a round one) lowers the round
+   jet in the right direction and the round wake in the wrong one. The round/plane distinction must interact with
+   the jet/wake distinction (advection of the flow's own momentum, or history).
