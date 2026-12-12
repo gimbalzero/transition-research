@@ -7,8 +7,8 @@ this file are screen-grade and are never quoted as results.
 
 - **New foundation for the slot (coordinator, 2026-12-12): backlog I13**, the energy-limited parcel excursion length
   (Bougeault & Lacarrère 1989; Rodier et al. 2017; charter `reports/turbmom_ops/ideas/scout_2026-12-12.md` §A).
-  Audition 1 of the new foundation declared below. **Not started:** waiting for the prior-art report, which may
-  change the kill test.
+  Audition 1 of the new foundation: **KILLED at step 1** (2026-12-12, screen-grade; below). Reported to the
+  coordinator.
 - Previous foundation (class statements): closing with D45, D48, D51 (D51 merge pending); close-out below.
 
 ## Close-out (2026-12-12)
@@ -514,3 +514,21 @@ k); the von Kármán length is local in U′/U″ (here the length is a finite-s
 free streams).
 **Border with `nonlocal` (D47 source 3):** l is an implicit level-set functional of U (the span is the unknown),
 not a linear kernel on the strain; the sketch keeps it that way. Everything is screen-grade.
+
+**Outcome of I13 audition 1 (2026-12-12, screen-grade; `sketches/i13_step1.py` + `.log`, information-only
+`i13_step1_c075.py` + `.log`). KILLED at step 1, both variants.** Fit on the channel Re_τ 2000, y/h 0.1-0.6:
+G c = 0.056, C = 4.46 (rms log residual 0.019); M c = 0.257, C = 1.04 (0.014). Without refit, max |L_pred/L_data − 1|:
+
+| Check (tolerance) | G | M |
+|---|---|---|
+| channel y/h 0.6-0.9 (10%) | 1.42 | 0.64 |
+| pipe Re_τ 2000, y/R 0.1-0.9 (10%) | 1.32 | 0.78 |
+| Couette core y/h 0.3-0.7 (15%) | 0.34 | 0.27 |
+
+Information only, c fixed at the a-priori 0.75 and C refit: the outer overshoot remains (channel y/h 0.7-0.9 +37 to
++48%; pipe y/R 0.9 +55 to +71%); M holds the Couette core within −7 to +16%. Cause (structural): toward a centreline
+U flattens, so the distance over which U changes by c√k grows without bound, while the measured L_nu saturates near
+0.1h; the excursion length needs the outer cap the charter hoped to avoid (BL89 codes cap it with the surface
+distance, prior art (a)). Step 2 not run (the declared order: step 1 decides first). Of general use (screen-grade):
+a velocity-difference level-set length with k-limited span overshoots the outer L_nu of channel and pipe by 40-140%
+for every c, with either combination rule.
