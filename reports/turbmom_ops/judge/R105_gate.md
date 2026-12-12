@@ -100,3 +100,45 @@ NOT CHECKED: I ran no scripts. I did not check run times, the test suite, or sig
 
 Files: /home/user/transition-research/reports/turbmom_results/R105.md, /home/user/transition-research/src/turbmom/walljet.py, /home/user/transition-research/src/turbmom/sigma.py, /home/user/transition-research/reports/turbmom_ops/discriminator/R104_design.md
 ```
+
+## Report 3 (2026-12-12, revision 3 at 20ed3aa)
+
+```
+JUDGE REPORT  mode=GATE  item=R105  commit=20ed3aa
+VERDICT: NOT FROZEN (narrowly)
+Reason: two flag forks are left open, and each could change the verdict after the runs are seen. Everything else is closed or is a wording limit only.
+
+FINDINGS (most serious first)
+1. B1's flag window has two readings. R105.md:83-84 says the flag is computed "from their own records after the restart only". The scorer's test skips the first five records: `ok` uses M[5:] (scorecard.py:437).
+   - The march records at geomspace(x_end/200, x_end, 80) with x_end 6e5 (walljet.py:176, scorecard.py:211). That leaves about 10 records after the restart at 3e5.
+   - Reading A: apply M[5:] to those 10 records. Reading B: test all of them.
+   - Momentum is most likely to be non-monotone in the transient just after the restart. So the choice decides whether B1 counts as "unflagged", which is a condition of both verdict 3 (refute) and verdict 5 (uphold).
+2. Verdict 4 against a flagged baseline (R105.md:102-103). The verdict compares "its S" with the cap-40 baseline's S. R105.md:59-60 reports a flagged run's S two ways, as NaN and as a raw fit.
+   - Reading A: NaN, so the comparison fails and the reading falls through to verdict 5 or 6.
+   - Reading B: the raw fit, so verdict 4 can fire.
+   - For (G0, 0.0025) and G(1801), whether the cap-40 runs are flagged is not in any committed file. r61_gridcheck.md:76 gives S at G(1801) but no flag status.
+
+(a) Report 2 items now closed:
+- Item 1: stage 1 and stage 2, with every stage-2 run using one reference scheme (R105.md:76-87). Verdict 1 is the only route to "stage 2 not run".
+- Item 2: verdict 3 excludes a flagged B1, and verdict 1's text is corrected.
+- Item 3: verdict 4 requires converged runs.
+- Item 4: the refuting verdicts are named (R105.md:93), and verdict 2's label is hedged.
+- Item 5: verdict 5 requires two converged schemes that agree and is limited to G0.
+- Item 6: option (a)'s scope, the 0.5% formula, base commit b54606b, the log list fixed at the base commit, and the sigma wording (sigma.py:672 has picard=50).
+- Item 7: the ledger has row 59 (assumptions.md:82).
+- Still open: only B1's record history (finding 1).
+
+(b) Every verdict can be computed from the frozen runs, first match wins. Verdict 2 needs only stage 1, and stage 2 is skipped only when verdict 1 fires. Apart from findings 1 and 2, no choice is left after the fact.
+
+(c) Recorded limits. These do not create a fork.
+- Verdict 3 does not require the reference run to be soft. If the reference itself is sharp, the label "non-unique" overstates what is shown, although the verdict still refutes.
+- Verdict 5 does not test the first part of the claim: that the cap-40 baseline is unconverged and differs from S*. That part may be reported only from the logged A runs.
+- F checks only S, so "independent of rounding" does not cover y_m.
+- B2 enters no verdict.
+- Verdict 4 refutes a claim about G0 using refined-grid evidence.
+
+(d) Commit 20ed3aa touches only three documents: R105.md, assumptions.md and R105_gate.md. There is no change to a default, the scorer, a band or the bar.
+
+NOT CHECKED: I ran no scripts, and did not check run times or the test suite.
+Files: /home/user/transition-research/reports/turbmom_results/R105.md, /home/user/transition-research/src/turbmom/scorecard.py, /home/user/transition-research/src/turbmom/walljet.py
+```
