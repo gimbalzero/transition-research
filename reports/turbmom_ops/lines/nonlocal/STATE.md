@@ -381,3 +381,34 @@ jet. Measure from its similarity solutions: S, k_peak/U_s², a₁ at the stress 
 **Decision.** Compare its ratios (wake/jet) with S9's data ratios (temporal/spatial jet: k ×1.50-1.52, a₁ ×1.09-1.15,
 S_T/S 0.65-0.71 on the momentum-balance values). Report which of k, a₁, S k-ω gets right and which it misses by more
 than 20%. This is a diagnostic of a reference model, screen-grade, no claim for this line.
+
+### 2026-12-12, sketch S11 declared: S9's rival, technique and source rather than flow class (coordinator's request)
+
+Rival: the ×1.5 in k_peak/U_s² between temporal (DNS) and spatial (hot-wire) plane jets comes from technique,
+normalisation or Reynolds number. **Disclosure:** the overlay values of vRH fig. 4(e) (GW76 hot wire, Ramaprian &
+Chandrasekhara 1985 spatial, da Silva & Pereira 2008 temporal DNS) were printed in this session (during S7) before
+this declaration, so the test is not blind; it is stated here before being computed.
+**Test.** From the committed data only: peak √k/U_c and k_peak/U_c² for each source, grouped (spatial: GW76 table,
+GW76 overlay, RC overlay; temporal DNS: vRH panel e, Cimarelli fig. 4, dSP overlay). Within-class spread = max/min of
+k_peak inside each class; between-class gap = ratio of the class medians.
+**Decision.** S9's conclusion survives only if each within-class spread is below the square root of the between-class
+gap (so the classes separate). Otherwise S9 is withdrawn as undecided: the committed data cannot separate the flow
+class from the source. A within-technique comparison (spatial DNS such as Stanley, Sarkar & Mellado 2002, not
+committed) would then be needed.
+
+**Outcome of S11 (2026-12-12, screen-grade; `sketches/s11_source_spread.out`). S9 WITHDRAWN as undecided.**
+Peak k/U_c²: spatial 0.070 (RC85), 0.081-0.085 (GW76 hot wire), spread 1.20; temporal DNS 0.127-0.129 (vRH,
+Cimarelli) but 0.073 (da Silva & Pereira 2008 overlay), spread 1.75. Median gap 1.57, √gap 1.25: the temporal class
+spread exceeds it, so by the declared rule the committed data cannot separate the flow class from the source. One
+temporal DNS (dSP) sits with the spatial experiments. Caveat: the dSP overlay's normalisation is taken from vRH's
+figure, where the GW76 symbols match the SHL31 table within 2-4%, so it is probably right but is not checked against
+the dSP paper (not read). What would decide it: a spatial plane-jet DNS or LES with k and u′v′ (Stanley, Sarkar &
+Mellado 2002; wanted, not committed), or the dSP paper's own statistics. The intensity-vs-structure question is
+therefore open again; S9's conclusion and its implication for this line are withdrawn.
+
+**S10 partial (n = 1001 only; both solves flag converged = False, so read with care).** k-ω 2006 as published:
+plane jet S 0.107, k_peak/U_s² 0.076, a₁ 0.284 (close to GW76's 0.085 and 0.277); plane wake (its temporal jet, D46)
+S 0.110, k_peak/U_s² 0.243, a₁ 0.247. Wake/jet: S 1.03, k_peak 3.19, a₁ 0.87. Against the temporal/spatial data
+(S 0.65-0.71 on momentum-balance values; k 0.9-1.6 after S11), k-ω puts three times the spatial jet's intensity into
+its temporal jet and so spreads it as fast as the spatial jet. It passes the wake/jet row by over-energising the wake.
+The n = 2001 runs are pending.
