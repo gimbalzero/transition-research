@@ -821,3 +821,36 @@ looked at before the freeze.
      already seen. The D&S step at x/H 6 (0.0126; LDV, second reading only) carries the same risk.
    - c_ml is read from the mixing-layer DNS before anything else, and this kill is applied first. If it fires, C-SL is
      closed without a freeze.
+
+### C-SL CLOSED before any freeze (2026-12-12): the declared overshoot check fires
+
+The novelty check rated C-SL N2 (`prior_art_reports/nonlocal_C-SL.md` on main). Its stress-relaxation part is
+Johnson-King 1985 (N1); collapse across geometries was not found in the literature. The coordinator released the hold.
+I applied the pre-freeze check declared in item 5 before anything else.
+
+**c_ml (read first).** Rogers & Moser 1994 TBL case (`data/mixing_layer_rogers_moser1994`): r = 0.014 and
+δ_ω/δ_m = 4.8, so r_ω = 0.067. For a self-similar temporal layer with a Gaussian ∂U/∂y, the mean momentum equation
+gives exactly peak −u′v′/ΔU² = r_ω/(2π). This yields **c_ml = 0.0107**, consistent with the about 0.011 that the
+prior-art report quotes from Bell & Mehta and Rogers & Moser. The experimental range r_ω = 0.067-0.106 maps to
+0.0107-0.0169: the equilibrium value itself depends on initial conditions, which already strains a universal c_ml.
+
+**φ₀ and the band (hump WRLES, item 2 definitions, grid-A interpolation of the committed columns).** Separation is
+between x/c 0.65 and 0.70, so φ₀ ≈ 0.0056 at x/c 0.65 (0.0030 at x/c 0.60). That makes max(φ₀, c_ml) = 0.0107, and
+the kill threshold is 1.2 × 0.0107 = 0.0128.
+
+| x/c (in the bubble) | 0.70 | 0.75 | 0.80 | 0.85 | 0.90 | 0.95 | 1.00 | 1.05 |
+|---|---|---|---|---|---|---|---|---|
+| φ | 0.0126 | **0.0141** | **0.0138** | 0.0127 | 0.0116 | 0.0120 | **0.0137** | **0.0150** |
+
+Four stations exceed 0.0128, so **the kill fires**. It fires even with the Bell & Mehta value (r_ω 0.077, so c_ml
+0.0123 and a threshold of 0.0148), at x/c 1.05. The hump stress rises fast to about the mixing-layer value and then
+stays above it. That is non-monotone and is not first-order relaxation from below. Jovic 1996 (step, overshoot beyond
+x/h 6) and Castro & Haque 1987 (stresses well above plane-layer values) point the same way. **C-SL is closed without a
+freeze.**
+
+**What it leaves.**
+- The hump separated layer carries 1.2-1.4 times the stress of a plane mixing layer at the same ΔU, and the step
+  reaches it by x/H 6. The excess over the free layer is the quantity a closure has to produce.
+- Neither an inherited upstream scale (I21) nor relaxation to the free-layer state (C-SL) produces it.
+- This agrees with facts 17-25: the smooth-crest flows read above the plane-layer relation.
+- Screen-grade, sketch lane. No number here is evidence for a law.
