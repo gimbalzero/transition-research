@@ -915,3 +915,25 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
       The pipe shows the same slope near the wall-side outer layer over its shorter range. The drift is carried by k,
       which keeps growing with Re_τ (T3), not by ε.
 
+27. 2026-12-12. **T14 frozen (A7: statistical symmetry; with A35, the convergence of the averages).** Script
+    `sketches/t14_duct_diagonal_symmetry.py`.
+    - *Blindness:* blind to values. Only the npz keys and shapes were seen.
+    - *Data:* the square-duct quadrant maps at Re_τ 150, 227, 519 and 1055 (Pirozzoli et al. 2018). Per the README
+      they are folded by the authors onto one quadrant "using the duct symmetries".
+    - *What is tested:* the diagonal reflection y ↔ z. Under it, U(y, z) = U(z, y), V(y, z) = W(z, y) and
+      uv(y, z) = uw(z, y). The ratios are:
+      - a_U, the maximum U asymmetry over max U;
+      - a_S, the secondary-flow asymmetry over max \|V, W\|. This is the stringent one, since the secondary flow is
+        1-2% of bulk;
+      - a_uv, the uv/uw asymmetry over max \|uv\|.
+    - **NOT TESTABLE** if a_U < 1e-10 in every case, meaning the files are also folded over the diagonal.
+    - **Pass:** a_U ≤ 0.005, a_S ≤ 0.10 and a_uv ≤ 0.05 in every case.
+    - **Fail:** a_U ≥ 0.015, a_S ≥ 0.30 or a_uv ≥ 0.15 in any case.
+    - *Reported:* rms values, and the result without the outermost row and column. No resolution variant: the
+      comparison is pointwise on one grid.
+    - *Meaning:*
+      - Pass: the averaged statistics carry the diagonal symmetry to the stated level.
+      - Fail: either the symmetry is broken in the mean (A7), or the averages are not converged at the level of the
+        secondary flow (A35). The test does not separate the two; a drop of the asymmetry with Re would point to
+        averaging.
+
