@@ -854,3 +854,22 @@ freeze.**
 - Neither an inherited upstream scale (I21) nor relaxation to the free-layer state (C-SL) produces it.
 - This agrees with facts 17-25: the smooth-crest flows read above the plane-layer relation.
 - Screen-grade, sketch lane. No number here is evidence for a law.
+Note (coordinator): the spread of c_ml with the mixing layer's start is the same initial-condition dependence as
+facts 30 and 33 (the wake pair) and Result 64.
+
+### Lead's view on the next foundation (2026-12-12, for the 20:44 UTC review; not frozen, novelty check needed)
+
+Three routes have now failed to produce the 1.2-1.4× excess of smooth-crest separated layers over the free mixing
+layer: an inherited scale (I21), cross-stream transport with the mean field frozen (I21b, for k-ω), and relaxation to
+the free-layer state (C-SL). All three treat −u′v′ as one scalar with one time or length scale. I propose that the
+line's next step be an **exact-budget question before any closure**. The production of −u′v′ is v′² ∂U/∂y. If the
+structure parameter −u′v′/v′² and the shear-stress time scale are the same in the hump layer as in the plane mixing
+layer, the excess is carried entirely by v′². Then the closure problem moves to what sets v′². That is the
+redistribution by pressure, which is elliptic and therefore genuinely non-local: the bubble and the wall below it
+reflect the pressure field. This is this line's ground, and it is a different object from the scalar ν_t that every
+failed route closed.
+- **Data-only test, to be declared before it is read:** compare −u′v′/v′² and v′²/ΔU² at the stress peak on the
+  hump WRLES, the step DNS, the Xiao hills (kill-only) and the Rogers & Moser layer (fig. 14 v′² is committed).
+- **Kill:** −u′v′/v′² differing by more than 20% between the separated layers and the mixing layer. In that case
+  the excess is in the stress-strain structure, not in v′², and the pressure route is not the first lever.
+- **Risk:** the measured v′² of the mixing layer is digitised by eye (±0.0007), and fact 24's density rule applies.
