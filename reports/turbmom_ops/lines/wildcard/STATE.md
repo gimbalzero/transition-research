@@ -353,3 +353,8 @@ with strictness from R), leaving only the ordering near the axis, which leading-
 regular at the axis. **Test:** `sketches/a4_monotone.py`, 80 random members with N(xi, f) non-increasing in xi
 (sharp steps, power fall-off, two plateaus, arbitrary f-dependence), m = 1, 2. KILL the extension if any gives
 S_round/S_plane <= 1. The minimisers' extreme shapes (huge-tiny-huge in xi) are non-monotone and outside it.
+**Outcome (screen-grade):** 80 of 80 solved, S_round/S_plane 1.014-1.124, none <= 1 (`sketches/a4_monotone.log`).
+KEEP. The extension "C_mono: members of class C with Phi non-decreasing in xi (nu_t or l non-increasing outward at
+fixed defect), regular at the axis" is a candidate D48 addendum or its own entry, after the current re-check.
+Proof outline above; still to write: the axis ordering for regular members (leading order in S, next order in
+theta_r < theta_p when S_r = S_p) and Lipschitz conditions away from the axis.
