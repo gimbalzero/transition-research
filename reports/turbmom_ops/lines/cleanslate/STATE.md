@@ -35,17 +35,20 @@ Opened 2026-12-12.
   - Not found: T itself used as an a-priori score of arbitrary closures on a fixed mean field in separated flow; a
     normal/shear split of T inside 2-D recirculation (that sub-part N2, provisional).
 
+## 2026-12-12: T8 and the torque_score tool
+
+- T8 (A33, Mehta mixing layers): INCONCLUSIVE by resolution (amendment 16). Shapes collapse to S ≤ 0.07. Peaks
+  scatter 4-17% between stations with no trend. Mehta's stress uncertainty is not in any committed file (open gap).
+- `torque_score/`: the coordinator asked for a generalised T7u score as a TOOL, not a claim.
+  - Built in this line's directory, with a README covering inputs, masks, rules and limits.
+  - Manufactured-field validation `validate.py`. v1 (ac7bea5) passed. A smoke run then showed the fixed-tolerance
+    resolution rule marks an exact closure inconclusive (its x-variant floor is E ≈ 0.12). graded() now requires the
+    three resolution variants to agree on the grade. v2 (a90c009) adds grade checks and passes.
+  - Not run on DNS data; that is for the coordinator's replay and independent look.
+
 ## Next
 
-1. **Second product: no law proposed now.** A transport or constitutive law for T would restate the turbulent-potential
-   programme (N1) unless it differs in a named way, and the ledger names no such way yet. What is not found in the
-   literature is the scoring method (T7u). Offered to the coordinator as a shared tool: an a-priori cell-torque score
-   for any closure on a fixed DNS mean field, validated on manufactured fields. It would be shared as a fact or tool,
-   not as a claim.
-2. Continue the ledger on untested rows with committed data:
-   - A33 (free-shear self-similarity: profile collapse across stations);
-   - A30 (small-scale isotropy of ε_ij: needs component dissipation budgets; Sillero `.bal.uu/vv/ww` and Hoyas-Jiménez
-     budgets may carry them);
-   - A32 (pressure-strain as a local function).
-   Each test is frozen, validated where it involves derivatives, and sent before it is run.
-3. Charter review point: the lane is reviewed after twenty ledger rows. 37 rows are written and 10 are tested.
+1. Coordinator: replay `torque_score/validate.py`, have it looked at independently, offer it to the lines.
+2. A30 and A32 freezes.
+3. Formal review at twenty rows with an outcome (coordinator's reading). Count now: 10 tested + A36/A37 paper rows,
+   plus T8 (inconclusive) and T6b.

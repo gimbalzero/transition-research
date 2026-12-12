@@ -625,3 +625,73 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
     - **Row A33.** For the mixing layer at r = 0.5-0.7, the stress profiles collapse in shape to S ≤ 0.07. Their peaks
       scatter by 4-17% between stations with no trend. Not graded beyond "inconclusive".
 
+17. 2026-12-12. **T9 frozen (A30: small-scale isotropy of the dissipation tensor).** Script
+    `sketches/t9_dissipation_isotropy.py`.
+    - *Blindness:* blind to values. Only file structure was looked at (headers, column names, READMEs; loader shapes
+      checked).
+    - *Statement in testable form:* local isotropy needs the dissipation anisotropy to be small compared with the
+      stress anisotropy.
+      - d_ij = ε_ij/(2ε) − δ_ij/3 and b_ij = ⟨u_i u_j⟩/(2k) − δ_ij/3, with ε = ε_kk/2.
+      - The statistic is ρ = \|d_ij\|/\|b_ij\|, which is sign-free.
+    - *Data:*
+      - Channel at Re_τ 550, 950 and 2000 (Hoyas & Jiménez). Component 12: ε from the k budget, ε₁₂ from the u'v'
+        budget, b₁₂ from uv'⁺ and the rms values.
+      - ZPG boundary layer at Re_θ 4000 and 6500 (Sillero et al.). Components 11, 22 and 33: ε_αα is −column 7
+        ("Dissip") of each diagonal budget, and ε is half their sum. b_αα comes from the rms columns of the 28-column
+        profile file. Each quantity is used on its own grid.
+    - *Graded points:* y/δ ∈ {0.1, 0.2, 0.3, 0.5}, kept where y⁺ ≥ 30. *Ungraded:* y⁺ = 5 and 15.
+    - **Pass:** every ρ ≤ 0.20. **Fail:** any ρ ≥ 0.60.
+    - *Resolution:* every other source point; a change of more than 0.02 absolute makes it inconclusive.
+    - *Structure check printed first:* each dissipation column must be one-signed over the graded range.
+    - *Meaning:*
+      - Pass: an isotropic dissipation tensor is consistent with these wall flows away from the wall. A rule may then
+        close ε_ij by ε alone there.
+      - Fail: the small scales carry anisotropy comparable to the large ones, so ε_ij needs its own anisotropy
+        closure, and A27 (scale separation) is also strained at these Reynolds numbers.
+    - *Conventions assumed:* the budget dissipation terms are ε_ij = 2ν⟨∂_k u_i ∂_k u_j⟩ with the same factor in the
+      k budget (Hoyas & Jiménez and Sillero conventions), and ρ is sign-free. A factor-2 error in ε₁₂ would show up
+      as a uniform factor in the channel ρ.
+    - *No synthetic check:* T9 takes no derivatives.
+
+18. 2026-12-12, outcome of the single run of T9. Coordinator GO at 19:55 UTC. Script at 721dd09, unchanged; log
+    `sketches/t9_dissipation_isotropy.log`. Screen-grade.
+    - **T9 PARTIAL** (A30).
+      - In the graded region (y⁺ ≥ 30, y/δ 0.1-0.5), ρ = \|d\|/\|b\| runs from 0.014 to 0.373.
+      - No point reaches the 0.60 fail line; many exceed the 0.20 pass line.
+      - The thinned grid changes ρ by at most 0.002.
+      - Every dissipation column is one-signed.
+      - By component:
+        - channel 12: 0.17-0.37;
+        - ZPG 11: 0.15-0.30;
+        - ZPG 22: 0.19-0.31;
+        - ZPG 33: 0.01-0.37, smallest near the wall and largest at y/δ = 0.5, where b₃₃ itself is small.
+      - Ungraded near the wall: at y⁺ = 5, ρ ≈ 1.0-1.5, so the dissipation is as anisotropic as the stresses. At
+        y⁺ = 15, ρ = 0.04-0.05 for channel 12 and 0.81-0.88 for the ZPG diagonals.
+    - **Reynolds-number trend at fixed y/δ** (the coordinator's item 1; local isotropy is a high-Re statement).
+      - Channel 12, from Re_τ 550 to 950 to 2000:
+
+        | y/δ | 550 | 950 | 2000 |
+        |---|---|---|---|
+        | 0.2 | 0.36 | 0.30 | 0.21 |
+        | 0.3 | 0.33 | 0.27 | 0.18 |
+        | 0.5 | 0.32 | 0.25 | 0.17 |
+
+        At y/δ = 0.1 the trend is not monotone (0.33, 0.37, 0.30).
+      - ZPG, from Re_θ 4000 to 6500:
+        - 11 and 22 fall at y/δ 0.1-0.2 (for example 22: 0.31 → 0.22), are flat at 0.3, and are flat or slightly up
+          at 0.5;
+        - 33 is mixed (0.22 → 0.37 at y/δ 0.5).
+      - Reading: in the channel the dissipation becomes more isotropic relative to the stresses as Re rises, as the
+        high-Re statement expects. **The Partial at these Reynolds numbers does not refute the high-Re limit.** The
+        boundary layer shows the same trend only in the inner part of its outer region.
+    - **Normalisation check** (the coordinator's item 2; post-hoc diagnostic, `sketches/diag_t9_normalisation.py`
+      and `.log`, not part of the frozen test).
+      - The committed files hold no same-run k budget for the Sillero diagonals. Half the sum of the three Sillero
+        "Dissip" columns at Re_θ 4000 is therefore compared with the k-budget ε of a different DNS (Schlatter & Örlü,
+        Re_θ 4060) at the same y/δ99. The ratio is 0.92-0.95. There is no factor-2 convention error; the 5-8% gap is
+        between codes, Reynolds numbers and δ99 definitions.
+      - The Hoyas-Jiménez k-budget dissipation (Re_τ 950) agrees with Lee-Moser Re_τ 1000 to 0.5-3.3%.
+      - **The factor convention of the channel ε₁₂ (u'v' budget) cannot be verified from committed data.** The
+        channel ρ therefore carries that assumption. The physically expected pattern (ρ ≈ 1.5 at y⁺ = 5, small at
+        y⁺ = 15) is consistent with it but does not prove it.
+
