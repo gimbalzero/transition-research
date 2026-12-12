@@ -5,6 +5,8 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
+- 2026-12-12: owner instruction to keep researching autonomously; sketch S5 declared below.
+
 - Lane: sketch (entry exam not attempted).
 - Lead session: launched 2026-12-11.
 - Prior art read: `prior_art.md`, `prior_art_reports/stability.md` (leads only; no source relied on yet).
@@ -13,6 +15,36 @@ this file are screen-grade and are never quoted as results.
   jet transient growth; then decide between open items (a) and (b) below, or recommend a change of foundation.
 
 ## Log
+
+### S5 (2026-12-12, declared before running; time box 2 h) — owner asked the line to keep researching
+
+**Context.** The line is benched (coordinator, 2026-12-11) and the I11 audition died (`line/sheartime`). The owner
+asked this session to keep going autonomously. S5 is a new foundation inside "an operator of the mean" (scout I8,
+source 4), seeded by the one positive fact of the I11 channel test.
+
+**Seed (screen-grade, I11 test 1).** On the measured channel profile (Re_tau 550), with molecular viscosity only and
+no wall distance, the optimal transient disturbance for horizon T sits at a height y_c(T) and has a half-power width
+w(T), and w is about 1.4-1.5 y_c across the log region. Each horizon picks its own height, so the map T -> (y_c, w)
+has no constant in it. That is a wall-distance-free length supplied by the operator of the mean.
+
+**Idea (optimal-disturbance length, ODL).** The mixing length at height y is a fixed fraction of the size of the
+optimal linear disturbance of the mean flow that lives at that height: l(y_c) = a w(y_c), nu_T = l^2 |dU/dy|. One
+constant a. In a log profile the operator is scale-invariant, so w/y_c is fixed by the profile and a sets kappa: the
+predictive content is everywhere else (outer layer, pipe, free shear, pressure gradients).
+
+**Requirements on paper.** R1-R3 (lengths from the operator), R4 (one a, one map), R9 hold. R10: defined wherever the
+optimum can be placed; whether the map reaches the channel core is part of the test. R7/R5: viscous sublayer not
+reached by the optimum (y_c+ >= 9 seen): a damping statement would be needed; not tested here.
+
+**Decisive test** (`sketches/s5_odl_channel.py`): measured channel profiles Re_tau 550 and 2000; horizon sweep T+
+5 to 3e4; a fixed by least squares on 30 < y+ < 0.15 Re_tau against the measured mixing length
+l_m = sqrt(-uv)/(dU/dy) from the same DNS file; then compare a w with l_m over 0.15 < y/h < 0.6.
+- **Alive** if (i) the map reaches y/h >= 0.5 at both Re, and (ii) a w is within 20% of l_m on 0.15-0.6 at both
+  Re with one a, and (iii) a agrees between the two Re within 10%.
+- **Dead** otherwise; say which part failed.
+- Expectation written beforehand: uncertain; the optimum may saturate in the buffer/log region and never reach the
+  core (long-horizon optima are large-scale outer modes centred near y/h 0.2-0.3, Butler & Farrell; del Alamo &
+  Jimenez), which would fail (i).
 
 ### S4 (2026-12-11, declared before running; time box 1 h) — open item (a), two-point (scale-dependent) wave operator
 
