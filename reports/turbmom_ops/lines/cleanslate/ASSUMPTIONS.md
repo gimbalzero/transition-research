@@ -238,3 +238,20 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
    directions together, and no file gives the two separately, so no committed data can test it; it stays untested.
    A6 in its initial-field form for wall flows: no committed pair of runs from different initial fields.
 
+4. 2026-12-12, before T4-T6 are run.
+   - **Novelty ratings** (independent prior-art check run by the coordinator; shallow search): A18 paper negative
+     **N1** (the textbook objection that a mixing length gives zero eddy viscosity at a velocity maximum, generalised
+     by one step of dimensional analysis). A22 paper negative **N0** (the exact channel balance; first inner
+     correction in Afzal & Yajnik 1973, Monkewitz & Nagib 2023). Both stand as ledger rows; neither is new.
+   - **A15: tolerance and pairs, stated by rule** (the coordinator's request, answered from file lists and READMEs
+     only). *Same mean field* means: same geometry and the same imposed Reynolds number, and the mean velocity in
+     the problem's own units agrees to 2% (relative) at every point with y⁺ ≥ 5 (wall flows) or over the
+     similarity profile (free shear). *Pairs compared*: every committed pair of runs of one geometry at one Reynolds
+     number that differ only in artificial data (box) or in the initial field. From the data listing these are:
+     (i) Lee-Moser Couette 20π / 100π (T4; mean checked from the files); (ii) Moser-Rogers-Ewing unforced /
+     weakly forced wake and (iii) Rogers-Moser TBL / FTBL mixing layer (T6; the mean profiles are not committed, so
+     "same mean" rests on the READMEs' statement that the mean shapes collapse, and T6's A15 reading is
+     conditional on it). The strongly forced cases (GTBL, strongly forced wake) are excluded because their READMEs
+     say they are not truly self-similar. No other committed pair meets the rule; parallel-flow pairs can only
+     bear on the normal stresses (A36).
+
