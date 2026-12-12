@@ -2546,3 +2546,42 @@ Coleman A/B/C from the curved step at matched wall proximity?
 - **Decisive test:** if the inter-quartile ranges of r_b for the Coleman stations and the curved-step stations
   overlap, reverse-flow strength is **killed** as the second variable. If they are disjoint, it survives the screen,
   and the Xiao and step stations are then checked for whether r_b orders the statistic (Spearman, reported).
+
+**Sketch a25 result (screen-grade, one run, `sketches/a25_reverse_flow.py`, with `.log`).**
+
+By the declared rule, reverse-flow strength **survives the screen**. At d_wall/δ_ω between 0.5 and 0.8:
+- the Coleman r_b IQR is 0.001-0.007 (statistic 0.69), against 0.032-0.075 for the curved step (statistic 1.38). They
+  are disjoint;
+- the Coleman bubbles have essentially no reverse flow.
+
+The reported extras do not support it as *the* variable:
+- the step DNS has an r_b (0.05-0.13) like the hills' but reads 1.06;
+- within the Xiao matched stations, ρ(r_b, statistic) is **−0.46**;
+- over all 264 matched stations it is +0.29.
+
+Against the a24 free-shear readings, the same group in λ form fails outright (not a separate run):
+- a jet into still fluid has λ = 1 exactly, like the Coleman bubbles (λ = 1.00-1.01), yet the jets read 1.7-2.4 and
+  Coleman reads 0.7;
+- λ and r_b are frame-dependent in free shear in any case.
+
+**Reading:** "no reverse flow" marks the Coleman bubbles, but it does not order the excess, so it is a marker, not the
+variable.
+
+**Where this leaves the line (synthesis, paper-level, no new run).** The a17 excess is present, at about 1.4-2.4, in
+every *freshly produced* free shear layer in the data:
+- the DNS mixing layers and the jets;
+- the shear layer shed at a smooth-crest separation.
+
+It is absent or reversed in three places:
+1. Attached layers. They are the reference by construction.
+2. The flat-plate bubbles, where the stress-carrying layer is the upstream boundary layer lifted off a shallow,
+   nearly stagnant bubble.
+3. The sharp-edge step at about 1.1. Its shear layer at the scored stations, x/h 6-7, is near reattachment.
+
+**Candidate organising idea (H7, not yet a hypothesis on paper):** the excess marks turbulence *produced in an
+inflectional free shear layer*, as against turbulence *inherited from or bounded by a wall layer*.
+- An R11-compatible carrier would be a transported "origin" or production-history scalar, not a wall distance.
+- Known tension: a19 found the excess largest just after separation. If the earliest layer still carried mostly
+  inherited turbulence, H7 would predict the opposite. H7 survives only if the a17 window at the stress peak sees the
+  thin new layer from the start.
+- This needs a derivation entry before any test, and is not yet one.
