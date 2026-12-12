@@ -379,3 +379,22 @@ read in full (Guerin, Knopp et al. 2024); parts of four others.
   elevated normal stresses.
 - **Not found:** −uv/v′², v′²/ΔU² and R_uv at the stress peak compared on one footing across hump, step and hill
   against the plane layer.
+
+## Wildcard candidates F1 and F2: mean-field-only closures for both stress components (2026-12-12, stage before; N2 and N1, shallow)
+
+Report: [prior_art_reports/wildcard_F1_F2.md](prior_art_reports/wildcard_F1_F2.md) (verbatim). Gatski and Speziale
+1993 read nearly in full; parts of Girimaji 1996 and Wallin's thesis.
+
+- **F1** (quadratic law with a strain-gradient von Kármán length): the tensor form is Spalart's QCR (2000), with
+  c_cr1 = 0.3 giving N/(−R12) = 1.2 in simple shear; a zero-equation quadratic mixing-length law exists (Aydın
+  2009, geometric length). Known failures: QCR normal stresses much too small in channel flow; larger constants give
+  non-physical corner vortices; gains modest outside corner flows. F1 scales the quadratic term by l², so its
+  N/R12 grows with |Ω|/|S| where QCR's saturates. The strain-gradient length was not found. N2.
+- **F2** (equilibrium EARSM with the time scale fixed by P = ε): that the equilibrium anisotropy depends only on
+  the rotation-to-strain ratio is classical (Speziale and Mac Giolla Mhuiris 1989; Gatski and Speziale 1993;
+  Girimaji 1996; the "fixed P/ε = 1" curve is drawn in Wallin's thesis). Known failures: worse than a constant-C_μ
+  eddy viscosity where P/ε is far below 1; fails with curvature; over-predicts the hump bubble (Jeyapaul and Rumsey
+  2013); the coefficients depend on invariants that do not change when the velocity is reversed. Pointwise
+  mean-field-only use in separated flow was not found, but it is an application, not a new statement. N1.
+- **Not found for either:** an a-priori test of N/R12, or of the stress-strain axis angle, against |Ω|/|S| on
+  separated-flow DNS.

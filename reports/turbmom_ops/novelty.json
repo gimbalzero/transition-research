@@ -575,6 +575,38 @@
       "difference": "a test of whether the 1.2-1.4x excess in -uv/dU^2 is carried by v'2/dU^2 at fixed -uv/v'2, across hump, step and hill against the plane layer; nearest work not excluded",
       "report": "reports/turbmom_ops/prior_art_reports/nonlocal_uv_over_v2.md",
       "second_check": null
+    },
+    {
+      "kind": "idea",
+      "stage": "before",
+      "date": "2026-12-12",
+      "commit": "760561d",
+      "confidence": "medium",
+      "depth": "shallow",
+      "read_in_full": 1,
+      "report": "reports/turbmom_ops/prior_art_reports/wildcard_F1_F2.md",
+      "second_check": null,
+      "item": "wildcard-F1",
+      "title": "Quadratic constitutive relation with a strain-gradient von Karman length (mean-field only)",
+      "rating": "N2",
+      "nearest": "Spalart 2000 QCR (fixed c_cr1=0.3, N/(-R12)=1.2 in simple shear); Aydin 2009 zero-equation quadratic mixing length",
+      "difference": "QCR form on an algebraic eddy viscosity with a strain-gradient von Karman length; nearest work not excluded"
+    },
+    {
+      "kind": "idea",
+      "stage": "before",
+      "date": "2026-12-12",
+      "commit": "760561d",
+      "confidence": "medium",
+      "depth": "shallow",
+      "read_in_full": 1,
+      "report": "reports/turbmom_ops/prior_art_reports/wildcard_F1_F2.md",
+      "second_check": null,
+      "item": "wildcard-F2",
+      "title": "Equilibrium EARSM anisotropy with the time scale fixed pointwise by P = eps",
+      "rating": "N1",
+      "nearest": "Gatski & Speziale 1993 / Girimaji 1996 equilibrium EARSM; Speziale & Mac Giolla Mhuiris 1989 (equilibrium depends only on Omega/S)",
+      "difference": "the P=eps elimination used pointwise from mean fields in separated flow (an application, not a new statement)"
     }
   ],
   "owed": [
