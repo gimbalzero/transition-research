@@ -2324,3 +2324,111 @@ reported. Committed before its single run.
   parameter. The flat-plate bubbles (no acceleration, 0.68-0.75) and the sharp-edge step (about 1.1) lack it.
 - A carried field that "remembers" K would need to saturate. A threshold-like quantity is still consistent with all
   cases; a graded K-memory is not.
+
+## H6 (wall blocking): eighth test, frozen before any free-shear value is opened
+
+The coordinator proposed this as a rival, not a favourite (message of 2026-12-12 18:04Z). **H6:** the a17 "excess" is
+the release of wall blocking. It is a continuous function of d_wall/δ_ω at the stress peak, and it saturates at the
+free-shear value once the wall is far. Before this freeze nothing was opened except directory listings, README
+headers and line counts. No free-shear value has been read by this line.
+
+**Instrument (unchanged).** The a17 functions `fields`, `sep_set`, `load`, the attached reference surface (Sillero
+ZPG, Bobke and Kitsios APG), the windows 0.1 (primary), 0.05 and 0.2, and ν per dataset. The per-flow statistic is the
+a20/a23 rule: the (F) median of g_sep/g_wall over pooled concave matched points if there are at least 10, else the (P)
+median if at least 3 peaks match, else **unscorable**.
+
+### Part 1: blind, wall-free flows
+
+**Data, chosen by rule from the repository listing.** The rule: no solid boundary inside the profile, and mean U
+and uv tabulated at the same y points for the same station.
+- **Tier A** (tabulated by the authors, DNS or measured tables):
+  1. Rogers & Moser 1994 temporal mixing layer DNS, AGARD SHL05 cases 1-3 (`data/free_shear_r85/rogers_moser1994_shl05/case*/uvw.N`).
+  2. Mehta 1991 plane mixing layers, AGARD SHL02 C01-C05 (`data/mixing_layer_mehta1991`), five velocity ratios.
+  3. Weygandt & Mehta 1989 flat-plate far wake (`data/plane_wake_weygandt_mehta1989/stations_*.dat`).
+  4. Delville SHL04 mixing layer (`data/free_shear_r85/delville_shl04`) and Oster SHL03 (`data/free_shear_r85/oster1982_shl03`),
+     only if a U column exists at the same y as uv. This is decided from headers; otherwise excluded, reported.
+  5. Hussein, Capp & George 1994 round jet, LDA curve fits (`data/round_jet_hcg1994/profiles_lda.csv`). This is
+     axisymmetric, so it is reported separately, and it refutes only together with a plane flow.
+- **Tier B** (hand-digitised from figures; second derivatives of such curves are dominated by reading noise):
+  van Reeuwijk & Holzner 2014 / Cimarelli 2021 temporal jets (`data/plane_jet_temporal`), Stanley et al. 2002
+  (`data/plane_jet_spatial_stanley2002`), and Er et al. 2023 (`data/plane_jet_temporal_er2023`), each only if U and uv
+  are both present.
+- **Excluded by the rule** (no uv profile, or no U at the uv points):
+  - Moser, Rogers & Ewing 1998 wake (only normal-stress and coherent-energy figures are committed);
+  - Wygnanski et al. 1986 (a table of peaks);
+  - Johansson 2003 round wake (u' only);
+  - plane_jet_coflow (no stress profiles).
+  No new data are fetched for this test.
+
+**Profile segment.**
+- Mixing layers: the monotone U segment between argmin U and argmax U.
+- Wakes and jets: the half-profile from the centreline (the U extremum) outward on the +y side, which is the primary
+  reading. The −y side is reported as a fork.
+
+**Stations.**
+- SHL05: the later half of each case's profile times (closest to self-similarity) is primary; all times are reported.
+- Mehta: all five similarity files.
+- Weygandt & Mehta: the downstream half of the stations is primary; all are reported.
+- Others: all stations.
+- **Data precondition** (counted before any statistic is computed and applied to every station alike): a station
+  with fewer than 8 raw points within ±δ_ω of the stress peak is unscorable.
+
+**Predictions.**
+- **H6:** every scorable Tier-A plane flow reads ≥ 1.4 at window 0.1.
+- **Refutation of H6:** any scorable Tier-A plane flow reads ≤ 1.1 at window 0.1.
+- **Tier B** counts towards refutation only if all three windows read ≤ 1.1.
+- **Between 1.1 and 1.4:** neither supported nor refuted.
+- **No Tier-A flow scorable** (its (a, b) points fall outside the attached hull): INCONCLUSIVE, said plainly. This is
+  not support.
+
+### Part 2: semi-blind, labelled as such
+
+The 37 separated cases have been seen, but not this variable, except as the coordinator's qualitative ordering. They
+are:
+- Krank hill 5600 and 10595;
+- the hump WRLES;
+- the LMK step;
+- the Bentaleb curved step;
+- Coleman A, B and C;
+- the 29 Xiao hills.
+
+The coordinator's "35" counts the 29 Xiao hills plus six of the others; I use all 37 and report both pools.
+
+- **Stations:** the same columns each earlier audition scored (a17, a18, a20, a22, a23).
+- **Per-station statistic:** the (F) median over that station's concave matched points if there are at least 5,
+  else the station's (P) ratio if its peak matches, else the station is dropped.
+- **d_wall** is the distance from the stress peak y_pk (argmax of −uv in `sep_set`) to the nearest wall bounding the
+  profile.
+  - The lower wall is the profile's first point y[0].
+  - The hills' upper wall is the channel top, where the reader gives it.
+  - Precondition, reported before scoring: |y[0] − local wall| < 0.01 δ_ω for every reader.
+- **δ_ω** is the `sep_set` vorticity thickness of that station.
+
+**Predictions.**
+- **H6:** the pooled Spearman ρ(d_wall/δ_ω, statistic) is ≥ +0.6, and the median over 5 equal-count bins of
+  d_wall/δ_ω is non-decreasing (a tolerance of 0.05 is allowed for ties).
+- **Refutation:** ρ ≤ +0.2.
+- **Within-case** (Krank hills and the Xiao hills with at least 5 scored stations): H6 predicts a positive per-case
+  ρ(d_wall/δ_ω, statistic) in at least 2/3 of them. It is refuted if a majority have ρ ≤ 0.
+
+### Part 3: rivals and what separates them
+
+- **R1, crest geometry:** bubble depth (hence d_wall/δ_ω) correlates with crest geometry, and the geometry, not the
+  wall distance, sets the excess. Two things separate it from H6:
+  1. Wall-free flows have no crest, so R1 gives no reason for an excess. R1 expects them near the attached level
+     (≤ 1.1), while H6 expects ≥ 1.4.
+  2. The within-case trend holds crest geometry fixed, since it is constant within a case. A positive within-case ρ
+     is H6's, and no within-case trend is R1's.
+- **R2, the weak H1 (an acceleration history is needed):** free-shear flows have none, so R2 also expects ≤ 1.1. It
+  is separated from H6 by Part 1.
+- **R3, artefact:** free-shear points lie off the attached (a, b) hull and only (P) matches. This is covered by the
+  unscorable and INCONCLUSIVE outcome.
+- **R4, "detached shear per se":** any shear layer not attached to a wall carries the excess, with no continuous
+  dependence on distance. It agrees with H6 in Part 1. Part 2 separates them: a step or on/off pattern in
+  d_wall/δ_ω, with the bubbles below the surface for a reason other than wall distance, would give a high pooled ρ but
+  flat within-case trends. So **H6 needs both** Part 1 support **and** the within-case trend; Part 1 with flat
+  within-case trends reads as R4.
+
+**If H6 dies, that will be said plainly.** The on/off variable is then still open.
+
+Script: `sketches/a24_h6_wallblock.py`, to be committed before its single run, after the coordinator's go.
