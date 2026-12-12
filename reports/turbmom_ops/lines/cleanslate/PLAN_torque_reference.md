@@ -150,9 +150,23 @@ What each path needs:
     reported.
   - The manufactured validation includes the viscous term at ν = 1/5600, and the sharp layer a = 8, so the coarse
     second x-derivative is tested where it matters.
-- **Mode O, dissipation.** The Xiao columns carry a "dissipation" column (README). Before stage 1 is frozen, its
-  definition (ε of k, sign and normalisation) is checked against the source's README or header, structure only.
-  Without that check mode O is not run.
+- **Mode O, dissipation: check done on paper (2026-12-12, sources only, no values read). The definition is NOT
+  established.**
+  - The committed column is source variable index 6 (`make_derived.py`: columns `[2, 3, 8, 9, 10, 11, 6]` → U, V,
+    uu, vv, ww, uv, "dissipation").
+  - The NASA TMR page for the dataset (https://tmbwg.github.io/turbmodels/Other_DNS_Data/parameterized_periodic_hills.html,
+    read 2026-12-12) lists the 15 variables as x, y, u_mean, v_mean, w_mean, p_mean, **dissipation_mean**,
+    vorticity_mean, uu, vv, ww, uv, uw, vw, pp. It describes them only as "mean velocity, pressure, dissipation, and
+    vorticity fields". It gives no definition, sign or normalisation.
+  - The paper (Xiao, Wu, Laizet & Duan 2020; arXiv:1910.01264, read for this question) does not define the field
+    either; its uses of "dissipation" concern RANS models.
+  - So whether the column is the k-dissipation ε = ν⟨∂u_i/∂x_j ∂u_i/∂x_j⟩, the pseudo-dissipation, or another
+    quantity, and in which units (H, U_b presumably), is not stated by the source.
+  - **Consequence: mode O on the hills is removed from stage 1.** It returns only if the definition is obtained from
+    the dataset's authors or its GitHub repository (xiaoh/para-database-for-PIML, which has no LICENSE), or is fixed
+    by a frozen consistency test agreed with the judge.
+  - The full source files also carry p_mean, which is not in the committed columns. Stage 2's full-field fetch
+    would therefore allow a momentum-residual check on the hills as well.
 
 ## 5. Order of work, each step frozen and sent before it runs
 
@@ -163,13 +177,14 @@ large download.
 1. The vorticity-flux noise identity in the tool's numerics, validated on the existing manufactured fields: E_noise
    ≤ 0.05 at a = 3 and 8, with the viscous term at ν = 1/5600.
 2. E_noise per region on the committed hill columns, all 29 cases. These are columns, so no download is needed.
-3. Mode O for k-ω 2006 and the Wallin-Johansson EARSM on the hill columns: DNS k and ε, no solver, after the
-   dissipation-column check of §3b. The EARSM function is validated against its published homogeneous-shear values
-   first.
+3. ~~Mode O on the hill columns~~: **removed** because the dissipation column's definition is not established (§3b).
+   What stays is the EARSM constitutive function and its validation against Wallin & Johansson's published
+   homogeneous-shear values, built so that mode O can run once a defined ε exists.
 4. The Coleman loader and region rule with manufactured-column validation, and E_noise on the committed Coleman B
    and C columns. These are committed, so no download is needed. Mode O for Coleman only if a dissipation field is
    committed; otherwise it is deferred.
-5. The stage-1 table: E_noise, and mode-O E and E_N with bands.
+5. The stage-1 table: E_noise per region and geometry, with coverage. Stage 1 therefore answers one question: can
+   the committed DNS torque grade a closure at all, and where?
 
 *Stage 2, a second reservation, only if stage 1 is not null* (E_noise < 0.3 in at least one region and geometry):
 the full-field fetch, the frozen-flow driver, the transpiration boundary if needed, mode F for SA and k-ω on two
