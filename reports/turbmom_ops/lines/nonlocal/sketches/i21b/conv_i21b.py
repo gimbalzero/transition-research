@@ -21,7 +21,7 @@ def hump_field(nxf, ny, eta_top=0.25, eta1=5e-6):
 model = sys.argv[1]
 for nxf, ny in ((1, 160), (1, 320), (1, 640), (2, 160), (4, 160)):
     t = time.time(); F, uv, kk = hump_field(nxf, ny)
-    nti = R.inflow_nut(uv[0], F.Uy[0] + F.Vx[0], F.nu); k_in = np.maximum(kk[0], 1e-10)
+    nti = R.inflow_nut(uv[0], F.Uy[0] + F.Vx[0], F.nu, F.eta); k_in = np.maximum(kk[0], 1e-10)
     if model == "komega":
         wb = 60 * F.nu / (frozen.B0 * F.eta[1] ** 2) * np.ones(len(F.x))
         r = frozen.solve_komega(F, k_in, np.maximum(k_in / nti, 1e-3), "dirichlet", kbot=np.zeros(len(F.x)), wbot=wb)

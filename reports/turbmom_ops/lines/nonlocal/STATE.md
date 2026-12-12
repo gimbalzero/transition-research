@@ -689,3 +689,12 @@ Its maximum is 5.6·10⁻³, 5.4·10⁻² and 1.7·10⁻² on the three η grids
 ν̃_in = 3ν (SA's standard free-stream value) and ω_in = k_in/ν_t,in with ν_t,in = ν. The sweep m and everything else
 are unchanged. The SA iteration cap is 400; its values are stationary by 300. Results before this amendment are
 superseded and kept in the history for the record (commits up to 34a7b90). The kill rule is unchanged.
+
+### I21b amendment 2 (2026-12-12, declared before the rerun)
+
+Amendment 1 did not remove SA's grid dependence (η 320 still 1.303 at x/c 0.80). Diagnostic (`sketches/i21b/sa_diag2.py`):
+the inflow column (x/c 0.60) has a local minimum of ∂U/∂y at η ≈ 0.022 where −u′v′ is still 7·10⁻⁴. ∂U/∂y reads
+0.127 (η 160) or 0.013 (η 320) there, so ν_t,in jumps tenfold with the grid (5.6·10⁻³ against 5.4·10⁻²). The two SA
+solutions differ from x/c 0.60 onward. **Amendment.** The inflow reduction is bounded by the mixing-length value of
+an attached layer, ν_t,in = min(−u′v′/(∂U/∂y), κ η √(−u′v′)) with κ 0.41, applied after amendment 1's mask. The wall
+distance enters only this inflow data reduction, not either closure. Everything else is unchanged.

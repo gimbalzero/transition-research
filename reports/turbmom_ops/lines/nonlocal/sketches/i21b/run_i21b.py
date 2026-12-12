@@ -49,10 +49,14 @@ def step_field(grid):
     F = frozen.Field(x, eta, U, V, np.zeros_like(x), 1 / 36000.0, dist)
     return F, uv, kk, st
 
-def inflow_nut(uv0, dU0, nu):
-    """Amendment 1: -uv/dU/dy where -uv >= 0.05 of its peak and dU/dy > 0; elsewhere nu (SA inflow then 3 nu)."""
+def inflow_nut(uv0, dU0, nu, eta=None):
+    """Amendment 1: -uv/dU/dy where -uv >= 0.05 of its peak and dU/dy > 0; elsewhere nu (SA inflow then 3 nu).
+    Amendment 2: bounded by the attached-layer mixing-length value 0.41 eta sqrt(-uv) (inflow data reduction only)."""
     good = (-uv0 >= 0.05 * np.max(-uv0)) & (dU0 > 0)
-    return np.where(good, nut_meas(uv0, dU0, nu), nu)
+    nt = nut_meas(uv0, dU0, nu)
+    if eta is not None:
+        nt = np.minimum(nt, np.maximum(0.41 * eta * np.sqrt(np.maximum(-uv0, 0.0)), nu))
+    return np.where(good, nt, nu)
 
 def peak_ratios(F, res, uv_meas, targets, near):
     out = []
@@ -72,7 +76,7 @@ def peak_ratios(F, res, uv_meas, targets, near):
 def run_case(name, F, uv, kk, targets, near, bcs):
     nu = F.nu
     i0 = 0; k_in = np.maximum(kk[i0], 1e-10)
-    nti = inflow_nut(uv[i0], F.Uy[i0] + F.Vx[i0], nu)                    # amendment 1
+    nti = inflow_nut(uv[i0], F.Uy[i0] + F.Vx[i0], nu, F.eta)            # amendments 1, 2
     res = {}
     for model in ("komega", "SA"):
         for bc in bcs:
