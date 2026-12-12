@@ -1,4 +1,4 @@
-# A phase-sensitive memory in a viscous wake
+# A phase-sensitive memory in a viscous wake (a laminar shear family)
 
 **Question.** How much of the time history of a spreading velocity deficit can
 a model retain and still miss transport? For any finite K, there are smooth
@@ -245,3 +245,20 @@ its flux distinction, and the viscous half-width ordering together. A limited
 bibliographic search cannot establish priority. The example gives a precise
 test of candidate closures, with no evidence yet for a universal turbulent
 transport law.
+
+## Judge audit qualifiers (added at import, 2026-12-12)
+
+Judge AUDIT report 1 on wake_proof ([report](../judge/phase_import_wake_proof_audit.md)): UPHELD WITH LIMITS.
+Every recomputed headline number matches. The Lean files prove integer and arithmetic lemmas only; the analytic links
+(Duhamel/Catalan majorants, heat-factor bounds, remainder bounds, the Brownian representation) are written proofs,
+re-derived by the judge without finding an error. Python checks now have committed logs (verify_logs).
+- The import (3e49350) squashes 27 commits of the separate workstream, which are not in this repository. Statements
+  that a prediction was "fixed before" or "frozen" therefore cannot be checked here; read them as the author's
+  account. Several choices were declared as made after seeing results, as the text says. For exact statements this
+  affects only how the predictions may be described, not whether the statements are true.
+- What this may not claim: genericity, effects of practical size, blind or frozen predictions, relevance to
+  statistically stationary turbulence, or that it refutes a rule whose inputs are geometry, fluid properties and a mean
+  drive. No priority is claimed.
+- "Wake" here means a laminar, spanwise-periodic shear family with no feedback from the deficit and infinite
+  transverse kinetic energy. The result rules out an exact flux closure that reads only finitely many mean-profile
+  moments plus modal energies, in transients of this family.

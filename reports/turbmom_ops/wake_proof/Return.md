@@ -75,7 +75,8 @@ term. The change in advecting velocity costs at most νs. At t=3 the errors
 are at most 21ν and 33ν. Each Fourier coefficient costs at most its column
 error. Both columns have norm at most one, so the T_1 error is at most
 2(21+33)ν. The F error is at most (21+3)ν including the change in a.
-This proves all three inequalities frozen in d4bdcc5. Since |M|≤1,
+This proves all three inequalities stated in the prediction section (recorded in the
+separate workstream's commit d4bdcc5, which is not in this repository). Since |M|≤1,
 M'=F−νM remains negative and both MF and MM' are positive.
 
 ## Checks and limits
@@ -94,3 +95,20 @@ advection. No priority is asserted. The reduction works because the shear
 has a single phase and decays autonomously. In general three-dimensional
 flow the advecting modes also respond to the advected field, and the
 covariance equation no longer closes this way.
+
+## Judge audit qualifiers (added at import, 2026-12-12)
+
+Judge AUDIT report 1 on wake_proof ([report](../judge/phase_import_wake_proof_audit.md)): UPHELD WITH LIMITS.
+Every recomputed headline number matches. The Lean files prove integer and arithmetic lemmas only; the analytic links
+(Duhamel/Catalan majorants, heat-factor bounds, remainder bounds, the Brownian representation) are written proofs,
+re-derived by the judge without finding an error. Python checks now have committed logs (verify_logs).
+- The import (3e49350) squashes 27 commits of the separate workstream, which are not in this repository. Statements
+  that a prediction was "fixed before" or "frozen" therefore cannot be checked here; read them as the author's
+  account. Several choices were declared as made after seeing results, as the text says. For exact statements this
+  affects only how the predictions may be described, not whether the statements are true.
+- What this may not claim: genericity, effects of practical size, blind or frozen predictions, relevance to
+  statistically stationary turbulence, or that it refutes a rule whose inputs are geometry, fluid properties and a mean
+  drive. No priority is claimed.
+- The mean reversal M = J₀(t) depends only on the first propagator column. The generated correlation T₁ does not
+  enter the mean equation, so the mean reversal does not depend on T₁; it is the classical inviscid shear-wave (Bessel)
+  recurrence in a passive family.

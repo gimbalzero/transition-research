@@ -262,3 +262,22 @@ environment. Spectrum.lean checks the integer margins and the induction
 inequality for the exponential coefficients. The symbolic projection,
 graph enumeration and rational interval checks run in Python. The
 combinatorial and analytic arguments above remain written proofs.
+
+## Judge audit qualifiers (added at import, 2026-12-12)
+
+Judge AUDIT report 1 on wake_proof ([report](../judge/phase_import_wake_proof_audit.md)): UPHELD WITH LIMITS.
+Every recomputed headline number matches. The Lean files prove integer and arithmetic lemmas only; the analytic links
+(Duhamel/Catalan majorants, heat-factor bounds, remainder bounds, the Brownian representation) are written proofs,
+re-derived by the judge without finding an error. Python checks now have committed logs (verify_logs).
+- The import (3e49350) squashes 27 commits of the separate workstream, which are not in this repository. Statements
+  that a prediction was "fixed before" or "frozen" therefore cannot be checked here; read them as the author's
+  account. Several choices were declared as made after seeing results, as the text says. For exact statements this
+  affects only how the predictions may be described, not whether the statements are true.
+- What this may not claim: genericity, effects of practical size, blind or frozen predictions, relevance to
+  statistically stationary turbulence, or that it refutes a rule whose inputs are geometry, fluid properties and a mean
+  drive. No priority is claimed.
+- Non-generic amplitude set. The ε⁴ term vanishes only because the three triad amplitudes are equal (30 − 18 − 12 = 0),
+  which is a codimension-2 condition. If one triad amplitude is off by a fraction δ, an ε⁴δ term returns. It is the
+  same in the full and Galerkin-restricted systems, and for δ ≫ ε² it sets the sign in both. With A_p = 1.01 it is
+  0.018ε⁴ at t = 0.1, against 0.007ε⁶ for the six-leaf term. Both the single sign reversal and the full-versus-restricted
+  contrast are therefore results for the equal-triad set only.

@@ -1,6 +1,6 @@
 # A phase prediction with nonlinear feedback in three dimensions
 
-Private calculation on the periodic cube. The target is the x component of the
+Calculation on the periodic cube. The target is the x component of the
 mean momentum equation at K = (0,2,0). Test whether the complete initial
 two-point velocity covariance and mean determine its evolution. Use projected
 Navier–Stokes with viscosity one in diffusion units and zero forcing.
@@ -338,3 +338,20 @@ and amplitude range. This does not bound a solver given the complete
 deterministic forcing. Lean checks the endpoint arithmetic and derivative
 weight inequality. The coefficient recurrence and residual check are in
 Python, and the functional analysis is written out above.
+
+## Judge audit qualifiers (added at import, 2026-12-12)
+
+Judge AUDIT report 1 on wake_proof ([report](../judge/phase_import_wake_proof_audit.md)): UPHELD WITH LIMITS.
+Every recomputed headline number matches. The Lean files prove integer and arithmetic lemmas only; the analytic links
+(Duhamel/Catalan majorants, heat-factor bounds, remainder bounds, the Brownian representation) are written proofs,
+re-derived by the judge without finding an error. Python checks now have committed logs (verify_logs).
+- The import (3e49350) squashes 27 commits of the separate workstream, which are not in this repository. Statements
+  that a prediction was "fixed before" or "frozen" therefore cannot be checked here; read them as the author's
+  account. Several choices were declared as made after seeing results, as the text says. For exact statements this
+  affects only how the predictions may be described, not whether the statements are true.
+- What this may not claim: genericity, effects of practical size, blind or frozen predictions, relevance to
+  statistically stationary turbulence, or that it refutes a rule whose inputs are geometry, fluid properties and a mean
+  drive. No priority is claimed.
+- The paired stationary flows have different deterministic forcing; they are laminar and energy-stable. What survives:
+  with only the mean and two-point forcing statistics as inputs, the worst-case error on this family is at least 1.436
+  (normalized). This does not apply to a rule given the full forcing.
