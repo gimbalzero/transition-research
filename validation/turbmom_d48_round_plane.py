@@ -7,7 +7,7 @@ src/turbmom/sigma.py; no solver is run on a benchmark row):
   3. the proof's ordering at the plane jet's S, for named members: R_round < R_plane and X_round > X_plane along
      q = 1 - f, and X_round(1/2) > 1;
   4. S_round/S_plane > 1 for 60 seeded random members of C_f at two tolerances;
-  5. the top-hat approach to 1 (N(f) large above f = 1/2 + delta).
+  5. the top-hat approach to 1 (N(f) large above f = 1 - delta).
 Run: python validation/turbmom_d48_round_plane.py   (a few minutes, single thread)."""
 import warnings
 import numpy as np
@@ -103,8 +103,8 @@ print(f"4. 60 random members of C_f (seed 48): solved {len(R9)}, failures {fails
       f"max {R9.max():.5f}; at or below 1: {int((R9 <= 1).sum())}; largest tolerance change {np.max(np.abs(R9 / R7 - 1)):.1e}")
 
 # ---------- 5 ----------
-print("5. approach to 1 (N = 1 + (A-1) step above f = 1/2 + delta; profile flat, then falls near xi = 1):")
+print("5. approach to 1 (N = 1 + (A-1) step at f = 1 - delta: the profile creeps from 1 to 1 - delta, then collapses to 1/2 near xi = 1):")
 for A_, d in ((1e1, 0.2), (1e2, 0.1), (1e3, 0.05), (1e4, 0.02)):
-    N = lambda f, A_=A_, d=d: 1 + (A_ - 1) / (1 + np.exp(-(f - 0.5 - d) / (0.1 * d)))
+    N = lambda f, A_=A_, d=d: 1 + (A_ - 1) / (1 + np.exp(-(f - 1 + d) / (0.1 * d)))
     print(f"   A {A_:7.0f} delta {d:4.2f}: S_round/S_plane {solve_S('round', N, 1.0) / solve_S('plane', N, 1.0):.5f}")
 print("row: round/plane 0.82-1.00 (scorecard ratio:round_plane); theorem: every member of C_f gives > 1")
