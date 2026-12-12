@@ -104,7 +104,7 @@
       "id": "wildcard",
       "name": "Wildcard (rotating)",
       "foundation": "Free choice by its lead from the backlog or its own idea; sketch lane first",
-      "status": "active",
+      "status": "bench",
       "branch": "line/wildcard",
       "session": "session_017M8mhqnv7sybV4syzEv1Ss",
       "rule": null,
@@ -128,7 +128,7 @@
           "judged": true
         }
       ],
-      "note": "Charter: lines/wildcard/CHARTER.md. Attempt 1 (D45) is a judged bound on a class of rules, not a rule; second opinion pending. Audition 2 (transport foundation) owes the entry exam. Attempt 2 (D48, round/plane class theorem for the defect-only members C_f): judge report 1 SOUND WITH LIMITS (proof holds for C_f; headline, 'subclass', 'infimum = 1' and the full-class numerical claim overstate; zero margin against the committed row edge only); fixes and a round-wake corollary requested. Report 2 on revision 1: SOUND WITH LIMITS; text fixes checked by the coordinator; merged 2026-12-12 as a judged negative (class theorem; round-wake identity credited to R61/R62). Second opinion (Codex) owed. Attempt 3 (D51, C_mono extension): judge report 1 SOUND WITH LIMITS (proof holds; coverage table credits published rules outside class C, (W) unchecked for members, second-opinion flag missing); fixes requested. Foundation to close after D51 merges (close-out in STATE.md); scout run for a new wildcard foundation. D51 report 2 SOUND WITH LIMITS; wording fixes checked by the coordinator; merged 2026-12-12 as a judged negative (class theorem for C_mono). Second opinion owed. Current foundation closed (three judged class statements); slot rotates to a new foundation from the scout."
+      "note": "Charter: lines/wildcard/CHARTER.md. Attempt 1 (D45) is a judged bound on a class of rules, not a rule; second opinion pending. Audition 2 (transport foundation) owes the entry exam. Attempt 2 (D48, round/plane class theorem for the defect-only members C_f): judge report 1 SOUND WITH LIMITS (proof holds for C_f; headline, 'subclass', 'infimum = 1' and the full-class numerical claim overstate; zero margin against the committed row edge only); fixes and a round-wake corollary requested. Report 2 on revision 1: SOUND WITH LIMITS; text fixes checked by the coordinator; merged 2026-12-12 as a judged negative (class theorem; round-wake identity credited to R61/R62). Second opinion (Codex) owed. Attempt 3 (D51, C_mono extension): judge report 1 SOUND WITH LIMITS (proof holds; coverage table credits published rules outside class C, (W) unchecked for members, second-opinion flag missing); fixes requested. Foundation to close after D51 merges (close-out in STATE.md); scout run for a new wildcard foundation. D51 report 2 SOUND WITH LIMITS; wording fixes checked by the coordinator; merged 2026-12-12 as a judged negative (class theorem for C_mono). Second opinion owed. Current foundation closed (three judged class statements); slot rotates to a new foundation from the scout. Benched 2026-12-12 on its lead's recommendation after I13 and I12 were killed at their declared audition tests (screen-grade); no candidate in the separated or wall families that the lead believes in. Output on main: D45, D48 (round-wake corollary), D51; free-shear constraint map in STATE.md. Return condition: a new foundation (scout or own idea) aimed at the separated or wall families, with an a-priori kill test."
     }
   ]
 }
