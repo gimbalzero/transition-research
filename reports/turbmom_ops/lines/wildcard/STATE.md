@@ -2812,3 +2812,86 @@ For each: survives, falls, or becomes "no reliable reading".
 - `sketches/a27_retabulate.py`.
 
 Both are committed before their single runs, after the coordinator's acknowledgement.
+
+**Audition 27 (instrument check, frozen at db38adc, GO 18:19Z).** The scripts were committed at 07adcb2 and 9f1ddcb
+before their single runs. 9f1ddcb added the coordinator's V1/V2 split and the version headers before any run.
+Interpreter: python 3.13.18, numpy 2.5.3, scipy 1.18.1 (the pin).
+
+**Synthetic read-back** (`a27_synthetic_readback.log`).
+- **By the frozen rule: V1 FAILS.** None of the 240 noisy reads passes R-rel, so V1 is undefined, and undefined is
+  not ≥ 0.9. V2 holds at 1.00. **Outcome as frozen: readings on noisy or measured data are UNUSABLE; only noise-free
+  readings count (DNS, LES, analytic fits).**
+- **Split by data class (coordinator addition):**
+
+  | Setting | Reads | Pass R-rel | Off by > 25% |
+  |---|---|---|---|
+  | Measured-like: N 15-25, uv noise 3-6% | 160 | 0 | 155 |
+  | DNS-like: N 40, uv noise 0 (U noise 0.5% still on) | 40 | 1 | 22 |
+
+  **R-rel can certify neither class from resampled profiles.**
+- **The finding that matters: sparse sampling biases the statistic LOW, with or without noise.**
+  - Noise-free N = 15 reads 0.53-0.65 against truths of 1.29 and 1.51; N = 25 reads about 0.72; N = 40 reads about
+    1.0-1.1.
+  - Adding noise *raises* the N = 40 reading: 1.14-1.57.
+  - The cause is plausibly the linear interpolation of sparse points onto the 600-point grid, which flattens U″ and
+    τ″ between the nodes.
+  - **So a low reading on sparse data is what the artefact produces.** Both measured refutations (Mehta C05 1.05 and
+    the wall jet 1.05) are artefact-compatible.
+- **Dense truths:**
+  - S1 (analytic) forks 1.40 / 1.29 / 1.41, max/min 1.09.
+  - S2 (RM94 uvw.13, DNS) forks 2.17 / 1.51 / 1.35, max/min 1.60. That **fails R-rel even noise-free and dense**: the
+    free-shear DNS reading is window-sensitive in its *value*.
+
+**Re-tabulation** (`a27_retabulate.log`, window 0.1, with forks and R-rel).
+
+| Flow | Class | Reading (forks) | R-rel |
+|---|---|---|---|
+| Hills 5600 / 10595 | DNS | 1.63 / 1.77 | PASS |
+| Hump WRLES | LES | 1.46 | PASS |
+| Curved step | LES | 1.50 | PASS |
+| **Step DNS** | DNS | **1.04 (1.08, 1.08)**; 2 stations, 212 points | **PASS** |
+| Coleman A / B / C | DNS | 0.75 / 0.70 / 0.68 | PASS |
+| Xiao | DNS | 1.41-2.19 | PASS 28/29 (alph15-10929-2024 fails at 1.36) |
+| RM94 case 2 | DNS | 1.46 | PASS |
+| RM94 cases 1 / 3 | DNS | 1.56 (1.96, 1.40) / 2.24 (2.80, 1.87) | fail; every fork ≥ 1.40 |
+| HCG round-jet fit | fit | 1.69 | PASS |
+| Cimarelli | digitised | 2.04 | PASS, but does not count under the V1 outcome |
+| vRH14 | digitised | | fail |
+| Mehta C01-C05 | measured | max/min 1.4-3774 | fail, all five |
+| Wall-jet outer | measured | max/min 5.7 | fail |
+
+Differences from logged values:
+- Step 1.04 here against a17's 1.09.
+- Hump 1.46 against 1.44.
+
+Both come from a24_common's truncation at argmax U, which a17 did not apply. Every other value matches its log.
+
+**Which conclusions survive (noise-free readings only, as frozen):**
+1. **Smooth-crest separations carry the excess: SURVIVES.** Hills, hump, curved step and 28/29 Xiao all pass at
+   1.41-2.19.
+2. **Flat-plate bubbles sit below the attached surface: SURVIVES.** 0.68-0.75, all pass.
+3. **Step at about 1.1: SURVIVES as a reliable reading** (1.04-1.08). It is still 2 stations of one DNS. **The step
+   anomaly is real for this DNS.**
+4. **H6 refutation by Mehta C05: FALLS.** There is no reliable reading. The verdict stays as recorded, but its
+   evidence is void. H6 as a *single* wall-distance variable is still dead on reliable data: curved step 1.50 against
+   Coleman C 0.68 at equal d_wall/δ_ω, and both pass.
+5. **Free-shear flows carry the excess: SURVIVES qualitatively, not in value.**
+   - Reliable: RM94 case 2 at 1.46 and the HCG fit at 1.69.
+   - RM94 cases 1 and 3 fail R-rel, but all their forks are ≥ 1.40.
+   - "≥ 1.4" holds for every DNS and fit fork. The magnitude is window-dependent.
+6. **Wall-jet refutation of the free-shear default: FALLS.** No reliable reading, and it is artefact-compatible.
+7. **a23:** the level result **SURVIVES** (28/29 pass, all ≥ 1.41). The dose-response refutation stands, on the same
+   noise-free readings.
+
+**Net:** the DNS/LES-only picture is what survives:
+
+| Separation class | Reading |
+|---|---|
+| Free shear and smooth-crest separations | about 1.4-2.2 |
+| Sharp-edge step | about 1.05 |
+| Flat-plate bubbles | about 0.7 |
+| Attached layers | 1 by construction |
+
+No variable tested orders this:
+- K_max, age, d_wall/δ_ω alone, reverse flow and inherited fraction all failed;
+- the instrument cannot read measured data.

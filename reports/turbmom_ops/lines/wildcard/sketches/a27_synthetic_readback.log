@@ -1,0 +1,27 @@
+python 3.13.18, numpy 2.5.3, scipy 1.18.1
+S1 analytic: truth (dense, window 0.1) 1.294; dense forks 0.05: 1.395, 0.1: 1.294, 0.2: 1.412
+   N 15 uv-noise 0.00: finite 20/20, median read 0.647, pass R-rel  0, |err|<=0.25  0
+   N 15 uv-noise 0.03: finite 20/20, median read 0.487, pass R-rel  0, |err|<=0.25  0
+   N 15 uv-noise 0.06: finite 20/20, median read 0.260, pass R-rel  0, |err|<=0.25  0
+   N 25 uv-noise 0.00: finite 20/20, median read 0.718, pass R-rel  0, |err|<=0.25  2
+   N 25 uv-noise 0.03: finite 20/20, median read 0.718, pass R-rel  0, |err|<=0.25  3
+   N 25 uv-noise 0.06: finite 20/20, median read 0.680, pass R-rel  0, |err|<=0.25  1
+   N 40 uv-noise 0.00: finite 20/20, median read 0.968, pass R-rel  0, |err|<=0.25 10
+   N 40 uv-noise 0.03: finite 20/20, median read 1.141, pass R-rel  0, |err|<=0.25 14
+   N 40 uv-noise 0.06: finite 20/20, median read 1.396, pass R-rel  0, |err|<=0.25 13
+S2 RM94 uvw.13: truth (dense, window 0.1) 1.510; dense forks 0.05: 2.168, 0.1: 1.510, 0.2: 1.354
+   N 15 uv-noise 0.00: finite 20/20, median read 0.530, pass R-rel  0, |err|<=0.25  0
+   N 15 uv-noise 0.03: finite 20/20, median read 0.395, pass R-rel  0, |err|<=0.25  0
+   N 15 uv-noise 0.06: finite 20/20, median read 0.320, pass R-rel  0, |err|<=0.25  0
+   N 25 uv-noise 0.00: finite 20/20, median read 0.730, pass R-rel  0, |err|<=0.25  0
+   N 25 uv-noise 0.03: finite 20/20, median read 0.819, pass R-rel  0, |err|<=0.25  0
+   N 25 uv-noise 0.06: finite 20/20, median read 0.858, pass R-rel  0, |err|<=0.25  1
+   N 40 uv-noise 0.00: finite 20/20, median read 1.090, pass R-rel  1, |err|<=0.25  8
+   N 40 uv-noise 0.03: finite 20/20, median read 1.297, pass R-rel  0, |err|<=0.25 15
+   N 40 uv-noise 0.06: finite 20/20, median read 1.567, pass R-rel  0, |err|<=0.25 16
+
+noisy reads 240; passing R-rel 0; V1 (passing reads within 25%) = nan (needs >= 0.90) -> FAILS
+reads off by > 25% (incl. non-finite): 177; V2 (of those, rejected by R-rel) = 1.00 (needs >= 0.70) -> HOLDS
+split (coordinator addition): measured-like (N 15-25, noise 3-6%): reads 160, pass R-rel 0, V1 nan; off > 25% 155, V2 1.00
+split (coordinator addition): DNS-like (N 40, noise 0): reads 40, pass R-rel 1, V1 1.00; off > 25% 22, V2 1.00
+OUTCOME: V1 fails -> R-rel not sufficient; noisy/measured readings UNUSABLE; only noise-free readings count
