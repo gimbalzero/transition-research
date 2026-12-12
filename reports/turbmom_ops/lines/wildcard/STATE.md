@@ -3375,3 +3375,52 @@ already exist, so the novelty would be only the mean-field-only time scale.
 **Order and cost.** F2's shape test takes about an hour and is the most discriminating, because it tests the
 normal-stress part where facts 31-33 say it matters. F1's N/R12 check takes about half an hour. Both need the novelty
 rating first.
+
+### Paper point (coordinator 20:49Z): what F1 and F2 predict for the stress-strain principal-axis angle
+
+**Setting.** A 2-D mean flow. In-plane strain S = [[s, t], [t, −s]], with s = U_x and t = (U_y + V_x)/2. Rotation
+Ω = [[0, w], [−w, 0]], with w = (U_y − V_x)/2. Magnitudes |S| = 2√(s² + t²) and |Ω| = 2|w|. In-plane stress deviator
+a = (N/2, R12).
+
+**Class lemma (exact algebra).** In 2-D every symmetric traceless in-plane tensor built from S and Ω lies in
+span{S, [S, Ω]}.
+- Cayley-Hamilton gives S², Ω² ∝ I.
+- SΩS is antisymmetric.
+- Higher products reduce to these.
+- Computed directly: SΩ − ΩS = 2w·[[−t, s], [s, t]]. This is S rotated by 90° in the 2θ (deviator) plane, so it is
+  orthogonal to S.
+
+So any such closure has a = α(inv)·(−S) + γ(inv)·[S, Ω], and the misalignment Δ between the stress principal axes
+and those of −S obeys
+
+    tan 2Δ = (γ/α) · |Ω| · (sign of w),   with α, γ functions of the invariants |S|², |Ω|² only.
+
+**Consequence for the whole class:**
+- Δ is **odd in w**: the stress axes always lead or lag in the sense of the mean rotation.
+- Δ is **zero** where w = 0, in pure strain, for example at a stagnation or reattachment point.
+- N/R12 follows from Δ and the strain-axis angle: N/(2R12) = cot 2θ_R, with θ_R = θ_S + Δ, and tan 2θ_S = t/s.
+
+**F1** (α = l²|S|, γ = c_N l²): **tan 2Δ = (c_N/2)·|Ω|/|S|.**
+- The angle is linear in the rotation-to-strain ratio, with one constant.
+- In simple shear (|Ω| = |S|), N/(−R12) = c_N and tan 2Δ = c_N/2. So c_N is fixed by the channel outer layer.
+- Strong rotation (|Ω| ≫ |S|) drives Δ → 45°.
+
+**F2** (Wallin-Johansson anisotropy, β1 S* + β4 [S*, Ω*]; the β3 term (Ω*² − II/3) is in-plane isotropic in 2-D, so
+it does not enter N or R12): **tan 2Δ = |Ω*|/N_WJ.**
+- β4/β1 = 1/N_WJ, where N_WJ(II_S*, II_Ω*) is the root of the Wallin-Johansson cubic.
+- With τ fixed pointwise by P = ε, that is −β1 II_S* = 1, both |S*| and |Ω*| become functions of |Ω|/|S|. So
+  **tan 2Δ = G_WJ(|Ω|/|S|)**, a fixed function with **no free constant** beyond C1.
+- Unlike F1, G_WJ saturates at large |Ω|/|S|, because N_WJ grows with |Ω*|.
+- The curve G_WJ will be computed symbolically and committed at the freeze, before any DNS cell is read.
+
+**What DNS would have to show to kill each.** These are to be measured cell by cell on the torque tool's `shear` and
+`recirc` regions of the 29 Xiao hills; nothing has been measured yet.
+- **Kills the whole S,Ω class (F1 and F2 together):**
+  - in a clear majority of cells with reliable stresses, sign(Δ_DNS) ≠ sign(w); or
+  - a misalignment |Δ_DNS| ≳ 15° where |Ω|/|S| < 0.2.
+- **Kills F1:** tan 2Δ_DNS/(|Ω|/|S|) is not one constant. Concretely, its recirc-cell median differs from the
+  channel-fixed c_N/2 by more than 1.5x, or it varies by more than 1.5x between the shear and recirc regions.
+- **Kills F2:** the recirc-cell median of tan 2Δ_DNS lies outside 1/1.5 to 1.5 times G_WJ(|Ω|/|S|) at those cells'
+  ratios, or the DNS shows no saturation where G_WJ requires it.
+
+These thresholds are proposals for the freeze, not frozen.
