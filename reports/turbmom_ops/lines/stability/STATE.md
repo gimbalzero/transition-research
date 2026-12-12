@@ -7,7 +7,8 @@ this file are screen-grade and are never quoted as results.
 
 - 2026-12-12: **D49 drafted** (reserved by the coordinator): class statement on operators of the mean, entry at the end of
   `reports/turbmom_derivations.md`, check script `validation/turbmom_d49_operator_scale.py` with committed log.
-  Waiting for the coordinator to reactivate the line and send D49 to the judge (DERIVATION).
+  Judge report 1: UNSOUND. Revision 2 (scoped diagnostic negative, no predictions; every kept number converged to 2%
+  in N, beta grid, horizon grid and mode count) pushed for re-judging as the same attempt.
 
 - 2026-12-12: owner instruction to keep researching autonomously; sketch S5 declared below.
 
