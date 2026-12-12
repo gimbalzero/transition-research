@@ -39,6 +39,13 @@ Newest first. Each entry answers the five questions and ends in one recommendati
    - (iv) Separately decide whether the cylinder row needs an unsteady solver. Without one, 100% is unreachable by
      construction.
    - This changes direction, not the goal or the benchmark. The owner is told.
+   - **Correction (same day, after the R107 GATE FAIL, `judge/R107_gate.md`).**
+     - The separated-row scoring had already been attempted on 2026-12-11 (`scorecard_sep.md`): S-A done, k-ω
+       unfinished. The k-ω hump diverges with every setting tried, and the S-A step pass rests on the fast solver
+       that fails on CI.
+     - Reference columns cannot move the headline bar, so (i) only adds context. R107 is withdrawn before launch.
+       The scoring path is built inside the first 2-D candidate rule's reservation, where it can move the bar.
+     - Recommendation (ii) stands unchanged and is now the whole recommendation.
 
 ## 2026-12-12, about 12:50 UTC (sixth entry)
 
