@@ -2070,3 +2070,17 @@ coordinator's description.
   - fewer than 20 points across ±δ_ω at the stress peak;
   - no lawful access.
   In any of these cases I say so and stop.
+
+**Flat-plate bubble, step 2 done** (data at 4dded6f). Recorded **before** the frozen reading is run:
+- **Data set.** Coleman, Rumsey & Spalart 2018 is the first in the frozen order and qualifies: it has uv, and
+  191-204 points across ±δ_ω.
+- **Case: C.** "The largest separation" is taken as the longest bubble: C is 1.838 Y long (−1.439 to 0.399), A is
+  1.27 and B is 1.42. Case A has the strongest suction but a shorter bubble. C is also TMR's main case. Cases A and
+  B are not run.
+- **Precondition: PASSES.** Max K upstream of separation is 1.7e-7, and K is negative (decelerating) over the last
+  5 inflow δ₉₉.₅. The inflow is ZPG-like with no acceleration, so **this test discriminates H1 from H2.**
+- **Stations** (a field is posted, so the frozen 1/20 rule applies): x = −1.439 + k·0.0919, k = 1…19, each mapped
+  to the nearest committed column (0.05 Y grid, so within 0.025 Y). Separation is taken at the first C_f zero
+  crossing and reattachment at the last; the brief re-attachment at −1.20 is ignored.
+- ν = 1/80000. The column runs from the wall to the U_max point.
+- Script: `sketches/a20_bubble_frozen.py` (the a18 code path), committed before its single run.
