@@ -1788,3 +1788,58 @@ not overlap, a local rule G = F(Π) exists in principle, and the test has found 
   derivation entry, with the Buckingham reduction machine-checked and a match on resolved DNS/LES.
 - (ii) is open, but only for transported quantities whose separated-layer values are carried non-equilibrium
   values, not local ones.
+
+### Audition 17: is class (i) empty? Declared before any code (sketch lane, screen-grade)
+
+**Groups.** In a thin layer, high Re, above y⁺ 30, the quantities are τ (total shear stress), τ′, τ″, U′ and U″,
+with dimensions L²T⁻², LT⁻², T⁻², T⁻¹ and L⁻¹T⁻¹.
+- The script enumerates the null space of the dimension matrix with sympy. It must have rank 3.
+- I use a bounded, length-level basis built with l_m = √τ/|U′|:
+  - inputs a = l_m τ′/τ and b = l_m U″/U′;
+  - output s = l_m² τ″/τ (signed).
+  These are equivalent to Π₁ = s/a², Π₂ = a² and Π₃ = b/a. The script checks the span with sympy.
+- The rule l_m = X·F of class (i) is s = F(a, b). At a stress peak (a = 0) it reduces to s = F(b): the primary,
+  one-dimensional reading.
+- Comparisons use the length-level output g = √|s| = l_m/√(τ/|τ″|), so ×1.2 on l_m is ×1.2 on g, and only concave
+  points (s < 0) are used. The share of convex points is reported.
+- **Viscous group** ν_t/ν = τ/(ν|U′|): dropped above y⁺ 30. Its median per flow is reported (it should be ≥ 10).
+
+**Data (resolved only).**
+- ZPG: Sillero Re_θ 4000, 5000 and 6000.
+- APG, Bobke: for each of b1n, b2n, m13n, m16n and m18n, the max-β station plus 5 stations evenly spaced over the
+  second half of `idx`, with β printed.
+- APG, Kitsios: all 6 stations.
+- Separated:
+  - hill DNS Re_H 5600 and 10595, x/H 0.5-4;
+  - hump WRLES, x/c 0.66-1.10 every 0.02;
+  - step DNS, x/h 4 and 6.
+
+**Derivative scheme.** Each column is put on 600 uniform points in η = y/δ, with δ = δ₉₉ for wall rows and δ_ω for
+separated columns. τ′, τ″, U′ and U″ come from cubic Savitzky-Golay filters with a window of **0.1δ (primary)**;
+the forks are **0.05δ and 0.2δ**.
+
+**Point sets.**
+- Wall rows: y⁺ ≥ 30 and η 0.1-0.9. A wall-row stress peak counts as interior when its maximum lies in that band.
+- Separated: |y − y_pk| ≤ δ_ω.
+- Stress-peak values come from the same smoothed fields at argmax τ.
+
+**Matching.**
+- (P) Primary, at peaks. For each separated flow, interpolate the reference g(b) linearly through the wall-row
+  interior peaks (APG peaks; ZPG has none), and match the separated peaks inside the reference b-range.
+- (F) Full. Do a 2-D Delaunay match in (a, b), with axes scaled by the reference std, of separated points into the
+  hull of the pooled wall-row concave points (ZPG + APG).
+- A flow pair is scored with **≥ 3 matched peaks for (P)** and **≥ 10 matched points for (F)**. The statistic is the
+  median ratio g_sep/g_wall_interp. The leave-one-out interpolation error of the reference is reported.
+
+**Outcomes, written out.**
+- **EMPTY on these data:** OVERLAP (scored) with a median ratio outside [1/1.44, 1.44] for every scored separated
+  flow, in reading (P) and confirmed by (F). No pointwise order-≤2 rule l_m = X·F serves both kinds of flow in the
+  matched region.
+- **NOT EXCLUDED:** OVERLAP with a ratio inside [1/1.44, 1.44] for any scored flow.
+- **SEPARATES:** NO OVERLAP (nothing scored). Π-space separates attached outer layers from separated layers. I then
+  report where each cloud lies (the candidate F's domain), without fitting anything.
+- Mixed results are reported as such.
+
+**Reported, not scored:** the hump and step peak positions (b, g) relative to each other, given D53.
+
+Script: `sketches/a17_class_i.py`, committed before its run.
