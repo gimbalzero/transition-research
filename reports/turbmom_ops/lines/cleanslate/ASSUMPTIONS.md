@@ -747,3 +747,21 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
     - **Row A32:** tested and holds in the form tested, within 20%, for the shear component of channel states at
       y⁺ ≥ 30 across Re_τ 550-2000. Support is weak: one flow family, one component.
 
+21. 2026-12-12. The torque_score review fixes were accepted and merged by the coordinator as carried fact 37; the tool
+    is offered to the lines as a pre-solve check. **T11 frozen (A28: dissipation set by the large scales,
+    independent of ν).** Script `sketches/t11_dissipation_outer_scaling.py`.
+    - *Values partly seen:* T2 and the T9 diagnostic printed ε⁺ at a few heights for some of these channels. The
+      outer-scaled spread across Re_τ has not been computed.
+    - *Consequence tested:* if ε is set by the large scales, then in the plane channel G_ε = εh/u_τ³ = ε⁺Re_τ is a
+      function of y/h alone.
+    - *Data:* channels at Re_τ 550, 950 and 2000 (Hoyas & Jiménez k budget) and 1000 and 5200 (Lee & Moser).
+    - *Points:* y/h ∈ {0.2, 0.3, 0.4, 0.5, 0.6, 0.8}. D is the spread across the five channels.
+    - **Pass:** D ≤ 0.10 everywhere. **Fail:** D ≥ 0.30 anywhere.
+    - *Ungraded:* the Re trend, and C = εh/k^{3/2}, which mixes in T3's k scaling.
+    - *Resolution:* the 2% thinned-grid rule.
+    - *Meaning:*
+      - Pass: the outer dissipation is ν-independent at these Re_τ. This supports the large-scale setting of ε that
+        k-ε and k-ℓ rules assume, but only the outer-scaled form of it.
+      - Fail: ε in the outer region still depends on Re_τ over 550-5200. Then a fixed constant in ε = C k^{3/2}/ℓ with
+        an outer ℓ cannot hold across this range.
+
