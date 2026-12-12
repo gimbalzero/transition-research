@@ -83,6 +83,22 @@ Re_tau 550 (too short a log layer, 0.25). So the optimal disturbance is about 1.
 relative to the log layer. A compromise a = 0.26 keeps |error| under 15% for y+ > 40 at both Re, but then
 kappa = a w/y_c is about 0.33, outside L1 (0.38-0.41). Drop the envelope width as the length.
 
+### S7 (2026-12-12, declared before running; time box 1 h) — does the operator's wall-distance surrogate see Couette?
+
+**Seed.** S6: the optimal-streak wavelength of the molecular operator satisfies lambda_z/y_c = 4.3-5.1 from the log
+layer to the centre of the channel, so lambda_z/4.7 is an operator-defined surrogate for wall distance (reported to
+the coordinator as a backlog seed). Its value for L9 (models under-predict Couette drag) depends on whether it differs
+from the wall distance where the measured mixing length differs: the Couette core, where l_m is larger than in the
+channel at the same y/h.
+
+**Test** (`sketches/s7_couette.py`; committed Couette DNS of Hoyas & Oberlack 2024 at Re_tau 1033 and 1975, channel
+from S5/S6 at 550 and 2000; streaks alpha = 0, so only U' enters; molecular viscosity only). Compute, at
+y/h 0.3-0.5: (A) R_op = [lambda_z/y_c]_Couette / [lambda_z/y_c]_channel at matched Re; (B) R_lm = [l_m/y]_Couette /
+[l_m/y]_channel from the same DNS files.
+- **Alive (worth a backlog charter for L9)** if R_op > 1.15 and R_op is at least half of R_lm - 1 above 1, i.e.
+  R_op - 1 >= 0.5 (R_lm - 1), at both Re.
+- **Dead** if R_op is within 1 +- 0.15 (the surrogate is just the wall distance there) or moves the wrong way.
+
 ### I5 paper check (2026-12-12; no run) — the length from the width of the vorticity-bearing region
 
 Done on paper before any audition, as `requirements.md` asks. The statement "the length is set by the width of the
