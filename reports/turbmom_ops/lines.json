@@ -79,7 +79,7 @@
       "id": "nonlocal",
       "name": "Non-local stress",
       "foundation": "The stress at a point is an integral of the mean strain over a neighbourhood sized by the flow itself",
-      "status": "bench",
+      "status": "active",
       "branch": "line/nonlocal",
       "session": "session_017M8mhuhZGPwrbNVvKNvG8C",
       "rule": null,
@@ -98,7 +98,7 @@
           "judged": true
         }
       ],
-      "note": "Benched again 2026-12-12 on its lead's recommendation after D50 (NEGATIVE: the one-axis-mixing-length reading of the spatial/temporal factor refuted by committed HCG data; the axis identity E1, E2 and the measured F 1.65-1.71 survive). Return conditions as before plus a spatial plane-jet DNS mean profile with a resolved axis. Reactivated for D50 the same day; first benched 2026-12-11 after D46."
+      "note": "Reactivated 2026-12-12 for I21 (scout 2026-12-12e, Charter 1): a data-only class test of whether single-point transport along the measured path can carry the separated layer's history. Benched again 2026-12-12 on its lead's recommendation after D50 (NEGATIVE: the one-axis-mixing-length reading of the spatial/temporal factor refuted by committed HCG data; the axis identity E1, E2 and the measured F 1.65-1.71 survive). Return conditions as before plus a spatial plane-jet DNS mean profile with a resolved axis. Reactivated for D50 the same day; first benched 2026-12-11 after D46."
     },
     {
       "id": "wildcard",
