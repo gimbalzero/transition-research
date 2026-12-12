@@ -3031,3 +3031,58 @@ qualitatively, and only at native DNS density.
   within this range of density.
 - The measured data that failed a27 had about 8-50 points in the window, so they sit below this range. That is
   consistent with the a27 low bias.
+
+## Sketch audition 29: d/L (elliptic-blocking first contact), frozen before any computation
+
+The prior art is on main (8878f35): `elliptic_blocking_field.md`. It identifies the field as the Manceau-Hanjalić
+elliptic-blending α. Nobody has evaluated α or d/L on DNS to separate crest separations from flat-plate bubbles. This
+audition is screen-grade.
+
+**(1) Where k and ε come from; exclusions by rule.** A case is included only if both k and ε are tabulated.
+- **Xiao (29 hills):** k = (uu + vv + ww)/2 and ε = |dissipation| from the committed columns. These are the same
+  stations as a23/a24.
+- **LMK step:** k = (urms² + vrms² + wrms²)/2. ε is minus the "Viscous Dissipation term" (column 6) of the k budget
+  `rskk-nnn.dat` at x/h = 4 and 6.
+- **Coleman A, B and C:** k from uu, vv and ww. ε = ν⟨ω′_j ω′_j⟩, from the tabulated vorticity variance.
+  - This is the standard identity: ε minus ν⟨ω′ω′⟩ is a viscous-diffusion term of the Reynolds stress that is
+    negligible away from the viscous sublayer.
+  - It is declared here before any value is computed, and nothing is fitted.
+  - **Disclosure:** it is an identity-based ε, not a tabulated ε. If the coordinator rejects it, the test is not
+    executable, because Coleman is half of every contrast.
+- **Excluded by rule** (no ε anywhere in the committed or source files):
+  - the **curved step** (its source holds velocity and stress only);
+  - the **Krank hills**;
+  - the **hump WRLES** (its source file holds velocity and stress only).
+- **Consequence:** the decisive pair "Coleman C against curved step" from the one-page proposal **cannot be
+  evaluated**. It is replaced, below, by Coleman against the Xiao stations at matched d/δ_ω. The H6 counterexample
+  holds there too: in a25 the Xiao stations read 1.70 where the bubbles read 0.69, at d/δ_ω between 0.5 and 0.8.
+
+**(2) Quantities at each station's stress peak** (`sep_set` peak; a24 Part 2 stations):
+- **L** = k^{3/2}/ε, with C_L = 1, since a constant cancels in every ratio below. The Kolmogorov bound (ν³/ε)^{1/4}
+  is reported, not applied.
+- **d** = d_wall (the a24 rule).
+- **Reported:** d/L, L/δ_ω, the a24 per-station statistic, and a **1-D column α**. The column α solves
+  α − L(y)² α″ = 1 with α(0) = 0 and α′(top) = 0, with L(y) = k^{3/2}/ε along the column, read at the peak.
+- This is a 1-D approximation. The 2-D solve is not done in this sketch, and the column α is reported, not decisive.
+
+**(3) Frozen rules.** Both must hold, or the field is **dead on first contact**.
+- **S1 (separation):** take stations with d/δ_ω in [0.5, 0.8].
+  - Requirement: median d/L over the Xiao stations ≥ **2×** the median d/L over the pooled Coleman stations, and in
+    that direction (Xiao larger).
+- **S2 (ordering):** over all scored stations, the per-class medians of d/L must order as
+  **Coleman < step < Xiao**, the same order as the statistic.
+- **Reported, not decisive:**
+  - the pooled Spearman ρ(d/L, statistic) over all stations;
+  - the same ρ within the Xiao stations;
+  - the same over column α.
+
+**(4) The rival, "relabelling".**
+- At equal d/δ_ω, d/L = (d/δ_ω)/(L/δ_ω). So any S1 separation **is** a difference in L/δ_ω between the classes.
+- If L/δ_ω were the same in both classes, d/L would separate nothing, as H6 did not.
+- What the test asks, therefore, is whether the turbulence length decouples from the shear-layer thickness, with the
+  bubbles' turbulence large and the crest layers' small against δ_ω.
+- The median L/δ_ω per class is reported, so a pass can be read as exactly that and nothing more.
+- A pass does not show that α is the operative variable. It shows only that a d/L-type field is not dead on first
+  contact.
+
+**Script:** `sketches/a29_d_over_L.py`, committed before its single run, after the coordinator's acknowledgement.
