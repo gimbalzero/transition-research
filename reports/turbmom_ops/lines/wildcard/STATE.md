@@ -1019,3 +1019,61 @@ a separated row and tested against committed hump or step profiles.
     for the inactive energy: at least 21-40% of k in the Couette core and about 0 in the channel log layer.
   - Charter B (I18, coherent motions resolved), which needs a 3-D solver.
 - **Sketches.** All are in `sketches/` with logs and are screen-grade: a1-a5, cmono, i12, i13, i16, a8, a9.
+
+## REACTIVATED (2026-12-12 ~17:00 UTC, coordinator): audition 10 = I20, sketch lane, time box 2 h
+
+The claim (charter C2, `ideas/scout_2026-12-12d.md`, main 46ae0a8): the separated-layer stress is not a function of
+the local layer state; hump and step differ at matched local state and line up better by age x_s/θ0.
+
+**Decisive test (declared before computing; the scout's kill rule, made operational).** Script
+`sketches/a10_i20_separated.py`, committed before it is run.
+
+*Data.*
+- Hump: `data/hump_greenblatt2006_2dpiv` (regions 1-3), columns at x/c 0.70-1.10 every 0.025 (region seams
+  avoided), wall distance d from `Coords_backend.dat` / the floor.
+- Step: `data/backstep_driver1985_profiles` α = 0 and α = 6°, stations 1 ≤ x/H ≤ 6 (before reattachment), y < 3 H.
+- Mehta r = 0.5 (`data/mixing_layer_mehta1991`): reported as the plane-layer reference, not part of the kill
+  rule.
+
+*Per column.*
+- ΔU = U_max − U_min.
+- Stress peak at k_pk = argmax(−uv).
+- Widths: δ_ω = ΔU / max(∂U/∂y), with 1-2-1 smoothing, above the U_min point; b_uv = the width where −uv > ½ peak;
+  θ_ml = ∫(U − U_min)(U_max − U)/ΔU² dy, taken from U_min up to U_max.
+- Measures: s1 = −uv_pk/ΔU²; s2 = ν_t/(ΔU δ) with ν_t = −uv_pk / (smoothed ∂U/∂y at k_pk), for each width δ.
+- Local groups:
+  - g1 = d_pk/δ, the wall distance of the peak over the width;
+  - g2 = λ = ΔU/(U_max + U_min);
+  - g3 = (δ/ΔU²) dp/ds, with dp/ds = ½ dC_p/dx from the wall C_p (hump `noflow_cp.exp.dat` in c; step
+    `cp_table2.csv` in H), in units of the reference velocity of each data set;
+  - g4 = δ/R, with 1/R = dφ/dx and φ = atan(V/U) at the stress peak, differenced between neighbouring columns
+    (step: stations; hump: ±0.025c).
+- Age: a = x_s/θ0. Hump: x_s = x − 0.665c, θ0 = 0.003c (range 0.002-0.004). Step: x_s = x, θ0 from
+  `pitot_theta_ue.csv` at the step lip. (The scout used 0.15 H for α = 0; the script prints what it uses.)
+
+*Matching.*
+- For each group g and each width, take the overlap of the hump and step g-ranges.
+- Interpolate the step measure against g, using the step points sorted by g and the α = 0 and α = 6 sets pooled,
+  at each hump point inside the overlap.
+- Hump/step ratio for that (group, width, measure) = the median over the matched hump points. It needs at least 3
+  matched points; otherwise the entry is "no overlap" and is reported, not scored.
+- Primary joint match, as in the scout's anomaly 1: hump and step points with |ln((d_pk/δ)_h/(d_pk/δ)_s)| ≤ 0.25
+  and |λ_h − λ_s| ≤ 0.2. The ratio is the median over all such pairs, per width and measure.
+
+*Verdict (scout's rule).*
+- **DIES** if either:
+  - the primary joint-match ratio of s1 or s2 is below 1.4 for any width;
+  - any single group g1-g4 collapses both flows, i.e. every matched hump/step ratio for that group lies in
+    [0.8, 1.2] for s1 under at least one width. That group is then reported as the seed of a local rule.
+- **SURVIVES** if the joint ratio is ≥ 1.4 for every width and both measures, and the age collapse is better than
+  every local group. Age collapse is |median ln(hump/step ratio matched in a)|, and it must be smaller than the same
+  statistic for each of g1-g4 under each width, for s1.
+- Otherwise (no death and no survival): INCONCLUSIVE, reported as such.
+
+*Weak points, stated in advance:*
+- two experiments;
+- PIV uv error up to 20%;
+- hump θ0 uncertain by about 2x;
+- hump slot or cavity not excluded;
+- hump region 1 reaches only about 0.074c above the wall (U_max may be truncated at x/c ≤ 0.73);
+- the step α = 6 (diverging roof) has its own pressure gradient.
