@@ -5,14 +5,60 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- Lane: sketch. Attempt 1 = D45 (on main, judged SOUND WITH LIMITS twice, second opinion pending).
-- Auditions: 1 D45 (kept, claim lane); 2 ODT dropped (prior art); 3 extra strain dropped (data); 4 declared below
-  (round/plane anomaly theorem for class C). Paper screens of 2026-12-12 recorded below (no audition spent).
-- Audition 4 written as D48 (derivation log, this branch); sent to the coordinator for judge DERIVATION.
-- D48 merged to main at 5f8cf2a (judged SOUND WITH LIMITS twice; attempt 2; second opinion owed). C_mono extension
-  parked (`D48_extension_draft.md`): it would be a third negative on the same row.
-- Audition 5 (transported scale via k-omega; free-stream hypothesis H5): DROPPED 2026-12-12 (below). One audition left.
-- D51 (C_mono, attempt 3) written on this branch; sent for judge DERIVATION. Audition 6 after it.
+- **Foundation closing** (coordinator, 2026-12-12, option 1): after D51 is judged and merged, this foundation closes
+  with the output below. The slot rotates to a new foundation chosen by the scout. The lead stays available for
+  D51's judge fixes.
+
+## Close-out (2026-12-12)
+
+### Output
+
+| Item | What it says | Status |
+|---|---|---|
+| D45 | Class C (local similarity closures: stress a fixed function of y/y_½, the defect and its gradient, scaled on U_s and y_½): ¼ < S_wake/S_jet < ½, for plane and round jets, for any constants; the rows need ≥ 0.545 / 0.588 | on main; judged SOUND WITH LIMITS twice; second opinion owed |
+| D48 | C_f (defect-only members of C): S_round > S_plane; fails the round/plane row at its committed edge (zero margin). §10 corollary: for class C and any profile functional without the r metric, round wake = plane wake exactly (criterion d2 needs 2.6-9.4) | on main (5f8cf2a); judged SOUND WITH LIMITS twice; second opinion owed |
+| D51 | C_mono (members of C whose ν_t or l does not increase outward at fixed defect, regular axis): S_round > S_plane; covers uniform ν_t, l = β y_½, intermittency-weighted shapes | on this branch (b8d19ab); with the judge |
+
+### Proved versus screen-grade
+
+- **Proved (judged or with the judge):** the three statements above, each with a check script and a replayed log.
+- **Screen-grade only (sketches; never evidence):**
+  - full class C with rising shapes stays above 1 on round/plane: minimisers 1.0018-1.0166;
+  - extra-strain factor F(e) passes the five similarity rows (a = 4-12), but only through an axis dip in ν_t that the
+    HCG data do not show;
+  - layer-integrated energy budget raises the wake level only 1.05-1.25;
+  - the homogeneity lemma: a monotone factor of any layer scalar proportional to S cannot pass both jet ratio rows;
+  - geometry factors: a factor common to jets and wakes cannot pass both round/plane rows (proved for C_f bases in
+    D48 §10);
+  - axis age orders the flows wrongly;
+  - ν_t = c √k_R y_½ with the measured k_R/τ_R gives wake/plane 0.432, round/plane 1.207;
+  - k-omega 2006: its r ≥ 0.6 mixing-layer under-spread is not a free-stream artefact;
+  - ODT as published needs different constants for wall and free flows (prior art).
+
+### Constraint map for the next foundation (free shear)
+
+What the rows need, relative to a local similarity closure scaled on U_s and y_½: the wake's eddy-viscosity level
+above the plane jet's by more than 1.09 (data: about 2); the round jet's below the plane jet's (data: about 0.85-0.94
+of the class-C ratio); the round wake's 2.6-9.4 times the plane wake's. The measured transport length L_ν/width is
+0.189 (plane wake), 0.116 (plane jet), 0.121 (round jet), 0.130 (mixing layer), 0.25-0.42 (round wake) (R71/R72).
+The information that sets it is ruled out, so far, as:
+- a local function of position, defect and gradient (D45, D48, D51);
+- a monotone factor of any layer scalar proportional to S (homogeneity lemma; screen-grade);
+- a geometry factor common to jets and wakes (D48 §10 for C_f bases);
+- the turbulence intensity (k/τ_R is nearly universal, 3.3-4.2);
+- the integral scale (R72), the axis age, and the extra strain acting locally.
+What is left: initial-condition content (coherent structures; R55: the plane-wake S spans 0.060-0.105 at the same
+mean profile) and the spatial/temporal distinction (D46; held by `nonlocal` and `sheartime`).
+
+### Open questions a next foundation must answer
+
+1. What sets L_ν/width per flow class, given that it is not k, not the integral scale, not age and not local?
+2. How does the rule raise the round wake 3-9 times above the plane wake while lowering the round jet below the plane
+   jet (opposite directions in the same geometry)?
+3. How does it carry information not proportional to S into a self-similar state (history, initial conditions)
+   without a flow label?
+4. Wall rows: which of D47's scale sources (a transported scale, U″, a non-local functional, an operator of the mean)
+   does it use for the entry exam, given that the free-shear mechanism must not disturb the wall rows?
 
 ## Log
 
