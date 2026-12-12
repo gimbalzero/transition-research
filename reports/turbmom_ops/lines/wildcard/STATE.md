@@ -843,3 +843,35 @@ flow without a single dominant vorticity component.
 *The incumbent's exclusion.* F2 contains no algebraic length from wall distance, unless the overlap reach is written
 as one. The constitutive rule for the reach must not be "distance to the sign change", which would be R61's d_o
 again.
+
+**F2: DROPPED on paper (2026-12-12), after the prior-art report (main 49a3438).** The stress side is Bradshaw's
+interaction hypothesis (Bradshaw, Dean & McEligot 1973; Morel & Torda 1974). The untried content is the unsigned k
+sum and Couette treated as a same-sign two-family case. That content fails a paper test on committed data:
+- **Setup.** Let each family carry a fixed structure ratio τ_f/k_f = a, with τ = Σ s_f a k_f and k = Σ k_f.
+- **Channel.** The two opposite-signed families give τ/k = a(k₁ − k₂)/(k₁ + k₂) ≤ a, and k₂ = (k − τ/a)/2 ≥ 0
+  needs a ≥ max τ/k. The channel gives 0.291 (Re_τ 550, y/h 0.4) and 0.256 (Re_τ 2000)
+  (`sketches/a8_tau_vv.log`, screen-grade).
+- **Couette.** The same-sign families give τ/k = a exactly, everywhere. Measured τ/k is 0.175-0.229 (LM 500) and
+  0.177-0.228 (HO 2000), drifting by 30% and below the channel's lower limit on a.
+- **Conclusion.** F2 with a constant family ratio is refuted by channel and Couette together. Rescuing it needs
+  inactive (stress-free, unsigned) energy: at least 21% of k at the Couette centre and 40% at y/h 0.1, but about 0
+  at the channel's y/h 0.3-0.4. That energy would be a new constitutive function, Townsend's active/inactive split,
+  with no rule on offer. The interaction failures in the literature (Dean & Bradshaw 1976, the jet-axis
+  interaction) add to this.
+- **Status.** This is not a judged negative, and it is too small to go to the ledger. It is recorded here.
+
+Auditions so far, counted for the charter's six-audition rule:
+- ODT (dropped)
+- extra strain (dropped)
+- k-ω free stream (dropped)
+- I13 (killed)
+- I12 (killed)
+- I16 (survived the audition, then judged negative as D52)
+- A8 (killed)
+- F2 (dropped on paper)
+
+Not counting I16, that is seven ideas with no survivor since the class-statement foundation closed. I recommend
+asking the scout for new charters, seeded with the three carried facts:
+1. τ/k is not a function of P/ε in the Couette core;
+2. no single-energy local link fits channel and Couette;
+3. a signed superposition with a constant structure ratio fails channel and Couette together.
