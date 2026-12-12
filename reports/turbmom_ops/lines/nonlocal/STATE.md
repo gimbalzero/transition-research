@@ -1039,3 +1039,59 @@ Uzun & Malik also have a 2026 NASA TM on Reynolds-stress budgets from a Gaussian
 LES) and for the step, which is already committed. The I22 contrast, crest v′² against step v′², could then be tested
 budget term by budget term (production, pressure-strain, transport, dissipation) with no cross-data plane-layer
 reference.
+
+### I23 declared (2026-12-12, before opening any budget file, including the committed LMK rs22): where the crest v′² excess is supplied
+
+Diagnostic, screen-grade, sketch lane. The ledger assumption tested: "the crest-group v′² excess of I22 (fact 44) is
+supplied by pressure redistribution". It is never evidence for a law. Nothing in any budget file has been read: neither
+LMK `rs*.dat` beyond its README line, nor the TMR archives, which are not yet fetched.
+
+**Data.**
+| Role | Source |
+|---|---|
+| Step | LMK DNS `rs22-360.dat` and `rs22-411.dat` (x/h 4 and 6) |
+| Crest | curved-step LES `curvedbackstep_budgets_all` |
+| Crest | TMR periodic-hill LES `hill_LES_budgets_all`, if (3) confirms its source and term definitions |
+
+If neither crest archive can be fetched or read, I23 is void, not negative.
+
+**Stations, placed relative to separation and reattachment.** The fraction s = (x − x_sep)/(x_reat − x_sep) is taken
+from each flow's own C_f or τ_w. LMK x/h 4 and 6 are at s ≈ 0.64 and 0.96 (x_r ≈ 6.28 from its stat-inf C_f, to be
+confirmed in the script). Crest stations are the data columns nearest s = 0.64 and 0.96, within ±0.05 of s, else
+missing. Columns at s = 0.25 and 0.5 are also reported as information only, since the step has no counterpart there.
+
+**Height and terms.**
+- Height: the −u′v′ peak in the shear-layer part (above U_min), as in I22, with three-window averages ±{0.05, 0.1,
+  0.2} δ_ω (max/min ≤ 1.3 per term, else the station is flagged).
+- Normalisation: every term × δ_ω/ΔU³ of that column.
+- Terms of the v′² budget: convection C (written as a gain, −U·∇v′²), production P, velocity-pressure-gradient Π
+  (split into pressure-strain φ and pressure diffusion D_p wherever the source defines them; otherwise Π as given),
+  turbulent transport T, viscous diffusion D_ν, dissipation ε (as a loss), and the residual
+  R = C + P + Π + T + D_ν − ε. The term definitions and normalisation are quoted from each source before any number
+  is read.
+
+**Noise floor.** At each station, |R| is the floor. A crest-step difference in any term counts only if it exceeds
+2√(R_crest² + R_step²). A station where |R| exceeds 30% of the largest gain term is void.
+
+**Outcomes (crest over step, both at the same s; both s must agree, else "mixed").**
+- **H-Π, pressure redistribution feeds the excess.** All three hold:
+  - Π (or φ where split) is the largest gain term in both flows.
+  - The normalised crest Π is ≥ 1.2 × the step's.
+  - The crest-step difference in Π is ≥ 50% of the difference in total gain (C + P + Π⁺ + T + D_ν).
+- **Kill of H-Π.** Any one is enough:
+  - The crest Π is ≤ 1.0 × the step's.
+  - The Π difference is below the noise floor.
+  - Another single term carries more than 50% of the gain difference.
+- **Rivals named by the term that carries the difference.**
+  - T or D_p: transport-fed. This is consistent with re-entrainment or low-frequency motion, which one-point budgets
+    cannot separate.
+  - C: history advected from upstream.
+  - P: direct production (curvature or straining, via ∂V/∂x and ∂V/∂y).
+- **Plain report.** ε and the in-budget v′²/ΔU² are reported, crest against step, checking I22's crest/step v′² ratio
+  of about 1.5 (1.24/0.81) inside these two data sets alone.
+
+**If Π is not split.** The verdict is stated for Π as a whole, with the caveat that pressure diffusion could carry the
+difference. The pressure-strain claim then waits for a source that splits the term.
+
+**Not done.** No closure, no solver, nothing held out. Any closure idea that follows must return N and R12 and pass the
+torque score first.
