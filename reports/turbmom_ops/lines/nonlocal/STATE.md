@@ -1183,3 +1183,44 @@ it only at 20:59, after the single run (script 944c6fb, run about 20:58). The ru
 second ack. Order of commits: declaration 0e7a87c, amendment 1 ba051bc, data d789dc1 and script 944c6fb were all on
 the remote before the run, and nothing was changed after it. The coordinator decides whether I23 stands or is to be
 treated as unacknowledged. Lesson: read the notification queue immediately before any single run.
+
+### I23b declared (2026-12-12, before the run; coordinator's ruling of 21:02): normalisation robustness of I23
+
+I23 stands as a screen-grade sketch with the deviation recorded. It is not a carried fact until this check runs. The
+same data, stations and peak heights as I23 (s = 0.64 and 0.96; −u′v′ peak in the shear-layer part; window 0.1, with
+the three-window spread reported).
+
+**(a) What δ_ω measures.** For each station:
+- y(max|∂U/∂y|) − y_peak, in δ_ω and in h or H.
+- U_max, U_min and ΔU, with the heights of U_max and U_min.
+- Whether max|∂U/∂y| lies in the separated shear layer, meaning within ±1 δ_ω of the −u′v′ peak. If it does not,
+  the δ_ω of that station is flagged as not measuring the separated layer.
+
+**(b) Four lengths and times.** Π (= φ + D_p for the crest sets, the velocity-pressure-gradient term for LMK) and the
+residence time v′²/ε₂₂ are normalised four ways:
+| | Π normalised as | Residence time normalised as |
+|---|---|---|
+| L1, as I23 | Π δ_ω/ΔU³ | (v′²/ε₂₂) · max|∂U/∂y| |
+| L2, −u′v′ half-width ℓ_h | Π ℓ_h/ΔU³ | (v′²/ε₂₂) · ΔU/ℓ_h |
+| L3, distance from separation x − x_sep | Π (x − x_sep)/ΔU³ | (v′²/ε₂₂) · ΔU/(x − x_sep) |
+| L4, local shear, no layer thickness | Π/(ΔU² S_p) | **(v′²/ε₂₂) · S_p** |
+
+- ℓ_h is the half-width at half maximum of −u′v′ around the peak, in the shear-layer part (mean of the two
+  half-distances, or the single one if the other side is truncated).
+- For L3, x_sep = 0 for LMK, in h; for the crest sets x_sep is from τ_w or U, in H.
+- S_p is |∂U/∂y| averaged over the window at the peak.
+- The un-normalised Π per ΔU³/(h or H) is also reported.
+
+**(c) Stated with the result.**
+- Re_h is 5100 (LMK) against Re_H 13700 (curved step) and Re_h 10595 (hill).
+- Crest ε₂₂ is the budget remainder (resolved ε about 50-70% of it).
+- LMK does not split Π.
+
+**Rules (fixed now).** For each normalisation, r = crest/step for each of the 4 pairs (2 crest flows × 2 stations).
+- **Residence-time reading WITHDRAWN** if the median of the four L4 ratios lies within [1/1.3, 1.3]. It is "not
+  robust" if any single L4 ratio lies within that band.
+- **H-Π kill REOPENED** if the L4 Π ratio is ≥ 1.2 in all four pairs. The kill stands if it is ≤ 1.0 in all four.
+  Anything in between is "normalisation-dependent", and the I23 kill is downgraded to that.
+- L2 and L3 are reported beside them as information; they do not decide.
+
+Script, one run after the coordinator's ack. The queue is read immediately before the run.
