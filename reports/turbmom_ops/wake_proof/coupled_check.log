@@ -1,0 +1,16 @@
+(2, 2, 1, 1) S(0), T slope, nonlinear S coefficient: -10 135 34
+(2, 1, 2, 1) S(0), T slope, nonlinear S coefficient: -10 -54 -398
+order 2 normalized error < 6 5.8929744008205285
+order 3 normalized error < 1 0.6932911059788857
+restricted True terms -95 100 -120 38 150 0 72 -70 28 57 sum 160
+restricted False terms -204 204 -190 76 306 0 114 -460/3 184/3 4 sum 218
+normalized cubic error 7.294993049864062
+restricted False terms -190 200 -100 100 300 0 60 -100 40 130 sum 440
+restricted True terms -95 100 -120 38 150 0 72 -70 28 57 sum 160
+restricted False terms -5436/25 5196/25 -1382/5 1324/25 7794/25 0 4146/25 -3068/15 6136/75 -2924/25 sum 122/25
+restricted True terms -95 100 -120 38 150 0 72 -70 28 57 sum 160
+restricted False terms -443/2 209 -605/2 46 627/2 0 363/2 -220 88 -307/2 sum -119/2
+restricted True terms -95 100 -120 38 150 0 72 -70 28 57 sum 160
+restricted False terms -246 216 -460 4 324 0 276 -940/3 376/3 -374 sum -448
+restricted True terms -95 100 -120 38 150 0 72 -70 28 57 sum 160
+uniform amplitude-sweep error 1.796716341582304

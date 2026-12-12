@@ -51,3 +51,28 @@ negatives, each worded "of the forms examined". In one line each:
 - one free-shear constant β for Result 61's front across seven rows (D44, pending its judge review).
 
 A new idea says which of these it avoids and why, in its charter.
+
+## Exact input-sufficiency facts (Navier-Stokes; imported phase work, judged 2026-12-12)
+
+From the imported phase-correlation work ([wake_proof](wake_proof/README.md) and nine notes), both judge AUDITs UPHELD
+WITH LIMITS ([1](judge/phase_import_wake_proof_audit.md), [2](judge/phase_import_notes_audit.md)). These facts are
+about which inputs suffice for an **exact** closure, in transient or phase-forced flows. They do not refute a rule whose
+inputs are geometry, fluid properties and a mean drive on statistically stationary flows. A charter that claims
+exactness for a map from reduced statistics must say why its flows avoid them.
+
+- Instantaneous mean, Reynolds stress, dissipation tensor, energy spectrum, the full two-point covariance, and finitely
+  many mean-profile moments (even over their whole history) do not determine the stress tendency or the momentum flux
+  in general. Exact counterexamples:
+  - with the sign of the effect reversed: coupled four-mode ensembles; shear-orientation pairs;
+  - in a laminar shear family, for every finite number of moments: wake_proof README.
+  
+  Any exactness of such a map in turbulence is an assumption about the states the flow visits, and belongs in the
+  ledger.
+- Truncating to the seeded Fourier modes (triad or Galerkin reasoning) can reverse the sign of the generated stress
+  curvature or triad correlation. Shown for an equal-amplitude set and for Gaussian initial curvature; non-generic for
+  the triad case.
+- Driving described only to second order (mean plus two-time forcing covariance) does not fix the mean force. The
+  effect is of order ε⁵ in weakly driven laminar examples, and is negligible in size there.
+- Data fact: Moser, Rogers & Ewing's unforced and forced temporal wakes share Re_m and have similar mean shapes, yet
+  their spreading β differs by 1.75×. A rule whose only inputs are m, ν and the far-field mean profile cannot match
+  both; a wake rule must say what further input separates them.
