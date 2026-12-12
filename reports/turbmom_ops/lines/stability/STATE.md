@@ -92,6 +92,17 @@ within 20% on y/h 0.15-0.6 at both Re and a' agrees within 10% between Re. Cavea
 geometric grid (ratio about 1.2), so lambda_z is quantised to about +-10%; a verdict within that margin is reported
 as undecided, not as a pass.
 
+**Outcome (screen-grade; `sketches/s6_lambda_z.py`, `.log`): DEAD, well outside the quantisation margin.** a' = 0.061
+(Re_tau 550) and 0.078 (2000), 27% apart. On y/h 0.15-0.6, a' lambda_z / l_m is 0.81-1.66 (550) and 1.08-1.44
+(2000). The reason: lambda_z/y_c stays at 4.3-5.1 from the log layer to the centre at both Re, so the optimum's
+wavelength never saturates, while the measured mixing length does (l_m/h about 0.11-0.12 at the centre).
+
+**What S5-S6 establish (screen-grade, of general use).** The optimal linear disturbances of the measured channel mean
+profile, with molecular viscosity only and no wall distance, supply a length proportional to y in the log layer.
+Their size keeps growing into the core (wavelength fully, envelope width partly), while the mixing length
+saturates. So the linear operator of the mean supplies the log-layer scale but not the outer cap. That is the
+same missing ingredient as the ledger's "outer cap" negatives (D34-D37), now seen from the operator side.
+
 ### S4 (2026-12-11, declared before running; time box 1 h) — open item (a), two-point (scale-dependent) wave operator
 
 **Prior art.** `prior_art_reports/stability_transient_growth_and_lessen.md` (coordinator, read): nothing published

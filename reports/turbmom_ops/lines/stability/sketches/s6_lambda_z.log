@@ -1,0 +1,68 @@
+Re_tau 550: a' = 0.0612 (fitted on 5 horizons)
+   y_c/h 0.019  y+   10.6  lambda_z/y_c  3.41  l_m/lambda_z 0.035  a' lambda_z/l_m 1.743  
+   y_c/h 0.019  y+   10.6  lambda_z/y_c  4.10  l_m/lambda_z 0.029  a' lambda_z/l_m 2.096  
+   y_c/h 0.019  y+   10.6  lambda_z/y_c  4.10  l_m/lambda_z 0.029  a' lambda_z/l_m 2.096  
+   y_c/h 0.019  y+   10.6  lambda_z/y_c  4.94  l_m/lambda_z 0.024  a' lambda_z/l_m 2.519  
+   y_c/h 0.019  y+   10.6  lambda_z/y_c  4.94  l_m/lambda_z 0.024  a' lambda_z/l_m 2.519  
+   y_c/h 0.023  y+   12.8  lambda_z/y_c  4.91  l_m/lambda_z 0.028  a' lambda_z/l_m 2.176  
+   y_c/h 0.023  y+   12.8  lambda_z/y_c  5.90  l_m/lambda_z 0.023  a' lambda_z/l_m 2.617  
+   y_c/h 0.028  y+   15.2  lambda_z/y_c  4.96  l_m/lambda_z 0.032  a' lambda_z/l_m 1.903  
+   y_c/h 0.028  y+   15.2  lambda_z/y_c  5.96  l_m/lambda_z 0.027  a' lambda_z/l_m 2.287  
+   y_c/h 0.032  y+   17.8  lambda_z/y_c  6.11  l_m/lambda_z 0.030  a' lambda_z/l_m 2.051  
+   y_c/h 0.037  y+   20.6  lambda_z/y_c  6.34  l_m/lambda_z 0.033  a' lambda_z/l_m 1.865  
+   y_c/h 0.037  y+   20.6  lambda_z/y_c  6.34  l_m/lambda_z 0.033  a' lambda_z/l_m 1.865  
+   y_c/h 0.043  y+   23.7  lambda_z/y_c  6.63  l_m/lambda_z 0.035  a' lambda_z/l_m 1.731  
+   y_c/h 0.055  y+   30.4  lambda_z/y_c  6.23  l_m/lambda_z 0.047  a' lambda_z/l_m 1.314  fit
+   y_c/h 0.062  y+   34.0  lambda_z/y_c  6.68  l_m/lambda_z 0.047  a' lambda_z/l_m 1.296  fit
+   y_c/h 0.076  y+   41.9  lambda_z/y_c  6.53  l_m/lambda_z 0.055  a' lambda_z/l_m 1.117  fit
+   y_c/h 0.100  y+   55.1  lambda_z/y_c  5.95  l_m/lambda_z 0.065  a' lambda_z/l_m 0.936  fit
+   y_c/h 0.128  y+   70.1  lambda_z/y_c  5.63  l_m/lambda_z 0.069  a' lambda_z/l_m 0.883  fit
+   y_c/h 0.169  y+   92.7  lambda_z/y_c  5.12  l_m/lambda_z 0.072  a' lambda_z/l_m 0.850  test
+   y_c/h 0.215  y+  118.1  lambda_z/y_c  4.83  l_m/lambda_z 0.071  a' lambda_z/l_m 0.864  test
+   y_c/h 0.240  y+  131.8  lambda_z/y_c  4.33  l_m/lambda_z 0.076  a' lambda_z/l_m 0.809  test
+   y_c/h 0.293  y+  161.1  lambda_z/y_c  4.26  l_m/lambda_z 0.071  a' lambda_z/l_m 0.866  test
+   y_c/h 0.336  y+  184.7  lambda_z/y_c  4.47  l_m/lambda_z 0.063  a' lambda_z/l_m 0.970  test
+   y_c/h 0.381  y+  209.5  lambda_z/y_c  4.73  l_m/lambda_z 0.056  a' lambda_z/l_m 1.091  test
+   y_c/h 0.444  y+  244.4  lambda_z/y_c  4.88  l_m/lambda_z 0.050  a' lambda_z/l_m 1.234  test
+   y_c/h 0.477  y+  262.6  lambda_z/y_c  4.54  l_m/lambda_z 0.051  a' lambda_z/l_m 1.196  test
+   y_c/h 0.511  y+  281.3  lambda_z/y_c  5.10  l_m/lambda_z 0.044  a' lambda_z/l_m 1.401  test
+   y_c/h 0.529  y+  290.7  lambda_z/y_c  4.93  l_m/lambda_z 0.044  a' lambda_z/l_m 1.382  test
+   y_c/h 0.529  y+  290.7  lambda_z/y_c  5.91  l_m/lambda_z 0.037  a' lambda_z/l_m 1.657  test
+   y_c/h 0.529  y+  290.7  lambda_z/y_c  5.91  l_m/lambda_z 0.037  a' lambda_z/l_m 1.657  test
+  test window y/h 0.15-0.6: a' lambda_z / l_m in 0.809-1.657
+Re_tau 2000: a' = 0.0777 (fitted on 15 horizons)
+   y_c/h 0.009  y+   17.6  lambda_z/y_c  6.85  l_m/lambda_z 0.028  a' lambda_z/l_m 2.755  
+   y_c/h 0.009  y+   17.6  lambda_z/y_c  6.85  l_m/lambda_z 0.028  a' lambda_z/l_m 2.755  
+   y_c/h 0.009  y+   17.6  lambda_z/y_c  6.85  l_m/lambda_z 0.028  a' lambda_z/l_m 2.755  
+   y_c/h 0.009  y+   17.6  lambda_z/y_c  6.85  l_m/lambda_z 0.028  a' lambda_z/l_m 2.755  
+   y_c/h 0.009  y+   17.6  lambda_z/y_c  6.85  l_m/lambda_z 0.028  a' lambda_z/l_m 2.755  
+   y_c/h 0.009  y+   17.6  lambda_z/y_c  6.85  l_m/lambda_z 0.028  a' lambda_z/l_m 2.755  
+   y_c/h 0.011  y+   21.0  lambda_z/y_c  5.74  l_m/lambda_z 0.038  a' lambda_z/l_m 2.036  
+   y_c/h 0.011  y+   21.0  lambda_z/y_c  7.24  l_m/lambda_z 0.030  a' lambda_z/l_m 2.567  
+   y_c/h 0.012  y+   24.6  lambda_z/y_c  6.18  l_m/lambda_z 0.041  a' lambda_z/l_m 1.905  
+   y_c/h 0.012  y+   24.6  lambda_z/y_c  6.18  l_m/lambda_z 0.041  a' lambda_z/l_m 1.905  
+   y_c/h 0.014  y+   28.5  lambda_z/y_c  5.32  l_m/lambda_z 0.054  a' lambda_z/l_m 1.440  
+   y_c/h 0.016  y+   32.8  lambda_z/y_c  5.85  l_m/lambda_z 0.054  a' lambda_z/l_m 1.432  fit
+   y_c/h 0.019  y+   37.3  lambda_z/y_c  5.15  l_m/lambda_z 0.068  a' lambda_z/l_m 1.146  fit
+   y_c/h 0.021  y+   42.0  lambda_z/y_c  5.76  l_m/lambda_z 0.065  a' lambda_z/l_m 1.204  fit
+   y_c/h 0.024  y+   47.1  lambda_z/y_c  5.12  l_m/lambda_z 0.076  a' lambda_z/l_m 1.021  fit
+   y_c/h 0.029  y+   58.1  lambda_z/y_c  5.24  l_m/lambda_z 0.079  a' lambda_z/l_m 0.987  fit
+   y_c/h 0.032  y+   64.0  lambda_z/y_c  4.76  l_m/lambda_z 0.088  a' lambda_z/l_m 0.884  fit
+   y_c/h 0.038  y+   76.7  lambda_z/y_c  5.01  l_m/lambda_z 0.084  a' lambda_z/l_m 0.927  fit
+   y_c/h 0.045  y+   90.6  lambda_z/y_c  5.35  l_m/lambda_z 0.077  a' lambda_z/l_m 1.007  fit
+   y_c/h 0.053  y+  105.5  lambda_z/y_c  4.60  l_m/lambda_z 0.088  a' lambda_z/l_m 0.880  fit
+   y_c/h 0.065  y+  130.0  lambda_z/y_c  4.70  l_m/lambda_z 0.084  a' lambda_z/l_m 0.927  fit
+   y_c/h 0.078  y+  156.9  lambda_z/y_c  4.92  l_m/lambda_z 0.078  a' lambda_z/l_m 0.998  fit
+   y_c/h 0.088  y+  176.2  lambda_z/y_c  4.38  l_m/lambda_z 0.086  a' lambda_z/l_m 0.904  fit
+   y_c/h 0.104  y+  207.1  lambda_z/y_c  4.69  l_m/lambda_z 0.078  a' lambda_z/l_m 0.996  fit
+   y_c/h 0.120  y+  240.4  lambda_z/y_c  5.10  l_m/lambda_z 0.070  a' lambda_z/l_m 1.107  fit
+   y_c/h 0.138  y+  276.1  lambda_z/y_c  4.44  l_m/lambda_z 0.079  a' lambda_z/l_m 0.988  fit
+   y_c/h 0.164  y+  327.1  lambda_z/y_c  4.73  l_m/lambda_z 0.072  a' lambda_z/l_m 1.079  test
+   y_c/h 0.191  y+  382.0  lambda_z/y_c  5.10  l_m/lambda_z 0.065  a' lambda_z/l_m 1.193  test
+   y_c/h 0.213  y+  425.6  lambda_z/y_c  4.58  l_m/lambda_z 0.071  a' lambda_z/l_m 1.095  test
+   y_c/h 0.260  y+  519.1  lambda_z/y_c  4.74  l_m/lambda_z 0.065  a' lambda_z/l_m 1.192  test
+   y_c/h 0.310  y+  620.4  lambda_z/y_c  4.99  l_m/lambda_z 0.058  a' lambda_z/l_m 1.328  test
+   y_c/h 0.346  y+  691.9  lambda_z/y_c  4.47  l_m/lambda_z 0.063  a' lambda_z/l_m 1.240  test
+   y_c/h 0.403  y+  805.0  lambda_z/y_c  4.85  l_m/lambda_z 0.054  a' lambda_z/l_m 1.442  test
+  test window y/h 0.15-0.6: a' lambda_z / l_m in 1.079-1.442
+a' ratio 2000/550: 1.270
