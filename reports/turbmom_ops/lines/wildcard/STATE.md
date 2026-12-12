@@ -761,3 +761,16 @@ the shear layer for x/H < 6.
 **Kill** if either: (a) in the regions with η > 2.5 (channel log/outer, Couette core), τ/⟨vv⟩ varies by more than
 ±15% about one value across channel and Couette; or (b) the step recovery's τ/⟨vv⟩ at 0.15-0.6 H differs from that
 value by more than ±25% at more than a third of the points. Screen-grade; not evidence.
+
+**Audition 8: KILLED on both conditions (screen-grade; `sketches/a8_tau_vv.py` + `.log`).**
+- (a) Where η > 2.5, τ/⟨vv⟩ runs from 0.52 to 0.86 across channel and Couette, a half-range of 25% (kill threshold
+  15%). The Couette core is flat: 0.79-0.86 in LM 500, 0.72-0.76 in HO 2000. But the channel drifts down with y even
+  at η > 2.5: 0.83 → 0.52 at Re_τ 550 and 0.74 → 0.52 at 2000.
+- (b) The step recovery (x/H ≥ 6, 0.15-0.6 H) gives τ/⟨vv⟩ 0.06-0.52. All 48/48 points are more than 25% from the
+  common value, and the separated shear layer gives 0.52-0.68.
+
+Fact to carry (screen-grade): in the channel outer layer (y/h 0.1-0.6) τ/k is nearly constant (0.24-0.29) while
+τ/⟨vv⟩ drifts. In the Couette core the reverse holds: τ/⟨vv⟩ is flat while τ/k drifts. So neither k nor ⟨vv⟩ fixes τ
+through a local structural constant in both flows. Together with the D52 fact (τ/k is not a function of P/ε), and
+the paper note that τ/k ≠ f(η) across the two flows, no single-energy local link of the forms τ/k = f(η) or
+τ/⟨vv⟩ = const holds across channel and Couette.
