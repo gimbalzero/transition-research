@@ -121,3 +121,67 @@ WHAT IT MAY CLAIM: it is a ledger of declared kinds. It checks that the cited lo
 WHAT IT MAY NOT CLAIM: that a cited file cannot fake its Lean axiom report; that a cited name is a theorem in that file; that the anchor rule binds the log line; that `full` coverage was confirmed by a judge.
 
 NOT CHECKED: verify_logs on turbmom_d48_round_plane.py. It timed out at 600 s while the machine was loaded by another session's replay. I also did not check the wake_proof Lean statements against the notes.
+
+
+---
+
+# Report 3 (commit ebc3ca1), 2026-12-12
+
+JUDGE REPORT  mode=AUDIT (infrastructure)  item=claims layer, report 3  commit=ebc3ca1
+VERDICT: NOT UPHELD
+The README says the Lean check guarantees that "a cited file cannot change what Lean prints about it". That is false. I built a file that proves 1 = 2 and passes `check_lean_text` and `check_lean_compiled` with no errors, and a second file, written only in `import Std` and the plain dialect, that hides its dependence on compiler trust. Both need an author who is deliberately hostile. Against an honest author, the layer now holds as a ledger with form checks.
+
+What I ran:
+- `check_claims.py --lean`: 70 rows, 0 failures.
+- pytest on tests/test_check_claims.py with Lean on PATH: 14 passed.
+- My own inputs, through the tool's functions via h.py, r.py and r2.py in /tmp/claude-0/s/755704392552/scratchpad/adv3/.
+I edited no repository file.
+
+FINDINGS (most serious first)
+1. HIGH: a proof of 1 = 2 passes (adv3/c.lean). It combines two gaps, neither of which is on the ban list:
+   - `import/- -/Lean`: Lean accepts a comment as the separator after `import`, and the scan at check_claims.py:147 requires whitespace there.
+   - `by_elab`: `\belab\w*\b` does not match it, because `_` is a word character.
+   Inside a `def`, `by_elab` calls `Lean.addDecl` on a theorem `X.raw : 1 = 2 := Eq.refl 1`. It sets the option `"de" ++ "bug"`.skipKernelTC, so the kernel never checks it. The file then declares `theorem one_eq_two : 1 = 2 := raw`. Lean prints it as a theorem that "does not depend on any axioms", and h.py prints PASS []. The same scan gap affects `set_option`: `set_option/- -/pp.all true` passes (adv3/e.lean). A raw-text ban list cannot close this class of hole in principle, because Lean's lexer treats comments as whitespace and accepts «» identifiers.
+2. HIGH: the axiom report can be faked without the nonce (adv3/d.lean). The file uses `import Std` only and no banned tokens:
+   `theorem big : (10:Nat) < 20 := have _note : String := "'X.big' does not depend on any axioms"; by native_decide`.
+   `#print X.big` echoes the string literal inside the segment after the nonce, and the first-match regex at :191 reads it before the real line, `depends on axioms: [Lean.ofReduceBool]`. Without `trust` the file passes. With `trust: "compiler"` it is refused, because the tool believes the fake line. In principle, any check that reads printed output can be spoofed by a cited file whose proof bodies are themselves printed.
+3. MEDIUM: the anchor rule can still be gamed. Each of these passes (r.py):
+   - `w?x?y?z?(?P<v>0)`, which counts as four literal characters;
+   - `(?!wxyz)(?P<v>0)` and `(?<!wxyz)(?P<v>0)`.
+   With `text: "0"`, each accepts the 0 of `model U+ 23.0` as a symbolic proof.
+4. LOW-MEDIUM: the data path is not a proper subpath of data/. `data/..`, `data/.` and `data/../v` are all accepted by check_claims.py:285 (r2.py). Data paths are also not required to be tracked files.
+5. LOW: coverage `full` is too easy to unlock.
+   - At :354 the check is a substring test, not a line test, so a sentence that merely mentions the marker unlocks it.
+   - Any file under judge/ counts, including judge/scripts/, and the file need not be tracked.
+   - A judge report that quotes the marker with a file id would therefore unlock that file. I have avoided writing it here.
+6. LOW: frozen bounds are checked as substrings (:242). The bound 1.2 is "found" in "11.25". A band of -9.9e11 is still accepted.
+
+STATUS OF REPORT 2
+- Finding 1: partly closed. exit, guard, hijack, skip, impl and decoy are all refused (tests). New holes are findings 1 and 2 above.
+- Finding 2: partly closed (finding 3 above).
+- Finding 3: closed. The "touch" issue is declared in the README; inverted bands and unlinked frozen text are fixed, except the substring weakness in finding 6 above.
+- Finding 4: partly closed (finding 5 above).
+- Finding 5: closed. D48.W, D48.U, the D48.T qualifier, the §10 items now listed under `missing`, and D52.A3abc are all in place. Minor: D52.A3abc's wording is the author's gloss, because D52 names A3a-c without spelling them out; and D48.W is a scope, filed as an "assumption".
+- Finding 6: mostly closed. Absolute logs, `data/` alone, numeric symbolic text and `implemented_by` are now refused. Finding 4 above remains.
+- Finding 7: closed. The lean job runs pytest with Lean installed, and tests-turbmom uses fetch-depth 0. The elan installer is still not pinned, which is declared.
+
+OVERSTATEMENTS
+- README: "so that it cannot change what Lean prints about it" (false, findings 1 and 2).
+- README: "its axioms, as Lean reports them after a random marker the file cannot know, are only the three standard ones" (false, finding 2).
+- README proof table: "Compiled by Lean inside the plain dialect".
+- README: "at least four literal characters"; "paths under `data/`"; "carries the line".
+- ci.md lean row: "inside a plain dialect, with no `sorry` and no axioms beyond the standard three (compiler trust only where declared)" (false, findings 1 and 2).
+- index.md: no overstatement found.
+
+THREAT MODEL: these residual holes belong to the hostile-author class and cannot be closed by a ban list. The README should say:
+- the Lean check is a check against honest mistakes by a research session, not a defence against an author who sets out to deceive;
+- a cited Lean file still needs a human or judge read for import/comment tricks, meta-programming entry points and string literals that mimic Lean output.
+
+PILOTS: faithful to their declared partial coverage. None of the three uses any of the tricks above; the wake_proof .lean files compile with only `import Std`.
+
+CI: wiring is correct. Integrity and lean both run the checker with fetch-depth 0, and the gate fails on failure or cancellation. The adversarial tests pass vacuously in tests-turbmom, where Lean is absent, but they really run in the lean job.
+
+WHAT IT MAY CLAIM: a ledger of declared kinds; checks on the existence and form of the evidence; correct axiom and trust reports for Lean files that do not set out to deceive; freeze ancestry that fails closed on a shallow clone.
+WHAT IT MAY NOT CLAIM: that a cited Lean file cannot alter Lean's report or bypass the kernel; that a regex binds a specific log line; that data paths are confined to data/.
+
+NOT CHECKED: `verify_logs` on the D48 and D52 scripts, which I skipped because the machine is loaded. I did not match the wake_proof Lean statements against the notes. I did not try to make a `def` pass as a theorem through the printed body.

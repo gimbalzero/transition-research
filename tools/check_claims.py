@@ -41,7 +41,7 @@ COVERAGE = {"partial", "full"}
 NUM = r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?"
 CORE_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 COMPILER_AXIOMS = {"Lean.ofReduceBool", "Lean.trustCompiler"}
-BIG = 1e12
+BIG = 1e9
 
 
 def git(*args, root=ROOT):
@@ -75,8 +75,8 @@ def check_evidence(ev, root, text_only=False):
     if "v" not in rx.groupindex:
         return ["`match` needs a group named v"], vals
     outside = re.sub(r"\(\?P<v>.*?\)", "", ev["match"].replace("{NUM}", ""))
-    if re.search(r"(?<!\\)\||\)[?*]|\)\{0", outside):
-        errs.append("`match` may not use alternation or optional groups outside the v group")
+    if re.search(r"(?<!\\)\||(?<!\\)\?|\)\*|\{0|(?<![.\\])\*", outside):
+        errs.append("`match` may not use alternation, `?`, lookarounds or optional parts outside the v group (`.*` is allowed)")
     literal = re.sub(r"\(\?P<v>.*?\)|\{NUM\}|\\.|[\[\](){}.*+?|^$]", "", ev["match"])
     if len(re.sub(r"\s", "", literal)) < 4:
         errs.append("`match` must anchor on at least four literal characters of the log line")
@@ -124,7 +124,7 @@ LEAN_IMPORTS = {"Std"}
 LEAN_OPTIONS = {"maxHeartbeats", "maxRecDepth"}
 # A cited Lean file must stay inside a plain dialect, so that it cannot alter what Lean prints about it or bypass
 # the kernel. The scan is on the raw text, comments included: it fails closed.
-LEAN_BANNED = [r"#\w+", r"\belab\w*\b", r"\bmacro\w*\b", r"\bsyntax\b", r"\bnotation\b", r"\binfix[lr]?\b", r"\bprefix\b",
+LEAN_BANNED = [r"#\w+", r"elab", r"macro", r"\bsyntax\b", r"\bnotation\b", r"\binfix[lr]?\b", r"\bprefix\b",
                r"\bpostfix\b", r"\brun_\w+\b", r"\bunsafe\b", r"\bimplemented_by\b", r"\bextern\b", r"\binitialize\b",
                r"\bbuiltin_\w+\b", r"\bdeclare_\w+\b", r"\bopaque\b", r"(?m)^\s*partial\s+def\b", r"\battribute\b", r"@\[",
                r"\baxiom\b", r"\bsorry\b", r"\badmit\b", r"\bsorryAx\b", r"\bdebug\.", r"\bopen\s+Lean\b", r"\bMeta\b",
@@ -144,12 +144,12 @@ def check_lean_text(spec, root):
         return [f"{f}: `trust` may only be \"compiler\""]
     src = p.read_text()
     errs = []
-    for m in re.finditer(r"^\s*import\s+(\S+)", src, re.M):
-        if m.group(1) not in LEAN_IMPORTS:
-            errs.append(f"{f}: import {m.group(1)} is outside the allowed set {sorted(LEAN_IMPORTS)}")
-    for m in re.finditer(r"\bset_option\s+(\S+)", src):
-        if m.group(1) not in LEAN_OPTIONS:
-            errs.append(f"{f}: set_option {m.group(1)} is outside the allowed set {sorted(LEAN_OPTIONS)}")
+    allowed = [rf"import {i}" for i in sorted(LEAN_IMPORTS)] + [rf"set_option {o} \d+" for o in sorted(LEAN_OPTIONS)]
+    for line in src.split("\n"):
+        if re.search(r"\bimport\b|\bset_option\b", line) and not any(re.fullmatch(a, line.rstrip()) for a in allowed):
+            errs.append(f"{f}: the line {line.strip()[:60]!r} is not one of the allowed import or set_option lines")
+    if "«" in src or "»" in src:
+        errs.append(f"{f}: quoted identifiers are outside the plain Lean dialect a cited file may use")
     for rx in LEAN_BANNED:
         m = re.search(rx, src)
         if m:
@@ -188,8 +188,9 @@ def lean_axioms(file, theorems, root, exe):
         seg = parts[i + 1]
         if not re.search(rf"(?:^|\n)\s*(?:private |protected )?theorem {re.escape(th)}\b", seg):
             continue                                          # not a theorem of that name
-        m = re.search(rf"'{re.escape(th)}' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])", seg)
-        if m:
+        ms = list(re.finditer(rf"'{re.escape(th)}' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])", seg))
+        if len(ms) == 1:                                      # more than one such line: the file imitates the report
+            m = ms[0]
             got[th] = set(x.strip() for x in (m.group(2) or "").replace("\n", " ").split(",") if x.strip())
     imports = "".join(l + "\n" for l in src.split("\n") if re.match(r"\s*import\s", l))
     for th in list(got):
@@ -239,7 +240,8 @@ def check_freeze(c, root):
     if not ff or not text:
         return ["prediction needs `frozen_file` and `frozen_contains`"]
     band = c.get("pass", {}) if isinstance(c.get("pass"), dict) else {}
-    if len(text) < 20 or not all(f"{band[k]:g}" in text for k in ("min", "max") if finite(band.get(k))):
+    if len(text) < 20 or not all(
+            re.search(rf"(?<![\d.]){re.escape(f'{band[k]:g}')}(?![\d]|\.\d)", text) for k in ("min", "max") if finite(band.get(k))):
         errs.append("`frozen_contains` must be at least 20 characters and include each bound of the pass band as written there")
     out = git("show", f"{sha}:{ff}", root=root)
     if out.returncode != 0:
@@ -282,7 +284,9 @@ def check_claim(c, root, kinds_by_id=None):
         if not data:
             errs.append("an observation names its `data` files (paths under data/)")
         for d in data:
-            if not re.fullmatch(r"data/[\w.\-]+(/[\w.\-]+)*", str(d)) or not (root / d).exists():
+            if (not re.fullmatch(r"data/[\w.\-]+(/[\w.\-]+)*", str(d)) or {".", ".."} & set(str(d).split("/"))
+                    or not (root / d).exists()
+                    or ((root / ".git").exists() and not git("ls-files", "--", str(d), root=root).stdout.strip())):
                 errs.append(f"data path {d!r} is not an existing path under data/")
         checked = bool(evs and data)
     elif kind in ("exact", "conditional"):
@@ -350,10 +354,11 @@ def check_file(path, root):
         errs.append(f"{path.name}: coverage.status must be one of {sorted(COVERAGE)}")
     elif cov["status"] == "full":
         j = str(cov.get("judge", ""))
-        ok = j.startswith("reports/turbmom_ops/judge/") and ".." not in j and (root / j).is_file()
-        if not ok or f"CLAIMS COVERAGE: FULL {d.get('id')}" not in (root / j).read_text():
+        ok = (re.fullmatch(r"reports/turbmom_ops/judge/[\w.\-]+\.md", j) and (root / j).is_file()
+              and (not (root / ".git").exists() or git("ls-files", "--error-unmatch", j, root=root).returncode == 0))
+        if not ok or f"CLAIMS COVERAGE: FULL {d.get('id')}" not in [x.strip() for x in (root / j).read_text().split("\n")]:
             errs.append(f"{path.name}: coverage `full` needs `judge`, a report under reports/turbmom_ops/judge/ that "
-                        f"contains the line `CLAIMS COVERAGE: FULL {d.get('id')}`")
+                        f"has a line reading exactly `CLAIMS COVERAGE: FULL {d.get('id')}`")
     elif cov["status"] == "partial" and not cov.get("missing"):
         errs.append(f"{path.name}: coverage `partial` says what is `missing`")
     src = str(d.get("source", "")).split("#")[0]

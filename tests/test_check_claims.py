@@ -129,6 +129,7 @@ def test_prediction(tmp_path):
     assert cc.check_claim(dict(base, outcome="fail"), r)[0]                              # outcome contradicts the log
     assert cc.check_claim(dict(base, outcome="fail", **{"pass": {"max": 1.2}}), r)[0] == []
     assert cc.check_claim(dict(base, outcome="fail", **{"pass": {"max": 1.3}}), r)[0]    # the bound 1.3 was never frozen
+    assert cc.check_claim(dict(base, outcome="pass", **{"pass": {"min": 0.2, "max": 1.6}}), r)[0]  # 0.2 only inside 1.2
     assert cc.check_claim(dict(base, outcome="fail", **{"pass": {"min": 1.6, "max": 1.2}}), r)[0]  # inverted band
     assert cc.check_claim(dict(base, outcome="pass", **{"pass": {"min": -1e300}}), r)[0]  # a vacuous band
     assert cc.check_claim(dict(base, outcome="pass", frozen_contains="prediction: ratio in 1.0-2.0"), r)[0]
@@ -177,6 +178,35 @@ def test_lean_name_must_be_the_files_own_theorem(tmp_path):
     assert run("Nat.add_comm")                           # a core theorem, not this file's
 
 
+ADV3 = ROOT / "reports" / "turbmom_ops" / "judge" / "scripts" / "claims_layer" / "adv3"
+
+
+@pytest.mark.parametrize("name,theorem", [("c", "X.one_eq_two"), ("d", "X.big"), ("e", None)])
+def test_judge_report3_lean_files_are_refused(tmp_path, name, theorem):
+    """Comment after import with by_elab (c), a string that imitates the axiom report (d), set_option via a comment (e)."""
+    import re
+    src = (ADV3 / f"{name}.lean").read_text()
+    (tmp_path / "p.lean").write_text(src)
+    names = [theorem] if theorem else re.findall(r"theorem\s+([\w.']+)", src)
+    assert names
+    for th in names + [n.split(".")[-1] for n in names]:
+        sp = {"file": "p.lean", "theorem": th}
+        errs = cc.check_lean_text(sp, tmp_path)
+        if not errs and LEAN:
+            errs = cc.check_lean_compiled([("c", sp)], tmp_path, LEAN)
+        assert errs or not LEAN, (name, th)
+
+
+def test_anchor_and_path_gaps_from_report3(tmp_path):
+    r = make(tmp_path)
+    for rx in (r"w?x?y?z?(?P<v>0)", r"(?!wxyz)(?P<v>0)", r"(?<!wxyz)(?P<v>0)", r"ratio*(?P<v>0)"):
+        assert cc.check_evidence({"log": "v/a.log", "match": rx, "text": "0"}, r)[0], rx
+    (r / "data" / "x").mkdir(parents=True)
+    ok = lambda d: cc.check_claim({"statement": "s", "kind": "observation", "evidence": [ev(min=1)], "data": [d]}, r)[0]
+    assert ok("data/x") == []
+    assert ok("data/..") and ok("data/.") and ok("data/../v")
+
+
 def test_coverage(tmp_path):
     r = make(tmp_path)
     (r / "src.md").write_text("x")
@@ -199,8 +229,14 @@ def test_coverage(tmp_path):
     assert cc.check_file(f, r)[0]                                                        # not a judge report
     put(coverage={"status": "full", "judge": "reports/turbmom_ops/judge/X.md"})
     assert cc.check_file(f, r)[0]                                                        # the report does not say so
-    j.write_text("CLAIMS COVERAGE: FULL X")
+    j.write_text("the marker CLAIMS COVERAGE: FULL X is only mentioned here")
+    assert cc.check_file(f, r)[0]                                                        # a mention is not the line
+    j.write_text("VERDICT: UPHELD\nCLAIMS COVERAGE: FULL X\n")
     assert cc.check_file(f, r)[0] == []
+    (j.parent / "scripts").mkdir()
+    (j.parent / "scripts" / "X.md").write_text("CLAIMS COVERAGE: FULL X\n")
+    put(coverage={"status": "full", "judge": "reports/turbmom_ops/judge/scripts/X.md"})
+    assert cc.check_file(f, r)[0]                                                        # not directly in judge/
 
 
 def test_committed_claims_pass():
