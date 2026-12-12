@@ -695,3 +695,15 @@ with ε/k ~ √τ/L_a and diffusivity ~ √τ L_a/σ in a constant-stress layer 
 must be non-gradient (large-scale rolls), as ledger #1's σ_eff > 1 already suggests. Other judge findings (link is
 constant-C_μ k-ε = MDM/v2f with frozen v²/k; Wolfshtein two-layer omitted; E5 false: ν_t diverges at the centreline;
 R5/R7 untreated; R10 unmet; Re_τ 1975 seen and passed by the incumbent; entry exam ambiguous) accepted.
+
+**D52 revision 1: judged-negative entry (2026-12-12, coordinator's "go").** D52 rewritten as NEGATIVE, paper only, for
+judge report 2. Prediction withdrawn. Contents: exact vs closure table (only E1 exact); link named ν_t = C_μ k²/ε
+(C_μ = a²), MDM 1996 and Wolfshtein/two-layer addressed; E5 corrected (ν_t ∝ (1 − η)^{−1/2}); wall limit stated, not
+repaired; R10 not met, scoped to wall flows. The autonomous reduction is checked by sympy (residual 0, check script
+part 7). Size bound corrected against my earlier note above: from the committed budgets (centre P/ε 0.631 at Re_τ
+500, 0.456 at 1975, so δ_c 0.26 and 0.48), with an order-1 wall departure and both walls, σ_k ≲ 0.18-0.27 (Re_τ 500)
+and ≲ 0.04-0.05 (Re_τ 1975); ledger #1 gives 1.4-2.8 and 0.3-1.2. "σ_k < ~0.03" above assumed m < 0.3 and is
+superseded. Re_τ trend: core P/ε falls 0.631 → 0.456 while the inherited departure decays as Re_τ^{−m}; the drag
+deficit in the scorecard shrinks in percentage with Re_τ for every model (log lines 55-58), so the entry does not
+claim the drag deficit grows. Non-gradient transport (rolls) is labelled a hypothesis. Wolfshtein 1969 and Chen &
+Patel 1988 need register entries (coordinator).

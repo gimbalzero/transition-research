@@ -4865,132 +4865,191 @@ truncations; context for item 1, not a result here), part 4 (channel maps with t
 
 **10. After the test.** (empty)
 
-## D52 (2026-12-12). Geometry sets the dissipation, transported energy sets the departure: a k-transport closure with a wall-owned dissipation length L_a = κ d D min(τ̂, 1), the link τ/k = a √(P/ε), and the mixing length as an output. Status: DRAFT for judge DERIVATION (line `wildcard`, foundation I16; number reserved by the coordinator 2026-12-12). Paper only: no solver has been run on the law. Frozen pass criterion: Couette friction at Re_τ 507, 986 and 1975 (§6).
+## D52 (2026-12-12). Geometry sets the dissipation, transported energy sets the departure: a k-transport closure with a wall-owned dissipation length L_a = κ d D min(τ̂, 1), the link τ/k = a √(P/ε), and the mixing length as an output. Status: NEGATIVE, revision 1 after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D52_derivation.md`), submitted for report 2. Line `wildcard`, foundation I16. Paper only: no solver has been run on the law, and none will be. The draft's frozen prediction (Couette friction within ±3% at Re_τ 509, 989, 1975) is withdrawn. What is shown: inside the closure's own assumptions the Couette core has no departure mechanism of its own (§4); any departure is inherited from the wall layer and decays as (y_w/y)^m with m = √(2aσ_k)/κ ≈ 1.4-2.9 for ledger #1's σ_eff; producing the measured centre departure would need σ_k ≲ 0.18-0.27 at Re_τ 500 and ≲ 0.04-0.05 at Re_τ 1975 (counting both walls and a wall-layer departure of order 1), 5-16 and 6-31 times below ledger #1's Couette values at those Re_τ (1.4-2.8 and 0.3-1.2), and the gap widens with Re_τ while the measured core non-equilibrium deepens (§5). Scope: wall flows only (R10 is not met, §8).
 
 ### 1. Question and literature
 
-Can a single closure give (i) the wall rows, (ii) the extra drag of plane Couette flow (L9: every model gives too
-little), and (iii) the long mixing length after reattachment (L7, ledger #43: l/(κy) ≥ 2.2 at y/H 0.15, x/H 6.5-10),
-with no flow switch and no geometric trigger? The idea (backlog I16, charter `reports/turbmom_ops/ideas/
-scout_2026-12-12b.md` §A): the wall sets the dissipation length, not the mixing length; the energy is transported;
-the mixing length follows from the exact identity l_m = L_a ε/P and departs from the wall value wherever energy is
-imported (P < ε) or exported.
+Can a single closure give (i) the wall rows, (ii) the extra drag of plane Couette flow (L9: every tested model gives
+too little, −3 to −17%), and (iii) the long mixing length after reattachment (L7, ledger #43), with no flow switch?
+The idea (backlog I16, charter `reports/turbmom_ops/ideas/scout_2026-12-12b.md` §A): the wall sets the dissipation
+length L_a, not the mixing length; k is transported; l_m = L_a ε/P then departs from L_a wherever energy is imported
+(P < ε) or exported.
 
 Literature (prior-art report `reports/turbmom_ops/prior_art_reports/dissipation_length_transport_I16.md`, main
-8a23090, sources as read by the agent): stress-transport with a prescribed dissipation length is Bradshaw, Ferriss &
-Atwell (1967); the identity is Menter (1993, eq. 18) in the form τ = √(P/ε) a₁ k; the Yap correction caps the
-transported length at κd after reattachment (improves C_f on the Driver & Seegmiller step, worsens the hump);
-Michelassi, Durbin & Mansour (1996) found that v2f had P, ε and advection right in a step recovery and still too
-low ν_t, i.e. the stress-energy link failed. Not found: a stress-ratio-scaled dissipation length; an always-on wall
-L_a inside a transport closure; any of these models tested on the Couette core. The link τ/k ∝ √(P/ε) is the local
-equilibrium of the shear-stress budget with Rotta's return and the isotropisation-of-production rapid term
-(the standard route to algebraic-stress C_μ functions).
+8a23090, sources as read by the agent):
+- **The closure is a known model, not a new one.** With P = τS and ν_t = τ/S, the link τ/k = a√(P/ε) is identical to
+  ν_t = C_μ k²/ε with C_μ = a² (≈ 0.0625 at a = 0.25; the standard 0.09 corresponds to a = 0.30, which is what E2's
+  textbook pressure-strain constants give). Under A3c (⟨vv⟩/k constant) it is the v2f link of Durbin with v²/k
+  frozen. Menter (1993, eq. 18) states the same identity, τ = √(P/ε) a₁k, as the reason k-ε lowers τ/k in adverse
+  pressure gradients. With ε = k^{3/2}/l_ε prescribed near the wall instead of ε = τ^{3/2}/L_a, a prescribed
+  dissipation length inside a k-transport model is the one-equation k-L model of Wolfshtein (1969) and the two-layer
+  models built on it (Chen & Patel 1988; Rodi 1991). Inside the constant-C_μ link, τ^{3/2}/L_a and k^{3/2}/l_ε differ
+  only by the factor (a√(P/ε))^{3/2}, i.e. by a P/ε-dependent rescaling of the dissipation length. The draft's claim
+  "not found: an always-on wall L_a inside a transport closure" overstated the novelty: a Wolfshtein/two-layer model
+  with the one-equation zone extended to the whole layer is the same structure.
+- **Michelassi, Durbin & Mansour (1996)** found in the step recovery that P, ε and advection were right while ν_t was
+  too low: the stress-energy link failed. That finding applies to D52 directly, since D52's link is the same
+  constant-C_μ relation; the draft's claimed difference ("lowers τ/k where P/ε < 1") is what every constant-C_μ k-ε
+  does.
+- Bradshaw, Ferriss & Atwell (1967) prescribe a dissipation length in a stress-transport model; Yap's correction caps
+  a transported length at κd after reattachment. No source tested these models on Couette core mixing lengths (prior
+  art report line 22).
 
 ### 2. Governing equations
 
-Mean momentum (thin layer for the 1-D rows; 2-D later), continuity, and the exact k equation
-Dk/Dt = P − ε − ∇·T + ν∇²k with P = −⟨u_i u_j⟩ ∂U_i/∂x_j. Shear stress τ = −⟨uv⟩ (sign of ∂U/∂y), so P = τ S in a
-thin layer, S = |∂U/∂y|. The exact −⟨uv⟩ budget: 0 = (production ⟨vv⟩ S) + Π_uv − ε_uv − (transport) − D(uv)/Dt.
+Thin-layer mean momentum; the exact k equation Dk/Dt = P − ε − ∇·T + ν∇²k with P = −⟨u_i u_j⟩ ∂U_i/∂x_j; τ = −⟨uv⟩,
+S = |∂U/∂y|, so P = τS in a thin layer. In plane Couette flow, away from the viscous layer, dτ/dy = 0 exactly:
+τ = τ_w across the gap.
 
-### 3. Exact consequences (no closure; check script `validation/turbmom_d52_algebra.py`)
+### 3. What is exact and what is closure (fix 3)
 
-E1. With the definitions ε := τ^{3/2}/L_a (defining L_a) and P = τS: l_m := √τ/S = L_a ε/P, identically.
-E2. If the −⟨uv⟩ budget is in local equilibrium with Π_uv = −C₁ (ε/k) τ − C₂ (⟨vv⟩ S) and ε_uv = 0 (closure
-    assumptions A3a-c, §4), then τ² = A k² (P/ε) with A = (1 − C₂)(⟨vv⟩/k)/C₁, i.e. τ/k = a √(P/ε), a² = A.
-    (Textbook C₁ = 1.8, C₂ = 0.6, ⟨vv⟩/k = 0.4 give a = 0.298.)
-E3. Parallel flows: combining E1 and E2, P/ε = (τ/(a k))² and S = (P/ε) √τ / L_a = τ^{5/2}/(a² k² L_a).
-E4. Equilibrium log layer (P = ε, τ = τ_w, k = τ_w/a, L_a = κ_a y): l_m = κ_a y, so κ_a = κ exactly (the log-law
-    slope fixes κ_a; it is not a separate constant).
-E5. Channel centre: τ = τ_w(1 − η), L_a = κ_a h η(1 − η) (τ̂ = 1 − η): S/(1 − η)^{3/2} → τ_w^{5/2}/(a² h k² κ_a), so
-    S → 0 at the centreline with k finite (no singularity, unlike a structural τ = a k).
-E6. Plane Couette (τ = τ_w constant, τ̂ = 1): the k equation becomes d/dy(ν_k dk/dy) = (τ_w^{3/2}/L_a)(1 − τ_w²/(a k)²);
-    energy is imported (P < ε) exactly where k > τ_w/a, and then l_m > L_a = κ d by E1. With a structural link
-    (τ = a k) or a transported τ, τ constant gives no gradient and no departure: the Couette mechanism needs k
-    transported independently of τ, which is why the link of E2 (and not τ = a k) is used.
+Only E1 is exact; it is a definition. Everything else holds inside the closure, with the assumptions named.
 
-### 4. Closure assumptions (each with where it should fail; ledger links)
+| Item | Statement | Depends on |
+|---|---|---|
+| E1 | l_m := √τ/S = L_a ε/P, with ε := τ^{3/2}/L_a (defines L_a) and P = τS | definition only (exact) |
+| E2 | τ/k = a√(P/ε), a² = (1 − C₂)(⟨vv⟩/k)/C₁; textbook C₁ 1.8, C₂ 0.6, ⟨vv⟩/k 0.4 give a = 0.298 | A3a-c |
+| E3 | parallel flows: P/ε = (τ/(ak))², S = τ^{5/2}/(a² k² L_a) | E1 + E2 + A1 |
+| E4 | equilibrium log layer: l_m = κ_a y, so κ_a = κ | model-internal (A1, A2, A3, P = ε) |
+| E5 (corrected, fix 5) | channel centre, τ = τ_w(1 − η), L_a = κ_a h η(1 − η), k finite: S ∝ (1 − η)^{3/2}, and ν_t = τ/S ∝ (1 − η)^{−1/2} **diverges**, as does ν_k = ν_t/σ_k. The draft's "no singularity" was false. DNS ν_t is finite at the centre and the DNS S falls like (1 − η). | A1-A5 |
+| E6 | Couette: d/dy(ν_k dk/dy) = (τ_w^{3/2}/L_a)(1 − τ_w²/(ak)²); P < ε exactly where k > τ_w/a | A1-A5 |
+| R1 (§4) | the autonomous reduction, the saddle and m | A1-A5 + L_a = κy |
 
-| # | Assumption | Physics | Should fail where | Ledger / support |
-|---|---|---|---|---|
-| A1 | ε = τ^{3/2}/L_a (dissipation set by the local stress and a length) | the energy-containing eddies' cascade rate scales with their stress | where τ → 0 with k finite (channel centre η > 0.8: 0.74-0.78 of the value, charter); free shear | audition (screen-grade): channel 0.98-1.11, Couette 0.84-1.08 |
-| A2 | L_a = κ_a d D(y*) min(τ̂, 1); d = distance to the nearest wall foot, τ̂ = τ/τ_w at that foot, D Result 61's damping | wall-owned dissipation length, shortened where the stress is below the wall's | at a separation lip (L_a = κ d_lip is 7-14 times too long: R10, needs a free-shear branch); x/H 14 on the 6° step (L_a/(κy) 0.15-0.49 with P ≤ 0) | #43, D42/D43 ownership (a wall-distance construction) |
-| A3a | −⟨uv⟩ budget in local equilibrium (its advection and transport neglected) | | strong non-equilibrium (just after reattachment; P ≤ 0 points) | — |
-| A3b | Π_uv: Rotta return C₁ + isotropisation of production C₂ | standard linear pressure-strain | near walls (wall echo), strong curvature | — |
-| A3c | ⟨vv⟩/k constant | | near walls; the recovery region | screen check: τ/k 0.25 (channel), 0.20 (Couette core, pred. 0.20), 0.14-0.15 (step 6°, pred. 0.12-0.15) |
-| A4 | turbulent transport of k by gradient diffusion, ν_k = ν_t/σ_k | | Couette core and channel outer layer (ledger #1: σ_eff 0.6-0.75 in the channel outer layer; 1.4-2.8 in the Couette core at Re_τ 500, 0.65-1.2 at 2000) | #1 — **the main risk for the Couette prediction** |
-| A5 | ν_t = τ/S; stress along the mean gradient | | counter-gradient zones (wall jet) | R6 |
+Check script: `validation/turbmom_d52_algebra.py` (+ `.log`), parts 1-6 (E1-E6), 7 (§4), 8 (E5 corrected), 9 (§5).
 
-Calibrated constants: a (≈ 0.25 from the channel log layer τ/k; E2 gives 0.30 from textbook pressure-strain
-constants), σ_k (fixed on the channel in the entry exam), A⁺ = 25.2 (Result 61's D, inherited). κ_a = κ = 0.41 by E4
-(not a free constant). The cap min(τ̂, 1) has no constant. Total new calibrated constants: 2 (a, σ_k).
+Wall and laminar limits (judge 5b, R5/R7), stated and not repaired: ε = τ^{3/2}/L_a → 0 at the wall, unlike the
+DNS, where ε_w = 2ν(∂√k/∂y)² ≠ 0; so the model's k''(0) = 0 and k'(0) > 0 is generic, and τ does not fall like y³.
+The laminar limit is not addressed (L_a carries Result 61's damping D only). These are further reasons the closure
+could not have been a law; they do not affect §4, which concerns the core.
 
-### 5. Derived results and how the law differs from its neighbours
+### 4. The negative: Couette core in the closure (fix 1 of report 1)
 
-- Equilibrium limit: wherever P = ε, l_m = L_a = κ d D min(τ̂, 1): a Result-61-type length with p = 1 on τ̂.
-- Recovery (L7): with τ̂ ≫ 1 the floor sets L_a = κy; l_m/(κy) = ε/P, so the measured excess 2.2-4.3 requires the
-  solved P/ε ≈ 0.25-0.45 there (the audition's budget gives 0.22-0.35).
-- Couette (L9): E6; the drag follows from the solved k(y).
-- **Differences.** From Result 61 (the incumbent): R61 prescribes the mixing length (in effect P = ε); here the
-  dissipation length is prescribed and l_m is an output of a transported k. It is still a wall-distance
-  construction (the ground of D42/D43 and ledger #43: every ownership form gives the near-floor fluid to the floor;
-  that is fatal for a mixing length and is what L_a needs). From the stress-lag screens (Results 14, 15, 41, 48, 50
-  and the 2026-12-11 screen): those lag the stress toward R61's mixing length (p = 0.639) along streamlines with
-  advection only; here the equilibrium is on the dissipation length with p = 1 and cross-stream transport of k is
-  essential (E6). From D38 A16 / #16: A16's algebraic proxy (1 − g)^{−p} for ε/P is singular on the step; here ε/P
-  comes from transport. From I15: the cap stays. From Yap's correction: Yap caps the transported length one-sided,
-  at κd, after reattachment; here L_a is set everywhere and two-sided, there is no length equation, and l_m may
-  exceed κd through ε/P, which is the excess Yap would remove. From Michelassi, Durbin & Mansour (1996): their
-  failure was the stress-energy link (ν_t = C_μ v² T too low with P, ε right); here the link is E2, τ/k = a√(P/ε),
-  which lowers τ/k where P/ε < 1 as the step data do (A3c check). Whether it is right in a solved recovery is the
-  claim-lane question; the a-priori check is screen-grade.
+Assumptions, all from the draft: A1 ε = τ^{3/2}/L_a; A2 L_a = κy (core, d = y, τ̂ = 1, D = 1); A3 the link
+τ/k = a√(P/ε) (so ν_t = a²k²/ε = a² k² L_a/τ^{3/2}); A4 gradient diffusion ν_k = ν_t/σ_k; τ = τ_w (exact).
 
-### 6. Prediction (frozen before any solve)
+Put k = (τ_w/a) u(s), s = ln y. The Couette k equation of E6 becomes, exactly (check script part 7, residual 0):
 
-**First claim-lane step (entry exam, not a prediction):** implement the closure as a new option of the 1-D path
-(`src/turbmom/`, defaults unchanged, existing logs bit-identical): transport k with ε = τ^{3/2}/L_a, the link E2,
-ν_t = τ/S, ν_k = ν_t/σ_k, L_a = κ y D(y*) min(τ̂, 1) (pipe: the same with d = R − r; no (r/R)^q factor). Fix a and σ_k
-on the channel at Re_τ 2000 only (friction and the log-layer k⁺); then pass the channel at Re_τ 550-5200 and the pipe
-at Re_τ 500-12000 with no refit, within the benchmark bands (±3% of DNS friction), two resolutions within 2%.
+    d/ds (u² du/ds) = μ (1 − u⁻²),      μ = σ_k a/κ².
 
-**Blind prediction (frozen now):** with (a, σ_k, A⁺, κ) fixed by the entry exam on the channel only, plane Couette
-friction at Re_τ 507, 986 and 1975 lies within ±3% of the DNS (the benchmark band of the Couette rows), and above the
-drag of the same closure's equilibrium limit (P = ε everywhere, i.e. l_m = κ d D) at every one of the three.
-- Prediction uncertainty: carried by σ_k (A4; ledger #1 gives σ_eff from 0.65 to 2.8 in Couette cores); not reduced
-  to a number on paper. The direction (more drag than the equilibrium limit) follows from E6 for any σ_k > 0, given
-  that the solved k exceeds τ_w/a in the core.
-- Measurement spread: the DNS friction (Pirozzoli et al. 2014; Hoyas & Oberlack 2024); the definition uncertainty of
-  the last-row target is 0.07-0.31 points of U⁺ (`data/couette_dns/README.md`).
-- Numerical error: two-resolution change ≤ 2%.
-- **Falsified if** the Couette friction error lies outside ±3% at two or more of the three Re_τ (beyond the
-  numerical error), or if the drag is not above the equilibrium limit at any of them.
-The step recovery is not the blind case: its budget was seen in the audition (§7). It is reported after the
-Couette test, in 2-D only.
+The equation is autonomous in s: the core has no length scale, no source and no forcing of its own. Its only fixed
+point is u = 1 (k = τ_w/a, P = ε, l_m = L_a). Linearising, u = 1 + δ: δ_ss = 2μ δ (check script part 7), a saddle
+with exponents ±m,
 
-### 7. SEEN
+    m = √(2μ) = √(2aσ_k)/κ.
 
-The audition (screen-grade; `reports/turbmom_ops/lines/wildcard/sketches/i16_steps23.*`, `i16_step1.*`): channel
-Hoyas & Jiménez Re_τ 550/950/2000 `.prof` and `.kbal`; Couette Hoyas & Oberlack Re_τ 1975 budget and
-`Cou2000.16pi.avg.txt` (its U⁺ column, i.e. the Re_τ 1975 friction target, was in the file read); D&S α = 6°
-profiles. The link assumption test (screen-grade; `sketches/i16_link.*`): τ/k and C_eff = τ/(√k L_a S) on the same
-channel, Couette and step files. The Couette rows' committed model results (`validation/turbmom_scorecard_unified.log`
-and the D34-D37 / R99 logs: every model −3 to −17%). Ledger #1, #2b, #9, #16, #43; D38, D42, D43; the prior-art
-report above. Not seen: any solve of this closure.
+A departure δ_w set at the edge of the wall layer y_w therefore decays into the core as δ ∝ (y_w/y)^m. With both walls,
+the centre-symmetric solution (k′ = 0 at the centre) is δ ∝ cosh(m(s − s_c)), so δ_c ≤ 2δ_w (y_w/h)^m. This confirms Finding 1 of
+report 1: k = τ_w/a is an exact core solution, L_a drops out, and the departure is driven only by the near-wall
+layer, which is the same as the channel's. The sign of δ_w is not established by the closure either.
 
-### 8. Unresolved
+Size (check script part 7, log lines 10-12), one-wall departure ratio (y_w⁺/Re_τ)^m (double it for both walls) at y_w⁺ = 30-50, a = 0.25:
 
-- A4 (σ_k) in the Couette core is the weakest link; a two-constant energy flux (#1) may be needed, which would be a
-  new derivation, not a patch.
-- R10: a free-shear branch for L_a at a separation lip (D39's front question), needed before any 2-D separated row.
-- τ̂ at the foot needs an invariant stress in the wall-foot frame (D39 P4) in 2-D.
-- The x/H 14 adverse station and the P ≤ 0 points (A3a breaks there).
-- The free-shear rows are not addressed; L_a has no free-shear form yet.
+| σ_k | m | Re_τ 500 | Re_τ 1975 |
+|---|---|---|---|
+| 0.65 | 1.39 | 0.020-0.041 | 0.0030-0.0060 |
+| 1.0 | 1.72 | 0.008-0.019 | 0.0007-0.0018 |
+| 2.8 | 2.89 | 0.0003-0.0013 | 0.00001-0.00002 |
+
+The linearisation is valid for δ ≪ 1; the measured centre departures (δ_c 0.26-0.48, §5) are moderate, so the
+exponents are an estimate of the decay rate, not of the full nonlinear profile. The autonomous form itself is exact
+within A1-A4.
+
+### 5. Size bound against ledger #1, and the Re_τ trend
+
+**What the data require.** In the closure (E3), P/ε = (τ/(ak))² = u⁻², so the centre departure the budgets imply is
+δ_c = (P/ε)^{−1/2} − 1. The committed budgets give P/ε at the centre (check script part 9, log lines 15-19):
+
+| y/h | Re_τ 500 (Lee & Moser 2018, 100π box) | Re_τ 1975 (Hoyas & Oberlack 2024) |
+|---|---|---|
+| 0.5 | 1.054 | 0.845 |
+| 0.8 | 0.732 | 0.516 |
+| 0.9 | 0.658 | 0.475 |
+| 0.95 | 0.638 | 0.471 |
+| 1.0 | 0.631 | 0.456 |
+
+Sources (columns as in each file's header): `data/couette_dns_lee_moser2018/LM_Couette_R0500_100PI_RSTE_k_prof.txt`
+(header line 73: column 3 Production, column 8 Viscous_Dissipation; centre row line 202, y/δ 0.9937: P 3.392e-3,
+ε 5.373e-3, ratio 0.631); `data/couette_budget_hoyas2024/Cou2000.16pi6pi.{uu,vv,ww}.txt` (header lines 71/85/85:
+column 3 dissip, column 4 prod; centre rows y/h = 1.0 at lines 388 (uu), 402 (vv), 401 (ww); k-budget P = ½ Σ prod,
+ε = ½ Σ |dissip|, ratio 0.456).
+
+**Bound** (check script part 9, log lines 20-23). Allow the wall layer a departure of order 1 at y_w⁺ = 30-50 (this
+is generous: in the channel P/ε ≈ 1 there, and the closure's wall layer is the channel's). Reaching δ_c needs
+m = ln(δ_c/δ_w) / ln(y_w⁺/Re_τ) with δ_w = 1 (one wall) or 2 (both walls, the upper bound of §4), hence
+σ_k = (mκ)²/(2a):
+
+| Re_τ | δ_c | m needed, one wall | σ_k, one wall | m needed, both walls | σ_k, both walls (bound) |
+|---|---|---|---|---|---|
+| 500 | 0.259 | 0.48-0.59 | 0.078-0.116 | 0.73-0.89 | 0.178-0.265 |
+| 1975 | 0.480 | 0.18-0.20 | 0.010-0.013 | 0.34-0.39 | 0.039-0.051 |
+
+Ledger #1 (`reports/turbmom_ops/discriminator/assumptions.md` line 10) gives σ_eff in the Couette core of 1.4-2.8 at
+Re_τ ≈ 500 (y/h 0.6-0.95) and 0.65-1.2 at Re_τ 2000, with 0.3-0.8 in the mid-gap at Re_τ 2000. Even the both-wall bound is
+below every one of these: by factors of 5-16 at Re_τ 500 (against 1.4-2.8) and of 6-31 at Re_τ 1975 (against
+0.3-1.2, including the lowest mid-gap value). Note on the earlier estimate σ_k ≲ 0.03: that figure assumed m < 0.3;
+the computed bounds are 0.18-0.27 (Re_τ 500) and 0.04-0.05 (Re_τ 1975). Both are far below ledger #1.
+
+**The Re_τ trend.** The measured core non-equilibrium deepens with Re_τ: centre P/ε falls from 0.631 (Re_τ 500)
+to 0.456 (Re_τ 1975), and at y/h 0.8 from 0.732 to 0.516 (table above, same files and lines). The closure's
+inherited departure shrinks as (y_w⁺/Re_τ)^m. The two move in opposite directions, so the needed σ_k falls by a
+factor of about 5-9 between the two Re_τ (table above). The models' drag deficit persists at the higher Re_τ:
+`validation/turbmom_scorecard_unified.log` lines 55-58 give, for the two k-ω columns, −12.3/−13.3% (Re_τ 509),
+−11.3/−12.5% (989), −10.5/−11.8% (1033) and −7.6/−8.9% (1975); the principle's column gives −7.0, −6.3, −5.5 and
+−2.7%. The deficit shrinks in percentage with Re_τ for every model, so the committed scorecard does not show the
+drag deficit growing; what grows is the core energy import (P/ε) that a model must reproduce.
+
+### 6. Generality: the class this negative covers (scoped)
+
+The argument of §4 uses only:
+1. a constant-stress layer (τ = τ_w; exact in plane Couette away from the walls),
+2. ε/k ∝ √τ/L_a with L_a ∝ y (here ε = τ^{3/2}/L_a with τ ∝ k at equilibrium; equivalently a prescribed
+   dissipation length l_ε ∝ y),
+3. gradient diffusion of k with diffusivity ∝ √τ L_a/σ (any ν_k = ν_t/σ_k with ν_t ∝ k² L_a/τ^{3/2} reduces to this
+   near u = 1),
+4. a local stress-energy link (τ/k a function of the local P/ε only).
+
+Under 1-4 the core equation is autonomous in ln y with a single equilibrium fixed point, and any departure from
+equilibrium decays as a power of y_w/y whose exponent is set by the diffusion constant. A closure of this class
+cannot produce a Re_τ-growing core departure from local physics. This statement does not cover: transported τ or
+stress-transport closures with their own non-local pressure terms; non-local or two-constant energy fluxes (ledger
+#1's own finding); any link that depends on non-local quantities (e.g. elliptic relaxation without frozen v²/k);
+L_a not proportional to y in the core.
+
+**Hypothesis (not a finding).** The measured core import is carried by non-gradient transport (large-scale rolls in
+Couette flow; Lee & Moser 2018 report extreme-scale motions in the 100π box). This would explain both the failure of
+assumption 3 and ledger #1's σ_eff varying with Re_τ and box. It is not tested here, and no committed data in this
+entry separate it from other readings.
+
+### 7. Requirements and scope (fix 6)
+
+R10 is not met: L_a has no free-shear form (the draft's §8), and requirements.md rejects a candidate that cannot
+treat free shear. Every statement in this entry is scoped to wall flows, and to the Couette core within them. The
+other findings of report 1 (no predicted number, case not blind, entry exam ill-posed, constants, measurement
+spread units) are moot with the prediction withdrawn; they are recorded in the judge report and in
+`reports/turbmom_ops/lines/wildcard/STATE.md`. For the record (report 1, finding 9): the Couette rows are Re_τ 509.5
+and 989.4, not 507/986; the README's 0.07-0.31 is a shift in drag-error percentage points, not points of U⁺.
+
+### 8. SEEN
+
+The audition (screen-grade; `reports/turbmom_ops/lines/wildcard/sketches/i16_steps23.*`, `i16_step1.*`,
+`i16_link.*`): channel Hoyas & Jiménez Re_τ 550/950/2000; Couette Hoyas & Oberlack Re_τ 1975 budget and
+`Cou2000.16pi.avg.txt`; D&S α = 6° profiles. For this revision: the Lee & Moser Re_τ 500 k budget and the
+Hoyas & Oberlack Re_τ 1975 component budgets (§5); `validation/turbmom_scorecard_unified.log`; R99; ledger #1. No
+solve of the closure.
 
 ### 9. Check script
 
-`validation/turbmom_d52_algebra.py` (+ `.log`): E1-E6 by sympy (identity; the link from the uv budget; the
-parallel reduction; the log-layer limit κ_a = κ; the channel-centre limit S ∝ (1 − η)^{3/2}; the Couette source
-sign). No solver is run.
+`validation/turbmom_d52_algebra.py` (+ `.log`, reproduced by `tools/verify_logs.py`): parts 1-6 (E1-E6), 7 (the
+autonomous reduction, residual 0; the linearisation; m and the departure ratios), 8 (E5 corrected: ν_t(1 − η)^{1/2}
+tends to a finite non-zero limit, so ν_t diverges), 9 (P/ε from the committed budgets; the σ_k bound, one wall and both walls).
 
-### 10. After the test
+### 10. After the judge
 
-Pending the judge (DERIVATION), then the entry exam.
+If report 2 rules the negative sound: ledger entry (the coordinator's), I16 closed in the line's STATE.md, and the
+question it leaves for any line: what carries energy into the Couette core, if not gradient diffusion of a locally
+linked k (§6 hypothesis, untested).
+
+Papers used here and not yet in the register: Wolfshtein, M. (1969), "The velocity and temperature distribution in
+one-dimensional flow with turbulence augmentation and pressure gradient", Int. J. Heat Mass Transfer 12, 301-318
+(not read; cited for the model structure only); Chen, H. C. & Patel, V. C. (1988), AIAA J. 26, 641-648 (not read);
+Durbin (v2f), Menter (1993) as in the prior-art report.

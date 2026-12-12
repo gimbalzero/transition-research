@@ -5,3 +5,19 @@
 5. E5: channel centre: S / (1 - eta)^(3/2) as eta -> 1: tau_w**(5/2)/(a**2*h*k**2*kappa_a)  (finite, so S -> 0)
 6. E6: sign of the Couette source (eps - P) at k = 1.2 tau/a: 1 ; at k = 0.8 tau/a: -1
    numeric a from C1 = 1.8, C2 = 0.6, vv/k = 0.4 (textbook values): 0.29814239699997197
+7. Couette k equation in s = ln y minus [d/ds(u^2 u_s) - mu (1 - u^-2)], mu = sigma_k a/kappa^2: 0
+   linearised source mu (1 - u^-2) at u = 1 + delta: 2*a*delta*sigma_k/kappa**2  -> delta_ss = 2 mu delta, saddle, m = sqrt(2 mu)
+   a 0.25, sigma_k 0.65: m = 1.39; centre/wall departure ratio (y_w+/Re_tau)^m at Re_tau 500: 0.0200 (y_w+ 30) - 0.0407 (y_w+ 50); at Re_tau 1975: 0.00296 - 0.00603
+   a 0.25, sigma_k 1.0: m = 1.72; centre/wall departure ratio (y_w+/Re_tau)^m at Re_tau 500: 0.0078 (y_w+ 30) - 0.0189 (y_w+ 50); at Re_tau 1975: 0.00073 - 0.00176
+   a 0.25, sigma_k 2.8: m = 2.89; centre/wall departure ratio (y_w+/Re_tau)^m at Re_tau 500: 0.0003 (y_w+ 30) - 0.0013 (y_w+ 50); at Re_tau 1975: 0.00001 - 0.00002
+8. E5 corrected: nu_t (1 - eta)^(1/2) as eta -> 1: a**2*h*k**2*kappa_a/tau_w**(3/2) (finite and nonzero, so nu_t diverges)
+9. committed Couette budgets, P/eps:
+   y/h 0.5: Re_tau 500 (Lee & Moser, 100 pi box) 1.054; Re_tau 1975 (Hoyas & Oberlack) 0.845
+   y/h 0.8: Re_tau 500 (Lee & Moser, 100 pi box) 0.732; Re_tau 1975 (Hoyas & Oberlack) 0.516
+   y/h 0.9: Re_tau 500 (Lee & Moser, 100 pi box) 0.658; Re_tau 1975 (Hoyas & Oberlack) 0.475
+   y/h 0.95: Re_tau 500 (Lee & Moser, 100 pi box) 0.638; Re_tau 1975 (Hoyas & Oberlack) 0.471
+   y/h 1.0: Re_tau 500 (Lee & Moser, 100 pi box) 0.631; Re_tau 1975 (Hoyas & Oberlack) 0.456
+   size bound, Re_tau 500: centre P/eps 0.631 -> delta_c 0.259; m needed (y_w+ 30-50) 0.48-0.59; sigma_k = (m kappa)^2/(2a) at a 0.25, kappa 0.41: 0.078-0.116
+   size bound, Re_tau 500, both walls (delta_c <= 2 delta_w (y_w/h)^m, delta_w 1): m needed 0.73-0.89; sigma_k 0.178-0.265
+   size bound, Re_tau 1975: centre P/eps 0.456 -> delta_c 0.480; m needed (y_w+ 30-50) 0.18-0.20; sigma_k = (m kappa)^2/(2a) at a 0.25, kappa 0.41: 0.010-0.013
+   size bound, Re_tau 1975, both walls (delta_c <= 2 delta_w (y_w/h)^m, delta_w 1): m needed 0.34-0.39; sigma_k 0.039-0.051
