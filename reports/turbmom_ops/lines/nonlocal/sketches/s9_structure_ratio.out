@@ -1,0 +1,13 @@
+flow                         k_peak/Us^2  |uv|_peak/Us^2  a1 at uv-peak  a1 over xi 0.5-1.5 (min-max)
+spatial jet GW76                   0.0846      0.0234          0.277          0.245-0.280
+temporal jet vRH                   0.1287      0.0398          0.319          0.258-0.334
+temporal jet Cimarelli             0.1267      0.0368          0.301          0.245-0.329
+temporal wake MRE unf (uv from S)  0.0815      0.0309          0.382          0.331-0.453
+temporal wake MRE wf (uv from S)   0.1985      0.0541          0.298          0.223-0.387
+
+relative to the spatial jet: a1 ratio / k_peak ratio
+  spatial jet GW76                   a1 x1.00   k_peak x1.00
+  temporal jet vRH                   a1 x1.15   k_peak x1.52
+  temporal jet Cimarelli             a1 x1.09   k_peak x1.50
+  temporal wake MRE unf (uv from S)  a1 x1.38   k_peak x0.96
+  temporal wake MRE wf (uv from S)   a1 x1.07   k_peak x2.35

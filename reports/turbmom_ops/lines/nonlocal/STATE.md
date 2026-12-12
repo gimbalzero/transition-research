@@ -302,3 +302,82 @@ tests fail. E(32) ≥ E(20) within reading error at four of five heights: the ex
 x/H 20 it ranges from 1.04 to 1.48. That looks like a different equilibrium of the recovering layer (a uniform
 factor, as if κ were about 0.52, or an origin shift of y), not the fading imprint of the shear layer. A fading
 upstream kernel of the line's kind does not explain the L7 excess on these data. Stopped here as instructed.
+
+### 2026-12-12, sketch S7 declared (before running): D46 item (iii), how different are the spatial and temporal jet profiles?
+
+Owner instruction of 2026-12-12: keep researching autonomously; the coordinator is told. The line stays benched for
+the scoreboard; this is sketch-lane work on D46's open item (iii), screen-grade.
+**Question.** A closure on the cross-stream mean profile (local or non-local in y), scaled by U_s and y_1/2, assigns
+ν_t/(U_s y_1/2) as a functional of the normalised profile f(ξ). If the measured spatial and temporal plane-jet
+profiles are nearly the same f, such a closure gives them nearly the same ν_t/(U_s y_1/2), while the momentum
+identities (D46 E2, E4) applied to the measured rates require ν_T/ν_S of about 1.35 on the axis rising outward. The
+ratio of the two relative differences is the sensitivity (gain) the closure functional must have.
+**Data.** Spatial: Gutmark & Wygnanski (1976), AGARD SHL31 (`data/free_shear_agard/SHL31_planejet.dat`), U/U_c vs
+y/y_1/2. Temporal: van Reeuwijk & Holzner (2014) U fit (R79, c = 0.146) and digitised panel b; Cimarelli et al.
+(2021) fig. 4 U (z in Kolmogorov units, normalised here by its own half-width).
+**Measures.** (1) δ_f = max |f_T − f_S| over 0 ≤ ξ ≤ 2, and the L2 difference. (2) Required ν_T/ν_S(ξ) from the
+identities with each flow's own measured f and the rates S_T = 0.071, S_S = 0.105 (spatial band midpoint; GW76
+reports 0.10). (3) Gain G = |ln(ν_T/ν_S)| / (δ_f in L2 relative norm), at ξ = 0.5, 1, 1.5.
+**Decision (declared).** If δ_f ≤ 0.03 (twice the digitising error) and G ≥ 10, record that (iii) is answered "only
+by a closure whose ν_t responds at least tenfold to profile-shape changes": fragile in the sense that the reading
+error of the data exceeds the shape signal, and recommend D46 (iii) be closed with that conditioning statement. If
+δ_f > 0.05, the shapes do differ and (iii) stays open: then report which feature (tails, curvature at the axis)
+carries the difference, as a lead for a non-local functional.
+Script `sketches/s7_profile_gain.py`. Time box one hour.
+
+**Outcome of S7 (2026-12-12, screen-grade; `sketches/s7_profile_gain.out`). (iii) stays open; the lead is the tails.**
+- Profile differences (0 ≤ ξ ≤ 2, ξ = y/y_1/2): temporal vs spatial (GW76, renormalised to its own half-width)
+  max 0.054-0.096, relative L2 0.036-0.081, above the declared 0.05. But the vRH digitised panel against its own fit
+  already differs by max 0.065: the signal is the size of the reading scatter over most of the profile.
+- Where the classes differ: the tails. Near ξ 1.7-1.85, the spatial sources give U/U_c 0.10-0.17 (GW76 table and
+  symbols, Ramaprian & Chandrasekhara symbols) and the temporal ones 0.03-0.11 (vRH fit, da Silva & Pereira symbols,
+  Cimarelli at Re 1000 highest). RC drops to 0.010 at ξ 2.1, so the outermost points disagree within the spatial
+  class too. Caveat: hot-wire data overestimate the mean at a jet edge (high intensity, flow reversal), which would
+  fatten GW76's tail; whether RC used LDA is not checked here.
+- Required ν_T/ν_S from the identities with each flow's own measured f: 1.1-1.9 depending on ξ and dataset (vRH fit
+  1.39, 1.87, 1.44, 1.17 at ξ 0.25, 0.5, 1, 1.5; Cimarelli 1.12, 1.61, 1.70, 1.61). A profile closure would need a
+  gain of 5-15 (|ln ν ratio| per unit relative L2 shape change).
+- Reading for D46 (iii): not closed. A closure on the mean profile could in principle separate the spatial and
+  temporal jets only by reading the outer, intermittent part of the profile (ξ ≳ 1.5), and with a large gain. That
+  points at the entrainment region: the spatial jet's tail is fed by the entrainment inflow V, which the temporal jet
+  does not have. A non-local functional that weights the tail is the one form of this line not yet tried; whether it
+  can do so without the fragility the gain implies is the open question. Not pursued further today.
+
+### 2026-12-12, candidate S8 checked on paper: entrainment-velocity functional, dropped before running
+
+Idea from S7's lead: let ν_t depend on the entrainment ratio E = |V_e|/U_s, a non-local integral of ∂U/∂x across the
+half-layer (E ≈ S F(∞)/2 ≈ 0.056 for a Gaussian spatial plane jet; 0 for the temporal jet and → 0 for the far wake).
+Dropped on paper: (1) it is the integral of Bradshaw's extra strain (∂V/∂y = −∂U/∂x), i.e. backlog I6 moved from the
+point to the layer; (2) in the round jet V ∝ 1/r outside the layer, so an edge value of E needs a chosen radius (an R10
+choice); (3) it says nothing about the mixing layer, which needs the least ν_t per U_s δ_ω while having E → 0 in its
+small-ΔU temporal form. Not run.
+
+### 2026-12-12, sketch S9 declared (before running): is the jet/wake gap in the intensity or in the structure?
+
+Data first, no closure. The structure ratio a₁ = |u′v′|/k at the stress peak and its profile over ξ 0.5-1.5, for the
+spatial plane jet (GW76, AGARD SHL31: u′, v′, w′, u′v′), the temporal plane jets (vRH: digitised u′v′ and e;
+Cimarelli fig. 4: rms values, its flux φ₁₃) and the temporal plane wake (MRE unforced and weakly forced: normal
+stresses digitised; u′v′ from the identity with S = 0.060 and 0.105). Also k_peak/U_s².
+**Decision.** If a₁ agrees within ±15% between spatial and temporal flows while k_peak/U_s² differs by more than 30%,
+the gap is in the intensity: a closure must carry an energy-like variable (D47's source 1) to see it, and profile or
+kernel closures cannot. If a₁ differs by more than 30%, the gap is in the structure of the stress. Otherwise
+undecided. Script `sketches/s9_structure_ratio.py`. Time box one hour.
+
+**Outcome of S9 (2026-12-12, screen-grade; `sketches/s9_structure_ratio.out`). The gap is in the intensity.**
+Temporal against spatial plane jet: a₁ at the stress peak ×1.09 (Cimarelli) and ×1.15 (vRH), inside ±15%; k_peak/U_s²
+×1.50 and ×1.52 (0.127-0.129 against GW76's 0.085). By the declared rule the jet/wake gap is carried by the turbulence
+intensity, not by the structure of the stress: a closure that sees it must carry an energy-like variable (D47's
+source 1) or otherwise know the intensity. The temporal-wake class itself spreads both ways with initial conditions
+(MRE unforced: a₁ ×1.38 at k ×0.96; weakly forced: a₁ ×1.07 at k ×2.35; wake u′v′ from the identity with a Gaussian
+shape, so shape-assisted). Consequence for this line: a kernel on the mean profile is the wrong object for L5; the
+intensity difference between the temporal and spatial jet is what has to be predicted, which is an energy-budget
+question (advection by the spatial jet's decelerating core and entrainment inflow against pure time decay).
+
+### 2026-12-12, sketch S10 declared (before running): does k-ω 2006 (reference, as published) get the intensity gap?
+
+S9 says the spatial/temporal jet difference is an intensity difference (k_peak/U_s² ×1.5, a₁ ×1.1). k-ω 2006 carries
+k. By D46 its small-deficit plane wake (scored row, `sigma.similarity(..., closure="komega")`) is its temporal plane
+jet. Measure from its similarity solutions: S, k_peak/U_s², a₁ at the stress peak, for plane jet and plane wake.
+**Decision.** Compare its ratios (wake/jet) with S9's data ratios (temporal/spatial jet: k ×1.50-1.52, a₁ ×1.09-1.15,
+S_T/S 0.65-0.71 on the momentum-balance values). Report which of k, a₁, S k-ω gets right and which it misses by more
+than 20%. This is a diagnostic of a reference model, screen-grade, no claim for this line.

@@ -1,0 +1,23 @@
+GW76 table: U(y/y_half=1) = 0.521; own half-width at y/y_half = 1.030 (used to renormalise)
+Cimarelli half-width z* = 72.2; profile reaches xi = 4.15
+
+(1) profile differences on 0 <= xi <= 2 (max abs, relative L2)
+  vRH fit         vs GW76: max 0.078  L2rel 0.068
+  vRH panel b     vs GW76: max 0.096  L2rel 0.081
+  Cimarelli fig4  vs GW76: max 0.054  L2rel 0.036
+  vRH panel b vs vRH fit (reading/fit scatter): max 0.065 L2rel 0.035
+  values at xi = 0.5, 1, 1.5, 2:  GW76 0.865 0.500 0.200 0.087 | vRH fit 0.864 0.500 0.139 0.011 | Cimarelli 0.837 0.500 0.189 0.032
+
+(2) required nu_T/nu_S from the identities with each flow's own f (S_T 0.071, S_S 0.105)
+  vRH fit    nu_T/nu_S at xi 0.25, 0.5, 1, 1.5: 1.39 1.87 1.44 1.17
+             gain |ln ratio| / L2rel at xi 0.5, 1, 1.5: 9.3 5.3 2.3
+  Cimarelli  nu_T/nu_S at xi 0.25, 0.5, 1, 1.5: 1.12 1.61 1.70 1.61
+             gain |ln ratio| / L2rel at xi 0.5, 1, 1.5: 13.4 14.8 13.4
+
+(3) tails across sources (overlay symbols of vRH fig. 4b: GW, RC spatial; dSP temporal), U/U_c near xi 1.6-1.9
+  GW   spatial  1.40:0.271  1.57:0.186  1.89:0.105
+  RC   spatial  1.68:0.167  2.10:0.010
+  dSP  temporal 1.49:0.166  1.65:0.089  1.85:0.030
+  vRH fit    at 1.5, 1.68, 1.85, 2.1: 0.139 0.067 0.028   -  
+  Cimarelli  at 1.5, 1.68, 1.85, 2.1: 0.189 0.112 0.061   -  
+  GW76 table at 1.5, 1.68, 1.85, 2.1: 0.200 0.142 0.104   -  
