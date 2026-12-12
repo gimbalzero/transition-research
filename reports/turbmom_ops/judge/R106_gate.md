@@ -154,3 +154,56 @@ WHAT IT MAY NOT CLAIM: the overall claim (already refuted, R106.md:51); nested r
 NOT CHECKED: the 26/9 edge counts; run times; the test suite; whether _sa_bl_inflow and _apg_inflow use bl.make_grid; whether unify.mixing_layer's grid is nested at 2401; whether sigma.march with remesh keeps n.
 
 Files: /home/user/transition-research/reports/turbmom_results/R106.md, /home/user/transition-research/src/turbmom/rans1d.py, /home/user/transition-research/src/turbmom/bl.py, /home/user/transition-research/src/turbmom/klwidth.py, /home/user/transition-research/src/turbmom/scorecard.py
+
+## Report 4 (commit d8fbc47, 2026-12-12)
+
+JUDGE REPORT  mode=GATE  item=R106 (revision 4)  commit=d8fbc47
+VERDICT: NOT FROZEN
+
+Every report-3 finding is fixed or turned into a declared limit. One fork remains that changes labels, and it is not new. Taken literally, the KNOB bit-identity rule marks every non-marched cell NOT TESTED through R2x, and revision 4's R5 trigger makes that literal reading more likely. A second fork, the parallel-row grid size, can move GRID-y labels.
+
+What I did:
+- Read R106.md in full, R106_gate.md, and the e9373e8→d8fbc47 diff.
+- Read scorecard.py lines 236-450, 520-630 and 895-990; rans1d.grid; bl.make_grid, delta99 and _delta99_interp; komega/sa.solve; the sigma.march remesh (keeps n); turbmom_scorecard_k.py lines 28-56; progress_benchmark.json.
+- Checked with numpy that rans1d.grid gives y[1] == yp_first exactly and len == n+1, and that bl.make_grid gives len == n with y[1] == 0.3.
+- Ran git log on R106 and sigma.py; there are no r106 outputs under validation/. I ran no scripts.
+
+REPORT-3 FINDINGS
+- 1 (KNOB grid size): fixed. The configured value is now the n passed to the grid function (R106.md:79-80, 132-133).
+- 2 (Rw for k-ω CP): fixed (R106.md:112-114). There is a leftover inconsistency, see L1.
+- 3 (KNOB for Rw/Rn): fixed. The solver reports y[1] and the edge function, and the rule checks Rw against R2y and Rn against B for bit-identity (R106.md:80-81, 133-134).
+- 4 (Rn method): fixed (R106.md:73, 110). bl.py:94 is the only delta99 call.
+- 5 (CYCLE for derived rows): fixed for ratio and K-series Richardson rows (R106.md:144-146). Edge cases are in L4.
+- 6 (nesting): declared as a limit (R106.md:104, 194).
+- 7 (cap and grid mixing): fixed through B (R106.md:128-130, 139, 148).
+- 8 (drift): fixed as MACHINE OR DRIFT (R106.md:150-155).
+
+FINDINGS (forks that change a label)
+1. R2x bit-identity for rows with no step knob. The rule is "R2y or R2x is bit-identical to B → KNOB, NOT TESTED" (R106.md:133-134). R2x lists only marched knobs (zpg_dx, apg_dx, wm_dx, mix_dx; R106.md:107). The R5 trigger applies |d(R2x, B)| to non-marched rows (R106.md:118), and "One harness pass per configuration covers every in-scope model" (R106.md:92).
+   - Reading A: R2x is run on every row. Every parallel, KKH, similarity, unify and mixing_layer_kl cell comes out bit-identical to B and is labelled KNOB.
+   - Reading B: R2x applies only to rows that have a step knob. Those cells are then classified normally.
+   Revision 3 already had this wording ("R2y, R2x ... bit-identical to R0"); report 3 missed it.
+2. The parallel-row R2y size is not written out. The rule is "rans1d/komega/sa geomspace(yp1, Re_τ, 2n − 1)" (R106.md:104). The primary n is not the same on every path: Principle and the r52 path use the rans1d.grid default of 600 (scorecard.py:330-333), k-ω uses 400 (komega.py:31) and S-A uses 400 (scorecard.py:562). The harness has one shared key, par_n, and the committed COARSE config applies a single par_n=200 to all of them (turbmom_scorecard_k.py:34).
+   - Reading A: a different size per solver, 1199 and 799.
+   - Reading B: one par_n for all paths, which gives a refinement ratio of 1.33 or 3 on some paths.
+   The KNOB check passes under both readings, so nothing catches the difference, and GRID-y can change near 2%.
+
+LIMITS (cannot change a label as written, or restrict only what may be claimed)
+- L1. "Not claimed" still lists Couette-Poiseuille among the rows where yp_first was varied (R106.md:195-196), although Rw excludes it. The result may not claim yp_first independence for the k-ω CP rows.
+- L2. Line 178 says bit-identity of the two 3 h scripts is "shown by R0 reproducing their committed JSON values at relative 1e-9". Under MACHINE OR DRIFT it is shown only against the base commit (R106.md:166). CLASSIFICATION CHANGES compares Vf with the committed cell (R106.md:156), so drift since the JSON commit would be counted as a classification change.
+- L3. R106.md:79-80 says the y-array length is "not n" for bl.make_grid. That is false: len == n. KNOB compares n, so no label depends on it.
+- L4. R5 and BRANCH for derived rows are not defined:
+  - a ratio row can trigger R5 when neither component row does;
+  - for the K-series Richardson pair (4801 and 9601 against 2401 and 4801), the R5 warm-start pairing is not stated.
+  These are edge cases.
+- L5. The "first-cell height" check has no configured value for the linspace, cos and tanh grids or the similarity grids. On those grids y[1] follows from n, which is already checked.
+- L6. Carried over from earlier gates: the overall claim is already refuted; no nested refinement may be claimed for the bl, klbl and kl grids; GRID and NODE tags are attributed only through the same-caps comparison; there is no single-branch claim for marched rows; no rescoring; seen cells are not blind.
+
+Freeze order: no r106 logs or JSONs exist, and the seen rule reads only files committed before the reservation.
+
+WHAT THE RESULT MAY CLAIM (once 1-2 are fixed): the per-cell labels under ×10 caps, the listed y and step refinements, the interpolated δ99, and yp_first 0.025 on the rans1d-grid rows, with seen and blind cells reported separately.
+WHAT IT MAY NOT CLAIM: everything listed under L1, L2 and L6.
+
+NOT CHECKED: run times; the test suite; the 26/9 edge counts; whether 26c458d really changes no scored number; whether every instrumented loop list is complete beyond the spot checks in reports 2-3.
+
+Files: /home/user/transition-research/reports/turbmom_results/R106.md, /home/user/transition-research/src/turbmom/scorecard.py, /home/user/transition-research/validation/turbmom_scorecard_k.py, /home/user/transition-research/src/turbmom/bl.py, /home/user/transition-research/src/turbmom/rans1d.py
