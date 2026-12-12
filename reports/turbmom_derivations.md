@@ -4531,8 +4531,8 @@ round/plane ≤ 1.
 
 - **Explicit position dependence (full class C).** With N(ξ, f) the plane jet's R equation depends on X and the
   scalar comparison is not available. **Screen-grade** sketch evidence only, not part of the claim (wildcard sketches
-  a4_*; the random-member and joint N(ξ, f) logs were empty when this was written):
-  minimisers over N(ξ) reach 1.0059-1.0166, over N(f) 1.0028-1.0053, all on top-hat-like shapes; a member designed
+  a4_*): minimisers over N(ξ) reach 1.0059-1.0166, over N(f) 1.0028-1.0053, all on top-hat-like shapes; the joint N(ξ, f) search (`a4_joint.log`, two of four
+  runs finished before its time limit) 1.00179 and 1.00589; `a4_random.log` is empty (the run died); a member designed
   to exploit the non-monotone feedback reaches 1.0027. Whether some N(ξ, f) gives ≤ 1 is open.
 - **Margin.** The bound is the row's upper edge (1.0); the theorem excludes the ratio row, not the two jet rows.
 - **Which way out.** A local rule passing the ratio row must leave C_f: explicit position dependence (open above),
@@ -4562,30 +4562,36 @@ U_s ∝ x^{−2/3}, r_½ ∝ x^{1/3} (round), integrates once (g = 0 on the axis
     g(η) = S η f(η),   S = (U_∞/U_s) dy_½/dx  (plane)  or  (U_∞/U_s) dr_½/dx  (round),
 
 the same equation in both geometries (check script part 6, sympy: the residual of the PDE with this g is zero for
-both). The definitions are those of `sigma.similarity` (`round_wake`: a = 3, b = ξ, momentum N f′ = −S ξ f, "the
+both). The identity is not new: Result 61 states it (`R61.md:70`, "the same stress shape as the plane wake";
+`R61.md:85`, "the two similarity equations are identical except for the axis factor") and Result 62 uses it; it is
+restated here with a symbolic check. The definitions are those of `sigma.similarity` (`round_wake`: a = 3, b = ξ, momentum N f′ = −S ξ f, "the
 plane wake's"; tests/test_scorecard.py checks the bit-for-bit identity).
 
 **Statement.** For every closure that gives the scaled stress as a fixed functional of the similarity profile
-computed without the axisymmetric metric — every member of D45's class C (local in ξ, f, f′), and every functional
+computed without the axisymmetric metric — every member of D45's class C (local in ξ, f, f′; H2 not needed) and of C_f (§4), and every functional
 of f on η ≥ 0 with the plane measure dη (for example a stress-weighted width ∫|g| dη / max|g|) — the round and plane
 wake problems are the same problem, so S_round wake = S_plane wake exactly.
 
-**Scope.** Covered: class C (D45 §4, with H1-H2) and any functional of the profile that uses dη only. Not covered:
+**Scope.** Covered: class C (D45 §4, H1; H2 not needed for the identity), C_f (§4), and any functional of the profile that uses dη only. Not covered:
 functionals using the metric (r dr weights, areas, the round jet's G-type integrals applied to the wake); transported
 fields (the advection terms differ: a = 3 vs 2 in sigma.py); non-local operators in physical space (they see the
 metric); any closure using U_∞, which R1 excludes (D45 E4); finite deficit.
 
-**Comparison (after the identity).** Public band of the round/plane wake ratio: 2.6-9.4 (Result 62, from the
-measured round wake 0.27-0.68 and plane wake 0.072-0.103; also in RESTART.md). SEEN: Result 62, RESTART.md. Every
+**Comparison (after the identity).** Result 62's criterion d2 (not a scorecard row): round/plane wake 2.6-9.4,
+from the measured round wake 0.27-0.68 and the plane-wake generator range 0.072-0.103 (Wygnanski, Champagne & Marasli
+1986); with the scorecard's plane-wake band 0.060-0.105 instead, 0.27/0.105 = 2.57 to 0.68/0.060 = 11.3. Also in
+RESTART.md. SEEN: Result 61 (where the round wake was used as held-out check d2), Result 62, RESTART.md,
+`data/round_wake_johansson2003/README.md`. Every
 covered closure gives 1. This is a negative constraint on a class, not a held-out test or a prediction; nothing is
 fitted. Result 62 found transported closures reach at most 1.4.
 
-**Consequence with D48 §5 and the paper note in the wildcard STATE (2026-12-12).** The round/plane jet row needs
-the round flow's eddy-viscosity level below the class-C value (D48), the round/plane wake row needs it 2.6-9.4 times
-above it. A closure whose round/plane difference is a factor of the geometry alone (a dimension-dependent constant, a
-hydraulic-radius length b/2 against b) multiplies the jet and the wake of the same geometry by the same factor and
-cannot pass both ratio rows. A metric-weighted functional of the profile is not excluded by this remark, because the
-jet and wake profiles differ; whether one can pass both rows is open.
+**Consequence, for C_f bases only.** Let a closure be a C_f base whose round-flow stress is multiplied by a factor
+k of the geometry alone (a dimension-dependent constant, a hydraulic-radius length b/2 against b), the same for the
+round jet and the round wake. Scaling T by k scales S by k (g = kT₀ = S w ⇔ T₀ = (S/k) w), so the round/plane jet
+ratio becomes k r_jet and the round/plane wake ratio k. Passing the jet row needs k r_jet ≤ 1 and criterion d2
+needs k ≥ 2.6: incompatible whenever r_jet > 1/2.6. For a C_f base r_jet > 1 (§5), so no such k exists. For bases
+outside C_f this is not shown. A metric-weighted functional of the profile is not covered by this remark, because
+the jet and wake profiles differ; whether one can pass both is open.
 
 ### References
 
