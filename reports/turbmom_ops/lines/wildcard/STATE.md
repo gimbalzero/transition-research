@@ -1143,3 +1143,22 @@ and step profiles together within the PIV error."
   - The slot.
   - Whether "local" should include the wall-normal pressure gradient (curvature) at the stress peak rather than the
     wall C_p.
+
+### D53 (reserved 2026-12-12): the I20 class statement, claim lane. Choices declared before the check script runs
+
+The check script is `validation/turbmom_d53_separated_local.py`, with paths relative to the script file. The choices:
+1. **Matching is exact and joint, by interpolation, not by bins.** The step points (α = 0 and 6 pooled) are
+   triangulated in the plane (g1 = d_pk/δ, g2 = λ). Each step measure is linearly interpolated (Delaunay) to every
+   hump point inside the step hull, and the ratio is taken there. This replaces audition 10's ±25% / ±0.2 bins, and
+   it assumes F is continuous and sampled well enough by the step (assumption A-D3). A 3-group joint match in
+   (g1, g2, g3) is attempted the same way in 3-D. With too few points (< 3 inside the hull), the claim is scoped to
+   (g1, g2) and g3 is named as the open residual. Single groups g3 and g4 are reported separately as in audition 10.
+2. **Claim threshold, at the error edge.** The statement is that no F of the class reproduces both flows within
+   ±20%, the same tolerance as the collapse criterion. The hump uv may be up to 20% high, so a matched ratio counts
+   against the class only if ratio/1.2 > 1.2, i.e. raw ratio > 1.44. The claim is made per (width, measure) reading
+   on the median of the matched ratios. Every reading is reported. Readings that fail 1.44 are excluded from the
+   claim and named, not dropped silently. No measure is dropped in advance.
+3. **Exact part, by machine.** Sympy shows that every group and measure is invariant under the separate rescalings
+   of each experiment (U → aU, lengths → bL, p → a²p, uv → a²uv), so the two data sets can be compared without
+   shared reference scales. The matching argument (F(g_h) = F(g_s) when g_h = g_s, so the ratio is 1 up to data
+   error) is stated as logic, not computed.
