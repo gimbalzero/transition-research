@@ -4,3 +4,9 @@ k_inf/U^2 1e-08 nu_t,inf/nu 1e-03 r 0.9: S 0.0433 (31 s)
 k_inf/U^2 1e-08 nu_t,inf/nu 1e-03: spread max/min 3.33; all in 0.06-0.11: False
 k_inf/U^2 1e-08 nu_t,inf/nu 1e+00 r 0.0: S 0.4869 (0 s)
 k_inf/U^2 1e-08 nu_t,inf/nu 1e+00 r 0.6: S 0.0668 (11 s)
+k_inf/U^2 1e-08 nu_t,inf/nu 1e+00 r 0.9: S 0.0550 (18 s)
+k_inf/U^2 1e-08 nu_t,inf/nu 1e+00: spread max/min 8.85; all in 0.06-0.11: False
+k_inf/U^2 1e-08 nu_t,inf/nu 1e+02 r 0.0: S 0.6541 (0 s)
+k_inf/U^2 1e-08 nu_t,inf/nu 1e+02 r 0.6: S 0.0708 (9 s)
+k_inf/U^2 1e-08 nu_t,inf/nu 1e+02 r 0.9: S 0.0698 (13 s)
+k_inf/U^2 1e-08 nu_t,inf/nu 1e+02: spread max/min 9.37; all in 0.06-0.11: False

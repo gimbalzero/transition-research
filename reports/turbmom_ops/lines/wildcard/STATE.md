@@ -11,7 +11,7 @@ this file are screen-grade and are never quoted as results.
 - Audition 4 written as D48 (derivation log, this branch); sent to the coordinator for judge DERIVATION.
 - D48 merged to main at 5f8cf2a (judged SOUND WITH LIMITS twice; attempt 2; second opinion owed). C_mono extension
   parked (`D48_extension_draft.md`): it would be a third negative on the same row.
-- Audition 5 of 6 declared 2026-12-12 (below): a positive mechanism, history through a transported scale.
+- Audition 5 (transported scale via k-omega; free-stream hypothesis H5): DROPPED 2026-12-12 (below). One audition left.
 
 ## Log
 
@@ -388,3 +388,26 @@ five members with N(xi, f) non-increasing in xi (1/(1 + 2 xi); exp(-xi^2) f; a t
 l ~ 1 - 0.5 xi; (1 + xi)^-3 exp(2 f)): R_round < R_plane and X_round > X_plane along q to f = 0.45, X_round(1/2)
 1.012-1.023, S_round/S_plane 1.041-1.062. The proof's ordering holds on every member tested. The extension stays
 parked (coordinator, 2026-12-12: a third negative on the same row; weigh against a positive mechanism).
+
+**Outcome of audition 5 (2026-12-12, screen-grade; `sketches/a5_fs_scan.py`, logs `a5_fs_base.log`, `a5_fs_k*.log`).**
+k-omega 2006 mixing layers (scorecard set-up, fast mode n 401, dx 0.02), S at r = 0 / 0.6 / 0.9:
+
+| k_inf/U^2 | nu_t,inf/nu | r = 0 | r = 0.6 | r = 0.9 | spread |
+|---|---|---|---|---|---|
+| 1e-8 | 1e-3 (scorecard) | 0.144 | 0.046 | 0.043 | 3.33 |
+| 1e-8 | 1e0 / 1e2 | 0.487 / 0.654 | 0.067 / 0.071 | 0.055 / 0.070 | 8.9 / 9.4 |
+| 1e-6 | 1e-3 / 1e0 / 1e2 | 0.133 / 0.183 / 0.487 | 0.046 / 0.045 / 0.066 | 0.044 / 0.043 / 0.055 | 3.0 / 4.3 / 8.9 |
+| 1e-4 | 1e-3 / 1e0 / 1e2 | 0.046 / 0.129 / 0.173 | 0.047 / 0.046 / 0.045 | 0.044 / 0.044 / 0.043 | 1.06 / 2.95 / 4.0 |
+
+By the letter of the declared rule one setting keeps H5 (k_inf 1e-4 U^2, nu_t,inf 1e-3 nu: spread 1.06), but there
+all three layers are below the band (0.044-0.047), and k_inf is absolute, so at r = 0.9 (Delta U = 0.1) it is
+1e-2 Delta U^2: a turbulent free stream comparable to the layer's own, not the quiet stream of the rows.
+Across the grid: r = 0.6 and 0.9 stay at 0.043-0.071, nearly insensitive to the free stream and mostly below the
+band; r = 0 swings 0.045-0.654. Under any quiet free stream r = 0 is too fast (0.13-0.14) and r >= 0.6 too slow
+(0.044). **Decision: DROP (stated beyond the letter of the rule).** Free-stream sensitivity explains the r = 0 value
+only; the under-spreading at r >= 0.6 is the model's own, so the transported-scale route via k-omega 2006 inherits
+the mixing-layer failure. The r = 0 runs end in 0-3 s with the larger free streams; those values are possibly
+march artefacts and are not used for the decision (r >= 0.6 decides it).
+Of general use (fact about a committed reference model, screen-grade): k-omega 2006's mixing-layer misses at
+r = 0.6 and 0.9 (0.044 against 0.06-0.11) are not a free-stream artefact (insensitive across k_inf 1e-8..1e-4 U^2
+and nu_t,inf 1e-3..1e2 nu); its r = 0 value is free-stream sensitive.
