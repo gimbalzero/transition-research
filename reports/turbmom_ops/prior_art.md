@@ -147,3 +147,13 @@ Both reports are leads, read mostly from abstracts. A lead must read the full te
   2020 prescribe it). RNL is self-sustaining with no fitted forcing but gives κ 0.77 and C 14 (Farrell et al. 2016).
 - Not found: a forward self-consistent solution with the forcing level fixed by an energy constraint; one forcing law
   across flows; any spreading-rate prediction for a jet, wake or mixing layer.
+
+### Backlog I13: energy-limited parcel excursion length (2026-12-12) — [full report](prior_art_reports/parcel_excursion_length_I13.md)
+- Published only for the atmosphere: Bougeault & Lacarrère 1989 (buoyancy brake); Rodier et al. 2017 (shear brake,
+  C0 = 0.5 from two neutral LES; power-average combination of l_up and l_down). In neutral flow BL89's length is
+  unbounded (Honnert et al. 2021); operational codes still cap it near the ground by the surface distance.
+- Engineering relatives: Prandtl's extended (finite-displacement) mixing length with a U″ term (Hutchinson et al.
+  2021, far wake); Egolf's difference-quotient model (Couette, channel core, jet, cylinder wake); the von Kármán
+  length (SAS); Heisel et al. 2020 uniform momentum zones (ΔU_m ≈ 1.7 u_τ over H_m ≈ 0.75 z in the log region).
+- Not found (moderate search): an implicit span ΔU = c√k with k transported; a wall-distance-free combination; any
+  test on a wall flow, Couette, separation or free shear.
