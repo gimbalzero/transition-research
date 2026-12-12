@@ -421,3 +421,13 @@ with the hot-wire and second experiment: the technique rival does not explain th
 0.08, perhaps +5% from v′²). The unresolved disagreement is inside the temporal DNS class (vRH 0.129, Cimarelli 0.127
 against the dSP overlay 0.073). The dSP paper (Phys. Fluids 20, 055101, 2008; erratum 21, 019902, 2009) has no open
 copy found; it goes on the Wanted list. S9 stays withdrawn until that is resolved.
+
+**Outcome of S10 (2026-12-12, screen-grade; `sketches/s10_komega_gap.out`, n = 1001 and 2001 agree within 0.2%).**
+k-ω 2006 as published (similarity, `sigma.similarity(kind, closure="komega")`): plane jet S 0.1069, k_peak/U_s² 0.076,
+a₁ 0.284; plane wake = its temporal jet (D46) S 0.1103, k_peak/U_s² 0.243, a₁ 0.248. Wake/jet: S 1.03, k_peak 3.18,
+a₁ 0.87. Against the data: its spatial jet matches GW76 and the Stanley DNS (k 0.085-0.097, a₁ about 0.27); its
+temporal jet carries 0.243 against 0.073-0.129 in the temporal DNS, i.e. 2-3 times too much energy, and spreads 50%
+faster than the temporal-jet DNS (0.110 against 0.071). It passes the wake/jet row because the wake band (0.060-0.105)
+reaches almost up to its over-energised value. This is the reference model; no claim for this line.
+`converged = False` on every solve: S stationary to 7 digits; the stop test's ν_t and edge terms sit at a 2e-4 noise
+floor (`sketches/s10_conv_verbose.py`); reported to the coordinator for the numerics audit.
