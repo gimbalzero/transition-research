@@ -765,3 +765,31 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
       - Fail: ε in the outer region still depends on Re_τ over 550-5200. Then a fixed constant in ε = C k^{3/2}/ℓ with
         an outer ℓ cannot hold across this range.
 
+22. 2026-12-12, outcome of the single run of T11. Coordinator GO at 20:04 UTC. Script at d82a545, unchanged; log
+    `sketches/t11_dissipation_outer_scaling.log`. Screen-grade.
+    - **T11 PASS** (A28, outer-scaled form).
+      - At y/h 0.2-0.8, G_ε = εh/u_τ³ spreads by D = 1.7-8.3% across Re_τ 547-5186. The spread grows with y/h.
+      - The values are not monotone in Re: the two codes interleave.
+      - No resolution flag.
+    - **How much of D the production accounts for** (the coordinator's point; post-hoc diagnostic
+      `sketches/diag_t11_production.py` and `.log`). G_ε = G_P/(P/ε), with G_P = Ph/u_τ³.
+      - y/h = 0.2: D(G_ε) = 1.7%, while D(G_P) = 11.3% and D(P/ε) = 10.6%. Their logs correlate at +0.99, so the
+        variation in production is almost exactly cancelled by P/ε. **There the dissipation collapses across Re_τ
+        better than the production does.** So this part of the pass is **not** implied by the production scaling plus
+        T2; it is a property of ε itself.
+      - y/h 0.4-0.6: D(G_ε) 4.7-6.1%, D(G_P) 4.4-4.8% and D(P/ε) 5.3-5.9%, with correlations +0.44 to +0.69. The two
+        cannot be separated there, so the pass is largely implied by the outer scaling of production, as the
+        coordinator said.
+      - y/h = 0.8: D(G_ε) 8.3%, D(G_P) 7.1%, D(P/ε) 11.6%. Here P/ε is only 0.40-0.45, so ε is mostly supplied by
+        transport.
+    - **Ungraded, the k-based form.** C = εh/k^{3/2} falls steadily with Re_τ at every y/h:
+      - y/h 0.2: 2.24 → 1.71 (−24%);
+      - y/h 0.5: 1.40 → 1.15 (−18%);
+      - y/h 0.8: 1.48 → 1.21 (−18%).
+
+      ε is outer-scaled but k is not (T3's growth of k⁺ reaches the outer region). So the form ε = C k^{3/2}/ℓ, with ℓ
+      an outer length fixed in units of h and one constant C, drifts by about 18-24% over Re_τ 550-5200. This is a
+      printed but ungraded number. A frozen test would have to be declared before it counts.
+    - **Row A28:** tested. In the outer-scaled form ε = u_τ³/h × f(y/h) it **holds to 8%** over Re_τ 550-5200. In the
+      k-based form with an outer length it **drifts by 18-24%** (ungraded).
+
