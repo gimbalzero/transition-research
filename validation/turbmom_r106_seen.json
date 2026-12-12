@@ -1,0 +1,801 @@
+{
+ "Principle": {
+  "seen": {
+   "apg:b2n:1500": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "apg:b2n:1800": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "apg:b2n:2100": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "apg:b2n:2300": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "apg:m13n:600": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "apg:m16n:600": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "apg:m16n:1500": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "apg:m16n:1800": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "apg:m16n:2300": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "apg:m18n:600": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "apg:m18n:1500": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "apg:m18n:1800": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "apg:m18n:2300": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "S:mix0": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)",
+    "turbmom_scorecard_mlconv.json",
+    "R106.md: Principle mixing layer r = 0, 0.0769 -> 0.0702 at n 2401"
+   ],
+   "S:mix0.6": [
+    "turbmom_scorecard_mlconv.json"
+   ],
+   "S:mix0.9": [
+    "turbmom_scorecard_mlconv.json"
+   ],
+   "zpg:1007": [
+    "R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped"
+   ],
+   "zpg:1421": [
+    "R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped"
+   ],
+   "zpg:2001": [
+    "R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped"
+   ],
+   "zpg:2537": [
+    "R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped"
+   ],
+   "zpg:3032": [
+    "R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped"
+   ],
+   "zpg:3274": [
+    "R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped"
+   ],
+   "zpg:3626": [
+    "R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped"
+   ],
+   "zpg:3969": [
+    "R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped"
+   ],
+   "zpg:4061": [
+    "R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped"
+   ]
+  },
+  "blind": [
+   "par:channel186",
+   "par:channel550",
+   "par:channel934",
+   "par:channel2000",
+   "par:channel4179",
+   "par:pipe496",
+   "par:pipe1132",
+   "par:pipe1972",
+   "par:pipe3027",
+   "par:pipe6008",
+   "par:pipe12055",
+   "par:open_channel181",
+   "par:open_channel541",
+   "par:open_channel994",
+   "par:open_channel1996",
+   "par:open_channel3009",
+   "par:open_channel6010",
+   "par:couette170",
+   "par:couette258",
+   "par:couette509",
+   "par:couette989",
+   "par:couette1033",
+   "par:couette1975",
+   "kkh:CP1:fixed",
+   "kkh:CP2:fixed",
+   "kkh:CP3:fixed",
+   "apg:b1n:600",
+   "apg:b1n:1500",
+   "apg:b1n:1800",
+   "apg:b1n:2100",
+   "apg:b1n:2300",
+   "apg:b2n:600",
+   "apg:m13n:1500",
+   "apg:m13n:1800",
+   "apg:m13n:2100",
+   "apg:m13n:2300",
+   "apg:m16n:2100",
+   "apg:m18n:2100",
+   "S:plane_jet",
+   "S:round_jet",
+   "S:plane_wake",
+   "S:wake_march",
+   "ratio:wake_jet",
+   "ratio:round_plane"
+  ],
+  "no_solver": []
+ },
+ "k-w 2006": {
+  "seen": {
+   "apg:b2n:600": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "apg:m13n:600": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "apg:m16n:600": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "apg:m16n:1500": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "apg:m18n:600": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)",
+    "R106.md scratch diagnostic: k-w APG m18n 69/88 steps capped"
+   ],
+   "apg:m18n:1500": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)",
+    "R106.md scratch diagnostic: k-w APG m18n 69/88 steps capped"
+   ],
+   "apg:m18n:1800": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)",
+    "R106.md scratch diagnostic: k-w APG m18n 69/88 steps capped"
+   ],
+   "apg:m18n:2100": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)",
+    "R106.md scratch diagnostic: k-w APG m18n 69/88 steps capped"
+   ],
+   "S:plane_jet": [
+    "* in committed table",
+    "R106.md: every k-w similarity cell starred"
+   ],
+   "S:round_jet": [
+    "* in committed table",
+    "R106.md: every k-w similarity cell starred"
+   ],
+   "S:plane_wake": [
+    "* in committed table",
+    "R106.md: every k-w similarity cell starred"
+   ],
+   "S:mix0": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)",
+    "turbmom_scorecard_mlconv.json",
+    "R106.md: k-w mixing layer r = 0, 0.1338 -> 0.1315",
+    "R106.md scratch diagnostic: k-w r = 0 mixing layer 107/149 steps capped"
+   ],
+   "ratio:wake_jet": [
+    "* in committed table"
+   ],
+   "ratio:round_plane": [
+    "* in committed table"
+   ],
+   "S:mix0.6": [
+    "turbmom_scorecard_mlconv.json"
+   ],
+   "S:mix0.9": [
+    "turbmom_scorecard_mlconv.json"
+   ],
+   "apg:m18n:2300": [
+    "R106.md scratch diagnostic: k-w APG m18n 69/88 steps capped"
+   ]
+  },
+  "blind": [
+   "par:channel186",
+   "par:channel550",
+   "par:channel934",
+   "par:channel2000",
+   "par:channel4179",
+   "par:pipe496",
+   "par:pipe1132",
+   "par:pipe1972",
+   "par:pipe3027",
+   "par:pipe6008",
+   "par:pipe12055",
+   "par:open_channel181",
+   "par:open_channel541",
+   "par:open_channel994",
+   "par:open_channel1996",
+   "par:open_channel3009",
+   "par:open_channel6010",
+   "par:couette170",
+   "par:couette258",
+   "par:couette509",
+   "par:couette989",
+   "par:couette1033",
+   "par:couette1975",
+   "kkh:CP1:fixed",
+   "kkh:CP2:fixed",
+   "kkh:CP3:fixed",
+   "zpg:1007",
+   "zpg:1421",
+   "zpg:2001",
+   "zpg:2537",
+   "zpg:3032",
+   "zpg:3274",
+   "zpg:3626",
+   "zpg:3969",
+   "zpg:4061",
+   "apg:b1n:600",
+   "apg:b1n:1500",
+   "apg:b1n:1800",
+   "apg:b1n:2100",
+   "apg:b1n:2300",
+   "apg:b2n:1500",
+   "apg:b2n:1800",
+   "apg:b2n:2100",
+   "apg:b2n:2300",
+   "apg:m13n:1500",
+   "apg:m13n:1800",
+   "apg:m13n:2100",
+   "apg:m13n:2300",
+   "apg:m16n:1800",
+   "apg:m16n:2100",
+   "apg:m16n:2300",
+   "S:wake_march"
+  ],
+  "no_solver": []
+ },
+ "S-A": {
+  "seen": {
+   "zpg:2001": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)",
+    "R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps"
+   ],
+   "zpg:2537": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)",
+    "R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps"
+   ],
+   "zpg:3032": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)",
+    "R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps"
+   ],
+   "zpg:3274": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)",
+    "R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps"
+   ],
+   "zpg:3626": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)",
+    "R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps"
+   ],
+   "zpg:3969": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)",
+    "R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps"
+   ],
+   "zpg:4061": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)",
+    "R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps"
+   ],
+   "S:round_jet": [
+    "* in committed table",
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "S:plane_wake": [
+    "* in committed table",
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)",
+    "R106.md: S-A plane wake 0.311 primary vs 0.058 coarse"
+   ],
+   "S:mix0": [
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "ratio:wake_jet": [
+    "* in committed table",
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "ratio:round_plane": [
+    "* in committed table",
+    "\u2020 in committed table",
+    "not_grid_ok (turbmom_scorecard_k.json)"
+   ],
+   "zpg:1007": [
+    "R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps"
+   ],
+   "zpg:1421": [
+    "R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps"
+   ]
+  },
+  "blind": [
+   "par:channel186",
+   "par:channel550",
+   "par:channel934",
+   "par:channel2000",
+   "par:channel4179",
+   "par:pipe496",
+   "par:pipe1132",
+   "par:pipe1972",
+   "par:pipe3027",
+   "par:pipe6008",
+   "par:pipe12055",
+   "par:open_channel181",
+   "par:open_channel541",
+   "par:open_channel994",
+   "par:open_channel1996",
+   "par:open_channel3009",
+   "par:open_channel6010",
+   "par:couette170",
+   "par:couette258",
+   "par:couette509",
+   "par:couette989",
+   "par:couette1033",
+   "par:couette1975",
+   "apg:b1n:600",
+   "apg:b1n:1500",
+   "apg:b1n:1800",
+   "apg:b1n:2100",
+   "apg:b1n:2300",
+   "apg:b2n:600",
+   "apg:b2n:1500",
+   "apg:b2n:1800",
+   "apg:b2n:2100",
+   "apg:b2n:2300",
+   "apg:m13n:600",
+   "apg:m13n:1500",
+   "apg:m13n:1800",
+   "apg:m13n:2100",
+   "apg:m13n:2300",
+   "apg:m16n:600",
+   "apg:m16n:1500",
+   "apg:m16n:1800",
+   "apg:m16n:2100",
+   "apg:m16n:2300",
+   "apg:m18n:600",
+   "apg:m18n:1500",
+   "apg:m18n:1800",
+   "apg:m18n:2100",
+   "apg:m18n:2300",
+   "S:plane_jet",
+   "S:wake_march",
+   "S:mix0.6",
+   "S:mix0.9"
+  ],
+  "no_solver": [
+   "kkh:CP1:fixed",
+   "kkh:CP2:fixed",
+   "kkh:CP3:fixed"
+  ]
+ },
+ "Result 61": {
+  "seen": {
+   "S:round_jet": [
+    "* in committed table",
+    "turbmom_r61_free_converged.json",
+    "turbmom_r61_gridcheck_sim log",
+    "turbmom_r61_gridcheck_sim_r05 log"
+   ],
+   "S:plane_wake": [
+    "* in committed table",
+    "turbmom_r61_free_converged.json",
+    "turbmom_r61_gridcheck_sim log"
+   ],
+   "ratio:wake_jet": [
+    "* in committed table",
+    "turbmom_r61_free_converged.json"
+   ],
+   "ratio:round_plane": [
+    "* in committed table",
+    "turbmom_r61_free_converged.json"
+   ],
+   "S:mix0": [
+    "turbmom_scorecard_mlconv.json",
+    "turbmom_r61_free_converged.json"
+   ],
+   "S:mix0.6": [
+    "turbmom_scorecard_mlconv.json",
+    "turbmom_r61_free_converged.json"
+   ],
+   "S:mix0.9": [
+    "turbmom_scorecard_mlconv.json",
+    "turbmom_r61_free_converged.json"
+   ],
+   "S:plane_jet": [
+    "turbmom_r61_free_converged.json"
+   ],
+   "zpg:1007": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "zpg:1421": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "zpg:2001": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "zpg:2537": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "zpg:3032": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "zpg:3274": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "zpg:3626": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "zpg:3969": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "zpg:4061": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:b1n:600": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:b1n:1500": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:b1n:1800": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:b1n:2100": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:b1n:2300": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:b2n:600": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:b2n:1500": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:b2n:1800": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:b2n:2100": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:b2n:2300": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:m13n:600": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:m13n:1500": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:m13n:1800": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:m13n:2100": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:m13n:2300": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:m16n:600": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:m16n:1500": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:m16n:1800": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:m16n:2100": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:m16n:2300": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:m18n:600": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:m18n:1500": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:m18n:1800": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:m18n:2100": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ],
+   "apg:m18n:2300": [
+    "R106.md: Result 61 boundary layers, primary vs coarse within 0.03%"
+   ]
+  },
+  "blind": [
+   "par:channel186",
+   "par:channel550",
+   "par:channel934",
+   "par:channel2000",
+   "par:channel4179",
+   "par:pipe496",
+   "par:pipe1132",
+   "par:pipe1972",
+   "par:pipe3027",
+   "par:pipe6008",
+   "par:pipe12055",
+   "par:open_channel181",
+   "par:open_channel541",
+   "par:open_channel994",
+   "par:open_channel1996",
+   "par:open_channel3009",
+   "par:open_channel6010",
+   "par:couette170",
+   "par:couette258",
+   "par:couette509",
+   "par:couette989",
+   "par:couette1033",
+   "par:couette1975",
+   "kkh:CP1:fixed",
+   "kkh:CP2:fixed",
+   "kkh:CP3:fixed"
+  ],
+  "no_solver": [
+   "S:wake_march"
+  ]
+ },
+ "K1": {
+  "seen": {},
+  "blind": [
+   "par:channel186",
+   "par:channel550",
+   "par:channel934",
+   "par:channel2000",
+   "par:channel4179",
+   "par:pipe496",
+   "par:pipe1132",
+   "par:pipe1972",
+   "par:pipe3027",
+   "par:pipe6008",
+   "par:pipe12055",
+   "par:open_channel181",
+   "par:open_channel541",
+   "par:open_channel994",
+   "par:open_channel1996",
+   "par:open_channel3009",
+   "par:open_channel6010",
+   "par:couette170",
+   "par:couette258",
+   "par:couette509",
+   "par:couette989",
+   "par:couette1033",
+   "par:couette1975",
+   "kkh:CP1:fixed",
+   "kkh:CP2:fixed",
+   "kkh:CP3:fixed",
+   "zpg:1007",
+   "zpg:1421",
+   "zpg:2001",
+   "zpg:2537",
+   "zpg:3032",
+   "zpg:3274",
+   "zpg:3626",
+   "zpg:3969",
+   "zpg:4061",
+   "S:plane_jet",
+   "S:round_jet",
+   "S:plane_wake",
+   "S:mix0",
+   "S:mix0.6",
+   "S:mix0.9",
+   "ratio:wake_jet",
+   "ratio:round_plane"
+  ],
+  "no_solver": [
+   "apg:b1n:600",
+   "apg:b1n:1500",
+   "apg:b1n:1800",
+   "apg:b1n:2100",
+   "apg:b1n:2300",
+   "apg:b2n:600",
+   "apg:b2n:1500",
+   "apg:b2n:1800",
+   "apg:b2n:2100",
+   "apg:b2n:2300",
+   "apg:m13n:600",
+   "apg:m13n:1500",
+   "apg:m13n:1800",
+   "apg:m13n:2100",
+   "apg:m13n:2300",
+   "apg:m16n:600",
+   "apg:m16n:1500",
+   "apg:m16n:1800",
+   "apg:m16n:2100",
+   "apg:m16n:2300",
+   "apg:m18n:600",
+   "apg:m18n:1500",
+   "apg:m18n:1800",
+   "apg:m18n:2100",
+   "apg:m18n:2300",
+   "S:wake_march"
+  ]
+ },
+ "K2 c1.0": {
+  "seen": {},
+  "blind": [
+   "par:channel186",
+   "par:channel550",
+   "par:channel934",
+   "par:channel2000",
+   "par:channel4179",
+   "par:pipe496",
+   "par:pipe1132",
+   "par:pipe1972",
+   "par:pipe3027",
+   "par:pipe6008",
+   "par:pipe12055",
+   "par:open_channel181",
+   "par:open_channel541",
+   "par:open_channel994",
+   "par:open_channel1996",
+   "par:open_channel3009",
+   "par:open_channel6010",
+   "zpg:1007",
+   "zpg:1421",
+   "zpg:2001",
+   "zpg:2537",
+   "zpg:3032",
+   "zpg:3274",
+   "zpg:3626",
+   "zpg:3969",
+   "zpg:4061",
+   "S:plane_jet",
+   "S:round_jet",
+   "S:plane_wake",
+   "S:mix0",
+   "S:mix0.6",
+   "S:mix0.9",
+   "ratio:wake_jet",
+   "ratio:round_plane"
+  ],
+  "no_solver": [
+   "par:couette170",
+   "par:couette258",
+   "par:couette509",
+   "par:couette989",
+   "par:couette1033",
+   "par:couette1975",
+   "kkh:CP1:fixed",
+   "kkh:CP2:fixed",
+   "kkh:CP3:fixed",
+   "apg:b1n:600",
+   "apg:b1n:1500",
+   "apg:b1n:1800",
+   "apg:b1n:2100",
+   "apg:b1n:2300",
+   "apg:b2n:600",
+   "apg:b2n:1500",
+   "apg:b2n:1800",
+   "apg:b2n:2100",
+   "apg:b2n:2300",
+   "apg:m13n:600",
+   "apg:m13n:1500",
+   "apg:m13n:1800",
+   "apg:m13n:2100",
+   "apg:m13n:2300",
+   "apg:m16n:600",
+   "apg:m16n:1500",
+   "apg:m16n:1800",
+   "apg:m16n:2100",
+   "apg:m16n:2300",
+   "apg:m18n:600",
+   "apg:m18n:1500",
+   "apg:m18n:1800",
+   "apg:m18n:2100",
+   "apg:m18n:2300",
+   "S:wake_march"
+  ]
+ },
+ "K2B c1.0": {
+  "seen": {},
+  "blind": [
+   "par:channel186",
+   "par:channel550",
+   "par:channel934",
+   "par:channel2000",
+   "par:channel4179",
+   "par:pipe496",
+   "par:pipe1132",
+   "par:pipe1972",
+   "par:pipe3027",
+   "par:pipe6008",
+   "par:pipe12055",
+   "par:open_channel181",
+   "par:open_channel541",
+   "par:open_channel994",
+   "par:open_channel1996",
+   "par:open_channel3009",
+   "par:open_channel6010",
+   "zpg:1007",
+   "zpg:1421",
+   "zpg:2001",
+   "zpg:2537",
+   "zpg:3032",
+   "zpg:3274",
+   "zpg:3626",
+   "zpg:3969",
+   "zpg:4061",
+   "S:plane_jet",
+   "S:round_jet",
+   "S:plane_wake",
+   "S:mix0",
+   "S:mix0.6",
+   "S:mix0.9",
+   "ratio:wake_jet",
+   "ratio:round_plane"
+  ],
+  "no_solver": [
+   "par:couette170",
+   "par:couette258",
+   "par:couette509",
+   "par:couette989",
+   "par:couette1033",
+   "par:couette1975",
+   "kkh:CP1:fixed",
+   "kkh:CP2:fixed",
+   "kkh:CP3:fixed",
+   "apg:b1n:600",
+   "apg:b1n:1500",
+   "apg:b1n:1800",
+   "apg:b1n:2100",
+   "apg:b1n:2300",
+   "apg:b2n:600",
+   "apg:b2n:1500",
+   "apg:b2n:1800",
+   "apg:b2n:2100",
+   "apg:b2n:2300",
+   "apg:m13n:600",
+   "apg:m13n:1500",
+   "apg:m13n:1800",
+   "apg:m13n:2100",
+   "apg:m13n:2300",
+   "apg:m16n:600",
+   "apg:m16n:1500",
+   "apg:m16n:1800",
+   "apg:m16n:2100",
+   "apg:m16n:2300",
+   "apg:m18n:600",
+   "apg:m18n:1500",
+   "apg:m18n:1800",
+   "apg:m18n:2100",
+   "apg:m18n:2300",
+   "S:wake_march"
+  ]
+ }
+}

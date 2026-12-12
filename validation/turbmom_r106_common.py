@@ -1,0 +1,202 @@
+"""Result 106 (numerics audit of the scored rows): shared definitions for the R106 scripts.
+
+Frozen design: reports/turbmom_results/R106.md (revision 5).  This module holds the in-scope rows and columns, the
+run configurations (R0, R1, R2y, R2x, Rn, Rw, R5, R2xy), the job list, and the job runner that sets the numerics
+options (src/turbmom/numerics.py) inside each worker and collects the per-loop records.  It writes no log itself.
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+import numpy as np
+
+V = Path(__file__).resolve().parent
+ROOT = V.parent
+sys.path.insert(0, str(ROOT / "src"))
+from turbmom import scorecard as SC, numerics as NUM  # noqa: E402
+
+BASE_COMMIT = "c44ceff52451b27c264c4c5974ddaacc8789adc9"
+
+# ------------------------------------------------------------------------------------------------
+# scope: the bar's rows (progress_benchmark.json row_prefixes) without the wall jet, the KKH moving-wall rows
+# (excluded quantity) and the separated rows (no solver); columns as R106.md
+# ------------------------------------------------------------------------------------------------
+COLS = {"Principle": "principle", "k-w 2006": "komega", "S-A": "sa", "Result 61": "r61", "K1": "k1",
+        "K2 c1.0": SC.k2(1.0), "K2B c1.0": SC.k2(1.0, damped=True)}
+COL_LOG = {c: ("turbmom_scorecard_k_r61" if c == "Result 61" else "turbmom_scorecard_k") for c in COLS}
+
+
+def in_scope_rows():
+    spec = json.loads((ROOT / "reports/turbmom_ops/progress_benchmark.json").read_text())
+    fam = {}
+    for f in spec["families"]:
+        if f["key"] == "sep":
+            continue
+        for r in SC.ROWS:
+            lab = f"{r.flow}, {r.case}"
+            if any(lab.startswith(p) for p in f["row_prefixes"]) and not any(x in r.quantity for x in f.get("exclude_quantities", [])):
+                if r.key in ("S:wall_jet", "ym:wall_jet"):
+                    continue                                   # R105
+                fam[r.key] = f["key"]
+    return [r for r in SC.ROWS if r.key in fam], fam
+
+
+ROWS, FAMILY = in_scope_rows()
+ROWKEYS = [r.key for r in ROWS]
+
+# the scorecard_k primary configuration (validation/turbmom_scorecard_k.py PRIMARY on mode full)
+PRIMARY = dict(SC.FULL, **SC.KL_CFG, zpghi=True, mix_rm=True)
+
+# job kind of each row; ratio rows are computed from the S rows
+def job_of(key):
+    k, a = key.split(":", 1)
+    if k == "par":
+        return ("parallel", a)
+    if k == "kkh":
+        return ("kkh", a.split(":")[0])
+    if k == "zpg":
+        return ("zpg", None)
+    if k == "apg":
+        return ("apg", a.split(":")[0])
+    if key == "S:wake_march":
+        return ("wakemarch", None)
+    if key.startswith("S:mix"):
+        return ("mix", float(key[5:]))
+    if k == "S":
+        return ("sim", a)
+    return None                                                # ratio
+
+
+MARCHED = ("zpg", "apg", "wakemarch", "mix")                   # 'mix' is marched on the sigma paths only
+
+
+def is_marched(col, kind):
+    p = SC.resolve(COLS[col])["path"]
+    if kind in ("zpg", "apg", "wakemarch"):
+        return True
+    if kind == "mix":
+        return p in ("sigma", "komega", "sa")                  # r52: unify.mixing_layer, kl: mixing_layer_kl (pseudo-time)
+    return False
+
+
+def jobs_for(col):
+    """(kind, case) jobs this column runs on the in-scope rows (rows with no solver on the path are left out by the
+    scorer itself: _job returns None)."""
+    J = []
+    for r in ROWS:
+        j = job_of(r.key)
+        if j and j not in J:
+            J.append(j)
+    return J
+
+
+# ------------------------------------------------------------------------------------------------
+# configurations
+# ------------------------------------------------------------------------------------------------
+# R1 cap multipliers (every listed loop x10; loop names as recorded by the solvers, src/turbmom/numerics.py)
+R1_LOOPS = ("rans1d.solve", "komega.solve", "sa.solve", "sigma.parallel", "sigma.parallel_komega", "sigma.march",
+            "bl.march", "klbl.march", "klwidth.solve", "cpflow.solve", "sigma.similarity", "unify.symmetric",
+            "unify.mixing_layer", "sigma.mixing_layer_kl", "brentq")
+R1_MULT = {k: 10 for k in R1_LOOPS}
+# configured R1 caps (absolute, R106.md R1 list), by loop and, for the similarity, by closure
+R1_CAPS = {"rans1d.solve": 2000, "komega.solve": 400000, "sa.solve": 4000000, "sigma.parallel": 2000000,
+           "sigma.parallel_komega": 400000, "sigma.march": 500, "bl.march": 400, "klbl.march": 800,
+           "klwidth.solve": 30000, "cpflow.solve": 60000, "unify.symmetric": 9000, "unify.mixing_layer": 4000000,
+           "sigma.mixing_layer_kl": 2000000, "brentq": 1000,
+           ("sigma.similarity", "principle"): 15000, ("sigma.similarity", "komega"): 30000,
+           ("sigma.similarity", "sa"): 40000, ("sigma.similarity", "kl"): 30000}
+# loops with a fixed count or a fixed cap that R1 does not vary (R106.md R1)
+FIXED_LOOPS = ("sigma.similarity.bisection", "klbl.startup")
+
+# R2y grids (same end points; R106.md R2y): grid parameter n passed to each grid function
+R2Y = dict(par_n_path={"sigma": 1199, "r52": 1199, "komega": 799, "sa": 799}, bl_n=639, klbl_n=639,
+           sim_n=2001, kkh_n=2401, r52_ml_n=2401, mix_n=1601, kl_n=3199, kl_sim_n=4001, kl_mix=(4801, 9601),
+           r52_nxi=12000, r52_max_step=1e-3, wm_y=(601, 599))
+R2X = dict(zpg_dx=0.01, apg_dx=0.01, wm_dx=0.005, mix_dx=0.005)
+RW = dict(par_n_path={"komega": 799, "sa": 799}, par_yp1={"komega": 0.025, "sa": 0.025})
+RN = dict(bl_edge="interp")
+
+# primary grid parameters (what the scorer passes today; the knob check's reference for R0/R1)
+PRIM_GRID = dict(par_n_path={"sigma": 600, "r52": 600, "komega": 400, "sa": 400}, bl_n=320, klbl_n=320,
+                 sim_n=1001, kkh_n=1201, r52_ml_n=1201, mix_n=801, kl_n=1600, kl_sim_n=2001, kl_mix=(2401, 4801),
+                 r52_nxi=6000, r52_max_step=2e-3, wm_y=(301, 300), zpg_dx=0.02, apg_dx=0.02, wm_dx=0.01, mix_dx=0.01,
+                 par_yp1=0.05, bl_edge="node")
+
+
+def config(name):
+    """(cfg, mult): the scorecard cfg (PRIMARY plus the R106 options) and the cap multipliers."""
+    if name == "R0":
+        return dict(PRIMARY), {}
+    if name == "R1":
+        return dict(PRIMARY), dict(R1_MULT)
+    if name == "R2y":
+        return dict(PRIMARY, **R2Y), dict(R1_MULT)
+    if name == "R2x":
+        return dict(PRIMARY, **R2X), dict(R1_MULT)
+    if name == "R2xy":
+        return dict(PRIMARY, **R2Y, **R2X), dict(R1_MULT)
+    if name == "Rn":
+        return dict(PRIMARY, **RN), dict(R1_MULT)
+    if name == "Rw":
+        return dict(PRIMARY, **RW), dict(R1_MULT)
+    if name == "R5":
+        return dict(PRIMARY), dict(R1_MULT)
+    raise ValueError(name)
+
+
+def expected(name, col, kind):
+    """Configured knob values for one job: dict(grid n per loop family, first-cell parameter, step, edge)."""
+    path = SC.resolve(COLS[col])["path"]
+    g = dict(PRIM_GRID)
+    g["par_n"] = PRIM_GRID["par_n_path"].get(path)
+    if name in ("R2y", "R2xy"):
+        g.update({k: v for k, v in R2Y.items() if k != "par_n_path"}); g["par_n"] = R2Y["par_n_path"].get(path)
+    if name in ("R2x", "R2xy"):
+        g.update(R2X)
+    if name == "Rw":
+        g["par_n"] = RW["par_n_path"].get(path, g["par_n"]); g["par_yp1"] = RW["par_yp1"].get(path, 0.05)
+    if name == "Rn":
+        g["bl_edge"] = "interp"
+    return g
+
+
+# ------------------------------------------------------------------------------------------------
+# job runner (in the worker)
+# ------------------------------------------------------------------------------------------------
+def run_job(col, kind, case, cfg, mult, init=None, save=False, freeze=None):
+    """Run one scorer job (SC._call, so errors are reported, not hidden) with the R106 numerics options set in this
+    process; returns (result dict, loop records, saved states)."""
+    os.environ.setdefault("OMP_NUM_THREADS", "1")
+    NUM.reset(mult=mult, record=True, init=init, save=save, params=({"cpflow.freeze": freeze} if freeze else None))
+    m = SC.resolve(COLS[col])
+    _, r = SC._call(m, kind, case, cfg)
+    rec, st = NUM.collect()
+    NUM.reset()
+    return r, rec, st
+
+
+def _arr(x):
+    if isinstance(x, np.ndarray):
+        return x.tolist()
+    if isinstance(x, (np.floating, np.integer)):
+        return x.item()
+    if isinstance(x, dict):
+        return {k: _arr(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_arr(v) for v in x]
+    return x
+
+
+def jsonable(x):
+    return _arr(x)
+
+
+def row_values(col, raw):
+    """Scorer's values() on the raw job results of one column: {row key: (value, note)}."""
+    return SC.values(raw)
+
+
+def load(name):
+    p = V / f"turbmom_r106_{name}.json"
+    return json.loads(p.read_text()) if p.exists() else None

@@ -1,0 +1,126 @@
+Result 106: SEEN cells (written from committed files at the base commit before any R106 run)
+base commit c44ceff52451b27c264c4c5974ddaacc8789adc9
+in-scope rows: 69 (bar rows without the wall jet, the KKH moving-wall rows and the separated rows); columns: Principle, k-w 2006, S-A, Result 61, K1, K2 c1.0, K2B c1.0
+
+1. Seen cells per column (reasons)
+   Principle:
+     zpg:1007               [-6.3% ✗] R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped
+     zpg:1421               [-5.3% ✗] R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped
+     zpg:2001               [-3.5% ✗] R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped
+     zpg:2537               [-2.2% ✓] R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped
+     zpg:3032               [-1.5% ✓] R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped
+     zpg:3274               [-0.9% ✓] R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped
+     zpg:3626               [-0.7% ✓] R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped
+     zpg:3969               [-0.2% ✓] R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped
+     zpg:4061               [-0.1% ✓] R106.md scratch diagnostic: Principle ZPG 80/3529 steps capped
+     apg:b2n:1500           [-8.4%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     apg:b2n:1800           [-7.2%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     apg:b2n:2100           [-7.2%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     apg:b2n:2300           [-6.1%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     apg:m13n:600           [-18.8%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     apg:m16n:600           [-21.8%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     apg:m16n:1500          [-7.8%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     apg:m16n:1800          [-7.4%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     apg:m16n:2300          [-8.4%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     apg:m18n:600           [-21.2%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     apg:m18n:1500          [-5.1%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     apg:m18n:1800          [-4.1%† ✓] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     apg:m18n:2300          [-8.8%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     S:mix0                 [0.0769† ✓] † in committed table; not_grid_ok (turbmom_scorecard_k.json); turbmom_scorecard_mlconv.json; R106.md: Principle mixing layer r = 0, 0.0769 -> 0.0702 at n 2401
+     S:mix0.6               [0.0580 ✗] turbmom_scorecard_mlconv.json
+     S:mix0.9               [0.0580 ✗] turbmom_scorecard_mlconv.json
+   k-w 2006:
+     apg:b2n:600            [-10.9%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     apg:m13n:600           [-11.7%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     apg:m16n:600           [-10.5%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     apg:m16n:1500          [+12.8%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     apg:m18n:600           [-10.0%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json); R106.md scratch diagnostic: k-w APG m18n 69/88 steps capped
+     apg:m18n:1500          [+20.6%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json); R106.md scratch diagnostic: k-w APG m18n 69/88 steps capped
+     apg:m18n:1800          [+22.6%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json); R106.md scratch diagnostic: k-w APG m18n 69/88 steps capped
+     apg:m18n:2100          [+23.4%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json); R106.md scratch diagnostic: k-w APG m18n 69/88 steps capped
+     apg:m18n:2300          [+14.0% ✗] R106.md scratch diagnostic: k-w APG m18n 69/88 steps capped
+     S:plane_jet            [0.1069* ✓] * in committed table; R106.md: every k-w similarity cell starred
+     S:round_jet            [0.0913* ✓] * in committed table; R106.md: every k-w similarity cell starred
+     S:plane_wake           [0.1103* ✗] * in committed table; R106.md: every k-w similarity cell starred
+     S:mix0                 [0.1338† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json); turbmom_scorecard_mlconv.json; R106.md: k-w mixing layer r = 0, 0.1338 -> 0.1315; R106.md scratch diagnostic: k-w r = 0 mixing layer 107/149 steps capped
+     S:mix0.6               [0.0458 ✗] turbmom_scorecard_mlconv.json
+     S:mix0.9               [0.0435 ✗] turbmom_scorecard_mlconv.json
+     ratio:wake_jet         [1.03* ✓] * in committed table
+     ratio:round_plane      [0.85* ✓] * in committed table
+   S-A:
+     zpg:1007               [-7.0% ✗] R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps
+     zpg:1421               [-4.4% ✗] R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps
+     zpg:2001               [-1.2%† ✓] † in committed table; not_grid_ok (turbmom_scorecard_k.json); R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps
+     zpg:2537               [+1.1%† ✓] † in committed table; not_grid_ok (turbmom_scorecard_k.json); R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps
+     zpg:3032               [+2.7%† ✓] † in committed table; not_grid_ok (turbmom_scorecard_k.json); R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps
+     zpg:3274               [+3.8%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json); R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps
+     zpg:3626               [+4.6%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json); R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps
+     zpg:3969               [+5.7%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json); R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps
+     zpg:4061               [+6.0%† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json); R106.md scratch diagnostic: S-A bl.march at its cap on 99.9% of ZPG steps
+     S:round_jet            [0.3738*† ✗] * in committed table; † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     S:plane_wake           [0.3108*† ✗] * in committed table; † in committed table; not_grid_ok (turbmom_scorecard_k.json); R106.md: S-A plane wake 0.311 primary vs 0.058 coarse
+     S:mix0                 [0.1533† ✗] † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     ratio:wake_jet         [2.17*† ✗] * in committed table; † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+     ratio:round_plane      [2.61*† ✗] * in committed table; † in committed table; not_grid_ok (turbmom_scorecard_k.json)
+   Result 61:
+     zpg:1007               [-4.8% ✗] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     zpg:1421               [-3.6% ✗] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     zpg:2001               [-1.8% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     zpg:2537               [-0.6% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     zpg:3032               [-0.1% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     zpg:3274               [+0.5% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     zpg:3626               [+0.6% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     zpg:3969               [+1.1% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     zpg:4061               [+1.2% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:b1n:600            [-17.6% ✗] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:b1n:1500           [-2.9% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:b1n:1800           [-1.4% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:b1n:2100           [-0.9% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:b1n:2300           [-0.3% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:b2n:600            [-22.0% ✗] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:b2n:1500           [+1.3% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:b2n:1800           [+2.6% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:b2n:2100           [+2.6% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:b2n:2300           [+4.1% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:m13n:600           [-21.2% ✗] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:m13n:1500          [-1.7% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:m13n:1800          [-1.7% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:m13n:2100          [-1.4% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:m13n:2300          [-2.3% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:m16n:600           [-26.1% ✗] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:m16n:1500          [+4.4% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:m16n:1800          [+4.3% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:m16n:2100          [+4.0% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:m16n:2300          [+2.9% ✓] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:m18n:600           [-26.3% ✗] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:m18n:1500          [+10.4% ✗] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:m18n:1800          [+13.3% ✗] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:m18n:2100          [+13.9% ✗] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     apg:m18n:2300          [+6.7% ✗] R106.md: Result 61 boundary layers, primary vs coarse within 0.03%
+     S:plane_jet            [0.1052 ✓] turbmom_r61_free_converged.json
+     S:round_jet            [0.0855* ✗] * in committed table; turbmom_r61_free_converged.json; turbmom_r61_gridcheck_sim log; turbmom_r61_gridcheck_sim_r05 log
+     S:plane_wake           [0.0663* ✓] * in committed table; turbmom_r61_free_converged.json; turbmom_r61_gridcheck_sim log
+     S:mix0                 [0.0631 ✓] turbmom_scorecard_mlconv.json; turbmom_r61_free_converged.json
+     S:mix0.6               [0.0711 ✓] turbmom_scorecard_mlconv.json; turbmom_r61_free_converged.json
+     S:mix0.9               [0.0721 ✓] turbmom_scorecard_mlconv.json; turbmom_r61_free_converged.json
+     ratio:wake_jet         [0.63* ✓] * in committed table; turbmom_r61_free_converged.json
+     ratio:round_plane      [0.81* ✗] * in committed table; turbmom_r61_free_converged.json
+   K1:
+   K2 c1.0:
+   K2B c1.0:
+
+2. Blind cells per column (in scope, with a committed value, not seen)
+   Principle: 44 blind: par:channel186, par:channel550, par:channel934, par:channel2000, par:channel4179, par:pipe496, par:pipe1132, par:pipe1972, par:pipe3027, par:pipe6008, par:pipe12055, par:open_channel181, par:open_channel541, par:open_channel994, par:open_channel1996, par:open_channel3009, par:open_channel6010, par:couette170, par:couette258, par:couette509, par:couette989, par:couette1033, par:couette1975, kkh:CP1:fixed, kkh:CP2:fixed, kkh:CP3:fixed, apg:b1n:600, apg:b1n:1500, apg:b1n:1800, apg:b1n:2100, apg:b1n:2300, apg:b2n:600, apg:m13n:1500, apg:m13n:1800, apg:m13n:2100, apg:m13n:2300, apg:m16n:2100, apg:m18n:2100, S:plane_jet, S:round_jet, S:plane_wake, S:wake_march, ratio:wake_jet, ratio:round_plane
+   k-w 2006: 52 blind: par:channel186, par:channel550, par:channel934, par:channel2000, par:channel4179, par:pipe496, par:pipe1132, par:pipe1972, par:pipe3027, par:pipe6008, par:pipe12055, par:open_channel181, par:open_channel541, par:open_channel994, par:open_channel1996, par:open_channel3009, par:open_channel6010, par:couette170, par:couette258, par:couette509, par:couette989, par:couette1033, par:couette1975, kkh:CP1:fixed, kkh:CP2:fixed, kkh:CP3:fixed, zpg:1007, zpg:1421, zpg:2001, zpg:2537, zpg:3032, zpg:3274, zpg:3626, zpg:3969, zpg:4061, apg:b1n:600, apg:b1n:1500, apg:b1n:1800, apg:b1n:2100, apg:b1n:2300, apg:b2n:1500, apg:b2n:1800, apg:b2n:2100, apg:b2n:2300, apg:m13n:1500, apg:m13n:1800, apg:m13n:2100, apg:m13n:2300, apg:m16n:1800, apg:m16n:2100, apg:m16n:2300, S:wake_march
+   S-A: 52 blind: par:channel186, par:channel550, par:channel934, par:channel2000, par:channel4179, par:pipe496, par:pipe1132, par:pipe1972, par:pipe3027, par:pipe6008, par:pipe12055, par:open_channel181, par:open_channel541, par:open_channel994, par:open_channel1996, par:open_channel3009, par:open_channel6010, par:couette170, par:couette258, par:couette509, par:couette989, par:couette1033, par:couette1975, apg:b1n:600, apg:b1n:1500, apg:b1n:1800, apg:b1n:2100, apg:b1n:2300, apg:b2n:600, apg:b2n:1500, apg:b2n:1800, apg:b2n:2100, apg:b2n:2300, apg:m13n:600, apg:m13n:1500, apg:m13n:1800, apg:m13n:2100, apg:m13n:2300, apg:m16n:600, apg:m16n:1500, apg:m16n:1800, apg:m16n:2100, apg:m16n:2300, apg:m18n:600, apg:m18n:1500, apg:m18n:1800, apg:m18n:2100, apg:m18n:2300, S:plane_jet, S:wake_march, S:mix0.6, S:mix0.9
+   S-A: no solver on this path ('–'): kkh:CP1:fixed, kkh:CP2:fixed, kkh:CP3:fixed
+   Result 61: 26 blind: par:channel186, par:channel550, par:channel934, par:channel2000, par:channel4179, par:pipe496, par:pipe1132, par:pipe1972, par:pipe3027, par:pipe6008, par:pipe12055, par:open_channel181, par:open_channel541, par:open_channel994, par:open_channel1996, par:open_channel3009, par:open_channel6010, par:couette170, par:couette258, par:couette509, par:couette989, par:couette1033, par:couette1975, kkh:CP1:fixed, kkh:CP2:fixed, kkh:CP3:fixed
+   Result 61: no solver on this path ('–'): S:wake_march
+   K1: 43 blind: par:channel186, par:channel550, par:channel934, par:channel2000, par:channel4179, par:pipe496, par:pipe1132, par:pipe1972, par:pipe3027, par:pipe6008, par:pipe12055, par:open_channel181, par:open_channel541, par:open_channel994, par:open_channel1996, par:open_channel3009, par:open_channel6010, par:couette170, par:couette258, par:couette509, par:couette989, par:couette1033, par:couette1975, kkh:CP1:fixed, kkh:CP2:fixed, kkh:CP3:fixed, zpg:1007, zpg:1421, zpg:2001, zpg:2537, zpg:3032, zpg:3274, zpg:3626, zpg:3969, zpg:4061, S:plane_jet, S:round_jet, S:plane_wake, S:mix0, S:mix0.6, S:mix0.9, ratio:wake_jet, ratio:round_plane
+   K1: no solver on this path ('–'): apg:b1n:600, apg:b1n:1500, apg:b1n:1800, apg:b1n:2100, apg:b1n:2300, apg:b2n:600, apg:b2n:1500, apg:b2n:1800, apg:b2n:2100, apg:b2n:2300, apg:m13n:600, apg:m13n:1500, apg:m13n:1800, apg:m13n:2100, apg:m13n:2300, apg:m16n:600, apg:m16n:1500, apg:m16n:1800, apg:m16n:2100, apg:m16n:2300, apg:m18n:600, apg:m18n:1500, apg:m18n:1800, apg:m18n:2100, apg:m18n:2300, S:wake_march
+   K2 c1.0: 34 blind: par:channel186, par:channel550, par:channel934, par:channel2000, par:channel4179, par:pipe496, par:pipe1132, par:pipe1972, par:pipe3027, par:pipe6008, par:pipe12055, par:open_channel181, par:open_channel541, par:open_channel994, par:open_channel1996, par:open_channel3009, par:open_channel6010, zpg:1007, zpg:1421, zpg:2001, zpg:2537, zpg:3032, zpg:3274, zpg:3626, zpg:3969, zpg:4061, S:plane_jet, S:round_jet, S:plane_wake, S:mix0, S:mix0.6, S:mix0.9, ratio:wake_jet, ratio:round_plane
+   K2 c1.0: no solver on this path ('–'): par:couette170, par:couette258, par:couette509, par:couette989, par:couette1033, par:couette1975, kkh:CP1:fixed, kkh:CP2:fixed, kkh:CP3:fixed, apg:b1n:600, apg:b1n:1500, apg:b1n:1800, apg:b1n:2100, apg:b1n:2300, apg:b2n:600, apg:b2n:1500, apg:b2n:1800, apg:b2n:2100, apg:b2n:2300, apg:m13n:600, apg:m13n:1500, apg:m13n:1800, apg:m13n:2100, apg:m13n:2300, apg:m16n:600, apg:m16n:1500, apg:m16n:1800, apg:m16n:2100, apg:m16n:2300, apg:m18n:600, apg:m18n:1500, apg:m18n:1800, apg:m18n:2100, apg:m18n:2300, S:wake_march
+   K2B c1.0: 34 blind: par:channel186, par:channel550, par:channel934, par:channel2000, par:channel4179, par:pipe496, par:pipe1132, par:pipe1972, par:pipe3027, par:pipe6008, par:pipe12055, par:open_channel181, par:open_channel541, par:open_channel994, par:open_channel1996, par:open_channel3009, par:open_channel6010, zpg:1007, zpg:1421, zpg:2001, zpg:2537, zpg:3032, zpg:3274, zpg:3626, zpg:3969, zpg:4061, S:plane_jet, S:round_jet, S:plane_wake, S:mix0, S:mix0.6, S:mix0.9, ratio:wake_jet, ratio:round_plane
+   K2B c1.0: no solver on this path ('–'): par:couette170, par:couette258, par:couette509, par:couette989, par:couette1033, par:couette1975, kkh:CP1:fixed, kkh:CP2:fixed, kkh:CP3:fixed, apg:b1n:600, apg:b1n:1500, apg:b1n:1800, apg:b1n:2100, apg:b1n:2300, apg:b2n:600, apg:b2n:1500, apg:b2n:1800, apg:b2n:2100, apg:b2n:2300, apg:m13n:600, apg:m13n:1500, apg:m13n:1800, apg:m13n:2100, apg:m13n:2300, apg:m16n:600, apg:m16n:1500, apg:m16n:1800, apg:m16n:2100, apg:m16n:2300, apg:m18n:600, apg:m18n:1500, apg:m18n:1800, apg:m18n:2100, apg:m18n:2300, S:wake_march
+
+total: 98 seen cells, 285 blind cells
