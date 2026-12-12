@@ -1,0 +1,6 @@
+Pressure-projected exchange: inactive polarization zero; active polarization g(m).
+Probe diagonal 116/51; off-diagonal row-sum bound 122/341.
+Explicit four-scale pair: stress, dissipation and one probe matched.
+Maximum remaining probe contrast (before dividing by N): 2.32063026
+Truncating to 0 neighboring scales: uniform error constant 122/341
+Truncating to 1 neighboring scales: uniform error constant 61/174592

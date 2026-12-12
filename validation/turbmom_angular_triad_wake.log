@@ -1,0 +1,12 @@
+predicted limiting width-acceleration difference divided by N: 36/169
+N= 2: difference 0.41584008, ratio 0.20792004, error 5.098e-03
+N= 4: difference 0.84696225, ratio 0.21174056, error 1.277e-03
+N= 8: difference 1.70158626, ratio 0.21269828, error 3.195e-04
+N=16: difference 3.40700598, ratio 0.21293787, error 7.988e-05
+N=32: difference 6.81592900, ratio 0.21299778, error 1.997e-05
+N=64: difference 13.63281657, ratio 0.21301276, error 4.993e-06
+N=4 physical-grid check: difference 0.84696225, centre derivative zero within tolerance
+positive modes (2, 3, 5): first allowed odd order through 9 = 3
+positive modes (1, 4): first allowed odd order through 9 = 5
+positive modes (2, 5): first allowed odd order through 9 = 7
+positive modes (1, 3, 5): first allowed odd order through 9 = None

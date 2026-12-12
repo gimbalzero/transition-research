@@ -1,0 +1,21 @@
+sign +1: divergence residual: 0
+sign +1: mean u residual: 0
+sign +1: mean v residual: 0
+sign +1: u^2 residual: 0
+sign +1: v^2 residual: 0
+sign +1: shear residual: 0
+sign -1: divergence residual: 0
+sign -1: mean u residual: 0
+sign -1: mean v residual: 0
+sign -1: u^2 residual: 0
+sign -1: v^2 residual: 0
+sign -1: shear residual: 0
+mean time-derivative difference at half-width residual: 0
+width-rate difference residual: 0
+width-rate difference: 2*A_h**2*a*k/deficit_slope
+cross-harmonic orthogonality residual: 0
+cross-harmonic orthogonality residual: 0
+cross-harmonic orthogonality residual: 0
+cross-harmonic orthogonality residual: 0
+sign +1: total shear with common second mode residual: 0
+sign -1: total shear with common second mode residual: 0

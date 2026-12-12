@@ -1,0 +1,8 @@
+Exact transform, short-time coefficient 1 and long-time memory 13/1512 verified.
+Predicted fourth-moment split at t=1: 0.0375869730
+degree=16 radius=12 nodes=24 sign=+1 moments=1.525102450 PDE=1.525102450
+degree=16 radius=12 nodes=24 sign=-1 moments=1.529908828 PDE=1.529908828
+Fourth-moment split 0.0375869730, half-width split -0.004806379
+degree=22 radius=20 nodes=40 sign=+1 moments=1.525102450 PDE=1.525102450
+degree=22 radius=20 nodes=40 sign=-1 moments=1.529908828 PDE=1.529908828
+Fourth-moment split 0.0375869730, half-width split -0.004806379

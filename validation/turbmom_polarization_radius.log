@@ -1,0 +1,10 @@
+Matched wavevector energies, directional polarization and one-point stresses.
+Initial uv curvature A: 2020/363; B: -488/363
+Polarization-exchange kernel on the same ray: -24*m**2*(m**2 - 3)/((m**2 - 2*m + 3)*(m**2 + 2*m + 3))
+Matching the dissipation tensor as well: curvature difference 16/11
+Independent 3-D projected-grid calculation A: +5.56473829
+Independent 3-D projected-grid calculation B: -1.34435262
+Moment matches through radius power 2: nonzero exact response 80/33
+Moment matches through radius power 4: nonzero exact response 280/99
+Moment matches through radius power 6: nonzero exact response -31360/1881
+Scaled oblique-mode exchange law: exact checks passed.

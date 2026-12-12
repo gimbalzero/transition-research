@@ -1,0 +1,6 @@
+sign +1: pair energy rates 11/50, -11/50, 0
+sign +1: every shell energy rate zero, enstrophy rate 0
+sign +1: stress rate -44/125; grid check -0.352000
+sign -1: pair energy rates -11/50, 11/50, 0
+sign -1: every shell energy rate zero, enstrophy rate 0
+sign -1: stress rate 44/125; grid check +0.352000

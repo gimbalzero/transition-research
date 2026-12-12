@@ -1,0 +1,8 @@
+a=0.0001 sign=+1 cutoff=3 modes=100 cubic=-2.30666667 centre=-2.30666660 radius=3.448e-01
+a=0.0001 sign=+1 cutoff=5 modes=146 cubic=-2.30666667 centre=-2.30666660 radius=9.469e-06
+a=0.0001 sign=-1 cutoff=3 modes=100 cubic=0.58222222 centre=0.58222220 radius=3.701e-01
+a=0.0001 sign=-1 cutoff=5 modes=146 cubic=0.58222222 centre=0.58222220 radius=8.862e-06
+a=0.02 sign=+1 cutoff=3 modes=170 cubic=-2.30666667 centre=-2.30454114 radius=3.651e-01
+a=0.02 sign=+1 cutoff=5 modes=570 cubic=-2.30666667 centre=-2.30453704 radius=3.982e-05
+a=0.02 sign=-1 cutoff=3 modes=170 cubic=0.58222222 centre=0.58156645 radius=3.925e-01
+a=0.02 sign=-1 cutoff=5 modes=572 cubic=0.58222222 centre=0.58157199 radius=4.371e-05
