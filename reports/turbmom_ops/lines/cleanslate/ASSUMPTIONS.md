@@ -309,3 +309,245 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
    A37 written out for the 2-D families in [A37_two_dimensional_freedom.md](A37_two_dimensional_freedom.md) (exact,
    symbolic check `sketches/a37_check.py`).
 
+7. 2026-12-12, two tests frozen (scripts committed with this amendment; each runs once after the coordinator's
+   acknowledgement). Screen-grade.
+
+   **T5b (A16 with declared non-local inputs u_τ, h; A23): re-freeze of the defective T5.** Identical to T5 except
+   that dU⁺/dy⁺ is tabulated: Lee-Moser mean column 4; Hoyas-Jiménez column 7 (−Ω_z⁺, equal to dU⁺/dy⁺ in parallel
+   flow, sign normalised to positive). The balance-derived shear is printed beside it, for information only. Same
+   points, D, pass (D ≤ 0.10 everywhere) and fail (D ≥ 0.30 anywhere), and the same 2% resolution rule.
+   *Disclosure:* T5's log shows the balance-derived G for all five cases. The tabulated-shear G was seen only for
+   Lee-Moser 1000 and 5200 at a few heights (T1 log), and for Lee-Moser at y/h = 0.5 through T5's information line.
+
+   **T7 (A37 §3; A19). Is the torque in a separation bubble the thin-layer torque, and does a scalar eddy viscosity
+   give the normal-stress difference there?**
+   - *Data:* `data/periodic_hills_parameterized_xiao2020` (29 DNS at Re_H 5600). Each case has 21 vertical columns
+     at x_sep + kL/20 across the main bubble, as its README defines it, on a shared Cartesian y grid.
+   - *Reduction:* columns k = 2…18. x-derivatives use three-point non-uniform differences with columns k ± 1, each
+     interpolated linearly onto column k's y points. y-derivatives use centred differences.
+   - *Region:* y ≥ (first fluid point + 0.05 H) and \|u'v'\| ≥ 0.1 × the column's maximum.
+   - *(a) Thin-layer torque:* per case, F_N = rms(∂_xy(u'u' − v'v'))/rms(∂_yy u'v') and
+     F_x = rms(∂_xx u'v')/rms(∂_yy u'v').
+     - *Pass:* median over the 29 cases F_N ≤ 0.10 and F_x ≤ 0.10. In that case the bubble's torque is thin-layer
+       and A37 §3's concern does not bite in these flows.
+     - *Fail:* median F_N ≥ 0.30. In that case N carries a leading share of the torque, which no parallel row
+       constrains.
+   - *(b) Boussinesq N:* ν_t = −u'v'/(∂_yU + ∂_xV), taken at points where \|∂_yU + ∂_xV\| ≥ 0.1 × the column's
+     maximum in the region. N_B = −4ν_t ∂_xU. Per case, E = rms(N_B − N)/rms(N).
+     - *Pass:* median E ≤ 0.30.
+     - *Fail:* median E ≥ 0.70.
+   - *Resolution:* recompute with neighbours k ± 2 (columns 3…17) and every other y point. A median that changes by
+     more than 20% makes that sub-test inconclusive. The 20% tolerance is declared because second derivatives are
+     taken on columns about 0.2 H apart.
+   - *Nothing in the Xiao columns has been looked at except their layout:* column count, x positions and the shared
+     y grid of one case.
+
+   **Wake mean profiles (T6).** Per the coordinator, "same mean shape" for the MRE pair should not rest on a README.
+   Asked the coordinator whether the mean-deficit profiles (MRE fig. 4 or the source database) can be obtained
+   lawfully and digitised; T6's A15 reading stays conditional until then.
+
+8. 2026-12-12. **T7 withdrawn before it was run** (it was frozen at c75dcd6 and never acknowledged or executed; the
+   script is kept, marked withdrawn). Reason: the coordinator's freeze requirements for the torque test (19:29 UTC)
+   crossed with T7's freeze. They ask for (1) a stated formation of T and a resolution rule, with an integrated form
+   preferred; (2) a comparison of the data's T against the T a scalar eddy viscosity implies on the same mean field,
+   with ν_t from the data's own τ_xy and strain; (3) regions graded separately; (4) a statement of what a fail would and
+   would not mean. T7 met (1) only pointwise, compared N rather than T, and pooled regions. T5b (amendment 7) stands
+   unchanged. Perot & Moin (1996) read in full before this freeze; cited in `A37_two_dimensional_freedom.md`. Their
+   notation: T = ∇²ψ₃, R_ij = ⟨u'_i u'_j⟩.
+
+   **T7r (A37 §3; A19), replacing T7.** Script `sketches/t7r_cell_torque_hills.py`, committed with this amendment.
+   Before freezing it was smoke-tested only on synthetic columns, with no committed data read.
+   - *Formation (integrated, first derivatives only).* Over a cell [x_j, x_{j+2}] × [y₁, y₂]:
+     - I_N = N(j+2, y₂) − N(j+2, y₁) − N(j, y₂) + N(j, y₁), with N = R₁₁ − R₂₂;
+     - I_yy = ∫[R₁₂,y(x, y₂) − R₁₂,y(x, y₁)] dx (trapezoid on columns j, j+1, j+2);
+     - I_xx = ∫[R₁₂,x(x_{j+2}, y) − R₁₂,x(x_j, y)] dy, with R₁₂,x centred from columns j ± 1;
+     - I_T = I_N + I_yy − I_xx = ∬T dA exactly.
+   - *Scalar eddy viscosity on the same mean field.* At each cell corner, ν_t = −R₁₂/(U,y + V,x) and
+     N_B = −4ν_t U,x; I_NB is the corner sum of N_B. Its R₁₂ is the data's by construction, so its cell torque differs
+     from the data's only by I_NB − I_N. The test therefore isolates the N-R₁₂ relation, not the level of ν_t. A cell
+     enters (b) only if all four corners have \|U,y + V,x\| ≥ 0.1 × the maximum of column j+1.
+   - *Data and cells.* `data/periodic_hills_parameterized_xiao2020`, 29 DNS at Re_H 5600, 21 columns over the main
+     bubble. x-edges at columns j and j+2 (j = 2…16). Cells are 0.2 H tall, stacked from 0.05 H above the highest
+     first fluid point of the nearby columns. A cell is kept if \|R₁₂\| at its centre is at least 0.1 × the column
+     maximum.
+   - *Regions*, by the sign of U at the cell centre:
+     - separated shear layer (U ≥ 0);
+     - recirculation (U < 0);
+     - recovery: **not covered**. No committed columns lie downstream of reattachment at this spacing; the Krank
+       stations are 1 H apart, Le-Moin-Kim has six stations, and the Coleman columns are about 1 Y apart. It is graded
+       "not covered".
+   - *Statistics* per case and region, counted only with at least 5 cells:
+     - F_N = rms I_N / rms I_yy;
+     - F_x = rms I_xx / rms I_yy;
+     - E = rms(I_NB − I_N) / rms I_T.
+     Each is graded on its median over cases.
+   - *(a) Thin-layer torque.* **Pass:** median F_N ≤ 0.10 and median F_x ≤ 0.10. **Fail:** median F_N ≥ 0.30.
+   - *(b) Scalar-eddy-viscosity torque.* **Pass:** median E ≤ 0.30. **Fail:** median E ≥ 0.70.
+   - *Resolution.* Two variants: (x) x-derivatives from columns j ± 2; (y) every other y point. A median that moves by
+     more than max(20% of itself, 0.02 absolute) under either variant makes that sub-test and region inconclusive.
+     The pointwise forms are not graded.
+   - *What a fail would mean, and would not.*
+     - (a) fail: in these bubbles the normal-stress difference supplies 30% or more of the torque. A rule validated
+       only on parallel and thin-layer rows has then not been tested on a leading part of what it puts into a
+       separated flow (A36, A37). This does **not** mean that such a rule fails the separated rows: its implied N may
+       happen to be right. Nor does it say anything about its shear-stress level.
+     - (b) fail: even with the exact ν_t level, the scalar eddy viscosity's choice of the free scalar puts a torque
+       error of 70% or more of the torque itself into the bubble. A thin-layer rule wrapped in a Boussinesq tensor
+       inherits that error. A fail does **not** say what the right N-R₁₂ relation is, and does not test any rule's
+       ν_t level.
+     - (b) pass: the alignment choice is adequate in the bubble, so a rule's 2-D error there lies in its ν_t level.
+     - (a) pass: A37 §3's concern does not bite in these flows.
+
+9. 2026-12-12, outcomes of the single runs of T5b and T7r. The coordinator acknowledged T5b and T7r at 19:33 UTC.
+   Scripts are at c75dcd6 (T5b) and 9357ab4 (T7r), unchanged; logs are in `sketches/`. All **screen-grade**. Perot &
+   Moin (1996) is cited in the A37 note under the register key `PerotMoin1996`.
+   - **T5b PASS** (A16 with declared non-local inputs u_τ and h; A23).
+     - Across channels at Re_τ 550, 950, 1000, 2000 and 5200 (two codes), G = ν_t/(u_τ h) spreads by
+       D = 5.9-9.3% at every y/h from 0.2 to 0.8. The largest spread is at y/h = 0.8.
+     - G rises from about 0.06 at y/h = 0.2 to about 0.08 at 0.4-0.5, then falls to 0.064-0.070 at 0.8.
+     - No resolution flag.
+     - The balance-derived shear printed beside the tabulated one confirms T5's defect: Lee-Moser 5200 is off by a
+       factor of 1.6-3.9, and Hoyas-Jiménez 2000 by up to 4.4 at y/h = 0.8.
+     - Row A23, restricted to ν_t in the plane channel, is **tested; it holds to 9%** over Re_τ 550-5200 at
+       0.2 ≤ y/h ≤ 0.8. With T1, this gives one picture: below y⁺ ≈ 120 the stress is a local function of
+       (y, |dU/dy|, ν); above, ν_t scales with u_τ h and is a function of y/h. At y/h ≈ 0.2 the two descriptions
+       overlap only at low Re_τ. Read across flows, T1 already shows that the outer function differs between channel,
+       pipe and Couette at equal y/δ, so the outer function is not universal across geometries.
+   - **T7r(a) thin-layer torque.**
+     - Recirculation: **FAIL.** Median F_N = 0.78 and F_x = 0.26 over 21 cases; resolution changes are 0.2% and 16%,
+       both within tolerance.
+     - U ≥ 0 region: PARTIAL by the frozen rule, with median F_N = 0.21 and F_x = 0.04 over 29 cases (changes 0.7%,
+       5%). **This region is not the separated shear layer alone.** A post-hoc diagnostic (`sketches/diag_t7r_mask.log`,
+       not part of the test) shows that the |R₁₂| ≥ 0.1 × column-maximum criterion keeps about half the points of the
+       upper half of the channel. Those points lie in the core and the upper-wall boundary layer, which is thin-layer,
+       so the U ≥ 0 statistic mixes that layer with the separated shear layer.
+     - So in the recirculation the normal-stress difference carries a torque of about 0.8 times the shear term's.
+       In the U ≥ 0 part of the flow taken as a whole it carries about 0.2 times. The separated shear layer on its own
+       is **not graded**.
+   - **T7r(b) scalar-eddy-viscosity torque: NOT EVALUATED.** The log prints "inconclusive (resolution)", but the
+     cause is different: the frozen corner mask admitted 0-1 cells per case. The diagnostic shows why. The column
+     maximum of \|U,y + V,x\| sits in the upper-wall boundary layer (for example U,y = −18.3 at y − y₀ = 3.02 in case
+     alph10-9-3036, against U,y ≈ 1.2 at the R₁₂ peak), so 10% of it excludes the whole bubble. This is a design
+     error in the frozen mask, of the same kind as T5's: a normalisation anchored to the wrong part of the flow. Rows
+     A19 and A37 §3(b) stay **untested**.
+   - Lesson for the line: before freezing, find where every max- or column-based normaliser actually sits in the data
+     layout (structure only, not values).
+
+10. 2026-12-12, **T7s frozen** (A37 §3; A19), a re-freeze of T7r after amendment 9. The script is
+    `sketches/t7s_cell_torque_lower_layer.py`. Before freezing it was smoke-tested on synthetic columns only. There
+    are two changes and one addition; everything else is as T7r.
+    - *Lower layer.* Cells must lie between 0.05 H above the highest first fluid point of the nearby columns and
+      y_top. Here y_top is the first height above column j+1's lower-half \|R₁₂\| peak where \|R₁₂\| falls below
+      0.1 × that peak. A cell is kept if \|R₁₂\| at its centre is at least 0.1 × the lower-half peak. This removes
+      the core and the upper-wall layer.
+    - *Mask for (b).* All four corners need \|U,y + V,x\| ≥ 0.1 × \|U,y + V,x\| at column j+1's lower-half R₁₂
+      peak, i.e. the shear layer's own strain.
+    - *Added, ungraded:* the median over cases of rms(I_TB)/rms(I_T) and of corr(I_TB, I_T), per region, where
+      I_TB = I_T − I_N + I_NB.
+    - *Statistics and thresholds* are unchanged.
+      - (a) pass: median F_N ≤ 0.10 and median F_x ≤ 0.10. Fail: median F_N ≥ 0.30.
+      - (b) pass: median E ≤ 0.30. Fail: median E ≥ 0.70. If fewer than 5 cases have at least 5 valid cells,
+        (b) is "not evaluated".
+      - Resolution: the T7r rule.
+      - Regions: separated shear layer (U ≥ 0, within the lower layer); recirculation (U < 0); recovery not covered.
+    - *Disclosure.* The T7r log showed per-case F_N and F_x for the recirculation and for the mixed U ≥ 0 region.
+      T7s(a) for the recirculation is therefore close to a re-grade of a seen number; the lower-layer cut barely
+      touches the U < 0 cells. T7s(a) for the separated shear layer and the whole of T7s(b) have not been seen.
+
+11. 2026-12-12. **T7s (ff14ab7) withdrawn without being run.** The coordinator did not acknowledge it: it crossed with
+    the coordinator's three conditions and failed the second, because it cut and kept cells by \|R₁₂\|, the quantity
+    under test, which biases F_N downward by construction. The script is kept, unrun. Two defective tests in a row
+    (T5, T7r(b)) are taken as the signal to slow down: one freeze, validated on manufactured fields first.
+
+    **T7u (A37 §3; A19), SEMI-BLIND.** Before this freeze the following had been seen: the data layout; the
+    mean-velocity structure of four cases (`sketches/struct_t7u_mean.log`: the lower-layer maximum of the mean strain
+    sits inside the shear layer, above U = 0); and the T7r statistics, including the recirculation F_N = 0.78.
+    Script: `sketches/t7u_cell_torque.py`.
+    - *Formation:* as T7r (cell integrals, first derivatives only, in Perot & Moin's notation), with two changes.
+      I_yy uses Simpson's rule on the three non-uniform columns, and x-derivatives use the three-point non-uniform
+      formula. Both changes came out of the synthetic check below.
+    - *Region (mean velocity and geometry only):* the lower layer of column j+1 runs from its first fluid point
+      + 0.05 H up to y_Um. y_Um is the height of the maximum of U over [first fluid point + 0.05 H, first fluid
+      point + half the column height]. Cells are 0.2 H tall, stacked while y₂ ≤ y_Um, and every one is kept. They are
+      split by the sign of U at the cell centre into separated shear layer (U ≥ 0) and recirculation (U < 0).
+      Recovery is not covered.
+    - *Mask for (b):* all four corners need \|U,y + V,x\| ≥ 0.1 × the maximum of \|U,y + V,x\| over column j+1's
+      lower layer (the mean strain).
+    - *Statistics, thresholds and resolution rule:* as T7r and T7s.
+      - (a) pass: median F_N ≤ 0.10 and median F_x ≤ 0.10. Fail: median F_N ≥ 0.30.
+      - (b) pass: median E ≤ 0.30. Fail: median E ≥ 0.70. If fewer than 5 cases have at least 5 valid cells, (b)
+        is "not evaluated".
+      - Ungraded lines: rms(I_TB)/rms(I_T) and corr(I_TB, I_T).
+      - Resolution: s = 2, and every other y point; a change of more than max(20%, 0.02) makes the sub-test
+        inconclusive.
+    - *Precondition, built into the script:* T7u runs only if `t7u_synthetic_check.log` ends in "SYNTHETIC CHECK:
+      PASS".
+
+    **Synthetic validation** (`sketches/t7u_synthetic_check.py` and `.log`, part of this freeze).
+    - *Fields.* Manufactured on the 29 cases' real column layouts (x positions and y grids only):
+      - mean flow from a stream function, so continuity holds exactly;
+      - shear-layer sharpness a = 3 and a = 8 (\|U_y\| up to about 8, like the steep α = 0.5 hills);
+      - field 1: an exact scalar eddy viscosity;
+      - field 2: the same, plus an imposed normal-stress difference D.
+      Reference values are the exact cell integrals of the analytic fields.
+    - *History, kept in the repository.*
+      - v1 FAILED at a = 8 (`t7u_synthetic_check_v1_FAIL.log`): the trapezoid I_yy biased F_N by +5.4%. Fixed with
+        Simpson's rule.
+      - v2 FAILED at a = 8 (`_v2_FAIL.log`). F_x was 12-14% low, the O(Δx²) limit on a sharp tilted layer with
+        columns 0.21 H apart. E on field 2 could not be resolved because the imposed D was at the method's own noise
+        floor. Fixed by the three-point non-uniform derivative and by sizing D so that E_ref is about 0.5-0.8, near
+        the grading lines.
+      - **Tolerance change for the coordinator to accept or reject:** the F_x tolerance went from max(10%, 0.01) to
+        **max(15%, 0.02 absolute)**, because F_x is graded only against 0.10. All other tolerances are unchanged.
+    - *v3 PASSES every check:*
+      - F_N within 0.6% of reference.
+      - F_x 5-14% low.
+      - E on the exact eddy-viscosity field 0.012-0.038, against ≤ 0.05.
+      - E on the imposed field within 7.4% of reference.
+      - Torque ratio on field 1: 0.973-0.996.
+    - *Known biases of the method, stated before the run:*
+      - F_x reads low by up to about 14% in sharp layers, a bias toward passing (a).
+      - E has a floor of about 0.04 on an exact Boussinesq field, so E ≤ 0.05 cannot be resolved.
+      - In sharp layers, an imposed E is recovered to within 7.4%, in the measured cases from below.
+    - *What a fail means:* as stated for T7r in amendment 8.
+
+12. 2026-12-12, outcome of the single run of T7u. Coordinator GO at 19:40 UTC. The F_x tolerance change was accepted,
+    with a near-line rule added: a graded F_x median within 15% of a line, or an E median within 8% of one, is
+    reported as inconclusive. Script at d61cc14, unchanged; log `sketches/t7u_cell_torque.log`. All **screen-grade
+    and semi-blind**. The verdicts below apply the frozen rules and then the near-line rule.
+    - **T7u(a), recirculation: FAIL.**
+      - Median F_N = 0.723 and F_x = 0.199 over 29 cases. Resolution variants: F_N 0.723 / 0.723; F_x 0.175 / 0.202.
+      - Neither F_x nor F_N is near a line.
+      - In the reversed-flow region, the normal-stress-difference torque is about 0.7 times the ∂_yy R₁₂ torque,
+        whatever the region rule (T7r gave 0.78).
+      - The cases split by geometry. The steep α = 0.5 hills give F_N 0.14-0.35 in their small recirculation cells,
+        the gentler hills 0.49-1.14.
+    - **T7u(a), separated shear layer (U ≥ 0, lower layer): PARTIAL.**
+      - Median F_N = 0.205 and F_x = 0.045 over 29 cases. Variants: F_N 0.205 / 0.208, F_x 0.048 / 0.045. Not near
+        a line.
+      - Here too the cases split by geometry. Most give F_N 0.15-0.29; the long steep α = 0.5 hills give 0.38-0.85.
+    - **T7u(b), separated shear layer: INCONCLUSIVE (resolution)**, by the frozen rule.
+      - Median E = 0.224, but the x-variant gives 0.286, a change of 0.062 against the allowed 0.045. The 0.286 is
+        also within 8% of the 0.30 pass line.
+      - Every variant is below the pass line.
+      - Ungraded: median rms(I_TB)/rms(I_T) = 1.05 and corr(I_TB, I_T) = 0.97. With ν_t taken from the data, the
+        scalar eddy viscosity reproduces the shear-layer torque to about 20-30% in rms.
+    - **T7u(b), recirculation: INCONCLUSIVE (resolution)**, by the frozen rule.
+      - Median E = 2.56; variants 4.35 (x) and 2.86 (y). Only 21 cases have enough valid cells.
+      - **Every variant lies at least 3.6 times above the 0.70 fail line.**
+      - Ungraded: rms(I_TB)/rms(I_T) = 2.37 and corr = 0.36. A pointwise scalar ν_t taken from the data gives a
+        reversed-flow torque more than twice the true one and weakly correlated with it.
+      - Caution: in the recirculation ν_t = −R₁₂/(U,y + V,x) divides by a weaker strain, so E there combines the
+        misalignment that A19 asserts away with the ill-conditioning of that division. The test does not separate
+        the two.
+    - **Recovery: not covered.**
+    - **Reading** (screen-grade, for the ledger, not a law).
+      - Rows A37 §3 and A19 are **tested in the recirculation and contradicted** there. The torque carried by the
+        normal-stress difference is of the same order as the shear term's. A scalar eddy viscosity, even at the
+        data's own ν_t level, does not reproduce that torque; resolution is not settled, but every variant is far
+        beyond the fail line.
+      - In the separated shear layer, N carries about 20% (most hills) to 85% (long steep hills) of the shear term,
+        and the Boussinesq choice tracks the torque to about 20-30%.
+      - So the part of a 2-D closure that no parallel or thin-layer row can test (A36, A37) is a leading-order part
+        of the reversed-flow region in these 29 flows.
+

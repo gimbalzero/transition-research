@@ -24,24 +24,16 @@ Opened 2026-12-12.
 - Coordinator's instruction: stay isolated until the next three tests are frozen; then read the negatives ledger and
   mark which rows the project already tested. A18 and A22 paper negatives are with the novelty check.
 
-## Next
+## Next (after T7u, amendment 12)
 
-T4-T6 frozen in ledger amendment 3, with exact rows A36 (the parallel-flow mean fixes −u'v' exactly, so A15 can be
-refuted there only through the normal stresses) and A37 (in 2-D the realised mean fixes the stress only up to one
-scalar field). T4: Couette 20π vs 100π (A8). T5: ν_t/(u_τ h) vs y/h across Re_τ 550-5200 (A16 with non-local inputs,
-A23). T6: forced vs unforced wake and mixing layer normal stresses after growth-rate scaling (A6, A34). Coordinator GO
-19:25 UTC; run once each (amendment 5, screen-grade): T4 PARTIAL (box changes the Couette core shear by ~8%, all
-else ≤ 3%); T5 defective (ill-conditioned reduction; A16/A23 untested; re-freeze needed); T6 wake FAIL (v'² 2.4× off
-after growth-rate scaling), mixing layer PARTIAL (±18%). Novelty: A18 N1, A22 N0; A36, A37 sent for checking.
+T7u (semi-blind, screen-grade) results:
+- (a) recirculation FAIL: the N torque is about 0.7 times the shear term's.
+- (a) separated shear layer PARTIAL: about 0.2 for most hills, up to 0.85 for the long steep ones.
+- (b) shear layer inconclusive by resolution: E 0.22-0.29, all below the pass line; torque ratio 1.05, correlation 0.97.
+- (b) recirculation inconclusive by resolution: every variant has E ≥ 2.5, against a fail line of 0.70.
 
-## Next
-
-Done: negatives ledger read and cross-referenced (amendment 6); A37 written out
-(`A37_two_dimensional_freedom.md`, symbolic check): in 2-D the stress acts on the mean velocity only through one
-scalar, the turbulent torque T = ∂xy(τxx−τyy) − (∂xx−∂yy)τxy; Airy stresses are invisible; thin layers see only τxy
-(N at O(δ/L)); separated flows need T, i.e. a relation N↔τxy that no parallel row tests.
-
-1. Check which committed 2-D data (periodic hill, step, hump, Coleman bubble) carry N, τxy on a grid fine enough for
-   T; if any, freeze a sketch test: T from data against the T implied by a scalar eddy viscosity (A19) on the same
-   mean field.
-2. Re-freeze T5 with a well-conditioned shear (file dU/dy or mean-profile derivative; report the balance residual).
+1. Wait for the coordinator's digitised MRE fig. 4 profiles (T6 A15 reading).
+2. Candidate next rows: A6 (initial-field dependence; no data yet); A33 (similarity, free shear); A30 and A32
+   (isotropy, pressure-strain).
+3. Possible second product (charter): the well-defined target in 2-D is the torque T. Before proposing anything, ask the
+   coordinator for a prior-art check on "T as the closure target" beyond Perot & Moin 1996.
