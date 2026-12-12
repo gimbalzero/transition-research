@@ -5,6 +5,8 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
+- 2026-12-12: attempt-2 sketch S8 dead (see below); recommendation to bench sent to the coordinator.
+
 - 2026-12-12: **D49** (reserved by the coordinator; first drafted as a class statement, now a scoped diagnostic negative), entry in
   `reports/turbmom_derivations.md`, check script `validation/turbmom_d49_operator_scale.py` with committed log.
   Judge report 1: UNSOUND. Report 2 on revision 2: SOUND WITH LIMITS; revision 3 applies its fixes (Re_tau 2004
@@ -116,6 +118,17 @@ the spline profile with walls at y = 0 and y = 4H and a small viscosity (Re = 2e
   no U or uv profile. The width is the half-power level of |u|^2 + |v|^2 of the most amplified temporal mode over a
   geometric alpha grid. (iii) in numbers: max/min of l_m/w_KH over the nine stations must be smaller than max/min of
   l_m/delta_omega over the same stations.
+
+**Outcome (screen-grade; `sketches/s8_kh_width.py`, `.log`): DEAD on (i) and (iii), at all four settings (N 80/120,
+Re 2e4/5e4, two spline smoothings).** l_m/w_KH over the nine stations: max/min 5.0-9.2 (range 0.31-2.9 of its mean),
+against max/min 1.46-1.65 for l_m/delta_omega. Where they differ (prior-art report item b): from x/H 3 on, the most
+amplified mode is not the shear-layer mode but a near-wall mode peaking at y/H 0.03-0.08, below the lowest LDV point
+(0.10), where the spline extrapolates; its width (0.11-0.75 H) is unrelated to l_m. Reverse flow (min U/U_ref) is
+-0.13, -0.18, -0.20, -0.17 at x/H 2, 2.5, 3, 4: at 2.5-4 it is at or above the 15-20% level where the profile is
+absolutely unstable and local convective theory does not apply (prior-art item c). Even at x/H 1-2.5, where the
+mode is the shear-layer mode (peak at y/H 0.89-1.00), w_KH jumps irregularly (0.15-0.56 H) between settings and
+stations, and l_m/w_KH ranges 0.12-0.39. (ii) was not evaluated: the free-layer branch failed on a parsing error;
+not repaired, since (i) and (iii) already fail. Keep: nothing. Per the declared rule: recommend benching the line.
 
 ### S7 (2026-12-12, declared before running; time box 1 h) — does the operator's wall-distance surrogate see Couette?
 
