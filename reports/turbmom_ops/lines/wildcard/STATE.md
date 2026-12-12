@@ -8,7 +8,8 @@ this file are screen-grade and are never quoted as results.
 - **Reactivated (coordinator, 2026-12-12, main c286fcc) for an audition of backlog I16**: "geometry sets the
   dissipation, transported energy sets the departure" (charter `reports/turbmom_ops/ideas/scout_2026-12-12b.md` §A).
   Declared at 9f3ffba before running. **SURVIVES all three decisive steps** (2026-12-12, screen-grade; below).
-  Next is the coordinator's call (claim lane needs a transported-τ path and the entry exam).
+  Admitted as the wildcard foundation (main f0c3f22). **D52 written** (fb451c0): paper only, no solver run;
+  sent for judge DERIVATION. Next after the judge: the entry exam (new 1-D option, channel and pipe).
 - Earlier this session: benched after I13 and I12 were killed; seed I15 passed on. Output on main: D45, D48, D51.
 
 ## Close-out (2026-12-12)
@@ -670,3 +671,15 @@ main 8a23090); the test was run as committed.
    and everywhere (L_a = κ_a d D min(τ̂, 1)), with no length equation, and the mixing length is free to exceed κd
    through ε/P; Yap's cap would remove exactly the excess the data show.
 5. Still a wall-distance construction (charter exclusion noted in the declaration; the coordinator assigned it).
+
+### 2026-12-12, D52 (claim lane, paper first)
+
+Key design finding while deriving (recorded in D52 E6): a transported τ, or k with a structural τ = a k, gives no
+energy flux in plane Couette (τ constant), so the Couette mechanism needs k transported independently of τ. The
+first candidate link, ν_t = C √k L_a, fails a priori in the step recovery (C_eff 0.40-0.56 in channel and Couette,
+0.91-1.61 in the recovery: ν_t 2-3 times too low, the Michelassi-Durbin-Mansour failure; `sketches/i16_link.*`,
+screen-grade, declared in D52 SEEN). The link adopted, τ/k = a √(P/ε), is the local equilibrium of the uv budget with
+Rotta + IP (D52 E2; a = 0.30 from textbook constants, 0.25 measured in the log layer); it predicts τ/k 0.20 in the
+Couette core (measured 0.20) and 0.12-0.15 in the recovery (measured 0.14-0.15), and it removes the channel-centre
+singularity (S ∝ (1 − η)^{3/2}). Two new calibrated constants (a, σ_k). Frozen criterion: Couette friction at
+Re_τ 507, 986, 1975 within ±3% with constants fixed on the channel only, and above the equilibrium limit.
