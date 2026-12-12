@@ -5,14 +5,10 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- Lane: sketch. Attempt 1 (D45, class bound on wake/jet for local similarity closures) merged to main at 18e84e4,
-  judged SOUND WITH LIMITS twice; second opinion (different model family) pending; text items of report 2 done at
-  dd3570d.
-- Audition 2 (one-dimensional turbulence, backlog I8): DROPPED 2026-12-11 by its declared kill rule, step 1 (prior art).
-- Audition 3 of 6: extra-strain sensitivity (backlog I6): DROPPED 2026-12-11. It passed its declared similarity test
-  (unbounded and axis-bounded forms), but a post hoc check against the HCG round-jet nu_t shows it gets there by an
-  axis-concentrated suppression the data do not show. Prior art: a is fitted, form untried; open: mixing layer, wall jet, the axis (|Omega| -> 0), and which base carries it to the wall rows. (The scale-source statement I9 was already
-  done as D47 by another lead; its multi-intensity extension was offered and declined as low-yield.)
+- Lane: sketch. Attempt 1 = D45 (on main, judged SOUND WITH LIMITS twice, second opinion pending).
+- Auditions: 1 D45 (kept, claim lane); 2 ODT dropped (prior art); 3 extra strain dropped (data); 4 declared below
+  (round/plane anomaly theorem for class C). Paper screens of 2026-12-12 recorded below (no audition spent).
+- Next: run audition 4's search, then the proof attempt.
 
 ## Log
 
@@ -250,3 +246,39 @@ flow-wide functional) must act uniformly across the layer.
 
 Auditions so far: 1 class bound (D45, judged), 2 ODT dropped (prior art), 3 extra strain dropped (data). Three left
 before the slot returns to the backlog.
+
+### 2026-12-12, paper screens (no audition spent; each killed on paper, numbers screen-grade)
+
+Question for all three: what supplies the wake's uniform, layer-wide nu_t/(U_s y_half) level, about twice the jets'?
+1. **Layer-integrated energy budget** (d/dx of the layer's k flux = integrated production - dissipation, nu_t =
+   c sqrt(k_layer) y_half, eps = c_D k^1.5/y_half): wake/jet level 1.05-1.25 depending on the assumed k shape
+   (g = f^2, f, sqrt f); needed 1.7-2.3. Too weak; the round jet swings 0.95-1.46 with the shape. Dropped.
+2. **Layer-weighted extra strain** ebar = int e P / int P (finite on the axis, zero in parallel flows): ebar plane
+   0.132, round 0.125 (full axisymmetric invariant with S_rr, S_tt from continuity; 0.115 with dU/dx only), so a
+   factor F(ebar) lowers the plane jet more than the round jet: round/plane 1.08-1.10 for every strength. Dropped.
+   Side finding: audition 3 used e = 2|dU/dx|/|dU/dr| for the round jet; the full invariant
+   sqrt(2(S_xx^2 + S_rr^2 + S_tt^2))/|dU/dr| is lower near the axis (0.306 vs 0.352 at xi 0.3) and higher at
+   xi = 1 (0.068 vs 0.029). Audition 3's round-jet numbers are therefore approximate; its drop reason (an axis dip
+   that the data do not show) is unaffected, since the plane jet alone shows it.
+3. **Lagrangian age on the axis** in local mean-flow time units: temporal flows and the wake 1/(2S) (6.3 at
+   S 0.08), plane jet 2/(3S) (6.4), round jet 1/(2S) (5.3). Order wake ~ plane > round; the rows need wake >> plane
+   > round. Dropped.
+
+### 2026-12-12, audition 4: the round/plane jet anomaly as a theorem for class C
+
+**Idea.** D45's own numbers: every class-C member gave S_round/S_plane > 1 (random members 1.014-1.142; the top-hat
+family tends to 1 from above, 0.4989/0.4981 = 1.0016; uniform nu_t 1.066). Conjecture: for every member of class C
+(D45 section 4, same hypotheses), S_round > S_plane. Measured: round/plane 0.82-1.0 (row), round 0.086-0.102 against
+plane 0.100-0.110. If true, class C fails the round/plane row by itself, independently of the wake band, and the
+classical "round-jet/plane-jet anomaly" (Pope 1978) is explained for all local similarity closures at once.
+Requirements: not a rule (as D45).
+
+**Decisive test (written before running), sketch lane.** Script `sketches/a4_round_plane.py`:
+(a) the 60 seeded members of D45 plus 300 new random members, and (b) a direct minimisation of S_round/S_plane over
+eddy-viscosity shapes N(xi) (piecewise-linear in log N, 12 nodes on [0, 2.5]) and over N(f) (12 nodes on [1/2, 1]),
+and over mixing-length powers m in {1, 2}, from several starts (Nelder-Mead), two tolerances at the minimum.
+- KILL if any converged member gives S_round/S_plane <= 1 (the conjecture is false; report the member).
+- KEEP if the minimum stays above 1; then attempt the proof (a comparison argument on the disc mean vs the line
+  mean) before writing a derivation entry. If the infimum is 1 approached only by top-hats, say so: the bound
+  touches the row's upper edge (1.0), so the contradiction with the row is by the open inequality only, and the
+  margin against the measured jets comes from the bands (round <= 0.102 vs plane >= 0.100 allows 1.02).
