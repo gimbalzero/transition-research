@@ -207,3 +207,39 @@ WHAT IT MAY NOT CLAIM: everything listed under L1, L2 and L6.
 NOT CHECKED: run times; the test suite; the 26/9 edge counts; whether 26c458d really changes no scored number; whether every instrumented loop list is complete beyond the spot checks in reports 2-3.
 
 Files: /home/user/transition-research/reports/turbmom_results/R106.md, /home/user/transition-research/src/turbmom/scorecard.py, /home/user/transition-research/validation/turbmom_scorecard_k.py, /home/user/transition-research/src/turbmom/bl.py, /home/user/transition-research/src/turbmom/rans1d.py
+
+## Report 5 (commit c506348, 2026-12-12)
+
+JUDGE REPORT  mode=GATE  item=R106 (revision 5)  commit=c506348f6ed775e35f14d943fdd3a2a7f3cfc3bb
+VERDICT: FROZEN WITH LIMITS
+Both report-4 forks are closed, L1-L5 are applied, and the new text adds no fork that changes a label, tag or classification. The remaining ambiguities are limits.
+
+WHAT I DID
+- Read R106.md in full, report 4 in R106_gate.md, and the diff d8fbc47..c506348 (only R106.md, the gate file and papers.md changed).
+- Read scorecard.py lines 82-160, 240-450 and 486-628, rans1d.grid, the komega.solve and sa.solve grid defaults, bl.make_grid, turbmom_scorecard_k.py lines 28-56, the row_prefixes in progress_benchmark.json, and numerics_inventory.md lines 51-73.
+- Ran git ls-tree for r106 outputs. There are none, so freeze order is unchanged.
+- I ran no scripts, because the harness does not exist yet.
+
+REPORT-4 FINDINGS
+1. R2x on rows with no step knob: FIXED. R106.md:109-111 says "marched rows only ... no other row ... gets an R2x run or enters any R2x test ... d(R2x, B) ... taken as 0". I checked every use: the R5 trigger (line 122), R2xy (126), Vf (134), GRID-x and GRID-xy (143) and KNOB (135-138). Each now has one reading. For non-marched rows Vf = R2y, so GRID-xy cannot fire on them.
+2. Size of the parallel R2y grid: FIXED. R106.md:105-106 gives a size per solver (600→1199, 400→799, 400→799) and says the sizes are not passed through a shared par_n. The primaries match the code: rans1d.grid n=600 (rans1d.py:26) is used for Principle (scorecard.py:333) and for the R61 r52 path through rans1d.solve (rans1d.py:33, scorecard.py:173 path r52). k-ω uses n=400 (komega.py:31) and S-A uses cfg.get("par_n", 400) (scorecard.py:562). PRIMARY and FULL set no par_n. With geomspace, 2n−1 is nested.
+
+LIMITS FROM REPORT 4
+- L1 FIXED (R106.md:205-207).
+- L2 FIXED as a limit (R106.md:186-188). CLASSIFICATION CHANGES still compares against the committed cell, but drift cells also report the comparison against the base-commit R0.
+- L3 FIXED (line 81; matches bl.py:30-31 and rans1d.py:28).
+- L4 FIXED (lines 150-153). See limit 3 below.
+- L5 FIXED (lines 155-156).
+
+LIMITS (none can change a label as written)
+1. In scorecard vocabulary, "sigma-path mixing layers" (line 109) could mean path=="sigma", which is Principle only. The k-ω and S-A mixing layers also march through SG.march with mix_dx (scorecard.py:421, 582). The same sentence says "no other row has a step knob", and the inventory (numerics_inventory.md:51) lists Principle, k-ω and S-A under sigma.march. Together these force the reading that all three columns get R2x. The result should name all three.
+2. Rw says "R2y grid size (2n − 1 points)" (line 119), but R2y passes n' = 2n − 1, which gives 2n points (line 81). Read literally, Rw has one point fewer than R2y. Rw should use the R2y n'. Rw with yp_first 0.025 also re-stretches the whole geomspace, not only the first cell, so WALL-y1 may not be attributed to the first cell alone.
+3. For the K-series Richardson pair, line 150 says R5 is "per component solve". It does not say whether only the solve that triggered R5 is warm-started or both are (line 152, "each of the two"), nor whether BRANCH reads each solve's S or the Richardson S. This is an edge case and does not decide the overall result.
+4. Carried over: the overall claim is already refuted (line 52); no nested refinement for the bl, klbl and kl grids; GRID and NODE tags are attributed only through the same-caps comparison; no single-branch claim for marched rows; no rescoring; seen cells are reported apart from blind ones.
+
+WHAT THE RESULT MAY CLAIM: per-cell CONVERGED, NOT CONVERGED and KNOB labels and their tags under ×10 caps, the listed y and step refinements, interpolated δ99 on the R61 ZPG and APG rows, and yp_first 0.025 on the k-ω and S-A rows that use rans1d.grid, with seen and blind cells kept apart.
+WHAT IT MAY NOT CLAIM: everything under limits 2-4 and the "Not claimed" list (R106.md:202-208). A CLASSIFICATION CHANGE on a cell with the MACHINE OR DRIFT note may not be put down to non-convergence unless the base-commit comparison shows the move.
+
+NOT CHECKED: the test suite; run times; the 26/9 band-edge counts; whether 26c458d changes no scored number; whether the instrumented-loop list is complete; whether the high-Re ZPG and r_m rows are excluded from the bar beyond the row_prefixes match (I checked only that match).
+
+Files: /home/user/transition-research/reports/turbmom_results/R106.md, /home/user/transition-research/reports/turbmom_ops/judge/R106_gate.md, /home/user/transition-research/src/turbmom/scorecard.py, /home/user/transition-research/src/turbmom/rans1d.py, /home/user/transition-research/src/turbmom/komega.py, /home/user/transition-research/src/turbmom/sa.py, /home/user/transition-research/src/turbmom/bl.py, /home/user/transition-research/validation/turbmom_scorecard_k.py, /home/user/transition-research/reports/turbmom_ops/numerics_inventory.md
