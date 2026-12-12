@@ -3494,3 +3494,51 @@ recirculation cells **cannot be checked**, since the Xiao ε is undefined. This 
 
 **Script:** `sketches/a31_class_angle.py`, committed before its single run, after the coordinator's
 acknowledgement.
+
+**Audition 31 result (frozen at cad08d0, GO 20:59Z; one run, screen-grade, sketch lane).**
+- **Script:** `sketches/a31_class_angle.py`, committed at e4a5cfa and unchanged.
+- **Log:** `.log`, on the pinned interpreter.
+- **Post-hoc:** `sketches/a31b_k2_cells.py`, asked for by the coordinator after the freeze and reported only. It runs
+  the frozen code path through exec and does not edit it.
+
+**Frozen-rule line (verbatim):**
+
+    FROZEN-RULE REPORT: class (all 2-D S,Omega algebraic closures): not killed (K1: no kill (pooled does not meet the kill condition; clusters meeting it: []); K2: NOT EVALUATED (fewer than 2 qualifying clusters));  F2: not killed (K-F2: no kill (pooled does not meet the kill condition; clusters meeting it: ['a1.25-1.5']); undefined over recirc: False);  QCR baseline: KILL (pooled meets the kill condition; clusters meeting it: ['a0.75-1.0', 'a1.25-1.5'])
+
+**Wording, under the coordinator's conditions:**
+- **K1 (sign):** the sign of Δ·w agrees with the channel convention in **0.94** of the recirc cells.
+  - By cluster: α = 0.5 gives 0.79 (3 geometries), 0.75-1.0 gives 1.00 (4 geometries), 1.25-1.5 gives 1.00
+    (4 geometries).
+  - So no kill. **A K1 kill could only have removed closures whose b2/b1 keeps one sign** (WJ, QCR and every
+    fixed-coefficient quadratic). It does not, and cannot, kill the general 2-D form a = b1 S + b2 [S, Ω].
+  - σ_ref is a convention fixed by the channel at r = 1 only. It is not a test of closures at other r.
+- **Coverage:** reliable over tool cells is 0.91 in recirc and 0.94 in shear. Both are ≥ 0.80, so there is no LOW
+  COVERAGE label.
+- **K2 (pure strain), NOT EVALUATED:** all 15 cells with r < 0.2 lie in **one cluster**, α = 0.5. They are recirc
+  cells from 3 geometries (4, 4 and 7 cells), with r between 0.019 and 0.196.
+  - Their |Δ| is **32-47°** (median 38°).
+  - The bounds at r = 0.2 are: F2 3.7°, QCR 4.7°, and an F1-type linear law fitted to the channel 7.4°.
+  - Any S,Ω closure with b2/b1 bounded by the channel value gives at most about 7° there.
+  - **This is an observation, not a verdict.** It rests on 3 correlated geometries of the crest-bubble cluster:
+    columns 0.02-0.045H apart, near the immersed-boundary wall, and at low turbulence Reynolds number (discriminator
+    points D and G). It can neither kill nor rescue the class under the frozen rule.
+- **F2 (WJ, P = ε):** no kill. The pooled recirc median tan 2Δ_DNS/G_WJ is 1.28.
+  - By cluster: 0.74 (3 geometries), 1.42 (4) and 1.71 (4). Only α = 1.25-1.5 meets the kill condition.
+  - Per geometry: 0.48 to 1.86.
+  - F2 is undefined at r ≥ r_max in only 4% of recirc cells.
+  - F2's shape is not tight: its ratio trends with α across clusters.
+- **QCR baseline: KILL** under the same rule. Its pooled ratio is 1.98, and 1.91 and 2.57 in two clusters. QCR
+  under-predicts the misalignment, which is consistent with its known small channel normal stresses.
+- **Channel reference (r = 1):** DNS tan 2Δ is 1.29-1.38 and N/(−R12) is 2.58-2.76. F2 gives 0.84 (1.67) and QCR
+  0.60 (1.20). In the attached layer, both published baselines under-predict the normal-stress misalignment by
+  1.5-2.3x.
+- **Shear region (reported):** F2 ratio 0.83, QCR ratio 1.26. Sign agreement is 0.97.
+
+**Reading:**
+- The class is not killed.
+- The S,Ω-only class's one sharp prediction, Δ → 0 as w → 0, is contradicted in the 15 near-pure-strain cells
+  available (about 38° where the class allows at most about 7° with channel-bounded coefficients). But those cells
+  are all in one cluster of 3 geometries in the least reliable part of the data set.
+- **A decisive version needs pure-strain cells from independent geometries.** Candidates: stagnation and
+  reattachment regions in the other DNS (the Coleman bubbles, the curved step, the hump), read with the same rule.
+- That would be a new freeze, and it is the cheapest next test of the whole class.

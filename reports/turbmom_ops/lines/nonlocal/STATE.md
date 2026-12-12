@@ -1018,3 +1018,168 @@ the plane layer.
 - The fragility to the choice of plane-layer reference means the next step needs a v′² budget with its own reference
   inside one data set (pressure-strain, transport and production of v′²), not another cross-data ratio.
 - Committed data with v′² budgets: none found yet. To be checked before anything is declared.
+
+### Survey (2026-12-12, on paper; nothing downloaded): public separated-flow data with Reynolds-stress budgets
+
+| Source | Budgets | Group | Notes and URLs |
+|---|---|---|---|
+| Le, Moin & Kim 1997 step DNS | **Yes: u′², v′², w′², u′v′ and k budgets, already committed** | step | `data/backstep_le_moin_kim1997/rs{11,22,33,12,kk}-nnn.dat`, x/h −3, 4, 6, 10, 15, 19 (x/h 4 and 6 are in the bubble) |
+| Bentaleb, Lardeau & Leschziner 2012 curved-step LES (TMR) | **Yes: all components**, `curvedbackstep_budgets_all.dat.zip` | crest | https://www.nasa.gov/wp-content/uploads/2025/11/curvedbackstep-budgets-all-dat.zip. Size not stated. Its velocity and stress field is already committed (columns.csv). |
+| 2-D periodic hill LES (TMR "2Dhill_periodic"; source to be confirmed from its README) | **Yes**: `hill_LES_budgets_all.dat.zip` and `hill_LES_budgets_k.dat.zip` | crest | https://www.nasa.gov/wp-content/uploads/2025/11/hill-les-budgets-all-dat.zip. Size not stated. |
+| Coleman, Rumsey & Spalart 2018 bubble DNS (TMR) | k budget only (`btkeofxy_CaseC_TMR.dat.zip`), Case C. No per-component budget is stated. | bubble | https://tmbwg.github.io/turbmodels/Other_DNS_Data/separation_bubble_2d.html |
+| Uzun & Malik hump WRLES (TMR) | **No**: means, stresses and velocity derivatives only | crest | https://tmbwg.github.io/turbmodels/Other_LES_Data/nasa_hump_uzun_2017.html |
+| Krank 2018 hill DNS (mediaTUM) | Not determined: the site blocks automated access. Search snippets describe profiles only (2 files, 382 KB). | crest | https://mediatum.ub.tum.de/1415670 |
+| Converging-diverging channel DNS, Re 12600 (TMR) | Yes, `conv-div-budgets.dat.zip` | attached APG with a small bubble | listed on the TMR large-files page |
+
+Source of the list: the TMR large-files page https://www.nasa.gov/reference/turbulence-modeling-resource-large-files/.
+Uzun & Malik also have a 2026 NASA TM on Reynolds-stress budgets from a Gaussian-bump DNS
+(https://ntrs.nasa.gov/api/citations/20260004880/downloads/NASA-TM-20260004880.pdf), data availability unknown.
+
+**Reading.** A v′² budget inside one data set is available for two crest flows (the curved step and the periodic-hill
+LES) and for the step, which is already committed. The I22 contrast, crest v′² against step v′², could then be tested
+budget term by budget term (production, pressure-strain, transport, dissipation) with no cross-data plane-layer
+reference.
+
+### I23 declared (2026-12-12, before opening any budget file, including the committed LMK rs22): where the crest v′² excess is supplied
+
+Diagnostic, screen-grade, sketch lane. The ledger assumption tested: "the crest-group v′² excess of I22 (fact 44) is
+supplied by pressure redistribution". It is never evidence for a law. Nothing in any budget file has been read: neither
+LMK `rs*.dat` beyond its README line, nor the TMR archives, which are not yet fetched.
+
+**Data.**
+| Role | Source |
+|---|---|
+| Step | LMK DNS `rs22-360.dat` and `rs22-411.dat` (x/h 4 and 6) |
+| Crest | curved-step LES `curvedbackstep_budgets_all` |
+| Crest | TMR periodic-hill LES `hill_LES_budgets_all`, if (3) confirms its source and term definitions |
+
+If neither crest archive can be fetched or read, I23 is void, not negative.
+
+**Stations, placed relative to separation and reattachment.** The fraction s = (x − x_sep)/(x_reat − x_sep) is taken
+from each flow's own C_f or τ_w. LMK x/h 4 and 6 are at s ≈ 0.64 and 0.96 (x_r ≈ 6.28 from its stat-inf C_f, to be
+confirmed in the script). Crest stations are the data columns nearest s = 0.64 and 0.96, within ±0.05 of s, else
+missing. Columns at s = 0.25 and 0.5 are also reported as information only, since the step has no counterpart there.
+
+**Height and terms.**
+- Height: the −u′v′ peak in the shear-layer part (above U_min), as in I22, with three-window averages ±{0.05, 0.1,
+  0.2} δ_ω (max/min ≤ 1.3 per term, else the station is flagged).
+- Normalisation: every term × δ_ω/ΔU³ of that column.
+- Terms of the v′² budget: convection C (written as a gain, −U·∇v′²), production P, velocity-pressure-gradient Π
+  (split into pressure-strain φ and pressure diffusion D_p wherever the source defines them; otherwise Π as given),
+  turbulent transport T, viscous diffusion D_ν, dissipation ε (as a loss), and the residual
+  R = C + P + Π + T + D_ν − ε. The term definitions and normalisation are quoted from each source before any number
+  is read.
+
+**Noise floor.** At each station, |R| is the floor. A crest-step difference in any term counts only if it exceeds
+2√(R_crest² + R_step²). A station where |R| exceeds 30% of the largest gain term is void.
+
+**Outcomes (crest over step, both at the same s; both s must agree, else "mixed").**
+- **H-Π, pressure redistribution feeds the excess.** All three hold:
+  - Π (or φ where split) is the largest gain term in both flows.
+  - The normalised crest Π is ≥ 1.2 × the step's.
+  - The crest-step difference in Π is ≥ 50% of the difference in total gain (C + P + Π⁺ + T + D_ν).
+- **Kill of H-Π.** Any one is enough:
+  - The crest Π is ≤ 1.0 × the step's.
+  - The Π difference is below the noise floor.
+  - Another single term carries more than 50% of the gain difference.
+- **Rivals named by the term that carries the difference.**
+  - T or D_p: transport-fed. This is consistent with re-entrainment or low-frequency motion, which one-point budgets
+    cannot separate.
+  - C: history advected from upstream.
+  - P: direct production (curvature or straining, via ∂V/∂x and ∂V/∂y).
+- **Plain report.** ε and the in-budget v′²/ΔU² are reported, crest against step, checking I22's crest/step v′² ratio
+  of about 1.5 (1.24/0.81) inside these two data sets alone.
+
+**If Π is not split.** The verdict is stated for Π as a whole, with the caveat that pressure diffusion could carry the
+difference. The pressure-strain claim then waits for a source that splits the term.
+
+**Not done.** No closure, no solver, nothing held out. Any closure idea that follows must return N and R12 and pass the
+torque score first.
+
+### I23 amendment 1 (2026-12-12; declared after reading only the two archives' header comments and variable lists, before any number)
+
+What the headers say (verbatim facts):
+- **Curved-step LES** (Lardeau et al.; `curvedbackstep_budgets_all.dat`): "dissipation not computed; taken to make
+  budget sum to zero". The budget reads 0 = P + T + φ + D_p + D_ν − ε − convection, so convection here is the loss
+  form D⟨⟩/Dt. Pressure-strain and pressure diffusion are split. Variables are given per component (k, uu, uv, vv, ww).
+- **Periodic-hill LES** (Temmerman, Leschziner et al.; `hill_LES_budgets_all.dat`): dissipation is "not computed;
+  taken to make budget sum to zero", and convection = −D⟨⟩/Dt (gain form). There is an extra `sgsterm` per component.
+  Pressure-strain and pressure diffusion are split.
+
+Consequences, fixed now:
+1. **The residual R is identically zero in both crest sets**, so the declared noise floor 2√(R_c² + R_s²) collapses
+   to the step's residual alone. Replacement floor: for each term, the three-window spread (max − min over
+   w ∈ {0.05, 0.1, 0.2}) in each flow, combined as 2√(spread_c² + spread_s² + R_s²). LMK's own residual stays in.
+   The void rule (|R| > 30% of the largest gain) applies to LMK only.
+2. **ε is not an independent measurement in the crest sets.** It absorbs every error, and for the hill also any SGS
+   imbalance not in `sgsterm`. ε is reported but never used to decide.
+3. **Term signs are normalised to gains per source:** curved-step convection is multiplied by −1; the hill's
+   convection and dissipation are used as given. The hill's `sgsterm` is reported separately and is not counted as
+   a gain unless it is positive. Then it is listed but does not enter the 50% share.
+4. **Pressure-strain is split in both crest sets,** so H-Π is tested on φ and D_p is a rival term. If LMK's rs22 does
+   not split them (unknown until read), the step's Π is compared with the crest φ + D_p, and the verdict carries the
+   caveat that the split exists on one side only.
+5. **Locating the −u′v′ peak and δ_ω needs U and u′v′**, which the budget files do not contain. For the curved step,
+   the committed `curvedstep_bentaleb2012_les/columns.csv` columns at the same x are used. For the hill, the TMR
+   mean-field archive `hill_LES_avgresults.dat.zip` from the same LES is fetched as part of item (3).
+
+Nothing else changes.
+
+### I23 outcome (2026-12-12; screen-grade diagnostic; script 944c6fb, one run, output `sketches/i23/i23.out`)
+
+Data: new committed directories `data/curvedstep_budgets_lardeau_les` and `data/periodic_hill_les_temmerman_budgets`
+(d789dc1), plus LMK rs22. LMK's sign convention was read from its own balance: all columns are gain-signed, ε is
+negative, and the residual is about 0.
+
+**Declared verdict: H-Π KILLED for both crest flows at both stations** (curved-step LES and periodic-hill LES, against
+the LMK step DNS at s = 0.64 and 0.96). The crest Π = φ + D_p, in δ_ω/ΔU³ units, is 0.55× and 0.37× the step's (curved
+step) and 0.88× and 0.61× (hill). The kill "crest Π ≤ 1.0 × step" fires everywhere. Π is the largest gain term in all
+flows.
+
+**What the budgets show instead.** Terms × δ_ω/ΔU³ at the −u′v′ peak (window 0.1):
+| s | Flow | v′²/ΔU² | gain G | ε₂₂ | v′²/ε₂₂ (δ_ω/ΔU units) |
+|---|---|---|---|---|---|
+| 0.64 | step | 0.0110 | 0.0038 | 0.0025 | 4.4 |
+| 0.64 | curved step | 0.0153 | 0.0023 | 0.0011 | 14 |
+| 0.64 | hill | 0.0274 | 0.0030 | 0.0017 | 16 |
+| 0.96 | step | 0.0153 | 0.0060 | 0.0033 | 4.6 |
+| 0.96 | curved step | 0.0196 | 0.0023 | 0.0011 | 18 |
+| 0.96 | hill | 0.0372 | 0.0036 | 0.0017 | 22 |
+
+The crest layers carry 1.3-2.5× the step's v′² (inside these data sets alone; I22 had about 1.5 across data) while
+being supplied and drained LESS per ΔU³/δ_ω. The excess sits in a 3-5× longer residence time of v′², not in a larger
+supply. That is a time-scale (scale-equation) property, not a redistribution property.
+
+**Caveats, all decisive for how far this goes.**
+1. ε₂₂ in both crest sets is the budget remainder (resolved ε is quoted at 50-70% of it). The residence time inherits
+   every error of the other terms. Even so, G itself is lower in the crest, and G does not depend on ε.
+2. The normalisation uses δ_ω, which differs strongly: LMK about 1.1h at Re_h 5100 against 0.25-0.35H in the crest
+   LES. A δ_ω-free check (v′²/ε₂₂ against the local S⁻¹ = 1/max ∂U/∂y, which is the same thing since
+   δ_ω/ΔU = 1/max ∂U/∂y) gives the identical ratio, so the statement is "per mean-shear time". Re differs: 5100
+   against 10595 and 13700.
+3. LMK does not split Π. The crest sets do: φ dominates on the hill (φ 0.0022 against D_p 0.0001 at s = 0.64), while
+   on the curved step φ ≈ D_p.
+4. The 50%-share rule was written for a positive gain difference. Here dG < 0, so the shares are reported, not used.
+   The kill rests on the ratio rule alone.
+
+**Reading for the line (screen-grade, not evidence).** Four routes are now closed on the crest excess:
+- inherited scale (I21);
+- frozen-field transport (I21b, k-ω);
+- relaxation to the free layer (C-SL);
+- more pressure redistribution (I23).
+
+What remains is a longer v′² residence time per shear time in smooth-crest separated layers. In closure terms, that is
+the ε (or ω) equation: the crest layer dissipates more slowly per unit shear than the sharp-step layer does. That brings
+the line back to the scale equation, from budget data this time. Fact 28 withdrew the earlier pointer to the scale
+equation; this one does not depend on that relation.
+
+**Next, if admitted.** A check on the k budget, with the same stations and rule, whether the longer residence time
+holds for k/ε and not just v′². The crest k budgets are committed; LMK rskk exists. It is to be declared before
+reading.
+
+**I23 process deviation (disclosed).** The coordinator's message of 20:54:37 UTC asked for a second acknowledgement
+after the data and script commits and before the budgets were read. It reached this session at about 20:55, but I read
+it only at 20:59, after the single run (script 944c6fb, run about 20:58). The run therefore went ahead without that
+second ack. Order of commits: declaration 0e7a87c, amendment 1 ba051bc, data d789dc1 and script 944c6fb were all on
+the remote before the run, and nothing was changed after it. The coordinator decides whether I23 stands or is to be
+treated as unacknowledged. Lesson: read the notification queue immediately before any single run.

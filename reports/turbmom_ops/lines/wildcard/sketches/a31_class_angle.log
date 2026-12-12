@@ -1,0 +1,39 @@
+python 3.13.18, numpy 2.5.3, scipy 1.18.1
+label: DNS stresses read via prepare(allow_dns_stresses=True) with a null closure -- a DATA READING, not an oracle closure.
+label: Re_t in recirculation cells cannot be checked (Xiao dissipation undefined at source).
+channel Lee-Moser 1000 (y/delta 0.2-0.8, r = 1): median tan2Delta 1.291, N/(-R12) 2.58, sign(Delta*w) = +1 in 1.00 of points
+channel Lee-Moser 5200 (y/delta 0.2-0.8, r = 1): median tan2Delta 1.382, N/(-R12) 2.76, sign(Delta*w) = +1 in 1.00 of points
+sigma_ref = +1;  baselines at r = 1: F2 0.836, QCR 0.600
+tool cells: shear 1961, recirc 393; reliable: shear 1852, recirc 359  (coverage shear 0.94, recirc 0.91)
+
+=== region recirc (DECISIVE) ===
+   r = |Omega|/|S|: median 1.03, IQR 0.89-1.21; N/(-R12) median 1.20; tan2Delta median 1.259
+   K1 fraction sign(Delta*w) = sigma_ref: pooled 0.939 (n 359); a0.5 0.792 (n 106), a0.75-1.0 1.000 (n 173), a1.25-1.5 1.000 (n 80)  -> no kill (pooled does not meet the kill condition; clusters meeting it: [])
+   fraction of cells with r >= r_max (F2 undefined): 0.04
+   K-F2 median tan2Delta_DNS / G_WJ(r): pooled 1.282 (n 344); a0.5 0.741 (n 98), a0.75-1.0 1.423 (n 166), a1.25-1.5 1.708 (n 80)  -> no kill (pooled does not meet the kill condition; clusters meeting it: ['a1.25-1.5'])
+   QCR (baseline) median tan2Delta_DNS / G_QCR(r): pooled 1.981 (n 359); a0.5 1.491 (n 106), a0.75-1.0 1.913 (n 173), a1.25-1.5 2.567 (n 80)  -> KILL (pooled meets the kill condition; clusters meeting it: ['a0.75-1.0', 'a1.25-1.5'])
+
+=== region shear (reported) ===
+   r = |Omega|/|S|: median 1.03, IQR 1.00-1.10; N/(-R12) median 1.19; tan2Delta median 0.765
+   K1 fraction sign(Delta*w) = sigma_ref: pooled 0.971 (n 1852); a0.5 1.000 (n 523), a0.75-1.0 0.994 (n 675), a1.25-1.5 0.924 (n 654)  -> no kill (pooled does not meet the kill condition; clusters meeting it: [])
+   fraction of cells with r >= r_max (F2 undefined): 0.02
+   K-F2 median tan2Delta_DNS / G_WJ(r): pooled 0.825 (n 1808); a0.5 1.021 (n 486), a0.75-1.0 0.810 (n 668), a1.25-1.5 0.770 (n 654)  -> no kill (pooled does not meet the kill condition; clusters meeting it: [])
+   QCR (baseline) median tan2Delta_DNS / G_QCR(r): pooled 1.255 (n 1852); a0.5 1.591 (n 523), a0.75-1.0 1.231 (n 675), a1.25-1.5 1.113 (n 654)  -> no kill (pooled does not meet the kill condition; clusters meeting it: ['a0.5'])
+
+=== K2 (both regions, r < 0.2) ===
+   K2 median |Delta| in degrees: pooled 38.266 (n 15); a0.5 38.266 (n 15), a0.75-1.0 n 0 (<10), a1.25-1.5 n 0 (<10)  -> NOT EVALUATED (fewer than 2 qualifying clusters)
+
+per-geometry recirc medians (geometry: n, fraction sign = sigma_ref, median tan2Delta/G_WJ, median r):
+   alph05-10071       n  51  sign 0.88  WJ ratio   1.05  r 0.99
+   alph05-4071        n  21  sign 0.62  WJ ratio   0.48  r 0.99
+   alph05-7071        n  34  sign 0.76  WJ ratio   0.54  r 1.05
+   alph075-80355      n  23  sign 1.00  WJ ratio   1.35  r 1.04
+   alph10-12          n  53  sign 1.00  WJ ratio   1.53  r 1.00
+   alph10-6           n  47  sign 1.00  WJ ratio   1.28  r 1.03
+   alph10-9           n  50  sign 1.00  WJ ratio   1.53  r 1.03
+   alph125-99645      n  12  sign 1.00  WJ ratio   1.35  r 1.05
+   alph15-10929       n  21  sign 1.00  WJ ratio   1.86  r 1.06
+   alph15-13929       n  25  sign 1.00  WJ ratio   1.72  r 1.05
+   alph15-7929        n  22  sign 1.00  WJ ratio   1.79  r 1.05
+
+FROZEN-RULE REPORT: class (all 2-D S,Omega algebraic closures): not killed (K1: no kill (pooled does not meet the kill condition; clusters meeting it: []); K2: NOT EVALUATED (fewer than 2 qualifying clusters));  F2: not killed (K-F2: no kill (pooled does not meet the kill condition; clusters meeting it: ['a1.25-1.5']); undefined over recirc: False);  QCR baseline: KILL (pooled meets the kill condition; clusters meeting it: ['a0.75-1.0', 'a1.25-1.5'])

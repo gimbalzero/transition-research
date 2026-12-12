@@ -1,0 +1,45 @@
+I23: v'2 budgets at the -u'v' peak, terms x delta_omega/dU^3 (window 0.1; +- = three-window spread). C gain-signed, eps positive loss.
+Pi = phi + Dp in the crest sets (split); LMK gives only the velocity-pressure-gradient term (not split).
+
+==== s = 0.64
+  LMK step (DNS) [sign conv a]       x 4.00 s 0.637  dU 1.147 d_w 1.1137  v'2/dU^2 0.0110
+     C +0.0001(+-0.0001)  P +0.0011(+-0.0001)  Pi +0.0027(+-0.0002)  T -0.0013(+-0.0003)  Dnu -0.0000(+-0.0000)  eps +0.0025(+-0.0002)  R -0.0000(+-0.0000)
+  curved step LES                    x 3.08 s 0.640  dU 1.101 d_w 0.2885  v'2/dU^2 0.0153
+     C -0.0000(+-0.0000)  P +0.0008(+-0.0000)  phi +0.0008(+-0.0000)  Dp +0.0007(+-0.0001)  Pi +0.0015(+-0.0001)  T -0.0012(+-0.0001)  Dnu -0.0000(+-0.0000)  eps +0.0011(+-0.0000)  R +0.0000(+-0.0000)
+   curved step LES vs step: G_c 0.0023 G_s 0.0038 (dG -0.0015); Pi ratio 0.55; Pi share of dG 0.81; floor(Pi) 0.0004; largest gain c/s Pi/Pi
+     shares of dG: C +0.05  P +0.14  Pi +0.81  T -0.00  Dnu -0.00  | phi_c 0.0008 Dp_c 0.0007 | v'2/dU^2 c/s 1.38
+     -> KILL H-Pi   (conditions: Pi largest both True, ratio>=1.2 False, share>=0.5 True; kills: ratio<=1 True, below floor False, other term >0.5 False; largest carrier n/a)
+  periodic hill LES                  x 3.04 s 0.640  dU 1.232 d_w 0.3254  v'2/dU^2 0.0274
+     C +0.0002(+-0.0000)  P +0.0005(+-0.0000)  phi +0.0022(+-0.0000)  Dp +0.0001(+-0.0000)  Pi +0.0023(+-0.0000)  T -0.0013(+-0.0000)  Dnu +0.0000(+-0.0000)  eps +0.0017(+-0.0000)  sgs -0.0003(+-0.0000)  R -0.0003(+-0.0000)
+   periodic hill LES vs step: G_c 0.0030 G_s 0.0038 (dG -0.0008); Pi ratio 0.88; Pi share of dG 0.40; floor(Pi) 0.0004; largest gain c/s Pi/Pi
+     shares of dG: C -0.13  P +0.72  Pi +0.40  T -0.00  Dnu -0.00  | phi_c 0.0022 Dp_c 0.0001 | v'2/dU^2 c/s 2.48
+     -> KILL H-Pi   (conditions: Pi largest both True, ratio>=1.2 False, share>=0.5 False; kills: ratio<=1 True, below floor True, other term >0.5 True; largest carrier n/a)
+
+==== s = 0.96
+  LMK step (DNS) [sign conv a]       x 6.00 s 0.955  dU 0.948 d_w 1.1916  v'2/dU^2 0.0153
+     C +0.0005(+-0.0002)  P +0.0022(+-0.0001)  Pi +0.0033(+-0.0004)  T -0.0027(+-0.0004)  Dnu -0.0000(+-0.0000)  eps +0.0033(+-0.0002)  R -0.0000(+-0.0000)
+  curved step LES                    x 4.21 s 0.960  dU 0.969 d_w 0.2501  v'2/dU^2 0.0196
+     C -0.0001(+-0.0000)  P +0.0011(+-0.0000)  phi +0.0009(+-0.0000)  Dp +0.0003(+-0.0000)  Pi +0.0012(+-0.0000)  T -0.0011(+-0.0000)  Dnu -0.0000(+-0.0000)  eps +0.0011(+-0.0000)  R +0.0000(+-0.0000)
+   curved step LES vs step: G_c 0.0023 G_s 0.0060 (dG -0.0038); Pi ratio 0.37; Pi share of dG 0.55; floor(Pi) 0.0007; largest gain c/s Pi/Pi
+     shares of dG: C +0.14  P +0.31  Pi +0.55  T -0.00  Dnu -0.00  | phi_c 0.0009 Dp_c 0.0003 | v'2/dU^2 c/s 1.28
+     -> KILL H-Pi   (conditions: Pi largest both True, ratio>=1.2 False, share>=0.5 True; kills: ratio<=1 True, below floor False, other term >0.5 False; largest carrier n/a)
+  periodic hill LES                  x 4.43 s 0.960  dU 0.998 d_w 0.2638  v'2/dU^2 0.0372
+     C +0.0003(+-0.0000)  P +0.0012(+-0.0000)  phi +0.0015(+-0.0000)  Dp +0.0006(+-0.0001)  Pi +0.0020(+-0.0000)  T -0.0019(+-0.0000)  Dnu -0.0000(+-0.0000)  eps +0.0017(+-0.0000)  sgs -0.0002(+-0.0000)  R -0.0002(+-0.0000)
+   periodic hill LES vs step: G_c 0.0036 G_s 0.0060 (dG -0.0024); Pi ratio 0.61; Pi share of dG 0.52; floor(Pi) 0.0007; largest gain c/s Pi/Pi
+     shares of dG: C +0.07  P +0.41  Pi +0.52  T -0.00  Dnu -0.00  | phi_c 0.0015 Dp_c 0.0006 | v'2/dU^2 c/s 2.43
+     -> KILL H-Pi   (conditions: Pi largest both True, ratio>=1.2 False, share>=0.5 True; kills: ratio<=1 True, below floor False, other term >0.5 False; largest carrier n/a)
+
+INFO stations (no step counterpart): s = 0.25, 0.5
+  curved step LES s=0.25             x 1.71 s 0.250  dU 1.050 d_w 0.2620  v'2/dU^2 0.0162
+     C -0.0010(+-0.0001)  P +0.0041(+-0.0004)  phi +0.0018(+-0.0001)  Dp +0.0007(+-0.0004)  Pi +0.0026(+-0.0005)  T -0.0035(+-0.0009)  Dnu -0.0000(+-0.0000)  eps +0.0022(+-0.0001)  R +0.0000(+-0.0000)
+  periodic hill LES s=0.25           x 1.36 s 0.250  dU 1.241 d_w 0.2847  v'2/dU^2 0.0290
+     C -0.0006(+-0.0000)  P +0.0013(+-0.0000)  phi +0.0039(+-0.0000)  Dp +0.0018(+-0.0002)  Pi +0.0057(+-0.0003)  T -0.0040(+-0.0003)  Dnu -0.0000(+-0.0000)  eps +0.0023(+-0.0000)  sgs -0.0002(+-0.0000)  R -0.0002(+-0.0000)
+  curved step LES s=0.50             x 2.58 s 0.500  dU 1.086 d_w 0.2836  v'2/dU^2 0.0166
+     C -0.0001(+-0.0000)  P +0.0018(+-0.0000)  phi +0.0009(+-0.0000)  Dp +0.0009(+-0.0000)  Pi +0.0018(+-0.0001)  T -0.0021(+-0.0001)  Dnu -0.0000(+-0.0000)  eps +0.0014(+-0.0000)  R -0.0000(+-0.0000)
+  periodic hill LES s=0.50           x 2.44 s 0.500  dU 1.318 d_w 0.3508  v'2/dU^2 0.0258
+     C +0.0003(+-0.0000)  P +0.0002(+-0.0000)  phi +0.0024(+-0.0001)  Dp +0.0005(+-0.0001)  Pi +0.0029(+-0.0000)  T -0.0016(+-0.0000)  Dnu -0.0000(+-0.0000)  eps +0.0019(+-0.0000)  sgs -0.0003(+-0.0000)  R -0.0003(+-0.0000)
+
+VERDICT per crest flow (both s must agree, else mixed):
+  curved step LES    KILL H-Pi
+  periodic hill LES  KILL H-Pi
+Caveats: eps is a remainder in both crest sets (residual 0 by construction); LMK Pi not split, so the pressure-strain claim is for Pi = phi + Dp.

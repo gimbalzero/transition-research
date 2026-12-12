@@ -1,0 +1,7 @@
+source hill_LES_budgets_all.dat sha256 ee6abcc3cf90080e2bc7f52fbfb56c15fe5f0159473d278e5ecaafb0b5a3b2dd
+source hill_LES_avgresults.dat sha256 d97d6f09f077c99b48b94a7c77d8aa40867e24b4912c9c82d7f4636014463935
+vars budgets 58 mean 14 I 196 J 128
+U < 0 runs on j = 1 (x ranges): [(0.274, 4.604)]
+x_sep 0.2745 x_reat 4.6037 (longest run of U < 0 on the first grid line above the wall, j = 1)
+wrote columns.csv 12 columns, 1536 rows; targets [1.0, 1.357, 2.0, 2.439, 3.0, 3.045, 4.0, 4.431, 5.0, 6.0, 7.0, 8.0]
+output sha256 cdc4970a938df4849da106cd003227636ed114f00c1de241f853fc68db6ff075

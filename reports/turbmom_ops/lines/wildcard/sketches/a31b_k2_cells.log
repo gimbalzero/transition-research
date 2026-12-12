@@ -1,0 +1,7 @@
+K2 cells: 15; r values (sorted): 0.019 0.041 0.056 0.062 0.064 0.080 0.085 0.093 0.114 0.119 0.131 0.142 0.146 0.150 0.196
+geometries: alph05-10071 4, alph05-4071 4, alph05-7071 7; regions: shear 0, recirc 15
+|Delta| (deg) per cell: 42.3 41.7 34.7 36.0 38.3 37.7 36.3 40.3 38.0 31.7 47.3 38.1 40.5 42.5 46.6
+geometries per cluster (recirc reliable cells): a0.5: 3, a0.75-1.0: 4, a1.25-1.5: 4
+bound at r = 0.2: F2 (WJ, P=eps): tan2Delta 0.129 -> |Delta| 3.7 deg
+bound at r = 0.2: QCR c_cr1=0.3: tan2Delta 0.166 -> |Delta| 4.7 deg
+bound at r = 0.2: F1-type linear law fitted to the channel (tan2Delta = 1.33 r): tan2Delta 0.266 -> |Delta| 7.4 deg
