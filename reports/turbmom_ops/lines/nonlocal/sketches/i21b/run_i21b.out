@@ -1,3 +1,39 @@
   [hump (81, 160) komega bc wall m 0.1] its 91 ch 1e-06 8s ratios 0.337 0.639 0.531
   [hump (81, 160) komega bc wall m 0.3] its 90 ch 1e-06 8s ratios 0.298 0.590 0.443
   [hump (81, 160) komega bc wall m 1] its 90 ch 9e-07 8s ratios 0.262 0.545 0.371
+  [hump (81, 160) komega bc wall m 3] its 108 ch 9e-07 9s ratios 0.240 0.515 0.330
+  [hump (81, 160) komega bc wall m 10] its 141 ch 9e-07 12s ratios 0.228 0.494 0.301
+  [hump (81, 160) SA bc wall m 0.1] its 400 ch 2e+00 17s ratios 1.545 1.318 1.328
+  [hump (81, 160) SA bc wall m 0.3] its 400 ch 2e+00 16s ratios 0.849 0.836 0.926
+  [hump (81, 160) SA bc wall m 1] its 400 ch 3e+00 16s ratios 0.440 0.571 0.641
+  [hump (81, 160) SA bc wall m 3] its 400 ch 4e+00 16s ratios 0.319 0.484 0.541
+  [hump (81, 160) SA bc wall m 10] its 400 ch 2e+00 16s ratios 0.289 0.463 0.510
+  [step (161, 117) komega bc A m 0.1] its 71 ch 9e-07 11s ratios 3.060 2.997 3.432
+  [step (161, 117) komega bc A m 0.3] its 91 ch 1e-06 14s ratios 1.343 1.075 0.903
+  [step (161, 117) komega bc A m 1] its 125 ch 9e-07 19s ratios 0.945 0.576 0.268
+  [step (161, 117) komega bc A m 3] its 145 ch 9e-07 22s ratios 0.886 0.490 0.101
+  [step (161, 117) komega bc A m 10] its 159 ch 1e-06 25s ratios 0.862 0.459 0.046
+  [step (161, 117) komega bc B m 0.1] its 44 ch 6e-07 8s ratios 1.866 1.765 1.900
+  [step (161, 117) komega bc B m 0.3] its 58 ch 9e-07 10s ratios 0.950 0.757 0.805
+  [step (161, 117) komega bc B m 1] its 79 ch 1e-06 12s ratios 0.672 0.352 0.386
+  [step (161, 117) komega bc B m 3] its 97 ch 9e-07 16s ratios 0.619 0.267 0.276
+  [step (161, 117) komega bc B m 10] its 125 ch 1e-06 19s ratios 0.603 0.243 0.254
+  [step (161, 117) SA bc A m 0.1] its 400 ch 6e-01 31s ratios 3.357 2.520 2.458
+  [step (161, 117) SA bc A m 0.3] its 400 ch 1e+00 31s ratios 1.973 1.646 1.512
+  [step (161, 117) SA bc A m 1] its 400 ch 8e-01 32s ratios 1.133 1.006 0.769
+  [step (161, 117) SA bc A m 3] its 400 ch 9e-01 36s ratios 0.978 0.819 0.492
+  [step (161, 117) SA bc A m 10] its 400 ch 9e-01 35s ratios 0.962 0.793 0.435
+  [step (161, 117) SA bc B m 0.1] its 400 ch 3e-01 36s ratios 8.714 2.653 2.505
+  [step (161, 117) SA bc B m 0.3] its 400 ch 2e-01 35s ratios 8.704 2.012 1.718
+  [step (161, 117) SA bc B m 1] its 400 ch 1e-01 37s ratios 8.698 1.650 1.171
+  [step (161, 117) SA bc B m 3] its 400 ch 2e-01 33s ratios 8.698 1.590 1.065
+  [step (161, 117) SA bc B m 10] its 400 ch 6e+00 32s ratios 200.997 156.612 208.300
+grid A done
+  [hump (161, 320) komega bc wall m 0.1] its 85 ch 9e-07 45s ratios 0.324 0.625 0.483
+  [hump (161, 320) komega bc wall m 0.3] its 83 ch 9e-07 46s ratios 0.305 0.602 0.437
+  [hump (161, 320) komega bc wall m 1] its 80 ch 8e-07 43s ratios 0.280 0.575 0.395
+  [hump (161, 320) komega bc wall m 3] its 85 ch 9e-07 48s ratios 0.261 0.554 0.364
+  [hump (161, 320) komega bc wall m 10] its 106 ch 9e-07 57s ratios 0.252 0.541 0.345
+  [hump (161, 320) SA bc wall m 0.1] its 400 ch 2e+00 109s ratios 1.472 1.282 1.336
+  [hump (161, 320) SA bc wall m 0.3] its 400 ch 2e+00 108s ratios 0.775 0.803 0.915
+  [hump (161, 320) SA bc wall m 1] its 400 ch 1e+00 105s ratios 0.403 0.553 0.634

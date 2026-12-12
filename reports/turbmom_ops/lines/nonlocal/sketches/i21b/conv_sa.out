@@ -1,1 +1,5 @@
 SA     xi x1 (nx 81) ny 160: its 400 ch 3e+00  ratios 0.440 0.571 0.641  (17s)
+SA     xi x1 (nx 81) ny 320: its 400 ch 2e+00  ratios 0.463 0.593 0.667  (37s)
+SA     xi x1 (nx 81) ny 640: its 400 ch 2e+00  ratios 0.467 0.599 0.678  (74s)
+SA     xi x2 (nx 161) ny 160: its 400 ch 3e+00  ratios 0.390 0.537 0.614  (49s)
+SA     xi x4 (nx 321) ny 160: its 400 ch 8e-01  ratios 0.369 0.523 0.603  (110s)
