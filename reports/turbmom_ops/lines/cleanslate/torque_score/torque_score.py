@@ -131,9 +131,20 @@ def score(cases, closure, s=1, ystep=1):
     return med, per
 
 
+def _grade(E, e_pass, e_fail):
+    if not np.isfinite(E):
+        return None
+    if abs(E - e_pass) <= 0.08 * e_pass or abs(E - e_fail) <= 0.08 * e_fail:
+        return "NEAR"
+    return "PASS" if E <= e_pass else ("FAIL" if E >= e_fail else "PARTIAL")
+
+
 def graded(cases, closure, e_pass=0.30, e_fail=0.70):
-    """Score with the resolution variants (x: s = 2; y: every other point) and the near-line rule (E within 8% of a
-    line -> inconclusive). Screen lines 0.30 / 0.70 are the T7u lines, not physical constants."""
+    """Score with two resolution variants (x: s = 2; y: every other point). Each of base, x-variant and y-variant is
+    graded against the screen lines (E <= 0.30 pass, >= 0.70 fail; within 8% of a line = near). The verdict is that
+    grade if all three agree, else INCONCLUSIVE (resolution); a shared NEAR grade gives INCONCLUSIVE (near a line).
+    (Rule set by the manufactured-field validation: an exact closure's x-variant floor is up to E ~ 0.12, so a fixed
+    absolute tolerance would make every good closure inconclusive.) Screen lines are not physical constants."""
     cases = list(cases)
     base, per = score(cases, closure, 1, 1)
     xr, _ = score(cases, closure, 2, 1)
@@ -141,16 +152,16 @@ def graded(cases, closure, e_pass=0.30, e_fail=0.70):
     verdict = {}
     for reg in base:
         b = base[reg]
-        dE = max(abs(xr[reg]["E"] - b["E"]), abs(yr[reg]["E"] - b["E"]))
-        if b["cases_scored"] < 5 or not np.isfinite(b["E"]):
+        g = [_grade(d[reg]["E"], e_pass, e_fail) for d in (base, xr, yr)]
+        if b["cases_scored"] < 5 or g[0] is None:
             v = "NOT EVALUATED"
-        elif not np.isfinite(dE) or dE > max(0.2 * b["E"], 0.02):
+        elif len(set(g)) > 1:
             v = "INCONCLUSIVE (resolution)"
-        elif abs(b["E"] - e_pass) <= 0.08 * e_pass or abs(b["E"] - e_fail) <= 0.08 * e_fail:
+        elif g[0] == "NEAR":
             v = "INCONCLUSIVE (near a line)"
         else:
-            v = "PASS" if b["E"] <= e_pass else ("FAIL" if b["E"] >= e_fail else "PARTIAL")
-        verdict[reg] = dict(base=b, xres=xr[reg], yres=yr[reg], verdict=v)
+            v = g[0]
+        verdict[reg] = dict(base=b, xres=xr[reg], yres=yr[reg], grades=g, verdict=v)
     return verdict, per
 
 

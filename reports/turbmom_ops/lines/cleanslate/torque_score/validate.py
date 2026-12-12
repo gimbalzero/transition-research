@@ -11,7 +11,13 @@ Cases (data field -> closure), reference E from exact analytic cell integrals on
   V3  data N = N_B + D         -> closure: N_B, R12 (analytic, exact nu_t) ; need |E/E_ref - 1| <= 0.10
       D = A_a exp(-eta^2/0.2)(1 + 0.5 sin 1.7x), A_3 = 0.03, A_8 = 0.25
   V4  data N = N_B + D         -> closure: boussinesq_oracle               ; need |E/E_ref - 1| <= 0.10
-Every check in both regions with >= 5 scored cases. Last line: "VALIDATION: PASS" or "VALIDATION: FAIL".
+Every check in both regions with >= 5 scored cases.
+Version 2 adds grade-level checks of graded() (all 29 layouts, both regions, a = 3 and 8):
+  G1  V1 (exact eddy viscosity, oracle) must grade PASS;
+  G2  V3 and V4 (imposed N, E_ref 0.55-0.86) must not grade PASS.
+History: version 1 (validate_v1.log) passed V1-V4; graded() then used a max(20%, 0.02) resolution rule, which a
+smoke run showed marks the exact V1 closure inconclusive (x-variant floor up to 0.12); graded() now uses grade agreement.
+Last line: "VALIDATION: PASS" or "VALIDATION: FAIL".
 """
 import os
 import sys
@@ -113,6 +119,75 @@ def run(a, case):
     return ok
 
 
+def build_cases(a, plusD):
+    f = fields(a)
+    out = []
+    for name in read_phx.cases():
+        layout = read_phx.case(name)["columns"]
+        xs = np.array([float(np.atleast_1d(c["x"])[0]) for c in layout])
+        y0 = np.array([c["y"][0] for c in layout])
+        c1, c0 = np.polyfit(xs, y0 + 0.4, 1)
+        cols = []
+        for c, x in zip(layout, xs):
+            y = np.asarray(c["y"])
+            A = (np.full_like(y, x), y, c0, c1)
+            N = f["NB"](*A) + (f["D"](*A) if plusD else 0.0)
+            kk = f["k"](*A)
+            cols.append(dict(x=np.full_like(y, x), y=y, U=f["U"](*A), V=f["V"](*A), uv=f["R"](*A),
+                             uu=2 * kk / 3 + N / 2, vv=2 * kk / 3 - N / 2))
+        out.append((name, cols, (c0, c1)))
+    return f, out
+
+
+def grade_checks(a):
+    ok = True
+    f, cs = build_cases(a, False)
+    v, _ = TS.graded([(n, c) for n, c, _ in cs], TS.boussinesq_oracle)
+    for reg in v:
+        good = v[reg]["verdict"] == "PASS"
+        print(f"a={a} G1 V1 {reg}: E base/x/y {v[reg]['base']['E']:.3f}/{v[reg]['xres']['E']:.3f}/"
+              f"{v[reg]['yres']['E']:.3f} grades {v[reg]['grades']} verdict {v[reg]['verdict']}; check {good}")
+        ok &= good
+    f, cs = build_cases(a, True)
+    exact = lambda cc: (lambda ctx: {"N": f["NB"](ctx["x"], ctx["y"], *cc), "R12": f["R"](ctx["x"], ctx["y"], *cc)})
+    for label, clo_of in (("V4", lambda cc: TS.boussinesq_oracle), ("V3", exact)):
+        per_case = []
+        for n, c, cc in cs:
+            per_case.append((n, c, clo_of(cc)))
+        # graded() takes one closure; for V3 the closure depends on the case, so wrap it
+        if label == "V4":
+            v, _ = TS.graded([(n, c) for n, c, _ in per_case], TS.boussinesq_oracle)
+        else:
+            lookup = {n: clo for n, _, clo in per_case}
+            current = {}
+
+            def clo(ctx):
+                return current["f"](ctx)
+            vals = {}
+            for variant, (s, ys) in {"base": (1, 1), "xres": (2, 1), "yres": (1, 2)}.items():
+                res = {"shear": [], "recirc": []}
+                for n, c, _ in per_case:
+                    current["f"] = lookup[n]
+                    rows = TS.cells(TS.prepare(c, clo, s, ys), s)
+                    for reg in res:
+                        st = TS.case_stats(rows, reg)
+                        if st is not None and np.isfinite(st["E"]):
+                            res[reg].append(st["E"])
+                vals[variant] = {r: float(np.median(e)) for r, e in res.items()}
+            v = {}
+            for reg in ("shear", "recirc"):
+                g = [TS._grade(vals[k][reg], 0.30, 0.70) for k in ("base", "xres", "yres")]
+                v[reg] = {"base": {"E": vals["base"][reg]}, "xres": {"E": vals["xres"][reg]},
+                          "yres": {"E": vals["yres"][reg]}, "grades": g,
+                          "verdict": g[0] if len(set(g)) == 1 else "INCONCLUSIVE (resolution)"}
+        for reg in v:
+            good = v[reg]["verdict"] != "PASS"
+            print(f"a={a} G2 {label} {reg}: E base/x/y {v[reg]['base']['E']:.3f}/{v[reg]['xres']['E']:.3f}/"
+                  f"{v[reg]['yres']['E']:.3f} grades {v[reg]['grades']} verdict {v[reg]['verdict']}; check {good}")
+            ok &= good
+    return ok
+
+
 def main():
     print(f"# python {sys.version.split()[0]}, numpy {np.__version__}, sympy {sp.__version__}")
     print("# torque_score manufactured-field validation; only the Xiao column layout is read")
@@ -120,6 +195,7 @@ def main():
     for a in (3, 8):
         for case in ("V1", "V2", "V3", "V4"):
             ok &= run(a, case)
+        ok &= grade_checks(a)
     print("VALIDATION: PASS" if ok else "VALIDATION: FAIL")
 
 
