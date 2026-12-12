@@ -116,9 +116,14 @@
           "id": "D45",
           "verdict": "open",
           "judged": true
+        },
+        {
+          "id": "D48",
+          "verdict": "open",
+          "judged": true
         }
       ],
-      "note": "Charter: lines/wildcard/CHARTER.md. Attempt 1 (D45) is a judged bound on a class of rules, not a rule; second opinion pending. Audition 2 (transport foundation) owes the entry exam."
+      "note": "Charter: lines/wildcard/CHARTER.md. Attempt 1 (D45) is a judged bound on a class of rules, not a rule; second opinion pending. Audition 2 (transport foundation) owes the entry exam. Attempt 2 (D48, round/plane class theorem for the defect-only members C_f): judge report 1 SOUND WITH LIMITS (proof holds for C_f; headline, 'subclass', 'infimum = 1' and the full-class numerical claim overstate; zero margin against the committed row edge only); fixes and a round-wake corollary requested."
     }
   ]
 }
