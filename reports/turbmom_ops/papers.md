@@ -19,6 +19,7 @@ Columns:
   the source is on a not-obtained list. "abstract only" means only the abstract was read.
 - **PDF**: whether the PDF is in the Drive folder. Left as `?` for the parent to fill in.
 
+| Er2023 | Er, S., Laval, J.-P. & Vassilicos, J. C. (2023). Length scales and the turbulent/non-turbulent interface of a temporally developing turbulent jet. J. Fluid Mech. 970, A33 | 10.1017/jfm.2023.654; https://hal.science/hal-04201069/file/Er-JFM-2023-Accepted-Version.pdf (accepted version) | line nonlocal R1 reading (fig. 4a, §5.1; temporal plane-jet DNS ensemble) | in Drive (2026-12-12) |
 | Key | Full citation | DOI or URL | Used for | PDF |
 |---|---|---|---|---|
 | Abrahamsson1994 | Abrahamsson et al. (1994), plane wall jet spreading rate 0.081. details? | doi? | quoted reference in validation/turbmom_wall_jet.py | ? |
