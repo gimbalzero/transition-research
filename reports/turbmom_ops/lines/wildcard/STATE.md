@@ -915,3 +915,8 @@ applies in form. The difference in kind, as I intend it:
 If the judge rules that the discard covers any Helmholtz operator on any term, I17 falls under it. This is to be
 stated at the gate. The non-local fluidity discard's own text has to be read before the gate; it has not been read
 yet.
+Read since: the discard is `ideas/scout_2026-12-12.md` line 120. Non-local fluidity was dropped because "the local
+part is a1(Sl/√k); the non-local part is a Helmholtz kernel (`nonlocal`)", i.e. because it duplicates the `nonlocal`
+line's object, a kernel on the strain that gives the transport coefficient. I17's kernel gives the pressure
+redistribution f_ij inside a transported stress equation; τ is not a kernel average of anything. That is the
+distinction to put to the gate. Whether it differs enough is the coordinator's and the judge's call.
