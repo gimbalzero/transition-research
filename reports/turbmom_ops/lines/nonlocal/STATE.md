@@ -588,3 +588,38 @@ serves both. The other readings (WRLES hump, α 6, second U_c) are reported and 
 **Neglected terms (ledger assumption I21-A).** Cross-stream and along-path transport are dropped. Estimated from the
 Le, Moin & Kim budgets at x/h 4 and 6: |convection + turbulent transport + viscous diffusion| / production for u′v′
 and for k at the u′v′ peak.
+
+### I21 outcome (2026-12-12, screen-grade; `sketches/i21/i21_path_transport.py`, `.out`)
+
+**Verdict by the declared rule: the class "inherited time scale within single-point transport" is DEAD for SA, k-ε
+(Launder-Sharma) and k-ω 2006**, in both convection-velocity readings and both hump readings.
+- Checks: the sympy fixed points reproduce the declared values (k-ε x* 0.2075, growth 0.226 per St, P/ε 2.09;
+  k-ω 2006 limited branch ω/S 2.518, growth 0.116, P/ε 1.51; SA growth c_b1).
+- Primary U_c (U at the peak): on the step the declared path is degenerate. On the coarse LDV grid the −u′v′ peak at
+  x/H 2.5-5 sits on the slow side of the layer (U 0.04-0.12), so the residence time explodes (∫S dt = 61 against 12.7
+  with the mean U_c) and no T₀ puts step α 0 within ±20% at both x/H 3 and 4 for any closure. K2 then fires formally
+  (no step interval). This is an artefact of the declared primary definition on that grid, reported as such.
+- Second reading U_c = (U_max + U_min)/2 (all four paths sensible): T₀S₀ within ±20% at both targets:
+
+  | Closure | hump PIV | hump WRLES | step α 0 | step α 6 | hump at x/c 0.80 where step α 0 works |
+  |---|---|---|---|---|---|
+  | SA | 9.8-11.3 | 8.5-9.8 | 3.5-4.7 | 3.1-3.5 | 0.37-0.50 |
+  | k-ε | 4.7-5.5 | 5.5 | 3.1 | 3.1 | 0.45 |
+  | k-ω 2006 | 15.1 | 13.1-15.1 | 4.7-5.5 | 4.7 | 0.23-0.29 |
+
+  K1 fires for all three (the hump is at 0.23-0.50 of the data wherever the step is served).
+- Direction, the main finding: every closure needs a larger inherited T₀S₀ on the hump than on the step, by 1.7-5
+  (geometric mid-points: SA 2.2-3.2, k-ε 1.7-1.8, k-ω 2.8-3.2 with the mean U_c). The upstream states give the
+  opposite order: equilibrium T S = k/|u′v′| at the separating layer's stress peak is 2.16 on the hump (WRLES x/c 0.65,
+  an accelerated layer) against 4.58 on the step (D&S x/H −1). The upstream-tied ratio is 0.47, so the needed ratio
+  misses it by ×3.5-10.5. A time scale inherited from the upstream boundary layer cannot supply the hump's extra
+  growth; it would have to be longer on the hump than anything upstream suggests.
+- Neglected terms (I21-A), from the Le, Moin & Kim budgets at the −u′v′ peak: turbulent transport is −0.19 (x/h 4) and
+  −0.36 (x/h 6) of production for u′v′, −0.13 and −0.40 for k; viscous diffusion about 0; convection +0.03 to +0.10.
+  Transport removes 13-40% of production at the step's stress peak, so the dropped term is not small. Including it
+  lowers the step's predictions and raises the T₀ the step needs, which narrows the gap but cannot reverse a ×3.5
+  wrong-direction miss without much larger transport on the step than measured. The hump has no budget here.
+- Where the history must live: not in an inherited time scale (wrong direction against the upstream states, for all
+  three closures). The remaining candidates are cross-stream transport (13-40% of production at the step peak,
+  unmeasured on the hump) and a second population (backlog I22). These are screen-grade numbers; nothing goes on the
+  scoreboard.
