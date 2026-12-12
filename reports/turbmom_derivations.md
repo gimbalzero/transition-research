@@ -4307,7 +4307,7 @@ overlap of channel, pipe and boundary layer). The closure's intensity equation i
 |---|---|---|---|
 | A0 | The molecular stress is neglected exactly in the overlap's mean momentum equation | the usual high-Re overlap assumption | F1: keeping it can select κ |
 | A1 | The overlap is parallel, at constant total stress, and the closure is ν-free there | exact to O(y/h) for the mean equations; ν-freeness is a property of the closure | near the centre, in pressure gradient, in the buffer layer; any closure with singular dependence on νS/q² (item 8) |
-| A2 | Π² m(Π) is monotone | true of the eddy-viscosity closures used in this project | several equilibria in Π: a discrete set of Π*, still with S free |
+| A2 | Π² m(Π) is strictly monotone (a unique positive root), with S > 0 | true of the eddy-viscosity closures used in this project | several equilibria in Π: a discrete set of Π*, still with S free |
 | A3 | Membership in 𝒦₀ as defined in item 3 | definition | gradients of τ or q inside ν_t, ε or D_q; non-divergence transport; several intensities; any scale source of item 5 |
 Nothing is calibrated.
 
