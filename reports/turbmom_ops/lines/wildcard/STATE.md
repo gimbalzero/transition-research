@@ -2679,3 +2679,30 @@ The scored stations are those of a24 Part 2.
 - **What H7 needs:** Q_in clearly lower in the smooth-crest flows (excess) than in the step and the Coleman bubbles
   (no excess).
 - **What kills H7-A1 on paper:** the step's Q_in inside the range of the smooth-crest flows, or Coleman's below it.
+
+**d1 result** (`sketches/d1_inherited.py`, with `.log`; diagnostic):
+
+| Flow | Q_in |
+|---|---|
+| Krank hill 5600 / 10595 | 0.38 / 0.35 |
+| Hump | 0.69 |
+| Curved step | 0.29 |
+| Xiao | 0.38-1.11 (median 0.62) |
+| Coleman A / B / C | 1.26 / 0.99 / 0.97 |
+| Step | **0.21** |
+
+**H7-A1 FAILS as an answer to (c).**
+- The step has the *lowest* inherited-to-produced ratio of all flows: its new layer dominates its inherited turbulence
+  more than any hill's does. Yet it reads 1.1.
+- The Xiao range (up to 1.11) overlaps Coleman (about 1) while reading 1.4-2.2.
+- The inherited fraction marks Coleman but orders nothing else.
+- Caveat: the step's inherited profile is at x/h = −3, not at the edge.
+
+**Diagnostic d2 (declared before the run).** Is the step anomalous at all, or only scored late?
+- The step's two scored stations are at x/L_R ≈ 0.64 and 0.96, near reattachment. The a24 within-case trend says the
+  statistic falls toward reattachment.
+- **Reading:** the per-station statistic (a24 Part 2 rule, window 0.1) of the Krank hills and the Xiao hills at
+  x/L_bubble ≥ 0.6, against the step's 1.06.
+- **If** the hills' late stations have a median ≤ 1.25, the step is **not anomalous**: it was scored only where hills
+  also read low, and point (c) dissolves into station placement. **If** that median is ≥ 1.4, the step is anomalous
+  and (c) stands unanswered.
