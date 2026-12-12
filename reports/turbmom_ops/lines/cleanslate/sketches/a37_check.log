@@ -1,0 +1,6 @@
+# python 3.13.18, sympy 1.14.0; exact symbolic check (no data, no constants)
+1. T = -curl(div tau) = d_xy(txx-tyy) - (d_xx-d_yy) txy  : verified
+2. Airy stress (chi_yy, chi_xx, -chi_xy) is divergence-free for every chi : verified
+3. Airy + isotropic q: div tau = grad q, absorbed by P -> P - q : verified
+4. thin layer: T = d_yy txy + O(eps) (normal-stress difference enters at O(eps)) : verified
+   first correction: Derivative(N(X, y), X, y)

@@ -1,0 +1,16 @@
+wrote fig4_mean_deficit.csv: unforced 30, weakly_forced 19, strongly_forced 52, weygandt_mehta 33
+
+identity checks (authors' normalisation: dU/U0 = -1 on the centreline, -0.5 at y/b = 0.5)
+  unforced         first point y/b=0.000 dU/U0=-0.997   dU/U0(0.5)=-0.497
+  weakly_forced    first point y/b=0.050 dU/U0=-0.991   dU/U0(0.5)=-0.493
+  strongly_forced  first point y/b=0.040 dU/U0=-0.982   dU/U0(0.5)=-0.486
+  weygandt_mehta   first point y/b=0.066 dU/U0=-0.976   dU/U0(0.5)=-0.504
+
+pairwise difference of the mean profiles on the common grid y/b = 0, 0.05, ..., 1.50 (stations where both are defined), percent of the peak deficit U0
+  unforced         vs weakly_forced    n=19  y/b 0.05-1.45  max |diff| =   1.8% of U0 at y/b=0.70   rms  1.0%
+  unforced         vs strongly_forced  n=20  y/b 0.05-1.20  max |diff| =  11.8% of U0 at y/b=0.70   rms  5.7%
+  weakly_forced    vs strongly_forced  n=12  y/b 0.05-0.70  max |diff| =  10.0% of U0 at y/b=0.70   rms  5.6%
+experiment (Weygandt & Mehta 1993 symbols, scattered) against the simulations:
+  weygandt_mehta   vs unforced         n=28  y/b 0.10-1.45  max |diff| =   2.2% of U0 at y/b=0.85   rms  1.1%
+  weygandt_mehta   vs weakly_forced    n=18  y/b 0.10-1.45  max |diff| =   3.9% of U0 at y/b=0.60   rms  1.8%
+  weygandt_mehta   vs strongly_forced  n=19  y/b 0.10-1.20  max |diff| =  13.2% of U0 at y/b=0.70   rms  6.5%

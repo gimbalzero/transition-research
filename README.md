@@ -49,7 +49,7 @@ To cite this work, use [CITATION.cff](CITATION.cff) (the "Cite this repository" 
 
 > **Caveat, 2026-12-12.** The wall-jet rows are under re-check: the marching solver's inner iteration does not converge at its default setting, and the scored wall-jet values change when it is made to ([diagnosis](reports/turbmom_ops/walljet_march_convergence.md)). The bar above still uses the old values. It will be recomputed when the re-check is judged, and it may go down. Findings that lean on the wall-jet spreading (the free-shear row of the table below) are open until then. A code inventory of every scored row ([inventory](reports/turbmom_ops/numerics_inventory.md)) also found that the two-grid check behind the bar does not change the grid for 22 of Result 61's 33 run rows, and that marched rows cannot carry the solver-stop flag. Those rows are not known to be wrong, but their convergence has not been tested; an audit of every scored row follows the wall-jet re-check.
 
-### Where it stands (2026-12-11)
+### Where it stands (2026-12-12)
 
 **No single rule covers the benchmark.** The best one, Result 61, is an algebraic mixing length with five constants
 fixed once:
@@ -77,8 +77,15 @@ geometries (square duct, annulus, supersonic channel and pipe).
 | Spreading rates | They depend on how the flow started, so targets are ranges, not numbers | Result 64 |
 
 Each negative is worded "of the forms examined". Turning one into a statement about a whole class of rule is itself
-a goal ([goal.md](reports/turbmom_ops/goal.md)). Whether these findings are already known in the literature has not
-been checked systematically yet ([prior_art.md](reports/turbmom_ops/prior_art.md)).
+a goal ([goal.md](reports/turbmom_ops/goal.md)).
+
+**How new is any of this? (2026-12-12)** An independent prior-art agent now rates every idea, derivation, result and
+negative finding against the published literature, before work starts and again at its conclusion
+([novelty register](reports/turbmom_ops/novelty.md)). Of 38 items rated so far, **none is rated new**: 2 are
+published as stated, 16 are published in another form, and 20 are known parts in a combination or domain that was
+not found in print. Result 61 itself is in the last group: its wall damping is a restatement of published forms, and
+only the combination is ours. Most of the negatives in the table above were already known. Twenty-five of the 38
+ratings were made from earlier stored reports without a new search, so they are provisional.
 
 **What the benchmark covers.** Wall flows, boundary layers with pressure gradient, free shear flows and five
 separated flows. It does **not** cover rotation, curvature, roughness, heat transfer, three-dimensional mean flow or
@@ -100,14 +107,22 @@ ideas) at once. Rules: [lines.md](reports/turbmom_ops/lines.md). Standing: [scor
 | Line | Foundation | Status |
 |---|---|---|
 | `incumbent` | An algebraic mixing length from wall distance (Result 61) | benched after seven negatives; holds the 45% to beat |
-| `stability` | The eddies carry whatever momentum keeps the mean flow at the edge of instability; no wall distance | starting |
-| `nonlocal` | The stress at a point is an integral over the surrounding mean flow | starting |
-| `wildcard` | Free choice of a foundation none of the others uses | starting |
+| `stability` | The eddies carry whatever momentum keeps the mean flow at the edge of instability; no wall distance | benched |
+| `nonlocal` | The stress at a point is an integral over the surrounding mean flow | active |
+| `wildcard` | Free choice of a foundation none of the others uses | active; its separated-flow series ended without a rule |
+| `cleanslate` | No starting hypothesis and no inherited constants: from the Navier–Stokes equations and data only, every textbook assumption is derived or tested before it is used ([assumption ledger](reports/turbmom_ops/lines/cleanslate/ASSUMPTIONS.md)) | active; reviewed on its ledger, not on the scoreboard |
+
+No line has moved the 45% since the lines were opened.
 
 - **Two lanes.** A *sketch lane* for quick, time-boxed exploration whose numbers never count, and a *claim lane*
   with the full procedure below. Nothing reaches the scoreboard except through the claim lane.
 - **A scout** with its own isolated context keeps proposing new foundations from anomalies in the data, from the
   failed ideas read as constraints, and from other fields ([backlog](reports/turbmom_ops/ideas/backlog.md)).
+- **A novelty check.** Before an idea is admitted and again when it reaches a conclusion, an independent agent
+  rates how much of it is already published, on a fixed scale from N0 (published as stated) to N4 (conflicts with a
+  published statement). The session that had the idea never rates it. A rating of "nothing found" needs at least
+  three primary sources read in full and a second check by a different model family before anything is called new
+  ([novelty.md](reports/turbmom_ops/novelty.md), [loop](reports/turbmom_ops/orchestration.md#novelty-loop)).
 - **Turnover.** Four slots. Three judged negatives in a row on one foundation, and the line changes foundation or is
   benched; a new idea takes the slot.
 - **Winning** means holding on a sealed held-out set that no line has seen, not only on the public rows.
@@ -164,7 +179,7 @@ Specialised agents with their own isolated context check the work and feed it ne
 | `turbmom-screener` | read-only check of a rule against existing evidence | spend compute on a full run |
 | `turbmom-verifier` | independent replay of logs and tests at a pinned commit | edit results |
 | `turbmom-scout` | proposes new foundations as one-page charters for the backlog | run a line; judge |
-| `turbmom-prior-art` | reports what the literature already says about an idea or a failure | propose physics |
+| `turbmom-prior-art` | reports what the literature already says about an idea or a failure, and rates its novelty N0–N4 | propose physics; judge correctness |
 
 All of these checks are made by agents of one model family, which can share blind spots. Results that move the
 scoreboard also need a judge from a different model family, and the benchmark and the failed ideas are to be read by

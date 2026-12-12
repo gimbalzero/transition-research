@@ -1,0 +1,18 @@
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+# T5b: nu_t/(u_tau h) a function of y/h alone across Re_tau 550-5200? tabulated dU/dy (A16 non-local, A23)
+y/h=0.2 D=0.0594  hj550=0.06209  hj950=0.05870  lm1000=0.05876  hj2000=0.05854  lm5200=0.06009
+      info hj550: S_tab=0.02286 S_bal=0.02397; hj950: S_tab=0.01434 S_bal=0.01401; lm1000: S_tab=0.01337 S_bal=0.01375; hj2000: S_tab=0.006764 S_bal=0.00631; lm5200: S_tab=0.002554 S_bal=0.004143
+y/h=0.3 D=0.0621  hj550=0.07394  hj950=0.07093  lm1000=0.07247  hj2000=0.07357  lm5200=0.07548
+      info hj550: S_tab=0.01683 S_bal=0.01946; hj950: S_tab=0.0104 S_bal=0.01095; lm1000: S_tab=0.00952 S_bal=0.009741; hj2000: S_tab=0.004711 S_bal=0.005318; lm5200: S_tab=0.001779 S_bal=0.003829
+y/h=0.4 D=0.0674  hj550=0.07953  hj950=0.07740  lm1000=0.07829  hj2000=0.08082  lm5200=0.08277
+      info hj550: S_tab=0.01347 S_bal=0.01413; hj950: S_tab=0.008175 S_bal=0.009038; lm1000: S_tab=0.007565 S_bal=0.007395; hj2000: S_tab=0.003682 S_bal=0.003519; lm5200: S_tab=0.00139 S_bal=0.003464
+y/h=0.5 D=0.0624  hj550=0.07934  hj950=0.07848  lm1000=0.07858  hj2000=0.07992  lm5200=0.08347
+      info hj550: S_tab=0.01126 S_bal=0.01142; hj950: S_tab=0.006701 S_bal=0.008781; lm1000: S_tab=0.006279 S_bal=0.006306; hj2000: S_tab=0.003095 S_bal=0.004241; lm5200: S_tab=0.001147 S_bal=0.003407
+y/h=0.6 D=0.0593  hj550=0.07588  hj950=0.07479  lm1000=0.07512  hj2000=0.07766  lm5200=0.07933
+      info hj550: S_tab=0.009412 S_bal=0.00952; hj950: S_tab=0.005625 S_bal=0.007115; lm1000: S_tab=0.005251 S_bal=0.005362; hj2000: S_tab=0.002547 S_bal=0.003483; lm5200: S_tab=0.0009643 S_bal=0.003278
+y/h=0.7 D=0.0782  hj550=0.07088  hj950=0.06920  lm1000=0.07024  hj2000=0.07254  lm5200=0.07479
+      info hj550: S_tab=0.007513 S_bal=0.008864; hj950: S_tab=0.004549 S_bal=0.006015; lm1000: S_tab=0.004209 S_bal=0.004241; hj2000: S_tab=0.002054 S_bal=0.00128; lm5200: S_tab=0.0007662 S_bal=0.002834
+y/h=0.8 D=0.0932  hj550=0.06440  hj950=0.06384  lm1000=0.06458  hj2000=0.06852  lm5200=0.07002
+      info hj550: S_tab=0.0055 S_bal=0.006352; hj950: S_tab=0.003286 S_bal=0.004066; lm1000: S_tab=0.003048 S_bal=0.003047; hj2000: S_tab=0.001454 S_bal=0.0003293; lm5200: S_tab=0.000545 S_bal=0.002105
+VERDICT T5b (screen-grade): PASS  (max D = 0.0932)

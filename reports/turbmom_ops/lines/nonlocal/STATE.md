@@ -531,3 +531,490 @@ MRE wakes 0.177-0.181. Side note (S10 numbers, not computed here): k-ω 2006's o
 intensity level.
 Per the coordinator's instruction, the next step is a derivation entry (momentum and k equations, committed script,
 Stanley and Er data), with a blind check declared inside it.
+
+### 2026-12-12: D50 drafted, judged UNSOUND, closed as NEGATIVE (45bc333)
+
+D50 (axis identity F = 2 (κ_S/κ_T)(Λ₀,S/Λ₀,T); reading "one axis mixing length per √k, flatter spatial axis") was
+judged UNSOUND: P1 was contradicted by committed HCG data (Λ₀ 0.092-0.095 against 0.16-0.22) and P2 was settled by the
+R74 log (F_kL 2.18), neither listed as SEEN. Closed as a negative; E1, E2 and the measured F (1.65-1.71) survive.
+Lesson: grep data/ and validation/ for a predicted quantity before freezing it. Recommendation sent: bench the line again.
+
+## 2026-12-12: backlog I21, assigned to this line by the coordinator (sketch lane, data only, screen-grade)
+
+### I21 declared (before any data run): homogeneous-shear transport along the measured peak-stress path
+
+**Question.** Can each baseline closure's own homogeneous-shear dynamics, integrated along the measured path of the
+separated layer's peak −u′v′ under the measured strain history, with only the inherited time scale T₀ = k₀/ε₀ free,
+reproduce the stress growth on both the hump and the step?
+
+**Closure ODEs along the path** (Lagrangian time t, dt = dx/U_c; S(t) = |∂U/∂y| at the peak; no diffusion, no
+transport along or across the path; published constants; P = ν_t S², −u′v′ = ν_t S).
+- k-ε, Launder-Sharma high-Re form (C_μ 0.09, C_ε1 1.44, C_ε2 1.92): dk/dt = P − ε; dε/dt = (ε/k)(C_ε1 P − C_ε2 ε);
+  ν_t = C_μ k²/ε. Constant-S fixed point (x = ε/(kS)): x* = √((C_ε1−1)C_μ/(C_ε2−1)) = 0.2075; k grows as
+  exp(0.226 St); P/ε = 2.09; −u′v′/k = 0.434 (sympy, in the script).
+- k-ω 2006 (β* 0.09, β₀ 0.0708, α 13/25, C_lim 7/8, f_β = 1 in 2-D): dk/dt = P − β* k ω; dω/dt = α (ω/k) P − β₀ ω²;
+  ν_t = k/ω̃, ω̃ = max(ω, C_lim S/√β*). With y = ω/S: the unlimited ω equation alone has y* = √(α/β₀) = 2.71, below
+  the limiter threshold C_lim/√β* = 2.917, so the limiter is active at the fixed point; then y* = α/(2.917 β₀) = 2.515,
+  k grows as exp(0.116 St), P/ε = 1.52, −u′v′/k = 0.343 (sympy, in the script).
+- SA (c_b1 0.1355, c_w1 = c_b1/κ² + (1+c_b2)/σ, standard f_w, κ 0.41; f_v1 → 1 at these ν̃/ν): dν̃/dt = c_b1 S̃ ν̃ −
+  c_w1 f_w (ν̃/d)², S̃ = S + ν̃ f_v2/(κ²d²), d the distance from the path point to the wall below; ν_t = ν̃ f_v1.
+  Without destruction ν̃ grows as exp(0.1355 ∫S dt). SA carries no k: its inherited state is mapped from T₀ by
+  ν̃₀ = C_μ k₀ T₀ (declared mapping, so the same T₀ grid serves all three).
+
+**Path and convection velocity.** At each station the path point is the maximum of −u′v′ in the separated layer
+(above the reversed-flow region). Primary U_c = U at that point; second reading U_c = (U_max + U_min)/2 over the
+column. S from a local quadratic fit of U against y over ±2 grid points (the step LDV grid is coarse: about 4 points
+across the layer at x/H 1; reported).
+
+**Flows and data** (same code on each).
+- Hump, PIV (Greenblatt 2006, regions 1-2, x/c 0.66-0.95): uv only; k₀ = −u′v′₀/0.30 (PIV k is biased, scout A2).
+- Hump, WRLES (Uzun & Malik 2017, columns x/c 0.66-1.00): k₀ and u′v′ from the LES.
+- Step, Driver & Seegmiller 1985, α 0 and α 6 (x/H 1-6): k₀ = 0.75(u′² + v′²) (no w′ in the LDV set).
+- Step, Le, Moin & Kim 1997 DNS: only x/h 4 and 6 lie in the layer, so no path; used for the neglected-term estimate.
+Start: hump x/c 0.66; step x/H 1.
+
+**T₀ grid.** T₀ S₀ over 0.3-100, 41 values log-spaced; ε₀ = k₀/T₀, ω₀ = 1/(β* T₀).
+
+**Measures.** Predicted −u′v′ over measured: hump at x/c 0.80 and 0.85 (PIV and WRLES); step at x/H 3 and 4 (α 0 and 6).
+
+**Kill rule (backlog I21, numbers fixed here).** For each closure, the class "inherited time scale within single-point
+transport" is dead if (K1) for every T₀S₀ in the grid at which the step is within ±20% at both x/H 3 and 4 (α 0, U_c
+primary), the hump PIV prediction at x/c 0.80 is below 0.8 of the measured value; or (K2) the T₀S₀ intervals that put
+each flow within ±20% (hump at 0.80 and 0.85; step at 3 and 4) are disjoint by more than the factor f that the
+upstream states support, f = ratio of the equilibrium estimate T S = k/|u′v′| at the separating boundary layer's
+stress peak (hump: WRLES x/c 0.65; step: D&S x/H −1), taken as at least 1.5. It survives if one T₀S₀ (within f)
+serves both. The other readings (WRLES hump, α 6, second U_c) are reported and do not change the verdict.
+
+**Neglected terms (ledger assumption I21-A).** Cross-stream and along-path transport are dropped. Estimated from the
+Le, Moin & Kim budgets at x/h 4 and 6: |convection + turbulent transport + viscous diffusion| / production for u′v′
+and for k at the u′v′ peak.
+
+### I21 outcome (2026-12-12, screen-grade; `sketches/i21/i21_path_transport.py`, `.out`)
+
+**Verdict by the declared rule: the class "inherited time scale within single-point transport" is DEAD for SA, k-ε
+(Launder-Sharma) and k-ω 2006**, in both convection-velocity readings and both hump readings.
+- Checks: the sympy fixed points reproduce the declared values (k-ε x* 0.2075, growth 0.226 per St, P/ε 2.09;
+  k-ω 2006 limited branch ω/S 2.518, growth 0.116, P/ε 1.51; SA growth c_b1).
+- Primary U_c (U at the peak): on the step the declared path is degenerate. On the coarse LDV grid the −u′v′ peak at
+  x/H 2.5-5 sits on the slow side of the layer (U 0.04-0.12), so the residence time explodes (∫S dt = 61 against 12.7
+  with the mean U_c) and no T₀ puts step α 0 within ±20% at both x/H 3 and 4 for any closure. K2 then fires formally
+  (no step interval). This is an artefact of the declared primary definition on that grid, reported as such.
+- Second reading U_c = (U_max + U_min)/2 (all four paths sensible): T₀S₀ within ±20% at both targets:
+
+  | Closure | hump PIV | hump WRLES | step α 0 | step α 6 | hump at x/c 0.80 where step α 0 works |
+  |---|---|---|---|---|---|
+  | SA | 9.8-11.3 | 8.5-9.8 | 3.5-4.7 | 3.1-3.5 | 0.37-0.50 |
+  | k-ε | 4.7-5.5 | 5.5 | 3.1 | 3.1 | 0.45 |
+  | k-ω 2006 | 15.1 | 13.1-15.1 | 4.7-5.5 | 4.7 | 0.23-0.29 |
+
+  K1 fires for all three (the hump is at 0.23-0.50 of the data wherever the step is served).
+- Direction, the main finding: every closure needs a larger inherited T₀S₀ on the hump than on the step, by 1.7-5
+  (geometric mid-points: SA 2.2-3.2, k-ε 1.7-1.8, k-ω 2.8-3.2 with the mean U_c). The upstream states give the
+  opposite order: equilibrium T S = k/|u′v′| at the separating layer's stress peak is 2.16 on the hump (WRLES x/c 0.65,
+  an accelerated layer) against 4.58 on the step (D&S x/H −1). The upstream-tied ratio is 0.47, so the needed ratio
+  misses it by ×3.5-10.5. A time scale inherited from the upstream boundary layer cannot supply the hump's extra
+  growth; it would have to be longer on the hump than anything upstream suggests.
+- Neglected terms (I21-A), from the Le, Moin & Kim budgets at the −u′v′ peak: turbulent transport is −0.19 (x/h 4) and
+  −0.36 (x/h 6) of production for u′v′, −0.13 and −0.40 for k; viscous diffusion about 0; convection +0.03 to +0.10.
+  Transport removes 13-40% of production at the step's stress peak, so the dropped term is not small. Including it
+  lowers the step's predictions and raises the T₀ the step needs, which narrows the gap but cannot reverse a ×3.5
+  wrong-direction miss without much larger transport on the step than measured. The hump has no budget here.
+- Where the history must live: not in an inherited time scale (wrong direction against the upstream states, for all
+  three closures). The remaining candidates are cross-stream transport (13-40% of production at the step peak,
+  unmeasured on the hump) and a second population (backlog I22). These are screen-grade numbers; nothing goes on the
+  scoreboard.
+
+### I21b declared (2026-12-12, before any code or run): frozen-mean-field transport of SA and k-ω 2006
+
+**Question.** With the measured mean velocity frozen, do the baselines' full transport equations (production,
+destruction, gradient diffusion across the layer, convection by the measured U and V) give the measured stress on the
+hump and on the step? Only the turbulence equations are solved; there is no momentum equation.
+
+**Models (published constants).**
+- k-ω 2006: U·∇k = P − β* k ω + ∇·((ν + σ* k/ω)∇k); U·∇ω = α (ω/ω̃) S² − β₀ ω² + (σ_d/ω) ∇k·∇ω +
+  ∇·((ν + σ k/ω)∇ω). Here ν_t = k/ω̃, ω̃ = max(ω, C_lim √(2S_ijS_ij/β*)), P = ν_t 2S_ijS_ij, and the constants are
+  β* 0.09, β₀ 0.0708, α 13/25, σ* 0.6, σ 0.5, σ_d 1/8 when ∇k·∇ω > 0, C_lim 7/8, f_β = 1 (2-D).
+- SA (standard, with f_v1, f_v2, f_w; no trip term): U·∇ν̃ = c_b1 S̃ ν̃ − c_w1 f_w (ν̃/d)² +
+  (1/σ)[∇·((ν + ν̃)∇ν̃) + c_b2 |∇ν̃|²], with S̃ from the vorticity magnitude.
+- Modelled stress −u′v′ = ν_t (∂U/∂y + ∂V/∂x), with ν_t = ν̃ f_v1 for SA.
+
+**Geometry and grid.** Wall-following coordinates (ξ = x, η = distance above the bottom boundary, y = y_b(x) + η,
+s = dy_b/dx). The operators are written exactly for convection (U ∂_ξ + (V − sU) ∂_η) and for the strain (metric
+terms included). Diffusion is kept across the layer only, as (1 + s²) ∂_η(Γ ∂_η), and the cross-diffusion term of
+k-ω uses η-derivatives only. Streamwise diffusion and the mixed metric terms are dropped (thin-layer; declared).
+- Hump (WRLES columns, x/c 0.60-1.40 every 0.01c): η geometric from the wall (first point 5·10⁻⁶ c) to 0.25c, with
+  160 points (grid A) or 320 points with ξ halved by linear interpolation of the columns (grid B). ν = 1/936000.
+  Wall: k = 0, ω = 60ν/(β₀ η₁²), ν̃ = 0. SA wall distance d = η (vertical distance; declared approximation).
+- Step (Driver & Seegmiller α 0): x/H 0-8 from the stations 0, 1, 1.5, 2, 2.5, 3, 4, 5, 5.5, 6, 6.5, 7, 8; U and V
+  linear in x between stations and in y between the 0.1H data points. V is measured, so continuity is not used.
+  y/H 0.1-3.0 above the floor, Δx 0.05 / Δy 0.025 (grid A) and half of both (grid B). ν = 1/36000 (Re_H about
+  36,000). The near wall is not resolved by the LDV (first point 0.1H), so the bottom boundary sits at y = 0.1H with
+  two declared treatments: (A) zero gradient for k, ω and ν̃; (B) Dirichlet from the data on that row (k =
+  0.75(u′² + v′²), ν_t = −u′v′/∂U/∂y floored at ν). The spread between A and B is reported. At x = 0, y < 1 lies the
+  step face: U = V = 0 there and zero gradient. SA wall distance: min of y, and of the distance to the step face or
+  corner.
+- Numerics: steady solve by implicit pseudo-time iteration, with first-order upwind convection in both directions
+  (backflow is handled elliptically by the upwinding), central diffusion and linearised destruction. Inflow
+  Dirichlet where U > 0 at the first column, zero gradient at the top and outlet and wherever the flow leaves.
+  Converged when the maximum relative change per iteration is below 10⁻⁶.
+- Hill (Krank 2018, 10 stations): not run. The stations are about one hill height apart over a separated layer that
+  develops within one height, so a march between them would be set by the interpolation, not the data.
+
+**Inflow states.** Hump at x/c 0.60, step at x/H 0 (y ≥ 1.1). k from the data: WRLES k, or 0.75(u′² + v′²) on the
+step. ν_t,in = −u′v′/(∂U/∂y), floored at ν. The inflow time scale is swept: ω_in = m · k/ν_t,in and ν̃_in =
+ν_t,in/m, with m ∈ {0.1, 0.3, 1, 3, 10} (m = 1 is the state consistent with the measured stress).
+
+**Reported quantities.** Peak −u′v′/ΔU² and ν_t/(ΔU δ_ω), model and data, at hump x/c 0.80, 0.90, 1.00 and step
+x/H 3, 4, 6 (ΔU = U_max − U_min of the measured column; δ_ω = ΔU/max|∂U/∂y|; ν_t at the measured peak). Second
+reading on the step: the Le, Moin & Kim DNS peak −u′v′/ΔU² at x/h 4 and 6, listed beside the D&S data (different
+Re_h, 5100 against 36,000).
+
+**Convergence.** Grids A and B must agree within 2% on the reported model ratios; otherwise the number is flagged.
+
+**Kill rule (coordinator's, numbers fixed).** "Cross-stream gradient-diffusion transport within the closure" is dead
+for a closure if, for every m in the sweep, the frozen-field hump stress is below 0.8 of the WRLES data at x/c 0.80
+and 0.90 while the step is within ±20% at x/H 3, 4 and 6 (bottom treatment A; B reported). If instead some m
+reproduces both flows within ±20%, the baselines' failure lies in the mean-flow coupling, not the stress model, and
+this is reported as such.
+
+### I21b amendment 1 (2026-12-12, declared before the rerun; disclosed after seeing grid-A/B and convergence outputs)
+
+What was seen: grid A results for every case, part of grid B, and a convergence study at m = 1 on the hump.
+- k-ω converges: η 160/320/640 gives 0.264/0.285/0.294 at x/c 0.80; ξ ×2 and ×4 give 0.260 and 0.262.
+- SA is non-monotone in η: 0.985/1.303/1.178. Its values are stationary in iteration count (1.303 at both 300 and
+  1200 iterations at η 320), so its failing stop test is a local oscillation.
+Cause: the declared inflow ν_t,in = −u′v′/(∂U/∂y) is ill-conditioned at the boundary-layer edge, where ∂U/∂y → 0.
+Its maximum is 5.6·10⁻³, 5.4·10⁻² and 1.7·10⁻² on the three η grids. SA carries that edge value into the layer.
+**Amendment.** ν_t,in = −u′v′/(∂U/∂y) only where −u′v′ ≥ 0.05 of its inflow peak and ∂U/∂y > 0. Elsewhere
+ν̃_in = 3ν (SA's standard free-stream value) and ω_in = k_in/ν_t,in with ν_t,in = ν. The sweep m and everything else
+are unchanged. The SA iteration cap is 400; its values are stationary by 300. Results before this amendment are
+superseded and kept in the history for the record (commits up to 34a7b90). The kill rule is unchanged.
+
+### I21b amendment 2 (2026-12-12, declared before the rerun)
+
+Amendment 1 did not remove SA's grid dependence (η 320 still 1.303 at x/c 0.80). Diagnostic (`sketches/i21b/sa_diag2.py`):
+the inflow column (x/c 0.60) has a local minimum of ∂U/∂y at η ≈ 0.022 where −u′v′ is still 7·10⁻⁴. ∂U/∂y reads
+0.127 (η 160) or 0.013 (η 320) there, so ν_t,in jumps tenfold with the grid (5.6·10⁻³ against 5.4·10⁻²). The two SA
+solutions differ from x/c 0.60 onward. **Amendment.** The inflow reduction is bounded by the mixing-length value of
+an attached layer, ν_t,in = min(−u′v′/(∂U/∂y), κ η √(−u′v′)) with κ 0.41, applied after amendment 1's mask. The wall
+distance enters only this inflow data reduction, not either closure. Everything else is unchanged.
+
+### I21b outcome (2026-12-12; screen-grade, sketch lane; amendments 1-2 applied)
+
+Outputs: `sketches/i21b/run_i21b.out` (grids A and B, every m, verdict block), `conv_komega.out`, `conv_sa.out`
+(hump, m = 1). Ratios are model/data for the peak of −u′v′. Grid A is listed, with grid B in brackets where it matters.
+
+**Verdict under the declared kill rule: not decidable, for both closures.** The rule needs some m that puts the step
+within ±20% at x/H 3, 4 and 6 with bottom treatment A. No m does, for either model. The other branch (both flows within
+±20% at one m) does not fire either. Nothing is killed and nothing is attributed to mean-flow coupling.
+
+Hump, x/c 0.80 / 0.90 / 1.00 (data −u′v′/ΔU² 0.0138 / 0.0116 / 0.0137):
+| m | k-ω 2006 | SA |
+|---|---|---|
+| 0.1 | 0.34 / 0.64 / 0.53 | 1.54 / 1.32 / 1.33 |
+| 0.3 | 0.30 / 0.59 / 0.44 | 0.85 / 0.84 / 0.93 (B 0.78 / 0.80 / 0.92) |
+| 1 | 0.26 / 0.55 / 0.37 (B 0.28 / 0.58 / 0.39) | 0.44 / 0.57 / 0.64 (B 0.40 / 0.55 / 0.63) |
+| 3 | 0.24 / 0.51 / 0.33 | 0.32 / 0.48 / 0.54 |
+| 10 | 0.23 / 0.49 / 0.30 | 0.29 / 0.46 / 0.51 |
+
+Step, x/H 3 / 4 / 6, bottom A (data −u′v′/ΔU² 0.0071 / 0.0090 / 0.0126; Le, Moin & Kim 0.0087 at x/h 4 and 0.0122
+at x/h 6):
+| m | k-ω 2006 | SA |
+|---|---|---|
+| 0.1 | 3.06 / 3.00 / 3.43 | 3.36 / 2.52 / 2.46 |
+| 0.3 | 1.34 / 1.08 / 0.90 | 1.97 / 1.65 / 1.51 |
+| 1 | 0.95 / 0.58 / 0.27 | 1.13 / 1.01 / 0.77 |
+| 3 | 0.89 / 0.49 / 0.10 | 0.98 / 0.82 / 0.49 |
+| 10 | 0.86 / 0.46 / 0.05 | 0.96 / 0.79 / 0.43 |
+Bottom B: k-ω m = 0.3 gives 0.95 / 0.76 / 0.81. SA bottom B is unusable: 8.7 at x/H 3 for every m, from
+Dirichlet ν_t = −u′v′/∂U/∂y on the 0.1H row inside the bubble, and m = 10 diverges.
+
+ν_t/(ΔU δ_ω) follows −u′v′/ΔU² within 10-20% in every SA case. k-ω's ν_t at the hump peak is 3-9× below the data at
+x/c 0.90 even where its stress is 0.5-0.6: the k-ω stress peak sits off the measured one.
+
+**Convergence (2% criterion): mostly not met; flagged.**
+- k-ω, hump, m = 1, x/c 0.80. η 160 / 320 / 640 gives 0.262 / 0.283 / 0.292 (last step 3%); ξ ×1 / ×2 / ×4 gives
+  0.262 / 0.259 / 0.261 (1%).
+- SA, same point. η gives 0.440 / 0.463 / 0.467 (1%), but ξ ×1 / ×2 / ×4 gives 0.440 / 0.390 / 0.369, a 5-11% drift
+  that is not converged.
+- A against B: within 2-10% on the hump and within 0-15% on the step. The FLAG marks in the output are honest.
+- The conclusions below rest on factor-2 to factor-4 gaps, not on 2% numbers.
+
+**Reading (screen-grade).**
+1. **k-ω 2006 cannot carry the hump stress with the exact mean field.** At x/c 0.80 it gives 0.23-0.34 of the data
+   for every inflow state, a 50-fold range of time scale. Its hump response to m is weak (0.34 → 0.23), while the
+   step's is strong (3.1 → 0.86). With the mean field frozen, the I21 hump deficit of k-ω is in the closure (source,
+   sink and transport), not in mean-flow coupling. Formally this is not a kill, because the step is not matched within
+   ±20% at any m either.
+2. **SA reaches the hump only with an inflated inflow ν̃.** At m = 0.3 (ν̃_in 3.3× the measured-stress value) it gives
+   0.85 / 0.84. That same m puts the step at 1.5-2.0×. The step wants m ≈ 1-3 and the hump wants m ≈ 0.3: the
+   inherited-scale mismatch of I21 again (hump about 3× the step), now with exact convection and diffusion.
+3. **Both closures lose the step stress by x/H 6 at m ≥ 1** (k-ω 0.27 → 0.05, SA 0.77 → 0.43). Near reattachment
+   (D&S x_r ≈ 6.3) the frozen transport destroys stress faster than the data shows. The near-wall bottom treatment at
+   0.1H is the main suspect: A and B differ, and B is broken for SA.
+4. Neglected terms (declared): streamwise diffusion, mixed metric terms, SA wall distance d = η, first-order upwind.
+   The ξ drift of SA (11%) is the size of the upwind error; it does not change any factor-2 statement.
+
+Hill not run (declared). Earlier I21b numbers (up to commit 34a7b90) are superseded. SA's earlier hump ratio of about
+0.99 came from the spurious inflow spike that amendment 2 removed.
+
+### Candidate for review (2026-12-12; paper-first, NOT frozen, novelty check requested): what replaces the inherited scale
+
+**What I21 and I21b leave.** No upstream-inherited turbulence scale fits both the hump and the step: the hump needs
+about 3× the step's. With the mean field frozen, k-ω's hump deficit does not respond to the inflow state. The measured
+numbers point another way. In the I21b reductions, the peak −u′v′/ΔU² of the separated layer is 0.0138 / 0.0116 /
+0.0137 on the hump (x/c 0.80 / 0.90 / 1.00, separation at about 0.66), and 0.0071 / 0.0090 / 0.0126 on the step (x/H
+3 / 4 / 6, separation at 0). For comparison, the self-similar plane mixing layer is about 0.010-0.013 (literature range;
+the exact source still has to be fixed). These are the only numbers I have seen; they are disclosed here, and no other
+reduction was made.
+
+**Candidate (C-SL).** In a separated shear layer, the peak stress is not inherited from the upstream boundary layer.
+It relaxes toward the free-mixing-layer equilibrium −u′v′/ΔU² = c_ml, set by the layer's own ΔU and δ_ω (a non-local,
+two-point quantity, in the spirit of Villermaux 2025). The relaxation runs over a development distance counted in the
+layer's own thickness, ζ = ∫ dx/δ_ω from separation, with one universal shape f(ζ) whose start is set by the
+separating boundary layer: f(0) = (−u′v′/ΔU²) of the boundary layer at separation, measured on the ΔU and δ_ω of the
+layer. The hump separates with a thick layer that has been decelerating, so ζ grows fast and it is near equilibrium by
+x/c 0.80. The step separates with a thin layer, so it is still relaxing at x/H 3-4.
+
+**Paper-first route.** The derivation would start from the exact shear-stress transport in shear-layer coordinates
+(ξ, η/δ_ω), with the mean-flow similarity broken only by δ_ω(x). The closure assumptions, to be stated: pressure-strain
+and turbulent transport take their mixing-layer self-similar form scaled on ΔU and δ_ω (one constant each, taken from
+the mixing layer, not from these flows); the wall is felt only through ΔU(x). The output is a blind prediction of the
+peak −u′v′/ΔU² against ζ on flows not used here.
+
+**Falsifiable before any solver (data only).** Compute ζ(x) and the peak −u′v′/ΔU² along each committed separated flow
+(hump WRLES, step D&S and LMK, Krank hill, Xiao hills, Coleman bubbles) and test collapse onto one curve. Kill: a
+spread above ±20% at matched ζ across two or more geometries. Held out: the Xiao hills and the Coleman bubbles, not
+looked at before the freeze.
+
+**Known risks.**
+- Coleman flat-plate bubbles lose thin-layer validity before separation (fact 39).
+- k^1.5/ε lengths drift with Re (fact 38). C-SL uses δ_ω, not k^1.5/ε, which is deliberate.
+- The relaxation of mixing layers from initial conditions is classical: Bradshaw 1966 on the development length of a
+  free shear layer, and the Wygnanski and Oster papers on initial-condition effects. Novelty is likely low (N1-N2),
+  except perhaps in its use as the separated-flow closure.
+
+### C-SL addendum (2026-12-12, after the coordinator's notes; still not frozen, novelty check pending)
+
+1. **Relation to the statistic of fact 17.** At the stress peak, −u′v′ = (l_m ∂U/∂y)², and with
+   max ∂U/∂y = ΔU/δ_ω this gives peak −u′v′/ΔU² ≈ (l_m/δ_ω)². This is a monotone relative of l_m/δ_ω, not of the
+   fact-17 excess, which divides l_m by the attached-layer surface F(a, b). The two are related but not the same.
+   The class ordering of facts 21-25 (crests high, step middle, flat-plate bubbles low) is public, though, and it
+   strongly constrains −u′v′/ΔU² as well. **The Xiao hills and the Coleman bubbles are therefore NOT held out.** On
+   them, C-SL can only be an exam on known data: it can be killed there but not confirmed. A blind case has to come
+   from outside data/ as it stands. If none can be found, the freeze will say that no blind case exists.
+2. **Definitions under reversed flow.** At each station, ΔU = U_max − U_min over the column, with U_min negative
+   inside a bubble. δ_ω = ΔU / max ∂U/∂y over the shear-layer part of the column: the wall region, where η < the height
+   of U_min, is excluded. Separation is where C_f = 0, or the step edge. ζ = ∫ dx/δ_ω from separation.
+3. **No free function in the initial condition.** C-SL is fixed as first-order relaxation,
+   φ(ζ) = c_ml − (c_ml − φ₀) e^(−ζ/ζ_r). Here φ₀ is the measured −u′v′/ΔU² of the separating layer at ζ = 0 (a datum,
+   not a parameter). c_ml is the mixing-layer DNS value, read before the freeze from a case not otherwise used. ζ_r is
+   the single constant: derived on paper or calibrated on one named flow and frozen. The shape is then one curve per φ₀.
+4. **Density rule (fact 24).** DNS and LES only, read with the three-window agreement rule. The D&S LDV step is a
+   second reading only.
+5. **Overshoot (coordinator's question).** The first-order form is monotone between φ₀ and c_ml. It never exceeds
+   max(φ₀, c_ml) and never falls below min(φ₀, c_ml). **Kill, fixed now:** any DNS or LES station read with the
+   three-window rule that lies more than 20% above max(φ₀, c_ml), or more than 20% below min(φ₀, c_ml), kills the form.
+   Overshoot is not explained away by a second mode.
+   - Known risk, disclosed: the hump WRLES reads 0.0138 / 0.0116 / 0.0137 at x/c 0.80 / 0.90 / 1.00. If the
+     mixing-layer DNS gives c_ml ≤ 0.0115, the hump at x/c 0.80 sits more than 20% above it and C-SL dies on a flow
+     already seen. The D&S step at x/H 6 (0.0126; LDV, second reading only) carries the same risk.
+   - c_ml is read from the mixing-layer DNS before anything else, and this kill is applied first. If it fires, C-SL is
+     closed without a freeze.
+
+### C-SL CLOSED before any freeze (2026-12-12): the declared overshoot check fires
+
+The novelty check rated C-SL N2 (`prior_art_reports/nonlocal_C-SL.md` on main). Its stress-relaxation part is
+Johnson-King 1985 (N1); collapse across geometries was not found in the literature. The coordinator released the hold.
+I applied the pre-freeze check declared in item 5 before anything else.
+
+**c_ml (read first).** Rogers & Moser 1994 TBL case (`data/mixing_layer_rogers_moser1994`): r = 0.014 and
+δ_ω/δ_m = 4.8, so r_ω = 0.067. For a self-similar temporal layer with a Gaussian ∂U/∂y, the mean momentum equation
+gives exactly peak −u′v′/ΔU² = r_ω/(2π). This yields **c_ml = 0.0107**, consistent with the about 0.011 that the
+prior-art report quotes from Bell & Mehta and Rogers & Moser. The experimental range r_ω = 0.067-0.106 maps to
+0.0107-0.0169: the equilibrium value itself depends on initial conditions, which already strains a universal c_ml.
+
+**φ₀ and the band (hump WRLES, item 2 definitions, grid-A interpolation of the committed columns).** Separation is
+between x/c 0.65 and 0.70, so φ₀ ≈ 0.0056 at x/c 0.65 (0.0030 at x/c 0.60). That makes max(φ₀, c_ml) = 0.0107, and
+the kill threshold is 1.2 × 0.0107 = 0.0128.
+
+| x/c (in the bubble) | 0.70 | 0.75 | 0.80 | 0.85 | 0.90 | 0.95 | 1.00 | 1.05 |
+|---|---|---|---|---|---|---|---|---|
+| φ | 0.0126 | **0.0141** | **0.0138** | 0.0127 | 0.0116 | 0.0120 | **0.0137** | **0.0150** |
+
+Four stations exceed 0.0128, so **the kill fires**. It fires even with the Bell & Mehta value (r_ω 0.077, so c_ml
+0.0123 and a threshold of 0.0148), at x/c 1.05. The hump stress rises fast to about the mixing-layer value and then
+stays above it. That is non-monotone and is not first-order relaxation from below. Jovic 1996 (step, overshoot beyond
+x/h 6) and Castro & Haque 1987 (stresses well above plane-layer values) point the same way. **C-SL is closed without a
+freeze.**
+
+**What it leaves.**
+- The hump separated layer carries 1.2-1.4 times the stress of a plane mixing layer at the same ΔU, and the step
+  reaches it by x/H 6. The excess over the free layer is the quantity a closure has to produce.
+- Neither an inherited upstream scale (I21) nor relaxation to the free-layer state (C-SL) produces it.
+- This agrees with facts 17-25: the smooth-crest flows read above the plane-layer relation.
+- Screen-grade, sketch lane. No number here is evidence for a law.
+Note (coordinator): the spread of c_ml with the mixing layer's start is the same initial-condition dependence as
+facts 30 and 33 (the wake pair) and Result 64.
+
+### Lead's view on the next foundation (2026-12-12, for the 20:44 UTC review; not frozen, novelty check needed)
+
+Three routes have now failed to produce the 1.2-1.4× excess of smooth-crest separated layers over the free mixing
+layer: an inherited scale (I21), cross-stream transport with the mean field frozen (I21b, for k-ω), and relaxation to
+the free-layer state (C-SL). All three treat −u′v′ as one scalar with one time or length scale. I propose that the
+line's next step be an **exact-budget question before any closure**. The production of −u′v′ is v′² ∂U/∂y. If the
+structure parameter −u′v′/v′² and the shear-stress time scale are the same in the hump layer as in the plane mixing
+layer, the excess is carried entirely by v′². Then the closure problem moves to what sets v′². That is the
+redistribution by pressure, which is elliptic and therefore genuinely non-local: the bubble and the wall below it
+reflect the pressure field. This is this line's ground, and it is a different object from the scalar ν_t that every
+failed route closed.
+- **Data-only test, to be declared before it is read:** compare −u′v′/v′² and v′²/ΔU² at the stress peak on the
+  hump WRLES, the step DNS, the Xiao hills (kill-only) and the Rogers & Moser layer (fig. 14 v′² is committed).
+- **Kill:** −u′v′/v′² differing by more than 20% between the separated layers and the mixing layer. In that case
+  the excess is in the stress-strain structure, not in v′², and the pressure route is not the first lever.
+- **Risk:** the measured v′² of the mixing layer is digitised by eye (±0.0007), and fact 24's density rule applies.
+
+**Novelty check on the −u′v′/v′² diagnostic: N2** (`prior_art_reports/nonlocal_uv_over_v2.md` on main). Design changes
+accepted before any declaration:
+1. −u′v′/v′² is about 0.66-0.69 in the plane mixing layer and about 0.68 in the boundary layer (Eisfeld 2021 tables),
+   so "unchanged within 20%" alone says little. The diagnostic reports −u′v′/v′², R_uv = −u′v′/(u′v′)_rms and −u′v′/k.
+   The freeze states in advance which pattern would mean what.
+2. The production of −u′v′ in 2-D is u′² ∂V/∂x + v′² ∂U/∂y. The first term is included, not bounded away (facts 31-32
+   and 39: thin-layer forms fail in and near these bubbles).
+3. A v′² excess does not by itself point at pressure-strain. Published rivals: curvature (Castro & Bradshaw 1976),
+   re-entrainment at the low-speed edge (Castro & Haque 1987), and low-frequency motion. The freeze must name what
+   separates them, or say that the diagnostic cannot.
+Holding for the 20:44 UTC review.
+
+### I22 declared (2026-12-12, before any reduction of these quantities): where the separated-layer stress excess sits
+
+Admitted by the eighth strategy review as the line's first step. Diagnostic only (sketch lane, screen-grade). The
+assumption tested: "the separated-layer excess of −u′v′ (fact 25; C-SL residue, fact 43) is supplied through v′² with
+the stress-strain structure of the plane mixing layer". It is never evidence for a law.
+
+**Data (DNS/LES only).** For each source, "stations" are the columns read at the −u′v′ peak.
+| Group | Source | Stations |
+|---|---|---|
+| Crest | hump WRLES `hump_uzun2017_wrles` | x/c 0.70-1.05, every 0.05 |
+| Crest | curved step LES `curvedstep_bentaleb2012_les` | columns inside the bubble, every 0.5H |
+| Crest | Krank hill DNS `periodic_hill_krank2018` | stations inside the bubble; ∂V/∂x not available, see below |
+| Crest (kill-only, ordering public) | Xiao hills `periodic_hills_parameterized_xiao2020` | columns k = 5-15 of all 29 cases |
+| Sharp step | LMK DNS `backstep_le_moin_kim1997` | x/h 4 and 6; ∂V/∂x not available |
+| Flat-plate bubbles | Coleman A-C `separation_bubble_coleman2018` | columns inside each bubble, every 0.25 x/Y |
+| Plane layer (reference) | Rogers & Moser TBL `mixing_layer_rogers_moser1994` | centreline only |
+
+For Rogers & Moser, u′², v′² and k at ξ = 0 come from fig. 14. −u′v′ at the centreline comes from the exact
+self-similar identity r_ω/(2π) = 0.0107 (no −u′v′ profile is committed). The literature value −u′v′/v′² ≈ 0.66-0.69
+(Eisfeld 2021, via the prior-art report) is a second reference.
+
+**Definitions (from the C-SL addendum).**
+- ΔU = U_max − U_min over the column. The shear-layer part is the region above the height of U_min.
+- δ_ω = ΔU / max ∂U/∂y over that part.
+- The peak is the maximum of −u′v′ in that part.
+- Peak quantities are averages over ±w δ_ω around the peak, with w ∈ {0.05, 0.1, 0.2}. A station counts only if the
+  three windows agree (max/min ≤ 1.3), per fact 24.
+
+**Quantities at the peak.**
+- A = −u′v′/v′²
+- R = −u′v′/√(u′² v′²)
+- B = −u′v′/k
+- V = v′²/ΔU² and S = −u′v′/ΔU²
+- F = u′² ∂V/∂x / (v′² ∂U/∂y), the share of the first production term. Central differences use the neighbouring
+  columns, only where the column spacing is ≤ 0.5 δ_ω. Elsewhere F is "not available".
+- Y_v = (y at max v′² − y at peak −u′v′)/δ_ω, the offset of the v′² maximum.
+
+Medians and ranges are reported per group.
+
+**Outcomes and what each would mean (fixed now).** The crest-group median and the plane-layer reference are
+compared; the flat-plate and step groups are reported beside them.
+- **O1, the excess is in v′²:** A and R of the crest group within ±15% of the plane layer, and V_crest/V_ml ≥ 1.15.
+  Meaning: the structure is that of a free layer, and the extra stress comes with extra v′². The next step is the v′²
+  supply (budget data needed).
+- **O2, the excess is in the structure:** A or R of the crest group differs from the plane layer by more than 20%.
+  Meaning: the stress-strain structure itself changes, and the v′² route is not the first lever.
+- **O3, null on these ratios:** A, R and B all within ±15%, and V_crest/V_ml < 1.15. Since −u′v′/v′² barely
+  distinguishes flow types (0.66-0.69 in both the plane layer and the boundary layer), O3 alone means the one-point
+  structure ratios do not locate the excess.
+- Anything else is reported as mixed. No verdict is stretched to fit.
+
+**First production term.** If |F| ≥ 0.2 at the crest-group median, the thin-layer production v′² ∂U/∂y misses ≥ 20%
+and the 2-D term is part of the answer.
+
+**Rivals (prior-art report) and what separates them here.**
+- **Curvature** (Castro & Bradshaw 1976) predicts that the V excess grows with |F|, that is, with streamline turning.
+  Test: Spearman ρ(F, V/V_ml) over crest stations where F is available; ρ ≥ 0.6 favours curvature.
+- **Re-entrainment at the low-speed edge** (Castro & Haque 1987) predicts the v′² maximum below the stress peak
+  (Y_v ≤ −0.3 at the crest median).
+- **Low-frequency motion of the bubble** cannot be separated with one-point statistics. The diagnostic says so and
+  does not claim it.
+- **Pressure-strain** cannot be identified without a budget. The diagnostic only locates the excess. It does not
+  attribute it to pressure-strain.
+
+**Not done.** No solver, no closure, no fit. Only the Xiao hills enter as kill-only; nothing else is held out. Numbers
+are screen-grade.
+
+### I22 outcome (2026-12-12; screen-grade diagnostic; script 5b54741, one run, output `sketches/i22/i22.out`)
+
+**Declared verdict for the crest group: O1, "the excess is in v′²".** Relative to the plane-layer reference, the
+crest-group medians are −u′v′/v′² 1.08, R_uv 0.96, −u′v′/k 0.99, v′²/ΔU² 1.24 and −u′v′/ΔU² 1.30. The stress-strain
+structure of the smooth-crest separated layers is that of a plane mixing layer, and their extra stress comes with
+extra v′².
+
+**Reference and its uncertainty (coordinator's note 1).** Rogers & Moser TBL at ξ = 0:
+- The fig. 14 reading gives u′² 0.0220, v′² 0.0160, w′² 0.0195 (±0.0007 each).
+- −u′v′ = r_ω/(2π) = 0.0107, from r quoted to 2 digits (±3.6%) and assuming a Gaussian ∂U/∂y.
+- Reference uncertainties: A ±6%, R ±4%, B ±4%, V ±4%, S ±4%. That uses 6 points of the ±15% band for A and 4 for R.
+  The V margin is 1.24 against the 1.15 threshold, 9 points, more than the 4% uncertainty.
+- A matches Eisfeld's 0.66-0.69.
+
+**Sensitivity, not declared, and decisive for how firm O1 is.** With the Bell & Mehta experiment as the reference
+(fig. 14 BM symbols v′² 0.0175, r_ω 0.077, so −u′v′ 0.0123), the crest V ratio is 1.13, below 1.15, and S is 1.13. The
+outcome would then be O3 or mixed. **O1 therefore holds against the declared DNS reference only. It is not robust to
+the scatter between plane-layer references**, the same initial-condition dependence noted for c_ml. The FTBL case
+(v′² 0.0165) gives 1.20, still O1. The GTBL case (strongly forced, v′² 0.0365) is not self-similar and is not used.
+
+**Three-window pass counts (coordinator's note 2).**
+| Group | Pass | Notes |
+|---|---|---|
+| Crest | 26 of 32 | The 6 failures are Krank x/H 5-7 at both Re. These lie past reattachment, selected because the rule "inside min..max of C_f < 0" took in a second small negative region near the next hill; they fail the rule on negative ratios and are excluded. |
+| Xiao (kill-only) | 319 of 319 | |
+| Step (LMK) | 2 of 2 | |
+| Coleman A-C | 17 of 17 | |
+
+Two passing crest stations are odd and are disclosed:
+- Curved step x/H 1.0, just after separation: A 2.94, V 0.0021, and the v′² maximum lies outside the layer (Y_v 105).
+- Krank Re 10595 x/H 0.1: Y_v −7.6.
+The medians do not depend on either.
+
+**Contrast groups, the ratio to the reference.**
+| Group | A | R | B | V | S | Reading |
+|---|---|---|---|---|---|---|
+| Xiao hills (kill-only) | 1.07 | 0.92 | 0.96 | 1.87 | 1.95 | Same pattern as the crest group, larger v′². Does not kill O1. |
+| LMK step | 1.18 | 0.96 | 1.00 | 0.81 | 0.96 | Plane-layer structure, plane-layer v′². |
+| Coleman bubbles | 0.78 | 0.58 | 0.55 | 0.45 | 0.36 | The structure itself is weak (low R and B), with low v′². This is O2-like. |
+
+So the fact-25 classes split two ways:
+- The flat-plate bubbles differ in structure.
+- The crest flows differ in v′² supply, with plane-layer structure.
+- The step sits on the plane layer.
+
+**Hump trend, disclosed.** Along the hump bubble, A falls from 1.02 to 0.65 and R from 0.68 to 0.48 (x/c 0.70 to 1.05).
+The group median sits inside the band, but the hump alone crosses it. Its early stations have more stress per v′² than
+the plane layer.
+
+**Production and rivals.**
+- **First production term:** the median |F| is 0.034 (13 crest stations with F: hump and curved step; Krank has
+  none). The thin-layer production v′² ∂U/∂y carries about 97% at the stress peak.
+- **Curvature rival:** ρ(|F|, V/V_ml) = −0.60. That is the opposite sign to the curvature prediction, so it is not
+  favoured on this footing.
+- **Re-entrainment rival:** the crest median Y_v is −0.25, just short of the −0.3 threshold, so it is not favoured by
+  the rule. By subgroup, though, the Krank hills sit at −0.55 to −3.4 (v′² maximum well below the stress peak), while
+  the hump and the curved step sit at −0.03 to −0.34.
+- **Low-frequency motion and pressure-strain:** not separable with these data, as declared.
+
+**What it says for the line (screen-grade).**
+- If O1 stands, the lever is what sets v′² in the crest layers, roughly 1.2-1.9× the plane layer, and not the
+  stress-strain relation.
+- The fragility to the choice of plane-layer reference means the next step needs a v′² budget with its own reference
+  inside one data set (pressure-strain, transport and production of v′²), not another cross-data ratio.
+- Committed data with v′² budgets: none found yet. To be checked before anything is declared.

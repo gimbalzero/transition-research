@@ -1,0 +1,22 @@
+diag_t14_locations.py:32: RuntimeWarning: All-NaN slice encountered
+  ("S", d["V_ub"], d["W_ub"].T, np.nanmax(np.abs(np.r_[d["V_ub"].ravel(), d["W_ub"].ravel()]))),
+diag_t14_locations.py:33: RuntimeWarning: All-NaN slice encountered
+  ("uv", d["uv"], d["uw"].T, np.nanmax(np.abs(d["uv"])))):
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# POST-HOC DIAGNOSTIC, SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+Re_tau 150:
+   U: max 0.0118 at (y,z)=(-0.011,-0.911) [near-wall]; rms by zone corner 0.000692, near-wall 0.00536, bisector 0.00353, core 0.0036
+   S: max 0.254 at (y,z)=(-0.142,-0.880) [near-wall]; rms by zone corner 0.0115, near-wall 0.0796, bisector 0.0572, core 0.066
+   uv: max 0.157 at (y,z)=(-0.120,-0.859) [near-wall]; rms by zone corner 0.00338, near-wall 0.0421, bisector 0.0406, core 0.0399
+Re_tau 227:
+   U: max 0.00653 at (y,z)=(-0.454,-0.942) [near-wall]; rms by zone corner 0.000498, near-wall 0.00283, bisector 0.00107, core 0.000972
+   S: max 0.0933 at (y,z)=(-0.281,-0.948) [near-wall]; rms by zone corner 0.00656, near-wall 0.0326, bisector 0.0234, core 0.0306
+   uv: max 0.0783 at (y,z)=(-0.301,-0.927) [near-wall]; rms by zone corner 0.00786, near-wall 0.0216, bisector 0.00977, core 0.0122
+Re_tau 519:
+   U: max 0.00236 at (y,z)=(-0.745,-0.973) [near-wall]; rms by zone corner 0.000761, near-wall 0.00085, bisector 0.000832, core 0.000871
+   S: max 0.0486 at (y,z)=(-0.541,-0.260) [core]; rms by zone corner 0.0142, near-wall 0.0133, bisector 0.0189, core 0.0194
+   uv: max 0.0303 at (y,z)=(-0.236,-0.964) [near-wall]; rms by zone corner 0.00652, near-wall 0.00846, bisector 0.0102, core 0.00994
+Re_tau 1055:
+   U: max 0.0143 at (y,z)=(-0.393,-0.810) [near-wall]; rms by zone corner 0.00136, near-wall 0.00736, bisector 0.00739, core 0.00606
+   S: n/a
+   uv: n/a

@@ -73,3 +73,10 @@ current enough that a fresh session could take over the line from it alone.
 Three judged negatives in a row on the same foundation: write a new charter that differs in kind, or tell the
 coordinator the line should go to the bench. A promising idea outside your charter goes to the backlog as its own
 charter; you stay on yours.
+
+## Novelty
+
+You do not rate the novelty of your own ideas. Before you open a new foundation or draft a derivation, and when you
+reach a conclusion you want recorded, ask the coordinator for a novelty check: it runs the independent prior-art
+agent and records the rating in `reports/turbmom_ops/novelty.md`. Read that file before proposing a foundation: an
+item rated N0 or N1 is tested as the published idea, with its authors' constants.

@@ -1,0 +1,10 @@
+t14_duct_diagonal_symmetry.py:36: RuntimeWarning: All-NaN slice encountered
+  auv = np.nanmax(np.abs(uv - uw.T)) / np.nanmax(np.abs(uv))
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+# T14: are the square-duct statistics symmetric under y <-> z? (A7)
+Re_tau 150: a_U 1.18e-02 (inner 1.16e-02, rms 4.30e-03)  a_S 0.254 (rms 0.068)  a_uv 0.157
+Re_tau 227: a_U 6.53e-03 (inner 6.53e-03, rms 2.03e-03)  a_S 0.093 (rms 0.029)  a_uv 0.078
+Re_tau 519: a_U 2.36e-03 (inner 2.36e-03, rms 8.44e-04)  a_S 0.049 (rms 0.016)  a_uv 0.030
+Re_tau 1055: a_U 1.43e-02 (inner 1.43e-02, rms 6.42e-03)  a_S nan (rms nan)  a_uv nan  [secondary flow not available]
+VERDICT T14 (screen-grade): FAIL

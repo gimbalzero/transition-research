@@ -1,0 +1,33 @@
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+# T3: U+ and k+ independent of Re_tau at y+ <= 100? (A22)
+
+quantity U+
+  y+=   5 D=0.0010 (pass<=0.01, fail>=0.05) monotone in Re_tau: False; y+/Re_tau range 0.0010-0.0091; D thinned 0.0039
+      hj550=4.8251 hj950=4.8248 lm1000=4.8287 hj2000=4.8240 lm5200=4.8256
+  y+=  10 D=0.0027 (pass<=0.01, fail>=0.05) monotone in Re_tau: False; y+/Re_tau range 0.0019-0.0182; D thinned 0.0072
+      hj550=8.4335 hj950=8.4339 lm1000=8.4338 hj2000=8.4187 lm5200=8.4108
+  y+=  15 D=0.0053 (pass<=0.01, fail>=0.05) monotone in Re_tau: False; y+/Re_tau range 0.0029-0.0273; D thinned 0.0038
+      hj550=10.6434 hj950=10.6269 lm1000=10.6290 hj2000=10.6005 lm5200=10.5874
+  y+=  30 D=0.0057 (pass<=0.01, fail>=0.05) monotone in Re_tau: False; y+/Re_tau range 0.0058-0.0545; D thinned 0.0048
+      hj550=13.4776 hj950=13.4476 lm1000=13.4530 hj2000=13.4245 lm5200=13.4009
+  y+=  50 D=0.0048 (pass<=0.02, fail>=0.05) monotone in Re_tau: False; y+/Re_tau range 0.0096-0.0909; D thinned 0.0046
+      hj550=14.8651 hj950=14.8295 lm1000=14.8381 hj2000=14.8153 lm5200=14.7942
+  y+= 100 D=0.0057 (pass<=0.02, fail>=0.05) monotone in Re_tau: False; y+/Re_tau range 0.0192-0.1818; D thinned 0.0057
+      hj550=16.5078 hj950=16.4457 lm1000=16.4543 hj2000=16.4326 lm5200=16.4136
+VERDICT T3 U+ (screen-grade): PASS  (max D = 0.0057)
+
+quantity k+
+  y+=   5 D=0.1978 (pass<=0.03, fail>=0.1) monotone in Re_tau: True; y+/Re_tau range 0.0010-0.0091; D thinned 0.2012
+      hj550=1.9443 hj950=2.0671 lm1000=2.0892 hj2000=2.2209 lm5200=2.3672
+  y+=  10 D=0.1931 (pass<=0.03, fail>=0.1) monotone in Re_tau: True; y+/Re_tau range 0.0019-0.0182; D thinned 0.1967
+      hj550=4.0501 hj950=4.2890 lm1000=4.3351 hj2000=4.5966 lm5200=4.9065
+  y+=  15 D=0.2087 (pass<=0.03, fail>=0.1) monotone in Re_tau: True; y+/Re_tau range 0.0029-0.0273; D thinned 0.2138
+      hj550=4.6756 hj950=4.9631 lm1000=5.0267 hj2000=5.3570 lm5200=5.7515
+  y+=  30 D=0.2891 (pass<=0.03, fail>=0.1) monotone in Re_tau: True; y+/Re_tau range 0.0058-0.0545; D thinned 0.2886
+      hj550=4.2016 hj950=4.5747 lm1000=4.6597 hj2000=5.0973 lm5200=5.5966
+  y+=  50 D=0.3793 (pass<=0.03, fail>=0.1) monotone in Re_tau: True; y+/Re_tau range 0.0096-0.0909; D thinned 0.3788
+      hj550=3.5263 hj950=3.9653 lm1000=4.0595 hj2000=4.5657 lm5200=5.1390
+  y+= 100 D=0.5242 (pass<=0.03, fail>=0.1) monotone in Re_tau: True; y+/Re_tau range 0.0192-0.1818; D thinned 0.5242
+      hj550=2.8368 hj950=3.3680 lm1000=3.4819 hj2000=4.0874 lm5200=4.7824
+VERDICT T3 k+ (screen-grade): FAIL  (max D = 0.5242)

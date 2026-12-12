@@ -1,0 +1,10 @@
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# POST-HOC DIAGNOSTIC, SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+(a) y/d99=0.1: Sillero 4000 half-trace eps+ 0.01852; Schlatter 4060 k-budget eps+ 0.01940; ratio 0.954
+(a) y/d99=0.2: Sillero 4000 half-trace eps+ 0.00997; Schlatter 4060 k-budget eps+ 0.01051; ratio 0.948
+(a) y/d99=0.3: Sillero 4000 half-trace eps+ 0.00717; Schlatter 4060 k-budget eps+ 0.00762; ratio 0.941
+(a) y/d99=0.5: Sillero 4000 half-trace eps+ 0.00410; Schlatter 4060 k-budget eps+ 0.00444; ratio 0.923
+(b) y+=30: HJ 950 k-budget |dissip| 0.08220; LM 1000 eps+ 0.08260; ratio 0.995
+(b) y+=100: HJ 950 k-budget |dissip| 0.02214; LM 1000 eps+ 0.02224; ratio 0.995
+(b) y+=200: HJ 950 k-budget |dissip| 0.01017; LM 1000 eps+ 0.01022; ratio 0.995
+(b) y+=400: HJ 950 k-budget |dissip| 0.00431; LM 1000 eps+ 0.00446; ratio 0.967

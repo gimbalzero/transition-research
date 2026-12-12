@@ -1,0 +1,43 @@
+# python 3.13.18, numpy 2.5.3, sympy 1.14.0
+# torque_score manufactured-field validation; only the Xiao column layout is read
+a=3 V1 shear: scored cases 29; E 0.0123 ref 0.0000; ratio 0.9946; checks [True, True, True]
+a=3 V1 recirc: scored cases 29; E 0.0132 ref 0.0000; ratio 0.9943; checks [True, True, True]
+a=3 V2 shear: scored cases 29; E 0.1190 ref 0.1184; ratio 1.0982; checks [True, True]
+a=3 V2 recirc: scored cases 29; E 0.0985 ref 0.0976; ratio 1.0372; checks [True, True]
+a=3 V3 shear: scored cases 29; E 0.5518 ref 0.5512; ratio 1.3657; checks [True, True]
+a=3 V3 recirc: scored cases 29; E 0.6786 ref 0.6806; ratio 1.5646; checks [True, True]
+a=3 V4 shear: scored cases 29; E 0.5294 ref 0.5232; ratio 1.3749; checks [True, True]
+a=3 V4 recirc: scored cases 29; E 0.6567 ref 0.6806; ratio 1.5460; checks [True, True]
+a=3 G1a exact closure, field 1: overall PASS [shear]: E 0.000/0.000/0.000 E_N 0.000 T PASS N PASS coverage 1.00 -> PASS; check True
+a=3 G1a exact closure, field 1: overall PASS [recirc]: E 0.000/0.000/0.000 E_N 0.000 T PASS N PASS coverage 1.00 -> PASS; check True
+a=3 G1b oracle, field 1: T PASS, N PASS or unresolved (never PARTIAL/FAIL) [shear]: E 0.012/0.045/0.012 E_N 0.049 T PASS N PASS coverage 0.72 -> LOW COVERAGE (72%); check True
+a=3 G1b oracle, field 1: T PASS, N PASS or unresolved (never PARTIAL/FAIL) [recirc]: E 0.013/0.043/0.013 E_N 0.051 T PASS N PASS coverage 0.98 -> PASS; check True
+a=3 G2a exact-N_B closure vs imposed-N data (V3): not PASS [shear]: E 0.552/0.559/0.553 E_N 1.390 T PARTIAL N FAIL coverage 1.00 -> FAIL; check True
+a=3 G2a exact-N_B closure vs imposed-N data (V3): not PASS [recirc]: E 0.679/0.673/0.680 E_N 1.715 T INCONCLUSIVE (near a line) N FAIL coverage 1.00 -> FAIL; check True
+a=3 G2b oracle vs imposed-N data (V4): not PASS [shear]: E 0.529/0.513/0.531 E_N 1.534 T PARTIAL N FAIL coverage 0.72 -> FAIL; check True
+a=3 G2b oracle vs imposed-N data (V4): not PASS [recirc]: E 0.657/0.604/0.659 E_N 1.707 T INCONCLUSIVE (resolution) N FAIL coverage 0.98 -> FAIL; check True
+a=3 G3 masked wrong closure (N = 0, NaN where |N| > 0.3 max): not PASS [shear]: E 0.290/0.284/0.290 E_N 1.000 T INCONCLUSIVE (near a line) N FAIL coverage 0.21 -> FAIL; check True
+a=3 G3 masked wrong closure (N = 0, NaN where |N| > 0.3 max): not PASS [recirc]: E nan/nan/nan E_N nan T NOT EVALUATED N NOT EVALUATED coverage 0.00 -> NOT EVALUATED; check True
+a=3 G4 N-only error (N = 0, exact R12): not PASS [shear]: E 0.337/0.335/0.337 E_N 1.000 T PARTIAL N FAIL coverage 1.00 -> FAIL; check True
+a=3 G4 N-only error (N = 0, exact R12): not PASS [recirc]: E 0.318/0.316/0.318 E_N 1.000 T INCONCLUSIVE (near a line) N FAIL coverage 1.00 -> FAIL; check True
+a=8 V1 shear: scored cases 18; E 0.0262 ref 0.0000; ratio 0.9988; checks [True, True, True]
+a=8 V1 recirc: scored cases 14; E 0.0382 ref 0.0000; ratio 0.9727; checks [True, True, True]
+a=8 V2 shear: scored cases 29; E 0.1126 ref 0.1114; ratio 1.0916; checks [True, True]
+a=8 V2 recirc: scored cases 29; E 0.0958 ref 0.0947; ratio 1.0367; checks [True, True]
+a=8 V3 shear: scored cases 29; E 0.5532 ref 0.5519; ratio 1.1472; checks [True, True]
+a=8 V3 recirc: scored cases 29; E 0.6910 ref 0.6914; ratio 0.9433; checks [True, True]
+a=8 V4 shear: scored cases 18; E 0.6128 ref 0.5922; ratio 1.5890; checks [True, True]
+a=8 V4 recirc: scored cases 14; E 0.7945 ref 0.8630; ratio 1.7071; checks [True, True]
+a=8 G1a exact closure, field 1: overall PASS [shear]: E 0.000/0.000/0.000 E_N 0.000 T PASS N PASS coverage 1.00 -> PASS; check True
+a=8 G1a exact closure, field 1: overall PASS [recirc]: E 0.000/0.000/0.000 E_N 0.000 T PASS N PASS coverage 1.00 -> PASS; check True
+a=8 G1b oracle, field 1: T PASS, N PASS or unresolved (never PARTIAL/FAIL) [shear]: E 0.026/0.086/0.026 E_N 0.101 T PASS N INCONCLUSIVE (resolution) coverage 0.38 -> INCONCLUSIVE; check True
+a=8 G1b oracle, field 1: T PASS, N PASS or unresolved (never PARTIAL/FAIL) [recirc]: E 0.038/0.123/0.039 E_N 0.130 T PASS N INCONCLUSIVE (resolution) coverage 0.22 -> INCONCLUSIVE; check True
+a=8 G2a exact-N_B closure vs imposed-N data (V3): not PASS [shear]: E 0.553/0.568/0.558 E_N 1.148 T PARTIAL N FAIL coverage 1.00 -> FAIL; check True
+a=8 G2a exact-N_B closure vs imposed-N data (V3): not PASS [recirc]: E 0.691/0.689/0.696 E_N 1.096 T INCONCLUSIVE (near a line) N FAIL coverage 1.00 -> FAIL; check True
+a=8 G2b oracle vs imposed-N data (V4): not PASS [shear]: E 0.613/0.545/0.623 E_N 1.364 T PARTIAL N FAIL coverage 0.38 -> FAIL; check True
+a=8 G2b oracle vs imposed-N data (V4): not PASS [recirc]: E 0.795/0.636/0.824 E_N 2.131 T INCONCLUSIVE (resolution) N FAIL coverage 0.22 -> FAIL; check True
+a=8 G3 masked wrong closure (N = 0, NaN where |N| > 0.3 max): not PASS [shear]: E nan/nan/nan E_N nan T NOT EVALUATED N NOT EVALUATED coverage 0.00 -> NOT EVALUATED; check True
+a=8 G3 masked wrong closure (N = 0, NaN where |N| > 0.3 max): not PASS [recirc]: E 0.039/0.029/0.038 E_N 1.000 T PASS N FAIL coverage 0.11 -> FAIL; check True
+a=8 G4 N-only error (N = 0, exact R12): not PASS [shear]: E 0.338/0.331/0.339 E_N 1.000 T PARTIAL N FAIL coverage 1.00 -> FAIL; check True
+a=8 G4 N-only error (N = 0, exact R12): not PASS [recirc]: E 0.286/0.281/0.287 E_N 1.000 T INCONCLUSIVE (near a line) N FAIL coverage 1.00 -> FAIL; check True
+VALIDATION: PASS

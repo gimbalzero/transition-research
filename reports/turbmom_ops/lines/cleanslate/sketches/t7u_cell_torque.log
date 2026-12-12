@@ -1,0 +1,42 @@
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+# T7u: cell-integrated torque, lower layer by mean velocity, 29 periodic-hill bubbles (A37, A19); semi-blind
+alph05-10071-2024  shear: F_N=0.128 F_x=0.074 E=0.192 (cells 28, valid-B 28)  recirc: F_N=0.749 F_x=0.165 E=1.503 (cells 32, valid-B 28)
+alph05-10071-3036  shear: F_N=0.850 F_x=0.175 E=0.283 (cells 55, valid-B 10)  recirc: F_N=0.222 F_x=0.154 E=nan (cells 12, valid-B 0)
+alph05-10071-4048  shear: F_N=0.751 F_x=0.167 E=0.292 (cells 96, valid-B 11)  recirc: F_N=0.347 F_x=0.181 E=nan (cells 13, valid-B 0)
+alph05-4071-2024  shear: F_N=0.205 F_x=0.105 E=0.190 (cells 21, valid-B 8)  recirc: F_N=0.182 F_x=0.126 E=nan (cells 15, valid-B 0)
+alph05-4071-3036  shear: F_N=0.273 F_x=0.096 E=0.213 (cells 57, valid-B 32)  recirc: F_N=0.159 F_x=0.137 E=nan (cells 13, valid-B 0)
+alph05-4071-4048  shear: F_N=0.285 F_x=0.080 E=0.310 (cells 98, valid-B 54)  recirc: F_N=0.143 F_x=0.101 E=nan (cells 13, valid-B 0)
+alph05-7071-2024  shear: F_N=0.384 F_x=0.113 E=0.185 (cells 21, valid-B 10)  recirc: F_N=0.196 F_x=0.134 E=nan (cells 15, valid-B 0)
+alph05-7071-3036  shear: F_N=0.496 F_x=0.133 E=0.256 (cells 56, valid-B 13)  recirc: F_N=0.160 F_x=0.131 E=nan (cells 14, valid-B 0)
+alph05-7071-4048  shear: F_N=0.512 F_x=0.127 E=0.302 (cells 98, valid-B 15)  recirc: F_N=0.169 F_x=0.149 E=nan (cells 13, valid-B 0)
+alph075-80355-3036  shear: F_N=0.208 F_x=0.038 E=0.228 (cells 69, valid-B 67)  recirc: F_N=0.492 F_x=0.111 E=0.940 (cells 23, valid-B 18)
+alph10-12-2024  shear: F_N=0.190 F_x=0.034 E=0.198 (cells 32, valid-B 32)  recirc: F_N=0.828 F_x=0.272 E=1.274 (cells 17, valid-B 12)
+alph10-12-3036  shear: F_N=0.244 F_x=0.040 E=0.242 (cells 69, valid-B 65)  recirc: F_N=0.723 F_x=0.240 E=1.693 (cells 18, valid-B 13)
+alph10-12-4048  shear: F_N=0.243 F_x=0.041 E=0.240 (cells 104, valid-B 79)  recirc: F_N=0.676 F_x=0.200 E=2.186 (cells 18, valid-B 14)
+alph10-6-2024  shear: F_N=0.204 F_x=0.041 E=0.164 (cells 34, valid-B 33)  recirc: F_N=0.727 F_x=0.259 E=0.574 (cells 14, valid-B 8)
+alph10-6-3036  shear: F_N=0.256 F_x=0.046 E=0.250 (cells 70, valid-B 68)  recirc: F_N=0.610 F_x=0.194 E=1.016 (cells 16, valid-B 13)
+alph10-6-4048  shear: F_N=0.286 F_x=0.050 E=0.280 (cells 104, valid-B 103)  recirc: F_N=0.494 F_x=0.172 E=1.011 (cells 17, valid-B 15)
+alph10-9-2024  shear: F_N=0.182 F_x=0.036 E=0.207 (cells 32, valid-B 32)  recirc: F_N=0.726 F_x=0.199 E=0.794 (cells 16, valid-B 12)
+alph10-9-3036  shear: F_N=0.229 F_x=0.042 E=0.224 (cells 73, valid-B 67)  recirc: F_N=0.778 F_x=0.275 E=4.151 (cells 16, valid-B 14)
+alph10-9-4048  shear: F_N=0.246 F_x=0.043 E=0.255 (cells 106, valid-B 86)  recirc: F_N=0.578 F_x=0.246 E=2.884 (cells 18, valid-B 15)
+alph125-99645-3036  shear: F_N=0.178 F_x=0.043 E=0.229 (cells 74, valid-B 62)  recirc: F_N=0.707 F_x=0.264 E=1.348 (cells 12, valid-B 9)
+alph15-10929-2024  shear: F_N=0.178 F_x=0.045 E=0.189 (cells 36, valid-B 34)  recirc: F_N=1.022 F_x=0.330 E=4.052 (cells 7, valid-B 7)
+alph15-10929-3036  shear: F_N=0.165 F_x=0.046 E=0.196 (cells 75, valid-B 58)  recirc: F_N=0.943 F_x=0.254 E=4.169 (cells 7, valid-B 7)
+alph15-10929-4048  shear: F_N=0.178 F_x=0.049 E=0.232 (cells 112, valid-B 65)  recirc: F_N=0.950 F_x=0.263 E=4.414 (cells 7, valid-B 7)
+alph15-13929-2024  shear: F_N=0.163 F_x=0.042 E=0.166 (cells 35, valid-B 33)  recirc: F_N=0.982 F_x=0.302 E=3.736 (cells 8, valid-B 8)
+alph15-13929-3036  shear: F_N=0.151 F_x=0.042 E=0.174 (cells 75, valid-B 58)  recirc: F_N=0.994 F_x=0.243 E=2.555 (cells 8, valid-B 8)
+alph15-13929-4048  shear: F_N=0.171 F_x=0.043 E=0.215 (cells 110, valid-B 67)  recirc: F_N=0.792 F_x=0.174 E=2.755 (cells 9, valid-B 7)
+alph15-7929-2024  shear: F_N=0.171 F_x=0.040 E=0.173 (cells 35, valid-B 33)  recirc: F_N=1.135 F_x=0.435 E=6.116 (cells 7, valid-B 7)
+alph15-7929-3036  shear: F_N=0.182 F_x=0.045 E=0.207 (cells 75, valid-B 60)  recirc: F_N=1.130 F_x=0.308 E=3.747 (cells 7, valid-B 7)
+alph15-7929-4048  shear: F_N=0.198 F_x=0.048 E=0.257 (cells 111, valid-B 86)  recirc: F_N=0.926 F_x=0.175 E=4.745 (cells 8, valid-B 7)
+
+shear: cases 29 (with >= 5 valid-B cells: 29); median F_N=0.205 F_x=0.045 E=0.224; x-res 0.205 0.048 0.286; y-res 0.208 0.045 0.224
+shear: UNGRADED torque comparison: median rms(I_TB)/rms(I_T) 1.047, median corr(I_TB, I_T) 0.969
+VERDICT T7u(a) thin-layer torque, shear (screen-grade, semi-blind): PARTIAL
+VERDICT T7u(b) scalar-eddy-viscosity torque, shear (screen-grade, semi-blind): INCONCLUSIVE (resolution)
+recirc: cases 29 (with >= 5 valid-B cells: 21); median F_N=0.723 F_x=0.199 E=2.555; x-res 0.723 0.175 4.348; y-res 0.723 0.202 2.861
+recirc: UNGRADED torque comparison: median rms(I_TB)/rms(I_T) 2.365, median corr(I_TB, I_T) 0.361
+VERDICT T7u(a) thin-layer torque, recirc (screen-grade, semi-blind): FAIL
+VERDICT T7u(b) scalar-eddy-viscosity torque, recirc (screen-grade, semi-blind): INCONCLUSIVE (resolution)
+VERDICT T7u recovery region: NOT COVERED

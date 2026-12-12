@@ -78,7 +78,9 @@ proposes physics. See [the judge steps](reports/turbmom_ops/orchestration.md#jud
 `.claude/agents/turbmom-scout.md` proposes new lines as one-page charters for the backlog
 (`reports/turbmom_ops/ideas/backlog.md`), with an isolated context so that it is not anchored on the active lines.
 `.claude/agents/turbmom-prior-art.md` reports what the literature already says about an idea or a negative before a
-derivation or an audition; its entries go in `reports/turbmom_ops/prior_art.md`. Neither proposes a verdict. A result
+derivation or an audition and again after a conclusion, and rates its novelty on the fixed N0-N4 scale; its entries
+go in `reports/turbmom_ops/prior_art.md` and the rating in `reports/turbmom_ops/novelty.md`
+([novelty loop](reports/turbmom_ops/orchestration.md#novelty-loop)). Neither proposes a verdict on correctness. A result
 that would move the bar, pass a held-out check or state an impossibility result also needs a judge from a different
 model family ([second_opinion.md](reports/turbmom_ops/second_opinion.md)).
 

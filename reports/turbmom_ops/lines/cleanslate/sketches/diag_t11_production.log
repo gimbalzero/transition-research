@@ -1,0 +1,8 @@
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# POST-HOC DIAGNOSTIC, SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+y/h=0.2: D(G_eps)=0.0171  D(G_P)=0.1126  D(P/eps)=0.1061  corr(ln G_P, ln P/eps)=+0.99  P/eps 0.945 1.025 1.029 1.052 1.015
+y/h=0.3: D(G_eps)=0.0330  D(G_P)=0.0607  D(P/eps)=0.0575  corr(ln G_P, ln P/eps)=+0.84  P/eps 1.002 1.048 1.029 1.019 0.989
+y/h=0.4: D(G_eps)=0.0465  D(G_P)=0.0479  D(P/eps)=0.0570  corr(ln G_P, ln P/eps)=+0.69  P/eps 1.009 1.020 1.006 0.983 0.963
+y/h=0.5: D(G_eps)=0.0539  D(G_P)=0.0474  D(P/eps)=0.0586  corr(ln G_P, ln P/eps)=+0.53  P/eps 0.976 0.961 0.958 0.942 0.920
+y/h=0.6: D(G_eps)=0.0606  D(G_P)=0.0435  D(P/eps)=0.0529  corr(ln G_P, ln P/eps)=+0.44  P/eps 0.883 0.876 0.868 0.843 0.837
+y/h=0.8: D(G_eps)=0.0826  D(G_P)=0.0712  D(P/eps)=0.1159  corr(ln G_P, ln P/eps)=+0.79  P/eps 0.454 0.445 0.440 0.417 0.404

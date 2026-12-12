@@ -1,0 +1,8 @@
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# POST-HOC DIAGNOSTIC, SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+graded y+>=30: pairs 61: cross-Re 61, same-Re 0
+  cross-Re: y+ 32.0-797.1; y/h 0.036-0.493; max y+ ratio within a pair 5.21; delta median 0.129; Re combos {(950, 2000): 17, (550, 950): 44}
+    points per y/h bin [0,.05,.1,.2,.4,.8]: [4, 13, 18, 52, 35]
+ungraded y+>=5: pairs 92: cross-Re 92, same-Re 0
+  cross-Re: y+ 5.9-797.1; y/h 0.003-0.493; max y+ ratio within a pair 5.21; delta median 0.120; Re combos {(550, 950): 62, (550, 2000): 4, (950, 2000): 26}
+    points per y/h bin [0,.05,.1,.2,.4,.8]: [64, 15, 18, 52, 35]
