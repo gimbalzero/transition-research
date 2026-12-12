@@ -328,3 +328,22 @@ read in full (Perot and Moin 1996), one nearly in full (Sliwinski and Rigas 2023
   only the solenoidal part of the Reynolds force. The explicit count "one free scalar" was not found verbatim.
 - Not checked by this report: whether anyone has compared the data's torque with the torque a scalar eddy
   viscosity implies on the same mean field in separated flows (the line's next test).
+
+## Clean-slate idea: the turbulent torque as the closure target (2026-12-12, stage before; N1, shallow)
+
+Report: [prior_art_reports/cleanslate_torque_target.md](prior_art_reports/cleanslate_torque_target.md) (verbatim). Two
+sources read in full (Perot and Moin 1996; Wu, Zhou and Wu 1996).
+
+- **Closing the torque, its potential or the force vector instead of the stress:** published. Perot and Moin 1996
+  propose abandoning the stresses for a "turbulent vorticity" ψ₃ with Lap ψ₃ = T, compute it from DNS of a separating
+  boundary layer and a backward-facing step, and give a transport model (their eq. 12b, C_μ = 0.09, tested on channel
+  flow); Perot 1999 extends it to a mixing layer, an adverse-pressure-gradient layer and the step. Wu, Zhou and Wu
+  1996 propose modelling the mean Lamb vector. Force-vector targets in machine learning: Cruz et al. 2019, Berrone
+  and Oberto 2022, Amarloo et al. 2022. N1.
+- **Measuring T from DNS:** N1 (Perot and Moin 1996; the duct analogue, Brundrett and Baines 1964).
+- **Known failures:** double differentiation of data and spurious far-field values on inversion; the Perot-Moin model
+  needs wall distance and is singular where the vorticity vanishes; small force errors give large velocity errors
+  (Brener et al. 2021, secondhand); k and the normal stresses are not predicted; realisability cannot be imposed.
+- **Not found (medium confidence, shallow search):** T itself, rather than its potential or the force vector, used
+  as a local score for arbitrary closures on a fixed mean field in separated flows; a published split of T into its
+  normal-stress and shear parts inside 2-D recirculation zones. Rated N2 for that sub-part, nearest work not excluded.
