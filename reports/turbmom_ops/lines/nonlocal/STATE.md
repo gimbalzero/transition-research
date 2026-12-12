@@ -538,3 +538,53 @@ D50 (axis identity F = 2 (κ_S/κ_T)(Λ₀,S/Λ₀,T); reading "one axis mixing 
 judged UNSOUND: P1 was contradicted by committed HCG data (Λ₀ 0.092-0.095 against 0.16-0.22) and P2 was settled by the
 R74 log (F_kL 2.18), neither listed as SEEN. Closed as a negative; E1, E2 and the measured F (1.65-1.71) survive.
 Lesson: grep data/ and validation/ for a predicted quantity before freezing it. Recommendation sent: bench the line again.
+
+## 2026-12-12: backlog I21, assigned to this line by the coordinator (sketch lane, data only, screen-grade)
+
+### I21 declared (before any data run): homogeneous-shear transport along the measured peak-stress path
+
+**Question.** Can each baseline closure's own homogeneous-shear dynamics, integrated along the measured path of the
+separated layer's peak −u′v′ under the measured strain history, with only the inherited time scale T₀ = k₀/ε₀ free,
+reproduce the stress growth on both the hump and the step?
+
+**Closure ODEs along the path** (Lagrangian time t, dt = dx/U_c; S(t) = |∂U/∂y| at the peak; no diffusion, no
+transport along or across the path; published constants; P = ν_t S², −u′v′ = ν_t S).
+- k-ε, Launder-Sharma high-Re form (C_μ 0.09, C_ε1 1.44, C_ε2 1.92): dk/dt = P − ε; dε/dt = (ε/k)(C_ε1 P − C_ε2 ε);
+  ν_t = C_μ k²/ε. Constant-S fixed point (x = ε/(kS)): x* = √((C_ε1−1)C_μ/(C_ε2−1)) = 0.2075; k grows as
+  exp(0.226 St); P/ε = 2.09; −u′v′/k = 0.434 (sympy, in the script).
+- k-ω 2006 (β* 0.09, β₀ 0.0708, α 13/25, C_lim 7/8, f_β = 1 in 2-D): dk/dt = P − β* k ω; dω/dt = α (ω/k) P − β₀ ω²;
+  ν_t = k/ω̃, ω̃ = max(ω, C_lim S/√β*). With y = ω/S: the unlimited ω equation alone has y* = √(α/β₀) = 2.71, below
+  the limiter threshold C_lim/√β* = 2.917, so the limiter is active at the fixed point; then y* = α/(2.917 β₀) = 2.515,
+  k grows as exp(0.116 St), P/ε = 1.52, −u′v′/k = 0.343 (sympy, in the script).
+- SA (c_b1 0.1355, c_w1 = c_b1/κ² + (1+c_b2)/σ, standard f_w, κ 0.41; f_v1 → 1 at these ν̃/ν): dν̃/dt = c_b1 S̃ ν̃ −
+  c_w1 f_w (ν̃/d)², S̃ = S + ν̃ f_v2/(κ²d²), d the distance from the path point to the wall below; ν_t = ν̃ f_v1.
+  Without destruction ν̃ grows as exp(0.1355 ∫S dt). SA carries no k: its inherited state is mapped from T₀ by
+  ν̃₀ = C_μ k₀ T₀ (declared mapping, so the same T₀ grid serves all three).
+
+**Path and convection velocity.** At each station the path point is the maximum of −u′v′ in the separated layer
+(above the reversed-flow region). Primary U_c = U at that point; second reading U_c = (U_max + U_min)/2 over the
+column. S from a local quadratic fit of U against y over ±2 grid points (the step LDV grid is coarse: about 4 points
+across the layer at x/H 1; reported).
+
+**Flows and data** (same code on each).
+- Hump, PIV (Greenblatt 2006, regions 1-2, x/c 0.66-0.95): uv only; k₀ = −u′v′₀/0.30 (PIV k is biased, scout A2).
+- Hump, WRLES (Uzun & Malik 2017, columns x/c 0.66-1.00): k₀ and u′v′ from the LES.
+- Step, Driver & Seegmiller 1985, α 0 and α 6 (x/H 1-6): k₀ = 0.75(u′² + v′²) (no w′ in the LDV set).
+- Step, Le, Moin & Kim 1997 DNS: only x/h 4 and 6 lie in the layer, so no path; used for the neglected-term estimate.
+Start: hump x/c 0.66; step x/H 1.
+
+**T₀ grid.** T₀ S₀ over 0.3-100, 41 values log-spaced; ε₀ = k₀/T₀, ω₀ = 1/(β* T₀).
+
+**Measures.** Predicted −u′v′ over measured: hump at x/c 0.80 and 0.85 (PIV and WRLES); step at x/H 3 and 4 (α 0 and 6).
+
+**Kill rule (backlog I21, numbers fixed here).** For each closure, the class "inherited time scale within single-point
+transport" is dead if (K1) for every T₀S₀ in the grid at which the step is within ±20% at both x/H 3 and 4 (α 0, U_c
+primary), the hump PIV prediction at x/c 0.80 is below 0.8 of the measured value; or (K2) the T₀S₀ intervals that put
+each flow within ±20% (hump at 0.80 and 0.85; step at 3 and 4) are disjoint by more than the factor f that the
+upstream states support, f = ratio of the equilibrium estimate T S = k/|u′v′| at the separating boundary layer's
+stress peak (hump: WRLES x/c 0.65; step: D&S x/H −1), taken as at least 1.5. It survives if one T₀S₀ (within f)
+serves both. The other readings (WRLES hump, α 6, second U_c) are reported and do not change the verdict.
+
+**Neglected terms (ledger assumption I21-A).** Cross-stream and along-path transport are dropped. Estimated from the
+Le, Moin & Kim budgets at x/h 4 and 6: |convection + turbulent transport + viscous diffusion| / production for u′v′
+and for k at the u′v′ peak.
