@@ -43,3 +43,15 @@ example. The normalized individual force at late time should tend to
 −μ−s up to higher orders in ε. At t = 8 and ε = 10⁻⁶, predict −1.5 and
 +0.5 within 0.01 when normalized by exp(4t)/ε³. Use both grids and read
 the slowly decaying Fourier modes separately.
+
+## Stationary extension fixed before the forced solve
+
+Take the same four Fourier modes with μ = 1/4. Prescribe the constant
+body force whose Stokes response is precisely that field, including ε.
+This keeps the mean driving and two-point force covariance fixed while
+changing the sign of the r mode. The nonzero common mean breaks the
+translation equivalence that would occur with μ = 0. Predict the stationary
+K force divided by ε³ to be −(13/9)s − 194/225, up to less than 0.02 at
+ε = 0.0001. The common term was calculated from the six mean–wave paths.
+Check both signs at that amplitude and test ε = 0.02 separately outside
+this error target. These are forced small-data flows.
