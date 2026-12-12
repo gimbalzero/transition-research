@@ -1,5 +1,1 @@
-komega xi x1 (nx 81) ny 160: its 90 ch 9e-07  ratios 0.264 0.548 0.374  (7s)
-komega xi x1 (nx 81) ny 320: its 90 ch 9e-07  ratios 0.285 0.571 0.397  (15s)
-komega xi x1 (nx 81) ny 640: its 90 ch 9e-07  ratios 0.294 0.580 0.406  (32s)
-komega xi x2 (nx 161) ny 160: its 84 ch 9e-07  ratios 0.260 0.554 0.376  (20s)
-komega xi x4 (nx 321) ny 160: its 80 ch 1e-06  ratios 0.262 0.560 0.379  (41s)
+komega xi x1 (nx 81) ny 160: its 90 ch 9e-07  ratios 0.262 0.545 0.371  (8s)
