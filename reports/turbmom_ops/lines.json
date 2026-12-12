@@ -70,10 +70,10 @@
         {
           "id": "D49",
           "verdict": "open",
-          "judged": false
+          "judged": true
         }
       ],
-      "note": "Reactivated 2026-12-12 by the coordinator for attempt D49 (class statement on operators of the measured mean), drafted after sketches S5-S7; benched 2026-12-11 on its lead's recommendation with no judged attempt."
+      "note": "Reactivated 2026-12-12 by the coordinator for attempt D49 (class statement on operators of the measured mean), drafted after sketches S5-S7; benched 2026-12-11 on its lead's recommendation with no judged attempt. Judge report 1 on D49: UNSOUND (E1's optimum does not exist inviscidly; 'no constant' and 'D47 source 4 exists' overclaim; R1/R2 numbers fail the 2% rule; P2 at 4200 undecidable within drift)."
     },
     {
       "id": "nonlocal",
