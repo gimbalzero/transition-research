@@ -19,7 +19,7 @@ below, include the conjugate negatives, and take signs s = +1 and −1.
 
 Each coefficient is transverse. The three disturbance vectors span space.
 Define the force F_s as the K Fourier coefficient of −∂y average_xz(u v),
-where u and v are the x and y velocities. Write Δ for plus minus minus.
+where u and v are the x and y velocities. Write Δ for the plus value minus the minus value.
 At x = exp(−2t), predict
 
     exp(4t) ΔF / ε³ = −2 − (2/3)x + (8/3)x² + remainder.
@@ -55,3 +55,200 @@ K force divided by ε³ to be −(13/9)s − 194/225, up to less than 0.02 at
 ε = 0.0001. The common term was calculated from the six mean–wave paths.
 Check both signs at that amplitude and test ε = 0.02 separately outside
 this error target. These are forced small-data flows.
+
+## 1. Inputs invisible to a second-order description
+
+Take the average over x,z translations, or equivalently give all modes the
+phases of a common uniformly random translation in that plane. The three
+horizontal wavevectors are distinct up to sign. Every surviving quadratic
+fluctuation term therefore pairs a mode with its own conjugate. This proves
+equality of the entire initial two-point covariance, including arbitrary
+separations and all differentiated covariances, for the two signs. The mean
+is identical. On the other hand p+q+r=K, so the signed triple product survives
+translation averaging. Each disturbance can advect the others. Pressure is
+computed from the evolving velocity through the solenoidal projection.
+
+The same averaging argument applies to the stationary body forces. Specifying
+the full deterministic forcing would reveal the sign immediately. The
+ambiguity concerns an observer given the mean and all second-order forcing
+statistics, even including temporal correlations of this frozen forcing.
+
+## 2. Direct reduction of the projected equations
+
+Write P_k = I − kkᵀ/|k|² and omit the zero mode. In diffusion units,
+
+    du_k/dt + |k|² u_k = f_k + B_k(u,u)
+    B_k(u,v) = −i P_k Σ_{j+l=k} (k·u_j) v_l.
+
+The pressure projection is exact. At K it leaves the x component unchanged.
+In the freely decaying calculation f = 0. The linear fields at p,q,r all
+decay as exp(−2t). For a pair i,j with polarizations a,b the second-order
+velocity at l=i+j is
+
+    −i P_l [(l·a)b + (l·b)a] ∫₀ᵗ exp(−|l|²(t−v)−4v) dv
+
+times its two initial amplitudes. If the third carrier has polarization c,
+combine both orderings of the next interaction at K. With d equal to the
+projected vector inside this expression, the x multiplier is
+
+    −[(K·d)c + (K·c)d]_x.
+
+For a contribution to K let M,i,j,l be the signed counts of input modes
+K,p,q,r. Then i=j=l and M+i=1, so the total degree is odd. A difference between
+the two signs needs l odd. At degree three the only possibility is one of
+each p,q,r with positive frequency. Direct projection gives
+
+| Pair entering intermediate mode | Squared radius | x multiplier for s=+1 |
+| --- | ---: | ---: |
+| q,r | 2 | 0 |
+| p,r | 2 | −2 |
+| p,q | 6 | −8/3 |
+
+Multiplying by the remaining linear carrier and by exp(4t) gives the two
+time factors (1−x)/2 and (x−x²)/2, where x=exp(−2t). Subtracting the signs
+doubles these contributions and gives the force prediction above. Integrating
+it gives the mean prediction because the two initial mean modes agree.
+
+## 3. Controlling all omitted interactions
+
+The input lattice has even coordinate sum. It contains no nonzero frequency
+with |k|² below 2. For a finite horizon T define
+
+    ||u||_T = Σ_{k≠0} sup_{0≤t≤T} exp(2t) |u_k(t)|,
+
+with Euclidean vector lengths. Put E equal to the sum of initial coefficient
+lengths, at most 10ε in the two decaying cases. Let U_n be the degree n term
+of the mild solution, amplitudes included. Each term is supported in |k|≤2n.
+A convolution along a binary tree at an output of degree n has magnitude
+bounded by the product of its child norms times
+
+    |k| ∫₀ᵗ exp(−(|k|²−2)(t−v)−2v) dv.
+
+For |k|² = 2 or 4 this factor is at most |k|/2 ≤ 1, and for |k|² ≥ 6 it
+is at most |k|/(|k|²−2) ≤ 1. For short times, child bounds proportional to
+v^(i−1) and v^(n−i−1) yield a parent factor 2n t^(n−1)/(n−1) ≤ 4t^(n−1).
+These bounds also hold in the sum of coefficientwise suprema by taking the
+supremum of each child up to v and summing the convolution. Thus with
+L=min(T,1), each tree has norm ≤ Eⁿ(4L)^(n−1). There are Catalan(n−1) trees.
+Absolute convergence holds if 16EL<1, providing a mild solution by substitution.
+The strict geometric bound also controls all spatial derivatives because
+the support grows only linearly in degree. Local smooth uniqueness identifies
+this with the periodic solution.
+
+At the force root omit the time integral. Its multiplier is bounded by 2,
+and the sign difference costs another factor of two. For n≥5 the normalized
+force before division by ε³ is bounded at degree n by
+
+    4 Catalan(n−1) Eⁿ (4L)^(n−2) ≤ 16^(n−1) Eⁿ L^(n−2).
+
+Summing even the unused degrees gives a remainder after division by ε³ of
+at most 16⁴ 10⁵ (εL)² L / (1−160εL). For εL ≤ 10⁻⁶ this is below 0.007 L.
+The leading magnitude is (1−x)(2+8x/3) ≥ 4L/3 since exp(2t) ≥ 1+2t.
+Hence ΔF and ΔU are strictly negative at every positive time in the stated
+regime. This proves an ordering for the **mean harmonic**. It gives no
+ordering for half-widths of general wake profiles.
+
+## 4. Which information survives at late times?
+
+For ε ≤ 10⁻⁶ the preceding bound is global. Write w=exp(2t)u and let
+B=2E bound its Fourier 1-norm. On the shell |k|²=2, w tends to A with
+
+    A_k = u_k(0) + ∫₀^∞ exp(−2v) B_k(w(v),w(v)) dv.
+
+The uncomputed tail in shell norm is ≤ B² exp(−2t)/sqrt(2). The initial
+mean contributes at most E exp(−2t) off shell. Generated modes with |k|²=4
+contribute at most 2t B² exp(−2t), and the rest at most
+sqrt(6) B² exp(−2t)/2 using |k|/(|k|²−4) for |k|²≥6. Extend A by zero
+off shell. Combining these estimates gives
+
+    ||w(t)−A||₁ ≤ [E+(2t+2)B²] exp(−2t),
+    |exp(4t) F_s(t) − B_K(A,A)_x| ≤ 4B [E+(2t+2)B²] exp(−2t).
+
+The initial mean term in this bound is essential. Only the two unordered
+shell pairs (±1,1,0) and (0,1,±1) can sum to K. For the first pair the
+two x contributions cancel by transversality. The second pair suffices.
+The leading A at (0,1,1) is ε(0,1,−1). The generated x component at
+(0,1,−1) is −iε²(s+μ)/2 to second order. The two contributions are p+r
+with decay denominator 2 and K−q with denominator 4. Thus
+
+    lim exp(4t) F_s(t) / ε³ = −s−μ + R_s,     |R_s| < 0.0035
+
+in the global regime, by the single-state version of the degree bound.
+At μ=1/2 the individual limiting signs are opposite. This is a sign of an
+exponentially decaying force. The amplitude A retains an integral over the
+earlier nonlinear evolution.
+
+## 5. A sustained sign difference from prescribed driving
+
+In the steady case put f_k = |k|² u_k(0) using the four specified inputs
+with μ=1/4. At equilibrium u = u(0) + Q(u,u), where Q_k = B_k/|k|² and
+u(0) here denotes the prescribed Stokes field. The cubic contribution to
+the K force from the signed triple is now −s(2/2+(8/3)/6) = −13s/9.
+The other cubic paths have one mean and a conjugate pair of disturbances.
+For outside carrier p,q,r,−p,−q,−r respectively their contributions are
+0, −1/2, −1/9, −1/25, −1/10, −1/9. The pure mean interactions vanish.
+This proves the common term −194/225. The mean velocity coefficient itself
+is με + F_s/4. Thus the two signs drive opposing corrections to the same
+Stokes mean, with different physical forcing phases.
+
+The stationary script computes approximate fields with rounded fixed-point
+iterations. It then encloses the **untruncated** equation. In the Fourier
+1-norm the bilinear norm of Q is at most one by |k|≥1. Given an approximation
+v with norm at most S and residual at most e, on the ball of radius R=2e
+around v the map has Lipschitz constant at most 2S+2R. The script checks
+2S+2R < 1/2, so the map preserves the ball and contracts there. The error
+in F_s/ε³ is at most 4R/ε³ by the steady momentum balance. The residual
+sums all generated frequencies including modes discarded in iteration.
+All bounds use rational arithmetic with the component 1-norm as an upper
+bound on Euclidean length. Using k in the conservative product keeps this
+valid even for small divergence errors in the rounded field. The exact
+fixed point is solenoidal. Each input has odd half-sum of coordinates.
+Convolution and the factor −i ensure real coefficients at odd half-sum
+and imaginary coefficients at even half-sum, as used in the integer code.
+
+There is also an energy stability argument. The exact steady velocity has
+supremum norm ≤ S+R < 1. For a smooth zero-mean perturbation v, integration
+by parts and periodic Poincaré give
+
+    (1/2) d||v||₂²/dt ≤ −(1−||u||∞) ||∇v||₂².
+
+The steady flow is smooth by elliptic regularity (bounded velocity gives
+an H¹ solution through the divergence form, then bootstrap). The perturbation
+estimate ensures attraction for smooth solutions in the zero-mean class.
+These weakly driven stationary flows supply a control case for testing
+transport predictions. Their stability limits their relevance to sustained
+turbulent motion.
+
+## 6. Checks and boundaries
+
+Run from the repo root with Lean 4.19 and the pinned Python environment
+
+    bash reports/turbmom_ops/wake_proof/check_feedback.sh
+
+The Lean file checks wavevector balance, parity, cubic path selection,
+pressure-projected coefficients, the slow shell list, numerical constants
+and a scaled ball inequality. The continuum estimates are written arguments.
+The two-grid time integration is a numerical cross-check. The stationary
+enclosures use a separate rational Python implementation.
+
+| ε | s | Cubic steady F/ε³ | Enclosed F/ε³, rounded outwards |
+| --- | ---: | ---: | ---: |
+| 0.0001 | + | −2.306667 | [−2.30668, −2.30665] |
+| 0.0001 | − | +0.582222 | [0.58221, 0.58224] |
+| 0.02 | + | −2.306667 | [−2.30458, −2.30449] |
+| 0.02 | − | +0.582222 | [0.58152, 0.58162] |
+
+The initial 10⁻¹⁵ rounding unit gave too loose a residual to decide the
+small-amplitude test. Tightening it to 10⁻²⁰ resolved the enclosure.
+The second mean amplitude and stationary follow-up were chosen after the
+first test. The four-mode analytic reduction uses no fitted parameter.
+Its range, numerical verification, and phase-sensitive input dependence
+do not establish a general turbulent closure or publication priority.
+
+## Phase sweep fixed before higher-order evaluation
+
+Replace s at r by exp(iφ), conjugating at −r. Keep μ=1/4. The in-phase
+force divided by ε³ is −194/225 − (13/9) cos φ through cubic order.
+Predict a unique zero in −0.61 < cos φ < −0.58 for ε = 10⁻⁴, with strictly
+negative derivative in cos φ. Test whether a fifth-order correction and
+a residual bound suffice for ε = 0.02 too. No phase data are used.
