@@ -10,6 +10,7 @@ Newest first. Each entry answers the five questions and ends in one recommendati
    - Its reported, not applied, would-be bar lowers Result 61 from 45% to 27%. The cause is mostly its 25 APG boundary-layer cells: they fail a node test (interpolated δ99 at the edge moves 1 + e by 2.3-4.2%), and 9 of them also fail the grid test. Its mixing layers and round jet fail as well.
    - The Principle stays at 29%. S-A's round jet and plane wake are not solutions in any tested sense, and k-ω's m13n APG rows move by up to 11% on the refined grid.
    - If the audit upholds this, the instrument has been flattering the best rule by about 18 points.
+   - **Correction after the judge AUDIT (UPHELD WITH LIMITS, `judge/R106_audit.md`):** 18 of the 19 lost Result 61 passes are lost only by the "NOT CONVERGED fails" convention, because their refined values stay in band. The would-be bar cannot be adopted as is, and scored on the refined values Result 61's boundary layers stay at about 24/34. The expected correction is a few points, not 18.
 2. **Negatives in a row.** There are no new physics attempts since the fifth review, because all challenger lines are benched.
    - New facts: the full 2-D hump PIV field is committed. Its HUNT follow-up found that in the separated-layer flank the stress-to-strain relation is local while the turbulence scale is not: ν_t follows the fluid as streamlines plunge toward the wall. At x/c 1.2 the stress shows history.
    - R105's control replays are complete.
