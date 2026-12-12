@@ -2,11 +2,25 @@
 
 ### 1. Question and literature
 
-The round-jet/plane-jet anomaly (Pope 1978): standard closures spread the round jet faster than the plane jet,
-while experiments show it slower (benchmark: plane 0.100-0.110, round 0.086-0.102, ratio row 0.82-1.0; uniform
-ν_t gives 1.066, D45 E3). Pope's vortex-stretching correction is the published fix and acts only through a
-transported dissipation equation. Is the anomaly a property of a whole class of local closures?
-Prior-art check requested 2026-12-12.
+The round-jet/plane-jet anomaly: "The discrepancy between calculated and measured values is found with both
+mean-flow and Reynolds-stress closures" (Pope 1978, p. 279, as quoted in the prior-art report
+`reports/turbmom_ops/prior_art_reports/round_plane_class_statement.md`). Measured: plane jet 0.100-0.110, round jet
+0.086-0.102 (benchmark), ratio row 0.82-1.0. Known so far (prior-art report, sources opened by the agent):
+- local mixing-length closures are calibrated per flow: Launder, Morse, Rodi & Spalding (1973, NASA SP-321, Table 1,
+  p. 408) give l_m = λ y_G with λ = 0.11 (axisymmetric) and 0.125 (plane), y_G the 10-90% width;
+- every published fix leaves the local class: centreline dU/dx corrections (Launder et al.; McGuirk & Rodi; Morse;
+  "action at a distance", Pope 1978), retuning C_ε1, and Pope's vortex-stretching term in the ε equation, which is
+  identically zero in plane flows;
+- uniform ν_t at equal R_T: round/plane = 3.314/3.107 = 1.067 (Pope 2000, eq. 5.104, seen as a snippet); this entry's
+  closed form (E4 below) reproduces it;
+- no published proof of an ordering for a class of local closures was found (moderate confidence; Wilcox, Rodi 1975
+  and Pope 2000 §5.4 not opened).
+Launder et al.'s λ y_G is a width other than y_½, hence a profile functional and outside the class treated here
+(§4); its calibration points the same way as the theorem.
+
+The proof uses an elementary scalar comparison (§5 iv). A first version used Kamke's comparison theorem for
+cooperative systems (Kamke 1932) in the variables (X, −Q); its ordering fails near the axis when S_r < S_p, and the
+scalar form in R = S Q replaced it. Kamke is cited for the record only.
 
 ### 2. Governing equations
 
@@ -20,7 +34,9 @@ E1. Write R_p = S_p F/2 and R_r = S_r G/ξ. Then the integrated momentum equatio
 E2. dR_p/dξ = S_p f/2; dR_r/dξ = S_r (f − G/ξ²) = S_r (f − θ_r/2), with θ_r = 2G/ξ² the disc mean of f
 (D45 E2).
 E3. For f strictly decreasing, θ_r(ξ) > f(ξ) on (0, 1], so f − θ_r/2 < f/2 there.
-E4. Definitions match the scored rows: `src/turbmom/scorecard.py:944` forms the ratio row from the self-similar S of
+E4. Uniform ν_t (sympy, check script part 1): S_p = 4 artanh²(1/√2) N = 3.1073 N, S_r = 8(√2 − 1) N = 3.3137 N,
+ratio 1.0664.
+E5. Definitions match the scored rows: `src/turbmom/scorecard.py:944` forms the ratio row from the self-similar S of
 `sigma.similarity`, S = dy_½/dx for both jets, with f(1) = ½. The proof uses the same S and the same y_½.
 
 ### 4. The class (in place of closure assumptions: the result is about every member)
@@ -104,3 +120,9 @@ D45 (statement, check script, part 4 top-hat family: round/plane → 1.0016); th
 along q, and X_round(½) > 1; (4) S_round/S_plane > 1 for seeded random members of C_f at two tolerances; (5) the
 top-hat approach to 1. The full-class searches are screen-grade sketches (`reports/turbmom_ops/lines/wildcard/
 sketches/a4_*`), not part of the check.
+
+### References
+
+Pope, S. B. (1978), AIAA J. 16(3), 279-281 (Pope1978). Pope, S. B. (2000), Turbulent Flows, CUP, §5.4 (Pope2000).
+Launder, B. E., Morse, A., Rodi, W. & Spalding, D. B. (1973), NASA SP-321, 361-422 (Launder1973). Kamke, E. (1932),
+Acta Math. 58, 57-85 (Kamke1932; wanted, not used in the final proof). D45 (class C), D46 (temporal reduction).
