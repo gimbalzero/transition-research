@@ -1,0 +1,29 @@
+alph05-10071-2024: I 896 J 257; negative regions [[0.0, 0.78], [1.09, 5.47], [8.98, 9.32]]; bubble x 1.083..5.479, previous reattachment 0.776
+alph05-10071-3036: I 896 J 385; negative regions [[0.07, 0.73], [1.18, 5.77], [8.88, 9.36]]; bubble x 0.061..0.736, previous reattachment 9.363
+alph05-10071-4048: I 896 J 513; negative regions [[0.11, 0.7], [1.21, 5.81], [8.79, 9.4]]; bubble x 0.102..0.706, previous reattachment 9.397
+alph05-4071-2024: I 384 J 257; negative regions [[0.18, 0.75], [1.16, 3.73]]; bubble x 0.171..0.755, previous reattachment 3.732
+alph05-4071-3036: I 384 J 385; negative regions [[0.17, 0.71], [1.28, 3.74]]; bubble x 0.163..0.713, previous reattachment 3.742
+alph05-4071-4048: I 384 J 513; negative regions [[0.17, 0.68], [1.28, 3.74]]; bubble x 0.167..0.688, previous reattachment 3.742
+alph05-7071-2024: I 640 J 257; negative regions [[0.15, 0.78], [1.07, 6.47]]; bubble x 0.145..0.790, previous reattachment 6.474
+alph05-7071-3036: I 640 J 385; negative regions [[0.14, 0.73], [1.15, 6.54]]; bubble x 0.135..0.740, previous reattachment 6.541
+alph05-7071-4048: I 640 J 513; negative regions [[0.15, 0.71], [1.18, 6.56]]; bubble x 0.151..0.714, previous reattachment 6.563
+alph075-80355-3036: I 704 J 385; negative regions [[0.24, 5.05], [6.45, 6.95]]; bubble x 0.229..5.051, previous reattachment 6.951
+alph10-12-2024: I 1024 J 257; negative regions [[0.35, 4.69]]; bubble x 0.346..4.696, previous reattachment 4.688
+alph10-12-3036: I 1024 J 385; negative regions [[0.29, 4.49]]; bubble x 0.284..4.499, previous reattachment 4.488
+alph10-12-4048: I 1024 J 513; negative regions [[0.29, 4.64]]; bubble x 0.283..4.644, previous reattachment 4.641
+alph10-6-2024: I 512 J 257; negative regions [[0.39, 4.75]]; bubble x 0.380..4.754, previous reattachment 4.746
+alph10-6-3036: I 512 J 385; negative regions [[0.36, 4.84]]; bubble x 0.361..4.843, previous reattachment 4.840
+alph10-6-4048: I 512 J 513; negative regions [[0.38, 4.91]]; bubble x 0.365..4.918, previous reattachment 4.910
+alph10-9-2024: I 768 J 257; negative regions [[0.36, 4.34]]; bubble x 0.358..4.348, previous reattachment 4.336
+alph10-9-3036: I 768 J 385; negative regions [[0.34, 4.38]]; bubble x 0.331..4.385, previous reattachment 4.383
+alph10-9-4048: I 768 J 513; negative regions [[0.34, 4.57]]; bubble x 0.332..4.582, previous reattachment 4.570
+alph125-99645-3036: I 864 J 385; negative regions [[0.45, 4.08]]; bubble x 0.446..4.089, previous reattachment 4.083
+alph15-10929-2024: I 960 J 257; negative regions [[0.59, 4.0]]; bubble x 0.583..3.996, previous reattachment 3.996
+alph15-10929-3036: I 960 J 385; negative regions [[0.56, 4.0]]; bubble x 0.555..4.002, previous reattachment 3.996
+alph15-10929-4048: I 960 J 513; negative regions [[0.58, 3.98]]; bubble x 0.570..3.986, previous reattachment 3.985
+alph15-13929-2024: I 1216 J 257; negative regions [[0.57, 4.28]]; bubble x 0.565..4.286, previous reattachment 4.284
+alph15-13929-3036: I 1216 J 385; negative regions [[0.54, 4.17]]; bubble x 0.534..4.171, previous reattachment 4.170
+alph15-13929-4048: I 1216 J 513; negative regions [[0.53, 4.36]]; bubble x 0.523..4.371, previous reattachment 4.364
+alph15-7929-2024: I 704 J 257; negative regions [[0.62, 3.86]]; bubble x 0.612..3.864, previous reattachment 3.863
+alph15-7929-3036: I 704 J 385; negative regions [[0.61, 3.94]]; bubble x 0.600..3.953, previous reattachment 3.942
+alph15-7929-4048: I 704 J 513; negative regions [[0.6, 4.18]]; bubble x 0.588..4.186, previous reattachment 4.178
