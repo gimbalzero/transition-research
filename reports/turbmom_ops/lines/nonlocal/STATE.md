@@ -324,3 +324,21 @@ error of the data exceeds the shape signal, and recommend D46 (iii) be closed wi
 δ_f > 0.05, the shapes do differ and (iii) stays open: then report which feature (tails, curvature at the axis)
 carries the difference, as a lead for a non-local functional.
 Script `sketches/s7_profile_gain.py`. Time box one hour.
+
+**Outcome of S7 (2026-12-12, screen-grade; `sketches/s7_profile_gain.out`). (iii) stays open; the lead is the tails.**
+- Profile differences (0 ≤ ξ ≤ 2, ξ = y/y_1/2): temporal vs spatial (GW76, renormalised to its own half-width)
+  max 0.054-0.096, relative L2 0.036-0.081, above the declared 0.05. But the vRH digitised panel against its own fit
+  already differs by max 0.065: the signal is the size of the reading scatter over most of the profile.
+- Where the classes differ: the tails. Near ξ 1.7-1.85, the spatial sources give U/U_c 0.10-0.17 (GW76 table and
+  symbols, Ramaprian & Chandrasekhara symbols) and the temporal ones 0.03-0.11 (vRH fit, da Silva & Pereira symbols,
+  Cimarelli at Re 1000 highest). RC drops to 0.010 at ξ 2.1, so the outermost points disagree within the spatial
+  class too. Caveat: hot-wire data overestimate the mean at a jet edge (high intensity, flow reversal), which would
+  fatten GW76's tail; whether RC used LDA is not checked here.
+- Required ν_T/ν_S from the identities with each flow's own measured f: 1.1-1.9 depending on ξ and dataset (vRH fit
+  1.39, 1.87, 1.44, 1.17 at ξ 0.25, 0.5, 1, 1.5; Cimarelli 1.12, 1.61, 1.70, 1.61). A profile closure would need a
+  gain of 5-15 (|ln ν ratio| per unit relative L2 shape change).
+- Reading for D46 (iii): not closed. A closure on the mean profile could in principle separate the spatial and
+  temporal jets only by reading the outer, intermittent part of the profile (ξ ≳ 1.5), and with a large gain. That
+  points at the entrainment region: the spatial jet's tail is fed by the entrainment inflow V, which the temporal jet
+  does not have. A non-local functional that weights the tail is the one form of this line not yet tried; whether it
+  can do so without the fragility the gain implies is the open question. Not pursued further today.
