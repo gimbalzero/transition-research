@@ -252,3 +252,89 @@ force divided by ε³ is −194/225 − (13/9) cos φ through cubic order.
 Predict a unique zero in −0.61 < cos φ < −0.58 for ε = 10⁻⁴, with strictly
 negative derivative in cos φ. Test whether a fifth-order correction and
 a residual bound suffice for ε = 0.02 too. No phase data are used.
+
+## 7. One continuous phase controls a sustained reversal
+
+**Result.** Throughout 0 < ε ≤ 1/50, the real part of the stationary force
+at K divided by ε³ is a strictly decreasing function of c = cos φ. Its
+derivative is below −1. It has exactly one zero as a function of c, lying
+in (−0.602, −0.592). This addresses the component in phase with the mean
+driving. A quadrature component may also be present. The phase combination
+is the phase of the product of the three signed input amplitudes relative
+to that of the mean. It is unchanged by translating the origin.
+
+A direct reduced predictor, with a uniform absolute error below 0.0065
+in this normalization, is
+
+    P(c,ε) = −194/225 − (13/9)c
+           + ε² [154723248919/83587140000 + (6390357331/1837080000)c].
+
+The variable c can be obtained from the forcing alone. No stresses enter.
+The error bound concerns P for this family. It can be conservative near
+zero, where absolute error is a more meaningful measure than relative error.
+
+### Calculation and certificate
+
+Expand the stationary fixed point in powers of ε. Let V_n(k,j) multiply
+εⁿ (−i)^(n−1) exp(ijφ) at wavevector k. Set V_1 to the Stokes inputs
+without ε, using phase labels +1 and −1 for r and −r and zero elsewhere.
+For n≥2, sum over d from 1 to n−1 and over p+q=k, l+m=j,
+
+    V_n(k,j) = |k|⁻² P_k Σ (q·V_d(p,l)) V_(n−d)(q,m).
+
+Every coefficient is rational. The phase index satisfies |j|≤n.
+At K only odd degrees occur. The real force is 4 times the real nonlinear
+part of the velocity coefficient. At degree n its phase dependence is a
+sum of cos(jφ), with sign (−1)^((n−1)/2). For degree at most five only
+j=0,±1 can reach K, by the signed-count constraints. This gives the two
+coefficients of P by direct convolution.
+
+For the tail use the sum of Euclidean Fourier coefficient norms over k,
+phase labels and degrees, weighted by (3ε/2)ⁿ. Convolution is bounded by
+the product of norms because the degree weights multiply. The stationary
+bilinear map Q has norm at most one. Let V consist of degrees 1 to 6.
+Bound its weighted norm S using the component 1-norm. Bound its residual
+e by summing products of the degree norms for every ordered pair whose
+degrees sum to at least seven. All lower orders cancel by construction.
+In this space the fixed point lies within R = 2e/(1−2S) because the code
+checks e + (2S+R)R ≤ R and 2(S+R)<1. The missing coefficients start at
+degree seven by the recurrence. Convergence in this space supplies smooth
+fields by finite linear growth of the frequency support in n and geometric
+decay on returning to the physical amplitude.
+
+For the physical in-phase force the omitted terms therefore total at most
+
+    E = 4R / [(3/2)⁷ ε³].
+
+The derivative of cos(jφ) with respect to c has magnitude at most j² by
+the Chebyshev identity and |sin(jφ)| ≤ |j sin φ|, including the endpoint
+limits. Since n²/(3/2)ⁿ decreases for n≥7, the derivative error is at most
+49E. Both error bounds attain their largest estimates at ε=1/50 because
+e/ε³ and S are sums of nonnegative powers with nonnegative coefficients.
+At that endpoint E < 0.0065 and 49E < 0.32. The retained slope and the
+values at both proposed bracket endpoints are affine in ε². Testing them
+at ε=0 and ε=1/50 with the worst tail bounds proves the uniform statement.
+All arithmetic in [the check](../../../validation/turbmom_force_phase.py)
+up to display formatting uses rational numbers.
+
+This gives a sufficient phase input and an error-controlled prediction in
+a restricted periodic problem. It leaves open how to infer the relevant
+phase statistics when turbulence generates them internally. The steady
+states here are energetically stable, the forcing phases are specified,
+and the calculation uses a smallness bound. No benchmark credit is claimed.
+
+### Irreducible ambiguity with second-order inputs
+
+An observer with only the mean and two-point statistics of the forcing
+must return a common answer for φ=0 and φ=π. By the triangle inequality its
+largest error on that pair is at least half the true separation. The
+uniform approximation gives a lower bound
+
+    13/9 − (6390357331/1837080000)/2500 − 0.0065 > 1.436
+
+in normalized force units. With the signed triple phase supplied, P has
+error below 0.0065. Both bounds refer to precisely the same observable
+and amplitude range. This does not bound a solver given the complete
+deterministic forcing. Lean checks the endpoint arithmetic and derivative
+weight inequality. The coefficient recurrence and residual check are in
+Python, and the functional analysis is written out above.
