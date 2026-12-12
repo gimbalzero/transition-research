@@ -1,0 +1,234 @@
+Result 106, configuration R2x: step only (marched rows), caps as R1
+base commit c44ceff52451b27c264c4c5974ddaacc8789adc9; scorecard cfg = scorecard_k PRIMARY (full mode) + {"apg_dx": 0.01, "mix_dx": 0.005, "wm_dx": 0.005, "zpg_dx": 0.01}
+cap multipliers: {"bl.march": 10, "brentq": 10, "cpflow.solve": 10, "klbl.march": 10, "klwidth.solve": 10, "komega.solve": 10, "rans1d.solve": 10, "sa.solve": 10, "sigma.march": 10, "sigma.mixing_layer_kl": 10, "sigma.parallel": 10, "sigma.parallel_komega": 10, "sigma.similarity": 10, "unify.mixing_layer": 10, "unify.symmetric": 10}
+
+1. Row values (repr, the scorer's values() on this configuration's jobs; note = scorer note)
+   Principle:
+     zpg:1007               -6.277591846638931
+     zpg:1421               -5.334485666089305
+     zpg:2001               -3.452219689817859
+     zpg:2537               -2.1945389942216065
+     zpg:3032               -1.5057097507572004
+     zpg:3274               -0.9269185152059212
+     zpg:3626               -0.7379354961049578
+     zpg:3969               -0.20909691012290788
+     zpg:4061               -0.11467313994580897
+     apg:b1n:600            -15.68205710089613
+     apg:b1n:1500           -8.033224851733056
+     apg:b1n:1800           -6.491566893446921
+     apg:b1n:2100           -5.859904311650488
+     apg:b1n:2300           -5.216321582786321
+     apg:b2n:600            -18.301565404031837
+     apg:b2n:1500           -6.842005653454086
+     apg:b2n:1800           -5.895702773256062
+     apg:b2n:2100           -5.947362707282345
+     apg:b2n:2300           -4.894976827726971
+     apg:m13n:600           -17.80492491391087
+     apg:m13n:1500          -7.540049149152683
+     apg:m13n:1800          -7.273383732120786
+     apg:m13n:2100          -6.531154880538736
+     apg:m13n:2300          -7.212237717255354
+     apg:m16n:600           -20.41119089636233
+     apg:m16n:1500          -5.68847005712092
+     apg:m16n:1800          -5.529482795303564
+     apg:m16n:2100          -5.887620678923677
+     apg:m16n:2300          -6.805132232484978
+     apg:m18n:600           -20.036235178605498
+     apg:m18n:1500          -2.262501855901966
+     apg:m18n:1800          -1.1577784384507406
+     apg:m18n:2100          -0.4939817693404236
+     apg:m18n:2300          -5.961573895459815
+     S:wake_march           0.06840682608091893
+     S:mix0                 0.1262227994879928
+     S:mix0.6               0.05822540524438112
+     S:mix0.9               0.0580358668223459
+   k-w 2006:
+     zpg:1007               -2.8357280722524303
+     zpg:1421               -1.3263897982334294
+     zpg:2001               1.5447796914910716
+     zpg:2537               2.9302626680875354
+     zpg:3032               3.5220235186913085
+     zpg:3274               4.048784754277812
+     zpg:3626               4.129570358015577
+     zpg:3969               4.561790166372748
+     zpg:4061               4.633242000695237
+     apg:b1n:600            -10.22257046281968
+     apg:b1n:1500           3.0053239868529813
+     apg:b1n:1800           5.654150368779076
+     apg:b1n:2100           6.7494594536064545
+     apg:b1n:2300           7.485368991921737
+     apg:b2n:600            -12.227580057178233
+     apg:b2n:1500           7.776632708917752
+     apg:b2n:1800           10.410659667787026
+     apg:b2n:2100           11.03635971949284
+     apg:b2n:2300           11.941856540879602
+     apg:m13n:600           -12.596592110718907
+     apg:m13n:1500          -3.9857838669383527
+     apg:m13n:1800          -0.757804116000893
+     apg:m13n:2100          2.286749951014011
+     apg:m13n:2300          2.587936246282063
+     apg:m16n:600           -12.869983413505338
+     apg:m16n:1500          11.554622880506882
+     apg:m16n:1800          13.066282253073624
+     apg:m16n:2100          12.728239758619297
+     apg:m16n:2300          11.037864088680882
+     apg:m18n:600           -12.65910588112159
+     apg:m18n:1500          18.063991404804504
+     apg:m18n:1800          21.034461867871347
+     apg:m18n:2100          22.201174055423657
+     apg:m18n:2300          13.399918889443118
+     S:wake_march           0.03698378625276665
+     S:mix0                 0.1265519662633138
+     S:mix0.6               0.04571013807265398
+     S:mix0.9               0.043511748921658384
+   S-A:
+     zpg:1007               -7.142139031008599
+     zpg:1421               -4.793131218806746
+     zpg:2001               -2.0985107073292153
+     zpg:2537               -0.2501390393371383
+     zpg:3032               0.9074445176670665
+     zpg:3274               1.7138066502164317
+     zpg:3626               2.214904078334312
+     zpg:3969               3.0402096804118317
+     zpg:4061               3.2163982166860006
+     apg:b1n:600            -16.03385629874928
+     apg:b1n:1500           -4.3270611994247865
+     apg:b1n:1800           -2.0668580536025605
+     apg:b1n:2100           -0.8961064831668475
+     apg:b1n:2300           0.03484112253129279
+     apg:b2n:600            -19.22356240688624
+     apg:b2n:1500           -5.243082626636031
+     apg:b2n:1800           -3.096955742556262
+     apg:b2n:2100           -2.143644790969401
+     apg:b2n:2300           -0.7949424803623706
+     apg:m13n:600           -19.340577418839487
+     apg:m13n:1500          -3.4875406628009142
+     apg:m13n:1800          -2.171090413147292
+     apg:m13n:2100          -0.7398649269872104
+     apg:m13n:2300          -1.0830542642764174
+     apg:m16n:600           -22.353073690887882
+     apg:m16n:1500          -4.257126215339502
+     apg:m16n:1800          -2.6124983324051665
+     apg:m16n:2100          -1.5018331888342784
+     apg:m16n:2300          -1.952835648350415
+     apg:m18n:600           -21.46664862439688
+     apg:m18n:1500          -5.228544430808501
+     apg:m18n:1800          -2.2988645794547957
+     apg:m18n:2100          0.2520491098665145
+     apg:m18n:2300          -4.891953631393287
+     S:wake_march           0.11896095655972168
+     S:mix0                 0.1299832255776691
+     S:mix0.6               0.06721107471148315
+     S:mix0.9               0.06657947306306634
+   Result 61:
+     zpg:1007               -4.800408662948552
+     zpg:1421               -3.5793070836483865
+     zpg:2001               -1.7979909126828453
+     zpg:2537               -0.6566566200678303
+     zpg:3032               -0.06535845701802767
+     zpg:3274               0.4597322413907312
+     zpg:3626               0.63026961419681
+     zpg:3969               1.0667875862274023
+     zpg:4061               1.2075095648552248
+     apg:b1n:600            -17.617404930397896
+     apg:b1n:1500           -2.9368731556134398
+     apg:b1n:1800           -1.3924673220829575
+     apg:b1n:2100           -0.8987769477533325
+     apg:b1n:2300           -0.3311602105416034
+     apg:b2n:600            -21.998050137794532
+     apg:b2n:1500           1.2802078227956315
+     apg:b2n:1800           2.583773085461849
+     apg:b2n:2100           2.588429928564584
+     apg:b2n:2300           4.083398979273589
+     apg:m13n:600           -21.190771259428608
+     apg:m13n:1500          -1.660994218066525
+     apg:m13n:1800          -1.7122157102097857
+     apg:m13n:2100          -1.3766742334970883
+     apg:m13n:2300          -2.2545475575138196
+     apg:m16n:600           -26.065299887823212
+     apg:m16n:1500          4.388993063759594
+     apg:m16n:1800          4.316932467917067
+     apg:m16n:2100          3.9719799869290195
+     apg:m16n:2300          2.871749954848246
+     apg:m18n:600           -26.262450431863694
+     apg:m18n:1500          10.444505711675301
+     apg:m18n:1800          13.30991319845609
+     apg:m18n:2100          13.889799571945316
+     apg:m18n:2300          6.667857608614192
+   K1:
+     zpg:1007               -12.53790456884979
+     zpg:1421               -10.320545724722274
+     zpg:2001               -8.078391964194731
+     zpg:2537               -6.657502805444082
+     zpg:3032               -5.852193460649779
+     zpg:3274               -5.235080793886848
+     zpg:3626               -4.9651556857128405
+     zpg:3969               -4.389764115039796
+     zpg:4061               -4.2778626020169135
+   K2 c1.0:
+     zpg:1007               -8.264104410298312
+     zpg:1421               -6.148589917622238
+     zpg:2001               -3.9809193036724255
+     zpg:2537               -2.603306351178103
+     zpg:3032               -1.8361258236627265
+     zpg:3274               -1.2228032968679137
+     zpg:3626               -0.9805181472288926
+     zpg:3969               -0.4147141661032472
+     zpg:4061               -0.3066069072433564
+   K2B c1.0:
+     zpg:1007               0.13642508637767836
+     zpg:1421               2.342033003527133
+     zpg:2001               4.397833971350251
+     zpg:2537               5.691941710244475
+     zpg:3032               6.378308654421039
+     zpg:3274               6.981414056070179
+     zpg:3626               7.163079087059199
+     zpg:3969               7.705106491589309
+     zpg:4061               7.804335570092347
+
+2. Loops per job (cap, tolerance, solves or steps, at_cap = ended at the cap without meeting the stop test; iteration counts are solver-path numbers)
+   K1|zpg|None: klbl.startup                cap       50 tol 1e-10 calls   1 solves      1 at_cap      0 iters 34  n_y 320
+   K1|zpg|None: klbl.march                  cap      800 tol 1e-09 calls   1 solves  10620 at_cap      0 iters 24  n_y 320, y1 0.3, dx_frac 0.01, steps 10620
+   K2 c1.0|zpg|None: klbl.startup                cap       50 tol 1e-10 calls   1 solves      1 at_cap      0 iters 32  n_y 320
+   K2 c1.0|zpg|None: klbl.march                  cap      800 tol 1e-09 calls   1 solves  10156 at_cap      0 iters 24  n_y 320, y1 0.3, dx_frac 0.01, steps 10156
+   K2B c1.0|zpg|None: klbl.startup                cap       50 tol 1e-10 calls   1 solves      1 at_cap      0 iters 28  n_y 320
+   K2B c1.0|zpg|None: klbl.march                  cap      800 tol 1e-09 calls   1 solves   9334 at_cap      0 iters 24  n_y 320, y1 0.3, dx_frac 0.01, steps 9334
+   Principle|apg|b1n: sigma.march                 cap      500 tol 1e-08 calls   1 solves    319 at_cap      0 iters 126  n_y 320, y1 0.3, dx_frac 0.01, steps 319, closure principle
+   Principle|apg|b2n: sigma.march                 cap      500 tol 1e-08 calls   1 solves    237 at_cap      2 iters 500  n_y 320, y1 0.3, dx_frac 0.01, steps 237, closure principle, spread_at_cap 3.35e-13
+   Principle|apg|m13n: sigma.march                 cap      500 tol 1e-08 calls   1 solves    269 at_cap      0 iters 129  n_y 320, y1 0.3, dx_frac 0.01, steps 269, closure principle
+   Principle|apg|m16n: sigma.march                 cap      500 tol 1e-08 calls   1 solves    181 at_cap      0 iters 424  n_y 320, y1 0.3, dx_frac 0.01, steps 181, closure principle
+   Principle|apg|m18n: sigma.march                 cap      500 tol 1e-08 calls   1 solves    176 at_cap     10 iters 500  n_y 320, y1 0.3, dx_frac 0.01, steps 176, closure principle, spread_at_cap 5.51e-13
+   Principle|mix|0.0: sigma.march                 cap      500 tol 1e-08 calls   1 solves    379 at_cap      0 iters 21  n_y 801, y1 0.0014999999999999458, dx_frac 0.005, steps 379, closure principle
+   Principle|mix|0.6: sigma.march                 cap      500 tol 1e-08 calls   1 solves   3022 at_cap      0 iters 13  n_y 801, y1 0.0014999999999999458, dx_frac 0.005, steps 3022, closure principle
+   Principle|mix|0.9: sigma.march                 cap      500 tol 1e-08 calls   1 solves  14374 at_cap      0 iters 7  n_y 801, y1 0.0014999999999999458, dx_frac 0.005, steps 14374, closure principle
+   Principle|wakemarch|None: sigma.march                 cap      500 tol 1e-08 calls   1 solves  92753 at_cap      0 iters 10  n_y 600, y1 0.01, dx_frac 0.005, steps 92753, closure principle
+   Principle|zpg|None: sigma.march                 cap      500 tol 1e-08 calls   1 solves   7056 at_cap     11 iters 500  n_y 320, y1 0.3, dx_frac 0.01, steps 7056, closure principle, spread_at_cap 4.42e-10
+   Result 61|apg|b1n: bl.march                    cap      400 tol 1e-09 calls   1 solves 175755 at_cap      0 iters 17  n_y 320, y1 0.3, dx_frac 0.01, steps 175755, edge node, closure stress_length
+   Result 61|apg|b2n: bl.march                    cap      400 tol 1e-09 calls   1 solves 175755 at_cap      0 iters 18  n_y 320, y1 0.3, dx_frac 0.01, steps 175755, edge node, closure stress_length
+   Result 61|apg|m13n: bl.march                    cap      400 tol 1e-09 calls   1 solves 175755 at_cap      0 iters 18  n_y 320, y1 0.3, dx_frac 0.01, steps 175755, edge node, closure stress_length
+   Result 61|apg|m16n: bl.march                    cap      400 tol 1e-09 calls   1 solves 175755 at_cap      0 iters 18  n_y 320, y1 0.3, dx_frac 0.01, steps 175755, edge node, closure stress_length
+   Result 61|apg|m18n: bl.march                    cap      400 tol 1e-09 calls   1 solves 175755 at_cap      0 iters 18  n_y 320, y1 0.3, dx_frac 0.01, steps 175755, edge node, closure stress_length
+   Result 61|zpg|None: bl.march                    cap      400 tol 1e-09 calls   1 solves   9878 at_cap      0 iters 20  n_y 320, y1 0.3, dx_frac 0.01, steps 9878, edge node, closure stress_length
+   S-A|apg|b1n: bl.march                    cap      400 tol 1e-09 calls   1 solves 175755 at_cap      0 iters 6  n_y 320, y1 0.3, dx_frac 0.01, steps 175755, closure sa
+   S-A|apg|b2n: bl.march                    cap      400 tol 1e-09 calls   1 solves 175755 at_cap      0 iters 6  n_y 320, y1 0.3, dx_frac 0.01, steps 175755, closure sa
+   S-A|apg|m13n: bl.march                    cap      400 tol 1e-09 calls   1 solves 175755 at_cap      0 iters 6  n_y 320, y1 0.3, dx_frac 0.01, steps 175755, closure sa
+   S-A|apg|m16n: bl.march                    cap      400 tol 1e-09 calls   1 solves 175755 at_cap      0 iters 6  n_y 320, y1 0.3, dx_frac 0.01, steps 175755, closure sa
+   S-A|apg|m18n: bl.march                    cap      400 tol 1e-09 calls   1 solves 175755 at_cap      0 iters 6  n_y 320, y1 0.3, dx_frac 0.01, steps 175755, closure sa
+   S-A|mix|0.0: sigma.march                 cap      500 tol 1e-08 calls   1 solves    205 at_cap      0 iters 22  n_y 801, y1 0.0014999999999999458, dx_frac 0.005, steps 205, closure sa
+   S-A|mix|0.6: sigma.march                 cap      500 tol 1e-08 calls   1 solves   2294 at_cap      0 iters 14  n_y 801, y1 0.0014999999999999458, dx_frac 0.005, steps 2294, closure sa
+   S-A|mix|0.9: sigma.march                 cap      500 tol 1e-08 calls   1 solves  10984 at_cap      0 iters 7  n_y 801, y1 0.0014999999999999458, dx_frac 0.005, steps 10984, closure sa
+   S-A|wakemarch|None: sigma.march                 cap      500 tol 1e-08 calls   1 solves  50360 at_cap      0 iters 12  n_y 600, y1 0.01, dx_frac 0.005, steps 50360, closure sa
+   S-A|zpg|None: bl.march                    cap      400 tol 1e-09 calls   1 solves   9949 at_cap   8217 iters 400  n_y 320, y1 0.3, dx_frac 0.01, steps 9949, closure sa, spread_at_cap 1.96e-02
+   k-w 2006|apg|b1n: sigma.march                 cap      500 tol 1e-08 calls   1 solves    318 at_cap      0 iters 244  n_y 320, y1 0.3, dx_frac 0.01, steps 318, closure komega
+   k-w 2006|apg|b2n: sigma.march                 cap      500 tol 1e-08 calls   1 solves    236 at_cap      0 iters 250  n_y 320, y1 0.3, dx_frac 0.01, steps 236, closure komega
+   k-w 2006|apg|m13n: sigma.march                 cap      500 tol 1e-08 calls   1 solves    267 at_cap      0 iters 247  n_y 320, y1 0.3, dx_frac 0.01, steps 267, closure komega
+   k-w 2006|apg|m16n: sigma.march                 cap      500 tol 1e-08 calls   1 solves    180 at_cap      0 iters 256  n_y 320, y1 0.3, dx_frac 0.01, steps 180, closure komega
+   k-w 2006|apg|m18n: sigma.march                 cap      500 tol 1e-08 calls   1 solves    175 at_cap      0 iters 257  n_y 320, y1 0.3, dx_frac 0.01, steps 175, closure komega
+   k-w 2006|mix|0.0: sigma.march                 cap      500 tol 1e-08 calls   1 solves    312 at_cap      0 iters 114  n_y 801, y1 0.0014999999999999458, dx_frac 0.005, steps 312, closure komega
+   k-w 2006|mix|0.6: sigma.march                 cap      500 tol 1e-08 calls   1 solves   5316 at_cap      0 iters 27  n_y 801, y1 0.0014999999999999458, dx_frac 0.005, steps 5316, closure komega
+   k-w 2006|mix|0.9: sigma.march                 cap      500 tol 1e-08 calls   1 solves  29801 at_cap      0 iters 10  n_y 801, y1 0.0014999999999999458, dx_frac 0.005, steps 29801, closure komega
+   k-w 2006|wakemarch|None: sigma.march                 cap      500 tol 1e-08 calls   1 solves 176237 at_cap      0 iters 6  n_y 600, y1 0.01, dx_frac 0.005, steps 176237, closure komega
+   k-w 2006|zpg|None: sigma.march                 cap      500 tol 1e-08 calls   1 solves   6794 at_cap      0 iters 170  n_y 320, y1 0.3, dx_frac 0.01, steps 6794, closure komega
+
+3. Knob check (solver-reported against configured: caps, grid n, first cell, max_step, dx_frac, edge function)
+   every recorded loop reports the configured value
