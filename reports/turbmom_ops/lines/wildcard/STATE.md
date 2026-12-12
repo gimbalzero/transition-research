@@ -1366,3 +1366,18 @@ flow, and the hill at Re_H 10595 has been seen. So 12b uses a flow that has **no
 - **Reported, not in the rule:**
   - the leave-one-out error of F on its own points (|predicted/measured − 1| per point, median and maximum);
   - the same prediction for the hump WRLES and the Re 10595 hill, both already seen.
+
+**Audition 12b verdict, by the declared rule: SURVIVES (screen-grade).** The script is
+`sketches/a12b_lm_buv_predict.py` (committed at 1f490c6 before the run) with its `.log`.
+- **F:** the measured l_m/b_uv surface through 31 step and hump-PIV points. Its own leave-one-out error is median
+  14%, maximum 50% (n 23).
+- **Prediction for the unseen hill at Re_H 5600:** measured/predicted = 1.02, 1.63, 0.99, 1.17, 0.92 at x/H 0.5, 1,
+  2, 3, 4. The median is **1.02** (n 5).
+- **Seen, reported only:** WRLES median 1.19 (n 21, range 0.73-1.31); hill Re 10595 median 1.11 (n 5).
+
+Caveats:
+- Re 5600 is the same geometry as Re 10595, which was seen in a12, so it is a weakly independent prediction (an
+  unseen Reynolds number, not an unseen flow).
+- The x/H 1 point misses by 1.6x, inside the error but not small.
+- The scatter of the prediction is within F's own leave-one-out error.
+- The R11 caveat stands: b_uv has no field definition.
