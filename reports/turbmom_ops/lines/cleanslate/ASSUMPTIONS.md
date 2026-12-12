@@ -875,3 +875,43 @@ commit. Changes after the freeze are made as dated amendments below, never by ed
       retained stress gradient. It fails in the bubble and recovery. F2 is edge-dependent and is partly set by the
       transpiration geometry.
 
+25. 2026-12-12. **T13 frozen (A28 in its k-based form, ε = C k^{3/2}/ℓ with ℓ a fixed fraction of the outer length
+    and one C).** Script `sketches/t13_k_based_dissipation.py`.
+    - *Blindness:* **SEMI-BLIND** for the channel, because T11 printed C = εh/k^{3/2} (ungraded, −18% to −24% over
+      Re_τ 550-5200). **BLIND** for the pipe: only loader shapes and the Re_τ values from the grids were seen.
+    - *Statistic:* C = εh/k^{3/2} at y/h ∈ {0.2, 0.3, 0.4, 0.5, 0.6, 0.8}. D is the spread across Reynolds numbers
+      within each geometry.
+    - *Data:*
+      - Channel: Re_τ 550, 950 and 2000 (Hoyas & Jiménez) and 1000 and 5200 (Lee & Moser).
+      - Pipe: Re_τ 360, 550 and 1000 (El Khoury et al.). Re_τ 180 is reported, ungraded.
+      - Couette: not graded. Only Re_τ ≈ 500 has ε committed directly. Pirozzoli's Couette ε would have to be
+        reconstructed from digitised production excess, which is not done here.
+    - **Pass:** D ≤ 0.10 everywhere in a geometry. **Fail:** D ≥ 0.20 anywhere in it.
+    - *Ungraded:* the slope d ln C/d ln Re_τ at each point.
+    - *Resolution:* the 2% thinned-grid rule.
+    - *Meaning:*
+      - Fail: a k-length closure whose length is a fixed fraction of h needs a Reynolds-dependent constant over this
+        range, because k carries Re-dependence that ε does not (T3, T11).
+      - Pass in the pipe but not in the channel would point to a geometry difference.
+
+26. 2026-12-12, outcome of the single run of T13. Coordinator GO at 20:10 UTC. Script at e7bde78, unchanged; log
+    `sketches/t13_k_based_dissipation.log`. Screen-grade.
+    - **T13 channel FAIL** (semi-blind). Over Re_τ 547-5186, D = 0.195-0.268 at every y/h, and C = εh/k^{3/2} falls
+      monotonically at every height. The slope d ln C/d ln Re_τ is −0.088 to −0.121.
+      - *Code-to-code floor* (the coordinator's request). At the nearest pair of Reynolds numbers, HJ 950 against
+        LM 1000, the two codes' C differ by 4.2-4.6% at every y/h: for example 2.088 against 2.003 at y/h 0.2, and
+        1.336 against 1.278 at 0.5. The 7% Reynolds-number difference accounts for about 0.7% of that.
+      - So the code floor is about 3.5-4%, against a drift of 20-27%. The drift is far above it.
+    - **T13 pipe PASS** (blind). Over Re_τ 361-999, **a range under a factor of three**, D = 0.022-0.097.
+      - The pass is marginal where it matters. At y/h 0.2-0.3 the pipe's slope (−0.093 to −0.096) is the same as the
+        channel's (−0.10 to −0.12), and D = 0.096-0.097 sits on the 0.10 line only because the range is short.
+        Extrapolated at that slope to the channel's range, it would be about 0.2.
+      - At y/h 0.5-0.8 the pipe's slope is −0.005 to −0.045, smaller than the channel's (about −0.09). That is a
+        possible geometry difference in the outer core, not established by three Reynolds numbers.
+      - Re_τ 181, ungraded, breaks the trend (C at y/h 0.2 is 2.33, below Re_τ 361's 2.55), as low Re can.
+    - **Couette:** not graded, since only one Reynolds number has ε committed.
+    - **Row A28, k-based form:** tested. In the channel, ε = C k^{3/2}/ℓ with ℓ ∝ h and one C **fails**: C drifts by
+      20-27% over Re_τ 550-5200, at about −0.1 per e-fold of Re_τ, while the outer-scaled ε alone holds to 8% (T11).
+      The pipe shows the same slope near the wall-side outer layer over its shorter range. The drift is carried by k,
+      which keeps growing with Re_τ (T3), not by ε.
+
