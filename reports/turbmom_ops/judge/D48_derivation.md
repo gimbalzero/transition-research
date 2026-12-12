@@ -24,3 +24,40 @@ WHAT IT MAY NOT CLAIM: anything about members with explicit position dependence,
 
 NOT CHECKED: Pope 1978/2000 and Launder et al. quotes against the primary sources (I checked only that the prior-art report contains them); the lessons.md commit 4b31a3a; whether the plane-jet band's data sources support 0.100-0.110; the a4_* sketch scripts (not re-run, as they are screen-grade).
 ```
+
+## Report 2 (DERIVATION re-check, revision 1 at 89d8c05, 2026-12-12)
+
+```
+JUDGE REPORT  mode=DERIVATION  item=D48 (revision 1, re-check)  commit=89d8c051ebd52d80aad24dfc872559bbce32070f
+VERDICT: SOUND WITH LIMITS
+Revision 1 resolves all six findings from report 1. The identity in §10 holds for the round wake and matches the scorecard's similarity definitions. The "Consequence" paragraph of §10 says more than D48 proves, and the SEEN note in §10 leaves out Result 61.
+
+FINDINGS (most serious first; derivations.md line numbers are at 89d8c05)
+ 1. The §10 "Consequence" paragraph (derivations.md ~4583-4588) claims more than is proved. It says the jet row "needs the round flow's eddy-viscosity level below the class-C value (D48)". D48 proves S_r/S_p > 1 only for C_f. For full class C the evidence is screen-grade sketches (§8). The geometry-factor argument works like this: multiply T by k, and every S scales exactly by k (I checked this: w does not contain S). The jet row then needs k·r_jet ≤ 1 and the wake row needs k ≥ 2.6. The contradiction follows only when the base closure has r_jet > 1/2.6 ≈ 0.38. That is proved for C_f bases, not for class C. The same paragraph calls 2.6-9.4 "the round/plane wake row", but scorecard.py has no such row: only ratio:wake_jet and ratio:round_plane, lines 113-115. The band is Result 62's criterion d2, not a scorecard row.
+ 2. SEEN in §10 is incomplete. It names only "Result 62, RESTART.md". It does not name Result 61, which used the round wake as a held-out check (R61.md:66-68, d2 against 2.6-9.4). R61 also already states the identity: R61.md:70 "(ξ g)′ = S (ξ² f)′, so −uv/u0² = S ξ f: the same stress shape as the plane wake", and R61.md:85 says the two equations "are identical except for the axis factor". The wildcard STATE.md says "R62 notes it". §10 presents the identity as new ("Identity first") and does not credit either. data/round_wake_johansson2003/README.md, where the band comes from, is also not named.
+ 3. The band is right, but the plane-wake range behind it is not stated. 2.6-9.4 follows README:26-28 and R62.md:10 (Wygnanski 0.072-0.103). The scorecard's plane-wake band is 0.060-0.105 (scorecard.py:104), which gives 2.57-11.3. The conclusion does not change, because the class gives 1.
+ 4. The identity is right. I re-derived it by hand.
+    - Plane: U_s∝x^-1/2 and b∝x^1/2 give -(U_s/2x)(ηf)′ = -U_s²S(ηf)′/b, so S = U∞b′/U_s.
+    - Round: U_s∝x^-2/3 and b∝x^1/3 give -(U_s/3x)(η²f)′/η = -U_s²S(η²f)′/(bη), so S = U∞b′/U_s again.
+    - Both integrate to g = Sηf.
+    - It matches sigma.py: _shoot_f (1086-1087) uses w = ξf for both wakes, and the comments at 1017 and 1026-1027 say the same. The tests test_r61_model_and_round_wake_identity (tests/test_scorecard.py:83) and test_r62_round_wake_transported_identity (:153) check it.
+    - Class C fixes S by T(ξ,f,−f′) = Sξf, f(0) = 1, f(1) = ½ on [0,1] (D45 §4). The two problems are the same, so their solution sets are the same.
+    - "Exact" means exact within the small-deficit, thin-layer similarity reduction. §10 states that reduction just before the word, so this is acceptable.
+    - Check-script part 6 confirms only the PDE residual for the assumed exponents. It does not check the boundary terms, which are trivial.
+ 5. Scope is stated correctly. Covered: class C, and functionals that use only dη. Excluded: the metric, transported fields, non-local operators, U∞, finite deficit. One gap: the identity does not need H2, so C_f members without H2 are covered as well. §10 cites "class C (with H1-H2)", which is narrower than it needs to be. Use of the band: it is marked SEEN, called "a negative constraint on a class, not a held-out test or a prediction; nothing is fitted", and nothing is fitted to it. That part complies.
+ 6. Report-1 items:
+    - Title and status: resolved (line 4401: C_f only, "fails ... at its committed upper edge", second opinion pending).
+    - "Subclass": resolved ("defect-only members of C with H2 dropped ... not a subset of C").
+    - Infimum: resolved ("Conjecture (not proved)").
+    - Zero margin: resolved ("Zero margin ... fails the committed row edge only, not the measured jet bands"; R18.md:26 gives 0.85-0.94, which I verified).
+    - Implicit facts: resolved (joint continuity of Φ and S > 0 are now stated).
+    - SEEN: resolved (the unified scorecard log, r61_free_converged and neg_plane_round_jet are now named).
+ 7. §8 is out of date at this commit. It says the joint and random logs "were empty when this was written". At 89d8c05, a4_joint.log contains two screen-grade seeds, 1.00179 and 1.00589, and the first is lower than the 1.0027 of the hand-designed member that §8 cites. a4_random.log is still 0 bytes. Neither number is ≤ 1, and both are outside the claim.
+ 8. Replay: `tools/verify_logs.py --jobs 2 validation/turbmom_d48_round_plane.py` returned OK, including part 6.
+
+WHAT THE RESULT MAY CLAIM: Every C_f member gives S_round/S_plane jet > 1 and fails the committed row edge of 0.82-1.0. Every class-C member, and every metric-free functional of the profile, gives S_round wake = S_plane wake exactly, so round/plane wake = 1, against the public band 2.6-9.4 (seen). A constant geometry factor applied to a C_f closure cannot pass both ratio criteria.
+
+WHAT IT MAY NOT CLAIM: the jet ordering, or the geometry-factor impossibility, for full class C; a round/plane-wake scorecard "row"; novelty of the wake identity (R61 and R62 state it); any held-out or blind status for the round wake; a margin against the measured jet bands; an infimum of exactly 1.
+
+NOT CHECKED: the a4_* sketch scripts (screen-grade, not re-run); the primary literature behind the round-wake data; the second opinion.
+```
