@@ -23,7 +23,7 @@ def dot(a,b):
 
 def cubic(extra, symbolic=False):
     modes = CORE + extra
-    h0 = (0,)*len(modes)
+
     zero = (0,0,0)
     first = {}
     for i,(k,v) in enumerate(modes):
@@ -51,8 +51,9 @@ def cubic(extra, symbolic=False):
                 w = plus(mul(dot(u,a),b),mul(dot(u,b),a))
                 if w == zero:
                     continue
-                proj = plus(w,mul(-dot(u,w)*F(1,1)/sp.sympify(dot(u,u)) if symbolic
-                                  else -F(dot(u,w),dot(u,u)),u))
+                ratio = (-dot(u,w)/sp.sympify(dot(u,u)) if symbolic
+                                  else -F(dot(u,w),dot(u,u)))
+                proj = plus(w,mul(ratio,u))
                 key = (u,z)
                 out[key] = plus(out[key],mul(F(1,n),proj))
         fields.append({k:tuple(map(sp.cancel,v)) if symbolic else v
