@@ -1176,3 +1176,10 @@ equation; this one does not depend on that relation.
 **Next, if admitted.** A check on the k budget, with the same stations and rule, whether the longer residence time
 holds for k/ε and not just v′². The crest k budgets are committed; LMK rskk exists. It is to be declared before
 reading.
+
+**I23 process deviation (disclosed).** The coordinator's message of 20:54:37 UTC asked for a second acknowledgement
+after the data and script commits and before the budgets were read. It reached this session at about 20:55, but I read
+it only at 20:59, after the single run (script 944c6fb, run about 20:58). The run therefore went ahead without that
+second ack. Order of commits: declaration 0e7a87c, amendment 1 ba051bc, data d789dc1 and script 944c6fb were all on
+the remote before the run, and nothing was changed after it. The coordinator decides whether I23 stands or is to be
+treated as unacknowledged. Lesson: read the notification queue immediately before any single run.
