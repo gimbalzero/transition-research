@@ -1,4 +1,4 @@
-## DXX (2026-12-12). Does every local similarity closure spread the round jet faster than the plane jet? Status: DRAFT (line `wildcard`, audition 4), candidate class statement, not judged. For the defect-only subclass C_f of D45's class C (scaled stress a function of the defect and its gradient only), S_round/S_plane > 1 for any constants (proof); for the full class C, numerically no member found at or below 1. Every member of C_f fails the round/plane row (0.82-1.0). Nothing frozen; no law proposed.
+## D48 (2026-12-12). Does every local similarity closure spread the round jet faster than the plane jet? Status: DRAFT for judge DERIVATION (line `wildcard`, audition 4; number reserved by the coordinator 2026-12-12); candidate class statement, not judged. For the defect-only subclass C_f of D45's class C (scaled stress a function of the defect and its gradient only), S_round/S_plane > 1 for any constants (proof); for the full class C, numerically no member found at or below 1. Every member of C_f fails the round/plane row (0.82-1.0). Nothing frozen; no law proposed.
 
 ### 1. Question and literature
 
@@ -14,48 +14,72 @@ As D45 §2: thin layer, high Reynolds number, self-similar far field; plane jet 
 U_s r_½ constant; S = dy_½/dx. Integrated once (D45 E1): plane g = S F f/2, F = ∫₀^ξ f; round g = S G f/ξ,
 G = ∫₀^ξ f ξ′ dξ′; f(0) = 1, f(1) = ½; g = |τ|/U_s².
 
-### 3. Exact consequences
+### 3. Exact consequences (no closure)
 
-E1. With Q_p = F/2 and Q_r = G/ξ, both read g = S f Q.
-E2. dQ_p/dξ = f/2; dQ_r/dξ = f − G/ξ² = f − θ_r/2, θ_r = 2G/ξ² the disc mean of f (D45 E2).
-E3. For f strictly decreasing, θ_r(ξ) > f(ξ) on (0, 1], hence dQ_r/dξ < f/2 = dQ_p/dξ wherever both profiles take
-the same value at the same ξ. (Equality only on the axis.)
+E1. Write R_p = S_p F/2 and R_r = S_r G/ξ. Then the integrated momentum equations read g = f R in both jets.
+E2. dR_p/dξ = S_p f/2; dR_r/dξ = S_r (f − G/ξ²) = S_r (f − θ_r/2), with θ_r = 2G/ξ² the disc mean of f
+(D45 E2).
+E3. For f strictly decreasing, θ_r(ξ) > f(ξ) on (0, 1], so f − θ_r/2 < f/2 there.
+E4. Definitions match the scored rows: `src/turbmom/scorecard.py:944` forms the ratio row from the self-similar S of
+`sigma.similarity`, S = dy_½/dx for both jets, with f(1) = ½. The proof uses the same S and the same y_½.
 
-### 4. The class
+### 4. The class (in place of closure assumptions: the result is about every member)
 
-**C_f** (a subclass of D45's class C, same hypotheses H1-H2): the scaled stress is g = T(f, −f′), with T
-continuous, T(q, 0) = 0, strictly increasing and unbounded in its second argument, and the inverse Φ(q, s) locally
-Lipschitz in s for s > 0. No explicit dependence on ξ. Members: uniform ν_t = c U_s y_½; ν_t = U_s y_½ N(f) for any
-positive Lipschitz N; mixing length l = β y_½ (and l = y_½ L(f)); power laws in the gradient.
+**C_f** (a subclass of D45's class C; same notation and hypotheses H1-H2): the scaled stress magnitude is
+g = T(f, −f′), with T continuous on [½, 1] × [0, ∞), T(q, 0) = 0, T strictly increasing in its second argument and
+unbounded. **No explicit dependence on ξ.** The inverse Φ(q, s), defined by T(q, Φ) = s, is then continuous and
+strictly increasing in s with Φ(q, 0) = 0. No Lipschitz condition is needed for this result.
 
-Not covered: everything D45 §4 lists as outside C; and members of C with explicit position dependence N(ξ, f)
-(numerical evidence only, §8).
+Members: uniform ν_t = c U_s y_½; ν_t = U_s y_½ N(f) for any continuous N > 0 on [½, 1]; mixing length l = β y_½
+and l = y_½ L(f) with L > 0; T = N(f) pᵐ, m > 0. Membership check: write the stress in |U − U_ext|/U_s and the
+gradient in units of U_s/y_½; it is a member if y/y_½ does not appear.
+
+Not covered: everything outside D45's class C (D45 §4: functionals of the profile such as √τ_R, W or an edge
+width; transported fields; non-local kernels; rules that sense dU/dx, V or entrainment); and members of C with
+explicit position dependence N(ξ, f) or L(ξ, f) (screen-grade numerical evidence only, §8, not part of the claim).
+
+Calibrated constants: none. The statement holds for any constants inside T.
 
 ### 5. Derived result
 
-**Theorem.** For every member of C_f, S_round > S_plane.
+**Theorem.** For every member of C_f whose plane-jet and round-jet similarity problems have solutions,
+S_round > S_plane.
 
-Proof. Each profile is strictly decreasing (D45 §5), so it can be described by its inverse. Take q = 1 − f ∈ [0, ½]
-as the independent variable and X(q) the position where the profile takes the value 1 − q. Then, for either jet,
+Proof.
+(i) Each solution is C¹ and strictly decreasing on (0, 1]: g = f R > 0 for ξ > 0 and T(f, ·) is strictly
+increasing with T(f, 0) = 0, so −f′ = Φ(f, f R) > 0 (D45 §5). Hence on q = 1 − f ∈ [0, ½] each profile has an
+inverse X(q) (the position at which f = 1 − q), continuous on [0, ½], X(0) = 0, X(½) = 1, differentiable on (0, ½]
+with X′(q) = 1/Φ(f, f R) > 0. R(q) is continuous on [0, ½] with R(0) = 0 and differentiable on (0, ½].
+(ii) By E2 and the chain rule, on (0, ½]:
 
-    X′(q) = 1/Φ(f, S f Q),
+    plane:  R_p′(q) = S_p f / (2 Φ(f, f R_p)) =: h(q, R_p),
+    round:  R_r′(q) = S_r (f − θ_r/2) / Φ(f, f R_r).
 
-with Q′ = X′ f/2 (plane) or Q′ = X′ (f − θ_r/2) (round), by E2. Write P = −Q. The plane system
-(X′, P′) = (1/Φ(f, −S f P), −f/(2Φ(f, −S f P))) is cooperative: X′ is non-decreasing in P (Φ increases with its
-second argument), and P′ does not depend on X. Suppose S_r ≤ S_p. The round jet's state (X_r, P_r) satisfies
-X_r′ = 1/Φ(f, S_r f Q_r) ≥ 1/Φ(f, S_p f Q_r) (the plane field at the round jet's state) and
-P_r′ = −X_r′(f − θ_r/2) > −X_r′ f/2 (E3), and both systems start from X = 0, Q = 0. By the comparison theorem for
-cooperative systems (Kamke), X_r(q) ≥ X_p(q) and Q_r(q) ≤ Q_p(q) for all q, with strict inequality for q > 0.
-At q = ½ this gives X_r(½) > X_p(½); but both equal 1 (f(1) = ½). Contradiction: S_r > S_p. ∎
+h is strictly decreasing in its second argument (Φ strictly increasing). **The plane jet's R obeys a scalar
+equation in which X does not appear**; this is where "no explicit ξ" is used.
+(iii) Suppose S_r ≤ S_p. By E3, S_r (f − θ_r/2) < S_p f/2 on (0, ½], so R_r′(q) < h(q, R_r(q)): R_r is a strict
+subsolution of the plane equation.
+(iv) Scalar comparison from the singular start. Let D = R_r − R_p: continuous on [0, ½], D(0) = 0,
+differentiable on (0, ½]. At any q ∈ (0, ½] with D(q) ≥ 0, (iii) and the monotonicity of h give
+R_r′ < h(q, R_r) ≤ h(q, R_p) = R_p′, i.e. D′(q) < 0. Suppose D(q₁) ≥ 0 for some q₁ ∈ (0, ½], and let
+A = {q ∈ (0, q₁] : D(q) ≥ 0}. A is closed in (0, q₁] and contains q₁. Every q ∈ A has D′(q) < 0, so D > D(q) ≥ 0
+on a left neighbourhood of q: A is open to the left. Hence A = (0, q₁] (if c = sup{q < q₁ : q ∉ A} existed, then
+c ∈ A by closedness, and a left neighbourhood of c would lie in A, contradicting the supremum). So D′ < 0 on
+(0, q₁], D is strictly decreasing there, and D(q₁) < lim_{q→0⁺} D(q) = D(0) = 0, contradicting D(q₁) ≥ 0. Hence
+R_r < R_p on (0, ½]. Only continuity at q = 0 is used; the right-hand sides may be unbounded there (both are,
+since Φ(1, 0) = 0).
+(v) Since 1/Φ(f, f R) is strictly decreasing in R, X_r′(q) > X_p′(q) on (0, ½]. Both X′ are positive and their
+integrals are finite (X(½) = 1), so X_r(½) − X_p(½) = ∫₀^½ (X_r′ − X_p′) dq > 0. But X_r(½) = X_p(½) = 1.
+Contradiction. Hence S_r > S_p. ∎
 
-Technical point for the judge: at q = 0 (the axis) X′ is unbounded (Φ(1, 0) = 0). The comparison is started at a
-small q₀ from the axis expansions of the two profiles, f ≈ 1 − S ξ²/(4 N(1)) (m = 1, both jets, to leading order),
-where the ordering holds by E3 at second order; to be written out in full.
+Edge: the proof uses q ∈ [0, ½] only (f from 1 to ½, ξ from 0 to 1); the behaviour as f → 0 (q → 1) and beyond
+ξ = 1 does not enter.
 
-The infimum is 1, approached by top-hat-like members (θ_r, θ_p → 1).
+The infimum of S_r/S_p over C_f is 1, approached by top-hat-like members (D45 check part 4: 0.4989/0.4981 = 1.0016).
 
 **Corollary (rows).** Every member of C_f gives round/plane > 1, outside the row 0.82-1.0, for any constants. The
-two individual jet rows are not excluded by this result (round 0.101 with plane 0.1005 is inside both bands).
+two individual jet rows are not excluded (round 0.101 with plane 0.1005 lies inside both bands); the result is about
+the ratio row.
 
 ### 6. Prediction (what would prove it wrong)
 
@@ -75,5 +99,8 @@ D45 (statement, check script, part 4 top-hat family: round/plane → 1.0016); th
 
 ### 9. Check script
 
-To be written with the reserved number: the ordering X_round ≥ X_plane at equal S for defect-only members (sketch
-`a4_ordering.py`), the axis expansions, the minimisers and the designed member.
+`validation/turbmom_d48_round_plane.py` (+ `.log`): (1) uniform-ν_t closed forms (sympy) and the ratio 1.0664;
+(2) E3 on test profiles; (3) for defect-only members at the plane jet's S: R_round < R_plane and X_round > X_plane
+along q, and X_round(½) > 1; (4) S_round/S_plane > 1 for seeded random members of C_f at two tolerances; (5) the
+top-hat approach to 1. The full-class searches are screen-grade sketches (`reports/turbmom_ops/lines/wildcard/
+sketches/a4_*`), not part of the check.
