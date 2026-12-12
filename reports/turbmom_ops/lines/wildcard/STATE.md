@@ -5,14 +5,11 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- **New foundation for the slot (coordinator, 2026-12-12): backlog I13**, the energy-limited parcel excursion length
-  (Bougeault & Lacarrère 1989; Rodier et al. 2017; charter `reports/turbmom_ops/ideas/scout_2026-12-12.md` §A).
-  Audition 1 of the new foundation: **KILLED at step 1** (2026-12-12, screen-grade; below). Marked killed in the
-  backlog by the coordinator (main 7cedc0b).
-- Previous foundation (class statements): **closed** with D45, D48, D51; D51 merged to main at e927121. Close-out
-  below.
-- **Standing by** for the coordinator's slot decision at the next strategy review (about 04:45 UTC 2026-12-12). No
-  audition is running; nothing is in flight on this branch.
+- **Current audition (coordinator, 2026-12-12 strategy review): backlog I12**, an operator-defined wall distance
+  d_op = λ_z/4.7 from the α = 0 molecular optimal streak of the measured mean (`src/turbmom/meanop.py`, main
+  47251b5). Declared below, before any run. Screen-grade throughout.
+- I13 (parcel excursion length): killed at step 1, recorded below. Previous foundation (class statements) closed
+  with D45, D48, D51 (all on main); close-out below.
 
 ## Close-out (2026-12-12)
 
@@ -535,3 +532,40 @@ U flattens, so the distance over which U changes by c√k grows without bound, w
 distance, prior art (a)). Step 2 not run (the declared order: step 1 decides first). Of general use (screen-grade):
 a velocity-difference level-set length with k-limited span overshoots the outer L_nu of channel and pipe by 40-140%
 for every c, with either combination rule.
+
+### 2026-12-12, I12 audition: operator-defined wall distance (declared before running)
+
+**Definition (mine; may differ from D49's).** At one streamwise station take the measured mean U(y) between the
+two walls and form the α = 0 linear operator with molecular viscosity only (meanop's equations: u, v, w, p ~
+exp(iβz), lift-up by U′), on the full wall-to-wall domain (no symmetry assumed; a sketch-file generalisation of
+`meanop.streak_modes` with the two walls at the measured positions). **Floor branch:** for a horizon T and
+wavenumber β, the gain is the optimal ratio of the response energy **inside the floor region** (from the floor up
+to 1.0H above it) at time T to the initial energy over the whole domain. β*(T) is the grid maximum refined by a
+parabola in (ln β, ln G) (meanop's rule); y_c(T) is the peak height of the response envelope above the floor
+(meanop.envelope's rule, applied to the floor region). Horizon rule: T U_ref/H on a geometric grid 0.3-300
+(31 points); d_op at height y is λ_z/4.7 = 2π/(4.7 β*) at the T where y_c(T) = y, interpolated in ln T; if y_c(T)
+is not monotone through y, the first crossing is used and the non-monotonicity is reported. Units H, U_ref,
+Re_H = 36,000 (TMR).
+**Profile completion (declared):** the measured U from y = 0.1H above each wall inward (D&S data reach 0.1H above
+the floor and 8.2H; the roof at 9H); below 0.1H above each wall, Spalding's composite law with u_τ/U_ref = √(|Cf|/2)
+from `cf_table3.csv` (interpolated in x; the upstream Cf for the roof), blended linearly to the first measured point
+over 0.05-0.1H. The upstream reference station x/H = −4 has its floor at y_H = 1.
+
+**Measured length.** l = √(−uv)/|∂U/∂y| at 0.15H above the floor (central difference of the measured U, linear
+interpolation to the height; the left- and right-sided slopes are reported as the estimator spread).
+
+**Decisive test.** A_op(x) = [l/(κ d_op)](x, 0.15H) / [l/(κ d_op)](x/H = −4, 0.15H), κ = 0.41, at x/H = 6.5, 7, 8, 10.
+With the plain wall distance the same ratio is about 2.7 (ledger #43: ≥ 2.2 against 0.82-0.83 upstream).
+- **KILL** if A_op lies outside [0.67, 1.5] at any of the four stations (the operator distance does not remove the
+  recovery-region anomaly).
+- **KILL** if the floor branch is not unique: more than one local maximum of G over β at the T where y_c = 0.15H, at
+  any station (reported as a finding).
+- **KILL (instrument)** if A_op is not converged: change > 2% between N 160 and 240, keep 200 and 300 modes, β grid
+  ratio ×1.25 and ×1.12, T grid 31 and 46 points; or not robust: change > 10% when the near-wall completion is
+  replaced by a linear profile below the first measured point (the quantity would then depend on unmeasured data).
+- **Couette core (coordinator's request):** with meanop's symmetric operator at Re_τ about 550 (where D49's λ_z/y_c
+  is converged: channel `hoyas_jimenez_Re550.prof`, Couette `couette_dns/coue507.dat`), d_op(Couette)/d_op(channel)
+  at y/h 0.3 and 0.5. **KILL** if below 1.2 at either height (measured l_m ratio 1.3-1.9; screen sketch S7 suggests
+  1.10-1.19). Same convergence requirement.
+Reported, not decisive: d_op in the separated shear layer at x/H 1-4 (whether it is defined at all with reversed
+flow below), and d_op/y across the log region at x/H = −4 (should be near 1 if 4.7 is right there).
