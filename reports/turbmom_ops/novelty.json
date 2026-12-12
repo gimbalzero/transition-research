@@ -543,6 +543,22 @@
       "difference": "T itself (local) rather than its potential psi_3 or the full force vector; using T as an a priori score for arbitrary closures on a fixed mean field was not found (that sub-part N2, nearest work not excluded)",
       "report": "reports/turbmom_ops/prior_art_reports/cleanslate_torque_target.md",
       "second_check": null
+    },
+    {
+      "item": "nonlocal-C-SL",
+      "kind": "idea",
+      "title": "Peak stress of a separated shear layer relaxing to the mixing-layer value along one curve in thickness-counted distance",
+      "stage": "before",
+      "date": "2026-12-12",
+      "commit": "250cedb",
+      "rating": "N2",
+      "confidence": "medium",
+      "depth": "shallow",
+      "read_in_full": 1,
+      "nearest": "Jovic 1996 NASA TM-110384 (step layer in dU/delta_omega similarity coordinates, development and overshoot) with Bradshaw 1966 (development ~1000 theta0) and Johnson-King 1985 (max-stress relaxation ODE)",
+      "difference": "one curve -uv_max/dU^2 = f(int dx/delta_omega) claimed across step, hump, crest and flat-plate separations; nearest work not excluded",
+      "report": "reports/turbmom_ops/prior_art_reports/nonlocal_C-SL.md",
+      "second_check": null
     }
   ],
   "owed": [
@@ -551,6 +567,7 @@
     "benchmark-v3 and F25-sep-table are capped at N2 by a shallow search; a standard-depth check (Abe 2017, Wu and Piomelli, Breuer 2009, Fröhlich 2005, Jakirlić; the official Closure Challenge page) is owed if either is to be written up.",
     "Not yet rated: D52, D53.",
     "Every entry at depth `stored` is a rating of an earlier report's text, with no new search; five negatives are N1 at low confidence because their searches were shallow.",
-    "CS-torque-target: shallow search (2 read in full). Before any claim on scoring closures by T: read Perot 1999 (Phys. Fluids 11, 2645) in full and search the duct secondary-flow literature for closures scored by the vorticity source term."
+    "CS-torque-target: shallow search (2 read in full). Before any claim on scoring closures by T: read Perot 1999 (Phys. Fluids 11, 2645) in full and search the duct secondary-flow literature for closures scored by the vorticity source term.",
+    "nonlocal-C-SL: shallow (1 read in full). Unread: Dandois et al. 2007, Castro & Haque 1987 full text, Mollicone et al. 2018, Eaton & Johnston 1981; a plot of -uv_max/dU^2 against x/delta_omega there would lower it to N1."
   ]
 }

@@ -347,3 +347,19 @@ sources read in full (Perot and Moin 1996; Wu, Zhou and Wu 1996).
 - **Not found (medium confidence, shallow search):** T itself, rather than its potential or the force vector, used
   as a local score for arbitrary closures on a fixed mean field in separated flows; a published split of T into its
   normal-stress and shear parts inside 2-D recirculation zones. Rated N2 for that sub-part, nearest work not excluded.
+
+## Nonlocal candidate C-SL: one relaxation curve for the separated shear layer (2026-12-12, stage before; N2, shallow)
+
+Report: [prior_art_reports/nonlocal_C-SL.md](prior_art_reports/nonlocal_C-SL.md) (verbatim). One source read in full;
+parts of five others.
+
+- **The parts are published.** A free shear layer needs a long development distance that depends on its initial
+  state (Bradshaw 1966, about 1000 initial momentum thicknesses; Bell and Mehta 1990). Scaling separated layers by
+  ΔU and δ_ω is standard (Jovic 1996, Castro and Haque 1987, Stella et al. 2017-18, Wu et al. 2019). A relaxation
+  of the maximum stress toward an equilibrium value is the Johnson-King 1985 model (N1 for that part).
+- **Not found:** one curve of peak −uv/ΔU² against ∫dx/δ_ω across step, hump, crest and flat-plate separations.
+- **Published counterexamples to the expected shape** (monotone approach from below): Jovic 1996 (step, Re_h
+  37 000) reports high initial values that fall, fail to recover the plane-layer profiles, and overshoot beyond
+  6 step heights (hot-wire uncertainty ±18% there); Castro and Haque 1987 report stresses well above plane-layer
+  values; Le and Moin 1995 show the step DNS near its plateau by one to two step heights and decaying after
+  reattachment.
