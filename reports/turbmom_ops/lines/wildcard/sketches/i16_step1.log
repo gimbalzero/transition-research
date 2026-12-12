@@ -1,0 +1,20 @@
+near-floor y_H grid at x/H 10: [0.1, 0.15, 0.2, 0.3, 0.4, 0.5]
+x/H   9.1, y/H 0.15: central variant: L_a/(kappa y) 0.88  P/eps 0.22  tau_hat 30.62  (P 0.0005, adv -0.0011, turb -0.0007, eps 0.0023)
+      24 variants: L_a/(kappa y) 0.70-1.08  P/eps 0.21-0.34  (eps <= 0 in 0)
+x/H   9.1, y/H 0.2: central variant: L_a/(kappa y) 0.96  P/eps 0.52  tau_hat 41.60  (P 0.0013, adv -0.0011, turb -0.0001, eps 0.0025)
+      24 variants: L_a/(kappa y) 0.92-1.03  P/eps 0.51-0.57  (eps <= 0 in 0)
+x/H  10.0, y/H 0.15: central variant: L_a/(kappa y) 0.68  P/eps 0.22  tau_hat 13.11  (P 0.0005, adv -0.0009, turb -0.0009, eps 0.0023)
+      24 variants: L_a/(kappa y) 0.63-0.84  P/eps 0.20-0.29  (eps <= 0 in 0)
+x/H  10.0, y/H 0.2: central variant: L_a/(kappa y) 0.75  P/eps 0.47  tau_hat 16.80  (P 0.0011, adv -0.0011, turb -0.0002, eps 0.0023)
+      24 variants: L_a/(kappa y) 0.73-0.79  P/eps 0.45-0.50  (eps <= 0 in 0)
+x/H  12.0, y/H 0.15: central variant: L_a/(kappa y) 0.76  P/eps 0.35  tau_hat 5.68  (P 0.0005, adv -0.0006, turb -0.0003, eps 0.0014)
+      24 variants: L_a/(kappa y) 0.75-0.95  P/eps 0.35-0.50  (eps <= 0 in 0)
+x/H  12.0, y/H 0.2: central variant: L_a/(kappa y) 0.55  P/eps 0.39  tau_hat 6.81  (P 0.0007, adv -0.0008, turb -0.0004, eps 0.0019)
+      24 variants: L_a/(kappa y) 0.53-0.68  P/eps 0.38-0.52  (eps <= 0 in 0)
+x/H  14.0, y/H 0.15: central variant: L_a/(kappa y) 0.15  P/eps -0.12  tau_hat 1.26  (P -0.0001, adv -0.0006, turb -0.0004, eps 0.0009)
+      24 variants: L_a/(kappa y) 0.13-0.23  P/eps -0.18--0.10  (eps <= 0 in 0)
+x/H  14.0, y/H 0.2: central variant: L_a/(kappa y) 0.49  P/eps 0.29  tau_hat 4.20  (P 0.0004, adv -0.0003, turb -0.0006, eps 0.0013)
+      24 variants: L_a/(kappa y) 0.41-0.66  P/eps 0.25-0.40  (eps <= 0 in 0)
+
+step 1 (central variant, y/H 0.15): stations with L_a/(kappa y) outside [0.6, 1.7]: 1; with P/eps > 0.6: 0
+step 1: pass

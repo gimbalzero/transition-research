@@ -7,7 +7,8 @@ this file are screen-grade and are never quoted as results.
 
 - **Reactivated (coordinator, 2026-12-12, main c286fcc) for an audition of backlog I16**: "geometry sets the
   dissipation, transported energy sets the departure" (charter `reports/turbmom_ops/ideas/scout_2026-12-12b.md` §A).
-  Declared below; **waiting for the prior-art report before running**. Screen-grade throughout.
+  Declared at 9f3ffba before running. **SURVIVES all three decisive steps** (2026-12-12, screen-grade; below).
+  Next is the coordinator's call (claim lane needs a transported-τ path and the entry exam).
 - Earlier this session: benched after I13 and I12 were killed; seed I15 passed on. Output on main: D45, D48, D51.
 
 ## Close-out (2026-12-12)
@@ -633,3 +634,39 @@ outside [0.85, 1.2].
 L_a/(κ y τ̂) with τ̂ = τ/τ_w = −uv⁺ in wall units, at η 0.1-0.7 (every 0.05); **KILL** if any point falls outside
 [0.92, 1.15]. (Thresholds as in the charter; not loosened.)
 **Report only:** pipe and ZPG layer, if budgets are committed.
+
+**Outcome of the I16 audition (2026-12-12, screen-grade; `sketches/i16_steps23.py` + `.log`, `i16_step1.py` + `.log`).
+SURVIVES (KEEP).** Prior-art report read before running (`prior_art_reports/dissipation_length_transport_I16.md`,
+main 8a23090); the test was run as committed.
+
+- **Step 3, channel (Hoyas & Jiménez, true ε):** L_a/(κ y τ̂) at η 0.1-0.7 is 0.981-1.114 (Re_τ 547), 1.022-1.082
+  (934), 1.041-1.055 (2004); none outside [0.92, 1.15]. Pass.
+- **Step 2, Couette (Hoyas & Oberlack Re_τ 1975, true ε):** τ^{3/2}/(ε κ d) at y/h 0.30-0.95 is 1.071-1.078 at 0.3-0.45,
+  falling to 0.839 at 0.95; one of 14 points outside [0.85, 1.2] (allowed: 2). Pass. The whole Couette core excess of
+  l/y is then ε/P, as the charter says.
+- **Step 1, D&S α = 6° (ε from the 2-D k-budget residual; central variant decides, 24 variants reported):**
+
+| x/H | y/H | L_a/(κy) central (24-variant range) | P/ε central (range) | τ̂ |
+|---|---|---|---|---|
+| 9.1 | 0.15 | 0.88 (0.70-1.08) | 0.22 (0.21-0.34) | 31 |
+| 10 | 0.15 | 0.68 (0.63-0.84) | 0.22 (0.20-0.29) | 13 |
+| 12 | 0.15 | 0.76 (0.75-0.95) | 0.35 (0.35-0.50) | 5.7 |
+| 14 | 0.15 | 0.15 (0.13-0.23) | −0.12 (−0.18 to −0.10) | 1.3 |
+| 9.1 / 10 / 12 / 14 | 0.2 | 0.96 / 0.75 / 0.55 / 0.49 | 0.52 / 0.47 / 0.39 / 0.29 | |
+
+  At y/H 0.15: 1 station outside [0.6, 1.7] (x/H 14), 0 with P/ε > 0.6. Pass; no verdict flips across the 24
+  variants. The excess after reattachment is a production deficit (P/ε 0.2-0.35) at a wall-sized dissipation length
+  (L_a/(κy) 0.7-0.9). τ̂ = 6-40 confirms the floor is on the min(τ̂, 1) = 1 branch.
+
+**Risks to carry into the claim lane (screen-grade; not tested here):**
+1. *Downstream adverse point* (the charter's): at x/H 14 L_a/(κy) is 0.15-0.49 with P ≈ 0 or negative; the rule
+   would make l too long there unless the solved P/ε comes out high.
+2. *The stress-energy link* (prior art (b), Michelassi, Durbin & Mansour 1996): in the step recovery v2f had P, ε and
+   advection right and still too low ν_t, because τ/k was wrong. Transporting τ directly may sidestep it; this a-priori
+   test cannot show it.
+3. *R10 at the lip* (charter): L_a = κ d_lip is 7-14 times too long near the lip; a free-shear branch for L_a is needed.
+4. *How it differs from Yap's correction* (prior art (a)): Yap adds a source to the ε equation only where the
+   transported length exceeds κd after reattachment (a one-sided cap). Here the dissipation length is set two-sided
+   and everywhere (L_a = κ_a d D min(τ̂, 1)), with no length equation, and the mixing length is free to exceed κd
+   through ε/P; Yap's cap would remove exactly the excess the data show.
+5. Still a wall-distance construction (charter exclusion noted in the declaration; the coordinator assigned it).
