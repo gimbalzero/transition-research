@@ -8,8 +8,9 @@ this file are screen-grade and are never quoted as results.
 - **Reactivated (coordinator, 2026-12-12, main c286fcc) for an audition of backlog I16**: "geometry sets the
   dissipation, transported energy sets the departure" (charter `reports/turbmom_ops/ideas/scout_2026-12-12b.md` §A).
   Declared at 9f3ffba before running. **SURVIVES all three decisive steps** (2026-12-12, screen-grade; below).
-  Admitted as the wildcard foundation (main f0c3f22). **D52 written** (fb451c0): paper only, no solver run;
-  sent for judge DERIVATION. Next after the judge: the entry exam (new 1-D option, channel and pipe).
+  Admitted as the wildcard foundation (main f0c3f22). **D52 (fb451c0) judged UNSOUND** (report on main 3d0a2cd).
+  Finding 1 confirmed by the lead, nonlinearly: the closure has no Couette core mechanism. Recommended to the
+  coordinator: close D52 as a judged negative with that argument as its content (waiting for the go).
 - Earlier this session: benched after I13 and I12 were killed; seed I15 passed on. Output on main: D45, D48, D51.
 
 ## Close-out (2026-12-12)
@@ -683,3 +684,14 @@ Rotta + IP (D52 E2; a = 0.30 from textbook constants, 0.25 measured in the log l
 Couette core (measured 0.20) and 0.12-0.15 in the recovery (measured 0.14-0.15), and it removes the channel-centre
 singularity (S ∝ (1 − η)^{3/2}). Two new calibrated constants (a, σ_k). Frozen criterion: Couette friction at
 Re_τ 507, 986, 1975 within ±3% with constants fixed on the channel only, and above the equilibrium limit.
+
+**D52 judge report 1: UNSOUND (2026-12-12).** The decisive finding (1): with τ = τ_w, k = τ_w/a is an exact core
+solution; the departure is driven only by the near-wall layer. Lead's answer (paper): with k = (τ_w/a) u, s = ln y,
+L_a = κy and the link ν_t = a²k²L_a/τ^{3/2} (= C_μ k²/ε), the Couette k equation reduces exactly to the autonomous
+d/ds(u² u_s) = μ (1 − u⁻²), μ = σ_k a/κ²; u = 1 is a saddle, departures decay as (y_w/y)^m, m = √(2aσ_k)/κ = 1.4-2.9 for
+the ledger #1 range σ_eff 0.65-2.8 (a = 0.25). The centre departure is about δ_w (y_w⁺/Re_τ)^m, 0.4-2% of the wall
+layer's at Re_τ 500; the measured core (P/ε 0.65, u ≈ 1.24) needs m < ~0.3, i.e. σ_k < ~0.03. Generic for closures
+with ε/k ~ √τ/L_a and diffusivity ~ √τ L_a/σ in a constant-stress layer (both scale as 1/y²). The Couette core import
+must be non-gradient (large-scale rolls), as ledger #1's σ_eff > 1 already suggests. Other judge findings (link is
+constant-C_μ k-ε = MDM/v2f with frozen v²/k; Wolfshtein two-layer omitted; E5 false: ν_t diverges at the centreline;
+R5/R7 untreated; R10 unmet; Re_τ 1975 seen and passed by the incumbent; entry exam ambiguous) accepted.
