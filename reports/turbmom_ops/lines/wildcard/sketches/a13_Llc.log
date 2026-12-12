@@ -65,3 +65,19 @@ columns (flow, x, ncore, L_lc, b_uv, L/b, l_m/L, d_pk/L, lambda):
   hill   4.000 107 0.4550 1.0726 0.424 0.463 1.62 1.05
 
 leave-one-out error of the step + hump-PIV surface in (d_pk/L_lc, lambda): n 23 median 0.20 max 0.82
+
+width L_lc (the rule): matched ratio m(other)/m(reference) in (d_pk/delta, lambda)
+  hill  vs step : n 4  median 1.76  OUTSIDE [0.60, 1.66]   points 0.50:1.66 1.00:1.89 3.00:1.85 4.00:1.36
+  hill  vs humpA: n 4  median 1.10  inside [0.60, 1.66]   points 0.50:1.06 1.00:1.39 2.00:1.13 3.00:1.02
+  hill  vs humpB: n 3  median 1.22  inside [0.60, 1.66]   points 0.50:1.25 1.00:1.22 4.00:1.06
+  step  vs humpA: n 5  median 0.71  inside [0.60, 1.66]   points 1.50:0.99 2.00:0.76 2.00:0.66 3.00:0.62 4.00:0.71
+  step  vs humpB: n 3  median 0.66  inside [0.60, 1.66]   points 2.00:0.64 2.00:0.66 3.00:0.68
+  -> VERDICT (declared rule): DIES (screen-grade)
+
+width b_uv (a12, for reference): matched ratio m(other)/m(reference) in (d_pk/delta, lambda)
+  hill  vs step : n 4  median 1.42  inside [0.60, 1.66]   points 0.50:1.50 1.00:1.61 3.00:1.27 4.00:1.33
+  hill  vs humpA: n 3  median 1.13  inside [0.60, 1.66]   points 0.50:1.13 1.00:1.32 2.00:1.05
+  hill  vs humpB: 2 matched (< 3): not scored  0.50:1.22 1.00:1.19
+  step  vs humpA: n 6  median 0.75  inside [0.60, 1.66]   points 1.50:0.98 2.00:0.80 2.50:0.66 2.00:0.80 3.00:0.61 4.00:0.69
+  step  vs humpB: n 3  median 0.68  inside [0.60, 1.66]   points 2.00:0.69 2.00:0.68 3.00:0.68
+  -> reference (a12 rule): SURVIVES (screen-grade)

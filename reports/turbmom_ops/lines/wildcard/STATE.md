@@ -1432,3 +1432,22 @@ not predicted on paper. Only a solve would tell, and none is run here.
 - **Reported:** L_lc/b_uv per flow (median and range), and the leave-one-out error of the step+hump-PIV surface.
 
 Process note (audition 13): the first run (6ff194b) lost the pairwise verdict section to a script-assembly bug. It printed only L_lc/b_uv, the per-column values and the leave-one-out error, and no pair medians. The fix restores the pair loop unchanged from a12, and it was committed before the verdict run. The per-column l_m/L_lc values had been seen.
+
+**Audition 13 (the log-curvature length L_lc) verdict, by the declared rule: DIES (screen-grade).** The script is
+`sketches/a13_Llc.py`, fixed at 0e26327 before the verdict run, with its `.log`.
+- **Pair medians:** hill/step **1.76** (n 4, outside 1.66); hill/hump PIV 1.10; hill/WRLES 1.22; step/hump PIV
+  0.71; step/WRLES 0.66.
+- **Reference:** the a12 b_uv rule survives again in the same run, with identical numbers.
+- **L_lc/b_uv per flow:** hump PIV 0.450 (0.41-0.48); WRLES 0.435 (0.42-0.47); hill 0.424 (0.42-0.44); step 0.448
+  (0.38-0.59). A Gaussian gives 1/2.355 = 0.425.
+  - So the field length tracks b_uv with a nearly constant ratio in the hump and hill, which is the point of the
+    candidate.
+  - On the step the ratio scatters, because the step core has only 3-10 LDV points (two α = 0 and 6 columns at x/H 1
+    have under 4 and are skipped).
+- The leave-one-out error of the step + hump-PIV surface is median 20%, maximum 82%, against 14%/50% with b_uv.
+
+Reading, not a rescue: the second-derivative estimate on the coarse step profiles adds about 20-30% of scatter. That
+is enough to move hill/step from 1.42 (b_uv) to 1.76 (L_lc). The verdict stands by the rule, and no re-run with
+another estimator is planned unless the coordinator asks for one. Paper result (unchanged by the data): L_lc is the
+only candidate field length that reduces to b_uv inside a layer, and it needs a companion length (log layer, channel
+centre, jet axis).
