@@ -4468,7 +4468,10 @@ horizons, both to 150 h/u_τ) and the mode count (200 vs 300). A number is kept 
   independent sources at matched Re_τ, at most 3.2% (`validation/turbmom_highre_wall_targets.log`, spread table), and
   the numerical changes (≤ 0.6%).
 - Re_τ 546 is not decided: its ratio depends on the declared lower edge, which was chosen after sketch S5
-  (lower edge y+ 30: 1.021 (7 optima); 40: 1.055 (5); 50: 1.083 (3); 60: 1.095 (2); 80 and 100: none); at the declared edge the log window holds only two optima.
+  (lower edge y+ 30: 1.021 (7 optima); 40: 1.055 (5); 50: 1.083 (3); 60: 1.095 (2); 80 and 100: none). Footnote: judge report 2 recomputed 1.003 at the y+ 30 edge from the printed table. The difference is one
+  optimum printed as y_c+ 30.0 whose unrounded height is just below 30: the script excludes it (7 optima), the table
+  reading includes it (8 optima; its l_m/w is 0.200). Same filter, same core set (13 optima, mean 0.227). It is one
+  more sign that the Re_τ 546 ratio is set by the edge; at the declared edge the log window holds only two optima.
 - The first-reach filter does not change any Re_τ 2004 number above.
 - Free shear (context only, part 3): the inviscid spatial amplification of the similarity profiles ranks the round
   jet far below the plane jet (J ratio 0.131, peak spatial rate per half-width 0.267, unchanged between two
