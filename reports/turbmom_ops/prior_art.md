@@ -303,3 +303,13 @@ Report: [prior_art_reports/benchmark_and_separated_table.md](prior_art_reports/b
   (Coleman, Rumsey and Spalart 2018). One model-free statistic placing smooth-crest, sharp-step and flat-plate
   separations on one scale was not found; Abe 2017, Wu and Piomelli, Fröhlich 2005, Breuer 2009 and Jakirlić were
   not read.
+
+## Clean-slate paper negatives A18 and A22 (2026-12-12, stage after; N1 and N0, shallow)
+
+Report: [prior_art_reports/cleanslate_A18_A22.md](prior_art_reports/cleanslate_A18_A22.md) (verbatim). Nothing read
+in full.
+
+- **A18** (no rule −u′v′ = f(y, |dU/dy|, ν) holds across a whole channel): the textbook objection that a mixing
+  length gives zero eddy viscosity at a velocity maximum, generalised by one step of dimensional analysis. N1.
+- **A22** (inner scaling of the total stress fails by y⁺/Re_τ): the exact channel balance; its role as the
+  first correction to the inner expansion is in Afzal and Yajnik 1973 and Monkewitz and Nagib 2023. N0.
