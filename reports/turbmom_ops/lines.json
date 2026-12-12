@@ -89,10 +89,10 @@
         {
           "id": "D50",
           "verdict": "open",
-          "judged": false
+          "judged": true
         }
       ],
-      "note": "Reactivated 2026-12-12 by the coordinator for attempt D50 (the axis identity for the spatial/temporal jet factor), drafted at ef1d0e2 after sketches S7-S13; benched 2026-12-11 on its lead's recommendation after D46."
+      "note": "Reactivated 2026-12-12 by the coordinator for attempt D50 (the axis identity for the spatial/temporal jet factor), drafted at ef1d0e2 after sketches S7-S13; benched 2026-12-11 on its lead's recommendation after D46. Judge report 1 on D50: UNSOUND (P1 and P2 not blind and contradicted by committed data; the one-mixing-length reading unsupported); the axis identity E1 stands."
     },
     {
       "id": "wildcard",
