@@ -37,3 +37,14 @@ At t=10⁻⁶ predict positive T and S−S(0) in I and both negative
 in II. Include pressure and all modes. The first search attempt
 had a sign error on the difference-wave return to q, exposed by a
 nonzero energy trace. Selection used the corrected search only.
+
+## Additional test after the two-ensemble calculation
+
+Set every amplitude to one, retaining the same independent phases.
+The three contributions to the initial triple slope must cancel because
+30−18−12=0. Test whether the first surviving term is cubic, and whether
+keeping only the original Fourier wavevectors recovers it. All angles
+remain independent at the initial time. No amplitude covariance can
+be supplied in this case. This test was selected after seeing the
+quadratic stress and initial triple calculation, before computing the
+cubic term.
