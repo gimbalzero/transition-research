@@ -527,6 +527,22 @@
       "difference": "the explicit count of one free scalar after absorbing the isotropic part into pressure; equivalent after rearrangement",
       "report": "reports/turbmom_ops/prior_art_reports/cleanslate_A36_A37.md",
       "second_check": null
+    },
+    {
+      "item": "CS-torque-target",
+      "kind": "idea",
+      "title": "The turbulent torque T (curl of the Reynolds-stress divergence) as the closure target in 2-D mean flows",
+      "stage": "before",
+      "date": "2026-12-12",
+      "commit": "3bcc918",
+      "rating": "N1",
+      "confidence": "medium",
+      "depth": "shallow",
+      "read_in_full": 2,
+      "nearest": "Perot and Moin 1996 CTR SP96 (turbulent vorticity psi_3 with Lap psi_3 = T as the closure variable, computed from separated-flow DNS, transport model eq. 12b); Wu, Zhou and Wu 1996 ICASE 96-21 (model the Lamb vector instead of the stress)",
+      "difference": "T itself (local) rather than its potential psi_3 or the full force vector; using T as an a priori score for arbitrary closures on a fixed mean field was not found (that sub-part N2, nearest work not excluded)",
+      "report": "reports/turbmom_ops/prior_art_reports/cleanslate_torque_target.md",
+      "second_check": null
     }
   ],
   "owed": [
@@ -534,6 +550,7 @@
     "benchmark-v3: the 24-26% reference scores are not to be quoted against the literature until Result 106 (numerics audit, in verification) is merged and the single judged rescoring is done: it found the k-omega 2006 similarity solves STALL at the stop test with values stationary, so their four in-band free-shear cells are counted as failures by a flag, not by a wrong value; compare with Wilcox 2008 then.",
     "benchmark-v3 and F25-sep-table are capped at N2 by a shallow search; a standard-depth check (Abe 2017, Wu and Piomelli, Breuer 2009, Fröhlich 2005, Jakirlić; the official Closure Challenge page) is owed if either is to be written up.",
     "Not yet rated: D52, D53.",
-    "Every entry at depth `stored` is a rating of an earlier report's text, with no new search; five negatives are N1 at low confidence because their searches were shallow."
+    "Every entry at depth `stored` is a rating of an earlier report's text, with no new search; five negatives are N1 at low confidence because their searches were shallow.",
+    "CS-torque-target: shallow search (2 read in full). Before any claim on scoring closures by T: read Perot 1999 (Phys. Fluids 11, 2645) in full and search the duct secondary-flow literature for closures scored by the vorticity source term."
   ]
 }
