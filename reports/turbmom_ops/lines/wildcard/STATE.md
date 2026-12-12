@@ -2585,3 +2585,37 @@ inflectional free shear layer*, as against turbulence *inherited from or bounded
   inherited turbulence, H7 would predict the opposite. H7 survives only if the a17 window at the stress peak sees the
   thin new layer from the start.
 - This needs a derivation entry before any test, and is not yet one.
+
+## Ninth test (frozen; blind): does the free-shear default persist in a free shear layer that shares a wall? (plane wall jet)
+
+**Why.** The a24 reframing says the excess is the free-shear default and that wall layers suppress it (the H7 draft is
+in `drafts/H7_draft.md`; it is not a hypothesis yet). A plane wall jet has an outer free shear layer and an inner wall
+layer in one profile, with no separation and no reverse flow.
+
+**Rival R5:** "the excess needs separation or reversed flow". It predicts the outer layer near the attached level.
+
+**Data, chosen by rule.** `data/wall_jet_ercoftac` (Karlsson, Eriksson & Persson 1998, ERCOFTAC C055, LDV in water),
+tables 1-9 at x/b = 0, 5, 10, 20, 40, 70, 100, 150 and 200, with columns Y (mm), U, V, std and uv, and ν = 1.041e-6
+m²/s. Nothing but the README header and file list has been opened by this line.
+- **Primary stations:** x/b 40-200 (5 stations).
+- **Reported:** x/b 20, and the near-nozzle stations 0-10.
+- Gupta 2020 has no profiles, so it is excluded.
+
+**Instrument.** The a24 code path, unchanged: the a17 functions, the reference surface, the windows (0.1 primary) and
+the per-flow statistic (the (F) median if there are at least 10 matched points, else the (P) median with at least 3).
+Each station is split at argmax U:
+- **Outer layer:** from y_m outward. It is oriented by `a24_common.orient(kind="jet")`, which takes the half-profile
+  from the U maximum, mirrors y so that U increases, and sign-fixes uv.
+- **Inner layer:** from the wall to y_m. It is used as the wall cases were, truncated at argmax U with raw uv.
+- **Data rule:** at least 8 raw points within ±δ_ω of the layer's stress peak.
+
+**Predictions (window 0.1, primary stations pooled per layer):**
+- **Outer layer:** the free-shear default predicts **≥ 1.4**. It is **refuted if ≤ 1.1**, which would support R5.
+  1.1-1.4 is undecided.
+- **Inner layer (secondary, lower confidence):** a wall layer, predicted **≤ 1.2**. Refuted if ≥ 1.4.
+- If a layer is unscorable, that part is INCONCLUSIVE.
+
+**Not discriminated here:** H6-continuous (d_wall/δ_ω) and H7 both predict a high outer layer. This test is about R5
+and the free-shear default, not H6 against H7.
+
+Script: `sketches/a26_walljet.py`, to be committed before its single run, after the coordinator's acknowledgement.
