@@ -812,3 +812,12 @@ looked at before the freeze.
    the single constant: derived on paper or calibrated on one named flow and frozen. The shape is then one curve per φ₀.
 4. **Density rule (fact 24).** DNS and LES only, read with the three-window agreement rule. The D&S LDV step is a
    second reading only.
+5. **Overshoot (coordinator's question).** The first-order form is monotone between φ₀ and c_ml. It never exceeds
+   max(φ₀, c_ml) and never falls below min(φ₀, c_ml). **Kill, fixed now:** any DNS or LES station read with the
+   three-window rule that lies more than 20% above max(φ₀, c_ml), or more than 20% below min(φ₀, c_ml), kills the form.
+   Overshoot is not explained away by a second mode.
+   - Known risk, disclosed: the hump WRLES reads 0.0138 / 0.0116 / 0.0137 at x/c 0.80 / 0.90 / 1.00. If the
+     mixing-layer DNS gives c_ml ≤ 0.0115, the hump at x/c 0.80 sits more than 20% above it and C-SL dies on a flow
+     already seen. The D&S step at x/H 6 (0.0126; LDV, second reading only) carries the same risk.
+   - c_ml is read from the mixing-layer DNS before anything else, and this kill is applied first. If it fires, C-SL is
+     closed without a freeze.
