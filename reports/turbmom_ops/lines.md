@@ -16,7 +16,7 @@ meet: [requirements.md](requirements.md). What the benchmark covers: [coverage.m
 | **Coordinator** (one session) | owns `main`, CI, the benchmark, the sealed held-out sets, verification, the judge and the scoreboard; merges shared facts; runs the strategy review; admits, benches and retires lines | propose physics; favour a line |
 | **Line lead** (one permanent session per line) | pursues one foundation stated in its charter; keeps `lines/<id>/STATE.md`; may run one child session at a time | merge to `main`; edit the benchmark, the scorer, a vault or another line's files |
 | **Scout** (`turbmom-scout`, isolated context) | fills the idea backlog with one-page charters from data anomalies, the negatives ledger, other fields and ideas from the owner or coordinator | run a line; judge |
-| **Prior-art checker** (`turbmom-prior-art`) | before a derivation or an audition, reports what the literature already says about the idea and about the failure it targets | propose physics |
+| **Prior-art checker** (`turbmom-prior-art`) | before a derivation or an audition, and again after a conclusion, reports what the literature already says about the idea and about the failure it targets, and rates its novelty N0-N4 for the [novelty register](novelty.md) | propose physics; judge correctness |
 | **Judge, discriminator, verifier** | unchanged ([orchestration.md](orchestration.md)); called by the coordinator for anything that reaches the scoreboard | |
 | **Second-opinion judge** | a judge run on a different model family, see [second_opinion.md](second_opinion.md) | |
 
@@ -117,7 +117,7 @@ The scout runs at every strategy review and whenever a slot opens. It writes cha
 negatives ledger read as constraints on what can still work; fields outside turbulence modelling; ideas from the
 owner and the coordinator (added at any time, marked with their source).
 
-Admission of a backlog idea: prior-art check, then a sketch-lane **audition** (about two hours, one cheap decisive
+Admission of a backlog idea: prior-art check with a novelty rating ([novelty loop](orchestration.md#novelty-loop)), then a sketch-lane **audition** (about two hours, one cheap decisive
 test declared first), then a slot if one is free or a line is due for displacement.
 
 ## Strategy review (reports to the owner unprompted)

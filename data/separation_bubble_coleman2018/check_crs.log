@@ -1,0 +1,15 @@
+case A: nu = theta/Rtheta 2.5000e-05 (spread 0.00%); Re = 1/nu 40000; C_f sign changes at x [-0.849, 0.423]; inflow d995 0.1321, Rtheta 601
+case B: nu = theta/Rtheta 2.5000e-05 (spread 0.00%); Re = 1/nu 40000; C_f sign changes at x [-1.198, 0.217]; inflow d995 0.1289, Rtheta 576
+case C: nu = theta/Rtheta 1.2500e-05 (spread 0.00%); Re = 1/nu 80000; C_f sign changes at x [-1.439, -1.202, -1.189, 0.399]; inflow d995 0.1255, Rtheta 1106
+Case C: separation x -1.439; inflow delta_995 0.1255; K over x -2.067..-1.439: max -1.72e-07 at x -1.636, min -5.66e-07;  max K anywhere upstream of separation 1.72e-07 at x -13.282
+Case A: separation x -0.849; inflow delta_995 0.1321; K over x -1.510..-0.849: max -4.20e-08 at x -0.856, min -4.97e-06;  max K anywhere upstream of separation 6.89e-08 at x -9.401
+Case B: separation x -1.198; inflow delta_995 0.1289; K over x -1.843..-1.198: max -5.62e-07 at x -1.374, min -1.05e-06;  max K anywhere upstream of separation 4.63e-08 at x -10.996
+Case C x -1.2: peak -uv 0.0016 at y 0.314, delta_omega 0.475, points within +-delta_omega 191
+Case C x -0.5: peak -uv 0.0017 at y 0.372, delta_omega 0.611, points within +-delta_omega 203
+Case C x 0.2: peak -uv 0.0018 at y 0.372, delta_omega 0.623, points within +-delta_omega 204
+Case A x -0.6: peak -uv 0.0019 at y 0.184, delta_omega 0.437, points within +-delta_omega 147
+Case A x 0.0: peak -uv 0.0016 at y 0.239, delta_omega 0.469, points within +-delta_omega 154
+Case A x 0.3: peak -uv 0.0017 at y 0.208, delta_omega 0.479, points within +-delta_omega 152
+Case B x -1.0: peak -uv 0.0018 at y 0.374, delta_omega 0.592, points within +-delta_omega 169
+Case B x -0.5: peak -uv 0.0019 at y 0.382, delta_omega 0.613, points within +-delta_omega 170
+Case B x 0.1: peak -uv 0.0019 at y 0.397, delta_omega 0.633, points within +-delta_omega 171

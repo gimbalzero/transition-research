@@ -1,0 +1,3 @@
+case A: variables ['x', 'y', 'Omega_z', 'omega2', 'uu', 'vv', 'ww', 'minus_uv', 'U', 'V']; I 171 J 3250; wrote 20691 rows, 121 columns; y range 0.0000..1.0036
+case B: variables ['x', 'y', 'Omega_z', 'Psi', 'P', 'omega2', 'uu', 'vv', 'ww', 'minus_uv', 'U', 'V']; I 171 J 3249; wrote 20691 rows, 121 columns; y range 0.0000..1.0036
+case C: variables ['x', 'y', 'U', 'V', 'Psi', 'Omega_z', 'P', 'omega2', 'uu', 'vv', 'ww', 'minus_uv']; I 205 J 6499; wrote 24805 rows, 121 columns; y range 0.0000..1.0027

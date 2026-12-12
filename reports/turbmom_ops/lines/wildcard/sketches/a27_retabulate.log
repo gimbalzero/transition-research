@@ -1,0 +1,61 @@
+python 3.13.18, numpy 2.5.3, scipy 1.18.1
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:1328: RuntimeWarning: divide by zero encountered in divide
+  a = -(dx2) / (dx1 * (dx1 + dx2))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:1329: RuntimeWarning: divide by zero encountered in divide
+  b = (dx2 - dx1) / (dx1 * dx2)
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:1330: RuntimeWarning: divide by zero encountered in divide
+  c = dx1 / (dx2 * (dx1 + dx2))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:1339: RuntimeWarning: invalid value encountered in add
+  out[tuple(slice1)] = a * f[tuple(slice2)] + b * f[tuple(slice3)] \
+flow                       class           w0.05   w0.1   w0.2  max/min  R-rel   stations(w0.1) points(w0.1)
+hill 5600                  DNS              1.74   1.63   1.88     1.15  PASS     5    494
+hill 10595                 DNS              1.92   1.77   1.94     1.09  PASS     5    420
+hump WRLES                 LES              1.37   1.46   1.52     1.11  PASS    23   1314
+step DNS                   DNS              1.08   1.04   1.08     1.04  PASS     2    212
+curved step                LES              1.53   1.50   1.60     1.06  PASS    35   1355
+Coleman C                  DNS              0.74   0.68   0.63     1.16  PASS    19   5528
+Coleman A                  DNS              0.77   0.75   0.72     1.08  PASS    19   4740
+Coleman B                  DNS              0.70   0.70   0.68     1.04  PASS    19   6005
+Xiao alph05-10071-2024     DNS              1.54   1.41   1.59     1.13  PASS    19   3778
+Xiao alph05-10071-3036     DNS              2.18   1.85   2.09     1.18  PASS    19    556
+Xiao alph05-10071-4048     DNS              2.31   2.05   2.13     1.13  PASS    19    444
+Xiao alph05-4071-2024      DNS              2.40   2.03   2.20     1.18  PASS    19    727
+Xiao alph05-4071-3036      DNS              2.50   2.19   2.19     1.15  PASS    19    572
+Xiao alph05-4071-4048      DNS              2.08   2.03   2.13     1.05  PASS    19    661
+Xiao alph05-7071-2024      DNS              2.40   2.05   2.40     1.17  PASS    19   1031
+Xiao alph05-7071-3036      DNS              2.69   2.18   2.25     1.24  PASS    19    562
+Xiao alph05-7071-4048      DNS              2.66   2.19   2.34     1.21  PASS    19    438
+Xiao alph075-80355-3036    DNS              1.69   1.54   1.68     1.10  PASS    19   2583
+Xiao alph10-12-2024        DNS              1.70   1.58   1.88     1.19  PASS    19   3061
+Xiao alph10-12-3036        DNS              1.82   1.65   2.01     1.22  PASS    19   1986
+Xiao alph10-12-4048        DNS              1.81   1.67   1.93     1.15  PASS    19   1678
+Xiao alph10-6-2024         DNS              1.73   1.66   1.94     1.17  PASS    19   2924
+Xiao alph10-6-3036         DNS              1.80   1.65   1.84     1.12  PASS    19   2648
+Xiao alph10-6-4048         DNS              1.65   1.64   1.81     1.10  PASS    19   2851
+Xiao alph10-9-2024         DNS              1.78   1.71   1.95     1.15  PASS    19   2927
+Xiao alph10-9-3036         DNS              1.81   1.69   2.03     1.20  PASS    19   1968
+Xiao alph10-9-4048         DNS              1.94   1.71   1.94     1.13  PASS    19   1965
+Xiao alph125-99645-3036    DNS              1.92   1.75   2.13     1.22  PASS    19   1725
+Xiao alph15-10929-2024     DNS              1.96   1.81   2.47     1.36  fail    19   2620
+Xiao alph15-10929-3036     DNS              2.00   1.87   2.17     1.16  PASS    19   1710
+Xiao alph15-10929-4048     DNS              2.04   1.85   2.13     1.15  PASS    19   1209
+Xiao alph15-13929-2024     DNS              1.84   1.77   2.19     1.24  PASS    19   2744
+Xiao alph15-13929-3036     DNS              1.99   1.86   2.24     1.20  PASS    19   1785
+Xiao alph15-13929-4048     DNS              1.87   1.74   1.93     1.11  PASS    19   1411
+Xiao alph15-7929-2024      DNS              2.14   1.93   2.32     1.20  PASS    19   2508
+Xiao alph15-7929-3036      DNS              2.01   1.80   2.00     1.12  PASS    19   1744
+Xiao alph15-7929-4048      DNS              1.95   1.71   1.92     1.14  PASS    19   1565
+RM94 SHL05 case1           DNS              1.96   1.56   1.40     1.40  fail     7    618
+RM94 SHL05 case2           DNS              1.75   1.46   1.46     1.20  PASS     5    450
+RM94 SHL05 case3           DNS              2.80   2.24   1.87     1.50  fail     7    516
+Mehta SHL02 C01            measured         1.21   1.72   1.57     1.42  fail     8    519
+Mehta SHL02 C02            measured         1.09   1.65   1.50     1.51  fail     8    587
+Mehta SHL02 C03            measured         0.49   1.28   1.42     2.91  fail     8    661
+Mehta SHL02 C04            measured         0.20   1.35   1.90     9.62  fail     8    795
+Mehta SHL02 C05            measured         0.00   1.05   1.69  3773.86  fail     8    696
+HCG94 round jet            fit (measured)   1.91   1.69   1.93     1.14  PASS     1    172
+vRH14 temporal jet         digitised        1.02   2.41   2.84     2.79  fail     1     14
+Cimarelli21 temporal jet   digitised        2.01   2.04   2.33     1.16  PASS     1    105
+wall jet outer             measured         0.27   1.05   1.53     5.70  fail     3     95
+
+Xiao: 28 of 29 pass R-rel; passing window-0.1 range 1.41-2.19

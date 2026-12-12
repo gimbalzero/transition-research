@@ -1,0 +1,6 @@
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+# T6b: same mean deficit shape for the MRE unforced / weakly forced pair? (A15 reading of T6); semi-blind
+stations compared 19; y/b range of weakly forced 0.05-1.45; peak |dU/U0| (unforced) 0.9970
+M = 0.0181 of peak at y/b = 0.70 (combined reading uncertainty 0.0212); rms 0.0101; thinned M = 0.0181
+VERDICT T6b (screen-grade, semi-blind): PASS

@@ -1,0 +1,67 @@
+c = median(l_m/L_lc) at the stress peak, hill Re_H 10595, x/H 0.5-4: 0.460  (values [np.float64(0.464), np.float64(0.46), np.float64(0.368), np.float64(0.406), np.float64(0.463)])
+
+===== eps_tau = 0.01  (primary) =====
+K1 ZPG BL (Sillero), eta 0.1-0.6: fraction of points with c L_c > 1.2 l_m; median c L_c / l_m
+   Re_theta 4000: raised 100.0%   active (tau''<0)  96.8%   median cL_c/l_m over active 4.58
+   Re_theta 4500: raised 100.0%   active (tau''<0) 100.0%   median cL_c/l_m over active 4.89
+   Re_theta 5000: raised 100.0%   active (tau''<0)  95.2%   median cL_c/l_m over active 4.24
+   Re_theta 5500: raised 100.0%   active (tau''<0) 100.0%   median cL_c/l_m over active 5.08
+   Re_theta 6000: raised 100.0%   active (tau''<0)  91.2%   median cL_c/l_m over active 4.00
+   pooled: raised 100.0% -> K1 DIES
+K2 APG BL (Bobke 2017), last station, eta 0.1-0.6:
+   b1n: beta -0.07  raised 100.0%   active 100.0%   median cL_c/l_m over active 2.29
+   b2n: beta -0.48  raised 100.0%   active  93.2%   median cL_c/l_m over active 1.86
+   m13n: beta 0.15  raised 100.0%   active 100.0%   median cL_c/l_m over active 2.37
+   m16n: beta -0.64  raised 100.0%   active  96.4%   median cL_c/l_m over active 2.01
+   m18n: beta -1.23  raised  85.6%   active  92.0%   median cL_c/l_m over active 1.69
+   cases over 1/3: 5 of 5 -> K2 DIES
+K3 separated-layer peaks: c L_lc / l_m (dies where < 0.83)
+   WRLES: n 21  median 1.25  range 1.00-1.52
+   stepDNS: n 2  median 1.45  range 1.21-1.70
+   hill5600: n 5  median 1.11  range 1.01-1.29
+   pooled fraction below 1/1.2: 0.0% -> K3 passes
+VERDICT at eps 0.01: K1 DIES, K2 DIES, K3 pass -> DIES
+
+===== eps_tau = 0.001 =====
+K1 ZPG BL (Sillero), eta 0.1-0.6: fraction of points with c L_c > 1.2 l_m; median c L_c / l_m
+   Re_theta 4000: raised 100.0%   active (tau''<0)  96.8%   median cL_c/l_m over active 4.58
+   Re_theta 4500: raised 100.0%   active (tau''<0) 100.0%   median cL_c/l_m over active 4.89
+   Re_theta 5000: raised 100.0%   active (tau''<0)  95.2%   median cL_c/l_m over active 4.24
+   Re_theta 5500: raised 100.0%   active (tau''<0) 100.0%   median cL_c/l_m over active 5.08
+   Re_theta 6000: raised 100.0%   active (tau''<0)  91.2%   median cL_c/l_m over active 4.00
+   pooled: raised 100.0% -> K1 DIES
+K2 APG BL (Bobke 2017), last station, eta 0.1-0.6:
+   b1n: beta -0.07  raised 100.0%   active 100.0%   median cL_c/l_m over active 2.29
+   b2n: beta -0.48  raised 100.0%   active  93.2%   median cL_c/l_m over active 1.86
+   m13n: beta 0.15  raised 100.0%   active 100.0%   median cL_c/l_m over active 2.37
+   m16n: beta -0.64  raised 100.0%   active  96.4%   median cL_c/l_m over active 2.01
+   m18n: beta -1.23  raised  85.6%   active  92.0%   median cL_c/l_m over active 1.69
+   cases over 1/3: 5 of 5 -> K2 DIES
+K3 separated-layer peaks: c L_lc / l_m (dies where < 0.83)
+   WRLES: n 21  median 1.25  range 1.00-1.52
+   stepDNS: n 2  median 1.45  range 1.21-1.70
+   hill5600: n 5  median 1.11  range 1.01-1.29
+   pooled fraction below 1/1.2: 0.0% -> K3 passes
+VERDICT at eps 0.001: K1 DIES, K2 DIES, K3 pass -> DIES
+
+===== eps_tau = 0.1 =====
+K1 ZPG BL (Sillero), eta 0.1-0.6: fraction of points with c L_c > 1.2 l_m; median c L_c / l_m
+   Re_theta 4000: raised 100.0%   active (tau''<0)  96.8%   median cL_c/l_m over active 4.58
+   Re_theta 4500: raised 100.0%   active (tau''<0) 100.0%   median cL_c/l_m over active 4.89
+   Re_theta 5000: raised 100.0%   active (tau''<0)  95.2%   median cL_c/l_m over active 4.24
+   Re_theta 5500: raised 100.0%   active (tau''<0) 100.0%   median cL_c/l_m over active 5.08
+   Re_theta 6000: raised 100.0%   active (tau''<0)  91.2%   median cL_c/l_m over active 4.00
+   pooled: raised 100.0% -> K1 DIES
+K2 APG BL (Bobke 2017), last station, eta 0.1-0.6:
+   b1n: beta -0.07  raised 100.0%   active 100.0%   median cL_c/l_m over active 2.29
+   b2n: beta -0.48  raised 100.0%   active  93.2%   median cL_c/l_m over active 2.98
+   m13n: beta 0.15  raised 100.0%   active 100.0%   median cL_c/l_m over active 2.37
+   m16n: beta -0.64  raised 100.0%   active  96.4%   median cL_c/l_m over active 2.01
+   m18n: beta -1.23  raised  85.6%   active  92.0%   median cL_c/l_m over active 1.69
+   cases over 1/3: 5 of 5 -> K2 DIES
+K3 separated-layer peaks: c L_lc / l_m (dies where < 0.83)
+   WRLES: n 21  median 1.25  range 1.00-1.52
+   stepDNS: n 2  median 1.45  range 1.21-1.70
+   hill5600: n 5  median 1.11  range 1.01-1.29
+   pooled fraction below 1/1.2: 0.0% -> K3 passes
+VERDICT at eps 0.1: K1 DIES, K2 DIES, K3 pass -> DIES

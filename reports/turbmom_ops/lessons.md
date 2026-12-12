@@ -105,3 +105,14 @@ Each lesson: evidence, then the change made. The parent updates this after every
   computable from `validation/turbmom_r74_kwidth.log`; both contradicted the frozen bands, and neither was in SEEN.
   The R106 design found the same for mixing-layer convergence (`turbmom_scorecard_mlconv.log`). A prediction that a
   committed file already settles is a reading of that file, not a test.
+- (2026-12-12) Before using an exact identity as a data reduction, check its condition number on the data. The
+  clean-slate test T5 took dU⁺/dy⁺ from the channel balance (1 − y/h) − (−u′v′⁺): exact, but in the outer region at
+  high Reynolds number it subtracts two nearly equal numbers, and a residual of 2e-3 τ_w in the DNS total stress
+  became a factor of three in the shear. The lead declared the test defective from the log's own info line. Print
+  the directly tabulated quantity beside the one from the identity, and declare in the freeze which is used and why.
+- (2026-12-12) Before freezing a test whose mask or normaliser is "a fraction of the column maximum", find where
+  that maximum sits in the data layout (structure only, no values of the tested quantity). The clean-slate test T7r
+  normalised by the column maximum of the mean shear, which in the periodic-hill columns sits in the upper-wall
+  boundary layer, not in the separated layer: one sub-test admitted 0-1 cells per case and the other graded a
+  region that was half attached flow. A test re-frozen after such a defect has seen the layout and is semi-blind;
+  say so in the freeze.

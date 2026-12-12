@@ -1282,3 +1282,1752 @@ been seen. Every threshold below is set after seeing them.
    widths, and other local groups (Re, extra strain rates) are not covered.
 D53 revision 1 written (scope narrowed; thresholds 1.92/1.66; joint curvature tested; l_m/b_uv NOT excluded, median 0.97 = a surviving local seed; evidence for δ_ω/θ_ml at the hump reattachment end only).
 D53 revision 2 (text fixes after judge report 2, SOUND WITH LIMITS); m added to the sympy invariance check.
+
+### 2026-12-12, audition 12 (sketch lane, time box 2 h): is l_m = b_uv · F(d_pk/b_uv, λ) one local rule across step, hump and hill? Declared before any code
+
+Script: `sketches/a12_lm_buv.py`, committed before its verdict run. Screen-grade.
+
+*One definition everywhere* (same code for every flow):
+- **Column quantities.** ΔU = U_max − U_min over the column. The peak is k_pk = argmax(−uv).
+- **b_uv.** The distance between the two **interpolated** crossings of −uv = ½ peak, searching outward from the peak
+  along the contiguous region where −uv > 0. The crossing is linear interpolation between neighbouring points.
+- **Mixing length.** l_m = √(−uv_pk)/(∂U/∂y)_pk, with 1-2-1 smoothing of ∂U/∂y. The measure is m_b = l_m/b_uv.
+- **Groups.** g1 = d_pk/b_uv (d is the distance from the peak to the wall below); g2 = λ = ΔU/(U_max + U_min).
+
+*Flows.*
+- Step: Driver & Seegmiller, α = 0 and 6°, x/H 1-6.
+- Hump, reading A: Greenblatt 2006 2-D PIV, x/c 0.70-1.10 every 0.025.
+- Hump, reading B: Uzun & Malik 2017 WRLES (`data/hump_uzun2017_wrles`), x/c 0.70-1.10 every 0.02.
+- Hill: Krank et al. 2018 DNS (`data/periodic_hill_krank2018`), Re_H 10595, stations inside the bubble (x/H 0.5, 1,
+  2, 3, 4). The column runs from the bottom wall up to the U_max point, so the top-wall layer is excluded.
+
+*Matching.* Pairwise, in (g1, g2), by Delaunay linear interpolation on the reference flow's points (each axis
+scaled by the reference's std), evaluated at the other flow's points inside the reference hull. The reference is
+the flow with more points. The pairs are: hill–step, hill–hump(A), hill–hump(B), hump(A)–step and hump(B)–step. A
+pair is scored if it has ≥ 3 matched points.
+
+*Kill rule.* The rule l_m = b_uv · F(g1, g2) **dies** if any scored pair's median matched ratio lies outside
+[1/1.66, 1.66] = [0.60, 1.66]. The 1.66 is D53's m threshold: F within ×1.2 of each flow, hump uv ×1.2, step uv
+÷0.9. It is applied to every pair, which is lenient for the DNS and LES pairs. It **survives** if every scored pair
+is inside and at least one pair involving the hill is scored. Otherwise the result is INCONCLUSIVE.
+
+*Reported, not in the rule:*
+- per-point ratios and x locations;
+- the same with δ_ω in place of b_uv, as a control that should fail;
+- the number of independent samples (columns closer than one δ_ω count as one).
+
+**Audition 12 verdict, by the declared rule: SURVIVES (screen-grade, with thin margins).** The script is
+`sketches/a12_lm_buv.py` (committed at 4a9ace9 before the run) with its `.log`.
+
+Rule width b_uv, matched medians:
+
+| Pair | n | Median |
+|---|---|---|
+| hill/step | 4 | 1.42 |
+| hill/hump PIV | 3 | 1.13 |
+| hill/hump WRLES | 2 | not scored |
+| step/hump PIV | 6 | 0.75 (hump/step 1.33) |
+| step/hump WRLES | 3 | 0.68 (hump/step 1.47) |
+
+All scored pairs are inside [0.60, 1.66].
+
+The control with δ_ω dies: hill/step 1.93 and step/WRLES 0.60. That is consistent with D53.
+
+Reading:
+- l_m/b_uv lies in 0.10-0.18 on the step, 0.13-0.25 on the hump (PIV), 0.14-0.20 on the hump (WRLES) and 0.16-0.20
+  on the hill.
+- The step is the low outlier by about 1.3-1.5x. The rule passes only because the threshold allows ×1.44 true
+  spread plus the data error.
+- The WRLES confirms the PIV's level for this measure. The hump/step ratio is 1.47 (WRLES) against 1.33 (PIV), so
+  the PIV is not biased high here.
+- The pairs with a DNS or LES member are judged at the lenient 1.66. A strict threshold for hill/step (DNS against
+  LDV: 1.44 × √(1/0.9) = 1.52) would still pass at 1.42.
+- Matched counts are small (3-6).
+
+Caveats:
+- One definition (interpolated b_uv) in all flows.
+- b_uv has no unique 2-D definition (D39), so a rule l_m = b_uv · F is a layer-scaled algebraic length. It meets
+  R11's problem before any claim: it would need a field definition of the half-stress width.
+
+The fact to carry (screen-grade): across step, hump and hill, l_m/b_uv at matched (d_pk/b_uv, λ) varies by at most
+about 1.5x. That is far less than −uv/ΔU², ν_t/(ΔU δ) or l_m/δ_ω, which vary by 2-3x.
+
+### Audition 12b: F fixed first, then a prediction (the coordinator's additions (a) and (b)), declared before running
+
+Order of events: audition 12 ran (a9cabf6) before the coordinator's additions arrived. In it, F was not fixed on one
+flow, and the hill at Re_H 10595 has been seen. So 12b uses a flow that has **not** been looked at: the hill at Re_H
+5600, from the same files (no Re 5600 number has been computed or seen).
+- **F's arguments:** g1 = d_pk/b_uv and g2 = λ, with b_uv from interpolated half-level crossings, as in a12.
+- **F is fixed** as the Delaunay-linear surface (axes scaled by the pooled std) through the pooled points of the
+  step (D&S α = 0 and 6) and the hump PIV (reading A). No constant is fitted; F is the measured surface.
+- **Prediction:** m_b = l_m/b_uv at the Re_H 5600 hill stations x/H 0.5, 1, 2, 3, 4 that fall inside the F hull.
+- **Kill:** the rule dies if the median of measured/predicted at the Re 5600 hill lies outside [0.60, 1.66], the
+  same threshold as a12. It is INCONCLUSIVE with fewer than 3 points inside the hull.
+- **Reported, not in the rule:**
+  - the leave-one-out error of F on its own points (|predicted/measured − 1| per point, median and maximum);
+  - the same prediction for the hump WRLES and the Re 10595 hill, both already seen.
+
+**Audition 12b verdict, by the declared rule: SURVIVES (screen-grade).** The script is
+`sketches/a12b_lm_buv_predict.py` (committed at 1f490c6 before the run) with its `.log`.
+- **F:** the measured l_m/b_uv surface through 31 step and hump-PIV points. Its own leave-one-out error is median
+  14%, maximum 50% (n 23).
+- **Prediction for the unseen hill at Re_H 5600:** measured/predicted = 1.02, 1.63, 0.99, 1.17, 0.92 at x/H 0.5, 1,
+  2, 3, 4. The median is **1.02** (n 5).
+- **Seen, reported only:** WRLES median 1.19 (n 21, range 0.73-1.31); hill Re 10595 median 1.11 (n 5).
+
+Caveats:
+- Re 5600 is the same geometry as Re 10595, which was seen in a12, so it is a weakly independent prediction (an
+  unseen Reynolds number, not an unseen flow).
+- The x/H 1 point misses by 1.6x, inside the error but not small.
+- The scatter of the prediction is within F's own leave-one-out error.
+- The R11 caveat stands: b_uv has no field definition.
+
+### 2026-12-12, paper step: field-defined lengths that reduce to b_uv (coordinator's step 1)
+
+Here τ_s = −a_ij S_ij/|S| is the stress projected on the strain, a frame-invariant scalar that equals −uv in a thin
+shear layer, and ' is the derivative normal to the layer (in 2-D, ∇ or ∇²).
+
+| Candidate | In a Gaussian-like shear layer | Log layer | Channel centre | Plane/round jet axis | Paper verdict |
+|---|---|---|---|---|---|
+| (A) stress-gradient length \|τ_s\|/\|∇τ_s\| | → ∞ at the stress peak (τ′ = 0) | ∞ (τ const) | 0 ← (1−η)h | 0 (τ = 0) | **drop**: singular exactly at the peak, where it is needed |
+| (A′) stress-curvature length √(\|τ_s\|/\|∇²τ_s\|) | = σ ∝ b_uv at the peak, but ∞ on the two inflection lines of τ inside every layer | ∞ | ∞ (τ″ = 0) | ∞/0 | **drop**: R10. It is singular on curves inside every layer, so it is not defined pointwise |
+| (B) log-curvature length L_lc = (−∇² ln\|τ_s\|)^(−1/2) | = σ = b_uv/2.355 **everywhere in the layer** for a Gaussian τ (−(ln τ)″ = 1/σ²) | ∞ (τ const) | h(1−η) → 0 at the centre | → distance to the axis (τ ∝ r near the axis) | **survives as a component only** (below) |
+| (C) shear-rate curvature length √(S/\|∇²S\|) or (−∇² ln S)^(−1/2) | ∝ δ_ω (the S width) | ∞ | S → 0 | 0 | **drop**: it reduces to δ_ω, which D53 excludes |
+| (D) energy log-curvature (−∇² ln k)^(−1/2) | ∝ the k width, which is wider than b_uv and not shown proportional to it | ∞ | undefined (k has a minimum, so (ln k)″ > 0) | finite (k > 0) | **drop** for now: undefined at the channel centre, and not b_uv |
+| (E) von Kármán length κ\|S\|/\|∇S\| (SAS/I7) | ∞ at the inflection (S′ = 0), which is the stress peak | κy | ∞ | ∞ | **drop**: singular at the peak. It is also another line's ground (I7) |
+
+**(B) against the requirements.**
+- R1 and R3: met.
+- R2: met with τ_s (invariant); not met with −uv.
+- R5 and R8: met.
+- R6: L ≥ 0, met where defined.
+- R7: τ ~ y³ gives −(ln τ)″ = 3/y², so L = y/√3 near a wall. That is finite and proportional to wall distance with no
+  d in the rule.
+- **R4 and R10 fail on their own:**
+  - L_lc is undefined where ln|τ_s| is convex: exponential or algebraic tails, and the log layer, where it is ∞.
+  - It vanishes at the channel centre and on the jet axis.
+  - So (B) must be combined with a second length, either min(L_lc, ·) or a harmonic sum. With κd that is the
+    incumbent's ground (ruled out as a foundation). With a transported k^{3/2}/ε, it becomes a transported model
+    with a shape cap.
+- R11: a pointwise field quantity, computable in `rans2d` from second derivatives of a field. It is noisy but
+  defined.
+- **Conclusion:** (B) is the only candidate that reproduces b_uv inside the layer with no layer search. It is not a
+  complete rule. It is a separated-layer and free-shear component that needs a companion length.
+
+**Round/plane (D45/D48/D51).** These classes are stress closures T(ξ, f, −f′) that are local in the similarity
+variable: the defect and its gradient. A length from −∇² ln|τ_s| depends on the solution's own stress curvature,
+which turns the similarity problem into a higher-order ODE for τ. So it is **outside** classes C, C_f and C_mono,
+and the round-faster-than-plane theorems do not apply to it. Near the axis L_lc ≈ r: in the round jet, ln τ ~ ln r
+with ∇² of the axisymmetric form, which differs from the plane case's ln y. So the ordering could differ, but it is
+not predicted on paper. Only a solve would tell, and none is run here.
+
+**Declared test (coordinator's step 2), before running.** Script `sketches/a13_Llc.py`, committed before its run.
+- **L_lc at the stress peak** of every column (step α 0 and 6, x/H 1-6; hump PIV; hump WRLES; hill Re_H 10595,
+  stations 2-6) is computed as follows: fit ln(−uv) by least squares with a quadratic in y over the contiguous
+  points where −uv > ½ peak, and set L_lc = (−2c₂)^(−1/2). This equals −(ln τ)″ smoothed over the core. Columns
+  with fewer than 4 points in the core, or with c₂ ≥ 0, are reported and skipped.
+- **The measure** is m_L = l_m/L_lc, with l_m as in a12. Groups: d_pk/L_lc and λ.
+- **Rule** (as in a12): pairwise Delaunay matching. The rule dies if any scored pair's median lies outside
+  [0.60, 1.66]. It survives if every scored pair is inside and a hill pair is scored.
+- **Reported:** L_lc/b_uv per flow (median and range), and the leave-one-out error of the step+hump-PIV surface.
+
+Process note (audition 13): the first run (6ff194b) lost the pairwise verdict section to a script-assembly bug. It printed only L_lc/b_uv, the per-column values and the leave-one-out error, and no pair medians. The fix restores the pair loop unchanged from a12, and it was committed before the verdict run. The per-column l_m/L_lc values had been seen.
+
+**Audition 13 (the log-curvature length L_lc) verdict, by the declared rule: DIES (screen-grade).** The script is
+`sketches/a13_Llc.py`, fixed at 0e26327 before the verdict run, with its `.log`.
+- **Pair medians:** hill/step **1.76** (n 4, outside 1.66); hill/hump PIV 1.10; hill/WRLES 1.22; step/hump PIV
+  0.71; step/WRLES 0.66.
+- **Reference:** the a12 b_uv rule survives again in the same run, with identical numbers.
+- **L_lc/b_uv per flow:** hump PIV 0.450 (0.41-0.48); WRLES 0.435 (0.42-0.47); hill 0.424 (0.42-0.44); step 0.448
+  (0.38-0.59). A Gaussian gives 1/2.355 = 0.425.
+  - So the field length tracks b_uv with a nearly constant ratio in the hump and hill, which is the point of the
+    candidate.
+  - On the step the ratio scatters, because the step core has only 3-10 LDV points (two α = 0 and 6 columns at x/H 1
+    have under 4 and are skipped).
+- The leave-one-out error of the step + hump-PIV surface is median 20%, maximum 82%, against 14%/50% with b_uv.
+
+Reading, not a rescue: the second-derivative estimate on the coarse step profiles adds about 20-30% of scatter. That
+is enough to move hill/step from 1.42 (b_uv) to 1.76 (L_lc). The verdict stands by the rule, and no re-run with
+another estimator is planned unless the coordinator asks for one. Paper result (unchanged by the data): L_lc is the
+only candidate field length that reduces to b_uv inside a layer, and it needs a companion length (log layer, channel
+centre, jet axis).
+
+### Audition 14 (declared before running): the L_lc test with the resolved step DNS in place of the D&S LDV
+
+The data are Le, Moin & Kim 1997 (`data/backstep_le_moin_kim1997`, committed at 8b57eb6/46daf92). Only x/h 4 and 6
+lie inside the separated layer (x_R ≈ 6.28 h). Those two columns are the "step" flow; the other flows are unchanged
+from audition 13 (hump PIV, WRLES, hill Re_H 10595). The interval [0.60, 1.66] and the ≥ 3 matched-point rule are
+unchanged, and L_lc and b_uv are computed by the same code as a13.
+
+Stated in advance:
+- A death here closes L_lc as a b_uv surrogate. A survival only reopens it as a component, since it still fails R4
+  and R10 alone.
+- With two step columns, no pair that includes the step can reach 3 matched points (the step side has 2). So the
+  declared rule is expected to return **INCONCLUSIVE** by construction. I am running it anyway, because the rule,
+  not my expectation, decides.
+- The step columns' L_lc/b_uv and l_m/L_lc are reported against the D&S values, as a resolution check outside the
+  rule.
+
+Script: `sketches/a14_Llc_lmk.py`. It reuses a13's functions with the step loader swapped, and is committed before
+its verdict run.
+
+**Audition 14 result.** Script `sketches/a14_Llc_lmk.py` (committed at 60c34f0 before the run) with its `.log`.
+- **By the letter of the declared code, the verdict prints SURVIVES**, because the hill–hump pairs (1.10 and 1.22,
+  unchanged from a13) are scored and inside the interval.
+- **But no pair with the step was scored.** step–hill had 0 matched points and step–hump 1 each, as stated in
+  advance. The step question, which is the whole point of a14, is therefore **INCONCLUSIVE**. I report it as
+  INCONCLUSIVE, not as a survival: it does not reopen L_lc.
+- **Resolution check, outside the rule:**
+  - The resolved DNS step layer gives L_lc/b_uv = 0.430 (x/h 4) and 0.435 (x/h 6), from 86 and 81 core points.
+    That matches the hump (0.435-0.450), the hill (0.424) and the Gaussian value (0.425).
+  - The D&S LDV gave 0.38-0.59.
+  - So the D&S scatter disappears with resolved data, which supports the resolution hypothesis. It is still a
+    hypothesis: two points, a different Re (5100) and a different inflow.
+  - The single unscored step ratios of l_m/L_lc are 0.68 (against the hump PIV) and 0.84 (against the WRLES).
+
+### Paper only: the companion problem for L_lc (coordinator's request)
+
+Requirements: (i) reduce to a known scoring form on parallel wall flows; (ii) use L_lc only as a cap or source in
+free or separated layers, with no switch and no wall distance; (iii) not ruled out, and not I19 prior art.
+
+1. **Cap form, l = min(l_t, c L_lc) with l_t = √k/ω or k^{3/2}/ε. (i) fails.** In channel and pipe flow the shear
+   stress is linear: τ = τ_w(1 − y/h), so −(ln τ)″ = 1/(h − y)² and L_lc = h − y is finite and → 0 at the centre.
+   The cap acts in the whole channel core and forces ν_t → 0 at the centreline, so the model does not reduce to its
+   base form on the channel and pipe rows. This holds for any monotone use of L_lc. It acts like a distance to the
+   τ = 0 line, which is R61's zero-stress ownership in field form (D42/D43 ground).
+2. **Use the stress curvature itself, not ln|τ|.** Let L_c = √(τ_s/(−∇²τ_s)), defined where ∇²τ_s < 0 and ∞
+   otherwise. Then L_lc² · (1 + 1/Π) = L_c², with Π = −ττ″/τ′², the "peakedness" of τ. In a Gaussian layer core
+   L_c = L_lc = σ. Built on the **total** shear stress τ_tot,s = −(a_ij − 2νS_ij)S_ij/|S|, which is exactly linear
+   in channel and pipe flow and constant in Couette flow, ∇²τ_tot = 0 on every parallel wall flow, so L_c = ∞
+   there. As a **cap** this meets (i) exactly and (ii). But a cap can only lower the length, and D53 and the hump
+   data say that local rules give the separated hump layer too little stress (SA gives about half). **A cap is the
+   wrong direction.** It also cannot be turned into a floor smoothly, because L_c jumps from finite to ∞ at the edge
+   of its domain.
+3. **Source form (the candidate that meets (i)-(iii) on paper).** Let g = max(0, −∇²τ_tot,s/τ_tot,s) (units 1/L²;
+   zero on every parallel wall flow, in log layers and on the jet axis, where τ is linear). Add to the ω equation of
+   a wall-distance-free k-ω base
+       S_ω = −C_s ω · (l_t² g) · (c² − l_t² g)₊,  with l_t = √k/ω.
+   It vanishes where g = 0 and only raises l_t toward c·L_c = c/√g in shear-layer cores, where the stress is locally
+   concave. It is continuous in its local arguments: a ramp, not a switch.
+   - (i): the model reduces **exactly** to the base k-ω on channel, pipe and Couette, because τ_tot is linear or
+     constant there. It does not reduce exactly on the BL rows: the ZPG and APG outer layers have concave τ, so the
+     term acts there. That is a risk to L3 and L4.
+   - (ii): there is no wall distance in the closure. The only use of wall distance is the k-ω ω wall boundary
+     condition at the first cell, which is a boundary condition, not a closure term; that must be stated. There is
+     no switch.
+   - (iii): it is not a local algebraic shape law, not wall ownership and not a stress lag. It is not I19's two-band
+     energy. Prior art is **unknown**: a stress-curvature source in a length or ω equation needs a prior-art check
+     before any derivation. It is related in spirit to SAS/von Kármán-length sources (I7 ground), but built on the
+     stress, not the velocity.
+   - Constants: c ≈ 0.3-0.46 from a12/a13 (l_m/L_lc), and C_s new, so two new constants.
+   - The risks:
+     - g comes from second derivatives of the solution's own stress, so it is implicit and noisy;
+     - it acts in BL outer layers;
+     - it says nothing yet on why the step and the hump differ at matched local state (D53). It is a local source,
+       although the stress it raises is then transported.
+   - Round/plane: the model is outside classes C, C_f and C_mono (it is transported), so D45/D48/D51 do not decide
+     it.
+
+**Verdict on paper:**
+- (1), the cap with L_lc, is killed by (i) on the channel and pipe.
+- (2), the cap with L_c, meets (i) and (ii) but works in the wrong direction.
+- (3), the source, meets (i) on parallel wall flows and meets (ii). For (iii) it needs a prior-art check, and it
+  risks the BL rows.
+
+Nothing is run. If the coordinator wants (3) pursued, the next steps are a prior-art request, then a sketch with a
+declared kill test: the hump separated-layer stress level in a 2-D solve against SA, with the BL rows unchanged
+within 2%.
+
+### Companion (3), paper only (coordinator's (a)-(c)); nothing is run until the prior-art report arrives
+
+**(a) Exact form.**
+- R_ij = ⟨u_i u_j⟩, S_ij = ½(∂_jU_i + ∂_iU_j), |S| = (2 S_ij S_ij)^{1/2}.
+- The total shear stress resolved on the strain is τ_s = −(R_ij − 2ν S_ij) S_ij/|S|.
+  - In a thin layer (S₁₂ = U′/2) this is τ_s = (−uv + νU′)·sgn(U′): the total shear-stress magnitude in the sense of
+    the strain.
+  - Equivalently, τ_s|S| = −R_ij S_ij + 2νS_ijS_ij, the total mean-energy drain (turbulence production plus viscous
+    dissipation of the mean flow).
+- g = max(0, −∇²τ_s)/τ_s where τ_s > 0, and g = 0 where τ_s ≤ 0 (counter-gradient zones).
+- ∇² is the scalar Laplacian of the scalar field τ_s in physical coordinates: ∂_xx + ∂_yy in plane flow, and
+  ∂_xx + r⁻¹∂_r(r∂_r) in axisymmetric flow.
+- **Invariance.** τ_s is built from R_ij and S_ij, so it is Galilean and rotation invariant. Its Laplacian is a
+  scalar, so it is invariant too. It is not invariant in rotating frames, which is not required.
+- **Where τ_s changes sign or touches 0:**
+  - Channel or pipe centre, and the jet axis: τ_s = |τ_xy| is V-shaped (convex kink), so ∇²τ_s ≥ 0 and g = 0.
+  - Edge tails: convex, so g = 0.
+  - Wall jet: τ_xy changes sign away from S = 0, so there is a band where τ_s < 0, and there g = 0. At the
+    crossing where τ_s → 0⁺ with linear τ_xy, g is 0/0.
+- **Open issue, not hidden.** A regularisation is needed there. The candidate is a k floor in the denominator,
+  g = max(0, −∇²τ_s)/max(τ_s, ε_τ k). It is a closure choice, and its value is not fixed.
+- Parallel wall flows (channel and pipe: τ linear or |linear|; Couette: τ constant) give ∇²τ_s = 0 away from the
+  centre kink, so g = 0. That reduction is exact.
+
+**(b) What the source does, on paper.** S_ω = −C_s ω (l_t² g)(c² − l_t² g)₊ drives l_t up toward c·L_c, with
+L_c = g^{−1/2}. Its strength scales with l_t² g = (l_t/L_c)², so it is weak where l_t ≪ L_c.
+- **ZPG boundary layer.**
+  - The momentum equation at the wall gives τ_tot ≈ τ_w − O(y³), so τ″ ~ −y. g is small near the wall and grows
+    outward. The outer τ is concave up to about the half-height and convex in the edge tail.
+  - With a cubic model τ/τ_w = 1 − 3η² + 2η³, L_c ≈ 0.41-0.57 δ over η 0.05-0.3, so c·L_c ≈ 0.12-0.26 δ for
+    c 0.3-0.46. The measured outer l is 0.074-0.086 δ₉₉ (L3).
+  - **So the source would raise the ZPG outer length above the measured value unless the strength factor keeps it
+    small: this is the main paper risk.**
+  - In the log layer, l_t = κy ≪ L_c, so the drive is (κy/L_c)² ≈ 0.01: weak.
+- **APG boundary layer.** The stress peak moves off the wall and the profile is concave around it, so g is large
+  and L_c is about the width of the peak. The source raises l there. L4 asks for a 15-25% *shorter* outer length at
+  β 2-3, so this is again a risk in the wrong direction unless c·L_c ≤ l_m there.
+- **Plane mixing layer.** τ is near-Gaussian, so L_c = σ = b_uv/2.355 in the core, and the source drives
+  l → c σ ≈ (0.13-0.20) b_uv for c 0.3-0.46. That is consistent with the separated-layer data by construction
+  (a12/a13).
+- **Plane jet.** Each half-layer has a concave stress peak, where the source acts. The axis is a convex kink with
+  g = 0, inactive.
+- **Round jet.** ∇²τ_s = τ″ + τ′/r.
+  - Near the axis τ ∝ r gives ∇²τ = a/r > 0, so g = 0: the same as the plane jet, inactive.
+  - At the peak τ′ = 0, the same as plane.
+  - Inner flank (τ′ > 0): the τ′/r term makes ∇²τ less negative, so g is smaller and L_c longer, but l_t/L_c is
+    smaller, so the drive is weaker.
+  - Outer flank (τ′ < 0): g is larger and L_c shorter, so c·L_c is lower and l is raised less.
+  - **Hypothesis on the direction:** the round jet gets a weaker or lower raise on its outer flank than the plane
+    jet, so it spreads relatively slower. That is the right direction for round/plane, since base models make the
+    round jet too fast. It is not shown; only a solve can say.
+  - The model is outside classes C, C_f and C_mono, so D45/D48/D51 do not decide it.
+
+**(c) The smallest decisive test, a priori, with no new solver feature (declared here; not run until the prior art
+arrives and the coordinator says go).** Script `sketches/a15_concavity_apriori.py`, to be committed before its run.
+- On committed fields, using thin-layer derivatives (∂_yy only, noted as an approximation), compute
+  L_c = √(τ_tot/(−τ_tot″)) where τ_tot″ < 0, and the measured l_m = √(−uv)/|U′|.
+- **c is fixed on one flow only:** c = median(l_m/L_c) at the stress peak of the hill DNS stations x/H 0.5-4
+  (Re_H 10595).
+- **K1 (wall flows must not be raised).** In the ZPG BL DNS (`data/bl_zpg_sillero2013`, the Re_θ 4000-6000
+  profiles) over η = y/δ₉₉ 0.1-0.6, the source raises l wherever c·L_c > l_m. It **dies** if c·L_c > 1.2 l_m over
+  more than a third of that band.
+- **K2 (APG).** The same test on the Bobke 2017 APG DNS (`data/apg_bl_dns`, b1n/b2n/m13n/m16n/m18n), η 0.1-0.6, at
+  the last station of each case. It **dies** if c·L_c > 1.2 l_m over more than a third of the band in three or more
+  of the five cases.
+- **K3 (separated layers must be reachable).** At the stress peak of the hump WRLES (x/c 0.70-1.10), the step DNS
+  (x/h 4, 6) and the hill Re_H 5600, the target must reach the measured length. It **dies** if
+  c·L_c < l_m/1.2 at more than a third of the points.
+- It **survives** only if K1, K2 and K3 all pass.
+- Channel and Couette are not tested: g = 0 there exactly (a), so the source is inactive by construction. A channel
+  DNS check of |τ_tot″| ≈ 0 is reported as a sanity check.
+- Screen-grade.
+
+**a15 details, fixed before the script runs (after the coordinator's go):**
+- **Regularisation:** L_c = √(max(τ_tot, ε_τ k)/(−τ_tot″)) where τ_tot″ < 0, and ∞ (inactive) otherwise. Primary
+  value **ε_τ = 0.01**; also reported at 0.001 and 0.1.
+- **Wall-layer derivatives** (ZPG, APG):
+  - τ_tot = −uv + ∂U/∂y in wall units, interpolated onto 600 uniform points in η = y/δ₉₉ over [0, 1.2];
+  - τ″ from a Savitzky-Golay filter (cubic, window 0.1 δ₉₉, i.e. 51 points);
+  - l_m = √(−uv)/|∂U/∂y| from the raw data, interpolated to the same η.
+- **Separated-layer peaks** (K3, and the hill that fixes c): at the stress peak τ′ = 0, so −τ″/τ = −(ln τ)″, i.e.
+  L_c = L_lc. It is computed by a13's code (quadratic fit of ln(−uv) over the half-level core), and viscous stress is
+  neglected there.
+- **K1 pooling:** the five Sillero profiles (Re_θ 4000, 4500, 5000, 5500, 6000) are pooled over η 0.1-0.6. K1 dies
+  if more than ⅓ of the pooled points have c·L_c > 1.2 l_m; per-profile fractions are also reported.
+- **K2:** Bobke b1n, b2n, m13n, m16n, m18n, last station (`idx[-1]`), η 0.1-0.6. K2 dies if 3 or more cases exceed
+  ⅓.
+- **K3:** hump WRLES x/c 0.70-1.10 (a12 columns), step DNS x/h 4 and 6, hill Re_H 5600 x/H 0.5-4. K3 dies if
+  c·L_lc < l_m/1.2 at more than ⅓ of the pooled points.
+
+**Audition 15 (a priori, the stress-concavity source) verdict, by the declared rule: DIES (screen-grade).** The
+script is `sketches/a15_concavity_apriori.py` (committed at 8a9173e before the run) with its `.log`. The result is
+identical at ε_τ = 0.01, 0.001 and 0.1: the regularisation does not enter in the bands tested, apart from one
+b2n median.
+
+c = 0.460, fixed on the hill Re_H 10595 peaks.
+
+| Test | Result | Detail |
+|---|---|---|
+| K1, ZPG BL | **DIES** | τ_tot is concave over 91-100% of η 0.1-0.6, and c·L_c exceeds 1.2 l_m at 100% of the points. The median c·L_c/l_m is 4.0-5.1, so the source would raise the outer length by about 4-5x. That decides it, not marginally |
+| K2, APG BL | **DIES** | 5 of 5 cases, with median c·L_c/l_m 1.7-2.4. **Caveat:** the declared "last station" (`idx[-1]`) has β = −1.23 to +0.15, not the cases' nominal APG β. So K2 did not sample the strong-APG region it was meant for. It dies anyway, and K1 decides alone |
+| K3, separated peaks | **passes** | c·L_lc/l_m is 1.25 (WRLES, n 21, 1.00-1.52), 1.45 (step DNS, n 2) and 1.11 (hill 5600, n 5). No point is below 0.83. The target length can reach the measured value in every separated layer |
+
+Reading: a source that drives the length toward c·√(τ/(−τ″)) does the right thing in separated and free shear
+layers, but the ZPG boundary layer's total stress is concave over its whole outer region. There L_c is 4-5 times
+the measured mixing length divided by c, so any source of this form that is strong enough to matter in the
+separated layer would wreck the ZPG outer layer (L3) unless its strength factor (l_t/L_c)² suppresses it. That
+factor is about (l_m/(c⁻¹·4.5 l_m))² ≈ 0.01 at equilibrium, but the source would grow as l rises. **Companion (3)
+is dropped.**
+
+The fact to carry (screen-grade): concavity of the stress profile does not distinguish a separated or free shear
+layer from the outer part of an attached boundary layer. Both are concave. What differs is c·L_c/l_m: about 1.1-1.5
+in separated layers and about 4-5 in the ZPG outer layer.
+
+### Audition 16 = I22's gate test (scout 2026-12-12e, Charter 2), declared before any code; data only, screen-grade
+
+**Gate invariant.** I = −l² ∂_yy|Ω|/|Ω| (thin-layer form: |Ω| = |∂U/∂y| and ∇² ≈ ∂_yy; an approximation, stated).
+The gate is "on" where I > 0, i.e. where |Ω| has an interior maximum.
+- **How l is formed, identically in every flow.** ε is not available for the hump WRLES, the hill, the Sillero ZPG
+  or the Bobke APG, so ω is taken as the value that makes the k-ω eddy viscosity match the measured one:
+  ν_t = k/ω = |uv|/|S|. That gives ω = k|S|/|uv| and **l = √k/ω = |uv|/(√k |S|)**, with k = ½(uu + vv + ww) and
+  S = ∂U/∂y.
+- **Derivatives.** Each column is interpolated onto 600 uniform points in η = y/δ, with δ = h (channel, Couette
+  half-gap), δ₉₉ (boundary layers) or δ_ω (separated columns, from a12's column code). ∂U/∂y and ∂_yy|Ω| come from
+  Savitzky-Golay filters, cubic, window 0.1δ.
+- **Regions.**
+  - Wall rows: y⁺ ≥ 30 and η ≤ 1.0. Channel and Couette use η ≤ 1 of the half-height.
+  - Separated columns: |y − y_pk| ≤ δ_ω around the stress peak.
+  - The column value is the maximum of I over its region.
+
+**Rows.**
+- **Wall:**
+  - channel HJ 550 and 2000;
+  - Couette LM 500 100π;
+  - ZPG: `bl_dns` (Schlatter) Re_θ 2000 and 3030, and `bl_zpg_sillero2013` Re_θ 4000 and 6000;
+  - APG: Bobke b1n, b2n, m13n, m16n, m18n, at two stations each, chosen by β in advance: (i) the station of maximum
+    β, and (ii) the second-half station whose β is closest to the second-half median. The β values are 1.12/0.89,
+    2.18/1.92, 1.62/0.97, 2.80/1.99 and 4.53/3.36;
+  - `apg_kitsios2017`: all stations, if the files read cleanly.
+- **Separated:**
+  - hump WRLES fresh layer, x/c 0.70-0.85 every 0.01;
+  - step DNS (Le, Moin & Kim) x/h 4 and 6;
+  - hill DNS at Re_H 5600 and 10595, x/H 0.5-4.
+
+**Kill rule (from the charter, made numerical).**
+- (G1) It dies if any wall row's maximum I (outside y⁺ 30) is ≥ I_h,min, the smallest column-maximum I among the
+  fresh hump columns. The gate threshold must sit between the two.
+- (G2) It dies if the step's median column-maximum I is ≥ the hump's median column-maximum I.
+- It survives only if neither holds.
+
+**Reported, not scored.**
+- The hill values.
+- (G3) For APG points with I > 0 (y⁺ ≥ 30, η 0.1-0.9): the median of (l_m/δ₉₉)_APG / (l_m/δ₉₉)_ZPG at the same η.
+  l_m = √(−uv)/|U′|, and the ZPG reference is Sillero Re_θ 4000. Above 1, a stress raise by the gate would hurt L4.
+  Below 1, it would help.
+
+Script: `sketches/a16_gate_I.py`, committed before its run. If it dies, I22 closes unbuilt.
+
+**Audition 16 (I22 gate) verdict, by the declared rule: DIES on G1 and G2 (screen-grade).** The script is
+`sketches/a16_gate_I.py` (committed at d375038 before the run) with its `.log`.
+
+**G2 is decisive and robust.** The resolved step DNS has a median column-maximum I of 1.82 (x/h 4 and 6: 1.24 and
+2.39), against 0.53 in the hump WRLES fresh layer. The hill gives 3.83 (Re_H 5600) and 2.33 (Re_H 10595). The gate
+fires harder on the step and the hill than on the hump, so it cannot explain the hump/step stress gap.
+
+**G1 kills too, but on a weak threshold.**
+- The first hump columns (x/c 0.70-0.73) have I = 0.06-0.08, so I_h,min = 0.06.
+- Rows that reach it: channel HJ 550 (0.12) and HJ 2000 (3.13, at η = 1.00); ZPG Schlatter 3030 and Sillero 4000
+  and 6000 (0.07-0.14, all at η 0.10); Bobke m18n (0.07).
+- The channel-centre value is an artefact of l = |uv|/(√k|S|) as S → 0.
+- Reading, not a rescue: from x/c 0.74 the hump has I ≥ 0.35, which no wall row reaches except that channel-centre
+  artefact. So G1 rests on the earliest hump columns. G2 decides anyway.
+
+**G3 (reported, not scored).** Where the gate is on in the Bobke APG cases, the measured l_m/δ₉₉ is 0.83-0.94 times
+the ZPG value at the same η. A stress raise by the gate there would push the wrong way for L4.
+
+**I22 is closed unbuilt.** The fact to carry (screen-grade): an interior maximum of |Ω|, measured by I with a
+data-matched √k/ω length, is stronger in the step and hill separated layers than in the hump's fresh layer, so it
+does not order the hump/step gap. Where it fires in APG layers, the measured length is already below the ZPG value.
+
+### Synthesis, paper only: what D53 and auditions 10-16 jointly require of a field quantity X with l_m ≈ c·X
+
+**Facts used** (all screen-grade except D53, which is judged):
+- **F1 (D53).** At matched (d_pk/δ, λ) the separated-layer stress, ν_t and l_m/δ_ω differ between hump and step by
+  2-2.5x.
+- **F2 (a12, a12b).** l_m/b_uv is not excluded across step, hump PIV, hump WRLES and hill. It varies by at most
+  about 1.5x, and its median is 1.02 on the unseen hill at Re 5600.
+- **Corollary of F1 and F2.** The hump/step gap sits in b_uv/δ_ω, the width of the *stress* profile relative to the
+  width of the *velocity* profile. From the a12 log: b_uv/δ_ω is 0.49-0.71 on the step (D&S) and 0.66-1.0 on the
+  hump.
+- **F3 (a13, a14).** L_lc = (−∇² ln|τ|)^{−1/2} at the stress peak is b_uv/2.355 within 3% wherever the stress
+  profile is resolved: hump PIV and WRLES, hill, step DNS.
+- **F4 (a15).** In the ZPG and APG outer layers the total stress is concave over 91-100% of η 0.1-0.6, and
+  √(τ/|τ″|) there is 4-5x (ZPG) or 1.7-2.4x (APG) larger than l_m/c, with c = 0.46 from the hill.
+- **F5 (a16).** An interior maximum of |Ω| is stronger in the step and the hill than in the hump. It does not order
+  the gap.
+
+**Required properties of X:**
+- **(P1)** In separated or free layers X ∝ b_uv, which by F1 means it is built from the *stress* field, not from
+  the velocity field alone. Any X from U and its derivatives alone gives δ_ω-type widths, and D53 excludes those.
+- **(P2)** In ZPG and APG outer layers, c·X ≲ 1.2 l_m, the inert side.
+- **(P3)** On parallel wall flows, X is inert exactly (no switch, no wall distance).
+- **(P4)** With l_m = c·X, the rule is equivalent to the relation G ≡ l_m/X = c. At the stress peak, with
+  X = √(τ/|τ″|), that is |τ″| = c²(∂U/∂y)².
+
+**(i) Pointwise functions of U, τ and their derivatives up to second order: not provably empty. It reduces to a
+finite, testable class statement.** In a thin layer at high Re the arguments are τ, τ′, τ″, U′ and U″: five
+quantities with two dimensions (velocity, length). By Buckingham, any pointwise rule l_m = X·F(·) of order ≤ 2 is
+G = F(Π₁, Π₂, Π₃), with three independent dimensionless groups, for example:
+- Π₁ = ττ″/τ′² (peakedness);
+- Π₂ = τ′²/(τU′²);
+- Π₃ = τU″/(τ′U′).
+
+At a stress peak (τ′ = 0) the set collapses to two quantities, G = |τ″|/U′² and J = τU″²/U′⁴, so the rule is
+G = F(J). P1 and P2 are incompatible **only if** some ZPG or APG outer points and some separated-layer points share
+(Π₁, Π₂, Π₃) while needing different G. F4 shows the needed G differs by about 20x (G_sep ≈ c² ≈ 0.21 against G_ZPG
+≈ (c/4.5)² ≈ 0.01). Whether the Π values overlap has not been computed.
+
+**What a proof (derivation entry) would need:**
+- (a) **Exact part:** the Buckingham reduction above, including the viscous group τ/(νU′) as a fourth group, or
+  declared negligible above y⁺ 30. This can be machine-checked by enumerating monomials in sympy.
+- (b) **Data part:** a D53-style joint match in (Π₁, Π₂, Π₃) between ZPG/APG outer points (Sillero, Bobke,
+  Kitsios) and separated-layer points (hill DNS, hump WRLES, step DNS), using resolved DNS or LES only. Second
+  derivatives on LDV or PIV are not usable (a13).
+- (c) **Error budget** for the Savitzky-Golay second and first derivatives, from window forks.
+- (d) **Threshold:** "F within ×1.2 of each" gives a G ratio above 1.44, with no PIV error once DNS/LES only are used.
+
+If the Π-space overlaps with the G ratio ≫ 1.44, class (i) is empty, up to the matched region. If the Π-space does
+not overlap, a local rule G = F(Π) exists in principle, and the test has found its seed.
+
+**(ii) A transported scalar X (or a transported l): not incompatible, but sharply constrained.**
+- **Equilibrium.** If X's sources and sinks are pointwise functions in class (i), then wherever advection and
+  diffusion are small against them X sits at its local equilibrium X_eq, which is itself a class-(i) function.
+  ZPG and APG outer layers are close to local equilibrium (slow streamwise development) and parallel wall flows are
+  exactly at equilibrium. So **P2 and P3 bind X_eq**: X_eq must be inert there.
+- **Non-equilibrium.** **P1 must then be met out of equilibrium:** in a fresh separated layer X must differ from
+  X_eq because of what it carried from upstream. That agrees with D53's weak age ordering (age gives 1.19-1.30)
+  and with I19's failure: two bands relaxing together stayed at equilibrium in the Couette core.
+- **The requirement**, then, is a transported X whose equilibrium is inert in attached outer layers and whose
+  non-equilibrium excess in a fresh separated layer scales with b_uv.
+- **Testable a priori without a solver:** compute X_eq from the candidate's source/sink balance on the separated
+  data and check that it is *not* ≈ b_uv/c. Otherwise the transport adds nothing and the rule falls back to (i). The
+  nonlocal lead's I21 (transport along the measured path with a swept inherited time scale) is this test for one
+  family.
+
+**Summary.**
+- (i) is a finite class, G = F(Π₁, Π₂, Π₃). Whether it is empty is one D53-style data test away. That would merit a
+  derivation entry, with the Buckingham reduction machine-checked and a match on resolved DNS/LES.
+- (ii) is open, but only for transported quantities whose separated-layer values are carried non-equilibrium
+  values, not local ones.
+
+### Audition 17: is class (i) empty? Declared before any code (sketch lane, screen-grade)
+
+**Groups.** In a thin layer, high Re, above y⁺ 30, the quantities are τ (total shear stress), τ′, τ″, U′ and U″,
+with dimensions L²T⁻², LT⁻², T⁻², T⁻¹ and L⁻¹T⁻¹.
+- The script enumerates the null space of the dimension matrix with sympy. It must have rank 3.
+- I use a bounded, length-level basis built with l_m = √τ/|U′|:
+  - inputs a = l_m τ′/τ and b = l_m U″/U′;
+  - output s = l_m² τ″/τ (signed).
+  These are equivalent to Π₁ = s/a², Π₂ = a² and Π₃ = b/a. The script checks the span with sympy.
+- The rule l_m = X·F of class (i) is s = F(a, b). At a stress peak (a = 0) it reduces to s = F(b): the primary,
+  one-dimensional reading.
+- Comparisons use the length-level output g = √|s| = l_m/√(τ/|τ″|), so ×1.2 on l_m is ×1.2 on g, and only concave
+  points (s < 0) are used. The share of convex points is reported.
+- **Viscous group** ν_t/ν = τ/(ν|U′|): dropped above y⁺ 30. Its median per flow is reported (it should be ≥ 10).
+
+**Data (resolved only).**
+- ZPG: Sillero Re_θ 4000, 5000 and 6000.
+- APG, Bobke: for each of b1n, b2n, m13n, m16n and m18n, the max-β station plus 5 stations evenly spaced over the
+  second half of `idx`, with β printed.
+- APG, Kitsios: all 6 stations.
+- Separated:
+  - hill DNS Re_H 5600 and 10595, x/H 0.5-4;
+  - hump WRLES, x/c 0.66-1.10 every 0.02;
+  - step DNS, x/h 4 and 6.
+
+**Derivative scheme.** Each column is put on 600 uniform points in η = y/δ, with δ = δ₉₉ for wall rows and δ_ω for
+separated columns. τ′, τ″, U′ and U″ come from cubic Savitzky-Golay filters with a window of **0.1δ (primary)**;
+the forks are **0.05δ and 0.2δ**.
+
+**Point sets.**
+- Wall rows: y⁺ ≥ 30 and η 0.1-0.9. A wall-row stress peak counts as interior when its maximum lies in that band.
+- Separated: |y − y_pk| ≤ δ_ω.
+- Stress-peak values come from the same smoothed fields at argmax τ.
+
+**Matching.**
+- (P) Primary, at peaks. For each separated flow, interpolate the reference g(b) linearly through the wall-row
+  interior peaks (APG peaks; ZPG has none), and match the separated peaks inside the reference b-range.
+- (F) Full. Do a 2-D Delaunay match in (a, b), with axes scaled by the reference std, of separated points into the
+  hull of the pooled wall-row concave points (ZPG + APG).
+- A flow pair is scored with **≥ 3 matched peaks for (P)** and **≥ 10 matched points for (F)**. The statistic is the
+  median ratio g_sep/g_wall_interp. The leave-one-out interpolation error of the reference is reported.
+
+**Outcomes, written out.**
+- **EMPTY on these data:** OVERLAP (scored) with a median ratio outside [1/1.44, 1.44] for every scored separated
+  flow, in reading (P) and confirmed by (F). No pointwise order-≤2 rule l_m = X·F serves both kinds of flow in the
+  matched region.
+- **NOT EXCLUDED:** OVERLAP with a ratio inside [1/1.44, 1.44] for any scored flow.
+- **SEPARATES:** NO OVERLAP (nothing scored). Π-space separates attached outer layers from separated layers. I then
+  report where each cloud lies (the candidate F's domain), without fitting anything.
+- Mixed results are reported as such.
+
+**Reported, not scored:** the hump and step peak positions (b, g) relative to each other, given D53.
+
+Script: `sketches/a17_class_i.py`, committed before its run.
+
+**Audition 17 verdict, by the declared rule: class (i) is NOT EXCLUDED on these data. Three window choices give
+consistent readings. Screen-grade.** The script is `sketches/a17_class_i.py` (committed at 8b290d1 before the run)
+with its `.log`.
+
+The exact part holds. Sympy gives a dimension matrix of rank 2 and a null space of dimension 3, and (a, b, s) is a
+basis of it. The viscous group ν_t/ν has medians 49-830 (wall 73, step DNS 49), so it is negligible as declared.
+
+Median g_sep/g_wall (bracket [0.69, 1.44]):
+
+| Flow | (P) peaks, w = 0.1 / 0.05 / 0.2 | (F) full (a, b) match, w = 0.1 / 0.05 / 0.2 |
+|---|---|---|
+| hill 5600 | 1.71 / 1.70 / 1.64 (n 3-4) | 1.63 / 1.74 / 1.88 |
+| hill 10595 | 1.95 / 1.98 / 2.29 (n 3-5) | 1.77 / 1.92 / 1.94 |
+| hump WRLES | 1.96 / **1.24** / 1.65 (n 6-15) | **1.44 / 1.42** / 1.50 |
+| step DNS | not scored (1 match) | **1.09 / 1.12 / 1.13** (n 81-126) |
+
+- The wall reference is 36-37 APG/ZPG rows with interior concave peaks: g ≈ 0.19-0.40 at b ≈ 0. The separated peaks
+  are g ≈ 0.35-0.64.
+- The leave-one-out error of the wall surface is median 11-24% (90th percentile 34-91%).
+
+**Reading.**
+- **The resolved step DNS layer sits on the attached-layer surface** (ratio about 1.1 in every window). A local
+  order-≤2 rule s = F(a, b) fixed on ZPG and APG outer layers reproduces the step's separated layer.
+- **The hill is off it by 1.6-2.3x** in every reading and window.
+- **The hump is marginal:** 1.24-1.96 at the peaks depending on the window, and 1.42-1.50 in the full match.
+- So class (i) is not empty as a whole, but it cannot serve the hill (and probably the hump) together with
+  attached layers.
+- That is D53's hump/step split seen in Π-space: the step behaves like an attached outer layer, while the hill and
+  hump carry 1.6-2x more length than their local (a, b) state implies.
+
+**Candidate seed, reported without fitting:** the attached-layer surface g_wall(a, b) itself, i.e. l_m ≈ g_wall ·
+√(τ/|τ″|). It would predict the step and under-predict the hill and hump layers by about 1.6-2x. That is the same
+deficit the established models show.
+
+Not a derivation entry. The outcome is neither "empty" nor a clean "separates". A decisive class statement would
+need the hill alone: (P) and (F) are both outside the bracket in every window, with small peak counts (n 3-5).
+
+### Paper only: refutable ordering hypotheses for the hill and hump excess over the attached-layer surface (a17)
+
+**The fact to explain.** At matched local Π-state (a, b), the step's separated layer sits on the attached-layer
+surface (about 1.1x), while the hill (1.6-2.3x) and the hump (about 1.4-2x) carry more length. Three flows cannot
+discriminate any single-parameter ordering, so each hypothesis below names what a **held-back fourth flow** must
+show.
+
+| # | Non-local quantity (what a transported field would carry) | {hill, hump} vs {step} | Prediction for a 4th flow that refutes it |
+|---|---|---|---|
+| H1 | **Upstream acceleration history**: the maximum acceleration parameter K = (ν/U_e²)dU_e/dx before separation, or the resulting depressed state (low Re_θ and low a₁ = \|uv\|/k at separation) | Hill and hump separate just after strong favourable pressure gradients over a convex crest (hump K up to 5e-6, scout 2026-12-12e). The step separates from a ZPG layer (Re_θ 667 DNS; D&S) | **Refuted if** a pressure-induced separation from a ZPG-type inflow (no upstream acceleration) also shows the excess. The curved backward-facing step (smooth ramp, ZPG inflow) should then sit on the attached surface, like the step |
+| H2 | **Separation type**: a smooth surface with a free, pressure-induced separation point, against a fixed geometric edge | Hill and hump: smooth, pressure-induced. Step: a sharp edge | **Refuted if** the curved step (smooth, pressure-induced, ZPG inflow) sits on the attached surface (H2 predicts excess), or if a sharp-edge flow shows excess. H1 and H2 make opposite predictions on the curved step, so **that one flow separates them** |
+| H3 | **Layer age** x_s/θ₀ (D53: age narrows the hump/step gap to 1.19-1.30, n 2-6) | Hill and hump layers are older in θ₀ units at matched stations; θ₀ on the hump is uncertain by about 2x | **Refuted if** a flow at matched age, inside one flow's own streamwise development (e.g. hill stations x/H 0.5 against 2), shows an excess that does not grow with age. It can be tested on the hill DNS alone: does g/g_wall rise monotonically with x_s/θ₀? (From the a17 peaks it is non-monotone: Re 10595 gives 0.50, 0.49, 0.43, 0.36, 0.51 at x/H 0.5-4, a weak hint against H3.) |
+| H4 | **State at separation**: shape factor H and k/\|uv\| of the separating layer | Step inflow H ≈ 1.52 (DNS stat-inf, x/h −3). Hill crest H and k/\|uv\| are computable from the DNS station at x/H 0.05. Hump: PIV region 1 is partial and the WRLES column at x/c 0.65 is usable. **Not yet computed** | **Refuted if** a strong-APG attached layer near incipient separation (Kitsios β = 39, Bobke m18n; high H, k/\|uv\| raised) shows no excess. These layers are in the a17 reference set and lie on the attached surface by construction, so H4 in the form "high H at separation gives excess" is **already strained by committed data**. A sharper form would need the separated layer *downstream* of such a state |
+| H5 | **Bubble geometry**: bubble height over length, or the shear-layer curvature imposed by the bubble | The hill bubble is long and thin (0.2-4.5 H); the hump bubble is about 0.45c long and thin; the step bubble is about 6.3h long with height h | **Refuted if** a flow with a step-like bubble aspect (height/length about 1/6) but smooth separation shows the excess, or a thin bubble from an edge does not. The curved step's bubble aspect is between the two |
+
+**Fourth flows: availability.**
+- **Committed:**
+  - Kitsios β = 1 and β = 39, and Bobke (attached, strong APG). These test H4 only and already strain it.
+  - Hill at the second Re, and the hill's own stations (H3, within one flow).
+  - The NACA 4412 is committed as **surface C_p only** (`data/naca4412_coles_wadcock1979`), so it is unusable for
+    stresses. TMR case 2DN44 lists Coles & Wadcock flying-hot-wire profiles with Reynolds stresses. Whether they are
+    posted is unverified, and the data are "somewhat weak" per TMR (tunnel and normalisation issues).
+- **Not committed, decisive:** the **curved backward-facing step**. Its LES (Bentaleb, Lardeau & Leschziner 2012)
+  has a smooth ramp, pressure-induced separation and a ZPG-type inflow. **It separates H1 from H2 in one case.** Its
+  availability (TMR or ERCOFTAC) is unverified, and fetching it would be a data-infrastructure step.
+- The NACA 4412 trailing-edge separation (leading-edge acceleration, then a long APG, then smooth separation) is
+  predicted by H1 and H2 alike to show the excess. It is confirmatory, not discriminating.
+
+**Proposal (for the coordinator).**
+- Hold back the curved backward-facing step as the fourth case.
+- Write the H1 and H2 predictions on its a17 reading, g_sep/g_wall at matched (a, b), *before* obtaining it:
+  - H1: ≤ 1.3 (on the attached surface, like the step);
+  - H2: ≥ 1.5 (like the hill and hump).
+- H3 can be tested now on the hill's own stations, data only, with the rule declared first. H4 is already strained
+  by the APG reference set.
+- Nothing has been run for this entry.
+
+### FROZEN before any curved-step data is seen: the H1/H2 test on the curved backward-facing step (fourth flow)
+
+Written before any search for, or look at, curved-step data. The station list is not known.
+
+- **Reading, applied unchanged:**
+  - the functions `fields`, `sep_set`, `load` (the attached-layer reference: Sillero, Bobke, Kitsios exactly as in
+    a17) and the matching code of `sketches/a17_class_i.py` at 8b290d1;
+  - windows 0.1 (primary), 0.05 and 0.2;
+  - the curved step added as one more separated flow.
+- **Stations, by rule.** Every posted profile station whose x lies strictly between the mean separation and
+  reattachment points. These points are the zero crossings of the posted wall C_f, or, if no C_f is posted, the
+  values stated by the data source. Each column runs from the wall up to the U_max point; separated-column handling
+  is as in `sep_set`. ν = 1/Re in the data's own normalisation, as stated by the source.
+- **Decision statistic.** The (F) full-match median of g_sep/g_wall at window 0.1, with ≥ 10 matched points. If (F)
+  is unscored and (P) is scored (≥ 3 matched peaks), the (P) median at window 0.1 is used instead. Windows 0.05 and
+  0.2 are reported, not decisive.
+- **Predictions:**
+  - H1 (upstream acceleration history): g_sep/g_wall ≤ 1.3, on the attached surface like the step.
+  - H2 (smooth, pressure-induced separation): ≥ 1.5, like the hill and hump.
+  - 1.3-1.5 is **undecided**.
+- **Precondition, checked on the data before the reading is run (step 2).** H1 and H2 separate only if the inflow
+  upstream of separation is ZPG-like without strong acceleration. K = (ν/U_e²) dU_e/dx is computed from the posted
+  data upstream of separation.
+  - If max K > 1e-6 over the last 5 step heights (or chord equivalent) before separation, the test is recorded as
+    **non-discriminating**, whatever the ratio.
+  - If no U_e(x) can be formed, the test is recorded as **unverified inflow**.
+- **What refutes both:**
+  - (a) A strong within-bubble split: the median over the upstream half of the stations is ≤ 1.3 and over the
+    downstream half ≥ 1.5, or the reverse. Neither a carried inflow state (H1) nor separation type (H2) predicts
+    such a split.
+  - (b) A ratio below 1/1.3 ≈ 0.77, i.e. *less* length than attached layers. Both hypotheses predict ≥ about 1.
+- **If the posted data lack uv**, or lack the mean-velocity resolution for second derivatives (fewer than 20 points
+  across ±δ_ω at the stress peak), the test is not run, and I say so and stop.
+
+**Curved step, step 2 done** (data at 2969312). Recorded **before** the frozen reading is run:
+- **Precondition result.** Max K over the last 5 H before separation is **6.9e-6** (at the ramp shoulder,
+  x/H 0.01), which is above 1e-6. **By the frozen rule the test is NON-DISCRIMINATING, whatever the ratio.** The
+  curved step's inflow is not ZPG-like at separation: like the hump crest, it accelerates strongly over a convex
+  shoulder. So H1 and H2 both predict the excess here.
+- **Station adaptation.** TMR posts a field, not profile stations. The stations are therefore the committed
+  `columns.csv` columns (every 0.1 H) strictly between the τ_w zero crossings, 0.812 < x/H < 4.348. That is 35
+  columns, x/H 0.9-4.3, decided now and before the run.
+- ν = 1/13700. Everything else is unchanged from cbbe050.
+
+The reading is run once anyway, as the coordinator ordered. Its ratio is reported as information, not as a
+decision. One reading of it is logically informative even though the test cannot separate H1 from H2: a ratio
+≤ 1.3 would go against H1 (acceleration present, yet no excess) as well as H2.
+
+**Audition 18 (frozen H1/H2 reading on the curved step), one run.** The script is
+`sketches/a18_curvedstep_frozen.py` (committed at 2580b25 before the run) with its `.log`.
+- **By the frozen rule: NON-DISCRIMINATING.** The precondition failed (inflow K up to 6.9e-6 at the ramp
+  shoulder), as recorded before the run.
+- **Ratio, reported as information:**
+  - (F) median 1.50 at window 0.1 (n 1355), which sits exactly on the H2 edge; 1.53 at 0.05 and 1.60 at 0.2.
+  - (P) 1.49, 1.26 and 1.55 (n 16, 33 and 8).
+  - Within the bubble, the upstream half is 1.67 (1.65, 1.90) and the downstream half 1.34 (1.33, 1.28). That is
+    not a split by the frozen definition (no half ≤ 1.3 with the other ≥ 1.5 at window 0.1).
+  - The ratio is not below 0.77.
+- **Reading.** The curved step carries the excess, like the hill and hump, and it also separates after a strong
+  convex-shoulder acceleration. That is consistent with H1 and H2 alike, so it discriminates nothing.
+- **What it does add.** All three flows that separate after strong acceleration over a smooth convex surface (hill,
+  hump, curved step) carry the excess. The one sharp-edge flow from a ZPG layer (step DNS) does not.
+- **A weak hint against H3 (age):** the excess is larger in the upstream half of the bubble (1.67) than in the
+  downstream half (1.34).
+- **To separate H1 from H2,** a fourth flow is still needed: either smooth, pressure-induced separation with no
+  upstream acceleration (e.g. a long, slowly diverging diffuser), or a sharp edge preceded by strong acceleration.
+
+### Audition 19: H3 (layer age) on the hill's own stations. Declared before any code; screen-grade
+
+- **Reading.** a17's (F) full match unchanged (functions, attached reference, window 0.1 primary; 0.05 and 0.2
+  reported). The per-station statistic is the median of g_sep/g_wall over that station's matched points (≥ 10
+  matched).
+- **Stations.** Hill DNS Re_H 5600 and 10595, x/H 0.5, 1, 2, 3, 4 (stations 2-6).
+- **Age.** a = (x − x_sep)/θ₀, with x_sep from each file header (0.17 H at 5600, 0.20 H at 10595). θ₀ is the
+  momentum thickness of station 1 (x/H 0.05, crest), computed from the profile between the wall and the U_max point.
+- **H3 prediction.** The excess grows with age.
+- **Kill rule.** H3 dies if, at window 0.1:
+  - (a) the Spearman rank correlation between age and the station statistic, pooled over both Re (10 points), is
+    ≤ 0; or
+  - (b) at both Re, the youngest station's statistic is ≥ the oldest station's.
+  H3 survives only if neither holds.
+- **Reported, not scored:** the same statistic against age for the hump WRLES (θ₀ = 0.003c; x_sep 0.665) and the
+  curved step (θ₀ = θ at x/H 0.812 from the wall file), at their a18/a17 columns.
+
+Script: `sketches/a19_hill_age.py`, committed before its run.
+
+**Audition 19 (H3, age) verdict, by the declared rule: H3 DIES on (a) and (b) (screen-grade).** The script is
+`sketches/a19_hill_age.py` (committed at 0443052 before the run) with its `.log`.
+- **At window 0.1:**
+  - Hill 5600 (θ₀ = 0.082 H) at ages 4, 10, 22, 35 and 47 gives 1.97, 2.10, 1.52, 1.54 and 1.65.
+  - Hill 10595 (θ₀ = 0.0093 H) at ages 32, 86, 195, 303 and 411 gives 2.22, 2.08, 1.59, 1.73 and 1.75.
+  - Spearman ρ = −0.19. At both Re the youngest station is ≥ the oldest.
+- **The forks agree:** ρ = −0.43 (window 0.05) and −0.22 (window 0.2), and youngest ≥ oldest in both.
+- **What the excess tracks.** The two Re differ by about 9x in θ₀ and in age, yet their excess matches station for
+  station in x/H. So the excess follows position in the bubble, not age in θ₀ units. It is largest just after
+  separation (x/H 0.5-1) and falls by x/H 2.
+- **Reported, not scored:**
+  - The curved step rises from 1.26 at age 1 to 1.6-1.7 at ages 6-22, then falls to 1.2-1.4 by age 43.
+  - The hump WRLES stays at about 1.4-1.6 over ages 32-118.
+  - Neither grows with age.
+
+**Carried (screen-grade):**
+- The excess over the attached-layer surface is largest early in the separated layer and decays downstream.
+- It is not ordered by age in θ₀ units.
+- It is shared by every smooth separation after a convex-shoulder acceleration (hill, hump, curved step) and absent
+  from the sharp-edge ZPG step.
+- H3 is dropped. H1 against H2 still needs a fourth flow (a smooth separation without upstream acceleration, or a
+  sharp edge after acceleration).
+
+### FROZEN before any flat-plate-bubble data is seen: the discriminating H1/H2 test (fifth case)
+
+Written before any search for, or look at, the candidate data sets (Coleman, Rumsey & Spalart 2018; Na & Moin
+1998; Wu, Meneveau & Mittal 2020). Nothing about their stations, fields or inflow is known to me beyond the
+coordinator's description.
+
+- **Reading, applied unchanged:** exactly the curved-step freeze (cbbe050) and the a18 code path.
+  - The a17 functions `fields`, `sep_set` and `load`, the attached-layer reference (Sillero, Bobke, Kitsios) and the
+    matching code are taken from `sketches/a17_class_i.py` at 8b290d1.
+  - Windows: 0.1 primary; 0.05 and 0.2 reported.
+- **Data choice, if more than one set qualifies:** the first in the order Coleman, Rumsey & Spalart 2018, then
+  Na & Moin 1998, then Wu, Meneveau & Mittal 2020, that has mean U and uv at the needed resolution. Fixed now.
+  - If the qualifying set has cases with and without suction, the base (no-control) case is used.
+  - If it has several bubble sizes, the largest (strongest) separation is used.
+- **Stations, by rule.**
+  - Every posted profile station strictly between the mean separation and reattachment points, both taken from the
+    zero crossings of the posted wall C_f or τ_w, else from the source's stated values.
+  - If a field is posted instead of stations: vertical columns at a uniform spacing of 1/20 of the bubble length
+    (separation to reattachment), strictly inside the bubble.
+  - Each column runs from the wall up to the U_max point, handled as in `sep_set`.
+  - ν = 1/Re in the data's own normalisation, as stated by the source.
+- **Decision statistic.** The (F) median of g_sep/g_wall at window 0.1 with ≥ 10 matched points, falling back to
+  (P) only if (F) is unscored.
+- **Predictions:**
+  - H1 (upstream acceleration history): ≤ 1.3.
+  - H2 (smooth, pressure-induced separation): ≥ 1.5.
+  - 1.3-1.5 is undecided.
+- **Refuters of both:**
+  - (a) A within-bubble split: the median over the upstream half of the stations ≤ 1.3 and over the downstream half
+    ≥ 1.5, or the reverse.
+  - (b) A statistic < 0.77.
+- **Precondition (checked on the data before the run).** K = (ν/U_e²) dU_e/dx upstream of separation, with U_e from
+  the posted edge or top-boundary velocity, or from C_p via U_e = √(1 − C_p). The reference length is the inflow
+  δ₉₉ if posted, else the source's reference length.
+  - If max K > 1e-6 over the last 5 reference lengths before separation, the result is **non-discriminating**,
+    whatever the ratio.
+  - Note, from the coordinator's description and not from the data: a transpiration-driven bubble may impose a
+    favourable gradient before the adverse one. The precondition decides.
+- **Stop conditions:**
+  - no uv;
+  - fewer than 20 points across ±δ_ω at the stress peak;
+  - no lawful access.
+  In any of these cases I say so and stop.
+
+**Flat-plate bubble, step 2 done** (data at 4dded6f). Recorded **before** the frozen reading is run:
+- **Data set.** Coleman, Rumsey & Spalart 2018 is the first in the frozen order and qualifies: it has uv, and
+  191-204 points across ±δ_ω.
+- **Case: C.** "The largest separation" is taken as the longest bubble: C is 1.838 Y long (−1.439 to 0.399), A is
+  1.27 and B is 1.42. Case A has the strongest suction but a shorter bubble. C is also TMR's main case. Cases A and
+  B are not run.
+- **Precondition: PASSES.** Max K upstream of separation is 1.7e-7, and K is negative (decelerating) over the last
+  5 inflow δ₉₉.₅. The inflow is ZPG-like with no acceleration, so **this test discriminates H1 from H2.**
+- **Stations** (a field is posted, so the frozen 1/20 rule applies): x = −1.439 + k·0.0919, k = 1…19, each mapped
+  to the nearest committed column (0.05 Y grid, so within 0.025 Y). Separation is taken at the first C_f zero
+  crossing and reattachment at the last; the brief re-attachment at −1.20 is ignored.
+- ν = 1/80000. The column runs from the wall to the U_max point.
+- Script: `sketches/a20_bubble_frozen.py` (the a18 code path), committed before its single run.
+
+**Audition 20 (frozen H1/H2 reading on the flat-plate bubble, Coleman et al. Case C), one run.** The script is
+`sketches/a20_bubble_frozen.py` (committed at 7daeb8c before the run) with its `.log`.
+- **Decision statistic** (F, window 0.1): **0.68** (n 5528). Upstream and downstream halves are both 0.68 to 0.68,
+  so there is no split.
+- **Forks:** (F) 0.74 at window 0.05 and 0.63 at window 0.2. (P) 0.85, 0.93 and 0.78 (n 14-19), reported only.
+- **By the frozen rule:** 0.68 < 0.77, so **refuter (b) holds: both H1 and H2 are refuted as frozen.**
+  - H2 (smooth, pressure-induced separation gives the excess) is clearly refuted: there is no excess at all.
+  - H1 predicted "on the attached surface" (≤ 1.3, i.e. about 1). The bubble instead carries *less* length than
+    attached layers at matched (a, b), by about 30%. H1 holds in the weak sense (no excess without acceleration) but
+    not in the frozen, full sense. The script's printed label "H1 SUPPORTED" is superseded by refuter (b), which the
+    frozen rule lists separately. That is recorded here, not edited in the log.
+
+**Combined reading of the five separated flows** (screen-grade):
+
+| Flow | Separation | Upstream acceleration | Ratio |
+|---|---|---|---|
+| hill | smooth | strong convex-crest acceleration | 1.6-2.3 |
+| hump | smooth | strong convex-crest acceleration | about 1.4-2 |
+| curved step | smooth | strong convex-shoulder acceleration (K 6.9e-6) | 1.50 |
+| step DNS | sharp edge | none (ZPG inflow) | about 1.1 |
+| flat-plate bubble | smooth | none (decelerating, K ≤ 1.7e-7) | **0.68** |
+
+- **The excess appears in exactly the three flows with strong upstream acceleration**, and is absent in the two
+  without. Smoothness of separation does not order it (the bubble is smooth and has no excess).
+- This is H1's direction. But H1 as frozen predicted the no-acceleration flows would sit *on* the attached
+  surface, and the bubble sits 30% *below* it.
+- So the ordering variable that survives is upstream acceleration history. The attached-layer surface is not the
+  zero point: the bubble's 0.68 shows that a second effect pushes a ZPG-fed separated layer below the attached
+  layers. Possible readings are the low Re (Re_θ about 1100) or the very thick layer (δ_ω about 0.5-0.6 Y against a
+  domain height of 1, so top-boundary proximity). Neither is tested.
+
+**Next discriminating case** (not run): a sharp edge after strong acceleration. H1 predicts the excess; the
+separation-type alternative is already refuted. A held-back sixth flow would test H1 directly.
+
+### Paper: what strong upstream acceleration leaves in the separating layer, and whether a field could carry it
+
+The five flows' (F) statistics at window 0.1 (a17/a18/a20) are, fixed now for ordering: bubble 0.68 < step DNS
+1.09 < hump WRLES 1.44 < curved step 1.50 < hill 1.70 (the mean of Re 5600 at 1.63 and Re 10595 at 1.77). Hump and
+curved step are close (0.06 apart).
+
+**Confounds, kept in view.** The three excess flows share strong acceleration, convex wall curvature at separation
+and a smooth wall. The bubble's 0.68 shows the attached-layer surface is not the zero point.
+
+| Candidate left by acceleration | Mechanism by which it would raise l_m above the local surface | Carried by a reference transported closure? |
+|---|---|---|
+| a₁ = \|uv\|/k (stress per energy) | Strong FPG starves production, and stress relaxes faster than k. At sudden separation the shear jumps while the large eddies inherited from upstream are "fresh" and efficient. The prediction is high a₁ just after separation, with a stress raise per unit k | **It is the same quantity I21 killed.** Without ε, the k-ω time ratio S/ω = S·ν_t/k = \|uv\|/k = a₁. An inherited S·T is exactly I21's T₀·S₀, which SA, k-ε and k-ω cannot carry to the needed level (the hump needs 1.7-5x the step's). **Not new** |
+| Anisotropy vv/uu at the stress peak | Acceleration damps vv relative to uu (the wall-normal component is suppressed). After separation the shear layer has to rebuild vv, and pressure redistribution of an anisotropic inheritance is out of equilibrium. Which way this moves l_m is not settled on paper | Not by SA, k-ε or k-ω (isotropic ν_t). Carried by RSMs (I17/EB-RSM, whose hump bubble is too long, step 0). Partly new |
+| Thinness of the stress-carrying layer, b_uv/δ_ω, at the first separated station | After a thin, accelerated boundary layer separates, the stress sits in a narrow sub-layer of a wider velocity layer. That is D53's location of the gap | Not carried by any reference model. **Circularity risk:** b_uv/δ_ω enters the measured excess itself (F2/D53), so it is only usable *upstream* of the stations being scored |
+| Shape factor H and Re_θ at separation | A thin, full (low-H) layer separating suddenly, against a thick, already-decelerated (high-H) layer | Integral quantities. Not a field property; they need a layer definition (R11 problem) |
+| Upstream K_max (the acceleration itself) | It is the cause, not the carried state | Not a field state. A transported closure would need a field that remembers K, i.e. one of the rows above |
+
+Conclusion on paper: of the field-carryable candidates, a₁ is I21's dead quantity in another form; anisotropy is
+partly new (RSM ground) and its direction is unsettled; stress-layer thinness is new but circular unless taken
+upstream.
+
+### Audition 21 (declared before any computation): which upstream-state group orders the five ratios?
+
+- **Target ordering (fixed above):** bubble < step DNS < hump < curved step < hill.
+- **Station rule (one station per flow):** the first posted profile or committed column strictly downstream of
+  mean separation:
+  - hill Re 10595: station x/H 0.5;
+  - hump WRLES: column x/c 0.66;
+  - curved step: column x/H 0.9;
+  - step DNS: x/h 4 (the first station posted, far from separation; a declared weakness);
+  - bubble: column x/Y −1.40.
+- **Three candidate groups**, each evaluated at the stress peak (argmax −uv) of that column:
+  - **G1** = vv/uu, the anisotropy;
+  - **G2** = a₁ = \|uv\|/k (reported, but **expected dead by I21's result**; it is kept as a control);
+  - **G3** = upstream K_max = max of (ν/U_e²)dU_e/dx over the whole posted upstream region before separation,
+    with U_e = √(1 − C_p) from each flow's posted wall C_p:
+    - hill Re 10595: over x/H 4.6-9 and 0-0.195 (the windward side and crest, periodic);
+    - hump: Uzun C_p over x/c ≤ 0.659;
+    - curved step: x/H ≤ 0.812;
+    - bubble: Ũ_e over x ≤ −1.439;
+    - step DNS: no upstream C_p is posted, so K = 0 by the source's ZPG inflow (declared).
+- **Score.** A group "orders" the flows if its values are strictly monotone (increasing or decreasing) along the
+  target ordering. **Chance level:** a random variable orders five points monotonically with probability
+  2/120 ≈ 1.7%, so three candidates give about 5%. A hit **generates a hypothesis; it confirms nothing.**
+- Also reported: Spearman ρ for each group.
+
+Script: `sketches/a21_upstream_order.py`, committed before its run.
+
+**Audition 21 result, by the declared rule: NO group orders all five (screen-grade).** The script is
+`sketches/a21_upstream_order.py` (committed at ca8eb74 before the run) with its `.log`.
+
+| Flow | Excess | G1 vv/uu | G2 a₁ | G3 K_max upstream |
+|---|---|---|---|---|
+| bubble | 0.68 | 0.342 | 0.186 | 1.7e-7 |
+| step DNS | 1.09 | 0.477 | 0.366 | 0 (declared) |
+| hump | 1.44 | 0.255 | 0.554 | 6.5e-6 |
+| curved step | 1.50 | 0.060 | 0.367 | 6.9e-6 |
+| hill | 1.70 | 0.457 | 0.376 | 1.1e-4 |
+
+- Spearman ρ: G1 −0.20, G2 +0.70, G3 +0.90.
+- **G3 fails only at the bottom pair.** The bubble (1.7e-7) and the step (0) are both below the 1e-6
+  "no-acceleration" level used in the freezes, and their order among themselves is noise or definitional. The three
+  accelerated flows are ordered by K_max (6.5e-6 < 6.9e-6 < 1.1e-4) in the same order as their excess (1.44 < 1.50
+  < 1.70).
+- This is a hypothesis-generating near-hit, not a hit.
+- G1 is not monotone. G2 (I21's quantity) correlates but does not order the flows.
+
+### FROZEN (sixth case), pushed and waiting for the coordinator's go before any further data is read
+
+**Case: Coleman, Rumsey & Spalart Cases A and B, the bubble columns.**
+- Their *fields* have never been downloaded or read.
+- I have seen only their committed surface files, used for C_f zero crossings and Re_θ: A at −0.849..0.423 and B at
+  −1.198..0.217, both at Re 40000 (half of C's), with inflow Re_θ 601 and 576.
+- Their K has not been computed.
+
+**Reading.** Exactly a20 (the a18/a17 code path), windows 0.1 primary, 0.05 and 0.2. Stations at 1/20 of each
+bubble's length between its first and last C_f zero crossings, mapped to columns extracted the same way as Case C
+(0.05 grid). ν = 1/40000.
+
+**Precondition (computed after the go, before the run).** Max K over each case's last 5 inflow δ₉₉.₅ before
+separation must be ≤ 1e-6. If it is not, that case is non-discriminating for the K hypothesis.
+
+**Predictions.**
+- **(K-hyp)** "Excess needs strong upstream acceleration": the statistic is ≤ 1.3 for A and for B. **Refuted** if
+  either is ≥ 1.5. 1.3-1.5 is undecided.
+- **(Offset)** "ZPG-fed bubbles sit below the attached surface", the second effect seen in C: A < 0.9 and B < 0.9.
+  **Refuted** if either is ≥ 1.0.
+- **(Re/top boundary, reported only)** A and B are at half C's Re. If they fall below C's 0.68, the low-Re reading of
+  the offset gains weight; if they sit at or above it, it loses. This is not scored.
+
+**What refutes both K-hyp and Offset at once:** a statistic ≥ 1.5 in either case.
+
+**Stop conditions:** no uv, fewer than 20 points across ±δ_ω, or no lawful access.
+
+**Sixth case, step 2 done** (data at 3240041 [corrected from a mistyped SHA], fetched after the coordinator's go). Recorded **before** the run:
+- **Precondition: PASSES for both cases.** Max K upstream of separation is 6.9e-8 (A) and 4.6e-8 (B), and K is
+  negative over the last 5 δ₉₉.₅.
+- **Stations:** x = x_sep + k·L/20 for k = 1…19, mapped to the nearest committed column (0.05 Y grid).
+  - A: x_sep −0.849, L 1.272.
+  - B: x_sep −1.198, L 1.415.
+- ν = 1/40000. Separated-layer resolution: 147-171 points across ±δ_ω.
+- Script: `sketches/a22_coleman_AB_frozen.py`, the a20 code path with only the case, the stations and ν changed.
+  Committed before its single run.
+
+**Audition 22 (sixth case, Coleman A and B, frozen at 58e295b), one run.** The script is
+`sketches/a22_coleman_AB_frozen.py` (committed at c456b88 before the run) with its `.log`.
+- **A:** statistic **0.75** (F, window 0.1, n 4740). Forks 0.77 and 0.72; (P) 0.82, 0.82 and 0.86. Upstream and
+  downstream halves 0.73 and 0.75.
+- **B:** statistic **0.70** (n 6005). Forks 0.70 and 0.68; (P) 0.66, 0.64 and 0.73.
+
+**By the frozen rule:**
+- **K-hyp ("the excess needs strong upstream acceleration") survives:** both cases are ≤ 1.3, and neither is
+  ≥ 1.5.
+- **Offset ("ZPG-fed bubbles sit below the attached surface") survives:** both are < 0.9.
+- **Reported only:** neither falls below Case C's 0.68 (A 0.75, B 0.70 at half C's Re), so **the low-Re reading of
+  the offset gains no weight.** Three ZPG-fed bubbles at two Re and two pressure-gradient strengths all sit at
+  0.68-0.75.
+
+**Carried (screen-grade):**
+- Separated layers fed by a ZPG or decelerating inflow carry 0.68-0.75 of the attached-surface length (three
+  Coleman cases) or about 1.1 (the sharp-edge step DNS).
+- Separated layers after strong convex acceleration carry 1.44-1.70 (hump, curved step, hill).
+- The ordering variable consistent with all eight cases is upstream acceleration history.
+- **Untested:** a sharp edge after strong acceleration (the positive side of K) and convex curvature without
+  acceleration (the curvature confound).
+
+### FROZEN (seventh test): dose-response in K_max within one family of parameterized periodic hills
+
+Written before any search for, or look at, the candidate (Xiao, Wu, Laizet & Duan 2020, Comput. Fluids 200,
+104431; parameterized-hill DNS). I have not opened any page or file of it.
+
+- **Reading, unchanged:** the a17 functions, attached reference and matching, with the a20 statistic (the (F) median
+  of g_sep/g_wall at window 0.1, ≥ 10 matched points; (P) as fallback; windows 0.05 and 0.2 reported).
+- **Cases:** every posted geometry that separates. A geometry separates if its bottom-wall C_f (or τ_w) has a mean
+  negative region, with separation at the first downward zero crossing after the crest and reattachment at the next
+  upward crossing. Geometries without a crossing are listed as non-separating and are not scored. If several
+  Reynolds numbers are posted, the one shared by the most geometries is used.
+- **Stations:** posted profile stations strictly inside each bubble. If a field is posted, columns at 1/20 of the
+  bubble length (k = 1…19), extracted with the same column rule as the Coleman data. Each column runs from the wall
+  to the U_max point. ν = 1/Re in the data's own normalisation.
+- **K_max**, as in audition 21: the maximum of (ν/U_e²)dU_e/dx over the bottom wall, from the previous
+  reattachment (going backward around the period) to separation.
+  - U_e = √(1 − C_p) from the posted wall C_p.
+  - If no wall C_p is posted, U_e(x) is the column maximum of U at each available x.
+- **Predictions:**
+  - **(Dose-response)** The Spearman ρ between K_max and the statistic across separating cases is ≥ +0.8, with at
+    least 4 separating cases. **Refuted if ρ ≤ +0.3.** 0.3-0.8 is undecided.
+  - **(Level)** Every case with K_max > 1e-6 has a statistic ≥ 1.3. **Refuted if any such case is ≤ 1.1.**
+- **Minimum spread:** if max/min of K_max over the separating cases is < 2, the dose-response test is
+  **non-discriminating**. The level test is still scored.
+- **Fewer than 4 separating cases:** dose-response is not scored. The level test is still scored.
+- **Curvature reading (reported, not scored):** the wall curvature at separation (1/R from the posted geometry, or
+  by finite differences of the wall line) times θ at separation, where θ is computed from the column nearest x_sep
+  between the wall and the U_max point. It is reported per case alongside K_max and the statistic, with the Spearman
+  ρ of the statistic against it.
+- **Stop:** no uv, fewer than 20 points across ±δ_ω, or no lawful access. In that case I report and propose the
+  next-best family actually posted on TMR or ERCOFTAC.
+
+**Seventh test, step 2 done** (data at bbd63c4, fetched after the coordinator's go). Recorded **before** the scoring
+run (`sketches/a23_precondition.py` + `.log`; no g statistic is computed there).
+
+Adaptations of the frozen rule to this data set, made before the scoring run and disclosed:
+- **Separation detection.** The immersed-boundary first fluid cell is unreliable (reversed flow at the crest in
+  some cases), so u_near is taken at y_wall + 0.02 H (vertical).
+- **Flickers.** Sign flickers shorter than 0.05 H are merged; without this the frozen "next upward crossing" gives
+  0.02 H "bubbles".
+- **α = 0.5.** The frozen "first downward crossing after the crest" selects the small crest bubble (L ≈ 0.55-0.68 H)
+  in 8 of the 9 α = 0.5 cases, and the main bubble in one (alph05-10071-2024, where the flow is already reversed at
+  the crest). This follows from the rule as written. It is a known inhomogeneity.
+- **Stations:** the committed columns k = 1…19 at 1/20 of the bubble length.
+
+**Preconditions.**
+- **All 29 cases separate.**
+- K_max ranges 1.9e-7 to 2.3e-4, a **spread of 1174x** (≥ 2 required), so the dose-response test is
+  discriminating.
+- 27 cases have K_max > 1e-6, so the level test applies to them.
+- ν = 1/5600. U_e is the column maximum of U, since no wall C_p is posted.
+
+**Scoring script:** `sketches/a23_param_hills_frozen.py`. It is the a20 statistic per case (a17 functions,
+reference and windows), Spearman ρ(K_max, statistic) over separating cases, the level test, and curvature × θ
+reported. Committed before its single run.
+
+**Audition 23 (seventh test, 29 parameterized hills, frozen at 47893b2), one run.** The script is
+`sketches/a23_param_hills_frozen.py` (committed at b5733e8 before the run) with its `.log`.
+
+**By the frozen rule:**
+- **Dose-response is REFUTED:** Spearman ρ(K_max, statistic) = **−0.25** over 29 cases (≤ +0.3). The forks give
+  −0.30 (window 0.05) and +0.14 (window 0.2).
+- **Level is SUPPORTED:** all 27 cases with K_max > 1e-6 have a statistic ≥ 1.3 (range 1.41-2.19). None is ≤ 1.1.
+- Reported: ρ(curvature × θ at separation, statistic) = +0.14 (+0.10, +0.13); no ordering.
+
+**Reading:**
+- Every hill in the family carries the excess, at 1.4-2.2. Its size is not graded by the magnitude of K_max over a
+  1174x range, and not by shoulder curvature × θ.
+- The two cases with K_max < 1e-6 (alph05-4071-4048 and -3036, 1.9e-7 and 7.2e-7) also carry it (2.03, 2.19).
+  **Caveat:** for them U_e is the column maximum of U, the declared fallback since no wall C_p is posted. On short,
+  tall α = 0.5 domains that maximum may sit in the core rather than at the layer edge, so these two K values are the
+  least trustworthy in the set.
+- The highest values, 2.0-2.2, are the α = 0.5 crest bubbles: short, young bubbles just after separation. That is
+  consistent with a19 (the excess is largest just after separation).
+- Combined with a20 and a22: the excess behaves like an **on/off property of hill-type, accelerated, smooth-crest
+  separations** (present at about 1.4-2.2 in all 32 such cases), not like a dose-response in the acceleration
+  parameter. The flat-plate bubbles (no acceleration, 0.68-0.75) and the sharp-edge step (about 1.1) lack it.
+- A carried field that "remembers" K would need to saturate. A threshold-like quantity is still consistent with all
+  cases; a graded K-memory is not.
+
+## H6 (wall blocking): eighth test, frozen before any free-shear value is opened
+
+The coordinator proposed this as a rival, not a favourite (message of 2026-12-12 18:04Z). **H6:** the a17 "excess" is
+the release of wall blocking. It is a continuous function of d_wall/δ_ω at the stress peak, and it saturates at the
+free-shear value once the wall is far. Before this freeze nothing was opened except directory listings, README
+headers and line counts. No free-shear value has been read by this line.
+
+**Instrument (unchanged).** The a17 functions `fields`, `sep_set`, `load`, the attached reference surface (Sillero
+ZPG, Bobke and Kitsios APG), the windows 0.1 (primary), 0.05 and 0.2, and ν per dataset. The per-flow statistic is the
+a20/a23 rule: the (F) median of g_sep/g_wall over pooled concave matched points if there are at least 10, else the (P)
+median if at least 3 peaks match, else **unscorable**.
+
+### Part 1: blind, wall-free flows
+
+**Data, chosen by rule from the repository listing.** The rule: no solid boundary inside the profile, and mean U
+and uv tabulated at the same y points for the same station.
+- **Tier A** (tabulated by the authors, DNS or measured tables):
+  1. Rogers & Moser 1994 temporal mixing layer DNS, AGARD SHL05 cases 1-3 (`data/free_shear_r85/rogers_moser1994_shl05/case*/uvw.N`).
+  2. Mehta 1991 plane mixing layers, AGARD SHL02 C01-C05 (`data/mixing_layer_mehta1991`), five velocity ratios.
+  3. Weygandt & Mehta 1989 flat-plate far wake (`data/plane_wake_weygandt_mehta1989/stations_*.dat`).
+  4. Delville SHL04 mixing layer (`data/free_shear_r85/delville_shl04`) and Oster SHL03 (`data/free_shear_r85/oster1982_shl03`),
+     only if a U column exists at the same y as uv. This is decided from headers; otherwise excluded, reported.
+  5. Hussein, Capp & George 1994 round jet, LDA curve fits (`data/round_jet_hcg1994/profiles_lda.csv`). This is
+     axisymmetric, so it is reported separately, and it refutes only together with a plane flow.
+- **Tier B** (hand-digitised from figures; second derivatives of such curves are dominated by reading noise):
+  van Reeuwijk & Holzner 2014 / Cimarelli 2021 temporal jets (`data/plane_jet_temporal`), Stanley et al. 2002
+  (`data/plane_jet_spatial_stanley2002`), and Er et al. 2023 (`data/plane_jet_temporal_er2023`), each only if U and uv
+  are both present.
+- **Excluded by the rule** (no uv profile, or no U at the uv points):
+  - Moser, Rogers & Ewing 1998 wake (only normal-stress and coherent-energy figures are committed);
+  - Wygnanski et al. 1986 (a table of peaks);
+  - Johansson 2003 round wake (u' only);
+  - plane_jet_coflow (no stress profiles).
+  No new data are fetched for this test.
+
+**Profile segment.**
+- Mixing layers: the monotone U segment between argmin U and argmax U.
+- Wakes and jets: the half-profile from the centreline (the U extremum) outward on the +y side, which is the primary
+  reading. The −y side is reported as a fork.
+
+**Stations.**
+- SHL05: the later half of each case's profile times (closest to self-similarity) is primary; all times are reported.
+- Mehta: all five similarity files.
+- Weygandt & Mehta: the downstream half of the stations is primary; all are reported.
+- Others: all stations.
+- **Data precondition** (counted before any statistic is computed and applied to every station alike): a station
+  with fewer than 8 raw points within ±δ_ω of the stress peak is unscorable.
+
+**Predictions.**
+- **H6:** every scorable Tier-A plane flow reads ≥ 1.4 at window 0.1.
+- **Refutation of H6:** any scorable Tier-A plane flow reads ≤ 1.1 at window 0.1.
+- **Tier B** counts towards refutation only if all three windows read ≤ 1.1.
+- **Between 1.1 and 1.4:** neither supported nor refuted.
+- **No Tier-A flow scorable** (its (a, b) points fall outside the attached hull): INCONCLUSIVE, said plainly. This is
+  not support.
+
+### Part 2: semi-blind, labelled as such
+
+The 37 separated cases have been seen, but not this variable, except as the coordinator's qualitative ordering. They
+are:
+- Krank hill 5600 and 10595;
+- the hump WRLES;
+- the LMK step;
+- the Bentaleb curved step;
+- Coleman A, B and C;
+- the 29 Xiao hills.
+
+The coordinator's "35" counts the 29 Xiao hills plus six of the others; I use all 37 and report both pools.
+
+- **Stations:** the same columns each earlier audition scored (a17, a18, a20, a22, a23).
+- **Per-station statistic:** the (F) median over that station's concave matched points if there are at least 5,
+  else the station's (P) ratio if its peak matches, else the station is dropped.
+- **d_wall** is the distance from the stress peak y_pk (argmax of −uv in `sep_set`) to the nearest wall bounding the
+  profile.
+  - The lower wall is the profile's first point y[0].
+  - The hills' upper wall is the channel top, where the reader gives it.
+  - Precondition, reported before scoring: |y[0] − local wall| < 0.01 δ_ω for every reader.
+- **δ_ω** is the `sep_set` vorticity thickness of that station.
+
+**Predictions.**
+- **H6:** the pooled Spearman ρ(d_wall/δ_ω, statistic) is ≥ +0.6, and the median over 5 equal-count bins of
+  d_wall/δ_ω is non-decreasing (a tolerance of 0.05 is allowed for ties).
+- **Refutation:** ρ ≤ +0.2.
+- **Within-case** (Krank hills and the Xiao hills with at least 5 scored stations): H6 predicts a positive per-case
+  ρ(d_wall/δ_ω, statistic) in at least 2/3 of them. It is refuted if a majority have ρ ≤ 0.
+
+### Part 3: rivals and what separates them
+
+- **R1, crest geometry:** bubble depth (hence d_wall/δ_ω) correlates with crest geometry, and the geometry, not the
+  wall distance, sets the excess. Two things separate it from H6:
+  1. Wall-free flows have no crest, so R1 gives no reason for an excess. R1 expects them near the attached level
+     (≤ 1.1), while H6 expects ≥ 1.4.
+  2. The within-case trend holds crest geometry fixed, since it is constant within a case. A positive within-case ρ
+     is H6's, and no within-case trend is R1's.
+- **R2, the weak H1 (an acceleration history is needed):** free-shear flows have none, so R2 also expects ≤ 1.1. It
+  is separated from H6 by Part 1.
+- **R3, artefact:** free-shear points lie off the attached (a, b) hull and only (P) matches. This is covered by the
+  unscorable and INCONCLUSIVE outcome.
+- **R4, "detached shear per se":** any shear layer not attached to a wall carries the excess, with no continuous
+  dependence on distance. It agrees with H6 in Part 1. Part 2 separates them: a step or on/off pattern in
+  d_wall/δ_ω, with the bubbles below the surface for a reason other than wall distance, would give a high pooled ρ but
+  flat within-case trends. So **H6 needs both** Part 1 support **and** the within-case trend; Part 1 with flat
+  within-case trends reads as R4.
+
+**If H6 dies, that will be said plainly.** The on/off variable is then still open.
+
+Script: `sketches/a24_h6_wallblock.py`, to be committed before its single run, after the coordinator's go.
+
+**H6 preconditions and disclosed adaptations.** These were recorded after the coordinator's GO (18:07Z) and before
+the scoring script's single run. The loaders are in `sketches/a24_common.py`. The preconditions come from
+`sketches/a24_precondition.py`, with its `.log`. No g_sep/g_wall value had been computed when they were recorded.
+
+**Exclusions by the frozen rule, decided from file headers:**
+- Weygandt & Mehta 1989: the committed files are peak-value tables, not profiles.
+- Delville SHL04: no U column.
+- Oster SHL03: U and u'v' are separate AGARD-digitised curves at different y.
+- Stanley 2002: no U.
+- Er 2023: no profiles.
+
+**Remaining flows:**
+- **Tier A plane:** RM94 SHL05 cases 1-3 (13, 9 and 13 profiles; the primary set is the later half, 7, 5 and 7) and
+  Mehta C01-C05 (8 stations each).
+- **Round jet:** HCG.
+- **Tier B:** vRH14 (panels b and c on their common y grid) and Cimarelli 2021 fig. 4.
+  - For Cimarelli the shear stress is the cross-stream flux column `phi13`.
+  - Its ν = 1 (Kolmogorov units).
+
+**ν:**
+- SHL05: 1/800 (Re on the initial θ and ΔU).
+- Data without their own Reynolds number in their units: 1e-9, which stands for "viscous stress negligible".
+
+**Conventions:** uv is sign-fixed so that −uv > 0 at the |uv| peak (production positive), and y is mirrored so that U
+increases with y. Both are needed because SHL05 labels its column "(negative) Reynolds stress".
+
+**−y forks:** the HCG, vRH and Cimarelli files hold only one side, so the −y fork does not exist for them.
+
+**Data rule:** every primary station of every remaining flow has ≥ 8 raw points within ±δ_ω (minimum 9; Mehta C05
+at x = 144 cm).
+
+**Part 2 wall check:**
+- It passes everywhere the reader gives a wall, except the **curved step**, where |y[0] − wall| reaches
+  **0.05 δ_ω**, so it fails the 0.01 check. The primary uses y[0], as frozen. The fork uses the reader's wall.
+- For information: the Xiao columns have |U[0]|/U_max up to 0.10 at y[0] = y_wall, from the immersed-boundary first
+  cell. This does not change d_wall.
+- The upper wall is detected (U_top ≈ 0) for the Krank and Xiao hills only.
+
+**Count:** 37 cases and 678 stations. The coordinator's "35" could not be reconstructed, so the leave-one-case-out
+range of ρ is reported instead of a second pool.
+
+**Script:** `sketches/a24_h6_wallblock.py`, committed before its single run.
+
+**Audition 24 (eighth test, H6 wall blocking, frozen at 0dc586c), one run.** The script is
+`sketches/a24_h6_wallblock.py`, committed at 5db2e8d before the run, with its `.log`.
+
+**By the frozen rule (window 0.1):**
+- **Part 1: H6 is REFUTED.** All 8 Tier-A plane flows are scorable. Mehta SHL02 C05 (r = 0.9) reads **1.05**, which
+  is ≤ 1.1. The others:
+
+  | Flow | Statistic |
+  |---|---|
+  | RM94 SHL05 case 1 | 1.56 |
+  | RM94 SHL05 case 2 | 1.46 |
+  | RM94 SHL05 case 3 | 2.24 |
+  | Mehta C01 (r = 0.5) | 1.72 |
+  | Mehta C02 | 1.65 |
+  | Mehta C03 | 1.28 |
+  | Mehta C04 | 1.35 |
+
+  Reported separately:
+  - The HCG round jet reads 1.69.
+  - Tier B: vRH14 2.41 and Cimarelli21 2.04. Neither is ≤ 1.1 in all three windows.
+- **Part 2, semi-blind: H6 is supported as frozen.**
+  - The pooled ρ(d_wall/δ_ω, statistic) is **+0.64** over 676 stations in 37 cases. The reader-wall fork gives +0.64,
+    and leave-one-case-out gives +0.62 to +0.67.
+  - The bin medians are monotone: 1.47, 1.67, 1.73, 1.90, 2.08.
+  - Within-case, ρ is positive in **26 of 31** hills (median +0.29).
+  - Forks: window 0.05 gives ρ +0.67 and 25/31; window 0.2 gives ρ +0.57 and 25/31.
+
+**Reading:**
+- **H6 as frozen is dead.** One Tier-A plane flow sits at the attached level. The frozen rule wins, and this is not
+  re-litigated here.
+- **The refuting flow is the least stable reading in the set.**
+  - Across the window forks Mehta C05 reads 0.00, 1.05 and 1.69. The Mehta measured profiles as a group swing
+    0.00-1.21 at window 0.05 against 1.42-1.90 at window 0.2.
+  - The DNS mixing layers move 1.40-2.80 across the forks and never fall below 1.40.
+  - At the primary window the Mehta statistic falls monotonically with the velocity ratio: 1.72, 1.65, 1.28, 1.35 and
+    1.05 for r = 0.5 to 0.9. Mehta's own title points at the splitter-plate wake, whose influence grows as r → 1.
+  - These are post-hoc observations. They do not change the verdict.
+- **What the test did establish, with all three windows agreeing:**
+  - **Wall-free flows with no acceleration history carry the excess.** All three DNS mixing layers read ≥ 1.40, the
+    round jet 1.69-1.93, and both digitised jets ≥ 1.02 (≥ 2.0 in two of three windows).
+  - This contradicts **R2, the weak H1**, which needs acceleration and predicted ≤ 1.1. R2 is dead for the DNS flows.
+  - It also contradicts **R1, crest geometry**, which predicted no excess without a crest.
+  - Within-case trends are positive in about 80% of the hills, where crest geometry is fixed. That is a second
+    strike against R1.
+- **Re-framing that the data now force:** the a17 "excess" is the **free-shear default**. What needs explaining is
+  its *suppression* in the attached layers that define the reference surface, and in the flat-plate bubbles
+  (0.68-0.75, d_wall/δ_ω ≈ 0.5-0.64).
+  - The ordering with d_wall/δ_ω is strong, pooled and within-case.
+  - The frozen saturating form fails on one measured flow.
+  - R4 ("detached shear per se") is not separated from a wall-distance variable: Part 1 is mostly high, and the
+    within-case trends are positive.
+- **The open question is narrower:** is a wall-free layer that reads at the attached level (Mehta C05) physical, from
+  the splitter-plate wake at r = 0.9, or measurement noise? A decisive next test needs wall-free DNS with uv profiles
+  that are not in the repository yet (the Moser, Rogers & Ewing wake profiles; a spatial or temporal plane jet or wake
+  DNS with tabulated U and uv). Its reliability rule (window stability) must be frozen before it is read.
+
+**Point drawn from the a24 log, beyond the frozen verdict (no new run).** At the same median d_wall/δ_ω (0.64), the
+curved step reads 1.45 and Coleman C reads 0.68. The pooled ρ +0.64 is carried mainly by the 549 Xiao stations. So
+d_wall/δ_ω **cannot be the only variable**: two separated layers at equal wall proximity differ by 2x. Whatever turns
+the excess off in the flat-plate bubbles is something besides wall distance.
+
+**Sketch a25 (declared before the run; screen-grade).** Question: does the strength of the reverse flow separate
+Coleman A/B/C from the curved step at matched wall proximity?
+- **Measures:** λ = ΔU/(U_max + U_min) and the reverse-flow fraction r_b = −U_min/U_max, read per station from the
+  `sep_set` columns. These are not Galilean-invariant in free shear, so this is a wall-flow screen only.
+- **Station set:** stations with d_wall/δ_ω in [0.5, 0.8] from the a24 Part 2 set: Coleman A/B/C, the curved step,
+  the step DNS and the Xiao hills.
+- **Decisive test:** if the inter-quartile ranges of r_b for the Coleman stations and the curved-step stations
+  overlap, reverse-flow strength is **killed** as the second variable. If they are disjoint, it survives the screen,
+  and the Xiao and step stations are then checked for whether r_b orders the statistic (Spearman, reported).
+
+**Sketch a25 result (screen-grade, one run, `sketches/a25_reverse_flow.py`, with `.log`).**
+
+By the declared rule, reverse-flow strength **survives the screen**. At d_wall/δ_ω between 0.5 and 0.8:
+- the Coleman r_b IQR is 0.001-0.007 (statistic 0.69), against 0.032-0.075 for the curved step (statistic 1.38). They
+  are disjoint;
+- the Coleman bubbles have essentially no reverse flow.
+
+The reported extras do not support it as *the* variable:
+- the step DNS has an r_b (0.05-0.13) like the hills' but reads 1.06;
+- within the Xiao matched stations, ρ(r_b, statistic) is **−0.46**;
+- over all 264 matched stations it is +0.29.
+
+Against the a24 free-shear readings, the same group in λ form fails outright (not a separate run):
+- a jet into still fluid has λ = 1 exactly, like the Coleman bubbles (λ = 1.00-1.01), yet the jets read 1.7-2.4 and
+  Coleman reads 0.7;
+- λ and r_b are frame-dependent in free shear in any case.
+
+**Reading:** "no reverse flow" marks the Coleman bubbles, but it does not order the excess, so it is a marker, not the
+variable.
+
+**Where this leaves the line (synthesis, paper-level, no new run).** The a17 excess is present, at about 1.4-2.4, in
+every *freshly produced* free shear layer in the data:
+- the DNS mixing layers and the jets;
+- the shear layer shed at a smooth-crest separation.
+
+It is absent or reversed in three places:
+1. Attached layers. They are the reference by construction.
+2. The flat-plate bubbles, where the stress-carrying layer is the upstream boundary layer lifted off a shallow,
+   nearly stagnant bubble.
+3. The sharp-edge step at about 1.1. Its shear layer at the scored stations, x/h 6-7, is near reattachment.
+
+**Candidate organising idea (H7, not yet a hypothesis on paper):** the excess marks turbulence *produced in an
+inflectional free shear layer*, as against turbulence *inherited from or bounded by a wall layer*.
+- An R11-compatible carrier would be a transported "origin" or production-history scalar, not a wall distance.
+- Known tension: a19 found the excess largest just after separation. If the earliest layer still carried mostly
+  inherited turbulence, H7 would predict the opposite. H7 survives only if the a17 window at the stress peak sees the
+  thin new layer from the start.
+- This needs a derivation entry before any test, and is not yet one.
+
+## Ninth test (frozen; blind): does the free-shear default persist in a free shear layer that shares a wall? (plane wall jet)
+
+**Why.** The a24 reframing says the excess is the free-shear default and that wall layers suppress it (the H7 draft is
+in `drafts/H7_draft.md`; it is not a hypothesis yet). A plane wall jet has an outer free shear layer and an inner wall
+layer in one profile, with no separation and no reverse flow.
+
+**Rival R5:** "the excess needs separation or reversed flow". It predicts the outer layer near the attached level.
+
+**Data, chosen by rule.** `data/wall_jet_ercoftac` (Karlsson, Eriksson & Persson 1998, ERCOFTAC C055, LDV in water),
+tables 1-9 at x/b = 0, 5, 10, 20, 40, 70, 100, 150 and 200, with columns Y (mm), U, V, std and uv, and ν = 1.041e-6
+m²/s. Nothing but the README header and file list has been opened by this line.
+- **Primary stations:** x/b 40-200 (5 stations).
+- **Reported:** x/b 20, and the near-nozzle stations 0-10.
+- Gupta 2020 has no profiles, so it is excluded.
+
+**Instrument.** The a24 code path, unchanged: the a17 functions, the reference surface, the windows (0.1 primary) and
+the per-flow statistic (the (F) median if there are at least 10 matched points, else the (P) median with at least 3).
+Each station is split at argmax U:
+- **Outer layer:** from y_m outward. It is oriented by `a24_common.orient(kind="jet")`, which takes the half-profile
+  from the U maximum, mirrors y so that U increases, and sign-fixes uv.
+- **Inner layer:** from the wall to y_m. It is used as the wall cases were, truncated at argmax U with raw uv.
+- **Data rule:** at least 8 raw points within ±δ_ω of the layer's stress peak.
+
+**Predictions (window 0.1, primary stations pooled per layer):**
+- **Outer layer:** the free-shear default predicts **≥ 1.4**. It is **refuted if ≤ 1.1**, which would support R5.
+  1.1-1.4 is undecided.
+- **Inner layer (secondary, lower confidence):** a wall layer, predicted **≤ 1.2**. Refuted if ≥ 1.4.
+- If a layer is unscorable, that part is INCONCLUSIVE.
+
+**Not discriminated here:** H6-continuous (d_wall/δ_ω) and H7 both predict a high outer layer. This test is about R5
+and the free-shear default, not H6 against H7.
+
+Script: `sketches/a26_walljet.py`, to be committed before its single run, after the coordinator's acknowledgement.
+
+**Audition 26 (ninth test, plane wall jet, frozen at 8510473, GO 18:14Z), one scored run.** The script
+`sketches/a26_walljet.py` was committed at 38dd381 before the run.
+- **Disclosure:** the first invocation crashed while loading, before any statistic was computed. Table 1 (x/b = 0)
+  has no uv column.
+- **Loader fix** (a77590c): stations without uv are skipped. The log is `.log`.
+
+**By the frozen rule (window 0.1, primary x/b 40-200):**
+- **The outer layer reads 1.05, which is ≤ 1.1. The free-shear default is REFUTED on this test, and R5 ("the excess
+  needs separation or reversed flow") is favoured.**
+  - It is scored on 3 of the 5 primary stations: x/b 40, 100 and 200 (95 matched points).
+  - x/b 70 and 150 fail the data rule with 0 points. Their tables contain duplicated y rows (2 and 1), so the
+    `np.gradient` in the δ_ω step returns NaN. This is a handling defect of the shared code, recorded here, not
+    re-run.
+- **The inner layer is INCONCLUSIVE.** No station has 8 raw points within ±δ_ω of the inner stress peak.
+- **Forks:**
+  - Outer layer: 0.27 (window 0.05), 1.53 (window 0.2).
+  - x/b 20: 0.45, 1.26 and 1.26.
+  - x/b 10: 0.33, 1.19 and 1.36.
+
+**Reading:**
+1. The frozen verdict stands: on this flow the outer free-shear layer does not show the excess at the primary window.
+2. **Both refuting readings in the line (Mehta C05 in a24, this wall jet) come from measured profiles, and both are
+   window-unstable.** This one swings 0.27-1.53 across the forks. Every DNS or analytic-fit reading has stayed within
+   about ±25% across the forks: the RM94 DNS 1.40-2.80 and HCG 1.69-1.93.
+   - The statistic uses τ″, a second derivative of measured uv.
+   - The instrument is plausibly not usable on measured profiles at this density, without a reliability rule frozen in
+     advance.
+   - That is an observation about the instrument, not a rescue. The verdicts stand as frozen.
+3. Consequence for the line: the statement "the excess is the free-shear default" now rests on DNS and analytic-fit
+   data only. Those are the RM94 mixing layers and the round-jet fits, plus the digitised jets, which are tier B.
+   - It is contradicted at the primary window by the two measured flows read.
+   - **Before any further measured-data test, a reliability rule must be frozen.** For example: a flow counts only if
+     its three window readings agree within a factor of 1.3. Under that rule both refuting readings would have been
+     classed as unreliable, along with Mehta C03-C05, and all three DNS mixing layers would have passed. That is said
+     here *after* seeing them, so any such rule is not blind for these data.
+
+**Diagnostic d1 (for H7 point (c); declared before the run; it is not evidence for any law).** The ledger assumption
+it tests, H7-A1: the separated layer reads like free shear when the turbulence it **inherits** at separation is weak
+against what it **produces** afterwards.
+
+**Quantity:** Q_in = max(−uv) over the profile at separation, divided by the median over the scored stations of
+max(−uv). Both are in the flow's own normalisation, so Q_in is scale-free.
+
+Inherited stations:
+
+| Flow | Inherited station |
+|---|---|
+| Krank hill | station 1 (x/H 0.05; separation ≈ 0.2) |
+| Hump | column 0.66 (separation 0.665) |
+| Curved step | column 0.80 (separation 0.812) |
+| Coleman A, B, C | the column nearest x_sep |
+| Xiao | column k = 0 (at x_sep) |
+| LMK step | x/h = −3, the only upstream profile (3h before the edge; disclosed) |
+
+The scored stations are those of a24 Part 2.
+
+- **What H7 needs:** Q_in clearly lower in the smooth-crest flows (excess) than in the step and the Coleman bubbles
+  (no excess).
+- **What kills H7-A1 on paper:** the step's Q_in inside the range of the smooth-crest flows, or Coleman's below it.
+
+**d1 result** (`sketches/d1_inherited.py`, with `.log`; diagnostic):
+
+| Flow | Q_in |
+|---|---|
+| Krank hill 5600 / 10595 | 0.38 / 0.35 |
+| Hump | 0.69 |
+| Curved step | 0.29 |
+| Xiao | 0.38-1.11 (median 0.62) |
+| Coleman A / B / C | 1.26 / 0.99 / 0.97 |
+| Step | **0.21** |
+
+**H7-A1 FAILS as an answer to (c).**
+- The step has the *lowest* inherited-to-produced ratio of all flows: its new layer dominates its inherited turbulence
+  more than any hill's does. Yet it reads 1.1.
+- The Xiao range (up to 1.11) overlaps Coleman (about 1) while reading 1.4-2.2.
+- The inherited fraction marks Coleman but orders nothing else.
+- Caveat: the step's inherited profile is at x/h = −3, not at the edge.
+
+**Diagnostic d2 (declared before the run).** Is the step anomalous at all, or only scored late?
+- The step's two scored stations are at x/L_R ≈ 0.64 and 0.96, near reattachment. The a24 within-case trend says the
+  statistic falls toward reattachment.
+- **Reading:** the per-station statistic (a24 Part 2 rule, window 0.1) of the Krank hills and the Xiao hills at
+  x/L_bubble ≥ 0.6, against the step's 1.06.
+- **If** the hills' late stations have a median ≤ 1.25, the step is **not anomalous**: it was scored only where hills
+  also read low, and point (c) dissolves into station placement. **If** that median is ≥ 1.4, the step is anomalous
+  and (c) stands unanswered.
+
+**d2 result** (`sketches/d2_late_stations.py`, with `.log`; diagnostic).
+- The hills' stations at x/L ≥ 0.6 have a per-station median of **1.79** (IQR 1.62-1.98, n 232). This sample is
+  essentially all Xiao.
+- Stations at x/L < 0.6: median 1.90.
+- **The step is anomalous.** Its 1.06 is not explained by late placement. Hills at the same bubble fraction read about
+  1.8.
+- Caveat: the Krank reattachment from "last C_f < 0" (7.3, 7.2) catches the windward secondary bubble. It does not
+  change the late sample, which is all Xiao.
+
+**H7 outcome (paper): H7 does not survive points (b) and (c).**
+- **(c):**
+  - The step sheds a layer that is *more* production-dominated than any hill's (d1: Q_in 0.21).
+  - It is scored at bubble fractions where hills read 1.8 (d2).
+  - So no inherited-against-produced quantity separates it, and station placement does not either.
+  - The step-against-hill difference is **unexplained by anything tested**.
+- **(b):** the only answer H7 had depended on H7-A1 (fresh production dominating early), which d1 refutes as an
+  ordering. So (b) is unanswered too.
+- **(a):** moot.
+
+**The anomaly as it now stands.** Both sides separate a boundary layer, and both separated layers are dominated by new
+production:
+- the sharp-edge step at Re_h 5100 reads about 1.1 over 2 stations;
+- the smooth-crest flows read 1.4-2.4, and so do the wall-free DNS mixing layers.
+
+**Differences not yet examined, listed without ranking:**
+1. A fixed separation point (sharp edge) against a moving, pressure-driven separation. The layer is born thin with a
+   near-wall origin in the step, and APG-thickened in the hills.
+2. The step's very low inflow Re_θ (about 670) and its spanwise-periodic small domain.
+3. Only 2 step stations, at x/h 4 and 6. The curved step, rounded but with step-like geometry, reads 1.45.
+
+None is a hypothesis yet.
+
+## Instrument check (frozen before any computation; coordinator request 18:16Z). No new flows.
+
+**Environment.** `.venv` has numpy 2.5.5, but `requirements-turbmom.txt` pins numpy==2.5.3. The system interpreter
+has exactly the pinned versions: numpy 2.5.3, scipy 1.18.1. So the committed logs (system interpreter) *are* on the
+pinned versions, and the `.venv` is the one that drifts. This is reported to the coordinator. The instrument check runs
+on the pinned versions (system interpreter) with `OMP_NUM_THREADS=1`.
+
+### Reliability rule (R-rel)
+
+A per-flow reading counts only if:
+- it is finite at all three windows (0.05, 0.1, 0.2); and
+- max/min over the three windows is **≤ 1.3**.
+
+The value carried is the window-0.1 reading, as before.
+
+### Synthetic read-back (validates or rejects R-rel)
+
+**Truth profiles:**
+- **S1, analytic temporal mixing layer:** U = ½ erf(η) and −uv = A exp(−η²). This is the exact self-similar
+  momentum balance, ∂U/∂t = −∂uv/∂y with δ ∝ t.
+- **S2:** the RM94 SHL05 case-1 last profile (uvw.13).
+
+The truth is the a24 per-flow statistic read on the dense, noise-free profile: 2000 points for S1, the native grid for
+S2.
+
+**Degraded reads.**
+- Resample to N points evenly spaced over ±2 δ_ω about the stress peak, with N ∈ {15, 25, 40}.
+- Add Gaussian noise: to uv, σ_uv ∈ {0, 3%, 6%} of the peak; to U, σ_U = 0.5% of ΔU.
+- 20 realisations per setting. The seeds are fixed (0..19).
+- Each realisation is read at the three windows by the unchanged a24 code. The data rule (≥ 8 points) applies.
+
+**Validation criteria for R-rel**, pooled over all noisy settings (σ_uv > 0):
+- **(V1):** among reads that pass R-rel, |reading(0.1)/truth − 1| ≤ 0.25 in at least 90%.
+- **(V2):** among reads with |reading/truth − 1| > 0.25, R-rel rejects at least 70%.
+
+The two criteria are judged separately.
+
+**Outcomes:**
+- **V1 and V2 hold:** R-rel is adopted.
+- **V1 fails:** R-rel is not a sufficient filter. Readings on noisy or measured data are declared **unusable**, and only
+  noise-free readings (DNS, LES and analytic fits) count.
+- **V1 holds and V2 fails:** R-rel is adopted, and it is reported as conservative in the wrong direction (it lets
+  through less than it should not).
+
+### Re-tabulation (no new data)
+
+Every existing per-flow reading in carried facts 17-23 is recomputed by one script at the three windows, with station
+and point counts, and marked pass or fail under R-rel:
+- a17: hill 5600 and 10595, hump WRLES, step DNS (2 stations);
+- a18: curved step;
+- a20 and a22: Coleman C, A and B;
+- a23: the 29 Xiao hills;
+- a24: the 8 Tier-A flows, the round jet and the 2 Tier-B jets;
+- a26: wall-jet outer.
+
+**Data class:** DNS/LES/fit or measured. Any difference from a logged value is reported.
+
+**Conclusions re-examined under R-rel:**
+1. the excess in smooth-crest separations;
+2. flat-plate bubbles below the surface;
+3. the step at about 1.1;
+4. the H6 refutation (Mehta C05);
+5. free-shear flows carry the excess;
+6. the wall-jet refutation;
+7. a23 level and dose-response.
+
+For each: survives, falls, or becomes "no reliable reading".
+
+**Scripts:**
+- `sketches/a27_synthetic_readback.py`;
+- `sketches/a27_retabulate.py`.
+
+Both are committed before their single runs, after the coordinator's acknowledgement.
+
+**Audition 27 (instrument check, frozen at db38adc, GO 18:19Z).** The scripts were committed at 07adcb2 and 9f1ddcb
+before their single runs. 9f1ddcb added the coordinator's V1/V2 split and the version headers before any run.
+Interpreter: python 3.13.18, numpy 2.5.3, scipy 1.18.1 (the pin).
+
+**Synthetic read-back** (`a27_synthetic_readback.log`).
+- **By the frozen rule: V1 FAILS.** None of the 240 noisy reads passes R-rel, so V1 is undefined, and undefined is
+  not ≥ 0.9. V2 holds at 1.00. **Outcome as frozen: readings on noisy or measured data are UNUSABLE; only noise-free
+  readings count (DNS, LES, analytic fits).**
+- **Split by data class (coordinator addition):**
+
+  | Setting | Reads | Pass R-rel | Off by > 25% |
+  |---|---|---|---|
+  | Measured-like: N 15-25, uv noise 3-6% | 160 | 0 | 155 |
+  | DNS-like: N 40, uv noise 0 (U noise 0.5% still on) | 40 | 1 | 22 |
+
+  **R-rel can certify neither class from resampled profiles.**
+- **The finding that matters: sparse sampling biases the statistic LOW, with or without noise.**
+  - Noise-free N = 15 reads 0.53-0.65 against truths of 1.29 and 1.51; N = 25 reads about 0.72; N = 40 reads about
+    1.0-1.1.
+  - Adding noise *raises* the N = 40 reading: 1.14-1.57.
+  - The cause is plausibly the linear interpolation of sparse points onto the 600-point grid, which flattens U″ and
+    τ″ between the nodes.
+  - **So a low reading on sparse data is what the artefact produces.** Both measured refutations (Mehta C05 1.05 and
+    the wall jet 1.05) are artefact-compatible.
+- **Dense truths:**
+  - S1 (analytic) forks 1.40 / 1.29 / 1.41, max/min 1.09.
+  - S2 (RM94 uvw.13, DNS) forks 2.17 / 1.51 / 1.35, max/min 1.60. That **fails R-rel even noise-free and dense**: the
+    free-shear DNS reading is window-sensitive in its *value*.
+
+**Re-tabulation** (`a27_retabulate.log`, window 0.1, with forks and R-rel).
+
+| Flow | Class | Reading (forks) | R-rel |
+|---|---|---|---|
+| Hills 5600 / 10595 | DNS | 1.63 / 1.77 | PASS |
+| Hump WRLES | LES | 1.46 | PASS |
+| Curved step | LES | 1.50 | PASS |
+| **Step DNS** | DNS | **1.04 (1.08, 1.08)**; 2 stations, 212 points | **PASS** |
+| Coleman A / B / C | DNS | 0.75 / 0.70 / 0.68 | PASS |
+| Xiao | DNS | 1.41-2.19 | PASS 28/29 (alph15-10929-2024 fails at 1.36) |
+| RM94 case 2 | DNS | 1.46 | PASS |
+| RM94 cases 1 / 3 | DNS | 1.56 (1.96, 1.40) / 2.24 (2.80, 1.87) | fail; every fork ≥ 1.40 |
+| HCG round-jet fit | fit | 1.69 | PASS |
+| Cimarelli | digitised | 2.04 | PASS, but does not count under the V1 outcome |
+| vRH14 | digitised | | fail |
+| Mehta C01-C05 | measured | max/min 1.4-3774 | fail, all five |
+| Wall-jet outer | measured | max/min 5.7 | fail |
+
+Differences from logged values:
+- Step 1.04 here against a17's 1.09.
+- Hump 1.46 against 1.44.
+
+Both come from a24_common's truncation at argmax U, which a17 did not apply. Every other value matches its log.
+
+**Which conclusions survive (noise-free readings only, as frozen):**
+1. **Smooth-crest separations carry the excess: SURVIVES.** Hills, hump, curved step and 28/29 Xiao all pass at
+   1.41-2.19.
+2. **Flat-plate bubbles sit below the attached surface: SURVIVES.** 0.68-0.75, all pass.
+3. **Step at about 1.1: SURVIVES as a reliable reading** (1.04-1.08). It is still 2 stations of one DNS. **The step
+   anomaly is real for this DNS.**
+4. **H6 refutation by Mehta C05: FALLS.** There is no reliable reading. The verdict stays as recorded, but its
+   evidence is void. H6 as a *single* wall-distance variable is still dead on reliable data: curved step 1.50 against
+   Coleman C 0.68 at equal d_wall/δ_ω, and both pass.
+5. **Free-shear flows carry the excess: SURVIVES qualitatively, not in value.**
+   - Reliable: RM94 case 2 at 1.46 and the HCG fit at 1.69.
+   - RM94 cases 1 and 3 fail R-rel, but all their forks are ≥ 1.40.
+   - "≥ 1.4" holds for every DNS and fit fork. The magnitude is window-dependent.
+6. **Wall-jet refutation of the free-shear default: FALLS.** No reliable reading, and it is artefact-compatible.
+7. **a23:** the level result **SURVIVES** (28/29 pass, all ≥ 1.41). The dose-response refutation stands, on the same
+   noise-free readings.
+
+**Net:** the DNS/LES-only picture is what survives:
+
+| Separation class | Reading |
+|---|---|
+| Free shear and smooth-crest separations | about 1.4-2.2 |
+| Sharp-edge step | about 1.05 |
+| Flat-plate bubbles | about 0.7 |
+| Attached layers | 1 by construction |
+
+No variable tested orders this:
+- K_max, age, d_wall/δ_ω alone, reverse flow and inherited fraction all failed;
+- the instrument cannot read measured data.
+
+## Common-density control (frozen before any computation; coordinator request 18:45Z)
+
+**Question.** Is the DNS/LES contrast an artefact of different sampling density? The contrast is bubbles about 0.7,
+the step about 1.05, and crest separations 1.4-2.2. The a27 read-back showed a low bias from sparse sampling even
+without noise.
+
+**Cases:**
+- Coleman A, B and C (bubbles);
+- step DNS;
+- Krank hills 5600 and 10595, hump WRLES and curved step (crest separations);
+- RM94 case 2 (free shear, reported only).
+
+The stations are those of a24/a27 (RM94 case 2: its primary stations).
+
+**Native density.** For every station, the raw points within ±δ_ω of the stress peak, counted with the a24
+`raw_points_in_window`. The tabulation reports min, median and max per case.
+
+**Common density.**
+- **N_c** = the smallest per-case median of in-window points over the 8 cases, which is the sparsest case's density.
+  It is also run at **N_c/2**, rounded down.
+- **Subsampling:** each station is re-gridded to evenly spaced y with spacing h = 2δ_ω/N_c over its whole segment, so
+  that ±δ_ω holds about N_c points. U and uv are linearly interpolated from the native profile.
+- The re-gridded station is read by the unchanged a27 path: the three windows, the per-flow statistic, the data rule
+  (≥ 8 points) and R-rel.
+
+**Pass rule, declared now, at N_c:**
+- **The contrast survives** if all of these hold:
+  - each Coleman case reads ≤ 0.9;
+  - the step reads ≤ 1.2;
+  - each crest separation (both hills, the hump and the curved step) reads ≥ 1.3;
+  - every one of these 8 readings passes R-rel.
+- **Otherwise the ordering is a sampling artefact,** with the failing items named.
+- **N_c/2:** reported with the same rule, as a stress test. Stations that fail the data rule there are reported as
+  unscorable.
+- **RM94 case 2:** reported with its R-rel status, with no threshold.
+
+**Script:** `sketches/a28_common_density.py`, committed before its single run, after the coordinator's
+acknowledgement.
+
+## Next foundation for `wildcard`: one page, paper only (coordinator request 18:46Z)
+
+**Which requirement kills each of the six variables tried for the excess on/off.** The lesson is that most should have
+been rejected on paper, before any data.
+
+| Variable | Requirement (requirements.md) | Data verdict |
+|---|---|---|
+| K_max = (ν/U_e²) dU_e/dx (a23) | **R1/R10**: needs an edge velocity U_e, which is undefined in enclosed and free flows; **R4**: "upstream of separation" is a flow label | dose-response refuted |
+| Age x_s/θ0 (a19) | **R4/R10**: needs a separation point and an upstream θ0, which are labels, undefined without separation | dead (H3) |
+| d_wall/δ_ω (H6, a24) | **R10**: ambiguous with two walls, and δ_ω needs a profile extremum pair; **L8**: no wall-distance form in the separated layer | dead as a single variable (curved step 1.50 against Coleman 0.68 at equal value) |
+| Reverse-flow fraction r_b and λ (a25) | **R1**: built from the velocity itself, not its differences, so frame-dependent | does not order |
+| Inherited fraction Q_in (d1) | **R4**: needs the separation station; non-local by label | does not order |
+| Acceleration history and crest geometry (H1, R1-rival; a20, a24) | **R4**: a geometry or history label | contradicted by the wall-free DNS |
+
+**What kind of object has not been tried.** Every candidate was a *scalar read off the mean profile or the geometry at
+a labelled station*. None was a *field* defined everywhere by an operator acting on turbulence quantities.
+Requirements R1, R2, R4, R10 and R11 together point to exactly that class:
+- an elliptic or integral field with wall boundary conditions;
+- whose length scale comes from the turbulence (for example L = k^{3/2}/ε), not from the mean profile.
+
+The prior candidates read the mean profile; this class does not. The obvious member is an elliptic blocking field:
+- **Equation:** L² ∇²φ − φ = −1 in the fluid, with φ = 0 at walls.
+- **Behaviour:** φ → 1 where the wall is many L away.
+- This is Durbin's elliptic relaxation, as a scalar.
+
+**Checked against requirements on paper:**
+- **R1, R2:** pass; a scalar Helmholtz problem.
+- **R3:** L comes from k and ε.
+- **R4:** no label; the only input is the wall boundary condition.
+- **R7:** φ ~ y/L near a wall, so it can deliver the y³ stress falloff with the right coupling.
+- **R10:** defined in enclosed flows, free flows, corners and reversed flow.
+- **R11:** one elliptic solve per iteration in 1-D and 2-D from the same operator.
+- **Avoids** the judged negatives "walls as the only limiter on a carried length" (Results 53, 54, 62): φ does not
+  limit a length, it gates the free-shear default.
+- **Risk, named:** if L is taken from a transported k-ε pair, carried fact 16 (transported time-scale history dead by
+  declared rule) presses on it. The proposal must say φ carries *geometry seen through the turbulence scale*, not
+  history.
+
+**Why it is not already dead.** H6 died because d_wall/δ_ω is the same for the curved step and Coleman C (0.64), yet
+they read 1.50 and 0.68. φ measures wall distance in units of the **turbulence** length L, not δ_ω.
+- In the Coleman bubble, the stress-carrying turbulence is the lifted, thick upstream boundary layer, with a large L.
+- In the curved-step layer, the new turbulence is thin, with a small L.
+- So d/L could differ between them by a large factor where d/δ_ω does not.
+
+**First decisive test (to be frozen, not run).** Compute d_wall/L, with L = k^{3/2}/ε at the stress peak, on the
+committed DNS that carry k and ε (or dissipation).
+- Xiao and Krank carry it. Whether Coleman and the curved step do must be checked from the READMEs first.
+- If d/L does **not** separate Coleman C from the curved step by at least 2x at matched d/δ_ω, φ is dead on paper's
+  first contact, as H6 was.
+
+**Recommendation for the series:** close the excess series as phenomenology. Keep the common-density-checked DNS/LES
+table as a standing consistency exam. Open this elliptic-field foundation only through the claim lane:
+1. a charter;
+2. the prior-art check (Durbin 1991, 1993; Manceau and Hanjalić's elliptic blending);
+3. the d/L test, frozen first.
+
+**Audition 28 (common-density control, frozen at 404a8d2, GO 18:46Z), one run.** Script committed at 6fc7c47; log
+`a28_common_density.log`; pinned interpreter.
+
+**Native in-window points per station** (min / median / max):
+
+| Case | Points |
+|---|---|
+| Coleman A | 127 / 153 / 154 |
+| Coleman B | 162 / 165 / 166 |
+| Coleman C | 186 / 200 / 201 |
+| Step | 145 / 146 (2 stations) |
+| Hill 5600 | 49 / 103 / 123 |
+| Hill 10595 | 92 / 203 / 229 |
+| Hump | 17 / 68 / 117 |
+| Curved step | 26 / 85 / 90 |
+| RM94 case 2 | 155 / 169 / 181 |
+
+**By the frozen rule: the contrast SURVIVES** at N_c = 68 (the hump's median) and also at N_c/2 = 34. All 8 readings
+pass R-rel.
+
+| Case | At N_c = 68 | At N_c/2 = 34 |
+|---|---|---|
+| Coleman A/B/C | 0.74 / 0.70 / 0.67 | 0.67-0.74 |
+| Step | 1.04 | 1.09 |
+| Hills | 1.64 / 1.81 | 1.68 / 1.74 |
+| Hump | 1.44 | 1.45 |
+| Curved step | 1.51 | 1.51 |
+
+The window-0.05 fork drops at 34 points, but R-rel still passes everywhere.
+
+**Reported, outside the rule:** RM94 case 2 falls to **1.35** at 68 points and **1.21** at 34, from 1.46 native. Its
+window-0.05 fork stays the highest. The free-shear DNS value is density-sensitive below about 70 points across ±δ_ω,
+while the wall-bounded DNS/LES cases are not. So conclusion 5 ("free shear carries the excess") should be held
+qualitatively, and only at native DNS density.
+
+**Net:**
+- The DNS/LES contrast of bubbles 0.7, step 1.05 and crest separations 1.4-1.8 is **free of the sampling bias**
+  within this range of density.
+- The measured data that failed a27 had about 8-50 points in the window, so they sit below this range. That is
+  consistent with the a27 low bias.

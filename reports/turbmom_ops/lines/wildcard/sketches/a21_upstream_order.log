@@ -1,0 +1,10 @@
+flow          excess   G1 vv/uu   G2 a1=|uv|/k   G3 K_max upstream
+bubble         0.68      0.342      0.186        +1.72e-07
+step DNS       1.09      0.477      0.366        +0.00e+00
+hump WRLES     1.44      0.255      0.554        +6.50e-06
+curved step    1.50      0.060      0.367        +6.91e-06
+hill 10595     1.70      0.457      0.376        +1.12e-04
+G1 vv/uu : strictly monotone along the target order: no;  Spearman rho -0.20
+G2 a1    : strictly monotone along the target order: no;  Spearman rho +0.70
+G3 K_max : strictly monotone along the target order: no;  Spearman rho +0.90
+RESULT (declared rule): groups ordering all five: none  (chance level about 5% for three candidates; a hit generates a hypothesis only)

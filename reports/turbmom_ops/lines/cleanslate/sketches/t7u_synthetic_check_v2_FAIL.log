@@ -1,0 +1,20 @@
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# synthetic tooling check (cleanslate); never a result, never evidence for a law
+# sympy 1.14.0; fields manufactured; only the column layout of the Xiao cases is read
+a=3 field 1 shear: cases 29 (valid-B 29); F_N 0.4456 ref 0.4455; F_x 0.0917 ref 0.0964; E 0.0158 ref 0.0000; ratio 0.9949
+   checks [True, np.True_, True, True, True]
+a=3 field 1 recirc: cases 29 (valid-B 29); F_N 0.4063 ref 0.4063; F_x 0.0831 ref 0.0889; E 0.0170 ref 0.0000; ratio 0.9947
+   checks [True, np.True_, True, True, True]
+a=3 field 2 shear: cases 29 (valid-B 29); F_N 0.2827 ref 0.2827; F_x 0.0917 ref 0.0964; E 0.1470 ref 0.1547; ratio 1.1180
+   checks [True, np.True_, True, True, True]
+a=3 field 2 recirc: cases 29 (valid-B 29); F_N 0.2332 ref 0.2332; F_x 0.0831 ref 0.0889; E 0.1683 ref 0.1805; ratio 1.1333
+   checks [True, np.True_, True, True, True]
+a=8 field 1 shear: cases 29 (valid-B 22); F_N 0.4566 ref 0.4573; F_x 0.0887 ref 0.1011; E 0.0425 ref 0.0000; ratio 0.9965
+   checks [True, np.True_, True, True, True]
+a=8 field 1 recirc: cases 29 (valid-B 15); F_N 0.3584 ref 0.3592; F_x 0.0692 ref 0.0800; E 0.0374 ref 0.0000; ratio 0.9737
+   checks [True, np.True_, True, True, True]
+a=8 field 2 shear: cases 29 (valid-B 22); F_N 0.4114 ref 0.4121; F_x 0.0887 ref 0.1011; E 0.0289 ref 0.0438; ratio 1.0256
+   checks [True, np.True_, True, False, False]
+a=8 field 2 recirc: cases 29 (valid-B 15); F_N 0.2926 ref 0.2933; F_x 0.0692 ref 0.0800; E 0.0261 ref 0.0532; ratio 1.0216
+   checks [True, np.True_, True, False, False]
+SYNTHETIC CHECK: FAIL

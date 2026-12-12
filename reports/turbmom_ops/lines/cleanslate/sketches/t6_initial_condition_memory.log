@@ -1,0 +1,15 @@
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+# T6: does the start enter the self-similar state only through the growth rate? (A6, A34)
+
+plane wake MRE: wf vs unf, scaled by beta 0.12/0.21
+  u2: range 0.00..1.50  I_unf=0.05647 I_wf=0.11030 unscaled ratio 1.953  Q=1.116 (thinned 1.112); peaks 0.0750 / 0.1740
+  v2: range 0.00..1.50  I_unf=0.03310 I_wf=0.13690 unscaled ratio 4.136  Q=2.363 (thinned 2.354); peaks 0.0430 / 0.1800
+  w2: range 0.00..1.50  I_unf=0.03275 I_wf=0.04708 unscaled ratio 1.437  Q=0.821 (thinned 0.819); peaks 0.0490 / 0.0680
+VERDICT T6 plane wake MRE (screen-grade): FAIL
+
+mixing layer RM: FTBL vs TBL (same r)
+  u2: range -5.00..5.00  I_TBL=0.10072 I_FTBL=0.09875 unscaled ratio 0.980  Q=0.980 (thinned 0.978); peaks 0.0220 / 0.0220
+  v2: range -5.00..5.00  I_TBL=0.07000 I_FTBL=0.08250 unscaled ratio 1.179  Q=1.179 (thinned 1.179); peaks 0.0160 / 0.0165
+  w2: range -5.00..5.00  I_TBL=0.08875 I_FTBL=0.07737 unscaled ratio 0.872  Q=0.872 (thinned 0.873); peaks 0.0215 / 0.0185
+VERDICT T6 mixing layer RM (screen-grade): PARTIAL

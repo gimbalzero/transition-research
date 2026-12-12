@@ -1,0 +1,37 @@
+F: 31 points (step + hump PIV); leave-one-out |pred/meas - 1|: n 23 median 0.14 max 0.50
+PREDICTION, hill Re_H 5600 (unseen):
+   hill5600 x 0.500: d/b 1.11 lam 1.16 measured 0.174 predicted 0.171 ratio 1.02
+   hill5600 x 1.000: d/b 1.62 lam 1.27 measured 0.192 predicted 0.118 ratio 1.63
+   hill5600 x 2.000: d/b 1.19 lam 1.56 measured 0.153 predicted 0.154 ratio 0.99
+   hill5600 x 3.000: d/b 0.80 lam 1.47 measured 0.158 predicted 0.136 ratio 1.17
+   hill5600 x 4.000: d/b 0.74 lam 1.16 measured 0.186 predicted 0.203 ratio 0.92
+reported only (seen): hump WRLES and hill Re_H 10595:
+   WRLES x 0.700: d/b 1.81 lam 1.11 measured 0.167 predicted 0.140 ratio 1.19
+   WRLES x 0.720: d/b 2.09 lam 1.14 measured 0.160 predicted 0.126 ratio 1.27
+   WRLES x 0.740: d/b 2.15 lam 1.18 measured 0.163 predicted 0.130 ratio 1.26
+   WRLES x 0.760: d/b 2.10 lam 1.20 measured 0.161 predicted 0.129 ratio 1.25
+   WRLES x 0.780: d/b 1.97 lam 1.26 measured 0.165 predicted 0.126 ratio 1.31
+   WRLES x 0.800: d/b 1.88 lam 1.32 measured 0.165 predicted 0.129 ratio 1.28
+   WRLES x 0.820: d/b 1.80 lam 1.38 measured 0.169 predicted 0.135 ratio 1.25
+   WRLES x 0.840: d/b 1.65 lam 1.45 measured 0.159 predicted 0.134 ratio 1.19
+   WRLES x 0.860: d/b 1.44 lam 1.51 measured 0.156 predicted 0.129 ratio 1.20
+   WRLES x 0.880: d/b 1.38 lam 1.56 measured 0.159 predicted 0.131 ratio 1.22
+   WRLES x 0.900: d/b 1.28 lam 1.58 measured 0.149 predicted 0.134 ratio 1.11
+   WRLES x 0.920: d/b 1.15 lam 1.54 measured 0.141 predicted 0.144 ratio 0.98
+   WRLES x 0.940: d/b 1.12 lam 1.52 measured 0.149 predicted 0.134 ratio 1.12
+   WRLES x 0.960: d/b 1.03 lam 1.46 measured 0.150 predicted 0.120 ratio 1.25
+   WRLES x 0.980: d/b 0.87 lam 1.39 measured 0.149 predicted 0.115 ratio 1.30
+   WRLES x 1.000: d/b 0.80 lam 1.31 measured 0.154 predicted 0.140 ratio 1.10
+   WRLES x 1.020: d/b 0.84 lam 1.24 measured 0.161 predicted 0.169 ratio 0.95
+   WRLES x 1.040: d/b 0.80 lam 1.17 measured 0.156 predicted 0.188 ratio 0.83
+   WRLES x 1.060: d/b 0.78 lam 1.09 measured 0.168 predicted 0.231 ratio 0.73
+   WRLES x 1.080: d/b 0.78 lam 1.02 measured 0.177 predicted 0.217 ratio 0.82
+   WRLES x 1.100: d/b 0.68 lam 1.00 measured 0.201 predicted 0.178 ratio 1.13
+   WRLES: n 21 median 1.19
+   hill10595 x 0.500: d/b 1.04 lam 1.17 measured 0.195 predicted 0.175 ratio 1.11
+   hill10595 x 1.000: d/b 1.46 lam 1.28 measured 0.195 predicted 0.127 ratio 1.54
+   hill10595 x 2.000: d/b 1.13 lam 1.59 measured 0.160 predicted 0.152 ratio 1.05
+   hill10595 x 3.000: d/b 0.80 lam 1.41 measured 0.173 predicted 0.163 ratio 1.06
+   hill10595 x 4.000: d/b 0.69 lam 1.05 measured 0.197 predicted 0.177 ratio 1.11
+   hill10595: n 5 median 1.11
+VERDICT (declared rule): SURVIVES (median 1.02, n 5) (screen-grade)

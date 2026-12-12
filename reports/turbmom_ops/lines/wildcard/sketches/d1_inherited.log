@@ -1,0 +1,9 @@
+hill 5600      Q_in 0.38
+hill 10595     Q_in 0.35
+hump WRLES     Q_in 0.69
+step DNS       Q_in 0.21
+curved step    Q_in 0.29
+Coleman C      Q_in 0.97
+Coleman A      Q_in 1.26
+Coleman B      Q_in 0.99
+Xiao (29): Q_in median 0.62, range 0.38-1.11

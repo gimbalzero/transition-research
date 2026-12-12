@@ -242,3 +242,124 @@ nobody re-derives it.
 - Not found: a source built on ∇²τ_tot/τ_tot or ∇² ln τ, a source that vanishes identically on parallel wall
   flows, or any test of a stress-curvature model on the round/plane jet pair.
 
+
+## Elliptic wall-blocking field as the attached/detached discriminator (2026-12-12)
+
+Report: [prior_art_reports/elliptic_blocking_field.md](prior_art_reports/elliptic_blocking_field.md) (verbatim). The
+checker read four sources in full and the rest as abstracts; primary papers were blocked.
+
+- The proposed field is the published elliptic-blending parameter α (α − L²∇²α = 1, α = 0 at walls, L from
+  k^{3/2}/ε with a Kolmogorov floor): Manceau and Hanjalić 2002, from Durbin's elliptic relaxation.
+- It is already used in eddy-viscosity models (BL-v²/k, Lag-EB k-ε) as a gate on terms that are not wall terms.
+- Known problems: the operator acts in the log layer, not only the sublayer; EB-SMC over-predicts the hump bubble
+  (1.30 against 1.11, a figure reading, unverified); v2-f recovers slowly after step reattachment.
+- Not found: any score on the flat-plate bubbles or on free shear flows; any α profile across a detached shear
+  layer; α evaluated on DNS to separate crest separations from flat-plate bubbles; α as the sole gate in a
+  one-equation or algebraic closure scored on walls, jets and wakes together.
+- Away from walls these models are said to revert to their homogeneous form (unverified), so the round-jet anomaly
+  would persist.
+
+## Mixing length set by the dissipation length, item F27-lmL (2026-12-12, stage before; novelty N2, shallow)
+
+Report: [prior_art_reports/dissipation_length_relation_F27.md](prior_art_reports/dissipation_length_relation_F27.md)
+(verbatim). One source read in full (Launder, Morse, Rodi and Spalding 1973).
+
+- Each part is published: Prandtl's mixing-length stress; l_m = C_μ^{3/4} k^{3/2}/ε in the equilibrium log layer;
+  Bradshaw's dissipation length. The relation as a law out of equilibrium was not found.
+- It implies a C_μ that rises with P/ε, opposite to Rodi's g(P/ε), realizable k-ε and the SST limiter.
+- Known objection: any l_m² stress vanishes where dU/dy = 0, and l_m/L diverges toward a channel centre.
+- The relation was refuted here by its own frozen test (carried fact 28) before this report arrived.
+
+## Result 61, the best single rule (2026-12-12, stage after; novelty N2, standard depth)
+
+Report: [prior_art_reports/result61_rule.md](prior_art_reports/result61_rule.md) (verbatim). Three sources read in
+full (Xu and Xu 2026; Labarre et al. 2025; Luchini 2017), She, Chen and Hussain 2017 in large part.
+
+- The parts are published. The damping in local stress units is the Cebeci-Smith pressure-gradient damping with a
+  cap (N1 for that part). A power of the stress ratio on κy is in Xu and Xu 2026 for channel, open channel and
+  pipe, with constants fitted per flow.
+- Not found: one stress-ratio exponent and one radius factor with one constant set carried to pressure-gradient
+  layers and free shear; the production-site axis factor; the entrainment-set edge length (searched shallowly).
+- Scoring: no algebraic model with one constant set scored on wall flows, pressure-gradient layers and free shear
+  together was found; transport models (k-ω, Spalart-Allmaras) are scored that way.
+- Would lower the rating: the full text of Johnson-King 1985 or Galbraith, Sjolander and Head 1977 (not read)
+  showing the same stress-power form.
+
+## The benchmark as a contribution, and the separated-flow table (2026-12-12, stage after; both N2, shallow)
+
+Report: [prior_art_reports/benchmark_and_separated_table.md](prior_art_reports/benchmark_and_separated_table.md)
+(verbatim). One source read substantially in full (Rumsey and Coleman 2022); both ratings are capped by depth.
+
+- **Benchmark.** Testing one model with frozen constants across wall, free-shear and separated flows is a long
+  tradition (Stanford 1968 and 1980-81; Bradshaw, Launder and Lumley 1996; Bardina et al. 1997; the NASA 2022
+  Collaborative Testing Challenge), and each found that no model covers the range. A single score over held-out
+  cases is published for separated flows and ducts only (McConkey et al. 2026). Not found together: equal weight
+  per family, band-based passes, a sealed held-out set and standard models scored by the same rule.
+- **Check owed before the 24-26% reference scores are quoted against the literature:** Wilcox 2008 reports k-ω 2006
+  free-shear spreading rates close to the measured ones (snippet, unverified); our 0/11 free-shear rows for that
+  model are stop-test flags, not wrong values (carried fact 11).
+- **Separated-flow table.** The two directions are published separately: stress under-predicted in the hump's
+  separated layer (Rumsey 2009; Rumsey and Coleman 2022), and model eddy viscosity above DNS in flat-plate bubbles
+  (Coleman, Rumsey and Spalart 2018). One model-free statistic placing smooth-crest, sharp-step and flat-plate
+  separations on one scale was not found; Abe 2017, Wu and Piomelli, Fröhlich 2005, Breuer 2009 and Jakirlić were
+  not read.
+
+## Clean-slate paper negatives A18 and A22 (2026-12-12, stage after; N1 and N0, shallow)
+
+Report: [prior_art_reports/cleanslate_A18_A22.md](prior_art_reports/cleanslate_A18_A22.md) (verbatim). Nothing read
+in full.
+
+- **A18** (no rule −u′v′ = f(y, |dU/dy|, ν) holds across a whole channel): the textbook objection that a mixing
+  length gives zero eddy viscosity at a velocity maximum, generalised by one step of dimensional analysis. N1.
+- **A22** (inner scaling of the total stress fails by y⁺/Re_τ): the exact channel balance; its role as the
+  first correction to the inner expansion is in Afzal and Yajnik 1973 and Monkewitz and Nagib 2023. N0.
+
+## Clean-slate paper rows A36 and A37 (2026-12-12, stage after; both N1, shallow)
+
+Report: [prior_art_reports/cleanslate_A36_A37.md](prior_art_reports/cleanslate_A36_A37.md) (verbatim). One source
+read in full (Perot and Moin 1996), one nearly in full (Sliwinski and Rigas 2023).
+
+- **A36** (in parallel flow the realised mean fixes the shear stress exactly): the exact balance, used this way by
+  Wu et al. 2019; Perot and Moin 1996 state that with one inhomogeneous direction only R12 acts on the mean and R22
+  goes into an effective pressure. The "selection, not existence" wording was not found.
+- **A37** (in a steady 2-D mean flow one scalar field of the stress is left free): Perot and Moin 1996, eq. (7):
+  only one potential, with Lap ψ₃ = R12,22 − R12,11 + (R11 − R22),12, acts on a 2-D mean flow; Sliwinski and Rigas
+  2023 count four unknown fields for two equations; the data-assimilation literature (Foures et al. 2014) recovers
+  only the solenoidal part of the Reynolds force. The explicit count "one free scalar" was not found verbatim.
+- Not checked by this report: whether anyone has compared the data's torque with the torque a scalar eddy
+  viscosity implies on the same mean field in separated flows (the line's next test).
+
+## Clean-slate idea: the turbulent torque as the closure target (2026-12-12, stage before; N1, shallow)
+
+Report: [prior_art_reports/cleanslate_torque_target.md](prior_art_reports/cleanslate_torque_target.md) (verbatim). Two
+sources read in full (Perot and Moin 1996; Wu, Zhou and Wu 1996).
+
+- **Closing the torque, its potential or the force vector instead of the stress:** published. Perot and Moin 1996
+  propose abandoning the stresses for a "turbulent vorticity" ψ₃ with Lap ψ₃ = T, compute it from DNS of a separating
+  boundary layer and a backward-facing step, and give a transport model (their eq. 12b, C_μ = 0.09, tested on channel
+  flow); Perot 1999 extends it to a mixing layer, an adverse-pressure-gradient layer and the step. Wu, Zhou and Wu
+  1996 propose modelling the mean Lamb vector. Force-vector targets in machine learning: Cruz et al. 2019, Berrone
+  and Oberto 2022, Amarloo et al. 2022. N1.
+- **Measuring T from DNS:** N1 (Perot and Moin 1996; the duct analogue, Brundrett and Baines 1964).
+- **Known failures:** double differentiation of data and spurious far-field values on inversion; the Perot-Moin model
+  needs wall distance and is singular where the vorticity vanishes; small force errors give large velocity errors
+  (Brener et al. 2021, secondhand); k and the normal stresses are not predicted; realisability cannot be imposed.
+- **Not found (medium confidence, shallow search):** T itself, rather than its potential or the force vector, used
+  as a local score for arbitrary closures on a fixed mean field in separated flows; a published split of T into its
+  normal-stress and shear parts inside 2-D recirculation zones. Rated N2 for that sub-part, nearest work not excluded.
+
+## Nonlocal candidate C-SL: one relaxation curve for the separated shear layer (2026-12-12, stage before; N2, shallow)
+
+Report: [prior_art_reports/nonlocal_C-SL.md](prior_art_reports/nonlocal_C-SL.md) (verbatim). One source read in full;
+parts of five others.
+
+- **The parts are published.** A free shear layer needs a long development distance that depends on its initial
+  state (Bradshaw 1966, about 1000 initial momentum thicknesses; Bell and Mehta 1990). Scaling separated layers by
+  ΔU and δ_ω is standard (Jovic 1996, Castro and Haque 1987, Stella et al. 2017-18, Wu et al. 2019). A relaxation
+  of the maximum stress toward an equilibrium value is the Johnson-King 1985 model (N1 for that part).
+- **Not found:** one curve of peak −uv/ΔU² against ∫dx/δ_ω across step, hump, crest and flat-plate separations.
+- **Published counterexamples to the expected shape** (monotone approach from below): Jovic 1996 (step, Re_h
+  37 000) reports high initial values that fall, fail to recover the plane-layer profiles, and overshoot beyond
+  6 step heights (hot-wire uncertainty ±18% there); Castro and Haque 1987 report stresses well above plane-layer
+  values; Le and Moin 1995 show the step DNS near its plateau by one to two step heights and decaying after
+  reattachment.

@@ -1,0 +1,38 @@
+python 3.13.18, numpy 2.5.3, scipy 1.18.1
+native in-window points per station (raw points within +-delta_omega of the stress peak):
+   Coleman A          stations  19  min  127  median  153.0  max  154
+   Coleman B          stations  19  min  162  median  165.0  max  166
+   Coleman C          stations  19  min  186  median  200.0  max  201
+   step DNS           stations   2  min  145  median  145.5  max  146
+   hill 5600          stations   5  min   49  median  103.0  max  123
+   hill 10595         stations   5  min   92  median  203.0  max  229
+   hump WRLES         stations  23  min   17  median   68.0  max  117
+   curved step        stations  35  min   26  median   85.0  max   90
+   RM94 SHL05 case2   stations   5  min  155  median  169.0  max  181
+N_c = 68 (sparsest case: hump WRLES); N_c/2 = 34
+
+===== common density N = 68 points across +-delta_omega =====
+   Coleman A            0.75   0.74   0.72   max/min   1.04  R-rel PASS  stations 19
+   Coleman B            0.69   0.70   0.68   max/min   1.03  R-rel PASS  stations 19
+   Coleman C            0.69   0.67   0.64   max/min   1.08  R-rel PASS  stations 19
+   step DNS             1.07   1.04   1.06   max/min   1.02  R-rel PASS  stations 2
+   hill 5600            1.79   1.64   1.88   max/min   1.15  R-rel PASS  stations 5
+   hill 10595           1.85   1.81   1.92   max/min   1.06  R-rel PASS  stations 5
+   hump WRLES           1.43   1.44   1.49   max/min   1.04  R-rel PASS  stations 23
+   curved step          1.59   1.51   1.59   max/min   1.06  R-rel PASS  stations 35
+   RM94 SHL05 case2     1.63   1.35   1.42   max/min   1.21  R-rel PASS  stations 5
+   rule at N = 68: CONTRAST SURVIVES
+
+===== common density N = 34 points across +-delta_omega =====
+   Coleman A            0.62   0.74   0.72   max/min   1.19  R-rel PASS  stations 19
+   Coleman B            0.62   0.70   0.68   max/min   1.14  R-rel PASS  stations 19
+   Coleman C            0.57   0.67   0.64   max/min   1.17  R-rel PASS  stations 19
+   step DNS             1.00   1.09   1.04   max/min   1.10  R-rel PASS  stations 2
+   hill 5600            1.56   1.68   1.87   max/min   1.20  R-rel PASS  stations 5
+   hill 10595           1.64   1.74   1.97   max/min   1.20  R-rel PASS  stations 5
+   hump WRLES           1.22   1.45   1.50   max/min   1.23  R-rel PASS  stations 23
+   curved step          1.33   1.51   1.58   max/min   1.19  R-rel PASS  stations 35
+   RM94 SHL05 case2     1.16   1.21   1.32   max/min   1.14  R-rel PASS  stations 5
+   rule at N = 34: CONTRAST SURVIVES
+
+FROZEN-RULE REPORT (at N_c = 68): contrast SURVIVES; stress test N_c/2 = 34: survives

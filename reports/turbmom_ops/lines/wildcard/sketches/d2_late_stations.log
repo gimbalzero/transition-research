@@ -1,0 +1,15 @@
+Krank 5600: separation 0.17, reattachment 7.30 (last cf < 0 on the bottom wall)
+   x/H 0.50  x/L 0.05  statistic 1.97
+   x/H 1.00  x/L 0.12  statistic 2.10
+   x/H 2.00  x/L 0.26  statistic 1.52
+   x/H 3.00  x/L 0.40  statistic 1.54
+   x/H 4.00  x/L 0.54  statistic 1.65
+Krank 10595: separation 0.01, reattachment 7.24 (last cf < 0 on the bottom wall)
+   x/H 0.50  x/L 0.07  statistic 2.22
+   x/H 1.00  x/L 0.14  statistic 2.08
+   x/H 2.00  x/L 0.28  statistic 1.59
+   x/H 3.00  x/L 0.41  statistic 1.73
+   x/H 4.00  x/L 0.55  statistic 1.75
+hills x/L >= 0.6: n 232, median 1.79, IQR 1.62-1.98
+hills x/L <  0.6: n 327, median 1.90
+d2 reading: step ANOMALOUS (late hill median >= 1.4)

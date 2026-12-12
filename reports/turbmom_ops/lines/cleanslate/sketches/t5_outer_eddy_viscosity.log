@@ -1,0 +1,13 @@
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+# T5: nu_t/(u_tau h) a function of y/h alone across Re_tau 550-5200? (A16 non-local inputs, A23)
+y/h=0.2 D=0.4655  hj550=0.05923  hj950=0.06007  lm1000=0.05714  hj2000=0.06276  lm5200=0.03704
+y/h=0.3 D=0.5915  hj550=0.06395  hj950=0.06736  lm1000=0.07082  hj2000=0.06517  lm5200=0.03506
+y/h=0.4 D=0.7471  hj550=0.07584  hj950=0.07001  lm1000=0.08009  hj2000=0.08457  lm5200=0.03321
+y/h=0.5 D=0.8280  hj550=0.07823  hj950=0.05989  lm1000=0.07825  hj2000=0.05832  lm5200=0.02811
+y/h=0.6 D=0.8978  hj550=0.07502  hj950=0.05912  lm1000=0.07356  hj2000=0.05681  lm5200=0.02334
+y/h=0.7 D=1.5090  hj550=0.06007  hj950=0.05233  lm1000=0.06970  hj2000=0.11642  lm5200=0.02022
+y/h=0.8 D=2.8868  hj550=0.05576  hj950=0.05159  lm1000=0.06460  hj2000=0.30256  lm5200=0.01813
+info lm1000: dU+/dy+ at y/h=0.5 from file 0.00627934, from momentum balance 0.0063058
+info lm5200: dU+/dy+ at y/h=0.5 from file 0.00114717, from momentum balance 0.00340685
+VERDICT T5 (screen-grade): FAIL  (max D = 2.8868)
