@@ -1651,3 +1651,47 @@ is dropped.**
 The fact to carry (screen-grade): concavity of the stress profile does not distinguish a separated or free shear
 layer from the outer part of an attached boundary layer. Both are concave. What differs is c·L_c/l_m: about 1.1-1.5
 in separated layers and about 4-5 in the ZPG outer layer.
+
+### Audition 16 = I22's gate test (scout 2026-12-12e, Charter 2), declared before any code; data only, screen-grade
+
+**Gate invariant.** I = −l² ∂_yy|Ω|/|Ω| (thin-layer form: |Ω| = |∂U/∂y| and ∇² ≈ ∂_yy; an approximation, stated).
+The gate is "on" where I > 0, i.e. where |Ω| has an interior maximum.
+- **How l is formed, identically in every flow.** ε is not available for the hump WRLES, the hill, the Sillero ZPG
+  or the Bobke APG, so ω is taken as the value that makes the k-ω eddy viscosity match the measured one:
+  ν_t = k/ω = |uv|/|S|. That gives ω = k|S|/|uv| and **l = √k/ω = |uv|/(√k |S|)**, with k = ½(uu + vv + ww) and
+  S = ∂U/∂y.
+- **Derivatives.** Each column is interpolated onto 600 uniform points in η = y/δ, with δ = h (channel, Couette
+  half-gap), δ₉₉ (boundary layers) or δ_ω (separated columns, from a12's column code). ∂U/∂y and ∂_yy|Ω| come from
+  Savitzky-Golay filters, cubic, window 0.1δ.
+- **Regions.**
+  - Wall rows: y⁺ ≥ 30 and η ≤ 1.0. Channel and Couette use η ≤ 1 of the half-height.
+  - Separated columns: |y − y_pk| ≤ δ_ω around the stress peak.
+  - The column value is the maximum of I over its region.
+
+**Rows.**
+- **Wall:**
+  - channel HJ 550 and 2000;
+  - Couette LM 500 100π;
+  - ZPG: `bl_dns` (Schlatter) Re_θ 2000 and 3030, and `bl_zpg_sillero2013` Re_θ 4000 and 6000;
+  - APG: Bobke b1n, b2n, m13n, m16n, m18n, at two stations each, chosen by β in advance: (i) the station of maximum
+    β, and (ii) the second-half station whose β is closest to the second-half median. The β values are 1.12/0.89,
+    2.18/1.92, 1.62/0.97, 2.80/1.99 and 4.53/3.36;
+  - `apg_kitsios2017`: all stations, if the files read cleanly.
+- **Separated:**
+  - hump WRLES fresh layer, x/c 0.70-0.85 every 0.01;
+  - step DNS (Le, Moin & Kim) x/h 4 and 6;
+  - hill DNS at Re_H 5600 and 10595, x/H 0.5-4.
+
+**Kill rule (from the charter, made numerical).**
+- (G1) It dies if any wall row's maximum I (outside y⁺ 30) is ≥ I_h,min, the smallest column-maximum I among the
+  fresh hump columns. The gate threshold must sit between the two.
+- (G2) It dies if the step's median column-maximum I is ≥ the hump's median column-maximum I.
+- It survives only if neither holds.
+
+**Reported, not scored.**
+- The hill values.
+- (G3) For APG points with I > 0 (y⁺ ≥ 30, η 0.1-0.9): the median of (l_m/δ₉₉)_APG / (l_m/δ₉₉)_ZPG at the same η.
+  l_m = √(−uv)/|U′|, and the ZPG reference is Sillero Re_θ 4000. Above 1, a stress raise by the gate would hurt L4.
+  Below 1, it would help.
+
+Script: `sketches/a16_gate_I.py`, committed before its run. If it dies, I22 closes unbuilt.
