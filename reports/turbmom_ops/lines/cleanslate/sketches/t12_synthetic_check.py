@@ -44,7 +44,7 @@ def main():
         xx = np.full_like(y, x)
         S.append(dict(x=x, y=y, U=f["U"](xx, y), uu=f["R11"](xx, y), uv=f["R12"](xx, y), P=f["P"](xx, y)))
     xcf = np.linspace(-4, 2, 2001)
-    cf = (xcf + 1.44) * (xcf - 0.40) * -1.0
+    cf = (xcf + 1.44) * (xcf - 0.40)  # positive outside the bubble (v1 had the sign reversed and crashed; log kept)
     d995 = f["dl"](xcf, 0 * xcf)
     med, n, _ = T.case_medians(S, NU, xcf, cf, d995, 1, 1)
     xs = np.array([q["x"] for q in S])
