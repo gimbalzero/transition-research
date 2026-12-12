@@ -462,7 +462,7 @@ lean of S9: the gap may sit in the structure (a₁), not the intensity. Undecide
 in the parts used) note their "slightly higher turbulence levels ... compared to those observed by others" and put it
 down to initial conditions (non-universal self-similarity); their statistics are from t/t* 150-300 in a domain 3 times
 dSP's. The ratio of growth rate to centreplane intensity removes that spread:
-- temporal: S_T/√(k_axis)/U_c = 0.216 (vRH: 0.0715, k 0.110), 0.217 (Cimarelli: 0.0711, 0.107), 0.214 (Er: 0.058,
+- temporal: S_T/√(k_axis)/U_c = 0.216 (vRH: 0.0715, k 0.110), 0.217 (Cimarelli: 0.0711, 0.107), 0.216 (Er: 0.059,
   0.0735). k varies by 1.5 times across the three; the ratio by 1%.
 - spatial: 0.36-0.38 (GW76: S 0.100-0.105, k_axis 0.076; Stanley: k about 0.08).
 So within the temporal class the initial-condition spread in S is carried entirely by the intensity (S_T ∝ q_axis),
@@ -474,3 +474,23 @@ Caveats: three temporal sources, two of them from one group; Er's S_T is derived
 (eq. 3.6 not read); dSP has no S here. Kinematic remark, not checked: 0.216/0.37 = 0.58 is close to the usual
 convection velocity of large structures in plane jets (about 0.6 U_c), i.e. the spatial jet grows per unit time in
 the frame of its large eddies about as its temporal twin does. A lead, not a result.
+
+### 2026-12-12, sketch S12 declared (before computing): does the temporal wake obey the temporal jet's S/√k_axis?
+
+By D46 E1 the temporal plane wake is the temporal plane jet (one equation set). If R1's regularity is a property of
+the class, the MRE wakes obey it too. **Prediction (frozen here):** S = 0.216 √(k_axis)/U₀ within ±10% for both MRE
+cases, with k_axis = (u′² + v′² + w′²)/2 at y = 0 from `data/plane_wake_moser1998/fig5_normal_stresses.csv` (already
+in units of U₀²) and S from the benchmark/R79 normalisation (unforced 0.060, weakly forced 0.105). Disclosure: I have
+seen these normal-stress files (S4, S9) but have not computed the axis k or this ratio. **Decision:** both within
+±10%: the regularity holds across jet and wake temporal data (four groups, three initial-condition levels) and is
+worth a derivation entry; one or both outside: it is a coincidence of the three jet sources, record and drop.
+
+**Outcome of S12 (2026-12-12, screen-grade). FAILS as declared; recorded and the class claim dropped.**
+MRE axis values (digitised by eye earlier, ±0.003): unforced k_axis 0.0595, S/√k_axis 0.246; weakly forced
+k_axis 0.1745, S/√k_axis 0.251. Predicted S from the jets' 0.216: 0.053 and 0.090, i.e. −12% and −14%, outside the
+declared ±10%. So R1's 0.216 is not shown to be a property of the temporal class. What remains, as an observation and
+not a claim: inside each family the ratio is flat across a large intensity range (jets: 0.214-0.217 over k ×1.5;
+MRE wakes: 0.246-0.251 over k ×2.9), and the two families differ by 15% although their equations are identical (E1).
+Candidates for the offset: the digitised MRE axis values, the profile-shape difference between the DNS, or the
+normalisation of the different studies. The statement "growth per unit intensity is flat within a family under
+initial-condition changes" stays a lead for a closure that carries q (D47 source 1), with no claim attached.
