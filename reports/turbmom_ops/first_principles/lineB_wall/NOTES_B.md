@@ -53,3 +53,46 @@ constant from this chain is not a prediction, it is an order-one estimate. (iii)
 
 Rivals for the partial agreement: `-uv/q^2` within 15% is mostly W6 (it sets `lambda/2`); `vv` within 10% follows
 from `-uv/vv` being about 0.70 at every `c` above 1.4, wall or no wall.
+
+## LOOPB2: blocked eddies of every size superposed (frozen d5202ae; `fpB2_superposition.py/.log`)
+
+**Verdict as frozen: FAIL** (B2-a slope ratio FAIL, B2-b slopes FAIL). The measured slopes had not been computed or
+seen before the freeze; literature values were remembered and declared.
+
+Each eddy is given a home height (`c* = 1.648`, LOOPB1) and is seen below home as its exact blocked field; sizes are
+scale-free up to the channel half-width. All three self-checks pass (refinement changes the slopes by 9e-5).
+
+| Quantity (channel 5200, `y/delta` 0.042 to 0.15) | Model | Measured | Error | Limit |
+|---|---|---|---|---|
+| `d(uu+)/d ln y` | -4.60 | -0.907 | +407% | 40% |
+| `d(ww+)/d ln y` | -4.74 | -0.422 | +1024% | 40% |
+| slope ratio `ww/uu` | 1.03 | 0.465 | +121% | 30% |
+| `-uv/vv` (reported) | 0.680 | 0.731 | -7% | - |
+| `vv+` (reported) | 1.45 | 1.24 | +17% | - |
+
+- What is right in kind: `uu+` and `ww+` come out logarithmic and falling with height, `vv+` and `-uv+` flat, from the
+  exact blocked solution alone. Any attached-eddy superposition does this (rival stated in the freeze), so it counts
+  for nothing by itself.
+- What is wrong in number: the foot of the model eddy is far too strong and has no preference for the stream
+  direction. At `c -> 0` the foot keeps 68% of the eddy's home `uu` and **more** `ww` than at home (0.704 against
+  0.654 in the same units). Extending the envelope to `2 c*` or taking `c* = 3` halves the slopes (-2.1 to -2.2), still
+  more than twice the measured `uu` slope and five times the `ww` slope; the ratio stays 0.99 to 1.06 in every variant.
+- The model's ratios over `q^2` in the window become 0.502, 0.059, 0.439, 0.040: worse than LOOPB1 and worse than
+  the wall-free state.
+
+**Assumption that broke: V2**, the foot of an eddy as an inviscid plane-wave mode blocked in the uniform shear of its
+home. A plane wave does not decay toward the wall; only its `v` is removed, and the removed `v` reappears as `u` and
+`w` in equal measure. The slope ratio near 1 is the envelope-free part of the failure, so it cannot be blamed on the
+sharp top or on `c*`. Not separated: (i) the true shear grows as `1/y` below home and would turn the foot toward `u`;
+(ii) isotropic births (W2); (iii) no viscous or nonlinear decay of the foot. The one robust number across LOOPB1 and
+LOOPB2 is `-uv/vv` = 0.68 to 0.70 against 0.73 measured, which is already the wall-free value: it is not evidence
+for the wall model.
+
+## Standing after two frozen wall tests
+
+- Exact and usable: the blocked mode (image term plus the vorticity it forces), checked numerically.
+- Negative, twice: plane-wave Kelvin modes with an image term do not describe log-layer eddies, either as one local
+  size (too much `ww`, `kappa` = 0.23) or as a scale-free family (foot five times too strong and isotropic in the plane).
+- The measured log layer at `Re_tau` = 1000 is within 14% of the **wall-free** LOOP4 state on all four ratios; what
+  separates the 5200 channel from it is the logarithmic growth of `uu` (and less of `ww`) from larger eddies.
+- The Karman constant was not obtained: the only route found needs a spectrum-shape choice of order one.
