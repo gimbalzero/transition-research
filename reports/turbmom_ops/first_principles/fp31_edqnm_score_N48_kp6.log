@@ -1,0 +1,24 @@
+fp31: constant-free EDQNM (lam from K_o = 1.72) against Rogers & Moin C128U, averages over St 8, 10, 12, 14
+
+  quantity     model      DNS   error  limit
+  b12        -0.1578  -0.1638   -3.7%    15%  pass
+  b11         0.2533   0.2179  +16.2%    20%  pass
+  b22        -0.1694  -0.1703   -0.5%    20%  pass
+  b33        -0.0839  -0.0476  +76.2%    30%  FAIL
+  P_eps       1.4598   1.6982  -14.0%    15%  pass
+  Sq2_eps     9.2493  10.3785  -10.9%    20%  pass
+
+  St trajectory (model / DNS):
+   St  0.0: b12 +0.000/+0.001  b11 +0.000/+0.001  b22 +0.000/-0.001  b33 +0.000/-0.000  P/eps -0.00/-0.00  Sq2/eps 4.73/4.73
+   St  2.0: b12 -0.160/-0.161  b11 +0.083/+0.057  b22 -0.063/-0.044  b33 -0.020/-0.013  P/eps 0.60/0.54  Sq2/eps 3.75/3.37
+   St  4.0: b12 -0.170/-0.174  b11 +0.152/+0.123  b22 -0.125/-0.118  b33 -0.027/-0.005  P/eps 1.04/0.93  Sq2/eps 6.11/5.37
+   St  6.0: b12 -0.158/-0.170  b11 +0.188/+0.170  b22 -0.158/-0.160  b33 -0.031/-0.010  P/eps 1.20/1.24  Sq2/eps 7.61/7.33
+   St  8.0: b12 -0.156/-0.166  b11 +0.221/+0.206  b22 -0.168/-0.176  b33 -0.053/-0.030  P/eps 1.32/1.46  Sq2/eps 8.42/8.80
+   St 10.0: b12 -0.159/-0.167  b11 +0.250/+0.226  b22 -0.171/-0.176  b33 -0.080/-0.050  P/eps 1.44/1.68  Sq2/eps 9.07/10.07
+   St 12.0: b12 -0.159/-0.162  b11 +0.268/+0.228  b22 -0.171/-0.170  b33 -0.097/-0.058  P/eps 1.53/1.80  Sq2/eps 9.62/11.15
+   St 14.0: b12 -0.157/-0.161  b11 +0.274/+0.212  b22 -0.168/-0.159  b33 -0.106/-0.053  P/eps 1.55/1.85  Sq2/eps 9.88/11.49
+
+Self-check 5: convergence runs not available
+Self-check 3 failed (fp30_edqnm_checks.log): the frozen verdict is FAIL whatever the scored values.
+
+Scored criteria: not all hold.  VERDICT: FAIL as frozen (self-check 3)

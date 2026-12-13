@@ -533,3 +533,17 @@ the energy is shared between the streamwise and spanwise components: too little 
 present early (St 2-4: `b11` +25%, before the large eddies reach the box) and grows with St. Two assumptions are
 candidates: C2 (mean shear left out of the third-moment relaxation, which carries the slow pressure redistribution)
 and box confinement at kp = 4 on a 32 lattice (growing with St). They are separated by the box test below.
+
+## Box-size diagnostic for the shear closure (EDQNM_BOX_FREEZE.md, 86d2ed7), outcome
+
+Same code and constant; box 1.5x larger relative to the eddies (`N = 48`, `kp = 6`; 14457 s). Log
+`fp29_run_N48_kp6.log`, score `fp31_edqnm_score_N48_kp6.log`. Means over St 8-14, larger box against the small box
+(and DNS): b12 -0.158 (-0.160; DNS -0.164), b11 0.253 (0.342; 0.218), b22 -0.169 (-0.197; -0.170), b33 -0.084
+(-0.145; -0.048), P/eps 1.46 (1.49; 1.70), Sq2/eps 9.25 (9.34; 10.38).
+
+Verdict against the frozen rivals: **box confinement** (b11 error +57% -> +16%, below 29%; b33 x3.05 -> x1.76, below
+2x). The closure rival (change below a quarter) is rejected. The two boxes agree within 2% up to St 4 and part after,
+as confinement would. The remaining b33 error (+76%) is not resolved: the integral scale keeps growing (q2 doubles
+from St 8 to 14), so it may still be the box, or C2. With the larger box, 5 of the 6 frozen criteria pass; b33 fails.
+The earlier frozen verdict on the small run is unchanged (FAIL; self-check 3 failed, and self-check 5 was not run).
+Screen-grade; not blind (the DNS was seen before the freeze); not evidence for a law.
