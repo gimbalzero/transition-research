@@ -115,7 +115,7 @@ Prediction: `-uv/vv = 0.127/0.182 = 0.698` in every log layer, at every Reynolds
 - B3-a: worst single set 9.9% (Couette 986) against a 10% limit. B3-b: -0.021 per decade of `Re_tau` against 0.07.
 - Every one of the 16 values is at or above the prediction except one pipe (-0.4%): a one-sided bias of 1 to 10%.
 - Reported: across the scored sets `uu/q^2` rises by 0.053 per decade of `Re_tau`, `vv/q^2`, `ww/q^2`, `-uv/q^2`
-  fall; the boundary layer at `Re_tau` about 1000 has ratios 0.53, 0.185, 0.28, 0.13 against LOOP4's 0.511, 0.182,
+  fall; the boundary layer at `Re_tau` 974 has ratios 0.529, 0.186, 0.285, 0.132 against LOOP4's 0.511, 0.182,
   0.306, 0.127. Couette flow has `vv/q^2` = 0.117, far from 0.182, yet `-uv/vv` within 10%: the ratio does separate
   the local eddies from whatever adds `uu` there.
 
@@ -174,6 +174,8 @@ size `delta`, whose `vv` and `-uv` at height `y` fall as `(y/delta)^2`; so diffe
   is **6.6% above** the wall-free LOOP4 value 0.698. The "one-sided bias" of LOOPB3 is therefore mostly the local
   state's own error (about +7%, the same in every flow), partly hidden in pipes and boundary layers by an outer
   effect that lowers the ratio there. LOOP4's `vv` is too high or its `-uv` too low by about 7% in the log layer.
+- Replay remark: Sillero 6500 was committed earlier as raw files (`wall_budget_dns/zpg_sillero`) and used by
+  another line; "unused" meant unused in this line, its rows never read here.
 - Limits: only one Couette and one boundary-layer set reach `Re_tau` 1900; the inner sub-window has 3 to 6 points
   in the `Re_tau` 2000 sets; margin of B6-a is small (2.5 against 3). Unused sets, full window: open channel +4 to
   +6.5%, Sillero boundary layer +0.5 to +1.8% (inside the LOOPB3 limit of 10%).
@@ -200,6 +202,12 @@ converged. Maximum growth at `s* = 1.2` (interior), growth rate 0.078, ratios 0.
   the same code give 1.009. So derived births move the ratio the right way (1.01 to 0.78; 0.55 at `s = 0.45`; 0.85 in
   the LOOPB4 operator against 1.07) but not far enough, and at the price of losing the straight-shear state.
 - The possible coding error in `births` (above) is still unchecked; no assumption is named as broken until it is.
+- **Update (replay, `REPLAY_REPORT_B3_B6.md`):** an independent evaluation on an anisotropic population agrees with
+  `births` to 3.8e-4; the index pairing is right. Direction binning on the 24 x 48 grid errs by up to 7.6% per
+  component, far too little to explain -72%. **Assumption that broke: the combination Q1-Q3** (quasi-normal births,
+  equal-sided triangles, LOOP4's removal rate kept while the births changed); this test does not separate them.
+  Replay remarks: T4 compared `s*` only within 0.1 of the base-grid value; B5-b took mean(ww)/mean(uu) over 5 values
+  of `c` (the freeze did not fix the order).
 
 ## LOOPB7: one damping per eddy, its home rate, over its whole height (frozen df9fbc4; `fpB7_home_rate.py/.log`)
 

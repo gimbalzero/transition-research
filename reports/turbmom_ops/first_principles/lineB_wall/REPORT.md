@@ -42,9 +42,9 @@ near the classical value, so it shows the wall-free state is not contradicted, n
 
 **LOOPB5** (births derived as the quasi-normal covariance of the nonlinear term). Births inherit the parents'
 covariance; the foot ratio falls (1.01 to 0.78) but the straight-shear state loses its shear stress (-72%), and T4
-(refinement picks `s*` 1.1, not 1.2) fails. An independent check of the birth formula on an anisotropic population
-is reported in `REPLAY_REPORT_B3_B6.md`. Broke: Q1-Q3 as combined here (quasi-normal births, equal-sided triangles,
-the LOOP4 removal rate kept); not separated.
+(refinement picks `s*` 1.1, not 1.2) fails. The replay's independent evaluation on an anisotropic population agrees
+with the code to 3.8e-4, so this is not a coding error. Broke: Q1-Q3 as combined here (quasi-normal births,
+equal-sided triangles, the LOOP4 removal rate kept); not separated.
 
 **LOOPB6** (blind). Inner sub-window (`y+ >= 100`, `y/delta <= 0.06`): 0.733 to 0.752 in all five flows; outer
 (`0.10-0.15`): pipe 0.699, boundary layer 0.703, channel and open channel 0.734, Couette 0.751. The bias of LOOPB3 is
@@ -72,7 +72,9 @@ sub-windows contradict Z2: in the 1989 boundary layer the ratio is 0.733 where `
   not edited, coded criteria match. Remarks applied: LOOPB2 `c* = 3` ratio is 0.986; LOOPB3's `Re_tau` came from the
   rows, not the headers; "neither rate works" in LOOPB4 compared two different eddy models (LOOPB7 now compares
   them in one).
-- `REPLAY_REPORT_B3_B6.md`: B3-B6 replayed at 8b3f83c (see that file for verdicts). B7, B8 not replayed.
+- `REPLAY_REPORT_B3_B6.md`: B3-B6 at 8b3f83c: all four logs byte-identical, freezes first and unedited, criteria
+  match; remarks (T4 scanned `s` only near `s*`; Sillero 6500 was committed earlier by another line) are in the
+  notes. B7, B8 not replayed.
 
 ## Limits
 - One mean profile (channel 5200) for every eddy computation; isotropic births in B4 and B7; `c*` = 1.648 and
