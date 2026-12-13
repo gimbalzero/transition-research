@@ -1,0 +1,30 @@
+Result 112 (Result 106 procedure on Result 52), configuration R5: R1 caps, warm start from the R2y solution (iterative non-marched rows where triggered)
+run base commit 91c1f5c726302dca0675c1fe889cd76c042b186f; scorecard cfg = scorecard_k PRIMARY (full mode) + {}
+cap multipliers: {"bl.march": 10, "brentq": 10, "cpflow.solve": 10, "klbl.march": 10, "klwidth.solve": 10, "komega.solve": 10, "rans1d.solve": 10, "sa.solve": 10, "sigma.march": 10, "sigma.mixing_layer_kl": 10, "sigma.parallel": 10, "sigma.parallel_komega": 10, "sigma.similarity": 10, "unify.mixing_layer": 10, "unify.symmetric": 10}
+
+1. Row values (repr, the scorer's values() on this configuration's jobs; note = scorer note)
+   Result 52:
+     S:round_jet            0.05332677834029915   [stop test not met]
+     S:plane_wake           0.06630126256393336   [stop test not met]
+     S:mix0                 0.0630787751653652
+     S:mix0.6               0.07105851994920298
+     S:mix0.9               0.07207384063962151
+
+2. Loops per job (cap, tolerance, solves or steps, at_cap = ended at the cap without meeting the stop test; iteration counts are solver-path numbers)
+   Result 52|mix|0.0: unify.mixing_layer          cap  4000000 tol 1e-09 calls   1 solves      1 at_cap      0 iters 3425  n_y 1201, y1 0.0024999999999999467, warm True
+   Result 52|mix|0.6: unify.mixing_layer          cap  4000000 tol 1e-09 calls   1 solves      1 at_cap      0 iters 3554  n_y 1201, y1 0.0006249999999999867, warm True
+   Result 52|mix|0.9: unify.mixing_layer          cap  4000000 tol 1e-09 calls   1 solves      1 at_cap      0 iters 3949  n_y 1201, y1 0.000131578947368427, warm True
+   Result 52|sim|plane_wake: unify.symmetric             cap     9000 tol 1e-06 calls   1 solves      1 at_cap      1 iters 9000  n_y 6000, y1 0.002, warm True, spread_at_cap 4.01e-06
+   Result 52|sim|plane_wake: brentq                      cap     1000 tol 1e-12 calls   1 solves   9000 at_cap      0 iters 14
+   Result 52|sim|round_jet: unify.symmetric             cap     9000 tol 1e-06 calls   1 solves      1 at_cap      1 iters 9000  n_y 6000, y1 0.002, warm True, spread_at_cap 1.73e-02
+   Result 52|sim|round_jet: brentq                      cap     1000 tol 1e-12 calls   1 solves   9000 at_cap      0 iters 16
+
+3. Knob check (solver-reported against configured: caps, grid n, first cell, max_step, dx_frac, edge function)
+   every recorded loop reports the configured value
+
+4. R5 jobs, triggers and warm starts
+   Result 52|mix|0.0: warm start from R2y Result 52|mix|0.0 (unify.mixing_layer x1); triggers: S:mix0: |d(R2y,B)| > 2%
+   Result 52|mix|0.6: warm start from R2y Result 52|mix|0.6 (unify.mixing_layer x1); triggers: S:mix0.6: |d(R2y,B)| > 2%
+   Result 52|mix|0.9: warm start from R2y Result 52|mix|0.9 (unify.mixing_layer x1); triggers: S:mix0.9: |d(R2y,B)| > 2%
+   Result 52|sim|plane_wake: warm start from R2y Result 52|sim|plane_wake (unify.symmetric x1); triggers: S:plane_wake: * persists in R1
+   Result 52|sim|round_jet: warm start from R2y Result 52|sim|round_jet (unify.symmetric x1); triggers: S:round_jet: * persists in R1

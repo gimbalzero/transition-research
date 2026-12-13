@@ -1,0 +1,309 @@
+{
+"config": "R5",
+"cfg": {
+"par": [
+"channel186",
+"channel550",
+"channel934",
+"channel2000",
+"channel4179",
+"pipe496",
+"pipe1132",
+"pipe1972",
+"pipe3027",
+"pipe6008",
+"pipe12055",
+"open_channel181",
+"open_channel541",
+"open_channel994",
+"open_channel1996",
+"open_channel3009",
+"open_channel6010",
+"couette170",
+"couette258",
+"couette509",
+"couette989",
+"couette1033",
+"couette1975"
+],
+"kkh": [
+"CP1",
+"CP2",
+"CP3"
+],
+"kkh_n": 1201,
+"zpg_dx": 0.02,
+"zpg_end": 4100,
+"apg": [
+"b1n",
+"b2n",
+"m13n",
+"m16n",
+"m18n"
+],
+"apg_dx": 0.02,
+"apg_x": [
+600,
+1500,
+1800,
+2100,
+2300
+],
+"sim": [
+"plane_jet",
+"round_jet",
+"plane_wake"
+],
+"sim_n": 1001,
+"wake_march": true,
+"mix": [
+0.0,
+0.6,
+0.9
+],
+"mix_n": 801,
+"mix_dx": 0.01,
+"wj_dx": 0.005,
+"wj_x": 600000.0,
+"r52_ml_n": 1201,
+"kl_n": 1600,
+"kl_sim_n": 2001,
+"kl_mix": [
+2401,
+4801
+],
+"zhi_n": 640,
+"zhi_dx": 0.01,
+"zhi_end": 52000.0,
+"zpghi": true,
+"mix_rm": true
+},
+"mult": {
+"rans1d.solve": 10,
+"komega.solve": 10,
+"sa.solve": 10,
+"sigma.parallel": 10,
+"sigma.parallel_komega": 10,
+"sigma.march": 10,
+"bl.march": 10,
+"klbl.march": 10,
+"klwidth.solve": 10,
+"cpflow.solve": 10,
+"sigma.similarity": 10,
+"unify.symmetric": 10,
+"unify.mixing_layer": 10,
+"sigma.mixing_layer_kl": 10,
+"brentq": 10
+},
+"jobs": {
+"Result 52|mix|0.0": {
+"result": {
+"S": 0.0630787751653652,
+"conv": true,
+"_sec": 1.2
+},
+"records": [
+{
+"loop": "unify.mixing_layer",
+"cap": 4000000,
+"tol": 1e-09,
+"calls": 1,
+"solves": 1,
+"at_cap": 0,
+"it_max": 3425,
+"it_sum": 3425,
+"spread_max": 0.0,
+"n_y": 1201,
+"y1": 0.0024999999999999467,
+"warm": true,
+"per_step": false,
+"spread_last": 5.617511097877862e-10,
+"converged_flag": true
+}
+],
+"sec": 1.2
+},
+"Result 52|mix|0.6": {
+"result": {
+"S": 0.07105851994920298,
+"conv": true,
+"_sec": 0.9
+},
+"records": [
+{
+"loop": "unify.mixing_layer",
+"cap": 4000000,
+"tol": 1e-09,
+"calls": 1,
+"solves": 1,
+"at_cap": 0,
+"it_max": 3554,
+"it_sum": 3554,
+"spread_max": 0.0,
+"n_y": 1201,
+"y1": 0.0006249999999999867,
+"warm": true,
+"per_step": false,
+"spread_last": 3.8528752124557775e-10,
+"converged_flag": true
+}
+],
+"sec": 0.9
+},
+"Result 52|mix|0.9": {
+"result": {
+"S": 0.07207384063962151,
+"conv": true,
+"_sec": 1.1
+},
+"records": [
+{
+"loop": "unify.mixing_layer",
+"cap": 4000000,
+"tol": 1e-09,
+"calls": 1,
+"solves": 1,
+"at_cap": 0,
+"it_max": 3949,
+"it_sum": 3949,
+"spread_max": 0.0,
+"n_y": 1201,
+"y1": 0.000131578947368427,
+"warm": true,
+"per_step": false,
+"spread_last": 3.538660794130087e-10,
+"converged_flag": true
+}
+],
+"sec": 1.1
+},
+"Result 52|sim|plane_wake": {
+"result": {
+"S": 0.06630126256393336,
+"conv": false,
+"S_min": 0.06630110404530423,
+"S_max": 0.06630137012618481,
+"n_last": 10,
+"_sec": 8656.4
+},
+"records": [
+{
+"loop": "unify.symmetric",
+"cap": 9000,
+"tol": 1e-06,
+"calls": 1,
+"solves": 1,
+"at_cap": 1,
+"it_max": 9000,
+"it_sum": 9000,
+"spread_max": 4.013211393757713e-06,
+"n_y": 6000,
+"y1": 0.002,
+"warm": true,
+"per_step": false,
+"spread_last": 4.013211393757713e-06,
+"n_xi_used": 6000
+},
+{
+"loop": "brentq",
+"cap": 1000,
+"tol": 1e-12,
+"calls": 1,
+"solves": 9000,
+"at_cap": 0,
+"it_max": 14,
+"it_sum": 126000,
+"spread_max": 0.0,
+"per_step": false,
+"spread_last": 0.0
+}
+],
+"sec": 8656.4
+},
+"Result 52|sim|round_jet": {
+"result": {
+"S": 0.05332677834029915,
+"conv": false,
+"S_min": 0.05332677834029872,
+"S_max": 0.05425736410181396,
+"n_last": 10,
+"_sec": 9807.2
+},
+"records": [
+{
+"loop": "unify.symmetric",
+"cap": 9000,
+"tol": 1e-06,
+"calls": 1,
+"solves": 1,
+"at_cap": 1,
+"it_max": 9000,
+"it_sum": 9000,
+"spread_max": 0.01730904811924803,
+"n_y": 6000,
+"y1": 0.002,
+"warm": true,
+"per_step": false,
+"spread_last": 0.01730904811924803,
+"n_xi_used": 6000
+},
+{
+"loop": "brentq",
+"cap": 1000,
+"tol": 1e-12,
+"calls": 1,
+"solves": 9000,
+"at_cap": 0,
+"it_max": 16,
+"it_sum": 134985,
+"spread_max": 0.0,
+"per_step": false,
+"spread_last": 0.0
+}
+],
+"sec": 9807.2
+}
+},
+"values": {
+"Result 52": {
+"S:round_jet": [
+0.05332677834029915,
+"stop test not met"
+],
+"S:plane_wake": [
+0.06630126256393336,
+"stop test not met"
+],
+"S:mix0": [
+0.0630787751653652,
+""
+],
+"S:mix0.6": [
+0.07105851994920298,
+""
+],
+"S:mix0.9": [
+0.07207384063962151,
+""
+]
+}
+},
+"knob": [],
+"triggers": {
+"Result 52|sim|round_jet": [
+"S:round_jet: * persists in R1"
+],
+"Result 52|sim|plane_wake": [
+"S:plane_wake: * persists in R1"
+],
+"Result 52|mix|0.0": [
+"S:mix0: |d(R2y,B)| > 2%"
+],
+"Result 52|mix|0.6": [
+"S:mix0.6: |d(R2y,B)| > 2%"
+],
+"Result 52|mix|0.9": [
+"S:mix0.9: |d(R2y,B)| > 2%"
+]
+}
+}
