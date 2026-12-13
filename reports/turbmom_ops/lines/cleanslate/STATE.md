@@ -94,3 +94,36 @@ scripts changed only for C1-C7:
 Crash tests on fake data only; nothing run on DNS data or R1's fields. Novelty at standard depth: torque as a target
 N1; scoring closures by T N2. Owner rule "message economy" adopted: messages carry SHA + verdict + ask, and details
 go here.
+
+## 2026-12-13: R108 run, STOPPED at R1 (frozen stop rule)
+
+- `r108/r1_manufactured.log` was run once from the scripts at 6805b23. The log is committed as produced; no JSON was
+  written.
+- **STOP: E1 > 0.02.**
+
+  | Sharpness | Region | E1 median | Stress route vs exact | Vorticity route vs exact |
+  |---|---|---|---|---|
+  | a = 3 | shear | 0.104 | 0.005 | 0.106 |
+  | a = 3 | recirc | 0.114 | 0.009 | 0.113 |
+  | a = 8 | shear | 0.288 (2 cases) | 0.058 | 0.347 |
+  | a = 8 | recirc | 0.056 (13 cases) | 0.010 | 0.060 |
+
+  - The excess is in the **vorticity route** (r108 identity code), not the frozen tool.
+  - Reading (not tested): the convective edge fluxes are about 10-20 times the net torque (the discriminator's
+    cancellation), and Ω needs V,x from three columns about 0.2 H apart. A 1-3% truncation error in Ω therefore
+    becomes 10-35% of the net. At this column spacing the identity is truncation-limited even on smooth fields.
+  - E2 (0.33-0.59) and E3 (0.50-0.83) were also printed. E4 at s = 2 had too few cases.
+- **Crash after the stop:** the Coleman-layout manufactured field in r1 violates no-slip (U(0) = −0.6b). Its wall shear
+  never changes sign, so `coleman_cells` found no C_f zero (IndexError). This is a bug in r1's manufactured field,
+  outside the identity code. It did not change the outcome, since the stop was already reached on the hills.
+- Per the frozen rule: no R2, R3, controls or summary run. The one permitted fix may change only the identity code and
+  must be frozen and sent first. Fixing the Coleman field in r1 is outside C1-C7 and needs the judge.
+
+## 2026-12-13: R108 result text written (NULL); R110 drafted for GATE
+
+- R108 closes as a NULL under ruling (b): result section appended to R108_reservation.md (only r1 ran, log at e6efaa7;
+  E1 table; cause stated as a hypothesis; the Coleman manufactured field's no-slip violation was my bug). Awaiting
+  judge AUDIT.
+- R110 drafted: R110_reservation.md with r110/q1_truncation.py (stress-route truncation T_s on the alph10-9-3036
+  layout, semi-blind: R108 C3 medians 0.005-0.06 already seen) and r110/q2_code_to_code.py (R108 R3 without E_noise;
+  F = max(E_cc, T_s)). Nothing run. Awaiting GATE.
