@@ -19,6 +19,10 @@ run `turbmom-prior-art` before a derivation or audition and `turbmom-scout` when
 write the strategy review at every second heartbeat and tell the owner when nothing has moved for two reviews. The
 steps are in `reports/turbmom_ops/orchestration.md` under "Lines, scout and strategy review".
 
+When the architecture changes (a rule, lane, role, exam, scoring convention, a line's status, the bar), update every
+document that describes it in the same change: the checklist is in
+`reports/turbmom_ops/orchestration.md` under "When the architecture changes" (owner setting, 2026-12-13).
+
 ## Project agents (both runtimes)
 The same agents exist in both runtimes, generated from one source: `.claude/agents/<name>.md` (Claude Code) and
 `.codex/agents/<name>.toml` (Codex; written by `python tools/sync_agents.py`, never edited by hand). Their

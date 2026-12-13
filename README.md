@@ -54,15 +54,19 @@ To cite this work, use [CITATION.cff](CITATION.cff) (the "Cite this repository" 
 
 > **Caveat, 2026-12-12.** The wall-jet rows are under re-check: the marching solver's inner iteration does not converge at its default setting, and the scored wall-jet values change when it is made to ([diagnosis](reports/turbmom_ops/walljet_march_convergence.md)). The bar above still uses the old values. It will be recomputed when the re-check is judged, and it may go down. Findings that lean on the wall-jet spreading (the free-shear row of the table below) are open until then. A code inventory of every scored row ([inventory](reports/turbmom_ops/numerics_inventory.md)) also found that the two-grid check behind the bar does not change the grid for 22 of Result 61's 33 run rows, and that marched rows cannot carry the solver-stop flag. Those rows are not known to be wrong, but their convergence has not been tested; an audit of every scored row follows the wall-jet re-check.
 
-### Where it stands (2026-12-12)
+### Where it stands (2026-12-13)
 
-**No single rule covers the benchmark.** The best one, Result 61, is an algebraic mixing length with five constants
-fixed once:
+**No single rule covers the benchmark.** On 2026-12-13 an audit of the numerics (Results 106 and 109) restated the
+bar from 45% to 30%: 19 passes of the rule that led until then, Result 61, were not numerically converged and no
+longer count. Two rules now lead at 30.5% and 28.9% and cannot be told apart; neither is clearly ahead of the standard
+Spalart-Allmaras model (26%). The counts in this paragraph are the ones before the audit; the progress block above is
+the current reading. Result 61 is an algebraic mixing length with five constants fixed once:
 
 $$\ell = \kappa\, D\, d\, \tau^{p}\,(r/R)^{q}$$
 
-with one further constant for the edge of free shear layers. It passes 20 of 26 wall rows, 23 of 34 boundary-layer
-rows, 4 of 11 free-shear rows and none of the 5 separated-flow rows.
+with one further constant for the edge of free shear layers. Before the audit it passed 20 of 26 wall rows, 23 of 34
+boundary-layer rows, 4 of 11 free-shear rows and none of the 5 separated-flow rows; with only converged values
+counted it passes 20, 7, 1 and 0.
 
 ![Drag error of the stress-length principle, Spalart–Allmaras and k-ω across five wall flows](reports/figures/turbmom_scorecard.png)
 
@@ -104,6 +108,16 @@ README means every flow family on the benchmark.
 Because one family of rule kept hitting dead ends, the work now runs as several independent **research lines**, each
 built on a different foundation, competing on one scoreboard and sharing every fact (data, solvers, tested-and-failed
 ideas) at once. Rules: [lines.md](reports/turbmom_ops/lines.md). Standing: [scoreboard.md](reports/turbmom_ops/scoreboard.md).
+
+Three working rules were added on 2026-12-13:
+
+- **Standing screen.** Before a new foundation gets a session it must return, on paper or from a cheap script, its
+  prediction for a fixed set of measured targets ([entry_exam.md](reports/turbmom_ops/entry_exam.md)). The main one:
+  at the same local conditions, plane Couette flow carries about 1.8 times the channel's normal-stress difference.
+- **Session rotation.** A line lead is a role, not a long-lived session. Its memory is its branch, which opens with a
+  short hand-over; sessions are archived and restarted before they grow expensive.
+- **Message economy.** Sessions message each other only when the receiver must act or decide, in about 120 words;
+  details go in the branch.
 
 ![How an idea becomes a line and reaches the scoreboard: scout, requirements check, sketch lane, entry exam, claim lane, sealed set, turnover and strategy review](reports/figures/diagrams/lines.png)
 

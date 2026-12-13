@@ -30,6 +30,11 @@ sealed held-out sets, the judge and the scoreboard. Read `reports/turbmom_ops/li
   general use is reported to the coordinator the same day, for the ledger.
 
 ## Entry exam
+Before the entry exam, and before any sketch on a new foundation, pass the **standing screen**
+(`reports/turbmom_ops/entry_exam.md`, adopted 2026-12-13): state your foundation's prediction for the measured
+targets there (Couette over channel normal stresses at matched local state; the four stress ratios per flow), on
+paper or from a cheap script. The targets are data readings; passing them is a screen, not evidence.
+
 
 Before anything else reaches the claim lane, the foundation reproduces the plane channel and the pipe (mean profile
 and friction) on its own terms, as a verified log. Say plainly if it needs wall distance to do so.

@@ -236,6 +236,21 @@ are not repeated here. In practice:
 - **Strategy review** at every second heartbeat: [strategy_review.md](strategy_review.md), five questions, one
   recommendation, and a message to the owner under the conditions in lines.md.
 
+## When the architecture changes
+
+Owner setting, 2026-12-13. A change to how the work is organised is not done until every description of it agrees.
+In the same change, the coordinator walks this list and updates each file that mentions the thing changed:
+
+| What changed | Files to update |
+|---|---|
+| A rule, lane, role, exam or protocol | `AGENTS.md` (hard rules), `lines.md`, this file, `turbmom_session_brief.md`, the `turbmom-line-lead` and `turbmom-parent-orchestrate` skills (then `python tools/check_agent_setup.py`), `README.md` ("Several lines, one scoreboard", "How the research is run") and the diagram sources in `reports/figures/diagrams/*.mmd` with their rendered images |
+| A line opened, benched, restarted or re-chartered | `lines.json`, then `python tools/lines.py --write`; the README lines table; `RESTART.md`; `ideas/backlog.md` status |
+| The bar, the scoring convention or the benchmark | `verification.md`, `progress_benchmark.json`, then `python tools/progress.py --write` and `python tools/planner.py --write`; `progress_history.md`; README status section; `goal.md`; `CITATION.cff`; the scoreboard |
+| A requirement or the standing screen | `requirements.md`, `entry_exam.md`, `lines.md`, the line-lead skill |
+| Novelty ratings | `novelty.json`, then `python tools/novelty.py --write`; the counts quoted in the README |
+
+After the edits: `python tools/check_repo.py`, and search the repository for the old wording or the old number.
+
 ## Heartbeat (owner-approved 2026-12-11)
 A scheduled task ("turbmom research heartbeat", every 2 hours at :44 UTC) wakes the parent session. Each firing:
 first check CI (the latest `ci` run's `gate` on main and any open `ci-nightly` issue; see [ci.md](ci.md)): a red gate stops the line and is fixed before anything is merged;

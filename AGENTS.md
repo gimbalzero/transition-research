@@ -103,6 +103,13 @@ model family ([second_opinion.md](reports/turbmom_ops/second_opinion.md)).
   expensive on every turn. A line lead is a role whose memory is its branch (`STATE.md` opens with a HANDOVER of at
   most 60 lines); the coordinator archives and restarts lead sessions above about 150k tokens of context, after every
   third outcome, or when the owner asks. The coordinator's own hand-over is `reports/turbmom_ops/RESTART.md`.
+- Architecture changes update the documents in the same change (owner setting, 2026-12-13). Whenever the way the
+  work is organised changes (a rule, a lane, a role, an exam, the scoring convention, a line opened, benched or
+  re-chartered, the bar restated), the coordinator updates every place that describes it before the turn ends:
+  `README.md` (status section, lines table, diagrams and their `.mmd` sources), this file, `reports/turbmom_ops/lines.md`,
+  `orchestration.md`, `requirements.md` or `entry_exam.md` where they apply, the two role skills, `RESTART.md`,
+  `lines.json` with the regenerated `scoreboard.md`, `goal.md` and `CITATION.cff` when a quoted number changes. The
+  checklist is in [orchestration.md](reports/turbmom_ops/orchestration.md#when-the-architecture-changes).
 - Message economy (owner setting, 2026-12-13; full text in [lines.md](reports/turbmom_ops/lines.md)). Messages between
   sessions, and updates to the owner, cost tokens: send one only when the receiver must act or decide (a freeze
   needing an acknowledgement, an outcome, a blocked state, a disclosed deviation, a fact needed now, or an item on the
