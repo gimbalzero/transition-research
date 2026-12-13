@@ -502,3 +502,18 @@ all of `vv`. Limits: one flow type; the wall-normal wavenumber is not in these s
 `k_x^2/k^2` in three dimensions) is still not evaluated; the logarithmic layer at these Reynolds numbers is short.
 The stream-elongated, wall-attached shape of the stress carriers is well known (Townsend; del Álamo et al. 2004); the
 measurement is not new.
+
+## Stress-carrier shape from the linearised equations (`LINSHAPE_FREEZE.md`, `fp26`, `fp27`): FAIL
+Linearised Navier-Stokes about the measured mean, damped by the mean-flow eddy viscosity (H1) and forced by white
+noise (H2), stationary covariance from a Lyapunov equation (H3); no constant tuned. Predictions committed (e1b232e,
+89d1c85) before the blind spectra (Re_tau 186 planes 3-7, Re_tau 2003 planes 3-7, y+ 14 to 93) were opened.
+Result: 0 of 10 planes have both `a_uv` and `m_uv` within 20%. Self-check 2 also fails (N 128 against 192 at
+Re 2003 differ by up to 27%); self-checks 1 (Orr-Sommerfeld, 1e-9) and 3 (residual 2e-11) pass.
+What the comparison shows: below y+ 40 the measured carriers are streamwise-uniform (`a_uv` 0.00 to 0.05; measured
+`-uv/vv` 1.0 to 2.4), the model gives `a_uv` 0.20 to 0.25 and `-uv/vv` 0.1 to 0.5; the model's `vv` sits at scales
+3 to 4 times too small (`m_vv`), because white forcing feeds every scale equally. Only at Re 186, y+ 63 to 93 is
+`a_uv` close (+25%, -5%), and there the size misses by about 20%.
+Assumption that broke: H2 (the nonlinear term is not white; it is concentrated at the energetic scales), with H1 not
+separately tested. Prior art says the same (Zare, Jovanović & Georgiou 2017: white forcing cannot reproduce the
+channel's second-order statistics; coloured forcing is needed, and its colour is the unknown). So computing the shape
+from linear dynamics moves the unknown into the forcing spectrum: the same single unknown again.
