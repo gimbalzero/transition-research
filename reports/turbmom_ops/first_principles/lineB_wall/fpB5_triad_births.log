@@ -20,3 +20,14 @@ triad births, straight shear (base grid):    s   lambda   uu/q2   vv/q2   ww/q2 
     1.8  0.0684  0.395  0.279  0.325  0.033   42
     1.9  0.0664  0.391  0.283  0.326  0.032   42
     2.0  0.0644  0.387  0.287  0.327  0.031   42
+T3 births positive semi-definite at s*: smallest eigenvalue -2.4e-16 of the mean trace: PASS
+T4 s* = 1.2 (interior: True; refined grid picks 1.1); largest change on refinement of a ratio or of the foot ratio 1.6e-02: FAIL
+B5-a straight shear at s* = 1.2, lambda 0.0778: uu/q2 0.436 (-17%), vv/q2 0.243 (+29%), ww/q2 0.321 (+12%), -uv/q2 0.039 (-72%)  (Tavoularis & Corrsin 0.526, 0.188, 0.287, 0.139; limit 15%)
+B5-b wall foot: rho_ww/rho_uu over the window 0.782 (refined 0.788); measured 0.465; error +68% (limit 30%); at c = 1e-3: 0.776
+reported, not scored:
+   same foot with isotropic births (LOOP4 population, s = 0.45): window 1.009, c = 1e-3 1.016
+   triad births at s = 0.45: ratios 0.552, 0.075, 0.373, 0.012, lambda 0.0232; foot ratio window 0.547
+   shape of the births at s*: share of born energy in uu, vv, ww = 0.400, 0.287, 0.313; birth rate per direction, max/min = 1.3; mean hazard 1.176
+   LOOPB4 operator with these births (damping 0.627 |dU/dy|): slope ratio ww/uu = 0.848 (isotropic births gave 1.07)
+VERDICT B5-a (straight shear): FAIL
+VERDICT B5-b (wall foot): FAIL

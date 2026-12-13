@@ -192,3 +192,11 @@ converged. Maximum growth at `s* = 1.2` (interior), growth rate 0.078, ratios 0.
   is NOT excluded and must be checked by an independent evaluation of `F` for one anisotropic test population before
   Q1/Q2 are blamed. If the code is right, the candidates are Q2 (equal-sided triangles for sheared modes) and Q3
   (LOOP4 removal rate kept while the births changed); LOOP8's simpler form did not lose the stress (0.127).
+
+**LOOPB5 finished at 10:54 UTC; the log is now COMPLETE and supersedes the paragraph above. Verdict as frozen: FAIL**
+(B5-a FAIL, B5-b FAIL; T1-T3 pass, T4 fails: the refined grid picks `s* = 1.1`, not 1.2; refinement change 1.6%).
+- B5-a: `-uv/q^2` 0.039 (-72%), `vv` +29%, `uu` -17%, `ww` +12% against a 15% limit.
+- B5-b: foot ratio `ww/uu` 0.782 over the window (refined 0.788) against 0.465 (+68%, limit 30%). Isotropic births in
+  the same code give 1.009. So derived births move the ratio the right way (1.01 to 0.78; 0.55 at `s = 0.45`; 0.85 in
+  the LOOPB4 operator against 1.07) but not far enough, and at the price of losing the straight-shear state.
+- The possible coding error in `births` (above) is still unchecked; no assumption is named as broken until it is.
