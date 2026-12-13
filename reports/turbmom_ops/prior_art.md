@@ -468,3 +468,5 @@ by energy. **Known failure of this family:** the streamwise stress is strongly o
 spanwise stresses under-predicted (peak u_rms/v_rms 13.9 in the minimal quasi-linear model against 2.67 in DNS). Not
 found: one constant across channel and Couette, an energy-closed amplitude in a wall flow, or any
 Couette-against-channel normal-stress comparison: **N2**.
+
+**D54 AFTER.** [Independent search](prior_art_reports/D54_after.md), shallow N2 for the comparison. Algebra N1. No BEFORE rating located.

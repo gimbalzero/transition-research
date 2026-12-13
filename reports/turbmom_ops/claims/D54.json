@@ -1,0 +1,198 @@
+{
+ "id": "D54",
+ "source": "reports/turbmom_derivations.md#D54",
+ "coverage": {
+  "status": "partial",
+  "missing": "the membership table of section 3 (paper only); the M2/M3 verdict lines and the reported pipe/boundary-layer rows (in the log, not listed as claims); judge review"
+ },
+ "claims": [
+  {
+   "id": "D54.E1",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "E1: (|S|, |Omega|, k, eps, nu) form exactly three dimensionless groups (rank of the dimension matrix 2, null space of dimension 3); S k/eps, Omega k/eps and k^2/(nu eps) lie in it (residuals printed as [0, 0]).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d54_class_algebra.log",
+     "match": "number of groups (?P<v>{NUM})",
+     "count": 1,
+     "equals": 3,
+     "tol": 0
+    }
+   ]
+  },
+  {
+   "id": "D54.E2",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E2: in fully developed plane parallel shear |S| = |Omega| = |dU/dy|, so Omega k/eps = S k/eps.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d54_class_algebra.log",
+     "match": "E2 Omega k/eps - S k/eps = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D54.E3",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E3: hemitropy (rotation by pi about z) forces b13 = b23 = 0 for any 2-D mean flow; the other components are unconstrained.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d54_class_algebra.log",
+     "match": "E3 F\\(s,w\\) = Rz F\\(s,w\\) Rz\\^T requires: .* other components unconstrained: (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D54.E4",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E4: in 2-D the deviator of w^2 is proportional to that of s^2, sw + ws = 0, and {s, sw - ws, s^2 - tr(s^2) I/3} spans the symmetric traceless tensors allowed by E3 when s != 0 and w != 0 (determinant -4c(a^2+b^2)^2/3).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d54_class_algebra.log",
+     "match": "E4 w\\^2-dev \\+ c\\^2/\\(a\\^2\\+b\\^2\\) \\* s\\^2-dev zero: (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D54.E5",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "E5: in aligned positive parallel shear every member of class C has b = b(sigma, Re_t[, P/eps]); N/k = -2 sigma^2 G2 (components printed by the check script)."
+  },
+  {
+   "id": "D54.E6",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E6: for nonzero signed sigma = Uprime k/eps, P/eps = -2 b12 sigma, hence -uv/k = (P/eps)/sigma exactly; matching sigma and P/eps fixes -uv/k.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d54_class_algebra.log",
+     "match": "E6 \\(-uv/k\\) - \\(P/eps\\)/sigma = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D54.E7",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E7: under y -> -y (rotation by pi about x) the normal anisotropies are even and b12 is odd in dU/dy.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d54_class_algebra.log",
+     "match": "E7 Rx S\\(g\\) Rx\\^T - S\\(-g\\) zero: (?P<v>\\S+);",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D54.E8",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E8: the weak-equilibrium ARSM with LRR-IP pressure-strain is a member; its self-consistency residual is 0 and N/k = 2 pi (1 - C2)/(C1 + pi - 1).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d54_class_algebra.log",
+     "match": "E8 consistency residual with sigma\\^2 = pi/\\(gamma \\(a22\\+2/3\\)\\): (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D54.T1",
+   "kind": "assumption",
+   "statement": "T1: the tabulated DNS eps is the dissipation of the same k on the same sample to about +-5% (Pirozzoli Couette excluded as digitised)."
+  },
+  {
+   "id": "D54.T2",
+   "kind": "assumption",
+   "statement": "T2: single-point statistics are converged; Couette very-large-scale rolls are box-sensitive (control: LM 20pi vs 100pi, HO 16pi x 6pi)."
+  },
+  {
+   "id": "D54.T4",
+   "kind": "assumption",
+   "statement": "T4: within the match tolerances (5% sigma, 0.05 P/eps, 10% Re_t) a member's b changes by less than the same-flow floor."
+  },
+  {
+   "id": "D54.T5",
+   "kind": "assumption",
+   "statement": "T5: the same-flow spread at matched state measures noise plus any non-class physics within one flow."
+  },
+  {
+   "id": "D54.O1",
+   "kind": "observation",
+   "statement": "At matched (Sk/eps within 5%, P/eps within 0.05) the Couette/channel N/k ratio on the counted blind HO2000 pairs is 1.48-1.53.",
+   "data": [
+    "data/wall_budget_dns/channel_lee_moser",
+    "data/channel_dns",
+    "data/couette_dns_lee_moser2018",
+    "data/couette_dns",
+    "data/couette_budget_hoyas2024"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d54_matched_state.log",
+     "match": "  D      M2 \\S+ +-> HO2000 +n +\\d+ \\(.*\\)  rho N/k (?P<v>{NUM})",
+     "count": 3,
+     "min": 1.47,
+     "max": 1.54
+    }
+   ]
+  },
+  {
+   "id": "D54.O2",
+   "kind": "observation",
+   "statement": "Couette-Couette controls at matched (Sk/eps, P/eps): rho 0.94-0.98 (box 20pi/100pi and Re_tau 500/2000).",
+   "data": [
+    "data/wall_budget_dns/channel_lee_moser",
+    "data/channel_dns",
+    "data/couette_dns_lee_moser2018",
+    "data/couette_dns",
+    "data/couette_budget_hoyas2024"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d54_matched_state.log",
+     "match": "  ctrl   M2 LMC500-\\S+ +-> \\S+ +n +\\d+ \\(.*\\)  rho N/k (?P<v>{NUM})",
+     "count": 3,
+     "min": 0.93,
+     "max": 0.99
+    }
+   ]
+  },
+  {
+   "id": "D54.O3",
+   "kind": "observation",
+   "statement": "E6 identity on the data: max relative residual of -uv/k - (P/eps)/sigma over all band points is at round-off.",
+   "data": [
+    "data/wall_budget_dns/channel_lee_moser",
+    "data/channel_dns",
+    "data/couette_dns_lee_moser2018",
+    "data/couette_dns",
+    "data/couette_budget_hoyas2024"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d54_matched_state.log",
+     "match": "max relative residual over all band points: (?P<v>{NUM})",
+     "count": 1,
+     "min": 0,
+     "max": 1e-12
+    }
+   ]
+  }
+ ]
+}

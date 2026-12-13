@@ -719,6 +719,22 @@
    "rating": "N2",
    "nearest": "Gupta et al. 2021 (forcing proportional to the eddy dissipation, Cess eddy viscosity, channel, amplitude free); DelSole 2001 (energy conservation fixes forcing and dissipation up to one amplitude, quasigeostrophic)",
    "difference": "forcing amplitude closed by energy conservation with variance proportional to the local dissipation in a wall flow, one constant across channel and Couette, scored on one-point N/k; no Couette-against-channel stress comparison from a stochastic linear model was found"
+  },
+  {
+   "item": "D54",
+   "kind": "observation",
+   "title": "Channel and Couette normal stress at approximately matched state",
+   "stage": "after",
+   "date": "2026-12-13",
+   "commit": "83db171",
+   "rating": "N2",
+   "confidence": "low",
+   "depth": "shallow",
+   "read_in_full": 0,
+   "nearest": "Hoyas & Oberlack (2024), Couette intensities and comparison with Poiseuille flow",
+   "difference": "Matched-state normal-stress ratios with same-flow controls and absent Re_t overlap; nearest work not excluded",
+   "report": "reports/turbmom_ops/prior_art_reports/D54_after.md",
+   "second_check": null
   }
  ],
  "owed": [

@@ -33,4 +33,4 @@ Gain = expected bar points (p_success × the weight of the rows the item, or the
 |---|---|---|---|---|---|
 | `sep-cylinder-law`: Law test: circular cylinder Re_D 3900 recirculation length L_r/D | law | 0.75 | 6 | 0.125 | opens rows in 'Separated flows: stall, bluff bodies' directly; p 0.15: URANS of the cylinder is sensitive to the closure's wake spreading, a failing family; waits on urans |
 
-Done: apg-inner-outer-law, apg-saturation-law, capW-kkh, couette-re-source, kkh-moving-score, parnaudeau2008, r61-gridcheck, r61-heldout-attrib, r99-reverse, rans2d, rans2d-curvilinear, scorecard-k, sep-bench-v2, vault-first-seal. Dropped: none.
+Done: apg-inner-outer-law, apg-saturation-law, capW-kkh, couette-re-source, d54-local-state, kkh-moving-score, parnaudeau2008, r61-gridcheck, r61-heldout-attrib, r99-reverse, rans2d, rans2d-curvilinear, scorecard-k, sep-bench-v2, vault-first-seal. Dropped: none.

@@ -82,3 +82,9 @@ is used.
 | 59 | The marched wall-jet values on the scorecard are converged solutions of each model's equations | numerics, not physics: each marching step is solved to a fixed point | Rounding alone does not move pass or fail (diagnosis, not a committed log) | The per-step Picard iteration of `walljet.march` hits its cap in most steps and the scored values change with the cap; y_m is read at a grid node ([diagnosis](../walljet_march_convergence.md), not a committed log) | **BROKEN (R105, verdict 3 NON-UNIQUE, judge AUDIT UPHELD WITH LIMITS):** under the frozen-site convention Cb the converged march has two states on G0 (soft S 0.0762 from the inflow, sharp S 0.0676 from the cap-40 state); the values are not outer-grid converged either. Whether the second state is a plain-site fixed point or a site-convention effect (R3) is not decided |
 
 | 60 | Every value behind the README bar (other than the wall jet, assumption 59) is a converged solution of its model's equations on its grid | numerics, not physics: the scorecard's `*` and `†` flags test convergence | Most loops stop on their own tolerance far below their caps (inventory, scratch counts, not a committed log) | Committed `turbmom_scorecard_mlconv.log`: Result 61 mixing layers move about 14% at n 2401; `†` does not change the grid for 22 of Result 61's rows and marched rows never carry `*` ([inventory](../numerics_inventory.md)) | **under test: R106 reserved** |
+
+### D54
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 61 | Stress anisotropy in parallel shear is local in (Sk/ε, P/ε[, Re_t]) | Local equilibrium of the stress budget | D54, seven approximate M2 matches | Transport, wall distance or nonlocal terms could matter. Three miss 2F and M3 has no matches. | PARTIAL, unresolved |

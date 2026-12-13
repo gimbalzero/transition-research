@@ -717,3 +717,5 @@ Next: R106 replay, judge AUDIT and merge, then the judged rescoring.
 5. Data: session ending ...kynkxU, branch `data/turbmom-separated-budgets`, surveys and commits open separated-flow datasets that could grade a stress rule.
 
 **Status note, 2026-12-13 02:05 UTC (pause and hand-over).** The owner paused this coordinator to hand the work to Codex. State, work in flight and next steps are in [HANDOVER.md](HANDOVER.md). Five sessions were told to finish their frozen runs, push and stop; the heartbeat is disabled; the separated-flow data session is archived (data merged, fact 55).
+
+**2026-12-13.** D54 at 83db171 replayed and judged PARTIAL. Assumption 61 remains open. Both jet comparisons retain scope limits. R109 upheld under the retrospective reading.

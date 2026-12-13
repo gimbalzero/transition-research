@@ -59,3 +59,4 @@ when the owner runs it; until its report exists an item is "judged, second opini
 | D45 | SOUND WITH LIMITS | SOUND WITH LIMITS (b0c43c6) | Strict bounds per solution. Composite Lipschitz condition governs. |
 | D48 | SOUND WITH LIMITS | UNSOUND for unrestricted §10 (7d779c8) | Jet ordering stands with limits. Identical equations alone give equal sets, not equal selected rates. Replay incomplete. |
 | D51 | SOUND WITH LIMITS | SOUND WITH LIMITS (7d779c8) | Conditional on the continuation hypothesis W, axis A and monotonicity M. |
+| D54 | SOUND WITH LIMITS | SOUND WITH LIMITS (83db171) | Aligned exact inputs only. PARTIAL, no class exclusion. |

@@ -1,6 +1,6 @@
 {
   "note": "Hand-maintained queue of candidate work items for tools/planner.py. p_success and cost_hours are ESTIMATES made when the item was written (basis on one line); they are not results. Update after every merge: set status, add evidence, revise p and cost from what was learned, then run `python tools/planner.py --write`. blocks: list of {family, rows: [row-group names from progress_benchmark.json]} or {family, fraction: share of that family's rows} (fraction is for a family whose rows are not frozen yet). depends_on: ids that must be done first.",
-  "updated": "2026-12-11",
+  "updated": "2026-12-13",
   "items": [
     {
       "id": "rans2d",
@@ -461,6 +461,21 @@
       "evidence": [
         "reports/turbmom_results/scorecard_k.md",
         "validation/turbmom_scorecard_k.log"
+      ]
+    },
+    {
+      "id": "d54-local-state",
+      "title": "Compare parallel normal stresses at matched state (D54, partial)",
+      "kind": "assumption-test",
+      "families": [],
+      "blocks": [],
+      "p_success": 0,
+      "p_basis": "Completed diagnostic. No exclusion and no direct score gain.",
+      "cost_hours": 1,
+      "depends_on": [],
+      "status": "done",
+      "evidence": [
+        "reports/turbmom_ops/judge/D54_derivation.md"
       ]
     }
   ]
