@@ -547,3 +547,10 @@ as confinement would. The remaining b33 error (+76%) is not resolved: the integr
 from St 8 to 14), so it may still be the box, or C2. With the larger box, 5 of the 6 frozen criteria pass; b33 fails.
 The earlier frozen verdict on the small run is unchanged (FAIL; self-check 3 failed, and self-check 5 was not run).
 Screen-grade; not blind (the DNS was seen before the freeze); not evidence for a law.
+
+## Owner rule (2026-12-13): paper before any simulation
+
+No simulation runs (in particular none taking hours) until a pen-and-paper derivation is complete end to end:
+equations, mathematics and physics, every step exact or a named assumption. The box-doubling run and the speed-ups
+are shelved. Part 1 of the channel derivation: `DERIV_CHANNEL_CLOSURE.md`. Its finding: the chain is exact up to the
+third cumulant, and the eddy-damping assumption C2 has no derivation next to a wall; next is an LRA derivation of it.

@@ -1,0 +1,121 @@
+# Derivation (paper only): carrying the eddy-damped closure from uniform shear to the channel
+
+Status: draft, part 1 of an end-to-end derivation. Owner rule (2026-12-13): no simulation runs until a pen-and-paper
+derivation is complete end to end. This file is pen and paper only. Every step below is labelled **exact** (it follows
+from the Navier-Stokes equations and the definitions) or **assumption** (it is a choice, and can be wrong). Details
+marked "from memory, unverified" have not been checked against the source.
+
+## 0. What would count as "end to end"
+
+A chain from the incompressible Navier-Stokes equations and the no-slip walls to a number for the channel (for example
+the log-law slope 1/kappa, or the friction factor at a given Reynolds number). Each link must be exact or a named
+assumption with no constant fitted to the channel. One honest limit is stated now: a closure is an assumption by
+definition. No derivation can prove on paper that a closure is right. It can only (a) show that every other step is
+exact, (b) give a prediction before it is checked, and (c) show the closure is consistent with the exact limits that
+are known.
+
+## 1. Exact equations
+
+Channel of half-height h. Mean flow U(y) in x; x and z are homogeneous; walls at y = +-h. Units are u_tau and h.
+
+**E-a (mean balance, exact).** Averaging the x-momentum equation over x, z and t, then integrating once in y, gives
+
+    nu U'(y) - <uv>(y) = u_tau^2 (1 - y/h).
+
+**E-b (fluctuations without pressure, exact).** Fourier transform in x and z with wavenumber k = (kx, kz) and
+|k|^2 = kx^2 + kz^2. Let Delta = D^2 - |k|^2, with D = d/dy. Write the wall-normal velocity as v and the wall-normal
+vorticity as eta = i kz u - i kx w. Then
+
+    d/dt (Delta v) = [ -i kx U Delta + i kx U'' + nu Delta^2 ] v + N_v,
+    d/dt eta       = [ -i kx U + nu Delta ] eta - i kz U' v + N_eta,
+    v = Dv = eta = 0 at y = +-h.
+
+Here N_v = -|k|^2 n_y - D(i kx n_x + i kz n_z) and N_eta = i kz n_x - i kx n_z. The forcing is
+n_i = -d_j(u_i u_j - <u_i u_j>), the transform of the nonlinear term. The pressure has been removed exactly. Write the
+state as psi_k(y) = (v, eta). The two lines then read d psi_k/dt = A_k psi_k + f_k. A_k is the Orr-Sommerfeld/Squire
+operator, and it depends on U.
+
+**E-c (structure of the forcing, exact).** f_k(y) = sum over p + q = k of B_kpq[psi_p(y), psi_q(y)]. B is bilinear and
+contains derivatives in y up to second order. It is **local in y**: it couples the two modes at the same height. The
+velocities (u, w) are recovered from (v, eta) by an exact algebraic relation at each k.
+
+**E-d (second moment, exact, unclosed).** Let C_k(y, y') = <psi_k(y) psi_k(y')^*>. Then
+
+    dC_k/dt = A_k C_k + C_k A_k^dagger + T_k + T_k^dagger,
+    T_k(y, y') = sum_{p+q=k} B_kpq acting on S_kpq(y, y; y'),
+    S_kpq(y1, y2; y3) = <psi_p(y1) psi_q(y2) psi_k(y3)^*>    (the third cumulant).
+
+The Reynolds shear stress <uv>(y) is an exact linear functional of the diagonal C_k(y, y). So E-a and E-d together form
+one exact loop: U sets A_k, A_k evolves C_k, and C_k sets <uv> and hence U. The only unknown is S. In a statistically
+steady channel, dC/dt = 0.
+
+**E-e (third cumulant, exact, unclosed).** S obeys
+
+    dS/dt = (A_p (x) 1 (x) 1 + 1 (x) A_q (x) 1 + 1 (x) 1 (x) A_k^*) S + Q[C, C] + K4.
+
+Each A acts on its own height variable. Q[C, C] is a sum of products of two second moments (the quasi-normal part of
+the fourth moment, after B is applied). K4 is the fourth cumulant.
+
+**Exact limit.** Setting S = 0 except for its interactions with the mean flow gives the second-order cumulant
+truncation, CE2. This is the statistical form of the restricted nonlinear (RNL) model. That model is on record at
+kappa approx 0.77 against the measured 0.39-0.41 (RNL kappa from memory, unverified). Dropping S therefore fails, and
+the triad transfer between eddy sizes is needed.
+
+## 2. The closure (the assumptions)
+
+- **C1, quasi-normality.** K4 = 0 in E-e. This is known to fail on its own: it gives negative energy spectra (Ogura
+  1963, from memory, unverified). C2 is what repairs it.
+- **C2, eddy damping.** K4 is replaced by -mu S. In homogeneous isotropic turbulence, mu is the sum of three rates
+  eta(k) + eta(p) + eta(q), with eta(k) = nu k^2 + lambda (int_0^k p^2 E dp)^(1/2). lambda = 0.4918 is fixed by the
+  Kolmogorov constant (fp28, PASS). **In the channel, C2 has no derivation.**
+  - mu would have to be an operator in three height variables.
+  - The spectrum E(k) is not defined at one height: it needs a choice of local wavenumber, and k_y does not exist near
+    a wall.
+  - The choice of mu's form is freedom that the data could tune, even if lambda stays fixed.
+- **C3, Markovianisation.** S is replaced by its steady value under the current C. This means solving
+  (A_p (+) A_q (+) A_k^* - mu) S = -Q[C, C] for each triad, a Sylvester-type equation in three height variables.
+
+## 3. What the paper already shows (before any run)
+
+1. **The exact part is complete and closed except for S** (E-a to E-e). This is solid and standard.
+2. **The only defensible closure step that carries over is C1 + C3. C2 has to be invented for walls.** In uniform shear
+   there is no height, so C2 is the homogeneous form and the constant comes from the Kolmogorov constant. That is the
+   only reason the uniform-shear run had no free choice. In the channel there is a free choice: the form of mu(y1, y2,
+   y3; k, p, q). That violates "no adjusting per case" unless the form follows from something exact. The candidate is
+   the Lagrangian renormalised approximation (Kaneda 1981/1986; Ariki 2019 two-scale LRA, from memory, unverified). It
+   derives the damping as a response function rather than choosing it. **The next paper step is whether the LRA
+   response equation can be written in a channel without new choices.**
+3. **Size.** Each triad needs S on three height variables: N_y^3 unknowns. With N_y = 64 and 32 x 32 wall-parallel
+   modes there are about 10^6 triads x 2.6 x 10^5, about 3 x 10^11 unknowns. That is not computable as written. A
+   reduction is needed, for example keeping only the r leading eigenmodes of each C_k, which gives r^3 per triad. That
+   is a numerical approximation, and it is testable by convergence in r.
+4. **The uniform-shear result does not transfer directly.** Uniform shear grows without end: P/eps is about 1.5-1.7,
+   and the eddy size grows in time. The log layer is in balance (P/eps = 1, constant stress), with eddy size limited by
+   the distance y to the wall. The wall-limited size enters only through the boundary conditions in E-b. kappa is
+   therefore not a number the homogeneous calculation can give. It has to come from the inhomogeneous problem.
+5. **A possible pen-and-paper route to kappa, not yet derived.** In the log layer, take nu -> 0 and constant stress
+   u_tau^2. Then E-a to E-e under C1-C3 may be invariant under the scaling y -> c y, k -> k / c, U' -> U' / c. If so,
+   U' = u_tau / (kappa y) follows exactly. kappa becomes the eigenvalue of a self-similar problem in one variable, a
+   much smaller problem than the full channel. Whether the scaling holds depends on the form of C2 (section 2). This
+   has to be shown, not assumed. A similar eigenvalue route for a different model (LOOP14) found no root, and that
+   failure is on record.
+
+## 4. Verdict so far, and the next paper steps
+
+Not solved. The chain is exact up to the third cumulant. The step that carries the physics, C2 (how the triple
+correlations lose memory next to a wall), has no derivation yet. Next, all on paper, in order:
+
+- (i) LRA response function in a channel: can mu be derived with no new choice?
+- (ii) If yes: check the log-layer scaling invariance of the closed system and write down the eigenvalue problem for
+  kappa.
+- (iii) Check the exact limits:
+  - laminar (S = 0, A only);
+  - CE2/RNL (mu -> infinity);
+  - homogeneous shear far from walls (it must reduce to the fp29 equations);
+  - the realizability of C (C must stay positive).
+- (iv) Prior-art check of the inhomogeneous spectral closures (Bertoglio & Jeandel 1986 boundary layer; Laporta &
+  Bertoglio 1995; Besnard, Harlow, Rauenzahn & Zemach 1996; the eddy-damped CE3 work of Marston and coworkers; all from
+  memory, unverified).
+- (v) Only then a frozen prediction, and a judge in DERIVATION mode.
+
+If (i) fails, the route needs a new assumption at the wall, and it stops being a no-adjustment rule.
