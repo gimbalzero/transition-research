@@ -48,6 +48,10 @@ def measures(q, kx, kz, y, cut=1.0):
 
 if __name__ == "__main__":
     src = sys.argv[1]
+    tag = ""
+    if len(sys.argv) > 2:      # optional: planes as "re:j,re:j,..." and an output tag (used for the blind planes of fp26)
+        PLANES = [tuple(int(v) for v in t.split(":")) for t in sys.argv[2].split(",")]
+        tag = "_" + sys.argv[3]
     rows, dists = [], {}
     for re, j in PLANES:
         d = read(os.path.join(src, f"Re{re}.spe.j{j:02d}"))
@@ -68,9 +72,9 @@ if __name__ == "__main__":
             rows.append([re, j, d["y"], yplus, name, a, m, a34, m34, tot / norm, ref[v],
                          float(wq[:, 0].sum() / tot), float(wq[0, :].sum() / tot), d["nacum"]])
         print(f"Re {re} plane {j}: y/h {d['y']:.4f}, y+ {yplus:.0f} done", flush=True)
-    with open(os.path.join(OUT, "shape_measures.csv"), "w") as f:
+    with open(os.path.join(OUT, f"shape_measures{tag}.csv"), "w") as f:
         f.write("Re_tau,plane,y_over_h,y_plus,quantity,a,m,a_three_quarter_cut,m_three_quarter_cut,spectrum_sum_plus,"
                 "profile_value,fraction_at_kx0,fraction_at_kz0,nacum\n")
         for r in rows:
             f.write(",".join(str(x) if isinstance(x, (int, str)) else f"{x:.6g}" for x in r) + "\n")
-    np.savez_compressed(os.path.join(OUT, "shape_distributions.npz"), log_lo=LO, log_hi=HI, nbins=NB, **dists)
+    np.savez_compressed(os.path.join(OUT, f"shape_distributions{tag}.npz"), log_lo=LO, log_hi=HI, nbins=NB, **dists)

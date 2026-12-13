@@ -1,0 +1,25 @@
+self-check 1, Orr-Sommerfeld: c = 0.23752649 +0.00373967 i
+Re 180 N 64 ngeo 16: Re_tau 186.3, Lyapunov residual 9.1e-12
+  y/h 0.0891 y+   16.6: a_uv 0.1984 m_uv 2.674 | a_vv 0.382 m_vv 3.52 a_uu 0.207 m_uu 2.16 -uv/vv 0.479
+  y/h 0.1340 y+   25.0: a_uv 0.1834 m_uv 2.680 | a_vv 0.391 m_vv 4.93 a_uu 0.248 m_uu 3.02 -uv/vv 0.233
+  y/h 0.2270 y+   42.3: a_uv 0.1527 m_uv 2.196 | a_vv 0.399 m_vv 7.47 a_uu 0.307 m_uu 5.29 -uv/vv 0.117
+  y/h 0.3407 y+   63.5: a_uv 0.1502 m_uv 2.082 | a_vv 0.402 m_vv 10.79 a_uu 0.306 m_uu 7.99 -uv/vv 0.091
+  y/h 0.5000 y+   93.2: a_uv 0.1748 m_uv 2.399 | a_vv 0.405 m_vv 15.64 a_uu 0.323 m_uu 12.60 -uv/vv 0.077
+Re 180 N 96 ngeo 16: Re_tau 186.3, Lyapunov residual 2.3e-11
+  y/h 0.0891 y+   16.6: a_uv 0.1976 m_uv 2.674 | a_vv 0.380 m_vv 3.57 a_uu 0.212 m_uu 2.31 -uv/vv 0.473
+  y/h 0.1340 y+   25.0: a_uv 0.1824 m_uv 2.679 | a_vv 0.388 m_vv 4.95 a_uu 0.257 m_uu 3.17 -uv/vv 0.229
+  y/h 0.2270 y+   42.3: a_uv 0.1465 m_uv 2.166 | a_vv 0.397 m_vv 7.54 a_uu 0.293 m_uu 5.49 -uv/vv 0.113
+  y/h 0.3407 y+   63.5: a_uv 0.1480 m_uv 2.058 | a_vv 0.399 m_vv 11.00 a_uu 0.307 m_uu 8.66 -uv/vv 0.089
+  y/h 0.5000 y+   93.2: a_uv 0.1734 m_uv 2.372 | a_vv 0.401 m_vv 16.14 a_uu 0.318 m_uu 13.26 -uv/vv 0.074
+Re 180 N 64 ngeo 32: Re_tau 186.3, Lyapunov residual 9.1e-12
+  y/h 0.0891 y+   16.6: a_uv 0.1986 m_uv 2.614 | a_vv 0.382 m_vv 3.55 a_uu 0.208 m_uu 2.17 -uv/vv 0.478
+  y/h 0.1340 y+   25.0: a_uv 0.1835 m_uv 2.644 | a_vv 0.391 m_vv 4.93 a_uu 0.249 m_uu 3.01 -uv/vv 0.233
+  y/h 0.2270 y+   42.3: a_uv 0.1525 m_uv 2.183 | a_vv 0.399 m_vv 7.52 a_uu 0.307 m_uu 5.36 -uv/vv 0.117
+  y/h 0.3407 y+   63.5: a_uv 0.1500 m_uv 2.079 | a_vv 0.402 m_vv 10.81 a_uu 0.306 m_uu 8.04 -uv/vv 0.091
+  y/h 0.5000 y+   93.2: a_uv 0.1745 m_uv 2.399 | a_vv 0.406 m_vv 15.70 a_uu 0.323 m_uu 12.56 -uv/vv 0.077
+Re 2000 N 128 ngeo 16: Re_tau 2004.3, Lyapunov residual 4.1e-12
+  y/h 0.0072 y+   14.4: a_uv 0.2316 m_uv 2.564 | a_vv 0.392 m_vv 3.31 a_uu 0.236 m_uu 2.16 -uv/vv 0.497
+  y/h 0.0099 y+   19.9: a_uv 0.2209 m_uv 2.789 | a_vv 0.400 m_vv 4.37 a_uu 0.278 m_uu 2.84 -uv/vv 0.284
+  y/h 0.0152 y+   30.6: a_uv 0.2506 m_uv 3.207 | a_vv 0.398 m_vv 6.22 a_uu 0.342 m_uu 4.86 -uv/vv 0.143
+  y/h 0.0202 y+   40.4: a_uv 0.2588 m_uv 3.867 | a_vv 0.401 m_vv 7.86 a_uu 0.362 m_uu 6.68 -uv/vv 0.103
+  y/h 0.0300 y+   60.1: a_uv 0.2896 m_uv 3.365 | a_vv 0.417 m_vv 10.44 a_uu 0.449 m_uu 10.28 -uv/vv 0.067
