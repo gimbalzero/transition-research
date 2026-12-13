@@ -254,3 +254,59 @@ Only C1-C7 are changed; scripts and text otherwise as at ba0bd2f.
   the physical difference in reattachment between the two codes (4.39 against 5.03).
 - No 29-case median, no hill recovery region, no mode O.
 
+---
+
+# Result 108: NULL. Stopped at R1 by the frozen stop rule (2026-12-13)
+
+**Outcome.** R108 closes as a **null**. The coordinator ruled (b) on 2026-12-13. Screen-grade until the judge AUDIT.
+
+**What ran.**
+- Only `r108/r1_manufactured.py`, once, from the scripts at 6805b23 (cleared to run by the coordinator after diffing
+  against ba0bd2f).
+- Log: `r108/r1_manufactured.log`, committed as produced at e6efaa7. No `r1_manufactured.json` was written, because
+  the script crashed after the stop condition had been reached (below).
+- **Nothing else ran:** not R2, R3, the controls or the summary. No DNS value was read by any R108 script.
+
+**E1, the exact manufactured field, median over the 29 hill layouts:**
+
+| Sharpness | Region | Cases | E1 (E_noise) | Stress route vs exact (C3) | Vorticity route vs exact (C3) |
+|---|---|---|---|---|---|
+| a = 3 | shear | 29 | 0.104 | 0.005 | 0.106 |
+| a = 3 | recirc | 28 | 0.114 | 0.009 | 0.113 |
+| a = 8 | shear | 2 | 0.288 | 0.058 | 0.347 |
+| a = 8 | recirc | 13 | 0.056 | 0.010 | 0.060 |
+
+- Every E1 median exceeds the frozen 0.02 line, so the **stop rule fired**.
+- The C3 diagnostic places the excess in the **vorticity route**, the new identity code. The stress route of the
+  frozen tool is within 0.005-0.06 of the exact cell integral.
+- Also printed before the stop:
+  - E2 (1% δψ): 0.33-0.59.
+  - E3 (5% stress noise): 0.50-0.83.
+  - E4 (a = 8, s = 2): 3 recirculation cases and no shear cases, so no ratio is formed.
+- These are not graded, because R1 stopped.
+
+**Cause: a hypothesis, not a finding.**
+- The convective edge fluxes of a cell are about 10-20 times its net torque (the discriminator's cancellation
+  argument).
+- Ω needs V,x from three columns about 0.2 H apart.
+- A truncation error of 1-3% in Ω on the edges would therefore become 10-35% of the net.
+- This is consistent with E1 on smooth fields and with the large E2, but **it was not tested**. A higher-order Ω or
+  a finer layout would test it.
+
+**A bug in the R1 script, after the stop.**
+- The Coleman-layout manufactured field in r1 does not satisfy no-slip: U(0) = −0.6b(x). Its wall shear never
+  changes sign, `coleman_cells` found no C_f zero, and the script ended with an IndexError.
+- This is the line lead's error in r1, not in the identity code or the data.
+- It did not affect the outcome, because the stop had already fired on the hills.
+
+**What may be stated:**
+- The mean-vorticity flux identity, as implemented here on the committed hill column layout (columns about 0.2 H
+  apart), does not reproduce the exact cell torque of smooth manufactured fields to better than 5-35%.
+- It therefore **cannot serve as a consistency floor** for the torque tool at this layout.
+- The frozen tool's stress route is accurate to 0.005-0.06 on the same fields.
+
+**What may not be stated:** anything about the DNS data, about the noise of the DNS torque, about Coleman, or about
+any closure.
+
+**Null class:** "identity not fit at this column spacing" (§6, first null).
+

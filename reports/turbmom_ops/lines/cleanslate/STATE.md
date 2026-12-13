@@ -118,3 +118,12 @@ go here.
   outside the identity code. It did not change the outcome, since the stop was already reached on the hills.
 - Per the frozen rule: no R2, R3, controls or summary run. The one permitted fix may change only the identity code and
   must be frozen and sent first. Fixing the Coleman field in r1 is outside C1-C7 and needs the judge.
+
+## 2026-12-13: R108 result text written (NULL); R110 drafted for GATE
+
+- R108 closes as a NULL under ruling (b): result section appended to R108_reservation.md (only r1 ran, log at e6efaa7;
+  E1 table; cause stated as a hypothesis; the Coleman manufactured field's no-slip violation was my bug). Awaiting
+  judge AUDIT.
+- R110 drafted: R110_reservation.md with r110/q1_truncation.py (stress-route truncation T_s on the alph10-9-3036
+  layout, semi-blind: R108 C3 medians 0.005-0.06 already seen) and r110/q2_code_to_code.py (R108 R3 without E_noise;
+  F = max(E_cc, T_s)). Nothing run. Awaiting GATE.
