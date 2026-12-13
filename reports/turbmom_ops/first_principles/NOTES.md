@@ -292,3 +292,47 @@ confidence, shallow (one paper read in full).
 Consequence: nothing from today may be called new without reading Van Slooten & Pope (1997) and Weinstock (2013)
 in full. What today's work adds, if anything, is the absence of calibrated constants in LOOP4 and the explanation
 of when maximum growth applies (LOOP11), both untested beyond homogeneous shear.
+
+## Reading of Van Slooten & Pope (1997), pages 1085-1096 of 1085-1105 (2026-12-13)
+
+Read from the open copy on the authors' group site (scanned pages; the last nine pages, on axisymmetric expansion and
+the inhomogeneous extension, were not read). What the paper does, as far as read:
+
+- Exact rapid-distortion particles (velocity and unit wave vector), the same linear part as ours (their Eq. 34).
+- The non-rapid part is a **diffusion**: a continuous random walk of the wave vector on the sphere plus Langevin terms
+  on the velocity (Eqs. 50-62). It is not a replacement of whole modes.
+- The rates are constants times `epsilon/k` (`a_e`, `a_u`, `gamma`), "specified to yield good results" for the
+  asymptotic state of homogeneous shear (their words, p. 1093). The dissipation comes from a standard model equation
+  with `P/epsilon = 1.6` built in (Eqs. 63-64).
+- Homogeneous shear with frame rotation is shown only as energy growth for three rotation rates, described as
+  qualitatively right and quantitatively poor (p. 1094-1095).
+
+What was **not found** in the pages read: a rate chosen by maximum growth or by any parameter-free rule; a rate that
+depends on the wave-vector direction through the Reynolds stress (our LOOP4 form); whole-mode replacement with a closed
+renewal equation; a comparison with the Holloway-Tavoularis curved-shear data. So the earlier rating stands and is a
+little firmer: the linear core is known (N1); the selection rule, the stress-projected rate and the renewal form are
+not in this paper. Weinstock (2013) has still not been read in full, so nothing here is called new.
+
+## LOOP11: curved flow as an initial-value problem (frozen 488dc13; `fp15_curved_transient.py`)
+
+**Verdict as frozen: FAIL**, on a numerical self-check, not on the physics count. Screen-grade, not blind.
+
+- Cases: **5 of 6 pass** with the coupling form (rate `3 s n.R.n/q^2`, `s = 0.45` kept at its straight-shear value, no
+  input from the curved data other than the curvature and the strain time). A, B, C, D, F pass; all three destabilised
+  cases pass, which LOOP6 (maximum growth applied to the curved flow) failed outright. The shear-stress fraction follows
+  the measured rise under destabilising curvature (D: 0.141 to 0.177 against 0.148 to 0.186; F: 0.142 to 0.202 against
+  0.150 to 0.203).
+- Case E (strongest stabilising curvature, `Sc = +0.18`) fails: shear stress 0.031 against 0.064 (-51%), `vv` -25%. The
+  model's shear stress collapses faster than the measured one.
+- Self-checks: both spin-up states reproduce the renewal solutions within 2% (pass). The refinement check on case D gave
+  a 2.4% change against the frozen 2% (**fail**), so the frozen verdict is FAIL. A convergence diagnostic
+  (`fp15b_convergence.py`) was run afterwards to find out whether the step or the direction count is responsible; it
+  does not change the verdict.
+- Systematic: `vv/q^2` is low in every case (-9% to -25%); C's shear stress sits at -23%, close to the limit.
+- The uniform-rate form (reported, not scored) would pass 2 of 6; its `vv` is low by 21-28% throughout.
+
+**What this supports, with its limits.** The LOOP11 reading (over the short strain of these experiments the eddies keep
+the scrambling rate they had in straight shear; "maximum growth" is a long-time outcome, not a rule to apply locally) is
+consistent with five of six cases at a 25% tolerance, having seen the data before. It is not a pass.
+**Assumption that broke (case E):** that the rate stays fixed under strong stabilising curvature, or that isotropic
+re-injection is adequate when production nearly switches off; the test does not separate the two.
