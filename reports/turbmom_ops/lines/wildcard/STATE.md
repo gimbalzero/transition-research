@@ -14,7 +14,8 @@ KA x, K-res -)".
 - Also broken: A1. The channel's vv/(-uv) is 1.39, above the homogeneous-shear maximum of 1.21.
 - KD1 and KR miss only just (-10.1% and -10.6%).
 - Screen-grade: vv/(-uv) is 1.25-1.39 across channel, Couette and pipe in the log band. Kernel KP5 is not built.
-- Next: wait for the coordinator's ruling (line turnover or bench). Do not open a new idea.
+- Ruling (main 722011c): fact 53, screen-grade, not a ledger negative. HOLD: no new idea, no messages, until the
+  coordinator sends a scout charter as the turnover charter.
 
 **Entry condition for any new foundation** (coordinator, 00:43Z):
 - it returns both N = R11 - R22 and R12;
