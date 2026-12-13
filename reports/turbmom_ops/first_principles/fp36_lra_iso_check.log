@@ -1,0 +1,5 @@
+fp36: J0 = int v^(1/3) f dv = 1.0567;  response solved in 30 iterations (last change 5.8e-11)
+      g(s) at s = 0.5, 1, 2, 3: [0.8914, 0.6667, 0.2719, 0.0873]  Gaussian exp(-J0 s^2/2): [0.8763, 0.5896, 0.1208, 0.0086]
+      validation, EDQNM lam = 0.4918: K_o = 1.7262 (fp28: 1.7200), flux spread 0.11%
+      reply's two-time LRA (71)-(73): K_o = 1.7359, flux spread 0.09%  (reply claims 1.72; Kaneda's LRA 1.72)
+      finer quadrature (24 per octave, 24 Gauss): EDQNM 1.7202, LRA 1.7303; LRA change -0.32%
