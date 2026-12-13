@@ -60,8 +60,7 @@ and must get the coordinator's ack before running.
 8. **Message economy:** message the coordinator only when it must act; about 120 words; details go here. Every run
    order: declaration, then script committed, then SHA to the coordinator, then ack, then read the queue, then the
    single run, then output and outcome.
-9. **Re differs:** LMK 5100 against curved step 13700 and hill 10595. Say so with every crest/step comparison.
-
+9. **Re differs:** LMK 5100 against curved step 13700 and hill 10595. Say so with every crest/step comparison. 
 ---
 
 Kept by the line lead; the coordinator reads it at each strategy review. Newest entry first. Sketch-lane numbers in
