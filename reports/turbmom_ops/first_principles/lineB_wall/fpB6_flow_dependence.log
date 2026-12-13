@@ -1,0 +1,24 @@
+prediction: -uv/vv = 0.698 in every flow; differences between flows only away from the wall
+flow            file                               Re_tau   inner (pts)    outer (pts)   full window   status
+pipe            Pipe_profiles_Retau2000.dat          1955   0.743 (  3)    0.713 ( 13)   0.719 (+3.1%)   used as median
+pipe            Pipe_profiles_Retau3000.dat          3008   0.738 ( 13)    0.714 ( 19)   0.721 (+3.3%)   used as median
+pipe            Pipe_profiles_Retau6000.dat          5990   0.733 ( 37)    0.694 ( 33)   0.707 (+1.3%)   used as median
+pipe            Pipe_profiles_Retau12000.dat        12031   0.727 ( 88)    0.677 ( 63)   0.695 (-0.4%)   used as median
+channel         hoyas_jimenez_Re2000.prof            2004   0.750 (  6)    0.736 ( 20)   0.739 (+6.0%)   used as median
+channel         lozano_jimenez_Re4200.prof           4179   0.752 ( 35)    0.744 ( 34)   0.751 (+7.6%)   used as median
+channel         LM_Channel_5200_vel_fluc_prof.dat    5186   0.745 ( 75)    0.721 ( 52)   0.731 (+4.8%)   used as median
+Couette         Cou2000.16pi.avg.txt                 1975   0.752 (  5)    0.751 ( 20)   0.750 (+7.5%)   used as median
+open channel    oc_Retau2000_profiles.dat            1998   0.756 (  4)    0.740 ( 14)   0.743 (+6.4%)   unused
+open channel    oc_Retau3000_profiles.dat            3009   0.750 ( 13)    0.742 ( 18)   0.743 (+6.5%)   unused
+open channel    oc_Retau6000_profiles.dat            6010   0.741 ( 37)    0.721 ( 32)   0.728 (+4.3%)   unused
+boundary layer  profile_ReTheta_4000.csv             1307   below Re_tau 1900, not scored; full window 0.707 (+1.3%)   unused
+boundary layer  profile_ReTheta_4500.csv             1437   below Re_tau 1900, not scored; full window 0.709 (+1.7%)   unused
+boundary layer  profile_ReTheta_5000.csv             1571   below Re_tau 1900, not scored; full window 0.703 (+0.7%)   unused
+boundary layer  profile_ReTheta_5500.csv             1709   below Re_tau 1900, not scored; full window 0.705 (+1.1%)   unused
+boundary layer  profile_ReTheta_6000.csv             1848   below Re_tau 1900, not scored; full window 0.702 (+0.5%)   unused
+boundary layer  profile_ReTheta_6500.csv             1989   0.733 (  6)    0.703 ( 19)   0.711 (+1.8%)   unused
+flow values:    pipe: inner 0.735 (+5.4%), outer 0.699 (+0.2%);  channel: inner 0.749 (+7.3%), outer 0.734 (+5.1%);  Couette: inner 0.752 (+7.8%), outer 0.751 (+7.6%);  open channel: inner 0.749 (+7.3%), outer 0.734 (+5.3%);  boundary layer: inner 0.733 (+5.1%), outer 0.703 (+0.7%)
+B6-a: spread of the 5 flow values in the inner sub-window 2.5% (limit 3%): PASS
+B6-b: inner spread 2.5% against outer spread 7.1% (limit: at most half): PASS
+reported: without Couette, inner spread 2.1%, outer spread 4.9%; inner mean of all flows 0.744 (+6.6%)
+VERDICT: PASS
