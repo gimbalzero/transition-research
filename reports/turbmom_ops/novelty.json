@@ -703,6 +703,22 @@
    "rating": "N1",
    "nearest": "Perry & Marusic 1995 (JFM 298): weighting functions deconvolved from the Reynolds shear stress given by the mean momentum and continuity equations (as described by Nickels & Marusic 2001)",
    "difference": "the stress comes from the exact parallel-flow balance rather than a measured mean velocity; the two-wall same-sign Couette population and a channel-against-Couette normal-stress prediction were not found (those parts N2)"
+  },
+  {
+   "kind": "idea",
+   "stage": "before",
+   "date": "2026-12-13",
+   "commit": "115fc04",
+   "confidence": "medium",
+   "depth": "standard",
+   "read_in_full": 3,
+   "report": "reports/turbmom_ops/prior_art_reports/I24_stochastic_linear_response.md",
+   "second_check": null,
+   "item": "I24-stochastic-linear-response",
+   "title": "Stress tensor as the covariance of the eddy-damped linearised equations under white forcing fixed by an energy constraint",
+   "rating": "N2",
+   "nearest": "Gupta et al. 2021 (forcing proportional to the eddy dissipation, Cess eddy viscosity, channel, amplitude free); DelSole 2001 (energy conservation fixes forcing and dissipation up to one amplitude, quasigeostrophic)",
+   "difference": "forcing amplitude closed by energy conservation with variance proportional to the local dissipation in a wall flow, one constant across channel and Couette, scored on one-point N/k; no Couette-against-channel stress comparison from a stochastic linear model was found"
   }
  ],
  "owed": [

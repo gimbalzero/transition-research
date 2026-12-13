@@ -456,3 +456,15 @@ shear stress obtained from the mean momentum and continuity equations (as descri
 (wake-type and further eddy families were added), detached eddies are outside the hypothesis. Not found (N2 parts):
 two wall families of the same sign for plane Couette running to the full gap, and any attached-eddy prediction of
 channel-against-Couette N/k or vv/k.
+
+## I24: energy-constrained stochastic linear response (before, standard; 2026-12-13)
+
+Report: [prior_art_reports/I24_stochastic_linear_response.md](prior_art_reports/I24_stochastic_linear_response.md).
+The eddy-damped linear operator with white forcing and stresses from the covariance is published for the channel
+(N0 for that part). Forcing tied to the eddy dissipation is published with a free amplitude (Gupta et al. 2021), and
+energy conservation fixing forcing against dissipation is published for quasigeostrophic jets (DelSole 2001). The
+quasi-linear line (Hwang & Eckhardt 2020; Holford, Lee & Hwang 2023, 2024) fixes the forcing by the shear stress, not
+by energy. **Known failure of this family:** the streamwise stress is strongly over-predicted and the wall-normal and
+spanwise stresses under-predicted (peak u_rms/v_rms 13.9 in the minimal quasi-linear model against 2.67 in DNS). Not
+found: one constant across channel and Couette, an energy-closed amplitude in a wall flow, or any
+Couette-against-channel normal-stress comparison: **N2**.

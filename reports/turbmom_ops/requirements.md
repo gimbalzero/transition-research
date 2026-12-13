@@ -21,6 +21,14 @@ with a dated reason.
 | R10 | **Defined on every benchmark row** without a new choice per geometry: enclosed and unbounded flows, two walls, corners, separation with reversed flow. | D39: Result 61 does not extend uniquely to enclosed 2-D flow | walk through the channel, the jet and the step |
 | R11 | **One implementation, machine-checked end to end, from 1-D to 2-D (and 3-D when a row needs it).** The rule is written once, in tensor form, as one closure object. The same object runs, unchanged, in the 1-D parallel solvers, the marching boundary-layer and free-shear solvers, and the 2-D RANS solvers (`rans2d`, `rans2d_curv`), with no per-dimension formula, hand extension or switch. Its score on every benchmark row, the separated rows included, comes from one automated pipeline: committed scripts, logs reproduced by `verify_logs`, and the two-grid check, with no manual step between derivation and score. The exact parts of its derivation (algebra, limits, asymptotics, integral constraints) are checked by machine: a symbolic check script, or Lean where the statement is finite or algebraic. Closure assumptions are stated as assumptions, not claimed as proved. | Owner, 2026-12-12; D39 (Result 61 holds in 1-D but has no unique 2-D form, so it cannot score a quarter of the bar) | run the closure object in the 1-D channel and the 2-D step from the same code; list every step from the derivation to a scored number and show each one is a committed script |
 
+## Standing entry exam (adopted by the coordinator, 2026-12-13)
+
+Before a new foundation gets a session it returns, on paper or from a cheap script, its prediction for the measured
+targets in [entry_exam.md](entry_exam.md) (script `validation/turbmom_entry_exam_targets.py`): the Couette-over-channel
+ratio of N/k and vv/k at matched local state (E1), and the four stress ratios per flow (E2, E3). The tolerances in that
+file are adopted as written. A foundation that cannot return these quantities, or gets the ordering between flows
+wrong, is not auditioned. The targets are data readings: passing them is a screen, never evidence for a law.
+
 ## Known limits it must reproduce (each is a benchmark row or a committed measurement)
 
 | # | Limit | Source in this repository |

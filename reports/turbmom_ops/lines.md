@@ -87,6 +87,7 @@ One row per line and per reference model, generated from verified logs by `tools
 
 **Entry exam.** A new line first reproduces the plane channel and the pipe (the wall rows) with its own foundation.
 Until it does, it stays in the sketch lane.
+Before that, and before any session is spent, a foundation passes the **standing screen** in [entry_exam.md](entry_exam.md) (adopted 2026-12-13): it returns its prediction for the Couette-over-channel normal-stress ratio at matched local state and the four stress ratios per flow, on paper or from a cheap script.
 
 **Winning.** The public rows rank the lines. A line is ahead only when it also holds on the sealed held-out set,
 which no line sees ([vault/README.md](vault/README.md)). Tuning toward the public rows is the main risk of a
