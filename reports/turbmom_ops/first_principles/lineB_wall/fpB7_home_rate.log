@@ -1,0 +1,35 @@
+S1 Orszag eigenvalue: c = 0.23752649 + 0.00373967i (0.23752649 + 0.00373967i): PASS
+S2 wall-free limit (Couette, uniform shear, home rate = local rate): 0.515, 0.155, 0.330, 0.113 (LOOP2: 0.520, 0.156, 0.324, 0.114; worst 1.8%, limit 8%): PASS
+mean profile: Re_tau = 5186; home y_h = 0.5 delta, |dU/dy|(y_h) = 5.949 u_tau/delta, uniform damping d_h = 1.6300 (LOOPB4 used 0.274 |dU/dy|(y), e.g. 16.59 at y/delta 0.042)
+S4 largest real part of an eigenvalue of L - d_h over the 120 directions: -1.642e+00 (stable)
+S3 refinement: ratio 0.5752 (refined 0.5236); slopes uu -1.951 (-2.053), ww -1.122 (-1.075); largest change 9.0e-02: FAIL
+rho(y) of the scored eddy, normalised by Z (diagnostic):  y/delta    uu      vv      ww     -uv
+      0.002    0.055    0.000    0.058    0.000
+      0.005    0.184    0.000    0.190    0.000
+      0.010    0.387    0.000    0.369    0.002
+      0.020    0.752    0.001    0.564    0.008
+      0.042    1.366    0.006    0.783    0.029
+      0.070    1.804    0.020    1.005    0.061
+      0.100    2.141    0.044    1.236    0.100
+      0.150    2.693    0.108    1.653    0.178
+      0.250    4.026    0.326    2.707    0.371
+      0.400    5.993    0.772    4.466    0.646
+      0.500    6.213    1.005    4.765    0.735
+      0.700    3.119    1.002    2.406    0.573
+      1.000    0.240    0.419    0.250    0.094
+B7-a slope ratio ww/uu: model 0.575, measured 0.465, error +24% (limit 30%)
+B7-b slopes: uu -1.951 against -0.907 (+115%), ww -1.122 against -0.422 (+166%) (limit 40%); Z = 2.208e-02
+B7-c (blind) measured slope ratios against the model value:
+   pipe     Pipe_profiles_Retau6000.dat    Re_tau   5990,  77 pts: slopes uu -0.920, ww -0.418, ratio 0.454; model 0.575 (+27%): within 30%
+   pipe     Pipe_profiles_Retau12000.dat   Re_tau  12031, 170 pts: slopes uu -1.166, ww -0.438, ratio 0.376; model 0.575 (+53%): outside 30%
+   channel  lozano_jimenez_Re4200.prof     Re_tau   4179,  77 pts: slopes uu -0.687, ww -0.454, ratio 0.661; model 0.575 (-13%): within 30%
+   open     oc_Retau6000_profiles.dat      Re_tau   6010,  77 pts: slopes uu -0.937, ww -0.429, ratio 0.458; model 0.575 (+26%): within 30%
+   check (seen): Lee-Moser 5200 slopes uu -0.904, ww -0.421, ratio 0.466 (LOOPB2: -0.907, -0.422, 0.465)
+reported, not scored:
+   y_h = 0.3 delta: ratio 0.588, slopes uu -2.693, ww -1.583
+   w = y_h/4: ratio 0.585, slopes uu -0.908, ww -0.531
+   c* = 3: ratio 0.450, slopes uu -1.270, ww -0.571
+   LOOPB4 (local rate, same births): ratio 1.072, slopes uu -0.286, ww -0.306
+VERDICT B7-a (slope ratio): FAIL
+VERDICT B7-b (slopes): FAIL
+VERDICT B7-c (blind slope ratios): FAIL

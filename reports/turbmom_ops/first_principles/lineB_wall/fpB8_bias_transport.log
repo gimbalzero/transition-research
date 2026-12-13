@@ -1,0 +1,28 @@
+rho_0 = -uv/vv of Tavoularis & Corrsin (last three stations) = 0.7424; LOOP4 0.698
+prediction at each height: -uv/vv = rho_0 * min(1, P/eps), P = |uv+| dU+/dy+, eps from the published dissipation
+flow            set                     Re_tau  pts   r median [min, max]    measured  predicted  error   constant-rho_0 error  thinning change
+channel         Lee-Moser 1000           1001   19   0.967 [0.929, 0.998]    0.746     0.718   -3.8%   -0.5%   2.6e-05  (P from mean/stress over published production, median 1.000)
+channel         Lee-Moser 5200           5186  132   1.068 [1.035, 1.079]    0.731     0.742   +1.5%   +1.5%   1.7e-04  (P from mean/stress over published production, median 0.999)
+Couette         Hoyas-Oberlack 2000      1975   35   1.079 [1.014, 1.108]    0.750     0.742   -1.0%   -1.0%   4.7e-07
+boundary layer  Schlatter-Orlu 3030       974   14   0.926 [0.899, 0.950]    0.709     0.687   -3.1%   +4.7%   2.0e-03  (P from mean/stress over published production, median 0.995)
+boundary layer  Schlatter-Orlu 3270      1043   14   0.943 [0.912, 0.969]    0.711     0.700   -1.6%   +4.4%   2.2e-03  (P from mean/stress over published production, median 0.996)
+boundary layer  Schlatter-Orlu 3630      1145   17   0.944 [0.914, 0.970]    0.708     0.701   -1.0%   +4.9%   0.0e+00  (P from mean/stress over published production, median 0.996)
+boundary layer  Schlatter-Orlu 3970      1245   19   0.947 [0.915, 0.976]    0.706     0.703   -0.3%   +5.2%   6.3e-05  (P from mean/stress over published production, median 0.996)
+boundary layer  Schlatter-Orlu 4060      1272   20   0.955 [0.918, 0.985]    0.705     0.709   +0.6%   +5.4%   2.0e-03  (P from mean/stress over published production, median 0.997)
+boundary layer  Sillero 4000             1307   20   0.965 [0.930, 0.991]    0.707     0.716   +1.3%   +5.0%   1.6e-03  (P from mean/stress over published production, median 1.001)
+boundary layer  Sillero 6500             1989   34   1.002 [0.976, 1.010]    0.711     0.742   +4.5%   +4.5%   7.2e-04  (P from mean/stress over published production, median 1.004)
+B8-a: every scored set within 4%: FAIL
+B8-b: mean absolute error 1.88% against 3.71% for the constant rho_0 (limit 0.75 of it, 2.78%): PASS
+thinning (every second point) changes no median by more than 2%: yes
+B8-c (blind) El Khoury pipe 1000: Re_tau 999, 106 pts, r median 0.943 [0.909, 0.970], measured 0.730, predicted 0.700 (-4.1%); constant rho_0 +1.7%: FAIL
+reported, not scored:
+   sub-windows Lee-Moser 5200         inner: r 1.050, measured 0.745, predicted 0.742;  outer: r 1.049, measured 0.721, predicted 0.742
+   sub-windows Hoyas-Oberlack 2000    inner: r 0.974, measured 0.752, predicted 0.723;  outer: r 1.095, measured 0.751, predicted 0.742
+   sub-windows Sillero 6500           inner: r 0.949, measured 0.733, predicted 0.704;  outer: r 1.005, measured 0.703, predicted 0.742
+   Lee-Moser Couette 500 (100 pi, unused): window has fewer than 3 points
+   El Khoury pipe 550: Re_tau 550, 21 pts, r median 0.872, measured 0.762, predicted 0.647 (-15.0%)
+   Pirozzoli pipe 2000 (digitised P/D): Re_tau 1955, 23 pts, r median 1.146, measured 0.719, predicted 0.742 (+3.2%)
+   Pirozzoli pipe 3000 (digitised P/D): Re_tau 3008, 37 pts, r median 1.130, measured 0.721, predicted 0.742 (+3.0%)
+   Pirozzoli pipe 6000 (digitised P/D): Re_tau 5990, 77 pts, r median 1.142, measured 0.707, predicted 0.742 (+5.0%)
+   Pirozzoli Couette 986 (digitised excess): Re_tau 989, 20 pts, r median 0.992, measured 0.767, predicted 0.737 (-3.9%)
+VERDICT: FAIL
