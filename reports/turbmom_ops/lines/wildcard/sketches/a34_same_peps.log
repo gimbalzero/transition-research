@@ -1,0 +1,81 @@
+python 3.13.18, numpy 2.5.3, scipy 1.18.1
+
+=== native grid ===
+  channel  Lee–Moser 1000                   [tab      ] A: P/eps 0.975 -uv/k 0.263 Re_t     936 (n 164) | B: n 109 -uv/k 0.267 Re_t    1021
+  channel  Lee–Moser 5200                   [tab      ] A: P/eps 0.954 -uv/k 0.240 Re_t    5767 (n 511) | B: n 316 -uv/k 0.246 Re_t    6215
+  channel  Hoyas-Jimenez 550                [tab      ] A: P/eps 0.927 -uv/k 0.280 Re_t     445 (n  83) | B: n  49 -uv/k 0.287 Re_t     492
+  channel  Hoyas-Jimenez 950                [tab      ] A: P/eps 0.972 -uv/k 0.270 Re_t     825 (n 124) | B: n  83 -uv/k 0.274 Re_t     896
+  channel  Hoyas-Jimenez 2000               [tab      ] A: P/eps 0.959 -uv/k 0.249 Re_t    2089 (n 224) | B: n 138 -uv/k 0.254 Re_t    2274
+  Couette  Lee-Moser Couette 500 020PI      [tab      ] A: P/eps 0.979 -uv/k 0.199 Re_t    2445 (n  81) | B: n  47 -uv/k 0.192 Re_t    1527
+  Couette  Lee-Moser Couette 500 100PI      [tab      ] A: P/eps 0.980 -uv/k 0.201 Re_t    2358 (n  81) | B: n  55 -uv/k 0.195 Re_t    1684
+  Couette  Hoyas-Oberlack Couette 1974      [tab      ] A: P/eps 1.068 -uv/k 0.198 Re_t    9858 (n 224) | B: n  92 -uv/k 0.202 Re_t   10527
+  Couette  Pirozzoli Couette 171            [digitised] A: P/eps 0.880 -uv/k 0.247 Re_t     484 (n  55) | B: n  12 -uv/k 0.203 Re_t     305
+  Couette  Pirozzoli Couette 260            [digitised] A: P/eps 0.924 -uv/k 0.230 Re_t     781 (n  64) | B: n  43 -uv/k 0.228 Re_t     753
+  Couette  Pirozzoli Couette 507            [digitised] A: P/eps 0.960 -uv/k 0.203 Re_t    2031 (n 102) | B: n  70 -uv/k 0.200 Re_t    1767
+  Couette  Pirozzoli Couette 986            [digitised] A: P/eps 1.035 -uv/k 0.190 Re_t    4595 (n 136) | B: n  63 -uv/k 0.182 Re_t    2486
+  pipe     El Khoury pipe 180               [tab      ] A: P/eps 0.768 -uv/k 0.267 Re_t     134 (n  79) | B: n   8 -uv/k 0.220 Re_t     138
+  pipe     El Khoury pipe 360               [tab      ] A: P/eps 0.860 -uv/k 0.280 Re_t     238 (n 171) | B: n  36 -uv/k 0.296 Re_t     271
+  pipe     El Khoury pipe 550               [tab      ] A: P/eps 0.896 -uv/k 0.279 Re_t     375 (n 289) | B: n 139 -uv/k 0.287 Re_t     424
+  pipe     El Khoury pipe 1000              [tab      ] A: P/eps 0.939 -uv/k 0.264 Re_t     737 (n 524) | B: n 332 -uv/k 0.267 Re_t     739
+  report: reading A P/eps and -uv/k by y/delta bin (0.1-0.2 .. 0.8-0.9), median over stations
+    channel  P/eps 0.99 1.03 1.00 0.99 0.92 0.80 0.58 0.29 | -uv/k 0.261 0.268 0.270 0.268 0.262 0.249 0.222 0.164
+    Couette  P/eps 0.95 1.04 1.10 1.06 0.99 0.89 0.80 0.72 | -uv/k 0.185 0.193 0.197 0.203 0.209 0.215 0.222 0.226
+    pipe     P/eps 0.91 0.91 0.93 0.88 0.81 0.69 0.49 0.23 | -uv/k 0.263 0.278 0.286 0.287 0.278 0.259 0.224 0.159
+  report: reading-B points, -uv/k by Re_t bin (all stations pooled per flow)
+    channel  Re_t 0-100: nan (n 0)  Re_t 100-200: nan (n 0)  Re_t 200-400: 0.276 (n 7)  Re_t 400-800: 0.272 (n 93)  Re_t 800-1600: 0.269 (n 157)  Re_t 1600-inf: 0.249 (n 438)
+    Couette  Re_t 0-100: nan (n 0)  Re_t 100-200: nan (n 0)  Re_t 200-400: 0.194 (n 21)  Re_t 400-800: 0.186 (n 32)  Re_t 800-1600: 0.191 (n 94)  Re_t 1600-inf: 0.202 (n 235)
+    pipe     Re_t 0-100: nan (n 0)  Re_t 100-200: 0.229 (n 14)  Re_t 200-400: 0.287 (n 77)  Re_t 400-800: 0.268 (n 304)  Re_t 800-1600: 0.267 (n 120)  Re_t 1600-inf: nan (n 0)
+  label: Couette reading A -uv/k with tabulated-eps stations only: [0.198, 0.201] (n 3); the kill uses all stations (wider interval, stricter for S)
+  report: mixing layer (RM94, |y - y_pk| <= delta_omega): station medians P/eps, -uv/k
+    RM94 case1 uvw.7         P/eps 1.41  -uv/k 0.319  | B: n 8 -uv/k 0.308
+    RM94 case1 uvw.8         P/eps 1.28  -uv/k 0.308  | B: n 5 -uv/k 0.312
+    RM94 case1 uvw.9         P/eps 1.22  -uv/k 0.315  | B: n 6 -uv/k 0.295
+    RM94 case1 uvw.10        P/eps 1.26  -uv/k 0.309  | B: n 11 -uv/k 0.300
+    RM94 case1 uvw.11        P/eps 1.36  -uv/k 0.331  | B: n 15 -uv/k 0.307
+    RM94 case1 uvw.12        P/eps 1.47  -uv/k 0.358  | B: n 6 -uv/k 0.334
+    RM94 case1 uvw.13        P/eps 1.51  -uv/k 0.352  | B: n 10 -uv/k 0.339
+    RM94 case2 uvw.5         P/eps 1.24  -uv/k 0.267  | B: n 8 -uv/k 0.261
+    RM94 case2 uvw.6         P/eps 1.10  -uv/k 0.263  | B: n 23 -uv/k 0.302
+    RM94 case2 uvw.7         P/eps 1.04  -uv/k 0.296  | B: n 27 -uv/k 0.304
+    RM94 case2 uvw.8         P/eps 1.18  -uv/k 0.327  | B: n 14 -uv/k 0.310
+    RM94 case2 uvw.9         P/eps 1.39  -uv/k 0.341  | B: n 6 -uv/k 0.329
+    RM94 case3 uvw.7         P/eps 1.64  -uv/k 0.295  | B: n 5 -uv/k 0.302
+    RM94 case3 uvw.8         P/eps 2.24  -uv/k 0.313  | B: n 5 -uv/k 0.281
+    RM94 case3 uvw.9         P/eps 1.72  -uv/k 0.254  | B: n 11 -uv/k 0.240
+    RM94 case3 uvw.10        P/eps 0.98  -uv/k 0.143  | B: n 37 -uv/k 0.144
+    RM94 case3 uvw.11        P/eps 0.77  -uv/k 0.111  | B: n 35 -uv/k 0.097
+    RM94 case3 uvw.12        P/eps 1.00  -uv/k 0.140  | B: n 10 -uv/k 0.135
+    RM94 case3 uvw.13        P/eps 1.18  -uv/k 0.208  | B: n 18 -uv/k 0.204
+  pipe vs channel reading A -uv/k intervals overlap: True (report)
+  --- kill evaluation (native grid) ---
+  K1 flow-median P/eps: channel 0.959, Couette 0.979, ratio-1 -0.020 -> clear
+  K2 reading A -uv/k: channel [0.240, 0.280] (n 5), Couette [0.190, 0.247] (n 7) -> TRIGGERED
+  K3 reading B -uv/k: channel [0.246, 0.287] (n 5), Couette [0.182, 0.228] (n 7) -> clear
+
+=== every second point ===
+  channel  Lee–Moser 1000                   [tab      ] A: P/eps 0.975 -uv/k 0.263 Re_t     936 (n  82) | B: n  55 -uv/k 0.267 Re_t    1021
+  channel  Lee–Moser 5200                   [tab      ] A: P/eps 0.954 -uv/k 0.240 Re_t    5775 (n 255) | B: n 158 -uv/k 0.246 Re_t    6219
+  channel  Hoyas-Jimenez 550                [tab      ] A: P/eps 0.932 -uv/k 0.281 Re_t     445 (n  41) | B: n  24 -uv/k 0.287 Re_t     492
+  channel  Hoyas-Jimenez 950                [tab      ] A: P/eps 0.972 -uv/k 0.270 Re_t     825 (n  62) | B: n  42 -uv/k 0.274 Re_t     895
+  channel  Hoyas-Jimenez 2000               [tab      ] A: P/eps 0.960 -uv/k 0.249 Re_t    2089 (n 112) | B: n  69 -uv/k 0.254 Re_t    2274
+  Couette  Lee-Moser Couette 500 020PI      [tab      ] A: P/eps 0.985 -uv/k 0.199 Re_t    2445 (n  40) | B: n  23 -uv/k 0.192 Re_t    1527
+  Couette  Lee-Moser Couette 500 100PI      [tab      ] A: P/eps 0.982 -uv/k 0.201 Re_t    2357 (n  40) | B: n  27 -uv/k 0.195 Re_t    1684
+  Couette  Hoyas-Oberlack Couette 1974      [tab      ] A: P/eps 1.069 -uv/k 0.198 Re_t    9832 (n 112) | B: n  46 -uv/k 0.202 Re_t   10504
+  Couette  Pirozzoli Couette 171            [digitised] A: P/eps 0.878 -uv/k 0.247 Re_t     482 (n  27) | B: n   5 -uv/k 0.202 Re_t     300
+  Couette  Pirozzoli Couette 260            [digitised] A: P/eps 0.921 -uv/k 0.229 Re_t     768 (n  32) | B: n  20 -uv/k 0.229 Re_t     768
+  Couette  Pirozzoli Couette 507            [digitised] A: P/eps 0.961 -uv/k 0.202 Re_t    2011 (n  51) | B: n  35 -uv/k 0.200 Re_t    1785
+  Couette  Pirozzoli Couette 986            [digitised] A: P/eps 1.035 -uv/k 0.190 Re_t    4623 (n  68) | B: n  32 -uv/k 0.182 Re_t    2536
+  pipe     El Khoury pipe 180               [tab      ] A: P/eps 0.768 -uv/k 0.267 Re_t     134 (n  39) | B: n   4 -uv/k nan Re_t     nan
+  pipe     El Khoury pipe 360               [tab      ] A: P/eps 0.860 -uv/k 0.279 Re_t     238 (n  86) | B: n  18 -uv/k 0.296 Re_t     271
+  pipe     El Khoury pipe 550               [tab      ] A: P/eps 0.896 -uv/k 0.279 Re_t     375 (n 145) | B: n  69 -uv/k 0.287 Re_t     424
+  pipe     El Khoury pipe 1000              [tab      ] A: P/eps 0.939 -uv/k 0.264 Re_t     737 (n 262) | B: n 166 -uv/k 0.267 Re_t     740
+  --- kill evaluation (every second point) ---
+  K1 flow-median P/eps: channel 0.960, Couette 0.982, ratio-1 -0.022 -> clear
+  K2 reading A -uv/k: channel [0.240, 0.281] (n 5), Couette [0.190, 0.247] (n 7) -> TRIGGERED
+  K3 reading B -uv/k: channel [0.246, 0.287] (n 5), Couette [0.182, 0.229] (n 7) -> clear
+
+  K4 resolution: native (False, True, False), every second point (False, True, False) -> clear
+  resolution change pe_c: 0.08%
+  resolution change pe_u: 0.24%
+
+FROZEN-RULE VERDICT: statement S WITHDRAWN (K1 -, K2 x, K3 -, K4 -)

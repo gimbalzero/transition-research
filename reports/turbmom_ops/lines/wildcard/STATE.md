@@ -3,10 +3,24 @@
 **Line state.** The separated-flow "excess" series is closed, as phenomenology with no rule (strategy review 8). The
 DNS/LES table (a27 + a28) stands as a consistency exam. The angle series (a31-a33) and the post-F3 proposal are done.
 
-**Open freeze: a34** (coordinator ruling on 16d7271: neither (a) nor (b); step 1 = make the channel/Couette
-statement a frozen replayable check; step 2, only after it = a one-paragraph proposal for the next foundation here,
-not another local map of S and Omega). Frozen text: section "a34" below HANDOVER; script
-`sketches/a34_same_peps.py`. Status: FROZEN, awaiting the ack; not run.
+**a34 (ruling on 16d7271, step 1): run once after ACK; S WITHDRAWN by K2** (K1, K3, K4 clear). Log
+`sketches/a34_same_peps.log`. The only overlap is Pirozzoli Couette 171 (digitised eps, P/eps 0.88): -uv/k 0.247
+against channel LM 5200 0.240. Tabulated Couette alone is 0.198-0.201; at matched P/eps (K3) the intervals
+separate (channel 0.246-0.287, Couette 0.182-0.228), but by the frozen rule the class statement is withdrawn and
+must not be quoted. Screen-grade reports: by y/delta, the channel's -uv/k falls outward with P/eps, while Couette's
+rises (0.185 to 0.226) as its P/eps falls; at reading-B points the gap persists in every Re_t bin 200 to over 1600.
+
+**Step 2: proposal for the next foundation (awaiting the coordinator; needs a prior-art and novelty check first).**
+Active/inactive split of the stress (after Townsend 1961 and Bradshaw 1967): k = k_a + k_i, where only the active
+part carries -uv and its structure is universal (-uv/k_a one constant in plane shear, N_a/(-R12) fixed by
+production kinematics, so the sign is not fitted). The inactive part k_i, almost all horizontal (uu, ww), is not set
+by local S or Omega: it is imposed by the pressure field of the whole flow, a domain integral (the Poisson Green's
+function with the wall image), which is large in Couette (large-scale rolls fed by the opposite wall's eddies) and
+small in the mixing layer. That would order -uv/k as mixing layer > channel > Couette without a per-flow switch, and
+give N > 0 from k_i's horizontality. Kill on paper: it must also give N/(-R12) 2.6-2.8 in the channel. First cheap
+decisive test, on committed data: Couette LM 20pi and 100pi boxes give the same -uv/k (0.199, 0.201), so k_i must
+not depend on box length beyond 20pi h; check whether committed spectra or box studies make this a contradiction.
+No other work until the ruling.
 
 **Entry condition for any new foundation** (coordinator, 00:43Z):
 - it returns both N = R11 - R22 and R12;
@@ -56,7 +70,7 @@ check which component budgets (with pressure-strain) are committed for the chann
 
 ---
 
-# a34: frozen check of the channel/Couette same-P/eps statement (frozen 2026-12-13, before any run)
+# a34: frozen check of the channel/Couette same-P/eps statement (frozen 2026-12-13 at 13601d4; run once after ACK: S WITHDRAWN, K2)
 
 **Statement S.** Plane channel and plane Couette flow sit at the same P/eps in the outer/log region with -uv/k about
 0.26 against 0.20 (audition-30 numbers); so no local plane-shear closure that maps P/eps to the stress anisotropy
