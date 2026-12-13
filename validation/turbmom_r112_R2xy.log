@@ -1,0 +1,48 @@
+Result 112 (Result 106 procedure on Result 52), configuration R2xy: y and step refined together, caps as R1
+run base commit 91c1f5c726302dca0675c1fe889cd76c042b186f; scorecard cfg = scorecard_k PRIMARY (full mode) + {"apg_dx": 0.01, "bl_n": 639, "kkh_n": 2401, "kl_mix": [4801, 9601], "kl_n": 3199, "kl_sim_n": 4001, "klbl_n": 639, "mix_dx": 0.005, "mix_n": 1601, "par_n_path": {"komega": 799, "r52": 1199, "sa": 799, "sigma": 1199}, "r52_max_step": 0.001, "r52_ml_n": 2401, "r52_nxi": 12000, "sim_n": 2001, "wm_dx": 0.005, "wm_y": [601, 599], "zpg_dx": 0.01}
+cap multipliers: {"bl.march": 10, "brentq": 10, "cpflow.solve": 10, "klbl.march": 10, "klwidth.solve": 10, "komega.solve": 10, "rans1d.solve": 10, "sa.solve": 10, "sigma.march": 10, "sigma.mixing_layer_kl": 10, "sigma.parallel": 10, "sigma.parallel_komega": 10, "sigma.similarity": 10, "unify.mixing_layer": 10, "unify.symmetric": 10}
+
+1. Row values (repr, the scorer's values() on this configuration's jobs; note = scorer note)
+   Result 52:
+     apg:b1n:600            -13.338740142182004
+     apg:b1n:1500           -2.3497195965732076
+     apg:b1n:1800           -1.1647570629507498
+     apg:b1n:2100           -0.9925577545867759
+     apg:b1n:2300           -0.6755128870660987
+     apg:b2n:600            -14.90677205228923
+     apg:b2n:1500           3.276590168483695
+     apg:b2n:1800           3.9439495433907235
+     apg:b2n:2100           3.287878611255457
+     apg:b2n:2300           3.545535778841602
+     apg:m13n:600           -13.966574794480346
+     apg:m13n:1500          -1.1051265913286423
+     apg:m13n:1800          -1.5454843616870662
+     apg:m13n:2100          -1.5731570598653377
+     apg:m13n:2300          -2.730965864487478
+     apg:m16n:600           -15.04177161979986
+     apg:m16n:1500          6.4492017518245515
+     apg:m16n:1800          5.453261304391677
+     apg:m16n:2100          4.140883938546902
+     apg:m16n:2300          2.0619727160890333
+     apg:m18n:600           -15.263246129960795
+     apg:m18n:1500          15.64672296984233
+     apg:m18n:1800          15.604536684842941
+     apg:m18n:2100          14.418207673499527
+     apg:m18n:2300          5.487567248649139
+
+2. Loops per job (cap, tolerance, solves or steps, at_cap = ended at the cap without meeting the stop test; iteration counts are solver-path numbers)
+   Result 52|apg|b1n: bl.march                    cap      400 tol 1e-09 calls   1 solves 175755 at_cap    112 iters 400  n_y 639, y1 0.3, dx_frac 0.01, steps 175755, edge node, closure stress_length, spread_at_cap 1.67e-12
+   Result 52|apg|b2n: bl.march                    cap      400 tol 1e-09 calls   1 solves 175755 at_cap     95 iters 400  n_y 639, y1 0.3, dx_frac 0.01, steps 175755, edge node, closure stress_length, spread_at_cap 1.99e-12
+   Result 52|apg|m13n: bl.march                    cap      400 tol 1e-09 calls   1 solves 175755 at_cap     88 iters 400  n_y 639, y1 0.3, dx_frac 0.01, steps 175755, edge node, closure stress_length, spread_at_cap 1.67e-12
+   Result 52|apg|m16n: bl.march                    cap      400 tol 1e-09 calls   1 solves 175755 at_cap     89 iters 400  n_y 639, y1 0.3, dx_frac 0.01, steps 175755, edge node, closure stress_length, spread_at_cap 1.66e-12
+   Result 52|apg|m18n: bl.march                    cap      400 tol 1e-09 calls   1 solves 175755 at_cap     86 iters 400  n_y 639, y1 0.3, dx_frac 0.01, steps 175755, edge node, closure stress_length, spread_at_cap 2.43e-12
+
+3. Knob check (solver-reported against configured: caps, grid n, first cell, max_step, dx_frac, edge function)
+   every recorded loop reports the configured value
+
+4. R2xy rows (|d(R2y,B)| + |d(R2x,B)| > 1%), by job
+   Result 52|apg|b1n: apg:b1n:600, apg:b1n:1500, apg:b1n:1800, apg:b1n:2100, apg:b1n:2300
+   Result 52|apg|b2n: apg:b2n:600, apg:b2n:1500, apg:b2n:1800, apg:b2n:2100, apg:b2n:2300
+   Result 52|apg|m13n: apg:m13n:600, apg:m13n:1500, apg:m13n:1800, apg:m13n:2100, apg:m13n:2300
+   Result 52|apg|m16n: apg:m16n:600, apg:m16n:1500, apg:m16n:1800, apg:m16n:2100, apg:m16n:2300
+   Result 52|apg|m18n: apg:m18n:600, apg:m18n:1500, apg:m18n:1800, apg:m18n:2100, apg:m18n:2300
