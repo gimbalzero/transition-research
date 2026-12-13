@@ -3608,3 +3608,53 @@ acknowledgement. The queue is read immediately before the run.
 - If every counting geometry is a Coleman case, the result is reported as "one family: observation only".
 - **Disclosure:** the message reached this session only after the script had been committed (bee9431). The script
   is amended in the next commit, before its single run. The amendment adds the family condition and nothing else.
+
+**Audition 32 result (frozen at 12f4607 plus the family condition at 4476a74; one run; screen-grade, sketch lane).**
+- **Script:** `sketches/a32_k2_independent.py`.
+- **Log:** `.log`, on the pinned interpreter.
+- **Queue:** read immediately before the run, and it was empty.
+
+**Frozen-rule line (verbatim):**
+
+    FROZEN-RULE REPORT (primary, wall exclusion 0.05 L_b): NOT EVALUATED (0 counting geometries < 3)  [applies to 2-D S,Omega closures with b2/b1 bounded at Omega = 0]
+
+**Per flow:**
+
+| Flow | |S| floor (scaled) | Set by |
+|---|---|---|
+| Coleman A | 0.3145 (0.400) | base floor |
+| Coleman B | 0.2827 (0.400) | base floor |
+| Coleman C | 0.2176 (0.400) | base floor |
+| Curved step | 0.1131 (0.400) | base floor |
+| Hump | 0.9305 (0.400) | base floor |
+
+- The noise rule never bound. The continuity residuals are 0.0003-0.0077, far below the floors.
+- **Coleman ω check:** the median relative error of the computed against the tabulated Ω_z is 0.001, 0.000 and
+  0.000, so the derivative stencil is accurate.
+- Hump reattachment by rule: x/c 1.0949 (L_b 0.430c).
+
+**Per-geometry table (primary, wall exclusion):**
+- Reliable cells: 270, 285, 296, 309 and 285.
+- K2 cells (r < 0.2): **0 in every geometry**.
+
+**Without wall exclusion (reported):**
+- K2 cells: 0, 0 and 0 in Coleman A-C; 2 in the curved step; 2 in the hump.
+- The curved-step cells have r 0.033-0.140 and |Δ| 58-66° (bound 3.3°).
+- The hump cells have r 0.131-0.155 and |Δ| 68-77° (bound 5.4°).
+- None counts (< 5 cells). All 4 lie within 0.05 L_b of the wall.
+
+**Reading:**
+- **NOT EVALUATED.** These five independent geometries have no reliable near-pure-strain cells away from the wall in
+  the frozen region (below the U maximum, inside the shear-layer band). Reliable cells exist (270-309 per geometry),
+  but they all have r ≥ 0.2.
+- The only r < 0.2 cells, in a31 (the Xiao α = 0.5 cluster) and here (4 near-wall cells), sit next to a wall. There
+  the class's bounded-coefficient assumption is not the only thing at stake: wall blocking and viscous effects are
+  outside any S,Ω closure's scope too.
+- **So the class's pure-strain prediction has no test site in the committed separated-flow data away from walls.**
+  The K2 route is exhausted on these data.
+- What the class-level work leaves:
+  - K1 holds (the sign follows w);
+  - the published S,Ω baselines under-predict the attached misalignment by 1.5-2.3x;
+  - QCR fails the recirc angle test;
+  - WJ/P = ε is not killed, but trends with α.
+- No write-up beyond this log until the novelty rating returns.
