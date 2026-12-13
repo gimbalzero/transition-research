@@ -3,7 +3,33 @@
 Kept by the line lead; the coordinator reads it at each strategy review. Newest entry first. Sketch-lane numbers in
 this file are screen-grade and are never quoted as results.
 
+## HANDOVER (at most 60 lines; current at every outcome)
+
+- **Where the line stands (2026-12-13).** Benched after S1-S8 and D49 (judged: SOUND WITH LIMITS, scoped diagnostic
+  negative). Returned with turnover charter I24 (scout_2026-12-13.md, Charter 2; prior art
+  `prior_art_reports/I24_stochastic_linear_response.md`, N2): stresses = steady covariance of the eddy-damped
+  linearised NS about the mean, white forcing with variance proportional to eps(y). Lane: sketch. Entry exam: not attempted.
+- **Closed (screen-grade, this line):** S1-S4 (marginal-stability readings), S5 optimal-disturbance length (dead),
+  S6, S7, S8 KH width in the separated layer (dead). D49 judged; nothing else on the ledger from this line.
+- **Open freeze:** S9 (below), the I24 kill test. Frozen text in section S9 and script
+  `sketches/s9_i24_lyapunov.py`; FREEZE commit SHA sent to the coordinator. **Do not run before the ack.**
+- **Run (after the ack), from the repo root, once:**
+  `cd reports/turbmom_ops/lines/stability/sketches && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 &&
+  for c in ch1000 ch5200 cou020 cou100; do for v in base y_half y_double k_sparse k_dense kmax_half kmax_double;
+  do echo $c $v; done; done | xargs -P4 -n2 python3 s9_i24_lyapunov.py > s9_runs.log 2>&1 &&
+  python3 s9_i24_lyapunov.py verdict > s9_verdict.log` (about 1.5 CPU-hours; ch5200 y_double is the long one).
+- **Next step:** report the VERDICT line and SHA to the coordinator. If DEAD by the paper kill (P1 confirmed), the
+  general-use fact for the ledger is the cutoff statement of S9 (white-in-space forcing on an eddy-damped operator
+  has no converged one-point tensor); then the charter's own clause (e) applies (colour must be supplied).
+- **Pitfalls.** The forcing amplitude (the charter's one energy constant) cancels from every ratio: this test does
+  not exercise the energy closure. Couette eps in E1 is from LM500 only (both boxes); the Hoyas-Oberlack 2000 combos
+  are not modelled (cost), so E1 here is over 4 of the 6 combos. `selfcheck` prints solver checks only.
+  Under-resolved operators go unstable (ch5200 at Ny 48): the run records max Re(lambda) at every wavenumber and
+  the verdict marks such a variant INVALID.
+
 ## Now
+
+- 2026-12-13: line returns on I24 (turnover charter); S9 frozen (sketch lane), awaiting the coordinator's ack.
 
 - 2026-12-12: attempt-2 sketch S8 dead (see below); recommendation to bench sent to the coordinator.
 
@@ -22,6 +48,54 @@ this file are screen-grade and are never quoted as results.
   jet transient growth; then decide between open items (a) and (b) below, or recommend a change of foundation.
 
 ## Log
+
+### S9 (2026-12-13, FROZEN before running; time box 3 h) — I24 kill test: energy-constrained stochastic linear response
+
+**Model (as chartered, nothing tuned).** Linearised NS about the measured DNS mean U(y) (Lee-Moser channel 1000 and
+5200, Lee-Moser Couette 500 both boxes), effective viscosity nu + nu_t with the Cess form (kappa 0.426, A 25.4;
+Couette: the same form on its half-gap with its Re_tau), body forcing white in time and in space, each component
+independent, variance proportional to the DNS dissipation eps(y). Covariance from one Lyapunov solve per (kx, kz),
+summed over the quadrant x4. Velocity-vorticity form, Chebyshev, clamped v. The forcing amplitude (the charter's
+energy constant) cancels from every ratio below: no constant enters this test, and the energy closure is not tested.
+
+**Paper first: does this form escape the published normal-stress failure?** (Holford, Lee & Hwang 2023b: uu
+strongly over-predicted, vv and ww under-predicted; Gupta 2021: v worst.)
+1. *Large scales.* For K = |k| below about 1/l (l the Cess mixing length, l^2 S = nu_t), the shear time is shorter
+   than the eddy-damping time, lift-up acts, and the response is streaky: uu >> vv, ww. This is the same operator
+   and the same forcing structure as the published models, so for this part the charter adds nothing that could
+   change the published outcome: N/(-uv) from the large scales is expected too large.
+2. *Small scales (the new point).* For K >> 1/l the response is forcing-dominated: X ~ eps/(2 nu_t K^2) times the
+   solenoidal projector, which averages to an isotropic tensor. Spatially white forcing has a flat spectrum in all
+   three directions, so the isotropic part of k and of vv grows like the integral of d^3K/K^2, i.e. linearly with
+   the cutoff wavenumber (per (kx, kz) the y-integral converges, about 1/(nu_t k); the (kx, kz) sum then grows like
+   kmax). The first shear correction feeds uv only and converges (integrand K^-4 d^3K); N enters at second order and
+   converges. So: **k and vv have no converged value; N and -uv do.** The form "escapes" the uu over-prediction only
+   through an isotropic small-scale pile-up whose size is set by the truncation, a length the charter does not have.
+3. *Consequences, stated before the run.*
+   - P1: band-L k and vv grow by a factor >= 1.5 from `base` to `kmax_double`; N and -uv change by < 10%.
+   - Channel vv/(-uv) (blind) is not converged and grows with kmax; it will lie far above the DNS band.
+   - Couette/channel vv/k tends to 1 as kmax grows (both isotropic), outside 0.56-0.77; N/k ratio may converge
+     (both N/k vanish like 1/kmax with comparable prefactors at matched points), so (i) is not the decisive part.
+   - Channel N/(-uv) (blind, converged) carries the published lift-up failure: expected above the DNS band.
+4. **Kill written from this (P-kill):** if P1 holds, the charter's form is dead as stated, whatever the ratios at
+   one grid are: any converged stress needs a forcing colour or a cutoff length, which is the charter's own clause
+   (e) ("forcing must be coloured or fitted": Zare's negative). If P1 fails (k converged), the paper argument is
+   wrong and the ratios below decide.
+   Expectation: DEAD, by P1 and the resolution kill; (ii) and blind vv/(-uv) fail at every grid.
+
+**Readings and pass bands (targets from `entry_exam.md`; screen-grade).**
+- (i) E1 Couette/channel N/k: model at the DNS matched pairs (E1 rule, LM channel 1000/5200 x LM Couette 500 two
+  boxes = 4 combos), median of combo medians. Pass 1.45-2.02. Charter kill: < 1.3.
+- (ii) E1 Couette/channel vv/k, same pairs. Pass 0.56-0.77. Charter kill: >= 0.8.
+- Blind (never tuned to; nothing in the script is adjustable): channel band L (y+ >= 30, 0.1-0.3), model at the DNS
+  heights, median per case then over 1000/5200: N/(-uv) pass 2.56-3.97, vv/(-uv) pass 1.29-1.49. Prior-art kill:
+  N/(-uv) > 4.94 (1.5 x 3.29) reproduces the published uu over-prediction.
+- (iii) (charter, blind): channel N/k at y/delta 0.2 above that at 0.9, both Re.
+- Per grid: ALIVE if all five pass; DEAD if any kill fires; else FAIL.
+- **Resolution kill:** seven grids: base (Ny 96 for channel 1000 and Couette, 160 for channel 5200; 8 points per decade in kx and kz
+  from 0.05/h to kmax h = 0.1 Re_tau, i.e. lambda+ 63), Ny halved/doubled, density halved/doubled (4, 16 per
+  decade), kmax halved/doubled (kmax+ 0.05, 0.2). If the verdict differs between any two grids: DEAD (resolution kill).
+- **Final verdict line** printed by `s9_i24_lyapunov.py verdict`. Run once; no change to the script after the ack.
 
 ### S5 (2026-12-12, declared before running; time box 2 h) — owner asked the line to keep researching
 
