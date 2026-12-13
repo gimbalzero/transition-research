@@ -399,3 +399,8 @@ not implicated by the self-checks. Follow-up is with parallel session FP-A (bran
 FP-A size transfer (`claude/fp-a-size-transfer`), FP-B wall and log layer (`claude/fp-b-wall`), FP-C blind battery and
 replay (`claude/fp-c-blind-battery`), FP-D selection principle, the factor of two and prior art in full
 (`claude/fp-d-theory`). Each writes under `first_principles/line<X>_*/` and ends with `REPORT.md`; merged here on report.
+
+**Session change, 10:58 UTC (owner's instruction).** The four parallel sessions were stopped at a planned hand-over,
+their branches merged to main (594cb93), and replaced by sessions on another model that resume the same tasks from the
+same branches (FP-A2, FP-B2, FP-C2, FP-D2). Runs in progress at the change are rerun by the replacements exactly as
+frozen. Line A left no hand-over file; its state is its freezes and logs.
