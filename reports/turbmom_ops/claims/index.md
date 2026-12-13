@@ -13,7 +13,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D48](D48.json) | partial: missing E5 (the definitions match the scored row: a code reading, no log line); the d2 comparison; the section 10 Statement (S_round wake = S_plane wake for class C) and its no-geometry-factor Consequence; the screen-grade position-dependent sketches of section 8 (excluded by rule) | 0 | 1 | 4 | 3 | 3 | 0 | 0 / 0 / 0 |
 | [D52](D52.json) | partial: missing E4-E6 and the corrected E5 (nu_t diverges at the channel centre); section 5.4 (which assumption the data contradict: A3 by about 50%, A1 by 10-26%); the withdrawn sigma_k bounds | 0 | 4 | 0 | 1 | 6 | 1 | 0 / 0 / 0 |
 | [D53](D53.json) | partial: missing the s2 readings for delta_omega and theta_ml; the (g1, g2, g4) curvature joint matches (delta/R estimate unvalidated); the single-group and age readings; the marginal readings and the per-reading bias tolerances (section 4); the pressure-gradient joint test, which could not be scored | 0 | 3 | 3 | 0 | 3 | 2 | 0 / 0 / 0 |
-| [D54](D54.json) | partial: missing the empirical verdict rows (added after the frozen run); the membership table of section 3 (paper only); judge review | 0 | 6 | 1 | 1 | 4 | 0 | 0 / 0 / 0 |
+| [D54](D54.json) | partial: missing the membership table of section 3 (paper only); the M2/M3 verdict lines and the reported pipe/boundary-layer rows (in the log, not listed as claims); judge review | 0 | 6 | 1 | 1 | 4 | 3 | 0 / 0 / 0 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -81,6 +81,9 @@ lemmas. Read the `paper` column and the coverage column first.
 | D54.T2 | assumption |  | no | T2: single-point statistics are converged; Couette very-large-scale rolls are box-sensitive (control: LM 20pi vs 100pi, HO 16pi x 6pi). |
 | D54.T4 | assumption |  | no | T4: within the match tolerances (5% sigma, 0.05 P/eps, 10% Re_t) a member's b changes by less than the same-flow floor. |
 | D54.T5 | assumption |  | no | T5: the same-flow spread at matched state measures noise plus any non-class physics within one flow. |
+| D54.O1 | observation |  | yes | At matched (Sk/eps within 5%, P/eps within 0.05) the Couette/channel N/k ratio on the counted blind HO2000 pairs is 1.48-1.53. |
+| D54.O2 | observation |  | yes | Couette-Couette controls at matched (Sk/eps, P/eps): rho 0.94-0.98 (box 20pi/100pi and Re_tau 500/2000). |
+| D54.O3 | observation |  | yes | E6 identity on the data: max relative residual of -uv/k - (P/eps)/sigma over all band points is at round-off. |
 
 ## wake_proof
 
