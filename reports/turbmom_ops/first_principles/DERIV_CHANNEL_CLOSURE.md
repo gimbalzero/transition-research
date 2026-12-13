@@ -119,3 +119,53 @@ correlations lose memory next to a wall), has no derivation yet. Next, all on pa
 - (v) Only then a frozen prediction, and a judge in DERIVATION mode.
 
 If (i) fails, the route needs a new assumption at the wall, and it stops being a no-adjustment rule.
+
+## 5. Can the damping be derived next to a wall rather than chosen? (part 2, pen and paper)
+
+Owner rule refined (2026-12-13): algebra only. Machine checks of seconds to minutes are allowed.
+
+**5.1 The choice-free option: Kraichnan's DIA.**
+- The direct interaction approximation is defined for any system of the form d psi/dt = A psi + B[psi, psi] (E-b,
+  E-c). It is the exact statistics of a "random coupling" version of that system. That makes it realizable (C stays
+  positive), and it has no constant and no form to choose.
+- It applies to the channel as written, with two-time C_k(y, y'; t, s) and a response function G_k(y, y'; t, s).
+- So DIA is the one closure whose damping is derived next to a wall rather than chosen.
+
+**5.2 DIA cannot give an exact log law (derived here; check fp32).**
+
+- **The defect.** The DIA damping of an eddy of size 1/k is set by the velocity of all larger eddies that carry it
+  along ("sweeping"): the rate is ~ k V, where V^2 is the variance of those larger eddies (Kraichnan 1964, from memory,
+  unverified). The real distortion of the eddy is set by the strain of larger eddies, not by their velocity: a uniform
+  translation does not distort an eddy.
+- **The log layer.** Use attached eddies, E(k) = A u_tau^2 / k for 1/h < k < 1/y (Townsend; Perry & Chong), at height
+  y. fp32 (exact, symbolic) gives:
+  - V^2 = A u_tau^2 ln(h/y), which depends on the outer size h;
+  - the strain of larger eddies, S^2 = A u_tau^2 (1/y^2 - 1/h^2) / 2, which tends to A u_tau^2 / (2 y^2) and is
+    independent of h;
+  - the ratio (DIA rate)/(strain rate) = sqrt(2) R sqrt(ln R) / sqrt(R^2 - 1), with R = h/y. This tends to
+    sqrt(2 ln R).
+- **The consequence.**
+  - The overlap argument (assumption O: in the overlap layer, U' depends on u_tau and y only, Millikan 1938) gives
+    U' = u_tau / (kappa y).
+  - DIA's triad memory times at height y are shortened by sqrt(2 ln(h/y)). Its eddy transport, and so its "kappa",
+    therefore drifts with ln(h/y), i.e. with Reynolds number.
+  - Physically: DIA makes Townsend's inactive motions, the large wall-parallel eddies that sweep but do not strain,
+    active.
+  - **DIA therefore violates the log law in exactly the layer we need.** This follows from the scalings above; the size
+    of the drift needs the full DIA.
+
+**5.3 What removes the defect, and at what price.**
+- **Strain-based damping.** A damping built on the strain of larger eddies, eta = lambda (int_0^k p^2 E dp)^(1/2)
+  (EDQNM), is independent of h by fp32, so it is consistent with the log law. But it is a choice (section 2, C2).
+  Near a wall it also needs a definition of E at one height (wall-parallel wavenumbers only). The isotropic value
+  lambda = 0.4918 carries over only if that definition reduces exactly to the 3D one in the isotropic limit.
+- **LRA.** Kaneda's Lagrangian renormalised approximation derives the damping in the frame moving with the fluid, so
+  sweeping drops out by construction, with no constant (it gives K_o approx 1.72 itself). Whether it can be written
+  for a bounded domain without new choices is the open step. The fluid-following description has to respect
+  no-penetration at the wall, and Ariki's two-scale version assumes eddies much smaller than the distance over which
+  the flow changes, which fails for attached eddies of size ~ y.
+
+**5.4 Status.** The closure route reduces to one question: can the Lagrangian (sweeping-free) form of DIA be written
+for a channel without a scale-separation assumption? If yes, the chain from Navier-Stokes to kappa has exactly one
+closure step (the renormalised perturbation truncation), with no free constant or form. If no, the route needs a
+chosen damping near the wall. A prior-art check is under way.

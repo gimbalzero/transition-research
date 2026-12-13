@@ -1,0 +1,5 @@
+fp32: sweeping velocity^2 at height y: log((h/y)**A)
+      strain^2 of larger eddies       : A/(2*y**2) - A/(2*h**2)
+      d(V2)/dh = A/h   (nonzero: depends on outer scale)
+      limit S2 * y^2 as h/y -> oo : A/2
+      (DIA rate)/(strain rate) = sqrt(2)*R*sqrt(log(R))/sqrt(R**2 - 1)   with R = h/y
