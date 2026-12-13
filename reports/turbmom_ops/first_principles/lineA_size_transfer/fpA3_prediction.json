@@ -1,32 +1,32 @@
 {
  "A1": {
   "name": "L11,1 eps/u1'^3",
-  "value": -0.017356043869856414,
-  "first_bin": 1.061870039100127e-10,
-  "predicted": false
+  "value": 0.7963624245462799,
+  "first_bin": 0.7853739974263639,
+  "predicted": true
  },
  "A2": {
   "name": "L11,2/L11,1",
-  "value": -18.89247215492673,
-  "first_bin": 3133632900.272698,
-  "predicted": false
+  "value": 0.47829014961912486,
+  "first_bin": 0.486542451260332,
+  "predicted": true
  },
  "A3": {
   "name": "L11,3/L11,1",
-  "value": 0.8380050136242152,
-  "first_bin": 2922412.7884177496,
-  "predicted": false
+  "value": 0.17970456113393543,
+  "first_bin": 0.1912003293664186,
+  "predicted": true
  },
  "A4": {
   "name": "L22,1/L11,1",
-  "value": 0.03154231711026559,
-  "first_bin": 0.0009171204611858513,
-  "predicted": false
+  "value": 0.16504531580201565,
+  "first_bin": 0.17566752911577338,
+  "predicted": true
  },
  "A5": {
   "name": "L33,1/L11,1",
-  "value": 0.9829171665465679,
-  "first_bin": 0.13340221719097797,
+  "value": 0.20775160337432022,
+  "first_bin": 0.23993197179527928,
   "predicted": false
  },
  "B1": {
@@ -43,20 +43,20 @@
  },
  "SL": {
   "name": "S L11,1/u1'",
-  "value": -0.16289645329791902,
-  "first_bin": 9.9662610056634e-10,
-  "predicted": false
+  "value": 7.474319347833838,
+  "first_bin": 7.371186639793972,
+  "predicted": true
  },
  "R1": {
   "name": "L22,2/L11,1",
-  "value": -25.172705279467,
-  "first_bin": 4079364239.018131,
-  "predicted": false
+  "value": 0.5596333710483786,
+  "first_bin": 0.5616197505359259,
+  "predicted": true
  },
  "R2": {
   "name": "L33,3/L11,1",
-  "value": 0.9405005919230123,
-  "first_bin": 11434735.3779169,
-  "predicted": false
+  "value": 0.3360920253291625,
+  "first_bin": 0.3572138770868898,
+  "predicted": true
  }
 }

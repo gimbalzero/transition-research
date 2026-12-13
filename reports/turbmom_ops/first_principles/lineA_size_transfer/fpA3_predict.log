@@ -1,0 +1,12 @@
+consistency: stresses from this pass uu vv ww -uv = 9.3856 4.0536 5.9822 2.4731 (P/eps of the base run 2.4731)
+A1       L11,1 eps/u1'^3 = 0.7964   (first bin alone 0.7854, difference 1.4%)
+A2           L11,2/L11,1 = 0.4783   (first bin alone 0.4865, difference 1.7%)
+A3           L11,3/L11,1 = 0.1797   (first bin alone 0.1912, difference 6.4%)
+A4           L22,1/L11,1 = 0.1650   (first bin alone 0.1757, difference 6.4%)
+A5           L33,1/L11,1 = 0.2078   (first bin alone 0.2399, difference 15.5%: NOT PREDICTED)
+B1         d ln q2/d(St) = 0.1487   (first bin alone 0.1487, difference 0.0%)
+B2      d ln L11,1/d(St) = 0.0743   (first bin alone 0.0743, difference 0.0%)
+SL           S L11,1/u1' = 7.4743   (first bin alone 7.3712, difference 1.4%)
+R1           L22,2/L11,1 = 0.5596   (first bin alone 0.5616, difference 0.4%)
+R2           L33,3/L11,1 = 0.3361   (first bin alone 0.3572, difference 6.3%)
+histogram of (energy/kappa) of u against |k_x|/|k| (the 5 bins, relative): 1.000 0.888 0.508 0.221 0.044
