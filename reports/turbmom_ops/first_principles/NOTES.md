@@ -427,3 +427,14 @@ window `y+ >= 100`, `y/h <= 0.2`, the pressure-strain term is 0.836, 0.864, 0.88
 trend is toward the limit; at `Re_tau` = 2000 it is still 11% away, so the leading-order statements are not yet
 accurate statements about these simulations. The component budgets needed for the -4/3, +2/3, +2/3 statement are not
 in the repository.
+
+## The extremum principle the equations give (`EXTREMUM_from_equations.md`, `fp21_bound_check.py`)
+Derived in full for plane Couette flow (the background-flow argument, known since 1992; rederived, not new): the mean
+dissipation obeys `eps <= dU^3/(8 H)`, that is `(u_tau/dU)^2 <= 1/8`, for every solution. Check against six committed
+Couette simulations: the bound holds; the measured value is 154 to 280 times below it and falls with Reynolds number
+(8.1e-4 at `Re_tau` 170 to 4.5e-4 at 1975) while the bound is constant. The equations give the inequality and not the
+statement that turbulence attains an extremum: the extremal field uses one integral balance and none of the rest of
+the equations, and where such bounds are sharp they are attained by the most extreme invariant state, not the
+observed one. "Maximum dissipation" and "maximum growth" are therefore hypotheses. The principle that does select the
+observed state is the variational principle for the physical invariant measure, exact under a hypothesis about
+chaos and no easier to evaluate than the flow.
