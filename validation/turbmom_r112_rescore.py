@@ -1,5 +1,5 @@
 """Result 112, rescoring (display; R112.md "Then: rescoring"): Result 109's readings S, N and V, re-implemented in
-turbmom_r112_readings (checked against Result 109's committed counts by turbmom_r112_scheck), applied to the Result 52
+turbmom_r112_readings_common (checked against Result 109's committed counts by turbmom_r112_scheck), applied to the Result 52
 column of validation/turbmom_r112_verdict.json.
 
 Committed marks: tools/progress.py row_marks' definition applied to the per-row table of the unified log
@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import turbmom_r112_common as C  # noqa: E402
-import turbmom_r112_readings as RD  # noqa: E402
+import turbmom_r112_readings_common as RD  # noqa: E402
 
 sys.path.insert(0, str(C.ROOT / "tools"))
 import progress as PG  # noqa: E402
@@ -90,7 +90,7 @@ def main():
     P("VERDICT: " + (f"Result 52 under S {RD.pct(t['S'])} (committed {RD.pct(t['committed'])}); N {RD.pct(t['N'])},"
                      f" V {RD.pct(t['V'])} display only; not applied to the bar" if not stops
                      else f"STOPPED ({len(stops)}); nothing is adjusted"))
-    out = dict(column=COL, convention="R109 S (strict); N and V display only; re-implemented in turbmom_r112_readings",
+    out = dict(column=COL, convention="R109 S (strict); N and V display only; re-implemented in turbmom_r112_readings_common",
                counts=res["counts"], totals=res["totals"], n=res["n"], changed_cells=res["changed"], rule3=res["rule3"],
                stops=stops, applied_to_bar=False)
     (V / "turbmom_r112_rescore.log").write_text("\n".join(L) + "\n")

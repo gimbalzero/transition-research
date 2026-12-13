@@ -1,6 +1,6 @@
 """Result 112, check of the re-implemented reading S (R112.md, judge GATE condition 6), before any solver run.
 
-Applies turbmom_r112_readings (S, N, V and rule 3, re-implemented from the frozen text of R109.md) to Result 106's
+Applies turbmom_r112_readings_common (S, N, V and rule 3, re-implemented from the frozen text of R109.md) to Result 106's
 verdict JSON (validation/turbmom_r106_verdict.json, read only) for every column it holds, with the committed marks read
 exactly as Result 109 read them (tools/progress.py row_marks on each rule's log, extra logs included when verified),
 and compares, column by column and family by family, the counts under committed, S, N and V, the totals, the
@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import turbmom_r112_readings as RD  # noqa: E402
+import turbmom_r112_readings_common as RD  # noqa: E402
 
 ROOT = RD.ROOT
 V = ROOT / "validation"
