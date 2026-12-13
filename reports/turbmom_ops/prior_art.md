@@ -295,9 +295,8 @@ Report: [prior_art_reports/benchmark_and_separated_table.md](prior_art_reports/b
   Collaborative Testing Challenge), and each found that no model covers the range. A single score over held-out
   cases is published for separated flows and ducts only (McConkey et al. 2026). Not found together: equal weight
   per family, band-based passes, a sealed held-out set and standard models scored by the same rule.
-- **Check owed before the 24-26% reference scores are quoted against the literature:** Wilcox 2008 reports k-ω 2006
-  free-shear spreading rates close to the measured ones (snippet, unverified); our 0/11 free-shear rows for that
-  model are stop-test flags, not wrong values (carried fact 11).
+- **Correction after R109.** Only four in-band free-shear cells lost credit to stop flags. Published
+  Wilcox rates remain unverified. See the [review 10 comparison](prior_art_reports/review10.md).
 - **Separated-flow table.** The two directions are published separately: stress under-predicted in the hump's
   separated layer (Rumsey 2009; Rumsey and Coleman 2022), and model eddy viscosity above DNS in flat-plate bubbles
   (Coleman, Rumsey and Spalart 2018). One model-free statistic placing smooth-crest, sharp-step and flat-plate
@@ -470,3 +469,5 @@ found: one constant across channel and Couette, an energy-closed amplitude in a 
 Couette-against-channel normal-stress comparison: **N2**.
 
 **D54 AFTER.** [Independent search](prior_art_reports/D54_after.md), shallow N2 for the comparison. Algebra N1. No BEFORE rating located.
+
+[Review 10](prior_art_reports/review10.md) records D52 and D53 AFTER, I26 BEFORE (all shallow N2) and the outstanding literature checks.
