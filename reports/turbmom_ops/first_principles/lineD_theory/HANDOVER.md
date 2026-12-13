@@ -26,7 +26,7 @@ Q1 where the replacement rate comes from, Q2 the factor of two, Q3 prior art in 
 - If the container was replaced, both runs are lost: rerun them as above, do not edit the freezes.
 
 ## Left to do
-1. `Q1_replacement_rate.md` (not written). Material already derived, in the freezes and in my reasoning:
+1. `Q1_replacement_rate.md` and `REPORT.md` exist as INTERIM versions; update both with the LOOPD2 and LOOPD3 outcomes. Material:
    - (a) fixed hazard -> rank-one renewal, Malthusian root dominates (LOOPD2 step 1). In the inviscid lumped model
      `lambda = 2(-uv/q^2)` exactly, so maximum growth = maximum shear-stress fraction, and the 0.114 / 0.127 "ceiling"
      noted in NOTES is this maximum: no rule for `s` can exceed it. Interior maximum exists when the linear flow has
