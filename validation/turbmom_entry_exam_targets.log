@@ -1,0 +1,112 @@
+Data readings only: no model, no law, no solver. Screen targets for ideas; never evidence for a law.
+Regions: y+ >= 30; E1 0.1 <= y/delta <= 0.95; E2 band L 0.1 <= y/delta <= 0.3
+
+=== E1: Couette / channel at matched local state ===
+pairs: |Sk/eps ratio - 1| < 0.05, |d P/eps| < 0.05; ratio = Couette value / channel value
+  Lee-Moser channel 1000   x Lee-Moser Couette 500 020pi    n=  59  y/d ch 0.66-0.75 cou 0.78-0.94  Sk/eps 2.60-3.15  P/eps 0.58-0.78
+      N/k  ch 0.592 cou 1.137  ratio 1.920 [1.828, 1.990]   (every 2nd point: 1.921, n=15, change 0.0%)
+      vv/k ch 0.448 cou 0.265  ratio 0.592 [0.581, 0.601]   (every 2nd point: 0.593, change 0.1%)
+      -uv/k ratio 0.967 [0.895, 1.019]  (identity: matched Sk/eps and P/eps fix -uv/k)
+  Lee-Moser channel 1000   x Lee-Moser Couette 500 100pi    n=  62  y/d ch 0.65-0.74 cou 0.78-0.94  Sk/eps 2.68-3.20  P/eps 0.61-0.80
+      N/k  ch 0.601 cou 1.111  ratio 1.847 [1.773, 1.913]   (every 2nd point: 1.850, n=15, change 0.2%)
+      vv/k ch 0.443 cou 0.272  ratio 0.616 [0.605, 0.623]   (every 2nd point: 0.616, change 0.0%)
+      -uv/k ratio 0.962 [0.896, 1.010]  (identity: matched Sk/eps and P/eps fix -uv/k)
+  Lee-Moser channel 1000   x Hoyas-Oberlack Couette 2000    n=  20  y/d ch 0.63-0.65 cou 0.89-0.95  Sk/eps 3.20-3.27  P/eps 0.80-0.82
+      N/k  ch 0.633 cou 0.964  ratio 1.522 [1.515, 1.529]   (every 2nd point: 1.521, n=5, change 0.1%)
+      vv/k ch 0.427 cou 0.314  ratio 0.736 [0.733, 0.737]   (every 2nd point: 0.735, change 0.1%)
+      -uv/k ratio 0.906 [0.897, 0.912]  (identity: matched Sk/eps and P/eps fix -uv/k)
+  Lee-Moser channel 5200   x Lee-Moser Couette 500 020pi    n= 326  y/d ch 0.10-0.74 cou 0.53-0.94  Sk/eps 2.71-4.76  P/eps 0.56-1.06
+      N/k  ch 0.596 cou 1.141  ratio 1.916 [1.278, 2.061]   (every 2nd point: 1.916, n=81, change 0.0%)
+      vv/k ch 0.441 cou 0.261  ratio 0.593 [0.578, 0.791]   (every 2nd point: 0.593, change 0.0%)
+      -uv/k ratio 0.988 [0.897, 1.093]  (identity: matched Sk/eps and P/eps fix -uv/k)
+  Lee-Moser channel 5200   x Lee-Moser Couette 500 100pi    n= 400  y/d ch 0.10-0.73 cou 0.52-0.94  Sk/eps 2.80-4.76  P/eps 0.59-1.06
+      N/k  ch 0.607 cou 1.115  ratio 1.838 [1.255, 1.972]   (every 2nd point: 1.837, n=100, change 0.1%)
+      vv/k ch 0.436 cou 0.269  ratio 0.617 [0.602, 0.811]   (every 2nd point: 0.617, change 0.0%)
+      -uv/k ratio 0.981 [0.902, 1.080]  (identity: matched Sk/eps and P/eps fix -uv/k)
+  Lee-Moser channel 5200   x Hoyas-Oberlack Couette 2000    n= 790  y/d ch 0.10-0.67 cou 0.52-0.95  Sk/eps 3.18-4.76  P/eps 0.73-1.06
+      N/k  ch 0.631 cou 0.969  ratio 1.534 [1.162, 1.591]   (every 2nd point: 1.534, n=203, change 0.0%)
+      vv/k ch 0.424 cou 0.311  ratio 0.734 [0.720, 0.890]   (every 2nd point: 0.734, change 0.0%)
+      -uv/k ratio 0.950 [0.898, 0.993]  (identity: matched Sk/eps and P/eps fix -uv/k)
+  E1 TARGET N/k    Couette/channel: median of 6 combination medians 1.843 [1.522, 1.920]; every 2nd point 1.843 (change 0.0%)
+  E1 TARGET vv/k   Couette/channel: median of 6 combination medians 0.616 [0.592, 0.736]; every 2nd point 0.616 (change 0.0%)
+  E1 TARGET -uv/k  Couette/channel: median of 6 combination medians 0.964 [0.906, 0.988]; every 2nd point 0.964 (change 0.1%)
+
+=== E2: band L, y+ >= 30 and 0.1 <= y/delta <= 0.3; per-case medians ===
+  case                                Re_tau npts     -uv/k  vv/(-uv)   N/(-uv)     P/eps  max change (every 2nd point)
+  Lee-Moser channel 1000                1001   55     0.264     1.364     2.865     1.023  0.0%
+  Lee-Moser channel 5200                5186  172     0.238     1.423     3.516     1.018  0.1%
+  Hoyas-Jimenez channel 550              547   28     0.280     1.322     2.537     0.935  0.5%
+  Hoyas-Jimenez channel 950              934   42     0.271     1.358     2.717     1.020  0.2%
+  Hoyas-Jimenez channel 2000            2004   71     0.249     1.380     3.293     1.043  0.0%
+  Lozano-Jimenez channel 4200           4179  121     0.235     1.384     3.809        --  0.0%
+  Lee-Moser Couette 500 020pi            503   28     0.187     1.249     5.685     0.983  0.5%
+  Lee-Moser Couette 500 100pi            501   28     0.189     1.256     5.561     0.977  0.5%
+  Hoyas-Oberlack Couette 1000           1033   43     0.183     1.286     5.920        --  0.0%
+  Hoyas-Oberlack Couette 2000           1975   71     0.181     1.328     5.888     1.120  0.0%
+  Pirozzoli Couette 171                  170   14     0.206     1.042     5.334        --  1.5%
+  Pirozzoli Couette 260                  258   23     0.202     1.151     5.183        --  0.1%
+  Pirozzoli Couette 507                  509   40     0.191     1.258     5.418        --  0.1%
+  Pirozzoli Couette 986                  989   54     0.181     1.293     5.985        --  0.0%
+  El Khoury pipe 180                     181   28     0.247     0.965     4.572     0.837  1.2%
+  El Khoury pipe 360                     361   84     0.275     1.256     2.791     0.861  0.5%
+  El Khoury pipe 550                     550  143     0.281     1.351     2.432     0.905  0.0%
+  El Khoury pipe 1000                    999  259     0.267     1.408     2.687     0.978  0.0%
+  Pirozzoli pipe 180                     180    9     0.264     0.991     3.953        --  0.0%
+  Pirozzoli pipe 500                     495   29     0.288     1.323     2.350        --  0.0%
+  Pirozzoli pipe 1140                   1137   60     0.263     1.410     2.843        --  0.1%
+  Pirozzoli pipe 2000                   1976   90     0.244     1.435     3.386        --  0.1%
+  Pirozzoli pipe 3000                   3028  122     0.235     1.456     3.601        --  0.1%
+  Pirozzoli pipe 6000                   6019  206     0.230     1.495     3.635        --  0.1%
+  Sillero ZPG Re_theta 4000             1307   48     0.268     1.460     2.482     1.012  0.3%
+  Sillero ZPG Re_theta 6500             1989   65     0.259     1.467     2.717     1.017  0.0%
+  Schlatter-Orlu ZPG Re_theta 670        252   16     0.279     1.157     2.948     0.919  2.5%
+  Schlatter-Orlu ZPG Re_theta 1000       359   22     0.284     1.297     2.400     0.906  1.7%
+  Schlatter-Orlu ZPG Re_theta 1410       492   27     0.286     1.378     2.170     0.913  0.0%
+  Schlatter-Orlu ZPG Re_theta 2000       671   32     0.283     1.415     2.161     0.954  0.6%
+  Schlatter-Orlu ZPG Re_theta 2540       830   36     0.278     1.434     2.249     0.989  0.4%
+  Schlatter-Orlu ZPG Re_theta 3030       974   41     0.274     1.448     2.332     0.981  0.0%
+  Schlatter-Orlu ZPG Re_theta 3270      1043   42     0.275     1.444     2.351     1.015  0.3%
+  Schlatter-Orlu ZPG Re_theta 3630      1145   44     0.272     1.452     2.406     0.998  0.3%
+  Schlatter-Orlu ZPG Re_theta 3970      1245   46     0.269     1.459     2.440     1.004  0.3%
+  Schlatter-Orlu ZPG Re_theta 4060      1272   48     0.269     1.454     2.474     1.010  0.3%
+
+  E2 TARGETS (all cases): flow median of case medians [min, max] (n cases); every 2nd point median
+    -uv/k     channel: 0.257 [0.235, 0.280] (6; 0.257) | Couette: 0.188 [0.181, 0.206] (8; 0.189) | pipe: 0.264 [0.230, 0.288] (10; 0.264) | ZPG BL: 0.274 [0.259, 0.286] (12; 0.274)
+    vv/(-uv)  channel: 1.372 [1.322, 1.423] (6; 1.372) | Couette: 1.257 [1.042, 1.328] (8; 1.257) | pipe: 1.379 [0.965, 1.495] (10; 1.379) | ZPG BL: 1.446 [1.157, 1.467] (12; 1.446)
+    N/(-uv)   channel: 3.079 [2.537, 3.809] (6; 3.079) | Couette: 5.623 [5.183, 5.985] (8; 5.623) | pipe: 3.114 [2.350, 4.572] (10; 3.112) | ZPG BL: 2.403 [2.161, 2.948] (12; 2.386)
+    P/eps     channel: 1.020 [0.935, 1.043] (5; 1.019) | Couette: 0.983 [0.977, 1.120] (3; 0.987) | pipe: 0.883 [0.837, 0.978] (4; 0.883) | ZPG BL: 0.993 [0.906, 1.017] (12; 0.991)
+
+  E2 TARGETS (Re_tau >= 900): flow median of case medians [min, max] (n cases); every 2nd point median
+    -uv/k     channel: 0.249 [0.235, 0.271] (5; 0.249) | Couette: 0.181 [0.181, 0.183] (3; 0.181) | pipe: 0.244 [0.230, 0.267] (5; 0.244) | ZPG BL: 0.269 [0.259, 0.275] (7; 0.270)
+    vv/(-uv)  channel: 1.380 [1.358, 1.423] (5; 1.380) | Couette: 1.293 [1.286, 1.328] (3; 1.292) | pipe: 1.435 [1.408, 1.495] (5; 1.435) | ZPG BL: 1.454 [1.444, 1.467] (7; 1.454)
+    N/(-uv)   channel: 3.293 [2.717, 3.809] (5; 3.293) | Couette: 5.920 [5.888, 5.985] (3; 5.919) | pipe: 3.386 [2.687, 3.635] (5; 3.384) | ZPG BL: 2.440 [2.332, 2.717] (7; 2.432)
+    P/eps     channel: 1.022 [1.018, 1.043] (4; 1.021) | Couette: 1.120 [1.120, 1.120] (1; 1.120) | pipe: 0.978 [0.978, 0.978] (1; 0.978) | ZPG BL: 1.010 [0.981, 1.017] (7; 1.011)
+
+=== E3: free and homogeneous shear ===
+Mixing layer, Rogers & Moser 1994 fig. 14 (digitised by eye, +-0.0007; xi origin +-0.3), |xi| <= 1:
+  TBL   (DNS): N/k 0.239  vv/k 0.557  uu/k 0.765  ww/k 0.678   every 2nd point N/k 0.237 vv/k 0.556
+  FTBL  (DNS): N/k 0.194  vv/k 0.600  uu/k 0.800  ww/k 0.600   every 2nd point N/k 0.176 vv/k 0.611
+  GTBL  (DNS, not self-similar (flag)): N/k -0.338  vv/k 1.000  uu/k 0.662  ww/k 0.331   every 2nd point N/k -0.356 vv/k 1.007
+  BM    (experiment, Bell & Mehta 1990): N/k 0.277  vv/k 0.538  uu/k 0.815  ww/k 0.646   every 2nd point N/k 0.274 vv/k 0.545
+  -uv/k, vv/(-uv), N/(-uv), P/eps: UNAVAILABLE (the committed directory has normal stresses only; no uv profile and no dissipation)
+Homogeneous shear, Rogers & Moin 1987 (AGARD HOM23), St >= 8, median over saved times:
+  C128X (St 8-14, 4 times): -uv/k 0.321  vv/(-uv) 1.084  N/(-uv) 2.231  P/eps 1.775  Sk/eps 5.504  N/k 0.712  vv/k 0.346   every 2nd time max change 6.1%
+  C128U (St 8-16, 5 times): -uv/k 0.323  vv/(-uv) 1.011  N/(-uv) 2.304  P/eps 1.802  Sk/eps 5.575  N/k 0.764  vv/k 0.327   every 2nd time max change 0.0%
+  C128W (St 8-28, 11 times): -uv/k 0.302  vv/(-uv) 0.843  N/(-uv) 3.207  P/eps 1.859  Sk/eps 6.128  N/k 0.989  vv/k 0.251   every 2nd time max change 3.6%
+  E3 TARGET homogeneous shear -uv/k     median of runs 0.321 [0.302, 0.323]
+  E3 TARGET homogeneous shear vv/(-uv)  median of runs 1.011 [0.843, 1.084]
+  E3 TARGET homogeneous shear N/(-uv)   median of runs 2.304 [2.231, 3.207]
+  E3 TARGET homogeneous shear P/eps     median of runs 1.802 [1.775, 1.859]
+  E3 TARGET homogeneous shear Sk/eps    median of runs 5.575 [5.504, 6.128]
+  E3 TARGET homogeneous shear N/k       median of runs 0.764 [0.712, 0.989]
+  E3 TARGET homogeneous shear vv/k      median of runs 0.327 [0.251, 0.346]
+
+Caveats:
+  - Pirozzoli Couette (2014) and Pirozzoli pipe (2021): dissipation exists only as a digitised reconstruction; P/eps is not computed for them (stress ratios only, from the DNS tables). They are not in E1.
+  - Lozano-Jimenez channel 4200 and Hoyas-Oberlack Couette 1000: no committed dissipation; stress ratios only.
+  - Hoyas-Oberlack Couette 2000: eps = -(sum of component dissipations)/2 from the 2024 budgets on the y/h grid (the uu file's y+ column implies the wrong Re_tau; audit 2026-12-12); dissipation usable to about +-5%.
+  - Sillero ZPG: mean and budget files use slightly different streamwise averaging windows; eps interpolated in y/delta99.
+  - Mixing layer: fig. 14 normal stresses only (digitised); GTBL is not self-similar; BM is experiment.
+  - The Xiao periodic-hill 'dissipation' column is never used (not read by this script).
+  - Matching on both Sk/eps and P/eps fixes -uv/k = (P/eps)/(Sk/eps): agreement of -uv/k in E1 is an identity, not a test.
+  - Thinning to every second point tests sampling and interpolation, not DNS convergence.
