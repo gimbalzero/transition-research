@@ -8,23 +8,21 @@ Rules: [lines.md](lines.md). Slots: 4. A score appears only for a rule whose log
 |---|---|---|---|---|---|---|---|---|---|
 | `incumbent` | Algebraic length (Result 61) | bench | 45.2% | 20/26 · 23/34 · 4/11 · 0/5 | 1/8 | 5 | passed | 7 (7 judged) | 7 |
 | `stability` | Marginal stability of the mean flow | bench | no verified rule | – | – | – | not attempted | 1 (1 judged) | 1 |
-| `nonlocal` | Non-local stress | active | no verified rule | – | – | – | not attempted | 2 (2 judged) | 1 |
+| `nonlocal` | Non-local stress | bench | no verified rule | – | – | – | not attempted | 2 (2 judged) | 1 |
 | `wildcard` | Wildcard (rotating) | active | no verified rule | – | – | – | not attempted | 4 (4 judged) | 3 |
-| `cleanslate` | Clean slate (assumption audit) | active | no verified rule | – | – | – | not attempted | 0 (0 judged) | 0 |
+| `cleanslate` | Clean slate (assumption audit) | bench | no verified rule | – | – | – | not attempted | 0 (0 judged) | 0 |
 | reference | k-ω (2006), reference model | – | 23.9% | 18/26 · 9/34 · 0/11 · 0/5 | – | – | – | – | – |
 | reference | Spalart–Allmaras, reference model | – | 26.4% | 9/26 · 18/34 · 2/11 · 0/5 | – | – | – | – | – |
 
 ## Turnover actions required by the rules
 
-- `nonlocal`: 2 of 3 attempts used; cannot be displaced yet.
 - `wildcard`: 3 negatives in a row. Change the foundation (new charter) or go to the bench.
-- `cleanslate`: 0 of 3 attempts used; cannot be displaced yet.
-- 1 free slot(s): the scout's next surviving audition takes one.
+- 3 free slot(s): the scout's next surviving audition takes one.
 
 ## Notes
 
 - `incumbent`: Benched 2026-12-11 under the three-negatives rule; holds the best score and stays on the scoreboard as the score to beat.
 - `stability`: Reactivated 2026-12-12 by the coordinator for attempt D49 (class statement on operators of the measured mean), drafted after sketches S5-S7; benched 2026-12-11 on its lead's recommendation with no judged attempt. Judge report 1 on D49: UNSOUND (E1's optimum does not exist inviscidly; 'no constant' and 'D47 source 4 exists' overclaim; R1/R2 numbers fail the 2% rule; P2 at 4200 undecidable within drift). D49 report 2 (revision 2) SOUND WITH LIMITS; revision 3 fixes checked by the coordinator, log replayed OK at e5dbb2c; merged 2026-12-12 as a judged scoped diagnostic negative (Re_tau 2004: one constant cannot map the optimal-streak width to l_m in both log window and core, gap >= 16% for any log-window edge y+ 30-100; Re_tau 546 not decided). Benched again 2026-12-12 on its lead's declared recommendation after attempt 2's sketch S8 died by its declared rule (screen-grade: the KH eigenfunction width of the measured step profiles does not track l_m; from x/H 3 the most amplified mode is a near-wall mode, and stations 2.5-4 are in the absolutely unstable range). Operators of the mean have now failed in free shear (S1-S4), the outer wall cap (D49, judged), Couette (S7) and the separated layer (S8). The one positive, an operator-supplied log-layer length, is with I12 (wildcard slot). Return condition: a concrete new use of the mean-flow operator that decides a scored row, proposed with an a-priori test. 2026-12-12: the scout's routing note (self-consistent mean-flow model, Mantic-Lugo et al. 2014) was reviewed by the lead for the cylinder row and NOT proposed for reactivation. There is no committed 2-D mean field (only L_r, C_d and St), so no a-priori test is possible. At Re_D 3900 the incoherent stress needs a RANS closure, which reintroduces the scale source (D47). The repo has no 2-D cylinder or global-eigen solver, and the laminar validation decides no row. The coordinator agreed and did not commission the infrastructure.
-- `nonlocal`: 2026-12-12: I21, I21b and C-SL (three scalar closures of the separated layer's stress) failed in the sketch lane. Next step admitted by the eighth strategy review: the v'2 budget question, with the design changes from its prior-art report; candidates must return both stress components in 2-D and are screened on the torque score.
+- `nonlocal`: Benched 2026-12-13. Sketch lane only, nothing on the scoreboard. I21-I25: an inherited scale, frozen-field transport, relaxation to the mixing-layer value, non-local supply of k (killed by the budgets, fact 49) and a non-local rapid pressure-strain kernel (neither, fact 51) all failed to explain the extra stress of crest separations. Standing: carried facts 43, 44, 48, 49, 51 and two committed LES budget data sets. Reopen with a foundation that is not a single-scalar closure and has a prior-art rating.
 - `wildcard`: Charter: lines/wildcard/CHARTER.md. Attempt 1 (D45) is a judged bound on a class of rules, not a rule; second opinion pending. Separated-flow series (auditions 24-30) ended without a rule on 2026-12-12; the DNS/LES table stands as an exam. Next foundation: a rule that returns both stress components in 2-D, screened on the torque score (eighth strategy review).
-- `cleanslate`: Opened 2026-12-12 at the owner's request. Formal review at twenty rows (strategy review, eighth entry): kill condition not met; continues narrowed to a service role (torque score and drift facts as pre-solve checks); no closure law for the torque (N1).
+- `cleanslate`: Benched 2026-12-13. Its one remaining task, making the torque score claim-grade, cannot be done on committed data: Result 108 is a NULL (the closure-free identity is not accurate at the 0.2H column spacing) and Result 110 was withdrawn after its GATE (it could state only a one-geometry disagreement of a proxy). Standing: the assumption ledger A1-A37, carried facts 29-42, the torque_score tool as a sketch-lane tool. Reopen if separated-flow DNS with full fields or much denser columns is obtained.

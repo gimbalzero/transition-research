@@ -28,17 +28,16 @@ Hamlington & Dahm 2009 (closed form, never tested) and Jeyapaul & Rumsey 2013 (l
 separation on the same LES sets). The a-priori non-local test has not been done before.
 The coordinator corrected two things: fact 26 is VOID (not a kill of elliptic blocking), and R108 stopped as a
 null, so no torque floor exists.
-**State of the next step.** I25 (a-priori kernel test) is declared in this file ("I25 declared"), with script
-`sketches/i23/i25.py` at be7b7df. It is **NOT acknowledged and NOT run**: the owner's rotation order arrived (sent
-00:43:50) just as it was being frozen. The new lead decides whether to keep this freeze, amend it, or re-declare,
-and must get the coordinator's ack before running.
-- Its design: Rotta slow (C₁ 1.8) plus IP rapid (C₂ 0.6, so φ₂₂^r = 0.4 P_k), local against a kernel convolution.
-  The kernel is exponential, Λ_e = 0.52 × 0.23 k^{3/2}/ε, with one image per wall.
-- It is compared with the split LES φ₂₂ at 8 crest stations.
-- Rules, kill over confirm: confirm if the NL median error ≤ 0.75 × LOC's and the hill/curved-step ratio is within
-  ±30% at both s; kill if NL > 0.9 × LOC's, or the ratio is off by more than 30% at both s.
-- The Hamlington-Dahm isotropic kernel was rejected because it gives φ₂₂ ≈ 0 in thin shear.
-- The torque score is deferred, as an a-priori check after this step, not a kill.
+**State of the next step.** I25 (a-priori kernel test, declared in this file, script `sketches/i23/i25.py` frozen at
+be7b7df, acked by the coordinator 00:48 UTC) was RUN ONCE, unchanged, 00:49 UTC on 2026-12-13; queue empty before the
+run. Output `sketches/i23/i25.out`. **Verdict line: "NL neither"** (screen-grade). Median e over 8 stations: LOC 0.614,
+NL 0.485, NL/LOC 0.79 (confirm needs ≤ 0.75, kill > 0.9). Hill/curved ratio NL/LES 0.74 at s 0.64, 1.05 at s 0.96
+(both within ±30%). The kernel lowers φ₂₂ everywhere but both models still overshoot LES (curved step e 0.46-1.08),
+and NL tracks LOC's hill/curved ratio (2.23 vs 2.21), so the non-locality does not carry the hill excess. Awaiting the
+coordinator's ruling; nothing further run.
+- Its design (detail in the "I25 declared" entry): Rotta slow (C₁ 1.8) + IP rapid (C₂ 0.6), local vs exponential
+  kernel Λ_e = 0.52 × 0.23 k^{3/2}/ε with wall images, against split LES φ₂₂ at 8 crest stations; kill overrides
+  confirm. Hamlington-Dahm isotropic kernel rejected (φ₂₂ ≈ 0 in thin shear). Torque score deferred.
 **Data this line added.** Each directory has a README with quotes, sha256 and a generator run with `python -I`.
 - `data/curvedstep_budgets_lardeau_les`: k, uv and vv budgets at stations.
 - `data/periodic_hill_les_temmerman_budgets`: mean field plus k, uv and vv budgets at stations.

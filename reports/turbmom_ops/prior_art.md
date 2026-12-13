@@ -433,3 +433,16 @@ and untested (Hamlington & Dahm 2009, no wall term); elliptic relaxation is the 
 isotropic kernel is known to be wrong near walls (Manceau, Wang & Laurence 2001, secondary). On the periodic hill
 and the curved step, local pressure-strain models were tested a priori and all fail near separation (Jeyapaul &
 Rumsey 2013). A non-local kernel tested a priori on separated-flow budgets was not found: **N2**.
+
+## Wildcard: active/inactive split as a closure foundation (before, standard; 2026-12-13)
+
+Report: [prior_art_reports/wildcard_active_inactive.md](prior_art_reports/wildcard_active_inactive.md). The split and
+the idea that the outer flow's pressure imposes the inactive motion are published (Townsend 1961, Bradshaw 1967).
+Reading the modelled k of two-equation models as the active k, with a transport equation for the inactive k in the
+log layer, is published (Yang et al. 2026, abstract only). Non-local pressure terms in closures are published
+(wall-echo terms, elliptic relaxation; Manceau, Wang & Laurence 2001). Not found: an inactive energy computed from a
+domain pressure integral with a wall image, a single constant -uv/k_a used across Couette, channel and mixing layer,
+or any active/inactive decomposition of Couette flow or a mixing layer: **N2**. A named conflict with the proposal's
+picture: the Couette rolls are reported to carry up to half of -uv at the centre (Lee & Moser 2018; Pirozzoli et al.
+2014), so in Townsend's sense they are partly active. Heisel, Deshpande & Katul 2026 find w'^2 over the local stress
+close to 1.55 across channel, pipe, boundary layer and Couette, but not exactly universal.

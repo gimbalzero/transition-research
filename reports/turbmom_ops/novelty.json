@@ -671,6 +671,22 @@
    "rating": "N2",
    "nearest": "Hamlington & Dahm 2009 (non-local rapid pressure-strain from the exact integral, untested); Jeyapaul & Rumsey 2013 (a-priori pressure-strain on hill and curved step, local models only)",
    "difference": "an a-priori test of a mean-shear kernel with wall image on separated-flow budgets was not found; the kernel form and the stress ratio are each N1"
+  },
+  {
+   "kind": "idea",
+   "stage": "before",
+   "date": "2026-12-13",
+   "commit": "985f2c5",
+   "confidence": "medium",
+   "depth": "standard",
+   "read_in_full": 4,
+   "report": "reports/turbmom_ops/prior_art_reports/wildcard_active_inactive.md",
+   "second_check": null,
+   "item": "wildcard-active-inactive",
+   "title": "Active/inactive split of the stress as a closure foundation, with the inactive energy from a whole-domain pressure Green's function",
+   "rating": "N2",
+   "nearest": "Yang, Hu, Deshpande, Kunz & Huang 2026 (RANS k read as the active k, with a log-layer transport equation for the inactive k); Townsend 1961 and Bradshaw 1967 for the split",
+   "difference": "an inactive energy from a domain pressure integral with a wall image, and one constant -uv/k_a ordering Couette, channel and mixing layer, were not found; the split itself is N0 and a non-local pressure term in a closure is N1"
   }
  ],
  "owed": [
