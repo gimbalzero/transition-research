@@ -28,17 +28,17 @@ the wall forces, and it is where this test broke.
   pass). **C2 fails as coded**: it asked the renewal solver for the birth state at `c = 1e-3`, where there is no growing
   state, so nothing was printed. After-verdict diagnostic (`fpB1b_selfcheck_diag.py/.log`): the birth state computed
   directly is 0.5000, 0.0000, 0.5000 (exact), and the link error falls as the square of the step (4.0e-5, 2.6e-5,
-  6.4e-6, 1.6e-6 at 1600, 2000, 4000, 8000 steps). Both failures are in how the checks were written, not in the
-  fields; the verdict stays FAIL either way because `ww` and `kappa` are far outside.
+  6.4e-6, 1.6e-6 at 1600, 2000, 4000, 8000 steps). C2's failure is in how the check was written; C1's is the second-order step error of the integrator (4e-5 at
+  the production step). Neither is an error in the formulas (replay, `REPLAY_REPORT.md`); the verdict stays FAIL either way because `ww` and `kappa` are far outside.
 - Model's own pressure transport by the image term: 10% of production (inside the 20% stated).
 - Reported forks: discrete cascade `c* = 1.18`, ratios 0.517, 0.099, 0.383, 0.071, `kappa = 0.307`; uniform-rate
   form `c* = 0.95`, ratios 0.528, 0.084, 0.389, 0.068, `kappa = 0.237`. Both are worse on the ratios.
 
 What the table against `c` shows (diagnostic, read after the numbers):
 - Blocking acts in one direction only: as `c` falls, `vv` and `-uv` fall and the energy goes to `ww` (0.306 wall-free,
-  0.324 at `c = 2`, 0.407 at `c = 1`). `uu/q^2` hardly moves (0.51 to 0.53). The measured log layer has **less** `ww`
-  and **more** `uu` than homogeneous shear. No value of `c` gives that: the best worst-error over the whole table is at
-  `c >= 5` (the wall-free state), 25% on `ww`. The weak point named in the freeze is what happened.
+  0.324 at `c = 2`, 0.407 at `c = 1`). `uu/q^2` hardly moves for `c >= 0.7` (0.50 to 0.53; it falls below that). The measured log layer has **less** `ww`
+  and **more** `uu` than homogeneous shear. No value of `c` gives that: the best worst-error over the whole table is 24 to 25% on `ww`,
+  at `c` = 3 to 8 (toward the wall-free state). The weak point named in the freeze is what happened.
 - Channel at `Re_tau = 1000` (first seen in this run, not scored): 0.560, 0.172, 0.268, 0.128. The **wall-free**
   LOOP4 state (0.511, 0.182, 0.306, 0.127) is within 14% of all four. So the measured log layer at moderate Reynolds
   number looks like homogeneous shear, and its departure from it grows with Reynolds number (`uu` up, the rest down).
@@ -73,7 +73,7 @@ scale-free up to the channel half-width. All three self-checks pass (refinement 
 - What is right in kind: `uu+` and `ww+` come out logarithmic and falling with height, `vv+` and `-uv+` flat, from the
   exact blocked solution alone. Any attached-eddy superposition does this (rival stated in the freeze), so it counts
   for nothing by itself.
-- What is wrong in number: the foot of the model eddy is far too strong and has no preference for the stream
+- What is wrong in number: the foot of the model eddy is far too strong (slopes 5 times too large for `uu`, 11 times for `ww`) and has no preference for the stream
   direction. At `c -> 0` the foot keeps 68% of the eddy's home `uu` and **more** `ww` than at home (0.704 against
   0.654 in the same units). Extending the envelope to `2 c*` or taking `c* = 3` halves the slopes (-2.1 to -2.2), still
   more than twice the measured `uu` slope and five times the `ww` slope; the ratio stays 0.99 to 1.06 in every variant.

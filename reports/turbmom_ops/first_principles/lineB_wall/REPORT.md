@@ -5,7 +5,7 @@ Screen-grade; not a law, a result or scoreboard evidence. Details: `NOTES_B.md`,
 Two frozen tests, **both FAIL**. The linear problem above a wall was solved exactly and is sound. The hand-over
 model built on it does not reproduce the log layer: with one eddy size per height it puts too much energy in the
 spanwise component and gives a Karman constant of 0.23; with all sizes superposed the behaviour is right in kind
-and wrong by a factor of five. The Karman constant was not derived. Nothing was fitted or changed after the fact.
+and wrong by factors of 5 (`uu` slope) and 11 (`ww` slope). The Karman constant was not derived. Nothing was fitted or changed after the fact.
 
 ## What was derived
 
@@ -105,7 +105,7 @@ wall-free limit within 1.8% of LOOP2; refinement 4e-4).
 - The ratio is 1.0 to 1.07 in LOOPB2, LOOPB4 and every variant. Common cause, the better-supported one: **isotropic
   births**. Where `v` is blocked the foot is the image field, which has `u = w` for births isotropic in direction.
 
-**Independent replay (one subagent, report stored verbatim in `REPLAY_REPORT.md`):** REPLAY_LINE
+**Independent replay (one subagent, report stored verbatim in `REPLAY_REPORT.md`):** all three logs reproduce byte for byte; freezes precede the scripts and were not edited; coded criteria match the freezes; formulas match E1-E8. Corrections it asked for are made here and in the notes (the `ww` slope is off by 11, not 5; the LOOPB1 field check holds to second order in the step, 4e-5 at the production step, not exactly). LOOPB3 and LOOPB4 were not replayed.
 
 ## What I would do next
 
