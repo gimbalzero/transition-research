@@ -13,3 +13,16 @@ not scored, I = 1.679: growth rate 0.0210, P/eps 1.129, eps/(S q2) 0.0812, uu vv
    largest eigenvalue minus one on the growth-rate grid: 0.02:+1.791 0.06:-0.191 0.10:-0.604 0.14:-0.780 0.18:-0.874 0.22:-0.931 0.26:-0.965 0.30:-0.985
    largest eigenvalue minus one on the growth-rate grid: 0.02:+1.795 0.06:-0.188 0.10:-0.603 0.14:-0.779 0.18:-0.874 0.22:-0.930 0.26:-0.965 0.30:-0.985
 not scored, coupling form: growth rate 0.0508, P/eps 1.281, eps/(S q2) 0.0899, uu vv ww -uv = 0.541 0.189 0.270 0.115, rate at the energy peak sigma/S 0.56
+   largest eigenvalue minus one on the growth-rate grid: 0.02:+1.348 0.06:-0.461 0.10:-0.771 0.14:-0.884 0.18:-0.939 0.22:-0.968 0.26:-0.984 0.30:-0.993
+double directions, half step: growth rate 0.0391, P/eps 1.260, eps/(S q2) 0.0750, uu vv ww -uv = 0.532 0.179 0.289 0.094, rate at the energy peak sigma/S 0.45
+self-check, identity lam = 2(-uv/q2) - 2 eps/(S q2): 8.61e-04 (limit 0.02): PASS
+self-check, compensated spectrum against K_o: 9.69e-04 (limit 0.05): PASS
+self-check, P/eps, half bin width: 2.15e-03 (limit 0.02): PASS
+self-check, P/eps, double directions and half step: 4.96e-03 (limit 0.02): PASS
+self-check, energy arriving below the bottom bin: 3.92e-10 (limit 0.001): PASS
+P/eps 1.254 in [1.3, 1.9]: FAIL
+uu/q2: 0.531 against 0.552 (-4%): PASS
+vv/q2: 0.180 against 0.160 (+12%): PASS
+ww/q2: 0.290 against 0.280 (+3%): PASS
+-uv/q2: 0.095 against 0.156 (-39%): FAIL
+VERDICT: FAIL

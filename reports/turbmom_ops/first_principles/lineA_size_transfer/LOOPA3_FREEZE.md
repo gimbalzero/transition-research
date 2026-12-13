@@ -47,3 +47,13 @@ near 5 to 6 (and, from the prior-art report received today, Tavoularis & Karnik 
 quoted scatter of published growth rates 0.07 to 0.33). I have not opened any HOM21, HOM22 or HOM23 data file, nor the
 AGARD report; the reconnaissance agent was instructed to report file names and column labels only
 (`data_recon_report.md`). The stress rows of HOM21A were scored by the owner's LOOP10 (values in NOTES.md, seen).
+
+## Amendment 1 (2026-12-13, before any data file was opened; first attempt kept as `fpA3_predict_first_attempt.log`)
+
+The first run of `fpA3_predict.py` produced no usable length scales: the histogram of `k_l/|k|` in 100 bins is far
+finer than the birth grid (512 directions, cells about 0.2 wide; no cohort is born with `k_x = 0`), so the innermost
+bins were empty or noise and every length-scale quantity came out "not predicted". This is a fault of the frozen
+numerical procedure, not information about the data (no data file has been opened, and the numbers printed were
+garbage of both signs). Changed, and nothing else: the histogram has **5 bins of width 0.2** (the width of a direction
+cell). The extrapolation rule, the 15% rule for "not predicted", the scored quantities, tolerances and data procedure
+stay as frozen. B1 and B2 do not depend on the histogram and are unchanged (0.1487 and 0.0743).
