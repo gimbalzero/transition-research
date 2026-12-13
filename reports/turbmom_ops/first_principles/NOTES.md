@@ -438,3 +438,19 @@ the equations, and where such bounds are sharp they are attained by the most ext
 observed one. "Maximum dissipation" and "maximum growth" are therefore hypotheses. The principle that does select the
 observed state is the variational principle for the physical invariant measure, exact under a hypothesis about
 chaos and no easier to evaluate than the flow.
+
+## Model-free check of the pressure split, F2 (frozen 1f5597e before the files were downloaded; `fp22_pressure_split.py`)
+**Holds, as frozen.** Hoyas-Jimenez channels, window `y+ >= 100`, `y/h <= 0.2`. Pressure-strain over the dissipation
+of `k`, at `Re_tau` = 550, 950, 2000:
+
+| Component | 550 | 950 | 2000 | Exact limit |
+|---|---|---|---|---|
+| `uu` | -1.231 | -1.257 | -1.295 | -4/3 |
+| `vv` | +0.588 | +0.609 | +0.640 | +2/3 |
+| `ww` | +0.643 | +0.647 | +0.654 | +2/3 |
+
+Distances from the limit at 2000: 2.9%, 4.0%, 1.8%, each shrinking with Reynolds number. The departures are the two
+named assumptions: the dissipation is not yet isotropic (1.10, 0.90, 1.01 of the isotropic share at 2000) and
+transport is 2 to 5%. This is a consequence of the budgets and those two assumptions, a classical result and not
+new; its use here is that any closure must return these three values in a long logarithmic layer, with no freedom.
+Limits: one flow type (channel), three Reynolds numbers, two rows only at 550.

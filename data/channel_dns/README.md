@@ -11,3 +11,7 @@
 
 Archive: UPM torroja (torroja.dmt.upm.es). Normalisation as in the file headers (u_τ, ν/u_τ). No conversion is
 applied; the files are read by `src/turbmom/data.py`. Used by the scorecard channel rows and the wall-budget work.
+
+- `hoyas_jimenez_Re{550,950,2000}.bal.{uu,vv,ww}`: component budgets of the normal stresses, same source and
+  citation as the `uv` and `k` budgets (https://torroja.dmt.upm.es/channels/data/statistics/, downloaded 2026-12-13,
+  unchanged). Used by `reports/turbmom_ops/first_principles/fp22_pressure_split.py` (owner sandbox).

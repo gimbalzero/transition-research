@@ -1,0 +1,19 @@
+Re_tau 550, 2 rows in the window y+ >= 100, y/h <= 0.2
+   pressure-strain over eps:      uu -1.231 (limit -1.333)   vv +0.588 (limit +0.667)   ww +0.643 (limit +0.667)
+   dissipation over isotropic:    uu 1.195   vv 0.813   ww 0.992   (limit 1, 1, 1)
+   transport: uu over production +0.089; vv over eps -0.045; ww over eps +0.021   (limit 0)
+   production of k over dissipation of k: 0.939   (limit 1)
+Re_tau 950, 21 rows in the window y+ >= 100, y/h <= 0.2
+   pressure-strain over eps:      uu -1.257 (limit -1.333)   vv +0.609 (limit +0.667)   ww +0.647 (limit +0.667)
+   dissipation over isotropic:    uu 1.138   vv 0.858   ww 1.005   (limit 1, 1, 1)
+   transport: uu over production +0.023; vv over eps -0.038; ww over eps +0.028   (limit 0)
+   production of k over dissipation of k: 0.987   (limit 1)
+Re_tau 2000, 63 rows in the window y+ >= 100, y/h <= 0.2
+   pressure-strain over eps:      uu -1.295 (limit -1.333)   vv +0.640 (limit +0.667)   ww +0.654 (limit +0.667)
+   dissipation over isotropic:    uu 1.096   vv 0.896   ww 1.008   (limit 1, 1, 1)
+   transport: uu over production -0.021; vv over eps -0.046; ww over eps +0.019   (limit 0)
+   production of k over dissipation of k: 1.035   (limit 1)
+uu: distance from the limit 7.6%, 5.7%, 2.9% at 550, 950, 2000: PASS
+vv: distance from the limit 11.8%, 8.6%, 4.0% at 550, 950, 2000: PASS
+ww: distance from the limit 3.5%, 2.9%, 1.8% at 550, 950, 2000: PASS
+F2 at leading order in these simulations: HOLDS
