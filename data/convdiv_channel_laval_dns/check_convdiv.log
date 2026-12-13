@@ -1,0 +1,17 @@
+shape (768, 193) x range 0.0000..12.5542
+subset column spacing dx: min 0.0094 max 0.0245 (h = channel half-height at inlet)
+first-cell height: min 2.22e-05 max 3.35e-05; top of subset (mid grid line) y - y_wall: 0.667..1.000
+lower wall dU/dy < 0 on 89 subset columns, x = 5.769..6.600
+source wall table: Cf0 < 0 at x = 5.763..6.600 (267 of 2304 points)
+columns inside the wall-reversed region: 89, spacing 0.0094..0.0097
+continuity |dU/dx + dV/dy| rms / mean|dU/dy|: 1.48e-03
+FD on subset vs DNS dU/dy: rms err / rms value 0.002
+FD on subset vs DNS dU/dx: rms err / rms value 0.002
+FD on subset vs DNS dV/dx: rms err / rms value 0.004
+FD on subset vs DNS dV/dy: rms err / rms value 0.002
+k budget residual rms / rms(EPS): 0.035
+uv budget residual rms / rms(P): 0.019
+k_PS (trace of pressure strain) rms / rms(k_P): 1.98e-03
+k_EPS vs half-trace of eps_ij: max diff 4.66e-08
+Re_t = k^2/(nu eps) for y - y_wall > 0.05: median 300, 5-95% 186..823
+min eps 5.120e-05 (must be >= 0)
