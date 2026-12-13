@@ -200,3 +200,73 @@ converged. Maximum growth at `s* = 1.2` (interior), growth rate 0.078, ratios 0.
   the same code give 1.009. So derived births move the ratio the right way (1.01 to 0.78; 0.55 at `s = 0.45`; 0.85 in
   the LOOPB4 operator against 1.07) but not far enough, and at the price of losing the straight-shear state.
 - The possible coding error in `births` (above) is still unchecked; no assumption is named as broken until it is.
+
+## LOOPB7: one damping per eddy, its home rate, over its whole height (frozen df9fbc4; `fpB7_home_rate.py/.log`)
+
+**Verdict as frozen: FAIL** (S3 refinement fails, so B7-a, B7-b and B7-c all FAIL). B7-a/b not blind; B7-c blind.
+
+Derived: the renewal/Lyapunov identity LOOPB4 relied on holds only for one scalar rate per eddy (a replacement removes
+the whole eddy at once). LOOPB4's damping `d(y)`, which varied with height inside one eddy, broke it. The model's own
+statement is the home rate `d_h = 0.274 |dU/dy|(y_h)` = 1.63 (in `u_tau/delta`), uniform over the eddy. On paper,
+below the eddy `v ~ K y` and the local shear `~ 1/y` lift it into `u` at a rate independent of `y`. So with the
+home rate the `u` foot is flat in `y` (a log footprint) and `w` gets nothing from lift-up.
+
+| | Model (N 200, 10x12) | refined (N 300, 14x16) | Measured | Limit |
+|---|---|---|---|---|
+| slope ratio `ww/uu` | 0.575 | 0.524 | 0.465 | 30% |
+| `d(uu+)/d ln y` | -1.95 | -2.05 | -0.907 | 40% |
+| `d(ww+)/d ln y` | -1.12 | -1.08 | -0.422 | 40% |
+
+- S1, S2 pass; S4 (stability, reported) holds; **S3 fails: 9% change of the ratio on refinement (limit 2%)**. So no
+  part can pass. As computed, B7-a would be inside 30% at both resolutions (+24%, +13%); B7-b is far outside.
+- B7-c (blind, slopes never computed before): measured ratios pipe 6000 0.454, pipe 12000 0.376, channel 4200 0.661,
+  open channel 6000 0.458; the model's 0.575 is within 30% of three, outside for pipe 12000 (+53%).
+- What moved, as derived: the ratio went from 1.07 (LOOPB4, local rate) to 0.52-0.58 with the **same isotropic
+  births**; `rho_uu` now rises slowly with height through the window (1.37 to 2.69 in units of `Z` from 0.042 to
+  0.15) instead of as `y`. Variants: `c* = 3` gives 0.450; `y_h = 0.3` 0.588; `w = y_h/4` 0.585 with slopes
+  -0.91 and -0.53, the only variant near the measured slopes (not scored).
+- Measured slope ratios differ between flows and Reynolds numbers more than I expected (0.38 to 0.66); the claim
+  "one ratio for every high-`Re` log layer" is itself in doubt at the 30% level.
+
+**Assumptions that broke.** (i) The frozen numerics: the direction grid (or `N`) does not resolve the foot when the
+damping is weak; the diagnostic `fpB7b_convergence.py/.log` (after the verdict) separates the two. (ii) The size of
+the foot: with the home rate the foot is now too **strong** by a factor 2 in the slopes, the opposite of LOOPB4.
+The slopes depend on `Z` (one eddy's `-uv` integral) and on the eddy family (Y3, sharp top at `y_h = 0.5 delta`),
+which this test did not change. Not broken: the derived claim that the rate, not the births, sets most of the
+ratio; LOOPB5's derived births are not needed for the ratio to fall below 1.
+
+## LOOPB8: the one-sided bias of LOOPB3 from transport (frozen df9fbc4; `fpB8_bias_transport.py/.log`)
+
+**Verdict as frozen: FAIL** (B8-a FAIL, B8-c FAIL, B8-b PASS). Not blind for the ratios, blind for `P/eps`; B8-c
+(El Khoury pipe 1000) blind in full. No model run; thinning changes no median by more than 0.3%.
+
+Derived: (1) the common inner offset of LOOPB6 (+6.6%) equals LOOP4's offset against measured homogeneous shear
+(`rho_0` = 0.742 from Tavoularis & Corrsin): it is the wall-free state's own error, not a wall effect (`-uv/vv` of
+LOOP4 moves from 0.746 to 0.646 as `s` goes from 0.40 to 0.50 while the growth rate changes by 0.4%). (2) Exact
+local balance `P - eps + T = 0`. Closure Z2: imported energy (`r = P/eps < 1`) carries `vv` but no `-uv`, so
+`-uv/vv = rho_0 r`; Z3: export leaves the shape unchanged.
+
+| Set (`Re_tau`) | `r` median | measured | predicted | error | constant `rho_0` |
+|---|---|---|---|---|---|
+| channel Lee-Moser 1000 | 0.967 | 0.746 | 0.718 | -3.8% | -0.5% |
+| channel Lee-Moser 5200 | 1.068 | 0.731 | 0.742 | +1.5% | +1.5% |
+| Couette Hoyas-Oberlack 2000 | 1.079 | 0.750 | 0.742 | -1.0% | -1.0% |
+| boundary layer Schlatter-Orlu 974-1272 (5) | 0.93-0.96 | 0.705-0.711 | 0.687-0.709 | -3.1 to +0.6% | +4.4 to +5.4% |
+| boundary layer Sillero 1307 | 0.965 | 0.707 | 0.716 | +1.3% | +5.0% |
+| boundary layer Sillero 1989 | 1.002 | 0.711 | 0.742 | **+4.5%** | +4.5% |
+| pipe El Khoury 999 (blind) | 0.943 | 0.730 | 0.700 | **-4.1%** | +1.7% |
+
+- B8-b: mean absolute error 1.9% against 3.7% for the constant (limit 2.8%): PASS.
+- **The sub-windows contradict Z2.** Sillero 1989: inner `r` 0.949, measured 0.733; outer `r` 1.005, measured 0.703.
+  Lee-Moser 5200: `r` 1.05 in both, measured 0.745 inner and 0.721 outer. Hoyas Couette: inner `r` 0.974,
+  outer 1.095, measured 0.752 and 0.751. The ratio falls toward the outer edge where `r` does not, and in the
+  boundary layer it is lowest where `r` is highest. The B8-b improvement comes from the boundary layers having
+  `r < 1` on average in the full window, not from the mechanism.
+- Reported: digitised pipes (Pirozzoli 2000 to 6000) have `r` 1.13 to 1.15 and measured 0.707 to 0.721: with
+  `r > 1` the formula gives 0.742, +3 to +5%; the digitised Couette 986 gives -3.9%; El Khoury 550: -15%.
+
+**Assumption that broke: Z2** (energy brought by transport is stress-free and is what lowers the ratio toward the
+outer edge). The outer drop of LOOPB6 is not set by the local `P/eps`. What stands: the attribution of the inner
+offset to the wall-free state (step 1). Reading after the verdict, not scored: the constant `rho_0` is within 1.5%
+of the channel and Couette sets and +1.7% on the blind pipe, but 4.4 to 5.4% high on every boundary layer. The outer drop is still unexplained; the rival named in the freeze (the eddies of
+size `delta`, which differ between flows) is untested.

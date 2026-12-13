@@ -1,118 +1,90 @@
 # Line B (wall): the hand-over model above a solid wall. Report (owner sandbox, 2026-12-13)
 
-Screen-grade; not a law, a result or scoreboard evidence. Details: `NOTES_B.md`, the two freezes, `fpB*.py/.log`.
-
-Two frozen tests, **both FAIL**. The linear problem above a wall was solved exactly and is sound. The hand-over
-model built on it does not reproduce the log layer: with one eddy size per height it puts too much energy in the
-spanwise component and gives a Karman constant of 0.23; with all sizes superposed the behaviour is right in kind
-and wrong by factors of 5 (`uu` slope) and 11 (`ww` slope). The Karman constant was not derived. Nothing was fitted or changed after the fact.
+Screen-grade; not a law, a result or scoreboard evidence. Details: `NOTES_B.md`, the freezes, `fpB*.py/.log`.
+Eight frozen tests: **two PASS (LOOPB3 at the edge, LOOPB6), six FAIL.** Nothing was fitted or changed after the
+fact. **No Karman constant is quoted:** the only route found (LOOPB1) needs a spectrum-shape choice of order one.
 
 ## What was derived
-
 1. **Exact (inviscid, uniform shear above an impermeable wall).** A Kelvin mode gets an image term
-   `-vhat(t) exp(-K y)` in the wall-normal velocity (`K` the wall-parallel wavenumber). That term forces wall-normal
-   vorticity, in closed form. Checked against the equations by finite differences (residual 6.5e-6). Known in
-   parts from Hunt & Graham (1978) and later work; not new.
-2. **What the wall forces on the model.** The blocked stresses of a mode depend on `c` = eddy wavenumber times wall
-   distance. The model of LOOP2 to LOOP12 carries directions only, no size. So the wall-blocked problem **cannot be
-   closed without one new statement: the size of the eddies at each height.** This is the assumption asked for.
-3. **Replacement rate against wall distance.** With the rate belonging to the eddies (`s = sigma/S = 0.45`), the
-   rate is `s u_tau/(kappa y)`: inversely proportional to wall distance, no new number. The size-dependent rate of
-   LOOP13 with size proportional to wall distance gives the same scaling; equating the two fixes the size in units of
-   `kappa y`, and a sharp Kolmogorov spectrum then closes the chain for `kappa`. That last step is crude.
+   `-vhat(t) exp(-K y)` in `v`, which forces wall-normal vorticity; closed form, checked to 6.5e-6. Known in parts
+   (Hunt & Graham 1978). Eddies larger than the wall distance add `uu`, `ww` and no `vv`, `-uv` (inactive motion).
+2. **The wall forces a statement about eddy size**: blocked stresses depend on `c` = wavenumber times height, and
+   the direction-only model has no size.
+3. **One rate per eddy (LOOPB7).** The renewal identity behind the linear-operator form needs one scalar rate per
+   eddy: a replacement removes the whole eddy, foot included. Below an eddy `v ~ K y` and the shear `~ 1/y` lift it
+   into `u` at a rate independent of `y`, so with the home rate the `u` foot is flat (a log footprint) and `w` gets
+   nothing from lift-up.
+4. **The log layer is local (LOOPB6).** The local operator is the same in Couette, channel, pipe and boundary layer,
+   so flows can differ only through eddies of size `delta`, whose share falls toward the wall.
 
-## LOOPB1 (frozen 5f4d22a): one eddy size per height. FAIL
+## The tests
+| Test | What | Blind? | Verdict | Key numbers |
+|---|---|---|---|---|
+| B1 | one eddy size per height | no | FAIL | `ww/q^2` +40%; kappa 0.23 (outside 0.30-0.50) |
+| B2 | all sizes, plane-wave foot, home rate | slopes yes | FAIL | slopes 5x (`uu`) and 11x (`ww`); ratio 1.03 vs 0.465 |
+| B3 | wall-free `-uv/vv` = 0.698 in 16 DNS sets | yes | PASS, edge | worst 9.9% (limit 10%); 15 of 16 above |
+| B4 | localised eddy, real profile, local rate | no | FAIL | ratio 1.07; `uu` slope -0.29 vs -0.91 |
+| B5 | births from the quasi-normal nonlinear term | no | FAIL | straight shear `-uv/q^2` 0.039 vs 0.139; foot ratio 0.78 |
+| B6 | flow differences vanish toward the wall | yes | PASS | inner spread 2.5% (limit 3%), outer 7.1% |
+| B7 | one rate per eddy (home rate), real profile | c yes | FAIL | refinement 9% (limit 2%); ratio 0.52-0.58; slopes 2x |
+| B8 | B3 bias from stress-free transported energy | c yes | FAIL | BL 1989 +4.5%, blind pipe -4.1% (limit 4%) |
 
-Size fixed where the model's energy gain equals the dissipation from the borrowed relations (`c* = 1.648`).
-Compared with the Lee-Moser channel at `Re_tau` = 5200, log layer; **these four numbers had been seen**.
+**LOOPB1-B2** (one size; all sizes as plane waves). Blocking only moves energy from `v` to `w`; the log layer has
+less `ww` and more `uu` than homogeneous shear. The plane-wave foot does not decay toward the wall and has `u = w`.
+Broke: one size of order the wall distance; the inviscid plane-wave foot.
 
-| | Model | Measured | Error (limit 20%) |
-|---|---|---|---|
-| `uu/q^2` | 0.523 | 0.604 | -13% |
-| `vv/q^2` | 0.135 | 0.151 | -10% |
-| `ww/q^2` | 0.342 | 0.245 | **+40%** |
-| `-uv/q^2` | 0.094 | 0.111 | -15% |
-| Karman constant | 0.226 | 0.38-0.42 | outside 0.30-0.50 |
+**LOOPB3** (blind). `-uv/vv` = 0.698 predicted from the committed LOOP4 state: pipe +2.3%, boundary layer +1.4%,
+channel +6.9%, Couette +9.0%; Reynolds-number trend within limit. A pass at the edge with a one-sided bias; 0.70 is
+near the classical value, so it shows the wall-free state is not contradicted, not that it is needed.
 
-- Converged (1.3e-4 on refinement). Two self-checks failed as written; a later diagnostic shows the fields are right.
-- Blocking only moves energy from `v` to `w`; the measurement has less `ww` and more `uu` than homogeneous shear.
-  No eddy size fixes this. The weak point was named in the freeze.
-- Declared fork (discrete cascade): `kappa` = 0.31, ratios worse; `kappa` here is an order-one estimate. **Broke:**
-  one size per height of order the wall distance; and the size chain (rate matching plus sharp spectrum).
+**LOOPB4** (localised eddy, Orr-Sommerfeld/Squire on the measured 5200 profile, local rate). The foot decays as `y`
+(no log footprint) and has `ww = uu`. Broke: a damping that varies inside one eddy (see LOOPB7).
 
-## LOOPB2 (frozen d5202ae): all sizes superposed. FAIL
+**LOOPB5** (births derived as the quasi-normal covariance of the nonlinear term). Births inherit the parents'
+covariance; the foot ratio falls (1.01 to 0.78) but the straight-shear state loses its shear stress (-72%), and T4
+(refinement picks `s*` 1.1, not 1.2) fails. An independent check of the birth formula on an anisotropic population
+is reported in `REPLAY_REPORT_B3_B6.md`. Broke: Q1-Q3 as combined here (quasi-normal births, equal-sided triangles,
+the LOOP4 removal rate kept); not separated.
 
-Each eddy has a home height and is seen below it as its exact blocked field. Predicted: the slopes of `uu+` and
-`ww+` against `ln y`. **The measured slopes had not been computed or seen**; literature values were declared.
+**LOOPB6** (blind). Inner sub-window (`y+ >= 100`, `y/delta <= 0.06`): 0.733 to 0.752 in all five flows; outer
+(`0.10-0.15`): pipe 0.699, boundary layer 0.703, channel and open channel 0.734, Couette 0.751. The bias of LOOPB3 is
+mostly the local state's own error (+6.6%, common to all flows), plus an outer effect that lowers pipes and
+boundary layers.
 
-| | Model | Measured | Limit |
-|---|---|---|---|
-| `d(uu+)/d ln y` | -4.60 | -0.907 | 40% |
-| `d(ww+)/d ln y` | -4.74 | -0.422 | 40% |
-| slope ratio `ww/uu` | 1.03 | 0.465 | 30% |
+**LOOPB7** (home rate). With the same isotropic births the ratio falls from 1.07 to 0.575 (refined 0.524) against
+0.465, and the `uu` foot becomes nearly flat, as derived. But S3 fails (9% on refinement), so the verdict is FAIL in
+every part; the diagnostic after the verdict shows `N` is not the cause (0.5752 at 200 and 300), the direction
+count is. The slopes are now 2x too large (-1.95 and -1.12 vs -0.91 and -0.42), the opposite of LOOPB4. Blind
+(B7-c): measured ratios pipe 6000 0.454, pipe 12000 0.376, channel 4200 0.661, open channel 6000 0.458; the model
+is within 30% of three. Broke: the frozen direction grid; the strength of the foot (family normalisation `Z` and
+the sharp top at `y_h = 0.5 delta`, unchanged here). Supported, not proven: the rate, not the birth shape, sets most
+of the ratio.
 
-- Self-checks pass. Variants (wider envelope, other `c*`) halve the slopes at best; the ratio stays near 1.
-- **Broke:** the foot of an eddy taken as an inviscid plane wave blocked in the shear of its home: it does not decay
-  toward the wall. Not separated: the stronger shear near the wall (ignored), isotropic births, no decay of the foot.
+**LOOPB8** (bias). Derived: the inner offset equals LOOP4's offset against measured homogeneous shear
+(Tavoularis & Corrsin `-uv/vv` = 0.742), so it is a wall-free error. Closure Z2: energy brought by transport
+(`P/eps < 1`) carries `vv` but no `-uv`, so `-uv/vv = 0.742 min(1, P/eps)`. Mean error halves against the constant
+(1.9% vs 3.7%, B8-b PASS), but Sillero 1989 is +4.5% and the blind El Khoury pipe -4.1% (limit 4%). The
+sub-windows contradict Z2: in the 1989 boundary layer the ratio is 0.733 where `P/eps` = 0.95 and 0.703 where it is
+1.005. **Broke: Z2.** The outer drop is not set by local `P/eps`; still unexplained.
 
-## What agreed, and what else could produce it
-
-- `-uv/vv` = 0.68 to 0.70 in both tests against 0.73 measured. The wall-free LOOP4 state gives the same, so this is
-  not evidence for the wall treatment.
-- `-uv/q^2` within 15% in LOOPB1 is mostly set by the borrowed dissipation relation (stated in the freeze).
-  Logarithmic `uu`, `ww` in LOOPB2: any attached-eddy superposition gives it.
-- First seen in the LOOPB1 run, not scored: the channel at `Re_tau` = 1000 has log-layer ratios 0.560, 0.172, 0.268,
-  0.128; the **wall-free** LOOP4 state (0.511, 0.182, 0.306, 0.127) is within 14% of all four. A reading, not a
-  test: local log-layer eddies look like homogeneous shear. The window at 1000 is short (`y+` 95 to 150).
+## Replays (independent subagents, reports verbatim)
+- `REPLAY_REPORT.md` (B1, B2) and `REPLAY_REPORT_B3_B4.md`: logs byte-identical, freezes precede scripts and were
+  not edited, coded criteria match. Remarks applied: LOOPB2 `c* = 3` ratio is 0.986; LOOPB3's `Re_tau` came from the
+  rows, not the headers; "neither rate works" in LOOPB4 compared two different eddy models (LOOPB7 now compares
+  them in one).
+- `REPLAY_REPORT_B3_B6.md`: B3-B6 replayed at 8b3f83c (see that file for verdicts). B7, B8 not replayed.
 
 ## Limits
-
-- Inviscid, local uniform shear (log-profile curvature dropped), no viscous sublayer, plane-wave modes. One DNS
-  (channel 5200) scored; pipe, Couette and boundary-layer files were not opened.
-- `I` carries an untraced factor of two (LOOP9). No subagent used: no replay, prior-art check or rival review.
-
-## Continuation (2026-12-13, at the coordinator's request): LOOPB3 PASS, LOOPB4 FAIL
-
-**LOOPB3 (frozen 98d5768): blind test of the wall-free state on unopened DNS. PASS, at the edge.** Exact: eddies
-larger than the wall distance add `uu`, `ww` and no `vv`, `-uv`; so `-uv/vv` belongs to the local eddies. Frozen
-prediction from the committed LOOP4 state, nothing rerun: `-uv/vv` = 0.698 in every log layer at every `Re_tau`.
-
-| Flow, `Re_tau` >= 900 | Sets | Mean | Error |
-|---|---|---|---|
-| Pipe, `Re_tau` 1117 to 12031 | 5 | 0.714 | +2.3% |
-| Boundary layer, 974 to 1272 | 5 | 0.708 | +1.4% |
-| Channel, 934 to 4179 | 3 | 0.746 | +6.9% |
-| Couette, 989 to 1975 | 3 | 0.761 | +9.0% |
-
-- Worst set 9.9% against a 10% limit; trend -0.021 per decade of `Re_tau` against a limit of 0.07. Meanwhile
-  `uu/q^2` rises by 0.053 per decade, as the reading expects (reported, not scored).
-- Limits: 15 of 16 values lie above the prediction (one-sided bias); Couette passes by 0.1 point; 0.70 is close to
-  the classical value, so this shows the wall-free state is not contradicted, not that it is needed.
-
-**LOOPB4 (frozen 98d5768): eddy localised in height, Orr-Sommerfeld/Squire operator on the measured mean profile of
-the 5200 channel, hand-over as a damping at the local rate. FAIL, not blind.** Self-checks pass (Orszag eigenvalue;
-wall-free limit within 1.8% of LOOP2; refinement 4e-4).
-
-| | Model | Measured | Limit |
-|---|---|---|---|
-| slope ratio `ww/uu` | 1.07 | 0.465 | 30% |
-| `d(uu+)/d ln y` | -0.286 | -0.907 | 40% |
-| `d(ww+)/d ln y` | -0.306 | -0.422 | 40% |
-
-- The foot now decays toward the wall, but roughly as `y`: too fast for a logarithmic `uu`. With the rate tied to
-  the local shear the lower part of a large eddy is destroyed at the rate of the small eddies there. LOOPB2 (home
-  rate everywhere) erred the other way. **Broke:** the rate of an eddy's foot; neither choice works.
-- The ratio is 1.0 to 1.07 in LOOPB2, LOOPB4 and every variant. Common cause, the better-supported one: **isotropic
-  births**. Where `v` is blocked the foot is the image field, which has `u = w` for births isotropic in direction.
-
-**Independent replay (one subagent, report stored verbatim in `REPLAY_REPORT.md`):** all three logs reproduce byte for byte; freezes precede the scripts and were not edited; coded criteria match the freezes; formulas match E1-E8. Corrections it asked for are made here and in the notes (the `ww` slope is off by 11, not 5; the LOOPB1 field check holds to second order in the step, 4e-5 at the production step, not exactly). LOOPB3 and LOOPB4 were not replayed.
+- One mean profile (channel 5200) for every eddy computation; isotropic births in B4 and B7; `c*` = 1.648 and
+  `y_h = 0.5 delta` are order-one choices carried from the failed LOOPB1 chain; the rate numbers are LOOP2's.
+- Measured slope ratios vary between flows and Reynolds numbers (0.38 to 0.66): a single model ratio may not exist.
+- `I` carries an untraced factor of two (LOOP9). Prior art not checked for B5-B8.
 
 ## What I would do next
-
-1. Births that are not isotropic: derive the shape of a new eddy near a wall (the stress-projected births of LOOP8,
-   or birth vorticity aligned by the local shear) and re-test the slope ratio; this is the one fault common to
-   LOOPB2 and LOOPB4.
-2. Give each eddy one rate over its whole height (its home rate) inside the LOOPB4 operator, in place of the local
-   rate: a non-local damping, still linear, no new number.
-3. Explain the one-sided bias of LOOPB3 (+1 to +10%, largest in Couette flow) before using 0.698 for anything.
-4. Quote no Karman constant until eddy size is carried (LOOP13) and its spectrum is computed, not assumed.
+1. Rerun LOOPB7 as a new frozen test with a direction grid chosen by a convergence study done first, and with the
+   eddy family's top made smooth; the ratio is close, the slopes are the open question.
+2. Births: keep the home rate and test the LOOP8 projected births (the obvious rival LOOPB5 named) in the same
+   operator, only after (1) is converged.
+3. Outer drop of `-uv/vv`: test the rival left by LOOPB8, the eddies of size `delta`, by computing the foot of the
+   largest eddies of each flow's own mean profile (Couette has a sheared core, pipes and channels do not).
+4. No Karman constant until eddy size is carried (LOOP13) and the spectrum is computed.
