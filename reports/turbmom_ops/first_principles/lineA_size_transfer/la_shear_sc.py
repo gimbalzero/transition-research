@@ -139,7 +139,7 @@ def cohort_block_sc(args):
 
 
 class ModelSC:
-    def __init__(self, ntheta=16, nphi=32, dt=0.02, m=4, chi=0.25, nproc=4):
+    def __init__(self, ntheta=16, nphi=32, dt=0.02, m=4, chi=0.25, nproc=4, sparse=False):
         self.delta = (1.187 / KO) / m
         self.nb = int(np.ceil(np.log(KMAX / KMIN) / self.delta))
         self.kap = KMIN * np.exp((np.arange(self.nb) + 0.5) * self.delta)
@@ -155,6 +155,8 @@ class ModelSC:
         self.trace_err = max(float(np.max(np.abs(np.einsum("r,orc->c", tr, gr[1].astype(float)) - tr * gr[2]))) / max(abs(gr[2]), 1e-30)
                              for gr in self.groups if abs(gr[2]) > 1e-12)
         self.set_phi(np.ones(self.nb))
+        if sparse:                                                       # storage only: same float32 entries, CSR per offset
+            self.groups = [(omin, [sp.csr_matrix(K[i]) for i in range(K.shape[0])], eta, lc) for (omin, K, eta, lc) in self.groups]
 
     def phi_at(self, lk):
         """phi at ln kappa: interpolated on the bins; 1 above the top bin (analytic Kolmogorov tail), 0 below the bottom."""
@@ -180,13 +182,16 @@ class ModelSC:
         tr = np.zeros(3 * N); tr[0::3] = 1; tr[1::3] = 1
         for m, (omin, K, eta, lc) in enumerate(self.groups):
             dm = deaths * np.divide(self.F[m], self.etab, out=np.zeros(self.nb), where=self.etab > 0)[:, None]
-            for io in range(K.shape[0]):
+            for io in range(len(K)):
                 o = io + omin
                 Ko = K[io]
                 lo, hi = max(0, o), min(nb, nb + o)
                 if hi > lo:
-                    births[lo:hi] += (dm[lo - o:hi - o].astype(np.float32) @ Ko.T)
-                colsum = tr @ Ko
+                    if sp.issparse(Ko):
+                        births[lo:hi] += (Ko @ dm[lo - o:hi - o].astype(np.float32).T).T
+                    else:
+                        births[lo:hi] += (dm[lo - o:hi - o].astype(np.float32) @ Ko.T)
+                colsum = np.asarray(tr @ Ko).ravel()
                 if o > 0:
                     out += float(np.sum(dm[max(0, nb - o):] @ colsum))
                 if o < 0:
@@ -224,9 +229,9 @@ class ModelSC:
         tries = 0
         while fa * fc > 0 and tries < 6:                                  # widen towards the root
             if fa > 0:
-                a, fa = c, fc; c = c * 1.5; fc = f(c)
+                a, fa = c, fc; c = c * 1.2; fc = f(c)
             else:
-                c, fc = a, fa; a = a / 1.5; fa = f(a)
+                c, fc = a, fa; a = a / 1.2; fa = f(a)
             tries += 1
         log(f"      bracket {a:.4f}:{fa:+.4f} {c:.4f}:{fc:+.4f}")
         if fa * fc > 0:

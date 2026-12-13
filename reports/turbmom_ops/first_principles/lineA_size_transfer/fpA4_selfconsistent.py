@@ -14,7 +14,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REF = np.array([0.552, 0.160, 0.280, 0.156])
-CONFIG = dict(t3=dict(), base=dict(), bins=dict(m=8), dirs=dict(ntheta=24, nphi=48, dt=0.01))
+CONFIG = dict(t3=dict(), base=dict(), bins=dict(m=8), dirs=dict(ntheta=24, nphi=48, dt=0.01, sparse=True))
 TOL, MAXIT = 0.01, 12
 J = lambda p: os.path.join(HERE, f"fpA4_{p}.json")
 
@@ -33,7 +33,7 @@ def run(part):
     from la_shear_sc import ModelSC
     m = ModelSC(**CONFIG[part])
     say(f"{part}: {m.N} directions, {m.nb} bins of width {m.delta:.4f}, {len(m.groups)} catalyst groups, "
-        f"{sum(g[1].shape[0] for g in m.groups)} group offsets, eta (phi = 1) {m.eta_K:.4f}, group trace error {m.trace_err:.1e}")
+        f"{sum(len(g[1]) for g in m.groups)} group offsets, eta (phi = 1) {m.eta_K:.4f}, group trace error {m.trace_err:.1e}")
     base2 = json.load(open(os.path.join(HERE, "fpA2_base.json")))
     if part == "t3":
         r = m.solve((0.10, 0.20), log=say)
@@ -52,7 +52,8 @@ def run(part):
     hist, r, conv = [], None, False
     for it in range(1, MAXIT + 1):
         m.set_phi(phi)
-        r = m.solve((lam0 * 0.8, lam0 * 1.25), log=say)
+        w = 0.2 if (it == 1 and part == "base") else 0.05                # bracket half-width (search only; widened if needed)
+        r = m.solve((lam0 * (1 - w), lam0 * (1 + w)), log=say)
         if r is None:
             say(f"   iteration {it}: no growth rate satisfies stationarity"); break
         d = float(np.max(np.abs(r["phi_new"] - phi)))
