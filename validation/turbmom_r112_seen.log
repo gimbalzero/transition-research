@@ -1,0 +1,45 @@
+Result 112: SEEN and BLIND cells of the Result 52 column (written from committed files before any R112 run)
+launch base 91c1f5c726302dca0675c1fe889cd76c042b186f; in-scope rows 69; Result 52 cells with a committed value 68
+(a) cells equal to Result 61's committed value: 32
+line 3 of turbmom_unify_entrain_mlgrid.log: r=0.6 Result 52 form (geometric W)   n1201: 0.0711 (True)  n2401: 0.0613 (True)  n4801: 0.0562 (True)  n9601: 0.0535 (True)  n19201: 0.0522 (True)
+
+1. Seen cells (reasons)
+   par:channel186         [+1.7% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:channel550         [-1.7% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:channel934         [+0.2% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:channel2000        [+0.6% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:channel4179        [-0.5% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:pipe496            [+0.1% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:pipe1132           [+1.4% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:pipe1972           [+1.9% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:pipe3027           [+1.4% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:pipe6008           [+1.4% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:pipe12055          [+0.8% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:open_channel181    [+3.5% ✗] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:open_channel541    [+1.0% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:open_channel994    [+1.5% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:open_channel1996   [+1.4% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:open_channel3009   [+0.4% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:open_channel6010   [+1.1% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:couette170         [-3.5% ✗] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:couette258         [-3.9% ✗] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:couette509         [-7.0% ✗] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:couette989         [-6.3% ✗] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:couette1033        [-5.5% ✗] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   par:couette1975        [-2.7% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   kkh:CP1:fixed          [-0.1% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   kkh:CP2:fixed          [-0.3% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   kkh:CP3:fixed          [-1.1% ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   S:plane_jet            [0.1052 ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json)
+   S:round_jet            [0.0533* ✗] (d) * in the committed unified column; (e) R52.md: round jet did not converge (1.7% cycle)
+   S:plane_wake           [0.0663* ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json); (d) * in the committed unified column
+   S:mix0                 [0.0631 ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json); (b) r52 entry in turbmom_scorecard_mlconv.json / .log
+   S:mix0.6               [0.0711 ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json); (b) r52 entry in turbmom_scorecard_mlconv.json / .log; (c) turbmom_unify_entrain_mlgrid.log line 3
+   S:mix0.9               [0.0721 ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json); (b) r52 entry in turbmom_scorecard_mlconv.json / .log
+   ratio:wake_jet         [0.63* ✓] (a) committed value equals Result 61's bit for bit (turbmom_scorecard_k_r61.json); (d) * in the committed unified column; (f) built from seen S:plane_wake
+   ratio:round_plane      [0.51* ✗] (d) * in the committed unified column; (f) built from seen S:round_jet
+
+2. Blind cells (34): zpg:1007, zpg:1421, zpg:2001, zpg:2537, zpg:3032, zpg:3274, zpg:3626, zpg:3969, zpg:4061, apg:b1n:600, apg:b1n:1500, apg:b1n:1800, apg:b1n:2100, apg:b1n:2300, apg:b2n:600, apg:b2n:1500, apg:b2n:1800, apg:b2n:2100, apg:b2n:2300, apg:m13n:600, apg:m13n:1500, apg:m13n:1800, apg:m13n:2100, apg:m13n:2300, apg:m16n:600, apg:m16n:1500, apg:m16n:1800, apg:m16n:2100, apg:m16n:2300, apg:m18n:600, apg:m18n:1500, apg:m18n:1800, apg:m18n:2100, apg:m18n:2300
+   no solver on path r52 ('–'): S:wake_march
+
+total: 34 seen, 34 blind (judge's count: 34 and 34)
