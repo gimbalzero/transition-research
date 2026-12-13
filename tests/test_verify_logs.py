@@ -1,5 +1,7 @@
 """verify_logs compares results, not solver-path numbers (iteration counts, stop-test residuals)."""
+import os
 import sys
+from importlib.metadata import version
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -41,4 +43,27 @@ def test_backstep_table_from_ci():
 
 def test_pinned_environment_is_installed():
     """The container that verifies logs must hold the pinned packages (a drift went unnoticed on 2026-12-11)."""
-    assert V.pin_mismatches() == []
+    expected = []
+    if os.getenv("GITHUB_WORKFLOW") == "nightly" and os.getenv("GITHUB_JOB") == "canary":
+        # The floating job must detect every drift, including a new pytest.
+        # Missing packages still fail via version(). All other jobs require exact pins.
+        for line in (V.ROOT / "requirements-turbmom.txt").read_text().splitlines():
+            spec = line.partition("#")[0].strip()
+            if spec:
+                name, pin = spec.split("==")
+                have = version(name)
+                if have != pin:
+                    expected.append(f"{name} {have} installed, {pin} pinned (requirements-turbmom.txt)")
+    assert V.pin_mismatches() == expected
+
+
+def test_floating_canary_reports_drift(monkeypatch):
+    import importlib.metadata as metadata
+    original = metadata.version
+    monkeypatch.setenv("GITHUB_WORKFLOW", "nightly")
+    monkeypatch.setenv("GITHUB_JOB", "canary")
+    fake = lambda name: "99.0" if name == "numpy" else original(name)
+    monkeypatch.setattr(metadata, "version", fake)
+    monkeypatch.setattr(sys.modules[__name__], "version", fake)
+    assert any(item.startswith("numpy 99.0 installed") for item in V.pin_mismatches())
+    test_pinned_environment_is_installed()

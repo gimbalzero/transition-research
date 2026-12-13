@@ -53,7 +53,7 @@ daily, on main). The old `tests.yml` is removed.
 |---|---|
 | full-tests | every test and `check_repo.py` in the pinned env |
 | replay | one seventh of all validation scripts with a committed log (`verify_logs.py --all --shard I/7`, I = day of year mod 7). Every log is re-run each week. Manual run: input `all` or `I/N` |
-| canary | turbmom tests with the newest numpy/scipy, unpinned. It informs and never blocks: a canary failure means a pin change needs care |
+| canary | turbmom tests with the newest numpy/scipy, unpinned. It checks exact drift reporting against installed versions. All other jobs require exact pins. The canary informs and never blocks. |
 | report | scheduled runs only: opens or updates one issue labelled `ci-nightly` when full-tests or replay fail, and closes it on recovery |
 
 The replay is the expensive part: 207 scripts, about 30 per night, capped at 340 minutes. The first runs measure its
