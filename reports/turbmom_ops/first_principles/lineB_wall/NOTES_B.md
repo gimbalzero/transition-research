@@ -180,5 +180,15 @@ size `delta`, whose `vv` and `-uv` at height `y` fall as `(y/delta)^2`; so diffe
 
 ## LOOPB5: births derived from the nonlinear term (frozen d4f4285; `fpB5_triad_births.py`): RUN NOT FINISHED
 
-No verdict. At hand-over (10:50 UTC) the run had printed only T1 PASS (9.3e-3) and T2 PASS (LOOP4 state recovered);
-the scan over `s` was still running. `fpB5_triad_births.log` as committed is PARTIAL. See `HANDOVER.md`.
+No final verdict: the run was not finished at hand-over (10:51 UTC) and `fpB5_triad_births.log` is PARTIAL. What it
+had printed: T1 PASS (9.3e-3), T2 PASS (LOOP4 state recovered), and the base-grid scan over `s`, all 19 fixed points
+converged. Maximum growth at `s* = 1.2` (interior), growth rate 0.078, ratios 0.436, 0.243, 0.321, 0.039.
+- **B5-a will FAIL as frozen whatever the remaining checks give:** `-uv/q^2` = 0.039 against 0.139 (-72%), `vv` +29%,
+  `uu` -17%. No `s` on the grid gives `-uv/q^2` above 0.039. Births that inherit the parents' covariance through the
+  triangle destroy the shear stress and the growth (0.078 against 0.253 with isotropic births).
+- B5-b (wall foot), T3, T4 and the LOOPB4-operator variant had not printed. No number for the slope ratio exists.
+- Caution before naming the assumption: T1 tests the birth formula only on an isotropic population. A coding error
+  that shows only for anisotropic populations (index order in the second pairing, the direction bins near the poles)
+  is NOT excluded and must be checked by an independent evaluation of `F` for one anisotropic test population before
+  Q1/Q2 are blamed. If the code is right, the candidates are Q2 (equal-sided triangles for sheared modes) and Q3
+  (LOOP4 removal rate kept while the births changed); LOOP8's simpler form did not lose the stress (0.127).

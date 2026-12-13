@@ -14,8 +14,8 @@ Read `REPORT.md` (summary to LOOPB4), then `NOTES_B.md` (all outcomes, LOOPB6 in
   byte-identical, freezes in order. LOOPB5/B6 not replayed.
 
 ## Frozen, running, NO verdict: LOOPB5 (d4f4285), births from the quasi-normal covariance of the nonlinear term
-- `fpB5_triad_births.log` is PARTIAL (T1, T2 PASS only). Do not quote it. The process may still be running in the
-  old container and dies with it.
+- `fpB5_triad_births.log` is PARTIAL (T1, T2 PASS and the s scan: s* = 1.2, -uv/q2 = 0.039 vs 0.139, so B5-a will
+  FAIL; B5-b not printed). Possible coding error in `births` not excluded (see NOTES_B.md): check it first.
 - Rerun from this directory: `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 ../../../../.venv/bin/python
   fpB5_triad_births.py > fpB5_triad_births.log 2>&1` (exits non-zero unless both scored parts pass). Run time
   unknown: more than 6 minutes on 4 cores; the scan over 19 values of `s` (4 processes, up to 400 fixed-point
