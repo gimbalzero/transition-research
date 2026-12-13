@@ -1,0 +1,123 @@
+Result 112 (Result 106 procedure on Result 52), configuration R2y: space only (refined grids, same end points), caps as R1
+run base commit 91c1f5c726302dca0675c1fe889cd76c042b186f; scorecard cfg = scorecard_k PRIMARY (full mode) + {"bl_n": 639, "kkh_n": 2401, "kl_mix": [4801, 9601], "kl_n": 3199, "kl_sim_n": 4001, "klbl_n": 639, "mix_n": 1601, "par_n_path": {"komega": 799, "r52": 1199, "sa": 799, "sigma": 1199}, "r52_max_step": 0.001, "r52_ml_n": 2401, "r52_nxi": 12000, "sim_n": 2001, "wm_y": [601, 599]}
+cap multipliers: {"bl.march": 10, "brentq": 10, "cpflow.solve": 10, "klbl.march": 10, "klwidth.solve": 10, "komega.solve": 10, "rans1d.solve": 10, "sa.solve": 10, "sigma.march": 10, "sigma.mixing_layer_kl": 10, "sigma.parallel": 10, "sigma.parallel_komega": 10, "sigma.similarity": 10, "unify.mixing_layer": 10, "unify.symmetric": 10}
+
+1. Row values (repr, the scorer's values() on this configuration's jobs; note = scorer note)
+   Result 52:
+     par:channel186         1.6619927140821833
+     par:channel550         -1.6677915787511655
+     par:channel934         0.24695305822457492
+     par:channel2000        0.6156834057471361
+     par:channel4179        -0.47459210497350357
+     par:pipe496            0.14242207532069173
+     par:pipe1132           1.4454113271762825
+     par:pipe1972           1.870726837192005
+     par:pipe3027           1.4329935799339166
+     par:pipe6008           1.392711224885157
+     par:pipe12055          0.8198637416414467
+     par:open_channel181    3.4994391099002264
+     par:open_channel541    1.0220133329447822
+     par:open_channel994    1.4954112581847534
+     par:open_channel1996   1.3594116726416638
+     par:open_channel3009   0.37772899658325976
+     par:open_channel6010   1.1155926411988037
+     par:couette170         -3.5018017629664944
+     par:couette258         -3.903937791341572
+     par:couette509         -6.953860464124572
+     par:couette989         -6.247305103851042
+     par:couette1033        -5.460606046567307
+     par:couette1975        -2.6729467612078617
+     kkh:CP1:fixed          -0.06954434789111508
+     kkh:CP2:fixed          -0.3154667276862311
+     kkh:CP3:fixed          -1.1258540687194118
+     zpg:1007               -6.284358912874111
+     zpg:1421               -4.69443008410183
+     zpg:2001               -2.8139331566522263
+     zpg:2537               -1.6493679106342585
+     zpg:3032               -1.045781673757018
+     zpg:3274               -0.5023604554102667
+     zpg:3626               -0.34644214077365065
+     zpg:3969               0.12822581316760395
+     zpg:4061               0.20467943738484706
+     apg:b1n:600            -13.33496945692959
+     apg:b1n:1500           -2.3510289397743134
+     apg:b1n:1800           -1.1639471289192405
+     apg:b1n:2100           -0.9918716564373153
+     apg:b1n:2300           -0.6751674236349925
+     apg:b2n:600            -14.903246439765505
+     apg:b2n:1500           3.278409227579515
+     apg:b2n:1800           3.946144521173811
+     apg:b2n:2100           3.2898282701484316
+     apg:b2n:2300           3.547145549249553
+     apg:m13n:600           -13.963347727909392
+     apg:m13n:1500          -1.1043206306665665
+     apg:m13n:1800          -1.5451505800399779
+     apg:m13n:2100          -1.5726888988996102
+     apg:m13n:2300          -2.730902099554733
+     apg:m16n:600           -15.039511237610592
+     apg:m16n:1500          6.4519145722862214
+     apg:m16n:1800          5.45531423972756
+     apg:m16n:2100          4.142288426508167
+     apg:m16n:2300          2.0630490505054278
+     apg:m18n:600           -15.2589076955573
+     apg:m18n:1500          15.650630086231775
+     apg:m18n:1800          15.604743326877003
+     apg:m18n:2100          14.418059623883916
+     apg:m18n:2300          5.486791087506537
+     S:plane_jet            0.10512233423559436
+     S:round_jet            0.05332744636200492   [stop test not met]
+     S:plane_wake           0.06623301003002732
+     S:mix0                 0.05414160391073126
+     S:mix0.6               0.06131546549231327
+     S:mix0.9               0.0622023941755211
+     ratio:wake_jet         0.6300565004729591
+     ratio:round_plane      0.5072894047661689   [stop test not met]
+
+2. Loops per job (cap, tolerance, solves or steps, at_cap = ended at the cap without meeting the stop test; iteration counts are solver-path numbers)
+   Result 52|apg|b1n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap     92 iters 400  n_y 639, y1 0.3, dx_frac 0.02, steps 87878, edge node, closure stress_length, spread_at_cap 2.22e-12
+   Result 52|apg|b2n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap     90 iters 400  n_y 639, y1 0.3, dx_frac 0.02, steps 87878, edge node, closure stress_length, spread_at_cap 2.17e-12
+   Result 52|apg|m13n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap     68 iters 400  n_y 639, y1 0.3, dx_frac 0.02, steps 87878, edge node, closure stress_length, spread_at_cap 2.17e-12
+   Result 52|apg|m16n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap     75 iters 400  n_y 639, y1 0.3, dx_frac 0.02, steps 87878, edge node, closure stress_length, spread_at_cap 2.26e-12
+   Result 52|apg|m18n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap     64 iters 400  n_y 639, y1 0.3, dx_frac 0.02, steps 87878, edge node, closure stress_length, spread_at_cap 1.89e-12
+   Result 52|kkh|CP1: sigma.parallel              cap  2000000 tol 1e-11 calls   9 solves      9 at_cap      0 iters 32  n_y 2401, y1 8.567363708467113e-07, warm False
+   Result 52|kkh|CP1: brentq                      cap     1000 tol 1e-09 calls   1 solves      1 at_cap      0 iters 8
+   Result 52|kkh|CP2: sigma.parallel              cap  2000000 tol 1e-11 calls   9 solves      9 at_cap      0 iters 32  n_y 2401, y1 8.567363708467113e-07, warm False
+   Result 52|kkh|CP2: brentq                      cap     1000 tol 1e-09 calls   1 solves      1 at_cap      0 iters 8
+   Result 52|kkh|CP3: sigma.parallel              cap  2000000 tol 1e-11 calls  11 solves     11 at_cap      0 iters 32  n_y 2401, y1 8.567363708467113e-07, warm False
+   Result 52|kkh|CP3: brentq                      cap     1000 tol 1e-09 calls   1 solves      1 at_cap      0 iters 10
+   Result 52|mix|0.0: unify.mixing_layer          cap  4000000 tol 1e-09 calls   1 solves      1 at_cap      0 iters 12011  n_y 2401, y1 0.0012499999999999734, warm False
+   Result 52|mix|0.6: unify.mixing_layer          cap  4000000 tol 1e-09 calls   1 solves      1 at_cap      0 iters 7792  n_y 2401, y1 0.00031249999999999334, warm False
+   Result 52|mix|0.9: unify.mixing_layer          cap  4000000 tol 1e-09 calls   1 solves      1 at_cap      0 iters 9670  n_y 2401, y1 6.57894736842135e-05, warm False
+   Result 52|parallel|channel186: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|channel2000: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|channel4179: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|channel550: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|channel934: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|couette1033: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|couette170: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|couette1975: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|couette258: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|couette509: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|couette989: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|open_channel181: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|open_channel1996: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|open_channel3009: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|open_channel541: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|open_channel6010: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|open_channel994: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|pipe1132: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|pipe12055: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|pipe1972: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|pipe3027: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|pipe496: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|parallel|pipe6008: rans1d.solve                cap     2000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 29  n_y 1200, y1 0.05, warm False
+   Result 52|sim|plane_jet: unify.symmetric             cap     9000 tol 1e-06 calls   1 solves      1 at_cap      0 iters 81  n_y 12000, y1 0.001, warm False
+   Result 52|sim|plane_jet: brentq                      cap     1000 tol 1e-12 calls   1 solves     81 at_cap      0 iters 14
+   Result 52|sim|plane_wake: unify.symmetric             cap     9000 tol 1e-06 calls   1 solves      1 at_cap      0 iters 220  n_y 12000, y1 0.001, warm False
+   Result 52|sim|plane_wake: brentq                      cap     1000 tol 1e-12 calls   1 solves    220 at_cap      0 iters 15
+   Result 52|sim|round_jet: unify.symmetric             cap     9000 tol 1e-06 calls   1 solves      1 at_cap      1 iters 9000  n_y 12000, y1 0.001, warm False, spread_at_cap 1.73e-02
+   Result 52|sim|round_jet: brentq                      cap     1000 tol 1e-12 calls   1 solves   9000 at_cap      0 iters 16
+   Result 52|zpg|None: bl.march                    cap      400 tol 1e-09 calls   1 solves   5027 at_cap     35 iters 400  n_y 639, y1 0.3, dx_frac 0.02, steps 5027, edge node, closure stress_length, spread_at_cap 2.20e-05
+
+3. Knob check (solver-reported against configured: caps, grid n, first cell, max_step, dx_frac, edge function)
+   every recorded loop reports the configured value
