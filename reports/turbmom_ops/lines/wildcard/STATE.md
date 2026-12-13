@@ -3658,3 +3658,36 @@ acknowledgement. The queue is read immediately before the run.
   - QCR fails the recirc angle test;
   - WJ/P = ε is not killed, but trends with α.
 - No write-up beyond this log until the novelty rating returns.
+
+## Next foundation (strategy review 8): choice, one paragraph, before prior art
+
+**F3: a co-rotationally transported in-plane anisotropy direction, relaxing on a mean-strain time scale.**
+
+**What is carried.** The traceless in-plane anisotropy a, which holds both N/2 and R12. Only its *direction* is
+transported, by D_J a/Dt = −(a − a_eq(S, Ω))/τ_r:
+- D_J is the Jaumann (co-rotational) derivative, so the equation is objective (R2);
+- a_eq is a local S,Ω map with a fixed constant set (the QCR/F1 form);
+- τ_r = c_r/|S| is set by the mean strain alone, with no k or ε (facts 38-42, d3, a30).
+
+The magnitude of the stress comes from a separate local mixing-length level. So the history acts on the angle and not
+on the stress level.
+
+**How it avoids the ledger negatives:**
+- the judged streamline lag of the stress *magnitude* (Results 14, 15, 41, 48, 50);
+- carried fact 16 (transported k/ε time-scale history).
+
+**Why it fits the findings.**
+- In parallel shear it reduces to an algebraic steady state. The co-rotational term then adds a misalignment
+  tan 2Δ = f(c_r|Ω|/|S|) on top of a_eq. That supplies the extra angle the channel shows (1.29-1.38 against 0.60-0.84
+  for the local maps, a31) with one constant.
+- In the separated layer, the axes lag the strain as fluid enters the recirculation or reattachment strain. That
+  allows the large Δ seen near pure strain (a31/a32), which no bounded local map can give.
+- It runs unchanged in the 1-D parallel solvers, where it is algebraic, and in 2-D (R11).
+
+**Cheapest decisive test (to be frozen after the prior-art check).**
+1. Fix c_r from the channel outer-layer tan 2Δ alone.
+2. Integrate the direction equation a priori along the DNS mean streamlines of the 29 Xiao hills, on the fixed mean
+   field.
+3. Grade the recirc-cell tan 2Δ ratio by geometry against the a31 cells. **Kill** if the ratio is outside 1.5x, or
+   it still trends with α as F2 did.
+4. Only then run the torque score.
