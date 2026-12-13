@@ -64,7 +64,23 @@ scales as `1/I`; the scored model there was the uniform form, whose maximum-grow
 appeared only with `I = 1.679`, the value Q2 shows to be wrong (`I = 1.187`). What survives: a rate of order 0.3-0.6
 at the energy-containing scale by dimensional necessity.
 
-LOOPD2 (invasion test, frozen): see the section "LOOPD2 outcome" at the end.
+**A6 [numbers] LOOPD2 outcome (invasion test, coupling form): FAIL as frozen, on self-check C1; the statement itself
+lands on the edge of its tolerance.**
+- C1 (`lambda(s|s) = 2(-uv/q^2)` within 1% at every converged `s`): **FAIL**, largest difference 21%, at `s = 4.0`.
+  It holds to 0.25% or better for `s <= 1` and degrades steadily above (0.4% at 1.25, 2% at 2, 9% at 3). The exact
+  identity A2 is violated by the computation at large `s`; the likely cause (not tested) is that 1500 steps
+  under-resolve lifetimes of order `1/(3 s n.Rhat.n)`. C2 PASS (`s* = 0.45`, `lambda = 0.2531`), C3 PASS (0.4991 vs
+  0.4986), `b(s)` crosses the diagonal exactly once.
+- **`s_E = 0.499`**, against the diagonal maximum 0.45: `|s_E - 0.45| = 0.049`, inside the frozen 0.05 by 0.001.
+  So the uninvadable rate and LOOP4's maximum-growth rate differ by 11%; whether that counts as "the same" was set by
+  the frozen tolerance (one grid step), and it is met only marginally. Counter-example 4 is real but small here:
+  `d lambda(s'|s)/ds` is not zero at the maximum, and the long-time state of the coupling form is not exactly
+  LOOP4's rule.
+- State at `s_E`: 0.497, 0.194, 0.309, 0.126; Rogers-Moin -10, +22, +10, -19% (pass, 25%); Tavoularis-Corrsin -6,
+  +3, +8, -8% (pass, 15%). Nearly the LOOP4 state: the stresses cannot tell the two rules apart.
+- Selection times to a spread of 0.1 in `s`: uniform 167/S, coupling diagonal 163/S, invader at `s_E` 340/S. All an
+  order of magnitude beyond the 10-30 of the data (counter-example 2 stands, more strongly for the coupling form).
+
 
 **Bottom line (a).** Maximum growth is a long-time state only for (i) conserved classes, (ii) a linear operator
 without exponential growth, (iii) times of order `100/S` or more, and, in the coupling form, (iv) only if it is

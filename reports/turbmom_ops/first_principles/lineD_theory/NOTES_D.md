@@ -6,8 +6,13 @@ published 1.72. `Ihat = 2.2023`, so `I = 1.187` at `K_o = 1.72`. Not blind on th
 After the verdict: Gotoh & Kaneda (2023) kernel is exactly twice the reduced one (`fpD1b_kernel_check.log`).
 Assumption that broke: none of mine; LOOP9's untraced factor was a missing 2 in the printed equation.
 
-## LOOPD2: invasion test of maximum growth (coupling form). NOT FINISHED at hand-over
-Freeze c764efd. Run in progress; no number seen.
+## LOOPD2: invasion test of maximum growth (coupling form). FAIL as frozen (self-check C1); s_E = 0.499
+Freeze c764efd; rerun in full in the resumed session (`fpD2_invasion.log`). C1 FAIL: `lambda(s|s)` vs `2(-uv/q^2)`
+21% at s = 4 (<= 0.25% for s <= 1). C2 PASS (0.45, 0.2531). C3 PASS (0.4991 / 0.4986). One crossing. `s_E = 0.499`,
+`|s_E - 0.45| = 0.049` (tolerance 0.05: met by 0.001). State at s_E 0.497 0.194 0.309 0.126: RM and TC pass.
+Selection times 167/S (uniform), 163/S (diagonal), 340/S (invader at s_E). Assumptions that broke: the numerical
+resolution of the renewal at large `s` (the exact identity of step 2 is not reproduced); and the premise that the
+diagonal maximum is the long-time state: it is not exactly (11% off), only within one grid step.
 
 ## LOOPD3: LRA-derived direction factor. FAIL as frozen (self-checks K3, K4); scored criteria all pass; not separated
 Freeze c764efd; rerun in full in the resumed session (`fpD3_factor.log`, `fpD3_table.json`). K1 PASS (5.5e-12), K2 PASS
