@@ -1,0 +1,15 @@
+   largest eigenvalue minus one on the growth-rate grid: 0.02:+1.192 0.06:-0.458 0.10:-0.760 0.14:-0.875 0.18:-0.933 0.22:-0.965 0.26:-0.983 0.30:-0.993
+scored (I = 1.187): growth rate 0.0384, P/eps 1.254, eps/(S q2) 0.0755, uu vv ww -uv = 0.531 0.180 0.290 0.095, rate at the energy peak sigma/S 0.45
+   largest eigenvalue minus one on the growth-rate grid: 0.02:+1.172 0.06:-0.465 0.10:-0.764 0.14:-0.878 0.18:-0.935 0.22:-0.967 0.26:-0.985 0.30:-0.994
+half bin width: growth rate 0.0381, P/eps 1.251, eps/(S q2) 0.0756, uu vv ww -uv = 0.531 0.180 0.290 0.095, rate at the energy peak sigma/S 0.43
+   largest eigenvalue minus one on the growth-rate grid: 0.02:+0.064 0.06:-0.766 0.10:-0.910 0.14:-0.961 0.18:-0.983 0.22:-0.994 0.26:-0.998 0.30:-1.000
+not scored, I = 1.679: growth rate 0.0210, P/eps 1.129, eps/(S q2) 0.0812, uu vv ww -uv = 0.581 0.150 0.269 0.092, rate at the energy peak sigma/S 0.32
+   largest eigenvalue minus one on the growth-rate grid: 0.02:+1.192 0.06:-0.458 0.10:-0.760 0.14:-0.875 0.18:-0.933 0.22:-0.965 0.26:-0.983 0.30:-0.993
+   largest eigenvalue minus one on the growth-rate grid: 0.02:+1.438 0.06:-0.353 0.10:-0.699 0.14:-0.838 0.18:-0.910 0.22:-0.952 0.26:-0.976 0.30:-0.990
+   largest eigenvalue minus one on the growth-rate grid: 0.02:+1.605 0.06:-0.279 0.10:-0.657 0.14:-0.812 0.18:-0.894 0.22:-0.942 0.26:-0.972 0.30:-0.988
+   largest eigenvalue minus one on the growth-rate grid: 0.02:+1.703 0.06:-0.235 0.10:-0.630 0.14:-0.796 0.18:-0.884 0.22:-0.937 0.26:-0.969 0.30:-0.987
+   largest eigenvalue minus one on the growth-rate grid: 0.02:+1.754 0.06:-0.210 0.10:-0.616 0.14:-0.787 0.18:-0.879 0.22:-0.933 0.26:-0.967 0.30:-0.986
+   largest eigenvalue minus one on the growth-rate grid: 0.02:+1.780 0.06:-0.197 0.10:-0.608 0.14:-0.782 0.18:-0.876 0.22:-0.932 0.26:-0.966 0.30:-0.985
+   largest eigenvalue minus one on the growth-rate grid: 0.02:+1.791 0.06:-0.191 0.10:-0.604 0.14:-0.780 0.18:-0.874 0.22:-0.931 0.26:-0.965 0.30:-0.985
+   largest eigenvalue minus one on the growth-rate grid: 0.02:+1.795 0.06:-0.188 0.10:-0.603 0.14:-0.779 0.18:-0.874 0.22:-0.930 0.26:-0.965 0.30:-0.985
+not scored, coupling form: growth rate 0.0508, P/eps 1.281, eps/(S q2) 0.0899, uu vv ww -uv = 0.541 0.189 0.270 0.115, rate at the energy peak sigma/S 0.56
