@@ -454,3 +454,10 @@ named assumptions: the dissipation is not yet isotropic (1.10, 0.90, 1.01 of the
 transport is 2 to 5%. This is a consequence of the budgets and those two assumptions, a classical result and not
 new; its use here is that any closure must return these three values in a long logarithmic layer, with no freedom.
 Limits: one flow type (channel), three Reynolds numbers, two rows only at 550.
+
+## From Newton's law for one parcel (`PARCEL_from_newton.md`, paper only)
+Exact: `-<uv> = U' x (time integral of the parcel's cross-stream velocity correlation) + (time integral of the
+correlation of that velocity with the pressure force)`. The first term is the mixing-length idea; with the memory times
+in the record it would give `-uv/vv` of 1.8 to 2.7 (screen-grade), against 0.70 to 0.75 measured, so the pressure
+give-back is about two thirds of the carried momentum. The pressure force contains the nonlinear term again: the same
+single unknown, seen from the parcel. Classical; not new.
