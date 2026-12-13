@@ -20,6 +20,7 @@ This repository holds two research projects. Work on the one your task names.
   every candidate rule must satisfy, and what is already ruled out. `reports/turbmom_ops/coverage.md`: what the
   benchmark covers and does not. Check an idea against the requirements on paper before spending a session on it.
 - If your prompt names you the lead of a line, your charter and state are in `reports/turbmom_ops/lines/<id>/`.
+- `reports/turbmom_ops/HANDOVER.md`: the latest coordinator hand-over (state, work in flight, what is owed). Read it first if you are the coordinator.
 - `reports/turbmom_ops/RESTART.md`: the current state of the research, what was learned, and what to run next.
 - `reports/turbmom_session_brief.md`: the standing rules for every research session. Follow them.
 - `reports/turbmom_ops/lessons.md`: process lessons from earlier runs. Read it, and do not repeat those mistakes.

@@ -2,6 +2,8 @@
 
 Read this to resume the research from where it stands. The parent session updates it after every result.
 
+**Current state: read [HANDOVER.md](HANDOVER.md) first (2026-12-13).** The sections below are the running log; the opening sections date from 2026-12-10 and are superseded where they differ.
+
 ## Goal
 One physical principle that predicts turbulent momentum transport, the mean velocity profile and drag, from
 geometry, fluid properties and the driving forces. It should hold in wall flows and in free shear flows (jets,
@@ -713,3 +715,5 @@ Next: R106 replay, judge AUDIT and merge, then the judged rescoring.
 3. Parallel foundations: I23 runs in `wildcard` (a36, frozen 9bc61ac, acknowledged); I24 (stochastic linear response) is in a prior-art check; if it survives, restart a `stability` lead with it as a turnover charter.
 4. Numerics: a subagent drafts reservations R111 (converged edge read for the pressure-gradient boundary layers) and R112 (numerics audit of Result 52) into the scratchpad; the coordinator reviews, commits, runs the judge GATE, then launches.
 5. Data: session ending ...kynkxU, branch `data/turbmom-separated-budgets`, surveys and commits open separated-flow datasets that could grade a stress rule.
+
+**Status note, 2026-12-13 02:05 UTC (pause and hand-over).** The owner paused this coordinator to hand the work to Codex. State, work in flight and next steps are in [HANDOVER.md](HANDOVER.md). Five sessions were told to finish their frozen runs, push and stop; the heartbeat is disabled; the separated-flow data session is archived (data merged, fact 55).
