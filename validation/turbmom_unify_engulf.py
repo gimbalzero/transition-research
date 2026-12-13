@@ -417,7 +417,7 @@ def main():
       f" {gs(w54):9.4f} (dx .005)  {gs(w54f):9.4f} (dx .0025)")
     P(f"   {'  wall jet y_m/y_1/2':22s} {'0.13-0.17':>13s} {gs(wp, 'ym'):9.3f} {R52['wall_jet_ym']:>8s} {gs(w53, 'ym'):9.3f}"
       f" {gs(r50('wj_komega_0.0_0.005'), 'ym'):9.3f} {gs(w54, 'ym'):9.3f} (dx .005)  {gs(w54f, 'ym'):9.3f} (dx .0025)")
-    P(f"   wall-jet edge (1% point)/y_1/2: principle {gs(wp, 'Yhi'):.2f}, R53 {gs(w53, 'Yhi'):.2f}, R54 {gs(w54f, 'Yhi'):.2f};"
+    P(f"   wall-jet edge (1% point)/y_1/2: principle {gs(wp, 'Yhi'):.2f}, R53 not printed (machine-dependent, march not converged, Result 105), R54 {gs(w54f, 'Yhi'):.2f};"
       f" momentum drift (last 3/4) R54 {100 * gs(w54f, 'M_drift'):+.2f}%")
     P("")
     P("   Ratios (measured: wake/plane jet 0.71-0.98; round/plane jet 0.82-1.0)")
