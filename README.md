@@ -86,10 +86,10 @@ a goal ([goal.md](reports/turbmom_ops/goal.md)).
 
 **How new is any of this? (2026-12-12)** An independent prior-art agent now rates every idea, derivation, result and
 negative finding against the published literature, before work starts and again at its conclusion
-([novelty register](reports/turbmom_ops/novelty.md)). Of 43 items rated so far, **none is rated new**: 2 are
-published as stated, 17 are published in another form, and 24 are known parts in a combination or domain that was
+([novelty register](reports/turbmom_ops/novelty.md)). Of 44 items rated so far, **none is rated new**: 2 are
+published as stated, 18 are published in another form, and 24 are known parts in a combination or domain that was
 not found in print. Result 61 itself is in the last group: its whole wall part is a restatement of a published form (Galbraith, Sjolander & Head 1977), and
-only the combination is ours. Most of the negatives in the table above were already known. Twenty-five of the 43
+only the combination is ours. Most of the negatives in the table above were already known. Twenty-five of the 44
 ratings were made from earlier stored reports without a new search, so they are provisional.
 
 **What the benchmark covers.** Wall flows, boundary layers with pressure gradient, free shear flows and five

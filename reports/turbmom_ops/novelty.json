@@ -687,6 +687,22 @@
    "rating": "N2",
    "nearest": "Yang, Hu, Deshpande, Kunz & Huang 2026 (RANS k read as the active k, with a log-layer transport equation for the inactive k); Townsend 1961 and Bradshaw 1967 for the split",
    "difference": "an inactive energy from a domain pressure integral with a wall image, and one constant -uv/k_a ordering Couette, channel and mixing layer, were not found; the split itself is N0 and a non-local pressure term in a closure is N1"
+  },
+  {
+   "kind": "idea",
+   "stage": "before",
+   "date": "2026-12-13",
+   "commit": "1ea5358",
+   "confidence": "medium",
+   "depth": "shallow",
+   "read_in_full": 1,
+   "report": "reports/turbmom_ops/prior_art_reports/I23_eddy_superposition.md",
+   "second_check": null,
+   "item": "I23-eddy-superposition",
+   "title": "Kinematic eddy superposition with the eddy population deconvolved from the exact stress profile",
+   "rating": "N1",
+   "nearest": "Perry & Marusic 1995 (JFM 298): weighting functions deconvolved from the Reynolds shear stress given by the mean momentum and continuity equations (as described by Nickels & Marusic 2001)",
+   "difference": "the stress comes from the exact parallel-flow balance rather than a measured mean velocity; the two-wall same-sign Couette population and a channel-against-Couette normal-stress prediction were not found (those parts N2)"
   }
  ],
  "owed": [
