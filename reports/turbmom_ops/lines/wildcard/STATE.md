@@ -3601,3 +3601,10 @@ it is rated.
 
 **Script:** `sketches/a32_k2_independent.py`, committed before its single run, after the coordinator's
 acknowledgement. The queue is read immediately before the run.
+
+**Audition 32: tightening (coordinator, queued 21:03Z; it can only make a KILL harder).**
+- Coleman A, B and C are one family. A KILL now also needs the ≥ 3 counting geometries to span **at least 2 of the
+  3 families** (Coleman, curved step, hump).
+- If every counting geometry is a Coleman case, the result is reported as "one family: observation only".
+- **Disclosure:** the message reached this session only after the script had been committed (bee9431). The script
+  is amended in the next commit, before its single run. The amendment adds the family condition and nothing else.

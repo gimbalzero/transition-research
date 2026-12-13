@@ -74,7 +74,7 @@ HC = U_.columns(); HC2 = {k: dict(y=v["y_c"], U=v["U"], V=v["V"], uu=v["uu"], vv
 G["hump WRLES"] = geometry("hump WRLES", HC2, 0.665, xr, lambda x, c: c["yw"], 1.0)
 for excl in (True, False):
     print(f"\n=== {'PRIMARY (wall exclusion 0.05 L_b)' if excl else 'reported (no wall exclusion)'} ===")
-    meds = []
+    meds = []; fams = set()
     for g, out in G.items():
         K = [x for x in out[excl] if x["r"] < 0.2]
         rel = len(out[excl])
@@ -83,13 +83,14 @@ for excl in (True, False):
             bound = np.degrees(0.5 * np.arctan(1.33 * rm))
             print(f"   {g:12} reliable {rel:4d}; K2 cells {len(K):3d} (recirc {sum(x['recirc'] for x in K)}); r median {rm:.3f} (range {rr.min():.3f}-{rr.max():.3f}); "
                   f"|Delta| median {np.median(dd):.1f} deg (IQR {np.percentile(dd, 25):.1f}-{np.percentile(dd, 75):.1f}); class bound at median r {bound:.1f} deg{'  [counts]' if len(K) >= 5 else '  [< 5 cells: does not count]'}")
-            if len(K) >= 5: meds.append(np.median(dd))
+            if len(K) >= 5: meds.append(np.median(dd)); fams.add("Coleman" if g.startswith("Coleman") else g)
         else:
             print(f"   {g:12} reliable {rel:4d}; K2 cells 0")
     if len(meds) < 3: v = f"NOT EVALUATED ({len(meds)} counting geometries < 3)"
     else:
-        mm = float(np.median(meds)); v = (f"class KILL (median of per-geometry medians {mm:.1f} deg >= 15, {len(meds)} geometries)" if mm >= 15
-                                          else f"class not killed (median of per-geometry medians {mm:.1f} deg < 15, {len(meds)} geometries)")
+        mm = float(np.median(meds)); v = ((f"class KILL (median of per-geometry medians {mm:.1f} deg >= 15, {len(meds)} geometries, families {sorted(fams)})" if len(fams) >= 2
+                                           else f"one family: observation only (median of per-geometry medians {mm:.1f} deg >= 15, {len(meds)} geometries, families {sorted(fams)})") if mm >= 15
+                                          else f"class not killed (median of per-geometry medians {mm:.1f} deg < 15, {len(meds)} geometries, families {sorted(fams)})")
     print(f"   -> {v}")
     if excl: VERD = v
 print(f"\nFROZEN-RULE REPORT (primary, wall exclusion 0.05 L_b): {VERD}  [applies to 2-D S,Omega closures with b2/b1 bounded at Omega = 0]")
