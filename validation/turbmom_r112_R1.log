@@ -1,0 +1,161 @@
+Result 112 (Result 106 procedure on Result 52), configuration R1: every listed cap x10, tolerances and grids unchanged; economy rule
+run base commit 91c1f5c726302dca0675c1fe889cd76c042b186f; scorecard cfg = scorecard_k PRIMARY (full mode) + {}
+cap multipliers: {"bl.march": 10, "brentq": 10, "cpflow.solve": 10, "klbl.march": 10, "klwidth.solve": 10, "komega.solve": 10, "rans1d.solve": 10, "sa.solve": 10, "sigma.march": 10, "sigma.mixing_layer_kl": 10, "sigma.parallel": 10, "sigma.parallel_komega": 10, "sigma.similarity": 10, "unify.mixing_layer": 10, "unify.symmetric": 10}
+
+1. Row values (repr, the scorer's values() on this configuration's jobs; note = scorer note)
+   Result 52:
+     par:channel186         1.6601681022999193
+     par:channel550         -1.6706391433379042
+     par:channel934         0.24365851481513712
+     par:channel2000        0.6116705974459347
+     par:channel4179        -0.47936384272715404
+     par:pipe496            0.1401367280649657
+     par:pipe1132           1.4420285518650156
+     par:pipe1972           1.8666169927599174
+     par:pipe3027           1.4283441377377804
+     par:pipe6008           1.3871373807295306
+     par:pipe12055          0.8133267207035999
+     par:open_channel181    3.4976290479698413
+     par:open_channel541    1.0190991182508213
+     par:open_channel994    1.4920218434680832
+     par:open_channel1996   1.3553713406187162
+     par:open_channel3009   0.373294603082841
+     par:open_channel6010   1.1102929226259217
+     par:couette170         -3.5053257422573036
+     par:couette258         -3.907871101391458
+     par:couette509         -6.958383375691202
+     par:couette989         -6.252625516467358
+     par:couette1033        -5.466023301819423
+     par:couette1975        -2.679359512097712
+     kkh:CP1:fixed          -0.06963883807368232
+     kkh:CP2:fixed          -0.3155722734071498
+     kkh:CP3:fixed          -1.1260883445870395
+     zpg:1007               -5.557495993838346
+     zpg:1421               -3.948945858520325
+     zpg:2001               -1.9882266318065667
+     zpg:2537               -0.7971075765526692
+     zpg:3032               -0.18128084892288232
+     zpg:3274               0.348215461598822
+     zpg:3626               0.5315851557978313
+     zpg:3969               0.9733877892155407
+     zpg:4061               1.126821064364636
+     apg:b1n:600            -11.83674338867723
+     apg:b1n:1500           -0.8924395143947272
+     apg:b1n:1800           0.2021986410392973
+     apg:b1n:2100           0.32337811608342815
+     apg:b1n:2300           0.5954173872591451
+     apg:b2n:600            -13.07117217680286
+     apg:b2n:1500           5.273091109003847
+     apg:b2n:1800           5.8023009134408055
+     apg:b2n:2100           5.017555726247602
+     apg:b2n:2300           5.1127638991395274
+     apg:m13n:600           -11.965399637713181
+     apg:m13n:1500          0.38699589725723627
+     apg:m13n:1800          -0.1691700267351437
+     apg:m13n:2100          -0.23646211647426751
+     apg:m13n:2300          -1.4597532566419158
+     apg:m16n:600           -12.775604579069089
+     apg:m16n:1500          8.525849534893526
+     apg:m16n:1800          7.383585240537904
+     apg:m16n:2100          5.869928987364159
+     apg:m16n:2300          3.605059457247517
+     apg:m18n:600           -13.069844028677558
+     apg:m18n:1500          18.644265870622554
+     apg:m18n:1800          18.207578589266248
+     apg:m18n:2100          16.69487130973415
+     apg:m18n:2300          7.330332909620374
+     S:plane_jet            0.10520779162222751
+     S:round_jet            0.05332677834029915   [stop test not met]
+     S:plane_wake           0.06630128912757094   [stop test not met]
+     S:mix0                 0.063078776416584
+     S:mix0.6               0.07105852097986115
+     S:mix0.9               0.07207384162350787
+     ratio:wake_jet         0.6301937157434193   [stop test not met]
+     ratio:round_plane      0.506870998031981   [stop test not met]
+
+2. Loops per job (cap, tolerance, solves or steps, at_cap = ended at the cap without meeting the stop test; iteration counts are solver-path numbers)
+   Result 52|apg|b1n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap     51 iters 400  n_y 320, y1 0.3, dx_frac 0.02, steps 87878, edge node, closure stress_length, spread_at_cap 5.18e-13
+   Result 52|apg|b2n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap     49 iters 400  n_y 320, y1 0.3, dx_frac 0.02, steps 87878, edge node, closure stress_length, spread_at_cap 4.09e-13
+   Result 52|apg|m13n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap     40 iters 400  n_y 320, y1 0.3, dx_frac 0.02, steps 87878, edge node, closure stress_length, spread_at_cap 4.73e-13
+   Result 52|apg|m16n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap     33 iters 400  n_y 320, y1 0.3, dx_frac 0.02, steps 87878, edge node, closure stress_length, spread_at_cap 3.81e-13
+   Result 52|apg|m18n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap     34 iters 400  n_y 320, y1 0.3, dx_frac 0.02, steps 87878, edge node, closure stress_length, spread_at_cap 3.75e-13
+   Result 52|kkh|CP1: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|kkh|CP2: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|kkh|CP3: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|mix|0.0: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|mix|0.6: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|mix|0.9: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|channel186: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|channel2000: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|channel4179: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|channel550: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|channel934: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|couette1033: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|couette170: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|couette1975: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|couette258: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|couette509: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|couette989: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|open_channel181: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|open_channel1996: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|open_channel3009: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|open_channel541: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|open_channel6010: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|open_channel994: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|pipe1132: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|pipe12055: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|pipe1972: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|pipe3027: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|pipe496: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|parallel|pipe6008: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|sim|plane_jet: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|sim|plane_wake: unify.symmetric             cap     9000 tol 1e-06 calls   1 solves      1 at_cap      1 iters 9000  n_y 6000, y1 0.002, warm False, spread_at_cap 3.95e-06
+   Result 52|sim|plane_wake: brentq                      cap     1000 tol 1e-12 calls   1 solves   9000 at_cap      0 iters 15
+   Result 52|sim|round_jet: unify.symmetric             cap     9000 tol 1e-06 calls   1 solves      1 at_cap      1 iters 9000  n_y 6000, y1 0.002, warm False, spread_at_cap 1.73e-02
+   Result 52|sim|round_jet: brentq                      cap     1000 tol 1e-12 calls   1 solves   9000 at_cap      0 iters 16
+   Result 52|wakemarch|None: result taken from R0 (economy rule; loops as in the R0 log)
+   Result 52|zpg|None: bl.march                    cap      400 tol 1e-09 calls   1 solves   4964 at_cap     30 iters 400  n_y 320, y1 0.3, dx_frac 0.02, steps 4964, edge node, closure stress_length, spread_at_cap 1.02e-05
+
+3. Knob check (solver-reported against configured: caps, grid n, first cell, max_step, dx_frac, edge function)
+   every recorded loop reports the configured value
+
+4. Economy rule: jobs re-run in R1 and jobs whose R1 result is their R0 result
+   Result 52|apg|b1n: re-run (at cap in R0: bl.march)
+   Result 52|apg|b2n: re-run (at cap in R0: bl.march)
+   Result 52|apg|m13n: re-run (at cap in R0: bl.march)
+   Result 52|apg|m16n: re-run (at cap in R0: bl.march)
+   Result 52|apg|m18n: re-run (at cap in R0: bl.march)
+   Result 52|kkh|CP1: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|kkh|CP2: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|kkh|CP3: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|mix|0.0: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|mix|0.6: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|mix|0.9: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|channel186: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|channel2000: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|channel4179: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|channel550: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|channel934: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|couette1033: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|couette170: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|couette1975: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|couette258: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|couette509: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|couette989: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|open_channel181: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|open_channel1996: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|open_channel3009: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|open_channel541: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|open_channel6010: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|open_channel994: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|pipe1132: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|pipe12055: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|pipe1972: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|pipe3027: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|pipe496: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|parallel|pipe6008: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|sim|plane_jet: R1 = R0 (no solve or step at its cap in R0)
+   Result 52|sim|plane_wake: re-run (at cap in R0: unify.symmetric)
+   Result 52|sim|round_jet: re-run (at cap in R0: unify.symmetric)
+   Result 52|wakemarch|None: R1 = R0 (no solver)
+   Result 52|zpg|None: re-run (at cap in R0: bl.march)
