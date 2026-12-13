@@ -108,9 +108,9 @@ ideas) at once. Rules: [lines.md](reports/turbmom_ops/lines.md). Standing: [scor
 |---|---|---|
 | `incumbent` | An algebraic mixing length from wall distance (Result 61) | benched after seven negatives; holds the 45% to beat |
 | `stability` | The eddies carry whatever momentum keeps the mean flow at the edge of instability; no wall distance | benched |
-| `nonlocal` | The stress at a point is an integral over the surrounding mean flow | active |
+| `nonlocal` | The stress at a point is an integral over the surrounding mean flow | benched |
 | `wildcard` | Free choice of a foundation none of the others uses | active; its separated-flow series ended without a rule |
-| `cleanslate` | No starting hypothesis and no inherited constants: from the Navier–Stokes equations and data only, every textbook assumption is derived or tested before it is used ([assumption ledger](reports/turbmom_ops/lines/cleanslate/ASSUMPTIONS.md)) | active; reviewed on its ledger, not on the scoreboard |
+| `cleanslate` | No starting hypothesis and no inherited constants: from the Navier–Stokes equations and data only, every textbook assumption is derived or tested before it is used ([assumption ledger](reports/turbmom_ops/lines/cleanslate/ASSUMPTIONS.md)) | benched: its torque check could not be made reliable on the data we hold |
 
 No line has moved the 45% since the lines were opened.
 
