@@ -38,6 +38,14 @@ Sessions (Claude Code Remote; Codex cannot message them, read their branches ins
 stability lead ...UQtqDh, D54 ...CbwtEL, R111 ...FDgrPhNm, R112 ...pFpF8x. Archive them once their branches are
 processed. The heartbeat scheduled task is disabled.
 
+**Reported after this file was first written (not replayed, not merged, not judged):** D54 finished at 83db171 with
+its frozen-rule verdict **PARTIAL** (both sub-verdicts partial; nothing refuted). Without the Reynolds number as an
+argument, 7 blind pairs count and the Couette-over-channel ratio is 1.48-1.96, all above the noise floor 0.243, but the
+three Hoyas-Oberlack pairs miss the stricter 2 × floor line; the floor comes from one low-Reynolds-number pair. With
+the turbulent Reynolds number matched within 10% no channel/Couette pair exists, so that class is untested. The
+session asks that the assumptions-ledger row proposed in D54 §4 be added at merge. Treat the class statement as NOT
+established until it is judged.
+
 ## Second opinions owed (Codex is the standing second-opinion judge)
 
 Per `second_opinion.md`, in this order:
