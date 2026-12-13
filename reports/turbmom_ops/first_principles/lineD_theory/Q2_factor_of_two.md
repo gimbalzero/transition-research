@@ -7,7 +7,7 @@ verbatim in `agent_report_lra_factor_sources.md`.
 ## Answer
 - **The response equation of the LRA has a factor 2 that equations (21) and (23) of Yoshida, Ishihara & Kaneda (2003)
   do not show as printed, in the convention `<u_i u_j> = int d^3k Q_ij`** (hedged after the independent check: a
-  different normalisation of `Q` in that paper, not identified, could carry it; see Corrections below). LOOP9's reduction of the printed equation was correct; the printed equation is short.
+  different normalisation of `Q` in that paper, not identified, could carry it; see Corrections below). LOOP9's reduction of the printed equation was correct; in that convention the printed equation is short.
 - **Correct values:** `I = integral of g d(xi) = 1.187` (in `xi = tau eps^(1/3) k^(2/3)`, with `K_o = 1.72`), and
   **`K_o = 1.72`** (my reduction gives 1.722; Gotoh & Kaneda 2023 give 1.73 from the same equations). Decay rate of
   the response at `xi_hat = 30`: 2.07 (not the asymptote, which is 2.16; see Corrections).

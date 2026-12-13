@@ -118,3 +118,27 @@ for E1, E2 and E5 is unread. Under the project's rules that caps every row at "N
 Weinstock (2013) J. Fluid Mech. 727, 256 (decisive for E1, E2, E5); Weinstock (1981, 1982); Kassinos, Reynolds &
 Rogers (2001) J. Fluid Mech. 428, 213; Cambon, Jeandel & Mathieu (1981); Cambon & Jacquin (1989); Holloway &
 Tavoularis (1992) and Chebbi, Holloway & Tavoularis (1998) full texts (their own model comparisons); Malkus (1956).
+
+## Corrections after the independent check (`agent_report_check_Q3_prior_art.md`, stored verbatim)
+Verdict of the check: PASS WITH CORRECTIONS (24 of 31 claims supported by the reading reports). Accepted:
+1. "Weinstock's 0.115 is closer to the data than any of ours" depends on the target: against the 0.142 used in NOTES
+   it is not (ours 0.156 is nearer). Withdrawn.
+2. "No published model was run on the same data" (section 5) is scoped to the papers read; the experimental papers
+   and the work citing them were not read.
+3. LOOPD1 row: the factor is missing in two printed sources of the group (2003 eq. 23 and the 1988 RIMS eq. 14 as read
+   from a scan), plus the 1987 paper the author corrected; not "one paper". Rating unchanged (N0/N1).
+4. The N2 cap is my own stricter choice, not the rule of `novelty.md` (which caps at N2 only below standard depth).
+5. "Very probably the direction-only form of Weinstock (2013)" is stronger than the evidence (an abstract and two
+   second-hand lines; Weinstock is wavenumber-resolved, and Zhu et al. 2019 report that his term alone saturates in
+   pure shear). Read instead: structurally close, unread.
+6. Nearer work for E1a and E5 that Q3 omitted: Zhu et al. (2019) eqs. 2.13-2.15, a per-wave-vector relaxation at a
+   direction-independent rate added to exact linear terms (read in full by report B; its target `E^(2)` not defined
+   there); Mann (1994), isotropic eddies sheared by RDT over a size-dependent lifetime (abstract only); Townsend
+   (1970, 1976), finite shearing of isotropic turbulence; Maxey (1982), an equation for the effective distortion
+   strain. With these, E1a is N1 at the moment level on read sources, and E5 is closer to N1 than N2 (moot: it failed).
+7. Sections 2's equivalence (replacement = per-direction Rotta at second moments) has not been independently checked.
+8. VSP97 constants: the isotropic variant has two (plus `C_eps1`, `C_eps2`), not "three or four". The earlier NOTES
+   rating of LOOP2/5/7 as N1 on VSP97 and Q3's "continuous, not equivalent" disagree; unreconciled.
+Unsearched families named by the checker: extremum-principle closures (Malkus, Busse; maximum entropy production;
+Tao's maximum-information closure, arXiv:1408.0376), the eddy-lifetime RDT literature after Mann, and curved-shear
+modelling. No rating above N2 for any element.
