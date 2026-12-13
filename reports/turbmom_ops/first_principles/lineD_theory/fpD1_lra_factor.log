@@ -1,0 +1,11 @@
+S1 tensor contraction of (23) against the reduced kernel, largest relative difference 2.4e-14: PASS
+S2 the two pairings are equal (difference 3.6e-15): PASS
+S3 detailed conservation S(k,p,q) + S(p,q,k) + S(q,k,p) = 0, largest relative residual 3.7e-16: PASS
+S4 EDQNM benchmark: K_o = 2.746 lambda^(2/3) (published 2.76; flux number 0.19036, refined 0.19036): PASS
+S5 refinement: Fhat = 0.62572 (refined 0.62572; the two regions 0.28279, 0.34293); Ihat = 2.2023 (refined 2.2023); long-time decay rate chat = 1.1182 (refined 1.1182): PASS
+Kolmogorov constant implied by the reduction: K_o(c=1) = 1.367, K_o(c=2) = 1.722; published 1.72
+   c = 1, self-consistent K_o = 1.367: I_inf = 1.8837, g at xi = 0.5 .. 3: 0.923 0.749 0.555 0.384 0.253 0.161
+   c = 2, self-consistent K_o = 1.722: I_inf = 1.1866, g at xi = 0.5 .. 3: 0.827 0.522 0.281 0.136 0.062 0.027
+   c = 2 with the published K_o = 1.72: I_inf = 1.1874, decay rate c_inf = 2.0740, g at xi = 0.52 .. 3.02: 0.815 0.511 0.274 0.133 0.060 0.026
+   figure 1 of the paper read at 400 dpi (LOOP9), xi = 0.52 .. 3.02:            0.817 0.513 0.273 0.132 0.058 0.025
+VERDICT: PASS
