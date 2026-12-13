@@ -706,3 +706,10 @@ Next: R106 replay, judge AUDIT and merge, then the judged rescoring.
 - Nightly: engulf log fix pushed (8f7777f) and the nightly dispatched; issue #9 stays open until green.
 - Owed as separate reservations after R109: an interpolated edge read on the refined grid for Result 61's boundary layers; a numerics audit of Result 52.
 - `tools/lines.py` now reads the audited reading, so the scoreboard and the README agree.
+
+**Status note, 2026-12-13 01:45 UTC (owner asked for five moves; all launched from main 115fc04).**
+1. Standing entry exam: a subagent builds `validation/turbmom_entry_exam_targets.py` and `reports/turbmom_ops/entry_exam.md` on branch `infra/entry-exam` (data readings only). On return: replay, merge, link from `requirements.md` and the line-lead skill.
+2. Class statement D54 (no local map fits channel and Couette normal stresses): session ending ...CbwtEL, branch `research/turbmom-d54-class-statement`. It sends a freeze SHA and waits for an ack before the blind cases; then judge DERIVATION, prior art AFTER, and a second opinion (owner starts Codex).
+3. Parallel foundations: I23 runs in `wildcard` (a36, frozen 9bc61ac, acknowledged); I24 (stochastic linear response) is in a prior-art check; if it survives, restart a `stability` lead with it as a turnover charter.
+4. Numerics: a subagent drafts reservations R111 (converged edge read for the pressure-gradient boundary layers) and R112 (numerics audit of Result 52) into the scratchpad; the coordinator reviews, commits, runs the judge GATE, then launches.
+5. Data: session ending ...kynkxU, branch `data/turbmom-separated-budgets`, surveys and commits open separated-flow datasets that could grade a stress rule.
