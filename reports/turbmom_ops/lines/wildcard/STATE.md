@@ -3,18 +3,10 @@
 **Line state.** The separated-flow "excess" series is closed, as phenomenology with no rule (strategy review 8). The
 DNS/LES table (a27 + a28) stands as a consistency exam. The angle series (a31-a33) and the post-F3 proposal are done.
 
-**a34: S WITHDRAWN by K2** (fact 52, main 985f2c5). The channel and Couette same-P/eps statement must not be quoted.
-**Step 2:** the active/inactive split was proposed as the next foundation. Paper and kills are in section "a35 paper".
-
-**a35 (active/inactive split, N2): kinematic stage FAILS** (frozen c544ad5, run once after ACK; log
-`sketches/a35_kinematic.log`). Verdict: "FROZEN-RULE VERDICT: a35 kinematic stage FAILS (KD1 x, KD2 x, KD3 x, KR x,
-KA x, K-res -)".
-- Broken assumption: A4. The Couette excess horizontal energy is streamwise (beta 0.85, not 0.5), and KD3 misses by
-  1.2.
-- Also broken: A1. The channel's vv/(-uv) is 1.39, above the homogeneous-shear maximum of 1.21.
-- KD1 and KR miss only just (-10.1% and -10.6%).
-- Screen-grade: vv/(-uv) is 1.25-1.39 across channel, Couette and pipe in the log band. Kernel KP5 is not built.
-- Ruling (main 722011c): fact 53, screen-grade, not a ledger negative.
+**Closed on this rotation (all screen-grade carried facts, none a ledger negative):**
+- a34: the channel/Couette same-P/eps statement S was WITHDRAWN by K2 (fact 52).
+- a35: the active/inactive split FAILS its kinematic stage (fact 53). A4 and A1 broke; the Couette excess energy is
+  streamwise, beta 0.85. Paper and kills are in section "a35 paper"; homogeneous-shear data are at 9c52c65.
 
 **Turnover charter I23 (KES), a36 kill test: DIES** (frozen 9bc61ac, ACK 01:23Z, run once; log
 `sketches/a36_kes.log`). Verdict: "FROZEN-RULE VERDICT: I23 (KES, published Perry-Marusic eddy) DIES (native a/b
