@@ -112,7 +112,7 @@ ideas) at once. Rules: [lines.md](reports/turbmom_ops/lines.md). Standing: [scor
 | Line | Foundation | Status |
 |---|---|---|
 | `incumbent` | An algebraic mixing length from wall distance (Result 61) | benched after seven negatives; its 45% fell to 27% in the numerics audit (Results 106 and 109) |
-| `stability` | The eddies carry whatever momentum keeps the mean flow at the edge of instability; no wall distance | benched |
+| `stability` | The eddies carry whatever momentum keeps the mean flow at the edge of instability; no wall distance | active again with a new charter: the stress as the response of the linearised equations to random forcing |
 | `nonlocal` | The stress at a point is an integral over the surrounding mean flow | benched |
 | `wildcard` | Free choice of a foundation none of the others uses | active; its separated-flow series ended without a rule |
 | `cleanslate` | No starting hypothesis and no inherited constants: from the Navier–Stokes equations and data only, every textbook assumption is derived or tested before it is used ([assumption ledger](reports/turbmom_ops/lines/cleanslate/ASSUMPTIONS.md)) | benched: its torque check could not be made reliable on the data we hold |
