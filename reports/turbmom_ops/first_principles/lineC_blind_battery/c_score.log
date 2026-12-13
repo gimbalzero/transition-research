@@ -1,0 +1,434 @@
+
+== LOOPC2 transverse plane strain: HOM05, rate 'E' ==
+   station | measured u2/q2 v2/q2 w2/q2 vw/q2 | model u2/q2 v2/q2 w2/q2 vw/q2
+     0.000*| +0.4342 +0.2914 +0.2744 -0.0160 | +0.4367 +0.2817 +0.2817 -0.0000
+     0.055 | +0.4315 +0.2944 +0.2741 -0.0272 | +0.3925 +0.3037 +0.3037 -0.0178
+     0.110 | +0.4267 +0.3006 +0.2727 -0.0363 | +0.3702 +0.3149 +0.3149 -0.0275
+     0.165 | +0.4230 +0.3011 +0.2759 -0.0524 | +0.3583 +0.3209 +0.3209 -0.0354
+     0.220 | +0.4193 +0.3062 +0.2745 -0.0651 | +0.3514 +0.3243 +0.3243 -0.0427
+     0.275 | +0.4140 +0.3080 +0.2780 -0.0791 | +0.3471 +0.3264 +0.3264 -0.0496
+     0.330 | +0.4086 +0.3140 +0.2774 -0.0936 | +0.3444 +0.3278 +0.3278 -0.0561
+     0.385 | +0.4008 +0.3167 +0.2825 -0.1034 | +0.3425 +0.3287 +0.3287 -0.0623
+     0.440 | +0.3905 +0.3211 +0.2884 -0.1137 | +0.3413 +0.3294 +0.3294 -0.0682
+     0.495 | +0.3835 +0.3221 +0.2944 -0.1202 | +0.3404 +0.3298 +0.3298 -0.0736
+     0.550 | +0.3737 +0.3308 +0.2956 -0.1302 | +0.3398 +0.3302 +0.3300 -0.0786
+     0.605 | +0.3602 +0.3350 +0.3048 -0.1431 | +0.3393 +0.3304 +0.3302 -0.0832
+     0.660 | +0.3499 +0.3348 +0.3153 -0.1505 | +0.3390 +0.3307 +0.3303 -0.0873
+   (* not scored)
+   K1 u2/q2: mean error 11.8% (limit 15%): PASS   [no-response reference 10.1%]
+   K1 v2/q2: mean error 3.5% (limit 15%): PASS   [no-response reference 10.5%]
+   K1 w2/q2: mean error 13.6% (limit 15%): PASS   [no-response reference 3.6%]
+   K1 vw/q2: mean error 26.4% (limit 15%): FAIL   [no-response reference 68.1%]
+      not scored, variant E_iso: u2/q2 15.6% v2/q2 5.9% w2/q2 16.4% vw/q2 24.9%
+   K2 change of vw/q2 from station 0.000 to 0.660: measured -0.1345, model -0.0873: PASS
+   K2 change of u2/q2 from station 0.000 to 0.660: measured -0.0843, model -0.0976: PASS
+   K3 refined run changes scored values by at most 0.36% (limit 2%): PASS
+   VERDICT HOM05 'E': FAIL  (K1 fail, K2 ok, K3 ok, K4 ok)
+
+== LOOPC3 transverse shear: HOM20, rate 'E' ==
+   station | measured u2/q2 v2/q2 w2/q2 vw/q2 | model u2/q2 v2/q2 w2/q2 vw/q2
+     0.000*| +0.4404 +0.2827 +0.2769 -0.0034 | +0.4393 +0.2803 +0.2803 +0.0000
+     0.055 | +0.4236 +0.3158 +0.2607 +0.0083 | +0.3949 +0.3010 +0.3041 -0.0195
+     0.110 | +0.4444 +0.2780 +0.2776 -0.0252 | +0.3708 +0.3106 +0.3186 -0.0301
+     0.165 | +0.4421 +0.2778 +0.2801 -0.0426 | +0.3576 +0.3144 +0.3281 -0.0389
+     0.220 | +0.4383 +0.2736 +0.2880 -0.0581 | +0.3500 +0.3149 +0.3350 -0.0472
+     0.275 | +0.4226 +0.2934 +0.2840 -0.0705 | +0.3456 +0.3135 +0.3410 -0.0554
+     0.330 | +0.4217 +0.2812 +0.2971 -0.0735 | +0.3428 +0.3107 +0.3465 -0.0634
+     0.385 | +0.4163 +0.2726 +0.3111 -0.0899 | +0.3410 +0.3070 +0.3520 -0.0710
+     0.440 | +0.4096 +0.2701 +0.3204 -0.0982 | +0.3397 +0.3028 +0.3575 -0.0778
+     0.495 | +0.3812 +0.3206 +0.2982 -0.1041 | +0.3387 +0.2983 +0.3630 -0.0840
+     0.550 | +0.3977 +0.2638 +0.3385 -0.1113 | +0.3379 +0.2937 +0.3684 -0.0893
+     0.605 | +0.3897 +0.2602 +0.3501 -0.1196 | +0.3370 +0.2894 +0.3736 -0.0936
+     0.660 | +0.3832 +0.2594 +0.3574 -0.1277 | +0.3362 +0.2854 +0.3784 -0.0969
+   (* not scored)
+   K1 u2/q2: mean error 15.6% (limit 15%): FAIL   [no-response reference 6.6%]
+   K1 v2/q2: mean error 10.5% (limit 15%): PASS   [no-response reference 5.1%]
+   K1 w2/q2: mean error 14.1% (limit 15%): PASS   [no-response reference 8.8%]
+   K1 vw/q2: mean error 13.2% (limit 15%): PASS   [no-response reference 58.2%]
+      not scored, variant E_iso: u2/q2 18.9% v2/q2 12.0% w2/q2 16.9% vw/q2 12.2%
+   K2 change of vw/q2 from station 0.000 to 0.660: measured -0.1243, model -0.0969: PASS
+   K2 change of (w2-v2)/q2 from station 0.000 to 0.660: measured +0.1037, model +0.0930: PASS
+   K3 refined run changes scored values by at most 0.40% (limit 2%): PASS
+   VERDICT HOM20 'E': FAIL  (K1 fail, K2 ok, K3 ok, K4 ok)
+
+== LOOPC3 transverse shear: HOM20, rate 'S' ==
+   station | measured u2/q2 v2/q2 w2/q2 vw/q2 | model u2/q2 v2/q2 w2/q2 vw/q2
+     0.000*| +0.4404 +0.2827 +0.2769 -0.0034 | +0.4393 +0.2803 +0.2803 +0.0000
+     0.055 | +0.4236 +0.3158 +0.2607 +0.0083 | +0.4321 +0.2812 +0.2867 -0.0295
+     0.110 | +0.4444 +0.2780 +0.2776 -0.0252 | +0.4225 +0.2789 +0.2986 -0.0547
+     0.165 | +0.4421 +0.2778 +0.2801 -0.0426 | +0.4113 +0.2744 +0.3144 -0.0757
+     0.220 | +0.4383 +0.2736 +0.2880 -0.0581 | +0.3995 +0.2684 +0.3321 -0.0928
+     0.275 | +0.4226 +0.2934 +0.2840 -0.0705 | +0.3879 +0.2617 +0.3504 -0.1064
+     0.330 | +0.4217 +0.2812 +0.2971 -0.0735 | +0.3771 +0.2547 +0.3682 -0.1171
+     0.385 | +0.4163 +0.2726 +0.3111 -0.0899 | +0.3673 +0.2476 +0.3851 -0.1252
+     0.440 | +0.4096 +0.2701 +0.3204 -0.0982 | +0.3585 +0.2407 +0.4008 -0.1313
+     0.495 | +0.3812 +0.3206 +0.2982 -0.1041 | +0.3507 +0.2342 +0.4151 -0.1357
+     0.550 | +0.3977 +0.2638 +0.3385 -0.1113 | +0.3440 +0.2280 +0.4280 -0.1386
+     0.605 | +0.3897 +0.2602 +0.3501 -0.1196 | +0.3382 +0.2221 +0.4397 -0.1406
+     0.660 | +0.3832 +0.2594 +0.3574 -0.1277 | +0.3331 +0.2169 +0.4499 -0.1418
+   (* not scored)
+   K1 u2/q2: mean error 9.5% (limit 15%): PASS   [no-response reference 6.6%]
+   K1 v2/q2: mean error 10.5% (limit 15%): PASS   [no-response reference 5.1%]
+   K1 w2/q2: mean error 21.5% (limit 15%): FAIL   [no-response reference 8.8%]
+   K1 vw/q2: mean error 23.6% (limit 15%): FAIL   [no-response reference 58.2%]
+      not scored, variant S_iso: u2/q2 16.5% v2/q2 9.4% w2/q2 24.9% vw/q2 15.5%
+   K2 change of vw/q2 from station 0.000 to 0.660: measured -0.1243, model -0.1418: PASS
+   K2 change of (w2-v2)/q2 from station 0.000 to 0.660: measured +0.1037, model +0.2330: FAIL
+   K3 refined run changes scored values by at most 0.54% (limit 2%): PASS
+   VERDICT HOM20 'S': FAIL  (K1 fail, K2 fail, K3 ok, K4 ok)
+
+== LOOPC4 rotation-dominated plane strain: HOM14, rate 'E' ==
+   station | measured u2/q2 v2/q2 w2/q2 vw/q2 | model u2/q2 v2/q2 w2/q2 vw/q2
+     0.000*| +0.4170 +0.2925 +0.2906 -0.0105 | +0.4167 +0.2917 +0.2917 -0.0000
+     0.036 | +0.4155 +0.2922 +0.2922 -0.0251 | +0.3866 +0.3012 +0.3122 -0.0271
+     0.072 | +0.4122 +0.2926 +0.2952 -0.0348 | +0.3629 +0.3026 +0.3345 -0.0442
+     0.109 | +0.4130 +0.2855 +0.3015 -0.0452 | +0.3470 +0.2989 +0.3541 -0.0572
+     0.145 | +0.4073 +0.2804 +0.3124 -0.0515 | +0.3371 +0.2923 +0.3707 -0.0677
+     0.181 | +0.4033 +0.2748 +0.3219 -0.0605 | +0.3309 +0.2845 +0.3846 -0.0759
+     0.217 | +0.4014 +0.2643 +0.3343 -0.0688 | +0.3268 +0.2770 +0.3963 -0.0822
+     0.254 | +0.3999 +0.2568 +0.3433 -0.0705 | +0.3237 +0.2702 +0.4060 -0.0870
+     0.290 | +0.3983 +0.2492 +0.3525 -0.0750 | +0.3212 +0.2645 +0.4143 -0.0908
+     0.326 | +0.3948 +0.2418 +0.3634 -0.0784 | +0.3189 +0.2601 +0.4211 -0.0938
+     0.362 | +0.3953 +0.2362 +0.3686 -0.0881 | +0.3168 +0.2571 +0.4261 -0.0960
+     0.435 | +0.3869 +0.2376 +0.3755 -0.0902 | +0.3135 +0.2546 +0.4319 -0.0990
+     0.507 | +0.3769 +0.2447 +0.3785 -0.1066 | +0.3121 +0.2540 +0.4339 -0.0998
+     0.580 | +0.3696 +0.2597 +0.3707 -0.1126 | +0.3123 +0.2531 +0.4347 -0.0999
+     0.652 | +0.3618 +0.2744 +0.3638 -0.1182 | +0.3130 +0.2509 +0.4361 -0.1005
+     0.725 | +0.3636 +0.2793 +0.3570 -0.1143 | +0.3136 +0.2478 +0.4386 -0.1020
+     0.797 | +0.3656 +0.2911 +0.3433 -0.1103 | +0.3137 +0.2439 +0.4424 -0.1041
+     0.870 | +0.3674 +0.2929 +0.3397 -0.1017 | +0.3133 +0.2395 +0.4472 -0.1069
+     0.943 | +0.3747 +0.2852 +0.3401 -0.0924 | +0.3124 +0.2349 +0.4527 -0.1101
+     1.015 | +0.3810 +0.2774 +0.3417 -0.0864 | +0.3115 +0.2307 +0.4578 -0.1131
+     1.087 | +0.3903 +0.2529 +0.3567 -0.0835 | +0.3109 +0.2281 +0.4610 -0.1152
+     1.160 | +0.4097 +0.2198 +0.3705 -0.0924 | +0.3109 +0.2294 +0.4597 -0.1150
+   (* not scored)
+   K1 u2/q2: mean error 16.8% (limit 15%): FAIL   [no-response reference 7.1%]
+   K1 v2/q2: mean error 8.0% (limit 15%): PASS   [no-response reference 10.4%]
+   K1 w2/q2: mean error 20.6% (limit 15%): FAIL   [no-response reference 14.7%]
+   K1 vw/q2: mean error 10.5% (limit 15%): PASS   [no-response reference 61.1%]
+      not scored, variant E_iso: u2/q2 17.6% v2/q2 8.9% w2/q2 20.8% vw/q2 9.7%
+   K2 range of vw/q2 over the scored stations: measured 0.0931, model 0.0881, correlation +0.86: PASS
+   K2 range of (w2-v2)/q2 over the scored stations: measured 0.1507, model 0.2219, correlation +0.66: PASS
+   K3 refined run changes scored values by at most 0.35% (limit 2%): PASS
+   VERDICT HOM14 'E': FAIL  (K1 fail, K2 ok, K3 ok, K4 ok)
+
+== LOOPC5 axisymmetric contraction: HOM12a, rate 'E' ==
+   station | measured u2/q2 | model u2/q2
+     0.000*| +0.4196 | +0.4133
+     0.062 | +0.3824 | +0.3572
+     0.125 | +0.3448 | +0.3198
+     0.188 | +0.3088 | +0.2946
+     0.250 | +0.2815 | +0.2771
+     0.312 | +0.2598 | +0.2630
+     0.375 | +0.2423 | +0.2518
+     0.438 | +0.2291 | +0.2430
+     0.500 | +0.2176 | +0.2352
+     0.562 | +0.2023 | +0.2285
+     0.625 | +0.1974 | +0.2225
+     0.688 | +0.1860 | +0.2179
+     0.750 | +0.1827 | +0.2142
+     0.812 | +0.1828 | +0.2102
+     0.875 | +0.1742 | +0.2072
+     0.938 | +0.1678 | +0.2061
+     1.000 | +0.1673 | +0.2078
+   (* not scored)
+   K1 u2/q2: mean error 11.3% (limit 15%): PASS   [no-response reference 89.2%]
+      not scored, variant E_iso: u2/q2 12.5%
+   K2 change of u2/q2 from station 0.000 to 1.000: measured -0.2523, model -0.2055: PASS
+   K3 refined run changes scored values by at most 0.23% (limit 2%): PASS
+   VERDICT HOM12a 'E': PASS  (K1 ok, K2 ok, K3 ok, K4 ok)
+
+== LOOPC5 axisymmetric contraction with rotation: HOM12b, rate 'E' ==
+   station | measured u2/q2 | model u2/q2
+     0.000*| +0.3659 | +0.4133
+     0.062 | +0.3192 | +0.3445
+     0.125 | +0.2875 | +0.2981
+     0.188 | +0.2663 | +0.2818
+     0.250 | +0.2550 | +0.2833
+     0.312 | +0.2567 | +0.2888
+     0.375 | +0.2480 | +0.2939
+     0.438 | +0.2485 | +0.2986
+     0.500 | +0.2380 | +0.3027
+     0.562 | +0.2326 | +0.3073
+     0.625 | +0.2323 | +0.3114
+     0.688 | +0.2272 | +0.3143
+     0.750 | +0.2254 | +0.3167
+     0.812 | +0.2169 | +0.3191
+     0.875 | +0.2105 | +0.3212
+     0.938 | +0.2016 | +0.3238
+     1.000 | +0.2043 | +0.3288
+   (* not scored)
+   K1 u2/q2: mean error 29.6% (limit 15%): FAIL   [no-response reference 73.3%]
+      not scored, variant E_iso: u2/q2 28.8%
+   K2 change of u2/q2 from station 0.000 to 1.000: measured -0.1617, model -0.0846: PASS
+   K3 refined run changes scored values by at most 0.08% (limit 2%): PASS
+   VERDICT HOM12b 'E': FAIL  (K1 fail, K2 ok, K3 ok, K4 ok)
+
+== LOOPC5 axisymmetric contraction: HOM12c, rate 'E' ==
+   station | measured u2/q2 | model u2/q2
+    -0.125*| +0.4639 | +0.4133
+    -0.094 | +0.4584 | +0.3737
+    -0.062 | +0.4523 | +0.3511
+    -0.031 | +0.4119 | +0.3352
+     0.000 | +0.4051 | +0.3194
+     0.031 | +0.3690 | +0.3022
+     0.062 | +0.3418 | +0.2840
+     0.094 | +0.3167 | +0.2667
+     0.125 | +0.2853 | +0.2517
+     0.156 | +0.2676 | +0.2390
+     0.188 | +0.2477 | +0.2283
+     0.219 | +0.2366 | +0.2197
+     0.250 | +0.2193 | +0.2124
+     0.281 | +0.2130 | +0.2056
+     0.312 | +0.1964 | +0.2000
+     0.344 | +0.1932 | +0.1953
+     0.375 | +0.1847 | +0.1910
+     0.406 | +0.1875 | +0.1868
+     0.438 | +0.1822 | +0.1830
+     0.469 | +0.1783 | +0.1810
+     0.500 | +0.1774 | +0.1808
+     0.531 | +0.1813 | +0.1826
+     0.562 | +0.1772 | +0.1867
+     0.594 | +0.1881 | +0.1915
+     0.625 | +0.2032 | +0.1962
+   (* not scored)
+   K1 u2/q2: mean error 8.2% (limit 15%): PASS   [no-response reference 77.2%]
+      not scored, variant E_iso: u2/q2 9.2%
+   K2 change of u2/q2 from station -0.125 to 0.625: measured -0.2607, model -0.2172: PASS
+   K3 refined run changes scored values by at most 0.31% (limit 2%): PASS
+   VERDICT HOM12c 'E': PASS  (K1 ok, K2 ok, K3 ok, K4 ok)
+
+== LOOPC5 axisymmetric contraction with rotation: HOM12d, rate 'E' ==
+   station | measured u2/q2 | model u2/q2
+    -0.125*| +0.4402 | +0.4133
+    -0.094 | +0.4247 | +0.3706
+    -0.062 | +0.3964 | +0.3446
+    -0.031 | +0.3700 | +0.3263
+     0.000 | +0.3531 | +0.3091
+     0.031 | +0.3132 | +0.2922
+     0.062 | +0.2896 | +0.2770
+     0.094 | +0.2639 | +0.2652
+     0.125 | +0.2450 | +0.2578
+     0.156 | +0.2361 | +0.2539
+     0.188 | +0.2246 | +0.2522
+     0.219 | +0.2248 | +0.2518
+     0.250 | +0.2189 | +0.2528
+     0.281 | +0.2161 | +0.2547
+     0.312 | +0.2076 | +0.2570
+     0.344 | +0.2088 | +0.2594
+     0.375 | +0.2101 | +0.2620
+     0.406 | +0.2084 | +0.2649
+     0.438 | +0.2077 | +0.2679
+     0.469 | +0.2033 | +0.2715
+     0.500 | +0.2038 | +0.2776
+     0.531 | +0.2039 | +0.2875
+     0.562 | +0.2098 | +0.2999
+     0.594 | +0.2236 | +0.3124
+     0.625 | +0.2421 | +0.3239
+   (* not scored)
+   K1 u2/q2: mean error 20.3% (limit 15%): FAIL   [no-response reference 71.3%]
+      not scored, variant E_iso: u2/q2 21.1%
+   K2 change of u2/q2 from station -0.125 to 0.625: measured -0.1981, model -0.0895: FAIL
+   K3 refined run changes scored values by at most 0.12% (limit 2%): PASS
+   VERDICT HOM12d 'E': FAIL  (K1 fail, K2 fail, K3 ok, K4 ok)
+   K2r duct 1: u2/q2 at the last station, rotating minus non-rotating: measured +0.0370, model +0.1210: FAIL
+   K2r duct 2: u2/q2 at the last station, rotating minus non-rotating: measured +0.0388, model +0.1277: FAIL
+   VERDICT LOOPC5 (all four configurations and K2r): FAIL; without rotation (a, c): PASS; with rotation (b, d): FAIL; K2r fail
+
+== LOOPC6 shear from isotropy: HOM24, rate 'E' ==
+   station | measured uu/q2 vv/q2 ww/q2 -uv/q2 | model uu/q2 vv/q2 ww/q2 -uv/q2
+     0.000*| +0.3328 +0.3331 +0.3341 +0.0006 | +0.3333 +0.3333 +0.3333 +0.0000
+     1.000 | +0.3634 +0.2962 +0.3404 +0.1194 | +0.3582 +0.3029 +0.3389 +0.0775
+     2.000 | +0.4176 +0.2544 +0.3280 +0.1729 | +0.3820 +0.2836 +0.3344 +0.0971
+     3.000 | +0.4606 +0.2122 +0.3271 +0.1833 | +0.4020 +0.2678 +0.3302 +0.1100
+     4.000 | +0.4901 +0.1851 +0.3247 +0.1811 | +0.4217 +0.2507 +0.3275 +0.1184
+     5.000 | +0.5094 +0.1704 +0.3201 +0.1740 | +0.4400 +0.2350 +0.3251 +0.1237
+     6.000 | +0.5207 +0.1621 +0.3171 +0.1655 | +0.4559 +0.2216 +0.3224 +0.1263
+     7.000 | +0.5335 +0.1588 +0.3076 +0.1648 | +0.4690 +0.2113 +0.3197 +0.1274
+     8.000 | +0.5406 +0.1620 +0.2973 +0.1645 | +0.4798 +0.2032 +0.3170 +0.1279
+     9.000 | +0.5415 +0.1649 +0.2935 +0.1638 | +0.4885 +0.1969 +0.3146 +0.1279
+    10.000 | +0.5386 +0.1724 +0.2889 +0.1659 | +0.4952 +0.1923 +0.3125 +0.1275
+    11.000 | +0.5355 +0.1762 +0.2882 +0.1679 | +0.5006 +0.1885 +0.3109 +0.1273
+    12.000 | +0.5273 +0.1801 +0.2925 +0.1653 | +0.5050 +0.1854 +0.3095 +0.1271
+   (* not scored)
+   K1 uu/q2: mean error 9.6% (limit 15%): PASS   [no-response reference 32.1%]
+   K1 vv/q2: mean error 20.8% (limit 15%): FAIL   [no-response reference 80.6%]
+   K1 ww/q2: mean error 3.9% (limit 15%): PASS   [no-response reference 8.0%]
+   K1 -uv/q2: mean error 28.3% (limit 15%): FAIL   [no-response reference 99.1%]
+   K2 change of -uv/q2 from station 0.000 to 12.000: measured +0.1647, model +0.1271: PASS
+   K2 change of uu/q2 from station 0.000 to 12.000: measured +0.1946, model +0.1717: PASS
+   K3 refined run changes scored values by at most 0.71% (limit 2%): PASS
+   VERDICT HOM24 'E': FAIL  (K1 fail, K2 ok, K3 ok, K4 ok)
+
+== LOOPC6 shear from isotropy: HOM24, rate 'S' ==
+   station | measured uu/q2 vv/q2 ww/q2 -uv/q2 | model uu/q2 vv/q2 ww/q2 -uv/q2
+     0.000*| +0.3328 +0.3331 +0.3341 +0.0006 | +0.3333 +0.3333 +0.3333 +0.0000
+     1.000 | +0.3634 +0.2962 +0.3404 +0.1194 | +0.3685 +0.2847 +0.3468 +0.0984
+     2.000 | +0.4176 +0.2544 +0.3280 +0.1729 | +0.4205 +0.2320 +0.3476 +0.1291
+     3.000 | +0.4606 +0.2122 +0.3271 +0.1833 | +0.4547 +0.2090 +0.3363 +0.1324
+     4.000 | +0.4901 +0.1851 +0.3247 +0.1811 | +0.4765 +0.1956 +0.3279 +0.1279
+     5.000 | +0.5094 +0.1704 +0.3201 +0.1740 | +0.4895 +0.1888 +0.3217 +0.1265
+     6.000 | +0.5207 +0.1621 +0.3171 +0.1655 | +0.4974 +0.1861 +0.3166 +0.1259
+     7.000 | +0.5335 +0.1588 +0.3076 +0.1648 | +0.5013 +0.1863 +0.3125 +0.1259
+     8.000 | +0.5406 +0.1620 +0.2973 +0.1645 | +0.5039 +0.1858 +0.3103 +0.1252
+     9.000 | +0.5415 +0.1649 +0.2935 +0.1638 | +0.5058 +0.1850 +0.3093 +0.1254
+    10.000 | +0.5386 +0.1724 +0.2889 +0.1659 | +0.5070 +0.1845 +0.3085 +0.1254
+    11.000 | +0.5355 +0.1762 +0.2882 +0.1679 | +0.5077 +0.1843 +0.3079 +0.1254
+    12.000 | +0.5273 +0.1801 +0.2925 +0.1653 | +0.5083 +0.1842 +0.3075 +0.1254
+   (* not scored)
+   K1 uu/q2: mean error 4.1% (limit 15%): PASS   [no-response reference 32.1%]
+   K1 vv/q2: mean error 8.6% (limit 15%): PASS   [no-response reference 80.6%]
+   K1 ww/q2: mean error 3.5% (limit 15%): PASS   [no-response reference 8.0%]
+   K1 -uv/q2: mean error 24.5% (limit 15%): FAIL   [no-response reference 99.1%]
+   K2 change of -uv/q2 from station 0.000 to 12.000: measured +0.1647, model +0.1254: PASS
+   K2 change of uu/q2 from station 0.000 to 12.000: measured +0.1946, model +0.1750: PASS
+   K3 refined run changes scored values by at most 2.01% (limit 2%): FAIL
+   VERDICT HOM24 'S': FAIL  (K1 fail, K2 ok, K3 fail, K4 ok)
+
+== LOOPC6 shear from isotropy: HOM25, rate 'E' ==
+   station | measured uu/q2 vv/q2 ww/q2 -uv/q2 | model uu/q2 vv/q2 ww/q2 -uv/q2
+     0.000*| +0.3287 +0.3377 +0.3337 +0.0004 | +0.3333 +0.3333 +0.3333 +0.0000
+     2.000 | +0.4583 +0.1757 +0.3661 +0.1669 | +0.4462 +0.1941 +0.3597 +0.1483
+     4.000 | +0.6098 +0.0808 +0.3094 +0.1511 | +0.5471 +0.1235 +0.3294 +0.1360
+     6.000 | +0.7035 +0.0548 +0.2417 +0.1243 | +0.6007 +0.0983 +0.3009 +0.1223
+     8.000 | +0.7579 +0.0486 +0.1935 +0.1084 | +0.6267 +0.0934 +0.2799 +0.1124
+    10.000 | +0.7971 +0.0457 +0.1572 +0.1034 | +0.6440 +0.0840 +0.2720 +0.1076
+    12.000 | +0.8178 +0.0475 +0.1347 +0.0997 | +0.6558 +0.0786 +0.2656 +0.1040
+    14.000 | +0.8317 +0.0474 +0.1209 +0.1000 | +0.6646 +0.0756 +0.2598 +0.1014
+    16.000 | +0.8282 +0.0554 +0.1164 +0.1022 | +0.6711 +0.0730 +0.2559 +0.0995
+   (* not scored)
+   K1 uu/q2: mean error 15.4% (limit 15%): FAIL   [no-response reference 52.3%]
+   K1 vv/q2: mean error 24.5% (limit 15%): FAIL   [no-response reference 194.8%]
+   K1 ww/q2: mean error 57.1% (limit 15%): FAIL   [no-response reference 88.6%]
+   K1 -uv/q2: mean error 4.4% (limit 15%): PASS   [no-response reference 85.0%]
+   K2 change of -uv/q2 from station 0.000 to 16.000: measured +0.1018, model +0.0995: PASS
+   K2 change of uu/q2 from station 0.000 to 16.000: measured +0.4995, model +0.3378: PASS
+   K3 refined run changes scored values by at most 4.21% (limit 2%): FAIL
+   VERDICT HOM25 'E': FAIL  (K1 fail, K2 ok, K3 fail, K4 ok)
+
+== LOOPC6 shear from isotropy: HOM25, rate 'S' ==
+   station | measured uu/q2 vv/q2 ww/q2 -uv/q2 | model uu/q2 vv/q2 ww/q2 -uv/q2
+     0.000*| +0.3287 +0.3377 +0.3337 +0.0004 | +0.3333 +0.3333 +0.3333 +0.0000
+     2.000 | +0.4583 +0.1757 +0.3661 +0.1669 | +0.4205 +0.2320 +0.3476 +0.1291
+     4.000 | +0.6098 +0.0808 +0.3094 +0.1511 | +0.4765 +0.1956 +0.3279 +0.1279
+     6.000 | +0.7035 +0.0548 +0.2417 +0.1243 | +0.4974 +0.1861 +0.3166 +0.1259
+     8.000 | +0.7579 +0.0486 +0.1935 +0.1084 | +0.5039 +0.1858 +0.3103 +0.1252
+    10.000 | +0.7971 +0.0457 +0.1572 +0.1034 | +0.5070 +0.1845 +0.3085 +0.1254
+    12.000 | +0.8178 +0.0475 +0.1347 +0.0997 | +0.5083 +0.1842 +0.3075 +0.1254
+    14.000 | +0.8317 +0.0474 +0.1209 +0.1000 | +0.5091 +0.1840 +0.3069 +0.1255
+    16.000 | +0.8282 +0.0554 +0.1164 +0.1022 | +0.5094 +0.1839 +0.3066 +0.1255
+   (* not scored)
+   K1 uu/q2: mean error 30.6% (limit 15%): FAIL   [no-response reference 52.3%]
+   K1 vv/q2: mean error 90.8% (limit 15%): FAIL   [no-response reference 194.8%]
+   K1 ww/q2: mean error 76.2% (limit 15%): FAIL   [no-response reference 88.6%]
+   K1 -uv/q2: mean error 15.5% (limit 15%): FAIL   [no-response reference 85.0%]
+   K2 change of -uv/q2 from station 0.000 to 16.000: measured +0.1018, model +0.1255: PASS
+   K2 change of uu/q2 from station 0.000 to 16.000: measured +0.4995, model +0.1761: FAIL
+   K3 refined run changes scored values by at most 2.01% (limit 2%): FAIL
+   VERDICT HOM25 'S': FAIL  (K1 fail, K2 fail, K3 fail, K4 ok)
+   VERDICT LOOPC6 rate 'E' (both simulations): FAIL
+   VERDICT LOOPC6 rate 'S' (both simulations): FAIL
+
+== LOOPC7 shear through a contraction: HOM26a, rate 'C' ==
+   station | measured u1u1/q2 u2u2/q2 u3u3/q2 -u1u2/q2 | model u1u1/q2 u2u2/q2 u3u3/q2 -u1u2/q2
+     7.000*| +0.5058 +0.2065 +0.2877 +0.1624 | +0.5092 +0.1843 +0.3065 +0.1251
+     7.500*| +0.4989 +0.2072 +0.2939 +0.1522 | +0.4967 +0.1884 +0.3149 +0.1282
+     8.000 | +0.4831 +0.2087 +0.3082 +0.1551 | +0.4848 +0.1921 +0.3231 +0.1319
+     8.500 | +0.4649 +0.2122 +0.3229 +0.1624 | +0.4701 +0.1965 +0.3333 +0.1366
+     9.000 | +0.4480 +0.2134 +0.3386 +0.1570 | +0.4628 +0.1997 +0.3375 +0.1382
+     9.500 | +0.4261 +0.2218 +0.3521 +0.1567 | +0.4525 +0.2047 +0.3428 +0.1394
+    10.000 | +0.4165 +0.2203 +0.3632 +0.1583 | +0.4414 +0.2098 +0.3488 +0.1410
+    10.500 | +0.4099 +0.2298 +0.3603 +0.1636 | +0.4346 +0.2143 +0.3512 +0.1407
+    11.000 | +0.4033 +0.2325 +0.3642 +0.1675 | +0.4271 +0.2195 +0.3534 +0.1396
+   (* not scored)
+   K1 u1u1/q2: mean error 4.1% (limit 15%): PASS   [no-response reference 17.3%]
+   K1 u2u2/q2: mean error 6.7% (limit 15%): PASS   [no-response reference 16.0%]
+   K1 u3u3/q2: mean error 2.9% (limit 15%): PASS   [no-response reference 10.6%]
+   K1 -u1u2/q2: mean error 13.6% (limit 15%): PASS   [no-response reference 21.8%]
+   K2 change of -u1u2/q2 from station 8.000 to 11.000: measured +0.0124, model +0.0077: PASS
+   K2 change of (u1u1-u2u2)/q2 from station 8.000 to 11.000: measured -0.1036, model -0.0852: PASS
+   K3 refined run changes scored values by at most 0.42% (limit 2%): PASS
+   VERDICT HOM26a 'C': PASS  (K1 ok, K2 ok, K3 ok, K4 ok)
+
+== LOOPC7 shear through a contraction: HOM26a, rate 'L' ==
+   station | measured u1u1/q2 u2u2/q2 u3u3/q2 -u1u2/q2 | model u1u1/q2 u2u2/q2 u3u3/q2 -u1u2/q2
+     7.000*| +0.5058 +0.2065 +0.2877 +0.1624 | +0.5092 +0.1843 +0.3065 +0.1251
+     7.500*| +0.4989 +0.2072 +0.2939 +0.1522 | +0.4981 +0.1870 +0.3149 +0.1291
+     8.000 | +0.4831 +0.2087 +0.3082 +0.1551 | +0.4876 +0.1893 +0.3230 +0.1333
+     8.500 | +0.4649 +0.2122 +0.3229 +0.1624 | +0.4740 +0.1926 +0.3333 +0.1384
+     9.000 | +0.4480 +0.2134 +0.3386 +0.1570 | +0.4687 +0.1937 +0.3376 +0.1413
+     9.500 | +0.4261 +0.2218 +0.3521 +0.1567 | +0.4612 +0.1957 +0.3431 +0.1445
+    10.000 | +0.4165 +0.2203 +0.3632 +0.1583 | +0.4526 +0.1981 +0.3494 +0.1477
+    10.500 | +0.4099 +0.2298 +0.3603 +0.1636 | +0.4488 +0.1991 +0.3521 +0.1498
+    11.000 | +0.4033 +0.2325 +0.3642 +0.1675 | +0.4449 +0.2003 +0.3548 +0.1516
+   (* not scored)
+   K1 u1u1/q2: mean error 6.3% (limit 15%): PASS   [no-response reference 17.3%]
+   K1 u2u2/q2: mean error 11.0% (limit 15%): PASS   [no-response reference 16.0%]
+   K1 u3u3/q2: mean error 2.8% (limit 15%): PASS   [no-response reference 10.6%]
+   K1 -u1u2/q2: mean error 10.2% (limit 15%): PASS   [no-response reference 21.8%]
+   K2 change of -u1u2/q2 from station 8.000 to 11.000: measured +0.0124, model +0.0183: PASS
+   K2 change of (u1u1-u2u2)/q2 from station 8.000 to 11.000: measured -0.1036, model -0.0537: PASS
+   K3 refined run changes scored values by at most 0.44% (limit 2%): PASS
+   VERDICT HOM26a 'L': PASS  (K1 ok, K2 ok, K3 ok, K4 ok)
+
+== LOOPC7 shear through a contraction: HOM26b, rate 'C' ==
+   station | measured u1u1/q2 u2u2/q2 u3u3/q2 -u1u2/q2 | model u1u1/q2 u2u2/q2 u3u3/q2 -u1u2/q2
+     7.000*| +0.4906 +0.3137 +0.1958 +0.1321 | +0.5092 +0.1843 +0.3065 +0.1251
+     7.500*| +0.4874 +0.3158 +0.1968 +0.1327 | +0.4940 +0.1883 +0.3177 +0.1302
+     8.000 | +0.4573 +0.3303 +0.2125 +0.1386 | +0.4471 +0.2033 +0.3496 +0.1404
+     8.500 | +0.3747 +0.3703 +0.2550 +0.1441 | +0.3739 +0.2301 +0.3961 +0.1484
+     9.000 | +0.3162 +0.4004 +0.2834 +0.1396 | +0.3240 +0.2512 +0.4248 +0.1473
+     9.500 | +0.2602 +0.4350 +0.3049 +0.1423 | +0.2977 +0.2646 +0.4376 +0.1426
+    10.000 | +0.2358 +0.4528 +0.3113 +0.1396 | +0.2673 +0.2796 +0.4531 +0.1358
+    10.500 | +0.2311 +0.4602 +0.3087 +0.1402 | +0.2531 +0.2884 +0.4585 +0.1294
+    11.000 | +0.2317 +0.4691 +0.2992 +0.1178 | +0.2616 +0.2885 +0.4499 +0.1258
+   (* not scored)
+   K1 u1u1/q2: mean error 7.9% (limit 15%): PASS   [no-response reference 80.0%]
+   K1 u2u2/q2: mean error 38.1% (limit 15%): FAIL   [no-response reference 55.1%]
+   K1 u3u3/q2: mean error 51.1% (limit 15%): FAIL   [no-response reference 11.1%]
+   K1 -u1u2/q2: mean error 3.8% (limit 15%): PASS   [no-response reference 10.3%]
+   K2 change of -u1u2/q2 from station 8.000 to 11.000: measured -0.0208, model -0.0146: PASS
+   K2 change of (u1u1-u2u2)/q2 from station 8.000 to 11.000: measured -0.3645, model -0.2707: PASS
+   K3 refined run changes scored values by at most 0.40% (limit 2%): PASS
+   VERDICT HOM26b 'C': FAIL  (K1 fail, K2 ok, K3 ok, K4 ok)
+
+== LOOPC7 shear through a contraction: HOM26b, rate 'L' ==
+   station | measured u1u1/q2 u2u2/q2 u3u3/q2 -u1u2/q2 | model u1u1/q2 u2u2/q2 u3u3/q2 -u1u2/q2
+     7.000*| +0.4906 +0.3137 +0.1958 +0.1321 | +0.5092 +0.1843 +0.3065 +0.1251
+     7.500*| +0.4874 +0.3158 +0.1968 +0.1327 | +0.4943 +0.1880 +0.3177 +0.1304
+     8.000 | +0.4573 +0.3303 +0.2125 +0.1386 | +0.4499 +0.2003 +0.3499 +0.1432
+     8.500 | +0.3747 +0.3703 +0.2550 +0.1441 | +0.3788 +0.2233 +0.3979 +0.1562
+     9.000 | +0.3162 +0.4004 +0.2834 +0.1396 | +0.3289 +0.2415 +0.4296 +0.1614
+     9.500 | +0.2602 +0.4350 +0.3049 +0.1423 | +0.3015 +0.2526 +0.4459 +0.1633
+    10.000 | +0.2358 +0.4528 +0.3113 +0.1396 | +0.2675 +0.2673 +0.4652 +0.1624
+    10.500 | +0.2311 +0.4602 +0.3087 +0.1402 | +0.2496 +0.2759 +0.4745 +0.1616
+    11.000 | +0.2317 +0.4691 +0.2992 +0.1178 | +0.2570 +0.2737 +0.4693 +0.1643
+   (* not scored)
+   K1 u1u1/q2: mean error 7.9% (limit 15%): PASS   [no-response reference 80.0%]
+   K1 u2u2/q2: mean error 40.5% (limit 15%): FAIL   [no-response reference 55.1%]
+   K1 u3u3/q2: mean error 54.1% (limit 15%): FAIL   [no-response reference 11.1%]
+   K1 -u1u2/q2: mean error 15.5% (limit 15%): FAIL   [no-response reference 10.3%]
+   K2 change of -u1u2/q2 from station 8.000 to 11.000: measured -0.0208, model +0.0212: FAIL
+   K2 change of (u1u1-u2u2)/q2 from station 8.000 to 11.000: measured -0.3645, model -0.2663: PASS
+   K3 refined run changes scored values by at most 0.41% (limit 2%): PASS
+   VERDICT HOM26b 'L': FAIL  (K1 fail, K2 fail, K3 ok, K4 ok)
+   VERDICT LOOPC7 rate 'C' (both cases): FAIL
+   VERDICT LOOPC7 rate 'L' (both cases): FAIL
+
+== summary (K1 mean errors per quantity) ==
+   HOM05   E  FAIL  K1 fail K2 ok   K3 ok   | u2/q2 12% v2/q2 4% w2/q2 14% vw/q2 26%
+   HOM20   E  FAIL  K1 fail K2 ok   K3 ok   | u2/q2 16% v2/q2 11% w2/q2 14% vw/q2 13%
+   HOM20   S  FAIL  K1 fail K2 fail K3 ok   | u2/q2 9% v2/q2 11% w2/q2 22% vw/q2 24%
+   HOM14   E  FAIL  K1 fail K2 ok   K3 ok   | u2/q2 17% v2/q2 8% w2/q2 21% vw/q2 10%
+   HOM12a  E  PASS  K1 ok   K2 ok   K3 ok   | u2/q2 11%
+   HOM12b  E  FAIL  K1 fail K2 ok   K3 ok   | u2/q2 30%
+   HOM12c  E  PASS  K1 ok   K2 ok   K3 ok   | u2/q2 8%
+   HOM12d  E  FAIL  K1 fail K2 fail K3 ok   | u2/q2 20%
+   HOM24   E  FAIL  K1 fail K2 ok   K3 ok   | uu/q2 10% vv/q2 21% ww/q2 4% -uv/q2 28%
+   HOM24   S  FAIL  K1 fail K2 ok   K3 fail | uu/q2 4% vv/q2 9% ww/q2 4% -uv/q2 25%
+   HOM25   E  FAIL  K1 fail K2 ok   K3 fail | uu/q2 15% vv/q2 24% ww/q2 57% -uv/q2 4%
+   HOM25   S  FAIL  K1 fail K2 fail K3 fail | uu/q2 31% vv/q2 91% ww/q2 76% -uv/q2 16%
+   HOM26a  C  PASS  K1 ok   K2 ok   K3 ok   | u1u1/q2 4% u2u2/q2 7% u3u3/q2 3% -u1u2/q2 14%
+   HOM26a  L  PASS  K1 ok   K2 ok   K3 ok   | u1u1/q2 6% u2u2/q2 11% u3u3/q2 3% -u1u2/q2 10%
+   HOM26b  C  FAIL  K1 fail K2 ok   K3 ok   | u1u1/q2 8% u2u2/q2 38% u3u3/q2 51% -u1u2/q2 4%
+   HOM26b  L  FAIL  K1 fail K2 fail K3 ok   | u1u1/q2 8% u2u2/q2 40% u3u3/q2 54% -u1u2/q2 16%
