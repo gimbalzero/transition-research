@@ -82,3 +82,22 @@ at every rate, so it is H1 (the form of the hand-over) that is short, not only H
 Readings, made after the numbers and therefore not tests: the model is inviscid while the DNS is at low Reynolds
 number; the predicted `ww` is above the measured range and the predicted stress below it; the match of `-uv/q2` to
 the channel value (0.114 against 0.111) was not a frozen prediction and counts for nothing.
+
+## Hand-over with the pressure-derived rate `kx^2/k^2`, wall-free: FAIL (2026-12-13)
+
+Frozen in `LOOP3_FREEZE.md` (8b2ec02) before computing; numbers in `fp6_handover_kx.py/.log` (exits non-zero by design).
+
+- The growth rate rises with `s` over the whole grid, so there is no interior maximum: FAIL by the frozen rule.
+- The weakness stated in advance is what happened. Modes with `kx = 0` are never replaced and pile up as streaks:
+  for `s` between 0.1 and 10 the model gives `uu/q2` 0.84 to 0.93 against a measured 0.55, and `vv/q2` below 0.08
+  against 0.16. The worst error never falls below 48%, against 27% for the uniform rate of LOOP2.
+- The rows with `s` of 8 and above are not converged (at `s` = 20 the growth rate is 0.474 on the base grid and
+  0.287 on the refined one) and must not be read as numbers.
+
+Assumption that broke: H1' as written. Making the replacement vanish at `kx = 0` removes the only thing that limits
+the streaks. The three exact statements are still true; what they do not say is that streaks are immortal. A streak
+is destroyed by motions that vary along the stream growing on it, which is a term second order in the streak and is
+not in a rate that depends on the mode's own direction alone.
+
+Standing after three frozen tests: the uniform random replacement (LOOP2) is the best of the three and misses only
+the shear stress (27% low); both attempts to improve it by reasoning from the pressure equation made it worse.
