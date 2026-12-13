@@ -1,0 +1,4 @@
+fp34: kappa = 3*sqrt(3)*K_o**(3/2)*a1**(3/2)/k0y
+      k0 y = pi/2    : kappa = 0.455
+      k0 y = pi/sqrt2: kappa = 0.322
+      k0 y that gives kappa = 0.40: 1.788

@@ -16,7 +16,7 @@ are known.
 
 ## 1. Exact equations
 
-Channel of half-height h. Mean flow U(y) in x; x and z are homogeneous; walls at y = +-h. Units are u_tau and h.
+Channel of half-height h. Mean flow U(y) in x; x and z are homogeneous; walls at y = 0 and y = 2h (y measured from the bottom wall; corrected 2026-12-13, outside review: with walls at y = +-h the right side would read -u_tau^2 y/h). Units are u_tau and h.
 
 **E-a (mean balance, exact).** Averaging the x-momentum equation over x, z and t, then integrating once in y, gives
 
@@ -28,7 +28,7 @@ vorticity as eta = i kz u - i kx w. Then
 
     d/dt (Delta v) = [ -i kx U Delta + i kx U'' + nu Delta^2 ] v + N_v,
     d/dt eta       = [ -i kx U + nu Delta ] eta - i kz U' v + N_eta,
-    v = Dv = eta = 0 at y = +-h.
+    v = Dv = eta = 0 at y = 0, 2h.
 
 Here N_v = -|k|^2 n_y - D(i kx n_x + i kz n_z) and N_eta = i kz n_x - i kx n_z. The forcing is
 n_i = -d_j(u_i u_j - <u_i u_j>), the transform of the nonlinear term. The pressure has been removed exactly. Write the
@@ -36,7 +36,7 @@ state as psi_k(y) = (v, eta). The two lines then read d psi_k/dt = A_k psi_k + f
 operator, and it depends on U.
 
 **E-c (structure of the forcing, exact).** f_k(y) = sum over p + q = k of B_kpq[psi_p(y), psi_q(y)]. B is bilinear and
-contains derivatives in y up to second order. It is **local in y**: it couples the two modes at the same height. The
+contains derivatives in y up to second order. It is **local in y** in the (Delta v, eta) form: it couples the two modes at the same height. (Correction, outside review: written as d psi/dt = A psi + f, the v-part of f carries Delta^-1 and is therefore nonlocal in y through the Green function of Delta, i.e. the pressure.) The
 velocities (u, w) are recovered from (v, eta) by an exact algebraic relation at each k.
 
 **E-d (second moment, exact, unclosed).** Let C_k(y, y') = <psi_k(y) psi_k(y')^*>. Then
