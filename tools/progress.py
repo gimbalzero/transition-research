@@ -146,8 +146,9 @@ def audited_view(spec, res, a):
     out = []
     for col, c in a["columns"].items():
         r = now.get(c["label"])
-        if r is None or abs(r["total"] - c["totals"]["committed"]) > 1e-12:
-            raise SystemExit(f"progress: audited reading is stale for {c['label']} (committed total differs)")
+        if r is None or abs(r["total"] - c["totals"]["committed"]) > 1e-12 or any(
+                p != c["counts"]["committed"][f["key"]] for f, p, _ in r["fam"]):
+            raise SystemExit(f"progress: audited reading is stale for {c['label']} (committed counts differ)")
         fam = [(f, c["counts"]["S"][f["key"]], sum(f["rows"].values())) for f in fams]
         out.append(dict(rule=r["rule"], total=c["totals"]["S"], fam=fam, heldout=None))
     return out
@@ -226,8 +227,9 @@ def render(vtext=None):
         L.append("")
         L.append(f"  {'Before the numerics audit (v' + str(spec.get('version_without_audited_reading', '')) + ')':<44} "
                  f"{bar(b0['total'], 20)} {pct(b0['total'])}  {b0['rule']['label']}")
-        for r in before:
-            if r["rule"]["label"] in {x["label"] for x in a["not_audited"]}:
+        cols = {c["label"] for c in a["columns"].values()}
+        for r in before:                 # rule 4: every column the audit did not score, including any added later
+            if r["rule"]["label"] not in cols:
                 L.append(f"  {'Not audited: ' + r['rule']['label']:<44} {bar(r['total'], 20)} {pct(r['total'])}  "
                          "not eligible")
     L.append("```")

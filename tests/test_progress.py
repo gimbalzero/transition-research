@@ -106,3 +106,31 @@ def test_audited_reading_refuses_stop_or_stale(tmp_path, monkeypatch):
     monkeypatch.setattr(P, "ROOT", tmp_path)
     with pytest.raises(SystemExit):
         P.audited(spec, vt)
+
+
+def test_audited_reading_column_added_later_shows_not_audited(monkeypatch):
+    """A verified column that the R109 JSON does not score (e.g. added after R109) is shown as not audited, not dropped."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import json
+    import progress as P
+    spec = json.loads(P.SPEC.read_text())
+    a = json.loads((ROOT / "validation" / spec["audited_reading"]).read_text())
+    del a["columns"]["K1"]                                   # pretend K1 was added after R109
+    monkeypatch.setattr(P, "audited", lambda spec, vtext: a)
+    block, best = P.render(_vtext_without_r109())
+    assert "Not audited: K1" in block and "Not audited: Result 52" in block
+    assert best["rule"]["label"] == "K2B (c1.0)"
+
+
+def test_planner_follows_audited_reading(tmp_path, monkeypatch):
+    sys.path.insert(0, str(ROOT / "tools"))
+    import progress as P
+    import planner
+    off = planner.render()
+    v = tmp_path / "verification.md"
+    v.write_text(_vtext_without_r109())
+    monkeypatch.setattr(P, "VERIFY", v)
+    assert planner.render() == off                           # switch off: unchanged
+    v.write_text(_vtext_without_r109() + "| 109 | turbmom_r109_rescore | PASS | test | test | |\n")
+    on = planner.render()
+    assert "Bar now: **30.5%** (benchmark v4, audited reading of Result 109, best single rule: K2B (c1.0))" in on
