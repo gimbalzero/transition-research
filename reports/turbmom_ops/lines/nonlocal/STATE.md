@@ -1,5 +1,67 @@
 # State of line `nonlocal`
 
+## HANDOVER (2026-12-13, outgoing lead; a fresh lead needs only this section)
+**Where the line stands.** It is a sketch-lane line, all screen-grade, with nothing on the scoreboard. The question
+since I21: why separations from smooth crests (hump, hills, curved step) carry more −u′v′ than a plane mixing layer or
+the sharp step at the same ΔU. Every route that treats −u′v′ as one scalar with one scale has failed. Budget work
+(I22-I24) has located the excess.
+**Closed. Carried facts are on main in `ideas/backlog.md`.**
+- Fact 16, I21: an inherited time scale in single-point transport is dead for SA, k-ε and k-ω.
+- Fact 43, I21b and C-SL:
+  - frozen-mean-field SA/k-ω transport is not decidable under its rule (no inflow state matches the step), and k-ω
+    gives 0.23-0.34 of the hump stress for every inflow state;
+  - C-SL, relaxation to the free-layer value, was closed by its overshoot check: the hump in-bubble value exceeds
+    1.2 × c_ml, with c_ml = r_ω/(2π) = 0.0107 (Rogers & Moser).
+- Fact 44, I22: crest layers have plane-layer structure (−u′v′/v′², R_uv and −u′v′/k within about 8%) and extra v′²
+  (1.24×). Fragile: against the Bell & Mehta reference the ratio is 1.13 and the outcome is null.
+- Fact 48, I23b: I23's δ_ω for the crest LES took the TOP-WALL gradient. I23's H-Π kill is void and its
+  residence-time reading is withdrawn.
+- I23c (merged): with a bounded thickness, the verdict is mixed. On the hill the v′² excess is pressure-strain-fed
+  (Π 2.6-3.0× the step per ΔU²S_p). On the curved step it is not: production shares the supply equally. The
+  residence time per local shear is equal (0.97-1.11).
+- Fact 49, I24: the crest k excess is supplied locally (production 1.2-2.6×). The non-local terms are a net sink at
+  the peak (turbulent transport exports k). τ_k ratio median 1.31, marginal.
+- The coordinator's note: "larger production per ΔU²S_p restates larger −u′v′ per unit shear; it is not a cause."
+**Admitted proposal (prior art N2, `prior_art_reports/nonlocal_rapid_phi22.md`).** A non-local rapid pressure-strain
+object for v′², returning R12 = −a v′² (a = 0.67) and N from φ₁₁ and φ₂₂. The nearest prior work is
+Hamlington & Dahm 2009 (closed form, never tested) and Jeyapaul & Rumsey 2013 (local models fail a priori near
+separation on the same LES sets). The a-priori non-local test has not been done before.
+The coordinator corrected two things: fact 26 is VOID (not a kill of elliptic blocking), and R108 stopped as a
+null, so no torque floor exists.
+**State of the next step.** I25 (a-priori kernel test) is declared in this file ("I25 declared"), with script
+`sketches/i23/i25.py` at be7b7df. It is **NOT acknowledged and NOT run**: the owner's rotation order arrived (sent
+00:43:50) just as it was being frozen. The new lead decides whether to keep this freeze, amend it, or re-declare,
+and must get the coordinator's ack before running.
+- Its design: Rotta slow (C₁ 1.8) plus IP rapid (C₂ 0.6, so φ₂₂^r = 0.4 P_k), local against a kernel convolution.
+  The kernel is exponential, Λ_e = 0.52 × 0.23 k^{3/2}/ε, with one image per wall.
+- It is compared with the split LES φ₂₂ at 8 crest stations.
+- Rules, kill over confirm: confirm if the NL median error ≤ 0.75 × LOC's and the hill/curved-step ratio is within
+  ±30% at both s; kill if NL > 0.9 × LOC's, or the ratio is off by more than 30% at both s.
+- The Hamlington-Dahm isotropic kernel was rejected because it gives φ₂₂ ≈ 0 in thin shear.
+- The torque score is deferred, as an a-priori check after this step, not a kill.
+**Data this line added.** Each directory has a README with quotes, sha256 and a generator run with `python -I`.
+- `data/curvedstep_budgets_lardeau_les`: k, uv and vv budgets at stations.
+- `data/periodic_hill_les_temmerman_budgets`: mean field plus k, uv and vv budgets at stations.
+- Archives are in gitignored `data/sources/{curvedstep_budgets_tmr, hill_les_budgets_tmr, hill_les_avg_tmr}`.
+- `data/backstep_le_moin_kim1997` already had rs11/22/33/12/kk budgets. Its Π is NOT split. Its sign convention is
+  "a": all columns gain-signed, ε negative.
+**Pitfalls specific to this line.**
+1. **Bound the shear-layer part** between the heights of U_min and U_max before taking ΔU, δ_ω or the −u′v′ peak.
+   The hill and curved-step columns contain a top wall. This bug voided I23.
+2. **Both LES budget sets give ε as a remainder** (resolved ε is about 50-70% of it), so their residual is 0 by
+   construction. Use the three-window spread as the noise floor.
+3. **Signs differ between the two LES READMEs.** Curved step: convection and dissipation are loss-signed. Hill:
+   both are gain-signed, and there is an `sgsterm`.
+4. **Hill LES grid i-lines are not vertical.** The generator interpolates j-lines to a fixed x.
+5. **Read the notification queue immediately before any single run.** I23 ran before a second ack that was already
+   queued; the deviation is recorded.
+6. **State the precedence when a rule has both confirm and kill branches** (I23c was ambiguous).
+7. **The pinned numpy 2.5.3 has no `np.trapz`;** use `np.trapezoid`.
+8. **Message economy:** message the coordinator only when it must act; about 120 words; details go here. Every run
+   order: declaration, then script committed, then SHA to the coordinator, then ack, then read the queue, then the
+   single run, then output and outcome. 9. **Re differs:** LMK 5100 against curved step 13700 and hill 10595. Say so with every crest/step comparison.
+---
+
 Kept by the line lead; the coordinator reads it at each strategy review. Newest entry first. Sketch-lane numbers in
 this file are screen-grade and are never quoted as results.
 
@@ -1401,3 +1463,62 @@ The rskk headers list the six terms (the pressure term is velocity-pressure-grad
    - For this line's foundation, this is a negative for "non-local supply". It does not rule out a non-local
      closure of the stress-strain relation itself.
 - **Caveats:** Re 5100 against 13700 and 10595; crest ε is a remainder; LMK's k pressure term is pressure diffusion.
+
+### Proposal for prior art (2026-12-13; paper only, not frozen): a non-local rapid pressure-strain object for v′², returning R12 and N
+
+The facts I22-I24 leave are these. The crest layers carry more −u′v′ per unit shear (I24 restates this; it is not a
+cause), with plane-layer structure: −u′v′/v′² is within 8%. The extra v′² on the hill is fed by pressure-strain
+(I23c), while the k supply is local and the residence time about the same.
+
+The proposed object makes v′² the carrier and computes its pressure-strain source non-locally. The rapid part of φ₂₂
+follows exactly from the Poisson equation ∇²p_r = −2 ∂U_i/∂x_j ∂u_j/∂x_i. Its Green's-function solution, with an image
+for the wall, depends on the mean-shear distribution over a pressure-coherence length around the point, not only on
+the local ∂U/∂y. Close it with the Kim (1989) / Manceau-type kernel ∫ G(y, y′) S(y′) dy′ (a quasi-homogeneous
+two-point model with integral length L). That gives φ₂₂ and φ₁₁ = −φ₂₂ − φ₃₃.
+- **R12** = −a v′² with a = 0.67, from the plane layer (I22). **N** = u′² − v′² follows from the same φ₁₁, φ₂₂.
+- **The hill-against-curved-step difference** would then have to come from the non-local integral: the hill layer
+  sits over a deeper bubble with a confining top wall at 2h, and the curved step's top wall is at 8.5H.
+- **Cheap a-priori test, declared later:** evaluate the kernel on the frozen LES mean fields at the I23 stations, and
+  compare with the LES φ₂₂ (total φ only; this is the known limitation). Then run the torque score before any solve.
+- **Expected novelty: low** (Kim 1989 rapid Green's function; Durbin's and Manceau's elliptic relaxation; fact 26
+  killed elliptic blocking in its d/L form). The question for prior art is whether a mean-shear Green's-function φ₂₂
+  has been tested against separated-flow budgets.
+Corrections from the coordinator: fact 26 is VOID, not a kill of elliptic blocking. R108 stopped as a null, so there is
+no torque floor. The prior-art rating for this proposal is N2 (`prior_art_reports/nonlocal_rapid_phi22.md`).
+
+### I25 declared (2026-12-13, before the run): a-priori test of a non-local rapid pressure-strain kernel for φ₂₂
+
+**Why not the Hamlington-Dahm kernel as written.** Its isotropic two-point form gives Π^r_ij = (4/5) k ∫ K S_ij. In
+thin shear S₂₂ = ∂V/∂y ≈ 0, so it puts essentially nothing into v′². It would fail trivially. The tested object is
+therefore the non-local version of the standard rapid model that does feed v′²: isotropisation of production (IP,
+C₂ = 0.6). In shear, P₂₂ ≈ 0 and φ₂₂^r = (2/3) C₂ P_k = 0.4 P_k locally.
+
+**Model (constants published, nothing fitted).**
+- φ₂₂ = φ₂₂^s + φ₂₂^r.
+- Slow part, local Rotta: φ₂₂^s = −C₁ ε (v′²/k − 2/3) with C₁ = 1.8.
+- Rapid part, in two variants:
+  - **LOC:** φ₂₂^r = 0.4 P_k(y).
+  - **NL:** φ₂₂^r(y) = 0.4 ∫ K(y, y′) P_k(y′) dy′ over the column, with K = (1/(2Λ_e)) exp(−|y − y′|/Λ_e) plus one
+    image for each wall (reflection, same sign, the Neumann condition on pressure).
+- **Λ_e = 0.52 Λ**, with Λ = 0.23 k^{3/2}/ε (Hamlington & Dahm). The 0.52 makes the kernel's ∇² coefficient equal to
+  their C₂^(2) ratio: (68/315)/(4/5) = 0.27 = 0.52². Λ_e is evaluated at the target point y.
+- Thin-layer assumption (declared): only y-non-locality; the walls are the column's lowest and highest points.
+- P_k is the budget's production_k; k, ε and v′² are from the same data set. ε is the remainder in both LES sets.
+
+**Data and stations.** Curved-step LES and periodic-hill LES (φ₂₂ split) at s = 0.25, 0.5, 0.64, 0.96. LMK at x/h 4
+and 6, against its unsplit Π₂₂, is reported as information only. The height is the −u′v′ peak in the bounded
+shear-layer part, window 0.1 with three-window spread, as in I23c.
+
+**Measures.**
+- e = |ln(φ₂₂^model / φ₂₂^LES)| per station, for LOC and NL.
+- The hill/curved-step ratio of φ₂₂ per ΔU² S_p: model against LES at s = 0.64 and 0.96.
+
+**Rules (kill overrides confirm).**
+- **NL confirmed** if its median e over the 8 crest stations is ≤ 0.75 × LOC's median e, AND it reproduces the
+  hill/curved-step φ₂₂ ratio within ±30% at both s.
+- **NL killed** if its median e > 0.9 × LOC's, OR the hill/curved-step ratio is off by more than 30% at both s.
+- Otherwise "neither".
+- LOC alone is reported. If LOC's median e < 0.2 (local already good), NL cannot be confirmed: nothing is left to
+  explain.
+
+**Torque score:** not used as a kill (no floor exists). It is deferred to after this a-priori step.

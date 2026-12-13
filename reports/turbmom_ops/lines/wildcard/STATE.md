@@ -1,3 +1,64 @@
+# HANDOVER (written 2026-12-13 for the next wildcard lead; read this first, nothing else in this file is required)
+
+**Line state.** The separated-flow "excess" series is closed, as phenomenology with no rule (strategy review 8). The
+DNS/LES table (a27 + a28) stands as a consistency exam. The angle series (a31-a33) and the post-F3 proposal are done.
+The line has **no open freeze**. **One proposal awaits a coordinator ruling: 16d7271.**
+
+**Open decision (16d7271).** No local plane-shear closure can meet the entry condition. The channel (P/eps 0.96,
+-uv/k 0.263) and Couette (0.98, 0.200) sit at the same P/eps with a 1.3x different structure parameter (a30 numbers).
+The IP-ASM reaches N/(-R12) = 2.7 only with C1 ~ 0.7, which gives -uv/k ~ 0.40. The options put to the coordinator:
+- (a) a budget diagnostic: is one pressure-strain constant set consistent with the channel, Couette and mixing-layer
+  budgets? The component budgets must first be confirmed (Lee-Moser Couette and channel; Hoyas-Jimenez bal.uv).
+- (b) close the wildcard constitutive search and hand the constraint to the nonlocal line.
+
+**Entry condition for any new foundation** (coordinator, 00:43Z):
+- it returns both N = R11 - R22 and R12;
+- N > 0 with N/(-R12) ~ 2.6-2.8 in plane shear, without a fitted sign;
+- it is screened on paper first; there is no torque floor yet (R108 stopped as a null).
+
+**Closed, with carried facts on main:**
+- excess series: facts 17-25;
+- a29 (d/L): VOID, because the Xiao dissipation column is undefined at source;
+- d3 (one C_eff): FAIL on three classes, 1.59x;
+- a30 (l_m/L constant): REFUTED (Couette 0.085; the forced mixing layer 0.05-0.08);
+- a31: the S,Omega class is not killed (K1 sign holds 0.94); QCR is killed; WJ/P=eps survives but trends with alpha;
+  the channel misalignment is under-predicted 1.5-2.3x by both published baselines;
+- a32: K2 NOT EVALUATED (no reliable r < 0.2 cells away from walls); fact 47; the K2 route is closed;
+- a33: F3 (Jaumann relaxation to the Boussinesq direction) is dead on paper, because N/(-R12) = -2 c_r gives the wrong
+  sign; fact 50. The sign-correct version is lagRST, which is prior art and must not be auditioned (coordinator
+  ruling);
+- novelty ratings: F1 N2 and F2 N1 (wildcard_F1_F2.md); a32 N2; F3 N2.
+
+**Useful code** (sketches/, screen-grade):
+- a24_common.py: free-shear and wall-case loaders, plus orient() and d_wall;
+- a27_common.py: the three-window read and R-rel;
+- a31_curves.py: the WJ (P=eps) and QCR tan2Delta(r) curves;
+- a31_class_angle.py: angles in the torque-tool cells;
+- a32_k2_independent.py: the column-stencil cells for Coleman, the curved step and the hump;
+- a33_paper.py: the sympy steady shear state.
+
+**Pitfalls (line-specific):**
+- The Xiao "dissipation" column is undefined: never use it.
+- Sillero DOES have epsilon, in data/wall_budget_dns/zpg_sillero; bl_zpg_sillero2013 does not.
+- The a17 statistic is unusable on measured or sparse profiles (a27: sparse sampling biases it LOW). Use noise-free
+  DNS/LES only, at native density.
+- Xiao alpha=0.5 cells are a correlated cluster next to the immersed-boundary wall at low Re_t. Report by cluster and
+  by geometry, never only a pooled median.
+- The torque tool belongs to the cleanslate line: import it, never edit it. DNS stresses come via
+  allow_dns_stresses=True, labelled as a data reading.
+- Protocol: FREEZE as its own commit, push, send the SHA, then WAIT for the ack before any data. Read the queue before
+  every run. Read SHAs back from git before quoting them; this lead quoted a wrong one twice.
+- Message economy: message only when the coordinator must act; one message per event, about 120 words.
+- Use the pinned interpreter (system python3: numpy 2.5.3, scipy 1.18.1). The local .venv drifted to numpy 2.5.5.
+- Sign conventions: the Reynolds stress R = <u'u'>, so the corotational relaxation flips the sign of N (a33). Check
+  the sign in plane shear first.
+
+**Next step for the new lead:** read the coordinator's ruling on 16d7271. If (a), freeze the budget diagnostic: first
+check which component budgets (with pressure-strain) are committed for the channel, Couette and the mixing layer. If
+(b), write the closing note and wait for the next charter.
+
+---
+
 # State of line `wildcard`
 
 Kept by the line lead; the coordinator reads it at each strategy review. Newest entry first. Sketch-lane numbers in
@@ -3717,3 +3778,42 @@ Dahm, and lagRST, which fails mixing-layer spreading by about half.
 
 **Verdict:** F3 as chosen is dead on paper. There is no channel constant to fix, and the separated data were never
 opened. The history foundation that survives this is the production-structured one, and it is not new (N2).
+
+## Next-foundation proposal after F3 (coordinator ruling (b), 00:43Z): on paper, and it fails the entry condition. Recommendation follows.
+
+**Entry condition:** N and R12 both returned, with N > 0 and N/(−R12) ≈ 2.6-2.8 in plane shear, without a fitted sign.
+
+**The natural sign-correct local family** is a production-structured algebraic stress model (IP form). Its sign comes
+from P11 = −2 uv U′ > 0 and P22 = 0, so nothing is fitted. Solved numerically in plane shear at P = ε (screen-grade):
+
+| C1 (C2 = 0.6) | N/(−R12) | −uv/k |
+|---|---|---|
+| 1.8 | 1.31 | 0.34 |
+| 1.0 | 2.00 | 0.40 |
+| 0.8 | 2.45 | 0.41 |
+| 0.6 | 3.46 | 0.39 |
+
+So **N/(−R12) = 2.7 needs C1 ≈ 0.7, and then −uv/k ≈ 0.40.** The channel outer layer has 0.26 (a30). One return
+constant cannot match both. Two constants (C1 and C2) can be fitted to the two channel numbers, but that leaves no
+plane-shear prediction.
+
+**A stronger, class-wide point** from committed numbers (a30, exact identity):
+- In plane shear the only local dimensionless group is S k/ε, which equals P/ε up to the anisotropy, plus Re_t.
+- So **any** local closure (QCR, WJ, ASM, F1, F2) maps P/ε to a unique anisotropy at high Re_t.
+- The channel (P/ε 0.96, −uv/k 0.263) and Couette (P/ε 0.98, −uv/k **0.200**) sit at the same P/ε with a 1.3x
+  different structure parameter.
+- **No local stress-strain closure can give both.** The difference has to come from a nonlocal term, such as
+  turbulent transport of the anisotropy or blocking, or from the Re_t dependence.
+- Couette's N/(−R12) has not been read. It is the next number to check on committed data. It is this line's
+  observation, screen-grade.
+
+**Recommendation.** The entry condition, together with the channel-Couette fact, forces the next foundation into the
+**nonlocal anisotropy-transport class** (Reynolds-stress transport with exact production, which gets the sign
+automatically, plus transport or blocking). That class is prior art: RSM and EB-RSM.
+
+What is not obviously done is the a-priori question: **is one pressure-strain constant set consistent with channel,
+Couette and mixing-layer budgets at once?** The committed DNS budgets can test this. Lee-Moser Couette and Hoyas
+channel component budgets are needed; their availability is to be checked.
+- The test would be a diagnostic of a ledger assumption, not a law.
+- Alternative: close the wildcard constitutive search, and hand the channel-Couette constraint to the nonlocal line.
+- The coordinator decides between the two.
