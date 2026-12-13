@@ -1,12 +1,10 @@
 # State of line `nonlocal`
 
 ## HANDOVER (2026-12-13, outgoing lead; a fresh lead needs only this section)
-
 **Where the line stands.** It is a sketch-lane line, all screen-grade, with nothing on the scoreboard. The question
 since I21: why separations from smooth crests (hump, hills, curved step) carry more −u′v′ than a plane mixing layer or
 the sharp step at the same ΔU. Every route that treats −u′v′ as one scalar with one scale has failed. Budget work
 (I22-I24) has located the excess.
-
 **Closed. Carried facts are on main in `ideas/backlog.md`.**
 - Fact 16, I21: an inherited time scale in single-point transport is dead for SA, k-ε and k-ω.
 - Fact 43, I21b and C-SL:
@@ -24,15 +22,12 @@ the sharp step at the same ΔU. Every route that treats −u′v′ as one scala
 - Fact 49, I24: the crest k excess is supplied locally (production 1.2-2.6×). The non-local terms are a net sink at
   the peak (turbulent transport exports k). τ_k ratio median 1.31, marginal.
 - The coordinator's note: "larger production per ΔU²S_p restates larger −u′v′ per unit shear; it is not a cause."
-
 **Admitted proposal (prior art N2, `prior_art_reports/nonlocal_rapid_phi22.md`).** A non-local rapid pressure-strain
 object for v′², returning R12 = −a v′² (a = 0.67) and N from φ₁₁ and φ₂₂. The nearest prior work is
 Hamlington & Dahm 2009 (closed form, never tested) and Jeyapaul & Rumsey 2013 (local models fail a priori near
 separation on the same LES sets). The a-priori non-local test has not been done before.
-
 The coordinator corrected two things: fact 26 is VOID (not a kill of elliptic blocking), and R108 stopped as a
 null, so no torque floor exists.
-
 **State of the next step.** I25 (a-priori kernel test) is declared in this file ("I25 declared"), with script
 `sketches/i23/i25.py` at be7b7df. It is **NOT acknowledged and NOT run**: the owner's rotation order arrived (sent
 00:43:50) just as it was being frozen. The new lead decides whether to keep this freeze, amend it, or re-declare,
@@ -44,14 +39,12 @@ and must get the coordinator's ack before running.
   ±30% at both s; kill if NL > 0.9 × LOC's, or the ratio is off by more than 30% at both s.
 - The Hamlington-Dahm isotropic kernel was rejected because it gives φ₂₂ ≈ 0 in thin shear.
 - The torque score is deferred, as an a-priori check after this step, not a kill.
-
 **Data this line added.** Each directory has a README with quotes, sha256 and a generator run with `python -I`.
 - `data/curvedstep_budgets_lardeau_les`: k, uv and vv budgets at stations.
 - `data/periodic_hill_les_temmerman_budgets`: mean field plus k, uv and vv budgets at stations.
 - Archives are in gitignored `data/sources/{curvedstep_budgets_tmr, hill_les_budgets_tmr, hill_les_avg_tmr}`.
 - `data/backstep_le_moin_kim1997` already had rs11/22/33/12/kk budgets. Its Π is NOT split. Its sign convention is
   "a": all columns gain-signed, ε negative.
-
 **Pitfalls specific to this line.**
 1. **Bound the shear-layer part** between the heights of U_min and U_max before taking ΔU, δ_ω or the −u′v′ peak.
    The hill and curved-step columns contain a top wall. This bug voided I23.
