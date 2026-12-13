@@ -2,14 +2,25 @@
 
 **Line state.** The separated-flow "excess" series is closed, as phenomenology with no rule (strategy review 8). The
 DNS/LES table (a27 + a28) stands as a consistency exam. The angle series (a31-a33) and the post-F3 proposal are done.
-The line has **no open freeze**. **One proposal awaits a coordinator ruling: 16d7271.**
 
-**Open decision (16d7271).** No local plane-shear closure can meet the entry condition. The channel (P/eps 0.96,
--uv/k 0.263) and Couette (0.98, 0.200) sit at the same P/eps with a 1.3x different structure parameter (a30 numbers).
-The IP-ASM reaches N/(-R12) = 2.7 only with C1 ~ 0.7, which gives -uv/k ~ 0.40. The options put to the coordinator:
-- (a) a budget diagnostic: is one pressure-strain constant set consistent with the channel, Couette and mixing-layer
-  budgets? The component budgets must first be confirmed (Lee-Moser Couette and channel; Hoyas-Jimenez bal.uv).
-- (b) close the wildcard constitutive search and hand the constraint to the nonlocal line.
+**a34 (ruling on 16d7271, step 1): run once after ACK; S WITHDRAWN by K2** (K1, K3, K4 clear). Log
+`sketches/a34_same_peps.log`. The only overlap is Pirozzoli Couette 171 (digitised eps, P/eps 0.88): -uv/k 0.247
+against channel LM 5200 0.240. Tabulated Couette alone is 0.198-0.201; at matched P/eps (K3) the intervals
+separate (channel 0.246-0.287, Couette 0.182-0.228), but by the frozen rule the class statement is withdrawn and
+must not be quoted. Screen-grade reports: by y/delta, the channel's -uv/k falls outward with P/eps, while Couette's
+rises (0.185 to 0.226) as its P/eps falls; at reading-B points the gap persists in every Re_t bin 200 to over 1600.
+
+**Step 2: proposal for the next foundation (awaiting the coordinator; needs a prior-art and novelty check first).**
+Active/inactive split of the stress (after Townsend 1961 and Bradshaw 1967): k = k_a + k_i, where only the active
+part carries -uv and its structure is universal (-uv/k_a one constant in plane shear, N_a/(-R12) fixed by
+production kinematics, so the sign is not fitted). The inactive part k_i, almost all horizontal (uu, ww), is not set
+by local S or Omega: it is imposed by the pressure field of the whole flow, a domain integral (the Poisson Green's
+function with the wall image), which is large in Couette (large-scale rolls fed by the opposite wall's eddies) and
+small in the mixing layer. That would order -uv/k as mixing layer > channel > Couette without a per-flow switch, and
+give N > 0 from k_i's horizontality. Kill on paper: it must also give N/(-R12) 2.6-2.8 in the channel. First cheap
+decisive test, on committed data: Couette LM 20pi and 100pi boxes give the same -uv/k (0.199, 0.201), so k_i must
+not depend on box length beyond 20pi h; check whether committed spectra or box studies make this a contradiction.
+No other work until the ruling.
 
 **Entry condition for any new foundation** (coordinator, 00:43Z):
 - it returns both N = R11 - R22 and R12;
@@ -24,38 +35,61 @@ The IP-ASM reaches N/(-R12) = 2.7 only with C1 ~ 0.7, which gives -uv/k ~ 0.40. 
 - a31: the S,Omega class is not killed (K1 sign holds 0.94); QCR is killed; WJ/P=eps survives but trends with alpha;
   the channel misalignment is under-predicted 1.5-2.3x by both published baselines;
 - a32: K2 NOT EVALUATED (no reliable r < 0.2 cells away from walls); fact 47; the K2 route is closed;
-- a33: F3 (Jaumann relaxation to the Boussinesq direction) is dead on paper, because N/(-R12) = -2 c_r gives the wrong
-  sign; fact 50. The sign-correct version is lagRST, which is prior art and must not be auditioned (coordinator
-  ruling);
+- a33: F3 (Jaumann relaxation) dead on paper, N/(-R12) = -2 c_r wrong sign; fact 50; lagRST is prior art, not auditioned;
 - novelty ratings: F1 N2 and F2 N1 (wildcard_F1_F2.md); a32 N2; F3 N2.
 
-**Useful code** (sketches/, screen-grade):
-- a24_common.py: free-shear and wall-case loaders, plus orient() and d_wall;
-- a27_common.py: the three-window read and R-rel;
-- a31_curves.py: the WJ (P=eps) and QCR tan2Delta(r) curves;
-- a31_class_angle.py: angles in the torque-tool cells;
-- a32_k2_independent.py: the column-stencil cells for Coleman, the curved step and the hump;
-- a33_paper.py: the sympy steady shear state.
+**Useful code** (sketches/, screen-grade): a24_common (loaders, orient, d_wall); a27_common (three-window read);
+a31_curves, a31_class_angle (WJ/QCR angles); a32_k2_independent; a33_paper (sympy shear state); a34_same_peps
+(channel/Couette/pipe readers with eps, incl. Hoyas-Oberlack 1974).
 
 **Pitfalls (line-specific):**
 - The Xiao "dissipation" column is undefined: never use it.
 - Sillero DOES have epsilon, in data/wall_budget_dns/zpg_sillero; bl_zpg_sillero2013 does not.
-- The a17 statistic is unusable on measured or sparse profiles (a27: sparse sampling biases it LOW). Use noise-free
-  DNS/LES only, at native density.
-- Xiao alpha=0.5 cells are a correlated cluster next to the immersed-boundary wall at low Re_t. Report by cluster and
-  by geometry, never only a pooled median.
+- a17 statistic: noise-free DNS/LES at native density only. Xiao alpha=0.5 cells: report by cluster, never pooled.
 - The torque tool belongs to the cleanslate line: import it, never edit it. DNS stresses come via
   allow_dns_stresses=True, labelled as a data reading.
 - Protocol: FREEZE as its own commit, push, send the SHA, then WAIT for the ack before any data. Read the queue before
   every run. Read SHAs back from git before quoting them; this lead quoted a wrong one twice.
-- Message economy: message only when the coordinator must act; one message per event, about 120 words.
-- Use the pinned interpreter (system python3: numpy 2.5.3, scipy 1.18.1). The local .venv drifted to numpy 2.5.5.
+- Messages: only when the coordinator must act, about 120 words. Fresh container: pip install -r requirements-turbmom.txt.
 - Sign conventions: the Reynolds stress R = <u'u'>, so the corotational relaxation flips the sign of N (a33). Check
   the sign in plane shear first.
 
-**Next step for the new lead:** read the coordinator's ruling on 16d7271. If (a), freeze the budget diagnostic: first
-check which component budgets (with pressure-strain) are committed for the channel, Couette and the mixing layer. If
-(b), write the closing note and wait for the next charter.
+**Next step for the new lead:** wait for the coordinator's ruling on the step-2 proposal (24d66da onward); if it goes
+ahead, ask for the prior-art/novelty check before any sketch.
+
+---
+
+# a34: frozen check of the channel/Couette same-P/eps statement (frozen 2026-12-13 at 13601d4; run once after ACK: S WITHDRAWN, K2)
+
+**Statement S.** Plane channel and plane Couette flow sit at the same P/eps in the outer/log region with -uv/k about
+0.26 against 0.20 (audition-30 numbers); so no local plane-shear closure that maps P/eps to the stress anisotropy
+can hold for both. Screen-grade line check from committed DNS; no law is tested.
+
+**Data (all committed).** Channel: Lee-Moser 1000, 5200; Hoyas-Jimenez 550, 950, 2000 (tabulated eps). Couette:
+Lee-Moser 500 (boxes 20pi, 100pi) and Hoyas-Oberlack 1974 (tabulated eps; eps_k = -1/2 sum of the uu, vv, ww
+dissipation columns, lower half; P from the mean file, per the 2026-12-12 audit); Pirozzoli 171, 260, 507, 986 (eps
+reconstructed from the digitised production excess by the committed reader `pirozzoli_couette_cases`). Reported
+rows, not in the kill: pipe (El Khoury 180-1000) and mixing layer (Rogers-Moser 1994, second half of each case).
+
+**Region.** y+ >= 30 and 0.1 <= y/delta <= 0.9 (delta = half-height, radius, Couette half-gap h). Mixing layer:
+|y - y_pk| <= delta_omega. **Point quantities:** P/eps = tau S/eps; -uv/k = tau/k; Re_t = k^2/(nu eps).
+
+**Reading A** (as a30): station median over the region; flow median over stations; a flow's Reynolds-number spread
+is [min, max] of its station medians. **Reading B** (matched P/eps): only region points with |P/eps - 1| <= 0.10;
+station median of -uv/k, station kept with >= 5 such points; spread [min, max] over kept stations.
+
+**Kill: S is withdrawn if any of these holds, on either resolution.**
+- K1: channel and Couette flow medians of P/eps (reading A) differ by more than 10%.
+- K2: the channel and Couette -uv/k intervals of reading A overlap.
+- K3: the reading-B intervals overlap, or either flow keeps fewer than 2 stations in B.
+- K4: the verdict differs between the native grid and every second point.
+
+**Reported, not judged:** P/eps and -uv/k by y/delta bin; reading-B -uv/k by Re_t bin (whether Re_t can be excluded
+as the explanation); Couette interval from tabulated-eps stations only; pipe and mixing-layer rows.
+
+**Pre-run check done:** syntax and loaders only (point counts per station printed, no values seen).
+**Run:** once, after the ack: `python3 reports/turbmom_ops/lines/wildcard/sketches/a34_same_peps.py` (pinned
+numpy 2.5.3, scipy 1.18.1), log to `sketches/a34_same_peps.log`.
 
 ---
 
