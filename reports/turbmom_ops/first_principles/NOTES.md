@@ -62,3 +62,23 @@ only at `sigma + gamma`; no choice of its rates reproduces a flow in which `uu` 
 
 This does not test the two-point form `L R + R L^H = -N`, the even-split claim for the slow pressure term, or any
 version with direct dissipation of the streak.
+
+## Hand-over as N with the exact operator, wall-free: FAIL by a narrow margin (2026-12-13)
+
+Frozen in `LOOP2_FREEZE.md` (4165b57) before computing; numbers in `fp5_handover_shear.py/.log` (exits non-zero by
+design). No fitted number: the one rate is chosen by maximum growth, `s* = 0.32`, growth rate 0.228.
+
+| Ratio | Predicted | Rogers & Moin median [range], St >= 8 | Error | Channel 5200 log layer (not scored) |
+|---|---|---|---|---|
+| uu/q2 | 0.520 | 0.552 [0.495, 0.675] | -6% | 0.604 |
+| vv/q2 | 0.156 | 0.160 [0.105, 0.210] | -3% | 0.151 |
+| ww/q2 | 0.324 | 0.280 [0.220, 0.307] | +16% | 0.245 |
+| -uv/q2 | 0.114 | 0.156 [0.146, 0.167] | -27% | 0.111 |
+
+Criterion: all four within 25%. `-uv/q2` misses, so the verdict is FAIL. Self-checks (Crow's 2/15 limits) and
+refinement pass. The diagnostic table shows no value of `s` brings the worst error below 27%: the stress is too low
+at every rate, so it is H1 (the form of the hand-over) that is short, not only H2 (the selection of the rate).
+
+Readings, made after the numbers and therefore not tests: the model is inviscid while the DNS is at low Reynolds
+number; the predicted `ww` is above the measured range and the predicted stress below it; the match of `-uv/q2` to
+the channel value (0.114 against 0.111) was not a frozen prediction and counts for nothing.
