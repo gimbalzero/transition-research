@@ -42,7 +42,26 @@ jobs:
       - run: python tools/check_repo.py
       - run: python -m pytest -q -p no:cacheprovider --durations=15
 
+  rotation:
+    runs-on: ubuntu-latest
+    outputs:
+      shard: ${{ steps.select.outputs.shard }}
+    steps:
+      - id: select
+        env:
+          INPUT_SHARD: ${{ github.event.inputs.shard }}
+        run: |
+          s="$INPUT_SHARD"
+          if [ -z "$s" ]; then s="$(( 10#$(date -u +%j) % 7 ))/7"; fi
+          [[ "$s" == all || "$s" =~ ^[0-9]+/[0-9]+$ ]] || exit 1
+          echo "shard=$s" >> "$GITHUB_OUTPUT"
+
   replay:
+    needs: rotation
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [pool0, pool1, pool2, pool3, R0, R1, R2x, R2xy, R2y, R5, Rn, Rw]
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
@@ -55,12 +74,11 @@ jobs:
       - run: python -m pip install -r requirements-turbmom.txt
       - name: Replay this night's shard
         run: |
-          s="${{ github.event.inputs.shard }}"
-          if [ -z "$s" ]; then s="$(( 10#$(date -u +%j) % 7 ))/7"; fi
+          s="${{ needs.rotation.outputs.shard }}"
           if [ "$s" = "all" ]; then arg="--all"; else arg="--all --shard $s"; fi
           echo "### Replay $s" >> "$GITHUB_STEP_SUMMARY"
           set -o pipefail
-          python tools/verify_logs.py $arg --timeout 12000 --jobs 2 2>&1 | tee replay.txt
+          python tools/verify_logs.py $arg --lane "${{ matrix.lane }}" --timeout 19800 --jobs 2 2>&1 | tee replay.txt
       - name: Summary
         if: always()
         run: |
@@ -85,7 +103,7 @@ jobs:
           python -m pytest -q -p no:cacheprovider $ignore
 
   report:
-    needs: [full-tests, replay]
+    needs: [rotation, full-tests, replay]
     if: always() && github.event_name == 'schedule'
     runs-on: ubuntu-latest
     steps:
