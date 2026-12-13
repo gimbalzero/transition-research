@@ -14,8 +14,11 @@ KA x, K-res -)".
 - Also broken: A1. The channel's vv/(-uv) is 1.39, above the homogeneous-shear maximum of 1.21.
 - KD1 and KR miss only just (-10.1% and -10.6%).
 - Screen-grade: vv/(-uv) is 1.25-1.39 across channel, Couette and pipe in the log band. Kernel KP5 is not built.
-- Ruling (main 722011c): fact 53, screen-grade, not a ledger negative. HOLD: no new idea, no messages, until the
-  coordinator sends a scout charter as the turnover charter.
+- Ruling (main 722011c): fact 53, screen-grade, not a ledger negative.
+
+**Turnover charter: backlog I23** (KES; main 115fc04; scout_2026-12-13 Charter 1; rated N1, the Couette two-wall
+part N2). It is auditioned as the published Perry-Marusic model. **a36 kill test FROZEN** (section "a36"; script
+`sketches/a36_kes.py`), awaiting the ack. Not run.
 
 **Entry condition for any new foundation** (coordinator, 00:43Z):
 - it returns both N = R11 - R22 and R12;
@@ -51,6 +54,34 @@ a31_curves, a31_class_angle (WJ/QCR angles); a32_k2_independent; a33_paper (symp
 
 **Next step for the new lead:** wait for the coordinator's ruling on the step-2 proposal (24d66da onward); if it goes
 ahead, ask for the prior-art/novelty check before any sketch.
+
+---
+
+# a36: I23 kill test, frozen 2026-12-13 before any run (sketch lane, screen-grade)
+
+**What is tested.** The published Perry-Marusic attached-eddy model, applied to channel and Couette:
+- eddy as in Nickels & Marusic 2001 (JFM 448, p. 376, fig. 6b): two rods, (0, ±0.8, 0) to (1, 0, 1), Gaussian cores;
+- weights deconvolved from the exact Reynolds shear stress (the Perry-Marusic route; no further parameters);
+- the only part of our own: the Couette top-wall family is a same-sign rotated copy, against the channel's
+  opposite-sign mirror.
+
+The full rule, readings and kills are in the script's docstring, which is the frozen text. Summary:
+- kernels from Biot-Savart with images in both walls (first and second order), averaged over the wall plane;
+- 30 sizes from 100 wall units to the full gap;
+- two regularisations: (a) a 1/h population with a cut, (b) Tikhonov with W >= 0;
+- predictions (i)-(iv) as in the charter, with the charter's death rule;
+- K-ill (a and b must give the same verdict), K-fit (stress residual <= 10%), K-res (dx 0.05 h against 0.025 h).
+
+**Fixed choices and disclosures.**
+- Core radius rc = 0.1 h, fixed now. The value is not in the pages read (Perry-Marusic 1995 is paywalled); it is not tuned.
+- Images are truncated at second order.
+- (i) and (ii) are semi-blind: fact 54 gives the measured ratios 1.84-1.92 and 0.59-0.62.
+- (iii) is semi-blind: the a35 log shows the channel band medians of uu/(-uv).
+- (iv): the a35 log implies the measured Hoyas-Oberlack Couette over channel N/k ratio is about 1.4. (iv) tests the
+  model's value against 1.4, so it is not blind to the threshold.
+- Pre-run checks: compile; the unit eddy's I_uz sign (negative below the head, so -uw > 0); loader shapes; pair
+  counts (59, 62, 20, 326, 400, 790). No fit or model stress has been computed.
+- Run once after the ack: about 35 min (two resolutions).
 
 ---
 
