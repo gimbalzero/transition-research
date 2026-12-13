@@ -1,0 +1,18 @@
+HOM21, last three stations: L11,1 = 54.8 mm, eps = 2.83 m2/s3, u1' = 0.656 m/s; S L11,1/u1' = 3.91 (model 7.47, not scored)
+integral scales from the correlations [mm]: u1 along x1 56.1 (fig. 8) and 61.5 (fig. 9), along x2 19.2, along x3 13.8; u2 along x1 13.8, u3 along x1 20.7
+HOM22 file KTA: 3 points in the second half of St 7.9 to 26.3; d ln q2/d(St) = +0.0946, d ln L11,1/d(St) = +0.0190
+HOM22 file KTB: 3 points in the second half of St 2.5 to 9.9; d ln q2/d(St) = +0.0669, d ln L11,1/d(St) = +0.0814
+HOM22 file KTC: 2 points in the second half of St 2.0 to 8.3; d ln q2/d(St) = -0.0290, d ln L11,1/d(St) = -0.2029
+A1    L11,1 eps/u1'^3: predicted 0.7964, measured 0.5500 (+45%): FAIL
+A2        L11,2/L11,1: predicted 0.4783, measured 0.3414 (+40%): FAIL
+A3        L11,3/L11,1: predicted 0.1797, measured 0.2453 (-27%): FAIL
+A4        L22,1/L11,1: predicted 0.1650, measured 0.2245 (-26%): FAIL
+A5        L33,1/L11,1: predicted 0.2078 (declared NOT PREDICTED), measured 0.3374 (-38%): FAIL
+B1      d ln q2/d(St): predicted 0.1487, measured 0.0442 (+237%): FAIL
+B2   d ln L11,1/d(St): predicted 0.0743, measured -0.0341 (-318%): FAIL
+scored quantities within 25%: 0 of 7
+reported, not scored: Rogers & Moin DNS (HOM23), last three times of each run; model L11,2/L11,1 0.478, L11,3/L11,1 0.180, L22,2/L11,1 0.560, L33,3/L11,1 0.336
+   run C128U: L11,2/L11,1 0.478, L11,3/L11,1 0.152, L22,2/L11,1 0.748, L33,3/L11,1 0.243
+   run C128W: L11,2/L11,1 0.413, L11,3/L11,1 0.153, L22,2/L11,1 0.621, L33,3/L11,1 0.231
+   run C128X: L11,2/L11,1 0.433, L11,3/L11,1 0.155, L22,2/L11,1 0.643, L33,3/L11,1 0.231
+VERDICT: FAIL
