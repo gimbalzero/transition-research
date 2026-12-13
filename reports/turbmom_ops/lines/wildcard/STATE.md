@@ -3,24 +3,18 @@
 **Line state.** The separated-flow "excess" series is closed, as phenomenology with no rule (strategy review 8). The
 DNS/LES table (a27 + a28) stands as a consistency exam. The angle series (a31-a33) and the post-F3 proposal are done.
 
-**a34 (ruling on 16d7271, step 1): run once after ACK; S WITHDRAWN by K2** (K1, K3, K4 clear). Log
-`sketches/a34_same_peps.log`. The only overlap is Pirozzoli Couette 171 (digitised eps, P/eps 0.88): -uv/k 0.247
-against channel LM 5200 0.240. Tabulated Couette alone is 0.198-0.201; at matched P/eps (K3) the intervals
-separate (channel 0.246-0.287, Couette 0.182-0.228), but by the frozen rule the class statement is withdrawn and
-must not be quoted. Screen-grade reports: by y/delta, the channel's -uv/k falls outward with P/eps, while Couette's
-rises (0.185 to 0.226) as its P/eps falls; at reading-B points the gap persists in every Re_t bin 200 to over 1600.
+**a34: S WITHDRAWN by K2** (fact 52, main 985f2c5). The channel and Couette same-P/eps statement must not be quoted.
+**Step 2:** the active/inactive split was proposed as the next foundation. Paper and kills are in section "a35 paper".
 
-**Step 2: proposal for the next foundation (awaiting the coordinator; needs a prior-art and novelty check first).**
-Active/inactive split of the stress (after Townsend 1961 and Bradshaw 1967): k = k_a + k_i, where only the active
-part carries -uv and its structure is universal (-uv/k_a one constant in plane shear, N_a/(-R12) fixed by
-production kinematics, so the sign is not fitted). The inactive part k_i, almost all horizontal (uu, ww), is not set
-by local S or Omega: it is imposed by the pressure field of the whole flow, a domain integral (the Poisson Green's
-function with the wall image), which is large in Couette (large-scale rolls fed by the opposite wall's eddies) and
-small in the mixing layer. That would order -uv/k as mixing layer > channel > Couette without a per-flow switch, and
-give N > 0 from k_i's horizontality. Kill on paper: it must also give N/(-R12) 2.6-2.8 in the channel. First cheap
-decisive test, on committed data: Couette LM 20pi and 100pi boxes give the same -uv/k (0.199, 0.201), so k_i must
-not depend on box length beyond 20pi h; check whether committed spectra or box studies make this a contradiction.
-a35: N2 (a51df10). HOM23 data 9c52c65; constants fixed. Kinematic stage FROZEN (section "a35 paper"), awaiting ack.
+**a35 (active/inactive split, N2): kinematic stage FAILS** (frozen c544ad5, run once after ACK; log
+`sketches/a35_kinematic.log`). Verdict: "FROZEN-RULE VERDICT: a35 kinematic stage FAILS (KD1 x, KD2 x, KD3 x, KR x,
+KA x, K-res -)".
+- Broken assumption: A4. The Couette excess horizontal energy is streamwise (beta 0.85, not 0.5), and KD3 misses by
+  1.2.
+- Also broken: A1. The channel's vv/(-uv) is 1.39, above the homogeneous-shear maximum of 1.21.
+- KD1 and KR miss only just (-10.1% and -10.6%).
+- Screen-grade: vv/(-uv) is 1.25-1.39 across channel, Couette and pipe in the log band. Kernel KP5 is not built.
+- Next: wait for the coordinator's ruling (line turnover or bench). Do not open a new idea.
 
 **Entry condition for any new foundation** (coordinator, 00:43Z):
 - it returns both N = R11 - R22 and R12;
@@ -120,7 +114,7 @@ k_i ~ ln(delta/y). This is Townsend's log law for uu and ww with vv flat, so it 
 - So the absolute plane-shear test is weak (KA). The decisive tests are differences between channel and Couette,
   in which r_a and n_a cancel.
 
-**FROZEN kinematic stage** (script `sketches/a35_kinematic.py`).
+**FROZEN kinematic stage** (script `sketches/a35_kinematic.py`). RESULT: FAILS on all five tests (HANDOVER).
 - Data, components only, no eps:
   - channel: Lee-Moser 1000, 5200; Hoyas-Jimenez 550, 950, 2000; Lozano-Jimenez 4200;
   - Couette: Lee-Moser 500 (both boxes), Hoyas-Oberlack 1974, Pirozzoli 171-986 (tabulated profiles);

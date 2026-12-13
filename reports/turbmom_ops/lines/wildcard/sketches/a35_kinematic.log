@@ -1,0 +1,67 @@
+python 3.13.18, numpy 2.5.3
+
+=== native grid ===
+  channel  Lee-Moser 1000                 L(n  77): u 4.177 q 1.378 w 1.937 n 2.799 r 0.267 | C(n  33): q 2.394 n 2.673 r 0.199
+  channel  Lee-Moser 5200                 L(n 239): u 4.783 q 1.445 w 2.034 n 3.338 r 0.242 | C(n 103): q 2.679 n 2.764 r 0.181
+  channel  Hoyas-Jimenez 550              L(n  39): u 3.756 q 1.337 w 1.936 n 2.419 r 0.285 | C(n  16): q 2.320 n 2.283 r 0.212
+  channel  Hoyas-Jimenez 950              L(n  58): u 4.021 q 1.369 w 1.915 n 2.652 r 0.274 | C(n  25): q 2.326 n 2.540 r 0.206
+  channel  Hoyas-Jimenez 2000             L(n 100): u 4.592 q 1.397 w 1.944 n 3.196 r 0.252 | C(n  46): q 2.547 n 2.867 r 0.186
+  channel  Lozano-Jimenez 4200            L(n 172): u 5.078 q 1.414 w 1.928 n 3.664 r 0.238 | C(n  81): q 2.637 n 3.961 r 0.164
+  channel  FLOW band L: u 4.385 [3.756, 5.078]  q 1.388 [1.337, 1.445]  w 1.936 [1.915, 2.034]  n 2.997 [2.419, 3.664]  r 0.260 [0.238, 0.285]
+  channel  FLOW band C: u 5.240 [4.603, 6.598]  q 2.470 [2.320, 2.679]  w 2.707 [2.526, 2.946]  n 2.719 [2.283, 3.961]  r 0.192 [0.164, 0.212]
+  Couette  Lee-Moser Couette 500 020PI    L(n  38): u 6.921 q 1.238 w 2.376 n 5.700 r 0.190 | C(n  16): q 1.174 n 5.147 r 0.222
+  Couette  Lee-Moser Couette 500 100PI    L(n  38): u 6.804 q 1.248 w 2.379 n 5.567 r 0.192 | C(n  16): q 1.195 n 4.978 r 0.224
+  Couette  Hoyas-Oberlack Couette 1974    L(n 100): u 7.156 q 1.327 w 2.400 n 5.830 r 0.184 | C(n  46): q 1.375 n 4.409 r 0.222
+  Couette  Pirozzoli Couette 171          L(n  23): u 5.816 q 1.129 w 2.252 n 4.687 r 0.217 | C(n  11): q 1.342 n 2.988 r 0.268
+  Couette  Pirozzoli Couette 260          L(n  32): u 5.952 q 1.214 w 2.336 n 4.737 r 0.210 | C(n  11): q 1.308 n 3.749 r 0.248
+  Couette  Pirozzoli Couette 507          L(n  53): u 6.639 q 1.250 w 2.430 n 5.371 r 0.193 | C(n  18): q 1.207 n 4.842 r 0.227
+  Couette  Pirozzoli Couette 986          L(n  71): u 7.280 q 1.282 w 2.370 n 6.009 r 0.182 | C(n  24): q 1.241 n 5.057 r 0.219
+  Couette  FLOW band L: u 6.804 [5.816, 7.280]  q 1.248 [1.129, 1.327]  w 2.376 [2.252, 2.430]  n 5.567 [4.687, 6.009]  r 0.192 [0.182, 0.217]
+  Couette  FLOW band C: u 6.049 [4.331, 6.320]  q 1.241 [1.174, 1.375]  w 1.595 [1.524, 1.833]  n 4.842 [2.988, 5.147]  r 0.224 [0.219, 0.268]
+  pipe     El Khoury pipe 180             L(n  41): u 4.961 q 1.056 w 1.633 n 3.905 r 0.261 | C(n  12): q 2.559 n 2.292 r 0.197
+  pipe     El Khoury pipe 360             L(n 107): u 3.813 q 1.296 w 1.951 n 2.517 r 0.283 | C(n  20): q 2.541 n 2.003 r 0.203
+  pipe     El Khoury pipe 550             L(n 181): u 3.694 q 1.369 w 1.967 n 2.326 r 0.285 | C(n  33): q 2.616 n 1.874 r 0.200
+  pipe     El Khoury pipe 1000            L(n 328): u 4.070 q 1.426 w 1.976 n 2.644 r 0.267 | C(n  61): q 2.705 n 2.176 r 0.190
+  pipe     FLOW band L: u 3.942 [3.694, 4.961]  q 1.332 [1.056, 1.426]  w 1.959 [1.633, 1.976]  n 2.581 [2.326, 3.905]  r 0.275 [0.261, 0.285]
+  pipe     FLOW band C: u 4.698 [4.490, 4.881]  q 2.588 [2.541, 2.705]  w 2.833 [2.768, 2.927]  n 2.090 [1.874, 2.292]  r 0.198 [0.190, 0.203]
+  --- tests (native grid) ---
+  KD1 q = vv/(-uv), band L: channel 1.388, Couette 1.248, ratio-1 -0.101 -> TRIGGERED
+  KD2 beta = du/(du+dw): du +2.419, dw +0.440, beta 0.846 (needs 0.35-0.65 and du+dw > 0) -> TRIGGERED
+  KD3 dn +2.570 against d(1/r) +1.364 (beta = 1/2), |diff| 1.207 (limit 0.3) -> TRIGGERED
+  KR  Couette core q (band C) 1.241 against channel band-L q 1.388, ratio-1 -0.106 -> TRIGGERED
+  KA  channel q 1.388 in HOM23 [0.708, 1.207]; channel n 2.997 in predicted [2.464, 4.740] (r 0.260) -> TRIGGERED
+
+=== every second point ===
+  channel  Lee-Moser 1000                 L(n  39): u 4.177 q 1.378 w 1.937 n 2.799 r 0.267 | C(n  16): q 2.396 n 2.674 r 0.199
+  channel  Lee-Moser 5200                 L(n 119): u 4.783 q 1.445 w 2.034 n 3.338 r 0.242 | C(n  51): q 2.679 n 2.764 r 0.181
+  channel  Hoyas-Jimenez 550              L(n  19): u 3.756 q 1.337 w 1.936 n 2.419 r 0.285 | C(n   8): q 2.274 n 2.271 r 0.215
+  channel  Hoyas-Jimenez 950              L(n  29): u 4.024 q 1.369 w 1.916 n 2.655 r 0.274 | C(n  12): q 2.329 n 2.542 r 0.206
+  channel  Hoyas-Jimenez 2000             L(n  50): u 4.595 q 1.396 w 1.944 n 3.199 r 0.252 | C(n  23): q 2.526 n 2.858 r 0.187
+  channel  Lozano-Jimenez 4200            L(n  86): u 5.079 q 1.413 w 1.928 n 3.666 r 0.238 | C(n  41): q 2.637 n 3.961 r 0.164
+  channel  FLOW band L: u 4.386 [3.756, 5.079]  q 1.387 [1.337, 1.445]  w 1.936 [1.916, 2.034]  n 2.999 [2.419, 3.666]  r 0.260 [0.238, 0.285]
+  channel  FLOW band C: u 5.227 [4.545, 6.598]  q 2.461 [2.274, 2.679]  w 2.699 [2.488, 2.946]  n 2.719 [2.271, 3.961]  r 0.193 [0.164, 0.215]
+  Couette  Lee-Moser Couette 500 020PI    L(n  19): u 6.922 q 1.238 w 2.365 n 5.700 r 0.190 | C(n   8): q 1.173 n 5.155 r 0.222
+  Couette  Lee-Moser Couette 500 100PI    L(n  19): u 6.804 q 1.247 w 2.369 n 5.568 r 0.192 | C(n   8): q 1.195 n 4.987 r 0.224
+  Couette  Hoyas-Oberlack Couette 1974    L(n  50): u 7.158 q 1.327 w 2.403 n 5.832 r 0.184 | C(n  23): q 1.375 n 4.413 r 0.222
+  Couette  Pirozzoli Couette 171          L(n  11): u 5.816 q 1.129 w 2.252 n 4.687 r 0.217 | C(n   5): q 1.342 n 2.988 r 0.268
+  Couette  Pirozzoli Couette 260          L(n  16): u 5.990 q 1.208 w 2.344 n 4.782 r 0.210 | C(n   5): q 1.308 n 3.749 r 0.248
+  Couette  Pirozzoli Couette 507          L(n  27): u 6.639 q 1.250 w 2.430 n 5.371 r 0.193 | C(n   9): q 1.207 n 4.848 r 0.226
+  Couette  Pirozzoli Couette 986          L(n  35): u 7.280 q 1.282 w 2.370 n 6.009 r 0.182 | C(n  12): q 1.241 n 5.049 r 0.219
+  Couette  FLOW band L: u 6.804 [5.816, 7.280]  q 1.247 [1.129, 1.327]  w 2.369 [2.252, 2.430]  n 5.568 [4.687, 6.009]  r 0.192 [0.182, 0.217]
+  Couette  FLOW band C: u 6.055 [4.331, 6.328]  q 1.241 [1.173, 1.375]  w 1.592 [1.528, 1.833]  n 4.848 [2.988, 5.155]  r 0.224 [0.219, 0.268]
+  pipe     El Khoury pipe 180             L(n  20): u 4.962 q 1.056 w 1.633 n 3.906 r 0.261 | C(n   6): q 2.483 n 2.273 r 0.202
+  pipe     El Khoury pipe 360             L(n  54): u 3.814 q 1.296 w 1.951 n 2.517 r 0.283 | C(n  10): q 2.595 n 2.015 r 0.200
+  pipe     El Khoury pipe 550             L(n  91): u 3.694 q 1.369 w 1.968 n 2.326 r 0.285 | C(n  17): q 2.616 n 1.874 r 0.200
+  pipe     El Khoury pipe 1000            L(n 164): u 4.070 q 1.426 w 1.976 n 2.644 r 0.267 | C(n  31): q 2.705 n 2.176 r 0.190
+  pipe     FLOW band L: u 3.942 [3.694, 4.962]  q 1.332 [1.056, 1.426]  w 1.959 [1.633, 1.976]  n 2.581 [2.326, 3.906]  r 0.275 [0.261, 0.285]
+  pipe     FLOW band C: u 4.683 [4.490, 4.881]  q 2.606 [2.483, 2.705]  w 2.857 [2.701, 2.927]  n 2.096 [1.874, 2.273]  r 0.200 [0.190, 0.202]
+  --- tests (every second point) ---
+  KD1 q = vv/(-uv), band L: channel 1.387, Couette 1.247, ratio-1 -0.101 -> TRIGGERED
+  KD2 beta = du/(du+dw): du +2.418, dw +0.432, beta 0.848 (needs 0.35-0.65 and du+dw > 0) -> TRIGGERED
+  KD3 dn +2.570 against d(1/r) +1.357 (beta = 1/2), |diff| 1.213 (limit 0.3) -> TRIGGERED
+  KR  Couette core q (band C) 1.241 against channel band-L q 1.387, ratio-1 -0.105 -> TRIGGERED
+  KA  channel q 1.387 in HOM23 [0.708, 1.207]; channel n 2.999 in predicted [2.465, 4.741] (r 0.260) -> TRIGGERED
+
+  K-res: native (True, True, True, True, True), every second point (True, True, True, True, True) -> clear
+
+FROZEN-RULE VERDICT: a35 kinematic stage FAILS (KD1 x, KD2 x, KD3 x, KR x, KA x, K-res -)
