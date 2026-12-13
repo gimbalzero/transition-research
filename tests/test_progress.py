@@ -43,3 +43,66 @@ def test_extra_log_overrides_rows(tmp_path, monkeypatch):
     fam = [{"key": "w", "rows": {"flow": 2}, "row_prefixes": ["flow"]}]
     assert P.read_rows("x.log", "A", fam) == {"w": 1}
     assert P.read_rows("x.log", "A", fam, [("y.log", "A")]) == {"w": 0}
+
+
+def _vtext_without_r109():
+    import progress as P
+    return "\n".join(ln for ln in P.VERIFY.read_text().splitlines() if "turbmom_r109_rescore" not in ln) + "\n"
+
+
+def test_audited_reading_off_without_pass_row():
+    """R109 switch off (no PASS row): the v3 reading is printed, byte for byte the same as with no switch at all."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import json
+    import progress as P
+    vt = _vtext_without_r109()
+    spec = json.loads(P.SPEC.read_text())
+    assert spec["version"] == 4 and spec["audited_reading"] == "turbmom_r109_rescore.json"
+    assert P.audited(spec, vt) is None
+    block, best = P.render(vt)
+    assert f"(benchmark v{spec['version_without_audited_reading']}, best single rule:" in block
+    assert "audited reading" not in block and "Before the numerics audit" not in block
+    _, res = P.compute()
+    assert best["total"] == max(r["total"] for r in res if not r["rule"].get("reference"))
+
+
+def test_audited_reading_on_with_pass_row():
+    """R109 switch on (PASS row present): reading S is the bar, only audited columns are eligible, both readings and
+    the not-audited held-out line are printed."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import json
+    import progress as P
+    vt = _vtext_without_r109() + "| 109 | turbmom_r109_rescore | PASS | test | test | |\n"
+    spec = json.loads(P.SPEC.read_text())
+    a = P.audited(spec, vt)
+    assert a is not None and not a["stops"]
+    block, best = P.render(vt)
+    assert best["rule"]["label"] == a["bar"]["S"]["label"] == "K2B (c1.0)"
+    assert abs(best["total"] - a["bar"]["S"]["total"]) < 1e-15 and round(100 * best["total"], 1) == 30.5
+    assert "(benchmark v4, audited reading of Result 109, best single rule: K2B (c1.0))" in block
+    assert "Before the numerics audit (v3)" in block and "Result 61" in block
+    assert "Not audited: Result 52" in block and "not eligible" in block
+    assert "1/8 checks (Result 61, not audited; leading column: no held-out log)" in block
+    s = {c["label"]: c["counts"]["S"] for c in a["columns"].values()}
+    assert s["Result 61"] == {"wall": 20, "bl": 7, "free": 1, "sep": 0}
+    assert s["Spalart–Allmaras, reference model"] == {"wall": 10, "bl": 16, "free": 2, "sep": 0}
+
+
+def test_audited_reading_refuses_stop_or_stale(tmp_path, monkeypatch):
+    sys.path.insert(0, str(ROOT / "tools"))
+    import json
+    import pytest
+    import progress as P
+    spec = json.loads(P.SPEC.read_text())
+    vt = _vtext_without_r109() + "| 109 | turbmom_r109_rescore | PASS | test | test | |\n"
+    a = json.loads((ROOT / "validation" / spec["audited_reading"]).read_text())
+    _, res = P.compute()
+    a2 = json.loads(json.dumps(a))
+    next(iter(a2["columns"].values()))["totals"]["committed"] += 0.01
+    with pytest.raises(SystemExit):
+        P.audited_view(spec, res, a2)
+    (tmp_path / "validation").mkdir()
+    (tmp_path / "validation" / spec["audited_reading"]).write_text(json.dumps(dict(a, stops=["x"])))
+    monkeypatch.setattr(P, "ROOT", tmp_path)
+    with pytest.raises(SystemExit):
+        P.audited(spec, vt)
