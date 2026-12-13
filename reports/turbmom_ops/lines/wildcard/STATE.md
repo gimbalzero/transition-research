@@ -3691,3 +3691,29 @@ on the stress level.
 3. Grade the recirc-cell tan 2Δ ratio by geometry against the a31 cells. **Kill** if the ratio is outside 1.5x, or
    it still trends with α as F2 did.
 4. Only then run the torque score.
+
+## Audition 33, part 1 (paper; data-free): F3 fails on paper
+
+**The prior art was rated N2** (`prior_art_reports/wildcard_F3.md`, main 2cd051b). The nearest work is Hamlington &
+Dahm 2007 and lagRST.
+
+**The steady state in parallel shear,** solved symbolically by `sketches/a33_paper.py` with its `.log`, for:
+- D_J a/Dt = −(a − a_eq)/τ_r, using the Zaremba-Jaumann rate ȧ − W a + a W, with W = ½(∇u − ∇uᵀ);
+- a_eq = −α S (the Boussinesq direction);
+- τ_r = c_r/|S| > 0.
+
+It gives a11 = −αG c_r/(2(1 + c_r²)) and a12 = −αG/(2(1 + c_r²)). So **N/(−R12) = −2 c_r**: the normal-stress
+difference has the **wrong sign**. The model gives uu < vv in simple shear, where every DNS has uu > vv: the channel
+N/(−R12) is +2.58 to +2.76 (a31).
+
+**The reason.** The co-rotational rate applied to the Reynolds stress R = −τ_turb reproduces the corotational Maxwell
+fluid's N1 > 0 for τ_turb, and so N < 0 for R. The frame rotation alone turns the stress axes the wrong way.
+- The magnitude of c_r cannot fix this. Only c_r < 0 can, and that is a negative relaxation time, which is
+  unphysical and anti-dissipative.
+
+**The sign-correct alternative** is the upper-convected structure of the exact production term,
+P_ij = −R_ik U_j,k − R_jk U_i,k. That is a lag Reynolds-stress-transport model, which is the prior art: Hamlington &
+Dahm, and lagRST, which fails mixing-layer spreading by about half.
+
+**Verdict:** F3 as chosen is dead on paper. There is no channel constant to fix, and the separated data were never
+opened. The history foundation that survives this is the production-structured one, and it is not new (N2).

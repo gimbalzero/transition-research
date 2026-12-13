@@ -1,0 +1,8 @@
+python 3.13.18, sympy 1.14.0
+steady a11 = -G*alpha*c_r/(2*c_r**2 + 2) ; a12 = -G*alpha/(2*c_r**2 + 2)
+N/(-R12) = -2*c_r
+tan(2 Delta) = atan(1/c_r) - pi/2 -> -c_r
+sign: Delta > 0 for G > 0 (stress axes rotated toward the observed channel sense) if N > 0: False
+general r: in 2-D the Jaumann term rotates the deviator by 90 deg with rate 2w, so the steady state is a = a_eq / (1 + i 2 w tau_r) in the deviator plane:
+   tan(2 Delta_extra) = 2 w tau_r = c_r |Omega|/|S| (sign of w); magnitude reduced by 1/sqrt(1 + (c_r r)^2) -- the level is set separately
+channel reference (a31 log, Lee-Moser 1000/5200 outer layer, r = 1): tan2Delta_DNS 1.291, 1.382 -> c_r = 1.3365 (one constant, fixed here before any separated data)
