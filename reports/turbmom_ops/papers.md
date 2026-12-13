@@ -320,6 +320,7 @@ Columns:
 | Launder1975 | Launder, Reece & Rodi (1975), LRR-IP pressure-strain constants. details? | doi? | validation/turbmom_r68_phi.py | ? |
 | Launder1983 | Launder & Rodi (1983), wall-jet review (dy_1/2/dx = 0.073). details? | doi? | validation/turbmom_wall_jet.py | ? |
 | LavalMarquillie2011 | Laval, J.-P. & Marquillie, M. (2011). Direct numerical simulations of converging-diverging channel flow. Progress in Wall Turbulence, ERCOFTAC Series, Springer, 203-210 | doi? | data/convdiv_channel_laval_dns | wanted |
+| LeeHunt1989 | Lee, M. J. & Hunt, J. C. R. (1989). The structure of sheared turbulence near a plane boundary. 7th Symposium on Turbulent Shear Flows, Stanford (cited from memory; details?) | doi? | first_principles/lineB_wall LOOPB1 (named as prior art for wall blocking with shear; not obtained, not read) | ? |
 | Lee2015 | Lee, M. & Moser, R. D. (2015). J. Fluid Mech. 774 (channel DNS up to Re_τ ≈ 5200). Files from Bachant mirror and archived UT Austin page. details? | 10.1017/jfm.2015.268 | data/wall_budget_dns/channel_lee_moser; D32, D33 | Drive (owner upload 2026-12-11; arXiv 1410.7809) |
 | Lee2018 | Lee, M. & Moser, R. D. (2018). Extreme-scale motions in turbulent plane Couette flows. J. Fluid Mech. 842, 128–145 | 10.1017/jfm.2018.131 ; https://lee.me.uh.edu/?p=142 | data/couette_dns_lee_moser2018; R101 | Drive |
 | LeeMoser2018Couette | Lee, M. & Moser, R. D. (2018). Extreme-scale motions in turbulent plane Couette flows. J. Fluid Mech. 842, 128-145 | arXiv:1706.09800 | prior_art (wildcard active/inactive); read | ? |

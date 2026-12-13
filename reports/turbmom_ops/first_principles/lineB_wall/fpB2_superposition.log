@@ -1,0 +1,47 @@
+self-check: rho(c*) ratios 0.5228, 0.1353, 0.3419, 0.0941 against the home fixed point 0.5228, 0.1353, 0.3419, 0.0941 (lambda/2 = 0.1035): PASS
+self-check: at c = 1e-3, rho_vv/rho_uu = 5.0e-07, rho_uv/rho_uu = 3.3e-07: PASS
+rho(c), normalised by rho_uu at home (diagnostic):   c    uu     vv     ww    -uv
+     0.0010   0.682   0.000   0.704   0.000
+     0.0014   0.682   0.000   0.704   0.000
+     0.0019   0.682   0.000   0.704   0.000
+     0.0026   0.682   0.000   0.703   0.000
+     0.0036   0.681   0.000   0.703   0.000
+     0.0050   0.680   0.000   0.702   0.000
+     0.0069   0.680   0.000   0.702   0.000
+     0.0095   0.678   0.000   0.701   0.000
+     0.0132   0.677   0.000   0.699   0.000
+     0.0181   0.675   0.000   0.697   0.000
+     0.0250   0.672   0.000   0.694   0.000
+     0.0346   0.668   0.000   0.691   0.000
+     0.0477   0.663   0.001   0.686   0.000
+     0.0658   0.656   0.001   0.679   0.001
+     0.0908   0.649   0.003   0.671   0.002
+     0.1253   0.640   0.005   0.660   0.003
+     0.1729   0.631   0.009   0.647   0.006
+     0.2386   0.625   0.016   0.632   0.011
+     0.3293   0.625   0.028   0.616   0.019
+     0.4545   0.640   0.049   0.602   0.033
+     0.6271   0.679   0.081   0.594   0.054
+     0.8654   0.751   0.128   0.598   0.086
+     1.1942   0.862   0.189   0.618   0.129
+     1.6480   1.000   0.259   0.654   0.180
+     1.9598   1.076   0.295   0.677   0.208
+     2.3306   1.145   0.328   0.700   0.233
+     2.7716   1.201   0.354   0.722   0.256
+     3.2960   1.239   0.373   0.739   0.273
+self-check: refinement changes the two slopes by at most 9.1e-05: PASS
+measured, channel 5200, 133 points, y/delta 0.042 to 0.150: d(uu+)/dln y = -0.907, d(ww+)/dln y = -0.422, ratio 0.465
+model (c* = 1.648):                                   d(uu+)/dln y = -4.601, d(ww+)/dln y = -4.737, ratio 1.030
+B2-a slope ratio: error +121% (limit 30%), both model slopes negative: True
+B2-b slopes: uu +407%, ww +1024% (limit 40%)
+reported, not scored:
+   asymptotic slopes (y/delta -> 0): uu -4.921, ww -5.077, ratio 1.032; wall-free LOOP4 ww/uu = 0.60
+   envelope extended to 2 c*: slopes uu -2.135, ww -2.198, ratio 1.030
+   c* = 1.18: slopes uu -7.516, ww -7.945, ratio 1.057; asymptotic uu -7.908, ww -8.317
+   c* = 3.0: slopes uu -2.241, ww -2.210, ratio 0.986; asymptotic uu -2.451, ww -2.498
+   window medians in wall units, model: uu+ 12.378, vv+ 1.449, ww+ 10.822, -uv+ 0.984
+   window medians in wall units, measured: uu+ 4.943, vv+ 1.237, ww+ 2.005, -uv+ 0.905
+   ratios over q2 at the window medians, model: uu/q2 0.502, vv/q2 0.059, ww/q2 0.439, -uv/q2 0.040  (measured, seen: 0.604, 0.151, 0.245, 0.111)
+   -uv/vv in the window: model 0.680, measured 0.731
+VERDICT B2-a (slope ratio): FAIL
+VERDICT B2-b (slopes): FAIL
