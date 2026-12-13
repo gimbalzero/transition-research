@@ -1371,3 +1371,33 @@ time per local shear the same as the step's? The assumption tested: "the k suppl
 
 **Caveats stated with the result:** Re 5100 against 13700 and 10595; crest ε is a remainder; LMK's pressure term
 is the velocity-pressure-gradient (for k, that is pressure diffusion).
+
+### I24 outcome (2026-12-13; screen-grade; bbd7e7e run once, unchanged, after the ack; output `sketches/i23/i24.out`)
+
+The rskk headers list the six terms (the pressure term is velocity-pressure-gradient). The LMK sign convention is
+"a", as for rs22. No station is flagged (max|∂U/∂y| within +0.07 to +0.21 δ_ω of the peak).
+
+**Verdicts, verbatim:**
+- "H-loc OVERALL: confirm" (both flows, both stations, L4 and L1 agree).
+- "H-nl OVERALL: KILL".
+- "residence time tau_k = (k/eps) S_p, crest/step (L4): 1.41 1.28 1.34 1.12 median 1.31 -> scale differs".
+
+**What it says (screen-grade).**
+1. **The crest k excess is supplied locally.** Shear production P is 1.22-1.36× the step's (curved step) and
+   2.35-2.56× (hill), per ΔU² S_p. It carries 70-131% of the gain difference. The non-local group C + T + D_p + D_ν
+   is a net SINK at the stress peak in all flows: turbulent transport exports k from the peak (crest T −0.0037 to
+   −0.0145 against the step's −0.0010 to −0.0040). Pressure diffusion of k is negligible (≤ 0.001), and convection
+   is a gain only on the hill at s 0.96 (+0.0064).
+2. **Residence time of k per local shear.** The crest is 1.12-1.41× the step's, with a median of 1.31: just outside
+   the 1.3 band, so "scale differs" under the declared rule.
+   - This is marginal. Under corrected L1 the four ratios are 1.43, 1.29, 1.29 and 1.04, median 1.29, which would read
+     "same scale". τ_k was not declared for the normalisation tag, so this is reported here only as a fragility.
+   - The crest ε is the remainder; a 30% error in it would cover the whole difference.
+3. **Combined with I23c.** The crest layers produce more k per unit shear, because their −u′v′/ΔU² is larger (I22).
+   They hold it for about as long or slightly longer, and they export more of it by turbulent transport.
+   - For v′², the hill's extra supply is pressure-strain (the redistribution of the larger production). The curved
+     step's is shared between production and pressure-strain.
+   - Nothing here asks for a non-local supply of k at the peak. The non-local terms act against the excess.
+   - For this line's foundation, this is a negative for "non-local supply". It does not rule out a non-local
+     closure of the stress-strain relation itself.
+- **Caveats:** Re 5100 against 13700 and 10595; crest ε is a remainder; LMK's k pressure term is pressure diffusion.
