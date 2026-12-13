@@ -53,3 +53,9 @@ unchanged; what counts as done and as impossible is in `reports/turbmom_ops/goal
 - Report every rate at two resolutions; a row counts only if they agree within 2%.
 - Score the standard held-out set (round wake, HCG round-jet profiles, MRE wake stress shape, Rogers & Moser
   mixing-layer growth) after the decisive criterion passes, using `src/turbmom/heldout.py`.
+
+## Message economy (owner setting, 2026-12-13)
+
+Message the parent, a lead or the owner only when the receiver must act or decide; one message per event, at most about
+120 words (commit SHA, verdict line, the ask). Everything else goes in files on your branch. Full text:
+`reports/turbmom_ops/lines.md`.
