@@ -14,18 +14,29 @@ meet: [requirements.md](requirements.md). What the benchmark covers: [coverage.m
 | Role | Does | Never does |
 |---|---|---|
 | **Coordinator** (one session) | owns `main`, CI, the benchmark, the sealed held-out sets, verification, the judge and the scoreboard; merges shared facts; runs the strategy review; admits, benches and retires lines | propose physics; favour a line |
-| **Line lead** (one permanent session per line) | pursues one foundation stated in its charter; keeps `lines/<id>/STATE.md`; may run one child session at a time | merge to `main`; edit the benchmark, the scorer, a vault or another line's files |
+| **Line lead** (one session at a time per line, rotated) | pursues one foundation stated in its charter; keeps `lines/<id>/STATE.md`; may run one child session at a time | merge to `main`; edit the benchmark, the scorer, a vault or another line's files |
 | **Scout** (`turbmom-scout`, isolated context) | fills the idea backlog with one-page charters from data anomalies, the negatives ledger, other fields and ideas from the owner or coordinator | run a line; judge |
 | **Prior-art checker** (`turbmom-prior-art`) | before a derivation or an audition, and again after a conclusion, reports what the literature already says about the idea and about the failure it targets, and rates its novelty N0-N4 for the [novelty register](novelty.md) | propose physics; judge correctness |
 | **Judge, discriminator, verifier** | unchanged ([orchestration.md](orchestration.md)); called by the coordinator for anything that reaches the scoreboard | |
 | **Second-opinion judge** | a judge run on a different model family, see [second_opinion.md](second_opinion.md) | |
 
-**Peers, not subordinates (owner setting, 2026-12-11).** The line leads are permanent, pinned sessions, equal in
-standing to the coordinator. They are never archived by the coordinator; a benched line keeps its session unless the
-owner ends it. The coordinator does not direct a lead's physics and a lead may question the coordinator's reading of
+**Peers, not subordinates (owner setting, 2026-12-11).** The line leads are equal in
+standing to the coordinator. Their sessions are rotated (see Session rotation below; the 2026-12-11 setting that they
+are never archived was replaced by the owner on 2026-12-13). The coordinator does not direct a lead's physics and a lead may question the coordinator's reading of
 a result, the scoreboard or the process, and may message another lead directly to share a fact, ask for a check or
 propose a joint test. What stays separate is the duty, not the rank: one session (the coordinator) holds main, the
 benchmark, the scorer, the vaults and the judge calls, so that no line marks its own work.
+
+**Session rotation (owner setting, 2026-12-13; replaces "permanent, pinned sessions").** A line lead is a role, not
+a session. Every turn of a long session re-reads its whole context, so an old session is expensive however little it
+does. The line's memory is its branch: `STATE.md` opens with a section **HANDOVER** of at most 60 lines (where the
+line stands, what is closed with fact numbers, any open freeze or proposal with its SHA, the next step, pitfalls) that
+a fresh session can work from without reading the rest. The coordinator rotates a lead (asks for the HANDOVER SHA,
+archives the session, starts a fresh one on the same branch) when its context passes about 150k tokens, after every
+third outcome, when a line is benched (archived, restarted only when unbenched), and whenever the owner asks. A fresh
+lead reads `AGENTS.md`, its skill, its charter and HANDOVER, and opens older parts of `STATE.md` only for a named
+question. The lead keeps HANDOVER current at every outcome, so a rotation never needs a long exchange. The same
+applies to the coordinator: its hand-over is `RESTART.md`, and the owner can start a fresh coordinator from it.
 
 **Message economy (owner setting, 2026-12-13).** Messages between sessions cost tokens on both sides, so the branch is
 the record and a message is only a pointer to it. Send one only when the other side must act or decide: a freeze that

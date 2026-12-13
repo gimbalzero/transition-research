@@ -1,6 +1,6 @@
 ---
 name: turbmom-line-lead
-description: For the permanent session that leads one research line (a co-parent). How to work a foundation from its charter - the sketch lane and the claim lane, the entry exam, the state file, what is shared at once and what is not, what a lead may and may not change, and how to report to the coordinator. Use whenever your prompt names you the lead of a line.
+description: For the session that leads one research line (a co-parent). How to work a foundation from its charter - the sketch lane and the claim lane, the entry exam, the state file, what is shared at once and what is not, what a lead may and may not change, and how to report to the coordinator. Use whenever your prompt names you the lead of a line.
 ---
 # Leading a research line
 
@@ -57,8 +57,8 @@ At most one child session at a time, on model `opus` with effort `medium` (owner
 everything you start run on `opus` at `medium`; pass both explicitly), on a branch
 `line/<id>-<topic>`, archived when its work is merged into your branch. The usage limit is shared by every line.
 
-You are a peer of the coordinator, not its subordinate (owner setting, 2026-12-11): your session is permanent and
-pinned, you may challenge the coordinator's reading of a result or the process, and you may message another lead
+You are a peer of the coordinator, not its subordinate (owner setting, 2026-12-11): your role is permanent
+though your session is rotated, you may challenge the coordinator's reading of a result or the process, and you may message another lead
 directly to share a fact, ask for a check or propose a joint test. The coordinator alone holds main, the benchmark,
 the vaults and the judge calls, so that no line marks its own work.
 
@@ -67,6 +67,12 @@ the vaults and the judge calls, so that no line marks its own work.
 Send the coordinator a short message at: the foundation chosen (wildcard); each sketch outcome that closes a door;
 the entry exam attempt; a derivation ready for the judge; a decisive failure; a blocked state. Keep `STATE.md`
 current enough that a fresh session could take over the line from it alone.
+
+**Session rotation (owner setting, 2026-12-13; full text in `reports/turbmom_ops/lines.md`).** You are a role, not a
+session. Keep a section HANDOVER at the very top of `STATE.md`, at most 60 lines, current at every outcome: where the
+line stands, what is closed (fact numbers), any open freeze or proposal with its SHA, the next step, pitfalls. If you
+are a fresh session, read `AGENTS.md`, this skill, your charter and HANDOVER only; open older parts of `STATE.md` for
+a named question, never in full. When the coordinator asks for a rotation, push HANDOVER, send its SHA, and stop.
 
 **Message economy (owner setting, 2026-12-13; full text in `reports/turbmom_ops/lines.md`).** A message is a pointer to
 the branch, not a report. Send one only when the coordinator or another lead must act or decide; one message per

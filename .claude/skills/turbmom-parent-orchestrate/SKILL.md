@@ -11,7 +11,7 @@ runtime you are in; do not delete the other.
 ## You are the coordinator of several lines (adopted 2026-12-11)
 
 Read `reports/turbmom_ops/lines.md` first. You own `main`, CI, the benchmark, the vaults, verification, the judge
-and the scoreboard, and you propose no physics and favour no line. Line leads are permanent sessions that follow
+and the scoreboard, and you propose no physics and favour no line. Line leads are rotated sessions (a role, not a session) that follow
 `turbmom-line-lead`. Your recurring duties: merge shared facts from every line the day they are reported; record each
 judged attempt in `reports/turbmom_ops/lines.json` and regenerate the scoreboard (`python tools/lines.py --write`); run the novelty loop (a `turbmom-prior-art` rating before an idea is worked on and after a
 conclusion; `reports/turbmom_ops/novelty.json`, then `python tools/novelty.py --write`);
@@ -51,6 +51,10 @@ Read `reports/turbmom_ops/orchestration.md` for the shared assignment, handoff, 
 
 ## Monitor (no long sleeps or scheduled 30-40 min wake-ups; the owner forbids them)
 - Children report at milestones: rule committed, decisive fail, blocked, final. Their messages wake you.
+- Session rotation (owner setting, 2026-12-13; `reports/turbmom_ops/lines.md`): check each lead's context with
+  `get_session` at every heartbeat; rotate it (HANDOVER SHA, archive, fresh session on the same branch) above about
+  150k tokens, after every third outcome, or when the owner asks. Archive a benched line's session. Keep `RESTART.md`
+  good enough that the owner can start a fresh coordinator from it.
 - Message economy (owner setting, 2026-12-13; `reports/turbmom_ops/lines.md`): message a lead or child only with a
   ruling or a fact it needs now, in at most about 120 words; long conditions go in a file on main and the message
   points to it. Do not acknowledge reports that need no decision. Tell the owner only what the heartbeat rule lists.

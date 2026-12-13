@@ -99,6 +99,10 @@ model family ([second_opinion.md](reports/turbmom_ops/second_opinion.md)).
   coordinator; working ideas are not copied between lines.
 - The coordinator writes a strategy review at every second heartbeat and tells the owner, unprompted, when no line
   has moved the bar or the held-out score for two reviews, or when it recommends a change of direction.
+- Session rotation (owner setting, 2026-12-13; full text in [lines.md](reports/turbmom_ops/lines.md)). Long sessions are
+  expensive on every turn. A line lead is a role whose memory is its branch (`STATE.md` opens with a HANDOVER of at
+  most 60 lines); the coordinator archives and restarts lead sessions above about 150k tokens of context, after every
+  third outcome, or when the owner asks. The coordinator's own hand-over is `reports/turbmom_ops/RESTART.md`.
 - Message economy (owner setting, 2026-12-13; full text in [lines.md](reports/turbmom_ops/lines.md)). Messages between
   sessions, and updates to the owner, cost tokens: send one only when the receiver must act or decide (a freeze
   needing an acknowledgement, an outcome, a blocked state, a disclosed deviation, a fact needed now, or an item on the

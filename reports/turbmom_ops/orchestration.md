@@ -217,7 +217,7 @@ charter, no proposals.
 The parent session is now the **coordinator** of several research lines; the rules are in [lines.md](lines.md) and
 are not repeated here. In practice:
 
-- **Launch a line lead** as a permanent session on branch `line/<id>` from the latest `main`, with the prompt "You
+- **Launch a line lead** as a session (rotated; see lines.md, Session rotation) on branch `line/<id>` from the latest `main`, with the prompt "You
   lead the line `<id>`. Load the `turbmom-line-lead` skill and follow it. Your charter is
   reports/turbmom_ops/lines/<id>/CHARTER.md. Report to session <coordinator id>." Record the session in
   `lines.json` and run `python tools/lines.py --write`.
