@@ -202,3 +202,38 @@ chosen damping near the wall. A prior-art check is under way.
 - **Nobody has solved a closed third cumulant in a channel for kappa.** The nearest is CE2/RNL at kappa 0.77, with the
   third cumulant set to zero. The ln(h/y) sweeping drift (5.2) was not found in print. Both are rated N2, from a
   shallow search.
+
+## 7. What the open sources say about the test-field model (TFM)
+
+The Kraichnan 1971 and 1972 papers are paywalled. These open sources describe them: Herring 1973 (NASA NTRS report,
+pp. 52-53); Bowman's Princeton thesis (sections II-III and p. 123); Bowman & Krommes 1997 and Bowman, Krommes &
+Ottaviani 1993 (author's site); Frederiksen & O'Kane 2018 (arXiv:1804.08894). Paraphrased; the downloads were kept
+apart and only their text was read.
+
+- **T1, the construction.** The test field is advected by the real velocity and split into a solenoidal and a
+  compressive part. "In the nonlinearity, the cross terms coupling the compressive and solenoidal parts of the test
+  field are then neglected" (Bowman). Then the result is matched to a Markovianised DIA. The modified couplings make
+  "the small wavenumber contribution [to the damping] proportional to the mean-square shear, rather than the kinetic
+  energy". This is the same physics found in 5.2 (fp32): strain, not sweeping. It is a construction, not a derivation:
+  Bowman calls it "heuristic".
+- **T2, one constant fixed in isotropic turbulence.** Herring: "a single adjustable parameter", the strength of the
+  coupling between the test field and the real velocity. Fitted to the measured skewness at low Reynolds number, it
+  gives a Kolmogorov constant of 1.8 at high Reynolds number. Frederiksen & O'Kane call the TFM "another one parameter
+  Markovian closure". **Its status is therefore exactly that of our lambda.** (Bowman's realizable form writes a
+  factor g = 2 as a component count. How that relates to Herring's parameter is not settled without the original.)
+- **T3, the wall form.** Herring: "capable of treating nonisotropic and nonhomogeneous flows". Bowman:
+  - Kraichnan 1972 extends the TFM to many fields "by transforming away from a diagonal representation". It
+    "conserves multiple invariants only if the invariants commute".
+  - The TFM is "not realizable in the presence of waves" (a non-Hermitian linear part). The channel's
+    Orr-Sommerfeld/Squire operator A_k is non-normal, so the original TFM can produce negative energies there.
+  - Bowman & Krommes give a realizable form (RTFM).
+- **T4, consequence for 5.4.** A test-field closure of the channel is constructible, sweeping-free, and has one constant
+  fixed in isotropic turbulence. It is not choice-free. On top of C1-C3, three things are chosen:
+  - the test-field split (T1);
+  - the boundary conditions of the compressive part at the wall: a Helmholtz split in a bounded domain is not unique
+    without them, and whether Kraichnan 1972 fixes them is unknown without the paper;
+  - the realizability repair (T3).
+
+  These are three design choices, not fitted numbers. Next (algebra only): write the test-field split for the v-eta
+  system of E-b and check whether the wall conditions on the compressive part are forced by no-penetration of the
+  test field (no choice) or left free.
