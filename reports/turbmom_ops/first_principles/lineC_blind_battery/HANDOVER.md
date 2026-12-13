@@ -11,11 +11,8 @@ Authoritative state. `REPORT.md` is the summary, `NOTES_C.md` the full record.
 - LOOPC1 part B: `c1_particles.py` run unchanged, verdict DISCREPANCY (1a2fe57); diagnosed as weight degeneracy of
   the frozen particle method (`c1_ess_diagnostic.py`, log). Not evidence against LOOP12; not a confirmation either.
 
-## Open
-- LOOPC1 part A (clean-checkout replay by a subagent, criterion A): running at the time of writing in a scratchpad
-  clone (lost with the container). If no `replay_report.md` is in this directory, part A has NOT been done: rerun it
-  as in `LOOPC1_FREEZE.md` (fresh clone, `fp16_sbend_predict.py` then `fp17_sbend_compare.py`, compare table to 1e-6
-  and the fp17 verdict line and four errors as printed), store the report verbatim as `replay_report.md`.
+## Open / next
+- LOOPC1 part A: done, criterion A PASS (`replay_report.md`; table byte-identical, logs identical).
 - Next tests (none frozen): LOOPC1b (particles with resampling by energy); a paper derivation of the replacement
   rate for turbulence not formed by shear, tested blind on HOM04/06/07; finer direction grid for HOM24/25 (K3).
 

@@ -99,3 +99,9 @@ and it is not an independent confirmation either. Part B is therefore not achiev
 resamples particles in proportion to energy (unbiased for the stress, because each mode evolves linearly) and rerun.
 (`c1_ess_diagnostic.log` was copied from the run of the identical script in the scratchpad; only the import path
 line differs.)
+
+## LOOPC1 part A: clean-checkout replay (criterion A)
+**Verdict as frozen: PASS** (`replay_report.md`, subagent, verbatim). At 1a2fe57, `fp16_sbend_predict.py` regenerated
+`fp16_sbend_table.json` byte for byte (11 050 entries, largest difference 0.0); both logs identical; the LOOP12
+verdict and the four errors (3.0, 10.1, 3.0, 13.7%) reproduce. Checked again by the parent with `diff`/`cmp`.
+So LOOP12 is reproducible from a clean checkout; its independent confirmation (part B) is still owed.

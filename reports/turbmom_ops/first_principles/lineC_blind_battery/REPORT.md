@@ -53,7 +53,8 @@ does not resolve the first units of shear time from isotropy; a numerical failur
   concentrates in a few particles (effective sample 28 of 100 000 at total shear 40; 7 110 at total shear 10, where
   the ratios agree with the committed solver). A flaw of the independent method, not evidence against LOOP12; the
   independent confirmation is not achieved. The two bend responses agree (+0.033, -0.064 against +0.033, -0.069).
-- Part A (clean-checkout replay by a subagent): PENDING at the time of writing; see `HANDOVER.md`.
+- Part A (clean-checkout replay by a subagent, `replay_report.md`): **PASS**. Table byte-identical (11 050 entries,
+  largest difference 0.0); both logs identical; LOOP12 verdict and errors (3.0, 10.1, 3.0, 13.7%) reproduce.
 
 ## Limits
 Screen-grade; homogeneous flows only; inputs `eps`, `q^2` and mean-flow histories measured; the HOM05 `eps` branch
