@@ -82,3 +82,20 @@ rotation passes, the part with rotation fails), LOOPC6 FAIL (E and S), LOOPC7 FA
   entry state assumption (the model's own shear state) is wrong for case b or the published components are
   inconsistent (the sheet warns of this). Not separable from here. Under the local rate the shear-stress change has
   the wrong sign, so case b favours the carried rate, as in LOOP12.
+
+## LOOPC1 part B: independent particle implementation (criterion B), run unchanged
+**Verdict as frozen: DISCREPANCY** (B1, B2, B3, B4 all FAIL; `c1_particles.log`, 1a2fe57). Spin-up state 0.517, 0.156,
+0.327, 0.127 against 0.511, 0.182, 0.306, 0.127; three standard errors of the seed mean reach 0.06 to 0.2 at single
+stations although each seed has 400 000 particles; the `-uv` changes over the two bends agree (+0.033 and -0.064
+against the committed +0.033 and -0.069).
+Diagnosed afterwards (`c1_ess_diagnostic.py`, log; not a test): the frozen particle method has no resampling. A
+replaced particle keeps its own energy, so energy piles up in long-lived modes: the effective sample size
+`(sum e)^2 / sum e^2` falls from 7 110 of 100 000 at total shear 10 to 28 at total shear 40, when the top 0.1% of
+particles hold 74% of the energy. At total shear 10 the particle ratios are 0.505, 0.186, 0.310, 0.127, close to the
+committed solver. No equation error was found in `c1_particles.py`, so nothing was edited.
+Assumption that broke: that 4 x 400 000 equally weighted particles without resampling give a mean with usable
+error bars. The discrepancy is a flaw of the independent method; it is not evidence against the committed solver,
+and it is not an independent confirmation either. Part B is therefore not achieved. Next: freeze a version that
+resamples particles in proportion to energy (unbiased for the stress, because each mode evolves linearly) and rerun.
+(`c1_ess_diagnostic.log` was copied from the run of the identical script in the scratchpad; only the import path
+line differs.)
