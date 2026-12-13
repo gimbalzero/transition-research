@@ -1,0 +1,4 @@
+shear-induced pressure force on u: 2*S*k_x**2*v/(k_x**2 + k_y**2 + k_z**2) | equals 2 S kx^2 v / k^2: True
+isotropic give-back fractions of the -uv production: x-force 4/5 , y-force -1/5 , total 3/5
+trace of the shear-induced pressure-strain integrand (continuity): 0
+ALL PASS

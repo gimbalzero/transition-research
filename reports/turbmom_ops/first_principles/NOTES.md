@@ -461,3 +461,11 @@ correlation of that velocity with the pressure force)`. The first term is the mi
 in the record it would give `-uv/vv` of 1.8 to 2.7 (screen-grade), against 0.70 to 0.75 measured, so the pressure
 give-back is about two thirds of the carried momentum. The pressure force contains the nonlinear term again: the same
 single unknown, seen from the parcel. Classical; not new.
+
+## The pressure give-back from the equations (`PRESSURE_giveback.md`, `fp23_giveback_checks.py`: ALL PASS)
+Exact: the shear-induced pressure hands back the fraction `2 k_x^2/k^2` of the carried momentum, mode by mode; in the
+`-uv` balance it removes `g = 2<k_x^2/k^2>_vv + 2<k_x k_y/k^2>_uv` of the production (3/5 for shapeless eddies, Crow's
+value). In a long logarithmic layer the eddy-induced pressure terms are then fixed in value by the balances
+(`1 - g` for `-uv`). The unknown moves from pressure terms to the shape and size distribution of the stress-carrying
+eddies; the amount of missing information is unchanged. No number is predicted. No spectra in the repository to
+evaluate `g`. Classical pieces; not new.
