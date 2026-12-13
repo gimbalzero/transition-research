@@ -1,0 +1,33 @@
+python 3.13.18, numpy 2.5.3, scipy 1.18.1
+
+Coleman A: L_b 1.272, domain columns 51, cell height 0.0636; median continuity residual 0.0065 -> |S| floor 0.3145 (scaled 0.400; base floor)
+   Coleman check: median |omega_computed - Omega_z|/|Omega_z| over reliable cells 0.001
+
+Coleman B: L_b 1.415, domain columns 57, cell height 0.0708; median continuity residual 0.0013 -> |S| floor 0.2827 (scaled 0.400; base floor)
+   Coleman check: median |omega_computed - Omega_z|/|Omega_z| over reliable cells 0.000
+
+Coleman C: L_b 1.838, domain columns 74, cell height 0.0919; median continuity residual 0.0015 -> |S| floor 0.2176 (scaled 0.400; base floor)
+   Coleman check: median |omega_computed - Omega_z|/|Omega_z| over reliable cells 0.000
+
+curved step: L_b 3.536, domain columns 71, cell height 0.1768; median continuity residual 0.0003 -> |S| floor 0.1131 (scaled 0.400; base floor)
+hump reattachment by rule: x/c 1.0949
+
+hump WRLES: L_b 0.430, domain columns 71, cell height 0.0215; median continuity residual 0.0077 -> |S| floor 0.9305 (scaled 0.400; base floor)
+
+=== PRIMARY (wall exclusion 0.05 L_b) ===
+   Coleman A    reliable  270; K2 cells 0
+   Coleman B    reliable  285; K2 cells 0
+   Coleman C    reliable  296; K2 cells 0
+   curved step  reliable  309; K2 cells 0
+   hump WRLES   reliable  285; K2 cells 0
+   -> NOT EVALUATED (0 counting geometries < 3)
+
+=== reported (no wall exclusion) ===
+   Coleman A    reliable  292; K2 cells 0
+   Coleman B    reliable  294; K2 cells 0
+   Coleman C    reliable  318; K2 cells 0
+   curved step  reliable  380; K2 cells   2 (recirc 2); r median 0.086 (range 0.033-0.140); |Delta| median 62.2 deg (IQR 58.3-66.1); class bound at median r 3.3 deg  [< 5 cells: does not count]
+   hump WRLES   reliable  355; K2 cells   2 (recirc 1); r median 0.143 (range 0.131-0.155); |Delta| median 72.4 deg (IQR 67.7-77.0); class bound at median r 5.4 deg  [< 5 cells: does not count]
+   -> NOT EVALUATED (0 counting geometries < 3)
+
+FROZEN-RULE REPORT (primary, wall exclusion 0.05 L_b): NOT EVALUATED (0 counting geometries < 3)  [applies to 2-D S,Omega closures with b2/b1 bounded at Omega = 0]

@@ -3542,3 +3542,119 @@ acknowledgement.
 - **A decisive version needs pure-strain cells from independent geometries.** Candidates: stagnation and
   reattachment regions in the other DNS (the Coleman bubbles, the curved step, the hump), read with the same rule.
 - That would be a new freeze, and it is the cheapest next test of the whole class.
+
+## Audition 32: K2 on near-pure-strain cells from independent geometries (frozen before any data is read; admitted 21:02Z)
+
+**Geometries (5):** Coleman A, B and C; the Bentaleb curved step; the Uzun hump WRLES. The committed columns carry U,
+V, uu, vv and uv. The Xiao hills are not used.
+
+**Reference scales**, for comparability across flows: U_ref is each flow's reference velocity, and L_b is the bubble
+length.
+- **Coleman:** U_ref = 1 (inflow). x_s and L_b are as in a20/a22: C −1.439 and 1.838 Y; A −0.849 and 1.272; B −1.198
+  and 1.415.
+- **Curved step:** U_ref = U_in, with x_s 0.812 and reattachment 4.348 H, so L_b = 3.536 H.
+- **Hump:** U_ref = U_∞, with x_s = 0.665c.
+  - Reattachment is fixed by rule at run time: the first x > 0.665 where the reader's surface C_f turns from negative
+    to positive and stays positive for 0.02c.
+  - L_b is reattachment − 0.665.
+
+**Cells (stencil).**
+- **Spacing:** columns as committed: Δx = 0.05 Y (Coleman), 0.1 H (curved step), 0.01c (hump).
+- **Derivatives:** at column j, U_x and V_x use the tool's three-point non-uniform formula over columns j−1, j, j+1,
+  with neighbours interpolated to the y points of column j. U_y and V_y use `np.gradient` in y.
+- **A cell:** column j, centred at y_c, height h = 0.05 L_b. Quantities are averaged over the column-j points within
+  y_c ± h/2. Cells tile y from the wall exclusion up to the height of max U over the lower half of the column, as in
+  the torque tool.
+- **Domain:** columns with x between x_s − 0.5 L_b and reattachment + 0.5 L_b, clipped to the available columns.
+- **Angle:** s, t, w, |S|, |Ω|, a = (N/2, R12) and 2Δ exactly as in a31.
+
+**Reliability (scaled):**
+- |S|·L_b/U_ref ≥ 0.4. This is a31's |S| ≥ 0.1 U_b/H with L_b ≈ 4H.
+- |a|/U_ref² ≥ 0.001.
+- **Noise rule:** each flow's |S| floor is raised to 5 × the median continuity residual |U_x + V_y| over its domain,
+  if that is larger. Δ is ill-conditioned as S → 0, so the floor must exceed the data's gradient error.
+- **Coleman check (reported):** the median |ω_computed − Ω_z,tabulated|/|Ω_z| over reliable cells, where
+  ω = V_x − U_y.
+
+**Wall exclusion.** The **primary** reading excludes cells whose centre lies within **0.05 L_b** of the wall.
+Without exclusion is reported.
+
+**Predictions, written first:**
+- **Class bound** (S,Ω closures with b2/b1 analytic, hence bounded, at Ω = 0): tan 2Δ ≤ 1.33 r, the channel-fitted
+  linear law and the largest of the three a31 baselines at small r. That gives |Δ| ≤ ½ arctan(1.33 r), which is
+  ≤ 7.4° at r = 0.2 and ≤ 3.8° at r = 0.1. The bound at each geometry's median r is printed.
+- **History or transport effect** (stress axes relaxing along streamlines from an upstream shear state): |Δ| of order
+  the upstream shear-layer misalignment, which is 20-40° (channel/shear-region tan 2Δ 0.8-1.4). It persists at r → 0
+  and does not scale with r.
+
+**Rule.** K2 cells are reliable cells with r < 0.2. A geometry counts if it has ≥ 5 K2 cells. The statistic is the
+**median over geometries of the per-geometry median |Δ|**.
+- **Class KILL** (for S,Ω closures with b2/b1 bounded at Ω = 0): at least 3 counting geometries, and that median of
+  medians **≥ 15°**.
+- **Class not killed:** at least 3 counting geometries, and the median of medians < 15°.
+- **NOT EVALUATED:** fewer than 3 counting geometries.
+- **Reported:** per-geometry n, r distribution, |Δ| median and IQR, the class bound at that r, and the region
+  (recirc, U < 0, or not). Both wall-exclusion settings are reported. The verdict is on the primary (excluded) setting.
+
+**Novelty:** a BEFORE check is running at the coordinator's end. There will be no write-up beyond the sketch log until
+it is rated.
+
+**Script:** `sketches/a32_k2_independent.py`, committed before its single run, after the coordinator's
+acknowledgement. The queue is read immediately before the run.
+
+**Audition 32: tightening (coordinator, queued 21:03Z; it can only make a KILL harder).**
+- Coleman A, B and C are one family. A KILL now also needs the ≥ 3 counting geometries to span **at least 2 of the
+  3 families** (Coleman, curved step, hump).
+- If every counting geometry is a Coleman case, the result is reported as "one family: observation only".
+- **Disclosure:** the message reached this session only after the script had been committed (bee9431). The script
+  is amended in the next commit, before its single run. The amendment adds the family condition and nothing else.
+
+**Audition 32 result (frozen at 12f4607 plus the family condition at 4476a74; one run; screen-grade, sketch lane).**
+- **Script:** `sketches/a32_k2_independent.py`.
+- **Log:** `.log`, on the pinned interpreter.
+- **Queue:** read immediately before the run, and it was empty.
+
+**Frozen-rule line (verbatim):**
+
+    FROZEN-RULE REPORT (primary, wall exclusion 0.05 L_b): NOT EVALUATED (0 counting geometries < 3)  [applies to 2-D S,Omega closures with b2/b1 bounded at Omega = 0]
+
+**Per flow:**
+
+| Flow | |S| floor (scaled) | Set by |
+|---|---|---|
+| Coleman A | 0.3145 (0.400) | base floor |
+| Coleman B | 0.2827 (0.400) | base floor |
+| Coleman C | 0.2176 (0.400) | base floor |
+| Curved step | 0.1131 (0.400) | base floor |
+| Hump | 0.9305 (0.400) | base floor |
+
+- The noise rule never bound. The continuity residuals are 0.0003-0.0077, far below the floors.
+- **Coleman ω check:** the median relative error of the computed against the tabulated Ω_z is 0.001, 0.000 and
+  0.000, so the derivative stencil is accurate.
+- Hump reattachment by rule: x/c 1.0949 (L_b 0.430c).
+
+**Per-geometry table (primary, wall exclusion):**
+- Reliable cells: 270, 285, 296, 309 and 285.
+- K2 cells (r < 0.2): **0 in every geometry**.
+
+**Without wall exclusion (reported):**
+- K2 cells: 0, 0 and 0 in Coleman A-C; 2 in the curved step; 2 in the hump.
+- The curved-step cells have r 0.033-0.140 and |Δ| 58-66° (bound 3.3°).
+- The hump cells have r 0.131-0.155 and |Δ| 68-77° (bound 5.4°).
+- None counts (< 5 cells). All 4 lie within 0.05 L_b of the wall.
+
+**Reading:**
+- **NOT EVALUATED.** These five independent geometries have no reliable near-pure-strain cells away from the wall in
+  the frozen region (below the U maximum, inside the shear-layer band). Reliable cells exist (270-309 per geometry),
+  but they all have r ≥ 0.2.
+- The only r < 0.2 cells, in a31 (the Xiao α = 0.5 cluster) and here (4 near-wall cells), sit next to a wall. There
+  the class's bounded-coefficient assumption is not the only thing at stake: wall blocking and viscous effects are
+  outside any S,Ω closure's scope too.
+- **So the class's pure-strain prediction has no test site in the committed separated-flow data away from walls.**
+  The K2 route is exhausted on these data.
+- What the class-level work leaves:
+  - K1 holds (the sign follows w);
+  - the published S,Ω baselines under-predict the attached misalignment by 1.5-2.3x;
+  - QCR fails the recirc angle test;
+  - WJ/P = ε is not killed, but trends with α.
+- No write-up beyond this log until the novelty rating returns.

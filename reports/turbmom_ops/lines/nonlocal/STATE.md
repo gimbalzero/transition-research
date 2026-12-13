@@ -1183,3 +1183,90 @@ it only at 20:59, after the single run (script 944c6fb, run about 20:58). The ru
 second ack. Order of commits: declaration 0e7a87c, amendment 1 ba051bc, data d789dc1 and script 944c6fb were all on
 the remote before the run, and nothing was changed after it. The coordinator decides whether I23 stands or is to be
 treated as unacknowledged. Lesson: read the notification queue immediately before any single run.
+
+### I23b declared (2026-12-12, before the run; coordinator's ruling of 21:02): normalisation robustness of I23
+
+I23 stands as a screen-grade sketch with the deviation recorded. It is not a carried fact until this check runs. The
+same data, stations and peak heights as I23 (s = 0.64 and 0.96; −u′v′ peak in the shear-layer part; window 0.1, with
+the three-window spread reported).
+
+**(a) What δ_ω measures.** For each station:
+- y(max|∂U/∂y|) − y_peak, in δ_ω and in h or H.
+- U_max, U_min and ΔU, with the heights of U_max and U_min.
+- Whether max|∂U/∂y| lies in the separated shear layer, meaning within ±1 δ_ω of the −u′v′ peak. If it does not,
+  the δ_ω of that station is flagged as not measuring the separated layer.
+
+**(b) Four lengths and times.** Π (= φ + D_p for the crest sets, the velocity-pressure-gradient term for LMK) and the
+residence time v′²/ε₂₂ are normalised four ways:
+| | Π normalised as | Residence time normalised as |
+|---|---|---|
+| L1, as I23 | Π δ_ω/ΔU³ | (v′²/ε₂₂) · max|∂U/∂y| |
+| L2, −u′v′ half-width ℓ_h | Π ℓ_h/ΔU³ | (v′²/ε₂₂) · ΔU/ℓ_h |
+| L3, distance from separation x − x_sep | Π (x − x_sep)/ΔU³ | (v′²/ε₂₂) · ΔU/(x − x_sep) |
+| L4, local shear, no layer thickness | Π/(ΔU² S_p) | **(v′²/ε₂₂) · S_p** |
+
+- ℓ_h is the half-width at half maximum of −u′v′ around the peak, in the shear-layer part (mean of the two
+  half-distances, or the single one if the other side is truncated).
+- For L3, x_sep = 0 for LMK, in h; for the crest sets x_sep is from τ_w or U, in H.
+- S_p is |∂U/∂y| averaged over the window at the peak.
+- The un-normalised Π per ΔU³/(h or H) is also reported.
+
+**(c) Stated with the result.**
+- Re_h is 5100 (LMK) against Re_H 13700 (curved step) and Re_h 10595 (hill).
+- Crest ε₂₂ is the budget remainder (resolved ε about 50-70% of it).
+- LMK does not split Π.
+
+**Rules (fixed now).** For each normalisation, r = crest/step for each of the 4 pairs (2 crest flows × 2 stations).
+- **Residence-time reading WITHDRAWN** if the median of the four L4 ratios lies within [1/1.3, 1.3]. It is "not
+  robust" if any single L4 ratio lies within that band.
+- **H-Π kill REOPENED** if the L4 Π ratio is ≥ 1.2 in all four pairs. The kill stands if it is ≤ 1.0 in all four.
+  Anything in between is "normalisation-dependent", and the I23 kill is downgraded to that.
+- L2 and L3 are reported beside them as information; they do not decide.
+
+Script, one run after the coordinator's ack. The queue is read immediately before the run.
+
+### I23b outcome (2026-12-13 UTC; screen-grade; script 0891dd7 run once, unchanged, after the coordinator's ack; output `sketches/i23/i23b.out`)
+
+**Rule outcomes (verbatim from the output).**
+- "residence time (L4): ratios 1.09 1.10 1.08 1.04, median 1.09 -> WITHDRAWN (median within 1.3 of unity)"
+- "H-Pi (L4): ratios 1.63 2.97 1.39 2.79 -> kill REOPENED (all >= 1.2)"
+
+**(a) δ_ω did not measure the same thing.**
+- In all four crest stations, max|∂U/∂y| lies outside ±1 δ_ω of the −u′v′ peak: at the TOP-WALL layer (curved step
+  y/H 9.48, offset +31 and +36 δ_ω; hill y/h 3.00, offset +6.7 and +8.5 δ_ω), with S_max ≈ 3.8.
+- In the step it lies in the separated layer (offset +0.12 and +0.21 δ_ω).
+- So the "shear-layer part above U_min" definition picked up the channel's upper-wall gradient in the two LES sets.
+  The crest δ_ω of I23 (0.25-0.33) is therefore NOT the separated layer's thickness, and every L1 number in I23 for
+  the crest is an artefact.
+- Station by station, the crest L1 readings enter only as flagged values; L2, L3 and L4 do not use max|U_y|.
+- S_p at the peak: curved step 1.25 / 0.92, hill 1.10 / 0.74, step 1.01 / 0.70 (s 0.64 / 0.96). The step's S_p is at
+  a peak whose window includes the reverse-flow side.
+
+**(b) All four normalisations side by side (crest/step).**
+| Pair | Π raw | Π L1 | Π L2 | Π L3 | Π L4 | τ L1 | τ L2 | τ L3 | τ L4 |
+|---|---|---|---|---|---|---|---|---|---|
+| curved step s 0.64 | 2.11 | 0.55 | 1.44 | 1.19 | 1.63 | 3.25 | 1.23 | 1.50 | 1.09 |
+| hill s 0.64 | 3.00 | 0.88 | 3.31 | 2.08 | 2.97 | 3.72 | 0.99 | 1.57 | 1.10 |
+| curved step s 0.96 | 1.77 | 0.37 | 1.30 | 1.00 | 1.39 | 4.04 | 1.16 | 1.51 | 1.08 |
+| hill s 0.96 | 2.77 | 0.61 | 3.54 | 1.92 | 2.79 | 4.74 | 0.82 | 1.52 | 1.04 |
+
+**Consequences.**
+- **I23's kill of H-Π is VOID.** It came from the mis-measured crest δ_ω. Under every normalisation that does not use
+  max|U_y| (raw, L2, L3, L4), the crest Π is 1.0-3.5× the step's. Under the declared L4 rule, the kill is REOPENED.
+- H-Π is not confirmed either. I23's third condition (Π carries ≥ 50% of the gain difference) was not evaluated
+  under L4, and the crest Π is φ + D_p against an unsplit step Π.
+- **The I23 residence-time reading is WITHDRAWN**: per local shear time, v′²/ε₂₂ is the same in crest and step
+  (ratio 1.04-1.10). Its 3-5× was the same δ_ω artefact.
+- **Standing picture (screen-grade).** The crest v′² excess comes with a proportionally larger supply. Pressure
+  redistribution, the largest gain term in every station, is 1.4-3.0× the step's per ΔU²·S_p, at the same residence
+  time. That is consistent with the original H-Π lead, not yet tested by its full rule.
+- **Checked for I22.** I22's ratios A, R, B, V and S do not use δ_ω. Its averaging windows (±w δ_ω) were narrower
+  than intended for the curved-step and Krank columns (both have a top wall in the column). The three-window rule
+  passed, so the I22 medians stand, but the window widths there were not as declared in spirit. Disclosed.
+- Caveats as before: Re 5100 against 13700 and 10595; crest ε is a remainder; LMK Π is not split.
+- **Lesson:** a column with a second wall needs the shear-layer part bounded above as well as below. δ_ω must be
+  taken from the gradient nearest the stress peak.
+
+**Next, if admitted:** a corrected δ_ω definition (the max |U_y| within the region between U_min and U_max, which
+excludes the top wall), then the full H-Π rule (all three conditions) under L4 and the corrected L1, declared before
+the run. The k-budget test after that.
