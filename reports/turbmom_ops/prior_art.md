@@ -446,3 +446,13 @@ or any active/inactive decomposition of Couette flow or a mixing layer: **N2**. 
 picture: the Couette rolls are reported to carry up to half of -uv at the centre (Lee & Moser 2018; Pirozzoli et al.
 2014), so in Townsend's sense they are partly active. Heisel, Deshpande & Katul 2026 find w'^2 over the local stress
 close to 1.55 across channel, pipe, boundary layer and Couette, but not exactly universal.
+
+## I23: eddy superposition with the population from the exact stress (before, shallow; 2026-12-13)
+
+Report: [prior_art_reports/I23_eddy_superposition.md](prior_art_reports/I23_eddy_superposition.md). The step the
+charter called new is published: Perry & Marusic 1995 set the eddy weighting functions by deconvolving the Reynolds
+shear stress obtained from the mean momentum and continuity equations (as described by Nickels & Marusic 2001, read):
+**N1**. Known weaknesses: the eddy shape is found by trial and error, wall eddies alone do not give all components
+(wake-type and further eddy families were added), detached eddies are outside the hypothesis. Not found (N2 parts):
+two wall families of the same sign for plane Couette running to the full gap, and any attached-eddy prediction of
+channel-against-Couette N/k or vv/k.

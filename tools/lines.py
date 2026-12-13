@@ -76,7 +76,10 @@ def actions(spec):
 def render(spec=None, results=None):
     spec = spec or json.loads(SPEC.read_text())
     if results is None:
-        _, results = progress.compute()
+        pspec, results = progress.compute()
+        aud = progress.audited(pspec, progress.VERIFY.read_text())
+        if aud is not None:  # the audited reading (Result 109) is in force: same numbers as the README bar
+            results = progress.audited_view(pspec, results, aud)
     by_label = {r["rule"]["label"]: r for r in results}
     rows = []
 

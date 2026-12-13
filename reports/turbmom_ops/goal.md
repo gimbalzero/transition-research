@@ -17,7 +17,7 @@ each term follows from the governing equations or is a closure assumption (the d
 
 | Tier | Condition | What may be said |
 |---|---|---|
-| 0, where we are | best single rule 45% on benchmark v3, held-out 1/8, reference models 24-26% | "a benchmark and a ledger of judged negatives; no unifying rule yet" |
+| 0, where we are | best single rule about 30% on benchmark v4 (audited reading, Result 109; 45% before the numerics audit), held-out 1/8 (not re-read), reference models 21-26% | "a benchmark and a ledger of judged negatives; no unifying rule yet" |
 | 1, better than the standard models everywhere | one rule ahead of both reference models in **every** family, and on the sealed held-out set | "one rule that beats the standard one- and two-equation models across the tested families" |
 | 2, a working unification | at least 80% of rows in every family, at least 6 of 9 on a sealed held-out set, at most 7 calibrated constants, no per-flow switch, second-opinion judge agrees | "one rule for the tested families", with the families named |
 | 3, the stated goal | tier 2 at 95%, held on a second sealed set drawn from flow classes added after the rule was frozen, and checked by an outside researcher | "one rule for every flow tested", with the coverage table attached |
@@ -47,7 +47,7 @@ first candidates.
 ## What is publishable now (independent of finding the rule)
 
 1. **The benchmark.** 76 rows in four families with measured ranges, the scoring rule, the two-resolution check and
-   a commit-reveal held-out set; standard models at 24-26%, the best single rule at 45%.
+   a commit-reveal held-out set; standard models at 21-26%, the best single rule at about 30% (audited reading, Result 109).
 2. **The ledger of judged negatives.** Which assumptions break where, each with its data-only test and judge report.
 3. **The wall-flow rule** with its held-out geometries, stated with its limits.
 

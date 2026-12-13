@@ -1,0 +1,2320 @@
+{
+ "convention": "R109 S (strict); N and V display only",
+ "version": 4,
+ "columns": {
+  "Principle": {
+   "label": "Stress-length principle (the default)",
+   "reference": false,
+   "counts": {
+    "committed": {
+     "wall": 20,
+     "bl": 7,
+     "free": 2,
+     "sep": 0
+    },
+    "S": {
+     "wall": 20,
+     "bl": 7,
+     "free": 2,
+     "sep": 0
+    },
+    "N": {
+     "wall": 20,
+     "bl": 7,
+     "free": 2,
+     "sep": 0
+    },
+    "V": {
+     "wall": 20,
+     "bl": 10,
+     "free": 2,
+     "sep": 0
+    }
+   },
+   "totals": {
+    "committed": 0.28923282599753186,
+    "S": 0.28923282599753186,
+    "N": 0.28923282599753186,
+    "V": 0.31129164952694366
+   },
+   "n": {
+    "wall": 26,
+    "bl": 34,
+    "free": 11,
+    "sep": 5
+   }
+  },
+  "Result 61": {
+   "label": "Result 61",
+   "reference": false,
+   "counts": {
+    "committed": {
+     "wall": 20,
+     "bl": 23,
+     "free": 4,
+     "sep": 0
+    },
+    "S": {
+     "wall": 20,
+     "bl": 7,
+     "free": 1,
+     "sep": 0
+    },
+    "N": {
+     "wall": 20,
+     "bl": 21,
+     "free": 1,
+     "sep": 0
+    },
+    "V": {
+     "wall": 20,
+     "bl": 24,
+     "free": 3,
+     "sep": 0
+    }
+   },
+   "totals": {
+    "committed": 0.45233443027560677,
+    "S": 0.26650555327025915,
+    "N": 0.3694467297408474,
+    "V": 0.4369600987248046
+   },
+   "n": {
+    "wall": 26,
+    "bl": 34,
+    "free": 11,
+    "sep": 5
+   }
+  },
+  "K2 c1.0": {
+   "label": "K2 (c1.0)",
+   "reference": false,
+   "counts": {
+    "committed": {
+     "wall": 0,
+     "bl": 6,
+     "free": 6,
+     "sep": 0
+    },
+    "S": {
+     "wall": 0,
+     "bl": 6,
+     "free": 6,
+     "sep": 0
+    },
+    "N": {
+     "wall": 0,
+     "bl": 6,
+     "free": 6,
+     "sep": 0
+    },
+    "V": {
+     "wall": 0,
+     "bl": 6,
+     "free": 6,
+     "sep": 0
+    }
+   },
+   "totals": {
+    "committed": 0.1804812834224599,
+    "S": 0.1804812834224599,
+    "N": 0.1804812834224599,
+    "V": 0.1804812834224599
+   },
+   "n": {
+    "wall": 26,
+    "bl": 34,
+    "free": 11,
+    "sep": 5
+   }
+  },
+  "K2B c1.0": {
+   "label": "K2B (c1.0)",
+   "reference": false,
+   "counts": {
+    "committed": {
+     "wall": 16,
+     "bl": 2,
+     "free": 6,
+     "sep": 0
+    },
+    "S": {
+     "wall": 16,
+     "bl": 2,
+     "free": 6,
+     "sep": 0
+    },
+    "N": {
+     "wall": 16,
+     "bl": 2,
+     "free": 6,
+     "sep": 0
+    },
+    "V": {
+     "wall": 16,
+     "bl": 2,
+     "free": 6,
+     "sep": 0
+    }
+   },
+   "totals": {
+    "committed": 0.3049156725627314,
+    "S": 0.3049156725627314,
+    "N": 0.3049156725627314,
+    "V": 0.3049156725627314
+   },
+   "n": {
+    "wall": 26,
+    "bl": 34,
+    "free": 11,
+    "sep": 5
+   }
+  },
+  "K1": {
+   "label": "K1",
+   "reference": false,
+   "counts": {
+    "committed": {
+     "wall": 3,
+     "bl": 0,
+     "free": 5,
+     "sep": 0
+    },
+    "S": {
+     "wall": 3,
+     "bl": 0,
+     "free": 5,
+     "sep": 0
+    },
+    "N": {
+     "wall": 3,
+     "bl": 0,
+     "free": 5,
+     "sep": 0
+    },
+    "V": {
+     "wall": 3,
+     "bl": 0,
+     "free": 5,
+     "sep": 0
+    }
+   },
+   "totals": {
+    "committed": 0.14248251748251747,
+    "S": 0.14248251748251747,
+    "N": 0.14248251748251747,
+    "V": 0.14248251748251747
+   },
+   "n": {
+    "wall": 26,
+    "bl": 34,
+    "free": 11,
+    "sep": 5
+   }
+  },
+  "k-w 2006": {
+   "label": "k-ω (2006), reference model",
+   "reference": true,
+   "counts": {
+    "committed": {
+     "wall": 18,
+     "bl": 9,
+     "free": 0,
+     "sep": 0
+    },
+    "S": {
+     "wall": 18,
+     "bl": 5,
+     "free": 0,
+     "sep": 0
+    },
+    "N": {
+     "wall": 18,
+     "bl": 5,
+     "free": 0,
+     "sep": 0
+    },
+    "V": {
+     "wall": 18,
+     "bl": 5,
+     "free": 0,
+     "sep": 0
+    }
+   },
+   "totals": {
+    "committed": 0.23925339366515835,
+    "S": 0.20984162895927602,
+    "N": 0.20984162895927602,
+    "V": 0.20984162895927602
+   },
+   "n": {
+    "wall": 26,
+    "bl": 34,
+    "free": 11,
+    "sep": 5
+   }
+  },
+  "S-A": {
+   "label": "Spalart–Allmaras, reference model",
+   "reference": true,
+   "counts": {
+    "committed": {
+     "wall": 9,
+     "bl": 18,
+     "free": 2,
+     "sep": 0
+    },
+    "S": {
+     "wall": 10,
+     "bl": 16,
+     "free": 2,
+     "sep": 0
+    },
+    "N": {
+     "wall": 10,
+     "bl": 16,
+     "free": 2,
+     "sep": 0
+    },
+    "V": {
+     "wall": 10,
+     "bl": 25,
+     "free": 2,
+     "sep": 0
+    }
+   },
+   "totals": {
+    "committed": 0.2643459481694776,
+    "S": 0.259255450431921,
+    "N": 0.259255450431921,
+    "V": 0.32543192102015633
+   },
+   "n": {
+    "wall": 26,
+    "bl": 34,
+    "free": 11,
+    "sep": 5
+   }
+  }
+ },
+ "changed_cells": [
+  {
+   "column": "Principle",
+   "family": "bl",
+   "key": "apg:b2n:2300",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 2300",
+   "quantity": "C_f error %",
+   "label": "CONVERGED",
+   "tags": [],
+   "committed": "-6.1%† ✗",
+   "Vf": -4.862133167749749,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": false,
+   "S": true,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Principle",
+   "family": "bl",
+   "key": "apg:m18n:1500",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 1500",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-x"
+   ],
+   "committed": "-5.1%† ✗",
+   "Vf": -2.8021095001417473,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": false,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "Principle",
+   "family": "bl",
+   "key": "apg:m18n:1800",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 1800",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-x"
+   ],
+   "committed": "-4.1%† ✓",
+   "Vf": -1.5599251517605661,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": false,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "Principle",
+   "family": "bl",
+   "key": "apg:m18n:2100",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 2100",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-x"
+   ],
+   "committed": "-2.9% ✓",
+   "Vf": -0.8252948086339251,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:b1n:1500",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 1500",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "-2.9% ✓",
+   "Vf": -4.379482746167773,
+   "Rn": -5.314354355620276,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:b1n:1800",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 1800",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "-1.4% ✓",
+   "Vf": -2.7961477877555208,
+   "Rn": -3.8301100303575697,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:b1n:2100",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 2100",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "-0.9% ✓",
+   "Vf": -2.2400658067655788,
+   "Rn": -3.3269890139927205,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:b1n:2300",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 2300",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "-0.3% ✓",
+   "Vf": -1.5929814842780776,
+   "Rn": -2.7112724833166846,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:b2n:1500",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 1500",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y",
+    "NODE"
+   ],
+   "committed": "+1.3% ✓",
+   "Vf": -0.7529608822993583,
+   "Rn": -1.8245202149508644,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:b2n:1800",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 1800",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+2.6% ✓",
+   "Vf": 0.7188463025839198,
+   "Rn": -0.5283479119374213,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:b2n:2100",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 2100",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+2.6% ✓",
+   "Vf": 0.8659918712098591,
+   "Rn": -0.4878082551753593,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:b2n:2300",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 2300",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+4.1% ✓",
+   "Vf": 2.4726253567949774,
+   "Rn": 1.1142157856587787,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:m13n:1500",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 1500",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "-1.7% ✓",
+   "Vf": -3.2048597271248647,
+   "Rn": -4.330164511482149,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:m13n:1800",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 1800",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "-1.7% ✓",
+   "Vf": -3.1289099478533755,
+   "Rn": -4.343476945704916,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:m13n:2100",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 2100",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "-1.4% ✓",
+   "Vf": -2.742783212472255,
+   "Rn": -4.015331938724254,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:m13n:2300",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 2300",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "-2.3% ✓",
+   "Vf": -3.528726843837171,
+   "Rn": -4.814908953010644,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:m16n:1500",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 1500",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y",
+    "NODE"
+   ],
+   "committed": "+4.4% ✓",
+   "Vf": 2.200452828996169,
+   "Rn": 0.9129244474934683,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:m16n:1800",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 1800",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+4.3% ✓",
+   "Vf": 2.392999391918993,
+   "Rn": 0.9351098988969797,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:m16n:2100",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 2100",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+4.0% ✓",
+   "Vf": 2.254848623510175,
+   "Rn": 0.7236181144744558,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:m16n:2300",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 2300",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+2.9% ✓",
+   "Vf": 1.3271447755505594,
+   "Rn": -0.1678430310700696,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "bl",
+   "key": "apg:m18n:2300",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 2300",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+6.7% ✗",
+   "Vf": 4.833941661492336,
+   "Rn": 3.257272811393719,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": false,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "free",
+   "key": "S:mix0",
+   "row": "mixing layer, r = 0 (marched)",
+   "quantity": "spreading rate S",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "0.0631 ✓",
+   "Vf": 0.05414160391073126,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    0.06,
+    0.11
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": false
+  },
+  {
+   "column": "Result 61",
+   "family": "free",
+   "key": "S:mix0.6",
+   "row": "mixing layer, r = 0.6 (marched)",
+   "quantity": "spreading rate S",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "0.0711 ✓",
+   "Vf": 0.06131546549231327,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    0.06,
+    0.11
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "Result 61",
+   "family": "free",
+   "key": "S:mix0.9",
+   "row": "mixing layer, r = 0.9 (marched)",
+   "quantity": "spreading rate S",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "0.0721 ✓",
+   "Vf": 0.0622023941755211,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    0.06,
+    0.11
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "k-w 2006",
+   "family": "bl",
+   "key": "apg:m13n:1500",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 1500",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "-4.0% ✓",
+   "Vf": 6.359914714882686,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": false
+  },
+  {
+   "column": "k-w 2006",
+   "family": "bl",
+   "key": "apg:m13n:1800",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 1800",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "-0.8% ✓",
+   "Vf": 7.576489830585986,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": false
+  },
+  {
+   "column": "k-w 2006",
+   "family": "bl",
+   "key": "apg:m13n:2100",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 2100",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "+2.2% ✓",
+   "Vf": 8.801658070406937,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": false
+  },
+  {
+   "column": "k-w 2006",
+   "family": "bl",
+   "key": "apg:m13n:2300",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 2300",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "+2.5% ✓",
+   "Vf": 7.957343203076195,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": false
+  },
+  {
+   "column": "S-A",
+   "family": "wall",
+   "key": "par:channel186",
+   "row": "channel, Re_tau 186",
+   "quantity": "drag error %",
+   "label": "CONVERGED",
+   "tags": [],
+   "committed": "-3.0% ✗",
+   "Vf": -2.998269349449223,
+   "Rn": null,
+   "Rw": -2.998081092757543,
+   "band": [
+    -3.0,
+    3.0
+   ],
+   "committed_pass": false,
+   "S": true,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "S-A",
+   "family": "bl",
+   "key": "zpg:2001",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 2001",
+   "quantity": "C_f error %",
+   "label": "CONVERGED",
+   "tags": [],
+   "committed": "-1.2%† ✓",
+   "Vf": -2.1018007210815925,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -3.0,
+    3.0
+   ],
+   "committed_pass": false,
+   "S": true,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "S-A",
+   "family": "bl",
+   "key": "zpg:2537",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 2537",
+   "quantity": "C_f error %",
+   "label": "CONVERGED",
+   "tags": [],
+   "committed": "+1.1%† ✓",
+   "Vf": -0.2534946325961296,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -3.0,
+    3.0
+   ],
+   "committed_pass": false,
+   "S": true,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "S-A",
+   "family": "bl",
+   "key": "zpg:3032",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 3032",
+   "quantity": "C_f error %",
+   "label": "CONVERGED",
+   "tags": [],
+   "committed": "+2.7%† ✓",
+   "Vf": 0.9038144030960149,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -3.0,
+    3.0
+   ],
+   "committed_pass": false,
+   "S": true,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "S-A",
+   "family": "bl",
+   "key": "zpg:3274",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 3274",
+   "quantity": "C_f error %",
+   "label": "CONVERGED",
+   "tags": [],
+   "committed": "+3.8%† ✗",
+   "Vf": 1.7098849701814522,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -3.0,
+    3.0
+   ],
+   "committed_pass": false,
+   "S": true,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "S-A",
+   "family": "bl",
+   "key": "zpg:3626",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 3626",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-x"
+   ],
+   "committed": "+4.6%† ✗",
+   "Vf": 2.2104635510993287,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -3.0,
+    3.0
+   ],
+   "committed_pass": false,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "S-A",
+   "family": "bl",
+   "key": "apg:b2n:1500",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 1500",
+   "quantity": "C_f error %",
+   "label": "CONVERGED",
+   "tags": [],
+   "committed": "-5.2% ✗",
+   "Vf": -3.522296429060634,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": false,
+   "S": true,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "S-A",
+   "family": "bl",
+   "key": "apg:m16n:1500",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 1500",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "-4.3% ✓",
+   "Vf": -1.9984595891386348,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "S-A",
+   "family": "bl",
+   "key": "apg:m16n:1800",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 1800",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "-2.6% ✓",
+   "Vf": -0.2592135804397988,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "S-A",
+   "family": "bl",
+   "key": "apg:m16n:2100",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 2100",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "-1.5% ✓",
+   "Vf": 0.7929869936957656,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "S-A",
+   "family": "bl",
+   "key": "apg:m16n:2300",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 2300",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "-2.0% ✓",
+   "Vf": 0.17217314200070888,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "S-A",
+   "family": "bl",
+   "key": "apg:m18n:1500",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 1500",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "-5.2% ✗",
+   "Vf": -1.7306578662686256,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": false,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "S-A",
+   "family": "bl",
+   "key": "apg:m18n:1800",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 1800",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "-2.3% ✓",
+   "Vf": 1.4211463647730849,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "S-A",
+   "family": "bl",
+   "key": "apg:m18n:2100",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 2100",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "+0.3% ✓",
+   "Vf": 3.908510722784664,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "S-A",
+   "family": "bl",
+   "key": "apg:m18n:2300",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 2300",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "-4.9% ✓",
+   "Vf": -1.7921058485377617,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": true
+  }
+ ],
+ "rule3": [
+  {
+   "column": "Principle",
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "spreading rate S",
+   "key": "S:wall_jet",
+   "committed_pass": false
+  },
+  {
+   "column": "Principle",
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "y_m/y_1/2",
+   "key": "ym:wall_jet",
+   "committed_pass": false
+  },
+  {
+   "column": "Principle",
+   "family": "sep",
+   "row": "all 5 rows",
+   "quantity": "not in the log",
+   "key": null,
+   "committed_pass": false
+  },
+  {
+   "column": "Result 61",
+   "family": "free",
+   "row": "plane wake, marched in physical coordinates, y_1/2 15-30",
+   "quantity": "spreading rate S",
+   "key": "S:wake_march",
+   "committed_pass": false
+  },
+  {
+   "column": "Result 61",
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "spreading rate S",
+   "key": "S:wall_jet",
+   "committed_pass": false
+  },
+  {
+   "column": "Result 61",
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "y_m/y_1/2",
+   "key": "ym:wall_jet",
+   "committed_pass": false
+  },
+  {
+   "column": "Result 61",
+   "family": "sep",
+   "row": "all 5 rows",
+   "quantity": "not in the log",
+   "key": null,
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "wall",
+   "row": "plane Couette, Re_tau 170",
+   "quantity": "drag error %",
+   "key": "par:couette170",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "wall",
+   "row": "plane Couette, Re_tau 258",
+   "quantity": "drag error %",
+   "key": "par:couette258",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "wall",
+   "row": "plane Couette, Re_tau 509",
+   "quantity": "drag error %",
+   "key": "par:couette509",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "wall",
+   "row": "plane Couette, Re_tau 989",
+   "quantity": "drag error %",
+   "key": "par:couette989",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "wall",
+   "row": "plane Couette, Re_tau 1033",
+   "quantity": "drag error %",
+   "key": "par:couette1033",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "wall",
+   "row": "plane Couette, Re_tau 1975",
+   "quantity": "drag error %",
+   "key": "par:couette1975",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "wall",
+   "row": "Couette-Poiseuille (KKH), CP1",
+   "quantity": "Re_tau error % (fixed wall)",
+   "key": "kkh:CP1:fixed",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "wall",
+   "row": "Couette-Poiseuille (KKH), CP2",
+   "quantity": "Re_tau error % (fixed wall)",
+   "key": "kkh:CP2:fixed",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "wall",
+   "row": "Couette-Poiseuille (KKH), CP3",
+   "quantity": "Re_tau error % (fixed wall)",
+   "key": "kkh:CP3:fixed",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 600",
+   "quantity": "C_f error %",
+   "key": "apg:b1n:600",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 1500",
+   "quantity": "C_f error %",
+   "key": "apg:b1n:1500",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 1800",
+   "quantity": "C_f error %",
+   "key": "apg:b1n:1800",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 2100",
+   "quantity": "C_f error %",
+   "key": "apg:b1n:2100",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 2300",
+   "quantity": "C_f error %",
+   "key": "apg:b1n:2300",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 600",
+   "quantity": "C_f error %",
+   "key": "apg:b2n:600",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 1500",
+   "quantity": "C_f error %",
+   "key": "apg:b2n:1500",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 1800",
+   "quantity": "C_f error %",
+   "key": "apg:b2n:1800",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 2100",
+   "quantity": "C_f error %",
+   "key": "apg:b2n:2100",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 2300",
+   "quantity": "C_f error %",
+   "key": "apg:b2n:2300",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 600",
+   "quantity": "C_f error %",
+   "key": "apg:m13n:600",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 1500",
+   "quantity": "C_f error %",
+   "key": "apg:m13n:1500",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 1800",
+   "quantity": "C_f error %",
+   "key": "apg:m13n:1800",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 2100",
+   "quantity": "C_f error %",
+   "key": "apg:m13n:2100",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 2300",
+   "quantity": "C_f error %",
+   "key": "apg:m13n:2300",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 600",
+   "quantity": "C_f error %",
+   "key": "apg:m16n:600",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 1500",
+   "quantity": "C_f error %",
+   "key": "apg:m16n:1500",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 1800",
+   "quantity": "C_f error %",
+   "key": "apg:m16n:1800",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 2100",
+   "quantity": "C_f error %",
+   "key": "apg:m16n:2100",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 2300",
+   "quantity": "C_f error %",
+   "key": "apg:m16n:2300",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 600",
+   "quantity": "C_f error %",
+   "key": "apg:m18n:600",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 1500",
+   "quantity": "C_f error %",
+   "key": "apg:m18n:1500",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 1800",
+   "quantity": "C_f error %",
+   "key": "apg:m18n:1800",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 2100",
+   "quantity": "C_f error %",
+   "key": "apg:m18n:2100",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 2300",
+   "quantity": "C_f error %",
+   "key": "apg:m18n:2300",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "free",
+   "row": "plane wake, marched in physical coordinates, y_1/2 15-30",
+   "quantity": "spreading rate S",
+   "key": "S:wake_march",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "spreading rate S",
+   "key": "S:wall_jet",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "y_m/y_1/2",
+   "key": "ym:wall_jet",
+   "committed_pass": false
+  },
+  {
+   "column": "K2 c1.0",
+   "family": "sep",
+   "row": "all 5 rows",
+   "quantity": "not in the log",
+   "key": null,
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "wall",
+   "row": "plane Couette, Re_tau 170",
+   "quantity": "drag error %",
+   "key": "par:couette170",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "wall",
+   "row": "plane Couette, Re_tau 258",
+   "quantity": "drag error %",
+   "key": "par:couette258",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "wall",
+   "row": "plane Couette, Re_tau 509",
+   "quantity": "drag error %",
+   "key": "par:couette509",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "wall",
+   "row": "plane Couette, Re_tau 989",
+   "quantity": "drag error %",
+   "key": "par:couette989",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "wall",
+   "row": "plane Couette, Re_tau 1033",
+   "quantity": "drag error %",
+   "key": "par:couette1033",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "wall",
+   "row": "plane Couette, Re_tau 1975",
+   "quantity": "drag error %",
+   "key": "par:couette1975",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "wall",
+   "row": "Couette-Poiseuille (KKH), CP1",
+   "quantity": "Re_tau error % (fixed wall)",
+   "key": "kkh:CP1:fixed",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "wall",
+   "row": "Couette-Poiseuille (KKH), CP2",
+   "quantity": "Re_tau error % (fixed wall)",
+   "key": "kkh:CP2:fixed",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "wall",
+   "row": "Couette-Poiseuille (KKH), CP3",
+   "quantity": "Re_tau error % (fixed wall)",
+   "key": "kkh:CP3:fixed",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 600",
+   "quantity": "C_f error %",
+   "key": "apg:b1n:600",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 1500",
+   "quantity": "C_f error %",
+   "key": "apg:b1n:1500",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 1800",
+   "quantity": "C_f error %",
+   "key": "apg:b1n:1800",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 2100",
+   "quantity": "C_f error %",
+   "key": "apg:b1n:2100",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 2300",
+   "quantity": "C_f error %",
+   "key": "apg:b1n:2300",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 600",
+   "quantity": "C_f error %",
+   "key": "apg:b2n:600",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 1500",
+   "quantity": "C_f error %",
+   "key": "apg:b2n:1500",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 1800",
+   "quantity": "C_f error %",
+   "key": "apg:b2n:1800",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 2100",
+   "quantity": "C_f error %",
+   "key": "apg:b2n:2100",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 2300",
+   "quantity": "C_f error %",
+   "key": "apg:b2n:2300",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 600",
+   "quantity": "C_f error %",
+   "key": "apg:m13n:600",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 1500",
+   "quantity": "C_f error %",
+   "key": "apg:m13n:1500",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 1800",
+   "quantity": "C_f error %",
+   "key": "apg:m13n:1800",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 2100",
+   "quantity": "C_f error %",
+   "key": "apg:m13n:2100",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 2300",
+   "quantity": "C_f error %",
+   "key": "apg:m13n:2300",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 600",
+   "quantity": "C_f error %",
+   "key": "apg:m16n:600",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 1500",
+   "quantity": "C_f error %",
+   "key": "apg:m16n:1500",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 1800",
+   "quantity": "C_f error %",
+   "key": "apg:m16n:1800",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 2100",
+   "quantity": "C_f error %",
+   "key": "apg:m16n:2100",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 2300",
+   "quantity": "C_f error %",
+   "key": "apg:m16n:2300",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 600",
+   "quantity": "C_f error %",
+   "key": "apg:m18n:600",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 1500",
+   "quantity": "C_f error %",
+   "key": "apg:m18n:1500",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 1800",
+   "quantity": "C_f error %",
+   "key": "apg:m18n:1800",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 2100",
+   "quantity": "C_f error %",
+   "key": "apg:m18n:2100",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 2300",
+   "quantity": "C_f error %",
+   "key": "apg:m18n:2300",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "free",
+   "row": "plane wake, marched in physical coordinates, y_1/2 15-30",
+   "quantity": "spreading rate S",
+   "key": "S:wake_march",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "spreading rate S",
+   "key": "S:wall_jet",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "y_m/y_1/2",
+   "key": "ym:wall_jet",
+   "committed_pass": false
+  },
+  {
+   "column": "K2B c1.0",
+   "family": "sep",
+   "row": "all 5 rows",
+   "quantity": "not in the log",
+   "key": null,
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 600",
+   "quantity": "C_f error %",
+   "key": "apg:b1n:600",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 1500",
+   "quantity": "C_f error %",
+   "key": "apg:b1n:1500",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 1800",
+   "quantity": "C_f error %",
+   "key": "apg:b1n:1800",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 2100",
+   "quantity": "C_f error %",
+   "key": "apg:b1n:2100",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 2300",
+   "quantity": "C_f error %",
+   "key": "apg:b1n:2300",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 600",
+   "quantity": "C_f error %",
+   "key": "apg:b2n:600",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 1500",
+   "quantity": "C_f error %",
+   "key": "apg:b2n:1500",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 1800",
+   "quantity": "C_f error %",
+   "key": "apg:b2n:1800",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 2100",
+   "quantity": "C_f error %",
+   "key": "apg:b2n:2100",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 2300",
+   "quantity": "C_f error %",
+   "key": "apg:b2n:2300",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 600",
+   "quantity": "C_f error %",
+   "key": "apg:m13n:600",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 1500",
+   "quantity": "C_f error %",
+   "key": "apg:m13n:1500",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 1800",
+   "quantity": "C_f error %",
+   "key": "apg:m13n:1800",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 2100",
+   "quantity": "C_f error %",
+   "key": "apg:m13n:2100",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 2300",
+   "quantity": "C_f error %",
+   "key": "apg:m13n:2300",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 600",
+   "quantity": "C_f error %",
+   "key": "apg:m16n:600",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 1500",
+   "quantity": "C_f error %",
+   "key": "apg:m16n:1500",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 1800",
+   "quantity": "C_f error %",
+   "key": "apg:m16n:1800",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 2100",
+   "quantity": "C_f error %",
+   "key": "apg:m16n:2100",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 2300",
+   "quantity": "C_f error %",
+   "key": "apg:m16n:2300",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 600",
+   "quantity": "C_f error %",
+   "key": "apg:m18n:600",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 1500",
+   "quantity": "C_f error %",
+   "key": "apg:m18n:1500",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 1800",
+   "quantity": "C_f error %",
+   "key": "apg:m18n:1800",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 2100",
+   "quantity": "C_f error %",
+   "key": "apg:m18n:2100",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 2300",
+   "quantity": "C_f error %",
+   "key": "apg:m18n:2300",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "free",
+   "row": "plane wake, marched in physical coordinates, y_1/2 15-30",
+   "quantity": "spreading rate S",
+   "key": "S:wake_march",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "spreading rate S",
+   "key": "S:wall_jet",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "y_m/y_1/2",
+   "key": "ym:wall_jet",
+   "committed_pass": false
+  },
+  {
+   "column": "K1",
+   "family": "sep",
+   "row": "all 5 rows",
+   "quantity": "not in the log",
+   "key": null,
+   "committed_pass": false
+  },
+  {
+   "column": "k-w 2006",
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "spreading rate S",
+   "key": "S:wall_jet",
+   "committed_pass": false
+  },
+  {
+   "column": "k-w 2006",
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "y_m/y_1/2",
+   "key": "ym:wall_jet",
+   "committed_pass": false
+  },
+  {
+   "column": "k-w 2006",
+   "family": "sep",
+   "row": "all 5 rows",
+   "quantity": "not in the log",
+   "key": null,
+   "committed_pass": false
+  },
+  {
+   "column": "S-A",
+   "family": "wall",
+   "row": "Couette-Poiseuille (KKH), CP1",
+   "quantity": "Re_tau error % (fixed wall)",
+   "key": "kkh:CP1:fixed",
+   "committed_pass": false
+  },
+  {
+   "column": "S-A",
+   "family": "wall",
+   "row": "Couette-Poiseuille (KKH), CP2",
+   "quantity": "Re_tau error % (fixed wall)",
+   "key": "kkh:CP2:fixed",
+   "committed_pass": false
+  },
+  {
+   "column": "S-A",
+   "family": "wall",
+   "row": "Couette-Poiseuille (KKH), CP3",
+   "quantity": "Re_tau error % (fixed wall)",
+   "key": "kkh:CP3:fixed",
+   "committed_pass": false
+  },
+  {
+   "column": "S-A",
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "spreading rate S",
+   "key": "S:wall_jet",
+   "committed_pass": false
+  },
+  {
+   "column": "S-A",
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "y_m/y_1/2",
+   "key": "ym:wall_jet",
+   "committed_pass": false
+  },
+  {
+   "column": "S-A",
+   "family": "sep",
+   "row": "all 5 rows",
+   "quantity": "not in the log",
+   "key": null,
+   "committed_pass": false
+  }
+ ],
+ "eligible": [
+  "Stress-length principle (the default)",
+  "Result 61",
+  "K2 (c1.0)",
+  "K2B (c1.0)",
+  "K1"
+ ],
+ "not_audited": [
+  {
+   "label": "Result 52",
+   "column": "Result 52",
+   "log": "validation/turbmom_scorecard_unified.log",
+   "committed_total": 0.40086384204031267
+  },
+  {
+   "label": "Stress-length principle (grouped log, fallback)",
+   "column": "Principle",
+   "log": "validation/turbmom_scorecard_unified.log",
+   "fallback_for": "Stress-length principle (the default)",
+   "committed_total": null
+  },
+  {
+   "label": "k-ω (2006), reference model (grouped log, fallback)",
+   "column": "k-w 2006",
+   "log": "validation/turbmom_scorecard_unified.log",
+   "fallback_for": "k-ω (2006), reference model",
+   "committed_total": null
+  }
+ ],
+ "stops": [],
+ "bar": {
+  "S": {
+   "label": "K2B (c1.0)",
+   "total": 0.3049156725627314
+  },
+  "N": {
+   "label": "Result 61",
+   "total": 0.3694467297408474
+  },
+  "V": {
+   "label": "Result 61",
+   "total": 0.4369600987248046
+  },
+  "committed": {
+   "label": "Result 61",
+   "total": 0.45233443027560677
+  }
+ },
+ "references": {
+  "k-ω (2006), reference model": {
+   "committed": 0.23925339366515835,
+   "S": 0.20984162895927602,
+   "N": 0.20984162895927602,
+   "V": 0.20984162895927602
+  },
+  "Spalart–Allmaras, reference model": {
+   "committed": 0.2643459481694776,
+   "S": 0.259255450431921,
+   "N": 0.259255450431921,
+   "V": 0.32543192102015633
+  }
+ },
+ "heldout": {
+  "shown": "Result 61",
+  "value": [
+   1,
+   8
+  ],
+  "audited": false,
+  "leading_column_has_heldout_log": false
+ }
+}
