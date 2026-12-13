@@ -424,3 +424,12 @@ known failures: mixing-layer spreading about half the measured rate, separation 
 misalignment has the weak-equilibrium EARSM form. Lagging the angle only, with a time set by the mean strain and a
 local magnitude, was not found: **N2**. Edeling et al. 2016 cite Spalart 2015 arguing lag is not the cause of the
 failures.
+
+## Nonlocal line: non-local rapid pressure-strain for v′² (before, shallow; 2026-12-13)
+
+Report: [prior_art_reports/nonlocal_rapid_phi22.md](prior_art_reports/nonlocal_rapid_phi22.md). The exact non-local
+integral is classical (Chou 1945, Rotta 1951); a closed non-local rapid form with an integral length is published
+and untested (Hamlington & Dahm 2009, no wall term); elliptic relaxation is the implicit-kernel version, and its
+isotropic kernel is known to be wrong near walls (Manceau, Wang & Laurence 2001, secondary). On the periodic hill
+and the curved step, local pressure-strain models were tested a priori and all fail near separation (Jeyapaul &
+Rumsey 2013). A non-local kernel tested a priori on separated-flow budgets was not found: **N2**.
