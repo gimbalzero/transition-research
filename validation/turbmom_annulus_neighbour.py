@@ -2,14 +2,15 @@
 held-out Orlandi 2025 annuli (own-wall circumference factor). Run from repo root."""
 import sys, numpy as np
 from pathlib import Path
-src=open('/home/user/transition-research/validation/turbmom_annulus.py').read()
+_ANN=str(Path(__file__).resolve().parent/'turbmom_annulus.py')
+src=open(_ANN).read()
 src=src.split('lines = ["eps')[0]
 src=src.replace("def solve(eps, Re_b=3000.0, q=Q, n=4000, own_wall=False):","def solve(eps, Re_b=3000.0, q=Q, n=4000, own_wall=False, nb=False):")
 src=src.replace("        l = K * d * (1 - np.exp(-d * np.sqrt(tw) / nu * np.sqrt(t) / A)) * t**P * ww**q",
 """        Wi, Wo = y[j0], 2 - y[j0]
         pe = np.where(near_i, P * min(1, 2 * Wi / (Wi + Wo) * 2) if False else P * min(1.0, 2 * Wi / (Wi + Wo)), P * min(1.0, 2 * Wo / (Wi + Wo))) if nb else P
         l = K * d * (1 - np.exp(-d * np.sqrt(tw) / nu * np.sqrt(t) / A)) * t**pe * ww**q""")
-__file__='/home/user/transition-research/validation/turbmom_annulus.py'
+__file__=_ANN
 exec(src)
 from turbmom.data import _numeric_rows
 T=_numeric_rows(Path(__file__).resolve().parents[1]/"data"/"annulus_dns"/"orlandi2025_axial.dat")

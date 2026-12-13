@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/user/transition-research/src')
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src'))
 import numpy as np
 from turbmom.data import load_all
 from turbmom import rans1d, principle
