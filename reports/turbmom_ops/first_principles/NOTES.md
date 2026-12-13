@@ -273,3 +273,22 @@ Limits:
   Agreement on straight shear does not rescue that rule.
 - Three stations of one experiment; no measurement uncertainty is given in the file.
 - Prior art for the LOOP4 form is being checked and is not yet in.
+
+## Prior art for the hand-over models (AFTER check, 2026-12-13)
+
+Report stored verbatim in `reports/turbmom_ops/prior_art_reports/first_principles_handover.md`. Rating: N1, low
+confidence, shallow (one paper read in full).
+
+- **The core model is already published.** Van Slooten & Pope (1997) use exact rapid-distortion modes as particles
+  and randomise the wave-vector direction at a rate tied to `eps/k`; that is LOOP2/LOOP5/LOOP7 with diffusion on
+  the sphere in place of jumps, and with calibrated constants. Their table gives `-uv/q2` 0.156 on homogeneous
+  shear. Weinstock (2013) appears to be the closed-form version (abstract only). The Kassinos-Reynolds particle
+  models are the same family. LOOP2/5/7: N1.
+- **Possibly not published (N2, nearest work not excluded):** choosing the rate by maximum growth; the coupling
+  rate `n.R.n` of LOOP4; births with the projected parent stress (LOOP8); the negatives (maximum growth failing
+  under destabilising curvature). No test of any of these models on the Holloway & Tavoularis flows was found.
+- **The Rotta number:** no derived numerical value was verified; 1.8 is the standard calibrated value.
+
+Consequence: nothing from today may be called new without reading Van Slooten & Pope (1997) and Weinstock (2013)
+in full. What today's work adds, if anything, is the absence of calibrated constants in LOOP4 and the explanation
+of when maximum growth applies (LOOP11), both untested beyond homogeneous shear.
