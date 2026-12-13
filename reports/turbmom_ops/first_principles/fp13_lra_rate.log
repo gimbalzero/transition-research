@@ -1,0 +1,5 @@
+response function: g(1) = 0.701, g(2) = 0.316, g(3) = 0.113, monotonic True (figure 1 read by eye: 0.55-0.68, 0.10-0.20, < 0.05): FAIL
+integral time I_inf = 1.6792 (refined 1.6792): PASS; long-time decay rate c = 1.4127 (refined 1.4127); 32 iterations
+derived one-point number: a_i = 1.536 (rate at the energy peak), a_ii = 3.073 (cospectrum-weighted)
+calibrated on straight shear (LOOP7): a = 1.806; frozen interval [1.229, 3.841]: INSIDE
+VERDICT: FAIL

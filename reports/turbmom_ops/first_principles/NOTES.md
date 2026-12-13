@@ -203,3 +203,25 @@ measured energy balance.
 Assumptions that broke or are in doubt: (i) inferring the dissipation from four noisy stations; (ii) comparing a
 long-time state with flows at total strain 3.7 to 10; (iii) the uniform isotropic replacement under-predicts the
 shear stress throughout, so the form of the replacement, not only its rate, is short.
+
+## Scrambling rate from Kaneda's parameter-free theory: self-check FAILS as frozen; statement holds either way (2026-12-13)
+
+Frozen in `LOOP9_FREEZE.md` (92692a8); numbers in `fp13_lra_rate.py/.log` (exits non-zero: the frozen self-check fails).
+
+- My reduction of the theory's response equation gives `g(1), g(2), g(3) = 0.701, 0.316, 0.113`. The frozen bands,
+  read by eye from the paper's figure 1, were 0.55-0.68, 0.10-0.20, below 0.05. FAIL.
+- After the run I read the figure from a 400 dpi render instead of by eye: `g = 0.817, 0.513, 0.273, 0.132, 0.058,
+  0.025` at `xi = 0.52, 1.02, 1.52, 2.02, 2.52, 3.02`. With the kernel of my reduction doubled, the computed curve
+  is `0.827, 0.523, 0.281, 0.137, 0.062, 0.027` at `xi = 0.5, 1, ..., 3`: the same curve to plotting accuracy.
+  So my reduction is short by a factor of exactly 2 in the kernel, and I have not found where. Until that factor
+  is traced to the equations, the reduction is an unverified reading, and my by-eye bands were also too loose at
+  `xi = 1`.
+- The one-point number under each reading: as frozen (factor 1) `I_inf = 1.679`, `a_i = 1.54`, `a_ii = 3.07`,
+  interval [1.23, 3.84]; with the factor 2 that matches the figure `I_inf = 1.187`, `a_i = 2.17`, `a_ii = 4.35`,
+  interval [1.74, 5.43]. The calibrated 1.806 is inside both, near the lower end of the second.
+
+What this supports, weakly: the number calibrated on straight shear is the size the parameter-free theory gives
+for the response time of the energy-containing eddies. The interval is a factor of three wide by construction, so
+this is a consistency check, not a derivation of 1.8. What it shows clearly: the theory's rate depends on eddy size
+(`eps^(1/3) k^(2/3)`), so a model with all sizes lumped cannot have a universal rate. Carrying eddy size is the
+next structural step.
