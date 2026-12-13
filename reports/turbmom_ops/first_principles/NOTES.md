@@ -101,3 +101,32 @@ not in a rate that depends on the mode's own direction alone.
 
 Standing after three frozen tests: the uniform random replacement (LOOP2) is the best of the three and misses only
 the shear stress (27% low); both attempts to improve it by reasoning from the pressure equation made it worse.
+
+## Uniform hand-over with viscosity, wall-free: PASS of the frozen criterion, with limits (2026-12-13)
+
+Frozen in `LOOP5_FREEZE.md` (33b8831) before computing; numbers in `fp8_handover_viscous.py/.log`.
+
+| Ratio | Predicted | Rogers & Moin median [range], St >= 8 | Error |
+|---|---|---|---|
+| uu/q2 | 0.533 | 0.552 [0.495, 0.675] | -4% |
+| vv/q2 | 0.162 | 0.160 [0.105, 0.210] | +1% |
+| ww/q2 | 0.305 | 0.280 [0.220, 0.307] | +9% |
+| -uv/q2 | 0.122 | 0.156 [0.146, 0.167] | -22% |
+
+`d* = 0.0293` (set by the measured dissipation, 0.0886), `s* = 0.32` (interior, by maximum growth). Net growth
+rate 0.156 against a measured 0.142 (not scored). Energy balance closes to 1e-5; refinement changes the ratios by 3e-5.
+
+Limits, all of which matter:
+- The shear stress is 22% low and below the measured range; the criterion was 25%. This is a pass near the edge.
+- The test was not blind to LOOP2: viscosity was added because LOOP2's miss was seen first.
+- One measured number (the dissipation) goes in. One flow, one low Reynolds number, no wall.
+- The first run crashed in the solver at `d` = 0.1 (no growing state at some `s`); the solver was changed to skip
+  such cases and the bracket for `d` is found on the printed grid. The model and criterion were not changed, but
+  the diagnostic rows up to `d` = 0.03 had been seen before the rerun.
+- H3 (all energy born at one wavenumber) is crude; no spectrum is predicted.
+- Prior art not checked. The form (rapid distortion plus an isotropising term) is close to known models; only the
+  maximum-growth rule for the rate may be new.
+
+What it supports: the form "exact linear operator plus energy-conserving uniform scrambling, rate chosen by maximum
+growth" is worth carrying to a second wall-free flow at a different Reynolds number and then to the wall. It is not
+a result and not evidence for any law on the scoreboard.
