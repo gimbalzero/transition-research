@@ -1,0 +1,51 @@
+Result 111, configuration I2y: Result 61 ZPG/APG, interpolated edge read, R2y grids (bl_n 639), caps as R1
+base commit 39ff0f5a84ac181029787f44c915c13f6debf581; scorecard cfg = scorecard_k PRIMARY (full mode) + {"bl_edge": "interp", "bl_n": 639, "kkh_n": 2401, "kl_mix": [4801, 9601], "kl_n": 3199, "kl_sim_n": 4001, "klbl_n": 639, "mix_n": 1601, "par_n_path": {"komega": 799, "r52": 1199, "sa": 799, "sigma": 1199}, "r52_max_step": 0.001, "r52_ml_n": 2401, "r52_nxi": 12000, "sim_n": 2001, "wm_y": [601, 599]}
+cap multipliers: {"bl.march": 10, "brentq": 10, "cpflow.solve": 10, "klbl.march": 10, "klwidth.solve": 10, "komega.solve": 10, "rans1d.solve": 10, "sa.solve": 10, "sigma.march": 10, "sigma.mixing_layer_kl": 10, "sigma.parallel": 10, "sigma.parallel_komega": 10, "sigma.similarity": 10, "unify.mixing_layer": 10, "unify.symmetric": 10}
+
+1. Row values (repr, the scorer's values() on this configuration's jobs; note = scorer note)
+   Result 61:
+     zpg:1007               -6.463275644506295
+     zpg:1421               -5.354106932014158
+     zpg:2001               -3.6205957230049157
+     zpg:2537               -2.506176051998399
+     zpg:3032               -1.9273103144922699
+     zpg:3274               -1.3947663202538707
+     zpg:3626               -1.2552132108104241
+     zpg:3969               -0.7791830592228433
+     zpg:4061               -0.6949675892837126
+     apg:b1n:600            -20.29185322492192
+     apg:b1n:1500           -5.760795952885067
+     apg:b1n:1800           -4.183410311751546
+     apg:b1n:2100           -3.611907223728217
+     apg:b1n:2300           -2.9505655741675185
+     apg:b2n:600            -25.22061972865207
+     apg:b2n:1500           -2.5755831992963274
+     apg:b2n:1800           -1.0966615080412523
+     apg:b2n:2100           -0.9166782082792757
+     apg:b2n:2300           0.7770145391258199
+     apg:m13n:600           -24.667762288232396
+     apg:m13n:1500          -4.727598245751974
+     apg:m13n:1800          -4.623809829870041
+     apg:m13n:2100          -4.219418153998866
+     apg:m13n:2300          -4.971950401591496
+     apg:m16n:600           -30.273282800825683
+     apg:m16n:1500          0.1743509156297396
+     apg:m16n:1800          0.42327812073326143
+     apg:m16n:2100          0.37833881719144813
+     apg:m16n:2300          -0.4136687144243312
+     apg:m18n:600           -30.211792362547484
+     apg:m18n:1500          4.534854888330964
+     apg:m18n:1800          8.01964781801001
+     apg:m18n:2100          9.17564911148503
+     apg:m18n:2300          2.8548734583792257
+
+2. Loops per job (cap, tolerance, solves or steps, at_cap = ended at the cap without meeting the stop test; iteration counts are solver-path numbers)
+   Result 61|apg|b1n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap      0 iters 18  n_y 639, y1 0.3, dx_frac 0.02, steps 87878, edge interp, closure stress_length
+   Result 61|apg|b2n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap      0 iters 19  n_y 639, y1 0.3, dx_frac 0.02, steps 87878, edge interp, closure stress_length
+   Result 61|apg|m13n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap      0 iters 19  n_y 639, y1 0.3, dx_frac 0.02, steps 87878, edge interp, closure stress_length
+   Result 61|apg|m16n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap      0 iters 19  n_y 639, y1 0.3, dx_frac 0.02, steps 87878, edge interp, closure stress_length
+   Result 61|apg|m18n: bl.march                    cap      400 tol 1e-09 calls   1 solves  87878 at_cap      0 iters 19  n_y 639, y1 0.3, dx_frac 0.02, steps 87878, edge interp, closure stress_length
+   Result 61|zpg|None: bl.march                    cap      400 tol 1e-09 calls   1 solves   5048 at_cap      0 iters 20  n_y 639, y1 0.3, dx_frac 0.02, steps 5048, edge interp, closure stress_length
+
+3. Knob check (solver-reported against configured: caps, grid n, first cell, dx_frac, edge function)
+   every recorded loop reports the configured value
