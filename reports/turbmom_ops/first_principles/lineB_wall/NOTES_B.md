@@ -96,3 +96,58 @@ for the wall model.
 - The measured log layer at `Re_tau` = 1000 is within 14% of the **wall-free** LOOP4 state on all four ratios; what
   separates the 5200 channel from it is the logarithmic growth of `uu` (and less of `ww`) from larger eddies.
 - The Karman constant was not obtained: the only route found needs a spectrum-shape choice of order one.
+
+## LOOPB3: wall-free LOOP4 state as the active part of the log layer (frozen 98d5768; `fpB3_active_ratio.py/.log`)
+
+**Verdict as frozen: PASS**, at the edge. Blind to every scored file (READMEs and column headers only were read
+before the freeze); no model was run, so there is no convergence check to make. The Lee-Moser channel values (5 to
+6% above the prediction) had been seen and set the 10% limit.
+
+Prediction: `-uv/vv = 0.127/0.182 = 0.698` in every log layer, at every Reynolds number.
+
+| Flow (scored sets, `Re_tau` >= 900) | Sets | `Re_tau` | Mean `-uv/vv` | Error |
+|---|---|---|---|---|
+| Pipe (Pirozzoli) | 5 | 1117 to 12031 | 0.714 | +2.3% |
+| Boundary layer (Schlatter & Orlu) | 5 | 974 to 1272 | 0.708 | +1.4% |
+| Channel (Hoyas-Jimenez, Lozano-Duran) | 3 | 934 to 4179 | 0.746 | +6.9% |
+| Couette (Pirozzoli; Hoyas-Oberlack) | 3 | 989 to 1975 | 0.761 | +9.0% |
+
+- B3-a: worst single set 9.9% (Couette 986) against a 10% limit. B3-b: -0.021 per decade of `Re_tau` against 0.07.
+- Every one of the 16 values is at or above the prediction except one pipe (-0.4%): a one-sided bias of 1 to 10%.
+- Reported: across the scored sets `uu/q^2` rises by 0.053 per decade of `Re_tau`, `vv/q^2`, `ww/q^2`, `-uv/q^2`
+  fall; the boundary layer at `Re_tau` about 1000 has ratios 0.53, 0.185, 0.28, 0.13 against LOOP4's 0.511, 0.182,
+  0.306, 0.127. Couette flow has `vv/q^2` = 0.117, far from 0.182, yet `-uv/vv` within 10%: the ratio does separate
+  the local eddies from whatever adds `uu` there.
+
+Limits and rivals: 0.70 is close to the classical value of this ratio, so any model with it would pass; the test
+shows the wall-free state is not contradicted by wall flows on the one quantity that large eddies cannot touch, and
+no more. Couette passes by 0.1 percentage point; a 9% limit would have failed. Low-Reynolds-number sets (not
+scored) are further off (Couette 507: +15%, channel 550: +12%). No assumption broke; X1 stands at this tolerance.
+
+## LOOPB4: foot of a height-localised eddy in the measured shear (frozen 98d5768; `fpB4_localised_foot.py/.log`)
+
+**Verdict as frozen: FAIL** (B4-a FAIL, B4-b FAIL). Not blind. Self-checks S1 (Orszag eigenvalue to 8 digits), S2
+(wall-free limit reproduces LOOP2 within 1.8%) and S3 (refinement 4e-4) pass.
+
+| | Model | Measured | Error | Limit |
+|---|---|---|---|---|
+| slope ratio `ww/uu` | 1.07 | 0.465 | +130% | 30% |
+| `d(uu+)/d ln y` | -0.286 | -0.907 | -68% | 40% |
+| `d(ww+)/d ln y` | -0.306 | -0.422 | -27% | 40% |
+
+Variants: ratio 1.00 to 1.04 for a lower home, a narrower birth and `c* = 3`; the slopes move between -0.14 and -0.65.
+- The plane wave's defect is gone in one sense: the foot now decays toward the wall (`rho_uu` falls from 0.62 at
+  `y/delta` = 0.15 to 0.12 at 0.042 and 0.03 at 0.01). But it decays too fast: a logarithmic `uu` needs a foot that
+  is flat in `y`, and this one falls roughly as `y`. So the model eddy has no logarithmic footprint at all.
+- The ratio is again 1. Three treatments of the foot (LOOPB2 plane wave at the home rate, 1.03; this one at the
+  local rate, 1.07; all variants) give `ww = uu` below the eddy.
+
+**Assumptions that broke.** (i) Y1 as applied to the foot: a rate proportional to the *local* shear damps the lower
+part of a large eddy at the rate of the small eddies living there (`d` grows as `1/y`), which contradicts "the rate
+belongs to the eddy". LOOPB2 used the home rate everywhere and had the opposite fault. (ii) Common to LOOPB2 and
+LOOPB4, and therefore the better-supported culprit for the ratio: **isotropic births** (W2/Y2). Where `v` is blocked
+there is no lift-up, the foot is the pressure-driven image field, and for births isotropic in direction that field
+has equal `u` and `w`. The measured factor of two in favour of `u` cannot come out of this model without births
+that prefer streamwise-elongated shapes, or a nonlinear term that is not a replacement by isotropic modes.
+The weak point named in the freeze (the window lies inside the birth envelope) is not the cause: the narrower
+birth gives 1.04.

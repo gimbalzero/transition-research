@@ -71,10 +71,48 @@ Each eddy has a home height and is seen below it as its exact blocked field. Pre
   (channel 5200) scored; pipe, Couette and boundary-layer files were not opened.
 - `I` carries an untraced factor of two (LOOP9). No subagent used: no replay, prior-art check or rival review.
 
+## Continuation (2026-12-13, at the coordinator's request): LOOPB3 PASS, LOOPB4 FAIL
+
+**LOOPB3 (frozen 98d5768): blind test of the wall-free state on unopened DNS. PASS, at the edge.** Exact: eddies
+larger than the wall distance add `uu`, `ww` and no `vv`, `-uv`; so `-uv/vv` belongs to the local eddies. Frozen
+prediction from the committed LOOP4 state, nothing rerun: `-uv/vv` = 0.698 in every log layer at every `Re_tau`.
+
+| Flow, `Re_tau` >= 900 | Sets | Mean | Error |
+|---|---|---|---|
+| Pipe, `Re_tau` 1117 to 12031 | 5 | 0.714 | +2.3% |
+| Boundary layer, 974 to 1272 | 5 | 0.708 | +1.4% |
+| Channel, 934 to 4179 | 3 | 0.746 | +6.9% |
+| Couette, 989 to 1975 | 3 | 0.761 | +9.0% |
+
+- Worst set 9.9% against a 10% limit; trend -0.021 per decade of `Re_tau` against a limit of 0.07. Meanwhile
+  `uu/q^2` rises by 0.053 per decade, as the reading expects (reported, not scored).
+- Limits: 15 of 16 values lie above the prediction (one-sided bias); Couette passes by 0.1 point; 0.70 is close to
+  the classical value, so this shows the wall-free state is not contradicted, not that it is needed.
+
+**LOOPB4 (frozen 98d5768): eddy localised in height, Orr-Sommerfeld/Squire operator on the measured mean profile of
+the 5200 channel, hand-over as a damping at the local rate. FAIL, not blind.** Self-checks pass (Orszag eigenvalue;
+wall-free limit within 1.8% of LOOP2; refinement 4e-4).
+
+| | Model | Measured | Limit |
+|---|---|---|---|
+| slope ratio `ww/uu` | 1.07 | 0.465 | 30% |
+| `d(uu+)/d ln y` | -0.286 | -0.907 | 40% |
+| `d(ww+)/d ln y` | -0.306 | -0.422 | 40% |
+
+- The foot now decays toward the wall, but roughly as `y`: too fast for a logarithmic `uu`. With the rate tied to
+  the local shear the lower part of a large eddy is destroyed at the rate of the small eddies there. LOOPB2 (home
+  rate everywhere) erred the other way. **Broke:** the rate of an eddy's foot; neither choice works.
+- The ratio is 1.0 to 1.07 in LOOPB2, LOOPB4 and every variant. Common cause, the better-supported one: **isotropic
+  births**. Where `v` is blocked the foot is the image field, which has `u = w` for births isotropic in direction.
+
+**Independent replay (one subagent, report stored verbatim in `REPLAY_REPORT.md`):** REPLAY_LINE
+
 ## What I would do next
 
-1. Freeze the reading above as a blind test: wall-free LOOP4 ratios for the active part, on unopened pipe, Couette
-   and boundary-layer DNS, using `vv` and `-uv` (free of the logarithmic addition) and the Reynolds-number trend.
-2. Replace the plane wave by a mode localised in height, solved in the real `1/y` shear (the Orr-Sommerfeld/Squire
-   operator of `fp2` on a log profile gives this without a new assumption), and redo LOOPB2's slope ratio.
-3. Quote no Karman constant until eddy size is carried (LOOP13) and its spectrum is computed, not assumed.
+1. Births that are not isotropic: derive the shape of a new eddy near a wall (the stress-projected births of LOOP8,
+   or birth vorticity aligned by the local shear) and re-test the slope ratio; this is the one fault common to
+   LOOPB2 and LOOPB4.
+2. Give each eddy one rate over its whole height (its home rate) inside the LOOPB4 operator, in place of the local
+   rate: a non-local damping, still linear, no new number.
+3. Explain the one-sided bias of LOOPB3 (+1 to +10%, largest in Couette flow) before using 0.698 for anything.
+4. Quote no Karman constant until eddy size is carried (LOOP13) and its spectrum is computed, not assumed.
