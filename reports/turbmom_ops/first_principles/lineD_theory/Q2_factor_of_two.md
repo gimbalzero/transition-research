@@ -6,10 +6,11 @@ verbatim in `agent_report_lra_factor_sources.md`.
 
 ## Answer
 - **The response equation of the LRA has a factor 2 that equations (21) and (23) of Yoshida, Ishihara & Kaneda (2003)
-  do not show as printed.** LOOP9's reduction of the printed equation was correct; the printed equation is short.
+  do not show as printed, in the convention `<u_i u_j> = int d^3k Q_ij`** (hedged after the independent check: a
+  different normalisation of `Q` in that paper, not identified, could carry it; see Corrections below). LOOP9's reduction of the printed equation was correct; in that convention the printed equation is short.
 - **Correct values:** `I = integral of g d(xi) = 1.187` (in `xi = tau eps^(1/3) k^(2/3)`, with `K_o = 1.72`), and
-  **`K_o = 1.72`** (my reduction gives 1.722; Gotoh & Kaneda 2023 give 1.73 from the same equations). Long-time decay
-  rate of the response `g -> exp(-2.07 xi)`.
+  **`K_o = 1.72`** (my reduction gives 1.722; Gotoh & Kaneda 2023 give 1.73 from the same equations). Decay rate of
+  the response at `xi_hat = 30`: 2.07 (not the asymptote, which is 2.16; see Corrections).
 - LOOP13 was scored with `I = 1.187`, which is the right one. Its unscored variant `I = 1.679` should be dropped.
 
 ## Where the factor comes from (step by step)
@@ -40,7 +41,7 @@ Lowest-order closure (Gaussian evaluation of the fourth moment).
    `A(x) = int_-1^1 (1 - mu^2)^2/(1 + x^2 - 2 x mu) dmu`, `I(z) = int_0^z g`.
    Scaling: `g(xi) = ghat((c K_o)^(1/2) xi)`, so `I = Ihat/(c K_o)^(1/2)` with `Ihat = 2.2023`.
 
-## Three independent confirmations
+## One blind test and two supporting consistencies (heading softened after the independent check)
 1. **The Kolmogorov constant (frozen test LOOPD1, PASS).** The single-time equation of the paper has the standard
    direct-interaction coefficients, so constant flux gives `K_o(c) = c^(1/3) Fhat^(-2/3)` with `Fhat` a pure number
    computed from `ghat`. Exactly one of `K_o(1)`, `K_o(2)` can be the published 1.72, since they differ by
@@ -85,3 +86,19 @@ the text). Wanted, not read: Kaneda (1981) J. Fluid Mech. 107, 131; Kaneda (1986
 (1987) Phys. Fluids 30, 2672; Kida & Goto (1997) J. Fluid Mech. 345, 307; Kaneda (2007) Fluid Dyn. Res. 39, 526;
 Kaneda, Ishihara & Gotoh (1999) Phys. Fluids 11, 2154. Andre & Lesieur (1977) J. Fluid Mech. 81, 187 (the 2.76,
 quoted from memory, not read).
+
+## Corrections after the independent check (`agent_report_check_Q2_factor_of_two.md`, stored verbatim)
+The checker re-derived steps 1-6 on paper and recomputed with its own code at two resolutions: `Ihat = 2.2022`,
+`I(K_o = 1.72) = 1.1874`, `Fhat = 0.62566-0.62569`, `K_o(2) = 1.7223`, `K_o(1) = 1.3670`; `fpD1` rerun byte-identical
+to its log. Verdict: AGREE with the derivation and the numbers. Corrections accepted:
+1. The "long-time decay rate 2.07" was the value at `xi_hat = 30`; the asymptote is `(3/8) Ihat B(0) = 1.1636` in hat
+   units, i.e. 2.16 at `K_o = 1.72`, approached as `1/xi`, so `g` is not a pure exponential. `I` and `K_o` unaffected.
+2. "The printed equation is short" holds in the convention `<u_i u_j> = int d^3k Q_ij`, `E = 4 pi k^2 Q`, which I
+   attributed to the 2003 paper without quoting its equation numbers. The group uses other normalisations elsewhere
+   (Gotoh & Kaneda 2023: `Q_ij = P_ij Q/2`). What is established is that the equations actually solved have `c = 2`
+   in that convention; whether the 2003 page is a misprint or uses an unidentified convention is open.
+3. "Three independent confirmations" overstated: the figure match is not blind and tests only `c K_o`; the flux test
+   rests on a transfer form written from memory; the 2023 kernel is a reading not re-verified by the checker.
+4. Unexplained 0.5% gap: Gotoh & Kaneda (2023) give 1.73, this reduction 1.722.
+5. Timing: the freeze (6c345f9) preceded the run commit (862bb24) by 135 s; git cannot show that the script did not
+   exist in draft. The criterion was convention-free and fixed in the freeze.
