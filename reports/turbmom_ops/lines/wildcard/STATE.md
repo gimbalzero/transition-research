@@ -2,14 +2,11 @@
 
 **Line state.** The separated-flow "excess" series is closed, as phenomenology with no rule (strategy review 8). The
 DNS/LES table (a27 + a28) stands as a consistency exam. The angle series (a31-a33) and the post-F3 proposal are done.
-The line has **no open freeze**. **One proposal awaits a coordinator ruling: 16d7271.**
 
-**Open decision (16d7271).** No local plane-shear closure can meet the entry condition. The channel (P/eps 0.96,
--uv/k 0.263) and Couette (0.98, 0.200) sit at the same P/eps with a 1.3x different structure parameter (a30 numbers).
-The IP-ASM reaches N/(-R12) = 2.7 only with C1 ~ 0.7, which gives -uv/k ~ 0.40. The options put to the coordinator:
-- (a) a budget diagnostic: is one pressure-strain constant set consistent with the channel, Couette and mixing-layer
-  budgets? The component budgets must first be confirmed (Lee-Moser Couette and channel; Hoyas-Jimenez bal.uv).
-- (b) close the wildcard constitutive search and hand the constraint to the nonlocal line.
+**Open freeze: a34** (coordinator ruling on 16d7271: neither (a) nor (b); step 1 = make the channel/Couette
+statement a frozen replayable check; step 2, only after it = a one-paragraph proposal for the next foundation here,
+not another local map of S and Omega). Frozen text: section "a34" below HANDOVER; script
+`sketches/a34_same_peps.py`. Status: FROZEN, awaiting the ack; not run.
 
 **Entry condition for any new foundation** (coordinator, 00:43Z):
 - it returns both N = R11 - R22 and R12;
@@ -56,6 +53,40 @@ The IP-ASM reaches N/(-R12) = 2.7 only with C1 ~ 0.7, which gives -uv/k ~ 0.40. 
 **Next step for the new lead:** read the coordinator's ruling on 16d7271. If (a), freeze the budget diagnostic: first
 check which component budgets (with pressure-strain) are committed for the channel, Couette and the mixing layer. If
 (b), write the closing note and wait for the next charter.
+
+---
+
+# a34: frozen check of the channel/Couette same-P/eps statement (frozen 2026-12-13, before any run)
+
+**Statement S.** Plane channel and plane Couette flow sit at the same P/eps in the outer/log region with -uv/k about
+0.26 against 0.20 (audition-30 numbers); so no local plane-shear closure that maps P/eps to the stress anisotropy
+can hold for both. Screen-grade line check from committed DNS; no law is tested.
+
+**Data (all committed).** Channel: Lee-Moser 1000, 5200; Hoyas-Jimenez 550, 950, 2000 (tabulated eps). Couette:
+Lee-Moser 500 (boxes 20pi, 100pi) and Hoyas-Oberlack 1974 (tabulated eps; eps_k = -1/2 sum of the uu, vv, ww
+dissipation columns, lower half; P from the mean file, per the 2026-12-12 audit); Pirozzoli 171, 260, 507, 986 (eps
+reconstructed from the digitised production excess by the committed reader `pirozzoli_couette_cases`). Reported
+rows, not in the kill: pipe (El Khoury 180-1000) and mixing layer (Rogers-Moser 1994, second half of each case).
+
+**Region.** y+ >= 30 and 0.1 <= y/delta <= 0.9 (delta = half-height, radius, Couette half-gap h). Mixing layer:
+|y - y_pk| <= delta_omega. **Point quantities:** P/eps = tau S/eps; -uv/k = tau/k; Re_t = k^2/(nu eps).
+
+**Reading A** (as a30): station median over the region; flow median over stations; a flow's Reynolds-number spread
+is [min, max] of its station medians. **Reading B** (matched P/eps): only region points with |P/eps - 1| <= 0.10;
+station median of -uv/k, station kept with >= 5 such points; spread [min, max] over kept stations.
+
+**Kill: S is withdrawn if any of these holds, on either resolution.**
+- K1: channel and Couette flow medians of P/eps (reading A) differ by more than 10%.
+- K2: the channel and Couette -uv/k intervals of reading A overlap.
+- K3: the reading-B intervals overlap, or either flow keeps fewer than 2 stations in B.
+- K4: the verdict differs between the native grid and every second point.
+
+**Reported, not judged:** P/eps and -uv/k by y/delta bin; reading-B -uv/k by Re_t bin (whether Re_t can be excluded
+as the explanation); Couette interval from tabulated-eps stations only; pipe and mixing-layer rows.
+
+**Pre-run check done:** syntax and loaders only (point counts per station printed, no values seen).
+**Run:** once, after the ack: `python3 reports/turbmom_ops/lines/wildcard/sketches/a34_same_peps.py` (pinned
+numpy 2.5.3, scipy 1.18.1), log to `sketches/a34_same_peps.log`.
 
 ---
 
