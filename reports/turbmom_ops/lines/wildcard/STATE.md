@@ -16,9 +16,19 @@ KA x, K-res -)".
 - Screen-grade: vv/(-uv) is 1.25-1.39 across channel, Couette and pipe in the log band. Kernel KP5 is not built.
 - Ruling (main 722011c): fact 53, screen-grade, not a ledger negative.
 
-**Turnover charter: backlog I23** (KES; main 115fc04; scout_2026-12-13 Charter 1; rated N1, the Couette two-wall
-part N2). It is auditioned as the published Perry-Marusic model. **a36 kill test FROZEN** (section "a36"; script
-`sketches/a36_kes.py`), awaiting the ack. Not run.
+**Turnover charter I23 (KES), a36 kill test: DIES** (frozen 9bc61ac, ACK 01:23Z, run once; log
+`sketches/a36_kes.log`). Verdict: "FROZEN-RULE VERDICT: I23 (KES, published Perry-Marusic eddy) DIES (native a/b
+True/True, check a/b True/True, K-ill False, K-res False)". All of (i)-(iv) fail under both regularisations.
+- Couette/channel N/k: model 0.30 (a) and 0.63 (b), against 1.84-1.92 measured. The ordering is reversed.
+- vv/k ratio: model 1.07 and 1.17, against 0.59-0.62 measured.
+- uu+ increment from Re_tau 1000 to 5200: model +0.25 to +0.31, against +0.578 from the DNS.
+- Hoyas-Oberlack N/k ratio: model 0.25 and 0.75 (needed >= 1.4).
+- Broken assumption: the superposition of one attached-eddy family, with the same-sign top family in Couette, sets
+  the normal-stress partition. It makes Couette more isotropic than the channel, opposite to the data.
+- Disclosed: (b)'s lambda rule hit the grid floor (residual 0.04-0.055 > 0.03 at the smallest lambda), and (a)
+  fails K-fit. The verdict is the same either way.
+- **Project paused by the owner for a hand-over (02:00Z).** Start nothing new. The next lead waits for the
+  coordinator.
 
 **Entry condition for any new foundation** (coordinator, 00:43Z):
 - it returns both N = R11 - R22 and R12;
@@ -57,7 +67,7 @@ ahead, ask for the prior-art/novelty check before any sketch.
 
 ---
 
-# a36: I23 kill test, frozen 2026-12-13 before any run (sketch lane, screen-grade)
+# a36: I23 kill test, frozen 2026-12-13 at 9bc61ac (sketch lane, screen-grade). RESULT: DIES (HANDOVER)
 
 **What is tested.** The published Perry-Marusic attached-eddy model, applied to channel and Couette:
 - eddy as in Nickels & Marusic 2001 (JFM 448, p. 376, fig. 6b): two rods, (0, ±0.8, 0) to (1, 0, 1), Gaussian cores;

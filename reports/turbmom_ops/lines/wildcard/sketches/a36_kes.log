@@ -1,0 +1,47 @@
+python 3.13.18, numpy 2.5.3, scipy 1.18.1
+
+=== native dx 0.05 h ===
+  kernels Re_tau 501: 118 s
+  kernels Re_tau 503: 99 s
+  kernels Re_tau 1001: 106 s
+  kernels Re_tau 1975: 102 s
+  kernels Re_tau 5186: 100 s
+  [a] ch1000      fit residual 0.108 (H_c index 27/30); model -uv+ at y/delta 0.2 0.812
+  [a] ch5200      fit residual 0.089 (H_c index 30/30); model -uv+ at y/delta 0.2 0.795
+  [a] lmcou020PI  fit residual 0.178 (H_c index 30/30); model -uv+ at y/delta 0.2 1.151
+  [a] lmcou100PI  fit residual 0.178 (H_c index 30/30); model -uv+ at y/delta 0.2 1.151
+  [a] ho1974      fit residual 0.201 (H_c index 30/30); model -uv+ at y/delta 0.2 0.987
+  [a] (i) N/k ratio 0.303 (n 847) FAIL | (ii) vv/k ratio 1.074 FAIL | (iii) uu+ increment model +0.307 DNS +0.578 FAIL | (iv) HO N/k ratio 0.254 (n 810) FAIL
+  [a] N/k <= 0 at matched points: True; K-fit (residual > 0.10): True; -> DIES
+  [b] ch1000      fit residual 0.055 (lambda 1.0e-08 (smallest; residual above 0.03)); model -uv+ at y/delta 0.2 0.785
+  [b] ch5200      fit residual 0.041 (lambda 1.0e-08 (smallest; residual above 0.03)); model -uv+ at y/delta 0.2 0.798
+  [b] lmcou020PI  fit residual 0.048 (lambda 1.0e-08 (smallest; residual above 0.03)); model -uv+ at y/delta 0.2 0.920
+  [b] lmcou100PI  fit residual 0.048 (lambda 1.0e-08 (smallest; residual above 0.03)); model -uv+ at y/delta 0.2 0.920
+  [b] ho1974      fit residual 0.040 (lambda 1.0e-08 (smallest; residual above 0.03)); model -uv+ at y/delta 0.2 0.993
+  [b] (i) N/k ratio 0.632 (n 847) FAIL | (ii) vv/k ratio 1.167 FAIL | (iii) uu+ increment model +0.247 DNS +0.578 FAIL | (iv) HO N/k ratio 0.751 (n 810) FAIL
+  [b] N/k <= 0 at matched points: False; K-fit (residual > 0.10): False; -> DIES
+
+=== check dx 0.025 h ===
+  kernels Re_tau 501: 486 s
+  kernels Re_tau 503: 499 s
+  kernels Re_tau 1001: 514 s
+  kernels Re_tau 1975: 440 s
+  kernels Re_tau 5186: 414 s
+  [a] ch1000      fit residual 0.108 (H_c index 27/30); model -uv+ at y/delta 0.2 0.812
+  [a] ch5200      fit residual 0.089 (H_c index 30/30); model -uv+ at y/delta 0.2 0.795
+  [a] lmcou020PI  fit residual 0.178 (H_c index 30/30); model -uv+ at y/delta 0.2 1.151
+  [a] lmcou100PI  fit residual 0.178 (H_c index 30/30); model -uv+ at y/delta 0.2 1.151
+  [a] ho1974      fit residual 0.201 (H_c index 30/30); model -uv+ at y/delta 0.2 0.987
+  [a] (i) N/k ratio 0.303 (n 847) FAIL | (ii) vv/k ratio 1.074 FAIL | (iii) uu+ increment model +0.307 DNS +0.578 FAIL | (iv) HO N/k ratio 0.254 (n 810) FAIL
+  [a] N/k <= 0 at matched points: True; K-fit (residual > 0.10): True; -> DIES
+  [b] ch1000      fit residual 0.055 (lambda 1.0e-08 (smallest; residual above 0.03)); model -uv+ at y/delta 0.2 0.785
+  [b] ch5200      fit residual 0.041 (lambda 1.0e-08 (smallest; residual above 0.03)); model -uv+ at y/delta 0.2 0.798
+  [b] lmcou020PI  fit residual 0.047 (lambda 1.0e-08 (smallest; residual above 0.03)); model -uv+ at y/delta 0.2 0.920
+  [b] lmcou100PI  fit residual 0.048 (lambda 1.0e-08 (smallest; residual above 0.03)); model -uv+ at y/delta 0.2 0.920
+  [b] ho1974      fit residual 0.040 (lambda 1.0e-08 (smallest; residual above 0.03)); model -uv+ at y/delta 0.2 0.993
+  [b] (i) N/k ratio 0.632 (n 847) FAIL | (ii) vv/k ratio 1.167 FAIL | (iii) uu+ increment model +0.245 DNS +0.578 FAIL | (iv) HO N/k ratio 0.751 (n 810) FAIL
+  [b] N/k <= 0 at matched points: False; K-fit (residual > 0.10): False; -> DIES
+
+  K-ill (a vs b): clear; K-res (dx): clear
+
+FROZEN-RULE VERDICT: I23 (KES, published Perry-Marusic eddy) DIES (native a/b True/True, check a/b True/True, K-ill False, K-res False)
