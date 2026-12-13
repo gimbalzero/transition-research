@@ -1,0 +1,6 @@
+base: 512 directions, 81 bins of width 0.1725, 30 catalyst groups, 224 group offsets, eta (phi = 1) 6.3679, group trace error 2.1e-07
+      bracket 0.0991:+0.0328 0.1189:-0.0508
+   iteration 1: max |phi_new - phi| 0.1188; growth 0.1046, P/eps 1.871, S q2/eps 16.28, uu vv ww -uv 0.495 0.194 0.311 0.115, peak kappa 0.324, comp 1.762, identity 0.1073, low 1.6e-13, eigenvalue 1.00002+0.0e+00i, min eta 0.000
+      bracket 0.0828:+0.1216 0.0994:-0.0029
+   iteration 2: max |phi_new - phi| 0.0747; growth 0.0988, P/eps 1.803, S q2/eps 15.93, uu vv ww -uv 0.491 0.196 0.313 0.113, peak kappa 0.324, comp 1.783, identity 0.1012, low 5.9e-14, eigenvalue 1.00001+0.0e+00i, min eta 0.000
+STOPPED at the owner's request to finish (session end), 13:04 UTC

@@ -1,0 +1,8 @@
+t3: 512 directions, 81 bins of width 0.1725, 30 catalyst groups, 224 group offsets, eta (phi = 1) 6.3679, group trace error 2.1e-07
+      bracket 0.1000:+0.3547 0.2000:-0.0587
+t3: growth 0.1481, P/eps 2.462, S q2/eps 19.40, uu vv ww -uv 0.482 0.209 0.308 0.127, peak kappa 0.272, comp 1.822, identity 0.1512, low 1.5e-07, eigenvalue 1.00000+0.0e+00i, min eta 0.519
+self-check T3 (phi = 1 reproduces LOOPA2 base within 0.5%): PASS
+
+real	27m3.798s
+user	103m20.565s
+sys	0m33.589s
