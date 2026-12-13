@@ -245,3 +245,31 @@ tried, `-uv/q2` tops out at 0.114 to 0.127 against a measured 0.156. Four differ
 the same ceiling, which points away from the scrambling and towards what all four share: the lumping of all eddy
 sizes, the neglect of viscosity acting differently on different sizes, or the comparison itself (a long-time
 inviscid state against a DNS at low Reynolds number that is still evolving).
+
+## The committed LOOP4 state against a wind-tunnel shear flow at higher Reynolds number: PASS (2026-12-13)
+
+Frozen in `LOOP10_FREEZE.md` (145c47d) before the rows of the file were read; scored by `fp14_high_re_shear.py/.log`
+against Tavoularis & Corrsin (1981), `data/homogeneous_shear_tavoularis_corrsin1981`. No model was rerun: the
+prediction is the LOOP4 state committed earlier (689b8c1), which has no measured input and no fitted number.
+
+| Quantity | LOOP4 | Measured (last three stations) | Error |
+|---|---|---|---|
+| uu/q2 | 0.511 | 0.526 | -3% |
+| vv/q2 | 0.182 | 0.188 | -3% |
+| ww/q2 | 0.306 | 0.287 | +7% |
+| correlation coefficient -uv/(u'v') | 0.416 | 0.444 | -6% |
+
+Criterion: all four within 15%. The implied `-uv/q2` is 0.139 measured against 0.127 predicted (-9%). LOOP2
+(uniform rate) is outside 15% on `vv` (-17%).
+
+What this supports: much of the 19% "shortfall" in shear stress against the DNS was the low Reynolds number of
+that DNS. Against the higher-Reynolds-number experiment the inviscid LOOP4 state is within 7% on every scored
+quantity. The pattern noted under LOOP8 should be read with this in mind.
+
+Limits:
+- One more flow of the same kind (straight uniform shear). No wall, no other mean deformation.
+- I declared a textbook memory of roughly these values before opening the file; the rows themselves were unseen.
+- The rate in LOOP4 is still chosen by maximum growth, the rule that failed for destabilising curvature (LOOP6).
+  Agreement on straight shear does not rescue that rule.
+- Three stations of one experiment; no measurement uncertainty is given in the file.
+- Prior art for the LOOP4 form is being checked and is not yet in.
