@@ -469,3 +469,36 @@ value). In a long logarithmic layer the eddy-induced pressure terms are then fix
 (`1 - g` for `-uv`). The unknown moves from pressure terms to the shape and size distribution of the stress-carrying
 eddies; the amount of missing information is unchanged. No number is predicted. No spectra in the repository to
 evaluate `g`. Classical pieces; not new.
+
+## LOOP14 outcome (`LOOP14_FREEZE.md`, `fp19_wall_size.py`): FAIL
+A result about the hand-over model, not a step of the first-principles record. The stationarity condition has no root
+in the frozen range of `Y` (0.5 to 16): the largest eigenvalue stays below one (0.09 to 0.83), at the scored grid, at
+half bin width and at the finer direction grid with half step. The wall-free self-check passes (0.9996). Trials seen
+before the frozen run put the root between `Y` = 16 and 64, a Kármán constant of 0.02 to 0.06 against 0.38 to 0.41.
+Assumption that broke: the size-carrying replacement model itself (too little shear stress, as in LOOP13).
+
+## The eddy-shape measurement (`SHAPE_FREEZE.md`, `fp24_shape_extract.py`, `fp25_shape_score.py`): FAIL as frozen
+Measured from the two-dimensional spectra of three channel simulations (Re_tau 547, 934, 2003), no model. Both
+self-checks pass (spectrum sums within 1.9% of the committed profiles on the window planes; dropping the highest
+quarter of wavenumbers changes nothing above 0.5%). Convention settled on `uu` of one plane as frozen: weight one per
+stored mode.
+
+Spread over the seven window planes: `a_vv` 11.8% (limit 10), `a_uv` 12.3% (limit 10), `m_vv` 40.2% (limit 20),
+`m_uv` 18.0% (limit 20, the one pass). So the shape function is not one universal function over the frozen window.
+
+What the numbers show (readings after the fact, not scored):
+- The eddies that carry the shear stress nearly are universal. At Re 2003, from y+ 100 to 600, `a_uv` stays within
+  0.134 to 0.143 and `m_uv` within 1.9 to 2.4 (a wavelength of about three wall distances). Their spread in the
+  window comes from the lowest Reynolds number (0.148 at 547 against 0.134 at 2003 at the same y+).
+- The cross-stream energy is not. `m_vv` rises steadily with height (3.6 to 6.9 at Re 2003) and is the same at the
+  same y+ in all three simulations (3.9, 3.7, 3.6 at y+ 100): its size is tied to viscous units as well as to wall
+  distance, because much of `vv` sits in small eddies that carry no stress. `a_vv` moves the same way (0.37 to 0.42).
+- All shapes are far from shapeless: `a_uv` about 0.14 and `a_uu` about 0.17 against 0.5 for no preferred direction
+  (the carriers are long in the stream direction); `a_ww` about 0.5.
+
+Assumption that broke: that `vv` and `-uv` are carried by one population of eddies scaling on wall distance alone.
+Consequence for the give-back formula: the weight that matters there should be taken over the stress carriers, not over
+all of `vv`. Limits: one flow type; the wall-normal wavenumber is not in these spectra, so `g` itself (which needs
+`k_x^2/k^2` in three dimensions) is still not evaluated; the logarithmic layer at these Reynolds numbers is short.
+The stream-elongated, wall-attached shape of the stress carriers is well known (Townsend; del Álamo et al. 2004); the
+measurement is not new.

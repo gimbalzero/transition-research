@@ -1,0 +1,52 @@
+fp25: wall-parallel eddy-shape measures from the Hoyas-Jimenez two-dimensional spectra (no model)
+a = energy-weighted mean of kx^2/(kx^2+kz^2); m = y times the median wall-parallel wavenumber
+
+  Re  pl  y/h    y+   in  |  a_vv   a_uv   a_uu   a_ww  |  m_vv   m_uv   m_uu   m_ww
+  550   8 0.1895   104  yes |  0.369  0.148  0.191  0.517 |   3.93   2.29   1.66   2.42
+  550   9 0.3016   165  no  |  0.404  0.169  0.199  0.541 |   4.91   2.72   2.11   3.20
+  950   8 0.1068   100  yes |  0.365  0.138  0.180  0.498 |   3.72   2.07   1.28   2.06
+  950   9 0.1596   149  yes |  0.397  0.151  0.184  0.523 |   4.40   2.24   1.49   2.59
+  950  10 0.2117   198  no  |  0.409  0.155  0.186  0.536 |   4.97   2.40   1.70   3.01
+ 2000   8 0.0500   100  yes |  0.367  0.134  0.165  0.472 |   3.63   1.92   0.89   1.67
+ 2000   9 0.0755   151  yes |  0.396  0.142  0.166  0.496 |   4.20   1.96   1.01   2.07
+ 2000  10 0.0997   200  yes |  0.405  0.141  0.166  0.508 |   4.63   2.00   1.09   2.36
+ 2000  11 0.1491   299  yes |  0.411  0.138  0.167  0.523 |   5.34   2.09   1.29   2.84
+ 2000  12 0.2014   404  no  |  0.414  0.137  0.169  0.534 |   5.95   2.17   1.48   3.25
+ 2000  13 0.2995   600  no  |  0.419  0.143  0.175  0.546 |   6.92   2.44   1.82   3.91
+
+Self-check 1: spectrum sum against the committed profile value (limit 2%)
+  Re 550 plane 8 (window): uu +0.76% vv +0.54% ww +1.50% uv +0.14%
+  Re 550 plane 9 (outside): uu +1.00% vv +0.85% ww +1.87% uv +0.37%
+  Re 950 plane 8 (window): uu +0.69% vv +0.54% ww +1.39% uv +0.01%
+  Re 950 plane 9 (window): uu +0.67% vv +0.77% ww +1.93% uv -0.05%
+  Re 950 plane 10 (outside): uu +0.61% vv +1.00% ww +2.23% uv -0.06%
+  Re 2000 plane 8 (window): uu -0.12% vv +0.08% ww -0.07% uv +0.12%
+  Re 2000 plane 9 (window): uu -0.25% vv +0.12% ww -0.08% uv +0.13%
+  Re 2000 plane 10 (window): uu -0.28% vv +0.14% ww -0.07% uv +0.13%
+  Re 2000 plane 11 (window): uu -0.29% vv +0.12% ww -0.05% uv +0.16%
+  Re 2000 plane 12 (outside): uu -0.27% vv +0.13% ww -0.03% uv +0.07%
+  Re 2000 plane 13 (outside): uu +0.19% vv +0.18% ww -0.10% uv +0.32%
+  worst in window 1.93%: PASS
+
+Self-check 2: change when the highest quarter of wavenumbers is dropped (limit 2%)
+  worst over all planes, a and m of vv and uv: 0.47%: PASS
+
+Frozen criterion: spread (max-min)/mean over the seven window planes; a within 10%, m within 20%
+  a_vv: mean 0.387, min 0.365, max 0.411, spread 11.8% (limit 10%): FAIL
+  m_vv: mean 4.266, min 3.630, max 5.344, spread 40.2% (limit 20%): FAIL
+  a_uv: mean 0.142, min 0.134, max 0.151, spread 12.3% (limit 10%): FAIL
+  m_uv: mean 2.080, min 1.918, max 2.292, spread 18.0% (limit 20%): pass
+  a_uu: mean 0.174, min 0.165, max 0.191, spread 14.6% (reported, not scored)
+  m_uu: mean 1.245, min 0.890, max 1.658, spread 61.7% (reported, not scored)
+  a_ww: mean 0.505, min 0.472, max 0.523, spread 10.1% (reported, not scored)
+  m_ww: mean 2.286, min 1.670, max 2.839, spread 51.1% (reported, not scored)
+
+Trend at fixed y+ = 100 (Re 550, 950, 2000) and at fixed Re 2000 (y+ 100 to 600):
+  a_vv at y+ 100: 0.369, 0.365, 0.367;  m_vv: 3.93, 3.72, 3.63
+  a_vv at Re 2000: 0.367, 0.396, 0.405, 0.411, 0.414, 0.419;  m_vv: 3.63, 4.20, 4.63, 5.34, 5.95, 6.92
+  a_uv at y+ 100: 0.148, 0.138, 0.134;  m_uv: 2.29, 2.07, 1.92
+  a_uv at Re 2000: 0.134, 0.142, 0.141, 0.138, 0.137, 0.143;  m_uv: 1.92, 1.96, 2.00, 2.09, 2.17, 2.44
+
+Isotropic reference for a in a plane: 0.5 for an axisymmetric (about y) spectrum.
+
+VERDICT: FAIL as frozen: not universal within the frozen limits (or a self-check failed)

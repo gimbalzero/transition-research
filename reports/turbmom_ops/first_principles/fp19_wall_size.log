@@ -1,0 +1,8 @@
+self-check, wall removed and lam = 0.0384: largest eigenvalue 0.9996: PASS
+scored: largest eigenvalue minus one against Y: 0.5:-0.914 1:-0.910 2:-0.859 4:-0.736 8:-0.526 16:-0.168
+   no root
+half bin width: largest eigenvalue minus one against Y: 0.5:-0.916 1:-0.912 2:-0.863 4:-0.741 8:-0.532 16:-0.175
+   no root
+23 x 45 directions, half step: largest eigenvalue minus one against Y: 0.5:-0.916 1:-0.912 2:-0.860 4:-0.741 8:-0.539 16:-0.195
+   no root
+VERDICT: FAIL
