@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D54",
  "coverage": {
   "status": "partial",
-  "missing": "the empirical verdict rows (added after the frozen run); the membership table of section 3 (paper only); judge review"
+  "missing": "the membership table of section 3 (paper only); the M2/M3 verdict lines and the reported pipe/boundary-layer rows (in the log, not listed as claims); judge review"
  },
  "claims": [
   {
@@ -130,6 +130,69 @@
    "id": "D54.T5",
    "kind": "assumption",
    "statement": "T5: the same-flow spread at matched state measures noise plus any non-class physics within one flow."
+  },
+  {
+   "id": "D54.O1",
+   "kind": "observation",
+   "statement": "At matched (Sk/eps within 5%, P/eps within 0.05) the Couette/channel N/k ratio on the counted blind HO2000 pairs is 1.48-1.53.",
+   "data": [
+    "data/wall_budget_dns/channel_lee_moser",
+    "data/channel_dns",
+    "data/couette_dns_lee_moser2018",
+    "data/couette_dns",
+    "data/couette_budget_hoyas2024"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d54_matched_state.log",
+     "match": "  D      M2 \\S+ +-> HO2000 +n +\\d+ \\(.*\\)  rho N/k (?P<v>{NUM})",
+     "count": 3,
+     "min": 1.47,
+     "max": 1.54
+    }
+   ]
+  },
+  {
+   "id": "D54.O2",
+   "kind": "observation",
+   "statement": "Couette-Couette controls at matched (Sk/eps, P/eps): rho 0.94-0.98 (box 20pi/100pi and Re_tau 500/2000).",
+   "data": [
+    "data/wall_budget_dns/channel_lee_moser",
+    "data/channel_dns",
+    "data/couette_dns_lee_moser2018",
+    "data/couette_dns",
+    "data/couette_budget_hoyas2024"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d54_matched_state.log",
+     "match": "  ctrl   M2 LMC500-\\S+ +-> \\S+ +n +\\d+ \\(.*\\)  rho N/k (?P<v>{NUM})",
+     "count": 3,
+     "min": 0.93,
+     "max": 0.99
+    }
+   ]
+  },
+  {
+   "id": "D54.O3",
+   "kind": "observation",
+   "statement": "E6 identity on the data: max relative residual of -uv/k - (P/eps)/sigma over all band points is at round-off.",
+   "data": [
+    "data/wall_budget_dns/channel_lee_moser",
+    "data/channel_dns",
+    "data/couette_dns_lee_moser2018",
+    "data/couette_dns",
+    "data/couette_budget_hoyas2024"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d54_matched_state.log",
+     "match": "max relative residual over all band points: (?P<v>{NUM})",
+     "count": 1,
+     "min": 0,
+     "max": 1e-12
+    }
+   ]
   }
  ]
 }

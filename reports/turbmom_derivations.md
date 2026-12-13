@@ -5376,7 +5376,7 @@ Evidence for δ_ω and θ_ml comes from the hump's reattachment end only. Three 
 excluded. The pressure
 gradient jointly is open."
 
-## D54 (2026-12-13). In fully developed plane parallel shear, can a closure whose Reynolds-stress anisotropy is a local function of (S, Ω, k, ε[, ν]) give both the channel's and plane Couette flow's normal stresses? Status: FROZEN (test frozen, not yet run on the blind cases). Class statement, not a law. Research session `research/turbmom-d54-class-statement`, from backlog carried fact 54 (scout 2026-12-13, anomaly A1). Nothing is proposed as a rule.
+## D54 (2026-12-13). In fully developed plane parallel shear, can a closure whose Reynolds-stress anisotropy is a local function of (S, Ω, k, ε[, ν]) give both the channel's and plane Couette flow's normal stresses? Status: PARTIAL at its frozen test (run once at 01:52 UTC after the coordinator's acknowledgement of freeze 8d6b5e9; `validation/turbmom_d54_matched_state.log`). The exact part stands. Empirically, every counted blind channel/Couette pair differs by ρ 1.48-1.96 at matched (σ, P/ε), above ln 1.25 and above the same-flow floor F = 0.243, but the three HO2000 pairs (ρ 1.48-1.53) do not clear the frozen 2F line, so the ν-free sub-class is not declared excluded; the class with Re_t is untested, because no cross-flow point pair matches Re_t within 10%. Class statement, not a law. Research session `research/turbmom-d54-class-statement`, from backlog carried fact 54 (scout 2026-12-13, anomaly A1). Nothing is proposed as a rule.
 
 **Statement, in its exact scope.**
 - **Exact part (§3, proved).** Let class C be the closures in which the anisotropy b_ij = ⟨u_iu_j⟩/(2k) − δ_ij/3 at
@@ -5679,4 +5679,66 @@ although Re_t changes by a factor of about 5 between them).
 
 ### 10. After the test
 
-(To be written after the single run on the blind cases.)
+Run once, unchanged, at 2026-12-13 01:52 UTC on the freeze commit's script (the coordinator acknowledged 8d6b5e9;
+main was not fetched before the run, as the acknowledgement asked). Log: `validation/turbmom_d54_matched_state.log`.
+Two-resolution check: every counted row agrees within 2% between the native grid and every second point (frozen
+condition); the verdict is the same on both.
+
+**Frozen-rule verdict: PARTIAL** (ν-free sub-class [M2] PARTIAL; with Re_t [M3] PARTIAL). Neither sub-verdict is
+REFUTED.
+
+| Set (M2: σ within 5%, P/ε within 0.05) | pairs counted | ρ = (N/k)_Couette/(N/k)_channel | matched y/δ (channel / Couette) |
+|---|---|---|---|
+| semi-blind, LM1000/5200 × LMC500 (A1 replicated) | 4 of 4 | 1.84-1.92 | 0.10-0.75 / 0.52-0.94 |
+| D, channel × LMC500 (HJ950, HJ2000) | 4 of 6 (HJ550 × LMC500: 4-7 pairs, not counted) | 1.81-1.96 | 0.60-0.75 / 0.74-0.94 |
+| D_HO, channel × HO2000 (LM1000, LM5200, HJ2000) | 3 of 5 (HJ550, HJ950: no match) | 1.52, 1.53, 1.48 | 0.10-0.67 / 0.52-0.95 |
+| controls, Couette × Couette | 3 of 3 | 0.94-0.98 (box 20π/100π: 0.982) | |
+| controls, channel × channel | 10 of 10 | 0.84-1.28; eight within 0.95-1.05 | |
+
+- **M2.** F = max |ln ρ| over the 13 counted controls is 0.243, set by one pair, LM5200 → HJ550 (ρ 1.275, 19
+  distinct HJ550 points, Re_t 6012 against 288). The next is HJ550 → HJ2000 (0.172); the other eleven are ≤ 0.062.
+  The STANDS line, max(2F, ln 1.25) = 0.487, is cleared by the four LMC500 pairs (0.595-0.674) and missed by the three
+  HO2000 pairs (0.390-0.428). The REFUTED line, median ≤ max(F, ln 1.10) = 0.243, is not met (median 0.595). So:
+  PARTIAL. Every counted decisive pair has |ln ρ| above the floor F and above ln 1.25.
+- **M3.** No cross-flow pair matches: at matched (σ, P/ε) the Couette points have Re_t 3500-12500 and the channel
+  points 400-6500, and no point pair lies within 10%. Only two controls count (LM1000 → HJ950, 0.953; Couette boxes,
+  0.983). The class with Re_t is **not tested** by these data (§8 anticipated this).
+- **Prediction** (band [1.4, 2.4] for the counted D pairs): held, 1.48-1.96. The Couette ratio falls with Couette
+  Reynolds number (LMC500 1.81-1.96, HO2000 1.48-1.53; Couette-Couette control LMC500 → HO2000 0.94-0.95).
+- **Identity (E6).** −uv/k − (P/ε)/σ: maximum relative residual 4e-16. In M2 the −uv/k ratios are 0.91-0.99, inside
+  the tolerance band 0.79-1.23, as E6 requires.
+- **Where the matched points are.** Channel points at matched state sit in the outer layer (y/δ about 0.6-0.75 for
+  most pairs); Couette points in the core (y/δ 0.75-0.95). The matched set is narrow in y/δ, and the HO2000 rows rest
+  on few distinct points (LM1000 → HO2000: 4 channel points).
+
+**Reported rows (not in the verdict).**
+- M1 (σ alone): the −uv/k ratio Couette/channel is 0.78-0.89 on all 11 decisive pairs. Read with E6, members of C
+  that do not use P/ε disagree with the data already through b12. No same-flow M1 floor was frozen, so this is a
+  reading, not a test.
+- Pipe (El Khoury). Pipe 550 and 1000 against the channels: ρ 0.94-1.28 (pipe 1000: 0.97-1.00). Pipe 180 and 360
+  against the channels: ρ 1.11-1.76, and pipe 180 → 1000 within the pipe: 0.55, with Re_t 135-230. So at low Re_t
+  the same σ and P/ε carry a large Re_t effect, in one flow. Couette against pipe 550/1000: ρ 0.40-0.46.
+- Sillero boundary layer against the channels: ρ 0.78-0.96 (M2), 0.76-0.90 (M3). Not parallel; reported only.
+
+**Post hoc (not evidence, not frozen).**
+- The floor that blocks STANDS comes from the lowest-Re channel (HJ550, Re_t about 300), which also behaves like the
+  low-Re pipe. A floor from the pairs with Re_t > 500 on both sides would be 0.062, and all seven counted D pairs
+  would clear 2F. That rule was not frozen and is not adopted here.
+- Against Re_t as the explanation: across the channels, at matched (σ, P/ε), Re_t runs 900-6500 with ρ 0.98-1.05
+  (LM1000 → LM5200: 1.007 at Re_t 915 against 6442), while the Couette points at Re_t 3500-12500 differ by 1.5-1.9. A
+  ν-dependent member would need N/k to jump between Re_t of the channel and Couette ranges that overlap. This
+  argument uses no M3 match and is not a test of the class with Re_t.
+
+**What this changes.**
+- The exact part (§3) is unaffected.
+- The A1 gap replicates on new channel data (HJ950, HJ2000) and on a new Couette (HO2000), smaller at higher Couette
+  Re (1.5 rather than 1.85). It does not reach the frozen exclusion line for the ν-free sub-class, because the floor is
+  set by a low-Re channel.
+- Ledger reading, for the coordinator: "at matched (Sk/ε, P/ε), channel and Couette N/k differ by 1.48-1.96 on seven
+  counted blind pairs, above every same-flow pair except two involving HJ550; the ν-free class C is not declared
+  excluded at D54's frozen 2F line; the class with Re_t is untestable with committed parallel-flow DNS (no
+  cross-flow Re_t match)."
+- No assumption of a law broke; the test's own assumption T5 (the floor measures noise) is the one strained: the
+  same-flow spread includes a real low-Re_t effect, which made the floor large.
+- What would settle it: a Couette DNS at Re_τ about 500-1000 with budgets in a box as long as LM's (to vary Re_t at
+  fixed geometry), or a channel at Re_τ ≥ 10⁴ (to reach the Couette Re_t at matched state).

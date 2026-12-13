@@ -1,0 +1,218 @@
+python 3.13.18, numpy 2.5.3
+self-test: synthetic rho 1.7 recovered exactly; Re_t mismatch removes M3 pairs: ok
+
+case points in band (native | every second point), y/delta and y+ ranges of the band
+  LM1000        channel  n 172 |  86   y/delta 0.101-0.947   y+   101.5-  947.6
+  LM5200        channel  n 536 | 268   y/delta 0.100-0.949   y+   519.5- 4922.2
+  HJ550         channel  n  87 |  43   y/delta 0.101-0.939   y+    55.4-  513.2
+  HJ950         channel  n 130 |  65   y/delta 0.103-0.943   y+    96.3-  880.5
+  HJ2000        channel  n 235 | 118   y/delta 0.102-0.947   y+   204.5- 1897.5
+  LMC500-20pi   Couette  n  85 |  42   y/delta 0.102-0.943   y+    51.1-  474.1
+  LMC500-100pi  Couette  n  85 |  42   y/delta 0.102-0.943   y+    51.0-  472.9
+  HO2000        Couette  n 235 | 118   y/delta 0.102-0.947   y+   201.5- 1870.1
+  EK180         pipe     n  81 |  40   y/delta 0.166-0.937   y+    30.0-  169.7
+  EK360         pipe     n 175 |  88   y/delta 0.101-0.939   y+    36.6-  339.1
+  EK550         pipe     n 297 | 149   y/delta 0.101-0.949   y+    55.3-  522.0
+  EK1000        pipe     n 537 | 268   y/delta 0.100-0.948   y+   100.2-  946.7
+  SJM4000       BL       n 152 |  76   y/delta 0.103-0.945   y+   134.2- 1235.4
+  SJM6500       BL       n 207 | 103   y/delta 0.101-0.946   y+   201.3- 1881.7
+
+identity -uv/k = (P/eps)/sigma, max relative residual over all band points: 4.2e-16
+  so in M2 the -uv/k ratio is fixed to within the match tolerances (at P/eps >= 0.3: 0.794-1.225)
+
+=== matching M2 ===
+  controls (same flow; noise floor)
+  ctrl   M2 LM1000        -> LM5200        n 7632 (172,396)  rho N/k 1.007 [half 1.007] range 0.84-1.07 |ln| 0.007  vv/k 1.002 uu/k 1.007 ww/k 0.970 -uv/k 0.940  sigma 3.77 P/eps 0.99 Re_t 915/6442  y/d 0.10-0.95/0.25-0.95  COUNTS
+  ctrl   M2 LM1000        -> HJ550         n  395 ( 76, 87)  rho N/k 1.016 [half 1.007] range 0.89-1.34 |ln| 0.016  vv/k 0.946 uu/k 0.990 ww/k 1.058 -uv/k 1.082  sigma 3.47 P/eps 0.90 Re_t 1021/394  y/d 0.49-0.94/0.10-0.94  COUNTS
+  ctrl   M2 LM1000        -> HJ950         n 5085 (171,130)  rho N/k 0.982 [half 0.982] range 0.85-1.17 |ln| 0.018  vv/k 1.009 uu/k 0.991 ww/k 1.010 -uv/k 1.029  sigma 3.80 P/eps 1.01 Re_t 1021/845  y/d 0.10-0.95/0.10-0.94  COUNTS
+  ctrl   M2 LM1000        -> HJ2000        n 5151 (172,187)  rho N/k 1.038 [half 1.037] range 0.87-1.11 |ln| 0.037  vv/k 0.986 uu/k 1.021 ww/k 0.956 -uv/k 0.958  sigma 3.78 P/eps 1.00 Re_t 953/2350  y/d 0.10-0.95/0.23-0.95  COUNTS
+  ctrl   M2 LM5200        -> HJ550         n  203 ( 99, 19)  rho N/k 1.275 [half 1.260] range 0.97-1.36 |ln| 0.243  vv/k 0.759 uu/k 1.076 ww/k 1.030 -uv/k 1.057  sigma 3.51 P/eps 0.85 Re_t 6012/288  y/d 0.50-0.94/0.10-0.94  COUNTS
+  ctrl   M2 LM5200        -> HJ950         n 1763 (336, 98)  rho N/k 1.050 [half 1.052] range 0.95-1.17 |ln| 0.049  vv/k 0.926 uu/k 1.007 ww/k 1.049 -uv/k 1.060  sigma 3.78 P/eps 0.95 Re_t 6497/619  y/d 0.31-0.95/0.10-0.94  COUNTS
+  ctrl   M2 LM5200        -> HJ2000        n 17043 (505,235)  rho N/k 1.021 [half 1.021] range 0.96-1.15 |ln| 0.021  vv/k 0.987 uu/k 1.010 ww/k 0.985 -uv/k 1.022  sigma 3.91 P/eps 0.98 Re_t 6290/2259  y/d 0.13-0.95/0.10-0.95  COUNTS
+  ctrl   M2 HJ550         -> HJ950         n  806 ( 86, 66)  rho N/k 1.019 [half 1.018] range 0.74-1.09 |ln| 0.019  vv/k 1.020 uu/k 1.019 ww/k 0.949 -uv/k 0.957  sigma 3.38 P/eps 0.96 Re_t 467/924  y/d 0.10-0.93/0.42-0.93  COUNTS
+  ctrl   M2 HJ550         -> HJ2000        n  143 ( 28, 51)  rho N/k 0.842 [half 0.855] range 0.77-1.17 |ln| 0.172  vv/k 1.245 uu/k 0.959 ww/k 0.945 -uv/k 0.946  sigma 3.38 P/eps 0.88 Re_t 304/2203  y/d 0.10-0.94/0.51-0.94  COUNTS
+  ctrl   M2 HJ950         -> HJ2000        n 2147 (130,171)  rho N/k 1.038 [half 1.039] range 0.88-1.11 |ln| 0.038  vv/k 0.991 uu/k 1.022 ww/k 0.942 -uv/k 0.939  sigma 3.70 P/eps 1.00 Re_t 751/2359  y/d 0.10-0.94/0.28-0.94  COUNTS
+  ctrl   M2 LMC500-20pi   -> LMC500-100pi  n 1085 ( 85, 85)  rho N/k 0.982 [half 0.982] range 0.91-1.06 |ln| 0.018  vv/k 1.020 uu/k 0.990 ww/k 1.020 -uv/k 1.010  sigma 5.36 P/eps 1.06 Re_t 2006/1890  y/d 0.10-0.94/0.10-0.94  COUNTS
+  ctrl   M2 LMC500-20pi   -> HO2000        n 1668 ( 62,167)  rho N/k 0.940 [half 0.940] range 0.84-0.99 |ln| 0.062  vv/k 1.104 uu/k 0.966 ww/k 1.071 -uv/k 0.997  sigma 5.46 P/eps 1.07 Re_t 2391/9806  y/d 0.17-0.79/0.29-0.95  COUNTS
+  ctrl   M2 LMC500-100pi  -> HO2000        n 1583 ( 65,156)  rho N/k 0.949 [half 0.949] range 0.86-1.00 |ln| 0.053  vv/k 1.093 uu/k 0.971 ww/k 1.054 -uv/k 0.995  sigma 5.33 P/eps 1.05 Re_t 2358/10181  y/d 0.16-0.82/0.33-0.95  COUNTS
+  semi-blind (scout's pairs; not in the verdict)
+  semi   M2 LM1000        -> LMC500-100pi  n   62 ( 16, 14)  rho N/k 1.847 [half 1.850] range 1.77-1.91 |ln| 0.613  vv/k 0.616 uu/k 1.324 ww/k 0.672 -uv/k 0.962  sigma 2.90 P/eps 0.69 Re_t 857/3488  y/d 0.65-0.74/0.78-0.94  COUNTS
+  semi   M2 LM1000        -> LMC500-20pi   n   59 ( 16, 14)  rho N/k 1.920 [half 1.921] range 1.83-1.99 |ln| 0.652  vv/k 0.592 uu/k 1.349 ww/k 0.650 -uv/k 0.967  sigma 2.80 P/eps 0.65 Re_t 837/3714  y/d 0.66-0.75/0.78-0.94  COUNTS
+  semi   M2 LM5200        -> LMC500-100pi  n  400 (123, 24)  rho N/k 1.838 [half 1.837] range 1.26-1.97 |ln| 0.609  vv/k 0.617 uu/k 1.328 ww/k 0.666 -uv/k 0.981  sigma 3.19 P/eps 0.73 Re_t 5374/3444  y/d 0.10-0.73/0.52-0.94  COUNTS
+  semi   M2 LM5200        -> LMC500-20pi   n  326 (104, 22)  rho N/k 1.916 [half 1.916] range 1.28-2.06 |ln| 0.650  vv/k 0.593 uu/k 1.353 ww/k 0.644 -uv/k 0.988  sigma 3.10 P/eps 0.70 Re_t 5311/3650  y/d 0.10-0.74/0.53-0.94  COUNTS
+  decisive (D; HO2000 rows are D_HO)
+  D      M2 LM1000        -> HO2000        n   20 (  4, 13)  rho N/k 1.522 [half 1.521] range 1.52-1.53 |ln| 0.420  vv/k 0.736 uu/k 1.206 ww/k 0.795 -uv/k 0.906  sigma 3.22 P/eps 0.81 Re_t 940/12537  y/d 0.63-0.65/0.89-0.95  COUNTS
+  D      M2 LM5200        -> HO2000        n  790 ( 80, 45)  rho N/k 1.534 [half 1.534] range 1.16-1.59 |ln| 0.428  vv/k 0.734 uu/k 1.213 ww/k 0.784 -uv/k 0.950  sigma 3.40 P/eps 0.81 Re_t 5798/12503  y/d 0.10-0.67/0.52-0.95  COUNTS
+  D      M2 HJ550         -> LMC500-20pi   n    7 (  3,  5)  rho N/k 2.086 [half 2.088] range 2.06-2.12 |ln| 0.735  vv/k 0.576 uu/k 1.394 ww/k 0.622 -uv/k 0.910  sigma 2.66 P/eps 0.66 Re_t 405/3732  y/d 0.71-0.73/0.88-0.94  not counted
+  D      M2 HJ550         -> LMC500-100pi  n    4 (  2,  4)  rho N/k 2.006 [half 2.006] range 1.98-2.01 |ln| 0.696  vv/k 0.600 uu/k 1.370 ww/k 0.643 -uv/k 0.906  sigma 2.71 P/eps 0.68 Re_t 413/3506  y/d 0.70-0.71/0.89-0.94  not counted
+  D      M2 HJ550         -> HO2000        no matched points
+  D      M2 HJ950         -> LMC500-20pi   n   27 (  9, 11)  rho N/k 1.962 [half 1.962] range 1.90-2.02 |ln| 0.674  vv/k 0.587 uu/k 1.359 ww/k 0.645 -uv/k 0.949  sigma 2.73 P/eps 0.65 Re_t 731/3721  y/d 0.69-0.75/0.82-0.94  COUNTS
+  D      M2 HJ950         -> LMC500-100pi  n   28 (  8, 10)  rho N/k 1.885 [half 1.884] range 1.84-1.93 |ln| 0.634  vv/k 0.610 uu/k 1.334 ww/k 0.667 -uv/k 0.942  sigma 2.84 P/eps 0.69 Re_t 751/3499  y/d 0.68-0.73/0.83-0.94  COUNTS
+  D      M2 HJ950         -> HO2000        no matched points
+  D      M2 HJ2000        -> LMC500-20pi   n  129 ( 32, 17)  rho N/k 1.884 [half 1.885] range 1.73-1.97 |ln| 0.633  vv/k 0.599 uu/k 1.343 ww/k 0.649 -uv/k 0.991  sigma 2.95 P/eps 0.67 Re_t 1900/3687  y/d 0.61-0.75/0.74-0.94  COUNTS
+  D      M2 HJ2000        -> LMC500-100pi  n  147 ( 33, 17)  rho N/k 1.813 [half 1.811] range 1.68-1.90 |ln| 0.595  vv/k 0.622 uu/k 1.319 ww/k 0.671 -uv/k 0.986  sigma 3.03 P/eps 0.69 Re_t 1933/3473  y/d 0.60-0.73/0.74-0.94  COUNTS
+  D      M2 HJ2000        -> HO2000        n  204 ( 22, 32)  rho N/k 1.477 [half 1.476] range 1.45-1.52 |ln| 0.390  vv/k 0.748 uu/k 1.193 ww/k 0.800 -uv/k 0.933  sigma 3.32 P/eps 0.80 Re_t 2108/12524  y/d 0.57-0.66/0.81-0.95  COUNTS
+  reported only (pipe, boundary layer)
+  rep    M2 EK180         -> EK360         n  467 ( 74, 97)  rho N/k 0.749 [half 0.755] range 0.52-0.89 |ln| 0.289  vv/k 1.251 uu/k 0.864 ww/k 1.251 -uv/k 1.015  sigma 3.03 P/eps 0.79 Re_t 135/220  y/d 0.19-0.90/0.10-0.92  COUNTS
+  rep    M2 EK180         -> EK550         n  374 ( 37, 94)  rho N/k 0.575 [half 0.561] range 0.47-0.78 |ln| 0.553  vv/k 1.453 uu/k 0.797 ww/k 1.344 -uv/k 1.026  sigma 3.17 P/eps 0.81 Re_t 135/360  y/d 0.22-0.92/0.10-0.94  not counted
+  rep    M2 EK180         -> EK1000        n  556 ( 29,152)  rho N/k 0.551 [half 0.551] range 0.51-0.85 |ln| 0.597  vv/k 1.671 uu/k 0.775 ww/k 1.294 -uv/k 1.001  sigma 3.12 P/eps 0.80 Re_t 135/801  y/d 0.20-0.94/0.10-0.95  COUNTS
+  rep    M2 EK360         -> EK550         n 4865 (162,184)  rho N/k 0.909 [half 0.909] range 0.58-1.30 |ln| 0.095  vv/k 1.061 uu/k 0.968 ww/k 1.010 -uv/k 0.950  sigma 3.07 P/eps 0.88 Re_t 259/345  y/d 0.12-0.94/0.10-0.94  COUNTS
+  rep    M2 EK360         -> EK1000        n 2033 (105,279)  rho N/k 0.711 [half 0.713] range 0.64-1.05 |ln| 0.341  vv/k 1.378 uu/k 0.883 ww/k 1.032 -uv/k 0.984  sigma 3.20 P/eps 0.84 Re_t 206/819  y/d 0.11-0.94/0.10-0.94  COUNTS
+  rep    M2 EK550         -> EK1000        n 7239 (297,229)  rho N/k 0.946 [half 0.944] range 0.71-1.18 |ln| 0.055  vv/k 1.083 uu/k 0.997 ww/k 0.951 -uv/k 0.944  sigma 3.24 P/eps 0.87 Re_t 350/853  y/d 0.10-0.95/0.37-0.94  COUNTS
+  rep    M2 LM1000        -> EK180         n  104 ( 32, 21)  rho N/k 1.710 [half 1.716] range 0.88-1.79 |ln| 0.537  vv/k 0.591 uu/k 1.266 ww/k 0.786 -uv/k 0.996  sigma 3.27 P/eps 0.82 Re_t 951/135  y/d 0.10-0.95/0.19-0.92  COUNTS
+  rep    M2 LM1000        -> EK360         n  326 ( 59, 63)  rho N/k 1.389 [half 1.389] range 0.76-1.54 |ln| 0.329  vv/k 0.703 uu/k 1.128 ww/k 0.981 -uv/k 1.000  sigma 3.35 P/eps 0.86 Re_t 968/199  y/d 0.10-0.94/0.10-0.93  COUNTS
+  rep    M2 LM1000        -> EK550         n  765 ( 65,204)  rho N/k 1.144 [half 1.140] range 0.69-1.33 |ln| 0.135  vv/k 0.840 uu/k 1.024 ww/k 1.081 -uv/k 1.062  sigma 3.31 P/eps 0.84 Re_t 968/293  y/d 0.56-0.95/0.10-0.94  COUNTS
+  rep    M2 LM1000        -> EK1000        n 19513 (154,534)  rho N/k 0.977 [half 0.977] range 0.74-1.16 |ln| 0.023  vv/k 1.008 uu/k 0.988 ww/k 1.016 -uv/k 1.002  sigma 3.72 P/eps 0.98 Re_t 1050/744  y/d 0.10-0.95/0.10-0.94  COUNTS
+  rep    M2 LM5200        -> EK180         n  518 (250, 22)  rho N/k 1.760 [half 1.763] range 0.98-1.85 |ln| 0.566  vv/k 0.531 uu/k 1.297 ww/k 0.732 -uv/k 0.969  sigma 3.60 P/eps 0.89 Re_t 6031/135  y/d 0.10-0.95/0.17-0.92  COUNTS
+  rep    M2 LM5200        -> EK360         n 1194 (207, 38)  rho N/k 1.489 [half 1.488] range 0.84-1.57 |ln| 0.398  vv/k 0.634 uu/k 1.172 ww/k 0.931 -uv/k 0.986  sigma 3.62 P/eps 0.89 Re_t 6243/190  y/d 0.34-0.95/0.10-0.94  COUNTS
+  rep    M2 LM5200        -> EK550         n  327 ( 87, 50)  rho N/k 1.278 [half 1.282] range 0.76-1.34 |ln| 0.246  vv/k 0.763 uu/k 1.072 ww/k 1.045 -uv/k 1.084  sigma 3.42 P/eps 0.82 Re_t 5845/265  y/d 0.58-0.95/0.10-0.94  COUNTS
+  rep    M2 LM5200        -> EK1000        n 19040 (312,535)  rho N/k 1.004 [half 1.004] range 0.82-1.16 |ln| 0.004  vv/k 0.977 uu/k 0.994 ww/k 1.033 -uv/k 1.065  sigma 3.75 P/eps 0.94 Re_t 6481/712  y/d 0.38-0.95/0.10-0.94  COUNTS
+  rep    M2 HJ550         -> EK180         n   80 ( 16, 28)  rho N/k 1.621 [half 1.628] range 1.29-1.84 |ln| 0.483  vv/k 0.684 uu/k 1.227 ww/k 0.806 -uv/k 0.985  sigma 2.98 P/eps 0.80 Re_t 434/135  y/d 0.10-0.69/0.21-0.37  COUNTS
+  rep    M2 HJ550         -> EK360         n  585 ( 40,163)  rho N/k 1.110 [half 1.110] range 0.86-1.53 |ln| 0.105  vv/k 0.901 uu/k 1.035 ww/k 1.039 -uv/k 1.037  sigma 3.12 P/eps 0.86 Re_t 461/229  y/d 0.10-0.94/0.11-0.93  COUNTS
+  rep    M2 HJ550         -> EK550         n 6182 ( 87,293)  rho N/k 0.936 [half 0.936] range 0.68-1.39 |ln| 0.066  vv/k 1.037 uu/k 0.974 ww/k 1.023 -uv/k 1.007  sigma 3.34 P/eps 0.93 Re_t 455/415  y/d 0.10-0.94/0.10-0.93  COUNTS
+  rep    M2 HJ550         -> EK1000        n 2990 ( 87,359)  rho N/k 0.982 [half 0.985] range 0.71-1.19 |ln| 0.018  vv/k 1.029 uu/k 1.002 ww/k 0.969 -uv/k 0.933  sigma 3.39 P/eps 0.95 Re_t 455/856  y/d 0.10-0.94/0.10-0.93  COUNTS
+  rep    M2 HJ950         -> EK180         n   76 ( 20, 20)  rho N/k 1.698 [half 1.703] range 0.94-1.80 |ln| 0.530  vv/k 0.615 uu/k 1.251 ww/k 0.809 -uv/k 1.002  sigma 3.13 P/eps 0.81 Re_t 822/135  y/d 0.58-0.93/0.22-0.90  COUNTS
+  rep    M2 HJ950         -> EK360         n  317 ( 56,101)  rho N/k 1.330 [half 1.339] range 0.80-1.52 |ln| 0.285  vv/k 0.747 uu/k 1.096 ww/k 1.013 -uv/k 1.020  sigma 3.19 P/eps 0.83 Re_t 830/207  y/d 0.10-0.94/0.11-0.93  COUNTS
+  rep    M2 HJ950         -> EK550         n 1983 ( 57,295)  rho N/k 0.979 [half 0.981] range 0.72-1.34 |ln| 0.021  vv/k 0.968 uu/k 0.975 ww/k 1.080 -uv/k 1.055  sigma 3.35 P/eps 0.90 Re_t 885/379  y/d 0.51-0.94/0.10-0.93  COUNTS
+  rep    M2 HJ950         -> EK1000        n 13383 (106,533)  rho N/k 0.979 [half 0.979] range 0.78-1.16 |ln| 0.021  vv/k 1.012 uu/k 0.992 ww/k 1.007 -uv/k 0.984  sigma 3.64 P/eps 0.98 Re_t 797/754  y/d 0.10-0.94/0.10-0.93  COUNTS
+  rep    M2 HJ2000        -> EK180         n  159 ( 48, 16)  rho N/k 1.700 [half 1.700] range 0.86-1.76 |ln| 0.531  vv/k 0.572 uu/k 1.270 ww/k 0.772 -uv/k 0.996  sigma 3.44 P/eps 0.85 Re_t 2178/135  y/d 0.50-0.95/0.20-0.92  COUNTS
+  rep    M2 HJ2000        -> EK360         n  451 ( 77, 43)  rho N/k 1.425 [half 1.428] range 0.74-1.50 |ln| 0.354  vv/k 0.668 uu/k 1.142 ww/k 0.964 -uv/k 0.996  sigma 3.50 P/eps 0.87 Re_t 2226/194  y/d 0.40-0.94/0.10-0.93  COUNTS
+  rep    M2 HJ2000        -> EK550         n  345 ( 62, 80)  rho N/k 1.202 [half 1.204] range 0.67-1.29 |ln| 0.184  vv/k 0.793 uu/k 1.046 ww/k 1.072 -uv/k 1.065  sigma 3.37 P/eps 0.82 Re_t 2135/271  y/d 0.56-0.95/0.10-0.94  COUNTS
+  rep    M2 HJ2000        -> EK1000        n 12741 (148,534)  rho N/k 0.968 [half 0.968] range 0.72-1.12 |ln| 0.033  vv/k 0.997 uu/k 0.978 ww/k 1.054 -uv/k 1.047  sigma 3.73 P/eps 0.95 Re_t 2374/725  y/d 0.36-0.95/0.10-0.94  COUNTS
+  rep    M2 LMC500-20pi   -> EK180         n   33 ( 16, 10)  rho N/k 1.135 [half 1.134] range 1.05-1.18 |ln| 0.126  vv/k 0.709 uu/k 1.061 ww/k 0.959 -uv/k 1.037  sigma 4.52 P/eps 0.95 Re_t 3195/138  y/d 0.52-0.70/0.17-0.20  COUNTS
+  rep    M2 LMC500-20pi   -> EK360         n    6 (  4,  6)  rho N/k 0.926 [half 0.914] range 0.90-0.95 |ln| 0.077  vv/k 0.941 uu/k 0.929 ww/k 1.327 -uv/k 1.091  sigma 4.06 P/eps 0.87 Re_t 3380/186  y/d 0.65-0.68/0.10-0.11  not counted
+  rep    M2 LMC500-20pi   -> EK550         n   16 (  6,  7)  rho N/k 0.398 [half 0.397] range 0.39-0.41 |ln| 0.923  vv/k 1.829 uu/k 0.669 ww/k 1.735 -uv/k 1.092  sigma 2.74 P/eps 0.62 Re_t 3727/339  y/d 0.88-0.94/0.67-0.70  COUNTS
+  rep    M2 LMC500-20pi   -> EK1000        n  158 ( 11, 45)  rho N/k 0.440 [half 0.441] range 0.41-0.47 |ln| 0.821  vv/k 1.794 uu/k 0.696 ww/k 1.649 -uv/k 1.045  sigma 2.81 P/eps 0.63 Re_t 3714/667  y/d 0.82-0.94/0.60-0.72  COUNTS
+  rep    M2 LMC500-100pi  -> EK180         n   43 ( 20, 13)  rho N/k 1.156 [half 1.156] range 1.03-1.20 |ln| 0.145  vv/k 0.697 uu/k 1.071 ww/k 0.949 -uv/k 1.031  sigma 4.42 P/eps 0.94 Re_t 3086/138  y/d 0.51-0.73/0.17-0.22  COUNTS
+  rep    M2 LMC500-100pi  -> EK360         n   11 (  5,  7)  rho N/k 0.948 [half 0.948] range 0.91-0.96 |ln| 0.053  vv/k 0.911 uu/k 0.941 ww/k 1.292 -uv/k 1.079  sigma 4.02 P/eps 0.87 Re_t 3231/186  y/d 0.65-0.70/0.10-0.11  COUNTS
+  rep    M2 LMC500-100pi  -> EK550         n   13 (  6,  7)  rho N/k 0.418 [half 0.418] range 0.41-0.43 |ln| 0.872  vv/k 1.754 uu/k 0.683 ww/k 1.678 -uv/k 1.102  sigma 2.84 P/eps 0.65 Re_t 3504/350  y/d 0.88-0.94/0.65-0.68  COUNTS
+  rep    M2 LMC500-100pi  -> EK1000        n  157 ( 11, 46)  rho N/k 0.462 [half 0.463] range 0.44-0.49 |ln| 0.772  vv/k 1.721 uu/k 0.711 ww/k 1.592 -uv/k 1.054  sigma 2.87 P/eps 0.65 Re_t 3499/690  y/d 0.82-0.94/0.57-0.70  COUNTS
+  rep    M2 HO2000        -> EK180         n  203 ( 96, 17)  rho N/k 1.257 [half 1.253] range 1.13-1.31 |ln| 0.229  vv/k 0.647 uu/k 1.119 ww/k 0.871 -uv/k 1.047  sigma 4.19 P/eps 0.90 Re_t 11978/137  y/d 0.51-0.92/0.17-0.24  COUNTS
+  rep    M2 HO2000        -> EK360         n   81 ( 33, 13)  rho N/k 1.055 [half 1.055] range 1.00-1.09 |ln| 0.053  vv/k 0.807 uu/k 0.997 ww/k 1.150 -uv/k 1.080  sigma 3.96 P/eps 0.87 Re_t 12202/187  y/d 0.67-0.80/0.10-0.12  COUNTS
+  rep    M2 HO2000        -> EK550         no matched points
+  rep    M2 HO2000        -> EK1000        no matched points
+  rep    M2 LM1000        -> SJM4000       n 7956 (130,144)  rho N/k 0.811 [half 0.812] range 0.65-1.09 |ln| 0.209  vv/k 1.121 uu/k 0.915 ww/k 1.090 -uv/k 1.031  sigma 3.82 P/eps 1.02 Re_t 1005/1093  y/d 0.10-0.70/0.10-0.89  COUNTS
+  rep    M2 LM1000        -> SJM6500       n 10534 (130,197)  rho N/k 0.823 [half 0.823] range 0.68-1.05 |ln| 0.195  vv/k 1.110 uu/k 0.923 ww/k 1.075 -uv/k 1.013  sigma 3.83 P/eps 1.03 Re_t 993/1858  y/d 0.10-0.70/0.10-0.90  COUNTS
+  rep    M2 LM5200        -> SJM4000       n 2473 (144, 48)  rho N/k 0.963 [half 0.964] range 0.72-1.08 |ln| 0.038  vv/k 0.983 uu/k 0.969 ww/k 1.081 -uv/k 1.048  sigma 3.85 P/eps 0.97 Re_t 6515/920  y/d 0.30-0.53/0.10-0.79  COUNTS
+  rep    M2 LM5200        -> SJM6500       n 6740 (232,101)  rho N/k 0.939 [half 0.938] range 0.73-1.06 |ln| 0.063  vv/k 1.020 uu/k 0.964 ww/k 1.068 -uv/k 1.038  sigma 3.99 P/eps 0.99 Re_t 6349/1675  y/d 0.18-0.53/0.10-0.80  COUNTS
+  rep    M2 HJ550         -> SJM4000       n  460 ( 73, 29)  rho N/k 0.778 [half 0.778] range 0.57-0.82 |ln| 0.251  vv/k 1.171 uu/k 0.931 ww/k 0.999 -uv/k 0.961  sigma 3.39 P/eps 0.97 Re_t 474/688  y/d 0.10-0.77/0.74-0.94  COUNTS
+  rep    M2 HJ550         -> SJM6500       n  808 ( 73, 44)  rho N/k 0.805 [half 0.804] range 0.58-0.86 |ln| 0.217  vv/k 1.163 uu/k 0.944 ww/k 0.984 -uv/k 0.959  sigma 3.40 P/eps 0.97 Re_t 478/1140  y/d 0.10-0.77/0.72-0.95  COUNTS
+  rep    M2 HJ950         -> SJM4000       n 6120 (105,148)  rho N/k 0.812 [half 0.813] range 0.65-1.09 |ln| 0.208  vv/k 1.106 uu/k 0.917 ww/k 1.082 -uv/k 1.004  sigma 3.76 P/eps 1.03 Re_t 887/1104  y/d 0.10-0.74/0.10-0.92  COUNTS
+  rep    M2 HJ950         -> SJM6500       n 7024 (102,188)  rho N/k 0.816 [half 0.816] range 0.68-1.05 |ln| 0.204  vv/k 1.105 uu/k 0.924 ww/k 1.068 -uv/k 0.988  sigma 3.77 P/eps 1.04 Re_t 874/1848  y/d 0.10-0.72/0.13-0.91  COUNTS
+  rep    M2 HJ2000        -> SJM4000       n 2484 ( 99,129)  rho N/k 0.883 [half 0.884] range 0.68-1.06 |ln| 0.125  vv/k 1.045 uu/k 0.936 ww/k 1.112 -uv/k 1.046  sigma 3.85 P/eps 0.99 Re_t 2362/987  y/d 0.24-0.60/0.10-0.83  COUNTS
+  rep    M2 HJ2000        -> SJM6500       n 6050 (129,189)  rho N/k 0.859 [half 0.858] range 0.70-1.02 |ln| 0.152  vv/k 1.080 uu/k 0.929 ww/k 1.103 -uv/k 1.035  sigma 3.96 P/eps 1.01 Re_t 2280/1792  y/d 0.16-0.61/0.10-0.85  COUNTS
+  rep    M2 LMC500-20pi   -> SJM4000       no matched points
+  rep    M2 LMC500-20pi   -> SJM6500       no matched points
+  rep    M2 LMC500-100pi  -> SJM4000       no matched points
+  rep    M2 LMC500-100pi  -> SJM6500       no matched points
+  rep    M2 HO2000        -> SJM4000       no matched points
+  rep    M2 HO2000        -> SJM6500       no matched points
+  rep    M2 SJM4000       -> SJM6500       n 14601 (152,195)  rho N/k 1.032 [half 1.032] range 0.74-1.38 |ln| 0.032  vv/k 0.987 uu/k 1.012 ww/k 0.989 -uv/k 0.981  sigma 3.80 P/eps 1.05 Re_t 1157/1897  y/d 0.10-0.95/0.13-0.95  COUNTS
+
+=== matching M3 ===
+  controls (same flow; noise floor)
+  ctrl   M3 LM1000        -> LM5200        no matched points
+  ctrl   M3 LM1000        -> HJ550         no matched points
+  ctrl   M3 LM1000        -> HJ950         n 1014 ( 61, 62)  rho N/k 0.953 [half 0.953] range 0.91-1.00 |ln| 0.048  vv/k 1.046 uu/k 0.983 ww/k 1.007 -uv/k 1.036  sigma 3.85 P/eps 1.03 Re_t 874/887  y/d 0.10-0.58/0.11-0.52  COUNTS
+  ctrl   M3 LM1000        -> HJ2000        no matched points
+  ctrl   M3 LM5200        -> HJ550         no matched points
+  ctrl   M3 LM5200        -> HJ950         no matched points
+  ctrl   M3 LM5200        -> HJ2000        no matched points
+  ctrl   M3 HJ550         -> HJ950         no matched points
+  ctrl   M3 HJ550         -> HJ2000        no matched points
+  ctrl   M3 HJ950         -> HJ2000        no matched points
+  ctrl   M3 LMC500-20pi   -> LMC500-100pi  n  492 ( 85, 85)  rho N/k 0.983 [half 0.982] range 0.97-1.00 |ln| 0.017  vv/k 1.023 uu/k 0.990 ww/k 1.018 -uv/k 1.012  sigma 5.13 P/eps 1.00 Re_t 2498/2458  y/d 0.10-0.94/0.10-0.94  COUNTS
+  ctrl   M3 LMC500-20pi   -> HO2000        no matched points
+  ctrl   M3 LMC500-100pi  -> HO2000        no matched points
+  semi-blind (scout's pairs; not in the verdict)
+  semi   M3 LM1000        -> LMC500-100pi  no matched points
+  semi   M3 LM1000        -> LMC500-20pi   no matched points
+  semi   M3 LM5200        -> LMC500-100pi  no matched points
+  semi   M3 LM5200        -> LMC500-20pi   no matched points
+  decisive (D; HO2000 rows are D_HO)
+  D      M3 LM1000        -> HO2000        no matched points
+  D      M3 LM5200        -> HO2000        no matched points
+  D      M3 HJ550         -> LMC500-20pi   no matched points
+  D      M3 HJ550         -> LMC500-100pi  no matched points
+  D      M3 HJ550         -> HO2000        no matched points
+  D      M3 HJ950         -> LMC500-20pi   no matched points
+  D      M3 HJ950         -> LMC500-100pi  no matched points
+  D      M3 HJ950         -> HO2000        no matched points
+  D      M3 HJ2000        -> LMC500-20pi   no matched points
+  D      M3 HJ2000        -> LMC500-100pi  no matched points
+  D      M3 HJ2000        -> HO2000        no matched points
+  reported only (pipe, boundary layer)
+  rep    M3 EK180         -> EK360         no matched points
+  rep    M3 EK180         -> EK550         no matched points
+  rep    M3 EK180         -> EK1000        no matched points
+  rep    M3 EK360         -> EK550         n  178 ( 25, 11)  rho N/k 1.270 [half 1.268] range 1.22-1.30 |ln| 0.239  vv/k 0.828 uu/k 1.085 ww/k 0.976 -uv/k 0.907  sigma 3.07 P/eps 0.91 Re_t 273/299  y/d 0.33-0.45/0.12-0.13  COUNTS
+  rep    M3 EK360         -> EK1000        no matched points
+  rep    M3 EK550         -> EK1000        no matched points
+  rep    M3 LM1000        -> EK180         no matched points
+  rep    M3 LM1000        -> EK360         no matched points
+  rep    M3 LM1000        -> EK550         no matched points
+  rep    M3 LM1000        -> EK1000        n 2043 ( 25,226)  rho N/k 0.932 [half 0.932] range 0.90-0.96 |ln| 0.071  vv/k 1.077 uu/k 0.977 ww/k 0.998 -uv/k 1.028  sigma 3.80 P/eps 0.99 Re_t 678/681  y/d 0.10-0.18/0.10-0.27  COUNTS
+  rep    M3 LM5200        -> EK180         no matched points
+  rep    M3 LM5200        -> EK360         no matched points
+  rep    M3 LM5200        -> EK550         no matched points
+  rep    M3 LM5200        -> EK1000        no matched points
+  rep    M3 HJ550         -> EK180         no matched points
+  rep    M3 HJ550         -> EK360         no matched points
+  rep    M3 HJ550         -> EK550         n 1751 ( 35,214)  rho N/k 0.903 [half 0.903] range 0.74-0.99 |ln| 0.102  vv/k 1.080 uu/k 0.964 ww/k 1.016 -uv/k 1.017  sigma 3.36 P/eps 0.94 Re_t 409/418  y/d 0.10-0.63/0.10-0.51  COUNTS
+  rep    M3 HJ550         -> EK1000        n   54 ( 10, 31)  rho N/k 1.162 [half 1.162] range 1.15-1.19 |ln| 0.150  vv/k 0.879 uu/k 1.051 ww/k 0.993 -uv/k 0.906  sigma 3.44 P/eps 1.00 Re_t 517/564  y/d 0.39-0.49/0.11-0.13  COUNTS
+  rep    M3 HJ950         -> EK180         no matched points
+  rep    M3 HJ950         -> EK360         no matched points
+  rep    M3 HJ950         -> EK550         no matched points
+  rep    M3 HJ950         -> EK1000        n 4198 ( 67,460)  rho N/k 0.969 [half 0.969] range 0.86-1.03 |ln| 0.031  vv/k 1.025 uu/k 0.990 ww/k 1.004 -uv/k 0.990  sigma 3.64 P/eps 0.96 Re_t 764/765  y/d 0.10-0.76/0.10-0.70  COUNTS
+  rep    M3 HJ2000        -> EK180         no matched points
+  rep    M3 HJ2000        -> EK360         no matched points
+  rep    M3 HJ2000        -> EK550         no matched points
+  rep    M3 HJ2000        -> EK1000        no matched points
+  rep    M3 LMC500-20pi   -> EK180         no matched points
+  rep    M3 LMC500-20pi   -> EK360         no matched points
+  rep    M3 LMC500-20pi   -> EK550         no matched points
+  rep    M3 LMC500-20pi   -> EK1000        no matched points
+  rep    M3 LMC500-100pi  -> EK180         no matched points
+  rep    M3 LMC500-100pi  -> EK360         no matched points
+  rep    M3 LMC500-100pi  -> EK550         no matched points
+  rep    M3 LMC500-100pi  -> EK1000        no matched points
+  rep    M3 HO2000        -> EK180         no matched points
+  rep    M3 HO2000        -> EK360         no matched points
+  rep    M3 HO2000        -> EK550         no matched points
+  rep    M3 HO2000        -> EK1000        no matched points
+  rep    M3 LM1000        -> SJM4000       n 2170 ( 88, 84)  rho N/k 0.900 [half 0.900] range 0.69-1.03 |ln| 0.105  vv/k 1.044 uu/k 0.949 ww/k 1.079 -uv/k 1.011  sigma 3.81 P/eps 1.02 Re_t 1058/1052  y/d 0.14-0.52/0.10-0.73  COUNTS
+  rep    M3 LM1000        -> SJM6500       n  189 ( 38, 18)  rho N/k 0.776 [half 0.775] range 0.76-0.80 |ln| 0.254  vv/k 1.162 uu/k 0.923 ww/k 1.034 -uv/k 1.045  sigma 3.52 P/eps 0.92 Re_t 1039/1065  y/d 0.44-0.64/0.77-0.86  COUNTS
+  rep    M3 LM5200        -> SJM4000       no matched points
+  rep    M3 LM5200        -> SJM6500       no matched points
+  rep    M3 HJ550         -> SJM4000       n   23 ( 12, 10)  rho N/k 0.761 [half 0.764] range 0.72-0.78 |ln| 0.273  vv/k 1.166 uu/k 0.942 ww/k 0.971 -uv/k 1.033  sigma 2.77 P/eps 0.71 Re_t 420/443  y/d 0.64-0.77/0.87-0.94  COUNTS
+  rep    M3 HJ550         -> SJM6500       no matched points
+  rep    M3 HJ950         -> SJM4000       n  882 ( 55, 42)  rho N/k 0.772 [half 0.772] range 0.69-1.06 |ln| 0.259  vv/k 1.127 uu/k 0.902 ww/k 1.091 -uv/k 1.004  sigma 3.71 P/eps 1.03 Re_t 946/944  y/d 0.16-0.49/0.13-0.77  COUNTS
+  rep    M3 HJ950         -> SJM6500       n  121 ( 34, 19)  rho N/k 0.770 [half 0.769] range 0.74-0.79 |ln| 0.262  vv/k 1.167 uu/k 0.928 ww/k 1.013 -uv/k 1.020  sigma 3.31 P/eps 0.88 Re_t 873/930  y/d 0.47-0.72/0.81-0.91  COUNTS
+  rep    M3 HJ2000        -> SJM4000       no matched points
+  rep    M3 HJ2000        -> SJM6500       n  605 ( 20, 72)  rho N/k 0.757 [half 0.758] range 0.70-0.84 |ln| 0.279  vv/k 1.167 uu/k 0.884 ww/k 1.149 -uv/k 1.074  sigma 4.04 P/eps 1.02 Re_t 2173/2038  y/d 0.22-0.28/0.22-0.50  COUNTS
+  rep    M3 LMC500-20pi   -> SJM4000       no matched points
+  rep    M3 LMC500-20pi   -> SJM6500       no matched points
+  rep    M3 LMC500-100pi  -> SJM4000       no matched points
+  rep    M3 LMC500-100pi  -> SJM6500       no matched points
+  rep    M3 HO2000        -> SJM4000       no matched points
+  rep    M3 HO2000        -> SJM6500       no matched points
+  rep    M3 SJM4000       -> SJM6500       n   18 ( 12,  4)  rho N/k 0.890 [half 0.889] range 0.87-0.91 |ln| 0.117  vv/k 1.095 uu/k 0.973 ww/k 0.981 -uv/k 1.002  sigma 3.80 P/eps 1.04 Re_t 1228/1350  y/d 0.27-0.32/0.72-0.73  COUNTS
+
+=== reported: M1 (sigma only), ratio of -uv/k on D (a b12 check, not in the verdict) ===
+  M1 LM1000        -> HO2000        n 2985  -uv/k ratio 0.833  N/k ratio 1.374  P/eps 0.97/1.05 (band medians)
+  M1 LM5200        -> HO2000        n 9257  -uv/k ratio 0.894  N/k ratio 1.335  P/eps 0.95/1.05 (band medians)
+  M1 HJ550         -> LMC500-20pi   n  338  -uv/k ratio 0.779  N/k ratio 1.769  P/eps 0.92/0.97 (band medians)
+  M1 HJ550         -> LMC500-100pi  n  376  -uv/k ratio 0.789  N/k ratio 1.721  P/eps 0.92/0.97 (band medians)
+  M1 HJ550         -> HO2000        n 1429  -uv/k ratio 0.787  N/k ratio 1.464  P/eps 0.92/1.05 (band medians)
+  M1 HJ950         -> LMC500-20pi   n  502  -uv/k ratio 0.802  N/k ratio 1.657  P/eps 0.96/0.97 (band medians)
+  M1 HJ950         -> LMC500-100pi  n  540  -uv/k ratio 0.811  N/k ratio 1.622  P/eps 0.96/0.97 (band medians)
+  M1 HJ950         -> HO2000        n 2256  -uv/k ratio 0.814  N/k ratio 1.400  P/eps 0.96/1.05 (band medians)
+  M1 HJ2000        -> LMC500-20pi   n  927  -uv/k ratio 0.859  N/k ratio 1.528  P/eps 0.95/0.97 (band medians)
+  M1 HJ2000        -> LMC500-100pi  n 1004  -uv/k ratio 0.867  N/k ratio 1.497  P/eps 0.95/0.97 (band medians)
+  M1 HJ2000        -> HO2000        n 3946  -uv/k ratio 0.868  N/k ratio 1.299  P/eps 0.95/1.05 (band medians)
+
+=== verdict ===
+  M2: counted controls 13, floor F 0.243; counted D pairs 7 (|ln rho| 0.420, 0.428, 0.674, 0.634, 0.633, 0.595, 0.390) -> PARTIAL (counted D pairs 7 (need 3), HO2000 among them: True; pairs at or below 0.487: ['LM1000->HO2000', 'LM5200->HO2000', 'HJ2000->HO2000'])
+  M3: counted controls 2, floor F 0.048; counted D pairs 0 (|ln rho| ) -> PARTIAL (counted D pairs 0 (need 2), HO2000 among them: False; pairs at or below 0.223: [])
+
+FROZEN-RULE VERDICT: D54 statement PARTIAL (nu-free sub-class [M2] PARTIAL; with Re_t [M3] PARTIAL)
