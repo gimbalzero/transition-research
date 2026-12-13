@@ -169,3 +169,18 @@ Owner rule refined (2026-12-13): algebra only. Machine checks of seconds to minu
 for a channel without a scale-separation assumption? If yes, the chain from Navier-Stokes to kappa has exactly one
 closure step (the renormalised perturbation truncation), with no free constant or form. If no, the route needs a
 chosen damping near the wall. A prior-art check is under way.
+
+**5.5 The strain-based damping cannot be defined at one height without a new choice (check fp33, exact).**
+- **The isotropic EDQNM damping** counts the strain of eddies larger than 1/k in 3D shells |p| < k. Next to a wall,
+  only wall-parallel wavenumbers are defined at one height.
+- **The natural local substitute** is the velocity-gradient variance of the field cut at k_h < K. It includes the
+  wall-normal derivatives exactly, but keeps every wall-normal wavenumber.
+- **In the isotropic k^(-5/3) range (fp33)**, the ratio of this substitute to the 3D-shell strain is
+  sqrt(pi) Gamma(1/3) / Gamma(5/6) = 4.207 (exact). 76% of what it counts comes from eddies smaller than 1/K: thin in
+  y, wide in x and z.
+- **So the substitute is not scale-local.** It keeps the right power law, so in the inertial range lambda would need a
+  fixed exact factor (4.207^(-1/2)). Outside a pure power law, and in the buffer layer, the error is a different
+  function, not a constant.
+- **Making it scale-local** needs a filter in y as well. Its shape, and how it is truncated at the wall, is a choice.
+- This closes the EDQNM option: next to a wall the damping is a choice, and the only escape left is a damping derived
+  in the fluid-following frame (LRA, 5.3).
