@@ -1,0 +1,13 @@
+base         E1 N/k ratio  0.894 (combos 0.890-0.898)  vv/k ratio 89.710  | band L channel N/(-uv) 125.499  vv/(-uv)   2.588  | (iii) N/k falls 0.2->0.9: [False, False]  | pass {'i': False, 'ii': False, 'blindN': False, 'blindV': False, 'iii': False}  -> DEAD
+y_half       E1 N/k ratio  0.879 (combos 0.872-0.886)  vv/k ratio 101.573  | band L channel N/(-uv) 101.947  vv/(-uv)   1.568  | (iii) N/k falls 0.2->0.9: [False, False]  | pass {'i': False, 'ii': False, 'blindN': False, 'blindV': False, 'iii': False}  -> DEAD
+y_double     E1 N/k ratio  0.782 (combos 0.765-0.799)  vv/k ratio 100.926  | band L channel N/(-uv) 252.535  vv/(-uv)   4.834  | (iii) N/k falls 0.2->0.9: [False, False]  | pass {'i': False, 'ii': False, 'blindN': False, 'blindV': False, 'iii': False}  -> DEAD
+k_sparse     E1 N/k ratio  0.899 (combos 0.894-0.905)  vv/k ratio 90.497  | band L channel N/(-uv) 128.771  vv/(-uv)   2.519  | (iii) N/k falls 0.2->0.9: [False, False]  | pass {'i': False, 'ii': False, 'blindN': False, 'blindV': False, 'iii': False}  -> DEAD
+k_dense      E1 N/k ratio  0.893 (combos 0.889-0.897)  vv/k ratio 89.519  | band L channel N/(-uv) 124.708  vv/(-uv)   2.605  | (iii) N/k falls 0.2->0.9: [False, False]  | pass {'i': False, 'ii': False, 'blindN': False, 'blindV': False, 'iii': False}  -> DEAD
+kmax_half    E1 N/k ratio  0.832 (combos 0.821-0.843)  vv/k ratio 68.064  | band L channel N/(-uv) 105.924  vv/(-uv)   2.542  | (iii) N/k falls 0.2->0.9: [False, False]  | pass {'i': False, 'ii': False, 'blindN': False, 'blindV': False, 'iii': False}  -> DEAD
+kmax_double  E1 N/k ratio  0.954 (combos 0.943-0.965)  vv/k ratio 120.453  | band L channel N/(-uv) 196.732  vv/(-uv)   1.816  | (iii) N/k falls 0.2->0.9: [False, False]  | pass {'i': False, 'ii': False, 'blindN': False, 'blindV': False, 'iii': False}  -> DEAD
+P1 cutoff dependence, band-L median of (kmax_double / base) and (kmax_half / base):
+  ch1000  k 3.219/0.311  vv 1.881/0.520  N 3.310/0.297  tau 2.737/0.583
+  ch5200  k 3.175/0.288  vv 1.519/0.527  N 3.126/0.293  tau 1.881/0.314
+  cou020  k 2.759/0.428  vv 1.922/0.514  N 3.018/0.434  tau 1.436/0.870
+  cou100  k 2.753/0.429  vv 1.923/0.513  N 3.012/0.435  tau 1.431/0.870
+VERDICT S9: DEAD; screen-grade

@@ -11,16 +11,21 @@ this file are screen-grade and are never quoted as results.
   linearised NS about the mean, white forcing with variance proportional to eps(y). Lane: sketch. Entry exam: not attempted.
 - **Closed (screen-grade, this line):** S1-S4 (marginal-stability readings), S5 optimal-disturbance length (dead),
   S6, S7, S8 KH width in the separated layer (dead). D49 judged; nothing else on the ledger from this line.
-- **Open freeze:** S9 (below), the I24 kill test. Frozen text in section S9 and script
-  `sketches/s9_i24_lyapunov.py`; FREEZE commit SHA sent to the coordinator. **Do not run before the ack.**
-- **Run (after the ack), from the repo root, once:**
-  `cd reports/turbmom_ops/lines/stability/sketches && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 &&
-  for c in ch1000 ch5200 cou020 cou100; do for v in base y_half y_double k_sparse k_dense kmax_half kmax_double;
-  do echo $c $v; done; done | xargs -P4 -n2 python3 s9_i24_lyapunov.py > s9_runs.log 2>&1 &&
-  python3 s9_i24_lyapunov.py verdict > s9_verdict.log` (about 1.5 CPU-hours; ch5200 y_double is the long one).
-- **Next step:** report the VERDICT line and SHA to the coordinator. If DEAD by the paper kill (P1 confirmed), the
-  general-use fact for the ledger is the cutoff statement of S9 (white-in-space forcing on an eddy-damped operator
-  has no converged one-point tensor); then the charter's own clause (e) applies (colour must be supplied).
+- **S9 outcome (run once at freeze 42dc968, after the coordinator's ack):** `VERDICT S9: DEAD; screen-grade`.
+  Logs: `sketches/s9_runs.log`, `sketches/s9_verdict.log`, per-grid `sketches/s9_*.npz`. DEAD on every one of the
+  seven grids, every reading outside its band. Band-L channel readings are **semi-blind, not blind**: their targets
+  are in `entry_exam.md` (coordinator's note). Nothing was tuned.
+- **Caution before any ledger use (not investigated; the project paused at hand-over):** the paper prediction P1
+  held only in part. k grew by more than 1.5x with kmax doubled (as predicted), but N and -uv grew by about 1.4-3.3x
+  too, against the predicted < 10%. Several readings are implausibly extreme: Couette/channel vv/k about 90,
+  channel N/(-uv) above 100, and (iii) false. That points to either a real small-scale anisotropic pile-up or an
+  implementation fault, such as the channel vv being nearly zero. The solver passed its frozen self-checks, but no
+  stress-level check against a published eddy-damped covariance was made. So: the DEAD verdict stands under the
+  frozen rule, but the cutoff fact is **not** ready for the ledger until the script is audited.
+- **Next step (for the next lead):** audit `s9_i24_lyapunov.py`. Compare the channel uu, vv, ww and uv profiles from
+  `s9_ch1000_base.npz` against a published eddy-damped white-forcing case (e.g. Hwang & Cossu 2010 spectra), and
+  check the forcing entry B for the vv channel. Then decide whether the S9 verdict is physics or code. No new run
+  without a new freeze.
 - **Pitfalls.** The forcing amplitude (the charter's one energy constant) cancels from every ratio: this test does
   not exercise the energy closure. Couette eps in E1 is from LM500 only (both boxes); the Hoyas-Oberlack 2000 combos
   are not modelled (cost), so E1 here is over 4 of the 6 combos. `selfcheck` prints solver checks only.
@@ -29,7 +34,7 @@ this file are screen-grade and are never quoted as results.
 
 ## Now
 
-- 2026-12-13: line returns on I24 (turnover charter); S9 frozen (sketch lane), awaiting the coordinator's ack.
+- 2026-12-13: line returns on I24 (turnover charter); S9 frozen at 42dc968, acked, run once: VERDICT S9: DEAD; screen-grade (caution in HANDOVER). Project paused for hand-over.
 
 - 2026-12-12: attempt-2 sketch S8 dead (see below); recommendation to bench sent to the coordinator.
 
@@ -96,6 +101,17 @@ strongly over-predicted, vv and ww under-predicted; Gupta 2021: v worst.)
   from 0.05/h to kmax h = 0.1 Re_tau, i.e. lambda+ 63), Ny halved/doubled, density halved/doubled (4, 16 per
   decade), kmax halved/doubled (kmax+ 0.05, 0.2). If the verdict differs between any two grids: DEAD (resolution kill).
 - **Final verdict line** printed by `s9_i24_lyapunov.py verdict`. Run once; no change to the script after the ack.
+
+**Outcome (screen-grade; run once at 42dc968 after the ack; `s9_runs.log`, `s9_verdict.log`).** `VERDICT S9: DEAD;
+screen-grade`. All seven grids are DEAD, and all operators were stable (max Re(lambda) < 0 at every wavenumber).
+- E1 N/k ratio: 0.78-0.95 (charter kill < 1.3 fires). E1 vv/k ratio: 68-120 (kill >= 0.8 fires).
+- Channel band-L N/(-uv): 102-253 (kill > 4.94 fires). vv/(-uv): 1.6-4.8. These are semi-blind: the targets are
+  in entry_exam.md.
+- (iii): false at both Re.
+- P1 (kmax doubled / base, band L): k 2.8-3.2x, vv 1.5-1.9x, N 3.0-3.3x, -uv 1.4-2.7x. So P1 is confirmed for k
+  and vv and refuted for N and -uv: nothing converges with the cutoff.
+- The extreme magnitudes are suspect (see HANDOVER caution). They have not been audited, because the project was
+  paused.
 
 ### S5 (2026-12-12, declared before running; time box 2 h) — owner asked the line to keep researching
 
