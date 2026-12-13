@@ -1,0 +1,13 @@
+HOM05 eps branch: file eps matches the form with -2 D vw; input is eps_file
+HOM05: 13 stations, U 9.94 to 10.70, 2 eps/q2 15.1 to 64.7 /s
+HOM20: 13 stations, U 9.94 to 10.50, 2 eps/q2 13.2 to 61.5 /s
+HOM14: 22 stations, U 9.29 to 10.10, 2 eps/q2 8.9 to 59.6 /s
+HOM12a: 17 stations, D 14.3 to 25.8, Omega 0.0 to 0.0, 2 eps/q2 15.4 to 47.3 /s
+HOM12b: 17 stations, D 16.4 to 27.4, Omega 51.4 to 198.0, 2 eps/q2 13.3 to 45.9 /s
+HOM12c: 25 stations, D 0.0 to 49.9, Omega 0.0 to 0.0, 2 eps/q2 12.8 to 95.6 /s
+HOM12d: 25 stations, D 0.0 to 51.8, Omega 48.9 to 207.0, 2 eps/q2 21.9 to 94.6 /s
+HOM24: 13 rows, St 0.0 to 12.0, SK/eps 2.01 to 5.80 (first 2.60, last 5.80)
+HOM25: 9 fields, St [0.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0], S = 10, budget factor c in dq2/dt = P_ii - c D_ii per field: +1.000 +1.019 +0.999 +1.000 +1.000 +1.007 +1.000 +1.010 +0.996
+HOM25: S q2/eps per field: 33.5 27.5 29.9 29.9 33.6 32.6 36.1 34.2 36.8
+HOM26a: x1/h 7.00 7.50 8.00 8.50 9.00 9.50 10.00 10.50 11.00 | Uc/Uco 1.00 1.03 1.07 1.13 1.18 1.24 1.31 1.37 1.43 | S/So 0.96 0.94 0.94 0.93 0.84 0.81 0.80 0.69 0.67
+HOM26b: x1/h 7.00 7.50 8.00 8.50 9.00 9.50 10.00 10.50 11.00 | Uc/Uco 0.99 1.03 1.16 1.40 1.64 1.84 2.09 2.29 2.36 | S/So 1.01 0.97 0.80 0.70 0.57 0.50 0.44 0.38 0.35

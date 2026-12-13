@@ -1,0 +1,22 @@
+HOM24
+
+Direct numerical simulation of Homogeneous shear flow. 
+
+From Sarkar, S. 1995 J. Fluid Mech., 282, 163-186.
+
+Evolution of integral lengths as a function of dimensionless time, St.
+
+where l_x(uu) is the integral scale associated with <u u(x)> , etc.
+
+   St            l_x(uu)         l_x(vv)       l_x(ww)
+--------------------------------------------------------
+
+0.00000E+00    0.16991E+00    0.97513E-01    0.10645E+00
+0.10000E+01    0.19478E+00    0.10899E+00    0.97124E-01
+0.30000E+01    0.32895E+00    0.14829E+00    0.89069E-01
+0.50000E+01    0.40456E+00    0.20438E+00    0.10578E+00 
+0.70000E+01    0.45447E+00    0.23574E+00    0.12654E+00
+0.90000E+01    0.47507E+00    0.26451E+00    0.13916E+00 
+0.11000E+02    0.59795E+00    0.27336E+00    0.14744E+00 
+0.13000E+02    0.63218E+00    0.29488E+00    0.15089E+00 
+0.15000E+02    0.64117E+00    0.26117E+00    0.14675E+00 
