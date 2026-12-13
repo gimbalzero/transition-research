@@ -376,3 +376,26 @@ Change in `-uv/q^2` over the destabilising bend: measured +0.043, model +0.033. 
 **What it supports.** The reading derived for LOOP11: the scrambling rate belongs to the eddies and is carried through
 a change of mean flow; the "maximum growth" value is where straight shear puts it. This is the first frozen, blind
 prediction of this model family on a flow outside straight shear that passed.
+
+## LOOP13: eddy size carried, LRA rate, no fitted number (frozen f36ecbf; `fp18_size_carried.py`)
+
+**Verdict as frozen: FAIL.** Screen-grade, not blind.
+
+- All five self-checks pass: the exact energy identity to 0.09%, the inertial-range spectrum against `K_o` to 0.1%,
+  half bin width 0.2%, double directions with half step 0.5%, nothing lost below the bottom bin.
+- Scored (`I = 1.187`, `K_o = 1.72`): a self-similar growing state exists, growth rate 0.038 (measured about 0.1 to
+  0.14); production over dissipation **1.25** (frozen range 1.3 to 1.9): fail; `uu`, `vv`, `ww` over `q^2` = 0.531,
+  0.180, 0.290 (-4%, +12%, +3%): pass; `-uv/q^2` = **0.095** against 0.156 (-39%): fail.
+- Not scored: `I = 1.679` gives 1.13 and 0.092; the coupling form is in the log.
+- One thing came out without being put in: the replacement rate at the energy peak is `sigma/S = 0.45` (0.32 with the
+  other `I`), the values LOOP4 and LOOP2 had selected by maximum growth. This is an observation, not a scored result.
+
+**Assumption that broke: A2** (the hand-over only moves energy to smaller sizes and re-injects it isotropically at
+every size). The energy-containing range then holds a mixture of bands, most of them scrambled faster than the best
+band, so the shear stress is diluted and the growth is weak. The borrowed constants (step 3, 4) and the numerics are
+not implicated by the self-checks. Follow-up is with parallel session FP-A (branch `claude/fp-a-size-transfer`).
+
+## Parallel sessions launched (2026-12-13, at the owner's request)
+FP-A size transfer (`claude/fp-a-size-transfer`), FP-B wall and log layer (`claude/fp-b-wall`), FP-C blind battery and
+replay (`claude/fp-c-blind-battery`), FP-D selection principle, the factor of two and prior art in full
+(`claude/fp-d-theory`). Each writes under `first_principles/line<X>_*/` and ends with `REPORT.md`; merged here on report.
