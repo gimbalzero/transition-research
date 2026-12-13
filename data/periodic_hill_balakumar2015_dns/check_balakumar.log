@@ -1,0 +1,14 @@
+field (800, 351) x 0.00000..8.98875, dx 0.01125 (uniform)
+first-cell height 1.06e-03..1.59e-03 h; height at mid-channel row j=175: dy 0.0113..0.0169
+lower-wall Cf < 0 (longest run): x 0.2362..5.5012 (TMR page: separation ~0.233, reattachment ~5.50)
+field columns inside the bubble: 468
+max height of U < 0 above the wall: 0.642 h at x = 1.755
+density range 0.9910..1.0328 (M 0.2)
+station  dx_field  |U_f-U_p|  |(-uv)_f-(-uv)_p|  k_f/k_p  eps_f/(-Dissip_K.E)  P_f/Prod_K.E  P_k(FD,profile stresses)/P_f  K.E Total/Dissip  Tau_12 Total/Prod
+  0.000  0.0000  5.9e-08  9.4e-05  1.0028  1.0000  1.0000  1.000  0.005  0.008
+  1.001  0.0000  5.9e-08  1.6e-04  1.0018  1.0000  1.0000  0.999  0.017  0.001
+  2.002  0.0000  6.0e-08  2.3e-04  1.0039  1.0000  1.0000  0.999  0.029  0.002
+  4.005  0.0000  5.9e-08  8.8e-05  1.0005  1.0000  1.0000  0.999  0.016  0.002
+  4.995  0.0000  5.7e-08  2.5e-05  0.9982  1.0000  1.0000  0.999  0.010  0.002
+  7.999  0.0000  6.0e-08  1.2e-04  0.9970  1.0000  1.0000  1.000  0.005  0.003
+Re_t = k^2/(nu eps), nu = 1/2800 (eps is in the units of P_k, U_b^3/h, since the k balance closes), y - y_wall > 0.05 h: median 547, 5-95% 59..1184
