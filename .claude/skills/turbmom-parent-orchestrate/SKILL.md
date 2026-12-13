@@ -51,6 +51,9 @@ Read `reports/turbmom_ops/orchestration.md` for the shared assignment, handoff, 
 
 ## Monitor (no long sleeps or scheduled 30-40 min wake-ups; the owner forbids them)
 - Children report at milestones: rule committed, decisive fail, blocked, final. Their messages wake you.
+- Message economy (owner setting, 2026-12-13; `reports/turbmom_ops/lines.md`): message a lead or child only with a
+  ruling or a fact it needs now, in at most about 120 words; long conditions go in a file on main and the message
+  points to it. Do not acknowledge reports that need no decision. Tell the owner only what the heartbeat rule lists.
 - For local jobs, use Bash `run_in_background` with a command that exits when the job is done, or Monitor with a
   bounded loop.
 - Check children (`list_sessions children=true`; `get_session`) whenever a usage limit resets. Resume any child

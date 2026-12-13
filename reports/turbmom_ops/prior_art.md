@@ -398,3 +398,19 @@ Report: [prior_art_reports/wildcard_F1_F2.md](prior_art_reports/wildcard_F1_F2.m
   mean-field-only use in separated flow was not found, but it is an application, not a new statement. N1.
 - **Not found for either:** an a-priori test of N/R12, or of the stress-strain axis angle, against |Ω|/|S| on
   separated-flow DNS.
+
+## Result 61, wall part: follow-up on the owed papers (after, standard; 2026-12-13)
+
+Report: [prior_art_reports/result61_wall_followup.md](prior_art_reports/result61_wall_followup.md). The wall part of the
+rule (κ·y·damping times a power of the local stress ratio) is published in another form: Galbraith, Sjolander & Head
+1977 use ℓ = κ·y·D·√(τ/τ_w) with the local stress (seen through Griffin & Fu 2020, not in the original). Ours differs
+in constants only (exponent 0.639 against 0.5, a cap at 1, the radius factor). Rating of the wall part: **N1**. Johnson &
+King 1985 use the per-station maximum stress and do not lower the rating. The whole rule stays N2 (free-shear length and
+one constant set across wall and free-shear flows not found).
+
+## Wildcard audition 32: misalignment at vanishing rotation as a class test (before, shallow; 2026-12-13)
+
+Report: [prior_art_reports/wildcard_a32_misalignment.md](prior_art_reports/wildcard_a32_misalignment.md). Stress-strain
+misalignment as a diagnostic is published (Schmitt 2007), and so is the lag explanation (Gence & Mathieu 1979; Revell et
+al. 2006). The angle conditioned on |Ω|/|S| → 0 in separated-flow DNS as a test of the whole class was not found: **N2**.
+Limit on the class: EARSMs with a strain-rotation correction are outside it.

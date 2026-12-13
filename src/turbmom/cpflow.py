@@ -27,6 +27,7 @@ import numpy as np
 from scipy.linalg import solve_banded
 
 from turbmom import klwidth as _KW
+from turbmom import numerics as _num
 from turbmom.klwidth import C, CD, A, CK7, LW7, blend, grid, _cum
 
 
@@ -91,7 +92,7 @@ def caps(T1, G, cap):
 
 def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=2.0, n=800, ret=None,
           yp1=0.3, tol=1e-10, maxit=6000, relax=0.4, freeze=300, eps_cap=None, const=None, wfac=1.0,
-          oracle=None, nut_scale=None):
+          oracle=None, nut_scale=None, init=None):
     """Re: 1/nu (half gap 1). Vectors may be scalars (one component). ret: friction Reynolds number used only to
     size the first cell (yp1 wall units); default 0.1 Re.
     const: None (default) -> klwidth's constants. A dict (Result 96, candidate K1) with any of C, CD, kappa, A: those
@@ -170,10 +171,21 @@ def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=
         return D * np.where(fin, blend(2.0 * LW7 * y, eps_cap * np.where(fin, cp, 1.0), nexp), 2.0 * LW7 * y)
 
     nut0 = nu * 50 * np.sin(np.pi * s / 2.0) ** 2
+    # R106 options (defaults unchanged): warm start init = dict(s, nut, k) interpolated in s, cap multiplier, the
+    # ownership-freeze iteration (R5: 3000), loop record
+    init = _num.take_init("cpflow.solve") if init is None else init
+    if init is not None:
+        nut0 = _num.interp(s, init["s"], init["nut"])
     U, tau, T, Gm = momentum(nut0)
     y, cp, ssp, cc = geometry(T, Gm)
     ta = np.linalg.norm(tau, axis=1); tw = max(np.linalg.norm(tau[0]), np.linalg.norm(tau[-1]))
     k = CK7 * np.maximum(ta, 0.05 * tw)
+    if init is not None:
+        k = _num.interp(s, init["s"], init["k"])
+    maxit = _num.cap("cpflow.solve", maxit)
+    freeze = _num.param("cpflow.freeze", freeze)
+    lr = _num.loop("cpflow.solve", maxit, tol, n_y=len(s), y1=float(s[1] - s[0]), freeze=freeze, warm=init is not None)
+    hit = True
     hist = []; th = []
     walls = (0, len(s) - 1)
     for it in range(maxit):
@@ -201,8 +213,13 @@ def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=
         err = np.max(np.abs(kn - k)) / np.max(kn)
         k = (1 - relax) * k + relax * kn
         hist.append(err); th.append((np.linalg.norm(T), np.linalg.norm(T - 2 * Gm)))
+        if lr is not None:
+            lr.value(np.linalg.norm(T))
         if err < tol:
+            hit = False
             break
+    if lr is not None:
+        lr.end(it + 1, hit)
     nut = scaled(C * np.sqrt(k) * length(y, cp, ta), y)
     U, tau, T, Gm = momentum(nut)
     y, cp, ssp, cc = geometry(T, Gm)
@@ -216,4 +233,7 @@ def solve(Re, mode="G", U0=0.0, U2=1.0, G=None, Ub=None, T1=None, cap="W", nexp=
                mask_off=int(np.sum((s <= ssp) != (s <= ssp if mask[0] is None else mask[0]))),
                converged=hist[-1] < tol,
                Ub=np.trapezoid(U, s, axis=0) / 2.0, tw1=float(np.linalg.norm(T)), tw2=float(np.linalg.norm(T - 2 * Gm)))
+    if lr is not None:
+        lr.done(mask_off=out["mask_off"])
+    _num.save("cpflow.solve", s=s, nut=nut, k=k)
     return out

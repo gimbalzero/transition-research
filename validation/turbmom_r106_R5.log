@@ -1,0 +1,58 @@
+Result 106, configuration R5: R1 caps, warm start from the R2y solution (iterative non-marched rows where triggered)
+base commit c44ceff52451b27c264c4c5974ddaacc8789adc9; scorecard cfg = scorecard_k PRIMARY (full mode) + {}
+cap multipliers: {"bl.march": 10, "brentq": 10, "cpflow.solve": 10, "klbl.march": 10, "klwidth.solve": 10, "komega.solve": 10, "rans1d.solve": 10, "sa.solve": 10, "sigma.march": 10, "sigma.mixing_layer_kl": 10, "sigma.parallel": 10, "sigma.parallel_komega": 10, "sigma.similarity": 10, "unify.mixing_layer": 10, "unify.symmetric": 10}
+
+1. Row values (repr, the scorer's values() on this configuration's jobs; note = scorer note)
+   Principle:
+   k-w 2006:
+     S:plane_jet            0.10686141225034507   [stop test not met]
+     S:round_jet            0.09127542103022858   [stop test not met]
+     S:plane_wake           0.11041636333464443   [stop test not met]
+     ratio:wake_jet         1.0332669296562462   [stop test not met; stop test not met]
+     ratio:round_plane      0.8541476208118692   [stop test not met; stop test not met]
+   S-A:
+     S:round_jet            0.24969525752527622   [stop test not met]
+     S:plane_wake           0.15608243466799698   [stop test not met]
+   Result 61:
+     S:round_jet            0.08553837899271007   [stop test not met]
+     S:plane_wake           0.06630126256393336   [stop test not met]
+     S:mix0                 0.0630787751653652
+     S:mix0.6               0.07105851994920298
+     S:mix0.9               0.07207384063962151
+   K1:
+   K2 c1.0:
+   K2B c1.0:
+
+2. Loops per job (cap, tolerance, solves or steps, at_cap = ended at the cap without meeting the stop test; iteration counts are solver-path numbers)
+   Result 61|mix|0.0: unify.mixing_layer          cap  4000000 tol 1e-09 calls   1 solves      1 at_cap      0 iters 3425  n_y 1201, y1 0.0024999999999999467, warm True
+   Result 61|mix|0.6: unify.mixing_layer          cap  4000000 tol 1e-09 calls   1 solves      1 at_cap      0 iters 3554  n_y 1201, y1 0.0006249999999999867, warm True
+   Result 61|mix|0.9: unify.mixing_layer          cap  4000000 tol 1e-09 calls   1 solves      1 at_cap      0 iters 3949  n_y 1201, y1 0.000131578947368427, warm True
+   Result 61|sim|plane_wake: unify.symmetric             cap     9000 tol 1e-06 calls   1 solves      1 at_cap      1 iters 9000  n_y 6000, y1 0.002, warm True, spread_at_cap 4.01e-06
+   Result 61|sim|plane_wake: brentq                      cap     1000 tol 1e-12 calls   1 solves   9000 at_cap      0 iters 14
+   Result 61|sim|round_jet: unify.symmetric             cap     9000 tol 1e-06 calls   1 solves      1 at_cap      1 iters 9000  n_y 6000, y1 0.002, warm True, spread_at_cap 1.27e-02
+   Result 61|sim|round_jet: brentq                      cap     1000 tol 1e-12 calls   1 solves   9000 at_cap      0 iters 16
+   S-A|sim|plane_wake: sigma.similarity            cap    40000 tol 1e-07 calls   1 solves      1 at_cap      1 iters 40000  n_y 1001, y1 0.005, closure sa, warm True, spread_at_cap 5.98e-01
+   S-A|sim|plane_wake: sigma.similarity.bisection  cap       80 tol 1e-10 calls   1 solves  40000 at_cap      0 iters 38  n_y 1001
+   S-A|sim|round_jet: sigma.similarity            cap    40000 tol 1e-07 calls   1 solves      1 at_cap      1 iters 40000  n_y 1001, y1 0.005, closure sa, warm True, spread_at_cap 5.78e-02
+   S-A|sim|round_jet: sigma.similarity.bisection  cap       80 tol 1e-10 calls   1 solves  40000 at_cap      0 iters 38  n_y 1001
+   k-w 2006|sim|plane_jet: sigma.similarity            cap    30000 tol 1e-07 calls   1 solves      1 at_cap      1 iters 30000  n_y 1001, y1 0.005, closure komega, warm True, spread_at_cap 1.87e-09
+   k-w 2006|sim|plane_jet: sigma.similarity.bisection  cap       80 tol 1e-10 calls   1 solves  30000 at_cap      0 iters 38  n_y 1001
+   k-w 2006|sim|plane_wake: sigma.similarity            cap    30000 tol 1e-07 calls   1 solves      1 at_cap      1 iters 30000  n_y 1001, y1 0.005, closure komega, warm True, spread_at_cap 1.98e-08
+   k-w 2006|sim|plane_wake: sigma.similarity.bisection  cap       80 tol 1e-10 calls   1 solves  30000 at_cap      0 iters 38  n_y 1001
+   k-w 2006|sim|round_jet: sigma.similarity            cap    30000 tol 1e-07 calls   1 solves      1 at_cap      1 iters 30000  n_y 1001, y1 0.005, closure komega, warm True, spread_at_cap 2.32e-09
+   k-w 2006|sim|round_jet: sigma.similarity.bisection  cap       80 tol 1e-10 calls   1 solves  30000 at_cap      0 iters 38  n_y 1001
+
+3. Knob check (solver-reported against configured: caps, grid n, first cell, max_step, dx_frac, edge function)
+   every recorded loop reports the configured value
+
+4. R5 jobs, triggers and warm starts
+   Result 61|mix|0.0: warm start from R2y Result 61|mix|0.0 (unify.mixing_layer x1); triggers: S:mix0: |d(R2y,B)| > 2%
+   Result 61|mix|0.6: warm start from R2y Result 61|mix|0.6 (unify.mixing_layer x1); triggers: S:mix0.6: |d(R2y,B)| > 2%
+   Result 61|mix|0.9: warm start from R2y Result 61|mix|0.9 (unify.mixing_layer x1); triggers: S:mix0.9: |d(R2y,B)| > 2%
+   Result 61|sim|plane_wake: warm start from R2y Result 61|sim|plane_wake (unify.symmetric x1); triggers: S:plane_wake: * persists in R1
+   Result 61|sim|round_jet: warm start from R2y Result 61|sim|round_jet (unify.symmetric x1); triggers: S:round_jet: * persists in R1
+   S-A|sim|plane_wake: warm start from R2y S-A|sim|plane_wake (sigma.similarity x1); triggers: S:plane_wake: |d(R2y,B)| > 2%, * persists in R1
+   S-A|sim|round_jet: warm start from R2y S-A|sim|round_jet (sigma.similarity x1); triggers: S:round_jet: |d(R2y,B)| > 2%, * persists in R1
+   k-w 2006|sim|plane_jet: warm start from R2y k-w 2006|sim|plane_jet (sigma.similarity x1); triggers: S:plane_jet: * persists in R1
+   k-w 2006|sim|plane_wake: warm start from R2y k-w 2006|sim|plane_wake (sigma.similarity x1); triggers: S:plane_wake: * persists in R1
+   k-w 2006|sim|round_jet: warm start from R2y k-w 2006|sim|round_jet (sigma.similarity x1); triggers: S:round_jet: * persists in R1

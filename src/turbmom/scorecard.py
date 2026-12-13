@@ -42,6 +42,7 @@ import numpy as np
 from scipy.optimize import brentq
 
 from . import sigma as SG, rans1d, komega, bl, unify, walljet, klwidth, klbl, cpflow, sa
+from . import numerics as _num
 from .data import load_all, bulk_velocity
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -239,11 +240,12 @@ def _mixing_length(U, uv, yy):
     return np.where((up > 0) & (S > 1e-12), np.sqrt(up) / np.maximum(S, 1e-12), 0.0), up
 
 
-def _zpg_inflow():
-    """Schlatter-Orlu Re_theta 677: u, sigma = -uv, l = DNS mixing length, nu_t (cut beyond 1.3 delta99)."""
+def _zpg_inflow(n=None):
+    """Schlatter-Orlu Re_theta 677: u, sigma = -uv, l = DNS mixing length, nu_t (cut beyond 1.3 delta99).
+    n (R106 option; None = bl.make_grid's default 320): the grid size passed to bl.make_grid."""
     B = [p for p in load_all(include_bl=True) if p.geometry == "bl"]
     p0 = B[0]; ut = np.sqrt(p0.meta["cf"] / 2)
-    y = bl.make_grid(); yp = y * ut
+    y = bl.make_grid() if n is None else bl.make_grid(n=n); yp = y * ut
     u0 = np.interp(yp, p0.yp, p0.U, right=p0.U[-1]) * ut; u0 /= u0[-1]
     lm, up = _mixing_length(p0.U, p0.uv, p0.yp)
     s0 = np.interp(yp, p0.yp, up, right=0) * ut**2
@@ -255,13 +257,14 @@ def _zpg_inflow():
     return B, y, u0, s0, l0, nut0
 
 
-def _apg_inflow(case):
+def _apg_inflow(case, n=None):
+    """n (R106 option; None = bl.make_grid's default 320): the grid size passed to bl.make_grid."""
     d = np.load(ROOT / "data" / "apg_bl_dns" / f"bobke2017_{case}.npz")
     nu = float(d["nu"][0]); x = d["x"]
     j = int(np.argmin(np.abs(x[d["idx"]] - 347.0))); i0 = int(d["idx"][j]); x0 = float(x[i0])
     Ue = d["Ue"]
     ue = lambda xs, x=x, x0=x0, nu=nu, Ue=Ue: float(np.interp(x0 + xs * nu, x, Ue))
-    ya = bl.make_grid(ymax=4.0e5)
+    ya = bl.make_grid(ymax=4.0e5) if n is None else bl.make_grid(ymax=4.0e5, n=n)
     yd = d["y"][j].astype(float) / nu; Ud = d["U"][j].astype(float); uvd = d["uv"][j].astype(float)
     lm, up = _mixing_length(Ud, uvd, yd)
     ua = np.interp(ya, yd, Ud, right=Ud[-1]); ua[-1] = ue(0.0)
@@ -315,6 +318,32 @@ def _sim_out(r):
     return out
 
 
+def _par_grid(cfg, path, Re_tau):
+    """R106 options (absent = unchanged): par_n_path {path: n} and par_yp1 {path: yp_first} for rans1d.grid; None when
+    neither is set for this path (the caller keeps its own default)."""
+    n = (cfg.get("par_n_path") or {}).get(path)
+    y1 = (cfg.get("par_yp1") or {}).get(path)
+    if n is None and y1 is None:
+        return None
+    kw = {}
+    if n is not None:
+        kw["n"] = n
+    if y1 is not None:
+        kw["yp_first"] = y1
+    return kw
+
+
+def _sym_kw(cfg):
+    """R106 options (absent = unchanged): r52_nxi, r52_max_step for unify.symmetric."""
+    return {k: cfg[c] for k, c in (("nxi", "r52_nxi"), ("max_step", "r52_max_step")) if c in cfg}
+
+
+def _wm_grid(cfg):
+    """Marched-wake y grid: wm_y = (points on [0, 3], points of the geometric outer part) (R106 option; (301, 300))."""
+    a, b = cfg.get("wm_y", (301, 300))
+    return np.linspace(0, 3, a), 3 * np.geomspace(1, 3000, b)[1:]
+
+
 def _job(m, kind, case, cfg):
     if callable(m):
         return m(kind, case, cfg)
@@ -326,11 +355,17 @@ def _job(m, kind, case, cfg):
         g = "channel" if p.geometry == "open_channel" else p.geometry
         if path == "komega":
             kyp = dict(yp=rans1d.grid(p.Re_tau, n=cfg["par_n"])) if "par_n" in cfg else {}
+            gk = _par_grid(cfg, "komega", p.Re_tau)
+            if gk is not None:
+                kyp = dict(yp=rans1d.grid(p.Re_tau, **dict(dict(n=cfg.get("par_n", 400)), **gk)))
             return dict(err=rans1d.compare(p, komega.solve(p.geometry, p.Re_tau, model="2006", **kyp))["Cf_err"])
         if path == "r52":
             cp = unify.closure_parallel_r60 if m.get("r60") else unify.closure_parallel
-            return dict(err=rans1d.compare(p, rans1d.solve(cp({"q": 0.3524}), g, p.Re_tau))["Cf_err"])
-        yp = rans1d.grid(p.Re_tau, **({"n": cfg["par_n"]} if "par_n" in cfg else {})); eta = yp / p.Re_tau
+            gk = _par_grid(cfg, "r52", p.Re_tau)
+            kyp = {} if gk is None else dict(yp=rans1d.grid(p.Re_tau, **gk))
+            return dict(err=rans1d.compare(p, rans1d.solve(cp({"q": 0.3524}), g, p.Re_tau, **kyp))["Cf_err"])
+        gk = _par_grid(cfg, "sigma", p.Re_tau)
+        yp = rans1d.grid(p.Re_tau, **dict({"n": cfg["par_n"]} if "par_n" in cfg else {}, **(gk or {}))); eta = yp / p.Re_tau
         tau = np.ones_like(eta) if g == "couette" else 1 - eta
         r = (p.Re_tau - yp) if g == "pipe" else None
         s = SG.parallel(yp, tau, 1.0, "symmetry", r, **_sig_kw(m))
@@ -346,14 +381,20 @@ def _job(m, kind, case, cfg):
                 return SG.parallel_komega(y, tau, 1.0 / Re, "wall", iters=40000, tol=1e-9)["U"][-1] - 1.0
             kw = dict(closure="principle") if path == "r52" else _sig_kw(m)   # R52 = principle without a TNTI
             return SG.parallel(y, tau, 1.0 / Re, "wall", None, **kw)["U"][-1] - 1.0
-        tf = brentq(top, a * 1.001, 0.05, xtol=1e-9)
+        bmax = _num.cap("brentq", 100)                         # R106: cap multiplier (default: brentq's own 100)
+        lbq = _num.loop("brentq", bmax, 1e-9)
+        tf, bq = brentq(top, a * 1.001, 0.05, xtol=1e-9, maxiter=bmax, full_output=True)
+        if lbq is not None:
+            lbq.end(bq.iterations, not bq.converged); lbq.done()
         return dict(Rf=float(np.sqrt(tf) * Re), Rm=float(np.sqrt(abs(tf - 2 * a)) * Re), y0=float(tf / a))
     if kind == "zpg":
-        B, y, u0, s0, l0, nut0 = _zpg_inflow()
+        B, y, u0, s0, l0, nut0 = _zpg_inflow(cfg.get("bl_n"))
         st = [q for q in B[1:] if q.meta["Re_theta"] < cfg["zpg_end"]]
         if path == "r52":
             C = SG.CONST
             kw = dict(cap=C["c"], kappa=C["kappa"], A=C["A"], p=C["p"], s=0.5)
+            if "bl_edge" in cfg:                                 # R106 diagnostic Rn (absent = node read)
+                kw["edge"] = cfg["bl_edge"]
             r = bl.march(u0, nut0, y, cfg["zpg_end"], closure="stress_length", closure_kw=kw, dx_frac=cfg["zpg_dx"],
                          **_ent_kw(m))
             Rt, cf = r["Re_theta"], r["cf"]
@@ -366,11 +407,13 @@ def _job(m, kind, case, cfg):
         return dict(Re_theta=[q.meta["Re_theta"] for q in st],
                     err=[float(np.interp(q.meta["Re_theta"], Rt, cf) / q.meta["cf"] - 1) for q in st])
     if kind == "apg":
-        d, nu, x, x0, ue, ya, ua, sa, la, nut0 = _apg_inflow(case)
+        d, nu, x, x0, ue, ya, ua, sa, la, nut0 = _apg_inflow(case, cfg.get("bl_n"))
         X1 = max(cfg["apg_x"])
         if path == "r52":
             C = SG.CONST
             kw = dict(cap=C["c"], kappa=C["kappa"], A=C["A"], p=C["p"], s=0.5)
+            if "bl_edge" in cfg:                                 # R106 diagnostic Rn (absent = node read)
+                kw["edge"] = cfg["bl_edge"]
             r = bl.march(ua, nut0, ya, None, closure="stress_length", closure_kw=kw, ue=ue, x_end=(X1 - x0) / nu,
                          dx_frac=cfg["apg_dx"], track_entrainment=True, **_ent_kw(m))
             xm = x0 + r["x"] * nu; cf = r["cf"]
@@ -386,7 +429,7 @@ def _job(m, kind, case, cfg):
             r = unify.symmetric(case, m["beta"], tau_ref="work", relax=(0.5 if case == "plane_jet" else 0.2),
                                 iters=cfg.get("r52_sim_iters", 900), r60=bool(m.get("r60")),
                                 W_measure=("geometric" if m.get("geometric") else "stress"), axis=m.get("axis", "owner"),
-                                nut=m.get("nut", "local"))
+                                nut=m.get("nut", "local"), **_sym_kw(cfg))
             return _sim_out(r)
         if path == "komega":
             kw = dict(closure="komega", iters=cfg.get("sim_iters", 3000))
@@ -400,7 +443,7 @@ def _job(m, kind, case, cfg):
     if kind == "wakemarch":
         if path == "r52":
             return None                                          # no physical-coordinate march on this path
-        yin = np.linspace(0, 3, 301); yout = 3 * np.geomspace(1, 3000, 300)[1:]
+        yin, yout = _wm_grid(cfg)
         y = np.concatenate([yin, yout]); f0 = np.clip(1 - (y / 2.27) ** 1.5, 0, None) ** 2
         kw = dict(closure="komega") if path == "komega" else _sig_kw(m)
         h, _ = SG.march(y, 1 - 0.1 * f0, 1e12, "symmetry", 1.0, nu=1e-7, dx_frac=cfg.get("wm_dx", 0.01), umin_rel=1e-2,
@@ -520,8 +563,8 @@ def _kl_cp(m, **kw):
     return cpflow.solve(cap="W", eps_cap=m.get("eps_cap"), const=m.get("wall_const"), **kw)
 
 
-def _sa_bl_inflow():
-    B, y, u0, s0, l0, nut0 = _zpg_inflow()
+def _sa_bl_inflow(n=None):
+    B, y, u0, s0, l0, nut0 = _zpg_inflow(n)
     return B, y, u0, nut0
 
 
@@ -559,17 +602,17 @@ def _job_ext(m, kind, case, cfg):
     if path == "sa":
         if kind == "parallel":
             p = _parallel_profile(case)
-            yp = rans1d.grid(p.Re_tau, n=cfg.get("par_n", 400))
+            yp = rans1d.grid(p.Re_tau, **dict(dict(n=cfg.get("par_n", 400)), **(_par_grid(cfg, "sa", p.Re_tau) or {})))
             return dict(err=rans1d.compare(p, sa.solve(p.geometry, p.Re_tau, yp=yp, iters=400000))["Cf_err"])
         if kind == "zpg":
-            B, y, u0, nut0 = _sa_bl_inflow()
+            B, y, u0, nut0 = _sa_bl_inflow(cfg.get("bl_n"))
             st = [q for q in B[1:] if q.meta["Re_theta"] < cfg["zpg_end"]]
             r = bl.march(u0, nut0, y, cfg["zpg_end"], closure="sa", dx_frac=cfg["zpg_dx"])
             Rt, cf = np.array(r["Re_theta"]), np.array(r["cf"])
             return dict(Re_theta=[q.meta["Re_theta"] for q in st],
                         err=[float(np.interp(q.meta["Re_theta"], Rt, cf) / q.meta["cf"] - 1) for q in st])
         if kind == "apg":
-            d, nu, x, x0, ue, ya, ua, sa_, la, nut0 = _apg_inflow(case)
+            d, nu, x, x0, ue, ya, ua, sa_, la, nut0 = _apg_inflow(case, cfg.get("bl_n"))
             X1 = max(cfg["apg_x"])
             r = bl.march(ua, nut0, ya, None, closure="sa", ue=ue, x_end=(X1 - x0) / nu, dx_frac=cfg["apg_dx"])
             xm = x0 + np.array(r["x"]) * nu; cf = np.array(r["cf"])
@@ -608,7 +651,7 @@ def _job_ext(m, kind, case, cfg):
     if kind == "zpg":
         B = [q for q in load_all(include_bl=True) if q.geometry == "bl"]
         st = [q for q in B[1:] if q.meta["Re_theta"] < cfg["zpg_end"]]
-        Rt, cf, _ = _kl_bl(m, 320, 2.0e5, cfg["zpg_dx"], cfg["zpg_end"])
+        Rt, cf, _ = _kl_bl(m, cfg.get("klbl_n", 320), 2.0e5, cfg["zpg_dx"], cfg["zpg_end"])
         return dict(Re_theta=[q.meta["Re_theta"] for q in st],
                     err=[float(np.interp(q.meta["Re_theta"], Rt, cf) / q.meta["cf"] - 1) for q in st])
     if kind == "sim":
@@ -691,8 +734,9 @@ _HARNESS = ("_mixing_length", "_zpg_inflow", "_apg_inflow", "_parallel_profile",
             "_sim_out", "_job", "_job_ext", "_rm_of", "_bl_dns", "_kl_inflow", "_kl_bl", "_kl_cp", "_sa_bl_inflow",
             "_bhi_out", "_bhi_targets")
 # cfg entries each job reads (other cfg entries, e.g. the case lists, do not change its result)
-_CFG_KEYS = dict(parallel=("par_n", "kl_n"), kkh=("kkh_n", "kl_n"), zpg=("zpg_dx", "zpg_end"), apg=("apg_dx", "apg_x"),
-                 sim=("sim_n", "sim_iters", "r52_sim_iters", "kl_sim_n"), wakemarch=("wm_dx",),
+_CFG_KEYS = dict(parallel=("par_n", "kl_n", "par_n_path", "par_yp1"), kkh=("kkh_n", "kl_n"),
+                 zpg=("zpg_dx", "zpg_end", "bl_n", "bl_edge", "klbl_n"), apg=("apg_dx", "apg_x", "bl_n", "bl_edge"),
+                 sim=("sim_n", "sim_iters", "r52_sim_iters", "kl_sim_n", "r52_nxi", "r52_max_step"), wakemarch=("wm_dx", "wm_y"),
                  mix=("mix_n", "mix_dx", "r52_ml_n", "mix_rm", "kl_mix"),
                  mixn=("mix_dx", "mix_conv_p"), walljet=("wj_dx", "wj_x"), zpghi=("zhi_n", "zhi_dx", "zhi_end"))
 _HASHES = {}

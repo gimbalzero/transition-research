@@ -68,6 +68,12 @@ Send the coordinator a short message at: the foundation chosen (wildcard); each 
 the entry exam attempt; a derivation ready for the judge; a decisive failure; a blocked state. Keep `STATE.md`
 current enough that a fresh session could take over the line from it alone.
 
+**Message economy (owner setting, 2026-12-13; full text in `reports/turbmom_ops/lines.md`).** A message is a pointer to
+the branch, not a report. Send one only when the coordinator or another lead must act or decide; one message per
+event, at most about 120 words: commit SHA, verdict line verbatim, what you ask. Everything else (tables, caveats,
+paper rows, the point-by-point answer to conditions) goes in `STATE.md` or the log. No progress notes and no reply to
+an acknowledgement. Read your queue immediately before any run.
+
 ## Turnover
 
 Three judged negatives in a row on the same foundation: write a new charter that differs in kind, or tell the

@@ -25,6 +25,7 @@ import numpy as np
 from scipy.linalg import solve_banded
 
 from . import sa as _sa
+from . import numerics as _num
 
 
 def make_grid(ymax=2.0e5, n=320, y1=0.3):
@@ -74,13 +75,15 @@ def _flux99(y, u):
     return float(np.trapezoid(np.append(u[m], 0.99 * u[-1]), np.append(y[m], d)))
 
 
-def stress_length_nut(y, u, nut_prev, kappa=0.4066, A=26.03, p=2 / 3, cap=None, s=0.0, tau_forcing=None):
+def stress_length_nut(y, u, nut_prev, kappa=0.4066, A=26.03, p=2 / 3, cap=None, s=0.0, tau_forcing=None, edge="node"):
     """Local stress length; cap = c: the eddy length is also limited by the distance to the
     turbulent/non-turbulent edge at c*delta99,  l <= kappa y (1 - y/(c delta99))  (external flows).
     s: exponent of the local stress in the damping argument (0 = classical van Driest).
     tau_forcing (Result 60; None = unchanged): -dp/dx = U_e dU_e/dx of the station; tau_hat is then the
     forcing-set stress (tau_w + y dp/dx)/tau_w capped at 1 (min(tau_hat, 1)^p and the damping in
-    sqrt(min(tau_hat, 1)) units), instead of the lagged flux (1 + nu_t) du/dy / tau_w."""
+    sqrt(min(tau_hat, 1)) units), instead of the lagged flux (1 + nu_t) du/dy / tau_w.
+    edge (R106 diagnostic Rn; 'node' = unchanged): 'interp' reads delta99 of the edge cap with _delta99_interp
+    (interpolated between nodes) instead of the node read delta99."""
     S = np.gradient(u, y)
     tw = S[0] if S[0] > 0 else np.gradient(u, y)[1]
     ut = np.sqrt(tw)
@@ -91,7 +94,8 @@ def stress_length_nut(y, u, nut_prev, kappa=0.4066, A=26.03, p=2 / 3, cap=None, 
         tau = np.clip(1.0 - y * tau_forcing / tw, 0.0, 1.0)
     F = tau**p
     if cap is not None:
-        F = np.minimum(F, np.maximum(1.0 - y / (cap * delta99(y, u)), 0.0))
+        d99 = delta99(y, u) if edge == "node" else _delta99_interp(y, u)
+        F = np.minimum(F, np.maximum(1.0 - y / (cap * d99), 0.0))
     # s > 0: damping in local-stress wall units, y+ tau^s (s = 1/2: y sqrt(tau_local)/nu)
     l = kappa * yp * F * (1 - np.exp(-yp * np.maximum(tau, 1e-12) ** s / A)) / ut   # dimensional (nu = 1)
     return l**2 * np.abs(S)
@@ -187,6 +191,12 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
         c_base = closure_kw.get("cap")
         Q_old, vE_s = _flux99(y, u), None
         out["vE_um"], out["c_eff"], out["Ws"] = [], [], []
+    # R106 options (defaults unchanged): Picard cap multiplier and a per-step loop record (scored-quantity proxy: the
+    # wall-adjacent velocity u[1]); the edge function of the stress-length cap is recorded
+    picard = _num.cap("bl.march", picard)
+    lr = _num.loop("bl.march", picard, ptol, per_step=True, n_y=n, y1=float(y[1] - y[0]), dx_frac=dx_frac,
+                   closure=closure, edge=(closure_kw.get("edge", "node") if closure == "stress_length" else None))
+    nstep = 0
     while (theta < x_end_theta) if x_end is None else (x < x_end):
         dx = dx_frac * max(theta, 50.0) * 10       # ~ step of 0.2 delta
         if x_end is not None:
@@ -199,7 +209,7 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
         if closure == "sa":
             nto = nut_tilde.copy()
         nuo_lag = nut.copy()
-        for _ in range(picard):
+        for ip in range(picard):
             uprev = u.copy()
             # momentum
             aw, ae = _diffusion(y, 1.0 + nut)
@@ -254,8 +264,16 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
                 nut = 0.5 * nut + 0.5 * nnew
             else:
                 nut = 0.5 * nut + 0.5 * stress_length_nut(y, u, nut, **closure_kw)
+            if lr is not None:
+                lr.value(u[1])
             if np.max(np.abs(u - uprev)) < ptol:
+                phit = False
                 break
+        else:
+            phit = True
+        if lr is not None:
+            lr.end(ip + 1, phit)
+        nstep += 1
         if history is not None:
             qhist = qnew
         dudx = (u - uo) / dx
@@ -290,4 +308,6 @@ def march(u0, nut0, y, x_end_theta, closure="sa", dx_frac=0.02, picard=40, ptol=
     for k in ("Re_theta", "cf", "x", "vE_um", "c_eff", "Ws"):
         if k in out:
             out[k] = np.array(out[k])
+    if lr is not None:
+        lr.done(steps=nstep)
     return out

@@ -1,0 +1,109 @@
+Result 106, configuration Rw: k-w and S-A wall rows, n' = 799, yp_first 0.025, caps as R1
+base commit c44ceff52451b27c264c4c5974ddaacc8789adc9; scorecard cfg = scorecard_k PRIMARY (full mode) + {"par_n_path": {"komega": 799, "sa": 799}, "par_yp1": {"komega": 0.025, "sa": 0.025}}
+cap multipliers: {"bl.march": 10, "brentq": 10, "cpflow.solve": 10, "klbl.march": 10, "klwidth.solve": 10, "komega.solve": 10, "rans1d.solve": 10, "sa.solve": 10, "sigma.march": 10, "sigma.mixing_layer_kl": 10, "sigma.parallel": 10, "sigma.parallel_komega": 10, "sigma.similarity": 10, "unify.mixing_layer": 10, "unify.symmetric": 10}
+
+1. Row values (repr, the scorer's values() on this configuration's jobs; note = scorer note)
+   Principle:
+   k-w 2006:
+     par:channel186         6.57569279700565
+     par:channel550         -0.43640391921504484
+     par:channel934         0.6167902032686357
+     par:channel2000        0.24232769570591284
+     par:channel4179        -1.2140677119219512
+     par:pipe496            2.954151811232375
+     par:pipe1132           2.644980151349241
+     par:pipe1972           2.3905406581432365
+     par:pipe3027           1.586015163897203
+     par:pipe6008           1.1645001670500532
+     par:pipe12055          0.3720926983007411
+     par:open_channel181    8.645740307296546
+     par:open_channel541    2.323578752763833
+     par:open_channel994    1.7879944832643213
+     par:open_channel1996   0.9847698074883615
+     par:open_channel3009   -0.23156689146168752
+     par:open_channel6010   0.25396694718493595
+     par:couette170         -9.806278817543657
+     par:couette258         -10.425399055662366
+     par:couette509         -13.314067212773928
+     par:couette989         -12.492538296415013
+     par:couette1033        -11.74372270633086
+     par:couette1975        -8.888799198978425
+   S-A:
+     par:channel186         -2.998081092757543
+     par:channel550         -1.4154371316726144
+     par:channel934         1.4532029620075493
+     par:channel2000        2.5244508405659616
+     par:channel4179        1.766258311941371
+     par:pipe496            1.345611177992856
+     par:pipe1132           4.5057907323589275
+     par:pipe1972           5.472705987959969
+     par:pipe3027           5.248376582544356
+     par:pipe6008           5.412219968741594
+     par:pipe12055          4.925533331131016
+     par:open_channel181    -1.473883249954211
+     par:open_channel541    1.239320122678178
+     par:open_channel994    2.797241234071124
+     par:open_channel1996   3.280947424361713
+     par:open_channel3009   2.501576580404552
+     par:open_channel6010   3.516073185185209
+     par:couette170         -16.847492192455537
+     par:couette258         -15.69240388232208
+     par:couette509         -16.831458842525183
+     par:couette989         -15.136962261681653
+     par:couette1033        -14.363526449788377
+     par:couette1975        -10.976984424540337
+   Result 61:
+   K1:
+   K2 c1.0:
+   K2B c1.0:
+
+2. Loops per job (cap, tolerance, solves or steps, at_cap = ended at the cap without meeting the stop test; iteration counts are solver-path numbers)
+   S-A|parallel|channel186: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 220  n_y 800, y1 0.025, warm False
+   S-A|parallel|channel2000: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 217  n_y 800, y1 0.025, warm False
+   S-A|parallel|channel4179: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 211  n_y 800, y1 0.025, warm False
+   S-A|parallel|channel550: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 233  n_y 800, y1 0.025, warm False
+   S-A|parallel|channel934: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 226  n_y 800, y1 0.025, warm False
+   S-A|parallel|couette1033: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 288  n_y 800, y1 0.025, warm False
+   S-A|parallel|couette170: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 294  n_y 800, y1 0.025, warm False
+   S-A|parallel|couette1975: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 287  n_y 800, y1 0.025, warm False
+   S-A|parallel|couette258: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 292  n_y 800, y1 0.025, warm False
+   S-A|parallel|couette509: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 294  n_y 800, y1 0.025, warm False
+   S-A|parallel|couette989: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 288  n_y 800, y1 0.025, warm False
+   S-A|parallel|open_channel181: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 224  n_y 800, y1 0.025, warm False
+   S-A|parallel|open_channel1996: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 217  n_y 800, y1 0.025, warm False
+   S-A|parallel|open_channel3009: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 218  n_y 800, y1 0.025, warm False
+   S-A|parallel|open_channel541: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 237  n_y 800, y1 0.025, warm False
+   S-A|parallel|open_channel6010: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 212  n_y 800, y1 0.025, warm False
+   S-A|parallel|open_channel994: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 223  n_y 800, y1 0.025, warm False
+   S-A|parallel|pipe1132: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 270  n_y 800, y1 0.025, warm False
+   S-A|parallel|pipe12055: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 265  n_y 800, y1 0.025, warm False
+   S-A|parallel|pipe1972: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 269  n_y 800, y1 0.025, warm False
+   S-A|parallel|pipe3027: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 267  n_y 800, y1 0.025, warm False
+   S-A|parallel|pipe496: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 278  n_y 800, y1 0.025, warm False
+   S-A|parallel|pipe6008: sa.solve                    cap  4000000 tol 1e-12 calls   1 solves      1 at_cap      0 iters 266  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|channel186: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 440  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|channel2000: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 440  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|channel4179: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 446  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|channel550: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 433  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|channel934: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 434  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|couette1033: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 443  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|couette170: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 426  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|couette1975: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 450  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|couette258: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 429  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|couette509: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 436  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|couette989: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 443  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|open_channel181: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 440  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|open_channel1996: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 440  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|open_channel3009: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 443  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|open_channel541: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 433  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|open_channel6010: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 450  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|open_channel994: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 435  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|pipe1132: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 434  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|pipe12055: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 466  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|pipe1972: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 438  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|pipe3027: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 441  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|pipe496: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 434  n_y 800, y1 0.025, warm False
+   k-w 2006|parallel|pipe6008: komega.solve                cap   400000 tol 1e-10 calls   1 solves      1 at_cap      0 iters 448  n_y 800, y1 0.025, warm False
+
+3. Knob check (solver-reported against configured: caps, grid n, first cell, max_step, dx_frac, edge function)
+   every recorded loop reports the configured value

@@ -1,0 +1,3 @@
+Result 106: MACHINE OR DRIFT procedure (R0 against the committed JSON values, relative 1e-9)
+base commit c44ceff52451b27c264c4c5974ddaacc8789adc9
+every R0 value equals its committed JSON value within 1e-9: no base-commit re-run needed; no MACHINE OR DRIFT note

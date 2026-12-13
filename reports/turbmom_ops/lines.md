@@ -27,6 +27,15 @@ a result, the scoreboard or the process, and may message another lead directly t
 propose a joint test. What stays separate is the duty, not the rank: one session (the coordinator) holds main, the
 benchmark, the scorer, the vaults and the judge calls, so that no line marks its own work.
 
+**Message economy (owner setting, 2026-12-13).** Messages between sessions cost tokens on both sides, so the branch is
+the record and a message is only a pointer to it. Send one only when the other side must act or decide: a freeze that
+needs an acknowledgement, an outcome, a blocked state, a disclosed deviation, a fact another line needs now. One
+message per event, at most about 120 words: the commit SHA, the verdict line verbatim, and what is asked. Details,
+tables, caveats and paper rows go in `STATE.md` or the log on the branch, never in the message. No progress notes, no
+acknowledgement of an acknowledgement, no restating what the commit says. Batch related events into one message. The
+coordinator replies only with a ruling (ACK, conditions, or a refusal) and puts any long conditions in a file on main.
+A freeze the coordinator has verified on the remote may be run without a second message unless the ack says otherwise.
+
 **Trial period (2026-12-11).** The structure on this page is frozen until each active line has three judged attempts.
 Until then only faults are fixed (a rule that cannot be followed, a broken tool); roles, lanes, slots and stages are
 not redesigned. At the end of the trial the strategy review judges the structure on what the lines produced.
