@@ -342,3 +342,37 @@ re-injection is adequate when production nearly switches off; the test does not 
 step. The direction count, not the step, caused the miss; the scored numbers are within about 2% of converged values,
 which cannot move case E (-51%) and moves case C (-23%) away from the limit, not toward it. The count of 5 of 6 is
 therefore numerically sound at screen grade; the frozen verdict stays FAIL because the check was frozen at 2%.
+
+## LOOP12: blind test on the S-bend (frozen bd58f1f; table committed 31c4380 before the stresses were opened)
+
+**Verdict as frozen: PASS.** Screen-grade; one flow; blind to the stress data.
+
+Chebbi, Holloway & Tavoularis (1998): sheared turbulence through a destabilising bend, then a stabilising bend, then a
+straight section; 27 stations. Model unchanged from LOOP11 (rate `3 s n.R.n/q^2`, `s = 0.45` fixed at its straight-shear
+value, isotropic re-injection, inviscid, no input from this data other than the curvature history).
+
+| Quantity | Mean absolute error over 27 stations | Limit |
+|---|---|---|
+| `uu/q^2` | 3.0% | 15% |
+| `vv/q^2` | 10.1% | 15% |
+| `ww/q^2` | 3.0% | 15% |
+| `-uv/q^2` | 13.7% | 15% |
+
+Change in `-uv/q^2` over the destabilising bend: measured +0.043, model +0.033. Over the stabilising bend: measured
+-0.074, model -0.069. Both self-checks pass (spin-up state; half step changes values by at most 0.7%).
+
+**Limits, stated plainly.**
+- The shear-stress error (13.7%) is close to the limit. The model is low almost everywhere.
+- The model responds too fast to the reversal: it reaches its low plateau (0.088) by `s/h = 7`, the measurement reaches
+  about 0.10 only near `s/h = 8`. In the final straight section the measurement recovers to 0.163 by `s/h = 11.9`; the
+  model reaches only 0.124 (its straight-shear value), so the measured overshoot above the entry value is not captured.
+- `vv/q^2` is low at every station (the same bias as in LOOP10 and LOOP11).
+- The curvature is weak (5-6% of the shear). The strong stabilising case E of LOOP11 still fails.
+- The strain per unit distance (`G = 1.6`) was assumed from the earlier experiment in the same tunnel; `G = 1.2` and
+  `2.0` give the same errors within 0.5 points, so the result does not hinge on it. The mirrored sign convention gives
+  30% on the shear stress, so the test does discriminate.
+- Not independently replayed. Homogeneous flow only: nothing here touches the scoreboard flows.
+
+**What it supports.** The reading derived for LOOP11: the scrambling rate belongs to the eddies and is carried through
+a change of mean flow; the "maximum growth" value is where straight shear puts it. This is the first frozen, blind
+prediction of this model family on a flow outside straight shear that passed.
