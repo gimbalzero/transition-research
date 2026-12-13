@@ -1,0 +1,38 @@
+S1 isotropic reduction of eq. (19): worst relative error 9.3e-15 over 200 triangles: PASS
+S2 EDQNM, lam = 0.218 K_o^1.5: net flux/eps = 1.0083 (refined 1.0083): PASS
+   implied EDQNM constant from this integrator: lam / K_o^1.5 = 0.2198
+   LRA with response-kernel factor c = 1: K_o = 1.3670 (all grids doubled 1.3670), integral time of g = 1.8836
+   LRA with response-kernel factor c = 2: K_o = 1.7223 (all grids doubled 1.7223), integral time of g = 1.1866
+S3 exactly one c returns K_o = 1.72 within 2%: c in [2]: PASS
+S5 convergence of K_o: change on doubling every grid 1.12e-06: PASS
+S4 g (c = 2, K_o = 1.72) against the figure: g = 0.815 (0.817), 0.511 (0.513), 0.274 (0.273), 0.133 (0.132): PASS
+   integral time I = 1.1874 (LOOP9 values: 1.187 for c = 2, 1.679 for c = 1)
+
+Reported, not scored (K_o = 1.72, selected c):
+gross upward flux F+ = 2.242 eps, gross downward flux F- = 1.244 eps, net 0.998 eps; backward share of the gross exchange 0.357
+part carried by triangles with a < 0: -3.732 of F+, -0.002 of F-
+lower cut chi on the catalyst size s: net loss rate eta0 = int W, gross positive and negative parts, and the part of the net flux carried by s < chi
+   chi = 0.50000: eta0 =   1.369 (+  1.952  -0.584), eta0 chi^(2/3) = 0.862, flux from s < chi = 0.2008 eps
+   chi = 0.25000: eta0 =   3.376 (+  3.959  -0.584), eta0 chi^(2/3) = 1.340, flux from s < chi = 0.0833 eps
+   chi = 0.12500: eta0 =   7.053 (+  7.637  -0.584), eta0 chi^(2/3) = 1.763, flux from s < chi = 0.0336 eps
+   chi = 0.06250: eta0 =  13.160 (+ 13.743  -0.584), eta0 chi^(2/3) = 2.073, flux from s < chi = 0.0134 eps
+   chi = 0.03125: eta0 =  23.299 (+ 23.883  -0.584), eta0 chi^(2/3) = 2.312, flux from s < chi = 0.0052 eps
+   chi = 0.01000: eta0 =  53.490 (+ 54.074  -0.584), eta0 chi^(2/3) = 2.483, flux from s < chi = 0.0012 eps
+for s >= 0.25: mean jump <ln rho> = +0.158, rms 0.404; share of the rate with |ln rho| < 0.5: 0.895; share landing at larger size (rho < 1): 0.303; share within 45 degrees of the parent direction (or its opposite): 0.825
+marginal rate per unit ln(rho) (s >= 0.0625), signed:
+   rho in [  0.062,    0.125): rate  +0.0000  (per unit ln rho  +0.0000)
+   rho in [  0.125,    0.250): rate  +0.0001  (per unit ln rho  +0.0001)
+   rho in [  0.250,    0.500): rate  +0.0058  (per unit ln rho  +0.0083)
+   rho in [  0.500,    0.707): rate  +0.0671  (per unit ln rho  +0.1937)
+   rho in [  0.707,    0.841): rate  +0.3002  (per unit ln rho  +1.7322)
+   rho in [  0.841,    1.000): rate  +5.1627  (per unit ln rho +29.7936)
+   rho in [  1.000,    1.189): rate  +6.3445  (per unit ln rho +36.6140)
+   rho in [  1.189,    1.414): rate  +0.7189  (per unit ln rho  +4.1489)
+   rho in [  1.414,    2.000): rate  +0.3653  (per unit ln rho  +1.0541)
+   rho in [  2.000,    4.000): rate  +0.1455  (per unit ln rho  +0.2099)
+   rho in [  4.000,    8.000): rate  +0.0320  (per unit ln rho  +0.0462)
+   rho in [  8.000,   16.000): rate  +0.0109  (per unit ln rho  +0.0157)
+   rho in [ 16.000,   64.000): rate  +0.0057  (per unit ln rho  +0.0041)
+   rho in [ 64.000, 10000.000): rate  +0.0012  (per unit ln rho  +0.0002)
+largest catalysts: net loss rate from s > 8, 32, 128: +0.0381, +0.0061, +0.0010
+VERDICT: PASS

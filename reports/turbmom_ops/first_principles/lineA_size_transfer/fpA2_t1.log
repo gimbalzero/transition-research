@@ -1,0 +1,1 @@
+self-check T1, S/V/X coefficients against the tensor contraction, worst relative error 1.5e-12 (limit 1e-10): PASS

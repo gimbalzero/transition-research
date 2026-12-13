@@ -1,0 +1,4 @@
+base: 512 directions, 81 size bins of width 0.1725, eta0 = 6.3679, kernel offsets 44, kernel trace error 1.1e-08
+   dominant eigenvalue minus one on the growth-rate grid: 0.02:+6.992 0.06:+1.474 0.10:+0.301 0.14:+0.023 0.18:-0.045 0.22:-0.066 0.26:-0.070 0.30:-0.072
+base: growth rate 0.1487, P/eps 2.473, eps/(S q2) 0.0514, uu vv ww -uv = 0.483 0.209 0.308 0.127; eta0 6.368, energy peak at kappa 0.272, compensated spectrum 1.822, identity 0.1517, below bottom 1.8e-06, eigenvalue 1.00000+0.0e+00i, most negative cell +3.54e-08 (share -0.0e+00), kernel trace error 1.1e-08
+   spectrum (kappa, compensated energy 0.5 Eb kappa^(2/3) / bin width): 0.00109:0.000 0.00217:0.000 0.00433:0.000 0.00864:0.002 0.0172:0.014 0.0344:0.070 0.0685:0.245 0.137:0.599 0.272:1.066 0.543:1.485 1.08:1.751 2.16:1.866 4.31:1.893 8.59:1.885 17.1:1.870 34.1:1.854 68.1:1.838 136:1.821 271:1.798 540:1.716 1.08e+03:0.992
