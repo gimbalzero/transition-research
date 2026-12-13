@@ -5375,3 +5375,308 @@ If sound, add to the ledger: "on hump PIV and step LDV, the separated-layer −u
 Evidence for δ_ω and θ_ml comes from the hump's reattachment end only. Three readings are marginal. l_m/b_uv is not
 excluded. The pressure
 gradient jointly is open."
+
+## D54 (2026-12-13). In fully developed plane parallel shear, can a closure whose Reynolds-stress anisotropy is a local function of (S, Ω, k, ε[, ν]) give both the channel's and plane Couette flow's normal stresses? Status: FROZEN (test frozen, not yet run on the blind cases). Class statement, not a law. Research session `research/turbmom-d54-class-statement`, from backlog carried fact 54 (scout 2026-12-13, anomaly A1). Nothing is proposed as a rule.
+
+**Statement, in its exact scope.**
+- **Exact part (§3, proved).** Let class C be the closures in which the anisotropy b_ij = ⟨u_iu_j⟩/(2k) − δ_ij/3 at
+  a point is an isotropic tensor function of the local mean strain S, the local mean rotation Ω, and the local
+  scalars k, ε and, optionally, ν and P/ε. In fully developed plane parallel shear, every member returns the same b
+  (all four non-zero components) at any two points that share σ = Sk/ε, P/ε and (for the members that use ν)
+  Re_t = k²/(νε). Members that do not use ν need only σ and P/ε; members that use neither ν nor P/ε need only σ.
+  How k and ε are obtained (their transport equations, wall terms, anything) is irrelevant. The statement
+  constrains the constitutive map only, and the test uses the DNS values of k and ε.
+- **Empirical part (§6, frozen; run after the coordinator's acknowledgement).** If the committed channel and Couette
+  DNS differ in N/k = (uu − vv)/k at such matched points by more than the same-flow spread, then no member of C
+  reproduces both flows' normal stresses. This holds for the ν-free sub-class (match M2) and, separately, for the
+  class with Re_t (match M3). Because −uv/k = (P/ε)/σ is an identity (E6), matching σ and P/ε forces −uv/k to agree.
+  Only the normal stresses carry information in this test.
+
+### 1. Question and literature
+
+The scout's anomaly A1 (`reports/turbmom_ops/ideas/scout_2026-12-13.md`, scripts in
+`reports/turbmom_ops/ideas/scout_scripts/2026-12-13/`) paired Lee-Moser channel points (Re_τ 1000, 5200) with
+Lee-Moser Couette points (Re_τ 500, boxes 20π and 100π) at Sk/ε within 5% and P/ε within 0.05. It found N/k Couette
+over channel 1.84-1.92 and vv/k 0.59-0.62. It argued that in parallel shear every 2-D (S, Ω) algebraic closure is a
+map from (Sk/ε, P/ε) to b, so no such map fits both flows. D54 states that argument exactly, says which closures it
+covers, and tests the empirical step on data the scout did not use.
+
+Literature. This is from the author's knowledge, not re-checked in this session; a prior-art check (BEFORE stage) is
+requested from the coordinator.
+- The 2-D integrity basis {s, sw − ws, s² − tr(s²)I/3} is Pope (1975, J. Fluid Mech. 72, 331).
+- Explicit algebraic stress models built on it: Gatski & Speziale (1993, J. Fluid Mech. 254, 59); Girimaji (1996,
+  Theor. Comput. Fluid Dyn. 8, 387; P/ε solved self-consistently); Wallin & Johansson (2000, J. Fluid Mech. 403, 89).
+- Non-linear eddy viscosity: Speziale (1987, J. Fluid Mech. 178, 459; Oldroyd derivative); Craft, Launder & Suga
+  (1996, Int. J. Heat Fluid Flow 17, 108; cubic, coefficients in S̃, Ω̃ and Re_t).
+- Elliptic relaxation: Durbin (1991, Theor. Comput. Fluid Dyn. 3, 1). Very-large-scale rolls in plane Couette flow,
+  which carry much of uu: Pirozzoli, Bernardini & Orlandi (2014, J. Fluid Mech. 758, 327); Lee & Moser (2018,
+  J. Fluid Mech. 842, 128).
+
+That an algebraic map cannot tell two flows apart at the same local state is the standard argument for transport
+models. Whether the channel/Couette normal-stress gap has been used as a quantitative test of the whole class, the
+author does not know. That is the prior-art question.
+
+### 2. Governing equations and geometry
+
+Incompressible, statistically steady, fully developed plane parallel shear: U = U(y) e_x, V = W = 0, all statistics
+independent of x, z and t. The cases are the pressure-driven channel (stress τ/τ_w = 1 − y/h) and the wall-driven
+Couette flow (τ = τ_w across the gap). The mean velocity gradient is ∂U_i/∂x_j = U′ δ_i1 δ_j2. The Reynolds stress
+has the four components uu, vv, ww and uv (uw = vw = 0 by the z-reflection symmetry of the flow). Definitions:
+k = (uu + vv + ww)/2, ε the dissipation of k, P = −uv U′, |S| = (2S_ijS_ij)^½, |Ω| = (2Ω_ijΩ_ij)^½, σ = |S|k/ε,
+Re_t = k²/(νε), N = uu − vv. The pipe enters only as a reported third flow. It is axisymmetric, not plane, but its
+local velocity gradient is again a simple shear, so the same class map applies there.
+
+### 3. Exact part
+
+**Class C (definition).** Every member has b_ij(x) = F_ij(S(x), Ω(x), k(x), ε(x), ν, π(x)) with these properties:
+- F is a tensor function invariant under proper rotations (hemitropic): F(QSQᵀ, QΩQᵀ, …) = Q F Qᵀ for every rotation
+  Q. Reflections are not needed.
+- ν and π = P/ε are optional arguments. A member may use neither, one or both.
+- No other argument: no wall distance or wall-normal vector, no gradient of k, ε or of the stresses, no transported
+  stress component (v², a structure tensor, a second length), no integral over a neighbourhood, and no time or
+  streamline history.
+- F may be implicit (P/ε solved self-consistently, as in Girimaji's EARSM). The statement then concerns the branch
+  the member selects.
+
+**E1 (dimensions).** The scalars |S|, |Ω|, k, ε, ν have two dimensions (L, T), so they form three groups: σ = |S|k/ε,
+|Ω|k/ε and Re_t (check script: dimension matrix of rank 2, null space of dimension 3, each named group in it).
+Hence F = F̂(s, w, Re_t[, π]) with s = Sk/ε and w = Ωk/ε.
+
+**E2 (parallel shear has one kinematic argument).** For U = U(y) e_x, |S| = |Ω| = |U′|, so |Ω|k/ε = |S|k/ε = σ
+(symbolic residual 0).
+
+**E3 (no out-of-plane shear components).** A rotation by π about z leaves any 2-D s and w unchanged and changes the
+sign of b13 and b23. Hemitropy then forces b13 = b23 = 0, with b11, b22, b12, b33 unconstrained (symbolic).
+
+**E4 (2-D integrity basis).** For in-plane traceless s = [[a, b], [b, −a]] and rotation c:
+- sw + ws = 0;
+- the deviator of w² equals −c²/(a² + b²) times the deviator of s²;
+- in the components (b11, b22, b12), with b33 = −b11 − b22, det[T1, T2, T3] = −4c(a² + b²)²/3, where T1 = s,
+  T2 = sw − ws and T3 = s² − tr(s²)I/3.
+
+So for s ≠ 0 and w ≠ 0 the three tensors span every symmetric traceless tensor allowed by E3. The representation
+b = G1 T1 + G2 T2 + G3 T3 is then complete for any F, polynomial or not. The coefficients G_λ are functions of the
+invariants tr(s²), tr(w²) and Re_t (and π). This is Pope's (1975) result, re-derived here as linear algebra.
+
+**E5 (parallel shear components).** With U′ > 0:
+- T1 = (σ/2)(e1e2 + e2e1);
+- T2 = (σ²/2)(e2e2 − e1e1);
+- T3 = (σ²/12)(e1e1 + e2e2) − (σ²/6) e3e3.
+
+Hence N/k = 2(b11 − b22) = −2σ²G2, −uv/k = −2b12 = −σG1 and (ww − vv)/k = −σ²(G2 + G3/2). In parallel shear
+tr(s²) = σ²/2 and tr(w²) = −σ²/2, so every G_λ is a function of (σ, Re_t[, π]) only. **Therefore b = b(σ, Re_t, π)
+for every member of C, with Re_t absent for ν-free members and π absent for members that do not use P/ε.**
+
+**E6 (production identity).** P/ε = −2b12σ, so −uv/k = (P/ε)/σ exactly. Two consequences:
+- For a member that does not use π, π is itself a function of σ (and Re_t). Points that match in σ but not in π
+  already refute that member through b12, with no use of the normal stresses.
+- When points are matched on both σ and π, −uv/k agrees to within the match tolerances by identity, and agreement
+  in −uv/k is no evidence. The data script prints the identity residual (round-off) and the tolerance band.
+
+**E7 (sign of U′).** A rotation by π about x maps S(U′) to S(−U′) and Ω(U′) to Ω(−U′). It leaves b11, b22 and b33
+unchanged and reverses b12. So the normal stresses depend on |σ| only, and either half of a channel or Couette gap
+gives the same map.
+
+**E8 (a worked member).** The weak-equilibrium algebraic stress model with the LRR-IP pressure-strain,
+(P/ε − 1 + C1) a_ij = (1 − C2)(P_ij/ε − (2/3)(P/ε)δ_ij) with a = 2b, has the closed form
+N/k = 2π(1 − C2)/(C1 + π − 1). The self-consistency σ² = π/(γ(a22 + 2/3)) is one-to-one in π, since
+d(σ²)/dπ > 0. So its N/k is a function of σ alone. At C1 = 1.8, C2 = 0.6 and P/ε = 1 it gives σ 2.946,
+N/k 0.444 and −uv/k 0.340. This illustrates E5; it is not a model under test.
+
+**Where the reduction applies (membership).** A closure is judged by what its constitutive relation becomes in steady
+fully developed parallel shear. Closures that are outside C in general flows but reduce to a member there are
+covered.
+
+| Family | In C in parallel shear? | Why |
+|---|---|---|
+| Linear eddy viscosity ν_t = C_μ k²/ε (k-ε), or k/ω (k-ω), with constant C_μ or C_μ(σ) | **yes** | b = −(ν_t/k)S. These give N = 0 in both flows, which fails both, since the measured N/k is not zero |
+| Low-Re damping f_μ(Re_t) (Launder-Sharma, Chien in its Re_t part) | yes (uses ν) | three-argument member |
+| Damping with y⁺ or Re_y (van Driest, Lam-Bremhorst, the Chien wall term) | **no** | wall distance |
+| Wilcox k-ω 2006 stress limiter ν_t = k/max(ω, C_lim(2S_ijS_ij/β*)^½) | yes | local in S, k, ω; N = 0 |
+| Menter SST (a1 limiter with F2(d)) | **no** (F2 uses wall distance) | where F2 = 1 its map is local, but F2 itself is not |
+| Spalart-Allmaras, with or without QCR | **no** | no k, a transported ν̃ and wall distance; the class is not defined for it |
+| Non-linear EVM, Craft-Launder-Suga cubic and similar (coefficients in S̃, Ω̃, Re_t) | **yes** | three-argument member |
+| Speziale (1987) quadratic with the Oldroyd derivative of S | yes in parallel shear | DS/Dt = 0; the convected part is a product of ∇U and S, a local term |
+| EARSM: Pope 1975, Gatski-Speziale 1993, Girimaji 1996, Wallin-Johansson 2000 (core form) | **yes** | b from s, w and π (implicit or explicit) |
+| Wallin-Johansson curvature correction | yes in parallel shear | the strain-eigenvector rotation along streamlines is zero there |
+| EARSM with near-wall damping in y* or y⁺ | **no** | wall distance |
+| Transported Reynolds-stress models (LRR, SSG, with or without wall reflection) | **no** | the ∂_y of the triple correlation (diffusion) is non-local; wall-reflection terms use wall distance. With diffusion dropped (weak equilibrium) they reduce to E8-type members |
+| v²-f, elliptic relaxation, elliptic blending | **no** | a transported scalar (v²) and an elliptic operator with a length scale |
+| Non-local kernels (fractional, integral, Helmholtz-smoothed stress; `src/turbmom/nonlocal_stress.py`) | **no** | neighbourhood integral |
+| Stress or length history (streamline lag) | **no** in general | in fully developed flow a lag along x has nothing to lag and reduces to its local value; the test then applies to that local value |
+
+**The closures in `src/turbmom` (checked by reading the code at the freeze commit).**
+- **None of them predicts normal-stress anisotropy in a wall flow.** Every one is a scalar eddy viscosity or a
+  mixing length (Boussinesq b = −ν_t S/k, so N = 0) or predicts −uv only. The statement therefore refutes none of
+  them by a new route. Its scope is the class any future candidate with normal stresses would belong to.
+- `komega.py`, and `KOmega2006` in `rans2d.py` (Wilcox 2006): in C, N = 0.
+- `sa.py`, and `SA` in `rans2d.py`: not in C (no k; wall distance).
+- `principle.py`, Results 50-54 and `sigma.py` (the σ-transport and region-length closures): mixing lengths built
+  from wall distance or region widths, so not in C. They predict −uv only.
+- **Result 61** (`r61_2d.py`, `unify.py`; l = κ D (r/r*)^q d_o min(min(τ̂,1)^p, ω), ν_t = l²|∂U/∂y|): not in C.
+  It uses the wall distance d_o, the wall-stress ratio τ̂ = τ/τ_w and the region's production radius, and it predicts
+  −uv only. The statement says nothing about it.
+- **K2** (Result 97; `scorecard.k2`, path "kl" in `klwidth.py`/`klbl.py`): not in C. The dissipation length is
+  Λ = D[(2·1.43 y)^−n + (eps_cap W)^−n]^−1/n. The transport length is (3/2)ΦΛ with Φ = φ∞/(1 + ξΛ/y). These use
+  wall distance y, the width W and the damping D(y⁺). Its "wall-normal share" Φ sets the shear-stress length, not a
+  normal stress, so K2 has no b11 − b22 either. K1 and the R74 constants: the same "kl" path, not in C.
+- Result 91's normal-stress term c_n ξ K (`sigma.similarity`, jets only): a term in similarity coordinates ξ for
+  spatial jets. It is not defined in a wall flow, so it is not in C.
+
+### 4. Assumptions of the empirical step (the test's, not a law's)
+
+| # | Statement | Why it is reasonable | Where it should fail |
+|---|---|---|---|
+| T1 | The tabulated DNS ε is the dissipation of the same k, on the same sample, to about ±5% | the budgets are published with the profiles; Hoyas-Oberlack audit: dissipation usable to ±5% | the Pirozzoli Couette ε is digitised (excluded). The Hoyas-Oberlack uu production is unusable for y/h > 0.3; it is not used, since P comes from −uv dU/dy of the mean file |
+| T2 | The single-point statistics are converged | long averaging in all sources | Couette uu carries the very-large-scale rolls, which are box- and time-sensitive. Control: LM Couette 20π against 100π, and HO 16π × 6π |
+| T3 | "Fully developed parallel" holds: channel, Couette, pipe | exact by homogeneity in x | the Sillero boundary layer is not parallel (dV/dy ≠ 0 and the mean flow develops in x), so it is reported only |
+| T4 | Matching within 5% in σ, 0.05 in P/ε and 10% in Re_t is close enough that a member's b changes by less than the floor across a matched pair | a smooth F; the tolerances are those of A1 | an F with steep dependence; the same-flow controls bound this together with noise |
+| T5 | The same-flow spread at matched state measures noise plus any non-class physics within one flow | the class predicts ρ = 1 for any pair, same flow or not | if the channel varies strongly with Re at matched (σ, P/ε), the ν-free sub-class already fails inside one flow. The floor then rises and the cross-flow test loses power; reported as such |
+
+Proposed new ledger row (for `reports/turbmom_ops/discriminator/assumptions.md`, to be added by the coordinator at
+merge, because the ledger is shared): "Stress anisotropy in parallel shear is a local function of (Sk/ε, P/ε[, Re_t])
+(class C of D54). Physics: local equilibrium of the stress budget. Fails if transport, wall-distance or non-local
+terms set the normal stresses."
+
+### 5. Derived results
+
+- In parallel shear each member is a map from at most three numbers (σ, Re_t, π) to three numbers (N/k, vv/k,
+  −uv/k). By E6, −uv/k is fixed by π and σ. The normal stresses are the only free outputs at matched (σ, π).
+- **No calibrated constant.** The test fits nothing. Every tolerance (5%, 0.05, 10%, 10 pairs, 3 distinct points, 2%
+  resolution agreement, ln 1.25, ln 1.10, 2F) is a frozen design choice, stated in §6 before the run.
+
+### 6. Frozen test (written before the run on the blind cases; script `validation/turbmom_d54_matched_state.py`)
+
+**Quantities.** Wall units, ν = 1. τ = −uv·sign(dU/dy) > 0, S = |dU/dy|, σ = Sk/ε, π = τS/ε, Re_t = k²/ε,
+N/k = (uu − vv)/k. In the pipe, u is axial and v radial. In the boundary layer, P = τ dU/dy (thin layer).
+
+**Band (every case alike).** y⁺ ≥ 30 and 0.1 ≤ y/δ ≤ 0.95, where δ is the channel half-height, the Couette half-gap
+(lower half only), the pipe radius or the boundary-layer δ99. ε is interpolated linearly in y/δ onto the stress grid.
+
+**Cases.**
+- Channels (CH): Lee-Moser 1000 and 5200 (`data/wall_budget_dns/channel_lee_moser`); Hoyas-Jiménez 550, 950 and 2000
+  (`data/channel_dns`, `.prof` and `.bal.kbal`).
+- Couette (CO): Lee-Moser 500 at 20π and 100π (`data/couette_dns_lee_moser2018`); Hoyas-Oberlack 1974
+  (`data/couette_dns/Cou2000.16pi.avg.txt` with ε = −½ Σ dissipation of `data/couette_budget_hoyas2024`).
+- Reported only: El Khoury pipe 180, 360, 550 and 1000 (`data/wall_budget_dns/pipe_el_khoury`); Sillero
+  boundary layer Re_θ 4000 and 6500 (`data/wall_budget_dns/zpg_sillero`).
+- Excluded: Pirozzoli Couette (digitised ε); Lozano-Jiménez 4200 and Hoyas-Jiménez 180 (no k budget); Xiao hills (not
+  parallel, and their "dissipation" column is undefined at source).
+
+**Matching** of point i of case A with point j of case B:
+- M1: |σ_i/σ_j − 1| < 0.05;
+- M2: M1 and |π_i − π_j| < 0.05;
+- M3: M2 and |Re_t,i/Re_t,j − 1| < 0.10.
+
+**Pair statistic.** ρ = median over all matched point pairs of (N/k)_B/(N/k)_A. For cross pairs, B is the Couette
+case.
+
+**A case pair counts** in a matching if all three hold:
+- at least 10 matched point pairs;
+- at least 3 distinct points on each side;
+- ρ on the native grid and ρ on every second point (both the profile and budget grids decimated) agree within 2%.
+
+**Sets.**
+- Semi-blind S: LM1000 and LM5200 × LMC500 (both boxes), the scout's four pairs. Reported, not in the verdict.
+- Decisive D: CH × CO minus S, 11 pairs. D_HO = CH × HO2000, 5 pairs, in which the Couette case is blind.
+- Controls: all 10 channel-channel pairs and 3 Couette-Couette pairs.
+
+**Verdict.** Evaluated separately for M2 (the ν-free sub-class, arguments σ and P/ε) and M3 (the class with Re_t):
+- F_M = max |ln ρ| over the counted controls. If no control counts, the sub-verdict is INCONCLUSIVE.
+- **STANDS_M** if at least 3 (M2) or at least 2 (M3) pairs of D count, at least one of them in D_HO, and every
+  counted D pair has |ln ρ| > max(2F_M, ln 1.25).
+- **REFUTED_M** if at least 3 (M2) or at least 2 (M3) pairs of D count and the median |ln ρ| over them is
+  ≤ max(F_M, ln 1.10). In words: with the arguments matched, the channel/Couette ratio falls within the case-to-case
+  spread of same-flow pairs.
+- **PARTIAL_M** otherwise, with the reason printed.
+- The statement as worded **STANDS** if both M2 and M3 stand. It is **REFUTED** if either is refuted. It is
+  **PARTIAL** otherwise. If M2 stands and M3 is partial for want of Re_t matches, the ν-free sub-class is excluded
+  and the class with Re_t is not tested by these data.
+
+**Prediction** (from the semi-blind A1, before any blind number; not the kill line). In M2, ρ on the counted D pairs
+lies in [1.4, 2.4]. In M3, if pairs count, ρ lies in [1.4, 2.4] as well (A1 found 3% between Re_τ 1000 and 5200,
+although Re_t changes by a factor of about 5 between them).
+- Prediction uncertainty: the band [1.4, 2.4], A1's range 1.84-1.92 widened for the unseen codes and for HO's box and
+  Reynolds number.
+- Measurement spread: F_M from the controls, measured in the run (A1: about 4% for the box, about 3% for Re_τ).
+- Numerical error: the native/half-grid difference, at most 2% for every counted row by construction.
+- Falsifying outcome: the REFUTED line above. A D pair with |ln ρ| outside the band but above the floor does not
+  refute the statement. It only shows the prediction band was wrong, and is reported.
+
+**Reported, not in the verdict:**
+- the identity residual of E6;
+- the M1 ratio of −uv/k on D, a check through b12 alone (E6, first consequence);
+- the matched y/δ, σ, P/ε and Re_t of every row;
+- the vv/k, uu/k and ww/k ratios;
+- pipe and boundary-layer rows against both flows.
+
+**Order.**
+1. This entry, the check script with its log, and the unrun data script go in one commit (the freeze), which is
+   pushed. The SHA goes to the coordinator.
+2. The data script runs once, after the acknowledgement. Its log is committed unchanged.
+3. Section 10 is written after the run.
+
+### 7. SEEN (before the freeze)
+
+- The scout's A1 numbers on LM1000 and 5200 × LMC500 (fact 54 and the scout report §A1): N/k ratio 1.84-1.92, vv/k
+  0.59-0.62, box about 4%, Re_τ about 3%. The scripts `match.py`, `ratios.py` and `sk.py` were read, not run.
+- Fact 53 (backlog), wildcard audition 35: band medians N/(−uv) of 2.4-3.7 in the channel log layer and 4.7-6.0 in
+  Couette, over a log band 0.1 ≤ y/δ ≤ 0.4. These cover the HJ channels, HO2000 and the pipe at the band-median
+  level, not at matched state. Its committed log (`a35_kinematic.log`) was not opened.
+- Fact 52 and wildcard audition 34 (`a34_same_peps.py`, read; its log not opened): channel and Couette P/ε, −uv/k and
+  Re_t medians exist in that log for HJ, HO2000 and the pipe. Fact 49/52 text: −uv/k is about 0.26 in the channel
+  against 0.20 in Couette at P/ε about 1.
+- D52 §5: Couette P/ε is 0.85-1.13 at y/h 0.2-0.5 and 0.46-0.76 at the centre (LM 500, HO 2000).
+- A structure probe of this script (`--structure`: point counts and y/δ, y⁺ ranges of the band per case, no σ,
+  P/ε, Re_t or stress ratio printed). It found that the Lee-Moser k-budget dissipation is stored positive (sign
+  only), and the loader was fixed before the freeze.
+- Hence the blindness. The matched-state statistic itself has never been computed on any case except the scout's
+  four pairs. The band-median normal stresses of HO2000 and the HJ channels are known through fact 53. The test is
+  therefore blind at matched state and semi-blind at the band level.
+
+### 7a. What the statement does NOT say
+
+- Nothing about 2-D or developing flows (separation, curvature, pressure gradient, the boundary layer), where S and
+  Ω differ and two kinematic arguments remain.
+- Nothing about closures outside C: transported stresses, wall distance, elliptic relaxation, non-local kernels or
+  history in developing flows. If the test stands, at least one of those ingredients must set the normal stresses.
+  The test does not say which.
+- Nothing about the shear stress. At matched σ and P/ε the shear stress agrees by identity. Whether −uv/k at matched
+  σ alone (M1) differs is reported, not judged.
+- Nothing about any specific law being right or wrong, and nothing about a mean-flow benchmark row. No closure in
+  `src/turbmom` is in C with non-zero N.
+- Nothing about the cause of the gap (rolls, inactive motion, wall blocking). The scout's charters I23-I25 are
+  rivals for that, and D54 does not rank them.
+
+### 7b. Consequences for the benchmark's own rules (stated for the coordinator; this session edits none of them)
+
+1. The 74-row benchmark scores mean-flow quantities only. No row scores a normal stress, so no score changes,
+   whatever the outcome.
+2. If the test stands, a candidate that must supply normal stresses in parallel shear cannot be a member of C and
+   also fit both channel and Couette. Examples: a candidate whose 2-D rows need ∂(uu − vv)/∂x, a duct secondary
+   flow, or curvature through b. Under the project's no-switch rule (one law, one constant set), it would need a
+   transported, wall-distance or non-local ingredient for the normal stresses. Because the benchmark has no
+   normal-stress row, it cannot detect a candidate that fails this. That is a coverage gap: a candidate row "N/k at
+   matched state, channel and Couette" for `coverage.md`, if the coordinator wants one.
+3. A possible line for `requirements.md`, under the same condition: "the normal stresses in parallel shear cannot be
+   a local function of (Sk/ε, P/ε[, Re_t]) (D54)". It would be an exact-plus-empirical fact, like the
+   input-sufficiency facts. It would not be a hard requirement, since rules without normal stresses are unaffected.
+4. Process. Any shear-stress test that matches on both σ and P/ε is void by E6. A shear-stress test must match on
+   one of them only. This bears on fact 52's reading B, as the scout noted.
+
+### 8. Unresolved
+
+- Whether Re_t can be matched between channel and Couette at all within the band. M3 may have too few pairs; then the
+  class with ν is not tested here. A Couette at Re_τ ≥ 2000 against channels at 550-2000 is the best available.
+- Whether the box dependence of the Couette rolls at HO's 16π × 6π differs from LM's 100π.
+- A transport-free test of the full 2-D class needs a developing flow with S ≠ Ω. Not attempted here.
+
+### 9. Check scripts
+
+- `validation/turbmom_d54_class_algebra.py` (sympy; log committed): E1-E8. It reads no data.
+- `validation/turbmom_d54_matched_state.py` (data only; log committed after the run): the frozen test of §6,
+  including a synthetic self-test of the matching code.
+
+### 10. After the test
+
+(To be written after the single run on the blind cases.)
