@@ -1,0 +1,38 @@
+Result 112: check of reading S re-implemented from R109.md (applied to Result 106's verdict JSON) against Result 109's committed counts (turbmom_r109_rescore.json)
+
+assertion (stop mark) on every CONVERGED cell: HOLDS
+
+| Column | reading | wall | bl | free | sep | total | R109 | match |
+|---|---|---|---|---|---|---|---|---|
+| Stress-length principle (the default) | committed | 20 | 7 | 2 | 0 | 28.9% | 28.9% | yes |
+| Stress-length principle (the default) | S | 20 | 7 | 2 | 0 | 28.9% | 28.9% | yes |
+| Stress-length principle (the default) | N | 20 | 7 | 2 | 0 | 28.9% | 28.9% | yes |
+| Stress-length principle (the default) | V | 20 | 10 | 2 | 0 | 31.1% | 31.1% | yes |
+| Result 61 | committed | 20 | 23 | 4 | 0 | 45.2% | 45.2% | yes |
+| Result 61 | S | 20 | 7 | 1 | 0 | 26.7% | 26.7% | yes |
+| Result 61 | N | 20 | 21 | 1 | 0 | 36.9% | 36.9% | yes |
+| Result 61 | V | 20 | 24 | 3 | 0 | 43.7% | 43.7% | yes |
+| K2 (c1.0) | committed | 0 | 6 | 6 | 0 | 18.0% | 18.0% | yes |
+| K2 (c1.0) | S | 0 | 6 | 6 | 0 | 18.0% | 18.0% | yes |
+| K2 (c1.0) | N | 0 | 6 | 6 | 0 | 18.0% | 18.0% | yes |
+| K2 (c1.0) | V | 0 | 6 | 6 | 0 | 18.0% | 18.0% | yes |
+| K2B (c1.0) | committed | 16 | 2 | 6 | 0 | 30.5% | 30.5% | yes |
+| K2B (c1.0) | S | 16 | 2 | 6 | 0 | 30.5% | 30.5% | yes |
+| K2B (c1.0) | N | 16 | 2 | 6 | 0 | 30.5% | 30.5% | yes |
+| K2B (c1.0) | V | 16 | 2 | 6 | 0 | 30.5% | 30.5% | yes |
+| K1 | committed | 3 | 0 | 5 | 0 | 14.2% | 14.2% | yes |
+| K1 | S | 3 | 0 | 5 | 0 | 14.2% | 14.2% | yes |
+| K1 | N | 3 | 0 | 5 | 0 | 14.2% | 14.2% | yes |
+| K1 | V | 3 | 0 | 5 | 0 | 14.2% | 14.2% | yes |
+| k-ω (2006), reference model | committed | 18 | 9 | 0 | 0 | 23.9% | 23.9% | yes |
+| k-ω (2006), reference model | S | 18 | 5 | 0 | 0 | 21.0% | 21.0% | yes |
+| k-ω (2006), reference model | N | 18 | 5 | 0 | 0 | 21.0% | 21.0% | yes |
+| k-ω (2006), reference model | V | 18 | 5 | 0 | 0 | 21.0% | 21.0% | yes |
+| Spalart–Allmaras, reference model | committed | 9 | 18 | 2 | 0 | 26.4% | 26.4% | yes |
+| Spalart–Allmaras, reference model | S | 10 | 16 | 2 | 0 | 25.9% | 25.9% | yes |
+| Spalart–Allmaras, reference model | N | 10 | 16 | 2 | 0 | 25.9% | 25.9% | yes |
+| Spalart–Allmaras, reference model | V | 10 | 25 | 2 | 0 | 32.5% | 32.5% | yes |
+
+rule-3 cells: 121 (R109: 121); changed cells: 43 (R109: 43)
+
+VERDICT: re-implemented reading S reproduces Result 109's committed counts for every column (committed, S, N, V; rule 3; changed cells): PASS
