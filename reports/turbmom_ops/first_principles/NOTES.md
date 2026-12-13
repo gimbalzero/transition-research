@@ -413,3 +413,17 @@ mean flow (tested blind in LOOP12), and its straight-shear value is not explaine
 rate equals twice the shear-stress fraction, so "maximum growth" is "maximum shear stress". The factor of two of LOOP9
 is traced (line D, Q2): `I = 1.187`, `K_o = 1.722`. No element of the model is rated above N2; Weinstock (2013) is
 still unread.
+
+## Reset to first principles (2026-12-13, after the owner's remark)
+See `RESET_first_principles.md`. The work left the equations at LOOP2, where the nonlinear term was replaced by an
+invented picture; LOOP2 to LOOP14 and lines A to C tested that picture. The note lists the exact statements about the
+nonlinear term, what they force in the logarithmic layer (the log law's form; the pressure-strain terms fixed at
+-4/3, +2/3, +2/3 of the dissipation; the identity `kappa^2 = eps/(S^3 y^2)`), and counts the gap: four pure numbers
+at one point, zero equations left; the undetermined object is the third-moment transfer in the two-point equations.
+
+**Model-free check (`fp20_exact_uv_budget.py`, a diagnostic, rows seen beforehand).** In the Hoyas-Jimenez channels,
+window `y+ >= 100`, `y/h <= 0.2`, the pressure-strain term is 0.836, 0.864, 0.888 of the production of `-uv` at
+`Re_tau` = 550, 950, 2000, and the dissipation of `-uv` is 0.081, 0.067, 0.050 of it. The exact limit is 1 and 0. The
+trend is toward the limit; at `Re_tau` = 2000 it is still 11% away, so the leading-order statements are not yet
+accurate statements about these simulations. The component budgets needed for the -4/3, +2/3, +2/3 statement are not
+in the repository.

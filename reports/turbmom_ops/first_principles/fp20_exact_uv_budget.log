@@ -1,0 +1,6 @@
+window: y+ >= 100 and y/h <= 0.2; terms as fractions of the production of -uv (file normalisation)
+Re_tau  rows  pressure-strain  dissipation  pressure-diffusion  turbulent-diffusion   at the outer end of the window
+   550     2        0.836         0.081           0.131             -0.088        ps 0.838, diss 0.080
+   950    21        0.864         0.067           0.090             -0.054        ps 0.893, diss 0.059
+  2000    63        0.888         0.050           0.044              0.024        ps 0.925, diss 0.036
+F2 predicts 1, 0, 0, 0 in the limit of a long logarithmic layer.
