@@ -1302,3 +1302,34 @@ else flagged); S_p; φ and D_p separately for the crest; v′²/ΔU²; and the r
 split, so H-Π here is about Π as a whole, and the φ claim waits for a split step budget.
 
 The k-budget test is declared separately, after this run.
+
+### I23c outcome (2026-12-13; screen-grade; 13652aa run once, unchanged, after the ack; output `sketches/i23/i23c.out`)
+
+**Correction check.** With the shear-layer part bounded, max|∂U/∂y| now sits within +0.07 to +0.21 δ_ω of the −u′v′
+peak in every station; none is flagged. The corrected crest δ_ω is 0.85-1.31, comparable to the step's 1.11-1.19.
+Corrected L1 and L4 now agree to within 0-10%.
+
+**Verdict as printed:** curved step "L4 mixed [normalisation-dependent: L1 H-Pi]"; periodic hill "L4 H-Pi"; OVERALL
+"mixed between crest flows (normalisation-dependent)".
+
+**Ambiguity in my rule, disclosed.** The declaration did not say which wins when C1-C3 hold and a kill also fires. The
+script gave H-Π priority. Under the stricter reading (any kill overrides), the curved step is KILL at both stations:
+- at s 0.64 the Π difference (0.0014) is below the floor (0.0016), and production carries an equal share (0.51
+  against Π 0.52);
+- at s 0.96 production carries 0.73 of dG against Π's 0.50.
+
+Either reading gives the same overall verdict: **mixed between the crest flows.**
+
+| Crest flow | L4 Π ratio (s 0.64 / 0.96) | Π share of dG | Kills | Reading |
+|---|---|---|---|---|
+| Periodic hill | 2.96 / 2.64 | 0.84 / 0.57 | none fire | **H-Π holds:** the v′² excess is supplied mainly by pressure redistribution, almost all pressure-strain (φ 0.0124 against D_p 0.0010 at s 0.64) |
+| Curved step | 1.53 / 1.33 | 0.52 / 0.50 | yes | **Not H-Π:** the extra supply is shared about equally between production and Π, and Π's excess is at or below the noise floor |
+
+- The residence time per local shear, crest/step, is 0.97-1.11 everywhere, which confirms the I23b withdrawal.
+- **Caveats:** Re 5100 against 13700 and 10595; crest ε is a remainder; LMK Π is not split, so this is about Π.
+- **Reading (screen-grade):** the two smooth-crest flows do not share one supply mechanism for their v′² excess.
+  - The hill's excess is pressure-strain-fed.
+  - The curved step's excess is fed partly by direct production. The curved step has v′² only 1.3-1.4× the step's,
+    against the hill's 2.5×.
+  - A closure that targets pressure-strain alone would get the hill and not the curved step.
+- **Lesson:** a rule with both "confirm" and "kill" conditions must state their precedence.
