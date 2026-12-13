@@ -1,1 +1,25 @@
 constants: s = 0.45, eps/(S q2) = 0.0886, a = 2.5395
+K4a straight shear, Rule S, total shear 40: 0.5092 0.1843 0.3065 0.1251 against (0.511, 0.182, 0.306, 0.127): PASS
+K4b rapid-distortion limit, plane strain: largest deviation of db/dt from -(4/15) S_ij 0.48% (limit 1%): PASS
+K4b rapid-distortion limit, axisymmetric strain: largest deviation of db/dt from -(4/15) S_ij 0.35% (limit 1%): PASS
+K4b rapid-distortion limit, shear: largest deviation of db/dt from -(4/15) S_ij 0.62% (limit 1%): PASS
+K4c total shear 2 from isotropy against fp15 Population: largest difference 8.3e-17 (limit 1e-6): PASS
+done HOM05 E base: last station R11 R22 R33 R12 R23 = +0.3390 +0.3307 +0.3303 +0.0000 -0.0873
+done HOM05 E fine: last station R11 R22 R33 R12 R23 = +0.3389 +0.3305 +0.3305 +0.0000 -0.0877
+done HOM05 E_iso base: last station R11 R22 R33 R12 R23 = +0.3360 +0.3323 +0.3317 +0.0000 -0.0892
+done HOM20 E base: last station R11 R22 R33 R12 R23 = +0.3362 +0.2854 +0.3784 +0.0000 -0.0969
+done HOM20 E fine: last station R11 R22 R33 R12 R23 = +0.3360 +0.2853 +0.3787 -0.0000 -0.0975
+done HOM20 S base: last station R11 R22 R33 R12 R23 = +0.3331 +0.2169 +0.4499 -0.0000 -0.1418
+done HOM20 S fine: last station R11 R22 R33 R12 R23 = +0.3329 +0.2169 +0.4502 +0.0000 -0.1424
+done HOM20 E_iso base: last station R11 R22 R33 R12 R23 = +0.3345 +0.2856 +0.3799 +0.0000 -0.0979
+done HOM20 S_iso base: last station R11 R22 R33 R12 R23 = +0.3458 +0.2244 +0.4297 +0.0000 -0.1310
+done HOM14 E base: last station R11 R22 R33 R12 R23 = +0.3109 +0.2294 +0.4597 +0.0000 -0.1150
+done HOM14 E fine: last station R11 R22 R33 R12 R23 = +0.3108 +0.2292 +0.4601 +0.0000 -0.1153
+done HOM14 E_iso base: last station R11 R22 R33 R12 R23 = +0.3107 +0.2297 +0.4596 +0.0000 -0.1153
+done HOM12a E base: last station R11 R22 R33 R12 R23 = +0.2078 +0.3962 +0.3960 -0.0000 -0.0000
+done HOM12a E fine: last station R11 R22 R33 R12 R23 = +0.2073 +0.3963 +0.3963 +0.0000 -0.0000
+done HOM12a E_iso base: last station R11 R22 R33 R12 R23 = +0.2070 +0.3966 +0.3963 +0.0000 -0.0000
+done HOM12b E base: last station R11 R22 R33 R12 R23 = +0.3288 +0.3356 +0.3356 -0.0000 -0.0000
+done HOM12b E fine: last station R11 R22 R33 R12 R23 = +0.3288 +0.3356 +0.3356 -0.0000 -0.0000
+done HOM12b E_iso base: last station R11 R22 R33 R12 R23 = +0.3272 +0.3364 +0.3364 -0.0000 -0.0001
+done HOM12c E base: last station R11 R22 R33 R12 R23 = +0.1962 +0.4022 +0.4016 -0.0000 +0.0000
