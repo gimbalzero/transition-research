@@ -1,3 +1,18 @@
+# Coordinator handover
+
+## Coordinator checkpoint, 2026-12-13 02:45 UTC
+
+The working score is 30.5% under R109, held-out 1/8. No upward movement. Check CI first. Main gate 49046178290 and nightly 49048190530 still running at this checkpoint. Issue #9 stays open until green. The floating canary reported package drift as a failure before 35fd99e. Its fix still needs confirmation in CI.
+
+- R109 second opinion at ce58b24 upheld with limits. D45, D48 and D51 independent reports recorded at 847b75a. The unrestricted D48 wake inference failed, and its replay remains incomplete.
+- D54 merged at e7a281e. Both frozen logs replayed at 83db171. Both opinions SOUND WITH LIMITS. PARTIAL only, assumption 61. No exclusion of the local class or change to requirements. Integrated tests in flight.
+- Pending replays on pinned packages, in separate worktrees. Compare wildcard 868e0d3 with 9bc61ac and stability f1a4249 with 42dc968. Both report negative screens. Neither counts as a judged failure. Rebuild all 28 stability arrays before checking its verdict. Check timings and interpreter metadata separately on a36.
+- R111 reports 33/34 at b3b7d79. Verify nine logs and audit before reserving any rescore. Reservation 39ff0f5 predates scripts. The first harness and first output share e1edd88. R112 still incomplete at 24e4fd4, reservation 91c1f5c. Its scripts also arrived in stages. Check later tips before integrating. No silent scoring changes.
+- Native hill protocol 1bcd6ac. Extraction matched all 609 columns. Manufactured screen and tenth review pending. Review 10 scout and prior-art follow-ups at 7dab2d3, 49 ratings (2 N0, 18 N1, 29 N2). Seven outstanding paper copies added to the wanted list. No priority claim.
+- Resume by fetching remote branches. Do not assume a pending replay passed. Preserve the owner decisions on the cylinder, licence, outside review, history and data requests.
+
+## Original handover below, superseded by the checkpoint above
+
 # Hand-over to the next coordinator (written 2026-12-13 02:05 UTC)
 
 The owner has paused the Claude Code coordinator and is handing the work to Codex. Read this file first, then
