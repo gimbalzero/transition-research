@@ -1270,3 +1270,35 @@ Script, one run after the coordinator's ack. The queue is read immediately befor
 **Next, if admitted:** a corrected δ_ω definition (the max |U_y| within the region between U_min and U_max, which
 excludes the top wall), then the full H-Π rule (all three conditions) under L4 and the corrected L1, declared before
 the run. The k-budget test after that.
+
+### I23c declared (2026-12-13, before the run; admitted by the coordinator 00:33 UTC): full H-Π rule with corrected δ_ω
+
+**The one change from I23 and I23b.** The shear-layer part of a column is bounded on both sides: the points between
+the height of U_min and the height of U_max, inclusive. The −u′v′ peak, ΔU = U_max − U_min and
+δ_ω = ΔU / max|∂U/∂y| are all taken inside this part, so a top-wall layer can no longer enter. Everything else (data,
+stations at s = 0.64 and 0.96, sign handling, Π = φ + D_p for the crest against the unsplit LMK Π, three windows)
+is as in I23 and amendment 1.
+
+**Normalisations.**
+- **L4 is primary:** each term / (ΔU² S_p), with S_p = |∂U/∂y| window-averaged at the peak.
+- **L1, corrected, is secondary:** each term × δ_ω/ΔU³.
+
+**Full H-Π rule, applied in each normalisation, per pair (2 crest flows × 2 stations).**
+- **C1:** Π is the largest gain term (among C, P, Π, T, D_ν) in both flows.
+- **C2:** crest Π ≥ 1.2 × step Π.
+- **C3:** the positive-gain difference dG = Σ max(term, 0)|crest − Σ max(term, 0)|step is > 0, and Π carries ≥ 50% of
+  it. If dG ≤ 0, C3 fails.
+- **Kill:** any of crest Π ≤ 1.0 × step; |ΔΠ| below the floor 2√(spread_c² + spread_s² + R_s²) in the same
+  normalisation; another single term carrying > 50% of dG > 0.
+- **Per pair:** H-Π if C1, C2 and C3 hold; KILL if any kill fires; otherwise neither.
+- **Per crest flow:** the two stations must agree, else mixed.
+- **Overall:** both crest flows must agree. L4 decides. If corrected L1 disagrees with L4, the verdict is tagged
+  "normalisation-dependent".
+
+**Reported alongside:** the corrected δ_ω and the offset of max|∂U/∂y| from the peak (now required within ±1 δ_ω,
+else flagged); S_p; φ and D_p separately for the crest; v′²/ΔU²; and the residence time in both normalisations.
+
+**Caveats stated with the result:** Re 5100 against 13700 and 10595; crest ε is the budget remainder; LMK Π is not
+split, so H-Π here is about Π as a whole, and the φ claim waits for a split step budget.
+
+The k-budget test is declared separately, after this run.
