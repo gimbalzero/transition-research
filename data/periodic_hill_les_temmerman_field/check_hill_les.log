@@ -1,0 +1,15 @@
+shape (128, 196) x 0.0161..8.9839, y 0.0016..3.0134
+streamwise spacing along j=0: 0.0321..0.0693 h; along j=64: 0.0301..0.0691 h
+i-lines vertical? max x spread along j: 0.531 h (not vertical)
+wall-normal spacing: first cell-centre height above wall line 0.0025..0.0034; at j=64 0.0119..0.0182 h
+first grid line U < 0, longest run: x 0.241..4.740 (95 columns, spacing 0.032..0.069 h); other reversed points: 2
+max height of U < 0 above the first grid line: 0.528 h at x = 1.79
+k vs half trace: max |diff| / max k 2.75e-07
+k: rms(sum of 7 terms)/rms(P) 1.7e-07; rms(sum incl. sgsterm)/rms(P) 0.09; dissipation (residual) range -1.656e-01..1.374e-03
+uu: rms(sum of 7 terms)/rms(P) 1.8e-07; rms(sum incl. sgsterm)/rms(P) 0.04; dissipation (residual) range -2.473e-01..1.630e-02
+vv: rms(sum of 7 terms)/rms(P) 5.3e-07; rms(sum incl. sgsterm)/rms(P) 0.09; dissipation (residual) range -3.994e-02..4.175e-03
+ww: rms(sum of 7 terms)/rms(P) 1.6e-04; rms(sum incl. sgsterm)/rms(P) 173.60; dissipation (residual) range -1.596e-01..3.456e-03
+uv: rms(sum of 7 terms)/rms(P) 2.7e-07; rms(sum incl. sgsterm)/rms(P) 0.03; dissipation (residual) range -7.618e-02..6.805e-02
+committed periodic_hill_les_temmerman_budgets/columns.csv at x/h 1, 2, 4, 6 vs linear interpolation of this field along j-lines: max |dU|, |d uv| 5.0e-07
+P_k from FD (curvilinear) on this grid vs source production_k: rms err / rms 0.014
+continuity rms(dU/dx + dV/dy)/rms(dU/dy): 0.002
