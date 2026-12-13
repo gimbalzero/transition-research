@@ -1,0 +1,9 @@
+shape (991, 340) x/L -0.1999..0.6997, dx 0.00048..0.00130 L
+first point off the wall 7.50e-06..9.29e-06 L; top of subset above the wall 0.090..0.182 L
+source Cf < 0: x/L 0.1019..0.4229
+subset columns inside: 255
+max height of U < 0: 0.0181 L at x/L = 0.288
+k at the top of the subset / max k: 8.93e-04 (subset top is above the turbulent layer)
+Cf from the first point of the subset vs source Cf: median ratio 0.998 (assumes mu_w = mu_inf)
+continuity rms(d(rho U)/dx + d(rho V)/dy) / rms(d(rho U)/dy): 9.64e-05
+density range 0.9676..1.0055
