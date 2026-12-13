@@ -1,0 +1,53 @@
+-- N 80, Re 2e+04, spline smoothing 0.0001
+  x/H  1.0: alpha_max 2.59 omega 0.961+0.4631i  w_KH 0.163 (peak at y 0.89)  delta_omega 0.406  l_m 0.0328 (at y 0.90)  l_m/w_KH 0.2017  l_m/delta_w 0.0808
+  x/H  1.5: alpha_max 1.70 omega 0.632+0.3176i  w_KH 0.319 (peak at y 0.96)  delta_omega 0.586  l_m 0.0489 (at y 0.90)  l_m/w_KH 0.1534  l_m/delta_w 0.0835
+  x/H  2.0: alpha_max 1.12 omega 0.372+0.2174i  w_KH 0.186 (peak at y 1.02)  delta_omega 0.701  l_m 0.0608 (at y 0.90)  l_m/w_KH 0.3274  l_m/delta_w 0.0868
+  x/H  2.5: alpha_max 1.89 omega 0.852+0.1474i  w_KH 0.564 (peak at y 0.96)  delta_omega 0.851  l_m 0.0698 (at y 0.60)  l_m/w_KH 0.1238  l_m/delta_w 0.0820
+  x/H  3.0: alpha_max 0.73 omega 0.120+0.1089i  w_KH 0.308 (peak at y 0.06)  delta_omega 0.966  l_m 0.0871 (at y 0.50)  l_m/w_KH 0.2832  l_m/delta_w 0.0902
+  x/H  4.0: alpha_max 0.66 omega 0.074+0.0636i  w_KH 0.197 (peak at y 0.06)  delta_omega 1.006  l_m 0.0962 (at y 0.40)  l_m/w_KH 0.4898  l_m/delta_w 0.0957
+  x/H  5.0: alpha_max 0.35 omega 0.060+0.0145i  w_KH 0.212 (peak at y 0.08)  delta_omega 1.119  l_m 0.1219 (at y 0.30)  l_m/w_KH 0.5742  l_m/delta_w 0.1089
+  x/H  5.5: alpha_max 0.66 omega 0.234+0.0247i  w_KH 0.129 (peak at y 0.06)  delta_omega 1.152  l_m 0.1312 (at y 0.30)  l_m/w_KH 1.0160  l_m/delta_w 0.1139
+  x/H  6.0: alpha_max 0.66 omega 0.272+0.0364i  w_KH 0.744 (peak at y 0.06)  delta_omega 1.161  l_m 0.1365 (at y 0.50)  l_m/w_KH 0.1835  l_m/delta_w 0.1175
+  l_m/w_KH: mean 0.3726, range 0.332-2.727 of mean, max/min 8.207
+  l_m/delta_omega: mean 0.0955, max/min 1.455
+-- N 120, Re 2e+04, spline smoothing 0.0001
+  x/H  1.0: alpha_max 2.59 omega 0.962+0.4637i  w_KH 0.148 (peak at y 0.91)  delta_omega 0.406  l_m 0.0328 (at y 0.90)  l_m/w_KH 0.2216  l_m/delta_w 0.0808
+  x/H  1.5: alpha_max 1.70 omega 0.632+0.3178i  w_KH 0.303 (peak at y 1.00)  delta_omega 0.586  l_m 0.0489 (at y 0.90)  l_m/w_KH 0.1614  l_m/delta_w 0.0835
+  x/H  2.0: alpha_max 1.12 omega 0.373+0.2176i  w_KH 0.158 (peak at y 1.00)  delta_omega 0.701  l_m 0.0608 (at y 0.90)  l_m/w_KH 0.3843  l_m/delta_w 0.0868
+  x/H  2.5: alpha_max 1.70 omega 0.745+0.1472i  w_KH 0.242 (peak at y 0.96)  delta_omega 0.851  l_m 0.0698 (at y 0.60)  l_m/w_KH 0.2887  l_m/delta_w 0.0820
+  x/H  3.0: alpha_max 0.73 omega 0.120+0.1089i  w_KH 0.307 (peak at y 0.06)  delta_omega 0.966  l_m 0.0871 (at y 0.50)  l_m/w_KH 0.2834  l_m/delta_w 0.0902
+  x/H  4.0: alpha_max 0.66 omega 0.074+0.0636i  w_KH 0.197 (peak at y 0.06)  delta_omega 1.006  l_m 0.0962 (at y 0.40)  l_m/w_KH 0.4890  l_m/delta_w 0.0957
+  x/H  5.0: alpha_max 0.35 omega 0.060+0.0145i  w_KH 0.212 (peak at y 0.08)  delta_omega 1.119  l_m 0.1219 (at y 0.30)  l_m/w_KH 0.5736  l_m/delta_w 0.1089
+  x/H  5.5: alpha_max 0.66 omega 0.234+0.0247i  w_KH 0.128 (peak at y 0.04)  delta_omega 1.152  l_m 0.1312 (at y 0.30)  l_m/w_KH 1.0264  l_m/delta_w 0.1139
+  x/H  6.0: alpha_max 0.66 omega 0.272+0.0364i  w_KH 0.744 (peak at y 0.06)  delta_omega 1.161  l_m 0.1365 (at y 0.50)  l_m/w_KH 0.1834  l_m/delta_w 0.1175
+  l_m/w_KH: mean 0.4013, range 0.402-2.558 of mean, max/min 6.360
+  l_m/delta_omega: mean 0.0955, max/min 1.455
+-- N 120, Re 5e+04, spline smoothing 0.0001
+  x/H  1.0: alpha_max 2.59 omega 0.961+0.4655i  w_KH 0.146 (peak at y 0.91)  delta_omega 0.406  l_m 0.0328 (at y 0.90)  l_m/w_KH 0.2254  l_m/delta_w 0.0808
+  x/H  1.5: alpha_max 1.70 omega 0.633+0.3179i  w_KH 0.300 (peak at y 1.00)  delta_omega 0.586  l_m 0.0489 (at y 0.90)  l_m/w_KH 0.1630  l_m/delta_w 0.0835
+  x/H  2.0: alpha_max 1.12 omega 0.373+0.2182i  w_KH 0.155 (peak at y 1.00)  delta_omega 0.701  l_m 0.0608 (at y 0.90)  l_m/w_KH 0.3922  l_m/delta_w 0.0868
+  x/H  2.5: alpha_max 1.89 omega 0.853+0.1502i  w_KH 0.554 (peak at y 0.96)  delta_omega 0.851  l_m 0.0698 (at y 0.60)  l_m/w_KH 0.1261  l_m/delta_w 0.0820
+  x/H  3.0: alpha_max 0.82 omega 0.139+0.1112i  w_KH 0.311 (peak at y 0.03)  delta_omega 0.966  l_m 0.0871 (at y 0.50)  l_m/w_KH 0.2803  l_m/delta_w 0.0902
+  x/H  4.0: alpha_max 0.66 omega 0.073+0.0663i  w_KH 0.196 (peak at y 0.03)  delta_omega 1.006  l_m 0.0962 (at y 0.40)  l_m/w_KH 0.4910  l_m/delta_w 0.0957
+  x/H  5.0: alpha_max 0.35 omega 0.059+0.0157i  w_KH 0.197 (peak at y 0.06)  delta_omega 1.119  l_m 0.1219 (at y 0.30)  l_m/w_KH 0.6202  l_m/delta_w 0.1089
+  x/H  5.5: alpha_max 0.66 omega 0.233+0.0257i  w_KH 0.113 (peak at y 0.03)  delta_omega 1.152  l_m 0.1312 (at y 0.30)  l_m/w_KH 1.1580  l_m/delta_w 0.1139
+  x/H  6.0: alpha_max 0.66 omega 0.271+0.0371i  w_KH 0.751 (peak at y 0.03)  delta_omega 1.161  l_m 0.1365 (at y 0.50)  l_m/w_KH 0.1817  l_m/delta_w 0.1175
+  l_m/w_KH: mean 0.4042, range 0.312-2.865 of mean, max/min 9.186
+  l_m/delta_omega: mean 0.0955, max/min 1.455
+-- N 120, Re 2e+04, spline smoothing 0.0003
+  x/H  1.0: alpha_max 2.59 omega 0.981+0.4720i  w_KH 0.181 (peak at y 0.91)  delta_omega 0.411  l_m 0.0339 (at y 0.90)  l_m/w_KH 0.1870  l_m/delta_w 0.0824
+  x/H  1.5: alpha_max 1.89 omega 0.701+0.3347i  w_KH 0.301 (peak at y 0.91)  delta_omega 0.589  l_m 0.0448 (at y 0.90)  l_m/w_KH 0.1484  l_m/delta_w 0.0760
+  x/H  2.0: alpha_max 1.38 omega 0.495+0.2376i  w_KH 0.291 (peak at y 0.96)  delta_omega 0.738  l_m 0.0549 (at y 0.90)  l_m/w_KH 0.1889  l_m/delta_w 0.0743
+  x/H  2.5: alpha_max 0.91 omega 0.245+0.1451i  w_KH 0.241 (peak at y 0.91)  delta_omega 0.864  l_m 0.0730 (at y 0.60)  l_m/w_KH 0.3022  l_m/delta_w 0.0844
+  x/H  3.0: alpha_max 0.73 omega 0.135+0.1079i  w_KH 0.286 (peak at y 0.04)  delta_omega 0.992  l_m 0.0900 (at y 0.50)  l_m/w_KH 0.3142  l_m/delta_w 0.0908
+  x/H  4.0: alpha_max 0.60 omega 0.063+0.0572i  w_KH 0.175 (peak at y 0.06)  delta_omega 1.019  l_m 0.0969 (at y 0.40)  l_m/w_KH 0.5524  l_m/delta_w 0.0951
+  x/H  5.0: alpha_max 0.26 omega 0.041+0.0093i  w_KH 0.165 (peak at y 0.08)  delta_omega 1.135  l_m 0.1213 (at y 0.30)  l_m/w_KH 0.7358  l_m/delta_w 0.1068
+  x/H  5.5: alpha_max 0.54 omega 0.163+0.0261i  w_KH 0.355 (peak at y 0.06)  delta_omega 1.125  l_m 0.1378 (at y 0.30)  l_m/w_KH 0.3878  l_m/delta_w 0.1225
+  x/H  6.0: alpha_max 0.60 omega 0.229+0.0288i  w_KH 0.345 (peak at y 0.06)  delta_omega 1.174  l_m 0.1327 (at y 0.50)  l_m/w_KH 0.3845  l_m/delta_w 0.1130
+  l_m/w_KH: mean 0.3557, range 0.417-2.069 of mean, max/min 4.956
+  l_m/delta_omega: mean 0.0939, max/min 1.648
+Traceback (most recent call last):
+  File "/home/user/transition-research/reports/turbmom_ops/lines/stability/sketches/s8_kh_width.py", line 86, in <module>
+    z, Us, uvs = F[:, 0], F[:, 1], F[:, 5]
+                 ~^^^^^^
+IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
