@@ -158,3 +158,29 @@ Limits:
 Standing: two forms now pass on homogeneous shear, LOOP4 (this one, no input) and LOOP5 (uniform rate, viscous, one
 measured input). The blind test on curved shear flow (LOOP6) was frozen for the uniform-rate form before this
 result was read.
+
+## Blind test on curved shear flow (uniform hand-over, maximum-growth rate): FAIL, 2 of 6 (2026-12-13)
+
+Frozen in `LOOP6_FREEZE.md` (0986d87); prediction table committed at 69698a0 before any data row was read; scored
+by `fp10_curved_compare.py/.log` against Holloway & Tavoularis (1992), `data/curved_shear_holloway_tavoularis1992`.
+This is the only test of the day that the data could not have influenced.
+
+- **Stabilising curvature (A, C, E):** 2 pass, 1 fails by a small margin. Normal stresses within 12% in all three.
+  `|uv|/q2` measured 0.115, 0.105, 0.064; predicted 0.097, 0.076, 0.050 (-16%, -27%, -21%). The fall of the shear
+  stress with curvature is predicted, with the same shortfall as in the straight case.
+- **Destabilising curvature (B, D, F):** all fail. The growth-maximising rate sits at the lower end of the grid
+  (seen in the table before the data were opened), and the predicted state is far too streaky: `uu/q2` 0.66-0.73
+  against 0.44-0.52, `vv/q2` half the measured value in B and D.
+
+Assumption that broke: H2, the maximum-growth rule for the rate. When the linear operator is itself unstable
+(destabilising curvature), any scrambling only lowers the growth rate, so the rule switches the nonlinear term off.
+The measurements show the opposite: destabilised turbulence is closer to isotropic than the straight case, so it
+is scrambled more, not less. Maximum growth cannot be the principle that sets the rate. Its agreement on straight
+shear (LOOP2, LOOP4, LOOP5) may be a coincidence of that one flow.
+
+Not broken by this test: the exact operator with a rate of order 0.3 to 1 on the stabilised side. Not tested: the
+LOOP4 form (rate set by the surrounding eddies) on curved flow; it uses the same selection rule for its one
+number, so the same failure is expected unless the rule is replaced.
+
+Limits of the comparison: the model gives a long-time state and the experiments reach total strains of only 3.7
+to 10; the last two stations were averaged as frozen.
