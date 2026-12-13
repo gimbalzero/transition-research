@@ -1,0 +1,21 @@
+a = 1.806 (fixed on straight shear, LOOP5)
+A (stabilised, Sc +0.030): PASS  [growth of q2 +0.015, e = 0.224, s = 0.404, model growth +0.192]
+     measured  uu/q2 0.491, vv/q2 0.198, ww/q2 0.311, |uv|/q2 0.115
+     predicted uu/q2 0.486 (-1%), vv/q2 0.172 (-13%), ww/q2 0.341 (+10%), |uv|/q2 0.096 (-17%)
+B (destabilised, Sc -0.030): PASS  [growth of q2 +0.097, e = 0.221, s = 0.400, model growth +0.265]
+     measured  uu/q2 0.516, vv/q2 0.217, ww/q2 0.267, |uv|/q2 0.166
+     predicted uu/q2 0.496 (-4%), vv/q2 0.182 (-16%), ww/q2 0.322 (+21%), |uv|/q2 0.132 (-20%)
+C (stabilised, Sc +0.080): FAIL  [growth of q2 -0.032, e = 0.246, s = 0.444, model growth +0.146]
+     measured  uu/q2 0.467, vv/q2 0.199, ww/q2 0.335, |uv|/q2 0.105
+     predicted uu/q2 0.471 (+1%), vv/q2 0.177 (-11%), ww/q2 0.352 (+5%), |uv|/q2 0.073 (-31%)
+D (destabilised, Sc -0.080): FAIL  [growth of q2 +0.183, e = 0.167, s = 0.301, model growth +0.378]
+     measured  uu/q2 0.472, vv/q2 0.249, ww/q2 0.280, |uv|/q2 0.185
+     predicted uu/q2 0.555 (+18%), vv/q2 0.179 (-28%), ww/q2 0.267 (-5%), |uv|/q2 0.189 (+2%)
+E (stabilised, Sc +0.180): FAIL  [growth of q2 -0.206, e = 0.330, s = 0.596, model growth +0.086]
+     measured  uu/q2 0.450, vv/q2 0.231, ww/q2 0.319, |uv|/q2 0.064
+     predicted uu/q2 0.441 (-2%), vv/q2 0.201 (-13%), ww/q2 0.358 (+12%), |uv|/q2 0.043 (-33%)
+F (destabilised, Sc -0.150): FAIL  [growth of q2 +0.363, e = 0.028, s = 0.050, model growth +0.658]
+     measured  uu/q2 0.436, vv/q2 0.276, ww/q2 0.288, |uv|/q2 0.206
+     predicted uu/q2 0.691 (+59%), vv/q2 0.179 (-35%), ww/q2 0.129 (-55%), |uv|/q2 0.329 (+60%)
+cases passed: 2 of 6 (criterion: at least 5)
+VERDICT: FAIL

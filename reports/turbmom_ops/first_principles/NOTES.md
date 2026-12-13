@@ -184,3 +184,22 @@ number, so the same failure is expected unless the rule is replaced.
 
 Limits of the comparison: the model gives a long-time state and the experiments reach total strains of only 3.7
 to 10; the last two stations were averaged as frozen.
+
+## Rate tied to the dissipation, curved shear flow: FAIL, 2 of 6 (diagnostic, not blind) (2026-12-13)
+
+Frozen in `LOOP7_FREEZE.md` (379eb71); numbers in `fp11_curved_rate.py/.log` (exits non-zero by design).
+`sigma = a * 2 eps/q^2` with `a = 1.806` fixed on straight shear and the dissipation inferred from each case's
+measured energy balance.
+
+- Passes: A and B. Fails: C and E (shear stress 31% and 33% low, normal stresses within 13%), D (`vv` 28% low,
+  everything else within 18%), F (far off).
+- Against LOOP6 on the destabilised side the change is large: B goes from a 60% error to a pass, D from 54% to 28%.
+  The rate tied to the dissipation is the better rule there.
+- F fails because the input is unusable: the inferred `e` is 0.028 (growth of `q^2` over four stations almost
+  equals the production), which gives almost no scrambling. With a total strain of 4.5 the flow is far from a
+  long-time state and the four-point slope is not a measurement of the dissipation.
+- The shear stress is low on every stabilised case, here and in LOOP6, by 16 to 33%.
+
+Assumptions that broke or are in doubt: (i) inferring the dissipation from four noisy stations; (ii) comparing a
+long-time state with flows at total strain 3.7 to 10; (iii) the uniform isotropic replacement under-predicts the
+shear stress throughout, so the form of the replacement, not only its rate, is short.
