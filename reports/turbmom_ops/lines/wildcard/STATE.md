@@ -20,7 +20,7 @@ small in the mixing layer. That would order -uv/k as mixing layer > channel > Co
 give N > 0 from k_i's horizontality. Kill on paper: it must also give N/(-R12) 2.6-2.8 in the channel. First cheap
 decisive test, on committed data: Couette LM 20pi and 100pi boxes give the same -uv/k (0.199, 0.201), so k_i must
 not depend on box length beyond 20pi h; check whether committed spectra or box studies make this a contradiction.
-Ruling (main 985f2c5; a34 = fact 52): prior-art check only, running. Paper: section "a35 paper". No data yet.
+a35: N2 (a51df10). HOM23 data 9c52c65; constants fixed. Kinematic stage FROZEN (section "a35 paper"), awaiting ack.
 
 **Entry condition for any new foundation** (coordinator, 00:43Z):
 - it returns both N = R11 - R22 and R12;
@@ -97,20 +97,47 @@ gap are dropped (named).
 Consistency for attached eddies: with l = kappa y' and a slowly varying k_a, int_y^delta dy'/y' gives
 k_i ~ ln(delta/y). This is Townsend's log law for uu and ww with vv flat, so it is not put in by hand.
 
-**Plane-shear kill (the entry condition).** In the channel log layer, n = n_a + (1/r - 1/r_a) with beta = 1/2.
-- Requirement: n in 2.6-2.8 needs k_i/(-uv) in [2.6 - n_a, 2.8 - n_a].
-- The sign of N is positive by construction: n_a > 0 from A1, and the k_i term is >= 0. Nothing is fitted.
-- Kills, each to be frozen before any data is read:
-  - KP1: with r_a and n_a from homogeneous-shear DNS and the measured r of the channel log layer, the predicted n
-    falls outside the measured n ± 0.15 at any channel Re station. This is data-only kinematics; the kernel is not
-    used.
-  - KP2: the same relation fails in Couette (its r is lower, so it predicts a higher n), again at ± 0.15.
-  - KP3: vv/(-uv) differs between channel and Couette in the band by more than 10% (A3 says vv is purely active,
-    so it must be the same in both).
-  - KP4: beta read from (ww - ww_a)/(uu - uu_a) is not the same within 25% in the channel and Couette.
-  - KP5 (kernel): C_i and c_l calibrated on one channel Re do not reproduce k_i_obs within 15% at the other channel
-    Re stations, in the pipe, and in Couette (blind) over y+ >= 30, 0.1 <= y/delta <= 0.9.
-- Ordering: KP1 to KP4 need no kernel and cost minutes, so they come first. KP5 only if all four survive.
+**Prior-art rating N2** (main a51df10). Named conflict: the Couette rolls carry up to half of -uv at the centre
+(Lee-Moser 2018; Pirozzoli 2014).
+
+**How a35 meets the roll conflict (paper).**
+- The split is defined by stress component, not by scale. R^i_12 = R^i_22 = 0 by definition, so any motion that
+  carries -uv (rolls included) belongs to the active part, as far as its -uv and vv go.
+- So a35 survives the conflict only if the stress-carrying part of the rolls has the same active structure as the
+  channel's log-layer eddies: the same q = vv/(-uv).
+- If it does not, the rolls are active with a different structure, A1 (a universal active structure) is false, and
+  a35 dies there. Test KR below.
+- Cost: k_i in the Couette core is then not "the rolls". It is whatever horizontal energy is left once the rolls'
+  active share is removed, and only the kernel (KP5) can say where it comes from.
+
+**Active constants, fixed from homogeneous shear before any wall component was read.**
+- Source: Rogers-Moin 1987, AGARD HOM23, data commit 9c52c65. Rule and log: `sketches/a35_constants.{py,log}`.
+- Values, median [min, max], runs U/W/X, St 8-14:
+  - r_a 0.320 [0.293, 0.333];
+  - n_a 2.359 [2.025, 3.891];
+  - q_a 0.980 [0.708, 1.207].
+- n_a is not fixed to better than a factor 1.9 (run C128W is high), and the homogeneous P/eps is 1.3-1.9, not 1.
+- So the absolute plane-shear test is weak (KA). The decisive tests are differences between channel and Couette,
+  in which r_a and n_a cancel.
+
+**FROZEN kinematic stage** (script `sketches/a35_kinematic.py`).
+- Data, components only, no eps:
+  - channel: Lee-Moser 1000, 5200; Hoyas-Jimenez 550, 950, 2000; Lozano-Jimenez 4200;
+  - Couette: Lee-Moser 500 (both boxes), Hoyas-Oberlack 1974, Pirozzoli 171-986 (tabulated profiles);
+  - reported only: El Khoury pipe.
+- Bands: L = y+ >= 30 and 0.1 <= y/delta <= 0.4; C = Couette 0.7 <= y/delta <= 0.9.
+- Quantities: per station, the median over the band; the flow value is the median over its stations.
+- Differences: d = Couette - channel, in band L.
+- Kills (a35 dies if any triggers, on either grid):
+  - KD1: q differs by more than 10% (A3: vv is purely active).
+  - KD2: beta = du/(du + dw) lies outside 0.35-0.65, or du + dw <= 0 (A4).
+  - KD3: |dn - d(1/r)| > 0.3. This is the N relation with beta = 1/2, and it partly overlaps KD2.
+  - KR: Couette band-C q differs from channel band-L q by more than 10% (the roll conflict).
+  - KA: channel q outside [0.708, 1.207], or channel n outside n_a + 1/r - 1/r_a taken over the HOM23 intervals.
+  - K-res: the verdict changes on every second point.
+- If all clear, KP5 (the kernel) goes to paper; nothing else is claimed.
+- Disclosure: -uv/k (r) for channel and Couette is already known from a34. uu, vv and ww have not been read.
+  Pre-run check: loader point counts only.
 
 **Named risks.**
 - Channel centre: A3 makes vv purely active, so vv -> 0 where -uv -> 0. DNS has vv+ of about 0.5 at the centre.
