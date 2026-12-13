@@ -225,3 +225,23 @@ for the response time of the energy-containing eddies. The interval is a factor 
 this is a consistency check, not a derivation of 1.8. What it shows clearly: the theory's rate depends on eddy size
 (`eps^(1/3) k^(2/3)`), so a model with all sizes lumped cannot have a universal rate. Carrying eddy size is the
 next structural step.
+
+## Scrambling with memory (births inherit the parents' stress), wall-free: FAIL (2026-12-13)
+
+Frozen in `LOOP8_FREEZE.md` (1d36e73); numbers in `fp12_handover_memory.py/.log` (exits non-zero by design).
+
+- At `s* = 1.25` (maximum growth, interior, converged, refinement 3e-4): `uu/q2` 0.455 (-18%), `vv/q2` 0.223
+  (+39%), `ww/q2` 0.322 (+15%), `-uv/q2` 0.127 (-18%). `vv` is outside the 25% criterion: FAIL.
+- Stated purpose: the log prints YES for "closer to 0.156 than LOOP4's 0.127", but the value is 0.127 to three
+  figures, the same as LOOP4; the YES is a rounding artefact and the honest answer is NO. Across the whole table
+  the shear stress never exceeds 0.127.
+- The best row of the table (`s` = 0.9) has a worst error of 21%, no better than LOOP4's 19%.
+
+Assumption that broke: that the shortfall in shear stress comes from the re-created eddy forgetting its parents.
+Letting it inherit their stress changes the normal stresses (more `vv`) and leaves the shear stress where it was.
+
+Pattern across LOOP2, LOOP4, LOOP5, LOOP8: with the exact inviscid operator and any energy-conserving scrambling
+tried, `-uv/q2` tops out at 0.114 to 0.127 against a measured 0.156. Four different forms of the scrambling give
+the same ceiling, which points away from the scrambling and towards what all four share: the lumping of all eddy
+sizes, the neglect of viscosity acting differently on different sizes, or the comparison itself (a long-time
+inviscid state against a DNS at low Reynolds number that is still evolving).
