@@ -3717,3 +3717,42 @@ Dahm, and lagRST, which fails mixing-layer spreading by about half.
 
 **Verdict:** F3 as chosen is dead on paper. There is no channel constant to fix, and the separated data were never
 opened. The history foundation that survives this is the production-structured one, and it is not new (N2).
+
+## Next-foundation proposal after F3 (coordinator ruling (b), 00:43Z): on paper, and it fails the entry condition. Recommendation follows.
+
+**Entry condition:** N and R12 both returned, with N > 0 and N/(−R12) ≈ 2.6-2.8 in plane shear, without a fitted sign.
+
+**The natural sign-correct local family** is a production-structured algebraic stress model (IP form). Its sign comes
+from P11 = −2 uv U′ > 0 and P22 = 0, so nothing is fitted. Solved numerically in plane shear at P = ε (screen-grade):
+
+| C1 (C2 = 0.6) | N/(−R12) | −uv/k |
+|---|---|---|
+| 1.8 | 1.31 | 0.34 |
+| 1.0 | 2.00 | 0.40 |
+| 0.8 | 2.45 | 0.41 |
+| 0.6 | 3.46 | 0.39 |
+
+So **N/(−R12) = 2.7 needs C1 ≈ 0.7, and then −uv/k ≈ 0.40.** The channel outer layer has 0.26 (a30). One return
+constant cannot match both. Two constants (C1 and C2) can be fitted to the two channel numbers, but that leaves no
+plane-shear prediction.
+
+**A stronger, class-wide point** from committed numbers (a30, exact identity):
+- In plane shear the only local dimensionless group is S k/ε, which equals P/ε up to the anisotropy, plus Re_t.
+- So **any** local closure (QCR, WJ, ASM, F1, F2) maps P/ε to a unique anisotropy at high Re_t.
+- The channel (P/ε 0.96, −uv/k 0.263) and Couette (P/ε 0.98, −uv/k **0.200**) sit at the same P/ε with a 1.3x
+  different structure parameter.
+- **No local stress-strain closure can give both.** The difference has to come from a nonlocal term, such as
+  turbulent transport of the anisotropy or blocking, or from the Re_t dependence.
+- Couette's N/(−R12) has not been read. It is the next number to check on committed data. It is this line's
+  observation, screen-grade.
+
+**Recommendation.** The entry condition, together with the channel-Couette fact, forces the next foundation into the
+**nonlocal anisotropy-transport class** (Reynolds-stress transport with exact production, which gets the sign
+automatically, plus transport or blocking). That class is prior art: RSM and EB-RSM.
+
+What is not obviously done is the a-priori question: **is one pressure-strain constant set consistent with channel,
+Couette and mixing-layer budgets at once?** The committed DNS budgets can test this. Lee-Moser Couette and Hoyas
+channel component budgets are needed; their availability is to be checked.
+- The test would be a diagnostic of a ledger assumption, not a law.
+- Alternative: close the wildcard constitutive search, and hand the channel-Couette constraint to the nonlocal line.
+- The coordinator decides between the two.
