@@ -14,7 +14,10 @@ x0 = -4, L = 6, y_lo = 0, y_hi = 0.3); E3 uu, vv, uv x (1 + 0.05 xi), xi ~ N(0, 
 s = 1 and s = 2 (E1 fields).
 Frozen predictions (R108 section 4): valid check E1 <= 0.02, E2 <= 0.02, E3 >= E1 + 0.02, E4 ratio in [0.7, 1.3];
 rival E (cancellation) E2 >= 0.05; truncation E4 ratio >= 2. Stop if E1 > 0.02 anywhere.
-Statistic: median over cases of the per-case, per-region E_noise; Coleman: per region.
+Statistic: median over cases of the per-case, per-region E_noise; Coleman: per region. E1 is judged on these medians
+(R108 C3). For E1 the median error of each route against the exact cell integral of T is printed, to tell which code
+an excess comes from; the one permitted fix may change only the identity code in r108/common.py (torque_score is
+frozen at 0dd679c); an excess in the stress route is a null ("tool not fit"), not fixed here.
 """
 import os
 import sys
@@ -41,17 +44,17 @@ def build(psi, nut_expr, k_expr, nu, dpsi_expr):
     Om = sp.diff(V, X) - sp.diff(U, Y)
     G = U * sp.diff(Om, X) + V * sp.diff(Om, Y) - nu * (sp.diff(Om, X, 2) + sp.diff(Om, Y, 2)) - T
     L = lambda e: sp.lambdify((X, Y), e, "numpy")
-    d = dict(U=L(U), V=L(V), R=L(R), N=L(N), k=L(k_expr), G=L(G),
+    d = dict(U=L(U), V=L(V), R=L(R), N=L(N), k=L(k_expr), G=L(G), T=L(T),
              Up=L(U + sp.diff(dpsi_expr, Y)), Vp=L(V - sp.diff(dpsi_expr, X)))
     return d
 
 
-def cell_G(f, xa, xb, y1, y2):
+def cell_G(f, xa, xb, y1, y2, key="G"):
     xs = 0.5 * (xb - xa) * GX + 0.5 * (xb + xa)
     ys = 0.5 * (y2 - y1) * GX + 0.5 * (y2 + y1)
     XX, YY = np.meshgrid(xs, ys, indexing="ij")
     W = np.outer(GW, GW) * 0.25 * (xb - xa) * (y2 - y1)
-    return float(np.sum(W * f["G"](XX, YY)))
+    return float(np.sum(W * f[key](XX, YY)))
 
 
 def columns_from(f, layout, variant, rng):
@@ -72,13 +75,26 @@ def columns_from(f, layout, variant, rng):
 
 def corrected(rows, f, P):
     for r in rows:
+        xa, xb = P[r["j"]]["x"], P[r["j"] + 2]["x"]
         if np.isfinite(r["Iv"]):
-            r["Iv"] = r["Iv"] - cell_G(f, P[r["j"]]["x"], P[r["j"] + 2]["x"], r["y1"], r["y2"])
+            r["Iv"] = r["Iv"] - cell_G(f, xa, xb, r["y1"], r["y2"])
+        r["Tex"] = cell_G(f, xa, xb, r["y1"], r["y2"], key="T")
     return rows
+
+
+def route_errors(rows, reg):
+    """C3 diagnostic: each route against the exact cell integral of T (which code an E1 excess comes from)."""
+    ok = [r for r in rows if r["reg"] == reg and r["ok"] and np.isfinite(r["Tex"])]
+    if len(ok) < 5:
+        return np.nan, np.nan
+    T = np.array([r["Tex"] for r in ok])
+    rms = lambda z: float(np.sqrt(np.mean(z ** 2)))
+    return (rms(np.array([r["Is"] for r in ok]) - T) / rms(T), rms(np.array([r["Iv"] for r in ok]) - T) / rms(T))
 
 
 def hills(a, variant, s, rng):
     out = {"shear": [], "recirc": []}
+    routes = {"shear": [], "recirc": []}
     for name in read_phx.cases():
         cs = read_phx.case(name)
         layout = [(float(np.atleast_1d(c["x"])[0]), np.asarray(c["y"])) for c in cs["columns"]]
@@ -100,6 +116,12 @@ def hills(a, variant, s, rng):
             st = CM.region_stats(rows, reg)
             if st is not None and np.isfinite(st["E"]):
                 out[reg].append(st["E"])
+                routes[reg].append(route_errors(rows, reg))
+    if variant == "E1":
+        for reg, v in routes.items():
+            arr = np.array(v, float)
+            print(f"   [C3 diagnostic a={a} {reg}: median error against exact: stress route {np.nanmedian(arr[:, 0]):.4f}, "
+                  f"vorticity route {np.nanmedian(arr[:, 1]):.4f}]" if len(arr) else f"   [C3 diagnostic {reg}: no cases]")
     return {reg: (float(np.median(v)) if v else np.nan, len(v)) for reg, v in out.items()}
 
 

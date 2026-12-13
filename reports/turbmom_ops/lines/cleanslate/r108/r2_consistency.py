@@ -3,8 +3,9 @@
 Hills (29 Xiao cases, clusters CREST / MAIN, cluster bootstrap over alpha x L_x groups): per case and region
 E_noise at s = 1 (base), the ratio s=2/s=1 on the cells both scored, every other y point, cell heights 0.1/0.2/0.3 H,
 the cancellation ratio C and the coverage. Coleman B and C: the same with cell heights delta/7.5, /5, /3.3, the
-committed Omega_z against V,x - U,y (rms difference / rms Omega per region; also printed for the opposite sign
-convention, the smaller being read as the file's convention), and the upstream control (x < -2.5)
+committed Omega_z against V,x - U,y (rms difference / rms Omega per region; sign convention fixed from the source,
+README_source_cases_A_C.txt: Omega_z = mean spanwise vorticity = V,x - U,y; this tests differentiation and processing
+only, not the x-averaging commutator; R108 C4), and the upstream control (x < -2.5)
 against the bubble (recirc + shear).
 Frozen predictions (R108 section 4): truncation -> ratio 3-4; data inconsistency -> ratio 1 +- 0.3; rival L ->
 Omega difference beyond the R1 truncation level; control -> E_noise(upstream x < -2.5) <= E_noise(bubble).
@@ -103,8 +104,7 @@ def coleman(case):
                         E_y=(CM.region_stats(rows_y, reg) or {}).get("E", np.nan),
                         E_h75=(CM.region_stats(res[7.5], reg) or {}).get("E", np.nan),
                         E_h33=(CM.region_stats(res[3.3], reg) or {}).get("E", np.nan),
-                        omega_check=float(np.sqrt(np.mean(d_om ** 2)) / np.sqrt(np.mean(om ** 2))),
-                        omega_check_flipped=float(np.sqrt(np.mean((d_om + 2 * om) ** 2)) / np.sqrt(np.mean(om ** 2))))
+                        omega_check=float(np.sqrt(np.mean(d_om ** 2)) / np.sqrt(np.mean(om ** 2))))
     up = CM.region_stats(base, "upstream", select=lambda r: r["xc"] < -2.5)
     bub = [r for r in base if r["reg"] in ("recirc", "shear")]
     for r in bub:
@@ -141,9 +141,7 @@ def main():
                 q = rr[reg]
                 print(f"  {reg}: E_noise {q['E']:.3f}; ratio s2/s1 {q['ratio_s']:.2f}; E(ystep 2) {q['E_y']:.3f}; "
                       f"E(delta/7.5, /5, /3.3) {q['E_h75']:.3f}/{q['E']:.3f}/{q['E_h33']:.3f}; C {q['C']:.1f}; "
-                      f"coverage {q['coverage']:.2f}; Omega check {q['omega_check']:.4f} "
-                      f"(if the file's sign convention were -(V,x - U,y): {q['omega_check_flipped']:.4f}; the smaller is "
-                      f"read as the convention)")
+                      f"coverage {q['coverage']:.2f}; Omega check (differentiation only) {q['omega_check']:.4f}")
         ctl = rr["control"]
         print(f"  control: E_noise upstream x<-2.5 {ctl['E_upstream_xlt_m2p5']:.3f} vs bubble {ctl['E_bubble']:.3f} -> "
               + ("as expected" if ctl['E_upstream_xlt_m2p5'] <= ctl['E_bubble'] else "FLAGGED (method artefact)"))
