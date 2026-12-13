@@ -126,11 +126,11 @@ def test_planner_follows_audited_reading(tmp_path, monkeypatch):
     sys.path.insert(0, str(ROOT / "tools"))
     import progress as P
     import planner
-    off = planner.render()
     v = tmp_path / "verification.md"
     v.write_text(_vtext_without_r109())
     monkeypatch.setattr(P, "VERIFY", v)
-    assert planner.render() == off                           # switch off: unchanged
+    off = planner.render()                                   # switch off: the pre-audit reading
+    assert "Bar now: **45.2%** (benchmark v3, best single rule: Result 61)" in off
     v.write_text(_vtext_without_r109() + "| 109 | turbmom_r109_rescore | PASS | test | test | |\n")
     on = planner.render()
     assert "Bar now: **30.5%** (benchmark v4, audited reading of Result 109, best single rule: K2B (c1.0))" in on
