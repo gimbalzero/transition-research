@@ -2,8 +2,6 @@
 
 Screen-grade; not a law, a result or scoreboard evidence. Details: `NOTES_B.md`, the two freezes, `fpB*.py/.log`.
 
-## Outcome in one paragraph
-
 Two frozen tests, **both FAIL**. The linear problem above a wall was solved exactly and is sound. The hand-over
 model built on it does not reproduce the log layer: with one eddy size per height it puts too much energy in the
 spanwise component and gives a Karman constant of 0.23; with all sizes superposed the behaviour is right in kind
@@ -71,8 +69,7 @@ Each eddy has a home height and is seen below it as its exact blocked field. Pre
 
 - Inviscid, local uniform shear (log-profile curvature dropped), no viscous sublayer, plane-wave modes. One DNS
   (channel 5200) scored; pipe, Couette and boundary-layer files were not opened.
-- Borrowed constants `s`, `I`, `K_o` carry their earlier caveats (`I` has an untraced factor of two, LOOP9).
-- No subagent used: no independent replay, prior-art check or rival review. Literature cited from memory, not read.
+- `I` carries an untraced factor of two (LOOP9). No subagent used: no replay, prior-art check or rival review.
 
 ## What I would do next
 
@@ -80,5 +77,4 @@ Each eddy has a home height and is seen below it as its exact blocked field. Pre
    and boundary-layer DNS, using `vv` and `-uv` (free of the logarithmic addition) and the Reynolds-number trend.
 2. Replace the plane wave by a mode localised in height, solved in the real `1/y` shear (the Orr-Sommerfeld/Squire
    operator of `fp2` on a log profile gives this without a new assumption), and redo LOOPB2's slope ratio.
-3. Do not quote a Karman constant from this model until eddy size is carried (LOOP13) and its spectrum is computed
-   rather than assumed.
+3. Quote no Karman constant until eddy size is carried (LOOP13) and its spectrum is computed, not assumed.
