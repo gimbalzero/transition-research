@@ -336,3 +336,9 @@ the scrambling rate they had in straight shear; "maximum growth" is a long-time 
 consistent with five of six cases at a 25% tolerance, having seen the data before. It is not a pass.
 **Assumption that broke (case E):** that the rate stays fixed under strong stabilising curvature, or that isotropic
 re-injection is adequate when production nearly switches off; the test does not separate the two.
+
+**Convergence diagnostic (`fp15b_convergence.log`, after the verdict).** Case D, final ratios against the finest grid
+(24x48 directions, step 0.025): base grid 2.0%, base directions with half step 1.4%, 17x34 directions 0.4% at either
+step. The direction count, not the step, caused the miss; the scored numbers are within about 2% of converged values,
+which cannot move case E (-51%) and moves case C (-23%) away from the limit, not toward it. The count of 5 of 6 is
+therefore numerically sound at screen grade; the frozen verdict stays FAIL because the check was frozen at 2%.
