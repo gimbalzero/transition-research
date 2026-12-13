@@ -130,3 +130,31 @@ Limits, all of which matter:
 What it supports: the form "exact linear operator plus energy-conserving uniform scrambling, rate chosen by maximum
 growth" is worth carrying to a second wall-free flow at a different Reynolds number and then to the wall. It is not
 a result and not evidence for any law on the scoreboard.
+
+## Hand-over at a rate set by the surrounding eddies, wall-free: PASS of the frozen criterion (2026-12-13)
+
+Frozen in `LOOP4_FREEZE.md` (3e9826b) before computing; numbers in `fp7_handover_selfconsistent.py/.log`. Inviscid,
+no measured input, no fitted number. The first launch was stopped by a time limit before printing anything; the
+rerun differs only in running the two grids side by side.
+
+| Ratio | Predicted | Rogers & Moin median [range], St >= 8 | Error |
+|---|---|---|---|
+| uu/q2 | 0.511 | 0.552 [0.495, 0.675] | -7% |
+| vv/q2 | 0.182 | 0.160 [0.105, 0.210] | +14% |
+| ww/q2 | 0.306 | 0.280 [0.220, 0.307] | +9% |
+| -uv/q2 | 0.127 | 0.156 [0.146, 0.167] | -19% |
+
+`s* = 0.45` by maximum growth, interior, same on the refined grid; growth rate 0.253; the fixed point converged at
+all 31 values of `s`; refinement changes the ratios by 9e-5. In the diagnostic table the value of `s` selected by
+maximum growth is also the one with the smallest worst error.
+
+Limits:
+- The shear stress is 19% low and below the measured range. The criterion was 25%.
+- Not blind to this data set: the same medians had been seen in LOOP2 and LOOP3 before this model was written.
+- One flow, low Reynolds number, no wall; the model is inviscid while the data are not.
+- The coupling `k . u` includes sweeping (weakness stated in the freeze); not examined.
+- Prior art not checked (direct-interaction closures use the same coupling).
+
+Standing: two forms now pass on homogeneous shear, LOOP4 (this one, no input) and LOOP5 (uniform rate, viscous, one
+measured input). The blind test on curved shear flow (LOOP6) was frozen for the uniform-rate form before this
+result was read.
