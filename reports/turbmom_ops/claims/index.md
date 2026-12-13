@@ -13,6 +13,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D48](D48.json) | partial: missing E5 (the definitions match the scored row: a code reading, no log line); the d2 comparison; the section 10 Statement (S_round wake = S_plane wake for class C) and its no-geometry-factor Consequence; the screen-grade position-dependent sketches of section 8 (excluded by rule) | 0 | 1 | 4 | 3 | 3 | 0 | 0 / 0 / 0 |
 | [D52](D52.json) | partial: missing E4-E6 and the corrected E5 (nu_t diverges at the channel centre); section 5.4 (which assumption the data contradict: A3 by about 50%, A1 by 10-26%); the withdrawn sigma_k bounds | 0 | 4 | 0 | 1 | 6 | 1 | 0 / 0 / 0 |
 | [D53](D53.json) | partial: missing the s2 readings for delta_omega and theta_ml; the (g1, g2, g4) curvature joint matches (delta/R estimate unvalidated); the single-group and age readings; the marginal readings and the per-reading bias tolerances (section 4); the pressure-gradient joint test, which could not be scored | 0 | 3 | 3 | 0 | 3 | 2 | 0 / 0 / 0 |
+| [D54](D54.json) | partial: missing the empirical verdict rows (added after the frozen run); the membership table of section 3 (paper only); judge review | 0 | 6 | 1 | 1 | 4 | 0 | 0 / 0 / 0 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -63,6 +64,23 @@ lemmas. Read the `paper` column and the coverage column first.
 | D53.C3 | conditional | numeric | no | C_loc(theta_ml, s1) is excluded: median ratio above 1.92 (n 4, about 1 independent sample). |
 | D53.O1 | observation |  | yes | Not excluded: the mixing length scaled with b_uv; the median hump/step ratio of l_m/b_uv at matched (d_pk/b_uv, lambda) is 0.97 (n 11, about 5 independent), inside the 1.66 threshold. |
 | D53.O2 | observation |  | yes | Not excluded: nu_t/(DU b_uv) at matched (d_pk/b_uv, lambda), median ratio 1.39 (n 11), inside 1.92. |
+
+## D54
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D54.E1 | exact | numeric | no | E1: (/S/, /Omega/, k, eps, nu) form exactly three dimensionless groups (rank of the dimension matrix 2, null space of dimension 3); S k/eps, Omega k/eps and k^2/(nu eps) lie in it (residuals printed as [0, 0]). |
+| D54.E2 | exact | symbolic | yes | E2: in fully developed plane parallel shear /S/ = /Omega/ = /dU/dy/, so Omega k/eps = S k/eps. |
+| D54.E3 | exact | symbolic | yes | E3: hemitropy (rotation by pi about z) forces b13 = b23 = 0 for any 2-D mean flow; the other components are unconstrained. |
+| D54.E4 | exact | symbolic | yes | E4: in 2-D the deviator of w^2 is proportional to that of s^2, sw + ws = 0, and {s, sw - ws, s^2 - tr(s^2) I/3} spans the symmetric traceless tensors allowed by E3 when s != 0 and w != 0 (determinant -4c(a^2+b^2)^2/3). |
+| D54.E5 | exact | paper | no | E5: in parallel shear every member of class C has b = b(sigma, Re_t[, P/eps]); N/k = -2 sigma^2 G2 (components printed by the check script). |
+| D54.E6 | exact | symbolic | yes | E6: P/eps = -2 b12 sigma, hence -uv/k = (P/eps)/sigma exactly; matching sigma and P/eps fixes -uv/k. |
+| D54.E7 | exact | symbolic | yes | E7: under y -> -y (rotation by pi about x) the normal anisotropies are even and b12 is odd in dU/dy. |
+| D54.E8 | exact | symbolic | yes | E8: the weak-equilibrium ARSM with LRR-IP pressure-strain is a member; its self-consistency residual is 0 and N/k = 2 pi (1 - C2)/(C1 + pi - 1). |
+| D54.T1 | assumption |  | no | T1: the tabulated DNS eps is the dissipation of the same k on the same sample to about +-5% (Pirozzoli Couette excluded as digitised). |
+| D54.T2 | assumption |  | no | T2: single-point statistics are converged; Couette very-large-scale rolls are box-sensitive (control: LM 20pi vs 100pi, HO 16pi x 6pi). |
+| D54.T4 | assumption |  | no | T4: within the match tolerances (5% sigma, 0.05 P/eps, 10% Re_t) a member's b changes by less than the same-flow floor. |
+| D54.T5 | assumption |  | no | T5: the same-flow spread at matched state measures noise plus any non-class physics within one flow. |
 
 ## wake_proof
 
