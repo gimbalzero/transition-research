@@ -53,8 +53,8 @@ boundary layers.
 
 **LOOPB7** (home rate). With the same isotropic births the ratio falls from 1.07 to 0.575 (refined 0.524) against
 0.465, and the `uu` foot becomes nearly flat, as derived. But S3 fails (9% on refinement), so the verdict is FAIL in
-every part; the diagnostic after the verdict shows `N` is not the cause (0.5752 at 200 and 300), the direction
-count is. The slopes are now 2x too large (-1.95 and -1.12 vs -0.91 and -0.42), the opposite of LOOPB4. Blind
+every part. The diagnostic after the verdict shows `N` is not the cause; with more directions the ratio converges
+to 0.486 (28x32; 1.4% from 20x24), 4.5% above the measured 0.465. A reading, not a pass. The slopes are now 2-2.4x too large (converged -2.14 and -1.04 vs -0.91 and -0.42), the opposite of LOOPB4. Blind
 (B7-c): measured ratios pipe 6000 0.454, pipe 12000 0.376, channel 4200 0.661, open channel 6000 0.458; the model
 is within 30% of three. Broke: the frozen direction grid; the strength of the foot (family normalisation `Z` and
 the sharp top at `y_h = 0.5 delta`, unchanged here). Supported, not proven: the rate, not the birth shape, sets most
@@ -83,8 +83,9 @@ sub-windows contradict Z2: in the 1989 boundary layer the ratio is 0.733 where `
 - `I` carries an untraced factor of two (LOOP9). Prior art not checked for B5-B8.
 
 ## What I would do next
-1. Rerun LOOPB7 as a new frozen test with a direction grid chosen by a convergence study done first, and with the
-   eddy family's top made smooth; the ratio is close, the slopes are the open question.
+1. Freeze a new blind test of the home-rate ratio (about 0.49 converged, 28x32 directions) on flows not yet used for
+   slopes (e.g. boundary layers, Couette), and derive the eddy family's top (Y3) so the slopes, 2.4x too large, are
+   predicted rather than set by a sharp cut-off.
 2. Births: keep the home rate and test the LOOP8 projected births (the obvious rival LOOPB5 named) in the same
    operator, only after (1) is converged.
 3. Outer drop of `-uv/vv`: test the rival left by LOOPB8, the eddies of size `delta`, by computing the foot of the

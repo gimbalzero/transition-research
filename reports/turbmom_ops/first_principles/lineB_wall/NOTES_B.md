@@ -236,8 +236,14 @@ home rate the `u` foot is flat in `y` (a log footprint) and `w` gets nothing fro
 - Measured slope ratios differ between flows and Reynolds numbers more than I expected (0.38 to 0.66); the claim
   "one ratio for every high-`Re` log layer" is itself in doubt at the 30% level.
 
-**Assumptions that broke.** (i) The frozen numerics: the direction grid (or `N`) does not resolve the foot when the
-damping is weak; the diagnostic `fpB7b_convergence.py/.log` (after the verdict) separates the two. (ii) The size of
+**Convergence diagnostic after the verdict (`fpB7b_convergence.py/.log`; does not change it).** `N` 200 against 300:
+no change (0.5752, 0.5753; 0.4928 at 20 x 24 on both). Directions: 10x12 0.575, 14x16 0.524, 20x24 0.493,
+28x32 0.486 (last step 1.4%). Slopes at 28x32: `uu` -2.14, `ww` -1.04. So the converged ratio is about 0.48-0.49,
+**4 to 5% above the measured 0.465**, while the slopes stay 2.4 times too large. A reading, not a pass: the test as
+frozen could not converge, and 0.465 had been seen.
+
+**Assumptions that broke.** (i) The frozen numerics: the direction count (not `N`) does not resolve the foot when the
+damping is weak (lift-up concentrates the response near `kx = 0`). (ii) The size of
 the foot: with the home rate the foot is now too **strong** by a factor 2 in the slopes, the opposite of LOOPB4.
 The slopes depend on `Z` (one eddy's `-uv` integral) and on the eddy family (Y3, sharp top at `y_h = 0.5 delta`),
 which this test did not change. Not broken: the derived claim that the rate, not the births, sets most of the
