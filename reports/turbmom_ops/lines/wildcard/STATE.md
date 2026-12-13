@@ -20,7 +20,7 @@ small in the mixing layer. That would order -uv/k as mixing layer > channel > Co
 give N > 0 from k_i's horizontality. Kill on paper: it must also give N/(-R12) 2.6-2.8 in the channel. First cheap
 decisive test, on committed data: Couette LM 20pi and 100pi boxes give the same -uv/k (0.199, 0.201), so k_i must
 not depend on box length beyond 20pi h; check whether committed spectra or box studies make this a contradiction.
-No other work until the ruling.
+Ruling (main 985f2c5; a34 = fact 52): prior-art check only, running. Paper: section "a35 paper". No data yet.
 
 **Entry condition for any new foundation** (coordinator, 00:43Z):
 - it returns both N = R11 - R22 and R12;
@@ -56,6 +56,70 @@ a31_curves, a31_class_angle (WJ/QCR angles); a32_k2_independent; a33_paper (symp
 
 **Next step for the new lead:** wait for the coordinator's ruling on the step-2 proposal (24d66da onward); if it goes
 ahead, ask for the prior-art/novelty check before any sketch.
+
+---
+
+# a35 paper: the inactive energy from the mean field (2026-12-13; paper only, no data read)
+
+**Split.** R_ij = R^a_ij + R^i_ij. Active part: carries all of the shear stress, R^i_12 = 0. Inactive part:
+horizontal, R^i_22 = 0, with R^i_11 = 2 beta k_i and R^i_33 = 2 (1 - beta) k_i, where k_i = (R^i_11 + R^i_33)/2.
+
+**Closure assumptions (ledger, each named).**
+- A1 (active structure): the active part has the anisotropy of homogeneous shear turbulence at the same P/eps,
+  with no wall: r_a = -uv/k_a and n_a = N_a/(-uv). Constants are read from homogeneous-shear DNS, never from a wall
+  flow. Not committed yet: wanted (Rogers-Moin 1987; Sukheswalla-Vaithianathan-Collins 2013). Values to be read; my
+  memory gives about 0.30 and 2.27, which are not to be used.
+- A2 (inactive source): each active eddy at height y' carries energy k_a(y') and has size
+  l(y') = c_l k_a^{3/2}/eps(y'). Its far field is irrotational, from a randomly oriented dipole. Integrated over a
+  horizontal plane at vertical offset h, the variance falls as (1 + h^2/l^2)^{-2}. This is Phillips's (1955) h^-4
+  law, regularised at h ~ l.
+- A3 (image = inactive): the free-space part of that field is already inside the active part (A1 is
+  homogeneous-shear turbulence). The inactive part is the wall-image contribution only, and it is counted as
+  horizontal and additive. Named risk: Hunt-Graham (1978) blocking redistributes energy rather than adding it, at
+  heights below the integral scale.
+- A4 (beta): beta = 1/2, an in-plane isotropic footprint. It is the baseline, and it is tested separately (below).
+
+**The integral.** k_i(y) = C_i * sum over walls w of int_flow k_a(y') K(y + y'_w ; l(y')) dy'/l(y'), with
+K(h; l) = (1 + h^2/l^2)^{-2}. Here y'_w is the source's distance to wall w, and y + y'_w is the distance from the
+field point to the source's image in that wall. Only first images are used; the second-order images of a two-wall
+gap are dropped (named).
+- Inputs: the wall positions (geometry), and k_a and eps from the active closure.
+- No per-flow input. The constants are C_i and c_l (two, calibrated), and r_a and n_a (read from homogeneous shear).
+- A-priori form on DNS: k_a = -uv/r_a (from A1); eps from the DNS. The prediction is
+  k_i_pred = C_i * ...; the observation is k_i_obs = k + uv/r_a.
+
+**Exact consequences (no constants beyond A1 and A4).**
+- -uv/k = r = 1/(1/r_a + k_i/(-uv)).
+- N/(-R12) = n = n_a + 2 beta k_i/(-uv) = n_a + 2 beta (1/r - 1/r_a).
+- vv/(-uv) = (vv/(-uv))_a: the vertical component is purely active.
+- (ww - ww_a)/(uu - uu_a) = (1 - beta)/beta.
+
+Consistency for attached eddies: with l = kappa y' and a slowly varying k_a, int_y^delta dy'/y' gives
+k_i ~ ln(delta/y). This is Townsend's log law for uu and ww with vv flat, so it is not put in by hand.
+
+**Plane-shear kill (the entry condition).** In the channel log layer, n = n_a + (1/r - 1/r_a) with beta = 1/2.
+- Requirement: n in 2.6-2.8 needs k_i/(-uv) in [2.6 - n_a, 2.8 - n_a].
+- The sign of N is positive by construction: n_a > 0 from A1, and the k_i term is >= 0. Nothing is fitted.
+- Kills, each to be frozen before any data is read:
+  - KP1: with r_a and n_a from homogeneous-shear DNS and the measured r of the channel log layer, the predicted n
+    falls outside the measured n ± 0.15 at any channel Re station. This is data-only kinematics; the kernel is not
+    used.
+  - KP2: the same relation fails in Couette (its r is lower, so it predicts a higher n), again at ± 0.15.
+  - KP3: vv/(-uv) differs between channel and Couette in the band by more than 10% (A3 says vv is purely active,
+    so it must be the same in both).
+  - KP4: beta read from (ww - ww_a)/(uu - uu_a) is not the same within 25% in the channel and Couette.
+  - KP5 (kernel): C_i and c_l calibrated on one channel Re do not reproduce k_i_obs within 15% at the other channel
+    Re stations, in the pipe, and in Couette (blind) over y+ >= 30, 0.1 <= y/delta <= 0.9.
+- Ordering: KP1 to KP4 need no kernel and cost minutes, so they come first. KP5 only if all four survive.
+
+**Named risks.**
+- Channel centre: A3 makes vv purely active, so vv -> 0 where -uv -> 0. DNS has vv+ of about 0.5 at the centre.
+  Either the active part has its own transport (k_a not tied to -uv there), or the foundation fails at the centre.
+  This must be settled on paper before KP5 (no validity window allowed).
+- Mixing layer: there is no wall, so k_i = 0 and r = r_a. Data -uv/k of about 0.30-0.31 (a30) is consistent if r_a
+  is about 0.30; KP1 depends on that value.
+- Box independence: the Lee-Moser Couette 20pi and 100pi boxes agree in -uv/k (a30). The kernel is local in the
+  wall-normal direction only, so it predicts box independence; this is a consistency check, not a test.
 
 ---
 
