@@ -1,0 +1,20 @@
+I25 a-priori phi22: LES (split pressure-strain) vs model = Rotta slow (C1 1.8) + IP rapid (C2 0.6); LOC local, NL kernel Le = 0.52*0.23 k^1.5/eps with wall images
+  curved s 0.25 (x 1.710, s_act 0.250): phi22 LES 0.008142  LOC 0.02393 (e 1.08)  NL 0.02066 (e 0.93)  Le/d_w 0.13  windows ok True
+  curved s 0.50 (x 2.589, s_act 0.500): phi22 LES 0.003898  LOC 0.009549 (e 0.90)  NL 0.008242 (e 0.75)  Le/d_w 0.12  windows ok True
+  curved s 0.64 (x 3.082, s_act 0.640): phi22 LES 0.00372  LOC 0.007609 (e 0.72)  NL 0.006715 (e 0.59)  Le/d_w 0.12  windows ok True
+  curved s 0.96 (x 4.207, s_act 0.960): phi22 LES 0.003316  LOC 0.006019 (e 0.60)  NL 0.005252 (e 0.46)  Le/d_w 0.14  windows ok True
+  hill   s 0.25 (x 1.357, s_act 0.250): phi22 LES 0.02599  LOC 0.03814 (e 0.38)  NL 0.03238 (e 0.22)  Le/d_w 0.16  windows ok True
+  hill   s 0.50 (x 2.439, s_act 0.500): phi22 LES 0.01503  LOC 0.02142 (e 0.35)  NL 0.01914 (e 0.24)  Le/d_w 0.15  windows ok True
+  hill   s 0.64 (x 3.045, s_act 0.640): phi22 LES 0.01242  LOC 0.0185 (e 0.40)  NL 0.01652 (e 0.28)  Le/d_w 0.16  windows ok True
+  hill   s 0.96 (x 4.431, s_act 0.960): phi22 LES 0.005951  LOC 0.01119 (e 0.63)  NL 0.009923 (e 0.51)  Le/d_w 0.16  windows ok True
+
+LMK (information only; compared with its unsplit velocity-pressure-gradient term Pi22)
+  x/h 4: Pi22 0.00361  LOC 0.006439  NL 0.00627  Le/d_w 0.08
+  x/h 6: Pi22 0.002363  LOC 0.004288  NL 0.004085  Le/d_w 0.10
+
+median e over 8 crest stations: LOC 0.614  NL 0.485  (NL/LOC 0.79)
+  s 0.64 hill/curved phi22 per dU^2 S_p: LES 3.03  NL 2.23 (NL/LES 0.74)  LOC 2.21
+  s 0.96 hill/curved phi22 per dU^2 S_p: LES 2.13  NL 2.24 (NL/LES 1.05)  LOC 2.21
+
+VERDICT (kill overrides confirm): NL neither
+Caveats: eps is the budget remainder in both LES sets (enters Rotta and Lambda); thin-layer (y-only) kernel; single images; LES phi includes SGS effects only through the resolved field.
