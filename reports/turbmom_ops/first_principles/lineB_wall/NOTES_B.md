@@ -151,3 +151,52 @@ has equal `u` and `w`. The measured factor of two in favour of `u` cannot come o
 that prefer streamwise-elongated shapes, or a nonlinear term that is not a replacement by isotropic modes.
 The weak point named in the freeze (the window lies inside the birth envelope) is not the cause: the narrower
 birth gives 1.04.
+
+## LOOPB6: what should differ between wall flows (frozen d4f4285; `fpB6_flow_dependence.py/.log`)
+
+**Verdict as frozen: PASS.** Blind to the open-channel and Sillero boundary-layer rows, and to the variation with
+height in every set (only full-window medians had been seen). No model run, so no convergence check applies.
+
+Derived: the local operator in the log layer is the same in Couette, channel, pipe and boundary-layer flow, so the
+local model predicts the same `-uv/vv` in all of them (no bias, no ordering). Flows can differ only through eddies of
+size `delta`, whose `vv` and `-uv` at height `y` fall as `(y/delta)^2`; so differences must vanish toward the wall.
+
+| Flow (`Re_tau` >= 1900) | inner (`y+` >= 100, `y/delta` <= 0.06) | outer (`y/delta` 0.10 to 0.15) |
+|---|---|---|
+| Pipe (4 sets) | 0.735 | 0.699 |
+| Channel (3) | 0.749 | 0.734 |
+| Couette (1) | 0.752 | 0.751 |
+| Open channel (3, unused before) | 0.749 | 0.734 |
+| Boundary layer (1, unused before) | 0.733 | 0.703 |
+
+- B6-a: inner spread 2.5% (limit 3%). B6-b: inner spread 2.5% against outer 7.1% (limit: at most half).
+- So the flow dependence seen in LOOPB3 is an outer effect, as derived. But the common inner value is 0.744, which
+  is **6.6% above** the wall-free LOOP4 value 0.698. The "one-sided bias" of LOOPB3 is therefore mostly the local
+  state's own error (about +7%, the same in every flow), partly hidden in pipes and boundary layers by an outer
+  effect that lowers the ratio there. LOOP4's `vv` is too high or its `-uv` too low by about 7% in the log layer.
+- Limits: only one Couette and one boundary-layer set reach `Re_tau` 1900; the inner sub-window has 3 to 6 points
+  in the `Re_tau` 2000 sets; margin of B6-a is small (2.5 against 3). Unused sets, full window: open channel +4 to
+  +6.5%, Sillero boundary layer +0.5 to +1.8% (inside the LOOPB3 limit of 10%).
+
+## LOOPB5: births derived from the nonlinear term (frozen d4f4285; `fpB5_triad_births.py`): RUN NOT FINISHED
+
+No final verdict: the run was not finished at hand-over (10:51 UTC) and `fpB5_triad_births.log` is PARTIAL. What it
+had printed: T1 PASS (9.3e-3), T2 PASS (LOOP4 state recovered), and the base-grid scan over `s`, all 19 fixed points
+converged. Maximum growth at `s* = 1.2` (interior), growth rate 0.078, ratios 0.436, 0.243, 0.321, 0.039.
+- **B5-a will FAIL as frozen whatever the remaining checks give:** `-uv/q^2` = 0.039 against 0.139 (-72%), `vv` +29%,
+  `uu` -17%. No `s` on the grid gives `-uv/q^2` above 0.039. Births that inherit the parents' covariance through the
+  triangle destroy the shear stress and the growth (0.078 against 0.253 with isotropic births).
+- B5-b (wall foot), T3, T4 and the LOOPB4-operator variant had not printed. No number for the slope ratio exists.
+- Caution before naming the assumption: T1 tests the birth formula only on an isotropic population. A coding error
+  that shows only for anisotropic populations (index order in the second pairing, the direction bins near the poles)
+  is NOT excluded and must be checked by an independent evaluation of `F` for one anisotropic test population before
+  Q1/Q2 are blamed. If the code is right, the candidates are Q2 (equal-sided triangles for sheared modes) and Q3
+  (LOOP4 removal rate kept while the births changed); LOOP8's simpler form did not lose the stress (0.127).
+
+**LOOPB5 finished at 10:54 UTC; the log is now COMPLETE and supersedes the paragraph above. Verdict as frozen: FAIL**
+(B5-a FAIL, B5-b FAIL; T1-T3 pass, T4 fails: the refined grid picks `s* = 1.1`, not 1.2; refinement change 1.6%).
+- B5-a: `-uv/q^2` 0.039 (-72%), `vv` +29%, `uu` -17%, `ww` +12% against a 15% limit.
+- B5-b: foot ratio `ww/uu` 0.782 over the window (refined 0.788) against 0.465 (+68%, limit 30%). Isotropic births in
+  the same code give 1.009. So derived births move the ratio the right way (1.01 to 0.78; 0.55 at `s = 0.45`; 0.85 in
+  the LOOPB4 operator against 1.07) but not far enough, and at the price of losing the straight-shear state.
+- The possible coding error in `births` (above) is still unchecked; no assumption is named as broken until it is.
