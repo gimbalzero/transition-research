@@ -1,0 +1,85 @@
+Result 111: classification of Result 61's ZPG and APG cells with the interpolated edge read (R111.md frozen rules)
+base commit 39ff0f5a84ac181029787f44c915c13f6debf581; inputs: validation/turbmom_r111_{I0,I1,I2y,I2x,I2xy,I4y,Con,Coff}.json, validation/turbmom_r106_verdict.json, validation/turbmom_r106_R1.json
+values: C_f error % against the band (APG +-5% LES, ZPG +-3% DNS); d on 1 + e
+
+0. Stop rules
+   stop rule 1 (C-all option on vs option absent, same machine, bit for bit): 129/129 identical -> no leak
+   C-all against Result 106's committed R1 (report only, not the stop comparison): 129 cells, max relative difference 0.0e+00
+   stop rule 2 (I1 vs turbmom_r106_Rn.json, relative 1e-9): 34/34 within
+
+1. Per cell (values in % C_f error; shifts d in %; Vf' source: 'xy' = I2xy, else B' + (I2y - B') + (I2x - B'))
+| cell | I0 | B'=I1 | I2y | I2x | Vf' (src) | d(I1,I0) | d(I2y,B') | d(I2x,B') | d(Vf',B') | label | tags | notes | Vf' in band | committed | R106 label (tags) | R106 Vf | R106 Vf in band | I4y | d(I4y,I2y) | shrinks |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| zpg:1007 | -6.121 | -6.121 | -6.463 | -6.133 | -6.475 (sum) | +0.00% | -0.36% | -0.01% | -0.38% | CONVERGED' | - | - | no | -4.8% ✗ | CONVERGED (-) | -5.671 | no | -6.599 | -0.14% | yes |
+| zpg:1421 | -5.031 | -5.031 | -5.354 | -5.043 | -5.366 (sum) | +0.00% | -0.34% | -0.01% | -0.35% | CONVERGED' | - | - | no | -3.6% ✗ | CONVERGED (-) | -4.484 | no | -5.483 | -0.14% | yes |
+| zpg:2001 | -3.347 | -3.347 | -3.621 | -3.358 | -3.631 (sum) | +0.00% | -0.28% | -0.01% | -0.29% | CONVERGED' | - | - | no | -1.8% ✓ | CONVERGED (-) | -2.715 | yes | -3.746 | -0.13% | yes |
+| zpg:2537 | -2.236 | -2.236 | -2.506 | -2.246 | -2.516 (sum) | +0.00% | -0.28% | -0.01% | -0.29% | CONVERGED' | - | - | yes | -0.6% ✓ | CONVERGED (-) | -1.580 | yes | -2.627 | -0.12% | yes |
+| zpg:3032 | -1.647 | -1.647 | -1.927 | -1.657 | -1.937 (sum) | +0.00% | -0.28% | -0.01% | -0.29% | CONVERGED' | - | - | yes | -0.1% ✓ | CONVERGED (-) | -0.984 | yes | -2.045 | -0.12% | yes |
+| zpg:3274 | -1.126 | -1.126 | -1.395 | -1.135 | -1.404 (sum) | +0.00% | -0.27% | -0.01% | -0.28% | CONVERGED' | - | - | yes | +0.5% ✓ | CONVERGED (-) | -0.449 | yes | -1.510 | -0.12% | yes |
+| zpg:3626 | -0.989 | -0.989 | -1.255 | -0.997 | -1.264 (sum) | +0.00% | -0.27% | -0.01% | -0.28% | CONVERGED' | - | - | yes | +0.6% ✓ | CONVERGED (-) | -0.303 | yes | -1.369 | -0.12% | yes |
+| zpg:3969 | -0.542 | -0.542 | -0.779 | -0.550 | -0.788 (sum) | +0.00% | -0.24% | -0.01% | -0.25% | CONVERGED' | - | - | yes | +1.1% ✓ | CONVERGED (-) | 0.173 | yes | -0.893 | -0.11% | yes |
+| zpg:4061 | -0.424 | -0.424 | -0.695 | -0.433 | -0.704 (sum) | +0.00% | -0.27% | -0.01% | -0.28% | CONVERGED' | - | - | yes | +1.2% ✓ | CONVERGED (-) | 0.251 | yes | -0.807 | -0.11% | yes |
+| apg:b1n:600 | -19.502 | -19.502 | -20.292 | -19.505 | -20.295 (sum) | +0.00% | -0.98% | -0.00% | -0.99% | CONVERGED' | - | - | no | -17.6% ✗ | NOT CONVERGED (NODE) | -19.171 | no | -20.707 | -0.52% | yes |
+| apg:b1n:1500 | -5.314 | -5.314 | -5.761 | -5.312 | -5.759 (sum) | +0.00% | -0.47% | +0.00% | -0.47% | CONVERGED' | - | - | no | -2.9% ✓ | NOT CONVERGED (NODE) | -4.379 | yes | -5.984 | -0.24% | yes |
+| apg:b1n:1800 | -3.830 | -3.830 | -4.183 | -3.830 | -4.183 (sum) | +0.00% | -0.37% | -0.00% | -0.37% | CONVERGED' | - | - | yes | -1.4% ✓ | NOT CONVERGED (NODE) | -2.796 | yes | -4.363 | -0.19% | yes |
+| apg:b1n:2100 | -3.327 | -3.327 | -3.612 | -3.327 | -3.612 (sum) | +0.00% | -0.29% | -0.00% | -0.29% | CONVERGED' | - | - | yes | -0.9% ✓ | NOT CONVERGED (NODE) | -2.240 | yes | -3.759 | -0.15% | yes |
+| apg:b1n:2300 | -2.711 | -2.711 | -2.951 | -2.711 | -2.950 (sum) | +0.00% | -0.25% | +0.00% | -0.25% | CONVERGED' | - | - | yes | -0.3% ✓ | NOT CONVERGED (NODE) | -1.593 | yes | -3.078 | -0.13% | yes |
+| apg:b2n:600 | -24.192 | -24.192 | -25.221 | -24.195 | -25.224 (xy) | +0.00% | -1.36% | -0.00% | -1.36% | CONVERGED' | - | - | no | -22.0% ✗ | NOT CONVERGED (GRID-y NODE) | -23.935 | no | -25.736 | -0.69% | yes |
+| apg:b2n:1500 | -1.825 | -1.825 | -2.576 | -1.825 | -2.576 (sum) | +0.00% | -0.77% | -0.00% | -0.77% | CONVERGED' | - | - | yes | +1.3% ✓ | NOT CONVERGED (GRID-y NODE) | -0.753 | yes | -2.958 | -0.39% | yes |
+| apg:b2n:1800 | -0.528 | -0.528 | -1.097 | -0.529 | -1.097 (sum) | +0.00% | -0.57% | -0.00% | -0.57% | CONVERGED' | - | - | yes | +2.6% ✓ | NOT CONVERGED (NODE) | 0.719 | yes | -1.390 | -0.30% | yes |
+| apg:b2n:2100 | -0.488 | -0.488 | -0.917 | -0.488 | -0.917 (sum) | +0.00% | -0.43% | -0.00% | -0.43% | CONVERGED' | - | - | yes | +2.6% ✓ | NOT CONVERGED (NODE) | 0.866 | yes | -1.143 | -0.23% | yes |
+| apg:b2n:2300 | 1.114 | 1.114 | 0.777 | 1.114 | 0.777 (sum) | +0.00% | -0.33% | +0.00% | -0.33% | CONVERGED' | - | - | yes | +4.1% ✓ | NOT CONVERGED (NODE) | 2.473 | yes | 0.593 | -0.18% | yes |
+| apg:m13n:600 | -23.519 | -23.519 | -24.668 | -23.523 | -24.672 (xy) | +0.00% | -1.50% | -0.01% | -1.51% | CONVERGED' | - | - | no | -21.2% ✗ | NOT CONVERGED (GRID-y NODE) | -23.299 | no | -25.277 | -0.81% | yes |
+| apg:m13n:1500 | -4.330 | -4.330 | -4.728 | -4.331 | -4.728 (sum) | +0.00% | -0.42% | -0.00% | -0.42% | CONVERGED' | - | EDGE' | yes | -1.7% ✓ | NOT CONVERGED (NODE) | -3.205 | yes | -4.931 | -0.21% | yes |
+| apg:m13n:1800 | -4.343 | -4.343 | -4.624 | -4.343 | -4.624 (sum) | +0.00% | -0.29% | +0.00% | -0.29% | CONVERGED' | - | - | yes | -1.7% ✓ | NOT CONVERGED (NODE) | -3.129 | yes | -4.773 | -0.16% | yes |
+| apg:m13n:2100 | -4.015 | -4.015 | -4.219 | -4.015 | -4.220 (sum) | +0.00% | -0.21% | -0.00% | -0.21% | CONVERGED' | - | - | yes | -1.4% ✓ | NOT CONVERGED (NODE) | -2.743 | yes | -4.333 | -0.12% | yes |
+| apg:m13n:2300 | -4.815 | -4.815 | -4.972 | -4.815 | -4.972 (sum) | +0.00% | -0.16% | +0.00% | -0.16% | CONVERGED' | - | EDGE' | yes | -2.3% ✓ | NOT CONVERGED (NODE) | -3.529 | yes | -5.065 | -0.10% | yes |
+| apg:m16n:600 | -28.783 | -28.783 | -30.273 | -28.788 | -30.278 (xy) | +0.00% | -2.09% | -0.01% | -2.10% | NOT CONVERGED' | GRID-y' | - | no | -26.1% ✗ | NOT CONVERGED (GRID-y NODE) | -28.683 | no | -31.018 | -1.07% | yes |
+| apg:m16n:1500 | 0.913 | 0.913 | 0.174 | 0.912 | 0.173 (sum) | +0.00% | -0.73% | -0.00% | -0.73% | CONVERGED' | - | - | yes | +4.4% ✓ | NOT CONVERGED (GRID-y NODE) | 2.200 | yes | -0.202 | -0.38% | yes |
+| apg:m16n:1800 | 0.935 | 0.935 | 0.423 | 0.934 | 0.422 (sum) | +0.00% | -0.51% | -0.00% | -0.51% | CONVERGED' | - | - | yes | +4.3% ✓ | NOT CONVERGED (NODE) | 2.393 | yes | 0.161 | -0.26% | yes |
+| apg:m16n:2100 | 0.724 | 0.724 | 0.378 | 0.724 | 0.379 (sum) | +0.00% | -0.34% | +0.00% | -0.34% | CONVERGED' | - | - | yes | +4.0% ✓ | NOT CONVERGED (NODE) | 2.255 | yes | 0.195 | -0.18% | yes |
+| apg:m16n:2300 | -0.168 | -0.168 | -0.414 | -0.167 | -0.413 (sum) | +0.00% | -0.25% | +0.00% | -0.25% | CONVERGED' | - | - | yes | +2.9% ✓ | NOT CONVERGED (NODE) | 1.327 | yes | -0.547 | -0.13% | yes |
+| apg:m18n:600 | -28.857 | -28.857 | -30.212 | -28.863 | -30.218 (xy) | +0.00% | -1.90% | -0.01% | -1.91% | CONVERGED' | - | - | no | -26.3% ✗ | NOT CONVERGED (GRID-y NODE) | -28.675 | no | -30.916 | -1.01% | yes |
+| apg:m18n:1500 | 5.850 | 5.850 | 4.535 | 5.845 | 4.531 (xy) | +0.00% | -1.24% | -0.00% | -1.25% | CONVERGED' | - | EDGE' | yes | +10.4% ✗ | NOT CONVERGED (GRID-y NODE) | 7.259 | no | 3.861 | -0.64% | yes |
+| apg:m18n:1800 | 8.946 | 8.946 | 8.020 | 8.946 | 8.019 (sum) | +0.00% | -0.85% | -0.00% | -0.85% | CONVERGED' | - | - | no | +13.3% ✗ | NOT CONVERGED (GRID-y NODE) | 10.567 | no | 7.547 | -0.44% | yes |
+| apg:m18n:2100 | 9.808 | 9.808 | 9.176 | 9.808 | 9.175 (sum) | +0.00% | -0.58% | -0.00% | -0.58% | CONVERGED' | - | - | no | +13.9% ✗ | NOT CONVERGED (GRID-y NODE) | 11.548 | no | 8.855 | -0.29% | yes |
+| apg:m18n:2300 | 3.257 | 3.257 | 2.855 | 3.258 | 2.855 (sum) | +0.00% | -0.39% | +0.00% | -0.39% | CONVERGED' | - | - | yes | +6.7% ✗ | NOT CONVERGED (NODE) | 4.834 | yes | 2.652 | -0.20% | yes |
+
+2. Counts
+   all 34 cells: CONVERGED' 33, NOT CONVERGED' 1, NOT TESTED (KNOB) 0; Vf' in band 23/34; CONVERGED' and in band 23
+   ZPG (9): CONVERGED' 9, NOT CONVERGED' 0, NOT TESTED (KNOB) 0; Vf' in band 6/9; CONVERGED' and in band 6
+   APG (25): CONVERGED' 24, NOT CONVERGED' 1, NOT TESTED (KNOB) 0; Vf' in band 17/25; CONVERGED' and in band 17
+   the 16 APG committed passes R106 labelled NOT CONVERGED (R109's lost passes): CONVERGED' 16, NOT CONVERGED' 0, NOT TESTED (KNOB) 0; Vf' in band 15/16; CONVERGED' and in band 15
+   the 16 cells R106 tagged NODE only: CONVERGED' 16, NOT CONVERGED' 0, NOT TESTED (KNOB) 0; Vf' in band 14/16; CONVERGED' and in band 14
+   tag CAP': 0
+   tag GRID-y': 1 (apg:m16n:600)
+   tag GRID-x': 0
+   tag GRID-xy': 0
+   note EDGE': 3 (apg:m13n:1500, apg:m13n:2300, apg:m18n:1500)
+   cells with a loop at its R1 cap in I1/I2y/I2x/I2xy: 0
+   I4y (reported only): |d(I4y,I2y)| < |d(I2y,B')| in 34/34 cells
+
+3. Band membership of Vf' against the committed cell and against R106's Vf (node read)
+   zpg:2001: committed in -> Vf' out; R106 Vf in -> Vf' out
+   apg:b1n:1500: committed in -> Vf' out; R106 Vf in -> Vf' out
+   apg:m18n:1500: committed out -> Vf' in; R106 Vf out -> Vf' in
+   apg:m18n:2300: committed out -> Vf' in
+
+4. Stop rule 3 as ruling 3 (a report, not a stop): |d(Vf', Vf)| > 2%, Vf = R106's node-read final value; listed for the 9 ZPG cells (stop rule 3) and for every cell R106 labelled CONVERGED (ruling 3)
+   zpg:1007: Vf' -6.475285363658523 Vf -5.671171012725706 d -0.85% R106 CONVERGED
+   zpg:1421: Vf' -5.365848216280245 Vf -4.48429262288349 d -0.92% R106 CONVERGED
+   zpg:2001: Vf' -3.63083693646713 Vf -2.7145303587098657 d -0.94% R106 CONVERGED
+   zpg:2537: Vf' -2.515583255302256 Vf -1.57952342580292 d -0.95% R106 CONVERGED
+   zpg:3032: Vf' -1.9368127074031682 Vf -0.9839588989290937 d -0.96% R106 CONVERGED
+   zpg:3274: Vf' -1.404133642436567 Vf -0.44864361111133233 d -0.96% R106 CONVERGED
+   zpg:3626: Vf' -1.2638710813124399 Vf -0.3026278267492577 d -0.96% R106 CONVERGED
+   zpg:3969: Vf' -0.7877215308099372 Vf 0.17308328505716286 d -0.96% R106 CONVERGED
+   zpg:4061: Vf' -0.703561289104282 Vf 0.2507864269996718 d -0.95% R106 CONVERGED
+   flagged: 0
+
+5. Details per NOT CONVERGED' / NOT TESTED cell
+   apg:m16n:600: NOT CONVERGED' GRID-y'; I4y -31.01845945730981; cap loops: none
+
+6. Reported separately, NOT part of the verdict and NOT applied (R111.md): reading S for Result 61 if the interpolated read were the scored read
+   34 cells relabelled: pass iff CONVERGED', Vf' in band and no scorer * in I1 or I2y; other cells as R109
+   bl family 7/34 -> 23/34; total 26.7% -> 38.4% (families equally weighted; wall 20/26, free 1/11, sep 0/5 as R109)
