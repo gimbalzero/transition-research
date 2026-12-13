@@ -30,7 +30,7 @@ daily, on main). The old `tests.yml` is removed.
 | integrity | not skipped | `tools/check_repo.py`: hard rules, derived files current (README progress block, blame.md), agent parity; `tools/check_claims.py` (claims files against their evidence, [design](claims/README.md)); byte-compile |
 | tests-turbmom | turbmom side changed | pytest without the hyptran test files, pinned env |
 | tests-hyptran | hyptran side changed, or data/environment/CI changed | the hyptran test files |
-| verify-logs | a `validation/turbmom*` file changed | `verify_logs.py --changed BASE --shard I/4` on four runners (every changed log is replayed; the split only makes slow logs fit the job limit). Per-script limit 12000 s |
+| verify-logs | a `validation/turbmom*` file changed | `verify_logs.py --changed BASE --lane NAME` on four pools and eight dedicated R106 runners. Per-script limit 19800 s |
 | lean | not skipped | Installs Lean 4.19.0 and runs `tools/check_claims.py --lean`: every Lean theorem a claims file cites must compile, and, for files that do not set out to deceive (see the threat model in claims/README.md), have no `sorry` and no axioms beyond the standard three, with compiler trust only where declared; it also runs the checker's own tests against the judge's adversarial Lean files |
 | gate | always | **the one check to read**: red if any job failed or was cancelled; skipped jobs are fine |
 
@@ -56,8 +56,13 @@ daily, on main). The old `tests.yml` is removed.
 | canary | turbmom tests with the newest numpy/scipy, unpinned. It checks exact drift reporting against installed versions. All other jobs require exact pins. The canary informs and never blocks. |
 | report | scheduled runs only: opens or updates one issue labelled `ci-nightly` when full-tests or replay fail, and closes it on recovery |
 
-The replay is the expensive part: 207 scripts, about 30 per night, capped at 340 minutes. The first runs measure its
-real cost. If it is too high, raise the shard count.
+The rotation job chooses the shard once. Push and nightly then use the same disjoint
+partition. Each of the eight R106 numerical configurations starts four workers and
+gets a dedicated runner. Two concurrent configurations exceeded 12000 s on main
+(49046178290) and nightly (49048190530). Allow 19800 s within the 340 minute job.
+Four other runners share the remaining scripts. Every lane must succeed.
+The R27 duct script now regenerates its centre values and the historical reference
+notes that were previously only appended to the archived log.
 
 ## Rules for sessions
 - **A red gate on main stops the line.** The parent fixes it before merging anything else. A failure is fixed,

@@ -1,5 +1,30 @@
 # Coordinator handover
 
+## CI recovery checkpoint, 2026-12-13 07:15 UTC
+
+**Integrations stopped.** Gates 49046178290 and 49058023698 failed on R106 R1, R2y and R5 timeouts.
+Nightly 49048190530 failed on R5 time and a missing R27 footer. Issue #9 is open.
+Main 955e81c gives each large audit configuration a dedicated runner and restores the full duct output.
+The original R27 log passed locally, as did 18 CI tests and repository integrity.
+Check the latest main gate containing 955e81c. An older run on 1d36e73 uses the old limits.
+Nightly dispatches 49080753978, 49080789447 and 49080791414 cover 4/7 plus the current
+positions of R5 and R27 (0/7 and 1/7). Confirm those jobs before closing #9. No green claim yet.
+
+The workspace stopped mid-replay. After CI recovery use fresh pinned worktrees and capture
+stdout to durable logs with exit codes. No local replay process remained at this checkpoint.
+
+- Wildcard and stability code unchanged at the tips below. Re-run a36 with at least 12000 s,
+  retaining all output for comparison of the timed kernel rows. Run S9 selfcheck, all CASE VARIANT
+  rows of s9_runs.log in order, then verdict. Only two S9 rows completed before interruption.
+- D54 integrated pytest was interrupted. Repeat both logs and pytest on e7a281e.
+- R111 at 5e02b81 passed Coff, I0, I1, I2x and I2y on Python 3.12.14 with numpy 2.5.3,
+  scipy 1.18.1 and sympy 1.14.0. Recheck at b3b7d79 including Con, I2xy, I4y and verdict.
+  R112 reached 885b2ae without a final report. No R112 replay certified. Audit before any rescore.
+- The native hill screen reached only a=3 on both strides. Finish both sharpnesses from
+  the public NASA source per dense.md before drawing conclusions. The tenth review remains due.
+  Include a proposal for separate stress-profile and drag scores on one unseen flow with a fixed rule.
+- Owner sandbox commits are separate. No changes to scoring or judged line status.
+
 ## Coordinator checkpoint, 2026-12-13 02:45 UTC
 
 The working score is 30.5% under R109, held-out 1/8. No upward movement. Check CI first. Main gate 49046178290 and nightly 49048190530 still running at this checkpoint. Issue #9 stays open until green. The floating canary reported package drift as a failure before 35fd99e. Its fix still needs confirmation in CI.

@@ -67,3 +67,17 @@ def test_floating_canary_reports_drift(monkeypatch):
     monkeypatch.setattr(sys.modules[__name__], "version", fake)
     assert any(item.startswith("numpy 99.0 installed") for item in V.pin_mismatches())
     test_pinned_environment_is_installed()
+
+
+def test_ci_lanes_cover_selected_logs_once():
+    scripts = V.all_scripts()
+    for selected in [scripts, [], scripts[:5]] + [V.shard(scripts, f"{i}/7") for i in range(7)]:
+        lanes = V.replay_lanes(selected)
+        assert sorted(s for group in lanes.values() for s in group) == sorted(selected)
+        for name in V.AUDITS:
+            script = f"validation/turbmom_r106_{name}.py"
+            assert lanes[name] == ([script] if script in selected else [])
+    for workflow in ("ci", "nightly"):
+        source = (V.ROOT / ".github/workflows" / f"{workflow}.yml").read_text()
+        assert "lane: [" + ", ".join(V.LANES) + "]" in source
+        assert '--lane "${{ matrix.lane }}"' in source

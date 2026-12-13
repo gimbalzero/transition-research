@@ -223,12 +223,32 @@ def shard(scripts, spec):
     return [s for k, s in enumerate(sorted(scripts)) if k % n == i]
 
 
+# One four-process audit per runner. Partition *after* selecting the
+# changed set or rotating shard so no script migrates to a different day.
+AUDITS = ("R0", "R1", "R2x", "R2xy", "R2y", "R5", "Rn", "Rw")
+LANES = ("pool0", "pool1", "pool2", "pool3", *AUDITS)
+
+
+def replay_lanes(scripts):
+    lanes = {key: [] for key in LANES}
+    dedicated = {f"turbmom_r106_{key}.py": key for key in AUDITS}
+    ordinary = 0
+    for script in sorted(scripts):
+        key = dedicated.get(Path(script).name)
+        if key is None:
+            key = f"pool{ordinary % 4}"
+            ordinary += 1
+        lanes[key].append(script)
+    return lanes
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scripts", nargs="*")
     ap.add_argument("--changed", metavar="BASE")
     ap.add_argument("--all", action="store_true", help="every validation script with a committed log")
     ap.add_argument("--shard", metavar="I/N", help="keep only shard I of N of the selected scripts (nightly rotation)")
+    ap.add_argument("--lane", choices=LANES, help="CI runner within the selected set")
     ap.add_argument("--timeout", type=int, default=3600)
     ap.add_argument("--jobs", type=int, default=1,
                     help="run this many scripts at once, each in its own temporary git worktree (default 1). "
@@ -239,6 +259,9 @@ def main():
     if a.shard:
         scripts = shard(scripts, a.shard)
         print(f"shard {a.shard}: {len(scripts)} scripts")
+    if a.lane:
+        scripts = replay_lanes(scripts)[a.lane]
+        print(f"lane {a.lane}: {len(scripts)} scripts")
     if not scripts:
         print("nothing to verify")
         return 0
