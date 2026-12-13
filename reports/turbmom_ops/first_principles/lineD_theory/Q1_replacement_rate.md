@@ -67,7 +67,7 @@ at the energy-containing scale by dimensional necessity.
 **A6 [numbers] LOOPD2 outcome (invasion test, coupling form): FAIL as frozen, on self-check C1; the statement itself
 lands on the edge of its tolerance.**
 - C1 (`lambda(s|s) = 2(-uv/q^2)` within 1% at every converged `s`): **FAIL**, largest difference 21%, at `s = 4.0`.
-  It holds to 0.25% or better for `s <= 1` and degrades steadily above (0.4% at 1.25, 2% at 2, 9% at 3). The exact
+  It holds to 0.25% or better for `s <= 1` and degrades steadily above (0.4% at 1.25, 1.7% at 2, 7% at 3). The exact
   identity A2 is violated by the computation at large `s`; the likely cause (not tested) is that 1500 steps
   under-resolve lifetimes of order `1/(3 s n.Rhat.n)`. C2 PASS (`s* = 0.45`, `lambda = 0.2531`), C3 PASS (0.4991 vs
   0.4986), `b(s)` crosses the diagonal exactly once.
