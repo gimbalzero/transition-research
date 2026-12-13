@@ -1,0 +1,11 @@
+c: 0.26966 at a* = kx/k = 0.590, Floquet exponent 0.00  (24 modes: 0.26966 at 0.590, 0.00)
+c converged: PASS
+   growth rate by Floquet exponent (48 modes): mu 0.0: 0.2697, mu 0.1: 0.2547, mu 0.3: 0.1549, mu 0.5: 0.1247
+g = (2/pi) a*/sqrt(a*^2+1) = 0.3235;  sigma/S = alpha/g - g = 1.2221
+P1  -uv/uu = 1.222
+P2   vv/uu = 1.889
+realisable (sigma > 0 and uv^2 <= uu vv): True  (uv^2/(uu vv) = 0.791)
+P3  kappa*b = 5.010 (not scored); with kappa 0.39: b = 12.85, lambda_z/y = 0.49
+measured (channel 5200, 133 points, y+ 217-780): -uv/uu = 0.183, vv/uu = 0.250, ww/uu = 0.407
+P1 error +568%, P2 error +655% (criterion: both within 25%)
+VERDICT: FAIL (this three-rate version of the loop is dead)

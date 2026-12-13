@@ -44,3 +44,21 @@ Run each script with the pinned interpreter; each exits non-zero on any FAIL and
 Orszag (1971) J. Fluid Mech. 50, 689 (eigenvalue). Bamieh & Dahleh (2001) Phys. Fluids 13, 3258 (energy scaling).
 Trefethen (2000) Spectral Methods in MATLAB (collocation matrices). Farrell & Ioannou (1993) Phys. Fluids A 5, 2600
 (stochastic forcing of the linearised equations). Lee & Moser (2015, 2018) DNS as cited in the data directories.
+
+## Loop conjecture, three-rate version: FAIL (2026-12-13)
+
+Frozen in `LOOP_FREEZE.md` (c48eaea) before computing; numbers in `fp4_loop_numbers.py/.log` (the script exits
+non-zero by design because the frozen criterion fails).
+
+- Computed: `c = 0.2697` at `a* = 0.59` (fundamental mode), `g = 0.3235`, `sigma/S = 1.222`.
+- Predicted `-uv/uu = 1.22`, `vv/uu = 1.89`. Measured in the log layer of the channel at Re_tau 5200: 0.183 and 0.250.
+  Errors +568% and +655% against a 25% criterion.
+- `kappa b = 5.0` (not scored).
+
+Assumption that broke (diagnosis made after the numbers, so it is a reading, not a test): the structure, not only
+the values. Matching both measured ratios inside the three equations would need `g = 1.18` and `alpha = 1.62`; a
+fraction above 1 is impossible. The model lets the streak lose energy only by hand-over and lets the stress decay
+only at `sigma + gamma`; no choice of its rates reproduces a flow in which `uu` is four times `vv`.
+
+This does not test the two-point form `L R + R L^H = -N`, the even-split claim for the slow pressure term, or any
+version with direct dissipation of the streak.
