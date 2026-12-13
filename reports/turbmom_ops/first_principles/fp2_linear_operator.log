@@ -1,0 +1,11 @@
+V Orszag eigenvalue: PASS c = 0.23752649 + 0.00373967i
+L couette: Lyapunov residual, Hermitian, positive: PASS (residual 8.4e-11, asymmetry 1.5e-14, smallest eigenvalue 5.33e-08)
+   couette: energy split uu : vv : ww = 0.732 : 0.013 : 0.255
+L poiseuille: Lyapunov residual, Hermitian, positive: PASS (residual 7.3e-11, asymmetry 1.6e-15, smallest eigenvalue 5.33e-08)
+   poiseuille: energy split uu : vv : ww = 0.754 : 0.024 : 0.222
+B couette: production - dissipation + input -> 0 as the grid is refined: PASS (residual / input at N = 48, 64, 96, 128: 5.6e-05, 3.2e-05, 1.4e-05, 7.9e-06; at N = 128 production 10.38709, dissipation 11.04847, input 0.66138)
+B poiseuille: production - dissipation + input -> 0 as the grid is refined: PASS (residual / input at N = 48, 64, 96, 128: 5.6e-05, 3.2e-05, 1.4e-05, 7.8e-06; at N = 128 production 4.00796, dissipation 4.66933, input 0.66138)
+M ensemble energy = moment-equation energy: PASS (ensemble 277.9182, moment equation of the same scheme 279.4353, ratio 0.995; 4000 members, 1067 steps; continuous-time value 292.0440, time-step bias -4.3%)
+S couette: kx = 0, kz = 2: energy of v, w = c Re; energy of u = f Re + g Re^3: PASS (two-term form fixed at Re 250 and 2000 predicts Re 500 and 1000 to 9.4e-12; v, w linear to 1.3e-10; uu/(vv+ww) = 135 at Re 250, 8521 at Re 2000)
+S poiseuille: kx = 0, kz = 2: energy of v, w = c Re; energy of u = f Re + g Re^3: PASS (two-term form fixed at Re 250 and 2000 predicts Re 500 and 1000 to 1.2e-11; v, w linear to 6.4e-11; uu/(vv+ww) = 25 at Re 250, 1516 at Re 2000)
+ALL PASS

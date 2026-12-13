@@ -1,0 +1,14 @@
+A0 continuity of the mode: PASS 
+A1 <(u'.grad)u'>_x = d<u'_x v'>/dy: PASS 
+A2 <(u'.grad)u'>_y = d<u'_y v'>/dy: PASS 
+A3 <(u'.grad)u'>_z = d<u'_z v'>/dy: PASS 
+A4 the average of each fluctuation component is zero: PASS 
+B0 curl A is divergence-free: PASS 
+B1 u.(u.grad)u = div(|u|^2 u / 2): PASS 
+B2 u.grad p = div(p u): PASS 
+C1 div[(u.grad)u] = 2 U' dv'/dx + d_i d_j(u'_i u'_j): PASS (so laplacian(p)/rho = -[that]; the first source is linear in u')
+D1 P_11 = -2 R_12 U': PASS 
+D2 P_22 = P_33 = 0: PASS 
+D3 P_12 = -R_22 U': PASS (the shear stress is produced from <v'v'>, which the mean gradient does not feed)
+E1 dR/dt = L R + R L^T + B B^T (closed at second order): PASS 
+ALL PASS

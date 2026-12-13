@@ -1,0 +1,46 @@
+# First-principles walk: what is machine-checked (owner sandbox, 2026-12-13)
+
+Status: exploration with the owner, outside the lines. Nothing here is a law, a result or scoreboard evidence. The
+numbers from the linear model are screen-grade. The checks confirm known mathematics; none is new physics.
+
+Run each script with the pinned interpreter; each exits non-zero on any FAIL and has its `.log` beside it.
+
+| Step of the derivation | Check | Script | Outcome |
+|---|---|---|---|
+| 1. Averaging the Navier-Stokes equations leaves exactly one extra term, the divergence of `<u'u'>` | A0-A4 (symbolic, one Fourier mode with free shapes) | `fp1_exact_identities.py` | exact |
+| 2. The nonlinear term and the pressure move fluctuation energy but create none | B0-B2 (symbolic, divergence-free field from a vector potential) | `fp1` | exact |
+| 3. The pressure obeys a Poisson equation with a part linear in the mean shear (non-local) | C1 (symbolic) | `fp1` | exact |
+| 4. In parallel shear the mean gradient feeds only `uu`; `vv` and `ww` get nothing directly | D1-D3 (symbolic) | `fp1` | exact |
+| 5. A linear system driven by white noise closes at second moments: `dR/dt = L R + R L^T + B B^T` | E1 (symbolic); M (4000-member ensemble against the moment equation, energy ratio 0.995) | `fp1`, `fp2` | exact; ensemble within sampling error |
+| 6. The same on the real linearised operator (Orr-Sommerfeld and Squire) | V (Orszag's eigenvalue to 8 digits); L (Lyapunov residual 1e-10, covariance positive) | `fp2_linear_operator.py` | pass |
+| 7. In that linear system the energy budget is production - dissipation + input = 0; mean advection and pressure do no net work | B (resolution study, residual 8e-6 of the input at N = 128, falling with N) | `fp2` | pass to the stated tolerance; convergence is algebraic, not machine precision |
+| 8. The exact mean-momentum and energy statements hold in real turbulence | total stress and `k`-budget integrals, channel Re_tau 1000 and 5200, Couette 500 (two boxes); worst residual 0.23%, dissipation/production 0.9993-0.9997 | `fp3_dns_exact.py` | pass (tolerance 2%) |
+| 9. Structureless (white) forcing with molecular viscosity is the wrong guess for the nonlinear term | S: at `kx = 0` the energy of `u` grows as `Re^3`, of `v`, `w` as `Re` (exact two-term form to 1e-11); `uu/(vv+ww)` reaches 8521 (Couette) at Re 2000 | `fp2` | pass; reproduces Bamieh & Dahleh (2001) |
+
+## What this establishes
+
+- The chain is: exact equations -> one unknown one-point term -> its two-point parent `R(x, x')` obeys
+  `L R + R L^H = -N`, where `L` is known from the mean flow and `N` is the two-point statistic of the nonlinear term.
+  Everything in `L` is verified here. All of the missing information is in `N`.
+- `N` is constrained exactly by: no net energy (step 2), `R` positive (step 6), and the mean being the one `R` itself
+  sustains (step 8). These constraints do not determine `N`.
+- The simplest `N` (white, with only molecular damping) fails by orders of magnitude and in a known way (step 9).
+
+## What is not checked
+
+- No check uses the measured `N`. The committed DNS sets hold one-point statistics only; `N` needs two-point or
+  spectral data, which we do not have.
+- Component budgets (`uu`, `vv`, `ww` separately) are not committed for the channel, so step 4 is checked on paper
+  only, not against data.
+- Step 7's first attempt failed: with white forcing the input per mode is unbounded and the budget cannot converge,
+  and the wall condition `dv/dy = 0` is enforced only inside the fourth-derivative matrix, so convergence is
+  algebraic. The check was rewritten as a resolution study with smooth, wall-vanishing forcing; the looser form of
+  the claim is what is recorded.
+- Step 9's first attempt (a single power-law fit) failed for Poiseuille flow (exponent 2.97): the energy of `u` is
+  `f Re + g Re^3`, not a pure cube. The check now tests that exact two-term form.
+
+## Sources
+
+Orszag (1971) J. Fluid Mech. 50, 689 (eigenvalue). Bamieh & Dahleh (2001) Phys. Fluids 13, 3258 (energy scaling).
+Trefethen (2000) Spectral Methods in MATLAB (collocation matrices). Farrell & Ioannou (1993) Phys. Fluids A 5, 2600
+(stochastic forcing of the linearised equations). Lee & Moser (2015, 2018) DNS as cited in the data directories.

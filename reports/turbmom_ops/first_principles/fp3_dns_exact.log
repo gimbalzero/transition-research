@@ -1,0 +1,17 @@
+channel 1000 (points 256, Re_tau 1001)
+  T total stress: max |residual| 3.90e-04, rms 1.61e-04 (wall units)
+  K integrals over the half layer, as a fraction of the integrated production: turbulent transport -3.33e-04, pressure transport +4.14e-05, viscous transport +1.43e-04, dissipation/production 0.9997; pointwise balance max 9.0e-05
+  PASS (tolerance 2% of the wall stress or of the integrated production)
+channel 5200 (points 768, Re_tau 5186)
+  T total stress: max |residual| 2.33e-03, rms 1.61e-03 (wall units)
+  K integrals over the half layer, as a fraction of the integrated production: turbulent transport -9.21e-05, pressure transport -5.48e-06, viscous transport +1.37e-04, dissipation/production 0.9993; pointwise balance max 2.9e-05
+  PASS (tolerance 2% of the wall stress or of the integrated production)
+Couette 500, box 20pi (points 128, Re_tau 503)
+  T total stress: max |residual| 1.38e-03, rms 7.23e-04 (wall units)
+  K integrals over the half layer, as a fraction of the integrated production: turbulent transport -7.52e-04, pressure transport +1.57e-04, viscous transport +3.47e-04, dissipation/production 0.9995; pointwise balance max 2.0e-05
+  PASS (tolerance 2% of the wall stress or of the integrated production)
+Couette 500, box 100pi (points 128, Re_tau 501)
+  T total stress: max |residual| 6.28e-04, rms 3.54e-04 (wall units)
+  K integrals over the half layer, as a fraction of the integrated production: turbulent transport -7.09e-04, pressure transport +1.46e-04, viscous transport +3.43e-04, dissipation/production 0.9997; pointwise balance max 1.2e-05
+  PASS (tolerance 2% of the wall stress or of the integrated production)
+ALL PASS

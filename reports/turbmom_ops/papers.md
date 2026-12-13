@@ -80,6 +80,7 @@ Columns:
 | Balakumar2013 | Balakumar, P., Rubinstein, R. & Rumsey, C. L. (2013). DNS, enstrophy balance, and the dissipation equation in a separated turbulent channel flow. AIAA paper 2013-2723 | doi? | data/periodic_hill_balakumar2015_dns (source README) | wanted |
 | Balakumar2015 | Balakumar, P. (2015). DNS/LES simulations of separated flows at high Reynolds numbers. AIAA paper 2015-2783 | 10.2514/6.2015-2783 ; https://tmbwg.github.io/turbmodels/Other_DNS_Data/2dhill_periodic_compress.html | data/periodic_hill_balakumar2015_dns; separated_data_survey | wanted (open NTRS copy not checked) |
 | Baltzer2020 | Baltzer, J. R. & Livescu, D. (2020). J. Fluid Mech. 900. details? | doi? | wanted (data/free_shear_r85 README; R85) | ? |
+| BamiehDahleh2001 | Bamieh, B. & Dahleh, M. (2001). Energy amplification in channel flows with stochastic excitation. Phys. Fluids 13, 3258-3269 | 10.1063/1.1398044 | first_principles/fp2 (Re and Re^3 energy scaling at kx = 0; paper not opened) | wanted |
 | Bardina1997 | Bardina, J. E., Huang, P. G. & Coakley, T. J. (1997). Turbulence modeling validation, testing, and development. NASA TM-110446 (NTRS 19970017828) | https://ntrs.nasa.gov/citations/19970017828 | R78 (model performance in free shear flows) | ? |
 | Barros2018 | Barros, J. M., Schultz, M. P. & Flack, K. A. (2018). Measurements of skin-friction of systematically generated surface roughness. Int. J. Heat Fluid Flow | 10.1016/j.ijheatfluidflow.2018.04.015 | data/rough_wall_transitional (fig. 3 digitised, table 1); R49 | ? |
 | Batchelor1962 | Batchelor & Gill (1962), stability of the far jet. details? | doi? | R69 | ? |
@@ -185,6 +186,7 @@ Columns:
 | Fabris1981 | Fabris, G., Harsha, P. T. & Edelman, R. B. (1981). Multiple-scale turbulence modeling of boundary layer flows for scramjet applications. NASA CR-3433 | https://ntrs.nasa.gov/citations/19810014878 | prior_art (I19): HLS equations and constants; round jet | open NTRS (upload) |
 | FangWang2024 | Fang, X. & Wang, Z. (2024). On the low-frequency flapping motion in flow separation. J. Fluid Mech. 984, A76 | 10.1017/jfm.2024.280 | prior_art (nonlocal-uv-over-v2): abstract only | ? |
 | FaresSchroder2002 | Fares, E. & Schröder, W. (2002). A differential equation for approximate wall distance. Int. J. Numer. Methods Fluids 39, 743-762 | none found | prior_art (elliptic blocking field): geometry-only wall distance; not read | wanted |
+| FarrellIoannou1993 | Farrell, B. F. & Ioannou, P. J. (1993). Stochastic forcing of the linearized Navier-Stokes equations. Phys. Fluids A 5, 2600-2609 | 10.1063/1.858894 | first_principles NOTES (named only; not opened) | wanted |
 | Fekete1970 | Fekete (1970), co-flowing jet. details? | doi? | named in D19 literature check; not obtained | ? |
 | Fiorini2017 | Fiorini, T. (2017). PhD thesis, University of Bologna (CICLoPE pipe). details? | doi? | wanted (R77) | ? |
 | Flack2010 | Flack, K. A. & Schultz, M. P. (2010). Review of hydraulic roughness scales in the fully rough regime. J. Fluids Eng. 132, 041203 | 10.1115/1.4001492 | wanted (data/rough_wall, data/rough_wall_transitional) | Drive (owner upload 2026-12-11) |
@@ -403,6 +405,7 @@ Columns:
 | Orlandi1997 | Orlandi & Fatica (1997), cylindrical-coordinate solver. details? | doi? | data/rotating_pipe_dns README (solver reference) | ? |
 | Orlandi2025 | Orlandi, P., Soldati, G. & Pirozzoli, S. (2025). Effects of curvature on turbulent flow in concentric annuli and curved channels. J. Fluid Mech. 1009, A29 | 10.1017/jfm.2025.238 | data/annulus_dns; R25, R26, R35, R38, R46, R87, R90, R92, R93, R96 | ? |
 | Orszag1970 | Orszag, S. A. (1970). Analytical theories of turbulence. J. Fluid Mech. 41, 363-386 | https://doi.org/10.1017/S0022112070000642 | prior_art (phase import, claim B); abstract only | wanted |
+| Orszag1971 | Orszag, S. A. (1971). Accurate solution of the Orr-Sommerfeld stability equation. J. Fluid Mech. 50, 689-703 | 10.1017/S0022112071002842 | first_principles/fp2 (reference eigenvalue, quoted as widely reproduced; paper not opened) | wanted |
 | OrszagBissonnette1967 | Orszag, S. A. & Bissonnette, L. R. (1967). Dynamical properties of truncated Wiener-Hermite expansions. Phys. Fluids 10, 2603-2613 | https://doi.org/10.1063/1.1762082 | prior_art (phase import, claim B); abstract only | wanted |
 | Oster1977 | Oster et al. (1977), forced mixing layer (flapping ribbon). details? | doi? | R78 (quoted) | ? |
 | Oster1982 | Oster, D. & Wygnanski, I. (1982). J. Fluid Mech. 123, 91–130 (AGARD SHL03). details? | doi? | data/free_shear_r85 (oster1982_shl03); R70, R85 | ? |
@@ -480,6 +483,7 @@ Columns:
 | Tissot2022 | Tissot, G., Cavalieri, A. V. G. & Mémin, E. (2022). Input-output analysis of the stochastic Navier-Stokes equations: application to turbulent channel flow. Preprint | arXiv:2207.12444 | prior_art (I24); read §§1-3 | ? |
 | TMRconvdiv | NASA TMR, "DNS: 2-D Converging-Diverging Channel, Re=12600" (data provided by J.-P. Laval) | https://tmbwg.github.io/turbmodels/Other_DNS_Data/conv-div-channel12600.html | data/convdiv_channel_laval_dns | n/a (data) |
 | Townsend1961JFM | Townsend, A. A. (1961). Equilibrium layers and wall turbulence. J. Fluid Mech. 11, 97-120 | 10.1017/S0022112061000883 | prior_art (wildcard active/inactive); abstract only | wanted |
+| Trefethen2000 | Trefethen, L. N. (2000). Spectral Methods in MATLAB. SIAM | 10.1137/1.9780898719598 | first_principles/fp2 (Chebyshev collocation and clamped fourth derivative; book not opened) | wanted |
 | Troutt1984 | Troutt, T. R., Scheelke, B. & Norman, T. R. (1984). Organized structures in a reattaching separated flow field. J. Fluid Mech. 143, 413–427 (abstract only) | doi? | prior_art (stability attempt 2, KH width) | wanted |
 | Tucker2003 | Tucker, P. G. (2003). Differential equation-based wall distance computation for DES and RANS. J. Comput. Phys. 190, 229-248 | none found | prior_art (elliptic blocking field): geometry-only wall distance; not read | wanted |
 | TuckerReynolds1968 | Tucker, H. J. & Reynolds, A. J. (1968). The distortion of turbulence by irrotational plane strain. J. Fluid Mech. 32, 657-673 | https://doi.org/10.1017/S0022112068000947 | prior_art (wildcard-a32): abstract | wanted (thesis open at escholarship.mcgill.ca) |
