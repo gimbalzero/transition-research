@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,runpy; sys.path.insert(0,'.'); runpy.run_path('r1_manufactured.py', run_name='__main__')
+                                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "r1_manufactured.py", line 202, in <module>
+    main()
+    ~~~~^^
+  File "r1_manufactured.py", line 175, in main
+    res[("C", v)] = coleman(v, 1, rng)
+                    ~~~~~~~^^^^^^^^^^^
+  File "r1_manufactured.py", line 151, in coleman
+    cells, _ = CM.coleman_cells(P, s, 5, xcf, cf, d995)
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/transition-research/reports/turbmom_ops/lines/cleanslate/r108/common.py", line 100, in coleman_cells
+    xsep, xre = xcf[down[0]], xcf[up[-1]]
+                    ~~~~^^^
+IndexError: index 0 is out of bounds for axis 0 with size 0
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1
+# SCREEN-GRADE (cleanslate sketch lane); never a result, never evidence for a law
+# sympy 1.14.0; R108 R1: manufactured fields on the real layouts (only layouts are read)
+   [C3 diagnostic a=3 shear: median error against exact: stress route 0.0046, vorticity route 0.1059]
+   [C3 diagnostic a=3 recirc: median error against exact: stress route 0.0086, vorticity route 0.1134]
+hills a=3 E1 s=1: shear: E_noise 0.1038 (cases 29)  recirc: E_noise 0.1143 (cases 28)
+hills a=3 E2 s=1: shear: E_noise 0.4715 (cases 29)  recirc: E_noise 0.3303 (cases 29)
+hills a=3 E3 s=1: shear: E_noise 0.7343 (cases 29)  recirc: E_noise 0.8293 (cases 28)
+   [C3 diagnostic a=8 shear: median error against exact: stress route 0.0579, vorticity route 0.3467]
+   [C3 diagnostic a=8 recirc: median error against exact: stress route 0.0101, vorticity route 0.0603]
+hills a=8 E1 s=1: shear: E_noise 0.2878 (cases 2)  recirc: E_noise 0.0560 (cases 13)
+hills a=8 E2 s=1: shear: E_noise 0.5892 (cases 21)  recirc: E_noise 0.5077 (cases 20)
+hills a=8 E3 s=1: shear: E_noise 0.7658 (cases 2)  recirc: E_noise 0.4974 (cases 13)
+   [C3 diagnostic shear: no cases]
+   [C3 diagnostic a=8 recirc: median error against exact: stress route 0.0126, vorticity route 0.2914]
+hills a=8 E1 s=2: shear: E_noise nan (cases 0)  recirc: E_noise 0.2867 (cases 3)
