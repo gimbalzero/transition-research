@@ -23,3 +23,15 @@ Re 2000 N 128 ngeo 16: Re_tau 2004.3, Lyapunov residual 4.1e-12
   y/h 0.0152 y+   30.6: a_uv 0.2506 m_uv 3.207 | a_vv 0.398 m_vv 6.22 a_uu 0.342 m_uu 4.86 -uv/vv 0.143
   y/h 0.0202 y+   40.4: a_uv 0.2588 m_uv 3.867 | a_vv 0.401 m_vv 7.86 a_uu 0.362 m_uu 6.68 -uv/vv 0.103
   y/h 0.0300 y+   60.1: a_uv 0.2896 m_uv 3.365 | a_vv 0.417 m_vv 10.44 a_uu 0.449 m_uu 10.28 -uv/vv 0.067
+Re 2000 N 128 ngeo 32: Re_tau 2004.3, Lyapunov residual 4.1e-12
+  y/h 0.0072 y+   14.4: a_uv 0.2323 m_uv 2.627 | a_vv 0.391 m_vv 3.39 a_uu 0.237 m_uu 2.22 -uv/vv 0.492
+  y/h 0.0099 y+   19.9: a_uv 0.2217 m_uv 2.851 | a_vv 0.400 m_vv 4.41 a_uu 0.279 m_uu 2.91 -uv/vv 0.282
+  y/h 0.0152 y+   30.6: a_uv 0.2514 m_uv 3.218 | a_vv 0.398 m_vv 6.33 a_uu 0.343 m_uu 4.86 -uv/vv 0.141
+  y/h 0.0202 y+   40.4: a_uv 0.2597 m_uv 3.747 | a_vv 0.401 m_vv 8.08 a_uu 0.362 m_uu 6.71 -uv/vv 0.102
+  y/h 0.0300 y+   60.1: a_uv 0.2912 m_uv 3.348 | a_vv 0.417 m_vv 10.75 a_uu 0.449 m_uu 10.31 -uv/vv 0.067
+Re 2000 N 192 ngeo 16: Re_tau 2004.3, Lyapunov residual 8.5e-12
+  y/h 0.0072 y+   14.4: a_uv 0.2132 m_uv 2.502 | a_vv 0.381 m_vv 3.39 a_uu 0.215 m_uu 2.38 -uv/vv 0.470
+  y/h 0.0099 y+   19.9: a_uv 0.2074 m_uv 2.680 | a_vv 0.390 m_vv 4.44 a_uu 0.260 m_uu 2.97 -uv/vv 0.263
+  y/h 0.0152 y+   30.6: a_uv 0.2017 m_uv 2.710 | a_vv 0.398 m_vv 6.22 a_uu 0.311 m_uu 4.86 -uv/vv 0.120
+  y/h 0.0202 y+   40.4: a_uv 0.2006 m_uv 2.841 | a_vv 0.398 m_vv 8.01 a_uu 0.322 m_uu 6.80 -uv/vv 0.079
+  y/h 0.0300 y+   60.1: a_uv 0.2249 m_uv 2.605 | a_vv 0.408 m_vv 11.44 a_uu 0.413 m_uu 10.69 -uv/vv 0.053
