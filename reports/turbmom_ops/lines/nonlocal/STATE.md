@@ -1401,3 +1401,23 @@ The rskk headers list the six terms (the pressure term is velocity-pressure-grad
    - For this line's foundation, this is a negative for "non-local supply". It does not rule out a non-local
      closure of the stress-strain relation itself.
 - **Caveats:** Re 5100 against 13700 and 10595; crest ε is a remainder; LMK's k pressure term is pressure diffusion.
+
+### Proposal for prior art (2026-12-13; paper only, not frozen): a non-local rapid pressure-strain object for v′², returning R12 and N
+
+The facts I22-I24 leave are these. The crest layers carry more −u′v′ per unit shear (I24 restates this; it is not a
+cause), with plane-layer structure: −u′v′/v′² is within 8%. The extra v′² on the hill is fed by pressure-strain
+(I23c), while the k supply is local and the residence time about the same.
+
+The proposed object makes v′² the carrier and computes its pressure-strain source non-locally. The rapid part of φ₂₂
+follows exactly from the Poisson equation ∇²p_r = −2 ∂U_i/∂x_j ∂u_j/∂x_i. Its Green's-function solution, with an image
+for the wall, depends on the mean-shear distribution over a pressure-coherence length around the point, not only on
+the local ∂U/∂y. Close it with the Kim (1989) / Manceau-type kernel ∫ G(y, y′) S(y′) dy′ (a quasi-homogeneous
+two-point model with integral length L). That gives φ₂₂ and φ₁₁ = −φ₂₂ − φ₃₃.
+- **R12** = −a v′² with a = 0.67, from the plane layer (I22). **N** = u′² − v′² follows from the same φ₁₁, φ₂₂.
+- **The hill-against-curved-step difference** would then have to come from the non-local integral: the hill layer
+  sits over a deeper bubble with a confining top wall at 2h, and the curved step's top wall is at 8.5H.
+- **Cheap a-priori test, declared later:** evaluate the kernel on the frozen LES mean fields at the I23 stations, and
+  compare with the LES φ₂₂ (total φ only; this is the known limitation). Then run the torque score before any solve.
+- **Expected novelty: low** (Kim 1989 rapid Green's function; Durbin's and Manceau's elliptic relaxation; fact 26
+  killed elliptic blocking in its d/L form). The question for prior art is whether a mean-shear Green's-function φ₂₂
+  has been tested against separated-flow budgets.
