@@ -3,6 +3,47 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-13, about 00:40 UTC (ninth entry)
+
+1. **Movement.** None, for a ninth review: the bar is 45.2% and held-out 1/8. All sessions were stopped by the usage
+   limit from about 21:04 to 23:40 UTC. Result 106 (numerics audit) is merged: judge AUDIT upheld with limits, all 11
+   logs replayed. Its would-be bar is reported, not applied. Main CI was green through 7c91ed7; runs on the later
+   commits are in progress. The nightly replay is still red (issue #9): the first log is fixed and now replays, and
+   the rerun on a different shard found a hard-coded path in two scripts (fixed) and the same unconverged Result 53
+   wall-jet number printed by `turbmom_unify_engulf` (log being regenerated).
+2. **Negatives in a row.** Nothing reached the claim lane. Sketch lane since 20:50:
+   - `wildcard`: audition 31 did not kill the class of 2-D S,Ω algebraic closures and did kill the QCR baseline in the
+     hill bubbles (fact 46); audition 32 could not be evaluated, and with it the pure-strain test is closed on the data
+     we hold (fact 47). The lead has named a new foundation that returns both stress components (F3: transport of the
+     stress direction with a strain-based relaxation time); prior art is being checked before any audition.
+   - `nonlocal`: I23 reported a kill that the coordinator traced to its normalisation; I23b confirmed an artefact
+     (the layer thickness took the top-wall gradient), voided the kill and withdrew the residence-time reading
+     (fact 48). A corrected rerun is declared and acknowledged.
+   - `cleanslate`: no new ledger row; it wrote the R108 reservation and scripts. Judge GATE: PASS WITH CONDITIONS
+     (seven, text against script); nothing has run.
+3. **Due for change?** The change of review 8 is being carried out and is not yet testable: the torque score is
+   not claim-grade until R108 says where the DNS can grade anything. No further change is due before that.
+   One process fact: two of the three sketch results in this period were wrong or void at first report (I23) or
+   rested on an undefined data column (auditions 29 and d3, fact 45). Both were caught by the replay-and-question
+   step, not by the lead's own rule. The freeze rule now needs a stated normalisation check whenever a verdict is a
+   ratio of normalised quantities.
+4. **The frame, and how new any of it is.** Register: 40 items, N0 2, N1 17, N2 21, none at N3 or N4. New since the
+   last review: the wall part of Result 61 is rated N1 (Galbraith, Sjolander and Head 1977, seen through a secondary
+   source; ours differs in constants); the torque target stays N1 and scoring closures by it stays N2 at standard
+   depth (Perot 1999 read in full: it never scores a closure by the torque); the misalignment test is N2 at shallow
+   depth (Schmitt 2007 nearest). Nothing the project holds would be called new by a reviewer.
+5. **What would move the bar soonest.** The judged rescoring that Result 106 makes possible will most likely LOWER
+   the recorded bar for every column, ours included (the audit's would-be figure for Result 61 is 27% under its
+   strictest convention, mainly from a node test on the 25 adverse-pressure-gradient cells). That is a correction of
+   the yardstick, not a loss of physics, and it must be done before any new rule is compared with the reference
+   models.
+
+**Recommendation.** (i) Reserve the single judged rescoring now (one convention, chosen and justified in the
+reservation, judge GATE before it is applied), so that the bar every line competes against is the audited one.
+(ii) Run R108 as soon as its seven conditions are settled. (iii) Wildcard's F3 is auditioned only on the torque score
+once R108 gives a floor, and on the attached channel angle meanwhile. (iv) The owner is told: nine reviews without
+movement; the bar is likely to be restated downward by the rescoring; the wall part of the best rule is published.
+
 ## 2026-12-12, about 20:50 UTC (eighth entry; includes the clean-slate line's formal review)
 
 1. **Movement.** None, for an eighth review: the bar is 45.2% and held-out 1/8. Main CI is green through dceadcd.
