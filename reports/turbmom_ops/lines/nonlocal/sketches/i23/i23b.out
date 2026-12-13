@@ -1,0 +1,23 @@
+I23b: (a) what delta_omega measures
+  s 0.64 curved step LES    y_peak 0.631  y(max|Uy|) 9.480  offset +30.67 d_w  [FLAG: outside +-1 d_w]  Umax 0.972 @8.085  Umin -0.129 @0.047  dU 1.101  d_w 0.289  l_h 0.317  x-x_sep 2.25  S_p 1.253  S_max 3.817
+  s 0.64 LMK step           y_peak 0.736  y(max|Uy|) 0.868  offset +0.12 d_w  [in layer]  Umax 0.982 @2.382  Umin -0.166 @0.085  dU 1.147  d_w 1.114  l_h 0.465  x-x_sep 4.00  S_p 1.011  S_max 1.030
+  s 0.64 periodic hill LES  y_peak 0.804  y(max|Uy|) 2.998  offset +6.74 d_w  [FLAG: outside +-1 d_w]  Umax 1.044 @2.509  Umin -0.187 @0.051  dU 1.232  d_w 0.325  l_h 0.513  x-x_sep 2.77  S_p 1.096  S_max 3.785
+  s 0.96 curved step LES    y_peak 0.508  y(max|Uy|) 9.480  offset +35.87 d_w  [FLAG: outside +-1 d_w]  Umax 0.965 @8.085  Umin -0.004 @0.005  dU 0.969  d_w 0.250  l_h 0.331  x-x_sep 3.38  S_p 0.920  S_max 3.875
+  s 0.96 LMK step           y_peak 0.613  y(max|Uy|) 0.868  offset +0.21 d_w  [in layer]  Umax 0.945 @5.000  Umin -0.003 @0.009  dU 0.948  d_w 1.192  l_h 0.452  x-x_sep 6.00  S_p 0.704  S_max 0.796
+  s 0.96 periodic hill LES  y_peak 0.767  y(max|Uy|) 2.997  offset +8.45 d_w  [FLAG: outside +-1 d_w]  Umax 0.987 @2.499  Umin -0.011 @0.008  dU 0.998  d_w 0.264  l_h 0.578  x-x_sep 4.16  S_p 0.737  S_max 3.781
+
+(b) crest/step ratios (Pi_raw is per dU^3/(h or H), no length)
+  pair                           Pi_raw    Pi_L1    Pi_L2    Pi_L3    Pi_L4   tau_L1   tau_L2   tau_L3   tau_L4
+  curved step LES s 0.64           2.11     0.55     1.44     1.19     1.63     3.25     1.23     1.50     1.09
+     values crest | step       Pi_L4 0.00443|0.00271  tau_L4 4.65|4.27
+  periodic hill LES s 0.64         3.00     0.88     3.31     2.08     2.97     3.72     0.99     1.57     1.10
+     values crest | step       Pi_L4 0.00807|0.00271  tau_L4 4.69|4.27
+  curved step LES s 0.96           1.77     0.37     1.30     1.00     1.39     4.04     1.16     1.51     1.08
+     values crest | step       Pi_L4 0.00519|0.00373  tau_L4 4.35|4.01
+  periodic hill LES s 0.96         2.77     0.61     3.54     1.92     2.79     4.74     0.82     1.52     1.04
+     values crest | step       Pi_L4 0.0104|0.00373  tau_L4 4.19|4.01
+
+RULES
+  residence time (L4): ratios 1.09 1.10 1.08 1.04, median 1.09 -> WITHDRAWN (median within 1.3 of unity)
+  H-Pi (L4): ratios 1.63 2.97 1.39 2.79 -> kill REOPENED (all >= 1.2)
+(c) Re_h 5100 (LMK) vs Re_H 13700 (curved step) and Re_h 10595 (hill); crest eps22 is the budget remainder; LMK Pi not split.
