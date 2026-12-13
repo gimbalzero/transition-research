@@ -1,7 +1,6 @@
 # Line B (wall): the hand-over model above a solid wall. Report (owner sandbox, 2026-12-13)
 
-Screen-grade. Nothing here is a law, a result or scoreboard evidence. Details: `NOTES_B.md`, `LOOPB1_FREEZE.md`,
-`LOOPB2_FREEZE.md`, scripts `fpB1_wall_modes.py`, `fpB1b_selfcheck_diag.py`, `fpB2_superposition.py` with their logs.
+Screen-grade; not a law, a result or scoreboard evidence. Details: `NOTES_B.md`, the two freezes, `fpB*.py/.log`.
 
 ## Outcome in one paragraph
 
@@ -40,8 +39,8 @@ Compared with the Lee-Moser channel at `Re_tau` = 5200, log layer; **these four 
 - Converged (1.3e-4 on refinement). Two self-checks failed as written; a later diagnostic shows the fields are right.
 - Blocking only moves energy from `v` to `w`; the measurement has less `ww` and more `uu` than homogeneous shear.
   No eddy size fixes this. The weak point was named in the freeze.
-- Declared fork (discrete cascade): `kappa` = 0.31, ratios worse. So `kappa` from this chain is an order-one estimate.
-- **Broke:** one size per height of order the wall distance; and the size chain (rate matching plus sharp spectrum).
+- Declared fork (discrete cascade): `kappa` = 0.31, ratios worse; `kappa` here is an order-one estimate. **Broke:**
+  one size per height of order the wall distance; and the size chain (rate matching plus sharp spectrum).
 
 ## LOOPB2 (frozen d5202ae): all sizes superposed. FAIL
 
@@ -62,16 +61,16 @@ Each eddy has a home height and is seen below it as its exact blocked field. Pre
 
 - `-uv/vv` = 0.68 to 0.70 in both tests against 0.73 measured. The wall-free LOOP4 state gives the same, so this is
   not evidence for the wall treatment.
-- `-uv/q^2` within 15% in LOOPB1 is mostly set by the borrowed dissipation relation, as stated in the freeze.
-- Logarithmic `uu`, `ww` in LOOPB2: any attached-eddy superposition gives it.
+- `-uv/q^2` within 15% in LOOPB1 is mostly set by the borrowed dissipation relation (stated in the freeze).
+  Logarithmic `uu`, `ww` in LOOPB2: any attached-eddy superposition gives it.
 - First seen in the LOOPB1 run, not scored: the channel at `Re_tau` = 1000 has log-layer ratios 0.560, 0.172, 0.268,
   0.128; the **wall-free** LOOP4 state (0.511, 0.182, 0.306, 0.127) is within 14% of all four. A reading, not a
   test: local log-layer eddies look like homogeneous shear. The window at 1000 is short (`y+` 95 to 150).
 
 ## Limits
 
-- Inviscid, local uniform shear (the log profile's curvature dropped), no viscous sublayer, plane-wave modes.
-- One DNS (channel 5200) scored; pipe, Couette and boundary-layer files were not opened.
+- Inviscid, local uniform shear (log-profile curvature dropped), no viscous sublayer, plane-wave modes. One DNS
+  (channel 5200) scored; pipe, Couette and boundary-layer files were not opened.
 - Borrowed constants `s`, `I`, `K_o` carry their earlier caveats (`I` has an untraced factor of two, LOOP9).
 - No subagent used: no independent replay, prior-art check or rival review. Literature cited from memory, not read.
 
