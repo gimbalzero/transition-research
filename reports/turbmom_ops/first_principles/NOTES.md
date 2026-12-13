@@ -517,3 +517,19 @@ Assumption that broke: H2 (the nonlinear term is not white; it is concentrated a
 separately tested. Prior art says the same (Zare, Jovanović & Georgiou 2017: white forcing cannot reproduce the
 channel's second-order statistics; coloured forcing is needed, and its colour is the unknown). So computing the shape
 from linear dynamics moves the unknown into the forcing spectrum: the same single unknown again.
+
+## Homogeneous shear from a constant-free closure (`EDQNM_SHEAR_FREEZE.md`, `fp28`-`fp31`): FAIL as frozen
+Stage 1 (`fp28`): isotropic EDQNM gives K_o = 1.397 at lam = 0.36 (literature 1.4), exponent 2/3 exact; lam = 0.4918
+for K_o = 1.72 (LRA). Stage 2 (`fp29`, `fp30`): the three-dimensional transfer conserves energy to 1e-16 and the rapid
+limit gives d b12/d(St) = -0.13323 (exact -2/15); the shell transfer differs from the isotropic kernel by up to 36% at
+N = 32 (10-20% on most shells; the shells' lattice-point counts scatter by 10%; halving the exponential-sum step changes
+the transfer by < 0.1%), so self-check 3 fails and the verdict is FAIL whatever the scored values. Convergence runs
+(self-check 5) not done.
+Scored (Rogers & Moin C128U, mean of St 8-14; seen, so constant-free but not blind):
+`b12` -0.160 against -0.164 (-2%); `P/eps` 1.49 against 1.70 (-12%); `S q^2/eps` 9.34 against 10.38 (-10%);
+`b22` -0.197 against -0.170 (+16%); **`b11` 0.342 against 0.218 (+57%)**; **`b33` -0.145 against -0.048 (x3)**.
+Reading: the closure, with nothing tuned, gets the shear stress and the energy budget of uniform shear; it fails on how
+the energy is shared between the streamwise and spanwise components: too little is handed from `u` to `w`. The error is
+present early (St 2-4: `b11` +25%, before the large eddies reach the box) and grows with St. Two assumptions are
+candidates: C2 (mean shear left out of the third-moment relaxation, which carries the slow pressure redistribution)
+and box confinement at kp = 4 on a 32 lattice (growing with St). They are separated by the box test below.
