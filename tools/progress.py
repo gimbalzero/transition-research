@@ -12,6 +12,11 @@ for the single rule with the highest progress. Families weigh the same, so 34 bo
 11 free-shear rows. Rows a rule cannot run, and values whose solver stop test was not met (*), count as failed.
 A family with no benchmark rows yet scores 0 and still counts. Only logs recorded PASS in verification.md are read.
 Standard library only, so it runs anywhere.
+
+Audited reading (benchmark v4, Result 109): if progress_benchmark.json names an "audited_reading" (a JSON written by
+validation/turbmom_r109_rescore.py) AND verification.md records that script's log as PASS, the bar is read from it:
+Result 106's strict labels applied to passes (reading S), only audited columns eligible, and the reading before the
+numerics audit printed beside it. Without that PASS row the present (v3) reading is printed, unchanged.
 """
 import json
 import re
@@ -123,6 +128,32 @@ def score(rule, families, vtext=None):
     return total, fam
 
 
+def audited(spec, vtext):
+    """The audited reading (R109) if the benchmark names one and verification.md records its log as PASS, else None."""
+    name = spec.get("audited_reading")
+    if not name or not verified(Path(name).stem, vtext):
+        return None
+    a = json.loads((ROOT / "validation" / name).read_text())
+    if a.get("stops"):
+        raise SystemExit(f"progress: audited reading {name} records a STOP")
+    return a
+
+
+def audited_view(spec, res, a):
+    """Rows of the bar under reading S, built from the audited JSON; checks the JSON against the present reading."""
+    fams = spec["families"]
+    now = {r["rule"]["label"]: r for r in res}
+    out = []
+    for col, c in a["columns"].items():
+        r = now.get(c["label"])
+        if r is None or abs(r["total"] - c["totals"]["committed"]) > 1e-12 or any(
+                p != c["counts"]["committed"][f["key"]] for f, p, _ in r["fam"]):
+            raise SystemExit(f"progress: audited reading is stale for {c['label']} (committed counts differ)")
+        fam = [(f, c["counts"]["S"][f["key"]], sum(f["rows"].values())) for f in fams]
+        out.append(dict(rule=r["rule"], total=c["totals"]["S"], fam=fam, heldout=None))
+    return out
+
+
 def bar(x, width=WIDTH):
     full = round(x * width)
     return "█" * full + "░" * (width - full)
@@ -146,8 +177,15 @@ def compute():
     return spec, out
 
 
-def render():
+def render(vtext=None):
     spec, res = compute()
+    a = audited(spec, VERIFY.read_text() if vtext is None else vtext)
+    before = res
+    if a is not None:
+        res = audited_view(spec, res, a)
+        version = spec["version"]
+    else:
+        version = spec.get("version_without_audited_reading", spec["version"])
     ours = [r for r in res if not r["rule"].get("reference")]
     best = max(ours, key=lambda r: r["total"])
     default = next(r for r in ours if "default" in r["rule"]["label"] or "fallback" in r["rule"]["label"])
@@ -158,7 +196,8 @@ def render():
          "`python tools/progress.py --write`. -->",
          "",
          f"**Progress toward one rule for every flow: {100 * best['total']:.0f}%** "
-         f"(benchmark v{spec['version']}, best single rule: {best['rule']['label']})",
+         f"(benchmark v{version}, " + ("audited reading of Result 109, " if a is not None else "")
+         + f"best single rule: {best['rule']['label']})",
          "",
          "```text",
          f"{bar(best['total'])}  {pct(best['total'])}  one rule, one constant set, every flow family",
@@ -167,7 +206,14 @@ def render():
         x = p / n if n else 0.0
         tail = f"{p}/{n} rows" if n else "no benchmark yet"
         L.append(f"  {f['name'][:44]:<44} {bar(x, 20)} {pct(x)}  {tail}")
-    if best["heldout"]:
+    if a is not None:                    # rule 5 of R109: the held-out line is not re-read
+        ho = next((r for r in before if r["heldout"] and r["rule"]["label"] == a["heldout"]["shown"]), None)
+        if ho:
+            hp, hn = ho["heldout"]
+            lead = "" if best["rule"].get("heldout_log") else "; leading column: no held-out log"
+            L.append(f"  {'Blind held-out checks (never tuned on)':<44} {bar(hp / hn, 20)} {pct(hp / hn)}  "
+                     f"{hp}/{hn} checks ({ho['rule']['label']}, not audited{lead})")
+    elif best["heldout"]:
         hp, hn = best["heldout"]
         L.append(f"  {'Blind held-out checks (never tuned on)':<44} {bar(hp / hn, 20)} {pct(hp / hn)}  {hp}/{hn} checks")
     L.append("")
@@ -176,7 +222,24 @@ def render():
     for r in ref:
         L.append(f"  {'Reference: ' + r['rule']['label'].split(', reference')[0]:<44} {bar(r['total'], 20)} "
                  f"{pct(r['total'])}")
+    if a is not None:
+        b0 = max((r for r in before if not r["rule"].get("reference")), key=lambda r: r["total"])
+        L.append("")
+        L.append(f"  {'Before the numerics audit (v' + str(spec.get('version_without_audited_reading', '')) + ')':<44} "
+                 f"{bar(b0['total'], 20)} {pct(b0['total'])}  {b0['rule']['label']}")
+        cols = {c["label"] for c in a["columns"].values()}
+        for r in before:                 # rule 4: every column the audit did not score, including any added later
+            if r["rule"]["label"] not in cols:
+                L.append(f"  {'Not audited: ' + r['rule']['label']:<44} {bar(r['total'], 20)} {pct(r['total'])}  "
+                         "not eligible")
     L.append("```")
+    if a is not None:
+        L.append("")
+        L.append("**Audited reading ([Result 109](reports/turbmom_results/R109.md)).** A cell that the numerics audit "
+                 "([Result 106](reports/turbmom_results/R106.md)) labelled NOT CONVERGED counts as failed, and a "
+                 "CONVERGED cell is scored on its refined value. Columns the audit did not cover are not eligible for "
+                 "the bar. The held-out line is not re-read. The line \"before the numerics audit\" is the previous "
+                 "reading.")
     if best["rule"].get("no_grid_check"):
         L.append("")
         L.append(f"Caveat: {best['rule']['label']}'s scorecard log has no per-row grid check, so values whose two grids "
