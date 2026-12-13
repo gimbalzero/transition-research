@@ -1,0 +1,7 @@
+fp28: isotropic EDQNM, Kolmogorov constant against the eddy-damping constant lam
+  lam 0.20: flux of k^-5/3 1.09016 (spread over the middle 0.12%), K_o = 0.9441; energy conservation of T 9.9e-07
+  lam 0.36: flux of k^-5/3 0.60565 (spread over the middle 0.12%), K_o = 1.3970; energy conservation of T 9.9e-07
+  lam 0.50: flux of k^-5/3 0.43606 (spread over the middle 0.12%), K_o = 1.7390; energy conservation of T 9.9e-07
+  scaling exponent of K_o in lam: 0.6667 (expected 2/3)
+Self-check 1: K_o(0.36) = 1.397 against 1.4 (within 10%) and exponent: PASS
+lam for K_o = 1.72: 0.4918 (check: K_o = 1.7200)
