@@ -639,6 +639,22 @@
    "rating": "N2",
    "nearest": "Schmitt 2007 (alignment indicator on DNS/LES; the S = 0 point rules out every polynomial closure); Gence & Mathieu 1979 (stress axes lag strain axes)",
    "difference": "the angle conditioned on Omega/S < 0.2 in separated-flow DNS was not found; the class excludes strain-rotation-corrected EARSMs (Girimaji 1997, Wallin & Johansson 2002)"
+  },
+  {
+   "kind": "idea",
+   "stage": "before",
+   "date": "2026-12-13",
+   "commit": "0dd5a63",
+   "confidence": "medium",
+   "depth": "shallow",
+   "read_in_full": 0,
+   "report": "reports/turbmom_ops/prior_art_reports/wildcard_F3.md",
+   "second_check": null,
+   "item": "wildcard-F3",
+   "title": "Co-rotational relaxation of the stress direction only, with a strain-based time and a local mixing-length magnitude",
+   "rating": "N2",
+   "nearest": "Hamlington & Dahm 2007/2008 (exponential-memory effective strain sets the anisotropy direction; Jaumann local form; time scale 0.26 k/eps); Revell 2006 stress-strain lag; lagRST (Lillard 2012)",
+   "difference": "orientation-only relaxation with tau = c/S and a separate local magnitude was not found; the parallel-shear state has the form of weak-equilibrium EARSM (that part N1)"
   }
  ],
  "owed": [
@@ -649,6 +665,7 @@
   "nonlocal-C-SL: shallow (1 read in full). Unread: Dandois et al. 2007, Castro & Haque 1987 full text, Mollicone et al. 2018, Eaton & Johnston 1981; a plot of -uv_max/dU^2 against x/delta_omega there would lower it to N1.",
   "R61-wall: Galbraith, Sjolander & Head 1977 was seen only through Griffin & Fu 2020; its full text (constants, whether the stress ratio is capped) could move the wall part toward N0. Johnson-King 1985 primary text also unread (secondary: Rumsey & Vatsa 1993).",
   "wildcard-a32-misalignment: shallow (1 read in full); unread Revell 2006/2011, Hamlington & Dahm 2008, Gence & Mathieu, Gorle 2014; the eigenvector-perturbation UQ literature on periodic hills could move it to N1.",
-  "CS-torque-target: scoring closures by T stays N2 at standard depth; Mompean et al. 1996 and Modesti 2020 are unread in full and could move it to N1 (if they compare model and DNS vorticity sources a priori in ducts)."
+  "CS-torque-target: scoring closures by T stays N2 at standard depth; Mompean et al. 1996 and Modesti 2020 are unread in full and could move it to N1 (if they compare model and DNS vorticity sources a priori in ducts).",
+  "wildcard-F3: shallow, no source read in full; Hamlington & Dahm 2008 and Revell 2006/2011 full texts, Kassinos & Reynolds structure models not searched; an angle-only lag or a strain-only time there would make it N1."
  ]
 }

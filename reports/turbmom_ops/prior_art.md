@@ -414,3 +414,13 @@ Report: [prior_art_reports/wildcard_a32_misalignment.md](prior_art_reports/wildc
 misalignment as a diagnostic is published (Schmitt 2007), and so is the lag explanation (Gence & Mathieu 1979; Revell et
 al. 2006). The angle conditioned on |Ω|/|S| → 0 in separated-flow DNS as a test of the whole class was not found: **N2**.
 Limit on the class: EARSMs with a strain-rotation correction are outside it.
+
+## Wildcard F3: lag of the stress direction only (before, shallow; 2026-12-13)
+
+Report: [prior_art_reports/wildcard_F3.md](prior_art_reports/wildcard_F3.md). Every part is published separately:
+relaxation of the anisotropy direction through an effective strain history (Hamlington & Dahm 2007, time scale k/ε,
+history also acts on the magnitude), scalar stress-strain lag (Revell et al. 2006), whole-tensor lag (lagRST, with
+known failures: mixing-layer spreading about half the measured rate, separation too long), and the parallel-shear
+misalignment has the weak-equilibrium EARSM form. Lagging the angle only, with a time set by the mean strain and a
+local magnitude, was not found: **N2**. Edeling et al. 2016 cite Spalart 2015 arguing lag is not the cause of the
+failures.
