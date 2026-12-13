@@ -16,7 +16,7 @@ def nl_conv(y, P, Le):
         L = max(Le[i], 1e-6)
         K = lambda yp: np.exp(-np.abs(yi - yp) / L) / (2 * L)
         k = K(y) + K(2 * yw - y) + K(2 * yt - y)
-        out[i] = np.trapz(k * P, y)
+        out[i] = np.trapezoid(k * P, y)
     return out
 
 def column(y, U, uv, k, vv, Pk, eps, phi22):
