@@ -1,0 +1,22 @@
+
+==== s = 0.64   LMK x/h 4: dU 1.147 d_w 1.114 max|Uy| offset +0.12 d_w  S_p 1.011  v'2/dU^2 0.0109
+  curved step LES x 3.08 s 0.640: dU 1.101 d_w 0.853 max|Uy| offset +0.08 d_w  S_p 1.248  v'2/dU^2 0.0150  phi 0.00372 Dp 0.002549 (raw)
+    L4: Pi c|s 0.004143|0.002713 ratio 1.53 floor 0.0016 | G c|s 0.006622|0.003868 dG +0.00275 | shares C -0.03 P +0.51 Pi +0.52 T +0.00 Dnu +0.00 | C1 True C2 True C3 True | kills False True True -> H-Pi | tau ratio 1.10
+    L1: Pi c|s 0.004006|0.002661 ratio 1.51 floor 0.0018 | G c|s 0.006403|0.003794 dG +0.00261 | shares C -0.03 P +0.51 Pi +0.52 T +0.00 Dnu +0.00 | C1 True C2 True C3 True | kills False True True -> H-Pi | tau ratio 1.11
+  periodic hill LES x 3.04 s 0.640: dU 1.232 d_w 1.090 max|Uy| offset +0.07 d_w  S_p 1.099  v'2/dU^2 0.0272  phi 0.01242 Dp 0.0009762 (raw)
+    L4: Pi c|s 0.008037|0.002713 ratio 2.96 floor 0.000454 | G c|s 0.01024|0.003868 dG +0.00637 | shares C +0.10 P +0.07 Pi +0.84 T +0.00 Dnu +0.00 | C1 True C2 True C3 True | kills False False False -> H-Pi | tau ratio 1.10
+    L1: Pi c|s 0.007814|0.002661 ratio 2.94 floor 0.000935 | G c|s 0.009958|0.003794 dG +0.00616 | shares C +0.10 P +0.06 Pi +0.84 T +0.00 Dnu +0.00 | C1 True C2 True C3 True | kills False False False -> H-Pi | tau ratio 1.11
+
+==== s = 0.96   LMK x/h 6: dU 0.948 d_w 1.192 max|Uy| offset +0.21 d_w  S_p 0.704  v'2/dU^2 0.0150
+  curved step LES x 4.21 s 0.960: dU 0.969 d_w 0.975 max|Uy| offset +0.13 d_w  S_p 0.919  v'2/dU^2 0.0194  phi 0.003316 Dp 0.0009825 (raw)
+    L4: Pi c|s 0.004979|0.003734 ratio 1.33 floor 0.0017 | G c|s 0.009329|0.006821 dG +0.00251 | shares C -0.23 P +0.73 Pi +0.50 T +0.00 Dnu +0.00 | C1 True C2 True C3 False | kills False True True -> KILL | tau ratio 1.09
+    L1: Pi c|s 0.004602|0.003305 ratio 1.39 floor 0.00185 | G c|s 0.008622|0.006038 dG +0.00258 | shares C -0.20 P +0.70 Pi +0.50 T +0.00 Dnu +0.00 | C1 True C2 True C3 True | kills False True True -> H-Pi | tau ratio 1.04
+  periodic hill LES x 4.43 s 0.960: dU 0.998 d_w 1.306 max|Uy| offset +0.09 d_w  S_p 0.730  v'2/dU^2 0.0369  phi 0.005951 Dp 0.001201 (raw)
+    L4: Pi c|s 0.009841|0.003734 ratio 2.64 floor 0.00171 | G c|s 0.01761|0.006821 dG +0.0108 | shares C +0.08 P +0.35 Pi +0.57 T +0.00 Dnu +0.00 | C1 True C2 True C3 True | kills False False False -> H-Pi | tau ratio 1.05
+    L1: Pi c|s 0.009405|0.003305 ratio 2.85 floor 0.00248 | G c|s 0.01683|0.006038 dG +0.0108 | shares C +0.08 P +0.35 Pi +0.57 T +0.00 Dnu +0.00 | C1 True C2 True C3 True | kills False False False -> H-Pi | tau ratio 0.97
+
+VERDICT (L4 decides; L1 corrected secondary)
+  curved step LES    L4 mixed  [normalisation-dependent: L1 H-Pi]
+  periodic hill LES  L4 H-Pi
+  OVERALL: mixed between crest flows (normalisation-dependent)
+Caveats: Re 5100 vs 13700/10595; crest eps22 is the budget remainder; LMK Pi not split (H-Pi is about Pi = phi + Dp).

@@ -81,3 +81,16 @@ been run on DNS data. Its key new element is a closure-free noise floor from the
 - Scripts are in `r108/`, committed at 521348b and not run.
 - Mode O is out, because the Xiao dissipation column is undefined (data fact).
 - Selection principle: no new version beyond the stability line's work; the slot stays empty.
+
+## 2026-12-13: R108 GATE conditions settled
+
+The judge ruled PASS WITH CONDITIONS (`judge/R108_gate.md`). C1-C7 are settled in `R108_reservation.md` §9, with
+scripts changed only for C1-C7:
+- r1: a route-against-exact diagnostic (C3);
+- r2: the Ω_z sign fixed from the source, and the check relabelled as differentiation only (C4);
+- r3: a stop path that writes JSON (C5);
+- summary: the C1, C2, C5 and C6 rules, the printed basis of each F, and the C7 group-count note.
+
+Crash tests on fake data only; nothing run on DNS data or R1's fields. Novelty at standard depth: torque as a target
+N1; scoring closures by T N2. Owner rule "message economy" adopted: messages carry SHA + verdict + ask, and details
+go here.

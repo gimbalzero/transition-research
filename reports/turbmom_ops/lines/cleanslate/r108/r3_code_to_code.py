@@ -9,7 +9,8 @@ Jumps (no x-derivative): J_R = [R12,y]_{y1}^{y2}, J_N = [N]_{y1}^{y2}, N = uu - 
 E_cc,R = rms(J_R,X - J_R,K)/rms(J_R,K), likewise E_cc,N, per region; E_cc = max(E_cc,R, E_cc,N) (conservative; used for
 the floor). E_noise of alph10-9-3036 (base, per region) is recomputed here with R2's code.
 Sign check (stop rule of this script): the median of uv over the compared points must have the same sign in both
-datasets; otherwise the script stops and reports.
+datasets; otherwise the script stops, writes {"stopped": true} and MAIN is labelled "consistency only" (R108 C5).
+A region with fewer than 3 cells is not evaluated (R108 C5/C6).
 Frozen predictions: valid floor E_cc <= 1.5 E_noise; rival C (consistent finite-sample or code differences) E_cc >=
 2 E_noise; in between: partial.
 """
@@ -82,6 +83,8 @@ def main():
         print(f"station {n}: x/H {x:.2f}; Xiao columns used x {br[0]:.3f}, {br[1]:.3f}; Krank U max at y {yUm:.3f}")
     if np.sign(np.median(uvX)) != np.sign(np.median(uvK)):
         print("STOP: uv sign conventions differ between the datasets; R3 not evaluated")
+        with open(os.path.join(HERE, "r3_code_to_code.json"), "w") as fh:
+            json.dump({"stopped": True, "reason": "uv sign conventions differ"}, fh, indent=1)
         return
     out = {}
     for reg, d in J.items():
