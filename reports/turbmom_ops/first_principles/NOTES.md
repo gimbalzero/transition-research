@@ -404,3 +404,12 @@ replay (`claude/fp-c-blind-battery`), FP-D selection principle, the factor of tw
 their branches merged to main (594cb93), and replaced by sessions on another model that resume the same tasks from the
 same branches (FP-A2, FP-B2, FP-C2, FP-D2). Runs in progress at the change are rerun by the replacements exactly as
 frozen. Line A left no hand-over file; its state is its freezes and logs.
+
+## Correction to the LOOP11 argument (from line D, `lineD_theory/Q1_replacement_rate.md`, merged b4b6621)
+The step in the LOOP11 derivation that said competition between size bands makes the maximum-growth band dominate is
+**not supported**: the selection would need a total shear of 160 to 340, the data have 10 to 30, and exchange of energy
+between sizes removes the argument. What survives is narrower: the rate is carried by the eddies through a change of
+mean flow (tested blind in LOOP12), and its straight-shear value is not explained. Exact within the model: the growth
+rate equals twice the shear-stress fraction, so "maximum growth" is "maximum shear stress". The factor of two of LOOP9
+is traced (line D, Q2): `I = 1.187`, `K_o = 1.722`. No element of the model is rated above N2; Weinstock (2013) is
+still unread.
