@@ -1333,3 +1333,41 @@ Either reading gives the same overall verdict: **mixed between the crest flows.*
     against the hill's 2.5×.
   - A closure that targets pressure-strain alone would get the hill and not the curved step.
 - **Lesson:** a rule with both "confirm" and "kill" conditions must state their precedence.
+
+### I24 declared (2026-12-13, before opening any k-budget column, including LMK rskk): is the crest k excess supplied locally or non-locally?
+
+**The question for this line.** Is the crest layers' extra turbulence energy supplied by local production, or carried
+in from elsewhere: convection, turbulent transport, pressure diffusion, viscous diffusion? Also, is the k residence
+time per local shear the same as the step's? The assumption tested: "the k supply of the separated layer is local
+(production-dominated) in crest and step alike". Diagnostic, screen-grade.
+
+**Data and stations.**
+- Flows: LMK `rskk-360/411` (step), and the curved-step and periodic-hill k budgets in the committed I23 data
+  directories.
+- The same stations (s = 0.64, 0.96), the same peak height, the bounded shear-layer part (between the heights of U_min
+  and U_max), and the same three windows as I23c.
+- L4 decides: term / (ΔU² S_p). Corrected L1 (× δ_ω/ΔU³) is secondary.
+- Signs: the crest sets as documented in their READMEs. For LMK, from its own balance, as in I23.
+- If the rskk header does not list the six terms that rs22 has, the script stops and I23-style reading is not
+  attempted. The crest pres_strain_k (ideally 0, being the trace) is reported as a check.
+
+**Terms.**
+- Gains: production P; the non-local group N = C + T + D_p + D_ν (+ sgs on the hill, reported separately). For LMK,
+  D_p is its velocity-pressure-gradient term.
+- Loss: ε (a remainder in the crest sets).
+- dG = Σ max(term, 0)|crest − Σ max(term, 0)|step. Shares are positive-part differences / dG, for P and for N summed.
+
+**Rules, per pair (2 crest flows × 2 stations).**
+- **H-loc confirm:** dG > 0, the P share ≥ 0.5, and P_c/P_s ≥ 1.2.
+- **H-loc kill:** P_c/P_s ≤ 1.0, or the P share < 0.3, or |ΔP| below the floor 2√(spread_c² + spread_s² + R_s²).
+- **H-nl confirm:** dG > 0 and the N share ≥ 0.5.
+- **H-nl kill:** the N share < 0.3, or dG ≤ 0.
+- **Precedence (stated now):** if a confirm and a kill of the same hypothesis both fire, the verdict is **KILL**. If
+  neither fires, it is "neither".
+- **Aggregation:** the two stations must agree for each crest flow, and the two crest flows must agree overall,
+  else mixed. If L1 disagrees with L4, the verdict is tagged "normalisation-dependent".
+- **Residence time** τ_k = (k/ε)·S_p, crest/step. "Same scale" if the median of the four ratios lies within
+  [1/1.3, 1.3]; otherwise "scale differs" (reported with the remainder-ε caveat).
+
+**Caveats stated with the result:** Re 5100 against 13700 and 10595; crest ε is a remainder; LMK's pressure term
+is the velocity-pressure-gradient (for k, that is pressure diffusion).
