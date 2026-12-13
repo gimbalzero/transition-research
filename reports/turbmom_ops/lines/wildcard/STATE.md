@@ -35,38 +35,27 @@ No other work until the ruling.
 - a31: the S,Omega class is not killed (K1 sign holds 0.94); QCR is killed; WJ/P=eps survives but trends with alpha;
   the channel misalignment is under-predicted 1.5-2.3x by both published baselines;
 - a32: K2 NOT EVALUATED (no reliable r < 0.2 cells away from walls); fact 47; the K2 route is closed;
-- a33: F3 (Jaumann relaxation to the Boussinesq direction) is dead on paper, because N/(-R12) = -2 c_r gives the wrong
-  sign; fact 50. The sign-correct version is lagRST, which is prior art and must not be auditioned (coordinator
-  ruling);
+- a33: F3 (Jaumann relaxation) dead on paper, N/(-R12) = -2 c_r wrong sign; fact 50; lagRST is prior art, not auditioned;
 - novelty ratings: F1 N2 and F2 N1 (wildcard_F1_F2.md); a32 N2; F3 N2.
 
-**Useful code** (sketches/, screen-grade):
-- a24_common.py: free-shear and wall-case loaders, plus orient() and d_wall;
-- a27_common.py: the three-window read and R-rel;
-- a31_curves.py: the WJ (P=eps) and QCR tan2Delta(r) curves;
-- a31_class_angle.py: angles in the torque-tool cells;
-- a32_k2_independent.py: the column-stencil cells for Coleman, the curved step and the hump;
-- a33_paper.py: the sympy steady shear state.
+**Useful code** (sketches/, screen-grade): a24_common (loaders, orient, d_wall); a27_common (three-window read);
+a31_curves, a31_class_angle (WJ/QCR angles); a32_k2_independent; a33_paper (sympy shear state); a34_same_peps
+(channel/Couette/pipe readers with eps, incl. Hoyas-Oberlack 1974).
 
 **Pitfalls (line-specific):**
 - The Xiao "dissipation" column is undefined: never use it.
 - Sillero DOES have epsilon, in data/wall_budget_dns/zpg_sillero; bl_zpg_sillero2013 does not.
-- The a17 statistic is unusable on measured or sparse profiles (a27: sparse sampling biases it LOW). Use noise-free
-  DNS/LES only, at native density.
-- Xiao alpha=0.5 cells are a correlated cluster next to the immersed-boundary wall at low Re_t. Report by cluster and
-  by geometry, never only a pooled median.
+- a17 statistic: noise-free DNS/LES at native density only. Xiao alpha=0.5 cells: report by cluster, never pooled.
 - The torque tool belongs to the cleanslate line: import it, never edit it. DNS stresses come via
   allow_dns_stresses=True, labelled as a data reading.
 - Protocol: FREEZE as its own commit, push, send the SHA, then WAIT for the ack before any data. Read the queue before
   every run. Read SHAs back from git before quoting them; this lead quoted a wrong one twice.
-- Message economy: message only when the coordinator must act; one message per event, about 120 words.
-- Use the pinned interpreter (system python3: numpy 2.5.3, scipy 1.18.1). The local .venv drifted to numpy 2.5.5.
+- Messages: only when the coordinator must act, about 120 words. Fresh container: pip install -r requirements-turbmom.txt.
 - Sign conventions: the Reynolds stress R = <u'u'>, so the corotational relaxation flips the sign of N (a33). Check
   the sign in plane shear first.
 
-**Next step for the new lead:** read the coordinator's ruling on 16d7271. If (a), freeze the budget diagnostic: first
-check which component budgets (with pressure-strain) are committed for the channel, Couette and the mixing layer. If
-(b), write the closing note and wait for the next charter.
+**Next step for the new lead:** wait for the coordinator's ruling on the step-2 proposal (24d66da onward); if it goes
+ahead, ask for the prior-art/novelty check before any sketch.
 
 ---
 
