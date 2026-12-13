@@ -1421,3 +1421,42 @@ two-point model with integral length L). That gives φ₂₂ and φ₁₁ = −�
 - **Expected novelty: low** (Kim 1989 rapid Green's function; Durbin's and Manceau's elliptic relaxation; fact 26
   killed elliptic blocking in its d/L form). The question for prior art is whether a mean-shear Green's-function φ₂₂
   has been tested against separated-flow budgets.
+Corrections from the coordinator: fact 26 is VOID, not a kill of elliptic blocking. R108 stopped as a null, so there is
+no torque floor. The prior-art rating for this proposal is N2 (`prior_art_reports/nonlocal_rapid_phi22.md`).
+
+### I25 declared (2026-12-13, before the run): a-priori test of a non-local rapid pressure-strain kernel for φ₂₂
+
+**Why not the Hamlington-Dahm kernel as written.** Its isotropic two-point form gives Π^r_ij = (4/5) k ∫ K S_ij. In
+thin shear S₂₂ = ∂V/∂y ≈ 0, so it puts essentially nothing into v′². It would fail trivially. The tested object is
+therefore the non-local version of the standard rapid model that does feed v′²: isotropisation of production (IP,
+C₂ = 0.6). In shear, P₂₂ ≈ 0 and φ₂₂^r = (2/3) C₂ P_k = 0.4 P_k locally.
+
+**Model (constants published, nothing fitted).**
+- φ₂₂ = φ₂₂^s + φ₂₂^r.
+- Slow part, local Rotta: φ₂₂^s = −C₁ ε (v′²/k − 2/3) with C₁ = 1.8.
+- Rapid part, in two variants:
+  - **LOC:** φ₂₂^r = 0.4 P_k(y).
+  - **NL:** φ₂₂^r(y) = 0.4 ∫ K(y, y′) P_k(y′) dy′ over the column, with K = (1/(2Λ_e)) exp(−|y − y′|/Λ_e) plus one
+    image for each wall (reflection, same sign, the Neumann condition on pressure).
+- **Λ_e = 0.52 Λ**, with Λ = 0.23 k^{3/2}/ε (Hamlington & Dahm). The 0.52 makes the kernel's ∇² coefficient equal to
+  their C₂^(2) ratio: (68/315)/(4/5) = 0.27 = 0.52². Λ_e is evaluated at the target point y.
+- Thin-layer assumption (declared): only y-non-locality; the walls are the column's lowest and highest points.
+- P_k is the budget's production_k; k, ε and v′² are from the same data set. ε is the remainder in both LES sets.
+
+**Data and stations.** Curved-step LES and periodic-hill LES (φ₂₂ split) at s = 0.25, 0.5, 0.64, 0.96. LMK at x/h 4
+and 6, against its unsplit Π₂₂, is reported as information only. The height is the −u′v′ peak in the bounded
+shear-layer part, window 0.1 with three-window spread, as in I23c.
+
+**Measures.**
+- e = |ln(φ₂₂^model / φ₂₂^LES)| per station, for LOC and NL.
+- The hill/curved-step ratio of φ₂₂ per ΔU² S_p: model against LES at s = 0.64 and 0.96.
+
+**Rules (kill overrides confirm).**
+- **NL confirmed** if its median e over the 8 crest stations is ≤ 0.75 × LOC's median e, AND it reproduces the
+  hill/curved-step φ₂₂ ratio within ±30% at both s.
+- **NL killed** if its median e > 0.9 × LOC's, OR the hill/curved-step ratio is off by more than 30% at both s.
+- Otherwise "neither".
+- LOC alone is reported. If LOC's median e < 0.2 (local already good), NL cannot be confirmed: nothing is left to
+  explain.
+
+**Torque score:** not used as a kill (no floor exists). It is deferred to after this a-priori step.
