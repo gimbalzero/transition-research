@@ -184,3 +184,21 @@ chosen damping near the wall. A prior-art check is under way.
 - **Making it scale-local** needs a filter in y as well. Its shape, and how it is truncated at the wall, is a choice.
 - This closes the EDQNM option: next to a wall the damping is a choice, and the only escape left is a damping derived
   in the fluid-following frame (LRA, 5.3).
+
+## 6. After the prior-art check (PRIORART_channel_closure.md)
+
+- **LRA for walls:** none exists. Ariki's version follows the mean flow only, and its channel use falls back on the
+  modelled K and eps equations. The fluid-following route (5.3) would be new work. On paper it is a large step: the
+  Lagrangian position function next to a no-slip wall, plus the renormalised expansion without homogeneity in y.
+- **The new candidate is Kraichnan's test-field model (1972, JFM 56, 287), "inhomogeneous sheared turbulence with
+  walls of arbitrary shape".**
+  - Its damping is not chosen. It comes from the dynamics of an auxiliary "test field", and it is built to be free of
+    the sweeping defect.
+  - In isotropic turbulence its one constant is fixed in the way our lambda is fixed (by the Kolmogorov constant; from
+    memory, unverified).
+  - If its wall form needs no further choice, it answers 5.4 without an LRA derivation.
+  - Only the abstract was read, and the paper is paywalled. Next: get it lawfully (it is on the Wanted list), and
+    otherwise re-derive the test-field construction for the v-eta system of E-b on paper.
+- **Nobody has solved a closed third cumulant in a channel for kappa.** The nearest is CE2/RNL at kappa 0.77, with the
+  third cumulant set to zero. The ln(h/y) sweeping drift (5.2) was not found in print. Both are rated N2, from a
+  shallow search.
