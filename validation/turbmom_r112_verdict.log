@@ -1,0 +1,292 @@
+Result 112 verdict: convergence audit of the Result 52 column (frozen classification of reports/turbmom_results/R106.md, unchanged)
+run base 91c1f5c726302dca0675c1fe889cd76c042b186f; MACHINE base c44ceff52451b27c264c4c5974ddaacc8789adc9; configurations read: R0, R1, R2y, R2x, R2xy, Rn, R5; MISSING: Rw
+d(a, b): error rows (1 + a)/(1 + b) - 1, else a/b - 1; B = R1 (R0 where the economy rule took R1 as R0); Vf = R2xy where run, marched rows B + (R2y - B) + (R2x - B), otherwise R2y; d(R2x, B) = 0 for rows with no step knob
+values: error rows in %, spreading rates and ratios as they are; comparisons use the full-precision JSON values
+
+1. BLIND cells (not in the seen list, turbmom_r112_seen.log)
+| Column | Row | committed | R0 | B (R1) | R2y | R2x | Vf | d(Vf,B) | label | tags | notes | classification changes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Result 52 | zpg:1007 | -5.6% ✗ | -5.554 | -5.557 | -6.284 | -5.567 | -6.294 | -0.78% | CONVERGED | - | - | - |
+| Result 52 | zpg:1421 | -4.0% ✗ | -3.952 | -3.949 | -4.694 | -3.962 | -4.708 | -0.79% | CONVERGED | - | - | - |
+| Result 52 | zpg:2001 | -2.0% ✓ | -1.993 | -1.988 | -2.814 | -1.995 | -2.821 | -0.85% | CONVERGED | - | EDGE | - |
+| Result 52 | zpg:2537 | -0.8% ✓ | -0.799 | -0.797 | -1.649 | -0.805 | -1.657 | -0.87% | CONVERGED | - | - | - |
+| Result 52 | zpg:3032 | -0.2% ✓ | -0.179 | -0.181 | -1.046 | -0.189 | -1.053 | -0.87% | CONVERGED | - | - | - |
+| Result 52 | zpg:3274 | +0.3% ✓ | +0.342 | +0.348 | -0.502 | +0.339 | -0.512 | -0.86% | CONVERGED | - | - | - |
+| Result 52 | zpg:3626 | +0.5% ✓ | +0.527 | +0.532 | -0.346 | +0.528 | -0.350 | -0.88% | CONVERGED | - | - | - |
+| Result 52 | zpg:3969 | +1.0% ✓ | +0.968 | +0.973 | +0.128 | +0.969 | +0.124 | -0.84% | CONVERGED | - | - | - |
+| Result 52 | zpg:4061 | +1.1% ✓ | +1.121 | +1.127 | +0.205 | +1.120 | +0.197 | -0.92% | CONVERGED | - | - | - |
+| Result 52 | apg:b1n:600 | -11.8% ✗ | -11.835 | -11.837 | -13.335 | -11.840 | -13.339 | -1.70% | NOT CONVERGED | NODE | - | - |
+| Result 52 | apg:b1n:1500 | -0.9% ✓ | -0.892 | -0.892 | -2.351 | -0.891 | -2.350 | -1.47% | NOT CONVERGED | NODE | - | - |
+| Result 52 | apg:b1n:1800 | +0.2% ✓ | +0.202 | +0.202 | -1.164 | +0.201 | -1.165 | -1.36% | NOT CONVERGED | NODE | - | - |
+| Result 52 | apg:b1n:2100 | +0.3% ✓ | +0.323 | +0.323 | -0.992 | +0.322 | -0.993 | -1.31% | NOT CONVERGED | NODE | - | - |
+| Result 52 | apg:b1n:2300 | +0.6% ✓ | +0.595 | +0.595 | -0.675 | +0.595 | -0.676 | -1.26% | NOT CONVERGED | NODE | - | - |
+| Result 52 | apg:b2n:600 | -13.1% ✗ | -13.071 | -13.071 | -14.903 | -13.072 | -14.907 | -2.11% | NOT CONVERGED | GRID-y, NODE | - | dagger no -> yes |
+| Result 52 | apg:b2n:1500 | +5.3% ✗ | +5.272 | +5.273 | +3.278 | +5.272 | +3.277 | -1.90% | NOT CONVERGED | NODE | EDGE | band no -> yes |
+| Result 52 | apg:b2n:1800 | +5.8% ✗ | +5.801 | +5.802 | +3.946 | +5.801 | +3.944 | -1.76% | NOT CONVERGED | NODE | EDGE | band no -> yes |
+| Result 52 | apg:b2n:2100 | +5.0% ✗ | +5.016 | +5.018 | +3.290 | +5.017 | +3.288 | -1.65% | NOT CONVERGED | NODE | EDGE | band no -> yes |
+| Result 52 | apg:b2n:2300 | +5.1% ✗ | +5.112 | +5.113 | +3.547 | +5.112 | +3.546 | -1.49% | NOT CONVERGED | NODE | EDGE | band no -> yes |
+| Result 52 | apg:m13n:600 | -12.0% ✗ | -11.966 | -11.965 | -13.963 | -11.970 | -13.967 | -2.27% | NOT CONVERGED | GRID-y, NODE | - | dagger no -> yes |
+| Result 52 | apg:m13n:1500 | +0.4% ✓ | +0.386 | +0.387 | -1.104 | +0.384 | -1.105 | -1.49% | NOT CONVERGED | NODE | - | - |
+| Result 52 | apg:m13n:1800 | -0.2% ✓ | -0.170 | -0.169 | -1.545 | -0.171 | -1.545 | -1.38% | NOT CONVERGED | NODE | - | - |
+| Result 52 | apg:m13n:2100 | -0.2% ✓ | -0.237 | -0.236 | -1.573 | -0.238 | -1.573 | -1.34% | NOT CONVERGED | NODE | - | - |
+| Result 52 | apg:m13n:2300 | -1.5% ✓ | -1.460 | -1.460 | -2.731 | -1.461 | -2.731 | -1.29% | NOT CONVERGED | NODE | - | - |
+| Result 52 | apg:m16n:600 | -12.8% ✗ | -12.775 | -12.776 | -15.040 | -12.780 | -15.042 | -2.60% | NOT CONVERGED | GRID-y, NODE | - | dagger no -> yes |
+| Result 52 | apg:m16n:1500 | +8.5% ✗ | +8.525 | +8.526 | +6.452 | +8.523 | +6.449 | -1.91% | NOT CONVERGED | NODE | EDGE | - |
+| Result 52 | apg:m16n:1800 | +7.4% ✗ | +7.383 | +7.384 | +5.455 | +7.381 | +5.453 | -1.80% | NOT CONVERGED | NODE | EDGE | - |
+| Result 52 | apg:m16n:2100 | +5.9% ✗ | +5.870 | +5.870 | +4.142 | +5.868 | +4.141 | -1.63% | NOT CONVERGED | NODE | EDGE | band no -> yes |
+| Result 52 | apg:m16n:2300 | +3.6% ✓ | +3.605 | +3.605 | +2.063 | +3.604 | +2.062 | -1.49% | NOT CONVERGED | NODE | - | - |
+| Result 52 | apg:m18n:600 | -13.1% ✗ | -13.069 | -13.070 | -15.259 | -13.076 | -15.263 | -2.52% | NOT CONVERGED | GRID-y, NODE | - | dagger no -> yes |
+| Result 52 | apg:m18n:1500 | +18.6% ✗ | +18.646 | +18.644 | +15.651 | +18.638 | +15.647 | -2.53% | NOT CONVERGED | GRID-y, NODE | - | dagger no -> yes |
+| Result 52 | apg:m18n:1800 | +18.2% ✗ | +18.209 | +18.208 | +15.605 | +18.205 | +15.605 | -2.20% | NOT CONVERGED | GRID-y, NODE | - | dagger no -> yes |
+| Result 52 | apg:m18n:2100 | +16.7% ✗ | +16.696 | +16.695 | +14.418 | +16.693 | +14.418 | -1.95% | NOT CONVERGED | NODE | - | - |
+| Result 52 | apg:m18n:2300 | +7.3% ✗ | +7.331 | +7.330 | +5.487 | +7.329 | +5.488 | -1.72% | NOT CONVERGED | NODE | EDGE | - |
+(34 cells)
+
+2. SEEN cells (reported as predicted, not as findings; R112.md condition 8)
+| Column | Row | committed | R0 | B (R1) | R2y | R2x | Vf | d(Vf,B) | label | tags | notes | classification changes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Result 52 | par:channel186 | +1.7% ✓ | +1.660 | +1.660 | +1.662 | (no step knob) | +1.662 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:channel550 | -1.7% ✓ | -1.671 | -1.671 | -1.668 | (no step knob) | -1.668 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:channel934 | +0.2% ✓ | +0.244 | +0.244 | +0.247 | (no step knob) | +0.247 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:channel2000 | +0.6% ✓ | +0.612 | +0.612 | +0.616 | (no step knob) | +0.616 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:channel4179 | -0.5% ✓ | -0.479 | -0.479 | -0.475 | (no step knob) | -0.475 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:pipe496 | +0.1% ✓ | +0.140 | +0.140 | +0.142 | (no step knob) | +0.142 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:pipe1132 | +1.4% ✓ | +1.442 | +1.442 | +1.445 | (no step knob) | +1.445 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:pipe1972 | +1.9% ✓ | +1.867 | +1.867 | +1.871 | (no step knob) | +1.871 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:pipe3027 | +1.4% ✓ | +1.428 | +1.428 | +1.433 | (no step knob) | +1.433 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:pipe6008 | +1.4% ✓ | +1.387 | +1.387 | +1.393 | (no step knob) | +1.393 | +0.01% | CONVERGED | - | - | - |
+| Result 52 | par:pipe12055 | +0.8% ✓ | +0.813 | +0.813 | +0.820 | (no step knob) | +0.820 | +0.01% | CONVERGED | - | - | - |
+| Result 52 | par:open_channel181 | +3.5% ✗ | +3.498 | +3.498 | +3.499 | (no step knob) | +3.499 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:open_channel541 | +1.0% ✓ | +1.019 | +1.019 | +1.022 | (no step knob) | +1.022 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:open_channel994 | +1.5% ✓ | +1.492 | +1.492 | +1.495 | (no step knob) | +1.495 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:open_channel1996 | +1.4% ✓ | +1.355 | +1.355 | +1.359 | (no step knob) | +1.359 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:open_channel3009 | +0.4% ✓ | +0.373 | +0.373 | +0.378 | (no step knob) | +0.378 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:open_channel6010 | +1.1% ✓ | +1.110 | +1.110 | +1.116 | (no step knob) | +1.116 | +0.01% | CONVERGED | - | - | - |
+| Result 52 | par:couette170 | -3.5% ✗ | -3.505 | -3.505 | -3.502 | (no step knob) | -3.502 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:couette258 | -3.9% ✗ | -3.908 | -3.908 | -3.904 | (no step knob) | -3.904 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:couette509 | -7.0% ✗ | -6.958 | -6.958 | -6.954 | (no step knob) | -6.954 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | par:couette989 | -6.3% ✗ | -6.253 | -6.253 | -6.247 | (no step knob) | -6.247 | +0.01% | CONVERGED | - | - | - |
+| Result 52 | par:couette1033 | -5.5% ✗ | -5.466 | -5.466 | -5.461 | (no step knob) | -5.461 | +0.01% | CONVERGED | - | - | - |
+| Result 52 | par:couette1975 | -2.7% ✓ | -2.679 | -2.679 | -2.673 | (no step knob) | -2.673 | +0.01% | CONVERGED | - | - | - |
+| Result 52 | kkh:CP1:fixed | -0.1% ✓ | -0.070 | -0.070 | -0.070 | (no step knob) | -0.070 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | kkh:CP2:fixed | -0.3% ✓ | -0.316 | -0.316 | -0.315 | (no step knob) | -0.315 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | kkh:CP3:fixed | -1.1% ✓ | -1.126 | -1.126 | -1.126 | (no step knob) | -1.126 | +0.00% | CONVERGED | - | - | - |
+| Result 52 | S:plane_jet | 0.1052 ✓ | 0.10521 | 0.10521 | 0.10512 | (no step knob) | 0.10512 | -0.08% | CONVERGED | - | - | - |
+| Result 52 | S:round_jet | 0.0533* ✗ | 0.05333 | 0.05333 | 0.05333 | (no step knob) | 0.05333 | +0.00% | NOT CONVERGED | CYCLE | - | - |
+| Result 52 | S:plane_wake | 0.0663* ✓ | 0.06630 | 0.06630 | 0.06623 | (no step knob) | 0.06623 | -0.10% | CONVERGED | - | STALL (R1 last-10 spread 4.0e-06) | - |
+| Result 52 | S:mix0 | 0.0631 ✓ | 0.06308 | 0.06308 | 0.05414 | (no step knob) | 0.05414 | -14.17% | NOT CONVERGED | GRID-y | EDGE | band yes -> no; dagger no -> yes |
+| Result 52 | S:mix0.6 | 0.0711 ✓ | 0.07106 | 0.07106 | 0.06132 | (no step knob) | 0.06132 | -13.71% | NOT CONVERGED | GRID-y | EDGE | dagger no -> yes |
+| Result 52 | S:mix0.9 | 0.0721 ✓ | 0.07207 | 0.07207 | 0.06220 | (no step knob) | 0.06220 | -13.70% | NOT CONVERGED | GRID-y | EDGE | dagger no -> yes |
+| Result 52 | ratio:wake_jet | 0.63* ✓ | 0.63019 | 0.63019 | 0.63006 | (no step knob) | 0.63006 | -0.02% | CONVERGED | - | STALL (inherited: R1 last-10 spread 4.0e-06) | - |
+| Result 52 | ratio:round_plane | 0.51* ✗ | 0.50687 | 0.50687 | 0.50729 | (no step knob) | 0.50729 | +0.08% | NOT CONVERGED | CYCLE | - | - |
+(34 cells)
+
+3. Labels and tags by column (blind / seen)
+| Column | cells | CONVERGED | NOT CONVERGED | NOT TESTED (KNOB) | INCOMPLETE | CAP | GRID-y | GRID-x | GRID-xy | CYCLE | BRANCH | NODE | WALL-y1 | STALL | EDGE | class. changes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Result 52 (blind) | 34 | 9 | 25 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 25 | 0 | 0 | 9 | 11 |
+| Result 52 (seen) | 34 | 29 | 5 | 0 | 0 | 0 | 3 | 0 | 0 | 2 | 0 | 0 | 0 | 2 | 3 | 3 |
+
+4. Details per NOT CONVERGED / NOT TESTED cell (shifts; loops at their R1 cap; cycle; branch; knob)
+   Result 52 apg:b1n:600: NOT CONVERGED NODE; d(R1,R0) -0.00%, d(R2y,B) -1.70%, d(R2x,B) -0.00%, d(Vf,B) -1.70% [Vf R2xy]; Rn -13.664; R2xy -13.339
+       at R1 cap: R1 bl.march (51 at cap 400)
+       at R1 cap: R2x bl.march (56 at cap 400)
+       at R1 cap: R2xy bl.march (112 at cap 400)
+       at R1 cap: R2y bl.march (92 at cap 400)
+       at R1 cap: Rn bl.march (51 at cap 400)
+   Result 52 apg:b1n:1500: NOT CONVERGED NODE; d(R1,R0) -0.00%, d(R2y,B) -1.47%, d(R2x,B) +0.00%, d(Vf,B) -1.47% [Vf R2xy]; Rn -3.261; R2xy -2.350
+       at R1 cap: R1 bl.march (51 at cap 400)
+       at R1 cap: R2x bl.march (56 at cap 400)
+       at R1 cap: R2xy bl.march (112 at cap 400)
+       at R1 cap: R2y bl.march (92 at cap 400)
+       at R1 cap: Rn bl.march (51 at cap 400)
+   Result 52 apg:b1n:1800: NOT CONVERGED NODE; d(R1,R0) -0.00%, d(R2y,B) -1.36%, d(R2x,B) -0.00%, d(Vf,B) -1.36% [Vf R2xy]; Rn -2.189; R2xy -1.165
+       at R1 cap: R1 bl.march (51 at cap 400)
+       at R1 cap: R2x bl.march (56 at cap 400)
+       at R1 cap: R2xy bl.march (112 at cap 400)
+       at R1 cap: R2y bl.march (92 at cap 400)
+       at R1 cap: Rn bl.march (51 at cap 400)
+   Result 52 apg:b1n:2100: NOT CONVERGED NODE; d(R1,R0) -0.00%, d(R2y,B) -1.31%, d(R2x,B) -0.00%, d(Vf,B) -1.31% [Vf R2xy]; Rn -2.086; R2xy -0.993
+       at R1 cap: R1 bl.march (51 at cap 400)
+       at R1 cap: R2x bl.march (56 at cap 400)
+       at R1 cap: R2xy bl.march (112 at cap 400)
+       at R1 cap: R2y bl.march (92 at cap 400)
+       at R1 cap: Rn bl.march (51 at cap 400)
+   Result 52 apg:b1n:2300: NOT CONVERGED NODE; d(R1,R0) -0.00%, d(R2y,B) -1.26%, d(R2x,B) -0.00%, d(Vf,B) -1.26% [Vf R2xy]; Rn -1.791; R2xy -0.676
+       at R1 cap: R1 bl.march (51 at cap 400)
+       at R1 cap: R2x bl.march (56 at cap 400)
+       at R1 cap: R2xy bl.march (112 at cap 400)
+       at R1 cap: R2y bl.march (92 at cap 400)
+       at R1 cap: Rn bl.march (51 at cap 400)
+   Result 52 apg:b2n:600: NOT CONVERGED GRID-y,NODE; d(R1,R0) -0.00%, d(R2y,B) -2.11%, d(R2x,B) -0.00%, d(Vf,B) -2.11% [Vf R2xy]; Rn -15.152; R2xy -14.907
+       at R1 cap: R1 bl.march (49 at cap 400)
+       at R1 cap: R2x bl.march (64 at cap 400)
+       at R1 cap: R2xy bl.march (95 at cap 400)
+       at R1 cap: R2y bl.march (90 at cap 400)
+       at R1 cap: Rn bl.march (40 at cap 400)
+   Result 52 apg:b2n:1500: NOT CONVERGED NODE; d(R1,R0) +0.00%, d(R2y,B) -1.89%, d(R2x,B) -0.00%, d(Vf,B) -1.90% [Vf R2xy]; Rn +2.235; R2xy +3.277
+       at R1 cap: R1 bl.march (49 at cap 400)
+       at R1 cap: R2x bl.march (64 at cap 400)
+       at R1 cap: R2xy bl.march (95 at cap 400)
+       at R1 cap: R2y bl.march (90 at cap 400)
+       at R1 cap: Rn bl.march (40 at cap 400)
+   Result 52 apg:b2n:1800: NOT CONVERGED NODE; d(R1,R0) +0.00%, d(R2y,B) -1.75%, d(R2x,B) -0.00%, d(Vf,B) -1.76% [Vf R2xy]; Rn +2.723; R2xy +3.944
+       at R1 cap: R1 bl.march (49 at cap 400)
+       at R1 cap: R2x bl.march (64 at cap 400)
+       at R1 cap: R2xy bl.march (95 at cap 400)
+       at R1 cap: R2y bl.march (90 at cap 400)
+       at R1 cap: Rn bl.march (40 at cap 400)
+   Result 52 apg:b2n:2100: NOT CONVERGED NODE; d(R1,R0) +0.00%, d(R2y,B) -1.65%, d(R2x,B) -0.00%, d(Vf,B) -1.65% [Vf R2xy]; Rn +1.956; R2xy +3.288
+       at R1 cap: R1 bl.march (49 at cap 400)
+       at R1 cap: R2x bl.march (64 at cap 400)
+       at R1 cap: R2xy bl.march (95 at cap 400)
+       at R1 cap: R2y bl.march (90 at cap 400)
+       at R1 cap: Rn bl.march (40 at cap 400)
+   Result 52 apg:b2n:2300: NOT CONVERGED NODE; d(R1,R0) +0.00%, d(R2y,B) -1.49%, d(R2x,B) -0.00%, d(Vf,B) -1.49% [Vf R2xy]; Rn +2.215; R2xy +3.546
+       at R1 cap: R1 bl.march (49 at cap 400)
+       at R1 cap: R2x bl.march (64 at cap 400)
+       at R1 cap: R2xy bl.march (95 at cap 400)
+       at R1 cap: R2y bl.march (90 at cap 400)
+       at R1 cap: Rn bl.march (40 at cap 400)
+   Result 52 apg:m13n:600: NOT CONVERGED GRID-y,NODE; d(R1,R0) +0.00%, d(R2y,B) -2.27%, d(R2x,B) -0.01%, d(Vf,B) -2.27% [Vf R2xy]; Rn -14.168; R2xy -13.967
+       at R1 cap: R1 bl.march (40 at cap 400)
+       at R1 cap: R2x bl.march (46 at cap 400)
+       at R1 cap: R2xy bl.march (88 at cap 400)
+       at R1 cap: R2y bl.march (68 at cap 400)
+       at R1 cap: Rn bl.march (35 at cap 400)
+   Result 52 apg:m13n:1500: NOT CONVERGED NODE; d(R1,R0) +0.00%, d(R2y,B) -1.49%, d(R2x,B) -0.00%, d(Vf,B) -1.49% [Vf R2xy]; Rn -2.193; R2xy -1.105
+       at R1 cap: R1 bl.march (40 at cap 400)
+       at R1 cap: R2x bl.march (46 at cap 400)
+       at R1 cap: R2xy bl.march (88 at cap 400)
+       at R1 cap: R2y bl.march (68 at cap 400)
+       at R1 cap: Rn bl.march (35 at cap 400)
+   Result 52 apg:m13n:1800: NOT CONVERGED NODE; d(R1,R0) +0.00%, d(R2y,B) -1.38%, d(R2x,B) -0.00%, d(Vf,B) -1.38% [Vf R2xy]; Rn -2.745; R2xy -1.545
+       at R1 cap: R1 bl.march (40 at cap 400)
+       at R1 cap: R2x bl.march (46 at cap 400)
+       at R1 cap: R2xy bl.march (88 at cap 400)
+       at R1 cap: R2y bl.march (68 at cap 400)
+       at R1 cap: Rn bl.march (35 at cap 400)
+   Result 52 apg:m13n:2100: NOT CONVERGED NODE; d(R1,R0) +0.00%, d(R2y,B) -1.34%, d(R2x,B) -0.00%, d(Vf,B) -1.34% [Vf R2xy]; Rn -2.850; R2xy -1.573
+       at R1 cap: R1 bl.march (40 at cap 400)
+       at R1 cap: R2x bl.march (46 at cap 400)
+       at R1 cap: R2xy bl.march (88 at cap 400)
+       at R1 cap: R2y bl.march (68 at cap 400)
+       at R1 cap: Rn bl.march (35 at cap 400)
+   Result 52 apg:m13n:2300: NOT CONVERGED NODE; d(R1,R0) +0.00%, d(R2y,B) -1.29%, d(R2x,B) -0.00%, d(Vf,B) -1.29% [Vf R2xy]; Rn -4.014; R2xy -2.731
+       at R1 cap: R1 bl.march (40 at cap 400)
+       at R1 cap: R2x bl.march (46 at cap 400)
+       at R1 cap: R2xy bl.march (88 at cap 400)
+       at R1 cap: R2y bl.march (68 at cap 400)
+       at R1 cap: Rn bl.march (35 at cap 400)
+   Result 52 apg:m16n:600: NOT CONVERGED GRID-y,NODE; d(R1,R0) -0.00%, d(R2y,B) -2.60%, d(R2x,B) -0.00%, d(Vf,B) -2.60% [Vf R2xy]; Rn -15.163; R2xy -15.042
+       at R1 cap: R1 bl.march (33 at cap 400)
+       at R1 cap: R2x bl.march (42 at cap 400)
+       at R1 cap: R2xy bl.march (89 at cap 400)
+       at R1 cap: R2y bl.march (75 at cap 400)
+       at R1 cap: Rn bl.march (42 at cap 400)
+   Result 52 apg:m16n:1500: NOT CONVERGED NODE; d(R1,R0) +0.00%, d(R2y,B) -1.91%, d(R2x,B) -0.00%, d(Vf,B) -1.91% [Vf R2xy]; Rn +5.222; R2xy +6.449
+       at R1 cap: R1 bl.march (33 at cap 400)
+       at R1 cap: R2x bl.march (42 at cap 400)
+       at R1 cap: R2xy bl.march (89 at cap 400)
+       at R1 cap: R2y bl.march (75 at cap 400)
+       at R1 cap: Rn bl.march (42 at cap 400)
+   Result 52 apg:m16n:1800: NOT CONVERGED NODE; d(R1,R0) +0.00%, d(R2y,B) -1.80%, d(R2x,B) -0.00%, d(Vf,B) -1.80% [Vf R2xy]; Rn +4.040; R2xy +5.453
+       at R1 cap: R1 bl.march (33 at cap 400)
+       at R1 cap: R2x bl.march (42 at cap 400)
+       at R1 cap: R2xy bl.march (89 at cap 400)
+       at R1 cap: R2y bl.march (75 at cap 400)
+       at R1 cap: Rn bl.march (42 at cap 400)
+   Result 52 apg:m16n:2100: NOT CONVERGED NODE; d(R1,R0) +0.00%, d(R2y,B) -1.63%, d(R2x,B) -0.00%, d(Vf,B) -1.63% [Vf R2xy]; Rn +2.641; R2xy +4.141
+       at R1 cap: R1 bl.march (33 at cap 400)
+       at R1 cap: R2x bl.march (42 at cap 400)
+       at R1 cap: R2xy bl.march (89 at cap 400)
+       at R1 cap: R2y bl.march (75 at cap 400)
+       at R1 cap: Rn bl.march (42 at cap 400)
+   Result 52 apg:m16n:2300: NOT CONVERGED NODE; d(R1,R0) +0.00%, d(R2y,B) -1.49%, d(R2x,B) -0.00%, d(Vf,B) -1.49% [Vf R2xy]; Rn +0.581; R2xy +2.062
+       at R1 cap: R1 bl.march (33 at cap 400)
+       at R1 cap: R2x bl.march (42 at cap 400)
+       at R1 cap: R2xy bl.march (89 at cap 400)
+       at R1 cap: R2y bl.march (75 at cap 400)
+       at R1 cap: Rn bl.march (42 at cap 400)
+   Result 52 apg:m18n:600: NOT CONVERGED GRID-y,NODE; d(R1,R0) -0.00%, d(R2y,B) -2.52%, d(R2x,B) -0.01%, d(Vf,B) -2.52% [Vf R2xy]; Rn -15.409; R2xy -15.263
+       at R1 cap: R1 bl.march (34 at cap 400)
+       at R1 cap: R2x bl.march (48 at cap 400)
+       at R1 cap: R2xy bl.march (86 at cap 400)
+       at R1 cap: R2y bl.march (64 at cap 400)
+       at R1 cap: Rn bl.march (38 at cap 400)
+   Result 52 apg:m18n:1500: NOT CONVERGED GRID-y,NODE; d(R1,R0) -0.00%, d(R2y,B) -2.52%, d(R2x,B) -0.01%, d(Vf,B) -2.53% [Vf R2xy]; Rn +14.335; R2xy +15.647
+       at R1 cap: R1 bl.march (34 at cap 400)
+       at R1 cap: R2x bl.march (48 at cap 400)
+       at R1 cap: R2xy bl.march (86 at cap 400)
+       at R1 cap: R2y bl.march (64 at cap 400)
+       at R1 cap: Rn bl.march (38 at cap 400)
+   Result 52 apg:m18n:1800: NOT CONVERGED GRID-y,NODE; d(R1,R0) -0.00%, d(R2y,B) -2.20%, d(R2x,B) -0.00%, d(Vf,B) -2.20% [Vf R2xy]; Rn +14.055; R2xy +15.605
+       at R1 cap: R1 bl.march (34 at cap 400)
+       at R1 cap: R2x bl.march (48 at cap 400)
+       at R1 cap: R2xy bl.march (86 at cap 400)
+       at R1 cap: R2y bl.march (64 at cap 400)
+       at R1 cap: Rn bl.march (38 at cap 400)
+   Result 52 apg:m18n:2100: NOT CONVERGED NODE; d(R1,R0) -0.00%, d(R2y,B) -1.95%, d(R2x,B) -0.00%, d(Vf,B) -1.95% [Vf R2xy]; Rn +12.724; R2xy +14.418
+       at R1 cap: R1 bl.march (34 at cap 400)
+       at R1 cap: R2x bl.march (48 at cap 400)
+       at R1 cap: R2xy bl.march (86 at cap 400)
+       at R1 cap: R2y bl.march (64 at cap 400)
+       at R1 cap: Rn bl.march (38 at cap 400)
+   Result 52 apg:m18n:2300: NOT CONVERGED NODE; d(R1,R0) -0.00%, d(R2y,B) -1.72%, d(R2x,B) -0.00%, d(Vf,B) -1.72% [Vf R2xy]; Rn +3.936; R2xy +5.488
+       at R1 cap: R1 bl.march (34 at cap 400)
+       at R1 cap: R2x bl.march (48 at cap 400)
+       at R1 cap: R2xy bl.march (86 at cap 400)
+       at R1 cap: R2y bl.march (64 at cap 400)
+       at R1 cap: Rn bl.march (38 at cap 400)
+   Result 52 S:round_jet: NOT CONVERGED CYCLE; d(R1,R0) +0.00%, d(R2y,B) +0.00%, d(R2x,B) +0.00%, d(Vf,B) +0.00% [Vf R2y]; R5 0.05333
+       at R1 cap: R1 unify.symmetric (1 at cap 9000)
+       at R1 cap: R2y unify.symmetric (1 at cap 9000)
+       stop test: R1 last-10 spread 1.7e-02
+   Result 52 S:mix0: NOT CONVERGED GRID-y; d(R1,R0) +0.00%, d(R2y,B) -14.17%, d(R2x,B) +0.00%, d(Vf,B) -14.17% [Vf R2y]; R5 0.06308
+   Result 52 S:mix0.6: NOT CONVERGED GRID-y; d(R1,R0) +0.00%, d(R2y,B) -13.71%, d(R2x,B) +0.00%, d(Vf,B) -13.71% [Vf R2y]; R5 0.07106
+   Result 52 S:mix0.9: NOT CONVERGED GRID-y; d(R1,R0) +0.00%, d(R2y,B) -13.70%, d(R2x,B) +0.00%, d(Vf,B) -13.70% [Vf R2y]; R5 0.07207
+   Result 52 ratio:round_plane: NOT CONVERGED CYCLE; d(R1,R0) +0.00%, d(R2y,B) +0.08%, d(R2x,B) +0.00%, d(Vf,B) +0.08% [Vf R2y]
+       at R1 cap: R1 unify.symmetric (1 at cap 9000)
+       at R1 cap: R2y unify.symmetric (1 at cap 9000)
+       stop test: inherited: R1 last-10 spread 1.7e-02
+
+5. Controls (R112.md condition 9; a failed control is reported with the inference it undercuts; it changes no tag by itself)
+   kept, knob (A1): Result 52 mixing layer r = 0: R2y 0.05414160391073126 vs mlconv r52 n 2401 0.05414160391073126: +0.00% -> PASS
+   kept, knob (A1): Result 52 mixing layer r = 0.6: R2y 0.06131546549231327 vs mlconv r52 n 2401 0.06131546549231327: +0.00% -> PASS
+   kept, knob (A1): Result 52 mixing layer r = 0.9: R2y 0.0622023941755211 vs mlconv r52 n 2401 0.0622023941755211: +0.00% -> PASS
+   adapted, knob (A1): Result 52 S:plane_wake: R2y 0.06623301003002732 vs Result 61 g2 0.06623301003002732 (turbmom_r61_free_converged.json; valid because Result 52's R0 equals Result 61's on this cell): +0.00% -> PASS
+   adapted, knob (A1): Result 52 S:plane_jet: R2y 0.10512233423559436 vs Result 61 g2 0.10512233423559436 (turbmom_r61_free_converged.json; valid because Result 52's R0 equals Result 61's on this cell): +0.00% -> PASS
+   kept, round-jet cycle band: NOT RUN. The frozen band 0.08554-0.08663 is Result 61's logged g2 cycle; Result 52's round jet (committed 0.0533) has no logged band of values (R52.md gives only a 1.7% spread), so there is no band to test against. For information only (not a control):
+     R1 round jet last 10 iterates 0.05332677834029872 .. 0.05425736410181396 (spread 1.73% of the mean; R52.md 1.7%)
+     R2y round jet last 10 iterates 0.05332744636200492 .. 0.05425807462204666 (spread 1.73% of the mean; R52.md 1.7%)
+   NOT RUN (column not in this audit): Result 106's Principle and k-w mixing-layer controls (r = 0.6, 0.9 within 0.1%; k-w r = 0 within 2%) concern columns other than Result 52.
+   kept: R0 against the committed JSON (turbmom_scorecard_unified.json, relative 1e-9; per solver in turbmom_r112_R0.log section 4):
+     Result 52: all rows within 1e-9
+
+6. Loop statistics per configuration (records of the jobs run in it; at_cap = solves or steps ending at the cap)
+   R0: bl.march 1781/444354 at cap in 6/6 calls; brentq 0/1891 at cap in 0/6 calls; rans1d.solve 0/23 at cap in 0/23 calls; sigma.parallel 0/29 at cap in 0/29 calls; unify.mixing_layer 0/3 at cap in 0/3 calls; unify.symmetric 2/3 at cap in 2/3 calls
+      knob mismatches: 0
+   R1: bl.march 237/444354 at cap in 6/6 calls; brentq 0/18000 at cap in 0/2 calls; unify.symmetric 2/2 at cap in 2/2 calls
+      knob mismatches: 0
+   R2y: bl.march 424/444417 at cap in 6/6 calls; brentq 0/9304 at cap in 0/6 calls; rans1d.solve 0/23 at cap in 0/23 calls; sigma.parallel 0/29 at cap in 0/29 calls; unify.mixing_layer 0/3 at cap in 0/3 calls; unify.symmetric 1/3 at cap in 1/3 calls
+      knob mismatches: 0
+   R2x: bl.march 296/888704 at cap in 6/6 calls
+      knob mismatches: 0
+   R2xy: bl.march 470/878775 at cap in 5/5 calls
+      knob mismatches: 0
+   Rn: bl.march 240/444424 at cap in 6/6 calls
+      knob mismatches: 0
+   R5: brentq 0/18000 at cap in 0/2 calls; unify.mixing_layer 0/3 at cap in 0/3 calls; unify.symmetric 2/2 at cap in 2/2 calls
+      knob mismatches: 0
+
+7. What the bar would read (REPORTED, NOT APPLIED): every NOT CONVERGED cell counted as failed, every CONVERGED cell scored on its Vf (band, the scorer's * from R1 or R2y); NOT TESTED (KNOB) and INCOMPLETE cells keep their committed mark; wall-jet rows (R105) and every out-of-scope row keep their committed mark; separated rows count as failed (no solver).
+| Rule | wall now -> would | bl now -> would | free now -> would | sep now -> would | total now -> would |
+|---|---|---|---|---|---|
+| Result 52 | 20/26 -> 20/26 | 16/34 -> 7/34 | 4/11 -> 1/11 | 0/5 -> 0/5 | 40% -> 27% |
+
+7b. Alternative convention (REPORTED, NOT APPLIED; judge AUDIT report 1, finding 1): every in-scope cell scored on its Vf whatever its label (inside the band and no scorer * in R1 or R2y); other rows as in 7. 'lost by convention' = committed passes that 7 counts as failed only because the cell is NOT CONVERGED while its Vf stays in the band.
+| Rule | wall now -> Vf-scored | bl now -> Vf-scored | free now -> Vf-scored | sep now -> Vf-scored | total now -> Vf-scored | lost by convention |
+|---|---|---|---|---|---|---|
+| Result 52 | 20/26 -> 20/26 | 16/34 -> 21/34 | 4/11 -> 3/11 | 0/5 -> 0/5 | 40% -> 41% | 11 |
+
+8. Claim under test (every in-scope cell CONVERGED with no CLASSIFICATION CHANGES): REFUTED (30 of 68 cells not CONVERGED; 14 cells with a classification change)

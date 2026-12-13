@@ -1,0 +1,471 @@
+{
+ "column": "Result 52",
+ "convention": "R109 S (strict); N and V display only; re-implemented in turbmom_r112_readings_common",
+ "counts": {
+  "committed": {
+   "wall": 20,
+   "bl": 16,
+   "free": 4,
+   "sep": 0
+  },
+  "S": {
+   "wall": 20,
+   "bl": 7,
+   "free": 1,
+   "sep": 0
+  },
+  "N": {
+   "wall": 20,
+   "bl": 21,
+   "free": 1,
+   "sep": 0
+  },
+  "V": {
+   "wall": 20,
+   "bl": 21,
+   "free": 3,
+   "sep": 0
+  }
+ },
+ "totals": {
+  "committed": 0.40086384204031267,
+  "S": 0.26650555327025915,
+  "N": 0.3694467297408474,
+  "V": 0.4149012751953929
+ },
+ "n": {
+  "wall": 26,
+  "bl": 34,
+  "free": 11,
+  "sep": 5
+ },
+ "changed_cells": [
+  {
+   "column": "Result 52",
+   "family": "bl",
+   "key": "apg:b1n:1500",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 1500",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "-0.9% ✓",
+   "Vf": -2.3497195965732076,
+   "Rn": -3.2609466176376833,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 52",
+   "family": "bl",
+   "key": "apg:b1n:1800",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 1800",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+0.2% ✓",
+   "Vf": -1.1647570629507498,
+   "Rn": -2.1889829781258974,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 52",
+   "family": "bl",
+   "key": "apg:b1n:2100",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 2100",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+0.3% ✓",
+   "Vf": -0.9925577545867759,
+   "Rn": -2.0859536770459264,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 52",
+   "family": "bl",
+   "key": "apg:b1n:2300",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 2300",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+0.6% ✓",
+   "Vf": -0.6755128870660987,
+   "Rn": -1.79109434857887,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 52",
+   "family": "bl",
+   "key": "apg:b2n:1500",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 1500",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+5.3% ✗",
+   "Vf": 3.276590168483695,
+   "Rn": 2.2352051886529667,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": false,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 52",
+   "family": "bl",
+   "key": "apg:b2n:1800",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 1800",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+5.8% ✗",
+   "Vf": 3.9439495433907235,
+   "Rn": 2.722877170561344,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": false,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 52",
+   "family": "bl",
+   "key": "apg:b2n:2100",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 2100",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+5.0% ✗",
+   "Vf": 3.287878611255457,
+   "Rn": 1.9561468226408474,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": false,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 52",
+   "family": "bl",
+   "key": "apg:b2n:2300",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 2300",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+5.1% ✗",
+   "Vf": 3.545535778841602,
+   "Rn": 2.214835220408262,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": false,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 52",
+   "family": "bl",
+   "key": "apg:m13n:1500",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 1500",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+0.4% ✓",
+   "Vf": -1.1051265913286423,
+   "Rn": -2.1928538944058995,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 52",
+   "family": "bl",
+   "key": "apg:m13n:1800",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 1800",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "-0.2% ✓",
+   "Vf": -1.5454843616870662,
+   "Rn": -2.745164579911241,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 52",
+   "family": "bl",
+   "key": "apg:m13n:2100",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 2100",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "-0.2% ✓",
+   "Vf": -1.5731570598653377,
+   "Rn": -2.849942211247569,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 52",
+   "family": "bl",
+   "key": "apg:m13n:2300",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 2300",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "-1.5% ✓",
+   "Vf": -2.730965864487478,
+   "Rn": -4.013791646969079,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 52",
+   "family": "bl",
+   "key": "apg:m16n:2100",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 2100",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+5.9% ✗",
+   "Vf": 4.140883938546902,
+   "Rn": 2.6405125231687476,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": false,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 52",
+   "family": "bl",
+   "key": "apg:m16n:2300",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 2300",
+   "quantity": "C_f error %",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "NODE"
+   ],
+   "committed": "+3.6% ✓",
+   "Vf": 2.0619727160890333,
+   "Rn": 0.580686622392701,
+   "Rw": null,
+   "band": [
+    -5.0,
+    5.0
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": true,
+   "V": true
+  },
+  {
+   "column": "Result 52",
+   "family": "free",
+   "key": "S:mix0",
+   "row": "mixing layer, r = 0 (marched)",
+   "quantity": "spreading rate S",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "0.0631 ✓",
+   "Vf": 0.05414160391073126,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    0.06,
+    0.11
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": false
+  },
+  {
+   "column": "Result 52",
+   "family": "free",
+   "key": "S:mix0.6",
+   "row": "mixing layer, r = 0.6 (marched)",
+   "quantity": "spreading rate S",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "0.0711 ✓",
+   "Vf": 0.06131546549231327,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    0.06,
+    0.11
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": true
+  },
+  {
+   "column": "Result 52",
+   "family": "free",
+   "key": "S:mix0.9",
+   "row": "mixing layer, r = 0.9 (marched)",
+   "quantity": "spreading rate S",
+   "label": "NOT CONVERGED",
+   "tags": [
+    "GRID-y"
+   ],
+   "committed": "0.0721 ✓",
+   "Vf": 0.0622023941755211,
+   "Rn": null,
+   "Rw": null,
+   "band": [
+    0.06,
+    0.11
+   ],
+   "committed_pass": true,
+   "S": false,
+   "N": false,
+   "V": true
+  }
+ ],
+ "rule3": [
+  {
+   "column": "Result 52",
+   "family": "free",
+   "row": "plane wake, marched in physical coordinates, y_1/2 15-30",
+   "quantity": "spreading rate S",
+   "key": "S:wake_march",
+   "committed_pass": false
+  },
+  {
+   "column": "Result 52",
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "spreading rate S",
+   "key": "S:wall_jet",
+   "committed_pass": false
+  },
+  {
+   "column": "Result 52",
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "y_m/y_1/2",
+   "key": "ym:wall_jet",
+   "committed_pass": false
+  },
+  {
+   "column": "Result 52",
+   "family": "sep",
+   "row": "all 5 rows",
+   "quantity": "not in the log",
+   "key": null,
+   "committed_pass": false
+  }
+ ],
+ "stops": [],
+ "applied_to_bar": false
+}
