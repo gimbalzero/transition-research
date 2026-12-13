@@ -1,0 +1,4 @@
+source sha256 conv-div-mean.dat 2d9ffef79242896d71f0518fc363991836268ab09c9f63956f0fd73431e52185
+source sha256 conv-div-budgets.dat d15900431422c8dc84ce404f03c64cb7413edb224588c14ec9f798de4cdc2f46
+wrote convdiv_lower.npz: 31 arrays of shape (768, 193), 16127594 bytes, sha256 d613b16f329303b7cddf9bc9735bc2b686f64d1e0f51236367ad07cd7ab80ebd
+arrays: x y U V dUdx dUdy dVdx dVdy uu vv ww uv uv_P uv_T uv_PS uv_PD uv_DV uv_EPS uv_C k_P k_T k_PS k_PD k_DV k_EPS k_C uu_EPS vv_EPS ww_EPS uu_PS vv_PS

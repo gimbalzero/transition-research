@@ -1,0 +1,73 @@
+source sha256 hill_LES_avgresults.dat d97d6f09f077c99b48b94a7c77d8aa40867e24b4912c9c82d7f4636014463935
+source sha256 hill_LES_budgets_all.dat ee6abcc3cf90080e2bc7f52fbfb56c15fe5f0159473d278e5ecaafb0b5a3b2dd
+  'x' -> x
+  'y' -> y
+  'p' -> p
+  'u/Ub' -> u
+  'v/Ub' -> v
+  'w/Ub' -> w
+  'nu_t/nu' -> nu_t_over_nu
+  'uu/Ub^2' -> uu
+  'vv/Ub^2' -> vv
+  'ww/Ub^2' -> ww
+  'uv/Ub^2' -> uv
+  'uw/Ub^2' -> uw
+  'vw/Ub^2' -> vw
+  'k/Ub^2' -> k
+  'production_k' -> budget_production_k
+  'turb_transport_k (triplemom)' -> budget_turb_transport_k
+  'pres_strain_k' -> budget_pres_strain_k
+  'pres_diffusion_k' -> budget_pres_diffusion_k
+  'visc_diffusion_k' -> budget_visc_diffusion_k
+  'dissipation_k' -> budget_dissipation_k
+  'convection_k' -> budget_convection_k
+  'sgsterm_k' -> budget_sgsterm_k
+  'production_uu' -> budget_production_uu
+  'turb_transport_uu (triplemom)' -> budget_turb_transport_uu
+  'pres_strain_uu' -> budget_pres_strain_uu
+  'pres_diffusion_uu' -> budget_pres_diffusion_uu
+  'visc_diffusion_uu' -> budget_visc_diffusion_uu
+  'dissipation_uu' -> budget_dissipation_uu
+  'convection_uu' -> budget_convection_uu
+  'sgsterm_uu' -> budget_sgsterm_uu
+  'production_uv' -> budget_production_uv
+  'turb_transport_uv (triplemom)' -> budget_turb_transport_uv
+  'pres_strain_uv' -> budget_pres_strain_uv
+  'pres_diffusion_uv' -> budget_pres_diffusion_uv
+  'visc_diffusion_uv' -> budget_visc_diffusion_uv
+  'dissipation_uv' -> budget_dissipation_uv
+  'convection_uv' -> budget_convection_uv
+  'sgsterm_uv' -> budget_sgsterm_uv
+  'production_uw' -> budget_production_uw
+  'turb_transport_uw (triplemom)' -> budget_turb_transport_uw
+  'pres_strain_uw' -> budget_pres_strain_uw
+  'pres_diffusion_uw' -> budget_pres_diffusion_uw
+  'visc_diffusion_uw' -> budget_visc_diffusion_uw
+  'dissipation_uw' -> budget_dissipation_uw
+  'convection_uw' -> budget_convection_uw
+  'sgsterm_uw' -> budget_sgsterm_uw
+  'production_vv' -> budget_production_vv
+  'turb_transport_vv (triplemom)' -> budget_turb_transport_vv
+  'pres_strain_vv' -> budget_pres_strain_vv
+  'pres_diffusion_vv' -> budget_pres_diffusion_vv
+  'visc_diffusion_vv' -> budget_visc_diffusion_vv
+  'dissipation_vv' -> budget_dissipation_vv
+  'convection_vv' -> budget_convection_vv
+  'sgsterm_vv' -> budget_sgsterm_vv
+  'production_vw' -> budget_production_vw
+  'turb_transport_vw (triplemom)' -> budget_turb_transport_vw
+  'pres_strain_vw' -> budget_pres_strain_vw
+  'pres_diffusion_vw' -> budget_pres_diffusion_vw
+  'visc_diffusion_vw' -> budget_visc_diffusion_vw
+  'dissipation_vw' -> budget_dissipation_vw
+  'convection_vw' -> budget_convection_vw
+  'sgsterm_vw' -> budget_sgsterm_vw
+  'production_ww' -> budget_production_ww
+  'turb_transport_ww (triplemom)' -> budget_turb_transport_ww
+  'pres_strain_ww' -> budget_pres_strain_ww
+  'pres_diffusion_ww' -> budget_pres_diffusion_ww
+  'visc_diffusion_ww' -> budget_visc_diffusion_ww
+  'dissipation_ww' -> budget_dissipation_ww
+  'convection_ww' -> budget_convection_ww
+  'sgsterm_ww' -> budget_sgsterm_ww
+wrote hill_les_field.npz: 70 arrays of shape (128, 196), 6354293 bytes, sha256 8583177bdb49be3c8cf84a26a944d61d064998b0b3ba88a50ef3f937c21e203a

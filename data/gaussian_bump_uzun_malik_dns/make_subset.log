@@ -1,0 +1,3 @@
+source sha256 SpeedBump-ReL-2M-Statistics.dat a71104f3dee3937f665604f0588112bf0340ee73ac2367fbe8677c2727e94b68
+I 15146 J 384; x -0.19991..0.69974, 991 columns (source i 5370..13290 step 8); j 0..339
+wrote bump2M_subset.npz: 10 arrays of shape (991, 340), 9984136 bytes, sha256 03eb7401a93d9f8f21991373ab2ba43be4514c6fd35b97275a4f015c00dbf3c7

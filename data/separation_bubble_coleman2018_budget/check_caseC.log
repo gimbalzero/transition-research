@@ -1,0 +1,12 @@
+shape (985, 205) x -5.9995..3.9943, dx 0.01015..0.01016; y 0..1.0027, first point 2.19e-05, dy at y=0.1: 0.0026
+wall-reversed (U at first point < 0): x -1.439..0.399, 177 columns
+max height of U < 0: 0.0266 at x = -0.363
+committed columns_caseC.csv x that fall on this subset: compared U, uu, -uv: max abs diff 5.05e-09
+eps / (nu <omega'omega'>): median 0.99963, 1-99% 0.9839..1.0737
+k vs half trace of stresses: max |diff| / max k = 1.99e-03
+source Dk/Dt - sum(P_k, -eps, T_k, D_k, Pi_k): rms 6.0e-11 (definitional)
+independent closure: U.grad k (FD on the subset) - source Dk/Dt (= sum of the source terms): rms / rms(Dk/Dt) 0.114, rms / rms(eps) 0.006
+P_k from FD on the subset vs source P_k: rms err / rms value 0.003
+continuity rms(dU/dx + dV/dy)/rms(dU/dy): 4.47e-05
+vorticity: Omega_z vs FD dV/dx - dU/dy: rms err / rms 0.002
+Re_t = k^2/(nu eps), y > 0.02: median 1463, 5-95% 229..2776; min eps 6.73e-09

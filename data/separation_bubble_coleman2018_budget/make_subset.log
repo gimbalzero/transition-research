@@ -1,0 +1,7 @@
+source sha256 Qofxy_CaseC_xavg.dat 1287f9bdb9cd9e688bc9534ee4135995e98a549c7911bc91c8da0bee74afeb41
+source sha256 btkeofxy_CaseC_TMR.dat 39dad1d444b2dfc75de7775452584ccca3b8a42649d5779dca594b5c66e80521
+source variables (mean): ['x', 'y', 'U', 'V', 'Psi', 'Omega_z', 'P/\\\\rho', "\\\\bar(\\\\omega'_j \\\\omega'_j)", "\\\\bar(u'u')", "\\\\bar(v'v')", "\\\\bar(w'w')", "-\\\\bar(u'v')"]
+source variables (budget): ['x', 'y', 'k', 'Dk/Dt', 'P_k', '-eps_k', 'T_k', 'D_k', 'Pi_k']
+x -5.9995..3.9943, 985 columns (source j 2171..5123 step 3)
+wrote caseC_field.npz: 19 arrays of shape (985, 205), 12445818 bytes, sha256 3fc7ed75578a3e1888e03ee88763d24d7050f7f0c953d073a1b197be237ea8b9
+arrays: x y U V Psi Omega_z P omega2 uu vv ww uv k DkDt P_k eps T_k D_k Pi_k
