@@ -823,3 +823,10 @@ The rule against long runs is lifted. The freeze-before-solve, judge and converg
 - Smoke n = 40, Λ 4, C_s 0.2, ξ_max 30, Nt = 4: the evolved state creates energy (net T ≈ +30% of the noise, covariant, uniform in height) and R loses positivity at the two lowest nodes (ww diagonal < 0).
 - Hypothesis under test: Nt = 4 angular rectangle rule cannot integrate an angle-dependent transfer (cancellation between angles missed). Test: t(φ) at 16 angles on interpolated tables (scratch `angq.py`).
 - No κ or stress integral computed.
+
+## 2026-12-14 08:25 UTC: (a″) energy creation is not quadrature error (screen-grade, κ blind)
+
+- 16 angles (tables interpolated from Nt = 4): net T / noise = +0.32, same as Nt = 4. t(φ) peaks at φ = π/2 (13.3 against 0.3 at φ = 0).
+- Triad quadrature at fixed k converged: φ = 0, t = 0.3074 / 0.3075 / 0.3069 / 0.3077 for (npsi, nrho) = (8,16), (16,32), (32,32), (16,64); φ = π/2, 13.35 / 13.51.
+- So the per-k transfer and the angle sum are resolved; the creation is in the operator or the domain, not the quadrature.
+- Evolved state: the along-k horizontal component piles up at the bottom node (w ≈ 24 at φ = π/2 against ≈ 2 four nodes up; u ≈ 2.1 at φ = 0). Candidate: the C1 continuation below ξ_min feeds legs with |p| < 1 from a reservoir outside the budget. Test: `UniformLog.below = "zero"` (new option, default unchanged).

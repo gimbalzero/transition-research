@@ -159,6 +159,7 @@ class UniformLog:
     bumps of width 1.2 Delta s centred on every second node (shift-invariant inside, no grid-scale mode)."""
     def __init__(self, n, xi_min=1e-3, xi_max=30.0):
         self.n, self.xi_min, self.xi_max, self.L = n, xi_min, xi_max, None
+        self.below = "c1"            # field below xi_min: "c1" continuation (default) or "zero" (closed domain)
         self.s = np.linspace(np.log(xi_min), np.log(xi_max), n); self.h = self.s[1] - self.s[0]
         self.xi = np.exp(self.s)
         self.Ds = _fd_matrix(n, self.h)
@@ -174,6 +175,8 @@ class UniformLog:
             if xiv > self.xi_max * (1 + 1e-12):
                 if tail is not None:
                     Mx[r, -1] = tail(xiv, self.xi[-1])
+                continue
+            if xiv < self.xi_min * (1 - 1e-12) and self.below == "zero":
                 continue
             if xiv <= self.xi_min:
                 Mx[r] = (xiv - self.xi_min) * self.D[0]; Mx[r, 0] += 1.0
