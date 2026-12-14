@@ -46,7 +46,7 @@ t0 = time.time(); HIST = []; AAX, AAF = [], []; AAM = int(os.environ.get('AAM', 
 for it in range(its):
     Pt = production_total(g, r, Nt); nu = nu_subgrid(g, Pt, Cs)
     ST.update(r=r, mu=mu, nu=nu)
-    with get_context("fork").Pool(min(4, Nt)) as p: out = p.map(work, range(Nt))
+    with get_context("fork").Pool(int(os.environ.get("NWORK", min(4, Nt)))) as p: out = p.map(work, range(Nt))
     rn = np.array([o[0] for o in out]); eta = np.array([o[1] for o in out])
     dr = np.abs(rn - r).max() / np.abs(rn).max()
     mu_new = np.sqrt(np.maximum(mu * eta, 1e-12)); dmu = np.abs(mu_new - mu).max() / mu_new.max()

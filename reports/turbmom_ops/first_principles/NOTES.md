@@ -911,3 +911,9 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
 - Nothing committed was lost. The partial log was not read beyond the iteration lines (no κ).
 - Restarted from scratch at the frozen code (identical to 5f298b1) in two parallel lanes: fine, and coarse followed by the alternatives in the order cs0195, alt, ximin003, ximax60, cs015.
 - The owner's 24-hour window ends at about 03:53 UTC. If a run is not finished by then, it is reported as not done, not as a result.
+- 23:34 UTC: the first fine attempt (n = 40, NT = 12) ran out of memory beside the coarse run, at over 3 GB per worker. A worker was killed, which hangs the pool, so the run was stopped unread.
+  - fp62 gains a worker-count option, NWORK. Its default is the frozen min(4, NT). It changes no number: the angles are independent and the same work is done in any order.
+  - Schedule:
+    - the coarse pass runs alone at 4 workers;
+    - then the fine pass at NWORK = 3, beside the alternatives one at a time at NWORK = 1.
+  - Disclosed as a mechanical deviation from the frozen script text.
