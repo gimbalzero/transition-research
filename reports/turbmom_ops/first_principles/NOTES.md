@@ -859,3 +859,4 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
 - The bottom pile-up is gone: uu and ww at the bottom node are 0.005-0.09 against 24 with the cut.
 - Not converged after 8 iterations (dr 0.98 → 0.10). μ at φ = 0 still rising (1.26 → 6.4). E rising (2.0 → 5.4).
 - Net transfer still positive and rising (T +0.02 → +0.11); the sink is −0.08. Its size against the noise and its location in height are being measured (`tprof.py`).
+- 10:16 UTC, `tprof.py` on the iteration-8 state: net T / noise = +0.032 (per angle 0.13, 0.05, 0.015, 0.05). In height it is a cascade pattern, not an edge leak: loss at ξ ≈ 0.08-0.6, gain at ξ ≈ 1-8, under 2e-4 of the noise per node at both table ends. The +3% is the size of the Nt = 4 angular error seen on the windowed state (+3% at 4 angles, −1.6% at 16), so Nt must be raised for any number that counts. Resumed for 12 more iterations.
