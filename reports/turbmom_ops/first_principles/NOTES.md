@@ -930,3 +930,6 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
     - ximin003, ximax60, cs015, cs0195, alt.
   - Here: the coarse pass, then a third fine copy at NWORK = 3.
   - Copies of the same pass are bit-identical in principle; any difference is reported.
+- 23:43 UTC: `fp65_verdict.py` applies 9.6 rules 1-7 mechanically. It is committed before any κ is evaluated and will be run once the runs are in.
+  - The fine value comes from the first valid copy among fine, fine2 and fine3; all copies are shown.
+  - The owner lifted the 24-hour limit (00:00 UTC Dec 15), so the runs complete in full.
