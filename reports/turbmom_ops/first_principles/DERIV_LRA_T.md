@@ -338,3 +338,62 @@ wavevector factors enter.
 
 So the fixed point is h-independent at leading order, and kappa = sqrt(I) stands. CHECKED by counting only; the
 solver must confirm it numerically (an outer-cut test).
+
+### 8.9 Frozen prediction for the first solve: rival (a), the plain LRA on the wall grid (answers finding 7)
+Frozen 2026-12-14, before any solve that evaluates kappa.
+
+**What is solved.** The log-layer similarity fixed point (section 4) of three pieces:
+- the one-time equation with L (exact mean-shear advection, rapid pressure, walled projector) and the LRA triad
+  transfer T (fp40/fp47 form, A2');
+- the response equation dG/dtau = (L + P S1) G, with S1 the slow pressure at displaced labels on the wall grid
+  (8.5-8.7, fp52), its C carrying the advection phase and the shear weight X_1 = int (u_1 + U'(t - r) u_2) dr;
+- kappa = sqrt(I), with I = -int_0^{2 pi} d theta int d xi / xi Re r_12(theta; xi, xi), in units u_tau/kappa.
+
+**What is left out, and so what this tests.** The LRA-T terms F1-F4, S2-S5 and M of 8.6 are omitted, as is the
+H-closure. This is rival (a) of SOLVER_PLAN_LRA_T.md, the published LRA put on the wall grid with exact advection.
+- A pass means the plain LRA with walls and exact advection already sets kappa. The 8.6 terms are then not shown to
+  matter, and must be tested against this run.
+- A fail means one of three things: A1 at S tau ~ 1, A2', or the omitted terms. This run does not separate them.
+- The 24-hour limit set by the owner rules out building and checking the 8.6 terms in this session; this is stated,
+  not hidden.
+
+**Assumptions in force:**
+- A1: second order in the background, Gaussian pairings, TCL form;
+- A2': Q = G R;
+- inviscid log layer, statistically stationary and self-similar;
+- no outer scale (no h).
+
+**Prediction (blind, falsifiable).** kappa in [0.37, 0.43]; outside is a FAIL. Committed targets:
+- pipe 0.421 +- 0.002 (data/superpipe_mckeon2004);
+- channel 0.382, in-band range 0.380-0.392, at Re_tau = 4179, and 0.386-0.389 at Re_tau = 2004 (fp53, data/channel_dns).
+
+An inviscid log layer has no outer geometry, so it cannot tell pipe from channel; the band covers both with about
+0.01 margin. No realisable nontrivial fixed point (R not positive, or the iteration collapses to R = 0 or diverges)
+is also a FAIL, and is reported as such.
+
+**Numerics.** These may change for mechanical reasons only until the first kappa is evaluated; any later change is
+disclosed.
+
+| Pass | n_xi | N_theta | N_tau | alpha (per arc, psi x rho) | q (rho x angle) | rho range |
+|---|---|---|---|---|---|---|
+| coarse | 24 | 8 | 8 | 16 x 32 | 32 x 16 | [1e-4, 1e4] |
+| fine | 32 | 12 | 10 | 24 x 40 | 40 x 24 | [1e-4, 1e4] |
+
+- The reported kappa is the fine value, and only if coarse and fine agree within 2%. Otherwise the number is reported
+  as unconverged, not as a result.
+- Cut sensitivity: rho range [1e-3, 1e3] on the coarse pass, reported.
+
+**SEEN.**
+- The committed targets above.
+- fpD1: K_o = 1.72 for the homogeneous LRA.
+- Mechanical smoke tests of the iteration at n = 12, which print residuals, positivity and iteration counts only,
+  never I or kappa.
+
+**Expected failures, ranked (finding 9):**
+1. The near-wall rows (xi -> 0) are large eddies over a strongly sheared wall layer (U' tau large). A1 is weakest
+   there, and the wall node carries U = 0, a discretisation artefact.
+2. The large scales: u'^2 ~ ln(h/y) in a real flow. With no h, the rho_min sensitivity measures it.
+3. The A2' error, of the order of the shear terms (8.7).
+4. The omitted 8.6 terms.
+5. Angle resolution: fp51 showed that the alpha-quadrature needs psi points well above the angular harmonic content
+   of the tables.
