@@ -357,8 +357,7 @@ H-closure. This is rival (a) of SOLVER_PLAN_LRA_T.md, the published LRA put on t
 - A pass means the plain LRA with walls and exact advection already sets kappa. The 8.6 terms are then not shown to
   matter, and must be tested against this run.
 - A fail means one of three things: A1 at S tau ~ 1, A2', or the omitted terms. This run does not separate them.
-- The 24-hour limit set by the owner rules out building and checking the 8.6 terms in this session; this is stated,
-  not hidden.
+- The 8.6 terms are not built in this pass.
 
 **Assumptions in force:**
 - A1: second order in the background, Gaussian pairings, TCL form;

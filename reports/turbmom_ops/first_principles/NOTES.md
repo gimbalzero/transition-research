@@ -737,3 +737,6 @@ The rule against long runs is lifted. The freeze-before-solve, judge and converg
     average).
   - Reading: the rows xi < ~10 xi_1 lose their damping eddies (q ~ 1/y), because the grid-tied cap q < 1/xi_1 is
     needed against aliasing. This is a truncation the similarity grid cannot remove by refinement alone.
+- Owner: the 24 hours are counted in Eastern time. The limit message arrived 2026-12-14 03:53 UTC (22:53 EST on
+  12-13), so the window runs to about 22:53 EST on 2026-12-14. As of 23:40 EST, about 23 hours remain. The earlier
+  notes that the limit rules out the next design are withdrawn.

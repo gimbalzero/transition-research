@@ -109,4 +109,4 @@ Before any code:
   s_q = s + ln|q|, a uniform shift.
 - Re-run the judge.
 
-The 24-hour session limit set by the owner ends before this can be done and judged properly.
+Status: started 2026-12-13, 23:40 EST; the owner's window runs to about 22:53 EST on 2026-12-14.
