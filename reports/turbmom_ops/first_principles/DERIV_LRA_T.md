@@ -524,3 +524,74 @@ The consequences:
   one is removed.
 - If the uncut solve is still unstable or creates energy, the next suspect is the window mismatch between frames at
   xi_min. Its test is the same solve at two xi_min.
+
+### 9.6 Frozen prediction for rival (a''): the Markovianised wall-grid LRA, uncut (DRAFT for the judge; not frozen; no kappa evaluated)
+
+**What is solved.** The log-layer similarity fixed point of:
+- the one-time Lyapunov equation of 9.2, (L + A_k) R_k + R_k (L + A_k)^+ + F_k + (sink) = 0, with:
+  - L exact (mean-shear advection, rapid pressure, walled projector);
+  - A_k, F_k the A6 triad sums over every triad whose three legs lie in the table window (9.5: no triad cut);
+- the A6 rate mu(phi) from the S1 response at tau -> infinity (9.3), iterated as mu <- sqrt(mu eta);
+- the A7 sink for the scales beyond the table, nu(y) = C_s P_tot^{1/3} xi_max^{-4/3} y, operator P (D nu D - nu k^2).
+  C_s = 0.2 is an EDQNM-family constant, not a fit to any wall-flow number. The cut-off plateau eddy viscosity
+  0.441 C_K^{-3/2} sqrt(E(k_c)/k_c) (Chollet-Lesieur) gives C_s = 0.441/K_o = 0.256 in this epsilon form at
+  K_o = 1.72, and the Kraichnan-type value is about 0.2. A6 has one memory rate per mode, so it cannot supply its
+  own inertial-range rate at xi_max. The constant is therefore a stated assumption with the range 0.15-0.26, and its
+  effect is measured (below), not chosen.
+- kappa = sqrt(I), I as in 8.9.
+
+**Assumptions in force:**
+- A1 and A2' as in 8.9;
+- A6 (scalar memory per mode);
+- A7 (isotropic inertial range beyond xi_max);
+- the table window: no motion of horizontal scale beyond y / xi_min.
+
+**Prediction.** kappa in [0.37, 0.43]; outside is a FAIL. Same targets and reasons as 8.9. No realisable nontrivial
+fixed point is also a FAIL.
+
+**Validity conditions of the fixed point** (each reported; failing one means the number is unconverged, not a result):
+- Picard residual dr < 1e-3;
+- B stable;
+- R positive semidefinite;
+- net transfer at the fixed point between -5% and +1% of the noise (conservation; the cut-free closure loses energy
+  only through the window);
+- coarse and fine kappa within 2%.
+
+**Numerics.** Grid UniformLog, below = "zero", no triad cut; psi nodes 8; Picard with Anderson mixing (m = 6,
+PSD-safeguarded), started from the diagonal-kernel field (the same initial field as the smokes); single-threaded
+workers. These may change for mechanical reasons only until the first kappa is evaluated; any later change is disclosed.
+
+| Pass | n | xi window | Delta s | N_theta | radial nodes |
+|---|---|---|---|---|---|
+| coarse | 32 | [0.01, 30] | 0.258 | 8 | 96 |
+| fine | 40 | [0.01, 30] | 0.205 | 12 | 128 |
+
+- The reported kappa is the fine value, and only if coarse and fine agree within 2%.
+- A pass needs both a converged fixed point and a kappa in the band.
+
+**Uniqueness checks, reported and not used to choose anything** (coarse settings, with n changed to keep Delta s):
+- xi_min = 0.003 (n = 37), an outer-scale proxy: kappa should move by under 2%;
+- xi_max = 60 (n = 35), the top of the table, which is where the cascade meets A7;
+- C_s = 0.15 and 0.26 on the coarse pass (the A7 sensitivity). If kappa moves by more than 2% across this range,
+  the result is reported as A7-dependent: the log layer is then set partly by the sub-table closure.
+
+**SEEN.**
+- The targets.
+- K_o.
+- Disclosed (NOTES 08:28): the production total, equal to 2I, was printed on three non-fixed-point smoke states
+  (0.054, 0.092, 0.86).
+- Mechanical smokes (NOTES 2026-12-14), printing residuals, B, positivity, E, T/noise and sink/noise only. One of
+  them, at the coarse settings with Nt = 8 and NR = 96, reached a converged fixed point:
+  - dr 2.6e-6;
+  - B max Re -0.595;
+  - R positive semidefinite;
+  - T/noise -0.008, sink/noise -0.031;
+  - E = 38.3 (energy, not stress).
+  Its kappa has not been evaluated.
+
+**Expected failures, ranked:**
+1. A7 and the top of the table. The smoke's energy built up at xi ~ 1-5 before converging (a bottleneck), so the
+   stress may lean on the sub-table closure. The xi_max and C_s checks measure this.
+2. A6: one memory rate per mode cannot represent fast near-wall decorrelation together with slow outer decorrelation.
+3. The near-wall rows (A1 at large U' tau), as in 8.9.
+4. The omitted 8.6 terms.
