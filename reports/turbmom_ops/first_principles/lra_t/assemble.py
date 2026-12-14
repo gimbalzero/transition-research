@@ -3,7 +3,7 @@ For a mode m the Lagrangian response tables are turned into Eulerian two-time qu
 phase (fp38, module 2): G_eul(m; tau) = e^{-i m_x U(y) tau} G_lag(m; tau) e^{+i m_x U(y') tau}, U = ln y (the additive
 constant cancels).  Q_eul = G_eul R.  T(theta) = int d^2 alpha  [noise + damp](k = e_theta, p = alpha, q = e_theta - alpha)."""
 import numpy as np
-from .transfer import triad, dmats
+from .transfer import triad_fast as triad, dmats
 
 
 def projector(grid, m):
@@ -29,10 +29,10 @@ class ModeCache:
         Pm = projector(F.g, m)
         R = Pm @ F.R(m) @ Pm.conj().T          # restore exact solenoidality (angle interpolation breaks it slightly)
         Gl = F.Gop(m, self.taus)
-        G = np.array([np.exp(-1j * m[0] * self.U * t)[:, None] * Gl[l] * np.exp(1j * m[0] * self.U * t)[None, :]
-                      for l, t in enumerate(self.taus)])
-        G = np.einsum("ab,lbc,cd->lad", Pm, G, Pm)   # the Eulerian response is solenoidal: enforce it after the phases
-        Q = np.einsum("lab,bc->lac", G, R)
+        ph = np.exp(-1j * m[0] * self.taus[:, None] * self.U[None, :])      # (L, 3n)
+        G = ph[:, :, None] * Gl * ph.conj()[:, None, :]
+        G = Pm @ G @ Pm                                # the Eulerian response is solenoidal: enforce it after the phases
+        Q = G @ R
         return dict(R=R, G=G, Q=Q, P=Pm, D=dmats(F.g.D, m))
 
 

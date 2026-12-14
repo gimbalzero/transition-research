@@ -1,0 +1,3 @@
+n=12: rel diff noise 4.9e-16  damp 4.8e-16
+n=20: rel diff noise 3.5e-16  damp 5.7e-16
+PASS: triad_fast == triad

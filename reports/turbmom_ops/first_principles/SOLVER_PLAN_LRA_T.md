@@ -70,4 +70,9 @@ commitment.**
   - every interpolated mode is re-projected with its own walled projector;
   - for G this happens after the Lagrangian-to-Eulerian phase conversion.
   Without it, energy conservation fails at the size of the angle interpolation error.
-- Next: the alpha-quadrature for T(theta); the response terms S1-S5 and M (module 4-5); then the freeze.
+- Cost (measured, 4 cores): one triad was 5.1 s at n = 32, N_tau = 10. An unoptimised three-operand einsum in the
+  mode build caused it. After matmul there, and the vectorised transfer (fp50, equal to the loop reference to 6e-16),
+  it is 0.058 s, so about 5 minutes per T sweep at the first-pass alpha grid. fp49 reproduces unchanged.
+- Alpha-quadrature (lra_t/quad.py, fp51): the half-plane p.k < 1/2 with both orders, polar Gauss-Legendre in psi and
+  ln rho, two arcs.
+- Next: the response terms S1-S5 and M (module 4-5); the response terms S1-S5 and M (module 4-5); then the freeze.

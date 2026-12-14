@@ -66,3 +66,42 @@ def triad(n, Dk, Pk, Gk, Qk, Dp, Qp, Dq, Pq, Gq, Qq, wt):
                 out[i][ip] = 0.25 * acc
         damp += 4 * w * Pk @ unblocks(out)
     return noise, damp
+
+
+def _b4(M, n):
+    """(3n, 3n) -> (3, 3, n, n) block array."""
+    return M.reshape(3, n, 3, n).transpose(0, 2, 1, 3)
+
+
+def _u4(B):
+    n = B.shape[-1]
+    return B.transpose(0, 2, 1, 3).reshape(3 * n, 3 * n)
+
+
+def triad_fast(n, Dk, Pk, Gk, Qk, Dp, Qp, Dq, Pq, Gq, Qq, wt):
+    """The same sums as triad(), with the component loops written as tensor contractions (tested in fp50)."""
+    Dp, Dq, Dk = np.array(Dp), np.array(Dq), np.array(Dk)          # (3, n, n)
+    Dpd = Dp.conj().transpose(0, 2, 1); Dqd = Dq.conj().transpose(0, 2, 1)
+    ein = lambda s, *a: np.einsum(s, *a, optimize=True)
+    noise = np.zeros((3 * n, 3 * n), complex)
+    damp = np.zeros((3 * n, 3 * n), complex)
+    for t, w in enumerate(wt):
+        A, B = _b4(Qp[t], n), _b4(Qq[t], n)
+        DqB = Dq[:, None, None] @ B[None]                           # [m,i,j] = Dq_m B_ij
+        DpA = Dp[:, None, None] @ A[None]                           # [m,i,j] = Dp_m A_ij
+        Y = A[:, :, None] @ Dpd[None, None]                         # [m,j,u] = A_mj Dp_u^+
+        Z = B[:, :, None] @ Dqd[None, None]                         # [m,j,u] = B_mj Dq_u^+
+        W = DpA[:, :, :, None] @ Dpd[None, None, None]              # [m,i,j,u] = Dp_m A_ij Dp_u^+
+        X1 = DqB[:, None] @ Dqd[None, :, None, None]                # [m,u,i,j] = Dq_m B_ij Dq_u^+
+        NN = (ein("muab,muijab->ijab", A, X1) + ein("mjuab,miuab->ijab", Y, DqB)
+              + ein("miuab,mjuab->ijab", DpA, Z) + ein("mijuab,muab->ijab", W, B))
+        noise += 2 * w * Pk @ _u4(0.25 * NN) @ Pk.conj().T @ Gk[t].conj().T
+        O = _b4(Gq[t] @ Pq, n)
+        DqO = Dq[:, None, None] @ O[None]
+        Ck = _b4(Qk[t].conj().T, n)
+        DkC = Dk[:, None, None] @ Ck[None]                          # [u,j,p] = Dk_u C_jp
+        E1 = ein("mijab,muab->ijuab", DqO, A) + ein("mjab,miuab->ijuab", O, DpA)
+        E2 = ein("mijab,mjuab->ijuab", DqO, Y) + ein("mjab,mijuab->ijuab", O, W)
+        out = ein("ijuab,ujpbc->ipac", E1, DkC) + ein("ijuab,upbc->ipac", E2, Ck)
+        damp += 4 * w * Pk @ _u4(0.25 * out)
+    return noise, damp
