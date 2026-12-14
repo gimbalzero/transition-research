@@ -1,0 +1,7 @@
+fp59: A6 one-time operators on the Gibbs test field (theta = 0, cap 0.3/xi_1)
+  n = 12 collocation : Re eig(Gam) max +4.149e+00 min -2.102e+00; peak node 1; xi_1*max +0.072; noise min eig -6.25e-17
+  n = 12 smooth M= 6 : Re eig(Gam) max -1.370e-01 min -3.602e+00; peak node 2; xi_1*max -0.002; noise min eig +2.44e-03
+  n = 16 collocation : Re eig(Gam) max +1.281e+01 min -8.128e+00; peak node 1; xi_1*max +0.124; noise min eig -1.75e-17
+  n = 16 smooth M= 8 : Re eig(Gam) max +9.935e-01 min -9.847e+00; peak node 2; xi_1*max +0.010; noise min eig +1.45e-03
+  n = 24 collocation : Re eig(Gam) max +5.812e+01 min -6.151e+01; peak node 1; xi_1*max +0.250; noise min eig +1.27e-16
+  n = 24 smooth M=12 : Re eig(Gam) max +9.457e+00 min -5.020e+01; peak node 2; xi_1*max +0.041; noise min eig +2.83e-04

@@ -26,14 +26,25 @@ def lag_from_eul(ops, G, taus):
     return np.array([np.exp(1j * ops.c * U * t)[:, None] * G[l] for l, t in enumerate(taus)])   # label frame (fp56)
 
 
-def initial_tables(cfg, g, tg, amp=0.1, decay=1.0):
+def gibbs_kernel(xi, c=0.5):
+    """Correlated, positive semidefinite test covariance in the similarity variable: Gibbs kernel with correlation
+    length c xi/(1+xi) (about y below 1/|k|, about 1/|k| above), amplitude f = sqrt(xi) e^{-xi/2}/(1+xi) (fp59)."""
+    f = np.sqrt(xi) * np.exp(-0.5 * xi) / (1 + xi)
+    l = c * xi / (1 + xi) + 1e-12
+    L2 = l[:, None]**2 + l[None, :]**2
+    K = np.sqrt(2 * l[:, None] * l[None, :] / L2) * np.exp(-(xi[:, None] - xi[None, :])**2 / L2)
+    return np.sqrt(f)[:, None] * K * np.sqrt(f)[None, :]
+
+
+def initial_tables(cfg, g, tg, amp=0.1, decay=1.0, kernel="diag"):
     th = np.pi * np.arange(cfg.Nt) / cfg.Nt
     xi = g.xi
     f = np.sqrt(xi) * np.exp(-0.5 * xi) / (1 + xi)
     r, gop = [], []
     for t in th:
         ops = Ops(g, t, wall=cfg.wall)
-        R = ops.P @ np.kron(np.eye(3), np.diag(f)) @ ops.P.conj().T * amp
+        C0 = np.diag(f) if kernel == "diag" else gibbs_kernel(xi)
+        R = ops.P @ np.kron(np.eye(3), C0) @ ops.P.conj().T * amp
         r.append(0.5 * (R + R.conj().T))
         Ge = np.array([expm(ops.L * tt) @ ops.P * np.exp(-decay * tt) for tt in tg.xi])
         gop.append(lag_from_eul(ops, Ge, tg.xi))
