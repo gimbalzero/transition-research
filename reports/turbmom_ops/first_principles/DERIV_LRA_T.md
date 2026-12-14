@@ -500,3 +500,27 @@ The consequences:
   |q| >> k limit of A_k and eta_k (8.10 item 1).
 - (iii) The judge in DERIVATION mode.
 - (iv) A frozen prediction in the form of 8.11.
+
+**9.5 The triad cut is not a harmless regularisation near the wall (2026-12-14, after the UniformLog smoke; NOTES
+08:25-08:30).**
+- The cut used so far, max/min(|k|, |p|, |q|) <= Lambda = 4, is frame-invariant, so it keeps conservation triad by
+  triad. But it removes physics. In the frame |k| = 1, at height xi << 1/Lambda, the eddies that strain and damp mode k
+  are the local ones, |m| ~ 1/y, i.e. |m|/|k| ~ 1/xi > Lambda. The cut removes them; A7 replaces only |m| y > xi_max.
+- So below xi ~ 1/Lambda the mode k has no eddy damping. The smoke shows the consequence: the along-k horizontal
+  component grows like 1/xi toward the bottom of the table (w ~ 0.017/xi at phi = pi/2), and the near-cut layer is then
+  mis-resolved in the shifted frames, which appears as net creation (+32% of the noise; +3% once the layer is windowed
+  out).
+- **Consequence [EXACT].** The cut is part of the closure, not of the numerics, unless results are shown independent
+  of it. With Lambda fixed, the damping of the large horizontal scales at y << 1/|k| is absent, whatever xi_min.
+  9.4 (ii) anticipated this.
+- **Replacement.** Drop the cut. The triad integral then runs over the full table window of each leg,
+  xi_min <= |m| y <= xi_max, with fields zero outside (UniformLog.below = "zero").
+  - Above xi_max: A7 (sub-table inertial range).
+  - Below xi_min: no motion with horizontal scale beyond y / xi_min. Read physically, xi_min ~ y/delta is the outer
+    cut-off of the log layer, so a log-layer prediction must not depend on it. That is a uniqueness test, not a
+    constant.
+- Cost: the radial triad quadrature must span |p| from xi_min/xi_max to xi_max/xi_min at the grid's own resolution in
+  ln |p| (about 70-80 nodes per direction for n = 40), roughly 4x the Lambda = 4 cost. No new assumption is added;
+  one is removed.
+- If the uncut solve is still unstable or creates energy, the next suspect is the window mismatch between frames at
+  xi_min. Its test is the same solve at two xi_min.
