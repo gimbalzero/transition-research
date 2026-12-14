@@ -18,7 +18,7 @@ def projector(grid, m):
     return np.eye(3 * n) - grad @ np.linalg.inv(H) @ rhs
 
 
-def smooth_projector(grid, m, M):
+def smooth_projector(grid, m, M, weighted=False):
     """Projector onto the dealiased solenoidal space of mode m (general |m|): v = (1 + x)(1 - x) T_j(x), j < M - 2,
     eta = i m_z u - i m_x w = (1 - x) T_j(x), j < M - 1, x the grid's Chebyshev coordinate.  The collocation projector
     keeps the spurious v = c (1 - T_N) (T_N' = 0 at the interior Lobatto nodes, so the discrete divergence cannot see
@@ -31,6 +31,9 @@ def smooth_projector(grid, m, M):
     z = 0 * xf
     S = np.array([col((1 + xf) * (1 - xf) * T(j), z) for j in range(M - 2)] +
                  [col(z, (1 - xf) * T(j)) for j in range(M - 1)]).T.astype(complex)
+    if weighted:      # orthogonal in the energy inner product <a, b> = sum w a^* b: needed for energy conservation
+        W = np.tile(grid.w, 3)
+        return S @ np.linalg.solve(S.conj().T @ (W[:, None] * S), S.conj().T * W[None, :])
     return S @ np.linalg.pinv(S)
 
 

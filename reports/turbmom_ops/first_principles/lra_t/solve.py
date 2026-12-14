@@ -120,7 +120,7 @@ def response(ops, cache_f, taus_f, qq, sub_idx, weight="lag", P=None):
     return G[sub_idx]
 
 
-def sol_basis_smooth(ops, M):
+def sol_basis_smooth(ops, M, weighted=False):
     """Dealiased solenoidal basis: v = (1 + x)(1 - x) T_j(x), j < M - 2 (v = 0 at the wall and at infinity), and
     eta = (1 - x) T_j(x), j < M - 1, on the mapped Chebyshev variable x. Grid-scale (sawtooth) directions are excluded
     by construction; M ~ n/2 keeps the products in the vertex resolved by the quadrature."""
@@ -129,4 +129,7 @@ def sol_basis_smooth(ops, M):
     cols = [ops.solenoidal((1 + xf) * (1 - xf) * T(j), 0 * xf) for j in range(M - 2)]
     cols += [ops.solenoidal(0 * xf, (1 - xf) * T(j)) for j in range(M - 1)]
     S = np.array(cols).T.astype(complex)
+    if weighted:      # W-orthogonal left inverse (energy inner product), as smooth_projector(weighted=True)
+        W = np.tile(g.w, 3)
+        return S, np.linalg.solve(S.conj().T @ (W[:, None] * S), S.conj().T * W[None, :])
     return S, np.linalg.pinv(S)

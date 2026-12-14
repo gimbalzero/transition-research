@@ -798,3 +798,21 @@ The rule against long runs is lifted. The freeze-before-solve, judge and converg
 - Prior art (PRIORART_closure_kappa.md): no forward DIA/LRA-family solve of a wall flow giving kappa was found (N2,
   low confidence). The RMC (Bowman, Krommes & Ottaviani 1993) is the standard realisability remedy for Markovian
   closures.
+
+## 2026-12-14 08:20 UTC: rival (a''), A6 Markovian (lra_t/markov.py): build and screen findings (sketch grade, no kappa)
+- Solver: scalar exponential memory, mu from the S1 response, a Lyapunov solve per angle. It runs at about 10 s per
+  sweep (n = 12). B is stable and R is PSD to round-off at every sweep.
+- Energy conservation needs a W-orthogonal projector: smooth_projector(weighted = True) and
+  sol_basis_smooth(weighted = True). With the pinv projector a triad does not conserve (relative 1.0); with the W
+  projector it conserves to about 1e-5 at every scale ratio (common grid).
+- Fixed-height budget: the net transfer is positive (+13% of the noise), and this persists:
+  - after the frame-invariant triad cut (max/min |m| <= Lambda);
+  - after alpha and angle refinement;
+  - on a smooth analytic field with M = n - 2 (where E converges), at n = 16, 24, 32 (T/noise 0.17, 0.15, 0.13).
+- Similarity covariance test (n = 24): a^2 int T dy = 2.9e-3, 9.8e-3, 5.0e-3 at |k| = 0.5, 1, 2, against noise 0.067,
+  0.064, 0.056.
+- Diagnosis: the Chebyshev HalfLine is not scale-covariant. The net transfer is a residual of order 10% of the noise,
+  and the frame-to-frame discretisation error is as large as that residual. A |k| = 1 similarity solve on this grid
+  cannot resolve it at affordable n.
+- Next: a grid uniform in s = ln y. A similarity shift by a multiple of Delta s is then exact, so the frames agree up to
+  boundary effects. The dealiased space must also be shift-invariant.
