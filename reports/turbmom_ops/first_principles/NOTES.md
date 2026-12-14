@@ -750,7 +750,7 @@ The rule against long runs is lifted. The freeze-before-solve, judge and converg
 - DERIV_LRA_T section 9 drafts rival (a''): a Markovianised LRA with scalar memory per mode (A6), in Lyapunov form.
   Its memory comes from the S1 response, with no constant. Not yet coded, not judged, not frozen.
 
-## 2026-12-14 06:00 UTC: the anti-damping was a spurious mode of the collocation projector (fp61)
+## 2026-12-14 05:10 UTC: the anti-damping was a spurious mode of the collocation projector (fp61)
 - On the Lobatto grid with the top node dropped, v = c (1 - T_N) has the following properties:
   - it vanishes at the wall and at the top;
   - D v = 0 at every interior node (T_N' = 0 there).
@@ -766,3 +766,35 @@ The rule against long runs is lifted. The freeze-before-solve, judge and converg
 - Consequence: rival (a') is unblocked. fp58-fp60 stand as diagnostics of the bug, not of the closure.
 - Also new: `grid.LogLine` (Chebyshev in ln xi), with uniform relative resolution. It is not adopted for the freeze
   unless needed.
+
+## 2026-12-14 05:55 UTC: rival (a') smoke runs with dealiasing (sketch grade, no kappa evaluated)
+- Settings: HalfLine(12), smooth = 6, Nt = 4, N_tau = 6, alpha 8 x 16, q 16 x 8, weight "none", Gibbs start.
+- Picard (relax 0.3):
+  - positivity is lost by sweep 4 (min weighted eig / max|r| = -0.90, then -2.0);
+  - the change in G stays about 1 per sweep.
+- Marching (backward Euler, dt = 0.3):
+  - R stays PSD for 4 steps while E grows about 7% per step;
+  - then it blows up (step 7: E 7.7, min eig -0.42, G change 1.8).
+- Response on the start tables (energy-weighted g = Re tr(W G R)/tr(W R)):
+  - it decorrelates by tau ~ 1 at theta = 0 (shear phases);
+  - it keeps a tail (0.47 at tau = 14, theta = 0; 0.30 at theta = pi/2);
+  - so the memory integrals depend on the lag-table extent.
+- Energy budget at the isotropic start: production 0 and net transfer -10% of the noise, so the cut acts as a sink.
+  Budget along the march: running.
+- Budget along the march, at fixed height (weight d xi, all 4 angles):
+  - step 3: production +0.054, net transfer +0.096;
+  - step 6: production +0.092, net transfer +1.54.
+  The truncated closure creates energy.
+- Mechanism: per-triad conservation (fp49) needs the same memory integral in every frame, and the lag tables are
+  under-resolved.
+  - Response tests on a longer lag table (HalfLine(10, L = 8)): theta = pi/2 decays cleanly (0.03 at tau = 76).
+  - At theta = 0, 4 and 16 Magnus substeps agree for tau <= 15 (g ~ 0 by tau ~ 8) and disagree beyond (-335
+    against -16 at tau = 319). The earlier "tail" was integration error: the phases need h << 1/(q_x Delta U),
+    with Delta U ~ 9.
+  - A frame-dependent truncation of an unresolved memory breaks conservation.
+- Decision: rival (a') needs about 10x more lag nodes and substeps, about 30 min per sweep at n = 12, which does not
+  fit the owner's window. Rival (a'') (DERIV section 9, A6) removes the lag dimension and is realisable by
+  construction. Next: build (a''), test it, freeze, judge, run.
+- Prior art (PRIORART_closure_kappa.md): no forward DIA/LRA-family solve of a wall flow giving kappa was found (N2,
+  low confidence). The RMC (Bowman, Krommes & Ottaviani 1993) is the standard realisability remedy for Markovian
+  closures.
