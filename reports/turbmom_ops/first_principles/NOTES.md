@@ -740,3 +740,12 @@ The rule against long runs is lifted. The freeze-before-solve, judge and converg
 - Owner: the 24 hours are counted in Eastern time. The limit message arrived 2026-12-14 03:53 UTC (22:53 EST on
   12-13), so the window runs to about 22:53 EST on 2026-12-14. As of 23:40 EST, about 23 hours remain. The earlier
   notes that the limit rules out the next design are withdrawn.
+
+## 2026-12-14 04:50 UTC: fp58, damping spectrum; next rival (a'') on paper
+- fp58: the discrete one-time damping (YIK cross form) has growing directions at every resolution:
+  - collocation: max Re grows with n (4.5, 13, 46 at n = 8, 12, 16, theta = 0);
+  - dealiased basis (M = n/2): +0.88 at n = 12 and +5.9 at n = 16;
+  - alpha refinement leaves the n = 12, M = 6 value converged (+0.88 to +1.05).
+- Conclusion: the cross form is not realisable after truncation. Rival (a') stays blocked.
+- DERIV_LRA_T section 9 drafts rival (a''): a Markovianised LRA with scalar memory per mode (A6), in Lyapunov form.
+  Its memory comes from the S1 response, with no constant. Not yet coded, not judged, not frozen.

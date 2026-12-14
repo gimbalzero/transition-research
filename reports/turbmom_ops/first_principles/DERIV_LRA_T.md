@@ -445,3 +445,58 @@ and 16 (mechanics only):
 Correction (2026-12-13, 23:45 EST): the owner's window is counted in Eastern time and runs to about 22:53 EST on
 2026-12-14. The 8.9 remark that the limit rules out the 8.6 terms overstated the time constraint. 8.9 is left as
 frozen.
+
+## 9. Rival (a''): the Markovianised wall-grid LRA (paper, 2026-12-14; not frozen)
+**Why (8.10, fp58).** The YIK-type one-time equation has the cross form sum_t (Gam_t R G_t^+ + h.c.). It keeps R
+positive only as part of the full, exactly consistent two-time system. Truncated and discretised, it has growing
+directions, at the grid scale and in the dealiased basis alike (fp58).
+
+A Lyapunov form A R + R A^+ + F, with F >= 0, keeps R positive for any A. That is the structure of the Markovianised
+closures (EDQNM-type). Here the memory is taken from the closure's own response equation, not from a fitted rate.
+
+**9.1 A6 [ASSUMPTION]: scalar memory per mode.**
+- Inside the triad sum of the one-time equation, for every mode m of a triad (k, p, q):
+  Q_m(tau) = g_m(tau) R_m and G_m(tau) = g_m(tau) P_m,
+  with g_m a real scalar response (g_m(0) = 1), taken in the label frame (Galilean invariant, fp56).
+- The anisotropic, inhomogeneous structure of every R_m is kept; only its time memory is scalar.
+- Lost:
+  - the operator structure of the decorrelation;
+  - the differential advection between heights inside the triad memory. The mean advection of the triad as a whole
+    cancels exactly, since k_x - p_x - q_x = 0.
+- The linear rapid-distortion part L acts on R exactly, as before.
+- Expected failure: strongly sheared triads, where the decorrelation is anisotropic.
+
+**9.2 Consequences [EXACT given A6].** The noise and damping of the fp40 form are bilinear in (Q_p, Q_q) and
+(Q_p, G_q). So:
+
+    dR_k/dt = (L + A_k) R_k + R_k (L + A_k)^+ + F_k,
+    A_k = sum_triads theta_kpq Gam(R_p, P_q),   F_k = sum_triads 4 theta_kpq P_k NN(R_p, R_q) P_k^+,
+    theta_kpq = int_0^infinity g_k g_p g_q dtau   (symmetric in k, p, q).
+
+Here Gam and NN are triad_ops at one lag (Q = R, G = P, weight theta).
+
+The consequences:
+- **Energy conservation.** It holds for each triad: the fp49 identity applies with any common lag weight, and theta
+  is the same for all six members.
+- **Realisability.** NN(R_p, R_q) = <V V^+> >= 0 for independent Gaussian fields: it is the mean square of the vertex.
+  So F_k >= 0 whenever theta >= 0. With F >= 0, the solution R = int_0^infinity e^{Bt} F e^{B^+ t} dt (B = L + A) is
+  positive semidefinite. It exists when B is stable, which is the decisive mechanical test.
+
+**9.3 The scalar response, from S1 (8.5) under A6.**
+- C(q; tau) = [int_0^tau g_q] (advection phase) R_q^T. So P S1(tau) = [int_0^tau g_q] P S1[R_q], where S1[R_q] is the
+  wall-grid S1 operator (fp52) built from equal-time covariances.
+- The energy-weighted rate:
+  eta_k(tau) = - sum_q w_q [int_0^tau g_q] Re tr(W P S1[R_q] R_k) / tr(W R_k),
+  dg_k/dtau = - eta_k(tau) g_k.
+- This is the scalar LRA response: its damping is int Q, with no constant.
+- By similarity, g_m(tau) = g(phi_m; |m| tau), one scalar table per angle.
+
+**9.4 Owed before a freeze.**
+- (i) Code, with:
+  - the energy test;
+  - the realisability test (R >= 0 at a fixed point);
+  - the spectrum of B on the wall grid (stable or not).
+- (ii) If the near-wall rows are under-damped (missing |q| > 1/xi_1), a sub-grid closure derived as the
+  |q| >> k limit of A_k and eta_k (8.10 item 1).
+- (iii) The judge in DERIVATION mode.
+- (iv) A frozen prediction in the form of 8.11.
