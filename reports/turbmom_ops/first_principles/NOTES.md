@@ -870,3 +870,11 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
 - Reading: a slow runaway in amplitude, not a fixed point.
   - Scaling R → cR with μ² ∝ R (the S1 rate) makes a fractional creation error grow like c^{3/2}, while the A7 sink grows like c^{4/3}. So a few-percent creation by the Nt = 4 angle sum can win at large amplitude.
   - Test: t(φ) at 16 angles on the iteration-18 state (`angx.py`), giving the T/noise ratio at Na = 4, 8, 16.
+
+## 2026-12-14 12:30 UTC: speed, and the remaining creation is not quadrature (screen-grade, blind)
+
+- **Speed.** The 11 min per iteration was thread oversubscription: four forked workers, each with a multi-threaded BLAS. With OMP_NUM_THREADS=1, one transfer at n = 32 with 768 triad nodes takes 14 s, and the 16-angle check runs in 53 s instead of over 30 min. Every run from now on is single-threaded per worker. (The troubleshooting skill should carry this; to be added by the coordinator.)
+- **Angles.** Iteration-18 state, tables interpolated from Nt = 4. T/noise is +0.0204, +0.0163 and +0.0164 at Na = 4, 8 and 16. t(φ) is positive at nearly every angle, so this is not angular error.
+- **Radial and ψ nodes,** Na = 8: T/noise is +0.0165 (NR 48, ψ 16), +0.0112 (NR 96, ψ 8), +0.0113 (NR 96, ψ 16) and +0.0114 (NR 192, ψ 8). The quadrature is converged at NR = 96 with a residual creation of +1.1% of the noise.
+- The +1.1% is then a property of the grid (n = 32, Δs = 0.26, Lagrange interpolation across shifted frames) or of the table window. To be measured on the converged state.
+- **Next.** The solve at Nt = 8, NR = 96, n = 32 (fresh start, 40 iterations).
