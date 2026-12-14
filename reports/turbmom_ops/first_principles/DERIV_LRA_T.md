@@ -357,7 +357,8 @@ H-closure. This is rival (a) of SOLVER_PLAN_LRA_T.md, the published LRA put on t
 - A pass means the plain LRA with walls and exact advection already sets kappa. The 8.6 terms are then not shown to
   matter, and must be tested against this run.
 - A fail means one of three things: A1 at S tau ~ 1, A2', or the omitted terms. This run does not separate them.
-- The 8.6 terms are not built in this pass.
+- The 24-hour limit set by the owner rules out building and checking the 8.6 terms in this session; this is stated,
+  not hidden.
 
 **Assumptions in force:**
 - A1: second order in the background, Gaussian pairings, TCL form;
@@ -440,3 +441,7 @@ and 16 (mechanics only):
    checked.
 2. A treatment of the inviscid wall singularity (U -> -infinity, U' -> infinity as y -> 0) that keeps similarity.
 3. The isotropic K_o = 1.72 limit (module 3), dropped under the 24-hour limit and still owed.
+
+Correction (2026-12-13, 23:45 EST): the owner's window is counted in Eastern time and runs to about 22:53 EST on
+2026-12-14. The 8.9 remark that the limit rules out the 8.6 terms overstated the time constraint. 8.9 is left as
+frozen.
