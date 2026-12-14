@@ -842,3 +842,12 @@ Same evolved state, triad quadrature (8,16), 4 angles (φ = 0, π/4, π/2, 3π/4
 | zero below, and r windowed by tanh((s − ln 0.02)/0.7) | 0.21, 0.21, −0.46, 0.21 | +0.03 (4 angles; 16-angle check running) |
 
 Reading: the creation sits in the near-cut layer that the solve builds at the bottom nodes. Proposed mechanism (to be put on paper, not yet tested): for ξ < 1/Λ the eddies that should damp mode k at that height are the local ones, |m| ~ 1/y, i.e. |m|/|k| ~ 1/ξ > Λ, so the frame-invariant cut removes them; A7 only replaces scales with |m| y > ξ_max. The k-mode therefore has no eddy damping near the wall, piles up energy in a layer of width ~Δs at node 0, and the sharp layer is then mis-resolved in the shifted frames of a triad (window and interpolation mismatch), which shows up as non-conservation. If so the missing piece is the nonlocal (|p| ≫ |k|) part of the same A6 closure, which can be taken in its asymptotic eddy-viscosity form, computed from the table rather than assumed.
+
+## 2026-12-14 08:45 UTC: DISCLOSED DEVIATION from κ-blindness
+
+- `production_total` is P_tot = ∫dφ∫dξ tr(LR + RL†). By similarity the production at height y is −⟨uv⟩U′ = I/y, so P_tot = 2I = 2κ² of the state it is evaluated on (up to the W-weighted pressure trace, zero for a divergence-free field).
+- I printed it, without noticing this identity, in two smokes:
+  - (a′) march: steps 3 and 6, 0.054 and 0.092 (above, and in the commit history);
+  - (a″) UniformLog: 0.86.
+- Those states were not fixed points of any closure. The (a′) march was blowing up, and the (a″) state creates energy (+32% of the noise), is not positive semidefinite at the bottom nodes, and depends on the triad cut that 9.5 now removes. So they are not predictions of the closure. Still, the numbers have been seen. The judge is to be told of this at the DERIVATION call, and the freeze must state it.
+- From now on no script prints P_tot or any quantity proportional to I. The A7 sink uses P_tot internally only. The energy-budget checks report T and the sink as fractions of the noise, never against P.
