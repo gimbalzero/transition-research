@@ -659,3 +659,19 @@ runs still holds.
 - **Consequence.** LRA damping is pressure re-projecting a perturbation as the particles carrying it are displaced.
   The same rule, applied to the rapid pressure and the local shear term (fp41), gives the shear and wall
   generalisation, with no extra terms. This is written up in `DERIV_LRA_T.md`.
+
+## Judge on DERIV_LRA_T: FAIL (2026-12-14)
+The verbatim report is `../judge/fp_DERIV_LRA_T_derivation.md`. The checks reproduce, but the derivation
+overclaimed:
+- "no H" does not follow, because for Q the disturbance is u(s) itself;
+- D versus d/dt D was asserted;
+- the force list was incomplete;
+- the wall-free checks were stretched to the log layer;
+- there is no numerical prediction.
+
+Revision in `DERIV_LRA_T.md` section 8:
+- the exact linearised Lagrangian disturbance equations (8.1)-(8.3), with the new terms (iv) mean-shear
+  displacement, (v) pressure Hessian and (vi) Eulerian correction;
+- the closure restated as their second-order mean, with no term chosen by hand;
+- Lagrangian FDT demoted to assumption A2', with a rival;
+- five owed items before any freeze.
