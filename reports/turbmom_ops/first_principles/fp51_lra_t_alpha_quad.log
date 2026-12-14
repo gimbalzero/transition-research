@@ -1,0 +1,11 @@
+fp51: alpha-quadrature
+  (a) theta = 0.0: npsi = 16, nrho = 24: rel error 2.8e-03
+  (a) theta = 0.0: npsi = 24, nrho = 32: rel error 2.0e-04
+  (a) theta = 0.0: npsi = 32, nrho = 48: rel error 1.9e-05
+  (a) theta = 1.1: npsi = 16, nrho = 24: rel error 1.7e-02
+  (a) theta = 1.1: npsi = 24, nrho = 32: rel error 5.7e-03
+  (a) theta = 1.1: npsi = 32, nrho = 48: rel error 1.1e-04
+  (b) npsi, nrho, rho_min, rho_cap = (16, 32, 0.0001, 10000.0): rel diff, 0.1 < xi < 10: 4.9e-01;  all rows: 6.9e-02
+  (b) npsi, nrho, rho_min, rho_cap = (24, 40, 0.001, 10000.0): rel diff, 0.1 < xi < 10: 3.4e-01;  all rows: 7.8e-03
+  (b) npsi, nrho, rho_min, rho_cap = (24, 40, 0.0001, 1000.0): rel diff, 0.1 < xi < 10: 2.1e-01;  all rows: 1.7e-01
+  (b) npsi, nrho, rho_min, rho_cap = (24, 40, 0.0001, 100.0): rel diff, 0.1 < xi < 10: 3.9e-01;  all rows: 1.0e+00

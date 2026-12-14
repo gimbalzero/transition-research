@@ -91,3 +91,22 @@ commitment.**
   - the K_o limit;
   - then the freeze of (a').
 - Superseded plan line: "the response terms S1-S5 and M (module 4-5); the response terms S1-S5 and M (module 4-5); then the freeze.
+
+## Next design (paper first, not started): a logarithmic height coordinate
+Why (DERIV 8.10):
+- Near the wall both the shear and the local eddy damping scale like 1/y, so each mode should behave as a power law,
+  r ~ xi^alpha as xi -> 0.
+- The mapped Chebyshev grid resolves power laws poorly at xi = 0 and puts a node at the singular point (U = -infinity).
+
+The proposal:
+- Use s = ln xi on [s_min, s_max], where U = s is linear and the wall sits at s = -infinity.
+- At both ends, impose power-law asymptotics derived from the near-wall and far-field limits of the closed equations,
+  instead of a wall node.
+
+Before any code:
+- Derive the near-wall limit equations; they give alpha and the matching conditions.
+- Show that the eddies with |q| y = O(1) are then resolved on every row: in s, a mode q at row y sits at
+  s_q = s + ln|q|, a uniform shift.
+- Re-run the judge.
+
+The 24-hour session limit set by the owner ends before this can be done and judged properly.

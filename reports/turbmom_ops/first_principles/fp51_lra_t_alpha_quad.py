@@ -46,8 +46,13 @@ W3 = np.tile(g.w, 3)
 def T(npsi, nrho, rmin, rcap, th=0.4):
     nz, dp = transfer_theta(cache, th, alpha_quadrature(th, npsi, nrho, rmin, rcap), wt)
     return nz + dp
-ref = T(24, 32, 1e-3, 1e3)
-scale = np.abs(ref).max()
-for args in ((16, 24, 1e-3, 1e3), (24, 32, 1e-2, 1e3), (24, 32, 1e-3, 1e2)):
-    print(f"  (b) npsi, nrho, rho_min, rho_cap = {args}: max |T - T_ref| / max|T_ref| = {np.abs(T(*args) - ref).max() / scale:.1e}")
-print(f"  (b) energy-weighted trace of T_ref (theta = 0.4): {np.real(np.sum(W3 * np.diag(ref))):.4e}")
+# A row at height xi is fed mainly by |p| ~ 1/xi, so the rho cuts must span [~0.1/xi_max, ~10/xi_1] (xi_1 = 4.3e-3
+# at n = 24, xi_max = 233). Errors are reported on two height bands: the near-wall rows need the large-rho range.
+band = np.tile((g.xi > 0.1) & (g.xi < 10), 3)
+ref = T(24, 40, 1e-4, 1e4)
+def err(A, sel):
+    return np.abs((A - ref)[np.ix_(sel, sel)]).max() / np.abs(ref[np.ix_(sel, sel)]).max()
+allr = np.ones(3 * n, bool)
+for args in ((16, 32, 1e-4, 1e4), (24, 40, 1e-3, 1e4), (24, 40, 1e-4, 1e3), (24, 40, 1e-4, 1e2)):
+    A = T(*args)
+    print(f"  (b) npsi, nrho, rho_min, rho_cap = {args}: rel diff, 0.1 < xi < 10: {err(A, band):.1e};  all rows: {err(A, allr):.1e}")
