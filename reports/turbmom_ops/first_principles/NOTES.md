@@ -878,3 +878,14 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
 - **Radial and ψ nodes,** Na = 8: T/noise is +0.0165 (NR 48, ψ 16), +0.0112 (NR 96, ψ 8), +0.0113 (NR 96, ψ 16) and +0.0114 (NR 192, ψ 8). The quadrature is converged at NR = 96 with a residual creation of +1.1% of the noise.
 - The +1.1% is then a property of the grid (n = 32, Δs = 0.26, Lagrange interpolation across shifted frames) or of the table window. To be measured on the converged state.
 - **Next.** The solve at Nt = 8, NR = 96, n = 32 (fresh start, 40 iterations).
+
+## 2026-12-14 13:22 UTC: (a″) at Nt = 8, NR = 96: slow drift, a top-of-table bottleneck (screen-grade, blind)
+
+- 48 iterations (40 at relaxation 0.5, then 8 at 1.0).
+- B stable throughout (max Re −0.12 → −0.50). R positive semidefinite throughout.
+- T/noise falls 0.038 → 0.0015, so conservation is good at this resolution. Sink/noise is steady at about −0.026.
+- Not converged. dr falls about 6% per iteration (0.98 → 0.026). E grows by about 0.7 per iteration, the step shrinking only about 1.5% per iteration (1.7 → 21.8).
+- Where the energy goes (last 8 iterations): 80% at ξ ≈ 1-5, near the top of the table (ξ_max = 30), mostly uu; under 2% below ξ = 0.2.
+- Reading: a bottleneck. The resolved cascade delivers energy toward ξ_max faster than the A7 plateau eddy viscosity removes it. The homogeneous cut-off eddy viscosity has a cusp near the cut that A7 omits.
+- If a fixed point exists, it may be dominated by the cut region. ξ_max and C_s sensitivity will decide.
+- Now running Anderson mixing (m = 6, PSD-safeguarded) to reach it.
