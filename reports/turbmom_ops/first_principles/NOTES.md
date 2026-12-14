@@ -923,3 +923,10 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
     - ximin003, ximax60 and cs015.
   - Here: the coarse pass, then cs0195 and alt (NWORK = 1), plus a backup fine pass (NWORK = 3).
   - The helpers are told not to evaluate κ; κ is evaluated here with fp63 on the pushed states.
+- 23:40 UTC: at the owner's request, one machine per run.
+  - Helper sessions, each running one frozen pass at code 1e1788b and pushing to branch claude/frozen-run-<tag>:
+    - fine;
+    - fine2 (a backup);
+    - ximin003, ximax60, cs015, cs0195, alt.
+  - Here: the coarse pass, then a third fine copy at NWORK = 3.
+  - Copies of the same pass are bit-identical in principle; any difference is reported.
