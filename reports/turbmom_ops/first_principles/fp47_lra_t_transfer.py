@@ -4,7 +4,8 @@ round-off for every ordered triad (n = 17), and the summed energy rate must vani
 import numpy as np
 from lra_t.transfer import triad, dmats
 
-src = open("fp40_transfer_energy.py").read()
+import os
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fp40_transfer_energy.py")).read()
 pre, post = src.split("rng = np.random.default_rng(7)")
 defs = pre + post.split("def run(")[0]
 ns = {}

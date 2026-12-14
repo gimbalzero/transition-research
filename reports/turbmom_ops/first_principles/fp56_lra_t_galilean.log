@@ -1,0 +1,4 @@
+fp56: Galilean invariance of the S1 response
+  weight lag : max |G(U0) - e^(-i c U0 tau) G(0)| / max|G| = 3.7e-14
+  weight eul : max |G(U0) - e^(-i c U0 tau) G(0)| / max|G| = 3.9e-14
+  weight none: max |G(U0) - e^(-i c U0 tau) G(0)| / max|G| = 1.8e-14

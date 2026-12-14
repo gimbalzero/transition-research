@@ -2,6 +2,6 @@ fp54: module 6 parts
   (1) |P S - S| = 1.4e-14, |S^+ S - I| = 3.5e-14
   (2) projected residual 8.2e-12; |R - R^+| = 9.9e-14; |P R - R| = 4.3e-14
   (3) no background: max |G - expm(L tau) P| = 3.2e-14
-  (4) substeps  4: max |G - G_ref| / max |G_ref| = 8.01e-03
-  (4) substeps  8: max |G - G_ref| / max |G_ref| = 1.92e-03
-  (4) substeps 16: max |G - G_ref| / max |G_ref| = 3.86e-04
+  (4) substeps  4: max |G - G_ref| / max |G_ref| = 8.34e-03
+  (4) substeps  8: max |G - G_ref| / max |G_ref| = 2.00e-03
+  (4) substeps 16: max |G - G_ref| / max |G_ref| = 4.01e-04

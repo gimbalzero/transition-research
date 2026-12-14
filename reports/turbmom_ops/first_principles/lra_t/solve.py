@@ -80,9 +80,11 @@ def s1_quadrature(nr, npsi, rho_min, rho_cap):
     return Q, np.array(Wq)
 
 
-def response(ops, cache_f, taus_f, qq, sub_idx):
+def response(ops, cache_f, taus_f, qq, sub_idx, weight="lag"):
     """Integrate dG/dtau = (L + P S1) G on the fine lag grid taus_f (cache_f built on it); returns G_eul at the
-    fine nodes with indices sub_idx (the table nodes)."""
+    fine nodes with indices sub_idx (the table nodes).
+    weight: "lag" (frozen 8.9: X_1 += U'(y) tau' u_2, label frame), "eul" (X_1 += -U'(y)(tau - tau') u_2, the particle now
+    at y measured from the mean path through y), or "none" (plain YIK: no shear term in X)."""
     g = ops.g; n = g.n; xi = g.xi
     U = np.tile(ops.lnxi, 3)
     Up = ops.inv
@@ -94,10 +96,14 @@ def response(ops, cache_f, taus_f, qq, sub_idx):
         md = cache_f.mode(q)
         Qe = md["Q"]                                                   # (nt, 3n, 3n) [i y''; b y]
         integ = np.exp(1j * q[0] * taus_f[:, None] * U[None, :])[:, :, None] * Qe.transpose(0, 2, 1)
-        # shear weight: row block b = 1 (x) gets U'(y) tau' times row block b = 2 (y)
-        integ[:, 0:n, :] += (taus_f[:, None, None] * Up[None, :, None]) * integ[:, n:2 * n, :]
-        C = np.concatenate([np.zeros((1, 3 * n, 3 * n), complex),
-                            np.cumsum(0.5 * np.diff(taus_f)[:, None, None] * (integ[1:] + integ[:-1]), 0)])
+        cum = lambda x: np.concatenate([np.zeros((1,) + x.shape[1:], complex),
+                                        np.cumsum(0.5 * np.diff(taus_f)[:, None, None] * (x[1:] + x[:-1]), 0)])
+        if weight == "lag":          # row block b = 1 (x) gets U'(y) tau' times row block b = 2 (y)
+            integ[:, 0:n, :] += (taus_f[:, None, None] * Up[None, :, None]) * integ[:, n:2 * n, :]
+        C = cum(integ)
+        if weight == "eul":
+            B2 = cum(integ[:, n:2 * n, :]); B2t = cum(taus_f[:, None, None] * integ[:, n:2 * n, :])
+            C[:, 0:n, :] += -Up[None, :, None] * (taus_f[:, None, None] * B2 - B2t)
         S1 += s1_all_lags(g.D, k, q, w, C)
     P = ops.P
     G = [P.copy()]

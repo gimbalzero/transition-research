@@ -1,7 +1,8 @@
 """Assembly of the one-time transfer T(theta) from the similarity layer (LRA-T, A2': Q = G R).
 For a mode m the Lagrangian response tables are turned into Eulerian two-time quantities with the mean-advection
-phase (fp38, module 2): G_eul(m; tau) = e^{-i m_x U(y) tau} G_lag(m; tau) e^{+i m_x U(y') tau}, U = ln y (the additive
-constant cancels).  Q_eul = G_eul R.  T(theta) = int d^2 alpha  [noise + damp](k = e_theta, p = alpha, q = e_theta - alpha)."""
+phase: G_eul(m; tau) = e^{-i m_x U(y) tau} G_L(m; tau), U = ln y.  G_L, the response in labels (positions at the
+start time), is Galilean invariant and so self-similar; the earlier two-sided form e^{..U(y)..} G e^{..U(y')..} was
+neither (fp56), and is withdrawn.  Q_eul = G_eul R.  T(theta) = int d^2 alpha  [noise + damp](k = e_theta, p = alpha, q = e_theta - alpha)."""
 import numpy as np
 from .transfer import triad_fast as triad, dmats
 
@@ -30,7 +31,7 @@ class ModeCache:
         R = Pm @ F.R(m) @ Pm.conj().T          # restore exact solenoidality (angle interpolation breaks it slightly)
         Gl = F.Gop(m, self.taus)
         ph = np.exp(-1j * m[0] * self.taus[:, None] * self.U[None, :])      # (L, 3n)
-        G = ph[:, :, None] * Gl * ph.conj()[:, None, :]
+        G = ph[:, :, None] * Gl                    # output-side phase only: G_L = e^{+i m_x U(y) tau} G_eul (fp56)
         G = Pm @ G @ Pm                                # the Eulerian response is solenoidal: enforce it after the phases
         Q = G @ R
         return dict(R=R, G=G, Q=Q, P=Pm, D=dmats(F.g.D, m))
