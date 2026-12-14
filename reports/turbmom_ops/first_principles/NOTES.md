@@ -694,3 +694,11 @@ The rule against long runs is lifted. The freeze-before-solve, judge and converg
   so the fixed point is h-independent and kappa = sqrt(I) stands. This answers judge finding 8 by counting.
 - The solver plan is `SOLVER_PLAN_LRA_T.md`: self-similar log-layer variables, a seven-module build order with an
   exact test per module, the cost to be measured first, and the freeze written before the physical solve.
+- **LRA-T build, modules 1-3 (fp45-fp47): PASS.**
+  - Module 1: half-line grid, spectral (fp45).
+  - Module 2: walled projector, Eulerian operator and exact RDT propagator (fp46). Orr-Sommerfeld converges
+    4e-2 -> 1.5e-2 -> 2e-4 for n = 32, 48, 64 on xi >= 0.1. The slow part is near-wall resolution of ln(xi) in the
+    test's own numerical Delta, which is a resolution warning for the solver.
+  - Module 3: fast local triad transfer (Gaussian pairings as elementwise products, O(n^3) per triad) (fp47). It
+    equals fp40's dense vertex to 9e-16. Energy conservation: 1e-4 -> 1e-7 -> 4e-11.
+  - Next: the similarity layer for T (rescaled angle tables) and the response terms.

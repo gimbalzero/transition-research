@@ -1,0 +1,4 @@
+fp47: fast local triad transfer vs dense fp40 vertex, 8 modes, two walls
+   n = 17: max |fast - dense| / scale over all ordered triads = 8.6e-16;  energy rate / scale = -8.7e-05
+   n = 25: energy rate / scale (fast form) = 1.4e-07
+   n = 33: energy rate / scale (fast form) = 3.5e-11
