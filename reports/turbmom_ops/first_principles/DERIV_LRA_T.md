@@ -278,3 +278,29 @@ A term survives only if it is not a pressure gradient at undisplaced labels. The
   that 8.5 shows is the LRA's form. The pairings are taken in the Gaussian background of A1.
 - **Status:** each of F1-F4 and S1-S5 is now a defined expression. fp41, fp42 and fp44 check F1, S1 and S2 in
   homogeneous boxes. F2-F4 and S3-S5 are not yet checked. All of them are not yet worked out on the wall grid.
+
+### 8.7 Walls (finding 4) and the history source (finding 1)
+**Walls.** The closure (A1) is an expansion to second order in X. It uses only the covariances C = <X u> and
+D = <X X^T> (one time and two times), never a probability distribution. Two consequences:
+- *Particles crossing the wall (finding 4, third point).* No Gaussian X is ever sampled, so nothing crosses the
+  wall. The wall enters through C_2.(y) and D_22(y) -> 0 as y -> 0. This is automatic, because v_2 = 0 at the wall,
+  so X_2 = int v_2 vanishes there. The worry is real only beyond second order. It belongs to the A1 error, not to a
+  missing assumption.
+- *Neumann Green function and inhomogeneous D (first and second points).* The homogeneous closed forms (fp41,
+  fp42, fp44) are not used in the log layer. Each surviving term of 8.6 is evaluated as an operator on the
+  Chebyshev wall grid:
+  - by the same exact relabelling (second derivative in the amplitude of the relabelled wall operator);
+  - with the displacement modes taken from the eigen-decomposition of the computed C and D. These are
+    inhomogeneous in y, with the wall built in.
+  - Check: away from the wall (y >> eddy size, i.e. high k y), the operator must reduce to the homogeneous closed
+    forms. That is a convergence test, not an assumption.
+  - Still owed: the code, item 3 of 8.4. A4 is withdrawn; no extra assumption is needed for the wall.
+
+**History source (finding 1): kept open.**
+- Q(t|s) = P <v(t|s) u(s)^T>. Its "disturbance" u(s) is correlated with X(t|s) through int_s^t Q(r|s) dr.
+- With shear (F1-F4), this produces pairings that the G equation does not have. The cause is the part of X driven
+  by u(s) through G. In the unsheared case of 8.5 they vanish, because the first-order generator is removed by the
+  projection.
+- So A2' (Q = G R) is an assumption whose error is of the order of the shear terms themselves.
+- The rival H-closure (the extra pairings kept in a separate Q equation) is to be derived in the same way and solved
+  alongside. Its kappa difference is to be reported as the A2' uncertainty.
