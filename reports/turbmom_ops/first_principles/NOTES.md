@@ -904,3 +904,10 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
 
 - The judge re-review (F1-F3) has been applied. The runs launched at 14:00 were stopped and deleted unread.
 - The seven scored runs now start from this commit; each log records the SHA.
+
+## 2026-12-14 23:26 UTC: frozen runs restarted after a container restart
+
+- The container restarted at about 23:15 UTC (uptime 10 min at 23:25). That killed the first attempt at the frozen runs at iteration 4 of the coarse pass.
+- Nothing committed was lost. The partial log was not read beyond the iteration lines (no κ).
+- Restarted from scratch at the frozen code (identical to 5f298b1) in two parallel lanes: fine, and coarse followed by the alternatives in the order cs0195, alt, ximin003, ximax60, cs015.
+- The owner's 24-hour window ends at about 03:53 UTC. If a run is not finished by then, it is reported as not done, not as a result.
