@@ -1,0 +1,60 @@
+# Solver plan: LRA-T in the log layer (owner sandbox, screen-grade)
+
+Owner decision, 2026-12-14: "You have my permission to do anything you want." Long runs are allowed again. The
+project rules still apply:
+- freeze before solving;
+- the judge on the derivation;
+- two resolutions agreeing within 2%;
+- every reported number has a committed log.
+
+## Unknowns, in log-layer similarity variables
+Half-space y > 0 (log layer, h -> infinity), inviscid. Horizontal wavevector k (cos theta, sin theta).
+Velocity unit u_tau/kappa, length unit 1/k, xi = k y, tau_hat = (u_tau/kappa) k tau. Then U' tau = tau_hat/xi,
+and no parameter is left.
+- One-time spectral density: R(k; y, y') = (u_tau/kappa)^2 k^-2 r(theta; xi, xi'), a 3x3 tensor.
+- Response: G(k; y, y'; tau) = k g(theta; xi, xi'; tau_hat).
+- Two-time correlation, by A2': q = g r.
+- Stress: -<uv> = (u_tau/kappa)^2 I, with I = -int dtheta int dxi/xi r_12(theta; xi, xi). Then E-a gives
+  **kappa = sqrt(I)**.
+
+## Equations solved
+- One-time, stationary: L r + r L^dagger + T[q, g] + T^dagger = 0.
+  - L is the Eulerian inviscid Orr-Sommerfeld/Squire operator with U' = 1/xi (DERIV_CHANNEL_CLOSURE E-b).
+  - T is the LRA triad transfer (fp40 form, energy-conserving).
+- Response: d g/d tau_hat = L^Lag g + S1 + S2 + S3 + S4 + S5 + M, with F1-F4 inside M (DERIV_LRA_T 8.6).
+- Triad coupling: a mode beta = e_theta - alpha has magnitude |beta| and angle theta_beta. Its fields are
+  r(theta_beta; |beta| xi, |beta| xi'), which is self-similarity. So every triad needs only interpolation in xi on
+  one table per angle.
+
+## Grids, first pass
+- xi in [1e-3, 1e3]: rational-Chebyshev map, N_xi = 24 (fine pass 32).
+- theta: N_theta = 8 over [0, pi), using reflection symmetry (fine pass 12).
+- tau_hat: mapped Chebyshev on [0, infinity), N_tau = 12 (fine pass 16).
+- alpha: log-magnitude 24 x angle 16 (fine pass 32 x 24).
+
+Cost estimate: about 1e11 flops per fixed-point sweep, i.e. minutes per sweep in numpy. With Anderson-accelerated
+iteration (50-150 sweeps), a pass takes hours. **The cost is to be measured on the coarse pass before any
+commitment.**
+
+## Build order: each module has an exact test, and nothing is solved before all pass
+1. Grid, mapped differentiation and quadrature, and the self-similar interpolation (tests: polynomial exactness;
+   rescaling identity).
+2. L, L^Lag and the Neumann Leray projector on the half-line (tests: fp37/fp38 identities, reused).
+3. Triad transfer T (tests: energy conservation as fp40; homogeneous k^-5/3 limit at large xi gives K_o = 1.72
+   with the LRA g).
+4. S1 on the wall grid (tests: the large-xi limit equals the homogeneous closed form of fp44; the isotropic limit
+   recovers the fpD1 response).
+5. S2-S5 and M (tests: large-xi limits against fp41 forms; scale counting of 8.8 checked numerically by rescaling).
+6. Fixed-point driver with realizability monitor (smallest eigenvalue of r).
+7. **Freeze, written before step 6 is run on the physical problem:**
+   - kappa predicted; band against committed data only (data/superpipe_mckeon2004: 0.421 +- 0.002; add a committed
+     channel source);
+   - numerical error from the coarse/fine pair;
+   - rival runs: (a) plain YIK LRA (S2-S5 and M off); (b) the A2'-free history-source closure; (c) the outer-cut
+     test (xi_max doubled).
+
+## Rivals, and what each would mean
+- The kappa of LRA-T within the band, and of plain LRA outside it: the shear terms matter, and the closure works.
+- Both inside the band: the test does not separate them, and the shear terms are not shown to matter.
+- LRA-T outside the band: A1 (second order at S tau ~ 1) or A2' breaks. The H rival tells which.
+- No realizable fixed point: A1 fails outright. Name it, and stop.

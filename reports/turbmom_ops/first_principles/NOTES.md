@@ -687,3 +687,10 @@ Revision in `DERIV_LRA_T.md` section 8:
   - This answers judge findings 2 and 3 in the unsheared case. The slow pressure pairs one X with one u; the rapid
     pressure pairs X with X.
   - DERIV_LRA_T 8.6 lists every term that survives with shear and wall (F1-F4, S1-S5) and defines M.
+
+## Owner decision 2026-12-14: "You have my permission to do anything you want"
+The rule against long runs is lifted. The freeze-before-solve, judge and convergence rules still apply.
+- DERIV_LRA_T 8.8: every term of 8.6 scales as a rate under the log-layer dilation. Each is large-scale convergent,
+  so the fixed point is h-independent and kappa = sqrt(I) stands. This answers judge finding 8 by counting.
+- The solver plan is `SOLVER_PLAN_LRA_T.md`: self-similar log-layer variables, a seven-module build order with an
+  exact test per module, the cost to be measured first, and the freeze written before the physical solve.

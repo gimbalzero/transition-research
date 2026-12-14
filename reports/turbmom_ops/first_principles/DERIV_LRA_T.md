@@ -309,3 +309,32 @@ D = <X X^T> (one time and two times), never a probability distribution. Two cons
   - So pressure gradients at undisplaced labels are removed in the walled domain too.
   - Step 2 needs grad grad <p_S> = 0. In the log layer that holds, since <p> = -<v^2> + const and <v^2> is constant.
   - Hence 8.5 carries over: with walls and no shear, the response equation is S1 on the wall grid and nothing else.
+
+### 8.8 Scale invariance and large-scale convergence of every term (finding 8)
+The log-layer dilation is y -> c y, k -> k/c, t -> c t, U' -> U'/c, U'' -> U''/c^2, U''' -> U'''/c^3. Velocities stay
+O(u_tau/kappa), and X, delta a -> c. Each term of 8.6 must scale as a rate, i.e. as 1/c [EXACT, by counting]:
+
+| Term | Factors | Scaling |
+|---|---|---|
+| F1 | U' (k X) | c^-1 |
+| F2 | U'' X_2 | c^-1 |
+| F3 | U'' delta a_2 v_2 per delta v | c^-2 c = c^-1 |
+| F4 | (delta a . grad) grad p_R, with p_R ~ U' u y ~ 1 | c . c^-2 = c^-1 |
+| S1 | k^2 C, with C = <X u> ~ c | c^-1 |
+| S2 | U' k^2 D | c^-1 |
+| S3 | U''' D_22, and the drift U'' int D_22 ~ c (a length) | c^-1 |
+| S4 | delta a X grad^3 p_R | c . c . c^-3 = c^-1 |
+| S5 | grad Lap^-1 d d (u delta a . grad u), with d<u^2>/dy = 1/y-type | c^-1 |
+| M | L1 G L1 | c^-1 c c^-1 = c^-1 |
+
+**Large scales (the h-dependent k_h^-1 range of uu and ww, u'^2 ~ ln(h/y)).** Only covariances weighted by
+wavevector factors enter.
+- In S1, as q -> 0, P(p) K' K'^T P(p) -> P(p) q q^T P(p) = O(q^2). So large-scale sweeping cancels, and the
+  integrand goes as q^2 E(q). With E ~ k_h^-1 that converges. This is random Galilean invariance, exact here.
+- S2, F1, F4 and S4 carry grad^2 or grad^3 on the displacing mode, or on p_R ~ U' u/q, against X ~ u t. They are
+  O(q^2 E) and converge.
+- S3 and F2 involve X_2 only. The v spectrum has no k_h^-1 range, because v_2 = 0 at the wall blocks it.
+- S5 involves d<u^2>/dy = O(1/y), which has no ln h.
+
+So the fixed point is h-independent at leading order, and kappa = sqrt(I) stands. CHECKED by counting only; the
+solver must confirm it numerically (an outer-cut test).
