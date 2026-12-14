@@ -1,0 +1,1 @@
+commit 5f298b1b80b02ccceb0ffbf3b4d902fe85f41801 (9.6 FROZEN); code at 1e1788b (adds NWORK only); numerics as frozen; worker count NWORK=3 (no effect on numbers); args 40 80 1.0 128 0.256 30 0.01; NT=12 NPSI=12
