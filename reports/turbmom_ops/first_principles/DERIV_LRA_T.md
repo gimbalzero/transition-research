@@ -502,7 +502,7 @@ The consequences:
 - (iv) A frozen prediction in the form of 8.11.
 
 **9.5 The triad cut is not a harmless regularisation near the wall (2026-12-14, after the UniformLog smoke; NOTES
-08:25-08:30).**
+08:20-08:25).**
 - The cut used so far, max/min(|k|, |p|, |q|) <= Lambda = 4, is frame-invariant, so it keeps conservation triad by
   triad. But it removes physics. In the frame |k| = 1, at height xi << 1/Lambda, the eddies that strain and damp mode k
   are the local ones, |m| ~ 1/y, i.e. |m|/|k| ~ 1/xi > Lambda. The cut removes them; A7 replaces only |m| y > xi_max.

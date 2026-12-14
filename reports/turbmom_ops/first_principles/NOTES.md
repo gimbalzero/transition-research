@@ -824,14 +824,14 @@ The rule against long runs is lifted. The freeze-before-solve, judge and converg
 - Hypothesis under test: Nt = 4 angular rectangle rule cannot integrate an angle-dependent transfer (cancellation between angles missed). Test: t(φ) at 16 angles on interpolated tables (scratch `angq.py`).
 - No κ or stress integral computed.
 
-## 2026-12-14 08:25 UTC: (a″) energy creation is not quadrature error (screen-grade, κ blind)
+## 2026-12-14 08:20 UTC: (a″) energy creation is not quadrature error (screen-grade, κ blind)
 
 - 16 angles (tables interpolated from Nt = 4): net T / noise = +0.32, same as Nt = 4. t(φ) peaks at φ = π/2 (13.3 against 0.3 at φ = 0).
 - Triad quadrature at fixed k converged: φ = 0, t = 0.3074 / 0.3075 / 0.3069 / 0.3077 for (npsi, nrho) = (8,16), (16,32), (32,32), (16,64); φ = π/2, 13.35 / 13.51.
 - So the per-k transfer and the angle sum are resolved; the creation is in the operator or the domain, not the quadrature.
 - Evolved state: the along-k horizontal component piles up at the bottom node (w ≈ 24 at φ = π/2 against ≈ 2 four nodes up; u ≈ 2.1 at φ = 0). Candidate: the C1 continuation below ξ_min feeds legs with |p| < 1 from a reservoir outside the budget. Test: `UniformLog.below = "zero"` (new option, default unchanged).
 
-## 2026-12-14 08:30 UTC: the bottom layer carries most of the creation (screen-grade, κ blind)
+## 2026-12-14 08:25 UTC: the bottom layer carries most of the creation (screen-grade, κ blind)
 
 Same evolved state, triad quadrature (8,16), 4 angles (φ = 0, π/4, π/2, 3π/4):
 
@@ -843,7 +843,7 @@ Same evolved state, triad quadrature (8,16), 4 angles (φ = 0, π/4, π/2, 3π/4
 
 Reading: the creation sits in the near-cut layer that the solve builds at the bottom nodes. Proposed mechanism (to be put on paper, not yet tested): for ξ < 1/Λ the eddies that should damp mode k at that height are the local ones, |m| ~ 1/y, i.e. |m|/|k| ~ 1/ξ > Λ, so the frame-invariant cut removes them; A7 only replaces scales with |m| y > ξ_max. The k-mode therefore has no eddy damping near the wall, piles up energy in a layer of width ~Δs at node 0, and the sharp layer is then mis-resolved in the shifted frames of a triad (window and interpolation mismatch), which shows up as non-conservation. If so the missing piece is the nonlocal (|p| ≫ |k|) part of the same A6 closure, which can be taken in its asymptotic eddy-viscosity form, computed from the table rather than assumed.
 
-## 2026-12-14 08:45 UTC: DISCLOSED DEVIATION from κ-blindness
+## 2026-12-14 08:28 UTC: DISCLOSED DEVIATION from κ-blindness
 
 - `production_total` is P_tot = ∫dφ∫dξ tr(LR + RL†). By similarity the production at height y is −⟨uv⟩U′ = I/y, so P_tot = 2I = 2κ² of the state it is evaluated on (up to the W-weighted pressure trace, zero for a divergence-free field).
 - I printed it, without noticing this identity, in two smokes:
