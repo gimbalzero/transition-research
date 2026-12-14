@@ -33,7 +33,7 @@ k = (1.0, 0.0)
 print("Gate (set before the n = 48 run): the residual is discretisation error, not a defect of the closure, if for the")
 print("local triads (|p| from 0.1 to 10) the worst relative residual falls by at least 2x from n = 32 to n = 48 and is")
 print("below 1e-2 at n = 48.  Exact (round-off) conservation is not expected: the 6th-order differences with trapezoid")
-print("weights are not summation-by-parts, so the integration by parts behind the identity holds to O(h^6) only.")
+print("weights are not summation-by-parts, so the integration by parts behind the identity holds only to discretisation order (observed about 2).")
 res = {}
 for nn in (32, 48):
     setgrid(nn); worst = 0.0

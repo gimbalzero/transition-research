@@ -32,3 +32,34 @@ WHAT IT MAY CLAIM (after R1-R9): the kappa of one Markovianised, scalar-memory L
 WHAT IT MAY NOT CLAIM: a blind prediction in the strict sense; a constant-free result if it is A7-dependent; a test of LRA-T or of the 8.6 terms; a pipe-versus-channel distinction; uniqueness of the fixed point.
 
 NOT CHECKED: fp58 and fp59 were not re-run (15 and 20 min). fp60 and fp61 re-run: OK. I did not run fp62 (no log, more than 30 min). I did not read the internals of triad_ops' damping or s1_operator. I did not check the RNG 0.372 value against any source in the repo.
+
+---
+
+# Re-review, DERIVATION mode, commit b086386 (2026-12-14), stored verbatim
+
+JUDGE REPORT  mode=DERIVATION  item=DERIV_LRA_T 9.6 (rival a''), re-review  commit=b086386
+VERDICT: SOUND WITH LIMITS once F1-F3 below are committed. Not freezable as written: answer NO.
+Reason: R1-R9 are substantively met. But the solver runs at the frozen settings were launched at the moment of this commit (14:00:04 UTC), before judge sign-off and before any FROZEN line. 9.6 does not record this, and it does not state which verdict wins when the rules disagree.
+
+RULING ON R1-R9
+R1 met. Commands, env (NT, NPSI, AAM=6, ALT, OUT), stop rule (dr, dmu < 1e-5 or 80 its), fresh start and in-repo output are all fixed; fp63_kappa.py evaluates I_window + I_A7. Residuals: the S1 psi count stays hard-coded at 8 (fp62: s1_quadrature(NR, 8, ...)), so NPSI=12 on the fine pass refines only the alpha quadrature; state this. "Diagonal-kernel field" is in fact a Gaussian kernel in s (variance 0.36); rename it.
+R2 met. I re-ran fp64 with verify_logs: OK. The local residual is 3.1e-3 and 1.2e-3 (n = 32 and 48), and the gate passes. The PSD check covers only the test field, not the solved states; 9.6 says so. The docstring's "O(h^6)" contradicts the observed order of about 2; the section text is correct.
+R3 met. A6' is in the table with justification and a signed expected failure.
+R4 met. Reading B is chosen and argued.
+R5 met. I_A7 is included and its formula is stated (fp63).
+R6 met, with one gap (F2).
+R7 met in text: no-change clause, fresh starts, new C_s. But see F1.
+R8 met. SEEN lists 2I prints, the 0.86 before 9.5, E = 38.3, the I/E relation, and post-hoc thresholds and Anderson depth; the label is "not blind in the strict sense". Gap: SEEN does not say that the central C_s was moved from 0.2 to 0.256 after the E = 38.3 fixed point at 0.2 was seen. The move is to the one value with a derivation, which is defensible, but it is a constant chosen after a peek and must be stated as such.
+R9 met. Chollet-Lesieur, Kraichnan 1976 and Orszag 1970 are cited; two rows were added to papers.md. Both rows read "details from memory, unverified" and neither paper has been read. Recorded as a limitation. The 8.11 reference has been fixed (line 502). The 0.195 "reading found in use" has no source; it serves only as a sensitivity value.
+
+REQUIRED BEFORE FREEZE
+F1. Discard the runs launched at 14:00 and rerun every scored run (all seven tags) after the FROZEN commit. Each fp62/fp63 log must record the commit SHA. Reason: the hard rule (no solver before the DERIVATION judge passes), and fp62 prints E at every iteration, so those runs expose fixed-point state before the freeze. Evidence: commit time 14:00:04, an empty fp62_fine.log committed in b086386, and an untracked fp62_coarse.log in the working tree (I did not open it). Alternatively, keep them and disclose in SEEN the launch time and the fact that they ran before sign-off. F1 (rerun) is the clean option.
+F2. Add one line on how the headline verdict combines rules 2-6. Rule 3 says that a central FAIL is a FAIL. Rules 4 and 5 do not say whether INCONCLUSIVE (window or multiple fixed points) overrides a rule-2 PASS or FAIL. State also whether the rule 3-4 alternatives (coarse only) are judged with or without a delta.
+F3. Add the C_s 0.2 -> 0.256 change to SEEN as a post-peek choice. Fix the "diagonal-kernel" wording and the S1 psi = 8 note (R1 residuals).
+
+WHAT IT MAY CLAIM (after F1-F3 and the runs): what 9.6 lists. That is, the kappa of one Markovianised scalar-memory LRA (A1, A2', A6, A6', A7, W) against [0.37, 0.43] under rules 1-6.
+WHAT IT MAY NOT CLAIM: everything in the 9.6 "may not" list. Also: verified C_s provenance (the papers are unread), and fine-pass refinement of the S1 angular quadrature.
+
+NOT CHECKED: fp62 and fp63 not run (fp62 needs well over 10 minutes and must only run after the freeze). I did not read the untracked fp62_coarse.log. I did not compare the stored judge/lra_t_9x_derivation.md byte for byte with my report.
+
+Applied: F1 (runs stopped and deleted unread, rerun after the freeze), F2 (rule 7), F3 (SEEN extended, kernel wording, S1 psi = NPSI in fp62).

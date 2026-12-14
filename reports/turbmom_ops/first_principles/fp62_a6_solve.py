@@ -31,7 +31,7 @@ def work(j):
     th = np.pi * j / Nt; ops = Ops(g, th); S, Sl = sol_basis_smooth(ops, None, weighted=True)
     modes = A6Modes(g, r, None); mf = MuField(mu); K = modes.mode((np.cos(th), np.sin(th)))
     Gs = subgrid_op(ops, K["P"], nu)
-    eta = s1_rate(modes, mf, th, s1_quadrature(NR, 8, 1 / LAM, LAM))
+    eta = s1_rate(modes, mf, th, s1_quadrature(NR, NPSI, 1 / LAM, LAM))
     eta_sub = -np.real(np.sum(Wd * np.diag(Gs @ K["R"]))) / np.real(np.sum(Wd * np.diag(K["R"])))
     N, Gam, _ = transfer_a6(modes, mf, th, alpha_quadrature(th, NPSI, NR, 1 / LAM, LAM), lam=None)
     G = Gam + Gs

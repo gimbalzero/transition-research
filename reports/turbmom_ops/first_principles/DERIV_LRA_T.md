@@ -526,7 +526,8 @@ The consequences:
   xi_min. Its test is the same solve at two xi_min.
 
 ### 9.6 Prediction for rival (a''): the Markovianised wall-grid LRA, uncut (kappa not evaluated; fixed-point energy seen)
-Revised after the DERIVATION judge (judge/lra_t_9x_derivation.md, R1-R9). It is frozen by the commit that adds the
+FROZEN 2026-12-14 14:05 UTC, after the judge's re-review (F1-F3 applied). No kappa evaluated.
+Revised after the DERIVATION judge (judge/lra_t_9x_derivation.md, R1-R9, and the re-review F1-F3 in the same file). It is frozen by the commit that adds the
 line "FROZEN" under this heading. After that commit, nothing in this section or in the scripts it names changes.
 
 **What is solved.** The log-layer similarity fixed point of:
@@ -601,9 +602,17 @@ line "FROZEN" under this heading. After that commit, nothing in this section or 
    - It converges elsewhere: INCONCLUSIVE (multiple fixed points).
    - It does not converge: reported.
 6. Any run that is UNCONVERGED under rule 1 makes the rule that needs it INCONCLUSIVE.
+7. **Headline (F2).** The headline is decided in this order:
+   - Rule 2 is evaluated first; its FAIL or UNCONVERGED is the headline whatever rules 3-5 give.
+   - A rule-2 PASS or INCONCLUSIVE (edge) is then downgraded to INCONCLUSIVE by any INCONCLUSIVE from rules 3, 4
+     or 5. The labels (A7-dependent, window-dependent) are attached.
+   - The alternatives of rules 3-5 are coarse runs. They are judged by their point value of kappa against the band,
+     with no delta. Their distance from the coarse central kappa is compared with 2%.
 
 **Numerics and commands (R1, R7).** No numerical setting changes after the freeze commit. Every run starts fresh from
-the diagonal-kernel field, never from a saved state. Each state is written inside the repository and each log is
+the Gaussian-in-s initial kernel (variance 0.36 in s, amplitude 0.1; ALT=1: variance 1.44, amplitude 1.0), never
+from a saved state. Every scored run is started only after the FROZEN commit, and each fp62 and fp63 log records
+the commit SHA it ran at (F1). Each state is written inside the repository and each log is
 committed. Common settings:
 - `OMP_NUM_THREADS=1 AAM=6 python fp62_a6_solve.py n 80 1.0 NR C_s xi_max xi_min`
 - env: NT, NPSI, OUT=states_a6/<tag>;
@@ -644,6 +653,14 @@ committed. Common settings:
   E and I use the same measure, so kappa^2 = (I/E) E. Any assumed stress-to-energy ratio therefore maps E to a kappa
   estimate. That estimate was not made, and its kappa was not evaluated.
 - The validity thresholds and the Anderson depth were set after this state was seen.
+- The central C_s was moved from 0.2 (the smokes) to 0.256 after the E = 38.3 fixed point at 0.2 was seen (F3). It is
+  the one value with a derivation, but it is a constant chosen after a look at the solved state.
+- Runs at the frozen settings were launched at 14:00 UTC, before the judge's sign-off. They were stopped and deleted
+  unread within minutes, and every scored run is repeated after the FROZEN commit (F1).
+- The S1 rate uses the same psi count as the alpha quadrature (NPSI), so the fine pass refines both (fixed before
+  the freeze, F3).
+- The C_s papers (Chollet & Lesieur 1981, Kraichnan 1976) are cited from memory and not read; provenance is
+  unverified.
 - Label: kappa not evaluated; fixed-point energy seen. This is not a blind prediction in the strict sense.
 
 **May claim (after the runs):** the kappa of one Markovianised, scalar-memory LRA (A1, A2', A6, A6', A7, W) against

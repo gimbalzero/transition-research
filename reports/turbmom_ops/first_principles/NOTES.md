@@ -899,3 +899,8 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   - κ not evaluated.
 - fp64 (R2): triad conservation on UniformLog is discretisation-limited. The worst local residual is 3.1e-3 at n = 32 and 1.2e-3 at n = 48. That is about second order, below the sixth order of the differences.
 - C_s central value is now 0.256, the cited Chollet-Lesieur value. Every frozen run is new.
+
+## 2026-12-14 14:05 UTC: 9.6 FROZEN
+
+- The judge re-review (F1-F3) has been applied. The runs launched at 14:00 were stopped and deleted unread.
+- The seven scored runs now start from this commit; each log records the SHA.
