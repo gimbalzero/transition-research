@@ -46,3 +46,10 @@ def run(m):
 ref = run(32)
 for m in (4, 8, 16):
     print(f"  (4) substeps {m:2d}: max |G - G_ref| / max |G_ref| = {np.abs(run(m) - ref).max() / np.abs(ref).max():.2e}")
+# (5) the backward-Euler step: residual of (R - R0)/dt = op(R) + N + N^+ in the solenoidal subspace
+R0 = solve_R(ops, S, Sl, N, Gam, Gk)
+R1 = solve_R(ops, S, Sl, N, Gam, Gk, Rold=0.5 * R0, dt=0.3)
+E1 = ops.L @ R1 + R1 @ ops.L.conj().T + N + N.conj().T - (R1 - 0.5 * R0) / 0.3
+for t in range(3):
+    E1 += Gam[t] @ R1 @ Gk[t].conj().T + Gk[t] @ R1 @ Gam[t].conj().T
+print(f"  (5) backward-Euler step residual {np.abs(Sl @ E1 @ Sl.conj().T).max() / np.abs(Sl @ N @ Sl.conj().T).max():.1e}")
