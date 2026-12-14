@@ -580,3 +580,26 @@ Their tests are:
 - the homogeneous-shear LRA limit (150)-(153).
 
 These are the pieces that carry the new physics, and assembling them is a separate, larger job.
+
+## Assembled transfer T, energy test (fp40, 2026-12-14; owner: "build and test the remaining three pieces")
+
+Seconds-long machine check; no solve. Log `fp40_transfer_energy.log` (31 s). Setup:
+- 8 wall-parallel modes between two impermeable walls (Chebyshev grid);
+- the bounded-domain vertex with its discrete Leray projector;
+- random two-time Q and G with the Hermitian symmetries.
+- **T in the standard renormalised form, built here independently: PASS.**
+  - The total energy rate divided by its scale is 2.7e-5 (n = 16), 1.5e-7 (n = 24) and 1.3e-12 (n = 32). This is
+    spectral convergence to zero.
+  - Noise and damping both scale as Q^2, as they must.
+- **The reply's damping (14)/(115) is wrong.** It carries Q_p(t,s) and Q_-p(s,t) together, i.e. three Q's.
+  - Its energy rate is -0.26 of scale, so it does not conserve energy.
+  - When Q is doubled, its damping grows x6.9 instead of x4.
+  - The fix is to drop one Q: the response G_q multiplies a single Q_p, as in the standard form used here.
+- **Found on paper: the reply's (10) omits one term.** That is the first-order field psi^(1) acting on the mean
+  slow-pressure gradient -<Pi>.
+  - It vanishes in the log layer, because <v^2> is constant there and <p> = -<v^2> + const.
+  - It does not vanish in the buffer layer, so it matters for the intercept B.
+- **Sigma^(L) (110)-(111) and H (112): not tested.**
+  - There is no independent reference: the short-time O(tau^2) identity does not reach them.
+  - The homogeneous-shear limits (150)-(153) come from the same reply, so they are not independent.
+  - They need an independent derivation before they can be tested.

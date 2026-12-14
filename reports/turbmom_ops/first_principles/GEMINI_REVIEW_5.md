@@ -51,3 +51,9 @@ checked.
   - the homogeneous-shear LRA limit.
 
   (b) and (c) need the solve itself, which the owner's rule does not allow.
+
+## Addendum (fp40, machine check)
+- Damping (14)/(115) has one Q too many (Q_p W Q_p). It breaks energy conservation (-0.26 of scale) and scales as
+  Q^3. The standard form, built independently, conserves energy to 1e-12.
+- (10) omits psi^(1) acting on -<Pi>. This term is zero in the log layer and nonzero in the buffer layer.
+- Sigma^(L) and H remain unverified: no independent reference exists yet.

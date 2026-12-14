@@ -1,0 +1,7 @@
+fp40: energy conservation of the assembled transfer, 8 wall-parallel modes, two impermeable walls
+   n = 16: sum_k energy rate / scale = 2.67e-05
+   n = 24: sum_k energy rate / scale = 1.45e-07
+   n = 32: sum_k energy rate / scale = -1.31e-12
+   reply's damping (Q_p(t,s) and Q_-p(s,t) both present):
+   n = 24: energy rate / scale = -2.55e-01;  doubling Q multiplies noise by 3.27 and damping by 6.89
+   standard form, doubling Q multiplies noise by 4.31 and damping by 4.51
