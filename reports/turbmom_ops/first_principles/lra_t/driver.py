@@ -8,16 +8,16 @@ from scipy.linalg import expm
 from .grid import HalfLine, cheb_filter_matrix
 from .ops import Ops
 from .field import Field
-from .assemble import ModeCache
+from .assemble import ModeCache, smooth_projector
 from .quad import alpha_quadrature
-from .solve import sol_basis, transfer_ops_theta, solve_R, s1_quadrature, response
+from .solve import sol_basis, sol_basis_smooth, transfer_ops_theta, solve_R, s1_quadrature, response
 
 _ST = {}
 
 
 class Config:
     def __init__(self, n=24, Nt=8, ntau=8, apsi=16, arho=32, qrho=32, qpsi=16, rho_min=None, rho_cap=None,
-                 sub=4, relax=0.3, procs=4, weight="lag", dt=None, wall="zero", filt=None):
+                 sub=4, relax=0.3, procs=4, weight="lag", dt=None, wall="zero", filt=None, smooth=None):
         self.__dict__.update(locals()); del self.__dict__["self"]
 
 
@@ -44,9 +44,10 @@ def initial_tables(cfg, g, tg, amp=0.1, decay=1.0, kernel="diag"):
     for t in th:
         ops = Ops(g, t, wall=cfg.wall)
         C0 = np.diag(f) if kernel == "diag" else gibbs_kernel(xi)
-        R = ops.P @ np.kron(np.eye(3), C0) @ ops.P.conj().T * amp
+        Pk = ops.P if cfg.smooth is None else smooth_projector(g, (np.cos(t), np.sin(t)), cfg.smooth)
+        R = Pk @ np.kron(np.eye(3), C0) @ Pk.conj().T * amp
         r.append(0.5 * (R + R.conj().T))
-        Ge = np.array([expm(ops.L * tt) @ ops.P * np.exp(-decay * tt) for tt in tg.xi])
+        Ge = np.array([Pk @ expm(ops.L * tt) @ Pk * np.exp(-decay * tt) for tt in tg.xi])
         gop.append(lag_from_eul(ops, Ge, tg.xi))
     return np.array(r), np.array(gop)
 
@@ -65,8 +66,9 @@ def _work(j):
     th = np.pi * j / cfg.Nt
     F = Field(g, tg, r, gop)
     ops = Ops(g, th, wall=cfg.wall)
-    S, Sl = sol_basis(ops)
-    cache = ModeCache(F, tg.xi, wall=cfg.wall)
+    sm = cfg.smooth
+    S, Sl = sol_basis(ops) if sm is None else sol_basis_smooth(ops, sm)
+    cache = ModeCache(F, tg.xi, wall=cfg.wall, smooth=sm)
     N, Gam, K = transfer_ops_theta(cache, th, alpha_quadrature(th, cfg.apsi, cfg.arho, lo, hi), tg.w)
     Rn = solve_R(ops, S, Sl, N, Gam, K["G"], Rold=r[j], dt=cfg.dt)
     # fine lag grid: each table interval split into cfg.sub substeps
@@ -75,8 +77,8 @@ def _work(j):
         tf += list(np.linspace(a, b, cfg.sub + 1)[1:])
     tf = np.array(tf)
     idx = np.arange(0, len(tf), cfg.sub)
-    Ge = response(ops, ModeCache(F, tf, wall=cfg.wall), tf, s1_quadrature(cfg.qrho, cfg.qpsi, lo, hi), idx,
-                  weight=cfg.weight)
+    Ge = response(ops, ModeCache(F, tf, wall=cfg.wall, smooth=sm), tf, s1_quadrature(cfg.qrho, cfg.qpsi, lo, hi), idx,
+                  weight=cfg.weight, P=None if sm is None else S @ Sl)
     return Rn, lag_from_eul(ops, Ge, tg.xi)
 
 
@@ -131,7 +133,8 @@ def refine(r, gop, g_c, tg_c, cfg_f, g_f, tg_f):
     for j in range(cfg_f.Nt):
         th = np.pi * j / cfg_f.Nt
         m = (np.cos(th), np.sin(th))
-        ops = Ops(g_f, th, wall=cfg_f.wall); P = ops.P
+        ops = Ops(g_f, th, wall=cfg_f.wall)
+        P = ops.P if cfg_f.smooth is None else smooth_projector(g_f, m, cfg_f.smooth)
         R = P @ (Mc @ F.R(m) @ Mc.T) @ P.conj().T
         rf.append(0.5 * (R + R.conj().T))
         gf.append(np.array([P @ (Mc @ G @ E) @ P for G in F.Gop(m, tg_f.xi)]))

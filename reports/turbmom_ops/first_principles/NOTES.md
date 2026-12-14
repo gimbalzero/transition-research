@@ -749,3 +749,20 @@ The rule against long runs is lifted. The freeze-before-solve, judge and converg
 - Conclusion: the cross form is not realisable after truncation. Rival (a') stays blocked.
 - DERIV_LRA_T section 9 drafts rival (a''): a Markovianised LRA with scalar memory per mode (A6), in Lyapunov form.
   Its memory comes from the S1 response, with no constant. Not yet coded, not judged, not frozen.
+
+## 2026-12-14 06:00 UTC: the anti-damping was a spurious mode of the collocation projector (fp61)
+- On the Lobatto grid with the top node dropped, v = c (1 - T_N) has the following properties:
+  - it vanishes at the wall and at the top;
+  - D v = 0 at every interior node (T_N' = 0 there).
+  So the collocation Leray projector keeps it as a divergence-free sawtooth. Every background covariance R_p built
+  through `projector` carries it (projected vv of a Gibbs mode: about 53 at odd nodes, about 0 at even nodes).
+- Its vertex products with D at the wall rows gave the growing directions of fp58-fp60. The rates scaled like 1/xi_1
+  and grew with n; on LogLine they were enormous.
+- Fix (a numerical option, default unchanged): project every mode's R and G onto the dealiased solenoidal space
+  `assemble.smooth_projector(grid, m, M)`, through `ModeCache(smooth=M)` and `Config(smooth=M)`.
+- With it, on both HalfLine and LogLine:
+  - the A6 damping and the YIK cross-form damping have max Re eig < 0 for every tested n, cap and field;
+  - with L added, the operator is stable except on the delta-correlated (diag) test field at n = 12, theta = 0.
+- Consequence: rival (a') is unblocked. fp58-fp60 stand as diagnostics of the bug, not of the closure.
+- Also new: `grid.LogLine` (Chebyshev in ln xi), with uniform relative resolution. It is not adopted for the freeze
+  unless needed.

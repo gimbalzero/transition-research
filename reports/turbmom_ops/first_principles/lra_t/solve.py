@@ -85,7 +85,7 @@ def s1_quadrature(nr, npsi, rho_min, rho_cap):
     return Q, np.array(Wq)
 
 
-def response(ops, cache_f, taus_f, qq, sub_idx, weight="lag"):
+def response(ops, cache_f, taus_f, qq, sub_idx, weight="lag", P=None):
     """Integrate dG/dtau = (L + P S1) G on the fine lag grid taus_f (cache_f built on it); returns G_eul at the
     fine nodes with indices sub_idx (the table nodes).
     weight: "lag" (frozen 8.9: X_1 += U'(y) tau' u_2, label frame), "eul" (X_1 += -U'(y)(tau - tau') u_2, the particle now
@@ -110,7 +110,7 @@ def response(ops, cache_f, taus_f, qq, sub_idx, weight="lag"):
             B2 = cum(integ[:, n:2 * n, :]); B2t = cum(taus_f[:, None, None] * integ[:, n:2 * n, :])
             C[:, 0:n, :] += -Up[None, :, None] * (taus_f[:, None, None] * B2 - B2t)
         S1 += s1_all_lags(g.D, k, q, w, C)
-    P = ops.P
+    P = ops.P if P is None else P             # P: the dealiased projector (Config.smooth), else the collocation one
     G = [P.copy()]
     for l in range(nt - 1):
         h = taus_f[l + 1] - taus_f[l]
@@ -124,7 +124,7 @@ def sol_basis_smooth(ops, M):
     """Dealiased solenoidal basis: v = (1 + x)(1 - x) T_j(x), j < M - 2 (v = 0 at the wall and at infinity), and
     eta = (1 - x) T_j(x), j < M - 1, on the mapped Chebyshev variable x. Grid-scale (sawtooth) directions are excluded
     by construction; M ~ n/2 keeps the products in the vertex resolved by the quadrature."""
-    g = ops.g; xf = (g.xi - g.L) / (g.xi + g.L)
+    g = ops.g; xf = g.x                     # kept Chebyshev coordinate (HalfLine: (xi - L)/(xi + L); LogLine: in ln xi)
     T = lambda j: np.cos(j * np.arccos(np.clip(xf, -1, 1)))
     cols = [ops.solenoidal((1 + xf) * (1 - xf) * T(j), 0 * xf) for j in range(M - 2)]
     cols += [ops.solenoidal(0 * xf, (1 - xf) * T(j)) for j in range(M - 1)]

@@ -18,16 +18,32 @@ def projector(grid, m):
     return np.eye(3 * n) - grad @ np.linalg.inv(H) @ rhs
 
 
+def smooth_projector(grid, m, M):
+    """Projector onto the dealiased solenoidal space of mode m (general |m|): v = (1 + x)(1 - x) T_j(x), j < M - 2,
+    eta = i m_z u - i m_x w = (1 - x) T_j(x), j < M - 1, x the grid's Chebyshev coordinate.  The collocation projector
+    keeps the spurious v = c (1 - T_N) (T_N' = 0 at the interior Lobatto nodes, so the discrete divergence cannot see
+    it: NOTES 2026-12-14); this space excludes it."""
+    xf = grid.x; D = grid.D; mx, mz = m; a2 = mx * mx + mz * mz
+    T = lambda j: np.cos(j * np.arccos(np.clip(xf, -1, 1)))
+    def col(v, eta):
+        Dv = D @ v
+        return np.concatenate([(1j * mx * Dv - 1j * mz * eta) / a2, v, (1j * mz * Dv + 1j * mx * eta) / a2])
+    z = 0 * xf
+    S = np.array([col((1 + xf) * (1 - xf) * T(j), z) for j in range(M - 2)] +
+                 [col(z, (1 - xf) * T(j)) for j in range(M - 1)]).T.astype(complex)
+    return S @ np.linalg.pinv(S)
+
+
 class ModeCache:
-    def __init__(self, field, taus, wall="zero"):
-        self.F, self.taus = field, np.asarray(taus)
+    def __init__(self, field, taus, wall="zero", smooth=None):
+        self.F, self.taus, self.smooth = field, np.asarray(taus), smooth
         xi = field.g.xi
         self.U = np.tile(np.log(np.where(xi > 0, xi, 1.0)), 3)
         self.U[np.tile(xi == 0, 3)] = (np.log(xi[1]) - 1.0) if wall == "limit" else 0.0   # as Ops(wall=...)
 
     def mode(self, m):
         F = self.F
-        Pm = projector(F.g, m)
+        Pm = projector(F.g, m) if self.smooth is None else smooth_projector(F.g, m, self.smooth)
         R = Pm @ F.R(m) @ Pm.conj().T          # restore exact solenoidality (angle interpolation breaks it slightly)
         Gl = F.Gop(m, self.taus)
         ph = np.exp(-1j * m[0] * self.taus[:, None] * self.U[None, :])      # (L, 3n)

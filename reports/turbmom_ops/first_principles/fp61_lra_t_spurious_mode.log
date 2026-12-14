@@ -1,0 +1,9 @@
+fp61: spurious mode of the collocation projector, and the dealiased fix
+  (1) HalfLine: v = 1 - T_N: v(wall) 0.0e+00, max |D v| interior 9.9e-14 (vs |D T_1| ~ 2.3e+00); projected vv odd/even mean 7.5e+00
+  (1) LogLine: v = 1 - T_N: v(wall) 0.0e+00, max |D v| interior 9.7e-13 (vs |D T_1| ~ 2.3e+01); projected vv odd/even mean 1.3e+02
+  (2) HalfLine n = 16, A6 damping max Re: collocation +7.066e+00   dealiased -1.278e-01
+  (2) LogLine n = 16, A6 damping max Re: collocation +8.217e+03   dealiased -7.465e-02
+  (3) HalfLine n = 16, theta = 0.00: cross-form damping max Re -8.125e-02; with L -7.082e-02
+  (3) HalfLine n = 16, theta = 1.57: cross-form damping max Re -1.060e-01; with L -1.058e-01
+  (3) LogLine n = 16, theta = 0.00: cross-form damping max Re -6.197e-02; with L -7.272e-02
+  (3) LogLine n = 16, theta = 1.57: cross-form damping max Re -7.978e-02; with L -8.027e-02
