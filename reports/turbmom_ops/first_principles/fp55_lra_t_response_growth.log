@@ -1,0 +1,7 @@
+fp55: response growth, frozen coarse numerics; table lags [ 0.    0.04  0.17  0.45  1.    2.24  5.83 25.27]
+  theta 0.00 lag : max|G| 1.0e+00 2.5e+00 7.7e+00 6.5e+00 3.3e+02 4.6e+27 nan nan
+  theta 0.00 eul : max|G| 1.0e+00 1.9e+00 8.5e+00 1.5e+06 4.9e+36 1.1e+225 nan nan
+  theta 0.00 none: max|G| 1.0e+00 2.4e+00 5.2e+00 3.9e+00 4.3e+00 4.0e+00 4.0e+00 4.0e+00
+  theta 1.57 lag : max|G| 1.0e+00 2.5e+00 6.0e+00 4.4e+00 6.4e+00 8.2e+00 9.8e+00 2.6e+01
+  theta 1.57 eul : max|G| 1.0e+00 2.0e+00 2.1e+00 7.7e+04 4.2e+29 1.4e+160 nan nan
+  theta 1.57 none: max|G| 1.0e+00 2.4e+00 5.9e+00 4.6e+00 6.6e+00 8.5e+00 1.1e+01 3.2e+01
