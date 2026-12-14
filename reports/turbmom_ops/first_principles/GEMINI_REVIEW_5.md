@@ -57,3 +57,10 @@ checked.
   Q^3. The standard form, built independently, conserves energy to 1e-12.
 - (10) omits psi^(1) acting on -<Pi>. This term is zero in the log layer and nonzero in the buffer layer.
 - Sigma^(L) and H remain unverified: no independent reference exists yet.
+
+## Addendum 2 (fp41, exact-relabelling check)
+- (150), after the projector, is correct (2.5e-8).
+- The local part of (110)/(151) is wrong. The source x-derivative must act at q_x = k_x - alpha_1, not k_x, and
+  there is a spurious factor i. The exact values are -31.2, 64.9, -45.2; the reply gives 50.9i, -37.8i, 32.9i.
+- (108)-(109) omit the shear weight S_ac in the displacement. This term is O(1) in the log layer.
+- The published LRA in homogeneous shear (YoshidaIshiharaKaneda2003) has no Sigma^(L) and no H.

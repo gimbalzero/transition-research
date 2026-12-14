@@ -1,0 +1,9 @@
+fp41 (1): first-order kernel, K = alpha + beta, coefficient of eps
+   exact       [-0.517097-3.021286j -1.40355 -8.200633j  0.73871 +4.316123j]
+   mine        [-0.517097-3.021286j -1.40355 -8.200633j  0.73871 +4.316123j]   max diff 2.8e-08
+   P(K) exact  [ 0.369355+2.158061j -1.108066-6.474184j  0.73871 +4.316123j]
+   reply (150) [ 0.369355+2.158061j -1.108066-6.474184j  0.73871 +4.316123j]   max diff after projection 2.5e-08
+fp41 (2): second order, phase-averaged (trajectory diffusion), coefficient of eps^2 at K = beta
+   i = 1: exact -31.227216+0.000000j   mine -31.227217   reply (151) 0.000000+50.949670j
+   i = 2: exact 64.919739-0.000000j   mine 64.919740   reply (151) 0.000000-37.801368j
+   i = 3: exact -45.197287+0.000000j   mine -45.197288   reply (151) 0.000000+32.870755j

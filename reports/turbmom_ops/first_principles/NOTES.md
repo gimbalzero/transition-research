@@ -603,3 +603,40 @@ Seconds-long machine check; no solve. Log `fp40_transfer_energy.log` (31 s). Set
   - There is no independent reference: the short-time O(tau^2) identity does not reach them.
   - The homogeneous-shear limits (150)-(153) come from the same reply, so they are not independent.
   - They need an independent derivation before they can be tested.
+
+## Shear-distortion pieces Sigma^(L), H against exact relabelling (fp41, 2026-12-14)
+
+**Literature.** YoshidaIshiharaKaneda2003 (open copy; section II, eqs 14-24 read) is the nearest published reference.
+It is Kaneda's own LRA in homogeneous shear, and it contains **no** Sigma^(L) and **no** H. In its two-time
+equations, the mean shear enters only through the linear term -P_im(k) S_mn G_nj. So the reply's extra terms are not
+the published LRA. They are its own extension, and literature cannot validate them.
+
+**Direct test, homogeneous shear** (log `fp41_relabel_kernel.log`, 5 s). Setup:
+- The rapid-pressure operator is seen through a random, volume-preserving particle displacement a = x + X(x).
+- It is evaluated exactly by grid quadrature on a periodic box, with one displacement mode and one source mode.
+- Each order in the amplitude is extracted by Richardson extrapolation.
+
+Results:
+- **First order: the shear-distortion kernel (150), after the projector P(K), PASS (2.5e-8).** My commutator form,
+  2iS X_b beta_b [beta_i beta_1/beta^2 - K_i K_1/K^2], matches the exact value to 2.8e-8. The parts along K that
+  differ from the reply's term 2 are removed by the projector, so term 2 plays no role.
+- **Second order, phase-averaged (the local trajectory-diffusion part of (110)/(151)): the reply is wrong.**
+  - Exact values, three components: -31.23, 64.92, -45.20.
+  - My form, -sum D_ab K_a K_b [K_i K_1/K^2 - Q_i Q_1/Q^2] with Q = K - alpha, matches to 1e-6.
+  - The reply's (151) gives 50.9i, -37.8i, 32.9i: an extra factor i, and not proportional to the exact values.
+  - The cause: the reply puts the x-derivative of the pressure source at the output wavenumber k_x. It must sit at
+    the source wavenumber q_x = k_x - alpha_1. Its (110) has the same slip: cos(theta) in place of the shifted
+    wavenumber.
+- **Found on paper.** The reply's displacement covariance (108)-(109) uses plain Q_ab. The true displacement (130)
+  carries the shear weight S_ac(tau - s), i.e. X_1 picks up U' (t - s) v_2. In homogeneous shear the missing part is
+  O(S^2). In the log layer U' tau ~ 1 at the energy-containing scales, so there it is O(1).
+
+**Status.**
+- The first-order kernel is right in the homogeneous limit.
+- The local part of Sigma^(L) is wrong as written; the corrected form is above.
+- Not tested:
+  - the memory part Sigma^(L,2) (111)/(152);
+  - the source H (112)/(153);
+  - the bounded-domain kernels (136)-(137) away from the homogeneous limit.
+- There is also an open question whether Sigma^(L,2) and H belong in the closure at all, since the published LRA has
+  neither.
