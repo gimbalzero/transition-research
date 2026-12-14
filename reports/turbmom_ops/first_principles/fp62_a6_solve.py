@@ -1,5 +1,6 @@
 """Rival (a"): the Markovianised wall-grid LRA, uncut, on UniformLog, with the A7 sink (DERIV_LRA_T 9.5-9.6). Blind: prints no kappa, no stress integral and no production. Run with OMP_NUM_THREADS=1 and NT set.
-args: n its relax NR Cs xi_max xi_min [start.npz]"""
+args: n its relax NR Cs xi_max xi_min [start.npz].  env: NT (angles), NPSI (psi nodes), AAM (Anderson depth), ALT=1
+(alternative start), OUT (state path prefix)."""
 import os, sys, time
 sys.path.insert(0, os.getcwd())
 import numpy as np
@@ -14,11 +15,13 @@ from lra_t.solve import sol_basis_smooth, s1_quadrature
 from scipy.linalg import solve_continuous_lyapunov
 n, its, relax, NR, Cs, xmax, xmin = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6]), float(sys.argv[7])
 Nt = int(os.environ.get('NT', 4)); g = UniformLog(n, xmin, xmax); g.below = "zero"; LAM = xmax / xmin; xi = g.xi; s = g.s
-f = xi / (1 + xi)**2 * np.exp(-xi / 10); K = np.sqrt(f)[:, None] * np.exp(-(s[:, None] - s[None, :])**2 / (2 * 0.36)) * np.sqrt(f)[None, :]
+ALT = os.environ.get('ALT', '0') == '1'   # alternative start (uniqueness check): amplitude x10, kernel width x2
+NPSI = int(os.environ.get('NPSI', 8))
+f = xi / (1 + xi)**2 * np.exp(-xi / 10); K = np.sqrt(f)[:, None] * np.exp(-(s[:, None] - s[None, :])**2 / (2 * 0.36 * (4 if ALT else 1))) * np.sqrt(f)[None, :]
 r = []
 for j in range(Nt):
     t = np.pi * j / Nt; P = smooth_projector(g, (np.cos(t), np.sin(t)), None, weighted=True)
-    R = 0.1 * P @ np.kron(np.eye(3), K) @ P.conj().T; r.append(0.5 * (R + R.conj().T))
+    R = (1.0 if ALT else 0.1) * P @ np.kron(np.eye(3), K) @ P.conj().T; r.append(0.5 * (R + R.conj().T))
 r = np.array(r); mu = np.ones(Nt); Wd = np.tile(g.w, 3)
 if len(sys.argv) > 8:
     d0 = np.load(sys.argv[8]); r, mu = d0["r"], d0["mu"]
@@ -30,7 +33,7 @@ def work(j):
     Gs = subgrid_op(ops, K["P"], nu)
     eta = s1_rate(modes, mf, th, s1_quadrature(NR, 8, 1 / LAM, LAM))
     eta_sub = -np.real(np.sum(Wd * np.diag(Gs @ K["R"]))) / np.real(np.sum(Wd * np.diag(K["R"])))
-    N, Gam, _ = transfer_a6(modes, mf, th, alpha_quadrature(th, 8, NR, 1 / LAM, LAM), lam=None)
+    N, Gam, _ = transfer_a6(modes, mf, th, alpha_quadrature(th, NPSI, NR, 1 / LAM, LAM), lam=None)
     G = Gam + Gs
     B = Sl @ (ops.L + G) @ S; F = Sl @ (N + N.conj().T) @ Sl.conj().T; F = 0.5 * (F + F.conj().T)
     X = solve_continuous_lyapunov(B, -F); X = 0.5 * (X + X.conj().T)
@@ -67,9 +70,10 @@ for it in range(its):
     mins = min(weighted_min_eig(g, R) for R in r) / max(np.abs(R).max() for R in r)
     c = 2 * np.pi / Nt
     dg = np.real(np.diagonal(r, axis1=1, axis2=2)).reshape(Nt, 3, n); print(f"   bottom diag uu,ww per angle: {np.round(dg[:, 0, 0], 3)} {np.round(dg[:, 2, 0], 3)}; min diag {dg.min():+.2e}")
-    HIST.append(np.real(np.diagonal(r, axis1=1, axis2=2))); np.save("/tmp/claude-0/s/755704392552/scratchpad/a6x_hist.npy", np.array(HIST))
-    np.savez(f"/tmp/claude-0/s/755704392552/scratchpad/a6x_{n}_{NR}_{Cs}_{xmax}_{xmin}_{Nt}_run.npz", r=r, mu=mu)
+    np.savez(os.environ.get("OUT", "state") + "_run.npz", r=r, mu=mu)
     print(f"it {it:2d}: dr {dr:.2e} dmu {dmu:.2e} mu {np.round(mu, 3)} maxRe(B) {max(o[2] for o in out):+.2e} min eig {mins:+.1e} "
           f"E {energy(g, r):.4e} T/noise {sum(o[3] for o in out) / sum(o[5] for o in out):+.4f} sink/noise {sum(o[4] for o in out) / sum(o[5] for o in out):+.4f} [{time.time()-t0:.0f}s]", flush=True)
-np.savez(f"/tmp/claude-0/s/755704392552/scratchpad/a6x_{n}_{NR}_{Cs}_{xmax}_{xmin}_{Nt}.npz", r=r, mu=mu)
+    if dr < 1e-5 and dmu < 1e-5:   # stop rule; the validity condition is dr < 1e-3 (DERIV 9.6)
+        print("converged"); break
+np.savez(os.environ.get("OUT", "state") + ".npz", r=r, mu=mu)
 

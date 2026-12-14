@@ -889,3 +889,13 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
 - Reading: a bottleneck. The resolved cascade delivers energy toward ξ_max faster than the A7 plateau eddy viscosity removes it. The homogeneous cut-off eddy viscosity has a cusp near the cut that A7 omits.
 - If a fixed point exists, it may be dominated by the cut region. ξ_max and C_s sensitivity will decide.
 - Now running Anderson mixing (m = 6, PSD-safeguarded) to reach it.
+
+## 2026-12-14 13:59 UTC: judge DERIVATION on section 9: required changes R1-R9; 9.6 rewritten
+
+- Report: judge/lra_t_9x_derivation.md. 9.6 has been rewritten to meet R1-R9 (not yet frozen; a re-review is due).
+- Smoke fixed point (coarse settings, C_s 0.2, from the scratch copy of the solver, now fp62):
+  - converged in 30 Anderson iterations from the 48-iteration Picard state;
+  - dr 2.6e-6, B max Re −0.595, R positive semidefinite, T/noise −0.008, sink/noise −0.031, E 38.3;
+  - κ not evaluated.
+- fp64 (R2): triad conservation on UniformLog is discretisation-limited. The worst local residual is 3.1e-3 at n = 32 and 1.2e-3 at n = 48. That is about second order, below the sixth order of the differences.
+- C_s central value is now 0.256, the cited Chollet-Lesieur value. Every frozen run is new.

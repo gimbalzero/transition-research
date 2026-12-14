@@ -499,7 +499,7 @@ The consequences:
 - (ii) If the near-wall rows are under-damped (missing |q| > 1/xi_1), a sub-grid closure derived as the
   |q| >> k limit of A_k and eta_k (8.10 item 1).
 - (iii) The judge in DERIVATION mode.
-- (iv) A frozen prediction in the form of 8.11.
+- (iv) A frozen prediction in the form of 8.9 (now 9.6).
 
 **9.5 The triad cut is not a harmless regularisation near the wall (2026-12-14, after the UniformLog smoke; NOTES
 08:20-08:25).**
@@ -525,73 +525,138 @@ The consequences:
 - If the uncut solve is still unstable or creates energy, the next suspect is the window mismatch between frames at
   xi_min. Its test is the same solve at two xi_min.
 
-### 9.6 Frozen prediction for rival (a''): the Markovianised wall-grid LRA, uncut (DRAFT for the judge; not frozen; no kappa evaluated)
+### 9.6 Prediction for rival (a''): the Markovianised wall-grid LRA, uncut (kappa not evaluated; fixed-point energy seen)
+Revised after the DERIVATION judge (judge/lra_t_9x_derivation.md, R1-R9). It is frozen by the commit that adds the
+line "FROZEN" under this heading. After that commit, nothing in this section or in the scripts it names changes.
 
 **What is solved.** The log-layer similarity fixed point of:
-- the one-time Lyapunov equation of 9.2, (L + A_k) R_k + R_k (L + A_k)^+ + F_k + (sink) = 0, with:
-  - L exact (mean-shear advection, rapid pressure, walled projector);
-  - A_k, F_k the A6 triad sums over every triad whose three legs lie in the table window (9.5: no triad cut);
-- the A6 rate mu(phi) from the S1 response at tau -> infinity (9.3), iterated as mu <- sqrt(mu eta);
-- the A7 sink for the scales beyond the table, nu(y) = C_s P_tot^{1/3} xi_max^{-4/3} y, operator P (D nu D - nu k^2).
-  C_s = 0.2 is an EDQNM-family constant, not a fit to any wall-flow number. The cut-off plateau eddy viscosity
-  0.441 C_K^{-3/2} sqrt(E(k_c)/k_c) (Chollet-Lesieur) gives C_s = 0.441/K_o = 0.256 in this epsilon form at
-  K_o = 1.72, and the Kraichnan-type value is about 0.2. A6 has one memory rate per mode, so it cannot supply its
-  own inertial-range rate at xi_max. The constant is therefore a stated assumption with the range 0.15-0.26, and its
-  effect is measured (below), not chosen.
-- kappa = sqrt(I), I as in 8.9.
+- the one-time Lyapunov equation of 9.2,
+  (L + A_k + G7_k) R_k + R_k (L + A_k + G7_k)^+ + F_k = 0, where:
+  - L is exact: mean-shear advection, rapid pressure and the walled, W-orthogonal smooth projector;
+  - A_k and F_k are the A6 triad sums over every triad whose three legs lie in the table window (9.5: no cut);
+  - G7_k is the A7 operator P (D nu D - nu k^2).
+- The memory rates mu(phi): the fixed point of mu <- sqrt(mu (eta_S1 + eta_A7)). Here eta_S1 is the S1 rate of 9.3 at
+  tau -> infinity, and eta_A7 = -<R, G7 R>_W / <R, R>_W is the decay rate that the A7 eddy viscosity gives the same
+  mode. This settles the fork of finding 3 as reading B. The sub-table eddies damp the response of mode k exactly as
+  they damp its covariance (the same G7 enters both), so leaving them out of the response would treat one operator
+  two ways.
+- kappa = sqrt(I_window + I_A7), with:
+  - I_window = -int dtheta int_{xi_min}^{xi_max} dxi/xi Re r_uv, as in 8.9;
+  - I_A7 = nu U' = C_s P_tot^{1/3} xi_max^{-4/3}, the stress of the sub-table scales under A7 (R5).
+  The evaluation script is fp63_kappa.py.
 
 **Assumptions in force:**
-- A1 and A2' as in 8.9;
-- A6 (scalar memory per mode);
-- A7 (isotropic inertial range beyond xi_max);
-- the table window: no motion of horizontal scale beyond y / xi_min.
 
-**Prediction.** kappa in [0.37, 0.43]; outside is a FAIL. Same targets and reasons as 8.9. No realisable nontrivial
-fixed point is also a FAIL.
+| Label | Statement | Expected failure |
+|---|---|---|
+| A1, A2' | as in 8.9 | strong shear, near-wall rows |
+| A6 | scalar memory per mode (9.1) | strongly sheared, anisotropically decorrelating triads |
+| A6' (R3) | exponential memory at the asymptotic rate: g_m = exp(-mu_m tau), mu_m = \|m\| mu(phi), so theta_kpq = 1/(mu_k + mu_p + mu_q). This is the EDQNM Markovianisation (Orszag 1970), with the rate taken from the closure's own S1 response rather than fitted. The 9.3 response has eta(0) = 0 and rises to its asymptote, so the true integral theta exceeds 1/sum(mu) by O(1) where the rise time is comparable to 1/mu. | an O(1) error in theta for triads with comparable rates, systematic in sign (too little memory, so too little transfer) |
+| A7 | isotropic inertial range beyond xi_max, cut-off eddy viscosity nu(y) = C_s (P_tot/y)^{1/3} (xi_max/y)^{-4/3}, acting on R and on the response | the bottleneck at the top of the table (the smoke built up energy at xi ~ 1-5); the cusp of the true cut-off viscosity is omitted |
+| W | table window: no motion of horizontal scale beyond y/xi_min, none resolved below y/xi_max | a log layer set by its outer cut-off |
 
-**Validity conditions of the fixed point** (each reported; failing one means the number is unconverged, not a result):
-- Picard residual dr < 1e-3;
-- B stable;
-- R positive semidefinite;
-- net transfer at the fixed point between -5% and +1% of the noise (conservation; the cut-free closure loses energy
-  only through the window);
-- coarse and fine kappa within 2%.
+**C_s (R9).**
+- Central value 0.256 = 0.441 K_o^{-1}. This is the Chollet-Lesieur plateau eddy viscosity 0.441 C_K^{-3/2}
+  (E(k_c)/k_c)^{1/2} (Chollet & Lesieur 1981), with E(k_c) = C_K eps^{2/3} k_c^{-5/3} (K_o = C_K = 1.72, the
+  homogeneous-LRA value of fpD1; the A6 value of K_o is owed and not computed).
+- Alternatives:
+  - 0.195 = 0.441 K_o^{-3/2}, the same coefficient applied directly in the eps form (a reading found in use);
+  - 0.15, a -40% stress test with no source.
+- Kraichnan's cut-off eddy viscosity (Kraichnan 1976) is the origin of the plateau-and-cusp form and is cited for that.
+- The smokes used 0.2. The frozen central value is 0.256, so every frozen run is new.
 
-**Numerics.** Grid UniformLog, below = "zero", no triad cut; psi nodes 8; Picard with Anderson mixing (m = 6,
-PSD-safeguarded), started from the diagonal-kernel field (the same initial field as the smokes); single-threaded
-workers. These may change for mechanical reasons only until the first kappa is evaluated; any later change is disclosed.
+**Prediction.**
+- Band: kappa in [0.37, 0.43].
+  - Target spread (committed): pipe 0.421 +- 0.002, channel 0.38-0.39.
+  - Margin: 0.01 on each side.
+- Prediction uncertainty from A1, A2', A6, A6', A7 and W: not estimated. These are uncontrolled approximations, which
+  is why the band is the target spread plus a margin and nothing narrower.
+- Numerical error: delta = |kappa_fine - kappa_coarse|, reported separately.
 
-| Pass | n | xi window | Delta s | N_theta | radial nodes |
-|---|---|---|---|---|---|
-| coarse | 32 | [0.01, 30] | 0.258 | 8 | 96 |
-| fine | 40 | [0.01, 30] | 0.205 | 12 | 128 |
+**Verdict rules (R6).** Each rule is applied as written, and the outcome of each is reported.
 
-- The reported kappa is the fine value, and only if coarse and fine agree within 2%.
-- A pass needs both a converged fixed point and a kappa in the band.
+1. **Validity of each fixed point.** All of the following must hold; otherwise that run is UNCONVERGED and gives no
+   number:
+   - Picard residual dr < 1e-3 at stop (the run stops at dr, dmu < 1e-5 or after 80 iterations);
+   - B stable at the last iteration;
+   - min weighted eigenvalue of R >= -1e-8 of its largest;
+   - net transfer between -5% and +1% of the noise.
+   - These thresholds were written after the smoke fixed point was seen (R8). They are kept, and that is disclosed.
+2. **Resolution.** If delta > 0.02 kappa_fine, the outcome is UNCONVERGED, with no verdict. Otherwise:
+   - PASS if [kappa_fine - delta, kappa_fine + delta] lies inside [0.37, 0.43];
+   - FAIL if it lies wholly outside;
+   - INCONCLUSIVE (edge) if it straddles a boundary.
+3. **A7** (coarse settings, C_s = 0.195 and 0.15). The headline stands as PASS only if the central value passes and
+   both alternatives lie in the band.
+   - Central PASS but an alternative leaves the band: INCONCLUSIVE (A7-dependent).
+   - Central FAIL: FAIL.
+   - If all pass but the alternatives move kappa by more than 2%, the PASS is labelled A7-dependent and may not be
+     called constant-free.
+4. **Window** (coarse settings, xi_min = 0.003 at n = 37; xi_max = 60 at n = 35, Delta s kept).
+   - A shift leaves the band: INCONCLUSIVE (window-dependent).
+   - It moves kappa by more than 2% inside the band: labelled window-dependent.
+5. **Uniqueness** (coarse settings, alternative start ALT=1: amplitude x10, kernel width x2).
+   - It converges to a kappa within 2% of the coarse value: reported as "one fixed point found from two starts", not
+     as uniqueness.
+   - It converges elsewhere: INCONCLUSIVE (multiple fixed points).
+   - It does not converge: reported.
+6. Any run that is UNCONVERGED under rule 1 makes the rule that needs it INCONCLUSIVE.
 
-**Uniqueness checks, reported and not used to choose anything** (coarse settings, with n changed to keep Delta s):
-- xi_min = 0.003 (n = 37), an outer-scale proxy: kappa should move by under 2%;
-- xi_max = 60 (n = 35), the top of the table, which is where the cascade meets A7;
-- C_s = 0.15 and 0.26 on the coarse pass (the A7 sensitivity). If kappa moves by more than 2% across this range,
-  the result is reported as A7-dependent: the log layer is then set partly by the sub-table closure.
+**Numerics and commands (R1, R7).** No numerical setting changes after the freeze commit. Every run starts fresh from
+the diagonal-kernel field, never from a saved state. Each state is written inside the repository and each log is
+committed. Common settings:
+- `OMP_NUM_THREADS=1 AAM=6 python fp62_a6_solve.py n 80 1.0 NR C_s xi_max xi_min`
+- env: NT, NPSI, OUT=states_a6/<tag>;
+- output to fp62_<tag>.log; kappa from `python fp63_kappa.py states_a6/<tag>.npz n xi_min xi_max C_s` into
+  fp63_kappa.log.
 
-**SEEN.**
+| tag | n | xi window | NT | NPSI | NR | C_s | other |
+|---|---|---|---|---|---|---|---|
+| coarse | 32 | [0.01, 30] | 8 | 8 | 96 | 0.256 | |
+| fine | 40 | [0.01, 30] | 12 | 12 | 128 | 0.256 | |
+| cs0195 | 32 | [0.01, 30] | 8 | 8 | 96 | 0.195 | |
+| cs015 | 32 | [0.01, 30] | 8 | 8 | 96 | 0.15 | |
+| ximin003 | 37 | [0.003, 30] | 8 | 8 | 96 | 0.256 | |
+| ximax60 | 35 | [0.01, 60] | 8 | 8 | 96 | 0.256 | |
+| alt | 32 | [0.01, 30] | 8 | 8 | 96 | 0.256 | ALT=1 |
+
+**Evidence for 9.4(i) (R2).**
+- fp64_a6_uniformlog_checks.log: triad conservation on UniformLog in the three frames.
+  - The local triads (|p| from 0.1 to 10) have a worst relative residual of 3.1e-3 at n = 32 and 1.2e-3 at n = 48,
+    which passes the stated gate. That is roughly second-order convergence, not the sixth order of the differences:
+    the bump space and the Lagrange interpolation also contribute.
+  - Extreme ratios (|p| = 1e-3, 1e2, 1e3) have residuals of 1e-3 to 0.7. They are reported: their contributions are
+    tiny, or carry weight rho^2.
+- The interpolated tables stayed PSD to round-off at 32 off-table angles (finding 4a: not observed on the test field).
+- B stability, PSD and T/noise are printed at every iteration in each fp62 log.
+
+**SEEN (R8).**
 - The targets.
 - K_o.
-- Disclosed (NOTES 08:28): the production total, equal to 2I, was printed on three non-fixed-point smoke states
-  (0.054, 0.092, 0.86).
-- Mechanical smokes (NOTES 2026-12-14), printing residuals, B, positivity, E, T/noise and sink/noise only. One of
-  them, at the coarse settings with Nt = 8 and NR = 96, reached a converged fixed point:
+- The production total, equal to 2I, printed on three non-fixed-point smoke states: 0.054 and 0.092 (rival a'), and
+  0.86 (a'', Lambda = 4). The 0.86 was seen before 9.5 removed the cut.
+- A smoke at C_s = 0.2, coarse grid, Nt = 8, NR = 96, NPSI = 8 reached a fixed point:
   - dr 2.6e-6;
   - B max Re -0.595;
   - R positive semidefinite;
   - T/noise -0.008, sink/noise -0.031;
-  - E = 38.3 (energy, not stress).
-  Its kappa has not been evaluated.
+  - E = 38.3.
+  E and I use the same measure, so kappa^2 = (I/E) E. Any assumed stress-to-energy ratio therefore maps E to a kappa
+  estimate. That estimate was not made, and its kappa was not evaluated.
+- The validity thresholds and the Anderson depth were set after this state was seen.
+- Label: kappa not evaluated; fixed-point energy seen. This is not a blind prediction in the strict sense.
 
-**Expected failures, ranked:**
-1. A7 and the top of the table. The smoke's energy built up at xi ~ 1-5 before converging (a bottleneck), so the
-   stress may lean on the sub-table closure. The xi_max and C_s checks measure this.
-2. A6: one memory rate per mode cannot represent fast near-wall decorrelation together with slow outer decorrelation.
-3. The near-wall rows (A1 at large U' tau), as in 8.9.
-4. The omitted 8.6 terms.
+**May claim (after the runs):** the kappa of one Markovianised, scalar-memory LRA (A1, A2', A6, A6', A7, W) against
+[0.37, 0.43], under the rules above.
+
+**May not claim:**
+- a strictly blind prediction;
+- a constant-free result if A7-dependent;
+- a test of LRA-T or of the 8.6 terms;
+- a pipe-versus-channel distinction;
+- uniqueness.
+
+**References:**
+- Chollet, J.-P. & Lesieur, M. (1981), J. Atmos. Sci. 38, 2747-2757.
+- Kraichnan, R. H. (1976), J. Atmos. Sci. 33, 1521-1536.
+- Orszag, S. A. (1970), J. Fluid Mech. 41, 363-386.

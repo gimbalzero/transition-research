@@ -1,0 +1,48 @@
+Gate (set before the n = 48 run): the residual is discretisation error, not a defect of the closure, if for the
+local triads (|p| from 0.1 to 10) the worst relative residual falls by at least 2x from n = 32 to n = 48 and is
+below 1e-2 at n = 48.  Exact (round-off) conservation is not expected: the 6th-order differences with trapezoid
+weights are not summation-by-parts, so the integration by parts behind the identity holds to O(h^6) only.
+n = 32: relative residual |sum| / sum |parts| per triad
+  |p|    0.001 angle 0.7: parts [  806.61729277 -1611.61537514   774.67071177]  rel 9.5e-03
+  |p|    0.001 angle 2.0: parts [  651.77506046 -1341.56028157   673.8136716 ]  rel 6.0e-03
+  |p|     0.01 angle 0.7: parts [ 185.82735124 -330.85338274  144.37745671]  rel 9.8e-04
+  |p|     0.01 angle 2.0: parts [ 148.82130625 -324.13110335  175.59547294]  rel 4.4e-04
+  |p|      0.1 angle 0.7: parts [ 18.48084438 -22.58562491   4.12071146]  rel 3.5e-04
+  |p|      0.1 angle 2.0: parts [  5.50544231 -20.62055936  15.15298642]  rel 9.2e-04
+  |p|      0.5 angle 0.7: parts [ 2.93838508 -1.99211681 -0.94074953]  rel 9.4e-04
+  |p|      0.5 angle 2.0: parts [-0.2825569  -1.43771138  1.72390865]  rel 1.1e-03
+  |p|        1 angle 0.7: parts [ 0.38318927  0.38318927 -0.76170773]  rel 3.1e-03
+  |p|        1 angle 2.0: parts [-0.30186492 -0.30186492  0.60488511]  rel 9.6e-04
+  |p|        2 angle 0.7: parts [-0.24650068  0.36562669 -0.11831592]  rel 1.1e-03
+  |p|        2 angle 2.0: parts [-0.1770261  -0.03561894  0.21315676]  rel 1.2e-03
+  |p|       10 angle 0.7: parts [-0.01967423  0.01855323  0.00117805]  rel 1.4e-03
+  |p|       10 angle 2.0: parts [-0.01822737  0.00314497  0.01519223]  rel 3.0e-03
+  |p|      100 angle 0.7: parts [-1.26429045e-04  1.62618798e-04 -1.67750178e-05]  rel 6.3e-02
+  |p|      100 angle 2.0: parts [-1.44997991e-04  5.83834118e-05  1.21768637e-04]  rel 1.1e-01
+  |p|    1e+03 angle 0.7: parts [-5.17015927e-08  2.84536712e-07 -8.65034196e-08]  rel 3.5e-01
+  |p|    1e+03 angle 2.0: parts [-6.20143479e-08  1.15517345e-07  2.18953046e-07]  rel 6.9e-01
+  n = 32: worst local residual 3.06e-03
+n = 48: relative residual |sum| / sum |parts| per triad
+  |p|    0.001 angle 0.7: parts [ 220.35124176 -401.67438422  179.77093391]  rel 1.9e-03
+  |p|    0.001 angle 2.0: parts [ 148.12755858 -325.11079371  174.85659738]  rel 3.3e-03
+  |p|     0.01 angle 0.7: parts [ 196.41981871 -345.82569854  149.42484041]  rel 2.7e-05
+  |p|     0.01 angle 2.0: parts [ 160.04601563 -348.1911368   188.44967382]  rel 4.4e-04
+  |p|      0.1 angle 0.7: parts [ 18.71390179 -22.86870076   4.16783908]  rel 2.9e-04
+  |p|      0.1 angle 2.0: parts [  5.65042538 -20.86239584  15.22674584]  rel 3.5e-04
+  |p|      0.5 angle 0.7: parts [ 3.01385472 -2.07089805 -0.93991162]  rel 5.1e-04
+  |p|      0.5 angle 2.0: parts [-0.25371646 -1.50568385  1.76111926]  rel 4.9e-04
+  |p|        1 angle 0.7: parts [ 0.40000236  0.40000236 -0.79834152]  rel 1.0e-03
+  |p|        1 angle 2.0: parts [-0.30951588 -0.30951588  0.61963459]  rel 4.9e-04
+  |p|        2 angle 0.7: parts [-0.25619497  0.37500949 -0.11843496]  rel 5.1e-04
+  |p|        2 angle 2.0: parts [-0.18522882 -0.0325659   0.21801697]  rel 5.1e-04
+  |p|       10 angle 0.7: parts [-0.02065535  0.0187916   0.00189277]  rel 7.0e-04
+  |p|       10 angle 2.0: parts [-0.01897108  0.00432043  0.01469581]  rel 1.2e-03
+  |p|      100 angle 0.7: parts [-1.47375167e-04  2.34837734e-04 -7.61543021e-05]  rel 2.5e-02
+  |p|      100 angle 2.0: parts [-1.72784509e-04  6.62241431e-05  1.28370292e-04]  rel 5.9e-02
+  |p|    1e+03 angle 0.7: parts [-8.70722396e-08  3.22776156e-07 -5.16329523e-08]  rel 4.0e-01
+  |p|    1e+03 angle 2.0: parts [-1.73283036e-07  2.01157554e-07  3.00248915e-07]  rel 4.9e-01
+  n = 48: worst local residual 1.19e-03
+local residual ratio n48/n32 = 0.389: PASS
+Extreme ratios (|p| = 1e-3, 1e2, 1e3) are reported, not gated: their parts are tiny or enter the closure with
+weight rho^2 d ln rho; their relative residual reflects the window edges (fields cut at xi_min, xi_max).
+interpolated tables at 32 off-table angles: smallest weighted eigenvalue / largest = -4.62e-16 (negative means the interpolation itself leaves the PSD cone; reported, not a gate)
