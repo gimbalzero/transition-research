@@ -860,3 +860,13 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
 - Not converged after 8 iterations (dr 0.98 → 0.10). μ at φ = 0 still rising (1.26 → 6.4). E rising (2.0 → 5.4).
 - Net transfer still positive and rising (T +0.02 → +0.11); the sink is −0.08. Its size against the noise and its location in height are being measured (`tprof.py`).
 - 10:16 UTC, `tprof.py` on the iteration-8 state: net T / noise = +0.032 (per angle 0.13, 0.05, 0.015, 0.05). In height it is a cascade pattern, not an edge leak: loss at ξ ≈ 0.08-0.6, gain at ξ ≈ 1-8, under 2e-4 of the noise per node at both table ends. The +3% is the size of the Nt = 4 angular error seen on the windowed state (+3% at 4 angles, −1.6% at 16), so Nt must be raised for any number that counts. Resumed for 12 more iterations.
+
+## 2026-12-14 12:14 UTC: (a″) uncut smoke does not converge at Nt = 4 (screen-grade, blind)
+
+- Resumed 10 iterations (18 in all).
+- dr stalls at 0.08 and μ keeps rising (φ = 0: 6.9 → 8.9).
+- E grows by an accelerating step (5.7 → 8.6; increments 0.26 → 0.41). T rises to +0.17 and the sink to −0.20.
+- B stays stable and R stays positive semidefinite throughout.
+- Reading: a slow runaway in amplitude, not a fixed point.
+  - Scaling R → cR with μ² ∝ R (the S1 rate) makes a fractional creation error grow like c^{3/2}, while the A7 sink grows like c^{4/3}. So a few-percent creation by the Nt = 4 angle sum can win at large amplitude.
+  - Test: t(φ) at 16 angles on the iteration-18 state (`angx.py`), giving the T/noise ratio at Na = 4, 8, 16.
