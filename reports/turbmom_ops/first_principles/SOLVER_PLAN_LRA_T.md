@@ -58,3 +58,16 @@ commitment.**
 - Both inside the band: the test does not separate them, and the shear terms are not shown to matter.
 - LRA-T outside the band: A1 (second order at S tau ~ 1) or A2' breaks. The H rival tells which.
 - No realizable fixed point: A1 fails outright. Name it, and stop.
+
+## Progress (2026-12-14)
+- Module 1, grid (fp45): PASS.
+- Module 2, operators and RDT (fp46): PASS.
+- Module 3, fast transfer (fp47): PASS. It equals the dense vertex to 9e-16, and energy conservation converges
+  spectrally.
+- Similarity layer (fp48): PASS. R to 5e-8 and G to 1e-5 at n = 48.
+- Assembly with advection phases (fp49): PASS. Single-triad energy rate 3e-3 -> 1e-5 -> 8e-7 for n = 24, 32, 40.
+  Design rule found by this test:
+  - every interpolated mode is re-projected with its own walled projector;
+  - for G this happens after the Lagrangian-to-Eulerian phase conversion.
+  Without it, energy conservation fails at the size of the angle interpolation error.
+- Next: the alpha-quadrature for T(theta); the response terms S1-S5 and M (module 4-5); then the freeze.

@@ -1,0 +1,4 @@
+fp49: single-triad energy conservation through the similarity layer and advection phases
+   n = 24: triad energy rate / scale = -2.7e-03
+   n = 32: triad energy rate / scale = 1.3e-05
+   n = 40: triad energy rate / scale = -7.5e-07
