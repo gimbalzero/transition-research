@@ -1,0 +1,5 @@
+fp37 (94): max |phi'' - phi - s| in the interior = 6.65e-06;  phi'(0) = -5.85e-09
+     (96): max |div P f| (interior) = 4.27e-05  against |f| ~ 1
+           (P f)_v at the wall = 1.50e-01 (f_v(0) = 0.30)
+           idempotence max |P P f - P f| (interior) = 7.17e-06
+     exact: f_v(0) = 2.000, (P f)_v(0) = 0 = 0.0000
