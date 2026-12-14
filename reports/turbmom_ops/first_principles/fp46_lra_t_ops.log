@@ -1,0 +1,5 @@
+fp46: LRA-T module 2 (theta = 0.6)
+   n = 32: idempotence 9.8e-14  P grad 7.1e-14  div(Pr) 1.9e-11  (Pr)_v(0) 9.8e-14  P f = f 2.5e-16  Orr-Sommerfeld 3.9e-02  Squire 2.3e-16
+   n = 48: idempotence 3.1e-13  P grad 2.4e-13  div(Pr) 5.2e-11  (Pr)_v(0) 2.9e-13  P f = f 3.7e-16  Orr-Sommerfeld 1.5e-02  Squire 4.7e-16
+   n = 64: idempotence 1.0e-12  P grad 9.4e-14  div(Pr) 1.2e-09  (Pr)_v(0) 8.7e-13  P f = f 6.2e-16  Orr-Sommerfeld 2.1e-04  Squire 3.5e-16
+   RDT propagator (n = 48): Eulerian semigroup 1.1e-12; Lagrangian G(1.1) vs G(0.7)G(0.4) differs by 1.07 (expected nonzero: labels are reset at each start time)
