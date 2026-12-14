@@ -1,0 +1,64 @@
+"""Module 1: half-line grid for xi = k y in [0, inf).
+
+Map xi = L (1 + x) / (1 - x), x the Chebyshev-Gauss-Lobatto nodes on [-1, 1). The node x = 1 (xi = inf) is dropped:
+every field used here decays (or is handled by an explicit tail), so the grid holds the n nodes x_0 = -1 (the wall,
+xi = 0) to x_{n-1} < 1.  Provides the differentiation matrix d/dxi, quadrature weights for int_0^inf d xi, and the
+barycentric interpolation matrix to arbitrary points (used for the self-similar rescaling f(c xi))."""
+import numpy as np
+
+
+class HalfLine:
+    def __init__(self, n, L=1.0):
+        self.n, self.L = n, L
+        N = n                                  # Chebyshev degree; nodes j = 0..N, the last (x = 1) dropped
+        j = np.arange(N + 1)
+        xf = -np.cos(np.pi * j / N)            # ascending, x_0 = -1 ... x_N = 1
+        self._xf = xf
+        self.x = xf[:-1]
+        self.xi = L * (1 + self.x) / (1 - self.x)
+        # barycentric weights of the full Lobatto set
+        w = (-1.0) ** j
+        w[0] *= 0.5; w[-1] *= 0.5
+        self._wf = w
+        # Chebyshev differentiation on the full set, then restricted (value at x = 1 taken as 0: decaying fields)
+        X = np.tile(xf, (N + 1, 1)).T
+        c = np.r_[2, np.ones(N - 1), 2] * (-1) ** j
+        Dx = np.outer(c, 1 / c) / (X - X.T + np.eye(N + 1))
+        Dx = Dx - np.diag(Dx.sum(1))
+        dxdxi = (1 - self.x) ** 2 / (2 * L)
+        self.D = dxdxi[:, None] * Dx[:-1, :-1]
+        # Clenshaw-Curtis weights on [-1, 1], times d xi/dx = 2L/(1-x)^2 (the x = 1 node carries zero integrand)
+        th = np.pi * j / N
+        wcc = np.zeros(N + 1)
+        for k in range(N + 1):
+            s = 0.0
+            for m in range(1, N // 2 + 1):
+                b = 1.0 if (m == N // 2 and N % 2 == 0) else 2.0
+                s += b * np.cos(2 * m * th[k]) / (4 * m * m - 1)
+            wcc[k] = (1 - s) * (1 if k in (0, N) else 2) / N
+        self.w = wcc[:-1] * 2 * L / (1 - self.x) ** 2
+
+    def interp_matrix(self, xi_new, tail=None):
+        """Rows map grid values to values at xi_new (barycentric, the x = 1 node valued 0).
+        Points beyond the last node use `tail(xi_new, xi_last)` -> weight on the last node, if given, else 0."""
+        xi_new = np.atleast_1d(np.asarray(xi_new, float))
+        xn = (xi_new - self.L) / (xi_new + self.L)
+        Mx = np.zeros((xi_new.size, self.n))
+        for r, (xv, xiv) in enumerate(zip(xn, xi_new)):
+            if xiv > self.xi[-1]:
+                if tail is not None:
+                    Mx[r, -1] = tail(xiv, self.xi[-1])
+                continue
+            d = xv - self._xf
+            hit = np.where(np.abs(d) < 1e-14)[0]
+            if hit.size:
+                if hit[0] < self.n:
+                    Mx[r, hit[0]] = 1.0
+                continue
+            t = self._wf / d
+            Mx[r] = t[:-1] / t.sum()
+        return Mx
+
+    def scale_matrix(self, c, tail=None):
+        """Matrix S with (S f)_i = f(c xi_i): the self-similar rescaling."""
+        return self.interp_matrix(c * self.xi, tail)
