@@ -304,3 +304,8 @@ D = <X X^T> (one time and two times), never a probability distribution. Two cons
 - So A2' (Q = G R) is an assumption whose error is of the order of the shear terms themselves.
 - The rival H-closure (the extra pairings kept in a separate Q equation) is to be derived in the same way and solved
   alongside. Its kappa difference is to be reported as the A2' uncertainty.
+- *Step 1 of 8.5 with walls [EXACT].*
+  - The no-penetration Leray projector annihilates every gradient field: P grad phi = 0 for any phi (fp37).
+  - So pressure gradients at undisplaced labels are removed in the walled domain too.
+  - Step 2 needs grad grad <p_S> = 0. In the log layer that holds, since <p> = -<v^2> + const and <v^2> is constant.
+  - Hence 8.5 carries over: with walls and no shear, the response equation is S1 on the wall grid and nothing else.
