@@ -1,0 +1,6 @@
+fp52: S1 on the wall grid
+  (1) pairing identity: rel diff 4.6e-16
+  (2) sigma =    4: y = 40.00, rel error vs homogeneous closed form 9.6e-02
+  (2) sigma =    6: y = 40.00, rel error vs homogeneous closed form 4.3e-02
+  (2) sigma =    9: y = 40.00, rel error vs homogeneous closed form 1.9e-02
+  (3) all-lags form equals the single-lag operator: rel diff 1.6e-16

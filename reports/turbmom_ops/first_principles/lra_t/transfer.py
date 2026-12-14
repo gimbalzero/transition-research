@@ -105,3 +105,32 @@ def triad_fast(n, Dk, Pk, Gk, Qk, Dp, Qp, Dq, Pq, Gq, Qq, wt):
         out = ein("ijuab,ujpbc->ipac", E1, DkC) + ein("ijuab,upbc->ipac", E2, Ck)
         damp += 4 * w * Pk @ _u4(0.25 * out)
     return noise, damp
+
+
+def triad_ops(n, Dk, Pk, Gk, Dp, Qp, Dq, Pq, Gq, Qq, wt):
+    """As triad_fast, but the damping is returned as operators: damp = sum_t Gam[t] R_k G_k(t)^dagger, so that the
+    one-time equation is linear in R_k (Q_k = G_k R_k).  out = M Q_k^dagger with
+    M[i, j] = sum_u E1[i, j, u] D^k_u + sum_j' E2[i, j', j], hence Gam[t] = w_t P_k M_t (fp50 checks it)."""
+    Dp, Dq, Dk = np.array(Dp), np.array(Dq), np.array(Dk)
+    Dpd = Dp.conj().transpose(0, 2, 1); Dqd = Dq.conj().transpose(0, 2, 1)
+    ein = lambda s, *a: np.einsum(s, *a, optimize=True)
+    noise = np.zeros((3 * n, 3 * n), complex)
+    Gam = np.zeros((len(wt), 3 * n, 3 * n), complex)
+    for t, w in enumerate(wt):
+        A, B = _b4(Qp[t], n), _b4(Qq[t], n)
+        DqB = Dq[:, None, None] @ B[None]
+        DpA = Dp[:, None, None] @ A[None]
+        Y = A[:, :, None] @ Dpd[None, None]
+        Z = B[:, :, None] @ Dqd[None, None]
+        W = DpA[:, :, :, None] @ Dpd[None, None, None]
+        X1 = DqB[:, None] @ Dqd[None, :, None, None]
+        NN = (ein("muab,muijab->ijab", A, X1) + ein("mjuab,miuab->ijab", Y, DqB)
+              + ein("miuab,mjuab->ijab", DpA, Z) + ein("mijuab,muab->ijab", W, B))
+        noise += 2 * w * Pk @ _u4(0.25 * NN) @ Pk.conj().T @ Gk[t].conj().T
+        O = _b4(Gq[t] @ Pq, n)
+        DqO = Dq[:, None, None] @ O[None]
+        E1 = ein("mijab,muab->ijuab", DqO, A) + ein("mjab,miuab->ijuab", O, DpA)
+        E2 = ein("mijab,mjuab->ijuab", DqO, Y) + ein("mjab,mijuab->ijuab", O, W)
+        M = ein("ijuab,ubc->ijac", E1, Dk) + E2.sum(1)
+        Gam[t] = w * Pk @ _u4(M)
+    return noise, Gam

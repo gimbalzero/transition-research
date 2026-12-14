@@ -702,3 +702,19 @@ The rule against long runs is lifted. The freeze-before-solve, judge and converg
   - Module 3: fast local triad transfer (Gaussian pairings as elementwise products, O(n^3) per triad) (fp47). It
     equals fp40's dense vertex to 9e-16. Energy conservation: 1e-4 -> 1e-7 -> 4e-11.
   - Next: the similarity layer for T (rescaled angle tables) and the response terms.
+
+## 2026-12-14: owner limits; module 3b and module 4 (S1)
+- Owner: "You are allowed to do literally anything that you want to get this job accomplished." Also: work on this
+  session for the next 24 hours only, and sub-agents are fine but not several large ones at once.
+- Speed (fp50): the vectorised triad equals the loop reference to 6e-16. A triad now costs 0.058 s at n = 32, down
+  from 5.1 s.
+- Alpha-quadrature (fp51): the half-plane with both orders, polar Gauss-Legendre.
+  - Finding: a row at height xi is fed by |p| ~ 1/xi, so the rho cuts must span [~0.1/xi_max, ~10/xi_1].
+  - A cap of 100 below 1/xi_1 = 233 changed the near-wall rows by 100%. These are local eddies near the wall, not a
+    divergence.
+- S1 on the wall grid (fp52, lra_t/response.py): S1_aj = 2 sum_q sum_bi Pi_{ab,ij}(p+q) * C_bi(q), Neumann pressure.
+  - Pairing identity: 5e-16.
+  - Homogeneous limit (windowed plane waves): error 9.6e-2, 4.3e-2, 1.9e-2 for sigma = 4, 6, 9, i.e. the expected
+    sigma^-2 window error. PASS.
+- Owner (same day): small side sessions to investigate single questions are fine; no return to multiple research
+  lanes.

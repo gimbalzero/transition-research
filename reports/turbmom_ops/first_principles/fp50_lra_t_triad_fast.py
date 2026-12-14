@@ -4,7 +4,7 @@ import sys, time, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from lra_t.grid import HalfLine
-from lra_t.transfer import triad, triad_fast, dmats
+from lra_t.transfer import triad, triad_fast, triad_ops, dmats
 
 rng = np.random.default_rng(50)
 def rc(*s):
@@ -18,4 +18,10 @@ for n in (12, 20):
     en = np.abs(a[0] - b[0]).max() / np.abs(a[0]).max(); ed = np.abs(a[1] - b[1]).max() / np.abs(a[1]).max()
     print(f"n={n}: rel diff noise {en:.1e}  damp {ed:.1e}")
     assert en < 1e-12 and ed < 1e-12
-print("PASS: triad_fast == triad")
+    # operator form: damp = sum_t Gam_t Q_k(t)^dagger (the Q_k argument is not passed to triad_ops)
+    nz, Gam = triad_ops(*(args[:4] + args[5:]))
+    eo = max(np.abs(nz - a[0]).max() / np.abs(a[0]).max(),
+             np.abs(sum(Gam[t] @ args[4][t].conj().T for t in range(L)) - a[1]).max() / np.abs(a[1]).max())
+    print(f"n={n}: operator form (triad_ops) rel diff {eo:.1e}")
+    assert eo < 1e-12
+print("PASS: triad_fast == triad, triad_ops consistent")

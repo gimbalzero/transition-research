@@ -1,0 +1,7 @@
+fp53: channel kappa from the log-law indicator y+ dU+/dy+ (committed DNS)
+  hoyas_jimenez_Re950.prof: Re_tau = 934, band A (92 < y+ < 140, 13 pts): kappa = 1/<Xi> = 0.410, range 0.397 .. 0.424
+  hoyas_jimenez_Re950.prof: Re_tau = 934, band B: fewer than 3 points
+  hoyas_jimenez_Re2000.prof: Re_tau = 2004, band A (134 < y+ < 301, 36 pts): kappa = 1/<Xi> = 0.389, range 0.375 .. 0.409
+  hoyas_jimenez_Re2000.prof: Re_tau = 2004, band B (200 < y+ < 241, 8 pts): kappa = 1/<Xi> = 0.386, range 0.383 .. 0.389
+  lozano_jimenez_Re4200.prof: Re_tau = 4179, band A (194 < y+ < 627, 77 pts): kappa = 1/<Xi> = 0.383, range 0.380 .. 0.392
+  lozano_jimenez_Re4200.prof: Re_tau = 4179, band B (200 < y+ < 501, 56 pts): kappa = 1/<Xi> = 0.382, range 0.380 .. 0.391
