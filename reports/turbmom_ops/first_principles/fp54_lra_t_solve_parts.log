@@ -5,3 +5,4 @@ fp54: module 6 parts
   (4) substeps  4: max |G - G_ref| / max |G_ref| = 8.34e-03
   (4) substeps  8: max |G - G_ref| / max |G_ref| = 2.00e-03
   (4) substeps 16: max |G - G_ref| / max |G_ref| = 4.01e-04
+  (5) backward-Euler step residual 3.7e-12

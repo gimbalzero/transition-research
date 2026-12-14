@@ -19,11 +19,11 @@ def projector(grid, m):
 
 
 class ModeCache:
-    def __init__(self, field, taus):
+    def __init__(self, field, taus, wall="zero"):
         self.F, self.taus = field, np.asarray(taus)
         xi = field.g.xi
         self.U = np.tile(np.log(np.where(xi > 0, xi, 1.0)), 3)
-        self.U[np.tile(xi == 0, 3)] = 0.0
+        self.U[np.tile(xi == 0, 3)] = (np.log(xi[1]) - 1.0) if wall == "limit" else 0.0   # as Ops(wall=...)
 
     def mode(self, m):
         F = self.F

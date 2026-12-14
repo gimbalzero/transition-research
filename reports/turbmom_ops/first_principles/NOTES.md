@@ -718,3 +718,22 @@ The rule against long runs is lifted. The freeze-before-solve, judge and converg
     sigma^-2 window error. PASS.
 - Owner (same day): small side sessions to investigate single questions are fine; no return to multiple research
   lanes.
+
+## 2026-12-14 (later): rival (a) fails as frozen; rival (a') screens (no kappa evaluated anywhere)
+- Judge re-review of 8.9: PASS WITH CONDITIONS C1-C7 (`../judge/fp_DERIV_LRA_T_rereview_8_9.md`).
+- Bug found by the C3 check (fp56). The two-sided Lagrangian table convention e^{icU(y)tau} G e^{-icU(y')tau} is not
+  Galilean invariant, and so not self-similar. Fixed to the label-frame form G_L = e^{icU(y)tau} G_eul. fp49 and fp54
+  still pass; fp55 is unchanged in substance.
+- Frozen rival (a), with the shear term in X, has no realisable fixed point.
+  - The response grows exponentially for streamwise-varying modes: max|G| 4.6e27 at tau = 2.24, theta = 0 (fp55,
+    frozen coarse numerics).
+  - Named assumption: A1 (second order in X). Under shear <X_1 u> grows like U' tau times the Lagrangian integral time
+    of v, without bound, and the S1 part it feeds has indefinite sign. The Eulerian-frame form of the drift is worse.
+    With no drift (plain YIK form) G stays bounded at theta = 0.
+- Rival (a') screens at n = 12, mechanics only:
+  - Direct steady solve: R not positive (min weighted eig -16% of max).
+  - Backward-Euler marching: R grows at the wall rows at about the local shear rate, then blows up. This holds with
+    dt = 0.5 and 0.05, and also with the wall-node limits (lift-up -U'v -> -v'(0), and U(0) = ln xi_1 - 1, the cell
+    average).
+  - Reading: the rows xi < ~10 xi_1 lose their damping eddies (q ~ 1/y), because the grid-tied cap q < 1/xi_1 is
+    needed against aliasing. This is a truncation the similarity grid cannot remove by refinement alone.

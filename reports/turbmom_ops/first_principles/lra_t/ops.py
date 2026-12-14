@@ -8,7 +8,7 @@ import numpy as np
 
 
 class Ops:
-    def __init__(self, grid, theta):
+    def __init__(self, grid, theta, wall="zero"):
         self.g, self.th = grid, theta
         n = grid.n
         self.n = n
@@ -24,11 +24,17 @@ class Ops:
         self.P = np.eye(3 * n) - self.grad @ Hi @ rhs
         xi = grid.xi
         lnxi = np.log(np.where(xi > 0, xi, 1.0)); lnxi[xi == 0] = 0.0
+        if wall == "limit":
+            # wall node: U(0) = cell average of ln y over [0, xi_1] = ln xi_1 - 1 (U -> -infinity as the grid refines)
+            lnxi[xi == 0] = np.log(xi[1]) - 1.0
         inv = np.where(xi > 0, 1 / np.where(xi > 0, xi, 1.0), 0.0)
         A = np.zeros((3 * n, 3 * n), complex)
         for b in range(3):
             A[b * n:(b + 1) * n, b * n:(b + 1) * n] = np.diag(-1j * c * lnxi)
         A[0:n, n:2 * n] += np.diag(-inv)
+        if wall == "limit":
+            # lift-up at the wall: U' v = v / y -> v'(0), since v(0) = 0
+            A[0, n:2 * n] += -D[0]
         self.lnxi, self.inv = lnxi, inv
         self.Aadv = A
         self.L = self.P @ A

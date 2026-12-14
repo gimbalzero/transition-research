@@ -17,7 +17,7 @@ _ST = {}
 
 class Config:
     def __init__(self, n=24, Nt=8, ntau=8, apsi=16, arho=32, qrho=32, qpsi=16, rho_min=None, rho_cap=None,
-                 sub=4, relax=0.3, procs=4, weight="lag"):
+                 sub=4, relax=0.3, procs=4, weight="lag", dt=None, wall="zero"):
         self.__dict__.update(locals()); del self.__dict__["self"]
 
 
@@ -32,7 +32,7 @@ def initial_tables(cfg, g, tg, amp=0.1, decay=1.0):
     f = np.sqrt(xi) * np.exp(-0.5 * xi) / (1 + xi)
     r, gop = [], []
     for t in th:
-        ops = Ops(g, t)
+        ops = Ops(g, t, wall=cfg.wall)
         R = ops.P @ np.kron(np.eye(3), np.diag(f)) @ ops.P.conj().T * amp
         r.append(0.5 * (R + R.conj().T))
         Ge = np.array([expm(ops.L * tt) @ ops.P * np.exp(-decay * tt) for tt in tg.xi])
@@ -53,18 +53,18 @@ def _work(j):
     lo, hi = rho_cuts(cfg, g)
     th = np.pi * j / cfg.Nt
     F = Field(g, tg, r, gop)
-    ops = Ops(g, th)
+    ops = Ops(g, th, wall=cfg.wall)
     S, Sl = sol_basis(ops)
-    cache = ModeCache(F, tg.xi)
+    cache = ModeCache(F, tg.xi, wall=cfg.wall)
     N, Gam, K = transfer_ops_theta(cache, th, alpha_quadrature(th, cfg.apsi, cfg.arho, lo, hi), tg.w)
-    Rn = solve_R(ops, S, Sl, N, Gam, K["G"])
+    Rn = solve_R(ops, S, Sl, N, Gam, K["G"], Rold=r[j], dt=cfg.dt)
     # fine lag grid: each table interval split into cfg.sub substeps
     tf = [0.0]
     for a, b in zip(tg.xi[:-1], tg.xi[1:]):
         tf += list(np.linspace(a, b, cfg.sub + 1)[1:])
     tf = np.array(tf)
     idx = np.arange(0, len(tf), cfg.sub)
-    Ge = response(ops, ModeCache(F, tf), tf, s1_quadrature(cfg.qrho, cfg.qpsi, lo, hi), idx,
+    Ge = response(ops, ModeCache(F, tf, wall=cfg.wall), tf, s1_quadrature(cfg.qrho, cfg.qpsi, lo, hi), idx,
                   weight=cfg.weight)
     return Rn, lag_from_eul(ops, Ge, tg.xi)
 
@@ -95,7 +95,7 @@ def iterate(cfg, r, gop, g, tg, its, log=print):
             out = pool.map(_work, range(cfg.Nt))
         rn = np.array([o[0] for o in out]); gn = np.array([o[1] for o in out])
         dr = np.abs(rn - r).max() / np.abs(rn).max(); dg = np.abs(gn - gop).max() / np.abs(gn).max()
-        r = (1 - cfg.relax) * r + cfg.relax * rn
+        r = rn if cfg.dt is not None else (1 - cfg.relax) * r + cfg.relax * rn
         gop = (1 - cfg.relax) * gop + cfg.relax * gn
         mins = min(weighted_min_eig(g, R) for R in r) / max(np.abs(R).max() for R in r)
         log(f"it {it:3d}: rel change r {dr:.2e}  g {dg:.2e}  min weighted eig / max|r| {mins:+.2e}  E {energy(g, r):.4e}")
@@ -113,7 +113,7 @@ def refine(r, gop, g_c, tg_c, cfg_f, g_f, tg_f):
     for j in range(cfg_f.Nt):
         th = np.pi * j / cfg_f.Nt
         m = (np.cos(th), np.sin(th))
-        ops = Ops(g_f, th); P = ops.P
+        ops = Ops(g_f, th, wall=cfg_f.wall); P = ops.P
         R = P @ (Mc @ F.R(m) @ Mc.T) @ P.conj().T
         rf.append(0.5 * (R + R.conj().T))
         gf.append(np.array([P @ (Mc @ G @ E) @ P for G in F.Gop(m, tg_f.xi)]))

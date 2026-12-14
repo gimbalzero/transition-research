@@ -49,8 +49,10 @@ def transfer_ops_theta(cache, theta, quad, wt):
     return N, Gam, K
 
 
-def solve_R(ops, S, Sl, N, Gam, Gk):
-    """Dense solve of the one-time equation for rho; returns R = S rho S^+ (Hermitian part)."""
+def solve_R(ops, S, Sl, N, Gam, Gk, Rold=None, dt=None):
+    """Dense solve of the one-time equation for rho; returns R = S rho S^+ (Hermitian part).
+    With Rold and dt: one backward-Euler step of dR/dt = [same operator] R + N + N^+ instead of the steady solve
+    (the resolvent keeps R positive where the steady operator is only marginally stable)."""
     m = S.shape[1]
     I = np.eye(m)
     hat = lambda A: Sl @ A @ S
@@ -61,6 +63,9 @@ def solve_R(ops, S, Sl, N, Gam, Gk):
         Gh, Gg = hat(Gam[t]), hat(Gk[t])
         M += np.kron(Gg.conj(), Gh) + np.kron(Gh.conj(), Gg)
     rhs = -(Sl @ (N + N.conj().T) @ Sl.conj().T)
+    if dt is not None:
+        M -= np.eye(m * m) / dt
+        rhs = rhs - (Sl @ Rold @ Sl.conj().T) / dt
     rho = np.linalg.solve(M, rhs.reshape(-1, order="F")).reshape(m, m, order="F")
     rho = 0.5 * (rho + rho.conj().T)
     return S @ rho @ S.conj().T
