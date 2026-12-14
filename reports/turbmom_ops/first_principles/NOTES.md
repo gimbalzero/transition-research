@@ -917,3 +917,9 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
     - the coarse pass runs alone at 4 workers;
     - then the fine pass at NWORK = 3, beside the alternatives one at a time at NWORK = 1.
   - Disclosed as a mechanical deviation from the frozen script text.
+- 23:39 UTC: the frozen runs are split across machines.
+  - Two helper cloud sessions at code 1e1788b (frozen numerics plus NWORK), on branches claude/frozen-run-fine and claude/frozen-run-alts:
+    - the fine pass;
+    - ximin003, ximax60 and cs015.
+  - Here: the coarse pass, then cs0195 and alt (NWORK = 1), plus a backup fine pass (NWORK = 3).
+  - The helpers are told not to evaluate κ; κ is evaluated here with fp63 on the pushed states.
