@@ -1,5 +1,9 @@
 # Derivation (paper only): the displaced-particle closure for the channel log layer (LRA-T)
 
+**Status: judge DERIVATION verdict FAIL (2026-12-14, `../judge/fp_DERIV_LRA_T_derivation.md`); under revision.
+Sections 1-7 are kept as written. Section 8 records what stands, what was overclaimed, and the revised starting
+point.**
+
 Owner sandbox, first_principles. Screen-grade. Written 2026-12-14. No solve has been run on it. The owner's rule
 (2026-12-13): no long simulation until the paper is complete end to end; only checks of seconds to minutes.
 Each label is one of:
@@ -136,3 +140,87 @@ Inviscid overlap. Take U' = u_tau/(kappa y) and y << h.
 - (c) **The size of the error from A1** at S tau ~ 1 is unknown. The LRA's own justification is short-time (exact
   Gaussian curvature, lineD Q2).
 - (d) Existence and uniqueness of the fixed point need the solve.
+
+## 8. Revision after the judge (2026-12-14)
+
+### 8.1 What stands, and what was overclaimed
+- **Stands:**
+  - fp38-fp42 reproduce, and their kernels are correct (first and second order, homogeneous, wall-free,
+    single-mode);
+  - the LRA damping tensor coincides in form with the averaged displaced projector at second order;
+  - kappa = sqrt(I) follows from E-a.
+- **Overclaimed, and withdrawn:**
+  - "the closure follows from A1 alone";
+  - "no H follows from A1". For Q, the disturbance is u(s) itself, and <X u(s)> != 0 (finding 1). Lagrangian FDT is
+    now a separate assumption, A2', below;
+  - "homogeneous shear is exact for the log-layer pieces" (finding 4);
+  - the force list (i)-(iii) labelled EXACT. It was incomplete (finding 3);
+  - D in Gamma^R against d/dt D in Gamma^P. This was asserted, not derived (finding 2);
+  - the first-order X at second-order bookkeeping. The 1/2 U'' X_2^2 drift is missing (finding 5);
+  - section 6 as a prediction (finding 7).
+
+### 8.2 The exact linearised Lagrangian disturbance equations (replaces section 2)
+Setup:
+- Inviscid log layer. The fluctuation equation along the total-velocity trajectory is
+  dv/dt = -grad p~ - U'(a_2) v_2 e_1.
+- The terms d_j<u_i u_j> and grad<p> drop out there, because <uv> and <v^2> do not vary with y.
+- Disturb u(s) by delta u(s), with the mean flow U held fixed. The trajectory moves to a + delta a.
+
+Linearising in delta [EXACT]:
+
+    d(delta a)/dt = delta v + U'(a_2) delta a_2 e_1                                  (8.1)
+    d(delta v)/dt = - U'(a_2) delta v_2 e_1            (i)  local shear
+                    - U''(a_2) delta a_2 v_2 e_1       (iv) the disturbance moves the particle across the mean shear
+                    - (delta a . grad) grad p~ (a)     (v)  background pressure Hessian on the moved particle
+                    - grad delta p (a)                 (ii)+(iii) disturbance pressure
+    Lap delta p = - 2 U' d_1 delta u_2  - 2 d_i d_j (u_i delta u_j),   Neumann at the wall,          (8.2)
+    delta u(a) = delta v - (delta a . grad) u (a)      (vi) Eulerian disturbance = Lagrangian minus displacement
+                                                            times the background gradient                     (8.3)
+
+Here p~ = p_R + p_S is the background pressure. All fields are evaluated on the background configuration a, which
+is itself displaced by X from the mean map (the relabelling of sections 2-3). The system (8.1)-(8.3) is linear in
+(delta v, delta a). It is exact for a given background, and its coefficients are random through
+(X, u, grad u, p~).
+
+### 8.3 Order counting (lambda = background fluctuation amplitude)
+- **O(1): L^Lag** [EXACT; fp38, fp39 B3].
+- **O(lambda), from first-order relabelling of (i) and (ii):** the fp41 (1) kernel, and -U'' X_2 delta v_2 e_1.
+  Through (8.1) there is also the term U'' X_2 delta a_2 e_1.
+- **O(lambda), explicit:**
+  - (iv);
+  - (v) with p_R;
+  - the slow-linear source in (8.2);
+  - (vi) inside the rapid and slow pressure.
+- **O(lambda^2):**
+  - the second-order relabelling of (i) and (ii): fp41 (2), the U''' D_22 term, and its cross terms with U'' X_2;
+  - the mean drift <X_1> = (1/2) U'' int D_22 (finding 5);
+  - (v) with p_S;
+  - the products of the O(lambda) terms above.
+- **The closure (A1, restated):** keep the mean of (8.1)-(8.3) to second order in lambda, using the time-ordered
+  cumulant expansion. Treat (X, u, p~) as jointly Gaussian with covariances built from Q, and replace bare
+  propagators by G. Every pairing among the O(lambda) terms enters the memory term, and every O(lambda^2) term
+  enters the local term. Nothing is selected by hand. This removes the D versus d/dt D fork (finding 2): the
+  constraint term comes from the slow-linear source of (8.2) and from (vi), as they appear in the expansion.
+- **A2' [ASSUMPTION]: Lagrangian FDT, Q(t|s) = G(t|s) R(s).**
+  - Justification offered: it is the LRA's own relation, exact in its isotropic and weak-shear limits.
+  - Expected failure: shear flows where the two-time correlation does not follow the response. In homogeneous shear
+    DNS, Q and G R differ at S tau ~ 1; this is from memory, unverified, and to be checked.
+  - Rival A2'-free closure: carry the pairings <X u(s)> in a separate Q equation (the history source).
+  - Both are to be run, and their kappa difference reported.
+
+### 8.4 What is owed before a freeze
+- 1. The machine check of (8.1)-(8.3): exact disturbance dynamics against finite differences of the full Euler
+  equations, in a kinematic background (seconds).
+- 2. The second-order mean of (8.1)-(8.3), worked out term by term, each term checked against an exact Monte Carlo
+  of the disturbance in a random background (fp41/fp42 style, now time-dependent). Isotropic check: the result must
+  reduce to the LRA response equation, with no shear and no wall. That is a test, not an assumption: if extra
+  isotropic terms survive, the LRA identification fails.
+- 3. Wall kernels on the Chebyshev grid. X_2 must vanish at the wall, so the displacement statistics there are not
+  Gaussian (finding 4). This needs its own assumption, A4.
+- 4. Scale invariance re-shown for every new term (finding 8).
+- 5. A frozen prediction (finding 7):
+  - a number with its numerical error;
+  - targets from committed data only (data/superpipe_mckeon2004: kappa = 0.421 +- 0.002; add a channel source);
+  - the solver, grids and cuts;
+  - a SEEN list;
+  - the rival runs: plain YIK LRA, and A2' against no-A2'.
