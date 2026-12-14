@@ -675,3 +675,8 @@ Revision in `DERIV_LRA_T.md` section 8:
 - the closure restated as their second-order mean, with no term chosen by hand;
 - Lagrangian FDT demoted to assumption A2', with a rival;
 - five owed items before any freeze.
+- **fp43 (owed item 1 of DERIV_LRA_T 8.4): PASS.** The exact linearised Lagrangian disturbance equations (8.1)-(8.3)
+  were checked against finite differences of two nearby full Euler states. Setup: 2D periodic box with
+  U = 0.8 sin y, an exact steady Euler flow with U'' != 0, so term (iv) is exercised. Relative differences:
+  acceleration 8.3e-8, trajectory 8.9e-12, Eulerian disturbance 3.0e-8 (Richardson residual). Terms (iv), (v) and
+  (vi), and the slow-linear pressure source, have the signs and factors written.

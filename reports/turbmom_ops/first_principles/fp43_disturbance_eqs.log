@@ -1,0 +1,4 @@
+fp43: exact linearised Lagrangian disturbance equations, 2D, U = 0.8 sin y
+   (8.2) acceleration: finite difference [-85.3307541  81.2977416]  prediction [-85.3307471  81.2977373]  rel diff 8.3e-08
+   (8.1) trajectory:   finite difference [8.4027084 8.2727886]  prediction [8.4027084 8.2727886]  rel diff 8.9e-12
+   (8.3) Eulerian du:  field value       [7.0118842 5.5605063]  prediction [7.0118844 5.5605065]  rel diff 3.0e-08
