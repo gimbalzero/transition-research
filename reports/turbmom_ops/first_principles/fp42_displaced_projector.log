@@ -1,0 +1,4 @@
+fp42 (1): first order, projected, |P(K) h1| / |c| = 6.2e-11  (prediction 0)
+fp42 (2): second order, phase-averaged, at K = beta
+   exact      [-2.518794-1.238372j  3.463342+1.702762j -1.574246-0.773983j]
+   prediction [-2.518794-1.238372j  3.463342+1.702762j -1.574246-0.773983j]   max diff 3.5e-09

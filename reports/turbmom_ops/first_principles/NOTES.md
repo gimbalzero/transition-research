@@ -640,3 +640,22 @@ Results:
   - the bounded-domain kernels (136)-(137) away from the homogeneous limit.
 - There is also an open question whether Sigma^(L,2) and H belong in the closure at all, since the published LRA has
   neither.
+
+## The LRA damping is the displaced projector (fp42, 2026-12-14; owner: "you are now fully autonomously in charge")
+
+Owner decision 2026-12-14: no more outside (Gemini) rounds; the derivation is done here. The rule that rules out long
+runs still holds.
+
+- **Structure of the published LRA** (YoshidaIshiharaKaneda2003 eqs 15-25):
+  - Q and G obey the same equation, so Q(t,s) = G(t,s) R(s) exactly (their eq. 25). **The LRA has no history
+    source H.**
+  - The response damping multiplies G(k,t,s) itself. Its coefficient is int_s^t Q(q,t,s') ds'.
+- **fp42 (3 s; log `fp42_displaced_projector.log`).** A solenoidal perturbation is carried by randomly displaced
+  particles, made solenoidal again by the Leray projector, and read back on the labels. Evaluated exactly:
+  - The first-order change, projected, is 6e-11, i.e. zero.
+  - The second-order, phase-averaged change equals -sum D_ab K_a K_b P(K) Q Q^T P(K)/Q^2 to 3.5e-9.
+  - This is the LRA decay tensor [k.Q(q).k] P(k) p p P(k)/p^2 (lineD Q1/Q2).
+  - With d/dt D = 2 int_s^t Q ds', it is the response equation with the factor c = 2, which gives K_o = 1.72 (fpD1).
+- **Consequence.** LRA damping is pressure re-projecting a perturbation as the particles carrying it are displaced.
+  The same rule, applied to the rapid pressure and the local shear term (fp41), gives the shear and wall
+  generalisation, with no extra terms. This is written up in `DERIV_LRA_T.md`.
