@@ -224,3 +224,57 @@ is itself displaced by X from the mean map (the relabelling of sections 2-3). Th
   - the solver, grids and cuts;
   - a SEEN list;
   - the rival runs: plain YIK LRA, and A2' against no-A2'.
+
+### 8.5 The LRA response equation derived from (8.1)-(8.3): no shear, no wall (answers findings 2 and 3 there)
+Setup [EXACT up to A1]:
+- U = 0, homogeneous, reflection symmetric.
+- The representative is projected on solenoidal label fields, P(p) at the label wavevector p.
+- Take the time-ordered cumulant mean of (8.1)-(8.3) to second order in the background amplitude.
+
+Step 1. **Every pressure gradient evaluated at the undisplaced labels points along its own wavevector.** The
+projection therefore removes it. This disposes of the first-order slow-pressure term, of the relabelling of
+delta u inside (8.2) (T_a), and of the delta-a term (vi) (T_b). Their pressure gradients sit at wavevector p and
+are longitudinal. So the first-order generator vanishes after projection. It maps longitudinal fields to
+longitudinal ones, so the second-order memory term vanishes too.
+
+Step 2. **(v) with p_S has mean -(delta a . grad) grad <p_S> = 0** (homogeneous).
+
+Step 3. **The only surviving term is the evaluation at the displaced particle.** That is (X . grad) acting on
+-grad delta p^(1), where delta p^(1) is the pressure from the background u straining the disturbance. Its mean
+pairs one X with one u:
+
+    d/dt G(p; t|s) = -2 sum_q [p_b p_i C_bi(q; t|s)] P(p) K' K'^T P(p) / K'^2  G(p; t|s),   K' = p + q,
+    C_bi(q; t|s) = <X_b(-q, t|s) u_i(q, t)> = int_s^t Q_ib(q; t, r) dr.
+
+- This is the LRA response equation of lineD Q2 (c = 2), with p -> k and K' -> k - q after q -> -q.
+- CHECKED, fp44: exact grid evaluation at one instant (time-dependent X and u statistics enter only through C),
+  agreement 1e-6. The relabelling of delta u drops out, as Step 1 says.
+- So the factor 2 and the int_s^t Q structure follow from the equations plus A1. They are not a choice. The
+  matching K_o = 1.72 (fpD1) is a check, not an input.
+
+The fork of finding 2 is resolved by Step 3:
+- The slow pressure carries one explicit background u, so it pairs with one X: C = <X u>.
+- The rapid pressure carries none, so it needs two X's, which is D (fp41 (2)).
+- With shear, X carries its weight S_ac (section 1). So C_bi = int_s^t S_bc(t - r) Q_ic(t, r) dr. This is the
+  correct object, not (1/2) dD/dt (reading B of finding 2 in substance).
+
+### 8.6 With shear and wall: the full list of terms that survive the projection (from 8.3 and Step 1)
+A term survives only if it is not a pressure gradient at undisplaced labels. The full list:
+- **First order** (they enter the memory term M; they pair with each other at two times):
+  - (F1) the rapid pressure at displaced labels: the fp41 (1) kernel;
+  - (F2) the local shear at the displaced height: -U'' X_2 delta v_2 e_1;
+  - (F3) the mean-shear displacement (iv): -U'' delta a_2 v_2 e_1;
+  - (F4) the background rapid-pressure Hessian (v): -(delta a . grad) grad p_R.
+  F3 and F4 are proportional to delta a = int G, not to G. Such terms are absent from the published LRA.
+- **Second order, mean** (local term):
+  - (S1) slow pressure at displaced labels, as 8.5 with anisotropic C;
+  - (S2) rapid pressure, XX: fp41 (2);
+  - (S3) local shear -(1/2) U''' D_22 and the drift (1/2) U'' int D_22 (finding 5);
+  - (S4) rapid-pressure Hessian at displaced labels, pairing <X p_R>, times delta a;
+  - (S5) T_b and (v) with p_S, where the inhomogeneity makes <u grad u> != 0. In the log layer d<u^2>/dy != 0,
+    while <uv> and <v^2> are constant.
+- **The memory term M (finding 6), now defined:**
+  `M = int_s^t dr P <L1(t) G(t|r) L1(r)>`, with L1 = F1 + F2 + F3 + F4, in the time-convolutionless (TCL) form
+  that 8.5 shows is the LRA's form. The pairings are taken in the Gaussian background of A1.
+- **Status:** each of F1-F4 and S1-S5 is now a defined expression. fp41, fp42 and fp44 check F1, S1 and S2 in
+  homogeneous boxes. F2-F4 and S3-S5 are not yet checked. All of them are not yet worked out on the wall grid.

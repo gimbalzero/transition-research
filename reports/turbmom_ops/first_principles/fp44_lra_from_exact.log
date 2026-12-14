@@ -1,0 +1,4 @@
+fp44: LRA response term from the exact disturbance equations (U = 0), coefficient of eps^2
+   exact      [ 10.339567 -9.568731j   6.462229 -5.980457j -14.216904+13.157005j]
+   prediction [ 10.339567 -9.568731j   6.46223  -5.980457j -14.216905+13.157006j]   max diff 1.0e-06
+   sign check: Re <c, term> / |c|^2 = -20.126889

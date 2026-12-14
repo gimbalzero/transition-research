@@ -680,3 +680,10 @@ Revision in `DERIV_LRA_T.md` section 8:
   U = 0.8 sin y, an exact steady Euler flow with U'' != 0, so term (iv) is exercised. Relative differences:
   acceleration 8.3e-8, trajectory 8.9e-12, Eulerian disturbance 3.0e-8 (Richardson residual). Terms (iv), (v) and
   (vi), and the slow-linear pressure source, have the signs and factors written.
+- **fp44: the LRA response equation follows from the exact disturbance equations plus A1 (U = 0, no wall).**
+  - Exact grid evaluation agrees with -2 sum [p.C.p] P K'K'^T P / K'^2 to 1e-6, and the term is a decay. Here
+    C = <X u> = int_s^t Q.
+  - Every other term is a pressure gradient at undisplaced labels and is removed by the projection.
+  - This answers judge findings 2 and 3 in the unsheared case. The slow pressure pairs one X with one u; the rapid
+    pressure pairs X with X.
+  - DERIV_LRA_T 8.6 lists every term that survives with shear and wall (F1-F4, S1-S5) and defines M.
