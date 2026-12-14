@@ -98,3 +98,28 @@ def solve_lyap(ops, S, Sl, N, Gam):
     X = solve_continuous_lyapunov(B, -F)
     X = 0.5 * (X + X.conj().T)
     return S @ X @ S.conj().T, np.linalg.eigvals(B).real.max()
+
+
+def production_total(g, rs, Nt):
+    """P_tot = int dphi int dxi p(xi) over the full circle (conjugate symmetry: 2 pi / Nt times the sum over [0, pi)),
+    p the diagonal of L R + R L^+ summed over components: by similarity the production at height y is P_tot / y, and
+    with no transport divergence (similarity) the dissipation is the same."""
+    W = np.tile(g.w, 3); tot = 0.0
+    for j, R in enumerate(rs):
+        ops = Ops(g, np.pi * j / Nt)
+        tot += np.real(np.sum(W * np.diag(ops.L @ R + R @ ops.L.conj().T)))
+    return 2 * np.pi / Nt * tot
+
+
+def subgrid_op(ops, P, nu):
+    """A7 [ASSUMPTION]: the scales beyond the table (|m| y > xi_max) are an isotropic inertial range; their effect on a
+    resolved mode is the distant-interaction eddy viscosity in conservative form,
+    Gam_sub = P [D nu D - nu |k|^2] (each velocity component), nu(y) = C_s eps(y)^{1/3} K_c(y)^{-4/3}."""
+    g = ops.g; n = g.n; D = g.D
+    A = D @ (nu[:, None] * D) - np.diag(nu)          # |k| = 1
+    return P @ np.kron(np.eye(3), A) @ P
+
+
+def nu_subgrid(g, Ptot, Cs):
+    """nu(y) = Cs (P_tot / y)^{1/3} (y / xi_max)^{4/3} = Cs P_tot^{1/3} xi_max^{-4/3} y (k = 1 frame, y = xi)."""
+    return Cs * max(Ptot, 0.0) ** (1 / 3) * g.xi_max ** (-4 / 3) * g.xi

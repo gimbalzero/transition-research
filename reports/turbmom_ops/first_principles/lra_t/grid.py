@@ -136,3 +136,67 @@ class LogLine:
 
     def scale_matrix(self, c, tail=None):
         return self.interp_matrix(c * self.xi, tail)
+
+
+def _fd_matrix(n, h, order=6):
+    """d/ds on a uniform grid: central differences of the given order inside, one-sided (same order) at the ends."""
+    D = np.zeros((n, n)); half = order // 2
+    for i in range(n):
+        lo = min(max(i - half, 0), n - order - 1); idx = np.arange(lo, lo + order + 1)
+        x = (idx - i) * h
+        V = np.vander(x, order + 1, increasing=True).T           # V[k, j] = x_j^k
+        rhs = np.zeros(order + 1); rhs[1] = 1.0
+        D[i, idx] = np.linalg.solve(V, rhs)
+    return D
+
+
+class UniformLog:
+    """Uniform grid in s = ln xi on [ln xi_min, ln xi_max], n nodes (both ends kept). Node 0 is an impermeable slip
+    wall; fields vanish beyond the top node (the last node is an ordinary node with one-sided differences).
+    d/dxi = e^{-s} D_s with D_s a 6th-order finite difference (shift-invariant inside).  The resolution is the same at
+    every height, so the self-similar rescaling f(c xi), a shift by ln c in s, is resolved alike in every frame of a
+    triad (the Chebyshev HalfLine is not scale-covariant: NOTES 2026-12-14).  Smooth space (smooth_profiles): Gaussian
+    bumps of width 1.2 Delta s centred on every second node (shift-invariant inside, no grid-scale mode)."""
+    def __init__(self, n, xi_min=1e-3, xi_max=30.0):
+        self.n, self.xi_min, self.xi_max, self.L = n, xi_min, xi_max, None
+        self.s = np.linspace(np.log(xi_min), np.log(xi_max), n); self.h = self.s[1] - self.s[0]
+        self.xi = np.exp(self.s)
+        self.Ds = _fd_matrix(n, self.h)
+        self.D = self.Ds / self.xi[:, None]
+        tw = np.full(n, self.h); tw[0] = tw[-1] = 0.5 * self.h
+        self.w = tw * self.xi                                     # int f dxi = int f xi ds (trapezoid)
+        self.x = None
+
+    def interp_matrix(self, xi_new, tail=None, order=6):
+        xi_new = np.atleast_1d(np.asarray(xi_new, float)); n = self.n
+        Mx = np.zeros((xi_new.size, n))
+        for r, xiv in enumerate(xi_new):
+            if xiv > self.xi_max * (1 + 1e-12):
+                if tail is not None:
+                    Mx[r, -1] = tail(xiv, self.xi[-1])
+                continue
+            if xiv <= self.xi_min:
+                Mx[r] = (xiv - self.xi_min) * self.D[0]; Mx[r, 0] += 1.0
+                continue
+            u = (np.log(xiv) - self.s[0]) / self.h; i0 = int(np.floor(u))
+            if abs(u - round(u)) < 1e-10:
+                Mx[r, int(round(u))] = 1.0; continue
+            lo = min(max(i0 - order // 2 + 1, 0), n - order); idx = np.arange(lo, lo + order)
+            for a, ia in enumerate(idx):
+                l = 1.0
+                for b, ib in enumerate(idx):
+                    if b != a:
+                        l *= (u - ib) / (ia - ib)
+                Mx[r, ia] = l
+        return Mx
+
+    def scale_matrix(self, c, tail=None):
+        return self.interp_matrix(c * self.xi, tail)
+
+    def smooth_profiles(self, M=None):
+        """(v-profiles, eta-profiles): bumps on every second node; v carries the wall factor 1 - e^{-(s - s0)/h}."""
+        s, h = self.s, self.h; sig = 1.2 * h
+        cen = s[1:-3:2]
+        b = [np.exp(-0.5 * ((s - c) / sig) ** 2) for c in cen]
+        wall = 1 - np.exp(-(s - s[0]) / h)
+        return [wall * x for x in b], [x for x in np.r_[[np.exp(-0.5 * ((s - s[0]) / sig) ** 2)], b]]

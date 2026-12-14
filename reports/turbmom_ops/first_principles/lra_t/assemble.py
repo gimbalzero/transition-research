@@ -23,14 +23,19 @@ def smooth_projector(grid, m, M, weighted=False):
     eta = i m_z u - i m_x w = (1 - x) T_j(x), j < M - 1, x the grid's Chebyshev coordinate.  The collocation projector
     keeps the spurious v = c (1 - T_N) (T_N' = 0 at the interior Lobatto nodes, so the discrete divergence cannot see
     it: NOTES 2026-12-14); this space excludes it."""
-    xf = grid.x; D = grid.D; mx, mz = m; a2 = mx * mx + mz * mz
-    T = lambda j: np.cos(j * np.arccos(np.clip(xf, -1, 1)))
+    D = grid.D; mx, mz = m; a2 = mx * mx + mz * mz
     def col(v, eta):
         Dv = D @ v
         return np.concatenate([(1j * mx * Dv - 1j * mz * eta) / a2, v, (1j * mz * Dv + 1j * mx * eta) / a2])
-    z = 0 * xf
-    S = np.array([col((1 + xf) * (1 - xf) * T(j), z) for j in range(M - 2)] +
-                 [col(z, (1 - xf) * T(j)) for j in range(M - 1)]).T.astype(complex)
+    if hasattr(grid, "smooth_profiles"):                 # UniformLog: shift-invariant bump space
+        Vp, Ep = grid.smooth_profiles(M); z = 0 * grid.xi
+        S = np.array([col(v, z) for v in Vp] + [col(z, e) for e in Ep]).T.astype(complex)
+    else:
+        xf = grid.x
+        T = lambda j: np.cos(j * np.arccos(np.clip(xf, -1, 1)))
+        z = 0 * xf
+        S = np.array([col((1 + xf) * (1 - xf) * T(j), z) for j in range(M - 2)] +
+                     [col(z, (1 - xf) * T(j)) for j in range(M - 1)]).T.astype(complex)
     if weighted:      # orthogonal in the energy inner product <a, b> = sum w a^* b: needed for energy conservation
         W = np.tile(grid.w, 3)
         return S @ np.linalg.solve(S.conj().T @ (W[:, None] * S), S.conj().T * W[None, :])

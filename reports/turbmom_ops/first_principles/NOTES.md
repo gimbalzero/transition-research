@@ -799,7 +799,7 @@ The rule against long runs is lifted. The freeze-before-solve, judge and converg
   low confidence). The RMC (Bowman, Krommes & Ottaviani 1993) is the standard realisability remedy for Markovian
   closures.
 
-## 2026-12-14 08:20 UTC: rival (a''), A6 Markovian (lra_t/markov.py): build and screen findings (sketch grade, no kappa)
+## 2026-12-14 07:00 UTC: rival (a''), A6 Markovian (lra_t/markov.py): build and screen findings (sketch grade, no kappa)
 - Solver: scalar exponential memory, mu from the S1 response, a Lyapunov solve per angle. It runs at about 10 s per
   sweep (n = 12). B is stable and R is PSD to round-off at every sweep.
 - Energy conservation needs a W-orthogonal projector: smooth_projector(weighted = True) and
@@ -816,3 +816,10 @@ The rule against long runs is lifted. The freeze-before-solve, judge and converg
   cannot resolve it at affordable n.
 - Next: a grid uniform in s = ln y. A similarity shift by a multiple of Delta s is then exact, so the frames agree up to
   boundary effects. The dealiased space must also be shift-invariant.
+
+## 2026-12-14 07:45 UTC: (a″) on UniformLog (screen-grade, κ blind)
+
+- New grid `UniformLog` (uniform in s = ln ξ, 6th-order FD, smooth bump space). On a test field correlated in s the A6 net transfer is 0.2–0.7% of the noise and the noise is scale-covariant to 2%, unlike HalfLine (13%, not covariant).
+- Smoke n = 40, Λ 4, C_s 0.2, ξ_max 30, Nt = 4: the evolved state creates energy (net T ≈ +30% of the noise, covariant, uniform in height) and R loses positivity at the two lowest nodes (ww diagonal < 0).
+- Hypothesis under test: Nt = 4 angular rectangle rule cannot integrate an angle-dependent transfer (cancellation between angles missed). Test: t(φ) at 16 angles on interpolated tables (scratch `angq.py`).
+- No κ or stress integral computed.
