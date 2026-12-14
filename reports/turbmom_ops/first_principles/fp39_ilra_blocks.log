@@ -1,0 +1,14 @@
+fp39 B1 triad energy, half-line, u,w != 0 at the wall:
+     terms 0.222650+0.095763j, -0.029585+0.051433j, -0.193065+0.044330j
+     Re(sum)/scale = -6.66e-16   (exact: 0)
+     reply's complex form t1 + conj(t2) + conj(t3), /scale = 7.86e-16
+     wall values u_a(0) = 0.000+0.462j, v_a(0) = 0.000+0.000j
+fp39 B2 homogeneous limit of Sigma^(S): max relative difference to the (69) integrand over 200 triads = 8.9e-13
+fp39 B3 (n = 96) rapid distortion, velocity-basis operator (100)-(101) against Orr-Sommerfeld/Squire, t = 2, U = ln y:
+     max|v| 49.9910; max|v - v_OS| = 7.05e-05
+     max|eta| 23.7998; max|eta - eta_OS| = 7.47e-04
+     divergence after evolution max|div u|/max|u| = 6.28e-04;  v at walls 9.4e-16, 2.4e-13
+fp39 B3 (n = 128) rapid distortion, velocity-basis operator (100)-(101) against Orr-Sommerfeld/Squire, t = 2, U = ln y:
+     max|v| 49.8618; max|v - v_OS| = 3.58e-06
+     max|eta| 23.7998; max|eta - eta_OS| = 3.65e-05
+     divergence after evolution max|div u|/max|u| = 5.82e-05;  v at walls 1.4e-15, 4.5e-13

@@ -554,3 +554,29 @@ No simulation runs (in particular none taking hours) until a pen-and-paper deriv
 equations, mathematics and physics, every step exact or a named assumption. The box-doubling run and the speed-ups
 are shelved. Part 1 of the channel derivation: `DERIV_CHANNEL_CLOSURE.md`. Its finding: the chain is exact up to the
 third cumulant, and the eddy-damping assumption C2 has no derivation next to a wall; next is an LRA derivation of it.
+
+## Channel-closure building blocks, coded and tested (fp39, 2026-12-14; owner: "code the building blocks and run the tests")
+
+No solve for kappa. Each block of the outside derivation (replies 4-5) was coded here independently and tested against
+an exact identity (log `fp39_ilra_blocks.log`, 5 s). Earlier checks: fp36 (isotropic LRA K_o = 1.730), fp37 (half-line
+Green function and projector), fp38 (rapid distortion, symbolic).
+- **B1, triad energy identity of the bounded-domain vertex (155): PASS, to 7e-16 of the term size.** The fields are
+  solenoidal, with v = 0 at the wall and u, w != 0 there (inviscid slip). The reply's complex form also holds, to
+  8e-16. So conservation needs only no-penetration, as claimed.
+- **B2, homogeneous limit of the slow-pressure self-energy (119): PASS, to 9e-13 on 200 random triads.** Its trace
+  equals the integrand of (69), the kernel that gives K_o = 1.73.
+- **B3, rapid-distortion operator in the velocity basis (100)-(101), U = ln y: PASS, converging.** The operator
+  combines advection, stretching and the Neumann rapid pressure. It was evolved exactly against inviscid
+  Orr-Sommerfeld/Squire. The difference is 7e-5 / 7e-4 at n = 96 and 4e-6 / 4e-5 at n = 128, on amplitudes 50 / 24.
+  The divergence after evolution is 6e-4 -> 6e-5 of |u|, and v = 0 at the walls to 1e-13.
+
+Not yet coded:
+- the assembled transfer T (114)-(115);
+- Sigma^(L) (110)-(111), H (112), and the sheared-derivative form of Sigma^(S) (140).
+
+Their tests are:
+- energy conservation of the assembled T on random fields;
+- the channel code reproducing K_o = 1.73 far from the wall;
+- the homogeneous-shear LRA limit (150)-(153).
+
+These are the pieces that carry the new physics, and assembling them is a separate, larger job.
