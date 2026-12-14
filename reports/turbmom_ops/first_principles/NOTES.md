@@ -839,7 +839,7 @@ Same evolved state, triad quadrature (8,16), 4 angles (φ = 0, π/4, π/2, 3π/4
 |---|---|---|
 | as solved, C1 continuation below ξ_min | 0.31, —, 13.3, — | +0.32 (16 angles) |
 | `below = "zero"` | 0.28, 0.40, 0.68, 0.40 | +0.135 |
-| zero below, and r windowed by tanh((s − ln 0.02)/0.7) | 0.21, 0.21, −0.46, 0.21 | +0.03 (4 angles; 16-angle check running) |
+| zero below, and r windowed by tanh((s − ln 0.02)/0.7) | 0.21, 0.21, −0.46, 0.21 | +0.03 (4 angles); **−0.016 (16 angles)** |
 
 Reading: the creation sits in the near-cut layer that the solve builds at the bottom nodes. Proposed mechanism (to be put on paper, not yet tested): for ξ < 1/Λ the eddies that should damp mode k at that height are the local ones, |m| ~ 1/y, i.e. |m|/|k| ~ 1/ξ > Λ, so the frame-invariant cut removes them; A7 only replaces scales with |m| y > ξ_max. The k-mode therefore has no eddy damping near the wall, piles up energy in a layer of width ~Δs at node 0, and the sharp layer is then mis-resolved in the shifted frames of a triad (window and interpolation mismatch), which shows up as non-conservation. If so the missing piece is the nonlocal (|p| ≫ |k|) part of the same A6 closure, which can be taken in its asymptotic eddy-viscosity form, computed from the table rather than assumed.
 
