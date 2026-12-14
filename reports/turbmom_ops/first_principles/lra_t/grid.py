@@ -62,3 +62,16 @@ class HalfLine:
     def scale_matrix(self, c, tail=None):
         """Matrix S with (S f)_i = f(c xi_i): the self-similar rescaling."""
         return self.interp_matrix(c * self.xi, tail)
+
+
+def cheb_filter_matrix(grid, order=16, alpha=36.0):
+    """Nodal exponential filter sigma(j) = exp(-alpha (j/N)^order) on the Chebyshev coefficients of the full
+    Gauss-Lobatto set (the dropped x = 1 node carries 0). n x n on the kept nodes. A grid-scale (aliasing) control:
+    it leaves resolved functions unchanged to spectral accuracy and vanishes as N grows."""
+    N = grid.n                                          # kept nodes j = 0..N-1; full set has N+1 points
+    j = np.arange(N + 1)
+    T = np.cos(np.outer(np.pi * j / N, j))              # T_m(x_j) up to the sign convention x_j = -cos(pi j / N)
+    T = T * ((-1.0) ** j)[None, :]                       # T_m(-cos t) = (-1)^m cos(m t)
+    sig = np.exp(-alpha * (j / N) ** order)
+    F = T @ np.diag(sig) @ np.linalg.inv(T)
+    return F[:N, :N]

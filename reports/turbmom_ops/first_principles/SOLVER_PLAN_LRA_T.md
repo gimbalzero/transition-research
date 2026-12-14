@@ -75,4 +75,19 @@ commitment.**
   it is 0.058 s, so about 5 minutes per T sweep at the first-pass alpha grid. fp49 reproduces unchanged.
 - Alpha-quadrature (lra_t/quad.py, fp51): the half-plane p.k < 1/2 with both orders, polar Gauss-Legendre in psi and
   ln rho, two arcs.
-- Next: the response terms S1-S5 and M (module 4-5); the response terms S1-S5 and M (module 4-5); then the freeze.
+- S1 on the wall grid (fp52): PASS.
+  - The pairing identity holds to 5e-16.
+  - The homogeneous-limit error falls as sigma^-2.
+- The triad homogeneous limit (fp57): PASS. Noise and damping match the 3D single-triad formulas as the window grows.
+- Galilean invariance (fp56): PASS, after the table-convention fix (output-side phase only).
+- Channel kappa target (fp53): 0.382 (0.380-0.392) at Re_tau = 4179.
+- Rival (a) as frozen in 8.9: FAIL. The shear term in X makes the response grow (fp55; A1).
+- Rival (a'), YIK-type: blocked by near-wall resolution (DERIV 8.10).
+  - The near-wall rows lose their damping eddies.
+  - Grid-scale growing directions at xi_1 have rates ~ 1/xi_1.
+- Next (paper first):
+  - the sub-grid asymptotic closure for |q| > 1/xi_1 on the near-wall rows;
+  - a similarity-preserving treatment of the wall singularity;
+  - the K_o limit;
+  - then the freeze of (a').
+- Superseded plan line: "the response terms S1-S5 and M (module 4-5); the response terms S1-S5 and M (module 4-5); then the freeze.

@@ -1,8 +1,11 @@
 # Derivation (paper only): the displaced-particle closure for the channel log layer (LRA-T)
 
-**Status: judge DERIVATION verdict FAIL (2026-12-14, `../judge/fp_DERIV_LRA_T_derivation.md`); under revision.
-Sections 1-7 are kept as written. Section 8 records what stands, what was overclaimed, and the revised starting
-point.**
+**Status (2026-12-14):**
+- The first judge verdict was FAIL; the re-review of 8.9 was PASS WITH CONDITIONS
+  (`../judge/fp_DERIV_LRA_T_rereview_8_9.md`).
+- The 8.9 freeze, rival (a), FAILS by its own no-fixed-point clause: A1 breaks under shear (8.10).
+- Rival (a'), the YIK-type form, is not frozen. Its solve is blocked by near-wall resolution (8.10).
+- No kappa has been evaluated.
 
 Owner sandbox, first_principles. Screen-grade. Written 2026-12-14. No solve has been run on it. The owner's rule
 (2026-12-13): no long simulation until the paper is complete end to end; only checks of seconds to minutes.
@@ -397,3 +400,44 @@ disclosed.
 4. The omitted 8.6 terms.
 5. Angle resolution: fp51 showed that the alpha-quadrature needs psi points well above the angular harmonic content
    of the tables.
+
+### 8.10 Outcome of the 8.9 freeze, and the state of rival (a') (2026-12-14; no kappa evaluated by any run)
+**Rival (a) as frozen: FAIL, by the 8.9 clause "no realisable nontrivial fixed point".**
+- The response equation with the frozen shear term in X has exponentially growing solutions for streamwise-varying
+  modes. At the frozen coarse numerics, from the initial tables, max|G| reaches 4.6e27 at tau = 2.24 for theta = 0
+  (fp55). With no shear term, G stays bounded (4.0) at theta = 0.
+- Named assumption: **A1**. Under mean shear <X_1 u> contains U' tau int_0^tau Q_2i, which grows without bound in tau,
+  and the part of S1 it feeds has indefinite sign. The second-order truncation in X is therefore not uniformly valid in
+  tau once S tau > 1.
+- The Eulerian-frame form of the same drift grows faster (fp55).
+- Shown on the initial tables and argued structurally. It is not shown at a fixed point, since none exists to iterate
+  to.
+
+**Bug found and fixed on the way (C3 check, fp56).**
+- The two-sided Lagrangian table convention was neither Galilean invariant nor self-similar.
+- It was replaced by the label-frame form G_L = e^{i c U(y) tau} G_eul.
+- fp49, fp54 and fp55 were re-run; their conclusions stand.
+
+**Rival (a'), the YIK-type form (no shear term in X): not frozen, because it cannot yet be run.** Screens at n = 12
+and 16 (mechanics only):
+- The steady solve gives a non-positive R.
+- Backward-Euler marching blows up at the wall rows within a few steps, for every combination tried:
+  - time steps 0.5 and 0.05;
+  - the wall-node limits (lift-up -> -v'(0), U(0) = ln xi_1 - 1);
+  - a larger q-cap with a finer q grid;
+  - a Chebyshev exponential filter.
+- Cause, localised:
+  - The damping operator of the one-time equation has growing directions, max Re eig +14 against a most negative
+    -2.8 at n = 12. Every one of them is concentrated on the first interior node xi_1 with a grid-scale sawtooth,
+    with no weight above xi ~ 0.6.
+  - The operator itself is the correct DIA/LRA damping: its homogeneous limit matches the 3D single-triad formulas,
+    error 2.1e-1, 1.1e-1, 5.6e-2 for sigma = 4, 6, 9 (fp57).
+  - So the growth is a near-wall resolution effect. The rows xi < ~10 xi_1 lose their damping eddies (q ~ 1/y beyond
+    the grid-tied cap), and their growth rates scale like 1/xi_1, getting worse under refinement.
+
+**What is owed before (a') can be frozen (paper first):**
+1. An asymptotic closure for the eddies below the grid (|q| > 1/xi_1) acting on the near-wall rows: the local limit of
+   both the transfer damping/noise and S1. It has to be derived from the same closure, with no new constant, and
+   checked.
+2. A treatment of the inviscid wall singularity (U -> -infinity, U' -> infinity as y -> 0) that keeps similarity.
+3. The isotropic K_o = 1.72 limit (module 3), dropped under the 24-hour limit and still owed.

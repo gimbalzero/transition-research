@@ -1,0 +1,4 @@
+fp57: homogeneous limit of the wall-grid triad (one ordered triad)
+  sigma =   4: rel error noise 2.0e-01   damping 2.1e-01
+  sigma =   6: rel error noise 1.1e-01   damping 1.1e-01
+  sigma =   9: rel error noise 5.4e-02   damping 5.6e-02

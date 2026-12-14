@@ -5,7 +5,7 @@ kappa_of(), which the smoke tests never call."""
 import numpy as np
 from multiprocessing import get_context
 from scipy.linalg import expm
-from .grid import HalfLine
+from .grid import HalfLine, cheb_filter_matrix
 from .ops import Ops
 from .field import Field
 from .assemble import ModeCache
@@ -17,7 +17,7 @@ _ST = {}
 
 class Config:
     def __init__(self, n=24, Nt=8, ntau=8, apsi=16, arho=32, qrho=32, qpsi=16, rho_min=None, rho_cap=None,
-                 sub=4, relax=0.3, procs=4, weight="lag", dt=None, wall="zero"):
+                 sub=4, relax=0.3, procs=4, weight="lag", dt=None, wall="zero", filt=None):
         self.__dict__.update(locals()); del self.__dict__["self"]
 
 
@@ -94,6 +94,13 @@ def iterate(cfg, r, gop, g, tg, its, log=print):
         with get_context("fork").Pool(cfg.procs) as pool:
             out = pool.map(_work, range(cfg.Nt))
         rn = np.array([o[0] for o in out]); gn = np.array([o[1] for o in out])
+        if cfg.filt is not None:            # grid-scale control (fp58): R <- P F R F^+ P^+,  G <- P F G F P
+            F3 = np.kron(np.eye(3), cheb_filter_matrix(g, order=cfg.filt))
+            for j in range(cfg.Nt):
+                P = Ops(g, np.pi * j / cfg.Nt, wall=cfg.wall).P
+                R = P @ F3 @ rn[j] @ F3.conj().T @ P.conj().T
+                rn[j] = 0.5 * (R + R.conj().T)
+                gn[j] = P @ F3 @ gn[j] @ F3 @ P
         dr = np.abs(rn - r).max() / np.abs(rn).max(); dg = np.abs(gn - gop).max() / np.abs(gn).max()
         r = rn if cfg.dt is not None else (1 - cfg.relax) * r + cfg.relax * rn
         gop = (1 - cfg.relax) * gop + cfg.relax * gn
