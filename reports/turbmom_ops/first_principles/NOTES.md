@@ -851,3 +851,11 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   - (a″) UniformLog: 0.86.
 - Those states were not fixed points of any closure. The (a′) march was blowing up, and the (a″) state creates energy (+32% of the noise), is not positive semidefinite at the bottom nodes, and depends on the triad cut that 9.5 now removes. So they are not predictions of the closure. Still, the numbers have been seen. The judge is to be told of this at the DERIVATION call, and the freeze must state it.
 - From now on no script prints P_tot or any quantity proportional to I. The A7 sink uses P_tot internally only. The energy-budget checks report T and the sink as fractions of the noise, never against P.
+
+## 2026-12-14 10:06 UTC: (a″) uncut smoke (screen-grade, κ and P blind)
+
+`a6x.py 32 8 0.5 48 0.2 30 0.01`: UniformLog n = 32, ξ ∈ [0.01, 30], below = "zero", no triad cut (radial quadrature 48 Gauss nodes over |p| ∈ [1/3000, 3000]), A7 C_s = 0.2, relaxation 0.5, Nt = 4. 11 min per iteration.
+- B stable at every iteration (max Re −0.09 to −0.30). R positive semidefinite (min eig ~ −3e-16, min diagonal 0).
+- The bottom pile-up is gone: uu and ww at the bottom node are 0.005-0.09 against 24 with the cut.
+- Not converged after 8 iterations (dr 0.98 → 0.10). μ at φ = 0 still rising (1.26 → 6.4). E rising (2.0 → 5.4).
+- Net transfer still positive and rising (T +0.02 → +0.11); the sink is −0.08. Its size against the noise and its location in height are being measured (`tprof.py`).
