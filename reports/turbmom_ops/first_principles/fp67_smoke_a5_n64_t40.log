@@ -3,3 +3,4 @@ commit 1758e76; cmd: ../../../.venv/bin/python fp67_a6m_solve.py 64 80 1.0 96 0.
    step picard; g solve 0 its (change 2e-01); g half-life [3.523 3.523 3.775 4.045 4.236 4.045 3.775 3.523]; g at s_max 0.0e+00; A7 share of eta(inf) [-0. -0. -0. -0. -0. -0. -0. -0.]
 it  0: dr 3.62e-01 maxRe(B) -6.91e-01 min eig -5.6e-16 T/noise +0.0606 sink/noise +0.0000 [742s]
    operator memory: max m 1.0011; max |m(TMAX)| 5.1e-04; int m per angle [4.261 4.373 4.699 5.103 5.464 5.103 4.699 4.373]; min theta S1 nodes +8.30e-04, transfer nodes +8.12e-04
+resumed from smoke_a5_n64_t40_ckpt.npz at it 1

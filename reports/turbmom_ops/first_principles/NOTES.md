@@ -1254,3 +1254,8 @@ Each item gets an exact property, a rule written first, and a run of at most abo
 - tools/run_resumable.sh: the provenance env list now includes MEMFORM, TMAX5, NSTEP5, LIFTUP, WEIGHT, NTAU, ANGLES,
   XMAX and others. The a⁵ helper logs lack MEMFORM in their first line; their outputs ("operator memory") show it was
   set.
+- 06:35 UTC: a⁵ n64 at TMAX5 40 (local; resumed from its checkpoint after a container restart, launcher "resume").
+  - Iteration 1: |m(40)| ≤ 5.1e-4, within the 1e-2 rule. The tail flag of the TMAX5 = 20 smokes is gone at the longer
+    window.
+  - max m 1.0011; θ_min +8.3e-4 (S1 nodes) and +8.1e-4 (transfer nodes).
+  - Screen-grade.
