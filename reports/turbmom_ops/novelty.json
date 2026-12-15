@@ -895,6 +895,22 @@
    "difference": "inner branch algebraic and bit-identical in every parallel wall flow, no wall-distance switch; S-A precedent: an advected one-equation scale gets the wake and misses the jets",
    "report": "reports/turbmom_ops/prior_art_reports/transported_scale_hybrid_before.md",
    "second_check": null
+  },
+  {
+   "item": "LRA-T operator triad, checked realisability (a⁸)",
+   "kind": "idea",
+   "title": "Full-operator one-time LRA triad in wall turbulence with realisability checked each iteration rather than constructed (before any code)",
+   "stage": "before",
+   "date": "2026-12-15",
+   "commit": "8eb555a",
+   "rating": "N2",
+   "confidence": "medium",
+   "depth": "shallow",
+   "read_in_full": 0,
+   "nearest": "Frederiksen and O'Kane MIC (X=0,1) variants 2019-2023: inhomogeneous Markovian closures not guaranteed realisable, checked against DNS",
+   "difference": "operator (non-normal, lift-up) LRA response legs in a one-time wall-turbulence triad with per-iteration realisability check",
+   "report": "reports/turbmom_ops/prior_art_reports/lra_t_optriad_checked_before.md",
+   "second_check": null
   }
  ],
  "owed": [

@@ -514,3 +514,9 @@ inhomogeneous wall LRA. N1, medium confidence, shallow.
 - The parts are published: two-layer models, the BSL/SST blend, the k-kL length cap, and S-A's wall-distance destruction.
 - Yoder et al. 2013 Table 2: S-A gets the wake right and misses the jets (plane 0.157, round 0.248), with one constant set. This is the published precedent for an advected one-equation scale (N0 for that sub-statement).
 - No hybrid found that keeps an algebraic length bit-identical in every parallel wall flow. N2, low confidence, shallow search.
+
+**LRA-T operator triad with checked realisability BEFORE (DERIV_LRA_T 9.21-9.22).** [Prior-art report](prior_art_reports/lra_t_optriad_checked_before.md).
+- Quasi-Lagrangian closures are not guaranteed realisable (Frederiksen, Kitsios & O'Kane 2024, p. 19). No proof either way was found for the stationary LRA.
+- Checking realisability rather than constructing it is published practice: EDQNM with waves, the MIC variants (N1). Known failures: quasi-normal (Ogura 1963), EDQNM with waves.
+- A realisable auxiliary-OU embedding of a matrix memory exists outside turbulence (Ceriotti et al. 2010). This is option 2, N2.
+- Overall N2, medium confidence, shallow search.
