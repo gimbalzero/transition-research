@@ -1,6 +1,8 @@
 """fp93c (DERIV_LRA_T 9.22.7, check D11): bit-identical checkpoint resume of fp67 MEMFORM=optriad (rival a8).
-Code smoke from the converged a5 n48 state (states_a6/smoke_a5_n48_run.npz), reduced alpha quadrature (NR 16, NPSI 4),
-NT 8, TMAX5 40, NSTEP5 2000, NTAU 12, SBP4 A7, Galerkin L, shear weight.  (Amended 16:15 UTC before any D11 result:
+Code smoke from the converged a5 n48 state (states_a6/smoke_a5_n48_run.npz), production quadrature (NR 96, NPSI 8;
+second amendment 17:10 UTC, before any D11 result: with the reduced NR 16 / NPSI 4 the cross-form GMRES converged too
+slowly, iteration 0 not done after 55 min, while at full quadrature one angle solves in 7 s, fp93f), NT 8, TMAX5 40,
+NSTEP5 2000, NTAU 16, SBP4 A7, Galerkin L, shear weight.  (Amended 16:15 UTC before any D11 result:
 the n24 start of the first version blows up in the response, max m 190, as 9.17 found at n24, and its cross solve did
 not finish; nothing is read from that.)
 Run A: 2 iterations uninterrupted (CKPT=1).  Run B: 1 iteration (CKPT=1, which writes the checkpoint after it 0), then
@@ -13,11 +15,11 @@ import os, re, subprocess, sys, tempfile
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); py = sys.executable
 tmp = tempfile.mkdtemp(prefix="fp93c_")
-env0 = dict(os.environ, NT="8", NPSI="4", NWORK="4", G7FORM="sbp4", LFORM="galerkin", SHEAR="1", TMAX5="40",
-            NSTEP5="2000", NTAU="12", MEMFORM="optriad", CKPT="1", NOARPACK="1", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
+env0 = dict(os.environ, NT="8", NPSI="8", NWORK="4", G7FORM="sbp4", LFORM="galerkin", SHEAR="1", TMAX5="40",
+            NSTEP5="2000", NTAU="16", MEMFORM="optriad", CKPT="1", NOARPACK="1", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
             MKL_NUM_THREADS="1")
 env0.pop("RESUME", None)
-cmd = lambda its: [py, os.path.join(HERE, "fp67_a6m_solve.py"), "48", str(its), "1.0", "16", "0.256", "30", "0.01",
+cmd = lambda its: [py, os.path.join(HERE, "fp67_a6m_solve.py"), "48", str(its), "1.0", "96", "0.256", "30", "0.01",
                    os.path.join(HERE, "states_a6", "smoke_a5_n48_run.npz")]
 run = lambda its, out, **kw: subprocess.run(cmd(its), cwd=HERE, env=dict(env0, OUT=out, **kw), capture_output=True, text=True)
 strip = lambda s: [re.sub(r"\[\d+s\]", "", l).rstrip() for l in s.splitlines() if not l.startswith("resumed from")]
