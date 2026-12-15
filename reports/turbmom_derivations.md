@@ -7987,7 +7987,7 @@ starting profile. It develops within the first 75 units, about 6 δ₉₉.
   which no local closure could follow.
 
 
-## D70 (2026-12-15). What the Principle (and S-A) lack under APG at the early ramp: (i) the near-wall length and (ii) a second quantity Z (history, local or target; open). Paper first. Status: revision 1.1 (2026-12-15) after judge DERIVATION report 2 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation_rev1.md`): its findings 4, 6 and 7 are fixed here; T2's design (its findings 1–3 and 5) is ON HOLD pending a discriminator DESIGN pass and will be frozen as rev 2. T2 must not be run as written. Earlier status: revision 1 (2026-12-15) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation.md`). T1 is WITHDRAWN as a blind test (D67's collapse log already shows most of it) and replaced by T2, a held-out discriminator on data this line has not run anything on (§8). Data-dependent statements are moved out of "exact"; the lag exclusion is restricted to a lag of l; Z1 is relabelled local, not history; a fourth rival (Z0, the LES out of equilibrium at x < 700) is added; the x = 600 deficit is shared with S-A. Original status: PAPER, for the judge (DERIVATION). No law is proposed for the solver. Two candidate families are excluded: (A) the ℓ_U-resilient inner length (a stress factor in the edge cap) on an a-priori data evaluation, SEEN and screen-grade; (B) history as a relaxation toward the Principle's own equilibrium, on paper given D69 and R48. What survives: the missing ingredient is a state variable that separates the early ramp (x = 600) from x ≥ 1500 at the same local stress profile. One data-only assumption test (T1, ledger #86) is frozen with a blind prediction. It runs only after the judge. All numbers use F8 (`apg_clip`, R115). Research session `claude/principle-jets-derivation`.
+## D70 (2026-12-15). What the Principle (and S-A) lack under APG at the early ramp: (i) the near-wall length and (ii) a second quantity Z (history, local or target; open). Paper first. Status: revision 2 (2026-12-15): T2 (§8) is SUPERSEDED by T2′ (§9), frozen from the discriminator DESIGN `reports/turbmom_ops/discriminator/D70_design.md` (dcbc892) with disclosed tightenings; the claims "fine at x ≥ 1500" and the large-local-β refutation are restated as march-length-confounded (§9.1). Nothing is run before the judge. Earlier status: revision 1.1 (2026-12-15) after judge DERIVATION report 2 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation_rev1.md`): its findings 4, 6 and 7 are fixed here; T2's design (its findings 1–3 and 5) is ON HOLD pending a discriminator DESIGN pass and will be frozen as rev 2. T2 must not be run as written. Earlier status: revision 1 (2026-12-15) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation.md`). T1 is WITHDRAWN as a blind test (D67's collapse log already shows most of it) and replaced by T2, a held-out discriminator on data this line has not run anything on (§8). Data-dependent statements are moved out of "exact"; the lag exclusion is restricted to a lag of l; Z1 is relabelled local, not history; a fourth rival (Z0, the LES out of equilibrium at x < 700) is added; the x = 600 deficit is shared with S-A. Original status: PAPER, for the judge (DERIVATION). No law is proposed for the solver. Two candidate families are excluded: (A) the ℓ_U-resilient inner length (a stress factor in the edge cap) on an a-priori data evaluation, SEEN and screen-grade; (B) history as a relaxation toward the Principle's own equilibrium, on paper given D69 and R48. What survives: the missing ingredient is a state variable that separates the early ramp (x = 600) from x ≥ 1500 at the same local stress profile. One data-only assumption test (T1, ledger #86) is frozen with a blind prediction. It runs only after the judge. All numbers use F8 (`apg_clip`, R115). Research session `claude/principle-jets-derivation`.
 
 Prior art (BEFORE): `reports/turbmom_ops/prior_art_reports/d70_apg_inner_length_history_before.md`, rated N1.
 - (i) is Galbraith, Sjolander & Head 1977 (l = κyD√τ⁺), with Granville 1989, Conley & Leonard 1994 (G₃) and Bi 2026.
@@ -8271,7 +8271,7 @@ same construction as D69):
 
 Columns exist only for x/Y ≥ −4. Coleman's inflow generation was not checked.
 
-**[ON HOLD, rev 1.1]** The rivals' predictions, the Z_off source, the band and the verdict rule below fail judge
+**[SUPERSEDED by T2′, §9 (rev 2)]** **[ON HOLD, rev 1.1]** The rivals' predictions, the Z_off source, the band and the verdict rule below fail judge
 report 2 (findings 1–3, 5: the verdict cannot support Z0 or Z1; `turbmom_r115_rescore.log` has no ZPG rows; Z0's
 all-N row is not derived; Z1 needs β at CA-r, which is near ZPG; "rising" has no threshold). They are kept for the
 record and will be replaced in rev 2 after the discriminator DESIGN pass. Not to be run.
@@ -8306,3 +8306,158 @@ record and will be replaced in rev 2 after the discriminator DESIGN pass. Not to
 - #88's numbers are corrected: −2.1…+3.8 at x = 600; 6.7–41.1 overshoot.
 - #89 is restricted to a lag of l.
 - #90 is new: T2's rivals Z0–Z3.
+
+### 9. Revision 2: T2′, frozen from the discriminator DESIGN (dcbc892). Not run before the judge.
+
+#### 9.1 Restatements forced by a seen fact (design's KEY SEEN FACT)
+
+`validation/turbmom_apg_bl_x0900.log` (d8fec90; older capped Principle, before F8) starts the march at x = 900. About
+8 δ₉₉ later (x = 1200), on plateau or falling β at Re_θ ≈ 2050–2670, the errors are already low:
+- S-A: −8.5% to −13.1%;
+- the capped Principle: −17% to −41%.
+
+Consequences for this entry:
+- **"Fine at x ≥ 1500" is withdrawn as a general statement.** It holds only for marches started at x ≈ 347, about 50+
+  δ₉₉ upstream. "Deficit at x = 600" comes from short relaxations (D69: within about 6 δ₉₉ of any start). The contrast
+  between x = 600 and x ≥ 1500 that §1, §3 and §5 use therefore mixes march length with the rivals.
+- **§3 (family A).** The needed exponents (0.42–0.58 at x = 600 against ≤ 0.235 at x ≥ 1500) are computed against
+  scored errors of marches started at 347. They differ in distance from the start as well as in x, so the
+  non-overlap may be partly a march-length effect. Family A stays disfavoured at screen grade for *the scored rows*.
+  It is not shown to fail for a march-length-matched comparison.
+- **§8, "a rival 'large local β' is already refuted by Bobke (m18n x 1500, β 4.25, +2.4)" is WITHDRAWN.** That cell is a
+  long-march cell. A start-relaxation dip set by the local β (Z7 below) is not refuted by it, and the x0900 log fits Z7.
+- E1–E3 (algebra) and the l-lag exclusion (§4, given D69 and R48) are unaffected. The x = 600 deficit is still shared
+  with S-A.
+
+#### 9.2 Rivals (the design's, unchanged)
+
+- **Z0t:** a Bobke trip/inflow artefact, with the memory counted from the trip.
+- **Z0g:** the same artefact behind any inflow, with a memory of at least 32 δ.
+- **Z1:** E = F(β, Re_θ), a local function, vanishing at Re_θ ≳ 2400.
+- **Z2s:** rising β with a 6 δ memory, E ≈ −27·Δβ₆, where Δβ₆ = β(x) − β(x − 6δ₉₉(x)). It already misses b1n x₀ = 523
+  in D69: −5.5 predicted against about −13 seen. Z3 (outer-stress lag) predicts the same as Z2s on every row.
+- **Z5:** a baseline artefact. Any 6 δ relaxation from a measured state dips low, ZPG included. The scorecard ZPG
+  offsets come from long marches, so they hide it.
+- **Z7:** a start-relaxation dip set by the local β, at any Re_θ and any history.
+- **Z4:** numerical (grid, step, start state). Handled by the controls, not predicted.
+
+#### 9.3 Construction M(D, x₀) (frozen; script `validation/turbmom_d70_t2p.py`, written after the judge)
+
+**Start profile:**
+- u = min(U_D(y, x₀), U_e(x₀));
+- σ₀ = max(−uv, 0); l₀ = √σ₀/(dU/dy); ν_t0 = −uv/(dU/dy);
+- all set to 0 for y > 1.3 δ₉₉(x₀);
+- grid: `bl.make_grid` with ymax = 77 δ₉₉(x₀), which is Bobke's 4e5 ν.
+- The code is `scorecard._apg_inflow` with x₀ and the dataset as parameters.
+
+**March**, with the dataset's own U_e(x):
+- Principle: the scorecard sigma path (`SG.march` with `_inflow_kw(m, σ₀, l₀)`).
+- S-A: `bl.march`, nu_inf 3, dx_frac 0.005.
+- k-ω 2006 with the same construction, reported only, never in a verdict.
+
+**End and error:**
+- x_end = x₀ + 6 δ₉₉(x₀), except where §9.4 names the end.
+- Δ = 100(C_f,model/C_f,target − 1) at x_end, both C_f on the local U_e.
+- Coleman uses δ₉₉.₅ and C_f/Ũ_e², with x_end ≤ x_sep − 0.5 δ₉₉.₅(x₀) and x_sep = −1.439 (Case C).
+
+**Excess:** E = Δ − Z_off6(model, Re_θ,t(x_end)). Z_off6 comes from R0 in the same run, not from any earlier log.
+
+**Classes:**
+- **D** if E ≤ −6 − u_x − 3σ_t.
+- **N** if E > −3 + u_x + 3σ_t (an overshoot counts as N).
+- **I** otherwise.
+- σ_t is the rms residual of the target C_f about a quadratic fit over [x₀, x_end], in points (per cent of the target).
+- u_x = |hold − ln-linear| extrapolation of Z_off6. It is 0 inside R0's range.
+
+#### 9.4 Runs
+
+- **R0, baseline (also the Z5 test).** ZPG M from the Schlatter–Örlü DNS (`data/bl_dns`) at Re_θ 670, 1000, 1410, 2000
+  and 3030, and from the Eitel-Amor LES (`data/bl_zpg_les_eitelamor2014`) at 1376, 2241, 3739, 5095, 6381, 7001 and 8183.
+  - The target Re_θ,t solves ∫2/c_f,t dR = Δx/ν, with c_f,t ln-interpolated between the dataset's own stations.
+  - Z_off6 is the mean of DNS and LES. Where they differ by more than 2 points, Z_off6 is undefined there, and every
+    cell that needs it is I.
+  - The Z5 flag is Y when Z_off6 ≤ (long-march offset − 6) at both Re_θ 1000 and 1410. The long-march offsets are
+    Principle −6.28/−5.34 and S-A −7.00/−4.37 (`turbmom_r106_R0.log`, `turbmom_r113_rescore.log`; SEEN).
+- **R1:** Bobke b1n and m18n at x₀ = 200.7 (β about 0.1–0.24, Re_θ about 490–505, 0–6 δ from the first station).
+- **R2:** b1n and m18n at x₀ = 600.6, ending at 718 and 734.
+  - b1n: Δβ₆ 0.09, Re_θ 1325. m18n: Δβ₆ 1.23, Re_θ 1578.
+  - The two starts are at equal distance from the inflow.
+- **R3:** Rkein, both ending on profile stations:
+  - r91: 91.125 → 178.875 (Δβ₆ 0.33, Re_θ 4499, 14 δ from the inflow);
+  - p179: 178.875 → 310.0 (Δβ₆ 0.06, Re_θ 5503, 21 δ).
+- **R4:** Coleman C at x₀ = −4.0, ending at −1.636 (Re_θ 4353 → about 8500; rising toward separation; 43–48 δ from the
+  inflow).
+- **R5:** b1n and m18n at x₀ = 1500.
+
+#### 9.5 Blind predicted classes (the design's table, frozen)
+
+Columns: R0 flag | R1 b1n, m18n | R2 b1n, m18n | R3 r91, p179 | R4 | R5 b1n, m18n.
+
+| Rival | R0 | R1 | R2 | R3 | R4 | R5 |
+|---|---|---|---|---|---|---|
+| Z0t | N | D,D | D,D | N,N | N | N,N |
+| Z0g | N | D,D | D,D | D,D | ? | N,N |
+| Z1 | N | N,N | D,D | N,N | N | N,N |
+| Z2s/Z3 | N | N,N | N,D | D,N | D | N,N |
+| Z7 | N | N,N | D,D | D,D | D | D,D |
+| Z5 | Y | N,N | N,N | N,N | N | N,N |
+
+Expected magnitudes (from the SEEN calibration, each about ±4; reported against, not used in the verdict):
+- Z0 at R1: about −13 or lower, with b1n and m18n within 3 of each other.
+- Z1 or Z7 at R2: b1n −8 to −13; m18n (Principle) −15 to −25.
+- Z2s: r91 about −9; R2 m18n about −33 ± 8.
+- Z7 at R5: −8 to −12.
+
+#### 9.6 Verdict, per model (Principle and S-A separately)
+
+- **Cells.** The 10 cells are the R0 flag plus the 9 cells of R1–R5.
+  - A "?" cell is never a miss.
+  - An I or UNRESOLVED cell is never a miss and does not count as classified.
+- **Fewer than 5 classified cells:** NO VERDICT.
+- **Exactly one rival with zero misses:** SUPPORTED.
+- **No rival with zero misses:** NEGATIVE (none of the listed rivals, as stated).
+- **Two or more rivals with zero misses:** UNSEPARATED. The cells that came out I are named.
+- A shared verdict needs both models to give it.
+
+#### 9.7 Controls
+
+- **C1.** M at x₀ = 347 reproduces the R115 F8 cells to within 0.01 points. If not, T2′ is not run further, and the
+  construction is fixed and re-frozen.
+- **C2.** The start profile's own C_f is within 1% of the target at x₀. Otherwise the row is UNRESOLVED.
+- **C3.** dx/2 and 2n (grid points) agree within 2% of C_f. Otherwise the row is UNRESOLVED.
+- No solver change. Parallel flows stay bit-identical, since no rule is changed.
+
+#### 9.8 What T2′ cannot decide (residual ambiguities, stated before the run)
+
+- **Z2s against Z3.** They predict the same class on every row. Separating them needs the outer/inner stress split at
+  x_end against the LES profiles.
+- **A rising-β memory longer than about 15 δ is collinear with Z7 and Z0g** on all committed data, because every APG
+  set starts near its inflow. Separating it needs a low-Re constant-β APG DNS with an APG inflow. None is committed.
+- **Z0t against an LES subgrid bias at Re_θ < 700.** No committed ZPG LES lies below Re_θ 1376.
+- **Not checked by the design:** the Bobke trip location; Coleman's inflow method; whether the x0900 S-A equals
+  today's S-A; Coleman's β and its Δβ₆; whether the ZPG profiles support ν_t0.
+
+#### 9.9 Changes to the design, disclosed
+
+1. **Z5 row.** The design gives Z5's row as "Y | all N". It is written out cell by cell in §9.5. No change of content.
+2. **The cell count** is made explicit: 10 cells, "?" never a miss, I and UNRESOLVED neither a miss nor classified.
+   The design's "fewer than 5 classified cells" is kept.
+3. **Undefined Z_off6.** Where DNS and LES differ by more than 2 points, Z_off6 is undefined, and every dependent cell
+   is I. The design says "the cell is I"; this applies it to every APG cell whose Re_θ,t interpolates through such a
+   point.
+4. **C1 failure.** A C1 failure stops the run and needs a re-freeze. The design gives no consequence.
+5. **k-ω 2006** is reported, never in a verdict, as the design says.
+6. **The script name** is fixed: `validation/turbmom_d70_t2p.py`.
+
+No row, threshold, prediction or rival is changed.
+
+#### 9.10 Exposure (in addition to §8)
+
+- This line has now read the design report, which quotes the layout of Bobke, Rkein and Coleman A/C, the x0900 log
+  numbers, and the ZPG long-march offsets.
+- This line has not read the x0900 log itself, or any Rkein or Coleman model output.
+- The Coleman C_f column is not printed.
+
+#### 9.11 Ledger
+
+#90 is replaced by the design's rivals: Z0t, Z0g, Z1, Z2s/Z3, Z5, Z7 and Z4. T2′ is frozen, not run.
