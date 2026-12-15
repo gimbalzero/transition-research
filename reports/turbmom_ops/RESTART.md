@@ -31,6 +31,12 @@ Read this to resume the research from where it stands. The parent session update
   - the launcher records MEMFORM, TMAX5 and NSTEP5.
 - **Audit item 8:** a⁗ n32 against n48 shows a shape DEFECT of 0.27 at ξ 8.2. Shape convergence must be shown n48 → n64
   → n80 on a⁵ (fp87 takes any two states).
+- **Baseline verification launched (06:24 UTC, owner request).** Helper session_017M8mhuPPNrRh5ELoMPHwVX, branch
+  claude/baseline-verification.
+  - Task: check the scorecard's S-A and k-ω 2006 against published values (Wilcox 2006/2008, Spalart & Allmaras 1994,
+    NASA TMR), with the pass criteria frozen before any run.
+  - Outcome: whether the 26% and 21% reflect the models or our implementations.
+  - It changes no defaults and does not rescore; the coordinator decides.
 - **Still owed:**
   - the a″ fine pass and the formal a″ verdict (helper fine);
   - audit item 7 (fp73) on a⁵ states;
