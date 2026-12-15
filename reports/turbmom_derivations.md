@@ -7900,3 +7900,51 @@ C_f error (%) against the LES:
 
 **verify_logs.** D63 `turbmom_d63_komega_edge.py`: OK (about 50 minutes). D68: running; its result follows.
 
+
+## D69 (2026-12-15). Why does every APG cell at x = 600 fail in every column? Rival explanations and a frozen minute-scale diagnostic. Status: PREDICTION (this commit, before the run). All marches use F8 (`apg_clip`). Research session `claude/principle-jets-derivation`.
+
+### 1. Question and ledger assumption
+
+At F8 (R115), every APG cell at x = 600 fails in every column, at −10.5 to −26.3%. The march starts at x ≈ 347 (253
+LES units upstream) from the LES velocity profile. Each closure's turbulence state starts either from the LES stress
+(σ, l or ν_t taken from the LES uv) or, for the Principle, from local equilibrium on the LES u.
+
+**Ledger #85 (tested):** "inflow development: starting the march at x ≈ 347 from the LES u (with σ/l/ν_t from the
+LES stress, or at local equilibrium) does not bias C_f at x = 600".
+
+### 2. Rival explanations
+
+- **R1, inflow-state non-equilibrium.** The LES state near x ≈ 347 is still developing from the LES's own
+  inflow/trip; β is rising there (+0.5 to +1.4 over the last 200 units, diagnostic). A closure started from it
+  relaxes over a development length, and x = 600 lies inside that transient.
+  - Signature: the x = 600 error depends on where the march starts. Starting closer to x = 600 shrinks it.
+  - The error at a fixed distance downstream of the start is similar whatever the start.
+- **R2, model physics.** The closures' response to the local APG state is wrong where β changes fast.
+  - Signature: the x = 600 error does not depend on the start position (at most a few points).
+- **R3, the LES C_f near its own inflow.** The target itself is inconsistent there, for example from the LES's inflow
+  development or its C_f definition.
+  - Signature: the LES's own momentum integral does not close at x ≈ 600:
+    C_f/2 ≠ dθ/dx + (H + 2)(θ/U_e) dU_e/dx, beyond its closure elsewhere.
+
+### 3. Frozen diagnostic (`validation/turbmom_d69_x600.py`)
+
+- **(a) Start-position test.** Build the F8 inflow at the LES profile stations nearest x₀ = 347, 450 and 525, with
+  the same construction as `scorecard._apg_inflow` and clip on, and the start x₀ as a parameter. March to x = 700
+  with the Principle (scorecard sigma path) and with S-A (`bl.march`, dx_frac 0.005, converged per D68 §4). Report
+  the C_f error at x = 600 and at x₀ + 75 (a fixed distance from the start). Cases b1n and m18n.
+- **(b) LES momentum-integral residual.** From the LES scalars (x, θ, δ*, U_e, C_f), compute
+  r(x) = [dθ/dx + (H + 2)(θ/U_e) dU_e/dx] / (C_f/2) − 1 at x 400–700 and 1400–1600, for all five cases.
+  The integral omits the normal-stress term, so a residual of a few per cent is expected everywhere.
+
+### 4. Prediction (before the run)
+
+- **P1 (R1).** For both models and both cases, the x = 600 error from x₀ = 525 is smaller in magnitude than from
+  x₀ = 347 by ≥ 5 points. The error at x₀ + 75 is negative and of similar size (within 5 points) for the three
+  starts.
+- **P2 (R2 excluded).** Not the case that every start gives the same x = 600 error within 3 points.
+- **P3 (R3).** |r| at x 400–700 is within 10%, like its value at x 1400–1600. So the LES target is self-consistent
+  and R3 is excluded.
+- **Verdict rule:**
+  - P1 holds → #85 refuted (the inflow transient biases x = 600).
+  - The x = 600 error is start-independent → R2.
+  - |r| at 400–700 > 10% while |r| at 1400–1600 < 10% → R3 contributes.
