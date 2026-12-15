@@ -1,0 +1,68 @@
+Baseline verification of the scorecard's S-A and k-omega 2006 code paths against published values
+frozen inventory: reports/turbmom_ops/baseline_verification.md (80038e7); pass: within 2% and R1/R2 within 2%
+R1 = scorecard primary resolution, R2 = x2, R4 = x4 (diagnostic; used when R1/R2 differ > 2%)
+
+1. Free shear spreading rates (k-omega 2006 items restored by Amendment 2; 'diag' rows are setup diagnostics)
+| Item | Model | Quantity | R1 | R2 | R4 | used (pair) | published | source | error | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
+| V1 | S-A | plane jet dy1/2/dx | 0.1434 | 0.1435 | 0.1821 | 0.1435 (R1/R2) | 0.1430 | B97 sec. 8c2 p. 29 | +0.3% | AGREES |
+| V2 | S-A | round jet dy1/2/dx | 0.3738 | 0.2915 | 0.4464 | 0.4464 (none) | 0.2530 | B97 sec. 9c2 p. 33 | +76.4% | NOT CONVERGED (stop test not met: R1,R2,R4) |
+| V3 | S-A | far wake eta_1/2 | 0.5548 | 0.4799 | 0.4054 | 0.4054 (none) | 0.3390 | B97 sec. 10c2 p. 37 | +19.6% | NOT CONVERGED (stop test not met: R1,R2,R4) |
+| V3m | S-A | marched wake S_sc | 0.1189 | 0.1190 | 0.1190 | 0.1190 (R1/R2) | 0.1167 | B97 sec. 10c2 (far wake), S_sc = eta^2 I/2, I = 2.0317 (ours, V3) | +1.9% | AGREES |
+| V4 | S-A | mixing layer r=0, S_B | 0.2477 | 0.2145 | 0.1913 | 0.1913 (none) | 0.107-0.109 | B97 sec. 7, fig. 7.4 (three codes) | +75.5% | NOT CONVERGED |
+| V5 | k-w 2006 | plane jet dy1/2/dx | 0.1069 | 0.1069 | 0.1070 | 0.1069 (R1/R2) | 0.1074 | W08 Table A1 | -0.4% | AGREES (stop test not met: R1,R2) |
+| V6 | k-w 2006 | round jet dy1/2/dx | 0.0913 | 0.0915 | 0.0918 | 0.0915 (R1/R2) | 0.0939 | W08 Table A1 | -2.5% | DISAGREES (-2.5%) (stop test not met: R1,R2) |
+| V7 | k-w 2006 | far wake eta_1/2 | 0.3255 | 0.3255 | 0.3256 | 0.3255 (R1/R2) | 0.3260 | W08 Table A1 | -0.1% | AGREES (stop test not met: R1,R2) |
+| V7m | k-w 2006 | marched wake S_sc | 0.0370 | 0.0370 | - | 0.0370 (R1/R2) | 0.1106 | W08 Table A1 (far wake), S_sc = eta^2 I/2, I = 2.0819 (ours, V7) | -66.6% | DISAGREES (-66.6%) |
+| V8 | k-w 2006 | mixing layer r=0, S_B | 0.2170 | 0.2041 | 0.1901 | 0.1901 (none) | 0.0964 | W08 Table A1 | +97.2% | NOT CONVERGED |
+| V7md | k-w 2006 | diag: marched wake, small omega_inf | 0.1048 | 0.1046 | - | 0.1046 (R1/R2) | 0.1106 | W08 Table A1 (far wake); diagnostic kinf 1e-12, nutinf_rel 1, S_sc = eta^2 I/2, I = 2.0819 (ours, V7) | -5.4% | DISAGREES (-5.4%) |
+| V8d | k-w 2006 | diag: mixing layer, small omega_inf | 0.8593 | 0.6859 | - | 0.6859 (none) | 0.0964 | W08 Table A1; diagnostic kinf 1e-12, nutinf_rel 1 | +611.3% | NOT CONVERGED |
+   'stop test not met' names the levels of the used pair whose similarity solve ended at its iteration cap
+   V1 similarity solves: R1 iters 211 converged True S_drift 1.11e+00; R2 iters 278 converged True S_drift 6.24e-01; R4 iters 4000 converged False S_drift 2.39e-01
+   V2 similarity solves: R1 iters 4000 converged False S_drift 3.72e-01; R2 iters 4000 converged False S_drift 7.60e-01; R4 iters 4000 converged False S_drift 7.58e-01
+   V3 similarity solves: R1 iters 4000 converged False S_drift 8.44e-01 S 0.3108 I 2.0194; R2 iters 4000 converged False S_drift 8.65e-01 S 0.2339 I 2.0317; R4 iters 4000 converged False S_drift 9.16e-01 S 0.1660 I 2.0196
+   V5 similarity solves: R1 iters 3000 converged False S_drift 3.23e-07; R2 iters 3000 converged False S_drift 3.75e-07; R4 iters 3000 converged False S_drift 8.20e-08
+   V6 similarity solves: R1 iters 3000 converged False S_drift 2.59e-07; R2 iters 3000 converged False S_drift 5.97e-08; R4 iters 3000 converged False S_drift 2.90e-08
+   V7 similarity solves: R1 iters 3000 converged False S_drift 4.95e-05 S 0.1103 I 2.0834; R2 iters 3000 converged False S_drift 7.71e-06 S 0.1103 I 2.0819; R4 iters 3000 converged False S_drift 2.57e-06 S 0.1103 I 2.0812
+   V4 mixing layer: R1 scorecard S 0.1533 width ratio 0.8080; R2 scorecard S 0.1298 width ratio 0.8258; R4 scorecard S 0.1141 width ratio 0.8385
+   V8 mixing layer: R1 scorecard S 0.1338 width ratio 0.8108; R2 scorecard S 0.1237 width ratio 0.8249; R4 scorecard S 0.1140 width ratio 0.8335
+   V8d mixing layer: R1 scorecard S 0.5624 width ratio 0.7640; R2 scorecard S 0.4331 width ratio 0.7919
+
+2. ZPG boundary layer C_f against TMR CFL3D (545x385) at Re_theta
+| Item | Model | Re_theta | R1 | R2 | R4 | used (pair) | TMR | error | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| V9 | S-A | 3969 | 3.1576e-3 | 3.0777e-3 | 3.0539e-3 | 3.0539e-3 (R2/R4) | 3.0339e-3 | +0.7% | AGREES |
+| V9 | S-A | 4061 | 3.1483e-3 | 3.0664e-3 | 3.0419e-3 | 3.0419e-3 (R2/R4) | 3.0217e-3 | +0.7% | AGREES |
+| V9 | S-A | 6000 | 3.0091e-3 | 2.8913e-3 | 2.8475e-3 | 2.8475e-3 (R2/R4) | 2.8242e-3 | +0.8% | AGREES |
+| V9 | S-A | 10000 | 2.8757e-3 | 2.7098e-3 | 2.6314e-3 | 2.6314e-3 (none) | 2.5928e-3 | +1.5% | NOT CONVERGED |
+| V9 | S-A | 14000 | 2.8131e-3 | 2.6176e-3 | 2.5130e-3 | 2.5130e-3 (none) | 2.4595e-3 | +2.2% | NOT CONVERGED |
+   V9: TMR turbulent range Re_theta 3955-14050; march ends R1 14102, R2 14100, R4 14100
+| V10 | k-w 2006 | 3969 | 3.1234e-3 | 3.1230e-3 | 3.1228e-3 | 3.1230e-3 (R1/R2) | 3.1013e-3 | +0.7% | AGREES |
+| V10 | k-w 2006 | 4061 | 3.1088e-3 | 3.1084e-3 | 3.1083e-3 | 3.1084e-3 (R1/R2) | 3.0873e-3 | +0.7% | AGREES |
+| V10 | k-w 2006 | 6000 | 2.8749e-3 | 2.8745e-3 | 2.8746e-3 | 2.8745e-3 (R1/R2) | 2.8618e-3 | +0.4% | AGREES |
+| V10 | k-w 2006 | 10000 | 2.6102e-3 | 2.6098e-3 | 2.6097e-3 | 2.6098e-3 (R1/R2) | 2.6033e-3 | +0.2% | AGREES |
+| V10 | k-w 2006 | 14000 | 2.4579e-3 | 2.4575e-3 | 2.4574e-3 | 2.4575e-3 (R1/R2) | 2.4558e-3 | +0.1% | AGREES |
+   V10: TMR turbulent range Re_theta 3009-14387; march ends R1 14404, R2 14402, R4 14400
+
+3. Channel at the TMR 2DFDC Reynolds number (CFL3D 161x513, profile at x = 500)
+| Item | Model | Quantity | R1 | R2 | R4 | used (pair) | TMR | error | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| V11 | S-A | Uc_Ub | 1.0610 | 1.0609 | 1.0609 | 1.0609 (R1/R2) | 1.0610 | -0.0% | AGREES |
+| V11 | S-A | Ucp | 39.0758 | 39.0628 | 39.0597 | 39.0628 (R1/R2) | 38.5904 | +1.2% | AGREES |
+| V11 | S-A | Ubp | 36.8297 | 36.8202 | 36.8179 | 36.8202 (R1/R2) | 36.3730 | +1.2% | AGREES |
+| V11 | S-A | U+(100) | 16.3240 | 16.3212 | 16.3205 | 16.3212 (R1/R2) | 16.0632 | +1.6% | AGREES |
+| V11 | S-A | U+(1000) | 21.8928 | 21.8887 | 21.8877 | 21.8887 (R1/R2) | 21.5836 | +1.4% | AGREES |
+| V11 | S-A | U+(10000) | 27.5049 | 27.4996 | 27.4982 | 27.4996 (R1/R2) | 27.1455 | +1.3% | AGREES |
+| V11 | S-A | U+(100000) | 33.1923 | 33.1854 | 33.1837 | 33.1854 (R1/R2) | 32.7781 | +1.2% | AGREES |
+   V11: TMR Re_tau 1.0604e+06, u_tau(x=500) 0.026507; solver R1 iters 221, R2 iters 207, R4 iters 187
+| V12 | k-w 2006 | Uc_Ub | 1.0548 | 1.0548 | 1.0548 | 1.0548 (R1/R2) | 1.0547 | +0.0% | AGREES |
+| V12 | k-w 2006 | Ucp | 39.6391 | 39.6285 | 39.6258 | 39.6285 (R1/R2) | 39.2493 | +1.0% | AGREES |
+| V12 | k-w 2006 | Ubp | 37.5792 | 37.5694 | 37.5670 | 37.5694 (R1/R2) | 37.2131 | +1.0% | AGREES |
+| V12 | k-w 2006 | U+(100) | 16.4155 | 16.4103 | 16.4091 | 16.4103 (R1/R2) | 16.2176 | +1.2% | AGREES |
+| V12 | k-w 2006 | U+(1000) | 22.4694 | 22.4625 | 22.4608 | 22.4625 (R1/R2) | 22.2409 | +1.0% | AGREES |
+| V12 | k-w 2006 | U+(10000) | 28.2796 | 28.2713 | 28.2693 | 28.2713 (R1/R2) | 28.0046 | +1.0% | AGREES |
+| V12 | k-w 2006 | U+(100000) | 34.1516 | 34.1421 | 34.1397 | 34.1421 (R1/R2) | 33.8233 | +0.9% | AGREES |
+   V12: TMR Re_tau 1.0532e+06, u_tau(x=500) 0.026327; solver R1 iters 716, R2 iters 716, R4 iters 716
+
+4. Verdict count
+   AGREES 26, DISAGREES 3, NOT CONVERGED 7
