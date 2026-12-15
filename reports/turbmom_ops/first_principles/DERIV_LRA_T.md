@@ -1893,3 +1893,662 @@ The cell spacing h = ln(3000)/79 is kept fixed, so a wider window gets more node
 
 **Cost.** At n80 one a⁵ iteration is about 15-25 min on 4 workers, and 7 runs × about 40 iterations is about 70-120
 worker-hours. The helpers run in parallel; a larger machine would shorten this.
+
+### 9.21 The next rival after A6″: the two-time system against a realisable operator Markovian closure (paper; DRAFT 2026-12-15 14:48 UTC; not frozen; κ, I, P_tot and E of no state evaluated)
+**Why.** fp89 phase 2 on the a⁵ n48 state (screen-grade; NOTES 14:35) puts A6″ at 0.26-0.34 for damp and 0.28-0.34
+for F at every angle, about 3× the G2 limit. If G2 fails on n80 as expected, 9.20 freezes neither a⁵ nor a⁶. Under 9.18
+answers item 4, the next rival must restore the Lyapunov structure and F ≥ 0. This entry compares the two named
+candidates on four points, chooses one, and lists the code and the checks. Nothing is run and nothing is frozen.
+
+**Source read for this entry.** Bowman, Krommes & Ottaviani 1993 (BKO93), Sec. III C-F (pp. 12-18: eqs. 58-88), from
+the author PDF in the paper register. Appendices A-C (the conservation proof, Theorems 1 and 4, Lemma 1) were not read.
+The readings below are of the main text only.
+
+#### 9.21.1 What BKO93 actually guarantee (this corrects how 9.18 and 9.20 phrase the requirement)
+- **Realisability is two-time, not equal-time.**
+  - The multi-field RMC writes the two-time covariance of every mode through a modified FD ansatz (eq. 77):
+    C(t,t′) = S R̄(t,t′) S† + h.c.-transpose, with S = C^{1/2}.
+  - The whitened response R̄ obeys ∂R̄ + η̄R̄ = δ (eq. 78), with the clipped generator P(η̄). P keeps the anti-Hermitian
+    part and the non-negative part of the Hermitian part of η̄ (eq. 86f ff.).
+  - The clip makes every correlation leg a positive-semidefinite kernel in species and time (eqs. 80-82). The two-time
+    noise F(t,t̄) is then the correlation of the product process M ψ_P ψ_Q, so it is PSD in species and time (eq. 83).
+  - C_k is the output of the linear response R_k driven by that noise (eq. 84). So C_k ≥ 0 by construction.
+  - The equal-time noise term "F + F†" in the covariance equation (86a) is not claimed to be PSD, and in general it is
+    not.
+- **Lyapunov form.** ∂C + ηC + Cη† = F + F† (86a). η acts from the left, with η_k C_k defined by the Θ contraction (86c).
+- **Which leg is clipped.** In the Θ equation (86e) the k-leg carries the unclipped η_k, and the p and q legs carry the
+  clipped whitened P(η̄).
+  - The response leg of a member is unclipped. It is the same η as in that member's covariance equation, which is what
+    makes eq. 84 hold.
+  - The correlation legs are clipped.
+- **Steady state.** P(η̄_k) = η̄_k if and only if the FD-predicted two-time covariance is PSD (p. 17). At such a state the
+  RMC is the FD (EDQNM) closure with operator legs.
+- **Conservation.** Every quadratic invariant is conserved, because the DIA coupling structure is unchanged (p. 17 d;
+  proof in App. A, not read).
+- **Memory.** The legs are propagators of the Markovian η: exp(−ητ) in a steady state. The RMC is a Markovianised DIA,
+  not a Markovianised LRA. It contains no Lagrangian (S1) response.
+
+**Consequence for the requirement.** 9.18 answers item 4 asks for "Lyapunov structure and F ≥ 0". In BKO93's construction
+the operative condition is that the two-time noise kernel is PSD and the response leg in each member's noise is that
+member's own Lyapunov propagator. Equal-time F ≥ 0 is neither needed nor delivered. The comparison below reads the
+requirement in that sense: R ≥ 0 by construction through a Lyapunov equation. This reading needs the coordinator's and
+the judge's agreement (prior-art item P1).
+
+**The identity behind it [EXACT, stated here for the wall grid; check C2a].** Let B be stable and N(τ) (τ ∈ ℝ,
+N(−τ) = N(τ)†) a PSD kernel. Then the solution of B X + X B† + F_eff = 0, with
+F_eff = ∫_0^∞ (e^{Bs} N(s)† + N(s) e^{B†s}) ds, is X = ∫∫ e^{Bs} N(s − s′) e^{B†s′} ds ds′ ≥ 0.
+- Proof: X is E[x x†] for x(t) = ∫_0^∞ e^{Bs} f(t − s) ds, with f stationary and E[f(t+τ) f(t)†] = N(τ). Differentiate
+  E[x x†] along t.
+- Read in the code's terms, this is the transfer.py noise N_t G_k(t)† + h.c. with G_k(t) = e^{B t}.
+- Two conditions are needed: the k response leg is the propagator of the operator of the same Lyapunov solve, and the
+  p, q correlation legs are PSD kernels.
+
+#### 9.21.2 The four points
+Notation as in fp67 and fp89:
+- reduced basis S, with left inverse Sl;
+- one-time operator B_j = Sl(L_gal + Γ_j + G7_j)S at table angle j;
+- reduced covariance X_j, with R_j = S X_j S†;
+- LRA response legs G_L (opmem; fp89 OpTables);
+- shared third moment T = ∫[G_k⊗Q_p⊗Q_q + Q_k⊗G_p⊗Q_q + Q_k⊗Q_p⊗G_q] dτ (9.18).
+
+**(T) The two-time system.** It comes in two forms, which must be kept apart.
+- **(T-LRA)** The stationary two-time LRA, with Q = G R (A2′) and LRA response legs.
+  - Its one-time equation is the operator triad of 9.18, and its response is opmem's G_L.
+  - It is the exact fuller version of a⁵: it reduces to a⁵ when the legs collapse to m P and m R. fp89's sn/sc check
+    shows that reduction to 1e-4.
+- **(T-DIA)** The realisable two-time system.
+  - Each correlation leg has its own equation, with the noise-memory term. This is Kraichnan's covariance formula
+    C = ∫∫ G F G† (BKO93 eq. 18).
+  - The response G is the DIA response, whose damping kernel is the triad Γ(Q_p, G_q)(τ).
+  - This is the Eulerian DIA on the wall grid. It has no S1, so it is not a fuller version of a⁵, a⁗ or a‴ but a different
+    closure.
+
+**(M) The realisable operator Markovian closure.** The steady-state multi-field RMC of BKO93 on the wall grid, written
+out in 9.21.3.
+
+| point | T-LRA | T-DIA | M (RMC) |
+|---|---|---|---|
+| 1. energy per triad | exact in the continuum (shared T); grid residual as fp49 and fp89 phase 0 (3.5e-3 at n48) | exact (DIA coupling) | exact in the continuum (shared Θ, BKO93 p. 17 d); same grid residual type |
+| 2. realisability | **not by construction.** Cross-form damping Σ Γ_t R G_t† is not Lyapunov (9.18 answers 1). G_L is not the propagator of the one-time operator, so the identity of 9.21.1 fails. Measured on a⁵ n48 (fp89, information): min eig F_op / max eig F_sc between −2.5e-7 and −3.8e-4 | **by construction** (covariance formula), for any causal G and PSD noise kernel | **by construction**: Lyapunov (86a); C ≥ 0 by eq. 84 and the identity above, at every state where B_k is stable. Equal-time F_eff is not PSD in general (9.21.1) |
+| 3. operator memory | full operator, LRA (S1, lift-up, non-normal) | full operator, DIA (no S1) | full operator, but **Markovian**: legs e^{B_m τ} of the one-time operator. The LRA response is not used |
+| 4. cost per outer iteration (estimate; check C2c measures it) | triad with N_TAU operator lags (fp89 'op' kind) + the operator response with snapshots (a⁵ already computes the response) + a non-Lyapunov one-time solve (GMRES on (2n)² unknowns per angle). Tables of 8 × (NSTEP5+1) × (2n)² complex: 2.4 GB at n48, 6.6 GB at n80 (NSTEP5 2000, mmap) | per-lag kernels at all NSTEP5 lags (not N_TAU) and two Volterra solves per angle, both G and Q tables: about 40× T-LRA. **Not feasible** at n48-n80 with the current code | the same triad cost as T-LRA (N_TAU lags). Legs are computed, not stored: per table angle one 2n × 2n generator and its whitening, a few MB. No response solve, no Volterra solve, and the one-time solve stays a Lyapunov solve |
+
+Cost basis:
+- fp89 phase 2 took more than 45 min per angle at n48 on one worker, for sc + sn + op (NOTES 10:45).
+- The triad cost scales about as n³, so n80 costs about 4.6× n48.
+- One a⁵ iteration at n80 is about 23 min on 4 cores (NOTES 07:10). Its transfer uses one lag.
+- With N_TAU = 48 lags, T-LRA and M are of order 3-9 h per iteration at n80 on 4 cores. With N_TAU = 16, if C1 shows
+  it converged, they are of order 1-3 h.
+- The φ ↔ π − φ symmetry (fp89 prints identical numbers at mirrored angles) would cut 8 angles to 5. This is a separate
+  speed-up and must be shown bit-identical on a⁵ first.
+- A converged n80 run of T-LRA or M is therefore of order 50-300 h. One n48 smoke is of order 10-20 h.
+
+**The trilemma (paper; the reason no candidate is clean).** For this closure family, the known constructions give
+two of three properties:
+- (i) exact per-triad conservation;
+- (ii) realisability by construction;
+- (iii) the LRA (S1) operator memory.
+
+The reasons:
+- Conservation needs every member's response leg to be the same function in all roles (shared T).
+- Realisability needs each member's response leg in its own noise to be the propagator of its own Lyapunov operator
+  (9.21.1).
+- The Lyapunov operator's damping is the triad Γ, not S1. So (ii) forces the response legs to be Markovian triad
+  propagators, which excludes (iii).
+- The alternative, R_k = ∫∫ G_L N G_L† with the LRA response, keeps (ii) and (iii) and loses (i). This is the A6h failure
+  of 9.12 step 2(a) in operator form.
+- How each candidate fares:
+  - T-LRA has (i) and (iii);
+  - M and T-DIA have (i) and (ii);
+  - a⁵ has (i) and conditional (ii) (θ ≥ 0 checked), and replaces (iii) by its scalar projection.
+- This is an argument from the structures above, not a theorem. Prior-art item P6 asks whether it is known.
+
+#### 9.21.3 Choice: M, the realisable operator Markovian closure (rival a⁷, DRAFT), behind a decisive screen
+**Reasons.**
+1. Of the candidates that can be run, M is the only one that meets 9.18 answers item 4 by construction (in the BKO93
+   sense, 9.21.1). T-LRA is the operator triad that 9.18 ruled out as a closure. T-DIA meets it but cannot be run
+   with this code at these grids.
+2. M keeps the one-time solve a Lyapunov solve. No (2n)²-sized non-Hermitian linear solve is needed, and no response
+   snapshot tables.
+3. Its new shortcut is single and measurable: Markovian legs (A8 below). It can be screened in minutes on the a⁵ n48
+   state before any solver code is written (check C0).
+
+**What M is not, stated before any run.**
+- M is not a fuller version of a⁵: it removes S1 (the LRA response) entirely.
+- Collapsed to scalar legs, M reduces to a″ (A6′: θ = 1/(μ_k + μ_p + μ_q)) with μ the one-time damping rate, not to a⁵.
+- A6′ was measured at fixed R (fp66): θ_true/θ_exp had median 5.25 and a 5-95% range of 3.5-7.6. The physical reason is
+  that the LRA response starts with η(0) = 0, and an exponential leg does not.
+- The Markovian leg here also carries the DIA's sweeping by larger eddies (Kraichnan), which shortens memory further.
+- **Prior, before C0:** A8 within 10% about 10%; A8 short by a factor of 2 or more about 70%.
+- If C0 confirms that, M is not built. The trilemma then goes to the coordinator as a blocked state (9.21.6).
+
+**Equations of a⁷ (steady state, code notation; frame |k| = 1; table angles j; reduced basis).** At each outer
+iteration i, from (B_j, X_j) of iteration i − 1:
+1. Whitening: S_j = X_j^{1/2}, principal root on the support λ > 1e-10 λ_max. The dropped share of tr X_j is printed,
+   and the run is void if it is ≥ 1e-6. Then B̄_j = S_j^{-1} B_j S_j.
+2. Clip: H = (B̄_j + B̄_j†)/2 and K = (B̄_j − B̄_j†)/2. Set P(B̄_j) = H_− + K, where H_− keeps the eigenvalues min(λ, 0) of
+   H. This is BKO93's P(η̄) with η̄ = −B̄. The clip share c_j = tr H_+ / (tr H_+ + |tr H_−|) is printed.
+3. Legs of mode m = a(cos φ, sin φ). With a constant phase ω_m = m_x ln a (U = ln ξ in each table's frame, as
+   Ops.lnxi), each leg has the form P_m e^{i ω_m τ} S_a [⋯] S_{1/a} P_m:
+   - response leg: G_m(τ) = P_m e^{i ω_m τ} S_a [S e^{B(φ) aτ} Sl] S_{1/a} P_m;
+   - correlation leg: Q_m(τ) = P_m e^{i ω_m τ} S_a [S S(φ) e^{P(B̄(φ)) aτ} S(φ) S†] S_{1/a} P_m.
+
+   Angle interpolation follows fp89 OpTables.G: linear between table angles, with the conjugate for φ ≥ π.
+   - For Q this is a convex combination of PSD kernels, so it stays a PSD kernel.
+   - The k-legs sit on table angles and are never interpolated.
+   - The sign of ω_m is fixed by check C3c, against fp89's E_m S_a G_L S_{1/a} composition at a = 1.
+4. Triad (shared T, on one τ quadrature TQ, WQ as fp89: Gauss-Legendre in ln τ on [1e-6, TMAX5]). The legs of every
+   member are functions of (m, τ) alone. For each α-node and both orders:
+   - noise N_j += triad_ops(..., G_k, Q_p, G_q, Q_q, w·WQ), the noise part;
+   - damping D_j += Σ_t Γ_t Q_k(t)†, as fp89 for a⁶ states.
+
+   This is BKO93 (86c)-(86e): response leg unclipped, correlation legs clipped.
+5. Lyapunov form. With Γ̂_t = Sl Γ_t S (the reduction fp67 work() applies to Gam) and the k correlation leg in reduced
+   form Q̂_k(t) = S_j e^{P(B̄_j) τ_t} S_j (a = 1, ω_k = 0):
+   - D̂_j = Sl D_j Sl† = Σ_t Γ̂_t S_j e^{P(B̄_j)† τ_t} S_j = Â_j X_j;
+   - Â_j = Σ_t Γ̂_t S_j e^{P(B̄_j)† τ_t} S_j^{-1}, defined on the support of X_j and independent of X_j given (B_j, S_j)
+     of the previous iterate.
+
+   Then B_j ← Sl(L_gal + G7_j)S + Â_j. This is BKO93's η_k C_k = (86c) contraction.
+6. Solve B_j X + X B_j† = −F̂_j, with F̂_j = Sl(N_j + N_j†)Sl† (not PSD in general). Then R_j = S X S†. Anderson as fp67.
+7. Start: (B_j, X_j) from the start state's one-time operator, as fp67 work() builds it with transfer_mem (a⁵ θ). From
+   iteration 1 on, every leg is an a⁷ leg.
+
+**Exact consequences.**
+- [EXACT, continuum] Per-triad energy conservation, for any legs that are functions of (m, τ) alone (9.18 answers item
+  3). On the grid the residual is resolution dependent; check C1.
+- [EXACT] Correlation legs are PSD kernels: Q(φ; s) is the correlation of an OU process with drift P(B̄) and
+  non-negative noise −(P(B̄) + P(B̄)†) ≥ 0 in whitened coordinates. Phases, convex angle combinations and congruences
+  keep this. So N(τ) is a PSD kernel: the Gaussian product of independent processes, pushed through the vertex.
+- [EXACT at a fixed point] X_j ≥ 0 whenever B_j is stable (9.21.1 identity: the k response leg is e^{B_j τ}, with the
+  same B_j as the Lyapunov solve).
+  - During the iteration the k-leg lags one iterate, so there R ≥ 0 is checked, not guaranteed.
+  - The τ quadrature makes it exact only to quadrature error, which is checked (min eig rule as 9.20).
+- [EXACT] At a fixed point with c_j = 0, Q_m = G_m R_m (classical FDT for an OU process). a⁷ is then the operator triad of
+  9.18 with Markovian legs.
+- [EXACT] Scalar collapse: if B(φ) = −μ(φ)·I on the support, then e^{P(B̄)τ} = e^{−μτ}, θ = 1/(μ_k + μ_p + μ_q), and a⁷ is
+  a″'s transfer with the one-time μ (check C3b).
+
+**Closure assumptions (new ledger ids).**
+- **A8 [CLOSURE, Markovian legs].** Every triad leg is the propagator of its mode's one-time operator B_m (BKO93
+  Markovian assumption 20a, multi-field).
+  - Fuller version: the LRA operator legs G_L (T-LRA, 9.18).
+  - Expected failure: memory too short (the A6′ class plus sweeping), so too little transfer and κ high.
+  - Size gate M1: Reading A (9.18 answers item 5) on the a⁷ state, with LRA legs against a⁷ legs, at most 10% at every
+    angle, or a⁷ is not frozen. The LRA legs on an a⁷ state need an S1 memory table. It is taken as the energy
+    projection of the a⁷ response leg, a choice the judge must rule on. Screen C0 first.
+- **A9 [CLOSURE, modified FD ansatz].** The correlation legs are S e^{P(B̄)τ} S (BKO93 eq. 77). At a fixed point with clip
+  share 0 this is exact for the OU model, and A2′ is then a consequence, not an assumption.
+  - Reported: max c_j at the stop. Rule proposed: c_j ≤ 1e-3 at every angle, or the stop state is "clip-active" and
+    its F_eff and FDT are not the classical ones. Stated, not hidden.
+
+**Assumptions removed:** A6, A6″, A6‴, A6⁗, "S1 from m" and S1 itself. The response is no longer the LRA response.
+
+**Assumptions kept:** A1 (the second order in the background now enters only through the quasi-normal triad), A7 (C_s
+calibrated, rule 3), A7′, W (window), and the Galerkin L.
+
+**Constants: none new.** C_s as before. Numerical settings, not constants:
+- N_TAU and TAU_LO (convergence check C1);
+- the support threshold of the whitening;
+- TMAX5, the end of the τ quadrature. Exponential legs make the tail explicit: |leg(TMAX5)| is printed.
+
+#### 9.21.4 Code changes (none made; behind options; default, a⁵ and a⁶ paths bit-identical)
+1. **lra_t/rmc.py (new).**
+   - whiten(X, eps) returns S, S^{-1} and the dropped share.
+   - clip(B̄) returns P(B̄) and the clip share.
+   - Class RMCLegs(g, Btab, Xtab, Nt) mirrors fp89 OpTables. G(m, P, taus) gives the response legs and Q(m, R, taus) the
+     correlation legs: similarity S_a, phase e^{iω_m τ}, angle interpolation with the conjugate for φ ≥ π.
+   - Exponentials: scipy expm at each needed lag. A per-angle eigendecomposition is a speed-up only where cond(V) <
+     1e6. The non-normal (lift-up) generators can be ill-conditioned, so the fallback is expm.
+   - ahat(Gam_t, legs, S_j) returns Â_j (step 5).
+2. **lra_t/triad_tau.py (new).** fp89's rates() core moved here as transfer_tau(modes, legs, k, quad, TQ, WQ), returning
+   (N, D). legs supplies G and Q per mode.
+   - fp89 then imports it, adds kind "rmc", and keeps its committed log reproducible (verify_logs).
+   - The mode cache is emptied node by node, as fp89 does (5.6 GB at n80 otherwise).
+3. **fp67_a6m_solve.py, MEMFORM=rmc.**
+   - work_rmc(j): transfer_tau with RMCLegs from the previous (Btab, Xtab); Â_j; B_j; F̂_j; then the Lyapunov solve.
+   - Prints per iteration: maxRe(B), max clip share, dropped trace share, min eig, T/noise, sink/noise, and
+     max |leg(TMAX5)|. No κ, I, P_tot or E.
+   - State and checkpoint add Btab (Nt × 2n × 2n complex, about 1.2 MB at n48) and Xtab. Resume is shown bit-identical
+     before any run longer than about 10 min (orchestration rule).
+   - Optional MIRROR=1 (angles 0 … Nt/2, the rest by conjugate mirror). Default off; shown bit-identical on a⁵ before use.
+4. **fp89, kind "rmc".** For gate M1 and check C3, legs come from RMCLegs.
+5. **New fp92_rmc_checks.py, with its committed .log.** It holds C0-C3 below.
+
+#### 9.21.5 Cheap checks (rules written now, before any run; each a few minutes unless stated; prints no κ, I, P_tot or E)
+- **C0 (decisive screen, before any solver code; about 10 min; a⁵ n48 converged state; sketch grade).**
+  - Per table angle, B_j is rebuilt as fp67 work() does (a⁵ one-time operator).
+  - m_M(τ) = Re tr(W D_τ S e^{B_j τ} Sl R_j)/tr(W R_j) on TAU5, against the state's m. Report ∫m_M/∫m, half-lives, and θ
+    ratios on 20 quadrature triads.
+  - **Rule:** if ∫m_M/∫m < 0.5 or > 2 at any angle, a⁷ is not coded (A8 is then of the A6′ size) and 9.21.6 applies.
+    Between 0.9 and 1.1 at every angle: proceed. Otherwise proceed only with the coordinator's agreement, because A8
+    would probably fail M1.
+  - Caveat: this uses a⁵'s B (built from θ of m), not a self-consistent a⁷ B. It is a screen, not gate M1.
+- **C1 (energy residual).** fp89 phase-0 triad (k = e_0.4, p = (0.6, −0.5)) with a⁷ legs on the a⁵ n48 state.
+  - Rule: |residual/scale| ≤ 2× the scalar-leg residual on the same grid and nodes (3.7e-3 at n48).
+  - Plus N_TAU 16 against 48: N and D at that triad agree within 1%, or N_TAU 48 is used.
+- **C2 (realisability).**
+  - (a) Identity test, synthetic, n = 8: random stable B; p and q legs from two random clipped OU generators; N from
+    triad_ops. Compare the Lyapunov X with the double integral on a fine τ grid: relative difference ≤ 1e-6, and min
+    eig X ≥ −1e-12 × max.
+  - (b) Clip: the max eig of the Hermitian part of P(B̄) ≤ 1e-12. The block-Toeplitz Gram [Q(τ_i − τ_j)] on 64 uniform
+    lags has min eig ≥ −1e-10 × max, for one interpolated mode.
+  - (c) Smoke: one a⁷ iteration on a small state (n24 start, NR 32, NPSI 4, N_TAU 16). The rule is min weighted eig ≥
+    −1e-8 of the largest and B stable. The minutes per angle are printed and are the cost basis replacing the 9.21.2
+    estimate. (n24 is under-resolved for the edge, fp80, so this tests the code and nothing else.)
+- **C3 (reductions).**
+  - (a) To a⁵: transfer_tau fed with scalar legs G = m P and Q = m R reproduces memory.transfer_mem on the a⁵ n48
+    state within 1e-3 at two angles. This is fp89's sn/sc test, now through the shared code.
+  - (b) To a″: with B(φ) = −μ(φ)·I (μ from the a⁵ state's η), the a⁷ legs give the exponential-θ transfer of transfer_mem
+    with an exp(−μ s) table within 1e-3. The clip share must be 0.
+  - (c) To the operator triad: with the clip forced off (c = 0), the a⁷ rates equal fp89 "op" rates fed with legs
+    e^{Bτ} and Q = G R to 1e-10. This fixes the sign of ω_m.
+- **C4 (defaults).** One fp67 iteration at n24 with MEMFORM unset and with MEMFORM=operator reproduces the committed
+  smoke logs bit for bit.
+
+#### 9.21.6 If C0 fails (the expected branch): what goes to the coordinator
+- **Blocked state.** No known construction is at once realisable by construction, conservative per triad and carries the
+  LRA memory (9.21.2). That leaves three options, for the coordinator and the owner:
+  1. T-LRA with realisability checked at every iteration (as a⁵ already checks θ ≥ 0) instead of constructed. This
+     needs a change to 9.18 answers item 4.
+     - Evidence for it is information only: fp89 min eig F_op ≥ −3.8e-4 relative at a⁵ n48, and the cross-form damping
+       had max Re eig < 0 for every tested n after dealiasing (NOTES 2026-12-14 05:10, fp61). Note: the fp58 growing
+       directions cited in judge 9.18 finding 1 were the collocation spurious mode (fp61), not the closure.
+     - Against it: the (a′) smokes lost positivity (NOTES 05:55). That was before the edge fixes, at n12 with
+       under-resolved lags.
+  2. A realisable Markovian embedding of the LRA memory: auxiliary OU stages per mode, so that the response legs are
+     compressions of a higher-dimensional Markovian propagator. BKO's construction would then apply in the augmented
+     space. Unworked; prior-art item P7.
+  3. Accept A6″ as a declared closure choice with its measured size (the clause that the owner did not adopt).
+- None of these is chosen here.
+
+#### 9.21.7 Prior-art questions for the coordinator
+- **P1.** BKO93 App. A, B and C (not read): confirm that realisability of the multi-field RMC is the two-time statement
+  (eqs. 80-84), and that the equal-time F + F† in (86a) is not claimed PSD. Is the reading of 9.18 answers item 4 in
+  9.21.1 accepted?
+- **P2.** BKO93 eq. 86c: which index of Θ carries the unclipped η in the damping term? This entry reads it as the
+  response member, with the correlation legs at q and k clipped; the mapping to Q_k⊗Q_x⊗G_y in transfer.py follows from
+  that. Does the App. A conservation proof need the coupling symmetry of eq. 12 beyond what a Leray-projected walled
+  vertex has?
+- **P3.** Bowman & Krommes 1997 (RMC II) and Bowman's 1992 thesis: how is the n⁶ Θ evaluated in multi-field steady
+  states (eq. 87, a τ quadrature, or other)? Is the clip active at the reported steady states?
+- **P4.** Applications of the RMC or the multi-field EDQNM with a non-normal mean-shear linear operator (lift-up,
+  transient growth). Frederiksen & O'Kane (QDIA, MIC 2018, EDMAC 2024) are candidates. Does the clip remove transient
+  growth there, or only at non-steady states?
+- **P5.** The memory-length bias of Markovianised DIA closures with η equal to the DIA damping (sweeping): Kraichnan
+  1959/1964; the constant in the EDQNM eddy damping (Orszag 1970); Frederiksen's regularised DIA. Is there a
+  Lagrangian (LRA- or LHDIA-based) realisable Markovian closure, for example a realisable MLRA (Gotoh, Kaneda & Bekki
+  1988; Kaneda 1981)?
+- **P6.** Is the trilemma of 9.21.2 (conservation, realisability, Lagrangian memory) stated in the literature, for
+  example Krommes 2002 (Phys. Rep. 360) or the LRA and LHDIA literature? Is the stationary LRA known to be realisable
+  or non-realisable (the 9.0 sentence "keeps R positive only as part of the full two-time system")?
+- **P7.** Hammett & Bowman 2002 (MRMC, multiple rates): does it handle operator (non-commuting) rates? Is there a
+  realisable non-Markovian or multi-exponential (augmented Markovian embedding) construction that would carry a
+  non-exponential memory, such as the LRA's η(0) = 0 start?
+- **P8.** Kraichnan's inhomogeneous test-field model (1972) as a realisable Markovian closure with a different memory:
+  is it a candidate here?
+
+**Plan (proposal only).**
+1. Judge (DERIVATION) on 9.21.
+2. C0.
+3. Only if C0 passes: code (9.21.4), then C1-C4, smokes, M1, and a freeze entry in the 9.20 form.
+4. If C0 fails: the 9.21.6 blocked state goes to the coordinator.
+
+#### 9.21.8 C0 outcome (14:56 UTC; fp92_rmc_checks.log; SKETCH GRADE; rule of 9.21.5 applied as written)
+- State: states_a6/smoke_a5_n48_run.npz (the converged a⁵ n48 state, TMAX5 20 run, dr 4e-5; the one fp89 used). Screen
+  settings TMAX5 40, NSTEP5 2000. Script committed before its run (5220a27); verify_logs OK.
+- ∫m_M/∫m per angle φ = 0 … π/2: 0.2175, 0.2219, 0.2254, 0.2476, 0.2160 (mirror angles identical). Range
+  [0.216, 0.248].
+- Half-lives: m_M 0.53-0.85 against m 3.0-4.9. θ_M/θ_m on 20 transfer triads at φ = 0: median 0.171 (0.152-0.179).
+- B is stable at every angle (max Re eig −0.52 to −1.10). |m_M(40)| ≤ 1.6e-10.
+- **C0: FAIL.** Every angle is outside [0.5, 2]. The Markovian leg of the one-time operator keeps about a quarter of the
+  LRA memory, and θ about a sixth. This is the A6′ failure in operator form, at the same size (fp66: θ_true/θ_exp median
+  5.25).
+- **Consequence (9.21.5 rule): a⁷ is not coded.** 9.21.6 applies: the trilemma goes to the coordinator as a blocked state
+  with options 1-3.
+- Caveat as stated: this B is a⁵'s, not a self-consistent a⁷ B. A shorter memory weakens the eddy damping, which would
+  lengthen the self-consistent memory, but a factor of 4 in ∫m and 6 in θ is far outside the band the rule allows.
+- No κ, I, P_tot or E was printed.
+
+### 9.22 Rival a⁸: the stationary two-time LRA (the full operator triad) with equal-time positivity checked (paper; DRAFT 2026-12-15 14:59 UTC, revised after judge LRA_T_9_21_9_22 at 15:06 UTC; not frozen; κ, I, P_tot and E of no state evaluated)
+**Coordinator decision (2026-12-15, on the 9.21.6 blocked state).**
+- Option 3 (A6″ frozen at its known size of about 30%) is rejected under the owner's rule.
+- Option 1 is taken as rival a⁸: T-LRA of 9.21.2, the operator triad as the closure, with equal-time positivity
+  checked at every iteration and the two-time kernel tested at the stop (renamed after judge finding 1).
+- Option 2 (augmented OU embedding of the LRA memory) is the fallback.
+
+#### 9.22.1 Amendment to 9.18 answers item 4, with its justification
+**Old text.** "The next rival must restore both the Lyapunov structure and F ≥ 0."
+
+**New text (proposed).** The next rival's realisability is either:
+- (a) constructed: a Lyapunov one-time equation with a two-time noise kernel that is PSD in species and time (BKO93
+  eqs. 80-84; 9.21.1); or
+- (b) not constructed but tested, by the pre-registered rules R1-R5 of 9.22.3:
+  - equal-time positivity of R at every outer iteration and at the stop (R2);
+  - a discrete two-time kernel PSD test of the correlation legs Q = G R at the stop (R5).
+
+**This narrows realisability, and says so.** Realisability is a two-time property (9.21.1). Under (b), only equal-time
+R ≥ 0 is checked throughout. The two-time property is tested at one lag sampling per table angle, which is a necessary
+condition, not a proof. R1 (stability of 𝓛) is a solvability test, not a realisability test.
+
+A rival under (b) carries the label "equal-time positivity checked; two-time kernel tested; realisability not
+constructed" in its freeze. A pass of such a rival is a pass of that closure at its own fixed point. It may not be read
+as a pass of a realisable closure.
+
+**Justification.**
+1. **No constructed candidate is available now.** This is not a claim that none can exist.
+   - (i) The trilemma of 9.21.2, an argument and not a theorem.
+   - (ii) The RMC (a⁷) failed a sketch-grade screen, C0 (fp92; 9.21.8), on a non-self-consistent B.
+     - That justifies not coding a⁷.
+     - It is not a judged negative of the RMC, and the RMC is not refuted.
+   - (iii) T-DIA cannot be run with this code at the deciding grids.
+   - (iv) Option 2 (augmented OU embedding) is unworked, not ruled out. It remains the fallback.
+
+   Keeping the old text would leave the line with no admissible rival until option 2 is worked out, except A6″, which
+   the owner has rejected.
+2. **Precedent, and its limit.** a⁵ and a⁶ are realisable only conditionally: F ≥ 0 needs θ ≥ 0, which is checked at
+   every iteration.
+   - But a⁵ kept its Lyapunov form, so the θ ≥ 0 check was sufficient there.
+   - a⁸ has neither guarantee.
+   - (b) is therefore a new and weaker standard, not an extension of the a⁵ rule (judge finding 1).
+3. **The equal-time "F ≥ 0" was never the operative condition** (9.21.1). The operative condition is two-time.
+   - (b) checks the equal-time consequence R ≥ 0 directly.
+   - It tests the two-time condition on a discrete lag sampling (R5) without guaranteeing it.
+4. **Measured size of the loss, on the a⁵ n48 state (fp89, information only).** min eig F_op / max eig F_sc lies between
+   −2.5e-7 and −3.8e-4 across the angles. Two caveats:
+   - the judge's 9.18 finding 1 cites fp58's growing directions in the cross-form damping;
+   - NOTES 2026-12-14 05:10 (fp61) shows those were the collocation spurious mode, and that with dealiasing the
+     cross-form damping had max Re eig < 0 at every tested n.
+
+   Against: the (a′) smokes (NOTES 05:55, n12, under-resolved lags, before the edge fixes) lost positivity under Picard
+   iteration.
+5. **Given A2′, T-LRA is the exact fuller version of a⁵** (the legs come from Q = G R, not from their own
+   correlation equation; judge finding 9).
+   - It removes A6, A6″, A6‴ and A6⁗.
+   - It reduces to a⁵ when the legs collapse to m P and m R (fp89 sn/sc 1e-4).
+   - It adds no constant.
+
+#### 9.22.2 Equations of a⁸ (code notation; frame |k| = 1; table angles j; reduced basis S, Sl)
+**Legs.** At outer iteration i, per table angle j:
+- opmem.operator_memory(keep = all steps) on the current (R, m table) gives the reduced propagators ρ_j(s) on TAU5 and
+  the energy projection m_j(s), the a⁵ m.
+- G_L(φ_j; s) = D_s S ρ_j(s) Sl.
+- For a mode m = a(cos φ, sin φ), exactly as fp89 OpTables.G:
+  - response leg: G_m(τ) = P_m E_m(τ) S_a G_L(φ; aτ) S_{1/a} P_m, linear in angle between table angles (conjugate for
+    φ ≥ π) and linear in s;
+  - correlation leg: Q_m(τ) = G_m(τ) R_m (A2′).
+
+**Triad, on the τ quadrature (TQ, WQ: Gauss-Legendre in ln τ on [TAU_LO, TMAX5], as fp89).** For each α-node and both
+orders (x, y):
+- the noise into k gives N_j += noise part of triad_ops(…, G_k, Q_x, G_y, Q_y, w·WQ);
+- the per-lag damping operators give Γ_{j,t} += Gam[t] (not yet contracted with Q_k).
+
+**One-time equation (cross form; not Lyapunov).** In the reduced variables X_j (R_j = S X_j S†), with
+- B̂0_j = Sl(Aadv + G7_j)S;
+- Γ̂_t = Sl Γ_{j,t} S;
+- Ĝ_t = Sl G_k(τ_t) S;
+- F̂_j = Sl(N_j + N_j†)Sl†;
+
+solve 𝓛_j(X) = −F̂_j, with
+
+    𝓛_j(X) = B̂0_j X + X B̂0_j† + Σ_t (Γ̂_t X Ĝ_t† + Ĝ_t X Γ̂_t†).
+
+- With Ĝ_t = m_k(τ_t)·I this is a⁵'s Lyapunov equation, with B = B̂0 + Σ_t m_k(τ_t) Γ̂_t (check D3).
+- Solver: GMRES on vec X (complex, (2n)² unknowns). Preconditioner: the a⁵ Lyapunov solve with that scalar-collapsed
+  B. Then X ← (X + X†)/2.
+- The m table for S1 and for the next response is the energy projection of the same response, as in a⁵.
+- Anderson acceleration, the stop rule (dr < 1e-5 or 80 iterations) and the start (the converged a⁵ state of the same
+  grid) are as fp67.
+
+**Ledger for a⁸.**
+- Kept: A1, A2′ (Q = G R, the LRA's own relation), A7 (C_s calibrated, rule 3), A7′, W, and the Galerkin L.
+- Removed: A6, A6″, A6‴, A6⁗.
+- **A10 [CLOSURE, inherited; 9.19 answers item 4], "S1 from m".**
+  - What it is: S1(τ) is built from the scalar ∫m and ∫τ′m of the S1 nodes, not from their operator legs. This is the
+    only scalar projection left.
+  - Fuller version: S1 built from the operator legs, C_q(τ) = (∫_0^τ G_q) R_q^T.
+  - Size: unmeasured. The operator form costs about NSTEP5 × NQ s1_operator builds per angle, which is too much for a
+    full run.
+  - **Gate S (revised after judge finding 6).**
+    - Where: two angles, φ = 0 (largest A6″ and A6‴ on a⁵ n48) and φ = π/2. Two grids: the converged a⁸ n64 and n80
+      states (the deciding pair).
+    - Quantity: r_S = ∫m(operator S1) / ∫m(scalar S1) on [0, TMAX5], with the same background R and the same legs.
+    - Numerics: τ step NSTEP5 500 against 1000. The two must agree within 1% in ∫m. Otherwise 1000 against 2000 is
+      used, and if that also misses 1%, gate S is void and a⁸ is not frozen.
+    - Pass, all three required:
+      - |r_S − 1| ≤ 0.10 at both angles on both grids;
+      - |r_S(n80) − r_S(n64)| ≤ 0.02 at each angle;
+      - A10 enters the freeze with its measured size.
+    - Fail: a⁸ is not frozen, under the owner's rule. The n48 smoke runs gate S only as a code screen (check D10),
+      with no reading.
+- Constants: none new.
+
+#### 9.22.3 Realisability check and failure rule (pre-registered; applied by the solver, not after the fact)
+**Definitions.** ρ_min = min_j weighted_min_eig(g, R_j) / max_j max |R_j|_entry. This is exactly fp67's "min eig"
+print: lra_t.driver.weighted_min_eig, the smallest eigenvalue of W^{1/2} R_j W^{1/2}, over the largest entry modulus
+over all angles. "Not PSD" means ρ_min < −1e-8, for every use below (judge finding 2, reading B).
+
+- **R1 (solvability of the cross operator; not a realisability test).** At every outer iteration i ≥ 1 and every
+  angle, max Re λ(𝓛_j) < 0.
+  - Computed by ARPACK on the LinearOperator 𝓛_j: 6 eigenvalues of largest real part, tol 1e-8, maxiter 20·dim.
+  - ARPACK not converged: one repeat with ncv doubled. Still not converged: R1 is "undetermined", which counts as not
+    met.
+  - Not met at the stop: **INVALID** (no stable fixed point; the 8.9 clause).
+  - Not met at an intermediate iteration: printed, and the iteration continues.
+- **R2 (equal-time positivity).** ρ_min ≥ −1e-8 at the stop (the 9.20 threshold).
+  - No PSD projection is ever applied. It would be an untested shortcut.
+  - The Anderson step falls back to Picard when the Anderson iterate is not PSD, as fp67 does.
+  - If the Picard iterate itself is not PSD at 5 consecutive iterations: stop, **INVALID**.
+- **R2′ (quadrature, fixed now).** If at the stop the ratio lies in [−1e-4, −1e-8], the last solve is repeated once
+  with NTAU doubled.
+  - If the negative part falls by at least 2×, the state is "quadrature-limited" and is reported so. It is VALID only
+    if the doubled-NTAU ratio meets R2.
+  - Otherwise it is **INVALID**.
+  - Below −1e-4: INVALID without a repeat.
+- **R3 (solve).** GMRES relative residual ≤ 1e-10 at every angle and iteration. Otherwise the iteration is void and is
+  repeated with a tighter restart (once), then INVALID.
+- **R5 (two-time kernel test at the stop; judge finding 1).** Per table angle j, the correlation leg in W-weighted
+  reduced form is K_j(τ) = Ŵ^{1/2} Sl Q_k(τ) Sl† Ŵ^{1/2}, with Q_k = G_k R_k, k = e_{θ_j}, Eulerian, and
+  K(−τ) = K(τ)†.
+  - Build the block-Toeplitz Gram 𝒢_j = [K_j(τ_a − τ_b)] on M = 64 uniform lags τ_a = a·Δ, Δ = 0.25 (span 16, beyond
+    the longest m half-life of 4.9 on a⁵ n48).
+  - The quantity is μ_j = λ_min(𝒢_j) / λ_max(𝒢_j). The size is 64·2n: 10240 at n80, one Hermitian eigvalsh.
+  - μ_j ≥ −1e-6 at every angle: passed.
+  - Any μ_j below −1e-4: **INVALID** (two-time kernel indefinite).
+  - Between −1e-4 and −1e-6: one repeat with Δ halved (M = 128) at that angle. If the negative part falls by at least
+    2×, the state is "kernel sampling-limited" and is VALID only if the repeat meets −1e-6. Otherwise **INVALID**.
+  - A pass is a necessary condition on one sampling, not a proof of a PSD kernel.
+- **R6 (convergence status; judge finding 2).** VALID needs dr < 1e-3 at the stop (9.20 rule 1); the iteration stops
+  at dr < 1e-5 or at 80 iterations.
+  - A run that stops at 80 iterations with dr ≥ 1e-3 is **UNCONVERGED**. It is reported, carries no verdict, and is
+    not resumed beyond 80 iterations without a disclosed amendment.
+- **R4 (information, not gated).** Per angle per iteration:
+  - min eig F̂_j / max |eig F̂_j|;
+  - T/noise and sink/noise (energy rule [−5%, +1%] as 9.20);
+  - the m table statistics of 9.17 answers item 4 (max m ≤ 1.01, |m(TMAX5)| ≤ 1e-2), which stay validity rules.
+- **Label.** "Equal-time positivity checked; two-time kernel tested; realisability not constructed" (9.22.1).
+
+#### 9.22.4 Exact per-triad conservation of a⁸
+**[EXACT, continuum] Per-triad energy conservation, for any operator legs.**
+- For each τ node t, the six ordered contributions of one triad (each member as output) are contractions of one shared
+  third-moment component, T_t = G_k⊗Q_p⊗Q_q + Q_k⊗G_p⊗Q_q + Q_k⊗Q_p⊗G_q, all at the same physical lag τ_t, with the
+  vertex.
+- The sum of the three members' W-weighted energy rates is the cyclic sum of the trilinear form ⟨c, V(a, b)⟩_W over
+  solenoidal fields that vanish at the wall.
+- That sum is zero by Euler's detailed conservation (integration by parts in y; 9.2, fp49).
+- The legs enter only as the arguments a, b, c, so the identity holds for any operators.
+
+What a⁸ must and does satisfy:
+- every member's legs are functions of (m, τ) alone;
+- all six contributions use one τ quadrature with physical lags (9.18 answers item 3).
+
+fp89 rates(kind = "op") already has both properties.
+
+**[MEASURED, grid] The residual is resolution dependent.**
+- fp49, random τ-dependent operator tables: −2.7e-3 (n24), 1.6e-5 (n32), −1.1e-6 (n40).
+- fp89 phase 0 on the a⁵ n48 window grid: 3.5e-3 with operator legs against 3.7e-3 with scalar legs.
+
+The operator legs add nothing measurable to the grid's own residual. Per-triad conservation is therefore cited, not
+re-proved; check D1 re-measures it through the moved code.
+
+#### 9.22.5 Cost on the helpers (4 cores each; estimates, replaced by check D7)
+**Basis.**
+- fp89 phase 2 (sc + sn + op, NTAU 48) took more than 45 min per angle on one worker at n48 (NOTES 10:45). The op kind
+  alone is taken as about half of that, 25-40 min.
+- The triad cost scales about as n³: n64 is 2.4× and n80 4.6× n48.
+- The response with snapshots is what a⁵ already does every iteration.
+- The cross solve is cheap. One matvec is 4·NTAU products of (2n)³: of order 1 GFLOP at n80 (the earlier 0.4 was about 2× low, judge finding 9). With 50-200 matvecs plus
+  preconditioner Lyapunov solves, it is under about 2 min per angle.
+- Mirror symmetry φ ↔ π − φ (fp89 prints identical numbers) would cut 8 angles to 5. It is optional, and must first be
+  shown bit-identical on a⁵ (check D5).
+
+| grid | snapshot tables, 8 angles, NSTEP5 2000 (5 with mirror) | mode cache (freed per node) | triad per angle per worker, NTAU 48 | per iteration on 4 workers (5 angles) | 40 iterations |
+|---|---|---|---|---|---|
+| n48 | 2.4 GB (1.5 GB) | about 2 GB | 25-40 min | 1-1.5 h | 40-60 h |
+| n64 | 4.2 GB (2.6 GB) | about 3.5 GB | 1-1.6 h | 2-3.5 h | 80-140 h |
+| n80 | 6.6 GB (4.1 GB) | about 5.6 GB | 2-3 h | 4-6 h | 160-240 h |
+
+- The tables are memory-mapped from disk (per-angle .npy), so a helper's disk allowance must hold them.
+- With NTAU 16, if check D6 shows it agrees within 1%, the triad columns fall by about 3×.
+- Starting from the converged a⁵ state of the same grid should cut the iterations (prior 15-25 rather than 40).
+- On those two assumptions a converged n80 run is of order 25-60 helper-hours, and n48 of order 5-10.
+- **The 7-run table of 9.20 at n80 is not affordable at these rates.** The coordinator must decide whether to:
+  - drop runs to the deciding pair (n64, n80) plus one C_s variation; or
+  - obtain larger machines.
+
+  Not decided here.
+
+**Decision (coordinator, 2026-12-15; first version superseded after judge finding 3).**
+- The first version reduced the table to (n64, n80) plus a C_s variation at n64, with an (n48, n64) fallback.
+- The coordinator corrected it as follows:
+  - **n64 and n80 must both run, and together they decide** (step 5′: no number from a coarser grid). The (n48, n64)
+    fallback is withdrawn.
+  - If n80 is unaffordable on the helpers, the run waits for compute. It is not replaced by a coarser grid.
+  - **The C_s variation runs at n80** (rule 3). If it can only be run at n64, it is labelled information only.
+  - Each run starts from the converged a⁵ state of its grid.
+  - n48 serves only as a smoke run for code and cost, with no κ.
+  - Before any long run, the new solver must show a bit-identical checkpoint resume (owner rule; check D11).
+- **May not claim, because of the reduced table:**
+  - window sensitivity (no ξ_min 0.003 or ξ_max 60 runs, rule 4 / W);
+  - uniqueness of the fixed point (no alternative start, 9.6);
+  - grid convergence of per-triad conservation beyond the D1 triads;
+  - realisability (9.22.1).
+
+#### 9.22.6 Code delta from fp89's op path (none made; behind options; default, a⁵ and a⁶ bit-identical)
+1. **lra_t/optables.py (new).** fp89's OpTables moved here, unchanged.
+   - It also takes snapshot arrays or memory-mapped per-angle files written by the solver.
+   - fp89 imports it, and its committed log must still reproduce (verify_logs).
+2. **lra_t/triad_tau.py (new).** fp89's rates() core, as transfer_tau(modes, legs, k, quad, TQ, WQ).
+   - Change from fp89: it returns N and the per-lag Γ_t (NTAU × 3n × 3n), and does not return D = Σ Γ_t Q_k†.
+   - D is kept as an output for the fp89 metric.
+   - The mode cache is freed per node.
+3. **lra_t/crossform.py (new).**
+   - apply_L(X; B̂0, Γ̂, Ĝ);
+   - solve_cross(…) by GMRES with the scalar-collapsed Lyapunov preconditioner (R3 residual);
+   - maxre_L(…) by ARPACK (R1);
+   - a dense Kronecker reference for n ≤ 12 (check D2).
+4. **fp67_a6m_solve.py, MEMFORM=optriad.** Per iteration:
+   - (i) opm with keep = all, with snapshots written per angle (atomic .npy) into OUT_snap/;
+   - (ii) work_optriad(j): transfer_tau with OpTables on those snapshots, then Γ̂, Ĝ, F̂, then solve_cross, then R1 and
+     R2;
+   - (iii) prints: maxRe(𝓛), min eig, GMRES iterations and residual, F̂ min-eig ratio, T/noise, sink/noise, and the m
+     statistics. No κ, I, P_tot or E.
+   - Checkpoint: r, gtab (m), it, AAX, AAF. Snapshots are recomputed on resume (deterministic). Resume is shown
+     bit-identical before any run longer than about 10 min.
+   - Env: NTAU, TAU_LO, MIRROR (default off).
+5. **Operator S1 for gate S (judge finding 5).** opmem.operator_memory gets an option s1legs=OT (an OpTables).
+   - It builds S1(τ) at the S1 nodes from C_q(τ) = (∫_0^τ G_q) R_q^T, plus the shear-weight term with ∫_0^τ τ′G_q. The
+     cumulative integrals run on the response's own τ steps, with the legs from OT.
+   - The default (None) is unchanged.
+6. **lra_t/crossform.py, the R5 function.** kernel_gram_min(G_k on lags, R_k, Ŵ) returns μ.
+7. **fp93_optriad_checks.py and its .log.** Checks D1-D11 below.
+
+#### 9.22.7 Cheap checks (rules written now; minutes each unless stated; print no κ, I, P_tot or E)
+- **D1 (conservation through the moved code; judge finding 7).**
+  - fp89 phase 0 with lra_t/triad_tau on the a⁵ n48 state: op-leg residual 3.5e-3 and scalar-leg residual 3.7e-3,
+    reproduced within 1% relative. Snapshots: phase 1 for 8 angles, about 5-10 min on 4 workers.
+  - The same triad on the latest committed a⁵ n64 state (states_a6/smoke_a5_n64_t40_run.npz): op-leg and scalar-leg
+    residuals reported.
+    - Rule: |op − scalar| ≤ 0.2 × |scalar|, so the operator legs add no conservation error of their own.
+    - The n64 residual is recorded as the grid's own (information; nothing is claimed about n80).
+    - About 20-30 min.
+- **D2 (cross solve, synthetic).** n = 8, random stable B̂0, random Γ̂_t and Ĝ_t (NTAU 6), F̂ PSD.
+  - GMRES X against the dense Kronecker solve: relative 1e-10.
+  - ARPACK max Re λ against dense eig: 1e-8.
+  - With Ĝ_t = m_t I: equal to the Lyapunov solve with B̂0 + Σ m_t Γ̂_t, to 1e-10.
+- **D3 (reduction to a⁵).** On the a⁵ n48 state, at φ = 0 and π/2, with legs replaced by m P and m R:
+  - N and D from transfer_tau match memory.transfer_mem within 1e-3;
+  - the cross solve's X matches fp67 a⁵ work()'s Lyapunov X within 1e-6 (relative W-Frobenius).
+- **D4 (rule machinery).** On the a⁵ n48 state at φ = π/2 with operator legs, one cross solve: prints the R1, R2 and R3
+  quantities.
+  - Planted failure: F̂ replaced by −I must be flagged INVALID by R2.
+  - Planted instability: B̂0 + 5I must be flagged by R1.
+- **D5 (defaults and symmetry).**
+  - One fp67 iteration at n24 with MEMFORM unset and with MEMFORM=operator reproduces the committed smoke logs bit for
+    bit.
+  - MIRROR=1 reproduces MIRROR=0 bit for bit on that a⁵ iteration before it is used anywhere.
+- **D6 (τ quadrature).** Phase-0 triad and one angle's N and Γ_t-contracted D at NTAU 16 against 48 on a⁵ n48: within
+  1%, or NTAU 48 is kept.
+- **D7 (cost).** One angle of work_optriad at n48, timed (stderr). It replaces the 9.22.5 estimates before any run is
+  scheduled.
+- **D8 (operator-damping mapping on a real state; judge finding 5, the side and h.c. issue of judge 9.18 finding 1).**
+  On the a⁵ n48 state at φ = 0 and π/2, with operator legs:
+  - Sl(D_op + D_op†)Sl† from fp89's rates(kind="op") must equal Σ_t (Γ̂_t X Ĝ_t† + Ĝ_t X Γ̂_t†) as applied by
+    crossform.apply_L, minus its B̂0 part, at the state's X, to relative W-Frobenius 1e-10;
+  - F̂ must equal Sl(N_op + N_op†)Sl† to 1e-10.
+  - About 40 min per angle (fp89 op cost); it may share the D1 snapshots.
+- **D9 (two-time kernel machinery).** R5's μ on the a⁵ n48 state at φ = 0 and π/2 with operator legs (printed,
+  information).
+  - Planted failure: a leg with a growing mode, G_k(τ) e^{+0.5τ}, must give μ < −1e-4 (INVALID).
+  - Scalar legs m P with m = e^{−τ}: μ ≥ −1e-12 (an exponential correlation is a PSD kernel).
+- **D10 (operator-S1 code).**
+  - (a) At n24 with scalar legs G_q = m_q P_q, the s1legs path reproduces opmem's scalar-S1 m to 1e-10.
+  - (b) Code screen only, no reading: on the a⁵ n48 state at φ = 0, operator S1 against scalar S1. Print r_S and the
+    NSTEP5 500-against-1000 difference.
+- **D11 (bit-identical resume of MEMFORM=optriad).** n24, 3 iterations uninterrupted, against the same run killed
+  after iteration 1 and resumed through tools/run_resumable.sh.
+  - The final state .npz must match by np.array_equal.
+  - The iteration lines must match, ignoring time.
+  - Required before any run longer than about 10 min.
+
+**Plan (proposal).**
+1. Judge on 9.22 (done: SOUND WITH LIMITS; this revision answers it).
+2. Code.
+3. D1-D11.
+4. A warm-started n48 smoke: code and cost only, no κ, no gate reading.
+5. **The prediction entry in the 9.20 form is still owed** (judge finding 4). It is written after the D checks and
+   before any n64/n80 run, with:
+   - the band;
+   - the prior;
+   - the SEEN list;
+   - the verdict script;
+   - gate S on the converged n64 and n80 states read under its frozen rule.
+6. Judge (DERIVATION) on that entry, then freeze.
+
+**9.22 answers (15:06 UTC; judge/LRA_T_9_21_9_22_derivation.md, SOUND WITH LIMITS; edits made in place above, still
+paper only).**
+- F1: the label is now "equal-time positivity checked; two-time kernel tested; realisability not constructed". R5 (a
+  block-Toeplitz Gram test of Q = G R) is added. "No constructed candidate survives" is softened: the RMC is not
+  refuted and option 2 is unworked. The precedent claim is limited, and R1 is renamed a solvability test.
+- F2: the following are now fixed:
+  - ρ_min is defined as fp67's print;
+  - "not PSD" means ρ_min < −1e-8 everywhere;
+  - ARPACK non-convergence is handled (R1 "undetermined" counts as not met);
+  - the 80-iteration status is set (R6: UNCONVERGED when dr ≥ 1e-3).
+- F3: the corrected coordinator decision is recorded:
+  - n64 and n80 both run and decide;
+  - no (n48, n64) fallback;
+  - n80 waits for compute if needed;
+  - C_s at n80 (or information only);
+  - the may-not-claim list includes window sensitivity and uniqueness.
+- F4: the prediction entry is owed after the D checks (plan item 5). Nothing in 9.22 can be frozen.
+- F5: added D8 (op-damping and noise mapping against fp89 op on the real state), D9 (R5 machinery with planted
+  failure), D10 (operator-S1 code) and D11 (bit-identical resume). Code items 5 and 6 are added.
+- F6: gate S now runs at φ = 0 and π/2 on the converged n64 and n80 states. Tolerances:
+  - |r_S − 1| ≤ 0.10;
+  - two grids within 0.02;
+  - the NSTEP5 500-against-1000 difference within 1% in ∫m.
+- F7: D1 adds an n64 triad (rule: the op legs add no more than 20% to the grid's residual).
+- F8: accepted. C0 ran before the judge ruling, on the coordinator's instruction. It justifies not coding a⁷ and is not
+  a judged negative of the RMC.
+- F9: "exact fuller version of a⁵" is now qualified "given A2′", and the matvec estimate is corrected.

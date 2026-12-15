@@ -691,9 +691,9 @@ def report(res, rep):
         print()
     for n_ in rep["notes"]:
         print("   note: " + n_)
-    nt = [i for i, r_ in res.items() if "error" in r_.get("extra", {})]
+    nt = sorted(i for i, r_ in res.items() if "error" in r_.get("extra", {}))
     print(f"   jobs: {len(res)}; with an error or NOT TESTED: {len(nt)}" + ("" if not nt else ": " + "; ".join(f"{i} ({res[i]['extra']['error'][:60]})" for i in nt)))
-    cp = [i for i, r_ in res.items() if r_["capped"]]
+    cp = sorted(i for i, r_ in res.items() if r_["capped"])  # sorted: dict order follows job completion
     print(f"   jobs with a solve or step at its R1 cap: {len(cp)}" + ("" if not cp else ": " + "; ".join(cp)))
     return sc, moved
 

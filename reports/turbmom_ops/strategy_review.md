@@ -3,6 +3,52 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-15, about 15:45 UTC (eleventh entry)
+
+1. **Movement.** No rule has moved the bar. Result 113's confirming replay is running; one log line differed only in
+   job order, and is now sorted. The reading stands: k-ω 36.9%, S-A 32.7%, Principle 32.6%, Result 61 31.2%, K2B
+   30.5%. Two reviews in a row with no movement, so the owner is told (lines.md rule).
+2. **Negatives in a row.**
+   - **Free shear (D55–D64), ten scoped negatives in one day.** Judged: D55 and D56–D58 SOUND WITH LIMITS, D59 UNSOUND
+     as written, then corrected. Synthesis at the end of D55–D64 in the derivation log. Established:
+     - the Principle's free-shear length (1% edge) is about 1.5× too long in jets;
+     - no local, layer-index, vortex-stretching, pressure-strain or interface-edge member examined fixes the jets with
+       one constant and bit-identical wall rows;
+     - k-ω's jet/wake ratio is an edge/free-stream effect, not transported physics (D63);
+     - the deciding data (wake uv, k, ε together; GW76 intermittency) are missing or scattered.
+   - **LRA-T.**
+     - a″ frozen verdict UNCONVERGED (coarse/fine 2.8%; κ 1.43–1.93 against 0.37–0.43 at every valid state).
+     - a⁵/a⁶: the scalar projection is 26–34% at n48 (G2 limit 10%), so they are expected not to freeze.
+     - a⁷ (Markovian RMC): screen C0 FAIL (memory 4–5× short).
+     - a⁸ (full operator triad, equal-time positivity checked; judged SOUND WITH LIMITS) is being coded with eleven
+       pre-registered checks.
+3. **Due for change?** Yes. The bar is four equally weighted families. Principle: walls 20/26, BL 12/34, free 2/11,
+   separated 0/5. A separated row is worth 5 points of total, a free-shear row 2.3, a BL row 0.7, a wall row 1.0.
+   - The separated family is 25% of the bar and every column scores 0 on it. That is not because the models fail: no
+     reference log has been finished. A 2-D solver exists (rans2d, rans2d_curv) and reproduces CFL3D S-A within 2% on
+     the step and the hump. scorecard_sep.md stopped when a worker restart killed a 7-hour single-core run.
+   - Our rules cannot yet run separated flow: D39 found that Result 61 does not extend uniquely to a separated 2-D
+     shear layer. That missing physics is a real one.
+   - BL: S-A leads 19/34 against 12/34; the failing rows have not been clustered since Result 113.
+4. **The frame, and how new any of it is.** Unchanged: N2 at most in the register. Free-shear prior art (Eisfeld
+   2017–21; Yoder et al. 2013) shows the field's own answer is flow-type switching, which our rules forbid.
+5. **What would move the bar soonest.**
+   - **(a) Make the yardstick complete on the separated family.** Finish S-A and k-ω cells with resumable runs on
+     helpers. This is honest accounting: it raises the reference columns, not ours.
+   - **(b) The BL family**, where the largest number of rows is lost to S-A: cluster the 22 failing Principle rows
+     from Result 113's cells by cause, before any derivation.
+   - **(c) Separated flow for our rule**, paper first, from D39's premises. This is the highest-value physics, and
+     also the hardest.
+
+**Recommendation.**
+- Keep LRA-T a⁸ going (checks, then a prediction entry and the judge).
+- Pause free shear until the missing data are found.
+- Open two helpers:
+  - one to finish the separated-family reference cells, resumable, under a GATE-judged reservation;
+  - one to run a data-only diagnostic of the Principle's 22 failing BL rows from committed Result 113 cells, grouped
+    by cause, with no new rule.
+- The next derivation targets whichever BL cluster is largest.
+
 ## 2026-12-15, about 13:00 UTC (tenth entry)
 
 1. **Movement.** No new rule has moved the bar since the lines were opened. The yardstick moved instead. Result 113
