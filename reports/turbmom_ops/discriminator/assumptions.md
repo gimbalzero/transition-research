@@ -164,3 +164,9 @@ is used.
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
 | 82 | Form A: the stress factor multiplies the ZPG shape where τ̂ > 1, F = max(τ̂,1)^p min(min(τ̂,1)^p, 1 − y/Y) | D65 #81 (premise withdrawn) | a priori (D66): inner fixed (0.95–1.09 of ZPG), middle +9–73%, outer +27–177% | the outer overshoots; Couette–Poiseuille rows with τ̂ > 1 change | paper only |
+
+### D67
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 83 | The Principle's C_f deficit in mild APG (x 1500–2300) is produced in its solved inner/log layer (y⁺ < 0.2 δ⁺), not in the outer layer | D65 rev 1 redirect | D67 rev 1 (a posteriori, own marches at dx 0.02): inner and log ΔU⁺ exceed the total ΔU_e⁺ in 8/8 b1n/m13n rows; the outer gives back 0–2.8 (more at high β); solved inner l_m 0.56–0.72 of LES | dx 0.02 (F1 re-read differs at m16n/m18n); does not name which length assumption | **supported** |

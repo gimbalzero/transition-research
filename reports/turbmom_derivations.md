@@ -7705,3 +7705,41 @@ solved inner/log layer (y⁺ < 0.2 δ⁺), not in the outer layer.
 - **(c)** At m18n x 1500–1800 the U_e⁺ difference is smaller than in b1n/m13n, which is consistent with its passing
   C_f.
 - **#83:** supported if (a) holds in ≥ 6 of the 8 b1n/m13n rows; refuted if it holds in ≤ 2.
+
+**Outcome (`validation/turbmom_d67_aposteriori.log`; the Principle's own marches at the scorecard's FULL dx 0.02).**
+
+These C_f errors are the dx 0.02 values. On the m16n and m18n rows they differ from the R113 F1 re-read at finer dx:
+m18n x 1500 is −5.4 here, against −0.85 re-read. So the m18n reading is resolution-sensitive and is not used for
+(c)'s pass or fail.
+
+| Rows | C_f error | ΔU_e⁺ (solved − LES) | inner, y⁺ < 30 | log, y⁺ 30 to η 0.2 | outer, η > 0.2 | −uv⁺ peak, solved / LES | l_m solved / LES (inner / middle / outer) |
+|---|---|---|---|---|---|---|---|
+| b1n 1500–2300 | −8.7 to −5.7% | +0.82 to +1.25 | +0.55 to +0.96 | +1.13 to +1.25 | −0.24 to −0.28 | 1.52–1.62 / 1.58–1.65 | 0.68–0.72 / 0.80–0.82 / 1.12 |
+| m13n 1500–2300 | −8.4 to −7.4% | +1.09 to +1.23 | +0.61 to +1.05 | +1.20 to +1.35 | −0.28 to +0.14 | 1.60–1.77 / 1.67–1.90 | 0.68–0.70 / 0.79–0.80 / 1.05–1.09 |
+| b2n, m16n | −8.7 to −6.0% | +0.93 to +1.39 | +1.0 to +1.8 | +1.3 to +1.8 | −0.4 to −1.2 | below LES by 7–11% | 0.63–0.72 / 0.75–0.83 / 1.10–1.16 |
+| m18n 1500–2300 | −8.3 to −2.8% | +0.49 to +1.38 | +1.5 to +2.7 | +1.8 to +2.2 | −1.0 to −2.8 | 3.01–3.80 / 3.52–4.31 | 0.56–0.58 / 0.72–0.78 / 1.08–1.23 |
+
+**Against the frozen prediction.**
+- **(a) holds in 8 of 8 b1n/m13n rows.** The inner and log layer accumulate more than the whole ΔU_e⁺ (outer ≤ 0.14).
+  #83 is SUPPORTED.
+- **(b) holds** in every row: the solved −uv⁺ peak is 2–25% below the LES.
+- **(c) is mixed.** m18n x 1500/1800 have ΔU_e⁺ 0.96/0.76, against 0.82–1.25 in b1n/m13n. It is not uniformly
+  smaller, and it is resolution-sensitive (above).
+
+**Mapping to C_f.**
+- The solved profile gains U⁺ in the inner and log layer: the solved inner l_m is 0.56–0.72 of the LES, and the
+  middle 0.72–0.83. That is what raises U_e⁺ and lowers C_f (C_f = 2/U_e⁺²).
+- The outer layer runs the other way: the solved l_m is 1.05–1.23 of the LES, so the solved wake is weaker and gives
+  back 0–2.8 units of U⁺. The give-back grows with β (m18n −1.0 to −2.8).
+- So in the Principle's own solution the inner/log shortfall and the outer excess partly cancel. The net C_f deficit
+  is smallest where the outer give-back is largest (m18n, at fine dx).
+- This a-posteriori picture agrees in direction with D65's a-priori ratios. Unlike the a-priori cross-row
+  correlation, it shows where ΔU⁺ comes from within each solved row.
+
+**What it does not show.**
+- Which assumption of the length rule makes the solved inner length short. As in D65 rev 1: κ, u_τ scaling, the cap
+  shape or a stress factor.
+- It is evidence for #83 (where the deficit is produced), not for #81.
+
+**Ledger #83:** supported (D67 rev 1, a posteriori).
+
