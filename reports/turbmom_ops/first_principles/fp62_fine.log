@@ -1,14 +1,1 @@
-commit 5f298b1b80b02ccceb0ffbf3b4d902fe85f41801 (9.6 FROZEN); code at 1e1788b (adds NWORK only); numerics as frozen; worker count NWORK=3 (memory; no effect on numbers); args 40 80 1.0 128 0.256 30 0.01; NT=12 NPSI=12 ALT=0
-   step picard
-   bottom diag uu,ww per angle: [0.004 0.004 0.003 0.004 0.007 0.03  0.136 0.03  0.007 0.004 0.003 0.004] [0.001 0.001 0.002 0.004 0.006 0.01  0.01  0.01  0.006 0.004 0.002 0.001]; min diag +0.00e+00
-it  0: dr 9.79e-01 dmu 3.30e-01 mu [1.492 1.492 1.492 1.492 1.492 1.492 1.492 1.492 1.492 1.492 1.492 1.492] maxRe(B) -1.23e-01 min eig -2.6e-16 E 2.1282e+00 T/noise +0.0416 sink/noise +0.0000 [525s]
-   step AA1
-   bottom diag uu,ww per angle: [0.004 0.003 0.003 0.003 0.006 0.025 0.116 0.025 0.006 0.003 0.003 0.003] [0.001 0.001 0.002 0.003 0.006 0.008 0.008 0.008 0.006 0.003 0.002 0.001]; min diag +0.00e+00
-it  1: dr 6.83e-01 dmu 2.70e-01 mu [1.583 1.574 1.548 1.508 1.458 1.407 1.36  1.407 1.458 1.508 1.548 1.574] maxRe(B) -4.95e-02 min eig -2.0e-16 E 2.3804e+00 T/noise +0.0225 sink/noise -0.0442 [1056s]
-   step AA2
-   bottom diag uu,ww per angle: [0.003 0.003 0.003 0.003 0.004 0.013 0.056 0.013 0.004 0.003 0.003 0.003] [0.    0.001 0.002 0.003 0.006 0.009 0.009 0.009 0.006 0.003 0.002 0.001]; min diag +0.00e+00
-it  2: dr 5.56e-01 dmu 2.67e-01 mu [2.321 2.216 1.929 1.521 1.089 0.678 0.417 0.678 1.089 1.521 1.929 2.216] maxRe(B) -5.76e-02 min eig -3.3e-16 E 4.1185e+00 T/noise +0.0166 sink/noise -0.0424 [1604s]
-   step picard(AA reset: not PSD)
-   bottom diag uu,ww per angle: [0.005 0.005 0.005 0.006 0.011 0.03  0.084 0.03  0.011 0.006 0.005 0.005] [0.    0.    0.001 0.002 0.003 0.006 0.007 0.006 0.003 0.002 0.001 0.   ]; min diag +0.00e+00
-it  3: dr 1.94e-01 dmu 3.70e-01 mu [3.686 3.487 2.948 2.192 1.448 0.793 0.486 0.793 1.448 2.192 2.948 3.487] maxRe(B) -3.35e-01 min eig -3.7e-16 E 4.4673e+00 T/noise +0.0083 sink/noise -0.0235 [2050s]
-Terminated
+commit e23aefd; cmd: ../../../.venv/bin/python fp62_a6_solve.py 40 80 1.0 128 0.256 30 0.01; env: AAM=6 NPSI=12 NT=12 NWORK=3 OMP_NUM_THREADS=1 OUT=states_a6/fine 
