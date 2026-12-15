@@ -312,6 +312,22 @@ def evaluate(res):
                           d_floor=o.get("d_floor"))
             rep["f4"][f"{col}|{kind}|{case}"] = a
 
+    # ---- diagnostic outside the score (coordinator ruling 2026-12-15): the k-omega marched wake at kinf 1e-12,
+    # nutinf_rel 1 (both k_inf and omega_inf lowered), which the frozen FREE test (omega_inf alone) does not reach
+    fixd = FREE_SPEC[("komega", "march")][1]
+    ad = audit(P, "DIAG", "k-w 2006", "wakemarch", None, fixd, True, ["S:wake_march"])
+    Id = P.get("DIAG:IND", "k-w 2006", "wakemarch", None, **FREE_SPEC[("komega", "march")][2])
+    fld = test(P, "DIAG:FLOOR", "k-w 2006", "wakemarch", None, dict(umin_rel=1e-3), base_over=fixd)
+    if ad is not None and Id is not None and fld is not None:
+        o = dict(ad["S:wake_march"])
+        o["d_ind"] = d(val(Id, "S:wake_march"), o["B"], "S:wake_march")
+        o["d_floor"] = fld["S:wake_march"][2]
+        if o["d_ind"] is None or abs(o["d_ind"]) > TOL:
+            o["tags"].append("FREE")
+        if o["d_floor"] is None or abs(o["d_floor"]) > TOL:
+            o["tags"].append("FLOOR")
+        rep["diag"] = o
+
     # ---- FLOOR on the sigma.march free-shear rows (primary configuration) and check M on marched mixing layers
     for col in ("Principle", "k-w 2006", "S-A"):
         tt = test(P, "FLOOR", col, "wakemarch", None, dict(umin_rel=1e-3))
@@ -621,6 +637,20 @@ def report(res, rep):
         print(f"| {col} | {o['wall']} / {o['bl']} / {o['free']} / {o['sep']} | {100 * q['old_total']:.1f}% | "
               f"{n_['wall']} / {n_['bl']} / {n_['free']} / {n_['sep']} | {100 * q['new_total']:.1f}% | {chk} |")
     print()
+    dg = rep.get("diag")
+    if dg:
+        lo, hi = BAND["S:wake_march"]
+        okd = (not dg["tags"]) and in_band("S:wake_march", dg["Vf"])
+        print("7. Diagnostic outside the score (coordinator ruling): k-w 2006 marched wake at kinf 1e-12, nutinf_rel 1")
+        print(f"   B' {f(dg['B'])}, R2y' {f(dg['R2y'])}, R2x' {f(dg['R2x'])}, R2xy' {f(dg['R2xy'])}, Vf' {f(dg['Vf'])}, independence (kinf 1e-14) d {pc(dg['d_ind'])}, "
+              f"floor (umin_rel 1e-3) d {pc(dg['d_floor'])}, tags {','.join(dg['tags']) or 'none'}; band {lo:g}..{hi:g}: {'inside' if in_band('S:wake_march', dg['Vf']) else 'outside'}")
+        q = sc["k-w 2006"]
+        up = dict(q["new"]); up["free"] += int(okd)
+        tot = sum(up[f_] / NFAM[f_] for f_ in NFAM) / len(NFAM)
+        print(f"   k-w 2006 total: frozen reading {100 * q['new_total']:.1f}% (lower bound; the frozen FREE test scaled omega_inf alone and missed this setup defect); "
+              f"with this cell at its diagnostic value {100 * tot:.1f}%")
+        print("   no other column was checked with both k_inf and omega_inf scaled (S-A and the K-series have a single free-stream value, which FREE scaled)")
+        print()
     for n_ in rep["notes"]:
         print("   note: " + n_)
     nt = [i for i, r_ in res.items() if "error" in r_.get("extra", {})]
