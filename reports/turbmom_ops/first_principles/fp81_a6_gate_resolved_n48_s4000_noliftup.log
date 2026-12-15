@@ -1,0 +1,12 @@
+commit 34d1bcd; cmd: ../../../.venv/bin/python fp81_a6_gate_resolved.py; env: N=48 NSTEP=4000 NWORK=4 OMP_NUM_THREADS=1 TMAX=20 
+LIFTUP=0 (lift-up removed from the response) N=48 NSTEP=4000 TMAX=20 G7=zero-flux SHEARW=1; state smoke_a3_coarse.npz (n0 32, interpolated); a''' g solve 29 its (change 9.0e-10), g(s_max) 0.0e+00
+phi 0.000: m at tau 0.25, 0.5, 1, 2: [0.984 0.949 0.845 0.6  ]  g: [0.984 0.948 0.842 0.581]  max m 1.000  m(20) +0.000  int m / int g 1.096  half-life m 2.445 g 2.326
+phi 0.393: m at tau 0.25, 0.5, 1, 2: [0.984 0.95  0.849 0.608]  g: [0.984 0.949 0.845 0.587]  max m 1.000  m(20) +0.000  int m / int g 1.109  half-life m 2.490 g 2.326
+phi 0.785: m at tau 0.25, 0.5, 1, 2: [0.985 0.953 0.86  0.634]  g: [0.985 0.952 0.852 0.605]  max m 1.000  m(20) +0.000  int m / int g 1.146  half-life m 2.645 g 2.436
+phi 1.178: m at tau 0.25, 0.5, 1, 2: [0.986 0.957 0.873 0.666]  g: [0.985 0.954 0.862 0.629]  max m 1.000  m(20) +0.001  int m / int g 1.189  half-life m 2.860 g 2.551
+phi 1.571: m at tau 0.25, 0.5, 1, 2: [0.987 0.961 0.883 0.693]  g: [0.986 0.957 0.869 0.646]  max m 1.000  m(20) +0.003  int m / int g 1.259  half-life m 3.090 g 2.671
+phi 1.963: m at tau 0.25, 0.5, 1, 2: [0.986 0.957 0.873 0.666]  g: [0.985 0.954 0.862 0.629]  max m 1.000  m(20) +0.001  int m / int g 1.189  half-life m 2.860 g 2.551
+phi 2.356: m at tau 0.25, 0.5, 1, 2: [0.985 0.953 0.86  0.634]  g: [0.985 0.952 0.852 0.605]  max m 1.000  m(20) +0.000  int m / int g 1.146  half-life m 2.645 g 2.436
+phi 2.749: m at tau 0.25, 0.5, 1, 2: [0.984 0.95  0.849 0.608]  g: [0.984 0.949 0.845 0.587]  max m 1.000  m(20) +0.000  int m / int g 1.109  half-life m 2.490 g 2.326
+largest memory-time difference 0.259; max m over angles 1.0000; max |m(TMAX)| 2.55e-03 (reading: DERIV 9.12 step 5')
+DONE exit 0

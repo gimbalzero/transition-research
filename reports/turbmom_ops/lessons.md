@@ -147,3 +147,21 @@ Each lesson: evidence, then the change made. The parent updates this after every
   - Long runs go to helpers, and only once the audit is clean. A run that only confirms an already-seen number is not
     launched (judge 9.13, finding 1).
   - The claim-lane rules are unchanged: paper first, freeze before solve, judge before freeze.
+- **A helper that goes idle is not running a job (2026-12-15).** Helpers launched long runs with setsid nohup, said
+  they would "push every 30 min", and then ended their turn. An idle session cannot push, and its container can be
+  restarted or reclaimed, which kills the job. The coordinator reported these runs as "still converging" without
+  checking.
+  - Every long-run brief must say: stay in a turn with a watch loop (Monitor or an until-loop) that wakes about
+    every 30 min, pushes the log and resumes after a restart.
+  - Before reporting a run as alive, read the helper's last push time.
+- **Runs resume from their own checkpoint (owner decision 2026-12-15, after the a″ fine pass died at three container
+  restarts).**
+  - Restarting from scratch after each restart meant a 3-hour run could never finish inside a container's lifetime.
+  - The fix is exact resume, verified bit-identical, through one idempotent launcher (`tools/run_resumable.sh`,
+    orchestration.md "Long runs resume").
+  - A run that resumes inexactly would be a silent shortcut, so a solver without a committed resume check may not be
+    resumed.
+
+- **Timestamps are written by the shell, never typed (2026-12-15).** Three entries in one night carried guessed times
+  that were in the future (05:00, 05:10, 05:25, 05:45 written at 04:38-05:28). Write `$(date -u +%H:%M)` into the
+  text in the same command that appends it.

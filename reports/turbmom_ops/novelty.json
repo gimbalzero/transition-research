@@ -815,6 +815,38 @@
    "difference": "application to a wall-normal-grid shear closure as the fuller version of a scalar triad memory; nearest work not excluded",
    "report": "reports/turbmom_ops/prior_art_reports/lra_t_rmc_before.md",
    "second_check": null
+  },
+  {
+   "item": "LRA-T opmem",
+   "kind": "idea",
+   "title": "Operator-projected scalar memory (energy-weighted trace of the full Lagrangian response, lift-up included) as the fuller version of the A6 scalar memory; Jensen bias of A6 (DERIV_LRA_T 9.17)",
+   "stage": "before",
+   "date": "2026-12-15",
+   "commit": "0baab61",
+   "rating": "N2",
+   "confidence": "low",
+   "depth": "shallow",
+   "read_in_full": 1,
+   "nearest": "Cambon's EDQNM2 (Cambon, Mansour & Godeferd 1997; Godeferd 2012): exact linear propagator times scalar isotropic eddy damping in the triad time; BKO 1993 multi-field RMC (matrix memory)",
+   "difference": "energy-weighted trace of the full non-normal Lagrangian response (lift-up included) as a scalar memory in an inhomogeneous log-layer LRA θ, motivated by a Jensen bound; nearest work not excluded",
+   "report": "reports/turbmom_ops/prior_art_reports/lra_t_opmem_before.md",
+   "second_check": null
+  },
+  {
+   "item": "LRA-T twomem",
+   "kind": "idea",
+   "title": "Two scalar memories (correlation m, response m^G) projected from the operator response, three leg-specific triad weights (DERIV_LRA_T 9.19)",
+   "stage": "before",
+   "date": "2026-12-15",
+   "commit": "2879b4f",
+   "rating": "N1",
+   "confidence": "medium",
+   "depth": "shallow",
+   "read_in_full": 1,
+   "nearest": "Hammett & Bowman 2002 multiple-rate Markovian closure (separate response and decorrelation rates; Θ_kpq at η_k+η_Cp+η_Cq, permuted between noise and damping)",
+   "difference": "tabulated operator-projected memories (not exponentials) in an inhomogeneous wall-turbulence LRA; nearest work not excluded",
+   "report": "reports/turbmom_ops/prior_art_reports/lra_t_twomem_before.md",
+   "second_check": null
   }
  ],
  "owed": [

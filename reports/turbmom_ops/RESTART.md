@@ -4,6 +4,58 @@ Read this to resume the research from where it stands. The parent session update
 
 **Current state: read [HANDOVER.md](HANDOVER.md) first (2026-12-13).** The sections below are the running log; the opening sections date from 2026-12-10 and are superseded where they differ.
 
+## LRA-T checkpoint, 2026-12-15 05:28 UTC (overnight; owner away until ~12:00 UTC; supersedes the 04:36 one below)
+- **A6 screen (step 5′).** Bounded on the refined edge. ∫m/∫g is 1.09-1.37 at n48 and 1.12-1.38 at n64; time step
+  converged (s4000 = s8000; s1000 = s4000). The grid fails 2% (3.0% at φ = 0), so the rule runs n80 once. It is running
+  here through tools/run_resumable.sh; relaunch with the command in NOTES.md after any restart.
+- **Split check:** without lift-up, the π/2 excess falls from 0.366 to 0.259 (n48). The remainder is "not lift-up";
+  its parts are not separated (judge 9.17).
+- **DERIV 9.17** (judge SOUND WITH FIXES, answered): a Jensen mechanism for A6 being short, under idealised hypotheses
+  only. Rival a⁵, the operator-projected memory (fp67 MEMFORM=operator, lra_t/opmem.py; defaults unchanged; resume
+  bit-identical; NSTEP5 = 1000). Its ledger:
+  - A6″: scalar projection of the triad;
+  - A6‴: FDT-type use of m for the response;
+  - a⁵ rule 1: m bounded, θ ≥ 0, grid as step 5′.
+
+  Prior art: N2, shallow.
+- **In flight (all through the launcher):**
+  - fp81 n80 (here);
+  - a⁵ smokes n48 and n56@0.003 (helpers "fine2" and "cs0195");
+  - fp81 WEIGHT=P, the A6‴ screen (helper "alt");
+  - a⁗ smoke n48 (helper "cs015"; for audit items 7-8);
+  - a″ fine pass (helper "fine", frozen 9.6 settings).
+- **Next:**
+  1. n80 → step-5′ reading.
+  2. a⁵ smokes → audit items 7-8, then the A6″ and A6‴ gates at the deciding n (A6″ needs a paper entry on
+     operator-triad conservation first).
+  3. a⁵ freeze, then the judge.
+
+## LRA-T checkpoint, 2026-12-15 04:36 UTC (supersedes the 03:48 one below; details in DERIV_LRA_T.md 9.14 and NOTES.md)
+- **Update (later on 2026-12-15): resume backbone in place** (owner decision). Long runs start and restart through
+  `tools/run_resumable.sh` and resume exactly from their own checkpoint (fp62, fp67, fp81; see orchestration.md "Long
+  runs resume"). After any restart, call the launcher again with the same arguments.
+- **fp81 n48 s4000 is in:** bounded, ∫m/∫g 1.09-1.37. Waiting for n64 s4000 and n64 s8000 on helpers before the
+  step-5′ reading. If n64 agrees, A6 goes to paper with a well-posed fuller version (the operator response).
+- **Owner setting:** progress comes from reasoning plus checks of a few minutes. The next decisive (frozen) run
+  waits until the operator audit (NOTES.md, items 1-8) is clean.
+- **a⁗ (DERIV 9.14):** a‴ + SBP4 zero-flux A7 (G7FORM=sbp4) + Galerkin L (LFORM=galerkin) + n ≥ 48. Not frozen.
+  - Smokes are on helpers with watch loops: n = 48; n = 56 @ ξ_min 0.003; n = 32.
+  - fp67 has exact checkpoint/resume (CKPT=1, RESUME=1; fp67_ckpt_check.log, bit-identical).
+  - No κ of any a⁗ state may be seen before its freeze.
+- **Audit status:**
+  - item 1 G7: fixed (SBP4);
+  - items 2-3, S1 edge and interior: numerical, gone at n ≥ 48/56 (fp80, fp84);
+  - item 5, L energy: minor defect, fixed by the Galerkin L (fp83);
+  - item 6, triad conservation: 0.1-0.2%, minor (fp85; split form optional);
+  - items 7 (window) and 8 (n-convergence of the fixed point): open, to be done on the a⁗ smokes.
+- **fp81 (A6 screen):** made memory-light at eb50d54 (the identical output is checked). Being rerun on three helpers:
+  n48/s4000, n64/s4000, n64/s8000. The reading is fixed in 9.12 step 5′.
+- **Still to do:** the a″ fine pass (helper, claude/frozen-run-fine), then the fp65 verdict.
+- **Next:**
+  1. Finish items 7-8 and fp81.
+  2. Write the a⁗ freeze answering the 9.13 findings, then have the judge review it.
+  3. Run the frozen runs with CKPT/RESUME.
+
 ## LRA-T checkpoint, 2026-12-15 03:48 UTC (supersedes the 01:55 one below; details in first_principles/DERIV_LRA_T.md 9.11-9.12 step 5′ and NOTES.md)
 - **a″ (9.6, frozen)**: expected FAIL (κ 1.47-1.93). The formal verdict waits for the fine pass, which is restarted
   fresh on the helper "Frozen fine pass (DERIV_LRA_T 9.6)" (branch claude/frozen-run-fine, 57e5560). Container
