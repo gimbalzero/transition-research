@@ -4,3 +4,4 @@ commit 9394753; cmd: sh -c python validation/turbmom_sep_step_sa_l2.py > validat
   it   400  dvel 1.222e-03  dturb 9.124e-04
   it   600  dvel 1.224e-03  dturb 1.530e-03
   it   800  dvel 1.540e-03  dturb 1.185e-02
+  it  1000  dvel 2.252e-03  dturb 1.450e-02
