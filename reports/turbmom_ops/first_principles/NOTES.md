@@ -993,3 +993,11 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   - This is the 8.10 A1 failure again: with the shear weight in X, the operator S1 grows without bound (rival a, fp55: 4.6e27). So the gate cannot be evaluated against this fuller version, which is ill-posed under A1.
   - The scalar projection of the shear weight is well-defined and small (fp69: 1%).
   - Next: fp72 with SHEARW=0 (the operator S1 without the shear weight; bounded in fp55) measures A6 for the remaining part.
+- 01:29 UTC: three results.
+  - **fp70 (code check, finding 6):** transfer_mem with g = exp(−μs) reproduces transfer_a6 within 0.4-1.0% in N and 0.9-1.6% in Gam, which is the angle-interpolation level. T/noise is −0.00601 against −0.00612: they agree within 1.1e-4, which passes the 1e-3 gate. The NTI = 4 refinement check is still owed.
+  - **fp72 with SHEARW = 0:** the operator response still diverges (m ~ 5e22 by τ = 2). At τ = 0.25, m = 0.78-0.80 against g = 0.83-0.88.
+  - **fp74 (the reason):** at the a″ state, in the reduced basis:
+    - L + G7 alone has max Re eig +0.65 (θ = 0) and +0.82 (π/2);
+    - the S1 operator at τ → ∞ has 2-3 of 29 eigenvalues with Re > 0 (up to +12), against a most negative of −173-185;
+    - L + G7 + S1: max Re +9 to +13.
+  - So the operator response, the "fuller version" of A6, is ill-posed on this grid even without the shear weight. A6's size cannot be measured against it. A6 is a closure choice that makes the one-time problem well-posed, as the 9.5 cut was a closure choice and not numerics. DERIV 9.10 records this; lessons.md gets the clause.

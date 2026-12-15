@@ -842,3 +842,21 @@ iterations 0-3 (unconverged) is SEEN.
 **Claims.**
 - 9.8's sentence "adds no assumption apart from A7′" is withdrawn.
 - a‴ removes A6′ and includes the shear weight. It keeps A1, A2′, A6, A7, A7′, W and C_s.
+
+### 9.10 A6 has no well-posed fuller version on this grid (2026-12-15 01:29 UTC; fp72, fp74)
+- **Measurement.**
+  - The operator response dG/dτ = (L + G7 + P S1(τ)) G, with the a‴ background memory, diverges at every angle, with or
+    without the shear weight (fp72, both logs; m ~ 1e22 by τ = 2).
+  - The cause (fp74, a″ state): L + G7 alone has growing eigenvalues (max Re +0.65 to +0.82), and S1(∞) has 2-3 of 29
+    eigenvalues with Re > 0 (up to +12).
+  - Before the divergence, at τ = 0.25, the operator correlation m is 5-9% below the scalar g.
+- **Consequence.**
+  - A6 is not a measurable shortcut of a well-posed fuller closure on this grid. It is the closure choice that makes
+    the one-time problem well-posed: the scalar memory keeps only the energy-weighted decay, which is positive.
+  - The 9.9 F5 gate for A6 ("memory time within 10%") cannot be evaluated, so it is replaced. A6 enters a‴ as a
+    declared closure choice, with its expected failure (strongly sheared, anisotropically decorrelating triads), the
+    early-time difference (5-9% at τ = 0.25) and the instability above stated in the freeze.
+  - A pass of a‴ could therefore not be read as a pass of the LRA. It would be a pass of the scalar-memory closure.
+- **Open on paper.** Whether the positive S1 directions are physical (anisotropic backscatter) or discretisation:
+  fp58 found growing directions in the dealiased basis too. Whether L + G7 has a genuine growing mode or a grid one.
+  Neither question changes a‴, which never uses these operators unprojected.

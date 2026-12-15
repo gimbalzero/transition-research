@@ -127,3 +127,7 @@ Each lesson: evidence, then the change made. The parent updates this after every
   Each check took minutes, and each failure cost most of a day of runs. "No shortcut at all" is not reachable, because
   the only closure-free description is the full simulation. The rule is that no shortcut is untested and none is
   frozen with an unknown size. Order the removals by measured size, largest first.
+  Clause (2026-12-15, after fp72/fp74): when the fuller version is itself ill-posed on the grid (the operator response
+  diverges), the simplification cannot be measured against it. It is then declared a closure choice in the freeze,
+  with its expected failure and whatever partial measurement exists, and a pass may not be read as a pass of the
+  fuller theory.
