@@ -5746,7 +5746,7 @@ REFUTED.
 
 Both reviews are SOUND WITH LIMITS. The frozen test remains PARTIAL. The exact equality refers to identical inputs in aligned axes. The empirical implication in the opening statement is conditional on T1–T5. No blanket exclusion follows from approximate matching. HO2000 budget and mean samples may differ. A physical low-Re cause of the floor has not been isolated. E8's empirical constants are illustrative. The interval forecast is heuristic. The coordinator had seen the entry-exam reading, so blindness applies at most to the isolated runner.
 
-## D55 (2026-12-15). What does the Principle lack in free shear, and can one rule that leaves every parallel wall flow bit-identical carry it? Status: NEGATIVE (scoped, paper and committed data; no solver run on any law). Draft, research session `claude/principle-jets-derivation`; not yet reviewed by the judge. Within the class examined (the Principle plus the exact normal-stress term, with its length modulated by one function of one local measure of the mean flow, one constant set), no member brings the plane jet into its band while keeping the wake, ordering the two jets correctly and leaving the wall rows unchanged. The physics the Principle lacks is the jet's response to its own streamwise decay. Every local signal of that decay is either shared with the wake or of order S² in the jet's bulk; the exact normal-stress term is local and absent from the wake, but it is worth 0–13% of the plane jet's rate against the 39–45% needed (screen-grade). Nothing frozen; no law proposed.
+## D55 (2026-12-15). What does the Principle lack in free shear, and can one rule that leaves every parallel wall flow bit-identical carry it? Status: revision 1 (2026-12-15) after judge DERIVATION report 1 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D55_derivation.md`): NEGATIVE (scoped) for the length modulations examined (g non-increasing in q; g monotone in m̂ over ξ ≤ 1; g monotone in the material-acceleration measure), without n; the n-inclusive negative of the first draft is WITHDRAWN, because check F1 broke A63 (§11). One candidate is written in §12: the exact normal-stress term closed as n = a_n|τ| with a_n from channel DNS (candidate N1), READY TO FREEZE pending the judge; not solved. Research session `claude/principle-jets-derivation`. The physics the Principle lacks is the jet's response to its own streamwise decay. Every local signal of that decay examined here is either shared with the wake or of order S² in the jet's bulk. The exact normal-stress term is absent from the wake and from parallel flow; solved with measured stresses (F1, screen-grade) it moves the plane jet from 0.181 to 0.112–0.150 and the round jet to 0.104, two to three times the frozen-shape estimate of the first draft.
 
 ### 1. Question and literature
 
@@ -5794,7 +5794,9 @@ rate of the shear magnitude is m̂ = (D|∂U/∂y|/Dt)/(∂U/∂y)², with D/Dt 
 
 ### 3. Exact consequences (each checked in `validation/turbmom_d55_principle_jets.log`)
 
-**E1 (scaling, Result 18).** In every self-similar row of the Principle, f′² = S w/Λ² with w the flow's momentum
+**E1 (scaling, Result 18).** [Revision 1, judge finding 9: the sympy residual only restates the substitution; the
+substantive claim, that the shape and the edge are closed under l → a l, including the marched mixing layers, is a
+paper statement.] In every self-similar row of the Principle, f′² = S w/Λ² with w the flow's momentum
 factor, and the edge is a functional of the shape only. So l → a l gives S → a² S exactly (sympy residual 0). The
 factor a each row needs, from the Principle's logged values:
 
@@ -5856,8 +5858,8 @@ Its share there was absorbed into the Principle's boundary-layer calibration (c)
 | ID | Statement | Physics | Where it should fail |
 |---|---|---|---|
 | A62 (#62) | The measured normal-stress profiles (GW76 plane jet, SHL31; Stanley et al. 2002 DNS; HCG 1994 LDA round jet) give n for the Principle's jets in units of U_c², as they stand | n is a data input to an exact term; the closure does not supply it | the three plane-jet sources disagree by the full size of the effect (§5.4) |
-| A63 | Frozen-shape first-order response: with n added, S_new/S = [∫₀¹ √w/Λ dξ / ∫₀¹ √(w + ξ n̂)/Λ dξ]², with the measured mean profile for w | the f(½) = 1 shooting condition of the mixing-length problem | the shape's own response to n is neglected; untested against a solved state (lessons 2026-12-15: an untested shortcut, so nothing below is frozen on it) |
-| A64 | The class examined: l → l g(μ) with μ one of q, m̂, or a measure not identically zero in parallel flow; g one function, monotone in μ, one constant set for every row | the class any local, objective, parallel-bit-identical modulation of the Principle falls into | a non-local μ (a functional of the layer) or a transported state is outside it, by construction |
+| A63 | Frozen-shape first-order response: with n added, S_new/S = [∫₀¹ √w/Λ dξ / ∫₀¹ √(w + ξ n̂)/Λ dξ]², with the measured mean profile for w | the f(1) = ½ shooting condition of the mixing-length problem | the shape's own response to n is neglected; untested against a solved state (lessons 2026-12-15: an untested shortcut, so nothing below is frozen on it) |
+| A64 | The class examined: l → l g(μ) with μ one of q, m̂, or a measure not identically zero in parallel flow; g one function, monotone in μ, one constant set for every row | the measures examined: q, m̂ (and, in revision 1, the material-acceleration measure a_m) | a non-local μ (a functional of the layer) or a transported state is outside it, by construction |
 
 No constant is calibrated in this entry.
 
@@ -5876,10 +5878,10 @@ from part 3 of the log):
   Stress-weighted over 0.2–1.5 it is 9.7·10⁻³ against 1.2·10⁻³. But the round jet needs the smaller cut (a 0.83–0.91
   against 0.74–0.78). Any g that is non-increasing in q therefore cuts the round jet more than the plane jet: the
   wrong order.
-- (iii) Gain. After the normal-stress term the plane jet still needs a 0.74–0.84 (§5.4). With l → l(1 − Mq), the
-  stress-weighted q needs M ≈ 140–220. The outer region of an adverse-gradient boundary layer has q ≈ 10⁻³–2·10⁻² at
-  η 0.3–0.95 (β 1–2, Coles profile, screen-grade), and q = 1 exactly at its edge (E4 f). That gain removes 11% to all
-  of the outer length there, so the APG wall rows (L4) change. In ZPG (q ≲ 3.5·10⁻⁴) it removes 3.5–8% at η 0.8–0.95.
+- (iii) Gain. [Revision 1: the figure M ≈ 140–220 and the boundary-layer q values of the first draft are withdrawn:
+  linear form, sign-cancelled mean, and a boundary-layer estimate that omitted V_x and had the wrong sign (judge
+  findings 3, 4). The exact E4 d form gives q = −5·10⁻⁶ to −8·10⁻⁵ at η 0.3–0.95 in a ZPG layer (revision-1 screen,
+  part A). No claim about APG outer layers is made beyond E4 f (q = 1 at a pressure-gradient edge).]
 - (iv) A core-only g, acting where q = O(1), cannot do it either. The measured deficit is in the bulk:
   `validation/turbmom_jet_profiles.log` gives measured/Principle mixing length 0.65, 0.46, 0.43, 0.47 and 0.53 at
   ξ 0.4–1.3, against 1.10 at ξ 0.2.
@@ -5887,11 +5889,14 @@ from part 3 of the log):
 **5.3 The Lagrangian measure m̂.** At matched measured rates, m̂ = (D|∂_yU|/Dt)/(∂_yU)² is −0.54, −0.26, −0.15 and
 −0.08 in the plane jet (S 0.105) at ξ 0.25, 0.5, 0.75 and 1. In the far wake (S_w 0.075) it is −0.66, −0.34, −0.24
 and −0.18 (screen-grade). The shear magnitude decays along the path in both flows, and at least as fast in the wake
-at every ξ ≤ 1. So a g monotone in m̂ cuts the wake at least as much as the plane jet and cannot raise S_wake/S_jet.
+at every ξ ≤ 1. So, over ξ ≤ 1 and at S_w 0.075, a g monotone in m̂ cuts the wake at least as much as the plane jet there. (Judge
+finding 2: at ξ 1.5 the jet's m̂ is +0.071 against the wake's +0.020, and at S_w 0.060 the wake's values are about
+level with the jet's; a g acting only on m̂ > 0 is examined in §13.)
 This is the kinematic reason for Result 41's finding (relaxation along the mean flow fixes jets as a class, not the
 ratio) and D19's equal ages (0.54 against 0.55). The family is already on the ruled-out list as the streamline lag.
 
-**5.4 The exact term n (screen-grade, under A62 and A63).**
+**5.4 The exact term n (screen-grade, under A62 and A63).** [Revision 1: the magnitudes below rest on A63, which F1
+broke; they are superseded by §11 and kept only as the record of the first draft.]
 - Plane jet. n̂ = (u′² − v′²)/U_c² is 0.031, 0.051 and 0.060 at ξ 0, 0.5 and 1 for GW76. The Stanley et al. DNS gives
   about 0 (u′ ≈ v′). With the authors' own 20% reduction of v′ it gives 0.020–0.024. So S_new/S is 0.865–0.870 (GW76),
   1.00 (DNS) and 0.935 (DNS, v′ × 0.8), for three Λ shapes (uniform, and κH with x_e 1.86 or 2.58). The Principle
@@ -5905,13 +5910,14 @@ ratio) and D19's equal ages (0.54 against 0.55). The family is already on the ru
   there comes from the k-model's broad k profile.
 
 **5.5 Combinations.** n plus g(q) keeps q's ordering defect (ii) and its gain (iii). n plus g(m̂) keeps the
-wake ≥ jet defect of 5.3. n alone stops at 0.157–0.182. So no member of the A64 class with n added passes the plane
-jet with the wake, orders the jets and leaves the wall rows unchanged. Each part of this rests on screen-grade
+wake ≥ jet defect of 5.3. n alone stops at 0.157–0.182. [Revision 1: the n-inclusive statement is withdrawn (F1, §11). What stands: without n, no g non-increasing in q
+and no g monotone in m̂ over ξ ≤ 1 passes the plane jet with the wake and the jet ordering, parallel rows
+bit-identical.] Each part of this rests on screen-grade
 magnitudes (5.2 ii–iv, 5.3, 5.4) and on exact kinematics (E3–E5).
 
 **5.6 What the Principle lacks.** The plane jet may carry at most about 0.70 of the wake's stress per unit
 l²(∂U/∂y)² ((0.779/0.929)², E1). At its stress peak, though, its mean deformation is simple shear to 10⁻⁴ (E4), and its Lagrangian history
-signal is no stronger than the wake's (5.3). The missing ingredient is therefore not a property of the point: it is
+signal is no stronger than the wake's (5.3). The missing ingredient is therefore not captured by the point measures examined (q, m̂, a_m); it may be
 a property of the layer, namely how the turbulence responds to the momentum advection θ of the spatial jet. D45 §8
 already names what any rule passing the wake/jet row must carry: a functional of the layer, with c_w/c_j > 1.09.
 Result 61's entrainment front is one such functional. It passes the plane jet (0.1052 in
@@ -5971,3 +5977,131 @@ Uncertainties, kept apart:
 ### 10. After the test
 
 Not applicable: nothing was frozen.
+
+### 11. Revision 1: check F1 (assumption test of A63; screen-grade)
+
+`validation/turbmom_d55_f1_ns.py` (+ `.log`) adds the measured source ξ n̂(ξ) to the Principle's own similarity
+problem (new option `ns_src` of `sigma.similarity`, off by default; every default path unchanged) and re-solves it
+at n 1001 and 2001. n̂ is the measured profile, set to 0 beyond the data. The frozen-shape column is §5.4's formula
+evaluated on the Principle's own solved profile.
+
+| Jet, source of n | Re-solved S (both grids) | Ratio to 0.1814 / 0.1239 | Frozen-shape ratio | ln ratio / ln frozen |
+|---|---|---|---|---|
+| plane, GW76 | 0.1118 | 0.616 | 0.855 | 3.09 |
+| plane, Stanley DNS v′ × 0.8 | 0.1502 | 0.828 | 0.929 | 2.56 |
+| plane, Stanley DNS as traced | 0.2913 / 0.3942 (grids disagree) | — | 1.002 | not counted |
+| round, HCG LDA | 0.1043 / 0.1042 | 0.841 | 0.912 | 1.88 |
+
+Reading:
+- A63 is broken. The shape's own response multiplies the logarithm of the frozen-shape cut by 1.9–3.1, so the first
+  draft's "0–13%, insufficient" becomes 17–38% for the plane jet (GW76: 0.1118, 1.6% above the band) and 16% for
+  the round jet (0.104, 2% above its band).
+- The traced DNS (u′ ≈ v′, n̂ slightly negative near the axis) gives no grid-converged solution and is not counted.
+- The term is not a rule as imposed here (judge finding 5): n comes from data (A62).
+- What F1 shows is that the exact term, at the measured size, is of the order the plane jet needs. A rule must supply
+  n from the Principle's own state (§12).
+
+Ledger: #63 BROKEN (F1).
+
+### 12. Revision 1: candidate N1, the normal-stress term closed by the Principle's stress. Status: READY TO FREEZE (pending judge DERIVATION); not solved
+
+**Question.** Can the exact normal-stress term, with n = u² − v² closed from the Principle's own stress, carry the
+jets while every parallel row stays bit-identical?
+
+**Rule.**
+- Thin-layer momentum: U ∂U/∂x + V ∂U/∂y = −∂n/∂x + (1/r^j) ∂(r^j τ)/∂y, with τ the Principle's stress (unchanged) and
+  **n = a_n |τ|**.
+- In the round jet, n stands for the whole axisymmetric combination u² − v² + ∫_r^∞ (v² − w²)/r′ dr′ (A66).
+- One constant: **a_n = 2.90**, the mean of (u′² − v′²)/|u′v′| over y/h 0.2–0.7 in the Hoyas–Jiménez channel at
+  Re_τ 2000 (`data/channel_dns`; revision-1 screen, part C). Declared calibration case: that channel profile. No
+  free-shear data enter a_n.
+
+**Exact consequences.**
+- (X1) Every parallel row is bit-identical: ∂n/∂x = 0. In `sigma.parallel` the term does not exist.
+- (X2) The small-deficit self-similar wake is unchanged: the term is O(u_s/U_∞) there (D19). Its similarity row stays
+  0.0695.
+- (X3) In the self-similar jets τ = U_c² S w, so the source is ξ n̂ = a_n S ξ w. The similarity problem becomes
+  N f′ = −S w (1 + a_n S ξ): the plane and round jets carry the factor (1 + a_n S ξ), which grows with S. So a jet that
+  spreads too fast gets the larger correction.
+- (X4) Marched wall rows are not bit-identical. In ZPG the von Kármán integral gains about a_n ∫τ̂ dη · δ′ · C_f/2 ≈
+  1.5–2% of the friction term (E6, paper).
+
+**Closure assumptions.**
+
+| ID (ledger) | Statement | Why | Where it should fail |
+|---|---|---|---|
+| A65 (#65) | u² − v² = a_n |τ| with one a_n in every flow | the channel outer layer gives 2.2–3.3 (Re_τ 550–2000; ratio rises with Re); GW76's plane jet gives 2.4–2.9 at ξ 0.5–1 and 3.1–3.7 at ξ 0.25 and 1.5 | on jet axes |τ| = 0 while the measured n̂ is 0.03 (GW76); Stanley's DNS gives u′ ≈ v′ |
+| A66 (#66) | the round combination takes the same a_n | no separate constant | HCG LDA gives n/|u′v′| ≈ 1.25–1.7 at ξ 0.5–1, so N1 over-supplies n in the round jet by about 2× |
+| A67 (#67) | response map for the prediction: S = S_P R(S)^p, R the frozen-shape ratio on the Principle's own profile, p ∈ [1.88, 3.09] the spread measured in F1 | the only measured link between the frozen estimate and the solved response | the source shape a_n S ξ w differs from the F1 sources (zero on the axis, larger at ξ ≈ 1); measured against the fuller version only on the three F1 sources |
+
+Calibrated constants: one (a_n), on the channel.
+
+**Prediction (from the revision-1 screen, part C; not solved).** Rows, and the band each prediction gives:
+- **P1, plane jet S:** 0.101–0.134. At the declared a_n = 2.90 it is 0.108–0.126. Row band 0.100–0.110.
+- **P2, round jet S:** 0.082–0.102. At a_n 2.90 it is 0.086–0.097. Band 0.086–0.102.
+- **P3, plane wake (similarity):** 0.0695, exact (X2).
+- **P4, wake/plane jet:** 0.52–0.69. Band 0.55–1.05.
+- **P5, round/plane jet:** 0.75–0.81, with the same p in both jets. Band 0.82–1.0, so the expected outcome is a
+  marginal FAIL. With independent p the range is wider; this is a stated limit.
+- **P6, parallel rows:** bit-identical (X1).
+- **P7, ZPG boundary-layer C_f:** changes by at most 3% (paper, X4).
+- **Not predicted:** the mixing layers, APG stations and the wall jet. The sign there is not settled on paper; the
+  test session reports them.
+
+**Pass criterion of the law** (to be frozen with the reservation):
+- P1 and P2 inside their row bands on two grids within 2%;
+- P3 and P6 hold exactly;
+- no wall row that the Principle passes today flips to fail.
+
+The derivation's prediction is falsified if solved P1 or P2 lie outside the predicted intervals by more than the
+two-grid change, or if P3 or P6 fail.
+
+**Uncertainties, kept apart.**
+- Prediction uncertainty: a_n 2.2–3.5 (Re and y range of the channel ratio) and p 1.88–3.09 (A67). Most of the
+  P1 width comes from p.
+- Measurement spread: the row bands. The plane-jet n̂ sources differ by the full effect (A65's limit).
+- Numerical error: F1's grids agree to four digits for the counted sources. The eventual solve must show the 2%
+  two-grid check.
+
+**What a pass would and would not show.** The plane jet's expected value straddles its band's upper edge, so the
+test discriminates. Wilcox k-ω passes both jets, so a jet pass is not evidence by itself (lesson, Result 97 audit).
+The row it fails, the wake/plane-jet ratio at its lower edge, is P4, and the mixing layers decide the rest. The
+round jet would pass partly because A66 over-supplies n (about 2×). That is disclosed here, before any solve.
+
+**SEEN for §12.**
+- F1 (this revision), with GW76, Stanley and HCG normal stresses;
+- the Hoyas–Jiménez channel profiles at Re_τ 550, 950 and 2000;
+- `validation/turbmom_scorecard_k.log`;
+- Result 91 (k-width with c_n).
+
+No solve of N1 has been run.
+
+**Unresolved.**
+- How n enters the marched solvers (`sigma.march`, `walljet.march`): lag n from the previous station, one code path.
+- The mixing-layer sign.
+- A67 is a shortcut, measured only on three sources.
+
+### 13. Revision 1: the members the judge listed as unexamined (paper first; screen-grade magnitudes)
+
+| Member | Status | Reason |
+|---|---|---|
+| g non-decreasing in q, acting where q < 0 | **OPEN** (a candidate for its own derivation; not written here) | It orders the jets correctly: q at ξ 1 and 1.5 is −3.5·10⁻³ and −1.2·10⁻² in the plane jet against −4.5·10⁻⁴ and −9.5·10⁻³ in the round jet. The wake (q > 0, → 0), the mixing layer (q = 0) and every parallel row are untouched, and so is the APG edge (q = +1). The ZPG outer layer has q −5·10⁻⁶ to −8·10⁻⁵, two decades below the jet's flank. A rotation-dominance sensitivity of Bradshaw's size (l/l₀ = 1 − βε, β ≈ 10, ε ≈ −q) gives a 3–12% cut on the flank, and the shape amplification of F1 (power 1.9–3.1) could make that enough. No response model or β is derived. Curved-wall data in `data/curved_channel_dns` and `data/curved_shear_*` would fix β off the free-shear rows. Rotating-channel parallel rows, if scored, would have q ≠ 0 and need checking |
+| g on \|q\| | not a separate candidate | On q > 0 it is the wrong order (5.2 ii: the round jet's core is wider, 0.74 S against 0.46 S, and its q is larger at ξ 0.25–0.5), and it acts at APG edges (q = 1). Its q < 0 part is the row above |
+| g on q > 0 only | KILLED (screen) | wrong jet order, 5.2 ii |
+| g non-increasing in m̂, acting where m̂ > 0 | OPEN, weak | It acts only on the outer flank ξ ≳ 1.2, where the stress is below half its peak. The jet's +0.071 at ξ 1.5 is 2.5–4.4× the wake's (+0.016 to +0.028 across the wake band). The mixing layer and boundary layer are not quantified |
+| material acceleration, a_m = l\|DU/Dt\|/(l²S²) = l\|∂τ/∂y\|/\|τ\| in thin free shear | KILLED (screen) for monotone g | With g(0) = 1 (parallel flow), a non-decreasing g has g ≥ 1, so the plane jet cannot shorten. A non-increasing g cuts where a_m is large. The screen (part B) gives the wake 0.16–0.74 and the mixing layer 0.38–0.62 at ξ, η 0.5–1.5, against the plane jet's 0.003–0.36 at ξ 0.5–1 (0.167 at 1.5). So it cuts the wake and the mixing layer more than the jet, and the r = 0.6 mixing layer needs a longer length |
+| composite or signed measures (5.1's general statement) | not examined | 5.1 is shown for one μ only. "Every quantity that is a function of the Principle's own local state" is withdrawn as a claim |
+
+### 14. Revision 1: changes made to items 1–9
+
+- Wording adopted from the judge's "may not claim" list: the header, 5.5, 5.6, row 64 status and basis, the A64
+  Physics column, and 5.2 iii.
+- The A63 shooting condition now reads f(1) = ½.
+- One standard: q and n are both judged on bit-identical parallel rows. Marched rows are reported separately; neither
+  q (E4 d) nor n (E6) is bit-identical on them.
+- E1's sympy line is marked a restatement.
+
+Scripts:
+- `validation/turbmom_d55_f1_ns.py` (+ `.log`, about 2 min);
+- `validation/turbmom_d55_rev1_screens.py` (+ `.log`, about 1 min): parts A (exact E4 d boundary-layer q), B (a_m)
+  and C (a_n from the channel; the N1 response map).

@@ -1,0 +1,39 @@
+PART A  [screen] exact E4(d) q in the ZPG boundary-layer outer region (Coles, Pi 0.55, delta' 0.014, n 0.85)
+[screen]   eta 0.3: q = -5.02e-06
+[screen]   eta 0.5: q = -1.25e-05
+[screen]   eta 0.8: q = -3.84e-05
+[screen]   eta 0.95: q = -7.80e-05
+
+PART B  [screen] a_m = Lambda |w'|/|w| (thin free shear: DU/Dt = d tau/dy), Lambda from the Principle's edges
+[screen]   xi 0.25: plane jet 1.278   wake 2.108   mixing layer (eta 0.25) 0.201
+[screen]   xi 0.50: plane jet 0.357   wake 0.737   mixing layer (eta 0.50) 0.383
+[screen]   xi 0.75: plane jet 0.003   wake 0.159   mixing layer (eta 0.75) 0.529
+[screen]   xi 1.00: plane jet 0.165   wake 0.198   mixing layer (eta 1.00) 0.619
+[screen]   xi 1.50: plane jet 0.167   wake 0.602   mixing layer (eta 1.50) 0.559
+
+PART C  [screen] candidate N1: n = a_n |tau| in the exact normal-stress term
+observation channel Re_tau 550: (u'^2 - v'^2)/|u'v'| over y/h 0.2-0.7: mean 2.246, range 2.173-2.476
+observation channel Re_tau 950: (u'^2 - v'^2)/|u'v'| over y/h 0.2-0.7: mean 2.489, range 2.398-2.695
+observation channel Re_tau 2000: (u'^2 - v'^2)/|u'v'| over y/h 0.2-0.7: mean 2.899, range 2.673-3.273
+a_n (declared: Re_tau 2000, y/h 0.2-0.7 mean) = 2.899
+[screen] F1 response amplification p = ln(solved ratio)/ln(frozen ratio), sources with a cut: [np.float64(1.88), np.float64(2.56), np.float64(3.09)]
+[screen] plane_jet: a_n 2.20, p 1.00: S = 0.1517
+[screen] plane_jet: a_n 2.20, p 1.88: S = 0.1343
+[screen] plane_jet: a_n 2.20, p 3.09: S = 0.1173
+[screen] plane_jet: a_n 2.90, p 1.00: S = 0.1455
+[screen] plane_jet: a_n 2.90, p 1.88: S = 0.1260
+[screen] plane_jet: a_n 2.90, p 3.09: S = 0.1078
+[screen] plane_jet: a_n 3.50, p 1.00: S = 0.1408
+[screen] plane_jet: a_n 3.50, p 1.88: S = 0.1200
+[screen] plane_jet: a_n 3.50, p 3.09: S = 0.1012
+[screen] plane_jet: amplified range S = 0.1012-0.1343; frozen (p = 1) 0.1408-0.1517
+[screen] round_jet: a_n 2.20, p 1.00: S = 0.1104
+[screen] round_jet: a_n 2.20, p 1.88: S = 0.1015
+[screen] round_jet: a_n 2.20, p 3.09: S = 0.0919
+[screen] round_jet: a_n 2.90, p 1.00: S = 0.1072
+[screen] round_jet: a_n 2.90, p 1.88: S = 0.0967
+[screen] round_jet: a_n 2.90, p 3.09: S = 0.0861
+[screen] round_jet: a_n 3.50, p 1.00: S = 0.1047
+[screen] round_jet: a_n 3.50, p 1.88: S = 0.0932
+[screen] round_jet: a_n 3.50, p 3.09: S = 0.0818
+[screen] round_jet: amplified range S = 0.0818-0.1015; frozen (p = 1) 0.1047-0.1104

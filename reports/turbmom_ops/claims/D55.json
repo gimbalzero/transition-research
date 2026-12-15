@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D55",
  "coverage": {
   "status": "partial",
-  "missing": "sections 5.2-5.5 rest on screen-grade magnitudes and are stated here only in words (conditional, paper); E3's range argument and E6's estimate are paper; judge review"
+  "missing": "sections 5.2-5.5, 11-13 rest on screen-grade magnitudes and are stated only in words (conditional, paper); candidate N1 (section 12) has no prediction row until frozen; E3 and E6 are paper; judge review of revision 1"
  },
  "claims": [
   {
@@ -11,7 +11,14 @@
    "kind": "exact",
    "proof": "symbolic",
    "statement": "E1: in the Principle's mixing-length similarity problem f'^2 = S w / Lambda^2, so l -> a l maps a solution to a solution with S -> a^2 S (the edge is a shape functional).",
-   "evidence": [{"log": "validation/turbmom_d55_principle_jets.log", "match": "E1 \\|f'\\|\\(a Lambda, a\\^2 S\\) - \\|f'\\|\\(Lambda, S\\) = (?P<v>\\S+)", "count": 1, "text": "0"}]
+   "evidence": [
+    {
+     "log": "validation/turbmom_d55_principle_jets.log",
+     "match": "E1 \\|f'\\|\\(a Lambda, a\\^2 S\\) - \\|f'\\|\\(Lambda, S\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
   },
   {
    "id": "D55.E3",
@@ -24,49 +31,98 @@
    "kind": "exact",
    "proof": "symbolic",
    "statement": "E4a: Q = 0 in every parallel flow U(y), V = 0.",
-   "evidence": [{"log": "validation/turbmom_d55_principle_jets.log", "match": "2a parallel U\\(y\\), V = 0: continuity 0  Q = (?P<v>\\S+)", "count": 1, "text": "0"}]
+   "evidence": [
+    {
+     "log": "validation/turbmom_d55_principle_jets.log",
+     "match": "2a parallel U\\(y\\), V = 0: continuity 0  Q = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
   },
   {
    "id": "D55.E4b",
    "kind": "exact",
    "proof": "symbolic",
    "statement": "E4b: for any planar layer U = F(eta), eta = (y - a x)/(s x), with V from continuity (the self-similar mixing layer at any velocity ratio), Q = 0: the mean deformation is exactly simple shear.",
-   "evidence": [{"log": "validation/turbmom_d55_principle_jets.log", "match": "2b Q = (?P<v>\\S+)", "count": 1, "text": "0"}]
+   "evidence": [
+    {
+     "log": "validation/turbmom_d55_principle_jets.log",
+     "match": "2b Q = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
   },
   {
    "id": "D55.E4c",
    "kind": "exact",
    "proof": "symbolic",
    "statement": "E4c: in the far small-deficit plane wake Q/U_y^2 = (b/x)^2 f (xi f' - f)/(4 f'^2), an x-independent shape times (b/x)^2, which tends to 0 at small deficit.",
-   "evidence": [{"log": "validation/turbmom_d55_principle_jets.log", "match": "2c far wake \\(scale \\(b/x\\)\\^2\\): continuity residual 0;.*independent of x: (?P<v>\\S+)", "count": 1, "text": "True"}]
+   "evidence": [
+    {
+     "log": "validation/turbmom_d55_principle_jets.log",
+     "match": "2c far wake \\(scale \\(b/x\\)\\^2\\): continuity residual 0;.*independent of x: (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
   },
   {
    "id": "D55.E4d",
    "kind": "exact",
    "proof": "symbolic",
    "statement": "E4d: in a defect layer U = U_e - u_tau F(y/delta), delta = D x^n (u_tau constant), Q/U_y^2 = delta'^2 H (1 - n)/(n F'), H' = eta F'.",
-   "evidence": [{"log": "validation/turbmom_d55_principle_jets.log", "match": "2d defect layer delta = D x\\^n \\(scale delta'\\^2\\): continuity residual 0;.*independent of x: (?P<v>\\S+)", "count": 1, "text": "True"}]
+   "evidence": [
+    {
+     "log": "validation/turbmom_d55_principle_jets.log",
+     "match": "2d defect layer delta = D x\\^n \\(scale delta'\\^2\\): continuity residual 0;.*independent of x: (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
   },
   {
    "id": "D55.E4e_plane",
    "kind": "exact",
    "proof": "symbolic",
    "statement": "E4e: in the self-similar plane jet Q/U_y^2 = S^2 (-F f' - f^2)/(4 f'^2), F' = f (x-independent shape times S^2).",
-   "evidence": [{"log": "validation/turbmom_d55_principle_jets.log", "match": "2e plane jet \\(scale S\\^2\\): continuity residual 0;.*independent of x: (?P<v>\\S+)", "count": 1, "text": "True"}]
+   "evidence": [
+    {
+     "log": "validation/turbmom_d55_principle_jets.log",
+     "match": "2e plane jet \\(scale S\\^2\\): continuity residual 0;.*independent of x: (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
   },
   {
    "id": "D55.E4e_round",
    "kind": "exact",
    "proof": "symbolic",
    "statement": "E4e: in the self-similar round jet (hoop strain included) Q/U_r^2 = S^2 R(xi) with R x-independent, as printed.",
-   "evidence": [{"log": "validation/turbmom_d55_principle_jets.log", "match": "2e round jet: continuity residual 0;.*independent of x: (?P<v>\\S+)", "count": 1, "text": "True"}]
+   "evidence": [
+    {
+     "log": "validation/turbmom_d55_principle_jets.log",
+     "match": "2e round jet: continuity residual 0;.*independent of x: (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
   },
   {
    "id": "D55.E5",
    "kind": "exact",
    "proof": "symbolic",
    "statement": "E5: in the plane jet the Lagrangian shear rate m = (D U_y/Dt)/U_y^2 = S (-F f'' - 3 f f')/(2 f'^2), x-independent; in the far wake m = S_w (xi f'' + 2 f')/f'^2 to leading order in u_s/U_inf.",
-   "evidence": [{"log": "validation/turbmom_d55_principle_jets.log", "match": "2g plane jet: m / S = .*independent of x: (?P<v>\\S+)", "count": 1, "text": "True"}]
+   "evidence": [
+    {
+     "log": "validation/turbmom_d55_principle_jets.log",
+     "match": "2g plane jet: m / S = .*independent of x: (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
   },
   {
    "id": "D55.E6",
@@ -78,25 +134,59 @@
    "id": "D55.O1",
    "kind": "observation",
    "statement": "GW76 plane jet (SHL31): (u'^2 - v'^2)/U_c^2 on the axis read from the committed profiles.",
-   "data": ["data/free_shear_agard/SHL31_planejet.dat"],
-   "evidence": [{"log": "validation/turbmom_d55_principle_jets.log", "match": "observation GW76 plane jet: \\(u'\\^2 - v'\\^2\\)/U_c\\^2 at xi 0, 0.5, 1: (?P<v>{NUM})", "count": 1, "equals": 0.0307, "tol": 0.0001}]
+   "data": [
+    "data/free_shear_agard/SHL31_planejet.dat"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d55_principle_jets.log",
+     "match": "observation GW76 plane jet: \\(u'\\^2 - v'\\^2\\)/U_c\\^2 at xi 0, 0.5, 1: (?P<v>{NUM})",
+     "count": 1,
+     "equals": 0.0307,
+     "tol": 0.0001
+    }
+   ]
   },
   {
    "id": "D55.O2",
    "kind": "observation",
    "statement": "HCG 1994 LDA round jet: half-width eta = r/(x - x0) at U/U_c = 1/2 from the committed fits.",
-   "data": ["data/round_jet_hcg1994/profiles_lda.csv"],
-   "evidence": [{"log": "validation/turbmom_d55_principle_jets.log", "match": "observation HCG LDA round jet: half-width eta (?P<v>{NUM})", "count": 1, "equals": 0.0936, "tol": 0.0001}]
+   "data": [
+    "data/round_jet_hcg1994/profiles_lda.csv"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d55_principle_jets.log",
+     "match": "observation HCG LDA round jet: half-width eta (?P<v>{NUM})",
+     "count": 1,
+     "equals": 0.0936,
+     "tol": 0.0001
+    }
+   ]
   },
-  {"id": "D55.A62", "kind": "assumption", "statement": "A62 (#62): the measured normal-stress profiles give n for the Principle's jets as they stand."},
-  {"id": "D55.A63", "kind": "assumption", "statement": "A63 (#63): frozen-shape first-order response of the Principle's similarity problem to the added source (untested shortcut)."},
-  {"id": "D55.A64", "kind": "assumption", "statement": "A64 (#64): the class examined, l -> l g(mu) with mu one of q, the Lagrangian shear rate, or a measure not identically zero in parallel flow; g monotone; one constant set."},
+  {
+   "id": "D55.A62",
+   "kind": "assumption",
+   "statement": "A62 (#62): the measured normal-stress profiles give n for the Principle's jets as they stand."
+  },
+  {
+   "id": "D55.A63",
+   "kind": "assumption",
+   "statement": "A63 (#63): frozen-shape first-order response of the Principle's similarity problem to the added source (untested shortcut)."
+  },
+  {
+   "id": "D55.A64",
+   "kind": "assumption",
+   "statement": "A64 (#64): the class examined, l -> l g(mu) with mu one of q, the Lagrangian shear rate, or a measure not identically zero in parallel flow; g monotone; one constant set."
+  },
   {
    "id": "D55.C1",
    "kind": "conditional",
    "proof": "paper",
-   "under": ["D55.A62", "D55.A63", "D55.A64"],
-   "statement": "C1 (sections 5.2-5.5): no member of the A64 class, with or without the exact normal-stress term, brings the plane jet into its band while keeping the wake, ordering the round and plane jets correctly and leaving the wall rows unchanged; the magnitudes behind this are screen-grade and are given in the entry, not here."
+   "under": [
+    "D55.A64"
+   ],
+   "statement": "C1 (sections 5.2, 5.3, 13; revision 1): without the normal-stress term, no g non-increasing in q, no g monotone in the Lagrangian shear rate over xi <= 1, and no g monotone in the material-acceleration measure passes the plane jet with the wake and the correct jet order while parallel rows stay bit-identical; the magnitudes are screen-grade and are in the entry. The n-inclusive form of the first draft is withdrawn (A63 broken by F1)."
   }
  ]
 }

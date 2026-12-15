@@ -1157,7 +1157,7 @@ def _shoot_f(kind, S, xi, N, ns=None):
 
 def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3000, tol=1e-7,
                relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20,
-               engulf=False, fe=None, lam=None, kl=None, init=None):
+               engulf=False, fe=None, lam=None, kl=None, init=None, ns_src=None):
     """Self-similar plane_jet / round_jet / plane_wake.  closure 'principle' (local equilibrium,
     Result 18), 'sigma' (the rule; advect=False drops advection, a diagnostic) or 'komega'
     (Wilcox 2006; free-stream K, W in similarity units).  Returns S (= dy_1/2/dx for jets,
@@ -1184,6 +1184,9 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
     lb = _num.loop("sigma.similarity.bisection", 80, 1e-10, n_y=n)
     for it in range(iters):
         ns = cn * xi * K if (cn and K is not None) else None
+        if ns_src is not None:
+            # D55 check F1 (option, off by default): a fixed normal-stress source xi n_hat(xi) on the xi grid (jets)
+            ns = np.asarray(ns_src, float)
         # S such that f(1) = 1/2 (f(1) decreases with S)
         i1 = int(round(1.0 / h))
         lo, hi = 1e-6, 50.0

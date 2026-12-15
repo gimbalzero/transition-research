@@ -1,0 +1,12 @@
+plane_jet n 1001: Principle control S = 0.1814  converged True
+  n from GW76                 (data to xi 2.30): re-solved S = 0.1118 (ratio 0.616, converged True);  frozen-shape ratio 0.855;  re-solved/frozen 0.721
+  n from Stanley DNS          (data to xi 2.85): re-solved S = 0.2913 (ratio 1.606, converged True);  frozen-shape ratio 1.002;  re-solved/frozen 1.603
+  n from Stanley DNS v'x0.8   (data to xi 2.85): re-solved S = 0.1502 (ratio 0.828, converged True);  frozen-shape ratio 0.929;  re-solved/frozen 0.891
+plane_jet n 2001: Principle control S = 0.1814  converged True
+  n from GW76                 (data to xi 2.30): re-solved S = 0.1118 (ratio 0.616, converged True);  frozen-shape ratio 0.855;  re-solved/frozen 0.721
+  n from Stanley DNS          (data to xi 2.85): re-solved S = 0.3942 (ratio 2.174, converged True);  frozen-shape ratio 1.002;  re-solved/frozen 2.169
+  n from Stanley DNS v'x0.8   (data to xi 2.85): re-solved S = 0.1502 (ratio 0.828, converged True);  frozen-shape ratio 0.929;  re-solved/frozen 0.891
+round_jet n 1001: Principle control S = 0.1239  converged True
+  n from HCG LDA              (data to xi 2.67): re-solved S = 0.1043 (ratio 0.841, converged True);  frozen-shape ratio 0.912;  re-solved/frozen 0.922
+round_jet n 2001: Principle control S = 0.1239  converged True
+  n from HCG LDA              (data to xi 2.67): re-solved S = 0.1042 (ratio 0.841, converged True);  frozen-shape ratio 0.912;  re-solved/frozen 0.922
