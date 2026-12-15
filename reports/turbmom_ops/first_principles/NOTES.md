@@ -1295,3 +1295,12 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   STATE=states_a6/smoke_a5_n48_run.npz TMAX5=40 NSTEP5=2000 NWORK=4 CKPTDIR=states_a6/fp89_ckpt_a5n48
   ../../../tools/run_resumable.sh fp89_a5_n48 fp89_a5_n48.log 'states_a6/fp89_ckpt_a5n48/*.npz' --
   ../../../.venv/bin/python fp89_a6pp_gate.py
+
+### 10:00 UTC, 2026-12-15: fp89 phase 1 on the converged a⁵ n48 state (screen; deciding grid is n80)
+- A6‴ size, ∫m^G/∫m − 1 at φ = 0, π/8, π/4, 3π/8, π/2: +0.102, +0.095, +0.072, +0.040, −0.061. On the a‴ background
+  the same ratios were +0.19 to +0.06: self-consistency in the a⁵ solve roughly halves the difference, and at π/2 the
+  sign reverses. Against the 10% rule of gate G1 the n48 reading is marginal (0.102 at φ = 0, the other angles
+  inside). No reading of the gate is taken from n48; the rule is applied once, on the n80 state, as written in 9.20.
+- Because the value sits on the threshold, both branches are being prepared: the a⁵ runs continue and the a⁶ smoke
+  (n48) is running on a helper. No change to the threshold.
+- Phase 0: one-triad energy residual 3.5e-3 (operator legs), 3.7e-3 (scalar legs). Phase 2 (A6″) is running.
