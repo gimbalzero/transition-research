@@ -33,7 +33,7 @@ def ml(n):
 
 
 out = {}
-for v in ("default", "sd0", "fb1"):
+for v in ("default", "sd0"):    # fb1: turbmom_d63_komega_fb1.py (split after the 50-min timeout)
     variant(v)
     row = {}
     for kind in ("plane_jet", "round_jet", "plane_wake"):

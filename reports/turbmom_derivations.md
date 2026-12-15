@@ -7253,7 +7253,7 @@ A decisive test of a member with D > 0 needs its own derivation of the edge beha
 
 **Prior art:** a BEFORE check is requested through the coordinator.
 
-## D63 (2026-12-15). Diagnostic: is k-ω 2006's jet/wake ratio carried by edge cross-diffusion? Status: PREDICTION FROZEN (this commit, before the run). An assumption test of ledger #79, not a law. Research session `claude/principle-jets-derivation`.
+## D63 (2026-12-15). Diagnostic: is k-ω 2006's jet/wake ratio carried by edge cross-diffusion? Status: RUN. Prediction frozen at 0433608d, before the run. P1 FALSIFIED in direction: removing σ_d raises wake/jet from 1.03 to 2.73, it does not lower it. P2 and P3 hold. #79 as worded is refuted. The edge is the lever, but cross-diffusion works by suppressing a free-stream sensitivity that would otherwise make the wake three times too fast. An assumption test, not a law. Research session `claude/principle-jets-derivation`.
 
 ### 1. What is tested
 
@@ -7288,3 +7288,40 @@ run.
 **Uncertainties:**
 - the default rows are flagged unconverged, so a variant counts only if both grids agree within 2%;
 - measurement spread is not involved (model against model).
+
+### 3. Outcome
+
+Logs: `validation/turbmom_d63_komega_edge.log` (default and σ_d = 0) and `turbmom_d63_komega_fb1.log` (f_β = 1). The
+first script's 50-minute timeout cut off its f_β leg, so that leg was split out unchanged.
+
+| Variant | plane jet | round jet | plane wake | mixing layer r 0.6 | wake/jet | round/plane |
+|---|---|---|---|---|---|---|
+| default | 0.1069 / 0.1069 | 0.0913 / 0.0915 | 0.1103 / 0.1103 | 0.0686 / 0.0684 | 1.03 | 0.85 |
+| σ_d = 0 | 0.1229 / 0.1229 | 0.1400 / 0.1403 | 0.3350 / 0.3372 | 0.0865 / 0.0866 | 2.73–2.74 | 1.14 |
+| f_β = 1 | (unchanged by construction) | 0.1741 / 0.1744 | (unchanged) | (unchanged) | 1.03 | 1.63 |
+
+- Every similarity row keeps its * status: the stop test is not met, as on the scorecard, and the S drift over the
+  last 200 iterates is ≤ 5·10⁻⁵.
+- The two grids agree within 0.7% everywhere.
+- The mixing layers converge.
+
+**Against the frozen prediction:**
+- P1 (σ_d = 0 lowers wake/jet below 0.55) is **FALSIFIED**: wake/jet rises to 2.73–2.74.
+- P2 holds: the round jet rises 91%, out of its band.
+- P3 holds: the mixing layer changes by +26%.
+
+**Reading (#79).**
+- k-ω's jet/wake ratio is decided at the edge. Removing σ_d moves it by a factor of 2.7.
+- But cross-diffusion does not *raise* the wake relative to the jet. It cuts the wake 3× and the plane jet 13%. Without
+  it the wake spreads at 0.335, far above its band, as the 1988 model's 0.496 does in Yoder et al. Table 2.
+- So the 1.03 is a balance struck between the free-stream ω sensitivity, which lifts the wake far more than the jet,
+  and the cross-diffusion term that suppresses it. It is not a mechanism that supplies a jet/wake distinction from the
+  turbulence's own physics.
+- The round jet's pass rests entirely on f_β (0.174 without it).
+- For D62 this means:
+  - lever (b), the edge treatment, is real and strong;
+  - in k-ω it acts as a sensitivity that has to be cancelled, with a calibrated term (σ_d) and the similarity
+    solver's free-stream values (W_∞ = 10⁻⁴);
+  - a (B1)+(B2) member using it would inherit that free-stream dependence, which R9 does not allow as a tunable input.
+
+Not run: `verify_logs` on the edge script (about 45 minutes).
