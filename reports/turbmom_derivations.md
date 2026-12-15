@@ -7592,3 +7592,34 @@ round-off check. Couette–Poiseuille rows with τ̂ > 1 change (X2).
 - A form that frees the inner length *and* holds the outer was not found without a new constant: for example, the
   multiplier taken at a fixed η, or saturated where the cap binds by half.
 - Status: one constant short of a candidate. No candidate is proposed.
+
+## D67 (2026-12-15). Collapse test: is F_needed = l_m/(κ y D) one function of (τ̂, y/Y) across APG, ZPG and the channel? Status: PREDICTION (this commit, before the computation). Data only, no solver. Research session `claude/principle-jets-derivation`.
+
+### 1. Definitions
+
+- F_needed(y) = l_m/(κ y D), with l_m = √(−uv)/|dU/dy| and D = 1 − exp(−y⁺√τ̂/A) on the measured state.
+- τ̂ = (−uv + ν dU/dy)/τ_w and Y = 1.118 δ₉₉.
+- The Principle's own F is min(τ̂^p, 1 − y/Y).
+
+Sources and range:
+- Bobke LES: the five cases, all profile stations with 1500 ≤ x ≤ 2300;
+- Schlatter–Örlü ZPG DNS: Re_θ 1000–4060;
+- channel DNS: Hoyas–Jiménez Re_τ 550–2000, with y/Y = 0 (no edge) and τ̂ = 1 − y/h;
+- points with y⁺ ≥ 30 and η ≤ 0.7.
+
+### 2. Frozen collapse criterion
+
+- **Bins:** τ̂ in steps of 0.25, y/Y in steps of 0.05.
+- **Measure, per bin with at least 3 sources:**
+  - the between-source relative range (max − min)/mean of the source means (a source is a case or flow family);
+  - the within-source spread, the station-to-station std/mean within one case.
+- **Collapse** if the median between-source range ≤ 0.10, or ≤ 2× the median within-source spread. Otherwise no
+  collapse.
+- **If no collapse:** Spearman correlation of each source's mean residual (F_needed / bin mean, over shared bins) with
+  β, H, the τ̂ gradient at y⁺ 30, and the y/Y of the τ peak. The strongest names the missing ingredient.
+
+### 3. Prediction
+
+- **No collapse.** D65 showed opposite-signed departures at m18n (inner short, outer long) against mild APG at
+  overlapping τ̂. So (τ̂, y/Y) leaves a residual that orders with β, or with the y/Y of the stress peak.
+- **Expected ordering variable:** β (or H, which correlates with it at r ≈ 0.8 in these rows).
