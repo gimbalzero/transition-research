@@ -1,0 +1,8 @@
+state coarse.npz; a''' g solve 31 its (change 7.4e-10), g(s_max) 0.0e+00
+Traceback (most recent call last):
+  File "/home/user/transition-research/reports/turbmom_ops/first_principles/fp72_operator_memory_diag.py", line 78, in <module>
+    gs = np.interp(TAU, s, gt[j]); Im, Ig = np.trapz(m, TAU), np.trapz(gs, TAU)
+                                            ^^^^^^^^
+  File "/home/user/transition-research/.venv/lib/python3.13/site-packages/numpy/__init__.py", line 769, in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
