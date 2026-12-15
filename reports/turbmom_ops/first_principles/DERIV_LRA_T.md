@@ -1020,3 +1020,69 @@ holds.
 
 **Status.** No well-posed fuller version of A6 is yet available. a‴ stays unfrozen. Next: the RMC prior-art reading,
 then, if it applies, a derivation entry for the realisable operator memory, judged before code.
+
+**Step 3 (paper, 2026-12-15): candidate (c) worked out, a realisable operator memory for mode k (no code run yet).**
+
+*What is measured.* A6 says that mode k's two-time correlation is Q_k(τ) = g_k(τ) R_k. The fuller version is the
+operator response G_k(τ) of 9.10/fp72, with the same background memory for the other legs, measured by
+m_k(τ) = Re tr(W G_lab(τ) R_k) / tr(W R_k), which is exactly g_k under A6. In 9.10 this fuller version diverged, so
+step 3 replaces it with the BKO-clipped response of the same generator. Only mode k's own memory is measured; no
+Θ tensor with n⁶ entries per triad is built.
+
+*Construction.* Reduced solenoidal basis S with W-orthogonal left inverse Sl (fp72). Notation:
+- B(τ) = Sl (L + G7_k + S1(τ)) S, the Eulerian generator, with S1(τ) built from the a‴ background memory and shear
+  weight as in fp72;
+- Ŵ = S† W S, the energy metric in the reduced basis; r̂ = Sl R_k Sl†;
+- Σ = Ŵ^{1/2} r̂ Ŵ^{1/2}, the covariance in energy-orthonormal coordinates;
+- Ā(τ) = Σ^{-1/2} Ŵ^{1/2} B(τ) Ŵ^{-1/2} Σ^{1/2}, the whitened generator (BKO93 eqs. 76-82, with η = −B).
+
+Split Ā = H + K with H = (Ā + Ā†)/2 and K = (Ā − Ā†)/2. The clip P keeps K and replaces H by its negative part
+H_− (eigenvalues above zero set to zero). The clipped response is dḠ/dτ = P(Ā(τ)) Ḡ, Ḡ(0) = I, mapped back to
+ρ = Ŵ^{-1/2} Σ^{1/2} Ḡ Σ^{-1/2} Ŵ^{1/2}, G_eul = S ρ Sl, G_lab = lag_from_eul(G_eul), and m_clip as above.
+- Σ is restricted to its eigenvectors with eigenvalue above 1e-10 × the largest. The dropped share of tr Σ is printed
+  and must be below 1e-6; otherwise the run is void.
+
+*Exact consequences.*
+- [EXACT] d‖Ḡx‖²/dτ = 2 (Ḡx)† H_− (Ḡx) ≤ 0, for any τ-dependence of Ā. So ‖Ḡ(τ)‖₂ ≤ 1.
+- [EXACT] |m_clip(τ)| ≤ 1 in both frames. In the Eulerian frame, tr(Ŵ ρ r̂) = tr(Σ^{1/2} Ḡ Σ^{1/2}). The label-frame
+  phase D = exp(i c U τ) is unitary in W and commutes with W, so Hölder's inequality gives
+  |tr(W D G R)| ≤ ‖Ḡ‖₂ tr Σ.
+  - So the clipped fuller version is bounded and measurable at every angle, unlike 9.10.
+- [EXACT] Where H ≤ 0 already holds at every τ, P is the identity and m_clip equals the 9.10 operator response. The
+  clip acts only on the directions that 9.10 and fp76 found growing.
+
+*Closure assumptions (declared).*
+- [CLOSURE, P-τ] BKO93 apply P to a Markovian η. Here it is applied pointwise in τ to the memory-dependent generator
+  B(τ). The contraction lemma above still holds, but the construction is an extension of BKO93, not a reading of it.
+- [CLOSURE, frame] The clip is done in the Eulerian frame, the frame in which L, G7 and S1 are defined (8.x). The
+  label-frame phase exp(i c U(y) τ) does not keep a field solenoidal, so no label-frame clip exists on the reduced
+  basis. The clip is therefore not frame-invariant. This is stated, not resolved.
+- [CLOSURE, edge] The clip removes exactly the lower-edge growth of fp76. Whether that growth is physics (A1 breaking,
+  Sτ ≫ 1) or an artefact of the zero continuation is open (9.12 step 2(b)). The clipped version is "the operator
+  memory with the A1-breaking growth removed". It is a fuller version of A6 only to the extent that the clipped part
+  is small, which is measured by the clip share.
+
+*Clip share (stated before the run).* c(τ) = tr(H_+) / (tr(H_+) + |tr(H_−)|), with H_+ = H − H_−. That is the
+trace-norm share of the whitened Hermitian part that the clip removes. Printed at τ = 0, 0.25, 1 and 4, and its
+maximum over τ in [0, 4], per angle.
+
+*Gate (thresholds stated before any run; state = the a‴ smoke state smoke_a3_coarse.npz, n = 32, ξ_min = 0.01,
+Nt = 8, a‴ g solved on it with the shear weight).*
+- Quantity, as 9.9 F5: memory time ∫₀⁴ m_clip / ∫₀⁴ g per angle, plus the half-lives.
+- Convergence: τ step 0.005 against 0.0025. Every memory-time ratio must agree within 2%; otherwise the run is void
+  and repeated finer.
+
+| outcome | condition | consequence |
+|---|---|---|
+| PASS | every angle within 10%, and max clip share ≤ 0.2 at every angle | the A6 gate of 9.9 F5 is met against this fuller version; a‴ can be re-proposed for freeze, with the P-τ, frame and edge caveats stated in the freeze |
+| FAIL | some angle beyond 10%, with clip share ≤ 0.2 at that angle | A6 is measured too large; a‴ is not frozen. The next rival is the closure with this operator memory in place of A6 (paper first) |
+| INCONCLUSIVE | clip share above 0.2 at any angle that decides the verdict | the fuller version is set by the clip, not the physics; A6 stays unmeasured; next is 9.12 step 2(b) (the edge) |
+
+*Expectation (prior, before the run).* fp72 found the unclipped m 4-12% below g by τ = 0.25, so the memory time is
+more likely short than long. A FAIL is more likely than a PASS (about 60/40). The clip share is unknown, because fp74
+measured the spectra at the a″ state, not here.
+
+*Prints.* No κ, I, P_tot or E. The prints are only memory ratios, half-lives, clip shares, the dropped trace share
+and convergence.
+
+**Status.** Step 3 is proposed and goes to the judge (DERIVATION mode) before any code is written.
