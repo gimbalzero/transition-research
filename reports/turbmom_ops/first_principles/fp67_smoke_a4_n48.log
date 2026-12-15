@@ -1,0 +1,1 @@
+# commit 4ca9afcb0b4e0a0cf2c9643adbfeb2b541e595fa (main; run on branch merge 1020c37, identical code); screen-grade smoke, not scored; command: SHEAR=1 G7FORM=sbp4 LFORM=galerkin OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 AAM=6 NWORK=4 NT=8 NPSI=8 OUT=states_a6/smoke_a4_n48 python fp67_a6m_solve.py 48 80 1.0 96 0.256 30 0.01
