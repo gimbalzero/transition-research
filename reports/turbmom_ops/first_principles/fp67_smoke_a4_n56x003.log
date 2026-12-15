@@ -112,3 +112,10 @@ it 24: dr 6.82e-05 maxRe(B) -5.07e-01 min eig -6.4e-16 T/noise -0.0076 sink/nois
 it 25: dr 6.92e-05 maxRe(B) -5.07e-01 min eig -7.6e-16 T/noise -0.0076 sink/noise -0.0130 [7014s]
    step AA6; g solve 21 its (change 6e-10); g half-life [2.734 2.797 2.929 3.212 3.364 3.212 2.929 2.797]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.002 0.002 0.002 0.001 0.001]
 it 26: dr 4.59e-05 maxRe(B) -5.07e-01 min eig -4.1e-15 T/noise -0.0076 sink/noise -0.0130 [7271s]
+   step AA6; g solve 22 its (change 5e-10); g half-life [2.734 2.797 2.929 3.212 3.364 3.212 2.929 2.797]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.002 0.002 0.002 0.001 0.001]
+it 27: dr 2.44e-05 maxRe(B) -5.08e-01 min eig -4.0e-15 T/noise -0.0075 sink/noise -0.0130 [7528s]
+   step AA6; g solve 18 its (change 8e-10); g half-life [2.734 2.797 2.929 3.212 3.364 3.212 2.929 2.797]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.002 0.002 0.002 0.001 0.001]
+it 28: dr 1.65e-05 maxRe(B) -5.08e-01 min eig -1.4e-15 T/noise -0.0075 sink/noise -0.0130 [7779s]
+   step AA6; g solve 15 its (change 6e-10); g half-life [2.734 2.797 2.929 3.212 3.364 3.212 2.929 2.797]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.002 0.002 0.002 0.001 0.001]
+it 29: dr 9.15e-06 maxRe(B) -5.08e-01 min eig -5.8e-16 T/noise -0.0075 sink/noise -0.0130 [8045s]
+converged
