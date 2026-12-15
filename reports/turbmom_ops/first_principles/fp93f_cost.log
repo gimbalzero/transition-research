@@ -1,0 +1,4 @@
+fp93f: n 48, phi 1.571, NR 96, NPSI 8, alpha nodes 1536, NTAU 16
+   transfer (operator legs): elapsed 1073
+   cross solve: elapsed 7 (residual below 1e-10: True)
+   R1 ARPACK: elapsed 363 (converged: True)

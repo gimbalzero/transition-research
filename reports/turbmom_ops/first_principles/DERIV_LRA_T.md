@@ -2580,11 +2580,11 @@ verify_logs; the fp93d, e and f replays are long and are listed below).
 | D4 | fp93d | R1, R2, R3 printed; planted failures flagged | PASS: R1 max Re 𝓛 −0.333, R3 4.7e-11; planted −I flagged (−1.2e-2), planted +5I flagged (+9.67) |
 | D5 | fp93b | default and a⁵ bit-identical to e53ff51 | PASS (arrays and lines) |
 | D6 | fp93d | NTAU 16 vs 48 within 1% | PASS: N 0.75%, D 0.70%. NTAU 16 admissible |
-| D7 | fp93f | measurement | running (full quadrature, one angle, NTAU 16) |
+| D7 | fp93f | measurement | done: one angle at n48, full quadrature (1536 α nodes), NTAU 16 — triad 1073 s, cross solve 7 s, ARPACK R1 363 s |
 | D8 | fp93d | op-damping and noise mapping vs fp89 op ≤ 1e-10 | PASS: 3.4e-15, 8.2e-14; F 0 |
 | D9 | fp93a + fp93d | exponential μ ≥ −1e-12; planted < −1e-4 | PASS (synthetic and real-state planted) |
 | D10 | – | operator-S1 code and screen | **NOT DONE** (below) |
-| D11 | fp93c | bit-identical resume | running locally (below) |
+| D11 | fp93c | bit-identical resume | running locally at production settings (n48, NR 96, NPSI 8, NTAU 16, NOARPACK): 4 iterations, about 2.5-3 h; log pushed when done |
 
 **Findings that bear on a⁸ (information only, screen-grade, read on the a⁵ n48 state, not on an a⁸ state).**
 1. **R5 on the operator legs Q = G R of the a⁵ n48 state:** μ = −1.70e-3 at φ = 0 and −3.63e-2 at φ = π/2. Both are below
@@ -2592,12 +2592,19 @@ verify_logs; the fp93d, e and f replays are long and are listed below).
    Unless the a⁸ fixed point moves the legs a long way, **a⁸ is expected to be INVALID by R5.**
 2. **One cross solve at φ = π/2** (reduced quadrature NR 16, NPSI 4; not a physical number) gives equal-time min eig
    −3.1e-3 relative, below R2′'s −1e-4.
-3. **Cost.**
-   - At n48, the cross-form GMRES with operator legs takes of order 10-20 min per angle (D4; D11 iteration 0 ran more
-     than 45 min for 8 angles on 4 workers with reduced quadrature and NOARPACK).
-   - ARPACK R1 added about 10 min at one angle.
-   - The scalar-collapsed preconditioner is weak once the legs are operators. Together with D7, this is the cost
-     driver, not the triad.
+3. **Cost (D7, measured; corrects the first version of this item).**
+   - At full quadrature the cross solve is cheap (7 s per angle). The triad is the driver: 1073 s per angle at n48 on
+     one worker, measured with 4 other processes on 4 cores, so about 15 min uncontended. ARPACK R1 adds 363 s per
+     angle.
+   - With the reduced quadrature (NR 16, NPSI 4) used for the identity checks, GMRES converges slowly. D11 was
+     therefore moved to production settings before any result.
+   - Per outer iteration at n48 on 4 workers (8 angles, 2 rounds): snapshots 4.4 min (measured) plus 2 × (15-18 +
+     6) min, which is about 45-55 min with R1 every iteration and 35-40 min without.
+   - Scaled by n³: n64 about 1.8-2.2 h per iteration, n80 about 3.5-4.2 h per iteration.
+   - With 15-25 iterations from the a⁵ start, n80 is about 50-105 helper-hours. That is at or above the 60 h line of
+     the 9.22.5 Decision, so under the corrected decision n80 waits for compute.
+   - Options that would cut it: R1 only at the stop (the rule now asks for it every iteration; −6 min per angle per
+     iteration); MIRROR (8 → 5 angles; not implemented).
    - At n24 from the built-in start, the response blows up (max m 190), as 9.17 found. That smoke was discarded, and
      D11 was moved to the n48 start before any D11 result.
 
