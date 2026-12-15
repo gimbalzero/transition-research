@@ -1,5 +1,16 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+> **Yardstick outcome, 2026-12-15 12:15 UTC.** Result 113 merged to main (judged: GATE 1 FAIL, GATE 2 PASS WITH
+> CONDITIONS, AUDIT PASS WITH CORRECTIONS, all in `judge/R113_*.md`; corrections section in R113.md). Reading:
+> k-ω 36.9%, S-A 32.7%, Principle 32.6%, Result 61 31.2%, K2B 30.5% (stricter C1 reading: Principle 28.9%, S-A
+> 30.5%). k-ω reads highest; the other four cannot be ordered; **no rule of ours is ahead of the standard models.**
+> PROVISIONAL: the helper's fresh `verify_logs` replay is running; when it reports, record it in verification.md,
+> then point `progress_benchmark.json`'s audited reading at the R113 JSON (only after PASS) and regenerate the README
+> block and scoreboard. README has the section "The measuring stick"; goal.md and CITATION.cff carry the new
+> numbers as provisional. History was rewritten on main (owner's decision) to drop checkpoint files: old → new
+> SHAs in first_principles/NOTES.md; never merge `claude/frozen-run-alt` or `claude/baseline-verification` as they
+> stand on the remote (they hold the old commits): take a filtered local copy, as done for R113.
+
 > **Morning checkpoint, 2026-12-15 11:30 UTC (coordinator).**
 > - **Yardstick.** Baseline verification merged ([baseline_verification.md](baseline_verification.md)): our S-A and
 >   k-ω 2006 codes reproduce the published values where they exist (within about 1%; k-ω round jet −2.5%), but the
