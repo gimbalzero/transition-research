@@ -134,3 +134,9 @@ is used.
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
 | 77 | In the stress-bearing bulk, K2B's free-shear length is its local-equilibrium value l_eq = (C³/C_D)^{¼} W (× G round jet; √2-modified constants in the mixing layer) | the production–dissipation balance of K2B's k equation | D59 rev 1: l_eff 0.23–0.25 vs 0.236 (plane jet), 0.23–0.26 vs 0.231 (wake); two grids within 0.5% | axis and edge are transport-dominated | supported on the jets and the wake (diagnostic) |
+
+### D62
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 78 | A transported scale relaxes to the Principle's local root with the shear time T = c_T/\|∂U/∂y\|, and any cross-stream operator acts on the departure only | bit-identity on parallel rows (D62 §3, B1+B2) | paper | first-order departure estimate only | proposed (D62, paper) |

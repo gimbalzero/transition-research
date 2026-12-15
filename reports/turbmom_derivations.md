@@ -7128,3 +7128,127 @@ This section closes the D55–D61 series. Every statement carries its scope. Scr
 layer-constant ingredient examined here supplies one with one constant set, while keeping parallel rows
 bit-identical. The one exact ingredient that moves the plane jet, the normal-stress term, needs an intensity the
 Principle does not carry, and measured anisotropy is too scattered to fix it.
+
+## D62 (2026-12-15). A transported length or time scale on the Principle: the exact condition for bit-identity on parallel rows, and what advection alone does to the jet/wake ratio. Status: PAPER (no screen, as instructed); prior art BEFORE requested through the coordinator. Research session `claude/principle-jets-derivation`.
+
+### 1. Question
+
+The synthesis points at a transported state. The k-ω 2006 baseline reaches wake/jet 1.03 and round/plane 0.85
+(flagged unconverged) through a transported scale. K2B transports k but takes a width, and fails. Three questions:
+- What does a transported length or time scale Q, advected by U, do to S in the plane jet, the wake and the
+  mixing layer?
+- What is the minimum condition under which it reduces exactly to the Principle's length in parallel wall flows?
+- Which constants are free?
+
+### 2. Equations
+
+    U·∇Q = F(Q; local state) + ∇·(D ∇(Q − Q_P)),    D ≥ 0.
+
+Here Q_P is the Principle's local value: its length l_P, or the time scale 1/|∂U/∂y| built on it. The local source
+F has Q_P as its root.
+
+### 3. Exact consequence 1: the condition for bit-identity
+
+In a fully developed parallel flow U·∇ ≡ 0 (∂/∂x = 0, V = 0). The equation becomes
+
+    0 = F(Q; state) + ∂_y(D ∂_y (Q − Q_P)).
+
+**Sufficient.** The two conditions below together give Q = Q_P everywhere in every parallel row (bit-identical, given
+the solver reproduces the root exactly):
+- (B1) F(Q_P(state); state) = 0 for every local state a parallel row realises, with ∂F/∂Q < 0 there (a stable
+  unique root);
+- (B2) every cross-stream operator acts on the departure Q − Q_P (zero flux when Q = Q_P), with homogeneous
+  conditions on the departure at walls, symmetry planes and edges.
+
+Proof: δ = Q − Q_P satisfies 0 = F(Q_P + δ) + ∂_y(D ∂_y δ), with F(Q_P) = 0 and ∂F/∂Q < 0. δ ≡ 0 is a solution. By
+the maximum principle for this operator with homogeneous conditions, it is the only one.
+
+**Necessary (in practice).**
+- Without (B2): an ordinary diffusion ∂_y(D ∂_y Q) leaves a residual ∂_y(D ∂_y Q_P), which is non-zero in channels
+  (Q_P = κyD τ̂^p…). Q then departs from Q_P in every parallel row unless F is altered to cancel exactly that residual,
+  which is the same as (B2).
+- Without (B1): Q settles at another root.
+
+So (B1)+(B2) is the minimum: transport may act on the departure from the Principle's value, never on the value
+itself. Standard ω and ε equations violate (B2): they diffuse ω itself, and their channel equilibrium is not κy
+times the Principle's factors. That is why no standard model is the Principle on walls.
+
+### 4. Exact consequence 2: what advection does, in similarity form
+
+Write Q = Q₀(x) Q̃(ξ) with Q₀ ∝ x^e. The material rate of Q relative to Q itself, in units of the layer's shear rate
+U_s/y½, follows from U·∇ applied to the similarity forms (sigma.py's advection operator S(e a Q̃ − b Q̃′); the e a
+part is the material decay or growth along a path).
+
+| Flow | material rate (1/Q)DQ/Dt, in U_s/y½ | length (e) | time 1/ω (e) |
+|---|---|---|---|
+| plane jet | e S f(ξ) | +1 | +3/2 |
+| round jet | e S f(ξ) | +1 | +2 |
+| far plane wake, small deficit | 2 e S_w | +½ | +1 |
+| mixing layer | e (U/ΔU) δ′, with U/ΔU = (1+r)/(2(1−r)) on the centreline | +1 | +1 |
+
+In the wake, S_w is (U_∞/U_s) dy½/dx: U_∞ x⁻¹ in units U_s/y½ is U_∞ y½/(U_s x) = 2S_w.
+
+**Departure from the local root.** With a relaxation F = (Q_P − Q)/T, T = c_T/|∂U/∂y| (the shear time), the
+first-order departure is δ/Q_P ≈ −(rate) × c_T/|f′|.
+
+At the stress peak, with the measured S (plane jet 0.105; wake 0.060–0.105):
+
+| Quantity | plane jet, ξ 0.75 | wake, ξ 0.85 |
+|---|---|---|
+| relevant inputs | f 0.66, \|f′\| 0.68 | \|f′\| 0.71 |
+| length rate × T/c_T | 1 × 0.105 × 0.66/0.68 = 0.102 | 2 × ½ × (0.060–0.105)/0.71 = 0.085–0.148 |
+| time-scale rate × T/c_T (×e_ω/e_L) | 0.153 | 0.085–0.148 |
+
+**Reading.**
+- **Length.** The departure is the same size in both flows. It is equal at S_w ≈ 0.072 and larger in the wake above
+  that. A lagged length shortens the wake as much as the jet, so it cannot raise S_wake/S_jet. That is the content of
+  D19's equal ages (0.54 against 0.55) and Result 41.
+- **Time scale.** The jet's departure is about 1.0–1.8× the wake's, a weak lever in the right direction. To move
+  the ratio from 0.38 to ≥ 0.55 it needs c_T of order 1/(0.15 − 0.1) ≈ 20 at first order, which is outside the
+  first-order regime. This is a paper estimate: A63 and A70 showed that the shape response amplifies or damps by
+  factors of 2–3.
+- **Mixing layer.** It has e = +1 and U/ΔU = 2 at r = 0.6, so its material rate is 2δ′ in ΔU/δ units, comparable to
+  the wake's. It is shortened too, while the r = 0.6 row needs a longer length (D55 E1).
+
+So advection with local relaxation, the part bit-identical by (B1) alone, gives no jet/wake separation for a
+length, and a weak, wrong-for-the-mixing-layer one for a time scale.
+
+### 5. What remains, and the free constants
+
+Under (B1)+(B2) a transported scale can separate the jet from the wake only through:
+- (a) the departure diffusion D, whose effect depends on where the layer's edges lie relative to the stress; or
+- (b) edge (free-stream) conditions on Q.
+
+**k-ω's case.** The flagged wake/jet 1.03 has to come from (a) or (b), with its free-stream ω and cross-diffusion.
+That is consistent with k-ω's known free-stream sensitivity. R9 allows no measured turbulence input other than an
+inlet condition the row specifies, so (b) cannot be tuned per flow.
+
+**Free constants of a (B1)+(B2) member:**
+- c_T, the relaxation time in shear-time units;
+- σ_D, the departure diffusivity in units of ν_t;
+- the edge condition on δ (zero departure at the turbulent edge is the only parameter-free choice).
+
+The root Q_P carries the Principle's frozen constants (κ, A, p, q, c). Every parallel row is then bit-identical by §3.
+
+**Ruled-out forms this touches.**
+- Streamline relaxation of the length with an eddy-turnover time: a screen, ruled out. §4 shows why: equal ages.
+- Streamline lag of the stress: Results 14, 15, 41, 48 and 50.
+- Transported intensities and a carried length with walls as the only limiter on the round wake: Results 53, 54
+  and 62. A (B1)+(B2) member differs from these only through the departure diffusion and the edge condition (a, b).
+
+### 6. Prediction (paper; no screen)
+
+For a (B1)+(B2) member with D = 0 (advection plus relaxation only):
+- (P-a) as a length: S_wake/S_jet stays below 0.55 for every c_T ≥ 0 at first order;
+- (P-b) as a time scale: reaching 0.55 needs c_T ≳ 10, where the first-order estimate does not hold.
+
+A decisive test of a member with D > 0 needs its own derivation of the edge behaviour, and is not written here.
+
+**Calibrated constants:** none. **New assumptions:** A78, relaxation to the Principle's root with the shear time.
+
+**SEEN:**
+- D19, Result 41 (head), D55–D61;
+- `sigma.py`'s similarity advection operator and exponents (_EXP);
+- `turbmom_scorecard_k.log` (the k-ω baseline).
+
+**Prior art:** a BEFORE check is requested through the coordinator.
