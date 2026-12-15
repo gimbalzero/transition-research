@@ -1,0 +1,5 @@
+fp90: three-weight energy identity, n 48, mG = m^0.7, one triad, 48 tau nodes
+   k-response : residual / scale = +9.5e-04
+   p-response : residual / scale = +1.4e-03
+   q-response : residual / scale = +1.5e-03
+   all        : residual / scale = +4.0e-03

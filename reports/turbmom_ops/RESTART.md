@@ -1,8 +1,155 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+> **Owner instruction, 2026-12-15 about 07:30 UTC (standing).** When the baseline verification
+> (branch `claude/baseline-verification`) gives its final report: (1) fix whatever it finds wrong in our S-A and k-ω
+> baselines (fixes behind options, defaults unchanged, convergence shown), and re-score the affected rows through the
+> claim lane; (2) update `README.md` to describe the yardstick: the two industry models, what each is, how each
+> scores here, how our copies compare with the published values, and what the literature already says about where
+> they fail; (3) then continue the research autonomously toward the goal. Preliminary findings (07:15-07:21 UTC):
+> k-ω agrees with the published values (channel, ZPG, plane jet, far wake; round jet 2.5% low); S-A has numerical
+> errors of ours (ZPG march step error +4 to +14% at the scorecard step, similarity solver not converged on the
+> round jet and wake, mixing layer not converged). Check whether the same march step error affects our own rule.
+
+
 Read this to resume the research from where it stands. The parent session updates it after every result.
 
 **Current state: read [HANDOVER.md](HANDOVER.md) first (2026-12-13).** The sections below are the running log; the opening sections date from 2026-12-10 and are superseded where they differ.
+
+## LRA-T checkpoint, 2026-12-15 06:07 UTC (overnight; owner away until ~12:00 UTC; supersedes the 05:28 one below)
+- **Step 5′ decided (DERIV 9.12 step 5′ READING).**
+  - n80 agrees with n64 within 1.1%, so n80 decides.
+  - ∫m/∫g − 1 = 0.13-0.39 > 10% at every angle: A6 goes to paper, and a⁗ is not frozen.
+  - The deciding grid for a⁵ and a⁶ is n80.
+- **a⁵ (9.17)**, smokes bounded at n48 and n56@0.003 (helpers).
+  - Tail flag: |m(20)| ≈ 1.5e-2 is above the 1e-2 of a⁵ rule 1, so TMAX5 must grow to 40 (NSTEP5 2000). This is owed
+    as an amendment in the freeze entry.
+  - Three-grid smokes at TMAX5 40 are running through the launcher:
+    - n64 locally (fp67_smoke_a5_n64_t40.log);
+    - n80 on helper cs015;
+    - n48 on helper alt.
+- **A6‴** (fp81 WEIGHT=P on the n48 a‴ background): m^G/m = 1.06-1.19, information only. It is re-measured on the a⁵
+  state by fp89 phase 1.
+- **If A6‴ > 10% there, the rival is a⁶** (9.19: two memories, three triad weights, the Hammett-Bowman 2002 MRMC
+  structure, N1).
+  - Judged SOUND WITH LIMITS, findings answered.
+  - Code is ready behind MEMFORM=operator2; old paths bit-identical.
+  - The three-weight energy identity is checked by fp90.
+- **A6″** (shape beyond scalars): fp89 (operator triad against the closure, Reading A of 9.18 answers) is ready. About
+  2.5 h per angle at n80; run it on the n80 a⁵ state.
+- **Fixes in this stretch:**
+  - θ ≥ 0 is checked at the transfer nodes (judge 9.19 finding 1; it applies to a⁵ too);
+  - transfer_mem frees modes, so memory stays bounded at n80 (bit-identical);
+  - the launcher records MEMFORM, TMAX5 and NSTEP5.
+- **Audit item 8:** a⁗ n32 against n48 shows a shape DEFECT of 0.27 at ξ 8.2. Shape convergence must be shown n48 → n64
+  → n80 on a⁵ (fp87 takes any two states).
+- **Baseline verification launched (06:24 UTC, owner request).** Helper session_017M8mhuPPNrRh5ELoMPHwVX, branch
+  claude/baseline-verification.
+  - Task: check the scorecard's S-A and k-ω 2006 against published values (Wilcox 2006/2008, Spalart & Allmaras 1994,
+    NASA TMR), with the pass criteria frozen before any run.
+  - Outcome: whether the 26% and 21% reflect the models or our implementations.
+  - It changes no defaults and does not rescore; the coordinator decides.
+- **Still owed:**
+  - the a″ fine pass and the formal a″ verdict (helper fine);
+  - audit item 7 (fp73) on a⁵ states;
+  - fp88 on an n48 state;
+  - the a⁵ (or a⁶) freeze entry, then the judge, then the frozen runs at n80 through the launcher.
+
+## LRA-T checkpoint, 2026-12-15 05:28 UTC (overnight; owner away until ~12:00 UTC; supersedes the 04:36 one below)
+- **A6 screen (step 5′).** Bounded on the refined edge. ∫m/∫g is 1.09-1.37 at n48 and 1.12-1.38 at n64; time step
+  converged (s4000 = s8000; s1000 = s4000). The grid fails 2% (3.0% at φ = 0), so the rule runs n80 once. It is running
+  here through tools/run_resumable.sh; relaunch with the command in NOTES.md after any restart.
+- **Split check:** without lift-up, the π/2 excess falls from 0.366 to 0.259 (n48). The remainder is "not lift-up";
+  its parts are not separated (judge 9.17).
+- **DERIV 9.17** (judge SOUND WITH FIXES, answered): a Jensen mechanism for A6 being short, under idealised hypotheses
+  only. Rival a⁵, the operator-projected memory (fp67 MEMFORM=operator, lra_t/opmem.py; defaults unchanged; resume
+  bit-identical; NSTEP5 = 1000). Its ledger:
+  - A6″: scalar projection of the triad;
+  - A6‴: FDT-type use of m for the response;
+  - a⁵ rule 1: m bounded, θ ≥ 0, grid as step 5′.
+
+  Prior art: N2, shallow.
+- **In flight (all through the launcher):**
+  - fp81 n80 (here);
+  - a⁵ smokes n48 and n56@0.003 (helpers "fine2" and "cs0195");
+  - fp81 WEIGHT=P, the A6‴ screen (helper "alt");
+  - a⁗ smoke n48 (helper "cs015"; for audit items 7-8);
+  - a″ fine pass (helper "fine", frozen 9.6 settings).
+- **Next:**
+  1. n80 → step-5′ reading.
+  2. a⁵ smokes → audit items 7-8, then the A6″ and A6‴ gates at the deciding n (A6″ needs a paper entry on
+     operator-triad conservation first).
+  3. a⁵ freeze, then the judge.
+
+## LRA-T checkpoint, 2026-12-15 04:36 UTC (supersedes the 03:48 one below; details in DERIV_LRA_T.md 9.14 and NOTES.md)
+- **Update (later on 2026-12-15): resume backbone in place** (owner decision). Long runs start and restart through
+  `tools/run_resumable.sh` and resume exactly from their own checkpoint (fp62, fp67, fp81; see orchestration.md "Long
+  runs resume"). After any restart, call the launcher again with the same arguments.
+- **fp81 n48 s4000 is in:** bounded, ∫m/∫g 1.09-1.37. Waiting for n64 s4000 and n64 s8000 on helpers before the
+  step-5′ reading. If n64 agrees, A6 goes to paper with a well-posed fuller version (the operator response).
+- **Owner setting:** progress comes from reasoning plus checks of a few minutes. The next decisive (frozen) run
+  waits until the operator audit (NOTES.md, items 1-8) is clean.
+- **a⁗ (DERIV 9.14):** a‴ + SBP4 zero-flux A7 (G7FORM=sbp4) + Galerkin L (LFORM=galerkin) + n ≥ 48. Not frozen.
+  - Smokes are on helpers with watch loops: n = 48; n = 56 @ ξ_min 0.003; n = 32.
+  - fp67 has exact checkpoint/resume (CKPT=1, RESUME=1; fp67_ckpt_check.log, bit-identical).
+  - No κ of any a⁗ state may be seen before its freeze.
+- **Audit status:**
+  - item 1 G7: fixed (SBP4);
+  - items 2-3, S1 edge and interior: numerical, gone at n ≥ 48/56 (fp80, fp84);
+  - item 5, L energy: minor defect, fixed by the Galerkin L (fp83);
+  - item 6, triad conservation: 0.1-0.2%, minor (fp85; split form optional);
+  - items 7 (window) and 8 (n-convergence of the fixed point): open, to be done on the a⁗ smokes.
+- **fp81 (A6 screen):** made memory-light at eb50d54 (the identical output is checked). Being rerun on three helpers:
+  n48/s4000, n64/s4000, n64/s8000. The reading is fixed in 9.12 step 5′.
+- **Still to do:** the a″ fine pass (helper, claude/frozen-run-fine), then the fp65 verdict.
+- **Next:**
+  1. Finish items 7-8 and fp81.
+  2. Write the a⁗ freeze answering the 9.13 findings, then have the judge review it.
+  3. Run the frozen runs with CKPT/RESUME.
+
+## LRA-T checkpoint, 2026-12-15 03:48 UTC (supersedes the 01:55 one below; details in first_principles/DERIV_LRA_T.md 9.11-9.12 step 5′ and NOTES.md)
+- **a″ (9.6, frozen)**: expected FAIL (κ 1.47-1.93). The formal verdict waits for the fine pass, which is restarted
+  fresh on the helper "Frozen fine pass (DERIV_LRA_T 9.6)" (branch claude/frozen-run-fine, 57e5560). Container
+  restarts (about hourly) keep killing it; if it cannot finish, ask the owner before allowing a checkpoint resume.
+- **a‴**: set aside, no verdict (9.13 answers).
+  - Judge finding 1: the seen sketch κ ≈ 0.34 means the runs could only confirm FAIL.
+  - The frozen G7 carries the edge-flux defect.
+- **Edge work** (owner decision 03:18, "freeze + fix edge"):
+  - fp77: the L + G7 edge growth is the A7 boundary flux.
+  - fp82: the SBP4 zero-flux A7 is consistent and negative definite. The A7 boundary choice (no sub-table flux at
+    either window end) is in the ledger.
+  - fp78-fp80: the S1 edge growth is +12 at n = 32 and vanishes at n ≥ 48 (interpolated background).
+- **In flight: fp81** (9.12 step 5′), the A6 screening measurement at n = 48 and 64 with the SBP4 G7 and the
+  interpolated a‴ R. The reading is fixed in step 5′. Runs, in my scratchpad and on helpers:
+  - n48/s4000 on the "alt start" helper;
+  - n64/s4000 on the "cs0195" helper;
+  - n64/s8000 on the "fine backup" helper (claude/frozen-run-fine2).
+- **Next by branch.**
+  - Bounded and within 10%: derive a⁗ (a‴ + SBP4 G7, n ≥ 48), smoke it, and repeat fp81 on its state as the F5 gate.
+    Then freeze, answering the 9.13 findings.
+  - Bounded and beyond 10%: A6 to paper.
+  - Not evaluable: edge work continues.
+
+## LRA-T checkpoint, 2026-12-15 01:55 UTC (the active first-principles line; details in first_principles/NOTES.md and DERIV_LRA_T.md 9.6-9.10)
+
+- **Rival a″ (frozen 9.6): expected FAIL.**
+  - κ, against the band [0.37, 0.43]: coarse 1.471; alt start 1.471; C_s 0.195 → 1.568; C_s 0.15 → 1.664; ξ_min 0.003 → 1.933; ξ_max 60 → 1.639.
+  - The formal verdict (fp65_verdict.py) waits for a fine copy, on helper branch claude/frozen-run-fine (iteration 15 at 01:40) and claude/frozen-run-fine2.
+- **Named causes:**
+  - A6′, the exponential memory: θ is about 5× too small at fixed R (fp66).
+  - W, the window: +31% in κ from ξ_min, +11% from ξ_max (fp68).
+- **Rival a‴ (DERIV 9.8-9.10): the closure's own memory, plus the shear weight. Judge: UNSOUND, findings answered in 9.9.**
+  - Code: lra_t/memory.py, fp67_a6m_solve.py (SHEAR=1; prints no E).
+  - Checks passed: fp67 (reproduces fp66; θ converged in s); fp69 (shear weight 0.3%); fp70 (a″ limit; T/noise agrees to 1e-4).
+  - fp72 and fp74: the operator response is ill-posed on this grid, so A6 is a declared closure choice (9.10).
+- **Gates owed before an a‴ freeze:**
+  - W: fp73, on the helper smokes claude/smoke-a3-coarse and claude/smoke-a3-ximin003 (SHEAR=1).
+  - fp71: angle interpolation of g, and the A7 share.
+  - fp70 with NTI 4 refinement.
+  - Then the freeze text (9.11), a judge re-review, and the frozen runs.
+- **Rules learned:**
+  - Always set OMP_NUM_THREADS=1.
+  - The container restarts about hourly and kills local runs, so put long runs on helper sessions.
+  - lessons.md: no untested shortcut in a frozen prediction.
 
 ## CI recovery checkpoint, 2026-12-13 07:15 UTC
 

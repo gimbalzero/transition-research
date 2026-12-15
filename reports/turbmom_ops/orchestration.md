@@ -98,6 +98,31 @@ If a child shares the parent’s machine and cannot push, the parent can publish
 the child’s local branch. A task in a separate checkout or machine must push
 the branch or hand back its changes through that runtime’s normal review flow.
 
+## Long runs resume from their own checkpoint (owner decision 2026-12-15)
+
+Containers restart about hourly and idle sessions lose their processes; files on disk survive. Every run longer than
+about 15 minutes therefore checkpoints and resumes, and this holds for frozen runs too.
+- **Exact resume only.** A solver may be used for a resumed run only once a committed check shows that interrupted plus
+  resumed equals uninterrupted, bit for bit (`first_principles/run_resumable_check.log`: fp62, fp67, fp81). The
+  checkpoint holds the full iteration state, including the Anderson history; it is written atomically after each
+  iteration (fp62, fp67) or after each finished angle (fp81).
+- **One launcher.** Start, and restart, every long run with
+  `tools/run_resumable.sh NAME LOG 'CKPT_GLOB' -- command args`. It is idempotent: it prints `alive`, `finished exit
+  N`, `resume` or `fresh`. A fresh start writes the provenance line (commit, command, env) as the log's first line,
+  and every launch is recorded in `LOG.runs`, which is committed with the log. A command that ends by itself writes
+  `DONE exit N` and is never relaunched, so a crash is read, not retried.
+- **Something must call it again after a restart.** The session that owns the run keeps a watch loop that calls the
+  launcher about every 10 minutes and pushes the log every 30 minutes. It also schedules a check-in, so a wake after
+  a restart calls the launcher before anything else.
+- **Checkpoints are local** (gitignored, `*_ckpt.npz`, `states_a6/fp81_ckpt_*/`). A run moved to another machine
+  starts fresh.
+- **Provenance.** The log keeps every solver "resumed from ... at it N" line. A verdict script reads the iteration
+  lines as usual. A resume never changes settings: the launcher reuses the command it is given, and a changed command
+  needs a fresh start.
+- **Copy the frozen command, never retype it.** The command and env of a frozen run are copied from the freeze table
+  (2026-12-15: a relaunch brief retyped from memory gave the a″ fine pass the coarse NT, NPSI and NR; the helper caught
+  it against 9.6). The owning session checks the command against the table before the first launch.
+
 ## Integrate and verify
 
 1. The integrating parent fetches current `origin/main` and the result branch

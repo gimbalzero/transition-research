@@ -917,3 +917,361 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
     - the coarse pass runs alone at 4 workers;
     - then the fine pass at NWORK = 3, beside the alternatives one at a time at NWORK = 1.
   - Disclosed as a mechanical deviation from the frozen script text.
+- 23:39 UTC: the frozen runs are split across machines.
+  - Two helper cloud sessions at code 1e1788b (frozen numerics plus NWORK), on branches claude/frozen-run-fine and claude/frozen-run-alts:
+    - the fine pass;
+    - ximin003, ximax60 and cs015.
+  - Here: the coarse pass, then cs0195 and alt (NWORK = 1), plus a backup fine pass (NWORK = 3).
+  - The helpers are told not to evaluate κ; κ is evaluated here with fp63 on the pushed states.
+- 23:40 UTC: at the owner's request, one machine per run.
+  - Helper sessions, each running one frozen pass at code 1e1788b and pushing to branch claude/frozen-run-<tag>:
+    - fine;
+    - fine2 (a backup);
+    - ximin003, ximax60, cs015, cs0195, alt.
+  - Here: the coarse pass, then a third fine copy at NWORK = 3.
+  - Copies of the same pass are bit-identical in principle; any difference is reported.
+- 23:43 UTC: `fp65_verdict.py` applies 9.6 rules 1-7 mechanically. It is committed before any κ is evaluated and will be run once the runs are in.
+  - The fine value comes from the first valid copy among fine, fine2 and fine3; all copies are shown.
+  - The owner lifted the 24-hour limit (00:00 UTC Dec 15), so the runs complete in full.
+
+## 2026-12-15 00:20 UTC: frozen coarse pass: κ = 1.47 (rule 2 needs the fine pass; a near-certain FAIL)
+
+- fp62_coarse.log: converged in 58 iterations. dr 6.1e-6, B max Re −0.557, min eig −8e-16, T/noise −0.0061, sink/noise −0.038, E 33.6. Valid under rule 1.
+- fp63_kappa_coarse.log: I_window 2.158, I_A7 0.0045, **κ = 1.4706**. The band is [0.37, 0.43].
+- The formal verdict waits for the fine pass (rule 2). A coarse-fine move of over 70% would be needed to reach the band, so the outcome is expected to be FAIL. It is evaluated now because every numerical setting is frozen and every run is already going, so it cannot steer anything.
+- Consistency checks:
+  - P_tot / (2I) = 1.00001. The κ evaluation agrees with the energy budget, so no factor error exists between the stress and the production.
+  - The shear block of L is −1/ξ (U = ln y).
+- Reading (an assumption ledger entry, not a new claim): the fixed point carries 14× too much stress for its shear. Equivalently, the closure transfers and drains energy too weakly, so the amplitude rises until production balances a weak sink.
+  - This matches the signed expected failure of A6′ (exponential memory at the asymptotic rate, so θ too small and too little transfer).
+  - It also matches the A7 bottleneck seen in the smokes (energy piling at ξ ~ 1-5, drained only by the sub-table viscosity).
+  - The cs0195 and cs015 passes will show how much κ is set by A7.
+- I/E = 0.064, against about 0.14 in measured log layers (−uv / 2k ≈ 1/7). The energy is also too large relative to the stress.
+- 00:21 UTC: the alt pass (helper; amplitude ×10, kernel width ×2) converged in 39 iterations to κ = 1.4707, against 1.4706 for the coarse pass: the same fixed point from two different starts (rule 5). fp63_kappa.log collects the κ values as runs arrive.
+
+## 2026-12-15 00:55 UTC: A6′ assumption test (fp66): the exponential memory makes the transfer about 5× too small
+
+- fp66_memory_diag.log was run at the frozen coarse fixed point, with R and μ held fixed. It tests ledger assumption A6′ (exponential memory at the asymptotic rate). It is a diagnostic, not evidence for any law.
+- The self-consistent response g(φ; s) of the 9.3 equation was solved without the exponential shortcut. Its rate rises from 0 at τ = 0 to η_∞ as τ → ∞, not η_∞ from the start.
+  - The half-life of g is 0.53-0.69 (in s = |k|τ). The exponential's half-life is 0.07-0.20, so the true memory lasts 3-7× longer.
+- θ_true / θ_exp over the 12288 quadrature triads: median 5.25, 5-95% range 3.5-7.6, noise-weighted mean 4.8.
+- A7 carries under 1% of η_∞ at this state. The sub-table viscosity is therefore not what sets the decorrelation rate; the cs runs will show whether it sets κ some other way.
+- Reading:
+  - A6′ is the leading named suspect for κ = 1.47. The frozen run decorrelates triads about 5× too fast, so it transfers and drains about 5× too little energy per unit of energy.
+  - A crude amplitude scaling (R ∝ θ-factor^-2) would lower I by about 25×. That is the size of the 14× excess, but it is NOT a prediction: θ, μ and R all move together at a new fixed point.
+- Next (roadmap step 2, option a): rival (a‴), the A6 closure with the self-consistent memory θ_kpq = ∫ g_k g_p g_q dτ and g from the scalar response equation in place of the exponential. Paper first (DERIV 9.8), then a judge DERIVATION review, then a freeze.
+- 00:51 UTC: the local fine3 copy died silently after iteration 1 (log last written 00:26, which overlaps the fp66 run). It was restarted at 00:52 with the same frozen arguments and code (no change in lra_t or fp62 since 1e1788b). The helper copies of fine and fine2 are still running.
+- 00:53 UTC: cs0195 pass (helper, branch claude/frozen-run-cs0195 at aee61a6) converged in 62 iterations: dr 3.5e-6, B −0.598, min eig −1e-15, T/noise −0.0083, sink/noise −0.030. Valid under rule 1. **κ = 1.5678** (I_window 2.455, I_A7 0.0036).
+  - Lowering C_s by 24% (0.256 → 0.195) raises κ by 6.6%. A7 moves κ, but in the direction that cannot close a factor of 3.7. Together with the <1% A7 share of η (fp66), this points to A6′, not the A7 bottleneck, as the main cause.
+- 01:02 UTC: ximin003 pass (helper, branch claude/frozen-run-alts at 3d571fb) converged in 69 iterations: dr 9.6e-6, B −0.637, min eig −8e-16, T/noise −0.0057, sink/noise −0.042. Valid. **κ = 1.9329** (I_window 3.731), against 1.4706 at ξ_min = 0.01. Rule 4: the window shift moves κ by 31%. (The verdict stays FAIL, since both values are outside the band.)
+- 01:03 UTC: assumption test of W (fp68_window_diag.log; a diagnostic only).
+  - The stress integrand per ln ξ is concentrated at 0.3 < ξ < 10, peaking at ξ ≈ 1-3. Under 0.2% of I lies below ξ = 0.03 in both states. So the stress is not carried by the edge modes.
+  - The energy per ln ξ is not small at the edge: 1.15 at ξ_min in the coarse state (about 15% of its peak of 7.7).
+  - With the wider window, the whole state is stronger: the stress integrand at ξ = 1-3 is about 1.8× larger and the energy about 1.8×. μ also rises, from 9.7 to 22 at φ = 0.
+  - Reading: W fails indirectly. The large horizontal scales (ξ ≪ 1, wall-attached, the "inactive" motion of a real log layer, which is set by δ) feed the stress-carrying scales, presumably through the distant triads in the noise F. In a real log layer the stress does not depend on δ/y, so the model's coupling of active to inactive motion is too strong. This is a second named failure, beside A6′.
+  - Owed for a‴ (lessons.md rule): measure the ξ_min dependence on the a‴ smoke state before any freeze. If it persists with the full memory, the distant-triad noise is the next assumption to examine on paper.
+
+## 2026-12-15 01:17 UTC: judge on 9.7-9.8: UNSOUND (judge/lra_t_9_8_derivation.md)
+- The equations and code are consistent with 9.2-9.3. Ten findings follow.
+  - Two simplifications are unlisted: the shear weight and the advection phase in the response.
+  - The window failure (+31%) is missing from 9.7 and 9.8.
+  - The smoke printed E, which leaks κ through I/E.
+  - The owed items lack thresholds.
+  - The a″ limit and conservation are not code-checked.
+  - The validity rules need g-solve criteria.
+  - The K_o item rests on an unread paper.
+- Action now: fp67 prints E only with SHOWE=1. The two helper smokes were restarted without E. Disclosure: the local smoke (stopped at iteration 4, not converged) printed E = 1.28-1.31, and that is seen.
+- 9.9 answers the findings on paper before any freeze.
+- 01:20 UTC: size of the shear weight (judge finding 1; fp69_shear_weight_diag.log; at the coarse a″ state, R fixed).
+  - Σ_q b_k(q) = −1.6 to −2.5, against Σ a_k = 7.7 to 9.5.
+  - At s → ∞, the shear weight lowers η by 1-2.6% (−0.3 of 31.6 at φ = 0; −0.01 at φ = π/2). The half-lives are unchanged to three digits.
+  - θ(with)/θ(without): median 1.003, 5-95% range 1.000-1.004.
+  - It is small, but exact under A1 and cheap, so it is included in the a‴ response rather than listed as a shortcut (lessons rule: measured, then removed).
+- Finding 2 on paper: the advection phase in rival (a)'s C, e^{+i q_x U(y) τ′}, converts the Eulerian two-time covariance to the label frame of the particle at y. Under A6, Q is defined in that label frame (g R), so there is no residual phase. The shear distortion of mode q over the memory time is part of A6 (scalar memory). DERIV 9.9 states this.
+- 01:27 UTC: fp72 (A6 size test, operator response with the shear weight, at the a″ R with the a‴ g; helper, branch claude/diag-fp72 at 6c50ccb).
+  - The operator response diverges: m reaches 1e22 by τ = 2 at every angle. Before that, at τ = 0.25, m = 0.77-0.81 against g = 0.83-0.88.
+  - This is the 8.10 A1 failure again: with the shear weight in X, the operator S1 grows without bound (rival a, fp55: 4.6e27). So the gate cannot be evaluated against this fuller version, which is ill-posed under A1.
+  - The scalar projection of the shear weight is well-defined and small (fp69: 1%).
+  - Next: fp72 with SHEARW=0 (the operator S1 without the shear weight; bounded in fp55) measures A6 for the remaining part.
+- 01:29 UTC: three results.
+  - **fp70 (code check, finding 6):** transfer_mem with g = exp(−μs) reproduces transfer_a6 within 0.4-1.0% in N and 0.9-1.6% in Gam, which is the angle-interpolation level. T/noise is −0.00601 against −0.00612: they agree within 1.1e-4, which passes the 1e-3 gate. The NTI = 4 refinement check is still owed.
+  - **fp72 with SHEARW = 0:** the operator response still diverges (m ~ 5e22 by τ = 2). At τ = 0.25, m = 0.78-0.80 against g = 0.83-0.88.
+  - **fp74 (the reason):** at the a″ state, in the reduced basis:
+    - L + G7 alone has max Re eig +0.65 (θ = 0) and +0.82 (π/2);
+    - the S1 operator at τ → ∞ has 2-3 of 29 eigenvalues with Re > 0 (up to +12), against a most negative of −173-185;
+    - L + G7 + S1: max Re +9 to +13.
+  - So the operator response, the "fuller version" of A6, is ill-posed on this grid even without the shear weight. A6's size cannot be measured against it. A6 is a closure choice that makes the one-time problem well-posed, as the 9.5 cut was a closure choice and not numerics. DERIV 9.10 records this; lessons.md gets the clause.
+- 01:38 UTC: ximax60 pass (helper, branch claude/frozen-run-ximax60 at 43d049b). It stopped at the 80-iteration cap with dr 1.4e-4 and dmu 1.8e-4: valid under rule 1 (dr < 1e-3), but it did not reach the 1e-5 stop. B −0.78, min eig −1e-15, T/noise −0.0095, sink/noise −0.017. The helper disclosed PYTHONUNBUFFERED=1 (output flushing only). **κ = 1.6387** (I_window 2.683, I_A7 0.0019): +11% against coarse when ξ_max goes from 30 to 60. The window dependence is now measured at both ends: ξ_min +31%, ξ_max +11%.
+- 01:53 UTC: cs015 pass (helper, branch claude/frozen-run-cs015 at 357d2a8; a container restart killed the first attempt at iteration 54, and it was rerun from scratch) converged in 71 iterations: dr 7e-6, B −0.62, min eig −8e-16, T/noise −0.0099, sink/noise −0.024. Valid. **κ = 1.6637**. C_s 0.256 → 0.195 → 0.15 gives κ 1.471 → 1.568 → 1.664. All runs except the fine pass are now in.
+- 02:03 UTC: fp70 PASS. With the angle tables refined 4×, the N and Gam differences drop from 0.4-1.6% to 0.03-0.13%, and T/noise agrees exactly (−0.00612). transfer_mem is correct in the a″ limit.
+- 02:03 UTC: a‴ coarse smoke (screen-grade; helper, branch claude/smoke-a3-coarse at ac41cf2; SHEAR=1, code 03fd7d4) converged in 36 iterations: dr 9.3e-6, B −0.50, min eig −1e-15, T/noise −0.013, sink/noise −0.013. Every iteration's g solve converged, and g(s_max) = 0. It meets the a‴ rule 1.
+  - The g half-lives are 2.4-2.7, against 0.53-0.69 at the a″ state: the memory is longer again at the a‴ fixed point.
+  - A7 share of η(∞): 0.2-0.4%, below the 1% A7′ bound (F5).
+  - fp71 (angle interpolation) is running on this state.
+- 02:12 UTC: the a‴ pre-freeze gates (9.9 F5), all on the screen-grade smoke states, with κ, I and E not printed:
+  - **W:** a‴ ξ_min 0.003 smoke (helper, branch claude/frozen-run-alts at b5ff928) converged in 40 iterations: dr 8e-6, B −0.55, T/noise −0.012; valid. fp73: ρ_W = I(0.003)/I(0.01) = **0.927**, within 10%. For a″ the same ratio was 1.73. With the closure's own memory, the large-scale window coupling almost disappears; the sign is reversed and the size is 7%. ρ_W is SEEN.
+  - **fp71:** θ with g tables at 16 against 8 angles: median change 1.6e-4, 95th percentile 2.3e-3; within 2%.
+  - **A7′ bound:** A7 share of η(∞) is 0.20-0.39%, within 1%.
+  - Shear weight: included (fp69). A6: a declared closure choice (9.10).
+  - All gates pass. Next: the frozen prediction 9.11, then the judge.
+
+## 2026-12-15 02:37 UTC: owner decision on the a‴ gate: option C
+- The original A6 gate stands: a‴ is not frozen, and A6 goes to paper (9.12). 9.10's reclassification is withdrawn as a basis for a freeze.
+- One SKETCH (screen-grade, never a result or evidence, never on the scoreboard): fp63 κ of states_a6/smoke_a3_coarse.npz. The reading below is written down before the number is computed:
+  - κ ≤ 0.6: the long memory moves κ most of the way to the band. The well-posed matrix memory is the main path.
+  - 0.6 < κ < 1.2: a partial effect. The memory work continues, but another named cause (W, A7, A1) needs paper in parallel.
+  - κ ≥ 1.2: the memory is not the main cause, despite the 5× θ. Go back to the assumption ledger before any memory work.
+- 02:38 UTC: SKETCH result (screen-grade; sketch_a3_kappa.txt). The a‴ coarse smoke gives κ ≈ 0.340 (I_window 0.114, I_A7 0.0017), against 1.47 for a″.
+  - Deviation, disclosed: the single command also evaluated the ξ_min = 0.003 smoke (κ ≈ 0.327). One number was planned; two were computed.
+  - Reading, by the rule written at 02:37: κ ≤ 0.6, so the long memory moves κ most of the way. The well-posed matrix memory is the main path.
+  - The value sits about 8% below the band's lower edge (0.37). That is not a pass and not a claim: the setting is a single coarse grid, A6 was declared after its gate failed, and there is no fine pass.
+  - This number may not appear on the scoreboard, in a result or as evidence. It sets the priority of the paper work, nothing else.
+- 02:45 UTC: fp76 (A6 to paper, step 1; a numerics diagnostic).
+  - Every growing direction of the operator response sits at the lower window edge.
+  - L + G7 alone: the growing eigenvector peaks at ξ = ξ_min at every n (24-48), with no grid-scale content (share 0.00). It holds 63-87% of its amplitude below 3 ξ_min. Its rate scales like the local shear 1/ξ_min: +0.17, +0.65, +2.6 at ξ_min = 0.03, 0.01, 0.003 (θ = 0).
+  - S1(∞): the positive eigenvalues (+12, +6 at θ = 0; +9, +7 at π/2) also peak at ξ = 0.01-0.013, and are smooth. The interior S1 directions damp or are near-neutral.
+  - Reading: the ill-posedness of the fuller A6 version is an edge effect of the window W, at the cut where the local shear is 1/ξ_min. It is not interior physics and not the grid scale. Its rate diverges as ξ_min → 0, which is the A1 regime of 8.10 (Sτ ≫ 1 at the bottom of the table).
+  - DERIV 9.12 records the consequence and the paper plan.
+
+## 2026-12-15 03:16 UTC: A6 gate at the a‴ state: not evaluable; a‴ blocked
+- The judge ruled 9.12 step 3 UNSOUND (judge/lra_t_9_12_step3.md). The clip deletes transient growth, which is what
+  A6 is suspected of dropping, so candidate (c) is withdrawn.
+- The original 9.9 F5 measurement was then run at the a‴ smoke state: fp72 with TMAX = 20, at NSTEP 4000 and 8000.
+  - The operator response diverges at every angle; both steps agree.
+  - Before the divergence (τ ≤ 0.5), m is within 1.3% of g. This is information, not a gate.
+- No well-posed fuller version of A6 exists so far, so a‴ cannot be frozen under the owner's rule. Owner asked.
+
+## 2026-12-15 03:21 UTC: edge growth of L + G7 is a boundary-flux defect of the A7 operator (fp77); 9.13 freeze held
+- The rule was stated before the run, and all three criteria hold.
+  - L alone does not grow.
+  - The A7 block injects energy at ξ_min at a rate ∝ 1/ξ_min.
+  - The zero-flux (SBP) form removes all growth.
+- G7 is in every a″/a‴ solve. The 9.13 freeze is held until the S1 edge growth is checked for the same cause.
+
+## 2026-12-15: S1 growth is mostly edge (∝ 1/ξ_min) plus one interior direction (fp78: INTERIOR by rule)
+- The next paper step is the zero-flux form of S1 from its energy identity. The interior direction is a separate
+  question.
+- The 9.13 freeze stays on hold.
+
+## 2026-12-15 03:18 UTC (recorded at 03:25): owner decision, freeze a‴ with A6 untested, fix the edge in parallel
+- The owner chose "Freeze + fix edge" over "fix edge first" and "beyond second order".
+- After it:
+  - fp77/fp78 found the edge growth to be an operator defect (G7 certainly; S1 mostly).
+  - The judge showed that the a‴ runs could only confirm the seen sketch (judge/lra_t_9_13_freeze.md, finding 1).
+- So the a‴ run programme is not launched, and a‴ is set aside without a verdict (DERIV 9.13 answers). The edge
+  work continues as rival a⁗.
+
+## 2026-12-15: SKETCH fp79 (screen-grade): adjoint derivatives in S1 do not remove its edge growth
+- The edge growth stays in all three variants:
+  - left adjoint: hundreds to over 1000;
+  - right adjoint: up to about 2500;
+  - both: 8-29, against 9-38 for the committed form.
+- So unlike G7, the S1 edge growth is not a one-sided outer derivative. The candidates left are:
+  - the Neumann pressure row at a boundary that is not a wall;
+  - the truncation itself, with legs below ξ_min missing (the A1 / Sτ ≫ 1 reading of 9.12 step 1).
+- The shear-weight term is not the cause: fp76 (ii) without it showed the same +12.
+- Next on paper: the energy identity of the continuous S1 on a half-line closed at ξ_min, listing its boundary
+  terms. Then each term is tested separately.
+
+## 2026-12-15: fp80: the S1 edge growth vanishes under refinement (UNCLEAR by rule; sign change)
+- The S1(∞) edge eigenvalue is +12 at n = 32, −30 to −35 at n = 48 and −41 to −47 at n = 64. No direction grows at
+  n ≥ 48.
+- The background is interpolated, and the edge is not yet converged.
+- Next: step 5, the A6 gate on a resolved edge with the zero-flux G7, judged first.
+
+## 2026-12-15: operator audit list (owner setting: short decisive checks first)
+Each item gets an exact property, a rule written first, and a run of at most about 10 minutes.
+
+| # | operator or assumption | exact property to check | status |
+|---|---|---|---|
+| 1 | A7 (G7) | energy form ≤ 0; consistent at the edges | done: fp77 defect, fp82 SBP4 fix |
+| 2 | S1, lower edge | no growth under refinement | fp80: vanishes at n ≥ 48 (interpolated R); fp84: the same at ξ_min 0.003, n ≥ 56 |
+| 3 | S1, interior direction | +2.0 at ξ ≈ 0.84 (fp78, ξ_min 0.003): physical backscatter or numerics? converges with n? | fp84: NUMERICAL. The interior max Re goes +0.68/+1.99 → −0.37/−0.23 → −0.33/−0.22 at n = 37/56/74. The edge growth also vanishes at this window (+38 → −97 → −127), confirming fp80 at a second ξ_min |
+| 4 | Leray projector P (smooth, weighted) at the edges | W-self-adjoint (an orthogonal projector in the energy norm), P² = P | on paper: the smooth weighted projector S Sl is W-orthogonal by construction (Sl = (S^H W S)^-1 S^H W). The defect is the collocation ops.P inside L (fp83); the fix is the Galerkin form Sl A S, exact by algebra |
+| 5 | L energy form | it is pure lift-up (∫ Re f* L f = −Re ∫ (1/ξ) f_u* f_v), with no edge residue | fp83: DEFECT by rule (minor). The residue is 0.77% → 0.47% → 0.34% of the lift-up form at n = 32/48/64 for θ ≠ π/2 (zero at θ = π/2), at the lower edge (ξ 0.013-0.017), converging slowly (~ n^-1.2). Advection is exact (1e-15). L alone does not grow (fp77). The source is the collocation pressure projector at the edge; owed: use the W-orthogonal smooth projector in L |
+| 6 | transfer T and noise F at both edges | each triad conserves energy on the refined grid; T/noise is a resolution check | fp85: DEFECT by rule (minor). Single-triad imbalance on the closed window (members at \|p\| 0.3-3): 0.23-0.67% at n = 32, 0.24-0.44% at 48, 0.11-0.20% at 64, falling but above 1e-3; \|p\| 0.7 not monotone (2e-6, then 4.4e-3, then 2.0e-3). fp49 (HalfLine) had 1e-6 at n = 40. Location tests (each with its rule written before the run), all negative: the cut below ξ_min (c1 continuation: same residuals); the non-SBP derivative (SBP4 D and weights: worse, 0.4-0.8% at n = 64); flux through the window ends (tapered background: same). Remaining reading: the vertex is not in skew-symmetric (split) form, so the discrete product rule fails, converging ~ n^-2.5. Fix if needed: the split form. Not a growth source; far inside the 5% T/noise rule |
+| 7 | A6Modes background at |q| ≠ 1 (below = "zero", tail above) | modes scaled outside the window: the energy share lost, against refinement | open |
+| 8 | Lyapunov fixed point at n = 32 vs 48 | the fixed point itself converges in n (a κ-free quantity, e.g. a normalised energy profile shape) | open |
+
+## 2026-12-15: exact checkpoint and resume in fp67 (CKPT=1, RESUME=1)
+- The checkpoint holds r, gtab, the iteration counter and the Anderson history after each iteration.
+- Test (fp67_ckpt_check.log): 4 iterations straight, against 2 iterations then a resume to 4. The final r and gtab
+  are bit-identical (max difference 0.0) and the iteration lines match.
+- So a frozen a⁗ run may resume after a container restart with no change to its result. This is to be stated in the
+  a⁗ freeze; it does not apply to the a″ runs (fp62).
+
+- 2026-12-15 04:38 UTC, fp88 (A7′ size, 9.13 finding 6). Fuller version: the sub-table bands respond with their own
+  Kolmogorov memory. Result: θ is 0.5-2.3% too small under A7′ (τ_c bracketed ×3), and ∫g is 0.2-0.9% too small.
+  So A7′ stays declared with this size; it is under the 10% threshold. To be repeated on the a⁗ n48 smoke state
+  before the freeze. Logs: fp88_a7prime_size{,_tcf3,_tcf033,_ximin003}.log.
+
+- 2026-12-15 05:05 UTC, resume backbone (owner decision ~04:45 UTC: "implement the architecture … to continue from
+  checkpoints"). Pieces:
+  - exact checkpoints in fp62 (new), fp67 (existing) and fp81 (new, per angle);
+  - one idempotent launcher, tools/run_resumable.sh;
+  - a watch loop plus a check-in calling it after restarts;
+  - the rule in CLAUDE.md, orchestration.md, lessons.md and the skills.
+  run_resumable_check.log: a kill -9 mid-run, then a relaunch, is bit-identical to the uninterrupted run for all three
+  solvers.
+- 2026-12-15, fp81 n48 s4000 (first of the three step-5′ runs; the reading waits for n64 s4000 and s8000):
+  - bounded: max m 1.0022 ≤ 1.01, |m(20)| 2.3e-3 ≤ 1e-2;
+  - ∫m/∫g = 1.09 (φ = 0) to 1.37 (φ = π/2): the operator memory is longer than the scalar g.
+  - If n64 confirms this within 2%, step 5′ takes the "bounded and >10%" branch: A6 to paper, with a well-posed
+    fuller version now in hand.
+
+- 2026-12-15 05:09 UTC, step 5′ reading so far (fp81 logs n48 s4000, n64 s4000, n64 s8000; all at the a‴ coarse
+  state interpolated, SBP4 A7):
+  - evaluable in every run: max m 1.0022, |m(20)| ≤ 2.5e-3;
+  - time step: n64 s4000 equals s8000 to every printed digit;
+  - grid: |r64/r48 − 1| = 3.0%, 2.7%, 2.1% at φ = 0, 0.39, 0.79 (> 2%), and 1.1% and 0.95% at 1.18 and π/2.
+  - So, by the rule, n = 80 runs once (launched here through tools/run_resumable.sh, NWORK 3).
+  - r = ∫m/∫g at n64 is 1.12-1.38: the operator memory is longer than g at every angle.
+- **Split check, rule written before the run (fp81 LIFTUP=0, n48 s4000).** The response is recomputed with the
+  lift-up term −U′v e_1 removed from L, keeping mean advection, S1 and A7; the default path is unchanged (checked).
+  Reading at φ = π/2, where r_full(n48) = 1.366:
+  - r_noLU − 1 ≤ 0.122 (a third of 0.366): the longer memory there is mainly lift-up, i.e. shear re-feeding the
+    streak, which the scalar g (eddy damping only) cannot carry;
+  - r_noLU − 1 ≥ 0.244: mainly the spread of damping rates (the Jensen gap: an average of exponentials outlives the
+    exponential of the average rate);
+  - otherwise mixed.
+  The same three numbers are reported at φ = 0 (r_full 1.087). Screen-grade diagnostic; it is not evidence for a law.
+
+- 2026-12-15 05:18 UTC, split check read (fp81_a6_gate_resolved_n48_s4000_noliftup.log, helper, 6c89a78).
+  - At φ = π/2: r_noLU − 1 = 0.259 ≥ 0.244, so by the rule as written the longer operator memory there is mainly
+    "not lift-up" (the rule's label "spread of damping rates" overreached; see the correction below). Lift-up adds the other 0.107 (29%): it keeps m ≈ 1 at early times
+    (m(0.25) = 1.000 with lift-up, 0.987 without; g 0.986).
+  - At φ = 0: r_noLU = 1.096 against r_full 1.087, so lift-up plays no part.
+  - Reading: without lift-up, m and g share the initial slope at every angle and separate later. [Corrected 05:24,
+    judge 9.17: what remains is "not lift-up". It mixes rate spread, non-normal and non-commuting parts, differential
+    advection and the projection, and their shares are not measured. "Biased short by construction" is withdrawn.]
+    Paper: DERIV 9.17 and its answers.
+
+- 2026-12-15 05:26 UTC, events and new screens.
+  - Container restart at 05:16:52 killed the fp81 n80 run before any angle was saved. It was relaunched through the
+    launcher (fresh, 05:25). More scheduled check-ins were added so that every wake calls the launcher.
+  - A6‴ screen (fp81 WEIGHT=P, n48 s4000, helper; default checked unchanged): the response memory weighted by the
+    projector P (m^G) against the energy-weighted m. It reports ∫m^G/∫m per angle. This is information only: the A6‴
+    gate (10%) is applied on the a⁵ state (9.17 answers, item 3), not here.
+- 05:28 UTC: the NSTEP=1000 check at n48 agrees with NSTEP=4000 to every printed digit of ∫m/∫g
+  (fp81_a6_gate_resolved_n48_s1000.log), so a5 uses NSTEP5 = 1000 (TMAX5 = 20). The a5 resume is bit-identical
+  (run_resumable_check.log). a5 smokes (screen-grade; they print no κ, I, P_tot or E) are launched on helpers:
+  - n48 on [0.01, 30];
+  - n56 on [0.003, 30].
+
+## 05:41 UTC: fp89, the A6″/A6‴ measuring script (code test only; screen-grade, decides nothing)
+- fp89_a6pp_gate.py measures, on one solved state:
+  - A6‴: ∫m^G/∫m per angle;
+  - A6″: Reading A of 9.18 answers item 5, the operator triad (shared T) against the a⁵ closure as solved, per angle;
+  - phase 0: an fp49-type energy residual for one triad, with operator legs and with scalar legs.
+- opmem.operator_memory gains keep= (returns m^G and the reduced propagators). The default path is untouched (keep=None
+  returns before any new line).
+- Code tests on the n32 a‴ smoke state (NR 6, NPSI 4; not a deciding state):
+  - The scalar legs through the τ quadrature reproduce the closure (sn/sc): 1e-4 at TMAX5 20 with NTAU 24.
+  - Energy residual per triad at n32: operator legs 2.1e-3, scalar legs −9.6e-4. Both are of grid size, and neither
+    changes from NTAU 24 to 48 (spatial, as in fp49). To be re-measured at the deciding n.
+  - At TMAX5 20 the n32 response grows without bound (expected: n32 is below the n ≥ 48 the edge needs, fp80). Those
+    A6″ numbers are meaningless.
+- Cost: triad_ops takes 17 ms per τ node at n48 and 61 ms at n80. Phase 2 is about NTAU × the scalar transfer: about
+  40 min per angle at n48 (NTAU 48, NR 96) and about 2.5 h per angle at n80.
+- Memory: memory.transfer_mem caches every mode, about 2 GB per worker at n48 and 5.6 GB at n80. fp89 empties its own
+  cache node by node. The a⁵ frozen runs at n80 will need this fix in transfer_mem, behind no option change, with
+  bit-identical output to be shown.
+- 05:41 UTC: transfer_mem now frees the modes of earlier quadrature nodes. The arithmetic is unchanged: N and Γ are
+  bit-identical to the old code (np.array_equal) at θ = 0 and 0.7 on the n32 smoke state. Peak memory per worker is now
+  O(1) modes instead of all of them (about 5.6 GB at n80 before).
+
+## 05:42 UTC: A6‴ screen (fp81 WEIGHT=P, n48 s4000, helper "alt" d483b8e; information only, screen-grade)
+- Background: the n32 a‴ smoke interpolated to n48, the same as fp81_a6_gate_resolved_n48_s4000.log. This is not an
+  a⁵ state.
+- m^G, the R-independent response projection (9.17 answers item 3), against m, the R-weighted projection:
+
+  | φ | ∫m^G/∫g | ∫m/∫g | ∫m^G/∫m |
+  |---|---|---|---|
+  | 0 | 1.293 | 1.087 | 1.19 |
+  | 0.39 | 1.311 | 1.109 | 1.18 |
+  | 0.79 | 1.361 | 1.170 | 1.16 |
+  | 1.18 | 1.422 | 1.247 | 1.14 |
+  | π/2 | 1.447 | 1.366 | 1.06 |
+
+  - m^G starts lower (0.971 against 0.984 at τ 0.25) and decays more slowly (half-life 2.9-3.6 against 2.4-3.5).
+  - Bounded: max m^G 1.000, |m^G(20)| ≤ 4.0e-3.
+- Reading, against the threshold of 9.17 answers item 3: on this background the FDT-type identification would be off
+  by 6-19%, above 10% at four of the five distinct angles.
+- If the same holds on the a⁵ state (measured there by fp89 phase 1), a⁵ needs two memories: m for the correlation and
+  m^G for the response. That is a paper change to 9.17 before any freeze. It is not acted on until the a⁵ state is in.
+
+## 06:02 UTC: fp90, the three-weight energy identity (9.19 answers item 2; the check the judge said was owed)
+- Setup: Q = m R, G = m^G P with m^G = m^0.7 (so Q ≠ G R). One triad, six ordered rates, 48 physical τ nodes. Each
+  response component is switched on alone, then all together. The background is the n32 a‴ smoke, interpolated to the
+  grid as in fp81.
+- Residual / scale for k-, p- and q-response and for all three together:
+  - n32: −1.0e-3, +7.2e-4, +6.0e-5, −9.7e-4;
+  - n48: +9.5e-4, +1.4e-3, +1.5e-3, +4.0e-3;
+  - n64: +4.1e-4, +7.4e-4, +5.6e-4, +1.7e-3.
+- The single-memory closure (GAM 1) gives the same numbers to two digits: n48 total +4.1e-3, n64 +1.7e-3 (logs _gam1).
+- Reading: each component conserves energy to the closure's existing spatial residual, which falls from n48 to n64. The
+  three-weight assignment adds no error of its own. The judge's owed numerical check is done.
+- The grid residual itself (about 2e-3 at n64) belongs to the wall closure, single or two memories alike. It is named
+  here and not chased now.
+
+## 06:04 UTC: a⁶ code (9.19 two memories) behind MEMFORM=operator2; built ahead, not run on a deciding grid
+- New code:
+  - memory.transfer_mem2: three triad weights θ_k (noise) and θ_y (damping, response at y);
+  - fp67 MEMFORM=operator2: m and m^G from one propagator, the m^G table in the run, checkpoint and state files, prints
+    for m^G validity and ∫m^G/∫m, θ_k minimum at the transfer nodes;
+  - opmem.theta_min with mGtab=.
+- Checks:
+  - transfer_mem2 with m^G = m equals transfer_mem to 4e-16 (θ = 0, 0.7, n32);
+  - the a⁗ and a⁵ paths are bit-identical to commit 5671bed: fp67 n24, 2 its, every npz key array_equal;
+  - a⁶ n24 smoke (TMAX5 4, NSTEP5 100): iteration 0 bounded (max m, m^G 1.000; ∫m^G/∫m 1.035-1.067; θ_k min +7e-4);
+    iteration 1 unbounded (m^G 46) and θ_k < 0, so it would be flagged INVALID. n24 is below the n ≥ 48 the edge needs
+    (fp80), the same as the a⁵ n24 test. Decides nothing.
+- a⁶ runs only if A6‴ > 10% on the a⁵ state (9.19 plan).
+
+## 06:05 UTC: step 5′ decided (DERIV 9.12 step 5′ READING)
+- n80 against n64 agrees within 1.1% at every angle, so n80 decides.
+- r − 1 = 0.13-0.39 on n80, beyond 10% at every angle. Branch "bounded and beyond 10%": A6 goes to paper, and a⁗ is
+  not frozen.
+- The a⁵ (and a⁶) deciding grid is n80.
+- Cost at n80: triad_ops takes 61 ms per call (fp89 note); transfer_mem now frees modes, about 0.5 GB per worker
+  instead of 5.6.
+
+## 06:06 UTC: a⁵ smokes interim (helpers, n48 and n56@0.003; screen-grade), audit item 8, a⁵ n64 launch
+- a⁵ n48 smoke (helper fine2, 5 its) and n56@0.003 (helper cs0195, 3 its):
+  - bounded, max m ≤ 1.0067;
+  - θ_min (S1 nodes) +7.7e-4 and +2.4e-4;
+  - dr falling from 0.36 to 0.065.
+  - **Flag against a⁵ rule 1: |m(TMAX5 = 20)| = 1.4-1.5e-2, above 1e-2.** The a⁵ memory is longer (∫m 3.6-5.7) than
+    the a‴ g, so TMAX5 = 20 is too short for a⁵. The window must grow (TMAX5 40, NSTEP5 2000, the same step 0.02) before
+    any a⁵ freeze. This is an amendment to 9.17 answers item 4, owed with the freeze entry.
+- Audit item 8 (fp87, a⁗ n32 against n48, both converged smokes): the max shape difference is 0.275 at ξ = 8.2, a
+  DEFECT against the 0.02 rule.
+  - This fits n32 being under-resolved (fp80; step 5′ decided n80).
+  - The difference sits in the outer window, not at the edge, so shape convergence has to be shown at n48 against
+    n64/n80 on the rival that is frozen. fp87 takes any two states.
+- Launched locally through the launcher: a⁵ smoke n64, TMAX5 40, NSTEP5 2000, settings as helper fine2 otherwise,
+  log fp67_smoke_a5_n64_t40.log. It gives the tail at a longer window and the n48→n64 shape (item 8) on a⁵.
+- tools/run_resumable.sh: the provenance env list now includes MEMFORM, TMAX5, NSTEP5, LIFTUP, WEIGHT, NTAU, ANGLES,
+  XMAX and others. The a⁵ helper logs lack MEMFORM in their first line; their outputs ("operator memory") show it was
+  set.
+- 06:35 UTC: a⁵ n64 at TMAX5 40 (local; resumed from its checkpoint after a container restart, launcher "resume").
+  - Iteration 1: |m(40)| ≤ 5.1e-4, within the 1e-2 rule. The tail flag of the TMAX5 = 20 smokes is gone at the longer
+    window.
+  - max m 1.0011; θ_min +8.3e-4 (S1 nodes) and +8.1e-4 (transfer nodes).
+  - Screen-grade.
+- 06:42 UTC: fp89 handles a⁶ states. A bug was caught by its own sn/sc check on a synthetic a⁶ state (m^G = m^0.7): the
+  damping used G_k† and must use Q_k† = (m_k R_k)†, the correlation leg of k (9.19). The two forms are the same when
+  Q = G R, as in a⁵ and the operator triad. After the fix:
+  - sn/sc is 1e-4 for damping and F on both a⁵ and a⁶ test states;
+  - the scalar-leg energy residual is −9.7e-4, matching fp90.
+
+### 07:10 UTC, 2026-12-15: a⁵ smokes, interim reading (screen-grade, no κ)
+- n48 at TMAX5 20 (16 its) and at TMAX5 40 (10 its) give the same dr and T/noise to three digits at every
+  iteration: the memory tail beyond τ = 20 does not move the iteration. TMAX5 40 is kept because the tail rule
+  |m(TMAX5)| ≤ 1e-2 needs it, not because the answer depends on it.
+- T/noise starts at +0.04 to +0.07 and falls to within ±0.005 by it 9-15 on every grid seen (n48, n56@0.003): the
+  energy rule [−0.05, 0.01] is met near convergence, not at the start.
+- Watch: n48 TMAX5 20 has dr 7.0e-3, 6.5e-3, 6.7e-3 at its 13-15. If dr stalls above 1e-3 the run is not valid by
+  rule 1; no change of rule is made after the fact.
+- Cost: n80 takes about 23 min per iteration on 4 cores (n64 13-25 min, n48 6 min). A converged n80 run is of the
+  order of 10 h, so the seven-run frozen table needs helpers or more cores.

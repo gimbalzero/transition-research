@@ -116,3 +116,52 @@ Each lesson: evidence, then the change made. The parent updates this after every
   boundary layer, not in the separated layer: one sub-test admitted 0-1 cells per case and the other graded a
   region that was half attached flow. A test re-frozen after such a defect has seen the layout and is semi-blind;
   say so in the freeze.
+- (2026-12-15, owner request after the LRA-T a″ failure) **No untested shortcut in a frozen prediction.** Every
+  simplification of the closure (a triad cut, an exponential memory, a continuation below the grid, a scalar in place
+  of an operator, a sub-grid stand-in) is listed in the ledger with its fuller version, and it is measured against
+  that fuller version on one solved state before any frozen prediction depends on it. The error is written into the
+  freeze; one that changes the transfer or the rates by more than about 10% is removed, not frozen. Today two
+  shortcuts were tested only after they failed:
+  - the Λ = 4 triad cut, which removed the near-wall eddy damping (DERIV_LRA_T 9.5);
+  - the exponential memory A6′, which turned out about 5× too short (fp66, 9.7).
+  Each check took minutes, and each failure cost most of a day of runs. "No shortcut at all" is not reachable, because
+  the only closure-free description is the full simulation. The rule is that no shortcut is untested and none is
+  frozen with an unknown size. Order the removals by measured size, largest first.
+  Clause (2026-12-15, after fp72/fp74): when the fuller version is itself ill-posed on the grid (the operator response
+  diverges), the simplification cannot be measured against it. It is then declared a closure choice in the freeze,
+  with its expected failure and whatever partial measurement exists, and a pass may not be read as a pass of the
+  fuller theory.
+  Status of the clause: written by the author after the gate failed, without the owner's approval (judge, 9.11
+  re-review). The owner did not adopt it. The owner kept the rule (option C, 02:37) and made a one-off exception for a‴
+  only (03:18 UTC). The clause is not a rule.
+- **Owner setting (2026-12-15): put effort where progress came from: reasoning plus short decisive checks.** Today's
+  real progress was the two edge defects (fp77: the A7 boundary flux; fp80: the n = 32 S1 edge resolution). Each came
+  from a physical argument, for example "at k_x = 0, lift-up cannot grow exponentially", tested in a few minutes
+  against a rule written first. Hours of frozen runs and long run programmes produced little, and container
+  restarts killed them.
+  - **Default unit of work:** one suspicion about one operator or assumption, an exact property it must satisfy
+    (sign of an energy form, a limit, a conservation law, convergence under refinement), a rule written before the
+    run, and a run of at most about 10 minutes.
+  - **Before any long run**, every operator in it passes this audit: energy form sign, consistency on smooth
+    fields, refinement at both window ends, and conservation. The audit list is kept in first_principles/NOTES.md.
+  - Long runs go to helpers, and only once the audit is clean. A run that only confirms an already-seen number is not
+    launched (judge 9.13, finding 1).
+  - The claim-lane rules are unchanged: paper first, freeze before solve, judge before freeze.
+- **A helper that goes idle is not running a job (2026-12-15).** Helpers launched long runs with setsid nohup, said
+  they would "push every 30 min", and then ended their turn. An idle session cannot push, and its container can be
+  restarted or reclaimed, which kills the job. The coordinator reported these runs as "still converging" without
+  checking.
+  - Every long-run brief must say: stay in a turn with a watch loop (Monitor or an until-loop) that wakes about
+    every 30 min, pushes the log and resumes after a restart.
+  - Before reporting a run as alive, read the helper's last push time.
+- **Runs resume from their own checkpoint (owner decision 2026-12-15, after the a″ fine pass died at three container
+  restarts).**
+  - Restarting from scratch after each restart meant a 3-hour run could never finish inside a container's lifetime.
+  - The fix is exact resume, verified bit-identical, through one idempotent launcher (`tools/run_resumable.sh`,
+    orchestration.md "Long runs resume").
+  - A run that resumes inexactly would be a silent shortcut, so a solver without a committed resume check may not be
+    resumed.
+
+- **Timestamps are written by the shell, never typed (2026-12-15).** Three entries in one night carried guessed times
+  that were in the future (05:00, 05:10, 05:25, 05:45 written at 04:38-05:28). Write `$(date -u +%H:%M)` into the
+  text in the same command that appends it.

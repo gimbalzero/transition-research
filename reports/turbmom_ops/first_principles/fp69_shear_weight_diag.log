@@ -1,0 +1,7 @@
+sum_q a_k(q) per angle: [9.468 9.341 8.737 8.058 7.731 8.058 8.737 9.341]
+sum_q b_k(q) per angle: [-2.478 -2.254 -1.745 -1.616 -2.152 -1.616 -1.745 -2.254]
+g without the shear weight: 31 its (change 5.8e-10); with: 23 its (change 8.2e-10); finite: True; max g with: 1; g at s_max with: 0.00e+00
+half-life without: [0.532 0.545 0.584 0.64  0.686 0.64  0.584 0.545]
+half-life with:    [0.532 0.545 0.584 0.64  0.686 0.64  0.584 0.545]
+eta(inf) parts, with-shear g: A7 [0.036 0.036 0.034 0.033 0.032 0.033 0.034 0.036]  S1 [31.648 27.534 19.818 13.925 11.747 13.925 19.818 27.534]  shear weight [-0.305 -0.265 -0.164 -0.059 -0.009 -0.059 -0.164 -0.265]
+theta(with) / theta(without) over 12288 triads: median 1.003, 5-95% 1.000-1.004
