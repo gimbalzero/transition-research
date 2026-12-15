@@ -1,0 +1,84 @@
+"""Size of A6 (scalar memory per mode), measured before a frozen prediction depends on it (lessons.md 2026-12-15;
+judge 9.8 finding 5).  A diagnostic, not evidence for any law.
+
+Fuller version: the operator response of mode k, as in rival (a) (8.9, solve.response, weight "lag"), with the same
+background memory as a''' (A6 for the background legs, shear weight included) and the A7 operator (reading B):
+    dG/dtau = (L + G7_k + P S1(tau)) G,  G(0) = P,
+    S1(tau) = sum_q [ G(phi_q; |q| tau)/|q| S1[R_q^T] + H(phi_q; |q| tau)/|q|^2 S1[C_sh,q] ],
+integrated in the Eulerian frame and converted to the label frame (driver.lag_from_eul).  Its scalar measure is the
+normalised two-time correlation m_k(tau) = Re tr(W G_lab(tau) R_k) / tr(W R_k), which is exactly g_k(tau) under A6
+(Q = g R).  Compared: memory time int m against int g, and the half-lives.  Threshold (stated before the run): a
+memory-time difference above 10% at any angle means A6 is not frozen and goes to paper.
+State: the frozen coarse a'' state (R) with the a''' g solved on it (shear weight included).  Env STATE=<npz>, N,
+XMIN override the state (for the a''' smoke state later).  Prints no kappa, stress integral, production or energy."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np
+from multiprocessing import get_context
+from scipy.linalg import expm
+from lra_t.grid import UniformLog
+from lra_t.ops import Ops
+from lra_t.markov import A6Modes, subgrid_op, nu_subgrid, production_total
+from lra_t.memory import MemTable, s1_contribs, solve_g, S_GRID, _trap_cum
+from lra_t.response import s1_operator
+from lra_t.solve import s1_quadrature, sol_basis_smooth
+from lra_t.driver import lag_from_eul
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+st = os.environ.get("STATE", os.path.join(HERE, "states_a6", "coarse.npz"))
+d = np.load(st); r = d["r"]
+n, xmin = int(os.environ.get("N", 32)), float(os.environ.get("XMIN", 0.01))
+NR, NPSI, Cs, Nt = 96, 8, 0.256, r.shape[0]
+g = UniformLog(n, xmin, 30.0); g.below = "zero"; LAM = 30.0 / xmin
+nu = nu_subgrid(g, production_total(g, r, Nt), Cs); QQ = s1_quadrature(NR, NPSI, 1 / LAM, LAM)
+s = S_GRID; Wd = np.tile(g.w, 3)
+TAU = np.linspace(0.0, 4.0, 801)               # frame |k| = 1; g < 1e-3 by s = 3 at the a'' state (fp66)
+
+
+def contribs(j):
+    th = np.pi * j / Nt; modes = A6Modes(g, r, None); K = modes.mode((np.cos(th), np.sin(th)))
+    return s1_contribs(modes, th, QQ, subgrid_op(Ops(g, th), K["P"], nu), shear=True)
+
+
+def response(j):
+    gt = ST["gt"]; th = np.pi * j / Nt; ops = Ops(g, th); modes = A6Modes(g, r, None); k = (np.cos(th), np.sin(th))
+    K = modes.mode(k); Gs = subgrid_op(ops, K["P"], nu); S, Sl = sol_basis_smooth(ops, None, weighted=True); P = S @ Sl
+    Q = np.array(QQ[0]); qm = np.hypot(*Q.T); qa = np.arctan2(Q[:, 1], Q[:, 0]) % np.pi
+    mem = MemTable(gt, s); Gt = _trap_cum(gt, s); Ht = _trap_cum(gt * s[None, :], s)
+    Gq = np.array([np.interp(qm[i] * TAU, s, mem.ang(Gt, qa[i]), right=mem.ang(Gt, qa[i])[-1]) / qm[i] for i in range(len(Q))])
+    Hq = np.array([np.interp(qm[i] * TAU, s, mem.ang(Ht, qa[i]), right=mem.ang(Ht, qa[i])[-1]) / qm[i] ** 2 for i in range(len(Q))])
+    inv = np.where(g.xi > 0, 1 / np.where(g.xi > 0, g.xi, 1.0), 0.0)
+    SA = np.zeros((len(Q), 3 * n, 3 * n), complex); SB = np.zeros_like(SA)
+    for i, (q, w) in enumerate(zip(*QQ)):
+        C = modes.mode(q)["R"].T; Csh = np.zeros_like(C); Csh[0:n, :] = inv[:, None] * C[n:2 * n, :]
+        SA[i] = s1_operator(g.D, k, [q], np.array([w]), [C]); SB[i] = s1_operator(g.D, k, [q], np.array([w]), [Csh])
+    # reduced solenoidal basis, as the Lyapunov solve of fp62/fp67: generator Sl (L + G7 + S1(tau)) S, G = S rho Sl
+    S1t = lambda l: Sl @ (np.tensordot(Gq[:, l], SA, 1) + np.tensordot(Hq[:, l], SB, 1)) @ S
+    B0 = Sl @ (ops.L + Gs) @ S
+    rho = [np.eye(B0.shape[0], dtype=complex)]; S1p = S1t(0)
+    for l in range(len(TAU) - 1):
+        S1n = S1t(l + 1); h = TAU[l + 1] - TAU[l]
+        rho.append(expm((B0 + 0.5 * (S1p + S1n)) * h) @ rho[-1]); S1p = S1n
+    Gl = lag_from_eul(ops, np.array([S @ x @ Sl for x in rho]), TAU); R = K["R"]; den = np.real(np.sum(Wd * np.diag(R)))
+    m = np.array([np.real(np.sum(Wd * np.diag(Gl[l] @ R))) / den for l in range(len(TAU))])
+    return m
+
+
+NW = int(os.environ.get("NWORK", 1))
+with get_context("fork").Pool(NW) as p:
+    out = p.map(contribs, range(Nt))
+A = np.array([o[0] for o in out]); B = np.array([o[1] for o in out]); EA7 = np.array([o[2] for o in out])
+gt, its, dg = solve_g(A, EA7, QQ[0], Nt, s=s, B=B)
+print(f"state {os.path.basename(st)}; a''' g solve {its} its (change {dg:.1e}), g(s_max) {gt[:, -1].max():.1e}")
+ST = {"gt": gt}
+with get_context("fork").Pool(NW) as p:
+    ms = p.map(response, range(Nt))
+mem = MemTable(gt, s); worst = 0.0
+for j, m in enumerate(ms):
+    gs = np.interp(TAU, s, gt[j]); Im, Ig = np.trapz(m, TAU), np.trapz(gs, TAU)
+    hm = TAU[np.argmax(m < 0.5)] if (m < 0.5).any() else float("nan")
+    worst = max(worst, abs(Im / Ig - 1))
+    print(f"phi {np.pi * j / Nt:.3f}: m at tau 0.25, 0.5, 1, 2: {np.round(np.interp([0.25, 0.5, 1, 2], TAU, m), 3)}  "
+          f"g: {np.round(np.interp([0.25, 0.5, 1, 2], TAU, gs), 3)}  max m {m.max():.3f}  m(4) {m[-1]:+.3f}  "
+          f"int m / int g {Im / Ig:.3f}  half-life m {hm:.3f} g {mem.half_life()[j]:.3f}")
+print(f"largest memory-time difference {worst:.3f}: {'A6 within 10%' if worst <= 0.10 else 'A6 NOT within 10%: not frozen, to paper'}")
