@@ -6740,7 +6740,7 @@ the streamline-lag forms of that are ruled out (Results 14, 15, 41, 48, 50; D19'
 - `src/turbmom/scorecard.py` k2() and the kl similarity path;
 - D45, D55–D58.
 
-## D60 (2026-12-15). What physics sets the wake/jet length ratio? Status: DATA READING (paper and committed logs; no model solved, no screen). The plane jet's shorter mixing length comes from lower stress per energy (a1 0.28 against 0.38). Its energy-based length is longer and its production/dissipation at the stress peak is higher, and both of those push the other way. So non-equilibrium (P/ε) does not explain the ratio; its sign is wrong. A rule would need a stress-per-energy state that is lower in spatial jets. The a1 contrast is, however, of the same size as the scatter between two realisations of the same temporal flow. Research session `claude/principle-jets-derivation`.
+## D60 (2026-12-15). What physics sets the wake/jet length ratio? Status: DATA READING, revision 1 (2026-12-15, after D61 §1 found that the wake's a1 0.38 is not a measured uv/k). The jet/wake length-ratio factorisation is UNDETERMINED by the committed data: with direct wake readings (a1 0.31–0.33 Weygandt–Mehta, 0.20–0.30 Wygnanski et al.) the stress-per-energy factor can carry anything from all of the ratio to none of it (§7). What survives from the first reading: P/ε at the peak does not shorten the jet's length relative to the wake's (the sign is wrong), and u′/ΔU does not discriminate. The first reading's 'carried by a1' is withdrawn. Research session `claude/principle-jets-derivation`.
 
 ### 1. Question
 
@@ -6856,6 +6856,42 @@ SEEN:
 - `validation/turbmom_d30_*_energy_integral.log`, `turbmom_jet_profiles.log`;
 - the data READMEs named above.
 
+### 7. Revision 1 (2026-12-15): direct wake a1, and the factorisation redone
+
+**Direct wake readings** (D61 §1):
+- Weygandt & Mehta: a1 ≥ 0.31–0.33 (component peaks overstate k);
+- Wygnanski et al. 1986: a1 ≈ 0.20–0.30.
+
+The 0.38 of §3 was the momentum identity divided by a digitised DNS k, and is withdrawn as a measured value.
+
+**The length ratio itself is exact (X1).** l_jet/l_wake at the stress peak = (0.218–0.228)/(0.246–0.326) =
+0.67–0.93 over the plane-jet and wake bands. The wake rows need 0.67–0.93.
+
+**Factorisation with the direct wake a1** (X2: l = a1^{3/2} L_k/(P/ε)):
+
+| Wake a1 source | a1 factor (0.277/a1_wake)^{3/2} | L_k/(P/ε) factor needed for 0.67–0.93 |
+|---|---|---|
+| Weygandt–Mehta 0.31–0.33 | 0.77–0.84 | 0.80–1.21 |
+| Wygnanski 0.20–0.30 | 0.89–1.63 | 0.41–1.05 |
+| (withdrawn D30 value 0.38) | 0.62 | 1.08–1.50 |
+
+The remaining factor is L_k/(P/ε). Neither L_k nor P/ε is measured independently in the wake: both D30 readings
+rest on the same digitised k and on ε from an integral balance.
+
+**Reading.**
+- **Which factor carries the ratio cannot be told.** With the Weygandt–Mehta value, stress per energy carries most of
+  it and the energy length and equilibrium factors are near 1. With the Wygnanski values it can carry none of it
+  (factor above 1) or all of it.
+- **What does not depend on the wake's a1:**
+  - the jet's own P/ε at the stress peak (1.15, at or above equilibrium);
+  - the integrated jet/wake P/ε (0.79 against 0.65–0.76);
+  - u′/ΔU (0.29 against 0.28–0.35).
+
+  So §4 (i) and (ii) stand. §4 (iii) is withdrawn, §4 (iv) is strengthened, and §5's "a rule would need a stress-per-energy state" becomes one possibility among the
+  factors, not a finding.
+- **What would decide it:** a wake with uv, k and ε measured at the stress peak in one data set. Moser, Rogers & Ewing
+  1998 budgets (JFM 367, 255) would do it, but they are not committed.
+
 ## D61 (2026-12-15). Can the non-local rapid pressure-strain (shear of opposite sign within a correlation length) order the free-shear stress per energy a1? Status: NEGATIVE (scoped, screen-grade). The non-local rapid pressure-strain, in the IP form with an exponential kernel of width L_k, orders a1 as mixing layer < wake < round jet ≈ plane jet, as P-D61 predicted (committed at b732b632, before the run). That is opposite to the measured ordering, in which the jets have the lowest a1. The wake's 0.38 is not a measured uv/k (§1). Research session `claude/principle-jets-derivation`.
 
 ### 1. Question, and the wake a1 source (coordinator's request)
@@ -6969,3 +7005,79 @@ Reading: opposite-signed shear across the axis weakens the rapid term that oppos
 The measured jets need the opposite. Within the IP form, a non-local rapid pressure-strain cannot explain the
 spatial jets' low stress per energy. What it does predict, a higher a1 near axes, may hold for the wake if its 0.38
 is confirmed by a direct uv/k measurement, which §1 found lacking.
+
+## Synthesis of D55–D61 (2026-12-15): the Principle in free shear
+
+This section closes the D55–D61 series. Every statement carries its scope. Screen-grade numbers are marked
+(sg) and are not evidence.
+
+**Established (exact, or from committed logs).**
+1. **The miss is in the step from time to space.** The far small-deficit wake is the temporal plane jet (D17b, D46).
+   The Principle passes the wake (0.0695) and fails the jets: plane 0.1814, round 0.1239 (D55 E2).
+2. **The length factors needed are exact.** The self-similar rows scale as S ∝ (length factor)². The solver confirms
+   this to 5·10⁻¹¹ (D57, sg). Needed: plane jet 0.742–0.779, round jet 0.833–0.907, wake 0.929–1.229, mixing layer
+   r = 0.6 1.017–1.377 (D55 E1).
+3. **Mixing lengths at the stress peak** (D59, D60 X1; data):
+
+   | | Principle (bulk) | K2B (bulk) | Needed |
+   |---|---|---|---|
+   | plane jet | 0.31–0.35 y½ | 0.23–0.25 y½ | 0.218–0.228 y½ |
+   | wake | about 0.32 y½ (passes) | 0.23 y½ (fails) | 0.246–0.326 y½ |
+
+   The Principle's plane-jet length is long because its edge reference x_e = 1.118 × the 1% point (1.86 y½) reaches
+   into the jet's tail.
+4. **Kinematics** (D55 E4–E5, sympy):
+   - the flow-type invariant q is 0 in parallel flows and in the self-similar mixing layer, and tends to 0 in the
+     far wake;
+   - in the jets it is O(S²) in the bulk, and 1 on the axis and at a pressure-gradient edge;
+   - the Lagrangian shear rate is O(S) in both the jets and the wake;
+   - Pope's χ = Ω_xr² V/r is 0 in every planar flow (D58).
+5. **The normal-stress term.** The exact normal-stress term, with measured stresses, moves the Principle's plane jet
+   to 0.112 (GW76) or 0.150 (Stanley DNS with v′ × 0.8), and the round jet to 0.104 (sg; D55 F1). It is the only
+   ingredient that moved the plane jet materially. Frozen-shape estimates understate it by a power of 2–3 (A63
+   broken).
+6. **Neither the Principle nor K2B passes the wake/plane-jet ratio row** (0.38 and 0.52 against ≥ 0.55; D59).
+
+**Ruled out, with scope.**
+- **Length modulations g(μ), one constant set, no normal-stress term** (D55, judged SOUND WITH LIMITS):
+  - g non-increasing in q;
+  - g monotone in the Lagrangian shear rate over ξ ≤ 1;
+  - g monotone in the material-acceleration measure (sg magnitudes).
+- **A constant a_n in n = a_n|τ|.** A65 is refuted by the committed anisotropy, 1.45–3.41 across flows. This is not a
+  scored-row failure (D55 rev 2).
+- **The flank cut g(q < 0) with Bradshaw's β 7–10.** No single β passes both jets (plane near 8, round near 4), and
+  the response is cliff-like (sg; D56).
+- **Layer functionals of the similarity indices on the no-owning-wall branch.** No g(D_L) passes the round jet with
+  the wake; the 2.4% gap rests on the wake band's lower edge. No monotone g passes the mixing layer, plane jet and
+  round jet together (D57, exact given E1).
+- **Pope's χ.** It cannot touch the plane jet (exact). It places the round jet only with C ≈ 13, fitted on the round
+  jet; its sign is contested by lateral-divergence data, and it risks the radial-jet collapse (D58; sg).
+- **Non-local rapid pressure-strain (IP form, kernel width L_k).** It gives the jets more stress per energy than the
+  mixing layer, the opposite of the data (D61; sg).
+- **Already on the ledger before D55:**
+  - streamline lag and relaxation;
+  - local algebraic shape laws (D45, D48, D51 class bounds);
+  - one β for Result 61's front (D44);
+  - the region closure of Results 56–59 (also K2B's width route, D59).
+
+**Too scattered to decide.**
+- **Wake stress per energy:** 0.20–0.38 across sources (D60 rev 1, D61 §1). As a result, which factor carries the
+  jet/wake length ratio is undetermined (D60 §7).
+- **Plane-jet normal stresses:** GW76's hot wire gives (u′² − v′²)/|u′v′| 2.56; the Stanley DNS gives about 0. That
+  spread is the whole effect of the normal-stress term.
+- **The wake band's lower edge, 0.060:** a single unforced DNS, which carries the 2.4% gap in D57. Two realisations
+  of the temporal plane flow give S 0.060 and 0.0715, and a1 0.38 (derived) and 0.31.
+- **Missing:** a matched spatial/temporal plane-jet pair, and a wake with uv, k and ε measured together (D60 §6).
+
+**Classes that remain open.**
+- Position-dependent layer functionals of Result 61's type (constrained by D44, not excluded).
+- A normal-stress closure with a transported intensity, i.e. n from a carried k or v² rather than |τ| (the Principle
+  has none).
+- Composite or signed local measures, and g on the shear-growth rate m̂ > 0, both unexamined.
+- A transported state that differs between space and time (energy advection by the jet's own velocity: 22% of the
+  plane jet's dissipation), outside the ruled-out lag forms.
+
+**Bottom line.** The Principle's free-shear branch lacks a jet/wake distinction. No local, algebraic or
+layer-constant ingredient examined here supplies one with one constant set, while keeping parallel rows
+bit-identical. The one exact ingredient that moves the plane jet, the normal-stress term, needs an intensity the
+Principle does not carry, and measured anisotropy is too scattered to fix it.
