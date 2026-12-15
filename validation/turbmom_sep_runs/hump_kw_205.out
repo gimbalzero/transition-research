@@ -1,0 +1,13 @@
+commit 2e5c53f; cmd: sh -c python validation/turbmom_sep_hump_kw_205.py > validation/turbmom_sep_hump_kw_205.log; env: OMP_NUM_THREADS=1 
+start state: hump_sa_205 from /home/user/transition-research/validation/turbmom_sep_ckpt/hump_sa_205.final.pkl (sha256 matches its run record)
+  it     0  dvel 5.055e-03  dturb 9.997e-01
+  it    50  dvel 1.262e-03  dturb 5.767e-02
+  it   100  dvel 3.190e-03  dturb 3.888e-02
+  it   150  dvel 8.618e-03  dturb 5.122e-02
+  it   200  dvel 5.996e-03  dturb 1.354e-01
+  it   250  dvel 1.264e-02  dturb 2.430e-01
+  it   300  dvel 3.703e-03  dturb 1.694e-01
+  it   350  dvel 1.413e-02  dturb 1.000e+00
+  it   400  dvel 6.716e-01  dturb 7.507e+16
+[hump_kw_205] failed after 182 s: RuntimeError: Factor is exactly singular
+DONE exit 0
