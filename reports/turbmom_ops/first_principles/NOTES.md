@@ -1320,3 +1320,14 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   RESTART.md and in messages mean the new ones.
 - Branches that had merged the old commits (claude/frozen-run-alt, claude/baseline-verification) are asked to apply
   the same rewrite before anything from them is merged.
+
+### 12:11 UTC, 2026-12-15: a⁶ against a⁵ on n48 (screen, shape only, no κ)
+- a⁶ smoke n48 TMAX5 40 (helper branch claude/frozen-run-ximax60): it 30, dr 1.3e-4, bounded (max m 1.004,
+  max m^G 1.000, tails 1e-4, θ_min +7.6e-4 at the transfer nodes). In its own self-consistent state
+  ∫m^G/∫m − 1 = +0.094, +0.087, +0.069, +0.044, −0.058: the same size as on the a⁵ state (+0.102 … −0.061).
+- Shape difference (fp87's measure, max abs difference of the normalised energy profiles, same n48 grid):
+  a⁵ against a⁶ 0.0029 (at ξ = 0.42); a⁗ against a⁵ 0.032 (at the inner edge, ξ = 0.012).
+  Reading: replacing the scalar memory by the operator-projected one (A6, a⁗ → a⁵) moves the profile ten times more
+  than giving the response its own memory (A6‴, a⁵ → a⁶). The branch that gate G1 selects is not expected to matter
+  much for the answer; the gate is still read once on n80 and its rule is unchanged.
+- a⁵ n56@0.003 (near-wall variant) converged (dr 6e-5 at it 48); a″ fine pass at dr 7.7e-4 (it 49).
