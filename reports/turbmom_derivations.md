@@ -5746,7 +5746,7 @@ REFUTED.
 
 Both reviews are SOUND WITH LIMITS. The frozen test remains PARTIAL. The exact equality refers to identical inputs in aligned axes. The empirical implication in the opening statement is conditional on T1–T5. No blanket exclusion follows from approximate matching. HO2000 budget and mean samples may differ. A physical low-Re cause of the floor has not been isolated. E8's empirical constants are illustrative. The interval forecast is heuristic. The coordinator had seen the entry-exam reading, so blindness applies at most to the isolated runner.
 
-## D55 (2026-12-15). What does the Principle lack in free shear, and can one rule that leaves every parallel wall flow bit-identical carry it? Status: revision 1 (2026-12-15) after judge DERIVATION report 1 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D55_derivation.md`): NEGATIVE (scoped) for the length modulations examined (g non-increasing in q; g monotone in m̂ over ξ ≤ 1; g monotone in the material-acceleration measure), without n; the n-inclusive negative of the first draft is WITHDRAWN, because check F1 broke A63 (§11). One candidate is written in §12: the exact normal-stress term closed as n = a_n|τ| with a_n from channel DNS (candidate N1), READY TO FREEZE pending the judge; not solved. Research session `claude/principle-jets-derivation`. The physics the Principle lacks is the jet's response to its own streamwise decay. Every local signal of that decay examined here is either shared with the wake or of order S² in the jet's bulk. The exact normal-stress term is absent from the wake and from parallel flow; solved with measured stresses (F1, screen-grade) it moves the plane jet from 0.181 to 0.112–0.150 and the round jet to 0.104, two to three times the frozen-shape estimate of the first draft.
+## D55 (2026-12-15). What does the Principle lack in free shear, and can one rule that leaves every parallel wall flow bit-identical carry it? Status: revision 2 (2026-12-15) after judge DERIVATION report 2 on §12 (UNSOUND, `reports/turbmom_ops/judge/D55_rev1_s12_derivation.md`): candidate N1 is WITHDRAWN. A constant a_n does not survive the measured anisotropy (§15), so this entry ends NEGATIVE with no candidate frozen. Revision 1 followed judge DERIVATION report 1 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D55_derivation.md`): NEGATIVE (scoped) for the length modulations examined (g non-increasing in q; g monotone in m̂ over ξ ≤ 1; g monotone in the material-acceleration measure), without n; the n-inclusive negative of the first draft is WITHDRAWN, because check F1 broke A63 (§11). Revision 1 wrote a candidate in §12 (n = a_n|τ|, candidate N1); revision 2 withdraws it (§15). Research session `claude/principle-jets-derivation`. The physics the Principle lacks is the jet's response to its own streamwise decay. Every local signal of that decay examined here is either shared with the wake or of order S² in the jet's bulk. The exact normal-stress term is absent from the wake and from parallel flow; solved with measured stresses (F1, screen-grade) it moves the plane jet from 0.181 to 0.112 (GW76) or 0.150 (Stanley DNS, v′ × 0.8), and the round jet to 0.104, two to three times the frozen-shape estimate of the first draft. The Stanley DNS as traced raises S, and its two grids disagree (0.29 against 0.39).
 
 ### 1. Question and literature
 
@@ -5865,8 +5865,8 @@ No constant is calibrated in this entry.
 
 ### 5. Derived results
 
-**5.1 Measures not zero in parallel flow are excluded** (E3): g ≡ 1 on the values parallel rows realise. Every
-quantity that is a function of the Principle's own local state (l, |∂U/∂y| and their y-derivatives) falls here.
+**5.1 Measures not zero in parallel flow are excluded** (E3): g ≡ 1 on the values parallel rows realise. [Revision 2: the claim that every function of the Principle's own local state falls here is withdrawn (§13); it is shown for
+μ = l|∂_y|∂U/∂y||/|∂U/∂y| only.]
 
 **5.2 The flow-type measure q.** On the closed-form shapes (sech² plane jet, HCG round-jet fit; screen-grade numbers
 from part 3 of the log):
@@ -5935,10 +5935,10 @@ No law is proposed, so there is no blind number. The statement is falsified by a
 - **(F2)** A member of the A64 class, with one constant set, that keeps the round jet's cut at or below the plane
   jet's (contradicting 5.2 ii) or raises S_wake/S_jet (contradicting 5.3).
 - **(F3)** Data. A spatial plane jet whose bulk mixing-length deficit relative to the Principle sits in the core
-  ξ < 0.1 (contradicting 5.2 iv), or whose bulk q exceeds the APG outer-layer q by more than a decade.
+  ξ < 0.1 (contradicting 5.2 iv). [Revision 2: the comparison with an APG outer-layer q is withdrawn, together with that q (§5.2 iii).]
 
 Uncertainties, kept apart:
-- prediction uncertainty: A63 untested; the anisotropy source alone spans the term's 0–13% (5.4);
+- prediction uncertainty: A63 was tested by F1 and is broken (§11); the first draft's 0–13% (5.4) is superseded;
 - measurement spread: the bands as above, and n across GW76, the DNS and the corrected DNS;
 - numerical error: none from a solver (sympy residuals exact; the quadratures change by < 10⁻³ between the Λ
   shapes).
@@ -5954,15 +5954,15 @@ Uncertainties, kept apart:
 
 ### 8. Unresolved
 
-- A63. The frozen-shape response to n has not been measured against a solved state. F1 is the ten-minute check.
+- A63: settled by F1 (§11), broken.
 - Pope's χ is zero in planar flow and in parallel pipe flow, so it is bit-identical on every parallel row and acts
   only on the round jet. With n it could plausibly move the round jet in (it needs 0.114 → ≤ 0.102). That does not
   touch the plane jet, which is the blocking row, so it was not pursued.
 - Which functional of the layer carries the temporal/spatial step without R61's round-jet and mixing-layer misses
   (D45 §8, open). The co-flow jets (`data/plane_jet_coflow`, S_total 0.078–0.096 at u_s/U_coflow 0.2–0.4) are the
   natural blind test for such a functional: it must move continuously from the still-air jet to the wake.
-- 5.2 iii's boundary-layer q uses the Coles profile with V_x omitted (screen-grade). The exact E4 d form with a
-  committed APG profile would make it exact.
+- The ZPG boundary-layer q is now from the exact E4 d form (revision-1 screen, part A). An APG value would need the E4 d
+  form with a pressure gradient and a committed APG profile.
 
 ### 9. Check script
 
@@ -6003,7 +6003,7 @@ Reading:
 
 Ledger: #63 BROKEN (F1).
 
-### 12. Revision 1: candidate N1, the normal-stress term closed by the Principle's stress. Status: READY TO FREEZE (pending judge DERIVATION); not solved
+### 12. Revision 1: candidate N1, the normal-stress term closed by the Principle's stress. Status: WITHDRAWN in revision 2 (judge report 2 UNSOUND; §15). Kept as the record; never solved
 
 **Question.** Can the exact normal-stress term, with n = u² − v² closed from the Principle's own stress, carry the
 jets while every parallel row stays bit-identical?
@@ -6020,7 +6020,9 @@ jets while every parallel row stays bit-identical?
 - (X1) Every parallel row is bit-identical: ∂n/∂x = 0. In `sigma.parallel` the term does not exist.
 - (X2) The small-deficit self-similar wake is unchanged: the term is O(u_s/U_∞) there (D19). Its similarity row stays
   0.0695.
-- (X3) In the self-similar jets τ = U_c² S w, so the source is ξ n̂ = a_n S ξ w. The similarity problem becomes
+- (X3) [Revision 2: NOT exact; judge report 2, finding 1. With n present the closure stress is |τ̂| = S(w + ξn̂), so
+  n = a_n|τ| gives |τ̂| = S w/(1 − a_n S ξ). That form is singular at ξ = 1/(a_n S). The text below is its
+  linearisation, which the A67 screen used.] In the self-similar jets τ = U_c² S w, so the source is ξ n̂ = a_n S ξ w. The similarity problem becomes
   N f′ = −S w (1 + a_n S ξ): the plane and round jets carry the factor (1 + a_n S ξ), which grows with S. So a jet that
   spreads too fast gets the larger correction.
 - (X4) Marched wall rows are not bit-identical. In ZPG the von Kármán integral gains about a_n ∫τ̂ dη · δ′ · C_f/2 ≈
@@ -6105,3 +6107,64 @@ Scripts:
 - `validation/turbmom_d55_f1_ns.py` (+ `.log`, about 2 min);
 - `validation/turbmom_d55_rev1_screens.py` (+ `.log`, about 1 min): parts A (exact E4 d boundary-layer q), B (a_m)
   and C (a_n from the channel; the N1 response map).
+
+### 15. Revision 2 (2026-12-15): candidate N1 withdrawn; a constant a_n does not survive the measured anisotropy
+
+Judge report 2 (UNSOUND) asked for five things. Item 4, a constant a_n set against the measured anisotropy, decides
+the rest. It is answered first, from data only.
+
+**The measured ratio, by one rule stated before reading the values.** a = (u′² − v′²)/|u′v′| is averaged over
+0.2 ≤ y/L ≤ 0.7 in every committed wall-flow profile (L = h for channels, δ₉₉ for boundary layers), and over
+0.5 ≤ y/y½ ≤ 1 in the jets, the stress-bearing bulk. Source: `validation/turbmom_d55_rev2_anisotropy.py` with its
+`.log`; observations only.
+
+| Flow (committed data) | a, window mean | range |
+|---|---|---|
+| channel, Re_τ 180 / 550 / 950 / 2000 / 4200 | 2.75 / 2.25 / 2.49 / 2.90 / 3.41 | 2.17–4.53 |
+| ZPG boundary layer, DNS Re_θ 670–4060 | 1.81–2.07 | 1.73–2.86 |
+| ZPG boundary layer, Sillero Re_θ 4000–6500 | 2.08–2.22 | 1.87–2.66 |
+| plane jet, GW76 | 2.56 | 2.41–2.86 |
+| plane jet, Stanley et al. DNS | −0.00 | −0.13–0.10 |
+| round jet, HCG LDA, full axisymmetric combination | 1.45 | 1.30–1.61 |
+| (Eisfeld 2019, via the prior-art report) | BL 1.48, plane jet 2.69 | |
+
+**Reading.**
+- (i) The ratio is not one number. It spans 1.45 (round jet) to 3.41 (channel at Re_τ 4200), a factor of 2.3. Within
+  the channel and the boundary layer it rises with Reynolds number. The two committed plane-jet sources disagree by
+  the whole value (2.56 against 0). Eisfeld's 1.48 against 2.69 has the same sign and size as the committed
+  BL-against-GW76 gap (about 2.0 against 2.56).
+- (ii) Even all of the largest measured plane-jet normal stress is not enough. F1 imposed GW76's n in full,
+  including its non-zero axis value 0.031 that n = a_n|τ| would set to zero, and gave 0.1118, above the band's
+  upper edge 0.110 on both grids.
+- (iii) So a constant a_n that puts the plane jet into its band has to exceed the plane jet's own measured anisotropy.
+  It would then exceed the boundary layer's (1.8–2.2) by roughly 1.3–1.6× in every marched wall row, and the round
+  jet's (1.45) by about 2×.
+- (iv) In the boundary layer the term's share was already absorbed into the Principle's calibration constant c, so
+  it would be counted twice there (judge finding 2).
+- (v) With a_n fixed by the rule above (any of the committed channel or boundary-layer windows), the constant does
+  not represent the measured physics of the jet it is meant to fix. A value chosen to pass the plane jet is a tuning
+  knob, not the exact term.
+
+**Verdict, item 4.** A constant a_n does not survive. Candidate N1 is withdrawn. This is the negative the judge
+allowed for, scoped as follows:
+- the closure n = a_n|τ| with one a_n consistent with the committed anisotropy data;
+- the plane-jet margin, 1.6% at F1's GW76 value, is screen-grade;
+- a flow-dependent a_n is outside the goal (R4).
+
+**Items 1–3 and 5.**
+- (1) The exact closure form is stated in X3's revision note: |τ̂| = S w/(1 − a_n S ξ), singular at ξ = 1/(a_n S).
+  It is not developed, because N1 is withdrawn.
+- (2) No marched-row implementation or prediction is given, for the same reason. Any future normal-stress rule must
+  give a signed, row-level prediction for every row in judge finding 2, with one pass criterion that also covers
+  two grids giving different verdicts.
+- (3) a_n would be chosen by the rule above. GW76 is reported as an observation and fed into nothing.
+- (5) The stale text of finding 8 is corrected: the §5.1 sentence, §6's A63 line, §8's A63 and V_x items, F3's APG
+  comparison, and the F1 quote in the header.
+
+**What remains of D55.**
+- **Exact:** E1 (a restatement), E3 for the measure shown, and the kinematics of E4–E5.
+- **F1 (screen-grade):** the normal-stress term is large, 17–38% of the plane jet's rate, but its measured size is
+  source-dependent and flow-dependent.
+- **Negatives, scoped:** g non-increasing in q; g monotone in m̂ over ξ ≤ 1; monotone g in a_m; a constant-a_n
+  normal-stress closure.
+- **Open:** g(q < 0), a rotation-dominance cut on the jet flank; g on m̂ > 0; a functional of the layer (D45 §8).

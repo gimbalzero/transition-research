@@ -1,0 +1,25 @@
+observation channel Hoyas-Jimenez Re_tau 180           a mean 2.752  range 2.199-4.527
+observation channel Hoyas-Jimenez Re_tau 550           a mean 2.246  range 2.173-2.476
+observation channel Hoyas-Jimenez Re_tau 950           a mean 2.489  range 2.398-2.695
+observation channel Hoyas-Jimenez Re_tau 2000          a mean 2.899  range 2.673-3.273
+observation channel Lozano-Jimenez Re_tau 4200         a mean 3.406  range 3.254-3.778
+observation boundary layer Re_theta 670                a mean 2.055  range 1.860-2.863
+observation boundary layer Re_theta 1000               a mean 1.846  range 1.734-2.286
+observation boundary layer Re_theta 1410               a mean 1.810  range 1.727-2.098
+observation boundary layer Re_theta 2000               a mean 1.830  range 1.736-2.104
+observation boundary layer Re_theta 2540               a mean 1.910  range 1.780-2.206
+observation boundary layer Re_theta 3030               a mean 1.981  range 1.824-2.286
+observation boundary layer Re_theta 3270               a mean 2.007  range 1.839-2.319
+observation boundary layer Re_theta 3630               a mean 2.011  range 1.835-2.363
+observation boundary layer Re_theta 3970               a mean 2.062  range 1.870-2.390
+observation boundary layer Re_theta 4060               a mean 2.070  range 1.886-2.423
+observation boundary layer Sillero Re_theta 4000       a mean 2.080  range 1.896-2.437
+observation boundary layer Sillero Re_theta 4500       a mean 2.078  range 1.874-2.474
+observation boundary layer Sillero Re_theta 5000       a mean 2.131  range 1.887-2.560
+observation boundary layer Sillero Re_theta 5500       a mean 2.161  range 1.945-2.563
+observation boundary layer Sillero Re_theta 6000       a mean 2.180  range 1.956-2.619
+observation boundary layer Sillero Re_theta 6500       a mean 2.217  range 1.986-2.661
+observation plane jet GW76 (u^2 - v^2)                 a mean 2.563  range 2.405-2.855
+observation plane jet Stanley DNS (u^2 - v^2)          a mean -0.004  range -0.125-0.099
+observation round jet HCG LDA (full combination)       a mean 1.449  range 1.300-1.608
+observation round jet HCG LDA (u^2 - v^2 only)         a mean 1.621  range 1.448-1.824
