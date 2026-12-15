@@ -1213,3 +1213,17 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   three-weight assignment adds no error of its own. The judge's owed numerical check is done.
 - The grid residual itself (about 2e-3 at n64) belongs to the wall closure, single or two memories alike. It is named
   here and not chased now.
+
+## 06:04 UTC: a⁶ code (9.19 two memories) behind MEMFORM=operator2; built ahead, not run on a deciding grid
+- New code:
+  - memory.transfer_mem2: three triad weights θ_k (noise) and θ_y (damping, response at y);
+  - fp67 MEMFORM=operator2: m and m^G from one propagator, the m^G table in the run, checkpoint and state files, prints
+    for m^G validity and ∫m^G/∫m, θ_k minimum at the transfer nodes;
+  - opmem.theta_min with mGtab=.
+- Checks:
+  - transfer_mem2 with m^G = m equals transfer_mem to 4e-16 (θ = 0, 0.7, n32);
+  - the a⁗ and a⁵ paths are bit-identical to commit 5671bed: fp67 n24, 2 its, every npz key array_equal;
+  - a⁶ n24 smoke (TMAX5 4, NSTEP5 100): iteration 0 bounded (max m, m^G 1.000; ∫m^G/∫m 1.035-1.067; θ_k min +7e-4);
+    iteration 1 unbounded (m^G 46) and θ_k < 0, so it would be flagged INVALID. n24 is below the n ≥ 48 the edge needs
+    (fp80), the same as the a⁵ n24 test. Decides nothing.
+- a⁶ runs only if A6‴ > 10% on the a⁵ state (9.19 plan).

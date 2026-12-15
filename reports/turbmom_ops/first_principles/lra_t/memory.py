@@ -100,3 +100,28 @@ def transfer_mem(modes, mem, theta, quad):
                                B["R"][None], np.array([w * th]))
             N += nz; Gam += gm[0]
     return N, Gam, K
+
+
+def transfer_mem2(modes, mem, memG, theta, quad):
+    """(N, Gam, K) at k = e_theta with two scalar memories (DERIV_LRA_T 9.19): correlation legs m (mem), response legs
+    m^G (memG).  Noise into k: theta_k = int m^G_k m_p m_q.  Damping of k in the order (x, y): theta_y, the response at
+    y, = int m_k m_x m^G_y.  memG = mem gives transfer_mem (to rounding)."""
+    k = (np.cos(theta), np.sin(theta)); n = modes.g.n; K = modes.mode(k); keep = set(modes._c)
+    N = np.zeros((3 * n, 3 * n), complex); Gam = np.zeros((3 * n, 3 * n), complex)
+    P, W = quad; tau = mem.s
+    trap = lambda f: float(np.sum(0.5 * (f[1:] + f[:-1]) * np.diff(tau)))
+    for p, w in zip(P, W):
+        for key in set(modes._c) - keep:
+            del modes._c[key]
+        p = (p[0], p[1]); q = (k[0] - p[0], k[1] - p[1])
+        lk, lp, lq = mem.leg(k, tau), mem.leg(p, tau), mem.leg(q, tau)
+        th_k = trap(memG.leg(k, tau) * lp * lq)
+        th_y = {0: trap(lk * lp * memG.leg(q, tau)), 1: trap(lk * memG.leg(p, tau) * lq)}
+        for i, x in enumerate((p, q)):
+            y = (k[0] - x[0], k[1] - x[1])
+            A, B = modes.mode(x), modes.mode(y)
+            nz, gm = triad_ops(n, K["D"], K["P"], K["P"][None], A["D"], A["R"][None], B["D"], B["P"], B["P"][None],
+                               B["R"][None], np.array([w]))
+            N += th_k * nz; Gam += th_y[i] * gm[0]
+    return N, Gam, K
+

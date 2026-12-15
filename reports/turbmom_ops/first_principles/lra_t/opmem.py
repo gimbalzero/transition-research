@@ -70,13 +70,20 @@ def to_table(m, TAU, s, tail_frac=0.25):
     return out
 
 
-def theta_min(mtab, s, QQ, Nt, quad=None):
+def theta_min(mtab, s, QQ, Nt, quad=None, mGtab=None):
     """min over the S1 nodes and table angles of theta_kpq = int m_k m_p m_q.  quad (optional): a function
     theta -> (nodes, weights), the transfer quadrature; then the min is taken over its nodes instead.  Realisability
-    (F >= 0) needs theta >= 0 at the transfer nodes, the ones the noise uses (judge 9.19 finding 1)."""
+    (F >= 0) needs theta >= 0 at the transfer nodes, the ones the noise uses (judge 9.19 finding 1).  mGtab (9.19):
+    the noise weight theta_k = int m^G_k m_p m_q instead."""
     mem = MemTable(mtab, s); th = []
+    memG = None if mGtab is None else MemTable(mGtab, s)
     for j in range(Nt):
         a = np.pi * j / Nt; k = (np.cos(a), np.sin(a))
         for p in (QQ[0] if quad is None else quad(a)[0]):
-            q = (k[0] - p[0], k[1] - p[1]); th.append(mem.theta(k, tuple(p), q))
+            q = (k[0] - p[0], k[1] - p[1])
+            if memG is None:
+                th.append(mem.theta(k, tuple(p), q))
+            else:
+                f = memG.leg(k, s) * mem.leg(tuple(p), s) * mem.leg(q, s)
+                th.append(float(np.sum(0.5 * (f[1:] + f[:-1]) * np.diff(s))))
     return float(np.min(th))
