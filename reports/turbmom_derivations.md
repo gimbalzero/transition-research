@@ -7987,7 +7987,7 @@ starting profile. It develops within the first 75 units, about 6 δ₉₉.
   which no local closure could follow.
 
 
-## D70 (2026-12-15). What the Principle lacks under APG: (i) the near-wall length and (ii) history. Paper first. Status: revision 1 (2026-12-15) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation.md`). T1 is WITHDRAWN as a blind test (D67's collapse log already shows most of it) and replaced by T2, a held-out discriminator on data this line has not run anything on (§8). Data-dependent statements are moved out of "exact"; the lag exclusion is restricted to a lag of l; Z1 is relabelled local, not history; a fourth rival (Z0, the LES out of equilibrium at x < 700) is added; the x = 600 deficit is shared with S-A. Original status: PAPER, for the judge (DERIVATION). No law is proposed for the solver. Two candidate families are excluded: (A) the ℓ_U-resilient inner length (a stress factor in the edge cap) on an a-priori data evaluation, SEEN and screen-grade; (B) history as a relaxation toward the Principle's own equilibrium, on paper given D69 and R48. What survives: the missing ingredient is a state variable that separates the early ramp (x = 600) from x ≥ 1500 at the same local stress profile. One data-only assumption test (T1, ledger #86) is frozen with a blind prediction. It runs only after the judge. All numbers use F8 (`apg_clip`, R115). Research session `claude/principle-jets-derivation`.
+## D70 (2026-12-15). What the Principle (and S-A) lack under APG at the early ramp: (i) the near-wall length and (ii) a second quantity Z (history, local or target; open). Paper first. Status: revision 1.1 (2026-12-15) after judge DERIVATION report 2 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation_rev1.md`): its findings 4, 6 and 7 are fixed here; T2's design (its findings 1–3 and 5) is ON HOLD pending a discriminator DESIGN pass and will be frozen as rev 2. T2 must not be run as written. Earlier status: revision 1 (2026-12-15) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation.md`). T1 is WITHDRAWN as a blind test (D67's collapse log already shows most of it) and replaced by T2, a held-out discriminator on data this line has not run anything on (§8). Data-dependent statements are moved out of "exact"; the lag exclusion is restricted to a lag of l; Z1 is relabelled local, not history; a fourth rival (Z0, the LES out of equilibrium at x < 700) is added; the x = 600 deficit is shared with S-A. Original status: PAPER, for the judge (DERIVATION). No law is proposed for the solver. Two candidate families are excluded: (A) the ℓ_U-resilient inner length (a stress factor in the edge cap) on an a-priori data evaluation, SEEN and screen-grade; (B) history as a relaxation toward the Principle's own equilibrium, on paper given D69 and R48. What survives: the missing ingredient is a state variable that separates the early ramp (x = 600) from x ≥ 1500 at the same local stress profile. One data-only assumption test (T1, ledger #86) is frozen with a blind prediction. It runs only after the judge. All numbers use F8 (`apg_clip`, R115). Research session `claude/principle-jets-derivation`.
 
 Prior art (BEFORE): `reports/turbmom_ops/prior_art_reports/d70_apg_inner_length_history_before.md`, rated N1.
 - (i) is Galbraith, Sjolander & Head 1977 (l = κyD√τ⁺), with Granville 1989, Conley & Leonard 1994 (G₃) and Bi 2026.
@@ -8119,8 +8119,7 @@ y⁺ ≈ 60. That is opposite in sign to what x = 600 needs here. T1 (§5) measu
 **Closure assumption (ledger #87; rev 1 narrowed).** What both the Principle and S-A lack at x = 600 (S-A is 16–21%
 low there, D69) is at least one quantity Z, not captured by the stress-factor family A, that separates the early ramp
 from x ≥ 1500. Whether Z is history, a local quantity or a property of the target is open; it need not be a single
-variable. Z separates the early ramp
-from x ≥ 1500. D67 already found the needed factor monotone in a pressure-gradient history descriptor, with β, H, the
+variable. D67 already found the needed factor monotone in a pressure-gradient history descriptor, with β, H, the
 wall stress gradient and the y/Y of the stress peak collinear.
 
 **Rivals for Z**, each consistent with §3 and §4:
@@ -8175,22 +8174,23 @@ the new band and rows, not for R15's numbers.
 ### 6. Assumptions and constants
 
 - Constants: none new. κ, A, p, c are the Principle's. s = 1/2 follows from E1. It is not fitted.
-- **#86 (tested by T1):** ℓ_U = u_τ/(dU/dy) is resilient to APG in y⁺ ≥ 30, y ≤ 0.15 δ₉₉ of the Bobke layers.
-- **#87 (closure assumption, not tested here):** the inner length's equilibrium target depends on a state variable Z
-  that the local stress profile lacks.
+- **#86 (WITHDRAWN with T1, rev 1):** ℓ_U = u_τ/(dU/dy) is resilient to APG in y⁺ ≥ 30, y ≤ 0.15 δ₉₉ of the Bobke layers.
+- **#87 (closure assumption, not tested here; rev 1 narrowed):** the Principle and S-A both lack at least one quantity Z,
+  not supplied by family A, that separates the early ramp from x ≥ 1500. Z may be history, local, or a property of the
+  target; it need not be a single variable.
 - **#88 (excluded):** a fixed stress factor max(τ̂, 1)^s in the edge cap serves both x = 600 and x ≥ 1500.
   A-priori, screen-grade, SEEN.
-- **#89 (excluded on paper):** a streamline relaxation of l, ν_t, σ or τ̂ toward the Principle's own equilibrium
-  supplies the APG history.
+- **#89 (excluded on paper for l only; rev 1):** a streamline relaxation of l toward the Principle's own equilibrium
+  supplies the APG history. A τ̂ lag is disfavoured through the monotonicity of D only (the solve's sign is closure).
+  Lags of ν_t and σ stay open beyond what R48 measured.
 
 ### 7. Reading
 
 - **(i) The near-wall length.** The Principle removes Galbraith's √τ̂ growth through its cap (E2). Putting the
   ℓ_U-resilient factor back gives what the early ramp needs and far too much downstream.
-- **(ii) History.** It cannot be a relaxation toward the Principle (E2 leaves the inner target nothing to remember).
-  It must enter the target, through a variable Z.
-- The Bobke rows cannot tell Re_θ from dβ/dx (Z1 against Z2). The next step is data (T1, then an rkein2023 check for
-  a separating row), not a law.
+- **(ii) The second quantity.** It is not a relaxation of l toward the Principle (E2 leaves that target nothing to
+  remember). Whether it is history, a local quantity or a property of the target (Z0–Z3) is open (rev 1.1).
+- The Bobke rows cannot tell Z0, Z1 and Z2 apart. The next step is data (T2, to be redesigned as rev 2), not a law.
 - Status: no candidate. [Rev 1: the earlier sentence "the shortfall is one state variable" is withdrawn as an
   overreach.] Separating Z0–Z3 needs rows the Bobke set does not hold; T2 (§8) is frozen for that.
 
@@ -8199,11 +8199,14 @@ the new band and rows, not for R15's numbers.
 **Exposure, declared.**
 - This line has run no model and no diagnostic on Rkein & Laval 2023, Coleman, Rumsey & Spalart 2018 or Kitsios 2017.
 - To choose rows, I read only layout quantities:
-  - Rkein `cases.csv`: x, β, δ₉₉, Re_θ;
+  - Rkein `cases.csv`: x, β, δ₉₉, Re_θ (rev 1.1: the file also carries u_τ and U_e, which were printed with it, and β
+    itself embeds u_τ, so the Rkein target C_f at the six profile stations was in view, though not computed or used);
   - the Coleman surface files: x, δ₉₉.₅, Re_θ, Ũ_e, dŨ_e/dx (not C_f);
   - the three READMEs.
 - Other lines have run screens on Kitsios (R80–R86, D35, D40, D41) and wall targets on Rkein
-  (`turbmom_highre_wall_targets.py`). I have not opened their logs, and T2 does not use their outputs.
+  (`turbmom_highre_wall_targets.py`). Rev 1.1 (judge report 2): other lines also ran sketches on the Coleman bubbles
+  (wildcard a20, a22, a25, d3; nonlocal i22; cleanslate t12). These are stress and structure diagnostics, not Principle or
+  S-A C_f marches. I have not opened any of these logs, and T2 does not use their outputs.
 - **Kitsios is not used.** The committed set holds three stations per case and no U_e(x), so no march can be started
   and closed on it. This was decided before any look.
 
@@ -8217,13 +8220,19 @@ the new band and rows, not for R15's numbers.
 
 **Measurement** (script `validation/turbmom_d70_t2_heldout.py`, written only after the judge passes this revision; the
 same construction as D69):
-- **Start.** At each start x₀, the march starts from the dataset's measured profile:
-  - the U profile, built as `scorecard._apg_inflow` builds it, with the over-speed clipped to the dataset U_e (F8);
-  - the Principle at local equilibrium on that u;
-  - S-A with ν_t from the measured −uv/(dU/dy), as in D69.
+- **Start (rev 1.1, fork closed).** At each start x₀, the march starts from the dataset's measured profile exactly as
+  `scorecard._apg_inflow` does for Bobke (scorecard.py:260–290), generalised only in its inputs:
+  - u: the measured U interpolated onto `bl.make_grid(ymax=4e5)` in wall-viscous units (y/ν), clipped to the dataset
+    U_e(x₀) (F8);
+  - σ and l from the measured mixing length (`scorecard._mixing_length`), and S-A's ν_t = −uv/(dU/dy), all zeroed above
+    1.3 δ(x₀), as in `_apg_inflow` (not "local equilibrium", which the first wording said and the code does not do);
+  - units: Rkein profiles are in y⁺/U⁺ with ν = 1/2000 (README) and are converted with the station's u_τ; Coleman
+    columns are in U_∞, Y units with ν = θ/Re_θ (`read_crs.nu`); δ is δ₉₉ for Rkein and δ₉₉.₅ for Coleman throughout.
 - **U_e(x).** Rkein: `evolution.csv` U_e (Δx = 1). Coleman: the surface Ũ_e (vorticity-based).
-- **March** to x₀ + L, where L = min(6 δ₉₉(x₀), the distance to 0.5 δ₉₉ before separation or before x = 700 for
-  Rkein).
+- **March** to x₀ + L, where L = min(6 δ(x₀), x_end − x₀), with δ taken at x₀ (δ₉₉ Rkein, δ₉₉.₅ Coleman) and x_end =
+  x_sep − 0.5 δ(x₀) for Coleman (x_sep the first C_f sign change: A −0.849, C −1.439) and x_end = 700 for Rkein.
+  (Rev 1.1: with this rule CC-r ends at x/Y ≈ −1.6, Re_θ ≈ 8500+, not at the 4350–7300 the row table gave; the table is
+  under redesign.)
   - Principle: scorecard sigma path.
   - S-A: `bl.march`, dx_frac 0.005.
 - **Target C_f.**
@@ -8239,7 +8248,8 @@ same construction as D69):
 **Band, from stated quantities only:**
 - No dataset states a C_f uncertainty. The target noise σ_t is therefore the rms residual of the dataset's own C_f
   about a quadratic fit over [x₀, x₀ + L], computed from the target alone.
-- **Deficit:** E ≤ −max(6, 3σ_t) points.
+- **Deficit:** E ≤ −max(6, 3·100σ_t/C_f,target) points (rev 1.1: σ_t converted to per cent of the target C_f, so both
+  terms are in points).
   - 6 is about half the smallest Bobke excess at x = 600: b1n −15.1 against the Principle's ZPG offset of about −5 at
     Re_θ ≈ 1000 gives −10. The threshold is placed at the midpoint between "no excess" and that excess, with one point
     toward the Bobke side.
@@ -8257,9 +8267,14 @@ same construction as D69):
 | RK-f464 | Rkein x 464.3 | falling 2.87 → about 2.4 | 6500–7300 | 17.9 δ₉₉ |
 | RK-f519 | Rkein x 518.9 | falling 2.75 → about 1.9 | 7000–7700 | 18.8 δ₉₉ |
 | CA-r | Coleman A x/Y −4.0 | rising toward separation | 1110–1360 | about 25 δ₉₉.₅ from x/Y −9.5 |
-| CC-r | Coleman C x/Y −4.0 | rising toward separation | 4350–7300 | about 15 δ₉₉.₅ from x/Y −13.35 |
+| CC-r | Coleman C x/Y −4.0 | rising toward separation | 4350 → about 8500 (rev 1.1, by the L rule) | about 15 δ₉₉.₅ from x/Y −13.35 |
 
 Columns exist only for x/Y ≥ −4. Coleman's inflow generation was not checked.
+
+**[ON HOLD, rev 1.1]** The rivals' predictions, the Z_off source, the band and the verdict rule below fail judge
+report 2 (findings 1–3, 5: the verdict cannot support Z0 or Z1; `turbmom_r115_rescore.log` has no ZPG rows; Z0's
+all-N row is not derived; Z1 needs β at CA-r, which is near ZPG; "rising" has no threshold). They are kept for the
+record and will be replaced in rev 2 after the discriminator DESIGN pass. Not to be run.
 
 **Blind predictions per rival** (D = deficit, N = none):
 
