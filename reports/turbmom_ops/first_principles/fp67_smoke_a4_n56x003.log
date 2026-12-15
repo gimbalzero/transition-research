@@ -49,3 +49,12 @@ it 22: dr 4.15e-03 maxRe(B) -5.73e-01 min eig -6.9e-16 T/noise -0.0021 sink/nois
 it 23: dr 4.32e-03 maxRe(B) -5.70e-01 min eig -8.0e-16 T/noise -0.0026 sink/noise -0.0121 [5238s]
    step AA6; g solve 22 its (change 6e-10); g half-life [2.493 2.551 2.734 3.068 3.287 3.068 2.734 2.551]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.002 0.001 0.001 0.001]
 it 24: dr 4.25e-03 maxRe(B) -5.70e-01 min eig -5.9e-16 T/noise -0.0027 sink/noise -0.0121 [5425s]
+   step AA6; g solve 19 its (change 7e-10); g half-life [2.493 2.551 2.734 3.068 3.287 3.068 2.734 2.551]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.002 0.001 0.001 0.001]
+it 25: dr 4.16e-03 maxRe(B) -5.69e-01 min eig -7.8e-16 T/noise -0.0028 sink/noise -0.0121 [5611s]
+   step AA6; g solve 18 its (change 7e-10); g half-life [2.493 2.551 2.734 3.068 3.287 3.068 2.734 2.551]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.002 0.001 0.001 0.001]
+it 26: dr 4.35e-03 maxRe(B) -5.70e-01 min eig -1.4e-15 T/noise -0.0026 sink/noise -0.0121 [5792s]
+   step AA6; g solve 25 its (change 7e-10); g half-life [2.493 2.611 2.797 3.068 3.287 3.068 2.797 2.611]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.002 0.001 0.001 0.001]
+it 27: dr 3.30e-03 maxRe(B) -5.62e-01 min eig -7.8e-16 T/noise -0.0036 sink/noise -0.0122 [5974s]
+   step AA6; g solve 25 its (change 9e-10); g half-life [2.551 2.611 2.797 3.068 3.287 3.068 2.797 2.611]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.002 0.001 0.001 0.001]
+it 28: dr 2.32e-03 maxRe(B) -5.50e-01 min eig -2.7e-15 T/noise -0.0047 sink/noise -0.0124 [6154s]
+# RESUME Tue Dec 15 06:00:45 UTC 2026 after process loss: same command with 8th arg states_a6/smoke_a4_n56x003_run.npz (copied to _resume_from.npz before restart)
