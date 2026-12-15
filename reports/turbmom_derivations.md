@@ -7987,7 +7987,7 @@ starting profile. It develops within the first 75 units, about 6 δ₉₉.
   which no local closure could follow.
 
 
-## D70 (2026-12-15). What the Principle (and S-A) lack under APG at the early ramp: (i) the near-wall length and (ii) a second quantity Z (history, local or target; open). Paper first. Status: revision 2 (2026-12-15): T2 (§8) is SUPERSEDED by T2′ (§9), frozen from the discriminator DESIGN `reports/turbmom_ops/discriminator/D70_design.md` (dcbc892) with disclosed tightenings; the claims "fine at x ≥ 1500" and the large-local-β refutation are restated as march-length-confounded (§9.1). Nothing is run before the judge. Earlier status: revision 1.1 (2026-12-15) after judge DERIVATION report 2 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation_rev1.md`): its findings 4, 6 and 7 are fixed here; T2's design (its findings 1–3 and 5) is ON HOLD pending a discriminator DESIGN pass and will be frozen as rev 2. T2 must not be run as written. Earlier status: revision 1 (2026-12-15) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation.md`). T1 is WITHDRAWN as a blind test (D67's collapse log already shows most of it) and replaced by T2, a held-out discriminator on data this line has not run anything on (§8). Data-dependent statements are moved out of "exact"; the lag exclusion is restricted to a lag of l; Z1 is relabelled local, not history; a fourth rival (Z0, the LES out of equilibrium at x < 700) is added; the x = 600 deficit is shared with S-A. Original status: PAPER, for the judge (DERIVATION). No law is proposed for the solver. Two candidate families are excluded: (A) the ℓ_U-resilient inner length (a stress factor in the edge cap) on an a-priori data evaluation, SEEN and screen-grade; (B) history as a relaxation toward the Principle's own equilibrium, on paper given D69 and R48. What survives: the missing ingredient is a state variable that separates the early ramp (x = 600) from x ≥ 1500 at the same local stress profile. One data-only assumption test (T1, ledger #86) is frozen with a blind prediction. It runs only after the judge. All numbers use F8 (`apg_clip`, R115). Research session `claude/principle-jets-derivation`.
+## D70 (2026-12-15). What the Principle (and S-A) lack under APG at the early ramp: (i) the near-wall length and (ii) a second quantity Z (history, local or target; open). Paper first. Status: revision 3 (2026-12-15) after judge DERIVATION report 3 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation_rev2.md`): T2′'s open forks are closed by the coordinator's decisions and §9.12 supersedes §9.3–9.6 where they differ; the rivals' predictions are derived from stated windows and thresholds; Z5 is reported separately; the bands carry the numerical and baseline uncertainties. Nothing is run before the judge. Earlier status: revision 2 (2026-12-15): T2 (§8) is SUPERSEDED by T2′ (§9), frozen from the discriminator DESIGN `reports/turbmom_ops/discriminator/D70_design.md` (dcbc892) with disclosed tightenings; the claims "fine at x ≥ 1500" and the large-local-β refutation are restated as march-length-confounded (§9.1). Nothing is run before the judge. Earlier status: revision 1.1 (2026-12-15) after judge DERIVATION report 2 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation_rev1.md`): its findings 4, 6 and 7 are fixed here; T2's design (its findings 1–3 and 5) is ON HOLD pending a discriminator DESIGN pass and will be frozen as rev 2. T2 must not be run as written. Earlier status: revision 1 (2026-12-15) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation.md`). T1 is WITHDRAWN as a blind test (D67's collapse log already shows most of it) and replaced by T2, a held-out discriminator on data this line has not run anything on (§8). Data-dependent statements are moved out of "exact"; the lag exclusion is restricted to a lag of l; Z1 is relabelled local, not history; a fourth rival (Z0, the LES out of equilibrium at x < 700) is added; the x = 600 deficit is shared with S-A. Original status: PAPER, for the judge (DERIVATION). No law is proposed for the solver. Two candidate families are excluded: (A) the ℓ_U-resilient inner length (a stress factor in the edge cap) on an a-priori data evaluation, SEEN and screen-grade; (B) history as a relaxation toward the Principle's own equilibrium, on paper given D69 and R48. What survives: the missing ingredient is a state variable that separates the early ramp (x = 600) from x ≥ 1500 at the same local stress profile. One data-only assumption test (T1, ledger #86) is frozen with a blind prediction. It runs only after the judge. All numbers use F8 (`apg_clip`, R115). Research session `claude/principle-jets-derivation`.
 
 Prior art (BEFORE): `reports/turbmom_ops/prior_art_reports/d70_apg_inner_length_history_before.md`, rated N1.
 - (i) is Galbraith, Sjolander & Head 1977 (l = κyD√τ⁺), with Granville 1989, Conley & Leonard 1994 (G₃) and Bi 2026.
@@ -8091,7 +8091,8 @@ y⁺ ≈ 60. That is opposite in sign to what x = 600 needs here. T1 (§5) measu
 **Exact sign and decay consequences:**
 - **(B-i) g = τ̂ (lagging the stress input) has the wrong sign.**
   - On the rising ramp, τ̂ rises downstream, so the lagged τ̂ is below τ̂.
-  - By E2, the inner length depends on τ̂ only through D(y⁺√τ̂), which is increasing in τ̂. So the lag shortens l,
+  - By E2, the inner length depends on τ̂ only through D(y⁺√τ̂), which is increasing in τ̂. So the lag shortens l
+    and, at frozen stress, lowers C_f.
     [Rev 1: only the monotonicity of D in τ̂ is exact. The sign of ∂τ̂/∂x along the ramp is data, and the C_f response
     of a solve is closure; "lowers C_f" is the frozen-stress reading, not a theorem.]
 - **(B-ii) g = l, ν_t or σ, relaxing toward the Principle.** [Rev 1: E2 applies to l only. For ν_t and σ the target is
@@ -8192,7 +8193,7 @@ the new band and rows, not for R15's numbers.
   remember). Whether it is history, a local quantity or a property of the target (Z0–Z3) is open (rev 1.1).
 - The Bobke rows cannot tell Z0, Z1 and Z2 apart. The next step is data (T2, to be redesigned as rev 2), not a law.
 - Status: no candidate. [Rev 1: the earlier sentence "the shortfall is one state variable" is withdrawn as an
-  overreach.] Separating Z0–Z3 needs rows the Bobke set does not hold; T2 (§8) is frozen for that.
+  overreach.] Separating the rivals needs rows the Bobke set does not hold; T2′ (§9, rev 3 in §9.12) is frozen for that, not run.
 
 ### 8. Revision 1: T2, a held-out discriminator for Z0–Z3 (frozen before any model or diagnostic is run on these rows)
 
@@ -8461,3 +8462,110 @@ No row, threshold, prediction or rival is changed.
 #### 9.11 Ledger
 
 #90 is replaced by the design's rivals: Z0t, Z0g, Z1, Z2s/Z3, Z5, Z7 and Z4. T2′ is frozen, not run.
+
+#### 9.12 Revision 3: closing the forks (coordinator decisions on judge report 3). Supersedes §9.3–9.6 where they differ.
+
+**Layout used** (computed from x, δ₉₉, β, Re_θ in the Bobke npz and from the Coleman surface layout; no C_f, no model):
+
+| Bobke cell | x₀ (nearest profile station) | δ₉₉(x₀) | x_end = x₀ + 6δ₉₉(x₀) | β(x_end) | Δβ₆(x_end) | Re_θ(x_end) | ∫dx/δ₉₉ from first station, at x₀ → x_end |
+|---|---|---|---|---|---|---|---|
+| R1 b1n | 200.7 | 8.20 | 249.9 | 0.11 | 0.06 | 489 | 0.0 → 5.7 |
+| R1 m18n | 200.7 | 8.44 | 251.3 | 0.24 | 0.11 | 506 | 0.0 → 5.7 |
+| R2 b1n | 596.2 | 19.41 | 712.7 | 1.12 | 0.10 | 1315 | 31.9 → 37.3 |
+| R2 m18n | 596.2 | 22.02 | 728.3 | 3.16 | 1.22 | 1562 | 29.7 → 35.0 |
+| R5 b1n | 1504.4 | 49.91 | 1803.8 | 0.91 | −0.05 | 2764 | 59.6 → 65.1 |
+| R5 m18n | 1504.4 | 71.44 | 1933.0 | 3.31 | −1.11 | 3956 | 51.6 → 56.8 |
+
+Coleman C, R4 (x₀ = −3.999, x_end = −1.636):
+- Λ = −(δ*/Ũ_e) dŨ_e/dx is 0.0085 at the start and 0.0033 at the end. Its rise over the preceding 6 δ is +0.0015 at
+  the end.
+- Re_θ 4353 → 8707. Distance from the inflow 43.5 → 48.0 δ₉₉.₅.
+- β = 2Λ/C_f,e, which needs the target C_f and is not computed here (see Z2s).
+
+**Decisions applied (coordinator, closing the forks):**
+1. **Z_off6.**
+   - Where only one R0 dataset covers the Re_θ, it is used. Where both cover it, the mean is used, and half their
+     difference enters U as s_off.
+   - Interpolation is ln-linear in Re_θ between R0 points.
+   - Outside R0's range the end value is held, with u_x = |hold − ln-linear extrapolation from the last two points|.
+   - The R0 target c_f,t beyond Re_θ 8183 (the last LES station) is extrapolated ln-linearly in Re_θ from the last two
+     LES stations, with the same u_x. Disclosed. That start is kept, not dropped.
+2. **x₀ is the nearest Bobke profile station** (596.2, 1504.4; 200.7 is a station), and x_end is recomputed from it
+   (table above). The rev 2 ends 718 and 734 are replaced by 712.7 and 728.3.
+3. **Grid.** Bobke runs use ymax = 4e5 ν exactly, as R115, so C1 can hold bit for bit. Rkein and Coleman use
+   77 δ(x₀).
+4. **Rival windows and thresholds, stated** (they generate every predicted cell):
+   - **Z0t:** D where the Bobke distance from its first station at x_end is ≤ 40 δ₉₉. N where it is ≥ 50, and for every
+     non-Bobke dataset. "?" between.
+   - **Z0g:** the same window, measured from each dataset's own inflow.
+     - Rkein r91 ends 14+6 ≈ 20 δ and p179 ≈ 27 δ (both D). R4 ends at 48 (?). R5 is N.
+     - Conditional (derived R0): Z0g says any inflow leaves the artefact. If the ZPG R0 stations used for Z_off6 at
+       Re_θ ≤ 1410 are themselves within the window, Z_off6 contains the artefact, and E at R1/R2 is cancelled.
+     - So if the Z5 flag (below) is Y, Z0g's R1 and R2 cells become "?". If it is N, they stand as D.
+     - The R0 stations' own distance from their inflows is not computable from committed layout. Estimates range from
+       about 34 δ (judge) to about 60 δ (a ZPG correlation integral). Hence the conditional, not a fixed cell.
+   - **Z1** (local): D where β(x_end) ≥ 0.5 and Re_θ(x_end) ≤ 2400. N where β(x_end) ≤ 0.25 or Re_θ(x_end) ≥ 2400.
+     "?" otherwise.
+   - **Z2s:** D where Δβ₆(x_end) ≥ 0.30. N where Δβ₆ ≤ 0.15. "?" between. This follows from E ≈ −27Δβ₆ against the
+     −6 threshold.
+     - For R4, Δβ₆ needs β = 2Λ/C_f,e. The script computes it from the *target* C_f alone, before any model output is
+       opened, and applies the same rule.
+   - **Z7:** D where β(x_end) ≥ 0.5. N where β(x_end) ≤ 0.25.
+     - For R4: β(x_end) = 2·0.0033/C_f,e ≥ 0.5 whenever C_f,e ≤ 0.0132. That holds for any attached turbulent layer at
+       Re_θ 8700 (ZPG C_f ≈ 0.0025, lower under APG). So D.
+     - The script checks C_f,e(x_end) ≤ 0.0132 on the target; if not, the cell is "?".
+   - **Z3** predicts as Z2s (not separated).
+5. **Z5 is not exclusive.**
+   - The R0 flag (Z5: Y when Z_off6 ≤ long-march offset − 6 at both Re_θ 1000 and 1410) is reported separately.
+   - The APG rivals are decided on E over the nine cells of R1–R5 only.
+   - Z5 coexisting with any APG rival is allowed and reported as such.
+6. **Bands.**
+   - U = u_x + u_num + s_off + σ_t, all in points:
+     - u_num is the row's own C3 difference (dx/2 and 2n against the base run, the larger);
+     - s_off is from item 1;
+     - σ_t is the target smoothness residual.
+   - **D** if E ≤ −6 − U. **N** if E ≥ −6 + U (an overshoot is N). **I** otherwise.
+   - The rev 2 "−3" and the factor 3 on σ_t are DROPPED: they had no derivation. The indeterminate zone is now exactly
+     the stated uncertainty.
+   - The 6 remains SEEN-calibrated: about half the smallest Bobke x = 600 excess over the long-march ZPG offset. It is
+     applied to both models, and this is disclosed.
+   - **Not in U, reported per R2 cell as a caveat:** the Bobke LES momentum-integral residual in x 400–700 (mean +12 to
+     +20%, D69). It is computed with noisy np.gradient, and it is +5 to +35% at x 1400–1600, where long-march errors are
+     small. So it is not a C_f error bar; adding it would make every R2 cell I by construction.
+
+**Predicted classes, rev 3** (APG cells only; R0 reported separately):
+
+| Rival | R1 b1n, m18n | R2 b1n, m18n | R3 r91, p179 | R4 | R5 b1n, m18n |
+|---|---|---|---|---|---|
+| Z0t | D,D | D,D | N,N | N | N,N |
+| Z0g | D,D (? if Z5 Y) | D,D (? if Z5 Y) | D,D | ? | N,N |
+| Z1 | N,N | D,D | N,N | N | N,N |
+| Z2s / Z3 | N,N | N,D | D,N | from target Δβ₆ | N,N |
+| Z7 | N,N | D,D | D,D | D | D,D |
+
+Every pair of rivals differs on at least 2 cells, with Z0g's conditional cells counted as D:
+- Z0t/Z0g on R3;
+- Z0t/Z1, Z0g/Z1, Z0t/Z2s and Z0g/Z2s on R1;
+- Z0t/Z7 on R1 and R5;
+- Z1/Z2s on R2 b1n and R3 r91;
+- Z1/Z7 on R3, R4 and R5;
+- Z2s/Z7 on R2 b1n, R3 p179 and R5.
+
+If Z5 is Y, Z0g and Z0t still differ on R3.
+
+**Verdict (per model; replaces §9.6):**
+- Cells: the nine APG cells. "?" is never a miss. I and UNRESOLVED are neither a miss nor classified.
+- **Fewer than 5 classified:** NO VERDICT.
+- **Exactly one rival with zero misses:** SUPPORTED.
+- **None:** NEGATIVE (none of the listed rivals as stated; this does not exclude combinations of them).
+- **Two or more:** UNSEPARATED, naming the I cells.
+- Z5 is reported alongside, from R0.
+- A shared verdict needs both models.
+
+**Blindness (judge report 3, item 7, accepted as limits):**
+- R5 is partly previewed by the x0900 log, and Z7's magnitude is calibrated on it.
+- R2 continues D69's x₀ = 523 run.
+- Neither is claimed blind.
+
+**Ledger #87** is updated: it rests on the scored contrast, which §9.1 declares march-length-confounded, and its
+rivals are those of #90 (rev 2).
