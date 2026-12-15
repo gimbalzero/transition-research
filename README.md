@@ -52,6 +52,16 @@ To cite this work, use [CITATION.cff](CITATION.cff) (the "Cite this repository" 
 **What it does not measure.** It counts outcomes, not understanding: a rule can pass rows for the wrong reason, which is why held-out checks are shown separately and every result is audited. 100% on this benchmark would mean the stated families are covered, not that turbulence is solved.
 <!-- progress:end -->
 
+**Caution on the two reference scores (2026-12-15).** A check of our copies of the two standard models against
+published values ([baseline verification](reports/turbmom_ops/baseline_verification.md)) found that the 21% and 26%
+shown above are biased low by our own numerics and scoring, not by the models: the Spalart–Allmaras boundary-layer
+march has a step error and two of its free-shear solves do not converge, and several converged k-ω cells are counted
+as failed by a stop-test flag. Where published values exist, both codes reproduce their model (within about 1%). The
+report's rough estimate after the fixes is about 30% for k-ω and 32-34% for Spalart–Allmaras, that is, level with or
+above our best rule. No rule of ours should be described as ahead of the standard models until the re-scoring
+(Result 113, in progress) is done.
+
+
 > **Caveat, 2026-12-12.** The wall-jet rows are under re-check: the marching solver's inner iteration does not converge at its default setting, and the scored wall-jet values change when it is made to ([diagnosis](reports/turbmom_ops/walljet_march_convergence.md)). The bar above still uses the old values. It will be recomputed when the re-check is judged, and it may go down. Findings that lean on the wall-jet spreading (the free-shear row of the table below) are open until then. A code inventory of every scored row ([inventory](reports/turbmom_ops/numerics_inventory.md)) also found that the two-grid check behind the bar does not change the grid for 22 of Result 61's 33 run rows, and that marched rows cannot carry the solver-stop flag. Those rows are not known to be wrong, but their convergence has not been tested; an audit of every scored row follows the wall-jet re-check.
 
 ### Where it stands (2026-12-13)
