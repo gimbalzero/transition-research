@@ -1285,3 +1285,13 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   a⁶ smoke (MEMFORM=operator2, n48, TMAX5 40) as a hedge for gate G1.
 - Baseline: verification merged; Result 113 (fixes and re-scoring) frozen at b2a3b96 after two GATEs
   (judge/R113_gate_1.md FAIL, R113_gate_2.md PASS WITH CONDITIONS C1-C8, adopted verbatim); the helper is implementing.
+
+### 09:16 UTC, 2026-12-15: hand-over of the n64 run; fp89 on the converged a⁵ n48 state (screen)
+- The local container restarts about every 45 min and the n64 a⁵ run stayed at it 5 between check-ins: stopped here
+  and handed to the helper on branch claude/frozen-run-fine2 (OUT smoke_a5_n64_t40h), whose n48 TMAX5 20 run is
+  converged (dr 4e-5 at it 36; state copied to states_a6/smoke_a5_n48_run.npz).
+- Local job now, restart-safe by per-angle checkpoints: fp89 on that n48 state (TMAX5 40, NSTEP5 2000), the sizes of
+  A6‴ (phase 1) and A6″ (phase 2). Screen only: the deciding grid for gates G1 and G2 is n80. Relaunch line:
+  STATE=states_a6/smoke_a5_n48_run.npz TMAX5=40 NSTEP5=2000 NWORK=4 CKPTDIR=states_a6/fp89_ckpt_a5n48
+  ../../../tools/run_resumable.sh fp89_a5_n48 fp89_a5_n48.log 'states_a6/fp89_ckpt_a5n48/*.npz' --
+  ../../../.venv/bin/python fp89_a6pp_gate.py

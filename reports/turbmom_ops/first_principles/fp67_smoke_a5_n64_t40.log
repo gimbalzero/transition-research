@@ -22,3 +22,4 @@ resumed from smoke_a5_n64_t40_ckpt.npz at it 5
 it  5: dr 5.65e-02 maxRe(B) -6.50e-01 min eig -7.2e-16 T/noise +0.0180 sink/noise -0.0102 [754s]
    operator memory: max m 1.0057; max |m(TMAX)| 3.5e-04; int m per angle [3.685 3.804 4.177 4.777 5.847 4.777 4.177 3.804]; min theta S1 nodes +7.67e-04, transfer nodes +7.45e-04
 resumed from smoke_a5_n64_t40_ckpt.npz at it 6
+resumed from smoke_a5_n64_t40_ckpt.npz at it 6
