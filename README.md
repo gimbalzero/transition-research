@@ -45,6 +45,13 @@ To cite this work, use [CITATION.cff](CITATION.cff) (the "Cite this repository" 
   Not audited: Result 52                       ████████░░░░░░░░░░░░  40%  not eligible
 ```
 
+**Audited reading ([Result 109](reports/turbmom_results/R109.md)).** A cell that the numerics audit ([Result 106](reports/turbmom_results/R106.md)) labelled NOT CONVERGED counts as failed, and a CONVERGED cell is scored on its refined value. Columns the audit did not cover are not eligible for the bar. The held-out line is not re-read. The line "before the numerics audit" is the previous reading.
+
+**How the number is made.** Each flow family counts equally. A family's score is the share of its benchmark rows that one frozen rule gets inside the measured range (±3% of DNS or ±5% of LES for drag; the spread across experiments for spreading rates). The same rule and constants must be used for every family: taking the best rule per family is not allowed. Rows the rule cannot run, and values whose solver did not converge, count as failures. Rows no solver can run yet (separated flows) count as failed, so the bar cannot reach 100% by ignoring them. Only logs recorded as PASS in [verification.md](reports/turbmom_ops/verification.md) are read. The bar can go down: adding a hard family, or a failed re-check, lowers it. Definition: [progress_benchmark.json](reports/turbmom_ops/progress_benchmark.json); history: [progress_history.md](reports/turbmom_ops/progress_history.md).
+
+**What it does not measure.** It counts outcomes, not understanding: a rule can pass rows for the wrong reason, which is why held-out checks are shown separately and every result is audited. 100% on this benchmark would mean the stated families are covered, not that turbulence is solved.
+<!-- progress:end -->
+
 **Caution on the two reference scores (2026-12-15).** A check of our copies of the two standard models against
 published values ([baseline verification](reports/turbmom_ops/baseline_verification.md)) found that the 21% and 26%
 shown above are biased low by our own numerics and scoring, not by the models: the Spalart–Allmaras boundary-layer
@@ -54,12 +61,6 @@ report's rough estimate after the fixes is about 30% for k-ω and 32-34% for Spa
 above our best rule. No rule of ours should be described as ahead of the standard models until the re-scoring
 (Result 113, in progress) is done.
 
-**Audited reading ([Result 109](reports/turbmom_results/R109.md)).** A cell that the numerics audit ([Result 106](reports/turbmom_results/R106.md)) labelled NOT CONVERGED counts as failed, and a CONVERGED cell is scored on its refined value. Columns the audit did not cover are not eligible for the bar. The held-out line is not re-read. The line "before the numerics audit" is the previous reading.
-
-**How the number is made.** Each flow family counts equally. A family's score is the share of its benchmark rows that one frozen rule gets inside the measured range (±3% of DNS or ±5% of LES for drag; the spread across experiments for spreading rates). The same rule and constants must be used for every family: taking the best rule per family is not allowed. Rows the rule cannot run, and values whose solver did not converge, count as failures. Rows no solver can run yet (separated flows) count as failed, so the bar cannot reach 100% by ignoring them. Only logs recorded as PASS in [verification.md](reports/turbmom_ops/verification.md) are read. The bar can go down: adding a hard family, or a failed re-check, lowers it. Definition: [progress_benchmark.json](reports/turbmom_ops/progress_benchmark.json); history: [progress_history.md](reports/turbmom_ops/progress_history.md).
-
-**What it does not measure.** It counts outcomes, not understanding: a rule can pass rows for the wrong reason, which is why held-out checks are shown separately and every result is audited. 100% on this benchmark would mean the stated families are covered, not that turbulence is solved.
-<!-- progress:end -->
 
 > **Caveat, 2026-12-12.** The wall-jet rows are under re-check: the marching solver's inner iteration does not converge at its default setting, and the scored wall-jet values change when it is made to ([diagnosis](reports/turbmom_ops/walljet_march_convergence.md)). The bar above still uses the old values. It will be recomputed when the re-check is judged, and it may go down. Findings that lean on the wall-jet spreading (the free-shear row of the table below) are open until then. A code inventory of every scored row ([inventory](reports/turbmom_ops/numerics_inventory.md)) also found that the two-grid check behind the bar does not change the grid for 22 of Result 61's 33 run rows, and that marched rows cannot carry the solver-stop flag. Those rows are not known to be wrong, but their convergence has not been tested; an audit of every scored row follows the wall-jet re-check.
 
