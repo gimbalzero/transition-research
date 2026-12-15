@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from turbmom import sigma as SG  # noqa: E402
+from turbmom import sigma as SG, bl, scorecard as SC  # noqa: E402
 
 WINDOWS = ((40, 80), (80, 160), (160, 320), (320, 640))
 
@@ -40,10 +40,40 @@ def run(args):
     return case, dx, out, I, len(h)
 
 
+def mix(args):
+    """The scorecard 'mix' recipe at r = 0 (closure 'sa'), stopped at width_end = growth x 0.0659; S_B as in
+    turbmom_baseline_verification.mixing (Bardina's (U/U1)^2 = 0.9, 0.1 width, fitted over the last doubling)."""
+    n, dx, growth = args
+    y = np.linspace(-1, 1, n) * 0.6; u0 = 0.5 * (1 + np.tanh(y / 0.05))
+    h, fin = SG.march(y, u0, 1e12, "stream", 1.0, U_lo=0.0, nu=1e-7, dx_frac=dx, remesh=True, umin_rel=1e-2,
+                      closure="sa", stop=lambda q: q is not None and (q["y09"] - q["y01"]) > growth * 0.0659)
+    x = np.array([q["x"] for q in h]); dd = np.array([q["y09"] - q["y01"] for q in h])
+    k = (dd >= 0.5 * dd[-1]) & (dd <= dd[-1])
+    slope = float(np.polyfit(x[k], dd[k], 1)[0])
+    yy, uu = np.asarray(fin["y"]), np.asarray(fin["u"]); o = np.argsort(yy); yy, g = yy[o], np.maximum.accumulate(uu[o])
+    ratio = (np.interp(np.sqrt(0.9), g, yy) - np.interp(np.sqrt(0.1), g, yy)) / (np.interp(0.9, g, yy) - np.interp(0.1, g, yy))
+    return ("mix", n, dx, growth, float(slope * ratio), len(h))
+
+
+def zpg(args):
+    """bl.march closure 'sa' from the scorecard ZPG inflow (turbmom_baseline_verification.zpg), to Re_theta 6100:
+    separates the grid size n from the step dx_frac."""
+    n, dx = args
+    B, y, u0, nut0 = SC._sa_bl_inflow(n)
+    r = bl.march(u0, nut0, y, 6100.0, closure="sa", dx_frac=dx)
+    Rt, cf = np.array(r["Re_theta"]), np.array(r["cf"])
+    return ("zpg", n, dx, {t: float(np.interp(t, Rt, cf)) for t in (3969.0, 6000.0)})
+
+
 def main():
     J = [(c, dx) for c in ("plane_jet", "round_jet", "plane_wake") for dx in (0.005, 0.0025)]
-    with Pool(4) as P:
+    JM = [(801, 0.01, 40), (1601, 0.005, 40), (801, 0.01, 400), (1601, 0.005, 400), (3201, 0.0025, 400),
+          (1601, 0.01, 400), (801, 0.005, 400)]
+    JZ = [(320, 0.02), (320, 0.01), (320, 0.005), (320, 0.0025), (640, 0.02), (1280, 0.02)]
+    with Pool(int(__import__("os").environ.get("NPROC", "4"))) as P:
         R = P.map(run, J, chunksize=1)
+        RM = P.map(mix, JM, chunksize=1)
+        RZ = P.map(zpg, JZ, chunksize=1)
     print("S-A free shear marched in physical coordinates (sigma.march closure 'sa', nu~_inf = 3 nu, nu = 1e-7)")
     print("jets: S = dy_1/2/dx fitted per window; wake: S_sc = (U_inf/U_0) dy_1/2/dx averaged per window and")
     print("eta_1/2 = sqrt(2 S_sc / I), I = integral of the normalised deficit over the full width (final profile)")
@@ -54,6 +84,18 @@ def main():
     for case, dx, out, I, ns in R:
         eta = "-" if I is None else f"{np.sqrt(2 * out[-1] / I):.4f}"
         print(f"| {case} | {dx} | {ns} | " + " | ".join(f"{v:.4f}" for v in out) + f" | {'-' if I is None else f'{I:.4f}'} | {eta} |")
+    print()
+    print("Mixing layer r = 0 (scorecard 'mix' recipe, closure 'sa'), Bardina width S_B; published 0.107-0.109")
+    print("| n | dx_frac | width growth (x 0.0659) | steps | S_B |")
+    print("|---|---|---|---|---|")
+    for _, n, dx, g, S, ns in RM:
+        print(f"| {n} | {dx} | {g} | {ns} | {S:.4f} |")
+    print()
+    print("ZPG boundary layer, bl.march closure 'sa' (scorecard inflow): C_f x 1e3; TMR CFL3D 3.0339 (3969), 2.8242 (6000)")
+    print("| n | dx_frac | C_f(3969) | C_f(6000) |")
+    print("|---|---|---|---|")
+    for _, n, dx, c in RZ:
+        print(f"| {n} | {dx} | {c[3969.0] * 1e3:.4f} | {c[6000.0] * 1e3:.4f} |")
 
 
 if __name__ == "__main__":
