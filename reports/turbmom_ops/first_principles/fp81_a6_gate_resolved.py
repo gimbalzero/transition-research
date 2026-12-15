@@ -86,12 +86,14 @@ def response(j):
     sw = float(os.environ.get("SHEARW", "1"))          # 0: no shear weight in the operator S1 (8.10: A1 fails there)
     S1t = lambda l: Sl @ (np.tensordot(Gq[:, l], SA, 1) + sw * np.tensordot(Hq[:, l], SB, 1)) @ S
     B0 = Sl @ (ops.L + Gs) @ S
-    rho = [np.eye(B0.shape[0], dtype=complex)]; S1p = S1t(0)
+    # m(tau) accumulated step by step (memory O(n^2), not O(NSTEP n^2)); identical to lag_from_eul + trace (fp81 check)
+    R = K["R"]; den = np.real(np.sum(Wd * np.diag(R))); X = Sl @ R; U = np.tile(ops.lnxi, 3)
+    mval = lambda rh, t: np.real(np.sum(Wd * np.exp(1j * ops.c * U * t) * np.sum((S @ rh) * X.T, axis=1))) / den
+    rho = np.eye(B0.shape[0], dtype=complex); S1p = S1t(0); m = [mval(rho, TAU[0])]
     for l in range(len(TAU) - 1):
         S1n = S1t(l + 1); h = TAU[l + 1] - TAU[l]
-        rho.append(expm((B0 + 0.5 * (S1p + S1n)) * h) @ rho[-1]); S1p = S1n
-    Gl = lag_from_eul(ops, np.array([S @ x @ Sl for x in rho]), TAU); R = K["R"]; den = np.real(np.sum(Wd * np.diag(R)))
-    m = np.array([np.real(np.sum(Wd * np.diag(Gl[l] @ R))) / den for l in range(len(TAU))])
+        rho = expm((B0 + 0.5 * (S1p + S1n)) * h) @ rho; S1p = S1n; m.append(mval(rho, TAU[l + 1]))
+    m = np.array(m)
     return m
 
 
