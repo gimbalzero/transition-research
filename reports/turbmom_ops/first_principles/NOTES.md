@@ -1152,3 +1152,8 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   - A6‴ screen (fp81 WEIGHT=P, n48 s4000, helper; default checked unchanged): the response memory weighted by the
     projector P (m^G) against the energy-weighted m. It reports ∫m^G/∫m per angle. This is information only: the A6‴
     gate (10%) is applied on the a⁵ state (9.17 answers, item 3), not here.
+- 05:28 UTC: the NSTEP=1000 check at n48 agrees with NSTEP=4000 to every printed digit of ∫m/∫g
+  (fp81_a6_gate_resolved_n48_s1000.log), so a5 uses NSTEP5 = 1000 (TMAX5 = 20). The a5 resume is bit-identical
+  (run_resumable_check.log). a5 smokes (screen-grade; they print no κ, I, P_tot or E) are launched on helpers:
+  - n48 on [0.01, 30];
+  - n56 on [0.003, 30].
