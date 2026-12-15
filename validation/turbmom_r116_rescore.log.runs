@@ -1,1 +1,2 @@
 # launch 2026-12-15T22:56:02Z commit ae92eae mode fresh: python3 validation/turbmom_r116_rescore.py --jobs 4
+# launch 2026-12-15T23:34:28Z commit 94b0f20 mode resume: python3 validation/turbmom_r116_rescore.py --jobs 4
