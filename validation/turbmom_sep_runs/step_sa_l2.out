@@ -12,3 +12,5 @@ commit 8fbe07a2; cmd: sh -c python3 validation/turbmom_sep_step_sa_l2.py > valid
   it  2000  dvel 7.443e-04  dturb 1.750e-02
   it  2200  dvel 1.437e-03  dturb 1.972e-02
   it  2400  dvel 6.801e-04  dturb 1.856e-02
+  it  2600  dvel 1.329e-03  dturb 7.112e-04
+  it  2800  dvel 5.049e-04  dturb 1.804e-03
