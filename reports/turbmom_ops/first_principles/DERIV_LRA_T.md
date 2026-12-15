@@ -753,3 +753,14 @@ There is no calibrated constant beyond C_s, which keeps its 9.6 value and altern
      after the failure of its predecessor was diagnosed.
 
 **References:** Kraichnan, R. H. (1959), J. Fluid Mech. 5, 497-543. Kaneda, Y. (1981), J. Fluid Mech. 107, 131-145.
+
+**9.8 addendum (2026-12-15 01:30 UTC, before any a‴ run).**
+- Owed item 1 is met: fp67_memory_check.log reproduces fp66 (median ratio 5.253 on the fp66 grid). θ is converged
+  in the s grid: median change 7e-5 between S_GRID and a grid twice as fine.
+- New owed item 5 (lessons.md, 2026-12-15: no untested shortcut in a frozen prediction). Before a freeze, the
+  remaining simplifications are each measured against their fuller version on a solved state, and the sizes are
+  written into the freeze:
+  - A6, the scalar memory: against an operator (matrix) response at the same state;
+  - A7′, the memoryless A7 rate;
+  - the linear angle interpolation of g: Nt 8 against 12;
+  - A7 itself: ξ_max 30 against 60 at the a‴ state.

@@ -116,3 +116,14 @@ Each lesson: evidence, then the change made. The parent updates this after every
   boundary layer, not in the separated layer: one sub-test admitted 0-1 cells per case and the other graded a
   region that was half attached flow. A test re-frozen after such a defect has seen the layout and is semi-blind;
   say so in the freeze.
+- (2026-12-15, owner request after the LRA-T a″ failure) **No untested shortcut in a frozen prediction.** Every
+  simplification of the closure (a triad cut, an exponential memory, a continuation below the grid, a scalar in place
+  of an operator, a sub-grid stand-in) is listed in the ledger with its fuller version, and it is measured against
+  that fuller version on one solved state before any frozen prediction depends on it. The error is written into the
+  freeze; one that changes the transfer or the rates by more than about 10% is removed, not frozen. Today two
+  shortcuts were tested only after they failed:
+  - the Λ = 4 triad cut, which removed the near-wall eddy damping (DERIV_LRA_T 9.5);
+  - the exponential memory A6′, which turned out about 5× too short (fp66, 9.7).
+  Each check took minutes, and each failure cost most of a day of runs. "No shortcut at all" is not reachable, because
+  the only closure-free description is the full simulation. The rule is that no shortcut is untested and none is
+  frozen with an unknown size. Order the removals by measured size, largest first.
