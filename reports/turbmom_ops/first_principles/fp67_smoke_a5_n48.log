@@ -14,3 +14,4 @@ it  3: dr 8.69e-02 maxRe(B) -7.67e-01 min eig -6.9e-16 T/noise +0.0215 sink/nois
    operator memory: max m 1.0065; max |m(TMAX)| 1.4e-02; int m per angle [3.721 3.844 4.22  4.798 5.6   4.798 4.22  3.844]; min theta +7.79e-04
    step AA4; g solve 0 its (change 1e-02); g half-life [3.068 3.139 3.364 3.863 4.436 3.863 3.364 3.139]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.002 0.002 0.002 0.002 0.002 0.001]
 it  4: dr 6.52e-02 maxRe(B) -7.10e-01 min eig -5.6e-16 T/noise +0.0138 sink/noise -0.0090 [1731s]
+   operator memory: max m 1.0067; max |m(TMAX)| 1.5e-02; int m per angle [3.641 3.766 4.156 4.775 5.68  4.775 4.156 3.766]; min theta +7.68e-04
