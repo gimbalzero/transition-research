@@ -1505,4 +1505,7 @@ adds CKPT/RESUME.
 - The default path of fp62 is unchanged: the change only writes a checkpoint when CKPT=1 and reads one when RESUME=1.
 - The resume is bit-identical (run_resumable_check.log).
 - The frozen command, settings and verdict script fp65 are unchanged.
+- This overrides, by the owner's decision, the 9.6 sentence "never from a saved state", for the run's own checkpoint
+  only. Every run still starts fresh from the frozen initial kernel; a resume continues that same run exactly. A state
+  from any other run is still never used.
 - The run's log records its commit, and every resume ("resumed from … at it N").
