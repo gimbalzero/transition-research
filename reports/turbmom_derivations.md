@@ -6498,7 +6498,7 @@ wake (equal D_L, disjoint needs). That 2.4% gap rests entirely on the wake band'
 passes the mixing layer, plane jet and round jet together. What remains open is a functional that varies across the
 layer (Result 61 type), which D44 constrains.
 
-## D58 (2026-12-15). Pope's vortex-stretching invariant on the Principle's time scale: what it does to the round jet, and why it cannot carry the jets as a pair. Status: NEGATIVE for the jets as a pair, and exactly so: χ = 0 in every planar flow, so the plane jet stays 0.1814. In the sketch screen (screen-grade) the round jet does reach its band, but only with C ≈ 10.5–15.5, fitted on the round jet itself. P-D58's size prediction P3 was falsified (C_needed 12.9 against the predicted 1.2–5.5); P1, P2 and monotonicity held. Prediction committed at 6f6013d8, before the run. Prior art in §12. Research session `claude/principle-jets-derivation`.
+## D58 (2026-12-15). Pope's vortex-stretching invariant on the Principle's time scale: what it does to the round jet, and why it cannot carry the jets as a pair. Status: NEGATIVE for the jets as a pair, and exactly so: χ = 0 in every planar flow, so the plane jet stays 0.1814. In the sketch screen (screen-grade) the round jet does reach its band, but only with C ≈ 10.5–15.5, fitted on the round jet itself. P-D58's size prediction P3 was falsified (C_needed 12.9 against the predicted 1.2–5.5); P1, P2 and monotonicity held. Prediction committed at 6f6013d8, before the run. Prior art in §12: the sign of R2 is contested by lateral-divergence measurements, and the unbounded form risks the radial-jet collapse. R2 is not proposed. Research session `claude/principle-jets-derivation`.
 
 ### 1. Question and literature
 
@@ -6604,3 +6604,26 @@ possible solver artefact; it is not checked here.
 - On the Principle's time scale it needs a large constant, fitted on the only row it touches.
 - It cannot address the plane jet, which is the blocking row (X3). So it is at most a round-jet repair to pair with a
   plane-jet mechanism that does not yet exist.
+
+### 12. Prior art (BEFORE check, stored at `reports/turbmom_ops/prior_art_reports/d58_pope_chi_before.md`, N2)
+
+- **Sign agrees with Pope.** Pope's χ is signed (sign χ = sign V), and χ > 0 lowers the spread. R2 matches that
+  sign.
+- **Radial jet.** Pope's term in k-ε collapses the radial jet from 0.094 to 0.040 (measured 0.096–0.110), while
+  Wilcox's bounded |χ| form avoids that. R2 is unbounded (exp(−Cχ̂)) and needs C ≈ 13, so the same collapse is a
+  live risk. The radial jet is not a benchmark row.
+- **Round wake.** In the thin self-similar round wake V < 0 everywhere, so the signed χ < 0 would widen the wake at
+  finite deficit. In the small-deficit similarity limit χ̂ = O((b/x)²) → 0, so X2 stands for the similarity row. No
+  published test of χ in a round wake or in swirl was found, and Pope excludes swirl.
+- **The measured sign conflicts.** Smits, Eaton & Bradshaw 1979 and Birch 1997 report that lateral divergence
+  *raises* the shear stress, the opposite of Pope's (and R2's) sign. In thin-layer form χ̂ is Bradshaw's
+  lateral-divergence ratio. So R2's sign agrees with Pope's ε-equation calibration but contradicts the direct
+  boundary-layer measurements of the same strain.
+- **Not published:** no algebraic use of χ was found. R2 as a factor on an edge-based length is N2.
+
+Combined reading:
+- On X3 (exact): χ cannot touch the plane jet.
+- On the screen: it places the round jet only with C ≈ 13, fitted on the round jet itself.
+- On prior art: its sign is contested by direct measurements, and its unbounded form risks the radial-jet collapse.
+
+R2 is not proposed. If the coordinator wants a round-jet repair, Wilcox's bounded form is the safer prior.
