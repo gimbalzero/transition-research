@@ -138,10 +138,92 @@ and transmitted the values. Items V5, V6, V7, V7m and V8 are **restored**, with:
   ω_∞ → 0 limit) is reported as a setup diagnostic, never as the row value.
 - No PDF is committed. The register row for Wilcox2008 is updated (owner-supplied, Drive).
 
-## 4. Results
+## 4. Results (2026-12-15)
 
-(to be filled after the runs)
+Logs: `validation/turbmom_baseline_verification.log` (+ `.json`), the frozen items; `validation/turbmom_baseline_sa_march.log`,
+an assumption test of the S-A free-shear routine and of the S-A boundary-layer march (not a frozen item). The main
+log was collated from per-job checkpoints written by the committed script (`CKPT=1`, all jobs computed in this
+session at this code); its fresh replay by `tools/verify_logs.py` is reported in section 6. V7m R4 was not run (R1/R2
+agree; the frozen rule asks for R4 only when they differ; the march needs millions of steps).
+
+### 4.1 Per item
+
+| Item | Model, quantity | Ours (pair) | Published | Verdict | Reading |
+|---|---|---|---|---|---|
+| V1 | S-A plane jet | 0.1435 (R1/R2) | 0.143 [B97] | **AGREES** (+0.3%) | the scorecard value (0.1434) is the model's |
+| V2 | S-A round jet, similarity | 0.374 / 0.292 / 0.446, cap hit | 0.253 | **NOT CONVERGED** | the similarity outer iteration cycles (S moves 37-76% over its last 200 iterates; stronger under-relaxation diverges, scratch test). The same S-A routine marched in physical coordinates gives 0.2469 / 0.2480 (dx 0.005 / 0.0025, last doubling of y_1/2, still rising slowly): −2.0% of 0.253 (`sa_march.log`). **Solver fault, not the model.** |
+| V3 | S-A far wake, similarity | η 0.555 / 0.480 / 0.405, cap hit | 0.339 | **NOT CONVERGED** | same cause. Marched: η_1/2 0.3419 at both steps, +0.9% (`sa_march.log`): the implementation agrees. |
+| V3m | S-A marched wake row (scorecard recipe) | S_sc 0.1190 (R1/R2) | 0.1167 (0.339 via I = 2.03) | **AGREES** (+1.9%) | the scorecard value is the model's |
+| V4 | S-A mixing layer r = 0 (scorecard recipe), Bardina width | 0.248 / 0.214 / 0.191 | 0.107-0.109 | **NOT CONVERGED** | the marched recipe depends on the streamwise step, not on the grid size (n 801 and 1601 equal at a given dx_frac), converges slowly (0.212, 0.186, 0.168 at dx 0.01, 0.005, 0.0025 run to ×400 growth; order ≈ 0.6), and the scorecard's stop (width ×40) is short of self-similarity (0.248 against 0.212 at ×400, same dx). Extrapolated limit ≈ 0.13 ± 0.03: not decided. **Setup/solver fault of the scorecard recipe** (V8 shows the same for k-ω). |
+| V5 | k-ω plane jet | 0.1069 (R1/R2) | 0.10740 [W08 A1] | **AGREES** (−0.4%) | S stationary to 8 digits, but sigma.similarity's stop test is never met (fails on its eddy-viscosity/edge terms, not on S), so the scorecard marks the cell * and counts it failed |
+| V6 | k-ω round jet | 0.0915 (R1/R2; R4 0.0918) | 0.09388 | **DISAGREES** (−2.5%) | grid-converged; 0.5 point outside the band. Not traced. Candidates: the χ_ω / f_β thin-layer form in `similarity` (`chi = |¼ f'² v/ξ| / (β* W)³`) or the limiter strain (Wilcox uses the zero-trace Ŝ). Same * stop-test flag as V5. |
+| V7 | k-ω far wake, similarity | η 0.3255 (R1/R2) | 0.32600 | **AGREES** (−0.1%) | the model's value; * flag as V5 |
+| V7m | k-ω marched wake row (scorecard recipe) | S_sc 0.0370 (R1/R2) | 0.1106 (0.326 via I = 2.08) | **DISAGREES** (−67%), **SETUP DIFFERS** | diagnostic V7md (same recipe, k_∞ 1e-12, ν_t∞/ν = 1, so ω_∞ 1e-5 instead of 0.1): 0.1046 (R1/R2), −5.4%. The scorecard's freestream ω (ν_t∞ = 1e-3 ν with ν = 1e-7, ω_∞ = 0.1, far above the wake's own ω) is the cause: the model's known freestream sensitivity, triggered by **the scorecard setup**, not the implementation. The remaining −5% is consistent with development at y_1/2 15-30 (S-A's marched row sits +1.9% from its far wake). |
+| V8 | k-ω mixing layer r = 0 (scorecard recipe) | 0.217 / 0.204 / 0.190 | 0.09643 | **NOT CONVERGED** | as V4. Diagnostic V8d (small ω_∞): 0.86 / 0.69, worse and not converged: the marched r = 0 layer is ill-conditioned on the stagnant side (velocity floored at 1% of U_1, `umin_rel`) for k-ω. |
+| V9 | S-A ZPG C_f, `bl.march` | R1 (scorecard step dx_frac 0.02): +4.1, +4.2, +6.5, +10.9, +14.4% at Re_θ 3969, 4061, 6000, 10000, 14000. R4 (0.005): +0.7, +0.7, +0.8, +1.5, +2.2% | TMR CFL3D | **AGREES** at 3969, 4061, 6000 (R2/R4); **NOT CONVERGED** at 10000, 14000 (R2/R4 differ 3-4%; Richardson 2·R4 − R2: −1.5%, −2.1%) | the error is the streamwise step: n 320 / 640 / 1280 give identical C_f; dx_frac 0.02 / 0.01 / 0.005 / 0.0025 give 3.158, 3.078, 3.054, 3.052 (×1e-3, Re_θ 3969); Picard cap ×10 and tolerance ×1e-3 change nothing (scratch test). **Solver fault at the scorecard step** (first-order, large coefficient, growing with Re_θ); the model and the routine agree with TMR once the step is converged. |
+| V10 | k-ω ZPG C_f, `sigma.march` | +0.7, +0.7, +0.4, +0.2, +0.1% (R1/R2 within 0.02%) | TMR CFL3D | **AGREES** at all five | the scorecard path is exact to TMR; k-ω's +4.6% against DNS at Re_θ 4061 is the model's |
+| V11 | S-A channel, Re_τ 1.06e6 | U_c/U_b exact; U_c+, U_b+, U+(10²-10⁵) +1.2 to +1.6% | TMR 2DFDC | **AGREES** | constant ≈ +1.3% offset in U+ for both models (compressible wall ν ≈ 1% above freestream, spatial development); U_c/U_b, which does not depend on u_τ, agrees to 0.01% |
+| V12 | k-ω channel, Re_τ 1.05e6 | U_c/U_b exact; +0.9 to +1.2% | TMR 2DFDC | **AGREES** | as V11 (TMR includes the limiter, inactive here) |
+
+### 4.2 Defects found, with proposed fixes (options only; nothing changed here)
+
+1. **S-A boundary layer step (`bl.march(closure="sa")`, scorecard `zpg_dx`/`zhi_dx`/`apg_dx` 0.02/0.01).** First-order
+   streamwise error with a large coefficient: C_f too high by 4-6% at the low-Re ZPG rows' top end and by 10-14% at
+   Re_θ 10000-14000; the scorecard's own coarse/primary pair showed the same (†). Proposed fix: a scorecard option for
+   path 'sa' boundary layers, either (a) `sa_bl_dx` = 0.0025 (converged to 0.1% at Re_θ 3969; about 8× the run time),
+   or (b) Richardson in the step, 2·C_f(dx/2) − C_f(dx), as `mix_conv` does for mixing layers. The root cause inside
+   `bl.march` (the lagged v and the explicit c_b2 term are the candidates; `sigma.march` lags v the same way and
+   converges for k-ω) is not found; a structural fix would need its own reservation.
+2. **S-A similarity solver (`similarity(closure="sa")`, round jet and plane wake).** The outer iteration does not
+   converge at any grid (the cells are already flagged *). Proposed fix: score the S-A round-jet and plane-wake rows
+   from a physical-coordinate march (as `sa_march.log`: plane jet 0.1420, round jet 0.248, wake η 0.342), or add a
+   damped/continuation outer iteration as an option of `similarity`. Either is a solver change, not a model change.
+3. **Marched mixing-layer recipe (scorecard 'mix', both models).** Step-dependent with slow convergence, stopped
+   before self-similarity, and ill-conditioned for k-ω at r = 0 (stagnant side at the 1% velocity floor). Neither
+   model's published r = 0 rate is reproduced by it. Proposed: a similarity solver for the mixing layer (as
+   `mixing_layer_kl` for k-L) with S-A and k-ω closures, behind an option; until then these cells measure the recipe.
+4. **k-ω marched wake freestream ω (scorecard 'wakemarch', path 'komega').** ω_∞ = 0.1 is far above the wake's own ω;
+   W08's rates are for ω_∞ → 0. Proposed: the existing options `kinf = 1e-12, nutinf_rel = 1` for this path (V7md:
+   0.1046, inside the band 0.060-0.105 at its top edge). Check the k-ω marched wall jet and mixing layers for the same
+   setting before adopting.
+5. **`sigma.similarity` stop test with closure 'komega'.** S is stationary to 1e-8 relative but `converged` stays False
+   (the eddy-viscosity/edge part of the test), so the scorer's * marks fail k-ω's plane jet, round jet and their ratio,
+   which are otherwise inside their bands (0.1069, 0.0913, 0.85). Proposed: a stop test on S (and on N where f > 0.02
+   with a tolerance matched to its iteration noise) as an option, or the R106-style audited reading for these cells.
+6. **k-ω round jet −2.5%** (V6): small, not traced; noted, no fix proposed.
 
 ## 5. Summary
 
-(to be filled)
+### 5.1 Benchmark rows backed by a published-value match
+
+| | S-A | k-ω 2006 |
+|---|---|---|
+| Rows whose scorecard value matches a published value (within 2%, converged) | 2 / 76: plane jet; marched wake | 4 / 76: ZPG Re_θ 3969, 4061; plane jet; self-similar wake |
+| Rows where the code path matches once the numerics are converged, but the scorecard value does not | 2: ZPG Re_θ 3969, 4061 (scorecard step: +4%) | 0 |
+| Rows where the scorecard value is a solver/setup artefact (published value or a converged solve of the same equations differs by more than 2%) | 4: round jet, self-similar wake (similarity not converged), mixing layer r = 0 (recipe), wake/jet ratio (from the non-converged wake) | 2: marched wake (freestream ω), mixing layer r = 0 (recipe); plus 3 cells failed only by the stop-test flag (plane jet, round jet, ratio round/plane) |
+| Rows with no published value (not checked) | 68: all wall rows (26; the channel code path itself agrees with TMR at Re_τ 1e6), 7 low-Re ZPG rows, 25 APG rows, co-flow mixing layers, wall jet, separated (5) | the same 68 |
+
+### 5.2 What the 26% and 21% mean
+
+- Neither reference score is a statement about its model alone. Each model's own equations, where published values
+  exist, are reproduced by our code paths: k-ω 2006 within 0.1-0.7% on the TMR flat plate and the channel, within
+  0.5% on Wilcox's plane jet and far wake; S-A within 1% on the TMR flat plate (converged step), the channel, Bardina's
+  plane jet and (marched) round jet and far wake. The exceptions are a −2.5% k-ω round jet and the mixing layers, which
+  no path of ours yet computes reliably.
+- **S-A's 25.9% is biased low by our numerics**: the boundary-layer step error raises C_f by 4-6% across the upper
+  low-Re ZPG rows (several S-A ZPG cells fail at +3.8 to +6.0%; at the converged step the Re_θ 3969 and 4061 cells
+  become about +2.2% and +2.4% against DNS, inside ±3%), and the r = 0 mixing layer (published 0.109 in Bardina's width
+  is ≈ 0.067 in the scorecard's units, inside 0.06-0.11) and the wake/jet ratio (published values give 0.82, inside
+  0.55-1.05) fail only through our solvers. Rough upper estimate if all were fixed and nothing else moved: +2 to +5 ZPG
+  cells and +2 free-shear cells, about 32-34%. The APG cells were not checked.
+- **k-ω's 21.0% is biased low by the scorer's flag and one setup**: its free-shear family scores 0/11, yet the plane jet
+  (0.1069) and round jet (0.0913) are in band and converged in S, and the ratio round/plane (0.85) too; the marched
+  wake fails only through the scorecard's freestream ω. Rough upper estimate with those four cells: +9 points, about
+  30%. Its wall and boundary-layer passes stand (the ZPG misses are the model's).
+- These estimates are not a rescoring. Whether to change the scorecard (fixes 1-5) and rescore the reference columns is
+  the coordinator's decision. The comparison of the reference rows with published model scores that Result 109
+  deferred can now be made on the rows above.
+
+## 6. Replay
+
+(filled below when `tools/verify_logs.py` finishes)

@@ -151,7 +151,9 @@ def jobs():
         for lev, n in (("R1", 1001), ("R2", 2001), ("R4", 4001)):
             J.append((item, lev, "sim", (cl, case, n)))
     for item, p in (("V3m", "sa"), ("V7m", "komega")):
-        for lev, dx in (("R1", 0.01), ("R2", 0.005), ("R4", 0.0025)):
+        # V7m R4 not run: R1/R2 agree (frozen rule: R4 only when they differ) and the k-omega march at dx 0.0025
+        # needs millions of steps (stopped after > 60 min on 2026-12-15)
+        for lev, dx in (("R1", 0.01), ("R2", 0.005)) + ((("R4", 0.0025),) if item == "V3m" else ()):
             J.append((item, lev, "wakemarch", (p, dx)))
     for item, p in (("V4", "sa"), ("V8", "komega")):
         for lev, n, dx in (("R1", 801, 0.01), ("R2", 1601, 0.005), ("R4", 3201, 0.0025)):
