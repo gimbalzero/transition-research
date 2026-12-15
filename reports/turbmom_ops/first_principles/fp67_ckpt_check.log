@@ -1,0 +1,14 @@
+# checkpoint/resume check (fp67 CKPT=1 / RESUME=1), commit 018a679 + working-tree change committed with this log; a'''' options, n 32, NT 8, NWORK 2: 4 iterations straight vs 2 + resume to 4
+## straight
+it  0: dr 5.08e-01 maxRe(B) -5.52e-01 min eig -8.5e-16 T/noise +0.0361 sink/noise +0.0000 [104s]
+it  1: dr 2.62e-01 maxRe(B) -5.76e-01 min eig -7.7e-16 T/noise +0.0271 sink/noise -0.0071 [212s]
+it  2: dr 1.33e-01 maxRe(B) -5.76e-01 min eig -8.3e-16 T/noise +0.0198 sink/noise -0.0082 [315s]
+it  3: dr 8.89e-02 maxRe(B) -5.35e-01 min eig -6.2e-16 T/noise +0.0103 sink/noise -0.0092 [420s]
+## split, part 1
+it  0: dr 5.08e-01 maxRe(B) -5.52e-01 min eig -8.5e-16 T/noise +0.0361 sink/noise +0.0000 [104s]
+it  1: dr 2.62e-01 maxRe(B) -5.76e-01 min eig -7.7e-16 T/noise +0.0271 sink/noise -0.0071 [210s]
+## split, part 2
+resumed from split_ckpt.npz at it 2
+it  2: dr 1.33e-01 maxRe(B) -5.76e-01 min eig -8.3e-16 T/noise +0.0198 sink/noise -0.0082 [106s]
+it  3: dr 8.89e-02 maxRe(B) -5.35e-01 min eig -6.2e-16 T/noise +0.0103 sink/noise -0.0092 [211s]
+## final state: max |r diff| 0.0, max |gtab diff| 0.0 (bit-identical)

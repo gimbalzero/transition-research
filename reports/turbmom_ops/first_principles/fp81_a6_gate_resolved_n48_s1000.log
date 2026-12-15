@@ -1,0 +1,11 @@
+# fp81 N=48 NSTEP=1000 TMAX=20 NWORK=1, run locally 05:20-05:40 UTC at 08cb8d2-equivalent fp81 (default path); time-step check for a5 (NSTEP5=1000)
+N=48 NSTEP=1000 TMAX=20 G7=zero-flux SHEARW=1; state smoke_a3_coarse.npz (n0 32, interpolated); a''' g solve 29 its (change 9.0e-10), g(s_max) 0.0e+00
+phi 0.000: m at tau 0.25, 0.5, 1, 2: [0.984 0.949 0.845 0.596]  g: [0.984 0.948 0.842 0.581]  max m 1.000  m(20) +0.000  int m / int g 1.087  half-life m 2.420 g 2.326
+phi 0.393: m at tau 0.25, 0.5, 1, 2: [0.986 0.953 0.854 0.612]  g: [0.984 0.949 0.845 0.587]  max m 1.000  m(20) +0.000  int m / int g 1.109  half-life m 2.500 g 2.326
+phi 0.785: m at tau 0.25, 0.5, 1, 2: [0.99  0.963 0.877 0.654]  g: [0.985 0.952 0.852 0.605]  max m 1.000  m(20) +0.000  int m / int g 1.170  half-life m 2.740 g 2.436
+phi 1.178: m at tau 0.25, 0.5, 1, 2: [0.996 0.976 0.904 0.706]  g: [0.985 0.954 0.862 0.629]  max m 1.001  m(20) +0.001  int m / int g 1.247  half-life m 3.060 g 2.551
+phi 1.571: m at tau 0.25, 0.5, 1, 2: [1.    0.986 0.928 0.756]  g: [0.986 0.957 0.869 0.646]  max m 1.002  m(20) +0.002  int m / int g 1.366  half-life m 3.460 g 2.671
+phi 1.963: m at tau 0.25, 0.5, 1, 2: [0.996 0.976 0.904 0.706]  g: [0.985 0.954 0.862 0.629]  max m 1.001  m(20) +0.001  int m / int g 1.247  half-life m 3.060 g 2.551
+phi 2.356: m at tau 0.25, 0.5, 1, 2: [0.99  0.963 0.877 0.654]  g: [0.985 0.952 0.852 0.605]  max m 1.000  m(20) +0.000  int m / int g 1.170  half-life m 2.740 g 2.436
+phi 2.749: m at tau 0.25, 0.5, 1, 2: [0.986 0.953 0.854 0.612]  g: [0.984 0.949 0.845 0.587]  max m 1.000  m(20) +0.000  int m / int g 1.109  half-life m 2.500 g 2.326
+largest memory-time difference 0.366; max m over angles 1.0022; max |m(TMAX)| 2.33e-03 (reading: DERIV 9.12 step 5')

@@ -1,0 +1,9 @@
+xi_min 0.03 (n 27): A7 W-Hermitian max +34.2227 (peaks at xi 0.03); SBP form W-Hermitian max -4.72e-03
+  theta 0.00: max Re  L +0.0000  G7 +0.2898 (xi 0.03)  L+G7 +0.1710 (xi 0.03)  L+G7_sbp -0.0320 (xi 2.75)
+  theta 1.57: max Re  L +0.0000  G7 +0.2898 (xi 0.03)  L+G7 +0.2898 (xi 0.03)  L+G7_sbp -0.0064 (xi 0.328)
+xi_min 0.01 (n 32): A7 W-Hermitian max +109.4637 (peaks at xi 0.01); SBP form W-Hermitian max -4.56e-03
+  theta 0.00: max Re  L +0.0000  G7 +0.8182 (xi 0.01)  L+G7 +0.6480 (xi 0.01)  L+G7_sbp -0.0323 (xi 2.94)
+  theta 1.57: max Re  L +0.0000  G7 +0.8182 (xi 0.01)  L+G7 +0.8182 (xi 0.01)  L+G7_sbp -0.0060 (xi 0.222)
+xi_min 0.003 (n 37): A7 W-Hermitian max +372.7506 (peaks at xi 0.003); SBP form W-Hermitian max -4.50e-03
+  theta 0.00: max Re  L +0.0000  G7 +2.6621 (xi 0.003)  L+G7 +2.6225 (xi 0.003)  L+G7_sbp -0.0329 (xi 3)
+  theta 1.57: max Re  L +0.0000  G7 +2.6621 (xi 0.003)  L+G7 +2.6621 (xi 0.003)  L+G7_sbp -0.0058 (xi 0.18)
