@@ -1,1 +1,6 @@
 R114 cell step_sa_l2: backward-facing step, S-A, TMR level 2, rans2d with the default linear solver; start: uniform flow
+grid 424x224  value x_r/H 6.1099
+floor wall-shear sign changes x/H: 0.923 6.110
+first-cell y1+ on the lower wall: max 0.185  median 0.114
+status: ok  iters 4000  final dvel 1.6e-04  dturb 1.5e-03
+stop test met: no

@@ -19,3 +19,6 @@ commit 8fbe07a2; cmd: sh -c python3 validation/turbmom_sep_step_sa_l2.py > valid
   it  3400  dvel 1.271e-03  dturb 4.615e-03
   it  3600  dvel 4.319e-04  dturb 1.047e-02
   it  3800  dvel 1.869e-04  dturb 5.107e-03
+[step_sa_l2] 4000 it in this process chain, 25387 s
+final state file sha256 a6a32d1505dc4b2faadcc52cea693843d3363a02a00be701176adfc097ee7989
+DONE exit 0
