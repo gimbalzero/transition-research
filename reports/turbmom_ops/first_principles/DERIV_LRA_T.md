@@ -2372,6 +2372,14 @@ re-proved; check D1 re-measures it through the moved code.
 
   Not decided here.
 
+**Decision (coordinator, 2026-12-15; recorded verbatim).**
+- The frozen table is reduced to the deciding pair (n64, n80) plus one C_s variation at n64. Each starts from the
+  converged a⁵ state of its grid.
+- n48 serves only as a smoke run for code and cost, with no κ.
+- If check D7 shows that n80 exceeds about 60 helper-hours even with NTAU 16, the pair becomes (n48, n64) and the 2%
+  grid rule decides. If it fails, n80 is added.
+- Before any long run, the new solver must show a bit-identical checkpoint resume (owner rule).
+
 #### 9.22.6 Code delta from fp89's op path (none made; behind options; default, a⁵ and a⁶ bit-identical)
 1. **lra_t/optables.py (new).** fp89's OpTables moved here, unchanged.
    - It also takes snapshot arrays or memory-mapped per-angle files written by the solver.
