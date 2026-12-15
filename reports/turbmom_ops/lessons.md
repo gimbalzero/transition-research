@@ -131,3 +131,6 @@ Each lesson: evidence, then the change made. The parent updates this after every
   diverges), the simplification cannot be measured against it. It is then declared a closure choice in the freeze,
   with its expected failure and whatever partial measurement exists, and a pass may not be read as a pass of the
   fuller theory.
+  Status of the clause: written by the author after the gate failed, without the owner's approval (judge, 9.11
+  re-review). The owner did not adopt it. The owner kept the rule (option C, 02:37) and made a one-off exception for a‴
+  only (03:18 UTC). The clause is not a rule.

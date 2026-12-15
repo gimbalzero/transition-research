@@ -1052,3 +1052,11 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
 - The next paper step is the zero-flux form of S1 from its energy identity. The interior direction is a separate
   question.
 - The 9.13 freeze stays on hold.
+
+## 2026-12-15 03:18 UTC (recorded at 03:25): owner decision, freeze a‴ with A6 untested, fix the edge in parallel
+- The owner chose "Freeze + fix edge" over "fix edge first" and "beyond second order".
+- After it:
+  - fp77/fp78 found the edge growth to be an operator defect (G7 certainly; S1 mostly).
+  - The judge showed that the a‴ runs could only confirm the seen sketch (judge/lra_t_9_13_freeze.md, finding 1).
+- So the a‴ run programme is not launched, and a‴ is set aside without a verdict (DERIV 9.13 answers). The edge
+  work continues as rival a⁗.

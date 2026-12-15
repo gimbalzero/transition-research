@@ -1228,3 +1228,21 @@ run).**
   - (ii) An interior growing direction exists at one state. Backscatter or interior numerics is open; at the a″
     coarse state fp76 found a similar one (+1.1 at ξ 1.04, grid-scale share 0.32).
 - The 9.13 freeze stays on hold.
+
+**9.13 answers (03:25 UTC; judge/lra_t_9_13_freeze.md, ACCEPT WITH FIXES).**
+- **The a‴ frozen-run programme is not launched.** Two reasons, each enough on its own:
+  - **Finding 1.** With the seen coarse value, rule 2 can only return FAIL or UNCONVERGED. The runs could not test the
+    band. They could only confirm a sketch number (finding 2), which the owner allowed for priority only.
+  - **fp77.** The frozen Lyapunov operator carries the A7 edge-flux defect. A frozen verdict would score the defect
+    together with the closure.
+- **Status of a‴: set aside, no verdict.**
+  - It is not recorded as a FAIL. The only κ seen is the screen-grade sketch, which is not evidence.
+  - Findings 3-6, 8 and 9 (fp75 forks, C_s reasoning, the FAIL list, A7′ of unknown size, the freeze SHA, the
+    label-frame definition) are accepted. They carry over to the next freeze, which must answer them before it is
+    judged.
+- **Finding 7.** The owner's 03:18 decision is now in NOTES.md. The unapproved lessons.md clause is marked as not a
+  rule (finding 6).
+- **Next rival, a⁗, paper first.** It is a‴ with zero-flux forms of G7 (fp77) and of S1 (to be derived). Its order:
+  - the A6 gate against the operator response, which may then be well-posed;
+  - the interior S1 direction (fp78) checked;
+  - then a freeze, with every 9.13 finding answered and no κ of an a⁗ state seen before it.
