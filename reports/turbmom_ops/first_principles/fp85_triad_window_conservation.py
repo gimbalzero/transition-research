@@ -8,13 +8,15 @@ W.diag(N + N^H + Gam R + R Gam^H) is zero.  Measured: res = |sum| / sum of |memb
 Triads: k = e_0.4 (angle 0.4 rad), p = a (cos b, sin b) for (a, b) in {(0.3, 1.0), (0.7, -0.9), (1.5, 2.2), (3.0, -2.6)}.
 Env BELOW (default "zero"; "c1" = the C1 continuation below xi_min, added after the first run to locate the
 imbalance: SOURCE = the cut if the c1 residual is < 0.1 x the zero residual at every |p| at n = 64, rule fixed before
-that run).  Decision rule (fixed before the run): CLEAN if res <= 1e-3 for every triad at n = 64 and res does not increase from
+that run).  Env DOP (default "committed"; "sbp4" = the grid derivative and weights replaced by the SBP4 pair of
+lra_t.markov.sbp4_pair, d/dxi = (1/xi) D_s, w = H xi, everywhere incl. the projector; added after the c1 run: SOURCE =
+the non-SBP derivative if every sbp4 residual is < 1e-6, rule fixed before that run).  Decision rule (fixed before the run): CLEAN if res <= 1e-3 for every triad at n = 64 and res does not increase from
 n = 48 to 64; DEFECT otherwise (the failing |p| printed).  Prints no kappa, stress, production or energy of the state."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from lra_t.grid import UniformLog
-from lra_t.markov import A6Modes
+from lra_t.markov import A6Modes, sbp4_pair
 from lra_t.transfer import triad_ops
 from lra_t.assemble import smooth_projector
 
@@ -24,7 +26,10 @@ g0 = UniformLog(32, 0.01, 30.0); g0.below = "zero"
 TRI = [(0.3, 1.0), (0.7, -0.9), (1.5, 2.2), (3.0, -2.6)]
 out = {}
 for n in (32, 48, 64):
-    g = UniformLog(n, 0.01, 30.0); g.below = os.environ.get("BELOW", "zero"); W3 = np.tile(g.w, 3)
+    g = UniformLog(n, 0.01, 30.0); g.below = os.environ.get("BELOW", "zero")
+    if os.environ.get("DOP", "committed") == "sbp4":
+        _Ds, _Hd = sbp4_pair(n, g.h); g.D = _Ds / g.xi[:, None]; g.w = _Hd * g.xi
+    W3 = np.tile(g.w, 3)
     M = np.kron(np.eye(3), g0.interp_matrix(g.xi)); r = []
     for j in range(Nt):
         th = np.pi * j / Nt; P = smooth_projector(g, (np.cos(th), np.sin(th)), None, weighted=True)
