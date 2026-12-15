@@ -13,3 +13,6 @@ reports/turbmom_ops/first_principles/**/*_ckpt.npz
 reports/turbmom_ops/first_principles/**/*_ckpt.npz.tmp.npz
 reports/turbmom_ops/first_principles/states_a6/fp81_ckpt_*/
 *.pid
+validation/turbmom_baseline_verification.ckpt/
+validation/turbmom_baseline_verification.run*
+turbmom_baseline_verification.pid
