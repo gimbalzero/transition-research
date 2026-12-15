@@ -2,3 +2,7 @@ commit 1e79fcb; cmd: ../../../.venv/bin/python fp67_a6m_solve.py 80 80 1.0 96 0.
    operator memories: max m 1.0000, max m^G 1.0000; max |m(TMAX)| 3.1e-03, |m^G(TMAX)| 1.6e-02; int m^G / int m per angle [1.523 1.525 1.545 1.6   1.657 1.6   1.545 1.525]; min theta_k transfer nodes +9.03e-04
    step picard; g solve 0 its (change 2e-01); g half-life [3.523 3.605 3.775 4.045 4.335 4.045 3.775 3.605]; g at s_max 0.0e+00; A7 share of eta(inf) [-0. -0. -0. -0. -0. -0. -0. -0.]
 it  0: dr 2.77e-01 maxRe(B) -8.82e-01 min eig -5.9e-16 T/noise +0.0748 sink/noise +0.0000 [1328s]
+   operator memories: max m 1.0006, max m^G 1.0000; max |m(TMAX)| 6.2e-04, |m^G(TMAX)| 3.2e-03; int m^G / int m per angle [1.467 1.464 1.465 1.472 1.458 1.472 1.465 1.464]; min theta_k transfer nodes +8.25e-04
+   step AA1; g solve 0 its (change 5e-02); g half-life [3.287 3.364 3.523 3.863 4.139 3.863 3.523 3.364]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.001 0.001 0.001 0.001]
+it  1: dr 2.09e-01 maxRe(B) -8.84e-01 min eig -6.9e-16 T/noise +0.0654 sink/noise -0.0043 [2702s]
+   operator memories: max m 1.0030, max m^G 1.0000; max |m(TMAX)| 5.0e-04, |m^G(TMAX)| 2.6e-03; int m^G / int m per angle [1.438 1.433 1.427 1.415 1.357 1.415 1.427 1.433]; min theta_k transfer nodes +8.15e-04
