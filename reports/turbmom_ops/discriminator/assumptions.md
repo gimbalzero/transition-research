@@ -140,3 +140,9 @@ is used.
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
 | 78 | A transported scale relaxes to the Principle's local root with the shear time T = c_T/\|∂U/∂y\|, and any cross-stream operator acts on the departure only | bit-identity on parallel rows (D62 §3, B1+B2) | paper | first-order departure estimate only | proposed (D62, paper) |
+
+### D63
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 79 | k-ω 2006's wake/plane-jet ratio is carried by its edge cross-diffusion (σ_d = 1/8, active where ∇k·∇ω > 0) | prior art (transported_scale_hybrid_before.md): the 1988→2006 change; D62 §5 | — | k-ω similarity rows are flagged unconverged | under test (D63) |

@@ -7252,3 +7252,39 @@ A decisive test of a member with D > 0 needs its own derivation of the edge beha
 - `turbmom_scorecard_k.log` (the k-ω baseline).
 
 **Prior art:** a BEFORE check is requested through the coordinator.
+
+## D63 (2026-12-15). Diagnostic: is k-ω 2006's jet/wake ratio carried by edge cross-diffusion? Status: PREDICTION FROZEN (this commit, before the run). An assumption test of ledger #79, not a law. Research session `claude/principle-jets-derivation`.
+
+### 1. What is tested
+
+**Ledger #79 (new):** k-ω 2006's wake/plane-jet ratio is carried by its edge cross-diffusion term,
+σ_d/ω · max(∇k·∇ω, 0), with σ_d = 1/8.
+
+Context:
+- The prior art (`transported_scale_hybrid_before.md`, N2 low) names cross-diffusion and f_β as the 1988→2006
+  changes.
+- D62 left the departure diffusion and the edge treatment as the only levers for a transported scale.
+
+**Diagnostic** (`validation/turbmom_d63_komega_edge.py`): the repository's verified Wilcox 2006 similarity solvers, all
+defaults, except:
+- (A) σ_d = 0;
+- (B) f_β = 1 (χ dropped; acts only on the round jet).
+
+Rows and grids:
+- plane jet, round jet and plane wake: `sigma.similarity`, n 1001/2001;
+- r = 0.6 mixing layer: `sigma.mixing_layer_sim`, n 2401/4801.
+
+The default k-ω similarity rows are flagged * on the scorecard (stop test not met), so convergence is reported per
+run.
+
+### 2. Frozen prediction
+
+- **P1 (σ_d = 0):** wake/plane jet falls below 0.55 on both grids, from the default ~1.03. The plane jet and the wake
+  move apart by more than 30% in their ratio. #79 is supported if P1 holds, and refuted if the ratio stays ≥ 0.55.
+- **P2 (f_β = 1):** plane jet, wake and mixing layer are unchanged to 4 digits (χ = 0 in planar flows). The round jet
+  rises by more than 15%, out of its band 0.086–0.102. Round/plane rises above 1.
+- **P3 (σ_d = 0, mixing layer):** S changes by more than 10%. Direction not predicted.
+
+**Uncertainties:**
+- the default rows are flagged unconverged, so a variant counts only if both grids agree within 2%;
+- measurement spread is not involved (model against model).
