@@ -4,6 +4,29 @@ Read this to resume the research from where it stands. The parent session update
 
 **Current state: read [HANDOVER.md](HANDOVER.md) first (2026-12-13).** The sections below are the running log; the opening sections date from 2026-12-10 and are superseded where they differ.
 
+## LRA-T checkpoint, 2026-12-15 03:48 UTC (supersedes the 01:55 one below; details in first_principles/DERIV_LRA_T.md 9.11-9.12 step 5′ and NOTES.md)
+- **a″ (9.6, frozen)**: expected FAIL (κ 1.47-1.93). The formal verdict waits for the fine pass, which is restarted
+  fresh on the helper "Frozen fine pass (DERIV_LRA_T 9.6)" (branch claude/frozen-run-fine, 57e5560). Container
+  restarts (about hourly) keep killing it; if it cannot finish, ask the owner before allowing a checkpoint resume.
+- **a‴**: set aside, no verdict (9.13 answers).
+  - Judge finding 1: the seen sketch κ ≈ 0.34 means the runs could only confirm FAIL.
+  - The frozen G7 carries the edge-flux defect.
+- **Edge work** (owner decision 03:18, "freeze + fix edge"):
+  - fp77: the L + G7 edge growth is the A7 boundary flux.
+  - fp82: the SBP4 zero-flux A7 is consistent and negative definite. The A7 boundary choice (no sub-table flux at
+    either window end) is in the ledger.
+  - fp78-fp80: the S1 edge growth is +12 at n = 32 and vanishes at n ≥ 48 (interpolated background).
+- **In flight: fp81** (9.12 step 5′), the A6 screening measurement at n = 48 and 64 with the SBP4 G7 and the
+  interpolated a‴ R. The reading is fixed in step 5′. Runs, in my scratchpad and on helpers:
+  - n48/s4000 on the "alt start" helper;
+  - n64/s4000 on the "cs0195" helper;
+  - n64/s8000 on the "fine backup" helper (claude/frozen-run-fine2).
+- **Next by branch.**
+  - Bounded and within 10%: derive a⁗ (a‴ + SBP4 G7, n ≥ 48), smoke it, and repeat fp81 on its state as the F5 gate.
+    Then freeze, answering the 9.13 findings.
+  - Bounded and beyond 10%: A6 to paper.
+  - Not evaluable: edge work continues.
+
 ## LRA-T checkpoint, 2026-12-15 01:55 UTC (the active first-principles line; details in first_principles/NOTES.md and DERIV_LRA_T.md 9.6-9.10)
 
 - **Rival a″ (frozen 9.6): expected FAIL.**
