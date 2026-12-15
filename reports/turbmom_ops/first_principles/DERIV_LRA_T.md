@@ -1780,3 +1780,20 @@ arbitrary tables) then gives zero per triad. With m^G = m the three weights coin
 6. **Prior art** (prior_art_reports/lra_t_twomem_before.md, N1). Three leg-specific triad times are the multiple-rate
    Markovian closure of Hammett & Bowman 2002 (eqs. 55, 59-69). Before any code, HB02 eqs. 55a-c are checked against
    the weight assignment here. The new parts are the tabulated operator-projected memories and the wall setting.
+
+**9.12 step 5′ READING (06:05 UTC; rule item 4, written before the runs; logs fp81_a6_gate_resolved_n{48,64,80}_s4000.log
+and _n64_s8000.log).**
+- (a) Evaluable in every run. Max m ≤ 1.0022 and |m(20)| ≤ 2.65e-3 (n80), within the limits 1.01 and 1e-2.
+- (c) n64 against n48 failed: 3.0%, 2.7%, 2.1%, 1.1%, 1.0% at φ = 0, π/8, π/4, 3π/8, π/2. The step check (n64, 4000
+  against 8000) agrees exactly.
+- (e) n80 against n64: |r₈₀/r₆₄ − 1| = 1.07%, 0.97%, 0.75%, 0.56%, 0.58%, all ≤ 2%. **n80 decides.**
+- Verdict on n80: r = ∫m/∫g = 1.132, 1.150, 1.203, 1.268, 1.387 at φ = 0 … π/2, so |r − 1| = 0.13-0.39 > 0.10 at every
+  angle.
+- **Branch: "bounded and beyond 10%". A6 goes to paper.** The scalar memory is measured to be insufficient on a refined,
+  bounded edge. a⁗ is not frozen.
+- Scope (9.17 answers item 8):
+  - The background is the n32 a‴ smoke interpolated to each grid, with its g re-solved there.
+  - It is a statement about A6 at that background, not at an a⁵ state.
+  - The direction is the same at every angle and every grid: the operator memory is longer than g.
+- Consequence for a⁵ (9.17 answers item 4): its deciding grid is n80. No a⁵ number is read from a coarser grid; the n48
+  smokes are screening only.

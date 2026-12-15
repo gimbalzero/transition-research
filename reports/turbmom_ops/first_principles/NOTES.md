@@ -1227,3 +1227,11 @@ Each item gets an exact property, a rule written first, and a run of at most abo
     iteration 1 unbounded (m^G 46) and θ_k < 0, so it would be flagged INVALID. n24 is below the n ≥ 48 the edge needs
     (fp80), the same as the a⁵ n24 test. Decides nothing.
 - a⁶ runs only if A6‴ > 10% on the a⁵ state (9.19 plan).
+
+## 06:05 UTC: step 5′ decided (DERIV 9.12 step 5′ READING)
+- n80 against n64 agrees within 1.1% at every angle, so n80 decides.
+- r − 1 = 0.13-0.39 on n80, beyond 10% at every angle. Branch "bounded and beyond 10%": A6 goes to paper, and a⁗ is
+  not frozen.
+- The a⁵ (and a⁶) deciding grid is n80.
+- Cost at n80: triad_ops takes 61 ms per call (fp89 note); transfer_mem now frees modes, about 0.5 GB per worker
+  instead of 5.6.
