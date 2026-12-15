@@ -6181,3 +6181,143 @@ allowed for, scoped as follows:
   - composite or signed measures (not examined);
   - non-local measures and transported states, including a functional of the layer (D45 §8); they are outside the
     class.
+
+## D56 (2026-12-15). Of D55's four open members, which can pass the jets with parallel wall flows bit-identical, and does the top one? Status: PREDICTION WRITTEN (blind; not frozen as a reservation, no judge yet). The top-ranked member, a rotation-dominance cut of the Principle's length on the jet flank with Bradshaw's curvature coefficient, is predicted to FAIL the plane and round jets. A sketch-lane screen, written down before it is run (§11), follows the commit of this prediction. Research session `claude/principle-jets-derivation`.
+
+### 1. Question and literature
+
+D55 left four members open:
+- (a) a length cut where the mean flow is rotation-dominated, g(q) for q < 0;
+- (b) a cut where the shear magnitude grows along a fluid path, g(m̂) for m̂ > 0;
+- (c) composite or signed measures;
+- (d) non-local layer functionals and transported states.
+
+The questions: rank them on paper by whether they can pass the jets with every parallel row bit-identical, and
+derive the top one through to a blind prediction.
+
+Literature: `reports/turbmom_ops/prior_art_reports/extra_strain_sensitivity.md` (I6).
+- Bradshaw (1973, AGARDograph 169; secondary sources only) writes the extra-strain effect as
+  −uv/(ν_t ∂U/∂n) = 1 + α e/(∂U/∂n), α ~ O(10), and in mixing-length form l/l₀ = 1 − β Ri with "β of 7 to 10 for a
+  convex surface and 4.5 for a concave".
+- Lucarelli et al. 2018 measured α ≈ 0.9–1.6 in wave boundary layers.
+- No published use of a strain/vorticity-ratio factor fitted to the jets and the wake together was found.
+
+### 2. Governing equations and the measure
+
+As D55 §2:
+- q = (S:S − Ω:Ω)/(S:S + Ω:Ω) from the mean velocity gradient, with D55 E4 for its exact similarity forms;
+- m̂ = (D|∂_yU|/Dt)/(∂_yU)².
+
+**Link to curvature (paper).** In a curved shear flow U_θ(r) the inertial-frame gradient gives S:S − Ω:Ω ∝
+(dU/dr − U/r)² − (dU/dr + U/r)² = −4 (dU/dr)(U/r). With e′ = (U/r)/(dU/dr) and |e′| ≪ 1, this gives q ≈ −2e′.
+Bradshaw's Ri = 2e′(1 + e′) ≈ 2e′, so stabilising curvature (Ri > 0) is q < 0, and Ri ≈ −q to first order.
+
+### 3. Exact consequences (from D55, re-used)
+
+- (X1) q = 0 in every parallel row and in the self-similar mixing layer at any velocity ratio. In the far
+  small-deficit wake q → 0⁺: it is O((b/x)²), and positive because f(ξf′ − f) < 0 and q = −2Q/(S:S + Ω:Ω).
+  q = +1 on jet axes and at a pressure-gradient edge.
+- (X2) In the jets q = S²R(ξ). On the sech² and HCG shapes q < 0 only on the flank: ξ ≳ 0.75 in the plane jet and
+  ξ ≳ 0.95 in the round jet (D55 part 3).
+- (X3) ZPG boundary-layer outer region: q = −5·10⁻⁶ to −8·10⁻⁵ at η 0.3–0.95 (exact E4 d form on the Coles profile;
+  screen-grade numbers, D55 revision-1 screen, part A).
+
+### 4. Ranking of the four members (paper, against `requirements.md` and the ledger)
+
+| Rank | Member | Bit-identical parallel rows | Can it reach the jets? | Against the requirements and ledger |
+|---|---|---|---|---|
+| 1 | (a) g(q < 0) | yes, exactly (X1); also the mixing layers and the far wake | right jet order (D55 §13). Its constant has an outside source (curvature, β 7–10). Size unknown on paper | R1–R3 hold: q is an objective invariant of ∇U. R11: q is defined in 2-D, so the separated rows change (q < 0 in vortical regions), and that must be predicted. Not on the ruled-out list |
+| 2 | (d) a layer functional | can be built so | Result 61's front passes the plane jet (0.1052) | D44: one β for R61's front is negative over seven rows. D39: R61's construction has no unique 2-D form (R10/R11). No specific member is derived. Transported states: the streamline-lag forms are ruled out (Results 14, 15, 41, 48, 50) |
+| 3 | (b) g(m̂ > 0) | yes (m̂ = 0 in parallel flow) | acts only on the flank ξ ≳ 1.2 (D55 part 3), where the stress is below half its peak. Its wake/jet contrast, 2.5–4.4× at ξ 1.5, depends on S_w within its band | no outside source for its constant. Mixing-layer and boundary-layer m̂ not quantified |
+| 4 | (c) composite or signed | depends on the member | not a member until written down | nothing to rank |
+
+(a) ranks first: it is the only member that is local, objective and exactly bit-identical on the parallel rows, the
+mixing layers and the wake limit, and whose constant can be fixed outside the free-shear rows.
+
+### 5. The top member, written as a rule (candidate R1, "flank cut")
+
+    l → l · g,   g = max(1 − β Ri_q, 0),   Ri_q = max(−q, 0)
+
+Here l is the Principle's length, unchanged otherwise. Everything else is the Principle. The one constant β is taken
+from Bradshaw's convex-curvature range, 7–10. Free-shear data do not enter it. g = 1 wherever q ≥ 0: every
+parallel row, the mixing layers, the far wake, jet axes and pressure-gradient edges.
+
+**Closure assumptions (ledger #68–#70).**
+
+| ID | Statement | Physics | Where it should fail |
+|---|---|---|---|
+| A68 | Rotation dominance of the mean deformation, q < 0, shortens the stress length by the curvature factor 1 − β Ri, with Ri = −q | Bradshaw's analogy between stabilising curvature and buoyancy; rotation-dominated mean deformation suppresses the radial exchange | the analogy is for curved wall layers with Ri of order 10⁻²–10⁻¹. On the jet flank Ri_q is 10⁻³–3·10⁻² (X2) |
+| A69 | β from convex curved wall layers (7–10) transfers to the free-shear flank | one rotation-dominance response | Lucarelli et al. found α ≈ 1 in wave layers. The constant is not universal across flows of different kind |
+| A70 | Paper response estimate (§6): the direct path through f(1) = ½ plus the edge path through x_e = c ξ_1% | the Principle's similarity problem: S depends on Λ over [0, 1] and on the edge | A63 was broken by F1, so frozen-shape estimates are not bounds. The estimate below is wide for that reason |
+
+Calibrated constants: one (β), taken from the literature range, not fitted here.
+
+### 6. Derived results and prediction (paper; blind)
+
+**Size on the plane jet.** q ∝ S² (X2), so the cut weakens as the jet slows. At the Principle's S = 0.181 the
+sech²-shape values give q(1) = −1.03·10⁻² and q(1.5) = −3.3·10⁻² (D55 part 3). So:
+- β Ri_q is 7–10% at ξ 1 and 23–33% at ξ 1.5;
+- at S = 0.105 it is 2.5–3.5% at ξ 1 and 8–12% at ξ 1.5.
+
+There are two paths to S:
+- (i) Direct path. Over [0.75, 1] the cut is at most a few per cent: about 2–3% on S at frozen shape, and 4–9% with
+  F1's shape amplification (power 2–3).
+- (ii) Edge path. The flank cut steepens the tail, pulls ξ_1% in, and so shortens x_e and Λ everywhere (S ∝ Λ²). A
+  tail-average g of 0.8–0.9 moves ξ_1% from 1.66 inward by 0.07–0.13, which shortens x_e and Λ by 4–8% and lowers S
+  by 8–16%. Because q ∝ S², the cut weakens as S falls, so the combined effect is less than the sum.
+
+**Prediction P-D56** (blind; written and committed before the sketch screen of §11):
+
+| Row | Predicted | Band | Outcome |
+|---|---|---|---|
+| plane jet S | 0.13–0.17 | 0.100–0.110 | FAIL |
+| round jet S (flank only beyond ξ ≈ 0.95, \|q\| smaller) | 0.110–0.124 | 0.086–0.102 | FAIL |
+| plane wake, similarity | 0.0695 | 0.060–0.105 | unchanged, exact (X1) |
+| mixing layers | 0.0769 (r = 0) and 0.0580 (r = 0.6, 0.9) | 0.06–0.11 | unchanged, exact (X1) |
+| parallel rows | | | bit-identical (X1) |
+| ZPG boundary layer | length change ≤ 0.1% (β\|q\| ≤ 8·10⁻⁴, X3) | | C_f change ≤ 0.2% |
+| wall jet | down: its outer part is jet-like | 0.073–0.081 | stays a FAIL (0.0694 is low already) |
+
+Not predicted:
+- APG stations: q on their outer region was not computed exactly, and their edges are q = +1, where g = 1.
+- The 2-D separated rows: the rule is defined there and their q < 0 regions would be cut, but no row-level number is
+  given.
+
+**Falsifiers.** The derivation is wrong if the solved plane jet falls below 0.13 or above 0.17, or the round jet
+falls outside 0.110–0.124, by more than the two-grid change. It is also wrong if the wake, mixing-layer or parallel
+rows change at all.
+
+**Uncertainties, kept apart.**
+- Prediction uncertainty: β 7–10 (A69), and A70's direct-plus-edge estimate (wide, since frozen-shape estimates are
+  not bounds after F1).
+- Measurement spread: the row bands.
+- Numerical error: the two-grid change of the eventual solve.
+
+**What the prediction says.** With its constant fixed outside free shear, the top member cannot carry the plane
+jet: it needs at least a 39% cut in S, and the paper estimate gives 6–28%. The jets would need β well above the
+curvature literature's 7–10.
+
+### 7. SEEN
+
+- D55 and its logs: q profiles, F1, the revision-1 screens;
+- the prior-art report I6 (Bradshaw coefficients from secondary sources);
+- `data/curved_shear_holloway_tavoularis1992` (headers and the last rows of A–F: stabilised |uv|/q² 0.06–0.12,
+  destabilised 0.19–0.21);
+- the README of `data/curved_channel_dns`.
+
+No solver has been run on R1.
+
+### 8. Unresolved
+
+- β for free-shear rotation dominance (A69). Holloway & Tavoularis's stabilised homogeneous shear would give a direct
+  calibration of the structure response at Ri 0.06–0.36, outside the jet flank's range.
+- The 2-D rows (R11): the separated-flow q < 0 regions.
+- The edge path (ii), which only a solve settles.
+
+### 9. Check script
+
+None new for the claim lane. The kinematics are D55's (`validation/turbmom_d55_principle_jets.log`).
+
+### 10. After the test
+
+Pending the sketch screen (§11) and, if the coordinator wants it, a claim-lane reservation.

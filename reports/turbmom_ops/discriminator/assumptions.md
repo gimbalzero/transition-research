@@ -99,3 +99,11 @@ is used.
 | 65 | (D55 candidate N1) u² − v² = a_n |τ|, one a_n (2.90, channel Re_τ 2000, y/h 0.2–0.7) in every flow | the outer-layer ratio is similar in channel (2.2–3.3) and plane jet (GW76 2.4–2.9 at ξ 0.5–1) | channel DNS Re_τ 550–2000; GW76 | |τ| = 0 on jet axes where n̂ ≈ 0.03 (GW76); Stanley DNS u′ ≈ v′; ratio rises with Re in the channel | **BROKEN** (D55 rev 2 §15: committed ratio 1.45 round jet – 3.41 channel Re_τ 4200, plane jet sources 2.56 and 0; BL 1.8–2.2; Eisfeld BL 1.48 vs plane jet 2.69); N1 withdrawn |
 | 66 | (N1) the round-jet combination u² − v² + ∫(v² − w²)/r′ dr′ takes the same a_n | no separate constant | — | HCG LDA gives 1.25–1.7 at ξ 0.5–1: N1 over-supplies n about 2× in the round jet | withdrawn with N1 |
 | 67 | (N1 prediction) solved response S = S_P R(S)^p, p ∈ [1.88, 3.09] | the spread of F1's three counted sources | F1 | measured only on three source shapes, none zero on the axis | withdrawn with N1 (judge report 2: not a bound) |
+
+### D56
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 68 | Rotation dominance of the mean deformation (q < 0) shortens the stress length by 1 − β Ri, Ri = −q (candidate R1, flank cut) | Bradshaw's curvature–buoyancy analogy; q ≈ −2e′ in curved shear (D56 §2) | — | Ri on the jet flank (10⁻³–3·10⁻²) is below the curved-layer range | proposed; prediction P-D56 says FAIL for the jets |
+| 69 | β from convex curved wall layers (7–10) transfers to the free-shear flank | one rotation-dominance response | Bradshaw 1973 (secondary) | Lucarelli et al. 2018 α ≈ 1 in wave layers | proposed, untested |
+| 70 | The paper response of the Principle's similarity S to a flank cut is the direct path through f(1) = ½ plus the edge path through x_e | the structure of the similarity problem | — | frozen-shape estimates are not bounds (A63 broken) | shortcut; wide band |
