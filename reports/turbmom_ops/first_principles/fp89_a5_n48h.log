@@ -1,2 +1,12 @@
 commit 0dc1764; cmd: ../../../.venv/bin/python fp89_a6pp_gate.py; env: CKPTDIR=states_a6/fp89_ckpt_a5n48 NSTEP5=2000 NWORK=4 OMP_NUM_THREADS=1 STATE=states_a6/smoke_a5_n48_run.npz TMAX5=40 
 fp89: A6‴ and A6″ sizes; state smoke_a5_n48_run, n 48, Nt 8, window [0.01, 30], NR 96, NPSI 8, TMAX5 40, NSTEP5 2000, NTAU 48, angles [0, 1, 2, 3, 4, 5, 6, 7]
+phase 1 (A6‴): per angle int m^G / int m on [0, TMAX5], max m, |m(TMAX5)|
+   phi = 0.000: ratio 1.1022  (|r - 1| = 0.102); max m 1.0000; |m(TMAX5)| 2.01e-07
+   phi = 0.393: ratio 1.0947  (|r - 1| = 0.095); max m 1.0000; |m(TMAX5)| 4.44e-07
+   phi = 0.785: ratio 1.0721  (|r - 1| = 0.072); max m 1.0000; |m(TMAX5)| 1.30e-06
+   phi = 1.178: ratio 1.0397  (|r - 1| = 0.040); max m 1.0010; |m(TMAX5)| 5.99e-06
+   phi = 1.571: ratio 0.9387  (|r - 1| = 0.061); max m 1.0034; |m(TMAX5)| 1.79e-04
+   phi = 1.963: ratio 1.0397  (|r - 1| = 0.040); max m 1.0010; |m(TMAX5)| 5.99e-06
+   phi = 2.356: ratio 1.0721  (|r - 1| = 0.072); max m 1.0000; |m(TMAX5)| 1.30e-06
+   phi = 2.749: ratio 1.0947  (|r - 1| = 0.095); max m 1.0000; |m(TMAX5)| 4.44e-07
+phase 0: energy residual / scale, one triad: operator legs 3.5e-03, scalar legs 3.7e-03
