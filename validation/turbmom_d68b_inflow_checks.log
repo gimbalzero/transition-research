@@ -1,0 +1,14 @@
+b1n x 347: U/Ue at y/d99 1,1.5,2,3,5,8 (within the LES domain): 0.990 1.004 1.005 1.006 1.009 1.017; LES top U/Ue 1.045 at y/d99 12.2
+b1n x 1504: U/Ue at y/d99 1,1.5,2,3,5,8 (within the LES domain): 0.990 1.000 1.000; LES top U/Ue 0.999 at y/d99 2.8
+b1n x 2295: U/Ue at y/d99 1,1.5,2,3,5,8 (within the LES domain): 0.990 0.999; LES top U/Ue 0.998 at y/d99 1.9
+  b1n scored: inflow max u/Ue 1.045 up to y 400000 (LES delta99 5160); bl.march theta -15703 -> dx(0.02) 10; sigma.march W 166995 -> dx(0.02) 3340
+  b1n clipped: inflow max u/Ue 1.000 up to y 400000 (LES delta99 5160); bl.march theta 657 -> dx(0.02) 131; sigma.march W 10232 -> dx(0.02) 205
+m18n x 347: U/Ue at y/d99 1,1.5,2,3,5,8 (within the LES domain): 0.990 1.004 1.005 1.005 1.007 1.010; LES top U/Ue 1.088 at y/d99 20.4
+m18n x 1504: U/Ue at y/d99 1,1.5,2,3,5,8 (within the LES domain): 0.990 0.996 0.992 0.980; LES top U/Ue 0.972 at y/d99 3.5
+m18n x 2295: U/Ue at y/d99 1,1.5,2,3,5,8 (within the LES domain): 0.990 0.989 0.977; LES top U/Ue 0.966 at y/d99 2.4
+  m18n scored: inflow max u/Ue 1.088 up to y 400000 (LES delta99 5506); bl.march theta -28502 -> dx(0.02) 10; sigma.march W 280875 -> dx(0.02) 5618
+  m18n clipped: inflow max u/Ue 1.000 up to y 400000 (LES delta99 5506); bl.march theta 722 -> dx(0.02) 144; sigma.march W 11318 -> dx(0.02) 226
+S-A b1n clipped dx_frac 0.02: Cf err at x 1500 -5.16%  steps 1598
+S-A b1n clipped dx_frac 0.01: Cf err at x 1500 -5.60%  steps 3186
+S-A b1n clipped dx_frac 0.0025: Cf err at x 1500 -5.62%  steps 12704
+S-A b1n clipped dx_frac 0.00125: Cf err at x 1500 -5.71%  steps 25397

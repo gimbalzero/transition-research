@@ -7841,3 +7841,62 @@ C_f error (%) against the LES:
 
 **Not run:** `verify_logs` on this script (about 30 minutes).
 
+### 4. Follow-up: the S-A anomaly, and which inflow is physically right (`validation/turbmom_d68b_inflow_checks.py`, `.log`)
+
+**Why scored S-A is identical at both dx.**
+- `bl.march` sets its step from the momentum thickness: dx = dx_frac · max(θ, 50) · 10.
+- θ is integrated over the whole solver domain (y up to 4·10⁵, about 77 δ₉₉). With the scored inflow's over-speed
+  carried across that domain, θ is negative: −15 703 (b1n) and −28 502 (m18n).
+- So the floor applies, and dx = 10 or 5 at dx_frac 0.02 or 0.01. That is about 0.002 δ₉₉, a step fine enough to be
+  converged, so the two dx give the same values. The scored S-A APG cells are effectively at a much finer step than
+  the rule intends.
+- With the clipped inflow θ = 657 and 722, so dx = 131–144 at dx_frac 0.02, the intended step. S-A is then not yet
+  converged at the scored dx_frac. At b1n x 1500 it gives −5.16, −5.60, −5.62 and −5.71% at dx_frac 0.02, 0.01,
+  0.0025 and 0.00125: converged to about 0.1 point only below 0.01.
+- The D68 table's S-A values at dx 0.02 are therefore under-resolved. Converged, clipped S-A at b1n x 1500 is about
+  −5.6 to −5.7%, against −4.3% scored: clipping *lowers* S-A's C_f by about 1.3 points.
+
+**The Principle's step is corrupted in the opposite direction.**
+- `sigma.march` uses dx = dx_frac · W, with W = 10 ∫|u − U_e| dy / max|u − U_e|.
+- The scored over-speed makes W 166 995 (b1n) and 280 875 (m18n), against 10 232 and 11 318 clipped. So
+  dx(0.02) = 3 340 to 5 618, about 0.65 to 1.0 δ₉₉ per step. That is why the scored Principle cells are dx-sensitive.
+- Clipped, the step is 205–226 (about 0.04 δ₉₉), and the Principle converges (D68 §3).
+
+**Which inflow is physically right above δ₉₉** (LES files):
+- **At the inflow (x ≈ 347):**
+  - the LES U/U_e is 0.990 at δ₉₉ (that is the definition: δ₉₉ is where U = 0.99 U_e);
+  - it is 1.004–1.009 from 1.5 to 5 δ₉₉, and 1.010–1.017 at 8 δ₉₉;
+  - it reaches 1.045 (b1n) or 1.088 (m18n) only at the domain top, 12–20 δ₉₉, where the LES's free-stream boundary
+    value of about 1.0 (its inflow velocity) holds.
+- **Downstream (x 1500–2300)**, as far as the extracted profiles reach (2–3.5 δ₉₉):
+  - b1n: U/U_e is 0.998–1.000 above δ₉₉;
+  - m18n: it falls below U_e, to 0.97 at 3 δ₉₉.
+- **So:**
+  - Bobke's U_e is the velocity at the outer edge of the layer, within 1% up to about 5 δ₉₉ at the inflow.
+  - The 1.045–1.089 is a domain-top value. `_apg_inflow`'s `right=Ud[-1]` extends it over a solver domain about 6×
+    taller than the LES's. That extension, not the LES profile, makes the over-speed the march carries.
+  - The file does not state how Bobke define U_e; the paper's diagnostic-plot edge (Vinuesa et al. 2016) is recalled
+    from memory and unverified. δ₉₉ is defined from it.
+
+**The two options.**
+- **(A) u ≤ U_e(x₀), with Bobke's U_e: recommended.**
+  - It matches the LES within 1% over the first 5 δ₉₉ at the inflow, and within 0.2% (b1n) downstream.
+  - It is the thin layer's own outer condition.
+  - It uses the same U_e that normalises the benchmark's C_f = 2u_τ²/U_e², and whose U_e dU_e/dx is the march's
+    pressure gradient.
+- **(B) U_e(x) set to the LES far-field velocity.**
+  - It would impose a free stream 4.5–9% above the LES's own edge velocity at the inflow, and above every downstream
+    profile (which sit at or below U_e above δ₉₉).
+  - Its U_e dU_e/dx would be the far field's, not the edge's.
+  - C_f against the benchmark would then need the edge U_e for normalisation anyway, a mismatch.
+  - The LES files do not support (B).
+
+**What a harness fix would need.**
+- The clipped inflow (A).
+- Two-dx checks per column, because the two marchers' step rules respond to the domain tail. With the scored inflow
+  their effective resolutions differ by a factor of about 300 (S-A dx 10, the Principle 3 340), so the current APG
+  column comparison between them is not like for like.
+- S-A needs dx_frac ≤ 0.01 with the clipped inflow.
+
+**verify_logs.** D63 `turbmom_d63_komega_edge.py`: OK (about 50 minutes). D68: running; its result follows.
+
