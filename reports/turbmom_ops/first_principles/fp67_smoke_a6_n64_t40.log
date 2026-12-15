@@ -1,0 +1,5 @@
+commit d38c5d8; cmd: ../../../.venv/bin/python fp67_a6m_solve.py 64 80 1.0 96 0.256 30 0.01; env: AAM=6 G7FORM=sbp4 LFORM=galerkin MEMFORM=operator2 NPSI=8 NSTEP5=2000 NT=8 NWORK=4 OMP_NUM_THREADS=1 OUT=states_a6/smoke_a6_n64_t40 SHEAR=1 TMAX5=40 
+   operator memories: max m 1.0000, max m^G 1.0000; max |m(TMAX)| 2.6e-03, |m^G(TMAX)| 1.2e-02; int m^G / int m per angle [1.425 1.43  1.45  1.509 1.583 1.509 1.45  1.43 ]; min theta_k transfer nodes +8.86e-04
+   step picard; g solve 0 its (change 2e-01); g half-life [3.523 3.523 3.775 4.045 4.236 4.045 3.775 3.523]; g at s_max 0.0e+00; A7 share of eta(inf) [-0. -0. -0. -0. -0. -0. -0. -0.]
+it  0: dr 2.83e-01 maxRe(B) -8.36e-01 min eig -6.6e-16 T/noise +0.0616 sink/noise +0.0000 [926s]
+   operator memories: max m 1.0007, max m^G 1.0000; max |m(TMAX)| 5.3e-04, |m^G(TMAX)| 2.4e-03; int m^G / int m per angle [1.397 1.395 1.398 1.416 1.416 1.416 1.398 1.395]; min theta_k transfer nodes +8.17e-04
