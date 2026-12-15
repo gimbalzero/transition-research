@@ -16,8 +16,9 @@ XS = (1500, 1800, 2100, 2300)
 for case in ("b1n", "b2n", "m13n", "m16n", "m18n"):
     d, nu, x, x0, ue, ya, ua, sa, la, nut0 = SC._apg_inflow(case)
     kw = dict(SC._sig_kw(m), **SC._inflow_kw(m, sa, la))
-    h, rec = SG.march(ya, ua, (max(XS) - x0) / nu, "wall", ue, dx_frac=SC.FULL["apg_dx"],
+    h, fin = SG.march(ya, ua, (max(XS) - x0) / nu, "wall", ue, dx_frac=SC.FULL["apg_dx"],
                       record_x=[(xx - x0) / nu for xx in XS], **kw)
+    rec = fin["xrec"]
     for xx in XS:
         xs = (xx - x0) / nu
         key = min(rec, key=lambda k: abs(k - xs))
