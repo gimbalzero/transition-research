@@ -657,8 +657,9 @@ def report(res, rep):
         q = sc["k-w 2006"]
         up = dict(q["new"]); up["free"] += int(okd)
         tot = sum(up[f_] / NFAM[f_] for f_ in NFAM) / len(NFAM)
-        print(f"   k-w 2006 total: frozen reading {100 * q['new_total']:.1f}% (lower bound; the frozen FREE test scaled omega_inf alone and missed this setup defect); "
-              f"with this cell at its diagnostic value {100 * tot:.1f}%")
+        print(f"   k-w 2006 total: frozen reading {100 * q['new_total']:.1f}% (the frozen FREE test scaled omega_inf alone and did not reach this setting); "
+              f"with this cell at its diagnostic value {100 * tot:.1f}%"
+              + ("" if okd else " (the diagnostic value is outside the band or tagged: the bracket is a single value)"))
         print("   no other column was checked with both k_inf and omega_inf scaled (S-A and the K-series have a single free-stream value, which FREE scaled)")
         print()
     for n_ in rep["notes"]:
