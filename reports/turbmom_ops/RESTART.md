@@ -4,6 +4,27 @@ Read this to resume the research from where it stands. The parent session update
 
 **Current state: read [HANDOVER.md](HANDOVER.md) first (2026-12-13).** The sections below are the running log; the opening sections date from 2026-12-10 and are superseded where they differ.
 
+## LRA-T checkpoint, 2026-12-15 04:36 UTC (supersedes the 03:48 one below; details in DERIV_LRA_T.md 9.14 and NOTES.md)
+- **Owner setting:** progress comes from reasoning plus checks of a few minutes. The next decisive (frozen) run
+  waits until the operator audit (NOTES.md, items 1-8) is clean.
+- **a⁗ (DERIV 9.14):** a‴ + SBP4 zero-flux A7 (G7FORM=sbp4) + Galerkin L (LFORM=galerkin) + n ≥ 48. Not frozen.
+  - Smokes are on helpers with watch loops: n = 48; n = 56 @ ξ_min 0.003; n = 32.
+  - fp67 has exact checkpoint/resume (CKPT=1, RESUME=1; fp67_ckpt_check.log, bit-identical).
+  - No κ of any a⁗ state may be seen before its freeze.
+- **Audit status:**
+  - item 1 G7: fixed (SBP4);
+  - items 2-3, S1 edge and interior: numerical, gone at n ≥ 48/56 (fp80, fp84);
+  - item 5, L energy: minor defect, fixed by the Galerkin L (fp83);
+  - item 6, triad conservation: 0.1-0.2%, minor (fp85; split form optional);
+  - items 7 (window) and 8 (n-convergence of the fixed point): open, to be done on the a⁗ smokes.
+- **fp81 (A6 screen):** made memory-light at eb50d54 (the identical output is checked). Being rerun on three helpers:
+  n48/s4000, n64/s4000, n64/s8000. The reading is fixed in 9.12 step 5′.
+- **Still to do:** the a″ fine pass (helper, claude/frozen-run-fine), then the fp65 verdict.
+- **Next:**
+  1. Finish items 7-8 and fp81.
+  2. Write the a⁗ freeze answering the 9.13 findings, then have the judge review it.
+  3. Run the frozen runs with CKPT/RESUME.
+
 ## LRA-T checkpoint, 2026-12-15 03:48 UTC (supersedes the 01:55 one below; details in first_principles/DERIV_LRA_T.md 9.11-9.12 step 5′ and NOTES.md)
 - **a″ (9.6, frozen)**: expected FAIL (κ 1.47-1.93). The formal verdict waits for the fine pass, which is restarted
   fresh on the helper "Frozen fine pass (DERIV_LRA_T 9.6)" (branch claude/frozen-run-fine, 57e5560). Container
