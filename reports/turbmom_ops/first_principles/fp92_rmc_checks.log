@@ -1,0 +1,13 @@
+fp92 C0 (SKETCH GRADE): A8 screen, Markovian leg e^(B tau) of the a5 one-time operator against the state's m; state smoke_a5_n48_run.npz, n 48, Nt 8, window [0.01, 30], NR 96, NPSI 8, TMAX5 40, NSTEP5 2000
+per angle: int m_M / int m on [0, TMAX5]; half-lives (m_M, m); |m_M(TMAX5)|; max Re eig B
+   phi = 0.000: ratio 0.2175; half-life 0.533 vs 3.024; |m_M(TMAX5)| 2.57e-21; max Re eig B -1.096e+00
+   phi = 0.393: ratio 0.2219; half-life 0.566 vs 3.146; |m_M(TMAX5)| 3.37e-20; max Re eig B -1.032e+00
+   phi = 0.785: ratio 0.2254; half-life 0.648 vs 3.528; |m_M(TMAX5)| 1.84e-18; max Re eig B -9.021e-01
+   phi = 1.178: ratio 0.2476; half-life 0.829 vs 4.107; |m_M(TMAX5)| 1.09e-14; max Re eig B -7.036e-01
+   phi = 1.571: ratio 0.2160; half-life 0.845 vs 4.881; |m_M(TMAX5)| 1.58e-10; max Re eig B -5.202e-01
+   phi = 1.963: ratio 0.2476; half-life 0.829 vs 4.107; |m_M(TMAX5)| 1.09e-14; max Re eig B -7.036e-01
+   phi = 2.356: ratio 0.2254; half-life 0.648 vs 3.528; |m_M(TMAX5)| 1.84e-18; max Re eig B -9.021e-01
+   phi = 2.749: ratio 0.2219; half-life 0.566 vs 3.146; |m_M(TMAX5)| 3.37e-20; max Re eig B -1.032e+00
+theta_M / theta_m on 20 transfer triads at phi = 0: median 0.1707, min 0.1524, max 0.1789
+C0 ratio range [0.2160, 0.2476] -> FAIL: some angle outside [0.5, 2]; a7 is not coded (DERIV 9.21.6)
+DONE fp92

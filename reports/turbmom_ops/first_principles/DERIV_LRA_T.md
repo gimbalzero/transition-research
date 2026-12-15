@@ -2193,3 +2193,19 @@ calibrated, rule 3), A7′, W (window), and the Galerkin L.
 2. C0.
 3. Only if C0 passes: code (9.21.4), then C1-C4, smokes, M1, and a freeze entry in the 9.20 form.
 4. If C0 fails: the 9.21.6 blocked state goes to the coordinator.
+
+#### 9.21.8 C0 outcome (14:56 UTC; fp92_rmc_checks.log; SKETCH GRADE; rule of 9.21.5 applied as written)
+- State: states_a6/smoke_a5_n48_run.npz (the converged a⁵ n48 state, TMAX5 20 run, dr 4e-5; the one fp89 used). Screen
+  settings TMAX5 40, NSTEP5 2000. Script committed before its run (5220a27); verify_logs OK.
+- ∫m_M/∫m per angle φ = 0 … π/2: 0.2175, 0.2219, 0.2254, 0.2476, 0.2160 (mirror angles identical). Range
+  [0.216, 0.248].
+- Half-lives: m_M 0.53-0.85 against m 3.0-4.9. θ_M/θ_m on 20 transfer triads at φ = 0: median 0.171 (0.152-0.179).
+- B is stable at every angle (max Re eig −0.52 to −1.10). |m_M(40)| ≤ 1.6e-10.
+- **C0: FAIL.** Every angle is outside [0.5, 2]. The Markovian leg of the one-time operator keeps about a quarter of the
+  LRA memory, and θ about a sixth. This is the A6′ failure in operator form, at the same size (fp66: θ_true/θ_exp median
+  5.25).
+- **Consequence (9.21.5 rule): a⁷ is not coded.** 9.21.6 applies: the trilemma goes to the coordinator as a blocked state
+  with options 1-3.
+- Caveat as stated: this B is a⁵'s, not a self-consistent a⁷ B. A shorter memory weakens the eddy damping, which would
+  lengthen the self-consistent memory, but a factor of 4 in ∫m and 6 in θ is far outside the band the rule allows.
+- No κ, I, P_tot or E was printed.
