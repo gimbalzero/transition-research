@@ -831,6 +831,22 @@
    "difference": "energy-weighted trace of the full non-normal Lagrangian response (lift-up included) as a scalar memory in an inhomogeneous log-layer LRA θ, motivated by a Jensen bound; nearest work not excluded",
    "report": "reports/turbmom_ops/prior_art_reports/lra_t_opmem_before.md",
    "second_check": null
+  },
+  {
+   "item": "LRA-T twomem",
+   "kind": "idea",
+   "title": "Two scalar memories (correlation m, response m^G) projected from the operator response, three leg-specific triad weights (DERIV_LRA_T 9.19)",
+   "stage": "before",
+   "date": "2026-12-15",
+   "commit": "2879b4f",
+   "rating": "N1",
+   "confidence": "medium",
+   "depth": "shallow",
+   "read_in_full": 1,
+   "nearest": "Hammett & Bowman 2002 multiple-rate Markovian closure (separate response and decorrelation rates; Θ_kpq at η_k+η_Cp+η_Cq, permuted between noise and damping)",
+   "difference": "tabulated operator-projected memories (not exponentials) in an inhomogeneous wall-turbulence LRA; nearest work not excluded",
+   "report": "reports/turbmom_ops/prior_art_reports/lra_t_twomem_before.md",
+   "second_check": null
   }
  ],
  "owed": [

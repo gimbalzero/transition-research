@@ -19,3 +19,8 @@ b.log:4
 resumed from b_ckpt.npz at it 2
 
 [exited with code 0]
+## fp67 MEMFORM=operator (a5; n 24, NT 4, NPSI 4, NSTEP5 100, TMAX5 4): 2 its straight vs 1 + RESUME to 2 (05:28 UTC)
+max|r diff| 0.0 max|memory table diff| 0.0
+it  0: dr 3.10e-01 maxRe(B) -4.64e-01 min eig -6.2e-16 T/noise +0.0475 sink/noise +0.0000 
+resumed from a5r_ckpt.npz at it 1
+it  1: dr 2.51e-01 maxRe(B) -6.01e-01 min eig -7.4e-16 T/noise +0.0587 sink/noise -0.0035 
