@@ -257,8 +257,11 @@ def _zpg_inflow(n=None):
     return B, y, u0, s0, l0, nut0
 
 
-def _apg_inflow(case, n=None):
-    """n (R106 option; None = bl.make_grid's default 320): the grid size passed to bl.make_grid."""
+def _apg_inflow(case, n=None, clip=False):
+    """n (R106 option; None = bl.make_grid's default 320): the grid size passed to bl.make_grid.
+    clip (Result 115 F8, cfg apg_clip; off unless named): the inflow velocity is clipped to Bobke's U_e at the inflow
+    station, u = min(u, U_e(x0)), so that the LES velocity at its domain top is not carried as an over-speed to the
+    top of the solver domain (y = 4e5).  sigma, l and nu_t are unchanged."""
     d = np.load(ROOT / "data" / "apg_bl_dns" / f"bobke2017_{case}.npz")
     nu = float(d["nu"][0]); x = d["x"]
     j = int(np.argmin(np.abs(x[d["idx"]] - 347.0))); i0 = int(d["idx"][j]); x0 = float(x[i0])
@@ -268,6 +271,8 @@ def _apg_inflow(case, n=None):
     yd = d["y"][j].astype(float) / nu; Ud = d["U"][j].astype(float); uvd = d["uv"][j].astype(float)
     lm, up = _mixing_length(Ud, uvd, yd)
     ua = np.interp(ya, yd, Ud, right=Ud[-1]); ua[-1] = ue(0.0)
+    if clip:                                                     # R115 F8 (absent = unchanged)
+        ua = np.minimum(ua, ue(0.0))
     sa = np.interp(ya, yd, up, right=0.0); la = np.interp(ya, yd, lm, right=0.0)
     cut = ya > 1.3 * d["delta99"][i0] / nu
     sa[cut] = 0.0; la[cut] = 0.0
@@ -423,7 +428,7 @@ def _job(m, kind, case, cfg):
         return dict(Re_theta=[q.meta["Re_theta"] for q in st],
                     err=[float(np.interp(q.meta["Re_theta"], Rt, cf) / q.meta["cf"] - 1) for q in st])
     if kind == "apg":
-        d, nu, x, x0, ue, ya, ua, sa, la, nut0 = _apg_inflow(case, cfg.get("bl_n"))
+        d, nu, x, x0, ue, ya, ua, sa, la, nut0 = _apg_inflow(case, cfg.get("bl_n"), bool(cfg.get("apg_clip")))
         X1 = max(cfg["apg_x"])
         if path == "r52":
             C = SG.CONST
@@ -658,7 +663,7 @@ def _job_ext(m, kind, case, cfg):
             return dict(Re_theta=[q.meta["Re_theta"] for q in st],
                         err=[float(np.interp(q.meta["Re_theta"], Rt, cf) / q.meta["cf"] - 1) for q in st])
         if kind == "apg":
-            d, nu, x, x0, ue, ya, ua, sa_, la, nut0 = _apg_inflow(case, cfg.get("bl_n"))
+            d, nu, x, x0, ue, ya, ua, sa_, la, nut0 = _apg_inflow(case, cfg.get("bl_n"), bool(cfg.get("apg_clip")))
             X1 = max(cfg["apg_x"])
             r = bl.march(ua, nut0, ya, None, closure="sa", ue=ue, x_end=(X1 - x0) / nu, dx_frac=cfg["apg_dx"],
                          nu_inf=cfg.get("sa_nu_inf", 3.0))
@@ -786,7 +791,7 @@ _HARNESS = ("_mixing_length", "_zpg_inflow", "_apg_inflow", "_parallel_profile",
             "_bhi_out", "_bhi_targets")
 # cfg entries each job reads (other cfg entries, e.g. the case lists, do not change its result)
 _CFG_KEYS = dict(parallel=("par_n", "kl_n", "par_n_path", "par_yp1"), kkh=("kkh_n", "kl_n"),
-                 zpg=("zpg_dx", "zpg_end", "bl_n", "bl_edge", "klbl_n"), apg=("apg_dx", "apg_x", "bl_n", "bl_edge"),
+                 zpg=("zpg_dx", "zpg_end", "bl_n", "bl_edge", "klbl_n"), apg=("apg_dx", "apg_x", "bl_n", "bl_edge", "apg_clip"),
                  sim=("sim_n", "sim_iters", "r52_sim_iters", "kl_sim_n", "r52_nxi", "r52_max_step"), wakemarch=("wm_dx", "wm_y"),
                  mix=("mix_n", "mix_dx", "r52_ml_n", "mix_rm", "kl_mix"),
                  mixn=("mix_dx", "mix_conv_p"), walljet=("wj_dx", "wj_x"), zpghi=("zhi_n", "zhi_dx", "zhi_end"))

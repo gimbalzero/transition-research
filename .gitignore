@@ -20,3 +20,4 @@ validation/turbmom_r113_rescore.ckpt/
 validation/turbmom_r113_rescore.run*
 turbmom_r113_rescore.pid
 reports/turbmom_ops/first_principles/**/fp89_ckpt_*/
+validation/turbmom_r115_rescore.ckpt/
