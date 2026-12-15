@@ -6739,3 +6739,119 @@ the streamline-lag forms of that are ruled out (Results 14, 15, 41, 48, 50; D19'
 - Results 90, 91, 96 and 97;
 - `src/turbmom/scorecard.py` k2() and the kl similarity path;
 - D45, D55–D58.
+
+## D60 (2026-12-15). What physics sets the wake/jet length ratio? Status: DATA READING (paper and committed logs; no model solved, no screen). The plane jet's shorter mixing length comes from lower stress per energy (a1 0.28 against 0.38). Its energy-based length is longer and its production/dissipation at the stress peak is higher, and both of those push the other way. So non-equilibrium (P/ε) does not explain the ratio; its sign is wrong. A rule would need a stress-per-energy state that is lower in spatial jets. The a1 contrast is, however, of the same size as the scatter between two realisations of the same temporal flow. Research session `claude/principle-jets-derivation`.
+
+### 1. Question
+
+The question: which measured quantity makes the plane jet's mixing length per y½ shorter than the wake's? (The
+wake/plane-jet S row needs a ratio of at least 0.55.) And is it non-equilibrium, either P/ε or u′/ΔU?
+
+Committed sources:
+- `validation/turbmom_d30_{jets,wake}_energy_integral.log` (D30): GW76 plane jet, HCG round jet, the Moser–Rogers–Ewing
+  unforced and forced wakes, Weygandt–Mehta, the van Reeuwijk–Holzner temporal jet, and the Rogers–Moser and Bell–Mehta
+  mixing layers;
+- the similarity identities of D45 E1.
+
+### 2. Exact relations
+
+- **(X1) Similarity.** At the stress peak, l_m/y½ = √(S w)/|f′|: plane jet w = F f/2, wake w = ξ f. On the sech² and
+  Gaussian shapes:
+  - plane jet: l_m/y½ = 0.218–0.228 for S 0.100–0.110 (peak at ξ 0.75);
+  - wake: 0.246 (S 0.060), 0.269 (0.0715), 0.293 (0.085), 0.326 (0.105).
+  - The length ratio is therefore the rows' S ratio under a square root, and the row's ≥ 0.55 means
+    l_jet/l_wake ≤ about 0.93 at the wake's lower edge.
+- **(X2) Pointwise identity.** With P = |uv| |∂U/∂y| and a1 = |uv|/k,
+
+      l_m = a1^{3/2} L_k / (P/ε),   L_k = k^{3/2}/ε.
+
+  This is exact at any point with P > 0. It splits the length ratio into stress per energy, energy-based length and
+  departure from equilibrium.
+
+### 3. The split at the stress peak (`validation/turbmom_d60_length_ratio.py`, `.log`; data readings)
+
+| Flow | a1 | L_k C_D / y½ | P/ε at peak | l_m/y½ from X2 | l_m/y½ from X1 at the measured S |
+|---|---|---|---|---|---|
+| spatial plane jet (GW76, hot wire) | 0.277 | 1.45 | 1.15 | 0.219 | 0.218–0.228 |
+| round jet (HCG, LDA) | 0.263 | 1.17 | 0.90 | 0.209 | |
+| wake, unforced DNS | 0.382 | 0.85 | 0.97 | 0.246 | 0.246 |
+| wake, Weygandt–Mehta experiment | 0.382 | 1.01 | 0.94 | 0.302 | 0.293 (S 0.085) |
+
+The X2 column reproduces the X1 column, a consistency check of the D30 readings.
+
+Factors in the jet/wake length ratio:
+
+| Factor | against the unforced DNS | against the experiment |
+|---|---|---|
+| a1^{3/2} | 0.617 | 0.617 |
+| L_k | 1.71 | 1.44 |
+| 1/(P/ε) | 0.84 | 0.82 |
+| product | 0.89 | 0.73 |
+
+Other quantities:
+- **Layer-integrated P/ε:** spatial plane jet 0.78–0.80 net (shear 0.85–0.87, normal-stress production −0.07 to −0.09),
+  with 22% of ε supplied by streamwise advection of energy. Wakes 0.65–0.76; temporal jet 0.69; mixing layers
+  1.35–1.45.
+- **u′/ΔU (√k_pk/ΔU):** plane jet 0.29; unforced wake 0.28; Weygandt–Mehta wake 0.35; temporal jet 0.35.
+- **v²/k at the stress peak:** plane jet 0.44 (the lowest of all the layers), round jet 0.51, wakes 0.51–0.63,
+  mixing layers 0.54–0.60.
+
+### 4. Reading
+
+- **(i) Non-equilibrium does not set the ratio. The sign is wrong.** At the stress peak the jet is at or above
+  equilibrium (P/ε 1.15), the wakes just below it (0.94–0.97). Layer-integrated, the jet is again closer to
+  equilibrium (0.79 against 0.65–0.76). By X2, a higher P/ε shortens l_m, but only by 0.82–0.84. A C_μ(P/ε)-type
+  rule (Rodi), with stress per energy rising with P/ε, would raise the jet's a1 and lengthen its length. It is
+  already falsified by Result 65.
+- **(ii) u′/ΔU does not discriminate.** The jet's 0.29 sits inside the wakes' 0.28–0.35.
+- **(iii) The ratio is carried by stress per energy.** a1 0.277 (plane jet) and 0.263 (round jet) against 0.38 (wakes)
+  and 0.34–0.36 (mixing layers). That shortens the jet's length by 0.62, against a 1.4–1.7× longer energy length.
+  The lowest v²/k (0.44) goes with it.
+- **(iv) Caution: the contrast is not cleanly physical.**
+  - The temporal plane jet and the unforced wake are the same flow (D17b), and their a1 differs by 0.31 against 0.38.
+    That realisation scatter is as large as the spatial-jet/temporal-jet gap (0.28 against 0.31).
+  - The plane-jet values are hot-wire readings truncated at 1.8 y½ (D30). In the repository's round-jet data, hot
+    wires read stresses well below the laser values (D17a).
+  - The P/ε at the peak uses a pointwise ε = C_D k^{3/2}/Λ, an assumption (D30 limits).
+  - The direction (spatial jets carry less stress per energy) is consistent across both jets and two techniques
+    (hot wire for the plane jet, LDA for the round jet). Its size is not established above the realisation scatter.
+
+### 5. What a rule would need to see it
+
+- A state for **stress per energy** (a1, or the closely linked v²/k) that is lower in spatial jets than in
+  temporal flows at the same local shear.
+  - The Principle has no energy: it fixes stress per (l S)², so it cannot carry it.
+  - K2B fixes a1 through its constants and Φ = ½ in free shear. Its wake a1 is 0.28, the jet value, so its wake is
+    slow (D30 item 4).
+- That state must not be set by P/ε (wrong sign, §4 i) nor by the local strain (D17a: the strain feeds v² at the
+  half-width, the opposite of the low v²/k).
+- What differs between space and time in the equations is advection by the jet's own velocity: the 22% of the
+  jet's dissipation supplied by streamwise energy advection, and θ for momentum (D45). A transported v² (or v²/k)
+  whose advection in the spatial jet carries low-v² fluid from the core outward would see it. Whether it does is
+  unresolved.
+- Without data that separate realisation scatter from physics (§6), a rule fitted to the a1 contrast would be fitted
+  to scatter of its own size.
+
+### 6. Missing sources (to settle §4 iv)
+
+- **Spatial plane jet budgets with v² and ε measured:**
+  - Stanley, Sarkar & Mellado 2002 DNS (k budget figures). Open copy:
+    https://maeresearch.ucsd.edu/groups/cfdlab/cfdpapers/Stanley_etal_JFM_2002.pdf. Its v′ is 20% high from the
+    authors' inflow forcing.
+  - Gutmark & Wygnanski 1976 energy balance (JFM 73, 465; not open).
+  - Bradbury 1965 (JFM 23, 31; not open).
+- **Temporal jet budgets:** van Reeuwijk & Holzner 2014 (JFM 739, 254); open access not verified.
+- **Wake budgets:** Moser, Rogers & Ewing 1998 (JFM 367, 255); Wygnanski, Champagne & Marasli 1986 (owner's Drive).
+  Weygandt & Mehta 1989 (NTRS: https://ntrs.nasa.gov/api/citations/19890019956/downloads/19890019956.pdf) has peak
+  stresses only.
+- **Mixing-layer budgets:** AGARD SHL05 (Rogers & Moser 1994),
+  https://torroja.dmt.upm.es/turbdata/agard/chapter6/SHL05/ (profiles committed; budget files not checked).
+- **Decisive pair:** a matched spatial/temporal plane-jet pair at one Reynolds number with the same inflow spectrum.
+  None is in the repository.
+
+Calibrated constants: none. New assumptions: none.
+
+SEEN:
+- D17a, D17b, D19, D30, D31, D45 and D59;
+- `validation/turbmom_d30_*_energy_integral.log`, `turbmom_jet_profiles.log`;
+- the data READMEs named above.

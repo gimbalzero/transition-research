@@ -1,0 +1,10 @@
+stress peak: plane jet xi 0.747 (w 0.2184, f' -0.6785); wake xi 0.849 (w 0.5151, f' -0.7141)
+exact l_m/y_1/2 at the stress peak, plane jet: S 0.1: 0.218, S 0.105: 0.223, S 0.11: 0.228
+exact l_m/y_1/2 at the stress peak, plane wake: S 0.06: 0.246, S 0.0715: 0.269, S 0.085: 0.293, S 0.105: 0.326
+flow                             a1   Lam/y½  P/e_pk   l_m/y½ = a1^1.5 (Lam/CD)/(P/e)
+spatial plane jet (GW76)      0.277    1.450   1.152                            0.219
+round jet (HCG LDA)           0.263    1.170   0.902                            0.209
+wake DNS unforced             0.382    0.847   0.970                            0.246
+wake exp. Weygandt-Mehta      0.382    1.008   0.942                            0.302
+jet/wake DNS unforced: a1^1.5 factor 0.617 x L_k factor 1.712 x 1/(P/eps) factor 0.842 = 0.890
+jet/wake exp. Weygandt-Mehta: a1^1.5 factor 0.617 x L_k factor 1.439 x 1/(P/eps) factor 0.818 = 0.726
