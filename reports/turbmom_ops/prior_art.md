@@ -485,3 +485,11 @@ published in DIA, QDIA and multi-field RMC. "Exact linear operator × scalar edd
 2012 eq. 12). The trace projection with lift-up in a log-layer LRA θ was not found. N2, shallow, low confidence. The
 Jensen statement alone is N1 at most.
 
+
+**LRA-T 9.19 BEFORE (two memories, three θ).** [Prior-art report](prior_art_reports/lra_t_twomem_before.md).
+Leg-specific triad times are the multiple-rate Markovian closure (MRMC) of Hammett & Bowman 2002 (eqs. 55, 59-69):
+- response on one leg and correlation on two;
+- the same Θ in the noise of one mode and the damping of another.
+
+This structure is already implicit in the DIA and the RMC. New here: non-exponential, operator-projected memories in an
+inhomogeneous wall LRA. N1, medium confidence, shallow.

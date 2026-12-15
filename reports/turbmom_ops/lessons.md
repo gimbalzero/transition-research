@@ -162,3 +162,6 @@ Each lesson: evidence, then the change made. The parent updates this after every
   - A run that resumes inexactly would be a silent shortcut, so a solver without a committed resume check may not be
     resumed.
 
+- **Timestamps are written by the shell, never typed (2026-12-15).** Three entries in one night carried guessed times
+  that were in the future (05:00, 05:10, 05:25, 05:45 written at 04:38-05:28). Write `$(date -u +%H:%M)` into the
+  text in the same command that appends it.
