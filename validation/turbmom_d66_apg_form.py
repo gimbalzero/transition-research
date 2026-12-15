@@ -58,7 +58,7 @@ coef, res, *_ = np.linalg.lstsq(X, Y, rcond=None)
 pred_now = X @ coef
 rms = float(np.sqrt(np.mean((pred_now - Y) ** 2)))
 print(f"[NOT USED for the prediction: collinear, inner coefficient of the wrong sign, form-A ratios lie 2-3x outside the fitted range] in-sample fit err = {coef[0]:+.2f} + {coef[1]:+.1f} ln Rin + {coef[2]:+.1f} ln Rmid + {coef[3]:+.1f} ln Rout; rms {rms:.2f} points")
-print(f"{'row':12s} {'err now':>8s} {'fit now':>8s} | form A ratios in/mid/out | {'pred A':>7s}  band -5..+5")
+print(f"{'row':12s} {'err now':>8s} {'fit now':>8s} | form A ratios in/mid/out | {'pred A (rejected fit)':>22s}  band -5..+5")
 for (case, xs, e, rp, ra), fn in zip(rows, pred_now):
     xa = np.array([1, np.log(ra["inner"]), np.log(ra["middle"]), np.log(ra["outer"])])
     pa = float(xa @ coef)
