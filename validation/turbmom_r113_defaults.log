@@ -1,0 +1,6 @@
+Result 113 defaults check: primary scorecard table, options off, before and after the code changes
+base commit 5402fa7 (main before Result 113), head commit f59bd6c
+jobs: base 287, head 287, common 287
+jobs with no solver on the path (None in both): 45
+jobs that differ: 0
+verdict: BIT-IDENTICAL
