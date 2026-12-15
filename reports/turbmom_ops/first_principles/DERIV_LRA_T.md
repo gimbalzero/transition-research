@@ -1561,3 +1561,69 @@ similar factors. The net effect on κ has no sign from the paper argument. No pr
 
 a⁗ is not frozen (step 5′ branch "bounded and > 10%", pending n80). Its smokes remain useful as backgrounds for the
 audit.
+
+**9.17 answers (05:24 UTC; judge/lra_t_9_17.md, SOUND WITH FIXES). Each correction overrides the 9.17 text above where
+the two differ.**
+1. **Split check (finding 1).** What remains after LIFTUP=0 is "not lift-up". It holds four contributions:
+   - the rate spread;
+   - the non-normal and non-commuting parts of A7 + S1(τ);
+   - differential advection;
+   - the projection.
+
+   Their shares are not measured. The words "mainly the spread of damping rates" are withdrawn. NOTES is corrected
+   the same way.
+2. **Direction (finding 2).** Withdrawn: "A6 is biased short whenever …", "by construction" and "structural
+   property". The lemma gives a sufficient mechanism under its idealised hypotheses only. The real generator meets none
+   of them:
+   - S1 is not self-adjoint;
+   - its eigenbasis changes with τ;
+   - the SBP4 A7 is self-adjoint in the H4·ξ norm, not in g.w.
+
+   m < g has been seen at early τ (the a″ state; a‴ n32). The title is read as "A mechanism by which a scalar memory
+   can be short".
+3. **New ledger item A6‴ (finding 3).** a⁵ uses the R-weighted projection m_k for the response as well as for the
+   correlation. This is an FDT-type identification. Its fuller version is a separate response memory: the
+   R-independent projection m^G_k(τ) = Re tr(W D_τ G_k(τ) P_k) / tr(W P_k).
+   - Its size is measured on the same state as A6″ by m^G against m (∫ ratio per angle, threshold 10%).
+   - Above the threshold, a⁵ carries two memories, one for correlation and one for response.
+4. **a⁵ validity, a rule 1 for a⁵ (finding 4).** All of the following must hold at every outer iteration and at the
+   stop:
+   - max m ≤ 1.01 and |m(TMAX5)| ≤ 1e-2 at every angle;
+   - min θ ≥ 0 over the S1 nodes;
+   - dr < 1e-3 and a table change < 1e-3 at the stop, as in rule 1 otherwise.
+
+   Grid: smokes at n48 are screening only. The deciding grid is whichever step 5′ decides (n64 against n80), and no
+   a⁵ number is read from a coarser grid.
+   - If m becomes unbounded at an a⁵ iterate on a refined grid, a⁵ is ill-posed there and is not frozen.
+   - The n24 option test (below) is under-resolved and decides nothing.
+
+   The tail is fixed: TMAX5 = 20, with the exponential continuation of opmem.to_table. Its share of ∫m is reported.
+5. **A6″ gate (finding 5).** On the a⁵ smoke state at the deciding n, window [0.01, 30], at every table angle: the
+   relative W-weighted Frobenius difference of N and of Γ between the operator triad (Q_p = G_p R_p) and the scalar m,
+   threshold 10% at every angle. Above it, a⁵ is not frozen, and the operator triad becomes the next rival. Before
+   that test, a paper entry must show that the operator triad conserves energy per triad and keeps F ≥ 0.
+6. **Lemma text (finding 6).**
+   - Weights: w_i = e_i† W R W e_i / tr(W R), for W-orthonormal e_i.
+   - With τ-dependent rates, ln m = −∫⟨λ⟩ + ½ Var_w(∫λ) + …. The −½⟨λ′(0)⟩τ² term is common to ln m and ln g, so the
+     gap is unchanged.
+   - Equality holds iff the rates are equal on the support of w.
+7. **η (finding 7).** η is the energy-weighted Rayleigh quotient of A7 + S1, shear-weight term B@H included, with L
+   excluded. "= Σ w_i λ_i" holds only under the diagonal hypothesis.
+8. **Scope (finding 8).**
+   - The fp81 numbers describe A6 at the interpolated n32 a‴ background, made with the old G7 (step 5′ item 7).
+   - "1.12-1.38 at n64" is not from a deciding grid (n80 pending).
+   - The split is n48 only. Its margin, 0.015, is comparable to the n48 → n64 shift at π/2 (+0.013).
+   - At φ = 0, 1.096 against 1.087 lies within grid error.
+9. **Smaller points (finding 9).**
+   - Withdrawn: "longer memory raises θ". At the a⁵ fixed point, a larger ∫m also strengthens S1, so the memory length
+     there is not known.
+   - Recalled: the MLRA memory is too long at low Re (Gotoh, Rogallo, Herring et al. 1992; 9.8 addendum). This is a
+     known risk for a rival that lengthens memory.
+   - Limit: a⁵ reduces to a⁗ when the response generator is reduced to its energy-weighted scalar rate, with L removed
+     from the memory.
+
+**a⁵ option test (05:22 UTC, n24, NT 4, NPSI 4, NSTEP5 200, TMAX5 10; screen-grade).**
+- Code check: opmem.operator_memory reproduces fp81's saved m exactly at the angles tested (relative difference 0).
+- The a⁗ path of fp67 is unchanged.
+- At n24, iteration 0 is bounded (θ_min > 0). At iteration 1, m grows to 3.6e7. This grid is below the n ≥ 48 the edge
+  needs (fp80), so it decides nothing. It is the case rule 4 now covers.

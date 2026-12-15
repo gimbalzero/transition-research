@@ -478,3 +478,10 @@ Couette-against-channel normal-stress comparison: **N2**.
 - Correction (same day): the 2.47 is the DSTA with the LRA θ, not the MLRA. The MLRA equals the LRA in steady turbulence, so K_o ≈ 1.72, and the 9.6 C_s = 0.256 is consistent with a‴ (see the report's correction).
 
 **LRA-T RMC BEFORE.** [Prior-art report](prior_art_reports/lra_t_rmc_before.md). The realisable operator Markovian memory is published (Bowman, Krommes & Ottaviani 1993), and its multi-field form covers inhomogeneous indices. As the fuller version of the wall-grid scalar memory: N2 (shallow). The full form needs a Θ tensor with n⁶ entries per triad.
+
+**LRA-T 9.17 BEFORE (operator-projected memory).** [Prior-art report](prior_art_reports/lra_t_opmem_before.md). The
+Jensen/cumulant bias is standard mathematics, and it was not found named as a closure bias. The tensor response is
+published in DIA, QDIA and multi-field RMC. "Exact linear operator × scalar eddy damping" is EDQNM2 (Cambon; Godeferd
+2012 eq. 12). The trace projection with lift-up in a log-layer LRA θ was not found. N2, shallow, low confidence. The
+Jensen statement alone is N1 at most.
+
