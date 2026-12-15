@@ -85,10 +85,12 @@ def solve_g(A, EA7, Q, Nt, g0=None, s=S_GRID, tol=1e-9, maxit=1000, damp=0.5, B=
 
 def transfer_mem(modes, mem, theta, quad):
     """(N, Gam, K) at k = e_theta with theta_kpq from the memory table (no triad cut)."""
-    k = (np.cos(theta), np.sin(theta)); n = modes.g.n; K = modes.mode(k)
+    k = (np.cos(theta), np.sin(theta)); n = modes.g.n; K = modes.mode(k); keep = set(modes._c)
     N = np.zeros((3 * n, 3 * n), complex); Gam = np.zeros((3 * n, 3 * n), complex)
     P, W = quad
     for p, w in zip(P, W):
+        for key in set(modes._c) - keep:          # the modes of earlier nodes are not met again: free them (n80 memory)
+            del modes._c[key]
         p = (p[0], p[1]); q = (k[0] - p[0], k[1] - p[1])
         th = mem.theta(k, p, q)
         for x in (p, q):

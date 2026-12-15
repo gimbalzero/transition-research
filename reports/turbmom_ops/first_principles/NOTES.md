@@ -1176,3 +1176,6 @@ Each item gets an exact property, a rule written first, and a run of at most abo
 - Memory: memory.transfer_mem caches every mode, about 2 GB per worker at n48 and 5.6 GB at n80. fp89 empties its own
   cache node by node. The a⁵ frozen runs at n80 will need this fix in transfer_mem, behind no option change, with
   bit-identical output to be shown.
+- 05:41 UTC: transfer_mem now frees the modes of earlier quadrature nodes. The arithmetic is unchanged: N and Γ are
+  bit-identical to the old code (np.array_equal) at θ = 0 and 0.7 on the n32 smoke state. Peak memory per worker is now
+  O(1) modes instead of all of them (about 5.6 GB at n80 before).
