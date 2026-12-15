@@ -1,0 +1,54 @@
+commit c96d6ca; cmd: python3 validation/turbmom_r115_rescore.py --jobs 4; env: OMP_NUM_THREADS=1 
+Result 115: APG inflow clipped to U_e(x0) (F8, cfg apg_clip) and step/grid convergence on every APG cell
+frozen: reports/turbmom_results/R115.md at 8f9d918 (§A-§H + GC1-GC8 + GC2 C1-C5; GC2 prevails)
+all runs at Result 106's R1 caps unless stated; d as Result 106 on 1 + error; threshold 2%; #84 refutation line 4%
+
+0. Nodes the clip changes (GC8), per case and grid; change = (u_clipped - u)/U_e(x0); sigma, l, nu_t: largest value at the changed nodes
+| case | grid n | band | nodes changed | largest change | max sigma | max l | max nu_t |
+|---|---|---|---|---|---|---|---|
+| b1n | 320 | y < d99 | 0 | -0.0000 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| b1n | 320 | d99 <= y < 1.3 d99 | 3 | -0.0035 | 4.215e-05 | 1.503e+03 | 5.856e+00 |
+| b1n | 320 | y >= 1.3 d99 | 92 | -0.0450 | 0.000e+00 | 0.000e+00 | 1.233e+00 |
+| b1n | 639 | y < d99 | 0 | -0.0000 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| b1n | 639 | d99 <= y < 1.3 d99 | 7 | -0.0038 | 5.040e-05 | 1.815e+03 | 6.018e+00 |
+| b1n | 639 | y >= 1.3 d99 | 184 | -0.0450 | 0.000e+00 | 0.000e+00 | 1.990e-01 |
+| b2n | 320 | y < d99 | 0 | -0.0000 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| b2n | 320 | d99 <= y < 1.3 d99 | 3 | -0.0034 | 2.689e-05 | 1.889e+03 | 5.482e+00 |
+| b2n | 320 | y >= 1.3 d99 | 91 | -0.0594 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| b2n | 639 | y < d99 | 0 | -0.0000 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| b2n | 639 | d99 <= y < 1.3 d99 | 7 | -0.0034 | 4.502e-05 | 1.978e+03 | 5.874e+00 |
+| b2n | 639 | y >= 1.3 d99 | 183 | -0.0594 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| m13n | 320 | y < d99 | 0 | -0.0000 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| m13n | 320 | d99 <= y < 1.3 d99 | 4 | -0.0042 | 5.311e-05 | 1.625e+03 | 5.763e+00 |
+| m13n | 320 | y >= 1.3 d99 | 91 | -0.0494 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| m13n | 639 | y < d99 | 0 | -0.0000 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| m13n | 639 | d99 <= y < 1.3 d99 | 7 | -0.0043 | 4.881e-05 | 1.688e+03 | 5.680e+00 |
+| m13n | 639 | y >= 1.3 d99 | 183 | -0.0494 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| m16n | 320 | y < d99 | 0 | -0.0000 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| m16n | 320 | d99 <= y < 1.3 d99 | 3 | -0.0033 | 3.845e-05 | 1.552e+03 | 5.710e+00 |
+| m16n | 320 | y >= 1.3 d99 | 91 | -0.0779 | 0.000e+00 | 0.000e+00 | 1.260e+00 |
+| m16n | 639 | y < d99 | 0 | -0.0000 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| m16n | 639 | d99 <= y < 1.3 d99 | 7 | -0.0036 | 4.745e-05 | 1.894e+03 | 5.887e+00 |
+| m16n | 639 | y >= 1.3 d99 | 182 | -0.0779 | 0.000e+00 | 0.000e+00 | 2.197e-01 |
+| m18n | 320 | y < d99 | 0 | -0.0000 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| m18n | 320 | d99 <= y < 1.3 d99 | 3 | -0.0035 | 2.809e-05 | 2.042e+03 | 5.994e+00 |
+| m18n | 320 | y >= 1.3 d99 | 90 | -0.0885 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| m18n | 639 | y < d99 | 0 | -0.0000 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| m18n | 639 | d99 <= y < 1.3 d99 | 7 | -0.0036 | 4.586e-05 | 2.134e+03 | 6.302e+00 |
+| m18n | 639 | y >= 1.3 d99 | 181 | -0.0885 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+
+done Principle|apg|b1n|{"_r0": true, "apg_clip": true, "apg_dx": 0.01} 12.1 s (1 jobs)
+done Principle|apg|m18n|{"_r0": true, "apg_clip": true, "apg_dx": 0.01} 14.1 s (2 jobs)
+done Principle|apg|b1n|{"_r0": true, "apg_clip": true, "apg_dx": 0.02} 7.6 s (3 jobs)
+done Principle|apg|m18n|{"_r0": true, "apg_clip": true, "apg_dx": 0.02} 7.6 s (4 jobs)
+done S-A|apg|m18n|{"_r0": true, "apg_clip": true, "apg_dx": 0.01} 39.0 s (5 jobs)
+done S-A|apg|m18n|{"_r0": true, "apg_clip": true, "apg_dx": 0.02} 20.5 s (6 jobs)
+done S-A|apg|b1n|{"_r0": true, "apg_clip": true, "apg_dx": 0.02} 26.7 s (7 jobs)
+done S-A|apg|b1n|{"_r0": true, "apg_clip": true, "apg_dx": 0.01} 52.1 s (8 jobs)
+1. Implementation check (§A): F8 at the default caps against the D68 clipped rows, C_f error % at x 600 / 1500 / 2300
+   b1n dx 0.02: Principle -15.08 -6.57 -4.03 | S-A -15.77 -4.28 -0.64  D68: -15.08 -6.57 -4.03 | -15.77 -4.28 -0.64  MATCH
+   b1n dx 0.01: Principle -15.10 -6.53 -3.99 | S-A -16.08 -5.48 -2.11  D68: -15.10 -6.53 -3.99 | -16.08 -5.48 -2.11  MATCH
+   m18n dx 0.02: Principle -18.65 +2.13 -3.80 | S-A -20.66 -4.60 -6.34  D68: -18.65 +2.13 -3.80 | -20.66 -4.60 -6.34  MATCH
+   m18n dx 0.01: Principle -18.68 +2.47 -3.51 | S-A -21.35 -7.31 -8.37  D68: -18.68 +2.47 -3.51 | -21.35 -7.31 -8.37  MATCH
+   implementation check: PASS
+
