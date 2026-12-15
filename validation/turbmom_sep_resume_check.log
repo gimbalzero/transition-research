@@ -1,0 +1,10 @@
+Result 114 resume check: interrupted (os._exit at the kill point) + resumed in a new process vs uninterrupted
+case  solver       model  driver                    kill point            resumed at                   equal
+A     rans2d       sa     one solve                 tick stage 0 it 35    stage 0, outer iteration 35  yes (60 outer iterations in total; killed: yes)
+B     rans2d       kw     one solve                 tick stage 0 it 20    stage 0, outer iteration 20  yes (40 outer iterations in total; killed: yes)
+C     rans2d_curv  sa     body-force rounds         tick stage 2 it 12    stage 2, outer iteration 12  yes (75 outer iterations in total; killed: yes)
+C2    rans2d_curv  sa     body-force rounds         boundary stage 2      stage 2, start               yes (75 outer iterations in total; killed: yes)
+D     rans2d_curv  kw     body-force rounds         tick stage 2 it 8     stage 2, outer iteration 8   yes (50 outer iterations in total; killed: yes)
+E     rans2d_curv  sa     two phases                tick stage 1 it 15    stage 1, outer iteration 15  yes (60 outer iterations in total; killed: yes)
+F     rans2d_curv  kw     one solve                 tick stage 1 it 10    stage 1, outer iteration 10  yes (25 outer iterations in total; killed: yes)
+all cases bit-identical: yes
