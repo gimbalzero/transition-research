@@ -1192,3 +1192,22 @@ runs are unseen.
 
 **Status.** FROZEN on the judge's acceptance (DERIVATION). The runs start only after that acceptance is recorded,
 each on a helper session, and each log records the commit SHA.
+
+**9.12 step 4 (the wall edge; 2026-12-15 03:21 UTC): the L + G7 edge growth is an energy flux through the window
+bottom in the A7 operator (fp77, decision rule committed before the run).**
+- (a) L alone: max Re = 0.0000 at θ = 0 and π/2, at ξ_min = 0.03, 0.01 and 0.003.
+- (b) The W-Hermitian part of the A7 block D ν D − ν has a positive generalised eigenvalue peaked at ξ_min: +34, +109
+  and +373 at ξ_min = 0.03, 0.01 and 0.003, scaling as 1/ξ_min.
+- (c) The zero-flux (summation-by-parts) form −W⁻¹D^H W ν D − ν is W-negative definite (−4.5e-3), and with it
+  max Re of L + G7 is −0.006 to −0.033 at every ξ_min and angle, peaked in the interior.
+- All three hold, so by the stated rule the fp76 L + G7 growth is the A7 boundary flux. It is a defect of the
+  discrete A7 operator: the conservative form D ν D carries the boundary term −ν f* f′ at ξ_min, which the closed
+  window never sets. It is not physics.
+- **Consequences.**
+  - G7 sits in every a″ and a‴ solve (the Lyapunov operator). The frozen a″ runs carry the defect; their verdict
+    stays as frozen, with the defect disclosed.
+  - The 9.13 freeze is **on hold**. Freezing a‴ with a known numerical defect in a frozen operator would test the
+    defect too.
+  - Owed next: whether the S1 edge growth (fp74/fp76: +6 to +12 at ξ 0.01-0.013) is the same kind of boundary flux.
+    If it is, zero-flux forms of G7 and S1 may make the operator response well-posed. A6 would then be measurable,
+    and the owner's override would not be needed.

@@ -1040,3 +1040,10 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   - The operator response diverges at every angle; both steps agree.
   - Before the divergence (τ ≤ 0.5), m is within 1.3% of g. This is information, not a gate.
 - No well-posed fuller version of A6 exists so far, so a‴ cannot be frozen under the owner's rule. Owner asked.
+
+## 2026-12-15 03:21 UTC: edge growth of L + G7 is a boundary-flux defect of the A7 operator (fp77); 9.13 freeze held
+- The rule was stated before the run, and all three criteria hold.
+  - L alone does not grow.
+  - The A7 block injects energy at ξ_min at a rate ∝ 1/ξ_min.
+  - The zero-flux (SBP) form removes all growth.
+- G7 is in every a″/a‴ solve. The 9.13 freeze is held until the S1 edge growth is checked for the same cause.
