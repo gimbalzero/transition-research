@@ -7,7 +7,7 @@ experiments under one set of written rules.
 
 **If you are reading this from outside the project:** this is unfinished research, published as it is. The
 turbulence project has **not** found the rule it is looking for. What it has is a benchmark, a scoreboard on which
-the best single rule passes about 30% once every value is required to be numerically converged (it read 45% before the numerics audit of 2026-12-13; the standard models pass 21-26%), and a ledger of tested ideas that failed, each with
+the best single rule passes about 30% once every value is required to be numerically converged (it read 45% before the numerics audit of 2026-12-13; the standard models pass about 33-37% once the same care is applied to them, Result 113, provisional: no rule here is ahead of them), and a ledger of tested ideas that failed, each with
 the check that failed it. Nothing here has been reviewed by an outside expert yet
 ([brief for an outside reader](reports/turbmom_ops/external_review_brief.md)). Code is under the
 Apache-2.0 licence and the project's own text and figures under CC BY 4.0, so both may be reused with credit; data
@@ -52,14 +52,60 @@ To cite this work, use [CITATION.cff](CITATION.cff) (the "Cite this repository" 
 **What it does not measure.** It counts outcomes, not understanding: a rule can pass rows for the wrong reason, which is why held-out checks are shown separately and every result is audited. 100% on this benchmark would mean the stated families are covered, not that turbulence is solved.
 <!-- progress:end -->
 
-**Caution on the two reference scores (2026-12-15).** A check of our copies of the two standard models against
-published values ([baseline verification](reports/turbmom_ops/baseline_verification.md)) found that the 21% and 26%
-shown above are biased low by our own numerics and scoring, not by the models: the Spalart–Allmaras boundary-layer
-march has a step error and two of its free-shear solves do not converge, and several converged k-ω cells are counted
-as failed by a stop-test flag. Where published values exist, both codes reproduce their model (within about 1%). The
-report's rough estimate after the fixes is about 30% for k-ω and 32-34% for Spalart–Allmaras, that is, level with or
-above our best rule. No rule of ours should be described as ahead of the standard models until the re-scoring
-(Result 113, in progress) is done.
+**The reference scores above are out of date (2026-12-15).** The block is generated from verified logs and still
+shows the reading before the yardstick was checked. The corrected reading is in the next section; it is provisional
+until its log replay is recorded as PASS, and the block will change then.
+
+### The measuring stick: the two standard models
+
+Every rule here is compared with two models that industry uses every day. Both are *RANS* models: they do not
+compute the eddies, they replace their effect on the mean flow by an extra "eddy" viscosity and solve one or two
+additional equations for it.
+
+| | Spalart–Allmaras (S-A) | Wilcox k-ω (2006 version) |
+|---|---|---|
+| What it solves | one transport equation for the eddy viscosity | two equations: turbulence energy k and a frequency ω |
+| Built for | attached flow over wings and bodies | boundary layers, later extended to free flows |
+| Source | Spalart & Allmaras (1992) | Wilcox (2008), AIAA J. 46(11) |
+
+**Do our copies match the published models?** Yes, where a published value exists
+([baseline verification](reports/turbmom_ops/baseline_verification.md)): flat-plate skin friction against NASA's
+reference codes within 1% (k-ω 0.7%, S-A at a converged step), channel flow within 1.2%, the plane jet and far wake
+within 0.5% (S-A against Bardina et al. 1997, k-ω against Wilcox 2008). One gap is not explained: our k-ω round jet
+is 2.5% below Wilcox's value. Only 8 of the 76 benchmark rows have a published model value to check against.
+
+**How they score here** ([Result 113](reports/turbmom_results/R113.md), judged, provisional). The first scores
+(k-ω 21%, S-A 26%) were biased low by our own numerics and scoring: a step error in the S-A boundary-layer march,
+two S-A free-flow solves that did not converge, and converged k-ω cells counted as failed by a stop-test flag. The
+same audit, by the same rules, was applied to our own rules.
+
+| | Walls (26 rows) | Boundary layers (34) | Jets, wakes, mixing layers (11) | Separated (5) | Score |
+|---|---|---|---|---|---|
+| k-ω 2006 (reference) | 18 | 5 | 7 | 0 | 36.9% |
+| Spalart–Allmaras (reference) | 10 | 19 | 4 | 0 | 32.7% |
+| Stress-length principle (ours) | 20 | 12 | 2 | 0 | 32.6% |
+| Result 61 (ours) | 20 | 7 | 3 | 0 | 31.2% |
+| K2B (ours) | 16 | 2 | 6 | 0 | 30.5% |
+
+How to read it: k-ω reads highest, by about two benchmark cells, and that lead rests on the stop-test re-reading
+and on a new mixing-layer solver whose check was not blind. The other four lie within about two points and cannot
+be ordered; under a stricter reading of one audit rule the principle reads 28.9% and S-A 30.5%. **No rule of ours
+is ahead of the standard models.** Nobody passes a separated-flow row.
+
+**What is already known about where they fail** (the literature's own numbers, growth rate of each flow's width):
+
+| Flow | Measured | S-A (Bardina et al. 1997) | k-ω 1988 (Wilcox 2008) | k-ω 2006 (Wilcox 2008) |
+|---|---|---|---|---|
+| Far wake | 0.320–0.400 | 0.339 | 0.496 | 0.326 |
+| Mixing layer | 0.103–0.120 | 0.109 | 0.141 | 0.096 |
+| Plane jet | 0.100–0.110 | 0.143 | 0.135 | 0.108 |
+| Round jet | 0.086–0.096 | 0.253 | 0.369 | 0.094 |
+
+S-A spreads the round jet nearly three times too fast and the plane jet a third too fast; the 1988 k-ω was worse on
+jets and depended on the turbulence assumed in the free stream, which is why the 2006 version exists. Both rest on
+one eddy viscosity, so neither represents the differences between the normal stresses, and both were tuned flow by
+flow: their constants are fits, not predictions. That is the gap this project is about. A model that scores about
+a third on a benchmark of simple flows is the state of practice, not a mistake in the benchmark.
 
 
 > **Caveat, 2026-12-12.** The wall-jet rows are under re-check: the marching solver's inner iteration does not converge at its default setting, and the scored wall-jet values change when it is made to ([diagnosis](reports/turbmom_ops/walljet_march_convergence.md)). The bar above still uses the old values. It will be recomputed when the re-check is judged, and it may go down. Findings that lean on the wall-jet spreading (the free-shear row of the table below) are open until then. A code inventory of every scored row ([inventory](reports/turbmom_ops/numerics_inventory.md)) also found that the two-grid check behind the bar does not change the grid for 22 of Result 61's 33 run rows, and that marched rows cannot carry the solver-stop flag. Those rows are not known to be wrong, but their convergence has not been tested; an audit of every scored row follows the wall-jet re-check.
@@ -69,7 +115,7 @@ above our best rule. No rule of ours should be described as ahead of the standar
 **No single rule covers the benchmark.** On 2026-12-13 an audit of the numerics (Results 106 and 109) restated the
 bar from 45% to 30%: 19 passes of the rule that led until then, Result 61, were not numerically converged and no
 longer count. Two rules now lead at 30.5% and 28.9% and cannot be told apart; neither is clearly ahead of the standard
-Spalart-Allmaras model (26%). The counts in this paragraph are the ones before the audit; the progress block above is
+Spalart-Allmaras model (26% as first scored; 32.7% after the yardstick check of Result 113, with k-ω at 36.9%: see "The measuring stick" above). The counts in this paragraph are the ones before the audit; the progress block above is
 the current reading. Result 61 is an algebraic mixing length with five constants fixed once:
 
 $$\ell = \kappa\, D\, d\, \tau^{p}\,(r/R)^{q}$$
@@ -141,7 +187,7 @@ Three working rules were added on 2026-12-13:
 | `wildcard` | Free choice of a foundation none of the others uses | active; its separated-flow series ended without a rule |
 | `cleanslate` | No starting hypothesis and no inherited constants: from the Navier–Stokes equations and data only, every textbook assumption is derived or tested before it is used ([assumption ledger](reports/turbmom_ops/lines/cleanslate/ASSUMPTIONS.md)) | benched: its torque check could not be made reliable on the data we hold |
 
-No line has moved the bar upward since the lines were opened. On 2026-12-13 the bar was restated downward, from 45% to 30%, by an audit of the numerics and not by any new rule: the two leading rules (K2B at 30.5% and the Principle at 28.9%) are not distinguishable, and neither is clearly ahead of the standard Spalart-Allmaras model (26%).
+No line has moved the bar upward since the lines were opened. On 2026-12-13 the bar was restated downward, from 45% to 30%, by an audit of the numerics and not by any new rule: the two leading rules (K2B at 30.5% and the Principle at 28.9%) are not distinguishable, and neither is ahead of the standard models. On 2026-12-15 the yardstick itself was checked (Result 113, provisional): with their numerics and scoring corrected the standard models read 36.9% (k-ω) and 32.7% (Spalart-Allmaras), and our rules 30.5-32.6% under the same audit.
 
 - **Two lanes.** A *sketch lane* for quick, time-boxed exploration whose numbers never count, and a *claim lane*
   with the full procedure below. Nothing reaches the scoreboard except through the claim lane.

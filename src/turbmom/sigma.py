@@ -700,7 +700,7 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
           sig0=None, k0=None, w0=None, x0=0.0, dx_frac=0.02, dx_max=None, picard=50, ptol=1e-8,
           remesh=False, record_every=1, kinf=0.0, nutinf_rel=1e-3, const=None, record_x=None,
           stop=None, verbose=False, umin_rel=1e-6, dx_fn=None, alpha=None, l0=None, engulf=False, fe=None, lam=None,
-          diag=False):
+          diag=False, ntinf_rel=3.0):
     """March u (and sigma, or k-omega) from x0 to x_end.
     closure='carried' (Result 53): sigma and the carried length l (alpha; l0 initial length, default
     Result 50's length on u0).
@@ -861,7 +861,7 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
             kk[0] = 0.0
         nut = komega_nut(kk, ww, S)
     elif closure == "sa":
-        ntinf = 3.0 * nu                                      # SA's recommended free-stream nu~ (3-5 nu)
+        ntinf = ntinf_rel * nu                                # SA's recommended free-stream nu~ (3-5 nu); R113 option
         nt = np.maximum(nut.copy(), ntinf)
         if lower == "wall":
             raise ValueError("closure 'sa' in march(): free shear only (no wall distance)")
@@ -1485,3 +1485,83 @@ def mixing_layer_kl(kl, r=0.6, n=2401, L=None, iters=200000, tol=1e-9, Kinf=1e-8
     last = np.array(hist[-10:]) if hist else np.array([S])        # the last 100 iterations
     return dict(S=S, rm=S * dm / (y09 - y01), eta=eta, u=u, K=K, N=N, W=Wd, iters=it + 1, converged=bool(ch < tol),
                 S_last_min=float(last.min()), S_last_max=float(last.max()), res=ch)
+
+
+def mixing_layer_sim(closure, r=0.6, n=2401, L=None, iters=200000, tol=1e-9, Ninf=1e-8, Kinf=1e-10, Winf=1e-2,
+                     dt_fac=0.5, verbose=False):
+    """Result 113, fix F3 (option; nothing calls it by default): the spatial mixing layer (U1 = 1, U2 = r) in
+    similarity form, eta = y/x, in mixing_layer_kl's frame and numerics (uniform grid on [-L, L], L = 1.5 (1 - r)/(1 + r),
+    F = int u d eta with F(0) = 0, first-order upwind eta-advection, pseudo-time implicit in each variable, Dirichlet
+    free-stream values, tanh start, stop test on the change per unit pseudo-time), closed with
+      'sa'      nu~ = U1 x Nt:   u Nt - F Nt' = cb1 |u'| Nt + (1/sig) [ (Nt Nt')' + cb2 Nt'^2 ]      (sa_step; no wall, fv1 = 1)
+      'komega'  k = U1^2 K, omega = (U1/x) W (Wilcox 2006, komega_step: limiter, cross diffusion; f_beta = 1, planar):
+                -F K' = N u'^2 - b* K W + (s* (K/W) K')',
+                -u W - F W' = a (W/W~) u'^2 - b0 W^2 + (s (K/W) W')' + (sd/W) max(K' W', 0),   N = K/W~.
+    Momentum -F u' = (N u')'.  Returns S = (Uc/Us)(eta09 - eta01) (the scorecard's unit), r_m, and S_B: the width
+    between (U/U1)^2 = 0.9 and 0.1 (Bardina et al. 1997; meaningful at r = 0)."""
+    if closure not in ("sa", "komega"):
+        raise ValueError(closure)
+    L = 1.5 * (1 - r) / (1 + r) if L is None else L
+    eta = np.linspace(-L, L, n); h = eta[1] - eta[0]
+    u = r + (1 - r) * 0.5 * (1 + np.tanh(eta / (0.08 * L)))
+    du = np.gradient(u, h)
+    m = np.ones(n); i0 = n // 2; hist = []
+    if closure == "sa":
+        Nt = np.maximum((0.2 * L) ** 2 * 0.1 * np.abs(du), Ninf)
+    else:
+        K = np.maximum(0.1 * (0.2 * L * du) ** 2, Kinf)
+        W = np.maximum(np.abs(du) / np.sqrt(KW06["bstar"]), Winf)
+    iters = _num.cap("sigma.mixing_layer_sim", iters)
+    lr = _num.loop("sigma.mixing_layer_sim", iters, tol, n_y=n, y1=float(h), closure=closure)
+    ch = np.inf
+    for it in range(iters):
+        F = np.concatenate([[0.0], np.cumsum(0.5 * (u[1:] + u[:-1]) * h)])
+        F -= F[i0]
+        du = np.gradient(u, h)
+        N = Nt.copy() if closure == "sa" else komega_nut(K, W, du)
+        decay = SA["cb1"] * float(np.max(np.abs(du))) if closure == "sa" else KW06["bstar"] * float(W.max())
+        dt = dt_fac / (decay + float(np.max(np.abs(du))) + 1e-12)
+        cw, ce = upwind(-F, eta)
+        aw, ae = diff_coeffs(eta, m, N)
+        di = 1 / dt + aw + ae + cw + ce
+        lo_ = -(aw + cw); up_ = -(ae + ce); rhs = u / dt
+        di[0], up_[0], rhs[0] = 1.0, 0.0, r
+        di[-1], lo_[-1], rhs[-1] = 1.0, 0.0, 1.0
+        un = tri(lo_, di, up_, rhs)
+        dun = np.gradient(un, h)
+        if closure == "sa":
+            Ntn = np.maximum(sa_step(eta, m, Nt, dun, 0.0, (1 / dt + np.maximum(un, 0.0), cw, ce, Nt / dt - np.minimum(un, 0.0) * Nt),
+                                     "stream", "stream", ntinf=Ninf), Ninf)
+            ct = float(np.max(np.abs(Ntn - Nt))) / float(Ntn.max())
+            Nt = Ntn
+        else:
+            Kn, Wn = komega_step(eta, m, K, W, dun, 0.0, (1 / dt, cw, ce, K / dt), (1 / dt, cw, ce, W / dt + un * W),
+                                 "stream", "stream", kinf=Kinf, winf=Winf)
+            Kn = np.maximum(Kn, Kinf); Wn = np.maximum(Wn, Winf)
+            ct = max(float(np.max(np.abs(Kn - K))) / float(Kn.max()), float(np.max(np.abs(Wn - W))) / float(Wn.max()))
+            K, W = Kn, Wn
+        ch = max(float(np.max(np.abs(un - u))) / (1 - r), ct) / dt
+        u = un
+        if it % 10 == 0 or lr is not None:
+            g_ = (u - r) / (1 - r)
+            s_ = (0.5 * (1 + r) / (1 - r)) * float(np.interp(0.9, g_, eta) - np.interp(0.1, g_, eta))
+            if lr is not None:
+                lr.value(s_)
+            if it % 10 == 0:
+                hist.append(s_)
+                if verbose and it % 2000 == 0:
+                    print(it, s_, ch, dt)
+        if ch < tol:
+            break
+    if lr is not None:
+        lr.end(it + 1, not bool(ch < tol)); lr.done()
+    g_ = (u - r) / (1 - r)
+    y01, y09 = float(np.interp(0.1, g_, eta)), float(np.interp(0.9, g_, eta))
+    S = 0.5 * (1 + r) / (1 - r) * (y09 - y01)
+    dm = float(np.trapezoid(g_ * (1 - g_), eta))
+    last = np.array(hist[-10:]) if hist else np.array([S])        # 10 stored samples = the last 100 iterations
+    SB = float(np.interp(np.sqrt(0.9), u, eta) - np.interp(np.sqrt(0.1), u, eta)) if r == 0 else float("nan")
+    out = dict(S=S, rm=S * dm / (y09 - y01), S_B=SB, eta=eta, u=u, N=N, iters=it + 1, converged=bool(ch < tol),
+               S_last_min=float(last.min()), S_last_max=float(last.max()), res=float(ch))
+    out.update(dict(Nt=Nt) if closure == "sa" else dict(K=K, W=W))
+    return out
