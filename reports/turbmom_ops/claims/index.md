@@ -14,6 +14,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D52](D52.json) | partial: missing E4-E6 and the corrected E5 (nu_t diverges at the channel centre); section 5.4 (which assumption the data contradict: A3 by about 50%, A1 by 10-26%); the withdrawn sigma_k bounds | 0 | 4 | 0 | 1 | 6 | 1 | 0 / 0 / 0 |
 | [D53](D53.json) | partial: missing the s2 readings for delta_omega and theta_ml; the (g1, g2, g4) curvature joint matches (delta/R estimate unvalidated); the single-group and age readings; the marginal readings and the per-reading bias tolerances (section 4); the pressure-gradient joint test, which could not be scored | 0 | 3 | 3 | 0 | 3 | 2 | 0 / 0 / 0 |
 | [D54](D54.json) | partial: missing the membership table of section 3 (paper only); the M2/M3 verdict lines and the reported pipe/boundary-layer rows (in the log, not listed as claims); judge review | 0 | 6 | 1 | 1 | 4 | 3 | 0 / 0 / 0 |
+| [D55](D55.json) | partial: missing sections 5.2-5.5 rest on screen-grade magnitudes and are stated here only in words (conditional, paper); E3's range argument and E6's estimate are paper; judge review | 0 | 8 | 0 | 3 | 3 | 2 | 0 / 0 / 0 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -84,6 +85,27 @@ lemmas. Read the `paper` column and the coverage column first.
 | D54.O1 | observation |  | yes | At matched (Sk/eps within 5%, P/eps within 0.05) the Couette/channel N/k ratio on the counted blind HO2000 pairs is 1.48-1.53. |
 | D54.O2 | observation |  | yes | Couette-Couette controls at matched (Sk/eps, P/eps): rho 0.94-0.98 (box 20pi/100pi and Re_tau 500/2000). |
 | D54.O3 | observation |  | yes | E6 identity on the data: max relative residual of -uv/k - (P/eps)/sigma over all band points is at round-off. |
+
+## D55
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D55.E1 | exact | symbolic | yes | E1: in the Principle's mixing-length similarity problem f'^2 = S w / Lambda^2, so l -> a l maps a solution to a solution with S -> a^2 S (the edge is a shape functional). |
+| D55.E3 | exact | paper | no | E3: a length modulation g(mu) that leaves every parallel row bit-identical equals 1 on every value of mu realised in a parallel row; for mu = l /d_y/S// / /S/ the parallel rows realise all of [0, inf), so g = 1 identically. |
+| D55.E4a | exact | symbolic | yes | E4a: Q = 0 in every parallel flow U(y), V = 0. |
+| D55.E4b | exact | symbolic | yes | E4b: for any planar layer U = F(eta), eta = (y - a x)/(s x), with V from continuity (the self-similar mixing layer at any velocity ratio), Q = 0: the mean deformation is exactly simple shear. |
+| D55.E4c | exact | symbolic | yes | E4c: in the far small-deficit plane wake Q/U_y^2 = (b/x)^2 f (xi f' - f)/(4 f'^2), an x-independent shape times (b/x)^2, which tends to 0 at small deficit. |
+| D55.E4d | exact | symbolic | yes | E4d: in a defect layer U = U_e - u_tau F(y/delta), delta = D x^n (u_tau constant), Q/U_y^2 = delta'^2 H (1 - n)/(n F'), H' = eta F'. |
+| D55.E4e_plane | exact | symbolic | yes | E4e: in the self-similar plane jet Q/U_y^2 = S^2 (-F f' - f^2)/(4 f'^2), F' = f (x-independent shape times S^2). |
+| D55.E4e_round | exact | symbolic | yes | E4e: in the self-similar round jet (hoop strain included) Q/U_r^2 = S^2 R(xi) with R x-independent, as printed. |
+| D55.E5 | exact | symbolic | yes | E5: in the plane jet the Lagrangian shear rate m = (D U_y/Dt)/U_y^2 = S (-F f'' - 3 f f')/(2 f'^2), x-independent; in the far wake m = S_w (xi f'' + 2 f')/f'^2 to leading order in u_s/U_inf. |
+| D55.E6 | exact | paper | no | E6: the normal-stress term vanishes in every parallel flow and in the small-deficit wake, and does not vanish in the marched boundary layer (von Karman integral term d/dx int n dy). |
+| D55.O1 | observation |  | yes | GW76 plane jet (SHL31): (u'^2 - v'^2)/U_c^2 on the axis read from the committed profiles. |
+| D55.O2 | observation |  | yes | HCG 1994 LDA round jet: half-width eta = r/(x - x0) at U/U_c = 1/2 from the committed fits. |
+| D55.A62 | assumption |  | no | A62 (#62): the measured normal-stress profiles give n for the Principle's jets as they stand. |
+| D55.A63 | assumption |  | no | A63 (#63): frozen-shape first-order response of the Principle's similarity problem to the added source (untested shortcut). |
+| D55.A64 | assumption |  | no | A64 (#64): the class examined, l -> l g(mu) with mu one of q, the Lagrangian shear rate, or a measure not identically zero in parallel flow; g monotone; one constant set. |
+| D55.C1 | conditional | paper | no | C1 (sections 5.2-5.5): no member of the A64 class, with or without the exact normal-stress term, brings the plane jet into its band while keeping the wake, ordering the round and plane jets correctly and leaving the wall rows unchanged; the magnitudes behind this are screen-grade and are given in the entry, not here. |
 
 ## wake_proof
 

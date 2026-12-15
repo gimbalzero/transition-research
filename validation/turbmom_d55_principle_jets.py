@@ -104,7 +104,7 @@ def report(tag, Uz, Vz, ex, ey, scale):
     cont = sp.simplify(Ux + Vy)
     Q = sp.simplify(-(Ux**2) - Uy * Vx)
     R = sp.simplify(Q / Uy**2 / scale)
-    print(f"{tag}: continuity residual {cont};  Q/U_y^2 / ({scale}) = {R};  depends on x: {sp.diff(R, x) != 0}")
+    print(f"{tag}: continuity residual {cont};  Q/U_y^2 / ({scale}) = {R};  independent of x: {sp.simplify(sp.diff(R, x)) == 0}")
     return cont, Q, R
 
 
@@ -151,7 +151,7 @@ Vor = Vr_ / (e * Sj * x)
 cont_r = sp.simplify(Uxr + Vrr + Vor)
 Q3 = -sp.Rational(1, 2) * (Uxr**2 + 2 * Urr * Vxr + Vrr**2 + Vor**2)
 Rr = sp.simplify(Q3 / Urr**2 / Sj**2)
-print(f"2e round jet: continuity residual {cont_r};  Q/U_r^2 / (S^2) = {Rr};  depends on x: {sp.diff(Rr, x) != 0}")
+print(f"2e round jet: continuity residual {cont_r};  Q/U_r^2 / (S^2) = {Rr};  independent of x: {sp.simplify(sp.diff(Rr, x)) == 0}")
 print("2e axis: f'(0) = 0 so U_y = 0 while U_x = -u_c/(2x) (plane), -u_c/x (round), and the vorticity is 0: q = 1")
 print("   (with q = (S:S - W:W)/(S:S + W:W) = -2Q/(S:S + W:W); parallel shear q = 0, pure strain q = 1)")
 
@@ -160,7 +160,7 @@ print("   (with q = (S:S - W:W)/(S:S + W:W) = -2Q/(S:S + W:W); parallel shear q 
 UyJ = De(ucp * f0) * ey_j
 mJ = sp.simplify((ucp * f0 * (sp.diff(UyJ, x) + De(UyJ) * ex_j) + ucp * Sj * (e * f0 - G0 / 2) * De(UyJ) * ey_j)
                  / UyJ**2)
-print(f"2g plane jet: m / S = {sp.simplify(mJ / Sj)};  depends on x: {sp.diff(sp.simplify(mJ / Sj), x) != 0}")
+print(f"2g plane jet: m / S = {sp.simplify(mJ / Sj)};  independent of x: {sp.simplify(sp.diff(mJ / Sj, x)) == 0}")
 UyW = De(Uinf - us * f0) * ey_w
 VW = -(us * b / (2 * x)) * e * f0
 mW = (Uinf - us * f0) * (sp.diff(UyW, x) + De(UyW) * ex_w) + VW * De(UyW) * ey_w

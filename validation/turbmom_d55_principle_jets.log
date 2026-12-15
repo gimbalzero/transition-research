@@ -18,15 +18,15 @@ E1c ... relative to the r = 0.6 mixing layer's: 1.306
 PART 2  exact (sympy): second invariant Q = -(1/2) tr(A^2) of the mean velocity gradient A
 ====================================================================================================
 2a parallel U(y), V = 0: continuity 0  Q = 0
-2b mixing-layer kinematics U = f(eta): continuity residual 0;  Q/U_y^2 / (1) = 0;  depends on x: False
+2b mixing-layer kinematics U = f(eta): continuity residual 0;  Q/U_y^2 / (1) = 0;  independent of x: True
 2b Q = 0
-2c far wake (scale (b/x)^2): continuity residual 0;  Q/U_y^2 / (B**2/x) = f0*(e*f1 - f0)/(4*f1**2);  depends on x: False
-2d defect layer delta = D x^n (scale delta'^2): continuity residual 0;  Q/U_y^2 / (D**2*n**2*x**(2*n)/x**2) = H0*(1 - n)/(f1*n);  depends on x: False
-2e plane jet (scale S^2): continuity residual 0;  Q/U_y^2 / (S**2) = (-G0*f1 - f0**2)/(4*f1**2);  depends on x: False
-2e round jet: continuity residual 0;  Q/U_r^2 / (S^2) = (-I0**2 - I0*e**3*f1 + I0*e**2*f0 - e**4*f0**2)/(e**4*f1**2);  depends on x: False
+2c far wake (scale (b/x)^2): continuity residual 0;  Q/U_y^2 / (B**2/x) = f0*(e*f1 - f0)/(4*f1**2);  independent of x: True
+2d defect layer delta = D x^n (scale delta'^2): continuity residual 0;  Q/U_y^2 / (D**2*n**2*x**(2*n)/x**2) = H0*(1 - n)/(f1*n);  independent of x: True
+2e plane jet (scale S^2): continuity residual 0;  Q/U_y^2 / (S**2) = (-G0*f1 - f0**2)/(4*f1**2);  independent of x: True
+2e round jet: continuity residual 0;  Q/U_r^2 / (S^2) = (-I0**2 - I0*e**3*f1 + I0*e**2*f0 - e**4*f0**2)/(e**4*f1**2);  independent of x: True
 2e axis: f'(0) = 0 so U_y = 0 while U_x = -u_c/(2x) (plane), -u_c/x (round), and the vorticity is 0: q = 1
    (with q = (S:S - W:W)/(S:S + W:W) = -2Q/(S:S + W:W); parallel shear q = 0, pure strain q = 1)
-2g plane jet: m / S = (-G0*f2 - 3*f0*f1)/(2*f1**2);  depends on x: False
+2g plane jet: m / S = (-G0*f2 - 3*f0*f1)/(2*f1**2);  independent of x: True
 2g far wake (leading order in u_s/U_inf): m / S_w = (e*f2 + 2*f1)/f1**2
 2f irrotational stream with U_e' != 0: W:W = 0, S:S = 2 U_e'^2 (planar) > 0  ->  q = 1 exactly
 

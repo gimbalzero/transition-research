@@ -88,3 +88,11 @@ is used.
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
 | 61 | Stress anisotropy in parallel shear is local in (Sk/ε, P/ε[, Re_t]) | Local equilibrium of the stress budget | D54, seven approximate M2 matches | Transport, wall distance or nonlocal terms could matter. Three miss 2F and M3 has no matches. | PARTIAL, unresolved |
+
+### D55
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 62 | The measured normal-stress profiles give n = u² − v² (planar) or u² − v² + ∫_r^∞ (v² − w²)/r′ dr′ (round) in units of U_c² for the Principle's jets, as they stand | n enters an exact term of the momentum equation; the Principle does not supply it | GW76 (SHL31), Stanley et al. 2002 DNS, HCG 1994 LDA (D55 §5.4) | The plane-jet sources disagree by the whole size of the effect: S_new/S is 0.87 (GW76), 1.00 (DNS) and 0.935 (DNS with v′ × 0.8) | used in a screen only; unresolved |
+| 63 | Frozen-shape first-order response of the Principle's similarity problem to an added momentum source: S_new/S = [∫₀¹√w/Λ / ∫₀¹√(w + ξ n̂)/Λ]² | the f(1) = ½ shooting condition of the mixing-length problem | none (untested shortcut) | The shape's own response is neglected. D55 F1 (a ten-minute solve with `ns`) measures it | **untested**; nothing frozen on it |
+| 64 | A local, objective modulation of the Principle that is bit-identical on parallel flows has the form l → l g(μ), with μ one of q (flow type), m̂ (Lagrangian shear rate) or a measure not identically zero in parallel flow, and g monotone, with one constant set | E3 of D55: only quantities that vanish identically in parallel flow are free | D55 §5.1–5.3: parallel rows force g ≡ 1 for measures like l\|∂_y\|S\|\|/\|S\|. With q the round/plane ordering is wrong and the gain needed is 140–220, which cuts APG outer layers. With m̂ the wake is cut at least as much as the jet (screen-grade magnitudes, exact kinematics) | Non-local μ and transported states are outside the class | **class examined: NEGATIVE (scoped)** |

@@ -5745,3 +5745,229 @@ REFUTED.
 ### Coordinator review of 83db171
 
 Both reviews are SOUND WITH LIMITS. The frozen test remains PARTIAL. The exact equality refers to identical inputs in aligned axes. The empirical implication in the opening statement is conditional on T1–T5. No blanket exclusion follows from approximate matching. HO2000 budget and mean samples may differ. A physical low-Re cause of the floor has not been isolated. E8's empirical constants are illustrative. The interval forecast is heuristic. The coordinator had seen the entry-exam reading, so blindness applies at most to the isolated runner.
+
+## D55 (2026-12-15). What does the Principle lack in free shear, and can one rule that leaves every parallel wall flow bit-identical carry it? Status: NEGATIVE (scoped, paper and committed data; no solver run on any law). Draft, research session `claude/principle-jets-derivation`; not yet reviewed by the judge. Within the class examined (the Principle plus the exact normal-stress term, with its length modulated by one function of one local measure of the mean flow, one constant set), no member brings the plane jet into its band while keeping the wake, ordering the two jets correctly and leaving the wall rows unchanged. The physics the Principle lacks is the jet's response to its own streamwise decay. Every local signal of that decay is either shared with the wake or of order S² in the jet's bulk; the exact normal-stress term is local and absent from the wake, but it is worth 0–13% of the plane jet's rate against the 39–45% needed (screen-grade). Nothing frozen; no law proposed.
+
+### 1. Question and literature
+
+The Principle's free-shear branch (`src/turbmom/sigma.py`, `similarity`, closure `"principle"`; Result 18; D44 for
+Result 61) is a mixing length l = κ H(b₋, b₊) (r/r_b)^q, with H the harmonic mean of the distances to the two edges
+(the mirror edge across the axis for jets and wakes) and each edge at c × the 1% point. ν_t = l²|∂U/∂y|. On the
+corrected scorecard (`validation/turbmom_scorecard_k.log`) it gives plane jet 0.1814 (band 0.100–0.110), round jet
+0.1239 (0.086–0.102), plane wake 0.0695 (0.060–0.105, pass), mixing layers r = 0 0.0769 (pass) and r = 0.6, 0.9 0.0580
+(0.06–0.11, just low). The question is what physics it lacks in free shear, and whether one rule with one constant
+set can supply it while every parallel wall flow stays bit-identical and no wall row changes.
+
+Literature (prior-art report `reports/turbmom_ops/prior_art_reports/principle_jet_fix_before.md`, N2; also
+`extra_strain_sensitivity.md`, `round_plane_class_statement.md`, `wildcard_wake_jet_bound.md`):
+- A single mixing-length constant does not serve the wake and the jets (Prandtl, Schlichting; N0).
+- The round/plane anomaly has a published local fix that vanishes in planar flows: Pope's vortex-stretching
+  invariant χ (1978). No local fix of the plane jet relative to the wake was found.
+- Self-preserving shear layers have flow-dependent constant anisotropy (Eisfeld 2019). Eisfeld conjectures that
+  this needs per-flow calibration.
+- Flow-type (strain/rotation) corrections such as Kato-Launder (production ν_t S Ω) are published. The agent found
+  no spreading-rate test of them on canonical free shear.
+- No algebraic (transport-free) closure with one constant set was found published to pass walls, both jets, the wake
+  and the mixing layer.
+
+In this repository:
+- Result 18 already gave the length factors (plane jet 0.76, round 0.87, wake 1.04–1.2, mixing layer about 1).
+- D17b and D46: the far wake is the temporal plane jet, and every local frame-independent closure gives the two the
+  same rate.
+- D19 and Result 91: the normal-stress term is the one exact omission between the temporal and the spatial jet.
+- D17a: the streamwise strain has the wrong sign and size. Its D16 data check is closed.
+- D45, D48, D51: class bounds for local similarity closures scaled on U_s and y½.
+- Result 41: a streamline relaxation fixes the jets as a class but not the wake/jet ratio.
+
+### 2. Governing equations
+
+Thin shear layer at high Reynolds number, constant pressure, statistically stationary. The streamwise momentum
+equation keeps the normal stresses (Result 91's implementation note):
+
+    U ∂U/∂x + V ∂U/∂y = −∂n/∂x + (1/r^j) ∂(r^j τ)/∂y,    ∂U/∂x + (1/r^j) ∂(r^j V)/∂y = 0,
+
+where τ = −⟨u′v′⟩, j = 0 (planar) or 1 (axisymmetric, y = r), and n = u² − v² (planar) or u² − v² + ∫_r^∞ (v² − w²)/r′ dr′
+(round). The Principle closes τ = l²|∂U/∂y| ∂U/∂y and drops n. The mean velocity gradient A = ∇U has the second
+invariant Q = −½ tr(A²) = ½(Ω:Ω − S:S). Its normalised form is q = (S:S − Ω:Ω)/(S:S + Ω:Ω): q = 0 for simple shear,
+1 for pure strain and −1 for pure rotation. In axisymmetric flow S:S contains the hoop strain (V/r)². The Lagrangian
+rate of the shear magnitude is m̂ = (D|∂U/∂y|/Dt)/(∂U/∂y)², with D/Dt = U∂_x + V∂_y.
+
+### 3. Exact consequences (each checked in `validation/turbmom_d55_principle_jets.log`)
+
+**E1 (scaling, Result 18).** In every self-similar row of the Principle, f′² = S w/Λ² with w the flow's momentum
+factor, and the edge is a functional of the shape only. So l → a l gives S → a² S exactly (sympy residual 0). The
+factor a each row needs, from the Principle's logged values:
+
+| Row | Principle S | Band | a needed |
+|---|---|---|---|
+| plane jet | 0.1814 | 0.100–0.110 | 0.742–0.779 |
+| round jet | 0.1239 | 0.086–0.102 | 0.833–0.907 |
+| plane wake | 0.0695 | 0.060–0.105 | 0.929–1.229 |
+| mixing layer r = 0 | 0.0769 | 0.06–0.11 | 0.883–1.196 |
+| mixing layer r = 0.6, 0.9 | 0.0580 | 0.06–0.11 | 1.017–1.377 |
+
+A uniform factor per row is a summary, not a constraint on the shape. Read that way, the plane jet's length must fall
+by at least 1.193 relative to the wake's, and by 1.306 relative to the r = 0.6 mixing layer's.
+
+**E2 (where the miss is; D17b, D46).** The far small-deficit wake is the temporal plane jet. The Principle passes
+the wake, so its whole plane-jet miss lies in the step from the temporal to the spatial jet. Between the two, the
+governing equations differ in exactly two places: θ, the advection of the jet's momentum by its own non-uniform
+velocity (D45 E2), and the normal-stress term ∂n/∂x, which is zero in temporal flows and in the small-deficit wake
+(D19). The Principle's equations already contain θ. Of the two, the Principle lacks only n. Everything else it lacks
+is in its closure, that is, in how the stress responds to the step.
+
+**E3 (what bit-identity on parallel flows allows).** A modification acts only through quantities that differ from
+their parallel-flow values. Take a modification of the Principle's length l → l g(μ), with μ one local
+dimensionless measure. If μ is not identically zero in parallel flow, every value of μ that some parallel row
+realises forces g = 1 there. For example, the scored parallel rows realise every value of μ = l|∂_y|∂U/∂y||/|∂U/∂y|
+in [0, ∞): about κ in log layers, → ∞ on channel and pipe centrelines where the shear vanishes linearly, → 0 at the
+Couette centre where the shear is flat and non-zero, with continuous values between. So bit-identity forces g ≡ 1 for
+this μ (paper). The modifications that remain free are those built on quantities that vanish identically in parallel
+flow: ∂/∂x and V, through q, m̂, the material acceleration and n.
+
+**E4 (kinematics of q; sympy).**
+
+| Flow | Q/(∂U/∂y)² (sympy) | Reading |
+|---|---|---|
+| (a) parallel flow U(y), V = 0 | Q = 0 | |
+| (b) any planar layer U = F(η), η = (y − a x)/(s x), V from continuity (the self-similar mixing layer at any velocity ratio) | Q = 0 for every F | exact simple shear: the flow is conical, with U constant along rays |
+| (c) far small-deficit plane wake | (b/x)² f(ξf′ − f)/(4f′²) | b/x = 2 S_w u_s/U_∞ → 0 at small deficit |
+| (d) defect layer U = U_e − u_τ F(y/δ), δ ∝ xⁿ (boundary-layer outer region, u_τ held constant) | δ′² H(1 − n)/(n F′), H′ = ηF′ | O(δ′²) |
+| (e) plane jet | S² · (−F f′ − f²)/(4f′²), F′ = f | O(S²) in the bulk |
+| (e) round jet | S² · (−I² − I ξ³f′ + I ξ² f − ξ⁴f²)/(ξ⁴f′²), I′ = ξ f | O(S²) in the bulk |
+| (e) axis of either jet | f′(0) = 0, so ∂U/∂y = 0 and the vorticity vanishes while ∂U/∂x ≠ 0 | q = 1, pure strain |
+| (f) irrotational stream with U_e′ ≠ 0 (the outer edge of a layer under a pressure gradient) | Ω = 0, S ≠ 0 | q = 1 |
+
+So in thin layers q departs from simple shear by O(δ′²), with δ′ the geometric spreading rate. The exceptions are a
+core of width O(S) on a jet axis and the edge of a layer under a pressure gradient, both pure strain. The mixing
+layer is simple shear exactly, and the far wake asymptotically.
+
+**E5 (Lagrangian measure; sympy).** Plane jet: m/S = (−F f″ − 3 f f′)/(2f′²), with m = (D ∂_yU/Dt)/(∂_yU)². Far
+wake, to leading order in u_s/U_∞: m/S_w = (ξ f″ + 2 f′)/f′². Both are O(S), and neither depends on x.
+
+**E6 (normal-stress term).** n is zero in every parallel flow and in the small-deficit wake. It is not zero in the
+marched boundary layer. There the von Kármán integral gains (1/U_e²) d/dx ∫ n dy ≈ ∫(n/u_τ²) dη · δ′ · (C_f/2), about
+1–2% of the friction term in ZPG, with ∫(n/u_τ²) dη ≈ 1–1.2 from the usual outer stress levels (paper estimate,
+screen-grade). It is larger in adverse gradient. So even this exact term is not bit-identical on marched wall rows.
+Its share there was absorbed into the Principle's boundary-layer calibration (c).
+
+### 4. Closure assumptions (ledger #62–#64, added to `discriminator/assumptions.md`)
+
+| ID | Statement | Physics | Where it should fail |
+|---|---|---|---|
+| A62 (#62) | The measured normal-stress profiles (GW76 plane jet, SHL31; Stanley et al. 2002 DNS; HCG 1994 LDA round jet) give n for the Principle's jets in units of U_c², as they stand | n is a data input to an exact term; the closure does not supply it | the three plane-jet sources disagree by the full size of the effect (§5.4) |
+| A63 | Frozen-shape first-order response: with n added, S_new/S = [∫₀¹ √w/Λ dξ / ∫₀¹ √(w + ξ n̂)/Λ dξ]², with the measured mean profile for w | the f(½) = 1 shooting condition of the mixing-length problem | the shape's own response to n is neglected; untested against a solved state (lessons 2026-12-15: an untested shortcut, so nothing below is frozen on it) |
+| A64 | The class examined: l → l g(μ) with μ one of q, m̂, or a measure not identically zero in parallel flow; g one function, monotone in μ, one constant set for every row | the class any local, objective, parallel-bit-identical modulation of the Principle falls into | a non-local μ (a functional of the layer) or a transported state is outside it, by construction |
+
+No constant is calibrated in this entry.
+
+### 5. Derived results
+
+**5.1 Measures not zero in parallel flow are excluded** (E3): g ≡ 1 on the values parallel rows realise. Every
+quantity that is a function of the Principle's own local state (l, |∂U/∂y| and their y-derivatives) falls here.
+
+**5.2 The flow-type measure q.** On the closed-form shapes (sech² plane jet, HCG round-jet fit; screen-grade numbers
+from part 3 of the log):
+- (i) In the plane jet's bulk q is tiny and changes sign. At S 0.105 it is 3.3·10⁻² at ξ 0.25, 6·10⁻³ at 0.5, −5·10⁻⁵
+  at 0.75 (the stress peak) and −3.5·10⁻³ at 1. The pure-strain core (q > ½) has width ξ_c = 0.46 S (plane) and
+  0.74 S (round).
+- (ii) Ordering. At their measured rates the round jet's q exceeds the plane jet's by a factor of 2–3 at ξ 0.25–0.5,
+  and is 5·10⁻³ against ≈ 0 at 0.75.
+  Stress-weighted over 0.2–1.5 it is 9.7·10⁻³ against 1.2·10⁻³. But the round jet needs the smaller cut (a 0.83–0.91
+  against 0.74–0.78). Any g that is non-increasing in q therefore cuts the round jet more than the plane jet: the
+  wrong order.
+- (iii) Gain. After the normal-stress term the plane jet still needs a 0.74–0.84 (§5.4). With l → l(1 − Mq), the
+  stress-weighted q needs M ≈ 140–220. The outer region of an adverse-gradient boundary layer has q ≈ 10⁻³–2·10⁻² at
+  η 0.3–0.95 (β 1–2, Coles profile, screen-grade), and q = 1 exactly at its edge (E4 f). That gain removes 11% to all
+  of the outer length there, so the APG wall rows (L4) change. In ZPG (q ≲ 3.5·10⁻⁴) it removes 3.5–8% at η 0.8–0.95.
+- (iv) A core-only g, acting where q = O(1), cannot do it either. The measured deficit is in the bulk:
+  `validation/turbmom_jet_profiles.log` gives measured/Principle mixing length 0.65, 0.46, 0.43, 0.47 and 0.53 at
+  ξ 0.4–1.3, against 1.10 at ξ 0.2.
+
+**5.3 The Lagrangian measure m̂.** At matched measured rates, m̂ = (D|∂_yU|/Dt)/(∂_yU)² is −0.54, −0.26, −0.15 and
+−0.08 in the plane jet (S 0.105) at ξ 0.25, 0.5, 0.75 and 1. In the far wake (S_w 0.075) it is −0.66, −0.34, −0.24
+and −0.18 (screen-grade). The shear magnitude decays along the path in both flows, and at least as fast in the wake
+at every ξ ≤ 1. So a g monotone in m̂ cuts the wake at least as much as the plane jet and cannot raise S_wake/S_jet.
+This is the kinematic reason for Result 41's finding (relaxation along the mean flow fixes jets as a class, not the
+ratio) and D19's equal ages (0.54 against 0.55). The family is already on the ruled-out list as the streamline lag.
+
+**5.4 The exact term n (screen-grade, under A62 and A63).**
+- Plane jet. n̂ = (u′² − v′²)/U_c² is 0.031, 0.051 and 0.060 at ξ 0, 0.5 and 1 for GW76. The Stanley et al. DNS gives
+  about 0 (u′ ≈ v′). With the authors' own 20% reduction of v′ it gives 0.020–0.024. So S_new/S is 0.865–0.870 (GW76),
+  1.00 (DNS) and 0.935 (DNS, v′ × 0.8), for three Λ shapes (uniform, and κH with x_e 1.86 or 2.58). The Principle
+  moves to 0.157–0.182 against 0.100–0.110.
+- Round jet. With the HCG LDA n (including the ∫(v² − w²)/r term), S_new/S is 0.916–0.921, and the Principle moves
+  to 0.1135–0.1142 against 0.086–0.102.
+- The term separates the jets from the wake (zero there) and is zero in parallel flow, but it is too small for
+  either jet. The plane jet's residual factor after it is a 0.742–0.837. The measured anisotropy is uncertain by
+  the term's whole size.
+- Result 91's k-width numbers, −10.7% plane and −18.8% round, are of the same order; the round jet's larger share
+  there comes from the k-model's broad k profile.
+
+**5.5 Combinations.** n plus g(q) keeps q's ordering defect (ii) and its gain (iii). n plus g(m̂) keeps the
+wake ≥ jet defect of 5.3. n alone stops at 0.157–0.182. So no member of the A64 class with n added passes the plane
+jet with the wake, orders the jets and leaves the wall rows unchanged. Each part of this rests on screen-grade
+magnitudes (5.2 ii–iv, 5.3, 5.4) and on exact kinematics (E3–E5).
+
+**5.6 What the Principle lacks.** The plane jet may carry at most about 0.70 of the wake's stress per unit
+l²(∂U/∂y)² ((0.779/0.929)², E1). At its stress peak, though, its mean deformation is simple shear to 10⁻⁴ (E4), and its Lagrangian history
+signal is no stronger than the wake's (5.3). The missing ingredient is therefore not a property of the point: it is
+a property of the layer, namely how the turbulence responds to the momentum advection θ of the spatial jet. D45 §8
+already names what any rule passing the wake/jet row must carry: a functional of the layer, with c_w/c_j > 1.09.
+Result 61's entrainment front is one such functional. It passes the plane jet (0.1052 in
+`turbmom_scorecard_k_r61.log`) but misses the round jet and the mixing layers (D44). R4 admits a declared non-local
+quantity. A rule of that kind is outside this entry's class.
+
+Calibrated constants: none. Exact statements: E1–E5. Paper statements: E3's range argument and E6's estimate.
+
+### 6. Prediction (what would prove the statement wrong)
+
+No law is proposed, so there is no blind number. The statement is falsified by any of the following:
+- **(F1)** The Principle solved with the measured n imposed as a fixed source in its similarity shooting
+  (`sigma._shoot_f` `ns` = ξ n̂_meas) giving a plane jet ≤ 0.125. That would mean the frozen-shape response A63 is too
+  small by a factor of about 2. This is an assumption test of A63, not a law test: run it before anyone relies on 5.4.
+- **(F2)** A member of the A64 class, with one constant set, that keeps the round jet's cut at or below the plane
+  jet's (contradicting 5.2 ii) or raises S_wake/S_jet (contradicting 5.3).
+- **(F3)** Data. A spatial plane jet whose bulk mixing-length deficit relative to the Principle sits in the core
+  ξ < 0.1 (contradicting 5.2 iv), or whose bulk q exceeds the APG outer-layer q by more than a decade.
+
+Uncertainties, kept apart:
+- prediction uncertainty: A63 untested; the anisotropy source alone spans the term's 0–13% (5.4);
+- measurement spread: the bands as above, and n across GW76, the DNS and the corrected DNS;
+- numerical error: none from a solver (sympy residuals exact; the quadratures change by < 10⁻³ between the Λ
+  shapes).
+
+### 7. SEEN
+
+- `validation/turbmom_scorecard_k.log` and `turbmom_scorecard_k_r61.log` (Principle and R61 free-shear rows);
+  `validation/turbmom_jet_profiles.log` (measured against Principle mixing length);
+- `data/free_shear_agard/SHL31_planejet.dat`, `data/plane_jet_spatial_stanley2002/fig12_13_dns.csv`,
+  `data/round_jet_hcg1994/profiles_lda.csv`, `data/plane_jet_coflow/README.md` (read, not used);
+- Results 18, 41 (head), 50 (head), 91; D17a, D17b, D18, D19, D44 (title), D45; the requirements and the ledger;
+  the prior-art report named above.
+
+### 8. Unresolved
+
+- A63. The frozen-shape response to n has not been measured against a solved state. F1 is the ten-minute check.
+- Pope's χ is zero in planar flow and in parallel pipe flow, so it is bit-identical on every parallel row and acts
+  only on the round jet. With n it could plausibly move the round jet in (it needs 0.114 → ≤ 0.102). That does not
+  touch the plane jet, which is the blocking row, so it was not pursued.
+- Which functional of the layer carries the temporal/spatial step without R61's round-jet and mixing-layer misses
+  (D45 §8, open). The co-flow jets (`data/plane_jet_coflow`, S_total 0.078–0.096 at u_s/U_coflow 0.2–0.4) are the
+  natural blind test for such a functional: it must move continuously from the still-air jet to the wake.
+- 5.2 iii's boundary-layer q uses the Coles profile with V_x omitted (screen-grade). The exact E4 d form with a
+  committed APG profile would make it exact.
+
+### 9. Check script
+
+`validation/turbmom_d55_principle_jets.py` with its `.log` (about 1 min, single thread, no solver).
+- Part 1: E1 and the factor table, read from the committed scorecard log.
+- Part 2: E4 and E5, in sympy, by the chain rule in similarity variables, each with a continuity residual and an
+  x-independence check.
+- Part 3: q and m̂ on closed-form shapes, and the boundary-layer estimate (screen-grade).
+- Part 4: the normal-stress screen (A62, A63).
+- Part 5: the committed mixing-length ratios beside q.
+
+### 10. After the test
+
+Not applicable: nothing was frozen.
