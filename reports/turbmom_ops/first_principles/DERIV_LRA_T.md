@@ -1510,7 +1510,7 @@ adds CKPT/RESUME.
   from any other run is still never used.
 - The run's log records its commit, and every resume ("resumed from … at it N").
 
-### 9.17 Why A6 is biased short, and its fuller version (paper; 2026-12-15 05:25 UTC; not frozen)
+### 9.17 Why A6 is biased short, and its fuller version (paper; 2026-12-15 05:19 UTC; not frozen)
 **Measured (screen-grade, NOTES).** The operator response is bounded on the refined edge (fp81: n48, n64 s4000/s8000;
 n80 running). Its energy-weighted memory m is longer than the scalar g at every angle:
 - ∫m/∫g = 1.12-1.38 at n64.
