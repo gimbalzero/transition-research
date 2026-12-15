@@ -226,4 +226,6 @@ agree; the frozen rule asks for R4 only when they differ; the march needs millio
 
 ## 6. Replay
 
-(filled below when `tools/verify_logs.py` finishes)
+`python tools/verify_logs.py validation/turbmom_baseline_verification.py validation/turbmom_baseline_sa_march.py` at 9b942d8
+(fresh runs, no checkpoint, 2026-12-15): **OK** for both logs. Environment warnings: numpy 2.5.5 installed against the
+pinned 2.5.3, pytest 9.2.0 against 9.1.1 (the container's versions; the replay agrees within the tool's tolerance).
