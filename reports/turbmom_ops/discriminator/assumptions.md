@@ -113,3 +113,10 @@ is used.
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
 | 71 | A free-shear correction acts only in the Principle's no-owning-wall branch, as a function of the layer's similarity indices (decay D_L, growth G_L) | bit-identity on every wall-owned row by construction | D57 §4: such a g(D_L) cannot pass the round jet and the wake (both D_L = 1, disjoint needs); monotone-in-D_L members cannot pass ML r = 0.6, plane jet and round jet | position-dependent functionals are outside it | **class examined: NEGATIVE (exact given E1)** |
+
+### D58
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 72 | The stress length responds to mean vortex stretching as l exp(−C χ̂), χ̂ = (V/r)/(2\|U_r − V_x\|) | Pope 1978 (χ raises dissipation in the ε equation) | — | the mapping from the ε source to a length is assumed | proposed (D58), screen pending |
+| 73 | C can be set off the round jet | — | no benchmark row other than the round jet has χ ≠ 0 | C is necessarily fitted on the round jet | fails by construction (D58 §3) |

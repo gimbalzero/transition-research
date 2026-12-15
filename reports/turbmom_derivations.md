@@ -6494,6 +6494,91 @@ Decisive test, stated in advance:
 edge under uniform scaling to round-off. E1's per-row reading is therefore exact for one-number-per-layer functionals
 on the jets, and P1 stands. Reading: a layer functional built from the similarity indices on the no-owning-wall
 branch keeps every wall-owned row bit-identical by construction, but it cannot pass the round jet together with the
-wake (equal D_L, disjoint needs, a 2.4% gap that rests on the wake band's lower edge 0.060). No monotone member
+wake (equal D_L, disjoint needs). That 2.4% gap rests entirely on the wake band's lower edge, 0.060 (the unforced DNS). No monotone member
 passes the mixing layer, plane jet and round jet together. What remains open is a functional that varies across the
 layer (Result 61 type), which D44 constrains.
+
+## D58 (2026-12-15). Pope's vortex-stretching invariant on the Principle's time scale: what it does to the round jet, and why it cannot carry the jets as a pair. Status: PREDICTION P-D58 committed before the sketch screen (§11). Prior art pending (§1). Research session `claude/principle-jets-derivation`.
+
+### 1. Question and literature
+
+The question: can χ = Ω_ij Ω_jk S_ki (Pope 1978, AIAA J. 16, 279; C_ε3 = 0.79, fitted to the round jet) correct the
+Principle's round jet with every planar flow bit-identical?
+
+Prior art in the repository:
+- the stored report `principle_jet_fix_before.md` (Pope's term is zero in planar flows);
+- a secondary claim of a radial-jet anomaly (Rubel 1985);
+- Wilcox's f_β(χ_ω).
+
+A BEFORE prior-art check on the round-wake and swirl failures was requested and is recorded in §12 when it returns.
+
+### 2. Exact form in an axisymmetric thin layer
+
+For U(x, r), V(x, r) with no swirl, A = [[U_x, U_r, 0], [V_x, V_r, 0], [0, 0, V/r]]. The only vorticity component is
+Ω_xr = (U_r − V_x)/2, and Ω² = diag(−Ω_xr², −Ω_xr², 0).
+
+Hence, exactly:
+
+    χ = tr(Ω² S) = −Ω_xr² (U_x + V_r) = Ω_xr² V/r     (continuity: U_x + V_r + V/r = 0).
+
+| Flow | χ | Why |
+|---|---|---|
+| any planar flow (all parallel wall rows, boundary layers, plane jet, plane wake, mixing layers, wall jet) | 0 | the hoop strain does not exist, and the same algebra gives χ = −Ω_xy²(U_x + V_y) = 0 |
+| fully developed pipe and annulus | 0 | V = 0 |
+
+**Similarity units** (u_c/(S x), D55 E4 e): U_r → f′, V_x → −S²(ξf + ξ²f′), V/r → S(f − I/ξ²), with I′ = ξf. The
+dimensionless measure used here is
+
+    χ̂ ≡ (V/r)/(2|U_r − V_x|) = χ/(4|Ω_xr|³) ≈ S (f − I/ξ²)/(2|f′|),
+
+which is O(S), unlike q's O(S²).
+
+**Sign.** f − I/ξ² → ½ on the axis. On the HCG shape it stays positive out to ξ ≈ 1.5 and is negative beyond (the
+entrainment inflow). So χ̂ > 0, vortex stretching, over the stress-bearing region.
+
+### 3. Rule R2 (one constant)
+
+    l → l · exp(−C χ̂)   (stretching shortens the length, as Pope's term raises dissipation)
+
+χ̂ is taken on the Principle's own time scale, 1/|U_r − V_x|, about 1/|f′| in the jet. The rule is bit-identical on
+every planar and every parallel row by construction (§2).
+
+**Exact consequences.**
+- (X1) The plane jet, plane wake, mixing layers, wall jet and every wall row are unchanged. The plane jet stays
+  0.1814, a FAIL.
+- (X2) The small-deficit round wake is unchanged: V/r = O(u_s/U_∞) there (`sigma.py`: "the f_β vortex-stretching term
+  is O(u0/U_inf) and vanishes at small deficit").
+- (X3) Hence R2 cannot pass the jets as a pair, nor the round/plane ratio. The best case puts the round jet near
+  0.094 against the plane jet's 0.1814, a ratio of 0.52 against the band 0.82–1.0.
+
+**Assumptions (ledger #72–#73).**
+- A72: the length responds to mean vortex stretching through exp(−C χ̂), on the Principle's time scale.
+- A73: the constant can be set from a case other than the round jet. No such case exists among the benchmark rows:
+  every other row has χ = 0. So C is necessarily fitted on the round jet, as Pope's C_ε3 was.
+
+### 4. Prediction P-D58 (blind; committed before the screen)
+
+- (P1, exact) All planar and parallel rows, and the small-deficit round wake, are unchanged; the plane jet stays a
+  FAIL (X1–X3).
+- (P2, sign) The stress-weighted χ̂ over 0.2 ≤ ξ ≤ 1.3 is positive at C = 0, so C > 0 lowers the round jet.
+- (P3, size, paper) The round jet's S(C) decreases monotonically over C ∈ [0, 20]. The C that brings it to 0.094
+  (band middle) lies in [1.2, 5.5].
+  - The paper basis: in the bulk χ̂ ≈ 0.012 (ξ 1), 0.028 (ξ 0.5) and 0.057 (ξ 0.25) at S 0.094, and 1.3× more at
+    0.124. The uniform-equivalent cut needed is ln(1/0.871) = 0.138.
+  - That gives C ≈ 3.5–5.5 with no shape response, and 1.2–2.8 with F1's amplification.
+- Uncertainties, kept apart:
+  - prediction uncertainty: the shape response (A63 broken, A70 broken);
+  - measurement spread: the band 0.086–0.102;
+  - numerical error: the two-grid change at C_needed.
+
+**What a pass of P2 and P3 would mean.** Only that a χ-member can place the round jet with a constant fitted on it.
+It is not evidence: C is fitted, and the plane jet is untouched (X3).
+
+### 11. Sketch-lane screen (screen-grade; written down before it is run)
+
+`reports/turbmom_ops/sketches/d58_pope_chi/screen.py` runs R2 on the Principle's round jet. Tests stated in its
+docstring:
+- (a) monotone S(C) over [0, 20];
+- (b) C_needed for 0.094 in [1.2, 5.5];
+- (c) the stress-weighted χ̂ positive at C = 0;
+- plus a two-grid check at C_needed.
