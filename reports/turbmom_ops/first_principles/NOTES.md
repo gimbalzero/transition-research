@@ -1060,3 +1060,15 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   - The judge showed that the a‴ runs could only confirm the seen sketch (judge/lra_t_9_13_freeze.md, finding 1).
 - So the a‴ run programme is not launched, and a‴ is set aside without a verdict (DERIV 9.13 answers). The edge
   work continues as rival a⁗.
+
+## 2026-12-15: SKETCH fp79 (screen-grade): adjoint derivatives in S1 do not remove its edge growth
+- The edge growth stays in all three variants:
+  - left adjoint: hundreds to over 1000;
+  - right adjoint: up to about 2500;
+  - both: 8-29, against 9-38 for the committed form.
+- So unlike G7, the S1 edge growth is not a one-sided outer derivative. The candidates left are:
+  - the Neumann pressure row at a boundary that is not a wall;
+  - the truncation itself, with legs below ξ_min missing (the A1 / Sτ ≫ 1 reading of 9.12 step 1).
+- The shear-weight term is not the cause: fp76 (ii) without it showed the same +12.
+- Next on paper: the energy identity of the continuous S1 on a half-line closed at ξ_min, listing its boundary
+  terms. Then each term is tested separately.
