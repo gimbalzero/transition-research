@@ -1,0 +1,1 @@
+# launch 2026-12-15T15:58:28Z commit 93947536 mode fresh: sh -c python3 validation/turbmom_sep_step_sa_l3.py > validation/turbmom_sep_step_sa_l3.log
