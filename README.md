@@ -45,6 +45,15 @@ To cite this work, use [CITATION.cff](CITATION.cff) (the "Cite this repository" 
   Not audited: Result 52                       ████████░░░░░░░░░░░░  40%  not eligible
 ```
 
+**Caution on the two reference scores (2026-12-15).** A check of our copies of the two standard models against
+published values ([baseline verification](reports/turbmom_ops/baseline_verification.md)) found that the 21% and 26%
+shown above are biased low by our own numerics and scoring, not by the models: the Spalart–Allmaras boundary-layer
+march has a step error and two of its free-shear solves do not converge, and several converged k-ω cells are counted
+as failed by a stop-test flag. Where published values exist, both codes reproduce their model (within about 1%). The
+report's rough estimate after the fixes is about 30% for k-ω and 32-34% for Spalart–Allmaras, that is, level with or
+above our best rule. No rule of ours should be described as ahead of the standard models until the re-scoring
+(Result 113, in progress) is done.
+
 **Audited reading ([Result 109](reports/turbmom_results/R109.md)).** A cell that the numerics audit ([Result 106](reports/turbmom_results/R106.md)) labelled NOT CONVERGED counts as failed, and a CONVERGED cell is scored on its refined value. Columns the audit did not cover are not eligible for the bar. The held-out line is not re-read. The line "before the numerics audit" is the previous reading.
 
 **How the number is made.** Each flow family counts equally. A family's score is the share of its benchmark rows that one frozen rule gets inside the measured range (±3% of DNS or ±5% of LES for drag; the spread across experiments for spreading rates). The same rule and constants must be used for every family: taking the best rule per family is not allowed. Rows the rule cannot run, and values whose solver did not converge, count as failures. Rows no solver can run yet (separated flows) count as failed, so the bar cannot reach 100% by ignoring them. Only logs recorded as PASS in [verification.md](reports/turbmom_ops/verification.md) are read. The bar can go down: adding a hard family, or a failed re-check, lowers it. Definition: [progress_benchmark.json](reports/turbmom_ops/progress_benchmark.json); history: [progress_history.md](reports/turbmom_ops/progress_history.md).
