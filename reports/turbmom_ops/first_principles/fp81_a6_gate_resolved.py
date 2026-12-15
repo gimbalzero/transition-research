@@ -104,8 +104,30 @@ A = np.array([o[0] for o in out]); B = np.array([o[1] for o in out]); EA7 = np.a
 gt, its, dg = solve_g(A, EA7, QQ[0], Nt, s=s, B=B)
 print(f"N={n} NSTEP={len(TAU) - 1} TMAX={TAU[-1]:g} G7=zero-flux SHEARW={os.environ.get('SHEARW', '1')}; state {os.path.basename(st)} (n0 {n0}, interpolated); a''' g solve {its} its (change {dg:.1e}), g(s_max) {gt[:, -1].max():.1e}")
 ST = {"gt": gt}
-with get_context("fork").Pool(NW) as p:
-    ms = p.map(response, range(Nt))
+# per-angle checkpoint (CKPT=1): each finished angle's m(tau) is saved; a rerun with the same settings loads it and
+# computes only the missing angles.  Each angle is computed independently and deterministically, so the output is
+# identical to an uninterrupted run (fp81_ckpt_check.log).
+CKD = os.environ.get("CKPTDIR", os.path.join(HERE, "states_a6", f"fp81_ckpt_{os.path.basename(st)[:-4]}_N{n}_S{len(TAU) - 1}_T{TAU[-1]:g}"))
+USECK = os.environ.get("CKPT") == "1"; done = {}
+if USECK:
+    os.makedirs(CKD, exist_ok=True)
+    done = {j: np.load(os.path.join(CKD, f"m_{j}.npy")) for j in range(Nt) if os.path.exists(os.path.join(CKD, f"m_{j}.npy"))}
+    if done:
+        print(f"resumed: angles {sorted(done)} loaded from {os.path.basename(CKD)}", flush=True)
+
+
+def response_ck(j):
+    m = response(j)
+    if USECK:
+        np.save(os.path.join(CKD, f"m_{j}.tmp.npy"), m); os.replace(os.path.join(CKD, f"m_{j}.tmp.npy"), os.path.join(CKD, f"m_{j}.npy"))
+    return j, m
+
+
+todo = [j for j in range(Nt) if j not in done]
+if todo:
+    with get_context("fork").Pool(NW) as p:
+        done.update(dict(p.imap_unordered(response_ck, todo)))
+ms = [done[j] for j in range(Nt)]
 mem = MemTable(gt, s); worst = 0.0
 for j, m in enumerate(ms):
     gs = np.interp(TAU, s, gt[j]); Im, Ig = np.trapezoid(m, TAU), np.trapezoid(gs, TAU)

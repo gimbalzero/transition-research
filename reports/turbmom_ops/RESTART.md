@@ -5,6 +5,11 @@ Read this to resume the research from where it stands. The parent session update
 **Current state: read [HANDOVER.md](HANDOVER.md) first (2026-12-13).** The sections below are the running log; the opening sections date from 2026-12-10 and are superseded where they differ.
 
 ## LRA-T checkpoint, 2026-12-15 04:36 UTC (supersedes the 03:48 one below; details in DERIV_LRA_T.md 9.14 and NOTES.md)
+- **Update (later on 2026-12-15): resume backbone in place** (owner decision). Long runs start and restart through
+  `tools/run_resumable.sh` and resume exactly from their own checkpoint (fp62, fp67, fp81; see orchestration.md "Long
+  runs resume"). After any restart, call the launcher again with the same arguments.
+- **fp81 n48 s4000 is in:** bounded, ∫m/∫g 1.09-1.37. Waiting for n64 s4000 and n64 s8000 on helpers before the
+  step-5′ reading. If n64 agrees, A6 goes to paper with a well-posed fuller version (the operator response).
 - **Owner setting:** progress comes from reasoning plus checks of a few minutes. The next decisive (frozen) run
   waits until the operator audit (NOTES.md, items 1-8) is clean.
 - **a⁗ (DERIV 9.14):** a‴ + SBP4 zero-flux A7 (G7FORM=sbp4) + Galerkin L (LFORM=galerkin) + n ≥ 48. Not frozen.

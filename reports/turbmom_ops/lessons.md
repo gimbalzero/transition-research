@@ -154,3 +154,11 @@ Each lesson: evidence, then the change made. The parent updates this after every
   - Every long-run brief must say: stay in a turn with a watch loop (Monitor or an until-loop) that wakes about
     every 30 min, pushes the log and resumes after a restart.
   - Before reporting a run as alive, read the helper's last push time.
+- **Runs resume from their own checkpoint (owner decision 2026-12-15, after the a″ fine pass died at three container
+  restarts).**
+  - Restarting from scratch after each restart meant a 3-hour run could never finish inside a container's lifetime.
+  - The fix is exact resume, verified bit-identical, through one idempotent launcher (`tools/run_resumable.sh`,
+    orchestration.md "Long runs resume").
+  - A run that resumes inexactly would be a silent shortcut, so a solver without a committed resume check may not be
+    resumed.
+

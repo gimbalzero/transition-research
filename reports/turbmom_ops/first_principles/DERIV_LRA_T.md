@@ -1402,7 +1402,7 @@ amplitude, I, P_tot and E are not printed.
 - The fixed point is converged in n if the max abs difference is ≤ 0.02.
 - Otherwise item 8 is a DEFECT, and the deciding a⁗ grid must be finer.
 
-### 9.15 A7′ size measured (answer to 9.13 finding 6; diagnostic, fp88), 2026-12-15 05:00 UTC
+### 9.15 A7′ size measured (answer to 9.13 finding 6; diagnostic, fp88), 2026-12-15 04:38 UTC
 **Fuller version of A7′, derived from the inputs of A7.** A7 is built on the Kolmogorov range below the table:
 ν = C_s ε^{1/3} l_c^{4/3}, with l_c = y/ξ_max and ε = P_tot/y. Each sub-table band q > k_c carries E(q) ∝ q^{-5/3} and
 responds with its own memory g_q = exp(−τ/τ_q), where τ_q = τ_c (q/k_c)^{-2/3} and τ_c = l_c^{2/3} ε^{-1/3}. Its
@@ -1433,7 +1433,7 @@ for a law. The table compares the fuller version with A7′:
 - **Repeat at the freeze:** fp88 is repeated on the a⁗ smoke state at n = 48 before the a⁗ freeze. The size written
   into the freeze is the one measured there.
 
-### 9.16 Prediction for rival (a⁗): DRAFT (2026-12-15 05:10 UTC; not frozen; no κ, I, P_tot or E of any a⁗ state seen)
+### 9.16 Prediction for rival (a⁗): DRAFT (2026-12-15 04:41 UTC; not frozen; no κ, I, P_tot or E of any a⁗ state seen)
 **Order (owner setting, 2026-12-15).** The decisive run comes only after the full audit is clean. This entry is
 frozen only when all of the following hold:
 1. item 7 (W, fp73 on the a⁗ smokes at ξ_min 0.01 and 0.003) is read;
@@ -1497,3 +1497,12 @@ memory g, C_s = 0.256, NT = 8, NPSI = 8, NR = 96 and AAM = 6. κ = sqrt(I_window
 
 **Label.** Blind for every run: no κ of any a⁗ state is evaluated before the freeze. The smokes print none (fp67
 without SHOWE), and fp73 and fp87 print only ratios and shapes.
+
+**9.6 frozen runs: resume from checkpoint (disclosed deviation, owner decision 2026-12-15).** The a″ fine pass died at
+three container restarts before it could finish. The owner approved resuming from checkpoints as the standard for long
+runs. The remaining a″ run (fine) is therefore launched through tools/run_resumable.sh with fp62 at the commit that
+adds CKPT/RESUME.
+- The default path of fp62 is unchanged: the change only writes a checkpoint when CKPT=1 and reads one when RESUME=1.
+- The resume is bit-identical (run_resumable_check.log).
+- The frozen command, settings and verdict script fp65 are unchanged.
+- The run's log records its commit, and every resume ("resumed from … at it N").

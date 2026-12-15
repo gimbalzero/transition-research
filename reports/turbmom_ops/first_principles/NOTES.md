@@ -1100,7 +1100,21 @@ Each item gets an exact property, a rule written first, and a run of at most abo
 - So a frozen a⁗ run may resume after a container restart with no change to its result. This is to be stated in the
   a⁗ freeze; it does not apply to the a″ runs (fp62).
 
-- 2026-12-15 05:00 UTC, fp88 (A7′ size, 9.13 finding 6). Fuller version: the sub-table bands respond with their own
+- 2026-12-15 04:38 UTC, fp88 (A7′ size, 9.13 finding 6). Fuller version: the sub-table bands respond with their own
   Kolmogorov memory. Result: θ is 0.5-2.3% too small under A7′ (τ_c bracketed ×3), and ∫g is 0.2-0.9% too small.
   So A7′ stays declared with this size; it is under the 10% threshold. To be repeated on the a⁗ n48 smoke state
   before the freeze. Logs: fp88_a7prime_size{,_tcf3,_tcf033,_ximin003}.log.
+
+- 2026-12-15 05:05 UTC, resume backbone (owner decision ~04:45 UTC: "implement the architecture … to continue from
+  checkpoints"). Pieces:
+  - exact checkpoints in fp62 (new), fp67 (existing) and fp81 (new, per angle);
+  - one idempotent launcher, tools/run_resumable.sh;
+  - a watch loop plus a check-in calling it after restarts;
+  - the rule in CLAUDE.md, orchestration.md, lessons.md and the skills.
+  run_resumable_check.log: a kill -9 mid-run, then a relaunch, is bit-identical to the uninterrupted run for all three
+  solvers.
+- 2026-12-15, fp81 n48 s4000 (first of the three step-5′ runs; the reading waits for n64 s4000 and s8000):
+  - bounded: max m 1.0022 ≤ 1.01, |m(20)| 2.3e-3 ≤ 1e-2;
+  - ∫m/∫g = 1.09 (φ = 0) to 1.37 (φ = π/2): the operator memory is longer than the scalar g.
+  - If n64 confirms this within 2%, step 5′ takes the "bounded and >10%" branch: A6 to paper, with a well-posed
+    fuller version now in hand.
