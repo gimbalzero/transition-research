@@ -1014,3 +1014,10 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   - **A7′ bound:** A7 share of η(∞) is 0.20-0.39%, within 1%.
   - Shear weight: included (fp69). A6: a declared closure choice (9.10).
   - All gates pass. Next: the frozen prediction 9.11, then the judge.
+
+## 2026-12-15 02:37 UTC: owner decision on the a‴ gate: option C
+- The original A6 gate stands: a‴ is not frozen, and A6 goes to paper (9.12). 9.10's reclassification is withdrawn as a basis for a freeze.
+- One SKETCH (screen-grade, never a result or evidence, never on the scoreboard): fp63 κ of states_a6/smoke_a3_coarse.npz. The reading below is written down before the number is computed:
+  - κ ≤ 0.6: the long memory moves κ most of the way to the band. The well-posed matrix memory is the main path.
+  - 0.6 < κ < 1.2: a partial effect. The memory work continues, but another named cause (W, A7, A1) needs paper in parallel.
+  - κ ≥ 1.2: the memory is not the main cause, despite the 5× θ. Go back to the assumption ledger before any memory work.
