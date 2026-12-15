@@ -7325,3 +7325,46 @@ first script's 50-minute timeout cut off its f_β leg, so that leg was split out
   - a (B1)+(B2) member using it would inherit that free-stream dependence, which R9 does not allow as a tunable input.
 
 Not run: `verify_logs` on the edge script (about 45 minutes).
+
+## D64 (2026-12-15). A priori: if the edge sets the ratio, would the turbulent/non-turbulent interface (γ = 0.5) in place of the Principle's 1% edge give the needed length factors? Status: PREDICTION (this commit, before the computation). Data only, no solver. Research session `claude/principle-jets-derivation`.
+
+### 1. Question and data
+
+The question: does the Principle's free-shear length, with its edge reference changed from x_e = 1.118 × (1% point) to
+Y_e = c · y_γ50 (the interface's mean position) and one c, give the length factors each row needs (D55 E1)?
+
+**Interface data** (committed, `data/intermittency_free_shear`, Result 75), in units of the velocity half-width:
+
+| Flow | Source | y_γ50 (σ) |
+|---|---|---|
+| plane wake | Bisset, Hunt & Rogers 2002, unforced DNS (forced: 1.36, 0.66) | 1.58 (0.42) |
+| plane wake | LaRue & Libby (scalar half-width; a lower bound in velocity half-widths) | ≥ 1.28 |
+| round jet | Westerweel et al. 2009 | 1.99 (0.41) |
+| mixing layer | Wygnanski & Fiedler 1970; fronts from the U = ½ point (asymmetric) | −0.33 δ_ω and +0.60 δ_ω |
+| plane jet | Gutmark & Wygnanski 1976 (missing) | — |
+
+**Method (a priori, first order, A80).** The needed edge is the Principle's own edge times the needed factor:
+Y_needed = a_needed · x_e,P. With the length shape fixed this is first order (S ∝ Λ², D55 E1), and A63/A70 warn
+that shape response matters. The test is whether Y_needed / y_γ50 is one constant c across the rows.
+
+**Principle edges, read without a solver:**
+- plane jet: x_e = 1.86 (1% point 1.66, `turbmom_jet_profiles.log`);
+- round jet: x_e = 2.45 (1% point 2.19, same log);
+- wake: 1% point between 1.5 and 2.0 (D59 log: N goes from 0.0076 at ξ 1.5 to 0 at 2.0), so x_e = 1.68–2.24;
+- mixing layer: edges at ±1.118 × 0.928 δ_ω = ±1.04 δ_ω from the centre (erf profile, 1% points at erf = ±0.98).
+
+### 2. Prediction (before the computation)
+
+- **P1.** No single c serves the round jet, the wake and the r = 0.6 mixing layer. The mixing layer's γ = 0.5 fronts
+  lie close to its centre (mean 0.47 δ_ω against its velocity edges at 1.04 δ_ω), so it needs c at least 2× the
+  round jet's.
+- **P2.** If c is taken from the round jet, the plane jet's interface would need to sit at about 1.2–1.4 y½ to pass.
+  This is a prediction for the missing Gutmark–Wygnanski value. The wake would then have to lie at the low edge of
+  its band.
+
+### 3. The boundary layer
+
+The boundary layer is wall-owned (Result 50's rule: a layer with one wall belongs to it entirely). Its length still
+uses its edge through H(wall, edge) in the outer cap 1 − y/(c δ). So it is unchanged only if the interface edge
+replaces the 1% edge in the no-owning-wall branch alone (D57 §2's construction). A global change of the edge
+definition would change every boundary-layer row, including c's own calibration station.
