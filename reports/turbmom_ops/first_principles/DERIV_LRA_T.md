@@ -677,3 +677,835 @@ committed. Common settings:
 - Chollet, J.-P. & Lesieur, M. (1981), J. Atmos. Sci. 38, 2747-2757.
 - Kraichnan, R. H. (1976), J. Atmos. Sci. 33, 1521-1536.
 - Orszag, S. A. (1970), J. Fluid Mech. 41, 363-386.
+
+### 9.7 Outcome of the 9.6 freeze so far (2026-12-15; the formal verdict waits for the fine pass)
+Written after the 9.6 section, which is not edited.
+- Valid frozen passes so far (rule 1 met for each), with κ from fp63_kappa.log:
+  - coarse: κ = 1.4706;
+  - alt (start ×10, width ×2): 1.4707, the same fixed point from two starts;
+  - cs0195: 1.5678.
+- The band is [0.37, 0.43]. Reaching it would need a coarse-to-fine move of over 70%, so the expected headline is FAIL. The formal verdict is fp65_verdict.log, once a fine copy is in.
+- Assumption test of A6′ (fp66_memory_diag.log, at the coarse fixed point with R held fixed): the 9.3 response solved without the exponential shortcut.
+  - The memory half-life is 3-7× the exponential's.
+  - θ_true/θ_exp over the quadrature triads: median 5.25, 5-95% range 3.5-7.6.
+  - A7 is under 1% of η_∞.
+- A7 dependence: C_s −24% gives κ +6.6%. It cannot close a factor of 3.7.
+- Named broken assumption: **A6′**. Its signed expected failure (too little memory, so too little transfer) is what is observed, at a size of about 5×. A7 is a secondary contributor. A6 itself (scalar memory) is not tested by this.
+
+### 9.8 Rival (a‴): A6 with the closure's own memory (A6′ removed) (paper, 2026-12-15; not frozen)
+**What changes.** Only θ. 9.2 already defines θ_kpq = ∫_0^∞ g_k g_p g_q dτ under A6. Rival (a″) replaced g by
+exp(−μ τ) (A6′). Rival (a‴) uses the g that the 9.3 response equation gives at the same fixed point.
+
+**Equations, in the frame |k| = 1 (similarity, 9.3).** Write g_m(τ) = g(φ_m; |m| τ), and let G(φ; s) = ∫_0^s g(φ; s′) ds′.
+- dg(φ_k; s)/ds = −η(φ_k; s) g, with g(φ; 0) = 1.
+- η(φ_k; s) = η_A7(φ_k) + Σ_q a_k(q) G(φ_q; |q| s) / |q|.
+  - a_k(q) = −w_q Re tr(W P_k S1[R_q] R_k) / tr(W R_k) is the S1 contribution of background node q with unit time
+    weight. This is 9.3 term by term: the weight there is ∫_0^τ g_q.
+  - η_A7 = −⟨R_k, G7_k R_k⟩_W / ⟨R_k, R_k⟩_W, the A7 decay rate, as in 9.6 reading B.
+- θ_kpq = ∫_0^∞ g(φ_k; τ) g(φ_p; |p| τ) g(φ_q; |q| τ) dτ.
+- The Lyapunov equation, A7, the window W and κ = sqrt(I_window + I_A7) are exactly as in 9.6.
+- The fixed point is the pair (R, g). For given R, g is the solution of a closed scalar problem, so the outer
+  iteration runs on R alone.
+
+**A7′ [ASSUMPTION, made explicit here; it was implicit in 9.6].** The A7 part of the rate acts from τ = 0 at full
+strength: the sub-table eddies have no memory of their own on the time of a table mode.
+- Why it is reasonable: the sub-table scales are smaller than every table scale, so their own times are the
+  shortest.
+- Expected failure: modes near ξ_max, where the scales are comparable.
+- In a″ the distinction did not matter, because every part of the rate entered only through its asymptote.
+
+**Exact consequences.**
+- Energy conservation per triad: θ is symmetric in (k, p, q) and common to the six members (9.2).
+- Realisability: g = exp(−∫η) > 0 for any real η, so θ > 0, F ≥ 0 and R ≥ 0 whenever B is stable (9.2). This holds
+  even where a contribution a_k(q) is negative.
+- Limits:
+  - At s → ∞, η → η_∞ = η_A7 + Σ_q a_k(q) G(φ_q; ∞)/|q|. That is the 9.3 asymptote; the 9.6 μ iteration solved it
+    with G(∞) = 1/μ.
+  - a″ is recovered exactly by replacing g with exp(−η_∞ s).
+  - So a‴ removes one assumption (A6′) and adds none, apart from making A7′ explicit.
+- Small s: η(s) ≈ η_A7 + s Σ_q a_k(q) = η_A7 + O(s), so g ≈ 1 − η_A7 s − ½ s² Σ a. Without A7, the memory starts
+  Gaussian, as the Lagrangian response of LRA and DIA does (Kraichnan 1959; Kaneda 1981). This is why θ exceeds
+  1/Σμ.
+
+**Ledger (a‴).**
+
+| Label | Statement | Expected failure |
+|---|---|---|
+| A1, A2′ | as in 8.9 | strong shear, near-wall rows |
+| A6 | scalar memory per mode, Q_m(τ) = g_m R_m (FDT-like) | strongly sheared, anisotropically decorrelating triads; any error in the FDT-like form of Q |
+| A7, A7′ | as in 9.6; the A7 rate acts without memory | top-of-table modes |
+| W | the table window | a log layer set by its outer cut-off |
+
+There is no calibrated constant beyond C_s, which keeps its 9.6 value and alternatives.
+
+**Owed before a freeze.**
+1. Code (lra_t/memory.py and fp67_a6m_solve.py): the g solve and θ per triad.
+   - Code check: at the coarse a″ state, the module must reproduce the fp66 numbers (median ratio 5.25) when given
+     the same s grid.
+   - Convergence of θ in the s grid: two grids, with a median θ change under 1e-3.
+2. A smoke at coarse settings that prints no κ, no I and no production. It reports B stability, R ≥ 0, T/noise and the
+   g half-lives only.
+3. The judge in DERIVATION mode on 9.7-9.8.
+4. A frozen prediction in the form of 9.6: the same band, rules and run table, with the SEEN list extended by 9.7.
+   - SEEN must say that the a″ κ and the θ ratio of 5 were seen.
+   - The crude scaling R ∝ θ-factor^−2 suggested an I reduction of about 25×. That is the size needed, so the a‴
+     prediction is not blind in the strict sense. It is a prediction of the same form with one fewer assumption, made
+     after the failure of its predecessor was diagnosed.
+
+**References:** Kraichnan, R. H. (1959), J. Fluid Mech. 5, 497-543. Kaneda, Y. (1981), J. Fluid Mech. 107, 131-145.
+
+**9.8 addendum (2026-12-15 00:57 UTC, before any a‴ run).**
+- Owed item 1 is met: fp67_memory_check.log reproduces fp66 (median ratio 5.253 on the fp66 grid). θ is converged
+  in the s grid: median change 7e-5 between S_GRID and a grid twice as fine.
+- New owed item 5 (lessons.md, 2026-12-15: no untested shortcut in a frozen prediction). Before a freeze, the
+  remaining simplifications are each measured against their fuller version on a solved state, and the sizes are
+  written into the freeze:
+  - A6, the scalar memory: against an operator (matrix) response at the same state;
+  - A7′, the memoryless A7 rate;
+  - the linear angle interpolation of g: Nt 8 against 12;
+  - A7 itself: ξ_max 30 against 60 at the a‴ state.
+- Prior art (prior_art_reports/lra_t_a3_before.md): a‴ is the Markovianized LRA (Gotoh, Kaneda & Bekki 1988), "equivalent to LRA when the turbulence is steady" (GRH 1992). It is new only in its application to the wall grid (N2, shallow).
+- New owed item 6. In isotropic turbulence, θ from the response integral gives K = 2.47, not 1.72 (Gotoh & Kaneda 1988). So the a‴ closure has its own K_o, and the A7 constant C_s = 0.441/K_o must be computed from it, not carried over from 9.6. The homogeneous-isotropic limit of the a‴ code is the check.
+- Known failure to watch: MLRA memory is too long at low Re (GRH 1992).
+- Correction to owed item 6 (00:59 UTC; prior-art follow-up). The K = 2.47 is Kraichnan's distant-interaction algorithm (DSTA) with the LRA θ, not the LRA triad memory. The MLRA, which is a‴ in the isotropic limit where A6 is exact, equals the LRA in steady turbulence (GRH 1992, p. 142), so K_o ≈ 1.72 and C_s = 0.256 carries over. Item 6 reduces to a check: the isotropic limit of the a‴ code should give K_o ≈ 1.72. It is not a change of constant.
+
+### 9.9 Answers to the judge on 9.8 (judge/lra_t_9_8_derivation.md; 2026-12-15 01:23 UTC; before any a‴ result is read)
+**F1 (shear weight): included.**
+- With shear, X_1 = ∫(u_1 + U′(t − r) u_2) dr (the 8.9 "lag" weight). Under A6:
+  C_bi(q; τ) = G_q(τ) R^T_bi + δ_b1 U′(y) H_q(τ) R^T_2i, with H_q(τ) = ∫_0^τ τ′ g_q(τ′) dτ′ = H(φ_q; |q|τ)/|q|².
+- Hence η_k(τ) = η_A7 + Σ_q [a_k(q) G_q(τ) + b_k(q) H_q(τ)], where b_k(q) is the S1 trace with C_sh (the b = 1 rows
+  replaced by U′ times the b = 2 rows of R^T; U′ = 1/ξ in the frame |k| = 1).
+- Code: memory.s1_contribs(shear=True), solve_g(B=...), fp67 SHEAR=1.
+- Measured at the a″ state (fp69): θ changes by +0.3% (median); η_∞ changes by −1% to −2.6%.
+
+**F2 (advection phase): there is no residual phase under A6.**
+- Rival (a)'s factor e^{+i q_x U(y) τ′} converts the Eulerian two-time covariance to the label frame of the
+  displaced particle at y. For pure differential advection, Q_eul(τ)[y″; y] = e^{−i q_x U(y) τ} Q_lab, and the
+  factor cancels it exactly.
+- A6 defines Q in that label frame (Q = g R), so C carries no phase.
+- What A6 does drop is the distortion of mode q by L (shear tilting, rapid pressure, lift-up) over the memory time,
+  and the anisotropic operator form of the decorrelation. Those are the content of A6. F5 measures their size.
+
+**F3 (window): corrected.**
+- 9.7's attribution is withdrawn. fp66 measures θ at fixed R; it does not show that A6′ explains κ.
+- The a″ failure has at least two measured contributors:
+  - A6′ (θ low by about 5× at fixed R);
+  - W: ξ_min 0.01 → 0.003 moves κ by +31%, and the whole state (energy, μ) scales with the window (fp68).
+- 8.8's claim that the fixed point is independent of h is contradicted numerically for a″.
+- **W gate, before any freeze.** a‴ smokes (SHEAR=1, coarse settings) at ξ_min = 0.01 and 0.003. A script prints only
+  the ratio ρ_W = I(0.003)/I(0.01), neither I nor κ.
+  - If |ρ_W − 1| > 0.10, a‴ is not frozen and W goes to paper (9.10: the coupling of the wall-attached large scales
+    to the stress-carrying scales).
+  - ρ_W is SEEN.
+
+**F4 (E leak): fixed.** fp67 prints E only with SHOWE=1. Smokes run without it. The local smoke's E = 1.28-1.31 at
+iterations 0-3 (unconverged) is SEEN.
+
+**F5 (shortcut sizes: quantity, state, threshold, consequence).** Thresholds were written before any result:
+
+| shortcut | fuller version | quantity | state | threshold | if exceeded |
+|---|---|---|---|---|---|
+| shear weight | included | θ ratio | a″ coarse | — | (done: 0.3%) |
+| A6 | operator response with L + G7 + S1(τ) (fp72) | memory time ∫m / ∫g per angle | a″ coarse R with a‴ g; then the a‴ smoke state | 10% | not frozen; A6 to paper |
+| angle interpolation of g | g tables at 2Nt angles from the same R (fp71) | median θ change | a‴ smoke state | 2% | finer g tables become a frozen numerical setting |
+| A7′ | none is defined; bounded instead | A7 share of η_∞ | a‴ smoke state | 1% | if above, A7′ is listed with that share as its size |
+| W | — | ρ_W (F3) | a‴ smokes | 10% | not frozen; W to paper |
+| A7 (C_s), ξ_max | frozen alternatives (rules 3, 4) | — | not run before the freeze (F5 last point) | | |
+
+**F6 (code checks).**
+- fp70: transfer_mem with g = exp(−μ s) against transfer_a6. Each angle reports the relative difference of N and Gam,
+  and T/noise compares the two.
+- Gate: differences within the angle-interpolation difference (linear g against trigonometric μ). A version with
+  refined angle tables (NTI = 4) must reduce the difference. T/noise must agree within 1e-3.
+
+**F7.**
+- θ finite requires η_∞ > 0. This is checked as g(s_max) < 1e-6 at every angle (added to rule 1).
+- The "Gaussian start" sentence of 9.8 is a heuristic, not an exact statement. The exact small-s form is
+  g = 1 − η_A7 s − ½ s² Σ_q a_k(q) + O(s³), valid for s ≪ 1/|q|_max.
+
+**F8 (validity rule 1 for a‴).** All of the following:
+- dr < 1e-3 at stop;
+- B stable;
+- min weighted eigenvalue ≥ −1e-8;
+- T/noise in [−5%, +1%];
+- at the last iteration, the g solve converged (change < 1e-8) and g(s_max) < 1e-6 at every angle.
+
+**F9.**
+- Owed item 6 is withdrawn: the wall-grid code has no isotropic limit, and GKB 1988 is unread.
+- C_s = 0.256 is a constant imported from the cut-off eddy-viscosity theory with the LRA K_o = 1.72. It is not
+  derived from a‴. It stays a calibrated constant, with the 9.6 alternatives as its test.
+- The sub-grid limit of 9.4(ii) is not derived; A7 remains a stand-in. This is stated, not hidden.
+
+**F10.** The a″ coarse-fine error is unknown until the fine pass lands. The a‴ freeze carries its own fine pass
+(rule 2).
+
+**Claims.**
+- 9.8's sentence "adds no assumption apart from A7′" is withdrawn.
+- a‴ removes A6′ and includes the shear weight. It keeps A1, A2′, A6, A7, A7′, W and C_s.
+
+### 9.10 A6 has no well-posed fuller version on this grid (2026-12-15 01:29 UTC; fp72, fp74)
+- **Measurement.**
+  - The operator response dG/dτ = (L + G7 + P S1(τ)) G, with the a‴ background memory, diverges at every angle, with or
+    without the shear weight (fp72, both logs; m ~ 1e22 by τ = 2).
+  - The cause (fp74, a″ state): L + G7 alone has growing eigenvalues (max Re +0.65 to +0.82), and S1(∞) has 2-3 of 29
+    eigenvalues with Re > 0 (up to +12).
+  - Before the divergence, at τ = 0.25, the operator correlation m is 5-9% below the scalar g.
+- **Consequence.**
+  - A6 is not a measurable shortcut of a well-posed fuller closure on this grid. It is the closure choice that makes
+    the one-time problem well-posed: the scalar memory keeps only the energy-weighted decay, which is positive.
+  - The 9.9 F5 gate for A6 ("memory time within 10%") cannot be evaluated, so it is replaced. A6 enters a‴ as a
+    declared closure choice, with its expected failure (strongly sheared, anisotropically decorrelating triads), the
+    early-time difference (5-9% at τ = 0.25) and the instability above stated in the freeze.
+  - A pass of a‴ could therefore not be read as a pass of the LRA. It would be a pass of the scalar-memory closure.
+- **Open on paper.** Whether the positive S1 directions are physical (anisotropic backscatter) or discretisation:
+  fp58 found growing directions in the dealiased basis too. Whether L + G7 has a genuine growing mode or a grid one.
+  Neither question changes a‴, which never uses these operators unprojected.
+
+### 9.11 Prediction for rival (a‴) (PROPOSED, pending the judge; κ of no a‴ state evaluated)
+**What is solved.**
+- As 9.6, with θ_kpq = ∫ g_k g_p g_q dτ.
+- g is the self-consistent 9.3 response, with the shear weight (9.8, 9.9 F1), solved at every outer iteration.
+- Code: fp67_a6m_solve.py with SHEAR=1. The g tables are on S_GRID, at the Nt angles.
+- κ = sqrt(I_window + I_A7) by fp63_kappa.py, unchanged.
+
+**Assumptions in force** (the measured size is given where a fuller version exists):
+
+| label | status | size |
+|---|---|---|
+| A1, A2′ | as 8.9 | not measured |
+| A6 | declared closure choice (9.10); the operator response is ill-posed on this grid | early-time correlation 5-9% below the operator one at τ = 0.25 (a″ state) |
+| A7 | C_s = 0.256, a calibrated constant (9.9 F9), with alternatives 0.195 and 0.15 | rule 3 |
+| A7′ | A7 rate without memory | share of η(∞) ≤ 0.4% (fp71) |
+| W | table window | smoke ρ_W = 0.927 (fp73); rule 4 |
+| shear weight | included | — |
+| angle interpolation of g | numerics | median θ change 1.6e-4 (fp71) |
+
+**Prediction.**
+- Band: κ in [0.37, 0.43], the target spread plus a margin of 0.01, as 9.6.
+- Prediction uncertainty: the sizes in the table above, which are not folded into the band.
+- Numerical error: δ = |κ_fine − κ_coarse|, reported separately.
+
+**Verdict rules.** As 9.6 rules 1-7, with rule 1 replaced by 9.9 F8. A run is valid only if all hold:
+- dr < 1e-3 at stop (stop at dr < 1e-5 or 80 iterations);
+- B stable at the last iteration;
+- min weighted eigenvalue ≥ −1e-8 of the largest;
+- T/noise in [−5%, +1%];
+- at the last iteration, the g solve converged (change < 1e-8) and g(s_max) < 1e-6 at every angle.
+
+The thresholds of rules 2-7 are unchanged.
+
+**Runs.** Every run starts fresh from the Gaussian initial kernel (ALT as 9.6). It starts only after the FROZEN commit,
+and its log records the commit SHA. Common settings:
+- `SHEAR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 AAM=6 python fp67_a6m_solve.py n 80 1.0 NR C_s xi_max xi_min`
+- env: NT, NPSI, NWORK (no effect on numbers), OUT=states_a6/a3_<tag>;
+- output to fp67_<tag>.log; κ from fp63_kappa.py into fp63_kappa_a3.log;
+- the verdict by fp75_verdict_a3.py, committed before any a‴ κ is evaluated.
+
+The run table is that of 9.6 (coarse, fine, cs0195, cs015, ximin003, ximax60, alt), with the same n, window, NT,
+NPSI, NR and C_s for each tag.
+
+**SEEN.**
+- Everything in the 9.6 SEEN list.
+- Every a″ κ: 1.471, 1.471, 1.568, 1.664, 1.933, 1.639.
+- θ_true/θ_exp = 5.25; the g half-lives (a″ state 0.53-0.69; a‴ smoke 2.4-2.7); the fp68 profiles; I/E = 0.064 for
+  a″; the crude 25× estimate.
+- The prior-art K values.
+- fp69-fp74 and the a‴ smoke logs.
+- The local unconverged smoke's E = 1.28-1.31.
+- ρ_W = 0.927.
+- The coarse and ximin003 a‴ smokes ran at exactly the frozen settings, and the frozen runs repeat them from scratch.
+  Their states exist; κ, I and E of them have not been evaluated or printed.
+
+**Label:** not blind. It is a prediction made after the failure of its predecessor was diagnosed, with one assumption
+(A6′) removed, the shear weight added, A6 declared, and the window gate seen.
+
+**May claim:** the κ of the scalar-memory closure (A1, A2′, A6 declared, A7, A7′, W) against [0.37, 0.43], under the
+rules.
+
+**May not claim:**
+- a test of the LRA (A6 is not an approximation of a well-posed operator closure here);
+- a blind prediction;
+- a constant-free result if A7-dependent;
+- uniqueness;
+- a pipe-versus-channel distinction.
+
+**9.11 corrections after the judge re-review (judge/lra_t_9_11_rereview.md; 2026-12-15).** These supersede the
+statements above where they differ.
+- **A6 size (findings 1 and 7).**
+  - From the fp72 logs at τ = 0.25, m/g − 1 is −4.3% to −12.1% with the shear weight, and −4.9% to −13.3% without it.
+    It is not 5-9%; at φ = π/2 it already exceeds 10%.
+  - The value comes from the a″ R, on a trajectory that diverges at a rate of about 20 per unit s. It is not a clean
+    measure.
+  - The a‴-state measurement named in F5 was not done.
+  - A6 is defined with Q = g R in the label frame of the particle at y. The cancellation of 9.9 F2 is exact only for
+    y″ = y; differential advection between y and y″ is part of A6.
+- **Uncertainty (finding 2).** The prediction uncertainty is not estimated for A1, A2′ and A6.
+  - A1 and A2′ have no fuller version that can be solved here: the next order in X and the non-Gaussian corrections
+    are not derived.
+  - A6's fuller version is ill-posed (9.10).
+- **A7′ (finding 6).** The 0.2-0.4% is the asymptotic share of η only. It is not the size of A7′: A7 dominates η at
+  small s.
+- **Gate change (finding 3).**
+  - The A6 gate written in 9.9 F5 (c7564f7: above 10% means not frozen, A6 to paper) was replaced in 9.10 after fp72
+    printed "A6 NOT within 10%".
+  - The lessons.md clause that allows this was written by the author at that point, without the owner's approval.
+  - The "positive energy-weighted decay" of 9.10 is an observation at the states computed, not an exact property
+    (some a_k(q) < 0, Σb < 0).
+  - Whether the growing directions are physical is open. If they are, A6 hides real physics.
+- **SEEN additions (finding 4).**
+  - The coarse and ximin003 outcomes are settled by the committed smoke states, which are deterministic duplicates of
+    the frozen runs (the ximin003 smoke header does not record the thread settings).
+  - ρ_W fixes the ximin003 move at about −3.7% in κ.
+  - May not claim: that those two runs are post-freeze predictions.
+
+### 9.12 A6 to paper (owner decision 2026-12-15, option C; the 9.9 F5 gate stands, so a‴ is not frozen)
+**Step 1 (fp76).** The growing directions that make the operator response ill-posed live at the lower window edge
+ξ_min.
+- They are smooth and not at the grid scale.
+- Their rate scales as the local shear 1/ξ_min (+0.17, +0.65 and +2.6 at ξ_min = 0.03, 0.01 and 0.003).
+- This holds for L + G7 alone and for the positive directions of S1.
+
+**Reading.** At the bottom of the table, a mode with |k| y ≪ 1 sees the mean shear 1/y over a memory time of order
+1/|k|. There Sτ ≫ 1, which is the regime where the second-order expansion in X fails (A1, 8.10). The truncation
+(below = "zero") makes it an edge instability.
+- The scalar memory hides this, because its single rate per mode is the energy-weighted average, dominated by ξ ~ 1-3.
+- The real decorrelation of a wall-attached mode varies with height. Local eddies at height y decorrelate at a rate
+  of about 1/y, the same scaling as the shear.
+
+**Paper plan (each step to be judged before any solve).**
+- (a) Decide whether a height-dependent scalar memory g_k(τ; y) is a well-posed intermediate between A6 and the
+  operator response. It would replace "one rate per mode" by "one rate per mode and height", which keeps
+  realisability if the noise stays a sum of positive terms. This is the first thing to derive.
+- (b) Derive the bottom-of-table boundary treatment from the wall-attached limit |k| y → 0 (v ~ y, u ~ const). This
+  would replace the zero continuation.
+- (c) Only after (a) or (b): redo the A6 gate (operator response against the new memory) at the a‴ state, as 9.9
+  F5 required.
+- Each alternative fails differently: (a) can still under-resolve anisotropy; (b) can leave the interior unchanged.
+  If neither gives a well-posed fuller version, A6 remains unmeasured and a‴ cannot be frozen under the owner's rule.
+
+**Step 2 (paper, 2026-12-15): the two candidates of the step 1 plan, worked out before any code.**
+
+*(a) Height-dependent scalar memory, A6h.* Write Q_m(τ)[y, y′] = (d_m(τ; y) d_m(τ; y′))^{1/2} R_m[y, y′], with one
+scalar decay d_m(τ; y) per mode and height, the same for the three components.
+- [EXACT given A6h] Realisability survives.
+  - The triad weight becomes θ_kpq(y, y′) = ∫ h(τ; y) h(τ; y′) dτ, with h = Π_m d_m^{1/2}. This is a Gram kernel, so
+    it is PSD in (y, y′).
+  - The noise kernel is the Schur product of θ with NN(R_p, R_q), which is PSD. By the Schur product theorem F stays
+    PSD.
+- [EXACT] Exact triad energy conservation is lost. The fp49 identity cancels the sum over the three members only
+  after an integration by parts in y, because the divergence of the triple flux integrates to zero. With a weight
+  θ(y, y), the sum is −∫ ∂_y θ · (triple flux) dy, which is not zero.
+  - So A6h creates or destroys energy where the memory varies with height, in proportion to the spatial turbulent
+    transport.
+  - At the a‴ state that defect is measurable (T/noise), but it is a structural loss. A6h trades one exact property
+    for height resolution.
+- So A6h is not a clean "fuller version" of A6 either.
+
+*(b) A wall-limit boundary in place of the zero continuation.*
+- For |k| y → 0 the mode is wall-attached: v = O(y²), u and w = O(1). The table could carry that limit below ξ_min
+  instead of zero.
+- But step 1 shows the edge growth rate scales as 1/ξ_min, i.e. like the local shear. With the true wall at ξ = 0,
+  U′ = 1/y is unbounded and the inviscid operator response near the wall has no bounded rate.
+- [EXACT for U = ln y] The log-layer operator response is ill-posed at the wall in the inviscid limit. Only the
+  viscous sublayer regularises it, which breaks the similarity.
+- So (b) cannot give a scale-free, well-posed fuller version. It can only move the edge.
+
+*(c) New candidate: an operator memory that is realisable by construction.* Prior art: Bowman, Krommes & Ottaviani
+(1993), the realizable Markovian closure, built for the nonrealizability that linear (wave) terms cause in a
+Markovianised closure. Their θ comes from a closure ODE with the damping rates symmetrised so that realisability
+holds.
+- Owed: a prior-art reading of exactly how the RMC treats operator-valued, non-normal damping, and whether its
+  construction applies to the wall-grid S1 + L.
+- If it does, the RMC-type operator memory is a well-posed fuller version against which A6 can be measured.
+
+**Status.** No well-posed fuller version of A6 is yet available. a‴ stays unfrozen. Next: the RMC prior-art reading,
+then, if it applies, a derivation entry for the realisable operator memory, judged before code.
+
+**Step 3 (paper, 2026-12-15): candidate (c) worked out, a realisable operator memory for mode k (no code run yet).**
+
+*What is measured.* A6 says that mode k's two-time correlation is Q_k(τ) = g_k(τ) R_k. The fuller version is the
+operator response G_k(τ) of 9.10/fp72, with the same background memory for the other legs, measured by
+m_k(τ) = Re tr(W G_lab(τ) R_k) / tr(W R_k), which is exactly g_k under A6. In 9.10 this fuller version diverged, so
+step 3 replaces it with the BKO-clipped response of the same generator. Only mode k's own memory is measured; no
+Θ tensor with n⁶ entries per triad is built.
+
+*Construction.* Reduced solenoidal basis S with W-orthogonal left inverse Sl (fp72). Notation:
+- B(τ) = Sl (L + G7_k + S1(τ)) S, the Eulerian generator, with S1(τ) built from the a‴ background memory and shear
+  weight as in fp72;
+- Ŵ = S† W S, the energy metric in the reduced basis; r̂ = Sl R_k Sl†;
+- Σ = Ŵ^{1/2} r̂ Ŵ^{1/2}, the covariance in energy-orthonormal coordinates;
+- Ā(τ) = Σ^{-1/2} Ŵ^{1/2} B(τ) Ŵ^{-1/2} Σ^{1/2}, the whitened generator (BKO93 eqs. 76-82, with η = −B).
+
+Split Ā = H + K with H = (Ā + Ā†)/2 and K = (Ā − Ā†)/2. The clip P keeps K and replaces H by its negative part
+H_− (eigenvalues above zero set to zero). The clipped response is dḠ/dτ = P(Ā(τ)) Ḡ, Ḡ(0) = I, mapped back to
+ρ = Ŵ^{-1/2} Σ^{1/2} Ḡ Σ^{-1/2} Ŵ^{1/2}, G_eul = S ρ Sl, G_lab = lag_from_eul(G_eul), and m_clip as above.
+- Σ is restricted to its eigenvectors with eigenvalue above 1e-10 × the largest. The dropped share of tr Σ is printed
+  and must be below 1e-6; otherwise the run is void.
+
+*Exact consequences.*
+- [EXACT] d‖Ḡx‖²/dτ = 2 (Ḡx)† H_− (Ḡx) ≤ 0, for any τ-dependence of Ā. So ‖Ḡ(τ)‖₂ ≤ 1.
+- [EXACT] |m_clip(τ)| ≤ 1 in both frames. In the Eulerian frame, tr(Ŵ ρ r̂) = tr(Σ^{1/2} Ḡ Σ^{1/2}). The label-frame
+  phase D = exp(i c U τ) is unitary in W and commutes with W, so Hölder's inequality gives
+  |tr(W D G R)| ≤ ‖Ḡ‖₂ tr Σ.
+  - So the clipped fuller version is bounded and measurable at every angle, unlike 9.10.
+- [EXACT] Where H ≤ 0 already holds at every τ, P is the identity and m_clip equals the 9.10 operator response. The
+  clip acts only on the directions that 9.10 and fp76 found growing.
+
+*Closure assumptions (declared).*
+- [CLOSURE, P-τ] BKO93 apply P to a Markovian η. Here it is applied pointwise in τ to the memory-dependent generator
+  B(τ). The contraction lemma above still holds, but the construction is an extension of BKO93, not a reading of it.
+- [CLOSURE, frame] The clip is done in the Eulerian frame, the frame in which L, G7 and S1 are defined (8.x). The
+  label-frame phase exp(i c U(y) τ) does not keep a field solenoidal, so no label-frame clip exists on the reduced
+  basis. The clip is therefore not frame-invariant. This is stated, not resolved.
+- [CLOSURE, edge] The clip removes exactly the lower-edge growth of fp76. Whether that growth is physics (A1 breaking,
+  Sτ ≫ 1) or an artefact of the zero continuation is open (9.12 step 2(b)). The clipped version is "the operator
+  memory with the A1-breaking growth removed". It is a fuller version of A6 only to the extent that the clipped part
+  is small, which is measured by the clip share.
+
+*Clip share (stated before the run).* c(τ) = tr(H_+) / (tr(H_+) + |tr(H_−)|), with H_+ = H − H_−. That is the
+trace-norm share of the whitened Hermitian part that the clip removes. Printed at τ = 0, 0.25, 1 and 4, and its
+maximum over τ in [0, 4], per angle.
+
+*Gate (thresholds stated before any run; state = the a‴ smoke state smoke_a3_coarse.npz, n = 32, ξ_min = 0.01,
+Nt = 8, a‴ g solved on it with the shear weight).*
+- Quantity, as 9.9 F5: memory time ∫₀⁴ m_clip / ∫₀⁴ g per angle, plus the half-lives.
+- Convergence: τ step 0.005 against 0.0025. Every memory-time ratio must agree within 2%; otherwise the run is void
+  and repeated finer.
+
+| outcome | condition | consequence |
+|---|---|---|
+| PASS | every angle within 10%, and max clip share ≤ 0.2 at every angle | the A6 gate of 9.9 F5 is met against this fuller version; a‴ can be re-proposed for freeze, with the P-τ, frame and edge caveats stated in the freeze |
+| FAIL | some angle beyond 10%, with clip share ≤ 0.2 at that angle | A6 is measured too large; a‴ is not frozen. The next rival is the closure with this operator memory in place of A6 (paper first) |
+| INCONCLUSIVE | clip share above 0.2 at any angle that decides the verdict | the fuller version is set by the clip, not the physics; A6 stays unmeasured; next is 9.12 step 2(b) (the edge) |
+
+*Expectation (prior, before the run).* fp72 found the unclipped m 4-12% below g by τ = 0.25, so the memory time is
+more likely short than long. A FAIL is more likely than a PASS (about 60/40). The clip share is unknown, because fp74
+measured the spectra at the a″ state, not here.
+
+*Prints.* No κ, I, P_tot or E. The prints are only memory ratios, half-lives, clip shares, the dropped trace share
+and convergence.
+
+**Status.** Step 3 is proposed and goes to the judge (DERIVATION mode) before any code is written.
+
+**Step 3 answers (judge/lra_t_9_12_step3.md, UNSOUND; written before any run of step 3 or of fp72 at the a‴ state).**
+- **Candidate (c) is withdrawn, not repaired (finding 2).**
+  - The clip removes growth of the whitened Hermitian part. That includes non-normal transient growth (tilting,
+    lift-up), which 9.9 F2 names as the content of A6.
+  - So the clipped response is not a neutral fuller version: a PASS could come from deleting what A6 is suspected of
+    dropping. No choice of clip-share measure removes that, because the clip itself is the bias.
+  - Findings 3-5 (a false [EXACT] bullet, an incomplete label-frame proof, "realisable" overclaimed) and 6-7 (forks,
+    convergence) are accepted as stated. They need no repair once (c) is withdrawn.
+  - The step 3 text above stays as written, as a record.
+- **What stays owed is the original 9.9 F5 measurement at the a‴ smoke state** (finding 8: fp72 has never been run
+  there; the F5 table names "then the a‴ smoke state"). This needs no new construction: it is the unclipped operator
+  response of 9.10 at the state a‴ would be frozen on.
+  - Finding 1 is applied: fp72 gains TMAX and NSTEP options, with defaults unchanged so its committed log
+    reproduces. At this state g(10) ≤ 1e-2 and g(20) = 0 to four decimals, so TMAX = 20.
+  - Settings: STATE = states_a6/smoke_a3_coarse.npz, N = 32, XMIN = 0.01, SHEARW = 1 (the a‴ closure carries the
+    shear weight).
+  - Convergence: NSTEP 4000 against 8000 (τ step 0.005 against 0.0025).
+- **Reading, fixed now (no additions to F5 beyond the boundedness test that makes F5 evaluable):**
+  - *Evaluable:* at every angle, max m ≤ 1 and |m(20)| ≤ 1e-2 at both steps, and every ∫m/∫g ratio agrees within 2%
+    between the steps.
+    - F5 PASS if every angle is within 10%, F5 FAIL otherwise. On a FAIL, a‴ is not frozen and A6 goes back to
+      paper.
+    - Half-lives are reported, not gated.
+  - *Not evaluable:* max m > 1 at any angle at either step (the response grows, as in 9.10).
+    - Then F5 cannot be evaluated at the a‴ state either, and no well-posed fuller version of A6 exists so far.
+      Under the owner's rule, a‴ cannot be frozen. This is reported to the owner as a blocked state, with the
+      options.
+  - *Void:* evaluable at both steps but not converged within 2%. Then the run is repeated once at NSTEP 16000
+    against 8000. If it is still not converged, the run is reported as not evaluable.
+- Prior: 9.10 diverged at every angle at the a″ state, and a‴ has a longer memory, so the S1(τ) growth acts for
+  longer. Not evaluable is the most likely outcome (about 70%).
+
+**Step 3 outcome: F5 at the a‴ smoke state is NOT EVALUABLE (2026-12-15 03:16 UTC).** Logs:
+fp72_operator_memory_diag_a3_n4000.log and _n8000.log.
+- The unclipped operator response grows without bound at every angle and at both τ steps. m turns negative by τ = 1
+  (−0.3 to −8.0) and reaches |m| ~ 1e4 to 5e6 by τ = 2.
+- The two steps agree on the growth: m(2) at φ = 0 is −10880 against −10907, 0.25%.
+- By the reading fixed before the run, the outcome is "not evaluable". The script's last line ("A6 NOT within 10%")
+  is its mechanical printout of an unbounded ratio, not an F5 FAIL.
+- Information only (not a gate, and not to be used as one after the fact): where the response is still bounded,
+  τ ≤ 0.5, m is within 1.3% of g at every angle (0.984-1.000 against 0.985-0.987 at τ = 0.25; 0.946-0.971 against
+  0.952-0.959 at τ = 0.5). At the a″ state the gap was 4-12% at τ = 0.25. With the a‴ memory, the scalar and operator
+  memories agree early, and the operator memory then blows up.
+- **Consequence under the owner's rule (option C).** No well-posed fuller version of A6 exists on this grid at
+  either state. Candidate (a) loses conservation, (b) is ill-posed at the wall, and (c) is biased (withdrawn). So A6
+  cannot be measured, and a‴ cannot be frozen. This is a blocked state, reported to the owner.
+
+### 9.13 FROZEN prediction for rival (a‴), with A6 as an untested closure choice (owner decision 2026-12-15 03:18 UTC)
+**Decision.** The owner chose to freeze a‴ with A6 labelled openly as an untested closure choice, and in parallel to
+work on paper on the cause of the blow-up (the wall edge, 9.12 step 2(b)).
+- This overrides, for a‴ only, the 9.9 F5 gate that option C had kept. The override is the owner's, not the author's.
+- lessons.md is not changed. The rule "no untested shortcut in a frozen prediction" stands, and this freeze is a
+  recorded exception to it.
+
+**What is frozen.** Everything in 9.11 and its corrections block: the solve, κ, the rules (9.6 rules 2-7, rule 1 by
+9.9 F8), the runs and their settings, the commands, and the verdict script fp75_verdict_a3.py as committed. Below,
+only the changes from 9.11.
+
+**A6 row, replacing the 9.11 one.**
+- Status: untested closure choice, by owner decision. No well-posed fuller version exists so far: 9.10; 9.12 step 2
+  (a) loses conservation and (b) is ill-posed; step 3 (c) is biased and withdrawn.
+- What is known at the a‴ smoke state (fp72_operator_memory_diag_a3_n4000/8000.log):
+  - the operator response diverges at every angle by τ ≈ 1;
+  - for τ ≤ 0.5 it is within 1.3% of g.
+- No size is assigned.
+
+**SEEN, additions to 9.11.**
+- The sketch κ of the two smoke states (sketch_a3_kappa.txt, screen-grade, allowed by owner option C):
+  - coarse 0.3398 (window part 0.3374, so I_A7 ≈ 1.5% of I);
+  - ximin003 0.3274.
+- These smoke states are deterministic duplicates of the frozen coarse and ximin003 runs (9.11 corrections).
+  - So the coarse κ and the ximin003 κ of the frozen runs are known before the runs, up to thread-order rounding.
+- The fp72 a‴-state logs.
+
+**Prediction (written before any frozen a‴ run).**
+- κ_fine in [0.32, 0.36].
+- Rule 2: FAIL (low), unless the fine run moves κ by more than +8.9% from 0.3398, or δ exceeds 2% (UNCONVERGED).
+  Prior: FAIL 85%, UNCONVERGED 10%, other 5%.
+- Rules 3-4:
+  - C_s moves κ by under 1%, because I_A7 is about 1.5% of I.
+  - ξ_min = 0.003 moves κ by −3.7% (seen).
+  - ξ_max = 60: not seen; a few per cent expected.
+
+**What a FAIL will name (stated now, before the runs).** The candidates, each with its current evidence:
+- A6 (untested; early-time agreement only);
+- A1 at the lower window edge (fp76: growth rate ~ 1/ξ_min, where the second order in X fails);
+- W (−3.7% per factor 3.3 in ξ_min, so the window is not converged, in the direction away from the band);
+- A7 (small, ~1.5%).
+A FAIL cannot single out one of them. The next paper step is fixed now: the wall edge, 9.12 step 2(b), extended to a
+finite-Re viscous wall layer as the owner chose. It is the only candidate that also gives A6 a well-posed fuller
+version.
+
+**Label.** Not blind. The coarse and ximin003 outcomes are seen (sketch). The fine, cs0195, cs015, ximax60 and alt
+runs are unseen.
+
+**May claim:** the formal verdict for the scalar-memory closure (A1, A2′, A6 untested, A7, A7′, W) against
+[0.37, 0.43].
+
+**May not claim:**
+- everything listed in 9.11;
+- that A6 was measured;
+- that the coarse or ximin003 κ are post-freeze predictions.
+
+**Status.** FROZEN on the judge's acceptance (DERIVATION). The runs start only after that acceptance is recorded,
+each on a helper session, and each log records the commit SHA.
+
+**9.12 step 4 (the wall edge; 2026-12-15 03:21 UTC): the L + G7 edge growth is an energy flux through the window
+bottom in the A7 operator (fp77, decision rule committed before the run).**
+- (a) L alone: max Re = 0.0000 at θ = 0 and π/2, at ξ_min = 0.03, 0.01 and 0.003.
+- (b) The W-Hermitian part of the A7 block D ν D − ν has a positive generalised eigenvalue peaked at ξ_min: +34, +109
+  and +373 at ξ_min = 0.03, 0.01 and 0.003, scaling as 1/ξ_min.
+- (c) The zero-flux (summation-by-parts) form −W⁻¹D^H W ν D − ν is W-negative definite (−4.5e-3), and with it
+  max Re of L + G7 is −0.006 to −0.033 at every ξ_min and angle, peaked in the interior.
+- All three hold, so by the stated rule the fp76 L + G7 growth is the A7 boundary flux. It is a defect of the
+  discrete A7 operator: the conservative form D ν D carries the boundary term −ν f* f′ at ξ_min, which the closed
+  window never sets. It is not physics.
+- **Consequences.**
+  - G7 sits in every a″ and a‴ solve (the Lyapunov operator). The frozen a″ runs carry the defect; their verdict
+    stays as frozen, with the defect disclosed.
+  - The 9.13 freeze is **on hold**. Freezing a‴ with a known numerical defect in a frozen operator would test the
+    defect too.
+  - Owed next: whether the S1 edge growth (fp74/fp76: +6 to +12 at ξ 0.01-0.013) is the same kind of boundary flux.
+    If it is, zero-flux forms of G7 and S1 may make the operator response well-posed. A6 would then be measurable,
+    and the owner's override would not be needed.
+
+**9.12 step 4b (03:23 UTC): S1 growth: INTERIOR by the stated rule, but mostly edge (fp78, rule committed before the
+run).**
+- The dominant positive eigenvalues of S1(∞) (a‴ weights, both smoke states) are edge-localised:
+  - 85-89% of |v| lies below 3 ξ_min;
+  - the size is +9.0 to +12.0 at ξ_min = 0.01 and +29 to +38 at 0.003, a ratio of 3.14 against 3.33 for 1/ξ_min.
+  - This is the fp77 signature.
+- One smaller eigenvalue is interior: +1.985, peaked at ξ = 0.835 with 4% below 3 ξ_min, at ξ_min = 0.003 and
+  θ = π/2. There is none above 0.5 at ξ_min = 0.01. The rule gives INTERIOR whenever any such direction exists, so
+  the verdict is INTERIOR.
+- The zero-flux G7 lowers max Re of L + G7 + S1(∞) only from +12-38 to +7-32, so S1's own edge term dominates.
+- **Reading.** There are two separate defects or effects.
+  - (i) S1 has an edge growth of the same 1/ξ_min type as A7. Its zero-flux discretisation must be derived from the
+    energy form of S1 (boundary terms of D_a D_b Lap⁻¹ D_i D_j at ξ_min).
+  - (ii) An interior growing direction exists at one state. Backscatter or interior numerics is open; at the a″
+    coarse state fp76 found a similar one (+1.1 at ξ 1.04, grid-scale share 0.32).
+- The 9.13 freeze stays on hold.
+
+**9.13 answers (03:25 UTC; judge/lra_t_9_13_freeze.md, ACCEPT WITH FIXES).**
+- **The a‴ frozen-run programme is not launched.** Two reasons, each enough on its own:
+  - **Finding 1.** With the seen coarse value, rule 2 can only return FAIL or UNCONVERGED. The runs could not test the
+    band. They could only confirm a sketch number (finding 2), which the owner allowed for priority only.
+  - **fp77.** The frozen Lyapunov operator carries the A7 edge-flux defect. A frozen verdict would score the defect
+    together with the closure.
+- **Status of a‴: set aside, no verdict.**
+  - It is not recorded as a FAIL. The only κ seen is the screen-grade sketch, which is not evidence.
+  - Findings 3-6, 8 and 9 (fp75 forks, C_s reasoning, the FAIL list, A7′ of unknown size, the freeze SHA, the
+    label-frame definition) are accepted. They carry over to the next freeze, which must answer them before it is
+    judged.
+- **Finding 7.** The owner's 03:18 decision is now in NOTES.md. The unapproved lessons.md clause is marked as not a
+  rule (finding 6).
+- **Next rival, a⁗, paper first.** It is a‴ with zero-flux forms of G7 (fp77) and of S1 (to be derived). Its order:
+  - the A6 gate against the operator response, which may then be well-posed;
+  - the interior S1 direction (fp78) checked;
+  - then a freeze, with every 9.13 finding answered and no κ of an a⁗ state seen before it.
+
+**9.12 step 4c (paper): the continuum energy identity of S1 has no outer boundary term.**
+- From 8.5 Step 3, (S1 f)_a(y) = −Σ ⟨X_b(y) ∂_b ∂_a δp(y)⟩. Here δp(y) = ∫ G_N(y, z) ∂_i ∂_j [u_i f_j](z) dz, with G_N
+  the Neumann Green's function of the window closed at ξ_min.
+- Write Φ_b(y, z) = ∂ᶻ_i ∂ᶻ_j [C_bi(y, z) f_j(z)]. The energy form is
+  E = ∫ dy f_a*(y) (S1 f)_a(y) ∝ ∫∫ f_a* (∂ʸ_a ∂ʸ_b G_N) Φ_b.
+- [EXACT] With ∂_a f_a = 0, f_a* ∂_a(·) = ∂_a(f_a* ·). The y-integral of the total derivative leaves only
+  −f_y*(ξ_min)(·)(ξ_min), which is zero because f_y(ξ_min) = 0 (the Leray wall row).
+  - So E = −∫∫ f_a* (∂_b G_N) ∂ʸ_a Φ_b. The outer derivative moves onto X_b(y) through C, and in the continuum there
+    is no boundary term from it.
+- So, unlike A7, the continuous S1 on the closed window has no outer boundary flux. The discrete edge growth is
+  instead very sensitive to the edge stencil: fp79 gives 8 to 2500 across stencils that all approximate the same
+  continuum operator. That sensitivity points to an unresolved or ill-conditioned edge, not to a missing boundary
+  condition.
+- **Next test (to be stated with its rule before running): edge resolution.** Refine the grid near ξ_min only, at a
+  fixed window and a fixed background state (R interpolated in s), and watch whether the edge eigenvalue of S1
+  converges or grows.
+  - If it grows, the edge growth is numerical, and a resolved edge treatment is owed.
+  - If it converges, it is a property of the closed-window S1, the A1 reading.
+
+**9.12 step 4d: S1 edge growth under refinement (fp80; rule committed before the run): UNCLEAR by the rule, and it
+changes sign.**
+- At a fixed window, with the a‴ coarse R interpolated in s and re-projected, the a‴ g re-solved on each grid:
+
+  | n | edge max Re, θ = 0 | edge max Re, θ = π/2 | interior max Re, θ = 0 | interior max Re, θ = π/2 |
+  |---|---|---|---|---|
+  | 32 | +11.958 | +12.022 | −0.151 | +0.380 |
+  | 48 | −30.3 | −34.8 | −0.382 | −0.249 |
+  | 64 | −40.8 | −46.7 | −0.333 | −0.230 |
+
+  - The n = 32 row reproduces fp78 exactly (the interpolation is the identity there).
+- The rule (CONVERGES, GROWS, or UNCLEAR) did not foresee a change of sign, so the verdict is UNCLEAR. Stated as
+  information: at n = 48 and 64, S1(∞) has no growing direction at either angle. The +12 edge growth is a property
+  of the n = 32 edge resolution, not of the closed-window S1.
+- **Caveats.**
+  - The refined backgrounds are interpolated, not solved fixed points.
+  - The edge eigenvalues have not converged (−30 → −41, −35 → −47); the edge is still not resolved at n = 64.
+  - All a″ and a‴ frozen and smoke runs used n = 32 (coarse) or 40 (fine), so they carry this edge
+    under-resolution.
+- **Consequence.** With the zero-flux G7 (fp77) and n ≥ 48, the operator response may be well-posed, and the A6
+  gate may become measurable. That is step 5, to be stated with its gate and judged before it is run.
+
+**9.12 step 5 (PROPOSED; to be judged before it is run): the 9.9 F5 A6 gate on a resolved edge. [Superseded by step 5′ below.]**
+*Fuller version.* The operator response dG/dτ = (L + G7_zf + P S1(τ)) G of fp72, with two changes, each a fix of a
+measured defect, not a new closure:
+- G7_zf: the zero-flux A7 operator −W⁻¹D^H W ν D − ν (fp77). The committed form injects energy through the window
+  bottom.
+- Grid n = 48 and n = 64 on the same window [0.01, 30] (fp80: no S1 direction grows there).
+- Everything else is as fp72: the S1(τ) memory from the a‴ g on the same grid, the shear weight on (SHEARW = 1), and
+  m(τ) = Re tr(W G_lab R)/tr(W R).
+
+*State.* The a‴ coarse smoke R (n = 32), interpolated in s by interp_matrix (order 6) and re-projected with the
+dealiased projector of the new grid, as fp80. The a‴ g is re-solved on that grid with G7_zf in its A7 rate.
+- This is a measurement of A6 at that background, not at an a⁗ fixed point.
+- The gate is repeated on the a⁗ smoke state before any a⁗ freeze. That repeat decides; this run tells whether it is
+  worth deriving a⁗.
+
+*Script.* fp81_a6_gate_resolved.py, a copy of fp72 with the interpolation and the G7_zf option. fp72 stays
+unchanged. τ ∈ [0, 20]; NSTEP 4000, and 8000 at n = 48 for the step check.
+
+*Reading (fixed now).*
+- **Evaluable** if, at every angle and on both grids, max m ≤ 1 and |m(20)| ≤ 1e-2.
+- **Converged** if ∫m/∫g agrees within 2% between n = 48 and n = 64 at every angle, and within 2% between NSTEP 4000
+  and 8000 at n = 48.
+- If evaluable and converged:
+  - A6 PASS if |∫m/∫g − 1| ≤ 10% at every angle (on n = 64);
+  - A6 FAIL otherwise, with the per-angle sizes reported.
+- **Not evaluable**: then A6 still has no well-posed fuller version, and the edge work goes on (step 4).
+- **Not converged**: reported, with no gate verdict. A run at n = 80 is then stated separately before it is run.
+- Half-lives are reported, not gated.
+
+*Prior.* fp80 shows no S1 growth at n ≥ 48, and G7_zf removes the L + G7 growth. But L + G7_zf + S1(τ) at finite τ
+has not been checked: the non-normal transient growth and the τ-dependence of S1 can still drive m above 1.
+- Evaluable: about 55%.
+- Given evaluable, PASS: about 55%. The early-time agreement was within 1.3%, but the long-time memory is unknown.
+
+*Prints.* No κ, I, P_tot or E.
+
+**9.12 step 5′ (answers to judge/lra_t_9_12_step5.md, ACCEPT WITH FIXES; supersedes step 5 where they differ;
+written before any fp81 run).**
+1. **A7 boundary choice (F1), entered in the ledger under A7.**
+   - Statement: no sub-table eddy flux through either window end. The natural condition ν f′ = 0 holds at ξ_min and
+     at ξ_max.
+   - Justification: the window is already closed for S1 (step 4c, Neumann G_N, v = 0 at ξ_min), and the committed
+     A7 stated no condition. Its discrete one-sided closure injected energy (fp77), which is not a condition either.
+   - Expected failure: the real sub-table flux through ξ_min, where the window bottom is not the wall, and through
+     ξ_max.
+   - This is a closure choice, not a neutral fix.
+2. **Consistency (F2).**
+   - The W-adjoint form of step 5 is withdrawn. Its edge rows are inconsistent: the probe error at rows 0-3 is 3% →
+     5% → 7% as n goes 32 → 48 → 64.
+   - It is replaced by the 4th-order diagonal-norm SBP pair (fp82, SBP4):
+     - the SBP identity holds to 2.2e-16;
+     - W A is negative definite;
+     - the error on a smooth zero-flux bump is 0.94% → 0.19% → 0.06% over all rows;
+     - max Re of L + G7_sbp4 ≤ −0.001 at every n and angle.
+   - The 2nd-order pair was tried first under the same rule and missed (ii), at 2.4% (fp82_g7_sbp_check.log).
+3. **Role (F3).**
+   - This run is a screening measurement of A6 at a non-fixed-point background (the n = 32 a‴ R, made with the
+     defective G7, interpolated). It is not the 9.9 F5 gate.
+   - Branches:
+     - bounded and within 10%: derive a⁗ (G7_sbp4, n ≥ 48) and repeat this measurement on its smoke state, which is
+       then the F5 gate;
+     - bounded and beyond 10%: A6 goes to paper; the scalar memory is then measured to be insufficient on a bounded
+       fuller version;
+     - not evaluable: the edge work continues.
+   - fp81's last line now prints only numbers. It no longer prints a verdict.
+4. **Rule (F4).**
+   - (a) Evaluable: max m ≤ 1.01 and |m(20)| ≤ 1e-2 at every angle, in every run (n = 48 and 64 at NSTEP 4000, and
+     n = 64 at NSTEP 8000).
+   - (c) Agreement: |r₆₄/r₄₈ − 1| ≤ 0.02 and |r₆₄(4000)/r₆₄(8000) − 1| ≤ 0.02 at every angle, where r = ∫m/∫g.
+   - (d) The step check is on n = 64, the grid that decides.
+   - (e) If the grids do not agree, one run is made at n = 80 (NSTEP 4000). If |r₈₀/r₆₄ − 1| ≤ 0.02, n = 80 decides.
+     Otherwise the result is "not converged", with no verdict, and step 5 ends.
+   - Verdict: |r − 1| ≤ 0.10 at every angle on the deciding grid.
+5. **Evidence (F5).** The title's "resolved" is replaced by "refined". fp80 covers 2 angles, at τ = ∞, with the
+   committed G7 in g. Its edge eigenvalues have not converged.
+6. **a⁗ (F6).**
+   - Definition: a‴ with G7_sbp4 and n ≥ 48.
+   - S1 is unchanged, because step 4c shows that the continuum S1 has no outer boundary term, and the fp79 adjoint
+     variants made the edge worse.
+   - This replaces the 9.13 answers' "zero-flux forms of G7 and of S1".
+7. **Limit (F7).** The background carries n = 32 edge content shaped by the old G7. The result is a statement about A6
+   at that R only.
+
+## 9.14 Rival (a⁗): a‴ with the audited operators (paper, 2026-12-15; not frozen)
+**Definition.** a‴ (9.8, with the shear weight) with three numerical changes. Each comes from a check whose rule was
+written before it was run:
+- **A7 in zero-flux SBP4 form** (fp77, fp82; `G7FORM=sbp4`). This is the A7 boundary choice of 9.12 step 5′: no
+  sub-table flux through either window end.
+- **L in Galerkin form** Sl A S, without the collocation projector (fp83 and audit item 4; `LFORM=galerkin`). This is
+  exact lift-up plus exact advection in the energy form.
+- **n ≥ 48 at ξ_min = 0.01**, and the same Δs at other windows. The S1 edge and interior growth vanish there (fp80,
+  fp84). The n = 32 grid is under-resolved at the edge.
+
+Defaults in the code are unchanged; the default path reproduces iteration 0 of fp67_smoke_coarse.log exactly.
+
+**Known residual defects (audit, minor):**
+- single-triad energy imbalance 0.1-0.2% at n = 64 (fp85);
+- the S1 edge eigenvalues are damped at n ≥ 48 but not converged.
+
+**Still open in the audit:**
+- item 7, the window offset of scaled members (W);
+- item 8, convergence of the fixed point in n.
+Item 8 is measured by the smokes below. They print no κ, I, P_tot or E.
+
+**Smokes (screen-grade, not scored).** n = 48 at [0.01, 30] and n = 56 at [0.003, 30], and n = 32 at [0.01, 30]
+for the n-comparison. Each has SHEAR = 1, G7FORM = sbp4, LFORM = galerkin, NT = 8, NPSI = 8, NR = 96, C_s = 0.256,
+AAM = 6. Being smokes, they may resume from their own saved state after a container restart.
+
+**Item 8 test, stated now.** Take the a⁗ smoke states at n = 32 and 48 (window [0.01, 30]). Compare the normalised
+shape of the angle-summed wall-normal energy profile, e(ξ)/max e, on the common nodes. This compares shape only; the
+amplitude, I, P_tot and E are not printed.
+- The fixed point is converged in n if the max abs difference is ≤ 0.02.
+- Otherwise item 8 is a DEFECT, and the deciding a⁗ grid must be finer.
+
+### 9.15 A7′ size measured (answer to 9.13 finding 6; diagnostic, fp88), 2026-12-15 04:38 UTC
+**Fuller version of A7′, derived from the inputs of A7.** A7 is built on the Kolmogorov range below the table:
+ν = C_s ε^{1/3} l_c^{4/3}, with l_c = y/ξ_max and ε = P_tot/y. Each sub-table band q > k_c carries E(q) ∝ q^{-5/3} and
+responds with its own memory g_q = exp(−τ/τ_q), where τ_q = τ_c (q/k_c)^{-2/3} and τ_c = l_c^{2/3} ε^{-1/3}. Its
+contribution to the damping at lag τ is then E(q) ∫_0^τ g_q. Summed over the bands, at each height:
+- ν(τ) = ν f(τ/τ_c), where f(x) = ∫_1^∞ u^{-7/3}(1 − e^{−x u^{2/3}}) du / ∫_1^∞ u^{-7/3} du;
+- f → 1 as x → ∞, and A7′ is the case f ≡ 1.
+
+The rate is linear in ν, so η_A7(φ; τ) = Σ_i ν_i f(τ/τ_c,i) e_i(φ) (checked to 2.5e-16). Two parts are estimates:
+- the exponential band memory;
+- the O(1) constant in τ_c.
+So τ_c is bracketed by factors of 3 (TCF = 1/3, 1, 3).
+
+**Measured** (fp88), with the a⁗ operator (SBP4 A7) on the a‴ smoke states. This screens A7′; it is not evidence
+for a law. The table compares the fuller version with A7′:
+
+| state | TCF | ∫g change | θ_kpq change over the S1 nodes: median (max) |
+|---|---|---|---|
+| a‴ coarse, n 32 | 1/3 | +0.16-0.19% | +0.47% (0.70%) |
+| a‴ coarse, n 32 | 1 | +0.42-0.48% | +1.01% (1.43%) |
+| a‴ coarse, n 32 | 3 | +0.87-0.93% | +1.70% (2.27%) |
+| a‴ ξ_min 0.003, n 37 | 1 | +0.51-0.59% | +1.20% (1.70%) |
+
+τ_c ranges from 7e-4 of the g half-life (deep in the window) to about 2 g half-lives (at ξ_max), as 9.8 expected.
+- **Size of A7′:** the transfer weights θ are 0.5-2.3% too small, the same sign at every node, well under the 10%
+  removal threshold. A7′ therefore stays a declared assumption with this size, and it is not removed.
+  - Removing it would add an uncalibrated O(1) time constant.
+  - Its bracketed effect is smaller than the per-cent level the freeze can resolve.
+- **Repeat at the freeze:** fp88 is repeated on the a⁗ smoke state at n = 48 before the a⁗ freeze. The size written
+  into the freeze is the one measured there.
+
+### 9.16 Prediction for rival (a⁗): DRAFT (2026-12-15 04:41 UTC; not frozen; no κ, I, P_tot or E of any a⁗ state seen)
+**Order (owner setting, 2026-12-15).** The decisive run comes only after the full audit is clean. This entry is
+frozen only when all of the following hold:
+1. item 7 (W, fp73 on the a⁗ smokes at ξ_min 0.01 and 0.003) is read;
+2. item 8 (fp87, n 32 against 48) is read;
+3. the F5 gate (fp81 on the a⁗ n48 smoke state, rule of 9.12 step 5′) is read;
+4. fp88 is repeated on the a⁗ n48 smoke state;
+5. the judge (DERIVATION) accepts.
+
+The sizes measured in steps 1-4 enter the table below. A threshold that is crossed stops the freeze, as in the 9.9 F5
+table.
+
+**Definition.** As 9.14: a‴ (9.8-9.11) with the SBP4 zero-flux A7 (G7FORM=sbp4), the Galerkin L (LFORM=galerkin)
+and n ≥ 48 at ξ_min = 0.01. Everything else is as 9.11 and its corrections block: S1 with the shear weight, scalar
+memory g, C_s = 0.256, NT = 8, NPSI = 8, NR = 96 and AAM = 6. κ = sqrt(I_window + I_A7) (fp63).
+
+**Hypothesis and assumptions.**
+- A1 (the second-order truncation in X) and A2′ are the hypothesis under test: the LRA closure itself. They are not
+  simplifications within it, and their fuller version is the unclosed problem. Their size is what the verdict
+  measures, so they carry no size of their own.
+- The simplifications within the closure, each with its fuller version and its measured size:
+
+| label | fuller version | size (state) | threshold → consequence |
+|---|---|---|---|
+| A6, scalar memory | operator response (fp81 rule) | step 3 | 9.12 step 5′ branches |
+| A7′, memoryless sub-table rate | Kolmogorov band memory (9.15) | θ +0.5-2.3%, ∫g +0.2-0.9% (a‴ states); step 4 | 10% → removed |
+| A7 boundary choice | none: a modelling choice (no sub-table flux at either window end) | — | named in a FAIL |
+| W, the window | wider window | step 1 (ρ_W) | 10% → W to paper |
+| angle interpolation of g | 2Nt tables | 1.6e-4 (fp71) | 2% |
+| single-triad energy imbalance | split-form vertex | 0.1-0.2% at n 64 (fp85) | 2% |
+| C_s (A7, calibrated) | rule 3 alternatives 0.195 and 0.15 | reported, no number predicted | rule 3 |
+| ξ_max | rule 4 alternative 60 | reported, no number predicted | rule 4 |
+
+**Answers to the 9.13 findings that carry over.**
+- **Finding 3.** fp86_verdict_a4.py:
+  - one copy per tag;
+  - rules 3-5 reported whatever the headline;
+  - the first line of each log must hold FROZEN_SHA, the exact command and the env list, else the run is INVALID;
+  - the g change is read as printed.
+  - ξ_max = 60 carries no expected number: it is reported, and rule 4 decides.
+- **Finding 4.** No C_s prediction is made. The judge is right that C_s enters G7 in the Lyapunov operator and η_A7,
+  not just I_A7. The size is unknown before the runs, and rule 3 reports it.
+- **Finding 5.** A FAIL names the whole set, and cannot single out one member: A1, A2′, A6 (size from step 3), A7
+  with its C_s and its boundary choice, A7′, W (size from step 1), and the numerical error δ.
+  - The fp76 A1 evidence concerned the operator response, which a⁗ does not use, so it is not cited.
+  - No statement on which route gives A6 a fuller version.
+- **Finding 6.** A7′ now has a measured size (9.15). The unapproved clause in lessons.md is marked "not a rule".
+- **Finding 8.** The freeze commit is the one that sets FROZEN_SHA in fp86. Every run log must name that SHA in its
+  first line. A run begun before that commit is INVALID.
+- **Finding 9.** The A6 row above replaces every earlier A6 row. The label-frame definition of the 9.11 corrections
+  (g in the frame |k| = 1, g_m(τ) = g(φ_m; |m| τ)) stands unchanged.
+- **Exact resume.** A frozen run may resume from its own checkpoint after a container restart: fp67 with CKPT=1 and
+  RESUME=1. The resume is bit-identical (fp67_ckpt_check.log). Each resume is recorded in the log by its "resumed
+  from" line.
+
+**Prediction (to be completed before the freeze, without any a⁗ κ).** The band is κ in [0.37, 0.43], as 9.6.
+- The only κ information is the screen-grade a‴ sketch: 0.34 coarse, n 32, at the defective operators.
+- a⁗ changes the A7 operator at the window ends (A7 ≈ 1.5% of I at the a‴ state) and the advection L only at the
+  lower edge. The a‴ value is therefore the expected centre, and the expected headline is FAIL (low).
+- This is written as the expectation now. It may still be revised by the step 1-4 sizes, but never by any a⁗ κ.
+- What a FAIL would mean here: the first defect-free verdict on the scalar-memory LRA closure in the log layer.
+
+**Label.** Blind for every run: no κ of any a⁗ state is evaluated before the freeze. The smokes print none (fp67
+without SHOWE), and fp73 and fp87 print only ratios and shapes.
+
+**9.6 frozen runs: resume from checkpoint (disclosed deviation, owner decision 2026-12-15).** The a″ fine pass died at
+three container restarts before it could finish. The owner approved resuming from checkpoints as the standard for long
+runs. The remaining a″ run (fine) is therefore launched through tools/run_resumable.sh with fp62 at the commit that
+adds CKPT/RESUME.
+- The default path of fp62 is unchanged: the change only writes a checkpoint when CKPT=1 and reads one when RESUME=1.
+- The resume is bit-identical (run_resumable_check.log).
+- The frozen command, settings and verdict script fp65 are unchanged.
+- This overrides, by the owner's decision, the 9.6 sentence "never from a saved state", for the run's own checkpoint
+  only. Every run still starts fresh from the frozen initial kernel; a resume continues that same run exactly. A state
+  from any other run is still never used.
+- The run's log records its commit, and every resume ("resumed from … at it N").

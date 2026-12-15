@@ -1,0 +1,10 @@
+n 32 theta 0.00: e(L vs lift-up) 7.73e-03 (residue peaks at xi 0.0168); advection Hermitian part / lift-up 2.60e-15
+n 32 theta 0.79: e(L vs lift-up) 7.73e-03 (residue peaks at xi 0.0168); advection Hermitian part / lift-up 1.54e-15
+n 32 theta 1.57: e(L vs lift-up) 3.38e-17 (residue peaks at xi 0.0168); advection Hermitian part / lift-up 3.63e-30
+n 48 theta 0.00: e(L vs lift-up) 4.70e-03 (residue peaks at xi 0.0141); advection Hermitian part / lift-up 2.48e-15
+n 48 theta 0.79: e(L vs lift-up) 4.70e-03 (residue peaks at xi 0.0141); advection Hermitian part / lift-up 2.05e-15
+n 48 theta 1.57: e(L vs lift-up) 4.24e-17 (residue peaks at xi 0.0141); advection Hermitian part / lift-up 1.46e-29
+n 64 theta 0.00: e(L vs lift-up) 3.43e-03 (residue peaks at xi 0.0129); advection Hermitian part / lift-up 2.03e-15
+n 64 theta 0.79: e(L vs lift-up) 3.43e-03 (residue peaks at xi 0.0129); advection Hermitian part / lift-up 2.48e-15
+n 64 theta 1.57: e(L vs lift-up) 4.96e-17 (residue peaks at xi 0.0129); advection Hermitian part / lift-up 2.53e-29
+DEFECT

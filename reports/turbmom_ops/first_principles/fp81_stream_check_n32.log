@@ -1,0 +1,11 @@
+# fp81 streaming-m check: old (stored rho/Gl) vs new (per-step m) at N=32 TMAX=2 NSTEP=100 NWORK=4: diff empty (identical). Screen-grade check of code equivalence only.
+N=32 NSTEP=100 TMAX=2 G7=zero-flux SHEARW=1; state smoke_a3_coarse.npz (n0 32, interpolated); a''' g solve 30 its (change 5.2e-10), g(s_max) 0.0e+00
+phi 0.000: m at tau 0.25, 0.5, 1, 2: [   0.984    0.947    0.75  -435.075]  g: [0.985 0.952 0.851 0.599]  max m 1.000  m(2) -435.075  int m / int g -33.765  half-life m 1.140 g 2.436
+phi 0.393: m at tau 0.25, 0.5, 1, 2: [ 9.860000e-01  9.520000e-01  7.460000e-01 -1.125957e+03]  g: [0.985 0.952 0.854 0.605]  max m 1.000  m(2) -1125.957  int m / int g -80.379  half-life m 1.120 g 2.436
+phi 0.785: m at tau 0.25, 0.5, 1, 2: [ 9.910000e-01  9.620000e-01  7.430000e-01 -3.393527e+03]  g: [0.986 0.955 0.86  0.622]  max m 1.000  m(2) -3393.527  int m / int g -190.598  half-life m 1.120 g 2.551
+phi 1.178: m at tau 0.25, 0.5, 1, 2: [ 9.960000e-01  9.740000e-01  6.740000e-01 -3.216051e+03]  g: [0.986 0.957 0.869 0.644]  max m 1.001  m(2) -3216.051  int m / int g -189.279  half-life m 1.060 g 2.671
+phi 1.571: m at tau 0.25, 0.5, 1, 2: [ 1.000000e+00  9.820000e-01  6.940000e-01 -1.897765e+03]  g: [0.987 0.959 0.875 0.66 ]  max m 1.002  m(2) -1897.765  int m / int g -111.434  half-life m 1.080 g 2.734
+phi 1.963: m at tau 0.25, 0.5, 1, 2: [ 9.960000e-01  9.740000e-01  6.740000e-01 -3.216051e+03]  g: [0.986 0.957 0.869 0.644]  max m 1.001  m(2) -3216.051  int m / int g -189.279  half-life m 1.060 g 2.671
+phi 2.356: m at tau 0.25, 0.5, 1, 2: [ 9.910000e-01  9.620000e-01  7.430000e-01 -3.393527e+03]  g: [0.986 0.955 0.86  0.622]  max m 1.000  m(2) -3393.527  int m / int g -190.598  half-life m 1.120 g 2.551
+phi 2.749: m at tau 0.25, 0.5, 1, 2: [ 9.860000e-01  9.520000e-01  7.460000e-01 -1.125957e+03]  g: [0.985 0.952 0.854 0.605]  max m 1.000  m(2) -1125.957  int m / int g -80.379  half-life m 1.120 g 2.436
+largest memory-time difference 191.598; max m over angles 1.0022; max |m(TMAX)| 3.39e+03 (reading: DERIV 9.12 step 5')

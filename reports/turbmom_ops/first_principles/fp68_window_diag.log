@@ -1,0 +1,19 @@
+coarse: I_window 2.1582
+   xi  0.010: uv integrand per ln xi -0.0000  energy per ln xi 0.577  share of I below -0.000
+   xi  0.030: uv integrand per ln xi 0.0056  energy per ln xi 1.378  share of I below 0.001
+   xi  0.100: uv integrand per ln xi 0.0442  energy per ln xi 1.881  share of I below 0.015
+   xi  0.300: uv integrand per ln xi 0.1825  energy per ln xi 2.413  share of I below 0.074
+   xi  1.000: uv integrand per ln xi 0.6462  energy per ln xi 3.720  share of I below 0.314
+   xi  3.000: uv integrand per ln xi 0.8801  energy per ln xi 3.864  share of I below 0.772
+   xi 10.000: uv integrand per ln xi 0.1153  energy per ln xi 0.602  share of I below 0.990
+   xi 30.000: uv integrand per ln xi 0.0000  energy per ln xi 0.000  share of I below 1.000
+ximin003: I_window 3.7308
+   xi  0.003: uv integrand per ln xi -0.0000  energy per ln xi 0.669  share of I below -0.000
+   xi  0.010: uv integrand per ln xi 0.0016  energy per ln xi 1.846  share of I below 0.000
+   xi  0.030: uv integrand per ln xi 0.0141  energy per ln xi 2.592  share of I below 0.002
+   xi  0.100: uv integrand per ln xi 0.0852  energy per ln xi 3.355  share of I below 0.018
+   xi  0.300: uv integrand per ln xi 0.3388  energy per ln xi 4.217  share of I below 0.082
+   xi  1.000: uv integrand per ln xi 1.2023  energy per ln xi 6.635  share of I below 0.342
+   xi  3.000: uv integrand per ln xi 1.5538  energy per ln xi 7.076  share of I below 0.811
+   xi 10.000: uv integrand per ln xi 0.1486  energy per ln xi 0.828  share of I below 0.994
+   xi 30.000: uv integrand per ln xi 0.0001  energy per ln xi 0.002  share of I below 1.000

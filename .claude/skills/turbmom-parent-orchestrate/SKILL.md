@@ -94,6 +94,9 @@ Use the controls available in the current session.
   Ask for rule-commit, blocker, decisive-failure and final status updates.
   Wait for completion using the session’s agent tools. Resume interrupted
   work from the latest checkpoint after refreshing remote state and confirming the assignment.
+- Long runs (over about 15 min) are started and restarted only through `tools/run_resumable.sh`; the brief tells the
+  owning session to call it from a watch loop and on every wake (orchestration.md, "Long runs resume"; owner decision
+  2026-12-15).
 - Use a separately assigned Cloud task for work that needs an independent
   checkout or a lifecycle separate from the parent thread. Start it from the
   pushed revision containing the instructions and give it the same handoff
