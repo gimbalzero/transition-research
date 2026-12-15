@@ -95,7 +95,10 @@ for it in range(it0, its):
         new = np.array([to_table(mt[j], TAU5, S_GRID) for j in range(Nt)])
         gits, gdg = 0, float(np.abs(new - gtab).max()); gtab = new; ST["gtab"] = gtab
         print(f"   operator memory: max m {mt.max():.4f}; max |m(TMAX)| {np.abs(mt[:, -1]).max():.1e}; "
-              f"int m per angle {np.round(np.trapezoid(mt, TAU5, axis=1), 3)}; min theta {theta_min(gtab, S_GRID, QQ, Nt):+.2e}", flush=True)
+              f"int m per angle {np.round(np.trapezoid(mt, TAU5, axis=1), 3)}; "
+              f"min theta S1 nodes {theta_min(gtab, S_GRID, QQ, Nt):+.2e}, transfer nodes "
+              f"{theta_min(gtab, S_GRID, QQ, Nt, quad=lambda a: alpha_quadrature(a, NPSI, NR, 1 / LAM, LAM)):+.2e}",
+              flush=True)
     with get_context("fork").Pool(NW) as p:
         out = p.map(work, range(Nt))
     rn = np.array([o[0] for o in out])

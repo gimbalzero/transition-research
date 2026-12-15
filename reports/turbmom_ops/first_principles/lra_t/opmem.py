@@ -70,11 +70,13 @@ def to_table(m, TAU, s, tail_frac=0.25):
     return out
 
 
-def theta_min(mtab, s, QQ, Nt):
-    """min over the S1 nodes and table angles of theta_kpq = int m_k m_p m_q (realisability needs theta >= 0)."""
+def theta_min(mtab, s, QQ, Nt, quad=None):
+    """min over the S1 nodes and table angles of theta_kpq = int m_k m_p m_q.  quad (optional): a function
+    theta -> (nodes, weights), the transfer quadrature; then the min is taken over its nodes instead.  Realisability
+    (F >= 0) needs theta >= 0 at the transfer nodes, the ones the noise uses (judge 9.19 finding 1)."""
     mem = MemTable(mtab, s); th = []
     for j in range(Nt):
         a = np.pi * j / Nt; k = (np.cos(a), np.sin(a))
-        for p in QQ[0]:
+        for p in (QQ[0] if quad is None else quad(a)[0]):
             q = (k[0] - p[0], k[1] - p[1]); th.append(mem.theta(k, tuple(p), q))
     return float(np.min(th))

@@ -1751,3 +1751,32 @@ arbitrary tables) then gives zero per triad. With m^G = m the three weights coin
 4. Smokes through the launcher, at the grid step 5′ decides.
 5. A6″ by fp89 with the two-memory sc.
 6. Freeze.
+
+**9.19 answers (05:58 UTC; judge/lra_t_9_19.md, SOUND WITH LIMITS). These override the 9.19 text where the two differ.**
+1. **Nodes (finding 1; it also applies to a⁵).** The θ ≥ 0 check now runs on the transfer nodes, the ones the noise
+   uses:
+   - opmem.theta_min takes quad=;
+   - fp67 MEMFORM=operator prints both minima (S1 nodes, transfer nodes).
+
+   a⁵ rule 1 (9.17 answers item 4) now reads "min θ ≥ 0 at the transfer nodes". For 9.19 the check is θ_k, θ_p and
+   θ_q at the transfer nodes. Smokes already running print only the S1 minimum, and they are screening only.
+2. **Conservation (findings 2-3).**
+   - Exact per triad in the continuum. On the wall grid it is resolution dependent, and the τ condition of 9.18
+     answers item 3 applies to both tables.
+   - fp49 tests only Q = G R and only the total. The component-wise identity (trilinear form, any tensor) is a paper
+     result here, and its numerical check (plan item 3) is owed: a single-triad residual per component with Q ≠ G R.
+3. **m^G as a ledger item (finding 4). New assumption A6⁗:** the response legs carry the R-independent projection, the
+   weight P. This is a choice, not derived.
+   - Expected failure: P weights every solenoidal grid direction alike, so m^G can depend on n.
+   - Validity rules as for m: max m^G ≤ 1.01, |m^G(TMAX5)| ≤ 1e-2, and its tail share reported.
+   - Two-grid agreement of ∫m^G within 2% (step 5′ style) before any freeze.
+   - Alternatives if it fails the grid test: the noise-weighted or the damping-weighted projection.
+4. **S1 from m (finding 5).** This is an assumption, not a consequence: inside S1, ∫Q_q ≈ (∫m_q) R_q is the A6″
+   projection applied to another contraction. fp89's op/sc measures A6″ only in the triad, not in S1. Its S1 share is
+   unmeasured and is named as open.
+5. **Conditions (finding 6).** Realisability needs F ≥ 0 and B stable. θ_p and θ_q need to be ≥ 0 only in their role as
+   the noise weights of p and q, which in the frame of p or q is θ_k ≥ 0 again (similarity). So the check is θ_k ≥ 0
+   at the transfer nodes in each frame.
+6. **Prior art** (prior_art_reports/lra_t_twomem_before.md, N1). Three leg-specific triad times are the multiple-rate
+   Markovian closure of Hammett & Bowman 2002 (eqs. 55, 59-69). Before any code, HB02 eqs. 55a-c are checked against
+   the weight assignment here. The new parts are the tabulated operator-projected memories and the wall setting.
