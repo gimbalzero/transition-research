@@ -768,3 +768,77 @@ There is no calibrated constant beyond C_s, which keeps its 9.6 value and altern
 - New owed item 6. In isotropic turbulence, θ from the response integral gives K = 2.47, not 1.72 (Gotoh & Kaneda 1988). So the a‴ closure has its own K_o, and the A7 constant C_s = 0.441/K_o must be computed from it, not carried over from 9.6. The homogeneous-isotropic limit of the a‴ code is the check.
 - Known failure to watch: MLRA memory is too long at low Re (GRH 1992).
 - Correction to owed item 6 (00:59 UTC; prior-art follow-up). The K = 2.47 is Kraichnan's distant-interaction algorithm (DSTA) with the LRA θ, not the LRA triad memory. The MLRA, which is a‴ in the isotropic limit where A6 is exact, equals the LRA in steady turbulence (GRH 1992, p. 142), so K_o ≈ 1.72 and C_s = 0.256 carries over. Item 6 reduces to a check: the isotropic limit of the a‴ code should give K_o ≈ 1.72. It is not a change of constant.
+
+### 9.9 Answers to the judge on 9.8 (judge/lra_t_9_8_derivation.md; 2026-12-15 01:23 UTC; before any a‴ result is read)
+**F1 (shear weight): included.**
+- With shear, X_1 = ∫(u_1 + U′(t − r) u_2) dr (the 8.9 "lag" weight). Under A6:
+  C_bi(q; τ) = G_q(τ) R^T_bi + δ_b1 U′(y) H_q(τ) R^T_2i, with H_q(τ) = ∫_0^τ τ′ g_q(τ′) dτ′ = H(φ_q; |q|τ)/|q|².
+- Hence η_k(τ) = η_A7 + Σ_q [a_k(q) G_q(τ) + b_k(q) H_q(τ)], where b_k(q) is the S1 trace with C_sh (the b = 1 rows
+  replaced by U′ times the b = 2 rows of R^T; U′ = 1/ξ in the frame |k| = 1).
+- Code: memory.s1_contribs(shear=True), solve_g(B=...), fp67 SHEAR=1.
+- Measured at the a″ state (fp69): θ changes by +0.3% (median); η_∞ changes by −1% to −2.6%.
+
+**F2 (advection phase): there is no residual phase under A6.**
+- Rival (a)'s factor e^{+i q_x U(y) τ′} converts the Eulerian two-time covariance to the label frame of the
+  displaced particle at y. For pure differential advection, Q_eul(τ)[y″; y] = e^{−i q_x U(y) τ} Q_lab, and the
+  factor cancels it exactly.
+- A6 defines Q in that label frame (Q = g R), so C carries no phase.
+- What A6 does drop is the distortion of mode q by L (shear tilting, rapid pressure, lift-up) over the memory time,
+  and the anisotropic operator form of the decorrelation. Those are the content of A6. F5 measures their size.
+
+**F3 (window): corrected.**
+- 9.7's attribution is withdrawn. fp66 measures θ at fixed R; it does not show that A6′ explains κ.
+- The a″ failure has at least two measured contributors:
+  - A6′ (θ low by about 5× at fixed R);
+  - W: ξ_min 0.01 → 0.003 moves κ by +31%, and the whole state (energy, μ) scales with the window (fp68).
+- 8.8's claim that the fixed point is independent of h is contradicted numerically for a″.
+- **W gate, before any freeze.** a‴ smokes (SHEAR=1, coarse settings) at ξ_min = 0.01 and 0.003. A script prints only
+  the ratio ρ_W = I(0.003)/I(0.01), neither I nor κ.
+  - If |ρ_W − 1| > 0.10, a‴ is not frozen and W goes to paper (9.10: the coupling of the wall-attached large scales
+    to the stress-carrying scales).
+  - ρ_W is SEEN.
+
+**F4 (E leak): fixed.** fp67 prints E only with SHOWE=1. Smokes run without it. The local smoke's E = 1.28-1.31 at
+iterations 0-3 (unconverged) is SEEN.
+
+**F5 (shortcut sizes: quantity, state, threshold, consequence).** Thresholds were written before any result:
+
+| shortcut | fuller version | quantity | state | threshold | if exceeded |
+|---|---|---|---|---|---|
+| shear weight | included | θ ratio | a″ coarse | — | (done: 0.3%) |
+| A6 | operator response with L + G7 + S1(τ) (fp72) | memory time ∫m / ∫g per angle | a″ coarse R with a‴ g; then the a‴ smoke state | 10% | not frozen; A6 to paper |
+| angle interpolation of g | g tables at 2Nt angles from the same R (fp71) | median θ change | a‴ smoke state | 2% | finer g tables become a frozen numerical setting |
+| A7′ | none is defined; bounded instead | A7 share of η_∞ | a‴ smoke state | 1% | if above, A7′ is listed with that share as its size |
+| W | — | ρ_W (F3) | a‴ smokes | 10% | not frozen; W to paper |
+| A7 (C_s), ξ_max | frozen alternatives (rules 3, 4) | — | not run before the freeze (F5 last point) | | |
+
+**F6 (code checks).**
+- fp70: transfer_mem with g = exp(−μ s) against transfer_a6. Each angle reports the relative difference of N and Gam,
+  and T/noise compares the two.
+- Gate: differences within the angle-interpolation difference (linear g against trigonometric μ). A version with
+  refined angle tables (NTI = 4) must reduce the difference. T/noise must agree within 1e-3.
+
+**F7.**
+- θ finite requires η_∞ > 0. This is checked as g(s_max) < 1e-6 at every angle (added to rule 1).
+- The "Gaussian start" sentence of 9.8 is a heuristic, not an exact statement. The exact small-s form is
+  g = 1 − η_A7 s − ½ s² Σ_q a_k(q) + O(s³), valid for s ≪ 1/|q|_max.
+
+**F8 (validity rule 1 for a‴).** All of the following:
+- dr < 1e-3 at stop;
+- B stable;
+- min weighted eigenvalue ≥ −1e-8;
+- T/noise in [−5%, +1%];
+- at the last iteration, the g solve converged (change < 1e-8) and g(s_max) < 1e-6 at every angle.
+
+**F9.**
+- Owed item 6 is withdrawn: the wall-grid code has no isotropic limit, and GKB 1988 is unread.
+- C_s = 0.256 is a constant imported from the cut-off eddy-viscosity theory with the LRA K_o = 1.72. It is not
+  derived from a‴. It stays a calibrated constant, with the 9.6 alternatives as its test.
+- The sub-grid limit of 9.4(ii) is not derived; A7 remains a stand-in. This is stated, not hidden.
+
+**F10.** The a″ coarse-fine error is unknown until the fine pass lands. The a‴ freeze carries its own fine pass
+(rule 2).
+
+**Claims.**
+- 9.8's sentence "adds no assumption apart from A7′" is withdrawn.
+- a‴ removes A6′ and includes the shear weight. It keeps A1, A2′, A6, A7, A7′, W and C_s.
