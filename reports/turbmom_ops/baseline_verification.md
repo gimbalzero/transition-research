@@ -116,6 +116,28 @@ inventory table above, the k-ω entries "yes (V5..V8)" for the free-shear rows n
 The PDF was deleted from `data/sources/`. All other items stand as frozen. The run started at ce38561 had finished
 only V1 (S-A) when it was stopped; no k-ω free-shear job had completed.
 
+## Amendment 2 (2026-12-15, before any k-ω free-shear run; coordinator FACT message)
+
+The owner supplied a lawful copy of Wilcox (2008) through the Drive folder "turbmom papers"; the coordinator read it
+and transmitted the values. Items V5, V6, V7, V7m and V8 are **restored**, with:
+
+- Source [W08]: Wilcox, D. C. (2008), AIAA J. 46(11) 2823-2838, doi:10.2514/1.36541, Table 1 ("New k-ω" = the 2006
+  model with stress limiter: far wake 0.326, mixing layer 0.096, plane jet 0.108, round jet 0.094, radial jet 0.099)
+  and Table A1 (201-point grid: 0.32600, 0.09643, 0.10740, 0.09388, 0.09890; GCI ≤ 0.2%), limit of vanishing
+  freestream k and ω. Compared values: Table A1. Pass bands as frozen in section 3 (2% around 0.10740, 0.09388, 0.32600,
+  0.09643; V7m with the conversion through our own V7 profile integral).
+- Model version: the 2006 model with cross diffusion (σ_do = 1/8), stress limiter (C_lim = 7/8) and the f_β
+  vortex-stretching function, as in `sigma.KW06` / `komega_step` (constants checked against TMR in review 10).
+- Definitions (stated conversions): jets dy_1/2/dx, no conversion. Mixing layer: Δy between (U - U_2)²/(U_1 - U_2)² =
+  0.9 and 0.1, the convention of Bardina et al. 1997 (section 2 above); W08 itself defines δ' only as dδ/dx, so the
+  identity of its mixing-layer width with B97's is an assumption, supported by the identical measured anchor
+  (0.103-0.120 in W08 Table 1, 0.115 ± 10% in B97). Far wake: η_1/2 = y_1/2/sqrt(x D/(ρU_∞²)) = y_1/2/sqrt(xθ), as for
+  B97; W08's measured range 0.320-0.400 contains B97's 0.365 (Fage & Falkner); same status (assumption, stated).
+- The k-ω `nutinf_rel` diagnostic for V8/V7m is restored in this form: if V8 or V7m misses, one extra run of the same
+  recipe with `kinf = 1e-12`, `nutinf_rel = 1` (existing options; ω_∞ = 1e-5 instead of 0.1, approaching W08's
+  ω_∞ → 0 limit) is reported as a setup diagnostic, never as the row value.
+- No PDF is committed. The register row for Wilcox2008 is updated (owner-supplied, Drive).
+
 ## 4. Results
 
 (to be filled after the runs)
