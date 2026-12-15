@@ -1275,3 +1275,13 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   rule 1; no change of rule is made after the fact.
 - Cost: n80 takes about 23 min per iteration on 4 cores (n64 13-25 min, n48 6 min). A converged n80 run is of the
   order of 10 h, so the seven-run frozen table needs helpers or more cores.
+
+### 08:30 UTC, 2026-12-15: check-in (screen-grade, no κ)
+- a⁵ n48 TMAX5 20 (helper fine2): dr 1.96e-4 at it 30; the plateau near 7e-3 at its 13-19 was passed, no stall.
+  T/noise −0.010, inside [−0.05, 0.01].
+- a⁵ n48 TMAX5 40 it 19 dr 6.4e-3; n56@0.003 it 20 dr 4.2e-3; n80 it 3 dr 0.108; n64 (local) it 5 dr 0.057, resumed
+  twice by the launcher after restarts.
+- a⁗ n56@0.003 converged (59 its, helper branch claude/frozen-run-ximax60 at 8c45dda); that helper now runs the first
+  a⁶ smoke (MEMFORM=operator2, n48, TMAX5 40) as a hedge for gate G1.
+- Baseline: verification merged; Result 113 (fixes and re-scoring) frozen at b2a3b96 after two GATEs
+  (judge/R113_gate_1.md FAIL, R113_gate_2.md PASS WITH CONDITIONS C1-C8, adopted verbatim); the helper is implementing.
