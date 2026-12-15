@@ -104,6 +104,6 @@ is used.
 
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
-| 68 | Rotation dominance of the mean deformation (q < 0) shortens the stress length by 1 − β Ri, Ri = −q (candidate R1, flank cut) | Bradshaw's curvature–buoyancy analogy; q ≈ −2e′ in curved shear (D56 §2) | — | Ri on the jet flank (10⁻³–3·10⁻²) is below the curved-layer range | proposed; prediction P-D56 says FAIL for the jets |
+| 68 | Rotation dominance of the mean deformation (q < 0) shortens the stress length by 1 − β Ri, Ri = −q (candidate R1, flank cut) | Bradshaw's curvature–buoyancy analogy; q ≈ −2e′ in curved shear (D56 §2) | — | Ri on the jet flank (10⁻³–3·10⁻²) is below the curved-layer range | screened out (D56 §11, screen-grade): no single β passes both jets (plane near β 8, round near β 4); cliff-like, non-monotone response |
 | 69 | β from convex curved wall layers (7–10) transfers to the free-shear flank | one rotation-dominance response | Bradshaw 1973 (secondary) | Lucarelli et al. 2018 α ≈ 1 in wave layers | proposed, untested |
-| 70 | The paper response of the Principle's similarity S to a flank cut is the direct path through f(1) = ½ plus the edge path through x_e | the structure of the similarity problem | — | frozen-shape estimates are not bounds (A63 broken) | shortcut; wide band |
+| 70 | The paper response of the Principle's similarity S to a flank cut is the direct path through f(1) = ½ plus the edge path through x_e | the structure of the similarity problem | — | frozen-shape estimates are not bounds (A63 broken) | **BROKEN** (D56 screen: the edge path collapses ξ_1%; P-D56 falsified) |

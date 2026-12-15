@@ -1,0 +1,5 @@
+[screen] plane_jet n 1001: beta 0: S 0.1814 (conv, x_1% 1.663);  beta 7: S 0.1299 (conv, x_1% 1.484);  beta 10: S 0.0604 (conv, x_1% 1.180)
+[screen] plane_jet n 2001: beta 0: S 0.1814 (conv, x_1% 1.663);  beta 7: S 0.1294 (conv, x_1% 1.482);  beta 10: S 0.0599 (conv, x_1% 1.177)
+[screen] round_jet n 1001: beta 0: S 0.1239 (conv, x_1% 2.185);  beta 7: S 0.0382 (conv, x_1% 1.215);  beta 10: S 0.0295 (conv, x_1% 1.120)
+[screen] round_jet n 2001: beta 0: S 0.1239 (conv, x_1% 2.185);  beta 7: S 0.0382 (conv, x_1% 1.215);  beta 10: S 0.0292 (conv, x_1% 1.117)
+[screen] plane jet: beta needed for S = 0.110 (n 1001): 56.3  (S at that beta 0.1096)

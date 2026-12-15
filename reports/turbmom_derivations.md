@@ -6182,7 +6182,7 @@ allowed for, scoped as follows:
   - non-local measures and transported states, including a functional of the layer (D45 §8); they are outside the
     class.
 
-## D56 (2026-12-15). Of D55's four open members, which can pass the jets with parallel wall flows bit-identical, and does the top one? Status: PREDICTION WRITTEN (blind; not frozen as a reservation, no judge yet). The top-ranked member, a rotation-dominance cut of the Principle's length on the jet flank with Bradshaw's curvature coefficient, is predicted to FAIL the plane and round jets. A sketch-lane screen, written down before it is run (§11), follows the commit of this prediction. Research session `claude/principle-jets-derivation`.
+## D56 (2026-12-15). Of D55's four open members, which can pass the jets with parallel wall flows bit-identical, and does the top one? Status: the paper prediction P-D56 was FALSIFIED by the sketch screen (screen-grade), and A70 is broken. The top member R1 was not killed by the stated test, but no single β passes both jets in the screen, and its response is cliff-like and non-monotone in β. R1 is not proposed. The prediction (commit da838a61) and the screen's decisive test (24ab9ce6) were both committed before the run. Research session `claude/principle-jets-derivation`.
 
 ### 1. Question and literature
 
@@ -6320,7 +6320,10 @@ None new for the claim lane. The kinematics are D55's (`validation/turbmom_d55_p
 
 ### 10. After the test
 
-Pending the sketch screen (§11) and, if the coordinator wants it, a claim-lane reservation.
+The prediction failed; the broken assumption is A70. The paper estimate took the edge path to be a modest
+shortening of the tail. In the screen, the cut drives g to 0 on the flank, the tail collapses and ξ_1% falls from
+1.66 to 1.18–1.48 (plane) and from 2.19 to 1.12–1.22 (round). By the project rule, A68 and A69 are not patched
+with a new constant.
 
 ### 11. Sketch-lane screen (screen-grade; written down before it is run)
 
@@ -6331,3 +6334,25 @@ by g(q). Decisive test, stated in advance:
 
 Also reported: β = 7, the round jet at β 7 and 10, and, for information, the β that brings the plane jet to 0.110.
 Outcome: below, after the run.
+
+**Outcome (SCREEN-GRADE, `reports/turbmom_ops/sketches/d56_flank_cut/screen.log` and `scan.log`; never evidence).**
+
+| | β 0 | β 7 | β 10 | grids |
+|---|---|---|---|---|
+| plane jet S | 0.1814 | 0.1299 / 0.1294 | 0.0604 / 0.0599 | n 1001 / 2001 |
+| round jet S | 0.1239 | 0.0382 | 0.0295 / 0.0292 | n 1001 / 2001 |
+
+- The decisive test is not met: S < 0.13 at β = 10, so the member is not killed by it.
+- P-D56 is falsified on both jets.
+- The β scan (n 1001, information only) shows the plane jet enters its band near β ≈ 8 (S 0.1056), where the round
+  jet is 0.035. The round jet is nearest its band near β ≈ 4 (0.0857), where the plane jet is 0.168. The two windows
+  are disjoint, so no single β passes both jets.
+- The response is a cliff: the round jet goes 0.118 → 0.086 → 0.055 over β 3 → 4 → 5.
+- The response is not monotone: the plane jet is 0.060 at β 10, 0.141 at β 20 and 0.110 at β 56. The clipped g = 0
+  zones make the solution branch-dependent.
+- The jets' order reverses in practice: the round jet is cut far more than the plane jet, because of its edge
+  collapse.
+
+Reading: within the screen, the flank cut acts as a threshold switch on the edge rather than as a graded response,
+and it cannot place both jets with one constant. Member (a) drops below (d), the layer functional, which is now the
+top open member.
