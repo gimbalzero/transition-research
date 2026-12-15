@@ -1287,3 +1287,39 @@ changes sign.**
     under-resolution.
 - **Consequence.** With the zero-flux G7 (fp77) and n ≥ 48, the operator response may be well-posed, and the A6
   gate may become measurable. That is step 5, to be stated with its gate and judged before it is run.
+
+**9.12 step 5 (PROPOSED; to be judged before it is run): the 9.9 F5 A6 gate on a resolved edge.**
+*Fuller version.* The operator response dG/dτ = (L + G7_zf + P S1(τ)) G of fp72, with two changes, each a fix of a
+measured defect, not a new closure:
+- G7_zf: the zero-flux A7 operator −W⁻¹D^H W ν D − ν (fp77). The committed form injects energy through the window
+  bottom.
+- Grid n = 48 and n = 64 on the same window [0.01, 30] (fp80: no S1 direction grows there).
+- Everything else is as fp72: the S1(τ) memory from the a‴ g on the same grid, the shear weight on (SHEARW = 1), and
+  m(τ) = Re tr(W G_lab R)/tr(W R).
+
+*State.* The a‴ coarse smoke R (n = 32), interpolated in s by interp_matrix (order 6) and re-projected with the
+dealiased projector of the new grid, as fp80. The a‴ g is re-solved on that grid with G7_zf in its A7 rate.
+- This is a measurement of A6 at that background, not at an a⁗ fixed point.
+- The gate is repeated on the a⁗ smoke state before any a⁗ freeze. That repeat decides; this run tells whether it is
+  worth deriving a⁗.
+
+*Script.* fp81_a6_gate_resolved.py, a copy of fp72 with the interpolation and the G7_zf option. fp72 stays
+unchanged. τ ∈ [0, 20]; NSTEP 4000, and 8000 at n = 48 for the step check.
+
+*Reading (fixed now).*
+- **Evaluable** if, at every angle and on both grids, max m ≤ 1 and |m(20)| ≤ 1e-2.
+- **Converged** if ∫m/∫g agrees within 2% between n = 48 and n = 64 at every angle, and within 2% between NSTEP 4000
+  and 8000 at n = 48.
+- If evaluable and converged:
+  - A6 PASS if |∫m/∫g − 1| ≤ 10% at every angle (on n = 64);
+  - A6 FAIL otherwise, with the per-angle sizes reported.
+- **Not evaluable**: then A6 still has no well-posed fuller version, and the edge work goes on (step 4).
+- **Not converged**: reported, with no gate verdict. A run at n = 80 is then stated separately before it is run.
+- Half-lives are reported, not gated.
+
+*Prior.* fp80 shows no S1 growth at n ≥ 48, and G7_zf removes the L + G7 growth. But L + G7_zf + S1(τ) at finite τ
+has not been checked: the non-normal transient growth and the τ-dependence of S1 can still drive m above 1.
+- Evaluable: about 55%.
+- Given evaluable, PASS: about 55%. The early-time agreement was within 1.3%, but the long-time memory is unknown.
+
+*Prints.* No κ, I, P_tot or E.
