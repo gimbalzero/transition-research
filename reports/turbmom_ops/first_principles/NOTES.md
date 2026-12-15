@@ -933,3 +933,17 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
 - 23:43 UTC: `fp65_verdict.py` applies 9.6 rules 1-7 mechanically. It is committed before any κ is evaluated and will be run once the runs are in.
   - The fine value comes from the first valid copy among fine, fine2 and fine3; all copies are shown.
   - The owner lifted the 24-hour limit (00:00 UTC Dec 15), so the runs complete in full.
+
+## 2026-12-15 00:20 UTC: frozen coarse pass: κ = 1.47 (rule 2 needs the fine pass; a near-certain FAIL)
+
+- fp62_coarse.log: converged in 58 iterations. dr 6.1e-6, B max Re −0.557, min eig −8e-16, T/noise −0.0061, sink/noise −0.038, E 33.6. Valid under rule 1.
+- fp63_kappa_coarse.log: I_window 2.158, I_A7 0.0045, **κ = 1.4706**. The band is [0.37, 0.43].
+- The formal verdict waits for the fine pass (rule 2). A coarse-fine move of over 70% would be needed to reach the band, so the outcome is expected to be FAIL. It is evaluated now because every numerical setting is frozen and every run is already going, so it cannot steer anything.
+- Consistency checks:
+  - P_tot / (2I) = 1.00001. The κ evaluation agrees with the energy budget, so no factor error exists between the stress and the production.
+  - The shear block of L is −1/ξ (U = ln y).
+- Reading (an assumption ledger entry, not a new claim): the fixed point carries 14× too much stress for its shear. Equivalently, the closure transfers and drains energy too weakly, so the amplitude rises until production balances a weak sink.
+  - This matches the signed expected failure of A6′ (exponential memory at the asymptotic rate, so θ too small and too little transfer).
+  - It also matches the A7 bottleneck seen in the smokes (energy piling at ξ ~ 1-5, drained only by the sub-table viscosity).
+  - The cs0195 and cs015 passes will show how much κ is set by A7.
+- I/E = 0.064, against about 0.14 in measured log layers (−uv / 2k ≈ 1/7). The energy is also too large relative to the stress.
