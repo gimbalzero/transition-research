@@ -1304,3 +1304,11 @@ Each item gets an exact property, a rule written first, and a run of at most abo
 - Because the value sits on the threshold, both branches are being prepared: the a⁵ runs continue and the a⁶ smoke
   (n48) is running on a helper. No change to the threshold.
 - Phase 0: one-triad energy residual 3.5e-3 (operator legs), 3.7e-3 (scalar legs). Phase 2 (A6″) is running.
+
+### 10:45 UTC, 2026-12-15: fp89 phase 2 moved to a helper
+- Phase 2 of fp89 at n48 with TMAX5 40 takes more than 45 min per angle, longer than this container stays up, so no
+  phase 2 checkpoint was ever written here in 85 min. Stopped locally; the helper on branch claude/frozen-run-alt
+  runs it (log fp89_a5_n48h.log). Phase 1 here is complete (fp89_a5_n48.log).
+- Mistake recorded: commit e12f789 included eight phase-1 checkpoint files (62 MB each). Untracked in 6331767 and
+  ignored (fp89_ckpt_*/); they remain in history. No history rewrite without the owner's decision.
+- Local work from here is limited to jobs of a few minutes (paper, reading logs, short checks).
