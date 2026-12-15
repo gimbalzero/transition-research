@@ -7593,7 +7593,7 @@ round-off check. Couette–Poiseuille rows with τ̂ > 1 change (X2).
   multiplier taken at a fixed η, or saturated where the cap binds by half.
 - Status: one constant short of a candidate. No candidate is proposed.
 
-## D67 (2026-12-15). Collapse test: is F_needed = l_m/(κ y D) one function of (τ̂, y/Y) across APG, ZPG and the channel? Status: PREDICTION (this commit, before the computation). Data only, no solver. Research session `claude/principle-jets-derivation`.
+## D67 (2026-12-15). Collapse test: is F_needed = l_m/(κ y D) one function of (τ̂, y/Y) across APG, ZPG and the channel? Status: NO COLLAPSE, as predicted (criterion frozen at f392bd44). At fixed (τ̂, y/Y) the needed factor rises monotonically with the pressure-gradient history descriptor (within-bin Spearman +1.00 in all 7 shared bins). β, H, the wall stress gradient and the y/Y of the stress peak share one rank order over the five cases, so the data cannot say which of them is the ingredient. The outer part depends on y/Y alone. Data only, no solver. Research session `claude/principle-jets-derivation`.
 
 ### 1. Definitions
 
@@ -7623,3 +7623,42 @@ Sources and range:
 - **No collapse.** D65 showed opposite-signed departures at m18n (inner short, outer long) against mild APG at
   overlapping τ̂. So (τ̂, y/Y) leaves a residual that orders with β, or with the y/Y of the stress peak.
 - **Expected ordering variable:** β (or H, which correlates with it at r ≈ 0.8 in these rows).
+
+### 4. Outcome (`validation/turbmom_d67_collapse.py`, `.log`)
+
+- **No collapse.** Bins shared by at least 3 sources: 7. The median between-source range is 0.152, against a median
+  within-source (station-to-station) spread of 0.020. The criterion (≤ 0.10 or ≤ 2× within) fails.
+- **Ordering.** In every one of the 7 shared bins, F_needed orders the APG cases b1n < m13n < b2n < m16n < m18n
+  (Spearman +1.00). An example at τ̂ 1.25–1.5, y/Y 0.05–0.10: 1.26, 1.29, 1.40, 1.43, 1.47.
+  - β, H, the wall-gradient of τ̂ and the y/Y of the τ peak all have exactly that rank order over the five cases (β
+    0.88, 0.97, 1.85, 1.91, 3.12; H 1.56–1.83; gradient ×10³ 4.0–16.2; peak y/Y 0.33–0.40). So the five cases cannot
+    tell them apart.
+  - At fixed (τ̂, y/Y), F_needed rises by about 15–20% from β ≈ 0.9 to β ≈ 3.1.
+  - The source-averaged residual over all bins (Spearman 0.37) is diluted by bins that hold different subsets; the
+    within-bin test is the frozen one.
+- **Surface shape, where it is defined.** Mean F_needed by y/Y, in three τ̂ groups:
+
+  | y/Y | τ̂ ≤ 1 | 1 < τ̂ ≤ 2 | τ̂ > 2 |
+  |---|---|---|---|
+  | 0.05 | 1.10 | 1.37 | 1.51 |
+  | 0.10 | 0.97 | 1.18 | 1.26 |
+  | 0.30 | 0.56 | 0.58 | 0.55 |
+  | 0.50 | 0.37 | 0.35 | 0.33 |
+  | 0.60 | 0.31 | 0.28 | 0.26 |
+
+  - **Inner (y/Y ≲ 0.15):** F_needed rises with τ̂, and at fixed τ̂ with β.
+  - **Outer (y/Y ≳ 0.25):** it is nearly a function of y/Y alone (the three groups agree within about 10%), and well
+    below the Principle's cap 1 − y/Y (0.35 against 0.55 at y/Y 0.5). It sits under it in ZPG too, so this part is a
+    common shape offset, not an APG effect.
+
+**Reading.**
+- The Principle's class (one F of τ̂ and y/Y) does not hold the APG inner layer. A second variable that orders with
+  the pressure-gradient history is needed.
+- The committed five cases rank β, H, the wall τ-gradient (p⁺-like) and the stress-peak position identically, so the
+  ingredient is named only as that family.
+- A data set that separates them would decide: for example, one APG case where β and H move apart along x, or the
+  Bobke m-cases at stations where β falls while H stays high (m18n near the domain end: β 2.56 → 0.93).
+- The outer shape is a single function of y/Y, independent of τ̂. That is consistent with D66: freeing the stress
+  factor must not reach the outer layer.
+
+**Assumptions:** none new (a data reading). It informs #81 and #82.

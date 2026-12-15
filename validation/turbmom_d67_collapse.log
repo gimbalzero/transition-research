@@ -1,0 +1,23 @@
+bins with >= 3 sources: 7; median between-source range 0.152; median within-source spread 0.020
+COLLAPSE (frozen criterion): NO
+example bins (tau, y/Y) -> source means:
+  tau 1.00-1.25, y/Y 0.00-0.05: b1n 1.25, b2n 1.31, m13n 1.26, m16n 1.33
+  tau 1.25-1.50, y/Y 0.00-0.05: b2n 1.35, m16n 1.38, m18n 1.45
+  tau 1.25-1.50, y/Y 0.05-0.10: b1n 1.26, b2n 1.40, m13n 1.29, m16n 1.43, m18n 1.47
+  tau 1.50-1.75, y/Y 0.05-0.10: b2n 1.37, m16n 1.40, m18n 1.52
+  tau 1.50-1.75, y/Y 0.10-0.15: b2n 1.26, m13n 1.11, m16n 1.29
+  tau 1.75-2.00, y/Y 0.05-0.10: b2n 1.31, m16n 1.37, m18n 1.52
+  tau 2.00-2.25, y/Y 0.10-0.15: b2n 1.10, m16n 1.15, m18n 1.36
+mean residual F/binmean per source: b1n 0.985, b2n 0.989, channel 0.958, m13n 0.996, m16n 1.007, m18n 1.014, zpg 1.008
+Spearman(residual, beta) over the 5 APG cases + ZPG: +0.37   values: b1n 0.876, b2n 1.85, m13n 0.969, m16n 1.91, m18n 3.12, zpg 0
+Spearman(residual, H) over the 5 APG cases + ZPG: +0.37   values: b1n 1.56, b2n 1.68, m13n 1.58, m16n 1.7, m18n 1.83, zpg 1.4
+Spearman(residual, grad) over the 5 APG cases + ZPG: +0.37   values: b1n 4.03, b2n 8.8, m13n 4.74, m16n 9.5, m18n 16.2, zpg 0
+Spearman(residual, ypeak) over the 5 APG cases + ZPG: +0.37   values: b1n 0.334, b2n 0.377, m13n 0.351, m16n 0.38, m18n 0.395, zpg 0
+F_needed mean by y/Y, tau <= 1: 0.00:0.83, 0.05:1.10, 0.10:0.97, 0.15:0.84, 0.20:0.73, 0.25:0.64, 0.30:0.56, 0.35:0.50, 0.40:0.45, 0.45:0.40, 0.50:0.37, 0.55:0.33, 0.60:0.31
+F_needed mean by y/Y, 1 < tau <= 2: 0.00:1.34, 0.05:1.37, 0.10:1.18, 0.15:0.97, 0.20:0.80, 0.25:0.67, 0.30:0.58, 0.35:0.51, 0.40:0.44, 0.45:0.39, 0.50:0.35, 0.55:0.31, 0.60:0.28
+F_needed mean by y/Y, tau > 2: 0.05:1.51, 0.10:1.26, 0.15:0.99, 0.20:0.80, 0.25:0.65, 0.30:0.55, 0.35:0.47, 0.40:0.42, 0.45:0.37, 0.50:0.33, 0.55:0.30, 0.60:0.26
+within-bin Spearman(F_needed, beta) over 7 bins: mean +1.00, min +1.00
+within-bin Spearman(F_needed, H) over 7 bins: mean +1.00, min +1.00
+within-bin Spearman(F_needed, grad) over 7 bins: mean +1.00, min +1.00
+within-bin Spearman(F_needed, ypeak) over 7 bins: mean +1.00, min +1.00
+rank order of the five APG cases by each descriptor: beta: b1n<m13n<b2n<m16n<m18n; H: b1n<m13n<b2n<m16n<m18n; grad: b1n<m13n<b2n<m16n<m18n; ypeak: b1n<m13n<b2n<m16n<m18n
