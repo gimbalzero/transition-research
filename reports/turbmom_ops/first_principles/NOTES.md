@@ -988,3 +988,8 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   - θ(with)/θ(without): median 1.003, 5-95% range 1.000-1.004.
   - It is small, but exact under A1 and cheap, so it is included in the a‴ response rather than listed as a shortcut (lessons rule: measured, then removed).
 - Finding 2 on paper: the advection phase in rival (a)'s C, e^{+i q_x U(y) τ′}, converts the Eulerian two-time covariance to the label frame of the particle at y. Under A6, Q is defined in that label frame (g R), so there is no residual phase. The shear distortion of mode q over the memory time is part of A6 (scalar memory). DERIV 9.9 states this.
+- 01:27 UTC: fp72 (A6 size test, operator response with the shear weight, at the a″ R with the a‴ g; helper, branch claude/diag-fp72 at 6c50ccb).
+  - The operator response diverges: m reaches 1e22 by τ = 2 at every angle. Before that, at τ = 0.25, m = 0.77-0.81 against g = 0.83-0.88.
+  - This is the 8.10 A1 failure again: with the shear weight in X, the operator S1 grows without bound (rival a, fp55: 4.6e27). So the gate cannot be evaluated against this fuller version, which is ill-posed under A1.
+  - The scalar projection of the shear weight is well-defined and small (fp69: 1%).
+  - Next: fp72 with SHEARW=0 (the operator S1 without the shear weight; bounded in fp55) measures A6 for the remaining part.

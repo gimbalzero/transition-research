@@ -10,7 +10,8 @@ normalised two-time correlation m_k(tau) = Re tr(W G_lab(tau) R_k) / tr(W R_k), 
 (Q = g R).  Compared: memory time int m against int g, and the half-lives.  Threshold (stated before the run): a
 memory-time difference above 10% at any angle means A6 is not frozen and goes to paper.
 State: the frozen coarse a'' state (R) with the a''' g solved on it (shear weight included).  Env STATE=<npz>, N,
-XMIN override the state (for the a''' smoke state later).  Prints no kappa, stress integral, production or energy."""
+XMIN override the state (for the a''' smoke state later).  SHEARW=0 drops the shear weight from the operator S1
+(rival (a), 8.10: with it the response grows without bound; the scalar g keeps its projection, fp69).  Prints no kappa, stress integral, production or energy."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -53,7 +54,8 @@ def response(j):
         C = modes.mode(q)["R"].T; Csh = np.zeros_like(C); Csh[0:n, :] = inv[:, None] * C[n:2 * n, :]
         SA[i] = s1_operator(g.D, k, [q], np.array([w]), [C]); SB[i] = s1_operator(g.D, k, [q], np.array([w]), [Csh])
     # reduced solenoidal basis, as the Lyapunov solve of fp62/fp67: generator Sl (L + G7 + S1(tau)) S, G = S rho Sl
-    S1t = lambda l: Sl @ (np.tensordot(Gq[:, l], SA, 1) + np.tensordot(Hq[:, l], SB, 1)) @ S
+    sw = float(os.environ.get("SHEARW", "1"))          # 0: no shear weight in the operator S1 (8.10: A1 fails there)
+    S1t = lambda l: Sl @ (np.tensordot(Gq[:, l], SA, 1) + sw * np.tensordot(Hq[:, l], SB, 1)) @ S
     B0 = Sl @ (ops.L + Gs) @ S
     rho = [np.eye(B0.shape[0], dtype=complex)]; S1p = S1t(0)
     for l in range(len(TAU) - 1):
@@ -69,7 +71,7 @@ with get_context("fork").Pool(NW) as p:
     out = p.map(contribs, range(Nt))
 A = np.array([o[0] for o in out]); B = np.array([o[1] for o in out]); EA7 = np.array([o[2] for o in out])
 gt, its, dg = solve_g(A, EA7, QQ[0], Nt, s=s, B=B)
-print(f"state {os.path.basename(st)}; a''' g solve {its} its (change {dg:.1e}), g(s_max) {gt[:, -1].max():.1e}")
+print(f"SHEARW={os.environ.get('SHEARW', '1')}; state {os.path.basename(st)}; a''' g solve {its} its (change {dg:.1e}), g(s_max) {gt[:, -1].max():.1e}")
 ST = {"gt": gt}
 with get_context("fork").Pool(NW) as p:
     ms = p.map(response, range(Nt))
