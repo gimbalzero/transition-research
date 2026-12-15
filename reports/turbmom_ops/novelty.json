@@ -879,6 +879,22 @@
    "difference": "extends the a1 explanation to the plane wake and proposes transporting v²/a1 instead of flow-type coefficient switching; measured round-jet v²/k vs a1 ordering contradicts a v²-based remedy",
    "report": "reports/turbmom_ops/prior_art_reports/transported_a1_before.md",
    "second_check": null
+  },
+  {
+   "item": "Transported-scale hybrid (D62)",
+   "kind": "idea",
+   "title": "Algebraic geometric length kept bit-identical in parallel wall flows, one advected length or time scale taking over in free shear (before any derivation)",
+   "stage": "before",
+   "date": "2026-12-15",
+   "commit": "4f4dd26",
+   "rating": "N2",
+   "confidence": "low",
+   "depth": "shallow",
+   "read_in_full": 1,
+   "nearest": "Menter 1992 BSL/SST wall-distance blend; k-kL length cap (Abdol-Hamid 2013); S-A wall-distance destruction",
+   "difference": "inner branch algebraic and bit-identical in every parallel wall flow, no wall-distance switch; S-A precedent: an advected one-equation scale gets the wake and misses the jets",
+   "report": "reports/turbmom_ops/prior_art_reports/transported_scale_hybrid_before.md",
+   "second_check": null
   }
  ],
  "owed": [

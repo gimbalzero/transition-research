@@ -509,3 +509,8 @@ inhomogeneous wall LRA. N1, medium confidence, shallow.
 - "a1 differs between free flows at P = ε" is published for jets and the mixing layer (Eisfeld 2017-2021): N1. No plane-wake a1 was found.
 - Transporting v² or a1 is a known model class (v2-f, Reynolds-stress models): N0. Measured round-jet data (higher v²/k, lower a1) contradict a v²-based remedy.
 - Overall N2, medium confidence, shallow search.
+
+**Transported-scale hybrid BEFORE (D62).** [Prior-art report](prior_art_reports/transported_scale_hybrid_before.md).
+- The parts are published: two-layer models, the BSL/SST blend, the k-kL length cap, and S-A's wall-distance destruction.
+- Yoder et al. 2013 Table 2: S-A gets the wake right and misses the jets (plane 0.157, round 0.248), with one constant set. This is the published precedent for an advected one-equation scale (N0 for that sub-statement).
+- No hybrid found that keeps an algebraic length bit-identical in every parallel wall flow. N2, low confidence, shallow search.
