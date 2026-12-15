@@ -1275,3 +1275,40 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   rule 1; no change of rule is made after the fact.
 - Cost: n80 takes about 23 min per iteration on 4 cores (n64 13-25 min, n48 6 min). A converged n80 run is of the
   order of 10 h, so the seven-run frozen table needs helpers or more cores.
+
+### 08:30 UTC, 2026-12-15: check-in (screen-grade, no κ)
+- a⁵ n48 TMAX5 20 (helper fine2): dr 1.96e-4 at it 30; the plateau near 7e-3 at its 13-19 was passed, no stall.
+  T/noise −0.010, inside [−0.05, 0.01].
+- a⁵ n48 TMAX5 40 it 19 dr 6.4e-3; n56@0.003 it 20 dr 4.2e-3; n80 it 3 dr 0.108; n64 (local) it 5 dr 0.057, resumed
+  twice by the launcher after restarts.
+- a⁗ n56@0.003 converged (59 its, helper branch claude/frozen-run-ximax60 at 8c45dda); that helper now runs the first
+  a⁶ smoke (MEMFORM=operator2, n48, TMAX5 40) as a hedge for gate G1.
+- Baseline: verification merged; Result 113 (fixes and re-scoring) frozen at b2a3b96 after two GATEs
+  (judge/R113_gate_1.md FAIL, R113_gate_2.md PASS WITH CONDITIONS C1-C8, adopted verbatim); the helper is implementing.
+
+### 09:16 UTC, 2026-12-15: hand-over of the n64 run; fp89 on the converged a⁵ n48 state (screen)
+- The local container restarts about every 45 min and the n64 a⁵ run stayed at it 5 between check-ins: stopped here
+  and handed to the helper on branch claude/frozen-run-fine2 (OUT smoke_a5_n64_t40h), whose n48 TMAX5 20 run is
+  converged (dr 4e-5 at it 36; state copied to states_a6/smoke_a5_n48_run.npz).
+- Local job now, restart-safe by per-angle checkpoints: fp89 on that n48 state (TMAX5 40, NSTEP5 2000), the sizes of
+  A6‴ (phase 1) and A6″ (phase 2). Screen only: the deciding grid for gates G1 and G2 is n80. Relaunch line:
+  STATE=states_a6/smoke_a5_n48_run.npz TMAX5=40 NSTEP5=2000 NWORK=4 CKPTDIR=states_a6/fp89_ckpt_a5n48
+  ../../../tools/run_resumable.sh fp89_a5_n48 fp89_a5_n48.log 'states_a6/fp89_ckpt_a5n48/*.npz' --
+  ../../../.venv/bin/python fp89_a6pp_gate.py
+
+### 10:00 UTC, 2026-12-15: fp89 phase 1 on the converged a⁵ n48 state (screen; deciding grid is n80)
+- A6‴ size, ∫m^G/∫m − 1 at φ = 0, π/8, π/4, 3π/8, π/2: +0.102, +0.095, +0.072, +0.040, −0.061. On the a‴ background
+  the same ratios were +0.19 to +0.06: self-consistency in the a⁵ solve roughly halves the difference, and at π/2 the
+  sign reverses. Against the 10% rule of gate G1 the n48 reading is marginal (0.102 at φ = 0, the other angles
+  inside). No reading of the gate is taken from n48; the rule is applied once, on the n80 state, as written in 9.20.
+- Because the value sits on the threshold, both branches are being prepared: the a⁵ runs continue and the a⁶ smoke
+  (n48) is running on a helper. No change to the threshold.
+- Phase 0: one-triad energy residual 3.5e-3 (operator legs), 3.7e-3 (scalar legs). Phase 2 (A6″) is running.
+
+### 10:45 UTC, 2026-12-15: fp89 phase 2 moved to a helper
+- Phase 2 of fp89 at n48 with TMAX5 40 takes more than 45 min per angle, longer than this container stays up, so no
+  phase 2 checkpoint was ever written here in 85 min. Stopped locally; the helper on branch claude/frozen-run-alt
+  runs it (log fp89_a5_n48h.log). Phase 1 here is complete (fp89_a5_n48.log).
+- Mistake recorded: commit e12f789 included eight phase-1 checkpoint files (62 MB each). Untracked in 6331767 and
+  ignored (fp89_ckpt_*/); they remain in history. No history rewrite without the owner's decision.
+- Local work from here is limited to jobs of a few minutes (paper, reading logs, short checks).
