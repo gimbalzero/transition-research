@@ -1349,3 +1349,19 @@ Each item gets an exact property, a rule written first, and a run of at most abo
 - The named causes stand (A6′ memory θ about 5× too small; window W).
 - a″ is closed. Rivals a⁵/a⁶ continue under 9.20.
 - Log: fp65_verdict.log.
+
+## fp89 phase 2 (A6″, Reading A) on the a⁵ n48 state, 2026-12-15 14:35 UTC (screen-grade; gate G2 is formally read on n80)
+- Run: helper "alt start", claude/frozen-run-alt-clean 1fe513f. DONE exit 0, no restarts. Log: fp89_a5_n48h.log.
+- Check sn/sc: 1e-4 at every angle, so the τ quadrature reproduces the scalar legs.
+- **A6″, operator triad against the scalar closure, relative W-Frobenius:**
+  - damp: 0.26–0.33;
+  - F: 0.28–0.34.
+  - The difference is largest at φ = 0 and smallest at φ = π/2.
+  - Every angle is 3× the G2 limit of 10%.
+- Phase 1 (A6‴) repeats the earlier reading: 0.040–0.102.
+- **Reading, screen-grade:**
+  - On this grid, the scalar projection A6″ that a⁵ and a⁶ share is a 30% approximation, not a 10% one.
+  - A drop from 30% to under 10% between n48 and n80 is not expected: the n48 to n56 shape changes were ≤ 0.003.
+  - G2 on n80 is therefore expected to fail. In that case, 9.20 freezes neither a⁵ nor a⁶, and the next rival is the two-time system, or a realisable operator Markovian closure (9.18 answers item 4).
+  - The paper on that rival starts now, so that no time is lost waiting for n80.
+  - The n80 runs continue: G2 is read formally on them, and G1 and G3 are read as well.
