@@ -118,5 +118,5 @@ is used.
 
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
-| 72 | The stress length responds to mean vortex stretching as l exp(−C χ̂), χ̂ = (V/r)/(2\|U_r − V_x\|) | Pope 1978 (χ raises dissipation in the ε equation) | — | the mapping from the ε source to a length is assumed | proposed (D58), screen pending |
+| 72 | The stress length responds to mean vortex stretching as l exp(−C χ̂), χ̂ = (V/r)/(2\|U_r − V_x\|) | Pope 1978 (χ raises dissipation in the ε equation) | — | the mapping from the ε source to a length is assumed | screen (D58, screen-grade): right sign, monotone; round jet in band only for C ≈ 10.5–15.5, fitted on the round jet; plane jet untouched |
 | 73 | C can be set off the round jet | — | no benchmark row other than the round jet has χ ≠ 0 | C is necessarily fitted on the round jet | fails by construction (D58 §3) |

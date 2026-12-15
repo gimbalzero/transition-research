@@ -6498,7 +6498,7 @@ wake (equal D_L, disjoint needs). That 2.4% gap rests entirely on the wake band'
 passes the mixing layer, plane jet and round jet together. What remains open is a functional that varies across the
 layer (Result 61 type), which D44 constrains.
 
-## D58 (2026-12-15). Pope's vortex-stretching invariant on the Principle's time scale: what it does to the round jet, and why it cannot carry the jets as a pair. Status: PREDICTION P-D58 committed before the sketch screen (§11). Prior art pending (§1). Research session `claude/principle-jets-derivation`.
+## D58 (2026-12-15). Pope's vortex-stretching invariant on the Principle's time scale: what it does to the round jet, and why it cannot carry the jets as a pair. Status: NEGATIVE for the jets as a pair, and exactly so: χ = 0 in every planar flow, so the plane jet stays 0.1814. In the sketch screen (screen-grade) the round jet does reach its band, but only with C ≈ 10.5–15.5, fitted on the round jet itself. P-D58's size prediction P3 was falsified (C_needed 12.9 against the predicted 1.2–5.5); P1, P2 and monotonicity held. Prediction committed at 6f6013d8, before the run. Prior art in §12. Research session `claude/principle-jets-derivation`.
 
 ### 1. Question and literature
 
@@ -6582,3 +6582,25 @@ docstring:
 - (b) C_needed for 0.094 in [1.2, 5.5];
 - (c) the stress-weighted χ̂ positive at C = 0;
 - plus a two-grid check at C_needed.
+
+**Outcome (SCREEN-GRADE, `reports/turbmom_ops/sketches/d58_pope_chi/screen.log`).**
+
+| Test | Result | Detail |
+|---|---|---|
+| (c) sign | PASS | stress-weighted χ̂ = +0.030 at C = 0 |
+| (a) monotone | PASS | S(C) falls 0.1239 → 0.1157 (C 3) → 0.1043 (C 10) → 0.0969 (C 12) → 0.0880 (C 15) → 0.0769 (C 20) |
+| (b) size | FAIL | C_needed for 0.094 is 12.89; two grids agree to 2·10⁻⁵ |
+
+The round jet sits inside its band for C ≈ 10.5–15.5.
+
+The broken assumption is the shape-response direction used in P3. Here the cut acts most near the axis, where χ̂ is
+largest, and the edge moves out: ξ_1% goes from 2.19 to 3.0. That damps the response instead of amplifying it (the
+opposite of F1 and D56). For C ≥ 10 the edge stays at ξ_1% ≈ 3.00. That plateau is unexplained and flagged as a
+possible solver artefact; it is not checked here.
+
+**Reading.**
+- χ is the right kind of quantity for the round/plane split: exactly zero in planar flows, and of the right sign in the
+  round jet.
+- On the Principle's time scale it needs a large constant, fitted on the only row it touches.
+- It cannot address the plane jet, which is the blocking row (X3). So it is at most a round-jet repair to pair with a
+  plane-jet mechanism that does not yet exist.

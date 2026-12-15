@@ -1,0 +1,15 @@
+[screen] round jet C 0: S 0.1239 (conv True); stress-weighted chi_hat over 0.2-1.3 = +0.0300; test (c) PASS
+[screen] round jet C  0.5: S 0.1223 (conv True, x_1% 2.220, chi_hat bar +0.0297)
+[screen] round jet C  1.0: S 0.1208 (conv True, x_1% 2.255, chi_hat bar +0.0294)
+[screen] round jet C  2.0: S 0.1181 (conv True, x_1% 2.328, chi_hat bar +0.0290)
+[screen] round jet C  3.0: S 0.1157 (conv True, x_1% 2.403, chi_hat bar +0.0286)
+[screen] round jet C  4.0: S 0.1136 (conv True, x_1% 2.481, chi_hat bar +0.0283)
+[screen] round jet C  5.0: S 0.1119 (conv True, x_1% 2.564, chi_hat bar +0.0280)
+[screen] round jet C  6.0: S 0.1104 (conv True, x_1% 2.652, chi_hat bar +0.0278)
+[screen] round jet C  8.0: S 0.1084 (conv True, x_1% 2.858, chi_hat bar +0.0277)
+[screen] round jet C 10.0: S 0.1043 (conv True, x_1% 2.998, chi_hat bar +0.0269)
+[screen] round jet C 12.0: S 0.0969 (conv True, x_1% 2.998, chi_hat bar +0.0251)
+[screen] round jet C 15.0: S 0.0880 (conv True, x_1% 2.999, chi_hat bar +0.0229)
+[screen] round jet C 20.0: S 0.0769 (conv True, x_1% 2.999, chi_hat bar +0.0201)
+[screen] test (a) monotone decreasing over C 0-20: PASS
+[screen] C_needed for S 0.094: 12.885; S at n 1001 0.0940, n 2001 0.0940 (two-grid 1.7e-05); test (b) FAIL
