@@ -1697,3 +1697,57 @@ withdrawn and replaced by the following.**
    Threshold 10% for each, at every angle.
 6. **Cost (finding 8).** With NSTEP5 = 1000, the tables hold 8 × 1001 reduced matrices of size 2n = 96 at n48: about
    1.2 GB in complex128.
+
+### 9.19 Two scalar memories, for correlation and response (paper; 2026-12-15 05:55 UTC; not frozen; answers 9.17 item 3 in advance)
+**Why.** The A6‴ screen (NOTES, fp81 WEIGHT=P, n48 a‴ background, information only) puts m^G/m at 1.06-1.19. a⁵ uses one
+memory m (R-weighted) for both the correlation legs Q and the response legs G. If the a⁵ state shows the same gap above
+10%, a⁵ carries two memories (9.17 answers item 3). This entry works out, before that measurement, what the two-memory
+form keeps.
+
+**Setting.**
+- Correlation legs: Q_m(τ) ≈ m_m(τ) R_m, with m the R-weighted projection of 9.17.
+- Response legs: G_m(τ) ≈ m^G_m(τ) P_m, with m^G_m = Re tr(W D_τ G_m(τ) P_m)/tr(W P_m), the R-independent projection of
+  9.17 answers item 3.
+- Both come from the same propagator, which opmem.operator_memory already computes (keep=).
+- S1 keeps m: its legs are displacement correlations (C = G(τ)R^T in 9.9), so they are correlation legs.
+
+**The three triad weights [EXACT given the two projections].** The shared third moment of 9.18 is
+T = ∫ [G_k⊗Q_p⊗Q_q + Q_k⊗G_p⊗Q_q + Q_k⊗Q_p⊗G_q] dτ. With the scalar legs it becomes three numbers, each multiplying a
+fixed tensor:
+- θ_k = ∫ m^G_k m_p m_q (on R_p⊗R_q, response at k);
+- θ_p = ∫ m_k m^G_p m_q;
+- θ_q = ∫ m_k m_p m^G_q;
+
+where the legs are read at |m|τ, as in 9.17. In the code's terms (transfer.py docstring):
+- the noise into k (G_k† on NN(Q_p, Q_q)) carries θ_k;
+- the damping of k through the q-response (K[Q_p, G_q P_q] Q_k†) carries θ_q;
+- the damping through the p-response (the other order) carries θ_p.
+
+**Conservation per triad [EXACT].** Each θ multiplies one component of the shared T. The k-damping through q and the
+q-noise use the same component, with the same θ_q. The detailed conservation of the vertex (fp49, which holds for
+arbitrary tables) then gives zero per triad. With m^G = m the three weights coincide and a⁵ is recovered.
+
+**Realisability [as a⁗/a⁵, with three conditions].**
+- The noise into k is θ_k NN(R_p, R_q) with NN ≥ 0, so F ≥ 0 if θ_k ≥ 0.
+- The damping is θ_q Γ(R_p, P_q) R_k, still of the form A R. So the Lyapunov structure survives, unlike in the operator
+  triad (9.18 answers item 1).
+- Conditions: θ_k, θ_p, θ_q ≥ 0 at every S1 node and angle (checked at every iteration, as θ_min in a⁵), and B stable.
+
+**What it still leaves out.**
+- A6″ (the shape of G and Q beyond their scalar amplitudes) is still measured by fp89 against the operator triad.
+- The weight choice for m^G (P, R-independent) is a choice. Alternatives are the noise NN or the damping-side Γ. Its
+  size is part of A6″: fp89's op/sc difference covers it once sc uses the two-memory weights.
+
+**Prior art to check before use (not read):**
+- the non-FDT Markovian closures with separate response and correlation times (the realizable Markovian closure of
+  Bowman, Krommes and Ottaviani 1993, for one);
+- the test-field model.
+
+**Plan (only if A6‴ > 10% on the a⁵ state, fp89 phase 1).**
+1. Judge (DERIVATION) on this entry.
+2. Code behind an option: MEMFORM=operator2 in fp67, with an m^G table next to m, three θ in a transfer_mem variant,
+   and the default and a⁵ paths bit-identical.
+3. An fp49-type single-triad residual with the three weights.
+4. Smokes through the launcher, at the grid step 5′ decides.
+5. A6″ by fp89 with the two-memory sc.
+6. Freeze.
