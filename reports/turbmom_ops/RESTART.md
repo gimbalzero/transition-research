@@ -4,6 +4,39 @@ Read this to resume the research from where it stands. The parent session update
 
 **Current state: read [HANDOVER.md](HANDOVER.md) first (2026-12-13).** The sections below are the running log; the opening sections date from 2026-12-10 and are superseded where they differ.
 
+## LRA-T checkpoint, 2026-12-15 06:07 UTC (overnight; owner away until ~12:00 UTC; supersedes the 05:28 one below)
+- **Step 5′ decided (DERIV 9.12 step 5′ READING).**
+  - n80 agrees with n64 within 1.1%, so n80 decides.
+  - ∫m/∫g − 1 = 0.13-0.39 > 10% at every angle: A6 goes to paper, and a⁗ is not frozen.
+  - The deciding grid for a⁵ and a⁶ is n80.
+- **a⁵ (9.17)**, smokes bounded at n48 and n56@0.003 (helpers).
+  - Tail flag: |m(20)| ≈ 1.5e-2 is above the 1e-2 of a⁵ rule 1, so TMAX5 must grow to 40 (NSTEP5 2000). This is owed
+    as an amendment in the freeze entry.
+  - Three-grid smokes at TMAX5 40 are running through the launcher:
+    - n64 locally (fp67_smoke_a5_n64_t40.log);
+    - n80 on helper cs015;
+    - n48 on helper alt.
+- **A6‴** (fp81 WEIGHT=P on the n48 a‴ background): m^G/m = 1.06-1.19, information only. It is re-measured on the a⁵
+  state by fp89 phase 1.
+- **If A6‴ > 10% there, the rival is a⁶** (9.19: two memories, three triad weights, the Hammett-Bowman 2002 MRMC
+  structure, N1).
+  - Judged SOUND WITH LIMITS, findings answered.
+  - Code is ready behind MEMFORM=operator2; old paths bit-identical.
+  - The three-weight energy identity is checked by fp90.
+- **A6″** (shape beyond scalars): fp89 (operator triad against the closure, Reading A of 9.18 answers) is ready. About
+  2.5 h per angle at n80; run it on the n80 a⁵ state.
+- **Fixes in this stretch:**
+  - θ ≥ 0 is checked at the transfer nodes (judge 9.19 finding 1; it applies to a⁵ too);
+  - transfer_mem frees modes, so memory stays bounded at n80 (bit-identical);
+  - the launcher records MEMFORM, TMAX5 and NSTEP5.
+- **Audit item 8:** a⁗ n32 against n48 shows a shape DEFECT of 0.27 at ξ 8.2. Shape convergence must be shown n48 → n64
+  → n80 on a⁵ (fp87 takes any two states).
+- **Still owed:**
+  - the a″ fine pass and the formal a″ verdict (helper fine);
+  - audit item 7 (fp73) on a⁵ states;
+  - fp88 on an n48 state;
+  - the a⁵ (or a⁶) freeze entry, then the judge, then the frozen runs at n80 through the launcher.
+
 ## LRA-T checkpoint, 2026-12-15 05:28 UTC (overnight; owner away until ~12:00 UTC; supersedes the 04:36 one below)
 - **A6 screen (step 5′).** Bounded on the refined edge. ∫m/∫g is 1.09-1.37 at n48 and 1.12-1.38 at n64; time step
   converged (s4000 = s8000; s1000 = s4000). The grid fails 2% (3.0% at φ = 0), so the rule runs n80 once. It is running
