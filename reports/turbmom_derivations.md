@@ -7687,3 +7687,21 @@ Sources and range:
   factor must not reach the outer layer.
 
 **Assumptions:** none new (a data reading). It informs #81 and #82.
+
+### 5. Revision 1 (judge redirect after D65): an a-posteriori diagnostic. Prediction frozen in this commit, before the run.
+
+A-priori length errors do not predict C_f here (D65 rev 1: r −0.76, of the wrong sign). So D67 now compares the
+Principle's *own solved* APG marches with the LES. The marches are built exactly as the scorecard builds them:
+`scorecard._apg_inflow`, MODELS["principle"], FULL apg_dx 0.02, with profiles recorded at x 1500–2300.
+Script: `validation/turbmom_d67_aposteriori.py`.
+
+**Ledger #83 (tested).** The Principle's C_f deficit in mild APG (b1n, m13n, b2n; x 1500–2300) is produced in the
+solved inner/log layer (y⁺ < 0.2 δ⁺), not in the outer layer.
+
+**Frozen prediction (P-D67b).**
+- **(a)** In b1n and m13n, at least 60% of the solved-minus-LES U_e⁺ difference accumulates below η = 0.2 (inner plus
+  log). This is #83's claim.
+- **(b)** The solved −uv⁺ peak is below the LES peak in every mild-APG row.
+- **(c)** At m18n x 1500–1800 the U_e⁺ difference is smaller than in b1n/m13n, which is consistent with its passing
+  C_f.
+- **#83:** supported if (a) holds in ≥ 6 of the 8 b1n/m13n rows; refuted if it holds in ≤ 2.
