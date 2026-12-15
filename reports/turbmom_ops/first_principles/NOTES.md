@@ -1264,3 +1264,14 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   Q = G R, as in a⁵ and the operator triad. After the fix:
   - sn/sc is 1e-4 for damping and F on both a⁵ and a⁶ test states;
   - the scalar-leg energy residual is −9.7e-4, matching fp90.
+
+### 07:10 UTC, 2026-12-15: a⁵ smokes, interim reading (screen-grade, no κ)
+- n48 at TMAX5 20 (16 its) and at TMAX5 40 (10 its) give the same dr and T/noise to three digits at every
+  iteration: the memory tail beyond τ = 20 does not move the iteration. TMAX5 40 is kept because the tail rule
+  |m(TMAX5)| ≤ 1e-2 needs it, not because the answer depends on it.
+- T/noise starts at +0.04 to +0.07 and falls to within ±0.005 by it 9-15 on every grid seen (n48, n56@0.003): the
+  energy rule [−0.05, 0.01] is met near convergence, not at the start.
+- Watch: n48 TMAX5 20 has dr 7.0e-3, 6.5e-3, 6.7e-3 at its 13-15. If dr stalls above 1e-3 the run is not valid by
+  rule 1; no change of rule is made after the fact.
+- Cost: n80 takes about 23 min per iteration on 4 cores (n64 13-25 min, n48 6 min). A converged n80 run is of the
+  order of 10 h, so the seven-run frozen table needs helpers or more cores.
