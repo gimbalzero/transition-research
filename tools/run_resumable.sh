@@ -32,7 +32,7 @@ if [ "$HAVE" = 1 ]; then
   MODE=resume; export RESUME=1
 else
   MODE=fresh; unset RESUME
-  ENVS=$(env | grep -E '^(N|NT|NPSI|NR|AAM|SHEAR|SHEARW|G7FORM|LFORM|ALT|TMAX|NSTEP|NWORK|STATE|N0|XMIN|OUT|OMP_NUM_THREADS)=' | sort | tr '\n' ' ')
+  ENVS=$(env | grep -E '^(N|NT|NPSI|NR|AAM|SHEAR|SHEARW|G7FORM|LFORM|ALT|TMAX|NSTEP|NWORK|STATE|N0|XMIN|XMAX|OUT|MEMFORM|TMAX5|NSTEP5|LIFTUP|WEIGHT|NTAU|TAU_LO|ANGLES|CKPTDIR|GAM|OMP_NUM_THREADS)=' | sort | tr '\n' ' ')
   echo "commit $SHA; cmd: $*; env: $ENVS" > "$LOG"
 fi
 echo "# launch $(date -u +%FT%TZ) commit $SHA mode $MODE: $*" >> "$RUNS"

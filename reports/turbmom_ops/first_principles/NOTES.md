@@ -1235,3 +1235,22 @@ Each item gets an exact property, a rule written first, and a run of at most abo
 - The a⁵ (and a⁶) deciding grid is n80.
 - Cost at n80: triad_ops takes 61 ms per call (fp89 note); transfer_mem now frees modes, about 0.5 GB per worker
   instead of 5.6.
+
+## 06:06 UTC: a⁵ smokes interim (helpers, n48 and n56@0.003; screen-grade), audit item 8, a⁵ n64 launch
+- a⁵ n48 smoke (helper fine2, 5 its) and n56@0.003 (helper cs0195, 3 its):
+  - bounded, max m ≤ 1.0067;
+  - θ_min (S1 nodes) +7.7e-4 and +2.4e-4;
+  - dr falling from 0.36 to 0.065.
+  - **Flag against a⁵ rule 1: |m(TMAX5 = 20)| = 1.4-1.5e-2, above 1e-2.** The a⁵ memory is longer (∫m 3.6-5.7) than
+    the a‴ g, so TMAX5 = 20 is too short for a⁵. The window must grow (TMAX5 40, NSTEP5 2000, the same step 0.02) before
+    any a⁵ freeze. This is an amendment to 9.17 answers item 4, owed with the freeze entry.
+- Audit item 8 (fp87, a⁗ n32 against n48, both converged smokes): the max shape difference is 0.275 at ξ = 8.2, a
+  DEFECT against the 0.02 rule.
+  - This fits n32 being under-resolved (fp80; step 5′ decided n80).
+  - The difference sits in the outer window, not at the edge, so shape convergence has to be shown at n48 against
+    n64/n80 on the rival that is frozen. fp87 takes any two states.
+- Launched locally through the launcher: a⁵ smoke n64, TMAX5 40, NSTEP5 2000, settings as helper fine2 otherwise,
+  log fp67_smoke_a5_n64_t40.log. It gives the tail at a longer window and the n48→n64 shape (item 8) on a⁵.
+- tools/run_resumable.sh: the provenance env list now includes MEMFORM, TMAX5, NSTEP5, LIFTUP, WEIGHT, NTAU, ANGLES,
+  XMAX and others. The a⁵ helper logs lack MEMFORM in their first line; their outputs ("operator memory") show it was
+  set.
