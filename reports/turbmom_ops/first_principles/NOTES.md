@@ -1336,3 +1336,16 @@ Each item gets an exact property, a rule written first, and a run of at most abo
 - fp73 on the two converged a⁵ states at TMAX5 20 (n48 on [0.01, 30], n56 on [0.003, 30]): ρ_W = 1.0152, within
   10%. Prints only the ratio. The two states differ in grid as well as window, so this mixes both effects; it
   agrees with the step-5′ finding that the inner window edge is not where the a⁵ answer is decided.
+
+## a″ formal verdict (DERIVATION 9.6, fp65), 2026-12-15 14:10 UTC
+- The fine pass (n40) finished on its helper: exit 0, 64 iterations, never resumed from a checkpoint (claude/frozen-run-fine, 9baa6cf).
+- **Disclosed deviation:**
+  - The frozen fp65_verdict.py could not parse the n40 log, because its iteration record wraps onto a second line.
+  - Rule 1 now joins each record with its continuation line. Parsing only; no rule or threshold changed.
+- **Rule 1:** all seven runs VALID.
+- **Rule 2:** coarse κ 1.4706, fine κ 1.4306, Δ 2.80% > 2%.
+- **Headline under rule 7: UNCONVERGED.** This is the frozen verdict, and it is reported as is.
+- Context, not a verdict: every valid state gives κ 1.43–1.93, against the band [0.37, 0.43]. That is about 3.5–4.5× too high, far outside the band at any grid.
+- The named causes stand (A6′ memory θ about 5× too small; window W).
+- a″ is closed. Rivals a⁵/a⁶ continue under 9.20.
+- Log: fp65_verdict.log.

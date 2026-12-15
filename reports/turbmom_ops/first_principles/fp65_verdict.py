@@ -22,7 +22,11 @@ def rule1(tag):
     f = os.path.join(HERE, f"fp62_{tag}.log")
     if not os.path.exists(f):
         return None, "missing"
-    its = [l for l in open(f) if l.startswith("it ")]
+    # Parse fix (2026-12-15, disclosed in NOTES.md): with n = 40 the mu array wraps, so an iteration record can span
+    # two lines; each record is the "it " line joined with its continuation line. The rule itself is unchanged.
+    lines = open(f).read().split("\n")
+    its = [l + " " + (lines[i + 1] if i + 1 < len(lines) and "maxRe" not in l else "")
+           for i, l in enumerate(lines) if l.startswith("it ")]
     if not its:
         return False, "no iterations"
     l = its[-1]

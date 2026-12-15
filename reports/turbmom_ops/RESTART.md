@@ -1,5 +1,14 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+> **14:10 UTC update.**
+> - **LRA-T a″ (frozen 9.6), formal verdict (fp65): UNCONVERGED.** Coarse κ 1.471 against fine κ 1.431 is a 2.8% gap,
+>   over the 2% limit. Every valid state gives κ 1.43-1.93, against the band 0.37-0.43. a″ is closed; a⁵/a⁶ go on under 9.20.
+>   One parse fix was disclosed in NOTES.md.
+> - **Principle jets.**
+>   - D55 is closed, judged SOUND WITH LIMITS: A65 is refuted, not a failure on a scored row.
+>   - D56 (flank cut) and D57 (layer decay-index functional) are sketch negatives.
+>   - D58 (Pope vortex-stretching invariant, zero in every planar flow) is in progress on claude/principle-jets-derivation.
+
 > **Owner instruction, 2026-12-15 about 12:40 UTC (standing).** When the Result 113 replay is recorded as PASS,
 > update the generated progress bar in README.md and make it cleaner: it shows only the current, corrected reading
 > (Result 113: the best rule's bar by family, our rules and the two reference models at their corrected scores).
