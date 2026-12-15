@@ -1,0 +1,90 @@
+
+====================================================================================================
+PART 1  exact scaling S -> a^2 S under l -> a l (Principle similarity rows), and required factors
+====================================================================================================
+E1 |f'|(a Lambda, a^2 S) - |f'|(Lambda, S) = 0
+   (the edge x_e = c xi_1% is a functional of the shape only, so the scaled problem has the same solution)
+row                     Principle S           band   length factor a needed
+plane jet                    0.1814  0.100-0.110   a in [0.742, 0.779]
+round jet                    0.1239  0.086-0.102   a in [0.833, 0.907]
+plane wake                   0.0695  0.060-0.105   a in [0.929, 1.229]
+mixing layer r=0             0.0769  0.060-0.110   a in [0.883, 1.196]
+mixing layer r=0.6           0.0580  0.060-0.110   a in [1.017, 1.377]
+mixing layer r=0.9           0.0580  0.060-0.110   a in [1.017, 1.377]
+E1b smallest factor by which the plane jet's length must fall relative to the wake's: 1.193
+E1c ... relative to the r = 0.6 mixing layer's: 1.306
+
+====================================================================================================
+PART 2  exact (sympy): second invariant Q = -(1/2) tr(A^2) of the mean velocity gradient A
+====================================================================================================
+2a parallel U(y), V = 0: continuity 0  Q = 0
+2b mixing-layer kinematics U = f(eta): continuity residual 0;  Q/U_y^2 / (1) = 0;  depends on x: False
+2b Q = 0
+2c far wake (scale (b/x)^2): continuity residual 0;  Q/U_y^2 / (B**2/x) = f0*(e*f1 - f0)/(4*f1**2);  depends on x: False
+2d defect layer delta = D x^n (scale delta'^2): continuity residual 0;  Q/U_y^2 / (D**2*n**2*x**(2*n)/x**2) = H0*(1 - n)/(f1*n);  depends on x: False
+2e plane jet (scale S^2): continuity residual 0;  Q/U_y^2 / (S**2) = (-G0*f1 - f0**2)/(4*f1**2);  depends on x: False
+2e round jet: continuity residual 0;  Q/U_r^2 / (S^2) = (-I0**2 - I0*e**3*f1 + I0*e**2*f0 - e**4*f0**2)/(e**4*f1**2);  depends on x: False
+2e axis: f'(0) = 0 so U_y = 0 while U_x = -u_c/(2x) (plane), -u_c/x (round), and the vorticity is 0: q = 1
+   (with q = (S:S - W:W)/(S:S + W:W) = -2Q/(S:S + W:W); parallel shear q = 0, pure strain q = 1)
+2g plane jet: m / S = (-G0*f2 - 3*f0*f1)/(2*f1**2);  depends on x: False
+2g far wake (leading order in u_s/U_inf): m / S_w = (e*f2 + 2*f1)/f1**2
+2f irrotational stream with U_e' != 0: W:W = 0, S:S = 2 U_e'^2 (planar) > 0  ->  q = 1 exactly
+
+====================================================================================================
+PART 3  [screen] q = (S:S - W:W)/(S:S + W:W) on closed-form shapes
+====================================================================================================
+[screen] plane jet (sech^2)           S 0.1050: q(0.00)=1.00e+00  q(0.05)=4.79e-01  q(0.10)=1.86e-01  q(0.25)=3.32e-02  q(0.50)=6.05e-03  q(0.75)=-4.68e-05  q(1.00)=-3.52e-03  q(1.50)=-1.16e-02
+[screen]   core width (q = 0.5): xi_c = 0.0480;  xi_c / S = 0.457
+[screen] plane jet (sech^2)           S 0.1814: q(0.00)=1.00e+00  q(0.05)=7.37e-01  q(0.10)=4.10e-01  q(0.25)=9.45e-02  q(0.50)=1.80e-02  q(0.75)=-1.39e-04  q(1.00)=-1.03e-02  q(1.50)=-3.26e-02
+[screen]   core width (q = 0.5): xi_c = 0.0836;  xi_c / S = 0.461
+[screen] round jet (1+0.414 xi^2)^-2  S 0.0940: q(0.00)=1.00e+00  q(0.05)=6.61e-01  q(0.10)=3.28e-01  q(0.25)=7.11e-02  q(0.50)=1.70e-02  q(0.75)=5.18e-03  q(1.00)=-4.52e-04  q(1.50)=-9.48e-03
+[screen]   core width (q = 0.5): xi_c = 0.0698;  xi_c / S = 0.743
+[screen] round jet (1+0.414 xi^2)^-2  S 0.1239: q(0.00)=1.00e+00  q(0.05)=7.74e-01  q(0.10)=4.60e-01  q(0.25)=1.18e-01  q(0.50)=2.93e-02  q(0.75)=8.98e-03  q(1.00)=-7.84e-04  q(1.50)=-1.64e-02
+[screen]   core width (q = 0.5): xi_c = 0.0924;  xi_c / S = 0.746
+[screen] stress-weighted mean q over 0.2-1.5, plane jet at S 0.105: 1.17e-03
+[screen] stress-weighted mean q over 0.2-1.5, round jet at S 0.094: 9.72e-03
+[screen] (D|U_y|/Dt)/U_y^2 at xi 0.25: plane jet (S 0.105) -0.536   far wake (S_w 0.075) -0.658
+[screen] (D|U_y|/Dt)/U_y^2 at xi 0.50: plane jet (S 0.105) -0.258   far wake (S_w 0.075) -0.341
+[screen] (D|U_y|/Dt)/U_y^2 at xi 0.75: plane jet (S 0.105) -0.154   far wake (S_w 0.075) -0.237
+[screen] (D|U_y|/Dt)/U_y^2 at xi 1.00: plane jet (S 0.105) -0.084   far wake (S_w 0.075) -0.175
+[screen] (D|U_y|/Dt)/U_y^2 at xi 1.50: plane jet (S 0.105) +0.071   far wake (S_w 0.075) +0.020
+[screen] boundary-layer outer region, q ~ 2 (U_x/U_y)^2:
+[screen]   ZPG Re_theta~3000    q(0.3)=3.5e-05  q(0.5)=9.8e-05  q(0.8)=2.5e-04  q(0.95)=3.5e-04
+[screen]   APG beta 1           q(0.3)=7.9e-04  q(0.5)=1.3e-03  q(0.8)=3.6e-03  q(0.95)=1.0e-02
+[screen]   APG beta 2           q(0.3)=1.5e-03  q(0.5)=2.3e-03  q(0.8)=6.1e-03  q(0.95)=2.1e-02
+
+====================================================================================================
+PART 4  [screen] worth of the exact normal-stress term for the Principle's jets (measured u'^2 - v'^2)
+====================================================================================================
+SHL31 blocks: ['U', "u'", "u'v'", "v'", "w'"]
+observation GW76 plane jet: (u'^2 - v'^2)/U_c^2 at xi 0, 0.5, 1: 0.0307 0.0507 0.0603
+observation Stanley DNS: (u'^2 - v'^2)/U_c^2 at xi 0, 0.5, 1: -0.0061 -0.0028 0.0008  (v' x 0.8: 0.0197 0.0225 0.0241)
+[screen] plane jet, n from GW76           , Lambda uniform    : S_new/S = 0.870  -> Principle 0.1577
+[screen] plane jet, n from GW76           , Lambda kH xe 1.86 : S_new/S = 0.865  -> Principle 0.1569
+[screen] plane jet, n from GW76           , Lambda kH xe 2.58 : S_new/S = 0.867  -> Principle 0.1573
+[screen] plane jet, n from Stanley        , Lambda uniform    : S_new/S = 1.002  -> Principle 0.1818
+[screen] plane jet, n from Stanley        , Lambda kH xe 1.86 : S_new/S = 1.002  -> Principle 0.1818
+[screen] plane jet, n from Stanley        , Lambda kH xe 2.58 : S_new/S = 1.002  -> Principle 0.1818
+[screen] plane jet, n from Stanley v'x0.8 , Lambda uniform    : S_new/S = 0.936  -> Principle 0.1698
+[screen] plane jet, n from Stanley v'x0.8 , Lambda kH xe 1.86 : S_new/S = 0.935  -> Principle 0.1695
+[screen] plane jet, n from Stanley v'x0.8 , Lambda kH xe 2.58 : S_new/S = 0.935  -> Principle 0.1697
+[screen] plane jet range: S_new/S 0.865-1.002; Principle 0.1569-0.1818 (band 0.100-0.110)
+observation HCG LDA round jet: half-width eta 0.0936; n/U_c^2 at xi 0, 0.5, 1: 0.0196 0.0317 0.0227
+[screen] round jet, n from HCG LDA, Lambda uniform             : S_new/S = 0.916 -> Principle 0.1135
+[screen] round jet, n from HCG LDA, Lambda kH xe 2.45 (r/r_b)^q: S_new/S = 0.921 -> Principle 0.1141
+[screen] round jet, n from HCG LDA, Lambda kH xe 2.62 (r/r_b)^q: S_new/S = 0.921 -> Principle 0.1142
+[screen] round jet range: Principle 0.1135-0.1142 (band 0.086-0.102)
+[screen] plane jet: residual length factor after the term a_res = 0.742-0.837
+[screen] gain M = (1 - a_res)/q_bar needed by l -> l (1 - M q): 139-221
+
+====================================================================================================
+PART 5  observation: measured / Principle mixing length across the plane jet (turbmom_jet_profiles.log)
+====================================================================================================
+plane jet xi 0.20: l_meas/l_principle = 1.10   [screen] q at S 0.105: 5.2e-02
+plane jet xi 0.40: l_meas/l_principle = 0.65   [screen] q at S 0.105: 1.1e-02
+plane jet xi 0.60: l_meas/l_principle = 0.46   [screen] q at S 0.105: 2.9e-03
+plane jet xi 0.80: l_meas/l_principle = 0.43   [screen] q at S 0.105: -8.2e-04
+plane jet xi 1.00: l_meas/l_principle = 0.47   [screen] q at S 0.105: -3.5e-03
+plane jet xi 1.30: l_meas/l_principle = 0.53   [screen] q at S 0.105: -7.8e-03
+plane jet xi 1.60: l_meas/l_principle = 0.90   [screen] q at S 0.105: -1.4e-02
+observation plane jet bulk (0.4 <= xi <= 1.3): l_meas/l_principle 0.43-0.65
