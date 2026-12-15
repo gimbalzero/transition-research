@@ -1,0 +1,14 @@
+fp93d on smoke_a5_n48_run.npz: n 48, Nt 8, TMAX5 40, NSTEP5 2000; identity checks with NR 16, NPSI 4
+D1 n48 phase-0 residual/scale: op 3.520e-03 (ref 3.5e-3), scalar 3.656e-03 (ref 3.7e-3) -> PASS
+D3 phi = 0.000: N 7.8e-05, D 7.9e-05 vs transfer_mem; cross vs Lyapunov (same pieces) 1.4e-16 (residual 1.2e-14); [reported] cross vs a5 work() X 5.3e-06
+D3 phi = 1.571: N 8.2e-05, D 8.3e-05 vs transfer_mem; cross vs Lyapunov (same pieces) 3.1e-16 (residual 1.2e-13); [reported] cross vs a5 work() X 7.5e-05
+D3 -> PASS
+D8 phi = 0.000: damping (apply_L vs fp89 op) 3.4e-15; noise F 0.0e+00
+D9 phi = 0.000: R5 mu -1.70e-03 (information); planted e^(+0.5 tau): -8.56e-01
+D8 phi = 1.571: damping (apply_L vs fp89 op) 8.2e-14; noise F 0.0e+00
+D9 phi = 1.571: R5 mu -3.63e-02 (information); planted e^(+0.5 tau): -9.12e-01
+D4 phi = 1.571: R1 max Re(L) -3.333e-01; R2 min eig -3.11e-03; R3 residual 4.7e-11 (1 refinements)
+D4 planted F -> -I: min eig -1.18e-02 (flagged True); planted B0 + 5I: max Re(L) +9.667e+00 (flagged True) -> PASS
+D6 NTAU 16 vs 48: N 7.49e-03, D 7.02e-03; phase-0 residual at 16 3.547e-03 -> PASS (NTAU 16 admissible)
+D8 -> PASS; D9 planted -> PASS
+fp93d summary: D1 PASS, D3 PASS, D4 PASS, D6 PASS, D8 PASS, D9 PASS

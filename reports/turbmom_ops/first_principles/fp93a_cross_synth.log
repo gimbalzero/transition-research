@@ -1,0 +1,6 @@
+D2a GMRES vs dense: rel diff 1.6e-11, true residual 1.7e-11 -> PASS
+D2b ARPACK max Re -3.3072625065 vs dense -3.3072625065 -> PASS
+D2c scalar collapse vs Lyapunov: rel diff 1.2e-11 -> PASS
+D9s-a exponential leg: mu +1.75e-05 -> PASS
+D9s-b planted growing leg: mu -9.91e-01 -> PASS (flagged)
+fp93a: ALL PASS
