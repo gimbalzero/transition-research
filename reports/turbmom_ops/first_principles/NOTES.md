@@ -1135,3 +1135,13 @@ Each item gets an exact property, a rule written first, and a run of at most abo
     exponential of the average rate);
   - otherwise mixed.
   The same three numbers are reported at φ = 0 (r_full 1.087). Screen-grade diagnostic; it is not evidence for a law.
+
+- 2026-12-15 05:18 UTC, split check read (fp81_a6_gate_resolved_n48_s4000_noliftup.log, helper, 6c89a78).
+  - At φ = π/2: r_noLU − 1 = 0.259 ≥ 0.244, so by the rule stated before the run, the longer operator memory there is
+    **mainly the spread of damping rates**. Lift-up adds the other 0.107 (29%): it keeps m ≈ 1 at early times
+    (m(0.25) = 1.000 with lift-up, 0.987 without; g 0.986).
+  - At φ = 0: r_noLU = 1.096 against r_full 1.087, so lift-up plays no part.
+  - Reading: without lift-up, m and g share the initial slope at every angle and separate later, the Jensen form
+    (a mean of exponentials outlives the exponential of the mean rate). A6, the scalar memory built from the
+    energy-weighted mean rate, is therefore biased short by construction, in a known direction, at every angle. This
+    is a structural property of A6, not a numerical defect. Paper: DERIV 9.17.
