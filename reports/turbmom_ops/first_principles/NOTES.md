@@ -1157,3 +1157,22 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   (run_resumable_check.log). a5 smokes (screen-grade; they print no κ, I, P_tot or E) are launched on helpers:
   - n48 on [0.01, 30];
   - n56 on [0.003, 30].
+
+## 05:41 UTC: fp89, the A6″/A6‴ measuring script (code test only; screen-grade, decides nothing)
+- fp89_a6pp_gate.py measures, on one solved state:
+  - A6‴: ∫m^G/∫m per angle;
+  - A6″: Reading A of 9.18 answers item 5, the operator triad (shared T) against the a⁵ closure as solved, per angle;
+  - phase 0: an fp49-type energy residual for one triad, with operator legs and with scalar legs.
+- opmem.operator_memory gains keep= (returns m^G and the reduced propagators). The default path is untouched (keep=None
+  returns before any new line).
+- Code tests on the n32 a‴ smoke state (NR 6, NPSI 4; not a deciding state):
+  - The scalar legs through the τ quadrature reproduce the closure (sn/sc): 1e-4 at TMAX5 20 with NTAU 24.
+  - Energy residual per triad at n32: operator legs 2.1e-3, scalar legs −9.6e-4. Both are of grid size, and neither
+    changes from NTAU 24 to 48 (spatial, as in fp49). To be re-measured at the deciding n.
+  - At TMAX5 20 the n32 response grows without bound (expected: n32 is below the n ≥ 48 the edge needs, fp80). Those
+    A6″ numbers are meaningless.
+- Cost: triad_ops takes 17 ms per τ node at n48 and 61 ms at n80. Phase 2 is about NTAU × the scalar transfer: about
+  40 min per angle at n48 (NTAU 48, NR 96) and about 2.5 h per angle at n80.
+- Memory: memory.transfer_mem caches every mode, about 2 GB per worker at n48 and 5.6 GB at n80. fp89 empties its own
+  cache node by node. The a⁵ frozen runs at n80 will need this fix in transfer_mem, behind no option change, with
+  bit-identical output to be shown.

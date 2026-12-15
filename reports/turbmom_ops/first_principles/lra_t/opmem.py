@@ -13,9 +13,13 @@ from .response import s1_operator
 from .solve import sol_basis_smooth
 
 
-def operator_memory(g, r, nu, QQ, j, Nt, mtab, s, TAU, sgop, galerkin=True, shearw=1.0):
+def operator_memory(g, r, nu, QQ, j, Nt, mtab, s, TAU, sgop, galerkin=True, shearw=1.0, keep=None):
     """m_k(tau) on TAU at the angle pi j / Nt, for background r, A7 viscosity nu, S1 nodes QQ and memory table mtab
-    (Nt x len(s)).  sgop(ops, P, nu) is the A7 operator (SBP4 for a5); galerkin: Sl Aadv S in place of Sl L S."""
+    (Nt x len(s)).  sgop(ops, P, nu) is the A7 operator (SBP4 for a5); galerkin: Sl Aadv S in place of Sl L S.
+    keep (optional, for fp89): indices into TAU; then also returns m^G (the R-independent projection of 9.17 answers
+    item 3, Re tr(W D_tau S rho Sl P) / tr(W P)) and the reduced propagators rho at TAU[keep] (the Lagrangian
+    operator is G_L = D_tau S rho Sl, D_tau = diag e^{i c U tau}).  keep=None: the computation and the output are
+    those of the a5 solver, unchanged."""
     n = g.n; th = np.pi * j / Nt; ops = Ops(g, th); modes = A6Modes(g, r, None); k = (np.cos(th), np.sin(th))
     K = modes.mode(k); Gs = sgop(ops, K["P"], nu); S, Sl = sol_basis_smooth(ops, None, weighted=True)
     Wd = np.tile(g.w, 3)
@@ -33,9 +37,20 @@ def operator_memory(g, r, nu, QQ, j, Nt, mtab, s, TAU, sgop, galerkin=True, shea
     R = K["R"]; den = np.real(np.sum(Wd * np.diag(R))); X = Sl @ R; U = np.tile(ops.lnxi, 3)
     mval = lambda rh, t: np.real(np.sum(Wd * np.exp(1j * ops.c * U * t) * np.sum((S @ rh) * X.T, axis=1))) / den
     rho = np.eye(B0.shape[0], dtype=complex); S1p = S1t(0); m = [mval(rho, TAU[0])]
+    if keep is not None:
+        kp = set(int(x) for x in keep); Pk = K["P"]; denP = np.real(np.sum(Wd * np.diag(Pk))); XP = Sl @ Pk
+        Dt = lambda t: np.exp(1j * ops.c * U * t)
+        mG = [np.real(np.sum(Wd * Dt(TAU[0]) * np.sum((S @ rho) * XP.T, axis=1))) / denP]
+        snaps = [rho.copy()] if 0 in kp else []
     for l in range(len(TAU) - 1):
         S1n = S1t(l + 1); h = TAU[l + 1] - TAU[l]
         rho = expm((B0 + 0.5 * (S1p + S1n)) * h) @ rho; S1p = S1n; m.append(mval(rho, TAU[l + 1]))
+        if keep is not None:
+            mG.append(np.real(np.sum(Wd * Dt(TAU[l + 1]) * np.sum((S @ rho) * XP.T, axis=1))) / denP)
+            if l + 1 in kp:
+                snaps.append(rho.copy())
+    if keep is not None:
+        return np.array(m), np.array(mG), np.array(snaps)
     return np.array(m)
 
 
