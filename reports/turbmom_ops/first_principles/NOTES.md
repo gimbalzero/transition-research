@@ -982,3 +982,9 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   - The K_o item rests on an unread paper.
 - Action now: fp67 prints E only with SHOWE=1. The two helper smokes were restarted without E. Disclosure: the local smoke (stopped at iteration 4, not converged) printed E = 1.28-1.31, and that is seen.
 - 9.9 answers the findings on paper before any freeze.
+- 01:20 UTC: size of the shear weight (judge finding 1; fp69_shear_weight_diag.log; at the coarse a″ state, R fixed).
+  - Σ_q b_k(q) = −1.6 to −2.5, against Σ a_k = 7.7 to 9.5.
+  - At s → ∞, the shear weight lowers η by 1-2.6% (−0.3 of 31.6 at φ = 0; −0.01 at φ = π/2). The half-lives are unchanged to three digits.
+  - θ(with)/θ(without): median 1.003, 5-95% range 1.000-1.004.
+  - It is small, but exact under A1 and cheap, so it is included in the a‴ response rather than listed as a shortcut (lessons rule: measured, then removed).
+- Finding 2 on paper: the advection phase in rival (a)'s C, e^{+i q_x U(y) τ′}, converts the Eulerian two-time covariance to the label frame of the particle at y. Under A6, Q is defined in that label frame (g R), so there is no residual phase. The shear distortion of mode q over the memory time is part of A6 (scalar memory). DERIV 9.9 states this.
