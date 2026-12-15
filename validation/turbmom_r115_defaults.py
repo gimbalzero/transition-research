@@ -35,8 +35,12 @@ def _work(a):
     return f"{col}|apg|{case}|{st}", r
 
 
+def jobs():
+    return [(col, case, st) for col in COLS for case in APG for st in (("default", "F4") if col == "k-w 2006" else ("default",))]
+
+
 def dump(out, nproc):
-    J = [(col, case, st) for col in COLS for case in APG for st in (("default", "F4") if col == "k-w 2006" else ("default",))]
+    J = jobs()
     with Pool(nproc, maxtasksperchild=1) as P:
         res = dict(P.imap_unordered(_work, J, chunksize=1))
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=HERE.parent).stdout.strip()
@@ -56,7 +60,7 @@ def compare():
     print(f"jobs that differ: {len(diff)}")
     for k in diff:
         print("   DIFFERS " + k)
-    print("verdict: " + ("BIT-IDENTICAL" if not diff and not err and len(ja) == 30 else "NOT IDENTICAL"))
+    print("verdict: " + ("BIT-IDENTICAL" if not diff and not err and len(ja) == len(jb) == len(jobs()) else "NOT IDENTICAL"))
 
 
 if __name__ == "__main__":

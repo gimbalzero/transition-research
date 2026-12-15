@@ -1,0 +1,6 @@
+Result 115 defaults check: every APG job of the four audited columns, option apg_clip off, before and after the code change
+base commit a14199e (main a14199e), head commit 76e5716
+jobs: base 25, head 25, common 25
+jobs with no result or an error: 0
+jobs that differ: 0
+verdict: BIT-IDENTICAL
