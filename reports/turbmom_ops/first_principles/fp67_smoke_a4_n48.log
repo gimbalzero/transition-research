@@ -1,1 +1,11 @@
 # commit 4ca9afcb0b4e0a0cf2c9643adbfeb2b541e595fa (main; run on branch merge 1020c37, identical code); screen-grade smoke, not scored; command: SHEAR=1 G7FORM=sbp4 LFORM=galerkin OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 AAM=6 NWORK=4 NT=8 NPSI=8 OUT=states_a6/smoke_a4_n48 python fp67_a6m_solve.py 48 80 1.0 96 0.256 30 0.01
+   step picard; g solve 29 its (change 8e-10); g half-life [2.929 2.929 2.929 2.929 2.929 2.929 2.929 2.929]; g at s_max 0.0e+00; A7 share of eta(inf) [-0. -0. -0. -0. -0. -0. -0. -0.]
+it  0: dr 5.44e-01 maxRe(B) -5.65e-01 min eig -5.9e-16 T/noise +0.0462 sink/noise +0.0000 [198s]
+   step AA1; g solve 25 its (change 1e-09); g half-life [3.139 3.139 3.068 3.068 3.068 3.068 3.068 3.139]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.001 0.001 0.001 0.001]
+it  1: dr 3.12e-01 maxRe(B) -5.98e-01 min eig -6.6e-16 T/noise +0.0390 sink/noise -0.0068 [386s]
+   step AA2; g solve 24 its (change 7e-10); g half-life [3.212 3.212 3.139 3.139 3.139 3.139 3.139 3.212]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.001 0.001 0.001 0.001]
+it  2: dr 1.47e-01 maxRe(B) -5.99e-01 min eig -5.9e-16 T/noise +0.0350 sink/noise -0.0079 [564s]
+   step AA3; g solve 26 its (change 8e-10); g half-life [3.139 3.139 3.068 3.139 3.139 3.139 3.068 3.139]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.002 0.002 0.002 0.002 0.002 0.002 0.002]
+it  3: dr 9.67e-02 maxRe(B) -5.56e-01 min eig -4.6e-16 T/noise +0.0218 sink/noise -0.0090 [756s]
+   step AA4; g solve 26 its (change 9e-10); g half-life [3.068 3.068 3.068 3.139 3.212 3.139 3.068 3.068]; g at s_max 0.0e+00; A7 share of eta(inf) [0.002 0.002 0.002 0.002 0.002 0.002 0.002 0.002]
+it  4: dr 6.72e-02 maxRe(B) -5.26e-01 min eig -5.0e-16 T/noise +0.0154 sink/noise -0.0098 [934s]
