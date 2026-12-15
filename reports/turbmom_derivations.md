@@ -6856,7 +6856,7 @@ SEEN:
 - `validation/turbmom_d30_*_energy_integral.log`, `turbmom_jet_profiles.log`;
 - the data READMEs named above.
 
-## D61 (2026-12-15). Can the non-local rapid pressure-strain (shear of opposite sign within a correlation length) order the free-shear stress per energy a1? Status: PREDICTION P-D61 committed before the screen (§7). Research session `claude/principle-jets-derivation`.
+## D61 (2026-12-15). Can the non-local rapid pressure-strain (shear of opposite sign within a correlation length) order the free-shear stress per energy a1? Status: NEGATIVE (scoped, screen-grade). The non-local rapid pressure-strain, in the IP form with an exponential kernel of width L_k, orders a1 as mixing layer < wake < round jet ≈ plane jet, as P-D61 predicted (committed at b732b632, before the run). That is opposite to the measured ordering, in which the jets have the lowest a1. The wake's 0.38 is not a measured uv/k (§1). Research session `claude/principle-jets-derivation`.
 
 ### 1. Question, and the wake a1 source (coordinator's request)
 
@@ -6949,3 +6949,23 @@ The prediction is that it will not: the hypothesis gives the jets the wrong side
 - prints a1 ∝ √(1 − 0.6ρ) relative to the mixing layer.
 
 **Decisive:** the hypothesis survives only if, at L = L_k, the jets' predicted a1 is below the mixing layer's.
+
+**Outcome (SCREEN-GRADE, `reports/turbmom_ops/sketches/d61_rapid_nonlocal/screen.log`).**
+
+| Flow | ρ at L = L_k | a1 relative to the mixing layer |
+|---|---|---|
+| plane jet | 0.166 | 1.10 |
+| round jet | 0.202 | 1.09 |
+| wake | 0.28–0.35 | 1.03–1.06 |
+| mixing layer | 0.43 | 1 |
+
+- The mixing layer's ρ is below 1 too: |U′| decays toward its edges inside the kernel.
+- At L × 0.5 and × 2 the ordering is the same (jets 1.06–1.12 against the mixing layer).
+- Decisive test: **the hypothesis fails.** The jets come out with *more* stress per energy than the mixing layer,
+  against a measured 0.26–0.29 for the jets and 0.33–0.35 for the mixing layer.
+- The prediction itself held: the ordering and the 1.1–1.3 jets/mixing layer ratio, low end.
+
+Reading: opposite-signed shear across the axis weakens the rapid term that opposes uv production, so it raises a1.
+The measured jets need the opposite. Within the IP form, a non-local rapid pressure-strain cannot explain the
+spatial jets' low stress per energy. What it does predict, a higher a1 near axes, may hold for the wake if its 0.38
+is confirmed by a direct uv/k measurement, which §1 found lacking.

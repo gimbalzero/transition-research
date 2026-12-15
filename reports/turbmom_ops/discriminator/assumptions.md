@@ -125,6 +125,6 @@ is used.
 
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
-| 74 | Rapid pressure kernel times v correlation = exp(−\|Δy\|/L), L = L_k | Green's function of the Poisson equation, one correlation length | — | the shape and width are assumed | proposed (D61) |
+| 74 | Rapid pressure kernel times v correlation = exp(−\|Δy\|/L), L = L_k | Green's function of the Poisson equation, one correlation length | — | the shape and width are assumed | screened (D61): the ordering is robust to L × 0.5–2; the jets come out above the mixing layer, opposite to the data |
 | 75 | IP rapid term with non-local strain: Π^r_12 = −C₂(−v² ρ U′) | IP made non-local | — | a scalar ρ in place of the operator | proposed (D61) |
 | 76 | Round jet on a diameter with U′ odd through the axis | 1-D stand-in | — | ignores the azimuthal kernel | proposed (D61) |

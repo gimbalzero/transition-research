@@ -1,0 +1,19 @@
+[screen] L = 0.5 x L_k:
+[screen]   plane jet (sech^2)               rho +0.386   a1/a1_ML 1.123
+[screen]   round jet (HCG fit, diameter)    rho +0.439   a1/a1_ML 1.099
+[screen]   wake unforced (Gaussian)         rho +0.634   a1/a1_ML 1.008
+[screen]   wake W-M (Gaussian)              rho +0.561   a1/a1_ML 1.043
+[screen]   mixing layer (erf)               rho +0.650   a1/a1_ML 1.000
+[screen] L = 1.0 x L_k:
+[screen]   plane jet (sech^2)               rho +0.166   a1/a1_ML 1.103
+[screen]   round jet (HCG fit, diameter)    rho +0.202   a1/a1_ML 1.090
+[screen]   wake unforced (Gaussian)         rho +0.346   a1/a1_ML 1.034
+[screen]   wake W-M (Gaussian)              rho +0.283   a1/a1_ML 1.059
+[screen]   mixing layer (erf)               rho +0.433   a1/a1_ML 1.000
+[screen] L = 2.0 x L_k:
+[screen]   plane jet (sech^2)               rho +0.058   a1/a1_ML 1.068
+[screen]   round jet (HCG fit, diameter)    rho +0.074   a1/a1_ML 1.063
+[screen]   wake unforced (Gaussian)         rho +0.141   a1/a1_ML 1.040
+[screen]   wake W-M (Gaussian)              rho +0.109   a1/a1_ML 1.051
+[screen]   mixing layer (erf)               rho +0.256   a1/a1_ML 1.000
+[screen] decisive (L = L_k): jets' a1 below the mixing layer's: NO (hypothesis fails)
