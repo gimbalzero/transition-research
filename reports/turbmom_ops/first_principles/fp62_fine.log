@@ -1,1 +1,4 @@
 commit e23aefd; cmd: ../../../.venv/bin/python fp62_a6_solve.py 40 80 1.0 128 0.256 30 0.01; env: AAM=6 NPSI=12 NT=12 NWORK=3 OMP_NUM_THREADS=1 OUT=states_a6/fine 
+   step picard
+   bottom diag uu,ww per angle: [0.004 0.004 0.003 0.004 0.007 0.03  0.136 0.03  0.007 0.004 0.003 0.004] [0.001 0.001 0.002 0.004 0.006 0.01  0.01  0.01  0.006 0.004 0.002 0.001]; min diag +0.00e+00
+it  0: dr 9.79e-01 dmu 3.30e-01 mu [1.492 1.492 1.492 1.492 1.492 1.492 1.492 1.492 1.492 1.492 1.492 1.492] maxRe(B) -1.23e-01 min eig -2.6e-16 E 2.1282e+00 T/noise +0.0416 sink/noise +0.0000 [561s]
