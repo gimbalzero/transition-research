@@ -1099,3 +1099,8 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   are bit-identical (max difference 0.0) and the iteration lines match.
 - So a frozen a⁗ run may resume after a container restart with no change to its result. This is to be stated in the
   a⁗ freeze; it does not apply to the a″ runs (fp62).
+
+- 2026-12-15 05:00 UTC, fp88 (A7′ size, 9.13 finding 6). Fuller version: the sub-table bands respond with their own
+  Kolmogorov memory. Result: θ is 0.5-2.3% too small under A7′ (τ_c bracketed ×3), and ∫g is 0.2-0.9% too small.
+  So A7′ stays declared with this size; it is under the 10% threshold. To be repeated on the a⁗ n48 smoke state
+  before the freeze. Logs: fp88_a7prime_size{,_tcf3,_tcf033,_ximin003}.log.

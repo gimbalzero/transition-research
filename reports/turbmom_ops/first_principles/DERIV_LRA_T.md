@@ -1401,3 +1401,34 @@ shape of the angle-summed wall-normal energy profile, e(ξ)/max e, on the common
 amplitude, I, P_tot and E are not printed.
 - The fixed point is converged in n if the max abs difference is ≤ 0.02.
 - Otherwise item 8 is a DEFECT, and the deciding a⁗ grid must be finer.
+
+### 9.15 A7′ size measured (answer to 9.13 finding 6; diagnostic, fp88), 2026-12-15 05:00 UTC
+**Fuller version of A7′, derived from the inputs of A7.** A7 is built on the Kolmogorov range below the table:
+ν = C_s ε^{1/3} l_c^{4/3}, with l_c = y/ξ_max and ε = P_tot/y. Each sub-table band q > k_c carries E(q) ∝ q^{-5/3} and
+responds with its own memory g_q = exp(−τ/τ_q), where τ_q = τ_c (q/k_c)^{-2/3} and τ_c = l_c^{2/3} ε^{-1/3}. Its
+contribution to the damping at lag τ is then E(q) ∫_0^τ g_q. Summed over the bands, at each height:
+- ν(τ) = ν f(τ/τ_c), where f(x) = ∫_1^∞ u^{-7/3}(1 − e^{−x u^{2/3}}) du / ∫_1^∞ u^{-7/3} du;
+- f → 1 as x → ∞, and A7′ is the case f ≡ 1.
+
+The rate is linear in ν, so η_A7(φ; τ) = Σ_i ν_i f(τ/τ_c,i) e_i(φ) (checked to 2.5e-16). Two parts are estimates:
+- the exponential band memory;
+- the O(1) constant in τ_c.
+So τ_c is bracketed by factors of 3 (TCF = 1/3, 1, 3).
+
+**Measured** (fp88), with the a⁗ operator (SBP4 A7) on the a‴ smoke states. This screens A7′; it is not evidence
+for a law. The table compares the fuller version with A7′:
+
+| state | TCF | ∫g change | θ_kpq change over the S1 nodes: median (max) |
+|---|---|---|---|
+| a‴ coarse, n 32 | 1/3 | +0.16-0.19% | +0.47% (0.70%) |
+| a‴ coarse, n 32 | 1 | +0.42-0.48% | +1.01% (1.43%) |
+| a‴ coarse, n 32 | 3 | +0.87-0.93% | +1.70% (2.27%) |
+| a‴ ξ_min 0.003, n 37 | 1 | +0.51-0.59% | +1.20% (1.70%) |
+
+τ_c ranges from 7e-4 of the g half-life (deep in the window) to about 2 g half-lives (at ξ_max), as 9.8 expected.
+- **Size of A7′:** the transfer weights θ are 0.5-2.3% too small, the same sign at every node, well under the 10%
+  removal threshold. A7′ therefore stays a declared assumption with this size, and it is not removed.
+  - Removing it would add an uncalibrated O(1) time constant.
+  - Its bracketed effect is smaller than the per-cent level the freeze can resolve.
+- **Repeat at the freeze:** fp88 is repeated on the a⁗ smoke state at n = 48 before the a⁗ freeze. The size written
+  into the freeze is the one measured there.
