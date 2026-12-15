@@ -1,7 +1,8 @@
 """Rival (a'''): the wall-grid A6 closure with the closure's own memory (DERIV_LRA_T 9.8), uncut, UniformLog, A7 sink.
 Same as fp62 except theta: g from the 9.3 response solved self-consistently at each iteration (lra_t/memory.py), so
 the outer fixed point runs on R alone.  Blind: prints no kappa, no stress integral, no production and (unless SHOWE=1) no energy, since kappa^2 = (I/E) E (judge 9.8 finding 4).
-args: n its relax NR Cs xi_max xi_min [start.npz].  env: NT, NPSI, AAM, ALT=1, OUT, NWORK (as fp62)."""
+args: n its relax NR Cs xi_max xi_min [start.npz].  env: NT, NPSI, AAM, ALT=1, OUT, NWORK (as fp62); SHEAR=1 adds the
+shear weight of the displacement to the response (DERIV 9.9)."""
 import os, sys, time
 sys.path.insert(0, os.getcwd())
 import numpy as np
@@ -18,6 +19,7 @@ from scipy.linalg import solve_continuous_lyapunov
 n, its, relax, NR, Cs, xmax, xmin = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6]), float(sys.argv[7])
 Nt = int(os.environ.get('NT', 4)); g = UniformLog(n, xmin, xmax); g.below = "zero"; LAM = xmax / xmin; xi = g.xi; s = g.s
 ALT = os.environ.get('ALT', '0') == '1'
+SHEAR = os.environ.get('SHEAR', '0') == '1'   # shear weight of the displacement in the response (DERIV 9.9)
 NPSI = int(os.environ.get('NPSI', 8)); NW = int(os.environ.get("NWORK", min(4, Nt)))
 f = xi / (1 + xi)**2 * np.exp(-xi / 10); K = np.sqrt(f)[:, None] * np.exp(-(s[:, None] - s[None, :])**2 / (2 * 0.36 * (4 if ALT else 1))) * np.sqrt(f)[None, :]
 r = []
@@ -33,7 +35,7 @@ ST = {}
 
 def rates(j):
     r, nu = ST["r"], ST["nu"]; th = np.pi * j / Nt; modes = A6Modes(g, r, None); K = modes.mode((np.cos(th), np.sin(th)))
-    return s1_contribs(modes, th, QQ, subgrid_op(Ops(g, th), K["P"], nu))
+    return s1_contribs(modes, th, QQ, subgrid_op(Ops(g, th), K["P"], nu), shear=SHEAR)
 
 
 def work(j):
@@ -63,8 +65,8 @@ for it in range(its):
     nu = nu_subgrid(g, production_total(g, r, Nt), Cs); ST.update(r=r, nu=nu)
     with get_context("fork").Pool(NW) as p:
         ra = p.map(rates, range(Nt))
-    A = np.array([o[0] for o in ra]); EA7 = np.array([o[1] for o in ra])
-    gtab, gits, gdg = solve_g(A, EA7, QQ[0], Nt, g0=gtab); ST["gtab"] = gtab
+    A = np.array([o[0] for o in ra]); EA7 = np.array([o[-1] for o in ra]); BS = np.array([o[1] for o in ra]) if SHEAR else None
+    gtab, gits, gdg = solve_g(A, EA7, QQ[0], Nt, g0=gtab, B=BS); ST["gtab"] = gtab
     with get_context("fork").Pool(NW) as p:
         out = p.map(work, range(Nt))
     rn = np.array([o[0] for o in out])
