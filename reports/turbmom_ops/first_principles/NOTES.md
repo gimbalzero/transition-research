@@ -1092,3 +1092,10 @@ Each item gets an exact property, a rule written first, and a run of at most abo
 | 6 | transfer T and noise F at both edges | each triad conserves energy on the refined grid; T/noise is a resolution check | fp85: DEFECT by rule (minor). Single-triad imbalance on the closed window (members at \|p\| 0.3-3): 0.23-0.67% at n = 32, 0.24-0.44% at 48, 0.11-0.20% at 64, falling but above 1e-3; \|p\| 0.7 not monotone (2e-6, then 4.4e-3, then 2.0e-3). fp49 (HalfLine) had 1e-6 at n = 40. Location tests (each with its rule written before the run), all negative: the cut below ξ_min (c1 continuation: same residuals); the non-SBP derivative (SBP4 D and weights: worse, 0.4-0.8% at n = 64); flux through the window ends (tapered background: same). Remaining reading: the vertex is not in skew-symmetric (split) form, so the discrete product rule fails, converging ~ n^-2.5. Fix if needed: the split form. Not a growth source; far inside the 5% T/noise rule |
 | 7 | A6Modes background at |q| ≠ 1 (below = "zero", tail above) | modes scaled outside the window: the energy share lost, against refinement | open |
 | 8 | Lyapunov fixed point at n = 32 vs 48 | the fixed point itself converges in n (a κ-free quantity, e.g. a normalised energy profile shape) | open |
+
+## 2026-12-15: exact checkpoint and resume in fp67 (CKPT=1, RESUME=1)
+- The checkpoint holds r, gtab, the iteration counter and the Anderson history after each iteration.
+- Test (fp67_ckpt_check.log): 4 iterations straight, against 2 iterations then a resume to 4. The final r and gtab
+  are bit-identical (max difference 0.0) and the iteration lines match.
+- So a frozen a⁗ run may resume after a container restart with no change to its result. This is to be stated in the
+  a⁗ freeze; it does not apply to the a″ runs (fp62).
