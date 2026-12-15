@@ -476,3 +476,5 @@ Couette-against-channel normal-stress comparison: **N2**.
 - The a‴ structure is the Markovianized LRA (Gotoh, Kaneda & Bekki 1988; Kitamura 2020): N1 for isotropic turbulence. The log-layer application is N2 (shallow).
 - Consequence for 9.8: in isotropic turbulence, θ from the LRA response integral gives K = 2.47, against 1.72 for exact LRA (Gotoh & Kaneda 1988). So the a‴ closure has its own K_o, and C_s = 0.441/K_o must use it (owed: the a‴ K_o).
 - Correction (same day): the 2.47 is the DSTA with the LRA θ, not the MLRA. The MLRA equals the LRA in steady turbulence, so K_o ≈ 1.72, and the 9.6 C_s = 0.256 is consistent with a‴ (see the report's correction).
+
+**LRA-T RMC BEFORE.** [Prior-art report](prior_art_reports/lra_t_rmc_before.md). The realisable operator Markovian memory is published (Bowman, Krommes & Ottaviani 1993), and its multi-field form covers inhomogeneous indices. As the fuller version of the wall-grid scalar memory: N2 (shallow). The full form needs a Θ tensor with n⁶ entries per triad.
