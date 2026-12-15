@@ -7423,3 +7423,55 @@ free-shear-only modification there.
   Phys. Fluids 17, 1956 (not open).
 
 **Assumption A80 (ledger #80).** First-order mapping: needed edge = (needed factor) × (Principle edge) at fixed shape.
+
+## D65 (2026-12-15). Which assumption of the Principle's wall branch breaks under mild APG (x 1500–2300, β ≈ 1–2)? A priori, data only. Status: PREDICTION (this commit, before any computation). Research session `claude/principle-jets-derivation`.
+
+### 1. Question
+
+Source: `reports/turbmom_ops/diagnostics/bl_family_r113.md`. The Principle under-predicts C_f by 5–8% in 14 Bobke
+APG rows at x 1500–2300, where S-A passes 11. The deficit vanishes in m18n at x 1500–2100 (β 2.6–4.3). It correlates
+with H and β (r ≈ 0.8). The question is which assumption breaks, named from the data before any candidate.
+
+### 2. The Principle's wall branch in a marched APG layer (exact reading of `sigma.march`, `geometry()`)
+
+    l = κ y D min(τ̂^p, 1 − y/Y),   D = 1 − exp(−y⁺ √τ̂/A),   Y = c δ₉₉,
+
+- τ̂ = τ_b/τ_w, with τ_b the momentum-balance stress from the previous station (convection and pressure gradient
+  included);
+- κ 0.401, A 25.2, p 0.639, c 1.118.
+
+Near the wall in APG, τ̂ > 1, so the minimum is the edge factor 1 − y/Y, and τ̂ acts there only through D. Further
+out, where τ̂^p falls below 1 − y/Y, the stress factor takes over.
+
+The assumptions in play:
+- **(W1)** the edge cap 1 − y/(c δ₉₉), with c calibrated on one ZPG station;
+- **(W2)** the stress factor τ̂^p with p from the channel;
+- **(W3)** the damping argument y⁺√τ̂/A;
+- **(W4)** the local equilibrium ν_t = l²|S|: no history, which is the inflow-recovery reading.
+
+### 3. Data test (`validation/turbmom_d65_apg_length.py`; no solver)
+
+- **Inputs:** from the Bobke LES profiles at the stations nearest x 1500, 1800, 2100 and 2300 (b1n, b2n, m13n, m16n,
+  m18n), and from the Schlatter ZPG DNS at matched Re_θ:
+  - the measured stress length l_m = √(−uv)/|dU/dy|;
+  - the Principle's l_P, evaluated on the measured state: τ̂ = (−uv + ν dU/dy)/τ_w from the data, y⁺, δ₉₉.
+- **Statistic:** the ratio R = l_P/l_m, averaged over the inner region (y⁺ 30 to η 0.1), the log/middle region
+  (η 0.1–0.3) and the outer region (η 0.3–0.7).
+- **Inflow-recovery test:** over the 20 APG rows at x ≥ 1500 (diagnostic table), the correlation of the C_f error
+  with x − 347 (distance from the inflow) against its correlation with β.
+
+### 4. Prediction (committed before the computation)
+
+- **P1 (local reading).** At the mild-APG stations (b1n, b2n, m13n; x 1500–2300) R in at least one region differs
+  from its ZPG value at matched Re_θ by ≥ 5%. That region names the broken assumption: inner → W3, middle → W1/W2
+  switch, outer → W1. At m18n x 1500–2100 (where C_f passes) the same region differs by less, or the departures of
+  two regions compensate.
+- **P2 (recovery reading).** If R matches the ZPG value within 3% in every region at mild APG, the deficit is not
+  in the local length, and W4 (history) is the candidate.
+- **P3.** Across the 20 rows at x ≥ 1500, |r(error, x)| < 0.4, while |r(error, β)| ≈ 0.8 as quoted. A recovery
+  reading would need the error to track x at least as well as β.
+
+Uncertainties:
+- l_m is ill-conditioned where dU/dy is small (near the edge), so η > 0.7 is excluded;
+- the LES stations are every 10th x station;
+- b2n's vv defect does not enter (uv and U only).
