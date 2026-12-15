@@ -8,3 +8,13 @@ phi 1.963: rel diff N 7.05e-03  Gam 1.21e-02
 phi 2.356: rel diff N 4.30e-03  Gam 8.62e-03
 phi 2.749: rel diff N 4.40e-03  Gam 1.21e-02
 T/noise: a'' transfer -0.00612   memory transfer with exp g -0.00601
+angle tables: 32 (refinement 4)
+phi 0.000: rel diff N 5.77e-04  Gam 1.18e-03
+phi 0.393: rel diff N 4.24e-04  Gam 1.12e-03
+phi 0.785: rel diff N 2.92e-04  Gam 1.32e-03
+phi 1.178: rel diff N 3.23e-04  Gam 4.03e-04
+phi 1.571: rel diff N 6.02e-04  Gam 3.03e-04
+phi 1.963: rel diff N 3.23e-04  Gam 4.03e-04
+phi 2.356: rel diff N 2.92e-04  Gam 1.32e-03
+phi 2.749: rel diff N 4.24e-04  Gam 1.12e-03
+T/noise: a'' transfer -0.00612   memory transfer with exp g -0.00612
