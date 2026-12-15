@@ -14,7 +14,9 @@ from lra_t.memory import MemTable, s1_contribs, solve_g, S_GRID
 from lra_t.solve import s1_quadrature
 from lra_t.quad import alpha_quadrature
 
-st, n, xmin = sys.argv[1], int(sys.argv[2]), float(sys.argv[3])
+HERE = os.path.dirname(os.path.abspath(__file__))
+A_ = sys.argv[1:] or [os.path.join(HERE, "states_a6", "smoke_a3_coarse.npz"), "32", "0.01"]   # default: the a''' coarse smoke
+st, n, xmin = A_[0], int(A_[1]), float(A_[2])
 r = np.load(st)["r"]; Nt = r.shape[0]; NR, NPSI, Cs = 96, 8, 0.256
 g = UniformLog(n, xmin, 30.0); g.below = "zero"; LAM = 30.0 / xmin
 nu = nu_subgrid(g, production_total(g, r, Nt), Cs); QQ = s1_quadrature(NR, NPSI, 1 / LAM, LAM)

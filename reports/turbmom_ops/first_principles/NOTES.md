@@ -1008,3 +1008,9 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   - The g half-lives are 2.4-2.7, against 0.53-0.69 at the a″ state: the memory is longer again at the a‴ fixed point.
   - A7 share of η(∞): 0.2-0.4%, below the 1% A7′ bound (F5).
   - fp71 (angle interpolation) is running on this state.
+- 02:12 UTC: the a‴ pre-freeze gates (9.9 F5), all on the screen-grade smoke states, with κ, I and E not printed:
+  - **W:** a‴ ξ_min 0.003 smoke (helper, branch claude/frozen-run-alts at b5ff928) converged in 40 iterations: dr 8e-6, B −0.55, T/noise −0.012; valid. fp73: ρ_W = I(0.003)/I(0.01) = **0.927**, within 10%. For a″ the same ratio was 1.73. With the closure's own memory, the large-scale window coupling almost disappears; the sign is reversed and the size is 7%. ρ_W is SEEN.
+  - **fp71:** θ with g tables at 16 against 8 angles: median change 1.6e-4, 95th percentile 2.3e-3; within 2%.
+  - **A7′ bound:** A7 share of η(∞) is 0.20-0.39%, within 1%.
+  - Shear weight: included (fp69). A6: a declared closure choice (9.10).
+  - All gates pass. Next: the frozen prediction 9.11, then the judge.
