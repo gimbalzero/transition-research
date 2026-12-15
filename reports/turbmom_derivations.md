@@ -7326,7 +7326,7 @@ first script's 50-minute timeout cut off its f_β leg, so that leg was split out
 
 Not run: `verify_logs` on the edge script (about 45 minutes).
 
-## D64 (2026-12-15). A priori: if the edge sets the ratio, would the turbulent/non-turbulent interface (γ = 0.5) in place of the Principle's 1% edge give the needed length factors? Status: PREDICTION (this commit, before the computation). Data only, no solver. Research session `claude/principle-jets-derivation`.
+## D64 (2026-12-15). A priori: if the edge sets the ratio, would the turbulent/non-turbulent interface (γ = 0.5) in place of the Principle's 1% edge give the needed length factors? Status: NEGATIVE (a priori, first order). The prediction (committed at 39a27700, before the computation) held: no single c serves the round jet, the wake and the mixing layer, because the mixing layer's interface lies too close to its centre. Data only, no solver. Research session `claude/principle-jets-derivation`.
 
 ### 1. Question and data
 
@@ -7368,3 +7368,36 @@ The boundary layer is wall-owned (Result 50's rule: a layer with one wall belong
 uses its edge through H(wall, edge) in the outer cap 1 − y/(c δ). So it is unchanged only if the interface edge
 replaces the 1% edge in the no-owning-wall branch alone (D57 §2's construction). A global change of the edge
 definition would change every boundary-layer row, including c's own calibration station.
+
+### 4. Outcome (`validation/turbmom_d64_interface_edge.py`, `.log`; data readings, first order under A80)
+
+| Row | Y_needed (y½; mixing layer in δ_ω) | y_γ50 | c needed |
+|---|---|---|---|
+| round jet | 2.04–2.22 | 1.99 | 1.03–1.12 |
+| plane wake (unforced and forced) | 1.56–2.75 | 1.36–1.58 | 0.99–2.02 |
+| mixing layer r 0.6 (fronts −0.333 and +0.604 δ_ω) | 1.06–1.43 | 0.33–0.60 | 1.75–4.30 |
+| plane jet | 1.38–1.45 | missing | — |
+
+- **The common c interval is EMPTY.** The round jet needs c 1.03–1.12 and the mixing layer at least 1.75. P1 holds.
+- **P2 holds as a conditional.** With c from the round jet, the plane jet's interface would have to sit at
+  1.24–1.41 y½. The wake interval (0.99–2.02) admits the round jet's c only at the wake band's low end.
+- **Reading.** The turbulent interface orders the flows differently from the length they need. The round jet's
+  front lies furthest out (1.99 y½). The mixing layer's lies close to its centre in velocity units, yet the mixing
+  layer needs the longest length (Result 75 found the same ordering for L_ν). An interface edge with one c does not
+  give the needed factors, at first order.
+
+**The boundary layer.** Unchanged only under the no-owning-wall construction (§3). The interface edge is a
+free-shear-only modification there.
+
+**Missing sources (not committed; open-access status as far as known):**
+- Plane-jet intermittency, the decisive missing row:
+  - Gutmark & Wygnanski 1976, JFM 73, 465, doi:10.1017/S0022112076001468 (not open);
+  - Bradbury 1965, JFM 23, 31 (not open);
+  - plane-jet TNTI DNS by Taveira & da Silva 2013/2014 (Phys. Fluids; open-access not verified);
+  - Stanley, Sarkar & Mellado 2002 (open copy, https://maeresearch.ucsd.edu/groups/cfdlab/cfdpapers/Stanley_etal_JFM_2002.pdf),
+    if it reports an interface or intermittency (not checked).
+- Round jet, a second source: Wygnanski & Fiedler 1969, JFM 38, 577 (not open).
+- Wake, a velocity-half-width interface: Wygnanski, Champagne & Marasli 1986 (owner's Drive); LaRue & Libby 1974,
+  Phys. Fluids 17, 1956 (not open).
+
+**Assumption A80 (ledger #80).** First-order mapping: needed edge = (needed factor) × (Principle edge) at fixed shape.

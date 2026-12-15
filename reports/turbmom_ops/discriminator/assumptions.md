@@ -146,3 +146,9 @@ is used.
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
 | 79 | k-ω 2006's wake/plane-jet ratio is carried by its edge cross-diffusion (σ_d = 1/8, active where ∇k·∇ω > 0) | prior art (transported_scale_hybrid_before.md): the 1988→2006 change; D62 §5 | — | k-ω similarity rows are flagged unconverged | **REFUTED as worded** (D63): σ_d = 0 raises wake/jet 1.03 → 2.73. The edge is the lever, and σ_d suppresses a free-stream sensitivity that inflates the wake 3× |
+
+### D64
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 80 | First order: the needed edge equals the needed length factor times the Principle's own edge, at fixed shape | D55 E1 (S ∝ Λ²) | — | shape response (A63, A70 broken in other settings) | used a priori (D64) |
