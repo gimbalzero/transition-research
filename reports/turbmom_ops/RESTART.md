@@ -1,5 +1,12 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+> **Owner instruction, 2026-12-15 about 12:40 UTC (standing).** When the Result 113 replay is recorded as PASS,
+> update the generated progress bar in README.md and make it cleaner: it shows only the current, corrected reading
+> (Result 113: the best rule's bar by family, our rules and the two reference models at their corrected scores).
+> Remove the historical lines ("Before the numerics audit (v3)", "Not audited: Result 52") and the accounts of what
+> was done to older rules; history stays in progress_history.md and the results, not in the bar. This needs a
+> change to tools/progress.py and progress_benchmark.json (generator, never a hand edit of the block).
+
 > **Yardstick outcome, 2026-12-15 12:15 UTC.** Result 113 merged to main (judged: GATE 1 FAIL, GATE 2 PASS WITH
 > CONDITIONS, AUDIT PASS WITH CORRECTIONS, all in `judge/R113_*.md`; corrections section in R113.md). Reading:
 > k-ω 36.9%, S-A 32.7%, Principle 32.6%, Result 61 31.2%, K2B 30.5% (stricter C1 reading: Principle 28.9%, S-A
