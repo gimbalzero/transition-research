@@ -176,3 +176,9 @@ is used.
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
 | 84 | The scorecard's APG inflow/edge treatment (LES profile extended with right=Ud[-1], over-speed 1.045–1.089 U_e at x 347) does not bias C_f | harness | D67 judge finding 2: solved profiles reach max u/U_e 1.08–1.24 | thin-layer march cannot hold the LES's irrotational over-speed | **REFUTED for the Principle** (D68): clipping raises its C_f by 1.2–2.1 (b1n) and 2.5–7.2 points (m18n) at x 1500–2300 and removes most dx sensitivity; S-A unresolved |
+
+### D69
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 85 | Starting the APG march at x ≈ 347 from the LES u (σ/l/ν_t from the LES stress, or local equilibrium) does not bias C_f at x = 600 (inflow development) | harness | D69: starts at 347, 450 and 523 give the same or worse x = 600 error (Principle −15 → −27, S-A −16 → −21); the deficit appears within 75 units of any start, from an inflow matching the LES C_f to 0.1% | two cases (b1n, m18n), two models | **REFUTED as the cause** (the failure is a fast model response at the local LES state) |

@@ -7901,7 +7901,7 @@ C_f error (%) against the LES:
 **verify_logs.** D63 `turbmom_d63_komega_edge.py`: OK (about 50 minutes). D68: running; its result follows.
 
 
-## D69 (2026-12-15). Why does every APG cell at x = 600 fail in every column? Rival explanations and a frozen minute-scale diagnostic. Status: PREDICTION (this commit, before the run). All marches use F8 (`apg_clip`). Research session `claude/principle-jets-derivation`.
+## D69 (2026-12-15). Why does every APG cell at x = 600 fail in every column? Rival explanations and a frozen minute-scale diagnostic. Status: RUN (prediction frozen at 4ba8d7a2). #85 is REFUTED: starting closer to x = 600 makes the x = 600 error the same or worse, and the deficit appears within 75 units of any start, from an inflow whose own C_f matches the LES to 0.1%. P1 is falsified. The cause is the closures' fast response to the local LES state (R2-type; the deficit grows with the local β). R3 cannot explain the sign. All marches use F8 (`apg_clip`). Research session `claude/principle-jets-derivation`.
 
 ### 1. Question and ledger assumption
 
@@ -7948,3 +7948,41 @@ LES stress, or at local equilibrium) does not bias C_f at x = 600".
   - P1 holds → #85 refuted (the inflow transient biases x = 600).
   - The x = 600 error is start-independent → R2.
   - |r| at 400–700 > 10% while |r| at 1400–1600 < 10% → R3 contributes.
+
+### 5. Outcome (`validation/turbmom_d69_x600.log`)
+
+| Case, start x₀ (LES β at x₀) | Principle at x 600 / at x₀ + 75 | S-A at x 600 / at x₀ + 75 |
+|---|---|---|
+| b1n 347 (0.36) | −15.1 / −15.2 | −16.2 / −16.4 |
+| b1n 450 (0.74) | −16.3 / −17.7 | −18.3 / −18.1 |
+| b1n 523 (0.94) | −18.9 / −18.9 | −18.4 / −18.1 |
+| m18n 347 (0.57) | −18.6 / −18.3 | −21.5 / −19.2 |
+| m18n 450 (1.16) | −21.6 / −22.9 | −21.5 / −20.3 |
+| m18n 523 (1.69) | −26.6 / −26.8 | −19.2 / −19.2 |
+
+**Added check (after the frozen run; labelled in the log).** The inflow profile's own wall gradient on the solver
+grid reproduces the LES C_f at x₀ to within 0.1% at every start (first node y⁺ ≈ 0.01). So the deficit is not in the
+starting profile. It develops within the first 75 units, about 6 δ₉₉.
+
+**Against the prediction.**
+- **P1 is FALSIFIED.** Starting closer does not shrink the x = 600 error. It is the same (S-A) or worse (Principle:
+  b1n −15 → −19, m18n −19 → −27). The error at x₀ + 75 already equals the x = 600 error. That is a fast relaxation,
+  not a slow inflow transient.
+- **P2 holds** in form (the error is not start-independent), but in the opposite sense to R1: it tracks the local LES
+  β at the start (0.36 → 0.94, and 0.57 → 1.69).
+- **P3 is inconclusive.** The LES momentum-integral residual (np.gradient on the raw LES scalars, so noisy) averages
+  +12 to +20% at x 400–700 and +5 to +35% at x 1400–1600. It is positive, so the LES C_f is, if anything, *below*
+  what its own momentum balance implies. R3 cannot account for models that are *below* the LES.
+
+**Reading.**
+- #85 is refuted: the shared x = 600 failure is not an inflow-development transient of the march.
+- Both closures, started from the exact LES state anywhere in x 347–525, relax within about 6 δ₉₉ to a C_f 15–27%
+  below the LES. The size grows with the local β of the early APG ramp, where β is still rising and Re_θ is
+  700–1200.
+- That is a model-physics deficit at this LES state, shared by a mixing-length rule and a transported-ν_t rule: the
+  measured flow sustains more wall stress than either equilibrium-type closure allows.
+- Part of it may be the low-Re deficit the ZPG rows show at Re_θ 1000–1400 (−5 to −6% for both models). The rest grows
+  with β.
+- Not separated here: whether the LES state at x < 700 is itself out of equilibrium, carrying its own inflow history,
+  which no local closure could follow.
+

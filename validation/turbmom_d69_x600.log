@@ -1,0 +1,19 @@
+b1n start x0 347: Principle err x600 -15.1  at x0+75 -15.2 | S-A err x600 -16.2  at x0+75 -16.4
+b1n start x0 450: Principle err x600 -16.3  at x0+75 -17.7 | S-A err x600 -18.3  at x0+75 -18.1
+b1n start x0 523: Principle err x600 -18.9  at x0+75 -18.9 | S-A err x600 -18.4  at x0+75 -18.1
+m18n start x0 347: Principle err x600 -18.6  at x0+75 -18.3 | S-A err x600 -21.5  at x0+75 -19.2
+m18n start x0 450: Principle err x600 -21.6  at x0+75 -22.9 | S-A err x600 -21.5  at x0+75 -20.3
+m18n start x0 523: Principle err x600 -26.6  at x0+75 -26.8 | S-A err x600 -19.2  at x0+75 -19.2
+LES momentum-integral residual r = [dtheta/dx + (H+2) theta/Ue dUe/dx]/(Cf/2) - 1
+  b1n: x 400-700 mean +0.119 (range -0.155 to +1.057); x 1400-1600 mean +0.049
+  b2n: x 400-700 mean +0.140 (range -0.262 to +1.133); x 1400-1600 mean +0.313
+  m13n: x 400-700 mean +0.176 (range -0.177 to +1.155); x 1400-1600 mean +0.100
+  m16n: x 400-700 mean +0.197 (range -0.278 to +1.425); x 1400-1600 mean +0.317
+  m18n: x 400-700 mean +0.190 (range -0.289 to +1.376); x 1400-1600 mean +0.354
+check (added after the frozen run, labelled): C_f of the inflow profile itself on the solver grid vs the LES C_f at x0
+  b1n x0 347: inflow-profile C_f / LES C_f - 1 = +0.0%  (first solver node y+ about 0.01); LES beta 0.36
+  b1n x0 450: inflow-profile C_f / LES C_f - 1 = +0.0%  (first solver node y+ about 0.01); LES beta 0.74
+  b1n x0 523: inflow-profile C_f / LES C_f - 1 = +0.0%  (first solver node y+ about 0.01); LES beta 0.94
+  m18n x0 347: inflow-profile C_f / LES C_f - 1 = +0.0%  (first solver node y+ about 0.01); LES beta 0.57
+  m18n x0 450: inflow-profile C_f / LES C_f - 1 = +0.1%  (first solver node y+ about 0.01); LES beta 1.16
+  m18n x0 523: inflow-profile C_f / LES C_f - 1 = +0.1%  (first solver node y+ about 0.01); LES beta 1.69

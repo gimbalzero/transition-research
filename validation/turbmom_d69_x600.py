@@ -51,3 +51,10 @@ for case in ("b1n", "b2n", "m13n", "m16n", "m18n"):
         mm = (x >= a) & (x <= b); return float(np.mean(r[mm])), float(np.min(r[mm])), float(np.max(r[mm]))
     print(f"  {case}: x 400-700 mean {w(400, 700)[0]:+.3f} (range {w(400, 700)[1]:+.3f} to {w(400, 700)[2]:+.3f}); "
           f"x 1400-1600 mean {w(1400, 1600)[0]:+.3f}")
+print("check (added after the frozen run, labelled): C_f of the inflow profile itself on the solver grid vs the LES C_f at x0")
+for case in ("b1n", "m18n"):
+    for xs in (347, 450, 525):
+        d, nu, x, x0, ue, ya, ua, sa, la, nut0 = inflow(case, xs)
+        cf0 = 2 * (ua[1] - ua[0]) / (ya[1] - ya[0]) / ue(0.0) ** 2
+        print(f"  {case} x0 {x0:.0f}: inflow-profile C_f / LES C_f - 1 = {100 * (cf0 / float(np.interp(x0, x, d['Cf'])) - 1):+.1f}%  "
+              f"(first solver node y+ about {ya[1] * float(np.interp(x0, x, d['ut'])) :.2f}); LES beta {float(np.interp(x0, x, d['beta'])):.2f}")
