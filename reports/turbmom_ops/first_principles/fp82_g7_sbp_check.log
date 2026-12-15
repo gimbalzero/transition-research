@@ -1,0 +1,5 @@
+pair SBP2: max |H D + (H D)^T - B| = 0.0e+00
+n 32: (i) W-Hermitian max -4.532e-03; (ii) max rel error, all rows: SBP 9.82e-02, W-adjoint 8.38e-03; (iii) max Re L + G7_sbp at theta 0, pi/2: -0.0257, -0.0046
+n 48: (i) W-Hermitian max -4.547e-03; (ii) max rel error, all rows: SBP 4.33e-02, W-adjoint 3.53e-04; (iii) max Re L + G7_sbp at theta 0, pi/2: -0.0377, -0.0046
+n 64: (i) W-Hermitian max -4.552e-03; (ii) max rel error, all rows: SBP 2.41e-02, W-adjoint 2.21e-04; (iii) max Re L + G7_sbp at theta 0, pi/2: -0.0504, -0.0047
+rule: (i) True, (ii) False, (iii) True -> step 5 waits for a consistent zero-flux A7

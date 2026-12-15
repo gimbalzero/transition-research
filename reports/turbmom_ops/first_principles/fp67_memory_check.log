@@ -1,0 +1,5 @@
+eta_inf with the exponential G (fp66: equals mu): [9.678 8.402 5.991 4.131 3.439 4.131 5.991 8.402]  mu: [9.678 8.402 5.991 4.13  3.439 4.13  5.991 8.402]
+fp66 grid: g solve 31 its (last change 5.8e-10); half-lives [0.531 0.544 0.583 0.639 0.685 0.639 0.583 0.544]; theta ratio median 5.253, 5-95% 3.511-7.631
+S_GRID: g solve 31 its (last change 5.8e-10); half-lives [0.532 0.545 0.584 0.64  0.686 0.64  0.584 0.545]; theta ratio median 5.264, 5-95% 3.511-7.631
+fine grid: g solve 31 its (last change 5.8e-10); half-lives [0.533 0.54  0.578 0.645 0.69  0.645 0.578 0.54 ]; theta ratio median 5.264, 5-95% 3.511-7.631
+theta S_GRID vs fine grid: median rel change 6.6e-05, max 1.1e-04 -> PASS (median < 1e-3)

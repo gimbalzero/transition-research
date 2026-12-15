@@ -783,6 +783,38 @@
    "difference": "Retained shear with one relaxation time unconfirmed, nearest work not excluded",
    "report": "reports/turbmom_ops/prior_art_reports/review10.md",
    "second_check": null
+  },
+  {
+   "item": "LRA-T a3",
+   "kind": "idea",
+   "title": "Markovianized LRA memory in the wall-grid one-time closure (DERIV_LRA_T 9.8)",
+   "stage": "before",
+   "date": "2026-12-15",
+   "commit": "9210784",
+   "rating": "N2",
+   "confidence": "medium",
+   "depth": "shallow",
+   "read_in_full": 2,
+   "nearest": "Gotoh, Kaneda & Bekki 1988 MLRA; Kitamura 2020 JFM 898 A8",
+   "difference": "applied to inhomogeneous wall-bounded shear with anisotropic R, scalar memory per mode and kappa as output; nearest work not excluded",
+   "report": "reports/turbmom_ops/prior_art_reports/lra_t_a3_before.md",
+   "second_check": null
+  },
+  {
+   "item": "LRA-T RMC",
+   "kind": "idea",
+   "title": "Realisable (RMC-type) operator memory as the fuller version of the scalar wall-grid memory (DERIV_LRA_T 9.12c)",
+   "stage": "before",
+   "date": "2026-12-15",
+   "commit": "2772267",
+   "rating": "N2",
+   "confidence": "medium",
+   "depth": "shallow",
+   "read_in_full": 0,
+   "nearest": "Bowman, Krommes & Ottaviani 1993, multi-field RMC (eqs. 76-86)",
+   "difference": "application to a wall-normal-grid shear closure as the fuller version of a scalar triad memory; nearest work not excluded",
+   "report": "reports/turbmom_ops/prior_art_reports/lra_t_rmc_before.md",
+   "second_check": null
   }
  ],
  "owed": [

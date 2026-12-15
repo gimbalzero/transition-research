@@ -1,0 +1,11 @@
+smoke_a3_coarse (n 32, xi_min 0.01): g solve 30 its (change 5.2e-10)
+  theta 0.00: S1(inf) eigenvalues with Re > 0.5 (Re, peak xi, share below 3 xi_min): +11.958 0.0129 0.89; +10.963 0.01 0.85
+    max Re of L + G7 + S1(inf): +12.274;  with zero-flux G7: +10.304
+  theta 1.57: S1(inf) eigenvalues with Re > 0.5 (Re, peak xi, share below 3 xi_min): +12.022 0.01 0.85; +9.043 0.0129 0.88
+    max Re of L + G7 + S1(inf): +13.333;  with zero-flux G7: +7.401
+smoke_a3_ximin003 (n 37, xi_min 0.003): g solve 30 its (change 7.6e-10)
+  theta 0.00: S1(inf) eigenvalues with Re > 0.5 (Re, peak xi, share below 3 xi_min): +37.711 0.00387 0.89; +31.641 0.003 0.86; +0.682 0.00387 0.41
+    max Re of L + G7 + S1(inf): +35.806;  with zero-flux G7: +32.233
+  theta 1.57: S1(inf) eigenvalues with Re > 0.5 (Re, peak xi, share below 3 xi_min): +33.763 0.003 0.85; +29.029 0.00387 0.88; +1.985 0.835 0.04
+    max Re of L + G7 + S1(inf): +37.892;  with zero-flux G7: +23.572
+largest Re: xi_min 0.01 12.022, xi_min 0.003 37.711 (ratio 3.14); min edge share 0.04 -> INTERIOR

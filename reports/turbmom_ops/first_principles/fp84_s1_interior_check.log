@@ -1,0 +1,6 @@
+n 37 (g solve 30 its, change 7.6e-10): theta 0.00: edge max Re +37.711, interior max Re +0.682 | theta 1.57: edge max Re +33.763, interior max Re +1.985
+n 56 (g solve 30 its, change 6.1e-10): theta 0.00: edge max Re -96.505, interior max Re -0.374 | theta 1.57: edge max Re -110.393, interior max Re -0.229
+n 74 (g solve 30 its, change 5.8e-10): theta 0.00: edge max Re -127.143, interior max Re -0.330 | theta 1.57: edge max Re -145.593, interior max Re -0.218
+theta 0.00: interior max Re +0.682 -> -0.374 -> -0.330
+theta 1.57: interior max Re +1.985 -> -0.229 -> -0.218
+NUMERICAL

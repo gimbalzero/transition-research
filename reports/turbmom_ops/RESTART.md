@@ -4,6 +4,51 @@ Read this to resume the research from where it stands. The parent session update
 
 **Current state: read [HANDOVER.md](HANDOVER.md) first (2026-12-13).** The sections below are the running log; the opening sections date from 2026-12-10 and are superseded where they differ.
 
+## LRA-T checkpoint, 2026-12-15 03:48 UTC (supersedes the 01:55 one below; details in first_principles/DERIV_LRA_T.md 9.11-9.12 step 5′ and NOTES.md)
+- **a″ (9.6, frozen)**: expected FAIL (κ 1.47-1.93). The formal verdict waits for the fine pass, which is restarted
+  fresh on the helper "Frozen fine pass (DERIV_LRA_T 9.6)" (branch claude/frozen-run-fine, 57e5560). Container
+  restarts (about hourly) keep killing it; if it cannot finish, ask the owner before allowing a checkpoint resume.
+- **a‴**: set aside, no verdict (9.13 answers).
+  - Judge finding 1: the seen sketch κ ≈ 0.34 means the runs could only confirm FAIL.
+  - The frozen G7 carries the edge-flux defect.
+- **Edge work** (owner decision 03:18, "freeze + fix edge"):
+  - fp77: the L + G7 edge growth is the A7 boundary flux.
+  - fp82: the SBP4 zero-flux A7 is consistent and negative definite. The A7 boundary choice (no sub-table flux at
+    either window end) is in the ledger.
+  - fp78-fp80: the S1 edge growth is +12 at n = 32 and vanishes at n ≥ 48 (interpolated background).
+- **In flight: fp81** (9.12 step 5′), the A6 screening measurement at n = 48 and 64 with the SBP4 G7 and the
+  interpolated a‴ R. The reading is fixed in step 5′. Runs, in my scratchpad and on helpers:
+  - n48/s4000 on the "alt start" helper;
+  - n64/s4000 on the "cs0195" helper;
+  - n64/s8000 on the "fine backup" helper (claude/frozen-run-fine2).
+- **Next by branch.**
+  - Bounded and within 10%: derive a⁗ (a‴ + SBP4 G7, n ≥ 48), smoke it, and repeat fp81 on its state as the F5 gate.
+    Then freeze, answering the 9.13 findings.
+  - Bounded and beyond 10%: A6 to paper.
+  - Not evaluable: edge work continues.
+
+## LRA-T checkpoint, 2026-12-15 01:55 UTC (the active first-principles line; details in first_principles/NOTES.md and DERIV_LRA_T.md 9.6-9.10)
+
+- **Rival a″ (frozen 9.6): expected FAIL.**
+  - κ, against the band [0.37, 0.43]: coarse 1.471; alt start 1.471; C_s 0.195 → 1.568; C_s 0.15 → 1.664; ξ_min 0.003 → 1.933; ξ_max 60 → 1.639.
+  - The formal verdict (fp65_verdict.py) waits for a fine copy, on helper branch claude/frozen-run-fine (iteration 15 at 01:40) and claude/frozen-run-fine2.
+- **Named causes:**
+  - A6′, the exponential memory: θ is about 5× too small at fixed R (fp66).
+  - W, the window: +31% in κ from ξ_min, +11% from ξ_max (fp68).
+- **Rival a‴ (DERIV 9.8-9.10): the closure's own memory, plus the shear weight. Judge: UNSOUND, findings answered in 9.9.**
+  - Code: lra_t/memory.py, fp67_a6m_solve.py (SHEAR=1; prints no E).
+  - Checks passed: fp67 (reproduces fp66; θ converged in s); fp69 (shear weight 0.3%); fp70 (a″ limit; T/noise agrees to 1e-4).
+  - fp72 and fp74: the operator response is ill-posed on this grid, so A6 is a declared closure choice (9.10).
+- **Gates owed before an a‴ freeze:**
+  - W: fp73, on the helper smokes claude/smoke-a3-coarse and claude/smoke-a3-ximin003 (SHEAR=1).
+  - fp71: angle interpolation of g, and the A7 share.
+  - fp70 with NTI 4 refinement.
+  - Then the freeze text (9.11), a judge re-review, and the frozen runs.
+- **Rules learned:**
+  - Always set OMP_NUM_THREADS=1.
+  - The container restarts about hourly and kills local runs, so put long runs on helper sessions.
+  - lessons.md: no untested shortcut in a frozen prediction.
+
 ## CI recovery checkpoint, 2026-12-13 07:15 UTC
 
 **Integrations stopped.** Gates 49046178290 and 49058023698 failed on R106 R1, R2y and R5 timeouts.
