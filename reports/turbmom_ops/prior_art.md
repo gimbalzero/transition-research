@@ -493,3 +493,13 @@ Leg-specific triad times are the multiple-rate Markovian closure (MRMC) of Hamme
 
 This structure is already implicit in the DIA and the RMC. New here: non-exponential, operator-projected memories in an
 inhomogeneous wall LRA. N1, medium confidence, shallow.
+
+**Principle jet fix BEFORE (one local rule for walls and jets).** [Prior-art report](prior_art_reports/principle_jet_fix_before.md).
+- A single mixing-length ratio l/δ does not serve every free-shear flow (Prandtl, Schlichting, Launder et al. 1973): N0.
+- Round against plane jet: Pope 1978's local vortex-stretching invariant, fitted to the round jet: N1.
+- Eisfeld 2019: each self-preserving flow has its own constant-anisotropy layer (b_xy and b_xx − b_yy differ by flow);
+  he conjectures per-flow calibration is needed. Not proved.
+- One constant set across walls and free shear exists only with transport equations (Wilcox 2006 k-ω, with Pope's
+  term and cross diffusion). No algebraic closure was found that passes walls, both jets, wake and mixing layer.
+- Untried: a transport-free local length that orders plane > round and keeps wake/jet near 1 without moving walls;
+  normal-stress anisotropy as the jet lever (the c_n idea of Result 91). N2, medium confidence, standard depth.

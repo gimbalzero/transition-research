@@ -847,6 +847,22 @@
    "difference": "tabulated operator-projected memories (not exponentials) in an inhomogeneous wall-turbulence LRA; nearest work not excluded",
    "report": "reports/turbmom_ops/prior_art_reports/lra_t_twomem_before.md",
    "second_check": null
+  },
+  {
+   "item": "Principle jet fix",
+   "kind": "idea",
+   "title": "One local rule that fixes the Principle's plane- and round-jet spreading rates without losing its wall rows (before any derivation)",
+   "stage": "before",
+   "date": "2026-12-15",
+   "commit": "1d4edc8",
+   "rating": "N2",
+   "confidence": "medium",
+   "depth": "standard",
+   "read_in_full": 3,
+   "nearest": "Wilcox 2006/2008 k-ω: one constant set gives plane jet, round jet, far wake (mixing layer slightly low) and walls, via two transport equations and Pope's χ term (1978)",
+   "difference": "an algebraic, transport-free local length with one constant set passing walls (incl. Couette), both jets, wake and mixing layer was not found; its parts are published",
+   "report": "reports/turbmom_ops/prior_art_reports/principle_jet_fix_before.md",
+   "second_check": null
   }
  ],
  "owed": [
