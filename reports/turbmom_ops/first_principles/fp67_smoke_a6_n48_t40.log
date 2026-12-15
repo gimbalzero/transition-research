@@ -1,1 +1,13 @@
 commit 1087410; cmd: ../../../.venv/bin/python fp67_a6m_solve.py 48 80 1.0 96 0.256 30 0.01; env: AAM=6 G7FORM=sbp4 LFORM=galerkin MEMFORM=operator2 NPSI=8 NSTEP5=2000 NT=8 NWORK=4 OMP_NUM_THREADS=1 OUT=states_a6/smoke_a6_n48_t40 SHEAR=1 TMAX5=40 
+   operator memories: max m 1.0000, max m^G 1.0000; max |m(TMAX)| 1.9e-03, |m^G(TMAX)| 6.8e-03; int m^G / int m per angle [1.296 1.302 1.328 1.391 1.484 1.391 1.328 1.302]; min theta_k transfer nodes +8.48e-04
+   step picard; g solve 0 its (change 2e-01); g half-life [3.442 3.523 3.689 4.045 4.236 4.045 3.689 3.523]; g at s_max 0.0e+00; A7 share of eta(inf) [-0. -0. -0. -0. -0. -0. -0. -0.]
+it  0: dr 2.93e-01 maxRe(B) -7.98e-01 min eig -6.6e-16 T/noise +0.0475 sink/noise +0.0000 [464s]
+   operator memories: max m 1.0008, max m^G 1.0000; max |m(TMAX)| 4.3e-04, |m^G(TMAX)| 1.6e-03; int m^G / int m per angle [1.298 1.298 1.303 1.329 1.344 1.329 1.303 1.298]; min theta_k transfer nodes +7.88e-04
+   step AA1; g solve 0 its (change 5e-02); g half-life [3.212 3.287 3.523 3.863 4.139 3.863 3.523 3.287]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.001 0.001 0.001 0.001]
+it  1: dr 1.82e-01 maxRe(B) -8.22e-01 min eig -6.1e-16 T/noise +0.0403 sink/noise -0.0048 [918s]
+   operator memories: max m 1.0036, max m^G 1.0000; max |m(TMAX)| 3.8e-04, |m^G(TMAX)| 1.4e-03; int m^G / int m per angle [1.287 1.285 1.285 1.292 1.26  1.292 1.285 1.285]; min theta_k transfer nodes +7.78e-04
+   step AA2; g solve 0 its (change 3e-02); g half-life [3.139 3.212 3.523 3.863 4.335 3.863 3.523 3.212]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.001 0.001 0.001 0.001]
+it  2: dr 1.12e-01 maxRe(B) -8.78e-01 min eig -5.7e-16 T/noise +0.0339 sink/noise -0.0062 [1348s]
+   operator memories: max m 1.0053, max m^G 1.0000; max |m(TMAX)| 3.1e-04, |m^G(TMAX)| 1.3e-03; int m^G / int m per angle [1.268 1.267 1.267 1.268 1.203 1.268 1.267 1.267]; min theta_k transfer nodes +7.71e-04
+   step AA3; g solve 0 its (change 2e-02); g half-life [3.139 3.212 3.442 3.863 4.436 3.863 3.442 3.212]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.001 0.001 0.001 0.001]
+it  3: dr 8.87e-02 maxRe(B) -7.82e-01 min eig -7.2e-16 T/noise +0.0199 sink/noise -0.0076 [1766s]
