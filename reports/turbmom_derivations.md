@@ -7986,3 +7986,189 @@ starting profile. It develops within the first 75 units, about 6 δ₉₉.
 - Not separated here: whether the LES state at x < 700 is itself out of equilibrium, carrying its own inflow history,
   which no local closure could follow.
 
+
+## D70 (2026-12-15). What the Principle lacks under APG: (i) the near-wall length and (ii) history. Paper first. Status: PAPER, for the judge (DERIVATION). No law is proposed for the solver. Two candidate families are excluded: (A) the ℓ_U-resilient inner length (a stress factor in the edge cap) on an a-priori data evaluation, SEEN and screen-grade; (B) history as a relaxation toward the Principle's own equilibrium, on paper given D69 and R48. What survives: the missing ingredient is a state variable that separates the early ramp (x = 600) from x ≥ 1500 at the same local stress profile. One data-only assumption test (T1, ledger #86) is frozen with a blind prediction. It runs only after the judge. All numbers use F8 (`apg_clip`, R115). Research session `claude/principle-jets-derivation`.
+
+Prior art (BEFORE): `reports/turbmom_ops/prior_art_reports/d70_apg_inner_length_history_before.md`, rated N1.
+- (i) is Galbraith, Sjolander & Head 1977 (l = κyD√τ⁺), with Granville 1989, Conley & Leonard 1994 (G₃) and Bi 2026.
+- (ii) is Johnson & King 1985 (a lag ODE for τ_max; a₁ = 0.25; relaxation length about 7δ, by the agent's arithmetic).
+
+### 1. Question and inputs
+
+- **D67.** The Principle's solved inner l_m is 0.56–0.72 of the LES value.
+- **D69.** Started from the exact LES state anywhere in x 347–525, both the Principle and S-A relax within about 6 δ₉₉
+  to a C_f 15–27% below the LES. The deficit grows with the local β.
+- **Coleman, Rumsey & Spalart 2018 §3.5.**
+  - ℓ_U = u_τ/(dU/dy) and the mixing length ℓ_t = √(−uv)/(dU/dy) are the scales most resilient to pressure gradient.
+  - The lengths show APG/FPG hysteresis.
+- **F8 scored Principle errors** (R115 log), at x = 600 / 1500 / 1800 / 2100 / 2300:
+
+| Case | x = 600 | 1500 | 1800 | 2100 | 2300 |
+|---|---|---|---|---|---|
+| b1n | −15.1 | −6.1 | −4.6 | −4.0 | −3.4 |
+| b2n | −17.6 | −4.2 | −3.1 | −3.1 | −2.2 |
+| m13n | −16.9 | −5.2 | −5.0 | −4.3 | −5.1 |
+| m16n | −19.0 | −2.1 | −2.1 | −2.4 | −3.6 |
+| m18n | −18.8 | +2.4 | +3.4 | +3.6 | −3.2 |
+
+### 2. Exact consequences (definitions and the governing equations; no closure)
+
+- **(E1) Identity between the resilient scales.**
+  - From the definitions, ℓ_t = ℓ_U·√(−uv⁺), with −uv⁺ = −uv/u_τ². This is exact at every point.
+  - So ℓ_U and ℓ_t can both equal a pressure-gradient-independent function only where −uv⁺ = 1.
+  - Under APG, the x-momentum equation at the wall gives ∂τ/∂y|_w = dp/dx exactly (no-slip). So
+    τ̂ = 1 + p⁺y⁺ + O(y⁺²) with p⁺ > 0, and −uv⁺ rises above 1 within the inner layer.
+  - Where −uv⁺ > 1, at most one of the two scales is resilient. Coleman et al.'s "both resilient" holds only where
+    −uv⁺ ≈ 1. Which one is resilient further out is a data question (T1, §5).
+  - If it is ℓ_U, then ℓ_t = κy·D·√(−uv⁺) there. That is Galbraith's form.
+- **(E2) The Principle's inner length under APG is β-blind.**
+  - The wall branch is l = κD·min(d_w τ̂^p, H(y, Y − y)), with H(a, b) = ab/(a + b).
+  - Where τ̂ ≥ 1 (every APG profile near the wall, by E1): d_w τ̂^p ≥ y > H(y, Y − y). So the cap binds, and
+    l = κD·H(y, Y − y). This is exact algebra on the rule.
+  - The pressure gradient then reaches the inner length only through the damping argument y⁺√τ̂ and through Y. It does
+    not reach it through the stress factor τ̂^p, which can never be selected where τ̂ > 1. (The prior-art report notes
+    this is what removes Galbraith's √τ̂ growth.)
+  - Corollary: at fixed y/Y and fixed damping, the Principle's equilibrium inner length is the same at every β.
+- **(E3) Bit-identity of the two families on paper.**
+  - (a) Any factor max(τ̂, 1)^s: max(τ̂, 1) = 1.0 exactly where τ̂ ≤ 1, and 1.0^s = 1.0 in floating point. So it
+    leaves channel, pipe, open channel and plane Couette bit-identical.
+  - The ZPG boundary layer stays bit-identical subject to the round-off check D66 X1 already owes. Couette–Poiseuille
+    rows with τ̂ > 1 change (D66 X2).
+  - (b) Any streamwise relaxation u∂g/∂x + v∂g/∂y = (g_eq − g)/T is the identity in parallel flows (∂/∂x = 0 and
+    v = 0, hence g = g_eq), so they are untouched. It needs no cross-stream operator (D62 B2 holds trivially).
+
+### 3. Family A: the ℓ_U-resilient inner length, as a stress factor in the edge cap
+
+**Form (no new constant at s = 1/2).**
+
+    l = κD·min(d_w τ̂^p, H(y·max(τ̂,1)^s, Y − y))
+
+- At s = 1/2, ℓ_U is held at the Principle's ZPG shape: by E1, multiplying ℓ_t by √τ̂ keeps ℓ_U fixed, using
+  τ̂ ≈ −uv⁺ outside the viscous layer.
+- The factor sits inside H, so it fades as Y − y becomes the shorter argument. It does not multiply the outer cap
+  outright, unlike D66 form A.
+
+**A-priori evaluation** (`validation/turbmom_d70_apriori.py`, `.log`):
+- It is evaluated on the measured Bobke state.
+- The C_f change is a frozen-stress estimate, ΔU_e⁺ = ∫√τ⁺ (1/l_new⁺ − 1/l_old⁺) dy⁺, with y⁺ ≥ 5. It is screen-grade.
+- **SEEN:** s = 1/2 was computed before this entry was written. The s-scan was added afterwards.
+
+| Case | ΔC_f (points) at s = 1/2, x = 600 | needed at x = 600 | ΔC_f at s = 1/2, x 1500–2300 | needed, x 1500–2300 |
+|---|---|---|---|---|
+| b1n | +13.0 | +15.1 | +10.1…+13.0 | +3.4…+6.1 |
+| b2n | +17.5 | +17.6 | +19.6…+24.4 | +2.2…+4.2 |
+| m13n | +18.6 | +16.9 | +11.5…+15.9 | +4.3…+5.2 |
+| m16n | +22.8 | +19.0 | +19.4…+28.7 | +2.1…+3.6 |
+| m18n | +22.1 | +18.8 | +29.2…+38.7 | −3.6…+3.2 |
+
+- The estimate is roughly linear in s (s = 1/8, 1/4, 1/2 in the log). Interpolating it gives the needed exponent:
+  - **x = 600:** 0.42–0.58 in all five cases;
+  - **x 1500–2300:** at most 0.23 in all 20 rows (b1n 0.17–0.23; m13n 0.16–0.22; b2n 0.06–0.09; m16n 0.04–0.09;
+    m18n negative or 0.05).
+- **Reading.** Family A at s = 1/2 is close to what x = 600 needs, within −2 to +4 points. That supports the
+  ℓ_U-resilience reading of (i) *at the early ramp*. It overshoots x ≥ 1500 by 7 to 39 points.
+- No fixed s serves both. The two ranges of needed s do not overlap (min 0.42 against max 0.23).
+- So the missing ingredient is not a function of the local stress profile through this family. At similar local τ̂
+  profiles, the early ramp needs about twice the inner lengthening that x ≥ 1500 needs. (The s = 1/2 region ratios are
+  of the same size at x = 600 and x ≥ 1500: middle 1.14–1.26 against 1.16–1.56.)
+- **Family A is excluded as stated, screen-grade.** The exclusion rests on a frozen-stress linear estimate, not a
+  solve. A solve could shift the numbers, but it would have to close a gap of 0.19 in s between the two ranges.
+
+**Conflict noted by prior art.** In Coleman 2018 Fig. 14(c) (Case C, p⁺ = 0.017, low Re), ℓ_t lies *below* κy above
+y⁺ ≈ 60. That is opposite in sign to what x = 600 needs here. T1 (§5) measures it on Bobke.
+
+### 4. Family B: history as a relaxation toward the Principle's equilibrium
+
+**Form.** u∂g/∂x + v∂g/∂y = (g_eq − g)/T, with g one of l, ν_t, σ or the stress input τ̂.
+- g_eq is the Principle's value.
+- T = L_r/U for some relaxation length L_r (R14: about 10 turnovers; Johnson–King: about 7δ).
+
+**Exact sign and decay consequences:**
+- **(B-i) g = τ̂ (lagging the stress input) has the wrong sign.**
+  - On the rising ramp, τ̂ rises downstream, so the lagged τ̂ is below τ̂.
+  - By E2, the inner length depends on τ̂ only through D(y⁺√τ̂), which is increasing in τ̂. So the lag shortens l,
+    which lowers C_f. Exact monotonicity.
+- **(B-ii) g = l, ν_t or σ, relaxing toward the Principle.**
+  - By E2, g_eq in the inner layer does not depend on β. So the lag has no pressure-gradient history to remember there.
+  - It can only carry an initial excess, from the LES state at the march start, which decays as exp(−Δx/L_r).
+  - D69 shows the LES state lies above the Principle's equilibrium at every start in x 347–525.
+  - To hold x = 600 within the 5% band from x₀ = 347 (Δx = 253) against a 15–19% equilibrium deficit, the decay factor
+    must satisfy exp(−253/L_r) ≳ 0.7 for b1n and ≳ 0.75 for m16n. That needs L_r ≳ 700 units, about 55 δ₉₉ at
+    δ₉₉ ≈ 12.5 (D69: 75 units ≈ 6 δ₉₉).
+  - This is 5–8 times R14's or Johnson–King's memory.
+  - R48 measured that, on the Principle, any memory λ > 0 makes the ZPG layer worse (−2.0% at λ = 0 down to −9.2% at
+    9.61).
+  - A memory of 55 δ₉₉ would also freeze the inner layer through x 1500–2300, where the rows are already near the band.
+- **Family B is excluded on paper, of these forms, given D69 and R48.**
+  - This is not Johnson–King: their equilibrium is a different algebraic model (u_m = √τ_m velocity scale, outer
+    Clauser σ(x)). Its target does depend on the pressure gradient.
+  - The negative ledger already rules out a streamline lag on the Principle (Results 14, 15, 41, 48, 50). B adds why,
+    in this case: E2 leaves the inner target nothing to lag.
+
+### 5. What survives, rivals, and the frozen assumption test
+
+**Closure assumption (ledger #87).** The ingredient the Principle lacks under APG is a state variable Z, absent from
+the local stress profile, on which the *equilibrium target* of the inner length depends. Z separates the early ramp
+from x ≥ 1500. D67 already found the needed factor monotone in a pressure-gradient history descriptor, with β, H, the
+wall stress gradient and the y/Y of the stress peak collinear.
+
+**Rivals for Z**, each consistent with §3 and §4:
+- **Z1, low Re_θ.** x = 600 sits at Re_θ 700–1200. The Principle's ZPG rows at Re_θ 1000–1400 are −5% (D69). The rest
+  would have to come from the APG × low-Re interaction.
+- **Z2, the sign of dβ/dx.** β rises at x = 600 (D69) and falls or stays level at x 1500–2300. This is the
+  Coleman 2018 hysteresis reading.
+- **Z3, the outer stress below its local equilibrium.** This is Johnson–King's σ: the outer stress has not caught up
+  with the rising pressure gradient, so less of the stress budget is carried outside and more near the wall.
+
+On the 25 Bobke rows, Z1 and Z2 separate x = 600 from x ≥ 1500 identically: they are collinear here. No row of the
+committed benchmark separates them. That needs an APG case with rising β at Re_θ > 2000, or falling β at Re_θ < 1200.
+`data/apg_bl_dns_rkein2023` should be checked for either, before any derivation of Z.
+
+**Frozen assumption test T1 (ledger #86; data only, no solver; runs only after the judge).**
+- Script `validation/turbmom_d70_t1_resilience.py`, to be written exactly as specified here.
+- Rows: Bobke b1n, b2n, m13n, m16n, m18n at x = 600, 1500 and 2300 (15 rows).
+- Band: y⁺ ≥ 30 and y ≤ 0.15 δ₉₉ (Coleman's inertial-sublayer limit). Where it holds fewer than 3 points, the row is
+  reported as empty and not counted.
+- Medians over the band of ℓ_U/(κy) and ℓ_t/(κy), with κ = 0.401 and no damping.
+- Each is compared with the same median in the Schlatter–Örlü ZPG profile (`data/bl_dns`) at the nearest Re_θ.
+
+**Blind prediction (frozen here, before any T1 number is computed):**
+- **T1a.** ℓ_U/(κy) lies within ±8% of its ZPG value in at least 2/3 of the non-empty rows.
+- **T1b.** ℓ_t/(κy) exceeds its ZPG value by more than 8% in at least 2/3 of the non-empty rows. It exceeds it in every
+  non-empty b2n, m16n and m18n row.
+
+Basis: E1 together with R15's a-priori inner l/(κyD) of 1.40 at τ 1.2–1.7. R15 was seen, so this is a prediction for
+the new band and rows, not for R15's numbers.
+
+**Verdict rule:**
+- T1a and T1b both hold: (i) is "ℓ_U resilient" in the Bobke inner layer, and family A's s = 1/2 is the right local
+  inner form. The early-ramp deficit then needs Z on top of it (§3).
+- T1b fails (ℓ_t at or below ZPG, as in Coleman Fig. 14c): the inner-length reading of D67 is wrong in this band. The
+  missing C_f at x = 600 then lies elsewhere, nearer the wall (y⁺ < 30) or in the outer layer.
+- T1a fails and T1b holds: neither scale is resilient. The inner length depends on more than −uv⁺.
+
+**Prediction on the APG rows.** No law is frozen, so no solver row is predicted. Under every candidate here:
+- channel, pipe, open channel and Couette stay bit-identical (E3);
+- ZPG stays bit-identical subject to D66's owed round-off check.
+
+### 6. Assumptions and constants
+
+- Constants: none new. κ, A, p, c are the Principle's. s = 1/2 follows from E1. It is not fitted.
+- **#86 (tested by T1):** ℓ_U = u_τ/(dU/dy) is resilient to APG in y⁺ ≥ 30, y ≤ 0.15 δ₉₉ of the Bobke layers.
+- **#87 (closure assumption, not tested here):** the inner length's equilibrium target depends on a state variable Z
+  that the local stress profile lacks.
+- **#88 (excluded):** a fixed stress factor max(τ̂, 1)^s in the edge cap serves both x = 600 and x ≥ 1500.
+  A-priori, screen-grade, SEEN.
+- **#89 (excluded on paper):** a streamline relaxation of l, ν_t, σ or τ̂ toward the Principle's own equilibrium
+  supplies the APG history.
+
+### 7. Reading
+
+- **(i) The near-wall length.** The Principle removes Galbraith's √τ̂ growth through its cap (E2). Putting the
+  ℓ_U-resilient factor back gives what the early ramp needs and far too much downstream.
+- **(ii) History.** It cannot be a relaxation toward the Principle (E2 leaves the inner target nothing to remember).
+  It must enter the target, through a variable Z.
+- The Bobke rows cannot tell Re_θ from dβ/dx (Z1 against Z2). The next step is data (T1, then an rkein2023 check for
+  a separating row), not a law.
+- Status: no candidate. D66's "one constant short" is restated more sharply: the shortfall is one *state variable*,
+  and choosing it needs a row the benchmark does not yet hold.
