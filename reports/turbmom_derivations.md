@@ -6627,3 +6627,115 @@ Combined reading:
 - On prior art: its sign is contested by direct measurements, and its unbounded form risks the radial-jet collapse.
 
 R2 is not proposed. If the coordinator wants a round-jet repair, Wilcox's bounded form is the safer prior.
+
+## D59 (2026-12-15). Why does K2B pass the jets that the Principle fails? Effective mixing length of both rules in free-shear similarity, and whether the Principle's no-wall branch could carry K2B's ingredient. Status: COMPARISON (paper, with a diagnostic of the two existing scored models; no new law, no screen). K2B does not carry the temporal→spatial step either. It passes the jets because its free-shear length, the stress-weighted width times a wall-derived constant, matches the jets' measured length (about 0.21–0.23 y½), and for the same reason it fails the wake. Neither rule passes the wake/plane-jet ratio row. Research session `claude/principle-jets-derivation`.
+
+### 1. The two rules in free-shear similarity (units U_s, y½)
+
+**Principle.**
+- N = Λ²|f′| with Λ = κ H(x_e + ξ, x_e − ξ)(r/r_b)^q. x_e is 1.118 × the 1% point.
+- Local equilibrium; no transported quantity.
+
+**K2B** (scorecard `SC.k2(1.0, damped=True)`; Results 96, 97):
+- N = C √K W and ε = C_D K^{3/2}/W, with C = 0.75 × 0.1374 = 0.1031, C_D = 0.8371, σ_k = 1.
+- W is the stress-weighted width ∫|τ|dξ / max|τ|, a profile functional.
+- K is transported, with advection in similarity form S(e a K − b K′), production N f′², dissipation and gradient
+  diffusion.
+- c_n = 0.37 k in the still-air jets (the normal-stress term). In the round jet W is multiplied by Result 90's G.
+- The mixing layer uses (C√2, C_D/√2), Result 96's λ = 1/√2 "free edge" reading; the jets and the wake use λ = 1.
+
+### 2. Exact consequences
+
+- **(X1) The momentum balance fixes N for every closure.** Integrated once (D45 E1), N(ξ) = S w(ξ)/|f′(ξ)|. Comparing
+  N profiles therefore compares S and shape; the level of S is set by the closure's length.
+- **(X2) The Principle is a mixing length.** S ∝ Λ² at fixed shape (D55 E1, confirmed to 5·10⁻¹¹ by the D57 screen).
+- **(X3) K2B's local-equilibrium limit is also a mixing length.** With production equal to dissipation and no
+  transport, K = (C/C_D) W² f′², so N = (C³/C_D)^{½} W² |f′|. The effective mixing length is
+  l_eq = (C³/C_D)^{¼} W = 0.190 W.
+  - Transport moves K2B away from this limit in two places only:
+    - near the axis, where f′ → 0 but diffusion keeps K > 0, so N stays finite;
+    - beyond the stress edge, where diffusion carries K outward.
+  - The level in the stress-bearing bulk is the equilibrium one (checked in §3).
+
+### 3. Diagnostic of the two existing models (`validation/turbmom_d59_compare.py`, `.log`)
+
+S on two grids (n 1001 / 2001):
+
+| | Principle | K2B | band |
+|---|---|---|---|
+| plane jet | 0.1814 / 0.1814 | 0.1032 / 0.1031 | 0.100–0.110 |
+| round jet | 0.1239 / 0.1239 | 0.0955 / 0.0953 | 0.086–0.102 |
+| plane wake | 0.0695 / 0.0695 | 0.0534 / 0.0534 | 0.060–0.105 |
+
+Effective mixing length l_eff/y½ = √(N/|f′|) in the bulk (ξ 0.5–1.25):
+
+| | Principle | K2B | K2B's l_eq (X3) | measured |
+|---|---|---|---|---|
+| plane jet | 0.35 → 0.20 (falls to 0 at the edge) | 0.25 → 0.23 (flat) | 0.236 (W 1.24) | 0.20–0.23 at ξ 0.6–1.0 (`turbmom_jet_profiles.log`) |
+| round jet | 0.27–0.30 | 0.24 → 0.21 | | 0.22–0.24 |
+| plane wake | 0.32 → 0.18 | 0.26 → 0.23 | 0.231 (W 1.21) | (no committed profile) |
+
+The wake's needed level is inferred, not measured. The Principle passes the wake with S ∝ Λ², so the band
+0.060–0.105 needs a factor 0.93–1.23 on the Principle's own wake length (D55 E1): about 0.3 y½ in the core.
+
+On the axis K2B has N = 0.033–0.035 in all three flows (K(0) 0.07–0.09), where the Principle has N = 0. The momentum
+balance makes N a consequence (X1), so this changes the shape near the axis, not the level.
+
+### 4. What makes the difference
+
+- **(i) Width.** K2B's free-shear length is l ≈ 0.19 W, with W the stress-weighted width:
+  - in the plane jet W = 1.24 y½, against the Principle's edge reference x_e = 1.86 y½ (1.118 × the 1% point 1.66);
+  - in the wake K2B's W is 1.21 y½, about the same as in the jet.
+  - The stress-weighted width does not reach into the jet's tail; the 1% edge does. That alone makes the Principle's
+    bulk plane-jet length about 1.5× K2B's (0.35 against 0.25 at ξ 0.5).
+- **(ii) Level.** K2B's constant (C³/C_D)^{¼} = 0.190 comes from the wall: C is 0.75 × the channel value through the
+  wall-normal share Φ_∞ = ½. The measured jet length is 0.20–0.23 y½ = 0.16–0.19 W, so the wall-derived constant
+  lands on the jets. The Principle's κ/2 over the edge half-width lands on the wake.
+- **(iii) Normal stresses.** c_n = 0.37 k lowers K2B's plane jet by about 11% and its round jet by about 19% (Result 91,
+  in the k-width model). Without it K2B's plane jet would be about 0.115, just outside the band.
+- **(iv) Transport.** Advection and diffusion of k fill the axis and the edge. In the bulk K2B stays near its
+  equilibrium length (§3: 0.23–0.25 against 0.236). So in these rows the transported state does not carry a
+  jet/wake contrast: K2B's l_eff is 0.23–0.25 in both flows.
+- **(v) The step itself.** K2B's wake/jet ratio is 0.0534/0.1031 = 0.52, the Principle's 0.38. The row needs 0.55–1.05,
+  so both fail. K2B passes the jets by lowering everything, and its wake falls 11% below the band. Neither rule
+  carries the temporal→spatial step. Each has one length per width across flows (K2B: 0.19 W; the Principle: κ H of
+  the edges), and the measurements need about 0.21 y½ in the jet against about 0.3 y½ in the wake (inferred).
+
+### 5. Could the Principle's no-wall branch carry K2B's ingredient with wall rows bit-identical?
+
+**Width.** Replacing the edge reference by the stress-weighted width (l = λ W, as in K2B's equilibrium) is
+algebraic and acts only where no wall owns the point, so wall rows stay bit-identical by construction (D57 §2). But:
+- it is the region closure of Results 56–59 (ν_t = Λ W √τ_R and variants), already on the ruled-out list: wake/jet
+  0.41–0.48 there, and 0.52 at best for K2B's own level;
+- it would move the plane jet into its band by the same mechanism as K2B, and the wake out of its band by the same
+  mechanism. D45's bound (wake/jet < ½ for class C) holds, and a W-based length is close to class C because W/y½ is
+  nearly the same in the jet and the wake (1.24 against 1.21).
+
+**Normal stress.** It needs k. The Principle's only intensity is |τ|, and A65 (n = a_n|τ| with one a_n) is refuted on
+the committed anisotropy data (D55 §15).
+
+**Transport of k.** It cannot be carried without a k equation. K2B's k equation leaves the bulk length at its
+equilibrium value (§4 iv), so even with it the jet/wake contrast is not supplied.
+
+**Answer.** The no-wall branch could take K2B's width (bit-identical on wall rows by construction). That trades the
+wake for the jets exactly as K2B does: it is a ruled-out form and does not fix the ratio row. It cannot take K2B's
+other two ingredients (c_n with k, and k transport) without a transported intensity. They do not supply the step
+either.
+
+### 6. What this says about the missing physics
+
+Both rules give one length per width across free-shear flows. The data need the plane jet's length per y½ about 0.7×
+the wake's: 0.21 against about 0.3, with the wake value inferred. The step is not supplied by the width measure (edge
+or stress-weighted), by k transport in K2B's form, or by the local invariants of D55–D58. What remains untested is a
+transported state that differs between space and time, such as the age or memory of the turbulence along a path. But
+the streamline-lag forms of that are ruled out (Results 14, 15, 41, 48, 50; D19's equal ages 0.54 and 0.55).
+
+**Calibrated constants:** none (comparison only).
+
+**Assumptions:** none new.
+
+**SEEN:**
+- `validation/turbmom_scorecard_k.log`, `turbmom_jet_profiles.log`;
+- Results 90, 91, 96 and 97;
+- `src/turbmom/scorecard.py` k2() and the kl similarity path;
+- D45, D55–D58.

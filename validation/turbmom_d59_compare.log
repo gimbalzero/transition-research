@@ -1,0 +1,12 @@
+plane_jet: Principle S 0.1814 / 0.1814  (n 1001/2001);  K2B S 0.1032 / 0.1031  (conv True/True)
+  Principle: xi 0.00: N 0.0000 l_eff 0.000 | xi 0.25: N 0.0525 l_eff 0.366 | xi 0.50: N 0.0640 l_eff 0.346 | xi 0.75: N 0.0620 l_eff 0.312 | xi 1.00: N 0.0503 l_eff 0.265 | xi 1.25: N 0.0326 l_eff 0.204 | xi 1.50: N 0.0130 l_eff 0.130 | xi 2.00: N 0.0000 l_eff   inf
+  K2B      : xi 0.00: N 0.0344 l_eff 2.332 | xi 0.25: N 0.0354 l_eff 0.314 | xi 0.50: N 0.0370 l_eff 0.251 | xi 0.75: N 0.0371 l_eff 0.234 | xi 1.00: N 0.0352 l_eff 0.229 | xi 1.25: N 0.0313 l_eff 0.228 | xi 1.50: N 0.0259 l_eff 0.230 | xi 2.00: N 0.0125 l_eff 0.255
+  K2B: K(0) 0.0723, K max 0.0853 at xi 0.65; W (stress-weighted width) 1.241
+round_jet: Principle S 0.1239 / 0.1239  (n 1001/2001);  K2B S 0.0955 / 0.0953  (conv True/True)
+  Principle: xi 0.00: N 0.0000 l_eff 0.000 | xi 0.25: N 0.0244 l_eff 0.217 | xi 0.50: N 0.0375 l_eff 0.268 | xi 0.75: N 0.0432 l_eff 0.293 | xi 1.00: N 0.0428 l_eff 0.298 | xi 1.25: N 0.0376 l_eff 0.286 | xi 1.50: N 0.0289 l_eff 0.257 | xi 2.00: N 0.0081 l_eff 0.150
+  K2B      : xi 0.00: N 0.0332 l_eff 1.469 | xi 0.25: N 0.0334 l_eff 0.311 | xi 0.50: N 0.0334 l_eff 0.238 | xi 0.75: N 0.0323 l_eff 0.218 | xi 1.00: N 0.0294 l_eff 0.210 | xi 1.25: N 0.0255 l_eff 0.208 | xi 1.50: N 0.0205 l_eff 0.210 | xi 2.00: N 0.0106 l_eff 0.230
+  K2B: K(0) 0.0894, K max 0.0913 at xi 0.40; W (stress-weighted width) 1.076
+plane_wake: Principle S 0.0695 / 0.0695  (n 1001/2001);  K2B S 0.0534 / 0.0534  (conv True/True)
+  Principle: xi 0.00: N 0.0000 l_eff 0.000 | xi 0.25: N 0.0441 l_eff 0.346 | xi 0.50: N 0.0549 l_eff 0.324 | xi 0.75: N 0.0543 l_eff 0.289 | xi 1.00: N 0.0445 l_eff 0.239 | xi 1.25: N 0.0277 l_eff 0.175 | xi 1.50: N 0.0076 l_eff 0.096 | xi 2.00: N 0.0000 l_eff   inf
+  K2B      : xi 0.00: N 0.0353 l_eff 2.417 | xi 0.25: N 0.0365 l_eff 0.325 | xi 0.50: N 0.0386 l_eff 0.259 | xi 0.75: N 0.0394 l_eff 0.239 | xi 1.00: N 0.0380 l_eff 0.232 | xi 1.25: N 0.0339 l_eff 0.228 | xi 1.50: N 0.0273 l_eff 0.226 | xi 2.00: N 0.0065 l_eff 0.231
+  K2B: K(0) 0.0798, K max 0.0993 at xi 0.73; W (stress-weighted width) 1.214
