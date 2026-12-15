@@ -7129,6 +7129,28 @@ layer-constant ingredient examined here supplies one with one constant set, whil
 bit-identical. The one exact ingredient that moves the plane jet, the normal-stress term, needs an intensity the
 Principle does not carry, and measured anisotropy is too scattered to fix it.
 
+**Addendum (D62–D64, 2026-12-15).**
+- **Exact (D62).** A transported scale stays bit-identical on parallel rows if and only if both hold:
+  - its local source has the Principle's value as its unique stable root;
+  - every cross-stream operator acts on the departure from that value (B1 + B2).
+- **Paper (D62).** Advection with relaxation alone gives the wake a departure at least as large as the jet's, for a
+  length (0.085–0.148 against 0.102) and for a time scale (0.168–0.294 against 0.153). So it supplies no jet/wake
+  separation, and it shortens the mixing layer. First order only.
+- **Diagnostic (D63; prediction frozen first).** k-ω 2006's wake/jet 1.03 is an edge/free-stream balance:
+  - with σ_d = 0 the ratio rises to 2.73 (wake 0.110 → 0.335);
+  - with f_β = 1 the round jet goes to 0.174;
+  - ledger #79 is refuted as worded, and the frozen P1 was wrong in direction;
+  - the default rows stay * (unconverged).
+- **A priori (D64; prediction committed first).** An interface edge Y = c · y_γ50 with one c is impossible:
+  - c needed: round jet 1.03–1.12, wake 0.99–2.02, mixing layer 1.75–4.30;
+  - first order (A80);
+  - the plane jet's interface data are missing;
+  - the boundary layer is unchanged only if the change is confined to the no-owning-wall branch.
+- **Line status.** The free-shear line is PAUSED at the coordinator's request; no new members.
+- **Open classes.** Those listed above, plus a (B1)+(B2) member whose departure diffusion or edge condition carries
+  the ratio. D63 shows that in k-ω this lever acts through free-stream sensitivity, which R9 does not allow as a
+  tunable input.
+
 ## D62 (2026-12-15). A transported length or time scale on the Principle: the exact condition for bit-identity on parallel rows, and what advection alone does to the jet/wake ratio. Status: PAPER (no screen, as instructed); prior art BEFORE requested through the coordinator. Research session `claude/principle-jets-derivation`.
 
 ### 1. Question
