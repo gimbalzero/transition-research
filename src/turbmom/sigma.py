@@ -700,7 +700,7 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
           sig0=None, k0=None, w0=None, x0=0.0, dx_frac=0.02, dx_max=None, picard=50, ptol=1e-8,
           remesh=False, record_every=1, kinf=0.0, nutinf_rel=1e-3, const=None, record_x=None,
           stop=None, verbose=False, umin_rel=1e-6, dx_fn=None, alpha=None, l0=None, engulf=False, fe=None, lam=None,
-          diag=False):
+          diag=False, ntinf_rel=3.0):
     """March u (and sigma, or k-omega) from x0 to x_end.
     closure='carried' (Result 53): sigma and the carried length l (alpha; l0 initial length, default
     Result 50's length on u0).
@@ -861,7 +861,7 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
             kk[0] = 0.0
         nut = komega_nut(kk, ww, S)
     elif closure == "sa":
-        ntinf = 3.0 * nu                                      # SA's recommended free-stream nu~ (3-5 nu)
+        ntinf = ntinf_rel * nu                                # SA's recommended free-stream nu~ (3-5 nu); R113 option
         nt = np.maximum(nut.copy(), ntinf)
         if lower == "wall":
             raise ValueError("closure 'sa' in march(): free shear only (no wall distance)")
