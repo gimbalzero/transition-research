@@ -7,3 +7,4 @@ resumed from smoke_a5_n64_t40_ckpt.npz at it 1
    operator memory: max m 1.0011; max |m(TMAX)| 5.1e-04; int m per angle [4.261 4.373 4.699 5.103 5.464 5.103 4.699 4.373]; min theta S1 nodes +8.30e-04, transfer nodes +8.12e-04
    step AA1; g solve 0 its (change 5e-02); g half-life [3.212 3.287 3.523 3.863 4.236 3.863 3.523 3.287]; g at s_max 2.5e-154; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.001 0.001 0.001 0.001]
 it  1: dr 2.44e-01 maxRe(B) -7.58e-01 min eig -5.4e-16 T/noise +0.0530 sink/noise -0.0054 [797s]
+   operator memory: max m 1.0043; max |m(TMAX)| 4.4e-04; int m per angle [4.138 4.249 4.572 5.011 5.545 5.011 4.572 4.249]; min theta S1 nodes +8.20e-04, transfer nodes +8.01e-04
