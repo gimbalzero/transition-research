@@ -1662,3 +1662,38 @@ moment of the triad:
 
 **Cost note.** By similarity, G_m(τ) = G(φ_m; |m|τ). So one operator table per table angle on the τ grid suffices:
 8 × (NSTEP5 + 1) reduced matrices of size 2n. At n48 that is about 1.2 GB in complex128.
+
+**9.18 answers (05:32 UTC; judge/lra_t_9_18.md, UNSOUND). The "Realisability" paragraph and the consequences above are
+withdrawn and replaced by the following.**
+1. **Damping (findings 1-2).** With operator memories, the k-leg of the damping enters through
+   Q_k(τ)† = R_k G_k(τ)†. The damping is Σ_t Γ_t R_k G_k(t)† + h.c., the YIK cross form.
+   - It is not A_k R_k, and the Lyapunov form does not survive.
+   - It collapses to θΓR only under A6 (G_k = g P_k).
+   - 9.0 and fp58 already showed growing directions in this form.
+
+   So the operator triad, kept one-time, loses two guarantees: the Lyapunov structure of the damping, and F ≥ 0.
+   F ≥ 0 alone would not restore R ≥ 0.
+2. **F (findings 3-4).** F is Hermitian and not PSD in general, from two sources:
+   - G_k acts from one side;
+   - with operator memories, NN(Q_p(τ), Q_q(τ)) is a two-time vertex correlation, neither PSD nor Hermitian at each τ.
+
+   The scalar case has F = θ·NN ≥ 0 only for θ ≥ 0, which a⁵ checks at every iteration.
+3. **Conservation (findings 5-6).**
+   - Exact in the continuum for any shared T.
+   - On the wall grid it is a resolution-dependent property: fp49 already tests it with random τ-dependent operator
+     tables, with residuals −2.7e-3 (n24), 1.6e-5 (n32) and −1.1e-6 (n40).
+   - T is shared only if the three members use the same τ quadrature. With per-angle tables read at |m|τ, the A6″
+     test code builds each triad's legs on one τ grid, interpolating every member's table there, and reports its own
+     fp49-type residual.
+4. **Role of the operator triad.** It is a measuring device for the size of A6″, not a candidate closure. If A6″
+   exceeds 10%, the next rival must restore both the Lyapunov structure and F ≥ 0. The candidates are the two-time
+   system itself, or a realisable operator Markovian construction (BKO93 RMC, attribution to be read before use).
+   Nothing is chosen now.
+5. **Gate metric (finding 7).** Reading A: the terms as they act on R. For each table angle, the relative W-weighted
+   Frobenius differences
+   - damp_op = Σ_t (Γ_t R G_t† + h.c.) against damp_sc = θΓR + h.c.;
+   - F_op against F_sc.
+
+   Threshold 10% for each, at every angle.
+6. **Cost (finding 8).** With NSTEP5 = 1000, the tables hold 8 × 1001 reduced matrices of size 2n = 96 at n48: about
+   1.2 GB in complex128.
