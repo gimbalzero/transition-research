@@ -1,5 +1,16 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+> **Owner instruction, 2026-12-15 about 07:30 UTC (standing).** When the baseline verification
+> (branch `claude/baseline-verification`) gives its final report: (1) fix whatever it finds wrong in our S-A and k-ω
+> baselines (fixes behind options, defaults unchanged, convergence shown), and re-score the affected rows through the
+> claim lane; (2) update `README.md` to describe the yardstick: the two industry models, what each is, how each
+> scores here, how our copies compare with the published values, and what the literature already says about where
+> they fail; (3) then continue the research autonomously toward the goal. Preliminary findings (07:15-07:21 UTC):
+> k-ω agrees with the published values (channel, ZPG, plane jet, far wake; round jet 2.5% low); S-A has numerical
+> errors of ours (ZPG march step error +4 to +14% at the scorecard step, similarity solver not converged on the
+> round jet and wake, mixing layer not converged). Check whether the same march step error affects our own rule.
+
+
 Read this to resume the research from where it stands. The parent session updates it after every result.
 
 **Current state: read [HANDOVER.md](HANDOVER.md) first (2026-12-13).** The sections below are the running log; the opening sections date from 2026-12-10 and are superseded where they differ.
