@@ -1086,3 +1086,35 @@ measured the spectra at the a″ state, not here.
 and convergence.
 
 **Status.** Step 3 is proposed and goes to the judge (DERIVATION mode) before any code is written.
+
+**Step 3 answers (judge/lra_t_9_12_step3.md, UNSOUND; written before any run of step 3 or of fp72 at the a‴ state).**
+- **Candidate (c) is withdrawn, not repaired (finding 2).**
+  - The clip removes growth of the whitened Hermitian part. That includes non-normal transient growth (tilting,
+    lift-up), which 9.9 F2 names as the content of A6.
+  - So the clipped response is not a neutral fuller version: a PASS could come from deleting what A6 is suspected of
+    dropping. No choice of clip-share measure removes that, because the clip itself is the bias.
+  - Findings 3-5 (a false [EXACT] bullet, an incomplete label-frame proof, "realisable" overclaimed) and 6-7 (forks,
+    convergence) are accepted as stated. They need no repair once (c) is withdrawn.
+  - The step 3 text above stays as written, as a record.
+- **What stays owed is the original 9.9 F5 measurement at the a‴ smoke state** (finding 8: fp72 has never been run
+  there; the F5 table names "then the a‴ smoke state"). This needs no new construction: it is the unclipped operator
+  response of 9.10 at the state a‴ would be frozen on.
+  - Finding 1 is applied: fp72 gains TMAX and NSTEP options, with defaults unchanged so its committed log
+    reproduces. At this state g(10) ≤ 1e-2 and g(20) = 0 to four decimals, so TMAX = 20.
+  - Settings: STATE = states_a6/smoke_a3_coarse.npz, N = 32, XMIN = 0.01, SHEARW = 1 (the a‴ closure carries the
+    shear weight).
+  - Convergence: NSTEP 4000 against 8000 (τ step 0.005 against 0.0025).
+- **Reading, fixed now (no additions to F5 beyond the boundedness test that makes F5 evaluable):**
+  - *Evaluable:* at every angle, max m ≤ 1 and |m(20)| ≤ 1e-2 at both steps, and every ∫m/∫g ratio agrees within 2%
+    between the steps.
+    - F5 PASS if every angle is within 10%, F5 FAIL otherwise. On a FAIL, a‴ is not frozen and A6 goes back to
+      paper.
+    - Half-lives are reported, not gated.
+  - *Not evaluable:* max m > 1 at any angle at either step (the response grows, as in 9.10).
+    - Then F5 cannot be evaluated at the a‴ state either, and no well-posed fuller version of A6 exists so far.
+      Under the owner's rule, a‴ cannot be frozen. This is reported to the owner as a blocked state, with the
+      options.
+  - *Void:* evaluable at both steps but not converged within 2%. Then the run is repeated once at NSTEP 16000
+    against 8000. If it is still not converged, the run is reported as not evaluable.
+- Prior: 9.10 diverged at every angle at the a″ state, and a‴ has a longer memory, so the S1(τ) growth acts for
+  longer. Not evaluable is the most likely outcome (about 70%).

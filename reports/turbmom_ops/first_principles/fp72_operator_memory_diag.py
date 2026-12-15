@@ -33,7 +33,8 @@ NR, NPSI, Cs, Nt = 96, 8, 0.256, r.shape[0]
 g = UniformLog(n, xmin, 30.0); g.below = "zero"; LAM = 30.0 / xmin
 nu = nu_subgrid(g, production_total(g, r, Nt), Cs); QQ = s1_quadrature(NR, NPSI, 1 / LAM, LAM)
 s = S_GRID; Wd = np.tile(g.w, 3)
-TAU = np.linspace(0.0, 4.0, 801)               # frame |k| = 1; g < 1e-3 by s = 3 at the a'' state (fp66)
+TAU = np.linspace(0.0, float(os.environ.get("TMAX", 4.0)), int(os.environ.get("NSTEP", 800)) + 1)   # frame |k| = 1;
+# g < 1e-3 by s = 3 at the a'' state (fp66); at the a''' smoke state g(10) is up to 1e-2, so TMAX=20 there (9.12 step 3 answers)
 
 
 def contribs(j):
@@ -81,6 +82,6 @@ for j, m in enumerate(ms):
     hm = TAU[np.argmax(m < 0.5)] if (m < 0.5).any() else float("nan")
     worst = max(worst, abs(Im / Ig - 1))
     print(f"phi {np.pi * j / Nt:.3f}: m at tau 0.25, 0.5, 1, 2: {np.round(np.interp([0.25, 0.5, 1, 2], TAU, m), 3)}  "
-          f"g: {np.round(np.interp([0.25, 0.5, 1, 2], TAU, gs), 3)}  max m {m.max():.3f}  m(4) {m[-1]:+.3f}  "
+          f"g: {np.round(np.interp([0.25, 0.5, 1, 2], TAU, gs), 3)}  max m {m.max():.3f}  m({TAU[-1]:g}) {m[-1]:+.3f}  "
           f"int m / int g {Im / Ig:.3f}  half-life m {hm:.3f} g {mem.half_life()[j]:.3f}")
 print(f"largest memory-time difference {worst:.3f}: {'A6 within 10%' if worst <= 0.10 else 'A6 NOT within 10%: not frozen, to paper'}")
