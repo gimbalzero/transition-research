@@ -16,3 +16,4 @@ reports/turbmom_ops/first_principles/states_a6/fp81_ckpt_*/
 validation/turbmom_baseline_verification.ckpt/
 validation/turbmom_baseline_verification.run*
 turbmom_baseline_verification.pid
+reports/turbmom_ops/first_principles/**/fp89_ckpt_*/
