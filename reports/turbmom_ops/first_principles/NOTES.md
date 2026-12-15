@@ -1145,3 +1145,10 @@ Each item gets an exact property, a rule written first, and a run of at most abo
     judge 9.17: what remains is "not lift-up". It mixes rate spread, non-normal and non-commuting parts, differential
     advection and the projection, and their shares are not measured. "Biased short by construction" is withdrawn.]
     Paper: DERIV 9.17 and its answers.
+
+- 2026-12-15 05:26 UTC, events and new screens.
+  - Container restart at 05:16:52 killed the fp81 n80 run before any angle was saved. It was relaunched through the
+    launcher (fresh, 05:25). More scheduled check-ins were added so that every wake calls the launcher.
+  - A6‴ screen (fp81 WEIGHT=P, n48 s4000, helper; default checked unchanged): the response memory weighted by the
+    projector P (m^G) against the energy-weighted m. It reports ∫m^G/∫m per angle. This is information only: the A6‴
+    gate (10%) is applied on the a⁵ state (9.17 answers, item 3), not here.
