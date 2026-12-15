@@ -7518,3 +7518,77 @@ Recovery test over the 20 rows at x ≥ 1500: r(error, x − 347) = +0.00; r(err
 - R's absolute level in ZPG differs from 1 (inner 0.82–0.85, outer 1.22–1.30), so only ratios to ZPG are read.
 - The x = 600 rows (every model fails) are outside this test.
 - l_m is excluded above η 0.7.
+
+## D66 (2026-12-15). A wall-branch form that lets the length follow τ̂ where τ̂ > 1: exact bit-identity where τ̂ ≤ 1, and what it does to the outer layer under strong APG. Status: PAPER, with an a-priori data evaluation. No solver; no screen (the judge is reviewing D65). Research session `claude/principle-jets-derivation`.
+
+### 1. The form (no new constant)
+
+    l = κ y D · F_A,   F_A = max(τ̂, 1)^p · min( min(τ̂, 1)^p , 1 − y/Y ),
+
+- D, κ, A, p and Y = c δ₉₉ are the Principle's, unchanged.
+- Where the stress exceeds the wall stress, its factor multiplies the ZPG shape instead of competing with the edge
+  cap, which under APG always won (D65, #81).
+
+### 2. Exact consequences
+
+- **(X1) Bit-identity where τ̂ ≤ 1.** Then max(τ̂, 1) = 1 exactly, and 1^p = 1.0 exactly in floating point. min(τ̂, 1)
+  = τ̂, so F_A = min(τ̂^p, 1 − y/Y) bit for bit. τ̂ ≤ 1 holds as follows:
+  - channel and pipe: τ̂ = 1 − y/h and (1 − y/R)·(…) ≤ 1;
+  - open channel: the same;
+  - plane Couette: τ̂ = 1 exactly;
+  - ZPG boundary layer: the committed Schlatter–Örlü DNS gives max τ/τ_w = 1.0000 over every profile
+    (`validation/turbmom_d66_apg_form.log`). In the marched solver τ̂ = τ_b/τ_w from the momentum balance has
+    dτ_b/dy = 0 at the wall and < 0 above it in ZPG. Bit-identity of the solved ZPG rows needs τ_b ≤ τ_w numerically at
+    every node, which is not proven here: round-off above 1 would change bits. This is the one place a check is owed.
+- **(X2) Not bit-identical: Couette–Poiseuille rows where the owning wall's stress grows into the owned region.**
+  There |τ| exceeds |τ_w,own| before the ownership boundary, so τ̂ > 1. Those rows (KKH CP cases, cpflow) change. The
+  parallel-row claim holds for channel, pipe, open channel and pure Couette only.
+- **(X3) Under APG** the inner length is multiplied by τ̂^p ≥ 1. The multiplier grows with τ̂ all the way to the
+  stress peak (η 0.35–0.45, τ_max/τ_w 1.6–4.4 in Bobke; part A of the log), and the edge cap still ends the length at Y.
+
+### 3. A-priori evaluation (on the measured state, as D65; `validation/turbmom_d66_apg_form.log`)
+
+R_A/R_ZPG per region (D65's ratio, with form A):
+
+| Case | inner | middle | outer |
+|---|---|---|---|
+| b1n, m13n (β ≈ 1) | 0.97–1.02 | 1.09–1.18 | 1.27–1.48 |
+| b2n, m16n (β 1–2.4) | 0.95–1.07 | 1.24–1.44 | 1.70–2.08 |
+| m18n | 0.96–1.09 | 1.42–1.73 | 2.05–2.77 |
+
+- **The inner region is fixed.** It was 0.71–0.90 and is now 0.95–1.09.
+- **The middle and outer regions overshoot**, by 9–73% and 27–177%, growing with β. Freeing the stress factor carries
+  it up to the stress peak, which in APG sits in the middle and outer layer.
+
+**The m18n outer compensation, explicitly.** Before, the m18n outer ratio was 1.13–1.14, which compensated the inner
+shortfall (0.71). After, the inner is about 1 and the outer is 2.4–2.8. The compensation is replaced by a large
+outer excess. Form A therefore removes the error that cancelled at m18n, but adds a much larger one of the other sign.
+
+### 4. Prediction (blind; the region ratios above are exact evaluations of the form on data, not of a solve)
+
+**Per APG row:**
+- **Direction:** C_f rises relative to the Principle's current value in all 20 APG rows at x ≥ 1500, since the inner
+  mixing grows in every row.
+- **Size:** not predicted. An in-sample linear sensitivity of the committed C_f errors to the region ratios is
+  printed in the log and rejected: collinear, with an inner coefficient of the wrong sign, and form A's ratios lie
+  2–3× outside the fitted range.
+- **Band:** each row's ±5% LES band.
+- **Expected outcome (qualitative, not a pass criterion):** mild-APG rows (b1n, m13n) move toward the band. Strong-APG
+  rows (m16n, m18n), whose outer ratio becomes 1.7–2.8, risk an over-prediction.
+
+**Exact:** channel, pipe, open channel and Couette bit-identical (X1). ZPG bit-identical subject to the owed
+round-off check. Couette–Poiseuille rows with τ̂ > 1 change (X2).
+
+### 5. Assumptions and constants
+
+- Constants: none new (p reused).
+- A82 (ledger #82): the stress factor multiplies the ZPG shape where τ̂ > 1 (form A).
+
+### 6. Reading
+
+- Form A does what D65 asked in the inner region. It cannot avoid the outer overshoot without a second ingredient
+  that stops the multiplier at the stress peak or shortens the outer cap under APG (L4).
+- D40 and D41 already rule out one outer-length constant across wall flows and a geometric outer length in APG.
+- A form that frees the inner length *and* holds the outer was not found without a new constant: for example, the
+  multiplier taken at a fixed η, or saturated where the cap binds by half.
+- Status: one constant short of a candidate. No candidate is proposed.
