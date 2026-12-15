@@ -10,3 +10,14 @@ phase 1 (A6‴): per angle int m^G / int m on [0, TMAX5], max m, |m(TMAX5)|
    phi = 2.356: ratio 1.0721  (|r - 1| = 0.072); max m 1.0000; |m(TMAX5)| 1.30e-06
    phi = 2.749: ratio 1.0947  (|r - 1| = 0.095); max m 1.0000; |m(TMAX5)| 4.44e-07
 phase 0: energy residual / scale, one triad: operator legs 3.5e-03, scalar legs 3.7e-03
+phase 2 (A6″, Reading A): relative W-Frobenius differences; sn = scalar legs through the tau quadrature
+   phi = 0.000: check sn/sc  damp 0.0001  F 0.0001 | A6″ op/sc  damp 0.3329  F 0.3426 | min eig F_op / max|eig F_sc| -2.49e-07
+   phi = 0.393: check sn/sc  damp 0.0001  F 0.0001 | A6″ op/sc  damp 0.3279  F 0.3396 | min eig F_op / max|eig F_sc| -1.36e-06
+   phi = 0.785: check sn/sc  damp 0.0001  F 0.0001 | A6″ op/sc  damp 0.3144  F 0.3301 | min eig F_op / max|eig F_sc| -2.73e-06
+   phi = 1.178: check sn/sc  damp 0.0001  F 0.0001 | A6″ op/sc  damp 0.2797  F 0.2972 | min eig F_op / max|eig F_sc| -1.49e-05
+   phi = 1.571: check sn/sc  damp 0.0001  F 0.0001 | A6″ op/sc  damp 0.2602  F 0.2847 | min eig F_op / max|eig F_sc| -3.75e-04
+   phi = 1.963: check sn/sc  damp 0.0001  F 0.0001 | A6″ op/sc  damp 0.2797  F 0.2972 | min eig F_op / max|eig F_sc| -1.49e-05
+   phi = 2.356: check sn/sc  damp 0.0001  F 0.0001 | A6″ op/sc  damp 0.3144  F 0.3301 | min eig F_op / max|eig F_sc| -2.73e-06
+   phi = 2.749: check sn/sc  damp 0.0001  F 0.0001 | A6″ op/sc  damp 0.3279  F 0.3396 | min eig F_op / max|eig F_sc| -1.36e-06
+DONE fp89
+DONE exit 0
