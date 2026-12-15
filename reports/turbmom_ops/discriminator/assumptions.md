@@ -134,3 +134,45 @@ is used.
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
 | 77 | In the stress-bearing bulk, K2B's free-shear length is its local-equilibrium value l_eq = (C³/C_D)^{¼} W (× G round jet; √2-modified constants in the mixing layer) | the production–dissipation balance of K2B's k equation | D59 rev 1: l_eff 0.23–0.25 vs 0.236 (plane jet), 0.23–0.26 vs 0.231 (wake); two grids within 0.5% | axis and edge are transport-dominated | supported on the jets and the wake (diagnostic) |
+
+### D62
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 78 | A transported scale relaxes to the Principle's local root with the shear time T = c_T/\|∂U/∂y\|, and any cross-stream operator acts on the departure only | bit-identity on parallel rows (D62 §3, B1+B2) | paper | first-order departure estimate only | proposed (D62, paper) |
+
+### D63
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 79 | k-ω 2006's wake/plane-jet ratio is carried by its edge cross-diffusion (σ_d = 1/8, active where ∇k·∇ω > 0) | prior art (transported_scale_hybrid_before.md): the 1988→2006 change; D62 §5 | — | k-ω similarity rows are flagged unconverged | **REFUTED as worded** (D63): σ_d = 0 raises wake/jet 1.03 → 2.73. The edge is the lever, and σ_d suppresses a free-stream sensitivity that inflates the wake 3× |
+
+### D64
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 80 | First order: the needed edge equals the needed length factor times the Principle's own edge, at fixed shape | D55 E1 (S ∝ Λ²) | — | shape response (A63, A70 broken in other settings) | used a priori (D64) |
+
+### D65
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 81 | Under APG the Principle's wall-branch length min(τ̂^p, 1 − y/Y) follows the measured stress length (the edge cap binds wherever τ̂ > 1) | Result 50's length rule | D65 (data, a priori): inner/middle l_P/l_m falls 10–16% below its ZPG value at β ≈ 1 and 18–29% at β 2–4; outer +13–14% at m18n x 1500–1800; C_f error tracks β (r 0.78), not x (r 0.00) | evaluated on the measured state, not a solution | attribution WITHDRAWN (D65 rev 1, judge UNSOUND): the cap binds in ZPG too, and a-priori length errors anti-correlate with the C_f error (r −0.76); open |
+
+### D66
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 82 | Form A: the stress factor multiplies the ZPG shape where τ̂ > 1, F = max(τ̂,1)^p min(min(τ̂,1)^p, 1 − y/Y) | D65 #81 (premise withdrawn) | a priori (D66): inner fixed (0.95–1.09 of ZPG), middle +9–73%, outer +27–177% | the outer overshoots; Couette–Poiseuille rows with τ̂ > 1 change | paper only |
+
+### D67
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 83 | The Principle's C_f deficit in mild APG (x 1500–2300) is produced in its solved inner/log layer (y⁺ < 0.2 δ⁺), not in the outer layer | D65 rev 1 redirect | D67 rev 1 (a posteriori, own marches at dx 0.02): inner + log ΔU⁺ is 1.7–2.4× the total ΔU_e⁺ in 8/8 b1n/m13n rows (criterion frozen on b1n/m13n only); the outer, closed to the edge, gives back 0.8–1.0 (b1n/m13n); solved inner l_m 0.56–0.72 of LES | dx 0.02 (only b1n dx-converged); bookkeeping, not causal; does not name which length assumption | **supported** (as an assumption test) |
+
+### D68
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 84 | The scorecard's APG inflow/edge treatment (LES profile extended with right=Ud[-1], over-speed 1.045–1.089 U_e at x 347) does not bias C_f | harness | D67 judge finding 2: solved profiles reach max u/U_e 1.08–1.24 | thin-layer march cannot hold the LES's irrotational over-speed | **REFUTED for the Principle** (D68): clipping raises its C_f by 1.2–2.1 (b1n) and 2.5–7.2 points (m18n) at x 1500–2300 and removes most dx sensitivity; S-A unresolved |

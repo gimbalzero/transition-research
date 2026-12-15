@@ -1,0 +1,12 @@
+default  plane_jet : S 0.1069 (conv False, drift 3.2e-07) / 0.1069 (conv False, drift 3.7e-07)
+default  round_jet : S 0.0913 (conv False, drift 2.6e-07) / 0.0915 (conv False, drift 6.0e-08)
+default  plane_wake: S 0.1103 (conv False, drift 4.9e-05) / 0.1103 (conv False, drift 7.7e-06)
+default  ML r=0.6  : S 0.0686 (conv True) / 0.0684 (conv True)
+default  grid 0: wake/plane jet 1.033; round/plane jet 0.854
+default  grid 1: wake/plane jet 1.031; round/plane jet 0.856
+sd0      plane_jet : S 0.1229 (conv False, drift 1.1e-06) / 0.1229 (conv False, drift 2.4e-07)
+sd0      round_jet : S 0.1400 (conv False, drift 1.3e-05) / 0.1403 (conv False, drift 8.1e-06)
+sd0      plane_wake: S 0.3350 (conv False, drift 1.2e-05) / 0.3372 (conv False, drift 7.9e-06)
+sd0      ML r=0.6  : S 0.0865 (conv True) / 0.0866 (conv True)
+sd0      grid 0: wake/plane jet 2.727; round/plane jet 1.140
+sd0      grid 1: wake/plane jet 2.743; round/plane jet 1.141

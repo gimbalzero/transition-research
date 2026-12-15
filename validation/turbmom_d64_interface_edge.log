@@ -1,0 +1,7 @@
+mixing layer gamma = 0.5 fronts: -0.333 and +0.604 delta_omega from the U = 0.5 point (mean 0.468)
+plane jet           : Y_needed 1.38-1.45 y_1/2; interface MISSING
+round jet           : Y_needed 2.04-2.22; y_gamma50 1.99-1.99; c needed 1.03-1.12
+plane wake          : Y_needed 1.56-2.75; y_gamma50 1.36-1.58; c needed 0.99-2.02
+mixing layer r 0.6  : Y_needed 1.06-1.43; y_gamma50 0.33-0.60; c needed 1.75-4.30
+common c interval over round jet, wake, mixing layer: EMPTY
+plane-jet interface needed if c from the round jet (1.03-1.12): y_gamma50 = 1.24-1.41 y_1/2

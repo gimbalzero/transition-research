@@ -1,0 +1,40 @@
+b1n:1500: closed outer (eta 0.2 to edge) solved-LES -0.84 (above-delta99 term -0.58); max u/U_e solved 1.081
+b1n:1500: Cf err -8.7%  U_e+ solved 28.06 LES 26.81; dU+ by region (inner/log/outer) solved-LES +0.96 +1.13 -0.26; -uv+ peak solved 1.62 LES 1.65; l_m solved/LES inner 0.70 middle 0.80 outer 1.12
+b1n:1800: closed outer (eta 0.2 to edge) solved-LES -0.89 (above-delta99 term -0.62); max u/U_e solved 1.085
+b1n:1800: Cf err -7.2%  U_e+ solved 28.26 LES 27.22; dU+ by region (inner/log/outer) solved-LES +0.77 +1.16 -0.27; -uv+ peak solved 1.58 LES 1.65; l_m solved/LES inner 0.68 middle 0.81 outer 1.12
+b1n:2100: closed outer (eta 0.2 to edge) solved-LES -0.95 (above-delta99 term -0.68); max u/U_e solved 1.089
+b1n:2100: Cf err -6.6%  U_e+ solved 28.36 LES 27.42; dU+ by region (inner/log/outer) solved-LES +0.67 +1.23 -0.28; -uv+ peak solved 1.54 LES 1.59; l_m solved/LES inner 0.72 middle 0.82 outer 1.12
+b1n:2300: closed outer (eta 0.2 to edge) solved-LES -0.97 (above-delta99 term -0.74); max u/U_e solved 1.092
+b1n:2300: Cf err -5.7%  U_e+ solved 28.29 LES 27.47; dU+ by region (inner/log/outer) solved-LES +0.55 +1.25 -0.24; -uv+ peak solved 1.52 LES 1.58; l_m solved/LES inner 0.70 middle 0.82 outer 1.12
+b2n:1500: closed outer (eta 0.2 to edge) solved-LES -1.59 (above-delta99 term -0.61); max u/U_e solved 1.121
+b2n:1500: Cf err -8.7%  U_e+ solved 31.15 LES 29.76; dU+ by region (inner/log/outer) solved-LES +1.64 +1.33 -0.98; -uv+ peak solved 2.44 LES 2.61; l_m solved/LES inner 0.72 middle 0.82 outer 1.14
+b2n:1800: closed outer (eta 0.2 to edge) solved-LES -1.75 (above-delta99 term -0.79); max u/U_e solved 1.133
+b2n:1800: Cf err -7.3%  U_e+ solved 31.26 LES 30.10; dU+ by region (inner/log/outer) solved-LES +1.45 +1.46 -0.96; -uv+ peak solved 2.39 LES 2.58; l_m solved/LES inner 0.66 middle 0.83 outer 1.14
+b2n:2100: closed outer (eta 0.2 to edge) solved-LES -1.72 (above-delta99 term -0.86); max u/U_e solved 1.141
+b2n:2100: Cf err -7.3%  U_e+ solved 31.30 LES 30.14; dU+ by region (inner/log/outer) solved-LES +1.21 +1.67 -0.86; -uv+ peak solved 2.32 LES 2.54; l_m solved/LES inner 0.63 middle 0.79 outer 1.12
+b2n:2300: closed outer (eta 0.2 to edge) solved-LES -1.65 (above-delta99 term -0.91); max u/U_e solved 1.145
+b2n:2300: Cf err -6.0%  U_e+ solved 30.73 LES 29.80; dU+ by region (inner/log/outer) solved-LES +1.03 +1.55 -0.74; -uv+ peak solved 2.18 LES 2.44; l_m solved/LES inner 0.66 middle 0.80 outer 1.11
+m13n:1500: closed outer (eta 0.2 to edge) solved-LES -1.02 (above-delta99 term -0.73); max u/U_e solved 1.096
+m13n:1500: Cf err -8.4%  U_e+ solved 28.77 LES 27.54; dU+ by region (inner/log/outer) solved-LES +1.05 +1.20 -0.28; -uv+ peak solved 1.77 LES 1.90; l_m solved/LES inner 0.70 middle 0.79 outer 1.08
+m13n:1800: closed outer (eta 0.2 to edge) solved-LES -0.94 (above-delta99 term -0.79); max u/U_e solved 1.101
+m13n:1800: Cf err -8.2%  U_e+ solved 28.82 LES 27.61; dU+ by region (inner/log/outer) solved-LES +0.85 +1.30 -0.15; -uv+ peak solved 1.73 LES 1.82; l_m solved/LES inner 0.68 middle 0.79 outer 1.09
+m13n:2100: closed outer (eta 0.2 to edge) solved-LES -0.90 (above-delta99 term -0.91); max u/U_e solved 1.106
+m13n:2100: Cf err -7.4%  U_e+ solved 28.82 LES 27.73; dU+ by region (inner/log/outer) solved-LES +0.70 +1.29 +0.01; -uv+ peak solved 1.64 LES 1.78; l_m solved/LES inner 0.69 middle 0.79 outer 1.05
+m13n:2300: closed outer (eta 0.2 to edge) solved-LES -0.82 (above-delta99 term -0.96); max u/U_e solved 1.109
+m13n:2300: Cf err -7.8%  U_e+ solved 28.70 LES 27.56; dU+ by region (inner/log/outer) solved-LES +0.61 +1.35 +0.14; -uv+ peak solved 1.60 LES 1.67; l_m solved/LES inner 0.69 middle 0.80 outer 1.06
+m16n:1500: closed outer (eta 0.2 to edge) solved-LES -2.00 (above-delta99 term -0.79); max u/U_e solved 1.167
+m16n:1500: Cf err -8.1%  U_e+ solved 32.10 LES 30.76; dU+ by region (inner/log/outer) solved-LES +1.83 +1.51 -1.21; -uv+ peak solved 2.73 LES 3.07; l_m solved/LES inner 0.64 middle 0.78 outer 1.16
+m16n:1800: closed outer (eta 0.2 to edge) solved-LES -1.90 (above-delta99 term -0.94); max u/U_e solved 1.180
+m16n:1800: Cf err -7.5%  U_e+ solved 31.95 LES 30.72; dU+ by region (inner/log/outer) solved-LES +1.52 +1.60 -0.96; -uv+ peak solved 2.57 LES 2.88; l_m solved/LES inner 0.65 middle 0.79 outer 1.13
+m16n:2100: closed outer (eta 0.2 to edge) solved-LES -1.71 (above-delta99 term -1.01); max u/U_e solved 1.190
+m16n:2100: Cf err -7.7%  U_e+ solved 31.62 LES 30.38; dU+ by region (inner/log/outer) solved-LES +1.20 +1.75 -0.70; -uv+ peak solved 2.41 LES 2.74; l_m solved/LES inner 0.63 middle 0.78 outer 1.10
+m16n:2300: closed outer (eta 0.2 to edge) solved-LES -1.46 (above-delta99 term -1.07); max u/U_e solved 1.195
+m16n:2300: Cf err -8.2%  U_e+ solved 30.98 LES 29.68; dU+ by region (inner/log/outer) solved-LES +1.01 +1.74 -0.39; -uv+ peak solved 2.25 LES 2.46; l_m solved/LES inner 0.63 middle 0.75 outer 1.10
+m18n:1500: closed outer (eta 0.2 to edge) solved-LES -3.59 (above-delta99 term -0.79); max u/U_e solved 1.199
+m18n:1500: Cf err -5.4%  U_e+ solved 35.30 LES 34.34; dU+ by region (inner/log/outer) solved-LES +2.72 +1.84 -2.80; -uv+ peak solved 3.80 LES 4.31; l_m solved/LES inner 0.57 middle 0.78 outer 1.23
+m18n:1800: closed outer (eta 0.2 to edge) solved-LES -3.57 (above-delta99 term -0.91); max u/U_e solved 1.216
+m18n:1800: Cf err -4.3%  U_e+ solved 34.77 LES 34.01; dU+ by region (inner/log/outer) solved-LES +2.19 +2.15 -2.66; -uv+ peak solved 3.56 LES 4.24; l_m solved/LES inner 0.56 middle 0.72 outer 1.22
+m18n:2100: closed outer (eta 0.2 to edge) solved-LES -3.15 (above-delta99 term -1.04); max u/U_e solved 1.229
+m18n:2100: Cf err -2.8%  U_e+ solved 33.88 LES 33.39; dU+ by region (inner/log/outer) solved-LES +1.80 +1.83 -2.11; -uv+ peak solved 3.22 LES 4.28; l_m solved/LES inner 0.58 middle 0.78 outer 1.08
+m18n:2300: closed outer (eta 0.2 to edge) solved-LES -2.05 (above-delta99 term -1.08); max u/U_e solved 1.236
+m18n:2300: Cf err -8.3%  U_e+ solved 32.62 LES 31.24; dU+ by region (inner/log/outer) solved-LES +1.48 +1.95 -0.97; -uv+ peak solved 3.01 LES 3.52; l_m solved/LES inner 0.58 middle 0.74 outer 1.08

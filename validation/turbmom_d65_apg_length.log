@@ -1,0 +1,33 @@
+ZPG reference (Schlatter-Orlu DNS): R = l_P/l_m per region
+  Re_theta   670: inner (y+30..eta0.1) nan  middle (eta 0.1-0.3) 0.830  outer (eta 0.3-0.7) 1.075
+  Re_theta  1000: inner (y+30..eta0.1) 0.822  middle (eta 0.1-0.3) 0.850  outer (eta 0.3-0.7) 1.134
+  Re_theta  1410: inner (y+30..eta0.1) 0.810  middle (eta 0.1-0.3) 0.895  outer (eta 0.3-0.7) 1.177
+  Re_theta  2000: inner (y+30..eta0.1) 0.811  middle (eta 0.1-0.3) 0.949  outer (eta 0.3-0.7) 1.219
+  Re_theta  2540: inner (y+30..eta0.1) 0.824  middle (eta 0.1-0.3) 0.988  outer (eta 0.3-0.7) 1.242
+  Re_theta  3030: inner (y+30..eta0.1) 0.834  middle (eta 0.1-0.3) 1.001  outer (eta 0.3-0.7) 1.266
+  Re_theta  3270: inner (y+30..eta0.1) 0.839  middle (eta 0.1-0.3) 1.014  outer (eta 0.3-0.7) 1.272
+  Re_theta  3630: inner (y+30..eta0.1) 0.842  middle (eta 0.1-0.3) 1.011  outer (eta 0.3-0.7) 1.282
+  Re_theta  3970: inner (y+30..eta0.1) 0.852  middle (eta 0.1-0.3) 1.026  outer (eta 0.3-0.7) 1.293
+  Re_theta  4060: inner (y+30..eta0.1) 0.853  middle (eta 0.1-0.3) 1.025  outer (eta 0.3-0.7) 1.295
+APG (Bobke 2017 LES): R per region, and R / R_ZPG(matched Re_theta)
+  b1n  x   1504 beta 0.96 Re_th  2431: inner 0.722 (0.876)  middle 0.858 (0.869)  outer 1.277 (1.028)
+  b1n  x   1797 beta 0.92 Re_th  2758: inner 0.729 (0.885)  middle 0.875 (0.886)  outer 1.278 (1.029)
+  b1n  x   2105 beta 0.84 Re_th  3080: inner 0.745 (0.893)  middle 0.878 (0.877)  outer 1.301 (1.027)
+  b1n  x   2295 beta 0.67 Re_th  3246: inner 0.752 (0.896)  middle 0.885 (0.872)  outer 1.294 (1.017)
+  b2n  x   1504 beta 2.07 Re_th  2835: inner 0.695 (0.834)  middle 0.864 (0.863)  outer 1.308 (1.033)
+  b2n  x   1797 beta 2.00 Re_th  3255: inner 0.685 (0.816)  middle 0.888 (0.875)  outer 1.348 (1.059)
+  b2n  x   2105 beta 1.73 Re_th  3653: inner 0.674 (0.800)  middle 0.848 (0.839)  outer 1.327 (1.035)
+  b2n  x   2295 beta 1.10 Re_th  3841: inner 0.705 (0.827)  middle 0.849 (0.828)  outer 1.308 (1.012)
+  m13n x   1504 beta 1.09 Re_th  2592: inner 0.719 (0.872)  middle 0.845 (0.855)  outer 1.272 (1.025)
+  m13n x   1797 beta 1.01 Re_th  2919: inner 0.711 (0.853)  middle 0.850 (0.849)  outer 1.267 (1.001)
+  m13n x   2105 beta 0.92 Re_th  3231: inner 0.735 (0.876)  middle 0.852 (0.840)  outer 1.261 (0.991)
+  m13n x   2295 beta 0.77 Re_th  3402: inner 0.732 (0.872)  middle 0.863 (0.851)  outer 1.275 (1.002)
+  m16n x   1504 beta 2.36 Re_th  2994: inner 0.655 (0.785)  middle 0.826 (0.825)  outer 1.350 (1.066)
+  m16n x   1797 beta 2.10 Re_th  3402: inner 0.662 (0.788)  middle 0.844 (0.832)  outer 1.358 (1.068)
+  m16n x   2105 beta 1.69 Re_th  3766: inner 0.665 (0.789)  middle 0.829 (0.820)  outer 1.332 (1.039)
+  m16n x   2295 beta 0.98 Re_th  3930: inner 0.681 (0.799)  middle 0.823 (0.802)  outer 1.328 (1.027)
+  m18n x   1504 beta 4.25 Re_th  3268: inner 0.592 (0.705)  middle 0.830 (0.818)  outer 1.452 (1.141)
+  m18n x   1797 beta 3.56 Re_th  3762: inner 0.598 (0.710)  middle 0.769 (0.761)  outer 1.447 (1.128)
+  m18n x   2105 beta 2.54 Re_th  4160: inner 0.630 (0.739)  middle 0.843 (0.822)  outer 1.294 (0.999)
+  m18n x   2295 beta 0.97 Re_th  4298: inner 0.625 (0.733)  middle 0.789 (0.769)  outer 1.247 (0.962)
+recovery test (20 rows): r(error, x-347) = +0.00; r(error, beta) = +0.78; r(error, H) = +0.80

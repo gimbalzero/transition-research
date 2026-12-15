@@ -7128,3 +7128,775 @@ This section closes the D55–D61 series. Every statement carries its scope. Scr
 layer-constant ingredient examined here supplies one with one constant set, while keeping parallel rows
 bit-identical. The one exact ingredient that moves the plane jet, the normal-stress term, needs an intensity the
 Principle does not carry, and measured anisotropy is too scattered to fix it.
+
+**Addendum (D62–D64, 2026-12-15).**
+- **Exact (D62).** A transported scale stays bit-identical on parallel rows if and only if both hold:
+  - its local source has the Principle's value as its unique stable root;
+  - every cross-stream operator acts on the departure from that value (B1 + B2).
+- **Paper (D62).** Advection with relaxation alone gives the wake a departure at least as large as the jet's, for a
+  length (0.085–0.148 against 0.102) and for a time scale (0.168–0.294 against 0.153). So it supplies no jet/wake
+  separation, and it shortens the mixing layer. First order only.
+- **Diagnostic (D63; prediction frozen first).** k-ω 2006's wake/jet 1.03 is an edge/free-stream balance:
+  - with σ_d = 0 the ratio rises to 2.73 (wake 0.110 → 0.335);
+  - with f_β = 1 the round jet goes to 0.174;
+  - ledger #79 is refuted as worded, and the frozen P1 was wrong in direction;
+  - the default rows stay * (unconverged).
+- **A priori (D64; prediction committed first).** An interface edge Y = c · y_γ50 with one c is impossible:
+  - c needed: round jet 1.03–1.12, wake 0.99–2.02, mixing layer 1.75–4.30;
+  - first order (A80);
+  - the plane jet's interface data are missing;
+  - the boundary layer is unchanged only if the change is confined to the no-owning-wall branch.
+- **Line status.** The free-shear line is PAUSED at the coordinator's request; no new members.
+- **Open classes.** Those listed above, plus a (B1)+(B2) member whose departure diffusion or edge condition carries
+  the ratio. D63 shows that in k-ω this lever acts through free-stream sensitivity, which R9 does not allow as a
+  tunable input.
+
+## D62 (2026-12-15). A transported length or time scale on the Principle: the exact condition for bit-identity on parallel rows, and what advection alone does to the jet/wake ratio. Status: PAPER (no screen, as instructed); prior art BEFORE requested through the coordinator. Research session `claude/principle-jets-derivation`.
+
+### 1. Question
+
+The synthesis points at a transported state. The k-ω 2006 baseline reaches wake/jet 1.03 and round/plane 0.85
+(flagged unconverged) through a transported scale. K2B transports k but takes a width, and fails. Three questions:
+- What does a transported length or time scale Q, advected by U, do to S in the plane jet, the wake and the
+  mixing layer?
+- What is the minimum condition under which it reduces exactly to the Principle's length in parallel wall flows?
+- Which constants are free?
+
+### 2. Equations
+
+    U·∇Q = F(Q; local state) + ∇·(D ∇(Q − Q_P)),    D ≥ 0.
+
+Here Q_P is the Principle's local value: its length l_P, or the time scale 1/|∂U/∂y| built on it. The local source
+F has Q_P as its root.
+
+### 3. Exact consequence 1: the condition for bit-identity
+
+In a fully developed parallel flow U·∇ ≡ 0 (∂/∂x = 0, V = 0). The equation becomes
+
+    0 = F(Q; state) + ∂_y(D ∂_y (Q − Q_P)).
+
+**Sufficient.** The two conditions below together give Q = Q_P everywhere in every parallel row (bit-identical, given
+the solver reproduces the root exactly):
+- (B1) F(Q_P(state); state) = 0 for every local state a parallel row realises, with ∂F/∂Q < 0 there (a stable
+  unique root);
+- (B2) every cross-stream operator acts on the departure Q − Q_P (zero flux when Q = Q_P), with homogeneous
+  conditions on the departure at walls, symmetry planes and edges.
+
+Proof: δ = Q − Q_P satisfies 0 = F(Q_P + δ) + ∂_y(D ∂_y δ), with F(Q_P) = 0 and ∂F/∂Q < 0. δ ≡ 0 is a solution. By
+the maximum principle for this operator with homogeneous conditions, it is the only one.
+
+**Necessary (in practice).**
+- Without (B2): an ordinary diffusion ∂_y(D ∂_y Q) leaves a residual ∂_y(D ∂_y Q_P), which is non-zero in channels
+  (Q_P = κyD τ̂^p…). Q then departs from Q_P in every parallel row unless F is altered to cancel exactly that residual,
+  which is the same as (B2).
+- Without (B1): Q settles at another root.
+
+So (B1)+(B2) is the minimum: transport may act on the departure from the Principle's value, never on the value
+itself. Standard ω and ε equations violate (B2): they diffuse ω itself, and their channel equilibrium is not κy
+times the Principle's factors. That is why no standard model is the Principle on walls.
+
+### 4. Exact consequence 2: what advection does, in similarity form
+
+Write Q = Q₀(x) Q̃(ξ) with Q₀ ∝ x^e. The material rate of Q relative to Q itself, in units of the layer's shear rate
+U_s/y½, follows from U·∇ applied to the similarity forms (sigma.py's advection operator S(e a Q̃ − b Q̃′); the e a
+part is the material decay or growth along a path).
+
+| Flow | material rate (1/Q)DQ/Dt, in U_s/y½ | length (e) | time 1/ω (e) |
+|---|---|---|---|
+| plane jet | e S f(ξ) | +1 | +3/2 |
+| round jet | e S f(ξ) | +1 | +2 |
+| far plane wake, small deficit | 2 e S_w | +½ | +1 |
+| mixing layer | e (U/ΔU) δ′, with U/ΔU = (1+r)/(2(1−r)) on the centreline | +1 | +1 |
+
+In the wake, S_w is (U_∞/U_s) dy½/dx: U_∞ x⁻¹ in units U_s/y½ is U_∞ y½/(U_s x) = 2S_w.
+
+**Departure from the local root.** With a relaxation F = (Q_P − Q)/T, T = c_T/|∂U/∂y| (the shear time), the
+first-order departure is δ/Q_P ≈ −(rate) × c_T/|f′|.
+
+At the stress peak, with the measured S (plane jet 0.105; wake 0.060–0.105):
+
+| Quantity | plane jet, ξ 0.75 | wake, ξ 0.85 |
+|---|---|---|
+| relevant inputs | f 0.66, \|f′\| 0.68 | \|f′\| 0.71 |
+| length rate × T/c_T | 1 × 0.105 × 0.66/0.68 = 0.102 | 2 × ½ × (0.060–0.105)/0.71 = 0.085–0.148 |
+| time-scale rate × T/c_T (e = 3/2 jet, 1 wake) | 0.153 | 2 × 1 × (0.060–0.105)/0.71 = 0.168–0.294 |
+
+**Reading.**
+- **Length.** The departure is the same size in both flows. It is equal at S_w ≈ 0.072 and larger in the wake above
+  that. A lagged length shortens the wake as much as the jet, so it cannot raise S_wake/S_jet. That is the content of
+  D19's equal ages (0.54 against 0.55) and Result 41.
+- **Time scale.** The wake's departure (0.168–0.294) exceeds the jet's (0.153) across the whole wake band, so again
+  no lever in the right direction. [Corrected before sending: a first version of this table gave the wake the
+  length exponent.] Paper estimate only: A63 and A70 showed that the shape response amplifies or damps by factors of
+  2–3.
+- **Mixing layer.** It has e = +1 and U/ΔU = 2 at r = 0.6, so its material rate is 2δ′ in ΔU/δ units, comparable to
+  the wake's. It is shortened too, while the r = 0.6 row needs a longer length (D55 E1).
+
+So advection with local relaxation, the part bit-identical by (B1) alone, gives no jet/wake separation in the right
+direction, for either a length or a time scale. It also shortens the mixing layer, which needs the opposite.
+
+### 5. What remains, and the free constants
+
+Under (B1)+(B2) a transported scale can separate the jet from the wake only through:
+- (a) the departure diffusion D, whose effect depends on where the layer's edges lie relative to the stress; or
+- (b) edge (free-stream) conditions on Q.
+
+**k-ω's case.** The flagged wake/jet 1.03 has to come from (a) or (b), with its free-stream ω and cross-diffusion.
+That is consistent with k-ω's known free-stream sensitivity. R9 allows no measured turbulence input other than an
+inlet condition the row specifies, so (b) cannot be tuned per flow.
+
+**Free constants of a (B1)+(B2) member:**
+- c_T, the relaxation time in shear-time units;
+- σ_D, the departure diffusivity in units of ν_t;
+- the edge condition on δ (zero departure at the turbulent edge is the only parameter-free choice).
+
+The root Q_P carries the Principle's frozen constants (κ, A, p, q, c). Every parallel row is then bit-identical by §3.
+
+**Ruled-out forms this touches.**
+- Streamline relaxation of the length with an eddy-turnover time: a screen, ruled out. §4 shows why: equal ages.
+- Streamline lag of the stress: Results 14, 15, 41, 48 and 50.
+- Transported intensities and a carried length with walls as the only limiter on the round wake: Results 53, 54
+  and 62. A (B1)+(B2) member differs from these only through the departure diffusion and the edge condition (a, b).
+
+### 6. Prediction (paper; no screen)
+
+For a (B1)+(B2) member with D = 0 (advection plus relaxation only):
+- (P-a) as a length: S_wake/S_jet stays below 0.55 for every c_T ≥ 0 at first order;
+- (P-b) as a time scale: the same holds (wake departure ≥ jet departure).
+
+A decisive test of a member with D > 0 needs its own derivation of the edge behaviour, and is not written here.
+
+**Calibrated constants:** none. **New assumptions:** A78, relaxation to the Principle's root with the shear time.
+
+**SEEN:**
+- D19, Result 41 (head), D55–D61;
+- `sigma.py`'s similarity advection operator and exponents (_EXP);
+- `turbmom_scorecard_k.log` (the k-ω baseline).
+
+**Prior art:** a BEFORE check is requested through the coordinator.
+
+## D63 (2026-12-15). Diagnostic: is k-ω 2006's jet/wake ratio carried by edge cross-diffusion? Status: RUN. Prediction frozen at 0433608d, before the run. P1 FALSIFIED in direction: removing σ_d raises wake/jet from 1.03 to 2.73, it does not lower it. P2 and P3 hold. #79 as worded is refuted. The edge is the lever, but cross-diffusion works by suppressing a free-stream sensitivity that would otherwise make the wake three times too fast. An assumption test, not a law. Research session `claude/principle-jets-derivation`.
+
+### 1. What is tested
+
+**Ledger #79 (new):** k-ω 2006's wake/plane-jet ratio is carried by its edge cross-diffusion term,
+σ_d/ω · max(∇k·∇ω, 0), with σ_d = 1/8.
+
+Context:
+- The prior art (`transported_scale_hybrid_before.md`, N2 low) names cross-diffusion and f_β as the 1988→2006
+  changes.
+- D62 left the departure diffusion and the edge treatment as the only levers for a transported scale.
+
+**Diagnostic** (`validation/turbmom_d63_komega_edge.py`): the repository's verified Wilcox 2006 similarity solvers, all
+defaults, except:
+- (A) σ_d = 0;
+- (B) f_β = 1 (χ dropped; acts only on the round jet).
+
+Rows and grids:
+- plane jet, round jet and plane wake: `sigma.similarity`, n 1001/2001;
+- r = 0.6 mixing layer: `sigma.mixing_layer_sim`, n 2401/4801.
+
+The default k-ω similarity rows are flagged * on the scorecard (stop test not met), so convergence is reported per
+run.
+
+### 2. Frozen prediction
+
+- **P1 (σ_d = 0):** wake/plane jet falls below 0.55 on both grids, from the default ~1.03. The plane jet and the wake
+  move apart by more than 30% in their ratio. #79 is supported if P1 holds, and refuted if the ratio stays ≥ 0.55.
+- **P2 (f_β = 1):** plane jet, wake and mixing layer are unchanged to 4 digits (χ = 0 in planar flows). The round jet
+  rises by more than 15%, out of its band 0.086–0.102. Round/plane rises above 1.
+- **P3 (σ_d = 0, mixing layer):** S changes by more than 10%. Direction not predicted.
+
+**Uncertainties:**
+- the default rows are flagged unconverged, so a variant counts only if both grids agree within 2%;
+- measurement spread is not involved (model against model).
+
+### 3. Outcome
+
+Logs: `validation/turbmom_d63_komega_edge.log` (default and σ_d = 0) and `turbmom_d63_komega_fb1.log` (f_β = 1). The
+first script's 50-minute timeout cut off its f_β leg, so that leg was split out unchanged.
+
+| Variant | plane jet | round jet | plane wake | mixing layer r 0.6 | wake/jet | round/plane |
+|---|---|---|---|---|---|---|
+| default | 0.1069 / 0.1069 | 0.0913 / 0.0915 | 0.1103 / 0.1103 | 0.0686 / 0.0684 | 1.03 | 0.85 |
+| σ_d = 0 | 0.1229 / 0.1229 | 0.1400 / 0.1403 | 0.3350 / 0.3372 | 0.0865 / 0.0866 | 2.73–2.74 | 1.14 |
+| f_β = 1 | (unchanged by construction) | 0.1741 / 0.1744 | (unchanged) | (unchanged) | 1.03 | 1.63 |
+
+- Every similarity row keeps its * status: the stop test is not met, as on the scorecard, and the S drift over the
+  last 200 iterates is ≤ 5·10⁻⁵.
+- The two grids agree within 0.7% everywhere.
+- The mixing layers converge.
+
+**Against the frozen prediction:**
+- P1 (σ_d = 0 lowers wake/jet below 0.55) is **FALSIFIED**: wake/jet rises to 2.73–2.74.
+- P2 holds: the round jet rises 91%, out of its band.
+- P3 holds: the mixing layer changes by +26%.
+
+**Reading (#79).**
+- k-ω's jet/wake ratio is decided at the edge. Removing σ_d moves it by a factor of 2.7.
+- But cross-diffusion does not *raise* the wake relative to the jet. It cuts the wake 3× and the plane jet 13%. Without
+  it the wake spreads at 0.335, far above its band, as the 1988 model's 0.496 does in Yoder et al. Table 2.
+- So the 1.03 is a balance struck between the free-stream ω sensitivity, which lifts the wake far more than the jet,
+  and the cross-diffusion term that suppresses it. It is not a mechanism that supplies a jet/wake distinction from the
+  turbulence's own physics.
+- The round jet's pass rests entirely on f_β (0.174 without it).
+- For D62 this means:
+  - lever (b), the edge treatment, is real and strong;
+  - in k-ω it acts as a sensitivity that has to be cancelled, with a calibrated term (σ_d) and the similarity
+    solver's free-stream values (W_∞ = 10⁻⁴);
+  - a (B1)+(B2) member using it would inherit that free-stream dependence, which R9 does not allow as a tunable input.
+
+Not run: `verify_logs` on the edge script (about 45 minutes).
+
+## D64 (2026-12-15). A priori: if the edge sets the ratio, would the turbulent/non-turbulent interface (γ = 0.5) in place of the Principle's 1% edge give the needed length factors? Status: NEGATIVE (a priori, first order). The prediction (committed at 39a27700, before the computation) held: no single c serves the round jet, the wake and the mixing layer, because the mixing layer's interface lies too close to its centre. Data only, no solver. Research session `claude/principle-jets-derivation`.
+
+### 1. Question and data
+
+The question: does the Principle's free-shear length, with its edge reference changed from x_e = 1.118 × (1% point) to
+Y_e = c · y_γ50 (the interface's mean position) and one c, give the length factors each row needs (D55 E1)?
+
+**Interface data** (committed, `data/intermittency_free_shear`, Result 75), in units of the velocity half-width:
+
+| Flow | Source | y_γ50 (σ) |
+|---|---|---|
+| plane wake | Bisset, Hunt & Rogers 2002, unforced DNS (forced: 1.36, 0.66) | 1.58 (0.42) |
+| plane wake | LaRue & Libby (scalar half-width; a lower bound in velocity half-widths) | ≥ 1.28 |
+| round jet | Westerweel et al. 2009 | 1.99 (0.41) |
+| mixing layer | Wygnanski & Fiedler 1970; fronts from the U = ½ point (asymmetric) | −0.33 δ_ω and +0.60 δ_ω |
+| plane jet | Gutmark & Wygnanski 1976 (missing) | — |
+
+**Method (a priori, first order, A80).** The needed edge is the Principle's own edge times the needed factor:
+Y_needed = a_needed · x_e,P. With the length shape fixed this is first order (S ∝ Λ², D55 E1), and A63/A70 warn
+that shape response matters. The test is whether Y_needed / y_γ50 is one constant c across the rows.
+
+**Principle edges, read without a solver:**
+- plane jet: x_e = 1.86 (1% point 1.66, `turbmom_jet_profiles.log`);
+- round jet: x_e = 2.45 (1% point 2.19, same log);
+- wake: 1% point between 1.5 and 2.0 (D59 log: N goes from 0.0076 at ξ 1.5 to 0 at 2.0), so x_e = 1.68–2.24;
+- mixing layer: edges at ±1.118 × 0.928 δ_ω = ±1.04 δ_ω from the centre (erf profile, 1% points at erf = ±0.98).
+
+### 2. Prediction (before the computation)
+
+- **P1.** No single c serves the round jet, the wake and the r = 0.6 mixing layer. The mixing layer's γ = 0.5 fronts
+  lie close to its centre (mean 0.47 δ_ω against its velocity edges at 1.04 δ_ω), so it needs c at least 2× the
+  round jet's.
+- **P2.** If c is taken from the round jet, the plane jet's interface would need to sit at about 1.2–1.4 y½ to pass.
+  This is a prediction for the missing Gutmark–Wygnanski value. The wake would then have to lie at the low edge of
+  its band.
+
+### 3. The boundary layer
+
+The boundary layer is wall-owned (Result 50's rule: a layer with one wall belongs to it entirely). Its length still
+uses its edge through H(wall, edge) in the outer cap 1 − y/(c δ). So it is unchanged only if the interface edge
+replaces the 1% edge in the no-owning-wall branch alone (D57 §2's construction). A global change of the edge
+definition would change every boundary-layer row, including c's own calibration station.
+
+### 4. Outcome (`validation/turbmom_d64_interface_edge.py`, `.log`; data readings, first order under A80)
+
+| Row | Y_needed (y½; mixing layer in δ_ω) | y_γ50 | c needed |
+|---|---|---|---|
+| round jet | 2.04–2.22 | 1.99 | 1.03–1.12 |
+| plane wake (unforced and forced) | 1.56–2.75 | 1.36–1.58 | 0.99–2.02 |
+| mixing layer r 0.6 (fronts −0.333 and +0.604 δ_ω) | 1.06–1.43 | 0.33–0.60 | 1.75–4.30 |
+| plane jet | 1.38–1.45 | missing | — |
+
+- **The common c interval is EMPTY.** The round jet needs c 1.03–1.12 and the mixing layer at least 1.75. P1 holds.
+- **P2 holds as a conditional.** With c from the round jet, the plane jet's interface would have to sit at
+  1.24–1.41 y½. The wake interval (0.99–2.02) admits the round jet's c only at the wake band's low end.
+- **Reading.** The turbulent interface orders the flows differently from the length they need. The round jet's
+  front lies furthest out (1.99 y½). The mixing layer's lies close to its centre in velocity units, yet the mixing
+  layer needs the longest length (Result 75 found the same ordering for L_ν). An interface edge with one c does not
+  give the needed factors, at first order.
+
+**The boundary layer.** Unchanged only under the no-owning-wall construction (§3). The interface edge is a
+free-shear-only modification there.
+
+**Missing sources (not committed; open-access status as far as known):**
+- Plane-jet intermittency, the decisive missing row:
+  - Gutmark & Wygnanski 1976, JFM 73, 465, doi:10.1017/S0022112076001468 (not open);
+  - Bradbury 1965, JFM 23, 31 (not open);
+  - plane-jet TNTI DNS by Taveira & da Silva 2013/2014 (Phys. Fluids; open-access not verified);
+  - Stanley, Sarkar & Mellado 2002 (open copy, https://maeresearch.ucsd.edu/groups/cfdlab/cfdpapers/Stanley_etal_JFM_2002.pdf),
+    if it reports an interface or intermittency (not checked).
+- Round jet, a second source: Wygnanski & Fiedler 1969, JFM 38, 577 (not open).
+- Wake, a velocity-half-width interface: Wygnanski, Champagne & Marasli 1986 (owner's Drive); LaRue & Libby 1974,
+  Phys. Fluids 17, 1956 (not open).
+
+**Assumption A80 (ledger #80).** First-order mapping: needed edge = (needed factor) × (Principle edge) at fixed shape.
+
+## D65 (2026-12-15). Which assumption of the Principle's wall branch breaks under mild APG (x 1500–2300, β ≈ 1–2)? A priori, data only. Status: revision 1 (2026-12-15) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D65_derivation.md`). The attribution to #81 is WITHDRAWN, together with its "BROKEN" mark. What stands is narrower: evaluated on the measured state, the Principle's inner and middle l_P/l_m falls 10–29% below its ZPG value, growing with β; the outer is 13–14% long at m18n x 1500–1800; and over these 20 rows the C_f error has no x-trend in x 1500–2300 (r 0.00). The test was not blind (SEEN below). Data only; prediction committed at 32b5b2fb. Research session `claude/principle-jets-derivation`.
+
+### 1. Question
+
+Source: `reports/turbmom_ops/diagnostics/bl_family_r113.md`. The Principle under-predicts C_f by 5–8% in 14 Bobke
+APG rows at x 1500–2300, where S-A passes 11. The deficit vanishes in m18n at x 1500–2100 (β 2.6–4.3). It correlates
+with H and β (r ≈ 0.8). The question is which assumption breaks, named from the data before any candidate.
+
+### 2. The Principle's wall branch in a marched APG layer (exact reading of `sigma.march`, `geometry()`)
+
+    l = κ y D min(τ̂^p, 1 − y/Y),   D = 1 − exp(−y⁺ √τ̂/A),   Y = c δ₉₉,
+
+- τ̂ = τ_b/τ_w, with τ_b the momentum-balance stress from the previous station (convection and pressure gradient
+  included);
+- κ 0.401, A 25.2, p 0.639, c 1.118.
+
+Near the wall in APG, τ̂ > 1, so the minimum is the edge factor 1 − y/Y, and τ̂ acts there only through D. Further
+out, where τ̂^p falls below 1 − y/Y, the stress factor takes over.
+
+The assumptions in play:
+- **(W1)** the edge cap 1 − y/(c δ₉₉), with c calibrated on one ZPG station;
+- **(W2)** the stress factor τ̂^p with p from the channel;
+- **(W3)** the damping argument y⁺√τ̂/A;
+- **(W4)** the local equilibrium ν_t = l²|S|: no history, which is the inflow-recovery reading.
+
+### 3. Data test (`validation/turbmom_d65_apg_length.py`; no solver)
+
+- **Inputs:** from the Bobke LES profiles at the stations nearest x 1500, 1800, 2100 and 2300 (b1n, b2n, m13n, m16n,
+  m18n), and from the Schlatter ZPG DNS at matched Re_θ:
+  - the measured stress length l_m = √(−uv)/|dU/dy|;
+  - the Principle's l_P, evaluated on the measured state: τ̂ = (−uv + ν dU/dy)/τ_w from the data, y⁺, δ₉₉.
+- **Statistic:** the ratio R = l_P/l_m, averaged over the inner region (y⁺ 30 to η 0.1), the log/middle region
+  (η 0.1–0.3) and the outer region (η 0.3–0.7).
+- **Inflow-recovery test:** over the 20 APG rows at x ≥ 1500 (diagnostic table), the correlation of the C_f error
+  with x − 347 (distance from the inflow) against its correlation with β.
+
+### 4. Prediction (committed before the computation)
+
+- **P1 (local reading).** At the mild-APG stations (b1n, b2n, m13n; x 1500–2300) R in at least one region differs
+  from its ZPG value at matched Re_θ by ≥ 5%. That region names the broken assumption: inner → W3, middle → W1/W2
+  switch, outer → W1. At m18n x 1500–2100 (where C_f passes) the same region differs by less, or the departures of
+  two regions compensate.
+- **P2 (recovery reading).** If R matches the ZPG value within 3% in every region at mild APG, the deficit is not
+  in the local length, and W4 (history) is the candidate.
+- **P3.** Across the 20 rows at x ≥ 1500, |r(error, x)| < 0.4, while |r(error, β)| ≈ 0.8 as quoted. A recovery
+  reading would need the error to track x at least as well as β.
+
+Uncertainties:
+- l_m is ill-conditioned where dU/dy is small (near the edge), so η > 0.7 is excluded;
+- the LES stations are every 10th x station;
+- b2n's vv defect does not enter (uv and U only).
+
+### 5. Outcome (`validation/turbmom_d65_apg_length.py`, `.log`; data only)
+
+R = l_P/l_m, each APG value divided by the ZPG value at matched Re_θ (ZPG R: inner 0.81–0.85, middle 0.95–1.03,
+outer 1.22–1.30 at Re_θ 2000–4060):
+
+| Case (β at x 1500–2300) | inner, y⁺ 30–η 0.1 | middle, η 0.1–0.3 | outer, η 0.3–0.7 | C_f error (diagnostic) |
+|---|---|---|---|---|
+| b1n (0.96 → 0.67) | 0.88–0.90 | 0.87–0.89 | 1.02–1.03 | −8.1 to −5.2 |
+| m13n (1.09 → 0.77) | 0.85–0.88 | 0.84–0.85 | 0.99–1.03 | −7.6 to −6.6 |
+| b2n (2.07 → 1.10) | 0.80–0.83 | 0.83–0.88 | 1.01–1.06 | −7.0 to −4.9 |
+| m16n (2.36 → 0.98) | 0.79–0.80 | 0.80–0.83 | 1.03–1.07 | −7.0 to −4.6 |
+| m18n x 1500/1800 (4.25, 3.56) | 0.71 | 0.76–0.82 | 1.13–1.14 | −0.9, +0.4 |
+| m18n x 2100/2300 (2.54, 0.97) | 0.73–0.74 | 0.77–0.82 | 1.00, 0.96 | +1.0, −5.6 |
+
+Recovery test over the 20 rows at x ≥ 1500: r(error, x − 347) = +0.00; r(error, β) = +0.78; r(error, H) = +0.80.
+
+**Against the prediction.**
+- P1 holds. Inner and middle R fall 10–16% below the ZPG value at mild APG, and further, 18–29%, as β grows.
+- P2 (recovery) does not hold.
+- P3 holds: r with x is 0.00.
+
+**Reading.**
+- In APG the measured stress length rises above the ZPG shape in the inner and middle layer, and the rise grows with
+  β. The Principle's length cannot rise there. Its stress factor τ̂^p exceeds 1 wherever τ̂ > 1, which is where the
+  stress grows from the wall under APG, so the minimum with the edge cap (1 − y/Y ≤ 1) always selects the cap. In APG
+  the Principle reduces to the ZPG shape κ y D (1 − y/Y), and τ̂ acts only through D.
+- [Withdrawn in revision 1, §6: the cross-row correlation has the opposite sign.] That inner and middle shortfall is consistent in sign with the C_f under-prediction: less mixing near the wall.
+- [Withdrawn in revision 1, §6.] The C_f deficit vanishes at m18n x 1500–1800 because the outer region there has the opposite error. R is 1.13–1.14:
+  the Principle's outer length is too long, matching L4's measured outer shortening at β 2–3. The two errors
+  compensate. At m18n x 2300 the outer excess is gone (0.96) and the deficit returns (−5.6), as the reading requires.
+  [Withdrawn in revision 1.] This explains the non-monotone dependence on β.
+- **[Withdrawn in revision 1]** Named broken assumption (ledger #81): the composition min(τ̂^p, 1 − y/Y). Under APG it blocks the stress
+  factor W2 wherever τ̂ > 1, and leaves the outer edge cap W1 unshortened. Two errors of opposite sign, inner/middle
+  too short and outer too long at high β, sum to the observed C_f pattern.
+- At mild APG, τ̂^p in the inner/middle layer, about 1.1–1.3 for τ̂ 1.2–1.5, is of the size of the missing 12–16%. That
+  is a direction for a later candidate, not proposed here.
+
+**Scope and cautions.**
+- The test is a priori: l_P is evaluated on the measured state, not on the Principle's own solution.
+- R's absolute level in ZPG differs from 1 (inner 0.82–0.85, outer 1.22–1.30), so only ratios to ZPG are read.
+- The x = 600 rows (every model fails) are outside this test.
+- l_m is excluded above η 0.7.
+
+### 6. Revision 1 (judge report 1, UNSOUND): what is withdrawn, and why
+
+- **#81 is not isolated.** The cap binds in ZPG as well: in all three regions τ̂^p is never below 1 − η/c, in ZPG
+  exactly as in APG. So dividing by R_ZPG cancels the min composition. Inside the rule only D responds to APG. The
+  inner shortfall is equally consistent with a fixed κ, u_τ scaling, the cap shape or a missing stress factor. The
+  attribution to #81 and its "BROKEN" ledger mark are withdrawn.
+- **The frozen map was overridden.** P1 had frozen "inner → W3 (damping)". The inner region departs most, which under
+  that map names W3, not W1/W2. The text did not declare the switch.
+- **Causal direction.** Across the 20 rows, C_f error against R/R_ZPG gives r = −0.76 (inner) and −0.54 (middle). A
+  shorter a-priori inner length goes with a *better* C_f. The compensation story is contradicted at m18n x 2105:
+  outer 0.999, inner 0.739, C_f +0.95. It is withdrawn. So is the claim that the inner shortfall causes the deficit.
+- **Scope of "local".** It means only: no x-trend of the C_f error over x 1500–2300 (r 0.00; within cases r(error, x)
+  0.00 and r(error, β) 0.54; across rows x and β correlate at −0.48). Pressure-gradient history is not tested.
+- **No uncertainty on R.** No LES spread and no DNS-against-LES bias were attached. The mild-APG outer departures
+  (+0–7%) are within a plausible dataset bias.
+
+**SEEN (revision 1).** Committed before D65 and covering the same comparison on the same Bobke profiles:
+- `validation/turbmom_apg_damping_apriori_r81.log` (Result 81: the Principle's l_M/l_D 0.71–0.75 at y⁺ 50);
+- Result 73 (APG damping);
+- the edge-cap a-priori check (`edge_cap_apriori`);
+- D40 and D41 (outer length under APG);
+- the diagnostic `bl_family_r113.md` (C_f errors, and the β and H correlations quoted in P3).
+
+D65's P1 was therefore near-certain, and not blind.
+
+## D66 (2026-12-15). A wall-branch form that lets the length follow τ̂ where τ̂ > 1: exact bit-identity where τ̂ ≤ 1, and what it does to the outer layer under strong APG. Status: PAPER, with an a-priori data evaluation (revision 1: its premise, D65's #81 attribution, is withdrawn; form A and its a-priori region ratios stand as a data evaluation of a form, not as a fix of an identified cause). No solver; no screen. Research session `claude/principle-jets-derivation`.
+
+### 1. The form (no new constant)
+
+    l = κ y D · F_A,   F_A = max(τ̂, 1)^p · min( min(τ̂, 1)^p , 1 − y/Y ),
+
+- D, κ, A, p and Y = c δ₉₉ are the Principle's, unchanged.
+- Where the stress exceeds the wall stress, its factor multiplies the ZPG shape instead of competing with the edge
+  cap. The cap wins under APG and in ZPG alike (D65 rev 1). Its role as *the* broken assumption (#81) is withdrawn, so form
+  A is a data evaluation of one form, not a fix of an identified cause.
+
+### 2. Exact consequences
+
+- **(X1) Bit-identity where τ̂ ≤ 1.** Then max(τ̂, 1) = 1 exactly, and 1^p = 1.0 exactly in floating point. min(τ̂, 1)
+  = τ̂, so F_A = min(τ̂^p, 1 − y/Y) bit for bit. τ̂ ≤ 1 holds as follows:
+  - channel and pipe: τ̂ = 1 − y/h and (1 − y/R)·(…) ≤ 1;
+  - open channel: the same;
+  - plane Couette: τ̂ = 1 exactly;
+  - ZPG boundary layer: the committed Schlatter–Örlü DNS gives max τ/τ_w = 1.0000 over every profile
+    (`validation/turbmom_d66_apg_form.log`). In the marched solver τ̂ = τ_b/τ_w from the momentum balance has
+    dτ_b/dy = 0 at the wall and < 0 above it in ZPG. Bit-identity of the solved ZPG rows needs τ_b ≤ τ_w numerically at
+    every node, which is not proven here: round-off above 1 would change bits. This is the one place a check is owed.
+- **(X2) Not bit-identical: Couette–Poiseuille rows where the owning wall's stress grows into the owned region.**
+  There |τ| exceeds |τ_w,own| before the ownership boundary, so τ̂ > 1. Those rows (KKH CP cases, cpflow) change. The
+  parallel-row claim holds for channel, pipe, open channel and pure Couette only.
+- **(X3) Under APG** the inner length is multiplied by τ̂^p ≥ 1. The multiplier grows with τ̂ all the way to the
+  stress peak (η 0.35–0.45, τ_max/τ_w 1.6–4.4 in Bobke; part A of the log), and the edge cap still ends the length at Y.
+
+### 3. A-priori evaluation (on the measured state, as D65; `validation/turbmom_d66_apg_form.log`)
+
+R_A/R_ZPG per region (D65's ratio, with form A):
+
+| Case | inner | middle | outer |
+|---|---|---|---|
+| b1n, m13n (β ≈ 1) | 0.97–1.02 | 1.09–1.18 | 1.27–1.48 |
+| b2n, m16n (β 1–2.4) | 0.95–1.07 | 1.24–1.44 | 1.70–2.08 |
+| m18n | 0.96–1.09 | 1.42–1.73 | 2.05–2.77 |
+
+- **The inner region is fixed.** It was 0.71–0.90 and is now 0.95–1.09.
+- **The middle and outer regions overshoot**, by 9–73% and 27–177%, growing with β. Freeing the stress factor carries
+  it up to the stress peak, which in APG sits in the middle and outer layer.
+
+**The m18n outer compensation, explicitly.** Before, the m18n outer ratio was 1.13–1.14, which compensated the inner
+shortfall (0.71). After, the inner is about 1 and the outer is 2.4–2.8. The compensation is replaced by a large
+outer excess. Form A therefore removes the error that cancelled at m18n, but adds a much larger one of the other sign.
+
+### 4. Prediction (blind; the region ratios above are exact evaluations of the form on data, not of a solve)
+
+**Per APG row:**
+- **Direction:** C_f rises relative to the Principle's current value in all 20 APG rows at x ≥ 1500, since the inner
+  mixing grows in every row.
+- **Size:** not predicted. An in-sample linear sensitivity of the committed C_f errors to the region ratios is
+  printed in the log and rejected: collinear, with an inner coefficient of the wrong sign, and form A's ratios lie
+  2–3× outside the fitted range.
+- **Band:** each row's ±5% LES band.
+- **Expected outcome (qualitative, not a pass criterion):** mild-APG rows (b1n, m13n) move toward the band. Strong-APG
+  rows (m16n, m18n), whose outer ratio becomes 1.7–2.8, risk an over-prediction.
+
+**Exact:** channel, pipe, open channel and Couette bit-identical (X1). ZPG bit-identical subject to the owed
+round-off check. Couette–Poiseuille rows with τ̂ > 1 change (X2).
+
+### 5. Assumptions and constants
+
+- Constants: none new (p reused).
+- A82 (ledger #82): the stress factor multiplies the ZPG shape where τ̂ > 1 (form A).
+
+### 6. Reading
+
+- [Premise note, revision 1: D65's #81 attribution is withdrawn.] Form A raises the inner a-priori ratio toward the ZPG value. It cannot avoid the outer overshoot without a second ingredient
+  that stops the multiplier at the stress peak or shortens the outer cap under APG (L4).
+- D40 and D41 already rule out one outer-length constant across wall flows and a geometric outer length in APG.
+- A form that frees the inner length *and* holds the outer was not found without a new constant: for example, the
+  multiplier taken at a fixed η, or saturated where the cap binds by half.
+- Status: one constant short of a candidate. No candidate is proposed.
+
+## D67 (2026-12-15). Collapse test: is F_needed = l_m/(κ y D) one function of (τ̂, y/Y) across APG, ZPG and the channel? Status: §1–4 a-priori collapse test: NO COLLAPSE, as predicted (criterion frozen at f392bd44). §5, revision 1 (judge redirect): an a-posteriori diagnostic on the Principle's own solved marches; #83 supported as an assumption test (judge SOUND WITH LIMITS, `reports/turbmom_ops/judge/D65r1_D67r1_derivation.md`). At fixed (τ̂, y/Y) the needed factor rises monotonically with the pressure-gradient history descriptor (within-bin Spearman +1.00 in all 7 shared bins). β, H, the wall stress gradient and the y/Y of the stress peak share one rank order over the five cases, so the data cannot say which of them is the ingredient. The outer part depends on y/Y alone. §1–4 data only; §5 runs the Principle's own scored marches (no new law). Research session `claude/principle-jets-derivation`.
+
+### 1. Definitions
+
+- F_needed(y) = l_m/(κ y D), with l_m = √(−uv)/|dU/dy| and D = 1 − exp(−y⁺√τ̂/A) on the measured state.
+- τ̂ = (−uv + ν dU/dy)/τ_w and Y = 1.118 δ₉₉.
+- The Principle's own F is min(τ̂^p, 1 − y/Y).
+
+Sources and range:
+- Bobke LES: the five cases, all profile stations with 1500 ≤ x ≤ 2300;
+- Schlatter–Örlü ZPG DNS: Re_θ 1000–4060;
+- channel DNS: Hoyas–Jiménez Re_τ 550–2000, with y/Y = 0 (no edge) and τ̂ = 1 − y/h;
+- points with y⁺ ≥ 30 and η ≤ 0.7.
+
+### 2. Frozen collapse criterion
+
+- **Bins:** τ̂ in steps of 0.25, y/Y in steps of 0.05.
+- **Measure, per bin with at least 3 sources:**
+  - the between-source relative range (max − min)/mean of the source means (a source is a case or flow family);
+  - the within-source spread, the station-to-station std/mean within one case.
+- **Collapse** if the median between-source range ≤ 0.10, or ≤ 2× the median within-source spread. Otherwise no
+  collapse.
+- **If no collapse:** Spearman correlation of each source's mean residual (F_needed / bin mean, over shared bins) with
+  β, H, the τ̂ gradient at y⁺ 30, and the y/Y of the τ peak. The strongest names the missing ingredient.
+
+### 3. Prediction
+
+- **No collapse.** D65 showed opposite-signed departures at m18n (inner short, outer long) against mild APG at
+  overlapping τ̂. So (τ̂, y/Y) leaves a residual that orders with β, or with the y/Y of the stress peak.
+- **Expected ordering variable:** β (or H, which correlates with it at r ≈ 0.8 in these rows).
+
+### 4. Outcome (`validation/turbmom_d67_collapse.py`, `.log`)
+
+- **No collapse.** Bins shared by at least 3 sources: 7. The median between-source range is 0.152, against a median
+  within-source (station-to-station) spread of 0.020. The criterion (≤ 0.10 or ≤ 2× within) fails.
+- **Ordering.** In every one of the 7 shared bins, F_needed orders the APG cases b1n < m13n < b2n < m16n < m18n
+  (Spearman +1.00). An example at τ̂ 1.25–1.5, y/Y 0.05–0.10: 1.26, 1.29, 1.40, 1.43, 1.47.
+  - β, H, the wall-gradient of τ̂ and the y/Y of the τ peak all have exactly that rank order over the five cases (β
+    0.88, 0.97, 1.85, 1.91, 3.12; H 1.56–1.83; gradient ×10³ 4.0–16.2; peak y/Y 0.33–0.40). So the five cases cannot
+    tell them apart.
+  - At fixed (τ̂, y/Y), F_needed rises by about 15–20% from β ≈ 0.9 to β ≈ 3.1.
+  - The source-averaged residual over all bins (Spearman 0.37) is diluted by bins that hold different subsets; the
+    within-bin test is the frozen one.
+- **Surface shape, where it is defined.** Mean F_needed by y/Y, in three τ̂ groups:
+
+  | y/Y | τ̂ ≤ 1 | 1 < τ̂ ≤ 2 | τ̂ > 2 |
+  |---|---|---|---|
+  | 0.05 | 1.10 | 1.37 | 1.51 |
+  | 0.10 | 0.97 | 1.18 | 1.26 |
+  | 0.30 | 0.56 | 0.58 | 0.55 |
+  | 0.50 | 0.37 | 0.35 | 0.33 |
+  | 0.60 | 0.31 | 0.28 | 0.26 |
+
+  - **Inner (y/Y ≲ 0.15):** F_needed rises with τ̂, and at fixed τ̂ with β.
+  - **Outer (y/Y ≳ 0.25):** it is nearly a function of y/Y alone (the three groups agree within about 10%), and well
+    below the Principle's cap 1 − y/Y (0.35 against 0.55 at y/Y 0.5). It sits under it in ZPG too, so this part is a
+    common shape offset, not an APG effect.
+
+**Reading.**
+- The Principle's class (one F of τ̂ and y/Y) does not hold the APG inner layer. A second variable that orders with
+  the pressure-gradient history is needed.
+- The committed five cases rank β, H, the wall τ-gradient (p⁺-like) and the stress-peak position identically, so the
+  ingredient is named only as that family.
+- A data set that separates them would decide: for example, one APG case where β and H move apart along x, or the
+  Bobke m-cases at stations where β falls while H stays high (m18n near the domain end: β 2.56 → 0.93).
+- The outer shape is a single function of y/Y, independent of τ̂. That is consistent with D66: freeing the stress
+  factor must not reach the outer layer.
+
+**Assumptions:** none new (a data reading). It informs #81 and #82.
+
+### 5. Revision 1 (judge redirect after D65): an a-posteriori diagnostic. Prediction frozen in this commit, before the run.
+
+A-priori length errors do not predict C_f here (D65 rev 1: r −0.76, of the wrong sign). So D67 now compares the
+Principle's *own solved* APG marches with the LES. The marches are built exactly as the scorecard builds them:
+`scorecard._apg_inflow`, MODELS["principle"], FULL apg_dx 0.02, with profiles recorded at x 1500–2300.
+Script: `validation/turbmom_d67_aposteriori.py`.
+
+**Ledger #83 (tested).** The Principle's C_f deficit in mild APG (b1n, m13n, b2n; x 1500–2300) is produced in the
+solved inner/log layer (y⁺ < 0.2 δ⁺), not in the outer layer.
+
+**Frozen prediction (P-D67b).**
+- **(a)** In b1n and m13n, at least 60% of the solved-minus-LES U_e⁺ difference accumulates below η = 0.2 (inner plus
+  log). This is #83's claim.
+- **(b)** The solved −uv⁺ peak is below the LES peak in every mild-APG row.
+- **(c)** At m18n x 1500–1800 the U_e⁺ difference is smaller than in b1n/m13n, which is consistent with its passing
+  C_f.
+- **#83:** supported if (a) holds in ≥ 6 of the 8 b1n/m13n rows; refuted if it holds in ≤ 2.
+
+**Outcome (`validation/turbmom_d67_aposteriori.log`; the Principle's own marches at the scorecard's FULL dx 0.02).**
+
+These C_f errors are the dx 0.02 values. On the m16n and m18n rows they differ from the R113 F1 re-read at finer dx:
+m18n x 1500 is −5.4 here, against −0.85 re-read. So the m18n reading is resolution-sensitive and is not used for
+(c)'s pass or fail.
+
+| Rows | C_f error | ΔU_e⁺ (solved − LES) | inner, y⁺ < 30 | log, y⁺ 30 to η 0.2 | outer, η > 0.2 | −uv⁺ peak, solved / LES | l_m solved / LES (inner / middle / outer) |
+|---|---|---|---|---|---|---|---|
+| b1n 1500–2300 | −8.7 to −5.7% | +0.82 to +1.25 | +0.55 to +0.96 | +1.13 to +1.25 | −0.24 to −0.28 | 1.52–1.62 / 1.58–1.65 | 0.68–0.72 / 0.80–0.82 / 1.12 |
+| m13n 1500–2300 | −8.4 to −7.4% | +1.09 to +1.23 | +0.61 to +1.05 | +1.20 to +1.35 | −0.28 to +0.14 | 1.60–1.77 / 1.67–1.90 | 0.68–0.70 / 0.79–0.80 / 1.05–1.09 |
+| b2n, m16n | −8.7 to −6.0% | +0.93 to +1.39 | +1.0 to +1.8 | +1.3 to +1.8 | −0.4 to −1.2 | below LES by 7–11% | 0.63–0.72 / 0.75–0.83 / 1.10–1.16 |
+| m18n 1500–2300 | −8.3 to −2.8% | +0.49 to +1.38 | +1.5 to +2.7 | +1.8 to +2.2 | −1.0 to −2.8 | 3.01–3.80 / 3.52–4.31 | 0.56–0.58 / 0.72–0.78 / 1.08–1.23 |
+
+**Against the frozen prediction.**
+- **(a) holds in 8 of 8 b1n/m13n rows.** The inner and log layer accumulate more than the whole ΔU_e⁺ (outer ≤ 0.14).
+  #83 is SUPPORTED.
+- **(b) holds** in every row: the solved −uv⁺ peak is 2–25% below the LES.
+- **(c) is mixed.** m18n x 1500/1800 have ΔU_e⁺ 0.96/0.76, against 0.82–1.25 in b1n/m13n. It is not uniformly
+  smaller, and it is resolution-sensitive (above).
+
+**Mapping to C_f.**
+- The solved profile gains U⁺ in the inner and log layer: the solved inner l_m is 0.56–0.72 of the LES, and the
+  middle 0.72–0.83. That is what raises U_e⁺ and lowers C_f (C_f = 2/U_e⁺²).
+- The outer layer runs the other way: the solved l_m is 1.05–1.23 of the LES, so the solved wake is weaker and gives
+  back 0–2.8 units of U⁺. The give-back grows with β (m18n −1.0 to −2.8).
+- So in the Principle's own solution the inner/log shortfall and the outer excess partly cancel. The net C_f deficit
+  is smallest where the outer give-back is largest (m18n, at fine dx).
+- This a-posteriori picture agrees in direction with D65's a-priori ratios. Unlike the a-priori cross-row
+  correlation, it shows where ΔU⁺ comes from within each solved row.
+
+**What it does not show.**
+- Which assumption of the length rule makes the solved inner length short. As in D65 rev 1: κ, u_τ scaling, the cap
+  shape or a stress factor.
+- It is evidence for #83 (where the deficit is produced), not for #81.
+
+**Ledger #83:** supported (D67 rev 1, a posteriori).
+
+**Bookkeeping after judge report (D65r1 + D67r1, SOUND WITH LIMITS).**
+- **Finding 1, closed budget.** The regions in the table above end at the LES δ₉₉, so they sum to U⁺(δ₉₉), not to
+  U_e⁺. The log now adds the closing term U_e⁺ − U⁺(δ₉₉) per profile.
+  - The term is −0.58 to −1.08 (solved − LES) in every row.
+  - Closed to the edge, the outer (η 0.2 to the edge) is −0.84 to −0.97 (b1n), −0.82 to −1.02 (m13n), −1.46 to −2.00
+    (b2n, m16n) and −2.05 to −3.59 (m18n).
+  - The table's outer column and its "outer ≤ 0.14" are understated by 0.6–1.1 and withdrawn.
+  - (a) survives: inner + log is 1.7–2.4× ΔU_e⁺.
+- **Finding 2.** Every solved profile overshoots the imposed U_e: max u/U_e is 1.08–1.09 (b1n), 1.10–1.11 (m13n),
+  1.12–1.20 (b2n, m16n) and 1.20–1.24 (m18n). The cause is the inflow (D68).
+- **Finding 3.** Only b1n is dx-converged in inner + log. The m16n and m18n numbers and (c) are unconverged and are
+  not the scored (F1 re-read) solutions. The C_f errors quoted are the raw dx 0.02 values, not the scored V_f.
+- **Finding 7.** #83's criterion (a) was frozen on b1n and m13n only; b2n is not part of its evidence. (b): the solved
+  −uv⁺ peak is below the LES by 2–25%, and m16n:2100 by 12%.
+
+
+## D68 (2026-12-15). Diagnostic: does the APG inflow/edge treatment bias C_f? Status: RUN (prediction frozen at a7950dcd). #84 is REFUTED for the Principle: clipping the inflow over-speed raises its C_f by 1.2–2.1 points (b1n) and 2.5–7.2 points (m18n) at x 1500–2300, and removes most of its dx sensitivity. P1's predicted sign was wrong. S-A's clipped runs are dx-sensitive and unresolved. The x = 600 failure persists. The scorer is untouched. Research session `claude/principle-jets-derivation`.
+
+### 1. What is tested
+
+**Ledger #84 (new):** the scorecard's APG inflow and edge treatment does not bias C_f.
+
+- **Finding (D67 judge, finding 2).** `scorecard._apg_inflow` extends the LES inflow profile with
+  `np.interp(..., right=Ud[-1])` and sets only the last node to U_e. The LES profile above δ₉₉ rises to the domain-top
+  value of about 1.0, which is 1.045 U_e (b1n) and 1.089 U_e (m18n) at the inflow (x ≈ 347; U(δ₉₉) = 0.99 U_e).
+- **Why it matters.** The thin-layer march imposes a uniform outer stream U_e(x) and has no turbulence above the edge,
+  so it carries that over-speed downstream. The solved profiles reach max u/U_e of 1.08–1.24 (D67).
+- **The inviscid rise above the edge.** The LES's rise is an irrotational effect: ∂U/∂y = ∂V/∂x outside the layer.
+  The thin-layer equations, with ∂p/∂y = 0, cannot represent it.
+
+**Variant (ii), edge-consistent:** u_inflow = min(u_inflow, U_e(x₀)), with U_e the LES's own value that the march
+imposes as its free stream. This is the thin layer's own consistency condition: outside the layer, u = U_e. Below the
+point where the LES profile first reaches U_e nothing changes.
+
+**Runs.**
+- The Principle (scorecard sigma path, MODELS["principle"]) and S-A (scorecard's `bl.march` with closure "sa",
+  nu_inf 3) on b1n and m18n.
+- (i) as scored, (ii) clipped.
+- dx_frac 0.02 (FULL) and 0.01.
+- C_f error against the LES at x 600, 1500 and 2300.
+- Script: `validation/turbmom_d68_apg_inflow.py`. Local only; the scorer is untouched.
+
+### 2. Frozen prediction
+
+Mechanism expected for the Principle: the over-speed region keeps |u − U_e| above 1% far outside the layer. That
+pushes the Principle's edge Y = c × (1% point) out to several δ₉₉, weakens the cap 1 − y/Y and lengthens the outer
+mixing (the solved outer l_m is 1.05–1.23 of the LES in D67).
+
+- **P1, Principle.** Between (i) and (ii), C_f changes by ≥ 3 points at x 1500–2300 in both cases, with (ii) more
+  negative: the outer give-back shrinks.
+- **P2, S-A** (no edge in its length): |Δ C_f| ≤ 1.5 points at x 1500–2300.
+- **P3.** The x = 600 rows stay outside −5% for both models in (ii). The shared x = 600 failure is not caused by the
+  inflow over-speed.
+- **#84:** refuted if P1 holds (the edge treatment biases the Principle's C_f by ≥ 3 points); supported if every
+  |Δ| < 1.5 for both models.
+
+### 3. Outcome (`validation/turbmom_d68_apg_inflow.log`)
+
+C_f error (%) against the LES:
+
+| Case, inflow, dx | Principle x 600 / 1500 / 2300 | S-A x 600 / 1500 / 2300 |
+|---|---|---|
+| b1n scored 0.02 / 0.01 | −16.2 / −8.7 / −5.8; −15.7 / −8.0 / −5.2 | −16.0 / −4.3 / +0.0 (both dx identical) |
+| b1n clipped 0.02 / 0.01 | −15.1 / −6.6 / −4.0; −15.1 / −6.5 / −4.0 | −15.8 / −4.3 / −0.6; −16.1 / −5.5 / −2.1 |
+| m18n scored 0.02 / 0.01 | −21.2 / −5.1 / −8.8; −20.1 / −2.3 / −6.0 | −21.5 / −5.2 / −4.9 (both dx identical) |
+| m18n clipped 0.02 / 0.01 | −18.7 / +2.1 / −3.8; −18.7 / +2.5 / −3.5 | −20.7 / −4.6 / −6.3; −21.4 / −7.3 / −8.4 |
+
+**Against the frozen prediction.**
+- **P1 is FALSIFIED in sign.**
+  - Clipping *raises* the Principle's C_f.
+  - b1n changes by +1.5 to +2.1 (x 1500) and +1.2 to +1.7 (x 2300), below the predicted 3 points.
+  - m18n changes by +4.8 to +7.2 (x 1500) and +2.5 to +5.0 (x 2300).
+  - The predicted mechanism (an edge pushed out, a longer outer length, clipping making C_f more negative) has the
+    wrong sign. It is withdrawn.
+- **P2 is unresolved.**
+  - S-A's scored runs give identical values at both dx, which suggests its `bl.march` step does not follow dx_frac as
+    expected, or is already converged. Not checked.
+  - Its clipped runs change by up to 2.7 points between dx.
+  - |Δ| ≤ 1.5 holds at dx 0.02 except m18n x 2300 (−1.5), and fails at dx 0.01.
+- **P3 holds.** x = 600 stays at −15 to −21% for both models with the clipped inflow. The shared x = 600 failure is not
+  the over-speed.
+
+**Reading.**
+- **#84 is refuted for the Principle.** The scored inflow, with the LES's irrotational over-speed above δ₉₉ carried
+  into a uniform-U_e thin-layer march, lowers the Principle's C_f by 1.2–7 points at x 1500–2300.
+- **It also makes those rows dx-sensitive.** Scored b1n x 1500 changes 0.7 points between dx, and m18n x 1500 2.8.
+  Clipped, the changes are 0.04 and 0.34. This is the dx sensitivity that the R113 F1 re-reads and D67's judge found.
+- **With clipping**, the Principle's b1n x 2300 (−4.0) and m18n x 1500/2300 (+2.1 to +2.5; −3.5 to −3.8) are inside ±5%.
+  b1n x 1500 (−6.5) is still outside.
+- **The harness question.** The over-speed is a property of the harness's inflow, not of the closure. Whether the
+  scored APG rows should start from an edge-consistent profile is the coordinator's and owner's call; the scorer is
+  untouched here.
+- **S-A.** Its response must be resolved, in dx and in its edge-free length, before any comparison between models is
+  read from these rows.
+
+**Not run:** `verify_logs` on this script (about 30 minutes).
+
+### 4. Follow-up: the S-A anomaly, and which inflow is physically right (`validation/turbmom_d68b_inflow_checks.py`, `.log`)
+
+**Why scored S-A is identical at both dx.**
+- `bl.march` sets its step from the momentum thickness: dx = dx_frac · max(θ, 50) · 10.
+- θ is integrated over the whole solver domain (y up to 4·10⁵, about 77 δ₉₉). With the scored inflow's over-speed
+  carried across that domain, θ is negative: −15 703 (b1n) and −28 502 (m18n).
+- So the floor applies, and dx = 10 or 5 at dx_frac 0.02 or 0.01. That is about 0.002 δ₉₉, a step fine enough to be
+  converged, so the two dx give the same values. The scored S-A APG cells are effectively at a much finer step than
+  the rule intends.
+- With the clipped inflow θ = 657 and 722, so dx = 131–144 at dx_frac 0.02, the intended step. S-A is then not yet
+  converged at the scored dx_frac. At b1n x 1500 it gives −5.16, −5.60, −5.62 and −5.71% at dx_frac 0.02, 0.01,
+  0.0025 and 0.00125: converged to about 0.1 point only below 0.01.
+- The D68 table's S-A values at dx 0.02 are therefore under-resolved. Converged, clipped S-A at b1n x 1500 is about
+  −5.6 to −5.7%, against −4.3% scored: clipping *lowers* S-A's C_f by about 1.3 points.
+
+**The Principle's step is corrupted in the opposite direction.**
+- `sigma.march` uses dx = dx_frac · W, with W = 10 ∫|u − U_e| dy / max|u − U_e|.
+- The scored over-speed makes W 166 995 (b1n) and 280 875 (m18n), against 10 232 and 11 318 clipped. So
+  dx(0.02) = 3 340 to 5 618, about 0.65 to 1.0 δ₉₉ per step. That is why the scored Principle cells are dx-sensitive.
+- Clipped, the step is 205–226 (about 0.04 δ₉₉), and the Principle converges (D68 §3).
+
+**Which inflow is physically right above δ₉₉** (LES files):
+- **At the inflow (x ≈ 347):**
+  - the LES U/U_e is 0.990 at δ₉₉ (that is the definition: δ₉₉ is where U = 0.99 U_e);
+  - it is 1.004–1.009 from 1.5 to 5 δ₉₉, and 1.010–1.017 at 8 δ₉₉;
+  - it reaches 1.045 (b1n) or 1.088 (m18n) only at the domain top, 12–20 δ₉₉, where the LES's free-stream boundary
+    value of about 1.0 (its inflow velocity) holds.
+- **Downstream (x 1500–2300)**, as far as the extracted profiles reach (2–3.5 δ₉₉):
+  - b1n: U/U_e is 0.998–1.000 above δ₉₉;
+  - m18n: it falls below U_e, to 0.97 at 3 δ₉₉.
+- **So:**
+  - Bobke's U_e is the velocity at the outer edge of the layer, within 1% up to about 5 δ₉₉ at the inflow.
+  - The 1.045–1.089 is a domain-top value. `_apg_inflow`'s `right=Ud[-1]` extends it over a solver domain about 6×
+    taller than the LES's. That extension, not the LES profile, makes the over-speed the march carries.
+  - The file does not state how Bobke define U_e; the paper's diagnostic-plot edge (Vinuesa et al. 2016) is recalled
+    from memory and unverified. δ₉₉ is defined from it.
+
+**The two options.**
+- **(A) u ≤ U_e(x₀), with Bobke's U_e: recommended.**
+  - It matches the LES within 1% over the first 5 δ₉₉ at the inflow, and within 0.2% (b1n) downstream.
+  - It is the thin layer's own outer condition.
+  - It uses the same U_e that normalises the benchmark's C_f = 2u_τ²/U_e², and whose U_e dU_e/dx is the march's
+    pressure gradient.
+- **(B) U_e(x) set to the LES far-field velocity.**
+  - It would impose a free stream 4.5–9% above the LES's own edge velocity at the inflow, and above every downstream
+    profile (which sit at or below U_e above δ₉₉).
+  - Its U_e dU_e/dx would be the far field's, not the edge's.
+  - C_f against the benchmark would then need the edge U_e for normalisation anyway, a mismatch.
+  - The LES files do not support (B).
+
+**What a harness fix would need.**
+- The clipped inflow (A).
+- Two-dx checks per column, because the two marchers' step rules respond to the domain tail. With the scored inflow
+  their effective resolutions differ by a factor of about 300 (S-A dx 10, the Principle 3 340), so the current APG
+  column comparison between them is not like for like.
+- S-A needs dx_frac ≤ 0.01 with the clipped inflow.
+
+**verify_logs.** D63 `turbmom_d63_komega_edge.py`: OK (about 50 minutes). D68: running; its result follows.
+
