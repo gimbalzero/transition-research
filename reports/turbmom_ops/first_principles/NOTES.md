@@ -948,3 +948,16 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   - The cs0195 and cs015 passes will show how much κ is set by A7.
 - I/E = 0.064, against about 0.14 in measured log layers (−uv / 2k ≈ 1/7). The energy is also too large relative to the stress.
 - 00:21 UTC: the alt pass (helper; amplitude ×10, kernel width ×2) converged in 39 iterations to κ = 1.4707, against 1.4706 for the coarse pass: the same fixed point from two different starts (rule 5). fp63_kappa.log collects the κ values as runs arrive.
+
+## 2026-12-15 00:55 UTC: A6′ assumption test (fp66): the exponential memory makes the transfer about 5× too small
+
+- fp66_memory_diag.log was run at the frozen coarse fixed point, with R and μ held fixed. It tests ledger assumption A6′ (exponential memory at the asymptotic rate). It is a diagnostic, not evidence for any law.
+- The self-consistent response g(φ; s) of the 9.3 equation was solved without the exponential shortcut. Its rate rises from 0 at τ = 0 to η_∞ as τ → ∞, not η_∞ from the start.
+  - The half-life of g is 0.53-0.69 (in s = |k|τ). The exponential's half-life is 0.07-0.20, so the true memory lasts 3-7× longer.
+- θ_true / θ_exp over the 12288 quadrature triads: median 5.25, 5-95% range 3.5-7.6, noise-weighted mean 4.8.
+- A7 carries under 1% of η_∞ at this state. The sub-table viscosity is therefore not what sets the decorrelation rate; the cs runs will show whether it sets κ some other way.
+- Reading:
+  - A6′ is the leading named suspect for κ = 1.47. The frozen run decorrelates triads about 5× too fast, so it transfers and drains about 5× too little energy per unit of energy.
+  - A crude amplitude scaling (R ∝ θ-factor^-2) would lower I by about 25×. That is the size of the 14× excess, but it is NOT a prediction: θ, μ and R all move together at a new fixed point.
+- Next (roadmap step 2, option a): rival (a‴), the A6 closure with the self-consistent memory θ_kpq = ∫ g_k g_p g_q dτ and g from the scalar response equation in place of the exponential. Paper first (DERIV 9.8), then a judge DERIVATION review, then a freeze.
+- 00:51 UTC: the local fine3 copy died silently after iteration 1 (log last written 00:26, which overlaps the fp66 run). It was restarted at 00:52 with the same frozen arguments and code (no change in lra_t or fp62 since 1e1788b). The helper copies of fine and fine2 are still running.
