@@ -1,6 +1,6 @@
 """fp89 (DERIV_LRA_T 9.17 answers items 3 and 5, 9.18 answers): the sizes of A6‴ and A6″ on a solved state.
 Assumption tests, not evidence for any law.  Prints no kappa, stress integral, production or energy.
-STATE: an fp67 state (r, gtab); n is read from r; XMIN, XMAX (0.01, 30); NR, NPSI (96, 8, as fp67/fp81); Cs 0.256;
+STATE: an fp67 state (r, gtab; gGtab for a6); n is read from r; XMIN, XMAX (0.01, 30); NR, NPSI (96, 8, as fp67/fp81); Cs 0.256;
 A7 = SBP4 zero-flux, L Galerkin (the a5 settings).  TMAX5, NSTEP5 (20, 1000) as fp67.  NTAU (48): the tau quadrature
 of the triad (Gauss-Legendre in ln tau on [TAU_LO, TMAX5], TAU_LO 1e-6).  ANGLES: table angles to do (default all).
 Phase 1, per table angle j: opmem.operator_memory(keep=all) gives m, m^G and the reduced propagators rho(tau).
@@ -13,7 +13,8 @@ Phase 2, per table angle: the one-time transfer at k = e_theta with the fp67 alp
       E_m = diag e^{-i m_x U tau} (the advection phase, output side, as assemble.ModeCache), G_L linear in angle
       between table angles (G(-m) = G(m)^*) and in tau between steps.  Every member's leg is a function of (m, tau)
       alone, so the third moment is shared (9.18 answers item 3); phase 0 checks it.
-  damp = sum_t Gam_t R_k G_k(t)^+, F = noise + noise^+.  Metric (Reading A, 9.18 answers item 5): relative
+  damp = sum_t Gam_t Q_k(t)^+ (= Gam R G_k^+ when Q = G R; on an a6 state Q_k = m_k R_k), F = noise + noise^+.
+  Metric (Reading A, 9.18 answers item 5): relative
   W-weighted Frobenius differences of damp + damp^+ and of F, op against sc; threshold 10% each at every angle.
   Information: min eigenvalue of W^1/2 F_op W^1/2 over the max |eigenvalue| of W^1/2 F_sc W^1/2.
 Phase 0: the fp49-type energy residual of the operator triad (k = e_0.4, p = (0.6, -0.5)), physical tau nodes.
@@ -33,6 +34,7 @@ from lra_t.opmem import operator_memory
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.environ["STATE"]; d0 = np.load(STATE); r = d0["r"]; gtab = d0["gtab"]
+gGtab = d0["gGtab"] if "gGtab" in d0 else None     # a6 state (9.19): response legs carry m^G; sc and sn follow it
 Nt = r.shape[0]; n = r.shape[1] // 3
 XMIN, XMAX = float(os.environ.get("XMIN", 0.01)), float(os.environ.get("XMAX", 30.0))
 NR, NPSI, Cs = int(os.environ.get("NR", 96)), int(os.environ.get("NPSI", 8)), 0.256
@@ -98,8 +100,11 @@ class OpTables:
 
 
 def legs_scalar(mem, m, P, R, taus):
-    a = np.hypot(*m); gm = np.where(a * np.asarray(taus) < TAU5[-1], mem.leg(m, np.asarray(taus)), 0.0)
-    return gm[:, None, None] * P[None], gm[:, None, None] * R[None]
+    """(G, Q) legs: Q = m R; G = m P, or m^G P on an a6 state."""
+    a = np.hypot(*m); t = np.asarray(taus); cut = a * t < TAU5[-1]
+    gm = np.where(cut, mem.leg(m, t), 0.0)
+    gG = gm if gGtab is None else np.where(cut, MemTable(gGtab).leg(m, t), 0.0)
+    return gG[:, None, None] * P[None], gm[:, None, None] * R[None]
 
 
 def rates(modes, OT, mem, k, quad, kind):
@@ -108,18 +113,23 @@ def rates(modes, OT, mem, k, quad, kind):
     mode cache is emptied node by node (transfer_mem keeps every mode: about 2 GB at n48, 5.6 GB at n80)."""
     K = modes.mode(k); keep = set(modes._c); N = np.zeros((3 * n, 3 * n), complex); Dm = np.zeros_like(N)
     if kind == "op":
-        Gk = OT.G(k, K["P"], TQ)
+        Gk = OT.G(k, K["P"], TQ); Qk = Gk @ K["R"][None]
     elif kind == "sn":
-        Gk = legs_scalar(mem, k, K["P"], K["R"], TQ)[0]
+        Gk, Qk = legs_scalar(mem, k, K["P"], K["R"], TQ)
     for p, w in zip(*quad):
         p = (p[0], p[1]); q = (k[0] - p[0], k[1] - p[1])
         if kind == "sc":
-            th = mem.theta(k, p, q)
+            if gGtab is None:
+                thn = thd = {p: mem.theta(k, p, q), q: mem.theta(k, p, q)}
+            else:                  # memory.transfer_mem2: noise theta_k, damping theta_y (response at y)
+                mG, sg = MemTable(gGtab), mem.s; tr = lambda f: float(np.sum(0.5 * (f[1:] + f[:-1]) * np.diff(sg)))
+                lk, lp, lq = mem.leg(k, sg), mem.leg(p, sg), mem.leg(q, sg); tk = tr(mG.leg(k, sg) * lp * lq)
+                thn = {p: tk, q: tk}; thd = {p: tr(lk * lp * mG.leg(q, sg)), q: tr(lk * mG.leg(p, sg) * lq)}
             for x in (p, q):
                 y = (k[0] - x[0], k[1] - x[1]); A, B = modes.mode(x), modes.mode(y)
                 nz, gm = triad_ops(n, K["D"], K["P"], K["P"][None], A["D"], A["R"][None], B["D"], B["P"], B["P"][None],
-                                   B["R"][None], np.array([w * th]))
-                N += nz; Dm += gm[0] @ K["R"]
+                                   B["R"][None], np.array([w]))
+                N += thn[x] * nz; Dm += thd[x] * gm[0] @ K["R"]
         else:
             legs = {}
             for x in (p, q):
@@ -132,7 +142,7 @@ def rates(modes, OT, mem, k, quad, kind):
                 A, B = modes.mode(x), modes.mode(y)
                 nz, Gam = triad_ops(n, K["D"], K["P"], Gk, A["D"], legs[x][1], B["D"], B["P"], legs[y][0], legs[y][1],
                                     w * WQ)
-                N += nz; Dm += np.einsum("tab,tcb->ac", Gam @ K["R"][None], Gk.conj())
+                N += nz; Dm += np.einsum("tab,tcb->ac", Gam, Qk.conj())     # damp = sum_t Gam_t Q_k(t)^+
         for key in set(modes._c) - keep:
             del modes._c[key]
     return N, Dm
@@ -163,13 +173,13 @@ def energy_check(kind="op"):
     for out, x, y in ((k, p, q), (k, q, p), (p, k, neg(q)), (p, neg(q), k), (q, k, neg(p)), (q, neg(p), k)):
         O, A, B = modes.mode(out), modes.mode(x), modes.mode(y)
         if kind == "op":
-            Go, Gx, Gy = OT.G(out, O["P"], TQ), OT.G(x, A["P"], TQ), OT.G(y, B["P"], TQ)
+            Go, Gx, Gy = OT.G(out, O["P"], TQ), OT.G(x, A["P"], TQ), OT.G(y, B["P"], TQ); Qo = Go @ O["R"][None]
             Qx, Qy = Gx @ A["R"][None], Gy @ B["R"][None]
         else:
-            Go = legs_scalar(mem, out, O["P"], O["R"], TQ)[0]; Gx, Qx = legs_scalar(mem, x, A["P"], A["R"], TQ)
+            Go, Qo = legs_scalar(mem, out, O["P"], O["R"], TQ); Gx, Qx = legs_scalar(mem, x, A["P"], A["R"], TQ)
             Gy, Qy = legs_scalar(mem, y, B["P"], B["R"], TQ)
         nz, Gam = triad_ops(n, O["D"], O["P"], Go, A["D"], Qx, B["D"], B["P"], Gy, Qy, WQ)
-        T = nz + np.einsum("tab,tcb->ac", Gam @ O["R"][None], Go.conj())
+        T = nz + np.einsum("tab,tcb->ac", Gam, Qo.conj())
         tot += np.real(np.sum(Wd * np.diag(T + T.conj().T))); mag += np.sum(Wd * np.abs(np.diag(T)))
     return tot / mag
 
