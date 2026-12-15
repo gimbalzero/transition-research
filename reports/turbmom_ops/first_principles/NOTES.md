@@ -1199,3 +1199,17 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   by 6-19%, above 10% at four of the five distinct angles.
 - If the same holds on the a⁵ state (measured there by fp89 phase 1), a⁵ needs two memories: m for the correlation and
   m^G for the response. That is a paper change to 9.17 before any freeze. It is not acted on until the a⁵ state is in.
+
+## 06:02 UTC: fp90, the three-weight energy identity (9.19 answers item 2; the check the judge said was owed)
+- Setup: Q = m R, G = m^G P with m^G = m^0.7 (so Q ≠ G R). One triad, six ordered rates, 48 physical τ nodes. Each
+  response component is switched on alone, then all together. The background is the n32 a‴ smoke, interpolated to the
+  grid as in fp81.
+- Residual / scale for k-, p- and q-response and for all three together:
+  - n32: −1.0e-3, +7.2e-4, +6.0e-5, −9.7e-4;
+  - n48: +9.5e-4, +1.4e-3, +1.5e-3, +4.0e-3;
+  - n64: +4.1e-4, +7.4e-4, +5.6e-4, +1.7e-3.
+- The single-memory closure (GAM 1) gives the same numbers to two digits: n48 total +4.1e-3, n64 +1.7e-3 (logs _gam1).
+- Reading: each component conserves energy to the closure's existing spatial residual, which falls from n48 to n64. The
+  three-weight assignment adds no error of its own. The judge's owed numerical check is done.
+- The grid residual itself (about 2e-3 at n64) belongs to the wall closure, single or two memories alike. It is named
+  here and not chased now.
