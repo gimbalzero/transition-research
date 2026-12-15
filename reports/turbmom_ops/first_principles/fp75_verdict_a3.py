@@ -20,7 +20,7 @@ def valid(tag):
     L = open(f).read().splitlines(); its = [l for l in L if l.startswith("it ")]; steps = [l for l in L if "g solve" in l]
     if not its or not steps:
         return False, "no iterations"
-    m = re.search(r"dr ([\d.e+-]+) maxRe\(B\) ([\d.e+-]+) min eig ([\d.e+-]+) T/noise ([\d.e+-]+)", its[-1])
+    m = re.search(r"dr ([\d.e+-]+) maxRe\(B\) ([\d.e+-]+) min eig ([\d.e+-]+) (?:E [\d.e+-]+ )?T/noise ([\d.e+-]+)", its[-1])
     dr, b, me, tn = (float(x) for x in m.groups())
     gc = float(re.search(r"change ([\d.e+-]+)\)", steps[-1]).group(1)); gs = float(re.search(r"g at s_max ([\d.e+-]+)", steps[-1]).group(1))
     ok = dr < 1e-3 and b < 0 and me >= -1e-8 and -0.05 <= tn <= 0.01 and gc < 1e-8 and gs < 1e-6
@@ -36,14 +36,13 @@ def kappa(tag, n, xmin, xmax, Cs):
 K, V = {}, {}
 for tag in RUNS:
     tags = [tag] if tag != "fine" else ["fine", "fine2", "fine3"]
-    for t in tags:
+    V[tag] = False
+    for t in tags:                      # every copy is shown; the first valid one is used (as fp65)
         ok, why = valid(t); print(f"rule 1 {t}: {'VALID' if ok else 'UNCONVERGED/absent'} ({why})")
         if ok:
-            V[tag] = True; K[tag] = kappa(t, *RUNS[tag]); break
-    else:
-        V[tag] = False
-for t, k in K.items():
-    print(f"kappa {t}: {k:.4f}")
+            k = kappa(t, *RUNS[tag]); print(f"   kappa {t}: {k:.4f}")
+            if not V[tag]:
+                V[tag] = True; K[tag] = k
 inside = lambda x: LO <= x <= HI
 if not (V["coarse"] and V["fine"]):
     head = "UNCONVERGED (rule 6: coarse or fine invalid)"
@@ -67,6 +66,8 @@ if head in ("PASS", "INCONCLUSIVE (edge)"):
             if rule.startswith("5"):
                 if rel > 0.02:
                     head = "INCONCLUSIVE"; print(f"rule 5: alt differs by {rel:.2%} -> INCONCLUSIVE (multiple fixed points)")
+                elif not inside(K[t]):
+                    head = "INCONCLUSIVE"; print("rule 5/7: alt point value outside the band -> INCONCLUSIVE")
             elif not inside(K[t]):
                 head = "INCONCLUSIVE"; print(f"rule {rule}: {t} outside the band -> INCONCLUSIVE")
             elif rel > 0.02:

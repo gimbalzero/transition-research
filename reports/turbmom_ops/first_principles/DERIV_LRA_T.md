@@ -928,3 +928,32 @@ rules.
 - a constant-free result if A7-dependent;
 - uniqueness;
 - a pipe-versus-channel distinction.
+
+**9.11 corrections after the judge re-review (judge/lra_t_9_11_rereview.md; 2026-12-15).** These supersede the
+statements above where they differ.
+- **A6 size (findings 1 and 7).**
+  - From the fp72 logs at τ = 0.25, m/g − 1 is −4.3% to −12.1% with the shear weight, and −4.9% to −13.3% without it.
+    It is not 5-9%; at φ = π/2 it already exceeds 10%.
+  - The value comes from the a″ R, on a trajectory that diverges at a rate of about 20 per unit s. It is not a clean
+    measure.
+  - The a‴-state measurement named in F5 was not done.
+  - A6 is defined with Q = g R in the label frame of the particle at y. The cancellation of 9.9 F2 is exact only for
+    y″ = y; differential advection between y and y″ is part of A6.
+- **Uncertainty (finding 2).** The prediction uncertainty is not estimated for A1, A2′ and A6.
+  - A1 and A2′ have no fuller version that can be solved here: the next order in X and the non-Gaussian corrections
+    are not derived.
+  - A6's fuller version is ill-posed (9.10).
+- **A7′ (finding 6).** The 0.2-0.4% is the asymptotic share of η only. It is not the size of A7′: A7 dominates η at
+  small s.
+- **Gate change (finding 3).**
+  - The A6 gate written in 9.9 F5 (c7564f7: above 10% means not frozen, A6 to paper) was replaced in 9.10 after fp72
+    printed "A6 NOT within 10%".
+  - The lessons.md clause that allows this was written by the author at that point, without the owner's approval.
+  - The "positive energy-weighted decay" of 9.10 is an observation at the states computed, not an exact property
+    (some a_k(q) < 0, Σb < 0).
+  - Whether the growing directions are physical is open. If they are, A6 hides real physics.
+- **SEEN additions (finding 4).**
+  - The coarse and ximin003 outcomes are settled by the committed smoke states, which are deterministic duplicates of
+    the frozen runs (the ximin003 smoke header does not record the thread settings).
+  - ρ_W fixes the ximin003 move at about −3.7% in κ.
+  - May not claim: that those two runs are post-freeze predictions.
