@@ -32,3 +32,10 @@ read, and could change this: Gotoh, Kaneda & Bekki 1988 and Kitamura 2020 in ful
 - The application to the wall-grid log layer: N2.
 - The ratio diagnostic: N2.
 - Depth shallow, confidence medium.
+
+## Correction (follow-up by the same agent, 2026-12-15)
+The K = 2.47 row is the distant-interaction algorithm (DSTA) with the LRA θ, not the LRA triad memory. Its θ is the
+per-mode θ(q) = ∫ G² ds (eq. 7, p. 233), and the paper attributes the difference from 1.72 to the DSTA's
+extrapolation, not to θ (pp. 238-239). The MLRA of Gotoh, Kaneda & Bekki 1988 keeps the full LRA triad structure. It
+is equivalent to the LRA in steady turbulence (GRH 1992, p. 142), which is consistent with K_o ≈ 1.72. The "Known
+factors" line above should read "DSTA with the LRA θ gives K = 2.47".
