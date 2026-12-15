@@ -1047,3 +1047,8 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   - The A7 block injects energy at ξ_min at a rate ∝ 1/ξ_min.
   - The zero-flux (SBP) form removes all growth.
 - G7 is in every a″/a‴ solve. The 9.13 freeze is held until the S1 edge growth is checked for the same cause.
+
+## 2026-12-15: S1 growth is mostly edge (∝ 1/ξ_min) plus one interior direction (fp78: INTERIOR by rule)
+- The next paper step is the zero-flux form of S1 from its energy identity. The interior direction is a separate
+  question.
+- The 9.13 freeze stays on hold.

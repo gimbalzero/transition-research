@@ -1211,3 +1211,20 @@ bottom in the A7 operator (fp77, decision rule committed before the run).**
   - Owed next: whether the S1 edge growth (fp74/fp76: +6 to +12 at ξ 0.01-0.013) is the same kind of boundary flux.
     If it is, zero-flux forms of G7 and S1 may make the operator response well-posed. A6 would then be measurable,
     and the owner's override would not be needed.
+
+**9.12 step 4b (03:23 UTC): S1 growth: INTERIOR by the stated rule, but mostly edge (fp78, rule committed before the
+run).**
+- The dominant positive eigenvalues of S1(∞) (a‴ weights, both smoke states) are edge-localised:
+  - 85-89% of |v| lies below 3 ξ_min;
+  - the size is +9.0 to +12.0 at ξ_min = 0.01 and +29 to +38 at 0.003, a ratio of 3.14 against 3.33 for 1/ξ_min.
+  - This is the fp77 signature.
+- One smaller eigenvalue is interior: +1.985, peaked at ξ = 0.835 with 4% below 3 ξ_min, at ξ_min = 0.003 and
+  θ = π/2. There is none above 0.5 at ξ_min = 0.01. The rule gives INTERIOR whenever any such direction exists, so
+  the verdict is INTERIOR.
+- The zero-flux G7 lowers max Re of L + G7 + S1(∞) only from +12-38 to +7-32, so S1's own edge term dominates.
+- **Reading.** There are two separate defects or effects.
+  - (i) S1 has an edge growth of the same 1/ξ_min type as A7. Its zero-flux discretisation must be derived from the
+    energy form of S1 (boundary terms of D_a D_b Lap⁻¹ D_i D_j at ξ_min).
+  - (ii) An interior growing direction exists at one state. Backscatter or interior numerics is open; at the a″
+    coarse state fp76 found a similar one (+1.1 at ξ 1.04, grid-scale share 0.32).
+- The 9.13 freeze stays on hold.
