@@ -1088,7 +1088,7 @@ Each item gets an exact property, a rule written first, and a run of at most abo
 | 2 | S1, lower edge | no growth under refinement | fp80: vanishes at n ≥ 48 (interpolated R) |
 | 3 | S1, interior direction | +2.0 at ξ ≈ 0.84 (fp78, ξ_min 0.003): physical backscatter or numerics? converges with n? | open |
 | 4 | Leray projector P (smooth, weighted) at the edges | W-self-adjoint (an orthogonal projector in the energy norm), P² = P | open |
-| 5 | L at the top edge ξ_max and the window top | the energy form of L is pure lift-up (∫ Re f* L f = −Re ∫ (1/ξ) f_u* f_v), with no edge residue | open |
+| 5 | L energy form | it is pure lift-up (∫ Re f* L f = −Re ∫ (1/ξ) f_u* f_v), with no edge residue | fp83: DEFECT by rule (minor). The residue is 0.77% → 0.47% → 0.34% of the lift-up form at n = 32/48/64 for θ ≠ π/2 (zero at θ = π/2), at the lower edge (ξ 0.013-0.017), converging slowly (~ n^-1.2). Advection is exact (1e-15). L alone does not grow (fp77). The source is the collocation pressure projector at the edge; owed: use the W-orthogonal smooth projector in L |
 | 6 | transfer T and noise F at both edges | each triad conserves energy on the refined grid; T/noise is a resolution check | open |
 | 7 | A6Modes background at |q| ≠ 1 (below = "zero", tail above) | modes scaled outside the window: the energy share lost, against refinement | open |
 | 8 | Lyapunov fixed point at n = 32 vs 48 | the fixed point itself converges in n (a κ-free quantity, e.g. a normalised energy profile shape) | open |
