@@ -4,7 +4,7 @@ Read this to resume the research from where it stands. The parent session update
 
 **Current state: read [HANDOVER.md](HANDOVER.md) first (2026-12-13).** The sections below are the running log; the opening sections date from 2026-12-10 and are superseded where they differ.
 
-## LRA-T checkpoint, 2026-12-15 05:45 UTC (overnight; owner away until ~12:00 UTC; supersedes the 04:36 one below)
+## LRA-T checkpoint, 2026-12-15 05:28 UTC (overnight; owner away until ~12:00 UTC; supersedes the 04:36 one below)
 - **A6 screen (step 5′).** Bounded on the refined edge. ∫m/∫g is 1.09-1.37 at n48 and 1.12-1.38 at n64; time step
   converged (s4000 = s8000; s1000 = s4000). The grid fails 2% (3.0% at φ = 0), so the rule runs n80 once. It is running
   here through tools/run_resumable.sh; relaunch with the command in NOTES.md after any restart.
