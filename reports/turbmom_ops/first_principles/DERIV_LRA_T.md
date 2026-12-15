@@ -1246,3 +1246,22 @@ run).**
   - the A6 gate against the operator response, which may then be well-posed;
   - the interior S1 direction (fp78) checked;
   - then a freeze, with every 9.13 finding answered and no κ of an a⁗ state seen before it.
+
+**9.12 step 4c (paper): the continuum energy identity of S1 has no outer boundary term.**
+- From 8.5 Step 3, (S1 f)_a(y) = −Σ ⟨X_b(y) ∂_b ∂_a δp(y)⟩. Here δp(y) = ∫ G_N(y, z) ∂_i ∂_j [u_i f_j](z) dz, with G_N
+  the Neumann Green's function of the window closed at ξ_min.
+- Write Φ_b(y, z) = ∂ᶻ_i ∂ᶻ_j [C_bi(y, z) f_j(z)]. The energy form is
+  E = ∫ dy f_a*(y) (S1 f)_a(y) ∝ ∫∫ f_a* (∂ʸ_a ∂ʸ_b G_N) Φ_b.
+- [EXACT] With ∂_a f_a = 0, f_a* ∂_a(·) = ∂_a(f_a* ·). The y-integral of the total derivative leaves only
+  −f_y*(ξ_min)(·)(ξ_min), which is zero because f_y(ξ_min) = 0 (the Leray wall row).
+  - So E = −∫∫ f_a* (∂_b G_N) ∂ʸ_a Φ_b. The outer derivative moves onto X_b(y) through C, and in the continuum there
+    is no boundary term from it.
+- So, unlike A7, the continuous S1 on the closed window has no outer boundary flux. The discrete edge growth is
+  instead very sensitive to the edge stencil: fp79 gives 8 to 2500 across stencils that all approximate the same
+  continuum operator. That sensitivity points to an unresolved or ill-conditioned edge, not to a missing boundary
+  condition.
+- **Next test (to be stated with its rule before running): edge resolution.** Refine the grid near ξ_min only, at a
+  fixed window and a fixed background state (R interpolated in s), and watch whether the edge eigenvalue of S1
+  converges or grows.
+  - If it grows, the edge growth is numerical, and a resolved edge treatment is owed.
+  - If it converges, it is a property of the closed-window S1, the A1 reading.
