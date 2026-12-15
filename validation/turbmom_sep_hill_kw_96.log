@@ -1,0 +1,7 @@
+R114 cell hill_kw_96: periodic hill, k-w 2006, 96x64 algebraic grid, rans2d_curv; start: final state of cell hill_sa_96
+grid 96x64  value x_reat/H 7.5269  x_sep/H 0.2424
+wall-shear zeros x/H: 0.242 7.527
+U_b 1.000003  body force 0.008363  body-force loop ended on its own test: yes
+first-cell y1+ on the lower wall: max 1.344  median 0.438
+status: ok  iters 3058  final dvel 1.4e-09  dturb 9.4e-09
+stop test met: yes
