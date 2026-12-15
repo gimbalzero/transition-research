@@ -8,6 +8,8 @@ description: Known errors and their fixes in this project (environment, solvers,
 |---|---|---|
 | `ModuleNotFoundError: scipy` after a restart | container restart dropped packages | `turbmom-env-setup` step 1 |
 | Tests or solves very slow | multithreaded BLAS on small matrices | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1` |
+| A long run is gone after a restart or an idle spell | container restart kills processes (files survive) | `tools/run_resumable.sh` with the same arguments: it resumes exactly from the checkpoint (orchestration.md, "Long runs resume") |
+| Launcher says `alive` but nothing progresses | the pid is a zombie, or the run hung after a worker was OOM-killed | the launcher treats zombies as dead; for a hang, kill the run's process group (`kill -- -PID`) and call the launcher again; lower NWORK |
 | verify_logs DIFF on a wall-jet number (e.g. edge/y1/2 1.33 vs 1.75) | march not step-converged, so the number depends on the machine (Result 53) | report two step sizes; do not count unconverged rows |
 | verify_logs DIFF, same numbers but different line count | log format changed, not the science | regenerate the log and say so in the commit |
 | Plan-index merge conflict | parallel sessions each added a line | sessions no longer edit the index; the parent keeps all lines sorted |

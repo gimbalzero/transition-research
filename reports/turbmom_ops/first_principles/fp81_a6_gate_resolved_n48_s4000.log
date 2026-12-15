@@ -1,4 +1,4 @@
-# diagnostic, commit eb50d541b0fc94bf9529dd3a48018468fb75d8c2: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 N=48 NSTEP=4000 TMAX=20 NWORK=4 python fp81_a6_gate_resolved.py > fp81_a6_gate_resolved_n48_s4000.log 2>&1
+# fp81 N=48 NSTEP=4000 TMAX=20 NWORK=4, run locally 04:43-04:56 UTC from the working tree at b14015d (fp81 identical to eb50d54); cmd: N=48 NSTEP=4000 TMAX=20 NWORK=4 python fp81_a6_gate_resolved.py
 N=48 NSTEP=4000 TMAX=20 G7=zero-flux SHEARW=1; state smoke_a3_coarse.npz (n0 32, interpolated); a''' g solve 29 its (change 9.0e-10), g(s_max) 0.0e+00
 phi 0.000: m at tau 0.25, 0.5, 1, 2: [0.984 0.949 0.845 0.596]  g: [0.984 0.948 0.842 0.581]  max m 1.000  m(20) +0.000  int m / int g 1.087  half-life m 2.420 g 2.326
 phi 0.393: m at tau 0.25, 0.5, 1, 2: [0.986 0.953 0.854 0.612]  g: [0.984 0.949 0.845 0.587]  max m 1.000  m(20) +0.000  int m / int g 1.109  half-life m 2.500 g 2.326

@@ -1,0 +1,21 @@
+# run_resumable.sh + checkpoint checks, 2026-12-15 04:57-05:05 UTC (simulated container restart = kill -9 of the run's process group)
+## fp67 (a⁗ options, n 24, NT 4, NPSI 4, 4 its): straight vs launcher, killed after it 2 checkpoint, relaunched
+launcher calls: fresh / killed / resume / alive / finished exit 0
+max|r diff| 0.0 max|gtab diff| 0.0; it lines identical
+it  0: dr 4.09e-01 maxRe(B) -4.99e-01 min eig -6.0e-16 T/noise +0.0461 sink/noise +0.0000 
+it  1: dr 1.92e-01 maxRe(B) -5.65e-01 min eig -5.9e-16 T/noise +0.0349 sink/noise -0.0074 
+resumed from r_ckpt.npz at it 2
+it  2: dr 1.14e-01 maxRe(B) -5.87e-01 min eig -4.9e-16 T/noise +0.0246 sink/noise -0.0083 
+it  3: dr 8.50e-02 maxRe(B) -5.84e-01 min eig -5.0e-16 T/noise +0.0174 sink/noise -0.0088 
+DONE exit 0
+## fp81 (N 32, NSTEP 100, TMAX 2, NWORK 2): killed with 3 of 8 angles saved, relaunched
+resumed: angles [0, 1, 2] loaded from dir
+DONE exit 0
+phi and summary lines identical to the uninterrupted run (fp81_stream_check_n32.log)
+## fp62 (a″ solver; n 20, NT 4, NPSI 4, AAM 6): 4 its straight vs 2 + RESUME to 4
+max|r diff| 0.0 max|mu diff| 0.0
+a.log:4
+b.log:4
+resumed from b_ckpt.npz at it 2
+
+[exited with code 0]

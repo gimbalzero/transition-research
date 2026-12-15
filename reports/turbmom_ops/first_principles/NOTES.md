@@ -1099,3 +1099,39 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   are bit-identical (max difference 0.0) and the iteration lines match.
 - So a frozen a⁗ run may resume after a container restart with no change to its result. This is to be stated in the
   a⁗ freeze; it does not apply to the a″ runs (fp62).
+
+- 2026-12-15 04:38 UTC, fp88 (A7′ size, 9.13 finding 6). Fuller version: the sub-table bands respond with their own
+  Kolmogorov memory. Result: θ is 0.5-2.3% too small under A7′ (τ_c bracketed ×3), and ∫g is 0.2-0.9% too small.
+  So A7′ stays declared with this size; it is under the 10% threshold. To be repeated on the a⁗ n48 smoke state
+  before the freeze. Logs: fp88_a7prime_size{,_tcf3,_tcf033,_ximin003}.log.
+
+- 2026-12-15 05:05 UTC, resume backbone (owner decision ~04:45 UTC: "implement the architecture … to continue from
+  checkpoints"). Pieces:
+  - exact checkpoints in fp62 (new), fp67 (existing) and fp81 (new, per angle);
+  - one idempotent launcher, tools/run_resumable.sh;
+  - a watch loop plus a check-in calling it after restarts;
+  - the rule in CLAUDE.md, orchestration.md, lessons.md and the skills.
+  run_resumable_check.log: a kill -9 mid-run, then a relaunch, is bit-identical to the uninterrupted run for all three
+  solvers.
+- 2026-12-15, fp81 n48 s4000 (first of the three step-5′ runs; the reading waits for n64 s4000 and s8000):
+  - bounded: max m 1.0022 ≤ 1.01, |m(20)| 2.3e-3 ≤ 1e-2;
+  - ∫m/∫g = 1.09 (φ = 0) to 1.37 (φ = π/2): the operator memory is longer than the scalar g.
+  - If n64 confirms this within 2%, step 5′ takes the "bounded and >10%" branch: A6 to paper, with a well-posed
+    fuller version now in hand.
+
+- 2026-12-15 05:09 UTC, step 5′ reading so far (fp81 logs n48 s4000, n64 s4000, n64 s8000; all at the a‴ coarse
+  state interpolated, SBP4 A7):
+  - evaluable in every run: max m 1.0022, |m(20)| ≤ 2.5e-3;
+  - time step: n64 s4000 equals s8000 to every printed digit;
+  - grid: |r64/r48 − 1| = 3.0%, 2.7%, 2.1% at φ = 0, 0.39, 0.79 (> 2%), and 1.1% and 0.95% at 1.18 and π/2.
+  - So, by the rule, n = 80 runs once (launched here through tools/run_resumable.sh, NWORK 3).
+  - r = ∫m/∫g at n64 is 1.12-1.38: the operator memory is longer than g at every angle.
+- **Split check, rule written before the run (fp81 LIFTUP=0, n48 s4000).** The response is recomputed with the
+  lift-up term −U′v e_1 removed from L, keeping mean advection, S1 and A7; the default path is unchanged (checked).
+  Reading at φ = π/2, where r_full(n48) = 1.366:
+  - r_noLU − 1 ≤ 0.122 (a third of 0.366): the longer memory there is mainly lift-up, i.e. shear re-feeding the
+    streak, which the scalar g (eddy damping only) cannot carry;
+  - r_noLU − 1 ≥ 0.244: mainly the spread of damping rates (the Jensen gap: an average of exponentials outlives the
+    exponential of the average rate);
+  - otherwise mixed.
+  The same three numbers are reported at φ = 0 (r_full 1.087). Screen-grade diagnostic; it is not evidence for a law.
