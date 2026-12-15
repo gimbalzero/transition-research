@@ -1072,3 +1072,9 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
 - The shear-weight term is not the cause: fp76 (ii) without it showed the same +12.
 - Next on paper: the energy identity of the continuous S1 on a half-line closed at ξ_min, listing its boundary
   terms. Then each term is tested separately.
+
+## 2026-12-15: fp80: the S1 edge growth vanishes under refinement (UNCLEAR by rule; sign change)
+- The S1(∞) edge eigenvalue is +12 at n = 32, −30 to −35 at n = 48 and −41 to −47 at n = 64. No direction grows at
+  n ≥ 48.
+- The background is interpolated, and the edge is not yet converged.
+- Next: step 5, the A6 gate on a resolved edge with the zero-flux G7, judged first.

@@ -1265,3 +1265,25 @@ run).**
   converges or grows.
   - If it grows, the edge growth is numerical, and a resolved edge treatment is owed.
   - If it converges, it is a property of the closed-window S1, the A1 reading.
+
+**9.12 step 4d: S1 edge growth under refinement (fp80; rule committed before the run): UNCLEAR by the rule, and it
+changes sign.**
+- At a fixed window, with the a‴ coarse R interpolated in s and re-projected, the a‴ g re-solved on each grid:
+
+  | n | edge max Re, θ = 0 | edge max Re, θ = π/2 | interior max Re, θ = 0 | interior max Re, θ = π/2 |
+  |---|---|---|---|---|
+  | 32 | +11.958 | +12.022 | −0.151 | +0.380 |
+  | 48 | −30.3 | −34.8 | −0.382 | −0.249 |
+  | 64 | −40.8 | −46.7 | −0.333 | −0.230 |
+
+  - The n = 32 row reproduces fp78 exactly (the interpolation is the identity there).
+- The rule (CONVERGES, GROWS, or UNCLEAR) did not foresee a change of sign, so the verdict is UNCLEAR. Stated as
+  information: at n = 48 and 64, S1(∞) has no growing direction at either angle. The +12 edge growth is a property
+  of the n = 32 edge resolution, not of the closed-window S1.
+- **Caveats.**
+  - The refined backgrounds are interpolated, not solved fixed points.
+  - The edge eigenvalues have not converged (−30 → −41, −35 → −47); the edge is still not resolved at n = 64.
+  - All a″ and a‴ frozen and smoke runs used n = 32 (coarse) or 40 (fine), so they carry this edge
+    under-resolution.
+- **Consequence.** With the zero-flux G7 (fp77) and n ≥ 48, the operator response may be well-posed, and the A6
+  gate may become measurable. That is step 5, to be stated with its gate and judged before it is run.
