@@ -970,3 +970,15 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   - With the wider window, the whole state is stronger: the stress integrand at ξ = 1-3 is about 1.8× larger and the energy about 1.8×. μ also rises, from 9.7 to 22 at φ = 0.
   - Reading: W fails indirectly. The large horizontal scales (ξ ≪ 1, wall-attached, the "inactive" motion of a real log layer, which is set by δ) feed the stress-carrying scales, presumably through the distant triads in the noise F. In a real log layer the stress does not depend on δ/y, so the model's coupling of active to inactive motion is too strong. This is a second named failure, beside A6′.
   - Owed for a‴ (lessons.md rule): measure the ξ_min dependence on the a‴ smoke state before any freeze. If it persists with the full memory, the distant-triad noise is the next assumption to examine on paper.
+
+## 2026-12-15 01:17 UTC: judge on 9.7-9.8: UNSOUND (judge/lra_t_9_8_derivation.md)
+- The equations and code are consistent with 9.2-9.3. Ten findings follow.
+  - Two simplifications are unlisted: the shear weight and the advection phase in the response.
+  - The window failure (+31%) is missing from 9.7 and 9.8.
+  - The smoke printed E, which leaks κ through I/E.
+  - The owed items lack thresholds.
+  - The a″ limit and conservation are not code-checked.
+  - The validity rules need g-solve criteria.
+  - The K_o item rests on an unread paper.
+- Action now: fp67 prints E only with SHOWE=1. The two helper smokes were restarted without E. Disclosure: the local smoke (stopped at iteration 4, not converged) printed E = 1.28-1.31, and that is seen.
+- 9.9 answers the findings on paper before any freeze.

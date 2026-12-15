@@ -1,6 +1,6 @@
 """Rival (a'''): the wall-grid A6 closure with the closure's own memory (DERIV_LRA_T 9.8), uncut, UniformLog, A7 sink.
 Same as fp62 except theta: g from the 9.3 response solved self-consistently at each iteration (lra_t/memory.py), so
-the outer fixed point runs on R alone.  Blind: prints no kappa, no stress integral and no production.
+the outer fixed point runs on R alone.  Blind: prints no kappa, no stress integral, no production and (unless SHOWE=1) no energy, since kappa^2 = (I/E) E (judge 9.8 finding 4).
 args: n its relax NR Cs xi_max xi_min [start.npz].  env: NT, NPSI, AAM, ALT=1, OUT, NWORK (as fp62)."""
 import os, sys, time
 sys.path.insert(0, os.getcwd())
@@ -89,7 +89,7 @@ for it in range(its):
           f"g at s_max {gtab[:, -1].max():.1e}; A7 share of eta(inf) {np.round(EA7 / (EA7 + A @ ginf(gtab)), 3)}")
     np.savez(os.environ.get("OUT", "state") + "_run.npz", r=r, gtab=gtab)
     print(f"it {it:2d}: dr {dr:.2e} maxRe(B) {max(o[1] for o in out):+.2e} min eig {mins:+.1e} "
-          f"E {energy(g, r):.4e} T/noise {sum(o[2] for o in out) / sum(o[4] for o in out):+.4f} sink/noise {sum(o[3] for o in out) / sum(o[4] for o in out):+.4f} [{time.time()-t0:.0f}s]", flush=True)
+          f"{('E %.4e ' % energy(g, r)) if os.environ.get('SHOWE') == '1' else ''}T/noise {sum(o[2] for o in out) / sum(o[4] for o in out):+.4f} sink/noise {sum(o[3] for o in out) / sum(o[4] for o in out):+.4f} [{time.time()-t0:.0f}s]", flush=True)
     if dr < 1e-5:   # stop rule (the g tables are a function of R, solved to 1e-9 each iteration)
         print("converged"); break
 np.savez(os.environ.get("OUT", "state") + ".npz", r=r, gtab=gtab)
