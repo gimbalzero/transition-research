@@ -4,6 +4,32 @@ Read this to resume the research from where it stands. The parent session update
 
 **Current state: read [HANDOVER.md](HANDOVER.md) first (2026-12-13).** The sections below are the running log; the opening sections date from 2026-12-10 and are superseded where they differ.
 
+## LRA-T checkpoint, 2026-12-15 05:45 UTC (overnight; owner away until ~12:00 UTC; supersedes the 04:36 one below)
+- **A6 screen (step 5′).** Bounded on the refined edge. ∫m/∫g is 1.09-1.37 at n48 and 1.12-1.38 at n64; time step
+  converged (s4000 = s8000; s1000 = s4000). The grid fails 2% (3.0% at φ = 0), so the rule runs n80 once. It is running
+  here through tools/run_resumable.sh; relaunch with the command in NOTES.md after any restart.
+- **Split check:** without lift-up, the π/2 excess falls from 0.366 to 0.259 (n48). The remainder is "not lift-up";
+  its parts are not separated (judge 9.17).
+- **DERIV 9.17** (judge SOUND WITH FIXES, answered): a Jensen mechanism for A6 being short, under idealised hypotheses
+  only. Rival a⁵, the operator-projected memory (fp67 MEMFORM=operator, lra_t/opmem.py; defaults unchanged; resume
+  bit-identical; NSTEP5 = 1000). Its ledger:
+  - A6″: scalar projection of the triad;
+  - A6‴: FDT-type use of m for the response;
+  - a⁵ rule 1: m bounded, θ ≥ 0, grid as step 5′.
+
+  Prior art: N2, shallow.
+- **In flight (all through the launcher):**
+  - fp81 n80 (here);
+  - a⁵ smokes n48 and n56@0.003 (helpers "fine2" and "cs0195");
+  - fp81 WEIGHT=P, the A6‴ screen (helper "alt");
+  - a⁗ smoke n48 (helper "cs015"; for audit items 7-8);
+  - a″ fine pass (helper "fine", frozen 9.6 settings).
+- **Next:**
+  1. n80 → step-5′ reading.
+  2. a⁵ smokes → audit items 7-8, then the A6″ and A6‴ gates at the deciding n (A6″ needs a paper entry on
+     operator-triad conservation first).
+  3. a⁵ freeze, then the judge.
+
 ## LRA-T checkpoint, 2026-12-15 04:36 UTC (supersedes the 03:48 one below; details in DERIV_LRA_T.md 9.14 and NOTES.md)
 - **Update (later on 2026-12-15): resume backbone in place** (owner decision). Long runs start and restart through
   `tools/run_resumable.sh` and resume exactly from their own checkpoint (fp62, fp67, fp81; see orchestration.md "Long
