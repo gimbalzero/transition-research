@@ -1,0 +1,1864 @@
+[
+ {
+  "column": "K1",
+  "family": "wall",
+  "key": "kkh:CP2:fixed",
+  "value": -1.157315019707772,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.018996752374146775,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K1",
+  "family": "wall",
+  "key": "kkh:CP3:fixed",
+  "value": -2.5863560672180985,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.004264370441050547,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K1",
+  "family": "wall",
+  "key": "par:channel2000",
+  "value": -4.445668530823821,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.014903799286843489,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K1",
+  "family": "wall",
+  "key": "par:open_channel181",
+  "value": -4.816148763888961,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.01872318313287591,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K1",
+  "family": "wall",
+  "key": "par:open_channel1996",
+  "value": -3.740319048984808,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.007632155144173258,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K1",
+  "family": "wall",
+  "key": "par:open_channel3009",
+  "value": -4.463932317295627,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.015092085745315731,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K1",
+  "family": "wall",
+  "key": "par:open_channel6010",
+  "value": -3.440110728165069,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.004537224001701756,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K1",
+  "family": "wall",
+  "key": "par:open_channel994",
+  "value": -4.02348982431926,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.010551441487827384,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K1",
+  "family": "wall",
+  "key": "par:pipe12055",
+  "value": -4.532340560637116,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.015797325367392867,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K1",
+  "family": "wall",
+  "key": "par:pipe1972",
+  "value": -4.608257816540329,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.016579977490106423,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K1",
+  "family": "wall",
+  "key": "par:pipe3027",
+  "value": -4.73094576846661,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.017844801736769167,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K1",
+  "family": "wall",
+  "key": "par:pipe6008",
+  "value": -4.35940007532456,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.01401443376623257,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K1",
+  "family": "bl",
+  "key": "zpg:3969",
+  "value": -4.442017050212077,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.014866155156825545,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K1",
+  "family": "bl",
+  "key": "zpg:4061",
+  "value": -4.330167532708907,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.01371306734751443,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K2 c1.0",
+  "family": "bl",
+  "key": "zpg:2001",
+  "value": -4.038239235388341,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.010703497272044782,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K2 c1.0",
+  "family": "bl",
+  "key": "zpg:2537",
+  "value": -2.66134853236365,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.003491252243673637,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K2 c1.0",
+  "family": "bl",
+  "key": "zpg:3032",
+  "value": -1.8944560464965066,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.011397360345396956,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K2 c1.0",
+  "family": "bl",
+  "key": "zpg:3274",
+  "value": -1.281425734593833,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.017717260468104845,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K2B c1.0",
+  "family": "wall",
+  "key": "par:channel186",
+  "value": -2.5713795451908106,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.0044187675753524225,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K2B c1.0",
+  "family": "wall",
+  "key": "par:channel4179",
+  "value": -1.209486970584961,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.018458897210464453,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K2B c1.0",
+  "family": "wall",
+  "key": "par:channel550",
+  "value": -2.8848747354522475,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.001186858397399515,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K2B c1.0",
+  "family": "wall",
+  "key": "par:pipe1132",
+  "value": -1.5165251841974148,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.015293554802088494,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K2B c1.0",
+  "family": "wall",
+  "key": "par:pipe12055",
+  "value": -1.3309144369853754,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.017207067659944508,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K2B c1.0",
+  "family": "wall",
+  "key": "par:pipe3027",
+  "value": -1.070078097785121,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.019896102084689504,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K2B c1.0",
+  "family": "wall",
+  "key": "par:pipe496",
+  "value": -3.9961847488224955,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.010269945864149421,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K2B c1.0",
+  "family": "bl",
+  "key": "zpg:1421",
+  "value": 2.2858537000785217,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.006933459222538629,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "K2B c1.0",
+  "family": "bl",
+  "key": "zpg:2001",
+  "value": 4.338361070794039,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.012993796803825619,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "bl",
+  "key": "apg:b1n:1500",
+  "value": -6.127273685837043,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.011866038798284628,
+  "passes": false,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "bl",
+  "key": "apg:b1n:1800",
+  "value": -4.577595128499223,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.00444636706842938,
+  "passes": true,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "bl",
+  "key": "apg:b1n:2100",
+  "value": -3.9654111814424233,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.010890408616395675,
+  "passes": true,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "bl",
+  "key": "apg:b1n:2300",
+  "value": -3.35489882478357,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.01731685447596254,
+  "passes": true,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "bl",
+  "key": "apg:b2n:1500",
+  "value": -4.151084031541629,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.008935957562719699,
+  "passes": true,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "bl",
+  "key": "apg:m13n:1500",
+  "value": -5.222063133779542,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.002337506671363565,
+  "passes": false,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "bl",
+  "key": "apg:m13n:1800",
+  "value": -4.959174990748071,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.0004297369394941075,
+  "passes": true,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "bl",
+  "key": "apg:m13n:2100",
+  "value": -4.31828486069975,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.007175948834739598,
+  "passes": true,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "bl",
+  "key": "apg:m13n:2300",
+  "value": -5.052384363931095,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.000551414357169322,
+  "passes": false,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "bl",
+  "key": "apg:m16n:2300",
+  "value": -3.603088551940825,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.014704331032201923,
+  "passes": true,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "bl",
+  "key": "apg:m18n:1800",
+  "value": 3.3770544109657408,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.01545662465746922,
+  "passes": true,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "bl",
+  "key": "apg:m18n:2100",
+  "value": 3.57836817689543,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.01353935069623402,
+  "passes": true,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "bl",
+  "key": "apg:m18n:2300",
+  "value": -3.2229782489283765,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.018705492116543487,
+  "passes": true,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "wall",
+  "key": "kkh:CP3:fixed",
+  "value": -1.1258540687194118,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.019321092075057722,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "wall",
+  "key": "par:channel186",
+  "value": 1.6619927140189894,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.012990361999815625,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "wall",
+  "key": "par:channel550",
+  "value": -1.6677915788029685,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.013734107435021015,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "wall",
+  "key": "par:couette170",
+  "value": -3.50180176301903,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.005173214051742536,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "wall",
+  "key": "par:couette1975",
+  "value": -2.672946761247419,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.0033716828737380133,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "wall",
+  "key": "par:couette258",
+  "value": -3.9039377913910545,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.009318946303000564,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "wall",
+  "key": "par:open_channel181",
+  "value": 3.4994391098356337,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.004848923396462368,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "wall",
+  "key": "par:open_channel1996",
+  "value": 1.359411672596278,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.015928042013628407,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "wall",
+  "key": "par:open_channel541",
+  "value": 1.0220133328914471,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.01920375404959762,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "wall",
+  "key": "par:open_channel6010",
+  "value": 1.115592641158547,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.018295217076130688,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "wall",
+  "key": "par:open_channel994",
+  "value": 1.495411258135304,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.014607657688006759,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "wall",
+  "key": "par:pipe1132",
+  "value": 1.4505328506373871,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.015043370382161303,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "wall",
+  "key": "par:pipe1972",
+  "value": 1.8755093804510903,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.01091738465581471,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "wall",
+  "key": "par:pipe3027",
+  "value": 1.437516947603834,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.015169738372778352,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "wall",
+  "key": "par:pipe6008",
+  "value": 1.3969019560773566,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.015564058678860682,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "bl",
+  "key": "zpg:2001",
+  "value": -3.35718482524644,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.0036823177860457745,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "bl",
+  "key": "zpg:2537",
+  "value": -2.086888323179792,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.009413522441445554,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Principle",
+  "family": "bl",
+  "key": "zpg:3032",
+  "value": -1.3963516777651952,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.016532456930255846,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "free",
+  "key": "S:round_jet",
+  "value": 0.08553715202957739,
+  "band": [
+   0.086,
+   0.102
+  ],
+  "d_edge": 0.005381953144448892,
+  "passes": false,
+  "src": "R109",
+  "tags": "CYCLE"
+ },
+ {
+  "column": "Result 61",
+  "family": "bl",
+  "key": "apg:b2n:1500",
+  "value": 3.7367572455466513,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.012030883375746204,
+  "passes": false,
+  "src": "R115",
+  "tags": "NODE"
+ },
+ {
+  "column": "Result 61",
+  "family": "bl",
+  "key": "apg:b2n:1800",
+  "value": 5.541117074646795,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.005153495949017151,
+  "passes": false,
+  "src": "R115",
+  "tags": "NODE"
+ },
+ {
+  "column": "Result 61",
+  "family": "bl",
+  "key": "apg:b2n:2100",
+  "value": 5.882173632327525,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.00840165364121459,
+  "passes": false,
+  "src": "R115",
+  "tags": "NODE"
+ },
+ {
+  "column": "Result 61",
+  "family": "bl",
+  "key": "apg:m16n:2300",
+  "value": 6.781142608493318,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.01696326293803163,
+  "passes": false,
+  "src": "R115",
+  "tags": "NODE"
+ },
+ {
+  "column": "Result 61",
+  "family": "wall",
+  "key": "kkh:CP3:fixed",
+  "value": -1.1258540687194118,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.019321092075057722,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "wall",
+  "key": "par:channel186",
+  "value": 1.6619927140821833,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.012990361999202116,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "wall",
+  "key": "par:channel550",
+  "value": -1.6677915787511655,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.013734107435555032,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "wall",
+  "key": "par:couette170",
+  "value": -3.5018017629664944,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.0051732140512009694,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "wall",
+  "key": "par:couette1975",
+  "value": -2.6729467612078617,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.0033716828741456872,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "wall",
+  "key": "par:couette258",
+  "value": -3.903937791341572,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.009318946302490416,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "wall",
+  "key": "par:open_channel181",
+  "value": 3.4994391099002264,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.004848923397089644,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "wall",
+  "key": "par:open_channel1996",
+  "value": 1.3594116726416638,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.01592804201318776,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "wall",
+  "key": "par:open_channel541",
+  "value": 1.0220133329447822,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.019203754049079813,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "wall",
+  "key": "par:open_channel6010",
+  "value": 1.1155926411988037,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.018295217075739778,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "wall",
+  "key": "par:open_channel994",
+  "value": 1.4954112581847534,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.014607657687526698,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "wall",
+  "key": "par:pipe1132",
+  "value": 1.4454113271762825,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.01509309391090985,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "wall",
+  "key": "par:pipe1972",
+  "value": 1.870726837192005,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.010963817114640784,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "wall",
+  "key": "par:pipe3027",
+  "value": 1.4329935799339166,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.015213654563748458,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "wall",
+  "key": "par:pipe6008",
+  "value": 1.392711224885157,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.015604745389464547,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "free",
+  "key": "ratio:round_plane",
+  "value": 0.8136915209462173,
+  "band": [
+   0.82,
+   1.0
+  ],
+  "d_edge": 0.0076932671387592855,
+  "passes": false,
+  "src": "R109",
+  "tags": "CYCLE"
+ },
+ {
+  "column": "Result 61",
+  "family": "bl",
+  "key": "zpg:1421",
+  "value": -4.48429262288349,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.015301985802922524,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "bl",
+  "key": "zpg:2001",
+  "value": -2.7145303587098657,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.0029429859926817237,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "Result 61",
+  "family": "bl",
+  "key": "zpg:2537",
+  "value": -1.57952342580292,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.014644088393784394,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "bl",
+  "key": "apg:b1n:1500",
+  "value": -4.832367927983528,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.001764548126489185,
+  "passes": true,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "bl",
+  "key": "apg:b2n:1500",
+  "value": -5.268928940087103,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.00283083094828529,
+  "passes": false,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "bl",
+  "key": "apg:b2n:1800",
+  "value": -3.4820568662835116,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.015978348775963047,
+  "passes": false,
+  "src": "R115",
+  "tags": "GRID-y"
+ },
+ {
+  "column": "S-A",
+  "family": "bl",
+  "key": "apg:m13n:1500",
+  "value": -4.068565846445383,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.00980457003741697,
+  "passes": true,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "bl",
+  "key": "apg:m13n:1800",
+  "value": -3.1913381263478424,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.019038546038443904,
+  "passes": false,
+  "src": "R115",
+  "tags": "CAP"
+ },
+ {
+  "column": "S-A",
+  "family": "bl",
+  "key": "apg:m16n:1500",
+  "value": -4.137073907810251,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.009083432549365833,
+  "passes": false,
+  "src": "R115",
+  "tags": "GRID-y"
+ },
+ {
+  "column": "S-A",
+  "family": "bl",
+  "key": "apg:m18n:1500",
+  "value": -4.582308315349215,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.004396754575271444,
+  "passes": false,
+  "src": "R115",
+  "tags": "GRID-y"
+ },
+ {
+  "column": "S-A",
+  "family": "bl",
+  "key": "apg:m18n:2300",
+  "value": -5.424089542485666,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.004464100447217456,
+  "passes": false,
+  "src": "R115",
+  "tags": "GRID-y"
+ },
+ {
+  "column": "S-A",
+  "family": "wall",
+  "key": "par:channel186",
+  "value": -2.998269349449223,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 1.7841758255476847e-05,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "wall",
+  "key": "par:channel2000",
+  "value": 2.526117448573828,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.004600801470157068,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "wall",
+  "key": "par:channel4179",
+  "value": 1.765496047976045,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.011985475262368483,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "wall",
+  "key": "par:channel550",
+  "value": -1.4146305746406296,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.01634401469442648,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "wall",
+  "key": "par:channel934",
+  "value": 1.455425110059294,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.01499587271787095,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "wall",
+  "key": "par:open_channel181",
+  "value": -1.4737457501632245,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.01573457989522442,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "wall",
+  "key": "par:open_channel1996",
+  "value": 3.2826324479863223,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.0027440043493818234,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "wall",
+  "key": "par:open_channel3009",
+  "value": 2.50185814058721,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.004836328732162998,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "wall",
+  "key": "par:open_channel541",
+  "value": 1.2400885177153542,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.01708651924548199,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "wall",
+  "key": "par:open_channel6010",
+  "value": 3.5146321275313364,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.004996428422634258,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "wall",
+  "key": "par:open_channel994",
+  "value": 2.799576960718375,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.0019458547503070633,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "wall",
+  "key": "par:pipe1132",
+  "value": 4.5062111550406625,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.014623409272239485,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "wall",
+  "key": "par:pipe12055",
+  "value": 4.925979162099425,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.018698826816499148,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "wall",
+  "key": "par:pipe496",
+  "value": 1.3457431085707627,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.016060746518730462,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "bl",
+  "key": "zpg:1421",
+  "value": -4.802583391117987,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.018583333929051427,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "bl",
+  "key": "zpg:2001",
+  "value": -2.1018007210815925,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.009259786380602097,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "bl",
+  "key": "zpg:3274",
+  "value": 1.7098849701814522,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.01252538863901509,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "bl",
+  "key": "zpg:3626",
+  "value": 1.5250168691146593,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.014320224571702345,
+  "passes": true,
+  "src": "R113 F1",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "bl",
+  "key": "zpg:3969",
+  "value": 2.231859606303477,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.007457673725209002,
+  "passes": true,
+  "src": "R113 F1",
+  "tags": ""
+ },
+ {
+  "column": "S-A",
+  "family": "bl",
+  "key": "zpg:4061",
+  "value": 2.2792000900863085,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.006998057377802902,
+  "passes": true,
+  "src": "R113 F1",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "bl",
+  "key": "apg:b1n:1800",
+  "value": 6.728649005441856,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.016463323861350965,
+  "passes": false,
+  "src": "R115",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "bl",
+  "key": "apg:m13n:1500",
+  "value": 4.0577244400466395,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.008974052951936762,
+  "passes": false,
+  "src": "R115",
+  "tags": "GRID-y"
+ },
+ {
+  "column": "k-w 2006",
+  "family": "bl",
+  "key": "apg:m13n:1800",
+  "value": 5.023672703834725,
+  "band": [
+   -5.0,
+   5.0
+  ],
+  "d_edge": 0.00022545432223552986,
+  "passes": false,
+  "src": "R115",
+  "tags": "GRID-y"
+ },
+ {
+  "column": "k-w 2006",
+  "family": "wall",
+  "key": "kkh:CP3:fixed",
+  "value": -1.4996323597423977,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.015467707631521721,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "wall",
+  "key": "par:channel4179",
+  "value": -1.21302995910475,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.018422371555621098,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "wall",
+  "key": "par:open_channel1996",
+  "value": 0.9857686784466635,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.019555643898576114,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "wall",
+  "key": "par:open_channel541",
+  "value": 2.3244466104151984,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.006558770772667977,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "wall",
+  "key": "par:open_channel994",
+  "value": 1.7889218418352337,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.011758040370531742,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "wall",
+  "key": "par:pipe1132",
+  "value": 2.6458602983033153,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.0034382495310357752,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "wall",
+  "key": "par:pipe1972",
+  "value": 2.391482419565949,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.005907937674117014,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "wall",
+  "key": "par:pipe3027",
+  "value": 1.5869907573706543,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.013718536336207232,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "wall",
+  "key": "par:pipe496",
+  "value": 2.954920623433832,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.0004376638501569774,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "wall",
+  "key": "par:pipe6008",
+  "value": 1.165536456357108,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.017810325666435922,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "free",
+  "key": "ratio:wake_jet",
+  "value": 1.0318515841851514,
+  "band": [
+   0.55,
+   1.05
+  ],
+  "d_edge": 0.01728420553795107,
+  "passes": true,
+  "src": "R113 F5 (STALL, inherited)",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "bl",
+  "key": "zpg:1007",
+  "value": -2.8893915434988315,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.0011402933659914183,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "bl",
+  "key": "zpg:1421",
+  "value": -1.3803123077749335,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.01669781126005221,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "bl",
+  "key": "zpg:2001",
+  "value": 1.5355132252316661,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.014218318201634328,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "bl",
+  "key": "zpg:2537",
+  "value": 2.924704043529225,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.0007310287035997565,
+  "passes": true,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "bl",
+  "key": "zpg:3032",
+  "value": 3.5157903583254324,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.005007673381800304,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "bl",
+  "key": "zpg:3274",
+  "value": 4.0418450955333585,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.010115000927508389,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "bl",
+  "key": "zpg:3626",
+  "value": 4.121561064791646,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.01088894237661786,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "bl",
+  "key": "zpg:3969",
+  "value": 4.552783019247442,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.015075563293664551,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ },
+ {
+  "column": "k-w 2006",
+  "family": "bl",
+  "key": "zpg:4061",
+  "value": 4.623991962085228,
+  "band": [
+   -3.0,
+   3.0
+  ],
+  "d_edge": 0.01576691225325466,
+  "passes": false,
+  "src": "R109",
+  "tags": ""
+ }
+]
