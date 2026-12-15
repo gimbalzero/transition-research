@@ -1133,3 +1133,62 @@ fp72_operator_memory_diag_a3_n4000.log and _n8000.log.
 - **Consequence under the owner's rule (option C).** No well-posed fuller version of A6 exists on this grid at
   either state. Candidate (a) loses conservation, (b) is ill-posed at the wall, and (c) is biased (withdrawn). So A6
   cannot be measured, and a‴ cannot be frozen. This is a blocked state, reported to the owner.
+
+### 9.13 FROZEN prediction for rival (a‴), with A6 as an untested closure choice (owner decision 2026-12-15 03:18 UTC)
+**Decision.** The owner chose to freeze a‴ with A6 labelled openly as an untested closure choice, and in parallel to
+work on paper on the cause of the blow-up (the wall edge, 9.12 step 2(b)).
+- This overrides, for a‴ only, the 9.9 F5 gate that option C had kept. The override is the owner's, not the author's.
+- lessons.md is not changed. The rule "no untested shortcut in a frozen prediction" stands, and this freeze is a
+  recorded exception to it.
+
+**What is frozen.** Everything in 9.11 and its corrections block: the solve, κ, the rules (9.6 rules 2-7, rule 1 by
+9.9 F8), the runs and their settings, the commands, and the verdict script fp75_verdict_a3.py as committed. Below,
+only the changes from 9.11.
+
+**A6 row, replacing the 9.11 one.**
+- Status: untested closure choice, by owner decision. No well-posed fuller version exists so far: 9.10; 9.12 step 2
+  (a) loses conservation and (b) is ill-posed; step 3 (c) is biased and withdrawn.
+- What is known at the a‴ smoke state (fp72_operator_memory_diag_a3_n4000/8000.log):
+  - the operator response diverges at every angle by τ ≈ 1;
+  - for τ ≤ 0.5 it is within 1.3% of g.
+- No size is assigned.
+
+**SEEN, additions to 9.11.**
+- The sketch κ of the two smoke states (sketch_a3_kappa.txt, screen-grade, allowed by owner option C):
+  - coarse 0.3398 (window part 0.3374, so I_A7 ≈ 1.5% of I);
+  - ximin003 0.3274.
+- These smoke states are deterministic duplicates of the frozen coarse and ximin003 runs (9.11 corrections).
+  - So the coarse κ and the ximin003 κ of the frozen runs are known before the runs, up to thread-order rounding.
+- The fp72 a‴-state logs.
+
+**Prediction (written before any frozen a‴ run).**
+- κ_fine in [0.32, 0.36].
+- Rule 2: FAIL (low), unless the fine run moves κ by more than +8.9% from 0.3398, or δ exceeds 2% (UNCONVERGED).
+  Prior: FAIL 85%, UNCONVERGED 10%, other 5%.
+- Rules 3-4:
+  - C_s moves κ by under 1%, because I_A7 is about 1.5% of I.
+  - ξ_min = 0.003 moves κ by −3.7% (seen).
+  - ξ_max = 60: not seen; a few per cent expected.
+
+**What a FAIL will name (stated now, before the runs).** The candidates, each with its current evidence:
+- A6 (untested; early-time agreement only);
+- A1 at the lower window edge (fp76: growth rate ~ 1/ξ_min, where the second order in X fails);
+- W (−3.7% per factor 3.3 in ξ_min, so the window is not converged, in the direction away from the band);
+- A7 (small, ~1.5%).
+A FAIL cannot single out one of them. The next paper step is fixed now: the wall edge, 9.12 step 2(b), extended to a
+finite-Re viscous wall layer as the owner chose. It is the only candidate that also gives A6 a well-posed fuller
+version.
+
+**Label.** Not blind. The coarse and ximin003 outcomes are seen (sketch). The fine, cs0195, cs015, ximax60 and alt
+runs are unseen.
+
+**May claim:** the formal verdict for the scalar-memory closure (A1, A2′, A6 untested, A7, A7′, W) against
+[0.37, 0.43].
+
+**May not claim:**
+- everything listed in 9.11;
+- that A6 was measured;
+- that the coarse or ximin003 κ are post-freeze predictions.
+
+**Status.** FROZEN on the judge's acceptance (DERIVATION). The runs start only after that acceptance is recorded,
+each on a helper session, and each log records the commit SHA.
