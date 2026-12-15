@@ -7760,7 +7760,7 @@ m18n x 1500 is −5.4 here, against −0.85 re-read. So the m18n reading is reso
   −uv⁺ peak is below the LES by 2–25%, and m16n:2100 by 12%.
 
 
-## D68 (2026-12-15). Diagnostic: does the APG inflow/edge treatment bias C_f? Status: PREDICTION (this commit, before the run). Tests ledger #84. The scorer is untouched. Research session `claude/principle-jets-derivation`.
+## D68 (2026-12-15). Diagnostic: does the APG inflow/edge treatment bias C_f? Status: RUN (prediction frozen at a7950dcd). #84 is REFUTED for the Principle: clipping the inflow over-speed raises its C_f by 1.2–2.1 points (b1n) and 2.5–7.2 points (m18n) at x 1500–2300, and removes most of its dx sensitivity. P1's predicted sign was wrong. S-A's clipped runs are dx-sensitive and unresolved. The x = 600 failure persists. The scorer is untouched. Research session `claude/principle-jets-derivation`.
 
 ### 1. What is tested
 
@@ -7799,3 +7799,45 @@ mixing (the solved outer l_m is 1.05–1.23 of the LES in D67).
   inflow over-speed.
 - **#84:** refuted if P1 holds (the edge treatment biases the Principle's C_f by ≥ 3 points); supported if every
   |Δ| < 1.5 for both models.
+
+### 3. Outcome (`validation/turbmom_d68_apg_inflow.log`)
+
+C_f error (%) against the LES:
+
+| Case, inflow, dx | Principle x 600 / 1500 / 2300 | S-A x 600 / 1500 / 2300 |
+|---|---|---|
+| b1n scored 0.02 / 0.01 | −16.2 / −8.7 / −5.8; −15.7 / −8.0 / −5.2 | −16.0 / −4.3 / +0.0 (both dx identical) |
+| b1n clipped 0.02 / 0.01 | −15.1 / −6.6 / −4.0; −15.1 / −6.5 / −4.0 | −15.8 / −4.3 / −0.6; −16.1 / −5.5 / −2.1 |
+| m18n scored 0.02 / 0.01 | −21.2 / −5.1 / −8.8; −20.1 / −2.3 / −6.0 | −21.5 / −5.2 / −4.9 (both dx identical) |
+| m18n clipped 0.02 / 0.01 | −18.7 / +2.1 / −3.8; −18.7 / +2.5 / −3.5 | −20.7 / −4.6 / −6.3; −21.4 / −7.3 / −8.4 |
+
+**Against the frozen prediction.**
+- **P1 is FALSIFIED in sign.**
+  - Clipping *raises* the Principle's C_f.
+  - b1n changes by +1.5 to +2.1 (x 1500) and +1.2 to +1.7 (x 2300), below the predicted 3 points.
+  - m18n changes by +4.8 to +7.2 (x 1500) and +2.5 to +5.0 (x 2300).
+  - The predicted mechanism (an edge pushed out, a longer outer length, clipping making C_f more negative) has the
+    wrong sign. It is withdrawn.
+- **P2 is unresolved.**
+  - S-A's scored runs give identical values at both dx, which suggests its `bl.march` step does not follow dx_frac as
+    expected, or is already converged. Not checked.
+  - Its clipped runs change by up to 2.7 points between dx.
+  - |Δ| ≤ 1.5 holds at dx 0.02 except m18n x 2300 (−1.5), and fails at dx 0.01.
+- **P3 holds.** x = 600 stays at −15 to −21% for both models with the clipped inflow. The shared x = 600 failure is not
+  the over-speed.
+
+**Reading.**
+- **#84 is refuted for the Principle.** The scored inflow, with the LES's irrotational over-speed above δ₉₉ carried
+  into a uniform-U_e thin-layer march, lowers the Principle's C_f by 1.2–7 points at x 1500–2300.
+- **It also makes those rows dx-sensitive.** Scored b1n x 1500 changes 0.7 points between dx, and m18n x 1500 2.8.
+  Clipped, the changes are 0.04 and 0.34. This is the dx sensitivity that the R113 F1 re-reads and D67's judge found.
+- **With clipping**, the Principle's b1n x 2300 (−4.0) and m18n x 1500/2300 (+2.1 to +2.5; −3.5 to −3.8) are inside ±5%.
+  b1n x 1500 (−6.5) is still outside.
+- **The harness question.** The over-speed is a property of the harness's inflow, not of the closure. Whether the
+  scored APG rows should start from an edge-consistent profile is the coordinator's and owner's call; the scorer is
+  untouched here.
+- **S-A.** Its response must be resolved, in dx and in its edge-free length, before any comparison between models is
+  read from these rows.
+
+**Not run:** `verify_logs` on this script (about 30 minutes).
+

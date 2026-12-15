@@ -175,4 +175,4 @@ is used.
 
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
-| 84 | The scorecard's APG inflow/edge treatment (LES profile extended with right=Ud[-1], over-speed 1.045–1.089 U_e at x 347) does not bias C_f | harness | D67 judge finding 2: solved profiles reach max u/U_e 1.08–1.24 | thin-layer march cannot hold the LES's irrotational over-speed | under test (D68) |
+| 84 | The scorecard's APG inflow/edge treatment (LES profile extended with right=Ud[-1], over-speed 1.045–1.089 U_e at x 347) does not bias C_f | harness | D67 judge finding 2: solved profiles reach max u/U_e 1.08–1.24 | thin-layer march cannot hold the LES's irrotational over-speed | **REFUTED for the Principle** (D68): clipping raises its C_f by 1.2–2.1 (b1n) and 2.5–7.2 points (m18n) at x 1500–2300 and removes most dx sensitivity; S-A unresolved |
