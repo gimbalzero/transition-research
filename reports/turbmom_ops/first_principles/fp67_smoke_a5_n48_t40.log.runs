@@ -1,3 +1,4 @@
 # launch 2026-12-15T06:07:10Z commit d64edbf mode fresh: ../../../.venv/bin/python fp67_a6m_solve.py 48 80 1.0 96 0.256 30 0.01
 # launch 2026-12-15T09:10:47Z commit c3845ae mode resume: ../../../.venv/bin/python fp67_a6m_solve.py 48 80 1.0 96 0.256 30 0.01
 # launch 2026-12-15T10:12:31Z commit 61e5893 mode resume: ../../../.venv/bin/python fp67_a6m_solve.py 48 80 1.0 96 0.256 30 0.01
+# stopped 2026-12-15T10:45:54Z by coordinator request (superseded)
