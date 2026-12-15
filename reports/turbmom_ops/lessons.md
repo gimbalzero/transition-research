@@ -147,3 +147,10 @@ Each lesson: evidence, then the change made. The parent updates this after every
   - Long runs go to helpers, and only once the audit is clean. A run that only confirms an already-seen number is not
     launched (judge 9.13, finding 1).
   - The claim-lane rules are unchanged: paper first, freeze before solve, judge before freeze.
+- **A helper that goes idle is not running a job (2026-12-15).** Helpers launched long runs with setsid nohup, said
+  they would "push every 30 min", and then ended their turn. An idle session cannot push, and its container can be
+  restarted or reclaimed, which kills the job. The coordinator reported these runs as "still converging" without
+  checking.
+  - Every long-run brief must say: stay in a turn with a watch loop (Monitor or an until-loop) that wakes about
+    every 30 min, pushes the log and resumes after a restart.
+  - Before reporting a run as alive, read the helper's last push time.
