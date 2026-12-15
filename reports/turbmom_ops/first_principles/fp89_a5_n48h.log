@@ -1,0 +1,2 @@
+commit 0dc1764; cmd: ../../../.venv/bin/python fp89_a6pp_gate.py; env: CKPTDIR=states_a6/fp89_ckpt_a5n48 NSTEP5=2000 NWORK=4 OMP_NUM_THREADS=1 STATE=states_a6/smoke_a5_n48_run.npz TMAX5=40 
+fp89: A6‴ and A6″ sizes; state smoke_a5_n48_run, n 48, Nt 8, window [0.01, 30], NR 96, NPSI 8, TMAX5 40, NSTEP5 2000, NTAU 48, angles [0, 1, 2, 3, 4, 5, 6, 7]
