@@ -5,13 +5,14 @@ Run A: 3 iterations uninterrupted (CKPT=1).  Run B: 1 iteration (CKPT=1, which w
 the same command with 3 iterations and RESUME=1 (what tools/run_resumable.sh does after a kill).
 Rule: final state arrays equal bit for bit (np.array_equal, NaN-equal), and the iteration lines of A equal those of B
 (first part + resumed part) with the run time removed.  Prints the a8 smoke lines of run A for information
-(maxRe(L), GMRES residual, min eig, status); no kappa, I, P_tot or E."""
+(GMRES residual, min eig, status); no kappa, I, P_tot or E.  R1 (ARPACK) is skipped in this smoke (NOARPACK=1,
+first run of 15:11 killed after 12 min in R1 at n24): resume identity does not involve R1; the status line says so."""
 import os, re, subprocess, sys, tempfile
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); py = sys.executable
 tmp = tempfile.mkdtemp(prefix="fp93c_")
 env0 = dict(os.environ, NT="4", NPSI="4", NWORK="4", G7FORM="sbp4", LFORM="galerkin", SHEAR="1", TMAX5="10",
-            NSTEP5="200", NTAU="12", MEMFORM="optriad", CKPT="1", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
+            NSTEP5="200", NTAU="12", MEMFORM="optriad", CKPT="1", NOARPACK="1", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
             MKL_NUM_THREADS="1")
 env0.pop("RESUME", None)
 cmd = lambda its: [py, os.path.join(HERE, "fp67_a6m_solve.py"), "24", str(its), "1.0", "32", "0.256", "30", "0.01"]
