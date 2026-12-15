@@ -128,6 +128,10 @@ all runs at Result 106's R1 caps; d as Result 106 (error rows on 1 + error); thr
 | Principle | mix 0.0 | S:mix0 | 0.0769 | 0.0577 | -24.94% | yes | FLOOR, at the primary configuration |
 | Principle | mix 0.6 | S:mix0.6 | 0.0580 | 0.0580 | +0.00% | no | FLOOR, at the primary configuration |
 | Principle | mix 0.9 | S:mix0.9 | 0.0580 | 0.0580 | +0.00% | no | FLOOR, at the primary configuration |
+| S-A | sim_march round_jet | S:round_jet | 0.2480 | 0.2492 | +0.48% | no | FLOOR (umin_rel 1e-3), on the F2 march (C6) |
+| S-A | sim_march round_jet | S:round_jet | 0.2480 | 0.2480 | -0.00% | no | FREE (ntinf_rel 0.03), on the F2 march |
+| S-A | sim_march plane_wake | S:plane_wake | 0.1167 | 0.1167 | +0.00% | no | FLOOR (umin_rel 1e-3), on the F2 march (C6) |
+| S-A | sim_march plane_wake | S:plane_wake | 0.1167 | 0.1167 | -0.00% | no | FREE (ntinf_rel 0.03), on the F2 march |
 | Principle | mix 0 | S:mix0 | 0.0769 | 0.0768 | -0.12% | no | check M |
 | Principle | mix 0.6 | S:mix0.6 | 0.0580 | 0.0580 | -0.01% | no | check M |
 | Principle | mix 0.9 | S:mix0.9 | 0.0580 | 0.0580 | -0.02% | no | check M |
@@ -145,7 +149,7 @@ all runs at Result 106's R1 caps; d as Result 106 (error rows on 1 + error); thr
 4. Touched cells: base B' with the fix on, Result 106's refinements at that setting, tags, Vf'
 | Column | cell | fix | B' | R2y' | R2x' | R2xy' | other | Vf' | tags | band | pass |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Principle | S:mix0 | FLOOR | - | - | - | - | d_floor -24.94% | 0.1220 | FLOOR,GRID-x,GRID-y | 0.06..0.11 | no |
+| Principle | S:mix0 | F7 | 0.0577 | 0.0642 | 0.2086 | 0.2038 | d_ind +122.42%; d_floor -24.94% | 0.2038 | FLOOR,GRID-x,GRID-y | 0.06..0.11 | no |
 | Principle | apg:m16n:1500 | F1 | -4.7790 | -4.9138 | -4.4682 | - | step 0.005; d_cap +0.00%; step sequence 0.01: -5.688, 0.005: -4.779 | -4.6030 | - | -5..5 | yes |
 | Principle | apg:m16n:2100 | F1 | -5.0645 | -5.0481 | -4.7706 | - | step 0.005; d_cap -0.01%; step sequence 0.01: -5.888, 0.005: -5.065 | -4.7542 | - | -5..5 | yes |
 | Principle | apg:m18n:1500 | F1 | -0.9891 | -1.3362 | -0.5061 | - | step 0.005; d_cap +0.00%; step sequence 0.01: -2.263, 0.005: -0.989 | -0.8533 | - | -5..5 | yes |
@@ -163,31 +167,23 @@ all runs at Result 106's R1 caps; d as Result 106 (error rows on 1 + error); thr
 | k-w 2006 | S:mix0 | F3 | - | - | - | - | d_grid +0.27% | 0.0822 | - | 0.06..0.11 | yes |
 | k-w 2006 | S:mix0.6 | F3 | - | - | - | - | d_grid +0.34% | 0.0684 | - | 0.06..0.11 | yes |
 | k-w 2006 | S:mix0.9 | F3 | - | - | - | - | d_grid +0.34% | 0.0678 | - | 0.06..0.11 | yes |
-| k-w 2006 | apg:b1n:1500 | F4 | 5.0954 | 5.8804 | 4.8615 | - | d_ind +0.00% | 5.6465 | - | -5..5 | no |
 | k-w 2006 | apg:b1n:1800 | F4 | 8.3864 | 9.2908 | 8.1737 | 9.0803 | d_ind +0.00% | 9.0803 | - | -5..5 | no |
 | k-w 2006 | apg:b1n:2100 | F4 | 9.9725 | 10.8986 | 9.8062 | - | d_ind +0.00% | 10.7323 | - | -5..5 | no |
 | k-w 2006 | apg:b1n:2300 | F4 | 10.9396 | 11.8593 | 10.8291 | - | d_ind +0.00% | 11.7489 | - | -5..5 | no |
-| k-w 2006 | apg:b1n:600 | F4 | -9.8218 | -9.5730 | -10.2177 | - | d_ind +0.00% | -9.9689 | - | -5..5 | no |
 | k-w 2006 | apg:b2n:1500 | F4 | 11.2526 | 12.4731 | 10.6605 | 11.8626 | d_ind +0.00% | 11.8626 | - | -5..5 | no |
 | k-w 2006 | apg:b2n:1800 | F4 | 14.9169 | 16.4409 | 14.3806 | 15.9045 | d_ind +0.00% | 15.9045 | - | -5..5 | no |
 | k-w 2006 | apg:b2n:2100 | F4 | 16.1901 | 17.8181 | 15.8051 | 17.4720 | d_ind +0.00% | 17.4720 | - | -5..5 | no |
 | k-w 2006 | apg:b2n:2300 | F4 | 17.2289 | 18.8410 | 16.9965 | 18.6266 | d_ind +0.00% | 18.6266 | - | -5..5 | no |
-| k-w 2006 | apg:b2n:600 | F4 | -11.3714 | -11.0587 | -12.2182 | -11.8563 | d_ind +0.00% | -11.8563 | - | -5..5 | no |
-| k-w 2006 | apg:m13n:1500 | F4 | 7.8250 | 9.0424 | 7.4099 | 8.6368 | d_ind +0.02% | 8.6368 | - | -5..5 | no |
-| k-w 2006 | apg:m13n:1800 | F4 | 9.5049 | 10.8077 | 9.2545 | 10.5640 | d_ind +0.01% | 10.5640 | - | -5..5 | no |
 | k-w 2006 | apg:m13n:2100 | F4 | 11.2750 | 12.5616 | 11.0859 | 12.3760 | d_ind +0.01% | 12.3760 | - | -5..5 | no |
 | k-w 2006 | apg:m13n:2300 | F4 | 10.7174 | 11.9338 | 10.5741 | 11.7821 | d_ind +0.01% | 11.7821 | - | -5..5 | no |
-| k-w 2006 | apg:m13n:600 | F4 | -10.6770 | -10.3561 | -11.2614 | -10.9652 | d_ind +0.00% | -10.9652 | - | -5..5 | no |
 | k-w 2006 | apg:m16n:1500 | F4 | 15.9906 | 17.8547 | 14.9570 | 16.8256 | d_ind +0.00% | 16.8256 | - | -5..5 | no |
 | k-w 2006 | apg:m16n:1800 | F4 | 18.3387 | 20.4193 | 17.5674 | 19.6440 | d_ind +0.00% | 19.6440 | - | -5..5 | no |
 | k-w 2006 | apg:m16n:2100 | F4 | 18.4267 | 20.4893 | 18.0510 | 20.1568 | d_ind +0.00% | 20.1568 | - | -5..5 | no |
 | k-w 2006 | apg:m16n:2300 | F4 | 16.7744 | 18.7115 | 16.4971 | 18.4681 | d_ind +0.00% | 18.4681 | - | -5..5 | no |
-| k-w 2006 | apg:m16n:600 | F4 | -11.4576 | -10.9726 | -12.8595 | -12.4346 | d_ind +0.00% | -12.4346 | - | -5..5 | no |
 | k-w 2006 | apg:m18n:1500 | F4 | 24.9447 | 27.3215 | 22.7647 | 25.0622 | d_ind +0.00% | 25.0622 | - | -5..5 | no |
 | k-w 2006 | apg:m18n:1800 | F4 | 28.4653 | 31.2191 | 27.2489 | 30.0547 | d_ind +0.00% | 30.0547 | GRID-y | -5..5 | no |
 | k-w 2006 | apg:m18n:2100 | F4 | 30.2339 | 33.0738 | 29.3410 | 32.3143 | d_ind +0.00% | 32.3143 | GRID-y | -5..5 | no |
 | k-w 2006 | apg:m18n:2300 | F4 | 20.4333 | 22.9375 | 20.0487 | 22.5754 | d_ind +0.00% | 22.5754 | GRID-y | -5..5 | no |
-| k-w 2006 | apg:m18n:600 | F4 | -11.0062 | -10.5714 | -12.6479 | -12.1429 | d_ind +0.00% | -12.1429 | - | -5..5 | no |
 
 5. Cells whose reading changes or was re-examined (old = Result 109 S on Result 106's label and Vf)
 | Column | cell | old value | old label | old pass | new value | new pass | why |
@@ -198,28 +194,20 @@ all runs at Result 106's R1 caps; d as Result 106 (error rows on 1 + error); thr
 | Principle | apg:m18n:1800 | -1.5599 | NOT CONVERGED GRID-x | no | 0.3858 | yes | F1 |
 | Principle | apg:m18n:2100 | -0.8253 | NOT CONVERGED GRID-x | no | 0.9473 | yes | F1 |
 | Principle | apg:m18n:2300 | -6.9314 | NOT CONVERGED GRID-x | no | -5.5737 | no | F1 |
-| Principle | S:mix0 | 0.1220 | NOT CONVERGED GRID-y,GRID-x | no | 0.1220 | no | FLOOR FLOOR,GRID-x,GRID-y |
-| k-w 2006 | apg:b1n:600 | -9.9734 | CONVERGED  | no | -9.9689 | no | F4 |
-| k-w 2006 | apg:b1n:1500 | 3.7482 | CONVERGED  | yes | 5.6465 | no | F4 |
+| Principle | S:mix0 | 0.1220 | NOT CONVERGED GRID-y,GRID-x | no | 0.2038 | no | F7 FLOOR,GRID-x,GRID-y |
 | k-w 2006 | apg:b1n:1800 | 6.5217 | CONVERGED  | no | 9.0803 | no | F4 |
 | k-w 2006 | apg:b1n:2100 | 7.6362 | CONVERGED  | no | 10.7323 | no | F4 |
 | k-w 2006 | apg:b1n:2300 | 8.3596 | CONVERGED  | no | 11.7489 | no | F4 |
-| k-w 2006 | apg:b2n:600 | -11.8615 | CONVERGED  | no | -11.8563 | no | F4 |
 | k-w 2006 | apg:b2n:1500 | 8.9776 | CONVERGED  | no | 11.8626 | no | F4 |
 | k-w 2006 | apg:b2n:1800 | 11.9263 | CONVERGED  | no | 15.9045 | no | F4 |
 | k-w 2006 | apg:b2n:2100 | 12.6449 | CONVERGED  | no | 17.4720 | no | F4 |
 | k-w 2006 | apg:b2n:2300 | 13.5254 | CONVERGED  | no | 18.6266 | no | F4 |
-| k-w 2006 | apg:m13n:600 | -10.9716 | NOT CONVERGED GRID-y | no | -10.9652 | no | F4 |
-| k-w 2006 | apg:m13n:1500 | 6.3599 | NOT CONVERGED GRID-y | no | 8.6368 | no | F4 |
-| k-w 2006 | apg:m13n:1800 | 7.5765 | NOT CONVERGED GRID-y | no | 10.5640 | no | F4 |
 | k-w 2006 | apg:m13n:2100 | 8.8017 | NOT CONVERGED GRID-y | no | 12.3760 | no | F4 |
 | k-w 2006 | apg:m13n:2300 | 7.9573 | NOT CONVERGED GRID-y | no | 11.7821 | no | F4 |
-| k-w 2006 | apg:m16n:600 | -12.4429 | CONVERGED  | no | -12.4346 | no | F4 |
 | k-w 2006 | apg:m16n:1500 | 13.3182 | CONVERGED  | no | 16.8256 | no | F4 |
 | k-w 2006 | apg:m16n:1800 | 15.0059 | CONVERGED  | no | 19.6440 | no | F4 |
 | k-w 2006 | apg:m16n:2100 | 14.7242 | CONVERGED  | no | 20.1568 | no | F4 |
 | k-w 2006 | apg:m16n:2300 | 12.9105 | CONVERGED  | no | 18.4681 | no | F4 |
-| k-w 2006 | apg:m18n:600 | -12.1487 | CONVERGED  | no | -12.1429 | no | F4 |
 | k-w 2006 | apg:m18n:1500 | 20.3487 | CONVERGED  | no | 25.0622 | no | F4 |
 | k-w 2006 | apg:m18n:1800 | 23.7933 | NOT CONVERGED GRID-y | no | 30.0547 | no | F4 GRID-y |
 | k-w 2006 | apg:m18n:2100 | 25.0330 | NOT CONVERGED GRID-y | no | 32.3143 | no | F4 GRID-y |
@@ -249,18 +237,20 @@ all runs at Result 106's R1 caps; d as Result 106 (error rows on 1 + error); thr
 | Column | Result 109 S: wall / bl / free / sep | total | Result 113: wall / bl / free / sep | total | check vs r109 json |
 |---|---|---|---|---|---|
 | Principle | 20 / 7 / 2 / 0 | 28.9% | 20 / 12 / 2 / 0 | 32.6% | MATCH |
-| k-w 2006 | 18 / 5 / 0 / 0 | 21.0% | 18 / 4 / 7 / 0 | 36.2% | MATCH |
+| k-w 2006 | 18 / 5 / 0 / 0 | 21.0% | 18 / 5 / 7 / 0 | 36.9% | MATCH |
 | S-A | 10 / 16 / 2 / 0 | 25.9% | 10 / 19 / 4 / 0 | 32.7% | MATCH |
 | Result 61 | 20 / 7 / 1 / 0 | 26.7% | 20 / 7 / 3 / 0 | 31.2% | MATCH |
 | K1 | 3 / 0 / 5 / 0 | 14.2% | 3 / 0 / 5 / 0 | 14.2% | MATCH |
 | K2 c1.0 | 0 / 6 / 6 / 0 | 18.0% | 0 / 6 / 6 / 0 | 18.0% | MATCH |
 | K2B c1.0 | 16 / 2 / 6 / 0 | 30.5% | 16 / 2 / 6 / 0 | 30.5% | MATCH |
 
+   bracket, reading A of C1 (Result 106's GRID tags kept on F1/F4/F7 cells although re-tested): Principle 28.9%, k-w 2006 36.9%, S-A 30.5%, Result 61 31.2%, K1 14.2%, K2 c1.0 18.0%, K2B c1.0 30.5%
+
 7. Diagnostic outside the score (coordinator ruling): k-w 2006 marched wake at kinf 1e-12, nutinf_rel 1
    B' 0.1048, R2y' 0.1057, R2x' 0.1046, R2xy' -, Vf' 0.1055, independence (kinf 1e-14) d +1.24%, floor (umin_rel 1e-3) d +0.00%, tags none; band 0.06..0.105: outside
-   k-w 2006 total: frozen reading 36.2% (the frozen FREE test scaled omega_inf alone and did not reach this setting); with this cell at its diagnostic value 36.2% (the diagnostic value is outside the band or tagged: the bracket is a single value)
+   k-w 2006 total: frozen reading 36.9% (the frozen FREE test scaled omega_inf alone and did not reach this setting); with this cell at its diagnostic value 36.9% (the diagnostic value is outside the band or tagged: the bracket is a single value)
    no other column was checked with both k_inf and omega_inf scaled (S-A and the K-series have a single free-stream value, which FREE scaled)
 
    note: K2B c1.0 free-shear jobs share the scorer key with K2 c1.0: True (tested once, applied to both)
-   jobs: 155; with an error or NOT TESTED: 0
+   jobs: 159; with an error or NOT TESTED: 0
    jobs with a solve or step at its R1 cap: 20: k-w 2006|sim|round_jet|{"sim_free": {"Winf": 1e-06}}; S-A|zpg|None|{"bl_n": 639, "zpg_dx": 0.005}; k-w 2006|sim|round_jet|{}; S-A|zpg|None|{"sa_nu_inf": 0.03}; S-A|zpg|None|{"zpg_dx": 0.0025}; k-w 2006|sim|plane_wake|{}; k-w 2006|sim|plane_jet|{"sim_free": {"Winf": 1e-06}}; S-A|zpg|None|{"_r0": true, "zpg_dx": 0.005}; Principle|apg|m16n|{"apg_dx": 0.005}; Principle|apg|m18n|{"apg_dx": 0.0025}; k-w 2006|sim|plane_jet|{}; Principle|apg|m18n|{"apg_dx": 0.005}; Principle|apg|m18n|{"_r0": true, "apg_dx": 0.005}; S-A|zpg|None|{"zpg_dx": 0.01}; S-A|zpg|None|{}; Principle|apg|m16n|{"_r0": true, "apg_dx": 0.005}; Principle|apg|m18n|{"apg_dx": 0.01}; Principle|apg|m16n|{"apg_dx": 0.0025}; S-A|zpg|None|{"zpg_dx": 0.005}; k-w 2006|sim|plane_wake|{"sim_free": {"Winf": 1e-06}}

@@ -79,13 +79,18 @@ class Runner:
 
     def _path(self, i):
         import hashlib
-        return CK / (hashlib.sha1(i.encode()).hexdigest()[:16] + ".json")
+        return getattr(self, "dir", CK) / (hashlib.sha1(i.encode()).hexdigest()[:16] + ".json")
 
     def run(self, specs):
         """specs: {id: spec}; runs the missing ones, at most self.n at a time, each a subprocess with the 3 h budget."""
         todo = [(i, s) for i, s in specs.items() if i not in self.res]
         running = {}
-        CK.mkdir(exist_ok=True)
+        if self.use_ck:
+            CK.mkdir(exist_ok=True)
+            self.dir = CK
+        elif not getattr(self, "dir", None):
+            import tempfile
+            self.dir = Path(tempfile.mkdtemp(prefix="r113_"))   # a fresh run never touches the checkpoint directory
         while todo or running:
             while todo and len(running) < self.n:
                 i, s = todo.pop(0)
@@ -118,10 +123,6 @@ class Runner:
                         f.unlink()
                 del running[i]
                 print(f"done {i} {d['sec']} s ({len(self.res)} jobs)", file=sys.stderr, flush=True)
-        if not self.use_ck:
-            for f in CK.glob("*"):
-                f.unlink()
-            CK.rmdir() if CK.is_dir() else None
 
 
 class Plan:
@@ -309,6 +310,8 @@ def evaluate(res):
             if a is None or I is None or (kind == "wakemarch" and fl is None):
                 continue
             for k, o in a.items():
+                if not (tt[k][2] is None or abs(tt[k][2]) > TOL):
+                    continue                                    # T4 is per cell (AUDIT finding 1): this cell did not trigger
                 di = d(val(I, k), o["B"], k)
                 if di is None or abs(di) > TOL:
                     o["tags"].append("FREE")
@@ -415,7 +418,16 @@ def evaluate(res):
                 tags = kept + o["tags"] + (["FLOOR"] if trig(fl) else [])
                 touch(col, k, o["Vf"], tags, "M", B=o["B"], R2y=o["R2y"], R2x=o["R2x"], R2xy=o["R2xy"], d_stop=m_[k][2])
             elif trig(fl):
-                touch(col, k, VERDICT[col][k]["Vf"], kept + ["FLOOR"], "FLOOR", d_floor=fl[k][2])
+                # F7 as frozen (AUDIT finding 3): umin_rel 1e-3 scored, Result 106's refinements there, independence 1e-4
+                a = audit(P, "F7", col, "mix", r, dict(umin_rel=1e-3), True, [k])
+                I = P.get("F7:IND", col, "mix", r, umin_rel=1e-4)
+                if a is None or I is None:
+                    continue
+                o = a[k]
+                di = d(val(I, k), o["B"], k)
+                tags = [t_ for t_ in kept if not t_.startswith("GRID")] + o["tags"] + (["FLOOR"] if (di is None or abs(di) > TOL) else [])
+                touch(col, k, o["Vf"], tags, "F7", B=o["B"], R2y=o["R2y"], R2x=o["R2x"], R2xy=o["R2xy"], d_floor=fl[k][2], d_ind=di,
+                      d_cap=o.get("d_cap"))
 
     # ---- F1: marched boundary-layer cells with Result 106 tag GRID-x
     for col, kind, case, dxk, dx0 in (("Principle", "apg", "m16n", "apg_dx", 0.02), ("Principle", "apg", "m18n", "apg_dx", 0.02),
@@ -605,6 +617,9 @@ def report(res, rep):
             if k.startswith("rm:"):
                 continue
             print(f"| {t['col']} | {t['kind']} {t['case'] if t['case'] is not None else ''} | {k} | {f(b)} | {f(v)} | {pc(dd)} | {'yes' if (dd is None or abs(dd) > TOL) else 'no'} | FLOOR, {t['note']} |")
+    for case, q in rep["f2"].items():
+        for nm, x in (("FLOOR (umin_rel 1e-3), on the F2 march (C6)", q["floor"]), ("FREE (ntinf_rel 0.03), on the F2 march", q["free"])):
+            print(f"| S-A | sim_march {case} | S:{case} | {f(x[0])} | {f(x[1])} | {pc(x[2])} | {'yes' if (x[2] is None or abs(x[2]) > TOL) else 'no'} | {nm} |")
     for t in rep["checkM"]:
         print(f"| {t['col']} | mix {t['r']:g} | S:mix{t['r']:g} | {f(t['x40'])} | {f(t['x400'])} | {pc(t['d'])} | {'yes' if t['trigger'] else 'no'} | check M |")
     print()
@@ -646,6 +661,18 @@ def report(res, rep):
         o, n_ = q["old"], q["new"]
         print(f"| {col} | {o['wall']} / {o['bl']} / {o['free']} / {o['sep']} | {100 * q['old_total']:.1f}% | "
               f"{n_['wall']} / {n_['bl']} / {n_['free']} / {n_['sep']} | {100 * q['new_total']:.1f}% | {chk} |")
+    print()
+    alt = {}
+    for col in C.COLS:
+        cnt = dict(sc[col]["new"])
+        for (c_, key), t_ in rep["touched"].items():
+            if c_ == col and t_["src"] in ("F1", "F4", "F7") and (not t_["tags"]) and in_band(key, t_["value"]) \
+                    and any(x.startswith("GRID") for x in VERDICT[col][key]["tags"]):
+                cnt[C.FAMILY[key]] -= 1
+        alt[col] = sum(cnt[f_] / NFAM[f_] for f_ in NFAM) / len(NFAM)
+    print("   bracket, reading A of C1 (Result 106's GRID tags kept on F1/F4/F7 cells although re-tested): " +
+          ", ".join(f"{c_} {100 * v:.1f}%" for c_, v in alt.items()))
+    js_alt = alt
     print()
     dg = rep.get("diag")
     if dg:
