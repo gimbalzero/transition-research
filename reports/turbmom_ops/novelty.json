@@ -911,6 +911,22 @@
    "difference": "operator (non-normal, lift-up) LRA response legs in a one-time wall-turbulence triad with per-iteration realisability check",
    "report": "reports/turbmom_ops/prior_art_reports/lra_t_optriad_checked_before.md",
    "second_check": null
+  },
+  {
+   "item": "The Principle (after R115)",
+   "kind": "result",
+   "title": "Algebraic mixing length with harmonic two-surface distance, forcing-set stress power, axis factor and stress-scaled damping, one constant set, scored across families (after Result 115)",
+   "stage": "after",
+   "date": "2026-12-15",
+   "commit": "2c0a897",
+   "rating": "N2",
+   "confidence": "medium",
+   "depth": "standard",
+   "read_in_full": 4,
+   "nearest": "Galbraith, Sjolander and Head 1977 (kappa y D sqrt(tau/tau_w)) with Mellor-Yamada 1982 harmonic two-surface length and Rudy and Bushnell 1973 velocity-level edge widths",
+   "difference": "harmonic two-surface distance as the algebraic length with turbulent edges as surfaces, laminar-forcing tau, (r/R)^q, one constant set across walls, boundary layers and free shear; not found",
+   "report": "reports/turbmom_ops/prior_art_reports/principle_after_r115.md",
+   "second_check": null
   }
  ],
  "owed": [

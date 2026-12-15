@@ -520,3 +520,14 @@ inhomogeneous wall LRA. N1, medium confidence, shallow.
 - Checking realisability rather than constructing it is published practice: EDQNM with waves, the MIC variants (N1). Known failures: quasi-normal (Ogura 1963), EDQNM with waves.
 - A realisable auxiliary-OU embedding of a matrix memory exists outside turbulence (Ceriotti et al. 2010). This is option 2, N2.
 - Overall N2, medium confidence, shallow search.
+
+**The Principle AFTER Result 115 (2026-12-15).** [Prior-art report](prior_art_reports/principle_after_r115.md).
+- Not found published as a whole. Each factor has a counterpart: van Driest damping; Cebeci–Smith stress-scaled damping;
+  Galbraith, Sjolander & Head 1977 ℓ = κyD√(τ/τ_w) (secondary source only); Xu & Xu 2026 stress-ratio power with
+  per-flow constants; Mellor–Yamada 1982 harmonic two-surface length, but as a wall-proximity function inside a q²l
+  transport model; Rudy & Bushnell 1973 velocity-level edge widths with separate planar/axisymmetric constants.
+- Not found: the harmonic two-surface distance used directly as the algebraic length with turbulent edges as surfaces;
+  the laminar-forcing stress as τ; the (r/R)^q axis factor; one algebraic constant set scored across walls, boundary
+  layers and free shear. N2, medium confidence, standard depth (unchanged from the R61 AFTER rating).
+- Open: Galbraith 1977, Johnson & King 1985, Pirozzoli 2014, Wolfshtein 1970 primaries not read.
+
