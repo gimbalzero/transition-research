@@ -75,7 +75,7 @@ with get_context("fork").Pool(NW) as p:
     ms = p.map(response, range(Nt))
 mem = MemTable(gt, s); worst = 0.0
 for j, m in enumerate(ms):
-    gs = np.interp(TAU, s, gt[j]); Im, Ig = np.trapz(m, TAU), np.trapz(gs, TAU)
+    gs = np.interp(TAU, s, gt[j]); Im, Ig = np.trapezoid(m, TAU), np.trapezoid(gs, TAU)
     hm = TAU[np.argmax(m < 0.5)] if (m < 0.5).any() else float("nan")
     worst = max(worst, abs(Im / Ig - 1))
     print(f"phi {np.pi * j / Nt:.3f}: m at tau 0.25, 0.5, 1, 2: {np.round(np.interp([0.25, 0.5, 1, 2], TAU, m), 3)}  "
