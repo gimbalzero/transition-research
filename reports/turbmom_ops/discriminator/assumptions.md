@@ -182,3 +182,12 @@ is used.
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
 | 85 | Starting the APG march at x ≈ 347 from the LES u (σ/l/ν_t from the LES stress, or local equilibrium) does not bias C_f at x = 600 (inflow development) | harness | D69: starts at 347, 450 and 523 give the same or worse x = 600 error (Principle −15 → −27, S-A −16 → −21); the deficit appears within 75 units of any start, from an inflow matching the LES C_f to 0.1% | two cases (b1n, m18n), two models | **REFUTED as the cause** (the failure is a fast model response at the local LES state) |
+
+### D70
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 86 | ℓ_U = u_τ/(dU/dy) is resilient to APG in y⁺ ≥ 30, y ≤ 0.15 δ₉₉ of the Bobke layers (Coleman 2018 §3.5); by the exact identity ℓ_t = ℓ_U √(−uv⁺) the mixing length then is not | D70 E1 | T1 frozen in D70 §5 (blind prediction T1a/T1b), not yet run | Coleman 2018 Fig. 14c shows ℓ_t < κy above y⁺ ≈ 60 at low Re | open (test frozen) |
+| 87 | The inner length's equilibrium target under APG depends on a state variable Z absent from the local stress profile (rivals: low Re_θ, sign of dβ/dx, outer stress below equilibrium) | D70 §3–5; D67 | needed s at x = 600 is 0.42–0.58 against ≤ 0.23 at x ≥ 1500 (screen-grade) | Z1 and Z2 collinear on the Bobke rows | closure assumption, untested |
+| 88 | A fixed stress factor max(τ̂,1)^s in the edge cap (family A; s = 1/2 is the ℓ_U-resilient form) serves both x = 600 and x ≥ 1500 | D70 §3 | a priori, frozen-stress ΔC_f: s = 1/2 fits x = 600 within −2…+4 points, overshoots x ≥ 1500 by 7–39 | screen-grade estimate, not a solve; SEEN | excluded (screen-grade) |
+| 89 | A streamline relaxation of l, ν_t, σ or τ̂ toward the Principle's own equilibrium supplies the APG history (family B) | D70 §4 | on paper: τ̂ lag has the wrong sign; l/ν_t/σ lag has a β-blind inner target (E2) and would need L_r ≳ 55 δ₉₉ given D69, against R48's ZPG degradation for any λ > 0 | not Johnson–King (whose target depends on the pressure gradient) | excluded on paper |
