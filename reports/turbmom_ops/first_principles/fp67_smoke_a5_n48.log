@@ -1,0 +1,1 @@
+commit c9d6256; cmd: ../../../.venv/bin/python fp67_a6m_solve.py 48 80 1.0 96 0.256 30 0.01; env: AAM=6 G7FORM=sbp4 LFORM=galerkin NPSI=8 NT=8 NWORK=4 OMP_NUM_THREADS=1 OUT=states_a6/smoke_a5_n48 SHEAR=1 
