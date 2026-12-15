@@ -1,0 +1,9 @@
+[screen] plane_jet n 1001 a 0.76: S 0.10478 (conv True), S(1) 0.18140, S/(a^2 S(1)) - 1 = +1.46e-11
+[screen] plane_jet n 1001 a 0.87: S 0.13730 (conv True), S(1) 0.18140, S/(a^2 S(1)) - 1 = +2.06e-11
+[screen] plane_jet n 2001 a 0.76: S 0.10476 (conv True), S(1) 0.18137, S/(a^2 S(1)) - 1 = -4.99e-11
+[screen] plane_jet n 2001 a 0.87: S 0.13728 (conv True), S(1) 0.18137, S/(a^2 S(1)) - 1 = -4.39e-11
+[screen] round_jet n 1001 a 0.76: S 0.07157 (conv True), S(1) 0.12391, S/(a^2 S(1)) - 1 = +1.46e-11
+[screen] round_jet n 1001 a 0.87: S 0.09378 (conv True), S(1) 0.12391, S/(a^2 S(1)) - 1 = +2.06e-11
+[screen] round_jet n 2001 a 0.76: S 0.07157 (conv True), S(1) 0.12390, S/(a^2 S(1)) - 1 = +1.46e-11
+[screen] round_jet n 2001 a 0.87: S 0.09378 (conv True), S(1) 0.12390, S/(a^2 S(1)) - 1 = +2.06e-11
+[screen] P2 HOLDS: worst |deviation| 4.99e-11

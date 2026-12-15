@@ -6357,7 +6357,7 @@ Reading: within the screen, the flank cut acts as a threshold switch on the edge
 and it cannot place both jets with one constant. Member (a) drops below (d), the layer functional, which is now the
 top open member.
 
-## D57 (2026-12-15). A layer functional for the Principle's free-shear branch (D45 §8): what must it reduce to on wall flows, what does it measure, and can it pass the jets? Status: CLASS STATEMENT on paper. Prediction P-D57 committed before the screen; screen below (§11). Research session `claude/principle-jets-derivation`.
+## D57 (2026-12-15). A layer functional for the Principle's free-shear branch (D45 §8): what must it reduce to on wall flows, what does it measure, and can it pass the jets? Status: CLASS STATEMENT, NEGATIVE for layer functionals of the similarity indices: no g(D_L) passes the round jet with the wake, and no monotone one passes the mixing layer, plane jet and round jet together. The load-bearing step P2 was confirmed by the sketch screen (screen-grade); P-D57 was committed at db25c6e9, before the run. Research session `claude/principle-jets-derivation`.
 
 ### 1. Question and literature
 
@@ -6488,3 +6488,12 @@ See §11.
 Decisive test, stated in advance:
 - run the Principle's similarity jets with κ → aκ, a ∈ {0.76, 0.87}, at n 1001 and 2001;
 - P2 holds if every |S(a)/(a² S(1)) − 1| ≤ 0.005.
+
+**Outcome (SCREEN-GRADE, `reports/turbmom_ops/sketches/d57_layer_functional/screen.log`).** P2 holds. The worst
+|S(a)/(a² S(1)) − 1| is 5·10⁻¹¹ over both jets, a ∈ {0.76, 0.87} and n ∈ {1001, 2001}, so the solver closes the
+edge under uniform scaling to round-off. E1's per-row reading is therefore exact for one-number-per-layer functionals
+on the jets, and P1 stands. Reading: a layer functional built from the similarity indices on the no-owning-wall
+branch keeps every wall-owned row bit-identical by construction, but it cannot pass the round jet together with the
+wake (equal D_L, disjoint needs, a 2.4% gap that rests on the wake band's lower edge 0.060). No monotone member
+passes the mixing layer, plane jet and round jet together. What remains open is a functional that varies across the
+layer (Result 61 type), which D44 constrains.
