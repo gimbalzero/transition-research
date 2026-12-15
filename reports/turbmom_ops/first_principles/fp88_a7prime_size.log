@@ -1,0 +1,5 @@
+STATE smoke_a3_coarse.npz n 32 xi_min 0.01 TCF 1.0; A7 rate linear in nu to 2.5e-16; g solves 20/24 its (change 7e-10/6e-10)
+tau_c / g half-life: min 6.96e-04 max 2.09e+00
+int g: fuller / A7' - 1 per angle [0.0048 0.0048 0.0047 0.0045 0.0042 0.0045 0.0047 0.0048]
+theta_kpq over the S1 nodes: fuller / A7' - 1 median +0.0101, max |.| 0.0143
+max |g fuller - g A7'| 5.187e-03  (reading: lessons.md rule, 10% removal threshold; 9.15)

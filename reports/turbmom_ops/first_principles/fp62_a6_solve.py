@@ -42,8 +42,13 @@ def work(j):
     sk = np.real(np.sum(Wd * np.diag(Gs @ R + R @ Gs.conj().T)))
     nzt = np.real(np.sum(Wd * np.diag(N + N.conj().T)))
     return S @ X @ S.conj().T, eta + eta_sub, np.linalg.eigvals(B).real.max(), tr, sk, nzt
-t0 = time.time(); HIST = []; AAX, AAF = [], []; AAM = int(os.environ.get('AAM', 0))
-for it in range(its):
+t0 = time.time(); HIST = []; AAX, AAF = [], []; AAM = int(os.environ.get('AAM', 0)); it0 = 0
+CKPT = os.environ.get("OUT", "state") + "_ckpt.npz"   # full solver state after each iteration (r, mu, Anderson history)
+if os.environ.get("RESUME") == "1" and os.path.exists(CKPT):   # exact continuation: bit-identical to an uninterrupted run
+    c0 = np.load(CKPT); r, mu = c0["r"], c0["mu"]; it0 = int(c0["it"])
+    AAX = [x for x in c0["AAX"]]; AAF = [x for x in c0["AAF"]]
+    print(f"resumed from {os.path.basename(CKPT)} at it {it0}", flush=True)
+for it in range(it0, its):
     Pt = production_total(g, r, Nt); nu = nu_subgrid(g, Pt, Cs)
     ST.update(r=r, mu=mu, nu=nu)
     with get_context("fork").Pool(int(os.environ.get("NWORK", min(4, Nt)))) as p: out = p.map(work, range(Nt))
@@ -73,6 +78,8 @@ for it in range(its):
     np.savez(os.environ.get("OUT", "state") + "_run.npz", r=r, mu=mu)
     print(f"it {it:2d}: dr {dr:.2e} dmu {dmu:.2e} mu {np.round(mu, 3)} maxRe(B) {max(o[2] for o in out):+.2e} min eig {mins:+.1e} "
           f"E {energy(g, r):.4e} T/noise {sum(o[3] for o in out) / sum(o[5] for o in out):+.4f} sink/noise {sum(o[4] for o in out) / sum(o[5] for o in out):+.4f} [{time.time()-t0:.0f}s]", flush=True)
+    if os.environ.get("CKPT") == "1":
+        np.savez(CKPT + ".tmp.npz", r=r, mu=mu, it=it + 1, AAX=np.array(AAX), AAF=np.array(AAF)); os.replace(CKPT + ".tmp.npz", CKPT)
     if dr < 1e-5 and dmu < 1e-5:   # stop rule; the validity condition is dr < 1e-3 (DERIV 9.6)
         print("converged"); break
 np.savez(os.environ.get("OUT", "state") + ".npz", r=r, mu=mu)
