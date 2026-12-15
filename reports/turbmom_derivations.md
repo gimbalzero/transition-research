@@ -7424,7 +7424,7 @@ free-shear-only modification there.
 
 **Assumption A80 (ledger #80).** First-order mapping: needed edge = (needed factor) × (Principle edge) at fixed shape.
 
-## D65 (2026-12-15). Which assumption of the Principle's wall branch breaks under mild APG (x 1500–2300, β ≈ 1–2)? A priori, data only. Status: PREDICTION (this commit, before any computation). Research session `claude/principle-jets-derivation`.
+## D65 (2026-12-15). Which assumption of the Principle's wall branch breaks under mild APG (x 1500–2300, β ≈ 1–2)? A priori, data only. Status: CAUSE NAMED (data only; prediction committed at 32b5b2fb, before the computation). The broken assumption is the composition min(τ̂^p, 1 − y/Y) of W1 and W2: under APG the edge cap (≤ 1) binds wherever τ̂ > 1, so the Principle's inner and middle length cannot follow the measured rise with the stress. The local reading is supported (error tracks β at r 0.78, x at r 0.00); the inflow-recovery reading is not, at x ≥ 1500. No candidate proposed. Research session `claude/principle-jets-derivation`.
 
 ### 1. Question
 
@@ -7475,3 +7475,46 @@ Uncertainties:
 - l_m is ill-conditioned where dU/dy is small (near the edge), so η > 0.7 is excluded;
 - the LES stations are every 10th x station;
 - b2n's vv defect does not enter (uv and U only).
+
+### 5. Outcome (`validation/turbmom_d65_apg_length.py`, `.log`; data only)
+
+R = l_P/l_m, each APG value divided by the ZPG value at matched Re_θ (ZPG R: inner 0.81–0.85, middle 0.95–1.03,
+outer 1.22–1.30 at Re_θ 2000–4060):
+
+| Case (β at x 1500–2300) | inner, y⁺ 30–η 0.1 | middle, η 0.1–0.3 | outer, η 0.3–0.7 | C_f error (diagnostic) |
+|---|---|---|---|---|
+| b1n (0.96 → 0.67) | 0.88–0.90 | 0.87–0.89 | 1.02–1.03 | −8.1 to −5.2 |
+| m13n (1.09 → 0.77) | 0.85–0.88 | 0.84–0.85 | 0.99–1.03 | −7.6 to −6.6 |
+| b2n (2.07 → 1.10) | 0.80–0.83 | 0.83–0.88 | 1.01–1.06 | −7.0 to −4.9 |
+| m16n (2.36 → 0.98) | 0.79–0.80 | 0.80–0.83 | 1.03–1.07 | −7.0 to −4.6 |
+| m18n x 1500/1800 (4.25, 3.56) | 0.71 | 0.76–0.82 | 1.13–1.14 | −0.9, +0.4 |
+| m18n x 2100/2300 (2.54, 0.97) | 0.73–0.74 | 0.77–0.82 | 1.00, 0.96 | +1.0, −5.6 |
+
+Recovery test over the 20 rows at x ≥ 1500: r(error, x − 347) = +0.00; r(error, β) = +0.78; r(error, H) = +0.80.
+
+**Against the prediction.**
+- P1 holds. Inner and middle R fall 10–16% below the ZPG value at mild APG, and further, 18–29%, as β grows.
+- P2 (recovery) does not hold.
+- P3 holds: r with x is 0.00.
+
+**Reading.**
+- In APG the measured stress length rises above the ZPG shape in the inner and middle layer, and the rise grows with
+  β. The Principle's length cannot rise there. Its stress factor τ̂^p exceeds 1 wherever τ̂ > 1, which is where the
+  stress grows from the wall under APG, so the minimum with the edge cap (1 − y/Y ≤ 1) always selects the cap. In APG
+  the Principle reduces to the ZPG shape κ y D (1 − y/Y), and τ̂ acts only through D.
+- That inner and middle shortfall is consistent in sign with the C_f under-prediction: less mixing near the wall.
+- The C_f deficit vanishes at m18n x 1500–1800 because the outer region there has the opposite error. R is 1.13–1.14:
+  the Principle's outer length is too long, matching L4's measured outer shortening at β 2–3. The two errors
+  compensate. At m18n x 2300 the outer excess is gone (0.96) and the deficit returns (−5.6), as the reading requires.
+  This explains the non-monotone dependence on β.
+- **Named broken assumption (ledger #81):** the composition min(τ̂^p, 1 − y/Y). Under APG it blocks the stress
+  factor W2 wherever τ̂ > 1, and leaves the outer edge cap W1 unshortened. Two errors of opposite sign, inner/middle
+  too short and outer too long at high β, sum to the observed C_f pattern.
+- At mild APG, τ̂^p in the inner/middle layer, about 1.1–1.3 for τ̂ 1.2–1.5, is of the size of the missing 12–16%. That
+  is a direction for a later candidate, not proposed here.
+
+**Scope and cautions.**
+- The test is a priori: l_P is evaluated on the measured state, not on the Principle's own solution.
+- R's absolute level in ZPG differs from 1 (inner 0.82–0.85, outer 1.22–1.30), so only ratios to ZPG are read.
+- The x = 600 rows (every model fails) are outside this test.
+- l_m is excluded above η 0.7.

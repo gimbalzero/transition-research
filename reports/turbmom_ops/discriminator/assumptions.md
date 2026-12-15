@@ -152,3 +152,9 @@ is used.
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
 | 80 | First order: the needed edge equals the needed length factor times the Principle's own edge, at fixed shape | D55 E1 (S ∝ Λ²) | — | shape response (A63, A70 broken in other settings) | used a priori (D64) |
+
+### D65
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 81 | Under APG the Principle's wall-branch length min(τ̂^p, 1 − y/Y) follows the measured stress length (the edge cap binds wherever τ̂ > 1) | Result 50's length rule | D65 (data, a priori): inner/middle l_P/l_m falls 10–16% below its ZPG value at β ≈ 1 and 18–29% at β 2–4; outer +13–14% at m18n x 1500–1800; C_f error tracks β (r 0.78), not x (r 0.00) | evaluated on the measured state, not a solution | **BROKEN under APG** (D65) |
