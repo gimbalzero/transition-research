@@ -8,3 +8,5 @@ commit 9394753; cmd: sh -c python validation/turbmom_sep_step_sa_l2.py > validat
 resumed from /home/user/transition-research/validation/turbmom_sep_ckpt/step_sa_l2.ckpt.pkl at stage 0, outer iteration 1090
 resumed from /home/user/transition-research/validation/turbmom_sep_ckpt/step_sa_l2.ckpt.pkl at stage 0, outer iteration 1090
   it  1200  dvel 9.367e-04  dturb 1.429e-03
+  it  1400  dvel 1.190e-03  dturb 1.425e-03
+  it  1600  dvel 9.953e-04  dturb 1.817e-03
