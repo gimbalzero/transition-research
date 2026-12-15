@@ -4,7 +4,7 @@ Runs the scorecard's own S-A and k-omega 2006 code paths (src/turbmom/scorecard.
 changed) on the setups for which published values exist, at two resolutions (R1 = scorecard primary, R2 = grids
 doubled / steps halved; R4 = x4, only where R1 and R2 differ by more than 2%), and compares with
   [B97] Bardina, Huang & Coakley 1997, NASA TM-110446 (S-A self-similar spreading rates),
-  (k-omega 2006 free-shear items V5-V8, V7m withdrawn by Amendment 1: no lawful published value),
+  [W08] Wilcox 2008, AIAA J. 46, 2823, Table A1 (k-omega 2006 spreading rates, omega_inf -> 0; Amendment 2),
   [TMR] NASA TMR flat-plate validation C_f(Re_theta) and 2DFDC channel (data/tmr_sa_kw06_verification).
 
     python validation/turbmom_baseline_verification.py [--jobs 4] [--only V1,V5]  > validation/turbmom_baseline_verification.log
@@ -28,6 +28,10 @@ TOL = 0.02
 PUB = {  # item: (published value or (lo, hi) code range, source)
     "V1": (0.143, "B97 sec. 8c2 p. 29"), "V2": (0.253, "B97 sec. 9c2 p. 33"), "V3": (0.339, "B97 sec. 10c2 p. 37"),
     "V3m": (0.339, "B97 sec. 10c2 (far wake)"), "V4": ((0.107, 0.109), "B97 sec. 7, fig. 7.4 (three codes)"),
+    "V5": (0.10740, "W08 Table A1"), "V6": (0.09388, "W08 Table A1"), "V7": (0.32600, "W08 Table A1"),
+    "V7m": (0.32600, "W08 Table A1 (far wake)"), "V8": (0.09643, "W08 Table A1"),
+    "V7md": (0.32600, "W08 Table A1 (far wake); diagnostic kinf 1e-12, nutinf_rel 1"),
+    "V8d": (0.09643, "W08 Table A1; diagnostic kinf 1e-12, nutinf_rel 1"),
 }
 RT_STATIONS = (3969.0, 4061.0, 6000.0, 10000.0, 14000.0)
 YP_STATIONS = (1e2, 1e3, 1e4, 1e5)
@@ -49,19 +53,30 @@ def sim(closure, case, n):
     return out
 
 
-def wakemarch(path, wm_dx):
-    m = dict(path="sigma", closure="sa") if path == "sa" else dict(path="komega")
-    r = SC._job(m, "wakemarch", None, dict(wm_dx=wm_dx))
-    return dict(S=float(r["S"]))
+def wakemarch(path, wm_dx, diag=False):
+    if not diag:
+        m = dict(path="sigma", closure="sa") if path == "sa" else dict(path="komega")
+        r = SC._job(m, "wakemarch", None, dict(wm_dx=wm_dx))
+        return dict(S=float(r["S"]))
+    # Amendment 2 diagnostic: the scorecard 'wakemarch' recipe (scorecard._job) with kinf 1e-12, nutinf_rel 1
+    yin, yout = SC._wm_grid({})
+    y = np.concatenate([yin, yout]); f0 = np.clip(1 - (y / 2.27) ** 1.5, 0, None) ** 2
+    h, _ = SG.march(y, 1 - 0.1 * f0, 1e12, "symmetry", 1.0, nu=1e-7, dx_frac=wm_dx, umin_rel=1e-2, closure="komega",
+                    kinf=1e-12, nutinf_rel=1.0, stop=lambda r: r is not None and r["yh"] > 30)
+    x = np.array([r["x"] for r in h]); yh = np.array([r["yh"] for r in h]); U0 = np.abs([r["Us"] for r in h])
+    Sloc = np.gradient(yh, x) / U0; k = (yh >= 15) & (yh <= 30)
+    return dict(S=float(np.mean(Sloc[k])))
 
 
-def mixing(path, n, dx, nutinf_rel=None):
+def mixing(path, n, dx, nutinf_rel=None, kinf=None):
     """The scorecard 'mix' recipe at r = 0 (scorecard._job), returning the final profile's width ratio too."""
     r = 0.0
     y = np.linspace(-1, 1, n) * 0.6; u0 = r + (1 - r) * 0.5 * (1 + np.tanh(y / 0.05))
     kw = dict(closure="sa") if path == "sa" else dict(closure="komega")
     if nutinf_rel is not None:
         kw["nutinf_rel"] = nutinf_rel
+    if kinf is not None:
+        kw["kinf"] = kinf
     h, fin = SG.march(y, u0, 1e12, "stream", 1.0, U_lo=r, nu=1e-7, dx_frac=dx, remesh=True, umin_rel=1e-2,
                       stop=lambda q: q is not None and (q["y09"] - q["y01"]) > 40 * 0.0659, **kw)
     x = np.array([q["x"] for q in h]); dd = np.array([q["y09"] - q["y01"] for q in h])
@@ -131,15 +146,21 @@ def channel(model, Re_tau, n):
 # ------------------------------------------------------------------------------------------------ jobs
 def jobs():
     J = []
-    for item, cl, case in (("V1", "sa", "plane_jet"), ("V2", "sa", "round_jet"), ("V3", "sa", "plane_wake")):
+    for item, cl, case in (("V1", "sa", "plane_jet"), ("V2", "sa", "round_jet"), ("V3", "sa", "plane_wake"),
+                           ("V5", "komega", "plane_jet"), ("V6", "komega", "round_jet"), ("V7", "komega", "plane_wake")):
         for lev, n in (("R1", 1001), ("R2", 2001), ("R4", 4001)):
             J.append((item, lev, "sim", (cl, case, n)))
-    for item, p in (("V3m", "sa"),):
+    for item, p in (("V3m", "sa"), ("V7m", "komega")):
         for lev, dx in (("R1", 0.01), ("R2", 0.005), ("R4", 0.0025)):
             J.append((item, lev, "wakemarch", (p, dx)))
-    for item, p in (("V4", "sa"),):
+    for item, p in (("V4", "sa"), ("V8", "komega")):
         for lev, n, dx in (("R1", 801, 0.01), ("R2", 1601, 0.005), ("R4", 3201, 0.0025)):
             J.append((item, lev, "mixing", (p, n, dx)))
+    # Amendment 2 diagnostics (setup, never the row value): omega_inf -> small
+    for lev, dx in (("R1", 0.01), ("R2", 0.005)):
+        J.append(("V7md", lev, "wakemarch", ("komega", dx, True)))
+    for lev, n, dx in (("R1", 801, 0.01), ("R2", 1601, 0.005)):
+        J.append(("V8d", lev, "mixing", ("komega", n, dx, 1.0, 1e-12)))
     for item, p in (("V9", "sa"), ("V10", "komega")):
         for lev, n, dx in (("R1", 320, 0.02), ("R2", 640, 0.01), ("R4", 1280, 0.005)):
             J.append((item, lev, "zpg", (p, n, dx)))
@@ -227,18 +248,23 @@ def main():
     print("frozen inventory: reports/turbmom_ops/baseline_verification.md (80038e7); pass: within 2% and R1/R2 within 2%")
     print("R1 = scorecard primary resolution, R2 = x2, R4 = x4 (diagnostic; used when R1/R2 differ > 2%)")
     print()
-    print("1. Free shear spreading rates (S-A only; k-omega 2006 items withdrawn, Amendment 1: no lawful published value)")
+    print("1. Free shear spreading rates (k-omega 2006 items restored by Amendment 2; 'diag' rows are setup diagnostics)")
     print("| Item | Model | Quantity | R1 | R2 | R4 | used (pair) | published | source | error | verdict |")
     print("|---|---|---|---|---|---|---|---|---|---|---|")
     rows = []
     for item, model, q, key in (("V1", "S-A", "plane jet dy1/2/dx", "S"), ("V2", "S-A", "round jet dy1/2/dx", "S"),
                                 ("V3", "S-A", "far wake eta_1/2", "eta_half"), ("V3m", "S-A", "marched wake S_sc", "S"),
-                                ("V4", "S-A", "mixing layer r=0, S_B", "S_B")):
+                                ("V4", "S-A", "mixing layer r=0, S_B", "S_B"),
+                                ("V5", "k-w 2006", "plane jet dy1/2/dx", "S"), ("V6", "k-w 2006", "round jet dy1/2/dx", "S"),
+                                ("V7", "k-w 2006", "far wake eta_1/2", "eta_half"), ("V7m", "k-w 2006", "marched wake S_sc", "S"),
+                                ("V8", "k-w 2006", "mixing layer r=0, S_B", "S_B"),
+                                ("V7md", "k-w 2006", "diag: marched wake, small omega_inf", "S"),
+                                ("V8d", "k-w 2006", "diag: mixing layer, small omega_inf", "S_B")):
         if item not in R:
             continue
         L = R[item]
         pub, src = PUB[item]
-        if item == "V3m":                               # published eta_1/2 -> S_sc with our own profile integral
+        if item in ("V3m", "V7m", "V7md"):                # published eta_1/2 -> S_sc with our own profile integral
             base = R.get(item[:2], {})
             Iv = (base.get("R2") or base.get("R1") or {}).get("I")
             pub = None if Iv is None else (pub**2 * Iv / 2.0)
@@ -255,13 +281,13 @@ def main():
               f"{'-' if err is None else f'{err * 100:+.1f}%'} | {vd}{(' (stop test not met: ' + flags + ')') if flags else ''} |")
         rows.append((item, vd))
     print("   'stop test not met' names the levels of the used pair whose similarity solve ended at its iteration cap")
-    for item in ("V1", "V2", "V3"):
+    for item in ("V1", "V2", "V3", "V5", "V6", "V7"):
         if item in R:
             print(f"   {item} similarity solves: " + "; ".join(
                 f"{l} iters {R[item][l].get('iters')} converged {R[item][l].get('converged')} S_drift {R[item][l].get('drift', float('nan')):.2e}"
                 + (f" S {R[item][l]['S']:.4f} I {R[item][l]['I']:.4f}" if 'I' in R[item][l] else "")
                 for l in ("R1", "R2", "R4") if l in R[item]))
-    for item in ("V4",):
+    for item in ("V4", "V8", "V8d"):
         if item in R:
             print(f"   {item} mixing layer: " + "; ".join(
                 f"{l} scorecard S {R[item][l].get('S_sc', float('nan')):.4f} width ratio {R[item][l].get('ratio', float('nan')):.4f}"
