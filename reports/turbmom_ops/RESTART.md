@@ -1,5 +1,29 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+> **Morning checkpoint, 2026-12-15 11:30 UTC (coordinator).**
+> - **Yardstick.** Baseline verification merged ([baseline_verification.md](baseline_verification.md)): our S-A and
+>   k-ω 2006 codes reproduce the published values where they exist (within about 1%; k-ω round jet −2.5%), but the
+>   scoreboard's 25.9% and 21.0% are biased low by our numerics and scorer (S-A boundary-layer step, non-converged
+>   similarity solves, a stop-test flag on converged k-ω cells, the marched mixing-layer recipe). Rough estimate
+>   after fixes: S-A 32-34%, k-ω about 30%, level with or above our best rule (30.5%). The principle's ZPG rows are
+>   step-converged (0.02 points). README carries a caution; nothing is to be called "ahead of the standard models".
+> - **Result 113** (fixes behind options, the same audit on our own columns, re-scoring): reservation frozen at
+>   b2a3b96 on `claude/baseline-verification` after GATE 1 FAIL and GATE 2 PASS WITH CONDITIONS C1-C8
+>   (judge/R113_gate_1.md, R113_gate_2.md). Helper session_017M8mhuPPNrRh5ELoMPHwVX is implementing; defaults shown
+>   bit-identical with options off (287 jobs). Ruling given: the k-ω marched-wake FREE test did not trigger, the
+>   frozen text stands, the cell stays failed, a diagnostic bracket is reported. Owed after it ends: judge AUDIT,
+>   merge, then the README section on the two models (owner instruction above), scoreboard, goal.md, CITATION.cff.
+> - **LRA-T, a⁵ smokes (screen-grade, no κ seen).** n48 converged (dr 4e-5, state states_a6/smoke_a5_n48_run.npz);
+>   n80 it 11 dr 1.6e-2 (branch frozen-run-cs015); n64 it 7 dr 3.3e-2 (frozen-run-fine2, log ..._n64_t40h);
+>   n56@0.003 it 41 dr 1.0e-3 (frozen-run-cs0195). a⁶ smoke n48 it 25 dr 3.1e-4 (frozen-run-ximax60), bounded.
+>   fp89 phase 1 on the n48 a⁵ state: ∫m^G/∫m − 1 = +0.102, +0.095, +0.072, +0.040, −0.061: marginal against the
+>   10% gate G1, which is read once on the n80 state. fp89 phase 2 runs on frozen-run-alt (fp89_a5_n48h.log).
+> - **a″ fine pass** (frozen 9.6, expected FAIL): still running on frozen-run-fine.
+> - **This container restarts about every 45 min**: only jobs of minutes here; every long run is on a helper.
+> - **Open with the owner:** eight 62 MB checkpoint files were committed by mistake in e12f789 and untracked in
+>   6331767; they remain in history. History rewrite only on the owner's decision.
+> - **Next:** n80 a⁵ state → gates G1-G4 of DERIV_LRA_T 9.20 → freeze a⁵ or a⁶ → judge → frozen runs → fp91.
+
 > **Owner instruction, 2026-12-15 about 07:30 UTC (standing).** When the baseline verification
 > (branch `claude/baseline-verification`) gives its final report: (1) fix whatever it finds wrong in our S-A and k-ω
 > baselines (fixes behind options, defaults unchanged, convergence shown), and re-score the affected rows through the
