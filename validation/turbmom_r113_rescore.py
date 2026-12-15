@@ -51,10 +51,11 @@ def jid(tag, col, kind, case, over=None):
 
 def run_one(spec):
     """One solver job in this process: scorecard job with cfg overrides at the R1 caps."""
-    col, kind, case, over = spec["col"], spec["kind"], spec["case"], spec["over"]
+    col, kind, case, over = spec["col"], spec["kind"], spec["case"], dict(spec["over"])
+    r0 = over.pop("_r0", False)                                 # the same run at the solvers' default caps (Result 106's R0)
     cfg = dict(C.PRIMARY, **over)
     t = time.time()
-    r, rec, _ = C.run_job(col, kind, case, cfg, MULT)
+    r, rec, _ = C.run_job(col, kind, case, cfg, {} if r0 else MULT)
     r = C.jsonable(r)
     vals = {}
     if r is not None and "error" not in r:
@@ -222,8 +223,17 @@ def audit(P, tagbase, col, kind, case, fix, marched, keys, x_over=None, y_over=N
             o["tags"].append("GRID-x")
         if not o["tags"] and abs(d(o["Vf"], b, k)) > TOL:
             o["tags"].append("GRID-xy")
-        if any(capped(q) for q in (B, Ry, Rx, Rxy)):
-            o["tags"].append("CAP")
+    # CAP as Result 106: a solve or step at its R1 cap in any of these runs counts only while the default-cap run of
+    # the same setting (R0') differs from B' by more than 0.1% (or by more than 2% in any case)
+    if any(capped(q) for q in (B, Ry, Rx, Rxy)):
+        R0 = P.get(tagbase + ":R0'", col, kind, case, **dict(fix, _r0=True))
+        if R0 is None:
+            return None
+        for k, o in out.items():
+            dc = d(o["B"], val(R0, k), k)
+            o["d_cap"] = dc
+            if dc is None or abs(dc) > 0.001:
+                o["tags"].append("CAP")
     return out
 
 
@@ -446,7 +456,7 @@ def evaluate(res):
             o = a[k]
             kept = [t for t in VERDICT[col][k]["tags"] if t not in ("GRID-x", "GRID-y", "GRID-xy")]   # re-tested here
             touch(col, k, o["Vf"], kept + o["tags"], "F1", step=seq[ib], seq=info[k]["seq"], B=o["B"], R2y=o["R2y"],
-                  R2x=o["R2x"], R2xy=o["R2xy"])
+                  R2x=o["R2x"], R2xy=o["R2xy"], d_cap=o.get("d_cap"))
         rep["f1"][f"{col}|{kind}|{case}"] = dict(cells=info, pending=pending)
 
     # ---- F2: S-A round jet and plane wake by the physical-coordinate march
@@ -610,7 +620,7 @@ def report(res, rep):
     print("| Column | cell | fix | B' | R2y' | R2x' | R2xy' | other | Vf' | tags | band | pass |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for (col, key), t in sorted(rep["touched"].items()):
-        other = "; ".join(f"{q} {pc(t[q]) if q.startswith('d_') else t[q]}" for q in ("step", "d_ind", "d_floor", "d_M", "d_stop", "d_grid", "n2401")
+        other = "; ".join(f"{q} {pc(t[q]) if q.startswith('d_') else t[q]}" for q in ("step", "d_ind", "d_floor", "d_M", "d_stop", "d_grid", "d_cap")
                           if t.get(q) is not None)
         if t.get("seq"):
             other += "; step sequence " + ", ".join(f"{a}: {f(b, 3)}" for a, b in t["seq"].items())
