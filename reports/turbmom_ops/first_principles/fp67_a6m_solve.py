@@ -120,13 +120,16 @@ def optriad_pieces(j, tq, wq):
 
 def work_optriad(j, ntau_mult=1):
     tq, wq = (TQ, WQ) if ntau_mult == 1 else tau_nodes(NTAU * ntau_mult, float(os.environ.get("TAU_LO", 1e-6)), TAU5[-1])
-    ops, S, Sl, K, B0, Gh, Hh, F, N, Gam, Gk, Qk, Gs, OT = optriad_pieces(j, tq, wq)
+    tt = time.time(); ops, S, Sl, K, B0, Gh, Hh, F, N, Gam, Gk, Qk, Gs, OT = optriad_pieces(j, tq, wq)
+    print(f"   [a8 angle {j}: transfer {time.time() - tt:.0f} s]", file=sys.stderr, flush=True); tt = time.time()
     R = K["R"]; Xs = Sl @ R @ Sl.conj().T; What = S.conj().T @ (Wd[:, None] * S)
     Bpre, _ = collapse_B(B0, Gh, Hh, Xs @ What)
     X, res, gits_ = solve_cross(B0, Gh, Hh, F, Bpre)
     if res > 1e-10:    # R3: one repeat with a larger restart
         X, res, gits_ = solve_cross(B0, Gh, Hh, F, Bpre, restart=200, maxiter=80, refine=8)
+    print(f"   [a8 angle {j}: cross solve {time.time() - tt:.0f} s, residual {res:.1e}]", file=sys.stderr, flush=True); tt = time.time()
     lmax = None if NOARPACK else maxre_L(B0, Gh, Hh)
+    print(f"   [a8 angle {j}: R1 {time.time() - tt:.0f} s]", file=sys.stderr, flush=True)
     D = damp_from(Gam, Qk)
     tr = np.real(np.sum(Wd * np.diag(N + N.conj().T + D + D.conj().T)))
     sk = np.real(np.sum(Wd * np.diag(Gs @ R + R @ Gs.conj().T)))
