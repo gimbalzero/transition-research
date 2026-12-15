@@ -1179,3 +1179,23 @@ Each item gets an exact property, a rule written first, and a run of at most abo
 - 05:41 UTC: transfer_mem now frees the modes of earlier quadrature nodes. The arithmetic is unchanged: N and Γ are
   bit-identical to the old code (np.array_equal) at θ = 0 and 0.7 on the n32 smoke state. Peak memory per worker is now
   O(1) modes instead of all of them (about 5.6 GB at n80 before).
+
+## 05:42 UTC: A6‴ screen (fp81 WEIGHT=P, n48 s4000, helper "alt" d483b8e; information only, screen-grade)
+- Background: the n32 a‴ smoke interpolated to n48, the same as fp81_a6_gate_resolved_n48_s4000.log. This is not an
+  a⁵ state.
+- m^G, the R-independent response projection (9.17 answers item 3), against m, the R-weighted projection:
+
+  | φ | ∫m^G/∫g | ∫m/∫g | ∫m^G/∫m |
+  |---|---|---|---|
+  | 0 | 1.293 | 1.087 | 1.19 |
+  | 0.39 | 1.311 | 1.109 | 1.18 |
+  | 0.79 | 1.361 | 1.170 | 1.16 |
+  | 1.18 | 1.422 | 1.247 | 1.14 |
+  | π/2 | 1.447 | 1.366 | 1.06 |
+
+  - m^G starts lower (0.971 against 0.984 at τ 0.25) and decays more slowly (half-life 2.9-3.6 against 2.4-3.5).
+  - Bounded: max m^G 1.000, |m^G(20)| ≤ 4.0e-3.
+- Reading, against the threshold of 9.17 answers item 3: on this background the FDT-type identification would be off
+  by 6-19%, above 10% at four of the five distinct angles.
+- If the same holds on the a⁵ state (measured there by fp89 phase 1), a⁵ needs two memories: m for the correlation and
+  m^G for the response. That is a paper change to 9.17 before any freeze. It is not acted on until the a⁵ state is in.
