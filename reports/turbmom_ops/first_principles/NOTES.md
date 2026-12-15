@@ -1331,3 +1331,8 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   than giving the response its own memory (A6‴, a⁵ → a⁶). The branch that gate G1 selects is not expected to matter
   much for the answer; the gate is still read once on n80 and its rule is unchanged.
 - a⁵ n56@0.003 (near-wall variant) converged (dr 6e-5 at it 48); a″ fine pass at dr 7.7e-4 (it 49).
+
+### 12:53 UTC, 2026-12-15: G4-type screen on a⁵ (screen; G4 itself is read on n80)
+- fp73 on the two converged a⁵ states at TMAX5 20 (n48 on [0.01, 30], n56 on [0.003, 30]): ρ_W = 1.0152, within
+  10%. Prints only the ratio. The two states differ in grid as well as window, so this mixes both effects; it
+  agrees with the step-5′ finding that the inner window edge is not where the a⁵ answer is decided.
