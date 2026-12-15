@@ -10,7 +10,9 @@ Env BELOW (default "zero"; "c1" = the C1 continuation below xi_min, added after 
 imbalance: SOURCE = the cut if the c1 residual is < 0.1 x the zero residual at every |p| at n = 64, rule fixed before
 that run).  Env DOP (default "committed"; "sbp4" = the grid derivative and weights replaced by the SBP4 pair of
 lra_t.markov.sbp4_pair, d/dxi = (1/xi) D_s, w = H xi, everywhere incl. the projector; added after the c1 run: SOURCE =
-the non-SBP derivative if every sbp4 residual is < 1e-6, rule fixed before that run).  Decision rule (fixed before the run): CLEAN if res <= 1e-3 for every triad at n = 64 and res does not increase from
+the non-SBP derivative if every sbp4 residual is < 1e-6, rule fixed before that run).  Env TAPER=1 (added after the sbp4 run, rule fixed before it): the background is multiplied by
+T(xi) = exp(-(xi/5)^2) (1 - exp(-(xi/0.05)^2)) on both sides before projection, so every member vanishes near both
+window ends; SOURCE = flux through the window ends if every tapered residual is < 1e-5 at n = 64.  Decision rule (fixed before the run): CLEAN if res <= 1e-3 for every triad at n = 64 and res does not increase from
 n = 48 to 64; DEFECT otherwise (the failing |p| printed).  Prints no kappa, stress, production or energy of the state."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -33,7 +35,10 @@ for n in (32, 48, 64):
     M = np.kron(np.eye(3), g0.interp_matrix(g.xi)); r = []
     for j in range(Nt):
         th = np.pi * j / Nt; P = smooth_projector(g, (np.cos(th), np.sin(th)), None, weighted=True)
-        R = P @ M @ r0[j] @ M.conj().T @ P.conj().T; r.append(0.5 * (R + R.conj().T))
+        Mt = M
+        if os.environ.get("TAPER") == "1":
+            x = g.xi; Tp = np.exp(-(x / 5) ** 2) * (1 - np.exp(-(x / 0.05) ** 2)); Mt = np.kron(np.eye(3), np.diag(Tp)) @ M
+        R = P @ Mt @ r0[j] @ Mt.conj().T @ P.conj().T; r.append(0.5 * (R + R.conj().T))
     modes = A6Modes(g, np.array(r), None)
 
     def rate(o, pairs):
