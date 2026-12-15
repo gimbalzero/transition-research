@@ -2294,7 +2294,7 @@ solve 𝓛_j(X) = −F̂_j, with
   - Fuller version: S1 built from the operator legs, C_q(τ) = (∫_0^τ G_q) R_q^T.
   - Size: unmeasured. The operator form costs about NSTEP5 × NQ s1_operator builds per angle, which is too much for a
     full run.
-  - Gate S (proposed): at one angle (φ = π/2, the largest A6″ there was the smallest; φ = 0 the largest), on the a⁸ n48
+  - Gate S (proposed): at one angle, φ = 0 (where A6″ and A6‴ were largest on a⁵ n48), on the a⁸ n48
     smoke, with a coarse τ step (NSTEP5 500, checked against 1000): ∫m with operator S1 against scalar S1 must agree
     within 10%. Above that, a⁸ is not frozen, under the owner's rule.
 - Constants: none new.
