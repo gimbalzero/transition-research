@@ -6182,7 +6182,7 @@ allowed for, scoped as follows:
   - non-local measures and transported states, including a functional of the layer (D45 §8); they are outside the
     class.
 
-## D56 (2026-12-15). Of D55's four open members, which can pass the jets with parallel wall flows bit-identical, and does the top one? Status: the paper prediction P-D56 was FALSIFIED by the sketch screen (screen-grade), and A70 is broken. The top member R1 was not killed by the stated test, but no single β passes both jets in the screen, and its response is cliff-like and non-monotone in β. R1 is not proposed. The prediction (commit da838a61) and the screen's decisive test (24ab9ce6) were both committed before the run. Research session `claude/principle-jets-derivation`.
+## D56 (2026-12-15). Of D55's four open members, which can pass the jets with parallel wall flows bit-identical, and does the top one? Status (revision 1 after the judge's D56–D59 report, SOUND WITH LIMITS): the paper prediction P-D56 was FALSIFIED by the sketch screen (screen-grade; the round jet at both β, the plane jet for β ≥ 8), and A70 is broken. The top member R1 was not killed by the stated test, but no single β passes both jets in the screen, and its response is cliff-like and non-monotone in β. R1 is not proposed. The prediction (commit da838a61) and the screen's decisive test (24ab9ce6) were both committed before the run. Research session `claude/principle-jets-derivation`.
 
 ### 1. Question and literature
 
@@ -6343,10 +6343,13 @@ Outcome: below, after the run.
 | round jet S | 0.1239 | 0.0382 | 0.0295 / 0.0292 | n 1001 / 2001 |
 
 - The decisive test is not met: S < 0.13 at β = 10, so the member is not killed by it.
-- P-D56 is falsified on both jets.
+- P-D56 is falsified on the round jet at both β, and on the plane jet for β ≥ 8. At β 7 the plane jet is 0.1299, only
+  0.0001 below 0.13, inside the two-grid change of 0.0005.
 - The β scan (n 1001, information only) shows the plane jet enters its band near β ≈ 8 (S 0.1056), where the round
   jet is 0.035. The round jet is nearest its band near β ≈ 4 (0.0857), where the plane jet is 0.168. The two windows
-  are disjoint, so no single β passes both jets.
+  are disjoint: at the sampled β, no single β passes both jets. [Revision 1, judge report on D56–D59: 13 sampled
+  values and a non-monotone response, so this is "at the sampled β". The round jet rises again at β 56.3 (0.055), and
+  β > 56 was not sampled. The bisection value 56.3 assumed monotonicity, which fails.]
 - The response is a cliff: the round jet goes 0.118 → 0.086 → 0.055 over β 3 → 4 → 5.
 - The response is not monotone: the plane jet is 0.060 at β 10, 0.141 at β 20 and 0.110 at β 56. The clipped g = 0
   zones make the solution branch-dependent.
@@ -6357,7 +6360,7 @@ Reading: within the screen, the flank cut acts as a threshold switch on the edge
 and it cannot place both jets with one constant. Member (a) drops below (d), the layer functional, which is now the
 top open member.
 
-## D57 (2026-12-15). A layer functional for the Principle's free-shear branch (D45 §8): what must it reduce to on wall flows, what does it measure, and can it pass the jets? Status: CLASS STATEMENT, NEGATIVE for layer functionals of the similarity indices: no g(D_L) passes the round jet with the wake, and no monotone one passes the mixing layer, plane jet and round jet together. The load-bearing step P2 was confirmed by the sketch screen (screen-grade); P-D57 was committed at db25c6e9, before the run. Research session `claude/principle-jets-derivation`.
+## D57 (2026-12-15). A layer functional for the Principle's free-shear branch (D45 §8): what must it reduce to on wall flows, what does it measure, and can it pass the jets? Status (revision 1 after the judge's D56–D59 report, SOUND WITH LIMITS; P1 is exact on the jets only): CLASS STATEMENT, NEGATIVE for layer functionals of the similarity indices: no g(D_L) passes the round jet with the wake, and no monotone one passes the mixing layer, plane jet and round jet together. The load-bearing step P2 was confirmed by the sketch screen (screen-grade); P-D57 was committed at db25c6e9, before the run. Research session `claude/principle-jets-derivation`.
 
 ### 1. Question and literature
 
@@ -6450,7 +6453,9 @@ Calibrated constants: none. This is a class statement.
 
 ### 6. Prediction P-D57 (committed before the screen)
 
-- **(P1, exact):** no g(D_L), and no g(D_L, G_L) monotone in D_L at fixed G_L, passes the mixing layer r = 0.6, the
+- **(P1, exact on the jets only; revision 1):** the mixing-layer leg rests on E1 for marched layers, a paper statement,
+  and the r = 0 value 0.0769 is flagged not grid-converged on the scorecard. Excluding a non-monotone g is a judgement,
+  not a theorem. Statement: no g(D_L), and no g(D_L, G_L) monotone in D_L at fixed G_L, passes the mixing layer r = 0.6, the
   plane jet and the round jet together. This follows from the logged Principle values and E1.
 - **(P2, the load-bearing step, tested in §11):** the solver honours E1 on the jets. Multiplying the Principle's
   free-shear length by a constant a (via κ → aκ in `sigma.similarity`, `const`) gives S(a)/S(1) = a² to within 0.5%
@@ -6498,7 +6503,7 @@ wake (equal D_L, disjoint needs). That 2.4% gap rests entirely on the wake band'
 passes the mixing layer, plane jet and round jet together. What remains open is a functional that varies across the
 layer (Result 61 type), which D44 constrains.
 
-## D58 (2026-12-15). Pope's vortex-stretching invariant on the Principle's time scale: what it does to the round jet, and why it cannot carry the jets as a pair. Status: NEGATIVE for the jets as a pair, and exactly so: χ = 0 in every planar flow, so the plane jet stays 0.1814. In the sketch screen (screen-grade) the round jet does reach its band, but only with C ≈ 10.5–15.5, fitted on the round jet itself. P-D58's size prediction P3 was falsified (C_needed 12.9 against the predicted 1.2–5.5); P1, P2 and monotonicity held. Prediction committed at 6f6013d8, before the run. Prior art in §12: the sign of R2 is contested by lateral-divergence measurements, and the unbounded form risks the radial-jet collapse. R2 is not proposed. Research session `claude/principle-jets-derivation`.
+## D58 (2026-12-15). Pope's vortex-stretching invariant on the Principle's time scale: what it does to the round jet, and why it cannot carry the jets as a pair. Status: NEGATIVE for the jets as a pair, and exactly so: χ = 0 in every planar flow, so the plane jet stays 0.1814. In the sketch screen (screen-grade) the round jet does reach its band, but only with C ≈ 10.6–15.8 (C > 8 in any case), fitted on the round jet itself. The window lies in a flagged edge plateau that is not a domain artefact (revision 1, judge's D56–D59 report: SOUND WITH LIMITS). P-D58's size prediction P3 was falsified (C_needed 12.9 against the predicted 1.2–5.5); P1, P2 and monotonicity held. Prediction committed at 6f6013d8, before the run. Prior art in §12: the sign of R2 is contested by lateral-divergence measurements, and the unbounded form risks the radial-jet collapse. R2 is not proposed. Research session `claude/principle-jets-derivation`.
 
 ### 1. Question and literature
 
@@ -6574,6 +6579,27 @@ every planar and every parallel row by construction (§2).
 **What a pass of P2 and P3 would mean.** Only that a χ-member can place the round jet with a constant fitted on it.
 It is not evidence: C is fitted, and the plane jet is untouched (X3).
 
+### 5. SEEN (revision 1)
+
+- D55–D57 and their logs; the HCG LDA fit (`data/round_jet_hcg1994`);
+- `sigma.py`'s note that f_β vanishes in the small-deficit round wake;
+- the stored prior-art reports named in §1.
+
+The paper χ̂ values behind P3 (0.057, 0.028 and 0.012 at ξ 0.25, 0.5 and 1, S 0.094) are now printed by
+`reports/turbmom_ops/sketches/d58_pope_chi/domain.py` (`domain.log`).
+
+### 6. Unresolved (revision 1)
+
+- The cause of the ξ_1% ≈ 3.00 plateau for C ≥ 10. It is not a domain artefact (L 5–12 identical) and not a grid
+  artefact (n 1001/2001).
+- The radial jet: not a row.
+- The round wake at finite deficit (signed χ < 0).
+- Wilcox's bounded form.
+
+### 7. Check script
+
+No claim-lane script. The sketch scripts are `screen.py` and `domain.py` (screen-grade).
+
 ### 11. Sketch-lane screen (screen-grade; written down before it is run)
 
 `reports/turbmom_ops/sketches/d58_pope_chi/screen.py` runs R2 on the Principle's round jet. Tests stated in its
@@ -6591,7 +6617,10 @@ docstring:
 | (a) monotone | PASS | S(C) falls 0.1239 → 0.1157 (C 3) → 0.1043 (C 10) → 0.0969 (C 12) → 0.0880 (C 15) → 0.0769 (C 20) |
 | (b) size | FAIL | C_needed for 0.094 is 12.89; two grids agree to 2·10⁻⁵ |
 
-The round jet sits inside its band for C ≈ 10.5–15.5.
+The round jet sits inside its band for C ≈ 10.6–15.8 (revision 1: from the samples at C 10, 12, 15 and 16 in
+`domain.log`; the first draft's 15.5 understated the upper end, since S(C) is convex). The whole window lies in the
+flagged ξ_1% ≈ 3.00 plateau. Varying the domain L 5 → 8 → 12 at fixed spacing changes no S to four digits, so the
+plateau is not a domain artefact; its cause is not established.
 
 The broken assumption is the shape-response direction used in P3. Here the cut acts most near the axis, where χ̂ is
 largest, and the edge moves out: ξ_1% goes from 2.19 to 3.0. That damps the response instead of amplifying it (the
@@ -6628,7 +6657,7 @@ Combined reading:
 
 R2 is not proposed. If the coordinator wants a round-jet repair, Wilcox's bounded form is the safer prior.
 
-## D59 (2026-12-15). Why does K2B pass the jets that the Principle fails? Effective mixing length of both rules in free-shear similarity, and whether the Principle's no-wall branch could carry K2B's ingredient. Status: COMPARISON (paper, with a diagnostic of the two existing scored models; no new law, no screen). K2B does not carry the temporal→spatial step either. It passes the jets because its free-shear length, the stress-weighted width times a wall-derived constant, matches the jets' measured length (about 0.21–0.23 y½), and for the same reason it fails the wake. Neither rule passes the wake/plane-jet ratio row. Research session `claude/principle-jets-derivation`.
+## D59 (2026-12-15). Why does K2B pass the jets that the Principle fails? Effective mixing length of both rules in free-shear similarity, and whether the Principle's no-wall branch could carry K2B's ingredient. Status: COMPARISON, revision 1 (2026-12-15) after the judge's D56–D59 report (D59 UNSOUND as written; `reports/turbmom_ops/judge/D56_D59_derivation.md`): X1 is restricted, the D45 claim and "one length per width" are withdrawn, inferred claims are marked, the k-ω baseline is cited, assumption #77 is added and the l_eff profiles are now on two grids. The entry is a diagnostic of the two existing scored models; no new law, no screen. K2B does not carry the temporal→spatial step either. It passes the jets because its free-shear length, the stress-weighted width times a wall-derived constant, matches the jets' measured length (about 0.21–0.23 y½), and for the same reason it fails the wake. Neither rule passes the wake/plane-jet ratio row. Research session `claude/principle-jets-derivation`.
 
 ### 1. The two rules in free-shear similarity (units U_s, y½)
 
@@ -6646,8 +6675,10 @@ R2 is not proposed. If the coordinator wants a round-jet repair, Wilcox's bounde
 
 ### 2. Exact consequences
 
-- **(X1) The momentum balance fixes N for every closure.** Integrated once (D45 E1), N(ξ) = S w(ξ)/|f′(ξ)|. Comparing
-  N profiles therefore compares S and shape; the level of S is set by the closure's length.
+- **(X1) The momentum balance fixes N.** Integrated once (D45 E1), N(ξ) = S w(ξ)/|f′(ξ)| for the Principle and K2B's
+  wake. For K2B's jets, which carry c_n, it is N f′ = −S(w + c_n ξ K) (Result 91). [Revision 1: the first draft said
+  "for every closure", which is false for K2B's jets (judge finding 1).] Comparing N profiles therefore compares S and
+  shape, and in K2B's jets also the normal-stress source.
 - **(X2) The Principle is a mixing length.** S ∝ Λ² at fixed shape (D55 E1, confirmed to 5·10⁻¹¹ by the D57 screen).
 - **(X3) K2B's local-equilibrium limit is also a mixing length.** With production equal to dissipation and no
   transport, K = (C/C_D) W² f′², so N = (C³/C_D)^{½} W² |f′|. The effective mixing length is
@@ -6691,25 +6722,33 @@ balance makes N a consequence (X1), so this changes the shape near the axis, not
 - **(ii) Level.** K2B's constant (C³/C_D)^{¼} = 0.190 comes from the wall: C is 0.75 × the channel value through the
   wall-normal share Φ_∞ = ½. The measured jet length is 0.20–0.23 y½ = 0.16–0.19 W, so the wall-derived constant
   lands on the jets. The Principle's κ/2 over the edge half-width lands on the wake.
-- **(iii) Normal stresses.** c_n = 0.37 k lowers K2B's plane jet by about 11% and its round jet by about 19% (Result 91,
-  in the k-width model). Without it K2B's plane jet would be about 0.115, just outside the band.
+- **(iii) Normal stresses.** [Inferred, not run on K2B:] by Result 91's k-width numbers (a different model), c_n = 0.37 k
+  would lower K2B's plane jet by about 11% and its round jet by about 19%. On that inference K2B's plane jet without it
+  would be about 0.115. Not computed here.
 - **(iv) Transport.** Advection and diffusion of k fill the axis and the edge. In the bulk K2B stays near its
   equilibrium length (§3: 0.23–0.25 against 0.236). So in these rows the transported state does not carry a
   jet/wake contrast: K2B's l_eff is 0.23–0.25 in both flows.
 - **(v) The step itself.** K2B's wake/jet ratio is 0.0534/0.1031 = 0.52, the Principle's 0.38. The row needs 0.55–1.05,
-  so both fail. K2B passes the jets by lowering everything, and its wake falls 11% below the band. Neither rule
-  carries the temporal→spatial step. Each has one length per width across flows (K2B: 0.19 W; the Principle: κ H of
-  the edges), and the measurements need about 0.21 y½ in the jet against about 0.3 y½ in the wake (inferred).
+  so both fail. K2B's wake falls 11% below the band. [Revision 1: the first draft's "one length per width across
+  flows" is withdrawn. K2B's equilibrium length is 0.19 W in the jets and the wake, but about 0.27 W in the mixing layer
+  ((C√2, C_D/√2)) and 0.19 G W in the round jet. The "0.21 against about 0.3" comparison set a wake core value against
+  a jet bulk value and is dropped (judge finding 7).] Its bulk plane-jet length, 0.23–0.25, is 10–14% above the measured
+  0.20–0.21 at ξ 0.8–1.3.
+- **(vi) The k-ω 2006 baseline** (judge finding 7; `validation/turbmom_scorecard_k.log`): wake/jet 1.03 and round/plane
+  jet 0.85, both inside their bands but flagged * (the stop test not met). A transported two-equation model does reach
+  the ratio row, unconverged. So the step is not out of reach of transported models; D59 shows only that K2B's form
+  does not supply it.
 
 ### 5. Could the Principle's no-wall branch carry K2B's ingredient with wall rows bit-identical?
 
 **Width.** Replacing the edge reference by the stress-weighted width (l = λ W, as in K2B's equilibrium) is
 algebraic and acts only where no wall owns the point, so wall rows stay bit-identical by construction (D57 §2). But:
-- it is the region closure of Results 56–59 (ν_t = Λ W √τ_R and variants), already on the ruled-out list: wake/jet
-  0.41–0.48 there, and 0.52 at best for K2B's own level;
-- it would move the plane jet into its band by the same mechanism as K2B, and the wake out of its band by the same
-  mechanism. D45's bound (wake/jet < ½ for class C) holds, and a W-based length is close to class C because W/y½ is
-  nearly the same in the jet and the wake (1.24 against 1.21).
+- it is close to the region closure of Results 56–59. Support for the exclusion is partial: Result 56's a-priori form
+  l = ΛW_s gives about 0.44, and Result 58's solved family is ν_t = ΛW√τ_R F, not l = λW. [Revision 1: the first
+  draft's "0.52 at best" for an algebraic λW was not computed.]
+- D45 does not cover it: its own table lists the stress-weighted width as outside class C, and K2B's ratio 0.52 is
+  above ½. [Revision 1: the first draft's "D45's bound holds" is withdrawn.] Whether an algebraic l = λW passes the
+  ratio row is open.
 
 **Normal stress.** It needs k. The Principle's only intensity is |τ|, and A65 (n = a_n|τ| with one a_n) is refuted on
 the committed anisotropy data (D55 §15).
@@ -6724,15 +6763,18 @@ either.
 
 ### 6. What this says about the missing physics
 
-Both rules give one length per width across free-shear flows. The data need the plane jet's length per y½ about 0.7×
-the wake's: 0.21 against about 0.3, with the wake value inferred. The step is not supplied by the width measure (edge
-or stress-weighted), by k transport in K2B's form, or by the local invariants of D55–D58. What remains untested is a
+[Revision 1: the first two sentences of the first draft are withdrawn ("one length per width"; "about 0.7×").] The
+step is not supplied by the Principle's edge width, by K2B's equilibrium length with k transport in K2B's form, or by
+the local invariants of D55–D58. The k-ω 2006 baseline reaches the ratio row unconverged (§4 vi). What remains untested is a
 transported state that differs between space and time, such as the age or memory of the turbulence along a path. But
 the streamline-lag forms of that are ruled out (Results 14, 15, 41, 48, 50; D19's equal ages 0.54 and 0.55).
 
 **Calibrated constants:** none (comparison only).
 
-**Assumptions:** none new.
+**Assumptions:** A77 (ledger #77). In the stress-bearing bulk, K2B's free-shear length is its local-equilibrium value
+l_eq = (C³/C_D)^{¼} W (× G in the round jet; × √2 in the mixing layer's constants). Checked: l_eff 0.23–0.25 against
+0.236 (plane jet) and 0.23–0.26 against 0.231 (wake). The two-grid l_eff agree to 0.5% in the bulk; the axis values
+diverge because f′ → 0 there (`turbmom_d59_compare.log`, revision 1).
 
 **SEEN:**
 - `validation/turbmom_scorecard_k.log`, `turbmom_jet_profiles.log`;
@@ -7021,7 +7063,7 @@ This section closes the D55–D61 series. Every statement carries its scope. Scr
 
    | | Principle (bulk) | K2B (bulk) | Needed |
    |---|---|---|---|
-   | plane jet | 0.31–0.35 y½ | 0.23–0.25 y½ | 0.218–0.228 y½ |
+   | plane jet | 0.31–0.35 y½ | 0.23–0.25 y½ (two grids within 0.5%) | 0.218–0.228 y½ |
    | wake | about 0.32 y½ (passes) | 0.23 y½ (fails) | 0.246–0.326 y½ |
 
    The Principle's plane-jet length is long because its edge reference x_e = 1.118 × the 1% point (1.86 y½) reaches
@@ -7036,7 +7078,8 @@ This section closes the D55–D61 series. Every statement carries its scope. Scr
    to 0.112 (GW76) or 0.150 (Stanley DNS with v′ × 0.8), and the round jet to 0.104 (sg; D55 F1). It is the only
    ingredient that moved the plane jet materially. Frozen-shape estimates understate it by a power of 2–3 (A63
    broken).
-6. **Neither the Principle nor K2B passes the wake/plane-jet ratio row** (0.38 and 0.52 against ≥ 0.55; D59).
+6. **Neither the Principle nor K2B passes the wake/plane-jet ratio row** (0.38 and 0.52 against ≥ 0.55; D59). The k-ω
+   2006 baseline gives 1.03 (wake/jet) and 0.85 (round/plane), both in band but flagged unconverged.
 
 **Ruled out, with scope.**
 - **Length modulations g(μ), one constant set, no normal-stress term** (D55, judged SOUND WITH LIMITS):
@@ -7045,20 +7088,23 @@ This section closes the D55–D61 series. Every statement carries its scope. Scr
   - g monotone in the material-acceleration measure (sg magnitudes).
 - **A constant a_n in n = a_n|τ|.** A65 is refuted by the committed anisotropy, 1.45–3.41 across flows. This is not a
   scored-row failure (D55 rev 2).
-- **The flank cut g(q < 0) with Bradshaw's β 7–10.** No single β passes both jets (plane near 8, round near 4), and
-  the response is cliff-like (sg; D56).
+- **The flank cut g(q < 0) with Bradshaw's β 7–10.** At the sampled β no single β passes both jets (plane near 8, round
+  near 4). The response is cliff-like and non-monotone, and β > 56 is unsampled (sg; D56, judged SOUND WITH LIMITS).
 - **Layer functionals of the similarity indices on the no-owning-wall branch.** No g(D_L) passes the round jet with
   the wake; the 2.4% gap rests on the wake band's lower edge. No monotone g passes the mixing layer, plane jet and
-  round jet together (D57, exact given E1).
-- **Pope's χ.** It cannot touch the plane jet (exact). It places the round jet only with C ≈ 13, fitted on the round
-  jet; its sign is contested by lateral-divergence data, and it risks the radial-jet collapse (D58; sg).
+  round jet together. This is exact on the jets; the mixing-layer leg rests on a paper E1, and excluding a
+  non-monotone g is a judgement (D57, SOUND WITH LIMITS).
+- **Pope's χ.** It cannot touch the plane jet (exact). It places the round jet only with C ≈ 10.6–15.8, fitted on the
+  round jet, inside a flagged edge plateau. Its sign is contested by lateral-divergence data, and it risks the
+  radial-jet collapse (D58; sg; SOUND WITH LIMITS).
 - **Non-local rapid pressure-strain (IP form, kernel width L_k).** It gives the jets more stress per energy than the
   mixing layer, the opposite of the data (D61; sg).
 - **Already on the ledger before D55:**
   - streamline lag and relaxation;
   - local algebraic shape laws (D45, D48, D51 class bounds);
   - one β for Result 61's front (D44);
-  - the region closure of Results 56–59 (also K2B's width route, D59).
+  - the region closure of Results 56–59. Whether an algebraic l = λW (K2B's equilibrium width) passes the ratio row is
+    open: D45 does not cover it (D59 rev 1).
 
 **Too scattered to decide.**
 - **Wake stress per energy:** 0.20–0.38 across sources (D60 rev 1, D61 §1). As a result, which factor carries the
@@ -7070,7 +7116,8 @@ This section closes the D55–D61 series. Every statement carries its scope. Scr
 - **Missing:** a matched spatial/temporal plane-jet pair, and a wake with uv, k and ε measured together (D60 §6).
 
 **Classes that remain open.**
-- Position-dependent layer functionals of Result 61's type (constrained by D44, not excluded).
+- Position-dependent layer functionals of Result 61's type (constrained by D44, not excluded), and an algebraic
+  stress-weighted-width length l = λW (not covered by D45).
 - A normal-stress closure with a transported intensity, i.e. n from a carried k or v² rather than |τ| (the Principle
   has none).
 - Composite or signed local measures, and g on the shear-growth rate m̂ > 0, both unexamined.

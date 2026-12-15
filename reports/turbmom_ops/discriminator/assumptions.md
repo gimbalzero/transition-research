@@ -128,3 +128,9 @@ is used.
 | 74 | Rapid pressure kernel times v correlation = exp(−\|Δy\|/L), L = L_k | Green's function of the Poisson equation, one correlation length | — | the shape and width are assumed | screened (D61): the ordering is robust to L × 0.5–2; the jets come out above the mixing layer, opposite to the data |
 | 75 | IP rapid term with non-local strain: Π^r_12 = −C₂(−v² ρ U′) | IP made non-local | — | a scalar ρ in place of the operator | proposed (D61) |
 | 76 | Round jet on a diameter with U′ odd through the axis | 1-D stand-in | — | ignores the azimuthal kernel | proposed (D61) |
+
+### D59
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 77 | In the stress-bearing bulk, K2B's free-shear length is its local-equilibrium value l_eq = (C³/C_D)^{¼} W (× G round jet; √2-modified constants in the mixing layer) | the production–dissipation balance of K2B's k equation | D59 rev 1: l_eff 0.23–0.25 vs 0.236 (plane jet), 0.23–0.26 vs 0.231 (wake); two grids within 0.5% | axis and edge are transport-dominated | supported on the jets and the wake (diagnostic) |
