@@ -1312,3 +1312,11 @@ Each item gets an exact property, a rule written first, and a run of at most abo
 - Mistake recorded: commit e12f789 included eight phase-1 checkpoint files (62 MB each). Untracked in 6331767 and
   ignored (fp89_ckpt_*/); they remain in history. No history rewrite without the owner's decision.
 - Local work from here is limited to jobs of a few minutes (paper, reading logs, short checks).
+
+### 11:56 UTC, 2026-12-15: history rewritten to remove the checkpoint files (owner's decision)
+- The six commits from the one that added the fp89 checkpoint files were rewritten without them (same trees
+  otherwise, same messages and dates). Old → new: e12f789 → a991d95, 6331767 → aa55598, 0be78bc → 6abfb5c,
+  6d10a22 → b75a50b, 73075c5 → 841fbd2, 227ba8b → 3bb84a9. References to the old SHAs in earlier notes, in
+  RESTART.md and in messages mean the new ones.
+- Branches that had merged the old commits (claude/frozen-run-alt, claude/baseline-verification) are asked to apply
+  the same rewrite before anything from them is merged.
