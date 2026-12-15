@@ -134,3 +134,16 @@ Each lesson: evidence, then the change made. The parent updates this after every
   Status of the clause: written by the author after the gate failed, without the owner's approval (judge, 9.11
   re-review). The owner did not adopt it. The owner kept the rule (option C, 02:37) and made a one-off exception for a‴
   only (03:18 UTC). The clause is not a rule.
+- **Owner setting (2026-12-15): put effort where progress came from: reasoning plus short decisive checks.** Today's
+  real progress was the two edge defects (fp77: the A7 boundary flux; fp80: the n = 32 S1 edge resolution). Each came
+  from a physical argument, for example "at k_x = 0, lift-up cannot grow exponentially", tested in a few minutes
+  against a rule written first. Hours of frozen runs and long run programmes produced little, and container
+  restarts killed them.
+  - **Default unit of work:** one suspicion about one operator or assumption, an exact property it must satisfy
+    (sign of an energy form, a limit, a conservation law, convergence under refinement), a rule written before the
+    run, and a run of at most about 10 minutes.
+  - **Before any long run**, every operator in it passes this audit: energy form sign, consistency on smooth
+    fields, refinement at both window ends, and conservation. The audit list is kept in first_principles/NOTES.md.
+  - Long runs go to helpers, and only once the audit is clean. A run that only confirms an already-seen number is not
+    launched (judge 9.13, finding 1).
+  - The claim-lane rules are unchanged: paper first, freeze before solve, judge before freeze.

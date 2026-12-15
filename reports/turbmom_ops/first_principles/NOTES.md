@@ -1078,3 +1078,17 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   n ≥ 48.
 - The background is interpolated, and the edge is not yet converged.
 - Next: step 5, the A6 gate on a resolved edge with the zero-flux G7, judged first.
+
+## 2026-12-15: operator audit list (owner setting: short decisive checks first)
+Each item gets an exact property, a rule written first, and a run of at most about 10 minutes.
+
+| # | operator or assumption | exact property to check | status |
+|---|---|---|---|
+| 1 | A7 (G7) | energy form ≤ 0; consistent at the edges | done: fp77 defect, fp82 SBP4 fix |
+| 2 | S1, lower edge | no growth under refinement | fp80: vanishes at n ≥ 48 (interpolated R) |
+| 3 | S1, interior direction | +2.0 at ξ ≈ 0.84 (fp78, ξ_min 0.003): physical backscatter or numerics? converges with n? | open |
+| 4 | Leray projector P (smooth, weighted) at the edges | W-self-adjoint (an orthogonal projector in the energy norm), P² = P | open |
+| 5 | L at the top edge ξ_max and the window top | the energy form of L is pure lift-up (∫ Re f* L f = −Re ∫ (1/ξ) f_u* f_v), with no edge residue | open |
+| 6 | transfer T and noise F at both edges | each triad conserves energy on the refined grid; T/noise is a resolution check | open |
+| 7 | A6Modes background at |q| ≠ 1 (below = "zero", tail above) | modes scaled outside the window: the energy share lost, against refinement | open |
+| 8 | Lyapunov fixed point at n = 32 vs 48 | the fixed point itself converges in n (a κ-free quantity, e.g. a normalised energy profile shape) | open |
