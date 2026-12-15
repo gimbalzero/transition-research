@@ -1,4 +1,3 @@
-commit c96d6ca; cmd: python3 validation/turbmom_r115_rescore.py --jobs 4; env: OMP_NUM_THREADS=1 
 Result 115: APG inflow clipped to U_e(x0) (F8, cfg apg_clip) and step/grid convergence on every APG cell
 frozen: reports/turbmom_results/R115.md at 8f9d918 (§A-§H + GC1-GC8 + GC2 C1-C5; GC2 prevails)
 all runs at Result 106's R1 caps unless stated; d as Result 106 on 1 + error; threshold 2%; #84 refutation line 4%
@@ -37,14 +36,6 @@ all runs at Result 106's R1 caps unless stated; d as Result 106 on 1 + error; th
 | m18n | 639 | d99 <= y < 1.3 d99 | 7 | -0.0036 | 4.586e-05 | 2.134e+03 | 6.302e+00 |
 | m18n | 639 | y >= 1.3 d99 | 181 | -0.0885 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
 
-done Principle|apg|b1n|{"_r0": true, "apg_clip": true, "apg_dx": 0.01} 12.1 s (1 jobs)
-done Principle|apg|m18n|{"_r0": true, "apg_clip": true, "apg_dx": 0.01} 14.1 s (2 jobs)
-done Principle|apg|b1n|{"_r0": true, "apg_clip": true, "apg_dx": 0.02} 7.6 s (3 jobs)
-done Principle|apg|m18n|{"_r0": true, "apg_clip": true, "apg_dx": 0.02} 7.6 s (4 jobs)
-done S-A|apg|m18n|{"_r0": true, "apg_clip": true, "apg_dx": 0.01} 39.0 s (5 jobs)
-done S-A|apg|m18n|{"_r0": true, "apg_clip": true, "apg_dx": 0.02} 20.5 s (6 jobs)
-done S-A|apg|b1n|{"_r0": true, "apg_clip": true, "apg_dx": 0.02} 26.7 s (7 jobs)
-done S-A|apg|b1n|{"_r0": true, "apg_clip": true, "apg_dx": 0.01} 52.1 s (8 jobs)
 1. Implementation check (§A): F8 at the default caps against the D68 clipped rows, C_f error % at x 600 / 1500 / 2300
    b1n dx 0.02: Principle -15.08 -6.57 -4.03 | S-A -15.77 -4.28 -0.64  D68: -15.08 -6.57 -4.03 | -15.77 -4.28 -0.64  MATCH
    b1n dx 0.01: Principle -15.10 -6.53 -3.99 | S-A -16.08 -5.48 -2.11  D68: -15.10 -6.53 -3.99 | -16.08 -5.48 -2.11  MATCH
@@ -52,219 +43,355 @@ done S-A|apg|b1n|{"_r0": true, "apg_clip": true, "apg_dx": 0.01} 52.1 s (8 jobs)
    m18n dx 0.01: Principle -18.68 +2.47 -3.51 | S-A -21.35 -7.31 -8.37  D68: -18.68 +2.47 -3.51 | -21.35 -7.31 -8.37  MATCH
    implementation check: PASS
 
-done Result 61|apg|b2n|{"apg_dx": 0.005} 182.9 s (9 jobs)
-done Result 61|apg|m13n|{"apg_dx": 0.005} 183.5 s (10 jobs)
-done Result 61|apg|b1n|{"apg_dx": 0.005} 184.3 s (11 jobs)
-done Result 61|apg|m16n|{"apg_dx": 0.005} 184.2 s (12 jobs)
-done Result 61|apg|m18n|{"apg_dx": 0.005} 190.3 s (13 jobs)
-done S-A|apg|b1n|{"apg_dx": 0.005} 255.4 s (14 jobs)
-done S-A|apg|b2n|{"apg_dx": 0.005} 256.2 s (15 jobs)
-done S-A|apg|m13n|{"apg_dx": 0.005} 263.6 s (16 jobs)
-done Result 61|apg|b1n|{"apg_dx": 0.01} 108.9 s (17 jobs)
-done Result 61|apg|b2n|{"apg_dx": 0.01} 111.0 s (18 jobs)
-done S-A|apg|m16n|{"apg_dx": 0.005} 274.0 s (19 jobs)
-done Result 61|apg|m13n|{"apg_dx": 0.01} 113.0 s (20 jobs)
-done Result 61|apg|m16n|{"apg_dx": 0.01} 116.1 s (21 jobs)
-done S-A|apg|m18n|{"apg_dx": 0.005} 274.9 s (22 jobs)
-done Result 61|apg|m18n|{"apg_dx": 0.01} 101.2 s (23 jobs)
-done S-A|apg|b1n|{"apg_dx": 0.01} 141.4 s (24 jobs)
-done S-A|apg|b2n|{"apg_dx": 0.01} 140.4 s (25 jobs)
-done Principle|apg|b1n|{"apg_clip": true, "apg_dx": 0.005} 23.8 s (26 jobs)
-done Principle|apg|b1n|{"apg_dx": 0.005} 4.1 s (27 jobs)
-done S-A|apg|m13n|{"apg_dx": 0.01} 141.4 s (28 jobs)
-done Principle|apg|b2n|{"apg_dx": 0.005} 11.8 s (29 jobs)
-done S-A|apg|m16n|{"apg_dx": 0.01} 139.3 s (30 jobs)
-done Principle|apg|m13n|{"apg_clip": true, "apg_dx": 0.005} 20.4 s (31 jobs)
-done Principle|apg|m13n|{"apg_dx": 0.005} 3.3 s (32 jobs)
-done Principle|apg|m16n|{"apg_dx": 0.005} 8.7 s (33 jobs)
-done S-A|apg|m18n|{"apg_dx": 0.01} 137.0 s (34 jobs)
-done Principle|apg|m18n|{"apg_dx": 0.005} 6.9 s (35 jobs)
-done Result 61|apg|b1n|{"apg_clip": true, "apg_dx": 0.005} 14.2 s (36 jobs)
-done Result 61|apg|b2n|{"apg_clip": true, "apg_dx": 0.005} 13.3 s (37 jobs)
-done Result 61|apg|m13n|{"apg_clip": true, "apg_dx": 0.005} 12.7 s (38 jobs)
-done Result 61|apg|m16n|{"apg_clip": true, "apg_dx": 0.005} 11.6 s (39 jobs)
-done Principle|apg|b2n|{"apg_clip": true, "apg_dx": 0.005} 163.5 s (40 jobs)
-done Result 61|apg|m18n|{"apg_clip": true, "apg_dx": 0.005} 11.9 s (41 jobs)
-done Principle|apg|m18n|{"apg_clip": true, "apg_dx": 0.005} 123.2 s (42 jobs)
-done Principle|apg|m16n|{"apg_clip": true, "apg_dx": 0.005} 183.3 s (43 jobs)
-done S-A|apg|m13n|{"apg_clip": true, "apg_dx": 0.005} 599.6 s (44 jobs)
-done S-A|apg|b2n|{"apg_clip": true, "apg_dx": 0.005} 616.9 s (45 jobs)
-done S-A|apg|b1n|{"apg_clip": true, "apg_dx": 0.005} 646.2 s (46 jobs)
-done k-w 2006|apg|b1n|{"apg_clip": true, "apg_dx": 0.005, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 25.3 s (47 jobs)
-done k-w 2006|apg|b1n|{"apg_dx": 0.005, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 6.2 s (48 jobs)
-done k-w 2006|apg|b1n|{"apg_dx": 0.005} 6.0 s (49 jobs)
-done k-w 2006|apg|b1n|{"apg_clip": true, "apg_dx": 0.005} 25.9 s (50 jobs)
-done S-A|apg|m16n|{"apg_clip": true, "apg_dx": 0.005} 613.4 s (51 jobs)
-done k-w 2006|apg|b2n|{"apg_dx": 0.005, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 5.7 s (52 jobs)
-done k-w 2006|apg|b2n|{"apg_dx": 0.005} 5.5 s (53 jobs)
-done k-w 2006|apg|b2n|{"apg_clip": true, "apg_dx": 0.005, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 23.1 s (54 jobs)
-done k-w 2006|apg|b2n|{"apg_clip": true, "apg_dx": 0.005} 23.3 s (55 jobs)
-done k-w 2006|apg|m13n|{"apg_dx": 0.005, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 5.7 s (56 jobs)
-done k-w 2006|apg|m13n|{"apg_dx": 0.005} 6.0 s (57 jobs)
-done k-w 2006|apg|m13n|{"apg_clip": true, "apg_dx": 0.005, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 24.3 s (58 jobs)
-done k-w 2006|apg|m13n|{"apg_clip": true, "apg_dx": 0.005} 22.3 s (59 jobs)
-done k-w 2006|apg|m16n|{"apg_dx": 0.005, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 6.3 s (60 jobs)
-done k-w 2006|apg|m16n|{"apg_dx": 0.005} 6.0 s (61 jobs)
-done k-w 2006|apg|m16n|{"apg_clip": true, "apg_dx": 0.005, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 23.2 s (62 jobs)
-done k-w 2006|apg|m16n|{"apg_clip": true, "apg_dx": 0.005} 23.8 s (63 jobs)
-done k-w 2006|apg|m18n|{"apg_dx": 0.005, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 6.5 s (64 jobs)
-done k-w 2006|apg|m18n|{"apg_clip": true, "apg_dx": 0.005, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 21.3 s (65 jobs)
-done k-w 2006|apg|m18n|{"apg_dx": 0.005} 6.5 s (66 jobs)
-done Principle|apg|b1n|{"apg_dx": 0.01} 2.3 s (67 jobs)
-done k-w 2006|apg|m18n|{"apg_clip": true, "apg_dx": 0.005} 23.1 s (68 jobs)
-done Principle|apg|b2n|{"apg_dx": 0.01} 2.4 s (69 jobs)
-done Principle|apg|b1n|{"apg_clip": true, "apg_dx": 0.01} 17.0 s (70 jobs)
-done Principle|apg|m13n|{"apg_dx": 0.01} 1.7 s (71 jobs)
-done Principle|apg|m13n|{"apg_clip": true, "apg_dx": 0.01} 13.9 s (72 jobs)
-done Principle|apg|m16n|{"apg_dx": 0.01} 1.6 s (73 jobs)
-done Principle|apg|b2n|{"apg_clip": true, "apg_dx": 0.01} 76.0 s (74 jobs)
-done Principle|apg|m18n|{"apg_dx": 0.01} 2.5 s (75 jobs)
-done Principle|apg|m18n|{"apg_clip": true, "apg_dx": 0.01} 63.3 s (76 jobs)
-done Result 61|apg|b1n|{"apg_clip": true, "apg_dx": 0.01} 8.8 s (77 jobs)
-done Result 61|apg|b2n|{"apg_clip": true, "apg_dx": 0.01} 8.5 s (78 jobs)
-done Result 61|apg|m13n|{"apg_clip": true, "apg_dx": 0.01} 8.1 s (79 jobs)
-done Principle|apg|m16n|{"apg_clip": true, "apg_dx": 0.01} 90.4 s (80 jobs)
-done Result 61|apg|m16n|{"apg_clip": true, "apg_dx": 0.01} 7.0 s (81 jobs)
-done Result 61|apg|m18n|{"apg_clip": true, "apg_dx": 0.01} 6.8 s (82 jobs)
-done S-A|apg|m18n|{"apg_clip": true, "apg_dx": 0.005} 636.0 s (83 jobs)
-done S-A|apg|b2n|{"apg_clip": true, "apg_dx": 0.01} 425.8 s (84 jobs)
-done S-A|apg|m13n|{"apg_clip": true, "apg_dx": 0.01} 459.6 s (85 jobs)
-done k-w 2006|apg|b1n|{"apg_clip": true, "apg_dx": 0.01, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 16.1 s (86 jobs)
-done S-A|apg|b1n|{"apg_clip": true, "apg_dx": 0.01} 481.2 s (87 jobs)
-done k-w 2006|apg|b1n|{"apg_dx": 0.01, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 5.5 s (88 jobs)
-done k-w 2006|apg|b1n|{"apg_dx": 0.01} 5.8 s (89 jobs)
-done k-w 2006|apg|b1n|{"apg_clip": true, "apg_dx": 0.01} 15.2 s (90 jobs)
-done k-w 2006|apg|b2n|{"apg_clip": true, "apg_dx": 0.01, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 13.7 s (91 jobs)
-done k-w 2006|apg|b2n|{"apg_clip": true, "apg_dx": 0.01} 13.6 s (92 jobs)
-done k-w 2006|apg|b2n|{"apg_dx": 0.01, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 5.1 s (93 jobs)
-done k-w 2006|apg|b2n|{"apg_dx": 0.01} 5.2 s (94 jobs)
-done k-w 2006|apg|m13n|{"apg_clip": true, "apg_dx": 0.01, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 14.5 s (95 jobs)
-done k-w 2006|apg|m13n|{"apg_clip": true, "apg_dx": 0.01} 13.5 s (96 jobs)
-done k-w 2006|apg|m13n|{"apg_dx": 0.01, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 5.1 s (97 jobs)
-done k-w 2006|apg|m13n|{"apg_dx": 0.01} 5.2 s (98 jobs)
-done k-w 2006|apg|m16n|{"apg_clip": true, "apg_dx": 0.01, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 12.9 s (99 jobs)
-done k-w 2006|apg|m16n|{"apg_clip": true, "apg_dx": 0.01} 13.1 s (100 jobs)
-done k-w 2006|apg|m16n|{"apg_dx": 0.01, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 4.5 s (101 jobs)
-done k-w 2006|apg|m16n|{"apg_dx": 0.01} 4.6 s (102 jobs)
-done k-w 2006|apg|m18n|{"apg_clip": true, "apg_dx": 0.01, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 12.2 s (103 jobs)
-done k-w 2006|apg|m18n|{"apg_clip": true, "apg_dx": 0.01} 12.1 s (104 jobs)
-done k-w 2006|apg|m18n|{"apg_dx": 0.01, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 4.5 s (105 jobs)
-done k-w 2006|apg|m18n|{"apg_dx": 0.01} 4.6 s (106 jobs)
-done S-A|apg|m16n|{"apg_clip": true, "apg_dx": 0.01} 371.3 s (107 jobs)
-done S-A|apg|m18n|{"apg_clip": true, "apg_dx": 0.01} 350.0 s (108 jobs)
-done Result 61|apg|b2n|{"apg_dx": 0.005, "bl_n": 639} 206.8 s (109 jobs)
-done Result 61|apg|b1n|{"apg_dx": 0.005, "bl_n": 639} 208.3 s (110 jobs)
-done Result 61|apg|b1n|{"apg_dx": 0.0025} 354.1 s (111 jobs)
-done Result 61|apg|b2n|{"apg_dx": 0.0025} 356.7 s (112 jobs)
-done Result 61|apg|m13n|{"apg_dx": 0.005, "bl_n": 639} 216.5 s (113 jobs)
-done Result 61|apg|m13n|{"apg_dx": 0.0025} 363.4 s (114 jobs)
-done Result 61|apg|m16n|{"apg_dx": 0.005, "bl_n": 639} 226.2 s (115 jobs)
-done Result 61|apg|m16n|{"apg_dx": 0.0025} 360.6 s (116 jobs)
-done Result 61|apg|m18n|{"apg_dx": 0.005, "bl_n": 639} 204.0 s (117 jobs)
-done Result 61|apg|m18n|{"apg_dx": 0.0025} 361.0 s (118 jobs)
-done S-A|apg|b1n|{"apg_dx": 0.005, "bl_n": 639} 295.5 s (119 jobs)
-done S-A|apg|b1n|{"apg_dx": 0.0025} 467.5 s (120 jobs)
-done S-A|apg|b2n|{"apg_dx": 0.005, "bl_n": 639} 296.3 s (121 jobs)
-done S-A|apg|b2n|{"apg_dx": 0.0025} 469.0 s (122 jobs)
-done S-A|apg|m13n|{"apg_dx": 0.005, "bl_n": 639} 309.6 s (123 jobs)
-done S-A|apg|m13n|{"apg_dx": 0.0025} 475.2 s (124 jobs)
-done S-A|apg|m16n|{"apg_dx": 0.005, "bl_n": 639} 301.5 s (125 jobs)
-done S-A|apg|m16n|{"apg_dx": 0.0025} 471.7 s (126 jobs)
-done Principle|apg|b1n|{"apg_clip": true, "apg_dx": 0.0025} 34.6 s (127 jobs)
-done Principle|apg|b1n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 26.6 s (128 jobs)
-done Principle|apg|b1n|{"apg_dx": 0.005, "bl_n": 639} 4.6 s (129 jobs)
-done Principle|apg|b1n|{"apg_dx": 0.0025} 7.0 s (130 jobs)
-done Principle|apg|b2n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 25.9 s (131 jobs)
-done Principle|apg|b2n|{"apg_dx": 0.0025} 29.9 s (132 jobs)
-done Principle|apg|b2n|{"apg_dx": 0.005, "bl_n": 639} 3.3 s (133 jobs)
-done Principle|apg|m13n|{"apg_clip": true, "apg_dx": 0.0025} 30.6 s (134 jobs)
-done Principle|apg|m13n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 24.7 s (135 jobs)
-done Principle|apg|m13n|{"apg_dx": 0.0025} 6.0 s (136 jobs)
-done Principle|apg|m13n|{"apg_dx": 0.005, "bl_n": 639} 3.5 s (137 jobs)
-done S-A|apg|m18n|{"apg_dx": 0.005, "bl_n": 639} 290.6 s (138 jobs)
-done Principle|apg|m16n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 22.4 s (139 jobs)
-done S-A|apg|m18n|{"apg_dx": 0.0025} 461.4 s (140 jobs)
-done Principle|apg|m16n|{"apg_dx": 0.0025} 25.2 s (141 jobs)
-done Principle|apg|m16n|{"apg_dx": 0.005, "bl_n": 639} 2.4 s (142 jobs)
-done Principle|apg|b2n|{"apg_clip": true, "apg_dx": 0.0025} 305.9 s (143 jobs)
-done Principle|apg|m18n|{"apg_dx": 0.0025} 16.7 s (144 jobs)
-done Principle|apg|m18n|{"apg_dx": 0.005, "bl_n": 639} 2.5 s (145 jobs)
-done Result 61|apg|b1n|{"apg_clip": true, "apg_dx": 0.0025} 22.6 s (146 jobs)
-done Principle|apg|m18n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 124.7 s (147 jobs)
-done Result 61|apg|b1n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 17.3 s (148 jobs)
-done Result 61|apg|b2n|{"apg_clip": true, "apg_dx": 0.0025} 22.1 s (149 jobs)
-done Result 61|apg|b2n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 16.3 s (150 jobs)
-done Result 61|apg|m13n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 17.0 s (151 jobs)
-done Result 61|apg|m13n|{"apg_clip": true, "apg_dx": 0.0025} 22.7 s (152 jobs)
-done Result 61|apg|m16n|{"apg_clip": true, "apg_dx": 0.0025} 19.2 s (153 jobs)
-done Result 61|apg|m16n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 14.7 s (154 jobs)
-done Result 61|apg|m18n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 14.1 s (155 jobs)
-done Result 61|apg|m18n|{"apg_clip": true, "apg_dx": 0.0025} 19.0 s (156 jobs)
-done Principle|apg|m18n|{"apg_clip": true, "apg_dx": 0.0025} 239.0 s (157 jobs)
-done Principle|apg|m16n|{"apg_clip": true, "apg_dx": 0.0025} 355.0 s (158 jobs)
-done S-A|apg|b1n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 798.7 s (159 jobs)
-done S-A|apg|b2n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 766.0 s (160 jobs)
-done S-A|apg|b2n|{"apg_clip": true, "apg_dx": 0.0025} 1121.9 s (161 jobs)
-done S-A|apg|b1n|{"apg_clip": true, "apg_dx": 0.0025} 1218.8 s (162 jobs)
-done S-A|apg|m13n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 755.6 s (163 jobs)
-done S-A|apg|m16n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 767.6 s (164 jobs)
-done S-A|apg|m13n|{"apg_clip": true, "apg_dx": 0.0025} 1276.4 s (165 jobs)
-done k-w 2006|apg|b1n|{"apg_clip": true, "apg_dx": 0.0025, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 41.3 s (166 jobs)
-done k-w 2006|apg|b1n|{"apg_clip": true, "apg_dx": 0.0025} 39.1 s (167 jobs)
-done k-w 2006|apg|b1n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 32.9 s (168 jobs)
-done k-w 2006|apg|b1n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 36.3 s (169 jobs)
-done k-w 2006|apg|b1n|{"apg_dx": 0.0025, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 9.0 s (170 jobs)
-done k-w 2006|apg|b1n|{"apg_dx": 0.0025} 9.9 s (171 jobs)
-done k-w 2006|apg|b1n|{"apg_dx": 0.005, "bl_n": 639, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 9.0 s (172 jobs)
-done k-w 2006|apg|b1n|{"apg_dx": 0.005, "bl_n": 639} 8.5 s (173 jobs)
-done k-w 2006|apg|b2n|{"apg_clip": true, "apg_dx": 0.0025, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 40.7 s (174 jobs)
-done S-A|apg|m16n|{"apg_clip": true, "apg_dx": 0.0025} 1172.9 s (175 jobs)
-done k-w 2006|apg|b2n|{"apg_clip": true, "apg_dx": 0.0025} 38.5 s (176 jobs)
-done k-w 2006|apg|b2n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 27.9 s (177 jobs)
-done k-w 2006|apg|b2n|{"apg_dx": 0.0025, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 7.6 s (178 jobs)
-done k-w 2006|apg|b2n|{"apg_dx": 0.0025} 7.1 s (179 jobs)
-done k-w 2006|apg|b2n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 28.6 s (180 jobs)
-done k-w 2006|apg|b2n|{"apg_dx": 0.005, "bl_n": 639, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 8.4 s (181 jobs)
-done k-w 2006|apg|b2n|{"apg_dx": 0.005, "bl_n": 639} 7.1 s (182 jobs)
-done k-w 2006|apg|m13n|{"apg_clip": true, "apg_dx": 0.0025, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 37.6 s (183 jobs)
-done k-w 2006|apg|m13n|{"apg_clip": true, "apg_dx": 0.0025} 37.6 s (184 jobs)
-done k-w 2006|apg|m13n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 29.1 s (185 jobs)
-done k-w 2006|apg|m13n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 26.4 s (186 jobs)
-done k-w 2006|apg|m13n|{"apg_dx": 0.0025, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 7.7 s (187 jobs)
-done k-w 2006|apg|m13n|{"apg_dx": 0.0025} 8.2 s (188 jobs)
-done k-w 2006|apg|m13n|{"apg_dx": 0.005, "bl_n": 639, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 7.5 s (189 jobs)
-done k-w 2006|apg|m13n|{"apg_dx": 0.005, "bl_n": 639} 7.3 s (190 jobs)
-done k-w 2006|apg|m16n|{"apg_clip": true, "apg_dx": 0.0025, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 32.3 s (191 jobs)
-done k-w 2006|apg|m16n|{"apg_clip": true, "apg_dx": 0.0025} 32.9 s (192 jobs)
-done k-w 2006|apg|m16n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 23.8 s (193 jobs)
-done k-w 2006|apg|m16n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 23.5 s (194 jobs)
-done k-w 2006|apg|m16n|{"apg_dx": 0.0025, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 6.4 s (195 jobs)
-done k-w 2006|apg|m16n|{"apg_dx": 0.0025} 6.2 s (196 jobs)
-done k-w 2006|apg|m16n|{"apg_dx": 0.005, "bl_n": 639, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 6.9 s (197 jobs)
-done k-w 2006|apg|m16n|{"apg_dx": 0.005, "bl_n": 639} 6.7 s (198 jobs)
-done k-w 2006|apg|m18n|{"apg_clip": true, "apg_dx": 0.0025, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 31.5 s (199 jobs)
-done k-w 2006|apg|m18n|{"apg_clip": true, "apg_dx": 0.0025} 32.3 s (200 jobs)
-done k-w 2006|apg|m18n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 23.8 s (201 jobs)
-done k-w 2006|apg|m18n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 22.8 s (202 jobs)
-done k-w 2006|apg|m18n|{"apg_dx": 0.0025, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 6.8 s (203 jobs)
-done k-w 2006|apg|m18n|{"apg_dx": 0.0025} 6.4 s (204 jobs)
-done k-w 2006|apg|m18n|{"apg_dx": 0.005, "bl_n": 639, "kw_free": {"kinf": 1e-12, "nutinf_rel": 1.0}} 6.8 s (205 jobs)
-done k-w 2006|apg|m18n|{"apg_dx": 0.005, "bl_n": 639} 6.9 s (206 jobs)
-done S-A|apg|m18n|{"apg_clip": true, "apg_dx": 0.0025} 1066.3 s (207 jobs)
-done S-A|apg|m18n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639} 755.9 s (208 jobs)
-done Result 61|apg|m13n|{"apg_dx": 0.0025, "bl_n": 639} 400.5 s (209 jobs)
-done Result 61|apg|b1n|{"apg_dx": 0.0025, "bl_n": 639} 404.0 s (210 jobs)
-done Result 61|apg|b2n|{"apg_dx": 0.0025, "bl_n": 639} 404.9 s (211 jobs)
-done Result 61|apg|m16n|{"apg_dx": 0.0025, "bl_n": 639} 406.3 s (212 jobs)
-done Result 61|apg|m18n|{"apg_dx": 0.0025, "bl_n": 639} 400.5 s (213 jobs)
-done S-A|apg|m16n|{"apg_dx": 0.0025, "bl_n": 639} 578.6 s (214 jobs)
-done S-A|apg|b2n|{"apg_dx": 0.0025, "bl_n": 639} 583.0 s (215 jobs)
-done S-A|apg|m13n|{"apg_dx": 0.0025, "bl_n": 639} 584.3 s (216 jobs)
-done Result 61|apg|b1n|{"apg_clip": true, "apg_dx": 0.0025, "bl_n": 639} 29.9 s (217 jobs)
-done Principle|apg|b2n|{"apg_clip": true, "apg_dx": 0.0025, "bl_n": 639} 42.9 s (218 jobs)
-done Principle|apg|m16n|{"apg_clip": true, "apg_dx": 0.0025, "bl_n": 639} 41.7 s (219 jobs)
-done Result 61|apg|b2n|{"apg_clip": true, "apg_dx": 0.0025, "bl_n": 639} 26.2 s (220 jobs)
-done Result 61|apg|m13n|{"apg_clip": true, "apg_dx": 0.0025, "bl_n": 639} 27.0 s (221 jobs)
-done Result 61|apg|m16n|{"apg_clip": true, "apg_dx": 0.0025, "bl_n": 639} 25.3 s (222 jobs)
-done Result 61|apg|m18n|{"apg_clip": true, "apg_dx": 0.0025, "bl_n": 639} 23.4 s (223 jobs)
-done S-A|apg|m18n|{"apg_dx": 0.0025, "bl_n": 639} 629.8 s (224 jobs)
+2. F8 on: F1 sequence (apg_dx 0.01 / 0.005 / 0.0025), B' per cell, R2x' (B' step / 2), R2y' (bl_n 639), R2xy', CAP, NODE (Result 61), FREE (k-w 2006; S-A logged only). Values: C_f error, %
+| Column | cell | setting | seq 0.01 / 0.005 / 0.0025 | B' step | B' | R2y' | R2x' | R2xy' | d_y | d_x | d_cap | d_node | d_free | Vf' | tags |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Principle | apg:b1n:600 | default | -15.10 / -15.11 / - | 0.005 | -15.11 | -15.08 | -15.12 | - | +0.03% | -0.01% | +0.00% | - | - | -15.09 | - |
+| Principle | apg:b1n:1500 | default | -6.53 / -6.49 / - | 0.005 | -6.49 | -6.12 | -6.50 | - | +0.40% | -0.01% | -0.00% | - | - | -6.13 | - |
+| Principle | apg:b1n:1800 | default | -5.08 / -5.06 / - | 0.005 | -5.06 | -4.57 | -5.06 | - | +0.51% | -0.00% | +0.00% | - | - | -4.58 | - |
+| Principle | apg:b1n:2100 | default | -4.54 / -4.53 / - | 0.005 | -4.53 | -3.96 | -4.54 | - | +0.60% | -0.01% | -0.00% | - | - | -3.97 | - |
+| Principle | apg:b1n:2300 | default | -3.99 / -3.97 / - | 0.005 | -3.97 | -3.36 | -3.96 | - | +0.63% | +0.00% | -0.00% | - | - | -3.35 | - |
+| Principle | apg:b2n:600 | default | -17.63 / -17.61 / - | 0.005 | -17.61 | -17.61 | -17.61 | - | +0.00% | +0.00% | -0.00% | - | - | -17.61 | - |
+| Principle | apg:b2n:1500 | default | -4.75 / -4.76 / - | 0.005 | -4.76 | -4.15 | -4.76 | - | +0.64% | -0.00% | -0.00% | - | - | -4.15 | - |
+| Principle | apg:b2n:1800 | default | -3.93 / -3.93 / - | 0.005 | -3.93 | -3.09 | -3.92 | - | +0.87% | +0.01% | -0.00% | - | - | -3.08 | - |
+| Principle | apg:b2n:2100 | default | -4.06 / -4.08 / - | 0.005 | -4.08 | -3.09 | -4.08 | -3.07 | +1.03% | +0.00% | -0.00% | - | - | -3.07 | - |
+| Principle | apg:b2n:2300 | default | -3.19 / -3.19 / - | 0.005 | -3.19 | -2.19 | -3.18 | -2.16 | +1.03% | +0.01% | -0.00% | - | - | -2.16 | - |
+| Principle | apg:m13n:600 | default | -16.87 / -16.85 / - | 0.005 | -16.85 | -16.90 | -16.84 | - | -0.06% | +0.01% | -0.00% | - | - | -16.89 | - |
+| Principle | apg:m13n:1500 | default | -5.74 / -5.71 / - | 0.005 | -5.71 | -5.23 | -5.71 | - | +0.51% | +0.00% | -0.00% | - | - | -5.22 | - |
+| Principle | apg:m13n:1800 | default | -5.60 / -5.57 / - | 0.005 | -5.57 | -4.96 | -5.57 | - | +0.65% | +0.00% | -0.00% | - | - | -4.96 | - |
+| Principle | apg:m13n:2100 | default | -5.02 / -5.01 / - | 0.005 | -5.01 | -4.31 | -5.02 | - | +0.74% | -0.01% | -0.00% | - | - | -4.32 | - |
+| Principle | apg:m13n:2300 | default | -5.81 / -5.78 / - | 0.005 | -5.78 | -5.06 | -5.78 | - | +0.77% | +0.01% | -0.00% | - | - | -5.05 | - |
+| Principle | apg:m16n:600 | default | -19.01 / -18.97 / - | 0.005 | -18.97 | -19.06 | -18.96 | - | -0.10% | +0.02% | +0.01% | - | - | -19.04 | - |
+| Principle | apg:m16n:1500 | default | -2.77 / -2.76 / - | 0.005 | -2.76 | -2.11 | -2.76 | - | +0.67% | +0.00% | +0.02% | - | - | -2.11 | - |
+| Principle | apg:m16n:1800 | default | -2.95 / -2.95 / - | 0.005 | -2.95 | -2.13 | -2.92 | - | +0.85% | +0.03% | +0.03% | - | - | -2.10 | - |
+| Principle | apg:m16n:2100 | default | -3.44 / -3.37 / - | 0.005 | -3.37 | -2.48 | -3.24 | -2.44 | +0.92% | +0.13% | +0.01% | - | - | -2.44 | - |
+| Principle | apg:m16n:2300 | default | -4.63 / -4.54 / - | 0.005 | -4.54 | -3.64 | -4.41 | -3.60 | +0.95% | +0.14% | -0.00% | - | - | -3.60 | - |
+| Principle | apg:m18n:600 | default | -18.68 / -18.73 / - | 0.005 | -18.73 | -18.77 | -18.77 | - | -0.04% | -0.04% | +0.01% | - | - | -18.80 | - |
+| Principle | apg:m18n:1500 | default | +2.47 / +2.71 / - | 0.005 | +2.71 | +2.25 | +2.84 | - | -0.45% | +0.13% | -0.02% | - | - | +2.38 | - |
+| Principle | apg:m18n:1800 | default | +3.40 / +3.58 / - | 0.005 | +3.58 | +3.27 | +3.69 | - | -0.31% | +0.11% | -0.01% | - | - | +3.38 | - |
+| Principle | apg:m18n:2100 | default | +3.50 / +3.64 / - | 0.005 | +3.64 | +3.51 | +3.71 | - | -0.13% | +0.07% | -0.01% | - | - | +3.58 | - |
+| Principle | apg:m18n:2300 | default | -3.50 / -3.34 / - | 0.005 | -3.34 | -3.33 | -3.23 | - | +0.00% | +0.11% | -0.02% | - | - | -3.22 | - |
+| k-w 2006 | apg:b1n:600 | default | -10.65 / -10.69 / - | 0.005 | -10.69 | -10.46 | -10.71 | - | +0.26% | -0.02% | - | - | +0.00% | -10.48 | - |
+| k-w 2006 | apg:b1n:1500 | default | +1.40 / +1.39 / - | 0.005 | +1.39 | +2.07 | +1.39 | - | +0.67% | +0.00% | - | - | +1.57% | +2.07 | - |
+| k-w 2006 | apg:b1n:1800 | F4 | +5.89 / +5.88 / - | 0.005 | +5.88 | +6.73 | +5.88 | - | +0.80% | -0.00% | - | - | +0.00% | +6.73 | - |
+| k-w 2006 | apg:b1n:2100 | F4 | +7.24 / +7.23 / - | 0.005 | +7.23 | +8.11 | +7.22 | - | +0.82% | -0.01% | - | - | +0.00% | +8.10 | - |
+| k-w 2006 | apg:b1n:2300 | F4 | +8.11 / +8.11 / - | 0.005 | +8.11 | +8.98 | +8.11 | - | +0.80% | -0.00% | - | - | +0.00% | +8.98 | - |
+| k-w 2006 | apg:b2n:600 | default | -13.13 / -13.16 / - | 0.005 | -13.16 | -12.87 | -13.17 | - | +0.33% | -0.01% | - | - | +0.01% | -12.88 | - |
+| k-w 2006 | apg:b2n:1500 | F4 | +7.77 / +7.73 / - | 0.005 | +7.73 | +8.91 | +7.72 | +8.89 | +1.09% | -0.01% | - | - | +0.00% | +8.89 | - |
+| k-w 2006 | apg:b2n:1800 | F4 | +10.98 / +10.96 / - | 0.005 | +10.96 | +12.48 | +10.95 | +12.47 | +1.37% | -0.01% | - | - | +0.00% | +12.47 | - |
+| k-w 2006 | apg:b2n:2100 | F4 | +12.20 / +12.18 / - | 0.005 | +12.18 | +13.84 | +12.17 | +13.82 | +1.47% | -0.01% | - | - | +0.00% | +13.82 | - |
+| k-w 2006 | apg:b2n:2300 | F4 | +13.35 / +13.35 / - | 0.005 | +13.35 | +14.96 | +13.35 | +14.96 | +1.42% | -0.00% | - | - | +0.00% | +14.96 | - |
+| k-w 2006 | apg:m13n:600 | default | -13.20 / -13.22 / - | 0.005 | -13.22 | -11.70 | -13.22 | -11.70 | +1.75% | -0.00% | - | - | +0.00% | -11.70 | - |
+| k-w 2006 | apg:m13n:1500 | default | -5.85 / -5.86 / - | 0.005 | -5.86 | +4.06 | -5.86 | +4.06 | +10.54% | -0.01% | - | - | +0.65% | +4.06 | GRID-y |
+| k-w 2006 | apg:m13n:1800 | default | -3.04 / -3.05 / - | 0.005 | -3.05 | +5.03 | -3.06 | +5.02 | +8.34% | -0.01% | - | - | +1.21% | +5.02 | GRID-y |
+| k-w 2006 | apg:m13n:2100 | F4 | +7.82 / +7.81 / - | 0.005 | +7.81 | +8.98 | +7.80 | +8.97 | +1.09% | -0.02% | - | - | +0.02% | +8.97 | - |
+| k-w 2006 | apg:m13n:2300 | F4 | +7.13 / +7.13 / - | 0.005 | +7.13 | +8.25 | +7.14 | +8.25 | +1.04% | +0.00% | - | - | +0.02% | +8.25 | - |
+| k-w 2006 | apg:m16n:600 | default | -14.30 / -14.31 / - | 0.005 | -14.31 | -13.83 | -14.31 | - | +0.56% | -0.00% | - | - | +0.01% | -13.83 | - |
+| k-w 2006 | apg:m16n:1500 | F4 | +11.22 / +11.21 / - | 0.005 | +11.21 | +12.94 | +11.20 | +12.93 | +1.56% | -0.01% | - | - | +0.00% | +12.93 | - |
+| k-w 2006 | apg:m16n:1800 | F4 | +13.33 / +13.28 / - | 0.005 | +13.28 | +15.30 | +13.24 | +15.26 | +1.78% | -0.03% | - | - | +0.00% | +15.26 | - |
+| k-w 2006 | apg:m16n:2100 | F4 | +13.91 / +13.92 / - | 0.005 | +13.92 | +15.96 | +13.92 | +15.96 | +1.80% | +0.00% | - | - | +0.00% | +15.96 | - |
+| k-w 2006 | apg:m16n:2300 | F4 | +12.50 / +12.53 / - | 0.005 | +12.53 | +14.43 | +12.54 | +14.44 | +1.69% | +0.01% | - | - | +0.00% | +14.44 | - |
+| k-w 2006 | apg:m18n:600 | default | -13.99 / -14.08 / - | 0.005 | -14.08 | -13.70 | -14.14 | - | +0.44% | -0.07% | - | - | +0.01% | -13.76 | - |
+| k-w 2006 | apg:m18n:1500 | F4 | +17.07 / +17.04 / - | 0.005 | +17.04 | +19.34 | +17.04 | +19.33 | +1.96% | -0.00% | - | - | +0.00% | +19.33 | - |
+| k-w 2006 | apg:m18n:1800 | F4 | +21.70 / +21.67 / - | 0.005 | +21.67 | +24.50 | +21.65 | +24.48 | +2.33% | -0.01% | - | - | +0.00% | +24.48 | GRID-y |
+| k-w 2006 | apg:m18n:2100 | F4 | +23.72 / +23.66 / - | 0.005 | +23.66 | +26.61 | +23.63 | +26.58 | +2.38% | -0.03% | - | - | +0.00% | +26.58 | GRID-y |
+| k-w 2006 | apg:m18n:2300 | F4 | +15.23 / +15.24 / - | 0.005 | +15.24 | +17.80 | +15.25 | +17.81 | +2.22% | +0.01% | - | - | +0.00% | +17.81 | GRID-y |
+| S-A | apg:b1n:600 | default | -16.07 / -16.14 / - | 0.005 | -16.14 | -15.92 | -16.09 | - | +0.26% | +0.07% | +0.01% | - | -0.00% | -15.87 | - |
+| S-A | apg:b1n:1500 | default | -5.48 / -5.70 / - | 0.005 | -5.70 | -4.88 | -5.65 | - | +0.87% | +0.06% | +0.07% | - | -0.00% | -4.83 | - |
+| S-A | apg:b1n:1800 | default | -3.49 / -3.76 / - | 0.005 | -3.76 | -2.92 | -3.76 | - | +0.88% | +0.00% | +0.07% | - | -0.00% | -2.91 | - |
+| S-A | apg:b1n:2100 | default | -2.50 / -2.95 / - | 0.005 | -2.95 | -1.89 | -2.89 | -1.95 | +1.10% | +0.06% | -0.13% | - | -0.00% | -1.95 | CAP |
+| S-A | apg:b1n:2300 | default | -2.09 / -2.31 / - | 0.005 | -2.31 | -1.24 | -2.09 | -1.16 | +1.09% | +0.23% | -0.17% | - | +0.00% | -1.16 | CAP |
+| S-A | apg:b2n:600 | default | -19.24 / -19.33 / - | 0.005 | -19.33 | -19.04 | -19.27 | - | +0.35% | +0.07% | +0.01% | - | +0.00% | -18.99 | - |
+| S-A | apg:b2n:1500 | default | -6.59 / -7.00 / - | 0.005 | -7.00 | -5.22 | -6.98 | -5.27 | +1.91% | +0.02% | -0.09% | - | -0.00% | -5.27 | - |
+| S-A | apg:b2n:1800 | default | -4.85 / -5.31 / - | 0.005 | -5.31 | -3.36 | -5.38 | -3.48 | +2.06% | -0.08% | +0.03% | - | +0.00% | -3.48 | GRID-y |
+| S-A | apg:b2n:2100 | default | -4.16 / -4.77 / - | 0.005 | -4.77 | -2.82 | -4.85 | -2.89 | +2.04% | -0.09% | -0.05% | - | +0.00% | -2.89 | GRID-y |
+| S-A | apg:b2n:2300 | default | -3.49 / -3.63 / - | 0.005 | -3.63 | -1.77 | -3.62 | -1.69 | +1.93% | +0.01% | -0.14% | - | -0.00% | -1.69 | GRID-xy,CAP |
+| S-A | apg:m13n:600 | default | -19.35 / -19.46 / - | 0.005 | -19.46 | -19.11 | -19.41 | - | +0.43% | +0.06% | +0.01% | - | -0.01% | -19.06 | - |
+| S-A | apg:m13n:1500 | default | -5.00 / -5.24 / - | 0.005 | -5.24 | -4.09 | -5.22 | -4.07 | +1.22% | +0.02% | +0.08% | - | -0.09% | -4.07 | - |
+| S-A | apg:m13n:1800 | default | -4.03 / -4.43 / - | 0.005 | -4.43 | -3.27 | -4.35 | -3.19 | +1.21% | +0.08% | -0.11% | - | +0.12% | -3.19 | CAP |
+| S-A | apg:m13n:2100 | default | -2.87 / -3.34 / - | 0.005 | -3.34 | -2.09 | -3.32 | -2.17 | +1.29% | +0.02% | -0.11% | - | +0.14% | -2.17 | CAP |
+| S-A | apg:m13n:2300 | default | -3.84 / -3.95 / - | 0.005 | -3.95 | -2.70 | -3.85 | -2.70 | +1.30% | +0.10% | -0.15% | - | +0.19% | -2.70 | CAP |
+| S-A | apg:m16n:600 | default | -22.37 / -22.44 / - | 0.005 | -22.44 | -22.01 | -22.34 | - | +0.56% | +0.12% | +0.00% | - | -0.00% | -21.91 | - |
+| S-A | apg:m16n:1500 | default | -5.94 / -6.29 / - | 0.005 | -6.29 | -4.04 | -6.40 | -4.14 | +2.41% | -0.11% | +0.03% | - | -0.00% | -4.14 | GRID-y |
+| S-A | apg:m16n:1800 | default | -4.66 / -5.25 / - | 0.005 | -5.25 | -2.83 | -5.31 | -2.95 | +2.56% | -0.06% | -0.03% | - | -0.00% | -2.95 | GRID-y |
+| S-A | apg:m16n:2100 | default | -3.97 / -4.55 / - | 0.005 | -4.55 | -2.24 | -4.64 | -2.33 | +2.41% | -0.09% | +0.00% | - | +0.00% | -2.33 | GRID-y |
+| S-A | apg:m16n:2300 | default | -4.59 / -5.13 / - | 0.005 | -5.13 | -3.11 | -5.14 | -3.00 | +2.13% | -0.01% | -0.02% | - | +0.00% | -3.00 | GRID-y |
+| S-A | apg:m18n:600 | default | -21.35 / -21.53 / - | 0.005 | -21.53 | -21.10 | -21.43 | - | +0.54% | +0.12% | +0.00% | - | +0.00% | -21.00 | - |
+| S-A | apg:m18n:1500 | default | -7.31 / -7.97 / - | 0.005 | -7.97 | -4.49 | -8.08 | -4.58 | +3.79% | -0.12% | -0.00% | - | +0.00% | -4.58 | GRID-y |
+| S-A | apg:m18n:1800 | default | -5.01 / -5.74 / - | 0.005 | -5.74 | -1.99 | -5.86 | -2.14 | +3.97% | -0.13% | -0.00% | - | -0.00% | -2.14 | GRID-y |
+| S-A | apg:m18n:2100 | default | -2.77 / -3.55 / - | 0.005 | -3.55 | +0.11 | -3.75 | -0.08 | +3.79% | -0.20% | +0.00% | - | +0.00% | -0.08 | GRID-y |
+| S-A | apg:m18n:2300 | default | -8.36 / -8.61 / - | 0.005 | -8.61 | -5.44 | -8.54 | -5.42 | +3.47% | +0.08% | -0.00% | - | -0.00% | -5.42 | GRID-y |
+| Result 61 | apg:b1n:600 | default | -15.77 / -15.81 / - | 0.005 | -15.81 | -17.41 | -15.83 | -17.43 | -1.90% | -0.02% | - | -2.13% | - | -17.43 | NODE |
+| Result 61 | apg:b1n:1500 | default | +0.21 / +0.20 / - | 0.005 | +0.20 | -1.14 | +0.20 | -1.14 | -1.34% | -0.00% | - | -1.93% | - | -1.14 | - |
+| Result 61 | apg:b1n:1800 | default | +1.90 / +1.90 / - | 0.005 | +1.90 | +0.66 | +1.90 | +0.66 | -1.22% | -0.00% | - | -1.87% | - | +0.66 | - |
+| Result 61 | apg:b1n:2100 | default | +2.56 / +2.55 / - | 0.005 | +2.55 | +1.37 | +2.55 | +1.36 | -1.15% | -0.01% | - | -1.83% | - | +1.36 | - |
+| Result 61 | apg:b1n:2300 | default | +3.19 / +3.19 / - | 0.005 | +3.19 | +2.07 | +3.19 | +2.07 | -1.08% | -0.00% | - | -1.77% | - | +2.07 | - |
+| Result 61 | apg:b2n:600 | default | -20.03 / -20.05 / - | 0.005 | -20.05 | -22.03 | -20.06 | -22.04 | -2.48% | -0.02% | - | -2.61% | - | -22.04 | GRID-y,NODE |
+| Result 61 | apg:b2n:1500 | default | +5.65 / +5.62 / - | 0.005 | +5.62 | +3.74 | +5.62 | +3.74 | -1.78% | -0.01% | - | -2.37% | - | +3.74 | NODE |
+| Result 61 | apg:b2n:1800 | default | +7.25 / +7.24 / - | 0.005 | +7.24 | +5.54 | +7.24 | +5.54 | -1.59% | +0.00% | - | -2.28% | - | +5.54 | NODE |
+| Result 61 | apg:b2n:2100 | default | +7.45 / +7.44 / - | 0.005 | +7.44 | +5.88 | +7.44 | +5.88 | -1.45% | -0.00% | - | -2.19% | - | +5.88 | NODE |
+| Result 61 | apg:b2n:2300 | default | +8.78 / +8.78 / - | 0.005 | +8.78 | +7.38 | +8.78 | +7.38 | -1.29% | +0.00% | - | -2.04% | - | +7.38 | NODE |
+| Result 61 | apg:m13n:600 | default | -18.53 / -18.56 / - | 0.005 | -18.56 | -20.70 | -18.57 | -20.72 | -2.63% | -0.02% | - | -2.67% | - | -20.72 | GRID-y,NODE |
+| Result 61 | apg:m13n:1500 | default | +2.48 / +2.47 / - | 0.005 | +2.47 | +1.08 | +2.47 | +1.08 | -1.36% | -0.00% | - | -2.02% | - | +1.08 | NODE |
+| Result 61 | apg:m13n:1800 | default | +2.57 / +2.57 / - | 0.005 | +2.57 | +1.33 | +2.57 | +1.33 | -1.20% | +0.00% | - | -1.92% | - | +1.33 | - |
+| Result 61 | apg:m13n:2100 | default | +3.11 / +3.09 / - | 0.005 | +3.09 | +1.93 | +3.08 | +1.92 | -1.13% | -0.01% | - | -1.86% | - | +1.92 | - |
+| Result 61 | apg:m13n:2300 | default | +2.24 / +2.24 / - | 0.005 | +2.24 | +1.13 | +2.24 | +1.14 | -1.08% | +0.00% | - | -1.84% | - | +1.14 | - |
+| Result 61 | apg:m16n:600 | default | -23.36 / -23.38 / - | 0.005 | -23.38 | -26.05 | -23.39 | -26.07 | -3.48% | -0.01% | - | -3.31% | - | -26.07 | GRID-y,NODE |
+| Result 61 | apg:m16n:1500 | default | +9.70 / +9.71 / - | 0.005 | +9.71 | +7.73 | +9.70 | +7.73 | -1.80% | -0.01% | - | -2.47% | - | +7.73 | NODE |
+| Result 61 | apg:m16n:1800 | default | +9.90 / +9.88 / - | 0.005 | +9.88 | +8.15 | +9.84 | +8.13 | -1.57% | -0.03% | - | -2.35% | - | +8.13 | NODE |
+| Result 61 | apg:m16n:2100 | default | +9.49 / +9.51 / - | 0.005 | +9.51 | +7.98 | +9.51 | +7.99 | -1.39% | +0.00% | - | -2.22% | - | +7.99 | NODE |
+| Result 61 | apg:m16n:2300 | default | +8.06 / +8.08 / - | 0.005 | +8.08 | +6.77 | +8.09 | +6.78 | -1.21% | +0.00% | - | -2.04% | - | +6.78 | NODE |
+| Result 61 | apg:m18n:600 | default | -23.67 / -23.75 / - | 0.005 | -23.75 | -26.22 | -23.79 | -26.26 | -3.24% | -0.06% | - | -3.21% | - | -26.26 | GRID-y,NODE |
+| Result 61 | apg:m18n:1500 | default | +17.28 / +17.27 / - | 0.005 | +17.27 | +14.42 | +17.27 | +14.41 | -2.43% | -0.00% | - | -3.04% | - | +14.41 | GRID-y,NODE |
+| Result 61 | apg:m18n:1800 | default | +20.09 / +20.07 / - | 0.005 | +20.07 | +17.67 | +20.07 | +17.66 | -2.00% | -0.00% | - | -2.76% | - | +17.66 | GRID-xy,NODE |
+| Result 61 | apg:m18n:2100 | default | +20.48 / +20.43 / - | 0.005 | +20.43 | +18.41 | +20.41 | +18.39 | -1.68% | -0.01% | - | -2.53% | - | +18.39 | NODE |
+| Result 61 | apg:m18n:2300 | default | +12.16 / +12.17 / - | 0.005 | +12.17 | +10.61 | +12.17 | +10.62 | -1.39% | +0.01% | - | -2.23% | - | +10.62 | NODE |
+
+3. F8 off (control, GC3/GC2 C4): the same step and grid tests only; never scored
+| Column | cell | setting | seq 0.01 / 0.005 / 0.0025 | B' step | B' | R2y' | R2x' | R2xy' | Vf'_off | tags_off |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Principle | apg:b1n:600 | default | -15.68 / -15.48 / - | 0.005 | -15.48 | -15.51 | -15.43 | - | -15.46 | - |
+| Principle | apg:b1n:1500 | default | -8.03 / -7.73 / - | 0.005 | -7.73 | -7.67 | -7.59 | - | -7.53 | - |
+| Principle | apg:b1n:1800 | default | -6.49 / -6.22 / - | 0.005 | -6.22 | -6.12 | -6.09 | - | -5.99 | - |
+| Principle | apg:b1n:2100 | default | -5.86 / -5.59 / - | 0.005 | -5.59 | -5.48 | -5.47 | - | -5.36 | - |
+| Principle | apg:b1n:2300 | default | -5.22 / -4.97 / - | 0.005 | -4.97 | -4.87 | -4.86 | - | -4.75 | - |
+| Principle | apg:b2n:600 | default | -18.30 / -18.05 / - | 0.005 | -18.05 | -18.11 | -18.05 | - | -18.11 | - |
+| Principle | apg:b2n:1500 | default | -6.84 / -6.27 / - | 0.005 | -6.27 | -6.26 | -6.13 | - | -6.13 | - |
+| Principle | apg:b2n:1800 | default | -5.90 / -5.36 / - | 0.005 | -5.36 | -5.28 | -5.22 | - | -5.13 | - |
+| Principle | apg:b2n:2100 | default | -5.95 / -5.40 / - | 0.005 | -5.40 | -5.25 | -5.21 | - | -5.06 | - |
+| Principle | apg:b2n:2300 | default | -4.89 / -4.38 / - | 0.005 | -4.38 | -4.24 | -4.20 | - | -4.06 | - |
+| Principle | apg:m13n:600 | default | -17.80 / -17.50 / - | 0.005 | -17.50 | -17.63 | -17.46 | - | -17.58 | - |
+| Principle | apg:m13n:1500 | default | -7.54 / -7.14 / - | 0.005 | -7.14 | -7.16 | -6.99 | - | -7.00 | - |
+| Principle | apg:m13n:1800 | default | -7.27 / -6.88 / - | 0.005 | -6.88 | -6.88 | -6.73 | - | -6.73 | - |
+| Principle | apg:m13n:2100 | default | -6.53 / -6.18 / - | 0.005 | -6.18 | -6.18 | -6.02 | - | -6.03 | - |
+| Principle | apg:m13n:2300 | default | -7.21 / -6.89 / - | 0.005 | -6.89 | -6.90 | -6.74 | - | -6.75 | - |
+| Principle | apg:m16n:600 | default | -20.41 / -19.87 / - | 0.005 | -19.87 | -20.08 | -19.71 | - | -19.92 | - |
+| Principle | apg:m16n:1500 | default | -5.69 / -4.78 / - | 0.005 | -4.78 | -4.91 | -4.47 | - | -4.60 | - |
+| Principle | apg:m16n:1800 | default | -5.53 / -4.70 / - | 0.005 | -4.70 | -4.74 | -4.46 | - | -4.50 | - |
+| Principle | apg:m16n:2100 | default | -5.89 / -5.06 / - | 0.005 | -5.06 | -5.05 | -4.77 | - | -4.75 | - |
+| Principle | apg:m16n:2300 | default | -6.81 / -6.07 / - | 0.005 | -6.07 | -6.06 | -5.60 | - | -5.58 | - |
+| Principle | apg:m18n:600 | default | -20.04 / -19.43 / - | 0.005 | -19.43 | -19.59 | -19.21 | - | -19.38 | - |
+| Principle | apg:m18n:1500 | default | -2.26 / -0.99 / - | 0.005 | -0.99 | -1.34 | -0.51 | - | -0.85 | - |
+| Principle | apg:m18n:1800 | default | -1.16 / +0.07 / - | 0.005 | +0.07 | -0.08 | +0.53 | - | +0.39 | - |
+| Principle | apg:m18n:2100 | default | -0.49 / +0.51 / - | 0.005 | +0.51 | +0.51 | +0.95 | - | +0.95 | - |
+| Principle | apg:m18n:2300 | default | -5.96 / -5.89 / - | 0.005 | -5.89 | -5.89 | -5.57 | - | -5.57 | - |
+| k-w 2006 | apg:b1n:600 | default | -10.22 / -10.41 / - | 0.005 | -10.41 | -10.16 | -10.53 | - | -10.29 | - |
+| k-w 2006 | apg:b1n:1500 | default | +3.01 / +2.89 / - | 0.005 | +2.89 | +3.62 | +2.84 | - | +3.57 | - |
+| k-w 2006 | apg:b1n:1800 | F4 | +8.17 / +8.06 / - | 0.005 | +8.06 | +8.96 | +8.00 | - | +8.91 | - |
+| k-w 2006 | apg:b1n:2100 | F4 | +9.81 / +9.73 / - | 0.005 | +9.73 | +10.65 | +9.69 | - | +10.60 | - |
+| k-w 2006 | apg:b1n:2300 | F4 | +10.83 / +10.76 / - | 0.005 | +10.76 | +11.66 | +10.73 | - | +11.63 | - |
+| k-w 2006 | apg:b2n:600 | default | -12.23 / -12.65 / - | 0.005 | -12.65 | -12.34 | -12.92 | - | -12.62 | - |
+| k-w 2006 | apg:b2n:1500 | F4 | +10.66 / +10.35 / - | 0.005 | +10.35 | +11.55 | +10.15 | +11.33 | +11.33 | - |
+| k-w 2006 | apg:b2n:1800 | F4 | +14.38 / +14.09 / - | 0.005 | +14.09 | +15.62 | +13.94 | +15.46 | +15.46 | - |
+| k-w 2006 | apg:b2n:2100 | F4 | +15.81 / +15.65 / - | 0.005 | +15.65 | +17.31 | +15.57 | +17.22 | +17.22 | - |
+| k-w 2006 | apg:b2n:2300 | F4 | +17.00 / +16.89 / - | 0.005 | +16.89 | +18.51 | +16.83 | +18.43 | +18.43 | - |
+| k-w 2006 | apg:m13n:600 | default | -12.60 / -12.86 / - | 0.005 | -12.86 | -11.30 | -13.00 | -11.50 | -11.50 | - |
+| k-w 2006 | apg:m13n:1500 | default | -3.99 / -3.98 / - | 0.005 | -3.98 | +6.14 | -3.98 | +6.02 | +6.02 | GRID-y |
+| k-w 2006 | apg:m13n:1800 | default | -0.76 / -0.70 / - | 0.005 | -0.70 | +7.47 | -0.69 | +7.42 | +7.42 | GRID-y |
+| k-w 2006 | apg:m13n:2100 | F4 | +11.09 / +10.99 / - | 0.005 | +10.99 | +12.26 | +10.95 | +12.20 | +12.20 | - |
+| k-w 2006 | apg:m13n:2300 | F4 | +10.57 / +10.49 / - | 0.005 | +10.49 | +11.69 | +10.45 | +11.64 | +11.64 | - |
+| k-w 2006 | apg:m16n:600 | default | -12.87 / -13.65 / - | 0.005 | -13.65 | -13.16 | -14.03 | -13.53 | -13.53 | - |
+| k-w 2006 | apg:m16n:1500 | F4 | +14.96 / +14.39 / - | 0.005 | +14.39 | +16.25 | +14.10 | +15.95 | +15.95 | - |
+| k-w 2006 | apg:m16n:1800 | F4 | +17.57 / +17.11 / - | 0.005 | +17.11 | +19.20 | +16.85 | +18.95 | +18.95 | - |
+| k-w 2006 | apg:m16n:2100 | F4 | +18.05 / +17.88 / - | 0.005 | +17.88 | +20.00 | +17.78 | +19.89 | +19.89 | - |
+| k-w 2006 | apg:m16n:2300 | F4 | +16.50 / +16.42 / - | 0.005 | +16.42 | +18.40 | +16.38 | +18.33 | +18.33 | - |
+| k-w 2006 | apg:m18n:600 | default | -12.66 / -13.33 / - | 0.005 | -13.33 | -12.93 | -13.69 | - | -13.29 | - |
+| k-w 2006 | apg:m18n:1500 | F4 | +22.76 / +21.63 / - | 0.005 | +21.63 | +23.95 | +21.08 | +23.39 | +23.39 | - |
+| k-w 2006 | apg:m18n:1800 | F4 | +27.25 / +26.70 / - | 0.005 | +26.70 | +29.53 | +26.36 | +29.21 | +29.21 | GRID-y |
+| k-w 2006 | apg:m18n:2100 | F4 | +29.34 / +28.96 / - | 0.005 | +28.96 | +31.90 | +28.71 | +31.65 | +31.65 | GRID-y |
+| k-w 2006 | apg:m18n:2300 | F4 | +20.05 / +19.83 / - | 0.005 | +19.83 | +22.40 | +19.69 | +22.24 | +22.24 | GRID-y |
+| S-A | apg:b1n:600 | default | -16.03 / -16.03 / - | 0.005 | -16.03 | -15.81 | -16.03 | - | -15.81 | - |
+| S-A | apg:b1n:1500 | default | -4.33 / -4.33 / - | 0.005 | -4.33 | -3.46 | -4.33 | - | -3.46 | - |
+| S-A | apg:b1n:1800 | default | -2.07 / -2.07 / - | 0.005 | -2.07 | -1.14 | -2.07 | - | -1.14 | - |
+| S-A | apg:b1n:2100 | default | -0.90 / -0.90 / - | 0.005 | -0.90 | +0.04 | -0.90 | - | +0.04 | - |
+| S-A | apg:b1n:2300 | default | +0.03 / +0.03 / - | 0.005 | +0.03 | +0.96 | +0.03 | - | +0.96 | - |
+| S-A | apg:b2n:600 | default | -19.22 / -19.22 / - | 0.005 | -19.22 | -18.93 | -19.22 | - | -18.93 | - |
+| S-A | apg:b2n:1500 | default | -5.24 / -5.24 / - | 0.005 | -5.24 | -3.52 | -5.24 | -3.52 | -3.52 | - |
+| S-A | apg:b2n:1800 | default | -3.10 / -3.10 / - | 0.005 | -3.10 | -1.20 | -3.10 | -1.20 | -1.20 | - |
+| S-A | apg:b2n:2100 | default | -2.14 / -2.14 / - | 0.005 | -2.14 | -0.19 | -2.14 | -0.19 | -0.19 | - |
+| S-A | apg:b2n:2300 | default | -0.79 / -0.80 / - | 0.005 | -0.80 | +1.09 | -0.80 | +1.09 | +1.09 | - |
+| S-A | apg:m13n:600 | default | -19.34 / -19.34 / - | 0.005 | -19.34 | -18.99 | -19.34 | - | -18.99 | - |
+| S-A | apg:m13n:1500 | default | -3.49 / -3.49 / - | 0.005 | -3.49 | -2.34 | -3.49 | -2.34 | -2.34 | - |
+| S-A | apg:m13n:1800 | default | -2.17 / -2.17 / - | 0.005 | -2.17 | -1.01 | -2.17 | -1.01 | -1.01 | - |
+| S-A | apg:m13n:2100 | default | -0.74 / -0.74 / - | 0.005 | -0.74 | +0.41 | -0.74 | +0.41 | +0.41 | - |
+| S-A | apg:m13n:2300 | default | -1.08 / -1.08 / - | 0.005 | -1.08 | +0.02 | -1.08 | +0.02 | +0.02 | - |
+| S-A | apg:m16n:600 | default | -22.35 / -22.35 / - | 0.005 | -22.35 | -21.92 | -22.35 | - | -21.92 | - |
+| S-A | apg:m16n:1500 | default | -4.26 / -4.26 / - | 0.005 | -4.26 | -2.00 | -4.26 | -2.00 | -2.00 | GRID-y |
+| S-A | apg:m16n:1800 | default | -2.61 / -2.61 / - | 0.005 | -2.61 | -0.26 | -2.61 | -0.26 | -0.26 | GRID-y |
+| S-A | apg:m16n:2100 | default | -1.50 / -1.50 / - | 0.005 | -1.50 | +0.79 | -1.50 | +0.79 | +0.79 | GRID-y |
+| S-A | apg:m16n:2300 | default | -1.95 / -1.95 / - | 0.005 | -1.95 | +0.17 | -1.95 | +0.17 | +0.17 | GRID-y |
+| S-A | apg:m18n:600 | default | -21.47 / -21.47 / - | 0.005 | -21.47 | -21.07 | -21.47 | - | -21.07 | - |
+| S-A | apg:m18n:1500 | default | -5.23 / -5.23 / - | 0.005 | -5.23 | -1.73 | -5.23 | -1.73 | -1.73 | GRID-y |
+| S-A | apg:m18n:1800 | default | -2.30 / -2.30 / - | 0.005 | -2.30 | +1.42 | -2.30 | +1.42 | +1.42 | GRID-y |
+| S-A | apg:m18n:2100 | default | +0.25 / +0.25 / - | 0.005 | +0.25 | +3.91 | +0.25 | +3.91 | +3.91 | GRID-y |
+| S-A | apg:m18n:2300 | default | -4.89 / -4.89 / - | 0.005 | -4.89 | -1.79 | -4.89 | -1.79 | -1.79 | GRID-y |
+| Result 61 | apg:b1n:600 | default | -17.62 / -17.62 / - | 0.005 | -17.62 | -19.17 | -17.62 | -19.17 | -19.17 | - |
+| Result 61 | apg:b1n:1500 | default | -2.94 / -2.94 / - | 0.005 | -2.94 | -4.38 | -2.94 | -4.38 | -4.38 | - |
+| Result 61 | apg:b1n:1800 | default | -1.39 / -1.39 / - | 0.005 | -1.39 | -2.80 | -1.39 | -2.80 | -2.80 | - |
+| Result 61 | apg:b1n:2100 | default | -0.90 / -0.90 / - | 0.005 | -0.90 | -2.24 | -0.90 | -2.24 | -2.24 | - |
+| Result 61 | apg:b1n:2300 | default | -0.33 / -0.33 / - | 0.005 | -0.33 | -1.59 | -0.33 | -1.59 | -1.59 | - |
+| Result 61 | apg:b2n:600 | default | -22.00 / -22.00 / - | 0.005 | -22.00 | -23.94 | -22.00 | -23.94 | -23.94 | GRID-y |
+| Result 61 | apg:b2n:1500 | default | +1.28 / +1.28 / - | 0.005 | +1.28 | -0.75 | +1.28 | -0.75 | -0.75 | GRID-y |
+| Result 61 | apg:b2n:1800 | default | +2.58 / +2.58 / - | 0.005 | +2.58 | +0.72 | +2.58 | +0.72 | +0.72 | - |
+| Result 61 | apg:b2n:2100 | default | +2.59 / +2.59 / - | 0.005 | +2.59 | +0.87 | +2.59 | +0.87 | +0.87 | - |
+| Result 61 | apg:b2n:2300 | default | +4.08 / +4.08 / - | 0.005 | +4.08 | +2.47 | +4.08 | +2.47 | +2.47 | - |
+| Result 61 | apg:m13n:600 | default | -21.19 / -21.19 / - | 0.005 | -21.19 | -23.30 | -21.19 | -23.30 | -23.30 | GRID-y |
+| Result 61 | apg:m13n:1500 | default | -1.66 / -1.66 / - | 0.005 | -1.66 | -3.21 | -1.66 | -3.21 | -3.21 | - |
+| Result 61 | apg:m13n:1800 | default | -1.71 / -1.71 / - | 0.005 | -1.71 | -3.13 | -1.71 | -3.13 | -3.13 | - |
+| Result 61 | apg:m13n:2100 | default | -1.38 / -1.38 / - | 0.005 | -1.38 | -2.74 | -1.38 | -2.74 | -2.74 | - |
+| Result 61 | apg:m13n:2300 | default | -2.25 / -2.25 / - | 0.005 | -2.25 | -3.53 | -2.25 | -3.53 | -3.53 | - |
+| Result 61 | apg:m16n:600 | default | -26.07 / -26.07 / - | 0.005 | -26.07 | -28.68 | -26.07 | -28.69 | -28.69 | GRID-y |
+| Result 61 | apg:m16n:1500 | default | +4.39 / +4.39 / - | 0.005 | +4.39 | +2.20 | +4.39 | +2.20 | +2.20 | GRID-y |
+| Result 61 | apg:m16n:1800 | default | +4.32 / +4.32 / - | 0.005 | +4.32 | +2.39 | +4.32 | +2.39 | +2.39 | - |
+| Result 61 | apg:m16n:2100 | default | +3.97 / +3.97 / - | 0.005 | +3.97 | +2.25 | +3.97 | +2.25 | +2.25 | - |
+| Result 61 | apg:m16n:2300 | default | +2.87 / +2.87 / - | 0.005 | +2.87 | +1.33 | +2.87 | +1.33 | +1.33 | - |
+| Result 61 | apg:m18n:600 | default | -26.26 / -26.27 / - | 0.005 | -26.27 | -28.68 | -26.27 | -28.68 | -28.68 | GRID-y |
+| Result 61 | apg:m18n:1500 | default | +10.44 / +10.44 / - | 0.005 | +10.44 | +7.26 | +10.44 | +7.26 | +7.26 | GRID-y |
+| Result 61 | apg:m18n:1800 | default | +13.31 / +13.31 / - | 0.005 | +13.31 | +10.57 | +13.31 | +10.57 | +10.57 | GRID-y |
+| Result 61 | apg:m18n:2100 | default | +13.89 / +13.89 / - | 0.005 | +13.89 | +11.55 | +13.89 | +11.55 | +11.55 | GRID-y |
+| Result 61 | apg:m18n:2300 | default | +6.67 / +6.67 / - | 0.005 | +6.67 | +4.83 | +6.67 | +4.83 | +4.83 | - |
+
+4. Per cell: Result 113 reading -> Result 115 reading; F8 together with step refinement (Vf'_on - R113) and the F8 effect at matched dx_frac, d_F8 = d(Vf'_on, Vf'_off)
+| Column | cell | R113 value | R113 tags | R113 pass | Vf'_on | tags_on | R115 pass | d(Vf'_on, R113) | Vf'_off | d_F8 | band edge |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Principle | apg:b1n:600 | -15.78 | - | no | -15.09 | - | no | +0.81% | -15.46 | +0.44% |  |
+| Principle | apg:b1n:1500 | -8.12 | - | no | -6.13 | - | no | +2.17% | -7.53 | +1.52% |  |
+| Principle | apg:b1n:1800 | -6.52 | - | no | -4.58 | - | yes | +2.08% | -5.99 | +1.50% | yes |
+| Principle | apg:b1n:2100 | -5.84 | - | no | -3.97 | - | yes | +1.99% | -5.36 | +1.47% | yes |
+| Principle | apg:b1n:2300 | -5.19 | - | no | -3.35 | - | yes | +1.93% | -4.75 | +1.47% | yes |
+| Principle | apg:b2n:600 | -18.37 | - | no | -17.61 | - | no | +0.94% | -18.11 | +0.61% |  |
+| Principle | apg:b2n:1500 | -7.02 | - | no | -4.15 | - | yes | +3.08% | -6.13 | +2.10% | yes |
+| Principle | apg:b2n:1800 | -5.94 | - | no | -3.08 | - | yes | +3.04% | -5.13 | +2.16% |  |
+| Principle | apg:b2n:2100 | -5.93 | - | no | -3.07 | - | yes | +3.04% | -5.06 | +2.10% |  |
+| Principle | apg:b2n:2300 | -4.86 | - | yes | -2.16 | - | yes | +2.84% | -4.06 | +1.98% |  |
+| Principle | apg:m13n:600 | -18.03 | - | no | -16.89 | - | no | +1.39% | -17.58 | +0.84% |  |
+| Principle | apg:m13n:1500 | -7.61 | - | no | -5.22 | - | no | +2.58% | -7.00 | +1.92% |  |
+| Principle | apg:m13n:1800 | -7.31 | - | no | -4.96 | - | yes | +2.54% | -6.73 | +1.89% | yes |
+| Principle | apg:m13n:2100 | -6.60 | - | no | -4.32 | - | yes | +2.44% | -6.03 | +1.82% | yes |
+| Principle | apg:m13n:2300 | -7.34 | - | no | -5.05 | - | no | +2.47% | -6.75 | +1.82% |  |
+| Principle | apg:m16n:600 | -20.74 | - | no | -19.04 | - | no | +2.14% | -19.92 | +1.10% |  |
+| Principle | apg:m16n:1500 | -4.60 | - | yes | -2.11 | - | yes | +2.62% | -4.60 | +2.62% |  |
+| Principle | apg:m16n:1800 | -5.71 | - | no | -2.10 | - | yes | +3.83% | -4.50 | +2.51% |  |
+| Principle | apg:m16n:2100 | -4.75 | - | yes | -2.44 | - | yes | +2.43% | -4.75 | +2.43% |  |
+| Principle | apg:m16n:2300 | -6.96 | - | no | -3.60 | - | yes | +3.61% | -5.58 | +2.10% | yes |
+| Principle | apg:m18n:600 | -20.14 | - | no | -18.80 | - | no | +1.67% | -19.38 | +0.72% |  |
+| Principle | apg:m18n:1500 | -0.85 | - | yes | +2.38 | - | yes | +3.26% | -0.85 | +3.26% |  |
+| Principle | apg:m18n:1800 | +0.39 | - | yes | +3.38 | - | yes | +2.98% | +0.39 | +2.98% | yes |
+| Principle | apg:m18n:2100 | +0.95 | - | yes | +3.58 | - | yes | +2.61% | +0.95 | +2.61% | yes |
+| Principle | apg:m18n:2300 | -5.57 | - | no | -3.22 | - | yes | +2.49% | -5.57 | +2.49% | yes |
+| k-w 2006 | apg:b1n:600 | -9.97 | - | no | -10.48 | - | no | -0.56% | -10.29 | -0.22% |  |
+| k-w 2006 | apg:b1n:1500 | +3.75 | - | yes | +2.07 | - | yes | -1.61% | +3.57 | -1.45% |  |
+| k-w 2006 | apg:b1n:1800 | +9.08 | - | no | +6.73 | - | no | -2.16% | +8.91 | -2.00% |  |
+| k-w 2006 | apg:b1n:2100 | +10.73 | - | no | +8.10 | - | no | -2.38% | +10.60 | -2.26% |  |
+| k-w 2006 | apg:b1n:2300 | +11.75 | - | no | +8.98 | - | no | -2.48% | +11.63 | -2.38% |  |
+| k-w 2006 | apg:b2n:600 | -11.86 | - | no | -12.88 | - | no | -1.15% | -12.62 | -0.30% |  |
+| k-w 2006 | apg:b2n:1500 | +11.86 | - | no | +8.89 | - | no | -2.66% | +11.33 | -2.20% |  |
+| k-w 2006 | apg:b2n:1800 | +15.90 | - | no | +12.47 | - | no | -2.96% | +15.46 | -2.59% |  |
+| k-w 2006 | apg:b2n:2100 | +17.47 | - | no | +13.82 | - | no | -3.11% | +17.22 | -2.90% |  |
+| k-w 2006 | apg:b2n:2300 | +18.63 | - | no | +14.96 | - | no | -3.09% | +18.43 | -2.93% |  |
+| k-w 2006 | apg:m13n:600 | -10.97 | GRID-y | no | -11.70 | - | no | -0.82% | -11.50 | -0.23% |  |
+| k-w 2006 | apg:m13n:1500 | +6.36 | GRID-y | no | +4.06 | GRID-y | no | -2.16% | +6.02 | - |  |
+| k-w 2006 | apg:m13n:1800 | +7.58 | GRID-y | no | +5.02 | GRID-y | no | -2.37% | +7.42 | - |  |
+| k-w 2006 | apg:m13n:2100 | +12.38 | - | no | +8.97 | - | no | -3.03% | +12.20 | -2.89% |  |
+| k-w 2006 | apg:m13n:2300 | +11.78 | - | no | +8.25 | - | no | -3.16% | +11.64 | -3.04% |  |
+| k-w 2006 | apg:m16n:600 | -12.44 | - | no | -13.83 | - | no | -1.59% | -13.53 | -0.35% |  |
+| k-w 2006 | apg:m16n:1500 | +16.83 | - | no | +12.93 | - | no | -3.33% | +15.95 | -2.60% |  |
+| k-w 2006 | apg:m16n:1800 | +19.64 | - | no | +15.26 | - | no | -3.66% | +18.95 | -3.10% |  |
+| k-w 2006 | apg:m16n:2100 | +20.16 | - | no | +15.96 | - | no | -3.49% | +19.89 | -3.27% |  |
+| k-w 2006 | apg:m16n:2300 | +18.47 | - | no | +14.44 | - | no | -3.40% | +18.33 | -3.28% |  |
+| k-w 2006 | apg:m18n:600 | -12.15 | - | no | -13.76 | - | no | -1.83% | -13.29 | -0.54% |  |
+| k-w 2006 | apg:m18n:1500 | +25.06 | - | no | +19.33 | - | no | -4.59% | +23.39 | -3.29% |  |
+| k-w 2006 | apg:m18n:1800 | +30.05 | GRID-y | no | +24.48 | GRID-y | no | -4.29% | +29.21 | - |  |
+| k-w 2006 | apg:m18n:2100 | +32.31 | GRID-y | no | +26.58 | GRID-y | no | -4.34% | +31.65 | - |  |
+| k-w 2006 | apg:m18n:2300 | +22.58 | GRID-y | no | +17.81 | GRID-y | no | -3.89% | +22.24 | - |  |
+| S-A | apg:b1n:600 | -15.81 | - | no | -15.87 | - | no | -0.07% | -15.81 | -0.07% |  |
+| S-A | apg:b1n:1500 | -3.46 | - | yes | -4.83 | - | yes | -1.42% | -3.46 | -1.42% | yes |
+| S-A | apg:b1n:1800 | -1.14 | - | yes | -2.91 | - | yes | -1.79% | -1.14 | -1.79% |  |
+| S-A | apg:b1n:2100 | +0.04 | - | yes | -1.95 | CAP | no | -1.99% | +0.04 | -1.99% |  |
+| S-A | apg:b1n:2300 | +0.96 | - | yes | -1.16 | CAP | no | -2.10% | +0.96 | -2.10% |  |
+| S-A | apg:b2n:600 | -18.93 | - | no | -18.99 | - | no | -0.08% | -18.93 | -0.07% |  |
+| S-A | apg:b2n:1500 | -3.52 | - | yes | -5.27 | - | no | -1.81% | -3.52 | -1.81% |  |
+| S-A | apg:b2n:1800 | -1.20 | - | yes | -3.48 | GRID-y | no | -2.31% | -1.20 | - |  |
+| S-A | apg:b2n:2100 | -0.19 | - | yes | -2.89 | GRID-y | no | -2.71% | -0.19 | - |  |
+| S-A | apg:b2n:2300 | +1.09 | - | yes | -1.69 | CAP,GRID-xy | no | -2.76% | +1.09 | - |  |
+| S-A | apg:m13n:600 | -18.99 | - | no | -19.06 | - | no | -0.09% | -18.99 | -0.09% |  |
+| S-A | apg:m13n:1500 | -2.34 | - | yes | -4.07 | - | yes | -1.77% | -2.34 | -1.77% | yes |
+| S-A | apg:m13n:1800 | -1.01 | - | yes | -3.19 | CAP | no | -2.21% | -1.01 | -2.21% |  |
+| S-A | apg:m13n:2100 | +0.41 | - | yes | -2.17 | CAP | no | -2.57% | +0.41 | -2.57% |  |
+| S-A | apg:m13n:2300 | +0.02 | - | yes | -2.70 | CAP | no | -2.72% | +0.02 | -2.72% |  |
+| S-A | apg:m16n:600 | -21.91 | - | no | -21.91 | - | no | +0.00% | -21.92 | +0.00% |  |
+| S-A | apg:m16n:1500 | -2.00 | GRID-y | no | -4.14 | GRID-y | no | -2.18% | -2.00 | - |  |
+| S-A | apg:m16n:1800 | -0.26 | GRID-y | no | -2.95 | GRID-y | no | -2.70% | -0.26 | - |  |
+| S-A | apg:m16n:2100 | +0.79 | GRID-y | no | -2.33 | GRID-y | no | -3.10% | +0.79 | - |  |
+| S-A | apg:m16n:2300 | +0.17 | GRID-y | no | -3.00 | GRID-y | no | -3.17% | +0.17 | - |  |
+| S-A | apg:m18n:600 | -21.06 | - | no | -21.00 | - | no | +0.08% | -21.07 | +0.08% |  |
+| S-A | apg:m18n:1500 | -1.73 | GRID-y | no | -4.58 | GRID-y | no | -2.90% | -1.73 | - |  |
+| S-A | apg:m18n:1800 | +1.42 | GRID-y | no | -2.14 | GRID-y | no | -3.51% | +1.42 | - |  |
+| S-A | apg:m18n:2100 | +3.91 | GRID-y | no | -0.08 | GRID-y | no | -3.84% | +3.91 | - |  |
+| S-A | apg:m18n:2300 | -1.79 | GRID-y | no | -5.42 | GRID-y | no | -3.70% | -1.79 | - |  |
+| Result 61 | apg:b1n:600 | -19.17 | NODE | no | -17.43 | NODE | no | +2.15% | -19.17 | +2.16% |  |
+| Result 61 | apg:b1n:1500 | -4.38 | NODE | no | -1.14 | - | yes | +3.39% | -4.38 | +3.39% |  |
+| Result 61 | apg:b1n:1800 | -2.80 | NODE | no | +0.66 | - | yes | +3.55% | -2.80 | +3.55% |  |
+| Result 61 | apg:b1n:2100 | -2.24 | NODE | no | +1.36 | - | yes | +3.69% | -2.24 | +3.69% |  |
+| Result 61 | apg:b1n:2300 | -1.59 | NODE | no | +2.07 | - | yes | +3.72% | -1.59 | +3.72% |  |
+| Result 61 | apg:b2n:600 | -23.93 | GRID-y,NODE | no | -22.04 | GRID-y,NODE | no | +2.49% | -23.94 | - |  |
+| Result 61 | apg:b2n:1500 | -0.75 | GRID-y,NODE | no | +3.74 | NODE | no | +4.52% | -0.75 | - |  |
+| Result 61 | apg:b2n:1800 | +0.72 | NODE | no | +5.54 | NODE | no | +4.79% | +0.72 | +4.79% |  |
+| Result 61 | apg:b2n:2100 | +0.87 | NODE | no | +5.88 | NODE | no | +4.97% | +0.87 | +4.97% |  |
+| Result 61 | apg:b2n:2300 | +2.47 | NODE | no | +7.38 | NODE | no | +4.79% | +2.47 | +4.79% |  |
+| Result 61 | apg:m13n:600 | -23.30 | GRID-y,NODE | no | -20.72 | GRID-y,NODE | no | +3.36% | -23.30 | - |  |
+| Result 61 | apg:m13n:1500 | -3.20 | NODE | no | +1.08 | NODE | no | +4.42% | -3.21 | +4.43% |  |
+| Result 61 | apg:m13n:1800 | -3.13 | NODE | no | +1.33 | - | yes | +4.60% | -3.13 | +4.60% |  |
+| Result 61 | apg:m13n:2100 | -2.74 | NODE | no | +1.92 | - | yes | +4.80% | -2.74 | +4.80% |  |
+| Result 61 | apg:m13n:2300 | -3.53 | NODE | no | +1.14 | - | yes | +4.84% | -3.53 | +4.84% |  |
+| Result 61 | apg:m16n:600 | -28.68 | GRID-y,NODE | no | -26.07 | GRID-y,NODE | no | +3.67% | -28.69 | - |  |
+| Result 61 | apg:m16n:1500 | +2.20 | GRID-y,NODE | no | +7.73 | NODE | no | +5.41% | +2.20 | - |  |
+| Result 61 | apg:m16n:1800 | +2.39 | NODE | no | +8.13 | NODE | no | +5.60% | +2.39 | +5.60% |  |
+| Result 61 | apg:m16n:2100 | +2.25 | NODE | no | +7.99 | NODE | no | +5.61% | +2.25 | +5.61% |  |
+| Result 61 | apg:m16n:2300 | +1.33 | NODE | no | +6.78 | NODE | no | +5.38% | +1.33 | +5.38% |  |
+| Result 61 | apg:m18n:600 | -28.67 | GRID-y,NODE | no | -26.26 | GRID-y,NODE | no | +3.39% | -28.68 | - |  |
+| Result 61 | apg:m18n:1500 | +7.26 | GRID-y,NODE | no | +14.41 | GRID-y,NODE | no | +6.67% | +7.26 | - |  |
+| Result 61 | apg:m18n:1800 | +10.57 | GRID-y,NODE | no | +17.66 | GRID-xy,NODE | no | +6.42% | +10.57 | - |  |
+| Result 61 | apg:m18n:2100 | +11.55 | GRID-y,NODE | no | +18.39 | NODE | no | +6.13% | +11.55 | - |  |
+| Result 61 | apg:m18n:2300 | +4.83 | NODE | no | +10.62 | NODE | no | +5.52% | +4.83 | +5.52% |  |
+
+5. Per column: APG passes (R113 -> R115), G (cells NOT CONVERGED at F8), d_F8 and the #84 decision (GC2 C4/C5)
+| Column | APG passes R113 | R115 | dP | G | NOT TESTED | largest defined abs d_F8 (cell) | cells d_F8 > 4% | cells 2-4% | d_F8 undefined | #84 | control passes (not scored) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Principle | 6 | 17 | +11 | 0 | 0 | +3.26% (apg:m18n:1500) | 0 | 11 | 0 | #84 UNDECIDED | 8 |
+| k-w 2006 | 1 | 1 | +0 | 5 | 0 | +3.29% (apg:m18n:1500) | 0 | 13 | 5 | #84 UNDECIDED | 1 |
+| S-A | 12 | 3 | -9 | 16 | 0 | +2.72% (apg:m13n:2300) | 0 | 4 | 11 | #84 UNDECIDED | 12 |
+| Result 61 | 0 | 7 | +7 | 18 | 0 | +5.61% (apg:m16n:2100) | 11 | 5 | 9 | #84 REFUTED | 15 |
+   Principle: NOT CONVERGED: none
+   Principle: d_F8 between 2% and 4%: apg:m18n:1500, apg:m18n:1800, apg:m16n:1500, apg:m18n:2100, apg:m16n:1800, apg:m18n:2300, apg:m16n:2100, apg:b2n:1800, apg:b2n:1500, apg:b2n:2100, apg:m16n:2300
+   Principle: passes within 2% of the band edge (not distinguishable, §G): apg:b1n:1800, apg:b1n:2100, apg:b1n:2300, apg:b2n:1500, apg:m13n:1800, apg:m13n:2100, apg:m16n:2300, apg:m18n:1800, apg:m18n:2100, apg:m18n:2300
+   k-w 2006: NOT CONVERGED: apg:m13n:1500 (GRID-y); apg:m13n:1800 (GRID-y); apg:m18n:1800 (GRID-y); apg:m18n:2100 (GRID-y); apg:m18n:2300 (GRID-y)
+   k-w 2006: d_F8 undefined: apg:m13n:1500, apg:m13n:1800, apg:m18n:1800, apg:m18n:2100, apg:m18n:2300
+   k-w 2006: d_F8 between 2% and 4%: apg:m18n:1500, apg:m16n:2300, apg:m16n:2100, apg:m16n:1800, apg:m13n:2300, apg:b2n:2300, apg:b2n:2100, apg:m13n:2100, apg:m16n:1500, apg:b2n:1800, apg:b1n:2300, apg:b1n:2100, apg:b2n:1500
+   S-A: NOT CONVERGED: apg:b1n:2100 (CAP); apg:b1n:2300 (CAP); apg:b2n:1800 (GRID-y); apg:b2n:2100 (GRID-y); apg:b2n:2300 (CAP,GRID-xy); apg:m13n:1800 (CAP); apg:m13n:2100 (CAP); apg:m13n:2300 (CAP); apg:m16n:1500 (GRID-y); apg:m16n:1800 (GRID-y); apg:m16n:2100 (GRID-y); apg:m16n:2300 (GRID-y); apg:m18n:1500 (GRID-y); apg:m18n:1800 (GRID-y); apg:m18n:2100 (GRID-y); apg:m18n:2300 (GRID-y)
+   S-A: d_F8 undefined: apg:b2n:1800, apg:b2n:2100, apg:b2n:2300, apg:m16n:1500, apg:m16n:1800, apg:m16n:2100, apg:m16n:2300, apg:m18n:1500, apg:m18n:1800, apg:m18n:2100, apg:m18n:2300
+   S-A: d_F8 between 2% and 4%: apg:m13n:2300, apg:m13n:2100, apg:m13n:1800, apg:b1n:2300
+   S-A: passes within 2% of the band edge (not distinguishable, §G): apg:b1n:1500, apg:m13n:1500
+   Result 61: NOT CONVERGED: apg:b1n:600 (NODE); apg:b2n:600 (GRID-y,NODE); apg:b2n:1500 (NODE); apg:b2n:1800 (NODE); apg:b2n:2100 (NODE); apg:b2n:2300 (NODE); apg:m13n:600 (GRID-y,NODE); apg:m13n:1500 (NODE); apg:m16n:600 (GRID-y,NODE); apg:m16n:1500 (NODE); apg:m16n:1800 (NODE); apg:m16n:2100 (NODE); apg:m16n:2300 (NODE); apg:m18n:600 (GRID-y,NODE); apg:m18n:1500 (GRID-y,NODE); apg:m18n:1800 (GRID-xy,NODE); apg:m18n:2100 (NODE); apg:m18n:2300 (NODE)
+   Result 61: d_F8 undefined: apg:b2n:600, apg:b2n:1500, apg:m13n:600, apg:m16n:600, apg:m16n:1500, apg:m18n:600, apg:m18n:1500, apg:m18n:1800, apg:m18n:2100
+   Result 61: d_F8 between 2% and 4%: apg:b1n:2300, apg:b1n:2100, apg:b1n:1800, apg:b1n:1500, apg:b1n:600
+   Result 61: d_F8 over 4%: apg:m16n:2100, apg:m16n:1800, apg:m18n:2300, apg:m16n:2300, apg:b2n:2100, apg:m13n:2300, apg:m13n:2100, apg:b2n:2300, apg:b2n:1800, apg:m13n:1800, apg:m13n:1500
+
+6. Scores per column (Result 113 reading -> Result 115 reading; only the APG cells change; family counts wall / bl / free / sep)
+| Column | R113: wall / bl / free / sep | total | R115: wall / bl / free / sep | total |
+|---|---|---|---|---|
+| Principle | 20 / 12 / 2 / 0 | 32.6% | 20 / 23 / 2 / 0 | 40.7% |
+| k-w 2006 | 18 / 5 / 7 / 0 | 36.9% | 18 / 5 / 7 / 0 | 36.9% |
+| S-A | 10 / 19 / 4 / 0 | 32.7% | 10 / 10 / 4 / 0 | 26.1% |
+| Result 61 | 20 / 7 / 3 / 0 | 31.2% | 20 / 14 / 3 / 0 | 36.3% |
+
+7. Outcome (§F as amended by GC6, GC2)
+   outcome 3 (repair incomplete): 61 of 100 APG cells step- and grid-converged at F8; G = Principle 0, k-w 2006 5, S-A 16, Result 61 18
+   Principle: APG passes 6 -> 17 (dP +11); score 32.6% -> 40.7%; #84 UNDECIDED
+   k-w 2006: APG passes 1 -> 1 (dP +0); score 36.9% -> 36.9%; #84 UNDECIDED
+   S-A: APG passes 12 -> 3 (dP -9); score 32.7% -> 26.1%; #84 UNDECIDED
+   Result 61: APG passes 0 -> 7 (dP +7); score 31.2% -> 36.3%; #84 REFUTED
+   outcome 5 (NOT TESTED): none
+
+   jobs: 270; with an error or NOT TESTED: 0
+   jobs with a solve or step at its R1 cap: 78: Principle|apg|b1n|{"_r0": true, "apg_clip": true, "apg_dx": 0.005}; Principle|apg|b1n|{"_r0": true, "apg_clip": true, "apg_dx": 0.01}; Principle|apg|b1n|{"_r0": true, "apg_clip": true, "apg_dx": 0.02}; Principle|apg|b1n|{"apg_clip": true, "apg_dx": 0.0025}; Principle|apg|b1n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639}; Principle|apg|b1n|{"apg_clip": true, "apg_dx": 0.005}; Principle|apg|b1n|{"apg_clip": true, "apg_dx": 0.01}; Principle|apg|b2n|{"_r0": true, "apg_clip": true, "apg_dx": 0.005}; Principle|apg|b2n|{"apg_clip": true, "apg_dx": 0.0025, "bl_n": 639}; Principle|apg|b2n|{"apg_clip": true, "apg_dx": 0.0025}; Principle|apg|b2n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639}; Principle|apg|b2n|{"apg_clip": true, "apg_dx": 0.005}; Principle|apg|b2n|{"apg_clip": true, "apg_dx": 0.01}; Principle|apg|b2n|{"apg_dx": 0.0025}; Principle|apg|b2n|{"apg_dx": 0.005}; Principle|apg|b2n|{"apg_dx": 0.01}; Principle|apg|m13n|{"_r0": true, "apg_clip": true, "apg_dx": 0.005}; Principle|apg|m13n|{"apg_clip": true, "apg_dx": 0.0025}; Principle|apg|m13n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639}; Principle|apg|m13n|{"apg_clip": true, "apg_dx": 0.005}; Principle|apg|m13n|{"apg_clip": true, "apg_dx": 0.01}; Principle|apg|m16n|{"_r0": true, "apg_clip": true, "apg_dx": 0.005}; Principle|apg|m16n|{"apg_clip": true, "apg_dx": 0.0025, "bl_n": 639}; Principle|apg|m16n|{"apg_clip": true, "apg_dx": 0.0025}; Principle|apg|m16n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639}; Principle|apg|m16n|{"apg_clip": true, "apg_dx": 0.005}; Principle|apg|m16n|{"apg_clip": true, "apg_dx": 0.01}; Principle|apg|m16n|{"apg_dx": 0.0025}; Principle|apg|m16n|{"apg_dx": 0.005}; Principle|apg|m18n|{"_r0": true, "apg_clip": true, "apg_dx": 0.005}; Principle|apg|m18n|{"_r0": true, "apg_clip": true, "apg_dx": 0.01}; Principle|apg|m18n|{"_r0": true, "apg_clip": true, "apg_dx": 0.02}; Principle|apg|m18n|{"apg_clip": true, "apg_dx": 0.0025}; Principle|apg|m18n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639}; Principle|apg|m18n|{"apg_clip": true, "apg_dx": 0.005}; Principle|apg|m18n|{"apg_clip": true, "apg_dx": 0.01}; Principle|apg|m18n|{"apg_dx": 0.0025}; Principle|apg|m18n|{"apg_dx": 0.005}; Principle|apg|m18n|{"apg_dx": 0.01}; S-A|apg|b1n|{"_r0": true, "apg_clip": true, "apg_dx": 0.005}; S-A|apg|b1n|{"_r0": true, "apg_clip": true, "apg_dx": 0.01}; S-A|apg|b1n|{"_r0": true, "apg_clip": true, "apg_dx": 0.02}; S-A|apg|b1n|{"apg_clip": true, "apg_dx": 0.0025, "bl_n": 639}; S-A|apg|b1n|{"apg_clip": true, "apg_dx": 0.0025}; S-A|apg|b1n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639}; S-A|apg|b1n|{"apg_clip": true, "apg_dx": 0.005, "sa_nu_inf": 0.03}; S-A|apg|b1n|{"apg_clip": true, "apg_dx": 0.005}; S-A|apg|b1n|{"apg_clip": true, "apg_dx": 0.01}; S-A|apg|b2n|{"_r0": true, "apg_clip": true, "apg_dx": 0.005}; S-A|apg|b2n|{"apg_clip": true, "apg_dx": 0.0025, "bl_n": 639}; S-A|apg|b2n|{"apg_clip": true, "apg_dx": 0.0025}; S-A|apg|b2n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639}; S-A|apg|b2n|{"apg_clip": true, "apg_dx": 0.005, "sa_nu_inf": 0.03}; S-A|apg|b2n|{"apg_clip": true, "apg_dx": 0.005}; S-A|apg|b2n|{"apg_clip": true, "apg_dx": 0.01}; S-A|apg|m13n|{"_r0": true, "apg_clip": true, "apg_dx": 0.005}; S-A|apg|m13n|{"apg_clip": true, "apg_dx": 0.0025, "bl_n": 639}; S-A|apg|m13n|{"apg_clip": true, "apg_dx": 0.0025}; S-A|apg|m13n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639}; S-A|apg|m13n|{"apg_clip": true, "apg_dx": 0.005, "sa_nu_inf": 0.03}; S-A|apg|m13n|{"apg_clip": true, "apg_dx": 0.005}; S-A|apg|m13n|{"apg_clip": true, "apg_dx": 0.01}; S-A|apg|m16n|{"_r0": true, "apg_clip": true, "apg_dx": 0.005}; S-A|apg|m16n|{"apg_clip": true, "apg_dx": 0.0025, "bl_n": 639}; S-A|apg|m16n|{"apg_clip": true, "apg_dx": 0.0025}; S-A|apg|m16n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639}; S-A|apg|m16n|{"apg_clip": true, "apg_dx": 0.005, "sa_nu_inf": 0.03}; S-A|apg|m16n|{"apg_clip": true, "apg_dx": 0.005}; S-A|apg|m16n|{"apg_clip": true, "apg_dx": 0.01}; S-A|apg|m18n|{"_r0": true, "apg_clip": true, "apg_dx": 0.005}; S-A|apg|m18n|{"_r0": true, "apg_clip": true, "apg_dx": 0.01}; S-A|apg|m18n|{"_r0": true, "apg_clip": true, "apg_dx": 0.02}; S-A|apg|m18n|{"apg_clip": true, "apg_dx": 0.0025, "bl_n": 639}; S-A|apg|m18n|{"apg_clip": true, "apg_dx": 0.0025}; S-A|apg|m18n|{"apg_clip": true, "apg_dx": 0.005, "bl_n": 639}; S-A|apg|m18n|{"apg_clip": true, "apg_dx": 0.005, "sa_nu_inf": 0.03}; S-A|apg|m18n|{"apg_clip": true, "apg_dx": 0.005}; S-A|apg|m18n|{"apg_clip": true, "apg_dx": 0.01}
