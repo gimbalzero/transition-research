@@ -860,3 +860,71 @@ iterations 0-3 (unconverged) is SEEN.
 - **Open on paper.** Whether the positive S1 directions are physical (anisotropic backscatter) or discretisation:
   fp58 found growing directions in the dealiased basis too. Whether L + G7 has a genuine growing mode or a grid one.
   Neither question changes a‴, which never uses these operators unprojected.
+
+### 9.11 Prediction for rival (a‴) (PROPOSED, pending the judge; κ of no a‴ state evaluated)
+**What is solved.**
+- As 9.6, with θ_kpq = ∫ g_k g_p g_q dτ.
+- g is the self-consistent 9.3 response, with the shear weight (9.8, 9.9 F1), solved at every outer iteration.
+- Code: fp67_a6m_solve.py with SHEAR=1. The g tables are on S_GRID, at the Nt angles.
+- κ = sqrt(I_window + I_A7) by fp63_kappa.py, unchanged.
+
+**Assumptions in force** (the measured size is given where a fuller version exists):
+
+| label | status | size |
+|---|---|---|
+| A1, A2′ | as 8.9 | not measured |
+| A6 | declared closure choice (9.10); the operator response is ill-posed on this grid | early-time correlation 5-9% below the operator one at τ = 0.25 (a″ state) |
+| A7 | C_s = 0.256, a calibrated constant (9.9 F9), with alternatives 0.195 and 0.15 | rule 3 |
+| A7′ | A7 rate without memory | share of η(∞) ≤ 0.4% (fp71) |
+| W | table window | smoke ρ_W = 0.927 (fp73); rule 4 |
+| shear weight | included | — |
+| angle interpolation of g | numerics | median θ change 1.6e-4 (fp71) |
+
+**Prediction.**
+- Band: κ in [0.37, 0.43], the target spread plus a margin of 0.01, as 9.6.
+- Prediction uncertainty: the sizes in the table above, which are not folded into the band.
+- Numerical error: δ = |κ_fine − κ_coarse|, reported separately.
+
+**Verdict rules.** As 9.6 rules 1-7, with rule 1 replaced by 9.9 F8. A run is valid only if all hold:
+- dr < 1e-3 at stop (stop at dr < 1e-5 or 80 iterations);
+- B stable at the last iteration;
+- min weighted eigenvalue ≥ −1e-8 of the largest;
+- T/noise in [−5%, +1%];
+- at the last iteration, the g solve converged (change < 1e-8) and g(s_max) < 1e-6 at every angle.
+
+The thresholds of rules 2-7 are unchanged.
+
+**Runs.** Every run starts fresh from the Gaussian initial kernel (ALT as 9.6). It starts only after the FROZEN commit,
+and its log records the commit SHA. Common settings:
+- `SHEAR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 AAM=6 python fp67_a6m_solve.py n 80 1.0 NR C_s xi_max xi_min`
+- env: NT, NPSI, NWORK (no effect on numbers), OUT=states_a6/a3_<tag>;
+- output to fp67_<tag>.log; κ from fp63_kappa.py into fp63_kappa_a3.log;
+- the verdict by fp75_verdict_a3.py, committed before any a‴ κ is evaluated.
+
+The run table is that of 9.6 (coarse, fine, cs0195, cs015, ximin003, ximax60, alt), with the same n, window, NT,
+NPSI, NR and C_s for each tag.
+
+**SEEN.**
+- Everything in the 9.6 SEEN list.
+- Every a″ κ: 1.471, 1.471, 1.568, 1.664, 1.933, 1.639.
+- θ_true/θ_exp = 5.25; the g half-lives (a″ state 0.53-0.69; a‴ smoke 2.4-2.7); the fp68 profiles; I/E = 0.064 for
+  a″; the crude 25× estimate.
+- The prior-art K values.
+- fp69-fp74 and the a‴ smoke logs.
+- The local unconverged smoke's E = 1.28-1.31.
+- ρ_W = 0.927.
+- The coarse and ximin003 a‴ smokes ran at exactly the frozen settings, and the frozen runs repeat them from scratch.
+  Their states exist; κ, I and E of them have not been evaluated or printed.
+
+**Label:** not blind. It is a prediction made after the failure of its predecessor was diagnosed, with one assumption
+(A6′) removed, the shear weight added, A6 declared, and the window gate seen.
+
+**May claim:** the κ of the scalar-memory closure (A1, A2′, A6 declared, A7, A7′, W) against [0.37, 0.43], under the
+rules.
+
+**May not claim:**
+- a test of the LRA (A6 is not an approximation of a well-posed operator closure here);
+- a blind prediction;
+- a constant-free result if A7-dependent;
+- uniqueness;
+- a pipe-versus-channel distinction.
