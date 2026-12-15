@@ -309,10 +309,19 @@ def _ent_kw(m):
     return dict(r52_beta=m["beta"])
 
 
+_SIM_STOP = None                     # Result 113, F5 (cfg sim_stop="stall"; None = the solver's own stop flag)
+
+
 def _sim_out(r):
-    """S, stop-test flag and, when the stop test was not met, the min/max of the last iterates of S."""
+    """S, stop-test flag and, when the stop test was not met, the min/max of the last iterates of S.
+    Result 113 F5 (option, off by default): with sim_stop "stall" a solve whose own stop test was not met counts as
+    converged when its last 10 iterates of S spread by at most 0.1% of their mean (Result 106's STALL)."""
     out = dict(S=float(r["S"]), conv=bool(r["converged"]))
     last = np.asarray(r.get("S_last", []), dtype=float)
+    if _SIM_STOP == "stall" and not out["conv"] and last.size >= 2:
+        l10 = last[-10:]
+        if float(l10.max() - l10.min()) <= 1e-3 * abs(float(l10.mean())):
+            out.update(conv=True, stall=True)
     if not out["conv"] and last.size:
         out.update(S_min=float(last.min()), S_max=float(last.max()), n_last=int(last.size))
     return out
@@ -344,7 +353,14 @@ def _wm_grid(cfg):
     return np.linspace(0, 3, a), 3 * np.geomspace(1, 3000, b)[1:]
 
 
+def _kwf(cfg):
+    """Result 113 F4 (cfg kw_free = dict(kinf=, nutinf_rel=); absent = unchanged): k-omega free-stream options of sigma.march."""
+    return dict(cfg.get("kw_free") or {})
+
+
 def _job(m, kind, case, cfg):
+    global _SIM_STOP
+    _SIM_STOP = cfg.get("sim_stop")
     if callable(m):
         return m(kind, case, cfg)
     path = m["path"]
@@ -400,7 +416,7 @@ def _job(m, kind, case, cfg):
             Rt, cf = r["Re_theta"], r["cf"]
         else:
             cl = "komega" if path == "komega" else None
-            kw = dict(closure="komega") if cl else dict(_sig_kw(m), **_inflow_kw(m, s0, l0))
+            kw = dict(closure="komega", **_kwf(cfg)) if cl else dict(_sig_kw(m), **_inflow_kw(m, s0, l0))
             h, _ = SG.march(y, u0, 1e12, "wall", 1.0, dx_frac=cfg["zpg_dx"],
                             stop=lambda r: r is not None and r["theta"] > cfg["zpg_end"], **kw)
             Rt = np.array([r["theta"] for r in h]); cf = np.array([2 * r["tw"] for r in h])
@@ -418,7 +434,7 @@ def _job(m, kind, case, cfg):
                          dx_frac=cfg["apg_dx"], track_entrainment=True, **_ent_kw(m))
             xm = x0 + r["x"] * nu; cf = r["cf"]
         else:
-            kw = dict(closure="komega") if path == "komega" else dict(_sig_kw(m), **_inflow_kw(m, sa, la))
+            kw = dict(closure="komega", **_kwf(cfg)) if path == "komega" else dict(_sig_kw(m), **_inflow_kw(m, sa, la))
             h, _ = SG.march(ya, ua, (X1 - x0) / nu, "wall", ue, dx_frac=cfg["apg_dx"], **kw)
             xm = x0 + np.array([r["x"] for r in h]) * nu
             cf = np.array([2 * r["tw"] / r["ue"] ** 2 for r in h])
@@ -432,7 +448,7 @@ def _job(m, kind, case, cfg):
                                 nut=m.get("nut", "local"), **_sym_kw(cfg))
             return _sim_out(r)
         if path == "komega":
-            kw = dict(closure="komega", iters=cfg.get("sim_iters", 3000))
+            kw = dict(closure="komega", iters=cfg.get("sim_iters", 3000), **(cfg.get("sim_free") or {}))
         else:
             kw = dict(_sig_kw(m), iters=cfg.get("sim_iters", 1500))
             kw.update({k: (v[case] if isinstance(v, dict) else v) for k, v in m.get("sim", {}).items()})
@@ -445,9 +461,11 @@ def _job(m, kind, case, cfg):
             return None                                          # no physical-coordinate march on this path
         yin, yout = _wm_grid(cfg)
         y = np.concatenate([yin, yout]); f0 = np.clip(1 - (y / 2.27) ** 1.5, 0, None) ** 2
-        kw = dict(closure="komega") if path == "komega" else _sig_kw(m)
-        h, _ = SG.march(y, 1 - 0.1 * f0, 1e12, "symmetry", 1.0, nu=1e-7, dx_frac=cfg.get("wm_dx", 0.01), umin_rel=1e-2,
-                        stop=lambda r: r is not None and r["yh"] > 30, **kw)
+        kw = dict(closure="komega", **_kwf(cfg)) if path == "komega" else _sig_kw(m)
+        if kw.get("closure") == "sa" and "sa_ntinf_rel" in cfg:   # R113 FREE/F4 (absent = unchanged)
+            kw["ntinf_rel"] = cfg["sa_ntinf_rel"]
+        h, _ = SG.march(y, 1 - 0.1 * f0, 1e12, "symmetry", 1.0, nu=1e-7, dx_frac=cfg.get("wm_dx", 0.01),
+                        umin_rel=cfg.get("umin_rel", 1e-2), stop=lambda r: r is not None and r["yh"] > 30, **kw)
         x = np.array([r["x"] for r in h]); yh = np.array([r["yh"] for r in h]); U0 = np.abs([r["Us"] for r in h])
         Sloc = np.gradient(yh, x) / U0; k = (yh >= 15) & (yh <= 30)
         return dict(S=float(np.mean(Sloc[k])))
@@ -459,10 +477,19 @@ def _job(m, kind, case, cfg):
                                    nut=m.get("nut", "local"))
             out = _sim_out(q)
             return out if kind == "mix" else dict(out, n=n, p=cfg.get("mix_conv_p", 1))
+        cl_ = "komega" if path == "komega" else m.get("closure")
+        if cfg.get("mix_sim") and cl_ in ("sa", "komega") and kind == "mix":   # R113 F3 (absent = unchanged)
+            q = SG.mixing_layer_sim(cl_, r=r, n=cfg["mix_sim"], **(cfg.get("mix_sim_kw") or {}))
+            l10 = (q["S_last_max"] - q["S_last_min"]) <= 1e-3 * abs(0.5 * (q["S_last_max"] + q["S_last_min"]))
+            return dict(S=float(q["S"]), rm=float(q["rm"]), S_B=float(q["S_B"]), conv=bool(q["converged"] or l10),
+                        stop_met=bool(q["converged"]), iters=int(q["iters"]))
         y = np.linspace(-1, 1, n or cfg["mix_n"]) * 0.6; u0 = r + (1 - r) * 0.5 * (1 + np.tanh(y / 0.05))
-        kw = dict(closure="komega") if path == "komega" else _sig_kw(m)
-        h, fin = SG.march(y, u0, 1e12, "stream", 1.0, U_lo=r, nu=1e-7, dx_frac=cfg["mix_dx"], remesh=True, umin_rel=1e-2,
-                          stop=lambda q: q is not None and (q["y09"] - q["y01"]) > 40 * 0.0659, **kw)
+        kw = dict(closure="komega", **_kwf(cfg)) if path == "komega" else _sig_kw(m)
+        if kw.get("closure") == "sa" and "sa_ntinf_rel" in cfg:
+            kw["ntinf_rel"] = cfg["sa_ntinf_rel"]
+        h, fin = SG.march(y, u0, 1e12, "stream", 1.0, U_lo=r, nu=1e-7, dx_frac=cfg["mix_dx"], remesh=True,
+                          umin_rel=cfg.get("umin_rel", 1e-2),
+                          stop=lambda q: q is not None and (q["y09"] - q["y01"]) > cfg.get("mix_stop", 40) * 0.0659, **kw)
         x = np.array([q["x"] for q in h]); dd = np.array([q["y09"] - q["y01"] for q in h])
         k = (dd >= 0.5 * dd[-1]) & (dd <= dd[-1])
         out = dict(S=float(0.5 * (1 + r) / (1 - r) * np.polyfit(x[k], dd[k], 1)[0]))
@@ -540,7 +567,7 @@ def _kl_inflow(n, ymax):
     return y, u, k
 
 
-def _kl_bl(m, n, ymax, dx, end):
+def _kl_bl(m, n, ymax, dx, end, kinf=1e-8):
     """klbl.march, treatment (W), the model's constants, cap, share and W = bl_lam T (klbl.width restored after)."""
     c = dict(m.get("wall_const") or {}, eps_cap=m.get("eps_cap"))
     sh = m.get("share")
@@ -553,7 +580,7 @@ def _kl_bl(m, n, ymax, dx, end):
     try:
         y, u, k = _kl_inflow(n, ymax)
         with np.errstate(all="ignore"):
-            r = klbl.march(u, k, y, end, a1=None, dx_frac=dx, kinf=1e-8, const=c, wall="klwidth")
+            r = klbl.march(u, k, y, end, a1=None, dx_frac=dx, kinf=kinf, const=c, wall="klwidth")
     finally:
         klbl.width = w0
     return np.array(r["Re_theta"]), np.array(r["cf"]), np.array(r["H"])
@@ -574,6 +601,25 @@ def _bhi_out(Rt, cf, H, RtH=None):
     RtH = Rt if RtH is None else RtH
     return dict(Re_theta=list(BHI_RT), cf_err=[float(np.interp(t, Rt, cf) / tg[t][0] - 1) for t in BHI_RT],
                 H_err=[float(np.interp(t, RtH, H) / tg[t][1] - 1) for t in BHI_RT], Rt_max=float(np.max(Rt)))
+
+
+def _sim_march(closure, case, o):
+    """Result 113 F2: a self-similar row from sigma.march in physical coordinates (recipe of
+    validation/turbmom_baseline_sa_march.py at 6909e16, function run).  o = dict(dx=, n=800, umin_rel=1e-2,
+    ntinf_rel=3.0); S from the window y_1/2 320-640, S_prev from 160-320 (check M)."""
+    n = o.get("n", 800)
+    y = np.concatenate([np.linspace(0, 3, n // 2), 3 * np.geomspace(1, 20000, n // 2)[1:]])
+    f0 = np.clip(1 - (y / 2.27) ** 1.5, 0, None) ** 2
+    u0, Uhi = ((1 - 0.1 * f0), 1.0) if case == "plane_wake" else (f0, 0.0)
+    h, _ = SG.march(y, u0, 1e12, "symmetry", Uhi, nu=1e-7, closure=closure, axisym=(case == "round_jet"),
+                    dx_frac=o["dx"], umin_rel=o.get("umin_rel", 1e-2), ntinf_rel=o.get("ntinf_rel", 3.0),
+                    stop=lambda r: r is not None and r["yh"] > 640)
+    x = np.array([r["x"] for r in h]); yh = np.array([r["yh"] for r in h]); Us = np.abs([r["Us"] for r in h])
+    out = []
+    for lo, hi in ((160, 320), (320, 640)):
+        k = (yh >= lo) & (yh <= hi)
+        out.append(float(np.mean((np.gradient(yh, x) / Us)[k])) if case == "plane_wake" else float(np.polyfit(x[k], yh[k], 1)[0]))
+    return dict(S=out[1], S_prev=out[0], conv=True, steps=len(h))
 
 
 def _job_ext(m, kind, case, cfg):
@@ -607,19 +653,22 @@ def _job_ext(m, kind, case, cfg):
         if kind == "zpg":
             B, y, u0, nut0 = _sa_bl_inflow(cfg.get("bl_n"))
             st = [q for q in B[1:] if q.meta["Re_theta"] < cfg["zpg_end"]]
-            r = bl.march(u0, nut0, y, cfg["zpg_end"], closure="sa", dx_frac=cfg["zpg_dx"])
+            r = bl.march(u0, nut0, y, cfg["zpg_end"], closure="sa", dx_frac=cfg["zpg_dx"], nu_inf=cfg.get("sa_nu_inf", 3.0))
             Rt, cf = np.array(r["Re_theta"]), np.array(r["cf"])
             return dict(Re_theta=[q.meta["Re_theta"] for q in st],
                         err=[float(np.interp(q.meta["Re_theta"], Rt, cf) / q.meta["cf"] - 1) for q in st])
         if kind == "apg":
             d, nu, x, x0, ue, ya, ua, sa_, la, nut0 = _apg_inflow(case, cfg.get("bl_n"))
             X1 = max(cfg["apg_x"])
-            r = bl.march(ua, nut0, ya, None, closure="sa", ue=ue, x_end=(X1 - x0) / nu, dx_frac=cfg["apg_dx"])
+            r = bl.march(ua, nut0, ya, None, closure="sa", ue=ue, x_end=(X1 - x0) / nu, dx_frac=cfg["apg_dx"],
+                         nu_inf=cfg.get("sa_nu_inf", 3.0))
             xm = x0 + np.array(r["x"]) * nu; cf = np.array(r["cf"])
             return dict(x=list(cfg["apg_x"]),
                         err=[float(np.interp(xx, xm, cf) / np.interp(xx, x, d["Cf"]) - 1) for xx in cfg["apg_x"]])
         if kind == "sim":
-            kw = dict(_SIM_CARRIED, iters=cfg.get("sim_iters", _SIM_CARRIED["iters"]))
+            if cfg.get("sim_march"):                             # R113 F2 (absent = unchanged)
+                return _sim_march("sa", case, cfg["sim_march"])
+            kw = dict(_SIM_CARRIED, iters=cfg.get("sim_iters", _SIM_CARRIED["iters"]), **(cfg.get("sim_free") or {}))
             return _sim_out(SG.similarity(case, closure="sa", n=cfg["sim_n"], **kw))
         if kind in ("wakemarch", "mix"):
             return _job(dict(path="sigma", closure="sa"), kind, case, cfg)      # sigma.march closure 'sa'
@@ -651,7 +700,7 @@ def _job_ext(m, kind, case, cfg):
     if kind == "zpg":
         B = [q for q in load_all(include_bl=True) if q.geometry == "bl"]
         st = [q for q in B[1:] if q.meta["Re_theta"] < cfg["zpg_end"]]
-        Rt, cf, _ = _kl_bl(m, cfg.get("klbl_n", 320), 2.0e5, cfg["zpg_dx"], cfg["zpg_end"])
+        Rt, cf, _ = _kl_bl(m, cfg.get("klbl_n", 320), 2.0e5, cfg["zpg_dx"], cfg["zpg_end"], kinf=cfg.get("kl_kinf", 1e-8))
         return dict(Re_theta=[q.meta["Re_theta"] for q in st],
                     err=[float(np.interp(q.meta["Re_theta"], Rt, cf) / q.meta["cf"] - 1) for q in st])
     if kind == "sim":
@@ -660,11 +709,13 @@ def _job_ext(m, kind, case, cfg):
             kl["cn"] = m["cn"]
         if m.get("G") and case in unify.AXI:
             kl["G"] = m["G"]
-        r = SG.similarity(case, closure="kl", kl=kl, L=KL_DOM[case], n=c["kl_sim_n"], **KL_SIM)
+        fk = dict(Kinf=cfg["kl_kinf"]) if "kl_kinf" in cfg else {}   # R113 FREE (absent = unchanged)
+        r = SG.similarity(case, closure="kl", kl=kl, L=KL_DOM[case], n=c["kl_sim_n"], **KL_SIM, **fk)
         return _sim_out(r)
     if kind == "mix":
         f = m.get("mix_f", 1.0)
-        q = [SG.mixing_layer_kl(dict(C=m["C"] * f, CD=m["CD"] / f, sk=m.get("sk", 1.0)), r=case, n=n) for n in c["kl_mix"]]
+        fk = dict(Kinf=cfg["kl_kinf"]) if "kl_kinf" in cfg else {}
+        q = [SG.mixing_layer_kl(dict(C=m["C"] * f, CD=m["CD"] / f, sk=m.get("sk", 1.0)), r=case, n=n, **fk) for n in c["kl_mix"]]
         a, b = q
         return dict(S=float(2 * b["S"] - a["S"]), rm=float(2 * b["rm"] - a["rm"]), conv=bool(a["converged"] and b["converged"]),
                     S_grids=[float(a["S"]), float(b["S"])], rm_grids=[float(a["rm"]), float(b["rm"])])
