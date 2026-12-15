@@ -6321,3 +6321,13 @@ None new for the claim lane. The kinematics are D55's (`validation/turbmom_d55_p
 ### 10. After the test
 
 Pending the sketch screen (§11) and, if the coordinator wants it, a claim-lane reservation.
+
+### 11. Sketch-lane screen (screen-grade; written down before it is run)
+
+`reports/turbmom_ops/sketches/d56_flank_cut/screen.py` mirrors the Principle's similarity loop and multiplies its length
+by g(q). Decisive test, stated in advance:
+- run R1 with β = 10 on the plane jet at n 1001 and 2001;
+- if S ≥ 0.13, the member is killed at a physical β (screen-grade).
+
+Also reported: β = 7, the round jet at β 7 and 10, and, for information, the β that brings the plane jet to 0.110.
+Outcome: below, after the run.
