@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D55",
  "coverage": {
   "status": "partial",
-  "missing": "sections 5.2-5.5, 11-13 rest on screen-grade magnitudes and are stated only in words (conditional, paper); candidate N1 (section 12) has no prediction row until frozen; E3 and E6 are paper; judge review of revision 1"
+  "missing": "sections 5.2-5.5, 11-13 and 15 rest on screen-grade magnitudes or inference and are stated only in words; candidate N1 (section 12) was withdrawn in revision 2 and never frozen or solved; E3 and E6 are paper; judge review (reports 1-3 SOUND WITH LIMITS / UNSOUND / SOUND WITH LIMITS)"
  },
  "claims": [
   {
@@ -187,6 +187,45 @@
     "D55.A64"
    ],
    "statement": "C1 (sections 5.2, 5.3, 13; revision 1): without the normal-stress term, no g non-increasing in q, no g monotone in the Lagrangian shear rate over xi <= 1, and no g monotone in the material-acceleration measure passes the plane jet with the wake and the correct jet order while parallel rows stay bit-identical; the magnitudes are screen-grade and are in the entry. The n-inclusive form of the first draft is withdrawn (A63 broken by F1)."
+  },
+  {
+   "id": "D55.A65",
+   "kind": "assumption",
+   "statement": "A65 (#65, withdrawn N1): u'^2 - v'^2 = a_n |tau| with one a_n in every flow."
+  },
+  {
+   "id": "D55.O3",
+   "kind": "observation",
+   "statement": "Revision 2: the window-mean ratio (u'^2 - v'^2)/|u'v'| in the committed channel DNS at Re_tau 4200 (0.2 <= y/h <= 0.7); with the round jet's 1.45 and the plane-jet sources 2.56 and about 0, it refutes A65 (one a_n in every flow). Not a scored-row failure.",
+   "data": [
+    "data/channel_dns/lozano_jimenez_Re4200.prof"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d55_rev2_anisotropy.log",
+     "match": "observation channel Lozano-Jimenez Re_tau 4200 +a mean (?P<v>{NUM})",
+     "count": 1,
+     "equals": 3.406,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "D55.O4",
+   "kind": "observation",
+   "statement": "Revision 2: the window-mean ratio in the round jet (HCG LDA, full axisymmetric combination, 0.5 <= xi <= 1).",
+   "data": [
+    "data/round_jet_hcg1994/profiles_lda.csv"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d55_rev2_anisotropy.log",
+     "match": "observation round jet HCG LDA \\(full combination\\) +a mean (?P<v>{NUM})",
+     "count": 1,
+     "equals": 1.449,
+     "tol": 0.001
+    }
+   ]
   }
  ]
 }

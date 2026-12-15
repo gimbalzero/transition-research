@@ -1,5 +1,5 @@
-"""D55 revision 2: the ratio a = (u'^2 - v'^2)/|u'v'| in every committed wall-flow profile set, by one rule stated
-before looking: mean over the outer window 0.2 <= y/L <= 0.7 (L = h for channels, delta_99 for boundary layers), and
+"""D55 revision 2: the ratio a = (u'^2 - v'^2)/|u'v'| in every committed wall-flow profile set, by one fixed-window rule
+(not blind: several values were already known): mean over the outer window 0.2 <= y/L <= 0.7 (L = h for channels, delta_99 for boundary layers), and
 for the jets over 0.5 <= y/y_1/2 <= 1.0 (the stress-bearing bulk). Data readings only (observations)."""
 import csv
 import re

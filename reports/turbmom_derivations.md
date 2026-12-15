@@ -5746,7 +5746,7 @@ REFUTED.
 
 Both reviews are SOUND WITH LIMITS. The frozen test remains PARTIAL. The exact equality refers to identical inputs in aligned axes. The empirical implication in the opening statement is conditional on T1–T5. No blanket exclusion follows from approximate matching. HO2000 budget and mean samples may differ. A physical low-Re cause of the floor has not been isolated. E8's empirical constants are illustrative. The interval forecast is heuristic. The coordinator had seen the entry-exam reading, so blindness applies at most to the isolated runner.
 
-## D55 (2026-12-15). What does the Principle lack in free shear, and can one rule that leaves every parallel wall flow bit-identical carry it? Status: revision 2 (2026-12-15) after judge DERIVATION report 2 on §12 (UNSOUND, `reports/turbmom_ops/judge/D55_rev1_s12_derivation.md`): candidate N1 is WITHDRAWN. A constant a_n does not survive the measured anisotropy (§15), so this entry ends NEGATIVE with no candidate frozen. Revision 1 followed judge DERIVATION report 1 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D55_derivation.md`): NEGATIVE (scoped) for the length modulations examined (g non-increasing in q; g monotone in m̂ over ξ ≤ 1; g monotone in the material-acceleration measure), without n; the n-inclusive negative of the first draft is WITHDRAWN, because check F1 broke A63 (§11). Revision 1 wrote a candidate in §12 (n = a_n|τ|, candidate N1); revision 2 withdraws it (§15). Research session `claude/principle-jets-derivation`. The physics the Principle lacks is the jet's response to its own streamwise decay. Every local signal of that decay examined here is either shared with the wake or of order S² in the jet's bulk. The exact normal-stress term is absent from the wake and from parallel flow; solved with measured stresses (F1, screen-grade) it moves the plane jet from 0.181 to 0.112 (GW76) or 0.150 (Stanley DNS, v′ × 0.8), and the round jet to 0.104, two to three times the frozen-shape estimate of the first draft. The Stanley DNS as traced raises S, and its two grids disagree (0.29 against 0.39).
+## D55 (2026-12-15). What does the Principle lack in free shear, and can one rule that leaves every parallel wall flow bit-identical carry it? Status: revision 2 (2026-12-15) after judge DERIVATION report 2 on §12 (UNSOUND, `reports/turbmom_ops/judge/D55_rev1_s12_derivation.md`): candidate N1 is WITHDRAWN: A65 (one a_n in every flow) is refuted by the measured anisotropy (§15). This is not a scored-row failure of a constant-a_n closure, which was never solved. No candidate is frozen. Revision 2.1 (judge report 3, SOUND WITH LIMITS, `reports/turbmom_ops/judge/D55_rev2_derivation.md`) changes wording and bookkeeping only. Revision 1 followed judge DERIVATION report 1 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D55_derivation.md`): NEGATIVE (scoped) for the length modulations examined (g non-increasing in q; g monotone in m̂ over ξ ≤ 1; g monotone in the material-acceleration measure), without n; the n-inclusive negative of the first draft is WITHDRAWN, because check F1 broke A63 (§11). Revision 1 wrote a candidate in §12 (n = a_n|τ|, candidate N1); revision 2 withdraws it (§15). Research session `claude/principle-jets-derivation`. The physics the Principle lacks is the jet's response to its own streamwise decay. Every local signal of that decay examined here is either shared with the wake or of order S² in the jet's bulk. The exact normal-stress term is absent from the wake and from parallel flow; solved with measured stresses (F1, screen-grade) it moves the plane jet from 0.181 to 0.112 (GW76) or 0.150 (Stanley DNS, v′ × 0.8), and the round jet to 0.104, two to three times the frozen-shape estimate of the first draft. The Stanley DNS as traced raises S, and its two grids disagree (0.29 against 0.39).
 
 ### 1. Question and literature
 
@@ -6113,7 +6113,7 @@ Scripts:
 Judge report 2 (UNSOUND) asked for five things. Item 4, a constant a_n set against the measured anisotropy, decides
 the rest. It is answered first, from data only.
 
-**The measured ratio, by one rule stated before reading the values.** a = (u′² − v′²)/|u′v′| is averaged over
+**The measured ratio, by one fixed-window rule.** (Revision 2.1: the channel values at Re_τ 550, 950 and 2000, Eisfeld's values and HCG's were already known when the rule was written, so it was not blind. The rows are observations and freeze nothing.) a = (u′² − v′²)/|u′v′| is averaged over
 0.2 ≤ y/L ≤ 0.7 in every committed wall-flow profile (L = h for channels, δ₉₉ for boundary layers), and over
 0.5 ≤ y/y½ ≤ 1 in the jets, the stress-bearing bulk. Source: `validation/turbmom_d55_rev2_anisotropy.py` with its
 `.log`; observations only.
@@ -6130,22 +6130,28 @@ the rest. It is answered first, from data only.
 
 **Reading.**
 - (i) The ratio is not one number. It spans 1.45 (round jet) to 3.41 (channel at Re_τ 4200), a factor of 2.3. Within
-  the channel and the boundary layer it rises with Reynolds number. The two committed plane-jet sources disagree by
+  the channel and the boundary layer it rises with Reynolds number from Re_τ 550 and Re_θ 1000 upward, but not
+  below: Re_τ 180 gives 2.75 and Re_θ 670 gives 2.06. The two committed plane-jet sources disagree by
   the whole value (2.56 against 0). Eisfeld's 1.48 against 2.69 has the same sign and size as the committed
   BL-against-GW76 gap (about 2.0 against 2.56).
 - (ii) Even all of the largest measured plane-jet normal stress is not enough. F1 imposed GW76's n in full,
   including its non-zero axis value 0.031 that n = a_n|τ| would set to zero, and gave 0.1118, above the band's
   upper edge 0.110 on both grids.
-- (iii) So a constant a_n that puts the plane jet into its band has to exceed the plane jet's own measured anisotropy.
+- (iii) [Inferred, not shown (judge report 3, finding 2): this rests on F1's 1.6% margin, which is inside the 2%
+  grid tolerance, and on the unstated assumption that a_n|τ| at a_n 2.56 supplies no more source than GW76's
+  measured n. The two differ in shape.] So a constant a_n that puts the plane jet into its band would, by this
+  inference, have to exceed the plane jet's own measured anisotropy.
   It would then exceed the boundary layer's (1.8–2.2) by roughly 1.3–1.6× in every marched wall row, and the round
-  jet's (1.45) by about 2×.
+  jet's (1.45) by about 2× (both factors inferred, through (iii)).
 - (iv) In the boundary layer the term's share was already absorbed into the Principle's calibration constant c, so
   it would be counted twice there (judge finding 2).
 - (v) With a_n fixed by the rule above (any of the committed channel or boundary-layer windows), the constant does
   not represent the measured physics of the jet it is meant to fix. A value chosen to pass the plane jet is a tuning
   knob, not the exact term.
 
-**Verdict, item 4.** A constant a_n does not survive. Candidate N1 is withdrawn. This is the negative the judge
+**Verdict, item 4.** A65 is refuted by the measured anisotropy. Candidate N1 is withdrawn. This is not a
+scored-row failure: no constant-a_n closure was solved, and the revision-1 screen even placed the plane jet in its
+band at a_n 2.9, p 3.09. This is the negative the judge
 allowed for, scoped as follows:
 - the closure n = a_n|τ| with one a_n consistent with the committed anisotropy data;
 - the plane-jet margin, 1.6% at F1's GW76 value, is screen-grade;
@@ -6165,6 +6171,13 @@ allowed for, scoped as follows:
 - **Exact:** E1 (a restatement), E3 for the measure shown, and the kinematics of E4–E5.
 - **F1 (screen-grade):** the normal-stress term is large, 17–38% of the plane jet's rate, but its measured size is
   source-dependent and flow-dependent.
-- **Negatives, scoped:** g non-increasing in q; g monotone in m̂ over ξ ≤ 1; monotone g in a_m; a constant-a_n
-  normal-stress closure.
-- **Open:** g(q < 0), a rotation-dominance cut on the jet flank; g on m̂ > 0; a functional of the layer (D45 §8).
+- **Negatives, scoped:** g non-increasing in q; g monotone in m̂ over ξ ≤ 1; monotone g in a_m (all as revision 1
+  scoped them).
+- **Refuted assumption:** A65, one a_n in every flow, against the measured anisotropy. This is not a performance
+  negative.
+- **Open:**
+  - g(q < 0), a rotation-dominance cut on the jet flank;
+  - g on m̂ > 0;
+  - composite or signed measures (not examined);
+  - non-local measures and transported states, including a functional of the layer (D45 §8); they are outside the
+    class.

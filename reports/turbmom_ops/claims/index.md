@@ -14,7 +14,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D52](D52.json) | partial: missing E4-E6 and the corrected E5 (nu_t diverges at the channel centre); section 5.4 (which assumption the data contradict: A3 by about 50%, A1 by 10-26%); the withdrawn sigma_k bounds | 0 | 4 | 0 | 1 | 6 | 1 | 0 / 0 / 0 |
 | [D53](D53.json) | partial: missing the s2 readings for delta_omega and theta_ml; the (g1, g2, g4) curvature joint matches (delta/R estimate unvalidated); the single-group and age readings; the marginal readings and the per-reading bias tolerances (section 4); the pressure-gradient joint test, which could not be scored | 0 | 3 | 3 | 0 | 3 | 2 | 0 / 0 / 0 |
 | [D54](D54.json) | partial: missing the membership table of section 3 (paper only); the M2/M3 verdict lines and the reported pipe/boundary-layer rows (in the log, not listed as claims); judge review | 0 | 6 | 1 | 1 | 4 | 3 | 0 / 0 / 0 |
-| [D55](D55.json) | partial: missing sections 5.2-5.5, 11-13 rest on screen-grade magnitudes and are stated only in words (conditional, paper); candidate N1 (section 12) has no prediction row until frozen; E3 and E6 are paper; judge review of revision 1 | 0 | 8 | 0 | 3 | 3 | 2 | 0 / 0 / 0 |
+| [D55](D55.json) | partial: missing sections 5.2-5.5, 11-13 and 15 rest on screen-grade magnitudes or inference and are stated only in words; candidate N1 (section 12) was withdrawn in revision 2 and never frozen or solved; E3 and E6 are paper; judge review (reports 1-3 SOUND WITH LIMITS / UNSOUND / SOUND WITH LIMITS) | 0 | 8 | 0 | 3 | 4 | 4 | 0 / 0 / 0 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -106,6 +106,9 @@ lemmas. Read the `paper` column and the coverage column first.
 | D55.A63 | assumption |  | no | A63 (#63): frozen-shape first-order response of the Principle's similarity problem to the added source (untested shortcut). |
 | D55.A64 | assumption |  | no | A64 (#64): the class examined, l -> l g(mu) with mu one of q, the Lagrangian shear rate, or a measure not identically zero in parallel flow; g monotone; one constant set. |
 | D55.C1 | conditional | paper | no | C1 (sections 5.2, 5.3, 13; revision 1): without the normal-stress term, no g non-increasing in q, no g monotone in the Lagrangian shear rate over xi <= 1, and no g monotone in the material-acceleration measure passes the plane jet with the wake and the correct jet order while parallel rows stay bit-identical; the magnitudes are screen-grade and are in the entry. The n-inclusive form of the first draft is withdrawn (A63 broken by F1). |
+| D55.A65 | assumption |  | no | A65 (#65, withdrawn N1): u'^2 - v'^2 = a_n /tau/ with one a_n in every flow. |
+| D55.O3 | observation |  | yes | Revision 2: the window-mean ratio (u'^2 - v'^2)//u'v'/ in the committed channel DNS at Re_tau 4200 (0.2 <= y/h <= 0.7); with the round jet's 1.45 and the plane-jet sources 2.56 and about 0, it refutes A65 (one a_n in every flow). Not a scored-row failure. |
+| D55.O4 | observation |  | yes | Revision 2: the window-mean ratio in the round jet (HCG LDA, full axisymmetric combination, 0.5 <= xi <= 1). |
 
 ## wake_proof
 
