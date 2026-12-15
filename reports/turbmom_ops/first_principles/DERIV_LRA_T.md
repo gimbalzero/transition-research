@@ -1627,3 +1627,38 @@ the two differ.**
 - The a⁗ path of fp67 is unchanged.
 - At n24, iteration 0 is bounded (θ_min > 0). At iteration 1, m grows to 3.6e7. This grid is below the n ≥ 48 the edge
   needs (fp80), so it decides nothing. It is the case rule 4 now covers.
+
+### 9.18 The operator triad: conservation and realisability (paper; 2026-12-15 05:29 UTC; answers 9.17 finding 5, part)
+**Setting.** A6″'s fuller version keeps the operator memory in the triad. For each member m of a triad (k, p, q),
+Q_m(τ) = G_m(τ) R_m with G_m(τ) the Lagrangian response operator. A scalar m_m(τ) is no longer used. The one-time
+(Markovianised) form of 9.2 is kept.
+
+**Conservation per triad [EXACT, if implemented as stated].** All three members' rates come from one equal-time third
+moment of the triad:
+
+    T_kpq = ∫_0^∞ dτ [ G_k(τ) ⊗ Q_p(τ) ⊗ Q_q(τ) + Q_k(τ) ⊗ G_p(τ) ⊗ Q_q(τ) + Q_k(τ) ⊗ Q_p(τ) ⊗ G_q(τ) ]
+- Each member's dE/dt is the contraction of the same T_kpq with the vertex.
+- The vertex sums to zero over the three members (Euler's detailed conservation, the fp49 identity).
+- So energy is conserved per triad, for any operators G_m.
+- What the scalar θ did in 9.2, the shared tensor T now does. An implementation that builds each member's term with
+  its own memory, and not from the shared T, loses this. The A6″ test code must use the shared-T form, and its energy
+  test (fp49 type) is part of the test.
+
+**Realisability [NOT guaranteed].**
+- The damping terms stay linear in R_k: A_k R_k with A_k = ∫ M(τ) G_k(τ) dτ. So the Lyapunov form A R + R A^+ + F
+  survives.
+- The noise is F_k = ∫ dτ G_k(τ) NN(Q_p, Q_q) + h.c. This is Hermitian but not positive semidefinite in general,
+  because G_k(τ) multiplies a positive operator from one side only. This is the EDQNM-with-waves loss of realisability
+  (BKO93). With a scalar memory, F = θ·NN ≥ 0 held automatically.
+- The fuller version therefore keeps conservation and loses the guarantee of F ≥ 0.
+
+**Consequences for the A6″ gate (9.17 answers, item 5).**
+- The gate is a size measurement. It compares the scalar-m N and Γ with the shared-T operator N and Γ on a solved a⁵
+  state.
+- It also reports the min eigenvalue of the operator F (W-weighted) at each angle, as information.
+- If A6″ exceeds 10%, the next rival cannot be the plain operator triad. It must be a realisable operator construction:
+  BKO93's realisable Markovian closure (RMC), whose Θ is built so that F ≥ 0, or the two-time system. Which one is a
+  paper question for then.
+
+**Cost note.** By similarity, G_m(τ) = G(φ_m; |m|τ). So one operator table per table angle on the τ grid suffices:
+8 × (NSTEP5 + 1) reduced matrices of size 2n. At n48 that is about 1.2 GB in complex128.
