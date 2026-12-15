@@ -1,1 +1,0 @@
-# diagnostic, commit 1e7c9a338587509b7cfbe2fee37a7fe1a73f33ea: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 N=64 NSTEP=4000 TMAX=20 NWORK=2 python fp81_a6_gate_resolved.py (NWORK lowered from 4: a worker was OOM-killed at ~7.3 GB and the pool hung; NWORK only sets the worker count)
