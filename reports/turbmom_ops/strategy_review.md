@@ -3,6 +3,36 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-15, about 13:00 UTC (tenth entry)
+
+1. **Movement.** No new rule has moved the bar since the lines were opened. The yardstick moved instead. Result 113
+   (judged: GATE 1 FAIL, GATE 2 PASS WITH CONDITIONS, AUDIT PASS WITH CORRECTIONS; replay pending) re-read every
+   column after fixing numerical defects found by checking our two reference codes against published values. Reading:
+   k-ω 36.9%, S-A 32.7%, Principle 32.6%, Result 61 31.2%, K2B 30.5% (stricter reading: Principle 28.9%, S-A 30.5%).
+   **No rule of ours is ahead of the standard models**; k-ω leads by about two cells. Held-out 1/8, not re-read.
+2. **Negatives in a row.** The LRA-T line (first-principles log-layer closure) has frozen tests 9.6 (a″, expected
+   FAIL, last run converging) and is preparing a⁵/a⁶ (DERIV 9.20, not frozen). Its screens today: the scalar memory is
+   insufficient by 13-39% (A6 to paper); the operator memory (a⁵) is bounded and converges on n48 and n56; the
+   two-memory refinement (a⁶) changes the energy profile ten times less than the operator memory did (shape 0.003
+   against 0.032); the response/correlation memory difference is 4-10%, marginal against the 10% gate; ρ_W 1.5%.
+3. **Due for change?** Yes, in emphasis. Two facts: (a) where the standard models beat us is free shear (k-ω 7/11,
+   S-A 4/11, Principle 2/11, Result 61 3/11) and our strength is walls (Principle 20/26 against k-ω 18, S-A 10); (b)
+   the LRA-T line's frozen output is one number, the log-layer constant κ, so even a PASS does not move a benchmark
+   row. It is a test of the foundation, which is worth finishing, not a route to the bar this week.
+4. **The frame, and how new any of it is.** The LRA-T closure is a known framework (Kraichnan's Lagrangian closures;
+   the two-memory form is Hammett and Bowman's multiple-rate Markovian closure, rated N1). Applying it to the
+   log-layer constant from the Navier-Stokes equations alone, with no fitted constant, would be new if it passed; the
+   register holds nothing above N2.
+5. **What would move the bar soonest.** Free shear for one of our rules without losing its wall rows: the K-series
+   already reaches 6/11 free shear but only 16/26 walls; the Principle has 20/26 walls but 2/11 free shear. A single
+   rule that holds both would read about 40%, above k-ω. That is a claim-lane derivation, not a merge of two rules
+   (a per-flow switch is ruled out).
+
+**Recommendation.** Finish the LRA-T frozen test already in preparation (gates on the n80 state, then one frozen
+run set), and in parallel open one paper-first derivation on why the Principle fails free shear while K2B passes it,
+starting from the committed per-row cells of Result 113, with the prior-art check first. No solver run until that
+derivation passes the judge.
+
 ## 2026-12-13, about 00:40 UTC (ninth entry)
 
 1. **Movement.** None, for a ninth review: the bar is 45.2% and held-out 1/8. All sessions were stopped by the usage
