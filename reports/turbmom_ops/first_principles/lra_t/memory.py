@@ -36,21 +36,30 @@ class MemTable:
         return np.array([self.s[np.argmin(np.abs(row - 0.5))] for row in self.g])
 
 
-def s1_contribs(modes, theta, qq, Gs):
-    """(a_k(q) over the S1 nodes, eta_A7) at k = e_theta, unit time weight."""
+def s1_contribs(modes, theta, qq, Gs, shear=False):
+    """(a_k(q) over the S1 nodes, eta_A7) at k = e_theta, unit time weight.  shear=True (DERIV 9.9, judge finding 1):
+    also b_k(q), the contribution of the shear weight of the displacement, X_1 += U'(y) tau' u_2 (the frozen 8.9 "lag"
+    weight of solve.response): C_bi = G(tau) R^T_bi + delta_b1 U'(y) H(tau) R^T_2i, H(tau) = int_0^tau tau' g dtau',
+    U' = 1/xi in the frame |k| = 1.  Returns (a, b, eta_A7)."""
     g = modes.g; k = (np.cos(theta), np.sin(theta)); K = modes.mode(k); Wd = np.tile(g.w, 3)
     den = np.real(np.sum(Wd * np.diag(K["R"])))
     X = (K["R"] * Wd[None, :]) @ K["P"]                       # tr(W P S1 R) = tr(S1 (R W P))
-    Q, Wq = qq; a = np.empty(len(Q))
+    Q, Wq = qq; a = np.empty(len(Q)); b = np.empty(len(Q)); n = g.n
+    inv = np.where(g.xi > 0, 1 / np.where(g.xi > 0, g.xi, 1.0), 0.0)
     for i, (q, w) in enumerate(zip(Q, Wq)):
-        S1 = s1_operator(g.D, k, [q], np.array([w]), [modes.mode(q)["R"].T])
+        C = modes.mode(q)["R"].T
+        S1 = s1_operator(g.D, k, [q], np.array([w]), [C])
         a[i] = -np.real(np.sum(S1 * X.T)) / den
+        if shear:
+            Csh = np.zeros_like(C); Csh[0:n, :] = inv[:, None] * C[n:2 * n, :]
+            b[i] = -np.real(np.sum(s1_operator(g.D, k, [q], np.array([w]), [Csh]) * X.T)) / den
     ea7 = -np.real(np.sum(Wd * np.diag(Gs @ K["R"]))) / den
-    return a, ea7
+    return (a, b, ea7) if shear else (a, ea7)
 
 
-def solve_g(A, EA7, Q, Nt, g0=None, s=S_GRID, tol=1e-9, maxit=1000, damp=0.5):
-    """Self-consistent g tables (Nt x len(s)) for the contributions A (Nt x NQ) and A7 rates EA7 (Nt)."""
+def solve_g(A, EA7, Q, Nt, g0=None, s=S_GRID, tol=1e-9, maxit=1000, damp=0.5, B=None):
+    """Self-consistent g tables (Nt x len(s)) for the contributions A (Nt x NQ) and A7 rates EA7 (Nt).
+    B (Nt x NQ, optional): shear-weight contributions, entering as B @ H_q with H_q(tau) = H(phi_q; |q| tau) / |q|^2."""
     Q = np.asarray(Q); qm = np.hypot(Q[:, 0], Q[:, 1]); qa = np.arctan2(Q[:, 1], Q[:, 0]) % np.pi
     x = qa / (np.pi / Nt); j0 = np.floor(x).astype(int) % Nt; f = x - np.floor(x); j1 = (j0 + 1) % Nt
     gt = np.exp(-np.outer(np.maximum(EA7 + A.sum(1), 1e-3), s)) if g0 is None else np.array(g0)
@@ -61,6 +70,12 @@ def solve_g(A, EA7, Q, Nt, g0=None, s=S_GRID, tol=1e-9, maxit=1000, damp=0.5):
             Gi = (1 - f[i]) * Gt[j0[i]] + f[i] * Gt[j1[i]]
             Gq[i] = np.interp(qm[i] * s, s, Gi, right=Gi[-1]) / qm[i]
         eta = EA7[:, None] + A @ Gq
+        if B is not None:
+            Ht = _trap_cum(gt * s[None, :], s); Hq = np.empty_like(Gq)
+            for i in range(len(Q)):
+                Hi = (1 - f[i]) * Ht[j0[i]] + f[i] * Ht[j1[i]]
+                Hq[i] = np.interp(qm[i] * s, s, Hi, right=Hi[-1]) / qm[i] ** 2
+            eta = eta + B @ Hq
         new = np.exp(-_trap_cum(eta, s))
         dg = np.abs(new - gt).max(); gt = (1 - damp) * gt + damp * new
         if dg < tol:
