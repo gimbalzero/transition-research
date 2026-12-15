@@ -163,7 +163,8 @@ def current(spec, vtext):
 
 
 def render_current(spec, c):
-    """The bar under the current reading only: the best rule by family, then every scored column. No history."""
+    """The bar under the current reading only: the best rule of ours by family, then it beside the two standard models.
+    No history and no other columns (owner instruction, 2026-12-15)."""
     fams = spec["families"]
     refs = set(spec.get("current_references", ()))
     cols = [(k, v["new"], v["new_total"]) for k, v in c["scores"].items()]
@@ -184,9 +185,7 @@ def render_current(spec, c):
         n = sum(f["rows"].values()); p = best[1][f["key"]]; x = p / n if n else 0.0
         L.append(f"  {f['name'][:44]:<44} {bar(x, 20)} {pct(x)}  {p}/{n} rows")
     L.append("")
-    for name, _, tot in sorted(ours, key=lambda x: -x[2]):
-        L.append(f"  {name:<44} {bar(tot, 20)} {pct(tot)}")
-    L.append("")
+    L.append(f"  {'Ours: ' + best[0]:<44} {bar(best[2], 20)} {pct(best[2])}")
     for name, _, tot in sorted((x for x in cols if x[0] in refs), key=lambda x: -x[2]):
         L.append(f"  {'Standard model: ' + spec['current_references'][name]:<44} {bar(tot, 20)} {pct(tot)}")
     L.append("```")
@@ -235,7 +234,7 @@ def render(vtext=None):
     before = res
     if a is not None:
         res = audited_view(spec, res, a)
-        version = spec["version"]
+        version = spec.get("version_audited_reading", spec["version"])
     else:
         version = spec.get("version_without_audited_reading", spec["version"])
     ours = [r for r in res if not r["rule"].get("reference")]

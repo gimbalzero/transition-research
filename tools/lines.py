@@ -75,6 +75,15 @@ def actions(spec):
 
 def render(spec=None, results=None):
     spec = spec or json.loads(SPEC.read_text())
+    if results is None and progress.current(pspec := json.loads(progress.SPEC.read_text()),
+                                            progress.VERIFY.read_text()) is not None:
+        # the current reading (Result 113) is in force: the same numbers as the README bar, every scored column
+        c = progress.current(pspec, progress.VERIFY.read_text())
+        refs = pspec.get("current_references", {})
+        results = [dict(rule=dict(label=(refs[k] + ", reference model") if k in refs else k, reference=k in refs),
+                        total=v["new_total"], heldout=None,
+                        fam=[(f, v["new"][f["key"]], sum(f["rows"].values())) for f in pspec["families"]])
+                   for k, v in c["scores"].items()]
     if results is None:
         pspec, results = progress.compute()
         aud = progress.audited(pspec, progress.VERIFY.read_text())

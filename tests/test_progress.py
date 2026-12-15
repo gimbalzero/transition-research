@@ -46,8 +46,10 @@ def test_extra_log_overrides_rows(tmp_path, monkeypatch):
 
 
 def _vtext_without_r109():
+    """verification.md without the R109 and R113 PASS rows: the earlier readings, which these tests exercise."""
     import progress as P
-    return "\n".join(ln for ln in P.VERIFY.read_text().splitlines() if "turbmom_r109_rescore" not in ln) + "\n"
+    return "\n".join(ln for ln in P.VERIFY.read_text().splitlines()
+                     if "turbmom_r109_rescore" not in ln and "turbmom_r113_rescore" not in ln) + "\n"
 
 
 def test_audited_reading_off_without_pass_row():
@@ -57,7 +59,7 @@ def test_audited_reading_off_without_pass_row():
     import progress as P
     vt = _vtext_without_r109()
     spec = json.loads(P.SPEC.read_text())
-    assert spec["version"] == 4 and spec["audited_reading"] == "turbmom_r109_rescore.json"
+    assert spec["version_audited_reading"] == 4 and spec["audited_reading"] == "turbmom_r109_rescore.json"
     assert P.audited(spec, vt) is None
     block, best = P.render(vt)
     assert f"(benchmark v{spec['version_without_audited_reading']}, best single rule:" in block
@@ -134,3 +136,19 @@ def test_planner_follows_audited_reading(tmp_path, monkeypatch):
     v.write_text(_vtext_without_r109() + "| 109 | turbmom_r109_rescore | PASS | test | test | |\n")
     on = planner.render()
     assert "Bar now: **30.5%** (benchmark v4, audited reading of Result 109, best single rule: K2B (c1.0))" in on
+
+
+def test_current_reading_r113(tmp_path, monkeypatch):
+    """R113 PASS row present: only the current reading is shown (owner instruction 2026-12-15): our best rule beside
+    the two standard models, no history lines; without the row the audited R109 reading returns."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import progress as P
+    import planner
+    block, best = P.render()
+    assert round(100 * best["total"], 1) == 32.6
+    assert "reading of [Result 113]" in block and "Ours: Principle" in block
+    assert "Standard model: k-ω (2006)" in block and "Standard model: Spalart–Allmaras" in block
+    assert "Before the numerics audit" not in block and "K2B" not in block and "Result 61" not in block
+    block2, _ = P.render(_vtext_without_r109() + "| 109 | turbmom_r109_rescore | PASS | test | test | |\n")
+    assert "audited reading of Result 109" in block2 and "(benchmark v4," in block2
+    assert "Bar now: **32.6%** (benchmark v5, reading of Result 113, best single rule: Principle)" in planner.render()

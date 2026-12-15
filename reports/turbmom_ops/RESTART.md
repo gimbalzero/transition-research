@@ -1,5 +1,11 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+> **17:30 UTC update.** Result 113 verification PASS (confirming replay at 64c3597 OK, 904d94f). Benchmark v5:
+> the README bar now shows only the Result 113 reading (owner instruction 12:40 done): Principle 32.6% (20/26, 12/34,
+> 2/11, 0/5) beside k-ω 36.9% and S-A 32.7%. progress.py/planner.py/lines.py follow `current_reading`; scoreboard and
+> planner regenerated; goal.md, CITATION.cff and README numbers updated. Next: R115 (APG inflow clip F8) GATE when the
+> helper's draft arrives; R114 jobs A/B; a⁸ R5 on n64 and option-2 paper.
+
 > **14:10 UTC update.**
 > - **LRA-T a″ (frozen 9.6), formal verdict (fp65): UNCONVERGED.** Coarse κ 1.471 against fine κ 1.431 is a 2.8% gap,
 >   over the 2% limit. Every valid state gives κ 1.43-1.93, against the band 0.37-0.43. a″ is closed; a⁵/a⁶ go on under 9.20.

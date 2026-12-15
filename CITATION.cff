@@ -10,7 +10,7 @@ date-released: 2026-12-11
 abstract: >-
   A search for one rule, with one set of constants, for how turbulence carries mean momentum in wall flows, free
   shear flows and separated flows, run as a series of frozen, audited tests. No such rule has been found: the best
-  single rule passes about 30% of the project's benchmark and standard models pass about 33-37% (Result 113, provisional); no rule here is ahead of them. The repository holds the
+  single rule passes 32.6% of the project's benchmark and standard models pass 32.7-36.9% under the same scoring (Result 113); no rule here is ahead of them. The repository holds the
   benchmark, the scoring tools, every result and derivation with its frozen prediction, and the judged negatives.
   The work was carried out with AI research agents under the author's direction.
 keywords:
