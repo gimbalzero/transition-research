@@ -1085,8 +1085,8 @@ Each item gets an exact property, a rule written first, and a run of at most abo
 | # | operator or assumption | exact property to check | status |
 |---|---|---|---|
 | 1 | A7 (G7) | energy form ≤ 0; consistent at the edges | done: fp77 defect, fp82 SBP4 fix |
-| 2 | S1, lower edge | no growth under refinement | fp80: vanishes at n ≥ 48 (interpolated R) |
-| 3 | S1, interior direction | +2.0 at ξ ≈ 0.84 (fp78, ξ_min 0.003): physical backscatter or numerics? converges with n? | open |
+| 2 | S1, lower edge | no growth under refinement | fp80: vanishes at n ≥ 48 (interpolated R); fp84: the same at ξ_min 0.003, n ≥ 56 |
+| 3 | S1, interior direction | +2.0 at ξ ≈ 0.84 (fp78, ξ_min 0.003): physical backscatter or numerics? converges with n? | fp84: NUMERICAL. The interior max Re goes +0.68/+1.99 → −0.37/−0.23 → −0.33/−0.22 at n = 37/56/74. The edge growth also vanishes at this window (+38 → −97 → −127), confirming fp80 at a second ξ_min |
 | 4 | Leray projector P (smooth, weighted) at the edges | W-self-adjoint (an orthogonal projector in the energy norm), P² = P | open |
 | 5 | L energy form | it is pure lift-up (∫ Re f* L f = −Re ∫ (1/ξ) f_u* f_v), with no edge residue | fp83: DEFECT by rule (minor). The residue is 0.77% → 0.47% → 0.34% of the lift-up form at n = 32/48/64 for θ ≠ π/2 (zero at θ = π/2), at the lower edge (ξ 0.013-0.017), converging slowly (~ n^-1.2). Advection is exact (1e-15). L alone does not grow (fp77). The source is the collocation pressure projector at the edge; owed: use the W-orthogonal smooth projector in L |
 | 6 | transfer T and noise F at both edges | each triad conserves energy on the refined grid; T/noise is a resolution check | open |
