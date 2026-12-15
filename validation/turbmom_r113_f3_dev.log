@@ -1,0 +1,8 @@
+2026-12-15T08:01:58Z commit b2a3b96+dirty r 0.3 sa n 601 iters 829 converged True res 9.783e-10 S 0.068327 rm 0.014469 S_last [0.068327, 0.068327] (0 s) first run
+2026-12-15T08:01:58Z commit b2a3b96+dirty r 0.3 komega n 601 iters 934 converged True res 9.993e-10 S 0.072081 rm 0.015474 S_last [0.072081, 0.072081] (0 s) first run
+2026-12-15T08:02:04Z commit b2a3b96+dirty r 0.3 sa n 1201 iters 832 converged True res 9.822e-10 S 0.068245 rm 0.014448 S_last [0.068245, 0.068245] (1 s) grid sequence
+2026-12-15T08:02:04Z commit b2a3b96+dirty r 0.3 sa n 2401 iters 835 converged True res 9.931e-10 S 0.068227 rm 0.014441 S_last [0.068227, 0.068227] (1 s) grid sequence
+2026-12-15T08:02:04Z commit b2a3b96+dirty r 0.3 komega n 1201 iters 968 converged True res 9.855e-10 S 0.071336 rm 0.015314 S_last [0.071336, 0.071336] (1 s) grid sequence
+2026-12-15T08:02:04Z commit b2a3b96+dirty r 0.3 komega n 2401 iters 995 converged True res 9.840e-10 S 0.070925 rm 0.015217 S_last [0.070925, 0.070925] (2 s) grid sequence
+2026-12-15T08:02:05Z commit b2a3b96+dirty r 0.3 sa n 4801 iters 844 converged True res 9.932e-10 S 0.068225 rm 0.014439 S_last [0.068225, 0.068225] (2 s) grid sequence
+2026-12-15T08:02:05Z commit b2a3b96+dirty r 0.3 komega n 4801 iters 1008 converged True res 9.996e-10 S 0.070694 rm 0.015161 S_last [0.070694, 0.070694] (2 s) grid sequence
