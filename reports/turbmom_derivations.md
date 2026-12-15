@@ -7759,3 +7759,43 @@ m18n x 1500 is −5.4 here, against −0.85 re-read. So the m18n reading is reso
 - **Finding 7.** #83's criterion (a) was frozen on b1n and m13n only; b2n is not part of its evidence. (b): the solved
   −uv⁺ peak is below the LES by 2–25%, and m16n:2100 by 12%.
 
+
+## D68 (2026-12-15). Diagnostic: does the APG inflow/edge treatment bias C_f? Status: PREDICTION (this commit, before the run). Tests ledger #84. The scorer is untouched. Research session `claude/principle-jets-derivation`.
+
+### 1. What is tested
+
+**Ledger #84 (new):** the scorecard's APG inflow and edge treatment does not bias C_f.
+
+- **Finding (D67 judge, finding 2).** `scorecard._apg_inflow` extends the LES inflow profile with
+  `np.interp(..., right=Ud[-1])` and sets only the last node to U_e. The LES profile above δ₉₉ rises to the domain-top
+  value of about 1.0, which is 1.045 U_e (b1n) and 1.089 U_e (m18n) at the inflow (x ≈ 347; U(δ₉₉) = 0.99 U_e).
+- **Why it matters.** The thin-layer march imposes a uniform outer stream U_e(x) and has no turbulence above the edge,
+  so it carries that over-speed downstream. The solved profiles reach max u/U_e of 1.08–1.24 (D67).
+- **The inviscid rise above the edge.** The LES's rise is an irrotational effect: ∂U/∂y = ∂V/∂x outside the layer.
+  The thin-layer equations, with ∂p/∂y = 0, cannot represent it.
+
+**Variant (ii), edge-consistent:** u_inflow = min(u_inflow, U_e(x₀)), with U_e the LES's own value that the march
+imposes as its free stream. This is the thin layer's own consistency condition: outside the layer, u = U_e. Below the
+point where the LES profile first reaches U_e nothing changes.
+
+**Runs.**
+- The Principle (scorecard sigma path, MODELS["principle"]) and S-A (scorecard's `bl.march` with closure "sa",
+  nu_inf 3) on b1n and m18n.
+- (i) as scored, (ii) clipped.
+- dx_frac 0.02 (FULL) and 0.01.
+- C_f error against the LES at x 600, 1500 and 2300.
+- Script: `validation/turbmom_d68_apg_inflow.py`. Local only; the scorer is untouched.
+
+### 2. Frozen prediction
+
+Mechanism expected for the Principle: the over-speed region keeps |u − U_e| above 1% far outside the layer. That
+pushes the Principle's edge Y = c × (1% point) out to several δ₉₉, weakens the cap 1 − y/Y and lengthens the outer
+mixing (the solved outer l_m is 1.05–1.23 of the LES in D67).
+
+- **P1, Principle.** Between (i) and (ii), C_f changes by ≥ 3 points at x 1500–2300 in both cases, with (ii) more
+  negative: the outer give-back shrinks.
+- **P2, S-A** (no edge in its length): |Δ C_f| ≤ 1.5 points at x 1500–2300.
+- **P3.** The x = 600 rows stay outside −5% for both models in (ii). The shared x = 600 failure is not caused by the
+  inflow over-speed.
+- **#84:** refuted if P1 holds (the edge treatment biases the Principle's C_f by ≥ 3 points); supported if every
+  |Δ| < 1.5 for both models.

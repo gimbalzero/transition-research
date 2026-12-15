@@ -170,3 +170,9 @@ is used.
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
 | 83 | The Principle's C_f deficit in mild APG (x 1500–2300) is produced in its solved inner/log layer (y⁺ < 0.2 δ⁺), not in the outer layer | D65 rev 1 redirect | D67 rev 1 (a posteriori, own marches at dx 0.02): inner + log ΔU⁺ is 1.7–2.4× the total ΔU_e⁺ in 8/8 b1n/m13n rows (criterion frozen on b1n/m13n only); the outer, closed to the edge, gives back 0.8–1.0 (b1n/m13n); solved inner l_m 0.56–0.72 of LES | dx 0.02 (only b1n dx-converged); bookkeeping, not causal; does not name which length assumption | **supported** (as an assumption test) |
+
+### D68
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 84 | The scorecard's APG inflow/edge treatment (LES profile extended with right=Ud[-1], over-speed 1.045–1.089 U_e at x 347) does not bias C_f | harness | D67 judge finding 2: solved profiles reach max u/U_e 1.08–1.24 | thin-layer march cannot hold the LES's irrotational over-speed | under test (D68) |
