@@ -6855,3 +6855,97 @@ SEEN:
 - D17a, D17b, D19, D30, D31, D45 and D59;
 - `validation/turbmom_d30_*_energy_integral.log`, `turbmom_jet_profiles.log`;
 - the data READMEs named above.
+
+## D61 (2026-12-15). Can the non-local rapid pressure-strain (shear of opposite sign within a correlation length) order the free-shear stress per energy a1? Status: PREDICTION P-D61 committed before the screen (§7). Research session `claude/principle-jets-derivation`.
+
+### 1. Question, and the wake a1 source (coordinator's request)
+
+**Hypothesis (coordinator).** At P = ε every flow is locally simple shear. So the measured differences in a1 = |uv|/k
+(spatial jets 0.26–0.29, mixing layers 0.33–0.35, wake about 0.38) must be non-local. The rapid pressure solves a
+Poisson equation sourced by U′ over the whole layer. In jets and wakes, shear of the opposite sign lies across the
+axis within a correlation length; the mixing layer has one sign.
+
+Prior art: stored on main (aa31e5a, N2). Eisfeld gives a1 at P = ε of 0.29 (plane jet), 0.26 (round jet) and
+0.33–0.35 (mixing layer). The round jet has higher v²/k with lower a1.
+
+**Source of the wake's 0.38** (D30 `validation/turbmom_d30_wake_energy_integral.py`, lines 71–78):
+- uv is the exact momentum identity β η f on a Gaussian profile;
+- k is from the digitised normal stresses of Moser, Rogers & Ewing 1998, fig. 5 (`data/plane_wake_moser1998/fig5_normal_stresses.csv`);
+- so a1 is a ratio of an identity to a digitised figure, not a measured uv/k.
+
+Direct readings give lower values:
+- Weygandt & Mehta (`stations_turb.dat`): k from the component peaks is an upper bound on k at the stress peak,
+  which gives a1 ≥ 0.31–0.33 at x/θ 436–722;
+- Wygnanski et al. 1986 (`data/free_shear_r85/wygnanski1986_readings.json`): uv peak 0.046–0.053 with
+  k = (1.1–1.4) u′²_max gives a1 ≈ 0.20–0.30.
+
+So the wake's a1 is 0.2–0.38 across sources; it is not established as the highest.
+
+### 2. Equations (rapid part only)
+
+- Homogeneous in x and z, mean U(y): ∇²p_r = −2 U′(y) ∂v/∂x.
+- For a Fourier mode (k_x, k_z) with K = |k|: p̂_r(y) = ∫ (e^{−K|y−y′|}/K) i k_x U′(y′) v̂(y′) dy′.
+- The rapid pressure-strain at y is therefore driven by U′ averaged over y′. The weight is the Green's function times
+  the two-point correlation of v, and its width is set by the shorter of 1/K and the correlation length L.
+
+**Closure assumptions (ledger #74–#76).**
+
+| ID | Statement | Why |
+|---|---|---|
+| A74 | The combined weight is e^{−\|y−y′\|/L}, with L = L_k = k^{3/2}/ε, the energy-containing scale (Λ/C_D from D30) | the coordinator's choice of correlation length |
+| A75 | Launder–Reece–Rodi / Isotropization-of-production (IP) form with a non-local rate: Π^r_12 = −C₂ P_12^eff, P_12^eff = −v² U′_eff, U′_eff = ρ U′, ρ(y) = ∫U′(y′) e^{−\|y−y′\|/L} dy′ / (U′(y) ∫ e^{−\|y−y′\|/L} dy′), C₂ = 0.6 | the standard rapid model, made non-local |
+| A76 | The round jet is taken along a diameter, with U′ odd through the axis | a 1-D stand-in for the axisymmetric kernel |
+
+### 3. Derived result (paper)
+
+In local equilibrium of the uv budget, with slow term C₁(ε/k)uv:
+
+    C₁ (ε/k)|uv| = (1 − C₂ρ) v² |U′|.
+
+Using P = a1 k|U′|:
+
+    a1² = (1 − C₂ρ)(v²/k)(P/ε)/C₁.
+
+So at fixed v²/k and P = ε, a1 ∝ √(1 − C₂ρ).
+- ρ = 1 in simple shear and in the mixing layer (a single sign of U′, ρ ≤ 1 only from the decay of |U′| toward the
+  edges).
+- ρ < 1 near an axis with opposite-signed shear.
+
+**Sign of the effect.** Opposite-signed shear nearby lowers the rapid pressure-strain. That raises net production of
+uv and so raises a1. The hypothesis therefore predicts that layers with an axis carry *more* stress per energy than
+the mixing layer.
+
+### 4. Prediction P-D61 (blind with respect to ρ; the measured a1 values are SEEN, §1)
+
+Distances from the stress peak to the axis, in units of L = L_k (D30 Λ/C_D, in y½):
+- plane jet: d = 0.75, L = 1.73, d/L 0.43;
+- round jet: d ≈ 0.65, L = 1.40, d/L 0.46;
+- wake: d = 0.85, L = 1.01–1.20, d/L 0.71–0.84.
+
+A smaller d/L means more opposite-signed shear inside the kernel, a smaller ρ and a larger a1.
+
+**Predicted ordering of a1:**
+
+    mixing layer < wake < round jet ≈ plane jet
+
+with jets/mixing layer a1 ratios of 1.1–1.3 (from √((1 − 0.6ρ)/0.4) with ρ 0.5–0.8).
+
+**Measured ordering (SEEN):** round jet 0.26 < plane jet 0.28–0.29 < mixing layer 0.33–0.35, with the wake 0.2–0.38
+(uncertain, §1).
+
+**Pass criterion of the hypothesis.** The computed ρ ordering must give the jets an a1 below the mixing layer's.
+The prediction is that it will not: the hypothesis gives the jets the wrong side of the mixing layer.
+
+**Uncertainties:**
+- prediction uncertainty: A74 (the choice of L) and A76 (the round geometry);
+- measurement spread: a1 is ±0.02 in the jets and mixing layers, and the wake spans 0.2–0.38;
+- numerical error: quadrature only.
+
+### 7. Sketch-lane screen (screen-grade; written before it is run)
+
+`reports/turbmom_ops/sketches/d61_rapid_nonlocal/screen.py`:
+- computes ρ at the stress peak on the sech² plane jet, the HCG round jet (along a diameter), the Gaussian wake and
+  the erf mixing layer, with L = L_k from D30, and on a sensitivity grid L × {0.5, 1, 2};
+- prints a1 ∝ √(1 − 0.6ρ) relative to the mixing layer.
+
+**Decisive:** the hypothesis survives only if, at L = L_k, the jets' predicted a1 is below the mixing layer's.

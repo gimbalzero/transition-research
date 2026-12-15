@@ -120,3 +120,11 @@ is used.
 |---|---|---|---|---|---|
 | 72 | The stress length responds to mean vortex stretching as l exp(−C χ̂), χ̂ = (V/r)/(2\|U_r − V_x\|) | Pope 1978 (χ raises dissipation in the ε equation) | — | the mapping from the ε source to a length is assumed | screen (D58, screen-grade): right sign, monotone; round jet in band only for C ≈ 10.5–15.5, fitted on the round jet; plane jet untouched |
 | 73 | C can be set off the round jet | — | no benchmark row other than the round jet has χ ≠ 0 | C is necessarily fitted on the round jet | fails by construction (D58 §3) |
+
+### D61
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 74 | Rapid pressure kernel times v correlation = exp(−\|Δy\|/L), L = L_k | Green's function of the Poisson equation, one correlation length | — | the shape and width are assumed | proposed (D61) |
+| 75 | IP rapid term with non-local strain: Π^r_12 = −C₂(−v² ρ U′) | IP made non-local | — | a scalar ρ in place of the operator | proposed (D61) |
+| 76 | Round jet on a diameter with U′ odd through the axis | 1-D stand-in | — | ignores the azimuthal kernel | proposed (D61) |
