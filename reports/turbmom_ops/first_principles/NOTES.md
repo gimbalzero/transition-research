@@ -1157,3 +1157,141 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   (run_resumable_check.log). a5 smokes (screen-grade; they print no κ, I, P_tot or E) are launched on helpers:
   - n48 on [0.01, 30];
   - n56 on [0.003, 30].
+
+## 05:41 UTC: fp89, the A6″/A6‴ measuring script (code test only; screen-grade, decides nothing)
+- fp89_a6pp_gate.py measures, on one solved state:
+  - A6‴: ∫m^G/∫m per angle;
+  - A6″: Reading A of 9.18 answers item 5, the operator triad (shared T) against the a⁵ closure as solved, per angle;
+  - phase 0: an fp49-type energy residual for one triad, with operator legs and with scalar legs.
+- opmem.operator_memory gains keep= (returns m^G and the reduced propagators). The default path is untouched (keep=None
+  returns before any new line).
+- Code tests on the n32 a‴ smoke state (NR 6, NPSI 4; not a deciding state):
+  - The scalar legs through the τ quadrature reproduce the closure (sn/sc): 1e-4 at TMAX5 20 with NTAU 24.
+  - Energy residual per triad at n32: operator legs 2.1e-3, scalar legs −9.6e-4. Both are of grid size, and neither
+    changes from NTAU 24 to 48 (spatial, as in fp49). To be re-measured at the deciding n.
+  - At TMAX5 20 the n32 response grows without bound (expected: n32 is below the n ≥ 48 the edge needs, fp80). Those
+    A6″ numbers are meaningless.
+- Cost: triad_ops takes 17 ms per τ node at n48 and 61 ms at n80. Phase 2 is about NTAU × the scalar transfer: about
+  40 min per angle at n48 (NTAU 48, NR 96) and about 2.5 h per angle at n80.
+- Memory: memory.transfer_mem caches every mode, about 2 GB per worker at n48 and 5.6 GB at n80. fp89 empties its own
+  cache node by node. The a⁵ frozen runs at n80 will need this fix in transfer_mem, behind no option change, with
+  bit-identical output to be shown.
+- 05:41 UTC: transfer_mem now frees the modes of earlier quadrature nodes. The arithmetic is unchanged: N and Γ are
+  bit-identical to the old code (np.array_equal) at θ = 0 and 0.7 on the n32 smoke state. Peak memory per worker is now
+  O(1) modes instead of all of them (about 5.6 GB at n80 before).
+
+## 05:42 UTC: A6‴ screen (fp81 WEIGHT=P, n48 s4000, helper "alt" d483b8e; information only, screen-grade)
+- Background: the n32 a‴ smoke interpolated to n48, the same as fp81_a6_gate_resolved_n48_s4000.log. This is not an
+  a⁵ state.
+- m^G, the R-independent response projection (9.17 answers item 3), against m, the R-weighted projection:
+
+  | φ | ∫m^G/∫g | ∫m/∫g | ∫m^G/∫m |
+  |---|---|---|---|
+  | 0 | 1.293 | 1.087 | 1.19 |
+  | 0.39 | 1.311 | 1.109 | 1.18 |
+  | 0.79 | 1.361 | 1.170 | 1.16 |
+  | 1.18 | 1.422 | 1.247 | 1.14 |
+  | π/2 | 1.447 | 1.366 | 1.06 |
+
+  - m^G starts lower (0.971 against 0.984 at τ 0.25) and decays more slowly (half-life 2.9-3.6 against 2.4-3.5).
+  - Bounded: max m^G 1.000, |m^G(20)| ≤ 4.0e-3.
+- Reading, against the threshold of 9.17 answers item 3: on this background the FDT-type identification would be off
+  by 6-19%, above 10% at four of the five distinct angles.
+- If the same holds on the a⁵ state (measured there by fp89 phase 1), a⁵ needs two memories: m for the correlation and
+  m^G for the response. That is a paper change to 9.17 before any freeze. It is not acted on until the a⁵ state is in.
+
+## 06:02 UTC: fp90, the three-weight energy identity (9.19 answers item 2; the check the judge said was owed)
+- Setup: Q = m R, G = m^G P with m^G = m^0.7 (so Q ≠ G R). One triad, six ordered rates, 48 physical τ nodes. Each
+  response component is switched on alone, then all together. The background is the n32 a‴ smoke, interpolated to the
+  grid as in fp81.
+- Residual / scale for k-, p- and q-response and for all three together:
+  - n32: −1.0e-3, +7.2e-4, +6.0e-5, −9.7e-4;
+  - n48: +9.5e-4, +1.4e-3, +1.5e-3, +4.0e-3;
+  - n64: +4.1e-4, +7.4e-4, +5.6e-4, +1.7e-3.
+- The single-memory closure (GAM 1) gives the same numbers to two digits: n48 total +4.1e-3, n64 +1.7e-3 (logs _gam1).
+- Reading: each component conserves energy to the closure's existing spatial residual, which falls from n48 to n64. The
+  three-weight assignment adds no error of its own. The judge's owed numerical check is done.
+- The grid residual itself (about 2e-3 at n64) belongs to the wall closure, single or two memories alike. It is named
+  here and not chased now.
+
+## 06:04 UTC: a⁶ code (9.19 two memories) behind MEMFORM=operator2; built ahead, not run on a deciding grid
+- New code:
+  - memory.transfer_mem2: three triad weights θ_k (noise) and θ_y (damping, response at y);
+  - fp67 MEMFORM=operator2: m and m^G from one propagator, the m^G table in the run, checkpoint and state files, prints
+    for m^G validity and ∫m^G/∫m, θ_k minimum at the transfer nodes;
+  - opmem.theta_min with mGtab=.
+- Checks:
+  - transfer_mem2 with m^G = m equals transfer_mem to 4e-16 (θ = 0, 0.7, n32);
+  - the a⁗ and a⁵ paths are bit-identical to commit 5671bed: fp67 n24, 2 its, every npz key array_equal;
+  - a⁶ n24 smoke (TMAX5 4, NSTEP5 100): iteration 0 bounded (max m, m^G 1.000; ∫m^G/∫m 1.035-1.067; θ_k min +7e-4);
+    iteration 1 unbounded (m^G 46) and θ_k < 0, so it would be flagged INVALID. n24 is below the n ≥ 48 the edge needs
+    (fp80), the same as the a⁵ n24 test. Decides nothing.
+- a⁶ runs only if A6‴ > 10% on the a⁵ state (9.19 plan).
+
+## 06:05 UTC: step 5′ decided (DERIV 9.12 step 5′ READING)
+- n80 against n64 agrees within 1.1% at every angle, so n80 decides.
+- r − 1 = 0.13-0.39 on n80, beyond 10% at every angle. Branch "bounded and beyond 10%": A6 goes to paper, and a⁗ is
+  not frozen.
+- The a⁵ (and a⁶) deciding grid is n80.
+- Cost at n80: triad_ops takes 61 ms per call (fp89 note); transfer_mem now frees modes, about 0.5 GB per worker
+  instead of 5.6.
+
+## 06:06 UTC: a⁵ smokes interim (helpers, n48 and n56@0.003; screen-grade), audit item 8, a⁵ n64 launch
+- a⁵ n48 smoke (helper fine2, 5 its) and n56@0.003 (helper cs0195, 3 its):
+  - bounded, max m ≤ 1.0067;
+  - θ_min (S1 nodes) +7.7e-4 and +2.4e-4;
+  - dr falling from 0.36 to 0.065.
+  - **Flag against a⁵ rule 1: |m(TMAX5 = 20)| = 1.4-1.5e-2, above 1e-2.** The a⁵ memory is longer (∫m 3.6-5.7) than
+    the a‴ g, so TMAX5 = 20 is too short for a⁵. The window must grow (TMAX5 40, NSTEP5 2000, the same step 0.02) before
+    any a⁵ freeze. This is an amendment to 9.17 answers item 4, owed with the freeze entry.
+- Audit item 8 (fp87, a⁗ n32 against n48, both converged smokes): the max shape difference is 0.275 at ξ = 8.2, a
+  DEFECT against the 0.02 rule.
+  - This fits n32 being under-resolved (fp80; step 5′ decided n80).
+  - The difference sits in the outer window, not at the edge, so shape convergence has to be shown at n48 against
+    n64/n80 on the rival that is frozen. fp87 takes any two states.
+- Launched locally through the launcher: a⁵ smoke n64, TMAX5 40, NSTEP5 2000, settings as helper fine2 otherwise,
+  log fp67_smoke_a5_n64_t40.log. It gives the tail at a longer window and the n48→n64 shape (item 8) on a⁵.
+- tools/run_resumable.sh: the provenance env list now includes MEMFORM, TMAX5, NSTEP5, LIFTUP, WEIGHT, NTAU, ANGLES,
+  XMAX and others. The a⁵ helper logs lack MEMFORM in their first line; their outputs ("operator memory") show it was
+  set.
+- 06:35 UTC: a⁵ n64 at TMAX5 40 (local; resumed from its checkpoint after a container restart, launcher "resume").
+  - Iteration 1: |m(40)| ≤ 5.1e-4, within the 1e-2 rule. The tail flag of the TMAX5 = 20 smokes is gone at the longer
+    window.
+  - max m 1.0011; θ_min +8.3e-4 (S1 nodes) and +8.1e-4 (transfer nodes).
+  - Screen-grade.
+- 06:42 UTC: fp89 handles a⁶ states. A bug was caught by its own sn/sc check on a synthetic a⁶ state (m^G = m^0.7): the
+  damping used G_k† and must use Q_k† = (m_k R_k)†, the correlation leg of k (9.19). The two forms are the same when
+  Q = G R, as in a⁵ and the operator triad. After the fix:
+  - sn/sc is 1e-4 for damping and F on both a⁵ and a⁶ test states;
+  - the scalar-leg energy residual is −9.7e-4, matching fp90.
+
+### 07:10 UTC, 2026-12-15: a⁵ smokes, interim reading (screen-grade, no κ)
+- n48 at TMAX5 20 (16 its) and at TMAX5 40 (10 its) give the same dr and T/noise to three digits at every
+  iteration: the memory tail beyond τ = 20 does not move the iteration. TMAX5 40 is kept because the tail rule
+  |m(TMAX5)| ≤ 1e-2 needs it, not because the answer depends on it.
+- T/noise starts at +0.04 to +0.07 and falls to within ±0.005 by it 9-15 on every grid seen (n48, n56@0.003): the
+  energy rule [−0.05, 0.01] is met near convergence, not at the start.
+- Watch: n48 TMAX5 20 has dr 7.0e-3, 6.5e-3, 6.7e-3 at its 13-15. If dr stalls above 1e-3 the run is not valid by
+  rule 1; no change of rule is made after the fact.
+- Cost: n80 takes about 23 min per iteration on 4 cores (n64 13-25 min, n48 6 min). A converged n80 run is of the
+  order of 10 h, so the seven-run frozen table needs helpers or more cores.
+
+### 08:30 UTC, 2026-12-15: check-in (screen-grade, no κ)
+- a⁵ n48 TMAX5 20 (helper fine2): dr 1.96e-4 at it 30; the plateau near 7e-3 at its 13-19 was passed, no stall.
+  T/noise −0.010, inside [−0.05, 0.01].
+- a⁵ n48 TMAX5 40 it 19 dr 6.4e-3; n56@0.003 it 20 dr 4.2e-3; n80 it 3 dr 0.108; n64 (local) it 5 dr 0.057, resumed
+  twice by the launcher after restarts.
+- a⁗ n56@0.003 converged (59 its, helper branch claude/frozen-run-ximax60 at 8c45dda); that helper now runs the first
+  a⁶ smoke (MEMFORM=operator2, n48, TMAX5 40) as a hedge for gate G1.
+- Baseline: verification merged; Result 113 (fixes and re-scoring) frozen at b2a3b96 after two GATEs
+  (judge/R113_gate_1.md FAIL, R113_gate_2.md PASS WITH CONDITIONS C1-C8, adopted verbatim); the helper is implementing.
+
+### 09:16 UTC, 2026-12-15: hand-over of the n64 run; fp89 on the converged a⁵ n48 state (screen)
+- The local container restarts about every 45 min and the n64 a⁵ run stayed at it 5 between check-ins: stopped here
+  and handed to the helper on branch claude/frozen-run-fine2 (OUT smoke_a5_n64_t40h), whose n48 TMAX5 20 run is
+  converged (dr 4e-5 at it 36; state copied to states_a6/smoke_a5_n48_run.npz).
+- Local job now, restart-safe by per-angle checkpoints: fp89 on that n48 state (TMAX5 40, NSTEP5 2000), the sizes of
+  A6‴ (phase 1) and A6″ (phase 2). Screen only: the deciding grid for gates G1 and G2 is n80. Relaunch line:
+  STATE=states_a6/smoke_a5_n48_run.npz TMAX5=40 NSTEP5=2000 NWORK=4 CKPTDIR=states_a6/fp89_ckpt_a5n48
+  ../../../tools/run_resumable.sh fp89_a5_n48 fp89_a5_n48.log 'states_a6/fp89_ckpt_a5n48/*.npz' --
+  ../../../.venv/bin/python fp89_a6pp_gate.py

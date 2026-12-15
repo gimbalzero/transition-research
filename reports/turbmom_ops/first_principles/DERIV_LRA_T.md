@@ -1627,3 +1627,269 @@ the two differ.**
 - The a⁗ path of fp67 is unchanged.
 - At n24, iteration 0 is bounded (θ_min > 0). At iteration 1, m grows to 3.6e7. This grid is below the n ≥ 48 the edge
   needs (fp80), so it decides nothing. It is the case rule 4 now covers.
+
+### 9.18 The operator triad: conservation and realisability (paper; 2026-12-15 05:29 UTC; answers 9.17 finding 5, part)
+**Setting.** A6″'s fuller version keeps the operator memory in the triad. For each member m of a triad (k, p, q),
+Q_m(τ) = G_m(τ) R_m with G_m(τ) the Lagrangian response operator. A scalar m_m(τ) is no longer used. The one-time
+(Markovianised) form of 9.2 is kept.
+
+**Conservation per triad [EXACT, if implemented as stated].** All three members' rates come from one equal-time third
+moment of the triad:
+
+    T_kpq = ∫_0^∞ dτ [ G_k(τ) ⊗ Q_p(τ) ⊗ Q_q(τ) + Q_k(τ) ⊗ G_p(τ) ⊗ Q_q(τ) + Q_k(τ) ⊗ Q_p(τ) ⊗ G_q(τ) ]
+- Each member's dE/dt is the contraction of the same T_kpq with the vertex.
+- The vertex sums to zero over the three members (Euler's detailed conservation, the fp49 identity).
+- So energy is conserved per triad, for any operators G_m.
+- What the scalar θ did in 9.2, the shared tensor T now does. An implementation that builds each member's term with
+  its own memory, and not from the shared T, loses this. The A6″ test code must use the shared-T form, and its energy
+  test (fp49 type) is part of the test.
+
+**Realisability [NOT guaranteed].**
+- The damping terms stay linear in R_k: A_k R_k with A_k = ∫ M(τ) G_k(τ) dτ. So the Lyapunov form A R + R A^+ + F
+  survives.
+- The noise is F_k = ∫ dτ G_k(τ) NN(Q_p, Q_q) + h.c. This is Hermitian but not positive semidefinite in general,
+  because G_k(τ) multiplies a positive operator from one side only. This is the EDQNM-with-waves loss of realisability
+  (BKO93). With a scalar memory, F = θ·NN ≥ 0 held automatically.
+- The fuller version therefore keeps conservation and loses the guarantee of F ≥ 0.
+
+**Consequences for the A6″ gate (9.17 answers, item 5).**
+- The gate is a size measurement. It compares the scalar-m N and Γ with the shared-T operator N and Γ on a solved a⁵
+  state.
+- It also reports the min eigenvalue of the operator F (W-weighted) at each angle, as information.
+- If A6″ exceeds 10%, the next rival cannot be the plain operator triad. It must be a realisable operator construction:
+  BKO93's realisable Markovian closure (RMC), whose Θ is built so that F ≥ 0, or the two-time system. Which one is a
+  paper question for then.
+
+**Cost note.** By similarity, G_m(τ) = G(φ_m; |m|τ). So one operator table per table angle on the τ grid suffices:
+8 × (NSTEP5 + 1) reduced matrices of size 2n. At n48 that is about 1.2 GB in complex128.
+
+**9.18 answers (05:32 UTC; judge/lra_t_9_18.md, UNSOUND). The "Realisability" paragraph and the consequences above are
+withdrawn and replaced by the following.**
+1. **Damping (findings 1-2).** With operator memories, the k-leg of the damping enters through
+   Q_k(τ)† = R_k G_k(τ)†. The damping is Σ_t Γ_t R_k G_k(t)† + h.c., the YIK cross form.
+   - It is not A_k R_k, and the Lyapunov form does not survive.
+   - It collapses to θΓR only under A6 (G_k = g P_k).
+   - 9.0 and fp58 already showed growing directions in this form.
+
+   So the operator triad, kept one-time, loses two guarantees: the Lyapunov structure of the damping, and F ≥ 0.
+   F ≥ 0 alone would not restore R ≥ 0.
+2. **F (findings 3-4).** F is Hermitian and not PSD in general, from two sources:
+   - G_k acts from one side;
+   - with operator memories, NN(Q_p(τ), Q_q(τ)) is a two-time vertex correlation, neither PSD nor Hermitian at each τ.
+
+   The scalar case has F = θ·NN ≥ 0 only for θ ≥ 0, which a⁵ checks at every iteration.
+3. **Conservation (findings 5-6).**
+   - Exact in the continuum for any shared T.
+   - On the wall grid it is a resolution-dependent property: fp49 already tests it with random τ-dependent operator
+     tables, with residuals −2.7e-3 (n24), 1.6e-5 (n32) and −1.1e-6 (n40).
+   - T is shared only if the three members use the same τ quadrature. With per-angle tables read at |m|τ, the A6″
+     test code builds each triad's legs on one τ grid, interpolating every member's table there, and reports its own
+     fp49-type residual.
+4. **Role of the operator triad.** It is a measuring device for the size of A6″, not a candidate closure. If A6″
+   exceeds 10%, the next rival must restore both the Lyapunov structure and F ≥ 0. The candidates are the two-time
+   system itself, or a realisable operator Markovian construction (BKO93 RMC, attribution to be read before use).
+   Nothing is chosen now.
+5. **Gate metric (finding 7).** Reading A: the terms as they act on R. For each table angle, the relative W-weighted
+   Frobenius differences
+   - damp_op = Σ_t (Γ_t R G_t† + h.c.) against damp_sc = θΓR + h.c.;
+   - F_op against F_sc.
+
+   Threshold 10% for each, at every angle.
+6. **Cost (finding 8).** With NSTEP5 = 1000, the tables hold 8 × 1001 reduced matrices of size 2n = 96 at n48: about
+   1.2 GB in complex128.
+
+### 9.19 Two scalar memories, for correlation and response (paper; 2026-12-15 05:55 UTC; not frozen; answers 9.17 item 3 in advance)
+**Why.** The A6‴ screen (NOTES, fp81 WEIGHT=P, n48 a‴ background, information only) puts m^G/m at 1.06-1.19. a⁵ uses one
+memory m (R-weighted) for both the correlation legs Q and the response legs G. If the a⁵ state shows the same gap above
+10%, a⁵ carries two memories (9.17 answers item 3). This entry works out, before that measurement, what the two-memory
+form keeps.
+
+**Setting.**
+- Correlation legs: Q_m(τ) ≈ m_m(τ) R_m, with m the R-weighted projection of 9.17.
+- Response legs: G_m(τ) ≈ m^G_m(τ) P_m, with m^G_m = Re tr(W D_τ G_m(τ) P_m)/tr(W P_m), the R-independent projection of
+  9.17 answers item 3.
+- Both come from the same propagator, which opmem.operator_memory already computes (keep=).
+- S1 keeps m: its legs are displacement correlations (C = G(τ)R^T in 9.9), so they are correlation legs.
+
+**The three triad weights [EXACT given the two projections].** The shared third moment of 9.18 is
+T = ∫ [G_k⊗Q_p⊗Q_q + Q_k⊗G_p⊗Q_q + Q_k⊗Q_p⊗G_q] dτ. With the scalar legs it becomes three numbers, each multiplying a
+fixed tensor:
+- θ_k = ∫ m^G_k m_p m_q (on R_p⊗R_q, response at k);
+- θ_p = ∫ m_k m^G_p m_q;
+- θ_q = ∫ m_k m_p m^G_q;
+
+where the legs are read at |m|τ, as in 9.17. In the code's terms (transfer.py docstring):
+- the noise into k (G_k† on NN(Q_p, Q_q)) carries θ_k;
+- the damping of k through the q-response (K[Q_p, G_q P_q] Q_k†) carries θ_q;
+- the damping through the p-response (the other order) carries θ_p.
+
+**Conservation per triad [EXACT].** Each θ multiplies one component of the shared T. The k-damping through q and the
+q-noise use the same component, with the same θ_q. The detailed conservation of the vertex (fp49, which holds for
+arbitrary tables) then gives zero per triad. With m^G = m the three weights coincide and a⁵ is recovered.
+
+**Realisability [as a⁗/a⁵, with three conditions].**
+- The noise into k is θ_k NN(R_p, R_q) with NN ≥ 0, so F ≥ 0 if θ_k ≥ 0.
+- The damping is θ_q Γ(R_p, P_q) R_k, still of the form A R. So the Lyapunov structure survives, unlike in the operator
+  triad (9.18 answers item 1).
+- Conditions: θ_k, θ_p, θ_q ≥ 0 at every S1 node and angle (checked at every iteration, as θ_min in a⁵), and B stable.
+
+**What it still leaves out.**
+- A6″ (the shape of G and Q beyond their scalar amplitudes) is still measured by fp89 against the operator triad.
+- The weight choice for m^G (P, R-independent) is a choice. Alternatives are the noise NN or the damping-side Γ. Its
+  size is part of A6″: fp89's op/sc difference covers it once sc uses the two-memory weights.
+
+**Prior art to check before use (not read):**
+- the non-FDT Markovian closures with separate response and correlation times (the realizable Markovian closure of
+  Bowman, Krommes and Ottaviani 1993, for one);
+- the test-field model.
+
+**Plan (only if A6‴ > 10% on the a⁵ state, fp89 phase 1).**
+1. Judge (DERIVATION) on this entry.
+2. Code behind an option: MEMFORM=operator2 in fp67, with an m^G table next to m, three θ in a transfer_mem variant,
+   and the default and a⁵ paths bit-identical.
+3. An fp49-type single-triad residual with the three weights.
+4. Smokes through the launcher, at the grid step 5′ decides.
+5. A6″ by fp89 with the two-memory sc.
+6. Freeze.
+
+**9.19 answers (05:58 UTC; judge/lra_t_9_19.md, SOUND WITH LIMITS). These override the 9.19 text where the two differ.**
+1. **Nodes (finding 1; it also applies to a⁵).** The θ ≥ 0 check now runs on the transfer nodes, the ones the noise
+   uses:
+   - opmem.theta_min takes quad=;
+   - fp67 MEMFORM=operator prints both minima (S1 nodes, transfer nodes).
+
+   a⁵ rule 1 (9.17 answers item 4) now reads "min θ ≥ 0 at the transfer nodes". For 9.19 the check is θ_k, θ_p and
+   θ_q at the transfer nodes. Smokes already running print only the S1 minimum, and they are screening only.
+2. **Conservation (findings 2-3).**
+   - Exact per triad in the continuum. On the wall grid it is resolution dependent, and the τ condition of 9.18
+     answers item 3 applies to both tables.
+   - fp49 tests only Q = G R and only the total. The component-wise identity (trilinear form, any tensor) is a paper
+     result here, and its numerical check (plan item 3) is owed: a single-triad residual per component with Q ≠ G R.
+3. **m^G as a ledger item (finding 4). New assumption A6⁗:** the response legs carry the R-independent projection, the
+   weight P. This is a choice, not derived.
+   - Expected failure: P weights every solenoidal grid direction alike, so m^G can depend on n.
+   - Validity rules as for m: max m^G ≤ 1.01, |m^G(TMAX5)| ≤ 1e-2, and its tail share reported.
+   - Two-grid agreement of ∫m^G within 2% (step 5′ style) before any freeze.
+   - Alternatives if it fails the grid test: the noise-weighted or the damping-weighted projection.
+4. **S1 from m (finding 5).** This is an assumption, not a consequence: inside S1, ∫Q_q ≈ (∫m_q) R_q is the A6″
+   projection applied to another contraction. fp89's op/sc measures A6″ only in the triad, not in S1. Its S1 share is
+   unmeasured and is named as open.
+5. **Conditions (finding 6).** Realisability needs F ≥ 0 and B stable. θ_p and θ_q need to be ≥ 0 only in their role as
+   the noise weights of p and q, which in the frame of p or q is θ_k ≥ 0 again (similarity). So the check is θ_k ≥ 0
+   at the transfer nodes in each frame.
+6. **Prior art** (prior_art_reports/lra_t_twomem_before.md, N1). Three leg-specific triad times are the multiple-rate
+   Markovian closure of Hammett & Bowman 2002 (eqs. 55, 59-69). Before any code, HB02 eqs. 55a-c are checked against
+   the weight assignment here. The new parts are the tabulated operator-projected memories and the wall setting.
+
+**9.12 step 5′ READING (06:05 UTC; rule item 4, written before the runs; logs fp81_a6_gate_resolved_n{48,64,80}_s4000.log
+and _n64_s8000.log).**
+- (a) Evaluable in every run. Max m ≤ 1.0022 and |m(20)| ≤ 2.65e-3 (n80), within the limits 1.01 and 1e-2.
+- (c) n64 against n48 failed: 3.0%, 2.7%, 2.1%, 1.1%, 1.0% at φ = 0, π/8, π/4, 3π/8, π/2. The step check (n64, 4000
+  against 8000) agrees exactly.
+- (e) n80 against n64: |r₈₀/r₆₄ − 1| = 1.07%, 0.97%, 0.75%, 0.56%, 0.58%, all ≤ 2%. **n80 decides.**
+- Verdict on n80: r = ∫m/∫g = 1.132, 1.150, 1.203, 1.268, 1.387 at φ = 0 … π/2, so |r − 1| = 0.13-0.39 > 0.10 at every
+  angle.
+- **Branch: "bounded and beyond 10%". A6 goes to paper.** The scalar memory is measured to be insufficient on a refined,
+  bounded edge. a⁗ is not frozen.
+- Scope (9.17 answers item 8):
+  - The background is the n32 a‴ smoke interpolated to each grid, with its g re-solved there.
+  - It is a statement about A6 at that background, not at an a⁵ state.
+  - The direction is the same at every angle and every grid: the operator memory is longer than g.
+- Consequence for a⁵ (9.17 answers item 4): its deciding grid is n80. No a⁵ number is read from a coarser grid; the n48
+  smokes are screening only.
+
+### 9.20 Prediction for rival a⁵ or a⁶: DRAFT (2026-12-15 06:38 UTC; not frozen; κ, I, P_tot and E of no a⁵ or a⁶ state evaluated)
+**Purpose.** This collects in one place every amendment made tonight, so that the freeze can be judged as one entry
+once the n80 smokes are in. Nothing here is frozen. It becomes the frozen entry only after:
+1. the gates below are read;
+2. the verdict script is committed;
+3. the judge (DERIVATION) accepts it.
+
+**Which rival is frozen: a rule fixed now, before any gate is read.**
+- **Gate G1 (A6‴, 9.17 answers item 3).** fp89 phase 1 on the n80 a⁵ smoke state (TMAX5 40):
+  - if |∫m^G/∫m − 1| ≤ 0.10 at every table angle, the rival is a⁵;
+  - otherwise it is a⁶ (9.19 with its answers). a⁶ then needs its own n80 smoke, its m^G must pass the two-grid check
+    of 9.19 answers item 3 (n64 against n80, ∫m^G within 2%), and A6⁗ (the P weight) enters the ledger.
+- **Gate G2 (A6″, 9.18 answers item 5).** fp89 phase 2 (Reading A) on the chosen rival's n80 state:
+  - relative W-Frobenius differences of damp + damp† and of F, operator triad against the closure, ≤ 10% at every
+    angle, or the rival is not frozen;
+  - the next rival is then the two-time system or a realisable operator Markovian closure (9.18 answers item 4).
+  - For a⁶, fp89's sc path must use transfer_mem2; that code is owed.
+- **Gate G3 (shape, audit item 8).** fp87 on the chosen rival's n64 and n80 smoke states: max normalised shape
+  difference ≤ 0.02, or not frozen.
+- **Gate G4 (window, audit item 7).** fp73's ρ_W on the n80 state is reported (information, as 9.11 W row).
+- The gates print no κ, I, P_tot or E.
+
+**What is solved.**
+- As 9.16 (a⁗):
+  - SBP4 zero-flux A7;
+  - Galerkin L;
+  - shear weight (SHEAR=1).
+- In place of g: the operator memory m of 9.17 (a⁵), or m and m^G of 9.19 (a⁶), with one response per outer iteration.
+- Code: fp67_a6m_solve.py MEMFORM=operator (a⁵) or operator2 (a⁶).
+- κ = sqrt(I_window + I_A7) by fp63_kappa.py, unchanged.
+
+**Settings (amended tonight).**
+- Deciding grid n80 (step 5′ READING), window [0.01, 30].
+- TMAX5 40, NSTEP5 2000 (step 0.02). TMAX5 20 broke the tail rule at n48: |m(20)| ≈ 1.5e-2. At TMAX5 40, n64 gives
+  5e-4.
+- NR 96, NPSI 8, NT 8, AAM 6, relax 1.0, C_s 0.256.
+- Numerical error: δ = |κ(n80) − κ(n64)|, both at the settings above. Valid only if δ/κ ≤ 2%.
+
+**Validity (rule 1).** At every outer iteration and at the stop:
+- max m ≤ 1.01 and |m(TMAX5)| ≤ 1e-2 at every angle; the same for m^G in a⁶;
+- min θ ≥ 0 at the transfer nodes (θ_k in a⁶), per 9.19 answers item 1;
+- the tail share of ∫m reported.
+
+At the stop:
+- dr < 1e-3 (stop at dr < 1e-5 or 80 iterations), and the table change < 1e-3;
+- B stable;
+- min weighted eigenvalue ≥ −1e-8 of the largest;
+- T/noise in [−5%, +1%].
+
+**Runs** (each through tools/run_resumable.sh, on its own helper; command copied from the frozen entry, never retyped).
+The cell spacing h = ln(3000)/79 is kept fixed, so a wider window gets more nodes.
+
+| tag | n | window | C_s | role |
+|---|---|---|---|---|
+| fine | 80 | [0.01, 30] | 0.256 | deciding run |
+| coarse | 64 | [0.01, 30] | 0.256 | δ |
+| cs0195 | 80 | [0.01, 30] | 0.195 | A7 constant (rule 3) |
+| cs015 | 80 | [0.01, 30] | 0.15 | A7 constant (rule 3) |
+| ximin003 | 92 | [0.003, 30] | 0.256 | W, lower edge (rule 4) |
+| ximax60 | 87 | [0.01, 60] | 0.256 | W, upper edge (rule 4) |
+| alt | 80 | [0.01, 30] | 0.256 | ALT=1 start, uniqueness (9.6) |
+
+- The verdict script, fp91_verdict_a5.py, is committed before any κ is evaluated.
+- Band: κ in [0.37, 0.43], as 9.6.
+
+**Ledger.**
+- A1, A2′: as 8.9.
+- A6″: scalar projection, size from G2.
+- A6‴: FDT identification (a⁵ only), size from G1.
+- A6⁗: m^G weight (a⁶ only).
+- S1 from m (9.19 answers item 4): unmeasured.
+- A7: C_s calibrated, rule 3.
+- A7′: measured +0.5-2.3% (9.15).
+- W: G4 and rule 4.
+
+**Prediction (paper; no κ of any a⁵/a⁶ state seen).**
+- No point forecast. The memory is longer than g by 13-39% (step 5′), which strengthens both N and Γ. The paper gives
+  no sign for κ (9.17 answers item 9). The one κ seen nearby is the a‴ smoke (0.34, sketch, 9.13), below the band.
+- Prior:
+  - FAIL low 45%;
+  - PASS 25%;
+  - FAIL high 15%;
+  - invalid or unconverged 15%.
+
+**SEEN.**
+- Everything listed in 9.11 and 9.13.
+- The a⁵ smoke logs (n24 option tests; n48, n56@0.003, n64 and n80 smokes), which show dr, m statistics, θ_min,
+  T/noise and sink/noise.
+- The A6‴ screen on the a‴ background.
+- fp90 and fp89 code tests.
+
+**Label.** Blind in κ. Not blind in the smoke dynamics.
+
+**Cost.** At n80 one a⁵ iteration is about 15-25 min on 4 workers, and 7 runs × about 40 iterations is about 70-120
+worker-hours. The helpers run in parallel; a larger machine would shorten this.

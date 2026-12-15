@@ -1,0 +1,1 @@
+commit bba0223; cmd: ../../../.venv/bin/python fp89_a6pp_gate.py; env: CKPTDIR=states_a6/fp89_ckpt_a5n48 NSTEP5=2000 NWORK=4 OMP_NUM_THREADS=1 STATE=states_a6/smoke_a5_n48_run.npz TMAX5=40 
