@@ -1032,3 +1032,11 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   - S1(∞): the positive eigenvalues (+12, +6 at θ = 0; +9, +7 at π/2) also peak at ξ = 0.01-0.013, and are smooth. The interior S1 directions damp or are near-neutral.
   - Reading: the ill-posedness of the fuller A6 version is an edge effect of the window W, at the cut where the local shear is 1/ξ_min. It is not interior physics and not the grid scale. Its rate diverges as ξ_min → 0, which is the A1 regime of 8.10 (Sτ ≫ 1 at the bottom of the table).
   - DERIV 9.12 records the consequence and the paper plan.
+
+## 2026-12-15 03:16 UTC: A6 gate at the a‴ state: not evaluable; a‴ blocked
+- The judge ruled 9.12 step 3 UNSOUND (judge/lra_t_9_12_step3.md). The clip deletes transient growth, which is what
+  A6 is suspected of dropping, so candidate (c) is withdrawn.
+- The original 9.9 F5 measurement was then run at the a‴ smoke state: fp72 with TMAX = 20, at NSTEP 4000 and 8000.
+  - The operator response diverges at every angle; both steps agree.
+  - Before the divergence (τ ≤ 0.5), m is within 1.3% of g. This is information, not a gate.
+- No well-posed fuller version of A6 exists so far, so a‴ cannot be frozen under the owner's rule. Owner asked.

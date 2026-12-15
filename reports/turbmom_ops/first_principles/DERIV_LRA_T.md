@@ -1118,3 +1118,18 @@ and convergence.
     against 8000. If it is still not converged, the run is reported as not evaluable.
 - Prior: 9.10 diverged at every angle at the a″ state, and a‴ has a longer memory, so the S1(τ) growth acts for
   longer. Not evaluable is the most likely outcome (about 70%).
+
+**Step 3 outcome: F5 at the a‴ smoke state is NOT EVALUABLE (2026-12-15 03:16 UTC).** Logs:
+fp72_operator_memory_diag_a3_n4000.log and _n8000.log.
+- The unclipped operator response grows without bound at every angle and at both τ steps. m turns negative by τ = 1
+  (−0.3 to −8.0) and reaches |m| ~ 1e4 to 5e6 by τ = 2.
+- The two steps agree on the growth: m(2) at φ = 0 is −10880 against −10907, 0.25%.
+- By the reading fixed before the run, the outcome is "not evaluable". The script's last line ("A6 NOT within 10%")
+  is its mechanical printout of an unbounded ratio, not an F5 FAIL.
+- Information only (not a gate, and not to be used as one after the fact): where the response is still bounded,
+  τ ≤ 0.5, m is within 1.3% of g at every angle (0.984-1.000 against 0.985-0.987 at τ = 0.25; 0.946-0.971 against
+  0.952-0.959 at τ = 0.5). At the a″ state the gap was 4-12% at τ = 0.25. With the a‴ memory, the scalar and operator
+  memories agree early, and the operator memory then blows up.
+- **Consequence under the owner's rule (option C).** No well-posed fuller version of A6 exists on this grid at
+  either state. Candidate (a) loses conservation, (b) is ill-posed at the wall, and (c) is biased (withdrawn). So A6
+  cannot be measured, and a‴ cannot be frozen. This is a blocked state, reported to the owner.
