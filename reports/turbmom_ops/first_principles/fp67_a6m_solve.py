@@ -13,6 +13,7 @@ from lra_t.assemble import smooth_projector
 from lra_t.driver import energy, weighted_min_eig
 from lra_t.markov import A6Modes, production_total, subgrid_op, subgrid_op_sbp4, nu_subgrid
 from lra_t.memory import MemTable, s1_contribs, solve_g, S_GRID
+from lra_t.opmem import to_table, theta_min
 from lra_t.quad import alpha_quadrature
 from lra_t.solve import sol_basis_smooth, s1_quadrature
 from scipy.linalg import solve_continuous_lyapunov
@@ -59,6 +60,15 @@ def work(j):
     return S @ X @ S.conj().T, np.linalg.eigvals(B).real.max(), tr, sk, nzt
 
 
+MEMF = os.environ.get("MEMFORM", "scalar")      # "operator": rival a5, operator-projected memory (DERIV 9.17)
+TAU5 = np.linspace(0.0, float(os.environ.get("TMAX5", 20.0)), int(os.environ.get("NSTEP5", 1000)) + 1)
+
+
+def opm(j):
+    from lra_t.opmem import operator_memory
+    return operator_memory(g, ST["r"], ST["nu"], QQ, j, Nt, ST["gtab"], S_GRID, TAU5, sgop, galerkin=LGAL)
+
+
 def ginf(gt):
     """G(phi_q; infinity) / |q| at the S1 nodes (the tau -> infinity time weight)."""
     Gi = np.sum(0.5 * (gt[:, 1:] + gt[:, :-1]) * np.diff(S_GRID), 1); mem = MemTable(Gi[:, None])
@@ -76,7 +86,16 @@ for it in range(it0, its):
     with get_context("fork").Pool(NW) as p:
         ra = p.map(rates, range(Nt))
     A = np.array([o[0] for o in ra]); EA7 = np.array([o[-1] for o in ra]); BS = np.array([o[1] for o in ra]) if SHEAR else None
-    gtab, gits, gdg = solve_g(A, EA7, QQ[0], Nt, g0=gtab, B=BS); ST["gtab"] = gtab
+    if MEMF != "operator" or gtab is None:   # a‴ g (for a5: only the start of the memory table)
+        gtab, gits, gdg = solve_g(A, EA7, QQ[0], Nt, g0=gtab, B=BS); ST["gtab"] = gtab
+    if MEMF == "operator":   # a5 (DERIV 9.17): m from the response built on the previous table, one response per iteration
+        ST["gtab"] = gtab
+        with get_context("fork").Pool(NW) as p:
+            mt = np.array(p.map(opm, range(Nt)))
+        new = np.array([to_table(mt[j], TAU5, S_GRID) for j in range(Nt)])
+        gits, gdg = 0, float(np.abs(new - gtab).max()); gtab = new; ST["gtab"] = gtab
+        print(f"   operator memory: max m {mt.max():.4f}; max |m(TMAX)| {np.abs(mt[:, -1]).max():.1e}; "
+              f"int m per angle {np.round(np.trapezoid(mt, TAU5, axis=1), 3)}; min theta {theta_min(gtab, S_GRID, QQ, Nt):+.2e}", flush=True)
     with get_context("fork").Pool(NW) as p:
         out = p.map(work, range(Nt))
     rn = np.array([o[0] for o in out])
