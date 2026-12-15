@@ -1,3 +1,10 @@
 commit eb2c44ee; cmd: sh -c python3 validation/turbmom_sep_step_kw_l3.py > validation/turbmom_sep_step_kw_l3.log; env: OMP_NUM_THREADS=1 
 start state: step_sa_l3 from /home/user/transition-research/validation/turbmom_sep_ckpt/step_sa_l3.final.pkl (sha256 matches its run record)
   it     0  dvel 8.862e-09  dturb 2.522e+03
+  it   200  dvel 7.162e-04  dturb 1.405e-02
+  it   400  dvel 3.403e-05  dturb 1.978e-04
+  it   600  dvel 9.349e-07  dturb 2.035e-06
+  it   800  dvel 3.249e-08  dturb 8.817e-08
+[step_kw_l3] 906 it in this process chain, 752 s
+final state file sha256 b6c7716bd5274e2e23982350969c80fef1b08ae9a4c654eef49bc4782a822e4f
+DONE exit 0
