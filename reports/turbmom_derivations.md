@@ -7424,7 +7424,7 @@ free-shear-only modification there.
 
 **Assumption A80 (ledger #80).** First-order mapping: needed edge = (needed factor) × (Principle edge) at fixed shape.
 
-## D65 (2026-12-15). Which assumption of the Principle's wall branch breaks under mild APG (x 1500–2300, β ≈ 1–2)? A priori, data only. Status: CAUSE NAMED (data only; prediction committed at 32b5b2fb, before the computation). The broken assumption is the composition min(τ̂^p, 1 − y/Y) of W1 and W2: under APG the edge cap (≤ 1) binds wherever τ̂ > 1, so the Principle's inner and middle length cannot follow the measured rise with the stress. The local reading is supported (error tracks β at r 0.78, x at r 0.00); the inflow-recovery reading is not, at x ≥ 1500. No candidate proposed. Research session `claude/principle-jets-derivation`.
+## D65 (2026-12-15). Which assumption of the Principle's wall branch breaks under mild APG (x 1500–2300, β ≈ 1–2)? A priori, data only. Status: revision 1 (2026-12-15) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D65_derivation.md`). The attribution to #81 is WITHDRAWN, together with its "BROKEN" mark. What stands is narrower: evaluated on the measured state, the Principle's inner and middle l_P/l_m falls 10–29% below its ZPG value, growing with β; the outer is 13–14% long at m18n x 1500–1800; and over these 20 rows the C_f error has no x-trend in x 1500–2300 (r 0.00). The test was not blind (SEEN below). Data only; prediction committed at 32b5b2fb. Research session `claude/principle-jets-derivation`.
 
 ### 1. Question
 
@@ -7507,7 +7507,7 @@ Recovery test over the 20 rows at x ≥ 1500: r(error, x − 347) = +0.00; r(err
   the Principle's outer length is too long, matching L4's measured outer shortening at β 2–3. The two errors
   compensate. At m18n x 2300 the outer excess is gone (0.96) and the deficit returns (−5.6), as the reading requires.
   This explains the non-monotone dependence on β.
-- **Named broken assumption (ledger #81):** the composition min(τ̂^p, 1 − y/Y). Under APG it blocks the stress
+- **[Withdrawn in revision 1]** Named broken assumption (ledger #81): the composition min(τ̂^p, 1 − y/Y). Under APG it blocks the stress
   factor W2 wherever τ̂ > 1, and leaves the outer edge cap W1 unshortened. Two errors of opposite sign, inner/middle
   too short and outer too long at high β, sum to the observed C_f pattern.
 - At mild APG, τ̂^p in the inner/middle layer, about 1.1–1.3 for τ̂ 1.2–1.5, is of the size of the missing 12–16%. That
@@ -7519,7 +7519,32 @@ Recovery test over the 20 rows at x ≥ 1500: r(error, x − 347) = +0.00; r(err
 - The x = 600 rows (every model fails) are outside this test.
 - l_m is excluded above η 0.7.
 
-## D66 (2026-12-15). A wall-branch form that lets the length follow τ̂ where τ̂ > 1: exact bit-identity where τ̂ ≤ 1, and what it does to the outer layer under strong APG. Status: PAPER, with an a-priori data evaluation. No solver; no screen (the judge is reviewing D65). Research session `claude/principle-jets-derivation`.
+### 6. Revision 1 (judge report 1, UNSOUND): what is withdrawn, and why
+
+- **#81 is not isolated.** The cap binds in ZPG as well: in all three regions τ̂^p is never below 1 − η/c, in ZPG
+  exactly as in APG. So dividing by R_ZPG cancels the min composition. Inside the rule only D responds to APG. The
+  inner shortfall is equally consistent with a fixed κ, u_τ scaling, the cap shape or a missing stress factor. The
+  attribution to #81 and its "BROKEN" ledger mark are withdrawn.
+- **The frozen map was overridden.** P1 had frozen "inner → W3 (damping)". The inner region departs most, which under
+  that map names W3, not W1/W2. The text did not declare the switch.
+- **Causal direction.** Across the 20 rows, C_f error against R/R_ZPG gives r = −0.76 (inner) and −0.54 (middle). A
+  shorter a-priori inner length goes with a *better* C_f. The compensation story is contradicted at m18n x 2105:
+  outer 0.999, inner 0.739, C_f +0.95. It is withdrawn. So is the claim that the inner shortfall causes the deficit.
+- **Scope of "local".** It means only: no x-trend of the C_f error over x 1500–2300 (r 0.00; within cases r(error, x)
+  0.00 and r(error, β) 0.54; across rows x and β correlate at −0.48). Pressure-gradient history is not tested.
+- **No uncertainty on R.** No LES spread and no DNS-against-LES bias were attached. The mild-APG outer departures
+  (+0–7%) are within a plausible dataset bias.
+
+**SEEN (revision 1).** Committed before D65 and covering the same comparison on the same Bobke profiles:
+- `validation/turbmom_apg_damping_apriori_r81.log` (Result 81: the Principle's l_M/l_D 0.71–0.75 at y⁺ 50);
+- Result 73 (APG damping);
+- the edge-cap a-priori check (`edge_cap_apriori`);
+- D40 and D41 (outer length under APG);
+- the diagnostic `bl_family_r113.md` (C_f errors, and the β and H correlations quoted in P3).
+
+D65's P1 was therefore near-certain, and not blind.
+
+## D66 (2026-12-15). A wall-branch form that lets the length follow τ̂ where τ̂ > 1: exact bit-identity where τ̂ ≤ 1, and what it does to the outer layer under strong APG. Status: PAPER, with an a-priori data evaluation (revision 1: its premise, D65's #81 attribution, is withdrawn; form A and its a-priori region ratios stand as a data evaluation of a form, not as a fix of an identified cause). No solver; no screen. Research session `claude/principle-jets-derivation`.
 
 ### 1. The form (no new constant)
 

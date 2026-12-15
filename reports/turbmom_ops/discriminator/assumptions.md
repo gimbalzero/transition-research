@@ -157,10 +157,10 @@ is used.
 
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
-| 81 | Under APG the Principle's wall-branch length min(τ̂^p, 1 − y/Y) follows the measured stress length (the edge cap binds wherever τ̂ > 1) | Result 50's length rule | D65 (data, a priori): inner/middle l_P/l_m falls 10–16% below its ZPG value at β ≈ 1 and 18–29% at β 2–4; outer +13–14% at m18n x 1500–1800; C_f error tracks β (r 0.78), not x (r 0.00) | evaluated on the measured state, not a solution | **BROKEN under APG** (D65) |
+| 81 | Under APG the Principle's wall-branch length min(τ̂^p, 1 − y/Y) follows the measured stress length (the edge cap binds wherever τ̂ > 1) | Result 50's length rule | D65 (data, a priori): inner/middle l_P/l_m falls 10–16% below its ZPG value at β ≈ 1 and 18–29% at β 2–4; outer +13–14% at m18n x 1500–1800; C_f error tracks β (r 0.78), not x (r 0.00) | evaluated on the measured state, not a solution | attribution WITHDRAWN (D65 rev 1, judge UNSOUND): the cap binds in ZPG too, and a-priori length errors anti-correlate with the C_f error (r −0.76); open |
 
 ### D66
 
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
-| 82 | Form A: the stress factor multiplies the ZPG shape where τ̂ > 1, F = max(τ̂,1)^p min(min(τ̂,1)^p, 1 − y/Y) | D65 #81 | a priori (D66): inner fixed (0.95–1.09 of ZPG), middle +9–73%, outer +27–177% | the outer overshoots; Couette–Poiseuille rows with τ̂ > 1 change | paper only |
+| 82 | Form A: the stress factor multiplies the ZPG shape where τ̂ > 1, F = max(τ̂,1)^p min(min(τ̂,1)^p, 1 − y/Y) | D65 #81 (premise withdrawn) | a priori (D66): inner fixed (0.95–1.09 of ZPG), middle +9–73%, outer +27–177% | the outer overshoots; Couette–Poiseuille rows with τ̂ > 1 change | paper only |
