@@ -63,3 +63,8 @@ it 19: dr 4.16e-03 maxRe(B) -6.39e-01 min eig -2.2e-15 T/noise -0.0054 sink/nois
    step AA6; g solve 0 its (change 5e-03); g half-life [2.797 2.929 3.287 3.953 4.753 3.953 3.287 2.929]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.001 0.001 0.001 0.001]
 it 20: dr 4.20e-03 maxRe(B) -6.42e-01 min eig -2.9e-15 T/noise -0.0051 sink/noise -0.0119 [10093s]
    operator memory: max m 1.0036; max |m(TMAX)| 1.5e-02; int m per angle [3.295 3.456 3.98  4.829 5.907 4.829 3.98  3.456]; min theta +2.18e-04
+   step AA6; g solve 0 its (change 2e-03); g half-life [2.797 2.929 3.364 3.953 4.864 3.953 3.364 2.929]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.001 0.001 0.001 0.001]
+it 21: dr 4.09e-03 maxRe(B) -6.40e-01 min eig -2.1e-15 T/noise -0.0053 sink/noise -0.0120 [10571s]
+   operator memory: max m 1.0035; max |m(TMAX)| 1.5e-02; int m per angle [3.307 3.467 3.989 4.833 5.905 4.833 3.989 3.467]; min theta +2.19e-04
+   step AA6; g solve 0 its (change 2e-03); g half-life [2.797 2.929 3.364 3.953 4.864 3.953 3.364 2.929]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.001 0.001 0.001 0.001]
+it 22: dr 3.60e-03 maxRe(B) -6.35e-01 min eig -1.7e-15 T/noise -0.0056 sink/noise -0.0120 [11071s]
