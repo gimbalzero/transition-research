@@ -1797,3 +1797,99 @@ and _n64_s8000.log).**
   - The direction is the same at every angle and every grid: the operator memory is longer than g.
 - Consequence for a⁵ (9.17 answers item 4): its deciding grid is n80. No a⁵ number is read from a coarser grid; the n48
   smokes are screening only.
+
+### 9.20 Prediction for rival a⁵ or a⁶: DRAFT (2026-12-15 06:38 UTC; not frozen; κ, I, P_tot and E of no a⁵ or a⁶ state evaluated)
+**Purpose.** This collects in one place every amendment made tonight, so that the freeze can be judged as one entry
+once the n80 smokes are in. Nothing here is frozen. It becomes the frozen entry only after:
+1. the gates below are read;
+2. the verdict script is committed;
+3. the judge (DERIVATION) accepts it.
+
+**Which rival is frozen: a rule fixed now, before any gate is read.**
+- **Gate G1 (A6‴, 9.17 answers item 3).** fp89 phase 1 on the n80 a⁵ smoke state (TMAX5 40):
+  - if |∫m^G/∫m − 1| ≤ 0.10 at every table angle, the rival is a⁵;
+  - otherwise it is a⁶ (9.19 with its answers). a⁶ then needs its own n80 smoke, its m^G must pass the two-grid check
+    of 9.19 answers item 3 (n64 against n80, ∫m^G within 2%), and A6⁗ (the P weight) enters the ledger.
+- **Gate G2 (A6″, 9.18 answers item 5).** fp89 phase 2 (Reading A) on the chosen rival's n80 state:
+  - relative W-Frobenius differences of damp + damp† and of F, operator triad against the closure, ≤ 10% at every
+    angle, or the rival is not frozen;
+  - the next rival is then the two-time system or a realisable operator Markovian closure (9.18 answers item 4).
+  - For a⁶, fp89's sc path must use transfer_mem2; that code is owed.
+- **Gate G3 (shape, audit item 8).** fp87 on the chosen rival's n64 and n80 smoke states: max normalised shape
+  difference ≤ 0.02, or not frozen.
+- **Gate G4 (window, audit item 7).** fp73's ρ_W on the n80 state is reported (information, as 9.11 W row).
+- The gates print no κ, I, P_tot or E.
+
+**What is solved.**
+- As 9.16 (a⁗):
+  - SBP4 zero-flux A7;
+  - Galerkin L;
+  - shear weight (SHEAR=1).
+- In place of g: the operator memory m of 9.17 (a⁵), or m and m^G of 9.19 (a⁶), with one response per outer iteration.
+- Code: fp67_a6m_solve.py MEMFORM=operator (a⁵) or operator2 (a⁶).
+- κ = sqrt(I_window + I_A7) by fp63_kappa.py, unchanged.
+
+**Settings (amended tonight).**
+- Deciding grid n80 (step 5′ READING), window [0.01, 30].
+- TMAX5 40, NSTEP5 2000 (step 0.02). TMAX5 20 broke the tail rule at n48: |m(20)| ≈ 1.5e-2. At TMAX5 40, n64 gives
+  5e-4.
+- NR 96, NPSI 8, NT 8, AAM 6, relax 1.0, C_s 0.256.
+- Numerical error: δ = |κ(n80) − κ(n64)|, both at the settings above. Valid only if δ/κ ≤ 2%.
+
+**Validity (rule 1).** At every outer iteration and at the stop:
+- max m ≤ 1.01 and |m(TMAX5)| ≤ 1e-2 at every angle; the same for m^G in a⁶;
+- min θ ≥ 0 at the transfer nodes (θ_k in a⁶), per 9.19 answers item 1;
+- the tail share of ∫m reported.
+
+At the stop:
+- dr < 1e-3 (stop at dr < 1e-5 or 80 iterations), and the table change < 1e-3;
+- B stable;
+- min weighted eigenvalue ≥ −1e-8 of the largest;
+- T/noise in [−5%, +1%].
+
+**Runs** (each through tools/run_resumable.sh, on its own helper; command copied from the frozen entry, never retyped).
+The cell spacing h = ln(3000)/79 is kept fixed, so a wider window gets more nodes.
+
+| tag | n | window | C_s | role |
+|---|---|---|---|---|
+| fine | 80 | [0.01, 30] | 0.256 | deciding run |
+| coarse | 64 | [0.01, 30] | 0.256 | δ |
+| cs0195 | 80 | [0.01, 30] | 0.195 | A7 constant (rule 3) |
+| cs015 | 80 | [0.01, 30] | 0.15 | A7 constant (rule 3) |
+| ximin003 | 92 | [0.003, 30] | 0.256 | W, lower edge (rule 4) |
+| ximax60 | 87 | [0.01, 60] | 0.256 | W, upper edge (rule 4) |
+| alt | 80 | [0.01, 30] | 0.256 | ALT=1 start, uniqueness (9.6) |
+
+- The verdict script, fp91_verdict_a5.py, is committed before any κ is evaluated.
+- Band: κ in [0.37, 0.43], as 9.6.
+
+**Ledger.**
+- A1, A2′: as 8.9.
+- A6″: scalar projection, size from G2.
+- A6‴: FDT identification (a⁵ only), size from G1.
+- A6⁗: m^G weight (a⁶ only).
+- S1 from m (9.19 answers item 4): unmeasured.
+- A7: C_s calibrated, rule 3.
+- A7′: measured +0.5-2.3% (9.15).
+- W: G4 and rule 4.
+
+**Prediction (paper; no κ of any a⁵/a⁶ state seen).**
+- No point forecast. The memory is longer than g by 13-39% (step 5′), which strengthens both N and Γ. The paper gives
+  no sign for κ (9.17 answers item 9). The one κ seen nearby is the a‴ smoke (0.34, sketch, 9.13), below the band.
+- Prior:
+  - FAIL low 45%;
+  - PASS 25%;
+  - FAIL high 15%;
+  - invalid or unconverged 15%.
+
+**SEEN.**
+- Everything listed in 9.11 and 9.13.
+- The a⁵ smoke logs (n24 option tests; n48, n56@0.003, n64 and n80 smokes), which show dr, m statistics, θ_min,
+  T/noise and sink/noise.
+- The A6‴ screen on the a‴ background.
+- fp90 and fp89 code tests.
+
+**Label.** Blind in κ. Not blind in the smoke dynamics.
+
+**Cost.** At n80 one a⁵ iteration is about 15-25 min on 4 workers, and 7 runs × about 40 iterations is about 70-120
+worker-hours. The helpers run in parallel; a larger machine would shorten this.

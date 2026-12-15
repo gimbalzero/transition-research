@@ -1,0 +1,34 @@
+S-A free shear marched in physical coordinates (sigma.march closure 'sa', nu~_inf = 3 nu, nu = 1e-7)
+jets: S = dy_1/2/dx fitted per window; wake: S_sc = (U_inf/U_0) dy_1/2/dx averaged per window and
+eta_1/2 = sqrt(2 S_sc / I), I = integral of the normalised deficit over the full width (final profile)
+published (Bardina et al. 1997, self-similar): plane jet 0.143, round jet 0.253, far wake eta_1/2 0.339
+
+| flow | dx_frac | steps | y_1/2 40-80 | y_1/2 80-160 | y_1/2 160-320 | y_1/2 320-640 | I | eta_1/2 (last window) |
+|---|---|---|---|---|---|---|---|---|
+| plane_jet | 0.005 | 752 | 0.1454 | 0.1435 | 0.1426 | 0.1420 | - | - |
+| plane_jet | 0.0025 | 1499 | 0.1456 | 0.1437 | 0.1427 | 0.1422 | - | - |
+| round_jet | 0.005 | 539 | 0.2419 | 0.2443 | 0.2459 | 0.2469 | - | - |
+| round_jet | 0.0025 | 1069 | 0.2430 | 0.2454 | 0.2470 | 0.2480 | - | - |
+| plane_wake | 0.005 | 1147802 | 0.1179 | 0.1173 | 0.1170 | 0.1167 | 1.9976 | 0.3419 |
+| plane_wake | 0.0025 | 2295532 | 0.1179 | 0.1173 | 0.1170 | 0.1167 | 1.9976 | 0.3419 |
+
+Mixing layer r = 0 (scorecard 'mix' recipe, closure 'sa'), Bardina width S_B; published 0.107-0.109
+| n | dx_frac | width growth (x 0.0659) | steps | S_B |
+|---|---|---|---|---|
+| 801 | 0.01 | 40 | 87 | 0.2477 |
+| 1601 | 0.005 | 40 | 209 | 0.2145 |
+| 801 | 0.01 | 400 | 227 | 0.2115 |
+| 1601 | 0.005 | 400 | 535 | 0.1858 |
+| 3201 | 0.0025 | 400 | 1221 | 0.1682 |
+| 1601 | 0.01 | 400 | 228 | 0.2092 |
+| 801 | 0.005 | 400 | 538 | 0.1852 |
+
+ZPG boundary layer, bl.march closure 'sa' (scorecard inflow): C_f x 1e3; TMR CFL3D 3.0339 (3969), 2.8242 (6000)
+| n | dx_frac | C_f(3969) | C_f(6000) |
+|---|---|---|---|
+| 320 | 0.02 | 3.1576 | 3.0091 |
+| 320 | 0.01 | 3.0779 | 2.8916 |
+| 320 | 0.005 | 3.0542 | 2.8475 |
+| 320 | 0.0025 | 3.0523 | 2.8333 |
+| 640 | 0.02 | 3.1574 | 3.0087 |
+| 1280 | 0.02 | 3.1577 | 3.0090 |
