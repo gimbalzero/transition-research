@@ -1,6 +1,6 @@
 """DERIV_LRA_T 9.12 step 5: the 9.9 F5 A6 gate on a resolved edge.  A diagnostic, not evidence for any law.
 Copy of fp72 with two defect fixes:
-- G7_zf, the zero-flux A7 operator P[-W^-1 D^H W nu D - nu]P (fp77), in the response generator and in the A7 rate of
+- G7_zf, the zero-flux A7 operator in SBP4 form (fp82), in the response generator and in the A7 rate of
   the g solve;
 - the background R (STATE, n0 = 32, the a‴ coarse smoke) interpolated in s to the grid N (interp_matrix, order 6)
   and re-projected with the dealiased projector of that grid (as fp80); the a‴ g re-solved there.
@@ -35,9 +35,27 @@ r = np.array(r)
 _W, _D = g.w, g.D
 
 
+def _sbp4(n, h):
+    """4th-order diagonal-norm SBP first derivative and norm (Mattsson & Nordstrom 2004), as fp82 (SBP4=1)."""
+    D = np.zeros((n, n))
+    for i in range(n):
+        for k, c in zip((-2, -1, 1, 2), (1 / 12, -2 / 3, 2 / 3, -1 / 12)):
+            if 0 <= i + k < n:
+                D[i, i + k] = c
+    B = np.array([[-24 / 17, 59 / 34, -4 / 17, -3 / 34, 0, 0], [-1 / 2, 0, 1 / 2, 0, 0, 0],
+                  [4 / 43, -59 / 86, 0, 59 / 86, -4 / 43, 0], [3 / 98, 0, -59 / 98, 0, 32 / 49, -4 / 49]])
+    D[:4] = 0; D[:4, :6] = B; D[-4:] = 0; D[-4:, -6:] = -B[::-1, ::-1]
+    Hd = np.ones(n); Hd[:4] = [17 / 48, 59 / 48, 43 / 48, 49 / 48]; Hd[-4:] = Hd[:4][::-1]
+    return D / h, Hd * h
+
+
+_D4, _H4 = _sbp4(n, g.h); _Dxi = _D4 / g.xi[:, None]; _Wd = _H4 * g.xi
+
+
 def g7zf(ops, P, nu):
-    """zero-flux A7 operator (fp77): P [-W^-1 D^H W nu D - nu] P on each component."""
-    A = -(_D.conj().T * _W[None, :]) @ (nu[:, None] * _D) / _W[:, None] - np.diag(nu)
+    """zero-flux A7 operator, SBP4 form (fp82): P [-Wd^-1 Dxi^T Wd nu Dxi - nu] P on each component; the natural
+    condition nu f' = 0 is imposed weakly at both window ends (A7 boundary choice, 9.12 step 5')."""
+    A = -(_Dxi.T * _Wd[None, :]) @ (nu[:, None] * _Dxi) / _Wd[:, None] - np.diag(nu)
     return P @ np.kron(np.eye(3), A) @ P
 
 
@@ -94,4 +112,4 @@ for j, m in enumerate(ms):
     print(f"phi {np.pi * j / Nt:.3f}: m at tau 0.25, 0.5, 1, 2: {np.round(np.interp([0.25, 0.5, 1, 2], TAU, m), 3)}  "
           f"g: {np.round(np.interp([0.25, 0.5, 1, 2], TAU, gs), 3)}  max m {m.max():.3f}  m({TAU[-1]:g}) {m[-1]:+.3f}  "
           f"int m / int g {Im / Ig:.3f}  half-life m {hm:.3f} g {mem.half_life()[j]:.3f}")
-print(f"largest memory-time difference {worst:.3f}: {'A6 within 10%' if worst <= 0.10 else 'A6 NOT within 10%: not frozen, to paper'}")
+print(f"largest memory-time difference {worst:.3f}; max m over angles {max(m.max() for m in ms):.4f}; max |m(TMAX)| {max(abs(m[-1]) for m in ms):.2e} (reading: DERIV 9.12 step 5')")

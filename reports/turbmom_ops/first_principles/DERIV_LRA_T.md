@@ -1288,7 +1288,7 @@ changes sign.**
 - **Consequence.** With the zero-flux G7 (fp77) and n ≥ 48, the operator response may be well-posed, and the A6
   gate may become measurable. That is step 5, to be stated with its gate and judged before it is run.
 
-**9.12 step 5 (PROPOSED; to be judged before it is run): the 9.9 F5 A6 gate on a resolved edge.**
+**9.12 step 5 (PROPOSED; to be judged before it is run): the 9.9 F5 A6 gate on a resolved edge. [Superseded by step 5′ below.]**
 *Fuller version.* The operator response dG/dτ = (L + G7_zf + P S1(τ)) G of fp72, with two changes, each a fix of a
 measured defect, not a new closure:
 - G7_zf: the zero-flux A7 operator −W⁻¹D^H W ν D − ν (fp77). The committed form injects energy through the window
@@ -1323,3 +1323,50 @@ has not been checked: the non-normal transient growth and the τ-dependence of S
 - Given evaluable, PASS: about 55%. The early-time agreement was within 1.3%, but the long-time memory is unknown.
 
 *Prints.* No κ, I, P_tot or E.
+
+**9.12 step 5′ (answers to judge/lra_t_9_12_step5.md, ACCEPT WITH FIXES; supersedes step 5 where they differ;
+written before any fp81 run).**
+1. **A7 boundary choice (F1), entered in the ledger under A7.**
+   - Statement: no sub-table eddy flux through either window end. The natural condition ν f′ = 0 holds at ξ_min and
+     at ξ_max.
+   - Justification: the window is already closed for S1 (step 4c, Neumann G_N, v = 0 at ξ_min), and the committed
+     A7 stated no condition. Its discrete one-sided closure injected energy (fp77), which is not a condition either.
+   - Expected failure: the real sub-table flux through ξ_min, where the window bottom is not the wall, and through
+     ξ_max.
+   - This is a closure choice, not a neutral fix.
+2. **Consistency (F2).**
+   - The W-adjoint form of step 5 is withdrawn. Its edge rows are inconsistent: the probe error at rows 0-3 is 3% →
+     5% → 7% as n goes 32 → 48 → 64.
+   - It is replaced by the 4th-order diagonal-norm SBP pair (fp82, SBP4):
+     - the SBP identity holds to 2.2e-16;
+     - W A is negative definite;
+     - the error on a smooth zero-flux bump is 0.94% → 0.19% → 0.06% over all rows;
+     - max Re of L + G7_sbp4 ≤ −0.001 at every n and angle.
+   - The 2nd-order pair was tried first under the same rule and missed (ii), at 2.4% (fp82_g7_sbp_check.log).
+3. **Role (F3).**
+   - This run is a screening measurement of A6 at a non-fixed-point background (the n = 32 a‴ R, made with the
+     defective G7, interpolated). It is not the 9.9 F5 gate.
+   - Branches:
+     - bounded and within 10%: derive a⁗ (G7_sbp4, n ≥ 48) and repeat this measurement on its smoke state, which is
+       then the F5 gate;
+     - bounded and beyond 10%: A6 goes to paper; the scalar memory is then measured to be insufficient on a bounded
+       fuller version;
+     - not evaluable: the edge work continues.
+   - fp81's last line now prints only numbers. It no longer prints a verdict.
+4. **Rule (F4).**
+   - (a) Evaluable: max m ≤ 1.01 and |m(20)| ≤ 1e-2 at every angle, in every run (n = 48 and 64 at NSTEP 4000, and
+     n = 64 at NSTEP 8000).
+   - (c) Agreement: |r₆₄/r₄₈ − 1| ≤ 0.02 and |r₆₄(4000)/r₆₄(8000) − 1| ≤ 0.02 at every angle, where r = ∫m/∫g.
+   - (d) The step check is on n = 64, the grid that decides.
+   - (e) If the grids do not agree, one run is made at n = 80 (NSTEP 4000). If |r₈₀/r₆₄ − 1| ≤ 0.02, n = 80 decides.
+     Otherwise the result is "not converged", with no verdict, and step 5 ends.
+   - Verdict: |r − 1| ≤ 0.10 at every angle on the deciding grid.
+5. **Evidence (F5).** The title's "resolved" is replaced by "refined". fp80 covers 2 angles, at τ = ∞, with the
+   committed G7 in g. Its edge eigenvalues have not converged.
+6. **a⁗ (F6).**
+   - Definition: a‴ with G7_sbp4 and n ≥ 48.
+   - S1 is unchanged, because step 4c shows that the continuum S1 has no outer boundary term, and the fp79 adjoint
+     variants made the edge worse.
+   - This replaces the 9.13 answers' "zero-flux forms of G7 and of S1".
+7. **Limit (F7).** The background carries n = 32 edge content shaped by the old G7. The result is a statement about A6
+   at that R only.
