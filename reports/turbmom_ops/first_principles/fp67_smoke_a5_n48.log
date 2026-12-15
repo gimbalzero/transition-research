@@ -111,3 +111,9 @@ it 35: dr 4.35e-05 maxRe(B) -5.20e-01 min eig -8.0e-16 T/noise -0.0103 sink/nois
    step AA6; g solve 0 its (change 1e-04); g half-life [2.998 3.139 3.523 4.139 4.864 4.139 3.523 3.139]; g at s_max 0.0e+00; A7 share of eta(inf) [0.002 0.002 0.003 0.004 0.004 0.004 0.003 0.002]
 it 36: dr 4.19e-05 maxRe(B) -5.20e-01 min eig -8.9e-16 T/noise -0.0103 sink/noise -0.0143 [12890s]
    operator memory: max m 1.0034; max |m(TMAX)| 1.4e-02; int m per angle [3.546 3.699 4.185 4.936 5.924 4.936 4.185 3.699]; min theta +7.81e-04
+   step AA6; g solve 0 its (change 3e-05); g half-life [2.998 3.139 3.523 4.139 4.864 4.139 3.523 3.139]; g at s_max 0.0e+00; A7 share of eta(inf) [0.002 0.002 0.003 0.004 0.004 0.004 0.003 0.002]
+it 37: dr 4.12e-05 maxRe(B) -5.20e-01 min eig -7.5e-16 T/noise -0.0103 sink/noise -0.0143 [13231s]
+   operator memory: max m 1.0034; max |m(TMAX)| 1.4e-02; int m per angle [3.547 3.699 4.186 4.936 5.924 4.936 4.186 3.699]; min theta +7.81e-04
+   step AA6; g solve 0 its (change 1e-04); g half-life [2.998 3.139 3.523 4.139 4.864 4.139 3.523 3.139]; g at s_max 0.0e+00; A7 share of eta(inf) [0.002 0.002 0.003 0.004 0.004 0.004 0.003 0.002]
+it 38: dr 3.57e-05 maxRe(B) -5.20e-01 min eig -7.7e-16 T/noise -0.0103 sink/noise -0.0143 [13568s]
+# stopped by coordinator request (converged for purpose, dr 4e-5) 2026-12-15T09:16:11Z
