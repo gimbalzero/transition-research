@@ -5,3 +5,4 @@ commit 9394753; cmd: sh -c python validation/turbmom_sep_step_sa_l2.py > validat
   it   600  dvel 1.224e-03  dturb 1.530e-03
   it   800  dvel 1.540e-03  dturb 1.185e-02
   it  1000  dvel 2.252e-03  dturb 1.450e-02
+resumed from /home/user/transition-research/validation/turbmom_sep_ckpt/step_sa_l2.ckpt.pkl at stage 0, outer iteration 1090
