@@ -51,6 +51,11 @@ for case in ("b1n", "b2n", "m13n", "m16n", "m18n"):
                 out.append(float(np.mean(lm[mm])) if mm.any() else np.nan)
             return out
         Ls, Ll = regl(y, lm_s, ut), regl(yl, lm_l, utl)
+        # closing term (judge rev-1 finding 1): from the LES delta99 to the edge, U_e+ - U+(delta99), per profile
+        top_s = Ue / ut - float(np.interp(d99, y, u)) / ut
+        top_l = float(d["Ue"][i]) / utl - float(np.interp(d99, yl, Ul)) / utl
+        print(f"{case}:{xx}: closed outer (eta 0.2 to edge) solved-LES {a_s[2] - a_l[2] + top_s - top_l:+.2f} "
+              f"(above-delta99 term {top_s - top_l:+.2f}); max u/U_e solved {float(np.max(u)) / Ue:.3f}")
         print(f"{case}:{xx}: Cf err {100 * (cf_s / cf_l - 1):+.1f}%  U_e+ solved {Ue / ut:.2f} LES {float(d['Ue'][i]) / utl:.2f}; "
               f"dU+ by region (inner/log/outer) solved-LES {a_s[0] - a_l[0]:+.2f} {a_s[1] - a_l[1]:+.2f} {a_s[2] - a_l[2]:+.2f}; "
               f"-uv+ peak solved {uv_s.max():.2f} LES {uv_l.max():.2f}; l_m solved/LES inner {Ls[0] / Ll[0]:.2f} "

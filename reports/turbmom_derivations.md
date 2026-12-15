@@ -7502,11 +7502,11 @@ Recovery test over the 20 rows at x ≥ 1500: r(error, x − 347) = +0.00; r(err
   β. The Principle's length cannot rise there. Its stress factor τ̂^p exceeds 1 wherever τ̂ > 1, which is where the
   stress grows from the wall under APG, so the minimum with the edge cap (1 − y/Y ≤ 1) always selects the cap. In APG
   the Principle reduces to the ZPG shape κ y D (1 − y/Y), and τ̂ acts only through D.
-- That inner and middle shortfall is consistent in sign with the C_f under-prediction: less mixing near the wall.
-- The C_f deficit vanishes at m18n x 1500–1800 because the outer region there has the opposite error. R is 1.13–1.14:
+- [Withdrawn in revision 1, §6: the cross-row correlation has the opposite sign.] That inner and middle shortfall is consistent in sign with the C_f under-prediction: less mixing near the wall.
+- [Withdrawn in revision 1, §6.] The C_f deficit vanishes at m18n x 1500–1800 because the outer region there has the opposite error. R is 1.13–1.14:
   the Principle's outer length is too long, matching L4's measured outer shortening at β 2–3. The two errors
   compensate. At m18n x 2300 the outer excess is gone (0.96) and the deficit returns (−5.6), as the reading requires.
-  This explains the non-monotone dependence on β.
+  [Withdrawn in revision 1.] This explains the non-monotone dependence on β.
 - **[Withdrawn in revision 1]** Named broken assumption (ledger #81): the composition min(τ̂^p, 1 − y/Y). Under APG it blocks the stress
   factor W2 wherever τ̂ > 1, and leaves the outer edge cap W1 unshortened. Two errors of opposite sign, inner/middle
   too short and outer too long at high β, sum to the observed C_f pattern.
@@ -7552,7 +7552,8 @@ D65's P1 was therefore near-certain, and not blind.
 
 - D, κ, A, p and Y = c δ₉₉ are the Principle's, unchanged.
 - Where the stress exceeds the wall stress, its factor multiplies the ZPG shape instead of competing with the edge
-  cap, which under APG always won (D65, #81).
+  cap. The cap wins under APG and in ZPG alike (D65 rev 1). Its role as *the* broken assumption (#81) is withdrawn, so form
+  A is a data evaluation of one form, not a fix of an identified cause.
 
 ### 2. Exact consequences
 
@@ -7611,14 +7612,14 @@ round-off check. Couette–Poiseuille rows with τ̂ > 1 change (X2).
 
 ### 6. Reading
 
-- Form A does what D65 asked in the inner region. It cannot avoid the outer overshoot without a second ingredient
+- [Premise note, revision 1: D65's #81 attribution is withdrawn.] Form A raises the inner a-priori ratio toward the ZPG value. It cannot avoid the outer overshoot without a second ingredient
   that stops the multiplier at the stress peak or shortens the outer cap under APG (L4).
 - D40 and D41 already rule out one outer-length constant across wall flows and a geometric outer length in APG.
 - A form that frees the inner length *and* holds the outer was not found without a new constant: for example, the
   multiplier taken at a fixed η, or saturated where the cap binds by half.
 - Status: one constant short of a candidate. No candidate is proposed.
 
-## D67 (2026-12-15). Collapse test: is F_needed = l_m/(κ y D) one function of (τ̂, y/Y) across APG, ZPG and the channel? Status: NO COLLAPSE, as predicted (criterion frozen at f392bd44). At fixed (τ̂, y/Y) the needed factor rises monotonically with the pressure-gradient history descriptor (within-bin Spearman +1.00 in all 7 shared bins). β, H, the wall stress gradient and the y/Y of the stress peak share one rank order over the five cases, so the data cannot say which of them is the ingredient. The outer part depends on y/Y alone. Data only, no solver. Research session `claude/principle-jets-derivation`.
+## D67 (2026-12-15). Collapse test: is F_needed = l_m/(κ y D) one function of (τ̂, y/Y) across APG, ZPG and the channel? Status: §1–4 a-priori collapse test: NO COLLAPSE, as predicted (criterion frozen at f392bd44). §5, revision 1 (judge redirect): an a-posteriori diagnostic on the Principle's own solved marches; #83 supported as an assumption test (judge SOUND WITH LIMITS, `reports/turbmom_ops/judge/D65r1_D67r1_derivation.md`). At fixed (τ̂, y/Y) the needed factor rises monotonically with the pressure-gradient history descriptor (within-bin Spearman +1.00 in all 7 shared bins). β, H, the wall stress gradient and the y/Y of the stress peak share one rank order over the five cases, so the data cannot say which of them is the ingredient. The outer part depends on y/Y alone. §1–4 data only; §5 runs the Principle's own scored marches (no new law). Research session `claude/principle-jets-derivation`.
 
 ### 1. Definitions
 
@@ -7742,4 +7743,19 @@ m18n x 1500 is −5.4 here, against −0.85 re-read. So the m18n reading is reso
 - It is evidence for #83 (where the deficit is produced), not for #81.
 
 **Ledger #83:** supported (D67 rev 1, a posteriori).
+
+**Bookkeeping after judge report (D65r1 + D67r1, SOUND WITH LIMITS).**
+- **Finding 1, closed budget.** The regions in the table above end at the LES δ₉₉, so they sum to U⁺(δ₉₉), not to
+  U_e⁺. The log now adds the closing term U_e⁺ − U⁺(δ₉₉) per profile.
+  - The term is −0.58 to −1.08 (solved − LES) in every row.
+  - Closed to the edge, the outer (η 0.2 to the edge) is −0.84 to −0.97 (b1n), −0.82 to −1.02 (m13n), −1.46 to −2.00
+    (b2n, m16n) and −2.05 to −3.59 (m18n).
+  - The table's outer column and its "outer ≤ 0.14" are understated by 0.6–1.1 and withdrawn.
+  - (a) survives: inner + log is 1.7–2.4× ΔU_e⁺.
+- **Finding 2.** Every solved profile overshoots the imposed U_e: max u/U_e is 1.08–1.09 (b1n), 1.10–1.11 (m13n),
+  1.12–1.20 (b2n, m16n) and 1.20–1.24 (m18n). The cause is the inflow (D68).
+- **Finding 3.** Only b1n is dx-converged in inner + log. The m16n and m18n numbers and (c) are unconverged and are
+  not the scored (F1 re-read) solutions. The C_f errors quoted are the raw dx 0.02 values, not the scored V_f.
+- **Finding 7.** #83's criterion (a) was frozen on b1n and m13n only; b2n is not part of its evidence. (b): the solved
+  −uv⁺ peak is below the LES by 2–25%, and m16n:2100 by 12%.
 
