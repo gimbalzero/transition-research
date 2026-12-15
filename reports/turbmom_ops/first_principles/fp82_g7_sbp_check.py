@@ -14,6 +14,9 @@ Decision rule (fixed before the run):
       decreases from n = 32 to 48 to 64 and is <= 1% at n = 64 (the W-adjoint form is printed alongside);
  (iii) max Re eig of L + G7_sbp (projected, reduced basis, as fp77) <= 1e-6 at theta = 0, pi/2 and n = 32, 48, 64.
 All three: G7_sbp replaces G7_zf in step 5.  Otherwise step 5 waits for a consistent zero-flux A7.
+Outcome of the 2nd-order pair (first run): (i), (iii) met; (ii) missed (2.4% at n = 64).  Added after that run, under
+the same rule (SBP4=1): the 4th-order diagonal-norm SBP pair (Mattsson & Nordstrom 2004; H boundary weights 17/48,
+59/48, 43/48, 49/48); its SBP identity H D + (H D)^T = diag(-1, 0..0, 1) is checked and printed.
 nu from the coarse a'' production (as fp76/fp77).  Prints no kappa, stress, production or energy."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -30,11 +33,29 @@ r = np.load(os.path.join(HERE, "states_a6", "coarse.npz"))["r"]
 g32 = UniformLog(32, 0.01, 30.0); g32.below = "zero"; Pt = production_total(g32, r, 8)
 
 
+SBP4 = os.environ.get("SBP4", "0") == "1"
+
+
+def sbp_pair(n, h):
+    if not SBP4:
+        Hd = np.full(n, h); Hd[0] = Hd[-1] = h / 2
+        Q = 0.5 * (np.eye(n, k=1) - np.eye(n, k=-1)); Q[0, 0] = -0.5; Q[-1, -1] = 0.5
+        return Q / Hd[:, None], Hd
+    D = np.zeros((n, n))
+    for i in range(n):
+        for k, c in zip((-2, -1, 1, 2), (1 / 12, -2 / 3, 2 / 3, -1 / 12)):
+            if 0 <= i + k < n:
+                D[i, i + k] = c
+    B = np.array([[-24 / 17, 59 / 34, -4 / 17, -3 / 34, 0, 0], [-1 / 2, 0, 1 / 2, 0, 0, 0],
+                  [4 / 43, -59 / 86, 0, 59 / 86, -4 / 43, 0], [3 / 98, 0, -59 / 98, 0, 32 / 49, -4 / 49]])
+    D[:4] = 0; D[:4, :6] = B; D[-4:] = 0; D[-4:, -6:] = -B[::-1, ::-1]
+    Hd = np.ones(n); Hd[:4] = [17 / 48, 59 / 48, 43 / 48, 49 / 48]; Hd[-4:] = Hd[:4][::-1]
+    return D / h, Hd * h
+
+
 def a7_sbp(g, nu):
     n, h, xi = g.n, g.h, g.xi
-    Hd = np.full(n, h); Hd[0] = Hd[-1] = h / 2
-    Q = 0.5 * (np.eye(n, k=1) - np.eye(n, k=-1)); Q[0, 0] = -0.5; Q[-1, -1] = 0.5
-    D2 = Q / Hd[:, None]; Dxi = D2 / xi[:, None]; Wd = Hd * xi
+    D2, Hd = sbp_pair(n, h); Dxi = D2 / xi[:, None]; Wd = Hd * xi
     return -(Dxi.T * Wd[None, :]) @ (nu[:, None] * Dxi) / Wd[:, None] - np.diag(nu), Wd
 
 
@@ -44,6 +65,8 @@ def a7_wadj(g, nu):
 
 
 ok = {"i": True, "ii": True, "iii": True}; errs = []
+_D, _H = sbp_pair(20, 0.1); _E = np.diag(_H) @ _D; _E = _E + _E.T; _B = np.zeros((20, 20)); _B[0, 0], _B[-1, -1] = -1, 1
+print(f"pair {'SBP4' if SBP4 else 'SBP2'}: max |H D + (H D)^T - B| = {np.abs(_E - _B).max():.1e}")
 for n in (32, 48, 64):
     g = UniformLog(n, 0.01, 30.0); g.below = "zero"; nu = nu_subgrid(g, Pt, 0.256); xi = g.xi
     A, Wd = a7_sbp(g, nu)
