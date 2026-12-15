@@ -1021,3 +1021,8 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   - κ ≤ 0.6: the long memory moves κ most of the way to the band. The well-posed matrix memory is the main path.
   - 0.6 < κ < 1.2: a partial effect. The memory work continues, but another named cause (W, A7, A1) needs paper in parallel.
   - κ ≥ 1.2: the memory is not the main cause, despite the 5× θ. Go back to the assumption ledger before any memory work.
+- 02:38 UTC: SKETCH result (screen-grade; sketch_a3_kappa.txt). The a‴ coarse smoke gives κ ≈ 0.340 (I_window 0.114, I_A7 0.0017), against 1.47 for a″.
+  - Deviation, disclosed: the single command also evaluated the ξ_min = 0.003 smoke (κ ≈ 0.327). One number was planned; two were computed.
+  - Reading, by the rule written at 02:37: κ ≤ 0.6, so the long memory moves κ most of the way. The well-posed matrix memory is the main path.
+  - The value sits about 8% below the band's lower edge (0.37). That is not a pass and not a claim: the setting is a single coarse grid, A6 was declared after its gate failed, and there is no fine pass.
+  - This number may not appear on the scoreboard, in a result or as evidence. It sets the priority of the paper work, nothing else.

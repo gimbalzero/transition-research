@@ -1,0 +1,3 @@
+SKETCH, screen-grade: never a result, never evidence, never on the scoreboard (owner option C, NOTES 02:37). fp63_kappa.py on the a‴ smoke states; commit 4ebb2ac
+smoke_a3_coarse.npz: I_window 0.11381  I_A7 0.00168  kappa 0.3398  (window only 0.3374)
+smoke_a3_ximin003.npz: I_window 0.10555  I_A7 0.00164  kappa 0.3274  (window only 0.3249)
