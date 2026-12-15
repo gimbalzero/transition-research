@@ -7197,21 +7197,21 @@ At the stress peak, with the measured S (plane jet 0.105; wake 0.060–0.105):
 |---|---|---|
 | relevant inputs | f 0.66, \|f′\| 0.68 | \|f′\| 0.71 |
 | length rate × T/c_T | 1 × 0.105 × 0.66/0.68 = 0.102 | 2 × ½ × (0.060–0.105)/0.71 = 0.085–0.148 |
-| time-scale rate × T/c_T (×e_ω/e_L) | 0.153 | 0.085–0.148 |
+| time-scale rate × T/c_T (e = 3/2 jet, 1 wake) | 0.153 | 2 × 1 × (0.060–0.105)/0.71 = 0.168–0.294 |
 
 **Reading.**
 - **Length.** The departure is the same size in both flows. It is equal at S_w ≈ 0.072 and larger in the wake above
   that. A lagged length shortens the wake as much as the jet, so it cannot raise S_wake/S_jet. That is the content of
   D19's equal ages (0.54 against 0.55) and Result 41.
-- **Time scale.** The jet's departure is about 1.0–1.8× the wake's, a weak lever in the right direction. To move
-  the ratio from 0.38 to ≥ 0.55 it needs c_T of order 1/(0.15 − 0.1) ≈ 20 at first order, which is outside the
-  first-order regime. This is a paper estimate: A63 and A70 showed that the shape response amplifies or damps by
-  factors of 2–3.
+- **Time scale.** The wake's departure (0.168–0.294) exceeds the jet's (0.153) across the whole wake band, so again
+  no lever in the right direction. [Corrected before sending: a first version of this table gave the wake the
+  length exponent.] Paper estimate only: A63 and A70 showed that the shape response amplifies or damps by factors of
+  2–3.
 - **Mixing layer.** It has e = +1 and U/ΔU = 2 at r = 0.6, so its material rate is 2δ′ in ΔU/δ units, comparable to
   the wake's. It is shortened too, while the r = 0.6 row needs a longer length (D55 E1).
 
-So advection with local relaxation, the part bit-identical by (B1) alone, gives no jet/wake separation for a
-length, and a weak, wrong-for-the-mixing-layer one for a time scale.
+So advection with local relaxation, the part bit-identical by (B1) alone, gives no jet/wake separation in the right
+direction, for either a length or a time scale. It also shortens the mixing layer, which needs the opposite.
 
 ### 5. What remains, and the free constants
 
@@ -7240,7 +7240,7 @@ The root Q_P carries the Principle's frozen constants (κ, A, p, q, c). Every pa
 
 For a (B1)+(B2) member with D = 0 (advection plus relaxation only):
 - (P-a) as a length: S_wake/S_jet stays below 0.55 for every c_T ≥ 0 at first order;
-- (P-b) as a time scale: reaching 0.55 needs c_T ≳ 10, where the first-order estimate does not hold.
+- (P-b) as a time scale: the same holds (wake departure ≥ jet departure).
 
 A decisive test of a member with D > 0 needs its own derivation of the edge behaviour, and is not written here.
 
