@@ -1432,3 +1432,68 @@ for a law. The table compares the fuller version with A7′:
   - Its bracketed effect is smaller than the per-cent level the freeze can resolve.
 - **Repeat at the freeze:** fp88 is repeated on the a⁗ smoke state at n = 48 before the a⁗ freeze. The size written
   into the freeze is the one measured there.
+
+### 9.16 Prediction for rival (a⁗): DRAFT (2026-12-15 05:10 UTC; not frozen; no κ, I, P_tot or E of any a⁗ state seen)
+**Order (owner setting, 2026-12-15).** The decisive run comes only after the full audit is clean. This entry is
+frozen only when all of the following hold:
+1. item 7 (W, fp73 on the a⁗ smokes at ξ_min 0.01 and 0.003) is read;
+2. item 8 (fp87, n 32 against 48) is read;
+3. the F5 gate (fp81 on the a⁗ n48 smoke state, rule of 9.12 step 5′) is read;
+4. fp88 is repeated on the a⁗ n48 smoke state;
+5. the judge (DERIVATION) accepts.
+
+The sizes measured in steps 1-4 enter the table below. A threshold that is crossed stops the freeze, as in the 9.9 F5
+table.
+
+**Definition.** As 9.14: a‴ (9.8-9.11) with the SBP4 zero-flux A7 (G7FORM=sbp4), the Galerkin L (LFORM=galerkin)
+and n ≥ 48 at ξ_min = 0.01. Everything else is as 9.11 and its corrections block: S1 with the shear weight, scalar
+memory g, C_s = 0.256, NT = 8, NPSI = 8, NR = 96 and AAM = 6. κ = sqrt(I_window + I_A7) (fp63).
+
+**Hypothesis and assumptions.**
+- A1 (the second-order truncation in X) and A2′ are the hypothesis under test: the LRA closure itself. They are not
+  simplifications within it, and their fuller version is the unclosed problem. Their size is what the verdict
+  measures, so they carry no size of their own.
+- The simplifications within the closure, each with its fuller version and its measured size:
+
+| label | fuller version | size (state) | threshold → consequence |
+|---|---|---|---|
+| A6, scalar memory | operator response (fp81 rule) | step 3 | 9.12 step 5′ branches |
+| A7′, memoryless sub-table rate | Kolmogorov band memory (9.15) | θ +0.5-2.3%, ∫g +0.2-0.9% (a‴ states); step 4 | 10% → removed |
+| A7 boundary choice | none: a modelling choice (no sub-table flux at either window end) | — | named in a FAIL |
+| W, the window | wider window | step 1 (ρ_W) | 10% → W to paper |
+| angle interpolation of g | 2Nt tables | 1.6e-4 (fp71) | 2% |
+| single-triad energy imbalance | split-form vertex | 0.1-0.2% at n 64 (fp85) | 2% |
+| C_s (A7, calibrated) | rule 3 alternatives 0.195 and 0.15 | reported, no number predicted | rule 3 |
+| ξ_max | rule 4 alternative 60 | reported, no number predicted | rule 4 |
+
+**Answers to the 9.13 findings that carry over.**
+- **Finding 3.** fp86_verdict_a4.py:
+  - one copy per tag;
+  - rules 3-5 reported whatever the headline;
+  - the first line of each log must hold FROZEN_SHA, the exact command and the env list, else the run is INVALID;
+  - the g change is read as printed.
+  - ξ_max = 60 carries no expected number: it is reported, and rule 4 decides.
+- **Finding 4.** No C_s prediction is made. The judge is right that C_s enters G7 in the Lyapunov operator and η_A7,
+  not just I_A7. The size is unknown before the runs, and rule 3 reports it.
+- **Finding 5.** A FAIL names the whole set, and cannot single out one member: A1, A2′, A6 (size from step 3), A7
+  with its C_s and its boundary choice, A7′, W (size from step 1), and the numerical error δ.
+  - The fp76 A1 evidence concerned the operator response, which a⁗ does not use, so it is not cited.
+  - No statement on which route gives A6 a fuller version.
+- **Finding 6.** A7′ now has a measured size (9.15). The unapproved clause in lessons.md is marked "not a rule".
+- **Finding 8.** The freeze commit is the one that sets FROZEN_SHA in fp86. Every run log must name that SHA in its
+  first line. A run begun before that commit is INVALID.
+- **Finding 9.** The A6 row above replaces every earlier A6 row. The label-frame definition of the 9.11 corrections
+  (g in the frame |k| = 1, g_m(τ) = g(φ_m; |m| τ)) stands unchanged.
+- **Exact resume.** A frozen run may resume from its own checkpoint after a container restart: fp67 with CKPT=1 and
+  RESUME=1. The resume is bit-identical (fp67_ckpt_check.log). Each resume is recorded in the log by its "resumed
+  from" line.
+
+**Prediction (to be completed before the freeze, without any a⁗ κ).** The band is κ in [0.37, 0.43], as 9.6.
+- The only κ information is the screen-grade a‴ sketch: 0.34 coarse, n 32, at the defective operators.
+- a⁗ changes the A7 operator at the window ends (A7 ≈ 1.5% of I at the a‴ state) and the advection L only at the
+  lower edge. The a‴ value is therefore the expected centre, and the expected headline is FAIL (low).
+- This is written as the expectation now. It may still be revised by the step 1-4 sizes, but never by any a⁗ κ.
+- What a FAIL would mean here: the first defect-free verdict on the scalar-memory LRA closure in the log layer.
+
+**Label.** Blind for every run: no κ of any a⁗ state is evaluated before the freeze. The smokes print none (fp67
+without SHOWE), and fp73 and fp87 print only ratios and shapes.
