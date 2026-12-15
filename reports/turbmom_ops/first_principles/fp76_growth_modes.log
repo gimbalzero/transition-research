@@ -1,0 +1,25 @@
+(i) L + G7 alone
+  n 24 theta 0.00: max Re +0.4372 (Im +3.813); eigvec peaks at xi 0.01; grid-scale share 0.00; #Re>0 2
+  n 24 theta 1.57: max Re +0.8076 (Im +0.000); eigvec peaks at xi 0.01; grid-scale share 0.00; #Re>0 2
+  n 32 theta 0.00: max Re +0.6480 (Im +4.084); eigvec peaks at xi 0.01; grid-scale share 0.00; #Re>0 2
+  n 32 theta 1.57: max Re +0.8182 (Im +0.000); eigvec peaks at xi 0.01; grid-scale share 0.00; #Re>0 2
+  n 40 theta 0.00: max Re +0.5043 (Im +4.055); eigvec peaks at xi 0.01; grid-scale share 0.00; #Re>0 2
+  n 40 theta 1.57: max Re +0.7181 (Im +0.000); eigvec peaks at xi 0.01; grid-scale share 0.00; #Re>0 2
+  n 48 theta 0.00: max Re +0.4843 (Im +3.846); eigvec peaks at xi 0.01; grid-scale share 0.00; #Re>0 2
+  n 48 theta 1.57: max Re +0.3721 (Im -0.005); eigvec peaks at xi 0.01; grid-scale share 0.00; #Re>0 2
+(ii) S1 at tau -> infinity, n = 32, coarse a'' state
+  theta 0.00: eig  +12.402  -0.251i; peaks at xi 0.0129; grid-scale share 0.06
+  theta 0.00: eig   +6.129  -0.009i; peaks at xi 0.01; grid-scale share 0.03
+  theta 0.00: eig   -0.056  -0.020i; peaks at xi 0.623; grid-scale share 0.31
+  theta 0.00: eig   -0.616  +0.000i; peaks at xi 10.7; grid-scale share 0.03
+  theta 1.57: eig   +9.334  +0.000i; peaks at xi 0.01; grid-scale share 0.02
+  theta 1.57: eig   +7.316  -0.000i; peaks at xi 0.0129; grid-scale share 0.07
+  theta 1.57: eig   +1.113  +0.000i; peaks at xi 1.04; grid-scale share 0.32
+  theta 1.57: eig   -0.165  -0.000i; peaks at xi 10.7; grid-scale share 0.02
+(iii) L + G7 alone, the lower window edge moved (Delta s kept): does the growing mode follow xi_min?
+  xi_min 0.03 (n 27) theta 0.00: max Re +0.1710; eigvec peaks at xi 0.03; share of |v| below 3 xi_min 0.81
+  xi_min 0.03 (n 27) theta 1.57: max Re +0.2898; eigvec peaks at xi 0.03; share of |v| below 3 xi_min 0.63
+  xi_min 0.01 (n 32) theta 0.00: max Re +0.6480; eigvec peaks at xi 0.01; share of |v| below 3 xi_min 0.79
+  xi_min 0.01 (n 32) theta 1.57: max Re +0.8182; eigvec peaks at xi 0.01; share of |v| below 3 xi_min 0.71
+  xi_min 0.003 (n 37) theta 0.00: max Re +2.6225; eigvec peaks at xi 0.003; share of |v| below 3 xi_min 0.87
+  xi_min 0.003 (n 37) theta 1.57: max Re +2.6621; eigvec peaks at xi 0.003; share of |v| below 3 xi_min 0.83

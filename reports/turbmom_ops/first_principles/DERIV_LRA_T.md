@@ -957,3 +957,28 @@ statements above where they differ.
     the frozen runs (the ximin003 smoke header does not record the thread settings).
   - ρ_W fixes the ximin003 move at about −3.7% in κ.
   - May not claim: that those two runs are post-freeze predictions.
+
+### 9.12 A6 to paper (owner decision 2026-12-15, option C; the 9.9 F5 gate stands, so a‴ is not frozen)
+**Step 1 (fp76).** The growing directions that make the operator response ill-posed live at the lower window edge
+ξ_min.
+- They are smooth and not at the grid scale.
+- Their rate scales as the local shear 1/ξ_min (+0.17, +0.65 and +2.6 at ξ_min = 0.03, 0.01 and 0.003).
+- This holds for L + G7 alone and for the positive directions of S1.
+
+**Reading.** At the bottom of the table, a mode with |k| y ≪ 1 sees the mean shear 1/y over a memory time of order
+1/|k|. There Sτ ≫ 1, which is the regime where the second-order expansion in X fails (A1, 8.10). The truncation
+(below = "zero") makes it an edge instability.
+- The scalar memory hides this, because its single rate per mode is the energy-weighted average, dominated by ξ ~ 1-3.
+- The real decorrelation of a wall-attached mode varies with height. Local eddies at height y decorrelate at a rate
+  of about 1/y, the same scaling as the shear.
+
+**Paper plan (each step to be judged before any solve).**
+- (a) Decide whether a height-dependent scalar memory g_k(τ; y) is a well-posed intermediate between A6 and the
+  operator response. It would replace "one rate per mode" by "one rate per mode and height", which keeps
+  realisability if the noise stays a sum of positive terms. This is the first thing to derive.
+- (b) Derive the bottom-of-table boundary treatment from the wall-attached limit |k| y → 0 (v ~ y, u ~ const). This
+  would replace the zero continuation.
+- (c) Only after (a) or (b): redo the A6 gate (operator response against the new memory) at the a‴ state, as 9.9
+  F5 required.
+- Each alternative fails differently: (a) can still under-resolve anisotropy; (b) can leave the interior unchanged.
+  If neither gives a well-posed fuller version, A6 remains unmeasured and a‴ cannot be frozen under the owner's rule.

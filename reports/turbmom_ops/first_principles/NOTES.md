@@ -1026,3 +1026,9 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   - Reading, by the rule written at 02:37: κ ≤ 0.6, so the long memory moves κ most of the way. The well-posed matrix memory is the main path.
   - The value sits about 8% below the band's lower edge (0.37). That is not a pass and not a claim: the setting is a single coarse grid, A6 was declared after its gate failed, and there is no fine pass.
   - This number may not appear on the scoreboard, in a result or as evidence. It sets the priority of the paper work, nothing else.
+- 02:45 UTC: fp76 (A6 to paper, step 1; a numerics diagnostic).
+  - Every growing direction of the operator response sits at the lower window edge.
+  - L + G7 alone: the growing eigenvector peaks at ξ = ξ_min at every n (24-48), with no grid-scale content (share 0.00). It holds 63-87% of its amplitude below 3 ξ_min. Its rate scales like the local shear 1/ξ_min: +0.17, +0.65, +2.6 at ξ_min = 0.03, 0.01, 0.003 (θ = 0).
+  - S1(∞): the positive eigenvalues (+12, +6 at θ = 0; +9, +7 at π/2) also peak at ξ = 0.01-0.013, and are smooth. The interior S1 directions damp or are near-neutral.
+  - Reading: the ill-posedness of the fuller A6 version is an edge effect of the window W, at the cut where the local shear is 1/ξ_min. It is not interior physics and not the grid scale. Its rate diverges as ξ_min → 0, which is the A1 regime of 8.10 (Sτ ≫ 1 at the bottom of the table).
+  - DERIV 9.12 records the consequence and the paper plan.
