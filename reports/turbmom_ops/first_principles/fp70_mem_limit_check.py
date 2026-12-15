@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 d = np.load(os.path.join(HERE, "states_a6", "coarse.npz")); r, mu = d["r"], d["mu"]
 n, NR, NPSI, Nt = 32, 96, 8, len(mu)
 g = UniformLog(n, 0.01, 30.0); g.below = "zero"; LAM = 3000.0; Wd = np.tile(g.w, 3)
-NTI = int(os.environ.get("NTI", 1))           # angle-table refinement of the exp tables (1: the solver's own tables)
+NTI = 1
 
 
 def work(j):
@@ -32,10 +32,11 @@ def work(j):
             t(N1, G1), z(N1), t(N2, G2), z(N2))
 
 
-with get_context("fork").Pool(int(os.environ.get("NWORK", 1))) as p:
-    out = p.map(work, range(Nt))
-print(f"angle tables: {Nt * NTI} (refinement {NTI})")
-for j, o in enumerate(out):
-    print(f"phi {np.pi * j / Nt:.3f}: rel diff N {o[0]:.2e}  Gam {o[1]:.2e}")
-print(f"T/noise: a'' transfer {sum(o[2] for o in out) / sum(o[3] for o in out):+.5f}   "
-      f"memory transfer with exp g {sum(o[4] for o in out) / sum(o[5] for o in out):+.5f}")
+for NTI in (1, 4):          # angle-table refinement of the exp tables (1: the solver's own tables)
+    with get_context("fork").Pool(int(os.environ.get("NWORK", 1))) as p:
+        out = p.map(work, range(Nt))
+    print(f"angle tables: {Nt * NTI} (refinement {NTI})")
+    for j, o in enumerate(out):
+        print(f"phi {np.pi * j / Nt:.3f}: rel diff N {o[0]:.2e}  Gam {o[1]:.2e}")
+    print(f"T/noise: a'' transfer {sum(o[2] for o in out) / sum(o[3] for o in out):+.5f}   "
+          f"memory transfer with exp g {sum(o[4] for o in out) / sum(o[5] for o in out):+.5f}")
