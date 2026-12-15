@@ -1,0 +1,24 @@
+commit 9394753; cmd: sh -c python validation/turbmom_sep_hill_sa_96.py > validation/turbmom_sep_hill_sa_96.log; env: OMP_NUM_THREADS=1 
+  it     0  dvel 4.213e-01  dturb 5.132e-01
+  it   100  dvel 5.597e-02  dturb 5.961e-02
+  it   200  dvel 1.921e-03  dturb 8.694e-03
+  it   300  dvel 3.364e-05  dturb 2.426e-04
+  it   400  dvel 2.971e-07  dturb 3.643e-06
+  [hill 96x64 sa round 0] body force 0.007500 -> U_b 0.973183, 465 it
+  it     0  dvel 1.527e-03  dturb 2.922e-04
+  [hill 96x64 sa round 1] body force 0.007919 -> U_b 1.002214, 64 it
+  it     0  dvel 1.204e-04  dturb 2.293e-05
+  [hill 96x64 sa round 2] body force 0.007884 -> U_b 0.999818, 51 it
+  it     0  dvel 1.007e-05  dturb 1.877e-06
+  [hill 96x64 sa round 3] body force 0.007887 -> U_b 1.000018, 31 it
+  it     0  dvel 9.935e-07  dturb 4.946e-07
+  [hill 96x64 sa round 4] body force 0.007887 -> U_b 1.000013, 4 it
+  it     0  dvel 1.526e-06  dturb 9.870e-07
+  [hill 96x64 sa round 5] body force 0.007886 -> U_b 0.999980, 18 it
+  it     0  dvel 1.049e-06  dturb 8.632e-07
+  [hill 96x64 sa round 6] body force 0.007887 -> U_b 0.999997, 12 it
+  it     0  dvel 8.361e-07  dturb 1.016e-06
+  [hill 96x64 sa round 7] body force 0.007887 -> U_b 1.000007, 33 it
+[hill_sa_96] 678 it in this process chain, 167 s
+final state file sha256 89ad71f273c624079125af581d2afddb3b78735ad1f4f4ff177a485980bdbc95
+DONE exit 0

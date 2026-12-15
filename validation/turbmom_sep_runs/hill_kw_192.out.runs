@@ -1,0 +1,2 @@
+# launch 2026-12-15T17:44:16Z commit cbcdf3d mode fresh: sh -c python validation/turbmom_sep_hill_kw_192.py > validation/turbmom_sep_hill_kw_192.log
+# launch 2026-12-15T20:30:22Z commit cbcdf3d mode resume: sh -c python validation/turbmom_sep_hill_kw_192.py > validation/turbmom_sep_hill_kw_192.log
