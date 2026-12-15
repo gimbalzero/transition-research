@@ -123,3 +123,28 @@ def subgrid_op(ops, P, nu):
 def nu_subgrid(g, Ptot, Cs):
     """nu(y) = Cs (P_tot / y)^{1/3} (y / xi_max)^{4/3} = Cs P_tot^{1/3} xi_max^{-4/3} y (k = 1 frame, y = xi)."""
     return Cs * max(Ptot, 0.0) ** (1 / 3) * g.xi_max ** (-4 / 3) * g.xi
+
+
+def sbp4_pair(n, h):
+    """4th-order diagonal-norm SBP first derivative (interior 4th, boundary 2nd order) and its norm on a uniform grid
+    of spacing h (Mattsson & Nordstrom 2004; H boundary weights 17/48, 59/48, 43/48, 49/48).  fp82 checks the SBP
+    identity H D + (H D)^T = diag(-1, 0..0, 1) and the consistency of the operator below."""
+    D = np.zeros((n, n))
+    for i in range(n):
+        for k, c in zip((-2, -1, 1, 2), (1 / 12, -2 / 3, 2 / 3, -1 / 12)):
+            if 0 <= i + k < n:
+                D[i, i + k] = c
+    B = np.array([[-24 / 17, 59 / 34, -4 / 17, -3 / 34, 0, 0], [-1 / 2, 0, 1 / 2, 0, 0, 0],
+                  [4 / 43, -59 / 86, 0, 59 / 86, -4 / 43, 0], [3 / 98, 0, -59 / 98, 0, 32 / 49, -4 / 49]])
+    D[:4] = 0; D[:4, :6] = B; D[-4:] = 0; D[-4:, -6:] = -B[::-1, ::-1]
+    Hd = np.ones(n); Hd[:4] = [17 / 48, 59 / 48, 43 / 48, 49 / 48]; Hd[-4:] = Hd[:4][::-1]
+    return D / h, Hd * h
+
+
+def subgrid_op_sbp4(ops, P, nu):
+    """A7 with the zero-flux boundary choice (DERIV_LRA_T 9.12 step 5'): P [-Wd^-1 Dxi^T Wd nu Dxi - nu] P per
+    component, Dxi = (1/xi) D_s^SBP4, Wd = H xi; nu f' = 0 imposed weakly at both window ends.  UniformLog only."""
+    g = ops.g
+    Ds, Hd = sbp4_pair(g.n, g.h); Dxi = Ds / g.xi[:, None]; Wd = Hd * g.xi
+    A = -(Dxi.T * Wd[None, :]) @ (nu[:, None] * Dxi) / Wd[:, None] - np.diag(nu)
+    return P @ np.kron(np.eye(3), A) @ P

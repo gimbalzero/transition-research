@@ -1370,3 +1370,34 @@ written before any fp81 run).**
    - This replaces the 9.13 answers' "zero-flux forms of G7 and of S1".
 7. **Limit (F7).** The background carries n = 32 edge content shaped by the old G7. The result is a statement about A6
    at that R only.
+
+## 9.14 Rival (a⁗): a‴ with the audited operators (paper, 2026-12-15; not frozen)
+**Definition.** a‴ (9.8, with the shear weight) with three numerical changes. Each comes from a check whose rule was
+written before it was run:
+- **A7 in zero-flux SBP4 form** (fp77, fp82; `G7FORM=sbp4`). This is the A7 boundary choice of 9.12 step 5′: no
+  sub-table flux through either window end.
+- **L in Galerkin form** Sl A S, without the collocation projector (fp83 and audit item 4; `LFORM=galerkin`). This is
+  exact lift-up plus exact advection in the energy form.
+- **n ≥ 48 at ξ_min = 0.01**, and the same Δs at other windows. The S1 edge and interior growth vanish there (fp80,
+  fp84). The n = 32 grid is under-resolved at the edge.
+
+Defaults in the code are unchanged; the default path reproduces iteration 0 of fp67_smoke_coarse.log exactly.
+
+**Known residual defects (audit, minor):**
+- single-triad energy imbalance 0.1-0.2% at n = 64 (fp85);
+- the S1 edge eigenvalues are damped at n ≥ 48 but not converged.
+
+**Still open in the audit:**
+- item 7, the window offset of scaled members (W);
+- item 8, convergence of the fixed point in n.
+Item 8 is measured by the smokes below. They print no κ, I, P_tot or E.
+
+**Smokes (screen-grade, not scored).** n = 48 at [0.01, 30] and n = 56 at [0.003, 30], and n = 32 at [0.01, 30]
+for the n-comparison. Each has SHEAR = 1, G7FORM = sbp4, LFORM = galerkin, NT = 8, NPSI = 8, NR = 96, C_s = 0.256,
+AAM = 6. Being smokes, they may resume from their own saved state after a container restart.
+
+**Item 8 test, stated now.** Take the a⁗ smoke states at n = 32 and 48 (window [0.01, 30]). Compare the normalised
+shape of the angle-summed wall-normal energy profile, e(ξ)/max e, on the common nodes. This compares shape only; the
+amplitude, I, P_tot and E are not printed.
+- The fixed point is converged in n if the max abs difference is ≤ 0.02.
+- Otherwise item 8 is a DEFECT, and the deciding a⁗ grid must be finer.

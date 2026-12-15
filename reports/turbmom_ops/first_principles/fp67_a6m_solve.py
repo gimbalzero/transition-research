@@ -11,7 +11,7 @@ from lra_t.grid import UniformLog
 from lra_t.ops import Ops
 from lra_t.assemble import smooth_projector
 from lra_t.driver import energy, weighted_min_eig
-from lra_t.markov import A6Modes, production_total, subgrid_op, nu_subgrid
+from lra_t.markov import A6Modes, production_total, subgrid_op, subgrid_op_sbp4, nu_subgrid
 from lra_t.memory import MemTable, s1_contribs, solve_g, S_GRID
 from lra_t.quad import alpha_quadrature
 from lra_t.solve import sol_basis_smooth, s1_quadrature
@@ -33,9 +33,14 @@ QQ = s1_quadrature(NR, NPSI, 1 / LAM, LAM)
 ST = {}
 
 
+G7F = os.environ.get("G7FORM", "committed")      # "sbp4": zero-flux A7 (9.12 step 5'); default unchanged
+LGAL = os.environ.get("LFORM", "committed") == "galerkin"   # Galerkin L (Sl A S, no collocation P; NOTES audit item 4)
+sgop = subgrid_op_sbp4 if G7F == "sbp4" else subgrid_op
+
+
 def rates(j):
     r, nu = ST["r"], ST["nu"]; th = np.pi * j / Nt; modes = A6Modes(g, r, None); K = modes.mode((np.cos(th), np.sin(th)))
-    return s1_contribs(modes, th, QQ, subgrid_op(Ops(g, th), K["P"], nu), shear=SHEAR)
+    return s1_contribs(modes, th, QQ, sgop(Ops(g, th), K["P"], nu), shear=SHEAR)
 
 
 def work(j):
@@ -43,9 +48,9 @@ def work(j):
     th = np.pi * j / Nt; ops = Ops(g, th); S, Sl = sol_basis_smooth(ops, None, weighted=True)
     modes = A6Modes(g, r, None); K = modes.mode((np.cos(th), np.sin(th)))
     from lra_t.memory import transfer_mem
-    Gs = subgrid_op(ops, K["P"], nu)
+    Gs = sgop(ops, K["P"], nu)
     N, Gam, _ = transfer_mem(modes, mem, th, alpha_quadrature(th, NPSI, NR, 1 / LAM, LAM))
-    B = Sl @ (ops.L + Gam + Gs) @ S; F = Sl @ (N + N.conj().T) @ Sl.conj().T; F = 0.5 * (F + F.conj().T)
+    B = Sl @ ((ops.Aadv if LGAL else ops.L) + Gam + Gs) @ S; F = Sl @ (N + N.conj().T) @ Sl.conj().T; F = 0.5 * (F + F.conj().T)
     X = solve_continuous_lyapunov(B, -F); X = 0.5 * (X + X.conj().T)
     R = K["R"]
     tr = np.real(np.sum(Wd * np.diag(N + N.conj().T + Gam @ R + R @ Gam.conj().T)))
