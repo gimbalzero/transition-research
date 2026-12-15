@@ -947,3 +947,4 @@ Reading: the creation sits in the near-cut layer that the solve builds at the bo
   - It also matches the A7 bottleneck seen in the smokes (energy piling at ξ ~ 1-5, drained only by the sub-table viscosity).
   - The cs0195 and cs015 passes will show how much κ is set by A7.
 - I/E = 0.064, against about 0.14 in measured log layers (−uv / 2k ≈ 1/7). The energy is also too large relative to the stress.
+- 00:21 UTC: the alt pass (helper; amplitude ×10, kernel width ×2) converged in 39 iterations to κ = 1.4707, against 1.4706 for the coarse pass: the same fixed point from two different starts (rule 5). fp63_kappa.log collects the κ values as runs arrive.
