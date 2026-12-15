@@ -982,3 +982,41 @@ statements above where they differ.
   F5 required.
 - Each alternative fails differently: (a) can still under-resolve anisotropy; (b) can leave the interior unchanged.
   If neither gives a well-posed fuller version, A6 remains unmeasured and a‴ cannot be frozen under the owner's rule.
+
+**Step 2 (paper, 2026-12-15): the two candidates of the step 1 plan, worked out before any code.**
+
+*(a) Height-dependent scalar memory, A6h.* Write Q_m(τ)[y, y′] = (d_m(τ; y) d_m(τ; y′))^{1/2} R_m[y, y′], with one
+scalar decay d_m(τ; y) per mode and height, the same for the three components.
+- [EXACT given A6h] Realisability survives.
+  - The triad weight becomes θ_kpq(y, y′) = ∫ h(τ; y) h(τ; y′) dτ, with h = Π_m d_m^{1/2}. This is a Gram kernel, so
+    it is PSD in (y, y′).
+  - The noise kernel is the Schur product of θ with NN(R_p, R_q), which is PSD. By the Schur product theorem F stays
+    PSD.
+- [EXACT] Exact triad energy conservation is lost. The fp49 identity cancels the sum over the three members only
+  after an integration by parts in y, because the divergence of the triple flux integrates to zero. With a weight
+  θ(y, y), the sum is −∫ ∂_y θ · (triple flux) dy, which is not zero.
+  - So A6h creates or destroys energy where the memory varies with height, in proportion to the spatial turbulent
+    transport.
+  - At the a‴ state that defect is measurable (T/noise), but it is a structural loss. A6h trades one exact property
+    for height resolution.
+- So A6h is not a clean "fuller version" of A6 either.
+
+*(b) A wall-limit boundary in place of the zero continuation.*
+- For |k| y → 0 the mode is wall-attached: v = O(y²), u and w = O(1). The table could carry that limit below ξ_min
+  instead of zero.
+- But step 1 shows the edge growth rate scales as 1/ξ_min, i.e. like the local shear. With the true wall at ξ = 0,
+  U′ = 1/y is unbounded and the inviscid operator response near the wall has no bounded rate.
+- [EXACT for U = ln y] The log-layer operator response is ill-posed at the wall in the inviscid limit. Only the
+  viscous sublayer regularises it, which breaks the similarity.
+- So (b) cannot give a scale-free, well-posed fuller version. It can only move the edge.
+
+*(c) New candidate: an operator memory that is realisable by construction.* Prior art: Bowman, Krommes & Ottaviani
+(1993), the realizable Markovian closure, built for the nonrealizability that linear (wave) terms cause in a
+Markovianised closure. Their θ comes from a closure ODE with the damping rates symmetrised so that realisability
+holds.
+- Owed: a prior-art reading of exactly how the RMC treats operator-valued, non-normal damping, and whether its
+  construction applies to the wall-grid S1 + L.
+- If it does, the RMC-type operator memory is a well-posed fuller version against which A6 can be measured.
+
+**Status.** No well-posed fuller version of A6 is yet available. a‴ stays unfrozen. Next: the RMC prior-art reading,
+then, if it applies, a derivation entry for the realisable operator memory, judged before code.
