@@ -8332,8 +8332,10 @@ Consequences for this entry:
 
 #### 9.2 Rivals (the design's, unchanged)
 
-- **Z0t:** a Bobke trip/inflow artefact, with the memory counted from the trip.
-- **Z0g:** the same artefact behind any inflow, with a memory of at least 32 δ.
+- **Z0t (renamed rev 3.1: "first-station artefact"):** a Bobke artefact with the memory counted from the first committed
+  LES station (x = 200.7), not from the trip, whose location is not checked.
+- **Z0g:** the same artefact behind any dataset's inflow, with the window of §9.12 item 4 (D ≤ 40 δ, N ≥ 50 δ; the rev 2
+  "≥ 32 δ" is superseded).
 - **Z1:** E = F(β, Re_θ), a local function, vanishing at Re_θ ≳ 2400.
 - **Z2s:** rising β with a 6 δ memory, E ≈ −27·Δβ₆, where Δβ₆ = β(x) − β(x − 6δ₉₉(x)). It already misses b1n x₀ = 523
   in D69: −5.5 predicted against about −13 seen. Z3 (outer-stress lag) predicts the same as Z2s on every row.
@@ -8384,8 +8386,8 @@ Consequences for this entry:
   - b1n: Δβ₆ 0.09, Re_θ 1325. m18n: Δβ₆ 1.23, Re_θ 1578.
   - The two starts are at equal distance from the inflow.
 - **R3:** Rkein, both ending on profile stations:
-  - r91: 91.125 → 178.875 (Δβ₆ 0.33, Re_θ 4499, 14 δ from the inflow);
-  - p179: 178.875 → 310.0 (Δβ₆ 0.06, Re_θ 5503, 21 δ).
+  - r91: 91.125 → 178.875 (Δβ₆ 0.33, Re_θ 4499; ∫dx/δ₉₉ from the inflow 8.1 → 14.0 δ, judge rev 3);
+  - p179: 178.875 → 310.0 (Δβ₆ 0.06, Re_θ 5503; 14.0 → 20.9 δ).
 - **R4:** Coleman C at x₀ = −4.0, ending at −1.636 (Re_θ 4353 → about 8500; rising toward separation; 43–48 δ from the
   inflow).
 - **R5:** b1n and m18n at x₀ = 1500.
@@ -8443,7 +8445,7 @@ Expected magnitudes (from the SEEN calibration, each about ±4; reported against
 1. **Z5 row.** The design gives Z5's row as "Y | all N". It is written out cell by cell in §9.5. No change of content.
 2. **The cell count** is made explicit: 10 cells, "?" never a miss, I and UNRESOLVED neither a miss nor classified.
    The design's "fewer than 5 classified cells" is kept.
-3. **Undefined Z_off6.** Where DNS and LES differ by more than 2 points, Z_off6 is undefined, and every dependent cell
+3. **[Superseded by §9.12 item 1, rev 3.]** Undefined Z_off6. Where DNS and LES differ by more than 2 points, Z_off6 is undefined, and every dependent cell
    is I. The design says "the cell is I"; this applies it to every APG cell whose Re_θ,t interpolates through such a
    point.
 4. **C1 failure.** A C1 failure stops the run and needs a re-freeze. The design gives no consequence.
@@ -8484,7 +8486,8 @@ Coleman C, R4 (x₀ = −3.999, x_end = −1.636):
 
 **Decisions applied (coordinator, closing the forks):**
 1. **Z_off6.**
-   - Where only one R0 dataset covers the Re_θ, it is used. Where both cover it, the mean is used, and half their
+   - Where only one R0 dataset covers the Re_θ, it is used. "Covers" (rev 3.1, Reading A): the Re_θ lies within the span
+     of that dataset's R0 *end* Re_θ values. Where both cover it, the mean is used, and half their
      difference enters U as s_off.
    - Interpolation is ln-linear in Re_θ between R0 points.
    - Outside R0's range the end value is held, with u_x = |hold − ln-linear extrapolation from the last two points|.
@@ -8498,7 +8501,7 @@ Coleman C, R4 (x₀ = −3.999, x_end = −1.636):
    - **Z0t:** D where the Bobke distance from its first station at x_end is ≤ 40 δ₉₉. N where it is ≥ 50, and for every
      non-Bobke dataset. "?" between.
    - **Z0g:** the same window, measured from each dataset's own inflow.
-     - Rkein r91 ends 14+6 ≈ 20 δ and p179 ≈ 27 δ (both D). R4 ends at 48 (?). R5 is N.
+     - Rkein r91 ends at 14.0 δ and p179 at 20.9 δ (both D; corrected rev 3.1, judge finding 3; no cell changes). R4 ends at 48 (?). R5 is N.
      - Conditional (derived R0): Z0g says any inflow leaves the artefact. If the ZPG R0 stations used for Z_off6 at
        Re_θ ≤ 1410 are themselves within the window, Z_off6 contains the artefact, and E at R1/R2 is cancelled.
      - So if the Z5 flag (below) is Y, Z0g's R1 and R2 cells become "?". If it is N, they stand as D.
@@ -8569,3 +8572,27 @@ If Z5 is Y, Z0g and Z0t still differ on R3.
 
 **Ledger #87** is updated: it rests on the scored contrast, which §9.1 declares march-length-confounded, and its
 rivals are those of #90 (rev 2).
+
+#### 9.13 What the T2′ result may not claim (rev 3.1, from judge report 4)
+
+The result is an assumption test of ledger #90 only: a per-model class pattern over the nine APG cells, with Z5 reported
+separately. It may not claim:
+- any law;
+- blindness for R5 (previewed by the x0900 log; Z7's magnitude is calibrated on it) or R2 (continues D69's x₀ = 523);
+- that a Z0g miss at R1/R2 refutes Z0g. The Z5 flag cannot detect an artefact shared by the ZPG targets, because it
+  cancels in the flag (judge finding 1);
+- that a Z0t result concerns the trip. Z0t is a first-station artefact (the trip location is not checked);
+- that an R3 E is free of the run-length mismatch. The R3 runs are 6.6 and 7.8 δ₉₉(x₀) long, while Z_off6 comes from
+  6 δ marches;
+- separation of Z2s from Z3, or of a long rising-β memory from Z7 or Z0g;
+- that NEGATIVE excludes combinations of rivals;
+- that Z0g is separated from Z2s when Z5 = Y (they then differ on R3 p179 only).
+
+Two further limits:
+- σ_t is a smoothness residual of the target C_f, not a measured spread. No independent spread exists for Bobke, Rkein
+  or Coleman.
+- The R0 runs' own numerical error is not in U.
+
+The windows and thresholds (40/50 δ, β 0.25/0.5, Δβ₆ 0.15/0.30, Re_θ 2400) were set with the layout table in view, to
+reproduce the design's class table. They contain no outcomes, but they are not independently derived. Cells near a
+bound: R1 m18n β 0.241 against 0.25; r91 Δβ₆ 0.333 against 0.30.
