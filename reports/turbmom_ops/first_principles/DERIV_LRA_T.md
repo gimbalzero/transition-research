@@ -677,3 +677,79 @@ committed. Common settings:
 - Chollet, J.-P. & Lesieur, M. (1981), J. Atmos. Sci. 38, 2747-2757.
 - Kraichnan, R. H. (1976), J. Atmos. Sci. 33, 1521-1536.
 - Orszag, S. A. (1970), J. Fluid Mech. 41, 363-386.
+
+### 9.7 Outcome of the 9.6 freeze so far (2026-12-15; the formal verdict waits for the fine pass)
+Written after the 9.6 section, which is not edited.
+- Valid frozen passes so far (rule 1 met for each), with κ from fp63_kappa.log:
+  - coarse: κ = 1.4706;
+  - alt (start ×10, width ×2): 1.4707, the same fixed point from two starts;
+  - cs0195: 1.5678.
+- The band is [0.37, 0.43]. Reaching it would need a coarse-to-fine move of over 70%, so the expected headline is FAIL. The formal verdict is fp65_verdict.log, once a fine copy is in.
+- Assumption test of A6′ (fp66_memory_diag.log, at the coarse fixed point with R held fixed): the 9.3 response solved without the exponential shortcut.
+  - The memory half-life is 3-7× the exponential's.
+  - θ_true/θ_exp over the quadrature triads: median 5.25, 5-95% range 3.5-7.6.
+  - A7 is under 1% of η_∞.
+- A7 dependence: C_s −24% gives κ +6.6%. It cannot close a factor of 3.7.
+- Named broken assumption: **A6′**. Its signed expected failure (too little memory, so too little transfer) is what is observed, at a size of about 5×. A7 is a secondary contributor. A6 itself (scalar memory) is not tested by this.
+
+### 9.8 Rival (a‴): A6 with the closure's own memory (A6′ removed) (paper, 2026-12-15; not frozen)
+**What changes.** Only θ. 9.2 already defines θ_kpq = ∫_0^∞ g_k g_p g_q dτ under A6. Rival (a″) replaced g by
+exp(−μ τ) (A6′). Rival (a‴) uses the g that the 9.3 response equation gives at the same fixed point.
+
+**Equations, in the frame |k| = 1 (similarity, 9.3).** Write g_m(τ) = g(φ_m; |m| τ), and let G(φ; s) = ∫_0^s g(φ; s′) ds′.
+- dg(φ_k; s)/ds = −η(φ_k; s) g, with g(φ; 0) = 1.
+- η(φ_k; s) = η_A7(φ_k) + Σ_q a_k(q) G(φ_q; |q| s) / |q|.
+  - a_k(q) = −w_q Re tr(W P_k S1[R_q] R_k) / tr(W R_k) is the S1 contribution of background node q with unit time
+    weight. This is 9.3 term by term: the weight there is ∫_0^τ g_q.
+  - η_A7 = −⟨R_k, G7_k R_k⟩_W / ⟨R_k, R_k⟩_W, the A7 decay rate, as in 9.6 reading B.
+- θ_kpq = ∫_0^∞ g(φ_k; τ) g(φ_p; |p| τ) g(φ_q; |q| τ) dτ.
+- The Lyapunov equation, A7, the window W and κ = sqrt(I_window + I_A7) are exactly as in 9.6.
+- The fixed point is the pair (R, g). For given R, g is the solution of a closed scalar problem, so the outer
+  iteration runs on R alone.
+
+**A7′ [ASSUMPTION, made explicit here; it was implicit in 9.6].** The A7 part of the rate acts from τ = 0 at full
+strength: the sub-table eddies have no memory of their own on the time of a table mode.
+- Why it is reasonable: the sub-table scales are smaller than every table scale, so their own times are the
+  shortest.
+- Expected failure: modes near ξ_max, where the scales are comparable.
+- In a″ the distinction did not matter, because every part of the rate entered only through its asymptote.
+
+**Exact consequences.**
+- Energy conservation per triad: θ is symmetric in (k, p, q) and common to the six members (9.2).
+- Realisability: g = exp(−∫η) > 0 for any real η, so θ > 0, F ≥ 0 and R ≥ 0 whenever B is stable (9.2). This holds
+  even where a contribution a_k(q) is negative.
+- Limits:
+  - At s → ∞, η → η_∞ = η_A7 + Σ_q a_k(q) G(φ_q; ∞)/|q|. That is the 9.3 asymptote; the 9.6 μ iteration solved it
+    with G(∞) = 1/μ.
+  - a″ is recovered exactly by replacing g with exp(−η_∞ s).
+  - So a‴ removes one assumption (A6′) and adds none, apart from making A7′ explicit.
+- Small s: η(s) ≈ η_A7 + s Σ_q a_k(q) = η_A7 + O(s), so g ≈ 1 − η_A7 s − ½ s² Σ a. Without A7, the memory starts
+  Gaussian, as the Lagrangian response of LRA and DIA does (Kraichnan 1959; Kaneda 1981). This is why θ exceeds
+  1/Σμ.
+
+**Ledger (a‴).**
+
+| Label | Statement | Expected failure |
+|---|---|---|
+| A1, A2′ | as in 8.9 | strong shear, near-wall rows |
+| A6 | scalar memory per mode, Q_m(τ) = g_m R_m (FDT-like) | strongly sheared, anisotropically decorrelating triads; any error in the FDT-like form of Q |
+| A7, A7′ | as in 9.6; the A7 rate acts without memory | top-of-table modes |
+| W | the table window | a log layer set by its outer cut-off |
+
+There is no calibrated constant beyond C_s, which keeps its 9.6 value and alternatives.
+
+**Owed before a freeze.**
+1. Code (lra_t/memory.py and fp67_a6m_solve.py): the g solve and θ per triad.
+   - Code check: at the coarse a″ state, the module must reproduce the fp66 numbers (median ratio 5.25) when given
+     the same s grid.
+   - Convergence of θ in the s grid: two grids, with a median θ change under 1e-3.
+2. A smoke at coarse settings that prints no κ, no I and no production. It reports B stability, R ≥ 0, T/noise and the
+   g half-lives only.
+3. The judge in DERIVATION mode on 9.7-9.8.
+4. A frozen prediction in the form of 9.6: the same band, rules and run table, with the SEEN list extended by 9.7.
+   - SEEN must say that the a″ κ and the θ ratio of 5 were seen.
+   - The crude scaling R ∝ θ-factor^−2 suggested an I reduction of about 25×. That is the size needed, so the a‴
+     prediction is not blind in the strict sense. It is a prediction of the same form with one fewer assumption, made
+     after the failure of its predecessor was diagnosed.
+
+**References:** Kraichnan, R. H. (1959), J. Fluid Mech. 5, 497-543. Kaneda, Y. (1981), J. Fluid Mech. 107, 131-145.
