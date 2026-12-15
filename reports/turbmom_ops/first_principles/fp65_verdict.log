@@ -1,0 +1,13 @@
+Rule 1 (validity):
+  coarse    VALID    58 its, dr 6.1e-06, maxRe(B) -5.57e-01, min eig -8.1e-16, T/noise -0.0061   kappa 1.4706
+  fine      VALID    64 its, dr 4.1e-06, maxRe(B) -5.43e-01, min eig -7.4e-16, T/noise -0.0058   kappa 1.4306
+  fine2     MISSING  missing
+  fine3     MISSING  missing
+  cs0195    VALID    62 its, dr 3.5e-06, maxRe(B) -5.98e-01, min eig -9.6e-16, T/noise -0.0083   kappa 1.5678
+  cs015     VALID    71 its, dr 7.1e-06, maxRe(B) -6.20e-01, min eig -7.9e-16, T/noise -0.0099   kappa 1.6637
+  ximin003  VALID    69 its, dr 9.6e-06, maxRe(B) -6.37e-01, min eig -7.7e-16, T/noise -0.0057   kappa 1.9329
+  ximax60   VALID    80 its, dr 1.4e-04, maxRe(B) -7.79e-01, min eig -1.0e-15, T/noise -0.0095   kappa 1.6387
+  alt       VALID    39 its, dr 2.2e-06, maxRe(B) -5.57e-01, min eig -6.8e-16, T/noise -0.0061   kappa 1.4707
+Rule 2: coarse 1.4706, fine (fine) 1.4306, delta 0.0400 (2.80%)
+  rule 2 outcome: UNCONVERGED (coarse-fine difference > 2%)
+HEADLINE (rule 7): UNCONVERGED (coarse-fine difference > 2%)

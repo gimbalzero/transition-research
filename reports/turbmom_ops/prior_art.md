@@ -503,3 +503,9 @@ inhomogeneous wall LRA. N1, medium confidence, shallow.
   term and cross diffusion). No algebraic closure was found that passes walls, both jets, wake and mixing layer.
 - Untried: a transport-free local length that orders plane > round and keeps wake/jet near 1 without moving walls;
   normal-stress anisotropy as the jet lever (the c_n idea of Result 91). N2, medium confidence, standard depth.
+
+**Transported a1 BEFORE (D60: the jet/wake length ratio is carried by a1).** [Prior-art report](prior_art_reports/transported_a1_before.md).
+- The identity l_m = a1^{3/2} L_k/(P/ε) is Bradshaw's dissipation length: N0.
+- "a1 differs between free flows at P = ε" is published for jets and the mixing layer (Eisfeld 2017-2021): N1. No plane-wake a1 was found.
+- Transporting v² or a1 is a known model class (v2-f, Reynolds-stress models): N0. Measured round-jet data (higher v²/k, lower a1) contradict a v²-based remedy.
+- Overall N2, medium confidence, shallow search.

@@ -863,6 +863,22 @@
    "difference": "an algebraic, transport-free local length with one constant set passing walls (incl. Couette), both jets, wake and mixing layer was not found; its parts are published",
    "report": "reports/turbmom_ops/prior_art_reports/principle_jet_fix_before.md",
    "second_check": null
+  },
+  {
+   "item": "Transported a1 (D60)",
+   "kind": "idea",
+   "title": "The jet/wake mixing-length ratio is carried by the structure parameter a1 (shear stress over k); a unifying rule would transport a1 or v²/k (before any derivation)",
+   "stage": "before",
+   "date": "2026-12-15",
+   "commit": "9d792dd",
+   "rating": "N2",
+   "confidence": "medium",
+   "depth": "shallow",
+   "read_in_full": 1,
+   "nearest": "Eisfeld 2017-2021: constant-anisotropy layer at P=ε; b_xy differs between plane jet, round jet and mixing layer and is tied to the round/plane anomaly",
+   "difference": "extends the a1 explanation to the plane wake and proposes transporting v²/a1 instead of flow-type coefficient switching; measured round-jet v²/k vs a1 ordering contradicts a v²-based remedy",
+   "report": "reports/turbmom_ops/prior_art_reports/transported_a1_before.md",
+   "second_check": null
   }
  ],
  "owed": [
