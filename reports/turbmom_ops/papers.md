@@ -633,7 +633,7 @@ Columns:
 | Weygandt1993 | Weygandt & Mehta (1993), flat-plate wake experiment (as cited by Moser et al. 1998). details? | doi? | data/plane_wake_moser1998 README; R55 | ? |
 | Wilcox1988 | Wilcox (1988), k–ω model constants. details? | doi? | src/turbmom/komega.py | ? |
 | Wilcox2006 | Wilcox (2006), k–ω model (cross-diffusion, stress limiter, f_β). details? | doi? | D44; src/turbmom/sigma.py, komega.py; R62, R77, R78; rans2d_curv.KOmega2006; tools/unfinished/scorecard_sep_unfinished.py (unfinished) | ? |
-| Wilcox2008 | Wilcox, D. C. (2008). Formulation of the k-ω turbulence model revisited. AIAA J. 46(11), 2823–2838 | doi:10.2514/1.36541 | R78; D18; prior_art (I6); baseline_verification.md V5-V8 (Table 1 p. 2826, Table A1 p. 2836; read from a course-page copy, not a lawful open copy) | wanted |
+| Wilcox2008 | Wilcox, D. C. (2008). Formulation of the k-ω turbulence model revisited. AIAA J. 46(11), 2823–2838 | doi:10.2514/1.36541 | R78; D18; prior_art (I6); baseline_verification.md (k-ω free-shear items withdrawn: no lawful copy) | wanted |
 | Wolfshtein1969 | Wolfshtein, M. (1969). The velocity and temperature distribution in one-dimensional flow with turbulence augmentation and pressure gradient. Int. J. Heat Mass Transfer 12(3), 301-318 | 10.1016/0017-9310(69)90012-X | derivations; D52 (two-layer k-l_ε neighbour); not read | wanted |
 | Woodcock2015 | Woodcock & Marusic (2015). Phys. Fluids 27. details? | doi? | derivations | ? |
 | Wygnanski1969 | Wygnanski, I. & Fiedler, H. (1969). J. Fluid Mech. 38, 577 (round jet). details? | doi? | data/round_jet_hcg1994 README (S = 0.086); R72, R75, R78; wanted | ? |
