@@ -16,9 +16,9 @@ SPEC = os.path.join(HERE, "..", "reports", "turbmom_ops", "progress_benchmark.js
 MODELS = (("sa", "S-A"), ("kw", "k-w 2006"))
 # benchmark row name -> (case, primary grid, coarse grid, quantity in the cell logs, flag)
 RUN = {
-    "backward-facing step x_r": ("step", "l2", "l3", "x_r/H", "TMR-verified (S-A)"),
-    "periodic hill x_reat": ("hill", "192", "96", "x_reat/H", "no code ref."),
-    "NASA hump bubble length": ("hump", "409", "205", "L_b/c", "TMR-verified (S-A)"),
+    "backward-facing step x_r": ("step", "l2", "l3", "x_r/H", "S-A: CFL3D-checked; k-w: no 2-D ref."),
+    "periodic hill x_reat": ("hill", "192", "96", "x_reat/H", "S-A, k-w: no code ref."),
+    "NASA hump bubble length": ("hump", "409", "205", "L_b/c", "S-A: CFL3D-checked; k-w: no 2-D ref."),
 }
 
 
@@ -53,7 +53,10 @@ def main():
           " reports/turbmom_ops/progress_benchmark.json (Result 114)")
     print("  S-A = Spalart-Allmaras SA-noft2; k-w 2006 = Wilcox (2006) k-omega with stress limiter; primary grid value")
     print("cell: value, * = a solver stop test was not met, † = primary and coarse differ by more than 2%,"
-          " ✓/✗ = inside/outside the band; – = the model/solver cannot run the row (see notes)")
+          " ✓/✗ = unrounded value inside/outside the band; – = the model/solver cannot run the row (see notes)")
+    print("Flag: whether this code's model has a solver-vs-solver reference on the row (CFL3D-checked = this code's S-A"
+          " reproduces CFL3D SA on the case: hump +0.09%/+0.10% at 409x109, step +0.7% at level 2 with the fast"
+          " solver); k-w cells are this code's k-omega 2006, with no 2-D reference verification")
     print()
     print("| Row | Quantity | Target | Flag | S-A | k-w 2006 |")
     print("|---|---|---|---|---|---|")

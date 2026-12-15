@@ -361,6 +361,20 @@ def describe(cell):
         f"; run only if cell {gate} met its stop test" if gate else "")
 
 
+def y1plus(s, case, grid):
+    """First-cell centre distance in wall units along the lower wall: (max, median). Step: floor x > 0. Hill and
+    hump: the whole lower wall (curvilinear: nearest-wall distance of the first cell row). Printed only (judge C4)."""
+    if case == "step":
+        xf, yf, xc, yc = step_geometry(grid)
+        tau = s.wall_shear("S")[xc > 0]
+        y1 = 0.5 * s.dy[0] * np.ones_like(tau)
+    else:
+        tau = s.wall_shear("S")[2]
+        y1 = np.asarray(s.wall_dist).reshape(s.nx, s.ny)[:, 0]
+    yp = y1 * np.sqrt(np.abs(tau)) / s.nu
+    return float(np.max(yp)), float(np.median(yp))
+
+
 def main(cell):
     case, model, grid = parse(cell)
     print(f"R114 cell {cell}: {describe(cell)}")
@@ -395,5 +409,7 @@ def main(cell):
               f"  x_reat/c {r['reat']:.4f}")
         print(f"C_f sign changes in 0.3-1.6: {r['nzero']}  inflow speed {r['uin']:.4f}")
         stop = d["caps_ok"] and hist[0] < TOL and hist[1] < TOL and finite
+    ymax, ymed = y1plus(s, case, grid)
+    print(f"first-cell y1+ on the lower wall: max {ymax:.3f}  median {ymed:.3f}")
     print(f"status: ok  iters {d['it']}  final dvel {hist[0]:.1e}  dturb {hist[1]:.1e}")
     print(f"stop test met: {'yes' if stop else 'no'}")
