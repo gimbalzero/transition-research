@@ -927,6 +927,22 @@
    "difference": "harmonic two-surface distance as the algebraic length with turbulent edges as surfaces, laminar-forcing tau, (r/R)^q, one constant set across walls, boundary layers and free shear; not found",
    "report": "reports/turbmom_ops/prior_art_reports/principle_after_r115.md",
    "second_check": null
+  },
+  {
+   "item": "D70 history variable (JK lag)",
+   "kind": "idea",
+   "title": "History state variable added to the stress-length Principle for APG boundary layers (Johnson-King and lag-model prior art)",
+   "stage": "before",
+   "date": "2026-12-15",
+   "commit": "ad04f18",
+   "rating": "N1",
+   "confidence": "medium",
+   "depth": "standard",
+   "read_in_full": 3,
+   "nearest": "Johnson & King 1985 (lagged tau_max entering the inner nu_t via sqrt(tau_m), and sigma(x) in the outer); Vinuesa et al. 2017 (accumulated beta-bar replacing local beta)",
+   "difference": "Z sets the inner-length target with the sign of raising early-ramp C_f; the JK, Shang-Hankey and SST lags act the other way, and beta-bar is a correlation, not a closure",
+   "report": "reports/turbmom_ops/prior_art_reports/d70_history_lag_jk_before.md",
+   "second_check": null
   }
  ],
  "owed": [

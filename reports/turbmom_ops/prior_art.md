@@ -531,3 +531,13 @@ inhomogeneous wall LRA. N1, medium confidence, shallow.
   layers and free shear. N2, medium confidence, standard depth (unchanged from the R61 AFTER rating).
 - Open: Galbraith 1977, Johnson & King 1985, Pirozzoli 2014, Wolfshtein 1970 primaries not read.
 
+
+### D70 history variable: Johnson–King and lag models (BEFORE, ad04f18, 2026-12-15)
+Report: [d70_history_lag_jk_before.md](prior_art_reports/d70_history_lag_jk_before.md). A history state variable in an
+algebraic stress-length rule for APG is **N1** (Johnson & King 1985; Shang–Hankey relaxation). The published lags
+(JK, Shang–Hankey, SST limiter) all lower the stress on a rising APG, the inferred sign being lower early-ramp C_f, the
+same direction as the D69 deficit; no published history variable raising C_f at APG onset was found (medium-low
+confidence). The sign-matched variant is N2 (β̄ of Vinuesa 2017 is a correlation). Schlatter et al. 2018 report β
+constant only for x 500–2300 (b1), x ≳ 1000 (b2), and about 6.5 δ99 to forget the initial development: published
+support for rival Z0 (early-ramp LES out of equilibrium). Coleman, Rumsey & Spalart 2018 §4: eight RANS models give
+C_f low ahead of APG separation and in their low-Re ZPG entry.
