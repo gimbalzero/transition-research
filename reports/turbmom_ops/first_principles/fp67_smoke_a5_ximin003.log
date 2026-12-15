@@ -126,3 +126,14 @@ it 40: dr 1.87e-03 maxRe(B) -5.74e-01 min eig -6.7e-16 T/noise -0.0090 sink/nois
    step AA6; g solve 0 its (change 4e-03); g half-life [2.998 3.139 3.523 4.139 4.977 4.139 3.523 3.139]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.002 0.001 0.001 0.001]
 it 41: dr 1.03e-03 maxRe(B) -5.76e-01 min eig -6.0e-16 T/noise -0.0088 sink/noise -0.0129 [20288s]
    operator memory: max m 1.0034; max |m(TMAX)| 1.5e-02; int m per angle [3.52  3.675 4.173 4.948 5.991 4.948 4.173 3.675]; min theta +2.33e-04
+   step AA6; g solve 0 its (change 1e-03); g half-life [2.998 3.139 3.523 4.139 4.977 4.139 3.523 3.139]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.002 0.001 0.001 0.001]
+it 42: dr 8.58e-04 maxRe(B) -5.78e-01 min eig -7.8e-16 T/noise -0.0088 sink/noise -0.0129 [20793s]
+   operator memory: max m 1.0035; max |m(TMAX)| 1.5e-02; int m per angle [3.533 3.688 4.186 4.96  6.006 4.96  4.186 3.688]; min theta +2.34e-04
+   step AA6; g solve 0 its (change 2e-03); g half-life [2.998 3.139 3.523 4.139 4.977 4.139 3.523 3.139]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.002 0.001 0.001 0.001]
+it 43: dr 3.04e-04 maxRe(B) -5.76e-01 min eig -6.3e-16 T/noise -0.0089 sink/noise -0.0129 [21283s]
+   operator memory: max m 1.0034; max |m(TMAX)| 1.5e-02; int m per angle [3.529 3.684 4.181 4.954 5.998 4.954 4.181 3.684]; min theta +2.34e-04
+   step AA6; g solve 0 its (change 8e-04); g half-life [2.998 3.139 3.523 4.139 4.977 4.139 3.523 3.139]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.002 0.001 0.001 0.001]
+it 44: dr 2.83e-04 maxRe(B) -5.77e-01 min eig -6.5e-16 T/noise -0.0089 sink/noise -0.0129 [21825s]
+   operator memory: max m 1.0034; max |m(TMAX)| 1.5e-02; int m per angle [3.528 3.683 4.18  4.953 5.996 4.953 4.18  3.683]; min theta +2.33e-04
+   step AA6; g solve 0 its (change 2e-04); g half-life [2.998 3.139 3.523 4.139 4.977 4.139 3.523 3.139]; g at s_max 0.0e+00; A7 share of eta(inf) [0.001 0.001 0.001 0.001 0.002 0.001 0.001 0.001]
+it 45: dr 8.18e-05 maxRe(B) -5.77e-01 min eig -6.3e-16 T/noise -0.0089 sink/noise -0.0129 [22331s]
