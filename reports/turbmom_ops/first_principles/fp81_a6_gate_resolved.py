@@ -91,7 +91,8 @@ def response(j):
         _A = ops.Aadv.copy(); _A[0:n, n:2 * n] = 0.0; Lr = ops.P @ _A
     B0 = Sl @ (Lr + Gs) @ S
     # m(tau) accumulated step by step (memory O(n^2), not O(NSTEP n^2)); identical to lag_from_eul + trace (fp81 check)
-    R = K["R"]; den = np.real(np.sum(Wd * np.diag(R))); X = Sl @ R; U = np.tile(ops.lnxi, 3)
+    R = K["R"] if os.environ.get("WEIGHT", "R") == "R" else K["P"]   # WEIGHT=P: the R-independent response projection m^G (A6‴, 9.17 answers)
+    den = np.real(np.sum(Wd * np.diag(R))); X = Sl @ R; U = np.tile(ops.lnxi, 3)
     mval = lambda rh, t: np.real(np.sum(Wd * np.exp(1j * ops.c * U * t) * np.sum((S @ rh) * X.T, axis=1))) / den
     rho = np.eye(B0.shape[0], dtype=complex); S1p = S1t(0); m = [mval(rho, TAU[0])]
     for l in range(len(TAU) - 1):
@@ -106,12 +107,12 @@ with get_context("fork").Pool(NW) as p:
     out = p.map(contribs, range(Nt))
 A = np.array([o[0] for o in out]); B = np.array([o[1] for o in out]); EA7 = np.array([o[2] for o in out])
 gt, its, dg = solve_g(A, EA7, QQ[0], Nt, s=s, B=B)
-print("LIFTUP=0 (lift-up removed from the response) " if os.environ.get("LIFTUP", "1") != "1" else "", end=""); print(f"N={n} NSTEP={len(TAU) - 1} TMAX={TAU[-1]:g} G7=zero-flux SHEARW={os.environ.get('SHEARW', '1')}; state {os.path.basename(st)} (n0 {n0}, interpolated); a''' g solve {its} its (change {dg:.1e}), g(s_max) {gt[:, -1].max():.1e}")
+print("LIFTUP=0 (lift-up removed from the response) " if os.environ.get("LIFTUP", "1") != "1" else "", end=""); print("WEIGHT=P (response projection m^G) " if os.environ.get("WEIGHT", "R") != "R" else "", end=""); print(f"N={n} NSTEP={len(TAU) - 1} TMAX={TAU[-1]:g} G7=zero-flux SHEARW={os.environ.get('SHEARW', '1')}; state {os.path.basename(st)} (n0 {n0}, interpolated); a''' g solve {its} its (change {dg:.1e}), g(s_max) {gt[:, -1].max():.1e}")
 ST = {"gt": gt}
 # per-angle checkpoint (CKPT=1): each finished angle's m(tau) is saved; a rerun with the same settings loads it and
 # computes only the missing angles.  Each angle is computed independently and deterministically, so the output is
 # identical to an uninterrupted run (fp81_ckpt_check.log).
-CKD = os.environ.get("CKPTDIR", os.path.join(HERE, "states_a6", f"fp81_ckpt_{os.path.basename(st)[:-4]}_N{n}_S{len(TAU) - 1}_T{TAU[-1]:g}" + ("_noliftup" if os.environ.get("LIFTUP", "1") != "1" else "")))
+CKD = os.environ.get("CKPTDIR", os.path.join(HERE, "states_a6", f"fp81_ckpt_{os.path.basename(st)[:-4]}_N{n}_S{len(TAU) - 1}_T{TAU[-1]:g}" + ("_noliftup" if os.environ.get("LIFTUP", "1") != "1" else "") + ("_wP" if os.environ.get("WEIGHT", "R") != "R" else "")))
 USECK = os.environ.get("CKPT") == "1"; done = {}
 if USECK:
     os.makedirs(CKD, exist_ok=True)

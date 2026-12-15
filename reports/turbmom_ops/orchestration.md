@@ -119,6 +119,9 @@ about 15 minutes therefore checkpoints and resumes, and this holds for frozen ru
 - **Provenance.** The log keeps every solver "resumed from ... at it N" line. A verdict script reads the iteration
   lines as usual. A resume never changes settings: the launcher reuses the command it is given, and a changed command
   needs a fresh start.
+- **Copy the frozen command, never retype it.** The command and env of a frozen run are copied from the freeze table
+  (2026-12-15: a relaunch brief retyped from memory gave the a″ fine pass the coarse NT, NPSI and NR; the helper caught
+  it against 9.6). The owning session checks the command against the table before the first launch.
 
 ## Integrate and verify
 

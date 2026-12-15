@@ -1135,3 +1135,20 @@ Each item gets an exact property, a rule written first, and a run of at most abo
     exponential of the average rate);
   - otherwise mixed.
   The same three numbers are reported at φ = 0 (r_full 1.087). Screen-grade diagnostic; it is not evidence for a law.
+
+- 2026-12-15 05:18 UTC, split check read (fp81_a6_gate_resolved_n48_s4000_noliftup.log, helper, 6c89a78).
+  - At φ = π/2: r_noLU − 1 = 0.259 ≥ 0.244, so by the rule as written the longer operator memory there is mainly
+    "not lift-up" (the rule's label "spread of damping rates" overreached; see the correction below). Lift-up adds the other 0.107 (29%): it keeps m ≈ 1 at early times
+    (m(0.25) = 1.000 with lift-up, 0.987 without; g 0.986).
+  - At φ = 0: r_noLU = 1.096 against r_full 1.087, so lift-up plays no part.
+  - Reading: without lift-up, m and g share the initial slope at every angle and separate later. [Corrected 05:24,
+    judge 9.17: what remains is "not lift-up". It mixes rate spread, non-normal and non-commuting parts, differential
+    advection and the projection, and their shares are not measured. "Biased short by construction" is withdrawn.]
+    Paper: DERIV 9.17 and its answers.
+
+- 2026-12-15 05:26 UTC, events and new screens.
+  - Container restart at 05:16:52 killed the fp81 n80 run before any angle was saved. It was relaunched through the
+    launcher (fresh, 05:25). More scheduled check-ins were added so that every wake calls the launcher.
+  - A6‴ screen (fp81 WEIGHT=P, n48 s4000, helper; default checked unchanged): the response memory weighted by the
+    projector P (m^G) against the energy-weighted m. It reports ∫m^G/∫m per angle. This is information only: the A6‴
+    gate (10%) is applied on the a⁵ state (9.17 answers, item 3), not here.

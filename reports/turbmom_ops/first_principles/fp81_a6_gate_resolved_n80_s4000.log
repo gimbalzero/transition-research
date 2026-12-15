@@ -1,2 +1,1 @@
-commit 195da10; cmd: ../../../.venv/bin/python fp81_a6_gate_resolved.py; env: N=80 NSTEP=4000 NWORK=3 OMP_NUM_THREADS=1 TMAX=20 
-N=80 NSTEP=4000 TMAX=20 G7=zero-flux SHEARW=1; state smoke_a3_coarse.npz (n0 32, interpolated); a''' g solve 29 its (change 8.7e-10), g(s_max) 0.0e+00
+commit 08cb8d2; cmd: ../../../.venv/bin/python fp81_a6_gate_resolved.py; env: N=80 NSTEP=4000 NWORK=3 OMP_NUM_THREADS=1 TMAX=20 
