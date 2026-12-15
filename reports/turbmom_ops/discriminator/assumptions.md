@@ -107,3 +107,9 @@ is used.
 | 68 | Rotation dominance of the mean deformation (q < 0) shortens the stress length by 1 − β Ri, Ri = −q (candidate R1, flank cut) | Bradshaw's curvature–buoyancy analogy; q ≈ −2e′ in curved shear (D56 §2) | — | Ri on the jet flank (10⁻³–3·10⁻²) is below the curved-layer range | screened out (D56 §11, screen-grade): no single β passes both jets (plane near β 8, round near β 4); cliff-like, non-monotone response |
 | 69 | β from convex curved wall layers (7–10) transfers to the free-shear flank | one rotation-dominance response | Bradshaw 1973 (secondary) | Lucarelli et al. 2018 α ≈ 1 in wave layers | proposed, untested |
 | 70 | The paper response of the Principle's similarity S to a flank cut is the direct path through f(1) = ½ plus the edge path through x_e | the structure of the similarity problem | — | frozen-shape estimates are not bounds (A63 broken) | **BROKEN** (D56 screen: the edge path collapses ξ_1%; P-D56 falsified) |
+
+### D57
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 71 | A free-shear correction acts only in the Principle's no-owning-wall branch, as a function of the layer's similarity indices (decay D_L, growth G_L) | bit-identity on every wall-owned row by construction | D57 §4: such a g(D_L) cannot pass the round jet and the wake (both D_L = 1, disjoint needs); monotone-in-D_L members cannot pass ML r = 0.6, plane jet and round jet | position-dependent functionals are outside it | **class examined: NEGATIVE (exact given E1)** |

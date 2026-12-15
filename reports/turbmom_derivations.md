@@ -6356,3 +6356,135 @@ Outcome: below, after the run.
 Reading: within the screen, the flank cut acts as a threshold switch on the edge rather than as a graded response,
 and it cannot place both jets with one constant. Member (a) drops below (d), the layer functional, which is now the
 top open member.
+
+## D57 (2026-12-15). A layer functional for the Principle's free-shear branch (D45 §8): what must it reduce to on wall flows, what does it measure, and can it pass the jets? Status: CLASS STATEMENT on paper. Prediction P-D57 committed before the screen; screen below (§11). Research session `claude/principle-jets-derivation`.
+
+### 1. Question and literature
+
+D56 left one top open member: a non-local layer functional (D45 §8).
+
+- **Constraint 1:** parallel wall flows must stay bit-identical by construction, not by a switch.
+- **Constraint 2:** the functional must say which free-shear quantity it measures, and why that quantity differs
+  between the plane and round jets.
+
+Literature and repository:
+- D45 §8: a functional scale needs c_w/c_j > 1.09.
+- Result 61's entrainment front passes the plane jet, but D44 rules out one β over seven rows.
+- D17b: wake = temporal jet.
+- Result 18 and D55 E1: S ∝ (length factor)² on self-similar rows.
+- Classical similarity theory (Tennekes & Lumley ch. 4; Pope ch. 5): the decay laws u_s ∝ x^{−1/2} (plane jet,
+  plane wake), x^{−1} (round jet), x^{−2/3} (round wake), x⁰ (mixing layer).
+
+### 2. Where the functional acts (construction, not a switch)
+
+The Principle's length is l = D κ min(d_w τ̂^p (r/r_w)^q, H(b₋, b₊)(r/r_b)^q). A point that no wall owns has
+d_w = ∞ and D = 1, so its length is the edge–edge term κ H(b₋, b₊)(r/r_b)^q. This "no owning wall" branch is
+Result 50's ownership rule, not a flow label (R4).
+
+The functional multiplies only that branch: l_free = κ H(b₋, b₊)(r/r_b)^q · g(Φ). By construction:
+- **Wall-owned layers:** in channels, pipes, Couette, Couette–Poiseuille, open channel, boundary layers (ZPG, APG,
+  high-Re) and the wall jet, a wall owns every point (Result 50), so the branch is never used and every one of these
+  rows is bit-identical, marched rows included.
+- **Rows it acts on:** the self-similar plane jet, round jet and plane wake; the marched mixing layers; the marched
+  wake; and the held-out round wake.
+
+### 3. The quantity measured, and the exact consequence
+
+**Φ is the layer's decay index**
+
+    D_L = − d ln ΔU / d ln W,
+
+where ΔU is the layer's velocity difference (excess or deficit maximum, or U₁ − U₂) and W is its edge-to-reference
+width. Both are layer functionals already used by the Principle's edge rule. Both are differences and widths, so
+D_L obeys R1–R3. It needs the streamwise derivative of two layer scalars, which the marching solvers have.
+
+| Self-similar row | D_L (exact, similarity exponents) |
+|---|---|
+| plane jet | ½ |
+| round jet | 1 |
+| plane wake | 1 |
+| round wake | 2 |
+| mixing layer | 0 |
+
+**Why it differs between plane and round jets.** The momentum flux u_c² W^j is conserved (j = 1 planar, 2 round), so
+u_c ∝ W^{−j/2}. The round jet spreads its momentum over an area ∝ W², the plane jet over a width ∝ W. The round jet's
+excess therefore decays twice as fast per unit growth. It is the axisymmetric geometry acting on the momentum
+budget, a property of the layer and not of any point.
+
+**E1 applies to the whole row.** D_L is one number per self-similar layer, so g(D_L) is a uniform length factor on
+that row. By D55 E1, S → g² S exactly. (The marched mixing layers carry this as a paper statement; the jets are
+checked by the screen in §11.) The factors needed are D55 E1's:
+
+| Row | D_L | g needed |
+|---|---|---|
+| mixing layer r = 0.6, 0.9 | 0 | 1.017–1.377 |
+| mixing layer r = 0 | 0 | 0.883–1.196 |
+| plane jet | ½ | 0.742–0.779 |
+| round jet | 1 | 0.833–0.907 |
+| plane wake | 1 | 0.929–1.229 |
+
+### 4. Result (exact, given the logged Principle values and E1)
+
+- (i) The round jet and the plane wake share D_L = 1 but need disjoint factors (≤ 0.907 against ≥ 0.929). **No
+  function g(D_L) passes both.** The gap is 2.4%.
+- (ii) Even without the wake, g must be non-monotone along D_L: g(0) ≥ 1.017, g(½) ≤ 0.779, g(1) ≥ 0.833.
+- (iii) Adding the growth index G_L = W W″/W′² = (n−1)/n separates the wake (G −1) from the jets and the mixing
+  layer (G 0). It is translation-invariant in x. But at G = 0, (ii) still forces a non-monotone g in D_L.
+
+So the only members of g(D_L, G_L) that pass are fits through three or more prescribed intervals, with no
+monotone physics. Such a fit is not proposed.
+
+Scope of (i)–(iii):
+- functionals constant over a self-similar layer that depend only on its similarity exponents;
+- the Principle's edge branch.
+
+Functionals that vary across the layer (Result 61's front, which is position-dependent) are outside it.
+
+Calibrated constants: none. This is a class statement.
+
+### 5. Closure assumptions (ledger #71)
+
+| ID | Statement | Why | Where it fails |
+|---|---|---|---|
+| A71 | A free-shear correction to the Principle acts through the no-owning-wall branch only, as a function of the layer's similarity indices | it gives bit-identity on every wall-owned row by construction | functionals that vary across the layer, or that act on wall-owned layers (the wall jet's outer part), are outside it |
+
+### 6. Prediction P-D57 (committed before the screen)
+
+- **(P1, exact):** no g(D_L), and no g(D_L, G_L) monotone in D_L at fixed G_L, passes the mixing layer r = 0.6, the
+  plane jet and the round jet together. This follows from the logged Principle values and E1.
+- **(P2, the load-bearing step, tested in §11):** the solver honours E1 on the jets. Multiplying the Principle's
+  free-shear length by a constant a (via κ → aκ in `sigma.similarity`, `const`) gives S(a)/S(1) = a² to within 0.5%
+  at a = 0.76 and 0.87, on both jets, at n 1001 and 2001.
+  - If P2 fails, the edge is not closed under scaling and (i)–(iii) lose their exactness.
+  - If P2 holds, the "summary" reading of E1 is exact for one-number-per-layer functionals.
+
+Uncertainties:
+- prediction uncertainty: none for P1 given E1 (a theorem on intervals);
+- measurement spread: the row bands, which carry the 2.4% gap in (i);
+- numerical error: the scorecard's own two-grid convergence for the Principle's values, and P2's tolerance.
+
+### 7. SEEN
+
+D55 and D56 with their logs; `validation/turbmom_scorecard_k.log`; D44 (title); D45; Results 18 and 50.
+
+### 8. Unresolved
+
+- Position-dependent functionals (R61-type fronts) are outside the class.
+- The round wake (D_L 2, G −2) and the marched wake are not used.
+- E1 for the marched mixing layers is a paper statement.
+- The wake band's lower edge (0.060, the unforced DNS) carries the whole 2.4% gap in (i). If the wake band were
+  revised down, (i) would lapse, but (ii) would not.
+
+### 9. Check script
+
+Sketch only: `reports/turbmom_ops/sketches/d57_layer_functional/screen.py` (P2).
+
+### 10. After the test
+
+See §11.
+
+### 11. Sketch-lane screen (screen-grade; written down before it is run)
+
+Decisive test, stated in advance:
+- run the Principle's similarity jets with κ → aκ, a ∈ {0.76, 0.87}, at n 1001 and 2001;
+- P2 holds if every |S(a)/(a² S(1)) − 1| ≤ 0.005.
