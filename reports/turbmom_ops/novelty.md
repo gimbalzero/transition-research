@@ -153,3 +153,4 @@ Items rated: 49. N0 2, N1 18, N2 29, N3 0, N4 0.
 | 2026-12-13 | D52 | after | N2 | shallow | `1bcd6ac` |
 | 2026-12-13 | D53 | after | N2 | shallow | `1bcd6ac` |
 | 2026-12-13 | I26 | before | N2 | shallow | `1bcd6ac` |
+| 2026-12-15 | LRA-T a‴ | before | N2 | shallow | `9210784` |

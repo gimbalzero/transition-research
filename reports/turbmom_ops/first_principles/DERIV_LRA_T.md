@@ -764,3 +764,6 @@ There is no calibrated constant beyond C_s, which keeps its 9.6 value and altern
   - A7′, the memoryless A7 rate;
   - the linear angle interpolation of g: Nt 8 against 12;
   - A7 itself: ξ_max 30 against 60 at the a‴ state.
+- Prior art (prior_art_reports/lra_t_a3_before.md): a‴ is the Markovianized LRA (Gotoh, Kaneda & Bekki 1988), "equivalent to LRA when the turbulence is steady" (GRH 1992). It is new only in its application to the wall grid (N2, shallow).
+- New owed item 6. In isotropic turbulence, θ from the response integral gives K = 2.47, not 1.72 (Gotoh & Kaneda 1988). So the a‴ closure has its own K_o, and the A7 constant C_s = 0.441/K_o must be computed from it, not carried over from 9.6. The homogeneous-isotropic limit of the a‴ code is the check.
+- Known failure to watch: MLRA memory is too long at low Re (GRH 1992).

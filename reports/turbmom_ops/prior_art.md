@@ -471,3 +471,7 @@ Couette-against-channel normal-stress comparison: **N2**.
 **D54 AFTER.** [Independent search](prior_art_reports/D54_after.md), shallow N2 for the comparison. Algebra N1. No BEFORE rating located.
 
 [Review 10](prior_art_reports/review10.md) records D52 and D53 AFTER, I26 BEFORE (all shallow N2) and the outstanding literature checks.
+
+**LRA-T a‴ BEFORE.** [Prior-art report](prior_art_reports/lra_t_a3_before.md).
+- The a‴ structure is the Markovianized LRA (Gotoh, Kaneda & Bekki 1988; Kitamura 2020): N1 for isotropic turbulence. The log-layer application is N2 (shallow).
+- Consequence for 9.8: in isotropic turbulence, θ from the LRA response integral gives K = 2.47, against 1.72 for exact LRA (Gotoh & Kaneda 1988). So the a‴ closure has its own K_o, and C_s = 0.441/K_o must use it (owed: the a‴ K_o).
