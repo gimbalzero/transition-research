@@ -13,7 +13,8 @@ Phase 2, per table angle: the one-time transfer at k = e_theta with the fp67 alp
       E_m = diag e^{-i m_x U tau} (the advection phase, output side, as assemble.ModeCache), G_L linear in angle
       between table angles (G(-m) = G(m)^*) and in tau between steps.  Every member's leg is a function of (m, tau)
       alone, so the third moment is shared (9.18 answers item 3); phase 0 checks it.
-  damp = sum_t Gam_t R_k G_k(t)^+, F = noise + noise^+.  Metric (Reading A, 9.18 answers item 5): relative
+  damp = sum_t Gam_t Q_k(t)^+ (= Gam R G_k^+ when Q = G R; on an a6 state Q_k = m_k R_k), F = noise + noise^+.
+  Metric (Reading A, 9.18 answers item 5): relative
   W-weighted Frobenius differences of damp + damp^+ and of F, op against sc; threshold 10% each at every angle.
   Information: min eigenvalue of W^1/2 F_op W^1/2 over the max |eigenvalue| of W^1/2 F_sc W^1/2.
 Phase 0: the fp49-type energy residual of the operator triad (k = e_0.4, p = (0.6, -0.5)), physical tau nodes.
@@ -112,9 +113,9 @@ def rates(modes, OT, mem, k, quad, kind):
     mode cache is emptied node by node (transfer_mem keeps every mode: about 2 GB at n48, 5.6 GB at n80)."""
     K = modes.mode(k); keep = set(modes._c); N = np.zeros((3 * n, 3 * n), complex); Dm = np.zeros_like(N)
     if kind == "op":
-        Gk = OT.G(k, K["P"], TQ)
+        Gk = OT.G(k, K["P"], TQ); Qk = Gk @ K["R"][None]
     elif kind == "sn":
-        Gk = legs_scalar(mem, k, K["P"], K["R"], TQ)[0]
+        Gk, Qk = legs_scalar(mem, k, K["P"], K["R"], TQ)
     for p, w in zip(*quad):
         p = (p[0], p[1]); q = (k[0] - p[0], k[1] - p[1])
         if kind == "sc":
@@ -141,7 +142,7 @@ def rates(modes, OT, mem, k, quad, kind):
                 A, B = modes.mode(x), modes.mode(y)
                 nz, Gam = triad_ops(n, K["D"], K["P"], Gk, A["D"], legs[x][1], B["D"], B["P"], legs[y][0], legs[y][1],
                                     w * WQ)
-                N += nz; Dm += np.einsum("tab,tcb->ac", Gam @ K["R"][None], Gk.conj())
+                N += nz; Dm += np.einsum("tab,tcb->ac", Gam, Qk.conj())     # damp = sum_t Gam_t Q_k(t)^+
         for key in set(modes._c) - keep:
             del modes._c[key]
     return N, Dm
@@ -172,13 +173,13 @@ def energy_check(kind="op"):
     for out, x, y in ((k, p, q), (k, q, p), (p, k, neg(q)), (p, neg(q), k), (q, k, neg(p)), (q, neg(p), k)):
         O, A, B = modes.mode(out), modes.mode(x), modes.mode(y)
         if kind == "op":
-            Go, Gx, Gy = OT.G(out, O["P"], TQ), OT.G(x, A["P"], TQ), OT.G(y, B["P"], TQ)
+            Go, Gx, Gy = OT.G(out, O["P"], TQ), OT.G(x, A["P"], TQ), OT.G(y, B["P"], TQ); Qo = Go @ O["R"][None]
             Qx, Qy = Gx @ A["R"][None], Gy @ B["R"][None]
         else:
-            Go = legs_scalar(mem, out, O["P"], O["R"], TQ)[0]; Gx, Qx = legs_scalar(mem, x, A["P"], A["R"], TQ)
+            Go, Qo = legs_scalar(mem, out, O["P"], O["R"], TQ); Gx, Qx = legs_scalar(mem, x, A["P"], A["R"], TQ)
             Gy, Qy = legs_scalar(mem, y, B["P"], B["R"], TQ)
         nz, Gam = triad_ops(n, O["D"], O["P"], Go, A["D"], Qx, B["D"], B["P"], Gy, Qy, WQ)
-        T = nz + np.einsum("tab,tcb->ac", Gam @ O["R"][None], Go.conj())
+        T = nz + np.einsum("tab,tcb->ac", Gam, Qo.conj())
         tot += np.real(np.sum(Wd * np.diag(T + T.conj().T))); mag += np.sum(Wd * np.abs(np.diag(T)))
     return tot / mag
 

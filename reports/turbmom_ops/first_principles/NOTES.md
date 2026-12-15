@@ -1259,3 +1259,8 @@ Each item gets an exact property, a rule written first, and a run of at most abo
     window.
   - max m 1.0011; θ_min +8.3e-4 (S1 nodes) and +8.1e-4 (transfer nodes).
   - Screen-grade.
+- 06:42 UTC: fp89 handles a⁶ states. A bug was caught by its own sn/sc check on a synthetic a⁶ state (m^G = m^0.7): the
+  damping used G_k† and must use Q_k† = (m_k R_k)†, the correlation leg of k (9.19). The two forms are the same when
+  Q = G R, as in a⁵ and the operator triad. After the fix:
+  - sn/sc is 1e-4 for damping and F on both a⁵ and a⁶ test states;
+  - the scalar-leg energy residual is −9.7e-4, matching fp90.
