@@ -22,11 +22,12 @@ the check verifies their order), (b) the judge has passed the derivation, and (c
 it was not conditioned on. A condition picked afterwards because it lands on a fitted value is a fit. Every rule
 carries a registry of every number and choice it uses, each labelled exact, derived, measured, fitted, chosen or
 numerical ([constants.md](constants.md), `tools/constants.py`). Limits found by the judge on 2026-12-16
-([report](judge/error_size_and_registry_audit.md)), answered the same day; re-audit UPHELD WITH LIMITS ([report](judge/registry_reaudit.md)). What the
-check does: every numeric literal other than 0 and 1 in the scanned units of the rule's code is registered by its
-place, and the constants' values are checked (the Principle: 6 fitted as a lower bound, 25 chosen). What it does not
-yet do: cover the scoring harness, the post-processing and the recorder branches, keep its path trace current, catch a
-number built without a literal, or verify a derived label beyond its form. Those fixes are in hand. The scoreboard shows three counts per rule: **fitted**, **measured** (a universal input taken
+([report](judge/error_size_and_registry_audit.md)), answered the same day; re-audit UPHELD WITH LIMITS ([report](judge/registry_reaudit.md)). What the check does: every numeric literal
+other than 0 and 1 in the scanned units of the rule's code, recorder branches included, is registered by its place;
+the constants' values are checked; the scorecard harness of path 'sigma' is registered separately (the Principle: 6
+fitted as a lower bound, 26 chosen). It does not catch a number built without a literal, scan the validation
+post-processing, trace the FULL configuration, or verify a derived label's verdict. These later fixes (776d4fa) go
+back to the judge before a derived label is relied on. The scoreboard shows three counts per rule: **fitted**, **measured** (a universal input taken
 from experiment, such as κ) and **chosen** (a convention no derivation produced). The top goal needs all three to be
 zero. A rule with zero fitted and one measured input is a real step and is shown as such; it is not the goal.
 
