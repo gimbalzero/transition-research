@@ -1,8 +1,8 @@
 {
  "label": "Principle (reference)",
- "note": "The scored rule: scorecard model 'principle' = path 'sigma', closure 'principle' (sigma.parallel, sigma.march, sigma.similarity with sigma.length and sigma.edges). Registry rewritten on 2026-12-16 after the judge audit (judge/error_size_and_registry_audit.md, required fixes 1-4): every literal on the scored path is registered by location, structural choices are listed (those of finding 4 and others found), and the classes follow the rule 'in doubt between numerical and chosen, chosen'. No literal is classed numerical without a cited check or a stated exact argument; guards backed by argument only say so.",
+ "note": "The scored rule: scorecard model 'principle' = path 'sigma', closure 'principle' (sigma.parallel, sigma.march, sigma.similarity with sigma.length and sigma.edges). Registry rewritten on 2026-12-16 after the judge audit (judge/error_size_and_registry_audit.md, required fixes 1-4): every literal on the scored path is registered by location, structural choices are listed (those of finding 4 and others found), and the classes follow the rule 'in doubt between numerical and chosen, chosen'. No literal is classed numerical without a cited check or a stated exact argument; guards backed by argument only say so. Not covered, stated (judge re-audit 2026-12-16): the separated family (5 bar rows) has no Principle solver, so those rows count as failed and no number of the rule acts there; the validation/ post-processing that turns grid levels into the bar's values (Result 106/113: Vf = R2y + R2x - B, the 2% and 0.1% thresholds) and the run settings of validation/turbmom_scorecard_k.py and turbmom_r106_common.py are not scanned; the harness on path 'sigma' is registered separately (constants/harness.json).",
  "path": {
-  "method": "The bar (tools/progress.py, reports/turbmom_ops/progress_benchmark.json v5) reads validation/turbmom_r113_rescore.json, whose Principle cells come from src/turbmom/scorecard.py run with model 'principle' (validation/turbmom_scorecard_k.py, re-run by Result 106/113 with refined grids, steps and caps through the same scorecard._job). tools/constants_trace.py runs scorecard._job for every job kind of that model (parallel: channel, pipe, open channel, Couette; Couette-Poiseuille; ZPG; APG; three similarity rows; marched wake; mixing layer; wall jet; high-Re ZPG) under sys.setprofile and records each src/turbmom function entered: principle_path.json (50 functions). Every traced function is scanned or listed as not scanned with a reason; the check also follows calls statically from the scanned code. Branches of the shared solvers that only other closures or unused options reach are excluded by the registered exclusions below, each with its reason. The trace is re-run by hand after a change to the scored code.",
+  "method": "The bar (tools/progress.py, reports/turbmom_ops/progress_benchmark.json v5) reads validation/turbmom_r113_rescore.json, whose Principle cells come from src/turbmom/scorecard.py run with model 'principle' (validation/turbmom_scorecard_k.py, re-run by Result 106/113 with refined grids, steps and caps through the same scorecard._job). tools/constants_trace.py runs scorecard._job for every job kind of that model (parallel: channel, pipe, open channel, Couette; Couette-Poiseuille; ZPG; APG; three similarity rows; marched wake; mixing layer; wall jet; high-Re ZPG) with the loop recorder on (numerics.reset(record=True), as in the Result 106 runs) under sys.setprofile and records each src/turbmom function entered: principle_path.json (55 functions; FAST configuration, so the FULL grids and the cap multipliers are not traced, only argued to run the same functions). The check fails whenever a traced file's content differs from the trace's source hashes. Every traced function is scanned or listed as not scanned with a reason; the check also follows calls statically from the scanned code. Branches of the shared solvers that only other closures or unused options reach are excluded by the registered exclusions below, each with its reason. The trace is re-run by hand after a change to the scored code (tools/constants_trace.py principle); until then the check fails.",
   "trace_file": "reports/turbmom_ops/constants/principle_path.json",
   "trace_script": "tools/constants_trace.py"
  },
@@ -42,7 +42,13 @@
   "src/turbmom/numerics.py:loop",
   "src/turbmom/numerics.py:save",
   "src/turbmom/numerics.py:take_init",
-  "src/turbmom/numerics.py:interp"
+  "src/turbmom/numerics.py:interp",
+  "src/turbmom/numerics.py:_Loop.__init__",
+  "src/turbmom/numerics.py:_Loop.value",
+  "src/turbmom/numerics.py:_Loop._spread",
+  "src/turbmom/numerics.py:_Loop.end",
+  "src/turbmom/numerics.py:_Loop.done",
+  "src/turbmom/numerics.py:_Loop"
  ],
  "exclusions": [
   {
@@ -69,12 +75,6 @@
    "if": "closure == 'carried'",
    "in": "src/turbmom/sigma.py:parallel",
    "reason": "belongs only to another closure (carried); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
-  },
-  {
-   "if": "lr is not None",
-   "k": "all",
-   "in": "src/turbmom/sigma.py:parallel",
-   "reason": "R106 loop recorder (numerics.loop returns None unless numerics.reset(record=True)); never active in a scored run, and it only records"
   },
   {
    "if": "init is not None",
@@ -172,12 +172,6 @@
    "reason": "belongs only to another closure (komega (the final else of the Picard closure chain)); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
   },
   {
-   "if": "lr is not None",
-   "k": "all",
-   "in": "src/turbmom/sigma.py:march",
-   "reason": "R106 loop recorder (numerics.loop returns None unless numerics.reset(record=True)); never active in a scored run, and it only records"
-  },
-  {
    "if": "diag",
    "k": "all",
    "in": "src/turbmom/sigma.py:march",
@@ -258,17 +252,6 @@
    "reason": "belongs only to another closure (komega (the final else of the closure chain)); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
   },
   {
-   "if": "lr is not None",
-   "k": "all",
-   "in": "src/turbmom/sigma.py:similarity",
-   "reason": "R106 loop recorder (numerics.loop returns None unless numerics.reset(record=True)); never active in a scored run, and it only records"
-  },
-  {
-   "if": "lb is not None",
-   "in": "src/turbmom/sigma.py:similarity",
-   "reason": "R106 loop recorder (numerics.loop returns None unless numerics.reset(record=True)); never active in a scored run, and it only records"
-  },
-  {
    "stmt": "if verbose and it % 50 == 0:",
    "in": "src/turbmom/sigma.py:similarity",
    "reason": "option off on the scored path: verbose printing; the Principle model passes no const, fe, init or recorder, and the scorecard sets none for it"
@@ -303,123 +286,119 @@
  "not_scanned": [
   {
    "ref": "src/turbmom/bl.py:make_grid",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; numbers of the frozen benchmark (grid sizes refined by Result 106)"
   },
   {
    "ref": "src/turbmom/data.py:Profile.bulk",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; numbers of the frozen benchmark (grid sizes refined by Result 106)"
   },
   {
    "ref": "src/turbmom/data.py:Profile.eta",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; numbers of the frozen benchmark (grid sizes refined by Result 106)"
   },
   {
    "ref": "src/turbmom/data.py:Profile.name",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; numbers of the frozen benchmark (grid sizes refined by Result 106)"
   },
   {
    "ref": "src/turbmom/data.py:_bl",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; numbers of the frozen benchmark (grid sizes refined by Result 106)"
   },
   {
    "ref": "src/turbmom/data.py:_channel",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; numbers of the frozen benchmark (grid sizes refined by Result 106)"
   },
   {
    "ref": "src/turbmom/data.py:_couette",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; numbers of the frozen benchmark (grid sizes refined by Result 106)"
   },
   {
    "ref": "src/turbmom/data.py:_numeric_rows",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; numbers of the frozen benchmark (grid sizes refined by Result 106)"
   },
   {
    "ref": "src/turbmom/data.py:_open_channel",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; numbers of the frozen benchmark (grid sizes refined by Result 106)"
   },
   {
    "ref": "src/turbmom/data.py:_pipe",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; numbers of the frozen benchmark (grid sizes refined by Result 106)"
   },
   {
    "ref": "src/turbmom/data.py:bulk_velocity",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; numbers of the frozen benchmark (grid sizes refined by Result 106)"
   },
   {
    "ref": "src/turbmom/data.py:load_all",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; numbers of the frozen benchmark (grid sizes refined by Result 106)"
   },
   {
    "ref": "src/turbmom/rans1d.py:compare",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; numbers of the frozen benchmark (grid sizes refined by Result 106)"
   },
   {
    "ref": "src/turbmom/rans1d.py:grid",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; numbers of the frozen benchmark (grid sizes refined by Result 106)"
   },
   {
    "ref": "src/turbmom/scorecard.py:_apg_inflow",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "scorecard harness on path 'sigma': registered by place in constants/harness.json (its numbers reach every bar cell; they are not the same for every path: the wall-jet inflow of path r52, the k-omega KKH iterations and S-A's _job_ext differ)"
   },
   {
    "ref": "src/turbmom/scorecard.py:_bhi_out",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "scorecard harness, not a bar job for the Principle (the high-Re ZPG, zpghi, is not a bar row)"
   },
   {
    "ref": "src/turbmom/scorecard.py:_bhi_targets",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "scorecard harness, not a bar job for the Principle (the high-Re ZPG, zpghi, is not a bar row)"
   },
   {
    "ref": "src/turbmom/scorecard.py:_inflow_kw",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "scorecard harness on path 'sigma': registered by place in constants/harness.json (its numbers reach every bar cell; they are not the same for every path: the wall-jet inflow of path r52, the k-omega KKH iterations and S-A's _job_ext differ)"
   },
   {
    "ref": "src/turbmom/scorecard.py:_job",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "scorecard harness on path 'sigma': registered by place in constants/harness.json (its numbers reach every bar cell; they are not the same for every path: the wall-jet inflow of path r52, the k-omega KKH iterations and S-A's _job_ext differ)"
   },
   {
    "ref": "src/turbmom/scorecard.py:_job.top",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "scorecard harness on path 'sigma': registered by place in constants/harness.json (its numbers reach every bar cell; they are not the same for every path: the wall-jet inflow of path r52, the k-omega KKH iterations and S-A's _job_ext differ)"
   },
   {
    "ref": "src/turbmom/scorecard.py:_job_ext",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "scorecard harness, not a bar job for the Principle (the high-Re ZPG, zpghi, is not a bar row)"
   },
   {
    "ref": "src/turbmom/scorecard.py:_mixing_length",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "scorecard harness on path 'sigma': registered by place in constants/harness.json (its numbers reach every bar cell; they are not the same for every path: the wall-jet inflow of path r52, the k-omega KKH iterations and S-A's _job_ext differ)"
   },
   {
    "ref": "src/turbmom/scorecard.py:_par_grid",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "scorecard harness on path 'sigma': registered by place in constants/harness.json (its numbers reach every bar cell; they are not the same for every path: the wall-jet inflow of path r52, the k-omega KKH iterations and S-A's _job_ext differ)"
   },
   {
    "ref": "src/turbmom/scorecard.py:_parallel_profile",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "scorecard harness on path 'sigma': registered by place in constants/harness.json (its numbers reach every bar cell; they are not the same for every path: the wall-jet inflow of path r52, the k-omega KKH iterations and S-A's _job_ext differ)"
   },
   {
    "ref": "src/turbmom/scorecard.py:_sig_kw",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "scorecard harness on path 'sigma': registered by place in constants/harness.json (its numbers reach every bar cell; they are not the same for every path: the wall-jet inflow of path r52, the k-omega KKH iterations and S-A's _job_ext differ)"
   },
   {
    "ref": "src/turbmom/scorecard.py:_sim_out",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "scorecard harness on path 'sigma': registered by place in constants/harness.json (its numbers reach every bar cell; they are not the same for every path: the wall-jet inflow of path r52, the k-omega KKH iterations and S-A's _job_ext differ)"
   },
   {
    "ref": "src/turbmom/scorecard.py:_wm_grid",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "scorecard harness on path 'sigma': registered by place in constants/harness.json (its numbers reach every bar cell; they are not the same for every path: the wall-jet inflow of path r52, the k-omega KKH iterations and S-A's _job_ext differ)"
   },
   {
    "ref": "src/turbmom/scorecard.py:_zpg_inflow",
-   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+   "reason": "scorecard harness on path 'sigma': registered by place in constants/harness.json (its numbers reach every bar cell; they are not the same for every path: the wall-jet inflow of path r52, the k-omega KKH iterations and S-A's _job_ext differ)"
   },
   {
    "ref": "src/turbmom/finite_eddy.py:nut_fe",
    "reason": "Result 57 finite-eddy option (fe); called only when fe is given, which the Principle never is (its call in sigma.similarity sits in the else of `if fe is None`)"
-  },
-  {
-   "ref": "src/turbmom/numerics.py:_Loop",
-   "reason": "R106 loop recorder; built only after numerics.reset(record=True), never in a scored run"
   },
   {
    "ref": "src/turbmom/sigma.py:wall_length",
@@ -708,8 +687,8 @@
    "name": "advecting-velocity floor umin_rel",
    "value": 1e-06,
    "class": "chosen",
-   "source": "sigma.march default umin_rel = 1e-6 (boundary-layer rows; the free-shear rows pass 1e-2)",
-   "reason": "floor on u in the implicit march; Result 113 varied it only on free-shear rows (FLOOR test); for the boundary-layer rows no committed check",
+   "source": "sigma.march default umin_rel = 1e-6 (boundary-layer rows); the harness passes 1e-2 for the marched wake, the mixing layers and the wall jet (registered by place in constants/harness.json)",
+   "reason": "floor on u in the implicit march. The free-shear value 1e-2 is not negligible: Result 113 (FLOOR test) moves the Principle's r = 0 mixing layer from 0.0769 to 0.0577 (a row that fails either way); for the boundary-layer value 1e-6 there is no committed check",
    "sites": [
     "src/turbmom/sigma.py:march | stop=None, verbose=False, umin_rel=1e-6, dx_fn=None, alpha=None, l0=None, engulf=False, fe=None, lam=None, | 1e-6"
    ]
@@ -777,7 +756,7 @@
    "name": "discretisation coefficients",
    "class": "numerical",
    "source": "finite-volume operators (sigma.fv, face_K harmonic 2ab/(a+b), diff_coeffs), trapezoid integrals (U from S in parallel; v from continuity and tb in march), midpoint and RK4 weights in _shoot_f",
-   "reason": "coefficients of the schemes; their effect on a scored value vanishes with refinement. Result 106 numerics audit (reports/turbmom_results/R106.md, verification PASS 2026-12-13) refined y (R2y: par n 1199, bl_n 639, sim_n 2001, mix_n 1601, wm_y), x (R2x: zpg/apg dx 0.01, mix_dx 0.005, wm_dx 0.005) and both (R2xy) and labelled each Principle cell; cells it labelled GRID-y/GRID-x/NOT CONVERGED were re-read by Result 113 (verification PASS 2026-12-15)",
+   "reason": "coefficients of the schemes; their effect on a scored value vanishes with refinement. Result 106 numerics audit (reports/turbmom_results/R106.md, verification PASS 2026-12-13) refined y (R2y: par n 1199, bl_n 639, sim_n 2001, mix_n 1601, wm_y), x (R2x: zpg/apg dx 0.01, mix_dx 0.005, wm_dx 0.005) and both (R2xy) and labelled each Principle cell; cells it labelled GRID-y/GRID-x/NOT CONVERGED were re-read by Result 113 (verification PASS 2026-12-15). Qualified (judge re-audit fix 7): on one row the effect does not vanish at the refinement levels audited, the r = 0 mixing layer (Result 113, Principle|S:mix0: B 0.058, R2x 0.209, R2y 0.064, tags GRID-x, GRID-y, FLOOR, not converged); the row fails in any case, so no pass depends on it, but 'numerical' is not shown for that row",
    "sites": [
     "src/turbmom/sigma.py:parallel | U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))]) | 0.5",
     "src/turbmom/sigma.py:march | v = -np.concatenate([[0.0], np.cumsum(0.5 * (dudx[1:] + dudx[:-1]) * np.diff(y))]) | 0.5",
@@ -822,7 +801,7 @@
    "name": "grid size and step defaults",
    "class": "numerical",
    "source": "sigma.similarity n 1001 (the scorecard passes sim_n), sigma.march dx_frac 0.02 (the scorecard passes zpg_dx/apg_dx/mix_dx/wm_dx/wj_dx) and its step rule dx = dx_frac x 10 int|u - U_e| / max|u - U_e|",
-   "reason": "Result 106 numerics audit (reports/turbmom_results/R106.md, verification PASS 2026-12-13): R2y (sim_n 2001) and R2x/R2xy (dx halved, which scales the whole step rule including the factor 10)",
+   "reason": "Result 106 numerics audit (reports/turbmom_results/R106.md, verification PASS 2026-12-13): R2y (sim_n 2001) and R2x/R2xy (dx halved, which scales the whole step rule including the factor 10). Qualified (judge re-audit fix 7): on one row the effect does not vanish at the refinement levels audited, the r = 0 mixing layer (Result 113, Principle|S:mix0: B 0.058, R2x 0.209, R2y 0.064, tags GRID-x, GRID-y, FLOOR, not converged); the row fails in any case, so no pass depends on it, but 'numerical' is not shown for that row",
    "sites": [
     "src/turbmom/sigma.py:march | sig0=None, k0=None, w0=None, x0=0.0, dx_frac=0.02, dx_max=None, picard=50, ptol=1e-8, | 0.02",
     "src/turbmom/sigma.py:march | W = 10.0 * float(np.trapezoid(dd, y)) / max(float(dd.max()), 1e-300) | 10.0",
@@ -910,6 +889,40 @@
     "src/turbmom/sigma.py:similarity | relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20, | 1e-4",
     "src/turbmom/sigma.py:similarity | relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20, | 20"
    ]
+  },
+  {
+   "name": "loop recorder (R106)",
+   "class": "chosen",
+   "source": "src/turbmom/numerics.py _Loop and the `if lr is not None` / `if lb is not None` branches of sigma.parallel, march, similarity; live in the runs that produced the bar (validation/turbmom_r106_common.py calls numerics.reset(record=True))",
+   "reason": "recording only: the recorder reads iterates (parallel: the trapezoid integral of S, weight 1/2) and never writes solver state, so it cannot change a solved value; but its outputs (at_cap, and the spread of the last 10 iterates, a window chosen in R106) feed Result 106's CONVERGED labels, which decide whether a cell counts on the bar, so the window is a chosen convention of the reading, not a negligible number (the thresholds applied to the spread live in validation/, not scanned)",
+   "sites": [
+    "src/turbmom/sigma.py:parallel | lr.value(np.sum(0.5 * (Sn[1:] + Sn[:-1]) * np.diff(y))) | 0.5",
+    "src/turbmom/numerics.py:_Loop.__init__ | self.q = deque(maxlen=10) | 10",
+    "src/turbmom/numerics.py:_Loop._spread | if len(self.q) < 2: | 2",
+    "src/turbmom/numerics.py:_Loop._spread | return float((a.max() - a.min()) / max(abs(a.mean()), 1e-300)) | 1e-300"
+   ]
+  }
+ ],
+ "dynamic_calls": [
+  {
+   "call": "Ue",
+   "in": "src/turbmom/sigma.py:march",
+   "reason": "U_e(x): the lambda on the line Ue = U_hi if callable(U_hi) else (lambda ...) (scanned inline) around the number the harness passes (1.0 ZPG, wake and mixing layer; 0.0 wall jet), or the harness's APG ue lambda of scorecard._apg_inflow (registered by place in constants/harness.json)"
+  },
+  {
+   "call": "Ue",
+   "in": "src/turbmom/sigma.py:march.geometry",
+   "reason": "as in sigma.march (the same U_e)"
+  },
+  {
+   "call": "stop",
+   "in": "src/turbmom/sigma.py:march",
+   "reason": "the harness's stop rules, lambdas in scorecard._job (ZPG theta > zpg_end; marched wake y_1/2 > 30; mixing layer y09 - y01 > mix_stop x 0.0659), registered by place in constants/harness.json"
+  },
+  {
+   "call": "dx_fn",
+   "in": "src/turbmom/sigma.py:march",
+   "reason": "None on every scored path: the scorecard passes no dx_fn, so the call is never made"
   }
  ]
 }

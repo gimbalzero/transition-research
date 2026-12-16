@@ -40,6 +40,8 @@ def _child(model, kind, case):
             q = co.co_qualname.split(".<locals>.")
             q = [x for x in q if not x.startswith("<")] if any(x.startswith("<") for x in q) else q
             seen.add(f"{os.path.relpath(co.co_filename, ROOT)}:{'.'.join(q)}")
+    from turbmom import numerics as NUM
+    NUM.reset(record=True)          # the recorder is live in the runs that produced the bar (validation/turbmom_r106_common.py)
     sys.setprofile(prof)
     try:
         SC._job(dict(SPECS[model]) if model in SPECS else dict(SC.MODELS[model]), kind, case, cfg)
@@ -68,7 +70,8 @@ def main(model):
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     out = dict(rule=model, traced_at=head, source_sha256_16=sha,
                method="tools/constants_trace.py: src/turbmom/scorecard.py _job for each job kind (FAST cfg with "
-                      "wake_march and zpghi), sys.setprofile on every Python call into src/turbmom",
+                      "wake_march and zpghi), with the loop recorder on (numerics.reset(record=True), as in the "
+                      "Result 106 runs that produced the bar), sys.setprofile on every Python call into src/turbmom",
                jobs=[[k, c] for k, c in JOBS], functions=funcs)
     p = ROOT / "reports/turbmom_ops/constants" / f"{model}_path.json"
     p.write_text(json.dumps(out, indent=1) + "\n")

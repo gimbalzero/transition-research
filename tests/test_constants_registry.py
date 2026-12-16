@@ -137,7 +137,8 @@ def test_derived_judge_report_must_be_derivation_mode_and_name_the_entry():
     root = C.git("rev-list", "--max-parents=0", "HEAD").stdout.split()[0]
     errs = _derived(condition_commit=root, value_commit="HEAD",
                     judge_report="reports/turbmom_ops/judge/error_size_and_registry_audit.md",
-                    prediction=dict(result="reports/turbmom_results/R113.md", flow="plane jet"), name="zzz-no-such-entry")
+                    prediction=dict(result="reports/turbmom_results/R113.md", flow="plane jet"), name="zzz-no-such-entry",
+                    derivation="D9999")
     assert any("does not state mode=DERIVATION" in x for x in errs)
     assert any("does not name the entry" in x for x in errs)
 
@@ -159,3 +160,88 @@ def test_numerical_and_chosen_need_a_reason():
     e = next(e for e in r["entries"] if e["class"] == "numerical")
     e["reason"] = ""
     assert any("needs a reason" in x for x in C.check_one(r, "principle"))
+
+
+# ------------------------------------------------------------------------------------------------
+# re-audit of 2026-12-16 (reports/turbmom_ops/judge/registry_reaudit.md, required fixes 1-7): one test per
+# counter-example of the judge
+# ------------------------------------------------------------------------------------------------
+def test_literal_in_a_recorder_branch_is_caught(edit):
+    # finding 1: `nut = 0.5 * nut` under `if lr is not None:` in sigma.march passed (the branch was excluded)
+    old = "            if lr is not None:\n                lr.value(u[iq])\n"
+    errs = edit(SG, old, old + "            if lr is not None:\n                nut = 0.5 * nut\n")
+    assert any("literal not registered" in x and "sigma.py:march" in x and "nut = 0.5 * nut" in x for x in errs)
+
+
+def test_function_local_import_is_resolved(edit):
+    # finding 2: a function-local `from .walljet import ym_interp` and a call inside sigma.length passed
+    old = '    k = {**CONST, **(const or {})}\n    dw = np.asarray(dw, float)\n'
+    errs = edit(SG, old, '    from .walljet import ym_interp\n    ym_interp(dw, dw, 0)\n' + old)
+    assert any("sigma.py:length calls src/turbmom/walljet.py:ym_interp" in x for x in errs)
+
+
+@pytest.mark.parametrize("call", ['getattr(np, "max")(dw)', 'globals()["H"](dw, dw)'])
+def test_calls_the_check_cannot_resolve_are_flagged(edit, call):
+    # finding 2: calls through globals()/getattr passed
+    old = '    k = {**CONST, **(const or {})}\n    dw = np.asarray(dw, float)\n'
+    errs = edit(SG, old, f"    {call}\n" + old)
+    assert any("sigma.py:length makes a call the check cannot resolve" in x for x in errs)
+
+
+def test_new_function_called_from_the_harness_is_caught():
+    # finding 2: `SG.post(...)` added in scorecard._job with `0.7 * x` inside passed (no start from the harness)
+    sc = "src/turbmom/scorecard.py"
+    text = (ROOT / sc).read_text()
+    old = '        return dict(err=rans1d.compare(p, sol)["Cf_err"])\n'
+    assert old in text
+    C.OVERRIDE[sc] = text.replace(old, '        SG.post(sol)\n' + old)
+    C.OVERRIDE[SG] = (ROOT / SG).read_text() + "\n\ndef post(sol):\n    return 0.7 * sol['U']\n"
+    C._SRC_CACHE.clear()
+    try:
+        h = json.loads((C.DIR / "harness.json").read_text())
+        errs = C.check_one(h, "harness")
+    finally:
+        C.OVERRIDE.clear(); C._SRC_CACHE.clear()
+    assert any("scorecard.py:_job calls src/turbmom/sigma.py:post" in x for x in errs)
+
+
+def test_stale_trace_is_caught(edit):
+    # finding 3: the trace was made at another sigma.py and the check never compared the hashes
+    errs = edit(SG, "def H(a, b):\n", "def H(a, b):\n    pass\n")
+    assert any("principle_path.json is stale: src/turbmom/sigma.py changed" in x for x in errs)
+
+
+def test_harness_values_are_registered():
+    # finding 4: umin_rel 1e-2 of the free-shear rows sat in the unscanned harness
+    h = json.loads((C.DIR / "harness.json").read_text())
+    assert C.check_one(h, "harness") == []
+    e = next(e for e in h["entries"] if e["name"].startswith("advecting-velocity floor umin_rel = 1e-2"))
+    assert len(e["sites"]) == 4 and all("1e-2" in s for s in e["sites"])
+    p = reg()
+    assert not any("same code and numbers for every model" in x["reason"] for x in p["not_scanned"])
+    assert "no Principle solver" in p["note"]
+
+
+def test_literal_free_numbers_are_a_stated_limit():
+    # finding 5: /(1 + 1), float("0.5"), np.log(np.e), k.get("x", 1) pass the check; the limit is stated
+    md = C.OUT.read_text()
+    assert "a number built without a literal" in md and "not every number the rule uses" in md
+
+
+def test_derived_substring_report_and_old_condition_are_caught():
+    # finding 6: kappa relabelled derived with the root commit, a0da5ba, D42's report (mentions 'kappa') passed
+    root = C.git("rev-list", "--max-parents=0", "HEAD").stdout.split()[0]
+    errs = _derived(condition_commit=root, value_commit="HEAD", judge_report="reports/turbmom_ops/judge/D42_derivation.md",
+                    prediction=dict(result="README.md", flow="any"), name="kappa", derivation="D77")
+    assert any("does not name the entry D77 as item=D77" in x for x in errs)
+    assert any("older than the first appearance of D77" in x or "has no '## D77 ' heading" in x for x in errs)
+    errs = _derived(condition_commit=root, value_commit="HEAD", judge_report="reports/turbmom_ops/judge/D42_derivation.md",
+                    prediction=dict(result="README.md", flow="any"), name="kappa")
+    assert any("exact entry identifier" in x for x in errs)
+
+
+def test_numerical_reasons_are_qualified_for_mix0():
+    # finding 7: 'vanishes with refinement' is contradicted on Principle|S:mix0
+    for n in ("discretisation coefficients", "grid size and step defaults"):
+        e = next(e for e in reg()["entries"] if e["name"] == n)
+        assert "Principle|S:mix0" in e["reason"] and "not converged" in e["reason"]

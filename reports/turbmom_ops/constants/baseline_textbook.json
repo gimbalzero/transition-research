@@ -216,6 +216,26 @@
   {
    "ref": "src/turbmom/sigma.py:upwind",
    "reason": "shared machinery, not the baseline's length: the closure-'principle' solver of sigma.py (nu_t = l^2 |S|, the same drivers, operators and edge/remesh bookkeeping the candidate runs; sigma.length is evaluated and then replaced by the baseline's length) and the scorecard harness (rows, inflows, grids, comparison); their numbers are registered under the Principle (constants/principle.json) or belong to the frozen benchmark"
+  },
+  {
+   "ref": "src/turbmom/numerics.py:_Loop.__init__",
+   "reason": "shared machinery, not the baseline's length: the closure-'principle' solver of sigma.py (nu_t = l^2 |S|, the same drivers, operators and edge/remesh bookkeeping the candidate runs; sigma.length is evaluated and then replaced by the baseline's length) and the scorecard harness (rows, inflows, grids, comparison); their numbers are registered under the Principle (constants/principle.json) or belong to the frozen benchmark (the loop recorder: scanned and registered under the Principle)"
+  },
+  {
+   "ref": "src/turbmom/numerics.py:_Loop._spread",
+   "reason": "shared machinery, not the baseline's length: the closure-'principle' solver of sigma.py (nu_t = l^2 |S|, the same drivers, operators and edge/remesh bookkeeping the candidate runs; sigma.length is evaluated and then replaced by the baseline's length) and the scorecard harness (rows, inflows, grids, comparison); their numbers are registered under the Principle (constants/principle.json) or belong to the frozen benchmark (the loop recorder: scanned and registered under the Principle)"
+  },
+  {
+   "ref": "src/turbmom/numerics.py:_Loop.done",
+   "reason": "shared machinery, not the baseline's length: the closure-'principle' solver of sigma.py (nu_t = l^2 |S|, the same drivers, operators and edge/remesh bookkeeping the candidate runs; sigma.length is evaluated and then replaced by the baseline's length) and the scorecard harness (rows, inflows, grids, comparison); their numbers are registered under the Principle (constants/principle.json) or belong to the frozen benchmark (the loop recorder: scanned and registered under the Principle)"
+  },
+  {
+   "ref": "src/turbmom/numerics.py:_Loop.end",
+   "reason": "shared machinery, not the baseline's length: the closure-'principle' solver of sigma.py (nu_t = l^2 |S|, the same drivers, operators and edge/remesh bookkeeping the candidate runs; sigma.length is evaluated and then replaced by the baseline's length) and the scorecard harness (rows, inflows, grids, comparison); their numbers are registered under the Principle (constants/principle.json) or belong to the frozen benchmark (the loop recorder: scanned and registered under the Principle)"
+  },
+  {
+   "ref": "src/turbmom/numerics.py:_Loop.value",
+   "reason": "shared machinery, not the baseline's length: the closure-'principle' solver of sigma.py (nu_t = l^2 |S|, the same drivers, operators and edge/remesh bookkeeping the candidate runs; sigma.length is evaluated and then replaced by the baseline's length) and the scorecard harness (rows, inflows, grids, comparison); their numbers are registered under the Principle (constants/principle.json) or belong to the frozen benchmark (the loop recorder: scanned and registered under the Principle)"
   }
  ],
  "entries": [
