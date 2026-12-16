@@ -26,6 +26,11 @@ mp.mp.dps = 30
 KAPPA, A_DAMP = 0.401, 25.2          # used only where a number needs a kappa (stated at each use)
 
 
+def expo(expr, z):
+    """Exponent of a pure power law in z: z d(expr)/dz / expr."""
+    return sp.simplify(z * sp.diff(expr, z) / expr)
+
+
 def fmt(x, n=4):
     return f"{float(x):.{n}f}"
 
@@ -61,14 +66,23 @@ print("P3  I_outer*kappa/u_tau^3 = H_{3/2} - H_{3/2-p} at p = -0.5, 0, 0.5, 1: "
 print("P3  zero only at p = 0 (H is increasing); a non-zero near-wall surplus I_wall moves the root: p is then fixed by I_wall (measured)")
 
 # P4: S = u_tau/(kappa y) wherever tau falls  ->  sqrt(tau)/l = u_tau/(kappa y)  ->  l = kappa y sqrt(tau_hat): p = 1/2
-print("P4  resilient mean shear S = u_tau/(kappa y): l = kappa y tau_hat^(1/2), p = 1/2")
+tw_ = sp.Symbol("tau_w", positive=True)
+l4 = sp.solve(sp.Eq(sp.sqrt(tau) / l, sp.sqrt(tw_) / (kap * y)), l)[0]
+print(f"P4  resilient mean shear S = u_tau/(kappa y): l = {l4}; residual l - kappa y (tau/tau_w)^(1/2) = "
+      f"{sp.simplify(l4 - kap * y * sp.sqrt(tau / tw_))}  (p = 1/2)")
 
 # P5: regularity at the plane. -uv odd, S odd, nu_t even (smooth statistics). Inviscid local equilibrium with
 #     l ~ zeta^e (zeta = 1 - eta = tau_hat):  S ~ zeta^(1/2 - e),  nu_t = l sqrt(tau) ~ zeta^(e + 1/2)
+es = sp.Symbol("e", real=True)
+l5 = zeta ** es
+S5 = sp.sqrt(zeta) / l5                                          # inviscid local equilibrium, tau_hat = zeta
+nt5 = l5 ** 2 * S5                                               # nu_t = l^2 |S|
+sexp_e, nexp_e = expo(S5, zeta), expo(nt5, zeta)
+print(f"P5  derived exponents for l ~ zeta^e (inviscid, D = 1): S ~ zeta^({sexp_e}), nu_t ~ zeta^({nexp_e})")
 adm = []
 for twice in range(-12, 13):
     e = sp.Rational(twice, 2)
-    sexp, nexp = sp.Rational(1, 2) - e, e + sp.Rational(1, 2)
+    sexp, nexp = sexp_e.subs(es, e), nexp_e.subs(es, e)
     s_ok = sexp.is_integer and sexp > 0 and sexp % 2 == 1
     n_ok = nexp.is_integer and nexp >= 0 and nexp % 2 == 0
     if s_ok and n_ok:
@@ -124,13 +138,25 @@ print()
 
 # ---------------------------------------------------------------------------------------------------------------
 print("Q. radius-ratio exponent q")
-print(f"Q1  pipe tau_hat(eta) - channel tau_hat(eta) = {sp.simplify((1 - eta) - (1 - eta))}  (both 1 - eta, exact)")
+Gp, yv, rv = sp.symbols("G y_v r_v", positive=True)
+tc = sp.Function("tc")
+# channel: d tau/dy = -G, tau(h) = 0 (symmetry); pipe: (1/r) d(r tau)/dr = G, regular on the axis (tau(0) = 0)
+tau_c = sp.dsolve(sp.Eq(tc(yv).diff(yv), -Gp), tc(yv), ics={tc(h): 0}).rhs
+tau_p = Gp * rv / 2                                           # the solution regular on the axis
+chk_p = sp.simplify((rv * tau_p).diff(rv) / rv - Gp)
+that_c = sp.simplify(tau_c / tau_c.subs(yv, 0)).subs(yv, eta * h)
+that_p = sp.simplify(tau_p / tau_p.subs(rv, h)).subs(rv, h * (1 - eta))
+print(f"Q1  channel tau from d tau/dy = -G, tau(h) = 0: {tau_c}; pipe tau = G r/2 satisfies (1/r)(r tau)' = G: residual {chk_p}")
+print(f"Q1  pipe tau_hat(eta) - channel tau_hat(eta) = {sp.simplify(that_p - that_c)}  (both 1 - eta, from the momentum balance)")
 print("Q1  a rule l(y, tau_hat, y+) gives the same U+(eta) in pipe and channel at equal Re_tau; any difference needs r")
 print(f"Q1  data (sign only): pipe Pirozzoli Re_tau {ret_pi:.0f}: last-node U+ {fmt(uc_pi)} at y+ {yp_pi:.0f}, "
       f"U_cl+ - (ln Re_tau/kappa + B) = {fmt(uc_pi - (np.log(ret_pi) / KAPPA + Bm))}")
 print(f"Q1  pipe minus channel wake at Re_tau ~2000 = "
       f"{fmt((uc_pi - np.log(ret_pi) / KAPPA) - (uc_ch - np.log(ret_ch) / KAPPA))}  (> 0: within tau_hat^(p+q), q > 0)")
-print("Q2  regularity at the axis (as P5, r = R zeta): p + q = -1/2; with P5 (p = -1/2): q = 0")
+ee = sp.Symbol("e", real=True)
+lexp = expo(zeta ** p * zeta ** q, zeta)                         # inviscid pipe: l ~ tau_hat^p (r/R)^q, both = zeta
+print(f"Q2  pipe axis: exponent of l = {lexp}; the P5 relations then apply with e = p + q; "
+      "regular (S odd, nu_t even, nu_t finite non-zero) iff p + q = -1/2; with P5 (p = -1/2): q = 0")
 flux = sp.simplify((1 - eta) * (1 - eta) - (1 - eta) ** 2)          # (r/R) * tau_hat - tau_hat^2, pipe r/R = 1 - eta
 print(f"Q3  (r tau)/(R tau_w) - tau_hat^2 = {flux}: flux ratio = tau_hat^2, so l = kappa y tau_hat^(2p): q = p")
 for pv, label in ((0.5, "p 1/2, q 0"), (0.991, "fitted p + q"), (1.278, "fitted p with q = p")):
@@ -146,6 +172,11 @@ f_area = sp.sqrt(1 - e_ / 2)
 print(f"Q4  pipe (r/R = 1 - eta): area factor series {sp.series(f_area, e_, 0, 2).removeO()}; "
       "first-order equivalent q: area 1/4, geometric mean of radial and top extents 1/2, smaller extent 1")
 print("Q4  three size measures, three values: the construction does not select one")
+print("Q4  construction: an attached eddy of height y has a wall footprint of width beta*y (planar self-similarity); "
+      "on a pipe wall that is the angle beta*y/R, and the eddy fills the annular sector between r = R - y and R")
+xq = sp.Symbol("xi_", positive=True)
+nq = expo((xq ** q) ** 2 * xq, xq)
+print(f"Q5  round jet derived exponent of nu_t = l^2|S| with l ~ xi^q, S ~ xi: {nq}")
 print("Q5  round jet: l ~ xi^q at the axis, S ~ xi, nu_t = l^2|S| ~ xi^(2q+1): even-analytic and finite non-zero "
       "iff q = -1/2; even-analytic and vanishing iff q = 1/2, 3/2, ...; plane jet (q = 0): nu_t ~ |xi| (kink)")
 print()
@@ -181,9 +212,21 @@ for cv in (1.001, 1.01, 1.05, 1.2, 1.5, 2.0):
     print(f"C2  c {cv:.3f}: Y {fmt(Yv)}  xi_1% {fmt(x1)}  xi_f {fmt(xf)}  xi_f/xi_1% {fmt(xf / x1)}  sigma/kappa^2 {fmt(sk)}")
 print("C2  c <= 1 would put Y at or inside the 1% point while the front lies inside Y: contradiction; c > 1 is necessary")
 print("C2  sigma -> 0 as c -> 1+; sigma/kappa^2 rises monotonically with c: the far-wake spreading is a function of (kappa, c)")
-print("C3  momentum integral / deficit flux: built into the similarity form for every c (no condition on c)")
+xx, yy2, Ui, M_ = sp.symbols("x y U_inf M", positive=True)
+dl = sp.Function("delta")(xx); ff = sp.Function("f"); LL = sp.Function("Lam")
+ud = M_ / dl * ff(yy2 / dl)                                   # deficit flux U_s delta = M fixed for every c
+lhs = Ui * sp.diff(ud, xx)
+flux = sp.diff((LL(yy2 / dl) * dl) ** 2 * (-sp.diff(ud, yy2)) * sp.diff(ud, yy2), yy2)   # l^2 |S| S with f' < 0
+xs = sp.Symbol("xi")
+lhs_s = sp.simplify(lhs.subs(yy2, xs * dl).doit())
+target_l = -(Ui * M_ * sp.diff(dl, xx) / dl**2) * sp.diff(xs * ff(xs), xs)
+target_r = -(M_**2 / dl**3) * sp.diff(LL(xs) ** 2 * sp.diff(ff(xs), xs) ** 2, xs)
+print(f"C3  similarity reduction: U_inf d(u_d)/dx + (U_inf M delta'/delta^2)(xi f)' = {sp.simplify(lhs_s - target_l)}")
+print(f"C3  similarity reduction: flux term + (M^2/delta^3)(Lam^2 f'^2)' = {sp.simplify(sp.simplify(flux.subs(yy2, xs * dl).doit()) - target_r)}")
+print("C3  so sigma (xi f)' = (Lam^2 f'^2)' with sigma = U_inf delta delta'/M for every c; the deficit flux M imposes no condition on c")
 print("C4  similarity solution exists for every c > 1 (closed form above): self-similarity does not select c")
-print("C5  BL: H(y, Y - y)/y = 1 - y/Y -> 1 at the wall for every Y: matching does not involve c")
+Yb = sp.Symbol("Y_b", positive=True)
+print(f"C5  BL: lim y->0 H(y, Y - y)/y = {sp.limit((y * (Yb - y) / Yb) / y, y, 0)} for every Y: matching does not involve c")
 print()
 print("C6  the same physical edge under other thresholds (model's own far-wake profile; Y fixed by c at 1%):")
 Yref, x1ref, _, _ = wake(1.118)
@@ -213,6 +256,7 @@ for Av in (20.0, 25.2, 26.0, 30.0):
     print(f"A2  B(A = {Av:.1f}, kappa 0.401) = {fmt(B_of(Av, KAPPA))}")
 print("A2  B increases monotonically with A: A is equivalent to the measured additive constant B")
 print("K1  overlap matching gives the log law with kappa free (no computation)")
+print("P7, K2, A3: not attempted in D77 (no condition was written down that could be evaluated)")
 print()
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -229,3 +273,84 @@ mS = re.search(r"plane_wake: Principle S (\S+) / (\S+)", logl)
 print(f"Z   SEEN consistency: committed solver log turbmom_d59_compare.log gives plane_wake Principle S {mS.group(1)} / {mS.group(2)}")
 print("Z   fitted c 1.118 vs C7's 1.109: a measured input with a chosen threshold; recorded, not a derivation")
 print("Z   kappa 0.401, A 25.2: not derived (K3, A4)")
+
+# ---------------------------------------------------------------------------------------------------------------
+print()
+print("R1. revision 1 (judge finding 1 and others): conditions committed in D77 section 11 before this block was run")
+# R1a: finite Re, coded damping at the centre plane: d_w+ = Re_tau fixed, tau_hat = zeta -> D ~ (Re_tau/A) zeta^(1/2)
+aa = sp.Symbol("a", positive=True)
+Dlead = sp.limit((1 - sp.exp(-aa * sp.sqrt(zeta))) / sp.sqrt(zeta), zeta, 0)
+print(f"R1a lim zeta->0 D/zeta^(1/2) with D = 1 - exp(-a zeta^(1/2)), a = Re_tau/A: {Dlead}")
+lR = Dlead * sp.sqrt(zeta) * zeta ** es
+ntR = lR ** 2 * zeta                                             # viscous core: S = tau/nu ~ zeta
+lexpR, nexpR = expo(lR, zeta), expo(ntR, zeta)
+print(f"R1a derived exponents (finite Re, viscous core S ~ zeta): l ~ zeta^({lexpR}), nu_t ~ |zeta|^({nexpR})")
+admR = [sp.Rational(t, 2) for t in range(-12, 13)
+        if (nexpR.subs(es, sp.Rational(t, 2))).is_integer and nexpR.subs(es, sp.Rational(t, 2)) >= 0
+        and nexpR.subs(es, sp.Rational(t, 2)) % 2 == 0]
+print(f"R1a regular p in [-6, 6] (half-integer steps), nu_t even-analytic: {admR}")
+print(f"R1a member with nu_t finite non-zero (exponent 0): {[e for e in admR if nexpR.subs(es, e) == 0]}; all others have nu_t -> 0")
+print(f"R1a inviscid regular exponent -1/2 is in the finite-Re set: {sp.Rational(-1, 2) in admR}")
+print(f"R1a regular set equals the integers -1..6 on this grid: {admR == list(range(-1, 7))}")
+print(f"R1a -1/2 is absent from the finite-Re set: {sp.Rational(-1, 2) not in admR}")
+
+
+def nut_profile(path, cy, cu, Re):
+    rows = [ln.split() for ln in path.read_text().splitlines() if ln.strip() and not ln.lstrip().startswith("%")]
+    rows = [r for r in rows if re.match(r"^[-+0-9.]", r[0])]
+    yv_ = np.array([float(r[cy]) for r in rows]); uv_ = np.array([float(r[cu]) for r in rows])
+    Sp = np.gradient(uv_, yv_); z = 1 - yv_ / Re
+    out = []
+    for zz in (0.3, 0.2, 0.1, 0.05, 0.03):
+        i = int(np.argmin(np.abs(z - zz)))
+        out.append((z[i], Sp[i], (z[i] - Sp[i]) / Sp[i] / Re))
+    return out
+
+
+for name, path, cy, cu, Re in (("channel Re_tau 2003", "data/channel_dns/hoyas_jimenez_Re2000.prof", 1, 2, ret_ch),
+                               ("pipe Re_tau 1972", "data/pipe_dns/Pipe_profiles_Retau2000.dat", 0, 1, ret_pi)):
+    for zv, Sv, nv in nut_profile(ROOT / path, cy, cu, Re):
+        print(f"R1b data S1/T1: {name}: zeta {zv:.4f}  S+ (tabulated U+, central difference) {Sv:.3e}  "
+              f"nu_t/(u_tau h) = (zeta - S+)/S+/Re_tau {nv:.4f}")
+print("R1b S1/T1: centreline and axis nu_t non-zero (channel ~0.062, pipe ~0.049 over zeta 0.03-0.1); nearer the axis the "
+      "pipe difference is noise-dominated and is not used -> the generic member p = -1 (channel), p + q = -1 (pipe)")
+
+selS2 = [e for e in admR if sp.Rational(1, 2) < e < sp.Rational(3, 2)]
+print(f"R1c S2: regular set intersected with 1/2 < p < 3/2: {selS2}; W(1) = {fmt(W(1.0), 4)}")
+print(f"R1d S1 member p = -1: W(-1) = {fmt(W(-1.0), 4)} (< 0: fails S2's sign)")
+print(f"R1d S3: inviscid outer region (D = 1) for p = -1: nu_t ~ zeta^({nexp_e.subs(es, -1)}), unbounded at the plane: not regular")
+print("R1d S4 (hypothetical, E4): p < 1/2 keeps {-1, 0}")
+
+
+def core_est(pv, Re=ret_ch, k=KAPPA):
+    # estimate: the inviscid singular part of the defect is cut inside the viscous core kappa Re zeta^(p+1/2) = 1
+    zc = (k * Re) ** (-1.0 / (pv + 0.5))
+    return float(W(pv)) - zc ** (1.5 - pv) / ((1.5 - pv) * k), zc
+
+
+for pv in (1.0, 0.639):
+    we, zc = core_est(pv)
+    print(f"R1e S5 (estimate, paper): p = {pv:.3f}: core zeta_c {zc:.4f}, wake with the core cut {we:.3f} "
+          f"(inviscid {fmt(W(pv), 3)}); measured margin {uc_ch - (np.log(ret_ch) / KAPPA + Bm):.3f}")
+
+qset_pm1 = [e - (-1) for e in admR]
+print("R1f T: pipe axis regular set: p + q in the same set as R1a (r/R = zeta on the axis)")
+print(f"R1f T1 + p = -1: p + q = -1 gives q = 0 (fails q > 0); T2 with p = 1: smallest q > 0 with p + q regular = "
+      f"{min(e - 1 for e in admR if e - 1 > 0)}")
+q_fit = min(float(e) - 0.639 for e in admR if float(e) - 0.639 > 0)
+print(f"R1f T3 (fitted p 0.639, NOT zero-constant; disclosed as not blind): smallest q > 0 with p + q regular = {q_fit:.3f}; "
+      "that member has nu_t ~ zeta^4 -> 0 on the axis, which T1's data contradict")
+jet = [sp.Rational(t, 2) for t in range(-12, 13) if (2 * sp.Rational(t, 2) + 1) % 2 == 0 and 2 * sp.Rational(t, 2) + 1 >= 0]
+print(f"R1f T4: round-jet regular q (D = 1, nu_t ~ xi^(2q+1) even): {jet[:4]} ...; contains 1: {1 in jet}; "
+      f"contains {q_fit:.3f}: {any(abs(float(j) - q_fit) < 1e-9 for j in jet)}")
+
+print("R1g finding 3: the channel margin U_cl+ - (ln Re_tau/kappa + B) depends on (kappa, B); pairs are illustrative:")
+for kv, Bv in ((0.401, Bm), (0.40, 5.5), (0.41, 5.0), (0.384, 4.17), (0.39, 4.5)):
+    mc = uc_ch - (np.log(ret_ch) / kv + Bv)
+    mpq = (uc_pi - np.log(ret_pi) / kv) - (uc_ch - np.log(ret_ch) / kv)
+    print(f"R1g kappa {kv:.3f} B {Bv:.3f}: channel margin {mc:+.3f}; pipe minus channel {mpq:+.3f}")
+
+cs = np.linspace(1.0005, 3.0, 400)
+sk_ = np.array([wake(cv)[3] for cv in cs])
+print(f"R1h far plane wake: sigma/kappa^2 strictly increasing over 400 c in [1.0005, 3]: {bool(np.all(np.diff(sk_) > 0))}; "
+      f"range {sk_[0]:.4f} to {sk_[-1]:.4f}")
