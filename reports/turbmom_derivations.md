@@ -8673,3 +8673,95 @@ bound: R1 m18n β 0.241 against 0.25; r91 Δβ₆ 0.333 against 0.30.
 No law follows. A start-relaxation dip set by the local β is now the best-supported description. It is not a frozen
 result. It is the input for the next derivation: what the closures lose in the first few δ of a march from a measured
 APG state, which k-ω 2006 does not lose.
+
+## D71 (2026-12-16). From a measured APG state, what do the Principle and S-A lose within the first few δ that k-ω 2006 does not? Paper only. Status: PLAN of separating checks, no runs (T2′ under judge AUDIT; nothing is frozen until it returns). Research session `claude/principle-jets-derivation`.
+
+### 1. The question, and what T2′ showed
+
+T2′ (D70 §10) started each closure from the measured Bobke state and marched it 6 δ₉₉.
+- **R2 and R5.** The Principle and S-A fall 7.5–23 points below their own 6 δ ZPG offset. The size follows the local
+  β, and the fall happens at falling β and Re_θ ≥ 2765 too (R5).
+- **R0.** From a measured ZPG state they do not dip.
+- **k-ω 2006** (reported only) shows no deficit at R2 or R5.
+
+### 2. Exact facts about the three marches (from the code; no closure)
+
+- **(F1) The Principle never sees the measured stress.**
+  - The scorecard Principle is `closure="principle"` (scorecard.py:164), the local equilibrium ν_t = l²|S| (sigma.py:23).
+  - `scorecard._inflow_kw` returns {} for it, because "inflow" defaults on only for "sigma" and "carried"
+    (scorecard.py:301–307). So σ₀ and l₀ are not passed.
+  - Its 6 δ march therefore depends on the measured state through u alone. Any rival that acts through the start
+    stress (rival c) cannot act on the Principle.
+- **(F2) T2′'s k-ω did not start from the measured stress.**
+  - `run()` calls `SG.march(..., closure="komega")` without sig0, k0 or w0.
+  - k-ω therefore starts from k = σ/0.3 + k_∞ and ω = k/ν_t, with σ = ν_t|S| of the start-up turbulent state,
+    which is the Principle's equilibrium on u₀ (sigma.py:841–858).
+  - **This is a disclosed deviation of T2′'s reported-only k-ω row from §9.3** ("the same construction"). No verdict
+    used it.
+  - Consequence: k-ω and the Principle started from the same stress information, yet only the Principle fell. So
+    k-ω's retention is not a memory of the measured stress. It is in k-ω's own dynamics over the first few δ.
+- **(F3) S-A** starts from ν_t0 = −uv/(dU/dy) of the measured state (ν̃ by inversion of f_v1; bl.py:160–167). It
+  carries ν̃ by advection, diffusion and its source.
+- **(F4) The log-layer equilibria are the same at constant stress.**
+  - With P = ε and no transport, all three closures reduce to l = κy where the stress is constant: the Principle by
+    construction, S-A through ν̃ = κu_τy, k-ω through its log-layer calibration.
+  - So rival (a) separates the closures only through how each one's local equilibrium responds to a stress that varies
+    with y (τ̂ > 1), and through damping.
+
+### 3. Rivals (as set by the coordinator, refined by F1–F4)
+
+- **(a) Equilibrium deficit.** Each closure's local-equilibrium stress, evaluated on the measured u under APG, lies
+  below the measured −uv near the wall. D67: ℓ_t/(κyD) is 1.25–1.52 at x 1500–2300 against the Principle's cap of
+  about 1. A closure that relaxes fast to its equilibrium then loses wall stress within a few δ. Under (a), k-ω's
+  success needs its own local equilibrium on the measured state to be higher near the wall than the Principle's.
+- **(b) Transport keeps the stress.** Split by F2:
+  - **(b1) Streamwise memory** of the measured stress. For k-ω this is refuted by F2. It remains possible for S-A.
+  - **(b2) Wall-normal transport.** Turbulent diffusion of k, and the cross-diffusion term in ω, carry stress from
+    the APG outer stress peak (η 0.35–0.45, τ_max/τ_w 1.6–4.4) toward the wall. The Principle has no such term. S-A
+    has ν̃ diffusion.
+- **(c) Start construction.** σ₀, l₀ and ν_t0 are inconsistent with the closure, so the first steps carry a transient.
+  - By F1 it cannot act on the Principle.
+  - It can act on S-A. It acted on k-ω only through the Principle-equilibrium start, which k-ω survived.
+
+### 4. Separating checks (to be frozen only after the T2′ AUDIT; cells R1, R2 and R5 of T2′, Bobke b1n and m18n)
+
+- **A1 (a priori; rival a).** On the measured state at each start x₀, and at x₀ + 6δ₉₉ from the LES profile there, form
+  the ratio r_M(y) = τ_eq,M/(−uv_LES) for each closure M. Report the median over y⁺ ≥ 30, y ≤ 0.2 δ₉₉ and over
+  0.2–0.6 δ₉₉. The equilibria, all on the measured u with no transport:
+  - Principle: τ_eq = (l_P S)².
+  - S-A: the root of its source with diffusion dropped.
+  - k-ω 2006: the P = ε root at the measured S, with the stress limiter applied.
+- **A2 (6 δ march, near-wall stress; rivals a and b).** Record the model stress τ_M(y) = ν_t S at x₀ + δ, 3δ and 6δ,
+  against the LES −uv at the same x (Bobke profile stations nearest), as the same medians.
+- **A3 (k-ω budget at x₀ + 3δ; rival b2).** From the marched k, ω and u (post hoc finite differences; no solver
+  change), compute the near-wall shares of production, dissipation, turbulent diffusion and advection in the k
+  equation, and the cross-diffusion share in the ω equation, over y⁺ 30 to 0.2δ.
+- **A4 (start swap; rival c).** Two re-runs of the 6 δ march, each against T2′'s:
+  - S-A started from ν_t0 = l_P²|S| (the Principle's equilibrium) instead of the measured ν_t0;
+  - k-ω started from the measured stress (sig0 = −uv, k₀ = −uv/0.3).
+  - The Principle is not re-run: by F1, its march is exactly independent of σ₀ and l₀. That is an exact control: a
+    re-run with sig0 passed must give the same C_f to the last bit.
+
+### 5. What each rival predicts (to be written as frozen numbers at the freeze)
+
+| Check | (a) equilibrium deficit | (b1) streamwise memory | (b2) wall-normal transport | (c) start construction |
+|---|---|---|---|---|
+| A1 near wall | Principle and S-A r < 0.8; k-ω r ≥ 0.9 | not decided by A1 | r < 0.8 for all three, k-ω included | not decided by A1 |
+| A2 | Principle and S-A τ fall to their A1 equilibrium within about 1 δ; k-ω stays near −uv_LES | S-A τ decays over ≥ 3 δ, not within 1 δ | k-ω τ stays near −uv_LES although its A1 r < 0.8 | transient within ≤ 1 δ, then recovery |
+| A3 | diffusion minor (< 20% of the near-wall k gain) | n/a | turbulent diffusion plus cross-diffusion ≥ 30% | n/a |
+| A4 | swap changes the 6 δ Δ by < 2 points for S-A and k-ω | the S-A swap moves the 6 δ Δ by ≥ 3 points | k-ω unchanged by the swap (< 2 points) | the swap moves the 6 δ Δ of S-A or k-ω by ≥ 3 points toward the other start |
+
+Thresholds 0.8 / 0.9 / 20% / 30% / 2 / 3 points are placeholders for the freeze. They will be derived from the
+measured spread available then (C3-type numerical error, the LES σ_t, the DNS/LES offset spread) or justified, before
+any of A1–A4 is computed.
+
+### 6. What D71 can and cannot do
+
+- **It can say** whether the near-wall stress the Principle and S-A lose is set by their equilibrium (a), held by
+  transport (b1/b2) or a start transient (c). Each closure gets its own answer.
+- **It proposes no law.** If (a) holds for the Principle alone, it reopens family A (D70 §3) on a march-length-matched
+  basis: the needed-s contrast of §3 is confounded (D70 §10). Any law then goes through a fresh derivation. If (b2)
+  holds, the Principle as an algebraic rule lacks wall-normal transport, and that is a different line of derivation
+  (D62's B1+B2 condition for a transported scale).
+- Parallel wall flows are untouched: no rule is changed in D71.
+- **Seen already:** T2′'s outcome (D70 §10), D67's ℓ_t/(κyD) and the k-ω start (F2, read in the code after the run).
