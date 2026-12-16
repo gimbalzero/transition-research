@@ -1,0 +1,2 @@
+# launch 2026-12-15T12:12:03Z commit 1e79fcb mode fresh: ../../../.venv/bin/python fp67_a6m_solve.py 80 80 1.0 96 0.256 30 0.01
+# launch 2026-12-16T01:10:56Z commit 284b646 mode resume: ../../../.venv/bin/python fp67_a6m_solve.py 80 80 1.0 96 0.256 30 0.01
