@@ -11606,3 +11606,69 @@ No new claims and no widened scope. One line per required fix:
    Lessen and classical energy theory is not claimed; the "repeated" label for Reynolds & Tiederman is marked as resting
    on a relayed summary; "F2" → M2; §1's stale "pending" line fixed; E-c's 15-20% marked as a cited value.
 Minor (finding 7): the claims-file windows for Mmodal and Menergy are tightened to the logged ranges.
+
+## D79 (2026-12-16). Can every constant of the k-ω (1988) skeleton be fixed by a canonical limit instead of data (homogeneous shear from a constant-free closure, decay from a large-scale invariant, κ the one measured input)? Paper only. Status: OPEN (§0 frozen; nothing evaluated). Helper session `claude/d79-canonical-limit-constants`; Charter 1 of `ideas/scout_2026-12-16.md`.
+
+### 0. Freeze (committed before any constant is computed by this entry; nothing after this section may change it except as a marked, dated amendment)
+
+**Skeleton (chosen structure, not derived).** Wilcox (1988):
+Dk/Dt = P − β*kω + ∇·[(ν + σ*ν_t)∇k], Dω/Dt = α(ω/k)P − βω² + ∇·[(ν + σν_t)∇ω], ν_t = k/ω, P = ν_t S² (in tensor form
+2ν_t S_ijS_ij), smooth-wall asymptote ω → 6ν/(βy²), no limiter, no cross-diffusion. Five numbers: α, β, β*, σ, σ*.
+
+**Conditions (fixed now, before evaluation).**
+- **C-H (homogeneous shear).** The model's asymptotic homogeneous-shear state (fixed point of its ω equation) is
+  identified with a state of the constant-free EDQNM closure of the owner sandbox: a₁ ≡ −⟨uv⟩/k = 2|b₁₂| and
+  Sk/ε = ½ Sq²/ε. Two numbers, fixing β/α and β*.
+- **C-D (decay).** In decaying isotropic turbulence the model's k ∝ t^(−β*/β) is set equal to the exponent implied by a
+  large-scale invariant with self-similar decay and ε ∝ k^{3/2}/L: Saffman (u²L³ const) gives n = 6/5, Loitsyansky
+  (u²L⁵ const) gives n = 10/7. Fixes β = β*/n.
+- **C-L (log layer).** κ² = (β/β* − α)√β*/σ with κ the one measured input. Fixes σ.
+- **σ\* = 0.5** (chosen, Wilcox's value; no condition examined fixes it). The wall coefficient 6 is exact asymptotics.
+
+**Theory source and windows (all from committed files; DNS columns of the same logs are NOT used).**
+- W_mean (primary): the "model" column of `reports/turbmom_ops/first_principles/fp31_edqnm_score_N48_kp6.log`
+  (means over St 8, 10, 12, 14; N 48, kp 6), b12 and Sq2_eps.
+- W_8 and W_14: the St 8.00 and St 14.00 rows of `first_principles/fp29_run_N48_kp6.log` (b12, Sq2/eps).
+- W_box: the "model" column of `first_principles/fp31_edqnm_score.log` (N 32, kp 4, same St window), the only
+  available measure of box dependence.
+- Invariants: Saffman (primary) and Loitsyansky, each crossed with every window.
+
+**Honest standing of the theory source (answered before evaluation).** It cannot be called *derived* under goal.md as
+the record stands: (a) its values were visible before this condition was committed (the scout tabulated β/α 0.0996,
+β* 0.0682 at 4247ccf); (b) the computation FAILED its own frozen self-check 3 (shell transfer up to 36% from the
+isotropic kernel, N 32) and self-check 5 (convergence) was never run; (c) it is box-limited (b33 +76%, q² doubling
+over St 8-14) and non-stationary over St 8-14 (Sq²/ε rising 8.4 → 9.9), so the model's fixed point is identified with
+a transient; (d) its initial state (Sq²/ε 4.73, Re_λ 29.8, St 0 row) is taken from the Rogers & Moin DNS, so the
+window values inherit measured inputs unless shown independent of them (not shown). The two numbers are therefore
+registered **chosen** (theory-computed, window chosen), with the two initial-state numbers registered **measured
+(inherited)**. Taking a₁ or Sk/ε from DNS (Rogers & Moin or any other) would be fitting on a reference flow and is
+forbidden; it is not done anywhere in this entry.
+
+**κ (committed before any number is computed).** κ = 0.384 (Lee & Moser 2015, J. Fluid Mech. 774, 395-415,
+doi:10.1017/jfm.2015.268, arXiv:1410.7809 §3.1: fit of LM5200 over y⁺ 350 to y/δ 0.16; "0.384±0.004 and 4.27").
+Label: measured. No other κ is used for the verdict; other values may appear only as labelled readings.
+
+**Required intercept and tolerance.** B_req = 4.27 (the same fit, same source, paired with κ 0.384). Tolerance ±0.3,
+set by the coordinator; it exceeds the measured spread at κ ≈ 0.384 (about ±0.1; §6) plus the numerical bound below.
+
+**Kill rule (frozen).** D79 is NEGATIVE
+- **at K1** (this entry, algebra only) if, for any frozen window × invariant, the constants are inadmissible: any of
+  α, β, β*, σ ≤ 0; β/β* − α ≤ 0 (no real log layer); the homogeneous-shear fixed point not real and stable; or the
+  near-wall exponent of −⟨uv⟩ below 3 (R7);
+- **at K2** (after the judge passes this derivation; not run here) if B(W_mean, Saffman) lies outside 4.27 ± 0.3, or if
+  the range (max − min) of B over the four windows at Saffman exceeds 0.3, or the range over the two invariants at
+  W_mean exceeds 0.3. A choice between two equally exact invariants that moves B by more than the tolerance would act
+  as a hidden fit, so it kills.
+
+**K2 method (frozen now so K2 is blind).** Script `validation/turbmom_d79_k2_inner.py` (to be written after the
+judge): constant-total-stress inner layer in wall units, (1 + ν_t)U′ = 1 with the k and ω equations above (no
+convection, αS² source), on y⁺ ∈ [y_a, Y]; at y_a: k = 0, ω = 6/(βy_a²); at Y: the exact log solution
+k = 1/√β*, ω = 1/(√β* κ y). B = mean of U⁺ − ln(y⁺)/κ over 50 ≤ y⁺ ≤ 300 (κ = 0.384), with its max − min over the
+window printed. Y = 1000 (verdict) and 2000 (check); y_a = 1e-3 and 5e-4; two grids, N and 2N. Numerical error =
+largest change of B across these, required ≤ 0.02, else K2 is void (not a pass).
+
+**SEEN / known before writing §0 (disclosure).** The fp29/fp31 logs above (model and DNS columns, read to define the
+windows); the scout's tabulated constants (β/α 0.0996, β* 0.0682 with "0.064-0.070 across St 8-14", β 0.0569,
+α 0.571, σ 0.465 at κ 0.384); a rough mental reading while choosing windows that β* spans about 0.064-0.074 between
+St 8 and St 14. From memory (unverified): Wilcox's 1988 set gives B near 5 at κ 0.41. No one in the project has
+computed B for any D79 constant set. Expected before computing: K1 admissible; at K2 the author cannot guess B.
