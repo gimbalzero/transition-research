@@ -10373,7 +10373,7 @@ are now partly exposed).
 length derived from the momentum balance under APG, with no fitted β function. It will be on paper only, after a
 prior-art BEFORE check.
 
-## D76 (2026-12-16). An APG outer length for the Principle with no fitted function of β: which factors built from the momentum-balance stress leave every parallel, free-shear and ZPG row unchanged, and does one meet the measured outer shortening? Paper first. Status: READY TO FREEZE (one member, Φ_W on the edge distance), for the judge (DERIVATION). Revision 1 (§12): an adverse-gradient gate makes the ZPG and wall-jet rows identical by construction; P76 is unchanged. Two other members are rejected by exact limits. Nothing has been run on held-out data. Helper session `claude/d76-apg-outer-length`.
+## D76 (2026-12-16). An APG outer length for the Principle with no fitted function of β: which factors built from the momentum-balance stress leave every parallel, free-shear and ZPG row unchanged, and does one meet the measured outer shortening? Paper first. Status: NEGATIVE (revision 2, §13, after judge DERIVATION report 1, UNSOUND, `judge/D76_derivation.md`): on the SEEN Rkein profiles, with one definition of y_m and a Re_τ-matched ZPG reference, Φ_W is not separable from a constant shortening factor of 0.80 fixed from L4. The rule and P76 are withdrawn; nothing touched held-out data. What stands: the exact items E0–E6, the exclusion of (τ_w/τ_max)^s and of the τ/p′ bound, and Clauser/Mellor too long on Rkein. Earlier: READY TO FREEZE; revision 1 (§12) added the adverse-gradient gate. Two other members are rejected by exact limits. Nothing has been run on held-out data. Helper session `claude/d76-apg-outer-length`.
 
 ### 1. Question and literature
 
@@ -10686,3 +10686,99 @@ is open where dpdx < 0. The gate's argument is a local flow quantity, not a flow
 
 **Ledger.** #95 is amended to "where p′ > 0". A new assumption **A76.4** is proposed for the ledger: where p′ → 0⁺,
 the global maximum of τ_bal is the near-wall one (E5). It is expected to fail in relaxing layers.
+
+### 13. Revision 2 (2026-12-16): NEGATIVE. Φ_W is not separable from a constant factor. Supersedes §4's standing as a rule, §6's screen reading and §7 (P76 withdrawn).
+
+**Judge report 1** (UNSOUND, `judge/D76_derivation.md`). Its central finding: a constant G = 0.82 meets P76's own
+criterion on the SEEN stations, so P76 decides nothing. The coordinator's instruction: apply fixes (a)–(g); if the
+baselines cannot be separated on paper, write D76 as a negative. This section does both. No Gungor/Maciel file was
+opened (the HOLD stands).
+
+**(a) One definition of y_m, used everywhere below.**
+- y_m is the height of the global maximum of the total stress τ = ν∂U/∂y − ⟨uv⟩ over 0 < y ≤ δ₉₉.
+- In the march, τ is τ_bal. In data it is dU⁺/dy⁺ − uv⁺, with no absolute value and the lowest y on a tie.
+- A station is AMBIGUOUS when another local maximum lies more than 0.1δ₉₉ away and reaches 95% of the global
+  maximum. AMBIGUOUS stations are excluded before outcomes are compared.
+
+**(c) Baselines on the same stations and criterion** (`validation/turbmom_d76_baselines.py`, `.log`).
+- **Data:** SEEN data only (Rkein; Eitel-Amor ZPG LES as the reference, interpolated in Re_τ).
+- **Constant baseline:** G = 0.80, the midpoint of L4. It was fixed before the script ran.
+- **Clauser/Mellor baseline:** l = K U_e δ*/√τ relative to the ZPG reference at matched η and Re_τ, so K cancels.
+- **Stations:** the 8 unambiguous stations with β ≥ 2.5.
+- **Criterion:** max |R − G| ≤ 0.12 over η 0.3, 0.5 and 0.7.
+
+| Model | within 0.12 | head-to-head against D76 (win margin 0.03) |
+|---|---|---|
+| D76 (Φ_W on b+) | 5 of 8 | |
+| constant 0.80 | 6 of 8 | D76 better at 3, constant better at 3, tied at 2 |
+| Clauser/Mellor | 0 of 8 (too long: 1.08–1.42) | D76 better at 8 of 8 |
+
+**Change against §6, disclosed.**
+- §6's 7 of 9 used the pooled high-Re ZPG reference (Re_τ 1169–2479) and the −uv⁺ peak. With the Re_τ-matched
+  reference (Rkein Re_τ 740–1257) and the total-stress y_m, R falls at η 0.3–0.5.
+- D76 then under-shortens at the rising stations (x 91–179: max error 0.13–0.14).
+- So the screen's favourable reading depended on the choice of reference.
+
+**Can the baselines be separated on paper?**
+- For y_m ∈ [0, 0.5δ₉₉], G_D76 spans 0.73–1.00 at η 0.5 and 0.67–1.00 at η 0.7.
+- D76 can beat the constant at a station by the margin only where |G_D76 − 0.80| exceeds D76's own SEEN residual
+  (0.07–0.14) plus 0.03. That happens only for y_m ≲ 0.05δ (mild APG, where R is also near 1) or y_m ≳ 0.5δ (the
+  separating range, where δ₉₉ is ill-posed: A76.3).
+- No range of the stations named for P76 is shown by the equations to fall there. Their y_m are, in any case,
+  visible only in the exposed documentation figures.
+- **So the separation is not available on paper.** Under the coordinator's rule, D76 is written as a negative and
+  not patched.
+
+**The other fixes, recorded so the negative is stated correctly.**
+- **(b)** The 0.12 tolerance and the 70%/50% thresholds were calibrated on Rkein. They were not derived. The
+  measurement spread (the ZPG reference, 3% in ℓ, about 0.03 in R; no DNS statistical uncertainty stated) is
+  separate from the prediction band, and only it enters the win margin above.
+- **(d)** P76 would have been a partly exposed test, not a blind or held-out one. D75 §6.1 commits for DNS23 S4/S5:
+  β_RC 33.15/30.38, Re_τ 714/721, H 2.65/2.88. For DNS16 S2 and DNS22 S2: β_RC 3.19/3.68, Re_τ 452/649,
+  H 1.60/1.66. The station rule used that table knowledge, and the documentation figures show U and −uv. These are
+  added to §8 SEEN. §7's heading "held-out data never opened" is withdrawn.
+- **(e)** E4 forces only that Φ must not multiply the near-wall length. H(y, ΦY − y) and other forms also keep L1.
+  The b+ placement was a modelling choice made after the whole-harmonic screen, and is booked as an assumption
+  (A76.5 in the ledger, row #95's text).
+- **(f)** Had it been kept, Φ_W and the gate would have sat behind an option, `const={"outer_ym": True}`, off by
+  default. No code was written.
+- **(g)** D40's c_eff = 1 + βv_E/u_m was an entrainment ratio fed by the edge velocity, and it failed because
+  λ_E's scaling broke (D38, D40). Φ_W is fed by the interior stress peak.
+  - That separates the two mechanisms, but not their success: both are a distance form with a dynamic input.
+  - The decisive failure here is the inability to beat a constant. That is independent of line 57.
+- **Minor points.**
+  - E0's "τ̂ > 1 from the wall up to the outer layer" is an empirical statement about APG states. The algebraic
+    identity is exact.
+  - §11's mapping from failure pattern to assumption is not unique and is withdrawn.
+
+**What stands (exact, judge-verified in report 1):**
+- E0's identity;
+- E1/E1′ (bit-identity of every non-APG row under the class);
+- E2 (every power of τ_w/τ_max is excluded at the separation limit in local equilibrium);
+- E3 (the τ/p′ bound halves the log layer);
+- E4 (a factor on the whole edge harmonic rescales κ);
+- E5 and E6.
+
+**Data readings (SEEN, not evidence):**
+- On Rkein at β ≥ 2.5 the measured outer shortening is near-uniform in η at 0.70–0.95 relative to the Re_τ-matched
+  ZPG LES. A single constant fits it about as well as the stress-peak width does.
+- Mellor/Clauser's K U_e δ*/√τ there predicts a longer outer length than in ZPG (G 1.08–1.42) where the data are
+  shorter (max error 0.27–0.58). On Bobke (β 1–2) D41 found it 6% long in ν_t.
+
+**What this says for the next rule.**
+- With the SEEN APG data in hand, a stress-shape input (y_m, τ_max) adds nothing discriminable over a constant
+  shortening on these stations.
+- A rule whose APG response is a stress-shape function is not decidable until data with a wide, unexposed range of
+  y_m are available: strong-APG and mild-APG stations together.
+- A constant shortening is not a law either: it would be a per-flow-class constant, which R4 excludes.
+- So the outer APG length stays an open gap of the Principle (L4), without a decidable zero-constant candidate from
+  the momentum balance. No further design is proposed here.
+
+**Withdrawn:** the §4 rule as a candidate, P76 (outcome withdrawn in the claims file), P76c, and §11. Ledger:
+- #95–#98 are marked WITHDRAWN (D76 rev 2);
+- the evidence column of #95 no longer carries screen numbers;
+- #95's text books the b+ placement as an assumption.
+
+**Check scripts.**
+- `turbmom_d76_outer_class.py` (Parts 1–3, unchanged).
+- `turbmom_d76_baselines.py`: data reading of SEEN Rkein and ZPG LES only; no solver, no held-out data.

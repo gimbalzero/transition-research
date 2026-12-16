@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D76",
  "coverage": {
   "status": "partial",
-  "missing": "E2b, E1c and E1' are paper proofs; P76 needs the reservation's frozen script and the held-out data; no judge report yet"
+  "missing": "NEGATIVE (rev 2): rule and P76 withdrawn; E2b, E1c and E1' are paper proofs; judge report 1 UNSOUND on rev 1"
  },
  "claims": [
   {
@@ -162,7 +162,7 @@
   {
    "id": "D76.O1",
    "kind": "observation",
-   "statement": "SEEN screen (not evidence): Phi_W on b+ is within 0.10 of the measured ratio at eta .3/.5/.7 at 4 of 4 falling-branch Rkein stations with beta >= 2.5 (3 of 5 rising; the Principle 0 of 9).",
+   "statement": "SEEN screen of revision 0 (superseded by O3; pooled high-Re ZPG reference, -uv+ peak): Phi_W on b+ within 0.10 at 4 of 4 falling-branch Rkein stations with beta >= 2.5.",
    "data": [
     "data/apg_bl_dns_rkein2023",
     "data/bl_zpg_sillero2013",
@@ -188,7 +188,7 @@
    "pass": {
     "min": 70
    },
-   "outcome": "untested"
+   "outcome": "withdrawn"
   },
   {
    "id": "D76.E5a",
@@ -245,6 +245,29 @@
    "id": "D76.A4",
    "kind": "assumption",
    "statement": "A76.4 (#98): as p' falls to zero from adverse, the global maximum of the balance stress is the near-wall one."
+  },
+  {
+   "id": "D76.O3",
+   "kind": "observation",
+   "statement": "Revision 2 (SEEN Rkein, Re_tau-matched Eitel-Amor ZPG reference, total-stress y_m): on 8 unambiguous beta >= 2.5 stations the constant 0.80 is within 0.12 at all three heights at 6, D76 at 5; head to head D76 is better at 3 and the constant at 3, so D76 is not separable from a constant factor.",
+   "data": [
+    "data/apg_bl_dns_rkein2023",
+    "data/bl_zpg_les_eitelamor2014"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d76_baselines.log",
+     "match": "D76 against constant: D76 better by > margin at 3, constant better at (?P<v>{NUM}),",
+     "count": 1,
+     "equals": 3,
+     "tol": 0
+    }
+   ]
+  },
+  {
+   "id": "D76.A5",
+   "kind": "assumption",
+   "statement": "A76.5 (#95, rev 2): the contraction is placed on the edge distance b+ (a modelling choice; E4 does not force it)."
   }
  ]
 }

@@ -16,7 +16,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D54](D54.json) | partial: missing the membership table of section 3 (paper only); the M2/M3 verdict lines and the reported pipe/boundary-layer rows (in the log, not listed as claims); judge review | 0 | 6 | 1 | 1 | 4 | 3 | 0 / 0 / 0 |
 | [D55](D55.json) | partial: missing sections 5.2-5.5, 11-13 and 15 rest on screen-grade magnitudes or inference and are stated only in words; candidate N1 (section 12) was withdrawn in revision 2 and never frozen or solved; E3 and E6 are paper; judge review (reports 1-3 SOUND WITH LIMITS / UNSOUND / SOUND WITH LIMITS) | 0 | 8 | 0 | 3 | 4 | 4 | 0 / 0 / 0 |
 | [D71](D71.json) | partial: missing A1′ not run (frozen, §8); P is a prediction to be added with its freeze commit after the run; F1/F2 are code facts stated in words | 0 | 0 | 0 | 2 | 3 | 0 | 0 / 0 / 0 |
-| [D76](D76.json) | partial: missing E2b, E1c and E1' are paper proofs; P76 needs the reservation's frozen script and the held-out data; no judge report yet | 0 | 11 | 0 | 3 | 4 | 2 | 0 / 0 / 1 |
+| [D76](D76.json) | partial: missing NEGATIVE (rev 2): rule and P76 withdrawn; E2b, E1c and E1' are paper proofs; judge report 1 UNSOUND on rev 1 | 0 | 11 | 0 | 3 | 5 | 3 | 0 / 0 / 1 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -140,13 +140,15 @@ lemmas. Read the `paper` column and the coverage column first.
 | D76.A1 | assumption |  | no | A76.1 (#95): the outer eddies' room toward the edge contracts as b+ -> (1 - y_m/Y)(Y - y). |
 | D76.A2 | assumption |  | no | A76.2 (#96): locality; history enters only through y_m. |
 | D76.A3 | assumption |  | no | A76.3 (#97): the Principle's ZPG outer error is beta-independent, so the needed factor is the measured l_APG/l_ZPG. |
-| D76.O1 | observation |  | yes | SEEN screen (not evidence): Phi_W on b+ is within 0.10 of the measured ratio at eta .3/.5/.7 at 4 of 4 falling-branch Rkein stations with beta >= 2.5 (3 of 5 rising; the Principle 0 of 9). |
-| D76.P76 | prediction | untested | no | P76a: on held-out Gungor/Maciel DNS22/DNS23 stations, /R(eta) - G(eta)/ <= 0.12 + u_num at eta 0.3, 0.5, 0.7 at >= 70% of qualifying stations; NO VERDICT unless the unchanged Principle fails the same criterion at >= 50% (P76b). Pass band: the fraction of qualifying stations within tolerance, in percent, min 70 (P76b must also hold). |
+| D76.O1 | observation |  | yes | SEEN screen of revision 0 (superseded by O3; pooled high-Re ZPG reference, -uv+ peak): Phi_W on b+ within 0.10 at 4 of 4 falling-branch Rkein stations with beta >= 2.5. |
+| D76.P76 | prediction | withdrawn | no | P76a: on held-out Gungor/Maciel DNS22/DNS23 stations, /R(eta) - G(eta)/ <= 0.12 + u_num at eta 0.3, 0.5, 0.7 at >= 70% of qualifying stations; NO VERDICT unless the unchanged Principle fails the same criterion at >= 50% (P76b). Pass band: the fraction of qualifying stations within tolerance, in percent, min 70 (P76b must also hold). |
 | D76.E5a | exact | symbolic | yes | E5: near the wall the advection term is a a_x y^2/2 + O(y^3), so d tau/dy = p' + a a_x y^2/2. |
 | D76.E5b | exact | symbolic | yes | E5: the near-wall stress maximum y* = sqrt(p'/k) tends to 0 as p' -> 0+. |
 | D76.E1p | exact | paper | no | E1' (rev 1): the ZPG and wall-jet marches use a constant U_hi (1.0, 0.0), so pg is False and dpdx = 0.0 exactly; the adverse-gradient gate is closed and Phi_W = 1, so those rows are bit-identical. |
 | D76.O2 | observation |  | yes | E6: the tabulated Bobke U_e strictly decreases over x 347.2-2300 in each of the five APG cases (0 non-negative steps), so the gate is open at every APG march step. |
 | D76.A4 | assumption |  | no | A76.4 (#98): as p' falls to zero from adverse, the global maximum of the balance stress is the near-wall one. |
+| D76.O3 | observation |  | yes | Revision 2 (SEEN Rkein, Re_tau-matched Eitel-Amor ZPG reference, total-stress y_m): on 8 unambiguous beta >= 2.5 stations the constant 0.80 is within 0.12 at all three heights at 6, D76 at 5; head to head D76 is better at 3 and the constant at 3, so D76 is not separable from a constant factor. |
+| D76.A5 | assumption |  | no | A76.5 (#95, rev 2): the contraction is placed on the edge distance b+ (a modelling choice; E4 does not force it). |
 
 ## wake_proof
 
