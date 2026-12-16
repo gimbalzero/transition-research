@@ -1,0 +1,48 @@
+Print 1 (D70 rev 2, row choice): x, delta99.5, Re_theta, U~e, dU~e/dx
+A x range -9.50 12.50
+  x  -8.0 d995 0.1766 Rth    743 Ue 0.9994 dUe/dx +0.0003
+  x  -6.0 d995 0.2204 Rth    940 Ue 0.9992 dUe/dx -0.0003
+  x  -5.0 d995 0.2394 Rth   1035 Ue 0.9989 dUe/dx -0.0012
+  x  -4.0 d995 0.2570 Rth   1111 Ue 0.9979 dUe/dx -0.0024
+  x  -3.0 d995 0.2774 Rth   1231 Ue 0.9890 dUe/dx -0.0227
+  x  -2.5 d995 0.2950 Rth   1364 Ue 0.9699 dUe/dx -0.0591
+  x  -2.0 d995 0.3289 Rth   1646 Ue 0.9254 dUe/dx -0.1215
+  x   0.5 d995 0.7150 Rth   4126 Ue 0.7926 dUe/dx -0.1175
+  x   1.0 d995 0.5285 Rth   3510 Ue 0.7760 dUe/dx +0.0698
+  x   1.5 d995 0.4174 Rth   2555 Ue 0.8440 dUe/dx +0.1685
+  x   2.0 d995 0.3720 Rth   1981 Ue 0.9194 dUe/dx +0.1216
+  x   3.0 d995 0.3761 Rth   1698 Ue 0.9819 dUe/dx +0.0201
+  x   4.0 d995 0.4142 Rth   1755 Ue 0.9885 dUe/dx +0.0004
+B x range -11.00 11.00
+  x  -8.0 d995 0.2064 Rth    878 Ue 0.9937 dUe/dx -0.0063
+  x  -6.0 d995 0.2586 Rth   1182 Ue 0.9591 dUe/dx -0.0328
+  x  -5.0 d995 0.2999 Rth   1486 Ue 0.9137 dUe/dx -0.0584
+  x  -4.0 d995 0.3680 Rth   2042 Ue 0.8453 dUe/dx -0.0769
+  x  -3.0 d995 0.4838 Rth   2978 Ue 0.7723 dUe/dx -0.0620
+  x  -2.5 d995 0.5629 Rth   3517 Ue 0.7462 dUe/dx -0.0424
+  x  -2.0 d995 0.6515 Rth   3999 Ue 0.7297 dUe/dx -0.0272
+  x   0.5 d995 0.8867 Rth   5244 Ue 0.6994 dUe/dx -0.0056
+  x   1.0 d995 0.8480 Rth   5344 Ue 0.6934 dUe/dx -0.0089
+  x   1.5 d995 0.7877 Rth   5270 Ue 0.6911 dUe/dx +0.0040
+  x   2.0 d995 0.7178 Rth   4946 Ue 0.6979 dUe/dx +0.0248
+  x   3.0 d995 0.5896 Rth   3756 Ue 0.7479 dUe/dx +0.0709
+  x   4.0 d995 0.5164 Rth   2723 Ue 0.8257 dUe/dx +0.0772
+C x range -13.35 8.65
+  x  -8.0 d995 0.2376 Rth   2006 Ue 0.9908 dUe/dx -0.0116
+  x  -6.0 d995 0.2844 Rth   2580 Ue 0.9554 dUe/dx -0.0408
+  x  -5.0 d995 0.3249 Rth   3195 Ue 0.9101 dUe/dx -0.0591
+  x  -4.0 d995 0.3944 Rth   4353 Ue 0.8418 dUe/dx -0.0809
+  x  -3.0 d995 0.5133 Rth   6253 Ue 0.7712 dUe/dx -0.0592
+  x  -2.5 d995 0.5939 Rth   7299 Ue 0.7476 dUe/dx -0.0368
+  x  -2.0 d995 0.6830 Rth   8192 Ue 0.7337 dUe/dx -0.0185
+  x   0.5 d995 0.9149 Rth  10477 Ue 0.7064 dUe/dx -0.0257
+  x   1.0 d995 0.8746 Rth  10703 Ue 0.7020 dUe/dx -0.0110
+  x   1.5 d995 0.8117 Rth  10642 Ue 0.6970 dUe/dx -0.0039
+  x   2.0 d995 0.7387 Rth  10086 Ue 0.7005 dUe/dx +0.0205
+  x   3.0 d995 0.6089 Rth   7787 Ue 0.7477 dUe/dx +0.0674
+  x   4.0 d995 0.5347 Rth   5687 Ue 0.8228 dUe/dx +0.0803
+Print 2 (D70 rev 3, Case C only): Lambda, its 6-delta rise, d995, Re_theta, distance from the inflow
+  x -3.999 Lambda 0.0085 dLambda6 +0.0076 d995 0.394 Rth 4353 dist 43.5
+  x -3.000 Lambda 0.0120 dLambda6 +0.0108 d995 0.513 Rth 6253 dist 45.8
+  x -2.001 Lambda 0.0070 dLambda6 +0.0056 d995 0.683 Rth 8192 dist 47.4
+  x -1.636 Lambda 0.0033 dLambda6 +0.0015 d995 0.748 Rth 8707 dist 48.0

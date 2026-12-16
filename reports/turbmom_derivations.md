@@ -9517,7 +9517,7 @@ above and the May claim / May not claim lines below.**
 **For the next step.** A solver test of the rule should expect C_f over-prediction on Rkein-like layers unless the
 outer layer is addressed. The rule is an inner fix only.
 
-## D73 (2026-12-16). Why is the Principle's whole-layer frozen-stress W positive on Rkein, and why does D72's inner rule add 9–13 points to it? Paper first. Status: revision 2 (2026-12-16) after judge DERIVATION report 2 (UNSOUND, `judge/D73_derivation_rev1.md`): §10 supersedes §9 (Phase B) and corrects §7–§8; Case B still not run. Earlier: revision 1 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `judge/D73_derivation.md`; E1–E3 stand): §7 fixes the text; §8 records Phase A (SEEN, diagnostic, never evidence); §9 freezes Phase B on Coleman Case B for the judge. Nothing runs on Case B before the verdict. Original status: PAPER. Research session `claude/principle-jets-derivation`.
+## D73 (2026-12-16). Why is the Principle's whole-layer frozen-stress W positive on Rkein, and why does D72's inner rule add 9–13 points to it? Paper first. Status: revision 3 (2026-12-16) after judge DERIVATION report 3 (UNSOUND, `judge/D73_derivation_rev2.md`): §11 supersedes §10's band, outcomes and ledger scope; the Case B layout exposure is committed (`validation/turbmom_d70_coleman_layout.py`, `.log`); Case B still not run. Earlier: revision 2 (2026-12-16) after judge DERIVATION report 2 (UNSOUND, `judge/D73_derivation_rev1.md`): §10 supersedes §9 (Phase B) and corrects §7–§8. Earlier: revision 1 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `judge/D73_derivation.md`; E1–E3 stand): §7 fixes the text; §8 records Phase A (SEEN, diagnostic, never evidence); §9 freezes Phase B on Coleman Case B for the judge. Nothing runs on Case B before the verdict. Original status: PAPER. Research session `claude/principle-jets-derivation`.
 
 ### 1. What is seen (T72′ log, reported-only rows; judge AUDIT finding 4)
 
@@ -9575,7 +9575,7 @@ For each profile:
 - **The region split** of E1 for the Principle and for the D72 rule.
 - **Settings:** τ⁺ clipped at 0; np.gradient (edge_order 1); the U_e convention as in T72′ (dataset U_e); Y = c·δ.
 
-### 4. Rivals and what each predicts (the numbers are frozen at the freeze, after the judge)
+### 4. Rivals and what each predicts [SUPERSEDED by §10–§11: the only H1 is §11's Q < −b; the extra conditions here (larger than ΔU_I's excess; growing with β) are withdrawn]
 
 - **R1, the outer length is too long under APG.** l_P > ℓ_t in the middle and outer layer, so the model's ν_t
   carries the measured stress with too small a gradient. D65 found the outer l_P/l_m at 1.28 and 1.45 at Bobke
@@ -9807,5 +9807,67 @@ open.
 evidence, and no longer says "positive W" for Bobke (Bobke's W_P is −2.6 to −12.0).
 
 **F7: §8 figure fixed** (0.79–1.38 U⁺).
+
+**Script:** `validation/turbmom_d73_phaseB.py`, written only after the judge passes this revision.
+
+### 11. Revision 3 (judge report 3; coordinator decisions). Supersedes §10 where they differ. Nothing runs on Case B before the verdict.
+
+**F1: where the Case B figures came from.**
+- The numbers dŨ_e/dx = −0.077 (Case B, x/Y −4) and −0.0024 (Case A) came from an ad-hoc layout print in this session
+  during D70 rev 2 (2026-12-15), when T2's rows were being chosen. It was a tool call, never committed.
+- It printed, for Cases A, B and C, only surface layout: x, δ₉₉.₅, Re_θ (U_∞-based), Ũ_e and dŨ_e/dx at x/Y −8 … 4.
+  No C_f, no column profile, no model quantity.
+- D70 rev 1 §8 declared it in words ("the Coleman surface files: x, δ₉₉.₅, Re_θ, Ũ_e, dŨ_e/dx (not C_f)"), but its
+  numbers were never committed.
+- **Now on the record:** `validation/turbmom_d70_coleman_layout.py` and `.log` reproduce both prints (the A/B/C
+  surface layout, and the D70 rev 3 Case C Λ table). The two quoted figures appear in its lines 20 and 5.
+- **Exposure.** The Case B surface layout at x/Y −8 … 4 was seen, including δ₉₉.₅, Re_θ (2042 at −4.0, 2978 at −3.0)
+  and dŨ_e/dx (−0.077 at −4.0, −0.062 at −3.0).
+- β on Case B needs C_f, and that has **not** been computed or seen.
+- "Case B has a stronger imposed gradient" rests only on this layout (dŨ_e/dx). The top-wall V_max is 0.3962 for A
+  and 0.1324 for B (README), so the statement is about the gradient at these x, not the forcing.
+
+**F2: the x/Y −4.0 station.** Columns start at −4.00, so u_stat there is one-sided: |Q(−3.95) − Q(−4.00)|, the full
+difference, not halved. This is fixed in advance. Interior stations use |Q(x + 0.05) − Q(x − 0.05)| / 2.
+
+**F3: u_match.** Within a dataset it is the full difference between the two bracketing reference points,
+|ref_lo − ref_hi|. That bounds the linear-interpolation error **if the reference is monotone between them**. That is
+an assumption, checked per station and printed: if the two points and their neighbours are not monotone, u_match is
+called an estimate in the log.
+
+**F4: u_ref restored.** u_ref = |ref(Re_τ-matched) − ref(Re_θ-matched)|. The Case B Re_θ is the dataset's
+(U_∞-based), declared. Rev 2 dropped this term without saying so.
+
+**F8: edge offset, bounded at run time.** The edge velocities behind δ₉₉ differ: Case B uses the CRS Ũ_e against the
+column U; Rkein U_Ω; the ZPG references their own δ₉₉. So u_edge = max |Q(δ₉₉ × 0.99) − Q(δ₉₉ × 1.01)| / 2 per
+station: δ₉₉ moved by ±1%, with η, Y and Re_τ recomputed. §10's "zero by construction" is withdrawn.
+
+**Band (per station, all terms in U⁺, linear sum):**
+
+    b = u_num(Q) + u_num(ref) + u_match + u_DL + u_ref + u_stat + u_edge
+
+- u_num(ref) is the sum of |full − 2:1| over the reference points actually used: the two bracketing points of each
+  dataset that covers the Re_τ (up to 4).
+- **F9:** every term is printed per station. u_match is a bound only under monotonicity; u_stat and u_edge are
+  estimates of the size of their effects. **b is therefore not claimed as a sum of bounds**, only as a stated sum of
+  stated terms.
+- H1, N0 and H2 are sign classes, with no predicted magnitude. A pass tests ledger #93 as an assumption, not a
+  numerical prediction.
+
+**F6: completions.**
+- **No reference coverage.** If neither dataset covers the station's Re_τ, the station is UNRESOLVED.
+- **The outcome map is now complete** (2/3 or more of the resolved β ≥ 1 stations, minimum 3):
+  - **H1 holds:** the middle/outer ΔU excess recurs on Case B (R1 or R4 unseparated). No W-sign inference.
+  - **N0 holds:** no excess beyond the reference on Case B. #93's H1 is not supported there.
+  - **H2 holds:** the middle/outer equilibrium gradient on Case B is too large (the outer length is too short there).
+    #93's H1 is contradicted on Case B and recorded as such.
+  - **Neither:** per-station classes reported, #93 open.
+  - **Fewer than 3 resolved:** NO VERDICT, as §10 F5.
+
+**F7: ledger #93's scope** is back to "on the APG profiles tested", with "not general to APG profiles" restored. The
+test is one developing layer (Case B).
+
+**F10: exposure list.** Add wildcard a25_reverse_flow (reuses a24's Coleman A/B/C bubble stations; bubble region
+only). cleanslate ASSUMPTIONS.md line 841 repeats t12's Case B F1/F2 (already covered).
 
 **Script:** `validation/turbmom_d73_phaseB.py`, written only after the judge passes this revision.
