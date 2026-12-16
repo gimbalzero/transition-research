@@ -459,7 +459,10 @@ def run(rule, steps, jobs, P):
     P("  coordinator's brief for the rebuild set it so. A strict (b) fails whenever both medians are 0 (half the")
     P("  rows inside the band), so it could block a candidate that passes more rows; (a) stays strict, so a tie in")
     P("  rows passed still does not beat. The change was made before this ladder's first log, after the first's.")
-    P("‡ = scored no value for this rule because the harness sets the value (ARTEFACT; reason under the step).")
+    P("‡ = scored no value for this rule because the harness sets the value (ARTEFACT; reason under the step). The")
+    P("  ARTEFACT override was added after this ladder's first log (judge audit ladder_rebuilt_audit.md, fix 2) and")
+    P("  covers the textbook baseline only: no candidate row whose value the harness floor sets is flagged (the")
+    P("  candidate's r = 0 row shows no value here only because its own two-grid check fails).")
     if rule == "principle":
         P("NOTE: the Principle has 6 fitted constants; this run exercises the ladder only and is no evidence.")
     P("cell: ladder value; † + direction (x/y) = that two-grid check differs by more than 2% (no value); * = stop test not"
