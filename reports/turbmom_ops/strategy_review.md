@@ -3,6 +3,56 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-16, about 02:20 UTC (twelfth entry)
+
+1. **Movement.** The bar's reading is unchanged: R113, with k-ω 36.9%, S-A 32.7% and Principle 32.6%.
+   - Result 115 (F8 APG inflow clip) reads the Principle at 40.7%. It is provisional. The judge AUDIT was UPHELD WITH
+     LIMITS: the lead is not distinguishable, because it rests on about 10 band-edge passes. The replay PASSED at
+     2c0a897 (verification.md).
+   - The bar does not switch until two things are done:
+     - R116, the band-edge re-read of every column, finishes and is audited;
+     - a second-opinion judge from a different model family reviews it (second_opinion.md).
+   - That makes three reviews in a row with no change on the bar, so the owner is told.
+2. **Negatives in a row.**
+   - **APG chain (D70–D74).**
+     - D70 T2′: Principle NEGATIVE. The x=600 dip is not a history effect.
+     - D71: SEEN diagnostic. The Principle's frozen-stress near-wall equilibrium is 13–26% low in C_f.
+     - D72: a published-form √τ̂ inner length fixes the inner proxy on held-out Rkein (10–11/11), but only 2/4 on
+       Coleman, and the whole layer overshoots.
+     - D73: a blind sign-class test. A middle/outer ΔU excess at 4/4 β≥1 stations on Coleman B (AUDIT UPHELD WITH
+       LIMITS; one flow; no baseline).
+     - D74: the oracle march meant to separate outer length (R1) from frozen-stress artefact (R4) was judged UNSOUND,
+       confounded both ways.
+     - Process: D73 needed three UNSOUND rounds before its freeze. Two lessons were recorded:
+       - a judge-free rule change before held-out data (D72 rev 2.1);
+       - a band rule added after the verdict (D73 rev 3.1; it did not fire).
+   - **LRA-T.**
+     - a⁸ is INVALID by R5 (μ<0 at both angles on the converged n80 state).
+     - Option 2a FAILS its E0 sketch.
+     - 2b is the last branch of option 2; its 9.23 derivation is with the judge.
+     - The a⁶ n80 run was stopped as NOT converged and superseded.
+3. **Due for change?** Partly.
+   - The APG work has narrowed the BL failure to a located cause: an outer layer that is too long under APG, or a
+     history artefact. That is real progress, but no blind evidence yet separates the two.
+   - The next step needs held-out APG data with stress profiles. Coleman A/B/C, Rkein and Bobke are all SEEN for these
+     quantities.
+   - LRA-T has had five consecutive negatives (a″, a⁵/a⁶, a⁷, a⁸, 2a). If 2b fails its first conservation check, the
+     line should be benched and its findings written up as judged negatives.
+4. **The frame, and how new any of it is.** Unchanged: N2 at most. A prior-art AFTER check on D73 is running.
+   The D72 inner length is N1 (Bi 2026; Galbraith 1977).
+5. **What would move the bar soonest.**
+   - **(a) Finish the yardstick:** R116 (band edge) and R114 (separated family, step k-ω L2 about 8 h). Then decide
+     R115 with a second opinion.
+   - **(b) APG outer layer:** a discriminator DESIGN for R1 versus R4 (running), then held-out data. Obtain
+     constant-β and non-equilibrium APG DNS/LES with stresses if none are uncommitted.
+   - **(c) LRA-T:** one more branch (2b), then bench.
+
+**Recommendation.**
+- Do not switch the bar until R116 and the second opinion are done.
+- Put the next derivation effort on the APG outer layer, from the discriminator design.
+- Obtain held-out APG data first, so that no more seen-data tests are spent.
+- Bench LRA-T if 2b fails its first check.
+
 ## 2026-12-15, about 15:45 UTC (eleventh entry)
 
 1. **Movement.** No rule has moved the bar. Result 113's confirming replay is running; one log line differed only in
