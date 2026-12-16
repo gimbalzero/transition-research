@@ -2858,3 +2858,23 @@ embedded LRA legs, on the a⁵ n48 state.
 - Scope: this is the test of a⁸ at the a⁵ state, which is the start that every a⁸ run would use. It is not a statement
   about an a⁸ fixed point, which no run has reached.
 - Next: option 2a (9.23), screened by E0 (fp95, running).
+
+#### 9.23.9 E0 outcome (02:04 UTC; fp95_e0_2a.log; SKETCH GRADE; rule of 9.23.5 applied as written)
+- **State and settings.** The converged a⁵ n48 state, φ = 0 and π/2. The damping kernel is the a⁸ per-lag triad damping
+  at full quadrature (NTAU 16). The Volterra response has h = 0.02 and 0.01, which agree within 0.1%.
+- **∫m_2a / ∫m:** 0.385 at φ = 0 and 0.177 at φ = π/2. The response is bounded (max |m_2a| ≤ 1.002).
+- **E0: FAIL** (outside [0.5, 2]). **2a stops** (A13 too large).
+- **Reading.**
+  - The triad-damping (DIA-type) response keeps 18-38% of the LRA memory, even with a damping kernel that starts at
+    zero.
+  - The Markovian version (C0) kept 22-25%.
+  - Delaying the damping helps a little at φ = 0 (0.38 against 0.22) and not at π/2. So the long LRA memory comes
+    from the Lagrangian S1 response, not from the timing of the triad damping.
+  - This is the DIA's known short memory (sweeping) in operator form, measured on this grid.
+- **Consequence (9.23.8).** 2b, the LRA-memory embedding, is the remaining branch of option 2. Its first check is the
+  conservation mismatch (T/noise and the fp49-type residual with embedded LRA legs) on the a⁵ n48 state. It needs the
+  D10 choices of 9.23.6, because its legs embed the LRA response.
+- The trilemma now has measured sides on this grid:
+  - realisable and conservative (a⁷ C0, 2a E0): memory 2.6-5.6× too short;
+  - conservative with LRA memory (a⁸): not realisable (R5 μ down to −4.7e-2 on n80);
+  - realisable with LRA memory (2b): conservation loss not yet measured.
