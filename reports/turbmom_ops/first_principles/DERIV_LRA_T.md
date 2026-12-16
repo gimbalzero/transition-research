@@ -2635,3 +2635,191 @@ augmented OU embedding), whose legs are PSD kernels by construction, then become
   iterations. Together with the full-quadrature R5 at the a⁵ state (finding 1 above), a⁸ is expected to fail its own
   pre-registered rules R2 and R5 at n48. Whether n64 changes this is untested; R5 on the n64 a⁵ snapshots takes
   minutes.
+
+### 9.23 Option 2: a realisable augmented-OU (Ceriotti-type) embedding of the operator memory (paper; DRAFT 2026-12-16 00:10 UTC; not frozen; κ, I, P_tot and E of no state evaluated)
+**Why.** At the a⁵ n48 state, and in the first a⁸ iterations, a⁸ fails its own rules R2 and R5 (9.22.8; D11 screen).
+The coordinator named option 2 as the fallback (9.22, Decision). This entry works it out on paper, with one
+screen-grade fit (fp94).
+
+**Prior art to read before use (not read here).**
+- Ceriotti, Bussi & Parrinello 2009 (Phys. Rev. Lett. 102, 020601) and 2010 (J. Chem. Theory Comput. 6, 1170):
+  generalized-Langevin "colored-noise" thermostats. A memory kernel is embedded by auxiliary momenta with drift A_p and
+  diffusion B_p, with the fluctuation-dissipation condition B_p B_pᵀ = A_p C_p + C_p A_pᵀ.
+- The Mori-Zwanzig continued-fraction embeddings.
+- BKO93 is the K = 0 case (9.21.1).
+- Questions are in 9.23.7.
+
+#### 9.23.1 The construction, and what it can and cannot do
+**Principle [EXACT].** Give every mode m a finite-dimensional linear Gaussian Markov process z_m = (u, s_1 … s_K,
+y_1 … y_L):
+- dz = 𝔄_m z dt + 𝔅_m dW;
+- 𝔄_m stable, white noise W, and the noise covariance 𝔅𝔅† ≥ 0.
+
+Its stationary covariance 𝒳 solves 𝔄𝒳 + 𝒳𝔄† + 𝔅𝔅† = 0, so 𝒳 ≥ 0. Then:
+- the equal-time covariance R_m = Π_u 𝒳 Π_uᵀ is PSD;
+- the two-time correlation Q_m(τ) = Π_u e^{𝔄τ} 𝒳 Π_uᵀ is a PSD kernel, because it is the correlation of an actual
+  process;
+- the response is G_m(τ) = Π_u e^{𝔄τ} Π_uᵀ.
+
+So **R2 and R5 hold by construction** for any 𝔄 and 𝔅 of that form. This is the missing piece in a⁸. The physical
+memory (u to u) is a sum of exponentials, and it need not be exponential: it can start smoothly (c′(0) = 0), as the
+LRA memory does. This is what the Markovian RMC (K = 0) could not do (C0: 4× too short).
+
+**What it cannot do [EXACT].** The trilemma of 9.21.2 still holds. In the embedded k-system the damping on u is the
+auxiliary channel. Two choices follow, and neither has all three properties:
+- **2a (conservative embedding of the triad).** The auxiliary channels reproduce the triad's own per-lag damping Γ(τ)
+  and noise kernel N(τ).
+  - Energy pairs member by member, so conservation is exact in the limit of an exact fit.
+  - The response is then the response of the triad damping: a DIA-type response, not the LRA S1 response.
+  - Moreover, at the a⁵ and a⁸ states the T-LRA kernels are not realisable (R5 below −1e-4, 9.22.8). A PSD-constrained
+    fit therefore has an error floor equal to the non-realisable part. That floor is the measured size of what
+    realisability costs.
+- **2b (LRA-memory embedding).** 𝔄 is fitted so that the u-response reproduces the LRA operator response G_LRA(τ).
+  - Realisable, and it carries the LRA memory.
+  - The k-equation's damping is then the embedded S1 kernel, not the triad Γ, so per-triad conservation is lost by
+    their difference. This is the operator analogue of A6h (9.12 step 2(a)).
+  - The error is measured as T/noise.
+
+**Recommended order:** 2a first.
+- It keeps exact conservation as K grows.
+- Its error is a fit error with a floor that can be measured at once.
+- Its decisive risk is the DIA-type response, which E0 below screens in minutes.
+
+2b is the second branch.
+
+#### 9.23.2 Equations of 2a (code notation; frame |k| = 1; table angles j; reduced basis S, Sl; d = reduced dimension)
+**Stage dictionary.** Each stage is a critically damped oscillator, a 2-dimensional OU block per physical direction:
+- E(a) = [[0, I], [−a²I, −2aI]];
+- response shape φ_a(τ) = a² τ e^{−aτ} (u forcing to position, normalised so that ∫φ_a = 1);
+- correlation shape c_a(τ) = e^{−aτ}(1 + aτ), a PD function with c′(0) = 0.
+
+The rates a_i come from a fixed geometric set (fp94 dictionary), chosen per angle by the fit.
+
+**k-system at table angle j.** With
+- B̂0 = Sl(Aadv + G7)S, the linear part with no instantaneous eddy damping;
+- Γ_i the damping stages;
+- N_l the noise stages:
+
+      du/dt = B̂0 u + Σ_i Ĉ_i Π_1 s_i + Σ_l Π_1 y_l,
+      ds_i/dt = E(a_i) s_i + Π_2ᵀ u,                (damping stage i; memory kernel Ĉ_i φ_{a_i}(τ))
+      dy_l/dt = E(b_l) y_l + 𝔅_l dW_l,               (noise stage l; correlation of Π_1 y_l = N̂_l c_{b_l}(τ))
+
+where Π_1 and Π_2 pick the position and the velocity slot of a stage.
+
+**Fit, per angle and per outer iteration.** It is linear, using the τ-quadrature nodes of a⁸ (TQ, WQ).
+- Damping: Γ̂(τ_t) ≈ Σ_i Ĉ_i φ_{a_i}(τ_t) in weighted least squares, where Γ̂(τ_t) = Sl Γ_t S / WQ_t is the per-lag
+  damping density of a⁸ (triad_tau).
+- Noise: N̂(τ_t) ≈ Σ_l N̂_l c_{b_l}(τ_t), with every N̂_l ⪰ 0 (PSD-constrained least squares; 𝔅_l from N̂_l).
+  N̂(τ_t) is the per-lag noise density **before** multiplication by k's response leg. triad_ops gives it with Gk = P,
+  lag by lag.
+
+**Legs for the other members' triads.**
+- G_m(τ) = Π_u e^{𝔄_m τ} Π_uᵀ and Q_m(τ) = Π_u e^{𝔄_m τ} 𝒳_m Π_uᵀ.
+- Read at |m|τ by similarity, with the phase e^{i m_x ln|m| τ}, as 9.21.3.
+- Linear in angle between table angles, which keeps PD kernels PD.
+
+**One-time equation.** The stationary Lyapunov equation of the augmented k-system (dimension
+(1 + 2K + 2L)d). R_k = Π_u 𝒳 Π_uᵀ. Outer iteration as fp67, with legs lagged by one iteration.
+
+**Exact consequences.**
+- R ≥ 0 and the legs are PSD kernels whenever 𝔄 is stable (an eig of a matrix of moderate size, replacing ARPACK R1).
+- With K = L = 0 and B̂0 replaced by B̂0 + A_k, 2a is the RMC of 9.21 (K = 0 check).
+- With exact fits (K, L → ∞, and no PSD floor), the u-equation is the cross form of a⁸, with the noise convolved with
+  the k-response. So 2a converges to the realisable part of T-DIA. It does not converge to T-LRA, because the response
+  is the damping-kernel response, not S1.
+
+**Ledger for 2a.**
+- **A11 [CLOSURE, finite embedding]:** K damping and L noise stages. This is a numerical parameter, with convergence
+  in K and L.
+- **A12 [CLOSURE, PSD projection of the noise kernel]:** the floor. Measured, threshold 10% in the Reading-A metric.
+- **A13 [CLOSURE, response]:** the u-response is the triad-damping response, not the LRA S1 response. This is the
+  physics change relative to a⁸.
+- Removed: A2′ (Q = G R is replaced by the process correlation) and A10 (no S1).
+- Constants: none new.
+
+#### 9.23.3 How many stages (screen fp94, sketch grade; scalar memory only)
+On the converged a⁵ n48 state, m(τ) at every angle is fitted by **one** critically damped or underdamped oscillator
+stage:
+- sup error ≤ 0.022;
+- ∫ ratio 0.976-1.021;
+- θ₃ = ∫m³ ratio 0.979-0.999.
+
+All are inside the 10% rule (fp94_ou_stages.log). A pure exponential dictionary does not meet the sup rule with 8
+terms (sup about 0.19), because the LRA memory starts smoothly.
+
+For 2a the objects to fit are Γ̂(τ) and N̂(τ), which are triple-product-like and shorter. The prior is K = L = 1-2,
+each with an operator coefficient. Check E1 measures it on the operator kernels.
+
+#### 9.23.4 Cost against a⁸ (estimates scaled from D7; replaced by E5)
+- **Triad:** unchanged, about 15 min per angle at n48 with NTAU 16. Legs come from small matrix exponentials (per
+  table-angle eigendecomposition with a condition check, else expm), not from snapshot tables.
+- **Removed:** snapshot tables (1.5-6.6 GB), the LRA response integration with snapshots (4.4 min per iteration at
+  n48), the cross-form GMRES (7 s to more than 60 min per angle, 9.22.8), and ARPACK R1 (6 min per angle).
+- **Added:**
+  - the linear fits (seconds);
+  - an augmented Lyapunov solve of size (1 + 2K + 2L)d. With K = L = 2 that is 9d, about 400 at n48 and 700 at n80:
+    seconds;
+  - an eig for stability.
+- **Per iteration:** about 30-35 min at n48 (8 angles, 4 workers), against 72-124 min for a⁸ (D11). n80 about 2.5 h,
+  against 3.5-4 h or more.
+- Memory: a few hundred MB.
+
+#### 9.23.5 Checks (rules to be committed before their runs; minutes each)
+- **E0 (decisive screen, before any 2a code; on the a⁵ n48 state).** At φ = 0 and π/2:
+  - the u-response of dG/dτ = B̂0 G + ∫_0^τ Γ̂(τ − s) G(s) ds, a Volterra solve with the a⁸ per-lag damping at full
+    quadrature, NTAU 16 interpolated, against the LRA m;
+  - its energy projection gives ∫m_2a / ∫m.
+  - Rule as C0: outside [0.5, 2] at any angle stops 2a (A13 too large). Within [0.9, 1.1] proceeds. Otherwise the
+    coordinator decides.
+  - This is the 2a analogue of C0, and it decides whether the DIA-type response is usable.
+- **E1 (stages).**
+  - Fit of Γ̂(τ) and N̂(τ) on the a⁵ n48 legs at φ = 0 and π/2: K and L needed for a relative W-Frobenius error ≤ 10%
+    over the τ nodes.
+  - The PSD floor of N̂ (A12), reported.
+- **E2 (realisability by construction).** On a fitted k-system: min eig 𝒳 ≥ −1e-12 × max. R5 Gram of the embedded
+  Q_k: μ ≥ −1e-10.
+- **E3 (conservation).** The fp49-type triad residual with embedded legs, against scalar legs on the same grid, within
+  20% (as D1). T/noise is reported against the 9.20 rule.
+- **E4 (reductions).** K = L = 0 with B̂0 + A_k gives the RMC legs (fp92's e^{Bτ}) to 1e-10. One stage with an
+  operator coefficient proportional to I reproduces fp94's scalar fit to 1e-10.
+- **E5 (cost).** One angle, full quadrature, timed.
+- Plus the D5 and D11 types (defaults bit-identical; bit-identical resume) before any long run.
+
+#### 9.23.6 D10 (operator S1): the paper choices it needs (needed for a⁸'s gate S, and for 2b; not for 2a, which has no S1)
+1. **Frame of the displacement correlation.** Is C_q(τ) built from the label-frame leg G_L (advection phase D_τ
+   removed, as opmem's m) or from the Eulerian leg? 8.5 says C "carries the advection phase", but the scalar code uses
+   the projected m.
+2. **Which correlation.** C_q = ⟨X_q(τ) u_qᵀ⟩ with X = ∫u. Under A2′ that is (∫_0^τ G_q) R_q, then transposed as
+   opmem's R^T. The side and the transpose must be fixed so that the scalar case G = m P reproduces opmem exactly.
+3. **Shear weight.** The operator form of the ∫τ′ m term, U′(y) ∫_0^τ τ′ G_q R_q with the 2 → 1 row shift: is τ′
+   weighted inside the operator integral?
+4. **Angle and scale of S1-node legs.** NR × NPSI nodes with |q| from 1/Λ to Λ: interpolation in angle (as OpTables),
+   truncation beyond TMAX5 and the table window (zero against the tail continuation of to_table).
+5. **Self-consistency.** The S1 legs are the response being computed. Lag them one outer iteration (as a⁵ lags m), or
+   iterate inside the response.
+6. **Numerics.** s1_operator is linear in C but costs one build per node per τ step. Evaluate S1(τ) on a coarse τ grid
+   (NSTEP5 500) and interpolate, with the 1% check of 9.22 gate S.
+7. **Gate metric.** ∫m (energy projection) as 9.22 gate S, or Reading A on the legs. 9.22 fixed ∫m.
+
+#### 9.23.7 Prior-art questions
+- **Q1.** Ceriotti et al. 2009/2010 and later GLE work: realisability conditions with a non-normal physical drift
+  (lift-up), and fits of a memory kernel with operator coefficients.
+- **Q2.** Is there a Markovian-embedded DIA (or "realisable DIA with exponential-sum memory") in turbulence closure
+  literature? Bowman & Krommes 1997 (RMC II), Frederiksen's regularised DIA, the Hammett-Bowman MRMC.
+- **Q3.** Do Lagrangian closures (LRA, LHDIA) have a known Markovian embedding of their response (2b)?
+- **Q4.** Is the trilemma (9.21.2) stated in the literature?
+
+**Plan (proposal).**
+1. Judge (DERIVATION) on 9.23.
+2. E0.
+3. Only if E0 passes: E1, then code, then E2-E5, smokes, and a 9.20-form prediction entry.
+
+**R5 at the a⁵ n64 state (fp93g; screen-grade; state smoke_a5_n64_t40h_run.npz from claude/frozen-run-fine2 3b9274e,
+iteration 58, dr 6.83e-5, not converged to the 1e-5 stop).**
+- μ = −1.88e-3 at φ = 0 and −4.34e-2 at φ = π/2.
+- The values are the same to 3 digits under a halved response time step (NSTEP5 4000 against 2000) and a halved lag
+  step (Δ 0.125, M 128 against Δ 0.25, M 64). So the result is not a sampling or quadrature artefact.
+- n48 gave −1.70e-3 and −3.63e-2. The violation does not shrink with the grid; it grows slightly.
+- Reading: the FDT operator legs of the LRA (A2′) are not a PSD two-time kernel at the a⁵ state on n48 or n64. a⁸ is
+  expected to be INVALID by R5 on the deciding grids. The size of the PSD floor that 2a's A12 must absorb is of order
+  4% at φ = π/2 (λ_min/λ_max).

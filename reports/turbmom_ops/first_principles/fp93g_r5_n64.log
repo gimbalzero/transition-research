@@ -1,0 +1,5 @@
+fp93g: R5 at the a5 n64 state (iteration 58, dr 6.83e-5, not converged), n 64, Nt 8
+   phi = 0.000, NSTEP5 2000: mu (Delta 0.25, M 64) -1.882e-03; (Delta 0.125, M 128) -1.859e-03 -> INVALID
+   phi = 0.000, NSTEP5 4000: mu (Delta 0.25, M 64) -1.882e-03; (Delta 0.125, M 128) -1.858e-03 -> INVALID
+   phi = 1.571, NSTEP5 2000: mu (Delta 0.25, M 64) -4.343e-02; (Delta 0.125, M 128) -4.337e-02 -> INVALID
+   phi = 1.571, NSTEP5 4000: mu (Delta 0.25, M 64) -4.343e-02; (Delta 0.125, M 128) -4.337e-02 -> INVALID
