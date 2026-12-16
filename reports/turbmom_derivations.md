@@ -12142,3 +12142,17 @@ into band while the channel is kept near its band. The same sign is seen in the 
 candidates for what is missing (non-local transport, resolved gap-spanning rolls, anisotropic stress,
 state-dependent coefficients) are the next things to examine. Each needs its own entry, with prior art first.
 
+
+### §3. Extension in σ (committed before evaluation; closes, or not, the limit of §2 on σ > 1.3)
+
+Same class, rows, construction, grids and outcome rule as §0, with one change: σ ∈ {1.6, 2.0, 2.5, 3.0, 4.0}, the
+other four coefficients on the §0 grid (1875 members). Script `validation/turbmom_d80_class_scan_sigma.py`, which
+reuses the §0 script's functions with only the box changed. The 0.4-point channel bias of §2 (fix 4) applies as before.
+
+Outcome rule:
+- (N′) if no member puts both rows inside ±3% on both grids, the class statement of §2 extends to σ ≤ 4.
+- (Y′) otherwise the passing members are listed, and none is selected or proposed (§0).
+
+In both cases the report gives:
+- the best Couette error and how it changes with σ;
+- the channel error of the members nearest to passing.
