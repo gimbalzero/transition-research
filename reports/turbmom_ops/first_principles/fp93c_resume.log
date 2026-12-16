@@ -1,0 +1,11 @@
+run A output (n24 code smoke, information only):
+      operator memory: max m 1.0034; max |m(TMAX)| 1.8e-04; int m per angle [3.546 3.699 4.186 4.948 5.986 4.948 4.186 3.699]
+      a8: maxRe(L) per angle ['undet', 'undet', 'undet', 'undet', 'undet', 'undet', 'undet', 'undet'] (R1 skipped: NOARPACK); GMRES res max 5.0e-11 (refinements [1, 2, 1, 1, 1, 1, 1, 2]); min eig F / max|eig F| -1.64e-02; Picard iterate min eig -4.3e-03 (non-PSD run 1)
+      step picard; g solve 0 its (change 2e-04); g half-life [2.998 3.139 3.523 4.139 4.864 4.139 3.523 3.139]; g at s_max 0.0e+00; A7 share of eta(inf) [0.002 0.002 0.003 0.004 0.004 0.004 0.003 0.002]
+   it  0: dr 7.25e-01 maxRe(B) +nan min eig -4.3e-03 T/noise -0.0075 sink/noise -0.0146
+      operator memory: max m 1.0100; max |m(TMAX)| 1.1e-04; int m per angle [3.546 3.694 4.169 4.904 6.071 4.904 4.169 3.694]
+      a8: maxRe(L) per angle ['undet', 'undet', 'undet', 'undet', 'undet', 'undet', 'undet', 'undet'] (R1 skipped: NOARPACK); GMRES res max 4.7e-11 (refinements [1, 1, 1, 1, 1, 1, 1, 1]); min eig F / max|eig F| -1.23e-02; Picard iterate min eig -6.8e-03 (non-PSD run 2)
+      step picard; g solve 0 its (change 3e-02); g half-life [2.998 3.139 3.523 4.045 4.977 4.045 3.523 3.139]; g at s_max 0.0e+00; A7 share of eta(inf) [0.002 0.002 0.003 0.004 0.004 0.004 0.003 0.002]
+   it  1: dr 4.60e-01 maxRe(B) +nan min eig -6.8e-03 T/noise -0.0013 sink/noise -0.0114
+   a8 status: R2 min eig -6.8e-03; R5 mu per angle [(-0.00296,), (-0.00406,), (-0.00664,), (-0.0167,), (-0.0517,), (-0.0167,), (-0.00664,), (-0.00406,)]; R1 not evaluated (NOARPACK); INVALID (R2: -6.8e-03); INVALID (R5, angle 0); INVALID (R5, angle 1); INVALID (R5, angle 2); INVALID (R5, angle 3); INVALID (R5, angle 4); INVALID (R5, angle 5); INVALID (R5, angle 6); INVALID (R5, angle 7); UNCONVERGED (R6)
+D11: state arrays ['r', 'gtab', 'npsd'] bit-identical True; iteration and status lines identical True (3 lines) -> PASS

@@ -1,0 +1,1 @@
+D1 n64 (smoke_a5_n64_t40_run.npz, n 64): phase-0 residual/scale op 4.495e-03, scalar 4.924e-03; |op - scalar| / |scalar| 0.087 -> PASS

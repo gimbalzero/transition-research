@@ -82,11 +82,79 @@ def ginf(gt):
 
 
 t0 = time.time(); AAX, AAF = [], []; AAM = int(os.environ.get('AAM', 0)); it0 = 0; gGtab = None
-EXTRA = lambda: dict(gGtab=gGtab) if MEMF == "operator2" else {}      # 9.19: the m^G table travels with the state
+NPSD = 0                                            # optriad (9.22.3 R2): consecutive non-PSD Picard iterates
+EXTRA = lambda: dict(gGtab=gGtab) if MEMF == "operator2" else (dict(npsd=NPSD) if MEMF == "optriad" else {})
+
+# ---- rival a8 (DERIV_LRA_T 9.22): MEMFORM=optriad, the operator triad with LRA legs, cross-form one-time solve ----
+if MEMF == "optriad":
+    from lra_t.optables import OpTables
+    from lra_t.triad_tau import transfer_tau, damp_from, tau_nodes
+    from lra_t.crossform import solve_cross, maxre_L, collapse_B, kernel_gram_min
+    NTAU = int(os.environ.get("NTAU", 48)); TQ, WQ = tau_nodes(NTAU, float(os.environ.get("TAU_LO", 1e-6)), TAU5[-1])
+    SNAP = os.environ.get("OUT", "state") + "_snap"; os.makedirs(SNAP, exist_ok=True)
+    NOARPACK = os.environ.get("NOARPACK") == "1"    # skip R1 (code smokes only; the log says so)
+
+
+def opm_snap(j):
+    """a8: the response with all snapshots (9.22.2), written per angle; returns m."""
+    from lra_t.opmem import operator_memory
+    m, _, rho = operator_memory(g, ST["r"], ST["nu"], QQ, j, Nt, ST["gtab"], S_GRID, TAU5, sgop, galerkin=LGAL,
+                                keep=range(len(TAU5)))
+    f = os.path.join(SNAP, f"p1_{j}.npy"); np.save(f + ".tmp.npy", rho); os.replace(f + ".tmp.npy", f)
+    return m
+
+
+def optriad_pieces(j, tq, wq):
+    """(ops, S, Sl, K, B0, Gh, Hh, F, N, Gam, Gk, Qk) at table angle j on the tau nodes (tq, wq)."""
+    r, nu = ST["r"], ST["nu"]; th = np.pi * j / Nt; ops = Ops(g, th); S, Sl = sol_basis_smooth(ops, None, weighted=True)
+    modes = A6Modes(g, r, None); K = modes.mode((np.cos(th), np.sin(th))); Gs = sgop(ops, K["P"], nu)
+    OT = OpTables(g, [np.load(os.path.join(SNAP, f"p1_{i}.npy"), mmap_mode="r") for i in range(Nt)], TAU5)
+    def legs(m, X):
+        G = OT.G(m, X["P"], tq); return G, G @ X["R"][None]
+    N, Gam, Gk, Qk = transfer_tau(modes, legs, (np.cos(th), np.sin(th)), alpha_quadrature(th, NPSI, NR, 1 / LAM, LAM), wq)
+    B0 = Sl @ ((ops.Aadv if LGAL else ops.L) + Gs) @ S
+    Gh = Sl[None] @ Gam @ S[None]; Hh = Sl[None] @ Gk @ S[None]
+    F = Sl @ (N + N.conj().T) @ Sl.conj().T; F = 0.5 * (F + F.conj().T)
+    return ops, S, Sl, K, B0, Gh, Hh, F, N, Gam, Gk, Qk, Gs, OT
+
+
+def work_optriad(j, ntau_mult=1):
+    tq, wq = (TQ, WQ) if ntau_mult == 1 else tau_nodes(NTAU * ntau_mult, float(os.environ.get("TAU_LO", 1e-6)), TAU5[-1])
+    tt = time.time(); ops, S, Sl, K, B0, Gh, Hh, F, N, Gam, Gk, Qk, Gs, OT = optriad_pieces(j, tq, wq)
+    print(f"   [a8 angle {j}: transfer {time.time() - tt:.0f} s]", file=sys.stderr, flush=True); tt = time.time()
+    R = K["R"]; Xs = Sl @ R @ Sl.conj().T; What = S.conj().T @ (Wd[:, None] * S)
+    Bpre, _ = collapse_B(B0, Gh, Hh, Xs @ What)
+    X, res, gits_ = solve_cross(B0, Gh, Hh, F, Bpre)
+    if res > 1e-10:    # R3: one repeat with a larger restart
+        X, res, gits_ = solve_cross(B0, Gh, Hh, F, Bpre, restart=200, maxiter=80, refine=8)
+    print(f"   [a8 angle {j}: cross solve {time.time() - tt:.0f} s, residual {res:.1e}]", file=sys.stderr, flush=True); tt = time.time()
+    lmax = None if NOARPACK else maxre_L(B0, Gh, Hh)
+    print(f"   [a8 angle {j}: R1 {time.time() - tt:.0f} s]", file=sys.stderr, flush=True)
+    D = damp_from(Gam, Qk)
+    tr = np.real(np.sum(Wd * np.diag(N + N.conj().T + D + D.conj().T)))
+    sk = np.real(np.sum(Wd * np.diag(Gs @ R + R @ Gs.conj().T)))
+    nzt = np.real(np.sum(Wd * np.diag(N + N.conj().T)))
+    ef = np.linalg.eigvalsh(F)
+    return S @ X @ S.conj().T, (np.nan if lmax is None else lmax), tr, sk, nzt, res, gits_, ef.min() / np.abs(ef).max(), lmax is None
+
+
+def work_optriad_x2(j):
+    return work_optriad(j, 2)
+
+
+def r5_kernel(j, delta=0.25, M=64):
+    """9.22.3 R5 at table angle j: mu of the block-Toeplitz Gram of Q_k = G_k R_k on M lags a * delta."""
+    th = np.pi * j / Nt; ops = Ops(g, th); S, Sl = sol_basis_smooth(ops, None, weighted=True)
+    modes = A6Modes(g, ST["r"], None); K = modes.mode((np.cos(th), np.sin(th)))
+    OT = OpTables(g, [np.load(os.path.join(SNAP, f"p1_{i}.npy"), mmap_mode="r") for i in range(Nt)], TAU5)
+    Gl = OT.G((np.cos(th), np.sin(th)), K["P"], delta * np.arange(M))
+    return kernel_gram_min(Gl, K["R"], S, Sl, Wd)
+
 CKPT = os.environ.get("OUT", "state") + "_ckpt.npz"   # full solver state after each iteration (r, gtab, Anderson history)
 if os.environ.get("RESUME") == "1" and os.path.exists(CKPT):   # exact continuation: bit-identical to an uninterrupted run
     c0 = np.load(CKPT); r = c0["r"]; gtab = c0["gtab"]; it0 = int(c0["it"])
     gGtab = c0["gGtab"] if "gGtab" in c0 else None
+    NPSD = int(c0["npsd"]) if "npsd" in c0 else 0
     AAX = [x for x in c0["AAX"]]; AAF = [x for x in c0["AAF"]]
     print(f"resumed from {os.path.basename(CKPT)} at it {it0}", flush=True)
 for it in range(it0, its):
@@ -94,7 +162,7 @@ for it in range(it0, its):
     with get_context("fork").Pool(NW) as p:
         ra = p.map(rates, range(Nt))
     A = np.array([o[0] for o in ra]); EA7 = np.array([o[-1] for o in ra]); BS = np.array([o[1] for o in ra]) if SHEAR else None
-    if MEMF not in ("operator", "operator2") or gtab is None:   # a‴ g (for a5: only the start of the memory table)
+    if MEMF not in ("operator", "operator2", "optriad") or gtab is None:   # a‴ g (for a5: only the start of the memory table)
         gtab, gits, gdg = solve_g(A, EA7, QQ[0], Nt, g0=gtab, B=BS); ST["gtab"] = gtab
     if MEMF == "operator2":   # 9.19: m and m^G from the response built on the previous m table
         ST["gtab"] = gtab
@@ -120,10 +188,25 @@ for it in range(it0, its):
               f"min theta S1 nodes {theta_min(gtab, S_GRID, QQ, Nt):+.2e}, transfer nodes "
               f"{theta_min(gtab, S_GRID, QQ, Nt, quad=lambda a: alpha_quadrature(a, NPSI, NR, 1 / LAM, LAM)):+.2e}",
               flush=True)
+    if MEMF == "optriad":   # a8 (DERIV 9.22): snapshots and m from the response built on the previous m table
+        ST["gtab"] = gtab
+        with get_context("fork").Pool(NW) as p:
+            mt = np.array(p.map(opm_snap, range(Nt)))
+        new = np.array([to_table(mt[j], TAU5, S_GRID) for j in range(Nt)])
+        gits, gdg = 0, float(np.abs(new - gtab).max()); gtab = new; ST["gtab"] = gtab
+        print(f"   operator memory: max m {mt.max():.4f}; max |m(TMAX)| {np.abs(mt[:, -1]).max():.1e}; "
+              f"int m per angle {np.round(np.trapezoid(mt, TAU5, axis=1), 3)}", flush=True)
     with get_context("fork").Pool(NW) as p:
-        out = p.map(work, range(Nt))
+        out = p.map(work_optriad if MEMF == "optriad" else work, range(Nt))
     rn = np.array([o[0] for o in out])
     dr = np.abs(rn - r).max() / np.abs(rn).max()
+    if MEMF == "optriad":
+        rho_n = min(weighted_min_eig(g, R) for R in rn) / max(np.abs(R).max() for R in rn)
+        NPSD = NPSD + 1 if rho_n < -1e-8 else 0
+        print(f"   a8: maxRe(L) per angle {['undet' if o[8] else '%+.2e' % o[1] for o in out]}"
+              f"{' (R1 skipped: NOARPACK)' if NOARPACK else ''}; GMRES res max {max(o[5] for o in out):.1e} "
+              f"(refinements {[o[6] for o in out]}); min eig F / max|eig F| {min(o[7] for o in out):+.2e}; "
+              f"Picard iterate min eig {rho_n:+.1e} (non-PSD run {NPSD})", flush=True)
     pk = lambda R: np.concatenate([R.real.ravel(), R.imag.ravel()])
     up = lambda x: (x[:r.size] + 1j * x[r.size:]).reshape(r.shape)
     x, gx = pk(r), pk(rn); fx = gx - x
@@ -150,4 +233,43 @@ for it in range(it0, its):
         os.replace(CKPT + ".tmp.npz", CKPT)
     if dr < 1e-5:   # stop rule (the g tables are a function of R, solved to 1e-9 each iteration)
         print("converged"); break
+    if MEMF == "optriad" and NPSD >= 5:
+        print("a8 R2: Picard iterate not PSD at 5 consecutive iterations -> INVALID"); break
+if MEMF == "optriad":   # 9.22.3 status at the stop (R1, R2, R2', R3, R5, R6)
+    ST.update(r=r, nu=nu_subgrid(g, production_total(g, r, Nt), Cs))
+    st = []
+    if NPSD >= 5:
+        st.append("INVALID (R2: 5 consecutive non-PSD)")
+    if NOARPACK:
+        st.append("R1 not evaluated (NOARPACK)")
+    elif any(o[8] for o in out):
+        st.append("INVALID (R1 undetermined)")
+    elif max(o[1] for o in out) >= 0:
+        st.append("INVALID (R1)")
+    if max(o[5] for o in out) > 1e-10:
+        st.append("INVALID (R3)")
+    rmin = min(weighted_min_eig(g, R) for R in r) / max(np.abs(R).max() for R in r)
+    if rmin < -1e-4:
+        st.append(f"INVALID (R2: {rmin:+.1e})")
+    elif rmin < -1e-8:     # R2': one solve with NTAU doubled
+        with get_context("fork").Pool(NW) as p:
+            o2 = p.map(work_optriad_x2, range(Nt))
+        r2 = np.array([o[0] for o in o2]); rm2 = min(weighted_min_eig(g, R) for R in r2) / max(np.abs(R).max() for R in r2)
+        ok = abs(min(rm2, 0)) <= 0.5 * abs(rmin) and rm2 >= -1e-8
+        st.append(f"R2' NTAU x2: {rmin:+.1e} -> {rm2:+.1e}: " + ("quadrature-limited, VALID" if ok else "INVALID (R2')"))
+    mus = []
+    for j in range(Nt):
+        mu = r5_kernel(j)
+        if -1e-4 <= mu < -1e-6:
+            mu2 = r5_kernel(j, 0.125, 128); mus.append((mu, mu2))
+            if not (abs(min(mu2, 0)) <= 0.5 * abs(mu) and mu2 >= -1e-6):
+                st.append(f"INVALID (R5, angle {j})")
+        else:
+            mus.append((mu,))
+            if mu < -1e-4:
+                st.append(f"INVALID (R5, angle {j})")
+    if dr >= 1e-3:
+        st.append("UNCONVERGED (R6)")
+    print(f"a8 status: R2 min eig {rmin:+.1e}; R5 mu per angle {[tuple(float('%.2e' % v) for v in m) for m in mus]}; "
+          f"{'; '.join(st) if st else 'VALID'}", flush=True)
 np.savez(os.environ.get("OUT", "state") + ".npz", r=r, gtab=gtab, **EXTRA())

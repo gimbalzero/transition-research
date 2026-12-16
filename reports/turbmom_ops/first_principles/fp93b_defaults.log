@@ -1,0 +1,3 @@
+D5 MEMFORM=unset: arrays ['r', 'gtab'] bit-identical True; output lines identical True -> PASS
+D5 MEMFORM=operator: arrays ['r', 'gtab'] bit-identical True; output lines identical True -> PASS
+fp93b: PASS

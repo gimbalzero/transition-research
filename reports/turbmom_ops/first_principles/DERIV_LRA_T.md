@@ -2552,3 +2552,86 @@ paper only).**
 - F8: accepted. C0 ran before the judge ruling, on the coordinator's instruction. It justifies not coding a⁷ and is not
   a judged negative of the RMC.
 - F9: "exact fuller version of a⁵" is now qualified "given A2′", and the matvec estimate is corrected.
+
+#### 9.22.8 Code and checks D1-D11 (16:59 UTC; screen-grade; no κ, I, P_tot or E printed anywhere)
+**Code (behind MEMFORM=optriad; the default and a⁵ paths are bit-identical, D5).**
+- lra_t/optables.py and lra_t/triad_tau.py are **copies** of fp89's OpTables and rates(), not moves. This is a
+  deviation from 9.22.6 items 1-2: moving them would need an hours-long fp89 replay. D8 shows that the copies and fp89
+  give the same rates to 1e-13 on the real state.
+- lra_t/crossform.py: the apply operator, the GMRES solve with the scalar-collapsed Lyapunov preconditioner, ARPACK
+  R1, a dense reference, and the R5 Gram.
+- fp67 MEMFORM=optriad:
+  - per-iteration snapshots written per angle, work_optriad, and the R2 counter in the checkpoint;
+  - the stop status R1, R2/R2′, R3, R5 and R6;
+  - per-angle stage timings on stderr only.
+- Not implemented:
+  - MIRROR (optional, default off; the D5 part does not apply);
+  - the operator S1 of gate S (see D10).
+
+**Check results** (scripts are committed before their runs and logs after; fp93a and fp93b replay OK under
+verify_logs; the fp93d, e and f replays are long and are listed below).
+
+| check | script / log | rule | result |
+|---|---|---|---|
+| D1 n48 | fp93d | op 3.5e-3, scalar 3.7e-3 within 1% | PASS: 3.520e-3, 3.656e-3 |
+| D1 n64 | fp93e | \|op − sc\| ≤ 0.2\|sc\| | PASS: 4.495e-3 against 4.924e-3 (0.087). The grid residual does not fall from n48 to n64 (information) |
+| D2 | fp93a | GMRES vs dense 1e-10; ARPACK vs dense 1e-8; collapse 1e-10 | PASS: 1.6e-11; agree to 1e-10; 1.2e-11 |
+| D3 | fp93d | N, D vs transfer_mem ≤ 1e-3; cross vs Lyapunov (same pieces) ≤ 1e-6 | PASS: 7.8e-5 to 8.3e-5; 1.4e-16 and 3.1e-16. Reported: cross vs a⁵ work() X, 5.3e-6 and 7.5e-5 (τ quadrature of θ) |
+| D4 | fp93d | R1, R2, R3 printed; planted failures flagged | PASS: R1 max Re 𝓛 −0.333, R3 4.7e-11; planted −I flagged (−1.2e-2), planted +5I flagged (+9.67) |
+| D5 | fp93b | default and a⁵ bit-identical to e53ff51 | PASS (arrays and lines) |
+| D6 | fp93d | NTAU 16 vs 48 within 1% | PASS: N 0.75%, D 0.70%. NTAU 16 admissible |
+| D7 | fp93f | measurement | done: one angle at n48, full quadrature (1536 α nodes), NTAU 16 — triad 1073 s, cross solve 7 s, ARPACK R1 363 s |
+| D8 | fp93d | op-damping and noise mapping vs fp89 op ≤ 1e-10 | PASS: 3.4e-15, 8.2e-14; F 0 |
+| D9 | fp93a + fp93d | exponential μ ≥ −1e-12; planted < −1e-4 | PASS (synthetic and real-state planted) |
+| D10 | – | operator-S1 code and screen | **NOT DONE** (below) |
+| D11 | fp93c | bit-identical resume | PASS: state arrays (r, gtab, npsd) and the iteration and status lines identical. Production settings at n48 (NR 96, NPSI 8, NTAU 16, NOARPACK), from the a⁵ n48 state. It took 7 h 10 min on 4 workers for 4 iterations; one a⁸ iteration takes 72-124 min at n48. (The log's first line says "n24 code smoke", a stale label from the first version: the run is n48.) |
+
+**Findings that bear on a⁸ (information only, screen-grade, read on the a⁵ n48 state, not on an a⁸ state).**
+1. **R5 on the operator legs Q = G R of the a⁵ n48 state:** μ = −1.70e-3 at φ = 0 and −3.63e-2 at φ = π/2. Both are below
+   the −1e-4 INVALID line of R5. So the LRA's FDT legs (A2′) are measurably not a PSD two-time kernel at the a⁵ state.
+   Unless the a⁸ fixed point moves the legs a long way, **a⁸ is expected to be INVALID by R5.**
+2. **One cross solve at φ = π/2** (reduced quadrature NR 16, NPSI 4; not a physical number) gives equal-time min eig
+   −3.1e-3 relative, below R2′'s −1e-4.
+3. **Cost (D7, measured; corrects the first version of this item).**
+   - At full quadrature the cross solve is cheap (7 s per angle). The triad is the driver: 1073 s per angle at n48 on
+     one worker, measured with 4 other processes on 4 cores, so about 15 min uncontended. ARPACK R1 adds 363 s per
+     angle.
+   - With the reduced quadrature (NR 16, NPSI 4) used for the identity checks, GMRES converges slowly. D11 was
+     therefore moved to production settings before any result.
+   - Per outer iteration at n48 on 4 workers (8 angles, 2 rounds): snapshots 4.4 min (measured) plus 2 × (15-18 +
+     6) min, which is about 45-55 min with R1 every iteration and 35-40 min without.
+   - Scaled by n³: n64 about 1.8-2.2 h per iteration, n80 about 3.5-4.2 h per iteration.
+   - With 15-25 iterations from the a⁵ start, n80 is about 50-105 helper-hours. That is at or above the 60 h line of
+     the 9.22.5 Decision, so under the corrected decision n80 waits for compute.
+   - Options that would cut it: R1 only at the stop (the rule now asks for it every iteration; −6 min per angle per
+     iteration); MIRROR (8 → 5 angles; not implemented).
+   - At n24 from the built-in start, the response blows up (max m 190), as 9.17 found. That smoke was discarded, and
+     D11 was moved to the n48 start before any D11 result.
+
+**D10 (operator S1), not done.** It returns to paper. The operator form of S1 needs choices that 9.22 does not fix:
+- the frame of C_q(τ), Lagrangian G_L or Eulerian, with or without the advection phase of 8.5;
+- the side of R_q^T;
+- the shear-weight term.
+
+Its cost is about NSTEP5 × NQ s1_operator builds per angle per iteration. Gate S stays owed, and a⁸ cannot be frozen
+without it.
+
+**Recommendation to the coordinator (not a decision).** Findings 1-2 are cheap to confirm at full quadrature and on the
+a⁵ n64 state:
+- R5 at 8 angles: minutes each, once the snapshots exist (n64 snapshots are in states_a6/fp89_ckpt_a5n64, ignored
+  by git);
+- one full-quadrature cross solve per angle.
+
+If R5 stays below −1e-4, a⁸ fails its own pre-registered rule at the a⁵ state, before any long run. Option 2 (the
+augmented OU embedding), whose legs are PSD kernels by construction, then becomes the live branch.
+
+**D11 run as an a⁸ screen (information; two iterations from the a⁵ n48 state, not converged: dr 0.73, then 0.46).**
+- Picard iterate min eig: −4.3e-3, then −6.8e-3. So R2 fails, and it gets worse with iteration.
+- R5 μ at φ = 0 … π/2 at the stop: −3.0e-3, −4.1e-3, −6.6e-3, −1.7e-2, −5.2e-2. All are below the −1e-4 INVALID line.
+- The status block prints INVALID (R2) and INVALID (R5) at every angle.
+- The GMRES residual is ≤ 5.0e-11 at every angle (R3 met). min eig F / max |eig F| is −1.6e-2 and −1.2e-2.
+- Reading, screen-grade, on two iterations of a smoke run (not a frozen run): the operator triad with FDT legs (A2′)
+  does not keep equal-time positivity or a PSD two-time kernel near the a⁵ state, and both get worse in the first
+  iterations. Together with the full-quadrature R5 at the a⁵ state (finding 1 above), a⁸ is expected to fail its own
+  pre-registered rules R2 and R5 at n48. Whether n64 changes this is untested; R5 on the n64 a⁵ snapshots takes
+  minutes.
