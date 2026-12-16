@@ -21,3 +21,6 @@ resumed from /home/user/transition-research/validation/turbmom_sep_ckpt/step_kw_
   it  3200  dvel 1.076e-07  dturb 1.074e-07
   it  3400  dvel 4.652e-08  dturb 3.891e-08
   it  3600  dvel 1.316e-08  dturb 2.010e-08
+[step_kw_l2] 3665 it in this process chain, 9451 s
+final state file sha256 dab749f8b6ab8ee33f993d86e10d0fe0ea8177a65e7198a5d1aa13ea5a5c2931
+DONE exit 0
