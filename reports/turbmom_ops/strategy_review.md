@@ -27,7 +27,7 @@ Newest first. Each entry answers the five questions and ends in one recommendati
        - a judge-free rule change before held-out data (D72 rev 2.1);
        - a band rule added after the verdict (D73 rev 3.1; it did not fire).
    - **LRA-T.**
-     - a⁸ is INVALID by R5 (μ<0 at both angles on the converged n80 state).
+     - a⁸ not launched, its starting legs failing R5 (label corrected 2026-12-16) (μ<0 at both angles on the converged n80 state).
      - Option 2a FAILS its E0 sketch.
      - 2b is the last branch of option 2; its 9.23 derivation is with the judge.
      - The a⁶ n80 run was stopped as NOT converged and superseded.

@@ -2843,7 +2843,7 @@ iteration 58, dr 6.83e-5, not converged to the 1e-5 stop).**
 **If E0 fails, 2b is next.** Its first check is the conservation mismatch: T/noise and the fp49-type residual with
 embedded LRA legs, on the a⁵ n48 state.
 
-#### 9.22.9 a⁸ recorded INVALID by R5 (coordinator rule of 2026-12-16 00:40; 01:05 UTC)
+#### 9.22.9 a⁸ not launched: its starting legs fail R5 (originally recorded "INVALID by R5"; corrected 2026-12-16 per judge report LRA_T_9_23_derivation.md) (coordinator rule of 2026-12-16 00:40; 01:05 UTC)
 - **R5 on the converged a⁵ n80 t40 state** (fp93h; state from claude/frozen-run-cs015 5485367, iteration 48, dr
   8.44e-6): μ = −1.53e-3 at φ = 0 and −4.70e-2 at φ = π/2. The values are the same under Δ 0.25 against 0.125.
 - Together with n48 (−1.70e-3, −3.63e-2) and n64 (−1.88e-3, −4.34e-2; not converged), μ < −1e-4 holds on every grid

@@ -1372,7 +1372,7 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   - n64 (iteration 58, not converged): −1.88e-3 and −4.34e-2;
   - n80 (converged): −1.53e-3 and −4.70e-2 (φ = 0, π/2);
   - each value is stable under sampling and time-step refinement.
-- Verdict, by the coordinator's rule: a⁸ is INVALID by R5. Broken assumption: A2′ (FDT legs). No long a⁸ run.
+- Verdict, by the coordinator's rule: a⁸ is INVALID by R5 (corrected 2026-12-16: a⁸ not launched; its starting legs fail R5). Broken assumption: A2′ (FDT legs). No long a⁸ run.
 - There is no STATE.md for this line under reports/turbmom_ops/lines/, so this file and DERIV carry the record.
 - Option 2a chosen on paper (9.23.8). E0 (fp95) is running; it is a sketch with its rule committed before the run.
 
