@@ -8683,7 +8683,7 @@ numbers did not match R115 (default B′ at x = 1800: Principle b1n −5.06, m18
 
 **Status.** Ledger #90 is tested, with the verdicts above. No law follows. The next step is D71, recast on F1: the
 Principle's dip from its own equilibrium on the measured u is rival (a) of D71.
-## D71 (2026-12-16). How large is the Principle's frozen-stress equilibrium shift on the measured APG state, against its T2′ 6 δ excess? (Title as of rev 2.) Paper only. Status: revision 2 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D71_derivation.md`): §8 supersedes §1, §3–5 and §7 and freezes one check, A1′, with one two-sided prediction, for the judge. Nothing run. Earlier: revision 1, recast on F1 after the T2′ AUDIT. Earlier status: PLAN of separating checks, no runs. Research session `claude/principle-jets-derivation`.
+## D71 (2026-12-16). How large is the Principle's frozen-stress equilibrium shift on the measured APG state, against its T2′ 6 δ excess? (Title as of rev 2.) Paper only. Status: CLOSED (2026-12-16) as a declared-SEEN diagnostic after judge DERIVATION report 2 (UNSOUND, `reports/turbmom_ops/judge/D71_derivation_rev2.md`): A1′ cannot be blind, and the test design is stopped (coordinator decision). §9 records what committed logs already show; no prediction is made. Earlier: revision 2 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D71_derivation.md`): §8 supersedes §1, §3–5 and §7 and freezes one check, A1′, with one two-sided prediction, for the judge. Nothing run. Earlier: revision 1, recast on F1 after the T2′ AUDIT. Earlier status: PLAN of separating checks, no runs. Research session `claude/principle-jets-derivation`.
 
 ### 1. The question (rev 2; the rev 0 text of this section is withdrawn, judge finding 8)
 
@@ -8764,7 +8764,7 @@ Thresholds 0.8 / 0.9 / 20% / 30% / 2 / 3 points are placeholders for the freeze.
 measured spread available then (C3-type numerical error, the LES σ_t, the DNS/LES offset spread) or justified, before
 any of A1–A4 is computed.
 
-### 6. What D71 can and cannot do
+### 6. What D71 can and cannot do [SUPERSEDED by §8 and §9; its claims about separating (a), (b), (c) and reopening family A are withdrawn, judge report 2 finding 9]
 
 - **It can say** whether the near-wall stress the Principle and S-A lose is set by their equilibrium (a), held by
   transport (b1/b2) or a start transient (c). Each closure gets its own answer.
@@ -8924,3 +8924,163 @@ velocity u_τ and total stress τ⁺(y) = −uv⁺ + dU⁺/dy⁺ (measured, held
 **Script.** `validation/turbmom_d71_a1.py`, written only after the judge passes this revision. It runs K1, prints each
 term of U_X, and prints X and the reading per cell. The claims file `reports/turbmom_ops/claims/D71.json` lists F1, F2
 and the three assumptions.
+
+### 9. Closure (2026-12-16): what the committed logs already show (declared SEEN, screen-grade; no new prediction)
+
+**The test design is stopped.** A1′ is withdrawn, and no D71 script is written.
+- A1′ is not blind. `validation/turbmom_edge_cap_apriori.log` (cfd6dbe) and `validation/turbmom_apg_x600_apriori.log`
+  (1d75826) already compute the same frozen-stress construction on the same Bobke data. The second uses the current
+  constants, the exact root, and the A1′ stations.
+- The edge-cap constant c = 1.118 was fitted with this estimator on one ZPG station (Re_θ 2001).
+- Neither log was declared in §8 (judge report 2, findings 1–2).
+
+**What the logs show** (read here, not recomputed):
+- In `turbmom_apg_x600_apriori.log`, the inner part (y⁺ ≤ 100) of the Principle's frozen-stress equilibrium, at fixed
+  u_τ, is low in C_f on Bobke at x 596, 699, 1504 and 1797:
+  - b1n: −17.6 / −18.3 / −14.4 / −12.7%;
+  - m18n: −21.0 / −23.1 / −25.7 / −23.7%.
+- With the older constants, `turbmom_edge_cap_apriori.log` gives the whole-layer estimate −4.6 to −11.1% on Bobke
+  (x 787–2105). On the ZPG DNS it gives −2.5 to +3.5% (Re_θ 1421–3969), near zero by the calibration of c.
+
+**Ledger #91 status:**
+- **SUPPORTED as SEEN, screen-grade:** the Principle's frozen-stress near-wall equilibrium under APG is 13–26% low in
+  C_f on Bobke (inner y⁺ ≤ 100).
+- **Limits** (judge report 2):
+  - finding 2: c is calibrated with this estimator, so the ZPG reference is not independent;
+  - finding 3: a baseline offset of about 2–8 points between the frozen-stress estimate and T2′'s Z_off6;
+  - finding 5: fixed-u_τ mapping, about 10% of the shift on a generic profile; u_τ ±1% moves it ±0.25, and Y ±3%
+    moves it ±0.5;
+  - finding 8: at R2, the LES momentum-integral residual means the measured stress may not be the balance stress.
+- **May not claim:** a size match with T2′'s E, or any attribution of the dip to a mechanism.
+
+## D72 (2026-12-16). The APG inner length from the near-wall momentum balance and the resilience of ℓ_U. Paper first. Status: PAPER, for the judge (DERIVATION). Rule and blind held-out test frozen below; nothing run. Research session `claude/principle-jets-derivation`.
+
+### 1. Starting points
+
+- **D71 §9 (SEEN, screen-grade).** On Bobke, the Principle's frozen-stress near-wall equilibrium under APG is 13–26% low
+  in C_f, inner y⁺ ≤ 100.
+- **D70 E2 (exact algebra on the rule).** Where τ̂ ≥ 1, the edge cap H(y, Y − y) always binds near the wall, so the
+  stress factor τ̂^p never reaches the inner length.
+- **Coleman, Rumsey & Spalart 2018 §3.5, and Johnstone, Coleman & Spalart 2010.** Under pressure gradients the log-law
+  scale ℓ_U = u_τ/(dU/dy) and the mixing length are the most resilient scales. The classical inertial sublayer extends
+  to about 0.15 δ₉₉.₅.
+
+### 2. Exact consequences (governing equations; no closure)
+
+- **(E1) Near-wall stress.** Integrating the x-momentum equation from the wall, with no-slip and the boundary-layer
+  approximation:
+
+      τ(y) = τ_w + y dp/dx + ∫₀^y (U ∂U/∂x + V ∂U/∂y) dy′.
+
+  - Near the wall U = O(y), ∂U/∂x = O(y) and V = O(y²) (continuity). The convective integrand is therefore O(y²), and
+    the integral O(y³).
+  - So τ̂ = 1 + p⁺y⁺ + O(y⁺³), with p⁺ = ν(dp/dx)/u_τ³. The stress rises linearly with no O(y²) correction.
+- **(E2) Identity between the scales.** ℓ_t ≡ √(−uv)/(dU/dy) = ℓ_U·√(−uv⁺) at every point (definitions). Where the
+  viscous stress is negligible, −uv⁺ = τ̂ − dU⁺/dy⁺ → τ̂.
+- **(E3) Bit-identity.** Any factor of the form max(τ̂, 1)^{1/2}:
+  - equals 1.0 exactly where τ̂ ≤ 1, so channel, pipe, open channel and Couette are bit-identical;
+  - leaves ZPG bit-identical subject to D66 X1's owed round-off check;
+  - changes Couette–Poiseuille rows with τ̂ > 1 (D66 X2).
+
+### 3. Closure assumption and the derived inner length
+
+- **A72.1 (closure; empirical, from the DNS cited in §1).** In the inertial sublayer under APG, ℓ_U = κy·D, with the
+  Principle's κ and damping D.
+- **Consequence (E2 + A72.1).** ℓ_t = κyD·√τ̂ there. The Principle's eddy viscosity ν_t = l²|S| reproduces it if
+  l = κyD√τ̂.
+- **A72.2 (closure).** The extent of A72.1 is y ≤ y_s = 0.15 δ₉₉. Coleman et al.'s inertial-sublayer limit is
+  0.15 δ₉₉.₅; it is taken here as 0.15 δ₉₉, the dataset convention the Principle uses. The constant 0.15 is published
+  and fixed before any look; no project data set it.
+- **A72.3 (closure, unchanged).** Above y_s the outer eddies are limited by the edge, as in R15, through the Principle's
+  H(·, Y − y).
+- **The D72 rule** (one change to `sigma.length`'s second argument):
+
+      l = κD·min( d_w τ̂^p ,  H( d_w·F , Y − y ) ),   F = max( τ̂(min(y, y_s)), 1 )^{1/2}
+
+  - τ̂ is the Principle's own balance stress over τ_w, as now. y_s = 0.15·Y/c is the point where y = 0.15 δ₉₉, with
+    Y = c δ₉₉ the Principle's edge.
+  - F is frozen above y_s at its y_s value, so l is continuous.
+  - **No new fitted constant.** The 1/2 follows from E2 and A72.1. The 0.15 is published.
+  - **Where τ̂ ≤ 1:** F = 1 exactly, so the rule is bit-identical to the Principle (E3).
+
+**How it differs from D70 family A.**
+- Family A (s = 1/2) applied max(τ̂, 1)^{1/2} at every height, up to the stress peak (η 0.35–0.45). That is what made
+  its a-priori lengthening reach the middle and outer layer (D70 §3, SEEN).
+- The D72 rule takes τ̂ only up to y_s. Above it the factor is fixed, and H then fades it as Y − y becomes the shorter
+  argument.
+- The rule was chosen with D70 §3's region ratios and D71 §9's inner deficit in view, both SEEN. That is declared. The
+  test below is on data where no length a-priori has been run.
+
+### 4. Held-out blind test T72 (frozen; data never used for a length a-priori; checked with git log at this commit)
+
+**Exposure check** (git log --all -S on the data directories; grep of validation/ and the line sketches):
+- **`data/apg_bl_dns_rkein2023`:** read only by `turbmom_highre_wall_targets.py` (outer diagnostic mixing length at
+  η 0.3/0.5/0.7, Re_τ, peak −uv⁺; no length rule, no inner region, no frozen-stress estimate). T2′ also used its
+  r91/p179 rows for marches, which were UNRESOLVED by C2 (no length a-priori).
+- **`data/separation_bubble_coleman2018`:** read by wildcard auditions a20, a22, a24 and d3 and by nonlocal i22. These
+  are separated-layer structure and stress diagnostics, not a length a-priori. T2′ also marched R4 (Coleman C), a
+  degenerate cell.
+- I have not opened those logs. No Principle or D72 length has been evaluated on either set.
+
+**Stations (frozen):**
+- Rkein: all 12 profiles with x ≥ 54. x = 18 lies within 2 δ₉₉ of the inflow and is excluded.
+- Coleman Case A columns at x/Y −3.0, −2.5, −2.0 and −1.5, and Case C columns at −3.5, −3.0, −2.5 and −2.0. All are
+  attached, at least 0.5 δ₉₉.₅ upstream of separation.
+- 20 stations in all.
+
+**Estimator.** The frozen-stress equilibrium shift at fixed u_τ, the D71 §8 construction:
+- exact root of (1 + l⁺²S⁺)S⁺ = τ⁺ with the measured τ⁺ = −uv⁺ + dU⁺/dy⁺;
+- U⁺ integrated in full to δ, plus the measured increment above;
+- X = 100[(U_e⁺/U_e,eq⁺)² − 1];
+- computed for the Principle (X_P) and the D72 rule (X_72).
+- Edges: Y = c·δ (δ₉₉ for Rkein, δ₉₉.₅ for Coleman, from the dataset's column).
+- u_τ from the dataset (`cases.csv` u_tau for Rkein; for Coleman, √(C_f/2) on U_∞).
+- τ⁺ ≤ 0 is clipped to 0. Derivatives by np.gradient.
+- **Reference:** X_ref is the same estimator, with the Principle, on the ZPG profile nearest in Re_θ: the Schlatter–Örlü
+  DNS below Re_θ 1376, the Eitel-Amor LES above.
+- **Declared limits:** X_ref is near zero by c's calibration (D71 §9). The fixed-u_τ mapping is about 10% of |X|.
+- **Script:** `validation/turbmom_d72_t72.py`, written only after the judge passes this entry.
+
+**Band per station:** U = 0.25 + 0.5 + 0.1·max(|X_P − X_ref|, |X_72 − X_ref|) + u_ref.
+- 0.25 is the shift from u_τ ±1%, and 0.5 the shift from Y ±3% (judge report 2, finding 5, on a generic profile).
+- 0.1·|X| is the fixed-u_τ mapping.
+- u_ref is half the difference between X_ref at the nearest and the next-nearest ZPG profile.
+- **Resolution check:** the estimator on every station's profile subsampled 2:1 must agree within 2% of C_f.
+  Otherwise the station is UNRESOLVED.
+
+**Predictions (frozen):**
+- **P72a (premise).** At stations with β ≥ 1 (β from the dataset, or 2Λ/C_f,e for Coleman): X_P − X_ref < −5 − U at
+  2/3 or more of the resolved stations. The Principle's near-wall equilibrium is low on held-out APG data, as it is on
+  Bobke.
+- **P72b (the rule).** |X_72 − X_ref| ≤ 5 + U at 2/3 or more of the resolved stations, all β. 5 is the scorecard's
+  ±5% band.
+- **P72c (where τ̂ ≤ 1 everywhere).** X_72 = X_P to the last bit at every station whose measured τ̂ never exceeds 1
+  (exact, E3). This is a check of the implementation, not of physics.
+
+**Verdict:**
+- P72a fails: the premise does not carry over to held-out data, and the rule is not tested.
+- P72a holds, P72b holds: the D72 inner length removes the near-wall equilibrium deficit on held-out data (a priori,
+  frozen-stress, fixed u_τ). That is the condition for a solver test through the claim lane: scorecard APG rows and
+  parallel bit-identity, frozen separately.
+- P72a holds, P72b fails: the derived length does not remove the deficit. Report it as negative, and name the
+  assumption that breaks (A72.1 or A72.2), from the y-resolved X_72 split reported for y ≤ y_s and y > y_s.
+
+### 5. Assumptions and constants
+
+| Item | Kind | Justification | Expected failure |
+|---|---|---|---|
+| A72.1: ℓ_U = κyD in the inertial sublayer under APG | closure (empirical) | DNS: Johnstone 2010, Coleman 2018 | strong APG near separation (Coleman Fig. 14c: ℓ_t < κy above y⁺ ≈ 60 at low Re) |
+| A72.2: the extent of A72.1 is y ≤ 0.15 δ₉₉ | closure; published constant | Coleman 2018's inertial-sublayer limit | the extent varies with β or Re |
+| A72.3: the outer length is the edge cap, unchanged | closure | R15 | the outer layer under strong APG (D65: outer long at m18n) |
+| −uv⁺ → τ̂ in the inertial sublayer | exact limit (E2) | viscous stress negligible for y⁺ ≳ 30 | buffer layer (D handles it) |
+| κ, A, p, c | Principle's constants | unchanged | — |
+
+No new fitted constant. Ledger: #92 (A72.1 with A72.2 on held-out data), to be tested by T72.
+
+### 6. Seen, declared
+
+- Bobke: D65, D67, D70 §3, D71 §9 and the x600 and edge-cap logs. They informed the choice of y_s confinement over
+  family A.
+- The rule's form was chosen after seeing that family A lengthens the middle layer.
+- Rkein and Coleman: layout only (D70 rev 3: x, β, δ, Re_θ, U_e, Λ). T2′'s march outputs on Rkein r91/p179 were
+  UNRESOLVED and Coleman R4 degenerate; no length quantity was computed on either set.

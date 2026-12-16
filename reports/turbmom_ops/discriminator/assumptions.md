@@ -197,4 +197,10 @@ is used.
 
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
-| 91 | Frozen stress: on the measured APG state, the Principle's equilibrium carries the measured total stress, so its frozen-stress equilibrium shift X (exact root of (1 + l_P⁺²S⁺)S⁺ = τ⁺, full U⁺ integral, minus the same on the matched ZPG DNS) is the size of its 6 δ excess E | D71 §8 | A1′ frozen (P: \|X − E\| ≤ U_X at R2 b1n/m18n and R5 b1n/m18n), not run | does not separate an equilibrium deficit from momentum adjustment; the E/X baseline difference is a named limit; not blind at R5 (D65, D67) | open (test frozen) |
+| 91 | Frozen stress: on the measured APG state, the Principle's equilibrium carries the measured total stress, so its frozen-stress equilibrium shift X (exact root of (1 + l_P⁺²S⁺)S⁺ = τ⁺, full U⁺ integral, minus the same on the matched ZPG DNS) is the size of its 6 δ excess E | D71 §8 | D71 §9 (SEEN, screen-grade): committed logs (turbmom_apg_x600_apriori, inner y⁺ ≤ 100) give the frozen-stress near-wall equilibrium 13–26% low in C_f on Bobke at x 596–1797; A1′ withdrawn | does not separate an equilibrium deficit from momentum adjustment; the E/X baseline difference is a named limit; not blind at R5 (D65, D67) | SUPPORTED as SEEN, screen-grade (limits: c calibrated with this estimator; 2–8 point baseline offset; fixed-u_τ mapping about 10%; R2 momentum-integral residual) |
+
+### D72
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 92 | In the inertial sublayer (y ≤ 0.15 δ₉₉) under APG, ℓ_U = κyD (A72.1–A72.2), so the inner length is κyD√τ̂ with the factor frozen above 0.15 δ₉₉; on held-out data (Rkein 2023, Coleman A/C) the frozen-stress equilibrium of this length is within the ZPG band where the Principle's is low | D72 §2–3 | T72 frozen (P72a/b/c), not run | frozen-stress, fixed-u_τ estimator; ZPG reference near zero by c's calibration; form chosen with Bobke seen | open (test frozen) |
