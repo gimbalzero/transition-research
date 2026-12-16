@@ -165,3 +165,11 @@ Each lesson: evidence, then the change made. The parent updates this after every
 - **Timestamps are written by the shell, never typed (2026-12-15).** Three entries in one night carried guessed times
   that were in the future (05:00, 05:10, 05:25, 05:45 written at 04:38-05:28). Write `$(date -u +%H:%M)` into the
   text in the same command that appends it.
+
+## 2026-12-16: a coordinator-decided rule change still needs the judge before held-out data (D72 rev 2.1)
+The coordinator authorised D72 rev 2.1 (gate the inner branch on τ̂ > 1) and the T72′ run in one message, without a
+DERIVATION or GATE pass on rev 2.1. The AUDIT (judge/D72_t72_audit.md, finding 1) records this as a skipped step;
+mitigated only because both halves of rev 2.1 had been judged separately. Rule: any change to a rule or test after a
+judge verdict, even one that answers that verdict, goes back to the judge before anything runs on held-out data. Two
+failed freezes in a row (P72c) are also a signal to stop and re-derive, not to adjust the tolerance; the second
+tolerance (0.01) was set on a wrong, DNS-only number.
