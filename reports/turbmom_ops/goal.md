@@ -22,9 +22,10 @@ the check verifies their order), (b) the judge has passed the derivation, and (c
 it was not conditioned on. A condition picked afterwards because it lands on a fitted value is a fit. Every rule
 carries a registry of every number and choice it uses, each labelled exact, derived, measured, fitted, chosen or
 numerical ([constants.md](constants.md), `tools/constants.py`). Limits found by the judge on 2026-12-16
-([report](judge/error_size_and_registry_audit.md)), being fixed: the check so far scans only three functions of the
-rule's code, matches numbers by value and not by place, checks a derived entry for form only, and the list of
-structural choices is incomplete. Until the fixes pass the judge, the registry's counts are a lower bound. The scoreboard shows three counts per rule: **fitted**, **measured** (a universal input taken
+([report](judge/error_size_and_registry_audit.md)), answered on 2026-12-16 and awaiting the judge's re-audit: the check now covers every
+function on the rule's scored path (each scanned, or left out with a registered reason), registers each number by
+its place in the code, and lists the structural choices (the Principle: 6 fitted, 25 chosen). What the tool cannot
+check by machine is stated in [constants.md](constants.md). The scoreboard shows three counts per rule: **fitted**, **measured** (a universal input taken
 from experiment, such as κ) and **chosen** (a convention no derivation produced). The top goal needs all three to be
 zero. A rule with zero fitted and one measured input is a real step and is shown as such; it is not the goal.
 
