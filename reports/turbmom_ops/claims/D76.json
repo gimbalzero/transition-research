@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D76",
  "coverage": {
   "status": "partial",
-  "missing": "E2b and E1c are paper proofs; P76 needs the reservation's frozen script and the held-out data; no judge report yet"
+  "missing": "E2b, E1c and E1' are paper proofs; P76 needs the reservation's frozen script and the held-out data; no judge report yet"
  },
  "claims": [
   {
@@ -189,6 +189,62 @@
     "min": 70
    },
    "outcome": "untested"
+  },
+  {
+   "id": "D76.E5a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E5: near the wall the advection term is a a_x y^2/2 + O(y^3), so d tau/dy = p' + a a_x y^2/2.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d76_outer_class.log",
+     "match": "E5  advection to O\\(y\\^2\\) minus a\\*a_x\\*y\\^2/2 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D76.E5b",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E5: the near-wall stress maximum y* = sqrt(p'/k) tends to 0 as p' -> 0+.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d76_outer_class.log",
+     "match": "E5  lim p'->0\\+ y\\* = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D76.E1p",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "E1' (rev 1): the ZPG and wall-jet marches use a constant U_hi (1.0, 0.0), so pg is False and dpdx = 0.0 exactly; the adverse-gradient gate is closed and Phi_W = 1, so those rows are bit-identical."
+  },
+  {
+   "id": "D76.O2",
+   "kind": "observation",
+   "statement": "E6: the tabulated Bobke U_e strictly decreases over x 347.2-2300 in each of the five APG cases (0 non-negative steps), so the gate is open at every APG march step.",
+   "data": [
+    "data/apg_bl_dns"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d76_outer_class.log",
+     "match": "E6  Bobke \\w+: x 347\\.2-2300, 1334 table points, steps with dU_e >= 0: (?P<v>{NUM})",
+     "count": 5,
+     "equals": 0,
+     "tol": 0
+    }
+   ]
+  },
+  {
+   "id": "D76.A4",
+   "kind": "assumption",
+   "statement": "A76.4 (#98): as p' falls to zero from adverse, the global maximum of the balance stress is the near-wall one."
   }
  ]
 }

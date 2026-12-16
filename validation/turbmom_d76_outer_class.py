@@ -124,3 +124,26 @@ for k, lab in (("base", "Phi = 1 (the Principle)"), ("uniform", "Phi_W on H (rej
 print("Phi_M (p = 0.639): R.5 - Phi_M > 0.10 at "
       f"{sum(1 for s in rk if s['beta'] >= 2.5 and s['l5'] / ref[1] - s['pk'] ** (-P) > 0.10)} of "
       f"{sum(1 for s in rk if s['beta'] >= 2.5)} stations with beta >= 2.5")
+
+print()
+print("Part 3 (rev 1, adverse-gradient gate): exact near-wall expansion and the bar's APG edge velocity")
+# Near the wall: U = a(x) y + b(x) y^2 + O(y^3), with nu*2b = p' (no slip); V from continuity.
+x_, yy, nu_, pp_ = sp.symbols("x y nu pprime", positive=True)
+af = sp.Function("a")(x_)
+U = af * yy + pp_ / (2 * nu_) * yy**2
+V = -sp.integrate(sp.diff(U, x_), (yy, 0, yy))
+adv = sp.expand(U * sp.diff(U, x_) + V * sp.diff(U, yy))
+lead = sp.series(adv, yy, 0, 3).removeO()
+print(f"E5  advection to O(y^2) minus a*a_x*y^2/2 = {sp.simplify(lead - af * sp.diff(af, x_) * yy**2 / 2)}")
+k = sp.symbols("k", positive=True)          # k = -a*a_x/2 > 0 when the wall shear falls along x
+ystar = sp.sqrt(pp_ / k)
+print(f"E5  d tau/dy = p' - k y^2 vanishes at y* = sqrt(p'/k): residual {sp.simplify(pp_ - k * ystar**2)}")
+print(f"E5  lim p'->0+ y* = {sp.limit(ystar, pp_, 0, '+')}")
+import numpy as np
+for case in ("b1n", "b2n", "m13n", "m16n", "m18n"):
+    d = np.load(ROOT / "data" / "apg_bl_dns" / f"bobke2017_{case}.npz")
+    x, ue = d["x"], d["Ue"]
+    j = int(np.argmin(np.abs(x[d["idx"]] - 347.0))); x0 = float(x[int(d["idx"][j])])
+    m = (x >= x0 - 1e-9) & (x <= 2300 + 1e-9)
+    du = np.diff(ue[m])
+    print(f"E6  Bobke {case}: x {x0:.1f}-2300, {int(m.sum())} table points, steps with dU_e >= 0: {int((du >= 0).sum())}")

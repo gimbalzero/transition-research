@@ -10373,7 +10373,7 @@ are now partly exposed).
 length derived from the momentum balance under APG, with no fitted β function. It will be on paper only, after a
 prior-art BEFORE check.
 
-## D76 (2026-12-16). An APG outer length for the Principle with no fitted function of β: which factors built from the momentum-balance stress leave every parallel, free-shear and ZPG row unchanged, and does one meet the measured outer shortening? Paper first. Status: READY TO FREEZE (one member, Φ_W on the edge distance), for the judge (DERIVATION). Two other members are rejected by exact limits. Nothing has been run on held-out data. Helper session `claude/d76-apg-outer-length`.
+## D76 (2026-12-16). An APG outer length for the Principle with no fitted function of β: which factors built from the momentum-balance stress leave every parallel, free-shear and ZPG row unchanged, and does one meet the measured outer shortening? Paper first. Status: READY TO FREEZE (one member, Φ_W on the edge distance), for the judge (DERIVATION). Revision 1 (§12): an adverse-gradient gate makes the ZPG and wall-jet rows identical by construction; P76 is unchanged. Two other members are rejected by exact limits. Nothing has been run on held-out data. Helper session `claude/d76-apg-outer-length`.
 
 ### 1. Question and literature
 
@@ -10639,3 +10639,50 @@ file. Claims: `reports/turbmom_ops/claims/D76.json` (`tools/check_claims.py` pas
 To be filled after the judge's DERIVATION verdict and, if frozen, after P76. If P76a fails, the broken assumption is
 named (A76.1 if R − G has no consistent sign; A76.2 if it fails mostly on falling stations; A76.3 at the strongest β).
 The rule is not patched with a constant.
+
+### 12. Revision 1 (2026-12-16): the ZPG and wall-jet identity closed on paper by an adverse-gradient gate. Disclosed amendment, made before any test; nothing run on a P76 case. Supersedes the ZPG and wall-jet items of E1 and §9.
+
+**Why.** E1 left the identity on the 9 ZPG rows and the wall jet as a property of the discrete τ_bal: its maximum
+must sit at the wall node. That cannot be shown on paper, and a round-off excursion would change those rows.
+
+**Amended rule** (§4 otherwise unchanged):
+
+    Φ_W = 1 − y_m/Y   where the imposed wall pressure gradient is adverse (p′ > 0, i.e. U_e dU_e/dx < 0);
+    Φ_W = 1           otherwise.
+
+In `sigma.march` the gate reads the existing step quantity `dpdx = U_e,n (U_e,n − U_e,o)/dx`, which equals −p′. It
+is open where dpdx < 0. The gate's argument is a local flow quantity, not a flow label (R4); the judge decides.
+
+**Exact consequences** (`turbmom_d76_outer_class.py` Part 3, log; code facts read from `sigma.py` and
+`scorecard.py`):
+- **E1′ (ZPG and wall jet, by construction).**
+  - Both are marched with a constant edge velocity: `SG.march(..., "wall", 1.0, ...)` for ZPG and
+    `SG.march(..., "wall", 0.0, ...)` for the wall jet.
+  - `pg = callable(U_hi)` is False, so `dpdx = 0.0` exactly at every step. The gate is closed and Φ_W = 1, whatever
+    τ_bal does.
+  - The 9 ZPG rows and the wall jet are therefore bit-identical, with no condition on round-off.
+  - With E1, every non-APG row on the bar is identical: 23 parallel, 6 KKH, 11 free-shear, 9 ZPG and the wall jet.
+- **E6 (the APG rows see the §4 rule unchanged; a reading of the bar's SEEN Bobke tables).**
+  - Over the march, x 347.2–2300, the tabulated U_e strictly decreases in all five cases: 0 non-negative steps out
+    of 1333 per case.
+  - The march takes U_e by linear interpolation of that table, so every step has dpdx < 0 and the gate is open
+    throughout.
+- **E5 (continuity at the gate as p′ → 0⁺).**
+  - Near the wall, ∂τ/∂y = p′ + (a a_x/2)y² + O(y³), with a = ∂U/∂y at the wall (symbolic residual 0).
+  - Where the wall shear falls along x (a_x < 0), the near-wall stress maximum sits at y* = √(p′/k) with
+    k = −a a_x/2, and y* → 0 as p′ → 0⁺.
+  - So Φ_W → 1 continuously as the gate closes, **provided the global maximum of τ_bal is that near-wall one**.
+- **P76 is unchanged.**
+  - Its qualifying stations have β_RC ≥ 1, hence p′ > 0, so the gate is open at every one.
+  - The frozen text (268307e9) is not edited.
+
+**Cost, declared.**
+- Where p′ falls through zero while τ_bal still has an off-wall maximum, Φ_W jumps from 1 − y_m/Y to 1. This is an
+  outer peak carried from upstream: APG relaxing into ZPG or FPG, which is A76.2's history case.
+- E5 does not cover that case. No bar row contains it (E1′, E6). A future relaxing-APG row would show the jump.
+- Under FPG the gate is closed, and the outer length is the Principle's.
+- On 2-D separated rows, "the imposed wall pressure gradient" is the wall-tangential ∂P/∂s. That adds to the
+  §9 R10/R11 gap and does not close it.
+
+**Ledger.** #95 is amended to "where p′ > 0". A new assumption **A76.4** is proposed for the ledger: where p′ → 0⁺,
+the global maximum of τ_bal is the near-wall one (E5). It is expected to fail in relaxing layers.

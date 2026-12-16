@@ -48,3 +48,13 @@ within 0.10 of R at eta .3, .5 and .7, beta >= 2.5, falling: 0 of 4  [Phi_W on H
 within 0.10 of R at eta .3, .5 and .7, beta >= 2.5,  rising: 3 of 5  [Phi_W on b+ (the D76 member)]
 within 0.10 of R at eta .3, .5 and .7, beta >= 2.5, falling: 4 of 4  [Phi_W on b+ (the D76 member)]
 Phi_M (p = 0.639): R.5 - Phi_M > 0.10 at 9 of 9 stations with beta >= 2.5
+
+Part 3 (rev 1, adverse-gradient gate): exact near-wall expansion and the bar's APG edge velocity
+E5  advection to O(y^2) minus a*a_x*y^2/2 = 0
+E5  d tau/dy = p' - k y^2 vanishes at y* = sqrt(p'/k): residual 0
+E5  lim p'->0+ y* = 0
+E6  Bobke b1n: x 347.2-2300, 1334 table points, steps with dU_e >= 0: 0
+E6  Bobke b2n: x 347.2-2300, 1334 table points, steps with dU_e >= 0: 0
+E6  Bobke m13n: x 347.2-2300, 1334 table points, steps with dU_e >= 0: 0
+E6  Bobke m16n: x 347.2-2300, 1334 table points, steps with dU_e >= 0: 0
+E6  Bobke m18n: x 347.2-2300, 1334 table points, steps with dU_e >= 0: 0
