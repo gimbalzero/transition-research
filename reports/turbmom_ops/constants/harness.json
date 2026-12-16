@@ -1,0 +1,518 @@
+{
+ "label": "Scorecard harness, path 'sigma' (benchmark recipe; not a rule)",
+ "note": "The scorecard harness on path 'sigma' (src/turbmom/scorecard.py _job and its inflow and grid helpers), scanned by place because its numbers reach every bar cell of every rule run on that path (judge re-audit 2026-12-16, fix 4). It is not a rule: its counts are not any rule's counts. Branches of other paths are excluded (their inflows and settings differ: the wall-jet inflow of path r52, the k-omega KKH iterations, S-A's _job_ext). Not scanned here and stated as limits: the validation/ post-processing that combines grid levels into the bar's values (Result 106/113: Vf = R2y + R2x - B, the 2% and 0.1% thresholds), the run settings of validation/turbmom_scorecard_k.py and turbmom_r106_common.py (grids, cap multipliers), and the separated family, which has no Principle solver (those rows count as failed for every rule).",
+ "scan": [
+  "src/turbmom/scorecard.py:_job",
+  "src/turbmom/scorecard.py:_job.top",
+  "src/turbmom/scorecard.py:_zpg_inflow",
+  "src/turbmom/scorecard.py:_apg_inflow",
+  "src/turbmom/scorecard.py:_sim_out",
+  "src/turbmom/scorecard.py:_wm_grid",
+  "src/turbmom/scorecard.py:_mixing_length",
+  "src/turbmom/scorecard.py:_parallel_profile",
+  "src/turbmom/scorecard.py:_par_grid",
+  "src/turbmom/scorecard.py:_sig_kw",
+  "src/turbmom/scorecard.py:_inflow_kw",
+  "src/turbmom/scorecard.py:_kwf"
+ ],
+ "const_dicts": [],
+ "exclusions": [
+  {
+   "if": "callable(m)",
+   "in": "src/turbmom/scorecard.py:_job",
+   "reason": "branch of another code path (r52, komega, kl, sa, a callable model) or of an option the Principle's bar cells do not use; the rule's own code on those paths is registered with that rule"
+  },
+  {
+   "if": "path in ('kl', 'sa') or kind == 'zpghi'",
+   "in": "src/turbmom/scorecard.py:_job",
+   "reason": "branch of another code path (r52, komega, kl, sa, a callable model) or of an option the Principle's bar cells do not use; the rule's own code on those paths is registered with that rule (zpghi: the high-Re BL is not a bar row)"
+  },
+  {
+   "if": "path == 'komega'",
+   "k": "all",
+   "in": "src/turbmom/scorecard.py:_job",
+   "reason": "branch of another code path (r52, komega, kl, sa, a callable model) or of an option the Principle's bar cells do not use; the rule's own code on those paths is registered with that rule"
+  },
+  {
+   "if": "path == 'r52'",
+   "k": "all",
+   "in": "src/turbmom/scorecard.py:_job",
+   "reason": "branch of another code path (r52, komega, kl, sa, a callable model) or of an option the Principle's bar cells do not use; the rule's own code on those paths is registered with that rule"
+  },
+  {
+   "if": "kw.get('closure') == 'sa' and 'sa_ntinf_rel' in cfg",
+   "k": "all",
+   "in": "src/turbmom/scorecard.py:_job",
+   "reason": "branch of another code path (r52, komega, kl, sa, a callable model) or of an option the Principle's bar cells do not use; the rule's own code on those paths is registered with that rule"
+  },
+  {
+   "if": "cfg.get('mix_sim') and cl_ in ('sa', 'komega') and (kind == 'mix')",
+   "in": "src/turbmom/scorecard.py:_job",
+   "reason": "branch of another code path (r52, komega, kl, sa, a callable model) or of an option the Principle's bar cells do not use; the rule's own code on those paths is registered with that rule"
+  },
+  {
+   "if": "cfg.get('mix_rm')",
+   "in": "src/turbmom/scorecard.py:_job",
+   "reason": "option for the K-series r_m rows (ROWS_K), not bar rows"
+  },
+  {
+   "if": "path == 'komega'",
+   "in": "src/turbmom/scorecard.py:_job.top",
+   "reason": "branch of another code path (r52, komega, kl, sa, a callable model) or of an option the Principle's bar cells do not use; the rule's own code on those paths is registered with that rule"
+  }
+ ],
+ "not_scanned": [
+  {
+   "ref": "src/turbmom/bl.py:make_grid",
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; their numbers (grid defaults, target arithmetic) belong to the frozen benchmark; grid sizes are refined by Result 106"
+  },
+  {
+   "ref": "src/turbmom/data.py:Profile.bulk",
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; their numbers (grid defaults, target arithmetic) belong to the frozen benchmark; grid sizes are refined by Result 106"
+  },
+  {
+   "ref": "src/turbmom/data.py:Profile.eta",
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; their numbers (grid defaults, target arithmetic) belong to the frozen benchmark; grid sizes are refined by Result 106"
+  },
+  {
+   "ref": "src/turbmom/data.py:Profile.name",
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; their numbers (grid defaults, target arithmetic) belong to the frozen benchmark; grid sizes are refined by Result 106"
+  },
+  {
+   "ref": "src/turbmom/data.py:_bl",
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; their numbers (grid defaults, target arithmetic) belong to the frozen benchmark; grid sizes are refined by Result 106"
+  },
+  {
+   "ref": "src/turbmom/data.py:_channel",
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; their numbers (grid defaults, target arithmetic) belong to the frozen benchmark; grid sizes are refined by Result 106"
+  },
+  {
+   "ref": "src/turbmom/data.py:_couette",
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; their numbers (grid defaults, target arithmetic) belong to the frozen benchmark; grid sizes are refined by Result 106"
+  },
+  {
+   "ref": "src/turbmom/data.py:_numeric_rows",
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; their numbers (grid defaults, target arithmetic) belong to the frozen benchmark; grid sizes are refined by Result 106"
+  },
+  {
+   "ref": "src/turbmom/data.py:_open_channel",
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; their numbers (grid defaults, target arithmetic) belong to the frozen benchmark; grid sizes are refined by Result 106"
+  },
+  {
+   "ref": "src/turbmom/data.py:_pipe",
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; their numbers (grid defaults, target arithmetic) belong to the frozen benchmark; grid sizes are refined by Result 106"
+  },
+  {
+   "ref": "src/turbmom/data.py:bulk_velocity",
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; their numbers (grid defaults, target arithmetic) belong to the frozen benchmark; grid sizes are refined by Result 106"
+  },
+  {
+   "ref": "src/turbmom/data.py:load_all",
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; their numbers (grid defaults, target arithmetic) belong to the frozen benchmark; grid sizes are refined by Result 106"
+  },
+  {
+   "ref": "src/turbmom/numerics.py:cap",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/numerics.py:loop",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/numerics.py:save",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/numerics.py:take_init",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/rans1d.py:compare",
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; their numbers (grid defaults, target arithmetic) belong to the frozen benchmark; grid sizes are refined by Result 106"
+  },
+  {
+   "ref": "src/turbmom/rans1d.py:grid",
+   "reason": "data reading, grids and comparison with targets (data.load_all and its readers, rans1d.grid/compare, bl.make_grid): one code for every model on every path; their numbers (grid defaults, target arithmetic) belong to the frozen benchmark; grid sizes are refined by Result 106"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_bhi_out",
+   "reason": "the high-Re ZPG job (zpghi): not a bar row (ROWS_K, opt-in)"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_bhi_targets",
+   "reason": "the high-Re ZPG job (zpghi): not a bar row (ROWS_K, opt-in)"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_job_ext",
+   "reason": "the high-Re ZPG job (zpghi): not a bar row (ROWS_K, opt-in)"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:H",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:_scales",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:_shoot_f",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:_shoot_f.rhs",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:diff_coeffs",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:edges",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:edges.one_side",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:face_K",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:fv",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:length",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:march",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:march.geometry",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:march.nut_loc",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:parallel",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:parallel._nut",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:similarity",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:tri",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:upwind",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:<module>.KKH",
+   "reason": "benchmark targets: the Couette-Poiseuille cases (Re, a, DNS Re_tau of both walls); data, not a model number"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:<module>.ROOT",
+   "reason": "the repository path (parents[2]); not a model number"
+  },
+  {
+   "ref": "src/turbmom/numerics.py:_Loop",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for"
+  },
+  {
+   "ref": "src/turbmom/numerics.py:_Loop.__init__",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for (the loop recorder: scanned and registered under the Principle)"
+  },
+  {
+   "ref": "src/turbmom/numerics.py:_Loop._spread",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for (the loop recorder: scanned and registered under the Principle)"
+  },
+  {
+   "ref": "src/turbmom/numerics.py:_Loop.done",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for (the loop recorder: scanned and registered under the Principle)"
+  },
+  {
+   "ref": "src/turbmom/numerics.py:_Loop.end",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for (the loop recorder: scanned and registered under the Principle)"
+  },
+  {
+   "ref": "src/turbmom/numerics.py:_Loop.value",
+   "reason": "the rule's code (sigma, numerics), registered by place under each rule (constants/principle.json, constants/baseline_textbook.json); listed here so that every call out of the harness is accounted for (the loop recorder: scanned and registered under the Principle)"
+  }
+ ],
+ "entries": [
+  {
+   "name": "Couette-Poiseuille root finding",
+   "class": "chosen",
+   "source": "scorecard._job kkh: brentq on the fixed-wall stress, bracket [1.001 a, 0.05], xtol 1e-9, cap 100 (R106 cap multiplier), recorder tolerance 1e-9",
+   "sites": [
+    "src/turbmom/scorecard.py:_job | bmax = _num.cap(\"brentq\", 100)                         # R106: cap multiplier (default: brentq's own 100) | 100",
+    "src/turbmom/scorecard.py:_job | lbq = _num.loop(\"brentq\", bmax, 1e-9) | 1e-9",
+    "src/turbmom/scorecard.py:_job | tf, bq = brentq(top, a * 1.001, 0.05, xtol=1e-9, maxiter=bmax, full_output=True) | 1.001",
+    "src/turbmom/scorecard.py:_job | tf, bq = brentq(top, a * 1.001, 0.05, xtol=1e-9, maxiter=bmax, full_output=True) | 0.05",
+    "src/turbmom/scorecard.py:_job | tf, bq = brentq(top, a * 1.001, 0.05, xtol=1e-9, maxiter=bmax, full_output=True) | 1e-9"
+   ],
+   "reason": "the bracket and tolerance of the root solve for tau_f; R106's cap check (R1) covers the cap only, no committed check varies the bracket or xtol"
+  },
+  {
+   "name": "factors of the wall-friction definitions",
+   "class": "exact",
+   "source": "C_f = 2 tau_w / U_e^2, u_tau = sqrt(C_f/2), sigma scale u_tau^2, Re_tau,m from |tau_f - 2a|",
+   "sites": [
+    "src/turbmom/scorecard.py:_job | return dict(Rf=float(np.sqrt(tf) * Re), Rm=float(np.sqrt(abs(tf - 2 * a)) * Re), y0=float(tf / a)) | 2",
+    "src/turbmom/scorecard.py:_job | Rt = np.array([r[\"theta\"] for r in h]); cf = np.array([2 * r[\"tw\"] for r in h]) | 2",
+    "src/turbmom/scorecard.py:_job | cf = np.array([2 * r[\"tw\"] / r[\"ue\"] ** 2 for r in h]) | 2",
+    "src/turbmom/scorecard.py:_job | cf = np.array([2 * r[\"tw\"] / r[\"ue\"] ** 2 for r in h]) | 2 #1",
+    "src/turbmom/scorecard.py:_zpg_inflow | p0 = B[0]; ut = np.sqrt(p0.meta[\"cf\"] / 2) | 2",
+    "src/turbmom/scorecard.py:_zpg_inflow | s0 = np.interp(yp, p0.yp, up, right=0) * ut**2 | 2"
+   ],
+   "reason": "definitions (algebra of the momentum balance and of C_f)"
+  },
+  {
+   "name": "marching end x = 1e12",
+   "class": "numerical",
+   "source": "ZPG, marched wake and mixing layer: x_end 1e12, the march ends by the stop rule",
+   "sites": [
+    "src/turbmom/scorecard.py:_job | h, _ = SG.march(y, u0, 1e12, \"wall\", 1.0, dx_frac=cfg[\"zpg_dx\"], | 1e12",
+    "src/turbmom/scorecard.py:_job | h, _ = SG.march(y, 1 - 0.1 * f0, 1e12, \"symmetry\", 1.0, nu=1e-7, dx_frac=cfg.get(\"wm_dx\", 0.01), | 1e12",
+    "src/turbmom/scorecard.py:_job | h, fin = SG.march(y, u0, 1e12, \"stream\", 1.0, U_lo=r, nu=1e-7, dx_frac=cfg[\"mix_dx\"], remesh=True, | 1e12"
+   ],
+   "reason": "never reached: each of these marches ends by its stop rule (theta > zpg_end, y_1/2 > 30, width > 40 x 0.0659) long before x = 1e12"
+  },
+  {
+   "name": "similarity iteration cap passed by the harness",
+   "class": "numerical",
+   "source": "scorecard._job sim: iters 1500 unless cfg sim_iters",
+   "sites": [
+    "src/turbmom/scorecard.py:_job | kw = dict(_sig_kw(m), iters=cfg.get(\"sim_iters\", 1500)) | 1500"
+   ],
+   "reason": "Result 106 R1 (every cap x10) checks that no Principle similarity solve is cap-limited; a cell is CONVERGED only when R1 agrees within 2%"
+  },
+  {
+   "name": "marched-wake initial profile",
+   "class": "chosen",
+   "source": "scorecard._job wakemarch: u = 1 - 0.1 f0, f0 = (1 - (y/2.27)^1.5)^2 clipped at 0",
+   "sites": [
+    "src/turbmom/scorecard.py:_job | y = np.concatenate([yin, yout]); f0 = np.clip(1 - (y / 2.27) ** 1.5, 0, None) ** 2 | 2.27",
+    "src/turbmom/scorecard.py:_job | y = np.concatenate([yin, yout]); f0 = np.clip(1 - (y / 2.27) ** 1.5, 0, None) ** 2 | 1.5",
+    "src/turbmom/scorecard.py:_job | y = np.concatenate([yin, yout]); f0 = np.clip(1 - (y / 2.27) ** 1.5, 0, None) ** 2 | 2",
+    "src/turbmom/scorecard.py:_job | h, _ = SG.march(y, 1 - 0.1 * f0, 1e12, \"symmetry\", 1.0, nu=1e-7, dx_frac=cfg.get(\"wm_dx\", 0.01), | 0.1"
+   ],
+   "reason": "initial deficit and shape; S is fitted over y_1/2 15-30, far downstream; no committed check varies the initial profile"
+  },
+  {
+   "name": "free-shear molecular viscosity nu = 1e-7",
+   "class": "chosen",
+   "source": "scorecard._job marched wake and mixing layer: nu 1e-7 in the solver's units",
+   "sites": [
+    "src/turbmom/scorecard.py:_job | h, _ = SG.march(y, 1 - 0.1 * f0, 1e12, \"symmetry\", 1.0, nu=1e-7, dx_frac=cfg.get(\"wm_dx\", 0.01), | 1e-7",
+    "src/turbmom/scorecard.py:_job | h, fin = SG.march(y, u0, 1e12, \"stream\", 1.0, U_lo=r, nu=1e-7, dx_frac=cfg[\"mix_dx\"], remesh=True, | 1e-7"
+   ],
+   "reason": "sets a very large Reynolds number for the free layers; no committed check varies it"
+  },
+  {
+   "name": "marched-wake step default wm_dx 0.01",
+   "class": "numerical",
+   "source": "scorecard._job wakemarch: dx_frac 0.01 unless cfg wm_dx",
+   "sites": [
+    "src/turbmom/scorecard.py:_job | h, _ = SG.march(y, 1 - 0.1 * f0, 1e12, \"symmetry\", 1.0, nu=1e-7, dx_frac=cfg.get(\"wm_dx\", 0.01), | 0.01"
+   ],
+   "reason": "Result 106 R2x halves it; the Principle's marched-wake cell is labelled there"
+  },
+  {
+   "name": "advecting-velocity floor umin_rel = 1e-2 (free shear, wall jet)",
+   "class": "chosen",
+   "source": "scorecard._job: marched wake and mixing layer cfg umin_rel default 1e-2, wall jet 1e-2 (sigma.march's own default 1e-6 is used by the boundary layers)",
+   "sites": [
+    "src/turbmom/scorecard.py:_job | umin_rel=cfg.get(\"umin_rel\", 1e-2), stop=lambda r: r is not None and r[\"yh\"] > 30, **kw) | 1e-2",
+    "src/turbmom/scorecard.py:_job | umin_rel=cfg.get(\"umin_rel\", 1e-2), stop=lambda r: r is not None and r[\"yh\"] > 30, **kw) | 30",
+    "src/turbmom/scorecard.py:_job | umin_rel=cfg.get(\"umin_rel\", 1e-2), | 1e-2",
+    "src/turbmom/scorecard.py:_job | h, _ = SG.march(y, u0, cfg[\"wj_x\"], \"wall\", 0.0, dx_frac=cfg[\"wj_dx\"], umin_rel=1e-2, **kw) | 1e-2"
+   ],
+   "reason": "Result 113 (R113.md, FLOOR test) shows it moves the Principle's r = 0 mixing layer from 0.0769 to 0.0577 (a row that fails either way); a choice of the harness, not shown negligible"
+  },
+  {
+   "name": "marched-wake stop and fit window",
+   "class": "chosen",
+   "source": "scorecard._job wakemarch: stop at y_1/2 > 30, S averaged over y_1/2 15-30",
+   "sites": [
+    "src/turbmom/scorecard.py:_job | Sloc = np.gradient(yh, x) / U0; k = (yh >= 15) & (yh <= 30) | 15",
+    "src/turbmom/scorecard.py:_job | Sloc = np.gradient(yh, x) / U0; k = (yh >= 15) & (yh <= 30) | 30"
+   ],
+   "reason": "the self-similar range is assumed reached; no committed check moves the window"
+  },
+  {
+   "name": "mixing-layer initial profile and domain",
+   "class": "chosen",
+   "source": "scorecard._job mix: y in [-0.6, 0.6], u = r + (1 - r)(1 + tanh(y/0.05))/2",
+   "sites": [
+    "src/turbmom/scorecard.py:_job | y = np.linspace(-1, 1, n or cfg[\"mix_n\"]) * 0.6; u0 = r + (1 - r) * 0.5 * (1 + np.tanh(y / 0.05)) | 0.6",
+    "src/turbmom/scorecard.py:_job | y = np.linspace(-1, 1, n or cfg[\"mix_n\"]) * 0.6; u0 = r + (1 - r) * 0.5 * (1 + np.tanh(y / 0.05)) | 0.05"
+   ],
+   "reason": "initial thickness and domain (with remesh=True the domain is stretched x1.5 as the layer grows; the remesh rule is registered under the Principle)"
+  },
+  {
+   "name": "tanh step factor 1/2",
+   "class": "exact",
+   "source": "u = r + (1 - r) (1 + tanh(y/d))/2",
+   "sites": [
+    "src/turbmom/scorecard.py:_job | y = np.linspace(-1, 1, n or cfg[\"mix_n\"]) * 0.6; u0 = r + (1 - r) * 0.5 * (1 + np.tanh(y / 0.05)) | 0.5"
+   ],
+   "reason": "the step from r to 1"
+  },
+  {
+   "name": "mixing-layer stop and fit window",
+   "class": "chosen",
+   "source": "scorecard._job mix: stop when y09 - y01 > 40 x 0.0659 (the initial 10-90% width), S from a line fit over the last half of the width history",
+   "sites": [
+    "src/turbmom/scorecard.py:_job | stop=lambda q: q is not None and (q[\"y09\"] - q[\"y01\"]) > cfg.get(\"mix_stop\", 40) * 0.0659, **kw) | 40",
+    "src/turbmom/scorecard.py:_job | stop=lambda q: q is not None and (q[\"y09\"] - q[\"y01\"]) > cfg.get(\"mix_stop\", 40) * 0.0659, **kw) | 0.0659",
+    "src/turbmom/scorecard.py:_job | k = (dd >= 0.5 * dd[-1]) & (dd <= dd[-1]) | 0.5"
+   ],
+   "reason": "the self-similar range is assumed reached; no committed check moves the window"
+  },
+  {
+   "name": "mixing-layer spreading-rate normalisation",
+   "class": "chosen",
+   "source": "S = (1/2)(1 + r)/(1 - r) d(y09 - y01)/dx",
+   "sites": [
+    "src/turbmom/scorecard.py:_job | out = dict(S=float(0.5 * (1 + r) / (1 - r) * np.polyfit(x[k], dd[k], 1)[0])) | 0.5"
+   ],
+   "reason": "the benchmark's definition of S for r > 0 (its bands are stated in this normalisation)"
+  },
+  {
+   "name": "wall-jet inflow profile and grid",
+   "class": "chosen",
+   "source": "scorecard._job walljet (path sigma): y = [0, geomspace(0.2, 4e6, 499)], u = (y/800)^(1/7) below 800, (1 - (xi/2.27)^1.5)^2 above with xi = (y - 800)/(5e3 - 800)",
+   "sites": [
+    "src/turbmom/scorecard.py:_job | y = np.concatenate([[0.0], np.geomspace(0.2, 4e6, 499)]) | 0.2",
+    "src/turbmom/scorecard.py:_job | y = np.concatenate([[0.0], np.geomspace(0.2, 4e6, 499)]) | 4e6",
+    "src/turbmom/scorecard.py:_job | y = np.concatenate([[0.0], np.geomspace(0.2, 4e6, 499)]) | 499",
+    "src/turbmom/scorecard.py:_job | xi = (y - 800.0) / (5e3 - 800.0) | 800.0",
+    "src/turbmom/scorecard.py:_job | xi = (y - 800.0) / (5e3 - 800.0) | 5e3",
+    "src/turbmom/scorecard.py:_job | xi = (y - 800.0) / (5e3 - 800.0) | 800.0 #1",
+    "src/turbmom/scorecard.py:_job | u0 = np.where(y < 800.0, (y / 800.0) ** (1 / 7), np.clip(1 - (np.maximum(xi, 0) / 2.27) ** 1.5, 0, None) ** 2) | 800.0",
+    "src/turbmom/scorecard.py:_job | u0 = np.where(y < 800.0, (y / 800.0) ** (1 / 7), np.clip(1 - (np.maximum(xi, 0) / 2.27) ** 1.5, 0, None) ** 2) | 800.0 #1",
+    "src/turbmom/scorecard.py:_job | u0 = np.where(y < 800.0, (y / 800.0) ** (1 / 7), np.clip(1 - (np.maximum(xi, 0) / 2.27) ** 1.5, 0, None) ** 2) | 7",
+    "src/turbmom/scorecard.py:_job | u0 = np.where(y < 800.0, (y / 800.0) ** (1 / 7), np.clip(1 - (np.maximum(xi, 0) / 2.27) ** 1.5, 0, None) ** 2) | 2.27",
+    "src/turbmom/scorecard.py:_job | u0 = np.where(y < 800.0, (y / 800.0) ** (1 / 7), np.clip(1 - (np.maximum(xi, 0) / 2.27) ** 1.5, 0, None) ** 2) | 1.5",
+    "src/turbmom/scorecard.py:_job | u0 = np.where(y < 800.0, (y / 800.0) ** (1 / 7), np.clip(1 - (np.maximum(xi, 0) / 2.27) ** 1.5, 0, None) ** 2) | 2"
+   ],
+   "reason": "path r52 uses a different outer profile (Gaussian), so the inflow is not the same for every path; no committed check varies it"
+  },
+  {
+   "name": "wall-jet fit window",
+   "class": "chosen",
+   "source": "scorecard._job walljet: S from a line fit of y_1/2 over the last half of x",
+   "sites": [
+    "src/turbmom/scorecard.py:_job | x = np.array([r[\"x\"] for r in h]); yh = np.array([r[\"yh\"] for r in h]); k = x > x[-1] / 2 | 2"
+   ],
+   "reason": "the self-similar range is assumed reached"
+  },
+  {
+   "name": "inflow cut at 1.3 delta99",
+   "class": "chosen",
+   "source": "scorecard._zpg_inflow / _apg_inflow: sigma, l and nu_t set to 0 beyond 1.3 delta99 of the DNS/LES profile",
+   "sites": [
+    "src/turbmom/scorecard.py:_zpg_inflow | cut = y > 1.3 * p0.Re_tau / ut | 1.3",
+    "src/turbmom/scorecard.py:_zpg_inflow | nutd = -p0.uv / np.maximum(p0.meta[\"dUdy\"], 1e-9); nutd[p0.eta > 1.3] = 0 | 1.3",
+    "src/turbmom/scorecard.py:_apg_inflow | cut = ya > 1.3 * d[\"delta99\"][i0] / nu | 1.3",
+    "src/turbmom/scorecard.py:_apg_inflow | nutd[yd > 1.3 * d[\"delta99\"][i0] / nu] = 0.0 | 1.3"
+   ],
+   "reason": "inert for the Principle (closure 'principle' takes no sigma or l inflow; scorecard._inflow_kw passes none), active for transported closures"
+  },
+  {
+   "name": "division guards of the harness",
+   "class": "numerical",
+   "source": "1e-9 and 1e-12 floors on dU/dy in the inflow nu_t and mixing length",
+   "sites": [
+    "src/turbmom/scorecard.py:_zpg_inflow | nutd = -p0.uv / np.maximum(p0.meta[\"dUdy\"], 1e-9); nutd[p0.eta > 1.3] = 0 | 1e-9",
+    "src/turbmom/scorecard.py:_apg_inflow | S = np.gradient(Ud, yd); nutd = np.where(S > 1e-9, -uvd / np.maximum(S, 1e-9), 0.0) | 1e-9",
+    "src/turbmom/scorecard.py:_apg_inflow | S = np.gradient(Ud, yd); nutd = np.where(S > 1e-9, -uvd / np.maximum(S, 1e-9), 0.0) | 1e-9 #1",
+    "src/turbmom/scorecard.py:_mixing_length | return np.where((up > 0) & (S > 1e-12), np.sqrt(up) / np.maximum(S, 1e-12), 0.0), up | 1e-12",
+    "src/turbmom/scorecard.py:_mixing_length | return np.where((up > 0) & (S > 1e-12), np.sqrt(up) / np.maximum(S, 1e-12), 0.0), up | 1e-12 #1"
+   ],
+   "reason": "act only where the measured shear is zero to round-off"
+  },
+  {
+   "name": "APG start station and domain height",
+   "class": "chosen",
+   "source": "scorecard._apg_inflow: start at the LES station nearest x = 347, domain to y = 4e5 (viscous units)",
+   "sites": [
+    "src/turbmom/scorecard.py:_apg_inflow | j = int(np.argmin(np.abs(x[d[\"idx\"]] - 347.0))); i0 = int(d[\"idx\"][j]); x0 = float(x[i0]) | 347.0",
+    "src/turbmom/scorecard.py:_apg_inflow | ya = bl.make_grid(ymax=4.0e5, **{k: v for k, v in ((\"n\", n), (\"y1\", y1)) if v is not None}) | 4.0e5"
+   ],
+   "reason": "benchmark definition (row label 'marched from x = 347'); the domain height is not varied by a committed check"
+  },
+  {
+   "name": "two iterates for a spread",
+   "class": "exact",
+   "source": "scorecard._sim_out: a spread needs at least 2 iterates",
+   "sites": [
+    "src/turbmom/scorecard.py:_sim_out | if _SIM_STOP == \"stall\" and not out[\"conv\"] and last.size >= 2: | 2"
+   ],
+   "reason": "definition"
+  },
+  {
+   "name": "stall stop rule (R113 F5)",
+   "class": "chosen",
+   "source": "scorecard._sim_out with cfg sim_stop 'stall': a solve whose stop test was not met counts as converged when its last 10 iterates of S spread by at most 0.1%",
+   "sites": [
+    "src/turbmom/scorecard.py:_sim_out | l10 = last[-10:] | 10",
+    "src/turbmom/scorecard.py:_sim_out | if float(l10.max() - l10.min()) <= 1e-3 * abs(float(l10.mean())): | 1e-3"
+   ],
+   "reason": "decides the convergence mark of some similarity cells in the Result 113 reading; window and threshold are choices"
+  },
+  {
+   "name": "marched-wake y grid default",
+   "class": "numerical",
+   "source": "scorecard._wm_grid: 301 points on [0, 3], 300 geometric to 3 x 3000",
+   "sites": [
+    "src/turbmom/scorecard.py:_wm_grid | a, b = cfg.get(\"wm_y\", (301, 300)) | 301",
+    "src/turbmom/scorecard.py:_wm_grid | a, b = cfg.get(\"wm_y\", (301, 300)) | 300",
+    "src/turbmom/scorecard.py:_wm_grid | return np.linspace(0, 3, a), 3 * np.geomspace(1, 3000, b)[1:] | 3",
+    "src/turbmom/scorecard.py:_wm_grid | return np.linspace(0, 3, a), 3 * np.geomspace(1, 3000, b)[1:] | 3 #1",
+    "src/turbmom/scorecard.py:_wm_grid | return np.linspace(0, 3, a), 3 * np.geomspace(1, 3000, b)[1:] | 3000"
+   ],
+   "reason": "Result 106 R2y refines it (wm_y (601, 599)); the Principle's marched-wake cell is labelled there"
+  },
+  {
+   "name": "channel Re_tau 186 selection",
+   "class": "chosen",
+   "source": "scorecard._parallel_profile: the channel profile with Re_tau < 200 read with its Re_tau from the grid",
+   "sites": [
+    "src/turbmom/scorecard.py:_parallel_profile | return [q for q in load_all(channel_re_from_grid=True) if q.geometry == \"channel\" and q.Re_tau < 200][0] | 200"
+   ],
+   "reason": "selects the data file of the row; not a model number"
+  },
+  {
+   "name": "remesh=True for the mixing layers",
+   "class": "chosen",
+   "source": "scorecard._job mix: sigma.march(..., remesh=True)",
+   "reason": "turns on the domain stretching of sigma.march (registered under the Principle as 'remesh rule'); Result 106 did not vary it"
+  },
+  {
+   "name": "stop rules as lambdas",
+   "class": "chosen",
+   "source": "scorecard._job: ZPG stop theta > zpg_end, marched wake y_1/2 > 30, mixing layer width > 40 x 0.0659; sigma.march calls them through its parameter stop (registered there as a dynamic call)",
+   "reason": "end of each march; see the windows above"
+  }
+ ],
+ "path": {
+  "method": "Uses the Principle's committed trace (principle_path.json): every traced function is scanned here or listed as not scanned; every call out of the scanned harness units is followed statically, so a new function called from the harness (for example a post-processing step in sigma.py) fails the check until it is registered.",
+  "trace_file": "reports/turbmom_ops/constants/principle_path.json",
+  "trace_script": "tools/constants_trace.py"
+ },
+ "is_rule": false
+}

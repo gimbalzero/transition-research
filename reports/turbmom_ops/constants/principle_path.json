@@ -1,15 +1,15 @@
 {
  "rule": "principle",
- "traced_at": "5dfa0e7f35aac483aa9f92f9a07ef825df7ecdad",
+ "traced_at": "89369951f6c461b04f94741f68638f546e72c9d3",
  "source_sha256_16": {
   "src/turbmom/bl.py": "5c024318a3f64091",
   "src/turbmom/data.py": "a2895e004273048a",
   "src/turbmom/numerics.py": "526dd3762ab285fc",
   "src/turbmom/rans1d.py": "8411cb13e62ed49e",
-  "src/turbmom/scorecard.py": "4b9af87c5d487661",
-  "src/turbmom/sigma.py": "ce66823e004a0fa8"
+  "src/turbmom/scorecard.py": "5a10f25dab2e0876",
+  "src/turbmom/sigma.py": "4f96e4b544400346"
  },
- "method": "tools/constants_trace.py: src/turbmom/scorecard.py _job for each job kind (FAST cfg with wake_march and zpghi), sys.setprofile on every Python call into src/turbmom",
+ "method": "tools/constants_trace.py: src/turbmom/scorecard.py _job for each job kind (FAST cfg with wake_march and zpghi), with the loop recorder on (numerics.reset(record=True), as in the Result 106 runs that produced the bar), sys.setprofile on every Python call into src/turbmom",
  "jobs": [
   [
    "parallel",
@@ -81,6 +81,11 @@
   "src/turbmom/data.py:_pipe",
   "src/turbmom/data.py:bulk_velocity",
   "src/turbmom/data.py:load_all",
+  "src/turbmom/numerics.py:_Loop.__init__",
+  "src/turbmom/numerics.py:_Loop._spread",
+  "src/turbmom/numerics.py:_Loop.done",
+  "src/turbmom/numerics.py:_Loop.end",
+  "src/turbmom/numerics.py:_Loop.value",
   "src/turbmom/numerics.py:cap",
   "src/turbmom/numerics.py:loop",
   "src/turbmom/numerics.py:save",
