@@ -11039,3 +11039,35 @@ three sign and record observations. No solver, no scoring.
 ### 10. After the test
 
 Not applicable: nothing is frozen.
+
+### 11. Revision 1, part A (committed before evaluation): selection conditions for judge finding 1
+
+Judge DERIVATION report 1 (`judge/D77_derivation.md`, SOUND WITH LIMITS), finding 1: in the coded rule at finite Re
+the damping D = 1 − exp(−d_w⁺√τ̂/A) behaves as D ∝ ζ^½ at the centre plane (d_w⁺ = Re_τ fixed, τ̂ = ζ). In the viscous
+core S ∝ ζ, so ν_t = l²|S| ∝ |ζ|^(2p+2). Regularity then allows a discrete set of p, not only −½. The coordinator asks
+which further committed condition, if any, selects among them, with the condition committed before it is evaluated.
+
+**The regular set itself** will be derived in the script (sympy), not asserted. The author's expectation before
+deriving it: p ∈ {−1, 0, 1, 2, …} (the judge lists 0, 1, 2, …; p = −1 gives ν_t finite and non-zero). In the pipe,
+with r/R = ζ on the axis, the same argument gives p + q in the same set.
+
+**Selection conditions for p, in this order:**
+- S1. The measured centreline ν_t: non-zero within the data (channel DNS) selects the generic member (ν_t ≠ 0); zero
+  selects a member with ν_t → 0. A data reading; it fixes the class, not a fitted number.
+- S2. The sign bracket ½ < p < 3/2 (P8), with its dependence on the fitted κ and A disclosed (judge finding 3).
+- S3. Continuity with the inviscid limit (A77.2): whether any member of the finite-Re set is regular in the outer
+  region as Re_τ → ∞, where the viscous core shrinks to zero width.
+- S4. E4 (self-referential τ̂, p < ½), listed for completeness and labelled hypothetical: the coded τ̂ comes from the
+  momentum balance (judge finding 2).
+- S5. If a member survives: its inviscid wake W(p) against the measured margin, as a test of that member, not a fit.
+
+**Selection conditions for q (pipe axis; the round jet has no wall, so D = 1 there and Q5 stands):**
+- T1. The measured axis ν_t (pipe DNS), as S1.
+- T2. p + q in the pipe's regular set, with p taken from S1–S5 if they select one, and the sign q > 0 (Q1).
+- T3. p + q in the regular set with the fitted p 0.639, labelled as not zero-constant (it uses a fitted p).
+- T4. Compatibility of T2/T3 with the round jet's regularity (Q5), since the code carries q to the jet.
+
+**Disclosure.** While writing T3 the author saw that p + q = 1 with the fitted p gives q = 1 − 0.639 = 0.361, near
+the fitted 0.352, and that R04 reported p = 2/3, q = 1/3 (p + q = 1) as changing nothing material. T3 is therefore
+not blind. Any outcome of T3 is recorded with this disclosure, and T3 cannot count as a derivation because it takes
+the fitted p.
