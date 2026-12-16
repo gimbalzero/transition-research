@@ -11181,7 +11181,7 @@ p, p + q ∈ {−1, 0, 1, …}, and no member survives the committed conditions 
 
 Nothing is frozen; no solver was run.
 
-## D78 (2026-12-16). Can a marginal-stability condition set the coefficients of a momentum-transport rule (1/κ and B; then an outer or free-shear number) with nothing matched to data? Paper only. Status: NEGATIVE (scoped, §7), READY FOR JUDGE (DERIVATION). §0 committed at 6d999b5e before any evaluation; numbers committed at aa39f5c and ba9997b before the comparison (§6). Within linearised parallel-flow stability of the mean (molecular, frozen eddy viscosity, l²|S|-linearised), modal or energy, with local, functional, log-layer and extremum variants: no condition fixes B (Galilean-invariant growth-rate and energy conditions on a pure log layer cannot see it, E-d; the extremum on the log-layer root sends it to (ln 4κ − 1)/κ < 0 in W1; M5 on M1-M4 not evaluated); modal neutrality gives κ 0.012-0.018 at Re_τ 180-550 (a TS boundary of a near-laminar flow; Re_τ 2000 only a coarse-grid bracket); energy neutrality gives the log-layer κ 0.624 (L_ev0) / 0.564 (L_ev1), with zero fitted constants but chosen operator, criterion and wall condition, and 0.76-1.06 in channel families, against 0.38-0.41; no planar parallel free layer has an energy-neutral state (round jet not evaluated). Judge DERIVATION report: SOUND WITH LIMITS (`judge/D78_derivation.md`); revision 1 (§11) applies its six fixes. No prediction frozen. Prior art received after the entry: §10 (narrows "not claimed": Malkus 1956 construction; Sen & Veeravalli anisotropic operator). Helper session `claude/d78-marginal-stability`.
+## D78 (2026-12-16). Can a marginal-stability condition set the coefficients of a momentum-transport rule (1/κ and B; then an outer or free-shear number) with nothing matched to data? Paper only. Status: JUDGED NEGATIVE (scoped), SOUND WITH LIMITS on both reviews (`judge/D78_derivation.md`, `judge/D78_derivation_rev1.md`). §0 committed at 6d999b5e before any evaluation; numbers committed at aa39f5c and ba9997b before the comparison (§6). Within linearised parallel-flow stability of the mean (molecular, frozen eddy viscosity, l²|S|-linearised), modal or energy, with local, functional, log-layer and extremum variants: no condition fixes B (Galilean-invariant growth-rate and energy conditions on a pure log layer cannot see it, E-d; the extremum on the log-layer root sends it to (ln 4κ − 1)/κ < 0 in W1; M5 on M1-M4 not evaluated); modal neutrality gives κ 0.012-0.018 at Re_τ 180-550 (a TS boundary of a near-laminar flow; Re_τ 2000 only a coarse-grid bracket); energy neutrality gives the log-layer κ 0.624 (L_ev0) / 0.564 (L_ev1), with zero fitted constants but chosen operator, criterion and wall condition, and 0.76-1.06 in channel families, against 0.38-0.41; no planar parallel free layer has an energy-neutral state (round jet not evaluated). Judge DERIVATION report: SOUND WITH LIMITS (`judge/D78_derivation.md`); revision 1 (§11) applies its six fixes. No prediction frozen. Prior art received after the entry: §10 (narrows "not claimed": Malkus 1956 construction; Sen & Veeravalli anisotropic operator). Helper session `claude/d78-marginal-stability`.
 
 ### 0. Candidate marginality conditions (committed before evaluating any of them; order fixed)
 
@@ -11392,15 +11392,15 @@ gives P/D 0.9999).
 
 | # | Condition | Number(s) fixed | Value(s) (W1, A 25.4 unless stated) | Depends on |
 |---|---|---|---|---|
-| M1 | L_mol modal | κ_m(Re_τ) | 0.0176 (Re_τ 180), 0.0136 (550); at 2000 between 0.005 (growth +2.03) and 0.010 (−0.099), converged N 160/220 | Re_τ (drifts), A, outer shape |
-| M2 | L_ev0 modal | κ_m(Re_τ) | 0.0173 (180), 0.0133 (550); at 2000 between 0.005 (+1.99) and 0.010 (−0.195) | as M1 |
+| M1 | L_mol modal | κ_m(Re_τ) | 0.0176 (Re_τ 180), 0.0136 (550); at 2000 a coarse-grid bracket only, 0.005 (growth +2.03) to 0.010 (−0.099), same mode at N 160/220 (a narrow TS band could be missed) | Re_τ (drifts), A, outer shape |
+| M2 | L_ev0 modal | κ_m(Re_τ) | 0.0173 (180), 0.0133 (550); at 2000 a coarse-grid bracket only, 0.005 (+1.99) to 0.010 (−0.195) | as M1 |
 | M3 | L_ev1 modal | κ_m(Re_τ) | 0.0171 (180), 0.0131 (550); 2000 not evaluated | as M1 |
 | M4 | L_ev0 energy | κ_E(Re_τ) | 1.062 (180), 0.974 (550), 0.978 (2000) | Re_τ below 550 (9%), A (±2%), outer shape (W2′: 0.832) |
 | M4′ | L_ev1 energy | κ_E′(Re_τ) | 0.961 (180), 0.878 (550), 0.878 (2000) | as M4 (W2′: 0.761) |
 | M5 | extremum on M1-M4 | (κ, A) → (κ, B) | **not evaluated** (the neutral κ moves with A; see E-k). On M8 only: A → 0, B = (ln 4κ − 1)/κ in W1 | the family's boundary |
 | M6 | local (WKB) | nothing | identically met or never (E-f) | – |
 | M7 | every wavenumber neutral | on a log layer = M8 | – | – |
-| M8 | log-layer energy | κ | **0.6243 (L_ev0), 0.5643 (L_ev1)** | nothing else: no family, Re_τ, A or B |
+| M8 | log-layer energy | κ | **0.6243 (L_ev0), 0.5643 (L_ev1)** | no family, Re_τ, A or B; chosen structure: the operator (L_ev0 vs L_ev1, 10%), the energy criterion, the natural wall condition on u and w, ν → 0 |
 | M8 | log-layer modal | – | not evaluated: U = ln y/κ → −∞ at y = 0, so the pure log-layer modal problem has no wall condition; its finite-Re content is M2/M3 | – |
 
 Free shear (uniform ν_t, A78.4):
@@ -11417,7 +11417,7 @@ Free shear (uniform ν_t, A78.4):
   round-jet value would be S1's screen-grade S 0.137, which D78 does not recompute and does not use as evidence.
 
 **What the modal neutral member is.** In every modal case the neutral mode is a 2-D wave at α ≈ 1, β = 0, and the
-neutral profile carries ν_t⁺ ≈ κy⁺ with κ ≈ 0.005-0.018: a weakly modified laminar flow at the edge of
+neutral profile carries ν_t⁺ ≈ κy⁺ with κ ≈ 0.012-0.018 at Re_τ 180-550 (at 2000 a coarse-grid bracket 0.005-0.010): a weakly modified laminar flow at the edge of
 Tollmien-Schlichting instability. The three operators agree to within 3% at Re_τ 180 and 550 because ν_t is tiny there. Modal
 marginality of the mean flow, under any of the three operators, is a statement about TS waves of a nearly laminar
 profile, not about turbulence.
@@ -11487,8 +11487,8 @@ extremum variants of §0:
 4. **No planar parallel free layer has an energy-neutral state** (plane jet, plane wake: P/D ∝ β^{−½}, a converged
    numerical witness with a paper scaling; mixing layer: ∝ β^{−1}, exact by E-h); the round jet was not evaluated. The
    modal condition has no mixing-layer state (screen-grade: computed with the stability line's sketch solver, whose
-   validation is not in D78's logs). So none of these conditions can be posed as one rule over wall and planar
-   free-shear flows.
+   validation is not in D78's logs). For the modal conditions, the committed wall results alone (a near-laminar TS boundary, 22-34× below the band) already
+   rule them out as one rule; for the energy conditions, the planar free-layer results (no neutral state) do.
 5. **Local (WKB) marginality is empty** (E-f).
 
 **Not claimed.** That no marginality condition can fix κ or B. Outside the scope: non-parallel (spreading) operators;
