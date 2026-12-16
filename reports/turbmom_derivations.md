@@ -12156,3 +12156,12 @@ Outcome rule:
 In both cases the report gives:
 - the best Couette error and how it changes with σ;
 - the channel error of the members nearest to passing.
+
+**§3 result (`validation/turbmom_d80_class_scan_sigma.log`).** Outcome (N′): all 1875 members converged, and none
+puts both rows inside ±3%.
+- The best Couette error improves only slowly with σ: −6.5% at σ ≤ 1.3, −5.3% at the best member with σ ≤ 4.
+- Along the way the channel error rises to +4 to +6% on 1762 of the 1875 members (about 0.4 point lower after the
+  §2 bias correction).
+- σ moves both errors in the same direction (+0.30 and +0.24 per step), so it trades channel against Couette and
+  never brings both in.
+- The class statement of §2 therefore extends to σ ≤ 4, with the same limits otherwise.
