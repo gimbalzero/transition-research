@@ -11992,7 +11992,7 @@ No B was computed. This is **not a negative on the physics and not evidence eith
 - converged, self-check-passing theory inputs for uniform shear, at a stationary state;
 - a solve in ln k, with the exact wall asymptote of E6, frozen and judged before it runs.
 
-## D80 (2026-12-16). Can any closure of the two-field (k-ω) class, with any values of its coefficients, give the core mixing of both channel-type flows and plane Couette? Paper first, coordinator session. Status: JUDGED SOUND WITH LIMITS (`judge/D80_derivation.md`); revision 1 (§2) applies its fixes 1-6 and replaces the §1 limits and reading. Claim (scoped): in class C on the 1875 grid points of the box, κ = 1/√(2π), inner layer to y⁺ 100 from Couette DNS, channel Re_τ 2000 and Couette Re_τ 1975, no member has both drag errors within ±3%; the best Couette error is −6.5%, at a box corner. §0 committed at f29bce0 before evaluation.
+## D80 (2026-12-16). Can any closure of the two-field (k-ω) class, with any values of its coefficients, give the core mixing of both channel-type flows and plane Couette? Paper first, coordinator session. Status: JUDGED SOUND WITH LIMITS twice (`judge/D80_derivation.md`, `judge/D80_derivation_rev1.md`); revision 1 (§2) applies the first report's fixes 1-6 and replaces the §1 limits and reading; revision 2 (§4) applies the second report's fixes 1-5. Disclosed deviation: §3 was frozen (5bec0cb) and run (fb073e3) without a judge pass, against lessons.md (a test added after a verdict goes to the judge before it runs); the judge ruled the effect procedural only and judged §3 afterwards, with limits. Claim (scoped) after §3: on the 3750 grid points of the §0 and §3 boxes (σ up to 4.0), κ = 1/√(2π), inner layer to y⁺ 100 from Couette DNS, channel Re_τ 2000 and Couette Re_τ 1975, no member has both drag errors within ±3%; the best Couette error is −5.3%, at a box corner. Claim (scoped): in class C on the 1875 grid points of the box, κ = 1/√(2π), inner layer to y⁺ 100 from Couette DNS, channel Re_τ 2000 and Couette Re_τ 1975, no member has both drag errors within ±3%; the best Couette error is −6.5%, at a box corner. §0 committed at f29bce0 before evaluation.
 
 ### §0. Question, class, quantities and outcome rule (committed before evaluation)
 
@@ -12050,7 +12050,7 @@ rows. It would say that the missing physics is not reachable by any value of the
 literature's experience with fitted members (Sherikar & Disimile 2020). Candidates outside C are non-local transport,
 resolved gap-spanning rolls (backlog I18), and anisotropic stress (I17).
 
-### §1. Result of the frozen scan (`validation/turbmom_d80_class_scan.py` + `.log`)
+### §1. Result of the frozen scan (its Limits and Reading are superseded by §2) (`validation/turbmom_d80_class_scan.py` + `.log`)
 
 All 1875 members converged on both rows. **Outcome (N), CLASS STATEMENT, scoped to the box:** no member puts both
 rows inside ±3%; the 20 nearest members fail on both grids, and the two grids agree to 0.01 point.
@@ -12107,10 +12107,10 @@ opposite to the channel error by more than 0.01 point per step.
 
 **Class coverage (fix 3).** Class C contains the functional form of Wilcox 1988 and 2006 (without limiter). Neither
 standard model is a point of the scanned grid: W88 has κ 0.408, which is off the pinned surface, and W06 has σ 0.5,
-which is not a grid value. The only published closure that is a grid point is the π-only one (Baumert's
-coefficients).
+which is not a grid value. Of the standard closures, none is a grid point; the π-only one (Baumert's coefficients) is (other published closures
+not checked).
 
-**Channel-row bias (fix 4).**
+**Channel-row bias (fix 4; measured on the π-only member only).**
 - The oracle's U⁺(100) is 16.389, against 16.433 in the channel Re_τ 2000 DNS.
 - The oracle log shows the effect on the π-only member: channel +3.49% with the Couette inner layer against +3.08%
   with the channel inner layer.
@@ -12165,3 +12165,18 @@ puts both rows inside ±3%.
 - σ moves both errors in the same direction (+0.30 and +0.24 per step), so it trades channel against Couette and
   never brings both in.
 - The class statement of §2 therefore extends to σ ≤ 4, with the same limits otherwise.
+
+### §4. Revision 2 (second judge report, fixes 1-5)
+
+- **Fix 1.** (N′) holds on the five σ grid points {1.6, 2.0, 2.5, 3.0, 4.0}, not on a continuum. The best member
+  (Couette −5.26%, channel +5.26%) sits on the new σ = 4 edge and on the edges β* 0.05, σ* 0.4, σ_d 0.25. Whether
+  σ > 4, or values between grid points, would bring Couette into band is unknown.
+- **Fix 2.** The log does not report the best Couette error per σ. What it gives is the endpoints (−6.52% at
+  σ ≤ 1.3 from the §1 log, −5.26% at σ 4) and a mean slope of +0.24 per step over unequal steps (0.4, 0.5, 0.5,
+  1.0). "Improves only slowly" rests on those alone; whether the trend is monotone is not known.
+- **Fix 3.** The status line now records the deviation (§3 frozen and run without a judge pass).
+- **Fix 4.** Backlog fact 63 is corrected: drag error, "within about 10%", the readings labelled as unjudged
+  diagnostics of the π-only closure, and §3 added.
+- **Fix 5.** §2 fix 4 now says that the 0.4-point bias was measured on the π-only member. Fix 3 is limited to the
+  standard closures, and §1's limits and reading are marked as superseded.
+
