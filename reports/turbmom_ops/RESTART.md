@@ -1001,3 +1001,14 @@ Next: R106 replay, judge AUDIT and merge, then the judged rescoring.
 **Status note, 2026-12-13 02:05 UTC (pause and hand-over).** The owner paused this coordinator to hand the work to Codex. State, work in flight and next steps are in [HANDOVER.md](HANDOVER.md). Five sessions were told to finish their frozen runs, push and stop; the heartbeat is disabled; the separated-flow data session is archived (data merged, fact 55).
 
 **2026-12-13.** D54 at 83db171 replayed and judged PARTIAL. Assumption 61 remains open. Both jet comparisons retain scope limits. R109 upheld under the retrospective reading.
+
+**Note, 2026-12-16 08:00 UTC.** Instruments closed: the ladder, the constants registry and the error-size score
+passed the closing judge audit (`judge/instruments_closing_audit.md`, upheld with limits); the last fix (ladder log
+legend) is merged at b61d2a8. D78 (marginal stability sets the coefficients) is merged at d309db3 as a judged
+scoped negative, sound with limits on both reviews (`judge/D78_derivation.md`, `judge/D78_derivation_rev1.md`):
+within linear parallel operators the modal and energy conditions do not give κ or B, and planar free layers have no
+energy-neutral state. Not tested, so still open: Malkus's 1956 construction, Sen & Veeravalli's anisotropic operator,
+nonlinear and non-parallel operators. The constant-free bar stays at 0% with no candidate; D77 and D78 are both
+closed. In flight: prior-art AFTER rating of D78; a scout request for three constant-free charters; R116
+(claude/r116-band-edge) and the R114 main run (claude/sep-yardstick). Helper sessions for D78 and the instrument
+fixes are archived.
