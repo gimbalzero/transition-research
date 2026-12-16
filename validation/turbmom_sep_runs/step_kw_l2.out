@@ -11,3 +11,4 @@ resumed from /home/user/transition-research/validation/turbmom_sep_ckpt/step_kw_
   it  1200  dvel 4.442e-04  dturb 7.993e-03
   it  1400  dvel 1.648e-04  dturb 2.325e-03
   it  1600  dvel 7.451e-05  dturb 4.885e-04
+  it  1800  dvel 1.790e-04  dturb 2.106e-04
