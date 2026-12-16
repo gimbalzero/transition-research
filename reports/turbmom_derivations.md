@@ -10782,3 +10782,56 @@ opened (the HOLD stands).
 **Check scripts.**
 - `turbmom_d76_outer_class.py` (Parts 1–3, unchanged).
 - `turbmom_d76_baselines.py`: data reading of SEEN Rkein and ZPG LES only; no solver, no held-out data.
+
+## D77 (2026-12-16). Can the Principle's fitted numbers p 0.639, q 0.352, c 1.118 (and κ 0.401, A 25.2) be derived from the equations, exact limits or consistency conditions, or computed from the flow's own state? Paper only. Status: OPEN (§0 committed before any derivation). Helper session `claude/d77-derive-constants`.
+
+### 0. Candidate conditions per constant (committed before deriving; order fixed)
+
+Owner decision 2026-12-16: zero fitted constants. Each constant below is examined against every condition in its list,
+in this order. A condition added later is marked "added after §0" with its reason. No condition is chosen or dropped
+because of the value it gives. The fitted values are compared only in the last step of each section.
+
+**Disclosure of what the author knew while writing this list.** The list was written after reading `sigma.py`,
+`principle.py`, the novelty audit (§0), R04, R15, R16 and R02. So, before deriving:
+- the textbook outcomes of P2 (p = 0) and P4 (p = ½, Galbraith 1977 as quoted in the novelty audit) were known;
+- R02 already tried the flux form τ·r/R in the pipe (Q3 below, which is q = p): drag −2%, profile worse. Q3 is SEEN;
+- the author recalled Klebanoff's (1955) intermittency fit (mean 0.78 δ, spread 0.14 δ) and that its 1% tail lies near
+  1.1 δ. C7 is therefore listed as a measured input, not a derivation, and cannot count as one;
+- the outcome of P5 (regularity at the symmetry plane) was worked out in the head before this list was committed.
+
+**p (stress-ratio exponent, wall branch l = κ D y τ̂^p; channel: τ̂ = 1 − η).**
+- P1. Matching the inner and outer layers (overlap): what it fixes in F(τ̂) = τ̂^p.
+- P2. Local energy equilibrium P = ε with a dissipation length κy and a constant structure parameter.
+- P3. The exact global turbulent-energy budget over the half-channel (∫(P − ε) dy = 0; transport integrates to zero),
+  with ε closed as in P2.
+- P4. Resilience of the mean shear (S = u_τ/κy where τ falls; Galbraith 1977).
+- P5. Regularity at the symmetry plane: mean statistics are smooth, so −⟨uv⟩ and S are odd in the distance to the
+  plane, and ν_t is even.
+- P6. Well-posedness if τ̂ were taken from the solution itself.
+- P7. Marginal stability or an extremum principle (Malkus type): can it fix a number inside this algebraic form?
+- P8. If none fixes it: the measured quantity that p is equivalent to (the missing input).
+
+**q (radius-ratio exponent, (r/R)^q; pipe: r/R = 1 − η = τ̂).**
+- Q1. The exact pipe momentum balance against the channel's: what a local rule can and cannot distinguish.
+- Q2. Regularity at the pipe axis (as P5).
+- Q3. The momentum flux through the coordinate surface, rτ, in place of τ (q = p). SEEN (R02).
+- Q4. Attached-eddy geometry in a pipe: the azimuthal convergence of the wall-normal wedge that an eddy of height y
+  occupies.
+- Q5. The round jet's (ξ/Y)^q use: regularity at the jet axis.
+- Q6. If none fixes it: the missing input.
+
+**c (edge Y = c × the 1%-velocity point; BL, jets, wake, mixing layer).**
+- C1. The edge as the point where the turbulent stress and its gradient vanish together: Y equal to the front of the
+  model's own solution.
+- C2. Consistency of the length's zero with that front, as an inequality if C1 cannot hold as an equality.
+- C3. Exact integral constraints (momentum integral of the BL; momentum flux of the jet; drag of the wake).
+- C4. Self-similarity of jets and wakes.
+- C5. Inner–outer matching in the boundary layer.
+- C6. Dependence on the 1% convention: c and the threshold as one constant; a threshold-free definition.
+- C7. The measured outer edge of intermittency (a measured input; inadmissible as a derivation; recorded only).
+- C8. If none fixes it: the missing input.
+
+**κ.** K1 overlap matching (Millikan); K2 log-layer energy balance with the Kolmogorov constant; K3 missing input.
+
+**A.** A1 the wall asymptotics R7; A2 matching the damped sublayer to the log layer (B as a function of A, κ);
+A3 marginal stability of the viscous sublayer; A4 missing input.
