@@ -16,7 +16,7 @@ checkpoint from anyone else.
   `_head.json`). It does not re-solve the jobs, so this step reproduces the comparison, not the dumps.
 - Step 2: the run used `tools/run_resumable.sh`, not `verify_logs.py`, because the container restarted several times
   during the run. Setup: a fresh detached worktree of 2c0a897, which contained no `turbmom_r115_rescore.ckpt/`, started
-  with no checkpoint. The run took eight launches: one fresh, then seven resumes from its own checkpoint. The script's
+  with no checkpoint. The run took five launches: one fresh, then four resumes from its own checkpoint. The script's
   stdout went to a separate file that each launch truncated, so the final launch's stdout is the complete log. That
   file was compared with the committed `validation/turbmom_r115_rescore.log` using `verify_logs.norm`/`differing`
   (388 vs 388 lines, 0 differ beyond tolerance) and with `cmp` (byte-identical). The regenerated
