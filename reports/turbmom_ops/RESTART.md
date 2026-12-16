@@ -1,5 +1,17 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+**2026-12-16 04:00 UTC: usage limit reached; state for the resume.** Main is at 8995332 plus this note. Every
+helper was told to commit and push; long runs stay under `tools/run_resumable.sh`. Branches to pick up, each with the
+checkpoint check before a merge:
+- `claude/avenue-ladder` (test ladder with baselines): merge, then the pilot on the Principle and the two baselines;
+- `claude/registry-judge-fixes` (judge fixes 1-4 to the constants registry): merge, then the judge re-audits the
+  registry and the error-size score v1 (merged at 8995332) together;
+- `claude/d77-derive-constants` (D77 rev 1 after the judge's SOUND WITH LIMITS; selection conditions committed at
+  72f8c98): back to the judge in DERIVATION mode, then the ledger wording from the report;
+- `claude/r116-band-edge` (R116, 534 runs): when final, merge, AUDIT, replay, owner notice, second-opinion prompt;
+- `claude/sep-yardstick` and `claude/sep-yardstick-a2` (R114 last cell): then the table, AUDIT, wire into the bar.
+Owner's side: three papers for the (r/R)^q novelty rating; delete two old remote branches.
+
 **2026-12-16 03:55 UTC: judge audit of the new instruments** ([report](judge/error_size_and_registry_audit.md)): error-size
 score UPHELD WITH LIMITS (no ranking by median; rows without a value bias it; wall and boundary-layer bands are
 tolerances); constants registry NOT UPHELD as described (scope, value matching, formal derived check, structural
