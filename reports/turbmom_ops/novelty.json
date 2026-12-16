@@ -1119,6 +1119,22 @@
    "read_in_full": 3,
    "nearest": "Wilcox 1992 (exact k ~ y^2 limit, R_omega fitted to B = 5.0); Speziale, Abid & Anderson 1992 (exact viscous cross-diffusion, damping fitted); Gioia et al. 2010 (B = -1.15 with no dissipative range)",
    "difference": "B from a closure whose every near-wall coefficient is an exact limit or set by the flow, with no damping constant; nearest work not excluded"
+  },
+  {
+   "date": "2026-12-16",
+   "commit": "7aaa8b8",
+   "report": "reports/turbmom_ops/prior_art_reports/core_mixing_before.md",
+   "stage": "before",
+   "second_check": null,
+   "item": "D80",
+   "kind": "derivation",
+   "title": "Core mixing from the governing equations, required to give Couette more and channel less than a local closure",
+   "rating": "N2",
+   "confidence": "low",
+   "depth": "shallow",
+   "read_in_full": 1,
+   "nearest": "Sherikar & Disimile 2020 (Couette Cf -6 to -8% for k-epsilon, k-omega, SST); Lee & Moser 2018 and Spalart et al. 2014 (rolls carry the missing core stress); Song & Karniadakis 2018 (one fractional order, fitted)",
+   "difference": "no published derivation found that must reproduce both signs with no fitted number; no Couette non-local kernel found"
   }
  ],
  "owed": [
