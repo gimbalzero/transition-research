@@ -10064,7 +10064,7 @@ Principle's outer length (D73 audit). It is a **report-only diagnostic** on seen
 
 No rule is changed; the oracle and the baselines are options, off by default. Ledger #94 (R1 against R4) is planned.
 
-## D75 (2026-12-16). R1 against R4 for the D73 outer excess: a null control (DR1), an estimator test (DR3) and literature baselines, from the discriminator DESIGN (3ea29d3). Paper first. Status: revision 1 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `judge/D75_derivation.md`): narrowed to one test, R1 against R4h, on held-out Gungor/Maciel DNS (§6); DR1 and DR3 DROPPED; the baselines rebuilt on a read source. Nothing downloaded, nothing run. Research session `claude/principle-jets-derivation`.
+## D75 (2026-12-16). R1 against R4 for the D73 outer excess: a null control (DR1), an estimator test (DR3) and literature baselines, from the discriminator DESIGN (3ea29d3). Paper first. Status: CLOSED (2026-12-16) as **NOT TESTABLE with available data** (§7), after judge DERIVATION report 2 (UNSOUND, `judge/D75_derivation_rev1.md`); two failed designs in a row on R1 against R4h; ledger #94 OPEN. Nothing downloaded, nothing run. Earlier: revision 1 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `judge/D75_derivation.md`): narrowed to one test, R1 against R4h, on Gungor/Maciel DNS (§6). Research session `claude/principle-jets-derivation`.
 
 ### 1. Starting point (design, stored verbatim at `discriminator/D73_R1R4_design.md`) [§1–§5: SUPERSEDED by §6, kept for the record]
 
@@ -10331,3 +10331,44 @@ history (R4h). It is tested on two held-out Gungor/Maciel pairs. This is an assu
 The earlier claim "is APG physics, not a Coleman artefact" is withdrawn.
 
 **F10.** D74 F10 is answered: the status lines above label the result an assumption test, never evidence.
+
+### 7. Closure: R1 against R4h is NOT TESTABLE with the data available (judge report 2; coordinator decision)
+
+Two designs in a row (D74, D75 rev 1) have failed to separate R1 (local β, Re_τ) from R4h (upstream history). On the
+coordinator's decision the question is closed in writing, not patched again.
+
+**Why** (judge report 2, findings 1–4):
+1. **The held-out data are partly exposed.**
+   - The Gungor/Maciel documentation PDF, read for §6, contains figures of the inner- and outer-scaled mean velocities
+     and the Reynolds stresses at exactly the stations S1–S8. It also says the stations were selected by shape factor.
+   - The research agent's report quoted in §6.1 was not committed, and §6 had no SEEN list.
+   - **Declared exposure:** Gungor/Maciel DNS16/22/23 are partly exposed through the documentation (the tables of H,
+     C_f, Re_τ, Re_θ and β per station, and profile figures). They are not clean held-out data for any Q-type test.
+2. **The tables predict the sign of the outcome.**
+   - In both pairs, station b has the larger H and the larger U_e⁺ (about +13%).
+   - The SEEN Q–H tracking (Rkein) and the plus-scaling artefact (A2) both expect ΔQ > 0, which is "R4h-consistent",
+     independently of history.
+3. **The R1 interval left out β.** On the SEEN Case B, dQ/dβ is about −0.34 near β 22–40 (the judge's estimate). That
+   pushes P1 toward "anti-history" and P3 toward R4h without any history effect.
+4. **The band is not derivable.**
+   - The R1 Re-slope is one SEEN cross-flow difference, which R4h and R5 would also produce.
+   - The R4h sign came from a Re-confounded Rkein contrast.
+   - And the test was one-sided: a result inside the R1 interval would only bound a history effect, not refute R4h.
+
+**What stands:**
+- D73's H1 on Coleman Case B (an assumption test, with its limits).
+- The D73 Phase A diagnostic.
+- The frozen-stress identities E1–E3.
+
+**What does not:**
+- any statement on whether the middle/outer excess is local or history-dependent;
+- any baseline comparison (none was run).
+
+**Ledger #94: OPEN, not testable with the data available.** A decisive test would need held-out APG profiles whose
+H, U_e⁺ and β do not themselves predict the sign of ΔQ, at matched local parameters and differing history, with
+stated statistical uncertainty. No such set is known to be openly available (Pozuelo 2022 is not open; Gungor/Maciel
+are now partly exposed).
+
+**The diagnosis track stops here** (coordinator decision). The next step is a rule, not a mechanism label: an outer
+length derived from the momentum balance under APG, with no fitted β function. It will be on paper only, after a
+prior-art BEFORE check.
