@@ -9933,3 +9933,9 @@ length too long (R1) or frozen stress the wrong outer reference (R4); the two st
 
 **Ledger #93:** H1 supported on Case B (sign class, assumption test, one layer). R1 and R4 remain unseparated. R4
 needs a march (D73b).
+
+**Disclosed deviation (2026-12-16, after the run).**
+- The two-dataset u_match rule in §11.1 (2866ec32) was a band rule added after the judge's rev 3 verdict. Phase B
+  (71846e00) ran before that rule was re-judged; the coordinator's hold crossed with the run.
+- The rule did not fire at any resolved station: only the DNS covers Re_τ 288–393, and u_DL is 0 in the log.
+- Nothing has been re-run or changed.
