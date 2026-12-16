@@ -5,6 +5,8 @@ Newest first. Each entry answers the five questions and ends in one recommendati
 
 ## 2026-12-16, about 08:50 UTC (fourteenth entry; the stop rule of goal.md applies)
 
+**Owner reply, 2026-12-16 about 13:00 UTC (supersedes the recommendation below):** measured wall inputs are not accepted. Every number is derived or set by the flow. The search continues on that strict reading (see RESTART.md, 13:30 UTC note).
+
 1. **Movement.** None. The bar for "one rule, no fitted constants" reads 0%: no candidate exists. The fitted
    references are unchanged (Principle 32.6% with 6 fitted constants, k-ω 36.9%, S-A 32.7%); Result 116 is still
    running, and Result 114 (separated yardstick, both standard models 0 of 5 with flagged runs) awaits its audit.
