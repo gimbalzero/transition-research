@@ -1,4 +1,5 @@
-"""D72 T72' (frozen: reports/turbmom_derivations.md D72 §7.1-7.7; freeze 9728d3fc). Held-out a-priori test, data only,
+"""D72 T72' (frozen: reports/turbmom_derivations.md D72 §7.1-7.7, freeze 9728d3fc; P72c re-frozen §7.9 at 1aa8ba0d+:
+|X_in,72 - X_in,P| <= 0.01 points on every ZPG reference profile). Held-out a-priori test, data only,
 no solver: the inner frozen-stress drag proxy (y+ <= 100) of the Principle's length and of the D72 rule
 
     l = kappa D max( L_P , 1[y <= y_s and tau > 1] y sqrt(tau) ),   y_s = 0.15 delta [1 + (beta/6.2)^4]^(-1/4)
@@ -80,16 +81,16 @@ for k in range(len(cs)):
     r = with_num(pr["y_plus"], pr["U_plus"], pr["uv_plus"], float(np.max(pr["U_plus"])), float(cs["Re_tau"][k]), 0.0, 0.0,
                  pr["dUdy_plus"])
     ZPG.append(dict(src="LES", Ret=float(cs["Re_tau"][k]), Reth=float(cs["Re_theta"][k]), r=r))
-print("ZPG reference (Principle proxy X_in,P; P72c: X_in,72 == X_in,P bit for bit)")
+print("ZPG reference (Principle proxy X_in,P; P72c re-frozen: |X_in,72 - X_in,P| <= 0.01 points)")
 p72c = True
 for z in ZPG:
-    same = z["r"]["72"] == z["r"]["P"]
+    dx = abs(z["r"]["72"] - z["r"]["P"]); same = dx <= 0.01
     p72c &= same
     print(f"  {z['src']} Re_tau {z['Ret']:6.0f} Re_theta {z['Reth']:6.0f}: X_in,P {z['r']['P']:+6.2f} (u_num {z['r']['un']['P']:.2f})  "
-          f"X_in,72 {'==' if same else '!='} X_in,P  tau>1 below y_s: {z['r']['tau_gt1_below_ys']}")
+          f"|X_in,72 - X_in,P| {dx:.1e} {'ok' if same else 'FAIL'}  tau>1 below y_s: {z['r']['tau_gt1_below_ys']}")
 print(f"P72c: {'PASS' if p72c else 'FAIL'}")
 if not p72c:
-    print("P72c failed: stop, fix and re-freeze (D72 §7.6).")
+    print("P72c failed: stop (D72 §7.9).")
     sys.exit(0)
 
 

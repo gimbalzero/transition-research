@@ -9315,3 +9315,18 @@ Options are:
   - The switch at τ̂ = 1 (judge report 2, finding 1) is a closure row (§7.6), not an exact property. It is now
     exercised by measured noise: on ZPG profiles the D72 branch can act where τ⁺ exceeds 1 by round-off.
 - Everything else of §7.3–7.7 is unchanged.
+
+#### 7.10 T72′ run with the re-frozen P72c: P72c FAILS again; stopped. Correction of §7.8.
+
+**Run.** `validation/turbmom_d72_t72.py` and `.log`, freeze f3733f3d. 20 of the 21 ZPG profiles meet
+|ΔX_in| ≤ 0.01. The Eitel-Amor LES at Re_τ 2118 (Re_θ 7001) gives |ΔX_in| = 0.035 points, so **P72c FAILS** and the
+script stopped. No held-out number was computed.
+
+**Correction of §7.8 and of my message to the coordinator.** "X_in differences at most 2e-4 points" was based on a
+diagnostic of the DNS profiles only. On the LES profile at Re_τ 2118, τ⁺ exceeds 1 by 1.65e-5 at y⁺ ≈ 6.2.
+- At that height the switch replaces H(y, Y − y) by y√τ̂, and the length jumps by 1/(1 − η) (the closure row of §7.6).
+- That gives 0.035 points.
+- The 0.01 tolerance was set on the wrong number (2e-4), which I supplied.
+
+This shows judge finding 1's switch acting on measurement noise at a size comparable to the numerical u_num of other
+stations. A further decision is needed; nothing is changed here.
