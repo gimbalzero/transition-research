@@ -923,3 +923,38 @@ Also in Drive (hyptran subfolder): Chou 2018, Duan 2018, Duan 2019, Hildebrand 2
 | KimKwonSong2004 | Kim, S. D., Kwon, C. O. & Song, D. J. (2004). Comparison of turbulence models in shock-wave/boundary-layer interaction. KSME Int. J. 18(1), 153-166 | KoreaScience JAKO200411922172167 | in Drive (owner upload 2026-12-15); not yet used | Drive |
 | PomeauLeBerre2021a | Pomeau, Y. & Le Berre, M. (2021). Turbulent plane Poiseuille flow. Eur. Phys. J. Plus 136, 1114 | 10.1140/epjp/s13360-021-02118-z; arXiv:2105.07218 | prior_art (Principle after R115, recheck): v1 read in full; Dirichlet Green's-function kernel, diagonal = (h/2-z)(h/2+z)/h; channel only | open (upload) |
 | PomeauLeBerre2021b | Pomeau, Y. & Le Berre, M. (2021). Turbulence in a wedge: the case of the mixing layer. Phys. Rev. Fluids 6, 074603 | 10.1103/PhysRevFluids.6.074603; arXiv:2012.12057 | prior_art (Principle after R115, recheck): read in full; nonlocal vorticity-kernel stress, free-space kernel, no mixing length, no edge distance | open (upload) |
+
+## Novelty audit of the Principle (added 2026-12-16, branch claude/novelty-audit)
+
+These sources are used in `prior_art_reports/novelty_audit_principle.md`. Sources already registered above and used
+again there: Rudy1973, Launder1973, Griffin2020, Xu2026, Bi2026, Nikuradse1933, She2017, Galbraith1977, BaldwinRose1975,
+Labarre2025, Sun2023, PomeauLeBerre2021a/b, MellorYamada1982, Bougeault1989, Cebeci1974.
+
+| Key | Full citation | DOI or URL | Used for | PDF |
+|---|---|---|---|---|
+| LenderinkHoltslag2004 | Lenderink, G. & Holtslag, A. A. M. (2004). An updated length-scale formulation for turbulent mixing in clear and cloudy boundary layers. Q. J. R. Meteorol. Soc. 130, 3405–3427 | 10.1256/qj.03.117; author copy (KNMI publications) | novelty audit rows 1, 2a (eqs. 6–8 read) | ? |
+| Rubesin1976 | Rubesin, M. W. (1976). A one-equation model of turbulence for use with the compressible Navier-Stokes equations. NASA TM X-73128 | https://ntrs.nasa.gov/citations/19760018059 | novelty audit rows 2a, 3 (Glushko length scale, eq. 11); read | open URL |
+| Glushko1965 | Glushko, G. S. (1965). Turbulent boundary layer on a flat plate in an incompressible fluid. Izv. Akad. Nauk SSSR, Mekh. no. 4, 13–23 (title as cited by Rubesin; details?) | doi? | novelty audit rows 2a, 3; secondary via Rubesin 1976 | wanted |
+| JulienKaysMoffat1969 | Julien, H. L., Kays, W. M. & Moffat, R. J. (1969). The turbulent boundary layer on a porous plate: experimental study of the effects of a favorable pressure gradient. Stanford HMT-4, NASA CR-104140 | https://ntrs.nasa.gov/citations/19690025573 | novelty audit row 4 (eq. V-5, local-stress damping) | open URL |
+| ThielbahrKaysMoffat1969 | Thielbahr, W. H., Kays, W. M. & Moffat, R. J. (1969). The turbulent boundary layer: experimental heat transfer with blowing, suction, and favorable pressure gradient. Stanford HMT-5, NASA CR-104141 | https://ntrs.nasa.gov/citations/19690025609 | novelty audit row 4 | open URL |
+| HerringMellor1972 | Herring, H. J. & Mellor, G. L. (1972). Computer program for calculating laminar and turbulent boundary layer development in compressible flow. NASA CR-2068 | https://ntrs.nasa.gov/citations/19720018579 | novelty audit rows 4, 8 | open URL |
+| CrawfordKays1976 | Crawford, M. E. & Kays, W. M. (1976). STAN5: a program for numerical computation of two-dimensional internal and external boundary layer flows. NASA CR-2742 | https://ntrs.nasa.gov/citations/19770009347 | novelty audit row 4 (damping uses tau_w) | open URL |
+| KingJohnson1985 | King, L. S. & Johnson, D. A. (1985). NASA TM-86830 (Johnson-King model; title details?) | https://ntrs.nasa.gov/citations/19860005777 | novelty audit row 4 | open URL |
+| Absi2021 | Absi, R. (2021). Reinvestigating the parabolic-shaped eddy viscosity profile for free surface flows. Hydrology 8(3), 126 | 10.3390/hydrology8030126 | novelty audit rows 5, 6a; read | open URL |
+| Bi2026b | Bi, W. (2026). arXiv:2612.06983 (stress-weighted mixing length; title details?) | https://arxiv.org/abs/2612.06983 | novelty audit row 5; section read | open URL |
+| Rowe1973 | Rowe, D. S. (1973). Measurement of turbulent velocity, intensity and scale in rod bundle flow channels. BNWL-1736, Battelle PNL | https://digital.library.unt.edu/ark:/67531/metadc1031879/ | novelty audit row 6b (Buleev scale, eq. 2.50) | open URL |
+| Buleev1963 | Buleev, N. I. (1963). AERE-Trans 957 (details?) | doi? | novelty audit row 6b; secondary via Rowe 1973 | wanted |
+| Prandtl1925 | Prandtl, L. (1925). Bericht über Untersuchungen zur ausgebildeten Turbulenz. ZAMM 5, 136–139; English: NACA TM-1231 (1949) | https://ntrs.nasa.gov/citations/20050029454 | novelty audit row 7 | open URL |
+| Wilcox1979 | Wilcox, D. C. (1979). Recent improvements to the spinning body version of the EDDYBL computer program. DCW-R-24-01 (NASA NAS2-10343) | https://ntrs.nasa.gov/citations/19800011170 | novelty audit row 7 (eq. 41) | open URL |
+| PatelNakayamaDamian1974 | Patel, V. C., Nakayama, A. & Damian, R. (1974). Measurements in the thick axisymmetric turbulent boundary layer near the tail of a body of revolution. J. Fluid Mech. 63, 345–367 | https://hdl.handle.net/20.500.14094/90001184 | novelty audit row 7; read | open URL |
+| Tsai2025 | Tsai, P.-Y., Schmidt, H. & Klein, M. (2025). ODT of annular pipe flow, Part 1. arXiv:2508.09737 (title details?) | https://arxiv.org/abs/2508.09737 | novelty audit row 7 | open URL |
+| BoersmaBreugem2011 | Boersma, B. J. & Breugem, W.-P. (2011). Numerical simulation of turbulent flow in concentric annuli. Flow Turb. Combust. 86, 113–127 | 10.1007/s10494-010-9295-y | novelty audit row 7 (PENDING) | wanted |
+| Patel1973 | Patel, V. C. (1973). A unified view of the law of the wall using mixing-length theory. Aeronaut. Q. 24(1), 55–70 | doi? | novelty audit row 7 (PENDING) | wanted |
+| Cebeci1970 | Cebeci, T. (1970). Laminar and turbulent incompressible boundary layers on slender bodies of revolution in axial flow. J. Basic Eng. 92, 545 | doi? | novelty audit row 7 (PENDING) | wanted |
+| PatankarSpalding1967 | Patankar, S. V. & Spalding, D. B. (1967). A calculation procedure for heat transfer by forced convection through two-dimensional uniform-property turbulent boundary layers on smooth impermeable walls. Int. J. Heat Mass Transfer 10, 1389 (title details?) | 10.1016/0017-9310(67)90029-X | novelty audit row 4; secondary via Thielbahr 1969 | wanted |
+| Rotta1964 | Rotta, J. C. (1964/66). DLR-FB 64-65 (details?) | doi? | novelty audit row 4; secondary via Julien et al. 1969 | wanted |
+| Pleim2007 | Pleim, J. E. (2007). A combined local and nonlocal closure model for the atmospheric boundary layer. Part I. J. Appl. Meteor. Climatol. 46, 1383–1395 | 10.1175/JAM2539.1 | novelty audit row 2a (K-profile vanishing at h); section read | ? |
+| Berntsen2004 | Berntsen, J. (2004). Users guide for a modesplit sigma-coordinate numerical ocean model, v4.1. Univ. Bergen | https://csdms.colorado.edu/w/images/USERS_GUIDE_for_a_modesplit_sigma-coordinate_numerical_ocean_model.pdf | novelty audit row 1 (MY wall-proximity L) | open URL |
+| HoltslagMoeng1991 | Holtslag, A. A. M. & Moeng, C.-H. (1991). J. Atmos. Sci. 48, 1690 (details?) | doi? | novelty audit row 2a; named by Lenderink & Holtslag; not read | wanted |
+| TroenMahrt1986 | Troen, I. & Mahrt, L. (1986). Boundary-Layer Meteorol. 37, 129 | 10.1007/BF00122760 | novelty audit row 2a; snippet only | wanted |
+| NgSpalding1972 | Ng, K. H. & Spalding, D. B. (1972). Phys. Fluids 15, 20 | 10.1063/1.1693747 | novelty audit row 2b (unchecked lead) | wanted |
