@@ -12181,7 +12181,7 @@ puts both rows inside ±3%.
   standard closures, and §1's limits and reading are marked as superseded.
 
 
-## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 freezes K2a (linear roll test, with Boussinesq and QCR controls) before any code; judge pass owed before it runs.
+## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-freezes it with all nine fixes; judge pass owed before code is written.
 
 ### §0. Idea, exact inputs, the one link, and kill test K1 (committed before evaluation)
 
@@ -12402,3 +12402,116 @@ nothing is predicted.
 
 **What K2a may not claim.** Anything about drag. Subcritical rolls are not excluded by a linear KILL. A rule built
 on such a KILL would need its own seeded nonlinear test; this is recorded as the limit of the KILL.
+
+### §4. Revision 2: K2a re-frozen (judge DERIVATION report 2, UNSOUND, `judge/D81_derivation_rev1.md`; all nine fixes). §3 is superseded where this section differs. No code for K2a exists at this commit.
+
+**Conventions (fix 8).**
+- A_ij = ∂U_i/∂x_j, S = (A + Aᵀ)/2, W = (A − Aᵀ)/2.
+- The scalar shear is written dU/dy, never S.
+- Coordinates: x streamwise, y wall-normal, z spanwise.
+- Wall units throughout: ν = 1, u_τ = 1, half-gap or half-height h = Re_τ.
+- Growth rates λ are quoted in u_τ/h.
+
+**Wording (fix 9).**
+- §2's "exact algebraic form" is renamed "substituted form": it is exact only given A1–A5.
+- A4's expected failure: wherever the turbulence is not near equilibrium (P/ε far from 1), the RDT time and 1/ω
+  are not related as assumed.
+- "No period is chosen" is withdrawn. The fastest-growth selection rule is itself chosen, and is registered.
+- The draft registry is `reports/turbmom_ops/constants/drafts/d81_rdt_rolls.json`: exact 4, chosen 10, fitted 0 in
+  the candidate.
+- The Baumert numbers are labelled chosen. Under the owner ruling of 2026-12-16 23:45 UTC (goal.md, "Taken from
+  published theory") they may be used once their derivation is checked and no other route is available. That
+  prior-art check is in progress and is owed before any claim beyond screen grade.
+
+**Equations (fixes 3, 8).** Steady and perturbed fields are streamwise-invariant (∂/∂x = 0). The cross-plane
+velocity comes from a stream function ψ: v = ∂ψ/∂z, w = −∂ψ/∂y. Pressure is eliminated through the streamwise
+vorticity Ω = ∂w/∂y − ∂v/∂z = −∇²ψ.
+- Momentum, written as F_i = −(V·∇)U_i + ∇²U_i − ∂_j R_ij + G δ_i1, where G = 1/Re_τ for the channel and 0 for
+  Couette.
+  - u equation: ∂u/∂t = F_1.
+  - vorticity equation: ∂Ω/∂t = ∂F_3/∂y − ∂F_2/∂z. The curl removes the isotropic part of R and the pressure.
+- k equation: ∂k/∂t = −V·∇k + P − β* k ω + ∇·((1 + σ* ν_t)∇k).
+- ω equation: ∂ω/∂t = −V·∇ω + α (ω/k) P − β ω² + ∇·((1 + σ ν_t)∇ω).
+- σ_d = 0, ν_t = k/ω, α = ½, β = β* = 1/π², σ = σ* = 1.
+- **Production (fix 3): P = −R_ij A_ij with the full stress R of each model, for D81, C0 and C1 alike** (reading
+  B). In 1D it reduces to −R12 dU/dy for all three, so the base is the same.
+- **Stresses:**
+  - D81: R = 2k(b + I/3), with b = −(1/ω) S − (75/28)(S·S)*/ω² − (15/8)(S·W − W·S)/ω².
+  - C0: b = −(1/ω) S.
+  - C1 (Spalart 2000 QCR, c_cr1 = 0.3, no c_cr2): τ = −2ν_t S (deviatoric Boussinesq), then
+    τ_QCR = τ − c_cr1 (O·τ − τ·O), with O = 2W/√(A_mn A_mn), and R = τ_QCR + (2/3) k I.
+  - In 1D all three give R12 = −ν_t dU/dy exactly (judge report 2, finding 6).
+  - C1's roll evidence is for an S-A host (Coleman et al. 2014), not for k-ω; this is disclosed.
+- **Realizability (fix 4): no clipping or limiter is applied to b, in any model.** The base is exact only on this
+  condition. Points of the base with (15/4)(dU/dy)/ω > 2.010 are reported as a reading.
+
+**Domain and boundaries (fixes 2, 7).**
+- Full gap 0 ≤ y ≤ 2h. No centreline condition is imposed on perturbations.
+- Base on the full gap: the half-domain komega state is mirrored.
+  - Couette: k and ω symmetric about y = h; U(2h − y) = 2U_c − U(y); walls at U = 0 and U = 2U_c.
+  - Channel: all symmetric.
+- At each wall:
+  - u′ = 0, k′ = 0;
+  - ω′ = 0 at the wall node and the first node off it (where the base fixes ω = 6/(β y1²));
+  - ψ′ = 0 and ∂ψ′/∂y = 0 (one-sided second-order).
+
+**Grids (fix 1).**
+- Half-domain grids: `rans1d.grid(Re_τ, n, yp_first)`, the geometric grid of D80, with (n, y1⁺) = (150, 0.2)
+  (grid G1) and (300, 0.1) (grid G2).
+- Each is mirrored to the full gap, giving 301 and 601 nodes.
+- The base is solved by `komega.solve(geometry, Re_τ, model="2006", yp=grid)` with the override
+  `W06 = dict(a=0.5, b=1/π², bs=1/π², s=1, ss=1, sd=0)`.
+- It is then re-converged on the full gap with the K2a discrete residual itself (Newton, max residual < 10⁻¹⁰),
+  so that the linearisation is about an exact discrete steady state.
+- Check: the base drag of the re-converged state is within 1% of komega's on each grid, and G1 and G2 agree within
+  2%. Otherwise stop.
+
+**Discretisation and operator (fix 5).**
+- y: second-order three-point finite differences on the non-uniform grid. Conservative form for the diffusion
+  terms, with face values from the arithmetic mean of the node values.
+- z: a periodic grid of 8 points over one wavelength 2π/β, with Fourier spectral derivatives.
+- Linear operator for wavenumber β:
+  - perturb the z-invariant base with ε q_j cos(βz) for each unknown j (u, ψ, k, ω at each interior node);
+  - evaluate the residual;
+  - take central differences in ε;
+  - project onto e^{iβz}.
+  - This gives the complex matrix L(β); the mass matrix B is the identity for u, k, ω and −∇²_β for ψ.
+- ε_j = 10⁻⁶ × (1 + max |base field|).
+- Jacobian check: with ε_j/2 the rightmost eigenvalue agrees within 10⁻⁶ relative. Otherwise stop.
+- Eigenproblem: L q = λ B q, dense (scipy.linalg.eig).
+  - Boundary rows have zero mass and give infinite eigenvalues.
+  - Filter: keep finite λ with |λ| < 10⁴.
+  - The reported growth is max Re λ over the kept set.
+- β: 40 points, log-spaced in βh ∈ [0.3, 30]. The maximum over the scan is refined by golden-section search in
+  log β to 10⁻³ relative.
+
+**Classification per model and flow (fixes 6, 7).** Let g = max Re λ at the refined peak and β_p the peak.
+- **GROWS:**
+  - g > 10⁻³ on both grids;
+  - G1 and G2 agree within 2% in g and in β_p h;
+  - β_p h lies in [0.4, 25], an interior peak.
+- **DECAYS:** g ≤ 10⁻³ on both grids.
+- **UNRESOLVED:** anything else. That covers growth that differs by more than 2% between grids, a growth rate rising
+  with refinement, and a peak at the scan ends.
+- For an UNRESOLVED case: one escalation, grid G3 = (600, 0.05), compared with G2 under the same rules. If still
+  UNRESOLVED, it stays UNRESOLVED.
+
+**Decision rule, Couette Re_τ 500 (frozen).**
+1. C0 not DECAYS → STOP. The code or the problem is wrong, and nothing about D81 is read.
+2. C1 GROWS and D81 DECAYS → **KILL** (judged-negative candidate). A linear KILL does not exclude subcritical rolls;
+   that limit is recorded with it.
+3. C1 GROWS and D81 GROWS → **SURVIVES** to K2b. D81's β_p h (two-grid agreement within 2%) is frozen into K2b as
+   that run's period.
+4. C1 GROWS and D81 UNRESOLVED → no verdict. K2b must be a seeded nonlinear test, carrying the kill of item 5.
+5. C1 DECAYS or UNRESOLVED → K2a is **UNINFORMATIVE** about the comparison. K2b must then be seeded and nonlinear, and
+   it carries this kill, frozen now: if the seeded C1 sustains rolls and the seeded D81 does not, D81 is KILLED. If
+   D81 GROWS here, D81's β_p h goes into K2b as its period, but no claim that D81 beats QCR follows.
+
+**Channel Re_τ 2000.** Classified the same way and reported, with no criterion.
+
+**Readings after the decision, no criterion:**
+- the selected Couette λ_z/h, against the roll spacing in Couette DNS literature;
+- the realizability map of the base;
+- the eigenvector shape (the share of streak u′ against roll ψ′).
+
+**SEEN.** As §3. The base states are those of D80 and fact 62, and no roll computation exists in this repository.

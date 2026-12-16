@@ -1026,3 +1026,5 @@ CLOSED with its K2 test VOID: no intercept computed, not evidence either way; th
 (`prior_art_reports/d79_before_and_charter3_kill_test.md`). The fourteenth strategy review records that goal.md's
 stop rule is met and recommends: keep the goal, work next on "zero fitted, wall inputs measured", and screen the
 Principle with every fitted number removed on the wall step. Still in flight: R116, R114's final commit and audit.
+
+- 2026-12-16 23:45 UTC (owner ruling): numbers from published theory, derived from its premises, may be used (labelled chosen) once their derivation is checked and no other way is available; the theory stays questionable unless extremely fundamental (goal.md). D81 (RDT rolls): K1 survived; §2 tensor form −4/15, −4/21, −2/15, 0; K2a freeze judged UNSOUND (judge/D81_derivation_rev1.md), revision §4 in progress; owed: a prior-art check of the Baumert derivation of α = ½, β = 1/π², σ = 1.
