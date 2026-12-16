@@ -61,3 +61,35 @@ def test_reproduces_the_current_reading_and_files_are_current():
     assert all(c["z"] == 0.0 for c in cells if c["passed"] and c["z"] is not None)
     r = subprocess.run([sys.executable, str(ROOT / "tools/error_size.py"), "--check"], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_verified_matches_whole_names_only():
+    led = ("| x | turbmom_scorecard_k_r61 | PASS | d |\n"
+           "| y | turbmom_r113_rescore | FAIL | d |\n"
+           "| R106 (audit) | no law | PASS as an audit: all 11 logs OK (R0, verdict) |\n")
+    assert not E.verified("turbmom_scorecard_k", led)             # the _r61 row does not count
+    assert not E.verified("turbmom_r113_rescore", led)            # not PASS
+    assert E.verified("verdict", led, "R106 (")
+    assert E.verified("turbmom_scorecard_k", led + "| z | turbmom_scorecard_k; tests 20 passed | PASS | d |\n")
+
+
+def test_penalised_quantile_and_band_kinds():
+    assert E.quantile([0.0, float("inf")], 0.75) == float("inf")
+    assert E.quantile([0.0, 0.0, 0.0, float("inf")], 0.5) == 0.0
+    assert E.band_kind("DNS (±3%)") == "tolerance"
+    assert E.band_kind("0.100-0.110") == "measured range"
+    assert E.band_kind("Re_tau 148") == "not printed"
+
+
+def test_three_statistics_and_counts():
+    spec, cells = E.build()
+    st = E.stats(spec, cells)
+    for col, s in st.items():
+        o = s["overall"]
+        assert o["n_value"] + o["n_none"] == 76
+        assert o["dropped"]["n_rows"] == o["n_value"]
+        assert o["shared"]["n_rows"] <= o["n_value"]
+        assert o["penalised"]["n_inf"] == sum(1 for c in cells if c["model"] == col and c["z"] is None
+                                              and c["family"] != "sep" and c["reason"] in E.PENALISED)
+    assert spec["fitted_constants"]["Principle"] == 6
+    assert "the Principle 6" in E.OUT_MD.read_text()
