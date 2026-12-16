@@ -1,24 +1,50 @@
 ZPG reference (Principle proxy X_in,P; P72c re-frozen: |X_in,72 - X_in,P| <= 0.01 points)
-  DNS Re_tau    252 Re_theta    677: X_in,P  -6.24 (u_num 0.03)  |X_in,72 - X_in,P| 7.5e-07 ok  tau>1 below y_s: True
-  DNS Re_tau    360 Re_theta   1007: X_in,P  -6.46 (u_num 0.01)  |X_in,72 - X_in,P| 8.3e-14 ok  tau>1 below y_s: True
+  DNS Re_tau    252 Re_theta    677: X_in,P  -6.24 (u_num 0.03)  |X_in,72 - X_in,P| 1.4e-10 ok  tau>1 below y_s: True
+  DNS Re_tau    360 Re_theta   1007: X_in,P  -6.46 (u_num 0.01)  |X_in,72 - X_in,P| 0.0e+00 ok  tau>1 below y_s: True
   DNS Re_tau    493 Re_theta   1421: X_in,P  -5.63 (u_num 0.12)  |X_in,72 - X_in,P| 0.0e+00 ok  tau>1 below y_s: False
   DNS Re_tau    671 Re_theta   2001: X_in,P  -4.56 (u_num 0.11)  |X_in,72 - X_in,P| 0.0e+00 ok  tau>1 below y_s: False
-  DNS Re_tau    831 Re_theta   2537: X_in,P  -4.11 (u_num 0.00)  |X_in,72 - X_in,P| 1.5e-04 ok  tau>1 below y_s: True
-  DNS Re_tau    975 Re_theta   3032: X_in,P  -3.64 (u_num 0.00)  |X_in,72 - X_in,P| 5.7e-07 ok  tau>1 below y_s: True
-  DNS Re_tau   1043 Re_theta   3274: X_in,P  -3.37 (u_num 0.00)  |X_in,72 - X_in,P| 4.1e-08 ok  tau>1 below y_s: True
-  DNS Re_tau   1146 Re_theta   3626: X_in,P  -3.27 (u_num 0.10)  |X_in,72 - X_in,P| 3.3e-08 ok  tau>1 below y_s: True
+  DNS Re_tau    831 Re_theta   2537: X_in,P  -4.11 (u_num 0.00)  |X_in,72 - X_in,P| 5.0e-08 ok  tau>1 below y_s: True
+  DNS Re_tau    975 Re_theta   3032: X_in,P  -3.64 (u_num 0.00)  |X_in,72 - X_in,P| 2.4e-10 ok  tau>1 below y_s: True
+  DNS Re_tau   1043 Re_theta   3274: X_in,P  -3.37 (u_num 0.00)  |X_in,72 - X_in,P| 4.6e-12 ok  tau>1 below y_s: True
+  DNS Re_tau   1146 Re_theta   3626: X_in,P  -3.27 (u_num 0.10)  |X_in,72 - X_in,P| 1.2e-11 ok  tau>1 below y_s: True
   DNS Re_tau   1245 Re_theta   3969: X_in,P  -2.89 (u_num 0.10)  |X_in,72 - X_in,P| 0.0e+00 ok  tau>1 below y_s: False
   DNS Re_tau   1270 Re_theta   4061: X_in,P  -2.86 (u_num 0.10)  |X_in,72 - X_in,P| 0.0e+00 ok  tau>1 below y_s: False
-  LES Re_tau    458 Re_theta   1376: X_in,P  -7.64 (u_num 0.01)  |X_in,72 - X_in,P| 1.4e-05 ok  tau>1 below y_s: True
-  LES Re_tau    725 Re_theta   2241: X_in,P  -5.93 (u_num 0.17)  |X_in,72 - X_in,P| 5.6e-06 ok  tau>1 below y_s: True
+  LES Re_tau    458 Re_theta   1376: X_in,P  -7.64 (u_num 0.01)  |X_in,72 - X_in,P| 1.4e-08 ok  tau>1 below y_s: True
+  LES Re_tau    725 Re_theta   2241: X_in,P  -5.93 (u_num 0.17)  |X_in,72 - X_in,P| 1.1e-09 ok  tau>1 below y_s: True
   LES Re_tau    957 Re_theta   3014: X_in,P  -4.98 (u_num 0.01)  |X_in,72 - X_in,P| 0.0e+00 ok  tau>1 below y_s: False
-  LES Re_tau   1169 Re_theta   3739: X_in,P  -4.30 (u_num 0.01)  |X_in,72 - X_in,P| 9.2e-08 ok  tau>1 below y_s: True
+  LES Re_tau   1169 Re_theta   3739: X_in,P  -4.30 (u_num 0.01)  |X_in,72 - X_in,P| 3.1e-11 ok  tau>1 below y_s: True
   LES Re_tau   1367 Re_theta   4428: X_in,P  -3.91 (u_num 0.14)  |X_in,72 - X_in,P| 0.0e+00 ok  tau>1 below y_s: False
-  LES Re_tau   1561 Re_theta   5095: X_in,P  -3.57 (u_num 0.13)  |X_in,72 - X_in,P| 1.3e-06 ok  tau>1 below y_s: True
+  LES Re_tau   1561 Re_theta   5095: X_in,P  -3.57 (u_num 0.13)  |X_in,72 - X_in,P| 1.5e-10 ok  tau>1 below y_s: True
   LES Re_tau   1751 Re_theta   5746: X_in,P  -3.21 (u_num 0.12)  |X_in,72 - X_in,P| 0.0e+00 ok  tau>1 below y_s: False
   LES Re_tau   1937 Re_theta   6381: X_in,P  -3.15 (u_num 0.00)  |X_in,72 - X_in,P| 0.0e+00 ok  tau>1 below y_s: False
-  LES Re_tau   2118 Re_theta   7001: X_in,P  -2.96 (u_num 0.00)  |X_in,72 - X_in,P| 3.5e-02 FAIL  tau>1 below y_s: True
+  LES Re_tau   2118 Re_theta   7001: X_in,P  -2.96 (u_num 0.00)  |X_in,72 - X_in,P| 7.7e-05 ok  tau>1 below y_s: True
   LES Re_tau   2299 Re_theta   7603: X_in,P  -2.76 (u_num 0.00)  |X_in,72 - X_in,P| 0.0e+00 ok  tau>1 below y_s: False
   LES Re_tau   2479 Re_theta   8183: X_in,P  -2.58 (u_num 0.00)  |X_in,72 - X_in,P| 0.0e+00 ok  tau>1 below y_s: False
-P72c: FAIL
-P72c failed: stop (D72 §7.9).
+P72c: PASS
+Coleman A x/Y -1.499: excluded (x_sep - x = 0.650 < 2 delta99.5 = 0.797)
+Coleman C x/Y -2.499: excluded (x_sep - x = 1.060 < 2 delta99.5 = 1.188)
+Coleman C x/Y -2.001: excluded (x_sep - x = 0.562 < 2 delta99.5 = 1.366)
+
+Stations: X_in (inner proxy, y+ <= 100) for the Principle (P), the D72 rule (72), Kays-Crawford (KC, report only); whole-layer X (W, report only); reference; classes
+  Rkein x  54.000          beta  2.68 Re_tau    760 y_s+  113.1 | X_in,P  -12.63 X_in,72   -3.75 X_in,KC  -12.63 | ref  -5.93 (LES Re_tau 725; u_ref 0.95, u_num,ref 0.17) | u_num P 0.56 72 0.55 | bands 6.12/6.11 | W P   +2.44 72  +13.10 KC   +2.44 | a Y b Y
+  Rkein x  91.125          beta  2.91 Re_tau    779 y_s+  115.5 | X_in,P  -14.96 X_in,72   -5.75 X_in,KC   -0.01 | ref  -4.11 (DNS Re_tau 831; u_ref 0.84, u_num,ref 0.00) | u_num P 0.44 72 0.49 | bands 5.95/5.97 | W P   +6.50 72  +18.57 KC  +25.08 | a Y b Y
+  Rkein x 124.000          beta  3.15 Re_tau    791 y_s+  116.8 | X_in,P  -14.92 X_in,72   -6.30 X_in,KC   +3.42 | ref  -4.11 (DNS Re_tau 831; u_ref 1.22, u_num,ref 0.00) | u_num P 0.41 72 0.37 | bands 6.29/6.28 | W P  +10.24 72  +22.30 KC  +35.02 | a Y b Y
+  Rkein x 178.875          beta  3.15 Re_tau    822 y_s+  121.3 | X_in,P  -14.92 X_in,72   -6.59 X_in,KC   -6.45 | ref  -4.11 (DNS Re_tau 831; u_ref 0.20, u_num,ref 0.00) | u_num P 0.28 72 0.32 | bands 5.34/5.37 | W P  +15.11 72  +28.06 KC  +26.34 | a Y b Y
+  Rkein x 243.125          beta  3.28 Re_tau    856 y_s+  126.0 | X_in,P  -14.49 X_in,72   -6.93 X_in,KC   -6.08 | ref  -4.11 (DNS Re_tau 831; u_ref 0.54, u_num,ref 0.00) | u_num P 0.29 72 0.24 | bands 5.61/5.60 | W P  +19.76 72  +32.58 KC  +31.62 | a Y b Y
+  Rkein x 310.000          beta  3.19 Re_tau    900 y_s+  132.7 | X_in,P  -14.64 X_in,72   -7.26 X_in,KC   -9.84 | ref  -4.98 (LES Re_tau 957; u_ref 1.77, u_num,ref 0.01) | u_num P 0.26 72 0.22 | bands 6.79/6.78 | W P  +20.29 72  +33.50 KC  +26.88 | a Y b Y
+  Rkein x 385.500          beta  3.03 Re_tau    959 y_s+  141.8 | X_in,P  -13.21 X_in,72   -6.62 X_in,KC   -4.14 | ref  -4.98 (LES Re_tau 957; u_ref 1.77, u_num,ref 0.01) | u_num P 0.24 72 0.20 | bands 6.78/6.78 | W P  +20.33 72  +32.92 KC  +33.29 | a Y b Y
+  Rkein x 464.250          beta  2.87 Re_tau   1026 y_s+  152.1 | X_in,P  -12.11 X_in,72   -6.54 X_in,KC  -12.11 | ref  -3.37 (DNS Re_tau 1043; u_ref 0.22, u_num,ref 0.00) | u_num P 0.22 72 0.19 | bands 5.31/5.29 | W P  +18.54 72  +29.64 KC  +18.54 | a Y b Y
+  Rkein x 518.875          beta  2.75 Re_tau   1071 y_s+  159.1 | X_in,P  -11.94 X_in,72   -6.63 X_in,KC   +7.21 | ref  -3.37 (DNS Re_tau 1043; u_ref 0.41, u_num,ref 0.00) | u_num P 0.22 72 0.19 | bands 5.46/5.45 | W P  +16.99 72  +27.71 KC  +45.60 | a Y b Y
+  Rkein x 632.750          beta  2.29 Re_tau   1174 y_s+  175.3 | X_in,P  -10.67 X_in,72   -6.15 X_in,KC   +6.36 | ref  -4.30 (LES Re_tau 1169; u_ref 1.54, u_num,ref 0.01) | u_num P 0.15 72 0.17 | bands 6.55/6.55 | W P  +13.52 72  +23.42 KC  +37.32 | a N b Y
+  Rkein x 693.125          beta  1.80 Re_tau   1252 y_s+  187.4 | X_in,P  -10.66 X_in,72   -6.24 X_in,KC   -8.18 | ref  -2.89 (DNS Re_tau 1245; u_ref 0.13, u_num,ref 0.10) | u_num P 0.15 72 0.17 | bands 5.22/5.24 | W P   +9.20 72  +18.62 KC  +12.11 | a Y b Y
+  Coleman A x/Y -3.003     beta  0.52 Re_tau    486 y_s+   72.9 | X_in,P   -5.67 X_in,72   -3.77 X_in,KC   +0.23 | ref  -5.63 (DNS Re_tau 493; u_ref 2.01, u_num,ref 0.12) | u_num P 0.71 72 0.78 | bands 7.13/7.16 | W P   -1.87 72   +0.00 KC   +4.24 | a N b Y  (not in the beta >= 1 set)
+  Coleman A x/Y -2.502     beta  1.73 Re_tau    481 y_s+   72.0 | X_in,P   -7.39 X_in,72   -0.33 X_in,KC   +7.73 | ref  -5.63 (DNS Re_tau 493; u_ref 2.01, u_num,ref 0.12) | u_num P 0.64 72 0.76 | bands 7.11/7.15 | W P   -0.82 72   +6.54 KC  +16.14 | a N b Y
+  Coleman A x/Y -2.001     beta  6.23 Re_tau    446 y_s+   56.0 | X_in,P  -12.03 X_in,72   +6.14 X_in,KC  +17.89 | ref  -7.64 (LES Re_tau 458; u_ref 2.01, u_num,ref 0.01) | u_num P 0.36 72 0.22 | bands 7.04/7.02 | W P   +1.77 72  +23.34 KC  +41.25 | a N b N
+  Coleman C x/Y -3.501     beta 14.18 Re_tau    762 y_s+   49.5 | X_in,P  -22.37 X_in,72   -7.02 X_in,KC   -1.18 | ref  -5.93 (LES Re_tau 725; u_ref 2.36, u_num,ref 0.17) | u_num P 0.32 72 0.13 | bands 7.39/7.37 | W P  +18.28 72  +40.81 KC  +51.10 | a Y b Y
+  Coleman C x/Y -3.000     beta 27.77 Re_tau    658 y_s+   22.0 | X_in,P  -25.88 X_in,72  -14.25 X_in,KC   -3.16 | ref  -4.56 (DNS Re_tau 671; u_ref 1.41, u_num,ref 0.11) | u_num P 0.09 72 0.19 | bands 6.42/6.43 | W P  +30.55 72  +49.81 KC  +72.41 | a Y b N
+
+beta >= 1 resolved set: 15 stations
+P72a: 12/15 stations with X_in,P - X_ref below -(band) -> HOLDS
+P72b: 13/15 stations with |X_in,72 - X_ref| within band -> HOLDS
+P72c: PASS (above)
+VERDICT: the rule removes the inner near-wall equilibrium deficit on held-out data (a priori, frozen stress, fixed u_tau)

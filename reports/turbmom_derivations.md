@@ -9442,3 +9442,47 @@ freeze is the commit that adds this section.
 - anything about internal flows or solver C_f.
 
 T72′'s stations, band, β ≥ 1 set, minimum count, P72a/b/c and verdict are unchanged.
+
+### 10. T72′ outcome (rev 2.1 frozen at d9f107ba; `validation/turbmom_d72_t72.py`, `.log`)
+
+**Gates and counts:**
+- **P72c: PASS.** All 21 ZPG profiles satisfy |ΔX_in| ≤ 0.01.
+- **Exclusions:** three Coleman stations, by the 2δ separation rule (A −1.5; C −2.5, −2.0).
+- **Stations:** 16 evaluated, none UNRESOLVED (u_num ≤ 0.78). The β ≥ 1 resolved set is 15 stations: 11 Rkein and 4
+  Coleman. Coleman A −3.0 has β 0.52 and is outside the set.
+
+**Predictions:**
+- **P72a HOLDS (12/15).** The Principle's inner proxy lies below X_ref by more than the band at 12 stations. The
+  misses are Rkein x 632.75, Coleman A −2.5 and Coleman A −2.0.
+- **P72b HOLDS (13/15).** The rule's inner proxy lies within the band of X_ref at 13 stations. The misses are
+  Coleman A −2.0 (β 6.2; X_in,72 +6.1 against ref −7.6) and Coleman C −3.0 (β 27.8; −14.3 against −4.6).
+- **VERDICT, as frozen.** The rule removes the inner near-wall equilibrium deficit on held-out data: a priori,
+  frozen stress, fixed u_τ, inner proxy y⁺ ≤ 100. It qualifies for a solver test through the claim lane, frozen
+  separately.
+
+**Numbers:**
+- **Rkein:** X_in,P is −10.7 to −15.0, and X_in,72 is −3.8 to −7.3, against X_ref −2.9 to −5.9.
+- **Coleman C −3.5** (β 14): −22.4 → −7.0, against ref −5.9.
+
+**Reported only, outside the verdict; it bears directly on any solver test:**
+- **The whole-layer exact X (D71 §8 construction) overshoots on these held-out profiles.**
+  - The Principle: +2.4 to +20.3 on Rkein and up to +30.6 on Coleman C.
+  - The rule: +13.1 to +33.5 on Rkein, and +23 to +50 on Coleman A −2.0 and C.
+  - So on Rkein, the Principle's frozen-stress equilibrium over the whole layer gives a *higher* C_f than measured,
+    although its inner part is low. The rule adds about 10–13 points to that overshoot.
+  - This matches the sign of T2′'s Rkein marches (+40.6/+19.2, seen).
+  - Under the rule, an a-priori whole-layer estimate predicts an over-prediction of C_f on Rkein, not a fix.
+  - The inner proxy (the frozen quantity) and the whole layer disagree in sign. The middle and outer layer, unchanged
+    by the rule, carry the opposite error on these profiles.
+- **Kays–Crawford (report only)** brings the inner proxy within the band at several Rkein stations too. Its values
+  range from −12.6 to +17.9 and are erratic. Its whole-layer X is larger still.
+
+**May claim:** the frozen verdict above, under §7.7 and §9's MAY NOT CLAIM.
+
+**May not claim:**
+- any improvement of whole-layer or solver C_f. The reported whole-layer estimate says the opposite on Rkein;
+- that √τ̂ alone causes the pass;
+- any test of the cut-off, the jump or A72.3 on Rkein.
+
+**For the next step.** A solver test of the rule should expect C_f over-prediction on Rkein-like layers unless the
+outer layer is addressed. The rule is an inner fix only.
