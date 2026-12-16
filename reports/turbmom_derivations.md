@@ -8801,8 +8801,8 @@ state. It is deferred to a later check (A3), which this revision does not freeze
   - With the measured total stress τ held fixed, the Principle's equilibrium gradient is S_P = √τ/l_P where the eddy
     viscosity dominates, against the measured S = √τ/ℓ_t.
   - ΔU_e⁺ = ∫ √τ⁺ (1/l_P⁺ − 1/ℓ_t⁺) dy⁺, over y⁺ ≥ 5 up to δ₉₉, split into the same three regions; dC_f,eq = −200 ΔU_e⁺/U_e⁺ (points).
-  - The same estimate on the Schlatter–Örlü ZPG DNS profile nearest each cell's end Re_θ (1410 for R2 b1n, 2000 for R2
-    m18n and R5 b1n, 3970 for R5 m18n) gives dC_f,eq,ZPG.
+  - The same estimate on the Schlatter–Örlü ZPG DNS profile nearest each cell's end Re_θ (by the rule "nearest end Re_θ":
+    1410 for R2 b1n and R2 m18n, 2540 for R5 b1n, 3970 for R5 m18n) gives dC_f,eq,ZPG.
   - Excess: X = dC_f,eq − dC_f,eq,ZPG.
 - **Estimate uncertainty u_A1:** the difference between X with np.gradient and X with a 5-point smoothed gradient
   (same profiles), plus 2 points (the C3 tolerance of the march it is compared to).
