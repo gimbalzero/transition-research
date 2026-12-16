@@ -146,8 +146,8 @@ def test_current_reading_r113(tmp_path, monkeypatch):
     import planner
     block, best = P.render()
     assert round(100 * best["total"], 1) == 32.6
-    assert "reading of [Result 113]" in block and "Ours: Principle" in block
-    assert "Standard model: k-ω (2006)" in block and "Standard model: Spalart–Allmaras" in block
+    assert "reading of [Result 113]" in block and "Ours, fitted: Principle" in block
+    assert "Standard model, fitted: k-ω (2006)" in block and "Standard model, fitted: Spalart–Allmaras" in block
     assert "Before the numerics audit" not in block and "K2B" not in block and "Result 61" not in block
     block2, _ = P.render(_vtext_without_r109() + "| 109 | turbmom_r109_rescore | PASS | test | test | |\n")
     assert "audited reading of Result 109" in block2 and "(benchmark v4," in block2
