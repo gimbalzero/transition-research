@@ -8953,7 +8953,7 @@ and the three assumptions.
   - finding 8: at R2, the LES momentum-integral residual means the measured stress may not be the balance stress.
 - **May not claim:** a size match with T2′'s E, or any attribution of the dip to a mechanism.
 
-## D72 (2026-12-16). The APG inner length from the near-wall momentum balance and the resilience of ℓ_U. Paper first. Status: PAPER, for the judge (DERIVATION). Rule and blind held-out test frozen below; nothing run. Research session `claude/principle-jets-derivation`.
+## D72 (2026-12-16). An APG inner length on the ℓ_U-resilience closure (Galbraith 1977; Bi 2026), and a held-out a-priori test. Paper first. Status: revision 1 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D72_derivation.md`) and prior art BEFORE (N1, `reports/turbmom_ops/prior_art_reports/d72_apg_inner_length_before.md`): §7 supersedes §3–§6 (rule, cut-off, test, band, assumptions, exposures). Nothing run on Rkein or Coleman. Original status: PAPER. Research session `claude/principle-jets-derivation`.
 
 ### 1. Starting points
 
@@ -9084,3 +9084,161 @@ No new fitted constant. Ledger: #92 (A72.1 with A72.2 on held-out data), to be t
 - The rule's form was chosen after seeing that family A lengthens the middle layer.
 - Rkein and Coleman: layout only (D70 rev 3: x, β, δ, Re_θ, U_e, Λ). T2′'s march outputs on Rkein r91/p179 were
   UNRESOLVED and Coleman R4 degenerate; no length quantity was computed on either set.
+
+### 7. Revision 1 (supersedes §3–§6)
+
+**What this is (judge report 1, MAY / MAY NOT CLAIM).**
+- This is not a derived law. The form is published:
+  - Galbraith, Sjolander & Head 1977 state that the law of the wall holds more widely than l = κy, which is ℓ_U = κy;
+  - Bi 2026 (arXiv:2604.26225) uses ℓ_m = κy√τ⁺ in the overlap, cut off at eq. 17.
+- The key closure choice rests on seen Bobke data (D67, D71 §9). What follows is a frozen-stress, fixed-u_τ, a-priori
+  test of ledger #92 on held-out profiles. It is screen-grade relative to solver C_f.
+- **E1 and E2 carry no load.** The rule uses the balance τ̂ (measured τ⁺ in the test), not 1 + p⁺y⁺.
+  - E1 holds under the boundary-layer approximation as y⁺ → 0. Its O(y⁺³) coefficient is (ν/u_τ²)(du_τ/dx)/3, which
+    the judge re-derived.
+  - E2 is an identity where −uv > 0.
+
+#### 7.1 The rule (inner branch only; judge finding 1 and decision 1)
+
+    l = κD · max( L_P ,  1[y ≤ y_s and τ̂ > 1] · y√τ̂ ),   L_P = min( d_w τ̂^p , H(y, Y − y) )   (the Principle)
+
+**Algebra** (`validation/turbmom_d72_rule_check.py`, `.log`; synthetic profiles, no data):
+- **C1.** Below y_s with τ̂ > 1: y√τ̂ > y > H(y, Y − y) ≥ L_P, so l = κDy√τ̂ exactly (residual 2.2e-16). Then
+  ℓ_U ≡ l/√τ̂ = κyD, which is A72.1.
+- **C2.** Above y_s: l = L_P bit for bit. The middle and outer layers are unchanged (A72.3).
+- **C3.** Where τ̂ ≤ 1 at every point (channel-like and ZPG-like): l = L_P bit for bit. Parallel rows stay
+  bit-identical, and ZPG does too, subject to D66 X1's round-off check.
+- **C4.** The rule is **discontinuous at y_s**. l(y_s−)/l(y_s+) = 1.62 and 2.19 on the two synthetic APG profiles.
+  - This is the price of leaving the middle layer unchanged, and it is declared.
+  - Bi matches continuity through his outer length (eq. 16). That would change the outer layer, which A72.3 forbids.
+  - In an a-priori frozen-stress estimate the jump moves S, not U. For a future solver test it is a known risk.
+
+#### 7.2 The cut-off (judge finding 8 and decision 2; decided on paper, before any look at Rkein or Coleman)
+
+    y_s = 0.15 δ [1 + (β/β_c)⁴]^(−1/4),   β_c = 6.2   (Bi 2026 eq. 17)
+
+**Why Bi's form rather than the fixed 0.15:**
+- The prior art documents that the log region thins as the APG grows (Huang & Bradshaw 1995; Knopp et al. 2021; Bi
+  eq. 17).
+- Bi's form reduces to 0.15 δ at small β.
+- Its constants (0.15, β_c = 6.2) are published and were not set on project data.
+- The fixed 0.15 was chosen after seeing Bobke (§3, declared). Bi's form is the published alternative, chosen here
+  without a look at the held-out sets.
+- C5: y_s/(0.15δ) = 1.000, 0.997, 0.981, 0.841 and 0.309 at β = 0, 2, 3.3, 6.2 and 20.
+
+**Inputs to y_s:**
+- δ is the dataset's δ (δ₉₉ for Rkein, δ₉₉.₅ for Coleman, as given). Bi's δ convention is not checked, and this is
+  declared.
+- β is local: Rkein's `beta` column; for Coleman, β = (δ*/τ_w)(−Ũ_e dŨ_e/dx), with dŨ_e/dx from np.gradient
+  (edge_order 2) on the surface grid and τ_w = C_f/2 (U_∞ units).
+- In a solver, β = (δ*/τ_w) dp/dx at the station. Internal flows have F = 1 because τ̂ ≤ 1 (C3), so y_s is not needed
+  there.
+
+#### 7.3 Test T72′ (held out; frozen)
+
+**Quantity, the same as the SEEN premise (judge finding 3 and decision 3).** The inner drag proxy of
+`validation/turbmom_apg_x600_apriori.py`:
+- X_in = −200 ∫_{y⁺ ≤ 100} (S_eq⁺ − S_meas⁺) dy⁺ / U_e⁺, with S_eq⁺ = 2τ⁺/(1 + √(1 + 4l⁺²τ⁺));
+- the measured τ⁺ = dU⁺/dy⁺ − uv⁺ (frozen), clipped at 0;
+- l is the Principle's (X_in,P) or the D72 rule's (X_in,72), on the same profile.
+- The whole-layer exact X (D71 §8 construction) is reported for both, outside the verdict.
+
+**Profiles and forks, closed (judge finding 6):**
+- **Rkein.** Converted with `cases.csv` u_tau. A wall point (y⁺ = 0, U⁺ = 0, uv⁺ = 0) is prepended, so U⁺ and the
+  integral start at 0. U_e⁺ = `cases.csv` Ue/u_tau (vorticity-based; declared). Y = c·δ₉₉ (dataset).
+- **Coleman.** Columns via `read_crs`; u_τ = √(C_f/2) (U_∞ units, positive at every kept station); U_e⁺ = Ũ_e/u_τ;
+  Y = c·δ₉₉.₅ (dataset).
+- **Derivatives:** np.gradient (default edge_order 1) on the native grid.
+- **ZPG reference X_ref** (the Principle, same proxy):
+  - the Schlatter–Örlü DNS (`data/bl_dns`, its own dU⁺/dy⁺, Y = c·Re_τ in y⁺) or the Eitel-Amor LES
+    (`data/bl_zpg_les_eitelamor2014`, its dUdy_plus, Y = c·Re_τ), pooled;
+  - matched on **Re_τ** (nearest), because the proxy integrates y⁺ ≤ 100, an inner-scaled region. A Re_θ-matched value
+    gives the bias term.
+- **Numerical check:** each station is recomputed on the profile subsampled 2:1 (even indices kept, index 0 kept).
+  u_num is evaluated separately for X_in,P, X_in,72 and X_ref.
+
+**Stations (frozen; judge finding 11 and decision 4):**
+- **Rkein:** the 11 profiles with x 54–693. x = 18 is excluded (within 2 δ₉₉ of the inflow), and Re_θ 7826 is
+  excluded (5 code units from 7686, the same state).
+- **Coleman:** Case A columns at x/Y −3.0, −2.5, −2.0, −1.5 and Case C columns at −3.5, −3.0, −2.5, −2.0, *excluding*
+  any station with (x_sep − x) < 2 δ₉₉.₅(x). x_sep is −0.849 (A) and −1.439 (C); this exclusion exists because A72.1 is
+  expected to fail near separation, and F → ∞ as τ_w → 0.
+- **The test set is the stations with local β ≥ 1.** P72a and P72b are both judged on that set.
+- **Minimum:** at least 6 resolved stations in it. Otherwise NO VERDICT.
+
+**Band, as separate parts** (judge finding 2 and decision 3; no merged multiplier):
+- **Convention:** 5 points, the scorecard's ±5% band. A convention, not a measured spread.
+- **Numerical:** u_num (above), per quantity.
+- **Reference bias:** u_ref = |X_ref(Re_τ-matched) − X_ref(Re_θ-matched)|. This includes the Re_τ/Re_θ mismatch
+  between Rkein and ZPG.
+- **Not in the band, declared:**
+  - X_ref is near zero by c's calibration (not independent);
+  - the fixed-u_τ mapping (unquantified for APG);
+  - Rkein and Coleman state no uncertainty.
+- A station is **UNRESOLVED** if u_num of X_in,P or X_in,72 exceeds 2 points.
+
+**Predictions (frozen):**
+- **P72a (premise, on the β ≥ 1 set).** X_in,P − X_ref < −(5 + u_num,P + u_ref) at 2/3 or more of the resolved
+  stations.
+- **P72b (rule, on the same set).** |X_in,72 − X_ref| ≤ 5 + u_num,72 + u_ref at 2/3 or more of the resolved stations.
+- **P72c (implementation).** On every ZPG reference profile (τ̂ ≤ 1 wherever the measured τ⁺ ≤ 1), X_in,72 = X_in,P
+  bit for bit at every point where τ⁺ ≤ 1. If not, the implementation is wrong: stop, fix and re-freeze. (On APG
+  stations P72c is vacuous, by E1.)
+
+**Verdict:**
+- **Fewer than 6 resolved β ≥ 1 stations:** NO VERDICT.
+- **P72a fails:** the premise does not carry over to held-out data, and the rule is untested. Reported.
+- **P72a holds, P72b holds:** the rule removes the inner near-wall equilibrium deficit on held-out data (a priori,
+  frozen-stress, fixed u_τ). That qualifies it for a solver test through the claim lane, frozen separately.
+- **P72a holds, P72b fails:** negative. The candidates for the broken assumption are A72.1 (resilience), A72.2 (the
+  cut-off), the frozen-stress and fixed-u_τ estimator, and the ZPG reference. They are not separated by T72′.
+  - No y-split of the nonlinear X is attempted.
+  - A72.3 does not enter X_in where y_s(β) ≥ 100⁺, so it is not a candidate there.
+
+#### 7.4 Assumptions and constants (judge findings 5 and 8)
+
+| Item | Kind | Justification | Expected failure |
+|---|---|---|---|
+| A72.1: ℓ_U = κyD in the inertial sublayer under APG | closure | the seen Bobke data (D67: ℓ_t/(κyD) 1.25–1.52 at τ̂ > 1); the papers call both ℓ_U and ℓ_t resilient, and D70 E1 shows both cannot hold where −uv⁺ > 1, so the papers alone do not support this choice | strong APG near separation (Coleman Fig. 14c); Griffin & Fu: √τ⁺ raises the log intercept the wrong way |
+| A72.1 applied below y⁺ ≈ 30 (buffer, with D) | closure | none beyond continuity with the damping | the buffer layer under APG |
+| −uv⁺ ≈ τ̂ above y⁺ ≈ 30 | approximation (not exact) | viscous share dU⁺/dy⁺ ≈ 0.08 at y⁺ = 30 | y⁺ < 30 |
+| A72.2: cut-off y_s = 0.15 δ[1 + (β/6.2)⁴]^(−1/4) | closure; published constants (Bi eq. 17) | log-region thinning with APG (prior art) | Bi notes an underestimated log boundary for small β_c; δ convention unverified |
+| A72.3: the outer layer is the Principle's (C2) | closure | R15 | D65: outer long at m18n |
+| Frozen stress (measured τ⁺) | estimator closure | momentum balance to leading order | rising-β advection |
+| Fixed u_τ (proxy −200 dU⁺/U_e⁺) | estimator closure | the SEEN premise uses it | about 10% of the shift on a generic profile (D71 judge report 2) |
+| The ZPG reference, Re_τ-matched | estimator closure | inner-scaled proxy | Re dependence of the ZPG proxy (u_ref) |
+| κ, A, p (channel); c (one ZPG station, with this estimator family); ½ (from A72.1); 0.15, 6.2 (Bi) | constants | as stated | c also sets Y, which enters y_s |
+
+Test constants (5, 2/3, β ≥ 1, 6 stations, 2 points, the 2δ separation exclusion) are design choices.
+
+#### 7.5 Exposures (judge finding 9; the complete list found by `git log --all -S` and grep at this commit)
+
+**Rkein:**
+- `turbmom_highre_wall_targets.py` (measured l/δ at η 0.3–0.7 on all 12 Rkein stations). The rule leaves η > y_s
+  unchanged (C2), so this bears on no T72′ quantity.
+- origin/line/vortgrad 5fe4b0f (an ν_t coefficient on Rkein Re_θ 6002).
+- T2′ (`turbmom_d70_t2p.log`): the Principle's 6 δ march C_f at r91 and p179 was **+40.6 and +19.2** (S-A +30.1, +9.0),
+  rows UNRESOLVED by C2. This is the opposite sign to the Bobke deficit, and it was seen.
+
+**Coleman:**
+- wildcard a20, a21, a22, a24, a29, a32, d1, d3;
+- nonlocal i22;
+- cleanslate diag_t12_upstream.py and t12_thin_layer.py (upstream momentum terms);
+- r108/coleman_columns.py;
+- T2′ R4 (degenerate).
+
+None of these computes a Principle length, a D72 length or a frozen-stress X on these data. I have not opened their
+logs, except the T2′ log, which is mine.
+
+**Bobke:** everything in §6 is seen.
+
+**References:**
+- Bi 2026 eq. 17 and Galbraith, Sjolander & Head 1977 are cited above. Johnstone, Coleman & Spalart 2010 is registered
+  in papers.md.
+- Prior-art rating N1 (√τ̂ inner length, cut-off); N2 for the combination with the edge cap and for the held-out test.
+
+**No baseline model is evaluated** (judge finding 11): a frozen-stress S-A or k-ω equilibrium is not defined here. This
+is a declared limit.
+
+**Script:** `validation/turbmom_d72_t72.py`, written only after the judge passes this revision. Ledger #92 is restated
+with this rule.

@@ -203,4 +203,4 @@ is used.
 
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
-| 92 | In the inertial sublayer (y ≤ 0.15 δ₉₉) under APG, ℓ_U = κyD (A72.1–A72.2), so the inner length is κyD√τ̂ with the factor frozen above 0.15 δ₉₉; on held-out data (Rkein 2023, Coleman A/C) the frozen-stress equilibrium of this length is within the ZPG band where the Principle's is low | D72 §2–3 | T72 frozen (P72a/b/c), not run | frozen-stress, fixed-u_τ estimator; ZPG reference near zero by c's calibration; form chosen with Bobke seen | open (test frozen) |
+| 92 | (rev 1) In the inertial sublayer under APG, ℓ_U = κyD (A72.1), held up to y_s = 0.15δ[1+(β/6.2)⁴]^(−1/4) (A72.2, Bi 2026 eq. 17), inner branch only (middle/outer unchanged); on held-out data (Rkein 2023, Coleman A/C, β ≥ 1) its inner frozen-stress drag proxy (y⁺ ≤ 100) is within the ZPG band where the Principle's is low | D72 §7 | T72′ frozen (P72a/b/c), not run; algebra check turbmom_d72_rule_check.log | form published (Galbraith 1977, Bi 2026; N1); support for A72.1 is seen Bobke data; discontinuous at y_s; frozen-stress, fixed-u_τ proxy; X_ref near zero by c | open (test frozen) |

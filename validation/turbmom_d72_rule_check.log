@@ -1,0 +1,9 @@
+APG-like: C1 max |l/(kappa D y) - sqrt(tau)| below y_s = 2.2e-16
+APG-like: C2 above y_s bit-identical to the Principle: True
+APG-like: C4 jump at y_s = 149.6: l(y_s-)/l(y_s+) = 1.622
+strong APG: C1 max |l/(kappa D y) - sqrt(tau)| below y_s = 2.2e-16
+strong APG: C2 above y_s bit-identical to the Principle: True
+strong APG: C4 jump at y_s = 147.1: l(y_s-)/l(y_s+) = 2.187
+channel-like 1 - y/h: C3 bit-identical to the Principle everywhere: True
+ZPG-like (<= 1): C3 bit-identical to the Principle everywhere: True
+C5 y_s/(0.15 delta) at beta 0, 2, 3.3, 6.2, 20: 1.000, 0.997, 0.981, 0.841, 0.309
