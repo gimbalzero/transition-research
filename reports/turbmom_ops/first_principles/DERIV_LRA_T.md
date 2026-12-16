@@ -2813,3 +2813,13 @@ each with an operator coefficient. Check E1 measures it on the operator kernels.
 1. Judge (DERIVATION) on 9.23.
 2. E0.
 3. Only if E0 passes: E1, then code, then E2-E5, smokes, and a 9.20-form prediction entry.
+
+**R5 at the a⁵ n64 state (fp93g; screen-grade; state smoke_a5_n64_t40h_run.npz from claude/frozen-run-fine2 3b9274e,
+iteration 58, dr 6.83e-5, not converged to the 1e-5 stop).**
+- μ = −1.88e-3 at φ = 0 and −4.34e-2 at φ = π/2.
+- The values are the same to 3 digits under a halved response time step (NSTEP5 4000 against 2000) and a halved lag
+  step (Δ 0.125, M 128 against Δ 0.25, M 64). So the result is not a sampling or quadrature artefact.
+- n48 gave −1.70e-3 and −3.63e-2. The violation does not shrink with the grid; it grows slightly.
+- Reading: the FDT operator legs of the LRA (A2′) are not a PSD two-time kernel at the a⁵ state on n48 or n64. a⁸ is
+  expected to be INVALID by R5 on the deciding grids. The size of the PSD floor that 2a's A12 must absorb is of order
+  4% at φ = π/2 (λ_min/λ_max).
