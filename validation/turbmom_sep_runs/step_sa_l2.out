@@ -17,3 +17,5 @@ resumed from /home/user/transition-research/validation/turbmom_sep_ckpt/step_sa_
   it  2600  dvel 1.329e-03  dturb 7.112e-04
   it  2800  dvel 5.049e-04  dturb 1.804e-03
 resumed from /home/user/transition-research/validation/turbmom_sep_ckpt/step_sa_l2.ckpt.pkl at stage 0, outer iteration 2767
+  it  2800  dvel 5.049e-04  dturb 1.804e-03
+  it  3000  dvel 6.603e-04  dturb 2.018e-02
