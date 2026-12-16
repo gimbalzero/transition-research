@@ -555,3 +555,13 @@ done S-A|apg|b1n|{"apg_clip": true, "apg_dx": 0.00125}|m10 82.3 s (526 jobs)
 done k-w 2006|sim|plane_wake|{"bl_n": 1277, "kkh_n": 4801, "kl_n": 6397, "klbl_n": 1277, "par_n_path": {"komega": 1597, "r52": 2397, "sa": 1597, "sigma": 2397}, "sim_n": 4001}|m10 3890.1 s (527 jobs)
 done S-A|apg|m13n|{"apg_clip": true, "apg_dx": 0.00125}|m10 116.9 s (528 jobs)
 done S-A|apg|b2n|{"apg_clip": true, "apg_dx": 0.00125}|m10 376.5 s (529 jobs)
+done k-w 2006|sim|plane_jet|{"bl_n": 1277, "kkh_n": 4801, "kl_n": 6397, "klbl_n": 1277, "par_n_path": {"komega": 1597, "r52": 2397, "sa": 1597, "sigma": 2397}, "sim_n": 4001}|m10 4209.9 s (530 jobs)
+done S-A|apg|m16n|{"apg_clip": true, "apg_dx": 0.00125}|m10 426.8 s (531 jobs)
+done S-A|apg|m18n|{"apg_clip": true, "apg_dx": 0.00125}|m10 565.3 s (532 jobs)
+Result 116: band-edge cells decided by a discretisation-uncertainty re-read (three-level sequences, Celik et al. 2008)
+frozen: reports/turbmom_results/R116.md at a4e1b6f (§A-§I + GC C1-C6 + GC2 G1-G4; GC2 prevails)
+candidates: 133 (validation/turbmom_r116_candidates.json); declared NOT TESTED in advance: Result 61|S:round_jet, Result 61|ratio:round_plane
+levels: y L0 {"bl_n": 320, "kkh_n": 1201, "kl_n": 1600, "klbl_n": 320, "par_n_path": {"komega": 400, "r52": 600, "sa": 400, "sigma": 600}, "sim_n": 1001}; L1 {"bl_n": 639, "kkh_n": 2401, "kl_n": 3199, "klbl_n": 639, "par_n_path": {"komega": 799, "r52": 1199, "sa": 799, "sigma": 1199}, "sim_n": 2001}; L2 {"bl_n": 1277, "kkh_n": 4801, "kl_n": 6397, "klbl_n": 1277, "par_n_path": {"komega": 1597, "r52": 2397, "sa": 1597, "sigma": 2397}, "sim_n": 4001}; x base step, /2, /4; it: R1 caps x10 (every R1 loop x100 of the solver default), run when L0 ended any solve or step at its R1 cap
+refinement ratios (every y parameter, (n_fine - 1)/(n_coarse - 1); every step): [2.0]; p clipped to [0.5, 4.0]; safety factors 1.25 (monotone), 3.0 (otherwise); reproduction tolerance 1e-09 relative
+
+resumed from turbmom_r116_rescore.ckpt: 532 jobs
