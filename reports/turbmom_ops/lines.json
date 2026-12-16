@@ -13,7 +13,7 @@
    "branch": "main",
    "session": null,
    "rule": "Result 61",
-   "constants": 5,
+   "constants": 6,
    "switches": 0,
    "entry_exam": "passed",
    "attempts": [
@@ -59,9 +59,9 @@
    "id": "stability",
    "name": "Marginal stability of the mean flow",
    "foundation": "The stress is whatever keeps the mean profile at the edge of instability; no wall distance enters",
-   "status": "active",
+   "status": "bench",
    "branch": "line/stability",
-   "session": "session_017M8mhtwdaPnRurv3UQtqDh",
+   "session": "archived 2026-12-16 (benched: LRA-T closed; restart from line/stability if re-opened)",
    "rule": null,
    "constants": null,
    "switches": null,
@@ -73,7 +73,7 @@
      "judged": true
     }
    ],
-   "note": "returned 2026-12-13 with turnover charter I24 (stochastic linear response); sketch lane"
+   "note": "Benched 2026-12-16. The linear-response series (LRA-T) ended without a rule: the judge ruled its last derivation (9.23) unsound and the remaining variants fail requirement R5 at their starting legs. returned 2026-12-13 with turnover charter I24 (stochastic linear response); sketch lane"
   },
   {
    "id": "nonlocal",
@@ -104,9 +104,9 @@
    "id": "wildcard",
    "name": "Wildcard (rotating)",
    "foundation": "Free choice by its lead from the backlog or its own idea; sketch lane first (I16 closed by D52)",
-   "status": "active",
+   "status": "bench",
    "branch": "line/wildcard",
-   "session": "session_017M8mhsyRSvLwtYKDqmtdLm",
+   "session": "archived (no session; restart from line/wildcard if re-opened)",
    "rule": null,
    "constants": null,
    "switches": null,
@@ -133,7 +133,7 @@
      "judged": true
     }
    ],
-   "note": "Charter: lines/wildcard/CHARTER.md. Attempt 1 (D45) is a judged bound on a class of rules, not a rule. Both opinions uphold the strict interval with limits. Separated-flow series (auditions 24-30) ended without a rule on 2026-12-12; the DNS/LES table stands as an exam. Next foundation: a rule that returns both stress components in 2-D, screened on the torque score (eighth strategy review)."
+   "note": "Benched 2026-12-16 with the move to helper sessions under one coordinator; its separated-flow series ended without a rule. Charter: lines/wildcard/CHARTER.md. Attempt 1 (D45) is a judged bound on a class of rules, not a rule. Both opinions uphold the strict interval with limits. Separated-flow series (auditions 24-30) ended without a rule on 2026-12-12; the DNS/LES table stands as an exam. Next foundation: a rule that returns both stress components in 2-D, screened on the torque score (eighth strategy review)."
   },
   {
    "id": "cleanslate",

@@ -1,5 +1,29 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+**2026-12-16 03:55 UTC: judge audit of the new instruments** ([report](judge/error_size_and_registry_audit.md)): error-size
+score UPHELD WITH LIMITS (no ranking by median; rows without a value bias it; wall and boundary-layer bands are
+tolerances); constants registry NOT UPHELD as described (scope, value matching, formal derived check, structural
+choices missing). Nine required fixes; both go back to the judge before any use. D77 reported negative for all five
+constants (1c4e53eb), with the judge in DERIVATION mode.
+
+**2026-12-16 04:20 UTC: test avenue for the zero-fitted-constants goal built (24a94e0 and the next commit).**
+Constants registry (`tools/constants.py`, `constants/principle.json`, `constants.md`; the Principle counts 6 fitted,
+3 chosen); goal tiers 0a and 0b; the test ladder and the helper-session organisation in `lines.md`; lines
+`stability` and `wildcard` benched in `lines.json`. In flight on helper branches: `claude/avenue-error-score`
+(error-size score and profile diagnostics), `claude/avenue-ladder` (ladder script and Principle pilot),
+`claude/d77-derive-constants` (derive p, q, c, then kappa and A). Owed: merge each after the checkpoint check and
+the gate; a judge review of the error-size score before it is relied on; the pilot; judge DERIVATION on D77; R116
+audit and replay, then the owner notice and the second-opinion prompt; R114 table; the thirteenth strategy review.
+
+> **2026-12-16 03:45 UTC: goal changed by the owner to ZERO FITTED CONSTANTS** (goal.md, dated note; requirements R4).
+> - The Principle (κ, A, p, q, c fitted once each) and S-A/k-ω are now labelled references; the README bar shows
+>   0% for a constant-free rule (none scored yet) above the Principle's 32.6%.
+> - In flight: D77 (paper only; derive p, q, c, then κ and A; session …usnAcG, branch claude/d77-derive-constants);
+>   then judge DERIVATION. R116 (…r6gCQH) finishing; then AUDIT, replay, Codex second opinion via Slack. R114 A/A2.
+> - Closed today: D76 (APG outer length, negative: not separable from a constant factor); LRA-T benched (9.23
+>   UNSOUND). Novelty audit merged (Principle N2; (r/R)^q pending on three papers from the owner).
+> - Owed: strategy review (thirteenth) on the new goal; lines.json re-charter (stability line first).
+
 > **17:30 UTC update.** Result 113 verification PASS (confirming replay at 64c3597 OK, 904d94f). Benchmark v5:
 > the README bar now shows only the Result 113 reading (owner instruction 12:40 done): Principle 32.6% (20/26, 12/34,
 > 2/11, 0/5) beside k-ω 36.9% and S-A 32.7%. progress.py/planner.py/lines.py follow `current_reading`; scoreboard and

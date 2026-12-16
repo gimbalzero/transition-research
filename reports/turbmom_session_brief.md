@@ -4,7 +4,7 @@ Every session that works on the turbulent-momentum project follows this brief, i
 
 ## Goal (the owner's conviction, which governs the work)
 
-One fundamental principle predicts momentum transport in wall flows, jets and wakes: one law, one constant set, one code path applied identically to every flow. No flow-class switches, no per-class options, no validity windows. We are looking for a principle, not another turbulence model: keep every rule as short as possible. A failing row is evidence about missing physics, not a boundary to draw.
+One fundamental principle predicts momentum transport in wall flows, jets and wakes: one law, no fitted constants, one code path applied identically to every flow (owner decision 2026-12-16: every coefficient is derived from the governing equations or computed from the flow's own state; nothing is set by matching data, see [goal.md](turbmom_ops/goal.md)). No flow-class switches, no per-class options, no validity windows. We are looking for a principle, not another turbulence model: keep every rule as short as possible. A failing row is evidence about missing physics, not a boundary to draw.
 
 ## Lines (adopted 2026-12-11)
 

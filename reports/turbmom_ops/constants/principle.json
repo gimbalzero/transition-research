@@ -1,0 +1,20 @@
+{
+ "label": "Principle (reference)",
+ "note": "The scored rule: `sigma.length` with `sigma.edges` (closure 'principle'). First registry written under the goal of 2026-12-16; the structural choices at the end are listed by hand and are for the judge to check.",
+ "const_dicts": [["turbmom.principle", "CONST"], ["turbmom.sigma", "CONST"]],
+ "functions": [["src/turbmom/sigma.py", "length"], ["src/turbmom/sigma.py", "H"], ["src/turbmom/sigma.py", "edges"]],
+ "entries": [
+  {"name": "kappa", "value": 0.401, "class": "fitted", "source": "Result 16: fitted on channel flow, Re_tau 550-4179"},
+  {"name": "A", "value": 25.2, "class": "fitted", "source": "Result 16: fitted on channel flow with kappa and p"},
+  {"name": "p", "value": 0.639, "class": "fitted", "source": "Result 16: fitted on channel flow with kappa and A"},
+  {"name": "q", "value": 0.352, "class": "fitted", "source": "fitted on one pipe case; carried to the round jet"},
+  {"name": "c", "value": 1.118, "class": "fitted", "source": "fitted on one zero-pressure-gradient boundary-layer station (Re_theta 2001)"},
+  {"name": "s (damping exponent on tau)", "value": 0.5, "class": "fitted", "source": "Result 16: fitted at 0.42 on channel flow, then rounded to 1/2; appears in the code as sqrt(tau), so it has no literal"},
+  {"name": "edge level", "value": 0.01, "class": "chosen", "source": "convention: the edge is measured from the 1% velocity-difference point (bl.delta99); c was then fitted for this level"},
+  {"name": "mixing-layer centre level", "value": 0.5, "class": "chosen", "source": "convention: the mixing layer's edges are measured from the 50% velocity point; chosen, not derived"},
+  {"name": "min() of wall and edge branches", "class": "chosen", "source": "structural choice: a hard minimum rather than another blend; not derived"},
+  {"name": "floor on tau", "value": 1e-30, "class": "numerical", "source": "sigma.length", "reason": "avoids 0**p; far below any resolved stress"},
+  {"name": "floor in H", "value": 1e-300, "class": "numerical", "source": "sigma.H", "reason": "avoids 0/0 where both distances vanish"},
+  {"name": "zero-defect test", "value": 1e-14, "class": "numerical", "source": "sigma.edges", "reason": "no edge is defined when the velocity difference is zero to round-off"}
+ ]
+}

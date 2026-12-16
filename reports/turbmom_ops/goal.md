@@ -6,23 +6,61 @@ owner's agreement and a dated note here.
 
 ## The claim being pursued
 
-One statement of how turbulent eddies carry mean momentum, with **one set of constants and one code path**, that
+One statement of how turbulent eddies carry mean momentum, with **no fitted constants and one code path**, that
 predicts the benchmark quantities of every flow family in [coverage.md](coverage.md) from geometry, fluid properties
 and the driving force, with no per-flow switch and no validity window.
 
-"Simple" is measured, not felt: the number of calibrated constants, the number of transported fields, and whether
-each term follows from the governing equations or is a closure assumption (the derivation template separates them).
+**No fitted constants (owner decision, 2026-12-16).** No number in the rule may be set by matching data, even once and
+on one reference flow. Every coefficient must be derived (from the governing equations, an exact limit, an integral
+constraint or a stated consistency condition) or computed dynamically from the flow's own state while it is solved.
+Pure numbers that a derivation produces (π, 1/2, 3/4) are allowed; so is a derived number whose derivation passes the
+judge.
+
+**What counts as derived (2026-12-16).** A number, a threshold level or a structural choice counts as derived only
+when (a) the condition that fixes it was committed before its value was known (the registry records both commits and
+the check verifies their order), (b) the judge has passed the derivation, and (c) it has predicted something on a flow
+it was not conditioned on. A condition picked afterwards because it lands on a fitted value is a fit. Every rule
+carries a registry of every number and choice it uses, each labelled exact, derived, measured, fitted, chosen or
+numerical ([constants.md](constants.md), `tools/constants.py`). Limits found by the judge on 2026-12-16
+([report](judge/error_size_and_registry_audit.md)), being fixed: the check so far scans only three functions of the
+rule's code, matches numbers by value and not by place, checks a derived entry for form only, and the list of
+structural choices is incomplete. Until the fixes pass the judge, the registry's counts are a lower bound. The scoreboard shows three counts per rule: **fitted**, **measured** (a universal input taken
+from experiment, such as κ) and **chosen** (a convention no derivation produced). The top goal needs all three to be
+zero. A rule with zero fitted and one measured input is a real step and is shown as such; it is not the goal.
+
+A rule that uses fitted constants (the Principle: κ 0.401, A 25.2, p 0.639, q 0.352, c 1.118 and the damping exponent
+1/2, each fitted once on a reference flow) and the standard models (S-A, k-ω) are **references**: they are scored and shown, labelled with
+their number of fitted constants, but cannot reach tier 1 or above. A constant-free rule that scores below a fitted one
+still counts as progress.
+
+"Simple" is measured, not felt: the registry counts (fitted, measured, chosen), the number of closure assumptions,
+the number of transported fields, and whether each term follows from the governing equations or is a closure
+assumption (the derivation template separates them).
+
+**Inputs.** Geometry, fluid properties and the driving force. Where a benchmark row starts a marched layer from a
+measured inflow profile, the row is run from two inflow stations and the difference is reported; a rule whose score
+depends on the inflow by more than 2% has not predicted that row.
 
 ## Tiers of success
 
 | Tier | Condition | What may be said |
 |---|---|---|
-| 0, where we are | best single rule 32.6% (the Principle) on benchmark v5 (reading of Result 113, verification PASS), against the standard models k-ω 36.9% and S-A 32.7% scored by the same code and rules; held-out 1/8 (not re-read) | "a benchmark and a ledger of judged negatives; no unifying rule yet" |
-| 1, better than the standard models everywhere | one rule ahead of both reference models in **every** family, and on the sealed held-out set | "one rule that beats the standard one- and two-equation models across the tested families" |
-| 2, a working unification | at least 80% of rows in every family, at least 6 of 9 on a sealed held-out set, at most 7 calibrated constants, no per-flow switch, second-opinion judge agrees | "one rule for the tested families", with the families named |
+| 0, where we are | no constant-free rule scored yet; best rule with fitted constants 32.6% (the Principle, 6 fitted) on benchmark v5 (reading of Result 113, verification PASS), against the standard models k-ω 36.9% and S-A 32.7% (both with fitted constants) scored by the same code and rules; held-out 1/8 on Result 61's own eight held-out checks (not re-read); the sealed set of nine has not been revealed | "a benchmark and a ledger of judged negatives; no unifying rule yet" |
+| 0a, a constant-free rule exists | a rule with zero fitted constants passes the judge (DERIVATION), runs the wall step of the test ladder ([lines.md](lines.md)) with every value converged, and beats both throwaway baselines there | "a rule with no fitted constants for pipes and channels", with its measured and chosen counts and its error size |
+| 0b, constant-free across families | the same rule beats both baselines on the wall, free-shear and boundary-layer steps of the ladder, verified in the claim lane | "a rule with no fitted constants across wall, free-shear and boundary-layer flows", with its error size beside the fitted references |
+| 1, better than the standard models everywhere | one rule **with zero fitted constants** ahead of both reference models in **every** family, and on the sealed held-out set | "one rule that beats the standard one- and two-equation models across the tested families" |
+| 2, a working unification | at least 80% of rows in every family, at least 6 of 9 on the sealed held-out set (`heldout1`, nine targets), zero fitted constants, no per-flow switch, second-opinion judge agrees | "one rule for the tested families", with the families named |
 | 3, the stated goal | tier 2 at 95%, held on a second sealed set drawn from flow classes added after the rule was frozen, and checked by an outside researcher | "one rule for every flow tested", with the coverage table attached |
 
 No tier permits the words "all flows" or "turbulence is solved". The coverage table says which classes are tested.
+
+**Two scores, one bar.** The bar counts rows inside the measured band and does not change. Beside it, the error-size
+score ([error_size.md](error_size.md), `tools/error_size.py`) says how far outside the band each rule is, in units of
+the band's half-width, so that a rule that is close is not scored like one that is nonsense. Tiers are decided by the
+bar; the error size is reported with every claim. The bands and the thresholds 80% and 95% are this project's own
+choices ([coverage.md](coverage.md)). Tier 2's 80% in the separated family needs four of five rows, and two of them
+(the airfoil and the cylinder) cannot be run by any solver here yet: until they can, tier 2 is out of reach for every
+rule, and the family's score is reported with that stated.
 
 ## Impossibility results are deliverables
 
@@ -40,8 +78,8 @@ first candidates.
 - A **line**: the turnover rules in [lines.md](lines.md).
 - A **class of rule**: when an impossibility result for it passes the judge, no line may start on that class again
   without new data that breaks a premise of the result.
-- The **goal as worded**: at a strategy review, if two full rotations of the four slots have produced no tier-1 rule
-  and at least one impossibility result, the coordinator recommends to the owner a narrower goal (named families) or
+- The **goal as worded**: at a strategy review, if three foundations in a row have been benched with no rule reaching tier 0a,
+  or an impossibility result for constant-free rules of a stated class passes the judge, the coordinator recommends to the owner a narrower goal (named families) or
   a different kind of object (for example a rule with one transported field). The owner decides.
 
 ## What is publishable now (independent of finding the rule)
@@ -49,7 +87,22 @@ first candidates.
 1. **The benchmark.** 76 rows in four families with measured ranges, the scoring rule, the two-resolution check and
    a commit-reveal held-out set; standard models at 33-37% after the yardstick check (Result 113, verified), the best single rule at 32.6% under the same reading. No rule is ahead of the standard models.
 2. **The ledger of judged negatives.** Which assumptions break where, each with its data-only test and judge report.
-3. **The wall-flow rule** with its held-out geometries, stated with its limits.
+3. **The Principle as a fitted reference**, with its component-by-component novelty audit
+   ([report](prior_art_reports/novelty_audit_principle.md)): most parts are published; the free-shear extension and
+   the single constant set are not found elsewhere (unconfirmed until a second model family checks).
 
 Before any of it is submitted: the prior-art pass over the negatives ([prior_art.md](prior_art.md)), the second
 opinion ([second_opinion.md](second_opinion.md)), and one outside reader ([external_review_brief.md](external_review_brief.md)).
+
+## Dated changes
+
+- **2026-12-16 (owner).** The goal is now zero fitted constants (section "The claim being pursued"). Tiers 1-3
+  require a constant-free rule; the earlier limit of "at most 7 calibrated constants" is withdrawn. Rules with fitted
+  constants, ours included, become labelled references. First work under the new goal: D77, a paper-only derivation of
+  p, q and c (then κ and A) from the governing equations.
+- **2026-12-16 (owner, second change the same day).** After a review of this file for rules that work against the
+  goal: the definition of "derived" and the constants registry; fitted, measured and chosen counts on the scoreboard
+  (κ may be carried as a labelled measured input, which is a step and not the goal); tiers 0a and 0b for early
+  constant-free progress; the error-size score beside the bar; the two-inflow check; the test ladder with baselines,
+  with the 2-D requirement R11 and the stress-ratio entry exam applied by stage rather than at entry; the stop rule
+  reworded for the current organisation ([lines.md](lines.md)); stale lines corrected.

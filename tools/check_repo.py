@@ -125,6 +125,8 @@ def check_derived():
                       (["tools/planner.py", "--check"], "planner.md"),
                       (["tools/lines.py", "--check"], "scoreboard.md"),
                       (["tools/novelty.py", "--check"], "novelty.md"),
+                      (["tools/constants.py", "--check"], "constants.md"),
+        (["tools/error_size.py", "--check"], "error_size.md"),
                       (["tools/check_agent_setup.py"], "agent setup")):
         if (ROOT / cmd[0]).exists():
             r = subprocess.run([sys.executable, *cmd], cwd=ROOT, capture_output=True, text=True)

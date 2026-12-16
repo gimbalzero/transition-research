@@ -3,6 +3,27 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-16, about 03:50 UTC (thirteenth entry; first under the zero-fitted-constants goal)
+
+1. **Movement.** Under the new goal the bar for "one rule, no fitted constants" reads 0%: no constant-free rule
+   exists yet. The fitted references are unchanged (Principle 32.6% with 6 fitted constants, k-ω 36.9%, S-A 32.7%;
+   Result 115's 40.7% for the Principle waits on Result 116 and the second opinion). Held-out unchanged; the sealed
+   set is unrevealed.
+2. **Negatives in a row.** Two routes closed today without moving anything: D76 (adverse-pressure outer length; not
+   separable from a constant factor 0.80) and the linear-response series (its last derivation ruled unsound). D73
+   to D76 on the algebraic length make four closures in a row on that foundation's outer layer.
+3. **Due for change.** The lines `stability` and `wildcard` are benched; the standing-lines setup is replaced by a
+   coordinator with helper sessions. The Principle becomes a labelled reference.
+4. **The frame.** The old frame allowed a constant fitted once on a reference flow; the owner judged that contrary
+   to the aim and it is removed. Risks of the new frame: (a) a constant-free rule may not exist in algebraic form,
+   which would itself be a reportable result if shown for a class; (b) "derived" can hide a fit, so the registry
+   requires the condition committed before the value and a judge report; (c) the pass/fail bar hides size of
+   error, so an error-size score is added beside it and reviewed by the judge before use.
+5. **Recommendation.** Run D77 (derive p, q, c, then κ and A) to a judged derivation; whatever constants it cannot
+   derive are named as the open problems. In parallel finish the test ladder and its two baselines, pilot it on the
+   Principle, and take the first constant-free candidate through the wall step only. If D77 derives none of the
+   five, open the marginal-stability foundation with the ladder as its test, and tell the owner.
+
 ## 2026-12-16, about 02:20 UTC (twelfth entry)
 
 1. **Movement.** The bar's reading is unchanged: R113, with k-ω 36.9%, S-A 32.7% and Principle 32.6%.

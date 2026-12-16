@@ -1,31 +1,33 @@
-# Research lines: several foundations, one scoreboard
+# How the work is organised
 
-Adopted 2026-12-11 (owner decision). Until then one parent session dug into one family of rule (an algebraic mixing
-length, Result 61). Seven derivations in a row came back negative (D38-D44) while the bar stayed at 45%. The project
-now runs several independent **lines**, each built on a different foundation, competing on one scoreboard and sharing
-all facts.
+Current setup, by owner decisions of 2026-12-15 and 2026-12-16. It replaces the four-slot competition adopted on
+2026-12-11 (one lead session per line, a coordinator barred from proposing physics, a frozen trial period), which the
+owner ended: it stalled on shared usage limits and produced no rule. What is kept from it is named below.
 
-Machine-readable state: [lines.json](lines.json). Generated scoreboard: [scoreboard.md](scoreboard.md)
-(`python tools/lines.py --write`). Goal and stopping rules: [goal.md](goal.md). Requirements every candidate rule must
-meet: [requirements.md](requirements.md). What the benchmark covers: [coverage.md](coverage.md).
+Goal and stopping rules: [goal.md](goal.md). Requirements every candidate rule must meet:
+[requirements.md](requirements.md). What the benchmark covers: [coverage.md](coverage.md). Where every number in a
+rule comes from: [constants.md](constants.md). Machine-readable state of the foundations: [lines.json](lines.json);
+generated scoreboard: [scoreboard.md](scoreboard.md).
 
 ## Roles
 
 | Role | Does | Never does |
 |---|---|---|
-| **Coordinator** (one session) | owns `main`, CI, the benchmark, the sealed held-out sets, verification, the judge and the scoreboard; merges shared facts; runs the strategy review; admits, benches and retires lines | propose physics; favour a line |
-| **Line lead** (one session at a time per line, rotated) | pursues one foundation stated in its charter; keeps `lines/<id>/STATE.md`; may run one child session at a time | merge to `main`; edit the benchmark, the scorer, a vault or another line's files |
-| **Scout** (`turbmom-scout`, isolated context) | fills the idea backlog with one-page charters from data anomalies, the negatives ledger, other fields and ideas from the owner or coordinator | run a line; judge |
-| **Prior-art checker** (`turbmom-prior-art`) | before a derivation or an audition, and again after a conclusion, reports what the literature already says about the idea and about the failure it targets, and rates its novelty N0-N4 for the [novelty register](novelty.md) | propose physics; judge correctness |
-| **Judge, discriminator, verifier** | unchanged ([orchestration.md](orchestration.md)); called by the coordinator for anything that reaches the scoreboard | |
+| **Coordinator** (one session, autonomous) | owns `main`, CI, the benchmark, the sealed held-out sets, verification and the scoreboard; chooses what to work on, **may propose physics**, and hands derivations, runs and tooling to helper sessions | judge its own or a helper's work; skip the claim lane |
+| **Helper session** (as many as the work needs, each with one bounded task and its own branch) | a paper derivation, a run, a tool, a literature audit; reports once, with a commit | merge to `main`; edit the benchmark, the scorer, a vault, the goal or the rules |
+| **Judge, discriminator, verifier** (isolated contexts) | rule on every derivation, reservation and result ([orchestration.md](orchestration.md)) | propose physics or fixes |
+| **Prior-art checker** (`turbmom-prior-art`) | reports what the literature already says and rates novelty N0-N4 for the [novelty register](novelty.md) | judge correctness |
+| **Scout** (`turbmom-scout`, isolated context) | proposes new foundations as one-page charters for the backlog | run a line; judge |
 | **Second-opinion judge** | a judge run on a different model family, see [second_opinion.md](second_opinion.md) | |
 
-**Peers, not subordinates (owner setting, 2026-12-11).** The line leads are equal in
-standing to the coordinator. Their sessions are rotated (see Session rotation below; the 2026-12-11 setting that they
-are never archived was replaced by the owner on 2026-12-13). The coordinator does not direct a lead's physics and a lead may question the coordinator's reading of
-a result, the scoreboard or the process, and may message another lead directly to share a fact, ask for a check or
-propose a joint test. What stays separate is the duty, not the rank: one session (the coordinator) holds main, the
-benchmark, the scorer, the vaults and the judge calls, so that no line marks its own work.
+**No one marks their own work.** This is the one separation that the old structure got right and that stays: whoever
+proposes a rule never rules on it. Everything that reaches the scoreboard passes the judge in an isolated context, and
+a result that would move the bar also passes the second-opinion judge.
+
+**Foundations ("lines").** A foundation is a kind of rule (algebraic length, marginal stability, non-local stress,
+statistical closure). `lines.json` records each one's attempts and judged negatives so that nothing learned is lost.
+Foundations are worked on when they are the best next step, not in fixed slots. Where this page says "line lead",
+read "the helper session working on that foundation".
 
 **Session rotation (owner setting, 2026-12-13; replaces "permanent, pinned sessions").** A line lead is a role, not
 a session. Every turn of a long session re-reads its whole context, so an old session is expensive however little it
@@ -46,10 +48,6 @@ tables, caveats and paper rows go in `STATE.md` or the log on the branch, never 
 acknowledgement of an acknowledgement, no restating what the commit says. Batch related events into one message. The
 coordinator replies only with a ruling (ACK, conditions, or a refusal) and puts any long conditions in a file on main.
 A freeze the coordinator has verified on the remote may be run without a second message unless the ack says otherwise.
-
-**Trial period (2026-12-11).** The structure on this page is frozen until each active line has three judged attempts.
-Until then only faults are fixed (a rule that cannot be followed, a broken tool); roles, lanes, slots and stages are
-not redesigned. At the end of the trial the strategy review judges the structure on what the lines produced.
 
 ## Compete on ideas, share facts
 
@@ -79,9 +77,10 @@ scoreboard. A sketch number that is later quoted as a result is an integrity fai
 
 One row per line and per reference model, generated from verified logs by `tools/lines.py`:
 
-- benchmark score by the rule of the README bar (one frozen rule, one constant set, families weighted equally);
+- benchmark score by the rule of the README bar (one frozen rule, families weighted equally);
 - rows attempted and rows passed, so a young line is not mistaken for a failed one;
-- number of calibrated constants and of per-flow switches (the second must be zero);
+- number of fitted constants and of per-flow switches (both must be zero for a candidate, by the goal of
+  2026-12-16; a rule with fitted constants is shown as a reference and cannot win);
 - held-out result from the sealed set;
 - judged attempts and the current run of negatives.
 
@@ -90,56 +89,51 @@ Until it does, it stays in the sketch lane.
 Before that, and before any session is spent, a foundation passes the **standing screen** in [entry_exam.md](entry_exam.md) (adopted 2026-12-13): it returns its prediction for the Couette-over-channel normal-stress ratio at matched local state and the four stress ratios per flow, on paper or from a cheap script.
 
 **Winning.** The public rows rank the lines. A line is ahead only when it also holds on the sealed held-out set,
-which no line sees ([vault/README.md](vault/README.md)). Tuning toward the public rows is the main risk of a
+which no line sees ([vault/README.md](vault/README.md)), and uses no fitted constant ([goal.md](goal.md)). Tuning toward the public rows is the main risk of a
 competition; the held-out set, the constant count and the judge are the guards.
 
 ## Turnover
 
-- There are **four active slots** (the shared usage limit does not carry more: seven concurrent sessions stalled
-  each other on 2026-12-11).
-- **Minimum tenure:** a line gets three judged attempts before it can be displaced.
-- **Three judged negatives in a row on the same foundation:** the line changes its foundation (a new charter, judged
-  by the coordinator as different in kind, not a patch) or goes to the bench.
-- **Bench, not delete:** a benched line keeps its branch and state and can return when new data or a new tool changes
-  its odds. A line holding the best score stays on the scoreboard as the score to beat even when benched.
-- **Fork:** if a sketch shows promise outside the line's charter, it goes to the backlog as its own charter and
-  competes for a slot; the parent line stays on its charter.
-- Lines are ranked for displacement by what they taught (doors closed cleanly, tools and data produced, held-out
-  performance), not by the public score alone.
+- **Two failed freezes or designs in a row on one idea:** stop and re-derive from the named broken assumption, or
+  close the idea as a negative ([lessons.md](lessons.md)).
+- **Three judged negatives in a row on the same foundation:** the foundation changes in kind (a new charter, not a
+  patch) or goes to the bench.
+- **Bench, not delete:** a benched foundation keeps its branch and state and can return when new data, a new tool or
+  a new derivation changes its odds. The best-scoring rule stays on the scoreboard as the reference to beat.
+- Foundations are ranked by what they taught (doors closed cleanly, tools and data produced, held-out performance),
+  not by the public score alone.
 
-## When one line pulls ahead
+## The test ladder (adopted 2026-12-16)
 
-The lines are not closed when one looks promising. The 46% of Result 61 looked promising, and digging only there is
-how the project got stuck. Attention shifts in stages, each tied to evidence that has passed the claim lane, and the
-other lines change role from competitor to adversary as the leader gets closer.
+A candidate climbs the cheapest step first, and every step runs two throwaway baselines beside it (a bare κy length,
+and that length with its outer part shortened by a fixed factor). A candidate that does not beat both has shown
+nothing (lesson of D76).
 
-| Stage | Evidence (verified, judged) | What the leader gets | What the other lines do |
-|---|---|---|---|
-| **Promising** | entry exam passed and one positive result in the claim lane | first place in the judge and verification queue; may run two children | carry on unchanged |
-| **Leading** | beats the best score on the scoreboard with fewer or equal constants | about half of the child-session budget; a sealed held-out reveal is prepared | carry on; one line is named **challenger** and spends half its time designing the rows and data on which the leader should fail |
-| **Closing** | meets the public-row thresholds of tier 2 in [goal.md](goal.md) | the rule is frozen; sealed held-out reveal; second-opinion judge; outside reader | pause their own foundations for a fixed period (three working days by default) and attack: independent re-implementation, rows outside its coverage, the scout hunts flow classes it has not seen |
-| **Survived** | holds on the sealed set and through the attack period | becomes the incumbent; work moves to tier 3 and to new flow classes | benched with their state kept; one independent line and the scout keep running |
-| **Did not survive** | fails the sealed set or an attack finds a row it cannot pass | back to its own line with the failure named | resume where they paused; what they learned attacking is in the ledger |
+1. Paper derivation with its constants registry ([constants.md](constants.md)), then the judge (DERIVATION).
+2. Wall flows (channel, pipe, Couette): seconds. The rule must *produce* the logarithmic slope, not take it as input.
+3. Jets, wakes and mixing layers: seconds.
+4. Boundary layers: minutes, each started from two inflow stations to show the measured inflow does not drive the answer.
+5. The 2-D separated flows (requirement R11): only for a rule that survives steps 2-4.
 
-Rules that hold at every stage:
+Steps 2-4 are `validation/turbmom_ladder.py`. They are screens in the sketch lane until the rule is frozen and the
+claim lane's reservation, gate, audit and replay are done; only then does a number reach the scoreboard.
 
-- Resources move by child sessions, not by removing lead seats: every active line keeps its lead.
-- Until a rule has survived, **at least one line on a different foundation and the scout keep running**. They are
-  the insurance against the leader being wrong and the source of the attack.
-- A line's judged negatives and tools are shared whether it is ahead or behind; a benched line's work stays in the
-  ledger and the requirements list, so nothing learned is lost when a line stops.
-- The coordinator decides the stage from the scoreboard and records it in the strategy review; a stage change is one
-  of the things the owner is told about.
+## When a rule pulls ahead
+
+A rule that leads on the public rows is frozen, revealed against the sealed held-out set, sent to the second-opinion
+judge and an outside reader, and attacked: an independent re-implementation, rows outside its coverage, and the scout
+hunting for the flow on which it should fail. Until it survives that, work on at least one other foundation
+continues.
 
 ## Scout and backlog
 
-The scout runs at every strategy review and whenever a slot opens. It writes charters to
+The scout runs at every strategy review and whenever a foundation is benched. It writes charters to
 [ideas/backlog.md](ideas/backlog.md). Sources: anomalies in committed data that no active line explains; the
 negatives ledger read as constraints on what can still work; fields outside turbulence modelling; ideas from the
 owner and the coordinator (added at any time, marked with their source).
 
 Admission of a backlog idea: prior-art check with a novelty rating ([novelty loop](orchestration.md#novelty-loop)), then a sketch-lane **audition** (about two hours, one cheap decisive
-test declared first), then a slot if one is free or a line is due for displacement.
+test declared first), then a helper session when it is the best next step.
 
 ## Strategy review (reports to the owner unprompted)
 

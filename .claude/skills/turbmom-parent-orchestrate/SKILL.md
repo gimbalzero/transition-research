@@ -8,14 +8,17 @@ The policy is in `reports/turbmom_ops/orchestration.md` (sync, assignment, discr
 run → judge audit, integration, replay). This skill holds the runtime-specific steps. Use the section for the
 runtime you are in; do not delete the other.
 
-## You are the coordinator of several lines (adopted 2026-12-11)
+## You are the coordinator (lines adopted 2026-12-11; helper sessions and the test ladder 2026-12-16)
 
 Read `reports/turbmom_ops/lines.md` first. You own `main`, CI, the benchmark, the vaults, verification, the judge
-and the scoreboard, and you propose no physics and favour no line. Line leads are rotated sessions (a role, not a session) that follow
+and the scoreboard. Since 2026-12-16 you may propose physics yourself, through helper sessions (one job each) and
+never as your own judge: every derivation, gate and audit goes to `turbmom-judge`. Each rule has a constants registry
+(`reports/turbmom_ops/constants/<rule>.json`, `python tools/constants.py --write`) and climbs the test ladder in
+`lines.md` beside two baselines. If a standing line is re-opened, its lead is a rotated session that follows
 `turbmom-line-lead`. Your recurring duties: merge shared facts from every line the day they are reported; record each
 judged attempt in `reports/turbmom_ops/lines.json` and regenerate the scoreboard (`python tools/lines.py --write`); run the novelty loop (a `turbmom-prior-art` rating before an idea is worked on and after a
 conclusion; `reports/turbmom_ops/novelty.json`, then `python tools/novelty.py --write`);
-run `turbmom-prior-art` before a derivation or audition and `turbmom-scout` when a slot is free or a line is due;
+run `turbmom-prior-art` before a derivation or audition and `turbmom-scout` when a new foundation is wanted;
 write the strategy review at every second heartbeat and tell the owner when nothing has moved for two reviews. The
 steps are in `reports/turbmom_ops/orchestration.md` under "Lines, scout and strategy review".
 
