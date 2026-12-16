@@ -11180,3 +11180,97 @@ Re_τ 2000 signs give ½ < p < 3/2 and q > 0. Added by revision 1: with the code
 p, p + q ∈ {−1, 0, 1, …}, and no member survives the committed conditions S1–S5 and T1–T4.
 
 Nothing is frozen; no solver was run.
+
+## D78 (2026-12-16). Can a marginal-stability condition set the coefficients of a momentum-transport rule (1/κ and B; then an outer or free-shear number) with nothing matched to data? Paper only. Status: OPEN (§0 committed before any evaluation). Helper session `claude/d78-marginal-stability`.
+
+### 0. Candidate marginality conditions (committed before evaluating any of them; order fixed)
+
+Owner decision 2026-12-16: zero fitted constants. D77 left the marginal-stability route (its P7, A3) "not attempted".
+This list fixes, before anything is computed, every condition that will be examined, what each holds fixed, what it
+solves for, how many numbers it can fix, and how it is posed where there is no wall. A condition added later is marked
+"added after §0" with its reason; none is dropped or chosen for the value it gives. Measured κ and B are compared only
+after the numbers are committed in a log.
+
+**Disclosure: what the author knew or expected while writing this list.**
+- Read before writing: the `stability` line's STATE (S1-S8, D49), its three prior-art reports, the `prior_art.md`
+  entry, D77 and both judge reports. Not read in full by anyone in the project: Malkus 1956, Reynolds & Tiederman
+  1967, del Álamo & Jiménez 2006, Pujals et al. 2009, Kashyap et al. 2024 (abstracts and secondary summaries only).
+- Relayed (not read): the measured channel profile is stable under the molecular operator, its neutral Reynolds number
+  25 times the observed one, and Malkus's marginal profile of greatest dissipation in the Cess family disagrees with
+  experiment (Reynolds & Tiederman 1967); the measured profile with a Cess or DNS eddy viscosity in the operator has
+  every eigenmode damped (del Álamo & Jiménez 2006; Kashyap et al. 2024), yet shows transient energy growth.
+- SEEN (screen-grade, S1): with a uniform eddy viscosity on the disturbance, the modal condition R_T = Re_c gives
+  plane jet S 0.88, round jet 0.14, plane wake 0.37, and no neutral state for the tanh mixing layer (Re_c = 0).
+  Condition F2 below is that condition; its free-shear numbers are therefore not blind.
+- Expected before computing: M1 and M2 give a κ far below 0.38 or one that drifts with Re_τ (the measured profile is
+  strictly stable with margin under both operators, so the neutral member of a family through it lies elsewhere).
+  The energy condition (M4) is the one whose value the author cannot guess: transient growth at the measured profile
+  means its root lies above the measured κ, by an unknown amount. An order-of-magnitude argument written now: in a log
+  layer the eddy-viscosity operator has the local Reynolds number U′y²/ν_t = 1/κ² ≈ 6, far below shear-flow critical
+  values, so a modal root, if any, is expected at κ of order Re_c^(-1/2), i.e. 0.01-0.1.
+
+**Notation.** Fully developed channel, walls at y = 0, 2h; τ(y) = τ_w(1 − η), η = y/h, exact. The mean-balance eddy
+viscosity ν_m ≡ τ/U′ − ν (= −⟨uv⟩/U′) is a definition, not a closure. A family F_θ is a stated form of ν_t with free
+numbers θ; the mean profile then follows from (ν + ν_t)U′ = τ. Wall families used (both chosen structures, fixed now):
+- **W1 (Cess 1958, as in Reynolds & Tiederman and del Álamo & Jiménez):** with ỹ = 1 − η ∈ [−1, 1],
+  ν_T/ν = ½[1 + (κ²Re_τ²/9)(1 − ỹ²)²(1 + 2ỹ²)²(1 − e^{−y⁺/A})²]^{½} + ½, θ = (κ, A).
+- **W2 (two-wall mixing length with van Driest damping):** ν_t = l²|U′|, l = κ y(1 − η/2) (1 − e^{−y⁺/A}) on the half
+  channel, θ = (κ, A). Used only to show how much a number depends on the family.
+- A is held at 25.4 (the W1 literature value; a fitted number of that family) for single-number conditions, and varied
+  over {20, 25.4, 30} as a sensitivity. B is computed from (κ, A) by quadrature of the inner layer, exact given the
+  family.
+
+**Operators** (linearised incompressible Navier-Stokes about the mean, parallel flow):
+- **L_mol:** molecular viscosity only on the disturbance.
+- **L_ev0:** disturbance stress 2(ν + ν_t) s_ij with ν_t frozen (Reynolds & Hussain 1972 form). Closure assumption:
+  the eddies act on the disturbance as on the mean (Boussinesq on the disturbance).
+- **L_ev1:** L_ev0 plus the linearised response of ν_t = l²|S| at fixed l (perturbation of |S| only). Exact algebra to be
+  shown in §3: this adds the stress 2ν_t s_xy to the xy and yx components only.
+- **L_tr** (k-ε, k-ω, S-A linearised with their transported fields): **not a candidate.** Its operator carries that
+  closure's fitted constants, so any number it fixes inherits them (R4). Recorded, not evaluated.
+
+**Criteria.**
+- **modal:** σ* ≡ sup over real wavenumbers (α, β) of the temporal growth rate = 0. Whether the spatial form differs
+  is item E-c of §3.
+- **energy:** the largest instantaneous growth rate of disturbance kinetic energy over all divergence-free fields with
+  the boundary conditions is zero (Serrin-Joseph energy stability with the operator's own dissipation).
+- **transient threshold** (G_max(T) = G* at a horizon T): **not a candidate** without a derivation of G* and T; each
+  is a chosen number (S3 and Markeviciute & Kerswell 2024 take them from DNS). Recorded, not evaluated.
+- **extremum (Malkus):** among the neutral members of a family, the one of greatest momentum transport (greatest
+  friction at fixed Re_τ; in free shear the greatest spreading).
+
+**The conditions.** For each: operator; criterion; wavenumbers; held fixed; solved for; how many numbers it can fix
+(independent scalar equations); posing in a jet, wake and mixing layer; requirement rows it must meet and the ones
+at risk.
+
+| # | Operator, criterion | Wavenumbers | Held fixed | Solved for | Numbers it can fix | Posing without a wall |
+|---|---|---|---|---|---|---|
+| M1 | L_mol, modal (Malkus; Reynolds & Tiederman) | all real (α, β) | family W1 with A, Re_τ | κ_m(Re_τ) | 1 per Re_τ; a universal κ only if κ_m does not drift with Re_τ | similarity profile of the flow with the family's ν_t, molecular ν on the disturbance at the flow's Re |
+| M2 | L_ev0, modal | all real (α, β) | as M1 | κ_m(Re_τ) | as M1 | similarity profile with uniform ν_t (the only constant-free free-shear family available; S1): R_T = Re_c fixes the spreading rate S of each flow |
+| M3 | L_ev1, modal | all real (α, β) | as M1 | κ_m(Re_τ) | as M1 | as M2 with ν_t = l²|U′|, l uniform across the layer |
+| M4 | L_ev0, energy | all (α, β), all fields | as M1 | κ_E(Re_τ) | as M1 | as M2: R_T = Re_E fixes S |
+| M4′ | L_ev1, energy | as M4 | as M1 | κ_E′(Re_τ) | as M1 | as M3 |
+| M5 | M1-M4 neutral set + extremum | as the base condition | family W1, Re_τ | (κ, A), hence (κ, B) | 2 (neutrality + stationarity in the second number) | in a one-number free-shear family the extremum has nothing left to choose; posed only if a two-number family is supplied |
+| M6 | local (height-by-height) marginality: short-wave (WKB) disturbances at each height neutral | |k| → ∞ | any profile | a profile ν_t(y) | a function, if the local criterion is non-degenerate | same statement at every point of a free layer |
+| M7 | functional: neutral for every wavenumber in a band (a continuum of neutral modes), L_ev0 | all k in the band | any profile | a profile ν_t(y) | a function, if solvable | same in a free layer |
+| M8 | log-layer reductions of M2, M3, M4 (the self-similar layer U′ = u_τ/(κy), where ν_m = κu_τy − ν is exact) | scale-relative (growth over the shear at the mode's height) | nothing (no family needed) | κ | 1 (κ); B cannot enter (to be shown in §3) | no log layer; the free-shear counterpart is the M2/M4 similarity-flow posing |
+
+**Requirement rows each must meet (to be checked in §3/§5).** All: R1 (Galilean: a uniform shift of U shifts the
+frequency only), R2 (tensor form of the disturbance stress), R3 (scales from the flow), R4 (the condition carries no
+number; the held-fixed family numbers, A and the family shapes, must be counted as chosen or fitted), R5 (laminar
+limit: below the laminar profile's own critical value the condition must give ν_t = 0), R6 (ν_t ≥ 0), R7 (from the
+family), R8 (the mean balance is solved exactly), R9 (inputs: geometry, ν, driving), R10 (an eigenproblem is defined in
+any geometry; separated flows need global modes), R11 (one global-stability evaluation per solver; not attempted here).
+At risk: R4 through the family and A; R10 for M1 (molecular marginality may have no solution in free shear, to be
+checked); R5 for every modal condition (subcritical transition: the channel is turbulent below the laminar Re_c).
+
+**What the known results already decide, and what they do not (to be confirmed in §3).** Reynolds & Tiederman decide
+that the *measured* channel profile is not neutral under L_mol and, within W1, that M5 on L_mol misses experiment
+(relayed). del Álamo & Jiménez and Kashyap et al. decide that the *measured* profile is not neutral under L_ev0. None
+of them, as relayed, reports the κ at which a family through the measured profile becomes neutral, its Re_τ
+dependence, the L_ev1 or energy versions, the log-layer reduction, or a free-shear posing of the same condition. Those
+are what §3-§5 compute.
+
+**Order of work.** §3 exact consequences (E-a ... ), then the numerical evaluation of M1-M8 in
+`validation/turbmom_d78_marginal.py` (each number logged and committed), then comparison with measured κ, B and the
+free-shear bands in a later commit, then §6 (prediction or scoped negative).
