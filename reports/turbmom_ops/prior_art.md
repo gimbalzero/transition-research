@@ -549,3 +549,13 @@ reduction; the premise is Galbraith, Sjolander & Head 1977. D72 differs in a fix
 0.15β_c/β at large β), α = 1 from the model's own balance, and the freeze into the harmonic edge cap (N2 for that
 combination). Known failure that bears on A72.2: the log-region extent shrinks as the APG grows (Huang & Bradshaw 1995,
 Knopp et al. 2021, Bi eq. 17). No published test of such a length on Rkein 2023 or Coleman 2018 was found.
+
+**D73 APG outer-layer excess (AFTER, 2026-12-16, N1, medium, shallow;
+[report](prior_art_reports/d73_outer_length_after.md)).** Bi 2026 (arXiv:2604.26225) uses the same frozen-stress
+integral (eq. 5) and tabulates the measured wake l_m/δ against β: it falls from about 0.09–0.10 at β≈0 to about 0.074
+at β ≥ 2, so a ZPG-calibrated outer length is too long under APG and D73's sign follows. Coleman, Rumsey & Spalart 2018
+froze DNS stresses (near-perfect C_f) and DNS ν_t (poor) on Case C. History effects on the outer layer at matched β are
+published for statistics (Schlatter et al. 2018; Gungor, Gungor & Maciel 2025; Mahajan et al. 2026) but no
+mixing-length test separating local outer length (R1) from history (R4) was found (N2 for that part). Candidate
+held-out data with stresses: Kitsios β=1/39, Pozuelo 2022, Lee & Sung, Skåre & Krogstad 1994, Spalart & Watmuff 1993,
+Coleman Case E.

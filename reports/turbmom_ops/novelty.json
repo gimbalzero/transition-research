@@ -959,6 +959,22 @@
    "difference": "fixed 0.15 delta99 cut-off with F frozen and passed into the harmonic edge cap; alpha = 1 from the model's own balance; max(.,1) bit-identity; blind test on Rkein/Coleman; rearrangements, not a new mechanism",
    "report": "reports/turbmom_ops/prior_art_reports/d72_apg_inner_length_before.md",
    "second_check": null
+  },
+  {
+   "item": "D73 APG outer-layer excess",
+   "kind": "conclusion",
+   "title": "Frozen-stress equilibrium with the Principle's delta99 outer cap gives a middle/outer velocity-defect excess under APG (Coleman Case B, 4/4 beta>=1 stations); R1 outer length vs R4 history left open",
+   "stage": "after",
+   "date": "2026-12-16",
+   "commit": "2d8ef4d",
+   "rating": "N1",
+   "confidence": "medium",
+   "depth": "shallow",
+   "read_in_full": 1,
+   "nearest": "Bi 2026 (arXiv:2604.26225): same frozen-stress integral (eq. 5) and measured wake l_m/delta falling with beta (0.09-0.10 to ~0.074), so a ZPG-calibrated outer length is too long under APG",
+   "difference": "applied to the Principle's harmonic delta99 cap on non-equilibrium Coleman Case B with an exact region split and ZPG-referenced sign test; R1/R4 separation for a mixing length not found published (N2 for that part)",
+   "report": "reports/turbmom_ops/prior_art_reports/d73_outer_length_after.md",
+   "second_check": null
   }
  ],
  "owed": [
