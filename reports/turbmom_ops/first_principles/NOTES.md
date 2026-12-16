@@ -1365,3 +1365,13 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   - G2 on n80 is therefore expected to fail. In that case, 9.20 freezes neither a⁵ nor a⁶, and the next rival is the two-time system, or a realisable operator Markovian closure (9.18 answers item 4).
   - The paper on that rival starts now, so that no time is lost waiting for n80.
   - The n80 runs continue: G2 is read formally on them, and G1 and G3 are read as well.
+
+### 01:05 UTC, 2026-12-16: a⁸ INVALID by R5 (DERIV 9.22.9); option 2a screened by E0
+- R5 (two-time kernel PSD test of the LRA operator legs Q = G R) on the a⁵ states:
+  - n48: −1.70e-3 and −3.63e-2;
+  - n64 (iteration 58, not converged): −1.88e-3 and −4.34e-2;
+  - n80 (converged): −1.53e-3 and −4.70e-2 (φ = 0, π/2);
+  - each value is stable under sampling and time-step refinement.
+- Verdict, by the coordinator's rule: a⁸ is INVALID by R5. Broken assumption: A2′ (FDT legs). No long a⁸ run.
+- There is no STATE.md for this line under reports/turbmom_ops/lines/, so this file and DERIV carry the record.
+- Option 2a chosen on paper (9.23.8). E0 (fp95) is running; it is a sketch with its rule committed before the run.
