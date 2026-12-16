@@ -10064,9 +10064,9 @@ Principle's outer length (D73 audit). It is a **report-only diagnostic** on seen
 
 No rule is changed; the oracle and the baselines are options, off by default. Ledger #94 (R1 against R4) is planned.
 
-## D75 (2026-12-16). R1 against R4 for the D73 outer excess: a null control (DR1), an estimator test (DR3) and literature baselines, from the discriminator DESIGN (3ea29d3). Paper first. Status: FROZEN PLAN, for the judge (DERIVATION). Nothing run. Research session `claude/principle-jets-derivation`.
+## D75 (2026-12-16). R1 against R4 for the D73 outer excess: a null control (DR1), an estimator test (DR3) and literature baselines, from the discriminator DESIGN (3ea29d3). Paper first. Status: revision 1 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `judge/D75_derivation.md`): narrowed to one test, R1 against R4h, on held-out Gungor/Maciel DNS (§6); DR1 and DR3 DROPPED; the baselines rebuilt on a read source. Nothing downloaded, nothing run. Research session `claude/principle-jets-derivation`.
 
-### 1. Starting point (design, stored verbatim at `discriminator/D73_R1R4_design.md`)
+### 1. Starting point (design, stored verbatim at `discriminator/D73_R1R4_design.md`) [§1–§5: SUPERSEDED by §6, kept for the record]
 
 **Paper fact.** Under the D73 construction, Q < 0 holds exactly when l_P exceeds the measured ℓ = √(−uv)/S, weighted
 by stress, beyond its ZPG value. No rival disputes H1 itself.
@@ -10187,3 +10187,147 @@ On the DR1 stations, and on the D73 Phase B Case B stations (SEEN; report-only t
 URLs and licences only. Nothing has been downloaded or opened.
 
 **Ledger:** #94 is restated for D75: DR1 tests A4; DR3 tests R4m; R1 against R4h waits for DR2's data.
+
+### 6. Revision 1: one test, R1 against R4h, on held-out Gungor/Maciel DNS (supersedes §1–§5)
+
+**Status of what follows.** It is an **assumption test** of ledger #94. **Its result is never evidence for a law.**
+
+**Dropped (judge report 1, coordinator decision):**
+- DR1: about one measurement, next to the seen T72′ Case A −3.0 row, and unable to establish physics.
+- DR3: undecidable, since its R4h ratio is not implied and its forks are open.
+- The literature Escudier baseline: **no source I have read states the 0.09 δ constant**. Johnson & King 1985 refers
+  it to their Ref. 5, which I have not read.
+
+**Paper fact, corrected (judge finding 10).** The sign of the integrand of Q follows exactly from l_P against the
+measured ℓ = √(−uv)/S, pointwise. The sign of the integral does not: its weighting is S²/(1 + 2ℓ²S) only to first
+order. Clipping τ ≥ 0, and the region near the edge where ℓ is undefined, are outside the statement.
+
+#### 6.1 Data and stations (from documentation text only; no data file opened)
+
+**Source.** T. R. Gungor, A. G. Gungor & Y. Maciel (22 Feb 2024), "Datasets of three non-equilibrium pressure
+gradient turbulent boundary layers", the documentation PDF at https://yvanmaciel.gmc.ulaval.ca/databases/ (mirror
+http://web.itu.edu.tr/gungoray/databases/), Tables 1–3. It was read by a research agent for this line; the numbers
+below are quoted from its report.
+
+**The flows:**
+- **DNS16:** Gungor, Maciel, Simens & Soria 2016, Int. J. Heat Fluid Flow 59, 109–124. No open version was found, and
+  its forcing is not verified.
+- **DNS22:** T. R. Gungor, Maciel & A. G. Gungor 2022, J. Fluid Mech. 948, A5; arXiv:2112.02980. Top suction/blowing
+  and a ZPG inflow.
+- **DNS23:** T. R. Gungor, A. G. Gungor & Maciel 2024, J. Fluid Mech. 997, A75; arXiv:2402.13067. Top suction/blowing,
+  β_ZS rising nearly linearly to x/δ_av ≈ 12 and then falling.
+- arXiv:2505.10011 (Table 1) gives β_ZS rising then falling in all three, DNS16 fastest.
+
+**Definitions (documentation):**
+- δ is where U = 0.99 U_inviscid (Griffin, Fu & Moin 2021), and U_e = U(δ);
+- β_RC = (δ*/ρu_τ²) dp_e/dx, which is the Clauser β this project uses;
+- β_ZS = (δ/ρU_ZS²) dp_e/dx;
+- no statistical uncertainty is stated.
+
+**Stations used** (documentation values; columns are β_RC, Re_τ, H and the branch of β_ZS at the station):
+
+| Pair | Station a | Station b | Matched β_RC, Re_τ | History contrast (the paper text) |
+|---|---|---|---|---|
+| P1 | DNS23 S4: β_RC 33.15, Re_τ 714, H 2.65, β_ZS 0.090 | DNS23 S5: β_RC 30.38, Re_τ 721, H 2.88, β_ZS 0.054 | 9% in β, 1% in Re_τ | same flow; S5 lies 2.9 δ_av further along the falling β_ZS branch, with more accumulated deceleration |
+| P3 | DNS16 S2: β_RC 3.19, Re_τ 452, H 1.60, β_ZS 0.524 (at or near the β_ZS peak, rising) | DNS22 S2: β_RC 3.68, Re_τ 649, H 1.66, β_ZS 0.332 (falling: S1 0.373 → S2 0.332) | 15% in β, Re_τ ratio 1.44 | rising/peak against falling branch |
+
+**The selection rule** (frozen; applied to the documentation tables only):
+- a pair qualifies if |Δβ_RC|/β_RC ≤ 15% and the Re_τ ratio is ≤ 1.5;
+- the history order must be unambiguous from the paper text (same flow, or different β_ZS branch);
+- the station must be attached (C_f > 0);
+- **the outcome:** pairs P1 and P3.
+
+**Candidates excluded, declared:**
+- DNS16 S3 against DNS22 S4 (both falling, accumulated history not ordered by the text);
+- DNS16 S1 against DNS22 S1 (branch of DNS22 S1 ambiguous);
+- all pairs with a Re_τ ratio > 1.5;
+- DNS16 S8 (C_f < 0).
+
+#### 6.2 The quantity and the predictions
+
+**Q per station** (D73 §10 reading B):
+- Q = (ΔU_M + ΔU_O)_P − ref(Re_τ), using the database's δ and U_e;
+- regions I y⁺ ≤ 100, M y⁺ > 100 and η ≤ 0.5, O 0.5 < η ≤ 1;
+- Y = c·δ;
+- the ref is Phase A's pooled ZPG set, Re_τ-matched (Re_τ 302–1058 here, within the DNS/LES range).
+
+The edge convention (0.99 U_inviscid) differs from the ZPG datasets' δ₉₉. That is declared. u_edge (δ ± 1%) is a
+reported convention, not a cover.
+
+**Pair statistic.** ΔQ = Q_a − Q_b. The history order is b more-decelerated than a (P1: b = S5; P3: b = DNS22 S2).
+
+**Band per pair:** B = b_a + b_b, with each b as D73 §11:
+- u_num (2:1 subsample); u_num(ref); u_match; u_DL; u_ref;
+- u_stat as |Q(station) − Q(station with every other column x-shift)|. It is **not available**: the database gives
+  single stations, not neighbouring columns. So u_stat = 0 is declared as an omission (no statistical uncertainty is
+  stated by the authors);
+- u_edge.
+
+**R1 allowance for the Re_τ mismatch.** R1 lets Q depend on local Re_τ. Its Re-slope, from the design's SEEN pair, is
+s = −3.4 ± 1.8 per unit ln Re_τ (−1.5 ± 0.8 over ln(1250/800)).
+- R1 predicts ΔQ ∈ s·ln(Re_τ,a/Re_τ,b) ± (1.8·|ln(Re_τ,a/Re_τ,b)| + B).
+- P1: ln ratio −0.010, so ΔQ ∈ [−B − 0.05, +B + 0.05], centred near 0.
+- P3: ln ratio −0.362, so the R1 centre is +1.23 and the half-width is 0.65 + B.
+
+**R4h (history).** The more-decelerated station has the larger outer excess. The SEEN Rkein falling branch (−4.2/−4.5)
+is more negative than its rising branch (−1.6/−2.5). So R4h predicts **ΔQ above the R1 interval**: Q_b more negative.
+
+**Signed classification per pair:**
+- ΔQ inside the R1 interval: **R1-consistent**;
+- ΔQ above it: **R4h-consistent**;
+- ΔQ below it: **anti-history**, reported (neither rival).
+
+**Verdict:**
+- **R1 SUPPORTED** if both pairs are R1-consistent;
+- **R4h SUPPORTED** if both are R4h-consistent;
+- **NEITHER** for any mix, with each pair reported;
+- **NO VERDICT** if either pair is UNRESOLVED (u_num(W) > 2 at either station; no reference coverage; δ or U_e
+  missing from the file).
+- It separates neither R4h from R5 nor R1 from R1′ (H). H differs within P1 (2.65 against 2.88), so an H-local closure
+  predicts a difference there too. That is declared.
+
+#### 6.3 Baseline (on the same four stations; report only)
+
+**Johnson & King 1985, NASA TM-86826,** the equilibrium form (σ = 1), Eqs. (1)–(3) as printed on p. 3 of the scanned
+TM. I read it myself from pdftotext of the NTRS copy (not committed):
+- ν_t = ν_to(1 − exp(−ν_ti/ν_to));
+- ν_ti = D²·0.4y·(−u′v′)_m^{1/2};
+- ν_to = 0.0168 U_e δ*/[1 + 5.5(y/δ)⁶].
+
+**Declared omissions and choices:**
+- D (the TM refers to Ref. 5) is taken as van Driest 1 − exp(−y⁺/A) with the Principle's A = 25.2;
+- (−u′v′)_m is the measured maximum (frozen stress);
+- δ and δ* are the database values;
+- no pressure-gradient correction of A⁺ and no low-Re correction (none is in the TM text read).
+
+**Frozen stress:** ν_t does not depend on S here, so S_eq = τ/(ν + ν_t). Its own ZPG reference is built the same way.
+
+**Reported:** the baseline's ΔQ per pair, classified by the same rule. **No verdict.** It shows whether a standard
+equilibrium outer closure shows the same pair pattern.
+
+#### 6.4 Constants (judge finding 5)
+
+| Constant | Kind | Source |
+|---|---|---|
+| κ 0.401, A 25.2, p 0.639 | calibrated | channel |
+| c 1.118 | calibrated with this estimator family | one ZPG station |
+| 0.0168, 5.5, (y/δ)⁶, 0.4 | external | Johnson & King 1985 Eqs. (2)–(3) |
+| 15% (β match), 1.5 (Re_τ ratio), y⁺ 100, η 0.5 | design conventions | — |
+| s = −3.4 ± 1.8 | SEEN estimate | the design's pair (Rkein x693 against m16n), not derived |
+| u_num(W) > 2 (UNRESOLVED gate) | convention | D73 §7 |
+
+#### 6.5 Forks closed
+
+- **δ, U_e, u_τ, C_f:** the database's definitions and values (U_e = U(δ), δ at 0.99 U_inviscid).
+- **Derivatives:** np.gradient (edge_order 1) on the native grid, with a wall point prepended if absent.
+- **τ⁺:** S⁺ − uv⁺, clipped at 0.
+- **Profiles:** each pair uses each station's profile file as provided, without any interpolation in x.
+- **Downloads:** happen only after the judge passes this revision. They go into data/, with a README, the citation and
+  python −I (a clean step).
+- **Script:** `validation/turbmom_d75_r1r4h.py`, written after the download.
+
+**Ledger #94 (restated).** The D73 outer excess depends on local (β_RC, Re_τ) only (R1) rather than also on upstream
+history (R4h). It is tested on two held-out Gungor/Maciel pairs. This is an assumption test, never evidence for a law.
+The earlier claim "is APG physics, not a Coleman artefact" is withdrawn.
+
+**F10.** D74 F10 is answered: the status lines above label the result an assumption test, never evidence.
