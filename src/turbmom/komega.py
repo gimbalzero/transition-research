@@ -38,7 +38,8 @@ def solve(geometry, Re_tau, yp=None, model="1988", iters=40000, cfl=0.5, tol=1e-
     yf = 0.5 * (yp[1:] + yp[:-1]); rf = (Re_tau - yf) if geometry == "pipe" else np.ones(n - 1)
     dyf = np.diff(yp)
     vol = np.empty(n); vol[1:-1] = 0.5 * (yp[2:] - yp[:-2]); vol[-1] = 0.5 * dyf[-1]; vol[0] = 1.0
-    w_wall = 6.0 / (c["b"] * yp[1] ** 2)
+    sn = c.get("sn", 1.0)   # sketch option (absent = 1.0 = unchanged): molecular-viscosity coefficient in the omega diffusion
+    w_wall = 6.0 * sn / (c["b"] * yp[1] ** 2)
     # start from a mixing-length state
     l = 0.41 * yp * (1 - np.exp(-yp / 26)) * np.sqrt(np.maximum(tau, 0.02))
     S0 = np.maximum(tau, 1e-3) / (1 + l**2)
@@ -69,7 +70,7 @@ def solve(geometry, Re_tau, yp=None, model="1988", iters=40000, cfl=0.5, tol=1e-
         k = np.maximum(_solve_tri(lo, di, up, rhs), 1e-14); k[0] = 0.0
         # omega equation
         nut = k / w
-        kf = rf * (1 + c["s"] * 0.5 * (nut[1:] + nut[:-1])) / dyf
+        kf = rf * (sn + c["s"] * 0.5 * (nut[1:] + nut[:-1])) / dyf
         aw[1:] = kf / (rw[1:] * vol[1:]); ae[1:-1] = kf[1:] / (rw[1:-1] * vol[1:-1])
         cd = c["sd"] / w * np.maximum(np.gradient(k, yp) * np.gradient(w, yp), 0.0)
         di = 1 / dt + aw + ae + c["b"] * w

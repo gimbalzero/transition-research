@@ -1,0 +1,13 @@
+SKETCH, SCREEN-GRADE. Sketch lane only: never evidence, never on the scoreboard, the README or a result.
+default bit-identity (Wilcox 2006, channel Re_tau 550, n 600): before the edit d4b788274564a273, now d4b788274564a273: IDENTICAL
+
+| sigma_nu | grid | B | spread in window | k exponent at the wall | eps y^2/(2 nu k), node 5 | k+ at y+ 260 | Ub+ | iterations |
+|---|---|---|---|---|---|---|---|---|
+| 1 (earlier sketch, control: B 2.606/2.605) | n 600, y1+ 0.05 | 2.606 | 0.151 | 3.578 | 3.000 | 2.908 | 21.559 | 246 |
+| 1 (earlier sketch, control: B 2.606/2.605) | n 1200, y1+ 0.025 | 2.605 | 0.152 | 3.743 | 3.000 | 2.908 | 21.558 | 247 |
+| 1/3 (exact wall limit) | n 600, y1+ 0.05 | -0.294 | 0.027 | 2.000 | 1.000 | 2.907 | 18.589 | 234 |
+| 1/3 (exact wall limit) | n 1200, y1+ 0.025 | -0.294 | 0.027 | 2.000 | 1.000 | 2.907 | 18.589 | 337 |
+
+sigma_nu = 1/3: B = -0.294 (n 600), -0.294 (n 1200); two grids within 2%: True; pass window 4.5 to 5.7.
+OUTCOME: OUTSIDE the window: closed, negative.
+SKETCH, SCREEN-GRADE: none of these numbers is evidence.
