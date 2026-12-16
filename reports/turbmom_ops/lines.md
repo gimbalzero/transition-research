@@ -105,19 +105,30 @@ competition; the held-out set, the constant count and the judge are the guards.
 
 ## The test ladder (adopted 2026-12-16)
 
-Status 2026-12-16: the first ladder script is NOT UPHELD by the judge as a test for tiers 0a and 0b (its baselines
-have no near-wall damping; [report](judge/ladder_and_error_size_v1_audit.md)); it is being rebuilt with a textbook
-damped mixing length as the baseline to beat, and no candidate relies on it until the judge passes it.
+Status 2026-12-16: the first ladder (two baselines without near-wall damping) was NOT UPHELD by the judge and is
+withdrawn ([report](judge/ladder_and_error_size_v1_audit.md)). The rebuilt ladder is UPHELD WITH LIMITS
+([report](judge/ladder_rebuilt_audit.md)); tiers 0a and 0b may be defined on it once that report's fixes 2 and 4
+(the baseline's r = 0 mixing-layer row, a verification row) are done.
 
-A candidate climbs the cheapest step first, and every step runs two throwaway baselines beside it (a bare κy length,
-and that length with its outer part shortened by a fixed factor). A candidate that does not beat both has shown
-nothing (lesson of D76).
+A candidate climbs the cheapest step first. Every step has **one baseline to beat**: a textbook damped mixing length
+(Van Driest damping, κ 0.41, A⁺ 26, outer cap 0.09 δ; in free shear a constant length across the layer with the
+published per-flow constants), which shares no constant with the candidate and is registered as fitted
+(`constants/baseline_textbook.json`). The rule, frozen in the script before its log: on the bar's rows, the candidate
+beats the baseline on a step when it passes strictly more rows and its median miss on the rows both have is no larger;
+a tie is "does not beat". A bare κy length is printed as a floor, and the fitted references beside it for scale;
+neither takes part in the verdict. A candidate that does not beat the baseline has shown nothing (lesson of D76).
 
 1. Paper derivation with its constants registry ([constants.md](constants.md)), then the judge (DERIVATION).
-2. Wall flows (channel, pipe, Couette): seconds. The rule must *produce* the logarithmic slope, not take it as input.
-3. Jets, wakes and mixing layers: seconds.
-4. Boundary layers: minutes, each started from two inflow stations to show the measured inflow does not drive the answer.
+2. Wall flows (channel, pipe, Couette; the bar's 26 rows): seconds. The log-law slope and intercept the rule gives are
+   printed as a reading only; that the rule produces the slope and does not take it as input is shown by its registry.
+3. Jets, wakes and mixing layers (the bar's 11 rows): seconds to minutes.
+4. Boundary layers (the bar's 34 rows): minutes. A second inflow station is run as a reading only.
 5. The 2-D separated flows (requirement R11): only for a rule that survives steps 2-4.
+
+What a step shows and does not: "beats the textbook baseline on step N" means more rows passed than that baseline on
+the bar's rows at the ladder's grids. It is not a bar pass, it is not a win over S-A or k-ω, and its counts are not
+comparable with the bar's where the grids differ (the baseline passes 22 boundary-layer rows at the ladder's grids
+and 18 at the bar's). On step 4 no fitted reference beats the baseline (the Principle 13, the bar's S-A 19).
 
 Steps 2-4 are `validation/turbmom_ladder.py`. They are screens in the sketch lane until the rule is frozen and the
 claim lane's reservation, gate, audit and replay are done; only then does a number reach the scoreboard.

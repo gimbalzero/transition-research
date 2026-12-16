@@ -156,7 +156,7 @@ proposes physics. No one marks their own work. The goal is one rule with **no fi
 rule is listed in a machine-checked register ([constants.md](reports/turbmom_ops/constants.md)) as exact, derived,
 measured, fitted, chosen or numerical, and a derived number needs its condition committed before its value is known.
 A candidate climbs a **test ladder**, cheapest step first (paper and judge; wall flows; jets and wakes; boundary
-layers; separated flows only for survivors), beside two throwaway baselines it must beat. The earlier research lines
+layers; separated flows only for survivors), beside a textbook mixing-length baseline it must beat. The earlier research lines
 below are benched; their foundations stay available. Rules: [lines.md](reports/turbmom_ops/lines.md). Standing:
 [scoreboard.md](reports/turbmom_ops/scoreboard.md).
 

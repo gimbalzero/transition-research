@@ -48,19 +48,21 @@ depends on the inflow by more than 2% has not predicted that row.
 | Tier | Condition | What may be said |
 |---|---|---|
 | 0, where we are | no constant-free rule scored yet; best rule with fitted constants 32.6% (the Principle, 6 fitted) on benchmark v5 (reading of Result 113, verification PASS), against the standard models k-ω 36.9% and S-A 32.7% (both with fitted constants) scored by the same code and rules; held-out 1/8 on Result 61's own eight held-out checks (not re-read); the sealed set of nine has not been revealed | "a benchmark and a ledger of judged negatives; no unifying rule yet" |
-| 0a, a constant-free rule exists | a rule with zero fitted constants passes the judge (DERIVATION), runs the wall step of the test ladder ([lines.md](lines.md)) with every value converged, and beats both throwaway baselines there | "a rule with no fitted constants for pipes and channels", with its measured and chosen counts and its error size |
-| 0b, constant-free across families | the same rule beats both baselines on the wall, free-shear and boundary-layer steps of the ladder, verified in the claim lane | "a rule with no fitted constants across wall, free-shear and boundary-layer flows", with its error size beside the fitted references |
+| 0a, a constant-free rule exists | a rule with zero fitted constants passes the judge (DERIVATION), runs the wall step of the test ladder ([lines.md](lines.md)) with every value converged, and beats the textbook baseline there by the ladder's frozen rule | "a rule with no fitted constants for pipes and channels", with its measured and chosen counts and its error size |
+| 0b, constant-free across families | the same rule beats the textbook baseline on the wall, free-shear and boundary-layer steps of the ladder, verified in the claim lane | "a rule with no fitted constants across wall, free-shear and boundary-layer flows", with its error size beside the fitted references |
 | 1, better than the standard models everywhere | one rule **with zero fitted constants** ahead of both reference models in **every** family, and on the sealed held-out set | "one rule that beats the standard one- and two-equation models across the tested families" |
 | 2, a working unification | at least 80% of rows in every family, at least 6 of 9 on the sealed held-out set (`heldout1`, nine targets), zero fitted constants, no per-flow switch, second-opinion judge agrees | "one rule for the tested families", with the families named |
 | 3, the stated goal | tier 2 at 95%, held on a second sealed set drawn from flow classes added after the rule was frozen, and checked by an outside researcher | "one rule for every flow tested", with the coverage table attached |
 
 No tier permits the words "all flows" or "turbulence is solved". The coverage table says which classes are tested.
 
-**Limit on tiers 0a and 0b (2026-12-16).** The judge found the first ladder's two baselines to be strawmen: neither
-has near-wall damping, so any rule with a sublayer correction beats both ([report](judge/ladder_and_error_size_v1_audit.md)).
-Until the ladder is rebuilt and passes the judge, no rule is credited with tier 0a or 0b. The rebuilt ladder keeps the
-bare length as a floor and adds a textbook damped mixing length (Van Driest damping with a constant outer length
-fraction, textbook constants, nothing shared with the candidate) as the baseline to beat, on the same rows as the bar.
+**Limit on tiers 0a and 0b (2026-12-16).** The first ladder's two baselines had no near-wall damping, so any rule
+with a sublayer correction beat both; the judge did not uphold it and it is withdrawn
+([report](judge/ladder_and_error_size_v1_audit.md)). The rebuilt ladder has one baseline to beat, a textbook damped
+mixing length with textbook constants and nothing shared with the candidate, on the bar's rows, with its rule frozen
+before its log; the judge upheld it with limits ([report](judge/ladder_rebuilt_audit.md)). No rule is credited with
+tier 0a or 0b until that report's remaining fixes are done. Beating the baseline is not a bar pass and not a win over
+the standard models; on boundary layers the baseline passes more rows than any fitted reference.
 
 **Two scores, one bar.** The bar counts rows inside the measured band and does not change. Beside it, the error-size
 score ([error_size.md](error_size.md), `tools/error_size.py`) says how far outside the band each rule is, in units of
