@@ -11531,6 +11531,17 @@ committed (6d999b5e, 05:47:48Z), but it was not read until after §9 (2b5a9744).
 - *Nikolaidis, Farrell & Ioannou 2018: Malkus's conjecture holds for the streamwise-varying mean at Lyapunov exponent
   0.* Nonlinear statistical marginality; already outside §7's scope.
 - *Kitsios et al. 2010.* Not a marginality condition. No bearing.
+- *Reynolds & Tiederman 1967 (relayed): measured profiles stable under L_mol; the maximum-dissipation marginal profile
+  does not match.* **Repeated** by D78's M1 and M5 inside the same Cess family, with the neutral member made explicit
+  (κ 0.005-0.018, a TS boundary) and B at the extremum (ln κ/κ).
+- *Markeviciute & Kerswell 2024: threshold transient growth with inputs calibrated on simulations.* Excluded at §0
+  (G* and the horizon are chosen numbers); D78 neither repeats nor tests it.
+
+**Repeated vs added, in one line.** Repeated: the stability of the measured profile under L_mol and L_ev0 (R&T,
+Kashyap) and the failure of Malkus-type maximum transport in the Cess family (R&T). Added: the neutral members of the
+families under three operators and two criteria at Re_τ 180-2000; the exact invisibility of B to log-layer conditions
+(E-d) and the extremum's B = ln κ/κ (E-k); the family-free log-layer energy κ (0.624 / 0.564); the emptiness of local
+marginality (E-f); no energy-neutral state in parallel free layers (E-h and the jet/wake witness).
 
 **Novelty of the conclusion** (the checker's BEFORE rating was N1 for the idea): what D78 adds that the report did not
 find is the tuning itself (the neutral κ of a family, modal and energy, three operators, Re_τ 180-2000), the exact
