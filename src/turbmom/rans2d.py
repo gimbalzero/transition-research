@@ -835,7 +835,7 @@ class Solver:
         self.nut[self.solid] = 0.0
 
     def solve(self, iters=500, tol=1e-9, cfl=np.inf, relax=1.0, verbose=False, monitor=None,
-              min_iters=3, anderson=0, anderson_start=0, newton=False, guard=None):
+              min_iters=3, anderson=0, anderson_start=0, newton=False, guard=None, ckpt=None):
         """Outer iterations until the max velocity change (relative to the max speed) and the
         closure's relative change are both below tol. cfl may be a callable of the iteration.
         anderson=m > 0 applies Anderson acceleration (depth m) to the fixed-point map of one
@@ -848,13 +848,27 @@ class Solver:
         history is cleared and the iteration continues (an event is appended to self.guard_events). After
         'restarts' resets, or a non-finite state with no finite iterate to return to, FloatingPointError is
         raised instead of returning a diverged state. The guard only reads the iterates: a run in which it
-        never fires is bit-identical to the same run with guard off."""
+        never fires is bit-identical to the same run with guard off.
+
+        ckpt (default None: unchanged code path): checkpoint hook for exact resume (turbmom.rans2d_ckpt). enter()
+        returns None or (it0, Xh, Fh) to continue an interrupted solve at outer iteration it0 with that Anderson
+        history; tick(solver, it, Xh, Fh) is called at the top of every later iteration and may save them. It only
+        reads the iterates. Not combined with the guard."""
         Xh, Fh = [], []
         gd = self.guard if guard is None else guard
         if gd is not None:
             gd = dict(dict(ratio=100.0, restarts=5), **(gd if isinstance(gd, dict) else {}))
             g_best, g_X, g_n = np.inf, None, 0
-        for it in range(iters):
+        it0 = 0
+        if ckpt is not None:
+            if gd is not None:
+                raise ValueError("ckpt is not combined with the divergence guard")
+            r = ckpt.enter(self)
+            if r is not None:
+                it0, Xh, Fh = r
+        for it in range(it0, iters):
+            if ckpt is not None and it > it0:
+                ckpt.tick(self, it, Xh, Fh)
             c = cfl(it) if callable(cfl) else cfl
             X0 = self.get_state() if (anderson or gd is not None) else None
             nwt = newton(it) if callable(newton) else newton

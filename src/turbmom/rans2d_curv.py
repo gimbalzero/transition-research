@@ -1011,6 +1011,7 @@ class Solver:
                 self.lin_stats["gmres_it"] += len(res)
                 return x
         self._lu = self._factor(A)
+        self._lu_A = A                    # the factorised matrix (a checkpoint stores it; turbmom.rans2d_ckpt)
         self._lu_age = 1
         self.lin_stats["lu"] += 1
         return self._lu.solve(rhs)
@@ -1032,6 +1033,7 @@ class Solver:
                 P.rows[r0] = [r0]
                 P.data[r0] = [1.0]
             self._lu = self._factor(P.tocsc())
+            self._lu_A = P.tocsc()
             self._lu_age = 0
             self.lin_stats["lu"] += 1
         x0 = np.concatenate([self.u, self.v, self.p])
@@ -1080,12 +1082,20 @@ class Solver:
         self.nut = self.closure.nut(self, self.st, self.grads())
 
     def solve(self, iters=500, tol=1e-9, cfl=np.inf, relax=1.0, verbose=False, monitor=None, min_iters=3,
-              anderson=0, anderson_start=0):
+              anderson=0, anderson_start=0, ckpt=None):
         """Outer iterations until the max velocity change (relative to the max speed) and the closure's relative
         change are both below tol (rans2d's criterion). cfl may be a callable of the iteration. anderson=m > 0:
-        Anderson mixing of depth m on the full state from anderson_start."""
+        Anderson mixing of depth m on the full state from anderson_start. ckpt (default None: unchanged code path):
+        checkpoint hook for exact resume, as in rans2d.Solver.solve (turbmom.rans2d_ckpt)."""
         Xh, Fh = [], []
-        for it in range(iters):
+        it0 = 0
+        if ckpt is not None:
+            r = ckpt.enter(self)
+            if r is not None:
+                it0, Xh, Fh = r
+        for it in range(it0, iters):
+            if ckpt is not None and it > it0:
+                ckpt.tick(self, it, Xh, Fh)
             c = cfl(it) if callable(cfl) else cfl
             X0 = self.get_state() if anderson else None
             dvel, dturb = self.iterate(c, relax)

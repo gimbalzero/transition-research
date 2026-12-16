@@ -1,0 +1,6 @@
+R114 cell step_kw_l2: backward-facing step, k-w 2006, TMR level 2, rans2d with the default linear solver; start: final state of cell step_sa_l2; run only if cell step_kw_l3 met its stop test
+grid 424x224  value x_r/H 6.6981
+floor wall-shear sign changes x/H: 0.050 1.236 6.698
+first-cell y1+ on the lower wall: max 0.192  median 0.120
+status: ok  iters 3665  final dvel 9.4e-09  dturb 9.6e-09
+stop test met: yes

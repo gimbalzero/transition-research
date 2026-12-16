@@ -1,0 +1,2 @@
+commit 70b68b26; cmd: sh -c python3 validation/turbmom_sep_hump_kw_409.py > validation/turbmom_sep_hump_kw_409.log; env: OMP_NUM_THREADS=1 
+DONE exit 0

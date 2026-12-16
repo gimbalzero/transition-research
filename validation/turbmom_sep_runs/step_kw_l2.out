@@ -1,0 +1,26 @@
+commit 4c78aeb7; cmd: sh -c python3 validation/turbmom_sep_step_kw_l2.py > validation/turbmom_sep_step_kw_l2.log; env: OMP_NUM_THREADS=1 
+start state: step_sa_l2 from /home/user/transition-research/validation/turbmom_sep_ckpt/step_sa_l2.final.pkl (sha256 matches its run record)
+  it     0  dvel 1.630e-04  dturb 5.374e+03
+  it   200  dvel 4.764e-03  dturb 1.000e+00
+  it   400  dvel 6.112e-03  dturb 1.020e+00
+resumed from /home/user/transition-research/validation/turbmom_sep_ckpt/step_kw_l2.ckpt.pkl at stage 0, outer iteration 527
+  it   600  dvel 9.252e-03  dturb 3.027e-01
+  it   800  dvel 2.317e-03  dturb 4.462e-02
+  it  1000  dvel 1.632e-03  dturb 1.702e-02
+  it  1200  dvel 4.442e-04  dturb 7.993e-03
+  it  1400  dvel 1.648e-04  dturb 2.325e-03
+  it  1600  dvel 7.451e-05  dturb 4.885e-04
+  it  1800  dvel 1.790e-04  dturb 2.106e-04
+  it  2000  dvel 2.560e-05  dturb 7.434e-05
+  it  2200  dvel 3.399e-05  dturb 1.434e-05
+  it  2400  dvel 4.331e-05  dturb 1.549e-05
+resumed from /home/user/transition-research/validation/turbmom_sep_ckpt/step_kw_l2.ckpt.pkl at stage 0, outer iteration 2448
+  it  2600  dvel 2.599e-06  dturb 3.755e-06
+  it  2800  dvel 1.877e-06  dturb 1.242e-06
+  it  3000  dvel 4.104e-07  dturb 4.958e-07
+  it  3200  dvel 1.076e-07  dturb 1.074e-07
+  it  3400  dvel 4.652e-08  dturb 3.891e-08
+  it  3600  dvel 1.316e-08  dturb 2.010e-08
+[step_kw_l2] 3665 it in this process chain, 9451 s
+final state file sha256 dab749f8b6ab8ee33f993d86e10d0fe0ea8177a65e7198a5d1aa13ea5a5c2931
+DONE exit 0

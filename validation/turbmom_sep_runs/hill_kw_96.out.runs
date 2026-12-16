@@ -1,0 +1,1 @@
+# launch 2026-12-15T17:32:37Z commit bc31c4d mode fresh: sh -c python validation/turbmom_sep_hill_kw_96.py > validation/turbmom_sep_hill_kw_96.log

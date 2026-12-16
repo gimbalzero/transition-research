@@ -1,0 +1,10 @@
+commit 93947536; cmd: sh -c python3 validation/turbmom_sep_step_sa_l3.py > validation/turbmom_sep_step_sa_l3.log; env: OMP_NUM_THREADS=1 
+  it     0  dvel 1.000e+00  dturb 7.133e-01
+  it   200  dvel 1.363e-02  dturb 7.230e-03
+  it   400  dvel 2.384e-03  dturb 4.750e-03
+  it   600  dvel 2.509e-04  dturb 2.336e-04
+  it   800  dvel 1.024e-05  dturb 1.055e-05
+  it  1000  dvel 4.458e-07  dturb 3.407e-07
+[step_sa_l3] 1199 it in this process chain, 1003 s
+final state file sha256 40460aaab1286a3462139b56e5f5e1a8bc94ad08b03fc39fc409f08b835490a7
+DONE exit 0

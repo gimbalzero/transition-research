@@ -1,0 +1,83 @@
+commit cbcdf3d; cmd: sh -c python validation/turbmom_sep_hill_kw_192.py > validation/turbmom_sep_hill_kw_192.log; env: OMP_NUM_THREADS=1 
+start state: hill_sa_192 from /home/user/transition-research/validation/turbmom_sep_ckpt/hill_sa_192.final.pkl (sha256 matches its run record)
+  it     0  dvel 5.368e-04  dturb 9.999e-01
+  it   100  dvel 1.813e-03  dturb 1.188e-02
+  it   200  dvel 1.658e-03  dturb 7.802e-03
+  it   300  dvel 3.739e-04  dturb 3.049e-03
+  it   400  dvel 1.189e-03  dturb 3.783e-03
+  it   500  dvel 6.473e-04  dturb 3.890e-03
+  it   600  dvel 8.903e-04  dturb 3.400e-03
+  it   700  dvel 4.995e-04  dturb 5.348e-04
+  it   800  dvel 4.892e-05  dturb 2.052e-04
+  it   900  dvel 6.884e-05  dturb 2.065e-04
+  it  1000  dvel 4.851e-05  dturb 2.353e-04
+  it  1100  dvel 3.134e-05  dturb 1.097e-04
+  it  1200  dvel 1.434e-05  dturb 6.511e-05
+  it  1300  dvel 1.488e-05  dturb 7.212e-05
+  it  1400  dvel 8.937e-06  dturb 3.727e-05
+  it  1500  dvel 4.617e-06  dturb 2.521e-05
+  it  1600  dvel 8.045e-06  dturb 2.180e-05
+  it  1700  dvel 4.354e-06  dturb 1.509e-05
+  it  1800  dvel 5.145e-06  dturb 1.201e-05
+  it  1900  dvel 1.452e-06  dturb 5.514e-06
+  it  2000  dvel 5.409e-07  dturb 3.570e-06
+  it  2100  dvel 4.067e-07  dturb 2.346e-06
+  it  2200  dvel 2.074e-07  dturb 1.195e-06
+  [hill 192x128 kw round 0] body force 0.008056 -> U_b 0.958143, 2207 it
+  it     0  dvel 8.246e-04  dturb 7.917e-04
+  it   100  dvel 2.557e-03  dturb 3.789e-03
+  it   200  dvel 9.571e-05  dturb 3.647e-04
+  it   300  dvel 1.075e-04  dturb 2.873e-04
+  it   400  dvel 1.692e-04  dturb 3.760e-04
+  it   500  dvel 5.785e-05  dturb 2.726e-04
+  it   600  dvel 6.340e-05  dturb 1.139e-04
+  it   700  dvel 5.201e-05  dturb 1.115e-04
+  it   800  dvel 1.463e-05  dturb 7.466e-05
+  it   900  dvel 9.775e-06  dturb 2.230e-05
+  it  1000  dvel 8.428e-06  dturb 2.107e-05
+  it  1100  dvel 1.753e-06  dturb 1.179e-05
+  it  1200  dvel 8.195e-07  dturb 6.057e-06
+  it  1300  dvel 7.967e-07  dturb 2.977e-06
+  it  1400  dvel 2.399e-07  dturb 1.298e-06
+  it  1500  dvel 2.328e-07  dturb 1.069e-06
+  [hill 192x128 kw round 1] body force 0.008775 -> U_b 1.002134, 1509 it
+  it     0  dvel 3.928e-05  dturb 3.716e-05
+  it   100  dvel 9.069e-05  dturb 4.376e-05
+  it   200  dvel 9.304e-06  dturb 1.580e-05
+  it   300  dvel 6.822e-06  dturb 1.642e-05
+resumed from /home/user/transition-research/validation/turbmom_sep_ckpt/hill_kw_192.ckpt.pkl at stage 3, outer iteration 329
+  it   400  dvel 6.806e-06  dturb 7.318e-06
+  it   500  dvel 1.600e-06  dturb 2.695e-06
+  it   600  dvel 6.936e-07  dturb 1.441e-06
+  [hill 192x128 kw round 2] body force 0.008738 -> U_b 0.999847, 627 it
+  it     0  dvel 2.882e-06  dturb 2.651e-06
+  it   100  dvel 8.711e-07  dturb 3.160e-06
+  it   200  dvel 2.000e-06  dturb 2.599e-06
+  it   300  dvel 6.944e-07  dturb 1.231e-06
+  [hill 192x128 kw round 3] body force 0.008741 -> U_b 1.000045, 364 it
+  it     0  dvel 9.420e-07  dturb 9.716e-07
+  it   100  dvel 5.687e-07  dturb 1.574e-06
+  [hill 192x128 kw round 4] body force 0.008740 -> U_b 0.999975, 113 it
+  it     0  dvel 7.715e-07  dturb 8.962e-07
+  [hill 192x128 kw round 5] body force 0.008740 -> U_b 0.999975, 4 it
+  it     0  dvel 1.569e-06  dturb 1.309e-06
+  it   100  dvel 1.126e-06  dturb 3.017e-06
+  [hill 192x128 kw round 6] body force 0.008741 -> U_b 1.000037, 131 it
+  it     0  dvel 6.268e-07  dturb 9.744e-07
+  [hill 192x128 kw round 7] body force 0.008740 -> U_b 1.000037, 4 it
+  it     0  dvel 1.328e-06  dturb 1.730e-06
+  it   100  dvel 1.201e-06  dturb 1.945e-06
+  it   200  dvel 3.199e-07  dturb 9.895e-07
+  [hill 192x128 kw round 8] body force 0.008739 -> U_b 0.999946, 201 it
+  it     0  dvel 1.055e-06  dturb 9.238e-07
+  it   100  dvel 1.895e-06  dturb 1.409e-06
+  [hill 192x128 kw round 9] body force 0.008740 -> U_b 1.000027, 116 it
+  it     0  dvel 9.270e-07  dturb 8.424e-07
+  [hill 192x128 kw round 10] body force 0.008740 -> U_b 1.000027, 4 it
+  it     0  dvel 1.844e-06  dturb 1.073e-06
+  it   100  dvel 5.923e-06  dturb 1.454e-06
+  it   200  dvel 9.621e-07  dturb 9.817e-07
+  [hill 192x128 kw round 11] body force 0.008739 -> U_b 0.999954, 201 it
+[hill_kw_192] 5481 it in this process chain, 1935 s
+final state file sha256 bf149f1178ff42710eba4902c5e7a084b1f13a51f7aceae569488aed52528f76
+DONE exit 0
