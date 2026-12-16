@@ -117,3 +117,6 @@ it 37: dr 6.10e-05 maxRe(B) -4.48e-01 min eig -4.9e-16 T/noise -0.0017 sink/nois
    step AA6; g solve 0 its (change 1e-05); g half-life [3.287 3.364 3.689 4.236 5.093 4.236 3.689 3.364]; g at s_max 0.0e+00; A7 share of eta(inf) [0.002 0.002 0.003 0.004 0.005 0.004 0.003 0.002]
 it 38: dr 6.41e-05 maxRe(B) -4.48e-01 min eig -5.5e-16 T/noise -0.0017 sink/noise -0.0168 [46611s]
 resumed from smoke_a6_n80_t40_ckpt.npz at it 39
+   operator memories: max m 1.0024, max m^G 1.0000; max |m(TMAX)| 3.6e-04, |m^G(TMAX)| 1.9e-04; int m^G / int m per angle [1.093 1.08  1.051 1.001 0.873 1.001 1.051 1.08 ]; min theta_k transfer nodes +8.08e-04
+   step AA6; g solve 0 its (change 1e-05); g half-life [3.287 3.364 3.689 4.236 5.093 4.236 3.689 3.364]; g at s_max 0.0e+00; A7 share of eta(inf) [0.002 0.002 0.003 0.004 0.005 0.004 0.003 0.002]
+it 39: dr 6.30e-05 maxRe(B) -4.48e-01 min eig -5.6e-16 T/noise -0.0017 sink/noise -0.0168 [1304s]
