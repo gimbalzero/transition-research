@@ -1,20 +1,900 @@
 {
  "label": "Principle (reference)",
- "note": "The scored rule: `sigma.length` with `sigma.edges` (closure 'principle'). First registry written under the goal of 2026-12-16; the structural choices at the end are listed by hand and are for the judge to check.",
- "const_dicts": [["turbmom.principle", "CONST"], ["turbmom.sigma", "CONST"]],
- "functions": [["src/turbmom/sigma.py", "length"], ["src/turbmom/sigma.py", "H"], ["src/turbmom/sigma.py", "edges"]],
+ "note": "The scored rule: scorecard model 'principle' = path 'sigma', closure 'principle' (sigma.parallel, sigma.march, sigma.similarity with sigma.length and sigma.edges). Registry rewritten on 2026-12-16 after the judge audit (judge/error_size_and_registry_audit.md, required fixes 1-4): every literal on the scored path is registered by location, structural choices are listed (those of finding 4 and others found), and the classes follow the rule 'in doubt between numerical and chosen, chosen'. No literal is classed numerical without a cited check or a stated exact argument; guards backed by argument only say so.",
+ "path": {
+  "method": "The bar (tools/progress.py, reports/turbmom_ops/progress_benchmark.json v5) reads validation/turbmom_r113_rescore.json, whose Principle cells come from src/turbmom/scorecard.py run with model 'principle' (validation/turbmom_scorecard_k.py, re-run by Result 106/113 with refined grids, steps and caps through the same scorecard._job). tools/constants_trace.py runs scorecard._job for every job kind of that model (parallel: channel, pipe, open channel, Couette; Couette-Poiseuille; ZPG; APG; three similarity rows; marched wake; mixing layer; wall jet; high-Re ZPG) under sys.setprofile and records each src/turbmom function entered: principle_path.json (50 functions). Every traced function is scanned or listed as not scanned with a reason; the check also follows calls statically from the scanned code. Branches of the shared solvers that only other closures or unused options reach are excluded by the registered exclusions below, each with its reason. The trace is re-run by hand after a change to the scored code.",
+  "trace_file": "reports/turbmom_ops/constants/principle_path.json",
+  "trace_script": "tools/constants_trace.py"
+ },
+ "const_dicts": [
+  [
+   "turbmom.principle",
+   "CONST"
+  ],
+  [
+   "turbmom.sigma",
+   "CONST"
+  ]
+ ],
+ "scan": [
+  "src/turbmom/sigma.py:<module>.CONST",
+  "src/turbmom/principle.py:<module>.CONST",
+  "src/turbmom/sigma.py:<module>._WAKE_A",
+  "src/turbmom/sigma.py:H",
+  "src/turbmom/sigma.py:length",
+  "src/turbmom/sigma.py:edges",
+  "src/turbmom/sigma.py:edges.one_side",
+  "src/turbmom/sigma.py:parallel",
+  "src/turbmom/sigma.py:parallel._nut",
+  "src/turbmom/sigma.py:march",
+  "src/turbmom/sigma.py:march.nut_loc",
+  "src/turbmom/sigma.py:march.geometry",
+  "src/turbmom/sigma.py:_scales",
+  "src/turbmom/sigma.py:similarity",
+  "src/turbmom/sigma.py:_shoot_f",
+  "src/turbmom/sigma.py:_shoot_f.rhs",
+  "src/turbmom/sigma.py:tri",
+  "src/turbmom/sigma.py:fv",
+  "src/turbmom/sigma.py:face_K",
+  "src/turbmom/sigma.py:diff_coeffs",
+  "src/turbmom/sigma.py:upwind",
+  "src/turbmom/numerics.py:cap",
+  "src/turbmom/numerics.py:loop",
+  "src/turbmom/numerics.py:save",
+  "src/turbmom/numerics.py:take_init",
+  "src/turbmom/numerics.py:interp"
+ ],
+ "exclusions": [
+  {
+   "if": "(const or {}).get('Bp_adv')",
+   "in": "src/turbmom/sigma.py:parallel",
+   "reason": "option off on the scored path: Result 73 adverse-gradient damping, const Bp_adv; the Principle model passes no const, fe, init or recorder, and the scorecard sets none for it"
+  },
+  {
+   "if": "closure == 'region_front'",
+   "in": "src/turbmom/sigma.py:parallel",
+   "reason": "belongs only to another closure (region_front); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'region'",
+   "in": "src/turbmom/sigma.py:parallel",
+   "reason": "belongs only to another closure (region); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'sigma'",
+   "in": "src/turbmom/sigma.py:parallel",
+   "reason": "belongs only to another closure (sigma); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'carried'",
+   "in": "src/turbmom/sigma.py:parallel",
+   "reason": "belongs only to another closure (carried); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "lr is not None",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:parallel",
+   "reason": "R106 loop recorder (numerics.loop returns None unless numerics.reset(record=True)); never active in a scored run, and it only records"
+  },
+  {
+   "if": "init is not None",
+   "in": "src/turbmom/sigma.py:parallel",
+   "reason": "option off on the scored path: R106 warm start (numerics.take_init returns None by default); the Principle model passes no const, fe, init or recorder, and the scorecard sets none for it"
+  },
+  {
+   "stmt": "U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))])",
+   "in": "src/turbmom/sigma.py:parallel._nut",
+   "reason": "option off on the scored path: Result 57 finite-eddy law, fe; the Principle model passes no const, fe, init or recorder, and the scorecard sets none for it"
+  },
+  {
+   "stmt": "return _FE.nut_fe(y, U, l, kap, fe, \"wall\", fe_hi)",
+   "in": "src/turbmom/sigma.py:parallel._nut",
+   "reason": "option off on the scored path: Result 57 finite-eddy law, fe; the Principle model passes no const, fe, init or recorder, and the scorecard sets none for it"
+  },
+  {
+   "stmt": "return _FE.nut_fe(y, u, l, k_[\"kappa\"], fe, fe_lo, \"const\")",
+   "in": "src/turbmom/sigma.py:march.nut_loc",
+   "reason": "option off on the scored path: Result 57 finite-eddy law, fe; the Principle model passes no const, fe, init or recorder, and the scorecard sets none for it"
+  },
+  {
+   "if": "lower == 'wall' and k_.get('Bp_adv') and pg and dx",
+   "in": "src/turbmom/sigma.py:march.geometry",
+   "reason": "option off on the scored path: Result 73/81 adverse-gradient damping and lag, const Bp_adv, Cp_lag; the Principle model passes no const, fe, init or recorder, and the scorecard sets none for it"
+  },
+  {
+   "if": "lower == 'wall' and k_.get('lam_dw') and (Yhi is not None)",
+   "in": "src/turbmom/sigma.py:march.geometry",
+   "reason": "option off on the scored path: Result 82 outer length, const lam_dw; the Principle model passes no const, fe, init or recorder, and the scorecard sets none for it"
+  },
+  {
+   "if": "lower == 'wall' and k_.get('outer84') and (Yhi is not None)",
+   "in": "src/turbmom/sigma.py:march.geometry",
+   "reason": "option off on the scored path: Result 84 outer forms, const outer84; the Principle model passes no const, fe, init or recorder, and the scorecard sets none for it"
+  },
+  {
+   "if": "axisym",
+   "in": "src/turbmom/sigma.py:march.geometry",
+   "reason": "axisymmetric march: no scored row of the Principle calls sigma.march with axisym=True (the round jet is scored by sigma.similarity, whose rb is registered)"
+  },
+  {
+   "if": "axisym",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:march",
+   "reason": "axisymmetric march: no scored row of the Principle calls sigma.march with axisym=True"
+  },
+  {
+   "if": "closure == 'region'",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:march",
+   "reason": "belongs only to another closure (region); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'region_front'",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:march",
+   "reason": "belongs only to another closure (region_front); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'komega'",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:march",
+   "reason": "belongs only to another closure (komega); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'sa'",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:march",
+   "reason": "belongs only to another closure (sa); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'sigma'",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:march",
+   "reason": "belongs only to another closure (sigma); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'carried'",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:march",
+   "reason": "belongs only to another closure (carried); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure in ('region', 'region_front')",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:march",
+   "reason": "belongs only to another closure (region, region_front); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'sa'",
+   "part": "else",
+   "k": 2,
+   "in": "src/turbmom/sigma.py:march",
+   "reason": "belongs only to another closure (komega (the final else of the Picard closure chain)); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "lr is not None",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:march",
+   "reason": "R106 loop recorder (numerics.loop returns None unless numerics.reset(record=True)); never active in a scored run, and it only records"
+  },
+  {
+   "if": "diag",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:march",
+   "reason": "option off on the scored path: Result 105 per-step diagnostics, diag; the Principle model passes no const, fe, init or recorder, and the scorecard sets none for it"
+  },
+  {
+   "if": "diag and lower == 'wall'",
+   "in": "src/turbmom/sigma.py:march",
+   "reason": "option off on the scored path: Result 105 per-step diagnostics, diag; the Principle model passes no const, fe, init or recorder, and the scorecard sets none for it"
+  },
+  {
+   "stmt": "if verbose and step % 50 == 0:",
+   "in": "src/turbmom/sigma.py:march",
+   "reason": "option off on the scored path: verbose printing; the Principle model passes no const, fe, init or recorder, and the scorecard sets none for it"
+  },
+  {
+   "if": "init is not None",
+   "in": "src/turbmom/sigma.py:similarity",
+   "reason": "option off on the scored path: R106 warm start; the Principle model passes no const, fe, init or recorder, and the scorecard sets none for it"
+  },
+  {
+   "if": "ns_src is not None",
+   "in": "src/turbmom/sigma.py:similarity",
+   "reason": "option off on the scored path: D55 check F1, ns_src; the Principle model passes no const, fe, init or recorder, and the scorecard sets none for it"
+  },
+  {
+   "if": "closure == 'carried' and S_old is not None",
+   "in": "src/turbmom/sigma.py:similarity",
+   "reason": "belongs only to another closure (carried); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'region_front'",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:similarity",
+   "reason": "belongs only to another closure (region_front); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'region'",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:similarity",
+   "reason": "belongs only to another closure (region); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'sigma'",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:similarity",
+   "reason": "belongs only to another closure (sigma); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'carried'",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:similarity",
+   "reason": "belongs only to another closure (carried); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'kl'",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:similarity",
+   "reason": "belongs only to another closure (kl); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'sa'",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:similarity",
+   "reason": "belongs only to another closure (sa); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'komega'",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:similarity",
+   "reason": "belongs only to another closure (komega); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "closure == 'sa'",
+   "part": "else",
+   "k": 0,
+   "in": "src/turbmom/sigma.py:similarity",
+   "reason": "belongs only to another closure (komega (the final else of the closure chain)); the Principle column runs closure 'principle' (scorecard.MODELS['principle'] = path 'sigma', closure 'principle')"
+  },
+  {
+   "if": "lr is not None",
+   "k": "all",
+   "in": "src/turbmom/sigma.py:similarity",
+   "reason": "R106 loop recorder (numerics.loop returns None unless numerics.reset(record=True)); never active in a scored run, and it only records"
+  },
+  {
+   "if": "lb is not None",
+   "in": "src/turbmom/sigma.py:similarity",
+   "reason": "R106 loop recorder (numerics.loop returns None unless numerics.reset(record=True)); never active in a scored run, and it only records"
+  },
+  {
+   "stmt": "if verbose and it % 50 == 0:",
+   "in": "src/turbmom/sigma.py:similarity",
+   "reason": "option off on the scored path: verbose printing; the Principle model passes no const, fe, init or recorder, and the scorecard sets none for it"
+  },
+  {
+   "if": "ns is None",
+   "part": "else",
+   "in": "src/turbmom/sigma.py:_shoot_f",
+   "reason": "option off on the scored path: Result 91 normal-stress term, ns (None unless closure 'kl' with cn, or ns_src); the Principle model passes no const, fe, init or recorder, and the scorecard sets none for it"
+  },
+  {
+   "if": "mean == 'arithmetic'",
+   "in": "src/turbmom/sigma.py:face_K",
+   "reason": "arithmetic face mean: option of the transported closures (Result 53, mean='arithmetic'); the Principle's momentum and every call on its path use the default harmonic mean"
+  }
+ ],
+ "not_scanned": [
+  {
+   "ref": "src/turbmom/bl.py:make_grid",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/data.py:Profile.bulk",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/data.py:Profile.eta",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/data.py:Profile.name",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/data.py:_bl",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/data.py:_channel",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/data.py:_couette",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/data.py:_numeric_rows",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/data.py:_open_channel",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/data.py:_pipe",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/data.py:bulk_velocity",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/data.py:load_all",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/rans1d.py:compare",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/rans1d.py:grid",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_apg_inflow",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_bhi_out",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_bhi_targets",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_inflow_kw",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_job",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_job.top",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_job_ext",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_mixing_length",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_par_grid",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_parallel_profile",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_sig_kw",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_sim_out",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_wm_grid",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/scorecard.py:_zpg_inflow",
+   "reason": "benchmark harness, not the rule: row definitions, inflow profiles, measured data, grids and the comparison with targets, the same code and numbers for every model on the scoreboard (src/turbmom/scorecard.py, data.py, rans1d.grid/compare, bl.make_grid); its numbers belong to the frozen benchmark (progress_benchmark.json versions), and its grids and steps are the ones Result 106 refined"
+  },
+  {
+   "ref": "src/turbmom/finite_eddy.py:nut_fe",
+   "reason": "Result 57 finite-eddy option (fe); called only when fe is given, which the Principle never is (its call in sigma.similarity sits in the else of `if fe is None`)"
+  },
+  {
+   "ref": "src/turbmom/numerics.py:_Loop",
+   "reason": "R106 loop recorder; built only after numerics.reset(record=True), never in a scored run"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:wall_length",
+   "reason": "not on the Principle's path: called only by closures carried and region_front (trace and static check)"
+  },
+  {
+   "ref": "src/turbmom/sigma.py:mixing_layer_sim",
+   "reason": "not on the Principle's path: scorecard._job calls it only for closures 'sa' and 'komega' (Result 113 F3); the Principle's mixing layers are marched by sigma.march"
+  },
+  {
+   "ref": "src/turbmom/principle.py:length",
+   "reason": "not on the Principle column's path: used by rans1d closures and path 'r52' (trace shows no call); its CONST is scanned as <module>.CONST"
+  },
+  {
+   "ref": "src/turbmom/principle.py:closure",
+   "reason": "not on the Principle column's path (rans1d closure for path 'r52')"
+  },
+  {
+   "ref": "src/turbmom/principle.py:damping_A",
+   "reason": "Result 37 option, called only from principle.length"
+  },
+  {
+   "ref": "src/turbmom/principle.py:wall_pplus",
+   "reason": "Result 37 option, called only from principle.closure"
+  }
+ ],
  "entries": [
-  {"name": "kappa", "value": 0.401, "class": "fitted", "source": "Result 16: fitted on channel flow, Re_tau 550-4179"},
-  {"name": "A", "value": 25.2, "class": "fitted", "source": "Result 16: fitted on channel flow with kappa and p"},
-  {"name": "p", "value": 0.639, "class": "fitted", "source": "Result 16: fitted on channel flow with kappa and A"},
-  {"name": "q", "value": 0.352, "class": "fitted", "source": "fitted on one pipe case; carried to the round jet"},
-  {"name": "c", "value": 1.118, "class": "fitted", "source": "fitted on one zero-pressure-gradient boundary-layer station (Re_theta 2001)"},
-  {"name": "s (damping exponent on tau)", "value": 0.5, "class": "fitted", "source": "Result 16: fitted at 0.42 on channel flow, then rounded to 1/2; appears in the code as sqrt(tau), so it has no literal"},
-  {"name": "edge level", "value": 0.01, "class": "chosen", "source": "convention: the edge is measured from the 1% velocity-difference point (bl.delta99); c was then fitted for this level"},
-  {"name": "mixing-layer centre level", "value": 0.5, "class": "chosen", "source": "convention: the mixing layer's edges are measured from the 50% velocity point; chosen, not derived"},
-  {"name": "min() of wall and edge branches", "class": "chosen", "source": "structural choice: a hard minimum rather than another blend; not derived"},
-  {"name": "floor on tau", "value": 1e-30, "class": "numerical", "source": "sigma.length", "reason": "avoids 0**p; far below any resolved stress"},
-  {"name": "floor in H", "value": 1e-300, "class": "numerical", "source": "sigma.H", "reason": "avoids 0/0 where both distances vanish"},
-  {"name": "zero-defect test", "value": 1e-14, "class": "numerical", "source": "sigma.edges", "reason": "no edge is defined when the velocity difference is zero to round-off"}
+  {
+   "name": "kappa",
+   "value": 0.401,
+   "class": "fitted",
+   "source": "Result 16: fitted on channel flow, Re_tau 550-4179",
+   "const": [
+    "turbmom.principle:CONST.kappa",
+    "turbmom.sigma:CONST.kappa"
+   ],
+   "sites": [
+    "src/turbmom/principle.py:<module>.CONST | CONST = dict(kappa=0.401, A=25.2, p=0.639, q=None, c=1.118) | 0.401"
+   ]
+  },
+  {
+   "name": "A",
+   "value": 25.2,
+   "class": "fitted",
+   "source": "Result 16: fitted on channel flow with kappa and p",
+   "const": [
+    "turbmom.principle:CONST.A",
+    "turbmom.sigma:CONST.A"
+   ],
+   "sites": [
+    "src/turbmom/principle.py:<module>.CONST | CONST = dict(kappa=0.401, A=25.2, p=0.639, q=None, c=1.118) | 25.2"
+   ]
+  },
+  {
+   "name": "p",
+   "value": 0.639,
+   "class": "fitted",
+   "source": "Result 16: fitted on channel flow with kappa and A",
+   "const": [
+    "turbmom.principle:CONST.p",
+    "turbmom.sigma:CONST.p"
+   ],
+   "sites": [
+    "src/turbmom/principle.py:<module>.CONST | CONST = dict(kappa=0.401, A=25.2, p=0.639, q=None, c=1.118) | 0.639"
+   ]
+  },
+  {
+   "name": "q",
+   "value": 0.352,
+   "class": "fitted",
+   "source": "fitted on one pipe case; carried to the round jet through rb (see 'rb = y/Y')",
+   "const": [
+    "turbmom.sigma:CONST.q"
+   ],
+   "sites": [
+    "src/turbmom/sigma.py:<module>.CONST | CONST = dict(kappa=_PC[\"kappa\"], A=_PC[\"A\"], p=_PC[\"p\"], q=0.352, c=_PC[\"c\"]) | 0.352"
+   ]
+  },
+  {
+   "name": "c",
+   "value": 1.118,
+   "class": "fitted",
+   "source": "fitted on one zero-pressure-gradient boundary-layer station (Re_theta 2001)",
+   "const": [
+    "turbmom.principle:CONST.c",
+    "turbmom.sigma:CONST.c"
+   ],
+   "sites": [
+    "src/turbmom/principle.py:<module>.CONST | CONST = dict(kappa=0.401, A=25.2, p=0.639, q=None, c=1.118) | 1.118"
+   ]
+  },
+  {
+   "name": "s (damping exponent on tau)",
+   "value": 0.5,
+   "class": "fitted",
+   "source": "Result 16: fitted at 0.42 on channel flow, then rounded to 1/2; appears in the code as sqrt(tau_hat) in the damping argument (sigma.length), so it has no literal"
+  },
+  {
+   "name": "edge level (1%)",
+   "value": 0.01,
+   "class": "chosen",
+   "source": "sigma.edges.one_side (four sites) and its re-implementation in sigma.similarity (`f < 0.01`, two sites)",
+   "reason": "convention: the edge is measured from the 1% velocity-difference point (bl.delta99 convention); c was then fitted for this level. The similarity solver re-implements the level instead of calling edges(): both copies are registered here",
+   "sites": [
+    "src/turbmom/sigma.py:edges.one_side | j = im + int(np.argmax(d[im:] < 0.01 * dmax)) | 0.01",
+    "src/turbmom/sigma.py:edges.one_side | return float(np.interp(0.01 * dmax, [d[j], d[j - 1]], [y[j], y[j - 1]])) | 0.01",
+    "src/turbmom/sigma.py:edges.one_side | j = im - int(np.argmax(d[im::-1] < 0.01 * dmax)) | 0.01",
+    "src/turbmom/sigma.py:edges.one_side | return float(np.interp(0.01 * dmax, [d[j], d[j + 1]], [y[j], y[j + 1]])) | 0.01",
+    "src/turbmom/sigma.py:similarity | jj = int(np.argmax(f < 0.01)) | 0.01",
+    "src/turbmom/sigma.py:similarity | x01 = float(np.interp(0.01, [f[jj], f[jj - 1]], [xi[jj], xi[jj - 1]])) if jj > 0 else L | 0.01"
+   ]
+  },
+  {
+   "name": "edge reference point and linear scaling",
+   "class": "chosen",
+   "source": "sigma.edges, sigma.similarity (xe_new = c x01 from the axis)",
+   "reason": "structural: Y = y_r + c (y_1% - y_r), with y_r the wall or symmetry plane (y[0]) and, in a mixing layer, the 50% point; the reference and the linear scaling by c are choices, not derived"
+  },
+  {
+   "name": "mixing-layer reference level (50%)",
+   "value": 0.5,
+   "class": "chosen",
+   "source": "sigma.edges",
+   "reason": "convention: the mixing layer's edges are measured from the 50% velocity point",
+   "sites": [
+    "src/turbmom/sigma.py:edges | yr = float(np.interp(0.5, g, y)) if g[-1] > g[0] else float(np.interp(0.5, g[::-1], y[::-1])) | 0.5",
+    "src/turbmom/sigma.py:edges | yr = float(np.interp(0.5, g, y)) if g[-1] > g[0] else float(np.interp(0.5, g[::-1], y[::-1])) | 0.5 #1"
+   ]
+  },
+  {
+   "name": "min() of wall and edge branches",
+   "class": "chosen",
+   "source": "sigma.length",
+   "reason": "structural choice: a hard minimum rather than another blend; not derived"
+  },
+  {
+   "name": "nu_t = l^2 |S| form",
+   "value": 2,
+   "class": "chosen",
+   "source": "sigma.parallel._nut, sigma.march.nut_loc, sigma.similarity (principle closure)",
+   "reason": "structural: an eddy viscosity that depends only on one length and the local shear; dimensional analysis then gives l^2|S| exactly, but the dependence on l and |S| alone is a closure choice",
+   "sites": [
+    "src/turbmom/sigma.py:parallel._nut | return l**2 * np.abs(S) | 2",
+    "src/turbmom/sigma.py:march.nut_loc | return l**2 * np.abs(S) | 2",
+    "src/turbmom/sigma.py:similarity | Nn = Lam**2 * np.abs(fp) if fe is None else _FE.nut_fe(xi, f, Lam, k_[\"kappa\"], fe, \"mirror\", \"const\") | 2"
+   ]
+  },
+  {
+   "name": "Van Driest exponential damping",
+   "class": "chosen",
+   "source": "sigma.length: D = 1 - exp(-d_w+ sqrt(tau_hat)/A)",
+   "reason": "structural: the exponential form of the near-wall damping (Van Driest 1956) is taken, not derived"
+  },
+  {
+   "name": "damping argument d_w+ sqrt(tau_hat)",
+   "class": "chosen",
+   "source": "sigma.length",
+   "reason": "structural: the damping argument uses the local stress ratio tau_hat (the exponent 1/2 on it is the fitted s); the use of the local tau_hat and of the owning wall's d_w+ is a choice"
+  },
+  {
+   "name": "power-law stress factor tau_hat^p",
+   "class": "chosen",
+   "source": "sigma.length",
+   "reason": "structural: the wall branch is d_w tau_hat^p; the power-law form is chosen (p is fitted)"
+  },
+  {
+   "name": "power-law curvature factor (r/r_w)^q",
+   "class": "chosen",
+   "source": "sigma.length",
+   "reason": "structural: transverse curvature enters as (r/r_w)^q in the wall branch; the power-law form is chosen (q is fitted)"
+  },
+  {
+   "name": "harmonic H(b-, b+) for the outer distance",
+   "class": "chosen",
+   "source": "sigma.H, sigma.length",
+   "reason": "structural: the outer distance is the harmonic combination a b/(a + b) of the distances to the bounds below and above; another combination (min, geometric) would also vanish at both bounds"
+  },
+  {
+   "name": "kappa reused in the outer branch",
+   "class": "chosen",
+   "source": "sigma.length: D kappa min(first, second)",
+   "reason": "structural: the same kappa multiplies the outer (edge) branch; no derivation sets the outer slope equal to the wall slope"
+  },
+  {
+   "name": "l = 0 beyond a turbulent edge",
+   "class": "chosen",
+   "source": "sigma.march.geometry (bp = 0 for y >= Y_hi; bm = 0 below Y_lo), sigma.similarity (max(xe - xi, 0))",
+   "reason": "structural: the length is cut to zero outside the edges (no eddy viscosity in the free stream)"
+  },
+  {
+   "name": "mirror distance at a symmetry plane",
+   "class": "chosen",
+   "source": "sigma.march.geometry (bm = Y_hi + y), sigma.similarity (H(xe + xi, xe - xi))",
+   "reason": "structural: at a symmetry plane the lower bound is the mirror image of the upper edge"
+  },
+  {
+   "name": "tau_hat = 1 in free shear and at start-up",
+   "class": "chosen",
+   "source": "sigma.march.geometry (th = ones where no wall; start-up th = ones), sigma.similarity (np.ones(n))",
+   "reason": "structural: with no owning wall tau_hat is set to 1 (it then multiplies nothing, as d_w is infinite); at the first station of a wall march tau_hat = 1 (a turbulent initial state) instead of a balance stress"
+  },
+  {
+   "name": "balance stress over tau_w in boundary layers",
+   "class": "chosen",
+   "source": "sigma.march.geometry: tb = tau_w + int (u u_x + v u_y - U_e dU_e/dx) dy",
+   "reason": "structural: in a marched wall layer tau_hat is the momentum-balance stress over tau_w (from the in-step solution), not a forcing-set stress; a choice among several stresses the principle could use"
+  },
+  {
+   "name": "wall ownership and split rule",
+   "value": 0.5,
+   "class": "chosen",
+   "source": "sigma.parallel: two walls split at the zero-stress node, at mid-gap if tau keeps its sign (0.5 y[-1])",
+   "reason": "structural: each point belongs to one wall; the split at the zero-stress node (mid-gap otherwise) is chosen",
+   "sites": [
+    "src/turbmom/sigma.py:parallel | j0 = int(sc[0] + (abs(tau[sc[0] + 1]) < abs(tau[sc[0]]))) if len(sc) else int(np.argmin(np.abs(y - 0.5 * y[-1]))) | 0.5"
+   ]
+  },
+  {
+   "name": "frictionless-wall threshold",
+   "value": 1e-09,
+   "class": "chosen",
+   "source": "sigma.parallel: tw_hi <= 1e-9 tw_lo",
+   "reason": "decides that a wall with |tau_w| below 1e-9 of the other wall's owns nothing; no committed check varies it",
+   "sites": [
+    "src/turbmom/sigma.py:parallel | elif tw_hi <= 1e-9 * tw_lo: | 1e-9"
+   ]
+  },
+  {
+   "name": "edges lagged one station",
+   "class": "chosen",
+   "source": "sigma.march.geometry: edges from the previous station uo",
+   "reason": "structural/numerical: the edges are taken from the previous station to break the in-step edge-spreading loop; the lag is O(dx) but no committed check isolates it from the R2x step refinement"
+  },
+  {
+   "name": "rb = y/Y carrying q to the round jet",
+   "class": "chosen",
+   "source": "sigma.similarity: rb = clip(xi/xe, 0, 1) on axisymmetric flows",
+   "reason": "structural: the outer branch of the round jet is multiplied by (r/r_b)^q with r_b the edge radius, carrying the pipe's q to a free flow; no derivation"
+  },
+  {
+   "name": "similarity domain L",
+   "value": 5.0,
+   "class": "chosen",
+   "source": "sigma.similarity default L = 5.0 (the scorecard passes none for the Principle); also the edge fallback x01 = L",
+   "reason": "sets the domain and, if the 1% point is not reached, the edge; Result 106 lists the domain as not varied (R106.md: independence from mixing-layer L not tested); no committed check",
+   "sites": [
+    "src/turbmom/sigma.py:similarity | def similarity(kind, closure=\"sigma\", C=0.0, advect=True, L=5.0, n=1001, iters=3000, tol=1e-7, | 5.0"
+   ]
+  },
+  {
+   "name": "similarity initial edge xe0",
+   "value": 3.0,
+   "class": "chosen",
+   "source": "sigma.similarity default xe0 = 3.0",
+   "reason": "initial guess of the edge; no committed check shows the converged S is independent of it",
+   "sites": [
+    "src/turbmom/sigma.py:similarity | relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20, | 3.0"
+   ]
+  },
+  {
+   "name": "similarity initial N (0.3 kappa H, floor 1e-6)",
+   "class": "chosen",
+   "source": "sigma.similarity: N = max(kappa H(xe + xi, xe - xi) 0.3, 1e-6)",
+   "reason": "initial guess of the eddy viscosity; no committed check shows the converged S is independent of it",
+   "sites": [
+    "src/turbmom/sigma.py:similarity | N = np.maximum(k_[\"kappa\"] * H(xe + xi, np.maximum(xe - xi, 0)) * 0.3, 1e-6) | 0.3",
+    "src/turbmom/sigma.py:similarity | N = np.maximum(k_[\"kappa\"] * H(xe + xi, np.maximum(xe - xi, 0)) * 0.3, 1e-6) | 1e-6"
+   ]
+  },
+  {
+   "name": "convergence tolerances",
+   "class": "chosen",
+   "source": "sigma.parallel tol 1e-11, sigma.march ptol 1e-8, sigma.similarity tol 1e-7 and its stop test (|dxe| < 1e-6, dN < 1e-5 over f > 0.02)",
+   "reason": "stop tests; Result 106 varied caps, grids and steps but never a tolerance, so no committed check shows the answer independent of them",
+   "sites": [
+    "src/turbmom/sigma.py:parallel | def parallel(y, tau, nu, upper=\"symmetry\", r=None, closure=\"sigma\", C=0.0, iters=200000, tol=1e-11, | 1e-11",
+    "src/turbmom/sigma.py:march | sig0=None, k0=None, w0=None, x0=0.0, dx_frac=0.02, dx_max=None, picard=50, ptol=1e-8, | 1e-8",
+    "src/turbmom/sigma.py:similarity | def similarity(kind, closure=\"sigma\", C=0.0, advect=True, L=5.0, n=1001, iters=3000, tol=1e-7, | 1e-7",
+    "src/turbmom/sigma.py:similarity | dN = float(np.max(np.abs(np.log(Nn[f > 0.02]) - np.log(N[f > 0.02])))) | 0.02",
+    "src/turbmom/sigma.py:similarity | dN = float(np.max(np.abs(np.log(Nn[f > 0.02]) - np.log(N[f > 0.02])))) | 0.02 #1",
+    "src/turbmom/sigma.py:similarity | conv = S_old is not None and abs(S / S_old - 1) < tol and abs(xe_new - xe) < 1e-6 and dN < 1e-5 | 1e-6",
+    "src/turbmom/sigma.py:similarity | conv = S_old is not None and abs(S / S_old - 1) < tol and abs(xe_new - xe) < 1e-6 and dN < 1e-5 | 1e-5"
+   ]
+  },
+  {
+   "name": "advecting-velocity floor umin_rel",
+   "value": 1e-06,
+   "class": "chosen",
+   "source": "sigma.march default umin_rel = 1e-6 (boundary-layer rows; the free-shear rows pass 1e-2)",
+   "reason": "floor on u in the implicit march; Result 113 varied it only on free-shear rows (FLOOR test); for the boundary-layer rows no committed check",
+   "sites": [
+    "src/turbmom/sigma.py:march | stop=None, verbose=False, umin_rel=1e-6, dx_fn=None, alpha=None, l0=None, engulf=False, fe=None, lam=None, | 1e-6"
+   ]
+  },
+  {
+   "name": "remesh rule",
+   "class": "chosen",
+   "source": "sigma.march: stretch the grid x1.5 when an edge passes 75% of the domain (mixing layer, remesh=True)",
+   "reason": "sets the domain size of the marched mixing layer; Result 106 did not vary it (domain independence not tested)",
+   "sites": [
+    "src/turbmom/sigma.py:march | grow_hi = Yhi is not None and Yhi > y[0] + 0.75 * (y[-1] - y[0]) | 0.75",
+    "src/turbmom/sigma.py:march | need = max(Yhi - c0, c0 - Ylo) > 0.75 * half | 0.75",
+    "src/turbmom/sigma.py:march | ynew = c0 + (y - c0) * 1.5 | 1.5",
+    "src/turbmom/sigma.py:march | ynew = y[0] + (y - y[0]) * 1.5 | 1.5"
+   ]
+  },
+  {
+   "name": "half-velocity point y_1/2 and the 10%/90% points",
+   "class": "exact",
+   "source": "sigma._scales; sigma.similarity shooting condition f(1) = 1/2",
+   "reason": "definitions of the scored quantities: y_1/2 (spreading rates) and y(0.9) - y(0.1) (mixing layer), the same definitions as the measured targets; xi = y/y_1/2 means f(1) = 1/2 by definition",
+   "sites": [
+    "src/turbmom/sigma.py:_scales | return dict(Us=U_hi - U_lo, y01=float(np.interp(0.1, g, y)), y09=float(np.interp(0.9, g, y)), | 0.1",
+    "src/turbmom/sigma.py:_scales | return dict(Us=U_hi - U_lo, y01=float(np.interp(0.1, g, y)), y09=float(np.interp(0.9, g, y)), | 0.9",
+    "src/turbmom/sigma.py:_scales | yh=float(np.interp(0.5, g, y))) | 0.5",
+    "src/turbmom/sigma.py:_scales | j = im + int(np.argmax(g[im:] < 0.5)) | 0.5",
+    "src/turbmom/sigma.py:_scales | yh = float(np.interp(0.5, [g[j], g[j - 1]], [y[j], y[j - 1]])) if j > im else float(y[im]) | 0.5",
+    "src/turbmom/sigma.py:similarity | if fm[-1] > 0.5: | 0.5"
+   ]
+  },
+  {
+   "name": "similarity reduction coefficients",
+   "class": "exact",
+   "source": "sigma.similarity and sigma._shoot_f.rhs: w = F f/2 (plane jet); sigma._WAKE_A a = 2 (plane wake), 3 (round wake)",
+   "reason": "exact consequences of the thin-layer equations under u - U = U_s f(y/y_1/2) (sigma.py block comment above _EXP); a = 1/(growth exponent of y_1/2)",
+   "sites": [
+    "src/turbmom/sigma.py:<module>._WAKE_A | _WAKE_A = {\"plane_wake\": 2.0, \"round_wake\": 3.0}             # a = 1 / (growth exponent of y_1/2) | 2.0",
+    "src/turbmom/sigma.py:<module>._WAKE_A | _WAKE_A = {\"plane_wake\": 2.0, \"round_wake\": 3.0}             # a = 1 / (growth exponent of y_1/2) | 3.0",
+    "src/turbmom/sigma.py:similarity | w = 0.5 * I * f; a, b = f, 0.5 * I | 0.5",
+    "src/turbmom/sigma.py:similarity | w = 0.5 * I * f; a, b = f, 0.5 * I | 0.5 #1",
+    "src/turbmom/sigma.py:_shoot_f.rhs | w, dI = 0.5 * Iv * fv_, fv_ | 0.5"
+   ]
+  },
+  {
+   "name": "geometric midpoint and half-width",
+   "class": "exact",
+   "source": "sigma.march remesh: c0 = (y0 + y_end)/2, half = (y_end - y0)/2",
+   "reason": "definitions of the centre and half-width of the grid",
+   "sites": [
+    "src/turbmom/sigma.py:march | c0 = 0.5 * (y[0] + y[-1]); half = 0.5 * (y[-1] - y[0]) | 0.5",
+    "src/turbmom/sigma.py:march | c0 = 0.5 * (y[0] + y[-1]); half = 0.5 * (y[-1] - y[0]) | 0.5 #1"
+   ]
+  },
+  {
+   "name": "tridiagonal band layout",
+   "class": "exact",
+   "source": "sigma.tri: 3 x n banded storage, row 2 the sub-diagonal",
+   "reason": "array layout of a tridiagonal matrix for scipy solve_banded",
+   "sites": [
+    "src/turbmom/sigma.py:tri | ab = np.zeros((3, n)); ab[0, 1:] = up[:-1]; ab[1] = di; ab[2, :-1] = lo[1:] | 3",
+    "src/turbmom/sigma.py:tri | ab = np.zeros((3, n)); ab[0, 1:] = up[:-1]; ab[1] = di; ab[2, :-1] = lo[1:] | 2"
+   ]
+  },
+  {
+   "name": "discretisation coefficients",
+   "class": "numerical",
+   "source": "finite-volume operators (sigma.fv, face_K harmonic 2ab/(a+b), diff_coeffs), trapezoid integrals (U from S in parallel; v from continuity and tb in march), midpoint and RK4 weights in _shoot_f",
+   "reason": "coefficients of the schemes; their effect on a scored value vanishes with refinement. Result 106 numerics audit (reports/turbmom_results/R106.md, verification PASS 2026-12-13) refined y (R2y: par n 1199, bl_n 639, sim_n 2001, mix_n 1601, wm_y), x (R2x: zpg/apg dx 0.01, mix_dx 0.005, wm_dx 0.005) and both (R2xy) and labelled each Principle cell; cells it labelled GRID-y/GRID-x/NOT CONVERGED were re-read by Result 113 (verification PASS 2026-12-15)",
+   "sites": [
+    "src/turbmom/sigma.py:parallel | U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))]) | 0.5",
+    "src/turbmom/sigma.py:march | v = -np.concatenate([[0.0], np.cumsum(0.5 * (dudx[1:] + dudx[:-1]) * np.diff(y))]) | 0.5",
+    "src/turbmom/sigma.py:march.geometry | tb = tw + np.concatenate([[0.0], np.cumsum(0.5 * (conv[1:] + conv[:-1]) * np.diff(y))]) | 0.5",
+    "src/turbmom/sigma.py:_shoot_f | Nh = 0.5 * (N[1:] + N[:-1]) | 0.5",
+    "src/turbmom/sigma.py:_shoot_f | k2 = rhs(x + h / 2, f[k] + h / 2 * k1[0], I[k] + h / 2 * k1[1], Nh[k], Eh[k]) | 2",
+    "src/turbmom/sigma.py:_shoot_f | k2 = rhs(x + h / 2, f[k] + h / 2 * k1[0], I[k] + h / 2 * k1[1], Nh[k], Eh[k]) | 2 #1",
+    "src/turbmom/sigma.py:_shoot_f | k2 = rhs(x + h / 2, f[k] + h / 2 * k1[0], I[k] + h / 2 * k1[1], Nh[k], Eh[k]) | 2 #2",
+    "src/turbmom/sigma.py:_shoot_f | k3 = rhs(x + h / 2, f[k] + h / 2 * k2[0], I[k] + h / 2 * k2[1], Nh[k], Eh[k]) | 2",
+    "src/turbmom/sigma.py:_shoot_f | k3 = rhs(x + h / 2, f[k] + h / 2 * k2[0], I[k] + h / 2 * k2[1], Nh[k], Eh[k]) | 2 #1",
+    "src/turbmom/sigma.py:_shoot_f | k3 = rhs(x + h / 2, f[k] + h / 2 * k2[0], I[k] + h / 2 * k2[1], Nh[k], Eh[k]) | 2 #2",
+    "src/turbmom/sigma.py:_shoot_f | f[k + 1] = max(f[k] + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), 0.0) | 6",
+    "src/turbmom/sigma.py:_shoot_f | f[k + 1] = max(f[k] + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), 0.0) | 2",
+    "src/turbmom/sigma.py:_shoot_f | f[k + 1] = max(f[k] + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), 0.0) | 2 #1",
+    "src/turbmom/sigma.py:_shoot_f | I[k + 1] = I[k] + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]) | 6",
+    "src/turbmom/sigma.py:_shoot_f | I[k + 1] = I[k] + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]) | 2",
+    "src/turbmom/sigma.py:_shoot_f | I[k + 1] = I[k] + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]) | 2 #1",
+    "src/turbmom/sigma.py:fv | mf = 0.5 * (m[1:] + m[:-1]) | 0.5",
+    "src/turbmom/sigma.py:fv | vol[1:-1] = m[1:-1] * 0.5 * (y[2:] - y[:-2]) | 0.5",
+    "src/turbmom/sigma.py:fv | vol[1:-1] = m[1:-1] * 0.5 * (y[2:] - y[:-2]) | 2",
+    "src/turbmom/sigma.py:fv | vol[1:-1] = m[1:-1] * 0.5 * (y[2:] - y[:-2]) | 2 #1",
+    "src/turbmom/sigma.py:fv | vol[0] = 0.5 * dy[0] * max(m[0], 0.5 * mf[0]) | 0.5",
+    "src/turbmom/sigma.py:fv | vol[0] = 0.5 * dy[0] * max(m[0], 0.5 * mf[0]) | 0.5 #1",
+    "src/turbmom/sigma.py:fv | vol[-1] = 0.5 * dy[-1] * max(m[-1], 0.5 * mf[-1]) | 0.5",
+    "src/turbmom/sigma.py:fv | vol[-1] = 0.5 * dy[-1] * max(m[-1], 0.5 * mf[-1]) | 0.5 #1",
+    "src/turbmom/sigma.py:fv | return dy, mf, np.maximum(vol, 1e-300) | 1e-300",
+    "src/turbmom/sigma.py:face_K | return np.where(a + b > 0, 2 * a * b / np.where(a + b > 0, a + b, 1.0), 0.0) | 2"
+   ]
+  },
+  {
+   "name": "iteration caps",
+   "class": "numerical",
+   "source": "sigma.parallel iters 200000, sigma.march picard 50, sigma.similarity iters 3000 (the scorecard passes 1500)",
+   "reason": "Result 106 numerics audit (reports/turbmom_results/R106.md, verification PASS 2026-12-13), R1: every cap x10 (sigma.parallel 2e6, sigma.march 500, sigma.similarity principle 15000); a cell is CONVERGED only when R1 agrees with R0 within 2% and no solve ends at its cap",
+   "sites": [
+    "src/turbmom/sigma.py:parallel | def parallel(y, tau, nu, upper=\"symmetry\", r=None, closure=\"sigma\", C=0.0, iters=200000, tol=1e-11, | 200000",
+    "src/turbmom/sigma.py:march | sig0=None, k0=None, w0=None, x0=0.0, dx_frac=0.02, dx_max=None, picard=50, ptol=1e-8, | 50",
+    "src/turbmom/sigma.py:similarity | def similarity(kind, closure=\"sigma\", C=0.0, advect=True, L=5.0, n=1001, iters=3000, tol=1e-7, | 3000"
+   ]
+  },
+  {
+   "name": "grid size and step defaults",
+   "class": "numerical",
+   "source": "sigma.similarity n 1001 (the scorecard passes sim_n), sigma.march dx_frac 0.02 (the scorecard passes zpg_dx/apg_dx/mix_dx/wm_dx/wj_dx) and its step rule dx = dx_frac x 10 int|u - U_e| / max|u - U_e|",
+   "reason": "Result 106 numerics audit (reports/turbmom_results/R106.md, verification PASS 2026-12-13): R2y (sim_n 2001) and R2x/R2xy (dx halved, which scales the whole step rule including the factor 10)",
+   "sites": [
+    "src/turbmom/sigma.py:march | sig0=None, k0=None, w0=None, x0=0.0, dx_frac=0.02, dx_max=None, picard=50, ptol=1e-8, | 0.02",
+    "src/turbmom/sigma.py:march | W = 10.0 * float(np.trapezoid(dd, y)) / max(float(dd.max()), 1e-300) | 10.0",
+    "src/turbmom/sigma.py:similarity | def similarity(kind, closure=\"sigma\", C=0.0, advect=True, L=5.0, n=1001, iters=3000, tol=1e-7, | 1001"
+   ]
+  },
+  {
+   "name": "bisection on S",
+   "class": "numerical",
+   "source": "sigma.similarity: bracket [1e-6, 50], 80 halvings, relative width 1e-10",
+   "reason": "exact bound: the bracket ratio 5e7 is reduced below 1 + 1e-10 in 38 halvings of log S, so the cap 80 never binds and S is fixed to 1e-10; the scored S (0.05-0.15 in validation/turbmom_scorecard_k.log) lies inside the bracket by over four decades",
+   "sites": [
+    "src/turbmom/sigma.py:similarity | lb = _num.loop(\"sigma.similarity.bisection\", 80, 1e-10, n_y=n) | 80",
+    "src/turbmom/sigma.py:similarity | lb = _num.loop(\"sigma.similarity.bisection\", 80, 1e-10, n_y=n) | 1e-10",
+    "src/turbmom/sigma.py:similarity | lo, hi = 1e-6, 50.0 | 1e-6",
+    "src/turbmom/sigma.py:similarity | lo, hi = 1e-6, 50.0 | 50.0",
+    "src/turbmom/sigma.py:similarity | for ib in range(80): | 80",
+    "src/turbmom/sigma.py:similarity | if hi / lo < 1 + 1e-10: | 1e-10"
+   ]
+  },
+  {
+   "name": "under-relaxation factors",
+   "class": "numerical",
+   "source": "sigma.parallel S = (S + S_n)/2; sigma.march nut = (nut + nn)/2 (start-up and Picard); sigma.similarity relax 0.5 on log N and on xe; march start-up 60 sweeps",
+   "reason": "the fixed point S = S_n (nut = nn, xe = xe_new, N = N_n) does not depend on the factor (exact), and each stop test measures the unrelaxed change; the start-up sweeps only set the first Picard iterate, which iterates to ptol under the R1 cap check of Result 106 numerics audit (reports/turbmom_results/R106.md, verification PASS 2026-12-13)",
+   "sites": [
+    "src/turbmom/sigma.py:parallel | S = 0.5 * S + 0.5 * Sn | 0.5",
+    "src/turbmom/sigma.py:parallel | S = 0.5 * S + 0.5 * Sn | 0.5 #1",
+    "src/turbmom/sigma.py:march | for _ in range(60): | 60",
+    "src/turbmom/sigma.py:march | nut = 0.5 * nut + 0.5 * nut_loc(u, l, S) | 0.5",
+    "src/turbmom/sigma.py:march | nut = 0.5 * nut + 0.5 * nut_loc(u, l, S) | 0.5 #1",
+    "src/turbmom/sigma.py:march | nut = 0.5 * nut + 0.5 * nn | 0.5",
+    "src/turbmom/sigma.py:march | nut = 0.5 * nut + 0.5 * nn | 0.5 #1",
+    "src/turbmom/sigma.py:similarity | relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20, | 0.5",
+    "src/turbmom/sigma.py:similarity | xe = 0.5 * xe + 0.5 * xe_new | 0.5",
+    "src/turbmom/sigma.py:similarity | xe = 0.5 * xe + 0.5 * xe_new | 0.5 #1"
+   ]
+  },
+  {
+   "name": "round-off guards",
+   "class": "numerical",
+   "source": "floors 1e-300 (sigma.H, parallel and march.geometry tau_w, march step width and stop test), 1e-30 (sigma.length tau_hat), 1e-12 (march last-step guard, similarity xi and N floors, _shoot_f x and N floors), 1e-14 (edges: no velocity difference)",
+   "reason": "act only on quantities that are zero to round-off, or (similarity N floor 1e-12) only beyond the edge, where f has already reached 0 and N does not enter the shooting condition on [0, 1]; argument, not a committed check",
+   "sites": [
+    "src/turbmom/sigma.py:H | out = np.where(np.isinf(a), b, np.where(np.isinf(b), a, a * b / np.maximum(a + b, 1e-300))) | 1e-300",
+    "src/turbmom/sigma.py:length | t = np.maximum(np.asarray(tauhat, float), 1e-30) | 1e-30",
+    "src/turbmom/sigma.py:edges.one_side | if dmax <= 1e-14: | 1e-14",
+    "src/turbmom/sigma.py:parallel | tw = np.maximum(tw, 1e-300) | 1e-300",
+    "src/turbmom/sigma.py:march | W = 10.0 * float(np.trapezoid(dd, y)) / max(float(dd.max()), 1e-300) | 1e-300",
+    "src/turbmom/sigma.py:march | dx = min(dx, x_end - x + 1e-12) | 1e-12",
+    "src/turbmom/sigma.py:march | if np.max(np.abs(u - up_)) < ptol * max(np.max(np.abs(u)), 1e-300): | 1e-300",
+    "src/turbmom/sigma.py:march.geometry | tw = max(nu * (u[1] - u[0]) / (y[1] - y[0]), 1e-300) | 1e-300",
+    "src/turbmom/sigma.py:similarity | w = I * f / np.maximum(xi, 1e-12); a, b = f, I / np.maximum(xi, 1e-12) | 1e-12",
+    "src/turbmom/sigma.py:similarity | w = I * f / np.maximum(xi, 1e-12); a, b = f, I / np.maximum(xi, 1e-12) | 1e-12 #1",
+    "src/turbmom/sigma.py:similarity | fp = -S * w / np.maximum(N, 1e-12) | 1e-12",
+    "src/turbmom/sigma.py:similarity | Nn = np.maximum(Nn, 1e-12) | 1e-12",
+    "src/turbmom/sigma.py:_shoot_f.rhs | w, dI = Iv * fv_ / max(x, 1e-12), fv_ * x | 1e-12",
+    "src/turbmom/sigma.py:_shoot_f.rhs | return -S * w / max(Nv, 1e-12), dI | 1e-12"
+   ]
+  },
+  {
+   "name": "recording only",
+   "class": "numerical",
+   "source": "sigma.parallel sig_eq output, sigma.march iq (loop-record index) and d99 record (0.99), sigma.similarity S_drift over the last 200 and S_last over the last 10 iterates",
+   "reason": "outputs that no scored quantity reads (the scorecard reads S, conv and S_last only for its report; the Principle's sim_stop is not set), so they cannot change a scored value",
+   "sites": [
+    "src/turbmom/sigma.py:parallel | sig_eq=(l * S) ** 2) | 2",
+    "src/turbmom/sigma.py:march | iq = {\"wall\": 1, \"symmetry\": 0, \"stream\": n // 2}[lower] | 2",
+    "src/turbmom/sigma.py:march | j99 = int(np.argmax(u >= 0.99 * ue_n)) | 0.99",
+    "src/turbmom/sigma.py:march | d99=float(np.interp(0.99 * ue_n, [u[j99 - 1], u[j99]], [y[j99 - 1], y[j99]])) if j99 > 0 else np.nan) | 0.99",
+    "src/turbmom/sigma.py:similarity | last = np.array(Shist[-200:]) | 200",
+    "src/turbmom/sigma.py:similarity | S_drift=float((last.max() - last.min()) / S), S_last=np.array(Shist[-10:])) | 10"
+   ]
+  },
+  {
+   "name": "parameters of other closures in shared signatures",
+   "class": "numerical",
+   "source": "sigma.parallel cfl 0.5; sigma.march nutinf_rel 1e-3, ntinf_rel 3.0; sigma.similarity Kinf 1e-8, Winf 1e-4, inner 20",
+   "reason": "inert on this path: read only inside branches excluded below (sigma, carried, region_front, komega, sa, kl)",
+   "sites": [
+    "src/turbmom/sigma.py:parallel | cfl=0.5, split=None, sig0=None, const=None, verbose=False, alpha=None, engulf=False, fe=None, lam=None, | 0.5",
+    "src/turbmom/sigma.py:march | remesh=False, record_every=1, kinf=0.0, nutinf_rel=1e-3, const=None, record_x=None, | 1e-3",
+    "src/turbmom/sigma.py:march | diag=False, ntinf_rel=3.0): | 3.0",
+    "src/turbmom/sigma.py:similarity | relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20, | 1e-8",
+    "src/turbmom/sigma.py:similarity | relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20, | 1e-4",
+    "src/turbmom/sigma.py:similarity | relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20, | 20"
+   ]
+  }
  ]
 }

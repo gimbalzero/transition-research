@@ -51,6 +51,7 @@ CLASSES = ("exact", "derived", "measured", "fitted", "chosen", "numerical")
 EXEMPT = (0, 1)
 NEEDS_REASON = ("exact", "numerical", "chosen")
 _SRC_CACHE = {}
+OVERRIDE = {}          # path -> source text used instead of the file (tests: scratch edits without touching src/)
 
 
 def git(*a):
@@ -62,7 +63,7 @@ def git(*a):
 # ------------------------------------------------------------------------------------------------
 def _source(path):
     if path not in _SRC_CACHE:
-        text = (ROOT / path).read_text()
+        text = OVERRIDE[path] if path in OVERRIDE else (ROOT / path).read_text()
         tree = ast.parse(text)
         defs, assigns = {}, {}
 
