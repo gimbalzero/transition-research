@@ -608,3 +608,13 @@ Bhattacharya et al. 2006 argue a non-zero critical Re for the 2-D spreading laye
 Veeravalli's anisotropic operator carries a coefficient matched to data and gives unstable wall modes, not a derived
 kappa, so it is not a zero-fitted-constant counterexample. Nearest works not read in full (Malkus 1956, Reynolds &
 Tiederman 1967, Joseph 1976, Lessen 1978) could lower the rating; they are asked of the owner.
+
+**D79 (before) and the charter-3 kill test, 2026-12-16** ([report](prior_art_reports/d79_before_and_charter3_kill_test.md)).
+D79, N2 (standard, medium confidence): fixing two-equation constants by decay, homogeneous shear and the log layer is
+the textbook route; RNG k-epsilon (Yakhot et al. 1992) took its constants from theory and set its last one by
+kappa = 0.4, and was never tested on channel drag; Baumert (2009) notes that Wilcox's decay ratio is the theoretical
+6/5 and gives a parameter-free k-omega-like closure with kappa 0.399; Rubinstein (2011) warns that homogeneous-shear
+coefficients differ from those of other flow classes. Not found: shear constants from a constant-free EDQNM in k-omega.
+Charter 3, N0: Bae et al. (2019) is the method itself; no constant is fitted, but the test-filter shape alone moves the
+error from 2.5% to 32%, and the reported mean-velocity error is 2-6% for Re_tau below 8000 and about 15% at 20 000.
+By the scout's frozen rule (error above 1.5% kills it for the bar) charter 3 is KILLED on accuracy, not on tuning.
