@@ -17,6 +17,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D55](D55.json) | partial: missing sections 5.2-5.5, 11-13 and 15 rest on screen-grade magnitudes or inference and are stated only in words; candidate N1 (section 12) was withdrawn in revision 2 and never frozen or solved; E3 and E6 are paper; judge review (reports 1-3 SOUND WITH LIMITS / UNSOUND / SOUND WITH LIMITS) | 0 | 8 | 0 | 3 | 4 | 4 | 0 / 0 / 0 |
 | [D71](D71.json) | partial: missing A1′ not run (frozen, §8); P is a prediction to be added with its freeze commit after the run; F1/F2 are code facts stated in words | 0 | 0 | 0 | 2 | 3 | 0 | 0 / 0 / 0 |
 | [D76](D76.json) | partial: missing NEGATIVE (rev 2): rule and P76 withdrawn; E2b, E1c and E1' are paper proofs; judge report 1 UNSOUND on rev 1 | 0 | 11 | 0 | 3 | 5 | 3 | 0 / 0 / 1 |
+| [D77](D77.json) | partial: missing E5c, E9 and the per-constant results Rp, Rq, Rc are paper proofs; P2/P4/P7/K/A items are stated in the entry only; no judge report yet | 0 | 9 | 5 | 5 | 5 | 3 | 0 / 0 / 0 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -149,6 +150,38 @@ lemmas. Read the `paper` column and the coverage column first.
 | D76.A4 | assumption |  | no | A76.4 (#98): as p' falls to zero from adverse, the global maximum of the balance stress is the near-wall one. |
 | D76.O3 | observation |  | yes | Revision 2 (SEEN Rkein, Re_tau-matched Eitel-Amor ZPG reference, total-stress y_m): on 8 unambiguous beta >= 2.5 stations the constant 0.80 is within 0.12 at all three heights at 6, D76 at 5; head to head D76 is better at 3 and the constant at 3, so D76 is not separable from a constant factor. |
 | D76.A5 | assumption |  | no | A76.5 (#95, rev 2): the contraction is placed on the edge distance b+ (a modelling choice; E4 does not force it). |
+
+## D77
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D77.E1 | exact | symbolic | yes | E1: kappa y S/u_tau = (1-eta)^(1/2-p) = 1 + (p-1/2) eta + O(eta^2); overlap matching fixes only the leading term. |
+| D77.E2 | exact | numeric | no | E2: int_0^1 ((1-s)^a - 1)/s ds = -H_a (quadrature at three a); with eps = tau^(3/2)/(kappa y) the outer energy integral is (u_tau^3/kappa)(H_{3/2} - H_{3/2-p}), zero only at p = 0. |
+| D77.A77.1 | assumption |  | no | A77.1: mean statistics are smooth at a symmetry plane or axis and S has a simple zero there (nu_t finite and non-zero). |
+| D77.A77.2 | assumption |  | no | A77.2: outer similarity; the channel defect law has a Re-independent inviscid limit. |
+| D77.A77.3 | assumption |  | no | A77.3: dissipation length kappa*y (P2, used in P3). |
+| D77.A77.4 | assumption |  | no | A77.4: in a pipe the attached-eddy size is a stated measure of the sector it occupies (Q4); the measure is not fixed. |
+| D77.K | assumption |  | no | kappa 0.401 and A 25.2 (calibrated on the channel, unchanged) are used only to print numbers in P8, Q1, Q3, A2 and Z. |
+| D77.E3 | conditional | symbolic | yes | E3: under A77.1, the only half-integer exponent e in [-6,6] with S odd-analytic and nu_t even-analytic for inviscid l ~ zeta^e is e = -1/2; a single power tau_hat^p then needs p = -1/2. |
+| D77.E4 | exact | symbolic | yes | E4: with tau_hat from the solution itself, (S/tau_hat) d tau_hat/dS = -2/(2p-1): well-posed only for p < 1/2. |
+| D77.E5a | exact | numeric | no | E5: the rule's inviscid channel wake is W(p) = -H_{1/2-p}/kappa; zero at p = 1/2 (closed form). |
+| D77.E5b | exact | numeric | no | E5: closed form W(p) agrees with direct quadrature of the defect integral (p = 1). |
+| D77.E5c | exact | paper | no | E5: W > 0 iff p > 1/2 (H_a < 0 iff -1 < a < 0) and finite iff p < 3/2. |
+| D77.E6 | exact | symbolic | yes | E6: pipe and channel have the same tau_hat(eta) = 1 - eta; a rule l(y, tau_hat, y+) gives the same U+(eta) in both. |
+| D77.E7 | exact | symbolic | yes | E7: the momentum-flux ratio (r tau)/(R tau_w) equals tau_hat^2 in a pipe, so a flux-based stress factor is q = p. |
+| D77.E8a | exact | symbolic | yes | E8: dG/dxi = sqrt(xi)/(2 Lambda) for G = (sqrt(Y)/kappa)[artanh sqrt(xi/Y) - arctan sqrt(xi/Y)], Lambda = kappa (Y^2 - xi^2)/(2Y). |
+| D77.E8b | exact | symbolic | yes | E8: f = (1 - sqrt(sigma) G)^2 solves the far-wake equation sigma xi f = Lambda^2 f'^2 exactly. |
+| D77.E8c | exact | symbolic | yes | E8: G diverges at xi -> Y, so the velocity front lies strictly inside the length's zero: Y = xi_f has no solution. |
+| D77.E8d | exact | numeric | no | E8 at c 1.118, kappa 0.401: sigma = 0.0695 (the committed solver log turbmom_d59_compare.log gives the same plane-wake S; a check of exactness, not evidence for c). |
+| D77.E9 | exact | paper | no | E9: c > 1 is necessary (xi_1% < xi_f < Y); sigma -> 0 as c -> 1+; sigma/kappa^2 is monotone in c and every c > 1 has a solution. |
+| D77.E10 | exact | numeric | no | E10: the same Y is 1.110 x the 0.5% point of the rule's own far-wake profile (1.118 x the 1% point): c and the threshold are one constant. |
+| D77.E11 | exact | symbolic | yes | E11: with van Driest damping, -uv+ -> kappa^2 y+^4/A^2: R7 holds for every A. |
+| D77.O1 | observation |  | yes | Channel DNS Re_tau 2003: U_cl+ - (ln Re_tau/kappa + B) = +0.27 > 0 with kappa 0.401, B(25.2, 0.401) = 5.06 (sign only). |
+| D77.O2 | observation |  | yes | Pipe (Re_tau 1972) minus channel (Re_tau 2003) wake = +1.41 > 0 (sign only). |
+| D77.O3 | observation |  | yes | Klebanoff's committed intermittency fit gives gamma = 0.01 at y/delta = 1.109 (a measured input with a chosen threshold; not a derivation of c). |
+| D77.Rp | conditional | paper | no | p: within tau_hat^p, a positive channel wake (O1) needs p > 1/2 and outer similarity needs p < 3/2; regularity (E3) asks -1/2; p is not derivable as a number. |
+| D77.Rq | conditional | paper | no | q: q > 0 given O2; regularity gives q = 0 (pipe, with E3) and q = -1/2 (round jet); Q4 gives 1/4, 1/2 or 1 by the size measure; q is not derivable. |
+| D77.Rc | exact | paper | no | c: not derivable; c > 1 exact (E9); fixing c is equivalent to a measured far-wake spreading at known kappa (E9). |
 
 ## wake_proof
 
