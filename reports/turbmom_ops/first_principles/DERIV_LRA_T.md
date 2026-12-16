@@ -2842,3 +2842,19 @@ iteration 58, dr 6.83e-5, not converged to the 1e-5 stop).**
 
 **If E0 fails, 2b is next.** Its first check is the conservation mismatch: T/noise and the fp49-type residual with
 embedded LRA legs, on the a⁵ n48 state.
+
+#### 9.22.9 a⁸ recorded INVALID by R5 (coordinator rule of 2026-12-16 00:40; 01:05 UTC)
+- **R5 on the converged a⁵ n80 t40 state** (fp93h; state from claude/frozen-run-cs015 5485367, iteration 48, dr
+  8.44e-6): μ = −1.53e-3 at φ = 0 and −4.70e-2 at φ = π/2. The values are the same under Δ 0.25 against 0.125.
+- Together with n48 (−1.70e-3, −3.63e-2) and n64 (−1.88e-3, −4.34e-2; not converged), μ < −1e-4 holds on every grid
+  and does not shrink with refinement.
+- **Verdict under the rule fixed by the coordinator before the n80 run:** a⁸ (T-LRA with checked realisability) is
+  **INVALID by R5**. No long a⁸ run is made.
+- **Named broken assumption: A2′, the FDT legs Q = G R with the LRA response.**
+  - At the a⁵ state these legs are not a positive-semidefinite two-time kernel.
+  - Equal-time positivity (R2) also fails in the first a⁸ iterates (D11 screen: −4.3e-3, then −6.8e-3).
+  - So the operator triad of the LRA is not realisable on this grid family, as BKO93's analysis of the FD ansatz
+    predicts for non-normal, wave-like linear terms (9.21.1).
+- Scope: this is the test of a⁸ at the a⁵ state, which is the start that every a⁸ run would use. It is not a statement
+  about an a⁸ fixed point, which no run has reached.
+- Next: option 2a (9.23), screened by E0 (fp95, running).
