@@ -73,3 +73,5 @@ would_change: a published mixing-length closure built on the total-stress shape 
 ```
 
 Central claim N1. Parts: (a) N2, (b) N1, (c) N1, (d) N2. No earlier BEFORE rating for this item exists in novelty.md.
+
+**Coordinator note (2026-12-16, after this report; not part of the verbatim report).** The full Bi 2026 PDF (arXiv:2604.26225, 25 pages) is now in the owner's Drive and was read through the conclusion. In the wake region (eqs. 10–13) it uses ℓ_m = λδ, constant across the wall-normal direction, with λ = λ₀ − (λ₀ − λ∞)f(G). Here G = δ(∂P/∂x)/τ_max, rewritten as G = [¾β/(1+¾β)]·[(2+3β)/(3β)]^{2/3} using τ⁺_max = 1 + ¾β. The constants are λ₀ = κ/4 = 0.1125 (κ = 0.45) and λ∞ = 0.074, and f = √G is "determined by fitting empirical data". So a published outer mixing length already takes its pressure-gradient dependence from the maximum total stress, but through a fitted f. That moves part (a) toward N1 for "an outer length set by τ_max". An outer length derived with no fitted function of β is still not found. Bi reports that the model over-predicts λ at finite Re in the strongest case (K39, β = 39, Re_θ = 10⁴).
