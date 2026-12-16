@@ -563,10 +563,10 @@ def report(R_, cand, ver, r113, r115, nfam, S, D):
     for j, (a, b) in sorted(D.items()):
         same = a is not None and b is not None and a.get("sha") == b.get("sha") and a.get("sha") is not None
         if not same:
-            diff.append("|".join(j))
+            diff.append("|".join(map(str, j)))
         if (a or {}).get("error") or (b or {}).get("error"):
-            err.append("|".join(j))
-        js["defaults"]["|".join(j)] = dict(base=(a or {}).get("sha"), head=(b or {}).get("sha"), same=same)
+            err.append("|".join(map(str, j)))
+        js["defaults"]["|".join(map(str, j))] = dict(base=(a or {}).get("sha"), head=(b or {}).get("sha"), same=same)
     print(f"   jobs: {len(D)}; with an error in either tree: {len(err)}" + ("" if not err else " (" + ", ".join(err) + ")"))
     print(f"   jobs that differ: {len(diff)}" + ("" if not diff else " (" + ", ".join(diff) + ")"))
     stop = bool(diff)
