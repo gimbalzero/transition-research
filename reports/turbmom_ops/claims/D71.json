@@ -1,0 +1,37 @@
+{
+ "id": "D71",
+ "source": "reports/turbmom_derivations.md#D71",
+ "coverage": {
+  "status": "partial",
+  "missing": "A1′ not run (frozen, §8); P is a prediction to be added with its freeze commit after the run; F1/F2 are code facts stated in words"
+ },
+ "claims": [
+  {
+   "id": "D71.F1",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "F1: the scorecard Principle (closure 'principle') is passed no sigma0 or l0 by scorecard._inflow_kw, so a march started from a measured profile starts from the Principle's own equilibrium nu_t = l_P^2|S| on the measured u."
+  },
+  {
+   "id": "D71.F2",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "F2: T2' ran k-omega with no sig0, k0 or w0, so it started from k = sigma/0.3 with sigma = nu_t|S| of the start-up equilibrium on u, not from the measured stress."
+  },
+  {
+   "id": "D71.A1",
+   "kind": "assumption",
+   "statement": "Frozen stress: on the measured APG state the Principle's equilibrium carries the measured total stress over a 6 delta march (ledger #91)."
+  },
+  {
+   "id": "D71.A2",
+   "kind": "assumption",
+   "statement": "The matched Schlatter-Orlu ZPG DNS profile, through the same frozen-stress construction, is the reference for X."
+  },
+  {
+   "id": "D71.A3",
+   "kind": "assumption",
+   "statement": "The mean of the x0 and x_end profiles represents a T2' cell."
+  }
+ ]
+}

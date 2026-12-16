@@ -15,6 +15,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D53](D53.json) | partial: missing the s2 readings for delta_omega and theta_ml; the (g1, g2, g4) curvature joint matches (delta/R estimate unvalidated); the single-group and age readings; the marginal readings and the per-reading bias tolerances (section 4); the pressure-gradient joint test, which could not be scored | 0 | 3 | 3 | 0 | 3 | 2 | 0 / 0 / 0 |
 | [D54](D54.json) | partial: missing the membership table of section 3 (paper only); the M2/M3 verdict lines and the reported pipe/boundary-layer rows (in the log, not listed as claims); judge review | 0 | 6 | 1 | 1 | 4 | 3 | 0 / 0 / 0 |
 | [D55](D55.json) | partial: missing sections 5.2-5.5, 11-13 and 15 rest on screen-grade magnitudes or inference and are stated only in words; candidate N1 (section 12) was withdrawn in revision 2 and never frozen or solved; E3 and E6 are paper; judge review (reports 1-3 SOUND WITH LIMITS / UNSOUND / SOUND WITH LIMITS) | 0 | 8 | 0 | 3 | 4 | 4 | 0 / 0 / 0 |
+| [D71](D71.json) | partial: missing A1′ not run (frozen, §8); P is a prediction to be added with its freeze commit after the run; F1/F2 are code facts stated in words | 0 | 0 | 0 | 2 | 3 | 0 | 0 / 0 / 0 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -109,6 +110,16 @@ lemmas. Read the `paper` column and the coverage column first.
 | D55.A65 | assumption |  | no | A65 (#65, withdrawn N1): u'^2 - v'^2 = a_n /tau/ with one a_n in every flow. |
 | D55.O3 | observation |  | yes | Revision 2: the window-mean ratio (u'^2 - v'^2)//u'v'/ in the committed channel DNS at Re_tau 4200 (0.2 <= y/h <= 0.7); with the round jet's 1.45 and the plane-jet sources 2.56 and about 0, it refutes A65 (one a_n in every flow). Not a scored-row failure. |
 | D55.O4 | observation |  | yes | Revision 2: the window-mean ratio in the round jet (HCG LDA, full axisymmetric combination, 0.5 <= xi <= 1). |
+
+## D71
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D71.F1 | exact | paper | no | F1: the scorecard Principle (closure 'principle') is passed no sigma0 or l0 by scorecard._inflow_kw, so a march started from a measured profile starts from the Principle's own equilibrium nu_t = l_P^2/S/ on the measured u. |
+| D71.F2 | exact | paper | no | F2: T2' ran k-omega with no sig0, k0 or w0, so it started from k = sigma/0.3 with sigma = nu_t/S/ of the start-up equilibrium on u, not from the measured stress. |
+| D71.A1 | assumption |  | no | Frozen stress: on the measured APG state the Principle's equilibrium carries the measured total stress over a 6 delta march (ledger #91). |
+| D71.A2 | assumption |  | no | The matched Schlatter-Orlu ZPG DNS profile, through the same frozen-stress construction, is the reference for X. |
+| D71.A3 | assumption |  | no | The mean of the x0 and x_end profiles represents a T2' cell. |
 
 ## wake_proof
 

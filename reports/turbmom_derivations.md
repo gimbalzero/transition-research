@@ -8632,7 +8632,9 @@ bound: R1 m18n β 0.241 against 0.25; r91 Δβ₆ 0.333 against 0.30.
 **R0.** The Z5 flag is N for both models.
 - The 6 δ ZPG offsets are close to the long-march offsets: at Re_θ 1000 and 1410, Principle −5.8/−5.1 against
   −6.3/−5.3, and S-A −7.0/−5.7 against −7.0/−4.4.
-- So a short relaxation from a measured ZPG state does not dip.
+- [Withdrawn after the T2′ AUDIT (finding 5) and D71 judge report (finding 9): the sentence "a short relaxation from
+  a measured ZPG state does not dip" overstates the flag (it tests for a dip ≥ 6 points only) and is false for the
+  Principle, whose start is not measured (F1).]
 
 **Cells** (E in points; classes per §9.12):
 
@@ -8681,15 +8683,14 @@ numbers did not match R115 (default B′ at x = 1800: Principle b1n −5.06, m18
 
 **Status.** Ledger #90 is tested, with the verdicts above. No law follows. The next step is D71, recast on F1: the
 Principle's dip from its own equilibrium on the measured u is rival (a) of D71.
-## D71 (2026-12-16). Why do the Principle and S-A end 7.5–23 points low after 6 δ marches started on the measured APG state, while k-ω 2006 does not? (Title as of rev 1; first title: "From a measured APG state, what do the Principle and S-A lose within the first few δ that k-ω 2006 does not?") Paper only. Status: revision 1 (2026-12-16), recast on F1 after the T2′ AUDIT (UPHELD WITH LIMITS): §7 supersedes §3–5 for the Principle and freezes check A1 with its prediction, for the judge (DERIVATION). Nothing run. Earlier status: PLAN of separating checks, no runs. Research session `claude/principle-jets-derivation`.
+## D71 (2026-12-16). How large is the Principle's frozen-stress equilibrium shift on the measured APG state, against its T2′ 6 δ excess? (Title as of rev 2.) Paper only. Status: revision 2 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D71_derivation.md`): §8 supersedes §1, §3–5 and §7 and freezes one check, A1′, with one two-sided prediction, for the judge. Nothing run. Earlier: revision 1, recast on F1 after the T2′ AUDIT. Earlier status: PLAN of separating checks, no runs. Research session `claude/principle-jets-derivation`.
 
-### 1. The question, and what T2′ showed
+### 1. The question (rev 2; the rev 0 text of this section is withdrawn, judge finding 8)
 
-T2′ (D70 §10) started each closure from the measured Bobke state and marched it 6 δ₉₉.
-- **R2 and R5.** The Principle and S-A fall 7.5–23 points below their own 6 δ ZPG offset. The size follows the local
-  β, and the fall happens at falling β and Re_θ ≥ 2765 too (R5).
-- **R0.** From a measured ZPG state they do not dip.
-- **k-ω 2006** (reported only) shows no deficit at R2 or R5.
+T2′ (D70 §10, as limited by its AUDIT) marched each model 6 δ from x₀ = 596 and 1504. The Principle started from its
+own equilibrium on the measured u (F1 below), S-A from the measured ν_t. Both ended 7.5–23 points below their own 6 δ
+ZPG offsets. Rev 0's statements "started each closure from the measured Bobke state", "the size follows the local β"
+and "from a measured ZPG state they do not dip" are withdrawn.
 
 ### 2. Exact facts about the three marches (from the code; no closure)
 
@@ -8710,7 +8711,8 @@ T2′ (D70 §10) started each closure from the measured Bobke state and marched 
 - **(F3) S-A** starts from ν_t0 = −uv/(dU/dy) of the measured state (ν̃ by inversion of f_v1; bl.py:160–167). It
   carries ν̃ by advection, diffusion and its source.
 - **(F4) The log-layer equilibria are the same at constant stress.**
-  - With P = ε and no transport, all three closures reduce to l = κy where the stress is constant: the Principle by
+  - With P = ε and no transport, all three closures reduce to l = κy where the stress is constant (rev 2: with
+    their own κ: 0.401 Principle, 0.41 S-A, about 0.40 k-ω): the Principle by
     construction, S-A through ν̃ = κu_τy, k-ω through its log-layer calibration.
   - So rival (a) separates the closures only through how each one's local equilibrium responds to a stress that varies
     with y (τ̂ > 1), and through damping.
@@ -8840,3 +8842,85 @@ state. It is deferred to a later check (A3), which this revision does not freeze
 - whether the march dynamics (advection, U_e(x)) add to the dip. P1 bounds only its equilibrium part.
 
 No rule is changed. Parallel flows are untouched.
+
+### 8. Revision 2: check A1′, the frozen-stress equilibrium shift (supersedes §7; coordinator decisions on judge report 1)
+
+**What is claimed, and only this.**
+- A1′ measures the size of the Principle's frozen-stress equilibrium shift on the measured state and compares it with
+  T2′'s 6 δ excess E.
+- It does not separate rival (a) from a momentum-adjustment rival (judge finding 7). Both act only through l_P²|S|, and
+  u₀ is out of equilibrium with ν_t at the start.
+- It does not claim that X is the C_f the march tends to, or that agreement makes (a) "sufficient".
+- It makes no region attribution.
+
+**Construction (exact given the frozen stress; no linearisation).** On a measured profile (LES or DNS) with friction
+velocity u_τ and total stress τ⁺(y) = −uv⁺ + dU⁺/dy⁺ (measured, held frozen):
+1. **The Principle's length, exactly as sigma.py builds it** (`sigma.length`, fork e closed):
+   - d_w = y and d_w⁺ = y⁺;
+   - τ̂ = τ⁺. Under the frozen-stress assumption the balance stress is the measured total stress and τ_w its wall
+     value, so the Principle's own τ̂ and τ_w are those of the frozen state;
+   - edges Y from `sigma.edges` on the measured u, as the march computes them (fork d closed);
+   - b− = y, b+ = Y − y; rw = rb = 1.
+2. **The equilibrium gradient** is the positive root of (1 + l⁺² S⁺) S⁺ = τ⁺:
+   S⁺ = (−1 + √(1 + 4 l⁺² τ⁺)) / (2 l⁺²), and S⁺ = τ⁺ where l⁺ = 0.
+   This is exact for ν_t = l²|S| at the frozen stress, including the viscous and buffer layers (judge finding 1).
+3. **Velocity.** U_eq⁺(y) = ∫₀^y S⁺ dy⁺, by the trapezoid rule on the measured grid. At the edge,
+   U_e,eq⁺ = U_eq⁺(δ₉₉) + [U_e⁺ − U⁺(δ₉₉)]: the measured increment above δ₉₉ is kept.
+4. **Shift.** C_f,eq ≡ 2/U_e,eq⁺² (the frozen-stress definition), so
+   X_raw = 100 [(U_e⁺ / U_e,eq⁺)² − 1] in points, with U_e⁺ measured. No linearisation.
+5. **The same construction on the matched ZPG DNS.** The Schlatter–Örlü profile is the one nearest each cell's end
+   Re_θ: 1410, 1410, 2540 and 3970 for R2 b1n, R2 m18n, R5 b1n and R5 m18n. It uses its own dU⁺/dy⁺ column.
+   - X = X_raw(APG) − X_raw(ZPG).
+   - Per cell, the APG X_raw is the mean over the x₀ profile and the profile station nearest x_end.
+6. **Control K1 (exactness of the construction).** Applied to the Principle's own parallel channel solution at
+   Re_τ 550 (`sigma.parallel`), with τ⁺ = its own balance stress and the length arguments as `sigma.parallel` passes
+   them (no edge), the root of step 2 must reproduce its S⁺ and U⁺ so that X_raw = 0 within 0.05 points. If not, A1′
+   stops: the construction does not reproduce the Principle's equilibrium.
+
+**Band (stated sources only; judge finding 3).** U_X = u_E + u_grad + u_ref + u_end, in points:
+- u_E: the cell's own T2′ U, from `validation/turbmom_d70_t2p.log` (0.16 / 1.86 / 1.02 / 1.11 for the four Principle
+  cells).
+- u_grad: |X(np.gradient, edge_order 2) − X(np.gradient, edge_order 1)|. This is the derivative-method spread for the
+  measured dU/dy and τ⁺; for the DNS, which supplies dU⁺/dy⁺, only the APG side varies.
+- u_ref: |X_raw(ZPG at the chosen station) − X_raw(ZPG at the next-nearest station)| / 2, the spread from the choice of
+  reference.
+- u_end: |X_raw(x₀) − X_raw(x_end)| / 2, the spread of averaging the two APG profiles.
+- E and X have different baselines: E is relative to Z_off6, which comes from 6 δ marches, while X is relative to a
+  frozen-stress ZPG estimate. That difference is not reducible to a stated spread. It is named as a limit, not put in
+  the band.
+
+**One prediction (frozen; blind to every A1′ number, none computed):**
+- **P.** |X − E| ≤ U_X at each of the four cells. The Principle's frozen-stress equilibrium shift on the measured state
+  equals its 6 δ excess in size.
+- E (seen): R2 b1n −12.95, R2 m18n −21.09, R5 b1n −9.88, R5 m18n −20.80.
+
+**Readings, two-sided** (judge finding 2; per cell, then overall):
+- **|X − E| ≤ U_X:** the size of the 6 δ excess equals the frozen-stress equilibrium shift. Nothing about mechanism
+  follows.
+- **X < E − U_X:** the equilibrium shift is larger than the 6 δ excess. Either the march has not reached its
+  equilibrium in 6 δ, or the adjustment is not monotone (the long march sits near the band at x ≈ 1800, R115).
+  Undecided by A1′.
+- **X > E + U_X:** the equilibrium shift is too small. The 6 δ excess then involves more than the frozen-stress
+  equilibrium, such as the mean flow's response to U_e(x) or the start's u-ν_t mismatch.
+- **Overall:** P holds if all four cells are in the band. Otherwise each cell's reading is reported. A mixed outcome is
+  reported cell by cell, without a pooled verdict (fork g closed).
+
+**Assumptions (table; ledger #91):**
+
+| Assumption | Physics justification | Expected failure |
+|---|---|---|
+| Frozen stress: the measured total stress is the stress the Principle's equilibrium carries | the momentum balance fixes τ(y) to leading order over a short march | where advection changes τ over 6 δ (rising β); then X and E differ |
+| The matched ZPG DNS frozen-stress shift is the reference for X | the same construction cancels the Principle's ZPG-level bias | a Re_θ-dependent bias between the frozen-stress estimate and Z_off6 (named limit) |
+| Averaging the x₀ and x_end profiles represents the cell | the march spans both | large u_end (reported) |
+
+**Exposure, declared (judge finding 5):**
+- D65 used the same l_P against l_m at x = 1504. Its outer ratio R is 1.28 (b1n) and 1.45 (m18n), so r = R² there.
+- `turbmom_d67_aposteriori.log` gives region-wise dU⁺ at b1n and m18n x 1500/1800 (m18n: inner +2.72, log +1.84,
+  outer −2.80).
+- The D70 a-priori log has x = 600 rows for the R2 profiles.
+- T2′'s E values are seen.
+- These bear on the R5 cells' X, and partly on R2's. A1′ is not blind at R5.
+
+**Script.** `validation/turbmom_d71_a1.py`, written only after the judge passes this revision. It runs K1, prints each
+term of U_X, and prints X and the reading per cell. The claims file `reports/turbmom_ops/claims/D71.json` lists F1, F2
+and the three assumptions.
