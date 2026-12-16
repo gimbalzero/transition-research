@@ -9470,7 +9470,8 @@ T72′'s stations, band, β ≥ 1 set, minimum count, P72a/b/c and verdict are u
   - The rule: +13.1 to +33.5 on Rkein, and +23 to +50 on Coleman A −2.0 and C.
   - So on Rkein, the Principle's frozen-stress equilibrium over the whole layer gives a *higher* C_f than measured,
     although its inner part is low. The rule adds about 10–13 points to that overshoot.
-  - This matches the sign of T2′'s Rkein marches (+40.6/+19.2, seen).
+  - This matches the sign of T2′'s Rkein marches (+40.6/+19.2, seen). [D73 judge report 1, finding 9: those T2′ rows
+    were UNRESOLVED by C2, so the match carries no weight.]
   - Under the rule, an a-priori whole-layer estimate predicts an over-prediction of C_f on Rkein, not a fix.
   - The inner proxy (the frozen quantity) and the whole layer disagree in sign. The middle and outer layer, unchanged
     by the rule, carry the opposite error on these profiles.
@@ -9506,9 +9507,9 @@ above and the May claim / May not claim lines below.**
 - a judged derivation or gate for the rule as run;
 - the W magnitudes as converged numbers.
 
-**(Superseded) May claim:** the frozen verdict above, under §7.7 and §9's MAY NOT CLAIM.
+**(Superseded by the restatement above; kept for the record) May claim:** the frozen verdict above, under §7.7 and §9's MAY NOT CLAIM.
 
-**May not claim:**
+**(Superseded by the restatement above) May not claim:**
 - any improvement of whole-layer or solver C_f. The reported whole-layer estimate says the opposite on Rkein;
 - that √τ̂ alone causes the pass;
 - any test of the cut-off, the jump or A72.3 on Rkein.
@@ -9516,7 +9517,7 @@ above and the May claim / May not claim lines below.**
 **For the next step.** A solver test of the rule should expect C_f over-prediction on Rkein-like layers unless the
 outer layer is addressed. The rule is an inner fix only.
 
-## D73 (2026-12-16). Why is the Principle's whole-layer frozen-stress W positive on Rkein, and why does D72's inner rule add 9–13 points to it? Paper first. Status: PAPER, for the judge (DERIVATION). Nothing run. Research session `claude/principle-jets-derivation`.
+## D73 (2026-12-16). Why is the Principle's whole-layer frozen-stress W positive on Rkein, and why does D72's inner rule add 9–13 points to it? Paper first. Status: revision 1 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `judge/D73_derivation.md`; E1–E3 stand): §7 fixes the text; §8 records Phase A (SEEN, diagnostic, never evidence); §9 freezes Phase B on Coleman Case B for the judge. Nothing runs on Case B before the verdict. Original status: PAPER. Research session `claude/principle-jets-derivation`.
 
 ### 1. What is seen (T72′ log, reported-only rows; judge AUDIT finding 4)
 
@@ -9615,3 +9616,118 @@ For each profile:
 
 No rule is changed. Parallel flows are untouched. Ledger: #93, the sign of the Principle's whole-layer
 frozen-stress shift on APG profiles and its region source (R1–R4). Open, test planned.
+
+### 7. Revision 1: text fixes (judge report 1; coordinator decisions)
+
+- **R3 (U_e definition) is dropped.** It is settled on paper: by E1, ΔU does not depend on U_e; U_e only normalises W.
+  Taking U_e = U(δ₉₉) rescales ΔU/U_e by 1/0.99, which moves W by about 0.2 points at W = 20.
+- **R4 is not separable here.** No a-priori quantity in D73 can tell "outer length too long" (R1) from "frozen stress
+  is the wrong reference in the outer layer" (R4): both appear as an outer ΔU excess. Ledger #93 is softened
+  accordingly. "W_O − W_O,ref" is withdrawn, since W does not split by region; only ΔU does.
+- **Labels.** "C2" here always means D72's C2 (bit-identity above y_s), never T2′'s start check.
+- **E1 is continuum-exact. Reading B is used throughout** (judge finding 7):
+  - ΔU_r = ∫_r (S_eq⁺ − S_meas⁺) dy⁺ by the trapezoid rule on the native grid, with S_meas⁺ = np.gradient(U⁺, y⁺) and
+    ΔU = Σ_r ΔU_r, so the region sum is exact;
+  - W = 100[(1 + ΔU/U_e⁺)^(−2) − 1];
+  - the same applies to the ZPG reference: np.gradient of its U⁺, not its tabulated dU⁺/dy⁺; U_e⁺ = U⁺ at δ₉₉ for the
+    ZPG profiles;
+  - Reading A (T72′'s ∫S_eq + (U_e − U(δ))) is not used.
+- **E3 (judge finding 8).** "Part of the increment comes from 100 < y⁺ ≤ y_s" depends on the data (it needs τ⁺ > 1 and
+  H√τ̂ > L_P there). It is not algebra. Phase A measures it.
+- **Constants (judge finding 6):**
+
+| Constant | Kind | Source |
+|---|---|---|
+| κ 0.401, A 25.2, p 0.639 | calibrated | channel flow |
+| c 1.118 | calibrated **with this same estimator family** | one ZPG station, Re_θ 2001 (cfd6dbe) |
+| 0.15, β_c 6.2 (D72's y_s) | external, calibrated within Bi's model | Bi 2026 eq. 17 |
+| y⁺ = 100, η = 0.5 (region bounds) | convention | — |
+| resolution gate | convention | see below |
+
+- **The resolution gate (declared departure).** A station is UNRESOLVED if the two resolutions differ by more than
+  2 points of W. W is a per cent change of C_f, so this is the hard rule's "2%" read on C_f. Read on W itself, 2% at
+  W ≈ 20 would be 0.4 points. The departure is declared.
+- **Case B exposures, complete** (judge finding 4):
+  - wildcard a22, a24_common, a29, a32, d1 and d3. d3 computes l_m on Case B in the bubble region.
+  - cleanslate t12_thin_layer. Its log, lines 10 and 18, grades 55 upstream Case B stations and finds the thin-layer
+    balance FAILS there (screen-grade). That bears directly on R4.
+  - None computes S_eq, l_P or W on attached Case B stations (judge's reading). I have not opened these logs.
+- **Earlier W evidence engaged** (judge finding 5; `validation/turbmom_edge_cap_apriori.log`, older constants):
+  - ZPG whole-layer W runs from −4.3 to +3.7, rising with Re_θ. That is R2-relevant: a Re drift of several points.
+  - Bobke W is −3.6 to −13.6 at β 0.3–4.5 *with* the edge cap, and +28 to +49 without it.
+  - So **the sign of W on APG profiles depends on the outer-length form**, and it is not a property of APG profiles
+    in general. Ledger #93's wording is restricted to the current Principle on the profiles tested.
+- **Phase A is a diagnostic, never evidence.** It runs on seen data (Bobke, Rkein) and may not be cited for any rival
+  or law.
+
+### 8. Phase A (SEEN data; DIAGNOSTIC, NEVER EVIDENCE; screen-grade; `validation/turbmom_d73_phaseA.py`, `.log`)
+
+Reading B throughout. All 46 rows have u_num(W) ≤ 1.8 points (none UNRESOLVED). u_num of a region's ΔU is ≤ 0.15 U⁺.
+
+**ZPG reference (the Principle).**
+- W_ref runs from −6.2 (Re_θ 677) to about +3.3 (Re_θ 4000) and holds about +2 to +2.7 above. This is the Re drift
+  R2 points to.
+- ΔU_M + ΔU_O,ref runs from −0.0 to −0.8 U⁺.
+
+**Bobke (25 rows).**
+- W_P is −2.6 to −12.0.
+- The inner excess (+0.9 to +3.8 U⁺) outweighs a negative M+O excess (−0.2 to −3.5 U⁺, largest at m18n x 1504).
+- The rule cuts the inner excess by about half and leaves W_72 at −3.8 to +10.3.
+
+**Rkein (11 rows).**
+- W_P is +2.4 to +20.3.
+- The M+O excess over the Re_τ-matched reference is **−1.5 to −5.1 U⁺**, mostly outer (O: −0.6 to −3.4). The inner
+  excess is +1.1 to +2.1.
+- u_ref(M+O) is ≤ 0.17 and u_num ≤ 0.03. So on Rkein, **R2 (ZPG drift) cannot account for the positive W**. The
+  middle/outer ΔU excess does, which is R1 or R4 (not separable).
+- **Why the rule adds 9–13 points:** it cuts the inner excess by about 1.2–1.4 U⁺ and the middle by 0.1–0.6 U⁺ (since
+  y_s⁺ > 100). On the convex W branch at W_P > 0 that is +9 to +13 points (E3, now measured).
+
+**Contrast, not explained here.** At similar β (Bobke b2n/m16n around 2 against Rkein 2.3–3.3), the M+O excess on
+Rkein is 2–3 times Bobke's. Re_τ is higher (760–1250 against 590–840), and the history differs: Rkein decelerates
+from x = 0, then relaxes. The contrast is recorded. It is not attributed.
+
+This section may not be cited as evidence for any rival or law.
+
+### 9. Phase B, frozen (Coleman Case B; for the judge; nothing runs on Case B before the verdict)
+
+**Stations:** Case B columns at x/Y −4.0, −3.5, −3.0, −2.5 and −2.0 (nearest column).
+- Any station with x_sep − x < 2 δ₉₉.₅(x) is excluded, with x_sep = −1.198 (the first C_f sign change, `check_crs.log`).
+- The test set is the resolved stations with β ≥ 1.
+- β = (δ*/τ_w)(−Ũ_e dŨ_e/dx), with np.gradient (edge_order 2) on the surface grid and τ_w = C_f/2 in U_∞ units.
+- **Minimum:** 3 resolved β ≥ 1 stations, otherwise NO VERDICT.
+
+**Construction:** exactly as Phase A (reading B; regions I, M, O). Coleman conversion as in T72′:
+- u_τ = √(C_f/2);
+- U_e⁺ = Ũ_e/u_τ;
+- δ = δ₉₉.₅;
+- the wall point prepended;
+- the ZPG reference Re_τ-matched from the pooled DNS/LES set, with u_ref from the Re_θ-matched value.
+
+UNRESOLVED if u_num(W) > 2 points (the declared gate, §7).
+
+**Quantity (ΔU units, U⁺).** Q = (ΔU_M + ΔU_O)_P − (ΔU_M + ΔU_O)_ref, for the Principle.
+
+**Band:** b = 0.5 + 2·√(u_num(Q)² + u_num,ref(M+O)² + u_ref(M+O)²).
+- 0.5 U⁺ is a convention: the spread of the ZPG reference's M+O over Re_τ 250–2500 (Phase A: −0.0 to −0.8; seen).
+- The factor 2 covers the numerical terms at about 2σ.
+
+**Predictions** (per station, mutually exclusive, so R1/R4 and R2 cannot both satisfy the set rule):
+- **R1/R4 (middle/outer excess):** Q < −b at 2/3 or more of the resolved β ≥ 1 stations.
+- **R2 (ZPG drift):** |Q| ≤ b at 2/3 or more of them.
+
+**Outcomes:**
+- **R1/R4 holds:** the positive-W mechanism seen on Rkein (a middle/outer ΔU excess) carries over to held-out Case B.
+  R1 and R4 remain unseparated.
+- **R2 holds:** on Case B the middle/outer ΔU matches the ZPG reference within the band. The Rkein excess does not
+  carry over.
+- **Neither:** reported per station. A station with Q > +b means the middle/outer equilibrium gradient is too steep
+  (the length is too short), and is reported as such.
+- **Fewer than 3 resolved stations:** NO VERDICT.
+
+**Reported only:** W_P, W_72, the inner excess and the D72 rule's Q.
+
+**Script:** `validation/turbmom_d73_phaseB.py`, written only after the judge passes this section.
+
+**Exposures:** §7's list (wildcard a22, a24_common, a29, a32, d1, d3; cleanslate t12_thin_layer). Plus the Case B
+surface layout (x, δ₉₉.₅, Re_θ, Ũ_e) printed at D70 rev 3. No length or W has been evaluated on Case B.

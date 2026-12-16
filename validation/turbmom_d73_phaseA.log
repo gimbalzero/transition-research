@@ -1,0 +1,132 @@
+ZPG reference (Principle; dU regions in U+ units; W in points)
+  DNS Re_tau    252 Re_theta    677: I  +0.61 M  -0.06 O  +0.11 | dU  +0.66 W   -6.2  u_num(dU) 0.08
+  DNS Re_tau    360 Re_theta   1007: I  +0.67 M  -0.14 O  -0.02 | dU  +0.52 W   -4.7  u_num(dU) 0.14
+  DNS Re_tau    493 Re_theta   1421: I  +0.61 M  -0.21 O  -0.10 | dU  +0.31 W   -2.7  u_num(dU) 0.12
+  DNS Re_tau    671 Re_theta   2001: I  +0.52 M  -0.29 O  -0.20 | dU  +0.03 W   -0.3  u_num(dU) 0.11
+  DNS Re_tau    831 Re_theta   2537: I  +0.48 M  -0.35 O  -0.28 | dU  -0.15 W   +1.3  u_num(dU) 0.10
+  DNS Re_tau    975 Re_theta   3032: I  +0.43 M  -0.37 O  -0.32 | dU  -0.26 W   +2.1  u_num(dU) 0.07
+  DNS Re_tau   1043 Re_theta   3274: I  +0.40 M  -0.40 O  -0.31 | dU  -0.31 W   +2.5  u_num(dU) 0.07
+  DNS Re_tau   1146 Re_theta   3626: I  +0.40 M  -0.39 O  -0.34 | dU  -0.34 W   +2.7  u_num(dU) 0.09
+  DNS Re_tau   1245 Re_theta   3969: I  +0.35 M  -0.42 O  -0.32 | dU  -0.39 W   +3.2  u_num(dU) 0.10
+  DNS Re_tau   1270 Re_theta   4061: I  +0.35 M  -0.43 O  -0.34 | dU  -0.42 W   +3.3  u_num(dU) 0.09
+  LES Re_tau    458 Re_theta   1376: I  +0.80 M  -0.25 O  -0.16 | dU  +0.40 W   -3.5  u_num(dU) 0.15
+  LES Re_tau    725 Re_theta   2241: I  +0.66 M  -0.31 O  -0.24 | dU  +0.11 W   -1.0  u_num(dU) 0.15
+  LES Re_tau    957 Re_theta   3014: I  +0.57 M  -0.36 O  -0.29 | dU  -0.08 W   +0.7  u_num(dU) 0.19
+  LES Re_tau   1169 Re_theta   3739: I  +0.50 M  -0.39 O  -0.34 | dU  -0.22 W   +1.8  u_num(dU) 0.14
+  LES Re_tau   1367 Re_theta   4428: I  +0.46 M  -0.45 O  -0.35 | dU  -0.34 W   +2.7  u_num(dU) 0.13
+  LES Re_tau   1561 Re_theta   5095: I  +0.43 M  -0.40 O  -0.36 | dU  -0.33 W   +2.6  u_num(dU) 0.13
+  LES Re_tau   1751 Re_theta   5746: I  +0.39 M  -0.36 O  -0.34 | dU  -0.32 W   +2.5  u_num(dU) 0.13
+  LES Re_tau   1937 Re_theta   6381: I  +0.38 M  -0.37 O  -0.33 | dU  -0.32 W   +2.4  u_num(dU) 0.16
+  LES Re_tau   2118 Re_theta   7001: I  +0.36 M  -0.33 O  -0.30 | dU  -0.27 W   +2.0  u_num(dU) 0.13
+  LES Re_tau   2299 Re_theta   7603: I  +0.34 M  -0.40 O  -0.27 | dU  -0.34 W   +2.5  u_num(dU) 0.13
+  LES Re_tau   2479 Re_theta   8183: I  +0.31 M  -0.34 O  -0.24 | dU  -0.27 W   +2.0  u_num(dU) 0.13
+
+APG stations: Principle (P) and D72 rule (72); dU_r and excess over the Re_tau-matched ZPG reference (dU_r - dU_r,ref); u_num and u_ref in U+ units
+  Bobke b1n x   596.2    beta  1.06 Re_tau    314
+     P  I  +2.08 M  -0.35 O  -0.73 | dU  +1.00 W   -7.9 | excess I  +1.40 M  -0.21 O  -0.72 M+O  -0.93 | u_num I 0.13 M 0.00 O 0.01 W 0.89 | u_ref M+O 0.00 
+     72 I  +1.41 M  -0.35 O  -0.73 | dU  +0.33 W   -2.8 | excess I  +0.74 M  -0.21 O  -0.72 M+O  -0.93 | u_num I 0.13 M 0.00 O 0.01 W 0.94 | u_ref M+O 0.00 
+  Bobke b1n x  1504.4    beta  0.96 Re_tau    596
+     P  I  +1.91 M  -0.35 O  -0.82 | dU  +0.74 W   -5.3 | excess I  +1.40 M  -0.06 O  -0.62 M+O  -0.69 | u_num I 0.12 M 0.07 O 0.03 W 0.63 | u_ref M+O 0.14 
+     72 I  +1.25 M  -0.35 O  -0.82 | dU  +0.08 W   -0.6 | excess I  +0.74 M  -0.06 O  -0.62 M+O  -0.69 | u_num I 0.15 M 0.07 O 0.03 W 0.84 | u_ref M+O 0.14 
+  Bobke b1n x  1797.4    beta  0.92 Re_tau    671
+     P  I  +1.71 M  -0.29 O  -0.82 | dU  +0.59 W   -4.2 | excess I  +1.19 M  -0.00 O  -0.62 M+O  -0.63 | u_num I 0.09 M 0.00 O 0.00 W 0.61 | u_ref M+O 0.14 
+     72 I  +1.06 M  -0.30 O  -0.82 | dU  -0.06 W   +0.4 | excess I  +0.54 M  -0.01 O  -0.62 M+O  -0.64 | u_num I 0.10 M 0.01 O 0.00 W 0.81 | u_ref M+O 0.14 
+  Bobke b1n x  2105.0    beta  0.84 Re_tau    752
+     P  I  +1.56 M  -0.30 O  -0.79 | dU  +0.47 W   -3.4 | excess I  +0.90 M  +0.00 O  -0.55 M+O  -0.54 | u_num I 0.12 M 0.03 O 0.05 W 0.97 | u_ref M+O 0.14 
+     72 I  +1.02 M  -0.37 O  -0.79 | dU  -0.13 W   +1.0 | excess I  +0.37 M  -0.06 O  -0.55 M+O  -0.61 | u_num I 0.11 M 0.00 O 0.05 W 1.17 | u_ref M+O 0.14 
+  Bobke b1n x  2295.4    beta  0.67 Re_tau    797
+     P  I  +1.37 M  -0.22 O  -0.78 | dU  +0.37 W   -2.6 | excess I  +0.89 M  +0.13 O  -0.50 M+O  -0.37 | u_num I 0.12 M 0.03 O 0.00 W 0.59 | u_ref M+O 0.08 
+     72 I  +0.96 M  -0.31 O  -0.78 | dU  -0.13 W   +1.0 | excess I  +0.48 M  +0.04 O  -0.50 M+O  -0.46 | u_num I 0.11 M 0.01 O 0.00 W 0.76 | u_ref M+O 0.08 
+  Bobke b2n x   596.2    beta  1.57 Re_tau    311
+     P  I  +2.39 M  -0.48 O  -0.84 | dU  +1.07 W   -8.2 | excess I  +1.71 M  -0.34 O  -0.82 M+O  -1.16 | u_num I 0.11 M 0.06 O 0.13 W 1.32 | u_ref M+O 0.00 
+     72 I  +1.44 M  -0.48 O  -0.84 | dU  +0.12 W   -1.0 | excess I  +0.76 M  -0.34 O  -0.82 M+O  -1.16 | u_num I 0.15 M 0.06 O 0.13 W 1.76 | u_ref M+O 0.00 
+  Bobke b2n x  1504.4    beta  2.07 Re_tau    586
+     P  I  +2.81 M  -0.62 O  -1.36 | dU  +0.83 W   -5.4 | excess I  +2.29 M  -0.33 O  -1.16 M+O  -1.49 | u_num I 0.10 M 0.03 O 0.01 W 0.41 | u_ref M+O 0.16 
+     72 I  +1.52 M  -0.62 O  -1.36 | dU  -0.45 W   +3.1 | excess I  +1.00 M  -0.33 O  -1.16 M+O  -1.49 | u_num I 0.09 M 0.03 O 0.01 W 0.38 | u_ref M+O 0.16 
+  Bobke b2n x  1797.4    beta  2.00 Re_tau    677
+     P  I  +2.60 M  -0.64 O  -1.32 | dU  +0.64 W   -4.1 | excess I  +2.08 M  -0.35 O  -1.13 M+O  -1.47 | u_num I 0.07 M 0.00 O 0.06 W 0.77 | u_ref M+O 0.22 
+     72 I  +1.37 M  -0.66 O  -1.32 | dU  -0.61 W   +4.2 | excess I  +0.86 M  -0.37 O  -1.13 M+O  -1.49 | u_num I 0.07 M 0.02 O 0.06 W 1.05 | u_ref M+O 0.22 
+  Bobke b2n x  2105.0    beta  1.73 Re_tau    757
+     P  I  +2.41 M  -0.43 O  -1.29 | dU  +0.70 W   -4.5 | excess I  +1.75 M  -0.12 O  -1.05 M+O  -1.17 | u_num I 0.10 M 0.08 O 0.04 W 0.39 | u_ref M+O 0.19 
+     72 I  +1.38 M  -0.57 O  -1.29 | dU  -0.48 W   +3.3 | excess I  +0.72 M  -0.27 O  -1.05 M+O  -1.32 | u_num I 0.08 M 0.07 O 0.04 W 0.36 | u_ref M+O 0.19 
+  Bobke b2n x  2295.4    beta  1.10 Re_tau    813
+     P  I  +2.06 M  -0.23 O  -1.10 | dU  +0.74 W   -4.8 | excess I  +1.58 M  +0.12 O  -0.82 M+O  -0.70 | u_num I 0.10 M 0.03 O 0.00 W 0.39 | u_ref M+O 0.09 
+     72 I  +1.33 M  -0.42 O  -1.10 | dU  -0.18 W   +1.2 | excess I  +0.85 M  -0.06 O  -0.82 M+O  -0.88 | u_num I 0.08 M 0.02 O 0.00 W 0.37 | u_ref M+O 0.09 
+  Bobke m13n x   596.2   beta  1.61 Re_tau    311
+     P  I  +2.60 M  -0.48 O  -1.13 | dU  +0.99 W   -7.4 | excess I  +1.93 M  -0.34 O  -1.12 M+O  -1.46 | u_num I 0.10 M 0.06 O 0.05 W 0.64 | u_ref M+O 0.25 
+     72 I  +1.61 M  -0.48 O  -1.13 | dU  -0.00 W   +0.0 | excess I  +0.94 M  -0.34 O  -1.12 M+O  -1.46 | u_num I 0.09 M 0.06 O 0.05 W 0.62 | u_ref M+O 0.25 
+  Bobke m13n x  1504.4   beta  1.09 Re_tau    609
+     P  I  +2.03 M  -0.29 O  -0.95 | dU  +0.79 W   -5.5 | excess I  +1.52 M  -0.00 O  -0.76 M+O  -0.76 | u_num I 0.10 M 0.07 O 0.08 W 0.82 | u_ref M+O 0.14 
+     72 I  +1.26 M  -0.29 O  -0.95 | dU  +0.01 W   -0.1 | excess I  +0.74 M  -0.00 O  -0.76 M+O  -0.76 | u_num I 0.13 M 0.07 O 0.08 W 1.05 | u_ref M+O 0.14 
+  Bobke m13n x  1797.4   beta  1.01 Re_tau    693
+     P  I  +1.86 M  -0.16 O  -0.85 | dU  +0.85 W   -5.9 | excess I  +1.34 M  +0.13 O  -0.65 M+O  -0.52 | u_num I 0.11 M 0.03 O 0.05 W 0.80 | u_ref M+O 0.16 
+     72 I  +1.16 M  -0.20 O  -0.85 | dU  +0.12 W   -0.8 | excess I  +0.64 M  +0.09 O  -0.65 M+O  -0.56 | u_num I 0.09 M 0.00 O 0.05 W 1.01 | u_ref M+O 0.16 
+  Bobke m13n x  2105.0   beta  0.92 Re_tau    771
+     P  I  +1.59 M  -0.02 O  -0.80 | dU  +0.78 W   -5.4 | excess I  +0.93 M  +0.29 O  -0.56 M+O  -0.27 | u_num I 0.07 M 0.00 O 0.00 W 0.46 | u_ref M+O 0.17 
+     72 I  +1.02 M  -0.10 O  -0.80 | dU  +0.12 W   -0.8 | excess I  +0.36 M  +0.20 O  -0.56 M+O  -0.35 | u_num I 0.08 M 0.01 O 0.00 W 0.62 | u_ref M+O 0.17 
+  Bobke m13n x  2295.4   beta  0.77 Re_tau    825
+     P  I  +1.52 M  -0.02 O  -0.81 | dU  +0.69 W   -4.8 | excess I  +1.04 M  +0.34 O  -0.53 M+O  -0.19 | u_num I 0.07 M 0.03 O 0.06 W 0.72 | u_ref M+O 0.08 
+     72 I  +1.04 M  -0.13 O  -0.81 | dU  +0.11 W   -0.8 | excess I  +0.56 M  +0.22 O  -0.53 M+O  -0.31 | u_num I 0.08 M 0.03 O 0.06 W 0.76 | u_ref M+O 0.08 
+  Bobke m16n x   596.2   beta  2.24 Re_tau    305
+     P  I  +2.81 M  -0.57 O  -1.22 | dU  +1.01 W   -7.4 | excess I  +2.20 M  -0.51 O  -1.34 M+O  -1.85 | u_num I 0.10 M 0.07 O 0.06 W 0.61 | u_ref M+O 0.46 
+     72 I  +1.55 M  -0.57 O  -1.22 | dU  -0.24 W   +1.9 | excess I  +0.94 M  -0.51 O  -1.34 M+O  -1.85 | u_num I 0.08 M 0.07 O 0.06 W 0.56 | u_ref M+O 0.46 
+  Bobke m16n x  1504.4   beta  2.36 Re_tau    593
+     P  I  +3.22 M  -0.63 O  -1.72 | dU  +0.87 W   -5.4 | excess I  +2.70 M  -0.34 O  -1.52 M+O  -1.86 | u_num I 0.10 M 0.04 O 0.06 W 0.75 | u_ref M+O 0.16 
+     72 I  +1.70 M  -0.63 O  -1.72 | dU  -0.64 W   +4.3 | excess I  +1.19 M  -0.34 O  -1.52 M+O  -1.86 | u_num I 0.09 M 0.04 O 0.06 W 0.75 | u_ref M+O 0.16 
+  Bobke m16n x  1797.4   beta  2.10 Re_tau    683
+     P  I  +2.79 M  -0.51 O  -1.53 | dU  +0.75 W   -4.7 | excess I  +2.28 M  -0.22 O  -1.33 M+O  -1.55 | u_num I 0.06 M 0.00 O 0.06 W 0.72 | u_ref M+O 0.22 
+     72 I  +1.46 M  -0.53 O  -1.53 | dU  -0.60 W   +4.1 | excess I  +0.94 M  -0.24 O  -1.33 M+O  -1.57 | u_num I 0.07 M 0.02 O 0.06 W 1.01 | u_ref M+O 0.22 
+  Bobke m16n x  2105.0   beta  1.69 Re_tau    772
+     P  I  +2.49 M  -0.30 O  -1.39 | dU  +0.81 W   -5.1 | excess I  +1.84 M  +0.01 O  -1.15 M+O  -1.14 | u_num I 0.06 M 0.05 O 0.04 W 0.36 | u_ref M+O 0.18 
+     72 I  +1.45 M  -0.47 O  -1.39 | dU  -0.42 W   +2.8 | excess I  +0.79 M  -0.16 O  -1.15 M+O  -1.32 | u_num I 0.07 M 0.06 O 0.04 W 0.35 | u_ref M+O 0.18 
+  Bobke m16n x  2295.4   beta  0.98 Re_tau    835
+     P  I  +2.12 M  -0.07 O  -1.19 | dU  +0.87 W   -5.6 | excess I  +1.64 M  +0.29 O  -0.91 M+O  -0.62 | u_num I 0.06 M 0.04 O 0.04 W 0.37 | u_ref M+O 0.11 
+     72 I  +1.43 M  -0.26 O  -1.19 | dU  -0.02 W   +0.2 | excess I  +0.95 M  +0.09 O  -0.91 M+O  -0.82 | u_num I 0.07 M 0.05 O 0.04 W 0.36 | u_ref M+O 0.11 
+  Bobke m18n x   596.2   beta  2.24 Re_tau    305
+     P  I  +2.68 M  -0.54 O  -1.29 | dU  +0.84 W   -6.2 | excess I  +2.07 M  -0.48 O  -1.41 M+O  -1.89 | u_num I 0.09 M 0.05 O 0.06 W 0.71 | u_ref M+O 0.46 
+     72 I  +1.46 M  -0.54 O  -1.29 | dU  -0.38 W   +3.0 | excess I  +0.85 M  -0.48 O  -1.41 M+O  -1.89 | u_num I 0.07 M 0.05 O 0.06 W 0.68 | u_ref M+O 0.46 
+  Bobke m18n x  1504.4   beta  4.25 Re_tau    561
+     P  I  +4.37 M  -1.13 O  -2.68 | dU  +0.57 W   -3.2 | excess I  +3.76 M  -0.92 O  -2.58 M+O  -3.50 | u_num I 0.11 M 0.05 O 0.08 W 0.78 | u_ref M+O 0.41 
+     72 I  +2.16 M  -1.13 O  -2.68 | dU  -1.64 W  +10.3 | excess I  +1.55 M  -0.92 O  -2.58 M+O  -3.50 | u_num I 0.08 M 0.05 O 0.08 W 0.77 | u_ref M+O 0.41 
+  Bobke m18n x  1797.4   beta  3.56 Re_tau    651
+     P  I  +4.00 M  -0.82 O  -2.41 | dU  +0.76 W   -4.3 | excess I  +3.48 M  -0.53 O  -2.22 M+O  -2.75 | u_num I 0.06 M 0.00 O 0.07 W 0.71 | u_ref M+O 0.24 
+     72 I  +1.96 M  -0.82 O  -2.41 | dU  -1.28 W   +8.0 | excess I  +1.44 M  -0.53 O  -2.22 M+O  -2.75 | u_num I 0.04 M 0.00 O 0.07 W 0.70 | u_ref M+O 0.24 
+  Bobke m18n x  2105.0   beta  2.54 Re_tau    743
+     P  I  +3.31 M  -0.39 O  -1.63 | dU  +1.29 W   -7.3 | excess I  +2.66 M  -0.08 O  -1.39 M+O  -1.48 | u_num I 0.10 M 0.10 O 0.11 W 0.65 | u_ref M+O 0.22 
+     72 I  +1.73 M  -0.56 O  -1.63 | dU  -0.47 W   +2.9 | excess I  +1.07 M  -0.26 O  -1.39 M+O  -1.65 | u_num I 0.06 M 0.02 O 0.11 W 0.97 | u_ref M+O 0.22 
+  Bobke m18n x  2295.4   beta  0.97 Re_tau    838
+     P  I  +2.95 M  +0.26 O  -1.16 | dU  +2.05 W  -12.0 | excess I  +2.47 M  +0.61 O  -0.88 M+O  -0.27 | u_num I 0.12 M 0.10 O 0.04 W 0.32 | u_ref M+O 0.17 
+     72 I  +1.84 M  -0.07 O  -1.16 | dU  +0.61 W   -3.8 | excess I  +1.36 M  +0.28 O  -0.88 M+O  -0.60 | u_num I 0.09 M 0.03 O 0.04 W 0.55 | u_ref M+O 0.17 
+  Rkein x  54.000        beta  2.68 Re_tau    760
+     P  I  +1.77 M  -1.27 O  -0.83 | dU  -0.33 W   +2.4 | excess I  +1.11 M  -0.96 O  -0.59 M+O  -1.55 | u_num I 0.08 M 0.01 O 0.02 W 0.67 | u_ref M+O 0.10 
+     72 I  +0.52 M  -1.36 O  -0.83 | dU  -1.66 W  +13.1 | excess I  -0.13 M  -1.06 O  -0.59 M+O  -1.64 | u_num I 0.08 M 0.00 O 0.02 W 0.82 | u_ref M+O 0.10 
+  Rkein x  91.125        beta  2.91 Re_tau    779
+     P  I  +2.23 M  -1.67 O  -1.47 | dU  -0.92 W   +6.4 | excess I  +1.75 M  -1.32 O  -1.19 M+O  -2.51 | u_num I 0.07 M 0.01 O 0.01 W 0.48 | u_ref M+O 0.10 
+     72 I  +0.85 M  -1.81 O  -1.47 | dU  -2.42 W  +18.5 | excess I  +0.37 M  -1.46 O  -1.19 M+O  -2.65 | u_num I 0.07 M 0.01 O 0.01 W 0.69 | u_ref M+O 0.10 
+  Rkein x 124.000        beta  3.15 Re_tau    791
+     P  I  +2.33 M  -1.87 O  -1.94 | dU  -1.48 W  +10.2 | excess I  +1.85 M  -1.52 O  -1.66 M+O  -3.18 | u_num I 0.06 M 0.02 O 0.03 W 0.50 | u_ref M+O 0.11 
+     72 I  +0.98 M  -2.03 O  -1.94 | dU  -2.99 W  +22.3 | excess I  +0.50 M  -1.68 O  -1.66 M+O  -3.34 | u_num I 0.06 M 0.02 O 0.03 W 0.60 | u_ref M+O 0.11 
+  Rkein x 178.875        beta  3.15 Re_tau    822
+     P  I  +2.47 M  -2.01 O  -2.70 | dU  -2.24 W  +15.0 | excess I  +1.99 M  -1.66 O  -2.42 M+O  -4.08 | u_num I 0.05 M 0.02 O 0.03 W 0.44 | u_ref M+O 0.17 
+     72 I  +1.09 M  -2.24 O  -2.70 | dU  -3.84 W  +28.0 | excess I  +0.61 M  -1.88 O  -2.42 M+O  -4.30 | u_num I 0.05 M 0.02 O 0.03 W 0.51 | u_ref M+O 0.17 
+  Rkein x 243.125        beta  3.28 Re_tau    856
+     P  I  +2.51 M  -2.17 O  -3.31 | dU  -2.97 W  +19.7 | excess I  +2.03 M  -1.82 O  -3.04 M+O  -4.85 | u_num I 0.05 M 0.01 O 0.00 W 0.29 | u_ref M+O 0.13 
+     72 I  +1.20 M  -2.43 O  -3.31 | dU  -4.54 W  +32.5 | excess I  +0.72 M  -2.08 O  -3.04 M+O  -5.11 | u_num I 0.04 M 0.00 O 0.00 W 0.34 | u_ref M+O 0.13 
+  Rkein x 310.000        beta  3.19 Re_tau    900
+     P  I  +2.62 M  -2.08 O  -3.68 | dU  -3.14 W  +20.2 | excess I  +2.05 M  -1.72 O  -3.39 M+O  -5.11 | u_num I 0.05 M 0.03 O 0.02 W 0.26 | u_ref M+O 0.06 
+     72 I  +1.30 M  -2.42 O  -3.68 | dU  -4.80 W  +33.4 | excess I  +0.73 M  -2.05 O  -3.39 M+O  -5.45 | u_num I 0.04 M 0.01 O 0.02 W 0.39 | u_ref M+O 0.06 
+  Rkein x 385.500        beta  3.03 Re_tau    959
+     P  I  +2.41 M  -1.91 O  -3.72 | dU  -3.22 W  +20.3 | excess I  +1.84 M  -1.55 O  -3.43 M+O  -4.98 | u_num I 0.04 M 0.01 O 0.01 W 0.32 | u_ref M+O 0.06 
+     72 I  +1.21 M  -2.32 O  -3.72 | dU  -4.83 W  +32.9 | excess I  +0.64 M  -1.96 O  -3.43 M+O  -5.39 | u_num I 0.04 M 0.00 O 0.01 W 0.45 | u_ref M+O 0.06 
+  Rkein x 464.250        beta  2.87 Re_tau   1026
+     P  I  +2.21 M  -1.61 O  -3.57 | dU  -2.97 W  +18.5 | excess I  +1.81 M  -1.21 O  -3.26 M+O  -4.47 | u_num I 0.04 M 0.01 O 0.01 W 0.29 | u_ref M+O 0.05 
+     72 I  +1.19 M  -2.06 O  -3.57 | dU  -4.43 W  +29.6 | excess I  +0.79 M  -1.66 O  -3.26 M+O  -4.92 | u_num I 0.03 M 0.01 O 0.01 W 0.33 | u_ref M+O 0.05 
+  Rkein x 518.875        beta  2.75 Re_tau   1071
+     P  I  +2.19 M  -1.48 O  -3.47 | dU  -2.76 W  +16.9 | excess I  +1.79 M  -1.08 O  -3.16 M+O  -4.24 | u_num I 0.04 M 0.03 O 0.01 W 0.19 | u_ref M+O 0.08 
+     72 I  +1.22 M  -1.96 O  -3.47 | dU  -4.22 W  +27.7 | excess I  +0.81 M  -1.56 O  -3.16 M+O  -4.72 | u_num I 0.03 M 0.01 O 0.01 W 0.28 | u_ref M+O 0.08 
+  Rkein x 632.750        beta  2.29 Re_tau   1174
+     P  I  +1.93 M  -1.12 O  -3.02 | dU  -2.21 W  +13.4 | excess I  +1.43 M  -0.74 O  -2.68 M+O  -3.42 | u_num I 0.03 M 0.02 O 0.03 W 0.29 | u_ref M+O 0.07 
+     72 I  +1.12 M  -1.70 O  -3.02 | dU  -3.60 W  +23.3 | excess I  +0.61 M  -1.31 O  -2.68 M+O  -3.99 | u_num I 0.03 M 0.01 O 0.03 W 0.39 | u_ref M+O 0.07 
+  Rkein x 693.125        beta  1.80 Re_tau   1252
+     P  I  +1.91 M  -0.97 O  -2.46 | dU  -1.52 W   +9.1 | excess I  +1.56 M  -0.54 O  -2.14 M+O  -2.69 | u_num I 0.03 M 0.00 O 0.00 W 0.17 | u_ref M+O 0.07 
+     72 I  +1.12 M  -1.56 O  -2.46 | dU  -2.91 W  +18.5 | excess I  +0.77 M  -1.14 O  -2.14 M+O  -3.28 | u_num I 0.03 M 0.00 O 0.00 W 0.19 | u_ref M+O 0.07 
