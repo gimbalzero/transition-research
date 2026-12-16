@@ -1,6 +1,6 @@
 {
  "label": "D79 canonical-limit k-omega (DRAFT, paper only, revision 1)",
- "note": "Draft registry for D79, revision 1 (judge/D79_derivation.md, fixes 1-2). In constants/drafts/ because the rule has no code path yet. Counts: fitted 1 (sigma*); measured 1 universal (kappa); reference-flow 2 (the EDQNM run's DNS initial state, group reference-flow, listed separately); chosen 10 (a1, Sk/eps, K_o, spectrum shape, kp, N, window bounds, averaging rule, invariant, identification A79.2) plus the skeleton. Exact maps (beta/alpha, beta*, beta, alpha, sigma) inherit the classes of their inputs. Nothing is labelled derived.",
+ "note": "Draft registry for D79, revision 2 (judge/D79_derivation.md fixes 1-2; judge/D79_derivation_rev1.md finding 4). In constants/drafts/ because the rule has no code path yet. Counts: fitted 1 (sigma*); measured 1 universal (kappa); reference-flow 2 (the EDQNM run's DNS initial state, group reference-flow, listed separately); chosen 10 (a1, Sk/eps, K_o, spectrum shape, kp, N, window bounds, averaging rule, invariant, identification A79.2) plus the skeleton. Exact maps (beta/alpha, beta*, beta, alpha, sigma) inherit the classes of their inputs. Nothing is labelled derived. A mechanical count by class gives chosen 12 plus the skeleton, of which 2 (group reference-flow) are the reference-flow numbers.",
  "entries": [
   {
    "name": "kappa",

@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D79",
  "coverage": {
   "status": "partial",
-  "missing": "E7 is a paper proof; P79a-c untested (K2 waits for the coordinator's go after revision 1); judge report 1 SOUND WITH LIMITS on 80a177e"
+  "missing": "E7 is a paper proof; P79a-c untested (K2 waits for the coordinator's go after revision 2); judge reports SOUND WITH LIMITS on 80a177e and 6f60925"
  },
  "claims": [
   {

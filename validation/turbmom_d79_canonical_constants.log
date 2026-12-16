@@ -36,7 +36,7 @@ P6  Loitsyansky: m = 3.4701, -uv ~ y^(m+2) = y^5.4701; R7 (exponent >= 3) holds:
 
 P7  residual (beta/beta* - alpha) - (1/n)(1 - eps/P) with P/eps = a1 Sk/eps = 0
 
-K1  constants per frozen window x invariant (kappa 0.384 measured; sigma* 0.5 chosen)
+K1  constants per frozen window x invariant (kappa 0.384 measured; sigma* 0.5 fitted, revision 1)
 K1  window   invariant      a1      Sk/eps   beta/alpha  beta*    beta     alpha    beta/beta*-alpha  sigma   logA1   k+     relax_St  admissible
 K1  W_mean   Saffman       0.3156  4.6246   0.09960    0.06824  0.05687  0.5710   0.2624            0.4648  0.2612  3.828  2.77      True
 K1  W_mean   Loitsyansky   0.3156  4.6246   0.09960    0.06824  0.04777  0.4796   0.2204            0.3905  0.2612  3.828  3.30      True

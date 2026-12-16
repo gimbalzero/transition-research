@@ -141,7 +141,7 @@ print("\nP7  residual (beta/beta* - alpha) - (1/n)(1 - eps/P) with P/eps = a1 Sk
       sp.simplify(gap_ - (1 / nn) * (1 - 1 / (A1 * SKE))))
 
 # ---------------------------------------------------------------- K1 table
-print("\nK1  constants per frozen window x invariant (kappa 0.384 measured; sigma* 0.5 chosen)")
+print("\nK1  constants per frozen window x invariant (kappa 0.384 measured; sigma* 0.5 fitted, revision 1)")
 print("K1  window   invariant      a1      Sk/eps   beta/alpha  beta*    beta     alpha    beta/beta*-alpha  sigma   "
       "logA1   k+     relax_St  admissible")
 INV = {"Saffman": sp.Rational(6, 5), "Loitsyansky": sp.Rational(10, 7)}

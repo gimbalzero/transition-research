@@ -11607,7 +11607,7 @@ No new claims and no widened scope. One line per required fix:
    on a relayed summary; "F2" → M2; §1's stale "pending" line fixed; E-c's 15-20% marked as a cited value.
 Minor (finding 7): the claims-file windows for Mmodal and Menergy are tightened to the logged ranges.
 
-## D79 (2026-12-16). Can every constant of the k-ω (1988) skeleton be fixed by a canonical limit instead of data (homogeneous shear from a constant-free closure, decay from a large-scale invariant, κ the one measured input)? Paper only. Status: JUDGED SOUND WITH LIMITS (`judge/D79_derivation.md`); revision 1 (§12) applies fixes 1-6; K2 forks closed; K2 (B) not run, waiting for the coordinator. Counts (§12): fitted 1 (σ*), measured 1 (κ), reference-flow 2, chosen 10 + skeleton; nothing derived; K1 carries no evidence. Earlier: READY FOR JUDGE, §0 frozen at f9f8110. Prior art BEFORE folded in (§11, N2). Helper session `claude/d79-canonical-limit-constants`; Charter 1 of `ideas/scout_2026-12-16.md`.
+## D79 (2026-12-16). Can every constant of the k-ω (1988) skeleton be fixed by a canonical limit instead of data (homogeneous shear from a constant-free closure, decay from a large-scale invariant, κ the one measured input)? Paper only. Status: JUDGED SOUND WITH LIMITS twice (`judge/D79_derivation.md`, `judge/D79_derivation_rev1.md`); revision 1 (§12) applies fixes 1-6, revision 2 (§13) closes the convergence and non-convergence forks; K2 (B) not run, waiting for the coordinator. Counts (§12): fitted 1 (σ*), measured 1 (κ), reference-flow 2, chosen 10 + skeleton; nothing derived; K1 carries no evidence. Earlier: READY FOR JUDGE, §0 frozen at f9f8110. Prior art BEFORE folded in (§11, N2). Helper session `claude/d79-canonical-limit-constants`; Charter 1 of `ideas/scout_2026-12-16.md`.
 
 ### 0. Freeze (committed before any constant is computed by this entry; nothing after this section may change it except as a marked, dated amendment)
 
@@ -11792,7 +11792,8 @@ for any constant set was opened for this entry. No held-out data.
 - R1, R2: met (velocity gradients only; tensor form of P and the stress exists in `rans2d.KOmega2006`).
 - R3: met in wall flows; **at risk** in free shear and boundary layers, where the free-stream ω is a scale not supplied
   by geometry (A79.6).
-- R4: fitted 0 if the judge accepts the classes; measured 3, chosen 5 plus the skeleton. No flow switch.
+- R4: [superseded by §12-§13: fitted 1 (σ*), measured 1 (κ), chosen 10 plus 2 reference-flow numbers plus the skeleton;
+  originally "fitted 0 … measured 3, chosen 5"]. No flow switch.
 - R5: met (k = 0 is a solution; the molecular stress is untouched). R6: k, ω, ν_t ≥ 0; Boussinesq normal stresses can
   go negative in strong strain (no limiter): not supplied as realisable, stated.
 - R7: met, −⟨uv⟩ ∝ y^5.23 (E6). R8: met (conservative mean momentum). R10: met (no wall distance in the equations; the
@@ -11838,9 +11839,10 @@ Not yet tested. K2 runs only after the judge's DERIVATION ruling, with the metho
   to the log layer and the wall; it is a sub-case of A79.5 and is the first suspect if K2 fails.
 - **What D79 repeats and what it adds.** Repeats: the textbook three-condition construction (decay, uniform shear, log
   layer); κ as the one input fixing the last constant (RNG k-ε); β*/β = 6/5 (Wilcox, Baumert). Adds: the uniform-shear
-  numbers from a constant-free closure instead of DNS or experiment, the window and invariant spread made part of a
-  frozen kill rule, and a blind intercept test (K2) of a fully theory-set skeleton, which neither RNG nor Baumert
-  reports on channel drag.
+  numbers taken as screen inputs from a DNS-initialised EDQNM run instead of from DNS or experiment, the window and
+  invariant spread made part of a frozen kill rule, and a frozen intercept test (K2) of the skeleton with these inputs
+  (fitted 1: σ*; §12), which neither RNG nor Baumert reports on channel drag. [Qualified in §13: the earlier words
+  "blind … fully theory-set" are withdrawn.]
 - **A third decay exponent (added after §0, reading only):** Speziale & Bernard (1992) argue the asymptotic decay is
   t⁻¹ (n = 1), as does Baumert. At W_mean it gives β 0.0682, α 0.685, σ 0.558 (admissible; near-wall m = 3 exactly). It
   is **not** in the frozen kill rule (adding it after §0 would change the frozen test); the judge may rule whether it
@@ -11913,3 +11915,41 @@ closure remains recorded, not read.
 
 **What a K2 pass may claim** (judge): within a chosen ±0.3 tolerance, at κ 0.384, for these screen-grade inputs, the
 skeleton's inner layer gives B within the band. It is not a tier-0a candidate while σ\* is fitted.
+
+### 13. Revision 2 (dated amendment, 2026-12-16T08:38Z, after judge re-review `judge/D79_derivation_rev1.md`, SOUND WITH LIMITS; before any B is computed; the band, κ, B_req and the sets are untouched)
+
+**Fix 1 (convergence criterion; replaces "max residual and max update both < 1e-10" in §12).** Unknowns at the nodes:
+k and q = ln ω. Each equation's residual is scaled at each node by the sum of the absolute values of its own terms at
+that node: for k, R̂_k = R_k / (|ν_tS²| + β\*kω + |D_k|); for ω (written as the ω equation, not divided by ω),
+R̂_ω = R_ω / (αS² + βω² + |D_ω|), with D the discrete diffusion term and the denominator floored at 1e-300.
+Converged when, after a Newton step, **max over nodes of |R̂_k| and |R̂_ω| < 1e-9 and max |Δk|/max k < 1e-10 and
+max |Δq| < 1e-10**, all four at once. Nodes where a value is imposed (both ends) are excluded. This is scale-free, so
+ω ≈ 1e8 at y_a does not make it unreachable. Non-convergence = these four not met within 200 Newton steps.
+
+**Fix 2 (non-convergence of any run).** K2 has one outcome for all its runs:
+- if the primary verdict run, any of the three e_num check runs, or any of the seven non-primary sets fails to
+  converge, **K2 is VOID as a whole**: no verdict on P79a, b or c, nothing reaches the ladder. A partial range over the
+  sets that converged is not used, and non-convergence is not a kill;
+- the one permitted refinement of §12 (N doubled, y_a halved, under a new dated amendment committed before it runs)
+  then applies to every run;
+- the readings (n = 1, Wilcox 1988 set, B over 350-830) have no verdict role; a reading that does not converge is
+  reported as such and changes nothing.
+
+**Fix 3 (wording and stale labels).** §11's "blind … fully theory-set" is withdrawn and qualified in place; §8's R4 line
+is marked superseded; the K1 log now prints "sigma* 0.5 fitted, revision 1". In the registry draft the two
+reference-flow numbers carry class "chosen" with group "reference-flow" (the tool reads no group): a mechanical count
+of the draft gives **chosen 12 plus the skeleton, of which 2 are reference-flow numbers**; this entry's count "chosen
+10, reference-flow 2" is the same set.
+
+**Minor forks (finding 5), closed.**
+- *Face diffusivity:* (1 + σν_t) and (1 + σ\*ν_t) at a face between nodes i and i+1 are the arithmetic mean of the two
+  node values.
+- *Positivity:* no clipping. Each Newton step is damped by halving (at most 30 halvings) until every interior k ≥ 0
+  and the max scaled residual does not increase; if no halving achieves both, the run has not converged (fix 2).
+- *Start:* at each node, the mixing-length solution l = κy(1 − e^{−y/26}), ν_t0 = l²S0 with (1 + ν_t0)S0 = 1 solved
+  in closed form, k0 = max(ν_t0S0/√β\*, 1e-12), ω0 = k0/ν_t0 (ω0 = 6/(βy²) where ν_t0 < 1e-12); end values overwritten
+  by the boundary values. (The 26 and κ here only start Newton; a converged root does not depend on them, and e_num
+  does not test that. If two starts gave different roots that would be a separate finding, not looked for.)
+- *U⁺ origin:* U⁺(y_a) = y_a (the viscous sublayer value, S = 1 there to O(ν_t)), then the trapezoidal rule in y.
+
+K2 may run only after the coordinator's go at this amendment's commit.
