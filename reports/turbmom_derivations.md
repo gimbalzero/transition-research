@@ -11834,6 +11834,13 @@ Not yet tested. K2 runs only after the judge's DERIVATION ruling, with the metho
 - **Criticism that bears on A79.2 and A79.5:** Rubinstein (2011): the homogeneous-shear eddy-viscosity coefficient
   "will be different from that in steady state turbulence" because the spectrum shape differs, and each self-similar
   state "requires a separate analysis". This is the published form of E7's tension and strengthens A79.5's risk.
+  Named here as closure assumption **A79.5′ (Rubinstein 2011):** the uniform-shear coefficients a₁ and Sk/ε carry over
+  to the log layer and the wall; it is a sub-case of A79.5 and is the first suspect if K2 fails.
+- **What D79 repeats and what it adds.** Repeats: the textbook three-condition construction (decay, uniform shear, log
+  layer); κ as the one input fixing the last constant (RNG k-ε); β*/β = 6/5 (Wilcox, Baumert). Adds: the uniform-shear
+  numbers from a constant-free closure instead of DNS or experiment, the window and invariant spread made part of a
+  frozen kill rule, and a blind intercept test (K2) of a fully theory-set skeleton, which neither RNG nor Baumert
+  reports on channel drag.
 - **A third decay exponent (added after §0, reading only):** Speziale & Bernard (1992) argue the asymptotic decay is
   t⁻¹ (n = 1), as does Baumert. At W_mean it gives β 0.0682, α 0.685, σ 0.558 (admissible; near-wall m = 3 exactly). It
   is **not** in the frozen kill rule (adding it after §0 would change the frozen test); the judge may rule whether it
