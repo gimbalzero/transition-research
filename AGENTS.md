@@ -15,7 +15,7 @@ This repository holds two research projects. Work on the one your task names.
 2. **hyptran (paused): hypersonic transition.** See `README.md` and `reports/Hypersonic resume notes.md`.
 
 ## Start here (turbmom)
-- `reports/turbmom_ops/lines.md`: how the work is organised (coordinator, line leads, scout; sketch lane and claim
+- `reports/turbmom_ops/lines.md`: how the work is organised (coordinator, helper sessions, judge, scout; the test ladder; sketch lane and claim
   lane; scoreboard; turnover; strategy review). `reports/turbmom_ops/scoreboard.md` is the current standing.
 - `reports/turbmom_ops/goal.md`: what counts as done and as impossible. `reports/turbmom_ops/requirements.md`: what
   every candidate rule must satisfy, and what is already ruled out. `reports/turbmom_ops/coverage.md`: what the
@@ -125,7 +125,10 @@ model family ([second_opinion.md](reports/turbmom_ops/second_opinion.md)).
 - No fitted constants (owner decision, 2026-12-16; full text in `reports/turbmom_ops/goal.md`). No number in a
   candidate rule is set by matching data, even once on one reference flow: each is derived or computed from the flow's
   own state. Rules that use fitted constants (the Principle, S-A, k-ω) are references on the scoreboard, labelled with
-  their count, and cannot reach tier 1.
+  their count, and cannot reach tier 1. Every rule carries a constants registry
+  (`reports/turbmom_ops/constants/<rule>.json`, checked by `tools/constants.py`): each number and structural choice is
+  labelled exact, derived, measured, fitted, chosen or numerical, and a derived one needs its condition committed
+  before its value. A candidate climbs the test ladder in `lines.md` beside two throwaway baselines.
 - Commit the rule, its constants and pass criteria before solving held-out cases. Negative results are reported as
   negative.
 - Defaults stay unchanged. New ingredients go behind options; parallel wall flows must stay bit-identical to the

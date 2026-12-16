@@ -7,6 +7,10 @@ The tolerances are **proposals for the coordinator**, taken from the spread acro
 
 ## What a new foundation must return before it gets a session
 
+Since 2026-12-16 this applies to foundations that claim to predict the stresses. A foundation that predicts only the
+mean flow and the shear stress enters through the test ladder ([lines.md](lines.md)) and may claim nothing about the
+normal stresses.
+
 On paper or from a cheap script, with no held-out data: its prediction for each row below, and the assumptions it used
 to get it. This sits beside the entry exam in `lines.md` (channel and pipe mean profile and friction), which is unchanged.
 

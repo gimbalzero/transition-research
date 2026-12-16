@@ -1,6 +1,6 @@
 # What the benchmark covers, and what it does not
 
-Adopted 2026-12-11. The benchmark ([progress_benchmark.json](progress_benchmark.json), version 3) was built by this
+Adopted 2026-12-11. The benchmark ([progress_benchmark.json](progress_benchmark.json), version 5) was built by this
 project: we chose its 76 rows and their pass bands. This table states its reach so that no report claims more. A
 paper title may name the covered classes; it may not say "all flows".
 

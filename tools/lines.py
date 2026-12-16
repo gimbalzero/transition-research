@@ -69,7 +69,7 @@ def actions(spec):
             out.append(f"`{ln['id']}`: {n} of {spec['min_tenure']} attempts used; cannot be displaced yet.")
     free = spec["slots"] - sum(ln["status"] == "active" for ln in spec["lines"])
     if free > 0:
-        out.append(f"{free} free slot(s): the scout's next surviving audition takes one.")
+        out.append(f"{free} foundation(s) could be opened: the scout's next surviving audition is a candidate.")
     return out
 
 
@@ -112,7 +112,7 @@ def render(spec=None, results=None):
     fam = " · ".join(f["key"] for f in json.loads(progress.SPEC.read_text())["families"])
     text = [
         "# Scoreboard of the research lines", "", HEAD, "",
-        f"Rules: [lines.md](lines.md). Slots: {spec['slots']}. A score appears only for a rule whose log is recorded "
+        f"Rules: [lines.md](lines.md). A score appears only for a rule whose log is recorded "
         "as PASS in [verification.md](verification.md); sketch-lane numbers never appear here.", "",
         f"| Line | Foundation | Status | Benchmark | Rows passed ({fam}) | Held-out | Constants | Entry exam | "
         "Attempts | Negatives in a row |",
