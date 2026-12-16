@@ -2,3 +2,5 @@ commit 4c78aeb7; cmd: sh -c python3 validation/turbmom_sep_step_kw_l2.py > valid
 start state: step_sa_l2 from /home/user/transition-research/validation/turbmom_sep_ckpt/step_sa_l2.final.pkl (sha256 matches its run record)
   it     0  dvel 1.630e-04  dturb 5.374e+03
   it   200  dvel 4.764e-03  dturb 1.000e+00
+  it   400  dvel 6.112e-03  dturb 1.020e+00
+resumed from /home/user/transition-research/validation/turbmom_sep_ckpt/step_kw_l2.ckpt.pkl at stage 0, outer iteration 527
