@@ -1,0 +1,76 @@
+SKETCH, SCREEN-GRADE. Sketch lane only: never evidence, never on the scoreboard, the README or a result.
+Stripped rule on ladder step 2 (validation/turbmom_sketch_stripped_rule.py; note and prediction committed before the run: reports/turbmom_ops/sketches/stripped_rule.md)
+
+VERDICT RULE (frozen 2026-12-16, committed before the rebuilt ladder's first log; criterion set by the coordinator):
+On each of steps 2, 3 and 4 the candidate BEATS the textbook baseline when both hold:
+  (a) it passes strictly more of the step's rows than the textbook baseline, and
+  (b) its median |z| over the rows where both it and the textbook baseline have a value is lower than or equal to
+      the textbook baseline's median |z| over the same rows.
+Anything else, a tie in rows passed included, is "does not beat". If no row has a value for both, (b) fails.
+A row passes only inside its band with every two-grid check of the row within 2%; a row with a failed check, a stop
+test not met, or no value has no value (z = inf, not passed). The floor (bare kappa y) and the fitted references
+(Principle, S-A, k-omega, read from the bar) are printed for scale and take no part in the verdict. A ladder pass is
+not a bar pass.
+
+  stripped   = {'path': 'sigma', 'closure': 'principle', 'const': {'kappa': 0.41, 'A': 26.0, 'p': 0.0, 'q': 0.0, 'c': 1.0, 'damp_s': 0.0}}
+             l = kappa D min(d_w, H(b-, b+)), D = 1 - exp(-d_w+/A); p = q = 0, c = 1, s = 0; kappa 0.41, A 26 from
+             constants/baseline_textbook.json (registered fitted there; taken here as the measured wall inputs)
+  textbook   = {'path': 'sigma', 'closure': 'principle', 'ladder': {'rule': 'textbook'}}
+cell: ladder value; † + direction = that two-grid check differs by more than 2% (no value); * = stop test not met; z in band half-widths (inf = no value); ✓/✗ = passed/not.
+
+primary = full mode (rans1d.grid n 600, y+ 0.05; kkh_n 1201), the bar's own job recipe
+two-grid checks (direction: what is varied):
+  - y: wall-normal, n 600 -> 1200 with the first point y+ 0.05 -> 0.025  [parallel]
+  - y: wall-normal, kkh_n 1201 -> 2401 (cosine grid: the first point is refined with n)  [kkh]
+
+| Row | Quantity | Band | stripped (ladder) | textbook (ladder) | candidate (bar) | Principle (bar) | S-A (bar) | k-w 2006 (bar) |
+|---|---|---|---|---|---|---|---|---|
+| channel, Re_tau 186 | drag error % | -3 to 3 | +20.6% z 5.87 ✗ | +7.2% z 1.40 ✗ | not on the bar | +1.7% ✓ | -3.0% ✓ | +6.6% ✗ |
+| channel, Re_tau 550 | drag error % | -3 to 3 | +11.3% z 2.75 ✗ | -0.6% z 0.00 ✓ | not on the bar | -1.7% ✓ | -1.4% ✓ | -0.4% ✓ |
+| channel, Re_tau 934 | drag error % | -3 to 3 | +12.2% z 3.07 ✗ | +0.9% z 0.00 ✓ | not on the bar | +0.2% ✓ | +1.5% ✓ | +0.6% ✓ |
+| channel, Re_tau 2000 | drag error % | -3 to 3 | +11.5% z 2.84 ✗ | +1.2% z 0.00 ✓ | not on the bar | +0.6% ✓ | +2.5% ✓ | +0.2% ✓ |
+| channel, Re_tau 4179 | drag error % | -3 to 3 | +9.6% z 2.21 ✗ | +0.2% z 0.00 ✓ | not on the bar | -0.5% ✓ | +1.8% ✓ | -1.2% ✓ |
+| pipe, Re_tau 496 | drag error % | -3 to 3 | +15.1% z 4.04 ✗ | +8.4% z 1.80 ✗ | not on the bar | +0.1% ✓ | +1.3% ✓ | +3.0% ✓ |
+| pipe, Re_tau 1132 | drag error % | -3 to 3 | +14.3% z 3.78 ✗ | +8.3% z 1.78 ✗ | not on the bar | +1.5% ✓ | +4.5% ✗ | +2.6% ✓ |
+| pipe, Re_tau 1972 | drag error % | -3 to 3 | +13.9% z 3.63 ✗ | +8.3% z 1.77 ✗ | not on the bar | +1.9% ✓ | +5.5% ✗ | +2.4% ✓ |
+| pipe, Re_tau 3027 | drag error % | -3 to 3 | +12.9% z 3.29 ✗ | +7.6% z 1.54 ✗ | not on the bar | +1.4% ✓ | +5.2% ✗ | +1.6% ✓ |
+| pipe, Re_tau 6008 | drag error % | -3 to 3 | +12.2% z 3.06 ✗ | +7.3% z 1.44 ✗ | not on the bar | +1.4% ✓ | +5.4% ✗ | +1.2% ✓ |
+| pipe, Re_tau 12055 | drag error % | -3 to 3 | +11.1% z 2.69 ✗ | +6.6% z 1.19 ✗ | not on the bar | +0.8% ✓ | +4.9% ✗ | +0.4% ✓ |
+| open channel, Re_tau 181 | drag error % | -3 to 3 | +23.1% z 6.68 ✗ | +9.4% z 2.13 ✗ | not on the bar | +3.5% ✗ | -1.5% ✓ | +8.6% ✗ |
+| open channel, Re_tau 541 | drag error % | -3 to 3 | +14.4% z 3.79 ✗ | +2.1% z 0.00 ✓ | not on the bar | +1.0% ✓ | +1.2% ✓ | +2.3% ✓ |
+| open channel, Re_tau 994 | drag error % | -3 to 3 | +13.5% z 3.49 ✗ | +2.1% z 0.00 ✓ | not on the bar | +1.5% ✓ | +2.8% ✓ | +1.8% ✓ |
+| open channel, Re_tau 1996 | drag error % | -3 to 3 | +12.3% z 3.11 ✗ | +1.9% z 0.00 ✓ | not on the bar | +1.4% ✓ | +3.3% ✗ | +1.0% ✓ |
+| open channel, Re_tau 3009 | drag error % | -3 to 3 | +10.8% z 2.61 ✗ | +1.0% z 0.00 ✓ | not on the bar | +0.4% ✓ | +2.5% ✓ | -0.2% ✓ |
+| open channel, Re_tau 6010 | drag error % | -3 to 3 | +11.1% z 2.71 ✗ | +1.9% z 0.00 ✓ | not on the bar | +1.1% ✓ | +3.5% ✗ | +0.3% ✓ |
+| plane Couette, Re_tau 170 | drag error % | -3 to 3 | -2.8% z 0.00 ✓ | -38.2% z 11.74 ✗ | not on the bar | -3.5% ✗ | -16.8% ✗ | -9.8% ✗ |
+| plane Couette, Re_tau 258 | drag error % | -3 to 3 | -3.0% z 0.01 ✗ | -38.1% z 11.72 ✗ | not on the bar | -3.9% ✗ | -15.7% ✗ | -10.4% ✗ |
+| plane Couette, Re_tau 509 | drag error % | -3 to 3 | -5.8% z 0.95 ✗ | -38.7% z 11.88 ✗ | not on the bar | -7.0% ✗ | -16.8% ✗ | -13.3% ✗ |
+| plane Couette, Re_tau 989 | drag error % | -3 to 3 | -4.9% z 0.63 ✗ | -36.5% z 11.15 ✗ | not on the bar | -6.2% ✗ | -15.1% ✗ | -12.5% ✗ |
+| plane Couette, Re_tau 1033 | drag error % | -3 to 3 | -4.1% z 0.36 ✗ | -35.8% z 10.94 ✗ | not on the bar | -5.5% ✗ | -14.4% ✗ | -11.7% ✗ |
+| plane Couette, Re_tau 1975 | drag error % | -3 to 3 | -1.1% z 0.00 ✓ | -32.2% z 9.74 ✗ | not on the bar | -2.7% ✓ | -11.0% ✗ | -8.9% ✗ |
+| Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | -3 to 3 | +1.5% z 0.00 ✓ | -4.4% z 0.46 ✗ | not on the bar | -0.1% ✓ | – | -0.3% ✓ |
+| Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | -3 to 3 | +2.8% z 0.00 ✓ | -4.0% z 0.35 ✗ | not on the bar | -0.3% ✓ | – | -0.1% ✓ |
+| Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | -3 to 3 | +0.5% z 0.00 ✓ | -6.0% z 1.01 ✗ | not on the bar | -1.1% ✓ | – | -1.5% ✓ |
+
+| Rule | rows passed on the ladder (every check within 2%) | rows with no value | median z (no value = inf) | rows passed on the bar |
+|---|---|---|---|---|
+| stripped | 5/26 | 0 | 2.73 | not on the bar |
+| textbook | 9/26 | 0 | 1.30 | not on the bar |
+| Principle (fitted reference, not run here) | | | | 20/26 |
+| S-A (fitted reference, not run here) | | | | 10/26 |
+| k-w 2006 (fitted reference, not run here) | | | | 18/26 |
+
+VERDICT step 2: candidate 'stripped' does NOT beat the textbook baseline ((a) rows passed 5 vs 9: no; (b) median |z| on the 26 rows both have: 2.73 vs 1.3: no)
+
+Per family (ladder grids). Principle = the fitted Principle's ladder column of the committed validation/turbmom_ladder.log (6 fitted constants; scale only). value = median signed drag error (Re_tau error for Couette-Poiseuille).
+| Family | rows | stripped passed | stripped median z | stripped median value | stripped no value | textbook passed | textbook median z | textbook median value | textbook no value | Principle passed | Principle median z | Principle median value |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| channel | 5 | 0/5 | 2.84 | +11.5% | 0 | 4/5 | 0.00 | +0.9% | 0 | 5/5 | 0.00 | +0.2% |
+| pipe | 6 | 0/6 | 3.46 | +13.4% | 0 | 0/6 | 1.65 | +8.0% | 0 | 6/6 | 0.00 | +1.4% |
+| open channel | 6 | 0/6 | 3.30 | +12.9% | 0 | 5/6 | 0.00 | +2.0% | 0 | 5/6 | 0.00 | +1.2% |
+| plane Couette | 6 | 2/6 | 0.19 | -3.6% | 0 | 0/6 | 11.43 | -37.3% | 0 | 1/6 | 0.56 | -4.7% |
+| Couette-Poiseuille | 3 | 3/3 | 0.00 | +1.5% | 0 | 0/3 | 0.46 | -4.4% | 0 | 3/3 | 0.00 | -0.3% |
+| all | 26 | 5/26 | 2.73 | +11.2% | 0 | 9/26 | 1.30 | +1.1% | 0 | 20/26 | 0.00 | +0.3% |
+
+Convergence: a row has a value only when every two-grid check of the row agrees within 2% (rows with no value are counted per family above).
+SKETCH, SCREEN-GRADE: none of these numbers is evidence.
