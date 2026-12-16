@@ -1,5 +1,10 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+**2026-12-16 04:10 UTC: D77 merged as a judged negative** (SOUND WITH LIMITS twice; reports in `judge/`). Within the
+Principle's form none of the examined conditions fixes p, q, c, κ or A; marginal stability (P7) and two others were
+not attempted. Owed: a prior-art AFTER rating for D77; the judge on the ladder and error-size v1 (running); the
+registry fixes; then the next candidate is the not-attempted route P7, with prior art first.
+
 **2026-12-16 04:00 UTC: usage limit reached; state for the resume.** Main is at 8995332 plus this note. Every
 helper was told to commit and push; long runs stay under `tools/run_resumable.sh`. Branches to pick up, each with the
 checkpoint check before a merge:
