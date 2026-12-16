@@ -2823,3 +2823,22 @@ iteration 58, dr 6.83e-5, not converged to the 1e-5 stop).**
 - Reading: the FDT operator legs of the LRA (A2′) are not a PSD two-time kernel at the a⁵ state on n48 or n64. a⁸ is
   expected to be INVALID by R5 on the deciding grids. The size of the PSD floor that 2a's A12 must absorb is of order
   4% at φ = π/2 (λ_min/λ_max).
+
+#### 9.23.8 Choice between 2a and 2b, made before E0 (00:41 UTC): **2a**; E0 tests 2a
+**Reasons.**
+1. **2a keeps exact per-triad conservation** in the limit of an exact fit. Conservation is the one structural property
+   this line has kept at every step since 9.2 (fp49, D1). 2b gives it up by the difference between the embedded S1
+   damping and the triad damping, a size not measured and with no limit in which it vanishes.
+2. **2a's losses are measurable fit errors.** The fit error (A11) is controlled by K and L. The PSD floor (A12) is set by
+   the R5 violation already measured: λ_min/λ_max at most about 4% at φ = π/2 on n48 and n64, which suggests a floor
+   below 10%.
+3. **2a's decisive physics risk can be screened in minutes,** before any 2a code: A13, the triad-damping response in
+   place of the LRA S1 response. That screen is E0 (fp95, committed before its run).
+
+**Prior for E0, before the run.**
+- C0 showed the Markovian (instantaneous) triad damping memory to be about 4× too short.
+- 2a's damping kernel is zero at τ = 0 and rises, as the LRA's does, so the memory is longer than C0's.
+- Estimates: PASS (within [0.9, 1.1]) about 25%; MARGINAL about 30%; FAIL (outside [0.5, 2]) about 45%.
+
+**If E0 fails, 2b is next.** Its first check is the conservation mismatch: T/noise and the fp49-type residual with
+embedded LRA legs, on the a⁵ n48 state.
