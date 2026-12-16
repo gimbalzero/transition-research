@@ -8953,7 +8953,7 @@ and the three assumptions.
   - finding 8: at R2, the LES momentum-integral residual means the measured stress may not be the balance stress.
 - **May not claim:** a size match with T2′'s E, or any attribution of the dip to a mechanism.
 
-## D72 (2026-12-16). An APG inner length on the ℓ_U-resilience closure (Galbraith 1977; Bi 2026), and a held-out a-priori test. Paper first. Status: revision 1 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D72_derivation.md`) and prior art BEFORE (N1, `reports/turbmom_ops/prior_art_reports/d72_apg_inner_length_before.md`): §7 supersedes §3–§6 (rule, cut-off, test, band, assumptions, exposures). Nothing run on Rkein or Coleman. Original status: PAPER. Research session `claude/principle-jets-derivation`.
+## D72 (2026-12-16). An APG inner length on the ℓ_U-resilience closure (Galbraith 1977; Bi 2026), and a held-out a-priori test. Paper first. Status: revision 2 (2026-12-16), §8: the inner branch is the Principle's ZPG inner length times √τ̂ (coordinator decision after two failed P72c freezes at 0479b695 and 7b6ec417); T72′ stations, band and verdict unchanged; for the judge; nothing run on held-out data. Earlier: revision 1 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D72_derivation.md`) and prior art BEFORE (N1, `reports/turbmom_ops/prior_art_reports/d72_apg_inner_length_before.md`): §7 supersedes §3–§6 (rule, cut-off, test, band, assumptions, exposures). Nothing run on Rkein or Coleman. Original status: PAPER. Research session `claude/principle-jets-derivation`.
 
 ### 1. Starting points
 
@@ -9330,3 +9330,58 @@ diagnostic of the DNS profiles only. On the LES profile at Re_τ 2118, τ⁺ exc
 
 This shows judge finding 1's switch acting on measurement noise at a size comparable to the numerical u_num of other
 stations. A further decision is needed; nothing is changed here.
+
+### 8. Revision 2 (after two failed P72c freezes; coordinator decision). Supersedes §7.1's rule, A72.1 and the switch row.
+
+**Two failed freezes, disclosed:**
+1. At 0479b695, the bit-for-bit P72c failed on 13 of 21 ZPG profiles. The τ̂ > 1 switch fired on round-off in the
+   measured sublayer.
+2. At 7b6ec417, the re-frozen |ΔX_in| ≤ 0.01 failed on the Eitel-Amor profile at Re_τ 2118 (0.035). That tolerance had
+   been set on my wrong figure of 2e-4, which came from a DNS-only diagnostic (§7.10).
+
+No held-out number was computed in either run.
+
+**The finding is recorded as such.** Rev 1's switch at τ̂ = 1 is not robust to measurement noise (judge report 2,
+finding 1). The broken assumption is A72.1 in the form ℓ_U = κyD. It conflicts with the Principle's own ZPG inner
+length κD·H(y, Y − y) = κDy(1 − η). So as τ̂ → 1⁺ the rule jumps by 1/(1 − η) instead of reducing to the Principle.
+
+**Rule, rev 2:**
+
+    l = κD · max( L_P ,  1[y ≤ y_s] · H(y, Y − y) · √τ̂ ),   L_P = min( d_w τ̂^p , H(y, Y − y) )
+
+The branch exists only where an edge Y exists (external flows). Internal flows have no H, so they are untouched.
+
+**A72.1 (restated).** In the inertial sublayer under APG, ℓ_U equals the Principle's ZPG inner length:
+ℓ_U ≡ l/√τ̂ = κD·H(y, Y − y).
+
+**Algebra** (`validation/turbmom_d72_rule_check.py`, `.log`, rev 2; synthetic profiles only):
+- **C1.** Below y_s with τ̂ > 1: d_w τ̂^p > y > H, so L_P = H and l = κD·H·√τ̂ exactly (residual 2.2e-16).
+- **C2.** Above y_s: l = L_P bit for bit.
+- **C3.** On the channel-like and ZPG-like profiles with τ̂ ≤ 1: l = L_P bit for bit.
+  - Condition, exact: where τ̂ ≤ 1, H√τ̂ ≤ H. So l = L_P whenever L_P = H, and also whenever L_P = d_w τ̂^p ≥ H√τ̂,
+    i.e. τ̂^{p − ½} ≥ 1 − η.
+  - It could fail only where τ̂ < (1 − η)^{1/(p − ½)} = (1 − η)^{7.19} below y_s. That is a very low stress near the
+    wall. Bit-identity of the measured ZPG profiles under this condition is not checked here (no data is run).
+- **C6 (new): continuity at τ̂ = 1.** With τ̂ = 1 + e:
+  - rev 1 changes l by +15% at once;
+  - rev 2 changes it by e/2 (5.0e-6 at e = 1e-5; 5.0e-4 at e = 1e-3).
+  - So the measured round-off of up to 1.65e-5 moves l by at most about 8e-6 relative under rev 2.
+- **C4.** The jump at y_s is now exactly √τ̂(y_s): 1.41 and 1.90 on the two synthetic profiles. It is still declared.
+
+**Closure rows (restated; they replace rev 1's A72.1 row and the τ̂ = 1 switch row):**
+
+| Item | Kind | Justification | Expected failure |
+|---|---|---|---|
+| A72.1 (rev 2): ℓ_U = κD·H(y, Y − y) below y_s under APG | closure | reduces continuously to the Principle at τ̂ = 1 (C6); the seen Bobke data (D67, D71 §9) motivate a √τ̂ lengthening; no published test of this exact form | strong APG near separation; Griffin & Fu's log-intercept objection to √τ⁺ |
+| The bit-identity condition τ̂^{p − ½} ≥ 1 − η where τ̂ < 1 below y_s | exact algebra (condition) | C3 | a ZPG or FPG profile with a very low near-wall stress |
+| The jump at y_s: ℓ_U steps by √τ̂(y_s) | closure | consequence of A72.1 (rev 2) and A72.3 | as before; smaller than rev 1's |
+
+All other rows of §7.4 and §7.6 stand.
+
+**T72′: unchanged.** The stations, the inner proxy, the reference, the band (§7.6 quadrature), the β ≥ 1 set, the
+minimum of 6, P72a and P72b, and the verdict all stay as they were. P72c stays as re-frozen in §7.9
+(|ΔX_in| ≤ 0.01 on every ZPG profile). It is now expected to hold by C6, but that has not been run. The script's l72
+is updated to rev 2 only after the judge passes this revision.
+
+**MAY NOT CLAIM (§7.7) still applies.** "That √τ̂ alone causes any pass" now reads: any pass is due to √τ̂ times the
+Principle's own inner length.
