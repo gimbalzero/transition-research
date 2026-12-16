@@ -9515,3 +9515,103 @@ above and the May claim / May not claim lines below.**
 
 **For the next step.** A solver test of the rule should expect C_f over-prediction on Rkein-like layers unless the
 outer layer is addressed. The rule is an inner fix only.
+
+## D73 (2026-12-16). Why is the Principle's whole-layer frozen-stress W positive on Rkein, and why does D72's inner rule add 9–13 points to it? Paper first. Status: PAPER, for the judge (DERIVATION). Nothing run. Research session `claude/principle-jets-derivation`.
+
+### 1. What is seen (T72′ log, reported-only rows; judge AUDIT finding 4)
+
+**The Principle's whole-layer frozen-stress W:**
+- +2.4 to +20.3 on all 11 Rkein stations;
+- up to +30.6 on Coleman C;
+- −1.9 to +1.8 on Coleman A.
+
+The D72 rule adds 9.4–13.2 on Rkein.
+
+**Caveats:**
+- W has no u_num and no ZPG reference, so the values are a sign indication only.
+- The Principle's *inner* proxy on the same Rkein profiles is −10.7 to −15.0. The sign of the inner part and the
+  sign of the whole layer are opposite.
+
+### 2. Exact consequences (the frozen-stress construction; no closure beyond it)
+
+**E1: the whole-layer shift is one linear integral.** Over the layer [0, δ] the construction gives:
+- U_e,eq⁺ − U_e⁺ = ΔU ≡ ∫₀^δ (S_eq⁺ − S_meas⁺) dy⁺. The edge increment U_e⁺ − U⁺(δ) cancels exactly.
+- W = 100[(1 + ΔU/U_e⁺)^(−2) − 1].
+
+So W > 0 if and only if ΔU < 0. W is a monotone, convex function of ΔU.
+
+ΔU, unlike W, **splits exactly** by region, since the integral is linear:
+- inner I: y⁺ ≤ 100;
+- middle M: y⁺ > 100 and η ≤ 0.5;
+- outer O: 0.5 < η ≤ 1;
+- ΔU = ΔU_I + ΔU_M + ΔU_O.
+
+This is the region attribution the judge refused for the nonlinear X (D72 report 1).
+
+**E2: S_eq falls as l grows.** For τ⁺ > 0, S_eq⁺ = 2τ⁺/(1 + √(1 + 4l⁺²τ⁺)) is strictly decreasing in l⁺. A longer
+length therefore makes ΔU more negative and raises W.
+
+**E3: what the D72 rule adds to W.**
+- By D72 C2, the rule changes l only for y ≤ y_s, where it lengthens l. With E2, its change to ΔU is
+  δΔU = ∫₀^{y_s} (S_eq,72 − S_eq,P) dy⁺ ≤ 0, so its W increment is ≥ 0 at every station.
+- On Rkein y_s⁺ is 113–187, which is beyond the inner proxy's 100. So part of the increment comes from
+  100 < y⁺ ≤ y_s, which the inner proxy does not see.
+- The base W_P > 0 amplifies it, because W is convex in ΔU.
+- The "+9–13" is therefore the rule's own inner lengthening over [0, y_s], made larger by W_P > 0. No new physics is
+  needed to explain it.
+
+**The open question is the sign of ΔU_P on Rkein:** where the Principle's equilibrium carries more stress-gradient
+deficit than measured (ΔU_M + ΔU_O < 0, larger than the inner ΔU_I > 0).
+
+### 3. Building W properly (before any rival; the coordinator's order)
+
+For each profile:
+- **Two resolutions:** the full grid and the 2:1 subsample (even indices, wall point kept). Every quantity is
+  computed on both, and u_num(q) = |q_full − q_2:1|. A station is UNRESOLVED if u_num(W) exceeds 2 points.
+- **ZPG reference:** W_ref by the same construction on the pooled Schlatter–Örlü DNS and Eitel-Amor LES, matched on
+  Re_τ, with u_ref = |W_ref(Re_τ-matched) − W_ref(Re_θ-matched)|. The excess is W − W_ref, and the region excess is
+  ΔU_r − ΔU_r,ref.
+- **The region split** of E1 for the Principle and for the D72 rule.
+- **Settings:** τ⁺ clipped at 0; np.gradient (edge_order 1); the U_e convention as in T72′ (dataset U_e); Y = c·δ.
+
+### 4. Rivals and what each predicts (the numbers are frozen at the freeze, after the judge)
+
+- **R1, the outer length is too long under APG.** l_P > ℓ_t in the middle and outer layer, so the model's ν_t
+  carries the measured stress with too small a gradient. D65 found the outer l_P/l_m at 1.28 and 1.45 at Bobke
+  x = 1504 (SEEN).
+  - Predicts ΔU_M + ΔU_O − (ZPG value) < −(band), and larger in size than ΔU_I's excess, with the excess growing with
+    β across stations.
+- **R2, the c-calibration / ZPG drift.** c was fitted with this estimator on one ZPG station (Re_θ 2001).
+  - Predicts W − W_ref within the band: W_P > 0 on Rkein is mostly the Re-drift of the ZPG W, shared by the reference.
+- **R3, the U_e definition.** Rkein's U_e is vorticity-based. U_e⁺ normalises W and sets the measured U_e⁺ in E1.
+  - Predicts that recomputing with U_e = U(δ₉₉) changes W by more than the band. Under R1 and R2 the change stays
+    within the band.
+- **R4, frozen stress is the wrong reference in the outer layer.** Under APG the outer stress is not in local balance
+  with the outer mean shear: advection carries it. The frozen-stress W then has no meaning for what a march would do
+  out there.
+  - Not decidable by the a-priori W. It predicts that the sign of W_O − W_O,ref disagrees with the sign of the outer
+    adjustment of a short march.
+  - Its test needs a solver march from the measured state with a start that passes C2 on Rkein, which T2′'s did not.
+    That is planned as D73b, and not frozen here.
+
+### 5. Data and blindness
+
+- **Seen:** Bobke (all D65–D72 work) and Rkein, whose W_P and W_72 were printed in T72′'s reported-only rows, with
+  the region-blind totals. Phase A (§3 construction, R1–R3) on Bobke and Rkein is therefore a declared-SEEN,
+  screen-grade diagnostic. It runs only after the judge passes this entry.
+- **Held out for any rival-based prediction:** Coleman Case B. Its columns are committed, this line has never
+  evaluated them, and it has a stronger APG at low Re.
+  - Exposure: wildcard a22 used Case B for separated-layer structure diagnostics, not lengths or W.
+  - A Phase B prediction on Coleman B is frozen only after Phase A, from the rival Phase A supports.
+
+### 6. Assumptions
+
+| Item | Kind | Expected failure |
+|---|---|---|
+| Frozen stress (measured τ⁺) as the reference for the equilibrium in every region | estimator closure | the outer layer under APG (this is R4) |
+| Fixed u_τ | estimator closure | about 10% of the shift (generic profile; D71 judge report 2) |
+| ZPG reference Re_τ-matched, by the same construction | estimator closure | Re drift (u_ref) |
+| Region boundaries (y⁺ = 100; η = 0.5) | design | none physical |
+
+No rule is changed. Parallel flows are untouched. Ledger: #93, the sign of the Principle's whole-layer
+frozen-stress shift on APG profiles and its region source (R1–R4). Open, test planned.

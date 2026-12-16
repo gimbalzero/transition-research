@@ -204,3 +204,9 @@ is used.
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
 | 92 | (rev 2.1) Project closure, not the literature's resilience: below y_s = 0.15δ[1+(β/6.2)⁴]^(−1/4) (Bi eq. 17), where τ̂ > 1, the eddy length is the Principle's ZPG mixing length κD·H(y, Y−y) times √τ̂ (l = κD·max(L_P, 1[y≤y_s, τ̂>1]·H·√τ̂)); on held-out data (Rkein, Coleman A/C, β ≥ 1) its inner frozen-stress proxy is within the ZPG band where the Principle's is low | D72 §9 | rev 1 failed P72c twice (switch not robust to noise); T72′ run at rev 2.1 (§10) | (1−η) factor and c are the project's (not Galbraith/Bi ℓ_U = κy); support is seen Bobke data; jump √τ̂(y_s), unbounded as τ_w → 0; external flows only | TESTED (D72 §10, a priori; AUDIT UPHELD WITH LIMITS): inner proxy only (y⁺ ≤ 100, frozen stress, fixed u_τ, c-calibrated ZPG reference): rule within band at 13/15, Principle below at 12/15 (11/15 both); mostly one DNS (Rkein 11/11); Coleman 2/4; Kays–Crawford 7/15 (report only); no whole-layer or C_f benefit (whole-layer W, unconverged, points the other way); rule rev 2.1 ran without a judged gate |
+
+### D73
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 93 | The Principle's positive whole-layer frozen-stress W on APG profiles (Rkein +2…+20, seen unconverged) comes from the middle/outer layer (R1: outer length too long) rather than from ZPG drift (R2), the U_e convention (R3) or the frozen-stress reference itself (R4) | D73 §2–4 (E1: exact linear region split of ΔU) | Phase A planned (seen Bobke/Rkein, screen-grade), Phase B on Coleman B to be frozen after it | R4 needs a solver march (D73b) | open (plan, not run) |
