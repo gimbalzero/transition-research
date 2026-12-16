@@ -2823,3 +2823,58 @@ iteration 58, dr 6.83e-5, not converged to the 1e-5 stop).**
 - Reading: the FDT operator legs of the LRA (A2′) are not a PSD two-time kernel at the a⁵ state on n48 or n64. a⁸ is
   expected to be INVALID by R5 on the deciding grids. The size of the PSD floor that 2a's A12 must absorb is of order
   4% at φ = π/2 (λ_min/λ_max).
+
+#### 9.23.8 Choice between 2a and 2b, made before E0 (00:41 UTC): **2a**; E0 tests 2a
+**Reasons.**
+1. **2a keeps exact per-triad conservation** in the limit of an exact fit. Conservation is the one structural property
+   this line has kept at every step since 9.2 (fp49, D1). 2b gives it up by the difference between the embedded S1
+   damping and the triad damping, a size not measured and with no limit in which it vanishes.
+2. **2a's losses are measurable fit errors.** The fit error (A11) is controlled by K and L. The PSD floor (A12) is set by
+   the R5 violation already measured: λ_min/λ_max at most about 4% at φ = π/2 on n48 and n64, which suggests a floor
+   below 10%.
+3. **2a's decisive physics risk can be screened in minutes,** before any 2a code: A13, the triad-damping response in
+   place of the LRA S1 response. That screen is E0 (fp95, committed before its run).
+
+**Prior for E0, before the run.**
+- C0 showed the Markovian (instantaneous) triad damping memory to be about 4× too short.
+- 2a's damping kernel is zero at τ = 0 and rises, as the LRA's does, so the memory is longer than C0's.
+- Estimates: PASS (within [0.9, 1.1]) about 25%; MARGINAL about 30%; FAIL (outside [0.5, 2]) about 45%.
+
+**If E0 fails, 2b is next.** Its first check is the conservation mismatch: T/noise and the fp49-type residual with
+embedded LRA legs, on the a⁵ n48 state.
+
+#### 9.22.9 a⁸ recorded INVALID by R5 (coordinator rule of 2026-12-16 00:40; 01:05 UTC)
+- **R5 on the converged a⁵ n80 t40 state** (fp93h; state from claude/frozen-run-cs015 5485367, iteration 48, dr
+  8.44e-6): μ = −1.53e-3 at φ = 0 and −4.70e-2 at φ = π/2. The values are the same under Δ 0.25 against 0.125.
+- Together with n48 (−1.70e-3, −3.63e-2) and n64 (−1.88e-3, −4.34e-2; not converged), μ < −1e-4 holds on every grid
+  and does not shrink with refinement.
+- **Verdict under the rule fixed by the coordinator before the n80 run:** a⁸ (T-LRA with checked realisability) is
+  **INVALID by R5**. No long a⁸ run is made.
+- **Named broken assumption: A2′, the FDT legs Q = G R with the LRA response.**
+  - At the a⁵ state these legs are not a positive-semidefinite two-time kernel.
+  - Equal-time positivity (R2) also fails in the first a⁸ iterates (D11 screen: −4.3e-3, then −6.8e-3).
+  - So the operator triad of the LRA is not realisable on this grid family, as BKO93's analysis of the FD ansatz
+    predicts for non-normal, wave-like linear terms (9.21.1).
+- Scope: this is the test of a⁸ at the a⁵ state, which is the start that every a⁸ run would use. It is not a statement
+  about an a⁸ fixed point, which no run has reached.
+- Next: option 2a (9.23), screened by E0 (fp95, running).
+
+#### 9.23.9 E0 outcome (02:04 UTC; fp95_e0_2a.log; SKETCH GRADE; rule of 9.23.5 applied as written)
+- **State and settings.** The converged a⁵ n48 state, φ = 0 and π/2. The damping kernel is the a⁸ per-lag triad damping
+  at full quadrature (NTAU 16). The Volterra response has h = 0.02 and 0.01, which agree within 0.1%.
+- **∫m_2a / ∫m:** 0.385 at φ = 0 and 0.177 at φ = π/2. The response is bounded (max |m_2a| ≤ 1.002).
+- **E0: FAIL** (outside [0.5, 2]). **2a stops** (A13 too large).
+- **Reading.**
+  - The triad-damping (DIA-type) response keeps 18-38% of the LRA memory, even with a damping kernel that starts at
+    zero.
+  - The Markovian version (C0) kept 22-25%.
+  - Delaying the damping helps a little at φ = 0 (0.38 against 0.22) and not at π/2. So the long LRA memory comes
+    from the Lagrangian S1 response, not from the timing of the triad damping.
+  - This is the DIA's known short memory (sweeping) in operator form, measured on this grid.
+- **Consequence (9.23.8).** 2b, the LRA-memory embedding, is the remaining branch of option 2. Its first check is the
+  conservation mismatch (T/noise and the fp49-type residual with embedded LRA legs) on the a⁵ n48 state. It needs the
+  D10 choices of 9.23.6, because its legs embed the LRA response.
+- The trilemma now has measured sides on this grid:
+  - realisable and conservative (a⁷ C0, 2a E0): memory 2.6-5.6× too short;
+  - conservative with LRA memory (a⁸): not realisable (R5 μ down to −4.7e-2 on n80);
+  - realisable with LRA memory (2b): conservation loss not yet measured.

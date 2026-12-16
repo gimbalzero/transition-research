@@ -1,0 +1,4 @@
+fp95 E0 (SKETCH GRADE): 2a response (triad damping kernel, Volterra) against the LRA m; a5 n48 state
+   phi = 0.000: int m_2a / int m = 0.3848 (h 0.02), 0.3846 (h 0.01); max |m_2a| 1.000
+   phi = 1.571: int m_2a / int m = 0.1770 (h 0.02), 0.1771 (h 0.01); max |m_2a| 1.002
+E0 ratio range [0.1771, 0.3846] -> FAIL: outside [0.5, 2]; 2a stops
