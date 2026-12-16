@@ -65,3 +65,11 @@ would_change: an algebraic model using 1/l = 1/(kappa d1)+1/(kappa d2) with a st
 read_in_full counts the earlier pass (Xu & Xu, Labarre, Luchini) plus Rudy & Bushnell. Their text pages 67–87 were read; the figures were not.
 
 **Ratings by part:** wall part N1 (Galbraith, constants differ); two-surface distance N1 in form (Mellor–Yamada), different role; free-shear edge length N2; τ from the laminar forcing N2; cross-family scoring N2. The whole-rule rating is unchanged from the R61 AFTER rating (N2). There is no BEFORE rating to compare with.
+
+**Coordinator note (2026-12-16, after this report; not part of the verbatim report).** Sun 2023 was read in full: the CC-BY preprint v3, doi 10.20944/preprints202201.0240.v3, supplied by the owner to Drive. For plane Poiseuille flow it uses ℓ = κy(1 − y/2h)·[1 − e^(−y/A)]·[1 − e^(−(2h−y)/A)], with κ = 0.4 and A⁺ = 26 (eqs. 3–12). Since d₁ + d₂ = 2h in a channel, κy(1 − y/2h) = κd₁d₂/(d₁+d₂) exactly. So in a channel the Principle's harmonic two-surface length is already published, as the "parabolic" mixing length.
+- Sun credits it to Pomeau & Le Berre 2021 (EPJ Plus 136, 1114, plane Poiseuille).
+- He also traces it to Prandtl 1925 (pipe, ℓ ∝ [(a−r)(a+r)]^{6/7}) and to Schlichting & Gersten eq. 17.71 (Couette limits).
+- Sun applies van Driest damping from both walls as a product.
+- He tests channel flow only, with no τ factor, no free shear and no boundary layer.
+
+For walls the harmonic two-surface part therefore moves to N0–N1 in form. The parts still not found are: turbulent edges counted as surfaces, τ from the laminar forcing, (r/R)^q, and one constant set across families. Pomeau & Le Berre 2021 ("Turbulence in a wedge: the case of the mixing layer", Phys. Rev. Fluids 6, 074603) applies a geometric mixing length to a free mixing layer and must be checked before any novelty claim for the free-shear part. A prior-art AFTER re-check has been requested.
