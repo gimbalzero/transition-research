@@ -3,3 +3,4 @@ start state: step_sa_l2 from /home/user/transition-research/validation/turbmom_s
   it     0  dvel 1.630e-04  dturb 5.374e+03
   it   200  dvel 4.764e-03  dturb 1.000e+00
   it   400  dvel 6.112e-03  dturb 1.020e+00
+  it   600  dvel 9.252e-03  dturb 3.027e-01
