@@ -9284,3 +9284,21 @@ with this rule.
 The β_c = 6.2 and 0.15 of Bi eq. 17 are external constants calibrated within Bi's model (κ 0.45, α ≈ 0.9, his δ and β
 conventions, not verified here). The exposure list also gains `data/separation_bubble_coleman2018_budget` (63d32aa,
 check_caseC.log) and cleanslate `t12_synthetic_check.py`. Neither computes a length or an X.
+
+#### 7.8 T72′ run at 9728d3fc: stopped at P72c (`validation/turbmom_d72_t72.py`, `.log`)
+
+**P72c FAILS (reading B, as frozen).** On 13 of the 21 ZPG reference profiles X_in,72 ≠ X_in,P bit for bit, so the
+script stopped before any held-out station was evaluated. No Rkein or Coleman number was computed or seen.
+
+**Cause** (a diagnostic after the stop, labelled; ZPG data only). The measured τ⁺ = dU⁺/dy⁺ − uv⁺ exceeds 1 by
+round-off in the viscous sublayer:
+- DNS: up to 4e-6, at y⁺ 0–1.2;
+- LES: up to 1.65e-5, at y⁺ ≤ 6.2.
+
+So the τ̂ > 1 switch fires there. The resulting X_in differences are at most 2e-4 points. This is D66 X1's owed
+round-off case, realised on measured profiles. It is not an implementation error in the rule.
+
+The frozen rule says stop, fix and re-freeze. The fix is a decision for the coordinator; no change is made here.
+Options are:
+- a switch tolerance τ̂ > 1 + ε, with ε stated;
+- P72c read on a stated |ΔX| tolerance.
