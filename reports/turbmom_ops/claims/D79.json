@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D79",
  "coverage": {
   "status": "partial",
-  "missing": "E7 is a paper proof; P79a-c untested: K2 VOID at 6066ce6 (section 14); judge reports SOUND WITH LIMITS on 80a177e and 6f60925"
+  "missing": "CLOSED, K2 VOID (section 14): P79a-c never tested; only the exact algebra E1-E7, P7 stands; E7 is a paper proof; judge reports SOUND WITH LIMITS on 80a177e and 6f60925"
  },
  "claims": [
   {

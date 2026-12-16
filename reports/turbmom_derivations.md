@@ -11607,7 +11607,7 @@ No new claims and no widened scope. One line per required fix:
    on a relayed summary; "F2" → M2; §1's stale "pending" line fixed; E-c's 15-20% marked as a cited value.
 Minor (finding 7): the claims-file windows for Mmodal and Menergy are tightened to the logged ranges.
 
-## D79 (2026-12-16). Can every constant of the k-ω (1988) skeleton be fixed by a canonical limit instead of data (homogeneous shear from a constant-free closure, decay from a large-scale invariant, κ the one measured input)? Paper only. Status: K2 VOID (§14: the frozen damped Newton did not converge on any run; no B exists; not a pass, not a kill). JUDGED SOUND WITH LIMITS twice (`judge/D79_derivation.md`, `judge/D79_derivation_rev1.md`); revision 1 (§12) applies fixes 1-6, revision 2 (§13) closes the convergence and non-convergence forks; K2 (B) not run, waiting for the coordinator. Counts (§12): fitted 1 (σ*), measured 1 (κ), reference-flow 2, chosen 10 + skeleton; nothing derived; K1 carries no evidence. Earlier: READY FOR JUDGE, §0 frozen at f9f8110. Prior art BEFORE folded in (§11, N2). Helper session `claude/d79-canonical-limit-constants`; Charter 1 of `ideas/scout_2026-12-16.md`.
+## D79 (2026-12-16). Can every constant of the k-ω (1988) skeleton be fixed by a canonical limit instead of data (homogeneous shear from a constant-free closure, decay from a large-scale invariant, κ the one measured input)? Paper only. Status: CLOSED, K2 VOID (no B computed; not a negative on the physics, not evidence either way). Only claim: the exact canonical-state algebra E1-E7, P7 (§14). Earlier: K2 VOID (§14: the frozen damped Newton did not converge on any run; no B exists; not a pass, not a kill). JUDGED SOUND WITH LIMITS twice (`judge/D79_derivation.md`, `judge/D79_derivation_rev1.md`); revision 1 (§12) applies fixes 1-6, revision 2 (§13) closes the convergence and non-convergence forks; K2 (B) not run, waiting for the coordinator. Counts (§12): fitted 1 (σ*), measured 1 (κ), reference-flow 2, chosen 10 + skeleton; nothing derived; K1 carries no evidence. Earlier: READY FOR JUDGE, §0 frozen at f9f8110. Prior art BEFORE folded in (§11, N2). Helper session `claude/d79-canonical-limit-constants`; Charter 1 of `ideas/scout_2026-12-16.md`.
 
 ### 0. Freeze (committed before any constant is computed by this entry; nothing after this section may change it except as a marked, dated amendment)
 
@@ -11977,3 +11977,17 @@ run; no B was produced by the diagnosis).**
 construction (unknown ln k, with the wall value k = 0 replaced by its exact asymptote k ∝ y^m of E6 at y_a), or a
 pseudo-transient continuation. Either is a change of method after a VOID, so it must be frozen and judged before it
 runs.
+
+**Closure (2026-12-16T08:41Z, coordinator's decision): CLOSED, K2 VOID.** No amended solve will be run. Reasons:
+- the K2 method needed three freezes (§0, §12, §13), and lessons.md says to stop after two failed freezes in a row;
+- by the judge's ruling even a pass could not make D79 a zero-fitted or tier-0a candidate: σ\* is fitted and the
+  theory inputs are screen-grade.
+
+No B was computed. This is **not a negative on the physics and not evidence either way.**
+
+**The only claim that stands** is the exact canonical-state algebra of the k-ω (1988) skeleton: E1-E7 and P7.
+
+**What would reopen it:**
+- a derived source for σ\*;
+- converged, self-check-passing theory inputs for uniform shear, at a stationary state;
+- a solve in ln k, with the exact wall asymptote of E6, frozen and judged before it runs.
