@@ -79,9 +79,10 @@ scoreboard. A sketch number that is later quoted as a result is an integrity fai
 
 One row per line and per reference model, generated from verified logs by `tools/lines.py`:
 
-- benchmark score by the rule of the README bar (one frozen rule, one constant set, families weighted equally);
+- benchmark score by the rule of the README bar (one frozen rule, families weighted equally);
 - rows attempted and rows passed, so a young line is not mistaken for a failed one;
-- number of calibrated constants and of per-flow switches (the second must be zero);
+- number of fitted constants and of per-flow switches (both must be zero for a candidate, by the goal of
+  2026-12-16; a rule with fitted constants is shown as a reference and cannot win);
 - held-out result from the sealed set;
 - judged attempts and the current run of negatives.
 
@@ -90,7 +91,7 @@ Until it does, it stays in the sketch lane.
 Before that, and before any session is spent, a foundation passes the **standing screen** in [entry_exam.md](entry_exam.md) (adopted 2026-12-13): it returns its prediction for the Couette-over-channel normal-stress ratio at matched local state and the four stress ratios per flow, on paper or from a cheap script.
 
 **Winning.** The public rows rank the lines. A line is ahead only when it also holds on the sealed held-out set,
-which no line sees ([vault/README.md](vault/README.md)). Tuning toward the public rows is the main risk of a
+which no line sees ([vault/README.md](vault/README.md)), and uses no fitted constant ([goal.md](goal.md)). Tuning toward the public rows is the main risk of a
 competition; the held-out set, the constant count and the judge are the guards.
 
 ## Turnover

@@ -6,7 +6,8 @@ this file. Skills and agents are byte-identical across the two runtimes (see Run
 This repository holds two research projects. Work on the one your task names.
 
 1. **turbmom (active): one physical principle for turbulent momentum transport.** Predict how eddies carry momentum
-   from geometry, fluid properties and driving forces alone. The aim is one law, one constant set and one code path
+   from geometry, fluid properties and driving forces alone. The aim is one law, no fitted constants (owner decision 2026-12-16: every coefficient is derived or set dynamically
+   by the flow; see `goal.md`) and one code path
    for wall flows, jets, wakes and mixing layers, with no per-flow switches and no validity windows; a failing row is
    evidence of missing physics. Code: `src/turbmom/`. Results: `reports/turbmom_results/RNN.md`. The work is
    organised as several **research lines**, each on a different foundation, competing on one scoreboard and sharing
@@ -121,6 +122,10 @@ model family ([second_opinion.md](reports/turbmom_ops/second_opinion.md)).
 - Long runs resume from their own checkpoint (owner decision 2026-12-15): start and restart them with
   `tools/run_resumable.sh`, and only with a solver whose resume is shown bit-identical in a committed check
   ([orchestration.md](reports/turbmom_ops/orchestration.md#long-runs-resume-from-their-own-checkpoint-owner-decision-2026-12-15)).
+- No fitted constants (owner decision, 2026-12-16; full text in `reports/turbmom_ops/goal.md`). No number in a
+  candidate rule is set by matching data, even once on one reference flow: each is derived or computed from the flow's
+  own state. Rules that use fitted constants (the Principle, S-A, k-ω) are references on the scoreboard, labelled with
+  their count, and cannot reach tier 1.
 - Commit the rule, its constants and pass criteria before solving held-out cases. Negative results are reported as
   negative.
 - Defaults stay unchanged. New ingredients go behind options; parallel wall flows must stay bit-identical to the

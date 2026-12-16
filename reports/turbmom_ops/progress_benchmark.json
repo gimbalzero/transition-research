@@ -217,5 +217,8 @@
  "current_references": {
   "k-w 2006": "k-ω (2006)",
   "S-A": "Spalart–Allmaras"
+ },
+ "fitted_constants": {
+  "Principle": 5
  }
 }

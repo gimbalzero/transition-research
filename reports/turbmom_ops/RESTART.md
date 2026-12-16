@@ -1,5 +1,14 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+> **2026-12-16 03:45 UTC: goal changed by the owner to ZERO FITTED CONSTANTS** (goal.md, dated note; requirements R4).
+> - The Principle (κ, A, p, q, c fitted once each) and S-A/k-ω are now labelled references; the README bar shows
+>   0% for a constant-free rule (none scored yet) above the Principle's 32.6%.
+> - In flight: D77 (paper only; derive p, q, c, then κ and A; session …usnAcG, branch claude/d77-derive-constants);
+>   then judge DERIVATION. R116 (…r6gCQH) finishing; then AUDIT, replay, Codex second opinion via Slack. R114 A/A2.
+> - Closed today: D76 (APG outer length, negative: not separable from a constant factor); LRA-T benched (9.23
+>   UNSOUND). Novelty audit merged (Principle N2; (r/R)^q pending on three papers from the owner).
+> - Owed: strategy review (thirteenth) on the new goal; lines.json re-charter (stability line first).
+
 > **17:30 UTC update.** Result 113 verification PASS (confirming replay at 64c3597 OK, 904d94f). Benchmark v5:
 > the README bar now shows only the Result 113 reading (owner instruction 12:40 done): Principle 32.6% (20/26, 12/34,
 > 2/11, 0/5) beside k-ω 36.9% and S-A 32.7%. progress.py/planner.py/lines.py follow `current_reading`; scoreboard and
