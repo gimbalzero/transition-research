@@ -12181,7 +12181,7 @@ puts both rows inside ±3%.
   standard closures, and §1's limits and reading are marked as superseded.
 
 
-## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: §0 committed before any evaluation.
+## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written.
 
 ### §0. Idea, exact inputs, the one link, and kill test K1 (committed before evaluation)
 
@@ -12262,3 +12262,83 @@ They match 16/315, −26/315 and 10/315 to the six printed digits. Those fractio
 
 **Next.** The judge (DERIVATION) gets §0 and §1 before K2 is written. K2 needs a 2D-3C cross-plane solver that does
 not yet exist (duct.py has no secondary flow).
+
+### §2. Revision 1 (judge DERIVATION report 1, SOUND WITH LIMITS, `judge/D81_derivation.md`)
+
+No K1 number changes. This section corrects how §1 reads, and adds the exact tensor form the judge asked for
+before K2.
+
+**What K1 was worth (findings 1–2, accepted).**
+1. K1 was a weak screen. The signs tested by K1.1 and K1.3 follow from the second-order coefficients for any S t > 0,
+   so only K1.2 tested anything.
+2. Fitted QCR (c = 0.3) also passes all three criteria. K1 does not separate this relation from QCR or from
+   explicit-algebraic (EARSM) relations.
+3. The match depends on the station. DNS b33 − b22 (Re_τ 2000, read from the committed file) falls with height:
+
+   | y⁺ | 30 | 50 | 100 | 200 | 400 | 1000 |
+   |---|---|---|---|---|---|---|
+   | DNS b33 − b22 | 0.152 | 0.145 | 0.120 | 0.093 | 0.072 | 0.056 |
+
+   The relation gives a constant 0.163 throughout the log layer. K1.2 would fail above y⁺ ≈ 290.
+4. §1 caveat 4 is retracted. "1.5–1.7× harder than QCR" held at y⁺ 100 only, and the QCR-equivalent coefficient is not
+   unique: matching on b11 instead gives 0.23 (finding 6).
+5. §0's "commutator term" was the wrong name: in simple shear b33 comes from the S·S term alone.
+
+**Truncation named (fix 2).** The relation is the **b-series**: b = R/tr R − I/3 is expanded in t and cut at t².
+- The R-series alternative (truncate R, then normalise) gives b33 − b22 ≈ 0.137 instead of 0.163 (judge's hand
+  computation). It is a different rule, not a free option, and is not used.
+- Realizability: in simple shear the truncation keeps b22 ≥ −1/3 only for S t ≤ 2.010. K2 must say what the code
+  does past that limit, and report where the limit is reached.
+
+**Full tensor form (fix 1; exact input, `validation/turbmom_d81_rdt_tensor.py`, `.log`).**
+Isotropy leaves exactly one first-order and three second-order symmetric traceless tensors. Their coefficients come
+from a least-squares fit over 12 random traceless gradients:
+- three quadrature sizes agree to six digits;
+- the fit residual is 3·10⁻⁸, so the basis is complete;
+- RK4 of the exact equations at small t agrees with the series to O(t³), at two step counts;
+- the fitted form reproduces K1's simple-shear coefficients exactly.
+
+The result:
+
+  b = −(4/15) t S + t² [ −(4/21)(S·S − ⅓ tr(S·S) I) − (2/15)(S·W − W·S) + 0·(W·W − ⅓ tr(W·W) I) ] + O(t³),
+
+with t = 15/(4ω). The rational values are readings matched to six digits; the computed values are what is used. The
+rotation-only coefficient is zero, as it must be: rotation alone leaves isotropic turbulence isotropic in linear RDT.
+
+Substituting t gives the exact algebraic form
+
+  b = −(ν_t/k) S − (75/28)(S·S)*/ω² − (15/8)(S·W − W·S)/ω²,  ν_t = k/ω,
+
+where (·)* is the traceless part. This is an explicit algebraic stress form whose coefficients all come from RDT and
+the one chosen link.
+
+**Assumptions (fix 3, finding 4).**
+
+| # | assumption | status | expected failure |
+|---|---|---|---|
+| A1 | turbulence locally isotropic before distortion | chosen | near walls (two-component limit); any strongly anisotropic region |
+| A2 | rapid, inviscid, linear dynamics only: no slow pressure-strain, no viscous term | chosen | b11 3.4× small, b33 wrong sign (§1); wherever S/ω is small |
+| A3 | homogeneity applied locally in an inhomogeneous flow | chosen | near walls and at a free surface |
+| A4 | RDT time t = 15/(4ω), from matching the first-order term to ν_t = k/ω | chosen link (fixes Piquet's open time) | — |
+| A5 | b-series truncated at t² | chosen | above S t ≈ 2 it is unrealizable |
+| A6 | k and ω from the π-only closure (D80 class, α = ½, β* = β = 1/π², σ = σ* = 1, κ = 1/√(2π)) | its numbers are the Baumert source's; status below | as in facts 58–63 |
+
+**Status of the π-only closure's numbers (open, stated).** In the Baumert source the numbers α = ½, β = 1/π²,
+σ = 1 come from a stated model (eddy-pair statistics), not from data. They are not computed by our code on a
+canonical problem, so by the 2026-12-16 ruling they are "chosen", not "derived". No constants registry entry exists
+for this closure yet. Until one exists and labels each number, D81 may not say "no fitted number"; it may say "no
+number set from data". Writing the registry entry is part of K2's freeze.
+
+**Prior-art risk (finding 7, stated first for K2).** Spalart et al. (2014; prior-art report) find that EARSM, which
+has normal-stress differences, does not generate Couette rolls. The relation above is of EARSM form. "No rolls form"
+is therefore the expected failure, and K2 must freeze it as a kill outcome.
+
+**K2 may not be written until it freezes** (the judge's list, accepted as given):
+4. the spanwise-period selection: domain widths, initial or continuation path, and the rule among several steady
+   states;
+5. single predictions with uncertainty for the Couette and channel drag errors, with DNS spread and grid error kept
+   separate, plus whether rolls appear in the channel;
+6. baselines in the same 2D-3C solver on the same rows: Boussinesq π-only, a fitted QCR (c = 0.3) on the same
+   closure, and the textbook mixing length;
+7. a SEEN list: all target rows were seen in D80 and fact 62. K2 is falsifiable but not blind in data;
+8. a kill outcome for "no rolls form".
