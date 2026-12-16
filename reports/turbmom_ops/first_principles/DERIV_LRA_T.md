@@ -2878,3 +2878,6 @@ embedded LRA legs, on the a⁵ n48 state.
   - realisable and conservative (a⁷ C0, 2a E0): memory 2.6-5.6× too short;
   - conservative with LRA memory (a⁸): not realisable (R5 μ down to −4.7e-2 on n80);
   - realisable with LRA memory (2b): conservation loss not yet measured.
+- **Addendum (fp93i): R5 on the converged a⁵ n64 state** (claude/frozen-run-fine2 b44f8be, iteration 64, dr 9.1e-6):
+  μ = −1.89e-3 at φ = 0 and −4.35e-2 at φ = π/2. This matches the unconverged iteration-58 values to 3 digits. The n64
+  entry of 9.22.9 now rests on a converged state. Verdict unchanged.
