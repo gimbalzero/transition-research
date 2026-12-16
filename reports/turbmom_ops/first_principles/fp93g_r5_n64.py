@@ -43,7 +43,7 @@ def snap(job):
 
 if __name__ == "__main__":
     print(f"fp93g: R5 at the a5 n64 state (iteration 58, dr 6.83e-5, not converged), n {n}, Nt {Nt}")
-    with get_context("fork").Pool(4) as p:
+    with get_context("fork").Pool(2) as p:      # 2 workers: 4 ran out of memory (15 GB)
         res = p.map(snap, JOBS)
     for (j, ns), (m64, m128) in zip(JOBS, res):
         v = "INVALID" if min(m64, m128) < -1e-4 else ("PASS" if min(m64, m128) >= -1e-6 else "sampling-limited")
