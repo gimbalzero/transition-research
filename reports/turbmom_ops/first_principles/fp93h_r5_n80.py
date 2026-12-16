@@ -24,8 +24,14 @@ nu = nu_subgrid(g, production_total(g, r, Nt), 0.256); QQ = s1_quadrature(96, 8,
 JOBS = [(j, ns) for j in (0, Nt // 2) for ns in (2000,)]
 
 
+CK = os.path.join(HERE, "states_a6", "fp89_ckpt_a5n80_r5"); os.makedirs(CK, exist_ok=True)   # git-ignored; restart-safe
+
+
 def snap(job):
     j, ns = job; TAU = np.linspace(0, 40.0, ns + 1)
+    f = os.path.join(CK, f"r5_{j}_{ns}.npy")
+    if os.path.exists(f):
+        return list(np.load(f))
     _, _, rho = operator_memory(g, r, nu, QQ, j, Nt, gtab, S_GRID, TAU, subgrid_op_sbp4, galerkin=True, keep=range(ns + 1))
     th = np.pi * j / Nt; ops = Ops(g, th); S, Sl = sol_basis_smooth(ops, None, weighted=True)
     K = A6Modes(g, r, None).mode((np.cos(th), np.sin(th)))
@@ -38,12 +44,13 @@ def snap(job):
     for delta, M in ((0.25, 64), (0.125, 128)):
         G = OT.G((np.cos(th), np.sin(th)), K["P"], delta * np.arange(M))
         out.append(kernel_gram_min(G, K["R"], S, Sl, Wd))
+    np.save(f + ".tmp.npy", np.array(out)); os.replace(f + ".tmp.npy", f)
     return out
 
 
 if __name__ == "__main__":
     print(f"fp93h: R5 at the converged a5 n80 state (iteration 48, dr 8.44e-6), n {n}, Nt {Nt}")
-    with get_context("fork").Pool(2) as p:      # 2 workers (memory)
+    with get_context("fork").Pool(1) as p:      # 1 worker: the 2-worker run died with a container restart (memory)
         res = p.map(snap, JOBS)
     for (j, ns), (m64, m128) in zip(JOBS, res):
         v = "INVALID" if min(m64, m128) < -1e-4 else ("PASS" if min(m64, m128) >= -1e-6 else "sampling-limited")
