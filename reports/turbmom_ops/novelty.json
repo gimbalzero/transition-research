@@ -991,6 +991,22 @@
    "difference": "rewritten as a mixing length inside the Principle's harmonic, tau^p and damping form; total-stress-shape and Zagarola-Smits premises as closures without fitted beta functions not found (N2 for those parts)",
    "report": "reports/turbmom_ops/prior_art_reports/apg_outer_length_before.md",
    "second_check": null
+  },
+  {
+   "item": "Principle (after Sun 2023 re-check)",
+   "kind": "result",
+   "title": "Principle mixing length: harmonic two-surface distance with turbulent edges as surfaces, laminar-forcing tau^p, (r/R)^q, one constant set",
+   "stage": "after",
+   "date": "2026-12-16",
+   "commit": "2d8033a",
+   "rating": "N2",
+   "confidence": "medium",
+   "depth": "standard",
+   "read_in_full": 3,
+   "nearest": "Sun 2023 (kappa*y*(1-y/2h), two-wall van Driest, channel) from the Pomeau & Le Berre 2021 Dirichlet kernel; free shear: Rudy & Bushnell 1973 (constant l/delta)",
+   "difference": "turbulent edges used as surfaces in the harmonic length, laminar-forcing tau^p, (r/R)^q, one constant set across walls, BLs and free shear; not found. Wall harmonic form itself is N0 in form (Sun 2023)",
+   "report": "reports/turbmom_ops/prior_art_reports/principle_after_sun_recheck.md",
+   "second_check": null
   }
  ],
  "owed": [
