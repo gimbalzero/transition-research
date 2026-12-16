@@ -210,3 +210,9 @@ is used.
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
 | 93 | (rev 3) For the current Principle, on the APG profiles tested (Rkein as a SEEN diagnostic; Coleman Case B held out), the middle/outer frozen-stress ΔU (reading B, δ₉₉ edge) falls below the Re_τ-matched ZPG reference (H1: R1 outer length too long, or R4 frozen stress the wrong outer reference; not separable) rather than matching it (N0) or exceeding it (H2) | D73 §2 (E1: exact linear region split of ΔU), §10–§11 | Phase B (D73 §12, 71846e00; AUDIT UPHELD WITH LIMITS): H1 at 4/4 resolved β ≥ 1 Case B stations, blind in Q; −2.5 and −4.0 edge-fragile; 2% two-grid rule not shown at −4.0/−3.5; no baseline. Phase A (Rkein, Bobke) is a SEEN diagnostic, not evidence | not general to APG profiles; one developing layer; R1/R4 not separable; W's sign does not follow from Q (Bobke: M+O excess negative, W_P negative) | H1 SUPPORTED on Coleman Case B (D73 §12; 4/4 resolved β ≥ 1 stations, margins +1.1 to +11.1 U⁺; sign-class assumption test, one layer, station selection not blind, edge difference not covered by b; x/Y −4.0 least secure); R1/R4 unseparated |
+
+### D74
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 94 | The Principle's middle/outer frozen-stress excess (D73 H1) is a local-length error (R1: an oracle outer length fixed in η at x₀ makes the march track the LES), not a non-local outer-stress effect (R4: the oracle march drifts too) | D74 §3 | plan (oracle march on Coleman A and C, 4 cells), not run | march lengths 2.5–7 δ may be too short to decide; the oracle's η-shape is held fixed from x₀ | open (plan) |

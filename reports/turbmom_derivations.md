@@ -9963,3 +9963,103 @@ sign-class assumption test of ledger #93 on one developing layer, and it is blin
 - **That the excess is specific to the Principle.** No baseline model was evaluated on Case B.
 - **That the two-dataset u_match rule was judged before the run.**
 - **Any evidence for a law.**
+
+## D74 (2026-12-16). Separating R1 (outer length too long) from R4 (frozen stress the wrong outer reference) with marches, and a baseline outer length on the same stations. Paper first. Status: PLAN, for the judge (DERIVATION). Nothing run. Research session `claude/principle-jets-derivation`.
+
+### 1. Question
+
+D73 Phase B found H1 on Coleman Case B: the Principle's middle/outer frozen-stress ΔU falls below the ZPG reference
+(blind in Q; limits in D73 §12). Two readings remain:
+- **R1:** the outer length is too long. A shorter local length would carry the measured outer stress at the measured
+  gradient, and the outer layer is locally in equilibrium with that shorter length.
+- **R4:** frozen stress is the wrong outer reference. Under APG the outer stress is not set by the local mean shear
+  through any local length, because advection carries it. A march's outer layer therefore does not follow a
+  frozen-stress estimate, whatever the length.
+
+Both give the same frozen-stress Q (D73 §7). Only a march separates them.
+
+### 2. Exact facts used
+
+- **F1 (D71).** The scorecard Principle (closure "principle") is algebraic: a march holds its own local equilibrium on
+  the marched u at every step. Given the length field, a march is the momentum equation alone.
+- **The march's stress** is its own balance stress. Where the marched u equals the measured u and the measured state
+  satisfies the thin-layer momentum balance, the two stresses coincide.
+  - cleanslate t12 found that the thin-layer balance FAILS on 55 upstream Case B stations (screen-grade; declared).
+    That is one reason Case B is not used for the marches.
+- **The oracle length** (§3) changes the length only for y⁺ > 100. So the inner layer, and with it D72's question, is
+  left as the Principle has it.
+
+### 3. The march test (oracle against the Principle)
+
+**Oracle length** (a new option of `sigma.march`, default off, written only after the judge):
+- for y⁺ > 100: l_or(y, x) = r(η)·l_P(y, x);
+- r(η) = ℓ_t,LES(η)/l_P,LES(η) on the measured state at the start x₀ (ℓ_t = √(−uv)/(dU/dy), and l_P the Principle's
+  length on that state), smoothed by a running median over 5 points;
+- r = 1 for y⁺ ≤ 100;
+- r is held fixed in η along the march.
+
+**Logic of the test:**
+- **Under R1** the outer length is a local equilibrium property, and only its size is wrong. A march with the oracle
+  length tracks the LES outer layer, while the Principle's own march drifts from it.
+- **Under R4** even the oracle march drifts: the outer stress at downstream stations is not fixed by any local length
+  chosen at x₀.
+
+**Marches** (construction M of D70 T2′: u from the measured profile clipped to Ũ_e; the Principle from its own
+equilibrium, F1; U_e(x) = Ũ_e(x); Principle dx_frac 0.02):
+- the **Principle** (default), the **oracle** (above), and the **baselines** "esc" (Escudier 0.09 δ₉₉) and "cs"
+  (Cebeci–Smith outer ν_t), both existing `outer84` options with literature constants and the Principle's inner branch;
+- from x₀ to x_end = −2.0 on **Coleman Case A**: x₀ = −4.0, −3.5 and −3.0;
+- from x₀ = −4.0 to x_end = −3.0 on **Coleman Case C**;
+- 4 cells.
+
+**Quantity at x_end**, in the LES wall units at x_end (reading B; δ₉₉ edge as D73 §10):
+- E_m = ∫_{M+O} (S_m⁺ − S_LES⁺) dy⁺ for model m, minus the same quantity from the ZPG march reference.
+- The ZPG reference: Principle 6 δ marches from the Schlatter–Örlü DNS at Re_θ 1000 and 1410, compared with the DNS
+  profile nearest the end Re_θ; linear in ln Re_τ.
+
+**Band:** b = u_num (dx/2 and 2n; a bound) + u_stat (the neighbouring end columns ±0.05) + u_ref (the two ZPG pairs'
+difference) + u_edge (δ₉₉ ±1%, a declared convention).
+- Every term is printed. A cell is UNRESOLVED if u_num > 2% of C_f.
+
+**Predictions per cell** (frozen at the next revision, with numbers, after the judge):
+- **R1:** |E_or| ≤ b and |E_P| > b.
+- **R4:** |E_or| > b and the sign of E_or equals the sign of E_P.
+- **Undecided:** |E_P| ≤ b (the march too short to show a drift), or any other combination.
+
+**Set rule:** a rival is supported at 3 or more of the 4 cells, with at least 3 decided. Otherwise NO VERDICT.
+
+**March length:** Case A from −4.0 to −2.0 is about 7 δ; −3.0 to −2.0 about 3.5 δ. Case C from −4.0 to −3.0 is about
+2.5 δ. An outer adjustment over 3–7 δ may be too small to see. That is the "undecided" branch, and a likely outcome.
+
+### 4. Baseline frozen-stress Q (report only; the coordinator's request, judge audit finding 6)
+
+On the D73 Phase B stations (Case B x/Y −4.0, −3.5, −3.0, −2.5; SEEN since Phase B), compute D73's Q with the length
+replaced by:
+- the "esc" outer form;
+- the "cs" outer form, as a length.
+
+Each uses its own ZPG reference built the same way. This shows whether the middle/outer excess is specific to the
+Principle's outer length (D73 audit). It is a **report-only diagnostic** on seen data, with no verdict.
+
+### 5. Data and exposure (held out for §3)
+
+- **Coleman Case A:**
+  - T72′ printed inner proxies and whole-layer W at x/Y −3.0, −2.5, −2.0 (W_P −1.9, −0.8, +1.8).
+  - The layout print gave A's surface layout.
+  - Wildcard sketches used A's bubble region.
+  - No march, no region ΔU and no M+O quantity has been computed on Case A.
+- **Coleman Case C:**
+  - T2′ R4 marched C from −4.0 to −1.636 (only the end C_f was printed; a degenerate cell).
+  - T72′ printed W at −3.5 and −3.0.
+  - No M+O quantity has been computed on C.
+- The E_m quantities are therefore blind. The end-station W values are seen and declared.
+
+### 6. Assumptions
+
+| Item | Kind | Expected failure |
+|---|---|---|
+| r(η) at x₀ is the right outer length shape along the march (oracle) | test design | rapidly changing β (Case C) |
+| The ZPG march reference removes the Principle's ZPG-level outer error | estimator | Re drift (u_ref) |
+| Coleman A and C attached upstream layers satisfy the thin-layer approximation | closure | as t12 found for Case B; to be checked per start |
+
+No rule is changed; the oracle and the baselines are options, off by default. Ledger #94 (R1 against R4) is planned.
