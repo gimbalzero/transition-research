@@ -116,13 +116,21 @@ def H(a, b):
 def length(dw, tauhat, dwplus, bm, bp, rw=1.0, rb=1.0, const=None, pplus=None, outer=None):
     """l = D kappa min(d_w tau^p rw^q, H(b-, b+) rb^q).  dw = inf where no wall owns the point
     (then D = 1 and the first argument is absent).  rw = r/r_w, rb = r/r_b (1 for planar).
-    outer (Result 82 option): replaces H(b-, b+) by the given length / kappa (None: unchanged)."""
+    outer (Result 82 option): replaces H(b-, b+) by the given length / kappa (None: unchanged).
+    Test-ladder baselines (validation/turbmom_ladder.py; const keys, absent = unchanged):
+      const["damp"] = False   no wall damping (D = 1);
+      const["outer_fac"] = f  the outer (edge) argument multiplied by f.
+    With p = q = 0 and damp False this is the 'bare' length kappa min(d_w, H(b-, b+))."""
     k = {**CONST, **(const or {})}
     dw = np.asarray(dw, float)
     t = np.maximum(np.asarray(tauhat, float), 1e-30)
     wall = np.isfinite(dw)
     first = np.where(wall, np.where(wall, dw, 0.0) * t ** k["p"] * np.asarray(rw) ** k["q"], INF)
     second = (H(bm, bp) if outer is None else np.asarray(outer, float)) * np.asarray(rb) ** k["q"]
+    if k.get("outer_fac") is not None:                           # ladder baseline 'fixed factor' (absent = unchanged)
+        second = second * float(k["outer_fac"])
+    if k.get("damp", True) is False:                             # ladder baseline 'bare' (absent = unchanged)
+        return k["kappa"] * np.minimum(first, second)
     A = k["A"]
     if k.get("Bp_adv") and pplus is not None:
         # Result 73 (option, off by default): adverse-gradient thinning of the viscous layer, Kays & Crawford
