@@ -943,6 +943,22 @@
    "difference": "Z sets the inner-length target with the sign of raising early-ramp C_f; the JK, Shang-Hankey and SST lags act the other way, and beta-bar is a correlation, not a closure",
    "report": "reports/turbmom_ops/prior_art_reports/d70_history_lag_jk_before.md",
    "second_check": null
+  },
+  {
+   "item": "D72 APG inner length",
+   "kind": "idea",
+   "title": "Square-root total-stress factor on the Principle inner length below 0.15 delta99, frozen into the harmonic edge cap, no new constant",
+   "stage": "before",
+   "date": "2026-12-16",
+   "commit": "22aedab",
+   "rating": "N1",
+   "confidence": "medium",
+   "depth": "shallow",
+   "read_in_full": 0,
+   "nearest": "Bi 2026 (arXiv:2604.26225): l = kappa*y*sqrt(1+alpha p+ y+) held to y_log = 0.15 delta (beta-dependent), continuity-matched to the outer length, exact ZPG reduction; premise as in Galbraith, Sjolander & Head 1977",
+   "difference": "fixed 0.15 delta99 cut-off with F frozen and passed into the harmonic edge cap; alpha = 1 from the model's own balance; max(.,1) bit-identity; blind test on Rkein/Coleman; rearrangements, not a new mechanism",
+   "report": "reports/turbmom_ops/prior_art_reports/d72_apg_inner_length_before.md",
+   "second_check": null
   }
  ],
  "owed": [

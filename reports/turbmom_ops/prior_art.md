@@ -541,3 +541,11 @@ confidence). The sign-matched variant is N2 (β̄ of Vinuesa 2017 is a correlati
 constant only for x 500–2300 (b1), x ≳ 1000 (b2), and about 6.5 δ99 to forget the initial development: published
 support for rival Z0 (early-ramp LES out of equilibrium). Coleman, Rumsey & Spalart 2018 §4: eight RANS models give
 C_f low ahead of APG separation and in their low-Re ZPG entry.
+
+### D72 APG inner length (BEFORE, 22aedab, 2026-12-16)
+Report: [d72_apg_inner_length_before.md](prior_art_reports/d72_apg_inner_length_before.md). **N1**, medium confidence,
+shallow: Bi 2026 (arXiv:2604.26225) already uses ℓ_m = κy√τ⁺ with τ⁺ ≈ 1 + αp⁺y⁺ held to the log region, with exact ZPG
+reduction; the premise is Galbraith, Sjolander & Head 1977. D72 differs in a fixed 0.15 δ99 cut-off (Bi's shrinks as
+0.15β_c/β at large β), α = 1 from the model's own balance, and the freeze into the harmonic edge cap (N2 for that
+combination). Known failure that bears on A72.2: the log-region extent shrinks as the APG grows (Huang & Bradshaw 1995,
+Knopp et al. 2021, Bi eq. 17). No published test of such a length on Rkein 2023 or Coleman 2018 was found.
