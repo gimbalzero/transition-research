@@ -578,3 +578,14 @@ mixing-layer paper (PRF 2021) uses a nonlocal free-space vorticity kernel with n
 solve a PDE for the length with solid boundaries only and re-tune constants between channel and pipe. Turbulent edges
 as surfaces (N3, low-medium), (r/R)^q (N3, low), laminar-forcing tau^p (N2) and one constant set across families (N2)
 were not found. Whole rule unchanged at N2.
+
+**Principle, component novelty audit (AFTER, 2026-12-16, N2, medium, deep;
+[report](prior_art_reports/novelty_audit_principle.md)).** Audited against the code, not the one-line statement. In
+channels and pipes the scored length is kappa D y tau^p (r/R)^q; the two-wall harmonic distance is not used there (the
+Sun 2023 precedent bears on the harmonic form only). Published: the harmonic two-surface length (Lenderink & Holtslag
+2004, eqs. 6-8; Sun 2023), the BL edge as a surface (Lenderink & Holtslag 2004 capping inversion, N1), sqrt(tau) in the
+damping (Rotta via Julien, Kays & Moffat 1969, N0), the stress-ratio power on the length (Galbraith 1977; Xu & Xu 2026,
+N1), the edge as a multiple of a velocity-level width (Rudy & Bushnell 1973, N1) and an inner length capped by an outer
+one (N1). Not found: free-shear edges as harmonic surfaces with the wall kappa (N3, unconfirmed, needs a second model
+family) and one algebraic constant set across walls, BLs and free shear (N2). The (r/R)^q factor is PENDING on three
+papers requested from the owner.

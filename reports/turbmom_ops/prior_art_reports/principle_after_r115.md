@@ -73,3 +73,5 @@ read_in_full counts the earlier pass (Xu & Xu, Labarre, Luchini) plus Rudy & Bus
 - He tests channel flow only, with no τ factor, no free shear and no boundary layer.
 
 For walls the harmonic two-surface part therefore moves to N0–N1 in form. The parts still not found are: turbulent edges counted as surfaces, τ from the laminar forcing, (r/R)^q, and one constant set across families. Pomeau & Le Berre 2021 ("Turbulence in a wedge: the case of the mixing layer", Phys. Rev. Fluids 6, 074603) applies a geometric mixing length to a free mixing layer and must be checked before any novelty claim for the free-shear part. A prior-art AFTER re-check has been requested.
+
+**Correction (2026-12-16).** The component audit ([novelty_audit_principle.md](novelty_audit_principle.md)) found that the scored channel and pipe rows do not use the two-wall harmonic distance; they use kappa D y tau^p (r/R)^q. The note above, that the Principle's channel length "is already published" as Sun's parabola, applies to the harmonic form only, not to the channel row.

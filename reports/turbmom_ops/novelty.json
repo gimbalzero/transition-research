@@ -1007,6 +1007,22 @@
    "difference": "turbulent edges used as surfaces in the harmonic length, laminar-forcing tau^p, (r/R)^q, one constant set across walls, BLs and free shear; not found. Wall harmonic form itself is N0 in form (Sun 2023)",
    "report": "reports/turbmom_ops/prior_art_reports/principle_after_sun_recheck.md",
    "second_check": null
+  },
+  {
+   "item": "Principle (component novelty audit)",
+   "kind": "result",
+   "title": "Principle as implemented: component-by-component novelty audit with direct citations",
+   "stage": "after",
+   "date": "2026-12-16",
+   "commit": "4541fea",
+   "rating": "N2",
+   "confidence": "medium",
+   "depth": "deep",
+   "read_in_full": 10,
+   "nearest": "Lenderink & Holtslag 2004 (harmonic surface-inversion length, same kappa); Julien, Kays & Moffat 1969 (Rotta sqrt(tau) damping); Galbraith 1977 / Xu & Xu 2026 (stress-ratio power); Rudy & Bushnell 1973 and Launder et al. 1973 (free-shear l constant across layer, switched constants)",
+   "difference": "free-shear edges as harmonic surfaces with the wall kappa (N3, unconfirmed) and one algebraic constant set across walls, BLs and free shear (N2); (r/R)^q PENDING on Patel 1973, Boersma & Breugem 2011, Cebeci 1970",
+   "report": "reports/turbmom_ops/prior_art_reports/novelty_audit_principle.md",
+   "second_check": null
   }
  ],
  "owed": [

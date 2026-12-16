@@ -104,7 +104,7 @@ Two corrections to earlier reports:
 |---|---|---|---|
 | Patel, V. C. (1973). A unified view of the law of the wall using mixing-length theory. Aeronaut. Q. 24(1), 55–70 | Cambridge Core (Aeronautical Quarterly); DOI not shown on the listing | Claims "a truly universal distribution of mixing length" that includes transverse curvature; it may contain a radius-ratio factor | Row 7, **PENDING** |
 | Boersma, B. J. & Breugem, W.-P. (2011). Numerical simulation of turbulent flow in concentric annuli. Flow Turb. Combust. 86, 113–127 | 10.1007/s10494-010-9295-y | Eddy viscosity α√τ_i (r − R_i), equivalent to a √(r/R_i) factor outside a convex wall | Row 7, **PENDING** |
-| Cebeci, T. (1970). Laminar and turbulent incompressible boundary layers on slender bodies of revolution in axial flow. J. Basic Eng. 92, 545 | 10.1115/1.3425066 (unverified) | The transverse-curvature mixing length (r₀ ln(r/r₀) family) | Row 7, **PENDING** |
+| Cebeci, T. (1970). Laminar and turbulent incompressible boundary layers on slender bodies of revolution in axial flow. J. Basic Eng. 92, 545 | 10.1115/1.3425060 (Crossref-verified by coordinator 2026-12-16) | The transverse-curvature mixing length (r₀ ln(r/r₀) family) | Row 7, **PENDING** |
 | Galbraith, Sjolander & Head (1977). Aeronaut. Q. 28(2), 97–110 | 10.1017/S0001925900008003 | Primary for √(τ/τ_w) on the length and for their damping variable | Row 5 (not blocking; would refine N1 toward N0 for p = ½) |
 | Patankar & Spalding (1967). IJHMT 10, 1389; Rotta (1964/66) DLR-FB 64-65 | 10.1016/0017-9310(67)90029-X | Priority for the local-stress damping | Row 4 (not blocking) |
 | Glushko, G. S. (1965). Izv. AN SSSR Mekh. no. 4, 13–23 | — | Original L(y/δ) and its δ definition | Rows 2a, 3 (not blocking) |
