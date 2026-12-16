@@ -9242,3 +9242,45 @@ is a declared limit.
 
 **Script:** `validation/turbmom_d72_t72.py`, written only after the judge passes this revision. Ledger #92 is restated
 with this rule.
+
+#### 7.6 Clarifications before the run (judge DERIVATION report 2 SOUND WITH LIMITS, `judge/D72_derivation_rev1.md`; coordinator). No rule, threshold or prediction is changed, except the disclosed band clarification.
+
+- **P72c, reading B.** On every ZPG reference profile, X_in,72 = X_in,P bit for bit. It fails if a ZPG profile has
+  τ⁺ > 1 anywhere at y ≤ y_s. Failure means stop, fix and re-freeze.
+- **u_num, band clarification (disclosed).**
+  - u_num(q) = |X_q(full profile) − X_q(2:1 subsample)| in points, for q = P, 72, ref. The subsample keeps the even
+    indices after the wall point is prepended.
+  - The bands become:
+    - P72a: X_in,P − X_ref < −(5 + √(u_num,P² + u_num,ref² + u_ref²));
+    - P72b: |X_in,72 − X_ref| ≤ 5 + √(u_num,72² + u_num,ref² + u_ref²).
+  - Rev 1 used a linear sum, and left u_num of X_ref out.
+  - The UNRESOLVED gate (u_num,P or u_num,72 > 2) is unchanged.
+- **Closure rows added (judge findings 1 and 2):**
+
+| Item | Kind | Justification | Expected failure |
+|---|---|---|---|
+| The τ̂ = 1 switch: the √τ̂ branch acts only where τ̂ > 1. As τ̂ → 1⁺ below y_s, l jumps by 1/(1 − y/Y) (up to 1.155 at y_s). A72.1 is applied only where τ̂ > 1; ZPG keeps ℓ_U = κyD(1 − η) | closure (needed for C3's bit-identity) | none physical; it is the price of exact ZPG and parallel reduction | profiles with τ̂ near 1 in the inner layer (weak APG): part of X_in,72 there comes from dropping H, not from √τ̂ (on Rkein at y⁺ = 100, 1 − η is 0.88–0.93) |
+| The jump at y_s: ℓ_U steps down by √τ̂(y_s)/(1 − η_s) (about 2 to 2.5, by the judge's estimate, not vanishing at high Re) | closure (consequence of A72.1 + A72.3) | none: no cited data show such a step | any quantity sensitive to the layer near y_s; a solver step |
+
+- **Couette caveat (judge finding 6).** "Internal flows have F = 1 because τ̂ ≤ 1" is withdrawn for Couette–Poiseuille.
+  There τ̂ > 1, and y_s needs δ and β, which are undefined. The rule does not apply to internal flows with τ̂ > 1, which
+  limits the one-code-path claim.
+- **Proxy difference, declared (judge finding 4).** The x600 premise uses U_e⁺ = U(δ₉₉)/u_τ and no wall point. T72′
+  uses the dataset U_e (vorticity-based for Rkein and Coleman) and prepends a wall point, as frozen in §7.3.
+- **Report-only baseline (judge finding 7).** The Kays–Crawford p⁺ damping (A_eff = A/(1 + 20.59 p⁺), the x600
+  script's F1 form) is computed on the same proxy at every station. It is reported, not judged.
+
+#### 7.7 What T72′ may not claim
+
+- a derived law (the form is published: Galbraith 1977, Bi 2026);
+- that √τ̂ alone causes any pass (the τ̂ = 1 switch drops H);
+- any test of the Bi cut-off, the jump or A72.3 on Rkein (y_s⁺ ≥ 111 > 100 at all 11 stations, so only Coleman
+  stations can reach them);
+- superiority over a standard p⁺ damping correction (Kays–Crawford is report-only);
+- a continuous or physically realisable ℓ_U;
+- applicability to internal flows with τ̂ > 1;
+- any solver C_f result.
+
+The β_c = 6.2 and 0.15 of Bi eq. 17 are external constants calibrated within Bi's model (κ 0.45, α ≈ 0.9, his δ and β
+conventions, not verified here). The exposure list also gains `data/separation_bubble_coleman2018_budget` (63d32aa,
+check_caseC.log) and cleanslate `t12_synthetic_check.py`. Neither computes a length or an X.
