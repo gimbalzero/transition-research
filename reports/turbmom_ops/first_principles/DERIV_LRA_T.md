@@ -2881,3 +2881,74 @@ embedded LRA legs, on the a⁵ n48 state.
 - **Addendum (fp93i): R5 on the converged a⁵ n64 state** (claude/frozen-run-fine2 b44f8be, iteration 64, dr 9.1e-6):
   μ = −1.89e-3 at φ = 0 and −4.35e-2 at φ = π/2. This matches the unconverged iteration-58 values to 3 digits. The n64
   entry of 9.22.9 now rests on a converged state. Verdict unchanged.
+
+#### 9.23.10 Variant 2b, the LRA-memory embedding (paper; DRAFT 02:16 UTC; nothing run, nothing frozen; the judge is ruling on 9.23)
+**Idea.** Keep the 2a machinery: an augmented linear Gaussian Markov k-system, realisable by construction (9.23.1). But
+give its damping channel the **LRA response's own damping**, the S1 slow pressure at displaced labels, instead of the
+triad damping. The u-response is then the LRA response (to the accuracy of the embedding). The legs carry the long LRA
+memory that C0 and E0 showed the triad damping cannot give.
+
+**Equations (code notation; frame |k| = 1; table angle j; reduced basis).**
+- **LRA response, as in opmem (a⁵):** dG/dτ = (B̂0 + Ŝ1(τ)) G, with
+  - B̂0 = Sl(Aadv + G7)S;
+  - Ŝ1(τ) = Sl[Σ_i G_{q_i}(τ) SA_i + U′ H_{q_i}(τ) SB_i]S;
+  - G_q = ∫m and H_q = ∫τ′m at the S1 nodes (A10, "S1 from m", declared).
+- **Embedded form.** To second order in the background (A1, the same order as S1 itself), the time-local generator Ŝ1(τ)
+  and a convolution with kernel K̂(s) = dŜ1/ds give the same response:
+  - G(τ) ≈ e^{B̂0 τ} + ∫_0^τ ∫_0^{τ′} e^{B̂0(τ−τ′)} K̂(s) G(τ′ − s) ds dτ′;
+  - K̂(s) = Sl[Σ_i m_{q_i}(|q_i| s) SA_i + U′ s m_{q_i}(|q_i| s) SB_i]S, where m_q is read from the memory table.
+  - This TCL-to-convolution step is a new assumption, **A14** (below). It is measured by the response it gives against
+    opmem's response.
+- **Stages.** Fit K̂(s) ≈ Σ_i Ĉ_i φ_{a_i}(s) (linear least squares; dictionary of fp94 shapes), and the triad noise
+  kernel N̂(τ) ≈ Σ_l N̂_l c_{b_l}(τ) with N̂_l ⪰ 0, exactly as 2a (9.23.2).
+- **One-time equation.** The stationary Lyapunov equation of the augmented k-system; R_k = Π_u 𝒳 Π_uᵀ ≥ 0. The legs of
+  the other members are the augmented u-response and u-correlation (PSD kernels), read at |m|τ.
+
+**Exact consequences.**
+- R2 and R5 hold by construction (9.23.1).
+- The noise into k is the triad noise with shared legs.
+- The damping of k is the S1 channel. **Per-triad energy conservation is therefore not exact.** Each member's damping
+  pairs with the S1 kernel, while the conservation identity needs the triad damping (9.18 answers item 3).
+
+**Ledger for 2b.**
+- Kept: A1, A7, A7′, W, the Galerkin L, and A10 (S1 from m).
+- New:
+  - **A11** (finite embedding) and **A12** (PSD floor of the noise kernel), as 2a;
+  - **A14 [CLOSURE]:** TCL S1(τ) replaced by the convolution kernel dS1/ds. Exact to O(background²). Measured by
+    the embedded response against opmem's response: relative W-Frobenius over the τ nodes, ≤ 10%;
+  - **A15 [CLOSURE, the trilemma side 2b takes]:** the damping is the S1 channel, not the triad. Its size is the
+    conservation mismatch (E0b).
+- Removed: A2′ (the legs are process correlations, not FDT), A13, and the cross form.
+- Constants: none new.
+
+**The decisive first check, E0b (to be committed before its run; minutes; a⁵ n48 state; sketch).** Per angle φ = 0
+and π/2:
+- the energy rate of the S1-channel damping, D_S1 = ∫ K̂_full(s) Q_k(s)† ds, with K̂_full the kernel in full nodal form
+  and Q_k from the a⁸ LRA legs at the a⁵ state;
+- against the triad damping D_tr = Σ_t Γ_t Q_k(t)†, the same legs and the same τ nodes (fp93d machinery).
+
+Quantity: r_b = tr W(D_S1 + D_S1†) / tr W(D_tr + D_tr†).
+- |r_b − 1| ≤ 0.10 at both angles: 2b is conservative to 10% in the energy budget, and proceeds to A14 and E1.
+- Outside [0.5, 2] at any angle: 2b stops.
+- Otherwise: the coordinator decides.
+
+Information: the T/noise this mismatch would imply at the a⁵ state.
+
+**D10 (operator S1), proposed resolutions for when it is needed** (2b keeps A10 for its first build, so D10 is not on
+2b's critical path):
+1. Frame: the label-frame leg G_L, as opmem's m and fp81. S1 is a Lagrangian object (8.5), and the scalar case then
+   reproduces opmem exactly.
+2. Correlation: C_q(τ) = [(∫_0^τ G_{L,q}) R_q]ᵀ, the transpose fixed so that G_L = m P gives opmem's (∫m) R_qᵀ to
+   1e-12 (check).
+3. Shear weight: τ′ inside the operator integral, [(∫_0^τ τ′ G_{L,q}) R_q]ᵀ with the 2 → 1 row shift, which reduces to
+   opmem's H term.
+4. Legs at S1 nodes: OpTables interpolation in angle, zero beyond TMAX5 (as the a⁸ triad), with the tail share
+   reported.
+5. Self-consistency: lagged by one outer iteration, as a⁵ lags m.
+6. Numerics: S1(τ) on NSTEP5 500 and interpolated, with the 1% check against 1000.
+7. Gate metric: ∫m, as 9.22 gate S.
+
+**Plan (proposal; nothing before the judge rules on 9.23).**
+1. Judge on 9.23 (running).
+2. E0b.
+3. If it passes: A14 measured, then E1, code, E2-E5, and a 9.20-form prediction entry, with its own judge.
