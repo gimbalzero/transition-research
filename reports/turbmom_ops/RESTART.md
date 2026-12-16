@@ -1,5 +1,11 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+**2026-12-16 03:55 UTC: judge audit of the new instruments** ([report](judge/error_size_and_registry_audit.md)): error-size
+score UPHELD WITH LIMITS (no ranking by median; rows without a value bias it; wall and boundary-layer bands are
+tolerances); constants registry NOT UPHELD as described (scope, value matching, formal derived check, structural
+choices missing). Nine required fixes; both go back to the judge before any use. D77 reported negative for all five
+constants (1c4e53eb), with the judge in DERIVATION mode.
+
 **2026-12-16 04:20 UTC: test avenue for the zero-fitted-constants goal built (24a94e0 and the next commit).**
 Constants registry (`tools/constants.py`, `constants/principle.json`, `constants.md`; the Principle counts 6 fitted,
 3 chosen); goal tiers 0a and 0b; the test ladder and the helper-session organisation in `lines.md`; lines

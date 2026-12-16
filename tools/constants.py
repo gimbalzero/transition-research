@@ -109,7 +109,9 @@ def render(regs):
          "structural choice it uses, with its class. A rule is constant-free when the fitted count is zero. The "
          "measured count (universal inputs taken from experiment) and the chosen count (conventions and "
          "structural choices that no derivation produced) are shown beside it; the top goal needs all three to be "
-         "zero. The check fails when a number in the rule's code is missing from its list.",
+         "zero. Limits (judge audit of 2026-12-16, [report](judge/error_size_and_registry_audit.md)), being fixed: "
+         "the check scans only the functions listed in each registry, matches numbers by value and not by "
+         "place, and checks a derived entry for form only; the chosen count is a lower bound.",
          "",
          "| Rule | Fitted | Measured | Chosen | Derived | Exact | Numerical | Constant-free |",
          "|---|---|---|---|---|---|---|---|"]

@@ -21,8 +21,10 @@ when (a) the condition that fixes it was committed before its value was known (t
 the check verifies their order), (b) the judge has passed the derivation, and (c) it has predicted something on a flow
 it was not conditioned on. A condition picked afterwards because it lands on a fitted value is a fit. Every rule
 carries a registry of every number and choice it uses, each labelled exact, derived, measured, fitted, chosen or
-numerical ([constants.md](constants.md), `tools/constants.py`); the repository check fails when a number in the rule's
-code is missing from it. The scoreboard shows three counts per rule: **fitted**, **measured** (a universal input taken
+numerical ([constants.md](constants.md), `tools/constants.py`). Limits found by the judge on 2026-12-16
+([report](judge/error_size_and_registry_audit.md)), being fixed: the check so far scans only three functions of the
+rule's code, matches numbers by value and not by place, checks a derived entry for form only, and the list of
+structural choices is incomplete. Until the fixes pass the judge, the registry's counts are a lower bound. The scoreboard shows three counts per rule: **fitted**, **measured** (a universal input taken
 from experiment, such as κ) and **chosen** (a convention no derivation produced). The top goal needs all three to be
 zero. A rule with zero fitted and one measured input is a real step and is shown as such; it is not the goal.
 
