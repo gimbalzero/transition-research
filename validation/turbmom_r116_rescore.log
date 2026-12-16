@@ -566,3 +566,6 @@ refinement ratios (every y parameter, (n_fine - 1)/(n_coarse - 1); every step): 
 
 resumed from turbmom_r116_rescore.ckpt: 532 jobs
 done S-A|zpg|None|{"zpg_dx": 0.00125}|m10 2033.2 s (533 jobs)
+done S-A|apg|b2n|{"apg_clip": true, "apg_dx": 0.005}|m100 4943.8 s (534 jobs)
+done S-A|apg|b1n|{"apg_clip": true, "apg_dx": 0.005}|m100 5005.6 s (535 jobs)
+done S-A|zpg|None|{}|m100 6271.9 s (536 jobs)
