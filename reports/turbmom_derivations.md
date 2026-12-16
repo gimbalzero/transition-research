@@ -9517,7 +9517,7 @@ above and the May claim / May not claim lines below.**
 **For the next step.** A solver test of the rule should expect C_f over-prediction on Rkein-like layers unless the
 outer layer is addressed. The rule is an inner fix only.
 
-## D73 (2026-12-16). Why is the Principle's whole-layer frozen-stress W positive on Rkein, and why does D72's inner rule add 9–13 points to it? Paper first. Status: revision 3 (2026-12-16) after judge DERIVATION report 3 (UNSOUND, `judge/D73_derivation_rev2.md`): §11 supersedes §10's band, outcomes and ledger scope; the Case B layout exposure is committed (`validation/turbmom_d70_coleman_layout.py`, `.log`); Case B still not run. Earlier: revision 2 (2026-12-16) after judge DERIVATION report 2 (UNSOUND, `judge/D73_derivation_rev1.md`): §10 supersedes §9 (Phase B) and corrects §7–§8. Earlier: revision 1 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `judge/D73_derivation.md`; E1–E3 stand): §7 fixes the text; §8 records Phase A (SEEN, diagnostic, never evidence); §9 freezes Phase B on Coleman Case B for the judge. Nothing runs on Case B before the verdict. Original status: PAPER. Research session `claude/principle-jets-derivation`.
+## D73 (2026-12-16). Why is the Principle's whole-layer frozen-stress W positive on Rkein, and why does D72's inner rule add 9–13 points to it? Paper first. Status: Phase B RUN (§12, 71846e00): H1 holds 4/4 on Coleman Case B; judge AUDIT UPHELD WITH LIMITS (`judge/D73_phaseB_audit.md`); R1/R4 unseparated, taken up in D74. Earlier: revision 3 (2026-12-16) after judge DERIVATION report 3 (UNSOUND, `judge/D73_derivation_rev2.md`): §11 supersedes §10's band, outcomes and ledger scope; the Case B layout exposure is committed (`validation/turbmom_d70_coleman_layout.py`, `.log`). Earlier: revision 2 (2026-12-16) after judge DERIVATION report 2 (UNSOUND, `judge/D73_derivation_rev1.md`): §10 supersedes §9 (Phase B) and corrects §7–§8. Earlier: revision 1 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `judge/D73_derivation.md`; E1–E3 stand): §7 fixes the text; §8 records Phase A (SEEN, diagnostic, never evidence); §9 freezes Phase B on Coleman Case B for the judge. Nothing runs on Case B before the verdict. Original status: PAPER. Research session `claude/principle-jets-derivation`.
 
 ### 1. What is seen (T72′ log, reported-only rows; judge AUDIT finding 4)
 
@@ -9939,3 +9939,27 @@ needs a march (D73b).
   (71846e00) ran before that rule was re-judged; the coordinator's hold crossed with the run.
 - The rule did not fire at any resolved station: only the DNS covers Re_τ 288–393, and u_DL is 0 in the log.
 - Nothing has been re-run or changed.
+
+**After the judge AUDIT (UPHELD WITH LIMITS, `judge/D73_phaseB_audit.md`).**
+
+**Disclosed:**
+- **F3.** u_edge changes δ⁺ (η, Y) but not Re_τ, so the reference is never recomputed at the shifted Re_τ. §11 F8 asked
+  for that. The judge estimates the omitted effect at about 0.005 U⁺.
+- **F4.** The script has an extra UNRESOLVED trigger, `not np.isfinite(b)`. It is not frozen, and it did not fire.
+
+**May claim:** under the frozen rule, H1 holds on Coleman Case B at 4 of 4 resolved β ≥ 1 stations. This is a
+sign-class assumption test of ledger #93 on one developing layer, and it is blind in Q.
+
+**May not claim** (the audit's list, in addition to §12's):
+- **That −2.5 or −4.0 is robust to the edge-velocity definition.**
+  - At −2.5 the column top clears 0.99 Ũ_e by only 0.58%, so an edge offset of about 0.6% leaves δ₉₉ undefined
+    there, as at −2.0.
+  - The δ₉₉/δ₉₉.₅ ratio rises along the stations (0.92, 0.95, 1.01), so Q is largest where the edge is least
+    well-posed.
+  - If both −2.5 and −4.0 dropped out, only 2 stations would remain, which is NO VERDICT.
+  - The "10 × u_edge" scaling in §12 is my uncomputed guess and is withdrawn as support.
+- **That the 2% two-grid rule is met at −4.0 and −3.5.** u_num(Q) is 6.2% and 5.3% of |Q| there. It is an upper
+  bound, and the actual gap is not shown.
+- **That the excess is specific to the Principle.** No baseline model was evaluated on Case B.
+- **That the two-dataset u_match rule was judged before the run.**
+- **Any evidence for a law.**
