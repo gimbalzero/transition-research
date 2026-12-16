@@ -1071,6 +1071,38 @@
    "nearest": "Reynolds & Tiederman 1967 (neutral curves of a two-parameter channel family; measured profile stable) with Malkus 1956",
    "difference": "energy-neutral eddy-viscosity kappa (log layer 0.624/0.564, channel 0.76-1.06), eddy-viscosity modal tuning, no energy-neutral planar free layers; nearest work not read in full, so not excluded",
    "second_check": null
+  },
+  {
+   "date": "2026-12-16",
+   "commit": "4247ccf",
+   "report": "reports/turbmom_ops/prior_art_reports/d79_before_and_charter3_kill_test.md",
+   "stage": "before",
+   "second_check": null,
+   "item": "D79 (two-equation constants from canonical limits)",
+   "kind": "idea",
+   "title": "D79 k-omega constants from canonical limits computed by constant-free theory (kappa measured)",
+   "rating": "N2",
+   "confidence": "medium",
+   "depth": "standard",
+   "read_in_full": 3,
+   "nearest": "Yakhot, Thangam, Gatski, Orszag & Speziale 1992 RNG k-epsilon (constants from theory, last one set by kappa 0.4); Baumert 2009 (Wilcox's decay ratio 6/5 matches a theoretical exponent; parameter-free k-omega-like closure)",
+   "difference": "homogeneous-shear constants taken from a constant-free EDQNM inside the k-omega skeleton; the log-layer and decay-invariant steps are N0/N1; no channel-drag test of any fully theory-set two-equation model was found"
+  },
+  {
+   "date": "2026-12-16",
+   "commit": "4247ccf",
+   "report": "reports/turbmom_ops/prior_art_reports/d79_before_and_charter3_kill_test.md",
+   "stage": "before",
+   "second_check": null,
+   "item": "Scout 2026-12-16 charter 3 (dynamic-SGS LES with dynamic slip wall)",
+   "kind": "idea",
+   "title": "Charter 3 dynamic-SGS LES with dynamic slip wall (kill test)",
+   "rating": "N0",
+   "confidence": "high",
+   "depth": "shallow",
+   "read_in_full": 1,
+   "nearest": "Bae, Lozano-Duran, Bose & Moin 2019 JFM 859 dynamic slip wall model with dynamic Smagorinsky",
+   "difference": "none; it is the published method itself"
   }
  ],
  "owed": [
