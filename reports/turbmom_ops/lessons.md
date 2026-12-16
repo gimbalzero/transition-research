@@ -173,3 +173,11 @@ mitigated only because both halves of rev 2.1 had been judged separately. Rule: 
 judge verdict, even one that answers that verdict, goes back to the judge before anything runs on held-out data. Two
 failed freezes in a row (P72c) are also a signal to stop and re-derive, not to adjust the tolerance; the second
 tolerance (0.01) was set on a wrong, DNS-only number.
+
+## 2026-12-16: a check piped through `tail` cannot stop a commit (fda8ea9)
+
+`check_repo.py 2>&1 | tail -2 && git commit` takes the exit code of `tail`, so a red check (an invalid novelty kind)
+was committed and pushed to main; it was fixed in the next commit (608e153). Rule: run the gate on its own
+(`tools/check_repo.py >/dev/null || exit 1`, or `set -o pipefail`) before `git commit`, never through a pipe. The
+same applies to a run whose verdict decides a step: a hold sent while a helper is mid-run can arrive too late (D73
+Phase B ran before rev 3.1 was re-judged), so send freezes and holds before the go, not after.
