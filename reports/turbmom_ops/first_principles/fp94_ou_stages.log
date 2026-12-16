@@ -1,0 +1,6 @@
+fp94 (SKETCH GRADE): OU-stage embedding of the a5 n48 scalar memory m(tau); rule: sup <= 0.03, int and theta3 within 10%
+   phi = 0.000: oscillator stages K 1 (2K = 2 aux dims; sup 0.022, int ratio 1.021, theta3 ratio 0.979, met True); exponential-only K 8 (sup 0.189, int 1.052, theta3 1.015, met False)
+   phi = 0.393: oscillator stages K 1 (2K = 2 aux dims; sup 0.002, int ratio 1.000, theta3 ratio 0.999, met True); exponential-only K 8 (sup 0.187, int 1.056, theta3 1.011, met False)
+   phi = 0.785: oscillator stages K 1 (2K = 2 aux dims; sup 0.015, int ratio 1.011, theta3 ratio 0.983, met True); exponential-only K 8 (sup 0.191, int 1.050, theta3 1.013, met False)
+   phi = 1.178: oscillator stages K 1 (2K = 2 aux dims; sup 0.015, int ratio 1.000, theta3 ratio 0.985, met True); exponential-only K 8 (sup 0.193, int 1.045, theta3 1.011, met False)
+   phi = 1.571: oscillator stages K 1 (2K = 2 aux dims; sup 0.014, int ratio 0.976, theta3 ratio 0.999, met True); exponential-only K 8 (sup 0.192, int 1.041, theta3 1.007, met False)
