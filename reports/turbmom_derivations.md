@@ -12180,3 +12180,41 @@ puts both rows inside ±3%.
 - **Fix 5.** §2 fix 4 now says that the 0.4-point bias was measured on the π-only member. Fix 3 is limited to the
   standard closures, and §1's limits and reading are marked as superseded.
 
+
+## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: §0 committed before any evaluation.
+
+### §0. Idea, exact inputs, the one link, and kill test K1 (committed before evaluation)
+
+**Why.** D80 (fact 63): no coefficient set in the scanned two-field class gets both channel and Couette drag. In the
+literature (prior art BEFORE, N2, `prior_art_reports/couette_rolls_before.md`), resolved gap-spanning rolls in a
+steady streamwise-invariant (2D-3C) solve restore Couette core mixing. The rolls are sustained only by a fitted
+quadratic stress term (QCR), and they need a normal-stress difference: in a streamwise-invariant flow the streamwise
+vorticity is forced only through ∂²(vv − ww)/∂y∂z and (∂²_y − ∂²_z) vw.
+
+**Exact input (E1).** For initially isotropic homogeneous turbulence under a uniform mean velocity gradient, linear
+rapid-distortion theory gives the Reynolds-stress anisotropy b_ij(t) = R_ij/(2k) − δ_ij/3. It depends only on the
+gradient and on t, not on the spectrum shape. To first order b = −(4/15) S t (Crow 1968; Piquet 2005). Its
+second-order (t²) terms have exact rational coefficients. They are computed here by integrating the exact RDT mode
+equations over wave-vector directions; the first-order coefficient −4/15 serves as the check.
+
+**The one link (chosen structure, the only one).** The time t is identified with the closure's own time scale by
+requiring the first-order term to equal the closure's eddy-viscosity stress: −(4/15) S t = −ν_t S/k with
+ν_t = k/ω. That gives t = (15/4)/ω. In the log layer of the π-only closure (ω = π S, ν_t S = u_τ², k⁺ = π), this
+fixes S t = 15/(4π) = 1.194. The constitutive relation is the RDT series truncated at second order, evaluated at that
+S t. The truncation order is a choice: S t ≈ 1.2 is not small.
+
+**Kill test K1 (paper, minutes; frozen).** Simple shear dU/dy = S. Compute b11, b22, b33 of the truncated relation
+at S t = 15/(4π). Compare with channel DNS at y⁺ = 100, Re_τ 2000 (Hoyas & Jiménez, committed). That is a
+log-layer reading: data used only as a kill target, nothing set from it. K1 KILLS the idea if any of these holds:
+1. the sign of b33 − b22 differs from DNS (DNS has ww > vv, and the roll mechanism uses vv − ww);
+2. |b33 − b22| differs from DNS by more than a factor of 2;
+3. the sign of b11 differs from DNS.
+
+If K1 passes, the next step is K2, written as its own section before any solver is built:
+- a 2D-3C solve of plane Couette and channel with this relation;
+- the spanwise period must be selected by the flow (a wide domain shown converged), not chosen.
+
+Printed alongside, not part of K1:
+- the exact (untruncated) RDT b at the same S t;
+- the second-order coefficients;
+- the QCR-equivalent coefficient implied by the commutator term.
