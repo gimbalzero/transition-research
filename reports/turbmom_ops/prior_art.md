@@ -598,3 +598,13 @@ far wake and c > 1. Marginal stability as the source of the coefficients, N1 (sh
 no empirical parameter but an intercept that is too small; Reynolds & Tiederman 1967 and Kashyap et al. 2024 find the
 mean profile stable under every one-point closure; Sen & Veeravalli (2000, 2007) are cited as making marginality work
 with an anisotropic eddy viscosity (not obtained). Papers needed are listed in the report and asked of the owner.
+
+**D78 (after), 2026-12-16** ([report](prior_art_reports/d78_after.md)). N2 (standard depth, 3 sources read in full).
+That B is invisible to log-layer conditions is the classical overlap argument in another form (N1). That modal
+neutrality lands far from the measured kappa is Reynolds & Tiederman 1967 for the molecular operator (N1); Malkus 1956
+already reported an extremum B that is too small. Re_c = 0 for the parallel mixing layer is Betchov & Szewczyk 1963.
+Not found: kappa from eddy-viscosity energy neutrality (0.624/0.564) and energy statements for parallel free layers;
+Bhattacharya et al. 2006 argue a non-zero critical Re for the 2-D spreading layer (a tension, not a conflict). Sen &
+Veeravalli's anisotropic operator carries a coefficient matched to data and gives unstable wall modes, not a derived
+kappa, so it is not a zero-fitted-constant counterexample. Nearest works not read in full (Malkus 1956, Reynolds &
+Tiederman 1967, Joseph 1976, Lessen 1978) could lower the rating; they are asked of the owner.

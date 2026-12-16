@@ -1055,6 +1055,22 @@
    "nearest": "Malkus 1956 (marginal mean profile, kappa claimed, B fails) with Sen & Veeravalli 2000 / Sen et al. 2007 (anisotropic eddy-viscosity operator)",
    "difference": "coefficients of an eddy-viscosity rule as the marginality outputs, across flows; equivalent after rearrangement for the channel; known failures: Reynolds & Tiederman 1967, Kashyap et al. 2024 (every one-point closure stable)",
    "second_check": null
+  },
+  {
+   "date": "2026-12-16",
+   "commit": "d309db3",
+   "confidence": "medium",
+   "depth": "standard",
+   "report": "reports/turbmom_ops/prior_art_reports/d78_after.md",
+   "item": "D78 (marginal stability sets the coefficients)",
+   "kind": "negative",
+   "title": "D78 marginal stability does not set kappa and B within linear parallel operators (scoped negative)",
+   "stage": "after",
+   "rating": "N2",
+   "read_in_full": 3,
+   "nearest": "Reynolds & Tiederman 1967 (neutral curves of a two-parameter channel family; measured profile stable) with Malkus 1956",
+   "difference": "energy-neutral eddy-viscosity kappa (log layer 0.624/0.564, channel 0.76-1.06), eddy-viscosity modal tuning, no energy-neutral planar free layers; nearest work not read in full, so not excluded",
+   "second_check": null
   }
  ],
  "owed": [
