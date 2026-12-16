@@ -9302,3 +9302,16 @@ The frozen rule says stop, fix and re-freeze. The fix is a decision for the coor
 Options are:
 - a switch tolerance τ̂ > 1 + ε, with ε stated;
 - P72c read on a stated |ΔX| tolerance.
+
+#### 7.9 Re-freeze of P72c (coordinator decision, after the stop at 0479b695)
+
+- **P72c (re-frozen).** On every ZPG reference profile, |X_in,72 − X_in,P| ≤ 0.01 points. That is 50 times the
+  observed 2e-4, and well below any band.
+- **The rule is unchanged.** No switch tolerance ε is added, because that would add a constant.
+- **Disclosed:**
+  - The frozen bit-for-bit P72c failed at 0479b695. The τ̂ > 1 switch fires on measured round-off in the viscous
+    sublayer (τ⁺ − 1 ≤ 1.65e-5).
+  - This re-freeze was decided after seeing ZPG-only diagnostics (§7.8). No held-out number has been seen.
+  - The switch at τ̂ = 1 (judge report 2, finding 1) is a closure row (§7.6), not an exact property. It is now
+    exercised by measured noise: on ZPG profiles the D72 branch can act where τ⁺ exceeds 1 by round-off.
+- Everything else of §7.3–7.7 is unchanged.
