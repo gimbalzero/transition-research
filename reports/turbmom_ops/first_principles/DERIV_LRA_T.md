@@ -2584,7 +2584,7 @@ verify_logs; the fp93d, e and f replays are long and are listed below).
 | D8 | fp93d | op-damping and noise mapping vs fp89 op ≤ 1e-10 | PASS: 3.4e-15, 8.2e-14; F 0 |
 | D9 | fp93a + fp93d | exponential μ ≥ −1e-12; planted < −1e-4 | PASS (synthetic and real-state planted) |
 | D10 | – | operator-S1 code and screen | **NOT DONE** (below) |
-| D11 | fp93c | bit-identical resume | running locally at production settings (n48, NR 96, NPSI 8, NTAU 16, NOARPACK): 4 iterations, about 2.5-3 h; log pushed when done |
+| D11 | fp93c | bit-identical resume | PASS: state arrays (r, gtab, npsd) and the iteration and status lines identical. Production settings at n48 (NR 96, NPSI 8, NTAU 16, NOARPACK), from the a⁵ n48 state. It took 7 h 10 min on 4 workers for 4 iterations; one a⁸ iteration takes 72-124 min at n48. (The log's first line says "n24 code smoke", a stale label from the first version: the run is n48.) |
 
 **Findings that bear on a⁸ (information only, screen-grade, read on the a⁵ n48 state, not on an a⁸ state).**
 1. **R5 on the operator legs Q = G R of the a⁵ n48 state:** μ = −1.70e-3 at φ = 0 and −3.63e-2 at φ = π/2. Both are below
@@ -2624,3 +2624,14 @@ a⁵ n64 state:
 
 If R5 stays below −1e-4, a⁸ fails its own pre-registered rule at the a⁵ state, before any long run. Option 2 (the
 augmented OU embedding), whose legs are PSD kernels by construction, then becomes the live branch.
+
+**D11 run as an a⁸ screen (information; two iterations from the a⁵ n48 state, not converged: dr 0.73, then 0.46).**
+- Picard iterate min eig: −4.3e-3, then −6.8e-3. So R2 fails, and it gets worse with iteration.
+- R5 μ at φ = 0 … π/2 at the stop: −3.0e-3, −4.1e-3, −6.6e-3, −1.7e-2, −5.2e-2. All are below the −1e-4 INVALID line.
+- The status block prints INVALID (R2) and INVALID (R5) at every angle.
+- The GMRES residual is ≤ 5.0e-11 at every angle (R3 met). min eig F / max |eig F| is −1.6e-2 and −1.2e-2.
+- Reading, screen-grade, on two iterations of a smoke run (not a frozen run): the operator triad with FDT legs (A2′)
+  does not keep equal-time positivity or a PSD two-time kernel near the a⁵ state, and both get worse in the first
+  iterations. Together with the full-quadrature R5 at the a⁵ state (finding 1 above), a⁸ is expected to fail its own
+  pre-registered rules R2 and R5 at n48. Whether n64 changes this is untested; R5 on the n64 a⁵ snapshots takes
+  minutes.
