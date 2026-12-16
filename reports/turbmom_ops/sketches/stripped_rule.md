@@ -71,3 +71,35 @@ The textbook baseline's 0.09 δ cap is exactly the outer reduction the stripped 
 pressure-driven parallel rows and lose on Couette, as the Principle's fitted p (and q in pipes) did for the Principle.
 If the prediction holds, the failure points at the removed outer reduction τ̂^p (and (r/r_w)^q in pipes), not at κ, A,
 c or s.
+
+## Outcome (run once, after the note above was committed at 5135c4d). SCREEN-GRADE.
+
+Log: `validation/turbmom_sketch_stripped_rule.log` (reproduced by `tools/verify_logs.py`: OK).
+
+**VERDICT step 2: DOES NOT BEAT the textbook baseline** ((a) rows passed 5 vs 9: no; (b) median |z| on the 26 shared
+rows 2.73 vs 1.30: no). Steps 3 and 4 were not run, as the brief's order requires.
+
+| Family | rows | stripped passed / median z / median error | textbook | fitted Principle (committed ladder log) |
+|---|---|---|---|---|
+| channel | 5 | 0/5, 2.84, +11.5% | 4/5, 0.00, +0.9% | 5/5, 0.00, +0.2% |
+| pipe | 6 | 0/6, 3.46, +13.4% | 0/6, 1.65, +8.0% | 6/6, 0.00, +1.4% |
+| open channel | 6 | 0/6, 3.30, +12.9% | 5/6, 0.00, +2.0% | 5/6, 0.00, +1.2% |
+| plane Couette | 6 | 2/6, 0.19, −3.6% | 0/6, 11.43, −37.3% | 1/6, 0.56, −4.7% |
+| Couette–Poiseuille (Re_τ error) | 3 | 3/3, 0.00, +1.5% | 0/3, 0.46, −4.4% | 3/3, 0.00, −0.3% |
+| all | 26 | **5/26, 2.73** | **9/26, 1.30** | 20/26, 0.00 |
+
+Convergence: every row of both rules has a value (every two-grid check within 2%; no row without a value).
+
+**Against the prediction.** Verdict as predicted. Rows passed 5, at the top of the predicted 1–5; median |z| 2.73, just
+below the predicted 3–5. Pressure-driven parallel rows as predicted: all 17 fail with a positive drag error, median +11.5
+to +13.4% (+20.6% at channel Re_τ 186), falling with Re_τ. Couette as predicted (2 pass, near the Principle's values).
+Couette–Poiseuille was mispredicted: predicted 0–2 passes with a few % positive, observed 3/3 inside the band (+0.5 to +2.8%).
+
+**Which assumption the failure points at.** The removed outer reduction: the Principle's stress factor τ̂^p (p
+fitted 0.639), and in pipes (r/r_w)^q (q fitted 0.352). Without them, l = κ d_w D grows to the centreline. The outer
+layer is over-mixed, U_b⁺ is too low and drag is **too high by about +11 to +13% (median), up to +21%**, in every
+channel, pipe and open-channel row. The other removals do not act on these rows: κ 0.41 and A 26 against 0.401 and 25.2
+move the Couette rows by about 1–2 points only, s only acts where τ̂ ≠ 1 near the wall, and c has no edges to act on.
+The textbook baseline wins those 17 rows only through its own outer cap (0.09 δ, itself registered fitted). A
+zero-fitted rule therefore needs an outer length scale that is derived or set by the flow itself. Removing the fitted
+outer reduction leaves nothing in its place.
