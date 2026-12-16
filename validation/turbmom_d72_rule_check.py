@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from turbmom import sigma as SG  # noqa: E402
 
 K = SG.CONST
+np.seterr(divide="ignore", invalid="ignore")      # y = 0 rows divide 0/0; they are masked or nan-skipped
 BETA_C = 6.2
 
 
