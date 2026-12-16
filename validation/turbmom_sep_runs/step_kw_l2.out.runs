@@ -1,1 +1,2 @@
 # launch 2026-12-16T02:59:22Z commit 43e9cac mode fresh: sh -c python validation/turbmom_sep_step_kw_l2.py > validation/turbmom_sep_step_kw_l2.log
+# launch 2026-12-16T05:36:20Z commit a4dfc14 mode resume: sh -c python validation/turbmom_sep_step_kw_l2.py > validation/turbmom_sep_step_kw_l2.log
