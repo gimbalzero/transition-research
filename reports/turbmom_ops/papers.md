@@ -959,3 +959,13 @@ Labarre2025, Sun2023, PomeauLeBerre2021a/b, MellorYamada1982, Bougeault1989, Ceb
 | HoltslagMoeng1991 | Holtslag, A. A. M. & Moeng, C.-H. (1991). J. Atmos. Sci. 48, 1690 (details?) | doi? | novelty audit row 2a; named by Lenderink & Holtslag; not read | wanted |
 | TroenMahrt1986 | Troen, I. & Mahrt, L. (1986). Boundary-Layer Meteorol. 37, 129 | 10.1007/BF00122760 | novelty audit row 2a; snippet only | wanted |
 | NgSpalding1972 | Ng, K. H. & Spalding, D. B. (1972). Phys. Fluids 15, 20 | 10.1063/1.1693747 | novelty audit row 2b (unchecked lead) | wanted |
+| Malkus1979 | Malkus, W. V. R. (1979). Turbulent velocity profiles from stability criteria. J. Fluid Mech. 90(3), 401-414 | 10.1017/S0022112079002317 | prior_art (D77 after; D78 before): abstract only | wanted |
+| Goldshtik1969 | Goldshtik, M. A. & Shtern, V. N. (1969). Law of turbulent friction in the flow core, as determined on the principle of maximum steadiness. Dokl. Akad. Nauk SSSR 188(4), 772-775 | https://mathnet.ru/eng/dan34931 | prior_art (D78 before): metadata only | wanted |
+| Goldshtik1976 | Goldshtik, M. A. & Shtern, V. N. (1976). Approximate theory of wall turbulence. Dokl. Akad. Nauk SSSR 227(1), 67-70 | https://mathnet.ru/eng/dan40204 | prior_art (D78 before): metadata only | wanted |
+| Goldshtik1981 | Goldshtik, M. A. & Shtern, V. N. (1981). Theory of structural turbulence. Dokl. Akad. Nauk SSSR 257(6), 1319-1322 | https://mathnet.ru/eng/dan44403 | prior_art (D78 before): metadata only | wanted |
+| Sen2000 | Sen, P. K. & Veeravalli, S. V. (2000). Anisotropic eddy viscosity and channel stability (details?) | doi? | prior_art (D78 before): cited by Markeviciute & Kerswell; not obtained | wanted |
+| Sen2007 | Sen, P. K., Veeravalli, S. V., Carpenter, P. W. & Joshi, G. (2007). (details?) | doi? | prior_art (D78 before): cited by Markeviciute & Kerswell; not obtained | wanted |
+| Nikolaidis2018 | Nikolaidis, M.-A., Farrell, B. F. & Ioannou, P. J. (2018). The mechanism by which nonlinearity sustains turbulence in plane Couette flow. J. Phys. Conf. Ser. 1001, 012014 | arXiv:1801.02093 | prior_art (D78 before): abstract | open |
+| Kitsios2010 | Kitsios, V., Cordier, L., Bonnet, J.-P., Ooi, A. & Soria, J. (2010). J. Fluid Mech. 664, 74-107 | 10.1017/S0022112010003617 | prior_art (D78 before): abstract | wanted |
+| Cantwell2019 | Cantwell, B. J. (2019). A universal velocity profile for smooth wall pipe flow. J. Fluid Mech. 878, 834-874 | 10.1017/jfm.2019.669 | prior_art (D77 after): secondary | wanted |
+| Pirozzoli2014 | Pirozzoli, S. (2014). Revisiting the mixing-length hypothesis in the outer part of turbulent wall layers. J. Fluid Mech. 745, 378-397 | 10.1017/jfm.2014.101 | prior_art (D77 after): abstract | wanted |
