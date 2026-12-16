@@ -9477,7 +9477,36 @@ T72′'s stations, band, β ≥ 1 set, minimum count, P72a/b/c and verdict are u
 - **Kays–Crawford (report only)** brings the inner proxy within the band at several Rkein stations too. Its values
   range from −12.6 to +17.9 and are erratic. Its whole-layer X is larger still.
 
-**May claim:** the frozen verdict above, under §7.7 and §9's MAY NOT CLAIM.
+**Restated after the judge AUDIT (UPHELD WITH LIMITS, `judge/D72_t72_audit.md`); this replaces the VERDICT wording
+above and the May claim / May not claim lines below.**
+
+**May claim:**
+- P72c passes.
+- On the frozen pooled set of 15 β ≥ 1 stations, the **inner** frozen-stress, fixed-u_τ proxy (y⁺ ≤ 100) of the gated
+  rule lies within the ZPG-referenced band at 13/15 stations. The Principle's lies below it at 12/15. 11/15 meet both.
+
+**Limits:**
+- **Data.** Most of the set comes from one DNS: Rkein, 11 stations, β 1.8–3.3, not independent (P72a 10/11, P72b 11/11).
+- **Coleman.** P72a and P72b each hold at only 2/4 stations. The deficit is shown removed at one Coleman station (C −3.5).
+- **Passes without a deficit.** Two P72b passes are at stations with no established deficit (Rkein 632.75,
+  Coleman A −2.5).
+- **Reference.** X_ref is the Principle's own c-calibrated ZPG proxy.
+- **Kays–Crawford** (report only) lies within the band at 7/15 stations and passes C −3.0, where the rule fails.
+- **No judged gate.** Rev 2.1 was run without a judged DERIVATION or GATE. It combines rev 1's judged τ̂ > 1 gate
+  with rev 2's judged H factor. The freeze and the run are 37 s apart. Git order is clean, but it cannot exclude an
+  uncommitted run.
+- **Whole layer.** The whole-layer W values have no u_num and no ZPG reference. They are a sign indication only.
+
+**May not claim:**
+- "deficit removed" without "inner proxy";
+- any whole-layer, solver or C_f benefit (the reported whole-layer estimate points the other way);
+- removal on Coleman or at strong APG;
+- support for the Bi cut-off or the jump (Coleman y_s⁺ 22–73, 2/4; Rkein does not reach them);
+- superiority over, or equality with, Kays–Crawford;
+- a judged derivation or gate for the rule as run;
+- the W magnitudes as converged numbers.
+
+**(Superseded) May claim:** the frozen verdict above, under §7.7 and §9's MAY NOT CLAIM.
 
 **May not claim:**
 - any improvement of whole-layer or solver C_f. The reported whole-layer estimate says the opposite on Rkein;
