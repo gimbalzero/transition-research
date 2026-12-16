@@ -559,3 +559,13 @@ published for statistics (Schlatter et al. 2018; Gungor, Gungor & Maciel 2025; M
 mixing-length test separating local outer length (R1) from history (R4) was found (N2 for that part). Candidate
 held-out data with stresses: Kitsios β=1/39, Pozuelo 2022, Lee & Sung, Skåre & Krogstad 1994, Spalart & Watmuff 1993,
 Coleman Case E.
+
+**APG outer length from the momentum balance (BEFORE, 2026-12-16, N1, medium, shallow;
+[report](prior_art_reports/apg_outer_length_before.md)).** Mellor's 1966 effective-viscosity hypothesis (read in
+Herring & Mellor 1968, eq. 11a) is nu_e = min(kappa y sqrt(tau), 0.016 U_e delta*) with ZPG constants only and no beta
+function, applied to equilibrium layers over -0.5 < beta < infinity; as a mixing length it is l = min(kappa y,
+K U_e delta*/sqrt(tau)). Bi, Chen & She 2023 fit lambda_12(beta); Sekimoto et al. 2019 give a momentum-balance velocity
+scale and shear thickness but no closure. A total-stress-shape or Zagarola-Smits outer closure without a fitted beta
+was not found (N2 for those parts). No test of the Mellor form on Coleman 2018, Rkein or Gungor/Maciel was found.
+requirements.md rules out a geometric outer length in pressure gradient (D40, D41); integral thicknesses are for the
+judge to place.

@@ -975,6 +975,22 @@
    "difference": "applied to the Principle's harmonic delta99 cap on non-equilibrium Coleman Case B with an exact region split and ZPG-referenced sign test; R1/R4 separation for a mixing length not found published (N2 for that part)",
    "report": "reports/turbmom_ops/prior_art_reports/d73_outer_length_after.md",
    "second_check": null
+  },
+  {
+   "item": "APG outer length (momentum balance)",
+   "kind": "idea",
+   "title": "Outer wake-region mixing length under APG from the mean momentum balance, no fitted beta function and no new constant, inside the Principle's form",
+   "stage": "before",
+   "date": "2026-12-16",
+   "commit": "1aef370",
+   "rating": "N1",
+   "confidence": "medium",
+   "depth": "shallow",
+   "read_in_full": 1,
+   "nearest": "Mellor 1966 / Mellor & Gibson 1966 (via Herring & Mellor 1968): nu_e = min(kappa*y*sqrt(tau), 0.016*U_e*delta*), ZPG constants only, no beta function, applied -0.5<beta<inf",
+   "difference": "rewritten as a mixing length inside the Principle's harmonic, tau^p and damping form; total-stress-shape and Zagarola-Smits premises as closures without fitted beta functions not found (N2 for those parts)",
+   "report": "reports/turbmom_ops/prior_art_reports/apg_outer_length_before.md",
+   "second_check": null
   }
  ],
  "owed": [
