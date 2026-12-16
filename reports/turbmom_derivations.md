@@ -11992,7 +11992,7 @@ No B was computed. This is **not a negative on the physics and not evidence eith
 - converged, self-check-passing theory inputs for uniform shear, at a stationary state;
 - a solve in ln k, with the exact wall asymptote of E6, frozen and judged before it runs.
 
-## D80 (2026-12-16). Can any closure of the two-field (k-ω) class, with any values of its coefficients, give the core mixing of both channel-type flows and plane Couette? Paper first, coordinator session. Status: READY FOR JUDGE. §0 committed at f29bce0 before evaluation; §1: CLASS STATEMENT (scoped to the box) — no member of the k-ω class (1875 coefficient sets) gets both channel Re_τ 2000 and Couette Re_τ 1975 outer drag within ±3%; Couette never better than −6.5%.
+## D80 (2026-12-16). Can any closure of the two-field (k-ω) class, with any values of its coefficients, give the core mixing of both channel-type flows and plane Couette? Paper first, coordinator session. Status: JUDGED SOUND WITH LIMITS (`judge/D80_derivation.md`); revision 1 (§2) applies its fixes 1-6 and replaces the §1 limits and reading. Claim (scoped): in class C on the 1875 grid points of the box, κ = 1/√(2π), inner layer to y⁺ 100 from Couette DNS, channel Re_τ 2000 and Couette Re_τ 1975, no member has both drag errors within ±3%; the best Couette error is −6.5%, at a box corner. §0 committed at f29bce0 before evaluation.
 
 ### §0. Question, class, quantities and outcome rule (committed before evaluation)
 
@@ -12080,3 +12080,65 @@ missing core mixing in plane Couette is therefore not a matter of coefficient va
 them can supply it inside this class. What the class lacks is named in §0: non-local transport, resolved gap-spanning
 rolls, and anisotropic stress. A constant-free rule for both families must contain one of them. Status: READY FOR
 JUDGE (DERIVATION mode, on §0 and §1).
+
+### §2. Revision 1 (judge fixes 1-6; replaces the §1 limits and the §1 reading)
+
+**What D80 claims.** In class C, on the 1875 grid points of the §0 box, with κ = 1/√(2π) and the inner layer up to
+y⁺ 100 taken from Couette DNS, at channel Re_τ 2000 and plane Couette Re_τ 1975: no member has both drag errors within
+±3%. The best Couette error is −6.5%, at a corner of the box. On the box mean, no coefficient moves the Couette error
+opposite to the channel error by more than 0.01 point per step.
+
+**What it does not claim (fix 1).**
+- Nothing about coefficient values outside the box, at another κ, or with coefficients set by the flow's state.
+  goal.md allows such coefficients, and they are outside C.
+- That a constant-free rule for both families must contain non-local transport, gap-spanning rolls or anisotropic
+  stress. Those three are the candidates named in §0, not an exhaustive list. Stress limiters, other ν_t forms,
+  other second variables and state-dependent coefficients are not excluded.
+- A mixing deficit of a stated size. The −6.5% is a drag error.
+
+**Limits (fix 2).**
+- The nearest member sits on the box edge in all five coefficients: α 0.3, β* 0.05 and σ* 0.4 at the lower edges,
+  σ 1.3 and σ_d 0.25 at the upper edges.
+- The plateau of the best Couette error at −6.52% across channel bins [2, 4) and [4, 6) comes from σ_d. σ_d moves
+  only the channel: the σ = 1.3 members with σ_d 0, 0.125 and 0.25 share Couette −6.52 while their channel errors
+  are +4.22, +3.87 and +3.52. The plateau therefore says nothing about σ > 1.3. Over the box, σ moves Couette by
+  +0.81 per step (and the channel by +1.12, in the same direction). Whether a larger σ would bring Couette into band
+  is unknown.
+
+**Class coverage (fix 3).** Class C contains the functional form of Wilcox 1988 and 2006 (without limiter). Neither
+standard model is a point of the scanned grid: W88 has κ 0.408, which is off the pinned surface, and W06 has σ 0.5,
+which is not a grid value. The only published closure that is a grid point is the π-only one (Baumert's
+coefficients).
+
+**Channel-row bias (fix 4).**
+- The oracle's U⁺(100) is 16.389, against 16.433 in the channel Re_τ 2000 DNS.
+- The oracle log shows the effect on the π-only member: channel +3.49% with the Couette inner layer against +3.08%
+  with the channel inner layer.
+- So every channel error in §1, and the trade-off axis, reads about 0.4 point high. The nearest member's channel
+  error would be about +3.1%.
+- The outcome is unchanged, because the Couette row fails on its own.
+
+**Error budget (fix 5).**
+
+| Source | Size |
+|---|---|
+| Grid | 0.01 point |
+| Target spread, plane Couette | U_c 19.885 and 19.935 from the 20π and 100π boxes at Re_τ 500, about 0.5% in Cf |
+| Target-definition shift (`data/couette_dns/README.md`) | 0.07 to 0.31 point |
+| Splice bias on the Couette row (oracle U⁺(100) 16.389 against 16.387) | about 0.02 point |
+
+All are far below the 3.5-point distance of the best Couette member from its band.
+
+**Comparison with the literature (fix 6).**
+- Sherikar & Disimile's Re = 21,333 is Pirozzoli's Re_τ 986. They use their own wall treatment and compare against
+  a different DNS.
+- In the oracle log the π-only closure gives −10.8% at Couette Re_τ 989 and −7.2% at 1975.
+- Their −6.4% to −8.3% is therefore the same sign as this entry's result and of comparable size; the size depends on
+  Re_τ.
+- The −6.5% here is not a property of standard k-ω or SST.
+
+**Reading (replaces §1).** Inside this scanned slice of the two-field class, the plane Couette core cannot be brought
+into band while the channel is kept near its band. The same sign is seen in the published standard models. The
+candidates for what is missing (non-local transport, resolved gap-spanning rolls, anisotropic stress,
+state-dependent coefficients) are the next things to examine. Each needs its own entry, with prior art first.
+
