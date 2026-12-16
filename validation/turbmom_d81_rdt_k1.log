@@ -1,0 +1,23 @@
+D81 K1. Section 0 of D81 (reports/turbmom_derivations.md) was committed before this script ran.
+S t = 15/(4 pi) = 1.1937 (time scale fixed by nu_t = k/omega in the pi-only closure's log layer)
+quadrature n 20000: trace R0/2 = 1.000000; db12/d(St) = -0.133333 (exact -2/15 = -0.133333 with S = dU/dy, i.e. -4/15 per S_12); tr R1 = +3.12e-09
+quadrature n 80000: trace R0/2 = 1.000000; db12/d(St) = -0.133333 (exact -2/15 = -0.133333 with S = dU/dy, i.e. -4/15 per S_12); tr R1 = +9.56e-11
+second-order coefficients (b = c1 St + c2 (St)^2), n 80000:
+  b11: c1 +0.000000  c2 +0.050794
+  b22: c1 +0.000000  c2 -0.082540
+  b33: c1 -0.000000  c2 +0.031746
+  b12: c1 -0.133333  c2 -0.000000
+
+| component | truncated (2nd order) at St 1.194 | exact RDT at St 1.194 (reading) | channel DNS y+ 100, Re_tau 2000 |
+|---|---|---|---|
+| b11 | +0.0724 | +0.0605 | +0.2460 |
+| b22 | -0.1176 | -0.0886 | -0.1829 |
+| b33 | +0.0452 | +0.0281 | -0.0631 |
+| b12 | -0.1592 | -0.1320 | -0.1133 |
+| b33 - b22 | +0.1628 | +0.1167 | +0.1198 |
+
+K1.1 sign of b33 - b22 as DNS: True;  K1.2 |b33 - b22| within a factor 2 of DNS: True (ratio 1.36);  K1.3 sign of b11 as DNS: True
+
+Reading (not part of K1): QCR-equivalent coefficient on the roll-driving difference. In simple shear the QCR term (Spalart 2000, O_12 = 1) on a Boussinesq base gives b33 - b22 = 2 c_cr1 |b12| (and b33 = 0); so c_eq = (b33 - b22)/(2|b12|):
+  truncated RDT 0.512;  exact RDT 0.442;  channel DNS y+ 100 0.529;  QCR as published (fitted) 0.3
+K1 OUTCOME: SURVIVES (K2 is next, its own section first).

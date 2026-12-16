@@ -12218,3 +12218,47 @@ Printed alongside, not part of K1:
 - the exact (untruncated) RDT b at the same S t;
 - the second-order coefficients;
 - the QCR-equivalent coefficient implied by the commutator term.
+
+### §1. K1 result: SURVIVES (`validation/turbmom_d81_rdt_k1.py`, `.log`; run once, as frozen)
+
+Screen of the frozen K1 only; no solver was run and nothing here is evidence for a law.
+
+**Check of the exact input.** Quadrature over wave-vector directions (n 20000 and 80000 agree to the printed digits):
+db12/d(St) = −0.133333 = −2/15 with S = dU/dy. §0 wrote the first-order law as "−(4/15) S t": that is the same law
+written per strain-rate component S_12 = S/2. The link of §0 is unchanged by this: b12 = −ν_t S/(2k) and
+b12 = −(2/15) S t give t = (15/4) ν_t/k = 15/(4ω), so S t = 15/(4π) = 1.194 as frozen. The truncated b12 at that
+S t is −1/(2π) = −0.159, the closure's own log-layer shear stress, as it must be.
+
+**Second-order coefficients** (b = c1 St + c2 (St)²): b11 +0.050794, b22 −0.082540, b33 +0.031746, b12 −2/15.
+They match 16/315, −26/315 and 10/315 to the six printed digits. Those fractions are a reading, not a claim.
+
+| component | truncated, 2nd order | exact RDT (reading) | channel DNS y⁺ 100, Re_τ 2000 |
+|---|---|---|---|
+| b11 | +0.072 | +0.061 | +0.246 |
+| b22 | −0.118 | −0.089 | −0.183 |
+| b33 | +0.045 | +0.028 | −0.063 |
+| b12 | −0.159 | −0.132 | −0.113 |
+| b33 − b22 | +0.163 | +0.117 | +0.120 |
+
+**K1 criteria:**
+- K1.1 sign of b33 − b22: same as DNS;
+- K1.2 ratio 1.36, within the factor 2;
+- K1.3 sign of b11: same as DNS.
+
+**K1 SURVIVES.**
+
+**What K1 does not show (stated before anything else is built).**
+1. b11 is 3.4× too small. RDT puts the energy that DNS gives to uu into ww, so b33 has the wrong sign. The
+   streamwise vorticity equation of a 2D-3C flow uses only vv − ww and vw, so this does not enter K2's roll forcing
+   directly. It does enter k's redistribution and any comparison of stress profiles. It is a known failure of
+   rapid-only theory at S t ≈ 1: slow pressure-strain (return to isotropy) is absent.
+2. The truncated relation overshoots exact RDT by 40% in b33 − b22; the truncation order remains a choice.
+3. One station, one flow. The match of b33 − b22 (+0.163 truncated, +0.117 exact, +0.120 DNS) is a single number
+   and may be luck.
+4. QCR-equivalent coefficient (reading, from b33 − b22 = 2 c_cr1 |b12| on a Boussinesq base): truncated 0.51, exact
+   0.44, DNS 0.53. The published, fitted QCR value is 0.3. On this reading the derived relation drives rolls about
+   1.5–1.7× harder than QCR. Whether that helps or overdrives Couette is what K2 must show; nothing is predicted
+   here.
+
+**Next.** The judge (DERIVATION) gets §0 and §1 before K2 is written. K2 needs a 2D-3C cross-plane solver that does
+not yet exist (duct.py has no secondary flow).
