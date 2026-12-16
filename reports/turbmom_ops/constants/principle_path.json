@@ -1,0 +1,123 @@
+{
+ "rule": "principle",
+ "traced_at": "5dfa0e7f35aac483aa9f92f9a07ef825df7ecdad",
+ "source_sha256_16": {
+  "src/turbmom/bl.py": "5c024318a3f64091",
+  "src/turbmom/data.py": "a2895e004273048a",
+  "src/turbmom/numerics.py": "526dd3762ab285fc",
+  "src/turbmom/rans1d.py": "8411cb13e62ed49e",
+  "src/turbmom/scorecard.py": "4b9af87c5d487661",
+  "src/turbmom/sigma.py": "ce66823e004a0fa8"
+ },
+ "method": "tools/constants_trace.py: src/turbmom/scorecard.py _job for each job kind (FAST cfg with wake_march and zpghi), sys.setprofile on every Python call into src/turbmom",
+ "jobs": [
+  [
+   "parallel",
+   "channel550"
+  ],
+  [
+   "parallel",
+   "pipe1132"
+  ],
+  [
+   "parallel",
+   "open_channel994"
+  ],
+  [
+   "parallel",
+   "couette509"
+  ],
+  [
+   "kkh",
+   "CP1"
+  ],
+  [
+   "zpg",
+   null
+  ],
+  [
+   "apg",
+   "b1n"
+  ],
+  [
+   "sim",
+   "plane_jet"
+  ],
+  [
+   "sim",
+   "round_jet"
+  ],
+  [
+   "sim",
+   "plane_wake"
+  ],
+  [
+   "wakemarch",
+   null
+  ],
+  [
+   "mix",
+   0.6
+  ],
+  [
+   "walljet",
+   null
+  ],
+  [
+   "zpghi",
+   null
+  ]
+ ],
+ "functions": [
+  "src/turbmom/bl.py:make_grid",
+  "src/turbmom/data.py:Profile.bulk",
+  "src/turbmom/data.py:Profile.eta",
+  "src/turbmom/data.py:Profile.name",
+  "src/turbmom/data.py:_bl",
+  "src/turbmom/data.py:_channel",
+  "src/turbmom/data.py:_couette",
+  "src/turbmom/data.py:_numeric_rows",
+  "src/turbmom/data.py:_open_channel",
+  "src/turbmom/data.py:_pipe",
+  "src/turbmom/data.py:bulk_velocity",
+  "src/turbmom/data.py:load_all",
+  "src/turbmom/numerics.py:cap",
+  "src/turbmom/numerics.py:loop",
+  "src/turbmom/numerics.py:save",
+  "src/turbmom/numerics.py:take_init",
+  "src/turbmom/rans1d.py:compare",
+  "src/turbmom/rans1d.py:grid",
+  "src/turbmom/scorecard.py:_apg_inflow",
+  "src/turbmom/scorecard.py:_bhi_out",
+  "src/turbmom/scorecard.py:_bhi_targets",
+  "src/turbmom/scorecard.py:_inflow_kw",
+  "src/turbmom/scorecard.py:_job",
+  "src/turbmom/scorecard.py:_job.top",
+  "src/turbmom/scorecard.py:_job_ext",
+  "src/turbmom/scorecard.py:_mixing_length",
+  "src/turbmom/scorecard.py:_par_grid",
+  "src/turbmom/scorecard.py:_parallel_profile",
+  "src/turbmom/scorecard.py:_sig_kw",
+  "src/turbmom/scorecard.py:_sim_out",
+  "src/turbmom/scorecard.py:_wm_grid",
+  "src/turbmom/scorecard.py:_zpg_inflow",
+  "src/turbmom/sigma.py:H",
+  "src/turbmom/sigma.py:_scales",
+  "src/turbmom/sigma.py:_shoot_f",
+  "src/turbmom/sigma.py:_shoot_f.rhs",
+  "src/turbmom/sigma.py:diff_coeffs",
+  "src/turbmom/sigma.py:edges",
+  "src/turbmom/sigma.py:edges.one_side",
+  "src/turbmom/sigma.py:face_K",
+  "src/turbmom/sigma.py:fv",
+  "src/turbmom/sigma.py:length",
+  "src/turbmom/sigma.py:march",
+  "src/turbmom/sigma.py:march.geometry",
+  "src/turbmom/sigma.py:march.nut_loc",
+  "src/turbmom/sigma.py:parallel",
+  "src/turbmom/sigma.py:parallel._nut",
+  "src/turbmom/sigma.py:similarity",
+  "src/turbmom/sigma.py:tri",
+  "src/turbmom/sigma.py:upwind"
+ ]
+}
