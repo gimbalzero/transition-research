@@ -22,10 +22,11 @@ the check verifies their order), (b) the judge has passed the derivation, and (c
 it was not conditioned on. A condition picked afterwards because it lands on a fitted value is a fit. Every rule
 carries a registry of every number and choice it uses, each labelled exact, derived, measured, fitted, chosen or
 numerical ([constants.md](constants.md), `tools/constants.py`). Limits found by the judge on 2026-12-16
-([report](judge/error_size_and_registry_audit.md)), answered on 2026-12-16 and awaiting the judge's re-audit: the check now covers every
-function on the rule's scored path (each scanned, or left out with a registered reason), registers each number by
-its place in the code, and lists the structural choices (the Principle: 6 fitted, 25 chosen). What the tool cannot
-check by machine is stated in [constants.md](constants.md). The scoreboard shows three counts per rule: **fitted**, **measured** (a universal input taken
+([report](judge/error_size_and_registry_audit.md)), answered the same day; re-audit UPHELD WITH LIMITS ([report](judge/registry_reaudit.md)). What the
+check does: every numeric literal other than 0 and 1 in the scanned units of the rule's code is registered by its
+place, and the constants' values are checked (the Principle: 6 fitted as a lower bound, 25 chosen). What it does not
+yet do: cover the scoring harness, the post-processing and the recorder branches, keep its path trace current, catch a
+number built without a literal, or verify a derived label beyond its form. Those fixes are in hand. The scoreboard shows three counts per rule: **fitted**, **measured** (a universal input taken
 from experiment, such as κ) and **chosen** (a convention no derivation produced). The top goal needs all three to be
 zero. A rule with zero fitted and one measured input is a real step and is shown as such; it is not the goal.
 
@@ -54,6 +55,12 @@ depends on the inflow by more than 2% has not predicted that row.
 | 3, the stated goal | tier 2 at 95%, held on a second sealed set drawn from flow classes added after the rule was frozen, and checked by an outside researcher | "one rule for every flow tested", with the coverage table attached |
 
 No tier permits the words "all flows" or "turbulence is solved". The coverage table says which classes are tested.
+
+**Limit on tiers 0a and 0b (2026-12-16).** The judge found the first ladder's two baselines to be strawmen: neither
+has near-wall damping, so any rule with a sublayer correction beats both ([report](judge/ladder_and_error_size_v1_audit.md)).
+Until the ladder is rebuilt and passes the judge, no rule is credited with tier 0a or 0b. The rebuilt ladder keeps the
+bare length as a floor and adds a textbook damped mixing length (Van Driest damping with a constant outer length
+fraction, textbook constants, nothing shared with the candidate) as the baseline to beat, on the same rows as the bar.
 
 **Two scores, one bar.** The bar counts rows inside the measured band and does not change. Beside it, the error-size
 score ([error_size.md](error_size.md), `tools/error_size.py`) says how far outside the band each rule is, in units of

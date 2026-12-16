@@ -105,6 +105,10 @@ competition; the held-out set, the constant count and the judge are the guards.
 
 ## The test ladder (adopted 2026-12-16)
 
+Status 2026-12-16: the first ladder script is NOT UPHELD by the judge as a test for tiers 0a and 0b (its baselines
+have no near-wall damping; [report](judge/ladder_and_error_size_v1_audit.md)); it is being rebuilt with a textbook
+damped mixing length as the baseline to beat, and no candidate relies on it until the judge passes it.
+
 A candidate climbs the cheapest step first, and every step runs two throwaway baselines beside it (a bare κy length,
 and that length with its outer part shortened by a fixed factor). A candidate that does not beat both has shown
 nothing (lesson of D76).
