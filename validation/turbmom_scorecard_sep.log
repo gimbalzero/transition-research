@@ -1,0 +1,92 @@
+Separated-flow benchmark (family 'sep'): reference models on the frozen bands of reports/turbmom_ops/progress_benchmark.json (Result 114)
+  S-A = Spalart-Allmaras SA-noft2; k-w 2006 = Wilcox (2006) k-omega with stress limiter; primary grid value
+cell: value, * = a solver stop test was not met, † = primary and coarse differ by more than 2%, ✓/✗ = unrounded value inside/outside the band; – = the model/solver cannot run the row (see notes)
+Flag: whether this code's model has a solver-vs-solver reference on the row (CFL3D-checked = this code's S-A reproduces CFL3D SA on the case: hump +0.09%/+0.10% at 409x109, step +0.7% at level 2 with the fast solver); k-w cells are this code's k-omega 2006, with no 2-D reference verification
+
+| Row | Quantity | Target | Flag | S-A | k-w 2006 |
+|---|---|---|---|---|---|
+| backward-facing step x_r | x_r/H, mean zero of bottom-wall C_f | 6.00-6.60 | S-A: CFL3D-checked; k-w: no 2-D ref. | 6.110* ✓ | 6.698† ✗ |
+| periodic hill x_reat | x_reat/H at Re_H 10595, zero of lower-wall shear | 4.40-4.80 | S-A, k-w: no code ref. | 7.757 ✗ | 7.518* ✗ |
+| NASA hump bubble length | L_b/c = x_reat - x_sep (zeros of C_f) | 0.40-0.49 | S-A: CFL3D-checked; k-w: no 2-D ref. | 0.607 ✗ | no value * |
+| NACA 4412 x_sep | x_sep/c, upper surface, alpha 13.87 deg, Re 1.52e6 | 0.78-0.87 | no solver | – | – |
+| circular cylinder Re_D 3900 L_r | L_r/D, base to zero of mean centreline velocity | 1.30-1.60 | no solver | – | – |
+
+Notes (per cell: primary grid first, then coarse; lines copied from the cell logs)
+  backward-facing step x_r, S-A: grid change primary vs coarse -1.34%
+      primary vs this code's S-A level 2 with the fast solver (turbmom_rans2d_backstep_l2.log) 6.1107: -0.01% (information only; changes no mark)
+      grid 424x224  value x_r/H 6.1099
+      floor wall-shear sign changes x/H: 0.923 6.110
+      first-cell y1+ on the lower wall: max 0.185  median 0.114
+      status: ok  iters 4000  final dvel 1.6e-04  dturb 1.5e-03
+      stop test met: no
+      grid 212x112  value x_r/H 6.1929
+      floor wall-shear sign changes x/H: 0.875 6.193
+      first-cell y1+ on the lower wall: max 0.405  median 0.244
+      status: ok  iters 1199  final dvel 9.3e-09  dturb 8.8e-09
+      stop test met: yes
+  backward-facing step x_r, k-w 2006: grid change primary vs coarse +6.58%
+      primary vs CFL3D Wilcox2006-klim-m, time-accurate (data/tmr_backstep; same model variant not shown) 6.815: -1.72% (information only; changes no mark)
+      grid 424x224  value x_r/H 6.6981
+      floor wall-shear sign changes x/H: 0.050 1.236 6.698
+      first-cell y1+ on the lower wall: max 0.192  median 0.120
+      status: ok  iters 3665  final dvel 9.4e-09  dturb 9.6e-09
+      stop test met: yes
+      grid 212x112  value x_r/H 6.2844
+      floor wall-shear sign changes x/H: 0.868 6.284
+      first-cell y1+ on the lower wall: max 0.407  median 0.264
+      status: ok  iters 906  final dvel 7.5e-09  dturb 9.5e-09
+      stop test met: yes
+  periodic hill x_reat, S-A: grid change primary vs coarse +0.33%
+      grid 192x128  value x_reat/H 7.7573  x_sep/H 0.2224
+      wall-shear zeros x/H: 0.222 7.757
+      U_b 0.999954  body force 0.008056  body-force loop ended on its own test: yes
+      first-cell y1+ on the lower wall: max 0.654  median 0.208
+      status: ok  iters 470  final dvel 2.4e-09  dturb 9.5e-09
+      stop test met: yes
+      grid 96x64  value x_reat/H 7.7314  x_sep/H 0.2358
+      wall-shear zeros x/H: 0.236 7.731
+      U_b 1.000007  body force 0.007887  body-force loop ended on its own test: yes
+      first-cell y1+ on the lower wall: max 1.307  median 0.432
+      status: ok  iters 678  final dvel 4.5e-09  dturb 8.5e-09
+      stop test met: yes
+  periodic hill x_reat, k-w 2006: grid change primary vs coarse -0.12%
+      grid 192x128  value x_reat/H 7.5179  x_sep/H 0.2371
+      wall-shear zeros x/H: 0.237 7.518
+      U_b 0.999954  body force 0.008740  body-force loop ended on its own test: no
+      first-cell y1+ on the lower wall: max 0.685  median 0.213
+      status: ok  iters 5481  final dvel 9.6e-07  dturb 9.8e-07
+      stop test met: no
+      grid 96x64  value x_reat/H 7.5269  x_sep/H 0.2424
+      wall-shear zeros x/H: 0.242 7.527
+      U_b 1.000003  body force 0.008363  body-force loop ended on its own test: yes
+      first-cell y1+ on the lower wall: max 1.344  median 0.438
+      status: ok  iters 3058  final dvel 1.4e-09  dturb 9.4e-09
+      stop test met: yes
+  NASA hump bubble length, S-A: grid change primary vs coarse -0.69%
+      grid 408x108  value L_b/c 0.6066  x_sep/c 0.6615  x_reat/c 1.2680
+      C_f sign changes in 0.3-1.6: 2  inflow speed 0.9890
+      first-cell y1+ on the lower wall: max 0.403  median 0.190
+      status: ok  iters 346  final dvel 9.3e-09  dturb 5.6e-09
+      stop test met: yes
+      grid 204x54  value L_b/c 0.6108  x_sep/c 0.6624  x_reat/c 1.2732
+      C_f sign changes in 0.3-1.6: 2  inflow speed 0.9902
+      first-cell y1+ on the lower wall: max 0.844  median 0.369
+      status: ok  iters 373  final dvel 3.3e-09  dturb 6.6e-09
+      stop test met: yes
+  NASA hump bubble length, k-w 2006: grid change primary vs coarse n/a (no primary value)
+      status: not attempted (cell hump_kw_205 did not meet its stop test)
+      stop test met: no
+      status: diverged (RuntimeError: Factor is exactly singular)
+      stop test met: no
+  The benchmark row 'cylinder Re_D 3900 L_r' is printed as 'circular cylinder Re_D 3900 L_r' so that it
+    matches the family's row prefix 'circular cylinder' in progress_benchmark.json.
+  NACA 4412 and circular cylinder: '–' for both models. rans2d is Cartesian (no curved walls); rans2d_curv is
+    one structured block without a C-grid branch cut or far-field boundary (needed for the airfoil) and is
+    steady only (the cylinder's mean recirculation length is an average over vortex shedding). Both count as
+    failed (benchmark rule).
+  Step: Cartesian version of the TMR case (inflow at x/H = -110, incompressible), default linear solver; the
+    band is the experiment's (Driver & Seegmiller 1985). CFL3D SA gives 6.066 on the second-finest TMR grid.
+  Hump: incompressible equivalent of CFL3D's boundary conditions; CFL3D SA on 817x217 gives L_b/c 0.606.
+  Hill: our own algebraic grid; no solver-vs-solver reference. Two-dimensional RANS.
+  k-omega: Wilcox's wall omega held in the wall cells makes the solution depend on the first-cell height
+    (rans2d.md); the grids are those of the S-A runs, not refined for k-omega.

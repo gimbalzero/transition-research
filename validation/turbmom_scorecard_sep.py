@@ -22,6 +22,15 @@ RUN = {
 }
 
 
+# benchmark rows whose name does not start with the family's row prefix (progress.py matches rows by prefix)
+LOGNAME = {"cylinder Re_D 3900 L_r": "circular cylinder Re_D 3900 L_r"}
+# reference values printed beside a cell (judge R114_gate_1, C3 and C5(d)); they change no mark
+REFS = {
+    ("backward-facing step x_r", "sa"): (6.1107, "this code's S-A level 2 with the fast solver (turbmom_rans2d_backstep_l2.log)"),
+    ("backward-facing step x_r", "kw"): (6.815, "CFL3D Wilcox2006-klim-m, time-accurate (data/tmr_backstep; same model variant not shown)"),
+}
+
+
 def read_cell(cell):
     p = os.path.join(HERE, f"turbmom_sep_{cell}.log")
     if not os.path.exists(p):
@@ -72,15 +81,22 @@ def main():
                 row.append(cell(p, c, band))
         else:
             flag, row = "no solver", ["–", "–"]
-        print(f"| {t['row']} | {t['quantity']} | {band[0]:.2f}-{band[1]:.2f} | {flag} | {row[0]} | {row[1]} |")
+        name = t["row"] if any(t["row"].startswith(x) for x in fam["row_prefixes"]) else LOGNAME[t["row"]]
+        print(f"| {name} | {t['quantity']} | {band[0]:.2f}-{band[1]:.2f} | {flag} | {row[0]} | {row[1]} |")
     print()
     print("Notes (per cell: primary grid first, then coarse; lines copied from the cell logs)")
     for (row, m), (p, c) in cells.items():
-        ch = p["value"] / c["value"] - 1 if p["value"] == p["value"] and c["value"] == c["value"] else float("nan")
-        print(f"  {row}, {dict(MODELS)[m]}: grid change primary vs coarse {ch:+.2%}")
+        ok = p["value"] == p["value"] and c["value"] == c["value"]
+        chs = f"{p['value'] / c['value'] - 1:+.2%}" if ok else "n/a (no primary value)"
+        print(f"  {row}, {dict(MODELS)[m]}: grid change primary vs coarse {chs}")
+        if (row, m) in REFS and p["value"] == p["value"]:
+            ref, what = REFS[(row, m)]
+            print(f"      primary vs {what} {ref}: {p['value'] / ref - 1:+.2%} (information only; changes no mark)")
         for r in (p, c):
             for ln in r["text"] or [f"(no log: {r['status']})"]:
                 print(f"      {ln}")
+    print("  The benchmark row 'cylinder Re_D 3900 L_r' is printed as 'circular cylinder Re_D 3900 L_r' so that it")
+    print("    matches the family's row prefix 'circular cylinder' in progress_benchmark.json.")
     print("  NACA 4412 and circular cylinder: '–' for both models. rans2d is Cartesian (no curved walls); rans2d_curv is")
     print("    one structured block without a C-grid branch cut or far-field boundary (needed for the airfoil) and is")
     print("    steady only (the cylinder's mean recirculation length is an average over vortex shedding). Both count as")
