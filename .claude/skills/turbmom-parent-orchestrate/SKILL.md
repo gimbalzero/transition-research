@@ -14,7 +14,7 @@ Read `reports/turbmom_ops/lines.md` first. You own `main`, CI, the benchmark, th
 and the scoreboard. Since 2026-12-16 you may propose physics yourself, through helper sessions (one job each) and
 never as your own judge: every derivation, gate and audit goes to `turbmom-judge`. Each rule has a constants registry
 (`reports/turbmom_ops/constants/<rule>.json`, `python tools/constants.py --write`) and climbs the test ladder in
-`lines.md` beside two baselines. If a standing line is re-opened, its lead is a rotated session that follows
+`lines.md` against its textbook baseline. If a standing line is re-opened, its lead is a rotated session that follows
 `turbmom-line-lead`. Your recurring duties: merge shared facts from every line the day they are reported; record each
 judged attempt in `reports/turbmom_ops/lines.json` and regenerate the scoreboard (`python tools/lines.py --write`); run the novelty loop (a `turbmom-prior-art` rating before an idea is worked on and after a
 conclusion; `reports/turbmom_ops/novelty.json`, then `python tools/novelty.py --write`);

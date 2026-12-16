@@ -20,14 +20,15 @@ judge.
 when (a) the condition that fixes it was committed before its value was known (the registry records both commits and
 the check verifies their order), (b) the judge has passed the derivation, and (c) it has predicted something on a flow
 it was not conditioned on. A condition picked afterwards because it lands on a fitted value is a fit. Every rule
-carries a registry of every number and choice it uses, each labelled exact, derived, measured, fitted, chosen or
+carries a registry of the numbers and choices in its scanned code (not every number the rule could use; see below), each labelled exact, derived, measured, fitted, chosen or
 numerical ([constants.md](constants.md), `tools/constants.py`). Limits found by the judge on 2026-12-16
 ([report](judge/error_size_and_registry_audit.md)), answered the same day; re-audit UPHELD WITH LIMITS ([report](judge/registry_reaudit.md)). What the check does: every numeric literal
 other than 0 and 1 in the scanned units of the rule's code, recorder branches included, is registered by its place;
 the constants' values are checked; the scorecard harness of path 'sigma' is registered separately (the Principle: 6
 fitted as a lower bound, 26 chosen). It does not catch a number built without a literal, scan the validation
-post-processing, trace the FULL configuration, or verify a derived label's verdict. These later fixes (776d4fa) go
-back to the judge before a derived label is relied on. The scoreboard shows three counts per rule: **fitted**, **measured** (a universal input taken
+post-processing, trace the FULL configuration, or verify a derived label's verdict; and nothing in the check ties a derived entry's cited derivation to that
+constant or its cited prediction to a prediction, so a derived label always needs the judge's own ruling on that entry
+(closing audit, [report](judge/instruments_closing_audit.md)). The scoreboard shows three counts per rule: **fitted**, **measured** (a universal input taken
 from experiment, such as κ) and **chosen** (a convention no derivation produced). The top goal needs all three to be
 zero. A rule with zero fitted and one measured input is a real step and is shown as such; it is not the goal.
 
@@ -42,7 +43,8 @@ assumption (the derivation template separates them).
 
 **Inputs.** Geometry, fluid properties and the driving force. Where a benchmark row starts a marched layer from a
 measured inflow profile, the row is run from two inflow stations and the difference is reported; a rule whose score
-depends on the inflow by more than 2% has not predicted that row.
+depends on the inflow by more than 2% has not predicted that row. (The ladder prints the second inflow as a reading
+only; this rule is applied in the claim lane, at the audit of a result.)
 
 ## Tiers of success
 
@@ -61,9 +63,12 @@ No tier permits the words "all flows" or "turbulence is solved". The coverage ta
 with a sublayer correction beat both; the judge did not uphold it and it is withdrawn
 ([report](judge/ladder_and_error_size_v1_audit.md)). The rebuilt ladder has one baseline to beat, a textbook damped
 mixing length with textbook constants and nothing shared with the candidate, on the bar's rows, with its rule frozen
-before its log; the judge upheld it with limits ([report](judge/ladder_rebuilt_audit.md)). No rule is credited with
-tier 0a or 0b until that report's remaining fixes are done. Beating the baseline is not a bar pass and not a win over
-the standard models; on boundary layers the baseline passes more rows than any fitted reference.
+before its log; the judge upheld it with limits ([report](judge/ladder_rebuilt_audit.md)). After its fixes the closing audit allows
+the tiers to be defined on it ([report](judge/instruments_closing_audit.md)), with these limits: beating the baseline
+is not a bar pass and not a win over the standard models; it does not show that the rule produces the log law or is
+independent of the inflow; counts are tied to the ladder's grids; a one-row win on the free-shear step is not
+distinguishable from an artefact in the baseline. On boundary layers a candidate needs 23 of 34 rows, which no fitted
+reference reaches.
 
 **Two scores, one bar.** The bar counts rows inside the measured band and does not change. Beside it, the error-size
 score ([error_size.md](error_size.md), `tools/error_size.py`) says how far outside the band each rule is, in units of

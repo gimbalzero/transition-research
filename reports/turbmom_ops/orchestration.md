@@ -243,7 +243,7 @@ The parent session is the **coordinator**. Since 2026-12-16 it may propose physi
 short-lived helper sessions (one job each: a derivation, a test, a literature check) instead of standing line
 leads; the judge stays independent and no one marks their own work. Every rule carries a constants registry
 (`reports/turbmom_ops/constants/<rule>.json`; `python tools/constants.py --write`), and a candidate climbs the test
-ladder in [lines.md](lines.md) beside its two baselines. The rules are in [lines.md](lines.md) and are not repeated
+ladder in [lines.md](lines.md) against its textbook baseline. The rules are in [lines.md](lines.md) and are not repeated
 here. In practice (the line-lead steps apply only if a standing line is re-opened):
 
 - **Launch a line lead** as a session (rotated; see lines.md, Session rotation) on branch `line/<id>` from the latest `main`, with the prompt "You
