@@ -569,3 +569,12 @@ scale and shear thickness but no closure. A total-stress-shape or Zagarola-Smits
 was not found (N2 for those parts). No test of the Mellor form on Coleman 2018, Rkein or Gungor/Maciel was found.
 requirements.md rules out a geometric outer length in pressure gradient (D40, D41); integral thicknesses are for the
 judge to place.
+
+**Principle after the Sun 2023 re-check (AFTER, 2026-12-16, N2, medium, standard;
+[report](prior_art_reports/principle_after_sun_recheck.md)).** Sun 2023 (read in full) uses l = kappa y (1 - y/2h) with
+two-wall van Driest damping for the channel, which equals kappa d1 d2/(d1+d2) there: the wall harmonic form is N0 in
+form (N1 with constants), traced to the diagonal of the Pomeau & Le Berre 2021 Dirichlet kernel. Pomeau & Le Berre's
+mixing-layer paper (PRF 2021) uses a nonlocal free-space vorticity kernel with no edge distance; Labarre et al. 2025
+solve a PDE for the length with solid boundaries only and re-tune constants between channel and pipe. Turbulent edges
+as surfaces (N3, low-medium), (r/R)^q (N3, low), laminar-forcing tau^p (N2) and one constant set across families (N2)
+were not found. Whole rule unchanged at N2.
