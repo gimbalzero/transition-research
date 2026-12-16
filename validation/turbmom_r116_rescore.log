@@ -565,3 +565,4 @@ levels: y L0 {"bl_n": 320, "kkh_n": 1201, "kl_n": 1600, "klbl_n": 320, "par_n_pa
 refinement ratios (every y parameter, (n_fine - 1)/(n_coarse - 1); every step): [2.0]; p clipped to [0.5, 4.0]; safety factors 1.25 (monotone), 3.0 (otherwise); reproduction tolerance 1e-09 relative
 
 resumed from turbmom_r116_rescore.ckpt: 532 jobs
+done S-A|zpg|None|{"zpg_dx": 0.00125}|m10 2033.2 s (533 jobs)
