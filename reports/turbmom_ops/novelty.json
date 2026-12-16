@@ -962,7 +962,7 @@
   },
   {
    "item": "D73 APG outer-layer excess",
-   "kind": "conclusion",
+   "kind": "observation",
    "title": "Frozen-stress equilibrium with the Principle's delta99 outer cap gives a middle/outer velocity-defect excess under APG (Coleman Case B, 4/4 beta>=1 stations); R1 outer length vs R4 history left open",
    "stage": "after",
    "date": "2026-12-16",
