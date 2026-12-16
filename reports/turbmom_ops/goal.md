@@ -20,12 +20,15 @@ judge.
 when (a) the condition that fixes it was committed before its value was known (the registry records both commits and
 the check verifies their order), (b) the judge has passed the derivation, and (c) it has predicted something on a flow
 it was not conditioned on. A condition picked afterwards because it lands on a fitted value is a fit. Every rule
-carries a registry of every number and choice it uses, each labelled exact, derived, measured, fitted, chosen or
+carries a registry of the numbers and choices in its scanned code (not every number the rule could use; see below), each labelled exact, derived, measured, fitted, chosen or
 numerical ([constants.md](constants.md), `tools/constants.py`). Limits found by the judge on 2026-12-16
-([report](judge/error_size_and_registry_audit.md)), answered on 2026-12-16 and awaiting the judge's re-audit: the check now covers every
-function on the rule's scored path (each scanned, or left out with a registered reason), registers each number by
-its place in the code, and lists the structural choices (the Principle: 6 fitted, 25 chosen). What the tool cannot
-check by machine is stated in [constants.md](constants.md). The scoreboard shows three counts per rule: **fitted**, **measured** (a universal input taken
+([report](judge/error_size_and_registry_audit.md)), answered the same day; re-audit UPHELD WITH LIMITS ([report](judge/registry_reaudit.md)). What the check does: every numeric literal
+other than 0 and 1 in the scanned units of the rule's code, recorder branches included, is registered by its place;
+the constants' values are checked; the scorecard harness of path 'sigma' is registered separately (the Principle: 6
+fitted as a lower bound, 26 chosen). It does not catch a number built without a literal, scan the validation
+post-processing, trace the FULL configuration, or verify a derived label's verdict; and nothing in the check ties a derived entry's cited derivation to that
+constant or its cited prediction to a prediction, so a derived label always needs the judge's own ruling on that entry
+(closing audit, [report](judge/instruments_closing_audit.md)). The scoreboard shows three counts per rule: **fitted**, **measured** (a universal input taken
 from experiment, such as κ) and **chosen** (a convention no derivation produced). The top goal needs all three to be
 zero. A rule with zero fitted and one measured input is a real step and is shown as such; it is not the goal.
 
@@ -40,20 +43,32 @@ assumption (the derivation template separates them).
 
 **Inputs.** Geometry, fluid properties and the driving force. Where a benchmark row starts a marched layer from a
 measured inflow profile, the row is run from two inflow stations and the difference is reported; a rule whose score
-depends on the inflow by more than 2% has not predicted that row.
+depends on the inflow by more than 2% has not predicted that row. (The ladder prints the second inflow as a reading
+only; this rule is applied in the claim lane, at the audit of a result.)
 
 ## Tiers of success
 
 | Tier | Condition | What may be said |
 |---|---|---|
 | 0, where we are | no constant-free rule scored yet; best rule with fitted constants 32.6% (the Principle, 6 fitted) on benchmark v5 (reading of Result 113, verification PASS), against the standard models k-ω 36.9% and S-A 32.7% (both with fitted constants) scored by the same code and rules; held-out 1/8 on Result 61's own eight held-out checks (not re-read); the sealed set of nine has not been revealed | "a benchmark and a ledger of judged negatives; no unifying rule yet" |
-| 0a, a constant-free rule exists | a rule with zero fitted constants passes the judge (DERIVATION), runs the wall step of the test ladder ([lines.md](lines.md)) with every value converged, and beats both throwaway baselines there | "a rule with no fitted constants for pipes and channels", with its measured and chosen counts and its error size |
-| 0b, constant-free across families | the same rule beats both baselines on the wall, free-shear and boundary-layer steps of the ladder, verified in the claim lane | "a rule with no fitted constants across wall, free-shear and boundary-layer flows", with its error size beside the fitted references |
+| 0a, a constant-free rule exists | a rule with zero fitted constants passes the judge (DERIVATION), runs the wall step of the test ladder ([lines.md](lines.md)) with every value converged, and beats the textbook baseline there by the ladder's frozen rule | "a rule with no fitted constants for pipes and channels", with its measured and chosen counts and its error size |
+| 0b, constant-free across families | the same rule beats the textbook baseline on the wall, free-shear and boundary-layer steps of the ladder, verified in the claim lane | "a rule with no fitted constants across wall, free-shear and boundary-layer flows", with its error size beside the fitted references |
 | 1, better than the standard models everywhere | one rule **with zero fitted constants** ahead of both reference models in **every** family, and on the sealed held-out set | "one rule that beats the standard one- and two-equation models across the tested families" |
 | 2, a working unification | at least 80% of rows in every family, at least 6 of 9 on the sealed held-out set (`heldout1`, nine targets), zero fitted constants, no per-flow switch, second-opinion judge agrees | "one rule for the tested families", with the families named |
 | 3, the stated goal | tier 2 at 95%, held on a second sealed set drawn from flow classes added after the rule was frozen, and checked by an outside researcher | "one rule for every flow tested", with the coverage table attached |
 
 No tier permits the words "all flows" or "turbulence is solved". The coverage table says which classes are tested.
+
+**Limit on tiers 0a and 0b (2026-12-16).** The first ladder's two baselines had no near-wall damping, so any rule
+with a sublayer correction beat both; the judge did not uphold it and it is withdrawn
+([report](judge/ladder_and_error_size_v1_audit.md)). The rebuilt ladder has one baseline to beat, a textbook damped
+mixing length with textbook constants and nothing shared with the candidate, on the bar's rows, with its rule frozen
+before its log; the judge upheld it with limits ([report](judge/ladder_rebuilt_audit.md)). After its fixes the closing audit allows
+the tiers to be defined on it ([report](judge/instruments_closing_audit.md)), with these limits: beating the baseline
+is not a bar pass and not a win over the standard models; it does not show that the rule produces the log law or is
+independent of the inflow; counts are tied to the ladder's grids; a one-row win on the free-shear step is not
+distinguishable from an artefact in the baseline. On boundary layers a candidate needs 23 of 34 rows, which no fitted
+reference reaches.
 
 **Two scores, one bar.** The bar counts rows inside the measured band and does not change. Beside it, the error-size
 score ([error_size.md](error_size.md), `tools/error_size.py`) says how far outside the band each rule is, in units of

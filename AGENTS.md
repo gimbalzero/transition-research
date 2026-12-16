@@ -128,7 +128,7 @@ model family ([second_opinion.md](reports/turbmom_ops/second_opinion.md)).
   their count, and cannot reach tier 1. Every rule carries a constants registry
   (`reports/turbmom_ops/constants/<rule>.json`, checked by `tools/constants.py`): each number and structural choice is
   labelled exact, derived, measured, fitted, chosen or numerical, and a derived one needs its condition committed
-  before its value. A candidate climbs the test ladder in `lines.md` beside two throwaway baselines.
+  before its value. A candidate climbs the test ladder in `lines.md` and must beat its textbook mixing-length baseline.
 - Commit the rule, its constants and pass criteria before solving held-out cases. Negative results are reported as
   negative.
 - Defaults stay unchanged. New ingredients go behind options; parallel wall flows must stay bit-identical to the

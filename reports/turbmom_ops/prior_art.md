@@ -589,3 +589,12 @@ N1), the edge as a multiple of a velocity-level width (Rudy & Bushnell 1973, N1)
 one (N1). Not found: free-shear edges as harmonic surfaces with the wall kappa (N3, unconfirmed, needs a second model
 family) and one algebraic constant set across walls, BLs and free shear (N2). The (r/R)^q factor is PENDING on three
 papers requested from the owner.
+
+**D77 (after) and marginal stability sets the coefficients (before), 2026-12-16**
+([report](prior_art_reports/d77_after_and_marginal_stability_before.md)). D77, N2 (shallow): centreline regularity
+(She, Chen & Hussain 2017) and p = 1/2 from an exact log law (Bi 2026) are published (N0), as are statements that
+kappa is not derivable; not found: the sweep of conditions inside one form, W(p) as a harmonic number, the edge-branch
+far wake and c > 1. Marginal stability as the source of the coefficients, N1 (shallow): Malkus 1956 claims kappa with
+no empirical parameter but an intercept that is too small; Reynolds & Tiederman 1967 and Kashyap et al. 2024 find the
+mean profile stable under every one-point closure; Sen & Veeravalli (2000, 2007) are cited as making marginality work
+with an anisotropic eddy viscosity (not obtained). Papers needed are listed in the report and asked of the owner.

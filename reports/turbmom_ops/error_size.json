@@ -24,8 +24,10 @@
    "e for error-% rows is value / 100 (the reference is the band centre)"
   ],
   "not_a_ranking": "no statistic here ranks the models; the median is 0 whenever half the weighted rows pass",
+  "provenance": "Version 1's free choices were fixed on 2026-12-16 in the same commit as its first numbers, AFTER the judge's recomputation (judge/error_size_and_registry_audit.md) had shown which choices favour which model. They are therefore not blind: read them as one labelled reading among the alternatives the judge listed, not as a definition chosen before the numbers were known",
   "history": [
-   "1 (2026-12-16): first version, after the judge audit reports/turbmom_ops/judge/error_size_and_registry_audit.md (fixes 5-9)"
+   "1 (2026-12-16): first version, after the judge audit reports/turbmom_ops/judge/error_size_and_registry_audit.md (fixes 5-9)",
+   "1, implementation fix (2026-12-16, judge/ladder_and_error_size_v1_audit.md B1): rows without a printed band are now left out for every model as the definition states (S-A's three KKH fixed-wall rows had been counted as 'no solver', |z| = inf, in its penalised statistic); the definition is unchanged"
   ]
  },
  "models": {
@@ -161,10 +163,10 @@
      "rows": 26,
      "inside_band": 10,
      "none_by_reason": {
-      "no solver": 3,
+      "no solver": 0,
       "not converged": 0,
       "not in the audited reading": 0,
-      "band not printed": 0
+      "band not printed": 3
      },
      "median_abs_e": 0.035146321275313364
     },
@@ -241,10 +243,10 @@
      ]
     },
     "penalised": {
-     "median": 0.5653495689838773,
-     "p75": 6.869585738521786,
-     "n_rows": 71,
-     "n_inf": 13,
+     "median": 0.5135747118617546,
+     "p75": 4.610960938131266,
+     "n_rows": 68,
+     "n_inf": 10,
      "families_counted": [
       "wall",
       "bl",
@@ -254,10 +256,10 @@
     "n_value": 58,
     "n_none": 18,
     "none_by_reason": {
-     "no solver": 10,
+     "no solver": 7,
      "not converged": 8,
      "not in the audited reading": 0,
-     "band not printed": 0
+     "band not printed": 3
     },
     "passed": 33,
     "inside_band": 33,
@@ -1517,8 +1519,8 @@
    "z": null,
    "e": null,
    "passed": false,
-   "reason": "no solver",
-   "note": "no solver on this path (log '–')"
+   "reason": "band not printed",
+   "note": "no solver on this path (log '–'); band not printed, so left out like every model's cell on this row"
   },
   {
    "family": "wall",
@@ -1565,8 +1567,8 @@
    "z": null,
    "e": null,
    "passed": false,
-   "reason": "no solver",
-   "note": "no solver on this path (log '–')"
+   "reason": "band not printed",
+   "note": "no solver on this path (log '–'); band not printed, so left out like every model's cell on this row"
   },
   {
    "family": "wall",
@@ -1613,8 +1615,8 @@
    "z": null,
    "e": null,
    "passed": false,
-   "reason": "no solver",
-   "note": "no solver on this path (log '–')"
+   "reason": "band not printed",
+   "note": "no solver on this path (log '–'); band not printed, so left out like every model's cell on this row"
   },
   {
    "family": "wall",

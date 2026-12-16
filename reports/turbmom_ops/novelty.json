@@ -1023,6 +1023,38 @@
    "difference": "free-shear edges as harmonic surfaces with the wall kappa (N3, unconfirmed) and one algebraic constant set across walls, BLs and free shear (N2); (r/R)^q PENDING on Patel 1973, Boersma & Breugem 2011, Cebeci 1970",
    "report": "reports/turbmom_ops/prior_art_reports/novelty_audit_principle.md",
    "second_check": null
+  },
+  {
+   "date": "2026-12-16",
+   "commit": "6e94b7d",
+   "confidence": "medium",
+   "depth": "shallow",
+   "report": "reports/turbmom_ops/prior_art_reports/d77_after_and_marginal_stability_before.md",
+   "item": "D77",
+   "kind": "negative",
+   "title": "D77: the examined consistency conditions do not fix p, q, c, kappa or A within the Principle's form",
+   "stage": "after",
+   "rating": "N2",
+   "read_in_full": 2,
+   "nearest": "Bi 2026 (arXiv:2612.06983) with She, Chen & Hussain 2017: p=1/2 from the exact log law, core exponent -1/2 from symmetry, kappa stated not derivable",
+   "difference": "nearest work not excluded; not found: the multi-condition sweep within tau^p (r/R)^q, W(p) = -H_{1/2-p}/kappa, the edge-branch far wake and c > 1; centreline regularity and p=1/2 are N0",
+   "second_check": null
+  },
+  {
+   "date": "2026-12-16",
+   "commit": "6e94b7d",
+   "confidence": "medium",
+   "depth": "shallow",
+   "report": "reports/turbmom_ops/prior_art_reports/d77_after_and_marginal_stability_before.md",
+   "item": "D78 (marginal stability sets the coefficients)",
+   "kind": "idea",
+   "title": "Coefficients of an eddy-viscosity rule set by marginal stability of the mean flow",
+   "stage": "before",
+   "rating": "N1",
+   "read_in_full": 1,
+   "nearest": "Malkus 1956 (marginal mean profile, kappa claimed, B fails) with Sen & Veeravalli 2000 / Sen et al. 2007 (anisotropic eddy-viscosity operator)",
+   "difference": "coefficients of an eddy-viscosity rule as the marginality outputs, across flows; equivalent after rearrangement for the channel; known failures: Reynolds & Tiederman 1967, Kashyap et al. 2024 (every one-point closure stable)",
+   "second_check": null
   }
  ],
  "owed": [

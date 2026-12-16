@@ -7,7 +7,8 @@ src/turbmom that is entered.  Results of the jobs are discarded and never printe
 expressions are attributed to their enclosing function.  Output: reports/turbmom_ops/constants/<rule>_path.json,
 which tools/constants.py reads (every traced function must be scanned or listed as not scanned with a reason).
 
-    python tools/constants_trace.py principle        # about 10 minutes on 4 cores (the high-Re BL is the longest)
+    python tools/constants_trace.py principle          # about 10 minutes on 4 cores (the high-Re BL is the longest)
+    python tools/constants_trace.py baseline_textbook  # the test ladder's textbook baseline (SPECS below)
 """
 import hashlib
 import json
@@ -22,6 +23,8 @@ JOBS = [("parallel", "channel550"), ("parallel", "pipe1132"), ("parallel", "open
         ("parallel", "couette509"), ("kkh", "CP1"), ("zpg", None), ("apg", "b1n"), ("sim", "plane_jet"),
         ("sim", "round_jet"), ("sim", "plane_wake"), ("wakemarch", None), ("mix", 0.6), ("walljet", None),
         ("zpghi", None)]
+# registries whose rule is not a scorecard MODELS name: the model spec the scorecard runs for them
+SPECS = {"baseline_textbook": dict(path="sigma", closure="principle", ladder=dict(rule="textbook"))}
 
 
 def _child(model, kind, case):
@@ -37,9 +40,11 @@ def _child(model, kind, case):
             q = co.co_qualname.split(".<locals>.")
             q = [x for x in q if not x.startswith("<")] if any(x.startswith("<") for x in q) else q
             seen.add(f"{os.path.relpath(co.co_filename, ROOT)}:{'.'.join(q)}")
+    from turbmom import numerics as NUM
+    NUM.reset(record=True)          # the recorder is live in the runs that produced the bar (validation/turbmom_r106_common.py)
     sys.setprofile(prof)
     try:
-        SC._job(dict(SC.MODELS[model]), kind, case, cfg)
+        SC._job(dict(SPECS[model]) if model in SPECS else dict(SC.MODELS[model]), kind, case, cfg)
         ok = True
     except Exception as e:                                   # report, do not hide
         ok = repr(e)[:200]
@@ -65,7 +70,8 @@ def main(model):
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     out = dict(rule=model, traced_at=head, source_sha256_16=sha,
                method="tools/constants_trace.py: src/turbmom/scorecard.py _job for each job kind (FAST cfg with "
-                      "wake_march and zpghi), sys.setprofile on every Python call into src/turbmom",
+                      "wake_march and zpghi), with the loop recorder on (numerics.reset(record=True), as in the "
+                      "Result 106 runs that produced the bar), sys.setprofile on every Python call into src/turbmom",
                jobs=[[k, c] for k, c in JOBS], functions=funcs)
     p = ROOT / "reports/turbmom_ops/constants" / f"{model}_path.json"
     p.write_text(json.dumps(out, indent=1) + "\n")

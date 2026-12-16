@@ -65,8 +65,15 @@ DEFINITION = dict(
         "rows without a printed band are left out for every model; families where no model has a value are left out",
         "e for error-% rows is value / 100 (the reference is the band centre)"],
     not_a_ranking="no statistic here ranks the models; the median is 0 whenever half the weighted rows pass",
+    provenance=("Version 1's free choices were fixed on 2026-12-16 in the same commit as its first numbers, AFTER the "
+                "judge's recomputation (judge/error_size_and_registry_audit.md) had shown which choices favour which "
+                "model. They are therefore not blind: read them as one labelled reading among the alternatives the "
+                "judge listed, not as a definition chosen before the numbers were known"),
     history=["1 (2026-12-16): first version, after the judge audit reports/turbmom_ops/judge/"
-             "error_size_and_registry_audit.md (fixes 5-9)"])
+             "error_size_and_registry_audit.md (fixes 5-9)",
+             "1, implementation fix (2026-12-16, judge/ladder_and_error_size_v1_audit.md B1): rows without a printed "
+             "band are now left out for every model as the definition states (S-A's three KKH fixed-wall rows had "
+             "been counted as 'no solver', |z| = inf, in its penalised statistic); the definition is unchanged"])
 MODELS = {"Principle": "Principle", "S-A": "Spalart–Allmaras", "k-w 2006": "k-ω (2006)"}
 
 NO_SOLVER = "no solver"
@@ -282,6 +289,9 @@ def build():
                 cell["reason"] = NO_SOLVER if committed.startswith("–") else NOT_AUDITED
                 cell["note"] = "no solver on this path (log '–')" if cell["reason"] == NO_SOLVER else \
                     f"committed {committed}; left out of the numerics audit (Result 105), counted as failed"
+                if r["lo"] is None:             # the stated rule: rows without a printed band are left out for
+                    cell["reason"] = NO_BAND    # every model, whatever else holds (judge finding B1, 2026-12-16)
+                    cell["note"] += "; band not printed, so left out like every model's cell on this row"
             else:
                 val, conv, ok, note = cur
                 cell.update(value=val, note=note)
@@ -493,6 +503,8 @@ def render(spec, cells, st):
         L.append(f"- {x}")
     L.append("")
     L.append("History: " + "; ".join(DEFINITION["history"]) + ".")
+    L.append("")
+    L.append("**When the choices were fixed.** " + DEFINITION["provenance"] + ".")
     L.append("")
     L.append("## Every row")
     L.append("")

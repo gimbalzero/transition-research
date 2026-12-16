@@ -1,117 +1,210 @@
-Test ladder (validation/turbmom_ladder.py): candidate 'principle' beside the baselines bare, fixed factor 0.8
-  principle          = {'path': 'sigma', 'closure': 'principle'}
-  bare               = {'path': 'sigma', 'closure': 'principle', 'const': {'p': 0.0, 'q': 0.0, 'damp': False}}
-  fixed factor 0.8   = {'path': 'sigma', 'closure': 'principle', 'const': {'p': 0.0, 'q': 0.0, 'damp': False, 'outer_fac': 0.8}}
-primary: scorecard full mode (the published grids); coarse: par_n 200, kkh_n 601, zpg_dx 0.04, sim_n 501; finer where the published grid is not converged: step 3 mixing layers mix_n 6401 / 3201 (mix_dx 0.01 both), step 4 APG apg_dx 0.005 / 0.01
-cell: value, † = primary and coarse differ by more than 2% (counts as no value), z = beyond the band edge in band half-widths (inf = no value), ✓/✗ = passed/not
-NOTE: the Principle has 5 fitted constants; this run exercises the ladder only and is no evidence.
+Test ladder (validation/turbmom_ladder.py): candidate 'principle' beside the textbook baseline (the baseline to beat) and the bare kappa y floor
 
-## Step 2: wall flows (channel, pipe, open channel, Couette, Couette-Poiseuille)
+VERDICT RULE (frozen 2026-12-16, committed before the rebuilt ladder's first log; criterion set by the coordinator):
+On each of steps 2, 3 and 4 the candidate BEATS the textbook baseline when both hold:
+  (a) it passes strictly more of the step's rows than the textbook baseline, and
+  (b) its median |z| over the rows where both it and the textbook baseline have a value is lower than or equal to
+      the textbook baseline's median |z| over the same rows.
+Anything else, a tie in rows passed included, is "does not beat". If no row has a value for both, (b) fails.
+A row passes only inside its band with every two-grid check of the row within 2%; a row with a failed check, a stop
+test not met, or no value has no value (z = inf, not passed). The floor (bare kappa y) and the fitted references
+(Principle, S-A, k-omega, read from the bar) are printed for scale and take no part in the verdict. A ladder pass is
+not a bar pass.
 
-| Row | Quantity | Band | principle | bare | fixed factor 0.8 |
-|---|---|---|---|---|---|
-| channel, Re_tau 186 | drag error % | -3 to 3 | +1.7% z 0.00 ✓ | +230.5% z 75.84 ✗ | +140.2% z 45.75 ✗ |
-| channel, Re_tau 550 | drag error % | -3 to 3 | -1.7% z 0.00 ✓ | +163.3% z 53.45 ✗ | +86.2% z 27.72 ✗ |
-| channel, Re_tau 934 | drag error % | -3 to 3 | +0.2% z 0.00 ✓ | +148.5% z 48.51 ✗ | +74.0% z 23.65 ✗ |
-| channel, Re_tau 2000 | drag error % | -3 to 3 | +0.6% z 0.00 ✓ | +127.1% z 41.38 ✗ | +57.2% z 18.06 ✗ |
-| channel, Re_tau 4179 | drag error % | -3 to 3 | -0.5% z 0.00 ✓ | +108.5% z 35.15 ✗ | +43.0% z 13.33 ✗ |
-| pipe, Re_tau 496 | drag error % | -3 to 3 | +0.1% z 0.00 ✓ | +190.6% z 62.53 ✗ | +107.7% z 34.89 ✗ |
-| pipe, Re_tau 1132 | drag error % | -3 to 3 | +1.4% z 0.00 ✓ | +159.4% z 52.12 ✗ | +82.1% z 26.38 ✗ |
-| pipe, Re_tau 1972 | drag error % | -3 to 3 | +1.9% z 0.00 ✓ | +142.2% z 46.40 ✗ | +68.6% z 21.85 ✗ |
-| pipe, Re_tau 3027 | drag error % | -3 to 3 | +1.4% z 0.00 ✓ | +129.5% z 42.16 ✗ | +58.7% z 18.58 ✗ |
-| pipe, Re_tau 6008 | drag error % | -3 to 3 | +1.4% z 0.00 ✓ | +114.0% z 36.98 ✗ | +46.8% z 14.60 ✗ |
-| pipe, Re_tau 12055 | drag error % | -3 to 3 | +0.8% z 0.00 ✓ | +100.3% z 32.44 ✗ | +36.5% z 11.18 ✗ |
-| open channel, Re_tau 181 | drag error % | -3 to 3 | +3.5% z 0.17 ✗ | +238.6% z 78.52 ✗ | +146.3% z 47.78 ✗ |
-| open channel, Re_tau 541 | drag error % | -3 to 3 | +1.0% z 0.00 ✓ | +171.3% z 56.09 ✗ | +91.8% z 29.61 ✗ |
-| open channel, Re_tau 994 | drag error % | -3 to 3 | +1.5% z 0.00 ✓ | +149.5% z 48.84 ✗ | +74.5% z 23.82 ✗ |
-| open channel, Re_tau 1996 | drag error % | -3 to 3 | +1.4% z 0.00 ✓ | +128.9% z 41.96 ✗ | +58.4% z 18.46 ✗ |
-| open channel, Re_tau 3009 | drag error % | -3 to 3 | +0.4% z 0.00 ✓ | +117.0% z 38.01 ✗ | +49.4% z 15.47 ✗ |
-| open channel, Re_tau 6010 | drag error % | -3 to 3 | +1.1% z 0.00 ✓ | +105.1% z 34.02 ✗ | +40.1% z 12.38 ✗ |
-| plane Couette, Re_tau 170 | drag error % | -3 to 3 | -3.5% z 0.17 ✗ | +132.8% z 43.28 ✗ | +64.4% z 20.47 ✗ |
-| plane Couette, Re_tau 258 | drag error % | -3 to 3 | -3.9% z 0.30 ✗ | +118.5% z 38.50 ✗ | +53.0% z 16.68 ✗ |
-| plane Couette, Re_tau 509 | drag error % | -3 to 3 | -7.0% z 1.32 ✗ | +95.0% z 30.67 ✗ | +35.1% z 10.71 ✗ |
-| plane Couette, Re_tau 989 | drag error % | -3 to 3 | -6.3% z 1.08 ✗ | +84.0% z 27.02 ✗ | +26.5% z 7.83 ✗ |
-| plane Couette, Re_tau 1033 | drag error % | -3 to 3 | -5.5% z 0.82 ✗ | +84.9% z 27.29 ✗ | +27.0% z 8.00 ✗ |
-| plane Couette, Re_tau 1975 | drag error % | -3 to 3 | -2.7% z 0.00 ✓ | +80.5% z 25.84 ✗ | +23.2% z 6.73 ✗ |
-| Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | -3 to 3 | -0.1% z 0.00 ✓ | +10.2% z 2.41 ✗ | +5.9% z 0.97 ✗ |
-| Couette-Poiseuille (KKH), CP1 | Re_tau error % (moving wall) | -3 to 3 | +0.1% z 0.00 ✓ | -50.9% z 15.97 ✗ | -24.5% z 7.18 ✗ |
-| Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | -3 to 3 | -0.3% z 0.00 ✓ | +13.3% z 3.45 ✗ | +7.1% z 1.35 ✗ |
-| Couette-Poiseuille (KKH), CP2 | Re_tau error % (moving wall) | -3 to 3 | +11.2% z 2.73 ✗ | +25.0% z 7.34 ✗ | -52.0% z 16.34 ✗ |
-| Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | -3 to 3 | -1.1% z 0.00 ✓ | +15.7% z 4.22 ✗ | +7.7% z 1.55 ✗ |
-| Couette-Poiseuille (KKH), CP3 | Re_tau error % (moving wall) | -3 to 3 | +55.3% z 17.42 ✗ | +398.4% z 131.82 ✗ | +236.5% z 77.85 ✗ |
+  principle            = {'path': 'sigma', 'closure': 'principle'}
+  textbook             = {'path': 'sigma', 'closure': 'principle', 'ladder': {'rule': 'textbook'}}  (src/turbmom/baselines.py TEXTBOOK; registry constants/baseline_textbook.json)
+  floor (bare 0.41 y)  = {'path': 'sigma', 'closure': 'principle', 'ladder': {'rule': 'floor'}}  (steps 2 and 4 only)
+Baseline sources: Van Driest damping, A+ 26, and kappa 0.41 as given in the Georgia Tech AE turbulence-modelling
+  notes (algebraic models, part 2); free shear lam 0.125 plane / 0.11 axisymmetric and the width y_G from Launder,
+  Morse, Rodi & Spalding 1973, NASA SP-321, Table 1, p. 408 (NTRS 19730019433). The outer cap 0.09 delta
+  (Escudier 1966, as quoted in Launder & Spalding 1972 and Wilcox): a textbook value cited from memory by the
+  coordinator, primary source not read; registered fitted. The step-4 threshold rests on it.
+  Chosen by the ladder (registered 'chosen'): delta per flow (half-height, radius, depth, half-gap, delta99), the
+  wall-jet composition of the Van Driest branch with Launder's two regions, and the 10%/90% and 99% points.
+  The remesh trigger of sigma.march (grid stretching when an edge passes 75% of the domain) reads sigma's edge
+  position (c x the 1% point): it moves grid nodes, not the length; the two-grid checks cover it.
+  Seen before the verdict rule was frozen: smoke-test values of the textbook baseline on single jobs (no table),
+  including mixing-layer values with and without a cut of the length beyond the layer (baselines.py docstring);
+  that cut check is NOT committed (scratch runs only).
+Condition (b) is 'lower or equal', where the first ladder (2026-12-16, withdrawn) used a strict 'lower': the
+  coordinator's brief for the rebuild set it so. A strict (b) fails whenever both medians are 0 (half the
+  rows inside the band), so it could block a candidate that passes more rows; (a) stays strict, so a tie in
+  rows passed still does not beat. The change was made before this ladder's first log, after the first's.
+‡ = scored no value for this rule because the harness sets the value (ARTEFACT; reason under the step).
+NOTE: the Principle has 6 fitted constants; this run exercises the ladder only and is no evidence.
+cell: ladder value; † + direction (x/y) = that two-grid check differs by more than 2% (no value); * = stop test not met (no value); z = beyond the band edge in band half-widths (inf = no value); ✓/✗ = passed/not.
+bar columns: the bar's value and mark (Result 113 reading via reports/turbmom_ops/error_size.json); – = no value on the bar. A ladder pass is not a bar pass: the grids differ (see each step).
 
-| Rule | rows passed (converged) | rows with no value (not converged or none) | median z |
-|---|---|---|---|
-| principle | 21/29 | 0 | 0.00 |
-| bare | 0/29 | 0 | 38.50 |
-| fixed factor 0.8 | 0/29 | 0 | 16.68 |
+## Step 2: wall flows (channel, pipe, open channel, plane Couette, Couette-Poiseuille fixed wall): 26 bar rows
 
-VERDICT step 2: candidate 'principle' BEATS both baselines (vs bare: median |z| 0 vs 38.5, passed 21 vs 0; vs fixed factor 0.8: median |z| 0 vs 16.7, passed 21 vs 0)
+primary = full mode (rans1d.grid n 600, y+ 0.05; kkh_n 1201), the bar's own job recipe
+two-grid checks (direction: what is varied):
+  - y: wall-normal, n 600 -> 1200 with the first point y+ 0.05 -> 0.025  [parallel]
+  - y: wall-normal, kkh_n 1201 -> 2401 (cosine grid: the first point is refined with n)  [kkh]
 
-Log law the rule produces: U+ = (1/kappa_eff) ln y+ + B, least squares over 30 < y+ < 0.15 Re_tau, channel Re_tau 4179 (primary n 600 / coarse n 200)
-| Rule | 1/kappa_eff | kappa_eff | B | points | primary vs coarse |
+| Row | Quantity | Band | principle (ladder) | textbook (ladder) | floor (bare 0.41 y) (ladder) | candidate (bar) | Principle (bar) | S-A (bar) | k-w 2006 (bar) |
+|---|---|---|---|---|---|---|---|---|---|
+| channel, Re_tau 186 | drag error % | -3 to 3 | +1.7% z 0.00 ✓ | +7.2% z 1.40 ✗ | +241.3% z 79.44 ✗ | +1.7% ✓ | +1.7% ✓ | -3.0% ✓ | +6.6% ✗ |
+| channel, Re_tau 550 | drag error % | -3 to 3 | -1.7% z 0.00 ✓ | -0.6% z 0.00 ✓ | +172.6% z 56.55 ✗ | -1.7% ✓ | -1.7% ✓ | -1.4% ✓ | -0.4% ✓ |
+| channel, Re_tau 934 | drag error % | -3 to 3 | +0.2% z 0.00 ✓ | +0.9% z 0.00 ✓ | +157.6% z 51.52 ✗ | +0.2% ✓ | +0.2% ✓ | +1.5% ✓ | +0.6% ✓ |
+| channel, Re_tau 2000 | drag error % | -3 to 3 | +0.6% z 0.00 ✓ | +1.2% z 0.00 ✓ | +135.7% z 44.22 ✗ | +0.6% ✓ | +0.6% ✓ | +2.5% ✓ | +0.2% ✓ |
+| channel, Re_tau 4179 | drag error % | -3 to 3 | -0.5% z 0.00 ✓ | +0.2% z 0.00 ✓ | +116.4% z 37.82 ✗ | -0.5% ✓ | -0.5% ✓ | +1.8% ✓ | -1.2% ✓ |
+| pipe, Re_tau 496 | drag error % | -3 to 3 | +0.1% z 0.00 ✓ | +8.4% z 1.80 ✗ | +200.6% z 65.85 ✗ | +0.1% ✓ | +0.1% ✓ | +1.3% ✓ | +3.0% ✓ |
+| pipe, Re_tau 1132 | drag error % | -3 to 3 | +1.4% z 0.00 ✓ | +8.3% z 1.78 ✗ | +168.7% z 55.23 ✗ | +1.5% ✓ | +1.5% ✓ | +4.5% ✗ | +2.6% ✓ |
+| pipe, Re_tau 1972 | drag error % | -3 to 3 | +1.9% z 0.00 ✓ | +8.3% z 1.77 ✗ | +151.1% z 49.38 ✗ | +1.9% ✓ | +1.9% ✓ | +5.5% ✗ | +2.4% ✓ |
+| pipe, Re_tau 3027 | drag error % | -3 to 3 | +1.4% z 0.00 ✓ | +7.6% z 1.54 ✗ | +138.1% z 45.02 ✗ | +1.4% ✓ | +1.4% ✓ | +5.2% ✗ | +1.6% ✓ |
+| pipe, Re_tau 6008 | drag error % | -3 to 3 | +1.4% z 0.00 ✓ | +7.3% z 1.44 ✗ | +122.2% z 39.72 ✗ | +1.4% ✓ | +1.4% ✓ | +5.4% ✗ | +1.2% ✓ |
+| pipe, Re_tau 12055 | drag error % | -3 to 3 | +0.8% z 0.00 ✓ | +6.6% z 1.19 ✗ | +108.1% z 35.05 ✗ | +0.8% ✓ | +0.8% ✓ | +4.9% ✗ | +0.4% ✓ |
+| open channel, Re_tau 181 | drag error % | -3 to 3 | +3.5% z 0.17 ✗ | +9.4% z 2.13 ✗ | +249.6% z 82.20 ✗ | +3.5% ✗ | +3.5% ✗ | -1.5% ✓ | +8.6% ✗ |
+| open channel, Re_tau 541 | drag error % | -3 to 3 | +1.0% z 0.00 ✓ | +2.1% z 0.00 ✓ | +180.9% z 59.28 ✗ | +1.0% ✓ | +1.0% ✓ | +1.2% ✓ | +2.3% ✓ |
+| open channel, Re_tau 994 | drag error % | -3 to 3 | +1.5% z 0.00 ✓ | +2.1% z 0.00 ✓ | +158.6% z 51.87 ✗ | +1.5% ✓ | +1.5% ✓ | +2.8% ✓ | +1.8% ✓ |
+| open channel, Re_tau 1996 | drag error % | -3 to 3 | +1.4% z 0.00 ✓ | +1.9% z 0.00 ✓ | +137.5% z 44.82 ✗ | +1.4% ✓ | +1.4% ✓ | +3.3% ✗ | +1.0% ✓ |
+| open channel, Re_tau 3009 | drag error % | -3 to 3 | +0.4% z 0.00 ✓ | +1.0% z 0.00 ✓ | +125.3% z 40.75 ✗ | +0.4% ✓ | +0.4% ✓ | +2.5% ✓ | -0.2% ✓ |
+| open channel, Re_tau 6010 | drag error % | -3 to 3 | +1.1% z 0.00 ✓ | +1.9% z 0.00 ✓ | +113.0% z 36.66 ✗ | +1.1% ✓ | +1.1% ✓ | +3.5% ✗ | +0.3% ✓ |
+| plane Couette, Re_tau 170 | drag error % | -3 to 3 | -3.5% z 0.17 ✗ | -38.2% z 11.74 ✗ | +141.1% z 46.03 ✗ | -3.5% ✗ | -3.5% ✗ | -16.8% ✗ | -9.8% ✗ |
+| plane Couette, Re_tau 258 | drag error % | -3 to 3 | -3.9% z 0.30 ✗ | -38.1% z 11.72 ✗ | +126.4% z 41.14 ✗ | -3.9% ✗ | -3.9% ✗ | -15.7% ✗ | -10.4% ✗ |
+| plane Couette, Re_tau 509 | drag error % | -3 to 3 | -7.0% z 1.32 ✗ | -38.7% z 11.88 ✗ | +102.3% z 33.09 ✗ | -7.0% ✗ | -7.0% ✗ | -16.8% ✗ | -13.3% ✗ |
+| plane Couette, Re_tau 989 | drag error % | -3 to 3 | -6.3% z 1.08 ✗ | -36.5% z 11.15 ✗ | +91.1% z 29.36 ✗ | -6.2% ✗ | -6.2% ✗ | -15.1% ✗ | -12.5% ✗ |
+| plane Couette, Re_tau 1033 | drag error % | -3 to 3 | -5.5% z 0.82 ✗ | -35.8% z 10.94 ✗ | +91.9% z 29.65 ✗ | -5.5% ✗ | -5.5% ✗ | -14.4% ✗ | -11.7% ✗ |
+| plane Couette, Re_tau 1975 | drag error % | -3 to 3 | -2.7% z 0.00 ✓ | -32.2% z 9.74 ✗ | +87.5% z 28.18 ✗ | -2.7% ✓ | -2.7% ✓ | -11.0% ✗ | -8.9% ✗ |
+| Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | -3 to 3 | -0.1% z 0.00 ✓ | -4.4% z 0.46 ✗ | +10.7% z 2.58 ✗ | -0.1% ✓ | -0.1% ✓ | – | -0.3% ✓ |
+| Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | -3 to 3 | -0.3% z 0.00 ✓ | -4.0% z 0.35 ✗ | +14.1% z 3.69 ✗ | -0.3% ✓ | -0.3% ✓ | – | -0.1% ✓ |
+| Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | -3 to 3 | -1.1% z 0.00 ✓ | -6.0% z 1.01 ✗ | +16.6% z 4.53 ✗ | -1.1% ✓ | -1.1% ✓ | – | -1.5% ✓ |
+
+| Rule | rows passed on the ladder (every check within 2%) | rows with no value | median z (no value = inf) | rows passed on the bar |
+|---|---|---|---|---|
+| principle | 20/26 | 0 | 0.00 | 20/26 |
+| textbook | 9/26 | 0 | 1.30 | not on the bar |
+| floor (bare 0.41 y) | 0/26 | 0 | 42.68 | not on the bar |
+| Principle (fitted reference, not run here) | | | | 20/26 |
+| S-A (fitted reference, not run here) | | | | 10/26 |
+| k-w 2006 (fitted reference, not run here) | | | | 18/26 |
+
+VERDICT step 2: candidate 'principle' BEATS the textbook baseline ((a) rows passed 20 vs 9: yes; (b) median |z| on the 26 rows both have: 0 vs 1.3: yes)
+
+Log law, READING ONLY, not part of the verdict (a rule given kappa as an input reproduces the slope trivially): U+ = (1/kappa_eff) ln y+ + B, least squares over 30 < y+ < 0.15 Re_tau, channel Re_tau 4179, primary grid (n 600, y+ 0.05) and the step's y check (n 1200, y+ 0.025)
+| Rule | 1/kappa_eff | kappa_eff | B | points | primary vs check |
 |---|---|---|---|---|---|
 | principle | 2.570 | 0.3891 | 4.676 | 160 | agree within 2% |
-| bare | 2.414 | 0.4143 | -0.949 | 160 | agree within 2% |
-| fixed factor 0.8 | 3.009 | 0.3324 | -1.828 | 160 | agree within 2% |
-(fixed factor 0.8 = bare on every step-2 row: a parallel flow has no edge, so the outer argument it scales is inert there.)
+| textbook | 2.455 | 0.4074 | 5.100 | 160 | agree within 2% |
+| floor (bare 0.41 y) | 2.362 | 0.4235 | -0.877 | 160 | agree within 2% |
 
-## Step 3: free shear (similarity jets and wake, marched mixing layers, ratios)
+## Step 3: free shear (similarity jets and wake, marched wake, mixing layers, wall jet, ratios): 11 bar rows
 
-| Row | Quantity | Band | principle | bare | fixed factor 0.8 |
-|---|---|---|---|---|---|
-| plane jet, self-similar | spreading rate S | 0.1 to 0.11 | 0.1814 z 14.28 ✗ | 0.1814 z 14.28 ✗ | 0.1161 z 1.22 ✗ |
-| round jet, self-similar | spreading rate S | 0.086 to 0.102 | 0.1239 z 2.74 ✗ | 0.2157 z 14.21 ✗ | 0.1380 z 4.50 ✗ |
-| plane wake, self-similar | spreading rate S | 0.06 to 0.105 | 0.0695 z 0.00 ✓ | 0.0695 z 0.00 ✓ | 0.0445 z 0.69 ✗ |
-| mixing layer, r = 0 (marched) | spreading rate S | 0.06 to 0.11 | 0.0692 z 0.00 ✓ | 0.0692 z 0.00 ✓ | 0.0701 z 0.00 ✓ |
-| mixing layer, r = 0.6 (marched) | spreading rate S | 0.06 to 0.11 | 0.0580 z 0.08 ✗ | 0.0580 z 0.08 ✗ | 0.0372 z 0.91 ✗ |
-| mixing layer, r = 0.9 (marched) | spreading rate S | 0.06 to 0.11 | 0.0580 z 0.08 ✗ | 0.0580 z 0.08 ✗ | 0.0371 z 0.91 ✗ |
-| ratio, self-similar | S_wake / S_plane jet | 0.55 to 1.05 | 0.38 z 0.67 ✗ | 0.38 z 0.67 ✗ | 0.38 z 0.67 ✗ |
-| ratio, self-similar | S_round / S_plane | 0.82 to 1 | 0.68 z 1.52 ✗ | 1.19 z 2.10 ✗ | 1.19 z 2.10 ✗ |
+primary = full mode except mix_n 6401 (full mode 801 is not converged: R113 F7 has r = 0 not converged)
+two-grid checks (direction: what is varied):
+  - y: xi grid, sim_n 1001 -> 2001  [sim]
+  - x: streamwise, wm_dx 0.01 -> 0.005  [wakemarch]
+  - y: cross-stream, wm_y (301, 300) -> (601, 600)  [wakemarch]
+  - y: cross-stream, mix_n 6401 -> 3201  [mix]
+  - x: streamwise, mix_dx 0.01 -> 0.005  [mix]
+  - x: streamwise, wj_dx 0.005 -> 0.0025  [walljet]
+  - not varied: wall jet: the wall-normal grid is fixed inside the harness job (500 points), not varied here
+the floor is not run here: a bare kappa y length needs a wall; in free shear only the textbook baseline is the comparison.
 
-| Rule | rows passed (converged) | rows with no value (not converged or none) | median z |
-|---|---|---|---|
-| principle | 2/8 | 0 | 0.37 |
-| bare | 2/8 | 0 | 0.37 |
-| fixed factor 0.8 | 1/8 | 0 | 0.91 |
+| Row | Quantity | Band | principle (ladder) | textbook (ladder) | candidate (bar) | Principle (bar) | S-A (bar) | k-w 2006 (bar) |
+|---|---|---|---|---|---|---|---|---|
+| plane jet, self-similar | spreading rate S | 0.1 to 0.11 | 0.1814 z 14.28 ✗ | 0.0951 z 0.99 ✗ | 0.1814 ✗ | 0.1814 ✗ | 0.1435 ✗ | 0.1070 ✓ |
+| round jet, self-similar | spreading rate S | 0.086 to 0.102 | 0.1239 z 2.74 ✗ | 0.0845 z 0.18 ✗ | 0.1239 ✗ | 0.1239 ✗ | 0.2504 ✗ | 0.0915 ✓ |
+| plane wake, self-similar | spreading rate S | 0.06 to 0.105 | 0.0695 z 0.00 ✓ | 0.0374 z 1.01 ✗ | 0.0695 ✓ | 0.0695 ✓ | 0.1168 ✗ | 0.1104 ✗ |
+| plane wake, marched in physical coordinates, y_1/2 15-30 | spreading rate S | 0.06 to 0.105 | 0.0684 z 0.00 ✓ | 0.0373 z 1.01 ✗ | 0.0692 ✓ | 0.0692 ✓ | 0.1190 ✗ | 0.0379 ✗ |
+| mixing layer, r = 0 (marched) | spreading rate S | 0.06 to 0.11 | 0.0692†x z inf ✗ | 0.7246‡ z inf ✗ | 0.2038 ✗ | 0.2038 ✗ | 0.0829 ✓ | 0.0822 ✓ |
+| mixing layer, r = 0.6 (marched) | spreading rate S | 0.06 to 0.11 | 0.0580 z 0.08 ✗ | 0.0844 z 0.00 ✓ | 0.0582 ✗ | 0.0582 ✗ | 0.0654 ✓ | 0.0684 ✓ |
+| mixing layer, r = 0.9 (marched) | spreading rate S | 0.06 to 0.11 | 0.0580 z 0.08 ✗ | 0.0844 z 0.00 ✓ | 0.0580 ✗ | 0.0580 ✗ | 0.0648 ✓ | 0.0678 ✓ |
+| wall jet, marched | spreading rate S | 0.073 to 0.081 | 0.0694 z 0.89 ✗ | 0.1029 z 5.47 ✗ | – | – | – | – |
+| wall jet, marched | y_m/y_1/2 | 0.13 to 0.17 | 0.117 z 0.63 ✗ | 0.091 z 1.93 ✗ | – | – | – | – |
+| ratio, self-similar | S_wake / S_plane jet | 0.55 to 1.05 | 0.38 z 0.67 ✗ | 0.39 z 0.63 ✗ | 0.38 ✗ | 0.38 ✗ | 0.81 ✓ | 1.03 ✓ |
+| ratio, self-similar | S_round / S_plane | 0.82 to 1 | 0.68 z 1.52 ✗ | 0.89 z 0.00 ✓ | 0.68 ✗ | 0.68 ✗ | 1.75 ✗ | 0.86 ✓ |
 
-VERDICT step 3: candidate 'principle' does NOT beat both baselines (vs bare: median |z| 0.374 vs 0.374, passed 2 vs 2; vs fixed factor 0.8: median |z| 0.374 vs 0.913, passed 2 vs 1)
-(bare = the principle's free-shear length except the round jet's radius factor: with no wall the principle has no damping and no stress factor.)
+| Rule | rows passed on the ladder (every check within 2%) | rows with no value | median z (no value = inf) | rows passed on the bar |
+|---|---|---|---|---|
+| principle | 2/11 | 1 | 0.67 | 2/11 |
+| textbook | 3/11 | 1 | 0.99 | not on the bar |
+| Principle (fitted reference, not run here) | | | | 2/11 |
+| S-A (fitted reference, not run here) | | | | 4/11 |
+| k-w 2006 (fitted reference, not run here) | | | | 7/11 |
 
-## Step 4: boundary layers (ZPG rows; APG group b2n), two inflow stations
+VERDICT step 3: candidate 'principle' does NOT beat the textbook baseline ((a) rows passed 2 vs 3: no; (b) median |z| on the 10 rows both have: 0.648 vs 0.809: yes)
 
-start A: ZPG Re_theta 677, APG x = 347 (the scorecard's); start B: ZPG Re_theta 1007, APG x = 449.7
-cell: start A value, z, pass; (inflow = |C_f(A)/C_f(B) - 1| at the primary resolution, FLAG > 2%, † = one start not grid-converged)
+Textbook r = 0 mixing layer, scored no value (‡): harness artefact: the r = 0 march runs away on the stagnant side, and the value is set by the harness floor umin_rel (sigma.march), not by the textbook length. Check, primary grid:
+   umin_rel 0.01: S = 0.7246
+   umin_rel 0.001: S = 1.6944
+   r = 0.3 at the harness floor: S = 0.0853; r = 0.6 and 0.9 above: 0.0844, 0.0844 (inside 0.06-0.11)
+   Effect on step 3: the textbook baseline passes 3/11 with the row scored no value, so a candidate needs >= 4;
+   had the baseline passed r = 0, as its r > 0 values suggest it would without the artefact, it would need >= 5.
+   The row also leaves the 'rows both have' set of (b). The two-grid checks cannot catch an artefact that does
+   not depend on the grid.
 
-| Row | Quantity | Band | principle | bare | fixed factor 0.8 |
-|---|---|---|---|---|---|
-| ZPG boundary layer (marched from Re_theta 677), Re_theta 1007 | C_f error % | -3 to 3 | -6.3% z 1.09 ✗ | +87.4% z 28.13 ✗ | +38.8% z 11.94 ✗ |
-| ZPG boundary layer (marched from Re_theta 677), Re_theta 1421 | C_f error % | -3 to 3 | -5.3% z 0.78 ✗ (inflow 0.5%) | +76.8% z 24.59 ✗ (inflow 4.3% FLAG) | +29.1% z 8.71 ✗ (inflow 5.0% FLAG) |
-| ZPG boundary layer (marched from Re_theta 677), Re_theta 2001 | C_f error % | -3 to 3 | -3.5% z 0.15 ✗ (inflow 0.1%) | +73.8% z 23.60 ✗ (inflow 1.2%) | +25.8% z 7.59 ✗ (inflow 1.5%) |
-| ZPG boundary layer (marched from Re_theta 677), Re_theta 2537 | C_f error % | -3 to 3 | -2.2% z 0.00 ✓ (inflow 0.0%) | +72.9% z 23.30 ✗ (inflow 0.4%) | +24.6% z 7.19 ✗ (inflow 0.5%) |
-| ZPG boundary layer (marched from Re_theta 677), Re_theta 3032 | C_f error % | -3 to 3 | -1.5% z 0.00 ✓ (inflow 0.0%) | +72.1% z 23.02 ✗ (inflow 0.2%) | +23.6% z 6.86 ✗ (inflow 0.2%) |
-| ZPG boundary layer (marched from Re_theta 677), Re_theta 3274 | C_f error % | -3 to 3 | -0.9% z 0.00 ✓ (inflow 0.0%) | +72.2% z 23.08 ✗ (inflow 0.1%) | +23.6% z 6.86 ✗ (inflow 0.2%) |
-| ZPG boundary layer (marched from Re_theta 677), Re_theta 3626 | C_f error % | -3 to 3 | -0.7% z 0.00 ✓ (inflow 0.0%) | +71.5% z 22.84 ✗ (inflow 0.1%) | +22.9% z 6.62 ✗ (inflow 0.1%) |
-| ZPG boundary layer (marched from Re_theta 677), Re_theta 3969 | C_f error % | -3 to 3 | -0.2% z 0.00 ✓ (inflow 0.0%) | +71.5% z 22.84 ✗ (inflow 0.0%) | +22.7% z 6.56 ✗ (inflow 0.1%) |
-| ZPG boundary layer (marched from Re_theta 677), Re_theta 4061 | C_f error % | -3 to 3 | -0.1% z 0.00 ✓ (inflow 0.0%) | +71.5% z 22.82 ✗ (inflow 0.0%) | +22.6% z 6.54 ✗ (inflow 0.0%) |
-| APG boundary layer (marched from x = 347), b2n x = 600 | C_f error % | -5 to 5 | -18.1% z 2.61 ✗ (inflow 1.6%) | +51.3% z 9.26 ✗ (inflow 8.9% FLAG) | +2.9% z 0.00 ✓ (inflow 9.9% FLAG) |
-| APG boundary layer (marched from x = 347), b2n x = 1500 | C_f error % | -5 to 5 | -6.3% z 0.25 ✗ (inflow 0.4%) | +45.0% z 8.01 ✗ (inflow 5.3% FLAG) | -12.1% z 1.43 ✗ (inflow 5.8% FLAG) |
-| APG boundary layer (marched from x = 347), b2n x = 1800 | C_f error % | -5 to 5 | -5.4% z 0.07 ✗ (inflow 0.4%) | +44.1% z 7.82 ✗ (inflow 4.9% FLAG) | -12.6% z 1.52 ✗ (inflow 5.2% FLAG) |
-| APG boundary layer (marched from x = 347), b2n x = 2100 | C_f error % | -5 to 5 | -5.4% z 0.08 ✗ (inflow 0.3%) | +42.5% z 7.51 ✗ (inflow 4.5% FLAG) | -12.8% z 1.56 ✗ (inflow 4.8% FLAG) |
-| APG boundary layer (marched from x = 347), b2n x = 2300 | C_f error % | -5 to 5 | -4.4% z 0.00 ✓ (inflow 0.3%) | +45.0% z 7.99 ✗ (inflow 4.0% FLAG) | -8.4% z 0.68 ✗ (inflow 4.1% FLAG) |
+## Step 4: boundary layers (ZPG; APG b1n, b2n, m13n, m16n, m18n): 34 bar rows
 
-| Rule | rows passed (converged) | rows with no value (not converged or none) | median z |
-|---|---|---|---|
-| principle | 7/14 | 0 | 0.04 |
-| bare | 0/14 | 0 | 22.84 |
-| fixed factor 0.8 | 1/14 | 0 | 6.59 |
+primary = full mode except apg_dx 0.005 (full mode 0.02 is not converged: validation/turbmom_audit_apg_stepconv.log)
+two-grid checks (direction: what is varied):
+  - x: streamwise, zpg_dx 0.02 -> 0.01  [zpg]
+  - x: streamwise, apg_dx 0.005 -> 0.0025  [apg]
+  - y: wall-normal, bl_n 320 -> 640 with the first point 0.3 -> 0.15  [zpg, apg]
 
-VERDICT step 4: candidate 'principle' BEATS both baselines (vs bare: median |z| 0.0364 vs 22.8, passed 7 vs 0; vs fixed factor 0.8: median |z| 0.0364 vs 6.59, passed 7 vs 1)
+| Row | Quantity | Band | principle (ladder) | textbook (ladder) | floor (bare 0.41 y) (ladder) | candidate (bar) | Principle (bar) | S-A (bar) | k-w 2006 (bar) |
+|---|---|---|---|---|---|---|---|---|---|
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 1007 | C_f error % | -3 to 3 | -6.3% z 1.09 ✗ | -0.7% z 0.00 ✓ | +82.7% z 26.55 ✗ | -6.3% ✗ | -6.3% ✗ | -7.2% ✗ | -2.9% ✓ |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 1421 | C_f error % | -3 to 3 | -5.3% z 0.78 ✗ (inflow 0.5%) | -0.4% z 0.00 ✓ (inflow 0.4%) | +63.0% z 20.00 ✗ (inflow 9.9%) | -5.3% ✗ | -5.3% ✗ | -4.8% ✗ | -1.4% ✓ |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 2001 | C_f error % | -3 to 3 | -3.5% z 0.15 ✗ (inflow 0.1%) | +1.3% z 0.00 ✓ (inflow 0.1%) | +53.5%†y z inf ✗ (inflow 5.5%) | -3.4% ✗ | -3.4% ✗ | -2.1% ✓ | +1.5% ✓ |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 2537 | C_f error % | -3 to 3 | -2.2% z 0.00 ✓ (inflow 0.0%) | +2.5% z 0.00 ✓ (inflow 0.0%) | +50.2%†y z inf ✗ (inflow 3.0%) | -2.1% ✓ | -2.1% ✓ | -0.3% ✓ | +2.9% ✓ |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 3032 | C_f error % | -3 to 3 | -1.5% z 0.00 ✓ (inflow 0.0%) | +3.2% z 0.07 ✗ (inflow 0.0%) | +48.2%†y z inf ✗ (inflow 1.8%) | -1.4% ✓ | -1.4% ✓ | +0.9% ✓ | +3.5% ✗ |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 3274 | C_f error % | -3 to 3 | -0.9% z 0.00 ✓ (inflow 0.0%) | +3.8% z 0.27 ✗ (inflow 0.0%) | +48.0%†y z inf ✗ (inflow 1.4%) | -0.8% ✓ | -0.8% ✓ | +1.7% ✓ | +4.0% ✗ |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 3626 | C_f error % | -3 to 3 | -0.7% z 0.00 ✓ (inflow 0.0%) | +4.0% z 0.33 ✗ (inflow 0.0%) | +46.8%†y z inf ✗ (inflow 1.0%) | -0.6% ✓ | -0.6% ✓ | +1.5% ✓ | +4.1% ✗ |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 3969 | C_f error % | -3 to 3 | -0.2% z 0.00 ✓ (inflow 0.0%) | +4.5% z 0.51 ✗ (inflow 0.0%) | +46.5%†y z inf ✗ (inflow 0.8%) | -0.1% ✓ | -0.1% ✓ | +2.2% ✓ | +4.6% ✗ |
+| ZPG boundary layer (marched from Re_theta 677), Re_theta 4061 | C_f error % | -3 to 3 | -0.1% z 0.00 ✓ (inflow 0.0%) | +4.6% z 0.54 ✗ (inflow 0.0%) | +46.3%†y z inf ✗ (inflow 0.7%) | +0.0% ✓ | +0.0% ✓ | +2.3% ✓ | +4.6% ✗ |
+| APG boundary layer (marched from x = 347), b1n x = 600 | C_f error % | -5 to 5 | -15.5% z 2.09 ✗ (inflow 1.1%) | -15.5% z 2.10 ✗ (inflow 1.1%) | +40.7% z 7.14 ✗ (inflow 13.0%) | -15.8% ✗ | -15.8% ✗ | -15.8% ✗ | -10.0% ✗ |
+| APG boundary layer (marched from x = 347), b1n x = 1500 | C_f error % | -5 to 5 | -7.7% z 0.55 ✗ (inflow 0.1%) | -5.2% z 0.04 ✗ (inflow 0.1%) | +12.9%†y z inf ✗ (inflow 6.5%) | -8.1% ✗ | -8.1% ✗ | -3.5% ✓ | +3.7% ✓ |
+| APG boundary layer (marched from x = 347), b1n x = 1800 | C_f error % | -5 to 5 | -6.2% z 0.24 ✗ (inflow 0.1%) | -3.4% z 0.00 ✓ (inflow 0.2%) | +11.7%†y z inf ✗ (inflow 5.8%) | -6.5% ✗ | -6.5% ✗ | -1.1% ✓ | +9.1% ✗ |
+| APG boundary layer (marched from x = 347), b1n x = 2100 | C_f error % | -5 to 5 | -5.6% z 0.12 ✗ (inflow 0.1%) | -2.5% z 0.00 ✓ (inflow 0.2%) | +10.7%†y z inf ✗ (inflow 5.2%) | -5.8% ✗ | -5.8% ✗ | +0.0% ✓ | +10.7% ✗ |
+| APG boundary layer (marched from x = 347), b1n x = 2300 | C_f error % | -5 to 5 | -5.0% z 0.00 ✓ (inflow 0.1%) | -1.6% z 0.00 ✓ (inflow 0.3%) | +11.3%†y z inf ✗ (inflow 4.9%) | -5.2% ✗ | -5.2% ✗ | +1.0% ✓ | +11.7% ✗ |
+| APG boundary layer (marched from x = 347), b2n x = 600 | C_f error % | -5 to 5 | -18.1% z 2.61 ✗ (inflow 1.6%) | -20.6% z 3.13 ✗ (inflow 1.9%) | +35.1%†y z inf ✗ (inflow 14.5%) | -18.4% ✗ | -18.4% ✗ | -18.9% ✗ | -11.9% ✗ |
+| APG boundary layer (marched from x = 347), b2n x = 1500 | C_f error % | -5 to 5 | -6.3% z 0.25 ✗ (inflow 0.4%) | -5.4% z 0.07 ✗ (inflow 0.0%) | -1.6%†y z inf ✗ (inflow 11.1%) | -7.0% ✗ | -7.0% ✗ | -3.5% ✓ | +11.9% ✗ |
+| APG boundary layer (marched from x = 347), b2n x = 1800 | C_f error % | -5 to 5 | -5.4% z 0.07 ✗ (inflow 0.4%) | -3.7% z 0.00 ✓ (inflow 0.2%) | -5.1%†y z inf ✗ (inflow 10.6%) | -5.9% ✗ | -5.9% ✗ | -1.2% ✓ | +15.9% ✗ |
+| APG boundary layer (marched from x = 347), b2n x = 2100 | C_f error % | -5 to 5 | -5.4% z 0.08 ✗ (inflow 0.3%) | -3.1% z 0.00 ✓ (inflow 0.3%) | -7.3%†y z inf ✗ (inflow 10.1%) | -5.9% ✗ | -5.9% ✗ | -0.2% ✓ | +17.5% ✗ |
+| APG boundary layer (marched from x = 347), b2n x = 2300 | C_f error % | -5 to 5 | -4.4% z 0.00 ✓ (inflow 0.3%) | -1.0% z 0.00 ✓ (inflow 0.3%) | -2.9%†y z inf ✗ (inflow 8.9%) | -4.9% ✓ | -4.9% ✓ | +1.1% ✓ | +18.6% ✗ |
+| APG boundary layer (marched from x = 347), m13n x = 600 | C_f error % | -5 to 5 | -17.5% z 2.50 ✗ (inflow 2.3%) | -20.4% z 3.08 ✗ (inflow 2.9%) | +35.4%†y z inf ✗ (inflow 14.7%) | -18.0% ✗ | -18.0% ✗ | -19.0% ✗ | -11.0% ✗ |
+| APG boundary layer (marched from x = 347), m13n x = 1500 | C_f error % | -5 to 5 | -7.1% z 0.43 ✗ (inflow 0.2%) | -4.7% z 0.00 ✓ (inflow 0.2%) | +11.9%†y z inf ✗ (inflow 8.4%) | -7.6% ✗ | -7.6% ✗ | -2.3% ✓ | +6.4% ✗ |
+| APG boundary layer (marched from x = 347), m13n x = 1800 | C_f error % | -5 to 5 | -6.9% z 0.38 ✗ (inflow 0.2%) | -4.1% z 0.00 ✓ (inflow 0.4%) | +9.4%†y z inf ✗ (inflow 7.7%) | -7.3% ✗ | -7.3% ✗ | -1.0% ✓ | +7.6% ✗ |
+| APG boundary layer (marched from x = 347), m13n x = 2100 | C_f error % | -5 to 5 | -6.2% z 0.24 ✗ (inflow 0.1%) | -3.1% z 0.00 ✓ (inflow 0.5%) | +8.6%†y z inf ✗ (inflow 7.1%) | -6.6% ✗ | -6.6% ✗ | +0.4% ✓ | +12.4% ✗ |
+| APG boundary layer (marched from x = 347), m13n x = 2300 | C_f error % | -5 to 5 | -6.9% z 0.38 ✗ (inflow 0.1%) | -3.6% z 0.00 ✓ (inflow 0.6%) | +7.9%†y z inf ✗ (inflow 6.6%) | -7.3% ✗ | -7.3% ✗ | +0.0% ✓ | +11.8% ✗ |
+| APG boundary layer (marched from x = 347), m16n x = 600 | C_f error % | -5 to 5 | -19.9% z 2.97 ✗ (inflow 2.7%) | -26.3% z 4.26 ✗ (inflow 3.7%) | +30.1%†y z inf ✗ (inflow 16.4%) | -20.7% ✗ | -20.7% ✗ | -21.9% ✗ | -12.4% ✗ |
+| APG boundary layer (marched from x = 347), m16n x = 1500 | C_f error % | -5 to 5 | -4.8% z 0.00 ✓ (inflow 0.3%) | -4.0% z 0.00 ✓ (inflow 0.0%) | -2.7%†y z inf ✗ (inflow 13.6%) | -4.6% ✓ | -4.6% ✓ | -2.0% ✗ | +16.8% ✗ |
+| APG boundary layer (marched from x = 347), m16n x = 1800 | C_f error % | -5 to 5 | -4.7% z 0.00 ✓ (inflow 0.4%) | -2.9% z 0.00 ✓ (inflow 0.1%) | -5.6%†y z inf ✗ (inflow 12.7%) | -5.7% ✗ | -5.7% ✗ | -0.3% ✗ | +19.6% ✗ |
+| APG boundary layer (marched from x = 347), m16n x = 2100 | C_f error % | -5 to 5 | -5.1% z 0.01 ✗ (inflow 0.3%) | -2.4% z 0.00 ✓ (inflow 0.3%) | -6.6%†y z inf ✗ (inflow 11.8%) | -4.8% ✓ | -4.8% ✓ | +0.8% ✗ | +20.2% ✗ |
+| APG boundary layer (marched from x = 347), m16n x = 2300 | C_f error % | -5 to 5 | -6.1% z 0.21 ✗ (inflow 0.2%) | -2.5% z 0.00 ✓ (inflow 0.4%) | -3.9%†y z inf ✗ (inflow 10.4%) | -7.0% ✗ | -7.0% ✗ | +0.2% ✗ | +18.5% ✗ |
+| APG boundary layer (marched from x = 347), m18n x = 600 | C_f error % | -5 to 5 | -19.4% z 2.89 ✗ (inflow 2.3%) | -25.6% z 4.13 ✗ (inflow 3.2%) | +31.7%†y z inf ✗ (inflow 16.0%) | -20.1% ✗ | -20.1% ✗ | -21.1% ✗ | -12.1% ✗ |
+| APG boundary layer (marched from x = 347), m18n x = 1500 | C_f error % | -5 to 5 | -1.0% z 0.00 ✓ (inflow 0.4%) | -4.0% z 0.00 ✓ (inflow 0.3%) | -23.4%†y z inf ✗ (inflow 20.8%) | -0.9% ✓ | -0.9% ✓ | -1.7% ✗ | +25.1% ✗ |
+| APG boundary layer (marched from x = 347), m18n x = 1800 | C_f error % | -5 to 5 | +0.1% z 0.00 ✓ (inflow 0.3%) | +0.2% z 0.00 ✓ (inflow 0.1%) | -24.0%†y z inf ✗ (inflow 19.3%) | +0.4% ✓ | +0.4% ✓ | +1.4% ✗ | +30.1% ✗ |
+| APG boundary layer (marched from x = 347), m18n x = 2100 | C_f error % | -5 to 5 | +0.5% z 0.00 ✓ (inflow 0.3%) | +2.7% z 0.00 ✓ (inflow 0.1%) | -19.7%†y z inf ✗ (inflow 16.7%) | +0.9% ✓ | +0.9% ✓ | +3.9% ✗ | +32.3% ✗ |
+| APG boundary layer (marched from x = 347), m18n x = 2300 | C_f error % | -5 to 5 | -5.9% z 0.18 ✗ (inflow 0.3%) | -2.2% z 0.00 ✓ (inflow 0.0%) | -15.7%†y z inf ✗ (inflow 13.3%) | -5.6% ✗ | -5.6% ✗ | -1.8% ✗ | +22.6% ✗ |
 
-Inflow sensitivity: rows flagged (> 2%) / rows both starts reach; largest; same count at the coarse resolution
-   principle          0/13 flagged; largest 1.6% at apg:b2n:600; coarse: 0/13
-   bare               6/13 flagged; largest 8.9% at apg:b2n:600; coarse: 6/13
-   fixed factor 0.8   6/13 flagged; largest 9.9% at apg:b2n:600; coarse: 6/13
-   start A at the published steps (zpg_dx, apg_dx 0.02) reproduces the scorecard's own zpg and apg jobs exactly: yes
+| Rule | rows passed on the ladder (every check within 2%) | rows with no value | median z (no value = inf) | rows passed on the bar |
+|---|---|---|---|---|
+| principle | 13/34 | 0 | 0.14 | 12/34 |
+| textbook | 22/34 | 0 | 0.00 | not on the bar |
+| floor (bare 0.41 y) | 0/34 | 31 | inf | not on the bar |
+| Principle (fitted reference, not run here) | | | | 12/34 |
+| S-A (fitted reference, not run here) | | | | 19/34 |
+| k-w 2006 (fitted reference, not run here) | | | | 5/34 |
 
-## Step 5: 2-D separated rows: not built in the ladder. They stay with the existing pipeline (src/turbmom/rans2d.py, rans2d_curv.py; e.g. validation/turbmom_rans2d_backstep.py; reports/turbmom_ops/coverage.md).
+VERDICT step 4: candidate 'principle' does NOT beat the textbook baseline ((a) rows passed 13 vs 22: no; (b) median |z| on the 34 rows both have: 0.135 vs 0: no)
+
+Step-4 counts depend on the grid (READING ONLY, not part of the verdict): rows inside the band at the bar's own
+full-mode grid (apg_dx 0.02, zpg_dx 0.02, bl_n 320; no two-grid check):
+   principle              8/34 at the bar's grid
+   textbook               18/34 at the bar's grid
+   On the bar no fitted reference reaches 23/34 (best: S-A 19/34), so on this step the textbook baseline at the ladder's grids sets a threshold (>= 23) above every fitted reference; the ladder's 22 and the
+   bar's counts are not like-for-like (different grids).
+
+Inflow, READING ONLY, not part of the verdict (it mixes inflow dependence with inaccuracy): |C_f(A)/C_f(B) - 1| at the primary grid, A = the scorecard's start (ZPG Re_theta 677, APG x = 347), B = ZPG Re_theta 1007, APG x = b1n 449.7, b2n 449.7, m13n 449.7, m16n 449.7, m18n 449.7
+   principle              rows both starts reach 33; above 2%: 3; largest 2.7% at apg:m16n:600
+   textbook               rows both starts reach 33; above 2%: 3; largest 3.7% at apg:m16n:600
+   floor (bare 0.41 y)    rows both starts reach 33; above 2%: 28; largest 20.8% at apg:m18n:1500
+
+## Step 5: 2-D separated rows (5 bar rows): NOT RUN. No 1-D path can run them, and the 2-D pipeline
+(src/turbmom/rans2d.py, rans2d_curv.py) has no Principle or textbook solver; they count as failed on the bar
+for every rule (reports/turbmom_ops/coverage.md). Rows not run: backward-facing step x_r; periodic hill x_reat; NASA hump bubble length; NACA 4412 x_sep; cylinder Re_D 3900 L_r.
+
+Bar rows the ladder cannot run: the 5 separated rows (step 5). Every other bar row (26 + 11 + 34) is run for every rule above; a rule whose path has no solver for a row shows – (no value).
