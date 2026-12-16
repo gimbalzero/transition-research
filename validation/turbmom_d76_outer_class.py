@@ -57,6 +57,7 @@ print(f"E2  Phi_W at y_m = delta99 = Y/c: {lo}; with c = {C}: {float(lo.subs(c, 
 a = tw / pp
 Hn = y * (y + a) / (2 * y + a)
 print(f"E3  lim y/a->oo H(y, y + tau_w/p')/y = {sp.limit(Hn / y, y, sp.oo)}")
+print(f"E3  residual lim H(y, y + tau_w/p')/y - 1/2 = {sp.limit(Hn / y, y, sp.oo) - sp.Rational(1, 2)}")
 print(f"E3  H(y, y + tau_w/p')/y at y = a: {sp.simplify((Hn / y).subs(y, a))}")
 
 # E4: placement. Phi on the whole edge harmonic rescales the log layer (E0 makes H bind at the wall under APG);
@@ -65,10 +66,13 @@ f = sp.symbols("Phi", positive=True)
 uni = f * H
 bpl = y * f * (Y - y) / (y + f * (Y - y))
 print(f"E4  lim y->0 Phi*H(y,Y-y)/y = {sp.limit(uni / y, y, 0)}")
+print(f"E4  residual lim y->0 Phi*H(y,Y-y)/y - Phi = {sp.simplify(sp.limit(uni / y, y, 0) - f)}")
 print(f"E4  lim y->0 H(y, Phi*(Y-y))/y = {sp.limit(bpl / y, y, 0)}")
+print(f"E4  residual lim y->0 H(y, Phi*(Y-y))/y - 1 = {sp.limit(bpl / y, y, 0) - 1}")
 print(f"E4  d/dy [H(y, Phi*(Y-y))/y] at y = 0: {sp.simplify(sp.diff(bpl / y, y).subs(y, 0))}")
 print(f"E4  H(y, Phi*(Y-y)) at Phi = 1 minus H(y, Y-y): {sp.simplify(bpl.subs(f, 1) - H)}")
 print(f"E4  b+ = oo (no edge): lim H(y, Phi*b)/y as b->oo = {sp.limit(y * f * Y / (y + f * Y) / y, Y, sp.oo)}")
+print(f"E4  residual no-edge lim H(y, Phi*b)/y - 1 = {sp.limit(y * f * Y / (y + f * Y) / y, Y, sp.oo) - 1}")
 
 print()
 print("Part 2: SEEN screen on the committed high-Re log (data reading; not evidence for any law)")

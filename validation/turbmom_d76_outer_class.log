@@ -11,12 +11,16 @@ E2  lim tau_w->0 Phi_M = 0
 E2  lim tau_w->0 (outer drop / drop at Phi = 1) = lim (tau_max/tau_w)^p = oo
 E2  Phi_W at y_m = delta99 = Y/c: (c - 1)/c; with c = 1.118: 0.1055
 E3  lim y/a->oo H(y, y + tau_w/p')/y = 1/2
+E3  residual lim H(y, y + tau_w/p')/y - 1/2 = 0
 E3  H(y, y + tau_w/p')/y at y = a: 2/3
 E4  lim y->0 Phi*H(y,Y-y)/y = Phi
+E4  residual lim y->0 Phi*H(y,Y-y)/y - Phi = 0
 E4  lim y->0 H(y, Phi*(Y-y))/y = 1
+E4  residual lim y->0 H(y, Phi*(Y-y))/y - 1 = 0
 E4  d/dy [H(y, Phi*(Y-y))/y] at y = 0: -1/(Phi*Y)
 E4  H(y, Phi*(Y-y)) at Phi = 1 minus H(y, Y-y): 0
 E4  b+ = oo (no edge): lim H(y, Phi*b)/y as b->oo = 1
+E4  residual no-edge lim H(y, Phi*b)/y - 1 = 0
 
 Part 2: SEEN screen on the committed high-Re log (data reading; not evidence for any law)
 ZPG reference (SJM + EOS, n = 14, Re_tau 1169-2479): l/d99 at eta .3/.5/.7 = 0.0752/0.0840/0.0837; range 0.0025/0.0025/0.0021

@@ -1,0 +1,194 @@
+{
+ "id": "D76",
+ "source": "reports/turbmom_derivations.md#D76",
+ "coverage": {
+  "status": "partial",
+  "missing": "E2b and E1c are paper proofs; P76 needs the reservation's frozen script and the held-out data; no judge report yet"
+ },
+ "claims": [
+  {
+   "id": "D76.E0",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E0: y tau_hat^p - H(y, Y-y) = y (tau_hat^p - 1 + y/Y), so the Principle's edge harmonic binds wherever tau_hat >= 1 (APG).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d76_outer_class.log",
+     "match": "E0  y\\*tau\\^p - H\\(y,Y-y\\) - y\\*\\(tau\\^p - 1 \\+ y/Y\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D76.E1a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E1: Phi_W = 1 when the stress peak is at the wall (y_m = 0).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d76_outer_class.log",
+     "match": "E1  Phi_W\\(y_m = 0\\) - 1 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D76.E1b",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E1: Phi_M = 1 when tau_max = tau_w.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d76_outer_class.log",
+     "match": "E1  Phi_M\\(tau_max = tau_w\\) - 1 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D76.E2a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E2: Phi_M -> 0 as tau_w -> 0 at fixed tau_max (separation limit).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d76_outer_class.log",
+     "match": "E2  lim tau_w->0 Phi_M = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D76.E3",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E3: with tau = tau_w + p'y near the wall, H(y, y + tau_w/p')/y -> 1/2 for y >> tau_w/p' (b_p halves the log layer).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d76_outer_class.log",
+     "match": "E3  residual lim H\\(y, y \\+ tau_w/p'\\)/y - 1/2 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D76.E4a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E4: a factor on the whole edge harmonic rescales the near-wall length: Phi H(y,Y-y)/y -> Phi as y -> 0.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d76_outer_class.log",
+     "match": "E4  residual lim y->0 Phi\\*H\\(y,Y-y\\)/y - Phi = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D76.E4b",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E4: a factor on the edge distance leaves the near-wall length: H(y, Phi (Y-y))/y -> 1 as y -> 0.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d76_outer_class.log",
+     "match": "E4  residual lim y->0 H\\(y, Phi\\*\\(Y-y\\)\\)/y - 1 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D76.E4c",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E4: H(y, Phi (Y-y)) equals H(y, Y-y) at Phi = 1.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d76_outer_class.log",
+     "match": "E4  H\\(y, Phi\\*\\(Y-y\\)\\) at Phi = 1 minus H\\(y, Y-y\\): (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D76.E4d",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E4/E1: with no edge (b+ infinite) H(y, Phi b+) = y for any Phi, so parallel rows are bit-identical.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d76_outer_class.log",
+     "match": "E4  residual no-edge lim H\\(y, Phi\\*b\\)/y - 1 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D76.E2b",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "E2: in local equilibrium (S = sqrt(tau)/l) the outer velocity drop across a fixed band scales as 1/Phi_M, which diverges as tau_w -> 0 at finite outer stress, so every power of tau_w/tau_max is excluded; Phi_W is bounded below by 1 - 1/c = 0.1055."
+  },
+  {
+   "id": "D76.E1c",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "E1: parallel (23), KKH (6) and free-shear (11) rows are bit-identical under Phi_W on b+; ZPG rows and the wall jet are identical only if the march's balance stress peaks at the wall node (owed by the reservation)."
+  },
+  {
+   "id": "D76.A1",
+   "kind": "assumption",
+   "statement": "A76.1 (#95): the outer eddies' room toward the edge contracts as b+ -> (1 - y_m/Y)(Y - y)."
+  },
+  {
+   "id": "D76.A2",
+   "kind": "assumption",
+   "statement": "A76.2 (#96): locality; history enters only through y_m."
+  },
+  {
+   "id": "D76.A3",
+   "kind": "assumption",
+   "statement": "A76.3 (#97): the Principle's ZPG outer error is beta-independent, so the needed factor is the measured l_APG/l_ZPG."
+  },
+  {
+   "id": "D76.O1",
+   "kind": "observation",
+   "statement": "SEEN screen (not evidence): Phi_W on b+ is within 0.10 of the measured ratio at eta .3/.5/.7 at 4 of 4 falling-branch Rkein stations with beta >= 2.5 (3 of 5 rising; the Principle 0 of 9).",
+   "data": [
+    "data/apg_bl_dns_rkein2023",
+    "data/bl_zpg_sillero2013",
+    "data/bl_zpg_les_eitelamor2014"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d76_outer_class.log",
+     "match": "beta >= 2\\.5, falling: (?P<v>{NUM}) of 4  \\[Phi_W on b\\+",
+     "count": 1,
+     "equals": 4,
+     "tol": 0
+    }
+   ]
+  },
+  {
+   "id": "D76.P76",
+   "kind": "prediction",
+   "statement": "P76a: on held-out Gungor/Maciel DNS22/DNS23 stations, |R(eta) - G(eta)| <= 0.12 + u_num at eta 0.3, 0.5, 0.7 at >= 70% of qualifying stations; NO VERDICT unless the unchanged Principle fails the same criterion at >= 50% (P76b). Pass band: the fraction of qualifying stations within tolerance, in percent, min 70 (P76b must also hold).",
+   "frozen_at": "268307e976cb903a3cd774ded01c72ba7076836d",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "|R(η) − G(η)| ≤ 0.12 + u_num at all three heights, at ≥ 70% of the qualifying stations",
+   "pass": {
+    "min": 70
+   },
+   "outcome": "untested"
+  }
+ ]
+}

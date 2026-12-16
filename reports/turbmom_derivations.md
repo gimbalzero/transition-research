@@ -10631,7 +10631,8 @@ interact through U_e and δ in the march.
 - **Part 1:** sympy for E0–E4.
 - **Part 2:** the SEEN screen, reading only the committed high-Re log.
 
-It runs no solver and touches no held-out data.
+It runs no solver and touches no held-out data. Part 1 prints each limit also as a residual (0) for the claims
+file. Claims: `reports/turbmom_ops/claims/D76.json` (`tools/check_claims.py` passes; P76 frozen at 268307e9).
 
 ### 11. After the test
 

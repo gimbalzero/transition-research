@@ -16,6 +16,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D54](D54.json) | partial: missing the membership table of section 3 (paper only); the M2/M3 verdict lines and the reported pipe/boundary-layer rows (in the log, not listed as claims); judge review | 0 | 6 | 1 | 1 | 4 | 3 | 0 / 0 / 0 |
 | [D55](D55.json) | partial: missing sections 5.2-5.5, 11-13 and 15 rest on screen-grade magnitudes or inference and are stated only in words; candidate N1 (section 12) was withdrawn in revision 2 and never frozen or solved; E3 and E6 are paper; judge review (reports 1-3 SOUND WITH LIMITS / UNSOUND / SOUND WITH LIMITS) | 0 | 8 | 0 | 3 | 4 | 4 | 0 / 0 / 0 |
 | [D71](D71.json) | partial: missing A1′ not run (frozen, §8); P is a prediction to be added with its freeze commit after the run; F1/F2 are code facts stated in words | 0 | 0 | 0 | 2 | 3 | 0 | 0 / 0 / 0 |
+| [D76](D76.json) | partial: missing E2b and E1c are paper proofs; P76 needs the reservation's frozen script and the held-out data; no judge report yet | 0 | 9 | 0 | 2 | 3 | 1 | 0 / 0 / 1 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -120,6 +121,27 @@ lemmas. Read the `paper` column and the coverage column first.
 | D71.A1 | assumption |  | no | Frozen stress: on the measured APG state the Principle's equilibrium carries the measured total stress over a 6 delta march (ledger #91). |
 | D71.A2 | assumption |  | no | The matched Schlatter-Orlu ZPG DNS profile, through the same frozen-stress construction, is the reference for X. |
 | D71.A3 | assumption |  | no | The mean of the x0 and x_end profiles represents a T2' cell. |
+
+## D76
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D76.E0 | exact | symbolic | yes | E0: y tau_hat^p - H(y, Y-y) = y (tau_hat^p - 1 + y/Y), so the Principle's edge harmonic binds wherever tau_hat >= 1 (APG). |
+| D76.E1a | exact | symbolic | yes | E1: Phi_W = 1 when the stress peak is at the wall (y_m = 0). |
+| D76.E1b | exact | symbolic | yes | E1: Phi_M = 1 when tau_max = tau_w. |
+| D76.E2a | exact | symbolic | yes | E2: Phi_M -> 0 as tau_w -> 0 at fixed tau_max (separation limit). |
+| D76.E3 | exact | symbolic | yes | E3: with tau = tau_w + p'y near the wall, H(y, y + tau_w/p')/y -> 1/2 for y >> tau_w/p' (b_p halves the log layer). |
+| D76.E4a | exact | symbolic | yes | E4: a factor on the whole edge harmonic rescales the near-wall length: Phi H(y,Y-y)/y -> Phi as y -> 0. |
+| D76.E4b | exact | symbolic | yes | E4: a factor on the edge distance leaves the near-wall length: H(y, Phi (Y-y))/y -> 1 as y -> 0. |
+| D76.E4c | exact | symbolic | yes | E4: H(y, Phi (Y-y)) equals H(y, Y-y) at Phi = 1. |
+| D76.E4d | exact | symbolic | yes | E4/E1: with no edge (b+ infinite) H(y, Phi b+) = y for any Phi, so parallel rows are bit-identical. |
+| D76.E2b | exact | paper | no | E2: in local equilibrium (S = sqrt(tau)/l) the outer velocity drop across a fixed band scales as 1/Phi_M, which diverges as tau_w -> 0 at finite outer stress, so every power of tau_w/tau_max is excluded; Phi_W is bounded below by 1 - 1/c = 0.1055. |
+| D76.E1c | exact | paper | no | E1: parallel (23), KKH (6) and free-shear (11) rows are bit-identical under Phi_W on b+; ZPG rows and the wall jet are identical only if the march's balance stress peaks at the wall node (owed by the reservation). |
+| D76.A1 | assumption |  | no | A76.1 (#95): the outer eddies' room toward the edge contracts as b+ -> (1 - y_m/Y)(Y - y). |
+| D76.A2 | assumption |  | no | A76.2 (#96): locality; history enters only through y_m. |
+| D76.A3 | assumption |  | no | A76.3 (#97): the Principle's ZPG outer error is beta-independent, so the needed factor is the measured l_APG/l_ZPG. |
+| D76.O1 | observation |  | yes | SEEN screen (not evidence): Phi_W on b+ is within 0.10 of the measured ratio at eta .3/.5/.7 at 4 of 4 falling-branch Rkein stations with beta >= 2.5 (3 of 5 rising; the Principle 0 of 9). |
+| D76.P76 | prediction | untested | no | P76a: on held-out Gungor/Maciel DNS22/DNS23 stations, /R(eta) - G(eta)/ <= 0.12 + u_num at eta 0.3, 0.5, 0.7 at >= 70% of qualifying stations; NO VERDICT unless the unchanged Principle fails the same criterion at >= 50% (P76b). Pass band: the fraction of qualifying stations within tolerance, in percent, min 70 (P76b must also hold). |
 
 ## wake_proof
 
