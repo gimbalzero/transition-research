@@ -1,0 +1,6 @@
+R114 cell hump_sa_205: NASA hump, S-A, TMR 205x55, rans2d_curv; start: uniform flow
+grid 204x54  value L_b/c 0.6108  x_sep/c 0.6624  x_reat/c 1.2732
+C_f sign changes in 0.3-1.6: 2  inflow speed 0.9902
+first-cell y1+ on the lower wall: max 0.844  median 0.369
+status: ok  iters 373  final dvel 3.3e-09  dturb 6.6e-09
+stop test met: yes

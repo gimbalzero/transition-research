@@ -1,0 +1,3 @@
+R114 cell hump_kw_205: NASA hump, k-w 2006, TMR 205x55, rans2d_curv; start: final state of cell hump_sa_205
+status: diverged (RuntimeError: Factor is exactly singular)
+stop test met: no
