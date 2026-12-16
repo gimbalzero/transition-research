@@ -1,0 +1,57 @@
+D79 canonical-limit constants of the k-omega (1988) skeleton: exact algebra and K1 table
+frozen at f9f8110 (section 0); kappa = 0.384, B_req = 4.27 (Lee & Moser 2015); K2 not run
+
+P1  fixed point residual a S^2 - b winf^2 = 0
+P1  linearised rate at the fixed point = -2 S sqrt(alpha beta): True
+P1  residual a1 - sqrt(beta/alpha) = 0
+P1  residual Sk/eps - sqrt(beta/alpha)/beta* = 0
+P1  residual P/eps - beta/(alpha beta*) = 0
+P1  closed-form relaxation, coth branch: ODE residual = 0
+P1  closed-form relaxation, tanh branch: ODE residual = 0
+P1  inverse map: beta/alpha = a1^2, beta* = a1/(Sk/eps); residuals 0 0
+
+P2  W_mean  a1 0.3156  Sk/eps 4.6246  a1*Sk/eps 1.4595  logged P/eps 1.4598  rel diff 0.0002   [fp31_edqnm_score_N48_kp6.log model column, St 8-14 mean]
+P2  W_8     a1 0.3130  Sk/eps 4.2100  a1*Sk/eps 1.3177  logged P/eps 1.3180  rel diff 0.0002   [fp29_run_N48_kp6.log row St 8.00]
+P2  W_14    a1 0.3142  Sk/eps 4.9400  a1*Sk/eps 1.5521  logged P/eps 1.5520  rel diff 0.0001   [fp29_run_N48_kp6.log row St 14.00]
+P2  W_box   a1 0.3206  Sk/eps 4.6681  a1*Sk/eps 1.4966  logged P/eps 1.4944  rel diff 0.0015   [fp31_edqnm_score.log model column (N 32), St 8-14 mean]
+
+P3  decay: residual dw/dt + beta w^2 = 0
+P3  decay: residual dk/dt + beta* k w = 0
+
+P4  n(m) = 2*m/(m + 2) ; L ~ t^ 2/(m + 2)
+P4  Saffman (m 3): n = 6/5 ; residual n - 6/5 = 0
+P4  Loitsyansky (m 5): n = 10/7 ; residual n - 10/7 = 0
+
+P5  constant stress: residual nu_t S - 1 = 0
+P5  k equation residual = 0
+P5  omega equation solved for kappa^2: (-alpha*beta_s + beta)/(sqrt(beta_s)*sigma)
+P5  residual kappa^2 - (beta/beta* - alpha) sqrt(beta*)/sigma = 0
+P5  log-layer a1 = nu_t S / k = sqrt(beta_s) ; k+ = 1/sqrt(beta*)
+
+P6  residual nu w'' - beta w^2 for w = 6 nu/(beta y^2) = 0
+P6  residual of nu k'' - beta* k w for k = y^m, divided by y^(m-2): nu*(beta*mm**2 - beta*mm - 6*beta_s)/beta (zero iff m(m-1) = 6 beta*/beta)
+P6  same residual with beta* = beta m(m-1)/6 substituted = 0
+P6  Saffman: m = 3.2295, -uv ~ y^(m+2) = y^5.2295; R7 (exponent >= 3) holds: True
+P6  Loitsyansky: m = 3.4701, -uv ~ y^(m+2) = y^5.4701; R7 (exponent >= 3) holds: True
+
+K1  constants per frozen window x invariant (kappa 0.384 measured; sigma* 0.5 chosen)
+K1  window   invariant      a1      Sk/eps   beta/alpha  beta*    beta     alpha    beta/beta*-alpha  sigma   logA1   k+     relax_St  admissible
+K1  W_mean   Saffman       0.3156  4.6246   0.09960    0.06824  0.05687  0.5710   0.2624            0.4648  0.2612  3.828  2.77      True
+K1  W_mean   Loitsyansky   0.3156  4.6246   0.09960    0.06824  0.04777  0.4796   0.2204            0.3905  0.2612  3.828  3.30      True
+K1  W_8      Saffman       0.3130  4.2100   0.09797    0.07435  0.06196  0.6324   0.2009            0.3716  0.2727  3.667  2.53      True
+K1  W_8      Loitsyansky   0.3130  4.2100   0.09797    0.07435  0.05204  0.5312   0.1688            0.3121  0.2727  3.667  3.01      True
+K1  W_14     Saffman       0.3142  4.9400   0.09872    0.06360  0.05300  0.5369   0.2964            0.5070  0.2522  3.965  2.96      True
+K1  W_14     Loitsyansky   0.3142  4.9400   0.09872    0.06360  0.04452  0.4510   0.2490            0.4259  0.2522  3.965  3.53      True
+K1  W_box    Saffman       0.3206  4.6681   0.10278    0.06868  0.05723  0.5568   0.2765            0.4914  0.2621  3.816  2.80      True
+K1  W_box    Loitsyansky   0.3206  4.6681   0.10278    0.06868  0.04808  0.4677   0.2323            0.4128  0.2621  3.816  3.33      True
+
+K1  spreads (max - min, and relative to the primary W_mean x Saffman)
+K1  beta*      primary 0.06824; over windows (Saffman) 0.06360-0.07435 (15.7%); over invariants (W_mean) 0.06824-0.06824 (0.0%)
+K1  beta       primary 0.05687; over windows (Saffman) 0.05300-0.06196 (15.7%); over invariants (W_mean) 0.04777-0.05687 (16.0%)
+K1  alpha      primary 0.57096; over windows (Saffman) 0.53689-0.63240 (16.7%); over invariants (W_mean) 0.47960-0.57096 (16.0%)
+K1  sigma      primary 0.46483; over windows (Saffman) 0.37155-0.50701 (29.1%); over invariants (W_mean) 0.39046-0.46483 (16.0%)
+K1  beta/alpha primary 0.09960; over windows (Saffman) 0.09797-0.10278 (4.8%); over invariants (W_mean) 0.09960-0.09960 (0.0%)
+
+K1  reading only (not used for any verdict): sigma at kappa 0.41 for the primary set = 0.4077; Wilcox 1988 for scale: alpha 0.5556 beta 0.075 beta* 0.09 sigma 0.5
+K1  all 8 window x invariant sets admissible: True
+K1  verdict at K1: NOT KILLED (proceed to judge; K2 band B in [3.97, 4.57])
