@@ -181,3 +181,12 @@ was committed and pushed to main; it was fixed in the next commit (608e153). Rul
 (`tools/check_repo.py >/dev/null || exit 1`, or `set -o pipefail`) before `git commit`, never through a pipe. The
 same applies to a run whose verdict decides a step: a hold sent while a helper is mid-run can arrive too late (D73
 Phase B ran before rev 3.1 was re-judged), so send freezes and holds before the go, not after.
+
+## 2026-12-16: a mechanism label is not worth five design rounds (D73–D75)
+
+Separating "outer length too long" (R1) from "history" (R4) took D73 (three UNSOUND rounds before a SOUND WITH LIMITS
+freeze), D74 (UNSOUND) and D75 (UNSOUND twice) without one decisive run. Each design was confounded by something
+already seen, a band that could not be derived, or a dataset whose documentation exposed the answer. Rule: when two
+consecutive designs for a diagnostic fail on design grounds, close the question as not testable with the data in hand,
+and return to the claim lane with a rule whose test is the bar's own quantities on held-out cases. Run the prior-art
+check before the first design, not after the third: Bi 2026 already tabulated the outer length against β.
