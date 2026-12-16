@@ -11992,7 +11992,7 @@ No B was computed. This is **not a negative on the physics and not evidence eith
 - converged, self-check-passing theory inputs for uniform shear, at a stationary state;
 - a solve in ln k, with the exact wall asymptote of E6, frozen and judged before it runs.
 
-## D80 (2026-12-16). Can any closure of the two-field (k-ω) class, with any values of its coefficients, give the core mixing of both channel-type flows and plane Couette? Paper first, coordinator session. Status: §0 committed before any evaluation.
+## D80 (2026-12-16). Can any closure of the two-field (k-ω) class, with any values of its coefficients, give the core mixing of both channel-type flows and plane Couette? Paper first, coordinator session. Status: READY FOR JUDGE. §0 committed at f29bce0 before evaluation; §1: CLASS STATEMENT (scoped to the box) — no member of the k-ω class (1875 coefficient sets) gets both channel Re_τ 2000 and Couette Re_τ 1975 outer drag within ±3%; Couette never better than −6.5%.
 
 ### §0. Question, class, quantities and outcome rule (committed before evaluation)
 
@@ -12049,3 +12049,34 @@ stop test met) and β > 0.
 rows. It would say that the missing physics is not reachable by any value of these five coefficients, which is the
 literature's experience with fitted members (Sherikar & Disimile 2020). Candidates outside C are non-local transport,
 resolved gap-spanning rolls (backlog I18), and anisotropic stress (I17).
+
+### §1. Result of the frozen scan (`validation/turbmom_d80_class_scan.py` + `.log`)
+
+All 1875 members converged on both rows. **Outcome (N), CLASS STATEMENT, scoped to the box:** no member puts both
+rows inside ±3%; the 20 nearest members fail on both grids, and the two grids agree to 0.01 point.
+
+| What was found | Number |
+|---|---|
+| Couette error, over the whole box | −10.6% to −6.5%. No member is better than −6.5%. |
+| Best Couette error, channel error in [−4, −2)% | −10.0% |
+| Best Couette error, channel error in [0, 2)% | −7.5% |
+| Best Couette error, channel error in [2, 6)% | −6.5% (it saturates) |
+| Nearest member | channel +3.5%, Couette −6.5% |
+| Coefficients that move the two errors in opposite directions | σ_d (channel −0.61 per step, Couette 0.00) and β* (±0.01). Neither moves Couette. |
+| σ, which moves Couette most | +0.81 per step, but channel +1.12 per step in the same direction |
+
+**Limits (stated before the judge):**
+1. The nearest members sit on box edges (σ = 1.3, the upper edge; σ* = 0.4 and α = 0.3, lower edges). The
+   saturation of the best Couette error at −6.5% across the channel bins [2, 4) and [4, 6) suggests that widening σ
+   would not bring Couette into band, but this is not shown.
+2. Two rows only, at Re_τ 2000.
+3. The composite holds the inner layer fixed at one DNS function. It removes the intercept, and it also removes any
+   coupling by which a member's own near-wall solution would change its core.
+4. Class C has no stress limiter, no round-jet terms, no anisotropy and no non-local term.
+
+**Reading.** Within class C the Couette core under-mixes by at least 6.5% whatever the coefficients. This is the
+same sign and size as the published k-ε, k-ω and SST results (Sherikar & Disimile 2020: −6.4% to −8.3%). The
+missing core mixing in plane Couette is therefore not a matter of coefficient values: neither fitting nor deriving
+them can supply it inside this class. What the class lacks is named in §0: non-local transport, resolved gap-spanning
+rolls, and anisotropic stress. A constant-free rule for both families must contain one of them. Status: READY FOR
+JUDGE (DERIVATION mode, on §0 and §1).
