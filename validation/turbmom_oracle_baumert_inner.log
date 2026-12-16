@@ -1,0 +1,38 @@
+DIAGNOSTIC (oracle), SCREEN-GRADE: never evidence, never on the scoreboard, the README or a result.
+Note and frozen decision rule: reports/turbmom_ops/sketches/baumert_inner_oracle.md
+closure constants (komega.W06, this process only): {'a': 0.5, 'b': 0.10132118364233778, 'bs': 0.10132118364233778, 's': 1.0, 'ss': 1.0, 'sd': 0.0}
+oracle inner function: plane Couette DNS Re_tau 500 (Lee & Moser 2018, 100 pi box), U+(100) = 16.389
+second oracle (reading only): DISCLOSED DEVIATION from the note, which named channel Re_tau 5200; that file is not committed, so channel Re_tau 4179 (Lozano-Duran & Jimenez, the row's own DNS) is used: U+(100) = 16.431
+convergence: the two grids agree within 2% of the value (floor: 2% of 1 percentage point).
+
+| Row | composite, Couette oracle: n 600 / n 1200 | in band | composite, channel oracle (reading) | textbook (ladder log) |
+|---|---|---|---|---|
+| channel186 | +8.26% / +8.26% | ✗ | +7.63% | +7.2% |
+| channel550 | +3.05% / +3.05% | ✗ | +2.55% | -0.6% |
+| channel934 | +4.10% / +4.10% | ✗ | +3.64% | +0.9% |
+| channel2000 | +3.49% / +3.50% | ✗ | +3.08% | +1.2% |
+| channel4179 | +1.77% / +1.78% | ✓ | +1.40% | +0.2% |
+| pipe496 | +7.16% / +7.16% | ✗ | +6.61% | +8.4% |
+| pipe1132 | +6.26% / +6.26% | ✗ | +5.77% | +8.3% |
+| pipe1972 | +5.63% / +5.63% | ✗ | +5.19% | +8.3% |
+| pipe3027 | +4.58% / +4.58% | ✗ | +4.17% | +7.6% |
+| pipe6008 | +3.88% / +3.88% | ✗ | +3.50% | +7.3% |
+| pipe12055 | +2.86% / +2.87% | ✓ | +2.52% | +6.6% |
+| open_channel181 | +10.19% / +10.19% | ✗ | +9.55% | +9.4% |
+| open_channel541 | +5.90% / +5.90% | ✗ | +5.39% | +2.1% |
+| open_channel994 | +5.29% / +5.30% | ✗ | +4.83% | +2.1% |
+| open_channel1996 | +4.26% / +4.26% | ✗ | +3.85% | +1.9% |
+| open_channel3009 | +2.88% / +2.88% | ✓ | +2.49% | +1.0% |
+| open_channel6010 | +3.19% / +3.19% | ✗ | +2.82% | +1.9% |
+| couette170 | -6.72% / -6.72% | ✗ | -7.16% | – |
+| couette258 | -8.22% / -8.22% | ✗ | -8.63% | – |
+| couette509 | -11.52% / -11.52% | ✗ | -11.87% | – |
+| couette989 | -10.76% / -10.76% | ✗ | -11.09% | – |
+| couette1033 | -10.00% / -10.00% | ✗ | -10.33% | – |
+| couette1975 | -7.16% / -7.16% | ✗ | -7.48% | – |
+
+17 pressure-driven rows, Couette oracle: 3/17 in band, median |drag error| 4.26%  (textbook on the same rows: 9/17, 2.1%)
+reading, channel oracle: 5/17 in band, median |drag error| 3.85%
+reading, plane Couette rows (not independent of the Couette oracle): 0/6 in band
+DECISION: NOT WORTH IT: A1 is broken; the closure is also wrong away from the wall.
+DIAGNOSTIC, SCREEN-GRADE: none of these numbers is evidence.
