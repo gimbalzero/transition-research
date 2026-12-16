@@ -1,13 +1,13 @@
 {
  "rule": "principle",
- "traced_at": "89369951f6c461b04f94741f68638f546e72c9d3",
+ "traced_at": "9c8b3060efecb7f016673a25de0764dc1074c20c",
  "source_sha256_16": {
   "src/turbmom/bl.py": "5c024318a3f64091",
   "src/turbmom/data.py": "a2895e004273048a",
   "src/turbmom/numerics.py": "526dd3762ab285fc",
   "src/turbmom/rans1d.py": "8411cb13e62ed49e",
   "src/turbmom/scorecard.py": "5a10f25dab2e0876",
-  "src/turbmom/sigma.py": "4f96e4b544400346"
+  "src/turbmom/sigma.py": "eb3f5eb682a029d1"
  },
  "method": "tools/constants_trace.py: src/turbmom/scorecard.py _job for each job kind (FAST cfg with wake_march and zpghi), with the loop recorder on (numerics.reset(record=True), as in the Result 106 runs that produced the bar), sys.setprofile on every Python call into src/turbmom",
  "jobs": [

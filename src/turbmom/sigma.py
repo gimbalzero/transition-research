@@ -122,7 +122,10 @@ def length(dw, tauhat, dwplus, bm, bp, rw=1.0, rb=1.0, const=None, pplus=None, o
     absent = unchanged; the rebuilt ladder uses src/turbmom/baselines.py through the option ladder= of the drivers):
       const["damp"] = False   no wall damping (D = 1);
       const["outer_fac"] = f  the outer (edge) argument multiplied by f.
-    With p = q = 0 and damp False this is the 'bare' length kappa min(d_w, H(b-, b+))."""
+    With p = q = 0 and damp False this is the 'bare' length kappa min(d_w, H(b-, b+)).
+    Sketch option (2026-12-16, reports/turbmom_ops/sketches/stripped_rule.md; absent = unchanged):
+      const["damp_s"] = s     damping argument d_w+ tau_hat^s / A instead of d_w+ sqrt(tau_hat) / A
+                              (s = 0: the textbook Van Driest form 1 - exp(-d_w+/A))."""
     k = {**CONST, **(const or {})}
     dw = np.asarray(dw, float)
     t = np.maximum(np.asarray(tauhat, float), 1e-30)
@@ -138,7 +141,8 @@ def length(dw, tauhat, dwplus, bm, bp, rw=1.0, rb=1.0, const=None, pplus=None, o
         # Result 73 (option, off by default): adverse-gradient thinning of the viscous layer, Kays & Crawford
         # (1980): A_eff = A / (1 + B_adv p+) where the wall p+ > 0; unchanged where p+ <= 0
         A = A / (1.0 + k["Bp_adv"] * np.maximum(np.asarray(pplus, float), 0.0))
-    D = np.where(wall, 1.0 - np.exp(-np.where(wall, dwplus, 0.0) * np.sqrt(t) / A), 1.0)
+    ts = np.sqrt(t) if k.get("damp_s") is None else t ** float(k["damp_s"])   # sketch option (absent = unchanged)
+    D = np.where(wall, 1.0 - np.exp(-np.where(wall, dwplus, 0.0) * ts / A), 1.0)
     return D * k["kappa"] * np.minimum(first, second)
 
 
