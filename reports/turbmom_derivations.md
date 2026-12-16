@@ -12181,7 +12181,7 @@ puts both rows inside ±3%.
   standard closures, and §1's limits and reading are marked as superseded.
 
 
-## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written.
+## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 freezes K2a (linear roll test, with Boussinesq and QCR controls) before any code; judge pass owed before it runs.
 
 ### §0. Idea, exact inputs, the one link, and kill test K1 (committed before evaluation)
 
@@ -12342,3 +12342,63 @@ is therefore the expected failure, and K2 must freeze it as a kill outcome.
    closure, and the textbook mixing length;
 7. a SEEN list: all target rows were seen in D80 and fact 62. K2 is falsifiable but not blind in data;
 8. a kill outcome for "no rolls form".
+
+### §3. K2a, frozen before any code is written: do small streamwise-invariant disturbances grow into rolls?
+
+**Why K2a comes before a nonlinear K2.** The main known risk is that EARSM-type relations make no Couette rolls
+(§2). A linear stability test answers that cheaply. It also lets the flow select the spanwise period itself: the
+selected period is the fastest-growing wavenumber, so no period is chosen. A nonlinear 2D-3C drag test (K2b) is
+written only if K2a does not kill. K2b's freeze must then carry the fixes 4–7 of §2.
+
+**Exact consequence used.** The 1D base state does not change. In simple shear the second-order terms add nothing
+to b12 (c2 = 0, `turbmom_d81_rdt_k1.log`). The production −R12 dU/dy is therefore unchanged too. So the D81
+relation's 1D Couette and channel solutions are exactly the π-only Boussinesq solutions: same U, k, ω. The relation
+acts only through the normal stresses, and those enter momentum only once ∂/∂z ≠ 0.
+
+**Problem.** The equations are the steady π-only k-ω equations of D80 (A6) with molecular viscosity, and the stress
+R = 2k(b + I/3), where b is the §2 relation (A1–A5).
+- Base states:
+  - plane Couette at Re_τ 500, the Lee & Moser 2018 row (half-gap h);
+  - channel at Re_τ 2000.
+  - Both are solved with `komega.solve` and the same override as D80.
+- Disturbances: streamwise-invariant (∂/∂x = 0), all six fields (u, v, w, p, k, ω), amplitudes q̂(y) e^{iβz + λt},
+  fully linearised. That includes ν_t′, k′ and ω′, and the normal stresses from the perturbed gradient.
+- Boundaries: no slip; k′ = 0 at walls, with ω′ set by the same wall rule as the base.
+- Scan: βh on 40 log-spaced points in [0.3, 30].
+- Output: the largest real part of λ at each β.
+- Numerics:
+  - ny 120 and 240 (the same stretched grids as D80);
+  - linear operator by finite differences of the residual for one Fourier mode;
+  - generalised eigenproblem, with zero mass for the continuity rows.
+
+**Controls, in the same code and on the same base states** (they show whether the test can detect rolls at all):
+- C0 Boussinesq (b = −(ν_t/k) S). It must have no growing mode (max Re λ < 0 at every β). If it has one, the code
+  is wrong: stop and do not read D81.
+- C1 the same closure with fitted QCR, c_cr1 = 0.3 (Spalart 2000, as used by Coleman et al. 2014 for Couette rolls),
+  on the Boussinesq base.
+
+**Decision rule for Couette (frozen).**
+- C1 grows (max Re λ > 0 at some β) and D81 does not, on both grids → **KILL**: the relation does not make rolls
+  from small disturbances where a known roll-maker does. Recorded as a judged-negative candidate.
+- C1 grows and D81 grows → **SURVIVES** to K2b. The selected βh (fastest growth) is reported, and frozen into K2b
+  as that run's period.
+- C1 does not grow → K2a is **UNINFORMATIVE**: the QCR rolls of the literature are then subcritical, a linear test
+  cannot decide, and K2b must use a seeded nonlinear start instead. No verdict on D81 is drawn from K2a.
+- Grid rule: "grows" means max Re λ > 0 on both grids. Where the sign differs between grids, it is reported as
+  unresolved, not as growth.
+
+**Channel.** Reported with the same three columns, with no criterion. The finding (growth or none) is a reading;
+nothing is predicted.
+
+**Readings, after the decision, no criterion.**
+- The selected Couette wavelength λ_z/h, compared with the large-scale roll spacing reported in Couette DNS
+  (Lee & Moser 2018 and the literature in the prior-art report).
+- Where in the base the truncation's realizability limit S t ≤ 2.01 (t = 15/(4ω)) is exceeded.
+
+**SEEN.**
+- The base states are the D80 / fact 62 states.
+- Nothing about rolls in this closure has been computed.
+- The DNS roll spacing is known from the literature in general terms, but it is not used by any criterion.
+
+**What K2a may not claim.** Anything about drag. Subcritical rolls are not excluded by a linear KILL. A rule built
+on such a KILL would need its own seeded nonlinear test; this is recorded as the limit of the KILL.
