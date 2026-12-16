@@ -32,6 +32,8 @@ constant or its cited prediction to a prediction, so a derived label always need
 from experiment, such as κ) and **chosen** (a convention no derivation produced). The top goal needs all three to be
 zero. A rule with zero fitted and one measured input is a real step and is shown as such; it is not the goal.
 
+**Computed from the governing equations (owner ruling, 2026-12-16 about 22:35 UTC).** A number that the rule's own code computes by solving the Navier-Stokes equations on a canonical problem with no parameter (for example an exact solution of the equations, or a small resolved wall cell), with no number tuned to any data and every numerical setting (box, grid, time step, averaging time) shown converged, counts as derived, under conditions (a) to (c) above: the problem, its solver and the selection of the solution are committed before the value is known. A number read from a published simulation or experiment, a DNS table included, still counts as measured.
+
 A rule that uses fitted constants (the Principle: κ 0.401, A 25.2, p 0.639, q 0.352, c 1.118 and the damping exponent
 1/2, each fitted once on a reference flow) and the standard models (S-A, k-ω) are **references**: they are scored and shown, labelled with
 their number of fitted constants, but cannot reach tier 1 or above. A constant-free rule that scores below a fitted one
@@ -122,3 +124,4 @@ opinion ([second_opinion.md](second_opinion.md)), and one outside reader ([exter
   constant-free progress; the error-size score beside the bar; the two-inflow check; the test ladder with baselines,
   with the 2-D requirement R11 and the stress-ratio entry exam applied by stage rather than at entry; the stop rule
   reworded for the current organisation ([lines.md](lines.md)); stale lines corrected.
+- **2026-12-16, about 22:35 UTC (owner ruling).** After the day's search found no formula for the smooth-wall offset B (backlog facts 57 to 61): a number our own code computes by solving the governing equations on a parameter-free canonical problem, converged and untuned, counts as derived; published simulation tables stay measured (paragraph "Computed from the governing equations").

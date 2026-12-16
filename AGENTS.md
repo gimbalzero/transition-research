@@ -124,7 +124,9 @@ model family ([second_opinion.md](reports/turbmom_ops/second_opinion.md)).
   ([orchestration.md](reports/turbmom_ops/orchestration.md#long-runs-resume-from-their-own-checkpoint-owner-decision-2026-12-15)).
 - No fitted constants (owner decision, 2026-12-16; full text in `reports/turbmom_ops/goal.md`). No number in a
   candidate rule is set by matching data, even once on one reference flow: each is derived or computed from the flow's
-  own state. Rules that use fitted constants (the Principle, S-A, k-ω) are references on the scoreboard, labelled with
+  own state; a number our own code computes by solving the governing equations on a parameter-free canonical problem,
+  converged and untuned, counts as derived, and a published DNS table counts as measured (owner ruling, 2026-12-16). Rules
+  that use fitted constants (the Principle, S-A, k-ω) are references on the scoreboard, labelled with
   their count, and cannot reach tier 1. Every rule carries a constants registry
   (`reports/turbmom_ops/constants/<rule>.json`, checked by `tools/constants.py`): each number and structural choice is
   labelled exact, derived, measured, fitted, chosen or numerical, and a derived one needs its condition committed
