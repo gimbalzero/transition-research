@@ -1103,6 +1103,22 @@
    "read_in_full": 1,
    "nearest": "Bae, Lozano-Duran, Bose & Moin 2019 JFM 859 dynamic slip wall model with dynamic Smagorinsky",
    "difference": "none; it is the published method itself"
+  },
+  {
+   "date": "2026-12-16",
+   "commit": "a033e89",
+   "report": "reports/turbmom_ops/prior_art_reports/wall_offset_before.md",
+   "stage": "before",
+   "second_check": null,
+   "item": "Wall offset B with no fitted and no measured number",
+   "kind": "idea",
+   "title": "Smooth-wall log-law intercept from a closure whose near-wall coefficients are all exact limits",
+   "rating": "N2",
+   "confidence": "medium",
+   "depth": "standard",
+   "read_in_full": 3,
+   "nearest": "Wilcox 1992 (exact k ~ y^2 limit, R_omega fitted to B = 5.0); Speziale, Abid & Anderson 1992 (exact viscous cross-diffusion, damping fitted); Gioia et al. 2010 (B = -1.15 with no dissipative range)",
+   "difference": "B from a closure whose every near-wall coefficient is an exact limit or set by the flow, with no damping constant; nearest work not excluded"
   }
  ],
  "owed": [
