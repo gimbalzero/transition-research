@@ -3,10 +3,11 @@
 **2026-12-16 04:00 UTC: usage limit reached; state for the resume.** Main is at 8995332 plus this note. Every
 helper was told to commit and push; long runs stay under `tools/run_resumable.sh`. Branches to pick up, each with the
 checkpoint check before a merge:
-- `claude/avenue-ladder` (test ladder with baselines): merge, then the pilot on the Principle and the two baselines;
+- `claude/avenue-ladder` merged (037ffb1): the ladder script and its Principle pilot log are on main, unjudged; the
+  ladder goes to the judge with the other two instruments before any candidate relies on it;
 - `claude/registry-judge-fixes` (judge fixes 1-4 to the constants registry): merge, then the judge re-audits the
   registry and the error-size score v1 (merged at 8995332) together;
-- `claude/d77-derive-constants` (D77 rev 1 after the judge's SOUND WITH LIMITS; selection conditions committed at
+- `claude/d77-derive-constants` (D77 rev 1 complete at 507a58d8, not merged; selection conditions committed at
   72f8c98): back to the judge in DERIVATION mode, then the ledger wording from the report;
 - `claude/r116-band-edge` (R116, 534 runs): when final, merge, AUDIT, replay, owner notice, second-opinion prompt;
 - `claude/sep-yardstick` and `claude/sep-yardstick-a2` (R114 last cell): then the table, AUDIT, wire into the bar.
