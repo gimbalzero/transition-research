@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D79",
  "coverage": {
   "status": "partial",
-  "missing": "E7 is a paper proof; P79a-c untested (K2 waits for the judge); no judge report yet"
+  "missing": "E7 is a paper proof; P79a-c untested (K2 waits for the coordinator's go after revision 1); judge report 1 SOUND WITH LIMITS on 80a177e"
  },
  "claims": [
   {
@@ -283,7 +283,7 @@
   {
    "id": "D79.A79.3",
    "kind": "assumption",
-   "statement": "A79.3: the owner-sandbox EDQNM closure (lam from LRA K_o 1.72) gives the true a1 and Sk/eps of uniform shear; it failed its self-check 3, convergence was not run, it is box-limited and starts from the DNS St 0 state."
+   "statement": "A79.3: the owner-sandbox EDQNM closure (lam from LRA K_o 1.72) gives the true a1 and Sk/eps of uniform shear; it failed its self-check 3, convergence was not run, it is box-limited and starts from the DNS St 0 state. Revision 1: a1 and Sk/eps are screen inputs; their numerical error is unknown."
   },
   {
    "id": "D79.A79.4",
@@ -303,13 +303,13 @@
   {
    "id": "D79.Kin",
    "kind": "assumption",
-   "statement": "Measured inputs: kappa 0.384 and B_req 4.27 (Lee & Moser 2015, arXiv:1410.7809 section 3.1); sigma* 0.5 chosen."
+   "statement": "Inputs: kappa 0.384 measured and B_req 4.27 (Lee & Moser 2015, arXiv:1410.7809 sec. 3.1); sigma* 0.5 fitted (revision 1, judge fix 1); tolerance 0.3 chosen."
   },
   {
    "id": "D79.K1a",
    "kind": "conditional",
    "proof": "numeric",
-   "statement": "K1: all eight frozen window x invariant constant sets are admissible (positive constants, real log layer, stable fixed point, R7).",
+   "statement": "K1: all eight frozen window x invariant constant sets are admissible (positive constants, real log layer, stable fixed point, R7). Revision 1: decided by values seen before section 0 (admissibility is just P/eps > 1, see P7); carries no evidence.",
    "evidence": [
     {
      "log": "validation/turbmom_d79_canonical_constants.log",
@@ -400,6 +400,20 @@
     "max": 0.3
    },
    "outcome": "untested"
+  },
+  {
+   "id": "D79.P7",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "P7 (revision 1): beta/beta* - alpha = (1/n)(1 - eps/P) for the constants fixed by C-H and C-D, so log-layer admissibility is P/eps > 1.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P7  residual \\(beta/beta\\* - alpha\\) - \\(1/n\\)\\(1 - eps/P\\) with P/eps = a1 Sk/eps = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
   }
  ]
 }

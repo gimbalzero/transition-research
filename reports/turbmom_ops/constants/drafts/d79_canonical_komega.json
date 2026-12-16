@@ -1,6 +1,6 @@
 {
- "label": "D79 canonical-limit k-omega (DRAFT, paper only)",
- "note": "Draft registry for D79 (reports/turbmom_derivations.md). Kept in constants/drafts/ because the rule has no code path yet, so tools/constants.py --check cannot trace it; it moves to constants/ with a path trace when the constants go behind an option. Counts: fitted 0, measured 3 (kappa and two inherited initial-state numbers), chosen 5 that set values (a1, Sk/eps, invariant, identification, sigma*) plus the skeleton. Exact maps (beta/alpha, beta*, beta, alpha, sigma) inherit the classes of their inputs. Nothing is labelled derived (goal.md (a)). Primary set: W_mean x Saffman.",
+ "label": "D79 canonical-limit k-omega (DRAFT, paper only, revision 1)",
+ "note": "Draft registry for D79, revision 1 (judge/D79_derivation.md, fixes 1-2). In constants/drafts/ because the rule has no code path yet. Counts: fitted 1 (sigma*); measured 1 universal (kappa); reference-flow 2 (the EDQNM run's DNS initial state, group reference-flow, listed separately); chosen 10 (a1, Sk/eps, K_o, spectrum shape, kp, N, window bounds, averaging rule, invariant, identification A79.2) plus the skeleton. Exact maps (beta/alpha, beta*, beta, alpha, sigma) inherit the classes of their inputs. Nothing is labelled derived.",
  "entries": [
   {
    "name": "kappa",
@@ -12,25 +12,27 @@
    "name": "a1 of uniform shear (theory state)",
    "value": 0.3156,
    "class": "chosen",
-   "source": "2|b12| of the EDQNM model column, fp31_edqnm_score_N48_kp6.log, mean St 8-14 (window chosen). Not derived: goal.md (a) fails (value visible at 4247ccf before the condition), the run failed self-check 3, convergence not run, non-stationary, box-limited. Taking it from DNS would be a fit and is not done"
+   "source": "theory output at a chosen window (St 8-14 mean) from a DNS-initialised EDQNM run (fp31_edqnm_score_N48_kp6.log); screen input: the run failed its frozen self-check 3 and has no convergence run, so its numerical error is unknown. Not derived, not credited to theory (judge D79 fix 2). Taking it from DNS would be a fit and is not done"
   },
   {
    "name": "Sk/eps of uniform shear (theory state)",
    "value": 4.6246,
    "class": "chosen",
-   "source": "half Sq2/eps of the same column and window; same standing as a1"
+   "source": "theory output at a chosen window (St 8-14 mean) from a DNS-initialised EDQNM run (fp31_edqnm_score_N48_kp6.log); screen input: the run failed its frozen self-check 3 and has no convergence run, so its numerical error is unknown. Not derived, not credited to theory (judge D79 fix 2). Taking it from DNS would be a fit and is not done"
   },
   {
    "name": "Sq2/eps at St 0 (theory run initial state)",
    "value": 4.73,
-   "class": "measured",
-   "source": "inherited: the EDQNM run starts from the Rogers & Moin C128U St 0 row (EDQNM_SHEAR_FREEZE.md); the window state is not shown independent of it"
+   "class": "chosen",
+   "source": "run-specific DNS value (Rogers & Moin C128U St 0 row) used to start the EDQNM run; a reference-flow number, not a universal measured input; listed separately and not counted among the chosen (judge D79 fix 2)",
+   "group": "reference-flow"
   },
   {
    "name": "Re_lambda at St 0 (theory run initial state)",
    "value": 29.8,
-   "class": "measured",
-   "source": "inherited, as above"
+   "class": "chosen",
+   "source": "run-specific DNS value (Rogers & Moin C128U St 0 row) used to start the EDQNM run; a reference-flow number, not a universal measured input; listed separately and not counted among the chosen (judge D79 fix 2)",
+   "group": "reference-flow"
   },
   {
    "name": "decay exponent n = beta*/beta",
@@ -53,8 +55,8 @@
   {
    "name": "sigma*",
    "value": 0.5,
-   "class": "chosen",
-   "source": "Wilcox 1988 value kept; no condition in D79 fixes it"
+   "class": "fitted",
+   "source": "Wilcox 1988 value kept; no committed source shows it was not set from data; registered fitted by the project precedent (constants/baseline_textbook.json), judge D79 fix 1"
   },
   {
    "name": "skeleton (k-omega 1988 form, Boussinesq, no limiter, no cross-diffusion)",
@@ -97,6 +99,42 @@
    "value": 0.4648,
    "class": "exact",
    "source": "exact map (beta/beta* - alpha) sqrt(beta*)/kappa^2 (E5); not counted separately"
+  },
+  {
+   "name": "K_o (sets the EDQNM damping constant lambda)",
+   "value": 1.72,
+   "class": "chosen",
+   "source": "Lagrangian renormalised approximation value (Kaneda 1986), taken as given; registered after judge D79 fix 2"
+  },
+  {
+   "name": "EDQNM initial spectrum shape k^4 exp(-2 (k/kp)^2)",
+   "value": null,
+   "class": "chosen",
+   "source": "EDQNM_SHEAR_FREEZE.md (disclosed choice); registered after judge D79 fix 2"
+  },
+  {
+   "name": "EDQNM kp",
+   "value": 6,
+   "class": "chosen",
+   "source": "EDQNM_BOX_FREEZE.md; box size relative to the eddies; registered after judge D79 fix 2"
+  },
+  {
+   "name": "EDQNM lattice N",
+   "value": 48,
+   "class": "chosen",
+   "source": "EDQNM_BOX_FREEZE.md; no convergence run exists; registered after judge D79 fix 2"
+  },
+  {
+   "name": "window bounds St 8-14",
+   "value": null,
+   "class": "chosen",
+   "source": "the DNS scoring window of fp31, reused as the theory window; registered after judge D79 fix 2"
+  },
+  {
+   "name": "window averaging rule (mean of St 8, 10, 12, 14)",
+   "value": null,
+   "class": "chosen",
+   "source": "fp31 scoring rule; registered after judge D79 fix 2"
   }
  ]
 }

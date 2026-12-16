@@ -19,7 +19,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D76](D76.json) | partial: missing NEGATIVE (rev 2): rule and P76 withdrawn; E2b, E1c and E1' are paper proofs; judge report 1 UNSOUND on rev 1 | 0 | 11 | 0 | 3 | 5 | 3 | 0 / 0 / 1 |
 | [D77](D77.json) | partial: missing rev 1: E5c, E9, Rp, Rq, Rc, R1e, R1f are paper proofs; P7, K2, A3 not attempted; s, the 0.5 centre level and min() not examined; judge report 1 SOUND WITH LIMITS on the original | 0 | 11 | 7 | 7 | 5 | 5 | 0 / 0 / 0 |
 | [D78](D78.json) | partial: missing E-a, E-c, E-e and E-g are paper arguments; the jet and wake extension of E-h is a numerical witness with a paper scaling; M5 on M1-M4 not evaluated. Not claimed: that marginal stability cannot set kappa or B; Malkus's 1956 construction; Sen & Veeravalli's anisotropic operator; the round jet, pipe, Couette flow, boundary layer; novelty over Reynolds & Tiederman, Lessen or classical energy theory. Judge DERIVATION: SOUND WITH LIMITS (judge/D78_derivation.md); revision 1 applies its fixes | 0 | 7 | 5 | 0 | 5 | 1 | 0 / 0 / 0 |
-| [D79](D79.json) | partial: missing E7 is a paper proof; P79a-c untested (K2 waits for the judge); no judge report yet | 0 | 16 | 5 | 1 | 7 | 0 | 0 / 0 / 3 |
+| [D79](D79.json) | partial: missing E7 is a paper proof; P79a-c untested (K2 waits for the coordinator's go after revision 1); judge report 1 SOUND WITH LIMITS on 80a177e | 0 | 17 | 5 | 1 | 7 | 0 | 0 / 0 / 3 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -241,17 +241,18 @@ lemmas. Read the `paper` column and the coverage column first.
 | D79.E7 | exact | paper | no | E7: the skeleton gives a1 = sqrt(beta/alpha) in uniform shear and sqrt(beta*) in the log layer; equal only if P/eps = 1 in uniform shear. |
 | D79.A79.1 | assumption |  | no | A79.1: the k-omega (1988) skeleton (Boussinesq, nu_t = k/omega, modelled omega equation, no limiter, no cross-diffusion) is the chosen structure. |
 | D79.A79.2 | assumption |  | no | A79.2: the model's uniform-shear fixed point stands for the EDQNM state averaged over St 8-14 (a non-stationary window). |
-| D79.A79.3 | assumption |  | no | A79.3: the owner-sandbox EDQNM closure (lam from LRA K_o 1.72) gives the true a1 and Sk/eps of uniform shear; it failed its self-check 3, convergence was not run, it is box-limited and starts from the DNS St 0 state. |
+| D79.A79.3 | assumption |  | no | A79.3: the owner-sandbox EDQNM closure (lam from LRA K_o 1.72) gives the true a1 and Sk/eps of uniform shear; it failed its self-check 3, convergence was not run, it is box-limited and starts from the DNS St 0 state. Revision 1: a1 and Sk/eps are screen inputs; their numerical error is unknown. |
 | D79.A79.4 | assumption |  | no | A79.4: self-similar decay with one length, eps ~ u^3/L, and a conserved Saffman or Loitsyansky integral. |
 | D79.A79.5 | assumption |  | no | A79.5: one constant set holds in uniform shear, decay, the log layer and at the wall. |
 | D79.A79.6 | assumption |  | no | A79.6: free-stream values of k and omega are inputs (R3/R9 risk). |
-| D79.Kin | assumption |  | no | Measured inputs: kappa 0.384 and B_req 4.27 (Lee & Moser 2015, arXiv:1410.7809 section 3.1); sigma* 0.5 chosen. |
-| D79.K1a | conditional | numeric | no | K1: all eight frozen window x invariant constant sets are admissible (positive constants, real log layer, stable fixed point, R7). |
+| D79.Kin | assumption |  | no | Inputs: kappa 0.384 measured and B_req 4.27 (Lee & Moser 2015, arXiv:1410.7809 sec. 3.1); sigma* 0.5 fitted (revision 1, judge fix 1); tolerance 0.3 chosen. |
+| D79.K1a | conditional | numeric | no | K1: all eight frozen window x invariant constant sets are admissible (positive constants, real log layer, stable fixed point, R7). Revision 1: decided by values seen before section 0 (admissibility is just P/eps > 1, see P7); carries no evidence. |
 | D79.K1b | conditional | numeric | no | K1: primary set (W_mean x Saffman): beta* = 0.06824. |
 | D79.K1c | conditional | numeric | no | K1: primary set: sigma = 0.4648 at kappa 0.384. |
 | D79.P79a | prediction | untested | no | P79a (K2, after the judge): /B(W_mean, Saffman) - 4.27/ <= 0.3 from the frozen inner-layer quadrature. Pass band on /B - B_req/: max 0.3. |
 | D79.P79b | prediction | untested | no | P79b (K2): range (max - min) of B over the four windows at Saffman <= 0.3. |
 | D79.P79c | prediction | untested | no | P79c (K2): range of B over the two invariants at W_mean <= 0.3. |
+| D79.P7 | exact | symbolic | yes | P7 (revision 1): beta/beta* - alpha = (1/n)(1 - eps/P) for the constants fixed by C-H and C-D, so log-layer admissibility is P/eps > 1. |
 
 ## wake_proof
 

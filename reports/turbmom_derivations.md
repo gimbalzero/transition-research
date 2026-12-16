@@ -11607,7 +11607,7 @@ No new claims and no widened scope. One line per required fix:
    on a relayed summary; "F2" → M2; §1's stale "pending" line fixed; E-c's 15-20% marked as a cited value.
 Minor (finding 7): the claims-file windows for Mmodal and Menergy are tightened to the logged ranges.
 
-## D79 (2026-12-16). Can every constant of the k-ω (1988) skeleton be fixed by a canonical limit instead of data (homogeneous shear from a constant-free closure, decay from a large-scale invariant, κ the one measured input)? Paper only. Status: READY FOR JUDGE (DERIVATION). §0 frozen at f9f8110 before evaluation; K1 at 5cbc355: all eight window × invariant sets admissible, NOT KILLED AT K1; K2 (B) not run. Fitted 0, measured 3, chosen 5 + skeleton; nothing labelled derived. Prior art BEFORE folded in (§11, N2). Helper session `claude/d79-canonical-limit-constants`; Charter 1 of `ideas/scout_2026-12-16.md`.
+## D79 (2026-12-16). Can every constant of the k-ω (1988) skeleton be fixed by a canonical limit instead of data (homogeneous shear from a constant-free closure, decay from a large-scale invariant, κ the one measured input)? Paper only. Status: JUDGED SOUND WITH LIMITS (`judge/D79_derivation.md`); revision 1 (§12) applies fixes 1-6; K2 forks closed; K2 (B) not run, waiting for the coordinator. Counts (§12): fitted 1 (σ*), measured 1 (κ), reference-flow 2, chosen 10 + skeleton; nothing derived; K1 carries no evidence. Earlier: READY FOR JUDGE, §0 frozen at f9f8110. Prior art BEFORE folded in (§11, N2). Helper session `claude/d79-canonical-limit-constants`; Charter 1 of `ideas/scout_2026-12-16.md`.
 
 ### 0. Freeze (committed before any constant is computed by this entry; nothing after this section may change it except as a marked, dated amendment)
 
@@ -11680,7 +11680,7 @@ to reproduce three canonical states: uniform shear (computed by a closure with n
 (an exact large-scale invariant) and the log layer (κ, the one labelled measured input)? Literature (from memory,
 pending the coordinator's prior-art report, folded in at §11 when it arrives): Wilcox 1988 and 2006 (constants from
 decay data, a₁ ≈ 0.3 and κ); Launder & Spalding 1974 (k-ε, same three conditions with data); Yakhot & Orszag 1986 and
-Yakhot et al. 1992 (RNG k-ε, constants from a renormalisation, with β 0.012 fitted); Smith & Reynolds 1992 (critique of
+Yakhot et al. 1992 (RNG k-ε, constants from a renormalisation, with β 0.012 set by κ = 0.4, the same kind of κ-set constant as D79’s σ); Smith & Reynolds 1992 (critique of
 the RNG C_ε1); Mons, Cambon & Sagaut 2016 (EDQNM homogeneous shear with a calibrated eddy-damping constant); Saffman
 1967, Batchelor & Proudman 1956, Davidson's 2004 text (large-scale invariants). The construction "fix the k-ε/k-ω
 constants by decay, homogeneous shear and the log law" is textbook (Wilcox 2006 §4.3); what is not standard is taking
@@ -11848,3 +11848,68 @@ Not yet tested. K2 runs only after the judge's DERIVATION ruling, with the metho
 - **Not read in full** (none needed for K1; the judge may ask): Woodruff & Rubinstein 2006, Canuto & Dubovikov 1996,
   Rubinstein et al. 2004, Speziale & Bernard 1992, Oberlack 2002, Wilcox 1988/2006. A paper setting two-equation
   constants from a closure's homogeneous-shear asymptote would lower the rating to N1.
+
+### 12. Revision 1 (dated amendment, 2026-12-16T08:33Z, after judge DERIVATION report `judge/D79_derivation.md`, SOUND WITH LIMITS; written before any B is computed; no B exists anywhere)
+
+The six required fixes, as written. §0 is not edited; where this section closes a fork §0 left open, this section
+governs K2.
+
+**Fix 1 (σ\*).** No committed source shows that Wilcox did not set σ\* = 0.5 from data; by the project precedent
+(`constants/baseline_textbook.json`) it is registered **fitted**. Fitted count: **1** (σ\*), not 0. D79 as it stands is
+not a zero-fitted candidate. §5's and the status line's "fitted 0" are superseded.
+
+**Fix 2 (theory inputs and their upstream choices).** a₁ and Sk/ε are registered as *theory outputs at a chosen window
+from a DNS-initialised run* (class chosen; screen inputs; the source failed its own frozen self-check 3, has no
+convergence run, so its numerical error is unknown and is not in any uncertainty below). The St 0 numbers Sq²/ε 4.73
+and Re_λ 29.8 are **reference-flow numbers** (Rogers & Moin C128U), not universal measured inputs: listed separately,
+not as measured. Upstream choices now registered (chosen): K_o 1.72 (sets λ), the spectrum shape k⁴exp(−2(k/k_p)²),
+k_p 6, N 48, the window bounds St 8-14, the averaging rule (mean of St 8, 10, 12, 14), the invariant, the
+identification A79.2, σ\* (fitted, fix 1), the skeleton. Counts: **fitted 1; measured 1 universal (κ); reference-flow
+2; chosen 10 plus the skeleton.** No wording in this entry or any later result may credit EDQNM theory, or "theory", for
+a K2 outcome; the constants are not "derived" or "from theory".
+
+**Fix 3 (K1).** K1 was determined by values seen before §0. Exactly (P7 in the script): β/β\* − α = (1/n)(1 − ε/P), so
+log-layer admissibility is just P/ε > 1, and P/ε 1.32-1.55 was in the scout's table at 4247ccf; the R7 test is
+vacuous (m(m − 1) = 6n gives m + 2 ≥ 4 for every n > 0); and the script commit cannot show the order of evaluation.
+"NOT KILLED AT K1" carries **no evidence**. The 29% σ spread does not decide K2 on paper.
+
+**Fix 4 (K2 forks closed; supersedes the K2 method of §0 where they differ).**
+- *Unknowns and equations.* Constant total stress in wall units; S = 1/(1 + ν_t), ν_t = k/ω; k and ω equations of §0
+  with no convection and the αS² source; U⁺(y) = ∫ S dy by the trapezoidal rule after (k, ω) converge.
+- *Grid.* N nodes uniform in s = ln y⁺ on [ln y_a, ln Y]; second-order central differences in s for
+  d/dy[(1 + σν_t) d·/dy] written in s; unknowns k and ln ω at the nodes; Newton iteration (sparse Jacobian) from a
+  mixing-length start, converged when the max residual and max update are both < 1e-10. Non-convergence in 200
+  Newton steps makes that run VOID.
+- *Boundary values.* At y_a: k = 0, ω = 6/(βy_a²). At Y: k = 1/√β\*, ω = 1/(√β\*κY).
+- *Verdict run:* y_a = 1e-3, Y = 1000, N = 4000.
+- *Averaging.* B = (1/ln 6) ∫ (U⁺ − ln(y⁺)/κ) d ln y⁺ over 50 ≤ y⁺ ≤ 300, trapezoidal in s on the nodes inside the
+  window plus the two end values by linear interpolation in s. κ = 0.384. The max − min of U⁺ − ln(y⁺)/κ over the
+  window is printed as a reading with no verdict role.
+- *Numerical error* (primary set only): e_num = max |ΔB| over three one-at-a-time changes from the verdict run:
+  N = 2000; y_a = 5e-4; Y = 2000. Requirement e_num ≤ 0.02.
+- *Void.* If e_num > 0.02, or the verdict run does not converge, K2 is VOID: no pass, no fail, nothing reaches the
+  ladder. The only permitted follow-up is one refinement (N doubled, y_a halved) under a new dated amendment committed
+  before it runs, reported with the void.
+- *Other sets.* The seven other window × invariant sets are run at the verdict settings only.
+- *Prediction uncertainty, stated beforehand.* u_pred = max − min of B over all eight frozen sets, reported beside the
+  two frozen sub-ranges (windows at Saffman; invariants at W_mean), which alone decide. The author has no paper
+  estimate of u_pred; K1's constant spreads do not bound it (B depends on every constant jointly). The source's own
+  numerical error (finding 3) is unknown and is not included; it is named as a missing term, not set to zero.
+- *Readings (no verdict role):* B at n = 1, W_mean (fix 6); B for Wilcox's 1988 fitted set at its own κ
+  = ((β/β\* − α)√β\*/σ)^{1/2} = 0.408 (finding 8, so the test's power to tell sets apart is shown); B averaged over
+  350 ≤ y⁺ ≤ 830 from the Y = 2000 run (Lee & Moser's fit range, finding 6).
+
+**Fix 5 (band).** The "about ±0.1" measured spread in §6 is **dropped**: it rested on D78 §12.2's illustrative
+(0.384, 4.17) pair with no committed source, and `data/bl_zpg_oilfilm_nagib2007` gives the C of a C_f relation, not
+the log-law B. The tolerance ±0.3 is **chosen** (scout, then coordinator), not a measured spread. Lee & Moser's B is
+fitted over y⁺ 350-830 while K2 averages over 50-300 (frozen); the mismatch is a stated limit, and the 350-830 value is
+printed as a reading. A pass would hold for the Lee & Moser (κ, B) pair only, not across measured κ.
+
+**Fix 6.** B at n = 1 is reported at K2 as a labelled reading (above). The decay exponent is not claimed to be fixed:
+Saffman was made primary knowing it equals Wilcox's 6/5 (finding 5), and the theory source's own spectrum is k⁴.
+
+**Also (finding 9).** §1 now says RNG's β was "set by κ = 0.4", the same kind of κ-set constant as D79's σ. Baumert's
+closure remains recorded, not read.
+
+**What a K2 pass may claim** (judge): within a chosen ±0.3 tolerance, at κ 0.384, for these screen-grade inputs, the
+skeleton's inner layer gives B within the band. It is not a tier-0a candidate while σ\* is fitted.

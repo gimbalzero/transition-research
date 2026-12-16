@@ -129,6 +129,17 @@ for lab, nval in (("Saffman", sp.Rational(6, 5)), ("Loitsyansky", sp.Rational(10
     mv = mexp(nval)
     print(f"P6  {lab}: m = {float(mv):.4f}, -uv ~ y^(m+2) = y^{float(mv + 2):.4f}; R7 (exponent >= 3) holds: {bool(mv + 2 >= 3)}")
 
+# ---------------------------------------------------------------- P7 (revision 1, judge finding 4)
+# With beta/alpha = a1^2, beta* = a1/(Sk/eps), beta = beta*/n and P/eps = a1 Sk/eps:
+# beta/beta* - alpha = (1/n)(1 - eps/P), so admissibility of the log layer is just P/eps > 1.
+Pn, nn = sp.symbols("PoverE n", positive=True)
+bs_ = A1 / SKE
+b_ = bs_ / nn
+a_ = b_ / A1**2
+gap_ = sp.simplify(b_ / bs_ - a_)
+print("\nP7  residual (beta/beta* - alpha) - (1/n)(1 - eps/P) with P/eps = a1 Sk/eps =",
+      sp.simplify(gap_ - (1 / nn) * (1 - 1 / (A1 * SKE))))
+
 # ---------------------------------------------------------------- K1 table
 print("\nK1  constants per frozen window x invariant (kappa 0.384 measured; sigma* 0.5 chosen)")
 print("K1  window   invariant      a1      Sk/eps   beta/alpha  beta*    beta     alpha    beta/beta*-alpha  sigma   "
