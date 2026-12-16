@@ -1,8 +1,8 @@
 {
  "rule": "baseline_textbook",
- "traced_at": "89369951f6c461b04f94741f68638f546e72c9d3",
+ "traced_at": "3eed98c8b7ae8fa8f73eb9f16944805d03926287",
  "source_sha256_16": {
-  "src/turbmom/baselines.py": "b403b407a9938152",
+  "src/turbmom/baselines.py": "1d589faf72b192d8",
   "src/turbmom/bl.py": "5c024318a3f64091",
   "src/turbmom/data.py": "a2895e004273048a",
   "src/turbmom/numerics.py": "526dd3762ab285fc",

@@ -75,6 +75,11 @@ test not met, or no value has no value (z = inf, not passed). The floor (bare ka
 not a bar pass."""
 
 CONV = 0.02
+# Rows scored "no value" for one rule because the harness, not the rule, sets the value (judge audit
+# ladder_rebuilt_audit.md, fix 2; added after the first log, the frozen rule unchanged: such a row has no value).
+# Evidence is re-run in the log (artefact_check): the value follows the harness floor umin_rel, not the grid.
+ARTEFACT = {("textbook", "S:mix0"): "harness artefact: the r = 0 march runs away on the stagnant side, and the value is "
+                                    "set by the harness floor umin_rel (sigma.march), not by the textbook length"}
 
 # ------------------------------------------------------------------------------------------------
 # rules: register a new candidate here (a MODELS name or a spec dict the scorecard accepts)
@@ -173,21 +178,25 @@ def zval(row, v):
     return max(0.0, (v - row.hi) / w, (row.lo - v) / w)
 
 
-def grade(step, rows, V):
+def grade(step, rows, V, lab=None):
     """V[(variant index or 'P')] = SC.values output.  Per row: value, check results, has value, z, passed."""
     out = {}
     for r in rows:
         a, note = V["P"].get(r.key, (None, "not run"))
         kind = row_kind(r.key)
         chk = []
-        for i, (lab, _, kinds) in enumerate(CHECKS[step]):
+        for i, (clab, _, kinds) in enumerate(CHECKS[step]):
             if kind in kinds:
                 b = V[i].get(r.key, (None, ""))[0]
-                chk.append((lab.split(":")[0], b, grid_ok(r, a, b)))
+                chk.append((clab.split(":")[0], b, grid_ok(r, a, b)))
         stop_ok = "stop test not met" not in note and "ERROR" not in note
         has = bool(chk) and all(c[2] for c in chk) and stop_ok and a is not None and np.isfinite(a)
+        art = ARTEFACT.get((lab, r.key))
+        if art:
+            has = False
         z = zval(r, a) if has else float("inf")
-        out[r.key] = dict(v=a, note=note, chk=chk, has=has, z=z, passed=bool(has and z == 0.0), stop_ok=stop_ok)
+        out[r.key] = dict(v=a, note=note, chk=chk, has=has, z=z, passed=bool(has and z == 0.0), stop_ok=stop_ok,
+                          art=art)
     return out
 
 
@@ -222,7 +231,8 @@ def cell(row, g):
     if g["v"] is None:
         return "–"
     bad = [d for d, _, ok in g["chk"] if not ok]
-    mark = "" if g["has"] else ("†" + ",".join(bad) if bad else ("*" if not g["stop_ok"] else "†"))
+    mark = "" if g["has"] else ("‡" if g.get("art") else
+                                ("†" + ",".join(bad) if bad else ("*" if not g["stop_ok"] else "†")))
     return f"{fmt(row, g['v'])}{mark} z {fz(g['z'])}" + (" ✓" if g["passed"] else " ✗")
 
 
@@ -289,8 +299,46 @@ def score_step(step, models, jobs):
         for var in ["P"] + list(range(len(CHECKS[step]))):
             raw = {(k, c): r for (l_, v_, k, c), r in out.items() if l_ == lab and v_ == var}
             V[var] = SC.values(raw)
-        G[lab] = grade(step, rows, V)
+        G[lab] = grade(step, rows, V, lab)
     return rows, G
+
+
+def artefact_check(P, G):
+    """Fix 2 of ladder_rebuilt_audit.md: the textbook r = 0 mixing layer with the harness floor changed."""
+    P("")
+    P("Textbook r = 0 mixing layer, scored no value (‡): " + ARTEFACT[("textbook", "S:mix0")] + ". Check, primary grid:")
+    m = SC.resolve(TEXTBOOK)
+    for u in (1e-2, 1e-3):
+        r = SC._job(m, "mix", 0.0, dict(PRIMARY, umin_rel=u))
+        P(f"   umin_rel {u:g}: S = {r['S']:.4f}")
+    r3 = SC._job(m, "mix", 0.3, PRIMARY)
+    P(f"   r = 0.3 at the harness floor: S = {r3['S']:.4f}; r = 0.6 and 0.9 above: "
+      f"{G['textbook']['S:mix0.6']['v']:.4f}, {G['textbook']['S:mix0.9']['v']:.4f} (inside 0.06-0.11)")
+    P("   Effect on step 3: the textbook baseline passes 3/11 with the row scored no value, so a candidate needs >= 4;")
+    P("   had the baseline passed r = 0, as its r > 0 values suggest it would without the artefact, it would need >= 5.")
+    P("   The row also leaves the 'rows both have' set of (b). The two-grid checks cannot catch an artefact that does")
+    P("   not depend on the grid.")
+
+
+def bar_grid_reading(P, models, jobs, rows, BAR):
+    """Fix 3 of ladder_rebuilt_audit.md: step-4 counts at the bar's own grid (full mode), reading only."""
+    cfg = dict(SC.FULL, apg=tuple(SC.APG))
+    todo = [(lab, "F", m, k, c, cfg) for lab, m in models.items() if lab != FLOOR_LAB for k, c in STEP_JOBS[4]]
+    with Pool(jobs) as pl:
+        out = dict(pl.starmap(_run, todo))
+    P("")
+    P("Step-4 counts depend on the grid (READING ONLY, not part of the verdict): rows inside the band at the bar's own")
+    P("full-mode grid (apg_dx 0.02, zpg_dx 0.02, bl_n 320; no two-grid check):")
+    for lab in models:
+        if lab == FLOOR_LAB:
+            continue
+        V = SC.values({(k, c): r for (l_, _, k, c), r in out.items() if l_ == lab})
+        n = sum(1 for r in rows if r.key in V and np.isfinite(V[r.key][0]) and zval(r, V[r.key][0]) == 0.0)
+        P(f"   {lab:22s} {n}/{len(rows)} at the bar's grid")
+    best = max((sum(BAR.get((m, r.key), (None, False))[1] for r in rows), b) for b, m in BAR_MODELS)
+    P(f"   On the bar no fitted reference reaches 23/34 (best: {best[1]} {best[0]}/34), so on this step the textbook"
+      " baseline at the ladder's grids sets a threshold (>= 23) above every fitted reference; the ladder's 22 and the")
+    P("   bar's counts are not like-for-like (different grids).")
 
 
 def _loglaw_one(m, n, y1):
@@ -397,13 +445,21 @@ def run(rule, steps, jobs, P):
     P(f"  {FLOOR_LAB:20s} = {FLOOR}  (steps 2 and 4 only)")
     P("Baseline sources: Van Driest damping, A+ 26, and kappa 0.41 as given in the Georgia Tech AE turbulence-modelling")
     P("  notes (algebraic models, part 2); free shear lam 0.125 plane / 0.11 axisymmetric and the width y_G from Launder,")
-    P("  Morse, Rodi & Spalding 1973, NASA SP-321, Table 1, p. 408 (NTRS 19730019433). NOT verified from a source read")
-    P("  here: the outer cap 0.09 delta (Escudier 1966), the value supplied by the coordinator (message sent 2026-12-16).")
+    P("  Morse, Rodi & Spalding 1973, NASA SP-321, Table 1, p. 408 (NTRS 19730019433). The outer cap 0.09 delta")
+    P("  (Escudier 1966, as quoted in Launder & Spalding 1972 and Wilcox): a textbook value cited from memory by the")
+    P("  coordinator, primary source not read; registered fitted. The step-4 threshold rests on it.")
     P("  Chosen by the ladder (registered 'chosen'): delta per flow (half-height, radius, depth, half-gap, delta99), the")
     P("  wall-jet composition of the Van Driest branch with Launder's two regions, and the 10%/90% and 99% points.")
     P("  The remesh trigger of sigma.march (grid stretching when an edge passes 75% of the domain) reads sigma's edge")
     P("  position (c x the 1% point): it moves grid nodes, not the length; the two-grid checks cover it.")
-    P("  Seen before the verdict rule was frozen: smoke-test values of the textbook baseline on single jobs (no table).")
+    P("  Seen before the verdict rule was frozen: smoke-test values of the textbook baseline on single jobs (no table),")
+    P("  including mixing-layer values with and without a cut of the length beyond the layer (baselines.py docstring);")
+    P("  that cut check is NOT committed (scratch runs only).")
+    P("Condition (b) is 'lower or equal', where the first ladder (2026-12-16, withdrawn) used a strict 'lower': the")
+    P("  coordinator's brief for the rebuild set it so. A strict (b) fails whenever both medians are 0 (half the")
+    P("  rows inside the band), so it could block a candidate that passes more rows; (a) stays strict, so a tie in")
+    P("  rows passed still does not beat. The change was made before this ladder's first log, after the first's.")
+    P("‡ = scored no value for this rule because the harness sets the value (ARTEFACT; reason under the step).")
     if rule == "principle":
         P("NOTE: the Principle has 6 fitted constants; this run exercises the ladder only and is no evidence.")
     P("cell: ladder value; † + direction (x/y) = that two-grid check differs by more than 2% (no value); * = stop test not"
@@ -440,6 +496,10 @@ def run(rule, steps, jobs, P):
                 extra = {lab: {k: f" (inflow {100 * s:.1f}%)" for k, s in IR[lab].items()} for lab in labs}
             table(P, rows, G, labs, cand_bar, BAR, extra)
             summary(P, step, labs, rule, G, cand_bar, BAR, rows)
+            if step == 3:
+                artefact_check(P, G)
+            if step == 4:
+                bar_grid_reading(P, models, jobs, rows, BAR)
             if step == 2:
                 P("")
                 P("Log law, READING ONLY, not part of the verdict (a rule given kappa as an input reproduces the slope"

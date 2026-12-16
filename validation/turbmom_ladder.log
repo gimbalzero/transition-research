@@ -16,13 +16,21 @@ not a bar pass.
   floor (bare 0.41 y)  = {'path': 'sigma', 'closure': 'principle', 'ladder': {'rule': 'floor'}}  (steps 2 and 4 only)
 Baseline sources: Van Driest damping, A+ 26, and kappa 0.41 as given in the Georgia Tech AE turbulence-modelling
   notes (algebraic models, part 2); free shear lam 0.125 plane / 0.11 axisymmetric and the width y_G from Launder,
-  Morse, Rodi & Spalding 1973, NASA SP-321, Table 1, p. 408 (NTRS 19730019433). NOT verified from a source read
-  here: the outer cap 0.09 delta (Escudier 1966), the value supplied by the coordinator (message sent 2026-12-16).
+  Morse, Rodi & Spalding 1973, NASA SP-321, Table 1, p. 408 (NTRS 19730019433). The outer cap 0.09 delta
+  (Escudier 1966, as quoted in Launder & Spalding 1972 and Wilcox): a textbook value cited from memory by the
+  coordinator, primary source not read; registered fitted. The step-4 threshold rests on it.
   Chosen by the ladder (registered 'chosen'): delta per flow (half-height, radius, depth, half-gap, delta99), the
   wall-jet composition of the Van Driest branch with Launder's two regions, and the 10%/90% and 99% points.
   The remesh trigger of sigma.march (grid stretching when an edge passes 75% of the domain) reads sigma's edge
   position (c x the 1% point): it moves grid nodes, not the length; the two-grid checks cover it.
-  Seen before the verdict rule was frozen: smoke-test values of the textbook baseline on single jobs (no table).
+  Seen before the verdict rule was frozen: smoke-test values of the textbook baseline on single jobs (no table),
+  including mixing-layer values with and without a cut of the length beyond the layer (baselines.py docstring);
+  that cut check is NOT committed (scratch runs only).
+Condition (b) is 'lower or equal', where the first ladder (2026-12-16, withdrawn) used a strict 'lower': the
+  coordinator's brief for the rebuild set it so. A strict (b) fails whenever both medians are 0 (half the
+  rows inside the band), so it could block a candidate that passes more rows; (a) stays strict, so a tie in
+  rows passed still does not beat. The change was made before this ladder's first log, after the first's.
+‡ = scored no value for this rule because the harness sets the value (ARTEFACT; reason under the step).
 NOTE: the Principle has 6 fitted constants; this run exercises the ladder only and is no evidence.
 cell: ladder value; † + direction (x/y) = that two-grid check differs by more than 2% (no value); * = stop test not met (no value); z = beyond the band edge in band half-widths (inf = no value); ✓/✗ = passed/not.
 bar columns: the bar's value and mark (Result 113 reading via reports/turbmom_ops/error_size.json); – = no value on the bar. A ladder pass is not a bar pass: the grids differ (see each step).
@@ -100,7 +108,7 @@ the floor is not run here: a bare kappa y length needs a wall; in free shear onl
 | round jet, self-similar | spreading rate S | 0.086 to 0.102 | 0.1239 z 2.74 ✗ | 0.0845 z 0.18 ✗ | 0.1239 ✗ | 0.1239 ✗ | 0.2504 ✗ | 0.0915 ✓ |
 | plane wake, self-similar | spreading rate S | 0.06 to 0.105 | 0.0695 z 0.00 ✓ | 0.0374 z 1.01 ✗ | 0.0695 ✓ | 0.0695 ✓ | 0.1168 ✗ | 0.1104 ✗ |
 | plane wake, marched in physical coordinates, y_1/2 15-30 | spreading rate S | 0.06 to 0.105 | 0.0684 z 0.00 ✓ | 0.0373 z 1.01 ✗ | 0.0692 ✓ | 0.0692 ✓ | 0.1190 ✗ | 0.0379 ✗ |
-| mixing layer, r = 0 (marched) | spreading rate S | 0.06 to 0.11 | 0.0692†x z inf ✗ | 0.7246 z 24.58 ✗ | 0.2038 ✗ | 0.2038 ✗ | 0.0829 ✓ | 0.0822 ✓ |
+| mixing layer, r = 0 (marched) | spreading rate S | 0.06 to 0.11 | 0.0692†x z inf ✗ | 0.7246‡ z inf ✗ | 0.2038 ✗ | 0.2038 ✗ | 0.0829 ✓ | 0.0822 ✓ |
 | mixing layer, r = 0.6 (marched) | spreading rate S | 0.06 to 0.11 | 0.0580 z 0.08 ✗ | 0.0844 z 0.00 ✓ | 0.0582 ✗ | 0.0582 ✗ | 0.0654 ✓ | 0.0684 ✓ |
 | mixing layer, r = 0.9 (marched) | spreading rate S | 0.06 to 0.11 | 0.0580 z 0.08 ✗ | 0.0844 z 0.00 ✓ | 0.0580 ✗ | 0.0580 ✗ | 0.0648 ✓ | 0.0678 ✓ |
 | wall jet, marched | spreading rate S | 0.073 to 0.081 | 0.0694 z 0.89 ✗ | 0.1029 z 5.47 ✗ | – | – | – | – |
@@ -111,12 +119,21 @@ the floor is not run here: a bare kappa y length needs a wall; in free shear onl
 | Rule | rows passed on the ladder (every check within 2%) | rows with no value | median z (no value = inf) | rows passed on the bar |
 |---|---|---|---|---|
 | principle | 2/11 | 1 | 0.67 | 2/11 |
-| textbook | 3/11 | 0 | 0.99 | not on the bar |
+| textbook | 3/11 | 1 | 0.99 | not on the bar |
 | Principle (fitted reference, not run here) | | | | 2/11 |
 | S-A (fitted reference, not run here) | | | | 4/11 |
 | k-w 2006 (fitted reference, not run here) | | | | 7/11 |
 
 VERDICT step 3: candidate 'principle' does NOT beat the textbook baseline ((a) rows passed 2 vs 3: no; (b) median |z| on the 10 rows both have: 0.648 vs 0.809: yes)
+
+Textbook r = 0 mixing layer, scored no value (‡): harness artefact: the r = 0 march runs away on the stagnant side, and the value is set by the harness floor umin_rel (sigma.march), not by the textbook length. Check, primary grid:
+   umin_rel 0.01: S = 0.7246
+   umin_rel 0.001: S = 1.6944
+   r = 0.3 at the harness floor: S = 0.0853; r = 0.6 and 0.9 above: 0.0844, 0.0844 (inside 0.06-0.11)
+   Effect on step 3: the textbook baseline passes 3/11 with the row scored no value, so a candidate needs >= 4;
+   had the baseline passed r = 0, as its r > 0 values suggest it would without the artefact, it would need >= 5.
+   The row also leaves the 'rows both have' set of (b). The two-grid checks cannot catch an artefact that does
+   not depend on the grid.
 
 ## Step 4: boundary layers (ZPG; APG b1n, b2n, m13n, m16n, m18n): 34 bar rows
 
@@ -173,6 +190,13 @@ two-grid checks (direction: what is varied):
 | k-w 2006 (fitted reference, not run here) | | | | 5/34 |
 
 VERDICT step 4: candidate 'principle' does NOT beat the textbook baseline ((a) rows passed 13 vs 22: no; (b) median |z| on the 34 rows both have: 0.135 vs 0: no)
+
+Step-4 counts depend on the grid (READING ONLY, not part of the verdict): rows inside the band at the bar's own
+full-mode grid (apg_dx 0.02, zpg_dx 0.02, bl_n 320; no two-grid check):
+   principle              8/34 at the bar's grid
+   textbook               18/34 at the bar's grid
+   On the bar no fitted reference reaches 23/34 (best: S-A 19/34), so on this step the textbook baseline at the ladder's grids sets a threshold (>= 23) above every fitted reference; the ladder's 22 and the
+   bar's counts are not like-for-like (different grids).
 
 Inflow, READING ONLY, not part of the verdict (it mixes inflow dependence with inaccuracy): |C_f(A)/C_f(B) - 1| at the primary grid, A = the scorecard's start (ZPG Re_theta 677, APG x = 347), B = ZPG Re_theta 1007, APG x = b1n 449.7, b2n 449.7, m13n 449.7, m16n 449.7, m18n 449.7
    principle              rows both starts reach 33; above 2%: 3; largest 2.7% at apg:m16n:600

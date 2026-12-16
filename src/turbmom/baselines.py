@@ -9,15 +9,16 @@ rule "textbook" (the baseline to beat)
   wall flows and boundary layers:  l = min( kappa y [1 - exp(-y+/A+)],  lam_w delta )
       Van Driest (1956) damping with the wall friction velocity (y+ = y u_tau/nu of the owning wall), kappa 0.41,
       A+ 26 (both as given in the Georgia Tech AE turbulence-modelling notes, algebraic models, part 2); outer cap
-      lam_w delta with lam_w = 0.09 (Escudier 1966; NOT verified from a source read here, value supplied by the
-      coordinator), delta = channel half-height, pipe radius, open-channel depth, half-gap (Couette, two-wall
+      lam_w delta with lam_w = 0.09 (Escudier 1966 as quoted in Launder & Spalding 1972 and Wilcox, Turbulence
+      Modeling for CFD: a textbook value cited from memory by the coordinator, primary source not read), delta = channel half-height, pipe radius, open-channel depth, half-gap (Couette, two-wall
       flows), boundary-layer delta99 of the current profile.
   free shear (no wall): l = lam y_G, constant across the layer (Launder, Morse, Rodi & Spalding 1973, NASA SP-321,
       Table 1, p. 408): lam = 0.125 plane flows, 0.11 axisymmetric flows; y_G = y(0.9) - y(0.1) of
       (U - U_I)/(U_E - U_I) for a monotonic profile (mixing layer); for a profile with an extremum (jets, wakes)
       y_G = the distance from the extremum to the point where (U - U_bar)/(U_E - U_bar) = 0.9 (outer region).
       l is applied over the whole computational domain, as written in the table (a cut at a level point, e.g. the
-      1% point, freezes the front; a cut 0.5-1 y_G beyond the 10/90% points changes no row: checked 2026-12-16).
+      1% point, freezes the front; a cut 0.5-1 y_G beyond the 10/90% points changed no mixing-layer row: scratch
+      runs of 2026-12-16, NOT committed, made before the ladder's rule was frozen).
   wall jet (a wall profile with an interior maximum): Launder's two regions, inner y_G,in = y_max - y(U = 0.1 U_max)
       capped near the wall by the Van Driest branch, outer y_G,out = y(0.9 of the way from U_max to U_E) - y_max;
       l = min(kappa y D, lam y_G,in) below y_max, lam y_G,out above.  The composition is the ladder's choice.

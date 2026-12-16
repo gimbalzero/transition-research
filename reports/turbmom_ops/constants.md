@@ -32,7 +32,7 @@ The baseline to beat on the test ladder (validation/turbmom_ladder.py): src/turb
 |---|---|---|---|---|
 | kappa (textbook) | 0.41 | 1 | log-law constant as given in Georgia Tech AE turbulence-modelling notes, algebraic models part 2 (https://aeresources.gatech.edu/TurbulenceModeling/Webpage/Alg_models/Theory/4-Alg_models_p2.php); a universal constant set from experiment, registered fitted here because the baseline is a reference with fitted constants |  |
 | A+ (Van Driest damping) | 26.0 | 1 | Van Driest (1956) via Georgia Tech AE turbulence-modelling notes, algebraic models part 2 (https://aeresources.gatech.edu/TurbulenceModeling/Webpage/Alg_models/Theory/4-Alg_models_p2.php): A0+ = 26, set by fitting near-wall data |  |
-| outer cap lam_w | 0.09 | 1 | Escudier (1966), l = 0.09 delta: NOT verified from a source read here; value supplied by the coordinator (2026-12-16) |  |
+| outer cap lam_w | 0.09 | 1 | Escudier (1966), l = 0.09 delta, as quoted in Launder & Spalding (1972), Mathematical Models of Turbulence, and in Wilcox, Turbulence Modeling for CFD: a textbook value cited from memory by the coordinator (2026-12-16), primary source not read |  |
 | free-shear lam, plane flows | 0.125 | 1 | Launder, Morse, Rodi & Spalding (1973), NASA SP-321, Table 1, p. 408 (NTRS 19730019433) |  |
 | free-shear lam, axisymmetric flows | 0.11 | 1 | Launder, Morse, Rodi & Spalding (1973), NASA SP-321, Table 1, p. 408 (NTRS 19730019433) |  |
 | kappa (floor) | 0.41 | 1 | as kappa (textbook); the floor is not a baseline to beat |  |
@@ -47,7 +47,7 @@ The baseline to beat on the test ladder (validation/turbmom_ladder.py): src/turb
 | floor edge 1% point | 0.01 | 1 | validation/turbmom_ladder.py (floor only) | the floor's edge, the 1% point of |U - U_E| with no factor |
 | structure: delta per flow | – | 0 | coordinator's brief (2026-12-16); validation/turbmom_ladder.py | channel half-height, pipe radius, open-channel depth, half-gap for Couette and two-wall flows, delta99 of the current profile for boundary layers |
 | structure: wall-jet composition | – | 0 | Launder, Morse, Rodi & Spalding (1973), NASA SP-321, Table 1, p. 408 (NTRS 19730019433) (two regions of a profile with an interior maximum); Van Driest branch of the wall baseline | below y_max l = min(Van Driest length, lam y_G,in), above y_max lam y_G,out: the ladder's composition |
-| structure: l constant over the whole domain in free shear | – | 0 | Launder, Morse, Rodi & Spalding (1973), NASA SP-321, Table 1, p. 408 (NTRS 19730019433) | as written in the table; a cut at a level point freezes the front (checked 2026-12-16, not committed as a log) |
+| structure: l constant over the whole domain in free shear | – | 0 | Launder, Morse, Rodi & Spalding (1973), NASA SP-321, Table 1, p. 408 (NTRS 19730019433) | as written in the table; scratch runs of 2026-12-16 (NOT committed, made before the freeze) showed that a cut at a level point freezes the front and a cut 0.5-1 y_G beyond the 10/90% points changed no mixing-layer row |
 | structure: Van Driest y+ with the wall friction velocity, cap min(.) | – | 0 | Georgia Tech AE turbulence-modelling notes, algebraic models part 2 (https://aeresources.gatech.edu/TurbulenceModeling/Webpage/Alg_models/Theory/4-Alg_models_p2.php) | textbook form l = min(kappa y D, lam_w delta); no local-stress factor |
 
 ### numerical (1)
