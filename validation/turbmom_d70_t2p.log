@@ -1,0 +1,91 @@
+D70 T2' (frozen D70 §9.3-9.6, §9.12, §9.13). Values: C_f error Delta and excess E in points (per cent of C_f).
+
+C1: M at x0 = 347 (Bobke, F8 construction) against R115's F8 implementation-check rows (dx_frac 0.02, both models)
+  b1n: Principle [-15.08, -6.57, -4.03] | S-A [-15.77, -4.28, -0.64]   R115: [-15.08, -6.57, -4.03] | [-15.77, -4.28, -0.64]   MATCH
+  m18n: Principle [-18.65, 2.13, -3.8] | S-A [-20.66, -4.6, -6.34]   R115: [-18.65, 2.13, -3.8] | [-20.66, -4.6, -6.34]   MATCH
+  C1: PASS
+
+R4 target-only quantities (computed before any model run; §9.12 item 4):
+  beta(x_end) 123.37, Delta beta_6 +122.30 -> Z2s R4 = D;  C_f,e(x_end) 0.00005 (<= 0.0132?) -> Z7 R4 = D
+  frozen predicted classes (R1 b1n, R1 m18n, R2 b1n, R2 m18n, R3 r91, R3 p179, R4, R5 b1n, R5 m18n):
+    Z0t     D D D D N N N N N
+    Z0g     D D D D D D ? N N
+    Z1      N N D D N N N N N
+    Z2s/Z3  N N N D D N D N N
+    Z7      N N D D D D D D D
+
+R0: ZPG 6-delta marches (Z_off6), per model; Re_theta,t at x_end from int 2/c_f,t dR = Delta x / nu
+  Principle DNS ZPG Re_theta 677       -> Re_theta,t(end)     750  Delta  -6.03  u_num 0.29  C3 ok
+  Principle DNS ZPG Re_theta 1007      -> Re_theta,t(end)    1105  Delta  -5.68  u_num 0.08  C3 ok
+  Principle DNS ZPG Re_theta 1421      -> Re_theta,t(end)    1550  Delta  -4.83  u_num 0.06  C3 ok
+  Principle DNS ZPG Re_theta 2001      -> Re_theta,t(end)    2168  Delta  -3.75  u_num 0.04  C3 ok
+  Principle DNS ZPG Re_theta 3032      -> Re_theta,t(end)    3263  Delta  -2.79  u_num 0.03  C3 ok
+  Principle LES ZPG Re_theta 1376      -> Re_theta,t(end)    1497  Delta  -6.60  u_num 0.03  C3 ok
+  Principle LES ZPG Re_theta 2241      -> Re_theta,t(end)    2421  Delta  -5.20  u_num 0.04  C3 ok
+  Principle LES ZPG Re_theta 3739      -> Re_theta,t(end)    4012  Delta  -3.83  u_num 0.06  C3 ok
+  Principle LES ZPG Re_theta 5095      -> Re_theta,t(end)    5448  Delta  -3.45  u_num 0.02  C3 ok
+  Principle LES ZPG Re_theta 6381      -> Re_theta,t(end)    6809  Delta  -3.23  u_num 0.07  C3 ok
+  Principle LES ZPG Re_theta 7001      -> Re_theta,t(end)    7464  Delta  -3.08  u_num 0.05  C3 ok
+  Principle LES ZPG Re_theta 8183      -> Re_theta,t(end)    8719  Delta  -3.28  u_num 0.04  C3 ok
+  S-A       DNS ZPG Re_theta 677       -> Re_theta,t(end)     750  Delta  -8.03  u_num 0.02  C3 ok
+  S-A       DNS ZPG Re_theta 1007      -> Re_theta,t(end)    1105  Delta  -6.66  u_num 0.10  C3 ok
+  S-A       DNS ZPG Re_theta 1421      -> Re_theta,t(end)    1550  Delta  -5.38  u_num 0.14  C3 ok
+  S-A       DNS ZPG Re_theta 2001      -> Re_theta,t(end)    2168  Delta  -4.19  u_num 0.11  C3 ok
+  S-A       DNS ZPG Re_theta 3032      -> Re_theta,t(end)    3263  Delta  -3.08  u_num 0.16  C3 ok
+  S-A       LES ZPG Re_theta 1376      -> Re_theta,t(end)    1497  Delta  -7.53  u_num 0.32  C3 ok
+  S-A       LES ZPG Re_theta 2241      -> Re_theta,t(end)    2421  Delta  -5.36  u_num 0.13  C3 ok
+  S-A       LES ZPG Re_theta 3739      -> Re_theta,t(end)    4012  Delta  -3.81  u_num 0.19  C3 ok
+  S-A       LES ZPG Re_theta 5095      -> Re_theta,t(end)    5448  Delta  -2.94  u_num 0.31  C3 ok
+  S-A       LES ZPG Re_theta 6381      -> Re_theta,t(end)    6809  Delta  -2.28  u_num 0.39  C3 ok
+  S-A       LES ZPG Re_theta 7001      -> Re_theta,t(end)    7464  Delta  -1.54  u_num 0.63  C3 ok
+  S-A       LES ZPG Re_theta 8183      -> Re_theta,t(end)    8719  Delta  -2.28  u_num 0.48  C3 ok
+  k-w 2006  DNS ZPG Re_theta 677       -> Re_theta,t(end)     750  Delta  -1.35  u_num 0.03  C3 ok
+  k-w 2006  DNS ZPG Re_theta 1007      -> Re_theta,t(end)    1105  Delta  -1.20  u_num 0.02  C3 ok
+  k-w 2006  DNS ZPG Re_theta 1421      -> Re_theta,t(end)    1550  Delta  -0.48  u_num 0.01  C3 ok
+  k-w 2006  DNS ZPG Re_theta 2001      -> Re_theta,t(end)    2168  Delta  +0.63  u_num 0.05  C3 ok
+  k-w 2006  DNS ZPG Re_theta 3032      -> Re_theta,t(end)    3263  Delta  +1.50  u_num 0.04  C3 ok
+  k-w 2006  LES ZPG Re_theta 1376      -> Re_theta,t(end)    1497  Delta  -1.58  u_num 0.05  C3 ok
+  k-w 2006  LES ZPG Re_theta 2241      -> Re_theta,t(end)    2421  Delta  -0.67  u_num 0.04  C3 ok
+  k-w 2006  LES ZPG Re_theta 3739      -> Re_theta,t(end)    4012  Delta  +0.41  u_num 0.03  C3 ok
+  k-w 2006  LES ZPG Re_theta 5095      -> Re_theta,t(end)    5448  Delta  +0.49  u_num 0.05  C3 ok
+  k-w 2006  LES ZPG Re_theta 6381      -> Re_theta,t(end)    6809  Delta  +0.27  u_num 0.03  C3 ok
+  k-w 2006  LES ZPG Re_theta 7001      -> Re_theta,t(end)    7464  Delta  +0.19  u_num 0.05  C3 ok
+  k-w 2006  LES ZPG Re_theta 8183      -> Re_theta,t(end)    8719  Delta  -0.12  u_num 0.04  C3 ok
+  Z5 flag Principle: Z_off6(1000) -5.77 vs long -6.28; Z_off6(1410) -5.07 vs long -5.34 -> N
+  Z5 flag S-A: Z_off6(1000) -7.01 vs long -7.00; Z_off6(1410) -5.73 vs long -4.37 -> N
+
+APG cells: x0 -> x_end, C2 (start C_f / target - 1), Delta, Z_off6, E, U = u_x + u_num + s_off + sigma_t, class
+  R1 b1n   Bobke b1n x0 200.7       ->   249.884  C2 +0.01%  Principle Delta  -11.13  Z_off6(   488)  -6.03  E   -5.10  U  0.53 (u_x 0.38 u_num 0.14 s_off 0.00 sigma_t 0.01)  C3 ok  -> N
+  R1 b1n   Bobke b1n x0 200.7       ->   249.884  C2 +0.01%  S-A       Delta  -11.43  Z_off6(   488)  -8.03  E   -3.41  U  1.53 (u_x 1.52 u_num 0.00 s_off 0.00 sigma_t 0.01)  C3 ok  -> N
+  R1 b1n   Bobke b1n x0 200.7       ->   249.884  C2 +0.01%  k-w 2006  Delta   -6.58  Z_off6(   488)  -1.35  E   -5.24  U  0.21 (u_x 0.16 u_num 0.04 s_off 0.00 sigma_t 0.01)  C3 ok  -> N
+  R1 m18n  Bobke m18n x0 200.7      ->   251.344  C2 +0.02%  Principle Delta  -13.98  Z_off6(   505)  -6.03  E   -7.95  U  0.87 (u_x 0.35 u_num 0.51 s_off 0.00 sigma_t 0.01)  C3 ok  -> D
+  R1 m18n  Bobke m18n x0 200.7      ->   251.344  C2 +0.02%  S-A       Delta  -13.43  Z_off6(   505)  -8.03  E   -5.40  U  1.43 (u_x 1.40 u_num 0.02 s_off 0.00 sigma_t 0.01)  C3 ok  -> I
+  R1 m18n  Bobke m18n x0 200.7      ->   251.344  C2 +0.02%  k-w 2006  Delta   -9.52  Z_off6(   505)  -1.35  E   -8.17  U  0.29 (u_x 0.15 u_num 0.12 s_off 0.00 sigma_t 0.01)  C3 ok  -> D
+  R2 b1n   Bobke b1n x0 596.2       ->   712.680  C2 +0.04%  Principle Delta  -18.20  Z_off6(  1314)  -5.24  E  -12.95  U  0.16 (u_x 0.00 u_num 0.10 s_off 0.00 sigma_t 0.06)  C3 ok  -> D  [R2 caveat: Bobke LES momentum-integral residual x 400-700, D69]
+  R2 b1n   Bobke b1n x0 596.2       ->   712.680  C2 +0.04%  S-A       Delta  -18.20  Z_off6(  1314)  -6.00  E  -12.20  U  0.06 (u_x 0.00 u_num 0.00 s_off 0.00 sigma_t 0.06)  C3 ok  -> D  [R2 caveat: Bobke LES momentum-integral residual x 400-700, D69]
+  R2 b1n   Bobke b1n x0 596.2       ->   712.680  C2 +0.04%  k-w 2006  Delta   -2.55  Z_off6(  1314)  -0.83  E   -1.72  U  0.10 (u_x 0.00 u_num 0.04 s_off 0.00 sigma_t 0.06)  C3 ok  -> N  [R2 caveat: Bobke LES momentum-integral residual x 400-700, D69]
+  R2 m18n  Bobke m18n x0 596.2      ->   728.308  C2 +0.07%  Principle Delta  -26.73  Z_off6(  1563)  -5.64  E  -21.09  U  1.86 (u_x 0.00 u_num 0.82 s_off 0.84 sigma_t 0.21)  C3 ok  -> D  [R2 caveat: Bobke LES momentum-integral residual x 400-700, D69]
+  R2 m18n  Bobke m18n x0 596.2      ->   728.308  C2 +0.07%  S-A       Delta  -21.63  Z_off6(  1563)  -6.34  E  -15.29  U  9.91 (u_x 0.00 u_num 8.71 s_off 1.00 sigma_t 0.21)  C3 FAIL  -> UNRESOLVED  [R2 caveat: Bobke LES momentum-integral residual x 400-700, D69]
+  R2 m18n  Bobke m18n x0 596.2      ->   728.308  C2 +0.07%  k-w 2006  Delta   +4.82  Z_off6(  1563)  -0.98  E   +5.80  U  2.44 (u_x 0.00 u_num 1.71 s_off 0.53 sigma_t 0.21)  C3 ok  -> N  [R2 caveat: Bobke LES momentum-integral residual x 400-700, D69]
+  R3 r91   Rkein x0 91.125          ->   178.875  C2 +2.06%  Principle Delta  +40.62  Z_off6(  4499)  -3.69  E  +44.31  U  3.77 (u_x 0.00 u_num 3.11 s_off 0.00 sigma_t 0.66)  C3 FAIL  -> UNRESOLVED
+  R3 r91   Rkein x0 91.125          ->   178.875  C2 +2.06%  S-A       Delta  +30.08  Z_off6(  4499)  -3.48  E  +33.56  U  2.25 (u_x 0.00 u_num 1.59 s_off 0.00 sigma_t 0.66)  C3 ok  -> UNRESOLVED
+  R3 r91   Rkein x0 91.125          ->   178.875  C2 +2.06%  k-w 2006  Delta  +63.36  Z_off6(  4499)  +0.44  E  +62.92  U  4.25 (u_x 0.00 u_num 3.59 s_off 0.00 sigma_t 0.66)  C3 FAIL  -> UNRESOLVED
+  R3 p179  Rkein x0 178.875         ->   310.000  C2 +1.26%  Principle Delta  +19.18  Z_off6(  5503)  -3.44  E  +22.62  U  1.94 (u_x 0.00 u_num 1.43 s_off 0.00 sigma_t 0.51)  C3 ok  -> UNRESOLVED
+  R3 p179  Rkein x0 178.875         ->   310.000  C2 +1.26%  S-A       Delta   +9.02  Z_off6(  5503)  -2.91  E  +11.93  U  1.86 (u_x 0.00 u_num 1.35 s_off 0.00 sigma_t 0.51)  C3 ok  -> UNRESOLVED
+  R3 p179  Rkein x0 178.875         ->   310.000  C2 +1.26%  k-w 2006  Delta  +61.12  Z_off6(  5503)  +0.48  E  +60.64  U  2.90 (u_x 0.00 u_num 2.39 s_off 0.00 sigma_t 0.51)  C3 ok  -> UNRESOLVED
+  R4       Coleman C x0 -3.9987     ->    -1.636  C2 +0.09%  Principle Delta +1721.88  Z_off6(  8707)  -3.28  E +1725.16  U 65.65 (u_x 0.00 u_num 35.41 s_off 0.00 sigma_t 30.24)  C3 ok  -> N
+  R4       Coleman C x0 -3.9987     ->    -1.636  C2 +0.09%  S-A       Delta +630.56  Z_off6(  8707)  -2.28  E +632.83  U 4885.09 (u_x 0.00 u_num 4854.85 s_off 0.00 sigma_t 30.24)  C3 FAIL  -> UNRESOLVED
+  R4       Coleman C x0 -3.9987     ->    -1.636  C2 +0.09%  k-w 2006  Delta +2690.97  Z_off6(  8707)  -0.12  E +2691.09  U 70.47 (u_x 0.00 u_num 40.23 s_off 0.00 sigma_t 30.24)  C3 ok  -> N
+  R5 b1n   Bobke b1n x0 1504.4      ->  1803.842  C2 +0.02%  Principle Delta  -13.89  Z_off6(  2765)  -4.01  E   -9.88  U  1.02 (u_x 0.00 u_num 0.06 s_off 0.83 sigma_t 0.13)  C3 ok  -> D
+  R5 b1n   Bobke b1n x0 1504.4      ->  1803.842  C2 +0.02%  S-A       Delta  -11.72  Z_off6(  2765)  -4.24  E   -7.48  U  0.99 (u_x 0.00 u_num 0.15 s_off 0.71 sigma_t 0.13)  C3 ok  -> D
+  R5 b1n   Bobke b1n x0 1504.4      ->  1803.842  C2 +0.02%  k-w 2006  Delta   +3.88  Z_off6(  2765)  +0.38  E   +3.50  U  0.95 (u_x 0.00 u_num 0.06 s_off 0.77 sigma_t 0.13)  C3 ok  -> N
+  R5 m18n  Bobke m18n x0 1504.4     ->  1933.015  C2 +0.04%  Principle Delta  -24.67  Z_off6(  3955)  -3.87  E  -20.80  U  1.11 (u_x 0.00 u_num 0.54 s_off 0.00 sigma_t 0.57)  C3 ok  -> D
+  R5 m18n  Bobke m18n x0 1504.4     ->  1933.015  C2 +0.04%  S-A       Delta  -27.10  Z_off6(  3955)  -3.85  E  -23.24  U  1.71 (u_x 0.00 u_num 1.14 s_off 0.00 sigma_t 0.57)  C3 ok  -> D
+  R5 m18n  Bobke m18n x0 1504.4     ->  1933.015  C2 +0.04%  k-w 2006  Delta  +35.61  Z_off6(  3955)  +0.38  E  +35.24  U  0.62 (u_x 0.00 u_num 0.05 s_off 0.00 sigma_t 0.57)  C3 ok  -> N
+
+Verdict per model (nine APG cells; '?' never a miss; I/UNRESOLVED neither miss nor classified)
+  Principle: observed N D D D U U N D D  | classified 7 | misses Z0t 3, Z0g 3, Z1 3, Z2s/Z3 5, Z7 2 | Z5 N
+  VERDICT Principle: NEGATIVE (none of the listed rivals as stated)
+  S-A: observed N I D U U U U D D  | classified 4 | misses Z0t 3, Z0g 3, Z1 2, Z2s/Z3 3, Z7 0 | Z5 N
+  VERDICT S-A: NO VERDICT
+  k-w 2006 (reported only): observed N D N N U U N N N
