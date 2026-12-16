@@ -240,12 +240,13 @@ def _mixing_length(U, uv, yy):
     return np.where((up > 0) & (S > 1e-12), np.sqrt(up) / np.maximum(S, 1e-12), 0.0), up
 
 
-def _zpg_inflow(n=None):
+def _zpg_inflow(n=None, y1=None):
     """Schlatter-Orlu Re_theta 677: u, sigma = -uv, l = DNS mixing length, nu_t (cut beyond 1.3 delta99).
-    n (R106 option; None = bl.make_grid's default 320): the grid size passed to bl.make_grid."""
+    n (R106 option; None = bl.make_grid's default 320): the grid size passed to bl.make_grid.
+    y1 (test-ladder option, cfg bl_y1; None = bl.make_grid's default 0.3): its first point off the wall."""
     B = [p for p in load_all(include_bl=True) if p.geometry == "bl"]
     p0 = B[0]; ut = np.sqrt(p0.meta["cf"] / 2)
-    y = bl.make_grid() if n is None else bl.make_grid(n=n); yp = y * ut
+    y = bl.make_grid(**{k: v for k, v in (("n", n), ("y1", y1)) if v is not None}); yp = y * ut
     u0 = np.interp(yp, p0.yp, p0.U, right=p0.U[-1]) * ut; u0 /= u0[-1]
     lm, up = _mixing_length(p0.U, p0.uv, p0.yp)
     s0 = np.interp(yp, p0.yp, up, right=0) * ut**2
@@ -257,8 +258,9 @@ def _zpg_inflow(n=None):
     return B, y, u0, s0, l0, nut0
 
 
-def _apg_inflow(case, n=None, clip=False):
-    """n (R106 option; None = bl.make_grid's default 320): the grid size passed to bl.make_grid.
+def _apg_inflow(case, n=None, clip=False, y1=None):
+    """n (R106 option; None = bl.make_grid's default 320): the grid size passed to bl.make_grid; y1 (test-ladder
+    option, cfg bl_y1; None = its default 0.3): its first point off the wall.
     clip (Result 115 F8, cfg apg_clip; off unless named): the inflow velocity is clipped to Bobke's U_e at the inflow
     station, u = min(u, U_e(x0)), so that the LES velocity at its domain top is not carried as an over-speed to the
     top of the solver domain (y = 4e5).  sigma, l and nu_t are unchanged."""
@@ -267,7 +269,7 @@ def _apg_inflow(case, n=None, clip=False):
     j = int(np.argmin(np.abs(x[d["idx"]] - 347.0))); i0 = int(d["idx"][j]); x0 = float(x[i0])
     Ue = d["Ue"]
     ue = lambda xs, x=x, x0=x0, nu=nu, Ue=Ue: float(np.interp(x0 + xs * nu, x, Ue))
-    ya = bl.make_grid(ymax=4.0e5) if n is None else bl.make_grid(ymax=4.0e5, n=n)
+    ya = bl.make_grid(ymax=4.0e5, **{k: v for k, v in (("n", n), ("y1", y1)) if v is not None})
     yd = d["y"][j].astype(float) / nu; Ud = d["U"][j].astype(float); uvd = d["uv"][j].astype(float)
     lm, up = _mixing_length(Ud, uvd, yd)
     ua = np.interp(ya, yd, Ud, right=Ud[-1]); ua[-1] = ue(0.0)
@@ -409,7 +411,7 @@ def _job(m, kind, case, cfg):
             lbq.end(bq.iterations, not bq.converged); lbq.done()
         return dict(Rf=float(np.sqrt(tf) * Re), Rm=float(np.sqrt(abs(tf - 2 * a)) * Re), y0=float(tf / a))
     if kind == "zpg":
-        B, y, u0, s0, l0, nut0 = _zpg_inflow(cfg.get("bl_n"))
+        B, y, u0, s0, l0, nut0 = _zpg_inflow(cfg.get("bl_n"), cfg.get("bl_y1"))
         st = [q for q in B[1:] if q.meta["Re_theta"] < cfg["zpg_end"]]
         if path == "r52":
             C = SG.CONST
@@ -428,7 +430,7 @@ def _job(m, kind, case, cfg):
         return dict(Re_theta=[q.meta["Re_theta"] for q in st],
                     err=[float(np.interp(q.meta["Re_theta"], Rt, cf) / q.meta["cf"] - 1) for q in st])
     if kind == "apg":
-        d, nu, x, x0, ue, ya, ua, sa, la, nut0 = _apg_inflow(case, cfg.get("bl_n"), bool(cfg.get("apg_clip")))
+        d, nu, x, x0, ue, ya, ua, sa, la, nut0 = _apg_inflow(case, cfg.get("bl_n"), bool(cfg.get("apg_clip")), cfg.get("bl_y1"))
         X1 = max(cfg["apg_x"])
         if path == "r52":
             C = SG.CONST
@@ -791,7 +793,8 @@ _HARNESS = ("_mixing_length", "_zpg_inflow", "_apg_inflow", "_parallel_profile",
             "_bhi_out", "_bhi_targets")
 # cfg entries each job reads (other cfg entries, e.g. the case lists, do not change its result)
 _CFG_KEYS = dict(parallel=("par_n", "kl_n", "par_n_path", "par_yp1"), kkh=("kkh_n", "kl_n"),
-                 zpg=("zpg_dx", "zpg_end", "bl_n", "bl_edge", "klbl_n"), apg=("apg_dx", "apg_x", "bl_n", "bl_edge", "apg_clip"),
+                 zpg=("zpg_dx", "zpg_end", "bl_n", "bl_y1", "bl_edge", "klbl_n"),
+                 apg=("apg_dx", "apg_x", "bl_n", "bl_y1", "bl_edge", "apg_clip"),
                  sim=("sim_n", "sim_iters", "r52_sim_iters", "kl_sim_n", "r52_nxi", "r52_max_step"), wakemarch=("wm_dx", "wm_y"),
                  mix=("mix_n", "mix_dx", "r52_ml_n", "mix_rm", "kl_mix"),
                  mixn=("mix_dx", "mix_conv_p"), walljet=("wj_dx", "wj_x"), zpghi=("zhi_n", "zhi_dx", "zhi_end"))

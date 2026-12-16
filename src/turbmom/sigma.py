@@ -41,6 +41,7 @@ from scipy.linalg import solve_banded
 from .principle import CONST as _PC
 from . import finite_eddy as _FE
 from . import numerics as _num
+from . import baselines as _BL
 
 CONST = dict(kappa=_PC["kappa"], A=_PC["A"], p=_PC["p"], q=0.352, c=_PC["c"])
 INF = np.inf
@@ -117,7 +118,8 @@ def length(dw, tauhat, dwplus, bm, bp, rw=1.0, rb=1.0, const=None, pplus=None, o
     """l = D kappa min(d_w tau^p rw^q, H(b-, b+) rb^q).  dw = inf where no wall owns the point
     (then D = 1 and the first argument is absent).  rw = r/r_w, rb = r/r_b (1 for planar).
     outer (Result 82 option): replaces H(b-, b+) by the given length / kappa (None: unchanged).
-    Test-ladder baselines (validation/turbmom_ladder.py; const keys, absent = unchanged):
+    Baselines of the first test ladder (withdrawn 2026-12-16 after the judge's audit; kept as options, const keys,
+    absent = unchanged; the rebuilt ladder uses src/turbmom/baselines.py through the option ladder= of the drivers):
       const["damp"] = False   no wall damping (D = 1);
       const["outer_fac"] = f  the outer (edge) argument multiplied by f.
     With p = q = 0 and damp False this is the 'bare' length kappa min(d_w, H(b-, b+))."""
@@ -461,7 +463,7 @@ def komega_nut(k, w, S):
 # ------------------------------------------------------------------------------------------------
 def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters=200000, tol=1e-11,
              cfl=0.5, split=None, sig0=None, const=None, verbose=False, alpha=None, engulf=False, fe=None, lam=None,
-             init=None):
+             init=None, ladder=None):
     """Fully developed flow, wall at y[0]; at y[-1] a symmetry plane / axis / free-slip surface
     (upper='symmetry') or a second wall (upper='wall').  tau: forcing-set total stress at the
     nodes (dimensional; sign as dU/dy).  r: radius at the nodes (axisymmetric), None planar.
@@ -500,6 +502,9 @@ def parallel(y, tau, nu, upper="symmetry", r=None, closure="sigma", C=0.0, iters
         p_hi = (th[-2] - th[-1]) / max(dwp[-2] - dwp[-1], 1e-300) if upper == "wall" else p_lo
         pp = np.where(lower, p_lo, p_hi)
     l = length(dw, th, dwp, dw, INF, rw, rw, const, pplus=pp)
+    if ladder is not None:
+        # test-ladder baseline (option, absent = unchanged): textbook length of baselines.py, closure 'principle'
+        l = _BL.parallel_length(ladder["rule"], dw, dwp, y, upper)
     S = tau / nu
     bc_hi = "zero" if upper == "wall" else "flux"
     if closure == "region_front":
@@ -708,7 +713,7 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
           sig0=None, k0=None, w0=None, x0=0.0, dx_frac=0.02, dx_max=None, picard=50, ptol=1e-8,
           remesh=False, record_every=1, kinf=0.0, nutinf_rel=1e-3, const=None, record_x=None,
           stop=None, verbose=False, umin_rel=1e-6, dx_fn=None, alpha=None, l0=None, engulf=False, fe=None, lam=None,
-          diag=False, ntinf_rel=3.0):
+          diag=False, ntinf_rel=3.0, ladder=None):
     """March u (and sigma, or k-omega) from x0 to x_end.
     closure='carried' (Result 53): sigma and the carried length l (alpha; l0 initial length, default
     Result 50's length on u0).
@@ -827,6 +832,10 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
                 raise ValueError(f"outer84 mode {mode!r}")
             outer = np.where(inside, o, 0.0)
         l = length(dw, th, dwp, bm, bp, 1.0, rb, const, pplus=pp, outer=outer)
+        if ladder is not None:
+            # test-ladder baseline (option, absent = unchanged): textbook length of baselines.py on the reference profile
+            l = _BL.march_length(ladder["rule"], y, u if uo is None else uo, lower, U_lo, Ue(x_), nu,
+                                 tw if lower == "wall" else None, axisym)
         G.update(dw=dw, th=th, dwp=dwp)
         return l, (Ylo, Yhi)
 
@@ -1165,7 +1174,7 @@ def _shoot_f(kind, S, xi, N, ns=None):
 
 def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3000, tol=1e-7,
                relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20,
-               engulf=False, fe=None, lam=None, kl=None, init=None, ns_src=None):
+               engulf=False, fe=None, lam=None, kl=None, init=None, ns_src=None, ladder=None):
     """Self-similar plane_jet / round_jet / plane_wake.  closure 'principle' (local equilibrium,
     Result 18), 'sigma' (the rule; advect=False drops advection, a diagnostic) or 'komega'
     (Wilcox 2006; free-stream K, W in similarity units).  Returns S (= dy_1/2/dx for jets,
@@ -1236,6 +1245,9 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
         xe_new = k_["c"] * x01
         rb = np.clip(xi / xe, 0, 1) if j else 1.0
         Lam = length(np.full(n, INF), np.ones(n), np.full(n, INF), xe + xi, np.maximum(xe - xi, 0.0), 1.0, rb, const)
+        if ladder is not None:
+            # test-ladder baseline (option, absent = unchanged): textbook length of baselines.py on the current f
+            Lam = _BL.similarity_length(ladder["rule"], xi, f, j == 1)
         if closure == "principle":
             Nn = Lam**2 * np.abs(fp) if fe is None else _FE.nut_fe(xi, f, Lam, k_["kappa"], fe, "mirror", "const")
         elif closure == "region_front":

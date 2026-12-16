@@ -283,6 +283,21 @@
    "if": "mean == 'arithmetic'",
    "in": "src/turbmom/sigma.py:face_K",
    "reason": "arithmetic face mean: option of the transported closures (Result 53, mean='arithmetic'); the Principle's momentum and every call on its path use the default harmonic mean"
+  },
+  {
+   "if": "ladder is not None",
+   "in": "src/turbmom/sigma.py:parallel",
+   "reason": "option off on the scored path: test-ladder baseline (sigma option ladder=dict(rule=...), src/turbmom/baselines.py, validation/turbmom_ladder.py); the Principle model passes no ladder option and the scorecard sets none for it"
+  },
+  {
+   "if": "ladder is not None",
+   "in": "src/turbmom/sigma.py:march.geometry",
+   "reason": "option off on the scored path: test-ladder baseline (sigma option ladder=dict(rule=...), src/turbmom/baselines.py, validation/turbmom_ladder.py); the Principle model passes no ladder option and the scorecard sets none for it"
+  },
+  {
+   "if": "ladder is not None",
+   "in": "src/turbmom/sigma.py:similarity",
+   "reason": "option off on the scored path: test-ladder baseline (sigma option ladder=dict(rule=...), src/turbmom/baselines.py, validation/turbmom_ladder.py); the Principle model passes no ladder option and the scorecard sets none for it"
   }
  ],
  "not_scanned": [
@@ -890,7 +905,7 @@
    "sites": [
     "src/turbmom/sigma.py:parallel | cfl=0.5, split=None, sig0=None, const=None, verbose=False, alpha=None, engulf=False, fe=None, lam=None, | 0.5",
     "src/turbmom/sigma.py:march | remesh=False, record_every=1, kinf=0.0, nutinf_rel=1e-3, const=None, record_x=None, | 1e-3",
-    "src/turbmom/sigma.py:march | diag=False, ntinf_rel=3.0): | 3.0",
+    "src/turbmom/sigma.py:march | diag=False, ntinf_rel=3.0, ladder=None): | 3.0",
     "src/turbmom/sigma.py:similarity | relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20, | 1e-8",
     "src/turbmom/sigma.py:similarity | relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20, | 1e-4",
     "src/turbmom/sigma.py:similarity | relax=0.5, const=None, Kinf=1e-8, Winf=1e-4, verbose=False, xe0=3.0, alpha=None, inner=20, | 20"

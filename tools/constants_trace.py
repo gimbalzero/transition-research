@@ -7,7 +7,8 @@ src/turbmom that is entered.  Results of the jobs are discarded and never printe
 expressions are attributed to their enclosing function.  Output: reports/turbmom_ops/constants/<rule>_path.json,
 which tools/constants.py reads (every traced function must be scanned or listed as not scanned with a reason).
 
-    python tools/constants_trace.py principle        # about 10 minutes on 4 cores (the high-Re BL is the longest)
+    python tools/constants_trace.py principle          # about 10 minutes on 4 cores (the high-Re BL is the longest)
+    python tools/constants_trace.py baseline_textbook  # the test ladder's textbook baseline (SPECS below)
 """
 import hashlib
 import json
@@ -22,6 +23,8 @@ JOBS = [("parallel", "channel550"), ("parallel", "pipe1132"), ("parallel", "open
         ("parallel", "couette509"), ("kkh", "CP1"), ("zpg", None), ("apg", "b1n"), ("sim", "plane_jet"),
         ("sim", "round_jet"), ("sim", "plane_wake"), ("wakemarch", None), ("mix", 0.6), ("walljet", None),
         ("zpghi", None)]
+# registries whose rule is not a scorecard MODELS name: the model spec the scorecard runs for them
+SPECS = {"baseline_textbook": dict(path="sigma", closure="principle", ladder=dict(rule="textbook"))}
 
 
 def _child(model, kind, case):
@@ -39,7 +42,7 @@ def _child(model, kind, case):
             seen.add(f"{os.path.relpath(co.co_filename, ROOT)}:{'.'.join(q)}")
     sys.setprofile(prof)
     try:
-        SC._job(dict(SC.MODELS[model]), kind, case, cfg)
+        SC._job(dict(SPECS[model]) if model in SPECS else dict(SC.MODELS[model]), kind, case, cfg)
         ok = True
     except Exception as e:                                   # report, do not hide
         ok = repr(e)[:200]
