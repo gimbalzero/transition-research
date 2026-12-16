@@ -1,3 +1,4 @@
 commit 43e9cac; cmd: sh -c python validation/turbmom_sep_step_kw_l2.py > validation/turbmom_sep_step_kw_l2.log; env: OMP_NUM_THREADS=1 
 start state: step_sa_l2 from /home/user/transition-research/validation/turbmom_sep_ckpt/step_sa_l2.final.pkl (sha256 matches its run record)
   it     0  dvel 1.630e-04  dturb 5.374e+03
+  it   200  dvel 4.764e-03  dturb 1.000e+00
