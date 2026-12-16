@@ -1135,6 +1135,22 @@
    "read_in_full": 1,
    "nearest": "Sherikar & Disimile 2020 (Couette Cf -6 to -8% for k-epsilon, k-omega, SST); Lee & Moser 2018 and Spalart et al. 2014 (rolls carry the missing core stress); Song & Karniadakis 2018 (one fractional order, fitted)",
    "difference": "no published derivation found that must reproduce both signs with no fitted number; no Couette non-local kernel found"
+  },
+  {
+   "date": "2026-12-16",
+   "commit": "20d7901",
+   "report": "reports/turbmom_ops/prior_art_reports/couette_rolls_before.md",
+   "stage": "before",
+   "second_check": null,
+   "item": "D81",
+   "kind": "idea",
+   "title": "Resolved Couette rolls driven by an anisotropy with derived coefficients",
+   "rating": "N2",
+   "confidence": "medium",
+   "depth": "standard",
+   "read_in_full": 3,
+   "nearest": "Spalart, Garbaruk & Strelets 2014 and Coleman, Garbaruk & Spalart 2014 (2D-3C Couette rolls with fitted QCR); Rubinstein & Barton 1990 (RNG quadratic relation, duct only)",
+   "difference": "no published roll-resolving Couette solve with derived anisotropy coefficients, no channel run of the same model, no derived spanwise period"
   }
  ],
  "owed": [
