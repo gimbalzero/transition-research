@@ -11181,7 +11181,7 @@ p, p + q ∈ {−1, 0, 1, …}, and no member survives the committed conditions 
 
 Nothing is frozen; no solver was run.
 
-## D78 (2026-12-16). Can a marginal-stability condition set the coefficients of a momentum-transport rule (1/κ and B; then an outer or free-shear number) with nothing matched to data? Paper only. Status: NEGATIVE (scoped, §7), READY FOR JUDGE (DERIVATION). §0 committed at 6d999b5e before any evaluation; numbers committed at aa39f5c and ba9997b before the comparison (§6). Within linearised parallel-flow stability of the mean (molecular, frozen eddy viscosity, l²|S|-linearised), modal or energy, with local, functional, log-layer and extremum variants: no condition fixes B (log-layer conditions cannot see it, E-d; the extremum sends it to ln κ/κ); modal neutrality gives κ 0.005-0.018 (a TS boundary of a near-laminar flow); energy neutrality gives the constant-free log-layer κ 0.624 (L_ev0) / 0.564 (L_ev1) and 0.76-1.06 in channel families, against 0.38-0.41; no parallel free layer has an energy-neutral state. No prediction frozen. Helper session `claude/d78-marginal-stability`.
+## D78 (2026-12-16). Can a marginal-stability condition set the coefficients of a momentum-transport rule (1/κ and B; then an outer or free-shear number) with nothing matched to data? Paper only. Status: NEGATIVE (scoped, §7), READY FOR JUDGE (DERIVATION). §0 committed at 6d999b5e before any evaluation; numbers committed at aa39f5c and ba9997b before the comparison (§6). Within linearised parallel-flow stability of the mean (molecular, frozen eddy viscosity, l²|S|-linearised), modal or energy, with local, functional, log-layer and extremum variants: no condition fixes B (log-layer conditions cannot see it, E-d; the extremum sends it to ln κ/κ); modal neutrality gives κ 0.005-0.018 (a TS boundary of a near-laminar flow); energy neutrality gives the constant-free log-layer κ 0.624 (L_ev0) / 0.564 (L_ev1) and 0.76-1.06 in channel families, against 0.38-0.41; no parallel free layer has an energy-neutral state. No prediction frozen. Prior art received after the entry: §10 (narrows "not claimed": Malkus 1956 construction; Sen & Veeravalli anisotropic operator). Helper session `claude/d78-marginal-stability`.
 
 ### 0. Candidate marginality conditions (committed before evaluating any of them; order fixed)
 
@@ -11502,3 +11502,40 @@ family (κ_E of the log layer) is falsified by L1 (§6) and is recorded only in 
 shared `turbmom_d78_common.py`. (§0 named one script, `turbmom_d78_marginal.py`; the work was split into these.)
 No solver is run on a law; no held-out or vault data is read. The prior-art check requested by the coordinator had
 not arrived when this entry was completed; its findings are to be added before the judge call.
+
+### 10. Prior art received after the entry was written (`prior_art_reports/d77_after_and_marginal_stability_before.md`, Item 2; N1, shallow)
+
+**Order, disclosed.** The coordinator's report reached this session's queue at 05:45:58Z, two minutes before §0 was
+committed (6d999b5e, 05:47:48Z), but it was not read until after §9 (2b5a9744). Nothing in §0-§9 used it.
+
+**What it adds, item by item, and what it changes in D78.**
+- *Kashyap, Duguet & Dauchot 2024 (read in full by the checker): the channel mean flow is stable for ν_t = 0, DNS ν_t
+  and Cess (κ 0.426, A 25.4); no constant is tuned toward marginality.* Consistent with D78's SEEN set-up numbers
+  (§4) and with every modal root lying far below 0.426 (§5). D78 does the tuning they did not: the neutral member is
+  the near-laminar TS boundary. No change.
+- *Malkus 1956 (abstract): no empirical parameters; κ "within experimental error", B smaller than observed.* D78's M1
+  and M5 pose Malkus's two conditions inside the Cess family W1 and get κ 0.005-0.018 and B = ln κ/κ. Malkus's own
+  construction (a smallest-scale cutoff and a Fourier representation of the mean, as relayed) is **not** W1, so D78
+  does not test his κ claim. Added to "not claimed" (§7): Malkus's original construction. His reported B failure agrees
+  in sign with E-k.
+- *Malkus 1979; Goldshtik & Shtern 1968-1981 (maximum stability).* Not read. Goldshtik & Shtern's "maximum stability"
+  is the opposite extremum to M5's maximum transport; within D78's frame, a maximum-stability member of a family is
+  the one deepest inside the stable set, i.e. the largest ν_t the family allows, which is not a neutral member. Not
+  evaluated; outside §0.
+- *Sen & Veeravalli 2000; Sen, Veeravalli, Carpenter & Joshi 2007: marginality "works" with an anisotropic eddy
+  viscosity (as cited by Markeviciute & Kerswell 2022; not obtained).* D78's only anisotropic operator is L_ev1 (the
+  exact l²|S| linearisation). Theirs is not known here. Added to "not claimed": anisotropic disturbance operators
+  other than L_ev1, specifically Sen & Veeravalli's. If their operator carries a fitted anisotropy coefficient, it
+  fails R4 as stated in §0 for L_tr; if not, it is the most direct open counterexample to D78's scope and needs its
+  full text.
+- *Nikolaidis, Farrell & Ioannou 2018: Malkus's conjecture holds for the streamwise-varying mean at Lyapunov exponent
+  0.* Nonlinear statistical marginality; already outside §7's scope.
+- *Kitsios et al. 2010.* Not a marginality condition. No bearing.
+
+**Novelty of the conclusion** (the checker's BEFORE rating was N1 for the idea): what D78 adds that the report did not
+find is the tuning itself (the neutral κ of a family, modal and energy, three operators, Re_τ 180-2000), the exact
+invisibility of B to any log-layer condition (E-d), the family-free log-layer energy number (0.624 / 0.564), and the
+absence of energy-neutral states in parallel free layers. An AFTER check is for the coordinator to request.
+
+**Papers that bear on D78's scope** (for the parent; not needed for any statement above): Sen & Veeravalli 2000 and Sen
+et al. 2007 (DOIs not found by the checker); Malkus 1956, 10.1017/S0022112056000342.
