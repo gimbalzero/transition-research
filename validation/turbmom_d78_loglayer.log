@@ -1,0 +1,24 @@
+D78 part 2: log-layer energy marginality (M8 with the energy criterion)
+Phi = kappa^2 max P/D on y in [0, H] (beta sets the scale; v = 0 at the wall, see E-j)
+
+operator ev0
+  N  80 H   200 yi 2.0: Phi at alpha/beta 0, 0.1, 0.3, 1.0 = 0.389767 0.388009 0.374858 0.288020
+  N 120 H   400 yi 2.0: Phi at alpha/beta 0, 0.1, 0.3, 1.0 = 0.389767 0.388010 0.374858 0.288020
+  N 160 H   800 yi 2.0: Phi at alpha/beta 0, 0.1, 0.3, 1.0 = 0.389767 0.388010 0.374858 0.288020
+  N 120 H   400 yi 1.0: Phi at alpha/beta 0, 0.1, 0.3, 1.0 = 0.389767 0.388010 0.374858 0.288020
+  scale invariance: beta 2 (H 400) gives Phi = 0.389767
+  max over alpha/beta in [0, 0.3]: 0.389767 at 0.0001 (alpha = 0 is the optimum)
+  with u = w = 0 imposed at the wall, N 80/120/160/240: 0.2896 0.2977 0.3027 0.3089  (rises slowly toward Phi: the wall layer costs ~ 1/ln N, E-j)
+  => kappa_E (log layer, ev0) = sqrt(Phi) = 0.6243
+
+operator ev1
+  N  80 H   200 yi 2.0: Phi at alpha/beta 0, 0.1, 0.3, 1.0 = 0.318411 0.317037 0.306657 0.234628
+  N 120 H   400 yi 2.0: Phi at alpha/beta 0, 0.1, 0.3, 1.0 = 0.318411 0.317037 0.306657 0.234628
+  N 160 H   800 yi 2.0: Phi at alpha/beta 0, 0.1, 0.3, 1.0 = 0.318411 0.317037 0.306657 0.234628
+  N 120 H   400 yi 1.0: Phi at alpha/beta 0, 0.1, 0.3, 1.0 = 0.318411 0.317037 0.306657 0.234628
+  scale invariance: beta 2 (H 400) gives Phi = 0.318411
+  max over alpha/beta in [0, 0.3]: 0.318411 at 0.0001 (alpha = 0 is the optimum)
+  with u = w = 0 imposed at the wall, N 80/120/160/240: 0.2366 0.2431 0.2471 0.2521  (rises slowly toward Phi: the wall layer costs ~ 1/ln N, E-j)
+  => kappa_E (log layer, ev1) = sqrt(Phi) = 0.5643
+
+summary: kappa_E = 0.6243 (L_ev0), 0.5643 (L_ev1); no other number enters (B, A, Re_tau, outer shape all absent)

@@ -1,0 +1,35 @@
+D78 part 4: free-shear posing of M4 (energy) and M2 (modal) with uniform nu_T
+
+M4, L_ev0 energy, mu1 = max P/D at R_T = 1 (P/D = R_T mu1 exactly). alpha = 0; the map scale L grows as 1/beta.
+If mu1 grows without bound as beta -> 0, no finite R_T is energy-neutral (no M4 state).
+  plane jet [b, U_c]
+    beta  0.400: mu1 = 0.3244 (N 160) 0.3244 (N 240) 0.3244 (N 240, domain x2)
+    beta  0.200: mu1 = 0.5464 (N 160) 0.5464 (N 240) 0.5464 (N 240, domain x2)  local exponent d ln mu1 / d ln(1/beta) = 0.752
+    beta  0.100: mu1 = 0.8423 (N 160) 0.8423 (N 240) 0.8423 (N 240, domain x2)  local exponent d ln mu1 / d ln(1/beta) = 0.625
+    beta  0.050: mu1 = 1.2415 (N 160) 1.2415 (N 240) 1.2415 (N 240, domain x2)  local exponent d ln mu1 / d ln(1/beta) = 0.560
+    beta  0.025: mu1 = 1.7907 (N 160) 1.7911 (N 240) 1.7805 (N 240, domain x2)  local exponent d ln mu1 / d ln(1/beta) = 0.529
+    lower bound from beta 0.025: R_E <= 0.558, S_E = k mu1 >= 6.31
+    alpha 0.02-0.1 at beta 0.1: best mu1 = 0.8308 (alpha = 0 gives 0.8423)
+  plane wake [y_1/2, U_s]
+    beta  0.400: mu1 = 0.3415 (N 160) 0.3415 (N 240) 0.3415 (N 240, domain x2)
+    beta  0.200: mu1 = 0.5791 (N 160) 0.5791 (N 240) 0.5791 (N 240, domain x2)  local exponent d ln mu1 / d ln(1/beta) = 0.762
+    beta  0.100: mu1 = 0.8944 (N 160) 0.8944 (N 240) 0.8944 (N 240, domain x2)  local exponent d ln mu1 / d ln(1/beta) = 0.627
+    beta  0.050: mu1 = 1.3189 (N 160) 1.3189 (N 240) 1.3189 (N 240, domain x2)  local exponent d ln mu1 / d ln(1/beta) = 0.560
+    beta  0.025: mu1 = 1.9030 (N 160) 1.9030 (N 240) 1.9030 (N 240, domain x2)  local exponent d ln mu1 / d ln(1/beta) = 0.529
+    lower bound from beta 0.025: R_E <= 0.525, S_E = k mu1 >= 2.64
+    alpha 0.02-0.1 at beta 0.1: best mu1 = 0.8821 (alpha = 0 gives 0.8944)
+  mixing layer [delta, dU]
+    beta  0.400: mu1 = 0.3726 (N 160) 0.3726 (N 240) 0.3726 (N 240, domain x2)
+    beta  0.200: mu1 = 0.8127 (N 160) 0.8127 (N 240) 0.8127 (N 240, domain x2)  local exponent d ln mu1 / d ln(1/beta) = 1.125
+    beta  0.100: mu1 = 1.6965 (N 160) 1.6965 (N 240) 1.6965 (N 240, domain x2)  local exponent d ln mu1 / d ln(1/beta) = 1.062
+    beta  0.050: mu1 = 3.4645 (N 160) 3.4645 (N 240) 3.4645 (N 240, domain x2)  local exponent d ln mu1 / d ln(1/beta) = 1.030
+    beta  0.025: mu1 = 7.0002 (N 160) 7.0002 (N 240) 7.0004 (N 240, domain x2)  local exponent d ln mu1 / d ln(1/beta) = 1.015
+    alpha 0.02-0.1 at beta 0.1: best mu1 = 1.6449 (alpha = 0 gives 1.6965)
+
+M2, modal with uniform nu_T (= condition S1): R_T = Re_c
+  plane jet [b, U_c]       sinuous Re_c = 4.017 at alpha 0.173; S = 0.8776
+  plane wake [y_1/2, U_s]  sinuous Re_c = 3.756 at alpha 0.176; S = 0.3691
+  mixing layer, largest growth over small alpha as R_T falls (no neutral state while positive):
+    R_T  2.0: growth +6.921e-03 at alpha 0.0500
+    R_T  0.5: growth +1.659e-03 at alpha 0.0125
+    R_T  0.2: growth +6.083e-04 at alpha 0.0050
