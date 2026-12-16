@@ -10782,3 +10782,401 @@ opened (the HOLD stands).
 **Check scripts.**
 - `turbmom_d76_outer_class.py` (Parts 1–3, unchanged).
 - `turbmom_d76_baselines.py`: data reading of SEEN Rkein and ZPG LES only; no solver, no held-out data.
+
+## D77 (2026-12-16). Can the Principle's fitted numbers p 0.639, q 0.352, c 1.118 (and κ 0.401, A 25.2) be derived from the equations, exact limits or consistency conditions, or computed from the flow's own state? Paper only. Status: REVISION 1 (§11 committed at 72f8c98b before evaluation; §12) after judge DERIVATION report 1 (SOUND WITH LIMITS, `judge/D77_derivation.md`). Within l = κDyτ̂^p(r/r_w)^q and the linear edge branch, none of the conditions examined (§0, §11) fixes p, q, c, κ or A; P7, K2, A3 not attempted. Derived: W(p) = −H_{½−p}/κ; ½ < p < 3/2 and q > 0 from Re_τ 2000 signs at κ 0.401, A 25.2; c > 1 in the far plane wake; the closed-form far-wake solution; finite-Re regular set p, p + q ∈ {−1, 0, 1, …}, with no member surviving S1–S5, T1–T4. No prediction frozen. Original: READY FOR JUDGE at 1c4e53eb. Helper session `claude/d77-derive-constants`.
+
+### 0. Candidate conditions per constant (committed before deriving; order fixed)
+
+Owner decision 2026-12-16: zero fitted constants. Each constant below is examined against every condition in its list,
+in this order. A condition added later is marked "added after §0" with its reason. No condition is chosen or dropped
+because of the value it gives. The fitted values are compared only in the last step of each section.
+
+**Disclosure of what the author knew while writing this list.** The list was written after reading `sigma.py`,
+`principle.py`, the novelty audit (§0), R04, R15, R16 and R02. So, before deriving:
+- the textbook outcomes of P2 (p = 0) and P4 (p = ½, Galbraith 1977 as quoted in the novelty audit) were known;
+- R02 already tried the flux form τ·r/R in the pipe (Q3 below, which is q = p): drag −2%, profile worse. Q3 is SEEN;
+- the author recalled Klebanoff's (1955) intermittency fit (mean 0.78 δ, spread 0.14 δ) and that its 1% tail lies near
+  1.1 δ. C7 is therefore listed as a measured input, not a derivation, and cannot count as one;
+- the outcome of P5 (regularity at the symmetry plane) was worked out in the head before this list was committed.
+
+**p (stress-ratio exponent, wall branch l = κ D y τ̂^p; channel: τ̂ = 1 − η).**
+- P1. Matching the inner and outer layers (overlap): what it fixes in F(τ̂) = τ̂^p.
+- P2. Local energy equilibrium P = ε with a dissipation length κy and a constant structure parameter.
+- P3. The exact global turbulent-energy budget over the half-channel (∫(P − ε) dy = 0; transport integrates to zero),
+  with ε closed as in P2.
+- P4. Resilience of the mean shear (S = u_τ/κy where τ falls; Galbraith 1977).
+- P5. Regularity at the symmetry plane: mean statistics are smooth, so −⟨uv⟩ and S are odd in the distance to the
+  plane, and ν_t is even.
+- P6. Well-posedness if τ̂ were taken from the solution itself.
+- P7. Marginal stability or an extremum principle (Malkus type): can it fix a number inside this algebraic form?
+- P8. If none fixes it: the measured quantity that p is equivalent to (the missing input).
+
+**q (radius-ratio exponent, (r/R)^q; pipe: r/R = 1 − η = τ̂).**
+- Q1. The exact pipe momentum balance against the channel's: what a local rule can and cannot distinguish.
+- Q2. Regularity at the pipe axis (as P5).
+- Q3. The momentum flux through the coordinate surface, rτ, in place of τ (q = p). SEEN (R02).
+- Q4. Attached-eddy geometry in a pipe: the azimuthal convergence of the wall-normal wedge that an eddy of height y
+  occupies.
+- Q5. The round jet's (ξ/Y)^q use: regularity at the jet axis.
+- Q6. If none fixes it: the missing input.
+
+**c (edge Y = c × the 1%-velocity point; BL, jets, wake, mixing layer).**
+- C1. The edge as the point where the turbulent stress and its gradient vanish together: Y equal to the front of the
+  model's own solution.
+- C2. Consistency of the length's zero with that front, as an inequality if C1 cannot hold as an equality.
+- C3. Exact integral constraints (momentum integral of the BL; momentum flux of the jet; drag of the wake).
+- C4. Self-similarity of jets and wakes.
+- C5. Inner–outer matching in the boundary layer.
+- C6. Dependence on the 1% convention: c and the threshold as one constant; a threshold-free definition.
+- C7. The measured outer edge of intermittency (a measured input; inadmissible as a derivation; recorded only).
+- C8. If none fixes it: the missing input.
+
+**κ.** K1 overlap matching (Millikan); K2 log-layer energy balance with the Kolmogorov constant; K3 missing input.
+
+**A.** A1 the wall asymptotics R7; A2 matching the damped sublayer to the log layer (B as a function of A, κ);
+A3 marginal stability of the viscous sublayer; A4 missing input.
+
+### 1. Question and literature
+
+**Question.** Can p, q and c (and κ, A) be fixed by the governing equations, an exact limit or a consistency condition,
+or computed from the flow's own state, with nothing set by matching data? Where one cannot, what is missing?
+
+**The rule as coded** (`sigma.length`, novelty audit §0): l = κ D min(d_w τ̂^p (r/r_w)^q, H(b₋, b₊)(r/r_b)^q),
+H(a, b) = ab/(a + b), D = 1 − exp(−d_w⁺√τ̂/A), ν_t = l²|S|. Channel: l = κ D y (1 − η)^p. Pipe: l = κ D y (1 − η)^(p+q).
+Boundary layer: the minimum with κ y (1 − y/Y), Y = c δ₉₉. Plane wake and jet: l = κ (Y² − ξ²)/(2Y), Y = c × the
+1% point from the axis; round jet: times (ξ/Y)^q.
+
+**How the numbers were set** (repository record): κ, A, p refitted on channel Re_τ ≥ 550 with s = ½ in the damping
+(R16; `validation/turbmom_local_damping.log`; s itself was fitted at 0.42 and rounded to ½); q fitted on one pipe case,
+Re_τ 1132 (R04); c fitted a-priori on one ZPG station, Re_θ 2001 (R15). R04 also showed p = 2/3, q = 1/3 change nothing
+material. Two further numbers are hidden constants of the same kind: s = ½ and the 1% threshold of the edge.
+
+**Literature used** (no new search; read depth stated):
+- p = ½ as the resilient-shear length l = κy√τ̂: Galbraith, Sjolander & Head 1977, SECONDARY via the novelty audit
+  (row 5). A fitted exponent on 1 − y/δ, per flow: Xu & Xu 2026 (audit row 5; −0.46 channel, −0.43 pipe).
+- Overlap matching: Millikan 1938 (from memory, not read here). Marginal stability: Malkus 1956 (from memory, not read).
+- Klebanoff 1955 intermittency fit: committed (`data/zpg_klebanoff1955`), used only in C7 as a measured input.
+- No paper was needed that could not be obtained; no message to the coordinator was required on that ground.
+
+### 2. Governing equations
+
+- Fully developed channel and pipe: (ν + ν_t) dU/dy = τ, τ̂ = τ/τ_w = 1 − η exactly in both (η = y/h or y/R).
+- Turbulent energy: 0 = P − ε + T, P = −⟨uv⟩ S, with T a divergence whose integral over the half-channel vanishes
+  (no flux at the wall, zero by symmetry at the plane). Exact: ∫₀ʰ (P − ε) dy = 0.
+- Far plane wake (thin layer, linearised in the defect, exact as x → ∞): U_∞ ∂u_d/∂x = ∂/∂y(ν_t ∂u_d/∂y), with the
+  similarity u_d = U_s f(ξ), ξ = y/y½, U_s y½ = const. With ν_t = l²|S| and l = Λ y½ this integrates once
+  (symmetry at ξ = 0) to **σ ξ f = Λ² f′²**, σ = U_∞ y½′/U_s. This is the code's own equation (`sigma._shoot_f`,
+  `w = ξ f`, `f′ = −S w/N`, N = Λ²|f′|; S_code = σ), normalised f(0) = 1, f(1) = ½.
+- Symmetries: reflection about the channel's centre plane; axisymmetry of the pipe and the round jet.
+
+### 3. Exact consequences (no closure; checked in `validation/turbmom_d77_constants.py`)
+
+- **E1** (P1). Outer, inviscid, local equilibrium (S = √τ/l, D = 1): κ y S/u_τ = (1 − η)^(½−p) = 1 + (p − ½)η + O(η²).
+  The overlap fixes the leading term only; the O(η) term is an outer-layer property.
+- **E2** (P3). ∫₀¹ ((1 − s)^a − 1)/s ds = −H_a (harmonic number; checked at three a). With ε = τ^{3/2}/(κy) everywhere
+  outside the buffer layer, the outer part of ∫(P − ε) is (u_τ³/κ)(H_{3/2} − H_{3/2−p}), zero only at p = 0.
+- **E3** (P5, conditional on smooth statistics, ledger #99). If −⟨uv⟩ and S are analytic and odd in ζ = 1 − η and ν_t
+  is analytic and even, then in the inviscid local-equilibrium rule l ∝ ζ^e at the plane is possible only for e = −½
+  (enumeration over half-integers in [−6, 6]: one admissible value). Same at a pipe axis and a round-jet axis.
+- **E4** (P6). If τ̂ is taken from the solution itself, τ̂^(½−p) = κyS/u_τ, so (S/τ̂) dτ̂/dS = −2/(2p − 1): the
+  stress rises with the shear (well-posed) only for p < ½.
+- **E5** (P8). The rule's inviscid channel wake, U_cl⁺ − (ln Re_τ/κ + B), is **W(p) = −H_{½−p}/κ** (checked against
+  direct quadrature at five p). W > 0 iff p > ½; W is finite iff p < 3/2. W(½) = 0, W(0) = −1.53, W(−½) = −1/κ.
+- **E6** (Q1). The pipe's τ̂(η) equals the channel's. A rule l(y, τ̂, y⁺) gives identical U⁺(η) in both at equal
+  Re_τ; any pipe–channel difference must enter through r or through non-local physics. The pipe's inviscid wake is
+  W(p + q).
+- **E7** (Q3). The momentum flux through the coordinate cylinder, rτ, over its wall value is (r/R)² = τ̂²; replacing τ̂
+  by this flux ratio is q = p exactly, with planar rows bit-identical.
+- **E8** (C1). With Λ = κ(Y² − ξ²)/(2Y), the far-wake equation is separable: d√f/dξ = −√σ √ξ/(2Λ), so
+  **f = (1 − √σ G)²**, G(ξ) = (√Y/κ)[artanh √(ξ/Y) − arctan √(ξ/Y)] (sympy residuals 0). G → ∞ at ξ → Y, so the
+  velocity front ξ_f (f = 0) lies strictly inside Y for every σ: **Y = ξ_f has no solution.**
+- **E9** (C2). From E8, ξ_1% < ξ_f < Y, so **c > 1 is necessary**; σ → 0 as c → 1⁺, and σ/κ² rises monotonically with
+  c (0.065 at c 1.001, 2.88 at c 2). Every c > 1 gives a solution. The ratio g(1/√c)/g(√(1/Y)) = 0.9/(1 − 1/√2) fixes
+  Y(c) with κ absent; κ enters only as σ ∝ κ².
+- **E10** (C6). In the rule's own far-wake profile, the same Y is 1.110 × the 0.5% point, 1.118 × the 1% point, 1.131 ×
+  the 2% point and 1.163 × the 5% point: c and the threshold are one constant.
+- **E11** (A1). With l⁺ = κy⁺(1 − e^{−y⁺/A}), −uv⁺ → κ²y⁺⁴/A²: R7 is met for every A > 0.
+
+### 4. Closure assumptions
+
+| # | Statement | Physics | Where it should fail | Ledger |
+|---|---|---|---|---|
+| A77.1 | Mean statistics are smooth at a symmetry plane or axis, and S has a simple zero there (ν_t finite, non-zero) | statistics are averages of smooth fields; a simple zero is generic | a flow whose ν_t vanishes on the axis (non-generic) | #99 |
+| A77.2 | Outer similarity: the channel defect law is Re-independent at Re_τ → ∞ (the inviscid limit exists) | Townsend–Millikan Reynolds-number similarity | low Re; the rule's own viscous core (width ∝ Re_τ^{−1/(p+½)}) | #100 |
+| A77.3 | Dissipation length κy (P2, used in P3) | attached eddies, constant structure parameter | the centreline, where ε stays finite while τ → 0 | #101 |
+| A77.4 | Eddy size in a pipe = a stated measure of the sector an attached eddy occupies (Q4) | attached-eddy self-similarity, azimuthal convergence | near the axis; the choice of measure is open | #102 |
+
+Every other step in §3 is algebra on the rule as coded.
+
+### 5. Derived results, constant by constant (in the order of §0)
+
+**p.**
+- P1 (overlap): fixes F(1) = 1 only (E1). No value.
+- P2 (P = ε, dissipation length κy): **p = 0**. Under A77.3.
+- P3 (exact global energy budget): with P2's closure the outer integral vanishes only at p = 0 (E2). With a buffer-layer
+  surplus I_wall ≠ 0 the root moves to H_{3/2−p} = H_{3/2} + κ I_wall/u_τ³: p becomes a function of a measured
+  near-wall quantity. No value without a measured input.
+- P4 (resilient shear): **p = ½**. Its wake is exactly zero (E5).
+- P5 (regularity at the plane): **p = −½** if one exponent must hold from wall to plane (E3, A77.1). Then
+  ν_t → κ h u_τ at the centre and W = −1/κ = −2.49.
+- P6 (self-referential τ̂): **p < ½** (E4).
+- P7 (marginal stability / extremum): within an algebraic l²|S| with a fixed exponent this gives no condition the author
+  could write down; Malkus-type arguments constrain the mean profile, not the exponent of a chosen length form. No value.
+- P8 (equivalent measured input): p is in one-to-one correspondence with the channel wake: W(p) = −H_{½−p}/κ. Its
+  **sign** is a data reading (A77.2): at Re_τ 2003 (Hoyas & Jiménez), U_cl⁺ − (ln Re_τ/κ + B) = +0.27 with the rule's own
+  κ 0.401 and B(25.2, 0.401) = 5.06. A positive wake needs p > ½; outer similarity needs p < 3/2.
+
+**Result for p: not derivable.** The exact conditions contradict each other inside the form τ̂^p: regularity (E3)
+requires the local exponent −½ at the plane, a positive wake requires p > ½ (E5), and a self-referential τ̂ requires
+p < ½ (E4). No single power meets the regularity condition and the measured sign together. What is derived is the
+bracket **½ < p < 3/2**, conditional on the measured sign of the channel wake. **Missing:** a theory of the outer
+(wake) shear of a pressure-driven wall flow, i.e. the channel wake W as a consequence of the equations. No such
+theorem is known to the author. With it, p would follow from E5. A form F(τ̂) that is regular at the plane and has a
+positive wake must dip below τ̂^{1/2} in mid-layer and rise as τ̂^{−1/2} at the plane (from E3 and E5): a shape
+requirement, not a constant.
+
+**q.**
+- Q1 (exact balance): pipe and channel τ̂ are identical (E6), so q carries the whole pipe–channel difference. Sign
+  reading: pipe (Pirozzoli, Re_τ 1972) minus channel (Re_τ 2003) wake = +1.41 > 0, so q > 0 inside τ̂^(p+q).
+- Q2 (regularity at the axis): p + q = −½; with P5, **q = 0**.
+- Q3 (momentum flux rτ): **q = p** (E7). SEEN: R02 tested τr/R (drag −2%, profile worse). On paper the inviscid pipe
+  wake becomes W(2p) = 10.4 with the fitted p, against W(p + q) = 3.35 for the fitted pair. Q3 is not admissible as a
+  derivation that was blind, and the calibration data already reject it.
+- Q4 (attached-eddy sector geometry, A77.4): the area of the sector an eddy of height y occupies gives the factor
+  √((1 + r/R)/2) (exact for that construction; = √(1 − η/2) in a pipe; first-order equivalent q = ¼). The geometric
+  mean of the radial and top extents gives q = ½; the smaller extent gives q = 1. **Three measures, three values;** the
+  construction does not select one.
+- Q5 (round jet axis): ν_t ∝ ξ^(2q+1); regular and finite non-zero only for **q = −½**; regular and vanishing for
+  q = ½, 3/2, … The plane jet (q = 0) has ν_t ∝ |ξ|, a kink: every finite l at a symmetry plane violates regularity,
+  so the free-shear use of q cannot be fixed by regularity without also changing the plane flows.
+
+**Result for q: not derivable.** Regularity gives 0 in the pipe and −½ in the round jet. Its two uses in the code
+(the wall metric and the jet axis) are different physics, and exact conditions ask different values of them. The sign
+q > 0 comes from data. **Missing:** a law for how azimuthal convergence changes the size of wall-attached eddies
+(Q4 shows the geometry alone does not fix it), or, as a measured input, the pipe–channel wake difference at matched
+Re_τ, which fixes q through W(p + q) − W(p).
+
+**c.**
+- C1 (edge where the stress and its gradient vanish together): in the rule they vanish together at the velocity front
+  ξ_f, but the front never reaches the length's zero (E8). Y = ξ_f is impossible; C1 does not fix c.
+- C2 (consistency of the zero with the front): **c > 1** necessary (E9). A bound, not a value.
+- C3 (integral constraints): the deficit flux, the jet momentum flux and the BL momentum integral hold for every c
+  (built into the similarity form and the march). No condition.
+- C4 (self-similarity): a similarity solution exists for every c > 1, in closed form (E8). No selection.
+- C5 (inner–outer matching): H(y, Y − y)/y → 1 at the wall for every Y. No condition.
+- C6 (threshold): c and the 1% threshold are one constant (E10). A threshold-free placement would need a dynamical edge;
+  C1 was that, and it fails.
+- C7 (measured intermittency, inadmissible): Klebanoff's committed fit gives γ = 0.01 at y/δ = 1.109 (Klebanoff's δ).
+  This lands near 1.118. The assumptions that produce the match are: (i) the length vanishes where the intermittency
+  falls to 1%, a threshold chosen to mirror the velocity threshold, with the author already knowing (§0) that the
+  1% tail lies near 1.1δ; (ii) Klebanoff's fit (mean 0.78δ, spread 0.14δ) is a measurement; (iii) Klebanoff's δ is
+  taken as δ₉₉. It is a measured input with a chosen threshold, not a derivation, and it carries no evidential weight.
+- C8 (equivalent measured input): in the far plane wake σ/κ² is a monotone function of c alone (E9). Fixing c is
+  equivalent to measuring the far-wake spreading at a known κ; in the boundary layer, to measuring the outer length
+  level at one height.
+
+**Result for c: not derivable.** What is derived is the exact closed-form far-wake solution of the edge branch and the
+necessary condition c > 1. **Missing:** a dynamical law for the position of the turbulent/non-turbulent interface
+relative to the mean-velocity front (entrainment). The rule's l²|S| with a linearly vanishing length cannot put its
+own zero on its own front (E8), so the edge must be supplied from outside the rule.
+
+**κ.** K1: overlap matching gives the log law with κ free. K2: a log-layer energy balance relates κ to other
+constants (the Kolmogorov constant, the structure parameter), each measured. **Not derivable; missing a theorem for
+κ.** No first-principles value is known to the author.
+
+**A.** A1: R7 holds for every A (E11). A2: B(A, κ) is monotone (3.95, 5.06, 5.22, 6.02 at A = 20, 25.2, 26, 30 with
+κ 0.401), so A is equivalent to the measured additive constant B. A3: sublayer marginal-stability arguments need their
+own empirical critical number. **Not derivable; missing a theory of B.**
+
+**Calibrated-constant count after D77:** unchanged at seven (κ, A, p, q, c, plus the hidden s = ½ and the 1%
+threshold, which with c is one constant: six independent). Nothing was refitted.
+
+**Comparison with the fitted values (made only after every item above was written; printed last in the log, block Z).**
+- p 0.639 lies inside the bracket ½ < p < 3/2. Its inviscid channel wake is W = +0.64, the same sign as the data.
+- q 0.352 has the sign Q1 requires. None of Q2 (0), Q3 (0.639), Q4 (¼, ½, 1) or Q5 (−½) is near it.
+- c 1.118 satisfies c > 1. The closed form E8 at c 1.118 gives σ/κ² = 0.4319, so σ = 0.0695 at κ 0.401, and ξ_1% =
+  1.574. This reproduces the committed solver log (`validation/turbmom_d59_compare.log`: plane wake, Principle S 0.0695;
+  `turbmom_finite_eddy.log`: 1% point 1.57). The closed form was computed before these logs were opened. It is a check
+  of E8's exactness, not evidence for c.
+- No route landed on 0.639 or 0.352. Only C7 lands near 1.118, through the assumptions listed under C7.
+
+### 6. Prediction
+
+None. No constant is derived as a number, so there is no blind prediction of a derived value to freeze. The derived
+statements (½ < p < 3/2 given the wake sign; q > 0 given the pipe–channel sign; c > 1) are already met by the fitted
+values, and are not tests. E8 makes an exact statement about the code's far plane wake for any (κ, c). It can be
+checked against the solver at a new (κ, c) pair, but such a check tests algebra, not physics.
+
+### 7. SEEN
+
+- The fitted values themselves; R02, R04, R15, R16; the novelty audit; `validation/turbmom_local_damping.log`.
+- Hoyas & Jiménez Re_τ 2003 and Pirozzoli Re_τ 1972 centreline velocities, read in the check script for the sign only.
+- Klebanoff's committed intermittency fit (C7).
+- `validation/turbmom_d59_compare.log` and `turbmom_finite_eddy.log` (plane-wake S and 1% point), opened after E8 was
+  evaluated.
+
+### 8. Unresolved (what would settle each constant)
+
+| Constant | Status | What is missing |
+|---|---|---|
+| p | not derivable; ½ < p < 3/2 given the measured wake sign | a theorem for the channel wake W (then p from E5), or a regular F(τ̂) whose shape follows from the equations |
+| q | not derivable; q > 0 given the measured sign | a law for eddy size under azimuthal convergence (Q4 is underdetermined), or the measured pipe–channel wake difference |
+| c | not derivable; c > 1 exact | a dynamical law placing the turbulent edge relative to the velocity front (entrainment) |
+| κ | not derivable | a theorem for κ |
+| A | not derivable | a theory of the log-law constant B |
+
+The structural findings for the next rule: (i) a local l²|S| cannot be regular at a symmetry plane or axis unless
+l ∝ d^{−½} there (E3); the Principle violates this in the channel, the pipe, and every jet and wake. (ii) A linearly
+vanishing edge length cannot coincide with the velocity front (E8). Both say that the outer and edge parts of the
+length cannot be closed with zero constants inside the present algebraic form.
+
+### 9. Check script
+
+`validation/turbmom_d77_constants.py`, `.log` (reproduced by `tools/verify_logs.py`). Sympy for E1, E3, E4, E7, E8,
+E11 and the Q4 factor; mpmath quadrature for E2 and E5; brentq on the closed form for E9 and E10; data reads for the
+three sign and record observations. No solver, no scoring.
+
+### 10. After the test
+
+Not applicable: nothing is frozen.
+
+### 11. Revision 1, part A (committed before evaluation): selection conditions for judge finding 1
+
+Judge DERIVATION report 1 (`judge/D77_derivation.md`, SOUND WITH LIMITS), finding 1: in the coded rule at finite Re
+the damping D = 1 − exp(−d_w⁺√τ̂/A) behaves as D ∝ ζ^½ at the centre plane (d_w⁺ = Re_τ fixed, τ̂ = ζ). In the viscous
+core S ∝ ζ, so ν_t = l²|S| ∝ |ζ|^(2p+2). Regularity then allows a discrete set of p, not only −½. The coordinator asks
+which further committed condition, if any, selects among them, with the condition committed before it is evaluated.
+
+**The regular set itself** will be derived in the script (sympy), not asserted. The author's expectation before
+deriving it: p ∈ {−1, 0, 1, 2, …} (the judge lists 0, 1, 2, …; p = −1 gives ν_t finite and non-zero). In the pipe,
+with r/R = ζ on the axis, the same argument gives p + q in the same set.
+
+**Selection conditions for p, in this order:**
+- S1. The measured centreline ν_t: non-zero within the data (channel DNS) selects the generic member (ν_t ≠ 0); zero
+  selects a member with ν_t → 0. A data reading; it fixes the class, not a fitted number.
+- S2. The sign bracket ½ < p < 3/2 (P8), with its dependence on the fitted κ and A disclosed (judge finding 3).
+- S3. Continuity with the inviscid limit (A77.2): whether any member of the finite-Re set is regular in the outer
+  region as Re_τ → ∞, where the viscous core shrinks to zero width.
+- S4. E4 (self-referential τ̂, p < ½), listed for completeness and labelled hypothetical: the coded τ̂ comes from the
+  momentum balance (judge finding 2).
+- S5. If a member survives: its inviscid wake W(p) against the measured margin, as a test of that member, not a fit.
+
+**Selection conditions for q (pipe axis; the round jet has no wall, so D = 1 there and Q5 stands):**
+- T1. The measured axis ν_t (pipe DNS), as S1.
+- T2. p + q in the pipe's regular set, with p taken from S1–S5 if they select one, and the sign q > 0 (Q1).
+- T3. p + q in the regular set with the fitted p 0.639, labelled as not zero-constant (it uses a fitted p).
+- T4. Compatibility of T2/T3 with the round jet's regularity (Q5), since the code carries q to the jet.
+
+**Disclosure.** While writing T3 the author saw that p + q = 1 with the fitted p gives q = 1 − 0.639 = 0.361, near
+the fitted 0.352, and that R04 reported p = 2/3, q = 1/3 (p + q = 1) as changing nothing material. T3 is therefore
+not blind. Any outcome of T3 is recorded with this disclosure, and T3 cannot count as a derivation because it takes
+the fitted p.
+
+### 12. Revision 1, part B (after judge DERIVATION report 1): narrowed claims and the evaluation of §11
+
+§12 supersedes the wording of the status line, §5's "Result for" paragraphs, §6 and §8 wherever they differ. §3's
+algebra stands. Log block R1 of `validation/turbmom_d77_constants.py` was run after §11 was committed (72f8c98b).
+
+**12.1 Narrowed claims (findings 2, 4, 5 and 9).**
+- What D77 shows is: **within l = κ D y τ̂^p (r/r_w)^q and the linear edge branch, none of the conditions in §0 and §11
+  fixes p, q, c, κ or A.** It does not show that these constants cannot be derived at all. The words "not derivable"
+  in §5, §8 and the claims file are to be read in this narrower sense.
+- **P7 (marginal stability), K2 (log-layer energy balance with the Kolmogorov constant) and A3 (sublayer stability):
+  not attempted.** No condition was written down that could be evaluated. They are open, not negative.
+- §5 "the exact conditions contradict each other" is withdrawn. Of P5, P6 and P8:
+  - only E3 (P5) follows from the governing equations, and only under A77.1 in the inviscid limit;
+  - E4 (P6) is hypothetical, because the coded τ̂ comes from the momentum balance, not from ν_t S;
+  - E5's sign (P8) is a data reading.
+
+  Correct wording: the inviscid regularity condition, combined with the measured wake sign, has no solution inside the
+  single-power form.
+- **c > 1 is shown for the far plane wake only** (E8, E9). There is no proof for the boundary layer, the jets or the
+  mixing layer.
+  - Monotonicity of σ/κ² in c is now checked on 400 points in [1.0005, 3] (R1h: strictly increasing, 0.0545 to 7.21).
+    That is a dense numerical witness, not a proof.
+- **Scope (finding 9).** The constants registry `reports/turbmom_ops/constants/principle.json` lists:
+  - fitted: κ, A, p, q, c, s = ½;
+  - chosen: the 0.01 edge level, the 0.5 mixing-layer centre level, and the min() of the two branches;
+  - numerical: three floors.
+
+  D77 examined five of the six fitted constants. It did not examine s. It touched the 0.01 level only in the far plane
+  wake (E10: there it forms one constant with c). It did not examine the 0.5 centre level or min(). §5's count "six
+  independent" is withdrawn; the registry is the count.
+- **Finding 7.** The statement that the solver logs were opened after E8 was evaluated cannot be checked from the
+  history: both are in one commit. It is withdrawn as evidence. E8 matching σ = 0.0695 checks the algebra and the code
+  only.
+
+**12.2 The p > ½ bound depends on the fitted κ and A (finding 3).** The channel margin U_cl⁺ − (ln Re_τ/κ + B) at
+Re_τ 2003 is +0.27 with the rule's own κ 0.401 and B(25.2) = 5.06. With other (κ, B) pairs it ranges (R1g, pairs
+illustrative):
+- −0.22 at (0.40, 5.5);
+- +0.75 at (0.41, 5.0);
+- +0.32 at (0.384, 4.17).
+
+So **½ < p < 3/2 holds for κ 0.401 and A 25.2**, and its lower end can flip with other constants. It also compares
+Re_τ 2003 data with an infinite-Re W. The pipe-minus-channel margin, +1.41, does not depend on B and barely on κ
+(+1.407 to +1.410), so q > 0 is robust.
+
+**12.3 Finding 1 worked on paper: the finite-Re regular set and its selection (§11 conditions, in order).**
+- *The regular set* (R1a, derived in sympy). At the centre plane d_w⁺ = Re_τ and τ̂ = ζ, so D → (Re_τ/A) ζ^½. This
+  holds only for ζ ≪ (A/Re_τ)², about 1.6e-4 at Re_τ 2000. Then l ∝ ζ^(p+½). In the viscous core S ∝ ζ, so
+  ν_t ∝ |ζ|^(2p+2).
+  - Even-analytic ν_t gives **p ∈ {−1, 0, 1, 2, …}**. That is the judge's set plus p = −1, the only member with ν_t
+    finite and non-zero; every other member has ν_t → 0.
+  - The inviscid exponent −½ is not in this set.
+- *S1, the measured centreline ν_t.*
+  - Channel (Hoyas & Jiménez, Re_τ 2003): ν_t/(u_τ h) = 0.072, 0.068, 0.064, 0.063, 0.063 at ζ = 0.30, 0.20, 0.10,
+    0.05, 0.03.
+  - Pipe (Pirozzoli, Re_τ 1972, per R): 0.056, 0.052, 0.049, 0.049, 0.052.
+  - Here ν_t = (ζ − S⁺)/S⁺/Re_τ uses the exact total stress ζ and the tabulated U⁺. S⁺ ≪ ζ, so the identity is well
+    conditioned. Nearer the axis the pipe's difference quotient is noise-dominated and is not used.
+  - Both are non-zero down to ζ = 0.03. Extrapolating to ζ = 0 rests on A77.1's smoothness.
+  - S1 selects the generic member, **p = −1**.
+- *S2, the sign bracket (κ 0.401, A 25.2).* Its intersection with the regular set is **{1}**. S1 and S2 select
+  different members:
+  - p = −1 has W(−1) = −3.19, the wrong sign;
+  - p = 1 has ν_t → 0 at the plane, which S1's data contradict.
+- *S3, the inviscid limit.* No member of the finite-Re set is regular in the outer region as Re_τ → ∞. For example,
+  p = −1 gives ν_t ∝ ζ^(−½) there, outside the shrinking core. The finite-Re regular set is an artefact of the √τ̂ in
+  the damping (the hidden constant s = ½), not a property of the outer flow.
+- *S4 (hypothetical, E4).* p < ½ keeps {−1, 0}.
+- *S5, the wake of the S2 member as a test.* For p = 1 the inviscid W(1) = 3.46. Cutting the singular part inside the
+  viscous core (κ Re_τ ζ^(p+½) = 1, ζ_c = 0.012) gives about 2.9 (R1e, an estimate). The measured margin is 0.27.
+  - The same estimate gives 0.62 for the fitted p, so the estimate itself carries an offset of about 0.35.
+  - Even allowing for that, p = 1 is off by about 2.3 u_τ in the centreline velocity: rejected by the calibration
+    case's data. R04 and R16 (SEEN) also put the fitted p at 0.60–0.66.
+- **Result for p (revised):** with the coded damping at finite Re, regularity alone allows p ∈ {−1, 0, 1, …}. The
+  committed conditions select p = −1 (S1, data) or p = 1 (S2, data with the fitted κ and A). Each is rejected by the
+  other condition, and p = 1 also fails S5. No member survives §11's conditions. The fitted 0.639 is not in the
+  regular set: the fitted rule has ν_t ∝ |ζ|^3.28 at the plane.
+- *q, T1–T4 (R1f).* In the pipe, r/R = ζ on the axis, so p + q must lie in the same set.
+  - T1 (axis ν_t non-zero, data) gives p + q = −1. With S1's p = −1 that is q = 0, which fails the sign q > 0.
+  - T2 with S2's p = 1: the smallest regular q > 0 is **1**.
+  - T3, with the fitted p, the smallest regular q > 0 is **0.361**, near the fitted 0.352. Three things produce this
+    match: the fitted p 0.639, the non-generic member p + q = 1 (ν_t ∝ ζ⁴ → 0 on the axis, which T1's data
+    contradict), and the choice of the smallest positive q. It was foreseen in §11's disclosure, it is not blind and
+    not zero-constant, and it counts for nothing. The coincidence matches R04's report that p = 2/3, q = 1/3 changed
+    nothing material.
+  - T4: the round jet has no wall (D = 1), and its regular q are half-integers {−½, ½, 3/2, …}. Neither 1 nor 0.361
+    is among them. No q is regular in both the pipe and the round jet.
+- **Result for q (revised):** no q survives T1–T4. The only near-match (T3) comes from a fitted p and a member that
+  the data contradict.
+
+**12.4 Script (finding 6).**
+- E3's exponents are now derived (sympy, P5 line "derived exponents"), not hard-coded.
+- E6 now derives both stress fields from the mean momentum equation (channel by dsolve; for the pipe, a residual check
+  of the axis-regular solution) before comparing them.
+- P4, Q2, Q5 and C5 compute their results. C3 checks the far-wake similarity reduction symbolically (two residuals 0),
+  with the deficit flux fixed for every c.
+- Q4 states its construction: an attached eddy of height y has a wall footprint βy, which on a pipe wall is the angle
+  βy/R; the eddy fills the annular sector between R − y and R.
+- K1 remains a statement (no computation exists for it).
+
+**12.5 Ledger wording (the judge's, adopted).** Within l = κDyτ̂^p(r/r_w)^q and the linear edge branch, the conditions
+in §0 and §11 do not fix p, q, c, κ or A. W(p) = −H_{½−p}/κ is exact for the inviscid rule. The far plane wake has the
+closed form E8. Y cannot equal the velocity front for a linearly vanishing length. c > 1 holds in the far plane wake.
+There, c and the 1% threshold form a single constant. A maps one-to-one onto B. With κ 0.401 and A 25.2, the measured
+Re_τ 2000 signs give ½ < p < 3/2 and q > 0. Added by revision 1: with the coded damping, finite-Re regularity allows
+p, p + q ∈ {−1, 0, 1, …}, and no member survives the committed conditions S1–S5 and T1–T4.
+
+Nothing is frozen; no solver was run.

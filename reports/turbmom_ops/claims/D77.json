@@ -1,0 +1,441 @@
+{
+ "id": "D77",
+ "source": "reports/turbmom_derivations.md#D77",
+ "coverage": {
+  "status": "partial",
+  "missing": "rev 1: E5c, E9, Rp, Rq, Rc, R1e, R1f are paper proofs; P7, K2, A3 not attempted; s, the 0.5 centre level and min() not examined; judge report 1 SOUND WITH LIMITS on the original"
+ },
+ "claims": [
+  {
+   "id": "D77.E1",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E1: kappa y S/u_tau = (1-eta)^(1/2-p) = 1 + (p-1/2) eta + O(eta^2); overlap matching fixes only the leading term.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "P1  residual of series - \\(1 \\+ \\(p - 1/2\\) eta\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D77.E2",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "E2: int_0^1 ((1-s)^a - 1)/s ds = -H_a (quadrature at three a); with eps = tau^(3/2)/(kappa y) the outer energy integral is (u_tau^3/kappa)(H_{3/2} - H_{3/2-p}), zero only at p = 0.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "P3  \\|int_0\\^1 \\(\\(1-s\\)\\^a - 1\\)/s ds \\+ H_a\\| < 1e-12 at a = \\S+: (?P<v>\\S+)",
+     "count": 3,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D77.A77.1",
+   "kind": "assumption",
+   "statement": "A77.1: mean statistics are smooth at a symmetry plane or axis and S has a simple zero there (nu_t finite and non-zero)."
+  },
+  {
+   "id": "D77.A77.2",
+   "kind": "assumption",
+   "statement": "A77.2: outer similarity; the channel defect law has a Re-independent inviscid limit."
+  },
+  {
+   "id": "D77.A77.3",
+   "kind": "assumption",
+   "statement": "A77.3: dissipation length kappa*y (P2, used in P3)."
+  },
+  {
+   "id": "D77.A77.4",
+   "kind": "assumption",
+   "statement": "A77.4: in a pipe the attached-eddy size is a stated measure of the sector it occupies (Q4); the measure is not fixed."
+  },
+  {
+   "id": "D77.K",
+   "kind": "assumption",
+   "statement": "kappa 0.401 and A 25.2 (calibrated on the channel, unchanged) are used only to print numbers in P8, Q1, Q3, A2 and Z."
+  },
+  {
+   "id": "D77.E3",
+   "kind": "conditional",
+   "proof": "symbolic",
+   "statement": "E3: under A77.1, the only half-integer exponent e in [-6,6] with S odd-analytic and nu_t even-analytic for inviscid l ~ zeta^e is e = -1/2; a single power tau_hat^p then needs p = -1/2.",
+   "under": [
+    "D77.A77.1"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "P5  admissible set equals \\[-1/2\\]: (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D77.E4",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E4: with tau_hat from the solution itself, (S/tau_hat) d tau_hat/dS = -2/(2p-1): well-posed only for p < 1/2.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "P6  residual \\(S/tau_hat\\) d tau_hat/dS \\+ 2/\\(2p - 1\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D77.E5a",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "E5: the rule's inviscid channel wake is W(p) = -H_{1/2-p}/kappa; zero at p = 1/2 (closed form).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "P8  p = \\+0\\.500: W = -H_\\(1/2-p\\)/kappa = (?P<v>{NUM})",
+     "count": 1,
+     "equals": 0.0,
+     "tol": 1e-09
+    }
+   ]
+  },
+  {
+   "id": "D77.E5b",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "E5: closed form W(p) agrees with direct quadrature of the defect integral (p = 1).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "P8  p = \\+1\\.000: W = -H_\\(1/2-p\\)/kappa = 3\\.45709   direct quadrature (?P<v>{NUM})",
+     "count": 1,
+     "equals": 3.45709,
+     "tol": 1e-05
+    }
+   ]
+  },
+  {
+   "id": "D77.E5c",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "E5: W > 0 iff p > 1/2 (H_a < 0 iff -1 < a < 0) and finite iff p < 3/2."
+  },
+  {
+   "id": "D77.E6",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E6: pipe and channel have the same tau_hat(eta) = 1 - eta; a rule l(y, tau_hat, y+) gives the same U+(eta) in both.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "Q1  pipe tau_hat\\(eta\\) - channel tau_hat\\(eta\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D77.E7",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E7: the momentum-flux ratio (r tau)/(R tau_w) equals tau_hat^2 in a pipe, so a flux-based stress factor is q = p.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "Q3  \\(r tau\\)/\\(R tau_w\\) - tau_hat\\^2 = (?P<v>\\S+):",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D77.E8a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E8: dG/dxi = sqrt(xi)/(2 Lambda) for G = (sqrt(Y)/kappa)[artanh sqrt(xi/Y) - arctan sqrt(xi/Y)], Lambda = kappa (Y^2 - xi^2)/(2Y).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "C1  dG/dxi - sqrt\\(xi\\)/\\(2 Lambda\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D77.E8b",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E8: f = (1 - sqrt(sigma) G)^2 solves the far-wake equation sigma xi f = Lambda^2 f'^2 exactly.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "C1  sigma xi f - Lambda\\^2 f'\\^2 for f = \\(1 - sqrt\\(sigma\\) G\\)\\^2: (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D77.E8c",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E8: G diverges at xi -> Y, so the velocity front lies strictly inside the length's zero: Y = xi_f has no solution.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "C1  lim u->1- of artanh\\(u\\) - arctan\\(u\\) is infinite: (?P<v>[^;]+);",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D77.E8d",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "E8 at c 1.118, kappa 0.401: sigma = 0.0695 (the committed solver log turbmom_d59_compare.log gives the same plane-wake S; a check of exactness, not evidence for c).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "sigma/kappa\\^2 0\\.4319, sigma at kappa 0\\.401 (?P<v>{NUM})",
+     "count": 1,
+     "equals": 0.0695,
+     "tol": 0.0005
+    }
+   ]
+  },
+  {
+   "id": "D77.E9",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "E9 (far plane wake only): c > 1 is necessary (xi_1% < xi_f < Y); sigma -> 0 as c -> 1+; every c > 1 has a solution."
+  },
+  {
+   "id": "D77.E10",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "E10: the same Y is 1.110 x the 0.5% point of the rule's own far-wake profile (1.118 x the 1% point): c and the threshold are one constant.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "C6  threshold 0\\.005: xi_thr \\S+ equivalent multiple Y/xi_thr (?P<v>{NUM})",
+     "count": 1,
+     "equals": 1.1095,
+     "tol": 0.002
+    }
+   ]
+  },
+  {
+   "id": "D77.E11",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E11: with van Driest damping, -uv+ -> kappa^2 y+^4/A^2: R7 holds for every A.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "residual against kappa\\^2 y\\+\\^4/A\\^2 = (?P<v>\\S+):",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D77.O1",
+   "kind": "observation",
+   "statement": "Channel DNS Re_tau 2003: U_cl+ - (ln Re_tau/kappa + B) = +0.27 > 0 with kappa 0.401, B(25.2, 0.401) = 5.06 (sign only).",
+   "data": [
+    "data/channel_dns/hoyas_jimenez_Re2000.prof"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "P8  data \\(sign only\\): channel Hoyas-Jimenez Re_tau \\S+ U_cl\\+ \\S+ U_cl\\+ - \\(ln Re_tau/kappa \\+ B\\) = (?P<v>{NUM})",
+     "count": 1,
+     "min": 0.0,
+     "max": 5.0
+    }
+   ]
+  },
+  {
+   "id": "D77.O2",
+   "kind": "observation",
+   "statement": "Pipe (Re_tau 1972) minus channel (Re_tau 2003) wake = +1.41 > 0 (sign only).",
+   "data": [
+    "data/channel_dns/hoyas_jimenez_Re2000.prof",
+    "data/pipe_dns/Pipe_profiles_Retau2000.dat"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "Q1  pipe minus channel wake at Re_tau ~2000 = (?P<v>{NUM})",
+     "count": 1,
+     "min": 0.0,
+     "max": 5.0
+    }
+   ]
+  },
+  {
+   "id": "D77.O3",
+   "kind": "observation",
+   "statement": "Klebanoff's committed intermittency fit gives gamma = 0.01 at y/delta = 1.109 (a measured input with a chosen threshold; not a derivation of c).",
+   "data": [
+    "data/zpg_klebanoff1955/gamma.csv"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "Klebanoff fit gamma = 0\\.01 at y/delta = (?P<v>{NUM})",
+     "count": 1,
+     "equals": 1.109,
+     "tol": 0.002
+    }
+   ]
+  },
+  {
+   "id": "D77.Rp",
+   "kind": "conditional",
+   "proof": "paper",
+   "statement": "p (rev 1): within the coded form, none of the conditions in D77 sections 0 and 11 fixes p. With kappa 0.401, A 25.2 the Re_tau 2003 wake sign gives p > 1/2 (the lower end can flip with other kappa, B); outer similarity gives p < 3/2; inviscid regularity (E3) asks -1/2.",
+   "under": [
+    "D77.A77.1",
+    "D77.A77.2"
+   ]
+  },
+  {
+   "id": "D77.Rq",
+   "kind": "conditional",
+   "proof": "paper",
+   "statement": "q (rev 1): within the coded form, none of the conditions in D77 sections 0 and 11 fixes q; q > 0 from the pipe-minus-channel sign (robust to kappa, B).",
+   "under": [
+    "D77.A77.1",
+    "D77.A77.4"
+   ]
+  },
+  {
+   "id": "D77.Rc",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "c (rev 1): within the linear edge branch, none of C1-C8 fixes c; c > 1 holds in the far plane wake only (E9); there fixing c is equivalent to a measured far-wake spreading at known kappa."
+  },
+  {
+   "id": "D77.R1a",
+   "kind": "conditional",
+   "proof": "symbolic",
+   "under": [
+    "D77.A77.1"
+   ],
+   "statement": "R1a: with the coded damping D ~ (Re_tau/A) zeta^(1/2) at the centre plane and S ~ zeta in the viscous core, nu_t ~ |zeta|^(2p+2); even-analytic nu_t allows p in {-1, 0, 1, ...}; only p = -1 has nu_t finite non-zero.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "R1a regular set equals the integers -1\\.\\.6 on this grid: (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D77.R1a2",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "R1a: the inviscid regular exponent -1/2 is not in the finite-Re regular set.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "R1a -1/2 is absent from the finite-Re set: (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D77.O4",
+   "kind": "observation",
+   "statement": "Channel DNS Re_tau 2003: nu_t/(u_tau h) = 0.063 at zeta 0.03 (non-zero near the centre plane).",
+   "data": [
+    "data/channel_dns/hoyas_jimenez_Re2000.prof"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "R1b data S1/T1: channel Re_tau 2003: zeta 0\\.0311 .* nu_t/\\(u_tau h\\) = \\(zeta - S\\+\\)/S\\+/Re_tau (?P<v>{NUM})",
+     "count": 1,
+     "min": 0.03,
+     "max": 0.1
+    }
+   ]
+  },
+  {
+   "id": "D77.O5",
+   "kind": "observation",
+   "statement": "Pipe DNS Re_tau 1972: nu_t/(u_tau R) = 0.049 at zeta 0.05 (non-zero near the axis).",
+   "data": [
+    "data/pipe_dns/Pipe_profiles_Retau2000.dat"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "R1b data S1/T1: pipe Re_tau 1972: zeta 0\\.0482 .* nu_t/\\(u_tau h\\) = \\(zeta - S\\+\\)/S\\+/Re_tau (?P<v>{NUM})",
+     "count": 1,
+     "min": 0.03,
+     "max": 0.1
+    }
+   ]
+  },
+  {
+   "id": "D77.R1d",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "R1d: the S1 member p = -1 has inviscid wake W(-1) = -3.19 < 0.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "R1d S1 member p = -1: W\\(-1\\) = (?P<v>{NUM})",
+     "count": 1,
+     "max": 0.0,
+     "min": -10.0
+    }
+   ]
+  },
+  {
+   "id": "D77.R1e",
+   "kind": "conditional",
+   "proof": "paper",
+   "under": [
+    "D77.A77.2",
+    "D77.K"
+   ],
+   "statement": "R1e/S5: the S2 member p = 1 gives a channel wake of about 2.9 (core-cut estimate) against a measured margin of 0.27; rejected by the calibration case's data. No member of the finite-Re set survives S1-S5."
+  },
+  {
+   "id": "D77.R1f",
+   "kind": "conditional",
+   "proof": "paper",
+   "under": [
+    "D77.A77.1"
+   ],
+   "statement": "R1f/T1-T4: no q survives; the near-match q = 0.361 (T3) uses the fitted p and the non-generic member p + q = 1 (nu_t -> 0 on the axis), which O5 contradicts; disclosed before evaluation; not a derivation."
+  },
+  {
+   "id": "D77.R1h",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "R1h: in the far plane wake sigma/kappa^2 is strictly increasing over 400 c in [1.0005, 3] (numerical witness).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d77_constants.log",
+     "match": "R1h far plane wake: sigma/kappa\\^2 strictly increasing over 400 c in \\[1\\.0005, 3\\]: (?P<v>[^;]+);",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  }
+ ]
+}

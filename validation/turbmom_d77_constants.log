@@ -1,0 +1,128 @@
+D77: derivability of the Principle's constants (paper only; no solver; no scoring)
+
+P. stress-ratio exponent p
+P1  kappa*y*S/u_tau = (1-eta)^(1/2-p); series at eta->0: eta*p - eta/2 + 1
+P1  residual of series - (1 + (p - 1/2) eta) = 0
+P1  matching fixes only the leading term (=1 for every p); the O(eta) coefficient p - 1/2 is an outer property
+P2  P = eps with dissipation length kappa*y gives l = kappa*y  (p = 0)
+P3  |int_0^1 ((1-s)^a - 1)/s ds + H_a| < 1e-12 at a = -0.50: True
+P3  |int_0^1 ((1-s)^a - 1)/s ds + H_a| < 1e-12 at a = +0.25: True
+P3  |int_0^1 ((1-s)^a - 1)/s ds + H_a| < 1e-12 at a = +1.50: True
+P3  I_outer*kappa/u_tau^3 = H_{3/2} - H_{3/2-p} at p = -0.5, 0, 0.5, 1: -0.21963, 0.00000, 0.28037, 0.66667
+P3  zero only at p = 0 (H is increasing); a non-zero near-wall surplus I_wall moves the root: p is then fixed by I_wall (measured)
+P4  resilient mean shear S = u_tau/(kappa y): l = kappa*sqrt(tau)*y/sqrt(tau_w); residual l - kappa y (tau/tau_w)^(1/2) = 0  (p = 1/2)
+P5  derived exponents for l ~ zeta^e (inviscid, D = 1): S ~ zeta^(1/2 - e), nu_t ~ zeta^(e + 1/2)
+P5  exponents e in [-6, 6] (half-integer steps) with S odd-analytic and nu_t even-analytic: [-1/2]
+P5  admissible set equals [-1/2]: True
+P5  so at the plane l ~ zeta^(-1/2); with l = kappa y tau_hat^p and tau_hat = zeta: p = -1/2 (nu_t -> kappa h u_tau)
+P6  (S/tau_hat) d tau_hat/dS = -2/(2*p - 1): positive (well-posed) iff p < 1/2
+P6  residual (S/tau_hat) d tau_hat/dS + 2/(2p - 1) = 0
+P8  p = -0.500: W = -H_(1/2-p)/kappa = -2.49377   direct quadrature -2.49377  (kappa 0.401)
+P8  p = +0.000: W = -H_(1/2-p)/kappa = -1.53044   direct quadrature -1.53044  (kappa 0.401)
+P8  p = +0.500: W = -H_(1/2-p)/kappa = 0.00000   direct quadrature -0.00000  (kappa 0.401)
+P8  p = +0.750: W = -H_(1/2-p)/kappa = 1.26844   direct quadrature 1.26844  (kappa 0.401)
+P8  p = +1.000: W = -H_(1/2-p)/kappa = 3.45709   direct quadrature 3.45709  (kappa 0.401)
+P8  W > 0 iff p > 1/2; W finite iff 1/2 - p > -1, i.e. p < 3/2 (outer similarity)
+P8  data (sign only): B(A 25.2, kappa 0.401) of the damped wall law = 5.0579
+P8  data (sign only): channel Hoyas-Jimenez Re_tau 2004: U_cl+ 24.2897, U_cl+ - (ln Re_tau/kappa + B) = 0.2715
+
+Q. radius-ratio exponent q
+Q1  channel tau from d tau/dy = -G, tau(h) = 0: G*h - G*y_v; pipe tau = G r/2 satisfies (1/r)(r tau)' = G: residual 0
+Q1  pipe tau_hat(eta) - channel tau_hat(eta) = 0  (both 1 - eta, from the momentum balance)
+Q1  a rule l(y, tau_hat, y+) gives the same U+(eta) in pipe and channel at equal Re_tau; any difference needs r
+Q1  data (sign only): pipe Pirozzoli Re_tau 1972: last-node U+ 25.6569 at y+ 1955, U_cl+ - (ln Re_tau/kappa + B) = 1.6792
+Q1  pipe minus channel wake at Re_tau ~2000 = 1.4077  (> 0: within tau_hat^(p+q), q > 0)
+Q2  pipe axis: exponent of l = p + q; the P5 relations then apply with e = p + q; regular (S odd, nu_t even, nu_t finite non-zero) iff p + q = -1/2; with P5 (p = -1/2): q = 0
+Q3  (r tau)/(R tau_w) - tau_hat^2 = 0: flux ratio = tau_hat^2, so l = kappa y tau_hat^(2p): q = p
+Q3  inviscid pipe wake W(p+q) for p + q = 0.500 (p 1/2, q 0): 0.0000
+Q3  inviscid pipe wake W(p+q) for p + q = 0.991 (fitted p + q): 3.3480
+Q3  inviscid pipe wake W(p+q) for p + q = 1.278 (fitted p with q = p): 10.4459
+Q4  sector-area size factor sqrt(A_annular/A_planar) = sqrt(2*R + 2*r)/(2*sqrt(R))  (= sqrt((1 + r/R)/2))
+Q4  pipe (r/R = 1 - eta): area factor series 1 - e/4; first-order equivalent q: area 1/4, geometric mean of radial and top extents 1/2, smaller extent 1
+Q4  three size measures, three values: the construction does not select one
+Q4  construction: an attached eddy of height y has a wall footprint of width beta*y (planar self-similarity); on a pipe wall that is the angle beta*y/R, and the eddy fills the annular sector between r = R - y and R
+Q5  round jet derived exponent of nu_t = l^2|S| with l ~ xi^q, S ~ xi: 2*q + 1
+Q5  round jet: l ~ xi^q at the axis, S ~ xi, nu_t = l^2|S| ~ xi^(2q+1): even-analytic and finite non-zero iff q = -1/2; even-analytic and vanishing iff q = 1/2, 3/2, ...; plane jet (q = 0): nu_t ~ |xi| (kink)
+
+C. edge multiple c (far plane wake, edge branch Lambda = kappa (Y^2 - xi^2)/(2Y); the code's similarity form)
+C1  dG/dxi - sqrt(xi)/(2 Lambda) = 0
+C1  sigma xi f - Lambda^2 f'^2 for f = (1 - sqrt(sigma) G)^2: 0
+C1  lim u->1- of artanh(u) - arctan(u) is infinite: True; G diverges at Y, so the front xi_f (f = 0) lies strictly inside Y; Y = xi_f has no solution
+C2  c 1.001: Y 1.1029  xi_1% 1.1018  xi_f 1.1023  xi_f/xi_1% 1.0005  sigma/kappa^2 0.0650
+C2  c 1.010: Y 1.2456  xi_1% 1.2333  xi_f 1.2381  xi_f/xi_1% 1.0039  sigma/kappa^2 0.1325
+C2  c 1.050: Y 1.4941  xi_1% 1.4229  xi_f 1.4423  xi_f/xi_1% 1.0136  sigma/kappa^2 0.2651
+C2  c 1.200: Y 2.0174  xi_1% 1.6812  xi_f 1.7364  xi_f/xi_1% 1.0328  sigma/kappa^2 0.6202
+C2  c 1.500: Y 2.8066  xi_1% 1.8711  xi_f 1.9638  xi_f/xi_1% 1.0496  sigma/kappa^2 1.3551
+C2  c 2.000: Y 3.9740  xi_1% 1.9870  xi_f 2.1072  xi_f/xi_1% 1.0605  sigma/kappa^2 2.8830
+C2  c <= 1 would put Y at or inside the 1% point while the front lies inside Y: contradiction; c > 1 is necessary
+C2  sigma -> 0 as c -> 1+; sigma/kappa^2 rises monotonically with c: the far-wake spreading is a function of (kappa, c)
+C3  similarity reduction: U_inf d(u_d)/dx + (U_inf M delta'/delta^2)(xi f)' = 0
+C3  similarity reduction: flux term + (M^2/delta^3)(Lam^2 f'^2)' = 0
+C3  so sigma (xi f)' = (Lam^2 f'^2)' with sigma = U_inf delta delta'/M for every c; the deficit flux M imposes no condition on c
+C4  similarity solution exists for every c > 1 (closed form above): self-similarity does not select c
+C5  BL: lim y->0 H(y, Y - y)/y = 1 for every Y: matching does not involve c
+
+C6  the same physical edge under other thresholds (model's own far-wake profile; Y fixed by c at 1%):
+C6  threshold 0.005: xi_thr 1.5857, equivalent multiple Y/xi_thr 1.1095
+C6  threshold 0.010: xi_thr 1.5736, equivalent multiple Y/xi_thr 1.1180
+C6  threshold 0.020: xi_thr 1.5551, equivalent multiple Y/xi_thr 1.1313
+C6  threshold 0.050: xi_thr 1.5126, equivalent multiple Y/xi_thr 1.1631
+C6  c and the 1% convention are one constant
+C7  data (measured input, NOT a derivation): Klebanoff fit gamma = 0.01 at y/delta = 1.109 (delta in Klebanoff's convention; the 1% intermittency threshold is a choice)
+
+K/A. kappa and A
+A1  near-wall -uv+ = l+^2 (S+ = 1): leading term kappa**2*y_plus**4/A**2; residual against kappa^2 y+^4/A^2 = 0: y^4 for every A (R7 met, A free)
+A2  B(A = 20.0, kappa 0.401) = 3.9454
+A2  B(A = 25.2, kappa 0.401) = 5.0579
+A2  B(A = 26.0, kappa 0.401) = 5.2218
+A2  B(A = 30.0, kappa 0.401) = 6.0159
+A2  B increases monotonically with A: A is equivalent to the measured additive constant B
+K1  overlap matching gives the log law with kappa free (no computation)
+P7, K2, A3: not attempted in D77 (no condition was written down that could be evaluated)
+
+Z. AFTER the derivations: comparison with the fitted values
+Z   fitted p 0.639: inside the bracket 1/2 < p < 3/2 (P8 sign + outer similarity); P2 0, P4 1/2, P5 -1/2, P6 < 1/2
+Z   fitted p 0.639: inviscid channel wake W = 0.6365
+Z   fitted q 0.352: Q1 sign (> 0) agrees; Q2 0, Q3 0.639 (SEEN, R02), Q4 1/4 | 1/2 | 1, Q5 -1/2
+Z   fitted q 0.352: inviscid pipe wake W(p+q) = 3.3480
+Z   fitted c 1.118: > 1 as C2 requires; far wake Y 1.7593, xi_1% 1.5736, xi_f 1.6117, sigma/kappa^2 0.4319, sigma at kappa 0.401 0.0695
+Z   SEEN consistency: committed solver log turbmom_d59_compare.log gives plane_wake Principle S 0.0695 / 0.0695
+Z   fitted c 1.118 vs C7's 1.109: a measured input with a chosen threshold; recorded, not a derivation
+Z   kappa 0.401, A 25.2: not derived (K3, A4)
+
+R1. revision 1 (judge finding 1 and others): conditions committed in D77 section 11 before this block was run
+R1a lim zeta->0 D/zeta^(1/2) with D = 1 - exp(-a zeta^(1/2)), a = Re_tau/A: a
+R1a derived exponents (finite Re, viscous core S ~ zeta): l ~ zeta^(e + 1/2), nu_t ~ |zeta|^(2*e + 2)
+R1a regular p in [-6, 6] (half-integer steps), nu_t even-analytic: [-1, 0, 1, 2, 3, 4, 5, 6]
+R1a member with nu_t finite non-zero (exponent 0): [-1]; all others have nu_t -> 0
+R1a inviscid regular exponent -1/2 is in the finite-Re set: False
+R1a regular set equals the integers -1..6 on this grid: True
+R1a -1/2 is absent from the finite-Re set: True
+R1b data S1/T1: channel Re_tau 2003: zeta 0.3008  S+ (tabulated U+, central difference) 2.059e-03  nu_t/(u_tau h) = (zeta - S+)/S+/Re_tau 0.0724
+R1b data S1/T1: channel Re_tau 2003: zeta 0.1985  S+ (tabulated U+, central difference) 1.444e-03  nu_t/(u_tau h) = (zeta - S+)/S+/Re_tau 0.0681
+R1b data S1/T1: channel Re_tau 2003: zeta 0.1020  S+ (tabulated U+, central difference) 7.850e-04  nu_t/(u_tau h) = (zeta - S+)/S+/Re_tau 0.0643
+R1b data S1/T1: channel Re_tau 2003: zeta 0.0488  S+ (tabulated U+, central difference) 3.824e-04  nu_t/(u_tau h) = (zeta - S+)/S+/Re_tau 0.0632
+R1b data S1/T1: channel Re_tau 2003: zeta 0.0311  S+ (tabulated U+, central difference) 2.431e-04  nu_t/(u_tau h) = (zeta - S+)/S+/Re_tau 0.0633
+R1b data S1/T1: pipe Re_tau 1972: zeta 0.2994  S+ (tabulated U+, central difference) 2.686e-03  nu_t/(u_tau h) = (zeta - S+)/S+/Re_tau 0.0560
+R1b data S1/T1: pipe Re_tau 1972: zeta 0.1977  S+ (tabulated U+, central difference) 1.923e-03  nu_t/(u_tau h) = (zeta - S+)/S+/Re_tau 0.0516
+R1b data S1/T1: pipe Re_tau 1972: zeta 0.0987  S+ (tabulated U+, central difference) 1.018e-03  nu_t/(u_tau h) = (zeta - S+)/S+/Re_tau 0.0486
+R1b data S1/T1: pipe Re_tau 1972: zeta 0.0482  S+ (tabulated U+, central difference) 4.982e-04  nu_t/(u_tau h) = (zeta - S+)/S+/Re_tau 0.0486
+R1b data S1/T1: pipe Re_tau 1972: zeta 0.0313  S+ (tabulated U+, central difference) 3.037e-04  nu_t/(u_tau h) = (zeta - S+)/S+/Re_tau 0.0517
+R1b S1/T1: centreline and axis nu_t non-zero (channel ~0.062, pipe ~0.049 over zeta 0.03-0.1); nearer the axis the pipe difference is noise-dominated and is not used -> the generic member p = -1 (channel), p + q = -1 (pipe)
+R1c S2: regular set intersected with 1/2 < p < 3/2: [1]; W(1) = 3.4571
+R1d S1 member p = -1: W(-1) = -3.1929 (< 0: fails S2's sign)
+R1d S3: inviscid outer region (D = 1) for p = -1: nu_t ~ zeta^(-1/2), unbounded at the plane: not regular
+R1d S4 (hypothetical, E4): p < 1/2 keeps {-1, 0}
+R1e S5 (estimate, paper): p = 1.000: core zeta_c 0.0116, wake with the core cut 2.921 (inviscid 3.457); measured margin 0.272
+R1e S5 (estimate, paper): p = 0.639: core zeta_c 0.0028, wake with the core cut 0.618 (inviscid 0.636); measured margin 0.272
+R1f T: pipe axis regular set: p + q in the same set as R1a (r/R = zeta on the axis)
+R1f T1 + p = -1: p + q = -1 gives q = 0 (fails q > 0); T2 with p = 1: smallest q > 0 with p + q regular = 1
+R1f T3 (fitted p 0.639, NOT zero-constant; disclosed as not blind): smallest q > 0 with p + q regular = 0.361; that member has nu_t ~ zeta^4 -> 0 on the axis, which T1's data contradict
+R1f T4: round-jet regular q (D = 1, nu_t ~ xi^(2q+1) even): [-1/2, 1/2, 3/2, 5/2] ...; contains 1: False; contains 0.361: False
+R1g finding 3: the channel margin U_cl+ - (ln Re_tau/kappa + B) depends on (kappa, B); pairs are illustrative:
+R1g kappa 0.401 B 5.058: channel margin +0.272; pipe minus channel +1.408
+R1g kappa 0.400 B 5.500: channel margin -0.218; pipe minus channel +1.408
+R1g kappa 0.410 B 5.000: channel margin +0.746; pipe minus channel +1.407
+R1g kappa 0.384 B 4.170: channel margin +0.320; pipe minus channel +1.410
+R1g kappa 0.390 B 4.500: channel margin +0.295; pipe minus channel +1.409
+R1h far plane wake: sigma/kappa^2 strictly increasing over 400 c in [1.0005, 3]: True; range 0.0545 to 7.2051
