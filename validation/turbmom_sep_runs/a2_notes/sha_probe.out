@@ -1,0 +1,18 @@
+# output of: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python -I sha_probe.py  (2026-12-16, commit 689df82)
+r1 kill rc 9
+r1 resume: ['resumed from /tmp/tmp7xtk2sta/a.ck at stage 0, outer iteration 35']
+r2 kill1 rc 9
+r2 kill2 rc 9 ['resumed from /tmp/tmp7xtk2sta/b.ck at stage 0, outer iteration 20']
+r2 resume: ['resumed from /tmp/tmp7xtk2sta/b.ck at stage 0, outer iteration 45']
+plain vs r1: sha256 59e2dddf / d5055f4e bytes 1778926 / 1779156
+  keys only in plain: []  only in r1: []
+  80 common keys, 0 differ
+plain vs r2: sha256 59e2dddf / d5055f4e bytes 1778926 / 1779156
+  keys only in plain: []  only in r2: []
+  80 common keys, 0 differ
+r1 vs r2: sha256 d5055f4e / d5055f4e bytes 1779156 / 1779156
+  keys only in r1: []  only in r2: []
+  80 common keys, 0 differ
+plain vs plain reloaded+redumped: sha256 59e2dddf / 163b55e0 bytes 1778926 / 1779141
+  keys only in plain: []  only in plain reloaded+redumped: []
+  80 common keys, 0 differ
