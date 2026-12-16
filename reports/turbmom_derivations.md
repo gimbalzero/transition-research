@@ -11607,7 +11607,7 @@ No new claims and no widened scope. One line per required fix:
    on a relayed summary; "F2" → M2; §1's stale "pending" line fixed; E-c's 15-20% marked as a cited value.
 Minor (finding 7): the claims-file windows for Mmodal and Menergy are tightened to the logged ranges.
 
-## D79 (2026-12-16). Can every constant of the k-ω (1988) skeleton be fixed by a canonical limit instead of data (homogeneous shear from a constant-free closure, decay from a large-scale invariant, κ the one measured input)? Paper only. Status: READY FOR JUDGE (DERIVATION). §0 frozen at f9f8110 before evaluation; K1 at 5cbc355: all eight window × invariant sets admissible, NOT KILLED AT K1; K2 (B) not run. Fitted 0, measured 3, chosen 5 + skeleton; nothing labelled derived. Helper session `claude/d79-canonical-limit-constants`; Charter 1 of `ideas/scout_2026-12-16.md`.
+## D79 (2026-12-16). Can every constant of the k-ω (1988) skeleton be fixed by a canonical limit instead of data (homogeneous shear from a constant-free closure, decay from a large-scale invariant, κ the one measured input)? Paper only. Status: READY FOR JUDGE (DERIVATION). §0 frozen at f9f8110 before evaluation; K1 at 5cbc355: all eight window × invariant sets admissible, NOT KILLED AT K1; K2 (B) not run. Fitted 0, measured 3, chosen 5 + skeleton; nothing labelled derived. Prior art BEFORE folded in (§11, N2). Helper session `claude/d79-canonical-limit-constants`; Charter 1 of `ideas/scout_2026-12-16.md`.
 
 ### 0. Freeze (committed before any constant is computed by this entry; nothing after this section may change it except as a marked, dated amendment)
 
@@ -11821,3 +11821,23 @@ inner layer and runs no solver.
 ### 10. After the test
 
 Not yet tested. K2 runs only after the judge's DERIVATION ruling, with the method and windows of §0 unchanged.
+
+### 11. Prior art (BEFORE report, folded in after §§0-10; `prior_art_reports/d79_before_and_charter3_kill_test.md`, N2, medium confidence)
+
+- **Novelty by part.** The log-layer relation is N0 (textbook); κ as the one input that fixes the last constant is N1
+  (RNG k-ε: Yakhot, Thangam, Gatski, Orszag & Speziale 1992 set β = 0.012 by κ = 0.4 through the same kind of relation;
+  tested on homogeneous shear and the backstep, never on channel drag); Wilcox's β*/β as the 6/5 value is N1 (Baumert
+  2009, via Oberlack 2002); the constant-free EDQNM homogeneous-shear source is N2 (not found elsewhere). The papers-register rows for these sources are
+  the report's (merged from main); this branch's duplicate rows were removed.
+- **Nearest constant-free relative:** Baumert (2009, 2012), a parameter-free closure "structurally fully identical" to
+  k-ω with κ = (2π)^(-1/2) ≈ 0.399 and decay t⁻¹; no channel-drag test found. Not read here; recorded, not used.
+- **Criticism that bears on A79.2 and A79.5:** Rubinstein (2011): the homogeneous-shear eddy-viscosity coefficient
+  "will be different from that in steady state turbulence" because the spectrum shape differs, and each self-similar
+  state "requires a separate analysis". This is the published form of E7's tension and strengthens A79.5's risk.
+- **A third decay exponent (added after §0, reading only):** Speziale & Bernard (1992) argue the asymptotic decay is
+  t⁻¹ (n = 1), as does Baumert. At W_mean it gives β 0.0682, α 0.685, σ 0.558 (admissible; near-wall m = 3 exactly). It
+  is **not** in the frozen kill rule (adding it after §0 would change the frozen test); the judge may rule whether it
+  must be. Log line "K1 reading added after section 0".
+- **Not read in full** (none needed for K1; the judge may ask): Woodruff & Rubinstein 2006, Canuto & Dubovikov 1996,
+  Rubinstein et al. 2004, Speziale & Bernard 1992, Oberlack 2002, Wilcox 1988/2006. A paper setting two-equation
+  constants from a closure's homogeneous-shear asymptote would lower the rating to N1.

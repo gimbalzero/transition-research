@@ -163,6 +163,15 @@ for key, lab in (("bs", "beta*"), ("b", "beta"), ("a", "alpha"), ("s", "sigma"),
 
 print("\nK1  reading only (not used for any verdict): sigma at kappa 0.41 for the primary set =",
       f"{prim['s'] * float(KAPPA) ** 2 / 0.41 ** 2:.4f}; Wilcox 1988 for scale: alpha 0.5556 beta 0.075 beta* 0.09 sigma 0.5")
+# Added after section 0 (prior-art report d79_before_and_charter3_kill_test.md): Speziale & Bernard 1992 and Baumert
+# 2009 give an asymptotic decay t^-1 (n = 1). A reading only; it is not in the frozen kill rule.
+for wname in ("W_mean",):
+    (b12, sq, pe), _ = WIN[wname]
+    a1v, skv = 2 * abs(b12), sq / 2
+    bsv = a1v / skv; bv = bsv; av = bv / a1v**2; gap = 1 - av
+    sigv = gap * bsv**0.5 / float(KAPPA) ** 2
+    print(f"K1  reading added after section 0, n = 1 (t^-1 decay) at {wname}: beta {bv:.5f} alpha {av:.4f} "
+          f"beta/beta*-alpha {gap:.4f} sigma {sigv:.4f}; near-wall m = {float(mexp(1)):.4f}; admissible {gap > 0 and sigv > 0}")
 ok = all(r["adm"] for r in rows.values())
 print(f"K1  all {len(rows)} window x invariant sets admissible: {ok}")
 print(f"K1  verdict at K1: {'NOT KILLED (proceed to judge; K2 band B in [' + format(B_REQ - 0.3, '.2f') + ', ' + format(B_REQ + 0.3, '.2f') + '])' if ok else 'NEGATIVE AT K1'}")

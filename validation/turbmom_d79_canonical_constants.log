@@ -53,5 +53,6 @@ K1  sigma      primary 0.46483; over windows (Saffman) 0.37155-0.50701 (29.1%); 
 K1  beta/alpha primary 0.09960; over windows (Saffman) 0.09797-0.10278 (4.8%); over invariants (W_mean) 0.09960-0.09960 (0.0%)
 
 K1  reading only (not used for any verdict): sigma at kappa 0.41 for the primary set = 0.4077; Wilcox 1988 for scale: alpha 0.5556 beta 0.075 beta* 0.09 sigma 0.5
+K1  reading added after section 0, n = 1 (t^-1 decay) at W_mean: beta 0.06824 alpha 0.6851 beta/beta*-alpha 0.3149 sigma 0.5578; near-wall m = 3.0000; admissible True
 K1  all 8 window x invariant sets admissible: True
 K1  verdict at K1: NOT KILLED (proceed to judge; K2 band B in [3.97, 4.57])
