@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D79",
  "coverage": {
   "status": "partial",
-  "missing": "E7 is a paper proof; P79a-c untested (K2 waits for the coordinator's go after revision 2); judge reports SOUND WITH LIMITS on 80a177e and 6f60925"
+  "missing": "E7 is a paper proof; P79a-c untested: K2 VOID at 6066ce6 (section 14); judge reports SOUND WITH LIMITS on 80a177e and 6f60925"
  },
  "claims": [
   {
@@ -368,7 +368,7 @@
   {
    "id": "D79.P79a",
    "kind": "prediction",
-   "statement": "P79a (K2, after the judge): |B(W_mean, Saffman) - 4.27| <= 0.3 from the frozen inner-layer quadrature. Pass band on |B - B_req|: max 0.3.",
+   "statement": "P79a (K2, after the judge): |B(W_mean, Saffman) - 4.27| <= 0.3 from the frozen inner-layer quadrature. Pass band on |B - B_req|: max 0.3. K2 run at 6066ce6 was VOID (section 14: no run converged; no B); outcome stays untested.",
    "frozen_at": "f9f81105a78994a02b9b0e1b01dfa54888b4c395",
    "frozen_file": "reports/turbmom_derivations.md",
    "frozen_contains": "B(W_mean, Saffman) lies outside 4.27 ± 0.3",
@@ -380,7 +380,7 @@
   {
    "id": "D79.P79b",
    "kind": "prediction",
-   "statement": "P79b (K2): range (max - min) of B over the four windows at Saffman <= 0.3.",
+   "statement": "P79b (K2): range (max - min) of B over the four windows at Saffman <= 0.3. K2 run at 6066ce6 was VOID (section 14: no run converged; no B); outcome stays untested.",
    "frozen_at": "f9f81105a78994a02b9b0e1b01dfa54888b4c395",
    "frozen_file": "reports/turbmom_derivations.md",
    "frozen_contains": "the range (max − min) of B over the four windows at Saffman exceeds 0.3",
@@ -392,7 +392,7 @@
   {
    "id": "D79.P79c",
    "kind": "prediction",
-   "statement": "P79c (K2): range of B over the two invariants at W_mean <= 0.3.",
+   "statement": "P79c (K2): range of B over the two invariants at W_mean <= 0.3. K2 run at 6066ce6 was VOID (section 14: no run converged; no B); outcome stays untested.",
    "frozen_at": "f9f81105a78994a02b9b0e1b01dfa54888b4c395",
    "frozen_file": "reports/turbmom_derivations.md",
    "frozen_contains": "or the range over the two invariants at\n  W_mean exceeds 0.3",

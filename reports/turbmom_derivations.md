@@ -11607,7 +11607,7 @@ No new claims and no widened scope. One line per required fix:
    on a relayed summary; "F2" → M2; §1's stale "pending" line fixed; E-c's 15-20% marked as a cited value.
 Minor (finding 7): the claims-file windows for Mmodal and Menergy are tightened to the logged ranges.
 
-## D79 (2026-12-16). Can every constant of the k-ω (1988) skeleton be fixed by a canonical limit instead of data (homogeneous shear from a constant-free closure, decay from a large-scale invariant, κ the one measured input)? Paper only. Status: JUDGED SOUND WITH LIMITS twice (`judge/D79_derivation.md`, `judge/D79_derivation_rev1.md`); revision 1 (§12) applies fixes 1-6, revision 2 (§13) closes the convergence and non-convergence forks; K2 (B) not run, waiting for the coordinator. Counts (§12): fitted 1 (σ*), measured 1 (κ), reference-flow 2, chosen 10 + skeleton; nothing derived; K1 carries no evidence. Earlier: READY FOR JUDGE, §0 frozen at f9f8110. Prior art BEFORE folded in (§11, N2). Helper session `claude/d79-canonical-limit-constants`; Charter 1 of `ideas/scout_2026-12-16.md`.
+## D79 (2026-12-16). Can every constant of the k-ω (1988) skeleton be fixed by a canonical limit instead of data (homogeneous shear from a constant-free closure, decay from a large-scale invariant, κ the one measured input)? Paper only. Status: K2 VOID (§14: the frozen damped Newton did not converge on any run; no B exists; not a pass, not a kill). JUDGED SOUND WITH LIMITS twice (`judge/D79_derivation.md`, `judge/D79_derivation_rev1.md`); revision 1 (§12) applies fixes 1-6, revision 2 (§13) closes the convergence and non-convergence forks; K2 (B) not run, waiting for the coordinator. Counts (§12): fitted 1 (σ*), measured 1 (κ), reference-flow 2, chosen 10 + skeleton; nothing derived; K1 carries no evidence. Earlier: READY FOR JUDGE, §0 frozen at f9f8110. Prior art BEFORE folded in (§11, N2). Helper session `claude/d79-canonical-limit-constants`; Charter 1 of `ideas/scout_2026-12-16.md`.
 
 ### 0. Freeze (committed before any constant is computed by this entry; nothing after this section may change it except as a marked, dated amendment)
 
@@ -11953,3 +11953,27 @@ of the draft gives **chosen 12 plus the skeleton, of which 2 are reference-flow 
 - *U⁺ origin:* U⁺(y_a) = y_a (the viscous sublayer value, S = 1 there to O(ν_t)), then the trapezoidal rule in y.
 
 K2 may run only after the coordinator's go at this amendment's commit.
+
+### 14. K2 outcome (2026-12-16T08:41Z, run once at the coordinator's go on 6066ce6): **VOID**
+
+`validation/turbmom_d79_k2_inner.py`, log `.log` (reproduced by `tools/verify_logs.py`). The method is §0 as amended by
+§12-§13, unchanged. **None of the 14 runs converged**: the verdict run, the three checks, the seven other sets and the two
+readings. Each stopped with "no damped step reduced the residual" within 1-14 Newton steps. By §13 fix 2, **K2 is VOID
+as a whole: no verdict on P79a, b or c, no B exists, nothing goes to the ladder.** This is neither a pass nor a kill of
+D79.
+
+**Why (a method defect, not physics; diagnosed only on the Wilcox 1988 reading set, at N 200-1000, before the frozen
+run; no B was produced by the diagnosis).**
+- The complex-step Jacobian agrees with finite differences (k columns to 1e-10 relative, ln ω columns to 5e-7).
+- The frozen start floors k at 1e-12 near the wall, where the solution has k far smaller (k ∝ y^3.2, E6). The full
+  Newton step sends k at those nodes below zero.
+- §13 forbids clipping and accepts a step only if every interior k ≥ 0 and the max scaled residual does not increase.
+  The admissible step length therefore falls geometrically (2e-13 at the first step, 1e-52 by step 60 in the
+  diagnosis), while the max scaled residual stays at 1 (it is bounded by 1 and reaches it wherever one term dominates).
+- The single refinement §12 permits (N doubled, y_a halved) does not touch this mechanism. On the diagnosis it is
+  expected to be VOID again; it has not been run.
+
+**What would be needed (not done; needs a new dated amendment and the judge):** a solve that keeps k positive by
+construction (unknown ln k, with the wall value k = 0 replaced by its exact asymptote k ∝ y^m of E6 at y_a), or a
+pseudo-transient continuation. Either is a change of method after a VOID, so it must be frozen and judged before it
+runs.
