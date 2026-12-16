@@ -11607,7 +11607,7 @@ No new claims and no widened scope. One line per required fix:
    on a relayed summary; "F2" → M2; §1's stale "pending" line fixed; E-c's 15-20% marked as a cited value.
 Minor (finding 7): the claims-file windows for Mmodal and Menergy are tightened to the logged ranges.
 
-## D79 (2026-12-16). Can every constant of the k-ω (1988) skeleton be fixed by a canonical limit instead of data (homogeneous shear from a constant-free closure, decay from a large-scale invariant, κ the one measured input)? Paper only. Status: OPEN (§0 frozen; nothing evaluated). Helper session `claude/d79-canonical-limit-constants`; Charter 1 of `ideas/scout_2026-12-16.md`.
+## D79 (2026-12-16). Can every constant of the k-ω (1988) skeleton be fixed by a canonical limit instead of data (homogeneous shear from a constant-free closure, decay from a large-scale invariant, κ the one measured input)? Paper only. Status: READY FOR JUDGE (DERIVATION). §0 frozen at f9f8110 before evaluation; K1 at 5cbc355: all eight window × invariant sets admissible, NOT KILLED AT K1; K2 (B) not run. Fitted 0, measured 3, chosen 5 + skeleton; nothing labelled derived. Helper session `claude/d79-canonical-limit-constants`; Charter 1 of `ideas/scout_2026-12-16.md`.
 
 ### 0. Freeze (committed before any constant is computed by this entry; nothing after this section may change it except as a marked, dated amendment)
 
@@ -11672,3 +11672,152 @@ windows); the scout's tabulated constants (β/α 0.0996, β* 0.0682 with "0.064-
 α 0.571, σ 0.465 at κ 0.384); a rough mental reading while choosing windows that β* spans about 0.064-0.074 between
 St 8 and St 14. From memory (unverified): Wilcox's 1988 set gives B near 5 at κ 0.41. No one in the project has
 computed B for any D79 constant set. Expected before computing: K1 admissible; at K2 the author cannot guess B.
+
+### 1. Question and literature
+
+Can the five constants of the Wilcox (1988) k-ω skeleton be fixed with nothing matched to data, by requiring the model
+to reproduce three canonical states: uniform shear (computed by a closure with no adjustable number), isotropic decay
+(an exact large-scale invariant) and the log layer (κ, the one labelled measured input)? Literature (from memory,
+pending the coordinator's prior-art report, folded in at §11 when it arrives): Wilcox 1988 and 2006 (constants from
+decay data, a₁ ≈ 0.3 and κ); Launder & Spalding 1974 (k-ε, same three conditions with data); Yakhot & Orszag 1986 and
+Yakhot et al. 1992 (RNG k-ε, constants from a renormalisation, with β 0.012 fitted); Smith & Reynolds 1992 (critique of
+the RNG C_ε1); Mons, Cambon & Sagaut 2016 (EDQNM homogeneous shear with a calibrated eddy-damping constant); Saffman
+1967, Batchelor & Proudman 1956, Davidson's 2004 text (large-scale invariants). The construction "fix the k-ε/k-ω
+constants by decay, homogeneous shear and the log law" is textbook (Wilcox 2006 §4.3); what is not standard is taking
+the homogeneous-shear numbers from a closure with no adjustable number instead of from DNS or experiment.
+
+### 2. Governing equations and the model
+
+Mean momentum (exact) with the Boussinesq stress −⟨u_iu_j⟩ = 2ν_tS_ij − ⅔kδ_ij (closure); the k and ω equations of §0
+(closure; the k equation's form mirrors the exact k budget with modelled dissipation and transport, the ω equation is
+modelled entirely). Three idealised states:
+- **H:** homogeneous shear U = Sy, no spatial gradients of statistics: dk/dt = (k/ω)S² − β*kω, dω/dt = αS² − βω².
+- **D:** homogeneous isotropic decay, S = 0: dk/dt = −β*kω, dω/dt = −βω².
+- **L:** log layer, constant total stress u_τ², viscosity negligible, no convection: ν_tU′ = u_τ².
+- **W:** smooth wall, y → 0: ν∂²ω/∂y² = βω², ν∂²k/∂y² = β*kω at leading order.
+
+### 3. Exact consequences of the model (no further assumption; each checked symbolically in the script, §9)
+
+- **E1 (H fixed point; P1).** ω∞ = S√(α/β), linearly stable with rate 2S√(αβ); a₁ = √(β/α), Sk/ε = √(β/α)/β*,
+  P/ε = β/(αβ*). The relaxation is closed form: ω = ω∞ coth(√(αβ)St + c) or ω∞ tanh(·). The inverse map is
+  β/α = a₁², β* = a₁/(Sk/ε): two state numbers fix two combinations, no more.
+- **E2 (identity; P2).** P/ε = a₁·Sk/ε holds in any homogeneous-shear state, model or not, so a third number of the
+  theory state (its P/ε) carries no further information. The theory logs satisfy it to 0.02% (0.15% for N 32,
+  rounding), a check of the source, not of the model.
+- **E3 (D; P3).** ω = 1/(βt), k ∝ t^(−β*/β): the decay exponent is n = β*/β exactly.
+- **E4 (invariants; P4).** If u²L^m is invariant and d(u²)/dt ∝ −u³/L with self-similar decay, n = 2m/(m + 2) and
+  L ∝ t^{2/(m+2)}: Saffman (m 3) 6/5, Loitsyansky (m 5) 10/7. The algebra is exact; the premises are assumptions
+  (A79.4).
+- **E5 (L; P5).** k = u_τ²/√β*, ω = u_τ/(√β*κy) solves the k equation for any σ* and the ω equation iff
+  κ² = (β/β* − α)√β*/σ. Log-layer a₁ = √β*, k⁺ = 1/√β*. So σ is fixed by κ once β, β*, α are.
+- **E6 (W; P6).** ω = 6ν/(βy²) exactly; k ∝ y^m with m(m − 1) = 6β*/β = 6n, so the near-wall exponent depends on the
+  decay exponent alone: m 3.230 (Saffman), 3.470 (Loitsyansky); ν_t ∝ y^{m+2}, −⟨uv⟩ ∝ y^{m+2}: 5.23 and 5.47 (R7 met;
+  the true k ∝ y² is not reproduced, a known defect of the skeleton, not of the constants).
+- **E7 (internal tension, exact).** The skeleton gives a₁ = √(β/α) in uniform shear and a₁ = √β* in the log layer;
+  with the primary set these are 0.316 and 0.261. Equality would need β/α = β*, i.e. P/ε = 1 in uniform shear,
+  which the theory state does not have (1.46). Nothing in the model can be adjusted to remove this; it is reported,
+  not used.
+
+### 4. Closure assumptions and chosen structure
+
+| # | Statement | Why it might hold | Where it should fail |
+|---|---|---|---|
+| A79.1 | The k-ω (1988) skeleton (Boussinesq, ν_t = k/ω, modelled ω equation, no limiter, no cross-diffusion) | standard two-equation form; wall-integrable | normal-stress anisotropy, strong strain (stagnation), curvature, free-stream edges (A79.6) |
+| A79.2 | The model's uniform-shear fixed point stands for the EDQNM state averaged over St 8-14 | the model relaxes in about 3 St (E1: 1/(2√(αβ)) = 2.8 St units for the primary set) | the theory state is not stationary (Sq²/ε 8.4 → 9.9 over the window); a different window gives a different set (K1) |
+| A79.3 | The EDQNM closure of the owner sandbox (quasi-normal, Markovian damping without shear, λ from the LRA K_o 1.72) gives the true a₁ and Sk/ε of uniform shear | constant-free; b₁₂ within 4% and Sq²/ε within 11% of Rogers & Moin (seen) | it failed its own self-check 3, convergence never run, box-limited (b₃₃ +76%), initial state from DNS, Re_λ about 30 |
+| A79.4 | Self-similar decay with one length, ε ∝ u³/L, and a conserved large-scale integral (Saffman or Loitsyansky) | Saffman's integral is exactly invariant when it exists (E ∝ k² at small k); Loitsyansky's is approximately invariant | which invariant applies depends on how the turbulence was made (initial spectrum); Loitsyansky's integral drifts (Proudman & Reid 1954, memory) |
+| A79.5 | One constant set holds in uniform shear, decay, the log layer and at the wall | the premise of every two-equation model | E7 already shows the skeleton cannot match a₁ in both shear states; the ladder decides whether it matters for drag |
+| A79.6 | Free-stream values of ω and k at an edge are inputs (risk R3/R9) | needed by the skeleton | Menter 1992 (memory): k-ω results depend on the free-stream ω; not removed by any condition here |
+
+Chosen structure (registered chosen, not derived): the skeleton itself; the identification A79.2 and its window;
+the invariant (Saffman primary, Loitsyansky evaluated; both enter the kill rule); σ* = 0.5; P = ν_tS² rather than a
+limited form. Links: these assumptions are added to `discriminator/assumptions.md` by the coordinator at merge (a
+line lead or helper does not edit the ledger directly).
+
+### 5. Derived results (K1, log `validation/turbmom_d79_canonical_constants.log`)
+
+| set | β/α | β* | β | α | σ (κ 0.384) |
+|---|---|---|---|---|---|
+| **W_mean × Saffman (primary)** | 0.0996 | 0.0682 | 0.0569 | 0.571 | 0.465 |
+| W_mean × Loitsyansky | 0.0996 | 0.0682 | 0.0478 | 0.480 | 0.390 |
+| W_8 × Saffman | 0.0980 | 0.0744 | 0.0620 | 0.632 | 0.372 |
+| W_8 × Loitsyansky | 0.0980 | 0.0744 | 0.0520 | 0.531 | 0.312 |
+| W_14 × Saffman | 0.0987 | 0.0636 | 0.0530 | 0.537 | 0.507 |
+| W_14 × Loitsyansky | 0.0987 | 0.0636 | 0.0445 | 0.451 | 0.426 |
+| W_box × Saffman | 0.1028 | 0.0687 | 0.0572 | 0.557 | 0.491 |
+| W_box × Loitsyansky | 0.1028 | 0.0687 | 0.0481 | 0.468 | 0.413 |
+| Wilcox 1988 (fitted; scale only) | 0.135 | 0.09 | 0.075 | 0.556 | 0.5 |
+
+- **K1 verdict: NOT KILLED.** All eight sets are admissible (every constant positive, β/β* − α 0.17-0.30 > 0,
+  stable fixed point, R7 exponent ≥ 5.2).
+- **Spreads.** Over the four windows at Saffman: β*, β 16%, α 17%, σ 29%, β/α 5%. Over the two invariants at W_mean:
+  β, α, σ 16%. The St 8-14 drift of the theory state, not the box (N 32 against N 48 moves β/α by 3% and β* by 1%), is
+  the dominant spread. Whether it moves B by more than 0.3 is the K2 question; it cannot be answered from the
+  constants alone because B is set in the buffer layer, where every constant acts.
+- **Readings (not used).** Log-layer k⁺ 3.83 and a₁ 0.261 for the primary set. Saffman's n = 6/5 equals Wilcox's
+  β*/β; that coincidence was known before §0 and is why the Loitsyansky alternative is in the kill rule.
+- **Counts (registry draft `reports/turbmom_ops/constants/drafts/d79_canonical_komega.json`, outside the checked
+  folder because no code path exists yet):** fitted 0; measured 3 (κ; the two initial-state numbers of the theory run,
+  Sq²/ε 4.73 and Re_λ 29.8, inherited because the window state is not shown independent of them); chosen 5 numbers or
+  choices that set values (the two theory-state numbers a₁ and Sk/ε at a chosen window, σ* 0.5, the invariant, the
+  identification A79.2) plus the skeleton; exact: n given the invariant, the wall coefficient 6, and α, β, σ as exact
+  maps of the registered inputs. Nothing is labelled derived: goal.md condition (a) fails for the theory numbers (§0).
+
+### 6. Prediction P79 (frozen in §0; evaluated only at K2, after the judge)
+
+With the primary set (β* 0.06824, β 0.05687, α 0.5710, σ 0.4648, σ* 0.5) and κ 0.384, the constant-stress inner layer
+of §0's K2 method gives an intercept **B ∈ [3.97, 4.57]** (B_req 4.27 ± 0.3), and the ranges of B over the four
+windows (Saffman) and over the two invariants (W_mean) are each **≤ 0.3**.
+- **Prediction uncertainty:** the range of B over the eight sets (computed at K2). K1 shows σ varies by 29% over the
+  windows, so this range may be wide; a wide range is itself the finding that the theory input is too loose.
+- **Measurement spread of B at κ ≈ 0.384:** 4.17 (zero-pressure-gradient layer, Nagib, Chauhan & Monkewitz 2007, as
+  quoted in D78 §12.2) to 4.27 (Lee & Moser 2015 channel; their fit range is "somewhat arbitrary"), about ±0.1.
+- **Numerical error:** largest change of B over Y 1000/2000, y_a 1e-3/5e-4 and N/2N; must be ≤ 0.02 or K2 is void.
+- **Falsified if** B(primary) is outside [3.97, 4.57] or either range exceeds 0.3 (the tolerance 0.3 already exceeds
+  measurement spread plus numerical error). If K2 passes, the next step is the ladder's step 2 with the primary set
+  behind an option (needs ≥ 10/26 and median |z| no larger than the textbook baseline's); nothing about that step is
+  predicted here.
+
+### 7. SEEN
+
+`first_principles/fp29_run_N48_kp6.log`, `fp31_edqnm_score.log`, `fp31_edqnm_score_N48_kp6.log` (model and DNS
+columns), `EDQNM_SHEAR_FREEZE.md`, `EDQNM_BOX_FREEZE.md`, `NOTES.md` §§ on the shear closure; the scout charter with
+its tabulated constants; D7's statement that DNS log-layer −uv/k ≈ 0.24 (k⁺ 4.17); D78 §12.2's (0.384, 4.17) pair;
+`src/turbmom/komega.py` header (W88, W06 dicts, wall treatment). No ladder log, no k-ω scorecard row and no B value
+for any constant set was opened for this entry. No held-out data.
+
+### 8. Unresolved, requirements and risks
+
+**Requirements on paper.**
+- R1, R2: met (velocity gradients only; tensor form of P and the stress exists in `rans2d.KOmega2006`).
+- R3: met in wall flows; **at risk** in free shear and boundary layers, where the free-stream ω is a scale not supplied
+  by geometry (A79.6).
+- R4: fitted 0 if the judge accepts the classes; measured 3, chosen 5 plus the skeleton. No flow switch.
+- R5: met (k = 0 is a solution; the molecular stress is untouched). R6: k, ω, ν_t ≥ 0; Boussinesq normal stresses can
+  go negative in strong strain (no limiter): not supplied as realisable, stated.
+- R7: met, −⟨uv⟩ ∝ y^5.23 (E6). R8: met (conservative mean momentum). R10: met (no wall distance in the equations; the
+  wall value uses the first-cell distance, a numerical treatment).
+- R9: **known risk**: free-stream ω sensitivity (Menter 1992; Kok 2000 and Cazalbou, Spalart & Bradshaw 1994 on front
+  conditions linking σ and σ*; memory). With σ 0.465 < σ* 0.5 the front behaviour is not analysed here; the
+  two-inflow check of the boundary-layer step will catch it.
+- R11: nearly met: `komega.py` (1-D) and `rans2d.KOmega2006` (2-D) run the skeleton; the constants would go in a new
+  dict behind an option; the marched path is not checked here.
+
+**Known failing rows to expect (not targets):** L5, the round-jet/plane-jet anomaly of k-ω without the fitted f_β;
+L9, Couette (k-ω 2006 is −9 to −13%); adverse-gradient rows. **Unresolved:** a stationary, converged, self-check-passing
+theory state (which could change "chosen" to a candidate "derived" and shrink the window spread); a derivation of σ*;
+which invariant applies to wall turbulence (none of A79.4 speaks to it); the front analysis for R9.
+
+**Not claimed.** That the constants are derived (they are not, by goal.md (a)); that the EDQNM state is correct or
+converged; that the skeleton gets the log-layer a₁, the near-wall k ∝ y², the normal stresses, the free-stream
+behaviour or any separated flow right; anything about B before K2; anything about the ladder.
+
+### 9. Check script
+
+`validation/turbmom_d79_canonical_constants.py`, log `.log` (reproduced by `tools/verify_logs.py`, OK at f9f8110):
+P1-P6 symbolic residuals all 0 (E1-E6), P2 source identity, K1 table and admissibility. It does not integrate the
+inner layer and runs no solver.
+
+### 10. After the test
+
+Not yet tested. K2 runs only after the judge's DERIVATION ruling, with the method and windows of §0 unchanged.

@@ -1,0 +1,405 @@
+{
+ "id": "D79",
+ "source": "reports/turbmom_derivations.md#D79",
+ "coverage": {
+  "status": "partial",
+  "missing": "E7 is a paper proof; P79a-c untested (K2 waits for the judge); no judge report yet"
+ },
+ "claims": [
+  {
+   "id": "D79.E1a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E1: the omega equation of uniform shear has the fixed point w_inf = S sqrt(alpha/beta).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P1  fixed point residual a S\\^2 - b winf\\^2 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D79.E1b",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E1: the fixed point is linearly stable with rate -2 S sqrt(alpha beta).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P1  linearised rate at the fixed point = -2 S sqrt\\(alpha beta\\): (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D79.E1c",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E1: a1 = -uv/k = sqrt(beta/alpha) at the fixed point.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P1  residual a1 - sqrt\\(beta/alpha\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D79.E1d",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E1: Sk/eps = sqrt(beta/alpha)/beta* at the fixed point.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P1  residual Sk/eps - sqrt\\(beta/alpha\\)/beta\\* = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D79.E1e",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E1: P/eps = beta/(alpha beta*) at the fixed point.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P1  residual P/eps - beta/\\(alpha beta\\*\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D79.E1f",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E1: closed-form relaxation w = w_inf coth(sqrt(alpha beta) S t + c) solves the omega equation.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P1  closed-form relaxation, coth branch: ODE residual = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D79.E1g",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E1: closed-form relaxation w = w_inf tanh(sqrt(alpha beta) S t + c) solves the omega equation.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P1  closed-form relaxation, tanh branch: ODE residual = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D79.E2",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "E2: P/eps = a1 Sk/eps holds in the theory source (primary window) to rounding; a consistency check of the source, not of the model.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P2  W_mean .* rel diff (?P<v>{NUM})",
+     "count": 1,
+     "max": 0.002
+    }
+   ]
+  },
+  {
+   "id": "D79.E3a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E3: isotropic decay, w = 1/(beta t) solves dw/dt = -beta w^2.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P3  decay: residual dw/dt \\+ beta w\\^2 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D79.E3b",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E3: isotropic decay, k = t^(-beta*/beta) solves dk/dt = -beta* k w, so n = beta*/beta.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P3  decay: residual dk/dt \\+ beta\\* k w = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D79.E4a",
+   "kind": "conditional",
+   "proof": "symbolic",
+   "statement": "E4: u^2 L^3 invariant with self-similar decay and eps ~ u^3/L gives n = 6/5 (algebra; premises are A79.4).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P4  Saffman \\(m 3\\): n = 6/5 ; residual n - 6/5 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ],
+   "under": [
+    "D79.A79.4"
+   ]
+  },
+  {
+   "id": "D79.E4b",
+   "kind": "conditional",
+   "proof": "symbolic",
+   "statement": "E4: u^2 L^5 invariant with the same premises gives n = 10/7.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P4  Loitsyansky \\(m 5\\): n = 10/7 ; residual n - 10/7 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ],
+   "under": [
+    "D79.A79.4"
+   ]
+  },
+  {
+   "id": "D79.E5a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E5: the log solution k = 1/sqrt(beta*), w = 1/(sqrt(beta*) kappa y) has constant stress nu_t S = 1.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P5  constant stress: residual nu_t S - 1 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D79.E5b",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E5: the log solution satisfies the k equation for any sigma*.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P5  k equation residual = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D79.E5c",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E5: it satisfies the omega equation iff kappa^2 = (beta/beta* - alpha) sqrt(beta*)/sigma.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P5  residual kappa\\^2 - \\(beta/beta\\* - alpha\\) sqrt\\(beta\\*\\)/sigma = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D79.E6a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E6: w = 6 nu/(beta y^2) solves nu w'' = beta w^2 exactly.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P6  residual nu w'' - beta w\\^2 for w = 6 nu/\\(beta y\\^2\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D79.E6b",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E6: k ~ y^m near the wall with m(m-1) = 6 beta*/beta = 6n.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P6  same residual with beta\\* = beta m\\(m-1\\)/6 substituted = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D79.E6c",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "E6: with n = 6/5, -uv ~ y^5.23 (R7 met).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "P6  Saffman: m = \\S+, -uv ~ y\\^\\(m\\+2\\) = y\\^(?P<v>{NUM})",
+     "count": 1,
+     "min": 3
+    }
+   ]
+  },
+  {
+   "id": "D79.E7",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "E7: the skeleton gives a1 = sqrt(beta/alpha) in uniform shear and sqrt(beta*) in the log layer; equal only if P/eps = 1 in uniform shear."
+  },
+  {
+   "id": "D79.A79.1",
+   "kind": "assumption",
+   "statement": "A79.1: the k-omega (1988) skeleton (Boussinesq, nu_t = k/omega, modelled omega equation, no limiter, no cross-diffusion) is the chosen structure."
+  },
+  {
+   "id": "D79.A79.2",
+   "kind": "assumption",
+   "statement": "A79.2: the model's uniform-shear fixed point stands for the EDQNM state averaged over St 8-14 (a non-stationary window)."
+  },
+  {
+   "id": "D79.A79.3",
+   "kind": "assumption",
+   "statement": "A79.3: the owner-sandbox EDQNM closure (lam from LRA K_o 1.72) gives the true a1 and Sk/eps of uniform shear; it failed its self-check 3, convergence was not run, it is box-limited and starts from the DNS St 0 state."
+  },
+  {
+   "id": "D79.A79.4",
+   "kind": "assumption",
+   "statement": "A79.4: self-similar decay with one length, eps ~ u^3/L, and a conserved Saffman or Loitsyansky integral."
+  },
+  {
+   "id": "D79.A79.5",
+   "kind": "assumption",
+   "statement": "A79.5: one constant set holds in uniform shear, decay, the log layer and at the wall."
+  },
+  {
+   "id": "D79.A79.6",
+   "kind": "assumption",
+   "statement": "A79.6: free-stream values of k and omega are inputs (R3/R9 risk)."
+  },
+  {
+   "id": "D79.Kin",
+   "kind": "assumption",
+   "statement": "Measured inputs: kappa 0.384 and B_req 4.27 (Lee & Moser 2015, arXiv:1410.7809 section 3.1); sigma* 0.5 chosen."
+  },
+  {
+   "id": "D79.K1a",
+   "kind": "conditional",
+   "proof": "numeric",
+   "statement": "K1: all eight frozen window x invariant constant sets are admissible (positive constants, real log layer, stable fixed point, R7).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "K1  all 8 window x invariant sets admissible: (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ],
+   "under": [
+    "D79.A79.2",
+    "D79.A79.3",
+    "D79.A79.4",
+    "D79.Kin"
+   ]
+  },
+  {
+   "id": "D79.K1b",
+   "kind": "conditional",
+   "proof": "numeric",
+   "statement": "K1: primary set (W_mean x Saffman): beta* = 0.06824.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "K1  beta\\*      primary (?P<v>{NUM})",
+     "count": 1,
+     "equals": 0.06824,
+     "tol": 1e-05
+    }
+   ],
+   "under": [
+    "D79.A79.2",
+    "D79.A79.3"
+   ]
+  },
+  {
+   "id": "D79.K1c",
+   "kind": "conditional",
+   "proof": "numeric",
+   "statement": "K1: primary set: sigma = 0.4648 at kappa 0.384.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d79_canonical_constants.log",
+     "match": "K1  sigma      primary (?P<v>{NUM})",
+     "count": 1,
+     "equals": 0.46483,
+     "tol": 0.0001
+    }
+   ],
+   "under": [
+    "D79.A79.2",
+    "D79.A79.3",
+    "D79.A79.4",
+    "D79.Kin"
+   ]
+  },
+  {
+   "id": "D79.P79a",
+   "kind": "prediction",
+   "statement": "P79a (K2, after the judge): |B(W_mean, Saffman) - 4.27| <= 0.3 from the frozen inner-layer quadrature. Pass band on |B - B_req|: max 0.3.",
+   "frozen_at": "f9f81105a78994a02b9b0e1b01dfa54888b4c395",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "B(W_mean, Saffman) lies outside 4.27 ± 0.3",
+   "pass": {
+    "max": 0.3
+   },
+   "outcome": "untested"
+  },
+  {
+   "id": "D79.P79b",
+   "kind": "prediction",
+   "statement": "P79b (K2): range (max - min) of B over the four windows at Saffman <= 0.3.",
+   "frozen_at": "f9f81105a78994a02b9b0e1b01dfa54888b4c395",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "the range (max − min) of B over the four windows at Saffman exceeds 0.3",
+   "pass": {
+    "max": 0.3
+   },
+   "outcome": "untested"
+  },
+  {
+   "id": "D79.P79c",
+   "kind": "prediction",
+   "statement": "P79c (K2): range of B over the two invariants at W_mean <= 0.3.",
+   "frozen_at": "f9f81105a78994a02b9b0e1b01dfa54888b4c395",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "or the range over the two invariants at\n  W_mean exceeds 0.3",
+   "pass": {
+    "max": 0.3
+   },
+   "outcome": "untested"
+  }
+ ]
+}

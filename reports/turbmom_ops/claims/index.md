@@ -19,6 +19,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D76](D76.json) | partial: missing NEGATIVE (rev 2): rule and P76 withdrawn; E2b, E1c and E1' are paper proofs; judge report 1 UNSOUND on rev 1 | 0 | 11 | 0 | 3 | 5 | 3 | 0 / 0 / 1 |
 | [D77](D77.json) | partial: missing rev 1: E5c, E9, Rp, Rq, Rc, R1e, R1f are paper proofs; P7, K2, A3 not attempted; s, the 0.5 centre level and min() not examined; judge report 1 SOUND WITH LIMITS on the original | 0 | 11 | 7 | 7 | 5 | 5 | 0 / 0 / 0 |
 | [D78](D78.json) | partial: missing E-a, E-c, E-e and E-g are paper arguments; the jet and wake extension of E-h is a numerical witness with a paper scaling; M5 on M1-M4 not evaluated. Not claimed: that marginal stability cannot set kappa or B; Malkus's 1956 construction; Sen & Veeravalli's anisotropic operator; the round jet, pipe, Couette flow, boundary layer; novelty over Reynolds & Tiederman, Lessen or classical energy theory. Judge DERIVATION: SOUND WITH LIMITS (judge/D78_derivation.md); revision 1 applies its fixes | 0 | 7 | 5 | 0 | 5 | 1 | 0 / 0 / 0 |
+| [D79](D79.json) | partial: missing E7 is a paper proof; P79a-c untested (K2 waits for the judge); no judge report yet | 0 | 16 | 5 | 1 | 7 | 0 | 0 / 0 / 3 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -214,6 +215,43 @@ lemmas. Read the `paper` column and the coverage column first.
 | D78.Menergy | conditional | numeric | no | Energy marginality of the channel families (W1 with A 20-30, W2') is reached at kappa_E 0.76-1.06, set by outer (W1) or buffer-scale (W2') streaks; below Re_tau 550 it drifts, from 550 to 2000 it changes by under 0.5%. |
 | D78.Mfree | conditional | numeric | no | No planar parallel free layer (plane jet, plane wake, mixing layer) has an energy-neutral state: mu1 grows as beta -> 0 with local exponent tending to 1/2 (jet, wake; numerical witness) and 1 (mixing layer); the round jet was not evaluated. |
 | D78.OB | observation |  | yes | Measured B from the committed channel DNS (mean of U+ - ln(y+)/kappa over y+ 100 to 0.15 Re_tau): 4.2 at kappa 0.38 to 5.2-5.3 at kappa 0.41 (Re_tau 2003, 4179). |
+
+## D79
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D79.E1a | exact | symbolic | yes | E1: the omega equation of uniform shear has the fixed point w_inf = S sqrt(alpha/beta). |
+| D79.E1b | exact | symbolic | yes | E1: the fixed point is linearly stable with rate -2 S sqrt(alpha beta). |
+| D79.E1c | exact | symbolic | yes | E1: a1 = -uv/k = sqrt(beta/alpha) at the fixed point. |
+| D79.E1d | exact | symbolic | yes | E1: Sk/eps = sqrt(beta/alpha)/beta* at the fixed point. |
+| D79.E1e | exact | symbolic | yes | E1: P/eps = beta/(alpha beta*) at the fixed point. |
+| D79.E1f | exact | symbolic | yes | E1: closed-form relaxation w = w_inf coth(sqrt(alpha beta) S t + c) solves the omega equation. |
+| D79.E1g | exact | symbolic | yes | E1: closed-form relaxation w = w_inf tanh(sqrt(alpha beta) S t + c) solves the omega equation. |
+| D79.E2 | exact | numeric | no | E2: P/eps = a1 Sk/eps holds in the theory source (primary window) to rounding; a consistency check of the source, not of the model. |
+| D79.E3a | exact | symbolic | yes | E3: isotropic decay, w = 1/(beta t) solves dw/dt = -beta w^2. |
+| D79.E3b | exact | symbolic | yes | E3: isotropic decay, k = t^(-beta*/beta) solves dk/dt = -beta* k w, so n = beta*/beta. |
+| D79.E4a | conditional | symbolic | yes | E4: u^2 L^3 invariant with self-similar decay and eps ~ u^3/L gives n = 6/5 (algebra; premises are A79.4). |
+| D79.E4b | conditional | symbolic | yes | E4: u^2 L^5 invariant with the same premises gives n = 10/7. |
+| D79.E5a | exact | symbolic | yes | E5: the log solution k = 1/sqrt(beta*), w = 1/(sqrt(beta*) kappa y) has constant stress nu_t S = 1. |
+| D79.E5b | exact | symbolic | yes | E5: the log solution satisfies the k equation for any sigma*. |
+| D79.E5c | exact | symbolic | yes | E5: it satisfies the omega equation iff kappa^2 = (beta/beta* - alpha) sqrt(beta*)/sigma. |
+| D79.E6a | exact | symbolic | yes | E6: w = 6 nu/(beta y^2) solves nu w'' = beta w^2 exactly. |
+| D79.E6b | exact | symbolic | yes | E6: k ~ y^m near the wall with m(m-1) = 6 beta*/beta = 6n. |
+| D79.E6c | exact | numeric | no | E6: with n = 6/5, -uv ~ y^5.23 (R7 met). |
+| D79.E7 | exact | paper | no | E7: the skeleton gives a1 = sqrt(beta/alpha) in uniform shear and sqrt(beta*) in the log layer; equal only if P/eps = 1 in uniform shear. |
+| D79.A79.1 | assumption |  | no | A79.1: the k-omega (1988) skeleton (Boussinesq, nu_t = k/omega, modelled omega equation, no limiter, no cross-diffusion) is the chosen structure. |
+| D79.A79.2 | assumption |  | no | A79.2: the model's uniform-shear fixed point stands for the EDQNM state averaged over St 8-14 (a non-stationary window). |
+| D79.A79.3 | assumption |  | no | A79.3: the owner-sandbox EDQNM closure (lam from LRA K_o 1.72) gives the true a1 and Sk/eps of uniform shear; it failed its self-check 3, convergence was not run, it is box-limited and starts from the DNS St 0 state. |
+| D79.A79.4 | assumption |  | no | A79.4: self-similar decay with one length, eps ~ u^3/L, and a conserved Saffman or Loitsyansky integral. |
+| D79.A79.5 | assumption |  | no | A79.5: one constant set holds in uniform shear, decay, the log layer and at the wall. |
+| D79.A79.6 | assumption |  | no | A79.6: free-stream values of k and omega are inputs (R3/R9 risk). |
+| D79.Kin | assumption |  | no | Measured inputs: kappa 0.384 and B_req 4.27 (Lee & Moser 2015, arXiv:1410.7809 section 3.1); sigma* 0.5 chosen. |
+| D79.K1a | conditional | numeric | no | K1: all eight frozen window x invariant constant sets are admissible (positive constants, real log layer, stable fixed point, R7). |
+| D79.K1b | conditional | numeric | no | K1: primary set (W_mean x Saffman): beta* = 0.06824. |
+| D79.K1c | conditional | numeric | no | K1: primary set: sigma = 0.4648 at kappa 0.384. |
+| D79.P79a | prediction | untested | no | P79a (K2, after the judge): /B(W_mean, Saffman) - 4.27/ <= 0.3 from the frozen inner-layer quadrature. Pass band on /B - B_req/: max 0.3. |
+| D79.P79b | prediction | untested | no | P79b (K2): range (max - min) of B over the four windows at Saffman <= 0.3. |
+| D79.P79c | prediction | untested | no | P79c (K2): range of B over the two invariants at W_mean <= 0.3. |
 
 ## wake_proof
 

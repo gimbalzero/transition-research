@@ -1,0 +1,102 @@
+{
+ "label": "D79 canonical-limit k-omega (DRAFT, paper only)",
+ "note": "Draft registry for D79 (reports/turbmom_derivations.md). Kept in constants/drafts/ because the rule has no code path yet, so tools/constants.py --check cannot trace it; it moves to constants/ with a path trace when the constants go behind an option. Counts: fitted 0, measured 3 (kappa and two inherited initial-state numbers), chosen 5 that set values (a1, Sk/eps, invariant, identification, sigma*) plus the skeleton. Exact maps (beta/alpha, beta*, beta, alpha, sigma) inherit the classes of their inputs. Nothing is labelled derived (goal.md (a)). Primary set: W_mean x Saffman.",
+ "entries": [
+  {
+   "name": "kappa",
+   "value": 0.384,
+   "class": "measured",
+   "source": "Lee & Moser 2015, J. Fluid Mech. 774 (doi:10.1017/jfm.2015.268; arXiv:1410.7809 sec. 3.1), fit of LM5200 over y+ 350 to y/delta 0.16; committed in D79 sec. 0 at f9f8110 before any constant was computed"
+  },
+  {
+   "name": "a1 of uniform shear (theory state)",
+   "value": 0.3156,
+   "class": "chosen",
+   "source": "2|b12| of the EDQNM model column, fp31_edqnm_score_N48_kp6.log, mean St 8-14 (window chosen). Not derived: goal.md (a) fails (value visible at 4247ccf before the condition), the run failed self-check 3, convergence not run, non-stationary, box-limited. Taking it from DNS would be a fit and is not done"
+  },
+  {
+   "name": "Sk/eps of uniform shear (theory state)",
+   "value": 4.6246,
+   "class": "chosen",
+   "source": "half Sq2/eps of the same column and window; same standing as a1"
+  },
+  {
+   "name": "Sq2/eps at St 0 (theory run initial state)",
+   "value": 4.73,
+   "class": "measured",
+   "source": "inherited: the EDQNM run starts from the Rogers & Moin C128U St 0 row (EDQNM_SHEAR_FREEZE.md); the window state is not shown independent of it"
+  },
+  {
+   "name": "Re_lambda at St 0 (theory run initial state)",
+   "value": 29.8,
+   "class": "measured",
+   "source": "inherited, as above"
+  },
+  {
+   "name": "decay exponent n = beta*/beta",
+   "value": 1.2,
+   "class": "exact",
+   "source": "n = 2m/(m+2) with m = 3 (Saffman), D79 E4, exact given A79.4; the choice of invariant is the chosen entry below"
+  },
+  {
+   "name": "invariant: Saffman (Loitsyansky evaluated; both in the kill rule)",
+   "value": null,
+   "class": "chosen",
+   "source": "D79 sec. 0; no condition examined selects one"
+  },
+  {
+   "name": "identification of the model's uniform-shear fixed point with the theory window (A79.2)",
+   "value": null,
+   "class": "chosen",
+   "source": "D79 sec. 0 and A79.2"
+  },
+  {
+   "name": "sigma*",
+   "value": 0.5,
+   "class": "chosen",
+   "source": "Wilcox 1988 value kept; no condition in D79 fixes it"
+  },
+  {
+   "name": "skeleton (k-omega 1988 form, Boussinesq, no limiter, no cross-diffusion)",
+   "value": null,
+   "class": "chosen",
+   "source": "A79.1"
+  },
+  {
+   "name": "wall coefficient 6 in omega = 6 nu/(beta y^2)",
+   "value": 6,
+   "class": "exact",
+   "source": "D79 E6, smooth-wall asymptote of the model"
+  },
+  {
+   "name": "beta/alpha",
+   "value": 0.0996,
+   "class": "exact",
+   "source": "exact map a1^2 of the registered inputs (E1); carries their classes, not counted separately"
+  },
+  {
+   "name": "beta*",
+   "value": 0.06824,
+   "class": "exact",
+   "source": "exact map a1/(Sk/eps) (E1); not counted separately"
+  },
+  {
+   "name": "beta",
+   "value": 0.05687,
+   "class": "exact",
+   "source": "exact map beta*/n (E3); not counted separately"
+  },
+  {
+   "name": "alpha",
+   "value": 0.571,
+   "class": "exact",
+   "source": "exact map beta/(beta/alpha); not counted separately"
+  },
+  {
+   "name": "sigma",
+   "value": 0.4648,
+   "class": "exact",
+   "source": "exact map (beta/beta* - alpha) sqrt(beta*)/kappa^2 (E5); not counted separately"
+  }
+ ]
+}
