@@ -9892,3 +9892,44 @@ only). cleanslate ASSUMPTIONS.md line 841 repeats t12's Case B F1/F2 (already co
   quantified (judge finding 5).
 - **Two-dataset u_match (implementation note, disclosed).** Where both ZPG datasets cover the Re_τ, u_match is the
   larger of the two datasets' bracketing differences. §11 defines it per dataset only.
+
+### 12. Phase B outcome (run as frozen at 6d59ee18 and 2866ec32; `validation/turbmom_d73_phaseB.py`, `.log`; verify_logs OK)
+
+**Stations.**
+- x/Y −2.0 is UNRESOLVED. The column's U never reaches 0.99 Ũ_e there, so δ₉₉ is undefined. It was foreseeably out of
+  the set (§11.1).
+- The other four stations are resolved, with u_num(W) ≤ 0.65. All have β ≥ 1: 6.6, 12.0, 22.0 and 40.3.
+- They lie at Re_τ 288–393. The ZPG reference there comes from the DNS only (u_DL = 0), and every reference point is
+  monotone, so u_match is a bound.
+
+| x/Y | Q (U⁺) | b | margin \|Q\| − b | largest term | u_edge (±1% δ convention) | class |
+|---|---|---|---|---|---|---|
+| −4.0 | −2.14 | 1.01 | +1.13 | u_ref 0.31 | 0.09 | H1 |
+| −3.5 | −4.03 | 1.25 | +2.77 | u_ref 0.43 | 0.12 | H1 |
+| −3.0 | −7.19 | 1.43 | +5.75 | u_ref 0.56 | 0.15 | H1 |
+| −2.5 | −13.39 | 2.25 | +11.14 | u_stat 0.86 | 0.19 | H1 |
+
+**VERDICT (frozen rule): H1 HOLDS, 4 of 4.** On held-out Case B, the Principle's middle/outer frozen-stress ΔU lies
+below the Re_τ-matched ZPG reference by more than b at every resolved station. This is ledger #93's H1, an outer
+length too long (R1) or frozen stress the wrong outer reference (R4); the two stay unseparated.
+
+**Reading, within the judge's MAY NOT list:**
+- **Station selection was not blind** (the layout had been seen). Q was blind.
+- **The edge difference is not covered by b.** u_edge is a ±1% δ₉₉ convention, 0.09–0.19 here. The real edge-velocity
+  difference can move δ₉₉ by about 10% (judge report 4, finding 1). On a linear guess that is about 10 × u_edge, i.e.
+  0.9–1.9.
+  - At x/Y −4.0 that would be comparable to the margin of 1.13. The −4.0 classification is therefore the least secure.
+  - At −3.5, −3.0 and −2.5 the margins (2.8, 5.8, 11.1) exceed it.
+  - This scaling is not computed; it is a guess.
+- **No N0 occurs,** so the "not resolved" rule is not triggered.
+- **No magnitude claim.** Q grows with β here, but that is not a prediction and is not claimed.
+- **No W-sign inference.** W_P (reported) is −4.5, +1.0, +10.6 and +31.8.
+- **Case B only, one developing layer.** The u_ref term rests on a mismatched Re_θ basis (declared, not quantified).
+
+**Reported only.**
+- The D72 rule leaves Q unchanged at these stations: y_s shrinks with β, so its branch stays inside the inner region.
+- It raises W (W_72 is +13.4 to +41.1).
+- The inner raw ΔU_I of the Principle is +3.0 to +5.8. The rule brings it to +0.6 to +4.1.
+
+**Ledger #93:** H1 supported on Case B (sign class, assumption test, one layer). R1 and R4 remain unseparated. R4
+needs a march (D73b).

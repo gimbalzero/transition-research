@@ -1,0 +1,15 @@
+D73 Phase B, Coleman Case B (frozen §10/§11/§11.1). Q, b and terms in U+ units.
+ZPG reference: Phase A's pooled DNS/LES set, (dU_M + dU_O) of the Principle, matched on Re_tau.
+  x/Y -4.0016 delta99 0.3379 Re_tau    393 Re_theta   2042 beta   6.56 | (M+O)_P -2.342 ref -0.197 (DNS; monotone yes; Re_theta-covered True) | Q -2.144 b 1.012 margin +1.133 | u_num_Q 0.133 u_num_ref 0.111 u_match 0.149 u_DL 0.000 u_ref 0.312 u_stat 0.221 u_edge 0.086 | u_num(W) 0.34 | H1
+      reported only: W_P -4.48 W_72 +13.36 | inner dU (raw, not an excess) I_P +3.017 I_72 +0.575 | D72 rule Q -2.144
+  x/Y -3.5005 delta99 0.3875 Re_tau    367 Re_theta   2465 beta  11.96 | (M+O)_P -4.192 ref -0.165 (DNS; monotone yes; Re_theta-covered True) | Q -4.027 b 1.254 margin +2.773 | u_num_Q 0.212 u_num_ref 0.111 u_match 0.149 u_DL 0.000 u_ref 0.431 u_stat 0.234 u_edge 0.116 | u_num(W) 0.25 | H1
+      reported only: W_P +1.01 W_72 +19.40 | inner dU (raw, not an excess) I_P +4.021 I_72 +1.303 | D72 rule Q -4.027
+  x/Y -2.9995 delta99 0.4586 Re_tau    331 Re_theta   2978 beta  22.04 | (M+O)_P -7.294 ref -0.107 (DNS; monotone yes; Re_theta-covered True) | Q -7.187 b 1.433 margin +5.754 | u_num_Q 0.082 u_num_ref 0.075 u_match 0.205 u_DL 0.000 u_ref 0.558 u_stat 0.359 u_edge 0.154 | u_num(W) 0.65 | H1
+      reported only: W_P +10.55 W_72 +25.48 | inner dU (raw, not an excess) I_P +5.200 I_72 +2.699 | D72 rule Q -7.187
+  x/Y -2.4984 delta99 0.5705 Re_tau    288 Re_theta   3517 beta  40.28 | (M+O)_P -13.416 ref -0.026 (DNS; monotone yes; Re_theta-covered True) | Q -13.389 b 2.248 margin +11.141 | u_num_Q 0.238 u_num_ref 0.075 u_match 0.205 u_DL 0.000 u_ref 0.688 u_stat 0.856 u_edge 0.186 | u_num(W) 0.15 | H1
+      reported only: W_P +31.84 W_72 +41.09 | inner dU (raw, not an excess) I_P +5.778 I_72 +4.061 | D72 rule Q -13.389
+  x/Y -1.9974: UNRESOLVED (U never reaches 0.99 U~e)
+
+Resolved beta >= 1 set: 4 station(s)
+  classes: H1 4, N0 0, H2 0
+VERDICT: H1 HOLDS: the middle/outer Delta U excess recurs on Case B (R1 or R4 unseparated); no W-sign inference
