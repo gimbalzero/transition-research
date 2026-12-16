@@ -1,0 +1,46 @@
+D76: zero-constant APG outer factor class (paper only; no solver; no held-out data)
+
+Part 1: exact algebra
+E0  y*tau^p - H(y,Y-y) - y*(tau^p - 1 + y/Y) = 0
+E0  at tau_hat = 1 the difference is y^2/Y: 0
+E1  Phi_M(tau_max = tau_w) - 1 = 0
+E1  Phi_W(y_m = 0) - 1 = 0
+E1  Phi_W(Y = oo, no edge) = 1
+E1  H3(p' = 0) - H(y,Y-y) = 0
+E2  lim tau_w->0 Phi_M = 0
+E2  lim tau_w->0 (outer drop / drop at Phi = 1) = lim (tau_max/tau_w)^p = oo
+E2  Phi_W at y_m = delta99 = Y/c: (c - 1)/c; with c = 1.118: 0.1055
+E3  lim y/a->oo H(y, y + tau_w/p')/y = 1/2
+E3  H(y, y + tau_w/p')/y at y = a: 2/3
+E4  lim y->0 Phi*H(y,Y-y)/y = Phi
+E4  lim y->0 H(y, Phi*(Y-y))/y = 1
+E4  d/dy [H(y, Phi*(Y-y))/y] at y = 0: -1/(Phi*Y)
+E4  H(y, Phi*(Y-y)) at Phi = 1 minus H(y, Y-y): 0
+E4  b+ = oo (no edge): lim H(y, Phi*b)/y as b->oo = 1
+
+Part 2: SEEN screen on the committed high-Re log (data reading; not evidence for any law)
+ZPG reference (SJM + EOS, n = 14, Re_tau 1169-2479): l/d99 at eta .3/.5/.7 = 0.0752/0.0840/0.0837; range 0.0025/0.0025/0.0021
+branch: rising if x < 300 (beta history peak 3.22 at x 300 in the same log), falling otherwise
+R(eta) = l_APG/l_ZPG,ref; Phi_W = 1 - eta_pk/c (eta_pk: peak of -uv+, Reynolds part); Phi_M = pk^-p
+G(eta) = H(y, Phi_W (Y - y))/H(y, Y - y) at y/Y = eta/c: the edge-distance placement (E4)
+   x  branch  beta eta_pk    R.3    R.5    R.7  Phi_W  Phi_M    G.3    G.5    G.7  R.3-G  R.5-G  R.7-G
+  18  rising  2.13  0.069  1.025  1.089  1.007  0.938  0.891  0.983  0.971  0.961 +0.043 +0.117 +0.046
+  54  rising  2.68  0.159  0.912  0.899  0.933  0.858  0.765  0.958  0.931  0.906 -0.045 -0.032 +0.027
+  91  rising  2.91  0.200  0.841  0.802  0.848  0.821  0.693  0.945  0.911  0.880 -0.104 -0.109 -0.032
+ 124  rising  3.15  0.259  0.829  0.802  0.784  0.768  0.645  0.925  0.881  0.841 -0.096 -0.080 -0.058
+ 179  rising  3.15  0.298  0.827  0.752  0.729  0.734  0.593  0.911  0.860  0.815 -0.084 -0.109 -0.086
+ 243  rising  3.28  0.376  0.853  0.756  0.690  0.663  0.543  0.880  0.815  0.759 -0.028 -0.059 -0.069
+ 310 falling  3.19  0.378  0.822  0.754  0.705  0.662  0.516  0.879  0.814  0.757 -0.057 -0.060 -0.053
+ 386 falling  3.03  0.392  0.851  0.761  0.714  0.649  0.494  0.873  0.805  0.747 -0.022 -0.044 -0.033
+ 464 falling  2.87  0.391  0.964  0.746  0.748  0.650  0.482  0.874  0.806  0.748 +0.091 -0.060 -0.000
+ 519 falling  2.75  0.454  0.926  0.818  0.735  0.594  0.465  0.845  0.766  0.700 +0.081 +0.052 +0.034
+ 633 falling  2.29  0.427  0.968  0.798  0.809  0.618  0.487  0.858  0.783  0.721 +0.111 +0.015 +0.088
+ 693 falling  1.80  0.489  0.971  0.867  0.790  0.563  0.468  0.827  0.742  0.673 +0.143 +0.125 +0.117
+ 698 falling  1.75  0.491  0.967  0.874  0.792  0.560  0.468  0.826  0.740  0.671 +0.141 +0.134 +0.121
+within 0.10 of R at eta .3, .5 and .7, beta >= 2.5,  rising: 0 of 5  [Phi = 1 (the Principle)]
+within 0.10 of R at eta .3, .5 and .7, beta >= 2.5, falling: 0 of 4  [Phi = 1 (the Principle)]
+within 0.10 of R at eta .3, .5 and .7, beta >= 2.5,  rising: 4 of 5  [Phi_W on H (rejected by E4)]
+within 0.10 of R at eta .3, .5 and .7, beta >= 2.5, falling: 0 of 4  [Phi_W on H (rejected by E4)]
+within 0.10 of R at eta .3, .5 and .7, beta >= 2.5,  rising: 3 of 5  [Phi_W on b+ (the D76 member)]
+within 0.10 of R at eta .3, .5 and .7, beta >= 2.5, falling: 4 of 4  [Phi_W on b+ (the D76 member)]
+Phi_M (p = 0.639): R.5 - Phi_M > 0.10 at 9 of 9 stations with beta >= 2.5

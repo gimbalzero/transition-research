@@ -10372,3 +10372,269 @@ are now partly exposed).
 **The diagnosis track stops here** (coordinator decision). The next step is a rule, not a mechanism label: an outer
 length derived from the momentum balance under APG, with no fitted β function. It will be on paper only, after a
 prior-art BEFORE check.
+
+## D76 (2026-12-16). An APG outer length for the Principle with no fitted function of β: which factors built from the momentum-balance stress leave every parallel, free-shear and ZPG row unchanged, and does one meet the measured outer shortening? Paper first. Status: READY TO FREEZE (one member, Φ_W on the edge distance), for the judge (DERIVATION). Two other members are rejected by exact limits. Nothing has been run on held-out data. Helper session `claude/d76-apg-outer-length`.
+
+### 1. Question and literature
+
+**Question.** Under APG the Principle's outer length is too long (L4; D41 A28; D73 H1 on Coleman Case B). Ledger #94
+(local against history) is closed as not testable (D75 §7) and is not reopened here. The task is a rule: an outer
+length for the Principle that takes its pressure-gradient response from the mean momentum balance, with no fitted
+function of β and no new constant, and is aimed at the boundary-layer rows.
+
+**The Principle as coded** (`sigma.length`, the scorecard's `principle` closure): l = κD·min(d_w τ̂^p (r/r_w)^q,
+H(b−, b+) (r/r_b)^q), with H(a, b) = ab/(a + b) and D = 1 − exp(−d_w⁺√τ̂/A). In a boundary layer b− = y, b+ = Y − y
+and Y = c·δ₉₉; in a parallel flow b+ = ∞, so the second argument is d_w. Constants κ 0.401, A 25.2, p 0.639, q 0.352,
+c 1.118, all unchanged here. (The task's shorthand l = κ·H·τ^p·(r/R)^q·D puts τ^p on the harmonic. The code takes the
+minimum of the two arguments instead, and E0 below uses the code's form.)
+
+**Prior art** (BEFORE report `prior_art_reports/apg_outer_length_before.md` with the coordinator's note on Bi 2026):
+- **Mellor 1966** (N1): ν_e = min(κy√τ, K U_e δ*), K = 0.016, constants from ZPG, no β function. As a length this is
+  min(κy, K U_e δ*/√τ). D41 tested the Clauser form (A27) on Bobke: it is the closest in APG, but it drifts −20% with
+  Re in ZPG (Re_τ 360–1270).
+- **Bi 2026**: ℓ_m = λδ, constant across the wake region, with λ = λ₀ − (λ₀ − λ∞)f(G), G = δ(∂P/∂x)/τ_max,
+  λ₀ = κ/4, λ∞ = 0.074, and f = √G fitted. The response saturates: λ∞/λ₀ = 0.66.
+- **Wei & Knopp 2023** (abstract only): outer length δ_e − y_m, with y_m the position of the −uv maximum, for scaling
+  the mean momentum equation. This is not a closure.
+- No outer length built on the stress shape inside a wall-distance harmonic, without a fitted β function, was found
+  (N2 for that part).
+
+**What D76 adds** (for the prior-art AFTER check to rate):
+1. Over Mellor: no constant at all. The Principle's inner layer is kept exactly (E4). The factor is identically 1 in
+   ZPG and in every parallel row, so Mellor's ZPG Re-drift cannot enter.
+2. Over Bi: no fitted f(G) and no λ∞. The saturation comes from geometry: Φ_W ≥ 1 − 1/c (E2). The shortening grows
+   outward instead of being one λ across the layer. Also an exact negative: any power of τ_w/τ_max is excluded at
+   the separation limit in local equilibrium (E2). Bi avoids that only through the fitted λ∞.
+3. Wei and Knopp's δ_e − y_m is used as a length factor inside the Principle's harmonic, placed on the edge distance
+   by an exact inner-layer requirement (E4).
+
+### 2. Governing equations
+
+Thin-layer mean momentum in the outer region (viscous term kept in τ):
+
+    U ∂U/∂x + V ∂U/∂y = U_e dU_e/dx + ∂τ/∂y,    τ = ν ∂U/∂y − ⟨uv⟩,    ∂U/∂x + ∂V/∂y = 0.
+
+The march's balance stress τ_bal(y) is this equation integrated from the wall at the current iterate (the stress
+`sigma.march` already uses for ownership). At the wall, ∂τ/∂y = (1/ρ)dP/dx exactly (no slip). Write p′ = (1/ρ)dP/dx;
+the gradient is adverse when p′ > 0.
+
+**The class examined.** At a point owned by a wall, with an edge above it, the edge argument of the Principle is
+modified by a factor Φ built from τ_bal over the owned region. Φ = 1 whenever the owned region's |τ_bal| peaks at its
+own wall. Three members, written down from the momentum balance before any screen:
+- **Φ_M = (τ_w/τ_max)^p**, the peak-stress magnitude with the Principle's own exponent;
+- **Φ_W = 1 − y_m/Y**, where y_m is the height of the maximum of τ_bal in the owned region (Wei and Knopp's width
+  δ_e − y_m, made dimensionless with the Principle's Y);
+- **b_p = τ/p′** (adverse p′ only) as a third harmonic bound: the distance over which the pressure gradient alone
+  changes the stress by its own value.
+
+### 3. Exact consequences (no closure; `validation/turbmom_d76_outer_class.py`, `.log`, Part 1)
+
+**E0. Under APG the Principle's BL length is the edge harmonic.**
+- The identity y τ̂^p − H(y, Y − y) = y(τ̂^p − 1 + y/Y) holds (residual 0).
+- So wherever τ̂ ≥ (1 − y/Y)^{1/p}, in particular wherever τ̂ ≥ 1, the minimum is the edge argument.
+- In an APG layer τ̂ > 1 from the wall up to the outer layer. There l = κD·y(1 − y/Y): one fixed parabola in y/Y
+  for every β. That is the A28 class D41 found long in APG.
+- Consequence: any APG correction to the outer length acts through the edge argument, and it also acts near the
+  wall unless it is placed so that it does not (E4).
+
+**E1. Identity rows.**
+- Φ_M = 1 when τ_max = τ_w; Φ_W = 1 when y_m = 0; H(y, Y − y, b_p) = H(y, Y − y) when p′ = 0 (residuals 0).
+- **Parallel rows** (channel, pipe, open channel, Couette; Couette–Poiseuille KKH): there is no edge, b+ = ∞, and
+  H(y, Φ·∞) = y for every Φ (E4, last line). All 23 parallel rows and the 6 KKH rows are bit-identical for Φ_M and
+  Φ_W, whatever τ_bal does.
+- **Free-shear rows** (jets, wake, mixing layers): no point is owned by a wall, so Φ is not defined there and is 1 by
+  the rule's wording. They are bit-identical.
+- **ZPG rows**: identical if and only if the march's τ_bal peaks at the wall node. In exact arithmetic τ decreases
+  from the wall in ZPG (∂τ/∂y = 0 at the wall and the deceleration term is negative above it). A round-off excursion
+  in the discrete τ_bal (D72 saw measured τ⁺ − 1 ≤ 1.65e-5) would put y_m a few nodes off the wall and change l by at
+  most about y_m/(ΦY). The reservation must show the 9 ZPG rows bit-identical or disclose the change; this entry
+  does not.
+- **Wall jet**: identical if τ_bal peaks at the wall in its owned region. This is expected in a decelerating inner
+  layer but not shown; owed in the reservation.
+- b_p with |p′| (no sign gate) is not identical in the channel, where τ/|p′| = h − y. With a gate on adverse p′ it
+  is identical on every parallel row, since τ̂ falls away from every wall there.
+
+**E2. Separation limit** (τ_w → 0 at a fixed outer stress field).
+- lim Φ_M = 0. In local equilibrium S = √τ/l, so the outer velocity drop across a fixed band scales as 1/Φ_M =
+  (τ_max/τ_w)^p, which goes to ∞.
+- A separating layer has a finite outer stress (Coleman, Kitsios β 39) and a drop of at most U_e. **Φ_M is
+  excluded** in local equilibrium for every exponent s > 0 in place of p, not only for p.
+- Φ_W is bounded: y_m < δ₉₉ = Y/c gives **1 − 1/c = 0.1055 < Φ_W ≤ 1**. Its separation limit is finite.
+
+**E3. Near-wall limit of b_p.**
+- Near the wall τ = τ_w + p′y + O(y³), so b_p = y + τ_w/p′, and H(y, y + τ_w/p′)/y → 1/2 for y ≫ τ_w/p′ (it is 2/3 at
+  y = τ_w/p′).
+- The log-layer length is halved for y⁺ ≫ 1/p′⁺. That contradicts L1. D72 also found the measured APG inner length
+  longer than the Principle's, not shorter. **b_p is excluded.**
+
+**E4. Placement of Φ.**
+- Φ·H(y, Y − y)/y → Φ as y → 0. Under APG, E0 makes this the inner-layer length too, so a factor on the whole
+  harmonic rescales κ to κΦ_W (0.26 at y_m = 0.4δ). **That placement is excluded by L1.**
+- Placed on the edge distance alone, H(y, Φ(Y − y))/y → 1 as y → 0, with slope −1/(ΦY). The log layer is untouched
+  to first order, and the factor acts increasingly outward.
+- At Φ = 1 the placed form equals H(y, Y − y) (residual 0). For b+ = ∞ it equals y.
+
+**Galilean, frame and dimensional checks (R1–R3).** τ_bal, y_m, Y and d_w are differences and distances. y_m is
+taken along the owning wall's normal, as d_w is. There is no new scale. **R5:** unchanged. **R6:** l ≥ 0 since
+Φ_W > 0. **R7:** D and the near-wall form are unchanged (E4).
+
+### 4. The rule (one member survives E2–E4)
+
+    l = κD · min( d_w τ̂^p (r/r_w)^q ,  H(b−, Φ_W·b+) (r/r_b)^q ),     Φ_W = 1 − y_m/Y,
+
+- y_m is the height above the owning wall of the maximum of τ_bal over the owned region (from the wall to the edge).
+  If the maximum is at the wall node, Φ_W = 1.
+- At points with no owning wall, Φ_W = 1.
+- Everything else is the Principle unchanged.
+
+**Calibrated constants: none new.** κ, A, p and c keep their designated calibrations (channel, pipe, ZPG Re_θ 2001).
+Φ_W has no constant.
+
+**Geometric or dynamic (requirements.md, line 57; the judge decides).**
+- The form is a ratio of distances. Its input y_m is the location of the momentum-balance stress maximum, which
+  moves with the pressure gradient and the upstream deceleration at a fixed δ₉₉.
+- D41's excluded class A28 is "l/δ₉₉ = f(η)", one function of height with per-height constants from ZPG, which
+  cannot vary at a fixed η. The D76 length at fixed η varies with τ_bal through y_m.
+- So it is a geometric form fed by a dynamic quantity. I argue it lies outside A28 and D40's λ_E scaling. Y itself is
+  still the velocity-defined cδ₉₉, as in every Principle row.
+
+### 5. Closure assumptions (proposed ledger rows #95–#97)
+
+| # | Statement | Physics | Where it should fail |
+|---|---|---|---|
+| A76.1 (#95) | The outer eddies' room toward the edge contracts in proportion to the share of the layer over which the stress decays from its peak to zero: b+ → (1 − y_m/Y)(Y − y) | the eddies that carry the outer stress live above the stress peak (Wei & Knopp's δ_e − y_m); in ZPG that is the whole layer | where the stress peak is not the outer eddies' origin: an inner-layer peak at mild APG (y_m⁺ of order 10–100, Φ_W ≈ 1, harmless); a lagging outer peak after β has fallen (A76.2) |
+| A76.2 (#96) | Locality: the length responds to the current τ_bal through y_m only; history enters only as far as y_m carries it | the Principle's local-equilibrium premise | relaxing β with the outer peak still far out (Rkein x ≥ 633 in the screen: Φ_W too short by 0.12–0.14) |
+| A76.3 (#97) | The Principle's ZPG outer error is β-independent, so the factor needed on its edge argument equals the measured ratio R(η) = ℓ_APG(η)/ℓ_ZPG(η) at matched η and Re | the ZPG excess (D41: R61's parabola 1.11/1.27/1.20 long at η .3/.5/.7) is absorbed by c in C_f | strong APG, where δ₉₉ is ill-posed (Kitsios β 39; Coleman Case B −2.0) |
+
+The placement (b+ rather than H) is not an assumption: E4 forces it among the two single-factor placements, given L1.
+The choice of b+ over other ways of making a factor vanish at the wall (for example a factor on y/Y alone) is a
+modelling choice, declared.
+
+### 6. SEEN screen (not evidence; data reading of a committed log; script Part 2)
+
+**What was screened.**
+- The 13 Rkein & Laval stations in `turbmom_highre_wall_targets.log` (seen by D41, D65–D75), against the pooled
+  SJM + EOS ZPG reference (14 profiles, Re_τ 1169–2479; spread ≤ 0.0025 in l/δ, 3%).
+- R(η) is the measured ratio. The screened factor is G(η) = H(y, Φ_W(Y − y))/H(y, Y − y) at y/Y = η/c, with y_m taken
+  as the −uv⁺ peak in the log (the Reynolds part, not τ_bal).
+
+**Counts at β ≥ 2.5** (|R − model| ≤ 0.10 at η 0.3, 0.5 and 0.7):
+
+| Model | rising (x < 300) | falling |
+|---|---|---|
+| Principle (Φ = 1) | 0 of 5 | 0 of 4 |
+| Φ_W on H (excluded by E4) | 4 of 5 | 0 of 4 |
+| **Φ_W on b+ (D76)** | **3 of 5** (misses −0.104/−0.109 at x 91, −0.109 at x 179) | **4 of 4** |
+
+- Φ_M: R(0.5) − Φ_M > 0.10 at 9 of 9 (too short by 0.11–0.35), independent of E2.
+- At β < 2.5 the D76 form is too short by 0.12–0.14 at x 693 and 698 (falling) and long by 0.12 at x 18 (the first
+  station; R > 1 there).
+
+**Order of work (disclosed).**
+- The log's l/δ, η_pk and β columns were read at the start of this session, before the class was written. The class
+  (§2) was written before any member was computed.
+- Φ_W on H was screened first. E4 was then derived, and the b+ placement was screened after it.
+- A power s ≈ 1/4 of τ_w/τ_max was noticed to fit the screen by eye. It is not proposed: it is a fitted exponent, and
+  E2 excludes every power anyway.
+
+### 7. Blind prediction P76 (frozen in this entry; held-out data never opened by this project)
+
+**Held-out set.**
+- T. R. Gungor, Maciel & A. G. Gungor **DNS22** (JFM 948 A5; arXiv:2112.02980) and **DNS23** (JFM 997 A75;
+  arXiv:2402.13067), from the database at https://yvanmaciel.gmc.ulaval.ca/databases/ (mirror
+  http://web.itu.edu.tr/gungoray/databases/).
+- Stations: every documented station with C_f > 0 and β_RC ≥ 1 whose column reaches 0.99 U_inviscid (δ defined).
+  ℓ must be defined (S > 0) at η 0.3, 0.5 and 0.7.
+- **DNS16 is excluded:** there is no open paper, its forcing is unverified, and S8 has C_f < 0.
+
+**Why these stations are held out.**
+- No profile file of these databases has been downloaded or committed (no `data/` directory).
+- No ℓ, y_m or R has been computed on them.
+
+**Declared exposure (D75 §7).**
+- A research agent for D75 read the documentation PDF: the tables of H, C_f, Re_τ, Re_θ and β per station, and the
+  outer-scaled figures of U and the Reynolds stresses at the stations. Those figures show the stress-peak position
+  roughly, which is an input of Φ_W.
+- That report was not committed. This session has not read the PDF.
+- The figures do not show ℓ = √(−uv)/S. Whether that exposure disqualifies the test is for the judge.
+- **Coleman Case B is not used:** D73's Q sign there already depends on l_P against the measured ℓ. Rkein, Bobke and
+  Kitsios are SEEN.
+
+**Quantities** (a frozen script, to be written by the reservation, reusing `turbmom_highre_wall_targets.py`'s
+estimator: quadratic fits, window w = 0.05):
+- ℓ(η) = √(−uv)/(dU/dy) at η = y/δ = 0.3, 0.5 and 0.7, with δ and U_e as the database defines them
+  (0.99 U_inviscid).
+- R(η) = ℓ(η)/ℓ_ZPG(η). ℓ_ZPG comes from Schlatter & Örlü (`data/bl_dns`) with the same estimator, linearly
+  interpolated in Re_τ (nearest end outside the range).
+- y_m is the height of the maximum of the total stress τ⁺ = dU⁺/dy⁺ − uv⁺ over 0 < y ≤ δ. Then Φ_W = 1 − y_m/(cδ),
+  and G(η) = H(z, Φ_W(1 − z))/H(z, 1 − z) with z = η/c.
+
+**Prediction.**
+- **P76a (the rule).** |R(η) − G(η)| ≤ 0.12 + u_num at all three heights, at ≥ 70% of the qualifying stations.
+- **P76b (discrimination, the lesson of Result 97).** The unchanged Principle (G ≡ 1) fails the same criterion at
+  ≥ 50% of the qualifying stations.
+  - If P76b fails, the test cannot discriminate and gives **NO VERDICT**, whatever P76a gives.
+- **P76c (the expected failure, A76.2; reported, not part of the verdict).** At stations whose β_ZS has fallen by
+  ≥ 30% from its upstream maximum, G is too short: R − G > 0 at η 0.5 at most of them.
+
+**Falsifying outcome.**
+- The rule fails if P76b holds and P76a does not. Any qualifying-station count below 4 gives NO VERDICT.
+
+**Three uncertainties, separately.**
+- **Prediction:**
+  - y_m to ±0.01δ (grid, and total stress against Reynolds stress) and δ to ±5% (the database convention against
+    δ₉₉): this moves G by ≤ 0.03 at η 0.7;
+  - the SEEN residual scatter of the form, −0.11 to +0.09 at β ≥ 2.5, is what the theory does not pin down.
+  - The 0.12 tolerance is that scatter plus the 0.03, rounded down. It was not tuned on these stations.
+- **Measurement spread:**
+  - no statistical uncertainty is stated by the authors, so 0 is declared, as an omission;
+  - the ZPG reference spread (3% in ℓ, about 0.03 in R) is inside the tolerance.
+- **Numerical:** u_num = |R − R_2:1| per station and height (even-index subsample, wall kept), added to the
+  tolerance. A station whose u_num exceeds 0.05 is UNRESOLVED and dropped, and the drop is disclosed.
+
+**The bar.** P76 is an a-priori length test, not a scored row. The claim-lane test on the bar is owed by the
+reservation:
+- show the 23 parallel, 6 KKH and 11 free-shear rows bit-identical (E1), and the 9 ZPG rows and the wall jet
+  identical or disclosed;
+- score the 25 APG rows at two resolutions.
+
+No C_f direction is predicted here. The paper does not fix it, because the outer shortening and the inner layer
+interact through U_e and δ in the march.
+
+### 8. SEEN
+
+- D40, D41 (Bobke, Kitsios β 1 and β 39, ZPG l/δ tables), D65–D75 and their judge reports.
+- `validation/turbmom_highre_wall_targets.log`: Rkein l/δ, η_pk and β, and the ZPG and channel/pipe rows.
+- The prior-art BEFORE report and the coordinator's Bi 2026 note.
+- `src/turbmom/sigma.py` (length, edges, parallel ownership, march τ̂), `principle.py`, `scorecard.py` (row list).
+- Not seen: any Gungor/Maciel file or figure, and any C_f of the rule.
+
+### 9. Unresolved
+
+- **2-D rows (R10/R11).** τ_bal and "the owned region's maximum along the wall normal" are not defined uniquely in a
+  2-D separated flow. This is the Principle's own D39 problem, inherited and not solved. The separated rows
+  (step, hump, hill) need a choice the 1-D march does not make.
+- **Discontinuity in y_m.**
+  - y_m is continuous in p′ for a single-peaked τ_bal. Near p′ → 0⁺ it moves as √(p′/a), where a is the curvature
+    of the deceleration term.
+  - When two local maxima of τ_bal exchange order, y_m jumps, and Φ_W with it. The march's τ_bal has one maximum in
+    every APG state seen, but this is not proved.
+- **Well-posedness in the march.** Φ_W depends on the iterate's τ_bal. Whether the Picard loop converges with it
+  (R84's ill-posedness was in a ν_t form) is unknown until run.
+- **A76.2 (history).** The screen's falling-β stations at β < 2.5 are where it fails. If P76c holds, history carried
+  only through y_m is too slow. That bears on ledger #94, without reopening it.
+- **The ZPG round-off question** (E1), the wall jet (E1), and the 2:1 rule on Gungor's grids.
+
+### 10. Check script
+
+`validation/turbmom_d76_outer_class.py` (log committed):
+- **Part 1:** sympy for E0–E4.
+- **Part 2:** the SEEN screen, reading only the committed high-Re log.
+
+It runs no solver and touches no held-out data.
+
+### 11. After the test
+
+To be filled after the judge's DERIVATION verdict and, if frozen, after P76. If P76a fails, the broken assumption is
+named (A76.1 if R − G has no consistent sign; A76.2 if it fails mostly on falling stations; A76.3 at the strongest β).
+The rule is not patched with a constant.

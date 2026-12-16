@@ -216,3 +216,11 @@ is used.
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
 | 94 | The D73 middle/outer frozen-stress excess depends only on local (β_RC, Re_τ) (R1) rather than also on upstream history (R4h) | D74, D75 | NOT TESTABLE with available data (D75 §7): two designs failed judge review; Gungor/Maciel partly exposed via their documentation (H, C_f, β tables and profile figures), and H and U_e⁺ predict the sign of the pair statistic | needs held-out APG profiles with matched local parameters, differing history, and no sign-predicting H/U_e⁺ contrast, with stated uncertainty | OPEN (not testable) |
+
+### D76
+
+| ID | Assumption | Basis | Evidence | Limitation | Status |
+|---|---|---|---|---|---|
+| 95 | A76.1: under APG the outer eddies' room toward the edge contracts with the share of the layer over which the momentum-balance stress decays from its peak: b+ → (1 − y_m/Y)(Y − y) in the Principle's edge harmonic (placement forced by D76 E4 among single-factor placements) | D76 §4–5; Wei & Knopp 2023 (abstract) | SEEN screen only (Rkein log, D76 §6): 7 of 9 β ≥ 2.5 stations within 0.10 at η .3/.5/.7, against 0 of 9 for the Principle; not evidence | y_m from −uv⁺ in the screen, τ_bal in the rule; 2-D rows undefined | PROPOSED (D76, before judge DERIVATION); blind test P76 on Gungor/Maciel DNS22/23 not run |
+| 96 | A76.2: locality: the outer length responds to the current stress field only through y_m | D76 §5 | the SEEN screen fails at relaxing β < 2.5 (Rkein x 693, 698: too short by 0.12–0.14) | bears on #94 without testing it | PROPOSED (D76); P76c reports it |
+| 97 | A76.3: the Principle's ZPG outer error is β-independent, so the factor needed on its edge argument is the measured ℓ_APG/ℓ_ZPG at matched η and Re | D76 §5; D41 (R61 parabola 1.11/1.27/1.20 long in ZPG) | none direct | strong APG where δ₉₉ is ill-posed | PROPOSED (D76) |
