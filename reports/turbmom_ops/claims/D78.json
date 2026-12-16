@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D78",
  "coverage": {
   "status": "partial",
-  "missing": "E-a, E-c, E-e and E-g are paper arguments; the jet and wake extension of E-h is a numerical witness with a paper scaling; the comparison (section 6) lines are not listed as observations beyond B; no judge report yet"
+  "missing": "E-a, E-c, E-e and E-g are paper arguments; the jet and wake extension of E-h is a numerical witness with a paper scaling; M5 on M1-M4 not evaluated. Not claimed: that marginal stability cannot set kappa or B; Malkus's 1956 construction; Sen & Veeravalli's anisotropic operator; the round jet, pipe, Couette flow, boundary layer; novelty over Reynolds & Tiederman, Lessen or classical energy theory. Judge DERIVATION: SOUND WITH LIMITS (judge/D78_derivation.md); revision 1 applies its fixes"
  },
  "claims": [
   {
@@ -24,7 +24,7 @@
    "id": "D78.Ed",
    "kind": "exact",
    "proof": "symbolic",
-   "statement": "E-d: in a constant-stress log layer nu_m = kappa u_tau y exactly (nu neglected), and the L_ev0 and L_ev1 operators under y = lam*y~ equal their lam = 1, B = 0 form plus a frequency shift; B and the height cannot enter any log-layer growth rate; kappa is the only number such a condition can fix.",
+   "statement": "E-d: in a constant-stress log layer nu_m = kappa u_tau y exactly (nu neglected), and the L_ev0 and L_ev1 operators under y = lam*y~ equal their lam = 1, B = 0 form plus a frequency shift; B and the height cannot enter any Galilean-invariant growth-rate or energy condition on a pure log layer (wall-frame criteria not covered).",
    "evidence": [
     {
      "log": "validation/turbmom_d78_exact.log",
@@ -98,13 +98,19 @@
    "id": "D78.Ek",
    "kind": "exact",
    "proof": "symbolic",
-   "statement": "E-k: for nu_T+ = 1 + kappa y+(1 - exp(-y+/A)), B rises with A and B(A -> 0) = ln(kappa)/kappa; an extremum of transport at A-independent kappa drives A to 0.",
+   "statement": "E-k: in the illustrative family nu_T+ = 1 + kappa y+(1 - exp(-y+/A)) (not W1), B(A -> 0) = ln(kappa)/kappa; in the declared W1, B(A -> 0) = (ln 4 kappa - 1)/kappa (quadrature). The extremum drives A to 0 only where the neutral kappa is A-independent (M8); M5 on M1-M4 not evaluated.",
    "evidence": [
     {
      "log": "validation/turbmom_d78_exact.log",
      "match": "B\\(A -> 0\\) equals ln\\(kappa\\)/kappa: (?P<v>\\S+)",
      "text": "True",
      "count": 1
+    },
+    {
+     "log": "validation/turbmom_d78_exact.log",
+     "match": "W1, A -> 0, kappa \\S+: B = \\S+; \\(ln 4 kappa - 1\\)/kappa = \\S+; equal: (?P<v>\\S+)",
+     "text": "True",
+     "count": 3
     }
    ]
   },
@@ -189,7 +195,7 @@
     "D78.A78.1",
     "D78.A78.3"
    ],
-   "statement": "Log-layer energy marginality fixes kappa_E = sqrt(Phi) = 0.6243 (L_ev0) and 0.5643 (L_ev1), with no family, Re_tau, A or B.",
+   "statement": "Log-layer energy marginality fixes kappa_E = sqrt(Phi) = 0.6243 (L_ev0) and 0.5643 (L_ev1): zero fitted constants, no family, Re_tau, A or B; chosen operator, energy criterion, natural wall condition on u and w, nu -> 0.",
    "evidence": [
     {
      "log": "validation/turbmom_d78_loglayer.log",
@@ -215,13 +221,13 @@
     "D78.A78.3",
     "D78.A78.5"
    ],
-   "statement": "Modal marginality (L_mol, L_ev0, L_ev1) of the wall families at Re_tau 180 and 550 (A 20-30, W2') is reached at kappa 0.012-0.018: a nearly laminar profile at the TS boundary (alpha about 1, beta 0); at Re_tau 2000 the sign changes between kappa 0.005 and 0.010.",
+   "statement": "Modal marginality (L_mol, L_ev0, L_ev1) of the wall families at Re_tau 180 and 550 (A 20-30, W2') is reached at kappa 0.012-0.018: a nearly laminar profile at the TS boundary (alpha about 1, beta 0). At Re_tau 2000 only a coarse-grid bracket (sign change between kappa 0.005 and 0.010).",
    "evidence": [
     {
      "log": "validation/turbmom_d78_channel.log",
      "match": "modal \\S+\\s+Re_tau\\s+\\d+ \\S+ A\\s+\\S+ kappa_m = (?P<v>\\S+)",
-     "min": 0.005,
-     "max": 0.03
+     "min": 0.0115,
+     "max": 0.018
     },
     {
      "log": "validation/turbmom_d78_channel2000.log",
@@ -253,14 +259,14 @@
     {
      "log": "validation/turbmom_d78_channel.log",
      "match": "energy ev[01] Re_tau\\s+\\d+ \\S+ A\\s+\\S+ kappa_E = (?P<v>\\S+)",
-     "min": 0.7,
-     "max": 1.2
+     "min": 0.75,
+     "max": 1.07
     },
     {
      "log": "validation/turbmom_d78_channel2000.log",
      "match": "energy ev[01] Re_tau\\s+\\d+ W1 A 25.4: kappa_E = (?P<v>\\S+)",
-     "min": 0.7,
-     "max": 1.2,
+     "min": 0.75,
+     "max": 1.07,
      "count": 2
     }
    ]
@@ -274,7 +280,7 @@
     "D78.A78.2",
     "D78.A78.4"
    ],
-   "statement": "No parallel free layer (plane jet, plane wake, mixing layer) has an energy-neutral state: mu1 grows as beta -> 0 with local exponent tending to 1/2 (jet, wake) and 1 (mixing layer).",
+   "statement": "No planar parallel free layer (plane jet, plane wake, mixing layer) has an energy-neutral state: mu1 grows as beta -> 0 with local exponent tending to 1/2 (jet, wake; numerical witness) and 1 (mixing layer); the round jet was not evaluated.",
    "evidence": [
     {
      "log": "validation/turbmom_d78_freeshear.log",

@@ -60,7 +60,8 @@ for Rt, op, k, B in logvals("turbmom_d78_channel.log", patB) + logvals("turbmom_
     print(f"  Re_tau {Rt:>4s} {op:4s}: kappa {k}, B {B}")
 for k in logvals("turbmom_d78_loglayer.log", r"kappa_E \(log layer, ev\d\) = sqrt\(Phi\) = ([\d.]+)"):
     k = float(k[0])
-    print(f"  extremum M5 on the log-layer energy root kappa {k:.4f}: A -> 0, B = ln(kappa)/kappa = {np.log(k) / k:+.3f}")
+    print(f"  extremum on the log-layer energy root kappa {k:.4f} (M8 only; M5 on M1-M4 not evaluated): A -> 0 in W1,"
+          f" B = (ln 4kappa - 1)/kappa = {(np.log(4 * k) - 1) / k:+.3f}")
 
 print("\nfree shear (benchmark bands from src/turbmom/scorecard.py)")
 pj = ROW["S:plane_jet"]

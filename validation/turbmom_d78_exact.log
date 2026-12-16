@@ -40,6 +40,10 @@ E-k  additive constant B of the inner family nu_T+ = 1 + kappa y+ (1 - exp(-y+/A
   A -> 0 (no damping): B = log(kappa)/kappa
   B(A -> 0) equals ln(kappa)/kappa: True
   dB/dA > 0: nu_T+ decreases pointwise as A grows, so U+' = 1/nu_T+ and B increase (monotone, exact)
+  NOTE: the form above is not the declared family W1. W1's inner limit at A -> 0 is nu_T+ = 1/2 + sqrt(1 + 4 kappa^2 y+^2)/2
+  W1, A -> 0, kappa 0.5643: B = -0.3294; (ln 4 kappa - 1)/kappa = -0.3294; equal: True
+  W1, A -> 0, kappa 0.6243: B = -0.1359; (ln 4 kappa - 1)/kappa = -0.1359; equal: True
+  W1, A -> 0, kappa 0.9: B = +0.3121; (ln 4 kappa - 1)/kappa = +0.3121; equal: True
 
 V  solver validation
   plane Poiseuille Re_cl 5772.22, alpha 1.02056, N 80: largest growth rate -1.66e-07 (0 expected)

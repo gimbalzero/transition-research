@@ -11181,7 +11181,7 @@ p, p + q ∈ {−1, 0, 1, …}, and no member survives the committed conditions 
 
 Nothing is frozen; no solver was run.
 
-## D78 (2026-12-16). Can a marginal-stability condition set the coefficients of a momentum-transport rule (1/κ and B; then an outer or free-shear number) with nothing matched to data? Paper only. Status: NEGATIVE (scoped, §7), READY FOR JUDGE (DERIVATION). §0 committed at 6d999b5e before any evaluation; numbers committed at aa39f5c and ba9997b before the comparison (§6). Within linearised parallel-flow stability of the mean (molecular, frozen eddy viscosity, l²|S|-linearised), modal or energy, with local, functional, log-layer and extremum variants: no condition fixes B (log-layer conditions cannot see it, E-d; the extremum sends it to ln κ/κ); modal neutrality gives κ 0.005-0.018 (a TS boundary of a near-laminar flow); energy neutrality gives the constant-free log-layer κ 0.624 (L_ev0) / 0.564 (L_ev1) and 0.76-1.06 in channel families, against 0.38-0.41; no parallel free layer has an energy-neutral state. No prediction frozen. Prior art received after the entry: §10 (narrows "not claimed": Malkus 1956 construction; Sen & Veeravalli anisotropic operator). Helper session `claude/d78-marginal-stability`.
+## D78 (2026-12-16). Can a marginal-stability condition set the coefficients of a momentum-transport rule (1/κ and B; then an outer or free-shear number) with nothing matched to data? Paper only. Status: NEGATIVE (scoped, §7), READY FOR JUDGE (DERIVATION). §0 committed at 6d999b5e before any evaluation; numbers committed at aa39f5c and ba9997b before the comparison (§6). Within linearised parallel-flow stability of the mean (molecular, frozen eddy viscosity, l²|S|-linearised), modal or energy, with local, functional, log-layer and extremum variants: no condition fixes B (Galilean-invariant growth-rate and energy conditions on a pure log layer cannot see it, E-d; the extremum on the log-layer root sends it to (ln 4κ − 1)/κ < 0 in W1; M5 on M1-M4 not evaluated); modal neutrality gives κ 0.012-0.018 at Re_τ 180-550 (a TS boundary of a near-laminar flow; Re_τ 2000 only a coarse-grid bracket); energy neutrality gives the log-layer κ 0.624 (L_ev0) / 0.564 (L_ev1), with zero fitted constants but chosen operator, criterion and wall condition, and 0.76-1.06 in channel families, against 0.38-0.41; no planar parallel free layer has an energy-neutral state (round jet not evaluated). Judge DERIVATION report: SOUND WITH LIMITS (`judge/D78_derivation.md`); revision 1 (§11) applies its six fixes. No prediction frozen. Prior art received after the entry: §10 (narrows "not claimed": Malkus 1956 construction; Sen & Veeravalli anisotropic operator). Helper session `claude/d78-marginal-stability`.
 
 ### 0. Candidate marginality conditions (committed before evaluating any of them; order fixed)
 
@@ -11201,7 +11201,7 @@ after the numbers are committed in a log.
   every eigenmode damped (del Álamo & Jiménez 2006; Kashyap et al. 2024), yet shows transient energy growth.
 - SEEN (screen-grade, S1): with a uniform eddy viscosity on the disturbance, the modal condition R_T = Re_c gives
   plane jet S 0.88, round jet 0.14, plane wake 0.37, and no neutral state for the tanh mixing layer (Re_c = 0).
-  Condition F2 below is that condition; its free-shear numbers are therefore not blind.
+  Condition M2 below is that condition; its free-shear numbers are therefore not blind.
 - Expected before computing: M1 and M2 give a κ far below 0.38 or one that drifts with Re_τ (the measured profile is
   strictly stable with margin under both operators, so the neutral member of a family through it lies elsewhere).
   The energy condition (M4) is the one whose value the author cannot guess: transient growth at the measured profile
@@ -11282,8 +11282,8 @@ neutrally stable set κ and B (then a free-shear number) with nothing matched to
 Reynolds & Tiederman 1967; Reynolds & Hussain 1972; del Álamo & Jiménez 2006; Pujals et al. 2009; Kashyap et al. 2024;
 Lessen 1978; energy stability of plane Poiseuille flow (Joseph & Carmi 1969, Re_E 49.6 at α = 0, β 2.04, used here as
 a solver check only). Orszag 1971 (Re_c 5772.22, α 1.02056) as a solver check. None read in full in this session; the
-two numbers used are reproduced by the script, not relied on. The coordinator's fresh prior-art check is pending and
-will be added when received.
+two numbers used are reproduced by the script, not relied on. The coordinator's prior-art check arrived after §9 and
+is in §10.
 
 **Which operator, and why the known results do not decide it (the Reynolds & Tiederman obstacle).** Their result is
 about L_mol, temporal 2-D modes, and the Cess profile at measured constants; del Álamo & Jiménez and Kashyap et al. are
@@ -11311,13 +11311,15 @@ posing of the same condition. D78 computes those.
   in one component; it is tensorial (R2) because it is the exact linearisation of a tensor closure.
 - **E-c (temporal = spatial at neutrality).** A neutral mode has real α, β and real frequency; it is a neutral mode of
   both the temporal and the spatial problem. The neutral boundary of a convectively unstable family is therefore the
-  same set in both readings (absolute instability excepted, which needs reverse flow of order 15-20%; no profile here
+  same set in both readings (absolute instability excepted; the reverse-flow threshold of order 15-20% is a cited
+  value, not part of the exact statement; no profile here
   has reverse flow). The modal conditions M1-M3 do not depend on the choice.
 - **E-d (log layer; no family needed).** In a constant-stress layer with U′ = u_τ/(κy), the mean-balance eddy
   viscosity is ν_m = κu_τy − ν exactly (residual 0). For y⁺ ≫ 1/κ, under y = λỹ, (α, β) = (α̃, β̃)/λ, t = λt̃/u_τ, the
   L_ev0 and L_ev1 operators equal their λ = 1, B = 0 form plus the frequency shift iα̃(ln λ/κ + B) (sympy residual 0).
-  So every growth rate of a log-layer mode is (u_τ/λ) g(κ, α̃, β̃): **B and the height do not enter any log-layer
-  stability condition; κ is the only number such a condition can fix.** Under L_mol, ν breaks the invariance (local
+  So every growth rate of a log-layer mode is (u_τ/λ) g(κ, α̃, β̃): **B and the height do not enter any Galilean-
+  invariant growth-rate or energy condition on a pure log layer; κ is the only number such a condition can fix.** A
+  criterion that uses the wall frame (for example a phase speed relative to the wall) is not covered. Under L_mol, ν breaks the invariance (local
   Reynolds number y⁺/κ), so M1 has no log-layer reduction.
 - **E-e (degeneracy of "largest growth rate zero" in an unbounded self-similar layer).** By E-d, if g < 0 for a scale-
   invariant family of modes, sup over scales of the growth rate is 0, approached as λ → ∞. "Largest growth rate = 0" is
@@ -11343,9 +11345,12 @@ posing of the same condition. D78 computes those.
   after §5: the sentence first committed here, "an energy condition evaluated in a channel drifts with ln Re_τ by
   construction", overstated it. The channel's supremum is set by outer streaks, not by log-layer modes, and its
   root moves 0.4% from Re_τ 550 to 2000.)
-- **E-k (what an extremum can do to B).** With ν_T⁺ = 1 + κy⁺(1 − e^{−y⁺/A}), B rises monotonically with A, and
-  B(A → 0) = ln κ/κ (sympy). If the neutral κ does not depend on A (E-d: the log layer does not see the buffer), the
-  Malkus extremum (greatest transport, i.e. least B) drives A to the family boundary A → 0, B = ln κ/κ < 0.
+- **E-k (what an extremum can do to B).** With ν_T⁺ = 1 + κy⁺(1 − e^{−y⁺/A}) (an illustrative family, **not** the declared
+  W1), B rises monotonically with A, and B(A → 0) = ln κ/κ (sympy). For the declared W1 (inner limit at A → 0:
+  ν_T⁺ = ½ + ½√(1 + 4κ²y⁺²)), B(A → 0) = (ln 4κ − 1)/κ (quadrature, part 1; judge finding 1). If the neutral κ does not depend on A (E-d: the log layer does not see the buffer), the
+  Malkus extremum (greatest transport, i.e. least B) drives A to the family boundary A → 0. This premise holds only for
+  M8; for M1-M4 the neutral κ moves with A (§5 sensitivity), so M5 on M1-M4 is a trade-off along κ(A) that no
+  script computes: **M5 as frozen in §0 was not evaluated**.
 - **E-s (free-shear conversions).** Uniform-ν_T similarity: plane jet S = 4 arccosh√2/R_b = 3.5255/R_b; plane wake
   S = 2 ln 2/R (y_½, U_s); round jet S = 8√(√2 − 1)/R_{r0} = 5.1488/R_{r0} (residuals 0; the round-jet value by direct
   substitution into the axisymmetric thin-layer equations).
@@ -11392,14 +11397,15 @@ gives P/D 0.9999).
 | M3 | L_ev1 modal | κ_m(Re_τ) | 0.0171 (180), 0.0131 (550); 2000 not evaluated | as M1 |
 | M4 | L_ev0 energy | κ_E(Re_τ) | 1.062 (180), 0.974 (550), 0.978 (2000) | Re_τ below 550 (9%), A (±2%), outer shape (W2′: 0.832) |
 | M4′ | L_ev1 energy | κ_E′(Re_τ) | 0.961 (180), 0.878 (550), 0.878 (2000) | as M4 (W2′: 0.761) |
-| M5 | extremum on M1-M4 | (κ, A) → (κ, B) | A → 0 (family boundary), B = ln κ/κ (E-k) | the family's boundary |
+| M5 | extremum on M1-M4 | (κ, A) → (κ, B) | **not evaluated** (the neutral κ moves with A; see E-k). On M8 only: A → 0, B = (ln 4κ − 1)/κ in W1 | the family's boundary |
 | M6 | local (WKB) | nothing | identically met or never (E-f) | – |
 | M7 | every wavenumber neutral | on a log layer = M8 | – | – |
 | M8 | log-layer energy | κ | **0.6243 (L_ev0), 0.5643 (L_ev1)** | nothing else: no family, Re_τ, A or B |
 | M8 | log-layer modal | – | not evaluated: U = ln y/κ → −∞ at y = 0, so the pure log-layer modal problem has no wall condition; its finite-Re content is M2/M3 | – |
 
 Free shear (uniform ν_t, A78.4):
-- M2 (modal, = sketch S1, SEEN): plane jet R_T = Re_c 4.017, S 0.878; plane wake Re_c 3.756, S 0.369; mixing layer:
+- M2 (modal, = sketch S1, SEEN; **screen-grade**: computed with the stability line's sketch solver `os_solver.py`, whose
+  validation is not in D78's logs): plane jet R_T = Re_c 4.017, S 0.878; plane wake Re_c 3.756, S 0.369; mixing layer:
   growth positive at R_T 2, 0.5, 0.2 (no neutral state found; Re_c = 0 as in S1).
 - M4 (energy): **no neutral state for any of the three.** μ₁ = max P/D at R_T = 1 grows as β → 0 with local exponent
   0.53 → ½ (plane jet, plane wake) and 1.015 → 1 (mixing layer), converged in N (160/240) and domain (×2) at every β
@@ -11408,7 +11414,7 @@ Free shear (uniform ν_t, A78.4):
   jump (mixing layer) E-h gives ∝ β^{−1}. At β 0.025 alone the bound is already S_E ≥ 6.3 (plane jet) and 2.6 (plane
   wake).
 - Round jet: not evaluated. M4 has no planar free-shear state, so no round-jet value can make M4 one rule; M2's
-  round-jet value is S1's (S 0.137, SEEN).
+  round-jet value would be S1's screen-grade S 0.137, which D78 does not recompute and does not use as evidence.
 
 **What the modal neutral member is.** In every modal case the neutral mode is a 2-D wave at α ≈ 1, β = 0, and the
 neutral profile carries ν_t⁺ ≈ κy⁺ with κ ≈ 0.005-0.018: a weakly modified laminar flow at the edge of
@@ -11418,7 +11424,9 @@ profile, not about turbulence.
 
 **What the energy neutral member is.** The optimum is a streamwise-uniform streak (α = 0): in the channel at
 β h ≈ 1.5-2 (outer streaks, λ_z ≈ 3-4 h) in W1, β h ≈ 60 in W2′; in the log layer, at every scale (E-d). The channel
-value depends on the family's outer shape and A; the log-layer value depends on nothing.
+value depends on the family's outer shape and A. The log-layer value has no family, Re_τ, A or B, but depends on chosen
+structure: the operator (0.624 under L_ev0, 0.564 under L_ev1, 10% apart), the energy criterion, the natural wall
+condition on u and w (E-j; with no-slip imposed the discrete value creeps up only like 1/ln N), and the limit ν → 0.
 
 **Sensitivity (Re_τ 550).** Modal (L_ev0): κ_m 0.0119, 0.0133, 0.0148 at A 20, 25.4, 30; 0.0141 for W2′. Energy:
 κ_E 0.951, 0.974, 0.995 (L_ev0) and 0.856, 0.878, 0.897 (L_ev1) at A 20, 25.4, 30, at outer streaks (β h 1.6-1.8);
@@ -11442,14 +11450,14 @@ Lozano-Durán & Jiménez Re_τ 4179) as the mean of U⁺ − ln y⁺/κ over y�
 
 | Condition | κ | over the band | B of the neutral member | free shear |
 |---|---|---|---|---|
-| M1-M3 modal, W1 | 0.012-0.018 (Re_τ 180, 550; A 20-30; W2′); 0.005-0.010 at 2000 | 0.03-0.05 × | −204 to −300 (A held 25.4) | M2: plane jet S 0.878 (8.0-8.8 ×), wake 0.369 (3.5-6.2 ×), mixing layer none |
+| M1-M3 modal, W1 | 0.012-0.018 (Re_τ 180, 550; A 20-30; W2′); coarse-grid bracket 0.005-0.010 at 2000 | 0.03-0.05 × at 180-550 | −204 to −300 (A held 25.4) | M2 (screen-grade, sketch solver): plane jet S 0.878 (8.0-8.8 ×), wake 0.369 (3.5-6.2 ×), mixing layer none |
 | M4, M4′ energy, channel families | 0.76-1.06 | 1.9-2.8 × | 5.5-5.6 with A held at 25.4 (see below) | M4: no state; S_E ≥ 6.3 (jet), ≥ 2.6 (wake) already at β 0.025; mixing layer none |
 | M8 energy, log layer | 0.624 (L_ev0), 0.564 (L_ev1) | 1.52-1.64 ×, 1.38-1.49 × | not fixed (E-d) | – |
-| M5 extremum on M8 | as M8 | as M8 | ln κ/κ = −0.76, −1.01 | – |
+| extremum on M8 (M5 on M1-M4 not evaluated) | as M8 | as M8 | (ln 4κ − 1)/κ in W1 = −0.14, −0.33 | – |
 
 **The B of the energy members (5.5-5.6) is not a result.** It is the B of family W1 at its fitted A 25.4 and at the
 member's κ; B is not touched by the condition (E-d), and with A free the only condition aimed at it (M5) sends it to
-−0.8 to −1.0.
+−0.14 to −0.33 in W1 (on the M8 root only).
 
 **A coincidence, recorded so that it is not used.** The log-layer supremum itself, Φ = κ² max P/D = 0.3898 (L_ev0),
 lies inside the measured κ band. No condition in §0 gives κ = Φ: that would need max P/D = 1/κ, which has no reading
@@ -11461,29 +11469,40 @@ as a stability condition. A condition adopted now because it lands there would b
 (L_mol), the frozen eddy-viscosity operator (L_ev0) or the l²|S| linearisation (L_ev1), with the modal criterion
 (temporal or spatial: same neutral set, E-c) or the energy criterion, and with the local, functional, log-layer and
 extremum variants of §0:
-1. **B cannot be fixed by any log-layer condition** (exact, E-d: B is a Galilean shift there). In a channel it enters
-   only through the buffer shape; the one condition in §0 aimed at it (the Malkus extremum) drives the damping to the
-   boundary of its family, B = ln κ/κ < 0 (E-k), against a measured B of 4.2-5.3 (§6).
+1. **B cannot be fixed by a Galilean-invariant growth-rate or energy condition on a pure log layer** (exact, E-d: B is
+   a Galilean shift there). In a channel it enters only through the buffer shape. The extremum applied to the M8 root
+   drives the damping to the boundary of W1, B = (ln 4κ − 1)/κ = −0.14 / −0.33, against a measured B of 4.2-5.3 (§6);
+   M5 on M1-M4 was not evaluated.
 2. **Modal marginality does not set κ in the measured range.** Its neutral member, under every operator, is a nearly
-   laminar flow at the TS boundary: κ 0.012-0.018 in the wall families at Re_τ 180-550 and 0.005-0.010 at 2000, 20-80
-   times below the band, and falling with Re_τ.
-3. **Energy marginality gives a constant-free κ, but not the measured one.** In the log layer, where the condition needs
+   laminar flow at the TS boundary: κ 0.012-0.018 in the wall families at Re_τ 180-550, 22-34 times below the band
+   (0.0176 at 180, 0.0136 at 550 under L_mol). At Re_τ 2000 only a coarse-grid bracket (0.005-0.010) exists: the
+   sup over (α, β) uses a five-point α grid with β ∈ {0, 1} and the optimum at κ 0.010 sits at the refinement bound,
+   so a narrow TS band could be missed; no sign was computed between κ 0.08 and 0.38, so a second neutral member is
+   not excluded.
+3. **Energy marginality gives a κ with zero fitted constants (chosen operator, criterion and wall condition), but not
+   the measured one.** In the log layer, where the condition needs
    no family and no Re_τ, κ_E = 0.624 (L_ev0) or 0.564 (L_ev1), 1.4-1.6 times the band. In the channel families the
    neutral κ is 0.76-1.06, set by outer or buffer-scale streaks and depending on the outer shape, A and (below Re_τ
    550) Re_τ: 1.9-2.8 times the band.
-4. **No parallel free layer has an energy-neutral state** (jets, wakes: P/D ∝ β^{−½}, a converged numerical witness
-   with a paper scaling; mixing layer: ∝ β^{−1}, exact by E-h), and the modal condition has no mixing-layer state and mis-orders the jets (S1). So none of these
-   conditions can be posed as one rule over wall and free-shear flows.
+4. **No planar parallel free layer has an energy-neutral state** (plane jet, plane wake: P/D ∝ β^{−½}, a converged
+   numerical witness with a paper scaling; mixing layer: ∝ β^{−1}, exact by E-h); the round jet was not evaluated. The
+   modal condition has no mixing-layer state (screen-grade: computed with the stability line's sketch solver, whose
+   validation is not in D78's logs). So none of these conditions can be posed as one rule over wall and planar
+   free-shear flows.
 5. **Local (WKB) marginality is empty** (E-f).
 
 **Not claimed.** That no marginality condition can fix κ or B. Outside the scope: non-parallel (spreading) operators;
 scale-dependent disturbance viscosities (a mode sees only the eddies smaller than itself), which in a log layer
 change Φ but need a cut-off number; nonlinear statistical marginality (S3T, restricted nonlinear: Farrell & Ioannou
 2023, not read); transient-growth thresholds (excluded at §0 because they need G* and a horizon); pipes, Couette
-flow and boundary layers (channel only); other wall families than W1 and W2′.
+flow, boundary layers and the round jet (channel and planar free layers only); other wall families than W1 and W2′;
+Malkus's own 1956 construction (D78 used the Cess family, not his); Sen & Veeravalli's anisotropic disturbance
+operator (2000, 2007; not obtained); M5 on M1-M4; novelty over Reynolds & Tiederman, Lessen or classical energy
+theory.
 
 **Constants registry.** No rule is proposed, so no registry is drafted; the one number a condition produced without a
-family (κ_E of the log layer) is falsified by L1 (§6) and is recorded only in the claims file.
+family (κ_E of the log layer; zero fitted, chosen structure) is falsified by L1 (§6) and is recorded only in the claims
+file.
 
 ### 8. Unresolved
 
@@ -11514,7 +11533,8 @@ committed (6d999b5e, 05:47:48Z), but it was not read until after §9 (2b5a9744).
   (§4) and with every modal root lying far below 0.426 (§5). D78 does the tuning they did not: the neutral member is
   the near-laminar TS boundary. No change.
 - *Malkus 1956 (abstract): no empirical parameters; κ "within experimental error", B smaller than observed.* D78's M1
-  and M5 pose Malkus's two conditions inside the Cess family W1 and get κ 0.005-0.018 and B = ln κ/κ. Malkus's own
+  poses Malkus's marginality inside the Cess family W1 and gets κ 0.012-0.018 at Re_τ 180-550; the extremum (M5) was
+  evaluated only on the M8 root, giving B = (ln 4κ − 1)/κ in W1. Malkus's own
   construction (a smallest-scale cutoff and a Fourier representation of the mean, as relayed) is **not** W1, so D78
   does not test his κ claim. Added to "not claimed" (§7): Malkus's original construction. His reported B failure agrees
   in sign with E-k.
@@ -11531,22 +11551,58 @@ committed (6d999b5e, 05:47:48Z), but it was not read until after §9 (2b5a9744).
 - *Nikolaidis, Farrell & Ioannou 2018: Malkus's conjecture holds for the streamwise-varying mean at Lyapunov exponent
   0.* Nonlinear statistical marginality; already outside §7's scope.
 - *Kitsios et al. 2010.* Not a marginality condition. No bearing.
+- *Malkus 1979 (abstract only): a defect law derived from stability criteria.* Not read; D78 does not treat the outer
+  (defect) region by a separate condition and makes no statement about Malkus 1979. (Added in revision 1.)
+- *Ierley & Malkus 1988 (abstract only): Reynolds-stress-shaped curvature fluctuations halve the stability margin; a
+  3-D secondary instability can reach instability.* A modified operator outside L_mol, L_ev0, L_ev1; not covered.
+  (Added in revision 1.)
+- *Iyer et al. 2019 (cited as a repudiation of marginality by Markeviciute & Kerswell; abstract only).* Consistent in
+  direction with D78's finding that the measured profile is not neutral; not read. (Added in revision 1.)
+- *Lessen 1978 (abstract only).* Cited for A78.3. What Lessen computed for jets and wakes (operator, whether R_T or S
+  is predicted or taken from data) is unknown here; it may overlap M2's free-shear posing. No novelty over it is
+  claimed. (Added in revision 1.)
 - *Reynolds & Tiederman 1967 (relayed): measured profiles stable under L_mol; the maximum-dissipation marginal profile
   does not match.* **Repeated** by D78's M1 and M5 inside the same Cess family, with the neutral member made explicit
-  (κ 0.005-0.018, a TS boundary) and B at the extremum (ln κ/κ).
+  (κ 0.012-0.018 at Re_τ 180-550, a TS boundary). (Corrected in revision 1: this line first said "inside the same Cess
+  family … B at the extremum (ln κ/κ)"; M5 on M1-M4 was not evaluated, and ln κ/κ belongs to an undeclared family.)
+  The "repeated" label rests on a relayed summary of Reynolds & Tiederman, not on the paper.
 - *Markeviciute & Kerswell 2024: threshold transient growth with inputs calibrated on simulations.* Excluded at §0
   (G* and the horizon are chosen numbers); D78 neither repeats nor tests it.
 
 **Repeated vs added, in one line.** Repeated: the stability of the measured profile under L_mol and L_ev0 (R&T,
 Kashyap) and the failure of Malkus-type maximum transport in the Cess family (R&T). Added: the neutral members of the
 families under three operators and two criteria at Re_τ 180-2000; the exact invisibility of B to log-layer conditions
-(E-d) and the extremum's B = ln κ/κ (E-k); the family-free log-layer energy κ (0.624 / 0.564); the emptiness of local
-marginality (E-f); no energy-neutral state in parallel free layers (E-h and the jet/wake witness).
+(E-d) and the extremum's B on the M8 root, (ln 4κ − 1)/κ in W1 (E-k); the family-free log-layer energy κ (0.624 / 0.564;
+chosen structure); the emptiness of local marginality (E-f); no energy-neutral state in planar parallel free layers
+(E-h and the jet/wake witness). These are "added" relative to the checker's report only; novelty over Lessen and
+classical energy-stability theory for unbounded flows is not checked and not claimed.
 
 **Novelty of the conclusion** (the checker's BEFORE rating was N1 for the idea): what D78 adds that the report did not
 find is the tuning itself (the neutral κ of a family, modal and energy, three operators, Re_τ 180-2000), the exact
-invisibility of B to any log-layer condition (E-d), the family-free log-layer energy number (0.624 / 0.564), and the
-absence of energy-neutral states in parallel free layers. An AFTER check is for the coordinator to request.
+invisibility of B to growth-rate and energy conditions on a pure log layer (E-d), the family-free log-layer energy number (0.624 / 0.564), and the
+absence of energy-neutral states in planar parallel free layers. An AFTER check is for the coordinator to request.
 
 **Papers that bear on D78's scope** (for the parent; not needed for any statement above): Sen & Veeravalli 2000 and Sen
 et al. 2007 (DOIs not found by the checker); Malkus 1956, 10.1017/S0022112056000342.
+
+### 11. Revision 1 (after judge DERIVATION report, SOUND WITH LIMITS, `judge/D78_derivation.md`)
+
+No new claims and no widened scope. One line per required fix:
+1. M5 relabelled: as frozen in §0 (on M1-M4) it was **not evaluated**, because the neutral κ moves with A; the extremum
+   is reported on the M8 root only, with W1's B(A → 0) = (ln 4κ − 1)/κ (−0.14, −0.33; quadrature in part 1, equal to the
+   formula to 1e-8 at three κ); ln κ/κ is labelled as belonging to the undeclared illustrative family in E-k; the
+   §10 sentence is corrected (E-k, §5, §6, §7.1, §10, header, compare script and log).
+2. Malkus's 1956 construction and Sen & Veeravalli's operator added to §7 "Not claimed" and to the claims file.
+3. S1's round-jet number removed from evidence (§7.4 no longer cites "mis-orders the jets"); the M2 free-shear numbers
+   and the modal mixing-layer statement are marked screen-grade (sketch solver, validation not in D78's logs).
+4. "parallel free layer" → "planar parallel free layer" (round jet not evaluated); "depends on nothing" replaced by the
+   chosen operator (0.624 vs 0.564), criterion, natural wall condition and ν → 0; "constant-free" → zero fitted
+   constants with chosen structure; E-d's statement limited to Galilean-invariant growth-rate and energy criteria on a
+   pure log layer.
+5. The Re_τ 2000 modal result is qualified as a coarse-grid bracket (optimum at the refinement bound; a narrow TS band
+   could be missed; no sign between κ 0.08 and 0.38); "20-80×" and "falling with Re_τ" replaced by 22-34× at Re_τ
+   180-550.
+6. §10 adds Malkus 1979, Ierley & Malkus 1988, Iyer et al. 2019 and what is unknown about Lessen 1978; novelty over
+   Lessen and classical energy theory is not claimed; the "repeated" label for Reynolds & Tiederman is marked as resting
+   on a relayed summary; "F2" → M2; §1's stale "pending" line fixed; E-c's 15-20% marked as a cited value.
+Minor (finding 7): the claims-file windows for Mmodal and Menergy are tightened to the logged ranges.

@@ -162,6 +162,13 @@ B0 = sp.limit(sp.integrate(1 / (1 + kk * yv), (yv, 0, Ys)) - sp.log(Ys) / kk, Ys
 print(f"  A -> 0 (no damping): B = {sp.simplify(B0)}")
 print(f"  B(A -> 0) equals ln(kappa)/kappa: {sp.simplify(B0 - sp.log(kk) / kk) == 0}")
 print("  dB/dA > 0: nu_T+ decreases pointwise as A grows, so U+' = 1/nu_T+ and B increase (monotone, exact)")
+print("  NOTE: the form above is not the declared family W1. W1's inner limit at A -> 0 is nu_T+ = 1/2 + sqrt(1 + 4 kappa^2 y+^2)/2")
+import mpmath as mp
+for kv in (0.5643, 0.6243, 0.9):
+    q = mp.quad(lambda yy: 1 / (0.5 + 0.5 * mp.sqrt(1 + 4 * kv**2 * yy**2)) - 1 / (1 / kv + kv * yy), [0, 1, 100, mp.inf])
+    Bdirect = q + (mp.log(kv**2)) / kv   # int_0^Y dy/(1/kappa + kappa y) = ln(1 + kappa^2 Y)/kappa
+    print(f"  W1, A -> 0, kappa {kv}: B = {float(Bdirect):+.4f}; (ln 4 kappa - 1)/kappa = {float((mp.log(4 * kv) - 1) / kv):+.4f};"
+          f" equal: {abs(Bdirect - (mp.log(4 * kv) - 1) / kv) < 1e-8}")
 
 # ---------------------------------------------------------------- V
 print("\nV  solver validation")
