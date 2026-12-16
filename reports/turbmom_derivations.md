@@ -9517,7 +9517,7 @@ above and the May claim / May not claim lines below.**
 **For the next step.** A solver test of the rule should expect C_f over-prediction on Rkein-like layers unless the
 outer layer is addressed. The rule is an inner fix only.
 
-## D73 (2026-12-16). Why is the Principle's whole-layer frozen-stress W positive on Rkein, and why does D72's inner rule add 9–13 points to it? Paper first. Status: revision 1 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `judge/D73_derivation.md`; E1–E3 stand): §7 fixes the text; §8 records Phase A (SEEN, diagnostic, never evidence); §9 freezes Phase B on Coleman Case B for the judge. Nothing runs on Case B before the verdict. Original status: PAPER. Research session `claude/principle-jets-derivation`.
+## D73 (2026-12-16). Why is the Principle's whole-layer frozen-stress W positive on Rkein, and why does D72's inner rule add 9–13 points to it? Paper first. Status: revision 2 (2026-12-16) after judge DERIVATION report 2 (UNSOUND, `judge/D73_derivation_rev1.md`): §10 supersedes §9 (Phase B) and corrects §7–§8; Case B still not run. Earlier: revision 1 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `judge/D73_derivation.md`; E1–E3 stand): §7 fixes the text; §8 records Phase A (SEEN, diagnostic, never evidence); §9 freezes Phase B on Coleman Case B for the judge. Nothing runs on Case B before the verdict. Original status: PAPER. Research session `claude/principle-jets-derivation`.
 
 ### 1. What is seen (T72′ log, reported-only rows; judge AUDIT finding 4)
 
@@ -9678,9 +9678,9 @@ Reading B throughout. All 46 rows have u_num(W) ≤ 1.8 points (none UNRESOLVED)
 - W_P is +2.4 to +20.3.
 - The M+O excess over the Re_τ-matched reference is **−1.5 to −5.1 U⁺**, mostly outer (O: −0.6 to −3.4). The inner
   excess is +1.1 to +2.1.
-- u_ref(M+O) is ≤ 0.17 and u_num ≤ 0.03. So on Rkein, **R2 (ZPG drift) cannot account for the positive W**. The
-  middle/outer ΔU excess does, which is R1 or R4 (not separable).
-- **Why the rule adds 9–13 points:** it cuts the inner excess by about 1.2–1.4 U⁺ and the middle by 0.1–0.6 U⁺ (since
+- u_ref(M+O) is ≤ 0.17 and u_num ≤ 0.03. [Rev 2: the rival verdict that stood here is withdrawn (judge report 2,
+  finding 6). Phase A is a diagnostic and decides no rival.]
+- **Why the rule adds 9–13 points:** it cuts the inner excess by about 0.79–1.38 U⁺ (corrected, rev 2) and the middle by 0.1–0.6 U⁺ (since
   y_s⁺ > 100). On the convex W branch at W_P > 0 that is +9 to +13 points (E3, now measured).
 
 **Contrast, not explained here.** At similar β (Bobke b2n/m16n around 2 against Rkein 2.3–3.3), the M+O excess on
@@ -9689,7 +9689,7 @@ from x = 0, then relaxes. The contrast is recorded. It is not attributed.
 
 This section may not be cited as evidence for any rival or law.
 
-### 9. Phase B, frozen (Coleman Case B; for the judge; nothing runs on Case B before the verdict)
+### 9. Phase B, rev 1 [SUPERSEDED by §10]
 
 **Stations:** Case B columns at x/Y −4.0, −3.5, −3.0, −2.5 and −2.0 (nearest column).
 - Any station with x_sep − x < 2 δ₉₉.₅(x) is excluded, with x_sep = −1.198 (the first C_f sign change, `check_crs.log`).
@@ -9731,3 +9731,81 @@ UNRESOLVED if u_num(W) > 2 points (the declared gate, §7).
 
 **Exposures:** §7's list (wildcard a22, a24_common, a29, a32, d1, d3; cleanslate t12_thin_layer). Plus the Case B
 surface layout (x, δ₉₉.₅, Re_θ, Ũ_e) printed at D70 rev 3. No length or W has been evaluated on Case B.
+
+### 10. Revision 2: Phase B re-frozen (judge report 2; coordinator decisions F1–F7). Supersedes §9. Nothing runs on Case B before the verdict.
+
+**F1: one edge definition.** Case B, Rkein and the ZPG reference all use **δ₉₉**.
+- Case B has no δ₉₉ column. Its δ₉₉ is the lowest y at which the column's U reaches 0.99·Ũ_e, by linear
+  interpolation on the column grid, with Ũ_e the surface vorticity-based edge velocity. This is the definition Rkein's
+  README states for its δ₉₉.
+- The same δ₉₉ sets η, the outer region bound η ≤ 1, Y = c·δ₉₉ (c was calibrated on δ₉₉), Re_τ = δ₉₉u_τ/ν, and the
+  station exclusion (x_sep − x < 2δ₉₉).
+- **Remaining declared difference.** U_e: the ZPG reference takes U_e⁺ = U⁺(δ₉₉) (Phase A); Case B takes Ũ_e/u_τ.
+  U_e enters Q only through δ₉₉, defined as above, since by E1 ΔU does not depend on U_e.
+- No term is added to b for the edge. The bias is removed by construction, not covered.
+
+**F2: the band, term by term, all as bounds in U⁺, summed linearly.** No factor, no convention:
+
+    b = u_num + u_match + u_DL + u_stat
+
+- **u_num:** |Q(full) − Q(2:1)|, the two-grid difference on the Case B column, plus the same for the reference
+  (linear sum).
+- **u_match:** the reference (ΔU_M + ΔU_O)_ref at the station's Re_τ, interpolated linearly in ln Re_τ within each
+  dataset. u_match is half the difference between that dataset's two bracketing reference points: a bound on the
+  interpolation error. Outside a dataset's range, that dataset is not used.
+- **u_DL:** |ref_DNS(Re_τ) − ref_LES(Re_τ)| where both cover the Re_τ (the DNS–LES gap at matched Re_τ). The reference
+  value is then their mean. Where only one covers it, u_DL = 0, and the single dataset is declared.
+- **u_stat:** a bound on the Case B column's statistical scatter. No uncertainty is stated for the data, so it is
+  |Q(x + 0.05) − Q(x − 0.05)| / 2 from the two neighbouring columns (spacing 0.05 Y), a local-smoothness bound. It
+  includes genuine x-variation, which makes it conservative.
+- The rev 1 terms "0.5" (misquoted: the ZPG M+O spread is +0.05 to −0.80) and "2σ" are dropped. u_num is a bound, not
+  a σ.
+
+**Stations, unchanged.** Case B x/Y −4.0, −3.5, −3.0, −2.5 and −2.0 (nearest column), excluding x_sep − x < 2δ₉₉(x)
+with x_sep = −1.198, then the β ≥ 1 set (β as in §9).
+
+**F4: hypotheses renamed, and the outcome mapping completed.**
+- **N0 (null; rev 1's "R2"):** |Q| ≤ b. No middle/outer ΔU excess beyond the Re_τ-matched reference.
+- **H1 (R1 or R4, not separable):** Q < −b. A middle/outer ΔU excess: the Principle's equilibrium gradient there is
+  too small for the measured stress.
+- **H2 (reported, not predicted):** Q > +b. The middle/outer equilibrium gradient is too large.
+
+**Set rule** (2/3 or more of the resolved β ≥ 1 stations, minimum 3):
+- **H1 holds:** the middle/outer ΔU excess seen (diagnostically) on Rkein recurs on held-out Case B. R1 and R4 stay
+  unseparated. **No statement about the sign of W follows:** Q < −b does not imply W > 0 (Bobke has a negative M+O
+  excess and negative W_P throughout).
+- **N0 holds:** no excess beyond the reference on Case B.
+- **Neither** (no class reaches 2/3, including mixes with H2): reported per station. Ledger #93 stays open with the
+  per-station classes recorded, and no class is claimed.
+
+**F5: NO VERDICT handling.** With fewer than 3 resolved β ≥ 1 stations, the result is NO VERDICT and ledger #93 stays
+open.
+- No station is re-selected, no β threshold is relaxed, and no other Case B x is added after the run.
+- Any further test needs a new held-out set, frozen afresh and judged.
+- **The risk is real.** On the near-twin Case A, β is 0.52 at x/Y −3.0 (T72′ log). Case B has a stronger imposed
+  gradient: dŨ_e/dx is −0.077 at −4 against Case A's −0.0024 (D70 rev 3 layout), so β ≥ 1 is likely there. That is
+  not established.
+- All the stations come from one developing layer, so any verdict is evidence from a single flow.
+
+**F3: the complete Case B exposure list** (by git grep and reading of committed logs on main; corrected):
+- **wildcard:** a22, a24_common, a24_h6_wallblock, a24_precondition, a27_retabulate, a28_common_density, a29, a32, d1,
+  d3 (d3 computes l_m on Case B in the bubble).
+- **cleanslate:**
+  - t12_thin_layer: thin-layer balance FAILS at 55 upstream Case B stations.
+  - diag_t12_upstream: its log, line 5, gives the thin-layer terms F1/F2 on Case B at x = −3.90 … −2.10, the Phase B
+    stations themselves. This bears on R4.
+  - R108 Coleman code: crashed, no Case B numbers.
+- **nonlocal:** i22 (i22.out lines 378–382; Case B x/Y −1…0).
+- **This line:**
+  - D70 rev 3 printed the Case B surface layout (x, δ₉₉.₅, Re_θ, Ũ_e, dŨ_e/dx).
+  - The near-twin Case A (Re 40000; inflow Re_θ 601 against 576): its W_P, X_in, β and Re_τ at x/Y −3.0…−2.0 are in
+    `turbmom_d72_t72.log`, lines 40–42. A Case A W_P of −1.9 to +1.8 at β 0.5–6.2 was seen.
+- **Blindness:** no script computes S_eq, l_P, Q or a region ΔU on Case B (`git grep columns_caseB` in validation/:
+  none). Phase B is blind in Q, and the Case A twin and the thin-layer diagnostics are declared.
+
+**F6: Phase A decides no rival.** §8's rival sentence is withdrawn (above). Ledger #93 no longer lists Phase A as
+evidence, and no longer says "positive W" for Bobke (Bobke's W_P is −2.6 to −12.0).
+
+**F7: §8 figure fixed** (0.79–1.38 U⁺).
+
+**Script:** `validation/turbmom_d73_phaseB.py`, written only after the judge passes this revision.
