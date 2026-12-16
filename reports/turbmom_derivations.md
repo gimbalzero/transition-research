@@ -11274,3 +11274,103 @@ are what §3-§5 compute.
 **Order of work.** §3 exact consequences (E-a ... ), then the numerical evaluation of M1-M8 in
 `validation/turbmom_d78_marginal.py` (each number logged and committed), then comparison with measured κ, B and the
 free-shear bands in a later commit, then §6 (prediction or scoped negative).
+
+### 1. Question and literature
+
+**Question.** Can the requirement that the mean flow, with its own eddy viscosity in the linearised operator, be
+neutrally stable set κ and B (then a free-shear number) with nothing matched to data? Literature as in §0: Malkus 1956;
+Reynolds & Tiederman 1967; Reynolds & Hussain 1972; del Álamo & Jiménez 2006; Pujals et al. 2009; Kashyap et al. 2024;
+Lessen 1978; energy stability of plane Poiseuille flow (Joseph & Carmi 1969, Re_E 49.6 at α = 0, β 2.04, used here as
+a solver check only). Orszag 1971 (Re_c 5772.22, α 1.02056) as a solver check. None read in full in this session; the
+two numbers used are reproduced by the script, not relied on. The coordinator's fresh prior-art check is pending and
+will be added when received.
+
+**Which operator, and why the known results do not decide it (the Reynolds & Tiederman obstacle).** Their result is
+about L_mol, temporal 2-D modes, and the Cess profile at measured constants; del Álamo & Jiménez and Kashyap et al. are
+about L_ev0 at the measured profile. Both say the measured profile is not neutral under those operators. Neither
+decides (i) where along a family the neutral member lies and whether it drifts with Re_τ, (ii) the energy criterion,
+under which the measured profile is not stable (transient growth is reported), so a neutral member lies on the other
+side, (iii) the self-similar log layer alone, where §3 shows the condition needs no family, or (iv) any free-shear
+posing of the same condition. D78 computes those.
+
+### 2. Governing equations
+
+- Mean: (ν + ν_t)U′ = τ, τ = τ_w(1 − η) in a channel (exact); thin-layer similarity equations for jets, wakes and the
+  mixing layer with uniform ν_t (closure, §4).
+- Disturbance: incompressible Navier-Stokes linearised about U(y), parallel flow, normal modes
+  exp(i(αx + βz) + λt), with the disturbance stress of L_mol, L_ev0 or L_ev1 (§0).
+- Energy: dE/dt = P − D with P = −∫U′ Re(u*v) dy and D = ∫ τ_ij s_ij* dy (the operator's own stress); energy-neutral
+  when max P/D over divergence-free fields with the boundary conditions equals 1.
+
+### 3. Exact consequences (`validation/turbmom_d78_exact.py`, `.log`)
+
+- **E-a (R1).** A uniform shift U → U + c multiplies the modal eigenvalue by a frequency shift −iαc only; the energy
+  functional contains U′ only. Every criterion in §0 is Galilean invariant.
+- **E-b (L_ev1).** Linearising ν_t = l²|S| at fixed l about simple shear gives δτ_ij = 2ν_t s_ij + 2ν_t s_xy in the xy
+  and yx components only (sympy residual 0). L_ev1 is therefore an anisotropic operator with doubled shear viscosity
+  in one component; it is tensorial (R2) because it is the exact linearisation of a tensor closure.
+- **E-c (temporal = spatial at neutrality).** A neutral mode has real α, β and real frequency; it is a neutral mode of
+  both the temporal and the spatial problem. The neutral boundary of a convectively unstable family is therefore the
+  same set in both readings (absolute instability excepted, which needs reverse flow of order 15-20%; no profile here
+  has reverse flow). The modal conditions M1-M3 do not depend on the choice.
+- **E-d (log layer; no family needed).** In a constant-stress layer with U′ = u_τ/(κy), the mean-balance eddy
+  viscosity is ν_m = κu_τy − ν exactly (residual 0). For y⁺ ≫ 1/κ, under y = λỹ, (α, β) = (α̃, β̃)/λ, t = λt̃/u_τ, the
+  L_ev0 and L_ev1 operators equal their λ = 1, B = 0 form plus the frequency shift iα̃(ln λ/κ + B) (sympy residual 0).
+  So every growth rate of a log-layer mode is (u_τ/λ) g(κ, α̃, β̃): **B and the height do not enter any log-layer
+  stability condition; κ is the only number such a condition can fix.** Under L_mol, ν breaks the invariance (local
+  Reynolds number y⁺/κ), so M1 has no log-layer reduction.
+- **E-e (degeneracy of "largest growth rate zero" in an unbounded self-similar layer).** By E-d, if g < 0 for a scale-
+  invariant family of modes, sup over scales of the growth rate is 0, approached as λ → ∞. "Largest growth rate = 0" is
+  then met by every stable log layer and fixes nothing; the log-layer form must use the scale-relative growth g (M8),
+  or be posed in a bounded flow (M1-M4 in the channel at given Re_τ).
+- **E-f (M6 has no content).** The local short-wave (WKB) problem at any height of any parallel shear flow is the
+  Kelvin-mode problem of uniform shear S = U′(y): |k|²v̂ = |k₀|²v̂₀ exp(−ν∫|k|²dt) (residual 0), whose exponential
+  rate is 0 without viscosity and −∞ (as −νS²k_x²t³/3) with it; streaks (k_x = 0) grow algebraically. So local
+  marginality is met by every profile (inviscid) or by none (viscous): **M6 fixes nothing.**
+- **E-g (energy bounds modal).** D(L_ev1) = D(L_ev0) + ∫4ν_t|s_xy|² ≥ D(L_ev0). Energy stability implies modal stability
+  for the same operator (standard: a growing normal mode has growing energy). Hence for any family monotone in κ:
+  κ_m ≤ κ_E for each operator, and κ_E(L_ev1) ≤ κ_E(L_ev0).
+- **E-h (no energy-marginal state in an unbounded layer with a net velocity jump).** For a parallel layer with
+  ∫U′dy = ΔU ≠ 0 and any bounded viscosity ν, the divergence-free test fields u = −g, v = g, w = iv′/β, g = e^{−(y/L)²},
+  β = 1/L have P → ΔU and D = 4√(2π) ν/L (sympy), so P/D ≥ √2 ΔU L/(8√π ν) → ∞. **No finite eddy viscosity makes a
+  parallel mixing layer energy-stable: M4 and M4′ have no solution there.** Jets and wakes (∫U′dy = 0 on each side of
+  the axis by symmetry) are not covered by this argument. A wall layer is not either: no-slip at the wall removes the
+  long-wave production.
+- **E-j (the wall is invisible to the log-layer energy supremum).** The least Dirichlet cost of taking u from 1 at
+  height Y to 0 at the wall is 1/∫dy/ν_T: zero in a pure log layer (κ/ln(Y/y₀) → 0), κ/ln(1 + κY⁺) → 0 in the composite
+  inner layer. So the pure log-layer energy supremum is the one with v(0) = 0 only, and a channel approaches it like
+  1/ln(κY⁺): **an energy condition evaluated in a channel drifts with ln Re_τ by construction.**
+- **E-k (what an extremum can do to B).** With ν_T⁺ = 1 + κy⁺(1 − e^{−y⁺/A}), B rises monotonically with A, and
+  B(A → 0) = ln κ/κ (sympy). If the neutral κ does not depend on A (E-d: the log layer does not see the buffer), the
+  Malkus extremum (greatest transport, i.e. least B) drives A to the family boundary A → 0, B = ln κ/κ < 0.
+- **E-s (free-shear conversions).** Uniform-ν_T similarity: plane jet S = 4 arccosh√2/R_b = 3.5255/R_b; plane wake
+  S = 2 ln 2/R (y_½, U_s); round jet S = 8√(√2 − 1)/R_{r0} = 5.1488/R_{r0} (residuals 0; the round-jet value by direct
+  substitution into the axisymmetric thin-layer equations).
+- **Degrees of freedom (exact counting).** A modal or energy condition is one scalar equation per flow (the supremum
+  over the wavenumbers is a number). It fixes at most one number per flow: κ in a log layer (E-d), one family number in
+  a channel at given Re_τ, R_T (hence S) in a one-number free-shear family. B needs a second independent equation; the
+  only one in §0 is the extremum M5, whose content is fixed by E-k. Functional conditions: M6 is empty (E-f); M7
+  reduces, on a log layer, to the single equation g(κ) = 0 (E-d), since neutrality at one scale is neutrality at all.
+- **Laminar limit (R5).** Plane Poiseuille is modally stable below Re_cl 5772.22 (Re_τ 107.4) and energy-stable below
+  Re_cl 49.6 (Re_τ 9.96); M1-M3 give ν_t = 0 below Re_τ 107.4, M4 below 9.96 (script part V reproduces both values).
+  Neither threshold is the observed one (sustained channel turbulence sets in near Re_τ of order 50-100, subcritically);
+  this is reported, not used.
+
+### 4. Closure assumptions
+
+| # | Statement | Physics | Where it should fail | Ledger |
+|---|---|---|---|---|
+| A78.1 | The disturbance feels the mean flow's eddy viscosity (L_ev0), or its l²\|S\| linearisation (L_ev1) | eddies much smaller than the disturbance, scale separation | disturbances of the eddies' own size, which is every scale in a log layer (no scale separation) | new |
+| A78.2 | Parallel mean flow | fully developed channel exact; similarity layers slowly spreading | long waves in free layers (wavelength comparable with the spreading length) | new |
+| A78.3 | Marginality: the realised ν_t is the least that makes the mean flow neutral (modal or energy) | Malkus 1956; Lessen 1978 | everywhere the measured flow is not neutral (Reynolds & Tiederman; del Álamo & Jiménez) | new |
+| A78.4 | Free shear: ν_t uniform across the layer (the only one-number constant-free family available) | Prandtl 1942 | the edges (intermittency) | existing class (Results 54-59) |
+| A78.5 | Wall families W1 (Cess) or W2′ (§5) with A held | chosen structures | outer and buffer shapes | chosen |
+
+**Deviation from §0, before any evaluation:** family W2 (two-wall mixing length) is replaced by W2′ (W1 with the
+Reichardt outer factor (1 + 2ỹ²)/3 replaced by 1, three times the centreline ν_t). Reason: W2's ν_t has a cusp
+∝ |ỹ|^½ at the centreline (D77 E3), which makes ν_T′ singular in the operator. W2′ keeps the purpose (a second outer
+shape for sensitivity).
+
+**SEEN during solver set-up, before the roots below were computed:** at the Cess values κ 0.426, A 25.4 (del Álamo &
+Jiménez) and Re_τ 550, the least-damped modal rate is −0.056 (L_mol) and −0.39 (L_ev0, L_ev1: a Squire mode), and the
+energy ratio max P/D is about 3.8-4.4 (L_ev0) and 3.3-3.7 (L_ev1) at α = 0, β 1-2. So the energy root lies above 0.426.

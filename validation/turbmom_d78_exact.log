@@ -1,0 +1,45 @@
+D78 part 1: exact consequences (sympy) and solver validation
+
+E-b  linearised nu_t = l^2 |S| about simple shear (fixed l)
+  residual delta tau - [2 nu_t s + 2 nu_t s_xy (xy + yx)] = 0
+
+E-d  log-layer eddy-viscosity operator (L_ev0 and L_ev1), v-component of the x-momentum residual
+  tau/U' - kappa u_tau y = 0  (nu_m exact in a log layer)
+  ev0: L[lam, B] - L[1, 0] - (frequency shift i atilde (ln lam/kappa + B)) = 0
+  ev1: L[lam, B] - L[1, 0] - (frequency shift i atilde (ln lam/kappa + B)) = 0
+  -> every growth rate of a log-layer mode is u_tau/lam times a function of (kappa, atilde, btilde); B and lam do not enter it
+
+E-f  Kelvin mode of uniform shear S (local WKB problem at any height of any parallel profile)
+  residual of d/dt(|k|^2 v) = -nu |k|^4 v for v = v0 |k0|^2/|k|^2 exp(-nu int|k|^2): 0
+  inviscid exponential rate lim ln|v|/t = 0
+  viscous exponent ~ -nu S^2 k_x^2 t^3/3: S**2*k_x**2/3 (coefficient of t^3)
+  k_x = 0 (streaks): u = u0 - S v t with v decaying: algebraic, rate 0 inviscid, negative viscous
+
+E-g  energy method: L_ev1 dissipation minus L_ev0 dissipation = 4 nu_t |s_xy|^2 >= 0
+  (2 nu_t s_xy)(s_xy) + (2 nu_t s_yx)(s_yx) = 4*nu_t*s_xy**2
+
+E-h  unbounded parallel layer with velocity jump dU, uniform nu: test fields of width L >> layer width d
+  dissipation D(L) = 4*sqrt(2)*sqrt(pi)*nu/L
+  production P(L) = sqrt(2)*sqrt(pi)*DeltaU*L*erf(sqrt(2)*d/(2*L))/(2*d)
+  lim_(L->oo) P = DeltaU;  P/D ~ sqrt(2)*DeltaU*L/(8*sqrt(pi)*nu)
+  -> P/D grows like L: no finite viscosity makes such a layer energy-stable
+
+E-s  uniform-nu_T similarity relations (spreading S of the half-velocity point)
+  plane jet: F''' + 2 (F F')' with F = tanh: 0  => S_b = 4/R_b; S = 4 arccosh(sqrt2)/R_b = 3.5255/R_b
+  plane wake: (U_inf/U_s) dy_h/dx = 2 ln2 / R: residual 0  (2 ln2 = 1.3863)
+  round jet: axisymmetric thin-layer residual vanishes for r0' = s with s = [8/R]  => S = sqrt(sqrt2 - 1) * 8/R = 5.1488/R
+
+E-j  cost of bringing u to zero at the wall (Dirichlet energy with weight nu_T): inf int_0^Y nu_T u'^2 dy over u(0) = 0, u(Y) = 1 equals 1 / int_0^Y dy/nu_T
+  pure log layer nu_T = kappa y, ramp starting at y0: cost = kappa/log(Y/y_0); limit y0 -> 0: 0
+  composite inner layer nu_T+ = 1 + kappa y+ (A = 0): cost = kappa/log(Y*kappa + 1); limit Y+ -> oo: 0
+  -> in a pure log layer no-slip on u (and w) costs nothing: the energy supremum equals the one with only v(0) = 0; in a channel the approach is like 1/ln(kappa Y+)
+
+E-k  additive constant B of the inner family nu_T+ = 1 + kappa y+ (1 - exp(-y+/A)) (exact quadrature)
+  A -> 0 (no damping): B = log(kappa)/kappa
+  dB/dA > 0: nu_T+ decreases pointwise as A grows, so U+' = 1/nu_T+ and B increase (monotone, exact)
+
+V  solver validation
+  plane Poiseuille Re_cl 5772.22, alpha 1.02056, N 80: largest growth rate -1.66e-07 (0 expected)
+  plane Poiseuille Re_cl 5772.22, alpha 1.02056, N 120: largest growth rate -1.66e-07 (0 expected)
+  plane Poiseuille energy limit Re_cl 49.6, alpha 0, N 40: P/D at beta 1.8, 2.04, 2.3 = 0.9886 0.9999 0.9897 (1 at 2.04 expected)
+  plane Poiseuille energy limit Re_cl 49.6, alpha 0, N 60: P/D at beta 1.8, 2.04, 2.3 = 0.9886 0.9999 0.9897 (1 at 2.04 expected)
