@@ -1,0 +1,314 @@
+{
+ "id": "D78",
+ "source": "reports/turbmom_derivations.md#D78",
+ "coverage": {
+  "status": "partial",
+  "missing": "E-a, E-c, E-e and E-g are paper arguments; the jet and wake extension of E-h is a numerical witness with a paper scaling; the comparison (section 6) lines are not listed as observations beyond B; no judge report yet"
+ },
+ "claims": [
+  {
+   "id": "D78.Eb",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E-b: linearising nu_t = l^2|S| at fixed l about simple shear gives delta tau_ij = 2 nu_t s_ij + 2 nu_t s_xy in the xy and yx components only (L_ev1).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d78_exact.log",
+     "match": "residual delta tau - \\[2 nu_t s \\+ 2 nu_t s_xy \\(xy \\+ yx\\)\\] = (?P<v>\\S+)",
+     "text": "0",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D78.Ed",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E-d: in a constant-stress log layer nu_m = kappa u_tau y exactly (nu neglected), and the L_ev0 and L_ev1 operators under y = lam*y~ equal their lam = 1, B = 0 form plus a frequency shift; B and the height cannot enter any log-layer growth rate; kappa is the only number such a condition can fix.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d78_exact.log",
+     "match": "tau/U' - kappa u_tau y = (?P<v>\\S+)  \\(nu_m",
+     "text": "0",
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d78_exact.log",
+     "match": "L\\[lam, B\\] - L\\[1, 0\\] - \\(frequency shift i atilde \\(ln lam/kappa \\+ B\\)\\) = (?P<v>\\S+)",
+     "text": "0",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "D78.Ef",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E-f: the local (WKB, Kelvin-mode) problem at any height of a parallel shear flow has exponential rate 0 inviscid and -infinity viscous; local marginality (M6) fixes nothing.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d78_exact.log",
+     "match": "for v = v0 \\|k0\\|\\^2/\\|k\\|\\^2 exp\\(-nu int\\|k\\|\\^2\\): (?P<v>\\S+)",
+     "text": "0",
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d78_exact.log",
+     "match": "inviscid exponential rate lim ln\\|v\\|/t = (?P<v>\\S+)",
+     "text": "0",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D78.Eh",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E-h: in an unbounded parallel layer with a net velocity jump and any bounded viscosity, divergence-free test fields of width L give P/D growing like L: no energy-marginal state exists for a mixing layer (M4, M4').",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d78_exact.log",
+     "match": "P/D -> oo as L -> oo: (?P<v>\\S+)",
+     "text": "True",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D78.Ej",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E-j: the least weighted Dirichlet cost of taking u to zero at the wall is 1/int dy/nu_T: zero in a pure log layer, kappa/ln(1+kappa Y+) in the composite inner layer; the log-layer energy supremum is the one with v(0) = 0 only, and a channel approaches it like 1/ln(kappa Y+).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d78_exact.log",
+     "match": "ramp starting at y0: cost = kappa/log\\(Y/y_0\\); limit y0 -> 0: (?P<v>\\S+)",
+     "text": "0",
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d78_exact.log",
+     "match": "cost = kappa/log\\(Y\\*kappa \\+ 1\\); limit Y\\+ -> oo: (?P<v>\\S+)",
+     "text": "0",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D78.Ek",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E-k: for nu_T+ = 1 + kappa y+(1 - exp(-y+/A)), B rises with A and B(A -> 0) = ln(kappa)/kappa; an extremum of transport at A-independent kappa drives A to 0.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d78_exact.log",
+     "match": "B\\(A -> 0\\) equals ln\\(kappa\\)/kappa: (?P<v>\\S+)",
+     "text": "True",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D78.Es",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E-s: uniform-nu_T similarity relations: plane jet S = 4 arccosh(sqrt2)/R_b, plane wake S = 2 ln2/R, round jet S = 8 sqrt(sqrt2 - 1)/R.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d78_exact.log",
+     "match": "plane jet: F''' \\+ 2 \\(F F'\\)' with F = tanh: (?P<v>\\S+)  =>",
+     "text": "0",
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d78_exact.log",
+     "match": "plane wake: \\(U_inf/U_s\\) dy_h/dx = 2 ln2 / R: residual (?P<v>\\S+)  \\(",
+     "text": "0",
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d78_exact.log",
+     "match": "round jet spreading constant s equals 8/R: (?P<v>\\S+)",
+     "text": "True",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D78.V",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Solver validation: plane Poiseuille at Re_cl 5772.22, alpha 1.02056 is neutral (Orszag 1971); energy limit 49.6 at beta 2.04 gives P/D 1 (Joseph & Carmi 1969).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d78_exact.log",
+     "match": "N \\d+: largest growth rate (?P<v>\\S+) \\(0 expected\\)",
+     "min": -1e-05,
+     "max": 1e-05,
+     "count": 2
+    },
+    {
+     "log": "validation/turbmom_d78_exact.log",
+     "match": "P/D at beta 1.8, 2.04, 2.3 = \\S+ (?P<v>\\S+) \\S+ \\(1 at 2.04 expected\\)",
+     "min": 0.999,
+     "max": 1.001,
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "D78.A78.1",
+   "kind": "assumption",
+   "statement": "A78.1: the disturbance feels the mean flow's eddy viscosity, frozen (L_ev0) or as its l^2|S| linearisation (L_ev1)."
+  },
+  {
+   "id": "D78.A78.2",
+   "kind": "assumption",
+   "statement": "A78.2: parallel mean flow (exact in the channel; assumed in free layers)."
+  },
+  {
+   "id": "D78.A78.3",
+   "kind": "assumption",
+   "statement": "A78.3: marginality: the realised nu_t is the least that makes the mean flow neutral (modal or energy)."
+  },
+  {
+   "id": "D78.A78.4",
+   "kind": "assumption",
+   "statement": "A78.4: free shear: nu_t uniform across the layer."
+  },
+  {
+   "id": "D78.A78.5",
+   "kind": "assumption",
+   "statement": "A78.5: wall families W1 (Cess) or W2' with A held (chosen structures)."
+  },
+  {
+   "id": "D78.M8",
+   "kind": "conditional",
+   "proof": "numeric",
+   "under": [
+    "D78.A78.1",
+    "D78.A78.3"
+   ],
+   "statement": "Log-layer energy marginality fixes kappa_E = sqrt(Phi) = 0.6243 (L_ev0) and 0.5643 (L_ev1), with no family, Re_tau, A or B.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d78_loglayer.log",
+     "match": "kappa_E \\(log layer, ev0\\) = sqrt\\(Phi\\) = (?P<v>\\S+)",
+     "min": 0.624,
+     "max": 0.6246,
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d78_loglayer.log",
+     "match": "kappa_E \\(log layer, ev1\\) = sqrt\\(Phi\\) = (?P<v>\\S+)",
+     "min": 0.564,
+     "max": 0.5646,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D78.Mmodal",
+   "kind": "conditional",
+   "proof": "numeric",
+   "under": [
+    "D78.A78.3",
+    "D78.A78.5"
+   ],
+   "statement": "Modal marginality (L_mol, L_ev0, L_ev1) of the wall families at Re_tau 180 and 550 (A 20-30, W2') is reached at kappa 0.012-0.018: a nearly laminar profile at the TS boundary (alpha about 1, beta 0); at Re_tau 2000 the sign changes between kappa 0.005 and 0.010.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d78_channel.log",
+     "match": "modal \\S+\\s+Re_tau\\s+\\d+ \\S+ A\\s+\\S+ kappa_m = (?P<v>\\S+)",
+     "min": 0.005,
+     "max": 0.03
+    },
+    {
+     "log": "validation/turbmom_d78_channel2000.log",
+     "match": "kappa 0.005: sup growth (?P<v>\\S+) \\(N 160",
+     "min": 1.0,
+     "max": 3.0,
+     "count": 2
+    },
+    {
+     "log": "validation/turbmom_d78_channel2000.log",
+     "match": "kappa 0.010: sup growth (?P<v>\\S+) \\(N 160",
+     "min": -0.5,
+     "max": -0.01,
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "D78.Menergy",
+   "kind": "conditional",
+   "proof": "numeric",
+   "under": [
+    "D78.A78.1",
+    "D78.A78.3",
+    "D78.A78.5"
+   ],
+   "statement": "Energy marginality of the channel families (W1 with A 20-30, W2') is reached at kappa_E 0.76-1.06, set by outer (W1) or buffer-scale (W2') streaks; below Re_tau 550 it drifts, from 550 to 2000 it changes by under 0.5%.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d78_channel.log",
+     "match": "energy ev[01] Re_tau\\s+\\d+ \\S+ A\\s+\\S+ kappa_E = (?P<v>\\S+)",
+     "min": 0.7,
+     "max": 1.2
+    },
+    {
+     "log": "validation/turbmom_d78_channel2000.log",
+     "match": "energy ev[01] Re_tau\\s+\\d+ W1 A 25.4: kappa_E = (?P<v>\\S+)",
+     "min": 0.7,
+     "max": 1.2,
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "D78.Mfree",
+   "kind": "conditional",
+   "proof": "numeric",
+   "under": [
+    "D78.A78.1",
+    "D78.A78.2",
+    "D78.A78.4"
+   ],
+   "statement": "No parallel free layer (plane jet, plane wake, mixing layer) has an energy-neutral state: mu1 grows as beta -> 0 with local exponent tending to 1/2 (jet, wake) and 1 (mixing layer).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d78_freeshear.log",
+     "match": "beta  0.025: mu1 = \\S+ \\(N 160\\) \\S+ \\(N 240\\) \\S+ \\(N 240, domain x2\\)  local exponent d ln mu1 / d ln\\(1/beta\\) = (?P<v>\\S+)",
+     "min": 0.45,
+     "max": 1.1,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "D78.OB",
+   "kind": "observation",
+   "statement": "Measured B from the committed channel DNS (mean of U+ - ln(y+)/kappa over y+ 100 to 0.15 Re_tau): 4.2 at kappa 0.38 to 5.2-5.3 at kappa 0.41 (Re_tau 2003, 4179).",
+   "data": [
+    "data/channel_dns/hoyas_jimenez_Re2000.prof",
+    "data/channel_dns/lozano_jimenez_Re4200.prof"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d78_compare.log",
+     "match": "B over y\\+ 100-\\d+ = (?P<v>\\S+) \\(kappa 0.38\\)",
+     "min": 4.0,
+     "max": 4.4,
+     "count": 2
+    },
+    {
+     "log": "validation/turbmom_d78_compare.log",
+     "match": "\\(kappa 0.38\\) to (?P<v>\\S+) \\(kappa 0.41\\)",
+     "min": 5.0,
+     "max": 5.5,
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

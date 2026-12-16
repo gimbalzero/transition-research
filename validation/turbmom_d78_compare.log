@@ -1,0 +1,57 @@
+D78 part 5: committed D78 numbers against measured values
+
+measured kappa band (requirements.md L1): 0.38-0.41
+  hoyas_jimenez_Re2000.prof: B over y+ 100-300 = 4.22 (kappa 0.38) to 5.22 (kappa 0.41)
+  lozano_jimenez_Re4200.prof: B over y+ 100-627 = 4.19 (kappa 0.38) to 5.29 (kappa 0.41)
+
+kappa from the conditions (logs) against the band
+  modal  mol Re_tau  180 W1  A 25.4: kappa 0.0176 = 0.043-0.046 x the band
+  modal  ev0 Re_tau  180 W1  A 25.4: kappa 0.0173 = 0.042-0.046 x the band
+  modal  ev1 Re_tau  180 W1  A 25.4: kappa 0.0171 = 0.042-0.045 x the band
+  energy ev0 Re_tau  180 W1  A 25.4: kappa 1.0621 = 2.590-2.795 x the band
+  energy ev1 Re_tau  180 W1  A 25.4: kappa 0.9613 = 2.345-2.530 x the band
+  modal  mol Re_tau  550 W1  A 25.4: kappa 0.0136 = 0.033-0.036 x the band
+  modal  ev0 Re_tau  550 W1  A 25.4: kappa 0.0133 = 0.032-0.035 x the band
+  modal  ev1 Re_tau  550 W1  A 25.4: kappa 0.0131 = 0.032-0.034 x the band
+  energy ev0 Re_tau  550 W1  A 25.4: kappa 0.9743 = 2.376-2.564 x the band
+  energy ev1 Re_tau  550 W1  A 25.4: kappa 0.8776 = 2.140-2.309 x the band
+  modal  ev0 Re_tau  550 W1  A 20.0: kappa 0.0119 = 0.029-0.031 x the band
+  energy ev0 Re_tau  550 W1  A 20.0: kappa 0.9506 = 2.319-2.502 x the band
+  energy ev1 Re_tau  550 W1  A 20.0: kappa 0.8557 = 2.087-2.252 x the band
+  modal  ev0 Re_tau  550 W1  A 30.0: kappa 0.0148 = 0.036-0.039 x the band
+  energy ev0 Re_tau  550 W1  A 30.0: kappa 0.9954 = 2.428-2.619 x the band
+  energy ev1 Re_tau  550 W1  A 30.0: kappa 0.8971 = 2.188-2.361 x the band
+  modal  ev0 Re_tau  550 W2p A 25.4: kappa 0.0141 = 0.034-0.037 x the band
+  energy ev0 Re_tau  550 W2p A 25.4: kappa 0.8322 = 2.030-2.190 x the band
+  energy ev1 Re_tau  550 W2p A 25.4: kappa 0.7605 = 1.855-2.001 x the band
+  energy ev0 Re_tau 2000 W1  A 25.4: kappa 0.9780 = 2.385-2.574 x the band
+  energy ev1 Re_tau 2000 W1  A 25.4: kappa 0.8775 = 2.140-2.309 x the band
+  energy ev0 log layer (no family, no Re_tau): kappa 0.6243 = 1.523-1.643 x the band
+  energy ev1 log layer (no family, no Re_tau): kappa 0.5643 = 1.376-1.485 x the band
+  (coincidence noted in D78 section 6: Phi = kappa_E^2 for ev0 = 0.3898; no committed condition gives kappa = Phi)
+  (coincidence noted in D78 section 6: Phi = kappa_E^2 for ev1 = 0.3184; no committed condition gives kappa = Phi)
+
+Re_tau 2000 modal signs (no root): mol kappa 0.005: +2.031e+00; mol kappa 0.010: -9.851e-02; mol kappa 0.020: -7.225e-02; mol kappa 0.040: -5.200e-02; ev0 kappa 0.005: +1.988e+00; ev0 kappa 0.010: -1.947e-01; ev0 kappa 0.020: -1.953e-01; ev0 kappa 0.040: -1.964e-01
+
+B of the neutral members against the measured range (logs)
+  Re_tau  180 mol : kappa 0.0176, B -204.044
+  Re_tau  180 ev0 : kappa 0.0173, B -207.833
+  Re_tau  180 ev1 : kappa 0.0171, B -211.786
+  Re_tau  180 E0  : kappa 1.0621, B +5.487
+  Re_tau  180 E1  : kappa 0.9613, B +5.574
+  Re_tau  550 mol : kappa 0.0136, B -283.395
+  Re_tau  550 ev0 : kappa 0.0133, B -291.622
+  Re_tau  550 ev1 : kappa 0.0131, B -299.626
+  Re_tau  550 E0  : kappa 0.9743, B +5.563
+  Re_tau  550 E1  : kappa 0.8776, B +5.638
+  Re_tau 2000 E0  : kappa 0.9780, B +5.560
+  Re_tau 2000 E1  : kappa 0.8775, B +5.638
+  extremum M5 on the log-layer energy root kappa 0.6243: A -> 0, B = ln(kappa)/kappa = -0.755
+  extremum M5 on the log-layer energy root kappa 0.5643: A -> 0, B = ln(kappa)/kappa = -1.014
+
+free shear (benchmark bands from src/turbmom/scorecard.py)
+  M2 plane jet: S 0.878 against 0.100-0.110 (8.0-8.8 x)
+  M2 plane wake: S 0.369 against 0.060-0.105 (3.5-6.2 x)
+  M4 plane jet: no neutral state; already at beta 0.025 S_E >= 6.31 against 0.100-0.110
+  M4 plane wake: no neutral state; already at beta 0.025 S_E >= 2.64 against 0.060-0.105
+  mixing layer: no neutral state under M2 or M4 (log); band 0.06-0.11

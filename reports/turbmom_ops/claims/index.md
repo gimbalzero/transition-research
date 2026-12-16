@@ -18,6 +18,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D71](D71.json) | partial: missing A1′ not run (frozen, §8); P is a prediction to be added with its freeze commit after the run; F1/F2 are code facts stated in words | 0 | 0 | 0 | 2 | 3 | 0 | 0 / 0 / 0 |
 | [D76](D76.json) | partial: missing NEGATIVE (rev 2): rule and P76 withdrawn; E2b, E1c and E1' are paper proofs; judge report 1 UNSOUND on rev 1 | 0 | 11 | 0 | 3 | 5 | 3 | 0 / 0 / 1 |
 | [D77](D77.json) | partial: missing rev 1: E5c, E9, Rp, Rq, Rc, R1e, R1f are paper proofs; P7, K2, A3 not attempted; s, the 0.5 centre level and min() not examined; judge report 1 SOUND WITH LIMITS on the original | 0 | 11 | 7 | 7 | 5 | 5 | 0 / 0 / 0 |
+| [D78](D78.json) | partial: missing E-a, E-c, E-e and E-g are paper arguments; the jet and wake extension of E-h is a numerical witness with a paper scaling; the comparison (section 6) lines are not listed as observations beyond B; no judge report yet | 0 | 7 | 5 | 0 | 5 | 1 | 0 / 0 / 0 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -190,6 +191,29 @@ lemmas. Read the `paper` column and the coverage column first.
 | D77.R1e | conditional | paper | no | R1e/S5: the S2 member p = 1 gives a channel wake of about 2.9 (core-cut estimate) against a measured margin of 0.27; rejected by the calibration case's data. No member of the finite-Re set survives S1-S5. |
 | D77.R1f | conditional | paper | no | R1f/T1-T4: no q survives; the near-match q = 0.361 (T3) uses the fitted p and the non-generic member p + q = 1 (nu_t -> 0 on the axis), which O5 contradicts; disclosed before evaluation; not a derivation. |
 | D77.R1h | exact | numeric | no | R1h: in the far plane wake sigma/kappa^2 is strictly increasing over 400 c in [1.0005, 3] (numerical witness). |
+
+## D78
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D78.Eb | exact | symbolic | yes | E-b: linearising nu_t = l^2/S/ at fixed l about simple shear gives delta tau_ij = 2 nu_t s_ij + 2 nu_t s_xy in the xy and yx components only (L_ev1). |
+| D78.Ed | exact | symbolic | yes | E-d: in a constant-stress log layer nu_m = kappa u_tau y exactly (nu neglected), and the L_ev0 and L_ev1 operators under y = lam*y~ equal their lam = 1, B = 0 form plus a frequency shift; B and the height cannot enter any log-layer growth rate; kappa is the only number such a condition can fix. |
+| D78.Ef | exact | symbolic | yes | E-f: the local (WKB, Kelvin-mode) problem at any height of a parallel shear flow has exponential rate 0 inviscid and -infinity viscous; local marginality (M6) fixes nothing. |
+| D78.Eh | exact | symbolic | yes | E-h: in an unbounded parallel layer with a net velocity jump and any bounded viscosity, divergence-free test fields of width L give P/D growing like L: no energy-marginal state exists for a mixing layer (M4, M4'). |
+| D78.Ej | exact | symbolic | yes | E-j: the least weighted Dirichlet cost of taking u to zero at the wall is 1/int dy/nu_T: zero in a pure log layer, kappa/ln(1+kappa Y+) in the composite inner layer; the log-layer energy supremum is the one with v(0) = 0 only, and a channel approaches it like 1/ln(kappa Y+). |
+| D78.Ek | exact | symbolic | yes | E-k: for nu_T+ = 1 + kappa y+(1 - exp(-y+/A)), B rises with A and B(A -> 0) = ln(kappa)/kappa; an extremum of transport at A-independent kappa drives A to 0. |
+| D78.Es | exact | symbolic | yes | E-s: uniform-nu_T similarity relations: plane jet S = 4 arccosh(sqrt2)/R_b, plane wake S = 2 ln2/R, round jet S = 8 sqrt(sqrt2 - 1)/R. |
+| D78.V | exact | numeric | no | Solver validation: plane Poiseuille at Re_cl 5772.22, alpha 1.02056 is neutral (Orszag 1971); energy limit 49.6 at beta 2.04 gives P/D 1 (Joseph & Carmi 1969). |
+| D78.A78.1 | assumption |  | no | A78.1: the disturbance feels the mean flow's eddy viscosity, frozen (L_ev0) or as its l^2/S/ linearisation (L_ev1). |
+| D78.A78.2 | assumption |  | no | A78.2: parallel mean flow (exact in the channel; assumed in free layers). |
+| D78.A78.3 | assumption |  | no | A78.3: marginality: the realised nu_t is the least that makes the mean flow neutral (modal or energy). |
+| D78.A78.4 | assumption |  | no | A78.4: free shear: nu_t uniform across the layer. |
+| D78.A78.5 | assumption |  | no | A78.5: wall families W1 (Cess) or W2' with A held (chosen structures). |
+| D78.M8 | conditional | numeric | no | Log-layer energy marginality fixes kappa_E = sqrt(Phi) = 0.6243 (L_ev0) and 0.5643 (L_ev1), with no family, Re_tau, A or B. |
+| D78.Mmodal | conditional | numeric | no | Modal marginality (L_mol, L_ev0, L_ev1) of the wall families at Re_tau 180 and 550 (A 20-30, W2') is reached at kappa 0.012-0.018: a nearly laminar profile at the TS boundary (alpha about 1, beta 0); at Re_tau 2000 the sign changes between kappa 0.005 and 0.010. |
+| D78.Menergy | conditional | numeric | no | Energy marginality of the channel families (W1 with A 20-30, W2') is reached at kappa_E 0.76-1.06, set by outer (W1) or buffer-scale (W2') streaks; below Re_tau 550 it drifts, from 550 to 2000 it changes by under 0.5%. |
+| D78.Mfree | conditional | numeric | no | No parallel free layer (plane jet, plane wake, mixing layer) has an energy-neutral state: mu1 grows as beta -> 0 with local exponent tending to 1/2 (jet, wake) and 1 (mixing layer). |
+| D78.OB | observation |  | yes | Measured B from the committed channel DNS (mean of U+ - ln(y+)/kappa over y+ 100 to 0.15 Re_tau): 4.2 at kappa 0.38 to 5.2-5.3 at kappa 0.41 (Re_tau 2003, 4179). |
 
 ## wake_proof
 

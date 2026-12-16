@@ -11181,7 +11181,7 @@ p, p + q ∈ {−1, 0, 1, …}, and no member survives the committed conditions 
 
 Nothing is frozen; no solver was run.
 
-## D78 (2026-12-16). Can a marginal-stability condition set the coefficients of a momentum-transport rule (1/κ and B; then an outer or free-shear number) with nothing matched to data? Paper only. Status: OPEN (§0 committed before any evaluation). Helper session `claude/d78-marginal-stability`.
+## D78 (2026-12-16). Can a marginal-stability condition set the coefficients of a momentum-transport rule (1/κ and B; then an outer or free-shear number) with nothing matched to data? Paper only. Status: NEGATIVE (scoped, §7), READY FOR JUDGE (DERIVATION). §0 committed at 6d999b5e before any evaluation; numbers committed at aa39f5c and ba9997b before the comparison (§6). Within linearised parallel-flow stability of the mean (molecular, frozen eddy viscosity, l²|S|-linearised), modal or energy, with local, functional, log-layer and extremum variants: no condition fixes B (log-layer conditions cannot see it, E-d; the extremum sends it to ln κ/κ); modal neutrality gives κ 0.005-0.018 (a TS boundary of a near-laminar flow); energy neutrality gives the constant-free log-layer κ 0.624 (L_ev0) / 0.564 (L_ev1) and 0.76-1.06 in channel families, against 0.38-0.41; no parallel free layer has an energy-neutral state. No prediction frozen. Helper session `claude/d78-marginal-stability`.
 
 ### 0. Candidate marginality conditions (committed before evaluating any of them; order fixed)
 
@@ -11339,7 +11339,10 @@ posing of the same condition. D78 computes those.
 - **E-j (the wall is invisible to the log-layer energy supremum).** The least Dirichlet cost of taking u from 1 at
   height Y to 0 at the wall is 1/∫dy/ν_T: zero in a pure log layer (κ/ln(Y/y₀) → 0), κ/ln(1 + κY⁺) → 0 in the composite
   inner layer. So the pure log-layer energy supremum is the one with v(0) = 0 only, and a channel approaches it like
-  1/ln(κY⁺): **an energy condition evaluated in a channel drifts with ln Re_τ by construction.**
+  1/ln(κY⁺): the log-layer modes inside a channel approach the log-layer value from below, slowly. (Corrected
+  after §5: the sentence first committed here, "an energy condition evaluated in a channel drifts with ln Re_τ by
+  construction", overstated it. The channel's supremum is set by outer streaks, not by log-layer modes, and its
+  root moves 0.4% from Re_τ 550 to 2000.)
 - **E-k (what an extremum can do to B).** With ν_T⁺ = 1 + κy⁺(1 − e^{−y⁺/A}), B rises monotonically with A, and
   B(A → 0) = ln κ/κ (sympy). If the neutral κ does not depend on A (E-d: the log layer does not see the buffer), the
   Malkus extremum (greatest transport, i.e. least B) drives A to the family boundary A → 0, B = ln κ/κ < 0.
@@ -11374,3 +11377,128 @@ shape for sensitivity).
 **SEEN during solver set-up, before the roots below were computed:** at the Cess values κ 0.426, A 25.4 (del Álamo &
 Jiménez) and Re_τ 550, the least-damped modal rate is −0.056 (L_mol) and −0.39 (L_ev0, L_ev1: a Squire mode), and the
 energy ratio max P/D is about 3.8-4.4 (L_ev0) and 3.3-3.7 (L_ev1) at α = 0, β 1-2. So the energy root lies above 0.426.
+
+### 5. Derived results, condition by condition (numbers committed in logs before §6; no measured value read)
+
+Scripts: `validation/turbmom_d78_channel.py` and `turbmom_d78_channel2000.py` (M1-M5 in the channel), `turbmom_d78_loglayer.py` (M8),
+`turbmom_d78_freeshear.py` (free-shear posing), each with its `.log`. Shared operators in
+`validation/turbmom_d78_common.py`, validated in part 1 (Orszag 5772.22 neutral to 2e-7; Joseph-Carmi 49.6 at β 2.04
+gives P/D 0.9999).
+
+| # | Condition | Number(s) fixed | Value(s) (W1, A 25.4 unless stated) | Depends on |
+|---|---|---|---|---|
+| M1 | L_mol modal | κ_m(Re_τ) | 0.0176 (Re_τ 180), 0.0136 (550); at 2000 between 0.005 (growth +2.03) and 0.010 (−0.099), converged N 160/220 | Re_τ (drifts), A, outer shape |
+| M2 | L_ev0 modal | κ_m(Re_τ) | 0.0173 (180), 0.0133 (550); at 2000 between 0.005 (+1.99) and 0.010 (−0.195) | as M1 |
+| M3 | L_ev1 modal | κ_m(Re_τ) | 0.0171 (180), 0.0131 (550); 2000 not evaluated | as M1 |
+| M4 | L_ev0 energy | κ_E(Re_τ) | 1.062 (180), 0.974 (550), 0.978 (2000) | Re_τ below 550 (9%), A (±2%), outer shape (W2′: 0.832) |
+| M4′ | L_ev1 energy | κ_E′(Re_τ) | 0.961 (180), 0.878 (550), 0.878 (2000) | as M4 (W2′: 0.761) |
+| M5 | extremum on M1-M4 | (κ, A) → (κ, B) | A → 0 (family boundary), B = ln κ/κ (E-k) | the family's boundary |
+| M6 | local (WKB) | nothing | identically met or never (E-f) | – |
+| M7 | every wavenumber neutral | on a log layer = M8 | – | – |
+| M8 | log-layer energy | κ | **0.6243 (L_ev0), 0.5643 (L_ev1)** | nothing else: no family, Re_τ, A or B |
+| M8 | log-layer modal | – | not evaluated: U = ln y/κ → −∞ at y = 0, so the pure log-layer modal problem has no wall condition; its finite-Re content is M2/M3 | – |
+
+Free shear (uniform ν_t, A78.4):
+- M2 (modal, = sketch S1, SEEN): plane jet R_T = Re_c 4.017, S 0.878; plane wake Re_c 3.756, S 0.369; mixing layer:
+  growth positive at R_T 2, 0.5, 0.2 (no neutral state found; Re_c = 0 as in S1).
+- M4 (energy): **no neutral state for any of the three.** μ₁ = max P/D at R_T = 1 grows as β → 0 with local exponent
+  0.53 → ½ (plane jet, plane wake) and 1.015 → 1 (mixing layer), converged in N (160/240) and domain (×2) at every β
+  down to 0.025. Paper reading: an even, nearly uniform v over a width 1/β with an odd u has v-dissipation O(νβ)
+  while production stays O(1); optimising the u amplitude gives P/D ∝ β^{−½} in a jet or wake; with a net velocity
+  jump (mixing layer) E-h gives ∝ β^{−1}. At β 0.025 alone the bound is already S_E ≥ 6.3 (plane jet) and 2.6 (plane
+  wake).
+- Round jet: not evaluated. M4 has no planar free-shear state, so no round-jet value can make M4 one rule; M2's
+  round-jet value is S1's (S 0.137, SEEN).
+
+**What the modal neutral member is.** In every modal case the neutral mode is a 2-D wave at α ≈ 1, β = 0, and the
+neutral profile carries ν_t⁺ ≈ κy⁺ with κ ≈ 0.005-0.018: a weakly modified laminar flow at the edge of
+Tollmien-Schlichting instability. The three operators agree to within 3% at Re_τ 180 and 550 because ν_t is tiny there. Modal
+marginality of the mean flow, under any of the three operators, is a statement about TS waves of a nearly laminar
+profile, not about turbulence.
+
+**What the energy neutral member is.** The optimum is a streamwise-uniform streak (α = 0): in the channel at
+β h ≈ 1.5-2 (outer streaks, λ_z ≈ 3-4 h) in W1, β h ≈ 60 in W2′; in the log layer, at every scale (E-d). The channel
+value depends on the family's outer shape and A; the log-layer value depends on nothing.
+
+**Sensitivity (Re_τ 550).** Modal (L_ev0): κ_m 0.0119, 0.0133, 0.0148 at A 20, 25.4, 30; 0.0141 for W2′. Energy:
+κ_E 0.951, 0.974, 0.995 (L_ev0) and 0.856, 0.878, 0.897 (L_ev1) at A 20, 25.4, 30, at outer streaks (β h 1.6-1.8);
+for W2′ (three times the centreline ν_t) the outer streaks are damped and the optimum moves to buffer-scale streaks
+(β h ≈ 60, λ_z⁺ ≈ 58): κ_E 0.832 (L_ev0), 0.761 (L_ev1). Re_τ: the energy roots fall 8-9% from 180 to 550 and change
+by under 0.5% from 550 to 2000. Every root was checked at a finer N (P/D 1.0000 at both; modal growth at the root
+below 1e-4 at both N) and against α 0.25-1 (all lower). The first Re_τ 2000 modal root search was discarded before
+any comparison: at Re_cl ≈ 2e6 the sup growth jumped across the bracket (growth −0.11 at the "root"); the log
+replaces it by converged signs at fixed κ. A refinement bug (only the highest grid point was refined when two local
+maxima competed) was found when an extended β grid lowered one root, and fixed before the logs were committed.
+
+**Degrees of freedom, as found.** Each condition fixed at most one number (κ). None fixed B except by sending the
+damping parameter to the boundary of its family (M5, E-k). No condition fixed a free-shear number that is defined for
+all three planar free flows.
+
+### 6. Comparison with measured values (after the numbers above were committed; `validation/turbmom_d78_compare.py`)
+
+Measured values used: κ band 0.38-0.41 (requirements.md L1). B read from the committed DNS (Hoyas & Jiménez Re_τ 2003;
+Lozano-Durán & Jiménez Re_τ 4179) as the mean of U⁺ − ln y⁺/κ over y⁺ 100 to 0.15 Re_τ: 4.2 at κ 0.38 to 5.2-5.3 at
+κ 0.41. Free-shear bands: the benchmark rows in `src/turbmom/scorecard.py`.
+
+| Condition | κ | over the band | B of the neutral member | free shear |
+|---|---|---|---|---|
+| M1-M3 modal, W1 | 0.012-0.018 (Re_τ 180, 550; A 20-30; W2′); 0.005-0.010 at 2000 | 0.03-0.05 × | −204 to −300 (A held 25.4) | M2: plane jet S 0.878 (8.0-8.8 ×), wake 0.369 (3.5-6.2 ×), mixing layer none |
+| M4, M4′ energy, channel families | 0.76-1.06 | 1.9-2.8 × | 5.5-5.6 with A held at 25.4 (see below) | M4: no state; S_E ≥ 6.3 (jet), ≥ 2.6 (wake) already at β 0.025; mixing layer none |
+| M8 energy, log layer | 0.624 (L_ev0), 0.564 (L_ev1) | 1.52-1.64 ×, 1.38-1.49 × | not fixed (E-d) | – |
+| M5 extremum on M8 | as M8 | as M8 | ln κ/κ = −0.76, −1.01 | – |
+
+**The B of the energy members (5.5-5.6) is not a result.** It is the B of family W1 at its fitted A 25.4 and at the
+member's κ; B is not touched by the condition (E-d), and with A free the only condition aimed at it (M5) sends it to
+−0.8 to −1.0.
+
+**A coincidence, recorded so that it is not used.** The log-layer supremum itself, Φ = κ² max P/D = 0.3898 (L_ev0),
+lies inside the measured κ band. No condition in §0 gives κ = Φ: that would need max P/D = 1/κ, which has no reading
+as a stability condition. A condition adopted now because it lands there would be a fit, and is labelled so here.
+
+### 7. Verdict: (b) a negative, with its exact scope
+
+**Claim (scoped).** Within the linearised, parallel-flow stability of the mean flow under the molecular operator
+(L_mol), the frozen eddy-viscosity operator (L_ev0) or the l²|S| linearisation (L_ev1), with the modal criterion
+(temporal or spatial: same neutral set, E-c) or the energy criterion, and with the local, functional, log-layer and
+extremum variants of §0:
+1. **B cannot be fixed by any log-layer condition** (exact, E-d: B is a Galilean shift there). In a channel it enters
+   only through the buffer shape; the one condition in §0 aimed at it (the Malkus extremum) drives the damping to the
+   boundary of its family, B = ln κ/κ < 0 (E-k), against a measured B of about 4-5.
+2. **Modal marginality does not set κ in the measured range.** Its neutral member, under every operator, is a nearly
+   laminar flow at the TS boundary: κ 0.012-0.018 in the wall families at Re_τ 180-550 and 0.005-0.010 at 2000, 20-80
+   times below the band, and falling with Re_τ.
+3. **Energy marginality gives a constant-free κ, but not the measured one.** In the log layer, where the condition needs
+   no family and no Re_τ, κ_E = 0.624 (L_ev0) or 0.564 (L_ev1), 1.4-1.6 times the band. In the channel families the
+   neutral κ is 0.76-1.06, set by outer or buffer-scale streaks and depending on the outer shape, A and (below Re_τ
+   550) Re_τ: 1.9-2.8 times the band.
+4. **No parallel free layer has an energy-neutral state** (jets, wakes: P/D ∝ β^{−½}; mixing layer: ∝ β^{−1}, exact
+   by E-h), and the modal condition has no mixing-layer state and mis-orders the jets (S1). So none of these
+   conditions can be posed as one rule over wall and free-shear flows.
+5. **Local (WKB) marginality is empty** (E-f).
+
+**Not claimed.** That no marginality condition can fix κ or B. Outside the scope: non-parallel (spreading) operators;
+scale-dependent disturbance viscosities (a mode sees only the eddies smaller than itself), which in a log layer
+change Φ but need a cut-off number; nonlinear statistical marginality (S3T, restricted nonlinear: Farrell & Ioannou
+2023, not read); transient-growth thresholds (excluded at §0 because they need G* and a horizon); pipes, Couette
+flow and boundary layers (channel only); other wall families than W1 and W2′.
+
+**Constants registry.** No rule is proposed, so no registry is drafted; the one number a condition produced without a
+family (κ_E of the log layer) is falsified by L1 (§6) and is recorded only in the claims file.
+
+### 8. Unresolved
+
+- Whether a scale-aware disturbance viscosity (the eddies smaller than the disturbance) brings the log-layer energy
+  root from 0.62 to the band without a chosen cut-off number. On paper it needs one (the ratio of the cut-off to the
+  disturbance size), so it would at best trade κ for another number.
+- Whether a non-parallel posing removes the long-wave supremum in free layers: the cut-off would be the spreading
+  length, which brings in a horizon constant of the kind S3 needed.
+- The judge should check E-h's extension to jets and wakes, which rests on a numerical witness (exponent → ½) and a
+  paper scaling, not on a symbolic proof.
+
+### 9. Check scripts
+
+`validation/turbmom_d78_exact.py` (part 1, sympy and solver validation), `turbmom_d78_loglayer.py` (part 2),
+`turbmom_d78_channel.py` (part 3), `turbmom_d78_freeshear.py` (part 4), `turbmom_d78_compare.py` (part 5, comparison),
+shared `turbmom_d78_common.py`. (§0 named one script, `turbmom_d78_marginal.py`; the work was split into these.)
+No solver is run on a law; no held-out or vault data is read. The prior-art check requested by the coordinator had
+not arrived when this entry was completed; its findings are to be added before the judge call.
