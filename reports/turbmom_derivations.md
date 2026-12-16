@@ -11463,7 +11463,7 @@ as a stability condition. A condition adopted now because it lands there would b
 extremum variants of §0:
 1. **B cannot be fixed by any log-layer condition** (exact, E-d: B is a Galilean shift there). In a channel it enters
    only through the buffer shape; the one condition in §0 aimed at it (the Malkus extremum) drives the damping to the
-   boundary of its family, B = ln κ/κ < 0 (E-k), against a measured B of about 4-5.
+   boundary of its family, B = ln κ/κ < 0 (E-k), against a measured B of 4.2-5.3 (§6).
 2. **Modal marginality does not set κ in the measured range.** Its neutral member, under every operator, is a nearly
    laminar flow at the TS boundary: κ 0.012-0.018 in the wall families at Re_τ 180-550 and 0.005-0.010 at 2000, 20-80
    times below the band, and falling with Re_τ.
@@ -11471,8 +11471,8 @@ extremum variants of §0:
    no family and no Re_τ, κ_E = 0.624 (L_ev0) or 0.564 (L_ev1), 1.4-1.6 times the band. In the channel families the
    neutral κ is 0.76-1.06, set by outer or buffer-scale streaks and depending on the outer shape, A and (below Re_τ
    550) Re_τ: 1.9-2.8 times the band.
-4. **No parallel free layer has an energy-neutral state** (jets, wakes: P/D ∝ β^{−½}; mixing layer: ∝ β^{−1}, exact
-   by E-h), and the modal condition has no mixing-layer state and mis-orders the jets (S1). So none of these
+4. **No parallel free layer has an energy-neutral state** (jets, wakes: P/D ∝ β^{−½}, a converged numerical witness
+   with a paper scaling; mixing layer: ∝ β^{−1}, exact by E-h), and the modal condition has no mixing-layer state and mis-orders the jets (S1). So none of these
    conditions can be posed as one rule over wall and free-shear flows.
 5. **Local (WKB) marginality is empty** (E-f).
 
