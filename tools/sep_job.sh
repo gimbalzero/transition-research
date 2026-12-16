@@ -5,6 +5,8 @@
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p validation/turbmom_sep_runs validation/turbmom_sep_ckpt
 for c in "$@"; do
+  # a finished cell is skipped before the launcher's pid test: after a container restart its old pid can be reused
+  if grep -q '^DONE exit 0' "validation/turbmom_sep_runs/$c.out" 2>/dev/null; then rm -f "$c.pid"; continue; fi
   r=$(tools/run_resumable.sh "$c" "validation/turbmom_sep_runs/$c.out" "validation/turbmom_sep_ckpt/$c.ckpt.pkl" -- \
       sh -c "python3 validation/turbmom_sep_$c.py > validation/turbmom_sep_$c.log")
   case "$r" in
