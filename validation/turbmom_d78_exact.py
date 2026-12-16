@@ -119,6 +119,7 @@ Prod = sp.simplify(-sp.integrate(dU / d_ * uu * vv, (yy, -d_ / 2, d_ / 2)))
 print(f"  dissipation D(L) = {Diss}")
 print(f"  production P(L) = {Prod}")
 print(f"  lim_(L->oo) P = {sp.limit(Prod, L_, sp.oo)};  P/D ~ {sp.simplify(sp.limit(Prod, L_, sp.oo) / Diss)}")
+print(f"  P/D -> oo as L -> oo: {sp.limit(Prod / Diss, L_, sp.oo) == sp.oo}")
 print("  -> P/D grows like L: no finite viscosity makes such a layer energy-stable")
 
 # ---------------------------------------------------------------- E-s
@@ -137,6 +138,7 @@ Vj = -sp.integrate((rp * sp.diff(Uj, xx)).subs(r, rp), (rp, 0, r)) / r
 nuj = s_ / R_                                              # uniform nu_T = U_c r0 / R
 resj = sp.simplify((Uj * sp.diff(Uj, xx) + Vj * sp.diff(Uj, r) - nuj / r * sp.diff(r * sp.diff(Uj, r), r)) * xx**3)
 sol_s = sp.solve(sp.numer(sp.together(resj)), s_)
+print(f"  round jet spreading constant s equals 8/R: {[q for q in sol_s if not q.has(r)] == [8 / R_]}")
 print(f"  round jet: axisymmetric thin-layer residual vanishes for r0' = s with s = {[q for q in sol_s if not q.has(r)]}"
       f"  => S = sqrt(sqrt2 - 1) * 8/R = {float(8 * sp.sqrt(sp.sqrt(2) - 1)):.4f}/R")
 
@@ -158,6 +160,7 @@ print("\nE-k  additive constant B of the inner family nu_T+ = 1 + kappa y+ (1 - 
 Ys = sp.symbols("Y", positive=True)
 B0 = sp.limit(sp.integrate(1 / (1 + kk * yv), (yv, 0, Ys)) - sp.log(Ys) / kk, Ys, sp.oo)
 print(f"  A -> 0 (no damping): B = {sp.simplify(B0)}")
+print(f"  B(A -> 0) equals ln(kappa)/kappa: {sp.simplify(B0 - sp.log(kk) / kk) == 0}")
 print("  dB/dA > 0: nu_T+ decreases pointwise as A grows, so U+' = 1/nu_T+ and B increase (monotone, exact)")
 
 # ---------------------------------------------------------------- V

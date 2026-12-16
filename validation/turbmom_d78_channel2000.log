@@ -1,0 +1,21 @@
+D78 part 3: neutral kappa of the channel family W1 (Cess; A 25.4 unless stated)
+units h, u_tau; modal growth in u_tau/h; energy criterion P/D = 1
+
+Re_tau 2000
+  energy ev0 Re_tau  2000 W1 A 25.4: kappa_E = 0.9780  (optimum alpha 0, beta 1.54; P/D at root N 160: 1.0000, N 220: 1.0000; best over alpha 0.25-1: 0.9890)
+  energy ev1 Re_tau  2000 W1 A 25.4: kappa_E = 0.8775  (optimum alpha 0, beta 1.72; P/D at root N 160: 1.0000, N 220: 1.0000; best over alpha 0.25-1: 0.9935)
+Re_tau 2000, modal: sign of the sup growth at fixed kappa (N 160 and 220), no root search
+  modal mol  kappa 0.005: sup growth +2.031e+00 (N 160, alpha 0.82, beta 0); same mode N 220: +2.031e+00
+  modal mol  kappa 0.010: sup growth -9.851e-02 (N 160, alpha 0.15, beta 0); same mode N 220: -9.851e-02
+  modal mol  kappa 0.020: sup growth -7.225e-02 (N 160, alpha 0.15, beta 0); same mode N 220: -7.225e-02
+  modal mol  kappa 0.040: sup growth -5.200e-02 (N 160, alpha 0.15, beta 0); same mode N 220: -5.200e-02
+  modal ev0  kappa 0.005: sup growth +1.988e+00 (N 160, alpha 0.81, beta 0); same mode N 220: +1.988e+00
+  modal ev0  kappa 0.010: sup growth -1.947e-01 (N 160, alpha 0.15, beta 0); same mode N 220: -1.947e-01
+  modal ev0  kappa 0.020: sup growth -1.953e-01 (N 160, alpha 0.15, beta 0); same mode N 220: -1.953e-01
+  modal ev0  kappa 0.040: sup growth -1.964e-01 (N 160, alpha 0.15, beta 0); same mode N 220: -1.964e-01
+
+B of the neutral members, inner-layer quadrature of W1 (A 25.4): B = lim U+ - ln(y+)/kappa
+  Re_tau  2000 E0  : kappa 0.9780  B(kappa, 25.4) = +5.560
+  Re_tau  2000 E1  : kappa 0.8775  B(kappa, 25.4) = +5.638
+
+run time 343 s

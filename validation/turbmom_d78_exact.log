@@ -22,11 +22,13 @@ E-h  unbounded parallel layer with velocity jump dU, uniform nu: test fields of 
   dissipation D(L) = 4*sqrt(2)*sqrt(pi)*nu/L
   production P(L) = sqrt(2)*sqrt(pi)*DeltaU*L*erf(sqrt(2)*d/(2*L))/(2*d)
   lim_(L->oo) P = DeltaU;  P/D ~ sqrt(2)*DeltaU*L/(8*sqrt(pi)*nu)
+  P/D -> oo as L -> oo: True
   -> P/D grows like L: no finite viscosity makes such a layer energy-stable
 
 E-s  uniform-nu_T similarity relations (spreading S of the half-velocity point)
   plane jet: F''' + 2 (F F')' with F = tanh: 0  => S_b = 4/R_b; S = 4 arccosh(sqrt2)/R_b = 3.5255/R_b
   plane wake: (U_inf/U_s) dy_h/dx = 2 ln2 / R: residual 0  (2 ln2 = 1.3863)
+  round jet spreading constant s equals 8/R: True
   round jet: axisymmetric thin-layer residual vanishes for r0' = s with s = [8/R]  => S = sqrt(sqrt2 - 1) * 8/R = 5.1488/R
 
 E-j  cost of bringing u to zero at the wall (Dirichlet energy with weight nu_T): inf int_0^Y nu_T u'^2 dy over u(0) = 0, u(Y) = 1 equals 1 / int_0^Y dy/nu_T
@@ -36,6 +38,7 @@ E-j  cost of bringing u to zero at the wall (Dirichlet energy with weight nu_T):
 
 E-k  additive constant B of the inner family nu_T+ = 1 + kappa y+ (1 - exp(-y+/A)) (exact quadrature)
   A -> 0 (no damping): B = log(kappa)/kappa
+  B(A -> 0) equals ln(kappa)/kappa: True
   dB/dA > 0: nu_T+ decreases pointwise as A grows, so U+' = 1/nu_T+ and B increase (monotone, exact)
 
 V  solver validation
