@@ -1151,6 +1151,22 @@
    "read_in_full": 3,
    "nearest": "Spalart, Garbaruk & Strelets 2014 and Coleman, Garbaruk & Spalart 2014 (2D-3C Couette rolls with fitted QCR); Rubinstein & Barton 1990 (RNG quadratic relation, duct only)",
    "difference": "no published roll-resolving Couette solve with derived anisotropy coefficients, no channel run of the same model, no derived spanwise period"
+  },
+  {
+   "item": "D81-host",
+   "kind": "idea",
+   "title": "Baumert pi-only closure as host of an RDT-derived algebraic stress relation (premise check under the published-theory ruling)",
+   "stage": "before",
+   "date": "2026-12-16",
+   "commit": "41c0089",
+   "rating": "N2",
+   "confidence": "low",
+   "depth": "standard",
+   "read_in_full": 3,
+   "nearest": "Shih, Zhu & Lumley 1994 (RDT-constrained algebraic stress model, calibrated) with Baumert 2009/2012 pi-closure",
+   "difference": "RDT t^2 series as constitutive relation with t fixed by the host's nu_t, hosted in the pi-closure; nearest work not excluded",
+   "report": "reports/turbmom_ops/prior_art_reports/baumert_premises_before.md",
+   "second_check": null
   }
  ],
  "owed": [

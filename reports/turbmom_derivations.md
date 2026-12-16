@@ -12515,3 +12515,45 @@ vorticity Ω = ∂w/∂y − ∂v/∂z = −∇²ψ.
 - the eigenvector shape (the share of streak u′ against roll ψ′).
 
 **SEEN.** As §3. The base states are those of D80 and fact 62, and no roll computation exists in this repository.
+
+### §5. Stop after two failed freezes of K2a (judge report 3, UNSOUND, `judge/D81_derivation_rev2.md`), and the cause named
+
+The rule in lessons.md is that two failed freezes in a row stop the work and send it back to re-derivation.
+
+**Cause.** Both K2a freezes failed on the numerical specification of a solver that does not yet exist. The forks
+the judge found are of that kind: the ε step, Newton tolerances, boundary rows, the projection factor and the
+eigenvalue filters. None of them is about the physics question. Writing such a solver in prose cannot be made
+unambiguous.
+
+**Physics unchanged.** §2's tensor form, the unchanged 1D base, and the QCR convention are verified by the judge.
+
+**Change of procedure (re-derived).**
+1. Build the 2D-3C linear operator first, as solver infrastructure, behind no rule. Validate it on problems with
+   known answers and no turbulence model:
+   - the streamwise-invariant Stokes and laminar plane-Couette spectrum, whose eigenvalues are exact;
+   - a manufactured check of the finite-difference Jacobian against an analytic Jacobian on a laminar base.
+   Commit the code and those checks.
+2. Freeze K2a again by citing that committed code, function by function. The fixes of report 3 then become
+   properties of named code that the judge can read:
+   - a per-node relative ε;
+   - scaled Newton residuals, with VOID if Newton fails;
+   - DECAYS requiring two-grid agreement;
+   - positive discarded eigenvalues force UNRESOLVED;
+   - a roll-component requirement for GROWS;
+   - the operator items 6(a)–(f);
+   - the carried seeded kill declared a K2b freeze item;
+   - the registry and A-table completed;
+   - the SEEN line corrected (the G1/G2 bases are new, not the D80 n600 states);
+   - the conflict with requirements R6 (no realizability limiter) stated.
+3. C0, C1 and D81 are not run on any turbulent base until the judge passes that freeze.
+
+**Host closure, under the owner's published-theory ruling.** Prior art (`prior_art_reports/baumert_premises_before.md`)
+finds the following:
+- ζ = 1 is a geometric interpretation, not a theory output;
+- α = ½ rests on Tennekes' hypothesis;
+- β = β* rests on decay as t⁻¹, which measured decay exponents contradict;
+- a DNS route for β*, α and β/β* exists in principle.
+
+So the Baumert numbers do not meet the ruling's conditions 2 and 3. They stay chosen. D81 can be at most a
+screen-grade test of the roll mechanism on this host. Any claim beyond that needs a host whose numbers meet the
+goal.
