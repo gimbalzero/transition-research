@@ -4,10 +4,17 @@ APG-like: C4 jump at y_s = 149.6: l(y_s-)/l(y_s+) = 1.406
 strong APG: C1 max |l/(kappa D H sqrt(tau)) - 1| below y_s = 2.2e-16
 strong APG: C2 above y_s bit-identical to the Principle: True
 strong APG: C4 jump at y_s = 147.1: l(y_s-)/l(y_s+) = 1.900
-channel-like 1 - y/h: C3 bit-identical to the Principle everywhere: True
-ZPG-like (<= 1): C3 bit-identical to the Principle everywhere: True
+channel-like 1 - y/h: C3 rev 2.1 bit-identical where tau <= 1: True; max l/l_P - 1 where tau > 1: 0.0e+00; rev 2 max l/l_P - 1 where tau <= 1: 0.00e+00
+ZPG-like (<= 1): C3 rev 2.1 bit-identical where tau <= 1: True; max l/l_P - 1 where tau > 1: 0.0e+00; rev 2 max l/l_P - 1 where tau <= 1: 0.00e+00
+FPG-like, tau 0.5 near the wall (crosses tau^(p-1/2) < 1 - eta): C3 rev 2.1 bit-identical where tau <= 1: True; max l/l_P - 1 where tau > 1: 0.0e+00; rev 2 max l/l_P - 1 where tau <= 1: 1.01e-01
+ZPG + round-off (tau 1 - 1e-5 ... 1 + 1e-5): C3 rev 2.1 bit-identical where tau <= 1: True; max l/l_P - 1 where tau > 1: 5.0e-06; rev 2 max l/l_P - 1 where tau <= 1: 0.00e+00
+/home/user/transition-research/validation/turbmom_d72_rule_check.py:81: RuntimeWarning: invalid value encountered in divide
+  + f"{float(np.nanmax((np.maximum(principle(y, 0.5 + 0 * y, Y, yp), (1 - np.exp(-yp * np.sqrt(0.5) / K['A'])) * K['kappa'] * y * (Y - y) / Y * (y <= ys_of(Y / K['c'], 1.0))) / principle(y, 0.5 + 0 * y, Y, yp) - 1.0)[y > 0])):.2e}")
+C3b literal max(L_P, H sqrt(max(tau,1))) at tau 0.5 (not used): max l/l_P - 1 = 5.57e-01
 C6 tau = 1 + 1e-05: rev 1 max l/l_P - 1 = 1.53e-01
 C6 tau = 1 + 1e-05: rev 2 max l/l_P - 1 = 5.00e-06
+C6 tau = 1 + 1e-05: rev 2.1 max l/l_P - 1 = 5.00e-06
 C6 tau = 1 + 1e-03: rev 1 max l/l_P - 1 = 1.54e-01
 C6 tau = 1 + 1e-03: rev 2 max l/l_P - 1 = 5.00e-04
+C6 tau = 1 + 1e-03: rev 2.1 max l/l_P - 1 = 5.00e-04
 C5 y_s/(0.15 delta) at beta 0, 2, 3.3, 6.2, 20: 1.000, 0.997, 0.981, 0.841, 0.309

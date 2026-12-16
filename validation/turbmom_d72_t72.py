@@ -1,8 +1,9 @@
-"""D72 T72' (frozen: reports/turbmom_derivations.md D72 §7.1-7.7, freeze 9728d3fc; P72c re-frozen §7.9 at 1aa8ba0d+:
-|X_in,72 - X_in,P| <= 0.01 points on every ZPG reference profile). Held-out a-priori test, data only,
-no solver: the inner frozen-stress drag proxy (y+ <= 100) of the Principle's length and of the D72 rule
+"""D72 T72' (frozen: reports/turbmom_derivations.md D72 §7.1-7.7 and §7.9, with the rule of §9 (rev 2.1); freezes
+9728d3fc (test), f3733f3d (P72c re-frozen: |X_in,72 - X_in,P| <= 0.01 points on every ZPG reference profile), and the
+rev 2.1 freeze commit named in §9). Held-out a-priori test, data only, no solver: the inner frozen-stress drag proxy
+(y+ <= 100) of the Principle's length and of the D72 rule (rev 2.1)
 
-    l = kappa D max( L_P , 1[y <= y_s and tau > 1] y sqrt(tau) ),   y_s = 0.15 delta [1 + (beta/6.2)^4]^(-1/4)
+    l = kappa D max( L_P , 1[y <= y_s and tau > 1] H(y, Y - y) sqrt(tau) ),   y_s = 0.15 delta [1 + (beta/6.2)^4]^(-1/4)
 
 on Rkein & Laval (2023) profiles and Coleman, Rumsey & Spalart (2018) Cases A and C columns, against the Principle's
 own proxy on the ZPG reference (Schlatter-Orlu DNS and Eitel-Amor LES, pooled, Re_tau-matched).
@@ -30,7 +31,8 @@ def lengths(yp, tau, Yp, beta, deltap, pplus=0.0):
     lP = SG.length(yp, tau, yp, yp, np.maximum(Yp - yp, 0.0))
     D = 1.0 - np.exp(-yp * np.sqrt(t) / K["A"])
     ys = 0.15 * deltap * (1.0 + (max(beta, 0.0) / 6.2) ** 4) ** -0.25
-    l72 = np.maximum(lP, np.where((yp <= ys) & (t > 1.0), D * K["kappa"] * yp * np.sqrt(t), 0.0))
+    Hy = yp * np.maximum(Yp - yp, 0.0) / np.maximum(Yp, 1e-300)                     # rev 2.1 (D72 §9)
+    l72 = np.maximum(lP, np.where((yp <= ys) & (t > 1.0), D * K["kappa"] * Hy * np.sqrt(t), 0.0))
     lKC = SG.length(yp, tau, yp, yp, np.maximum(Yp - yp, 0.0), const=dict(A=K["A"] / (1.0 + 20.59 * max(pplus, 0.0))))
     return lP, l72, lKC, ys
 

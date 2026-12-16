@@ -8953,7 +8953,7 @@ and the three assumptions.
   - finding 8: at R2, the LES momentum-integral residual means the measured stress may not be the balance stress.
 - **May not claim:** a size match with T2′'s E, or any attribution of the dip to a mechanism.
 
-## D72 (2026-12-16). An APG inner length on the ℓ_U-resilience closure (Galbraith 1977; Bi 2026), and a held-out a-priori test. Paper first. Status: revision 2 (2026-12-16), §8: the inner branch is the Principle's ZPG inner length times √τ̂ (coordinator decision after two failed P72c freezes at 0479b695 and 7b6ec417); T72′ stations, band and verdict unchanged; for the judge; nothing run on held-out data. Earlier: revision 1 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D72_derivation.md`) and prior art BEFORE (N1, `reports/turbmom_ops/prior_art_reports/d72_apg_inner_length_before.md`): §7 supersedes §3–§6 (rule, cut-off, test, band, assumptions, exposures). Nothing run on Rkein or Coleman. Original status: PAPER. Research session `claude/principle-jets-derivation`.
+## D72 (2026-12-16). An APG inner length on the ℓ_U-resilience closure (Galbraith 1977; Bi 2026), and a held-out a-priori test. Paper first. Status: revision 2.1 (2026-12-16), §9, after judge DERIVATION report 3 (SOUND WITH LIMITS, `judge/D72_derivation_rev2.md`): the branch acts only where τ̂ > 1 (coordinator decision; disclosed); T72′ then run as frozen (§10). Earlier: revision 2 (2026-12-16), §8: the inner branch is the Principle's ZPG inner length times √τ̂ (coordinator decision after two failed P72c freezes at 0479b695 and 7b6ec417); T72′ stations, band and verdict unchanged; for the judge; nothing run on held-out data. Earlier: revision 1 (2026-12-16) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D72_derivation.md`) and prior art BEFORE (N1, `reports/turbmom_ops/prior_art_reports/d72_apg_inner_length_before.md`): §7 supersedes §3–§6 (rule, cut-off, test, band, assumptions, exposures). Nothing run on Rkein or Coleman. Original status: PAPER. Research session `claude/principle-jets-derivation`.
 
 ### 1. Starting points
 
@@ -9385,3 +9385,60 @@ is updated to rev 2 only after the judge passes this revision.
 
 **MAY NOT CLAIM (§7.7) still applies.** "That √τ̂ alone causes any pass" now reads: any pass is due to √τ̂ times the
 Principle's own inner length.
+
+### 9. Revision 2.1 (coordinator decision after judge report 3; disclosed; no held-out number seen). Supersedes §8's rule.
+
+**Rule, rev 2.1:**
+
+    l = κD · max( L_P ,  1[y ≤ y_s and τ̂ > 1] · H(y, Y − y) · √τ̂ )
+
+Wherever τ̂ > 1, L_P = H (since d_w τ̂^p > y > H). So the rule is equivalently l = κD·L_P·√max(τ̂, 1) below y_s.
+
+**Implementation note, disclosed.**
+- The coordinator's wording was "the branch H·√max(τ̂,1)". Taken literally inside the max, that sets l = H wherever
+  τ̂ ≤ 1 and d_w τ̂^p < H. That changes FPG-like profiles by up to +56% (check C3b), which contradicts the decision's
+  stated aims (act only where τ̂ > 1; exact where τ̂ ≤ 1).
+- The branch is therefore gated on τ̂ > 1. It stays continuous there because L_P = H, as shown above.
+
+**Algebra** (`validation/turbmom_d72_rule_check.py`, `.log`, rev 2.1; synthetic profiles):
+- **C1 and C2** as before: exact below y_s; bit-identical above y_s.
+- **C3, now with τ̂ < 1 cases** (judge report 3, finding 1). Bit-identical where τ̂ ≤ 1 on the channel-like, ZPG-like,
+  FPG-like (τ̂ = 0.5, crossing τ̂^{p − ½} < 1 − η) and ZPG-plus-round-off profiles.
+  - Rev 2 changed the FPG-like case by +10.1%.
+  - The literal reading changed it by +56% (C3b).
+- **C6.** Continuity at τ̂ = 1 + e: a change of e/2, as for rev 2.
+- **C4.** The jump at y_s is √τ̂(y_s). It is unbounded as τ_w → 0 (judge finding 5).
+- **P72c (|ΔX_in| ≤ 0.01)** is now exact where τ̂ ≤ 1. Where the measured τ⁺ exceeds 1 by round-off (≤ 1.65e-5), C6
+  bounds the change of l by about 8e-6 relative. The judge's crude bound on X_in is about 1e-3.
+
+**A72.1, restated as the project's own closure** (judge finding 2).
+- Below y_s, where τ̂ > 1, the eddy length is the Principle's ZPG mixing length κD·H(y, Y − y) times √τ̂.
+- This is **not** the literature's resilience (ℓ_U = κy, Galbraith and Bi): the (1 − η) factor and c are the
+  project's. It is shorter than κy√τ̂ by 7–12% at y⁺ = 100 on Rkein, and by up to 13.4% at y_s.
+- It is also **not** "ℓ_U equals the Principle's ZPG ℓ_U". It equates the APG ℓ_U with the ZPG *mixing length* κD·H.
+- Its justification is continuity with the Principle at τ̂ = 1, which is mathematical, plus the seen Bobke deficit. It
+  is not a physical derivation.
+- Ledger #92 is corrected accordingly.
+
+**Declared exposure (judge finding 3).** X_in,P on all 21 ZPG reference profiles (the X_ref values, −2.58 to −7.64)
+was printed in both stopped logs (0479b695, 7b6ec417) before rev 2 and rev 2.1 were decided. No Rkein or Coleman
+number was printed.
+
+**Scope (judge finding 6).** The branch needs an edge Y, plus δ and β. Every internal flow, Couette–Poiseuille with
+τ̂ > 1 included, is outside A72.1 by construction. That is a flow-class switch, and it is declared. For any solver
+there is a fork: sigma.length has H(b−, b+) for internal flows too, while principle.py has no edge term.
+
+**Docstring freeze IDs fixed.** "1aa8ba0d" was not a valid object. The P72c re-freeze is f3733f3d, and the rev 2.1
+freeze is the commit that adds this section.
+
+**MAY NOT CLAIM** (judge report 3):
+- a derived law, or the published Galbraith/Bi closure;
+- the literature's resilience of ℓ_U;
+- an APG-only modification beyond the τ̂ > 1 gate (it acts wherever τ̂ > 1 below y_s);
+- any test of the cut-off, the jump or A72.3 on Rkein (y_s⁺ ≥ 111);
+- that √τ̂ alone causes a pass;
+- superiority over Kays–Crawford;
+- continuity in y;
+- anything about internal flows or solver C_f.
+
+T72′'s stations, band, β ≥ 1 set, minimum count, P72a/b/c and verdict are unchanged.
