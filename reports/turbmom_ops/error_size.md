@@ -2,43 +2,52 @@
 
 # Error size beside the pass/fail bar
 
-The bar in the README counts rows inside their measured band. It does not say how far outside a failed row is: a rule that misses every band by a hair scores the same as one that misses by a factor of ten. This table measures the size of the miss for the same rows, models and values as the bar's current reading ([Result 113](../../reports/turbmom_results/R113.md)). It is a diagnostic beside the bar; the bar is unchanged.
+Score definition version 1 (frozen 2026-12-16). The bar in the README counts rows inside their band. It does not say how far outside a failed row is: a rule that misses every band by a hair scores the same as one that misses by a factor of ten. This page measures the size of the miss for the same rows, models and values as the bar's current reading ([Result 113](../../reports/turbmom_results/R113.md)). It is a diagnostic beside the bar; the bar is unchanged. **It is not a ranking of the models**: every statistic below is shown with its row counts and the pass count, and the medians are 0 whenever half the weighted rows pass, so they then only restate the bar.
 
-**How it is made.** For a row with band [lo, hi] and half-width h = (hi − lo)/2, z = 0 inside the band; above it z = (value − hi)/h, below it z = (value − lo)/h. So |z| = 1 means the value lies one half-width beyond the nearest edge (for a ±3% drag band: 6% off the reference). The table gives, per family and model, the median and the 75th percentile of |z| over the rows that have a converged value, and how many rows have none (no solver, not converged under the current reading, or no band printed in a verified log); those rows are listed below, never dropped. "Overall" weights the families equally (each row weighs 1 / the number of rows with a value in its family); a family with no value at all is left out of it and named. Quantiles use the midpoint rule. e is the signed relative error against the band centre (for drag and C_f rows, which are already errors against the reference, e = value / 100). Lower is better; 0 is inside every band. All three models here use fitted constants (the Principle 5); they are references for a constant-free rule.
+**How it is made.** For a row with band [lo, hi] and half-width h = (hi − lo)/2, z = 0 inside the band; above it z = (value − hi)/h, below it z = (value − lo)/h. So |z| = 1 means one half-width beyond the nearest edge. **The bands are of two kinds**: the wall-flow and boundary-layer bands are harness tolerances around a reference (±3% of DNS, ±5% of LES, ±1.5% oil film, ±2% H fit), while the free-shear bands are measured ranges across experiments (half-widths from 0.005 for the plane jet to 0.025 for the mixing layer). One relative error therefore gives very different z on different rows, and the two ratio rows reuse the misses of the jets and the wake. e is the signed relative error against the band centre (for drag and C_f rows, which are already errors against the reference, e = value / 100). Quantiles use the midpoint rule; "overall" weights the families equally (each row weighs 1 / the rows counted in its family), and a family with no value for any model is left out and named. All three models use fitted constants (the Principle 6); they are references for a constant-free rule.
 
-| Family | Model | rows | passed | with z | without z | median \|z\| | 75th pct \|z\| | median \|e\| |
+**Three statistics, because rows without z change the answer.** Rows without z (no solver, not converged under the current reading, outside the numerics audit, or no band printed in a verified log) are listed below. They are treated three ways: *dropped* (left out), *shared* (only rows where all three models have z), *penalised* (a row without a model value counts as |z| = inf; rows without a printed band are left out for every model, since the gap is in the log, not in the model). Dropping favours a model that fails to converge on its worst rows; the penalised figure removes that route.
+
+## Overall (families equal)
+
+| Model | rows | passed | inside band (z = 0) | with z | without z (reasons) | dropped: median / p75 \|z\| | shared: rows, median / p75 | penalised: rows (inf), median / p75 |
 |---|---|---|---|---|---|---|---|---|
-| Pipes, channels, Couette flows | Principle | 26 | 20 | 23 | 3 | 0.00 | 0.12 | 0.015 |
-| Pipes, channels, Couette flows | Spalart–Allmaras | 26 | 10 | 23 | 3 | 0.17 | 2.20 | 0.035 |
-| Pipes, channels, Couette flows | k-ω (2006) | 26 | 18 | 23 | 3 | 0.00 | 1.94 | 0.023 |
-| Boundary layers, with pressure gradient | Principle | 34 | 12 | 34 | 0 | 0.18 | 0.52 | 0.058 |
-| Boundary layers, with pressure gradient | Spalart–Allmaras | 34 | 19 | 26 | 8 | 0.00 | 0.60 | 0.019 |
-| Boundary layers, with pressure gradient | k-ω (2006) | 34 | 5 | 28 | 6 | 1.35 | 2.27 | 0.118 |
-| Jets, wakes, mixing layers, wall jet | Principle | 11 | 2 | 8 | 3 | 0.37 | 2.13 | 0.316 |
-| Jets, wakes, mixing layers, wall jet | Spalart–Allmaras | 11 | 4 | 9 | 2 | 0.52 | 7.09 | 0.367 |
-| Jets, wakes, mixing layers, wall jet | k-ω (2006) | 11 | 7 | 8 | 3 | 0.00 | 0.00 | 0.128 |
-| Separated flows: stall, bluff bodies | Principle | 5 | 0 | 0 | 5 | – | – | – |
-| Separated flows: stall, bluff bodies | Spalart–Allmaras | 5 | 0 | 0 | 5 | – | – | – |
-| Separated flows: stall, bluff bodies | k-ω (2006) | 5 | 0 | 0 | 5 | – | – | – |
-| **Overall (families equal)** | Principle | 76 | 34 | 65 | 11 | **0.07** | **0.70** | |
-| **Overall (families equal)** | Spalart–Allmaras | 76 | 33 | 58 | 18 | **0.00** | **2.37** | |
-| **Overall (families equal)** | k-ω (2006) | 76 | 30 | 59 | 17 | **0.00** | **1.37** | |
+| Principle | 76 | 34 | 31 | 65 | 11 (5 no solver, 1 not converged, 2 not in the audited reading, 3 band not printed) | 0.07 / 0.70 | 53, 0.10 / 0.85 | 68 (3), 0.11 / 1.09 |
+| Spalart–Allmaras | 76 | 33 | 33 | 58 | 18 (10 no solver, 8 not converged) | 0.00 / 2.37 | 53, 0.00 / 2.83 | 71 (13), 0.57 / 6.87 |
+| k-ω (2006) | 76 | 30 | 27 | 59 | 17 (5 no solver, 7 not converged, 2 not in the audited reading, 3 band not printed) | 0.00 / 1.37 | 53, 0.00 / 1.23 | 68 (9), 0.23 / 2.49 |
 
-Families without any value (left out of "overall", for every model): Separated flows: stall, bluff bodies.
+Families without any value, left out of every overall figure: Separated flows: stall, bluff bodies.
+
+## By family (rows without z dropped)
+
+| Family | band kind | Model | rows | passed | inside band | with z | without z (reasons) | median \|z\| | 75th pct \|z\| | median \|e\| |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pipes, channels, Couette flows | not printed, tolerance | Principle | 26 | 20 | 17 | 23 | 3 (3 band not printed) | 0.00 | 0.12 | 0.015 |
+| Pipes, channels, Couette flows | not printed, tolerance | Spalart–Allmaras | 26 | 10 | 10 | 23 | 3 (3 no solver) | 0.17 | 2.20 | 0.035 |
+| Pipes, channels, Couette flows | not printed, tolerance | k-ω (2006) | 26 | 18 | 15 | 23 | 3 (3 band not printed) | 0.00 | 1.94 | 0.023 |
+| Boundary layers, with pressure gradient | tolerance | Principle | 34 | 12 | 12 | 34 | 0 (none) | 0.18 | 0.52 | 0.058 |
+| Boundary layers, with pressure gradient | tolerance | Spalart–Allmaras | 34 | 19 | 19 | 26 | 8 (8 not converged) | 0.00 | 0.60 | 0.019 |
+| Boundary layers, with pressure gradient | tolerance | k-ω (2006) | 34 | 5 | 5 | 28 | 6 (6 not converged) | 1.35 | 2.27 | 0.118 |
+| Jets, wakes, mixing layers, wall jet | measured range | Principle | 11 | 2 | 2 | 8 | 3 (1 not converged, 2 not in the audited reading) | 0.37 | 2.13 | 0.316 |
+| Jets, wakes, mixing layers, wall jet | measured range | Spalart–Allmaras | 11 | 4 | 4 | 9 | 2 (2 no solver) | 0.52 | 7.09 | 0.367 |
+| Jets, wakes, mixing layers, wall jet | measured range | k-ω (2006) | 11 | 7 | 7 | 8 | 3 (1 not converged, 2 not in the audited reading) | 0.00 | 0.00 | 0.128 |
+| Separated flows: stall, bluff bodies | benchmark band (progress_benchmark.json) | Principle | 5 | 0 | 0 | 0 | 5 (5 no solver) | – | – | – |
+| Separated flows: stall, bluff bodies | benchmark band (progress_benchmark.json) | Spalart–Allmaras | 5 | 0 | 0 | 0 | 5 (5 no solver) | – | – | – |
+| Separated flows: stall, bluff bodies | benchmark band (progress_benchmark.json) | k-ω (2006) | 5 | 0 | 0 | 0 | 5 (5 no solver) | – | – | – |
 
 ## Rows without z
 
 | Model | Family | Row | Quantity | Reason | Detail |
 |---|---|---|---|---|---|
-| Principle | wall | Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | band not printed | value -0.06954; Result 106 converged |
+| Principle | wall | Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | band not printed | value -0.06954; Result 106 converged; pass checked against the scorecard log mark (band not printed) |
 | Spalart–Allmaras | wall | Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | no solver | no solver on this path (log '–') |
-| k-ω (2006) | wall | Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | band not printed | value -0.2779; Result 106 converged |
-| Principle | wall | Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | band not printed | value -0.3155; Result 106 converged |
+| k-ω (2006) | wall | Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | band not printed | value -0.2779; Result 106 converged; pass checked against the scorecard log mark (band not printed) |
+| Principle | wall | Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | band not printed | value -0.3155; Result 106 converged; pass checked against the scorecard log mark (band not printed) |
 | Spalart–Allmaras | wall | Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | no solver | no solver on this path (log '–') |
-| k-ω (2006) | wall | Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | band not printed | value -0.05669; Result 106 converged |
-| Principle | wall | Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | band not printed | value -1.126; Result 106 converged |
+| k-ω (2006) | wall | Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | band not printed | value -0.05669; Result 106 converged; pass checked against the scorecard log mark (band not printed) |
+| Principle | wall | Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | band not printed | value -1.126; Result 106 converged; pass checked against the scorecard log mark (band not printed) |
 | Spalart–Allmaras | wall | Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | no solver | no solver on this path (log '–') |
-| k-ω (2006) | wall | Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | band not printed | value -1.5; Result 106 converged |
+| k-ω (2006) | wall | Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | band not printed | value -1.5; Result 106 converged; pass checked against the scorecard log mark (band not printed) |
 | k-ω (2006) | bl | APG boundary layer (marched from x = 347), m13n x = 600 | C_f error % | not converged | value -10.97; Result 106 not converged (GRID-y) |
 | k-ω (2006) | bl | APG boundary layer (marched from x = 347), m13n x = 1500 | C_f error % | not converged | value 6.36; Result 106 not converged (GRID-y) |
 | k-ω (2006) | bl | APG boundary layer (marched from x = 347), m13n x = 1800 | C_f error % | not converged | value 7.576; Result 106 not converged (GRID-y) |
@@ -79,89 +88,105 @@ Families without any value (left out of "overall", for every model): Separated f
 
 ## What the committed logs lack
 
-- **Band not printed** (3 rows: Couette-Poiseuille (KKH), CP1 (Re_tau error % (fixed wall)); Couette-Poiseuille (KKH), CP2 (Re_tau error % (fixed wall)); Couette-Poiseuille (KKH), CP3 (Re_tau error % (fixed wall))). The Target column of `validation/turbmom_scorecard_k.log` prints the DNS value ("Re_tau 148") and not the band. `validation/turbmom_scorecard_k.py` would have to print the band (for example "DNS (±3%)", as it does for the other DNS rows); this tool does not assume it.
+- **Band not printed** (3 rows: Couette-Poiseuille (KKH), CP1 (Re_tau error % (fixed wall)); Couette-Poiseuille (KKH), CP2 (Re_tau error % (fixed wall)); Couette-Poiseuille (KKH), CP3 (Re_tau error % (fixed wall))). The Target column of `validation/turbmom_scorecard_k.log` prints the DNS value ("Re_tau 148") and not the band. `validation/turbmom_scorecard_k.py` would have to print the band (for example "DNS (±3%)", as it does for the other DNS rows); this tool does not assume it. Their passes are checked against the log's own ✓ marks instead.
 - **No model value** for the 5 separated-flow rows (NACA 4412 x_sep; NASA hump bubble length; backward-facing step x_r; cylinder Re_D 3900 L_r; periodic hill x_reat), for every model. No scored log has them; their bands are in `progress_benchmark.json`. `validation/turbmom_scorecard_k.py` (and the Result 113 re-read) would have to print a value per model; no solver path exists in that harness yet.
 - **Wall jet, Principle and k-ω**: the scorecard log prints values, but Result 105 left the wall-jet march out of the numerics audit (the march does not converge), so the current reading has no audited value. A re-read with a converged `walljet.march` would have to print them.
 
+## Definition, version 1: the free choices
+
+None of these follows from the benchmark; each was chosen. Changing one makes a new version.
+
+- normalisation by the band half-width h (wall and BL bands are harness tolerances, free-shear bands measured ranges, so one relative error weighs differently by row)
+- linear distance beyond the nearest edge (not squared, not log)
+- summaries: median and 75th percentile of |z|
+- quantile rule: midpoint (Hazen), linear between points
+- families weigh the same: each row weighs 1 / rows with z in its family; a family with no z is left out
+- drop rule (main statistic): rows without z are left out
+- shared statistic: only rows where every model has z
+- penalised statistic: rows without a model value (no solver, not converged, not audited) count as |z| = inf; rows without a printed band are left out for every model; families where no model has a value are left out
+- e for error-% rows is value / 100 (the reference is the band centre)
+
+History: 1 (2026-12-16): first version, after the judge audit reports/turbmom_ops/judge/error_size_and_registry_audit.md (fixes 5-9).
+
 ## Every row
 
-z and e per row and model; "–" = no z (see above). Values are in the units of the quantity (drag and C_f rows: error in %).
+z per row and model; "–" = no z (see above). Values are in the units of the quantity (drag and C_f rows: error in %).
 
-| Family | Row | Quantity | band | Principle value | z | Spalart–Allmaras value | z | k-ω (2006) value | z |
-|---|---|---|---|---|---|---|---|---|---|
-| wall | channel, Re_tau 186 | drag error % | -3 to 3 | 1.662 | 0.00 | -2.998 | 0.00 | 6.576 | 1.19 |
-| wall | channel, Re_tau 550 | drag error % | -3 to 3 | -1.668 | 0.00 | -1.415 | 0.00 | -0.4356 | 0.00 |
-| wall | channel, Re_tau 934 | drag error % | -3 to 3 | 0.247 | 0.00 | 1.455 | 0.00 | 0.6177 | 0.00 |
-| wall | channel, Re_tau 2000 | drag error % | -3 to 3 | 0.6157 | 0.00 | 2.526 | 0.00 | 0.2433 | 0.00 |
-| wall | channel, Re_tau 4179 | drag error % | -3 to 3 | -0.4746 | 0.00 | 1.765 | 0.00 | -1.213 | 0.00 |
-| wall | pipe, Re_tau 496 | drag error % | -3 to 3 | 0.1482 | 0.00 | 1.346 | 0.00 | 2.955 | 0.00 |
-| wall | pipe, Re_tau 1132 | drag error % | -3 to 3 | 1.451 | 0.00 | 4.506 | 0.50 | 2.646 | 0.00 |
-| wall | pipe, Re_tau 1972 | drag error % | -3 to 3 | 1.876 | 0.00 | 5.473 | 0.82 | 2.391 | 0.00 |
-| wall | pipe, Re_tau 3027 | drag error % | -3 to 3 | 1.438 | 0.00 | 5.249 | 0.75 | 1.587 | 0.00 |
-| wall | pipe, Re_tau 6008 | drag error % | -3 to 3 | 1.397 | 0.00 | 5.413 | 0.80 | 1.166 | 0.00 |
-| wall | pipe, Re_tau 12055 | drag error % | -3 to 3 | 0.8237 | 0.00 | 4.926 | 0.64 | 0.3732 | 0.00 |
-| wall | open channel, Re_tau 181 | drag error % | -3 to 3 | 3.499 | 0.17 | -1.474 | 0.00 | 8.646 | 1.88 |
-| wall | open channel, Re_tau 541 | drag error % | -3 to 3 | 1.022 | 0.00 | 1.24 | 0.00 | 2.324 | 0.00 |
-| wall | open channel, Re_tau 994 | drag error % | -3 to 3 | 1.495 | 0.00 | 2.8 | 0.00 | 1.789 | 0.00 |
-| wall | open channel, Re_tau 1996 | drag error % | -3 to 3 | 1.359 | 0.00 | 3.283 | 0.09 | 0.9858 | 0.00 |
-| wall | open channel, Re_tau 3009 | drag error % | -3 to 3 | 0.3777 | 0.00 | 2.502 | 0.00 | -0.2305 | 0.00 |
-| wall | open channel, Re_tau 6010 | drag error % | -3 to 3 | 1.116 | 0.00 | 3.515 | 0.17 | 0.2551 | 0.00 |
-| wall | plane Couette, Re_tau 170 | drag error % | -3 to 3 | -3.502 | -0.17 | -16.85 | -4.62 | -9.805 | -2.27 |
-| wall | plane Couette, Re_tau 258 | drag error % | -3 to 3 | -3.904 | -0.30 | -15.69 | -4.23 | -10.42 | -2.47 |
-| wall | plane Couette, Re_tau 509 | drag error % | -3 to 3 | -6.954 | -1.32 | -16.83 | -4.61 | -13.31 | -3.44 |
-| wall | plane Couette, Re_tau 989 | drag error % | -3 to 3 | -6.247 | -1.08 | -15.14 | -4.05 | -12.49 | -3.16 |
-| wall | plane Couette, Re_tau 1033 | drag error % | -3 to 3 | -5.461 | -0.82 | -14.36 | -3.79 | -11.74 | -2.91 |
-| wall | plane Couette, Re_tau 1975 | drag error % | -3 to 3 | -2.673 | 0.00 | -10.98 | -2.66 | -8.888 | -1.96 |
-| wall | Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | not printed | -0.06954 | – (band not printed) | – | – (no solver) | -0.2779 | – (band not printed) |
-| wall | Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | not printed | -0.3155 | – (band not printed) | – | – (no solver) | -0.05669 | – (band not printed) |
-| wall | Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | not printed | -1.126 | – (band not printed) | – | – (no solver) | -1.5 | – (band not printed) |
-| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 1007 | C_f error % | -3 to 3 | -6.257 | -1.09 | -7.169 | -1.39 | -2.889 | 0.00 |
-| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 1421 | C_f error % | -3 to 3 | -5.273 | -0.76 | -4.803 | -0.60 | -1.38 | 0.00 |
-| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 2001 | C_f error % | -3 to 3 | -3.357 | -0.12 | -2.102 | 0.00 | 1.536 | 0.00 |
-| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 2537 | C_f error % | -3 to 3 | -2.087 | 0.00 | -0.2535 | 0.00 | 2.925 | 0.00 |
-| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 3032 | C_f error % | -3 to 3 | -1.396 | 0.00 | 0.9038 | 0.00 | 3.516 | 0.17 |
-| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 3274 | C_f error % | -3 to 3 | -0.8144 | 0.00 | 1.71 | 0.00 | 4.042 | 0.35 |
-| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 3626 | C_f error % | -3 to 3 | -0.6174 | 0.00 | 1.525 | 0.00 | 4.122 | 0.37 |
-| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 3969 | C_f error % | -3 to 3 | -0.08915 | 0.00 | 2.232 | 0.00 | 4.553 | 0.52 |
-| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 4061 | C_f error % | -3 to 3 | 0.008505 | 0.00 | 2.279 | 0.00 | 4.624 | 0.54 |
-| bl | APG boundary layer (marched from x = 347), b1n x = 600 | C_f error % | -5 to 5 | -15.78 | -2.16 | -15.81 | -2.16 | -9.973 | -0.99 |
-| bl | APG boundary layer (marched from x = 347), b1n x = 1500 | C_f error % | -5 to 5 | -8.122 | -0.62 | -3.462 | 0.00 | 3.748 | 0.00 |
-| bl | APG boundary layer (marched from x = 347), b1n x = 1800 | C_f error % | -5 to 5 | -6.519 | -0.30 | -1.143 | 0.00 | 9.08 | 0.82 |
-| bl | APG boundary layer (marched from x = 347), b1n x = 2100 | C_f error % | -5 to 5 | -5.841 | -0.17 | 0.03916 | 0.00 | 10.73 | 1.15 |
-| bl | APG boundary layer (marched from x = 347), b1n x = 2300 | C_f error % | -5 to 5 | -5.188 | -0.04 | 0.9605 | 0.00 | 11.75 | 1.35 |
-| bl | APG boundary layer (marched from x = 347), b2n x = 600 | C_f error % | -5 to 5 | -18.37 | -2.67 | -18.93 | -2.79 | -11.86 | -1.37 |
-| bl | APG boundary layer (marched from x = 347), b2n x = 1500 | C_f error % | -5 to 5 | -7.016 | -0.40 | -3.522 | 0.00 | 11.86 | 1.37 |
-| bl | APG boundary layer (marched from x = 347), b2n x = 1800 | C_f error % | -5 to 5 | -5.941 | -0.19 | -1.198 | 0.00 | 15.9 | 2.18 |
-| bl | APG boundary layer (marched from x = 347), b2n x = 2100 | C_f error % | -5 to 5 | -5.929 | -0.19 | -0.1871 | 0.00 | 17.47 | 2.49 |
-| bl | APG boundary layer (marched from x = 347), b2n x = 2300 | C_f error % | -5 to 5 | -4.862 | 0.00 | 1.091 | 0.00 | 18.63 | 2.73 |
-| bl | APG boundary layer (marched from x = 347), m13n x = 600 | C_f error % | -5 to 5 | -18.03 | -2.61 | -18.99 | -2.80 | -10.97 | – (not converged) |
-| bl | APG boundary layer (marched from x = 347), m13n x = 1500 | C_f error % | -5 to 5 | -7.607 | -0.52 | -2.336 | 0.00 | 6.36 | – (not converged) |
-| bl | APG boundary layer (marched from x = 347), m13n x = 1800 | C_f error % | -5 to 5 | -7.313 | -0.46 | -1.007 | 0.00 | 7.576 | – (not converged) |
-| bl | APG boundary layer (marched from x = 347), m13n x = 2100 | C_f error % | -5 to 5 | -6.598 | -0.32 | 0.4094 | 0.00 | 12.38 | 1.48 |
-| bl | APG boundary layer (marched from x = 347), m13n x = 2300 | C_f error % | -5 to 5 | -7.342 | -0.47 | 0.01963 | 0.00 | 11.78 | 1.36 |
-| bl | APG boundary layer (marched from x = 347), m16n x = 600 | C_f error % | -5 to 5 | -20.74 | -3.15 | -21.91 | -3.38 | -12.44 | -1.49 |
-| bl | APG boundary layer (marched from x = 347), m16n x = 1500 | C_f error % | -5 to 5 | -4.603 | 0.00 | -1.998 | – (not converged) | 16.83 | 2.37 |
-| bl | APG boundary layer (marched from x = 347), m16n x = 1800 | C_f error % | -5 to 5 | -5.71 | -0.14 | -0.2592 | – (not converged) | 19.64 | 2.93 |
-| bl | APG boundary layer (marched from x = 347), m16n x = 2100 | C_f error % | -5 to 5 | -4.754 | 0.00 | 0.793 | – (not converged) | 20.16 | 3.03 |
-| bl | APG boundary layer (marched from x = 347), m16n x = 2300 | C_f error % | -5 to 5 | -6.958 | -0.39 | 0.1722 | – (not converged) | 18.47 | 2.69 |
-| bl | APG boundary layer (marched from x = 347), m18n x = 600 | C_f error % | -5 to 5 | -20.14 | -3.03 | -21.06 | -3.21 | -12.15 | -1.43 |
-| bl | APG boundary layer (marched from x = 347), m18n x = 1500 | C_f error % | -5 to 5 | -0.8533 | 0.00 | -1.731 | – (not converged) | 25.06 | 4.01 |
-| bl | APG boundary layer (marched from x = 347), m18n x = 1800 | C_f error % | -5 to 5 | 0.3858 | 0.00 | 1.421 | – (not converged) | 30.05 | – (not converged) |
-| bl | APG boundary layer (marched from x = 347), m18n x = 2100 | C_f error % | -5 to 5 | 0.9473 | 0.00 | 3.909 | – (not converged) | 32.31 | – (not converged) |
-| bl | APG boundary layer (marched from x = 347), m18n x = 2300 | C_f error % | -5 to 5 | -5.574 | -0.11 | -1.792 | – (not converged) | 22.58 | – (not converged) |
-| free | plane jet, self-similar | spreading rate S | 0.1 to 0.11 | 0.1814 | 14.27 | 0.1435 | 6.70 | 0.107 | 0.00 |
-| free | round jet, self-similar | spreading rate S | 0.086 to 0.102 | 0.1239 | 2.74 | 0.2504 | 18.56 | 0.09151 | 0.00 |
-| free | plane wake, self-similar | spreading rate S | 0.06 to 0.105 | 0.06946 | 0.00 | 0.1168 | 0.52 | 0.1104 | 0.24 |
-| free | plane wake, marched in physical coordinates, y_1/2 15-30 | spreading rate S | 0.06 to 0.105 | 0.06917 | 0.00 | 0.119 | 0.62 | 0.03789 | – (not converged) |
-| free | mixing layer, r = 0 (marched) | spreading rate S | 0.06 to 0.11 | 0.2038 | – (not converged) | 0.08294 | 0.00 | 0.08217 | 0.00 |
-| free | mixing layer, r = 0.6 (marched) | spreading rate S | 0.06 to 0.11 | 0.05821 | -0.07 | 0.06545 | 0.00 | 0.06837 | 0.00 |
-| free | mixing layer, r = 0.9 (marched) | spreading rate S | 0.06 to 0.11 | 0.05805 | -0.08 | 0.06479 | 0.00 | 0.06785 | 0.00 |
-| free | wall jet, marched | spreading rate S | 0.073 to 0.081 | – | – (not in the audited reading) | – | – (no solver) | – | – (not in the audited reading) |
-| free | wall jet, marched | y_m/y_1/2 | 0.13 to 0.17 | – | – (not in the audited reading) | – | – (no solver) | – | – (not in the audited reading) |
-| free | ratio, self-similar | S_wake / S_plane jet | 0.55 to 1.05 | 0.383 | -0.67 | 0.814 | 0.00 | 1.032 | 0.00 |
-| free | ratio, self-similar | S_round / S_plane | 0.82 to 1 | 0.6831 | -1.52 | 1.745 | 8.28 | 0.8556 | 0.00 |
-| sep | backward-facing step x_r | x_r/H, mean zero of bottom-wall C_f | 6 to 6.6 | – | – (no solver) | – | – (no solver) | – | – (no solver) |
-| sep | periodic hill x_reat | x_reat/H at Re_H 10595, zero of lower-wall shear | 4.4 to 4.8 | – | – (no solver) | – | – (no solver) | – | – (no solver) |
-| sep | NASA hump bubble length | L_b/c = x_reat - x_sep (zeros of C_f) | 0.4 to 0.49 | – | – (no solver) | – | – (no solver) | – | – (no solver) |
-| sep | NACA 4412 x_sep | x_sep/c, upper surface, alpha 13.87 deg, Re 1.52e6 | 0.78 to 0.87 | – | – (no solver) | – | – (no solver) | – | – (no solver) |
-| sep | cylinder Re_D 3900 L_r | L_r/D, base to zero of mean centreline velocity | 1.3 to 1.6 | – | – (no solver) | – | – (no solver) | – | – (no solver) |
+| Family | Row | Quantity | band | kind | Principle value | z | Spalart–Allmaras value | z | k-ω (2006) value | z |
+|---|---|---|---|---|---|---|---|---|---|---|
+| wall | channel, Re_tau 186 | drag error % | -3 to 3 | tolerance | 1.662 | 0.00 | -2.998 | 0.00 | 6.576 | 1.19 |
+| wall | channel, Re_tau 550 | drag error % | -3 to 3 | tolerance | -1.668 | 0.00 | -1.415 | 0.00 | -0.4356 | 0.00 |
+| wall | channel, Re_tau 934 | drag error % | -3 to 3 | tolerance | 0.247 | 0.00 | 1.455 | 0.00 | 0.6177 | 0.00 |
+| wall | channel, Re_tau 2000 | drag error % | -3 to 3 | tolerance | 0.6157 | 0.00 | 2.526 | 0.00 | 0.2433 | 0.00 |
+| wall | channel, Re_tau 4179 | drag error % | -3 to 3 | tolerance | -0.4746 | 0.00 | 1.765 | 0.00 | -1.213 | 0.00 |
+| wall | pipe, Re_tau 496 | drag error % | -3 to 3 | tolerance | 0.1482 | 0.00 | 1.346 | 0.00 | 2.955 | 0.00 |
+| wall | pipe, Re_tau 1132 | drag error % | -3 to 3 | tolerance | 1.451 | 0.00 | 4.506 | 0.50 | 2.646 | 0.00 |
+| wall | pipe, Re_tau 1972 | drag error % | -3 to 3 | tolerance | 1.876 | 0.00 | 5.473 | 0.82 | 2.391 | 0.00 |
+| wall | pipe, Re_tau 3027 | drag error % | -3 to 3 | tolerance | 1.438 | 0.00 | 5.249 | 0.75 | 1.587 | 0.00 |
+| wall | pipe, Re_tau 6008 | drag error % | -3 to 3 | tolerance | 1.397 | 0.00 | 5.413 | 0.80 | 1.166 | 0.00 |
+| wall | pipe, Re_tau 12055 | drag error % | -3 to 3 | tolerance | 0.8237 | 0.00 | 4.926 | 0.64 | 0.3732 | 0.00 |
+| wall | open channel, Re_tau 181 | drag error % | -3 to 3 | tolerance | 3.499 | 0.17 | -1.474 | 0.00 | 8.646 | 1.88 |
+| wall | open channel, Re_tau 541 | drag error % | -3 to 3 | tolerance | 1.022 | 0.00 | 1.24 | 0.00 | 2.324 | 0.00 |
+| wall | open channel, Re_tau 994 | drag error % | -3 to 3 | tolerance | 1.495 | 0.00 | 2.8 | 0.00 | 1.789 | 0.00 |
+| wall | open channel, Re_tau 1996 | drag error % | -3 to 3 | tolerance | 1.359 | 0.00 | 3.283 | 0.09 | 0.9858 | 0.00 |
+| wall | open channel, Re_tau 3009 | drag error % | -3 to 3 | tolerance | 0.3777 | 0.00 | 2.502 | 0.00 | -0.2305 | 0.00 |
+| wall | open channel, Re_tau 6010 | drag error % | -3 to 3 | tolerance | 1.116 | 0.00 | 3.515 | 0.17 | 0.2551 | 0.00 |
+| wall | plane Couette, Re_tau 170 | drag error % | -3 to 3 | tolerance | -3.502 | -0.17 | -16.85 | -4.62 | -9.805 | -2.27 |
+| wall | plane Couette, Re_tau 258 | drag error % | -3 to 3 | tolerance | -3.904 | -0.30 | -15.69 | -4.23 | -10.42 | -2.47 |
+| wall | plane Couette, Re_tau 509 | drag error % | -3 to 3 | tolerance | -6.954 | -1.32 | -16.83 | -4.61 | -13.31 | -3.44 |
+| wall | plane Couette, Re_tau 989 | drag error % | -3 to 3 | tolerance | -6.247 | -1.08 | -15.14 | -4.05 | -12.49 | -3.16 |
+| wall | plane Couette, Re_tau 1033 | drag error % | -3 to 3 | tolerance | -5.461 | -0.82 | -14.36 | -3.79 | -11.74 | -2.91 |
+| wall | plane Couette, Re_tau 1975 | drag error % | -3 to 3 | tolerance | -2.673 | 0.00 | -10.98 | -2.66 | -8.888 | -1.96 |
+| wall | Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | not printed | not printed | -0.06954 | – (band not printed) | – | – (no solver) | -0.2779 | – (band not printed) |
+| wall | Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | not printed | not printed | -0.3155 | – (band not printed) | – | – (no solver) | -0.05669 | – (band not printed) |
+| wall | Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | not printed | not printed | -1.126 | – (band not printed) | – | – (no solver) | -1.5 | – (band not printed) |
+| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 1007 | C_f error % | -3 to 3 | tolerance | -6.257 | -1.09 | -7.169 | -1.39 | -2.889 | 0.00 |
+| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 1421 | C_f error % | -3 to 3 | tolerance | -5.273 | -0.76 | -4.803 | -0.60 | -1.38 | 0.00 |
+| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 2001 | C_f error % | -3 to 3 | tolerance | -3.357 | -0.12 | -2.102 | 0.00 | 1.536 | 0.00 |
+| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 2537 | C_f error % | -3 to 3 | tolerance | -2.087 | 0.00 | -0.2535 | 0.00 | 2.925 | 0.00 |
+| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 3032 | C_f error % | -3 to 3 | tolerance | -1.396 | 0.00 | 0.9038 | 0.00 | 3.516 | 0.17 |
+| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 3274 | C_f error % | -3 to 3 | tolerance | -0.8144 | 0.00 | 1.71 | 0.00 | 4.042 | 0.35 |
+| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 3626 | C_f error % | -3 to 3 | tolerance | -0.6174 | 0.00 | 1.525 | 0.00 | 4.122 | 0.37 |
+| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 3969 | C_f error % | -3 to 3 | tolerance | -0.08915 | 0.00 | 2.232 | 0.00 | 4.553 | 0.52 |
+| bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 4061 | C_f error % | -3 to 3 | tolerance | 0.008505 | 0.00 | 2.279 | 0.00 | 4.624 | 0.54 |
+| bl | APG boundary layer (marched from x = 347), b1n x = 600 | C_f error % | -5 to 5 | tolerance | -15.78 | -2.16 | -15.81 | -2.16 | -9.973 | -0.99 |
+| bl | APG boundary layer (marched from x = 347), b1n x = 1500 | C_f error % | -5 to 5 | tolerance | -8.122 | -0.62 | -3.462 | 0.00 | 3.748 | 0.00 |
+| bl | APG boundary layer (marched from x = 347), b1n x = 1800 | C_f error % | -5 to 5 | tolerance | -6.519 | -0.30 | -1.143 | 0.00 | 9.08 | 0.82 |
+| bl | APG boundary layer (marched from x = 347), b1n x = 2100 | C_f error % | -5 to 5 | tolerance | -5.841 | -0.17 | 0.03916 | 0.00 | 10.73 | 1.15 |
+| bl | APG boundary layer (marched from x = 347), b1n x = 2300 | C_f error % | -5 to 5 | tolerance | -5.188 | -0.04 | 0.9605 | 0.00 | 11.75 | 1.35 |
+| bl | APG boundary layer (marched from x = 347), b2n x = 600 | C_f error % | -5 to 5 | tolerance | -18.37 | -2.67 | -18.93 | -2.79 | -11.86 | -1.37 |
+| bl | APG boundary layer (marched from x = 347), b2n x = 1500 | C_f error % | -5 to 5 | tolerance | -7.016 | -0.40 | -3.522 | 0.00 | 11.86 | 1.37 |
+| bl | APG boundary layer (marched from x = 347), b2n x = 1800 | C_f error % | -5 to 5 | tolerance | -5.941 | -0.19 | -1.198 | 0.00 | 15.9 | 2.18 |
+| bl | APG boundary layer (marched from x = 347), b2n x = 2100 | C_f error % | -5 to 5 | tolerance | -5.929 | -0.19 | -0.1871 | 0.00 | 17.47 | 2.49 |
+| bl | APG boundary layer (marched from x = 347), b2n x = 2300 | C_f error % | -5 to 5 | tolerance | -4.862 | 0.00 | 1.091 | 0.00 | 18.63 | 2.73 |
+| bl | APG boundary layer (marched from x = 347), m13n x = 600 | C_f error % | -5 to 5 | tolerance | -18.03 | -2.61 | -18.99 | -2.80 | -10.97 | – (not converged) |
+| bl | APG boundary layer (marched from x = 347), m13n x = 1500 | C_f error % | -5 to 5 | tolerance | -7.607 | -0.52 | -2.336 | 0.00 | 6.36 | – (not converged) |
+| bl | APG boundary layer (marched from x = 347), m13n x = 1800 | C_f error % | -5 to 5 | tolerance | -7.313 | -0.46 | -1.007 | 0.00 | 7.576 | – (not converged) |
+| bl | APG boundary layer (marched from x = 347), m13n x = 2100 | C_f error % | -5 to 5 | tolerance | -6.598 | -0.32 | 0.4094 | 0.00 | 12.38 | 1.48 |
+| bl | APG boundary layer (marched from x = 347), m13n x = 2300 | C_f error % | -5 to 5 | tolerance | -7.342 | -0.47 | 0.01963 | 0.00 | 11.78 | 1.36 |
+| bl | APG boundary layer (marched from x = 347), m16n x = 600 | C_f error % | -5 to 5 | tolerance | -20.74 | -3.15 | -21.91 | -3.38 | -12.44 | -1.49 |
+| bl | APG boundary layer (marched from x = 347), m16n x = 1500 | C_f error % | -5 to 5 | tolerance | -4.603 | 0.00 | -1.998 | – (not converged) | 16.83 | 2.37 |
+| bl | APG boundary layer (marched from x = 347), m16n x = 1800 | C_f error % | -5 to 5 | tolerance | -5.71 | -0.14 | -0.2592 | – (not converged) | 19.64 | 2.93 |
+| bl | APG boundary layer (marched from x = 347), m16n x = 2100 | C_f error % | -5 to 5 | tolerance | -4.754 | 0.00 | 0.793 | – (not converged) | 20.16 | 3.03 |
+| bl | APG boundary layer (marched from x = 347), m16n x = 2300 | C_f error % | -5 to 5 | tolerance | -6.958 | -0.39 | 0.1722 | – (not converged) | 18.47 | 2.69 |
+| bl | APG boundary layer (marched from x = 347), m18n x = 600 | C_f error % | -5 to 5 | tolerance | -20.14 | -3.03 | -21.06 | -3.21 | -12.15 | -1.43 |
+| bl | APG boundary layer (marched from x = 347), m18n x = 1500 | C_f error % | -5 to 5 | tolerance | -0.8533 | 0.00 | -1.731 | – (not converged) | 25.06 | 4.01 |
+| bl | APG boundary layer (marched from x = 347), m18n x = 1800 | C_f error % | -5 to 5 | tolerance | 0.3858 | 0.00 | 1.421 | – (not converged) | 30.05 | – (not converged) |
+| bl | APG boundary layer (marched from x = 347), m18n x = 2100 | C_f error % | -5 to 5 | tolerance | 0.9473 | 0.00 | 3.909 | – (not converged) | 32.31 | – (not converged) |
+| bl | APG boundary layer (marched from x = 347), m18n x = 2300 | C_f error % | -5 to 5 | tolerance | -5.574 | -0.11 | -1.792 | – (not converged) | 22.58 | – (not converged) |
+| free | plane jet, self-similar | spreading rate S | 0.1 to 0.11 | measured range | 0.1814 | 14.27 | 0.1435 | 6.70 | 0.107 | 0.00 |
+| free | round jet, self-similar | spreading rate S | 0.086 to 0.102 | measured range | 0.1239 | 2.74 | 0.2504 | 18.56 | 0.09151 | 0.00 |
+| free | plane wake, self-similar | spreading rate S | 0.06 to 0.105 | measured range | 0.06946 | 0.00 | 0.1168 | 0.52 | 0.1104 | 0.24 |
+| free | plane wake, marched in physical coordinates, y_1/2 15-30 | spreading rate S | 0.06 to 0.105 | measured range | 0.06917 | 0.00 | 0.119 | 0.62 | 0.03789 | – (not converged) |
+| free | mixing layer, r = 0 (marched) | spreading rate S | 0.06 to 0.11 | measured range | 0.2038 | – (not converged) | 0.08294 | 0.00 | 0.08217 | 0.00 |
+| free | mixing layer, r = 0.6 (marched) | spreading rate S | 0.06 to 0.11 | measured range | 0.05821 | -0.07 | 0.06545 | 0.00 | 0.06837 | 0.00 |
+| free | mixing layer, r = 0.9 (marched) | spreading rate S | 0.06 to 0.11 | measured range | 0.05805 | -0.08 | 0.06479 | 0.00 | 0.06785 | 0.00 |
+| free | wall jet, marched | spreading rate S | 0.073 to 0.081 | measured range | – | – (not in the audited reading) | – | – (no solver) | – | – (not in the audited reading) |
+| free | wall jet, marched | y_m/y_1/2 | 0.13 to 0.17 | measured range | – | – (not in the audited reading) | – | – (no solver) | – | – (not in the audited reading) |
+| free | ratio, self-similar | S_wake / S_plane jet | 0.55 to 1.05 | measured range | 0.383 | -0.67 | 0.814 | 0.00 | 1.032 | 0.00 |
+| free | ratio, self-similar | S_round / S_plane | 0.82 to 1 | measured range | 0.6831 | -1.52 | 1.745 | 8.28 | 0.8556 | 0.00 |
+| sep | backward-facing step x_r | x_r/H, mean zero of bottom-wall C_f | 6 to 6.6 | benchmark band (progress_benchmark.json) | – | – (no solver) | – | – (no solver) | – | – (no solver) |
+| sep | periodic hill x_reat | x_reat/H at Re_H 10595, zero of lower-wall shear | 4.4 to 4.8 | benchmark band (progress_benchmark.json) | – | – (no solver) | – | – (no solver) | – | – (no solver) |
+| sep | NASA hump bubble length | L_b/c = x_reat - x_sep (zeros of C_f) | 0.4 to 0.49 | benchmark band (progress_benchmark.json) | – | – (no solver) | – | – (no solver) | – | – (no solver) |
+| sep | NACA 4412 x_sep | x_sep/c, upper surface, alpha 13.87 deg, Re 1.52e6 | 0.78 to 0.87 | benchmark band (progress_benchmark.json) | – | – (no solver) | – | – (no solver) | – | – (no solver) |
+| sep | cylinder Re_D 3900 L_r | L_r/D, base to zero of mean centreline velocity | 1.3 to 1.6 | benchmark band (progress_benchmark.json) | – | – (no solver) | – | – (no solver) | – | – (no solver) |

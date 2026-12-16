@@ -17,9 +17,13 @@ For each benchmark row and each scored model (Principle, S-A, k-omega 2006), wit
     e = (value - c) / c        otherwise, with c = (lo + hi) / 2 the band centre
 
 A row with no value (no solver), a value that is not converged under the current reading, or a row whose band is
-not printed in a verified log, gets no z; such rows are counted per reason and listed, never dropped.
+not printed in a verified log, gets no z; such rows are counted per reason and listed. The main statistics leave them
+out; two further statistics do not (rows all models share; rows without a model value penalised as |z| = inf).
 
-Sources (each must be recorded PASS in reports/turbmom_ops/verification.md):
+The definition is versioned (SCORE_VERSION, DEFINITION below, with every free choice named). Changing any of them is a
+new version, recorded in DEFINITION["history"].
+
+Sources (each must be recorded PASS in reports/turbmom_ops/verification.md, matched as a whole name in its row):
   validation/turbmom_scorecard_k.log     rows, families, bands (the Target column), committed cells
   validation/turbmom_r113_rescore.json   the current reading: touched cells and moved cells (Result 113)
   validation/turbmom_r106_verdict.json   refined values and convergence labels of untouched cells (an input of the
@@ -40,7 +44,29 @@ R113 = "validation/turbmom_r113_rescore.json"
 R106 = "validation/turbmom_r106_verdict.json"
 OUT_MD = ROOT / "reports/turbmom_ops/error_size.md"
 OUT_JSON = ROOT / "reports/turbmom_ops/error_size.json"
-NEEDS = ("turbmom_scorecard_k", "turbmom_r113_rescore")
+# (log name, ledger row label or None): None = the name is a whole token of the row's second cell and the status cell
+# is PASS; a label = the row whose first cell starts with it, status starting with PASS, naming the log as a whole word
+NEEDS = (("turbmom_scorecard_k", None), ("turbmom_r113_rescore", None), ("verdict", "R106 ("))
+SCORE_VERSION = 1
+DEFINITION = dict(
+    version=SCORE_VERSION, frozen="2026-12-16",
+    z="0 inside [lo, hi]; (v - hi)/h above; (v - lo)/h below; h = (hi - lo)/2",
+    e="v/100 for error-% quantities, else (v - c)/c with c = (lo + hi)/2",
+    free_choices=[
+        "normalisation by the band half-width h (wall and BL bands are harness tolerances, free-shear bands measured "
+        "ranges, so one relative error weighs differently by row)",
+        "linear distance beyond the nearest edge (not squared, not log)",
+        "summaries: median and 75th percentile of |z|",
+        "quantile rule: midpoint (Hazen), linear between points",
+        "families weigh the same: each row weighs 1 / rows with z in its family; a family with no z is left out",
+        "drop rule (main statistic): rows without z are left out",
+        "shared statistic: only rows where every model has z",
+        "penalised statistic: rows without a model value (no solver, not converged, not audited) count as |z| = inf; "
+        "rows without a printed band are left out for every model; families where no model has a value are left out",
+        "e for error-% rows is value / 100 (the reference is the band centre)"],
+    not_a_ranking="no statistic here ranks the models; the median is 0 whenever half the weighted rows pass",
+    history=["1 (2026-12-16): first version, after the judge audit reports/turbmom_ops/judge/"
+             "error_size_and_registry_audit.md (fixes 5-9)"])
 MODELS = {"Principle": "Principle", "S-A": "Spalart–Allmaras", "k-w 2006": "k-ω (2006)"}
 
 NO_SOLVER = "no solver"
@@ -93,6 +119,8 @@ def quantile(values, q, weights=None):
     for i in range(1, len(pts)):
         if q <= pos[i]:
             a, b = pos[i - 1], pos[i]
+            if pts[i][0] == float("inf"):
+                return float("inf")
             return pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * (q - a) / (b - a)
     return pts[-1][0]
 
@@ -114,6 +142,15 @@ def band_of(target):
     if m:
         return float(m.group(1)), float(m.group(2))
     return None, None
+
+
+def band_kind(target):
+    """'tolerance' for harness tolerances around a reference (DNS ±3%, LES ±5%, oil film, H fit); 'measured range' for
+    the spread across experiments (free shear); 'not printed' otherwise."""
+    if re.search(r"\(±[\d.]+%\)", target):
+        return "tolerance"
+    lo, _ = band_of(target)
+    return "measured range" if lo is not None else "not printed"
 
 
 def row_key(label, quantity):
@@ -147,8 +184,19 @@ def row_key(label, quantity):
 
 
 # ------------------------------------------------------------------------------------------------ sources
-def verified(name, text):
-    return any(name in ln and "| PASS |" in ln for ln in text.splitlines())
+def verified(name, text, label=None):
+    """True if verification.md records `name` as PASS (whole-name match; '_r61' does not satisfy the plain name)."""
+    word = re.compile(r"(?<![\w])" + re.escape(name) + r"(?![\w])")
+    for ln in text.splitlines():
+        cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if not ln.startswith("|") or len(cells) < 3:
+            continue
+        if label is None:
+            if cells[2] == "PASS" and name in re.split(r"[;,\s]+", cells[1]):
+                return True
+        elif cells[0].startswith(label) and cells[2].startswith("PASS") and word.search(ln):
+            return True
+    return False
 
 
 def log_rows(spec):
@@ -210,7 +258,7 @@ def current_cell(col, key, verdict, r113):
 def build():
     spec = json.loads(SPEC.read_text())
     vtext = VERIFY.read_text()
-    missing = [n for n in NEEDS if not verified(n, vtext)]
+    missing = [n for n, lab in NEEDS if not verified(n, vtext, lab)]
     if missing:
         raise SystemExit(f"error_size: not recorded PASS in verification.md: {', '.join(missing)}")
     r113 = json.loads((ROOT / R113).read_text())
@@ -227,6 +275,7 @@ def build():
         for col in MODELS:
             cur = current_cell(col, r["key"], verdict, r113)
             cell = dict(family=r["family"], key=r["key"], row=r["label"], quantity=r["quantity"], model=col,
+                        band_kind=band_kind(r["target"]),
                         lo=r["lo"], hi=r["hi"], value=None, z=None, e=None, passed=False, reason=None, note="")
             if cur is None:
                 committed = r["cells"][col]
@@ -247,11 +296,20 @@ def build():
                 mine = conv and r["lo"] is not None and cell["z"] == 0.0
                 if r["lo"] is not None and mine != bool(ok):
                     raise SystemExit(f"error_size: {col} {r['key']}: pass {ok} under Result 113 but z = {cell['z']}")
+                if r["lo"] is None:             # no band to test the pass against: check it against the scorecard log
+                    vc = verdict[col][r["key"]]
+                    logpass = "✓" in r["cells"][col] and "*" not in r["cells"][col] and "†" not in r["cells"][col]
+                    if not (vc["committed"] == r["cells"][col] and vc["committed_pass"] == logpass
+                            and vc["new_pass"] == vc["committed_pass"] and bool(ok) == (conv and logpass)):
+                        raise SystemExit(f"error_size: {col} {r['key']}: band-less pass {ok} does not match the "
+                                         f"scorecard log cell '{r['cells'][col]}'")
+                    cell["note"] += "; pass checked against the scorecard log mark (band not printed)"
             out.append(cell)
     for t in sep["targets"]:                            # not in any scored log: no solver, band from the benchmark
         for col in MODELS:
             lo, hi = t["band"]
-            out.append(dict(family="sep", key=t["row"], row=t["row"], quantity=t["quantity"], model=col, lo=lo, hi=hi,
+            out.append(dict(family="sep", key=t["row"], row=t["row"], quantity=t["quantity"], model=col,
+                            band_kind="benchmark band (progress_benchmark.json)", lo=lo, hi=hi,
                             value=None, z=None, e=None, passed=False, reason=NO_SOLVER,
                             note="no row in the scored logs (no solver path); counted as failed"))
     for col in MODELS:                                  # pass counts must reproduce Result 113 exactly
@@ -266,8 +324,24 @@ def build():
     return spec, out
 
 
+PENALISED = (NO_SOLVER, NOT_CONVERGED, NOT_AUDITED)
+
+
+def overall(spec, rows_by_family):
+    """Equal-family weighted median and p75 of |z|; rows_by_family: {family: [|z|, ...]} (families without rows left out)."""
+    zs, ws = [], []
+    for f in spec["families"]:
+        v = rows_by_family.get(f["key"], [])
+        zs += v
+        ws += [1.0 / len(v)] * len(v) if v else []
+    return quantile(zs, 0.5, ws), quantile(zs, 0.75, ws)
+
+
 def stats(spec, cells):
     fams = spec["families"]
+    rows = sorted({(c["family"], c["key"], c["quantity"]) for c in cells})
+    shared = {r for r in rows if all(c["z"] is not None for c in cells if (c["family"], c["key"], c["quantity"]) == r)}
+    has_value = {f["key"] for f in fams if any(c["z"] is not None for c in cells if c["family"] == f["key"])}
     res = {}
     for col in MODELS:
         mine = [c for c in cells if c["model"] == col]
@@ -277,72 +351,111 @@ def stats(spec, cells):
             s = summarize(fc)
             s["passed"] = sum(c["passed"] for c in fc)
             s["rows"] = len(fc)
+            s["inside_band"] = sum(1 for c in fc if c["z"] == 0.0)
             s["none_by_reason"] = {k: sum(1 for c in fc if c["reason"] == k)
                                    for k in (NO_SOLVER, NOT_CONVERGED, NOT_AUDITED, NO_BAND)}
             es = [abs(c["e"]) for c in fc if c["e"] is not None]
             s["median_abs_e"] = quantile(es, 0.5)
             per[f["key"]] = s
-        # overall: every family with at least one value weighs the same (row weight 1 / rows-with-value in its family)
-        zs, ws = [], []
-        for f in fams:
-            v = [abs(c["z"]) for c in mine if c["family"] == f["key"] and c["z"] is not None]
-            zs += v
-            ws += [1.0 / len(v)] * len(v) if v else []
-        res[col] = dict(families=per, overall=dict(
-            median=quantile(zs, 0.5, ws), p75=quantile(zs, 0.75, ws),
-            n_value=len(zs), n_none=len(mine) - len(zs),
-            families_counted=[f["key"] for f in fams if per[f["key"]]["n_value"]],
-            families_without_value=[f["key"] for f in fams if not per[f["key"]]["n_value"]]))
+        main = {f["key"]: [abs(c["z"]) for c in mine if c["family"] == f["key"] and c["z"] is not None] for f in fams}
+        sh = {f["key"]: [abs(c["z"]) for c in mine if c["family"] == f["key"]
+                         and (c["family"], c["key"], c["quantity"]) in shared] for f in fams}
+        pen = {f["key"]: [abs(c["z"]) if c["z"] is not None else float("inf") for c in mine
+                          if c["family"] == f["key"] and c["family"] in has_value
+                          and (c["z"] is not None or c["reason"] in PENALISED)] for f in fams}
+        none = [c for c in mine if c["z"] is None]
+        o = {}
+        for name, d in (("dropped", main), ("shared", sh), ("penalised", pen)):
+            m, p = overall(spec, d)
+            o[name] = dict(median=m, p75=p, n_rows=sum(len(v) for v in d.values()),
+                           n_inf=sum(1 for v in d.values() for x in v if x == float("inf")),
+                           families_counted=[k for k, v in d.items() if v])
+        o["n_value"] = len(mine) - len(none)
+        o["n_none"] = len(none)
+        o["none_by_reason"] = {k: sum(1 for c in none if c["reason"] == k)
+                               for k in (NO_SOLVER, NOT_CONVERGED, NOT_AUDITED, NO_BAND)}
+        o["passed"] = sum(c["passed"] for c in mine)
+        o["inside_band"] = sum(1 for c in mine if c["z"] == 0.0)
+        o["families_without_value"] = [f["key"] for f in fams if f["key"] not in has_value]
+        res[col] = dict(families=per, overall=o)
     return res
 
 
 # ------------------------------------------------------------------------------------------------ output
 def fz(x, p=2):
-    return "–" if x is None else f"{x:.{p}f}"
+    return "–" if x is None else ("inf" if x == float("inf") else f"{x:.{p}f}")
+
+
+def reasons(d):
+    return ", ".join(f"{v} {k}" for k, v in d.items() if v) or "none"
 
 
 def render(spec, cells, st):
     fams = spec["families"]
     fname = {f["key"]: f["name"] for f in fams}
+    nfit = spec.get("fitted_constants", {}).get("Principle")
+    nfit_txt = f"the Principle {nfit}" if nfit is not None else "the Principle: count not recorded"
     L = ["<!-- Generated by tools/error_size.py from verified logs. Do not edit by hand: run "
          "`python tools/error_size.py --write`. -->",
          "",
          "# Error size beside the pass/fail bar",
          "",
-         "The bar in the README counts rows inside their measured band. It does not say how far outside a failed row "
-         "is: a rule that misses every band by a hair scores the same as one that misses by a factor of ten. This "
-         "table measures the size of the miss for the same rows, models and values as the bar's current reading "
+         f"Score definition version {SCORE_VERSION} (frozen {DEFINITION['frozen']}). The bar in the README counts rows "
+         "inside their band. It does not say how far outside a failed row is: a rule that misses every band by a hair "
+         "scores the same as one that misses by a factor of ten. This page measures the size of the miss for the same "
+         "rows, models and values as the bar's current reading "
          f"([{spec['current_label']}](../../{spec['current_link']})). It is a diagnostic beside the bar; the bar is "
-         "unchanged.",
+         "unchanged. **It is not a ranking of the models**: every statistic below is shown with its row counts and "
+         "the pass count, and the medians are 0 whenever half the weighted rows pass, so they then only restate the "
+         "bar.",
          "",
          "**How it is made.** For a row with band [lo, hi] and half-width h = (hi − lo)/2, z = 0 inside the band; "
-         "above it z = (value − hi)/h, below it z = (value − lo)/h. So |z| = 1 means the value lies one half-width "
-         "beyond the nearest edge (for a ±3% drag band: 6% off the reference). The table gives, per family and "
-         "model, the median and the 75th percentile of |z| over the rows that have a converged value, and how many "
-         "rows have none (no solver, not converged under the current reading, or no band printed in a verified log); "
-         "those rows are listed below, never dropped. \"Overall\" weights the families equally (each row weighs 1 / "
-         "the number of rows with a value in its family); a family with no value at all is left out of it and named. "
-         "Quantiles use the midpoint rule. e is the signed relative error against the band centre (for drag and C_f "
-         "rows, which are already errors against the reference, e = value / 100). Lower is better; 0 is inside "
-         "every band. All three models here use fitted constants (the Principle 5); they are references for a "
-         "constant-free rule.",
+         "above it z = (value − hi)/h, below it z = (value − lo)/h. So |z| = 1 means one half-width beyond the nearest "
+         "edge. **The bands are of two kinds**: the wall-flow and boundary-layer bands are harness tolerances around a "
+         "reference (±3% of DNS, ±5% of LES, ±1.5% oil film, ±2% H fit), while the free-shear bands are measured "
+         "ranges across experiments (half-widths from 0.005 for the plane jet to 0.025 for the mixing layer). One "
+         "relative error therefore gives very different z on different rows, and the two ratio rows reuse the misses "
+         "of the jets and the wake. e is the signed relative error against the band centre (for drag and C_f rows, "
+         "which are already errors against the reference, e = value / 100). Quantiles use the midpoint rule; "
+         "\"overall\" weights the families equally (each row weighs 1 / the rows counted in its family), and a family "
+         "with no value for any model is left out and named. All three models use fitted constants "
+         f"({nfit_txt}); they are references for a constant-free rule.",
          "",
-         "| Family | Model | rows | passed | with z | without z | median \\|z\\| | 75th pct \\|z\\| | median \\|e\\| |",
+         "**Three statistics, because rows without z change the answer.** Rows without z (no solver, not converged "
+         "under the current reading, outside the numerics audit, or no band printed in a verified log) are listed "
+         "below. They are treated three ways: *dropped* (left out), *shared* (only rows where all three models have "
+         "z), *penalised* (a row without a model value counts as |z| = inf; rows without a printed band are left out "
+         "for every model, since the gap is in the log, not in the model). Dropping favours a model that fails to "
+         "converge on its worst rows; the penalised figure removes that route.",
+         "",
+         "## Overall (families equal)",
+         "",
+         "| Model | rows | passed | inside band (z = 0) | with z | without z (reasons) | dropped: median / p75 \\|z\\| "
+         "| shared: rows, median / p75 | penalised: rows (inf), median / p75 |",
          "|---|---|---|---|---|---|---|---|---|"]
-    for f in fams:
-        for col, lab in MODELS.items():
-            s = st[col]["families"][f["key"]]
-            L.append(f"| {fname[f['key']]} | {lab} | {s['rows']} | {s['passed']} | {s['n_value']} | {s['n_none']} | "
-                     f"{fz(s['median'])} | {fz(s['p75'])} | {fz(s['median_abs_e'], 3)} |")
     for col, lab in MODELS.items():
         o = st[col]["overall"]
-        left = ", ".join(fname[k] for k in o["families_without_value"]) or "none"
-        L.append(f"| **Overall (families equal)** | {lab} | {o['n_value'] + o['n_none']} | "
-                 f"{sum(s['passed'] for s in st[col]['families'].values())} | {o['n_value']} | {o['n_none']} | "
-                 f"**{fz(o['median'])}** | **{fz(o['p75'])}** | |")
+        d, sh, pe = o["dropped"], o["shared"], o["penalised"]
+        L.append(f"| {lab} | {o['n_value'] + o['n_none']} | {o['passed']} | {o['inside_band']} | {o['n_value']} | "
+                 f"{o['n_none']} ({reasons(o['none_by_reason'])}) | {fz(d['median'])} / {fz(d['p75'])} | "
+                 f"{sh['n_rows']}, {fz(sh['median'])} / {fz(sh['p75'])} | "
+                 f"{pe['n_rows']} ({pe['n_inf']}), {fz(pe['median'])} / {fz(pe['p75'])} |")
     L.append("")
-    L.append("Families without any value (left out of \"overall\", for every model): " + "; ".join(
-        sorted({fname[k] for col in MODELS for k in st[col]["overall"]["families_without_value"]})) + ".")
+    left = sorted({fname[k] for col in MODELS for k in st[col]["overall"]["families_without_value"]})
+    L.append("Families without any value, left out of every overall figure: " + ("; ".join(left) or "none") + ".")
+    L.append("")
+    L.append("## By family (rows without z dropped)")
+    L.append("")
+    L.append("| Family | band kind | Model | rows | passed | inside band | with z | without z (reasons) | "
+             "median \\|z\\| | 75th pct \\|z\\| | median \\|e\\| |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|")
+    for f in fams:
+        kinds = sorted({c["band_kind"] for c in cells if c["family"] == f["key"]})
+        for col, lab in MODELS.items():
+            s = st[col]["families"][f["key"]]
+            L.append(f"| {fname[f['key']]} | {', '.join(kinds)} | {lab} | {s['rows']} | {s['passed']} | "
+                     f"{s['inside_band']} | {s['n_value']} | {s['n_none']} ({reasons(s['none_by_reason'])}) | "
+                     f"{fz(s['median'])} | {fz(s['p75'])} | {fz(s['median_abs_e'], 3)} |")
     L.append("")
     L.append("## Rows without z")
     L.append("")
@@ -361,7 +474,8 @@ def render(spec, cells, st):
     L.append(f"- **Band not printed** ({len(nb)} rows: " + "; ".join(f"{r} ({q})" for r, q in nb) + "). "
              "The Target column of `validation/turbmom_scorecard_k.log` prints the DNS value (\"Re_tau 148\") and "
              "not the band. `validation/turbmom_scorecard_k.py` would have to print the band (for example "
-             "\"DNS (±3%)\", as it does for the other DNS rows); this tool does not assume it."
+             "\"DNS (±3%)\", as it does for the other DNS rows); this tool does not assume it. Their passes are "
+             "checked against the log's own ✓ marks instead."
              if nb else "- Every scored row has its band printed in a verified log.")
     L.append(f"- **No model value** for the {len(ns)} separated-flow rows (" + "; ".join(ns) + "), for every model. "
              "No scored log has them; their bands are in `progress_benchmark.json`. `validation/turbmom_scorecard_k.py` "
@@ -371,13 +485,22 @@ def render(spec, cells, st):
              "march out of the numerics audit (the march does not converge), so the current reading has no audited "
              "value. A re-read with a converged `walljet.march` would have to print them.")
     L.append("")
+    L.append(f"## Definition, version {SCORE_VERSION}: the free choices")
+    L.append("")
+    L.append("None of these follows from the benchmark; each was chosen. Changing one makes a new version.")
+    L.append("")
+    for x in DEFINITION["free_choices"]:
+        L.append(f"- {x}")
+    L.append("")
+    L.append("History: " + "; ".join(DEFINITION["history"]) + ".")
+    L.append("")
     L.append("## Every row")
     L.append("")
-    L.append("z and e per row and model; \"–\" = no z (see above). Values are in the units of the quantity "
+    L.append("z per row and model; \"–\" = no z (see above). Values are in the units of the quantity "
              "(drag and C_f rows: error in %).")
     L.append("")
-    L.append("| Family | Row | Quantity | band | " + " | ".join(f"{lab} value | z" for lab in MODELS.values()) + " |")
-    L.append("|---|---|---|---|" + "---|---|" * len(MODELS))
+    L.append("| Family | Row | Quantity | band | kind | " + " | ".join(f"{lab} value | z" for lab in MODELS.values()) + " |")
+    L.append("|---|---|---|---|---|" + "---|---|" * len(MODELS))
     seen = []
     for c in cells:
         if (c["family"], c["row"], c["quantity"]) not in seen:
@@ -391,7 +514,7 @@ def render(spec, cells, st):
             c = cs[col]
             parts.append(("–" if c["value"] is None else f"{c['value']:.4g}") + " | " +
                          (fz(c["z"]) if c["z"] is not None else f"– ({c['reason']})"))
-        L.append(f"| {fam} | {row} | {q} | {band} | " + " | ".join(parts) + " |")
+        L.append(f"| {fam} | {row} | {q} | {band} | {any_c['band_kind']} | " + " | ".join(parts) + " |")
     return "\n".join(L) + "\n"
 
 
@@ -399,18 +522,26 @@ def payload(spec, cells, st):
     return dict(
         generated_by="tools/error_size.py", reading=spec["current_label"],
         sources=[LOG, R113, R106, "reports/turbmom_ops/progress_benchmark.json"],
-        definition=dict(z="0 inside [lo, hi]; (v - hi)/h above; (v - lo)/h below; h = (hi - lo)/2",
-                        e="v/100 for error-% quantities, else (v - c)/c with c = (lo + hi)/2",
-                        quantile="midpoint (Hazen) rule, linear between points",
-                        overall="families weigh the same: each row weighs 1 / rows with a value in its family"),
+        definition=DEFINITION,
         models=MODELS, summary=st, cells=cells)
+
+
+def finite(x):
+    """JSON has no infinity: a penalised |z| = inf is written as the string "inf"."""
+    if isinstance(x, float) and x == float("inf"):
+        return "inf"
+    if isinstance(x, dict):
+        return {k: finite(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [finite(v) for v in x]
+    return x
 
 
 def main(argv):
     spec, cells = build()
     st = stats(spec, cells)
     md = render(spec, cells, st)
-    js = json.dumps(payload(spec, cells, st), indent=1, ensure_ascii=False) + "\n"
+    js = json.dumps(finite(payload(spec, cells, st)), indent=1, ensure_ascii=False, allow_nan=False) + "\n"
     if "--write" in argv:
         OUT_MD.write_text(md)
         OUT_JSON.write_text(js)

@@ -3,8 +3,8 @@
 DIAGNOSTIC ONLY. These numbers are not part of the pass/fail bar or the error-size score; they show how well the
 profiles behind the bar's drag rows agree with DNS. They test no new rule (Principle defaults, unchanged).
 
-Cases: channel and pipe at the benchmark Re_tau, and plane Couette (the 23 parallel rows of the wall family, minus
-the open channel). Each case is solved with the scorecard harness's own call (src/turbmom/scorecard.py, kind
+Cases: 17, the channel (5) and pipe (6) rows at the benchmark Re_tau and the plane Couette rows (6); the 23 parallel
+rows of the wall family minus the 6 open-channel rows. Each case is solved with the scorecard harness's own call (src/turbmom/scorecard.py, kind
 'parallel', path 'sigma', closure 'principle': sigma.parallel on rans1d.grid, symmetry at the centre / axis / Couette
 mid-plane, total stress 1 - y/h, or 1 for Couette) and compared on the DNS points (y+ > 0) of the same data files
 the benchmark reads (data/channel_dns, data/pipe_dns, data/couette_dns):
@@ -13,8 +13,12 @@ the benchmark reads (data/channel_dns, data/pipe_dns, data/couette_dns):
   rms -uv+   RMS of (tau - dU+/dy+)_model - (-uv+)_DNS (the model's Reynolds shear stress from the momentum balance)
   C_f err    the drag error the bar scores (cross-check against validation/turbmom_scorecard_k.log, Principle column)
 
-Two resolutions, rans1d.grid n = 600 (the scorecard's) and n = 1200. A metric is converged when the two agree within
-2% (relative); the verdict is printed per case and the reported value is the n = 1200 one.
+Two resolutions: rans1d.grid n = 600 with first point y+ 0.05 (the scorecard's grid) and n = 1200 with first point
+y+ 0.025 (every spacing refined, the first point included). A case is converged when rms U+, rms -uv+ and C_f itself
+each agree within 2% (relative) between the two; C_f err is a difference of C_f, so its own change in points is
+printed but not tested. The reported values are the fine-grid ones.
+
+Not recorded in reports/turbmom_ops/verification.md (the coordinator's ledger) at the time of writing.
 
     python validation/turbmom_profile_diag.py   -> stdout = .log
 """
@@ -29,14 +33,15 @@ from turbmom import rans1d, sigma as SG  # noqa: E402
 from turbmom import scorecard as SC  # noqa: E402
 from turbmom.data import bulk_velocity  # noqa: E402
 
-GRIDS = (600, 1200)
+GRIDS = ((600, 0.05), (1200, 0.025))   # (n, first point y+)
 TOL = 0.02
 CASES = [n for n in SC.PAR if not n.startswith("open_channel")]
 
 
-def solve(p, n):
+def solve(p, grid):
+    n, yp1 = grid
     g = "channel" if p.geometry == "open_channel" else p.geometry
-    yp = rans1d.grid(p.Re_tau, n=n)
+    yp = rans1d.grid(p.Re_tau, n=n, yp_first=yp1)
     eta = yp / p.Re_tau
     tau = np.ones_like(eta) if g == "couette" else 1 - eta
     r = (p.Re_tau - yp) if g == "pipe" else None
@@ -46,7 +51,7 @@ def solve(p, n):
     m = p.yp > 0
     uv_model = np.interp(p.yp[m], yp, tau - s["S"])
     rms_uv = float(np.sqrt(np.mean((uv_model - (-p.uv[m])) ** 2)))
-    return dict(rms_U=c["U_rms"], rms_uv=rms_uv, cf=100 * c["Cf_err"], iters=int(s["iters"]))
+    return dict(rms_U=c["U_rms"], rms_uv=rms_uv, cf=100 * c["Cf_err"], Cf_rel=1.0 + c["Cf_err"], iters=int(s["iters"]))
 
 
 def rel(a, b):
@@ -55,26 +60,28 @@ def rel(a, b):
 
 def main():
     print(__doc__.strip().splitlines()[0])
-    print("DIAGNOSTIC: not part of the bar or of the error-size score. Principle defaults; grids n = "
-          + " and ".join(map(str, GRIDS)) + f"; converged = the two grids agree within {100 * TOL:.0f}%.")
+    print("DIAGNOSTIC: not part of the bar or of the error-size score. Principle defaults; grids (n, first y+) = "
+          + " and ".join(f"({n}, {y})" for n, y in GRIDS)
+          + f"; converged = rms U+, rms -uv+ and C_f agree within {100 * TOL:.0f}% between the grids.")
     print()
     print("| Case | Re_tau | DNS points | rms U+ (n 600) | rms U+ (n 1200) | rms U+ / U+_c | rms -uv+ (n 600) | "
-          "rms -uv+ (n 1200) | C_f err % (n 600) | C_f err % (n 1200) | converged |")
-    print("|---|---|---|---|---|---|---|---|---|---|---|")
+          "rms -uv+ (n 1200) | C_f err % (n 600) | C_f err % (n 1200) | C_f change % | converged |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
     rows = []
     for case in CASES:
         p = SC._parallel_profile(case)
         a, b = (solve(p, n) for n in GRIDS)
         ok_U, ok_uv = rel(a["rms_U"], b["rms_U"]) <= TOL, rel(a["rms_uv"], b["rms_uv"]) <= TOL
-        ok_cf = abs(a["cf"] - b["cf"]) <= TOL * max(abs(b["cf"]), 1.0)   # C_f err in %: 2% relative, floor 0.02 points
+        dcf = 100 * (a["Cf_rel"] / b["Cf_rel"] - 1.0)                  # change of C_f itself between the grids, %
+        ok_cf = abs(dcf) <= 100 * TOL
         conv = "yes" if ok_U and ok_uv and ok_cf else ("no: " + ", ".join(
             x for x, ok in (("U", ok_U), ("uv", ok_uv), ("C_f", ok_cf)) if not ok))
         rows.append((p.geometry, b, conv == "yes"))
         print(f"| {case} | {p.Re_tau:.1f} | {int((p.yp > 0).sum())} | {a['rms_U']:.4f} | {b['rms_U']:.4f} | "
               f"{b['rms_U'] / p.U[-1]:.4f} | {a['rms_uv']:.4f} | {b['rms_uv']:.4f} | {a['cf']:+.2f} | {b['cf']:+.2f} | "
-              f"{conv} |")
+              f"{dcf:+.3f} | {conv} |")
     print()
-    print("Summary by geometry (n = 1200; median over the cases; diagnostics only)")
+    print("Summary by geometry (fine grid; median over the cases; diagnostics only)")
     for g in ("channel", "pipe", "couette"):
         sel = [b for gg, b, _ in rows if gg == g]
         print(f"  {g:<8} cases {len(sel)}: median rms U+ {np.median([b['rms_U'] for b in sel]):.4f}, "
