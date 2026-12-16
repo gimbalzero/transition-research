@@ -10063,3 +10063,127 @@ Principle's outer length (D73 audit). It is a **report-only diagnostic** on seen
 | Coleman A and C attached upstream layers satisfy the thin-layer approximation | closure | as t12 found for Case B; to be checked per start |
 
 No rule is changed; the oracle and the baselines are options, off by default. Ledger #94 (R1 against R4) is planned.
+
+## D75 (2026-12-16). R1 against R4 for the D73 outer excess: a null control (DR1), an estimator test (DR3) and literature baselines, from the discriminator DESIGN (3ea29d3). Paper first. Status: FROZEN PLAN, for the judge (DERIVATION). Nothing run. Research session `claude/principle-jets-derivation`.
+
+### 1. Starting point (design, stored verbatim at `discriminator/D73_R1R4_design.md`)
+
+**Paper fact.** Under the D73 construction, Q < 0 holds exactly when l_P exceeds the measured ℓ = √(−uv)/S, weighted
+by stress, beyond its ZPG value. No rival disputes H1 itself.
+
+**The rivals differ on two axes:** (a) can a local closure absorb the excess, and (b) would a march show it. D74
+mixed the two axes, and is superseded; its judge report is UNSOUND (`judge/D74_derivation.md`).
+
+**The rivals:**
+- R1, R1′ (local in β or in H);
+- R4h (history);
+- R4m (estimator);
+- R5 (forcing family);
+- artefacts A1–A4.
+
+**No committed APG dataset is held out for R1 against R4h** (the design's exposure audit). D75 freezes what the
+repository can decide (DR1, the baselines) and DR3's design. DR3's decisive application waits for new data; §5 covers
+availability.
+
+### 2. DR1, the null control (held out: Coleman Case A columns x/Y −4.00, −3.95, …, −3.55; 10 stations)
+
+**Exposure.** Only the Case A layout (dŨ_e/dx = −0.0024 at −4.0) and t12's F1 have been seen here. No Q, l_P or
+region ΔU has ever been computed on these columns.
+
+**Construction:** exactly D73 §10–§11, i.e. Phase B's code path with case "A" (`validation/turbmom_d73_phaseB.py`
+logic):
+- δ₉₉ from 0.99 Ũ_e on the column;
+- the regions I, M, O;
+- the Re_τ-matched ZPG reference from Phase A's pooled set;
+- b = u_num(Q) + u_num(ref) + u_match + u_DL + u_ref + u_stat + u_edge, every term printed.
+- u_stat is one-sided at −4.00 and −3.55 (the end columns of the set: |Q(−3.95) − Q(−4.00)| and
+  |Q(−3.55) − Q(−3.60)|), and the halved central difference elsewhere. This uses only the set's own columns.
+- UNRESOLVED if u_num(W) > 2, if U never reaches 0.99 Ũ_e, or if no reference dataset covers the station's Re_τ.
+
+**There is no β filter.** These are near-ZPG stations by design (β ≲ 0.2 expected; β is printed).
+
+**Predictions (frozen):**
+- **The physics rivals (R1, R1′, R4h, R4m, R5) predict N0:** |Q| ≤ b at 2/3 or more of the resolved stations. Near
+  ZPG there is no APG excess.
+- **A4 (a Coleman-specific artefact, independent of β) predicts H1:** Q < −b at 2/3 or more of them, with Q around
+  −2 ± 1 as at Case B −4.0.
+- **Minimum:** 6 resolved stations, otherwise NO VERDICT.
+
+**Outcomes:**
+- **N0:** A4 is disfavoured. The Case B excess is not a Coleman artefact independent of β.
+- **H1:** A4 is supported, and D73's Case B H1 is then not attributable to APG physics.
+- **Neither / H2:** per-station classes reported, ledger #94 open.
+
+**Not a decider between R1 and R4. It is a control.**
+
+### 3. DR3, the estimator test (R4m), frozen design. Its decisive application needs held-out data (§5).
+
+**Model.** The Principle's self-similar solution at the station's β and Re, by R86's feedback-β march
+(`validation/turbmom_selfsimilar_r86.py` construction):
+- U_e(x) set so that the Clauser β equals the station's β;
+- started from Schlatter–Örlü Re_θ 2001;
+- compared at the station's Re_δ*.
+
+**Quantities:**
+- **Δ_m** = {[U(δ₉₉) − U(y⁺ = 100)]_model − [same]_data}/U_e, minus the same quantity at ZPG (the model against the
+  Schlatter–Örlü DNS at matched Re_τ);
+- **Δ_f** = Q·u_τ/U_e (Q from D73's frozen construction on the same data profile).
+
+**Predictions** (the design's numbers, frozen):
+- **R1, R4h, R5:** Δ_m/Δ_f ∈ [0.5, 1.5]. A march shows what the frozen estimate shows, up to the fixed-u_τ mapping
+  (about 10%) and u_τ coupling.
+- **R4m:** Δ_m/Δ_f ≤ 0. The march's outer error has the opposite sign, or none.
+- **Undecided:** 0 < ratio < 0.5, or > 1.5.
+- **Numerics:** u_num from the dx pair (0.005 / 0.0025) must be within 2% of the gap, otherwise UNRESOLVED.
+
+**Data.**
+- **Held out:** Pozuelo et al. 2022 (constant β ≈ 1.4), at Re_τ ≈ 800 and ≈ 1250, once and if the profiles are
+  obtained.
+- **SEEN** (report-only, not decisive): Kitsios β 1 and β 39, where R86 already gives model profiles fuller than the
+  DNS (H 1.475 against 1.574; 1.914 against 2.315). That already strains R4m.
+
+**DR2 (R1 against R4h, design table)** is recorded for the same data and is **not** frozen here:
+- On Pozuelo, R1 predicts Q(1250) ≈ −2.1 ± 0.6 and a Re-slope of −1.5 ± 0.8.
+- R4h predicts −1.0 ± 0.4 and a slope of 0 ± 0.4.
+- It will be frozen in its own revision once the data exist. It does not separate R4h from R5; that needs a
+  non-equilibrium partner at matched Re.
+
+### 4. Literature baselines (judge D73 audit, finding 6; not the Principle-hybrid "esc"/"cs" options)
+
+On the DR1 stations, and on the D73 Phase B Case B stations (SEEN; report-only there), D73's Q is computed with:
+- **Cebeci–Smith.** Inner ν_t = (κyD_vD)²|S| with κ 0.40 and A⁺ 26 (van Driest on u_τ). Outer
+  ν_t = 0.0168 U_e δ* γ_K, with γ_K = 1/(1 + 5.5η⁶). Switched at the first crossing.
+  - In the frozen-stress construction: S_eq⁺ = τ⁺/(1 + ν_t⁺) where ν_t is fixed (outer), and the mixing-length root
+    where it is l²|S| (inner).
+- **Escudier.** l = min(κyD_vD, 0.09 δ₉₉) with κ 0.41 and A⁺ 26, by the mixing-length root.
+- Each has its own ZPG reference: the same construction on Phase A's ZPG profiles, Re_τ-matched.
+
+**Frozen reading** (no verdict on any rival, a specificity check):
+- If both baselines also give Q < −b (their own b terms) at 3 or more of the 4 Case B stations, the D73 excess is
+  **not specific to the Principle's outer length**. It is shared by standard algebraic outer closures under the
+  frozen-stress estimate.
+- If both give |Q| ≤ b at 3 or more, the excess **is specific to the Principle**.
+- Otherwise it is reported as mixed.
+- On DR1 the baselines are reported only.
+
+### 5. Controls, exposures and data
+
+**Controls:**
+- Phase A's ZPG rows reproduce bit-identically (the same functions are imported).
+- DR1 is the null.
+- No scorecard row applies, and no rule is changed.
+
+**Exposure.**
+- Case A x/Y −4.00 … −3.55: the layout only.
+- Case B baseline rows: Phase B's Principle Q is seen, the baselines' are not.
+- The design's SEEN list applies.
+
+**New data.** Openly downloadable status of the following is being checked:
+- Pozuelo 2022, constant β;
+- any Pozuelo or KTH ramp case;
+- Gungor/Maciel non-equilibrium APG;
+- the KTH NACA4412 statistics.
+
+URLs and licences only. Nothing has been downloaded or opened.
+
+**Ledger:** #94 is restated for D75: DR1 tests A4; DR3 tests R4m; R1 against R4h waits for DR2's data.

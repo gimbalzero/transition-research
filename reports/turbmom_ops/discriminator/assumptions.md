@@ -215,4 +215,4 @@ is used.
 
 | ID | Assumption | Basis | Evidence | Limitation | Status |
 |---|---|---|---|---|---|
-| 94 | The Principle's middle/outer frozen-stress excess (D73 H1) is a local-length error (R1: an oracle outer length fixed in η at x₀ makes the march track the LES), not a non-local outer-stress effect (R4: the oracle march drifts too) | D74 §3 | plan (oracle march on Coleman A and C, 4 cells), not run | march lengths 2.5–7 δ may be too short to decide; the oracle's η-shape is held fixed from x₀ | open (plan) |
+| 94 | (D75) The D73 outer excess (H1 on Case B) is APG physics, not a Coleman artefact (A4; DR1 null control on Case A x/Y −4.00…−3.55), and a march shows it as the frozen estimate does (not R4m; DR3, self-similar vs frozen); R1 against R4h needs held-out constant-β data (DR2, Pozuelo 2022, availability unverified) | D75 §2–4; discriminator design 3ea29d3 | DR1 and baselines frozen, not run; DR3 design frozen, its decisive data not in repo | no committed APG set held out for R1 vs R4h; R4h vs R5 needs a non-equilibrium partner | open (frozen, not run); D74's oracle plan superseded (UNSOUND) |
