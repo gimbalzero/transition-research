@@ -239,8 +239,12 @@ charter, no proposals.
 
 ## Lines, scout and strategy review (adopted 2026-12-11)
 
-The parent session is now the **coordinator** of several research lines; the rules are in [lines.md](lines.md) and
-are not repeated here. In practice:
+The parent session is the **coordinator**. Since 2026-12-16 it may propose physics itself and works through
+short-lived helper sessions (one job each: a derivation, a test, a literature check) instead of standing line
+leads; the judge stays independent and no one marks their own work. Every rule carries a constants registry
+(`reports/turbmom_ops/constants/<rule>.json`; `python tools/constants.py --write`), and a candidate climbs the test
+ladder in [lines.md](lines.md) beside its two baselines. The rules are in [lines.md](lines.md) and are not repeated
+here. In practice (the line-lead steps apply only if a standing line is re-opened):
 
 - **Launch a line lead** as a session (rotated; see lines.md, Session rotation) on branch `line/<id>` from the latest `main`, with the prompt "You
   lead the line `<id>`. Load the `turbmom-line-lead` skill and follow it. Your charter is
@@ -255,7 +259,7 @@ are not repeated here. In practice:
   [prior_art.md](prior_art.md); check the idea against [requirements.md](requirements.md).
 - **Novelty loop**: see [Novelty loop](#novelty-loop). Every prior-art report ends in a rating that goes into
   `novelty.json`.
-- **When a slot is free or a line is due**, run `turbmom-scout`, add its charters to the
+- **When a new foundation is wanted**, run `turbmom-scout`, add its charters to the
   [backlog](ideas/backlog.md), audition the best in the sketch lane, and admit the survivor.
 - **Second opinion**: [second_opinion.md](second_opinion.md).
 - **Strategy review** at every second heartbeat: [strategy_review.md](strategy_review.md), five questions, one

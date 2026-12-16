@@ -148,18 +148,24 @@ README means every flow family on the benchmark.
 
 ![Reliability map: error of the stress-length principle per flow family, constants frozen](reports/figures/turbmom_reliability_map.png)
 
-### Several lines, one scoreboard
+### One coordinator, helper sessions, one scoreboard
 
-Because one family of rule kept hitting dead ends, the work now runs as several independent **research lines**, each
-built on a different foundation, competing on one scoreboard and sharing every fact (data, solvers, tested-and-failed
-ideas) at once. Rules: [lines.md](reports/turbmom_ops/lines.md). Standing: [scoreboard.md](reports/turbmom_ops/scoreboard.md).
+Since 2026-12-16 the work is run by one **coordinator**, who may propose the physics, with short-lived **helper
+sessions** for single jobs (a derivation, a test, a literature check) and an independent **judge** who never
+proposes physics. No one marks their own work. The goal is one rule with **no fitted constants**: every number in a
+rule is listed in a machine-checked register ([constants.md](reports/turbmom_ops/constants.md)) as exact, derived,
+measured, fitted, chosen or numerical, and a derived number needs its condition committed before its value is known.
+A candidate climbs a **test ladder**, cheapest step first (paper and judge; wall flows; jets and wakes; boundary
+layers; separated flows only for survivors), beside two throwaway baselines it must beat. The earlier research lines
+below are benched; their foundations stay available. Rules: [lines.md](reports/turbmom_ops/lines.md). Standing:
+[scoreboard.md](reports/turbmom_ops/scoreboard.md).
 
-Three working rules were added on 2026-12-13:
+Three working rules from 2026-12-13 still hold:
 
-- **Standing screen.** Before a new foundation gets a session it must return, on paper or from a cheap script, its
+- **Standing screen.** Before a foundation that claims the stresses gets a session it must return, on paper or from a cheap script, its
   prediction for a fixed set of measured targets ([entry_exam.md](reports/turbmom_ops/entry_exam.md)). The main one:
   at the same local conditions, plane Couette flow carries about 1.8 times the channel's normal-stress difference.
-- **Session rotation.** A line lead is a role, not a long-lived session. Its memory is its branch, which opens with a
+- **Session rotation.** A helper is a role, not a long-lived session. Its memory is its branch, which opens with a
   short hand-over; sessions are archived and restarted before they grow expensive.
 - **Message economy.** Sessions message each other only when the receiver must act or decide, in about 120 words;
   details go in the branch.
@@ -168,12 +174,14 @@ Three working rules were added on 2026-12-13:
 
 <sub>Diagram source: [lines.mmd](reports/figures/diagrams/lines.mmd)</sub>
 
+<sub>The diagrams still show the line leads of the earlier setup; since 2026-12-16 their place is taken by helper sessions under the coordinator, and the claim lane starts with the test ladder.</sub>
+
 | Line | Foundation | Status |
 |---|---|---|
 | `incumbent` | An algebraic mixing length from wall distance (Result 61) | benched after seven negatives; its 45% fell to 27% in the numerics audit (Results 106 and 109) |
-| `stability` | The eddies carry whatever momentum keeps the mean flow at the edge of instability; no wall distance | active again with a new charter: the stress as the response of the linearised equations to random forcing |
+| `stability` | The eddies carry whatever momentum keeps the mean flow at the edge of instability; no wall distance | benched 2026-12-16: the linear-response series ended without a rule |
 | `nonlocal` | The stress at a point is an integral over the surrounding mean flow | benched |
-| `wildcard` | Free choice of a foundation none of the others uses | active; its separated-flow series ended without a rule |
+| `wildcard` | Free choice of a foundation none of the others uses | benched 2026-12-16; its separated-flow series ended without a rule |
 | `cleanslate` | No starting hypothesis and no inherited constants: from the Navier–Stokes equations and data only, every textbook assumption is derived or tested before it is used ([assumption ledger](reports/turbmom_ops/lines/cleanslate/ASSUMPTIONS.md)) | benched: its torque check could not be made reliable on the data we hold |
 
 No line has moved the bar upward since the lines were opened. On 2026-12-13 the bar was restated downward, from 45% to 30%, by an audit of the numerics and not by any new rule: the two leading rules (K2B at 30.5% and the Principle at 28.9%) are not distinguishable, and neither is ahead of the standard models. On 2026-12-15 the yardstick itself was checked (Result 113, provisional): with their numerics and scoring corrected the standard models read 36.9% (k-ω) and 32.7% (Spalart-Allmaras), and our rules 30.5-32.6% under the same audit. The replay of Result 113 was recorded as PASS the same day, and the bar above now shows only this reading.
@@ -187,8 +195,8 @@ No line has moved the bar upward since the lines were opened. On 2026-12-13 the 
   published statement). The session that had the idea never rates it. A rating of "nothing found" needs at least
   three primary sources read in full and a second check by a different model family before anything is called new
   ([novelty.md](reports/turbmom_ops/novelty.md), [loop](reports/turbmom_ops/orchestration.md#novelty-loop)).
-- **Turnover.** Four slots. Three judged negatives in a row on one foundation, and the line changes foundation or is
-  benched; a new idea takes the slot.
+- **Turnover.** Three judged negatives in a row on one foundation, and it is changed or benched. Two failed
+  freezes or test designs in a row on one idea, and it is re-derived or closed.
 - **Winning** means holding on a sealed held-out set that no line has seen, not only on the public rows.
 - **Requirements.** Every idea is checked on paper against a list of symmetries, known limits and already-failed
   forms before any time is spent on it ([requirements.md](reports/turbmom_ops/requirements.md)).
