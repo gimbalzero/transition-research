@@ -1,4 +1,4 @@
-Print 1 (D70 rev 2, row choice): x, delta99.5, Re_theta, U~e, dU~e/dx
+Print 1 (D70 rev 1, row choice): x, delta99.5, Re_theta, U~e, dU~e/dx
 A x range -9.50 12.50
   x  -8.0 d995 0.1766 Rth    743 Ue 0.9994 dUe/dx +0.0003
   x  -6.0 d995 0.2204 Rth    940 Ue 0.9992 dUe/dx -0.0003

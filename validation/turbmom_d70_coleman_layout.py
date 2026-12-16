@@ -1,5 +1,5 @@
 """Exposure record (D73 rev 3, judge report 3 finding 1): reproduces the ad-hoc, uncommitted layout prints this line made
-during D70 rev 2-3 (2026-12-15) on the Coleman, Rumsey & Spalart (2018) surface files, Cases A, B and C.
+during D70 rev 1 row choice and rev 3 (2026-12-15; print 1 declared in words at D70 rev 1 §8, cd8419f) on the Coleman, Rumsey & Spalart (2018) surface files, Cases A, B and C.
 SURFACE LAYOUT ONLY: x, delta99.5, Re_theta (U_inf-based), U~e, dU~e/dx (np.gradient on the surface grid, edge_order 1,
 as printed then) and, for Case C, Lambda = -(delta*/U~e) dU~e/dx with its 6-delta rise and the distance int dx/delta99.5
 from the inflow.  No C_f, no column profile, no model quantity.  The original prints were tool calls in the session,
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "data" / "separation_bubble_coleman2018"))
 import read_crs  # noqa: E402
 
-print("Print 1 (D70 rev 2, row choice): x, delta99.5, Re_theta, U~e, dU~e/dx")
+print("Print 1 (D70 rev 1, row choice): x, delta99.5, Re_theta, U~e, dU~e/dx")
 for c in "ABC":
     s = read_crs.surface(c); x = s["x"]; dU = np.gradient(s["Ue"], x)
     print(f"{c} x range {x.min():.2f} {x.max():.2f}")

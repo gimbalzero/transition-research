@@ -9820,7 +9820,10 @@ evidence, and no longer says "positive W" for Bobke (Bobke's W_P is −2.6 to �
 - D70 rev 1 §8 declared it in words ("the Coleman surface files: x, δ₉₉.₅, Re_θ, Ũ_e, dŨ_e/dx (not C_f)"), but its
   numbers were never committed.
 - **Now on the record:** `validation/turbmom_d70_coleman_layout.py` and `.log` reproduce both prints (the A/B/C
-  surface layout, and the D70 rev 3 Case C Λ table). The two quoted figures appear in its lines 20 and 5.
+  surface layout, and the D70 rev 3 Case C Λ table). The two quoted figures appear in its lines 20 (Case B, −0.0769)
+  and 6 (Case A, −0.0024; label corrected in rev 3.1).
+- **Provenance (corrected in rev 3.1).** The print was made while D70 rev 1's T2 rows were chosen. It is declared in
+  words at D70 rev 1 §8, committed cd8419f (2026-12-15). "D70 rev 2" above and in the script header is wrong.
 - **Exposure.** The Case B surface layout at x/Y −8 … 4 was seen, including δ₉₉.₅, Re_θ (2042 at −4.0, 2978 at −3.0)
   and dŨ_e/dx (−0.077 at −4.0, −0.062 at −3.0).
 - β on Case B needs C_f, and that has **not** been computed or seen.
@@ -9871,3 +9874,21 @@ test is one developing layer (Case B).
 only). cleanslate ASSUMPTIONS.md line 841 repeats t12's Case B F1/F2 (already covered).
 
 **Script:** `validation/turbmom_d73_phaseB.py`, written only after the judge passes this revision.
+
+#### 11.1 Before the run (rev 3.1; judge report 4 SOUND WITH LIMITS; text only, no change to test, band or stations)
+
+- **De-facto station count.** The committed layout gives δ₉₉.₅(−2.0) = 0.6515 against x_sep − x = 0.802, so the −2.0
+  station is foreseeably excluded by the 2δ rule (judge finding 2). The nominal set is therefore in effect at most 4
+  stations, for a minimum of 3. That is declared.
+- **Station selection was not blind.** The stations and the β ≥ 1 filter were set after the Case B surface layout had
+  been seen.
+- **u_edge** is a ±1% δ₉₉ convention. It does not cover the edge-velocity difference, which can move δ₉₉ by about 10%
+  (judge finding 1). The H1/H2 margin is reported per station next to u_edge.
+- **N0** reads "not resolved", not "no excess", at any station whose b is dominated by u_stat, u_ref or u_match
+  (judge finding 3). "Dominated" means that term is the largest in b.
+- **Exposure added:** check_crs.log line 6 (Case B upstream K and x_sep: pressure-gradient layout only).
+- **β** is defined as in §9 (superseded section; the definition is carried over unchanged).
+- **The Re_θ basis of u_ref is mismatched:** Case B's is U_∞-based, the ZPG's is U_e-based. That is declared and not
+  quantified (judge finding 5).
+- **Two-dataset u_match (implementation note, disclosed).** Where both ZPG datasets cover the Re_τ, u_match is the
+  larger of the two datasets' bracketing differences. §11 defines it per dataset only.
