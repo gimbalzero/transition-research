@@ -11991,3 +11991,61 @@ No B was computed. This is **not a negative on the physics and not evidence eith
 - a derived source for σ\*;
 - converged, self-check-passing theory inputs for uniform shear, at a stationary state;
 - a solve in ln k, with the exact wall asymptote of E6, frozen and judged before it runs.
+
+## D80 (2026-12-16). Can any closure of the two-field (k-ω) class, with any values of its coefficients, give the core mixing of both channel-type flows and plane Couette? Paper first, coordinator session. Status: §0 committed before any evaluation.
+
+### §0. Question, class, quantities and outcome rule (committed before evaluation)
+
+**Trigger.** Backlog fact 62: with the inner layer replaced by DNS (oracle), the π-only closure of
+`sketches/baumert_closure.md` gives drag too high on every pressure-driven row and too low on every plane Couette row.
+Readings (diagnostics, screen-grade, `validation/turbmom_d80_core_reading.log`, `validation/turbmom_d80_kflux_reading.log`):
+- Near the wall (η < 0.3) the closure's ν_t agrees with DNS within about 10% in every flow.
+- In the channel and pipe core it is 1.3 to 2.2 times too high. There, k and the gradient-diffusion flux of k are
+  about right (σ*_eff 1.1 to 1.4), but DNS dissipation is 1.3 to 1.5 times the closure's.
+- In the Couette core it is 0.44 to 0.6 times the DNS. There, DNS k is 1.4 to 1.9 times the closure's, and DNS
+  dissipation 0.7 to 1.0 times.
+- Prior art BEFORE: N2, `prior_art_reports/core_mixing_before.md`. Standard k-ε, k-ω and SST under-predict Couette
+  Cf by 6 to 8%; rolls that span the gap carry up to half of −uv in the Couette core.
+
+**Class C.** Steady, parallel, one-dimensional closures:
+- ν_t = k/ω, with stress (1 + ν_t) dU/dy = τ(y) in wall units;
+- 0 = ν_t S² − β* k ω + d/dy[(1 + σ* ν_t) dk/dy];
+- 0 = α S² − β ω² + d/dy[(1 + σ ν_t) dω/dy] + (σ_d/ω) max(k′ω′, 0);
+- wall k = 0, ω → 6/(β y²);
+- the solver is `komega.solve` with the constants dictionary set.
+
+Coefficients (α, β*, σ, σ*, σ_d) are free. β is set by the log-layer relation κ² = (β/β* − α)√β*/σ with
+κ = 1/√(2π) (fact 58, the closure's own derived slope; exact algebra, D79 E-set). This covers Wilcox 1988 (σ_d = 0),
+Wilcox 2006 without its limiter, and the π-only closure.
+
+**Quantity.** The outer-layer drag error with the inner layer held fixed. That is the composite of
+`sketches/baumert_inner_oracle.md`: U = DNS Couette U⁺(y⁺) for y⁺ ≤ 100 and the closure's own profile, shifted, above.
+It is evaluated on two rows, channel Re_τ 2000 and plane Couette Re_τ 1975, against their DNS by `rans1d.compare`,
+with bands ±3%. The composite removes the intercept B, which every member of C sets differently, so the scan sees only
+the outer layer.
+
+**Box (fixed here).**
+- α ∈ {0.3, 0.4, 0.5, 0.6, 0.7}
+- β* ∈ {0.05, 0.07, 0.09, 1/π², 0.12}
+- σ ∈ {0.4, 0.6, 0.8, 1.0, 1.3}
+- σ* ∈ {0.4, 0.6, 0.8, 1.0, 1.3}
+- σ_d ∈ {0, 0.125, 0.25}
+
+That is 1875 members. The primary grid is n 600, first y⁺ 0.05. A member counts only if both rows converge (iteration
+stop test met) and β > 0.
+
+**Outcome rule (frozen).**
+- (N) CLASS STATEMENT (scoped to the box): no member puts both rows inside ±3%. This is checked on the second grid
+  (n 1200, first y⁺ 0.025) for the 20 members nearest to passing (smallest max of the two |errors|).
+- (Y) Otherwise, the members that pass both are listed. **No member is selected or proposed as a rule**: a pass only
+  says the class is not excluded, and any member's coefficients would then need a derivation, a new entry with its
+  own §0. In particular, no value read from this scan may later be called derived.
+- Reported in either case:
+  - the trade-off curve, i.e. the best attainable Couette error at each channel error;
+  - the members nearest the origin;
+  - which coefficient moves the two errors in opposite directions, if any.
+
+**Not claimed in advance.** Under (N) the statement is limited to class C, the box, the composite construction and two
+rows. It would say that the missing physics is not reachable by any value of these five coefficients, which is the
+literature's experience with fitted members (Sherikar & Disimile 2020). Candidates outside C are non-local transport,
+resolved gap-spanning rolls (backlog I18), and anisotropic stress (I17).
