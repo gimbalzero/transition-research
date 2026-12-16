@@ -7987,7 +7987,7 @@ starting profile. It develops within the first 75 units, about 6 δ₉₉.
   which no local closure could follow.
 
 
-## D70 (2026-12-15). What the Principle (and S-A) lack under APG at the early ramp: (i) the near-wall length and (ii) a second quantity Z (history, local or target; open). Paper first. Status: revision 3 (2026-12-15) after judge DERIVATION report 3 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation_rev2.md`): T2′'s open forks are closed by the coordinator's decisions and §9.12 supersedes §9.3–9.6 where they differ; the rivals' predictions are derived from stated windows and thresholds; Z5 is reported separately; the bands carry the numerical and baseline uncertainties. Nothing is run before the judge. Earlier status: revision 2 (2026-12-15): T2 (§8) is SUPERSEDED by T2′ (§9), frozen from the discriminator DESIGN `reports/turbmom_ops/discriminator/D70_design.md` (dcbc892) with disclosed tightenings; the claims "fine at x ≥ 1500" and the large-local-β refutation are restated as march-length-confounded (§9.1). Nothing is run before the judge. Earlier status: revision 1.1 (2026-12-15) after judge DERIVATION report 2 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation_rev1.md`): its findings 4, 6 and 7 are fixed here; T2's design (its findings 1–3 and 5) is ON HOLD pending a discriminator DESIGN pass and will be frozen as rev 2. T2 must not be run as written. Earlier status: revision 1 (2026-12-15) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation.md`). T1 is WITHDRAWN as a blind test (D67's collapse log already shows most of it) and replaced by T2, a held-out discriminator on data this line has not run anything on (§8). Data-dependent statements are moved out of "exact"; the lag exclusion is restricted to a lag of l; Z1 is relabelled local, not history; a fourth rival (Z0, the LES out of equilibrium at x < 700) is added; the x = 600 deficit is shared with S-A. Original status: PAPER, for the judge (DERIVATION). No law is proposed for the solver. Two candidate families are excluded: (A) the ℓ_U-resilient inner length (a stress factor in the edge cap) on an a-priori data evaluation, SEEN and screen-grade; (B) history as a relaxation toward the Principle's own equilibrium, on paper given D69 and R48. What survives: the missing ingredient is a state variable that separates the early ramp (x = 600) from x ≥ 1500 at the same local stress profile. One data-only assumption test (T1, ledger #86) is frozen with a blind prediction. It runs only after the judge. All numbers use F8 (`apg_clip`, R115). Research session `claude/principle-jets-derivation`.
+## D70 (2026-12-15). What the Principle (and S-A) lack under APG at the early ramp: (i) the near-wall length and (ii) a second quantity Z (history, local or target; open). Paper first. Status: T2′ RUN (§10; frozen at 6a7b3ff8): Principle NEGATIVE as frozen (Z7 closest, two misses, one at a bound and one degenerate); S-A NO VERDICT (Z7 unrefuted); the short-relaxation deficit appears at x₀ = 1504 too (Re_θ ≥ 2765, β falling). Earlier status: revision 3 (2026-12-15) after judge DERIVATION report 3 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation_rev2.md`): T2′'s open forks are closed by the coordinator's decisions and §9.12 supersedes §9.3–9.6 where they differ; the rivals' predictions are derived from stated windows and thresholds; Z5 is reported separately; the bands carry the numerical and baseline uncertainties. Nothing is run before the judge. Earlier status: revision 2 (2026-12-15): T2 (§8) is SUPERSEDED by T2′ (§9), frozen from the discriminator DESIGN `reports/turbmom_ops/discriminator/D70_design.md` (dcbc892) with disclosed tightenings; the claims "fine at x ≥ 1500" and the large-local-β refutation are restated as march-length-confounded (§9.1). Nothing is run before the judge. Earlier status: revision 1.1 (2026-12-15) after judge DERIVATION report 2 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation_rev1.md`): its findings 4, 6 and 7 are fixed here; T2's design (its findings 1–3 and 5) is ON HOLD pending a discriminator DESIGN pass and will be frozen as rev 2. T2 must not be run as written. Earlier status: revision 1 (2026-12-15) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D70_derivation.md`). T1 is WITHDRAWN as a blind test (D67's collapse log already shows most of it) and replaced by T2, a held-out discriminator on data this line has not run anything on (§8). Data-dependent statements are moved out of "exact"; the lag exclusion is restricted to a lag of l; Z1 is relabelled local, not history; a fourth rival (Z0, the LES out of equilibrium at x < 700) is added; the x = 600 deficit is shared with S-A. Original status: PAPER, for the judge (DERIVATION). No law is proposed for the solver. Two candidate families are excluded: (A) the ℓ_U-resilient inner length (a stress factor in the edge cap) on an a-priori data evaluation, SEEN and screen-grade; (B) history as a relaxation toward the Principle's own equilibrium, on paper given D69 and R48. What survives: the missing ingredient is a state variable that separates the early ramp (x = 600) from x ≥ 1500 at the same local stress profile. One data-only assumption test (T1, ledger #86) is frozen with a blind prediction. It runs only after the judge. All numbers use F8 (`apg_clip`, R115). Research session `claude/principle-jets-derivation`.
 
 Prior art (BEFORE): `reports/turbmom_ops/prior_art_reports/d70_apg_inner_length_history_before.md`, rated N1.
 - (i) is Galbraith, Sjolander & Head 1977 (l = κyD√τ⁺), with Granville 1989, Conley & Leonard 1994 (G₃) and Bi 2026.
@@ -8596,3 +8596,80 @@ Two further limits:
 The windows and thresholds (40/50 δ, β 0.25/0.5, Δβ₆ 0.15/0.30, Re_θ 2400) were set with the layout table in view, to
 reproduce the design's class table. They contain no outcomes, but they are not independently derived. Cells near a
 bound: R1 m18n β 0.241 against 0.25; r91 Δβ₆ 0.333 against 0.30.
+
+### 10. T2′ outcome (run as frozen at 6a7b3ff8; `validation/turbmom_d70_t2p.py`, `.log`)
+
+**Implementation notes, made after the freeze and changing no rule:**
+- **C1 reading.** C1 is read as R115's §A implementation-check rows (F8, dx_frac 0.02, Principle and S-A, b1n and m18n,
+  at x 600/1500/2300). R115 has no other run with the default caps at x₀ = 347.
+- **Rkein velocity scale.** Rkein profiles are converted with the full u_τ from `cases.csv`, not the 4-digit header value.
+- **Coleman Re_θ.** Coleman's Re_θ is the dataset's own value, based on U_∞. That is the "dataset's value" of §9.3.
+- **Bug fixed before the run.** One bug was fixed between a first, aborted run and the logged run: numpy renames the
+  `cases.csv` column `file` to `file_`. The aborted run had printed C1, R0 and the R1 and R2 cells, identical to the
+  logged run.
+
+**Controls:**
+- **C1: PASS.** All 12 values match to 0.01 points.
+- **C2 fails on both R3 rows.** The start C_f is +2.06% and +1.26% from the target, so both rows are UNRESOLVED for
+  every model.
+  - The Rkein profiles start at y⁺ ≈ 1.5. Their U⁺/y⁺ there is 1.02, which sets the solver's wall slope.
+  - The construction was not changed to rescue the rows.
+- **C3:**
+  - S-A R2 m18n fails (dx/2 against base: 8.7 points), so that cell is UNRESOLVED.
+  - The Principle passes everywhere except R3 r91, which is unresolved anyway.
+  - S-A fails at R4.
+
+**R0.** The Z5 flag is N for both models.
+- The 6 δ ZPG offsets are close to the long-march offsets: at Re_θ 1000 and 1410, Principle −5.8/−5.1 against
+  −6.3/−5.3, and S-A −7.0/−5.7 against −7.0/−4.4.
+- So a short relaxation from a measured ZPG state does not dip.
+
+**Cells** (E in points; classes per §9.12):
+
+| Cell | Principle E → class | S-A E → class | k-ω (reported only) |
+|---|---|---|---|
+| R1 b1n (β 0.11) | −5.1 → N | −3.4 → N | N |
+| R1 m18n (β 0.24) | −8.0 → D | −5.4 → I | D |
+| R2 b1n (β 1.12) | −13.0 → D | −12.2 → D | N |
+| R2 m18n (β 3.16) | −21.1 → D | C3 fail → U | N |
+| R3 r91 | C2 fail → U | C2 fail → U | U |
+| R3 p179 | C2 fail → U | C2 fail → U | U |
+| R4 (Coleman C) | +1725 → N | C3 fail → U | N |
+| R5 b1n (β 0.91, Re_θ 2765) | −9.9 → D | −7.5 → D | N |
+| R5 m18n (β 3.31, Re_θ 3955) | −20.8 → D | −23.2 → D | N |
+
+**Verdicts (frozen rule):**
+- **Principle: NEGATIVE** (none of the listed rivals as stated). 7 cells are classified.
+  - Misses: Z0t 3, Z0g 3, Z1 3, Z2s/Z3 5, Z7 2.
+  - Z7's two misses are R1 m18n (D observed, N predicted; β(x_end) = 0.24, at the 0.25 bound) and R4.
+- **S-A: NO VERDICT.** 4 cells are classified. Z7 has zero misses on them (Z0t 3, Z0g 3, Z1 2, Z2s/Z3 3).
+
+**Reading (an assumption test of ledger #90 only; §9.13 applies):**
+- **The deficit is not specific to the early ramp or to low Re_θ.** Started at x₀ = 1504 (Re_θ 2765 and 3955, β
+  falling), both closures drop 7.5–23 points below their own ZPG offset within 6 δ. The size follows the local β: b1n
+  −7.5 to −10, m18n −21 to −23.
+  - This is what the x0900 log showed, and it is the Z7 pattern.
+  - Z1 (low Re_θ), Z0t/Z0g (inflow artefact) and Z2s/Z3 (rising β) each miss at R5, where β is falling at Re_θ ≥ 2765
+    and 50+ δ from the inflow.
+- **The Principle's NEGATIVE against Z7 rests on two cells:**
+  - **R1 m18n.** β(x_end) is 0.24, within 0.01 of the N bound. The bounds were set with the layout in view (§9.13).
+  - **R4.** The frozen end lies 0.5 δ₉₉.₅ before separation, where the target C_f,e is 5e-5. Every model's relative
+    error is then +600 to +2700%, and σ_t alone is 30 points. The cell is classified N only because an overshoot
+    counts as N. It carries no information about the rivals. That is a defect of the frozen end rule, found by the run,
+    not a property of the flow.
+  - Neither cell can be re-read after the fact. The verdict stays NEGATIVE as frozen.
+- **The short relaxation from the measured state ends below the long march.** At R5 the long marches from x ≈ 347
+  score near the band (−3 to +4, F8). From the measured state at 1504 the same closures fall 10–21 points (Principle)
+  in 6 δ.
+  - So the long-march agreement at x ≥ 1500 is not the closures holding the measured APG state. It is where their own
+    50+ δ evolution happens to end.
+  - This bears on every earlier "fine at x ≥ 1500" reading (§9.1) and on family A's needed-s contrast (§3).
+- **k-ω 2006 (reported only)** shows no deficit at R2, R4 or R5. It shows one at R1 m18n. Its R5 m18n is +35. Not used.
+
+**Status.** Ledger #90 is tested.
+- The Principle gives NEGATIVE as frozen, with Z7 closest (two misses, one degenerate).
+- S-A gives NO VERDICT, with Z7 unrefuted.
+
+No law follows. A start-relaxation dip set by the local β is now the best-supported description. It is not a frozen
+result. It is the input for the next derivation: what the closures lose in the first few δ of a march from a measured
+APG state, which k-ω 2006 does not lose.
