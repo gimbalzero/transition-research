@@ -93,3 +93,13 @@ def test_three_statistics_and_counts():
                                               and c["family"] != "sep" and c["reason"] in E.PENALISED)
     assert spec["fitted_constants"]["Principle"] == 6
     assert "the Principle 6" in E.OUT_MD.read_text()
+
+
+def test_rows_without_a_printed_band_are_left_out_for_every_model():
+    """Judge finding B1 (ladder_and_error_size_v1_audit.md): the KKH fixed-wall rows print no band, so no model's cell
+    there counts in the penalised statistic, S-A (no solver) included."""
+    spec, cells = E.build()
+    kkh = [c for c in cells if c["key"].startswith("kkh:")]
+    assert len(kkh) == 9 and all(c["reason"] == E.NO_BAND and c["z"] is None for c in kkh)
+    o = E.stats(spec, cells)["S-A"]["overall"]["penalised"]
+    assert (o["n_rows"], o["n_inf"]) == (68, 10)

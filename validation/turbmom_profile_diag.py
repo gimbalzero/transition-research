@@ -18,7 +18,7 @@ y+ 0.025 (every spacing refined, the first point included). A case is converged 
 each agree within 2% (relative) between the two; C_f err is a difference of C_f, so its own change in points is
 printed but not tested. The reported values are the fine-grid ones.
 
-Not recorded in reports/turbmom_ops/verification.md (the coordinator's ledger) at the time of writing.
+Recorded in reports/turbmom_ops/verification.md (row 'Profile diagnostics', PASS, log replay only, 2026-12-16).
 
     python validation/turbmom_profile_diag.py   -> stdout = .log
 """

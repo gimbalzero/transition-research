@@ -13,7 +13,7 @@ Score definition version 1 (frozen 2026-12-16). The bar in the README counts row
 | Model | rows | passed | inside band (z = 0) | with z | without z (reasons) | dropped: median / p75 \|z\| | shared: rows, median / p75 | penalised: rows (inf), median / p75 |
 |---|---|---|---|---|---|---|---|---|
 | Principle | 76 | 34 | 31 | 65 | 11 (5 no solver, 1 not converged, 2 not in the audited reading, 3 band not printed) | 0.07 / 0.70 | 53, 0.10 / 0.85 | 68 (3), 0.11 / 1.09 |
-| Spalart–Allmaras | 76 | 33 | 33 | 58 | 18 (10 no solver, 8 not converged) | 0.00 / 2.37 | 53, 0.00 / 2.83 | 71 (13), 0.57 / 6.87 |
+| Spalart–Allmaras | 76 | 33 | 33 | 58 | 18 (7 no solver, 8 not converged, 3 band not printed) | 0.00 / 2.37 | 53, 0.00 / 2.83 | 68 (10), 0.51 / 4.61 |
 | k-ω (2006) | 76 | 30 | 27 | 59 | 17 (5 no solver, 7 not converged, 2 not in the audited reading, 3 band not printed) | 0.00 / 1.37 | 53, 0.00 / 1.23 | 68 (9), 0.23 / 2.49 |
 
 Families without any value, left out of every overall figure: Separated flows: stall, bluff bodies.
@@ -23,7 +23,7 @@ Families without any value, left out of every overall figure: Separated flows: s
 | Family | band kind | Model | rows | passed | inside band | with z | without z (reasons) | median \|z\| | 75th pct \|z\| | median \|e\| |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Pipes, channels, Couette flows | not printed, tolerance | Principle | 26 | 20 | 17 | 23 | 3 (3 band not printed) | 0.00 | 0.12 | 0.015 |
-| Pipes, channels, Couette flows | not printed, tolerance | Spalart–Allmaras | 26 | 10 | 10 | 23 | 3 (3 no solver) | 0.17 | 2.20 | 0.035 |
+| Pipes, channels, Couette flows | not printed, tolerance | Spalart–Allmaras | 26 | 10 | 10 | 23 | 3 (3 band not printed) | 0.17 | 2.20 | 0.035 |
 | Pipes, channels, Couette flows | not printed, tolerance | k-ω (2006) | 26 | 18 | 15 | 23 | 3 (3 band not printed) | 0.00 | 1.94 | 0.023 |
 | Boundary layers, with pressure gradient | tolerance | Principle | 34 | 12 | 12 | 34 | 0 (none) | 0.18 | 0.52 | 0.058 |
 | Boundary layers, with pressure gradient | tolerance | Spalart–Allmaras | 34 | 19 | 19 | 26 | 8 (8 not converged) | 0.00 | 0.60 | 0.019 |
@@ -40,13 +40,13 @@ Families without any value, left out of every overall figure: Separated flows: s
 | Model | Family | Row | Quantity | Reason | Detail |
 |---|---|---|---|---|---|
 | Principle | wall | Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | band not printed | value -0.06954; Result 106 converged; pass checked against the scorecard log mark (band not printed) |
-| Spalart–Allmaras | wall | Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | no solver | no solver on this path (log '–') |
+| Spalart–Allmaras | wall | Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | band not printed | no solver on this path (log '–'); band not printed, so left out like every model's cell on this row |
 | k-ω (2006) | wall | Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | band not printed | value -0.2779; Result 106 converged; pass checked against the scorecard log mark (band not printed) |
 | Principle | wall | Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | band not printed | value -0.3155; Result 106 converged; pass checked against the scorecard log mark (band not printed) |
-| Spalart–Allmaras | wall | Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | no solver | no solver on this path (log '–') |
+| Spalart–Allmaras | wall | Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | band not printed | no solver on this path (log '–'); band not printed, so left out like every model's cell on this row |
 | k-ω (2006) | wall | Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | band not printed | value -0.05669; Result 106 converged; pass checked against the scorecard log mark (band not printed) |
 | Principle | wall | Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | band not printed | value -1.126; Result 106 converged; pass checked against the scorecard log mark (band not printed) |
-| Spalart–Allmaras | wall | Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | no solver | no solver on this path (log '–') |
+| Spalart–Allmaras | wall | Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | band not printed | no solver on this path (log '–'); band not printed, so left out like every model's cell on this row |
 | k-ω (2006) | wall | Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | band not printed | value -1.5; Result 106 converged; pass checked against the scorecard log mark (band not printed) |
 | k-ω (2006) | bl | APG boundary layer (marched from x = 347), m13n x = 600 | C_f error % | not converged | value -10.97; Result 106 not converged (GRID-y) |
 | k-ω (2006) | bl | APG boundary layer (marched from x = 347), m13n x = 1500 | C_f error % | not converged | value 6.36; Result 106 not converged (GRID-y) |
@@ -106,7 +106,9 @@ None of these follows from the benchmark; each was chosen. Changing one makes a 
 - penalised statistic: rows without a model value (no solver, not converged, not audited) count as |z| = inf; rows without a printed band are left out for every model; families where no model has a value are left out
 - e for error-% rows is value / 100 (the reference is the band centre)
 
-History: 1 (2026-12-16): first version, after the judge audit reports/turbmom_ops/judge/error_size_and_registry_audit.md (fixes 5-9).
+History: 1 (2026-12-16): first version, after the judge audit reports/turbmom_ops/judge/error_size_and_registry_audit.md (fixes 5-9); 1, implementation fix (2026-12-16, judge/ladder_and_error_size_v1_audit.md B1): rows without a printed band are now left out for every model as the definition states (S-A's three KKH fixed-wall rows had been counted as 'no solver', |z| = inf, in its penalised statistic); the definition is unchanged.
+
+**When the choices were fixed.** Version 1's free choices were fixed on 2026-12-16 in the same commit as its first numbers, AFTER the judge's recomputation (judge/error_size_and_registry_audit.md) had shown which choices favour which model. They are therefore not blind: read them as one labelled reading among the alternatives the judge listed, not as a definition chosen before the numbers were known.
 
 ## Every row
 
@@ -137,9 +139,9 @@ z per row and model; "–" = no z (see above). Values are in the units of the qu
 | wall | plane Couette, Re_tau 989 | drag error % | -3 to 3 | tolerance | -6.247 | -1.08 | -15.14 | -4.05 | -12.49 | -3.16 |
 | wall | plane Couette, Re_tau 1033 | drag error % | -3 to 3 | tolerance | -5.461 | -0.82 | -14.36 | -3.79 | -11.74 | -2.91 |
 | wall | plane Couette, Re_tau 1975 | drag error % | -3 to 3 | tolerance | -2.673 | 0.00 | -10.98 | -2.66 | -8.888 | -1.96 |
-| wall | Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | not printed | not printed | -0.06954 | – (band not printed) | – | – (no solver) | -0.2779 | – (band not printed) |
-| wall | Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | not printed | not printed | -0.3155 | – (band not printed) | – | – (no solver) | -0.05669 | – (band not printed) |
-| wall | Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | not printed | not printed | -1.126 | – (band not printed) | – | – (no solver) | -1.5 | – (band not printed) |
+| wall | Couette-Poiseuille (KKH), CP1 | Re_tau error % (fixed wall) | not printed | not printed | -0.06954 | – (band not printed) | – | – (band not printed) | -0.2779 | – (band not printed) |
+| wall | Couette-Poiseuille (KKH), CP2 | Re_tau error % (fixed wall) | not printed | not printed | -0.3155 | – (band not printed) | – | – (band not printed) | -0.05669 | – (band not printed) |
+| wall | Couette-Poiseuille (KKH), CP3 | Re_tau error % (fixed wall) | not printed | not printed | -1.126 | – (band not printed) | – | – (band not printed) | -1.5 | – (band not printed) |
 | bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 1007 | C_f error % | -3 to 3 | tolerance | -6.257 | -1.09 | -7.169 | -1.39 | -2.889 | 0.00 |
 | bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 1421 | C_f error % | -3 to 3 | tolerance | -5.273 | -0.76 | -4.803 | -0.60 | -1.38 | 0.00 |
 | bl | ZPG boundary layer (marched from Re_theta 677), Re_theta 2001 | C_f error % | -3 to 3 | tolerance | -3.357 | -0.12 | -2.102 | 0.00 | 1.536 | 0.00 |
