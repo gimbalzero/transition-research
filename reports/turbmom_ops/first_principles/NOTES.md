@@ -643,7 +643,7 @@ Results:
 
 ## The LRA damping is the displaced projector (fp42, 2026-12-14; owner: "you are now fully autonomously in charge")
 
-Owner decision 2026-12-14: no more outside (Gemini) rounds; the derivation is done here. The rule that rules out long
+Owner decision 2026-12-14: no more outside-model rounds; the derivation is done here. The rule that rules out long
 runs still holds.
 
 - **Structure of the published LRA** (YoshidaIshiharaKaneda2003 eqs 15-25):
@@ -1366,7 +1366,7 @@ Each item gets an exact property, a rule written first, and a run of at most abo
   - The paper on that rival starts now, so that no time is lost waiting for n80.
   - The n80 runs continue: G2 is read formally on them, and G1 and G3 are read as well.
 
-### 01:05 UTC, 2026-12-16: a⁸ INVALID by R5 (DERIV 9.22.9); option 2a screened by E0
+### 01:05 UTC, 2026-12-16: a⁸ not launched: its starting legs fail R5 (DERIV 9.22.9; label corrected 2026-12-16 per judge); option 2a screened by E0
 - R5 (two-time kernel PSD test of the LRA operator legs Q = G R) on the a⁵ states:
   - n48: −1.70e-3 and −3.63e-2;
   - n64 (iteration 58, not converged): −1.88e-3 and −4.34e-2;
@@ -1375,3 +1375,8 @@ Each item gets an exact property, a rule written first, and a run of at most abo
 - Verdict, by the coordinator's rule: a⁸ is INVALID by R5. Broken assumption: A2′ (FDT legs). No long a⁸ run.
 - There is no STATE.md for this line under reports/turbmom_ops/lines/, so this file and DERIV carry the record.
 - Option 2a chosen on paper (9.23.8). E0 (fp95) is running; it is a sketch with its rule committed before the run.
+
+### 03:40 UTC, 2026-12-16: judge rules 9.23 UNSOUND; LRA-T benched
+- Judge DERIVATION on 9.23 at 22a6bd3: UNSOUND ([report](../judge/LRA_T_9_23_derivation.md)). 2b has no prediction; the 9.23.6 D10 choices are open and would now come after R5 and E0; the trilemma is not [EXACT].
+- Corrected labels: "a⁸ not launched: its starting legs fail the R5 test" (not "INVALID"); E0 is a sketch screen of 2a with a⁸ legs, not a self-consistent 2a failure. The n80 "stable under time-step refinement" wording above is withdrawn (NSTEP5 2000 only).
+- Decision (coordinator, under the lesson "two failed freezes or designs in a row: stop and re-derive or close"): a⁸ not launched, 2a failed its screen, and 9.23 is UNSOUND. LRA-T is benched. The 2b draft (9.23.10, c7f0608 on claude/lrat-a7-paper) is not merged and goes to no screen. Reopening needs a new derivation that makes the D10 choices with R5/E0 listed as seen, then a judge DERIVATION.

@@ -24,7 +24,7 @@ FINDINGS (most serious first)
    - The solver, the grids, and the inner and outer cuts are not specified. The inner cut matters because U' = 1/(κy) is singular at y = 0 and u'^2 ~ ln(h/y).
    - There is no SEEN list.
    - There is no rival. The plain YIK LRA without Γ^R and M is not computed, so a pass would not show that the new terms matter.
-8. The scale-invariance and convergence claims (lines 91-97) cite GEMINI_REVIEW_2, which concerns the older closure. They are not re-shown for Γ^R, M or the U''' D_22 term. A self-similar fixed point with an ln(h/y) uu term also needs the h-dependent part to decouple, and that is not shown.
+8. The scale-invariance and convergence claims (lines 91-97) cite OUTSIDE_REVIEW_2, which concerns the older closure. They are not re-shown for Γ^R, M or the U''' D_22 term. A self-similar fixed point with an ln(h/y) uu term also needs the h-dependent part to decouple, and that is not shown.
 9. The ledger (lines 110-113) gives no expected failure for A1, A2 or A3, and no physics justification for A2.
 10. Minor points:
    - Line 64 calls fp36 an "independent route". fp36 tests the outside reply's (71)-(73), a different triad-time closure, not this closure.

@@ -14,7 +14,7 @@ Each label is one of:
 - **ASSUMPTION**: a closure step, in the ledger at the end;
 - **CHECKED**: a machine identity with its log.
 
-It replaces the outside derivation (GEMINI_REVIEW_1-5). That derivation has two errors in Sigma^(L) (fp41) and one
+It replaces the outside derivation (OUTSIDE_REVIEW_1-5). That derivation has two errors in Sigma^(L) (fp41) and one
 in T (fp40), and it carries a history source H that the LRA does not have.
 
 ## 1. Exact starting point
@@ -23,7 +23,7 @@ in T (fp40), and it carries a history source H that the LRA does not have.
 - [EXACT] Lagrangian labels: a(x, t|s) is the position at time t of the particle that was at x at time s, moved by
   the total velocity U + u. Write v(x, t|s) = u(a(x, t|s), t). Since u = 0 at a wall, particles never cross the
   walls. So a maps the channel onto itself, and the map is volume preserving.
-- [EXACT] Displacement relative to the mean flow, to first order in the fluctuation (`GEMINI_REVIEW_4`, (130); the
+- [EXACT] Displacement relative to the mean flow, to first order in the fluctuation (`OUTSIDE_REVIEW_4`, (130); the
   first-order form is standard):
   `X_a(t|s) = int_s^t dr [delta_ac + delta_a1 delta_c2 U'(y) (t - r)] v_c(r|s)`.
   The shear weight is part of X. The outside (108)-(109) dropped it (fp41 note).
@@ -97,11 +97,11 @@ which is exact for the log-layer pieces built from U' alone.
 Inviscid overlap. Take U' = u_tau/(kappa y) and y << h.
 - [EXACT given A3] The closure is invariant under y -> c y, k -> k/c. Write the fluctuations in units of
   u_tau/kappa.
-- The production scales as alpha, the damping as alpha^(1/2) and the transfer as alpha^(3/2) (GEMINI_REVIEW_2,
+- The production scales as alpha, the damping as alpha^(1/2) and the transfer as alpha^(3/2) (OUTSIDE_REVIEW_2,
   checked). So the amplitude is isolated, and `-<uv> / (y U')^2 = I` is a pure number of the closure.
 - E-a then gives **kappa = sqrt(I)**. No constant is calibrated.
 - The uu and ww spectra carry a k_h^-1 range, u'^2 ~ ln(h/y) (fp32). The stress and the damping integrals converge
-  (`GEMINI_REVIEW_2`).
+  (`OUTSIDE_REVIEW_2`).
 - **A3 [ASSUMPTION]: inviscid overlap.** Viscosity is dropped in the log layer. This fixes kappa, but not B, which
   needs the buffer layer and the sublayer.
 
