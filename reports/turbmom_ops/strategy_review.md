@@ -3,6 +3,37 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-16, about 08:50 UTC (fourteenth entry; the stop rule of goal.md applies)
+
+1. **Movement.** None. The bar for "one rule, no fitted constants" reads 0%: no candidate exists. The fitted
+   references are unchanged (Principle 32.6% with 6 fitted constants, k-ω 36.9%, S-A 32.7%); Result 116 is still
+   running, and Result 114 (separated yardstick, both standard models 0 of 5 with flagged runs) awaits its audit.
+   The instruments (constants registry, error-size score, test ladder) passed their closing audit.
+2. **Negatives in a row.** Four closures today on the constant-free search, none moving anything: D77 (within the
+   Principle's form the examined conditions do not fix its exponents or constants; judged), D78 (linear parallel
+   marginal stability, modal or energy, does not give κ or B; no energy-neutral planar free layer; judged), the
+   scout's charter 3 (dynamic-coefficient LES; killed on accuracy by its frozen paper rule), and D79 (two-equation
+   skeleton with constants from canonical limits; closed with its test VOID after three freezes, and capped by the
+   judge at "fitted 1" whatever the outcome). Before these: the stability, wildcard and linear-response foundations
+   were benched with no rule at tier 0a.
+3. **Due for change.** The stop rule in goal.md is met: three foundations in a row benched with no rule at tier 0a.
+   The coordinator must recommend a narrower goal or a different kind of object; the owner decides.
+4. **The frame.** The scout's frame sign F1 (screen-grade, its own calculation) says the wall drag rows need κ to
+   about ±2%, while every parameter-free κ in the record or the literature lies far outside (0.012-0.018, 0.02-0.06,
+   0.23, 0.56-0.62, 0.71-0.77, 1.43-1.93). If that holds, "zero measured" cannot be reached on the wall step by any
+   route now known, and the search for a derived κ is not where the next gain is. goal.md already allows κ as a
+   labelled measured input ("a real step, not the goal"). What has never been tried is the cheapest rule of that
+   kind: the Principle with every fitted number removed (p = q = 0, c = 1, damping exponent at its derived value),
+   keeping only the wall inputs as measured. Its free-shear edge form, l = κ·H(b₋, b₊), carries no constant of its
+   own and is the part rated N3 (unconfirmed) for novelty.
+5. **Recommendation.** Keep the goal's wording. For the next cycle take "zero fitted constants, the two wall inputs
+   (κ and the sublayer constant) measured, everything else derived or computed by the flow" as the working target,
+   which goal.md already names as a step. Run one sketch-lane screen of the stripped rule on the wall step against
+   the textbook baseline (10 of 26 to beat), written down before it runs. If it fails the wall step, recommend to
+   the owner a different kind of object, a rule with one transported field whose constants are set by exact budget
+   constraints, and ask for the decision then. In parallel, the judged negatives D77 and D78 and the instruments
+   are deliverables in their own right (goal.md, "Impossibility results are deliverables").
+
 ## 2026-12-16, about 03:50 UTC (thirteenth entry; first under the zero-fitted-constants goal)
 
 1. **Movement.** Under the new goal the bar for "one rule, no fitted constants" reads 0%: no constant-free rule

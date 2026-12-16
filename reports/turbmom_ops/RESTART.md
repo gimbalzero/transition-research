@@ -1012,3 +1012,11 @@ nonlinear and non-parallel operators. The constant-free bar stays at 0% with no 
 closed. In flight: prior-art AFTER rating of D78; a scout request for three constant-free charters; R116
 (claude/r116-band-edge) and the R114 main run (claude/sep-yardstick). Helper sessions for D78 and the instrument
 fixes are archived.
+
+**Note, 2026-12-16 08:50 UTC.** D79 (k-ω skeleton with constants from canonical limits) is merged at 30d0496 and
+CLOSED with its K2 test VOID: no intercept computed, not evidence either way; the judge capped it at "fitted 1"
+(`judge/D79_derivation.md`, `judge/D79_derivation_rev1.md`). The scout report of 2026-12-16 is in
+`ideas/scout_2026-12-16.md` (backlog fact 56); its charter 3 is killed on accuracy
+(`prior_art_reports/d79_before_and_charter3_kill_test.md`). The fourteenth strategy review records that goal.md's
+stop rule is met and recommends: keep the goal, work next on "zero fitted, wall inputs measured", and screen the
+Principle with every fitted number removed on the wall step. Still in flight: R116, R114's final commit and audit.
