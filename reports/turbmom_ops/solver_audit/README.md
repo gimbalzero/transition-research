@@ -25,7 +25,8 @@ Sources:
 | 2D-3C rolls | `rolls`, `rolls_steady` | second-order FD; a Jacobian costs 157 s at R2 | Superseded by `flow3d` (nx = 1). |
 
 **Owner decision, 2026-12-17:** implement this plan. Prefer community-verified tools, so that others can trust
-the numbers (recorded in RESTART.md).
+the numbers (recorded in RESTART.md). C++ is allowed where needed: custom models compiled into SU2 from source, or our own
+hot paths (owner, 2026-12-17).
 
 ## Plan (ranked by how much numerical error could move a verdict). New ingredients go behind options; nothing scored changes without the claim lane.
 1. **A reference code in the container: SU2 on the TMR verification cases.**

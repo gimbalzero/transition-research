@@ -70,6 +70,9 @@ audit and replay, then the owner notice and the second-opinion prompt; R114 tabl
 >   they must reproduce the verified tool on shared cases first.
 > - Plan and install tests: `reports/turbmom_ops/solver_audit/README.md`.
 > - Score changes still go only through the claim lane, with the owner told before any bar change.
+> - Owner, the same day: C++ is welcome when and where it is needed. That covers custom models inside SU2
+>   (compiled from source), and moving hot solver paths from Python to C++. The same verification rules apply:
+>   known-answer checks, committed logs, and reproducing the verified tool on shared cases.
 
 > **Owner direction, 2026-12-17 (standing).** Flow is a 3D phenomenon. Everything we build must be accurate and
 > correct, and must extend to higher dimensions as far as possible. In practice:
