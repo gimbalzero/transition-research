@@ -12773,3 +12773,101 @@ must settle three things first.
   channel drag change, which must stay within the channel band for D81 not to be killed there.
 
 Baselines in the same solver: C0 (1D) and C1 (QCR, at its own period βh = 2.680).
+
+### §9. K2b, frozen before the script is written: do the rolls fix the Couette core without spoiling the channel? (screen-grade; judge pass owed before it runs)
+
+**Question.** Fact 63 and the D80 readings say the π-only closure under-mixes the Couette core (ν_t 0.44–0.6× DNS)
+and over-mixes the channel core (1.3–2.2×). With the inner layer taken from DNS (the composite of fact 62), the 1D
+drag errors are −11.52% for Couette Re_τ 509.5 and +3.49% for channel Re_τ 2000
+(`turbmom_oracle_baumert_inner.log`). Rolls add mixing. That must move Couette drag up, toward zero, and must not
+move the channel.
+
+**Infrastructure (committed at ec7b414).**
+- `src/turbmom/rolls_steady.py`: PTC steady solver with the validated `rolls.Problem.residual`; `couette_fixed_tau`
+  for Couette at a fixed mean wall shear of 1.
+- `validation/turbmom_rolls_steady_check.py` and its `.log`, PASS:
+  - a manufactured steady 2D state of the `rdt2` rows is recovered to 1.4·10⁻¹² from a start with no roll;
+  - laminar Couette with a finite roll returns the exact profile;
+  - the fixed-shear secant gives U_w = 2 exactly.
+- Timing reading: one C0 control run (Couette, G1, nz 16; rolls decay, as K2a found) took 2 minutes. No D81 or
+  C1 nonlinear state has been computed.
+
+**Rows and data.**
+- Couette Re_τ 509.5: Pirozzoli, Bernardini & Orlandi 2014, DNS U_c⁺ = 19.879, the benchmark row `couette509`.
+- Channel Re_τ 2000: Hoyas & Jiménez, DNS U_b⁺ = 21.795, row `channel2000`.
+- Drag is measured as at fixed Re_τ, as in `rans1d.compare`: Cf = 2/U_c⁺² for Couette, 2/U_b⁺² for the channel.
+- Composite, exactly as fact 62: for y⁺ ≤ 100 the U⁺ of plane Couette DNS Re_τ 500 (Lee & Moser 2018, 100π box);
+  above that, the closure's z-averaged profile, shifted to match at y⁺ 100.
+- The z-averaged profile is symmetrised onto the half gap:
+  - Couette: Ū_half(y) = ½[Ū(y) + U_w − Ū(2h − y)];
+  - channel: Ū_half(y) = ½[Ū(y) + Ū(2h − y)].
+- The Couette period is frozen in outer units (βh = 3.8256 from K2a at Re_τ 500). The 2% change of Re_τ is
+  disclosed.
+
+**Runs (script `validation/turbmom_d81_k2b.py`, written after the judge pass).**
+- Host and base: as K2a (`turbmom_rolls_base_check.base`).
+- Couette: fixed mean wall shear 1 via `couette_fixed_tau`, starting from the base wall speed.
+- Channel: G = 1/Re_τ, so the mean wall shear is 1 by the force balance.
+
+| model | Couette period βh | channel period βh |
+|---|---|---|
+| D81 `rdt2` | 3.8256 (K2a, D81) | 19.97 (K2a, D81, G2) |
+| C1 `qcr` c 0.3 (fitted reference) | 2.680 (K2a, C1) | 19.97 (C1 has no growing mode in the channel; D81's period is used) |
+| C0 `boussinesq` | none: the 1D base on the same grid | none |
+
+- **Seeds.** Base + A·Re(q̂ e^{iβz}), with q̂ the K2a leading eigenvector of that model at that β on that y-grid
+  (`Problem.eigs` with nz 8, then `full_vector`). It is scaled so that max|v| = A in wall units. Two seeds:
+  A = 0.05 and A = 0.5.
+- **Grids.**
+  - R1: G1 (150 cells, y1⁺ 0.2) with nz 16.
+  - R2: G2 (300, 0.1) with nz 32.
+  - Both seeds run on both.
+
+**Classes.**
+- **Sustained roll:** a converged state (PTC TOL) with max|v| ≥ 0.01. Otherwise the state is "no roll" and its
+  drag is the 1D drag.
+- **Model state per flow:**
+  - if both seeds give sustained rolls, they must agree within 2% in composite drag error, otherwise UNRESOLVED;
+  - if only one seed gives rolls, the roll state is taken and the other is reported;
+  - if neither does, the state is "no roll".
+- **Convergence:** the composite error agrees between R1 and R2 within 2% of its value, with a floor of 2% of 1
+  point (the D80 rule). Otherwise UNRESOLVED.
+- **VOID:** any PTC or secant failure, or any base check failure, in a D81 run. A Couette VOID voids the verdict.
+
+**Frozen predictions of the D81 hypothesis** ("the rolls are the missing core mixing").
+- Couette composite drag error 0 ± 3%: the ladder band; the grid error is below 2% of the value by the
+  convergence rule.
+- Channel change Δ = e_2D − e_1D = 0 ± 1 point.
+- DNS spread: the Couette U_c⁺ of the two Re_τ ≈ 1000 rows (Pirozzoli 986 and Hoyas & Oberlack 1000) differ by
+  0.9% in Cf after the Re adjustment. That is a reading only; the bands above are not widened for it.
+- Coordinator's expectation, stated before the run so it can be checked: the channel Δ will exceed +1 point,
+  because K2a's channel growth rate is the larger one (1.25 against 0.92). This expectation is not part of the
+  rule.
+
+**Decision (Couette and channel together, R2 numbers with R1 agreement).**
+1. D81 Couette "no roll" → **KILL**. The rolls do not persist at finite amplitude.
+2. D81 Couette composite error outside [−3, +3]% → **KILL**.
+3. D81 channel |Δ| > 1 point → **KILL**. The rolls spoil the channel.
+4. Otherwise → **SURVIVES K2b** (screen-grade).
+
+   The next step would then be the 26-row ladder, which requires a host whose numbers meet goal.md.
+5. Any UNRESOLVED in a D81 row → no verdict, reported.
+
+**Baselines (readings; no criterion).**
+- C0 1D on the same grids: it must reproduce fact 62's −11.52% and +3.49% within 0.5 point, otherwise the script
+  STOPs (a comparison check).
+- C1 QCR on both rows.
+- The textbook mixing length: fact 62's ladder-log raw drag error for the channel (+1.2%). There is no Couette
+  value, and no composite is defined for it.
+
+**Readings.**
+- Roll amplitude max|v|, max|w|.
+- The fraction of −⟨uv⟩ carried by the rolls at the centreline: the z-mean of −u′v′ over the total stress.
+- U_w.
+- Realizability nodes in the 2D state.
+
+**SEEN.**
+- Fact 62's 1D composites.
+- K2a's growth rates and periods.
+- The C0 nonlinear timing run.
+- No nonlinear D81 or C1 state.
