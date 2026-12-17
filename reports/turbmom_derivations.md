@@ -12181,7 +12181,7 @@ puts both rows inside ±3%.
   standard closures, and §1's limits and reading are marked as superseded.
 
 
-## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judged SOUND WITH LIMITS (`judge/D81_derivation_rev4.md`); §7.1 amends it. §8: K2a SURVIVES to K2b, screen-grade (Couette rolls grow 10× faster than QCR's; also grows in the channel, where QCR decays; period 1.64 h, short of DNS). §9 froze K2b (nonlinear 2D-3C Couette and channel drag); judged UNSOUND (`judge/D81_derivation_rev5.md`: a Newton-like march can return to the unstable 1D root); §9.1 revises it with a capped march validated on rotating plane Couette (Rayleigh–Bénard onset to 0.02%); judge pass owed.
+## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judged SOUND WITH LIMITS (`judge/D81_derivation_rev4.md`); §7.1 amends it. §8: K2a SURVIVES to K2b, screen-grade (Couette rolls grow 10× faster than QCR's; also grows in the channel, where QCR decays; period 1.64 h, short of DNS). §9 froze K2b (nonlinear 2D-3C Couette and channel drag); judged UNSOUND (`judge/D81_derivation_rev5.md`: a Newton-like march can return to the unstable 1D root); §9.1 revises it with a capped march validated on rotating plane Couette (Rayleigh–Bénard onset to 0.02%); judged UNSOUND narrowly (`judge/D81_derivation_rev6.md`: three decision forks); §9.2 closes them; judge pass owed.
 
 ### §0. Idea, exact inputs, the one link, and kill test K1 (committed before evaluation)
 
@@ -12961,3 +12961,50 @@ Re_τ 500. No law evidence.
 - Couette −11.548 (R1), −11.529 (R2);
 - channel +3.476 (R1), +3.487 (R2);
 - the C0 comparison check passes.
+
+#### §9.2 Amendment of the K2b freeze (2026-12-17; judge DERIVATION report 7, UNSOUND narrowly, `judge/D81_derivation_rev6.md`: close forks 1–3). §9 and §9.1 stand except where this section changes them. Still no D81 or C1 nonlinear state at this commit.
+
+**Fork 1: channel normalisation.**
+- The channel drag is computed at the nominal u_τ = 1 (reading A). Re_τ is the imposed parameter, and G = 1/Re_τ
+  fixes the mean τ_w = 1 in the continuum.
+- The VOID threshold on the channel's mean τ_w tightens from 1% to 0.1%. At that edge readings A and B differ by
+  about 0.025 point, a fortieth of the band.
+- Reading B (u_τ = √(mean τ_w)) is reported for every channel run, with no criterion.
+
+**Fork 2: a VOID seed voids its row.** If either seed of a model on a grid is VOID, that grid's state is VOID, and
+the row's class is VOID → no verdict (§9.1 item 4). A ROLL from the other seed is reported but not carried. This
+takes precedence over §9.1's "if only one seed gives ROLL, that seed's value is carried". That rule now applies only
+when the other seed's class is NO ROLL or NO STEADY STATE.
+
+**Fork 3: the converged number is the decision number.**
+- Couette: the R1/R2 rule applies to e_2D.
+- Channel: it applies to Δ = e_2D − e_1D, each grid against its own same-grid 1D value:
+  |Δ_R1 − Δ_R2| ≤ 0.02·max(|Δ_R2|, 1) point.
+- The seed-agreement rule is likewise read on the decision number: e for Couette, Δ for the channel. Both seeds on
+  one grid share e_1D, so for the channel this is the same test as on e_2D.
+
+**Finding 4 (overclaim corrected).**
+- §9.1's "cannot settle on the base" holds only with the Jacobian taken at the base, and only for real eigenvalues.
+- With a lagged Jacobian one step can land on the base. The VOID rule (NO ROLL with λ_b > 0) catches that, so it
+  leads to no verdict, never to a verdict.
+- At dt = 0.5/λ_b implicit Euler damps every unstable eigenvalue λ outside the disc |1 − λ dt| < 1. That includes
+  real λ > 4λ_b and oscillatory modes with |Im λ| > 1.73 λ_b.
+- A ROLL may therefore be a physically unstable root. The result may not claim stability, and a KILL or SURVIVES is
+  stated as "of the steady root(s) reached".
+
+**Finding 6 (harmonics).** The cap now uses λ_b = max over n = 1 … nz/2 of the leading Re λ of the base at n β.
+Each is computed by Problem.eigs (nz 8) on that grid, and every value is logged. The claim that harmonics grow more
+slowly is withdrawn: it is computed instead.
+
+**Finding 5 (wording).**
+- 1.6635 is the torque ratio τ_w/(νS). The Rayleigh–Bénard Nusselt number it maps to is
+  1 + (τ/S − 1)/(1 − r) ≈ 1.79.
+- The reference state is the same code's small-step march: it validates the cap's path, not the roots.
+- The check cannot show that the cap was needed, because the uncapped march also escaped.
+
+**Finding 7 (reading corrected).**
+- The committed Lee & Moser files give U⁺ 19.935 (100π box) and 19.885 (20π box) at y/δ 0.994, with Re_τ ≈ 501.4.
+- The DNS spread at the row is about 1.0% in Cf, not 1.2%. It is a reading only.
+
+**Finding 8.** NO STEADY STATE may mean a slow march rather than an unsteady flow. It leads to no verdict, and the
+result may not claim unsteadiness.
