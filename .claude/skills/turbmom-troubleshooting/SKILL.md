@@ -9,6 +9,7 @@ description: Known errors and their fixes in this project (environment, solvers,
 | `ModuleNotFoundError: scipy` after a restart | container restart dropped packages | `turbmom-env-setup` step 1 |
 | Tests or solves very slow | multithreaded BLAS on small matrices | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1` |
 | A long run is gone after a restart or an idle spell | container restart kills processes (files survive) | `tools/run_resumable.sh` with the same arguments: it resumes exactly from the checkpoint (orchestration.md, "Long runs resume") |
+| Cloud container restarts about 5 min after each turn ends, killing a long run | an idle session's container is reclaimed | keep a harness-tracked background command running (Bash `run_in_background`, e.g. `while pgrep -f <driver> >/dev/null; do sleep 60; done`, timeout up to 2 h; re-arm when it exits), and checkpoint on a wall-clock timer (e.g. 120 s) so a restart loses little |
 | Launcher says `alive` but nothing progresses | the pid is a zombie, or the run hung after a worker was OOM-killed | the launcher treats zombies as dead; for a hang, kill the run's process group (`kill -- -PID`) and call the launcher again; lower NWORK |
 | verify_logs DIFF on a wall-jet number (e.g. edge/y1/2 1.33 vs 1.75) | march not step-converged, so the number depends on the machine (Result 53) | report two step sizes; do not count unconverged rows |
 | verify_logs DIFF, same numbers but different line count | log format changed, not the science | regenerate the log and say so in the commit |
