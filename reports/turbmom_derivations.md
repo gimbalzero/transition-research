@@ -12181,7 +12181,7 @@ puts both rows inside ±3%.
   standard closures, and §1's limits and reading are marked as superseded.
 
 
-## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judge pass owed before it runs.
+## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judged SOUND WITH LIMITS (`judge/D81_derivation_rev4.md`); §7.1 amends it; K2a run follows.
 
 ### §0. Idea, exact inputs, the one link, and kill test K1 (committed before evaluation)
 
@@ -12709,3 +12709,16 @@ is unchanged.
   QCR_FLOOR 10⁻⁸, STRIDE 9, RADIUS 3, nz 8, the scan [0.3, 30] with 40 points, 15 golden-section iterations, and
   the step-check levels. The chosen classification parameters are added too: the interior window [0.4, 25] and the
   2% agreement levels.
+
+#### §7.1 Amendment before any turbulent eigenvalue (2026-12-17; judge DERIVATION report 5, SOUND WITH LIMITS, `judge/D81_derivation_rev4.md`: K2a may run once fixes 1 and 2 are committed)
+
+1. **Interior** means β_p h ∈ [0.4, 25] on **both** grids, in GROWS and in GROWS-NO-ROLL alike. A case with
+   g > 10⁻³ on both grids, g agreeing within 2%, and β_p h outside [0.4, 25] on either grid is UNRESOLVED. It then
+   gets the one G3 escalation, judged under the same rules.
+2. `roll_share(qhat, beta)` is called with **β⁺ = (βh)/Re_τ**, the wavenumber in the code's wall units. v = iβ⁺ψ
+   is then the physical spanwise velocity.
+3. (minor) `turbmom_rolls_base_check.py` counts the Couette bulk check. It is vacuous for Couette (finding 3), but it
+   is counted and passed. §7's "not counted" is corrected to "counted, but carries no information".
+4. (minor) A7 is labelled **exact given R** in the registry, as §7 states.
+
+No other change. K2a runs now, as `validation/turbmom_d81_k2a.py`.
