@@ -18,13 +18,15 @@ Reading wall time: 35: 3 s on 4 ranks, 69: 9 s on 4 ranks, 137: 34 s on 4 ranks,
       35   1000  12.19 2.67768109e-03    +4.9316    +6.4424 2.79028581e-03    +3.1060   +11.0786
       69   1000  11.24 2.65707196e-03    +1.1737    +1.8225 2.78562253e-03    +0.0198    +3.9922
      137   2000  11.07 2.67260665e-03    +0.2940    +0.5324 2.81219956e-03    -0.4873    +1.4030
-V1 grids run: [35, 69, 137] -> FAIL (needs 137, 273, 545)
+     273   4000  11.21 2.68668635e-03    +0.1377    +0.1873 2.83375169e-03    -0.4154    +0.4411
+V1 grids run: [35, 69, 137, 273] -> FAIL (needs 137, 273, 545)
 V2 grid 35: V2a: rms[Rho] down 10 orders
 V2 grid 69: V2a: rms[Rho] down 10 orders
 V2 grid 137: V2a: rms[Rho] down 10 orders
+V2 grid 273: V2a: rms[Rho] down 10 orders
 V2 -> PASS
 V3 -> FAIL
-Reading wall time: 35: 4 s on 4 ranks, 69: 9 s on 4 ranks, 137: 83 s on 4 ranks (wall time)
+Reading wall time: 35: 4 s on 4 ranks, 69: 9 s on 4 ranks, 137: 83 s on 4 ranks, 273: 884 s on 4 ranks (wall time)
 
 SUMMARY
 sa: V1 FAIL, V2 PASS, V3 FAIL
