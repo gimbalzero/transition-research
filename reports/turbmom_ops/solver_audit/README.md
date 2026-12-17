@@ -24,6 +24,9 @@ Sources:
 | 3D time-accurate channel and Couette | `flow3d` (new) | spectral; known answers to 10⁻⁷–10⁻¹⁶ | The state of the art for this geometry (the survey agrees). Stage 2 (model host) is in progress. |
 | 2D-3C rolls | `rolls`, `rolls_steady` | second-order FD; a Jacobian costs 157 s at R2 | Superseded by `flow3d` (nx = 1). |
 
+**Owner decision, 2026-12-17:** implement this plan. Prefer community-verified tools, so that others can trust
+the numbers (recorded in RESTART.md).
+
 ## Plan (ranked by how much numerical error could move a verdict). New ingredients go behind options; nothing scored changes without the claim lane.
 1. **A reference code in the container: SU2 on the TMR verification cases.**
    - Run the TMR flat plate (S-A and SST) on the 5-grid family; then the bump-in-channel.
@@ -37,7 +40,8 @@ Sources:
    - Chebyshev or mapped Chebyshev, with an exact Jacobian; this replaces Picard as a check, not as a default.
    - It verifies every 1D wall row to about 10⁻⁸ and every similarity row.
    - A `limiter` option for k-ω 2006 (Wilcox's C_lim = 7/8), with the effect on each scored row reported.
-   - Dedalus as the independent second code for a few rows.
+   - Dedalus (community-verified, Chebyshev NLBVP with Newton) as the independent code for every 1D wall row, per
+     the owner's preference.
 4. **Our `rans2d` against SU2** on the step, hump and hill, on the same grids. Our 2D code stays for custom stress
    models (plugging into SU2 needs C++), but only once it reproduces SU2's S-A/SST on the same grid.
 5. **A Dedalus cross-check of `flow3d`** for one turbulent-model state, after stage 2.

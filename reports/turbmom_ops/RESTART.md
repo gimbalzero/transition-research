@@ -63,6 +63,14 @@ audit and replay, then the owner notice and the second-opinion prompt; R114 tabl
 >   - D56 (flank cut) and D57 (layer decay-index functional) are sketch negatives.
 >   - D58 (Pope vortex-stretching invariant, zero in every planar flow) is in progress on claude/principle-jets-derivation.
 
+> **Owner direction, 2026-12-17 (standing): prefer community-verified solvers.**
+> - Where a community-verified tool exists for a job, it is the reference: SU2 for 2D/3D RANS (verified on NASA
+>   TMR), Dedalus for spectral BVPs and cross-checks.
+> - Our own codes stay where nothing verified can host our models (custom stress tensors, the KMM `flow3d`). There
+>   they must reproduce the verified tool on shared cases first.
+> - Plan and install tests: `reports/turbmom_ops/solver_audit/README.md`.
+> - Score changes still go only through the claim lane, with the owner told before any bar change.
+
 > **Owner direction, 2026-12-17 (standing).** Flow is a 3D phenomenon. Everything we build must be accurate and
 > correct, and must extend to higher dimensions as far as possible. In practice:
 > - every stress relation is written and coded as a full 3D tensor relation in A = grad U (D81's rdt2 already is);
