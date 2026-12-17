@@ -29,6 +29,9 @@ the numbers (recorded in RESTART.md).
 
 ## Plan (ranked by how much numerical error could move a verdict). New ingredients go behind options; nothing scored changes without the claim lane.
 1. **A reference code in the container: SU2 on the TMR verification cases.**
+   - Done 2026-12-17 for the flat plate, in [su2_tmr_flatplate.md](su2_tmr_flatplate.md). The criteria fixed by the
+     coordinator: V1 and V2 PASS for S-A and SST; V3 FAIL for both. Every finest-grid value is within 0.5 % of CFL3D.
+     The extrapolated test (0.1 %) passes only for S-A C_f. The bump-in-channel case is still to do.
    - Run the TMR flat plate (S-A and SST) on the 5-grid family; then the bump-in-channel.
    - Pass: C_f(0.97) and C_D reproduce the CFL3D/FUN3D references within their own spread (about 0.03%) on the finest grids, extrapolated.
    - This gives us a referee that the community already trusts.

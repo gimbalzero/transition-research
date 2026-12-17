@@ -1,0 +1,2 @@
+grid,ni,nj,cells,model,iterations,rms_rho_peak,rms_rho_final,orders_dropped,cf_097,cd,wall_time_s,mpi_ranks,cfl,converged,init
+545,545,385,208896,sst,3000,-3.015604,-12.560899,9.545,2.693521252347e-03,2.846114161908e-03,3341.1,4,1000.0,V2b: Cf(0.97) relative change < 1e-7 over the last 1000 iterations,sst_273 at iteration 4000

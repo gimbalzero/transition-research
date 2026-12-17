@@ -31,15 +31,27 @@ Reading wall time: 35: 3 s on 4 ranks, 69: 9 s on 4 ranks, 137: 34 s on 4 ranks,
       69   1000  11.24 2.65707196e-03    +1.1737    +1.8225 2.78562253e-03    +0.0198    +3.9922
      137   2000  11.07 2.67260665e-03    +0.2940    +0.5324 2.81219956e-03    -0.4873    +1.4030
      273   4000  11.21 2.68668635e-03    +0.1377    +0.1873 2.83375169e-03    -0.4154    +0.4411
-V1 grids run: [35, 69, 137, 273] -> FAIL (needs 137, 273, 545)
+     545   3000   9.54 2.69352125e-03    +0.0991    +0.1106 2.84611416e-03    -0.2527    +0.0682
+V1 grids run: [35, 69, 137, 273, 545] -> PASS (needs 137, 273, 545)
 V2 grid 35: V2a: rms[Rho] down 10 orders
 V2 grid 69: V2a: rms[Rho] down 10 orders
 V2 grid 137: V2a: rms[Rho] down 10 orders
 V2 grid 273: V2a: rms[Rho] down 10 orders
+V2 grid 545: V2b: Cf(0.97) relative change < 1e-7 over the last 1000 iterations
 V2 -> PASS
+V3 Cf(0.97): finest SU2 2.69352125e-03 vs CFL3D 2.69085355e-03: +0.0991 % (limit 0.5) -> PASS
+   Richardson (545, 273, 137): SU2 p = 1.043, f_ext = 2.69996944e-03; CFL3D p = 1.213, f_ext = 2.69681890e-03; FUN3D p = 1.386, f_ext = 2.69605273e-03
+   SU2 extrapolated vs CFL3D extrapolated: +0.1168 % (limit 0.1) -> FAIL; vs FUN3D extrapolated +0.1453 %
+V3 CD: finest SU2 2.84611416e-03 vs CFL3D 2.85332397e-03: -0.2527 % (limit 0.5) -> PASS
+   Richardson (545, 273, 137): SU2 p = 0.802, f_ext = 2.86274488e-03; CFL3D p = 1.338, f_ext = 2.85839592e-03; FUN3D p = 1.070, f_ext = 2.86496524e-03
+   SU2 extrapolated vs CFL3D extrapolated: +0.1521 % (limit 0.1) -> FAIL; vs FUN3D extrapolated -0.0775 %
 V3 -> FAIL
-Reading wall time: 35: 4 s on 4 ranks, 69: 9 s on 4 ranks, 137: 83 s on 4 ranks, 273: 884 s on 4 ranks (wall time)
+Reading Cf(x) 545x385 vs CFL3D, 0.01 <= x <= 1.95: 434 nodes, mean -0.124 %, max |diff| 1.994 % at x = 0.0162
+Reading Cf(x) 545x385 vs CFL3D, 0.1 <= x <= 1.9: 349 nodes, mean +0.028 %, max |diff| 0.239 % at x = 0.1006
+Reading Cf(x) 545x385 vs FUN3D, 0.01 <= x <= 1.95: 434 nodes, mean +0.212 %, max |diff| 0.829 % at x = 0.0142
+Reading Cf(x) 545x385 vs FUN3D, 0.1 <= x <= 1.9: 349 nodes, mean +0.154 %, max |diff| 0.287 % at x = 0.1006
+Reading wall time: 35: 4 s on 4 ranks, 69: 9 s on 4 ranks, 137: 83 s on 4 ranks, 273: 884 s on 4 ranks, 545: 3341 s on 4 ranks (wall time)
 
 SUMMARY
 sa: V1 PASS, V2 PASS, V3 FAIL
-sst: V1 FAIL, V2 PASS, V3 FAIL
+sst: V1 PASS, V2 PASS, V3 FAIL
