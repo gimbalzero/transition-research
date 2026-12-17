@@ -143,6 +143,60 @@ HISTORY_OUTPUT= ITER RMS_RES AERO_COEFF
 """
 
 
+def read_restart(path):
+    """SU2 binary restart: int32 magic 535532, nFields, nPoints, 2 more ints; nFields names of 33 bytes; doubles."""
+    import numpy as np
+    b = open(path, "rb").read()
+    hdr = np.frombuffer(b[:20], dtype="<i4")
+    nf, npt = int(hdr[1]), int(hdr[2])
+    names = [b[20 + 33 * k:53 + 33 * k].split(b"\0")[0].decode() for k in range(nf)]
+    off = 20 + 33 * nf
+    data = np.frombuffer(b[off:off + 8 * nf * npt], dtype="<f8").reshape(npt, nf)
+    return hdr, names, data
+
+
+def write_init_from_coarse(coarse_restart, fine_mesh_grid, model, out):
+    """Grid sequencing on the nested TMR family: fine node (I, J) of the 545 grid is coarse node (I/2, J/2) of the 273
+    grid when both are even; other nodes are interpolated bilinearly in physical x and y (log-linear for omega).
+    Writes a compact SU2 binary restart (coordinates + solution fields only)."""
+    import numpy as np
+    hdr, names, d = read_restart(coarse_restart)
+    nsol = {"sa": 5, "sa-noft2": 5, "sst": 6}[model]          # rho, rhou, rhov, rhoE + nu~ | k, omega
+    keep = names[:2 + nsol]
+    ni_f, nj_f = fine_mesh_grid
+    ni_c, nj_c = (ni_f + 1) // 2, (nj_f + 1) // 2
+    if d.shape[0] != ni_c * nj_c:
+        raise ValueError("coarse restart is not the nested coarse grid")
+    c = d[:, :2 + nsol].reshape(nj_c, ni_c, 2 + nsol).copy()
+    if model == "sst":
+        c[..., -1] = np.log(c[..., -1])
+    xc, yc = c[0, :, 0], c[:, 0, 1]
+    xf = np.loadtxt(os.path.join(os.path.dirname(__file__), "..", "data/tmr_flatplate/grid_545x385_x.txt"))
+    yf = np.loadtxt(os.path.join(os.path.dirname(__file__), "..", "data/tmr_flatplate/grid_545x385_y.txt"))
+    if (ni_f, nj_f) != (len(xf), len(yf)) or abs(xf[::2] - xc).max() > 1e-9 or abs(yf[::2] - yc).max() > 1e-12:
+        raise ValueError("grids are not nested")
+    def weights(fine, coarse):
+        k = np.clip(np.searchsorted(coarse, fine, side="right") - 1, 0, len(coarse) - 2)
+        return k, (fine - coarse[k]) / (coarse[k + 1] - coarse[k])
+    ki, wi = weights(xf, xc)
+    kj, wj = weights(yf, yc)
+    a = c[kj][:, ki] * (1 - wj)[:, None, None] * (1 - wi)[None, :, None] \
+        + c[kj][:, ki + 1] * (1 - wj)[:, None, None] * wi[None, :, None] \
+        + c[kj + 1][:, ki] * wj[:, None, None] * (1 - wi)[None, :, None] \
+        + c[kj + 1][:, ki + 1] * wj[:, None, None] * wi[None, :, None]
+    a[..., 0], a[..., 1] = xf[None, :], yf[:, None]
+    if model == "sst":
+        a[..., -1] = np.exp(a[..., -1])
+    a = a.reshape(ni_f * nj_f, 2 + nsol)
+    h = hdr.copy()
+    h[1], h[2] = 2 + nsol, ni_f * nj_f
+    with open(out, "wb") as f:
+        f.write(h.astype("<i4").tobytes())
+        for n in keep:
+            f.write(n.encode().ljust(33, b"\0"))
+        f.write(np.ascontiguousarray(a, dtype="<f8").tobytes())
+
+
 def read_csv(path):
     with open(path) as f:
         rows = list(csv.reader(f))
@@ -166,6 +220,8 @@ def main():
     ap.add_argument("--cfl", type=float, default=None)
     ap.add_argument("--su2", default=os.environ.get("SU2_ENV", "/home/user/su2/env_su2"))
     ap.add_argument("--rundir", default=None)
+    ap.add_argument("--init-from", default=None,
+                    help="run directory of the converged next-coarser nested grid: start from its interpolated solution")
     ap.add_argument("--meshdir", default="runs/su2_tmr/meshes")
     ap.add_argument("--out", default="reports/turbmom_ops/solver_audit/su2_tmr_runs")
     a = ap.parse_args()
@@ -181,7 +237,7 @@ def main():
     statef = os.path.join(rundir, "state.json")
     st = json.load(open(statef)) if os.path.exists(statef) else {
         "iter": 0, "wall": 0.0, "track": [], "rho0": None, "converged": None, "chunk": a.chunk, "cfl": cfl,
-        "np": a.np}
+        "np": a.np, "init_from": None}
     if st["chunk"] != a.chunk or st["cfl"] != cfl:
         sys.exit(f"state.json was made with chunk {st['chunk']} cfl {st['cfl']}; refusing to mix")
     if st["iter"]:
@@ -191,6 +247,14 @@ def main():
     env = dict(os.environ, OMP_NUM_THREADS="1")
     while st["converged"] is None:
         rin = f"restart_{st['iter']}.dat" if st["iter"] else None
+        if rin is None and a.init_from:
+            cst = json.load(open(os.path.join(a.init_from, "state.json")))
+            if not (cst["converged"] or "").startswith("V2") or a.grid != 545:
+                sys.exit("--init-from needs a converged 273x193 run and --grid 545")
+            write_init_from_coarse(os.path.join(a.init_from, f"restart_{cst['iter']}.dat"), DIMS[a.grid], a.model,
+                                   os.path.join(rundir, "init.dat"))
+            rin, st["init_from"] = "init.dat", f"{os.path.basename(os.path.abspath(a.init_from))} at iteration {cst['iter']}"
+            st["rho0"] = cst["rho0"]   # V2a measured against the peak of the uniform-start coarse run
         cfg = os.path.join(rundir, "run.cfg")
         open(cfg, "w").write(config(a.model, mesh, a.chunk, cfl, rin))
         for f in ("history.csv", "surface_flow.csv", "restart.dat"):
@@ -245,10 +309,10 @@ def main():
     with open(os.path.join(out, f"{tag}.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["grid", "ni", "nj", "cells", "model", "iterations", "rms_rho_peak", "rms_rho_final",
-                    "orders_dropped", "cf_097", "cd", "wall_time_s", "mpi_ranks", "cfl", "converged"])
+                    "orders_dropped", "cf_097", "cd", "wall_time_s", "mpi_ranks", "cfl", "converged", "init"])
         w.writerow([a.grid, ni, nj, (ni - 1) * (nj - 1), a.model, last["iter"], f"{st['rho0']:.6f}",
                     f"{last['rms_rho']:.6f}", f"{st['rho0'] - last['rms_rho']:.3f}", f"{last['cf097']:.12e}",
-                    f"{last['cd']:.12e}", f"{st['wall']:.1f}", a.np, cfl, st["converged"]])
+                    f"{last['cd']:.12e}", f"{st['wall']:.1f}", a.np, cfl, st["converged"], st.get("init_from") or "uniform freestream"])
     with open(os.path.join(out, f"{tag}_track.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["iter", "rms_rho", "cf_097", "cd", "chunk_wall_s"])
