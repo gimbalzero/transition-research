@@ -12181,7 +12181,7 @@ puts both rows inside ±3%.
   standard closures, and §1's limits and reading are marked as superseded.
 
 
-## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judged SOUND WITH LIMITS (`judge/D81_derivation_rev4.md`); §7.1 amends it. §8: K2a SURVIVES to K2b, screen-grade (Couette rolls grow 10× faster than QCR's; also grows in the channel, where QCR decays; period 1.64 h, short of DNS). §9 froze K2b (nonlinear 2D-3C Couette and channel drag); judged UNSOUND (`judge/D81_derivation_rev5.md`: a Newton-like march can return to the unstable 1D root); §9.1 revises it with a capped march validated on rotating plane Couette (Rayleigh–Bénard onset to 0.02%); judged UNSOUND narrowly (`judge/D81_derivation_rev6.md`: three decision forks); §9.2 closes them; judged SOUND WITH LIMITS (`judge/D81_derivation_rev7.md`); §9.3 adopts its reading, names the dimensional reductions as assumptions and sets up the resumable run; §9.4 defers the frozen run before launch (measured cost about 33 h per march; tiny-grid test diverged or wandered) and writes down sketch S1. §9.5 stops S1; the 3D solver supersedes it. §10 replaces K2b by K2c, time-accurate in boxes of many periods on the 3D solver (2D-3C, nx = 1); judged UNSOUND narrowly (`judge/D81_derivation_rev8.md`); §10.1 applies its fixes, adds a committed pre-check, and fixes a solver defect it found (explicit x–z diffusion of k and ω unstable in the channel; option hz_imp); judged UNSOUND narrowly (`judge/D81_derivation_rev9.md`); §10.2 stops after two failed freezes, names the cause (a decision procedure grown by patches) and replaces it with one complete procedure; judge pass owed.
+## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judged SOUND WITH LIMITS (`judge/D81_derivation_rev4.md`); §7.1 amends it. §8: K2a SURVIVES to K2b, screen-grade (Couette rolls grow 10× faster than QCR's; also grows in the channel, where QCR decays; period 1.64 h, short of DNS). §9 froze K2b (nonlinear 2D-3C Couette and channel drag); judged UNSOUND (`judge/D81_derivation_rev5.md`: a Newton-like march can return to the unstable 1D root); §9.1 revises it with a capped march validated on rotating plane Couette (Rayleigh–Bénard onset to 0.02%); judged UNSOUND narrowly (`judge/D81_derivation_rev6.md`: three decision forks); §9.2 closes them; judged SOUND WITH LIMITS (`judge/D81_derivation_rev7.md`); §9.3 adopts its reading, names the dimensional reductions as assumptions and sets up the resumable run; §9.4 defers the frozen run before launch (measured cost about 33 h per march; tiny-grid test diverged or wandered) and writes down sketch S1. §9.5 stops S1; the 3D solver supersedes it. §10 replaces K2b by K2c, time-accurate in boxes of many periods on the 3D solver (2D-3C, nx = 1); judged UNSOUND narrowly (`judge/D81_derivation_rev8.md`); §10.1 applies its fixes, adds a committed pre-check, and fixes a solver defect it found (explicit x–z diffusion of k and ω unstable in the channel; option hz_imp); judged UNSOUND narrowly (`judge/D81_derivation_rev9.md`); §10.2 stops after two failed freezes, names the cause (a decision procedure grown by patches) and replaces it with one complete procedure; judged UNSOUND narrowly (`judge/D81_derivation_rev10.md`, four text fixes); §10.3 applies them (owner chose one more judge pass); judge pass owed.
 
 ### §0. Idea, exact inputs, the one link, and kill test K1 (committed before evaluation)
 
@@ -13469,3 +13469,50 @@ here, on the row, never on a single run.
   - law evidence.
 
 **SEEN at this commit.** §10.1's list, and P5 of the pre-check. Still no nonlinear state on the flow3d solver.
+
+#### §10.3 Amendment of §10.2 (2026-12-17; judge DERIVATION report 11, UNSOUND narrowly, `judge/D81_derivation_rev10.md`, four fixes). The owner chose one more judge pass after these fixes, and a stop with a report to the owner if it fails. §10.2 stands except where this section changes it.
+
+**Fix 1: rule 3 uses the declared error budget.**
+- §10.2 row rule 3 is replaced. If an agreement test fails, the row is FAIL only when every one of J0, Jh, Jb and Jg
+  lies outside the band on the same side by more than 2·SE of that job plus E_t. E_t is the row's
+  |x(J0) − x(Jh)|, applied to every job.
+- Otherwise the row is NO VERDICT.
+- Reason: J0, Jb and Jg carry the dt₀ time error. A FAIL margin smaller than U would let a less converged row give a
+  stronger verdict than a converged one (rev10 example).
+
+**Fix 2: the complete list of what makes a job bad.** Any one of:
+1. a non-finite value of any field;
+2. any exception raised by the solver or the script inside the job (MemoryError, LinAlgError, ValueError,
+   FloatingPointError or any other), with its message;
+3. the ν_imp controller's VOID: max ν_t / ν_imp > 1.2 at a check;
+4. any positivity clip of k or ω at any step inside W (the solver's clip counters increase inside W);
+5. channel only: the time mean over W of the mean wall shear is off 1 by more than 0.1%;
+6. SE above its bound after the extension.
+
+A clip before W is reported, not bad.
+
+**Fix 3: the start value of ν_imp.** 1.5 max ν_t of the base. §10's "3 max ν_t, held fixed" is withdrawn. After the
+start, ν_imp changes only through `k2c.NuImpController`.
+
+**Fix 4: the assumptions of U, stated; the word "bounded" withdrawn.**
+- U = 2·SE(Jh) + E_t contains no grid error. R1 against R2 enters only through the grid test's tol, which allows
+  differences of about 2%.
+- 2·SE rests on 4 batches, so 3 degrees of freedom. If the batches are independent it covers about 86%. Their
+  independence at batch length 50 (or 100) is assumed, not shown.
+- E_t is an estimate. It assumes a first-order time error and that J0 and Jh reach the same state. It is a difference
+  of two noisy averages and can be small by chance. If J0 and Jh reach different states, E_t measures a state
+  difference, not a time error.
+- §10.2's "bounded by a first-order estimate" is replaced by "estimated by a first-order difference; assumed, not
+  shown".
+
+**Lesser points (rev10 finding 5).**
+- Agreement of (p, q) means |x_p − x_q| ≤ tol(p, q).
+- The time mean over W uses every step in W with equal weight (dt is constant within a job).
+- The STEADY test is made at whole time units (the same instants as the ν_imp checks).
+- The seed's scale factor is taken per grid, from max |v| on that grid's dealiased grid. It differs slightly between
+  R1 and R2; this is disclosed.
+
+**What K2c may not claim** (added to §10.2's list):
+- that the time error is bounded;
+- that grid error is included in U;
+- calibrated 95% coverage of 2·SE.
