@@ -20,7 +20,10 @@ Discretisation
       u = i (kx Dv - kz eta) / k^2,   w = i (kz Dv + kx eta) / k^2.
   Mean modes (kx, kz) = (0, 0): dU/dt = <H1> + Px + nu U'',  dW/dt = <H3> + nu W'', with U(+-1) = +-Uw (Couette) or
   0 (channel) and Px = -dP/dx the prescribed mean pressure gradient (default 2 nu for the channel, so that the
-  laminar profile is U = 1 - y^2; 0 for Couette).
+  laminar profile is U = 1 - y^2; 0 for Couette). Option Params.drive = "shear" (Couette): the walls are driven by a
+  fixed mean shear stress instead, nu dU/dy(+-1) = tau_w, and the wall speeds U(+-1) are free (a massless plate under
+  a constant force; the Couette analogue of the channel's fixed pressure gradient). The mean wall shear is then
+  tau_w at every sub-step and the time-mean wall speed is the measured quantity.
 * The v equation is solved by the influence-matrix (Green's function) method: per mode and per sub-step,
   phi = phi_p + c+ phi_+ + c- phi_-, v = v_p + c+ v_+ + c- v_-, where phi_p (phi_+-) solve the implicit Helmholtz
   problem with phi = 0 (phi = 1 at one wall) and v_p (v_+-) the Poisson problem (D^2 - k^2) v = phi, v(+-1) = 0;
@@ -207,6 +210,9 @@ class Params:
     Uw: float = 1.0
     Px: float | None = None      # -dP/dx; None -> 2 nu (channel), 0 (couette)
     Om: float = 0.0              # spanwise frame rotation rate (Coriolis -2 Om e_z x u)
+    drive: str = "speed"         # Couette only: "speed" (U(+-1) = +-Uw, default) or "shear" (walls driven by a fixed
+                                 # mean shear stress tau_w = nu_mol dU/dy at both walls; the wall speed is free)
+    tau_w: float = 1.0           # imposed mean wall shear stress of drive = "shear"
 
 
 @dataclass
@@ -266,6 +272,9 @@ class Solver:
         self.Px = (2.0 * self.nu if p.flow == "channel" else 0.0) if p.Px is None else float(p.Px)
         if p.flow not in ("channel", "couette"):
             raise ValueError("flow must be 'channel' or 'couette'")
+        if p.drive not in ("speed", "shear") or (p.drive == "shear" and p.flow != "couette"):
+            raise ValueError("drive must be 'speed', or 'shear' with flow 'couette'")
+        self.shear = p.drive == "shear"
         self.Ubc = (p.Uw, -p.Uw) if p.flow == "couette" else (0.0, 0.0)   # (y = +1, y = -1)
         N = p.ny - 1
         self.N = N
@@ -407,6 +416,8 @@ class Solver:
 
     def laminar_U(self):
         y = self.y
+        if self.shear:
+            return self.p.tau_w / getattr(self, "nu_mol", self.nu) * y
         if self.p.flow == "couette":
             return self.p.Uw * y + 0.5 * self.Px / self.nu * (1 - y**2)
         return 0.5 * self.Px / self.nu * (1 - y**2)
@@ -502,6 +513,20 @@ class Solver:
         Hm = h["Hinv"][:, 0, 0]
         U = np.empty_like(s.U); W = np.empty_like(s.W)
         for X, Xn, Fm, bc in ((s.U, U, F1, self.Ubc), (s.W, W, F3, (0.0, 0.0))):
+            if self.shear and X is s.U:
+                # shear-driven Couette walls: nu_mol dU/dy = tau_w at y = +-1 (the stress model vanishes at the wall,
+                # k = 0), interior rows as for the Dirichlet case; dense solve, factor kept per sub-step
+                if "neu" not in h:
+                    M = np.eye(self.N + 1) - b * self.D2
+                    M[0], M[-1] = self.D1[0], self.D1[-1]
+                    h["neu"] = np.linalg.inv(M)
+                g = self.p.tau_w / getattr(self, "nu_mol", self.nu)
+                rhs = np.empty(self.N + 1)
+                rhs[1:-1] = X[1:-1] + a * (self.D2[1:-1] @ X) + Fm
+                rhs[0] = rhs[-1] = g
+                Xn[:] = h["neu"] @ rhs
+                self.Ubc = (float(Xn[0]), float(Xn[-1]))
+                continue
             R = X[1:-1] + a * (self.D2[1:-1] @ X) + Fm + b * (self.Bc0 * bc[0] + self.BcN * bc[1])
             Xn[1:-1] = self.Q @ (Hm * (self.Qi @ R))
             Xn[0], Xn[-1] = bc

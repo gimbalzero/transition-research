@@ -227,6 +227,8 @@ class Solver(F.Solver):
     def laminar_U(self):
         nu = self.nu_mol
         y = self.y
+        if self.shear:
+            return self.p.tau_w / nu * y
         if self.p.flow == "couette":
             return self.p.Uw * y + 0.5 * self.Px / nu * (1 - y**2)
         return 0.5 * self.Px / nu * (1 - y**2)

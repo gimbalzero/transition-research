@@ -1,0 +1,12 @@
+Check of the shear-driven Couette option (flow3d Params.drive = 'shear').
+S1 laminar, Re 2, tau_w 1, N 32, exact two-mode transient
+   t = 1: max rel error dt 1e-3 9.269e-09, dt 2e-3 3.705e-08, ratio 3.997
+   t = 40 (dt 0.05): wall speeds 1.999999999998 / -2.000000000002 (exact +-2), max rel error 1.1e-12
+S1: PASS
+S2 turbulent 1D, model C0, Couette Re_tau 509.5, shear-driven, dt 0.05
+   N 160: wall speed 18.80606839 vs secant 18.80606839: rel -1.78e-10; U(+1) + U(-1) +1.5e-09; max over steps |tau_w - 1| 9.2e-13; final change 5.4e-12; steps 2428; clips 0 / 0
+   N 192: wall speed 18.80587014 vs secant 18.80587014: rel +5.99e-11; U(+1) + U(-1) -1.9e-10; max over steps |tau_w - 1| 1.4e-12; final change 8.5e-12; steps 2426; clips 0 / 0
+S2: PASS
+S3 resume, rdt2, 3D 8 x 33 x 8, Couette Re_tau 180, shear-driven (max |U change| 2.14e+00; tau_w 0.999999999999999 / 1.000000000000018): bit-identical True: PASS
+Run time 10 s
+ALL PASS

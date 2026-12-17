@@ -1167,6 +1167,22 @@
    "difference": "RDT t^2 series as constitutive relation with t fixed by the host's nu_t, hosted in the pi-closure; nearest work not excluded",
    "report": "reports/turbmom_ops/prior_art_reports/baumert_premises_before.md",
    "second_check": null
+  },
+  {
+   "item": "D81-URANS",
+   "kind": "idea",
+   "title": "Time-accurate (URANS) D81 rolls in Couette and channel in a multi-period spanwise box, shear-driven Couette walls",
+   "stage": "before",
+   "date": "2026-12-17",
+   "commit": "e1da4a0",
+   "rating": "N2",
+   "confidence": "medium",
+   "depth": "shallow",
+   "read_in_full": 1,
+   "nearest": "Spalart, Garbaruk & Strelets 2014 (steady 2D-3C RANS Couette rolls, QCR only); Kenjeres & Hanjalic 1999 (T-RANS resolving convective rolls); Rawat et al. 2015 (over-damped LES Couette large-scale motions)",
+   "difference": "no time-accurate RANS of Couette/channel rolls with an RDT-derived nonlinear stress, nor a smooth-channel roll test, was found; fixed-stress drive is a reparametrisation (N1)",
+   "report": "reports/turbmom_ops/prior_art_reports/d81_urans_before.md",
+   "second_check": null
   }
  ],
  "owed": [
