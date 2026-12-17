@@ -1,0 +1,5 @@
+Check of src/turbmom/rolls_steady.py (infrastructure).
+1. manufactured steady state (rdt2, ny 49, nz 12): PTC steps 17; max |Q - q*| / scale = 1.4e-12; PASS
+2. laminar Couette, finite roll seed: PTC steps 8; max(|U - y|, |psi|) = 3.5e-18; PASS
+3. couette_fixed_tau, laminar: U_w = 2.000000000 (exact 2), secant steps 3; PASS
+STEADY CHECK: PASS
