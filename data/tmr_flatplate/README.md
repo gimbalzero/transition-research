@@ -29,3 +29,25 @@ Files
   tensor-product property. The grids are nested (every other point of the next finer grid).
 
 Conversions: none (values copied verbatim).
+
+## Added 2026-12-17 (SU2 reference-code verification, `reports/turbmom_ops/solver_audit/su2_tmr_flatplate.md`)
+
+Downloaded 2026-12-17 from the TMR mirror https://tmbwg.github.io/turbmodels/ (GitHub repository TMBWG/turbmodels,
+which TMR moved to in Feb 2026) and from the NASA grid archive named above. Copied verbatim; no conversions.
+- `cf_convergence_sstv.dat`, `drag_convergence_sstv.dat`: C_f(x = 0.970084071) and C_D vs grid, CFL3D and FUN3D,
+  SST-Vm (page `flatplate_sst.html`, files `FlatPlate/SST/*.dat`). Finest (545x385): C_f CFL3D 0.269085355e-2,
+  FUN3D 0.269054633e-2; C_D CFL3D 0.285332397e-2, FUN3D 0.2844174e-2. SST-Vm freestream (same page):
+  k = 9e-9 a_inf^2, omega = 1e-6 rho_inf a_inf^2 / mu_inf (Tu = 0.039 %, mu_t/mu = 0.009).
+- `cf_plate.dat` (SA) and `cf_plate_sstv.dat` (SST-Vm): C_f(x) on the plate from CFL3D and FUN3D on the 545x385 grid
+  (`FlatPlate/SA/cf_plate.dat`, `FlatPlate/SST/cf_plate_sstv.dat`).
+- `grid_545x385_{x,y}.txt`: the 1-D coordinate lines of `flatplate_clust2.p2dfmt` (545x385, from
+  `flatplategrids-grids.zip`), extracted with `extract_grid.py` as above. The full PLOT3D grids stay in the gitignored
+  `data/sources/tmr_flatplate/` (SHA-256 of the five `.p2dfmt` files is in the audit report).
+- Boundary conditions, from the TMR sketch `plateBCpic.jpg` and the neutral map files `flatplate_clust2_*.nmf` in the
+  same archive: symmetry on y = 0 for -0.33333 <= x < 0 (i = 1..97 on the 545 grid), adiabatic no-slip wall for
+  0 <= x <= 2 (449 points), inflow Pt/Pref = 1.02828 and Tt/Tref = 1.008, outflow p/pref = 1, farfield Riemann on
+  y = 1; T_ref = 540 R.
+
+Terms of use found: the TMBWG/turbmodels repository is released under CC0 1.0 (its `LICENSE` file); the TMR content is
+a work of the US Government (NASA Langley) and the site asks to be cited as the source. Cite as above (Rumsey et al.,
+NASA Turbulence Modeling Resource), with the mirror URL.
