@@ -12181,7 +12181,7 @@ puts both rows inside ±3%.
   standard closures, and §1's limits and reading are marked as superseded.
 
 
-## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-freezes it with all nine fixes; judge pass owed before code is written.
+## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 freezes K2a against committed validated code (`src/turbmom/rolls.py`, 56770fe), screen-grade by owner decision; judge pass owed before it runs.
 
 ### §0. Idea, exact inputs, the one link, and kill test K1 (committed before evaluation)
 
@@ -12557,3 +12557,93 @@ finds the following:
 So the Baumert numbers do not meet the ruling's conditions 2 and 3. They stay chosen. D81 can be at most a
 screen-grade test of the roll mechanism on this host. Any claim beyond that needs a host whose numbers meet the
 goal.
+
+### §6. K2a frozen against committed, validated code (screen-grade by owner decision; judge pass owed before it runs)
+
+**Owner decision (2026-12-17).** Build the roll solver, check it, and run the roll test on the current host as a
+screen. The K2a outcome is therefore screen-grade. It is not evidence for a law and never reaches the scoreboard
+(fact 64: the host's numbers are chosen).
+
+**Infrastructure (committed at 56770fe, no rule in it).**
+- `src/turbmom/rolls.py` holds the equations, discretisation, wall rows, stress models, finite-difference
+  linearisation, Schur reduction and Newton base. Its docstring is the specification.
+- `validation/turbmom_rolls_operator_check.py` and its `.log`, PASS:
+  1. Laminar Couette streamwise-invariant spectrum, at three βh on both test grids. G2 error ≤ 4.3·10⁻⁴; the error
+     ratio between grids is 4.02 (second order). This also checks the 2/nz projection.
+  2. The Newton base reproduces exact Poiseuille flow to 10⁻¹⁶.
+  3. On a synthetic nonlinear stress relation, coloured and uncoloured Jacobians are identical, and halving the step
+     changes L by 6.6·10⁻⁹ of max|L|.
+- Base probe (reading; only drag and bulk velocity were printed, no roll quantity). On G1 and G2, Couette Re_τ 500
+  and channel Re_τ 2000:
+  - Newton converges in 3 iterations to a relative update below 10⁻¹⁰;
+  - the bulk velocity matches komega within 0.04% (channel) and to the printed digits (Couette);
+  - G1 and G2 agree within 0.3%;
+  - one scan point costs about 15 s on G2.
+
+**Script (to be written after the judge pass, and calling only the functions named here):**
+`validation/turbmom_d81_k2a.py`.
+
+| item | frozen as |
+|---|---|
+| host closure | `komega.W06 = dict(a=0.5, b=1/π², bs=1/π², s=1, ss=1, sd=0)`; `Problem(closure=dict(a=0.5, b=1/π², bs=1/π², s=1, ss=1))` |
+| models | `b_model`: `'boussinesq'` (C0), `'qcr'` with c = 0.3 (C1), `'rdt2'` (D81) |
+| flows | Couette Re_τ 500 (walls held at U = 0 and 2U_c with U_c from komega; G = 0); channel Re_τ 2000 (G = 1/Re_τ, walls at rest) |
+| grids | G1 = `half_grid(Re_τ, 150, 0.2)`, G2 = `half_grid(Re_τ, 300, 0.1)`, mirrored by `full_gap`; escalation G3 = `half_grid(Re_τ, 600, 0.05)`; nz = 8 |
+| base | `komega.solve(geometry, Re_τ, model="2006", yp=half grid)`, mirrored (Couette: U(2h − y) = 2U_c − U(y)), then `newton_base` with the C0 model. The 1D base is the same for all three models (§3, judge-verified); the C0 base is used for all three. Newton failure → **VOID** |
+| base checks | bulk velocity within 1% of komega on each grid; G1 and G2 within 2%; otherwise **VOID** |
+| operator | `Problem.eigs(q0, β⁺)` with β⁺ = (βh)/Re_τ. The step is `Problem._step` (relative per node; k uniform, exact by quadraticity). No eigenvalues are discarded: the Schur reduction leaves exactly the dynamic unknowns, all finite |
+| step check | at each model's refined peak, on each grid: max\|L(ε) − L(ε/2)\| / max\|L(ε)\| < 10⁻⁶ (the synthetic check gives 6.6·10⁻⁹; central-difference truncation is O(ε²) ≈ 10⁻¹²). Failure → **VOID** |
+| units | λ from the code is in wall units; g = Re_τ · max Re λ, in u_τ/h; βh = Re_τ β⁺ |
+| scan | 40 log-spaced βh in [0.3, 30]; around the scan maximum (bracket: its two neighbours), golden-section search in log β, 15 iterations; g and β_p at the refined peak |
+| roll share | `Problem.roll_share` of the leading eigenvector at the refined peak |
+
+**Classification per model and flow** (thresholds in u_τ/h; the 10⁻³ level and the share level are chosen).
+- **GROWS:** all of the following.
+  - g > 10⁻³ on both grids.
+  - g_G1 and g_G2 agree within 2% of g_G2.
+  - β_p h lies in [0.4, 25].
+  - The roll share is ≥ 10⁻³ on both grids.
+
+  A growing mode with a smaller roll share is **GROWS-NO-ROLL**. It is reported, and it counts as not growing rolls.
+- **DECAYS:** g ≤ 10⁻³ on both grids, and |g_G1 − g_G2| ≤ max(0.02 |g_G2|, 10⁻³). A peak at a scan end is allowed
+  for decay.
+- **UNRESOLVED:** anything else. One escalation is allowed: G3 against G2 under the same rules. If still
+  UNRESOLVED, it stays UNRESOLVED.
+- **Period:** β_p h is frozen into K2b only if G1 and G2 agree on it within 2%. If they don't, the period of a
+  GROWS case is "unresolved", and K2b's freeze must settle it before K2b runs.
+
+**Decision rule, Couette Re_τ 500.** As §4, with these classes.
+1. C0 is not DECAYS → STOP; nothing is read.
+2. C1 GROWS, and D81 DECAYS or GROWS-NO-ROLL → **KILL** (screen-grade). The limit is recorded: subcritical rolls are
+   not excluded.
+3. C1 GROWS and D81 GROWS → **SURVIVES** to K2b.
+4. C1 GROWS and D81 UNRESOLVED → no verdict.
+5. C1 is not GROWS → **UNINFORMATIVE** on the comparison. D81's own class is reported.
+
+In cases 4 and 5 the seeded nonlinear kill is a K2b freeze item, judged before K2b runs (judge report 3, fix 7). That
+covers the amplitude, the period for C1 when C1 has no β_p, and what "sustains" means.
+
+**Channel Re_τ 2000.** Classified and reported; no criterion.
+
+**Readings (no criterion):**
+- λ_z/h at the Couette peak;
+- the base points with (15/4)(dU/dy)/ω > 2.010;
+- the roll share of every class.
+
+**Assumptions added (fix 8):**
+- A7: production P = −R:A with each model's full R (chosen).
+- A8: ω source α(ω/k)P with the same P (chosen).
+- A9: no realizability limiter (chosen). This conflicts with requirements R6 wherever (15/4)(dU/dy)/ω > 2.010.
+  There the relation can give a negative normal stress. The map is reported, and a screen-grade outcome is no
+  claim of R6 compliance.
+- A10: the host's eddy-pair premises (fact 64) are open to question and expected to fail in places:
+  - ζ = 1 is a geometric interpretation;
+  - α = ½ rests on Tennekes' hypothesis;
+  - β = β* rests on decay as t⁻¹, which measured exponents contradict;
+  - σ = σ* = 1 assumes equal particle diffusivities;
+  - ν_t uses the 1-D Einstein form.
+
+**SEEN, corrected.**
+- The G1 and G2 base states are new solutions, not D80's n 600 states. Only their drag and bulk velocity have been
+  printed.
+- No eigenvalue of any turbulent base has been computed: the timing run used the synthetic `'test'` model.

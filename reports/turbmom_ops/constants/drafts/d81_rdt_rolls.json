@@ -1,6 +1,6 @@
 {
  "label": "D81 RDT second-order stress relation on the pi-only k-omega closure (DRAFT, paper only)",
- "note": "Draft registry for D81 (judge/D81_derivation_rev1.md fix 9). In constants/drafts/ because the rule has no scorecard path. Counts: exact 4 (the RDT coefficients c0, a1, a2, a3). Chosen 10: the link A4, the truncation A5, the Baumert numbers alpha, beta, beta*, sigma, sigma* (from a stated model, not computed by our code, so not 'derived' under the 2026-12-16 ruling), sigma_d = 0, the wall rule, the K2a selection rule; plus the unnumbered structural assumptions A1-A3 (isotropic initial state, rapid-only dynamics, local homogeneity). Fitted 0 in the candidate. The control C1 carries one fitted number (c_cr1 = 0.3) and is a reference, not the candidate. Nothing is labelled derived. 'No fitted number' may not be claimed in the sense of goal.md while the Baumert numbers are chosen; 'no number set from data' may.",
+ "note": "Draft registry for D81 (judge/D81_derivation_rev1.md fix 9). In constants/drafts/ because the rule has no scorecard path. Counts: exact 4 (the RDT coefficients c0, a1, a2, a3). Chosen 15: the link A4, the truncation A5, the Baumert numbers alpha, beta, beta*, sigma, sigma* (from a stated model, not computed by our code, so not 'derived' under the 2026-12-16 ruling), sigma_d = 0, the wall rule, the K2a selection rule, A7-A10 and the K2a thresholds; plus the unnumbered structural assumptions A1-A3 (isotropic initial state, rapid-only dynamics, local homogeneity). Fitted 0 in the candidate. The control C1 carries one fitted number (c_cr1 = 0.3) and is a reference, not the candidate. Nothing is labelled derived. 'No fitted number' may not be claimed in the sense of goal.md while the Baumert numbers are chosen; 'no number set from data' may. The RDT coefficients are exact limit values of linear RDT given A1-A3. The Baumert numbers were checked under the published-theory ruling (prior_art_reports/baumert_premises_before.md): conditions 2 and 3 are not met, so they stay chosen.",
  "entries": [
   {
    "name": "c0 (first-order RDT coefficient on S)",
@@ -85,6 +85,36 @@
    "value": null,
    "class": "chosen",
    "source": "D81 sec. 4"
+  },
+  {
+   "name": "production P = -R:A with the model's full R (A7)",
+   "value": null,
+   "class": "chosen",
+   "source": "D81 sec. 4, 6"
+  },
+  {
+   "name": "omega source alpha (omega/k) P with the full P (A8)",
+   "value": null,
+   "class": "chosen",
+   "source": "D81 sec. 4, 6"
+  },
+  {
+   "name": "no realizability limiter on b (A9)",
+   "value": null,
+   "class": "chosen",
+   "source": "D81 sec. 4, 6; conflicts with requirements R6 where (15/4)(dU/dy)/omega > 2.010"
+  },
+  {
+   "name": "host eddy-pair premises: zeta = 1, Tennekes, decay t^-1, equal diffusivities, 1-D Einstein form (A10)",
+   "value": null,
+   "class": "chosen",
+   "source": "backlog fact 64; prior_art_reports/baumert_premises_before.md (the check under the published-theory ruling: conditions 2 and 3 not met)"
+  },
+  {
+   "name": "K2a growth threshold 1e-3 u_tau/h and roll-share level 1e-3",
+   "value": 0.001,
+   "class": "chosen",
+   "source": "D81 sec. 6"
   }
  ]
 }
