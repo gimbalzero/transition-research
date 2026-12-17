@@ -13544,3 +13544,10 @@ the driver saves does not change what it computes: the resume check (`validation
 adds run C, wall-clock saves at every unit and an interruption at one of them, and is bit-identical to the
 uninterrupted run. The run continues from the existing checkpoints at this commit; rule, procedure, jobs, grids,
 seeds and decision script are unchanged.
+
+**D81 §10.4 run note 2 (2026-12-17 23:50 UTC; disclosed deviation, owner decision).** Job channel_D81_R2_a_h (Jh of
+the channel row) was stopped at t 182 of 300 on the owner's decision, to give its core to the Couette row. It could
+not change any outcome: the channel row was already NO VERDICT by rule 1, since jobs Jg (R1_a, 1170 clips), J0
+(R2_a, 32586) and Jb (R2_b, 32069) are all bad (positivity clip of k inside W). Its result file records the stop as
+its `bad` reason, so the frozen decision script reads the row exactly as it would have (rule 1); the checkpoint is
+kept, so the job can be finished later from t 182. Nothing else changed.
