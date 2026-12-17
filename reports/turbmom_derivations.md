@@ -12181,7 +12181,7 @@ puts both rows inside ±3%.
   standard closures, and §1's limits and reading are marked as superseded.
 
 
-## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judged SOUND WITH LIMITS (`judge/D81_derivation_rev4.md`); §7.1 amends it. §8: K2a SURVIVES to K2b, screen-grade (Couette rolls grow 10× faster than QCR's; also grows in the channel, where QCR decays; period 1.64 h, short of DNS).
+## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judged SOUND WITH LIMITS (`judge/D81_derivation_rev4.md`); §7.1 amends it. §8: K2a SURVIVES to K2b, screen-grade (Couette rolls grow 10× faster than QCR's; also grows in the channel, where QCR decays; period 1.64 h, short of DNS). §9 freezes K2b (nonlinear 2D-3C Couette and channel drag; judge pass owed).
 
 ### §0. Idea, exact inputs, the one link, and kill test K1 (committed before evaluation)
 
@@ -12838,8 +12838,10 @@ move the channel.
 - Couette composite drag error 0 ± 3%: the ladder band; the grid error is below 2% of the value by the
   convergence rule.
 - Channel change Δ = e_2D − e_1D = 0 ± 1 point.
-- DNS spread: the Couette U_c⁺ of the two Re_τ ≈ 1000 rows (Pirozzoli 986 and Hoyas & Oberlack 1000) differ by
-  0.9% in Cf after the Re adjustment. That is a reading only; the bands above are not widened for it.
+- DNS spread (reading only; the bands above are not widened for it). The two Couette rows near Re_τ 1000 are
+  Pirozzoli 989.4, U_c⁺ 21.554, and Hoyas & Oberlack 1033.1, U_c⁺ 21.749. Their U_c⁺ differ by 0.195. The
+  log-law Re adjustment, (1/0.4)·ln(1033.1/989.4) = 0.108, removes part of that. The rest, 0.087, is about 0.8% in
+  Cf. The κ = 0.4 here is used only for this reading.
 - Coordinator's expectation, stated before the run so it can be checked: the channel Δ will exceed +1 point,
   because K2a's channel growth rate is the larger one (1.25 against 0.92). This expectation is not part of the
   rule.
