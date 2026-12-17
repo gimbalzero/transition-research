@@ -1,0 +1,2 @@
+grid,ni,nj,cells,model,iterations,rms_rho_peak,rms_rho_final,orders_dropped,cf_097,cd,wall_time_s,mpi_ranks,cfl,converged
+137,137,97,13056,sst,2000,-2.609671,-13.676335,11.067,2.672606653806e-03,2.812199563824e-03,82.8,4,1000.0,V2a: rms[Rho] down 10 orders
