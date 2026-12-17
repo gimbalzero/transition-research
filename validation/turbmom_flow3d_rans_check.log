@@ -1,0 +1,39 @@
+Stage-2 check of src/turbmom/flow3d_rans.py (k-omega stress-model host of the 3D solver; flow3d stage 1).
+Host constants = CLOS of turbmom_rolls_base_check (alpha 1/2, beta = beta* = 1/pi^2, sigma = sigma* = 1): True
+R1 1D steady states, model C0, dt 0.05, nu_imp = 1.2 max nu_t (initial state); start: komega G2 profile
+| flow | N | y1+ | U (Chebyshev) | U (komega G2) | rel diff | tau_w lower / upper | max|tau(y) - exact| | steady residual k / om | final change | steps | clips |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| channel 2000, U_b | 128 | 0.602 | 19.15209026 | 19.203689 | -2.6869e-03 | 1.0000000000 / -1.0000000000 | 7.2e-12 | 6.5e-12 / 5.6e-12 | 1.1e-11 | 4841 | 0 / 0 |
+| channel 2000, U_b | 192 | 0.268 | 19.15120592 | 19.203689 | -2.7330e-03 | 1.0000000000 / -1.0000000000 | 1.6e-11 | 3.9e-12 / 6.0e-12 | 1.3e-11 | 4857 | 0 / 0 |
+| couette 509.5, U_w (secant 15 it) | 160 | 0.098 | 18.80606839 | 18.857287 | -2.7161e-03 | 0.9999999999 / 1.0000000001 | 6.5e-05 | 2.3e-11 / 3.8e-12 | 8.9e-14 | 612 | 0 / 0 |
+| couette 509.5, U_w (secant 13 it) | 192 | 0.068 | 18.80587014 | 18.857287 | -2.7266e-03 | 0.9999999999 / 1.0000000002 | 2.8e-05 | 8.1e-10 / 2.6e-11 | 6.3e-11 | 2011 | 0 / 0 |
+   channel: N 128 vs 192: rel diff -4.62e-05
+   couette: N 160 vs 192: rel diff -1.05e-05
+   reading, komega grid trend (channel): G1 19.266429, G2 19.203689, G3 (600 cells, y1+ 0.05) 19.175530; ratio of differences 2.228, Richardson limit 19.152602; Chebyshev (largest N) vs limit -7.29e-05
+   reading, komega grid trend (couette): G1 18.914872, G2 18.857287, G3 (600 cells, y1+ 0.05) 18.830536; ratio of differences 2.153, Richardson limit 18.807328; Chebyshev (largest N) vs limit -7.75e-05
+R1 within 0.3% of komega G2, two N within 0.1%, steady (change < 1e-10), Couette mean tau_w = 1: PASS
+R2 channel 2000, N 128, nu_imp 0.145414 vs 0.290829 (final change 1.1e-11, 4.3e-12): rel max diff U 2.0e-12, k 4.2e-12, om 9.5e-13: PASS
+R3 manufactured 3D fields (48 x 65 x 48, dealiased grid 72 x 65 x 72, Lx 2 pi, Lz pi, Re 1000): max |code - sympy| / max |sympy| (k terms at all nodes; om terms at the dynamic rows 2..N-2)
+| model | velocity |fx | fy | fz | P | k_adv | k_diff | k_dest | k_rhs | om_adv | om_prod | om_dest | om_diff | om_rhs |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| boussinesq | 2e-15 | 6e-13 | 6e-14 | 6e-13 | 2e-14 | 4e-14 | 3e-13 | 4e-16 | 3e-13 | 1e-13 | 9e-14 | 4e-16 | 1e-10 | 2e-11 |
+| qcr | 2e-15 | 1e-10 | 2e-10 | 2e-10 | 2e-14 | 4e-14 | 3e-13 | 4e-16 | 3e-13 | 1e-13 | 9e-14 | 4e-16 | 1e-10 | 2e-11 |
+| rdt2 | 2e-15 | 6e-13 | 1e-12 | 6e-13 | 3e-14 | 4e-14 | 3e-13 | 4e-16 | 3e-13 | 1e-13 | 9e-14 | 4e-16 | 1e-10 | 2e-11 |
+   reading: om terms at the fixed rows 1, N-1 (never used; round-off amplified by 1/m, m = (1 - y^2)^2): 5e-09
+R3 every term to 1e-8 for all three models: PASS
+R4 2D-3C limit, couette Re_tau 500, N 160: base C0 U_w 18.758492 (tau_w 0.9999999999 / 1.0000000001), nz 4, power iteration (renormalised every 1.0), T 20
+   D81 beta h 3.8256: dt 0.005: g +0.9173639 (change over the last interval 1.9e-09; mean of the last 10 +0.9173639), clips 0 / 0
+   D81 beta h 3.8256: dt 0.01: g +0.9148671 (change over the last interval 6.3e-09; mean of the last 10 +0.9148671), clips 0 / 0
+   C1 beta h 2.6793: dt 0.005: g +0.0905479 (change over the last interval 2.2e-08; mean of the last 10 +0.0905479), clips 0 / 0
+   C1 beta h 2.6793: dt 0.01: g +0.0903073 (change over the last interval 2.2e-08; mean of the last 10 +0.0903073), clips 0 / 0
+   C0 beta h 3.8256: dt 0.01: g -2.1326271 (change over the last interval 6.5e-04; mean of the last 10 -2.1256261), clips 0 / 0
+   C0 beta h 2.6793: dt 0.01: g -1.1660447 (change over the last interval 2.9e-03; mean of the last 10 -1.1471095), clips 0 / 0
+   D81: g (dt 0.005) +0.9173639 vs K2a G2 +0.9194570: diff -0.0020931 (rel -2.276e-03); reading: dt 0.01 +0.9148671, first-order extrapolation dt -> 0 +0.9198607 (rel +4.391e-04): PASS
+   C1: g (dt 0.005) +0.0905479 vs K2a G2 +0.0909977: diff -0.0004498 (rel -4.943e-03); reading: dt 0.01 +0.0903073, first-order extrapolation dt -> 0 +0.0907885 (rel -2.299e-03): PASS
+   C0 decays: mean g over the last 10 at beta h 3.8256: -2.1256, at 2.6793: -1.1471: PASS
+R4 D81 within 2%, C1 within 0.01, C0 decays: PASS
+R5 resume, rdt2, channel Re_tau 180, 8 x 33 x 8 (4 steps, checkpoint, fresh solver, 6 steps vs 10 steps; max |k change| 7.58e-01, clips 0): bit-identical True: PASS
+Reading, cost of one step, rdt2, 16 x 97 x 32 (single thread): momentum RK3 0.21 seconds + k-om column step 0.27 seconds = 0.48 seconds
+Reading, cost of one step, rdt2, 32 x 129 x 64 (single thread): momentum RK3 1.15 seconds + k-om column step 2.01 seconds = 3.16 seconds
+Run time 98 s (parallel part 90 s on 4 processes)
+ALL PASS
