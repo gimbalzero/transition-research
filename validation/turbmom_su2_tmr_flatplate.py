@@ -53,11 +53,14 @@ def ref_by_grid(fname):
 
 
 def richardson(f1, f2, f3, r=2.0):
-    """f1 finest. Returns (order p, extrapolated value) or (None, None) for non-monotone convergence."""
+    """f1 finest. Returns (order p, extrapolated value); (None, None) for oscillatory convergence and (p, None) for
+    p <= 0 (increments growing with refinement: not in the asymptotic range, no extrapolation)."""
     e21, e32 = f2 - f1, f3 - f2
     if e21 == 0 or e32 == 0 or e21 * e32 < 0:
         return None, None
     p = math.log(e32 / e21) / math.log(r)
+    if p <= 0:
+        return p, None
     return p, f1 - e21 / (r ** p - 1.0)
 
 
@@ -116,7 +119,12 @@ def main():
                 v3 = v3 and ok_f and ok_x
                 print(f"V3 {q}: finest SU2 {s[0]:.8e} vs CFL3D {c[0]:.8e}: {fine:+.4f} % (limit 0.5) -> "
                       f"{'PASS' if ok_f else 'FAIL'}")
-                fmt = lambda p, x: "non-monotone, no extrapolation" if x is None else f"p = {p:.3f}, f_ext = {x:.8e}"
+                def fmt(p, x):
+                    if p is None:
+                        return "oscillatory, no extrapolation"
+                    if x is None:
+                        return f"p = {p:.3f} (increments grow under refinement), no extrapolation"
+                    return f"p = {p:.3f}, f_ext = {x:.8e}"
                 print(f"   Richardson (545, 273, 137): SU2 {fmt(ps, xs)}; CFL3D {fmt(pc, xc)}; FUN3D {fmt(pf, xf)}")
                 if xs is not None and xc is not None:
                     extra = f"; vs FUN3D extrapolated {pct(xs, xf):+.4f} %" if xf is not None else ""

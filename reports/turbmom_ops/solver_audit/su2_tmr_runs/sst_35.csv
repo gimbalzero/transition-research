@@ -1,2 +1,2 @@
-grid,ni,nj,cells,model,iterations,rms_rho_peak,rms_rho_final,orders_dropped,cf_097,cd,wall_time_s,mpi_ranks,cfl,converged
-35,35,25,816,sst,1000,-1.680469,-13.868006,12.188,2.677681085072e-03,2.790285809579e-03,4.0,4,1000.0,V2a: rms[Rho] down 10 orders
+grid,ni,nj,cells,model,iterations,rms_rho_peak,rms_rho_final,orders_dropped,cf_097,cd,wall_time_s,mpi_ranks,cfl,converged,init
+35,35,25,816,sst,1000,-1.680469,-13.868006,12.188,2.677681085072e-03,2.790285809579e-03,4.0,4,1000.0,V2a: rms[Rho] down 10 orders,uniform freestream
