@@ -12753,8 +12753,10 @@ All leading eigenvalues are real: Im λ is at round-off.
    Measured in the published fitted term's own control run, it does so ten times faster than QCR (g 0.92 against
    0.09 u_τ/h).
 2. **Its selected Couette period is short.** λ_z/h is 1.64, i.e. a roll pair about 0.8 of the gap wide; QCR gives
-   2.34. Couette DNS shows large-scale rolls with λ_z of about 4–5 half-gaps (Lee & Moser 2018; prior-art report).
-   So the linear period is not the DNS period, and K2b's frozen period differs from DNS by a factor of about 2.5–3.
+   2.34. Coleman, Garbaruk & Spalart (2014; prior-art report `couette_rolls_before.md`) report a DNS roll
+   spacing near π, with their best QCR agreement at L_z/h = 2 (h in their convention; not re-read here). So the
+   linear period is shorter than the DNS period by a factor of about 2, if the two h agree. That is a correction of a
+   figure first written from memory ("4–5 half-gaps") before this commit.
 3. **It also grows in the channel, strongly, at a short period** (λ_z ≈ 0.31 h, about 600 wall units at Re_τ
    2000), where QCR decays. Fully developed channel DNS has no steady rolls of that kind. This is the main warning
    sign: the relation may overdrive secondary flow wherever there is shear. If the channel rolls grow to a finite
