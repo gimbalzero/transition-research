@@ -12181,7 +12181,7 @@ puts both rows inside ±3%.
   standard closures, and §1's limits and reading are marked as superseded.
 
 
-## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judged SOUND WITH LIMITS (`judge/D81_derivation_rev4.md`); §7.1 amends it; K2a run follows.
+## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judged SOUND WITH LIMITS (`judge/D81_derivation_rev4.md`); §7.1 amends it. §8: K2a SURVIVES to K2b, screen-grade (Couette rolls grow 10× faster than QCR's; also grows in the channel, where QCR decays; period 1.64 h, short of DNS).
 
 ### §0. Idea, exact inputs, the one link, and kill test K1 (committed before evaluation)
 
@@ -12722,3 +12722,52 @@ is unchanged.
 4. (minor) A7 is labelled **exact given R** in the registry, as §7 states.
 
 No other change. K2a runs now, as `validation/turbmom_d81_k2a.py`.
+
+### §8. K2a result: SURVIVES to K2b, screen-grade (`validation/turbmom_d81_k2a.py`, `.log`; run once, as frozen in §6, §7 and §7.1)
+
+Screen-grade (owner decision 2026-12-17; fact 64). This is not evidence for a law and never appears on the scoreboard.
+
+**Gates.**
+- The base checks pass on both grids.
+- Every step check passes (matrix ≤ 8.8·10⁻⁸).
+- No case needed the G3 escalation.
+- No base node exceeds the truncation's realizability limit, so the R6 conflict of A9 does not arise in these
+  bases.
+
+| flow | model | g (u_τ/h), G1 / G2 | β_p h | λ_z/h | roll share | class |
+|---|---|---|---|---|---|---|
+| Couette 500 | C0 Boussinesq | −0.1216 / −0.1222 | 0.30 (scan end) | — | ~10⁻²³ | DECAYS |
+| Couette 500 | C1 QCR 0.3 (fitted) | +0.0917 / +0.0910 | 2.680 | 2.34 | 0.055 | GROWS |
+| Couette 500 | D81 rdt2 | +0.9201 / +0.9195 | 3.826 | 1.64 | 0.165 | GROWS |
+| channel 2000 | C0 | −0.1001 / −0.1005 | 0.30 (scan end) | — | ~10⁻²³ | DECAYS |
+| channel 2000 | C1 | −0.1251 / −0.1255 | 0.30 (scan end) | — | 0.002 | DECAYS |
+| channel 2000 | D81 | +1.257 / +1.251 | 20.17 / 19.97 | 0.31 | 0.09 | GROWS |
+
+All leading eigenvalues are real: Im λ is at round-off.
+
+**Decision (Couette).** C0 decays; C1 grows; D81 grows. That is decision item 3: **SURVIVES to K2b**. D81's period
+βh = 3.826 agrees between grids to the printed digits, and it is frozen into K2b as that run's period.
+
+**Readings (no criterion), stated plainly.**
+1. **The relation forms rolls in Couette, from small disturbances, with no fitted number in the stress relation.**
+   Measured in the published fitted term's own control run, it does so ten times faster than QCR (g 0.92 against
+   0.09 u_τ/h).
+2. **Its selected Couette period is short.** λ_z/h is 1.64, i.e. a roll pair about 0.8 of the gap wide; QCR gives
+   2.34. Couette DNS shows large-scale rolls with λ_z of about 4–5 half-gaps (Lee & Moser 2018; prior-art report).
+   So the linear period is not the DNS period, and K2b's frozen period differs from DNS by a factor of about 2.5–3.
+3. **It also grows in the channel, strongly, at a short period** (λ_z ≈ 0.31 h, about 600 wall units at Re_τ
+   2000), where QCR decays. Fully developed channel DNS has no steady rolls of that kind. This is the main warning
+   sign: the relation may overdrive secondary flow wherever there is shear. If the channel rolls grow to a finite
+   amplitude in K2b, they will change channel drag, and that is the test K2b must face.
+4. Growth rate is not drag. Nothing here says whether the rolls fix the Couette core mixing deficit (D80, fact 63),
+   or by how much. That is K2b's question.
+
+**Next: K2b, its own section before any code.** A nonlinear, steady 2D-3C solve of Couette (period frozen at
+βh = 3.826, i.e. λ_z = 1.642 h) and of channel (λ_z = 0.315 h, the G2 value; grids agree within 1%). The K2b freeze
+must settle three things first.
+- Seeding and amplitude.
+- What counts as a sustained roll.
+- Drag predictions with uncertainty, kept apart from DNS spread and grid error, for both flows. That includes the
+  channel drag change, which must stay within the channel band for D81 not to be killed there.
+
+Baselines in the same solver: C0 (1D) and C1 (QCR, at its own period βh = 2.680).

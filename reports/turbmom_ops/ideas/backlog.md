@@ -116,3 +116,10 @@ All of these are screen-grade unless marked judged. Read them before proposing a
     - An untuned DNS of homogeneous shear and decay is a route to β*, α and β/β* in principle (D79 tried a theory route and went VOID).
 
     The numbers stay chosen. D81 on this host is screen-grade at most.
+65. **D81 K2a, screen-grade (judged freeze, `validation/turbmom_d81_k2a.log`): the second-order RDT stress relation, on the π-only k-ω host, makes small streamwise-invariant disturbances grow into rolls in plane Couette (Re_τ 500).**
+    - Growth rate 0.92 u_τ/h, against 0.09 for fitted QCR (c 0.3); Boussinesq decays.
+    - Selected period λ_z = 1.64 h, against about 4–5 h in Couette DNS.
+    - It also grows in the channel (Re_τ 2000, λ_z 0.31 h), where QCR decays: the main warning sign.
+
+    A screen only: no drag, no evidence. Next is K2b (nonlinear 2D-3C, frozen periods).
+
