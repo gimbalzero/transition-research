@@ -1,0 +1,23 @@
+Operator check for src/turbmom/rolls.py (infrastructure; no turbulence model is tested).
+
+1. Laminar plane Couette, streamwise-invariant spectrum (h = 1, nu = 1, walls U = 0 and 2):
+| beta h | grid | max rel. error of 10 rightmost eigenvalues | rightmost: computed / exact |
+|---|---|---|---|
+| 1 | n 150, y1+ 0.2 at Re_tau 500 (h = 1: y1 = 4e-04) | 1.97e-03 | -3.467517 / -3.467401 |
+| 1 | n 300, y1+ 0.1 at Re_tau 500 (h = 1: y1 = 2e-04) | 4.90e-04 | -3.467430 / -3.467401 |
+| 3 | n 150, y1+ 0.2 at Re_tau 500 (h = 1: y1 = 4e-04) | 1.75e-03 | -11.467517 / -11.467401 |
+| 3 | n 300, y1+ 0.1 at Re_tau 500 (h = 1: y1 = 2e-04) | 4.34e-04 | -11.467430 / -11.467401 |
+| 10 | n 150, y1+ 0.2 at Re_tau 500 (h = 1: y1 = 4e-04) | 7.38e-04 | -102.467517 / -102.467401 |
+| 10 | n 300, y1+ 0.1 at Re_tau 500 (h = 1: y1 = 2e-04) | 1.83e-04 | -102.467430 / -102.467401 |
+error ratio grid 1 / grid 2: beta h 1: 4.02, beta h 3: 4.02, beta h 10: 4.02
+CHECK 1 (grid 2 error < 1e-3 at every beta): PASS
+
+2. Laminar channel, newton_base from rest (G = 2, exact U = y (2 - y)):
+   iterations 2; max |U - exact| = 1.11e-16; CHECK 2: PASS
+
+3. Jacobian construction on a synthetic nonlinear relation ('test'), smooth synthetic base, ny 61:
+   beta 1: max|L_colour - L_plain| / max|L| = 0.00e+00;  max|L_eps - L_eps/2| / max|L| = 6.56e-09
+   beta 4: max|L_colour - L_plain| / max|L| = 0.00e+00;  max|L_eps - L_eps/2| / max|L| = 6.56e-09
+CHECK 3 (colouring < 1e-10, step halving < 1e-6): PASS
+
+OPERATOR CHECK: PASS
