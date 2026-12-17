@@ -33,6 +33,12 @@ hot paths (owner, 2026-12-17).
    - Done 2026-12-17 for the flat plate, in [su2_tmr_flatplate.md](su2_tmr_flatplate.md). The criteria fixed by the
      coordinator: V1 and V2 PASS for S-A and SST; V3 FAIL for both. Every finest-grid value is within 0.5 % of CFL3D.
      The extrapolated test (0.1 %) passes only for S-A C_f. The bump-in-channel case is still to do.
+   - **Coordinator decision (2026-12-17, merged bfb766d).** As frozen, SU2 is not verified to 0.1 % extrapolated, and
+     that stays on record as a FAIL.
+     - It is adopted as a referee at the 0.5 % level only: the level at which every finest-grid C_f and C_D agrees with
+       CFL3D and FUN3D. That suffices to referee our marchers, whose known errors are 2–4 points (step 2).
+     - SU2 numbers carry a ±0.5 % reference band in any comparison. A claim that needs better than 0.5 % may not rest on
+       SU2 until the open items (SA-noft2, the C_D order at the leading edge, the bump) are done.
    - Run the TMR flat plate (S-A and SST) on the 5-grid family; then the bump-in-channel.
    - Pass: C_f(0.97) and C_D reproduce the CFL3D/FUN3D references within their own spread (about 0.03%) on the finest grids, extrapolated.
    - This gives us a referee that the community already trusts.
