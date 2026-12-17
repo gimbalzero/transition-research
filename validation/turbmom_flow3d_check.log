@@ -1,0 +1,20 @@
+Stage-1 check of src/turbmom/flow3d.py (3D velocity-vorticity pseudo-spectral solver, KMM 1987; SMR91 RK3/CN).
+C1 OS eigensolver N 64: Re 10000 alpha 1: c = 0.2375264885 + 0.0037396705i (diff from Orszag -1.5e-09, +5.1e-10); Re 5772.22 alpha 1.02056: Im c = -3.07e-09
+C1 OS eigensolver N 80: Re 10000 alpha 1: c = 0.2375264884 + 0.0037396709i (diff from Orszag -1.6e-09, +8.9e-10); Re 5772.22 alpha 1.02056: Im c = -3.05e-09
+C1 Orszag value to 1e-7 and critical point |Im c| < 1e-5 (both N): PASS
+C2 2D TS mode, N 64, dt 0.01, T 20.0: growth rate 7.47934436e-03 vs 2 alpha Im c 7.47934102e-03 (rel +4.46e-07); phase speed 0.2375264930 vs 0.2375264885 (diff +4.5e-09): PASS
+C3 oblique OS mode alpha = beta = 1: c_3D = 0.2774165419 -0.0241117024i, via Squire c_2D(k, Re/k) = 0.2774165418 -0.0241117025i, |diff| 6.5e-11
+   time stepper: growth rate -4.82234872e-02 vs 2 Re(lam) -4.82234048e-02 (rel +1.71e-06); phase speed 0.2774165704 vs 0.2774165419
+   Squire mode (eta only): lam = -7.27106781e-03 -9.92928932e-01i; stepper decay rate -1.45422518e-02 vs 2 Re(lam) -1.45421356e-02 (rel +7.99e-06); phase speed 0.9929289313 vs 0.9929289322
+C3 Squire transformation to 1e-8, oblique and Squire rates to 0.1%: PASS
+C4 laminar couette (Px), N 32, Re 1, t 16: max|U - exact| 4.2e-14, wall shear rel err 8.5e-13, bulk -0.000000000000, tau (lower, upper) (1.000000000001, 1.000000000001): PASS
+C4 laminar channel (Px), N 32, Re 1, t 16: max|U - exact| 1.7e-14, wall shear rel err 1.6e-14, bulk 0.666666666667, tau (lower, upper) (2.000000000000, -2.000000000000): PASS
+C4 laminar channel (body force), N 32, Re 1, t 16: max|U - exact| 1.7e-14, wall shear rel err 1.6e-14, bulk 0.666666666667, tau (lower, upper) (2.000000000000, -2.000000000000): PASS
+C5 random field (8 x 33 x 8, y-degree 14, Om 0.3): E 1.424881e+03, max|grad u| 9.464753e+02, |dE/dt| / (E max|grad u|) 1.5e-16; divergence after one step (Re 100) / max|grad u| 5.5e-19: PASS
+C6a rotating Couette onset (nx 1, N 32, kz d 3.117, secant on the stepper's growth rate): Ra_c 1707.7619 (growth rate there +1.1e-11); exact 1707.762 (rel -6.3e-08): PASS
+C6b Ra = 2 Ra_c (2 Om_r / S = 0.158560), N 32, nz 32, dt 0.05, t 300: torque ratio 1.6611385765, max|v| / (S d/2) 0.1561411396; change over the last 50: 1.7e-14, 8.6e-14
+C6b Ra = 2 Ra_c (2 Om_r / S = 0.158560), N 48, nz 32, dt 0.05, t 300: torque ratio 1.6611385765, max|v| / (S d/2) 0.1561411396; change over the last 50: 2.1e-13, 8.6e-14
+   N convergence: torque rel diff 6.8e-12, max|v| rel diff 4.5e-12; vs 2D-3C FD (32 cells) 1.663488: diff -0.0023494 (rel -1.4123e-03); Nu - 1 = 0.66113858
+C6b steady, N-converged within 1e-5, within 1% of FD: PASS
+C7 resume (8 x 33 x 8, rotation and body force; 4 steps, checkpoint, fresh solver, 6 steps vs 10 steps): bit-identical True: PASS
+ALL PASS
