@@ -1,0 +1,13 @@
+Saturation check of src/turbmom/rolls_steady.py: rotating plane Couette (Rayleigh-Benard analogue, Pr = 1).
+C1 onset at k d 3.117: Ra_c 1707.16 (n 32), 1707.49 (n 48); exact 1707.762: PASS
+Ra = 2 Ra_c (2 Om_f / S = 0.158560); base leading growth rate lambda 2.7417e-02; dt_max = 0.5/lambda = 1.8237e+01
+reference (fixed dt 0.02/lambda, small seed): 678 steps, Nu 1.6634880330, max|v| 6.25232512e-01, res 4.6e-10
+capped march, small seed: 33 steps, Nu 1.6634880479 (rel diff 9.0e-09), max|v| 6.25232527e-01 (rel diff 2.4e-08), final res 1.1e-11
+capped march, large seed: 29 steps, Nu 1.6634880478 (rel diff 8.9e-09), max|v| 6.25232527e-01 (rel diff 2.3e-08), final res 7.1e-12
+C2 capped march reaches the reference from both seeds: PASS
+C3 final residual <= 1e-8: PASS
+C4 Nu - 1 = 0.663488 > 0.05: PASS
+reading: uncapped PTC from the small seed: 94 steps, max|v| 6.252e-01, Nu 1.6634880484 (base Nu = 1)
+C5 couette_fixed_tau (capped): U_w 10.39720165, mean wall shear 0.9999999969, max|v| 8.493e-01, secant steps 5: PASS
+C6 G-driven channel: max |u - parabola| / max 1.1e-16, mean wall shear / (G H) - 1 2.2e-16, max|psi| 2.7e-30: PASS
+ALL PASS

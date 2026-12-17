@@ -12181,7 +12181,7 @@ puts both rows inside ±3%.
   standard closures, and §1's limits and reading are marked as superseded.
 
 
-## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judged SOUND WITH LIMITS (`judge/D81_derivation_rev4.md`); §7.1 amends it. §8: K2a SURVIVES to K2b, screen-grade (Couette rolls grow 10× faster than QCR's; also grows in the channel, where QCR decays; period 1.64 h, short of DNS). §9 freezes K2b (nonlinear 2D-3C Couette and channel drag; judge pass owed).
+## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judged SOUND WITH LIMITS (`judge/D81_derivation_rev4.md`); §7.1 amends it. §8: K2a SURVIVES to K2b, screen-grade (Couette rolls grow 10× faster than QCR's; also grows in the channel, where QCR decays; period 1.64 h, short of DNS). §9 froze K2b (nonlinear 2D-3C Couette and channel drag); judged UNSOUND (`judge/D81_derivation_rev5.md`: a Newton-like march can return to the unstable 1D root); §9.1 revises it with a capped march validated on rotating plane Couette (Rayleigh–Bénard onset to 0.02%); judge pass owed.
 
 ### §0. Idea, exact inputs, the one link, and kill test K1 (committed before evaluation)
 
@@ -12873,3 +12873,91 @@ move the channel.
 - K2a's growth rates and periods.
 - The C0 nonlinear timing run.
 - No nonlinear D81 or C1 state.
+
+#### §9.1 Revision of the K2b freeze (2026-12-17; judge DERIVATION report 6, UNSOUND, `judge/D81_derivation_rev5.md`; all nine fixes). §9 stands except where this section changes it. No D81 or C1 nonlinear state has been computed at this commit.
+
+**Cause named (finding 1).** The 1D base is an exact steady root of the 2D-3C residual, and for D81 it is linearly
+unstable. A march whose step grows to Newton (λ dt ≫ 1) treats it as an attractor, so "no roll" from that march says
+nothing about the physics, and a channel "no roll" would pass by default.
+
+**Fix 1: the capped march, validated first.**
+- `rolls_steady.ptc` gains `dt_max`. dt never exceeds dt_max, and convergence is update ≤ TOL alone. Linearly
+  implicit Euler multiplies an unstable mode by 1/(1 − λ dt) per step. That factor is > 1 for 0 < λ dt < 2. With
+  dt_max = 0.5/λ_b, λ_b the base's leading growth rate, the march cannot settle on the base.
+- Validation (committed with this section: `validation/turbmom_rolls_saturation_check.py` and its log; criteria
+  written in the script before its first run). The problem is laminar plane Couette rotating about the spanwise
+  axis (new `rotation` option of `rolls.Problem`; 0 leaves the residual unchanged, and the three earlier rolls
+  checks reproduce bit for bit). For streamwise-invariant motion it is exactly Rayleigh–Bénard convection at
+  Prandtl 1, so it has an unstable trivial root and saturated rolls.
+
+  | criterion | result |
+  |---|---|
+  | onset Ra_c = 1707.762 at k d = 3.117 within 0.5% | 1707.16 (n 32), 1707.49 (n 48) |
+  | at Ra = 2 Ra_c, the capped march from seeds 10⁻³ and 0.3 reaches the small-step march (dt = 0.02/λ, 678 steps) | torque ratio agrees to 9·10⁻⁹, max\|v\| to 2.4·10⁻⁸, in 33 and 29 steps |
+  | final equilibrated residual ≤ 10⁻⁸ | 1.1·10⁻¹¹, 7.1·10⁻¹² |
+  | rolls, not the base | Nu-analogue 1.6635 |
+  | `couette_fixed_tau` with the capped march | mean wall shear 1 to 3·10⁻⁹, rolls kept |
+  | G-driven channel by PTC from a roll seed | exact parabola to 10⁻¹⁶ and τ_w = G h |
+
+  Reading: the uncapped march also reached the rolls in this case. The snap-back of finding 1 is possible, not
+  certain. The capped march removes it either way.
+- In K2b every run uses the capped march when λ_b > 0. Here λ_b is the leading Re λ of that model's base at the
+  frozen β on that y-grid (Problem.eigs, nz 8, Re_τ of the row), and dt_max = 0.5/λ_b. When λ_b ≤ 0, the march is
+  uncapped. maxstep is 4000.
+- K2a's periods are its scan peaks, so the z-harmonics of the grid grow more slowly than λ_b. A 2D state whose own
+  unstable eigenvalue exceeded 4 λ_b could still be reached; this is disclosed, not tested.
+
+**Classes per run (replaces §9's "sustained roll").**
+- ROLL: converged, max|v| ≥ 0.01, final equilibrated residual ≤ 10⁻⁸, and no node changed by the positivity clip
+  at the last step.
+- NO ROLL: converged under the same root conditions with max|v| < 0.01, only when λ_b ≤ 0. With λ_b > 0 it is a
+  solver fault and the run is VOID.
+- NO STEADY STATE: not converged in 4000 steps (the state may be unsteady). No verdict is drawn from it.
+- VOID: any base check failure, secant failure, residual above 10⁻⁸, active clip at the last step, a NO ROLL with
+  λ_b > 0, or a channel mean wall shear off 1 by more than 1% (fix 9: it is reported for every channel run).
+
+**Fixes 5, 6 and 7: seeds, e_1D and grids.**
+- Seed agreement: if both seeds give ROLL, their composite errors must satisfy |e_a − e_b| ≤ 0.02·max(|e_a|, |e_b|, 1)
+  points. Otherwise UNRESOLVED. The value carried is the A = 0.05 seed's. If only one seed gives ROLL, that seed's
+  value is carried. The other seed's class is reported.
+- Grids: R1 and R2 must give the same class with the same carried seed, otherwise UNRESOLVED. The R2 value is
+  carried; R1 must agree within the §9 convergence rule (2% of the value, floor 0.02 points).
+- e_1D is the same-grid C0 (1D) composite error, R2 against R2. Fact 62's value enters only the C0 comparison check.
+
+**Fix 8: seeds.**
+- q̂ is recomputed on the base of the row's own Re_τ (509.5, 2000) on that y-grid, with nz 8. It is not K2a's
+  Re_τ 500 vector.
+- It is scaled so that the maximum over grid nodes of |∂_z ψ| (spectral) equals A.
+- After the seed is added, k ≥ 0 and ω ≥ OM_MIN·max ω are applied (the ptc rule). The number of nodes changed is
+  reported.
+
+**Fixes 2 and 3: decision (replaces §9's decision; precedence fixed).**
+1. D81 Couette carried state ROLL with composite error outside [−3, +3]% → **KILL**.
+2. D81 channel carried state ROLL with |Δ| = |e_2D − e_1D| > 1 point → **KILL**.
+   Each KILL stands on its own row, whatever the other row's class.
+3. Both D81 rows ROLL, resolved, and inside the bands → **SURVIVES K2b** (screen-grade).
+4. Anything else is **no verdict**, reported: a VOID, UNRESOLVED or NO STEADY STATE on a D81 row, with no KILL from
+   the other row.
+- §9's "no roll → KILL" is withdrawn. The D81 base is unstable in both rows, so NO ROLL cannot occur except as a
+  VOID.
+
+**Fix 10: bands.** ±3% and 1 point are kill thresholds, not predictions. D81's assumptions do not derive them.
+Where the DNS spread is quoted, it is taken at the row itself. Lee & Moser at Re_τ 501 have U_c⁺ ≈ 19.955 (the last
+point of the committed file, y/δ 0.994). The log-law step to 509.5, +0.042, gives 19.997. Against Pirozzoli's
+19.879 the difference is 0.118, about 1.2% in Cf (reading; κ = 0.4 is used only here).
+
+**Fix 11: infrastructure.**
+- The laminar secant and the G-driven channel are now checked (table above).
+- The channel's mean τ_w is reported, and it voids past 1%.
+- Peak memory per worker is reported in the log.
+- The secant on a turbulent problem is checked only by its own end condition, mean τ_w = 1 to 10⁻⁷ (disclosed).
+
+**What K2b may claim** (from the judge, adopted): the drag of the converged steady state(s) reached from the two
+frozen seeds at the frozen single periods, screen-grade, on the outer increment above y⁺ 100. Not that the state is
+the attractor. Not anything at other periods or for unsteady states. The Couette inner layer is Couette DNS at
+Re_τ 500. No law evidence.
+
+**SEEN at this commit.** Everything in §9's list, the saturation check, and the 1D C0 composites on the K2b grids:
+- Couette −11.548 (R1), −11.529 (R2);
+- channel +3.476 (R1), +3.487 (R2);
+- the C0 comparison check passes.

@@ -152,10 +152,13 @@ def b_model(name, A, om, c=None):
 class Problem:
     """model: 'laminar' (fields u, psi, Om; R = 0) or a b_model name (fields u, psi, Om, k, om).
     walls: (U at y = 0, U at y = 2h).  G: streamwise forcing (pressure gradient) per unit mass.
-    closure: dict(a, b, bs, s, ss) of the k-om equations (sd = 0: no cross-diffusion)."""
+    closure: dict(a, b, bs, s, ss) of the k-om equations (sd = 0: no cross-diffusion).
+    rotation: spanwise frame rotation rate (Coriolis force), used only by the laminar saturation check
+    (rotating plane Couette, which has an unstable trivial root and saturated rolls); 0 leaves the residual unchanged."""
 
-    def __init__(self, grid, model, walls=(0.0, 0.0), G=0.0, closure=None, c_qcr=None):
+    def __init__(self, grid, model, walls=(0.0, 0.0), G=0.0, closure=None, c_qcr=None, rotation=0.0):
         self.g = grid; self.model = model; self.walls = walls; self.G = G
+        self.rot = rotation                # spanwise frame rotation rate (validation only; default 0 adds nothing)
         self.turb = model != "laminar"
         self.c = closure; self.cq = c_qcr
         self.nf = 5 if self.turb else 3
@@ -192,6 +195,9 @@ class Problem:
         # momentum u
         ru = -conv(u) + lap(u) + self.G
         rOm = -conv(Om) + lap(Om)
+        if self.rot:                       # Coriolis -2 Om_f e_z x u = (2 Om_f v, -2 Om_f u, 0); its x-curl is 2 Om_f d_z u
+            ru = ru + 2 * self.rot * v
+            rOm = rOm + 2 * self.rot * dzf(u)
         if self.turb:
             k, om = q[3], q[4]
             R, b = self._R(A, k, om)

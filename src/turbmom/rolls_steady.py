@@ -77,8 +77,16 @@ def _scales(pr, Q):
     return sc
 
 
-def ptc(pr, Q0, beta, source=None, verbose=False):
-    """Steady state of pr on the (y, z) grid. Returns (Q, info dict)."""
+def ptc(pr, Q0, beta, source=None, verbose=False, dt_max=None, maxstep=MAXSTEP, dt0=DT0):
+    """Steady state of pr on the (y, z) grid. Returns (Q, info dict).
+
+    dt_max (capped march): dt never exceeds dt_max, and convergence is upd <= TOL alone. With dt_max < 1/lambda for
+    every real unstable eigenvalue lambda of a root, each step amplifies that mode (1/(1 - lambda dt) > 1), so the
+    march cannot converge onto that root; it follows the linearly implicit Euler dynamics instead (D81 section 9.1,
+    validation/turbmom_rolls_saturation_check.py). Without dt_max, dt grows to Newton and an unstable root (e.g. the
+    1D base) attracts the iteration.
+    info: steps, hist, res (final equilibrated max residual), clipped (nodes changed by the positivity clip at the
+    last step)."""
     nf, ny, nz = Q0.shape
     perm = _order(nf, ny, nz)
     B = np.repeat(pr.dyn[:, :, None], nz, axis=2).astype(float).ravel()[perm]
@@ -86,11 +94,11 @@ def ptc(pr, Q0, beta, source=None, verbose=False):
     s = 0.0 if source is None else source
     res = lambda Q: (pr.residual(Q, beta) - s)
     r = res(Q)
-    dt = DT0
+    dt = dt0
     rn_old = None
     lu = None; age = REFRESH
     hist = []
-    for step in range(MAXSTEP):
+    for step in range(maxstep):
         if lu is None or age >= REFRESH:
             J = jacobian(pr, Q, beta)
             rs = 1.0 / np.maximum(abs(J).max(axis=1).toarray().ravel(), 1e-300)
@@ -102,25 +110,27 @@ def ptc(pr, Q0, beta, source=None, verbose=False):
         dqv = lu.solve(rs * rv)
         dq = np.empty(nf * ny * nz); dq[perm] = dqv; dq = dq.reshape(nf, ny, nz)
         Q = Q + dq
+        clipped = 0
         if pr.turb:
-            Q[3] = np.maximum(Q[3], 0.0)
-            Q[4] = np.maximum(Q[4], OM_MIN * Q[4].max())
+            kq = np.maximum(Q[3], 0.0); wq = np.maximum(Q[4], OM_MIN * Q[4].max())
+            clipped = int(np.sum(kq != Q[3]) + np.sum(wq != Q[4]))
+            Q[3] = kq; Q[4] = wq
         r = res(Q)
         rn = float(np.max(np.abs(rs * r.ravel()[perm])))
         upd = float(np.max(np.abs(dq) / _scales(pr, Q)))
         hist.append((step, dt, rn, upd))
         if verbose:
             print(f"  step {step:3d} dt {dt:.1e} res {rn:.2e} upd {upd:.2e}", flush=True)
-        if upd <= TOL and (dt >= DT_DONE or upd <= UPD_FLOOR):
-            return Q, dict(steps=step + 1, hist=hist)
+        if upd <= TOL and (dt_max is not None or dt >= DT_DONE or upd <= UPD_FLOOR):
+            return Q, dict(steps=step + 1, hist=hist, res=rn, clipped=clipped)
         if rn_old is not None and rn > rn_old and rn > RES_FLOOR:
             age = REFRESH                      # residual rose: refresh J next step, hold dt
         else:
             grow = DT_GROW if (rn_old is None or rn <= RES_FLOOR) else max(1.2, min(DT_GROW, rn_old / rn))
-            dt = min(dt * grow, 1e14)
+            dt = min(dt * grow, 1e14 if dt_max is None else dt_max)
             age += 1
         rn_old = rn
-    raise RuntimeError(f"ptc VOID: not converged in {MAXSTEP} steps (last res {hist[-1][2]:.2e}, upd {hist[-1][3]:.2e})")
+    raise RuntimeError(f"ptc VOID: not converged in {maxstep} steps (last res {hist[-1][2]:.2e}, upd {hist[-1][3]:.2e})")
 
 
 def mean_wall_shear(pr, Q):
@@ -135,25 +145,25 @@ def roll_amplitude(pr, Q, beta):
     return float(np.max(np.abs(v))), float(np.max(np.abs(w)))
 
 
-def couette_fixed_tau(make_problem, Q0, Uw0, beta, tol=1e-7, maxit=12, verbose=False):
+def couette_fixed_tau(make_problem, Q0, Uw0, beta, tol=1e-7, maxit=12, verbose=False, **ptc_kw):
     """Secant on the wall speed so that mean_wall_shear = 1. make_problem(Uw) -> rolls.Problem.
     Returns (Q, Uw, problem, info)."""
     def solve(Uw, Qs):
         pr = make_problem(Uw)
         Qs = Qs.copy(); Qs[0] = Qs[0] * (Uw / max(Qs[0][-1].mean(), 1e-300))   # rescale u to the new wall speed
         Qs[0, -1, :] = Uw; Qs[0, 0, :] = 0.0
-        Q, info = ptc(pr, Qs, beta, verbose=verbose)
+        Q, info = ptc(pr, Qs, beta, verbose=verbose, **ptc_kw)
         return Q, pr, mean_wall_shear(pr, Q) - 1.0, info
     U1 = Uw0; Q1, p1, f1, i1 = solve(U1, Q0)
     if abs(f1) <= tol:
-        return Q1, U1, p1, dict(outer=1, inner=[i1["steps"]])
+        return Q1, U1, p1, dict(outer=1, inner=[i1["steps"]], res=i1["res"], clipped=i1["clipped"])
     U2 = U1 / np.sqrt(1 + f1)                      # tau ~ U^2 near the answer
     Q2, p2, f2, i2 = solve(U2, Q1)
-    inner = [i1["steps"], i2["steps"]]
+    inner = [i1["steps"], i2["steps"]]; i_last = i2
     for it in range(maxit):
         if abs(f2) <= tol:
-            return Q2, U2, p2, dict(outer=it + 2, inner=inner)
+            return Q2, U2, p2, dict(outer=it + 2, inner=inner, res=i_last["res"], clipped=i_last["clipped"])
         U3 = U2 - f2 * (U2 - U1) / (f2 - f1)
         U1, f1 = U2, f2
-        Q2, p2, f2, i3 = solve(U3, Q2); U2 = U3; inner.append(i3["steps"])
+        Q2, p2, f2, i3 = solve(U3, Q2); U2 = U3; inner.append(i3["steps"]); i_last = i3
     raise RuntimeError(f"couette_fixed_tau VOID: |mean tau_w - 1| = {abs(f2):.1e} after {maxit} secant steps")
