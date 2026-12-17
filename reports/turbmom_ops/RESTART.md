@@ -63,6 +63,18 @@ audit and replay, then the owner notice and the second-opinion prompt; R114 tabl
 >   - D56 (flank cut) and D57 (layer decay-index functional) are sketch negatives.
 >   - D58 (Pope vortex-stretching invariant, zero in every planar flow) is in progress on claude/principle-jets-derivation.
 
+> **Owner direction, 2026-12-17 (standing).** Flow is a 3D phenomenon. Everything we build must be accurate and
+> correct, and must extend to higher dimensions as far as possible. In practice:
+> - every stress relation is written and coded as a full 3D tensor relation in A = grad U (D81's rdt2 already is);
+> - every dimensional reduction in a solver (1D, 2D-3C streamwise invariance, a single spanwise period) is named as a
+>   ledger assumption with the test that would lift it, never left implicit;
+> - a claim is limited to the dimensionality actually solved.
+>
+> For D81 after K2b, the owed lifts are:
+> 1. oblique and streamwise-varying modes (α ≠ 0) in the linear operator, checked on a known 3D laminar answer first;
+> 2. several spanwise periods (a box of more than one roll pair);
+> 3. a 3D or unsteady run, before any law claim.
+
 > **Owner instruction, 2026-12-15 about 12:40 UTC (standing).** When the Result 113 replay is recorded as PASS,
 > update the generated progress bar in README.md and make it cleaner: it shows only the current, corrected reading
 > (Result 113: the best rule's bar by family, our rules and the two reference models at their corrected scores).
