@@ -13536,3 +13536,11 @@ start, ν_imp changes only through `k2c.NuImpController`.
   - It is reproducible by `tools/verify_logs.py` without re-running the jobs.
 - **The resume check, `validation/turbmom_d81_k2c_resume_check.py`.** On a small job, interrupted and resumed equals
   uninterrupted, bit for bit, including the block sums, the ν_imp resets and the clip counters.
+
+**D81 §10.4 run note (2026-12-17 15:00 UTC; operational, no change to the procedure).** The container restarted at
+about 13:55 and 14:30 UTC; with checkpoints every 10 time units a channel R2 job (up to 24 min per 10 units) lost all
+work each time. The driver now also saves at a whole time unit once `CKPT_WALL` (120) wall seconds have passed. When
+the driver saves does not change what it computes: the resume check (`validation/turbmom_d81_k2c_resume_check.py`)
+adds run C, wall-clock saves at every unit and an interruption at one of them, and is bit-identical to the
+uninterrupted run. The run continues from the existing checkpoints at this commit; rule, procedure, jobs, grids,
+seeds and decision script are unchanged.

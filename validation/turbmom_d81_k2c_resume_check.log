@@ -3,4 +3,6 @@ Resume check of tools/d81_k2c_run.py (small D81 Couette job, driver code path)
    interrupted at step 50: True; resume message: couette_D81_test: resumed from t 0.500 (step 50)
    resumed: t 0.70, steps 70, resets 7
    written arrays equal: True; result fields equal: True; final state equal: True
+   run C (wall-clock saves) interrupted at step 30: True; resume message: couette_D81_test: resumed from t 0.300 (step 30)
+   run C against A: written arrays equal: True; result fields equal: True; final state equal: True
 PASS

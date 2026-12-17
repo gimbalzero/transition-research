@@ -43,6 +43,7 @@ SE_BOUND = {"couette": 0.3, "channel": 0.1}
 T0, BLOCK, TEND, TEXT = 100.0, 50.0, 300.0, 500.0     # window start, block length, end, extended end
 STEADY_FROM, STEADY_TOL = 50.0, 1e-9
 CKPT_EVERY = 10.0
+CKPT_WALL = float(os.environ.get("CKPT_WALL", "120"))   # also save at a whole time unit once this many wall seconds passed
 
 
 def jobs():
@@ -60,12 +61,13 @@ def jobs():
 
 # ------------------------------------------------------------------------------------------------- per job
 class Job:
-    def __init__(self, spec, T0=T0, BLOCK=BLOCK, TEND=TEND, TEXT=TEXT, ckpt_every=CKPT_EVERY, grid=None, every=1.0,
+    def __init__(self, spec, T0=T0, BLOCK=BLOCK, TEND=TEND, TEXT=TEXT, ckpt_every=CKPT_EVERY, ckpt_wall=None, grid=None, every=1.0,
                  steady_from=STEADY_FROM, ckdir=CKDIR, outdir=OUTDIR, hi=1.1):
         self.ckdir, self.outdir, self.hi = Path(ckdir), Path(outdir), hi
         self.name, self.geo, self.model, self.grid, self.seed, self.dtf = spec
         self.T0, self.BLOCK, self.TEND, self.TEXT = T0, BLOCK, TEND, TEXT
         self.ckpt_every, self.every, self.steady_from = ckpt_every, every, steady_from
+        self.ckpt_wall = CKPT_WALL if ckpt_wall is None else ckpt_wall   # when to save only; results do not depend on it
         N, nz = grid if grid is not None else GRID[self.geo][self.grid]
         self.N, self.nz = N, nz
         self.dt = DT0[self.geo] * self.dtf
@@ -204,6 +206,7 @@ class Job:
             s, a, C = self.fresh()
         dt = self.dt
         t_start = time.time()
+        t_saved = t_start
         while True:
             Tend = float(a["Tend"][0])
             if s.t >= Tend - 0.5 * dt or a["steady"][0] or str(a["bad"]):
@@ -250,8 +253,9 @@ class Job:
                 a["snap"] = snap
                 if self.model == "C0" and S.perturbation_energy(s) < 1e-12 * float(a["E0"][0]):
                     a["steady"] = np.array([1])                 # control: decayed to the base
-            if n % self.nck == 0:
+            if n % self.nck == 0 or (n % self.nunit == 0 and time.time() - t_saved >= self.ckpt_wall):
                 self.save(s, a, C)
+                t_saved = time.time()
                 if abort_at is not None and n >= abort_at:
                     raise KeyboardInterrupt(f"abort at step {n}")
         return self.finish(s, a, C, time.time() - t_start)
