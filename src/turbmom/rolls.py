@@ -27,6 +27,9 @@ Discretisation (y):
     gradients (d_y as a face difference; z-derivatives and field values averaged to the face), divided by the cell
     width; this keeps the base (where only R12 acts) compact;
   * diffusion of k and om conservative with face-averaged nut;
+  * second order needs k = 0 at the walls (always true here): the stress at the wall node is then exactly zero and
+    the one-sided wall gradients do not enter the vorticity forcing at the first interior node
+    (validation/turbmom_rolls_manufactured_check.py);
   * walls: u = wall speed, psi = 0, Om = -d_y^2 psi from the Woods cubic through psi_0 = 0, psi'_0 = 0, psi_1,
     psi_2 (so d psi/dy = 0 enters through Om); k = 0; om fixed at the wall node and the first node off it, at
     6 / (b y_1^2) (komega.solve's wall rule).
@@ -39,7 +42,7 @@ Linearisation: L(beta) column j = (2/nz) sum_m e^{-i beta z_m} [r(q0 + eps_j e_j
 r(q0 - eps_j e_j cos(beta z))]_m / (2 eps_j), with eps_j = EPS_REL * (|q0_j| + floor_f) per node and field; the
 factor 2/nz is the exact projection of the cosine response onto e^{i beta z}.  Columns are perturbed in colour
 groups (nodes j = c mod STRIDE), which is exact because a residual row depends on unknowns at most RADIUS nodes away
-(checked against uncoloured columns in the operator check).
+(checked against uncoloured, untruncated columns in the operator check).
 """
 from __future__ import annotations
 
@@ -246,7 +249,8 @@ class Problem:
                 rp = self.residual(Q0 + dq, beta); rm = self.residual(Q0 - dq, beta)
                 resp = ((rp - rm) @ proj)                      # (nf, n)
                 for j in js:
-                    lo, hi = max(0, j - RADIUS), min(n, j + RADIUS + 1)
+                    rad = RADIUS if colour else n          # uncoloured: the whole column (checks RADIUS)
+                    lo, hi = max(0, j - rad), min(n, j + rad + 1)
                     col = f * n + j
                     for fr in range(nf):
                         L[fr * n + lo: fr * n + hi, col] = resp[fr, lo:hi] / (2 * epsn[j])
@@ -270,6 +274,11 @@ class Problem:
         d = self.dyn.ravel(); out = np.zeros(d.size, complex)
         out[d] = vd; out[~d] = -X @ vd
         return out.reshape(self.nf, self.g.ny)
+
+    def wall_shear(self, q):
+        """Total wall shear (1 + nut) dU/dy (magnitudes) at both walls from the one-sided node derivative (nut = 0 at the wall)."""
+        dU = self.g.Dy @ q[0]
+        return abs(float(dU[0])), abs(float(dU[-1]))
 
     def roll_share(self, qhat, beta):
         """E_roll / (E_roll + E_streak) of a mode: v = i beta psi, w = -d psi/dy; trapezoid weights."""

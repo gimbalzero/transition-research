@@ -12181,7 +12181,7 @@ puts both rows inside ±3%.
   standard closures, and §1's limits and reading are marked as superseded.
 
 
-## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 freezes K2a against committed validated code (`src/turbmom/rolls.py`, 56770fe), screen-grade by owner decision; judge pass owed before it runs.
+## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judge pass owed before it runs.
 
 ### §0. Idea, exact inputs, the one link, and kill test K1 (committed before evaluation)
 
@@ -12647,3 +12647,65 @@ covers the amplitude, the period for C1 when C1 has no β_p, and what "sustains"
 - The G1 and G2 base states are new solutions, not D80's n 600 states. Only their drag and bulk velocity have been
   printed.
 - No eigenvalue of any turbulent base has been computed: the timing run used the synthetic `'test'` model.
+
+### §7. Revision of the §6 freeze (judge DERIVATION report 4, UNSOUND, `judge/D81_derivation_rev3.md`; all five fixes). §6 stands except where this section changes it.
+
+**Fix 1: the physics terms are now checked against exact formulas**
+(`validation/turbmom_rolls_manufactured_check.py`, `.log`, PASS). Analytic z-varying fields are used, and Om = −∇²ψ
+exactly. sympy evaluates the §4 equations independently, from the text and not from the code. The u, Om, k and ω
+rows of `Problem.residual` were compared with it for `boussinesq`, `qcr` and `rdt2`, on two grids.
+- Every row is second order: the error ratio is 3.76–4.03, and the n 80 error is ≤ 7.6·10⁻⁴.
+- The check can see each model. A model's own contribution to the u and Om rows is 36–1300× the n 80 error.
+  For QCR the k and ω rows are unchanged; that is exact, because (O·b − b·O):S = 0 when b ∝ S.
+- Laminar Couette: the u-ψ block of L(β) equals −iβU′ (lift-up) to 6·10⁻¹¹.
+
+**What the check found, and what was changed.**
+- The first version of the check FAILED: QCR's u row did not converge, and the Om row had an O(1) error at the
+  first node off each wall. Both had a cause that was not a code error.
+  - With k ≠ 0 at a wall, the one-sided gradient at the wall node enters the second y-derivative of R23 at node 1.
+    In every real case k = 0 at the wall, which makes the wall-node stress exactly zero. The check now uses a k that
+    vanishes at the walls, and this condition for second order is written into the module docstring.
+  - The QCR stresses of the test fields carry slowly decaying z-harmonics. The check now uses 128 z points.
+  - The linear operator of K2a is unaffected: about a z-invariant base, the response is exactly one Fourier mode.
+- `jacobian(colour=False)` now fills whole columns. The coloured Jacobian equals the untruncated one
+  (`turbmom_rolls_operator_check.log`, check 3, difference 0), so RADIUS is verified.
+- §5's promised check of the finite-difference Jacobian against an analytic Jacobian is replaced by these checks:
+  - the exact lift-up block;
+  - the manufactured residual, which is what the finite-difference Jacobian linearises;
+  - the step-halving test.
+
+  This substitution is disclosed here.
+
+**Fix 2: GROWS-NO-ROLL.** A model/flow is GROWS-NO-ROLL when g > 10⁻³ on both grids, g agrees within 2%, the peak
+is interior, and the roll share is below 10⁻³ on at least one grid. If the g conditions fail, the class follows §6
+(DECAYS or UNRESOLVED) whatever the share. Decision rule item 2 (C1 GROWS, and D81 DECAYS or GROWS-NO-ROLL → KILL)
+is unchanged.
+
+**Fix 3: the Couette base check** (`validation/turbmom_rolls_base_check.py`, `.log`, PASS).
+- The wall shear is checked at both walls: within 1% of 1, otherwise VOID. Measured: 1.0003 on G1 and 1.0001 on G2.
+- The bulk velocity check is kept for the channel, where it is informative: 0.04% against komega, G1 vs G2 0.30%.
+- For Couette, the bulk velocity check is vacuous (finding 3) and is not counted.
+- These are the base-probe numbers of §6, now committed.
+- §6's timing figure is withdrawn; it was from an uncommitted run of the synthetic model.
+
+**Fix 4: VOID scope, functions, bracket.**
+- VOID scope:
+  - any VOID on a Couette row (base, Newton, step check, for any of C0, C1, D81) voids the whole Couette decision;
+  - a VOID on a channel row voids only that row.
+- The eigenvector is formed by `Problem.full_vector(V[:, i_max], X)` and passed to `Problem.roll_share`.
+- When the scan maximum is the first or last scan point, the golden-section bracket is the interval between it and
+  its one neighbour. Such a peak fails the interior requirement of GROWS.
+- Step check, added (finding 6): besides the matrix test, the refined peak satisfies
+  |g(ε) − g(ε/2)| ≤ 10⁻⁴ · max(|g|, 10⁻³). Otherwise VOID.
+
+**Fix 5: assumptions and registry.**
+- **A7.** P = −R:A is the exact production term of the exact k equation, once R is given: an exact consequence,
+  given the stress model. It adds no error of its own, and it carries R's errors. Expected failure: where R is
+  unrealizable (A9), P can be wrong in sign locally.
+- **A8.** The ω source α(ω/k)P with the full P is chosen. With b ∝ S it equals the host's αS². Expected failure:
+  where the normal-stress part of P is not small next to shear production (near walls, the Couette core, inside a
+  roll), ω's response to it is a guess.
+- **Registry** (`constants/drafts/d81_rdt_rolls.json`): the numerical parameters are added. They are EPS_REL 10⁻⁶,
+  QCR_FLOOR 10⁻⁸, STRIDE 9, RADIUS 3, nz 8, the scan [0.3, 30] with 40 points, 15 golden-section iterations, and
+  the step-check levels. The chosen classification parameters are added too: the interior window [0.4, 25] and the
+  2% agreement levels.

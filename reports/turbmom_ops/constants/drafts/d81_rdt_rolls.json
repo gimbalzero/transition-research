@@ -1,6 +1,6 @@
 {
  "label": "D81 RDT second-order stress relation on the pi-only k-omega closure (DRAFT, paper only)",
- "note": "Draft registry for D81 (judge/D81_derivation_rev1.md fix 9). In constants/drafts/ because the rule has no scorecard path. Counts: exact 4 (the RDT coefficients c0, a1, a2, a3). Chosen 15: the link A4, the truncation A5, the Baumert numbers alpha, beta, beta*, sigma, sigma* (from a stated model, not computed by our code, so not 'derived' under the 2026-12-16 ruling), sigma_d = 0, the wall rule, the K2a selection rule, A7-A10 and the K2a thresholds; plus the unnumbered structural assumptions A1-A3 (isotropic initial state, rapid-only dynamics, local homogeneity). Fitted 0 in the candidate. The control C1 carries one fitted number (c_cr1 = 0.3) and is a reference, not the candidate. Nothing is labelled derived. 'No fitted number' may not be claimed in the sense of goal.md while the Baumert numbers are chosen; 'no number set from data' may. The RDT coefficients are exact limit values of linear RDT given A1-A3. The Baumert numbers were checked under the published-theory ruling (prior_art_reports/baumert_premises_before.md): conditions 2 and 3 are not met, so they stay chosen.",
+ "note": "Draft registry for D81 (judge/D81_derivation_rev1.md fix 9). In constants/drafts/ because the rule has no scorecard path. Counts: exact 4 (the RDT coefficients c0, a1, a2, a3). Chosen 15: the link A4, the truncation A5, the Baumert numbers alpha, beta, beta*, sigma, sigma* (from a stated model, not computed by our code, so not 'derived' under the 2026-12-16 ruling), sigma_d = 0, the wall rule, the K2a selection rule, A7-A10 and the K2a thresholds; plus the unnumbered structural assumptions A1-A3 (isotropic initial state, rapid-only dynamics, local homogeneity). Fitted 0 in the candidate. The control C1 carries one fitted number (c_cr1 = 0.3) and is a reference, not the candidate. Nothing is labelled derived. 'No fitted number' may not be claimed in the sense of goal.md while the Baumert numbers are chosen; 'no number set from data' may. The RDT coefficients are exact limit values of linear RDT given A1-A3. The Baumert numbers were checked under the published-theory ruling (prior_art_reports/baumert_premises_before.md): conditions 2 and 3 are not met, so they stay chosen. Numerical parameters and the K2a scan and classification parameters added per judge/D81_derivation_rev3.md fix 5.",
  "entries": [
   {
    "name": "c0 (first-order RDT coefficient on S)",
@@ -115,6 +115,48 @@
    "value": 0.001,
    "class": "chosen",
    "source": "D81 sec. 6"
+  },
+  {
+   "name": "EPS_REL (finite-difference step)",
+   "value": 1e-06,
+   "class": "numerical",
+   "source": "rolls.EPS_REL; step-halving check in K2a and turbmom_rolls_operator_check.log (6.6e-9)"
+  },
+  {
+   "name": "QCR_FLOOR",
+   "value": 1e-08,
+   "class": "numerical",
+   "source": "rolls.QCR_FLOOR; acts only where |A| ~ 0 (channel centre node); channel has no criterion"
+  },
+  {
+   "name": "STRIDE, RADIUS (colouring)",
+   "value": 9,
+   "class": "numerical",
+   "source": "coloured = untruncated Jacobian, turbmom_rolls_operator_check.log check 3"
+  },
+  {
+   "name": "nz (z points of the operator)",
+   "value": 8,
+   "class": "numerical",
+   "source": "about a z-invariant base the linear response is one Fourier mode; laminar spectrum exact at nz 8 (operator check 1)"
+  },
+  {
+   "name": "beta h scan [0.3, 30], 40 points, 15 golden-section iterations",
+   "value": null,
+   "class": "chosen",
+   "source": "D81 sec. 6"
+  },
+  {
+   "name": "GROWS interior window beta_p h in [0.4, 25]",
+   "value": null,
+   "class": "chosen",
+   "source": "D81 sec. 6"
+  },
+  {
+   "name": "2% two-grid agreement levels (g, beta_p); step-check levels 1e-6 (matrix) and 1e-4 (g)",
+   "value": null,
+   "class": "chosen",
+   "source": "D81 sec. 6, 7"
   }
  ]
 }

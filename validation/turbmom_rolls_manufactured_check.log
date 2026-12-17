@@ -1,0 +1,28 @@
+Manufactured-solution check of the turbulent rows of src/turbmom/rolls.py (D81 judge rev3, fix 1).
+beta 2.0; z: 128 points; y: rolls.half_grid(1, n, 0.4/n) mirrored; interior nodes; error = max|discrete - exact| / max|exact| per row
+
+(a) residual against the symbolic equations of D81 section 4
+| model | row | error n 40 | error n 80 | ratio |
+|---|---|---|---|---|
+| boussinesq | u | 5.07e-04 | 1.34e-04 | 3.78 |
+| boussinesq | Om | 2.61e-03 | 6.61e-04 | 3.94 |
+| boussinesq | k | 1.13e-03 | 2.85e-04 | 3.96 |
+| boussinesq | om | 1.11e-03 | 2.77e-04 | 4.03 |
+| qcr | u | 5.61e-04 | 1.48e-04 | 3.78 |
+| qcr | Om | 2.61e-03 | 6.61e-04 | 3.95 |
+| qcr | k | 1.13e-03 | 2.85e-04 | 3.96 |
+| qcr | om | 1.11e-03 | 2.77e-04 | 4.03 |
+| rdt2 | u | 4.54e-04 | 1.17e-04 | 3.88 |
+| rdt2 | Om | 2.87e-03 | 7.62e-04 | 3.76 |
+| rdt2 | k | 1.10e-03 | 2.86e-04 | 3.84 |
+| rdt2 | om | 1.28e-03 | 3.19e-04 | 4.02 |
+CHECK (a) (n 80 error < 1e-2 and ratio in (3, 5.5) on every row): PASS
+sensitivity (the check can see each model): max|exact_model - exact_boussinesq| / max|exact_model| per row, against the n 80 error
+  qcr: u 2.71e-02, Om 3.36e-02, k 2.17e-16, om 4.20e-16
+  rdt2: u 1.98e-01, Om 7.25e-02, k 1.64e-01, om 3.98e-01
+CHECK (a') (model contribution to the u and Om rows at least 10x the n 80 error): PASS
+
+(b) laminar Couette u-psi block of L(beta) against -i beta U'
+   max|L_u,psi - diag(-i beta dU/dy)| / max|...| = 6.11e-11; CHECK (b): PASS
+
+MANUFACTURED CHECK: PASS
