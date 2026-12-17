@@ -1,0 +1,17 @@
+D81 K2c decision (validation/turbmom_d81_k2c.py; frozen in D81 §10.2-§10.4)
+| job | x | SE | a_v | STEADY | t end | resets | max nu_t/nu_imp | clips | bad | m peak | min eig R/2k | e_1D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| couette_D81_R2_a | PENDING |||||||||||| 
+| couette_D81_R2_a_h | PENDING |||||||||||| 
+| couette_D81_R2_b | PENDING |||||||||||| 
+| couette_D81_R1_a | PENDING |||||||||||| 
+| couette_C1_R1_a | PENDING |||||||||||| 
+| couette_C0_R2_a | PENDING |||||||||||| 
+| channel_D81_R2_a | PENDING |||||||||||| 
+| channel_D81_R2_a_h | PENDING |||||||||||| 
+| channel_D81_R2_b | PENDING |||||||||||| 
+| channel_D81_R1_a | PENDING |||||||||||| 
+| channel_C1_R1_a | PENDING |||||||||||| 
+| channel_C0_R2_a | PENDING |||||||||||| 
+PENDING: 12 job(s) missing: couette_D81_R2_a, couette_D81_R2_a_h, couette_D81_R2_b, couette_D81_R1_a, couette_C1_R1_a, couette_C0_R2_a, channel_D81_R2_a, channel_D81_R2_a_h, channel_D81_R2_b, channel_D81_R1_a, channel_C1_R1_a, channel_C0_R2_a
+No verdict is drawn until every job is present.

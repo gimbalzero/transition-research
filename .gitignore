@@ -32,3 +32,4 @@ turbmom_r116_rescore.pid
 # SU2 reference runs (tools/su2_tmr_run.py, tools/su2_env.sh): meshes, restarts, logs are local; summaries are committed
 runs/
 su2_env/
+validation/turbmom_d81_k2c.ckpt/

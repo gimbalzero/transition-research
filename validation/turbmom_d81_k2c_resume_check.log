@@ -1,0 +1,6 @@
+Resume check of tools/d81_k2c_run.py (small D81 Couette job, driver code path)
+   uninterrupted: t 0.70, steps 70, x -12.277956, se 0.000189, Tend 0.7, resets 7, clips (0, 0), bad ''
+   interrupted at step 50: True; resume message: couette_D81_test: resumed from t 0.500 (step 50)
+   resumed: t 0.70, steps 70, resets 7
+   written arrays equal: True; result fields equal: True; final state equal: True
+PASS
