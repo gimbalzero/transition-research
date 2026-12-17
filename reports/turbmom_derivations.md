@@ -12181,7 +12181,7 @@ puts both rows inside ±3%.
   standard closures, and §1's limits and reading are marked as superseded.
 
 
-## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judged SOUND WITH LIMITS (`judge/D81_derivation_rev4.md`); §7.1 amends it. §8: K2a SURVIVES to K2b, screen-grade (Couette rolls grow 10× faster than QCR's; also grows in the channel, where QCR decays; period 1.64 h, short of DNS). §9 froze K2b (nonlinear 2D-3C Couette and channel drag); judged UNSOUND (`judge/D81_derivation_rev5.md`: a Newton-like march can return to the unstable 1D root); §9.1 revises it with a capped march validated on rotating plane Couette (Rayleigh–Bénard onset to 0.02%); judged UNSOUND narrowly (`judge/D81_derivation_rev6.md`: three decision forks); §9.2 closes them; judged SOUND WITH LIMITS (`judge/D81_derivation_rev7.md`); §9.3 adopts its reading, names the dimensional reductions as assumptions and sets up the resumable run; §9.4 defers the frozen run before launch (measured cost about 33 h per march; tiny-grid test diverged or wandered) and writes down sketch S1. §9.5 stops S1; the 3D solver supersedes it. §10 replaces K2b by K2c, time-accurate in boxes of many periods on the 3D solver (2D-3C, nx = 1); judge pass owed.
+## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judged SOUND WITH LIMITS (`judge/D81_derivation_rev4.md`); §7.1 amends it. §8: K2a SURVIVES to K2b, screen-grade (Couette rolls grow 10× faster than QCR's; also grows in the channel, where QCR decays; period 1.64 h, short of DNS). §9 froze K2b (nonlinear 2D-3C Couette and channel drag); judged UNSOUND (`judge/D81_derivation_rev5.md`: a Newton-like march can return to the unstable 1D root); §9.1 revises it with a capped march validated on rotating plane Couette (Rayleigh–Bénard onset to 0.02%); judged UNSOUND narrowly (`judge/D81_derivation_rev6.md`: three decision forks); §9.2 closes them; judged SOUND WITH LIMITS (`judge/D81_derivation_rev7.md`); §9.3 adopts its reading, names the dimensional reductions as assumptions and sets up the resumable run; §9.4 defers the frozen run before launch (measured cost about 33 h per march; tiny-grid test diverged or wandered) and writes down sketch S1. §9.5 stops S1; the 3D solver supersedes it. §10 replaces K2b by K2c, time-accurate in boxes of many periods on the 3D solver (2D-3C, nx = 1); judged UNSOUND narrowly (`judge/D81_derivation_rev8.md`); §10.1 applies its fixes, adds a committed pre-check, and fixes a solver defect it found (explicit x–z diffusion of k and ω unstable in the channel; option hz_imp); re-judge owed.
 
 ### §0. Idea, exact inputs, the one link, and kill test K1 (committed before evaluation)
 
@@ -13216,3 +13216,155 @@ about 3D flow. It is not evidence for a law (host numbers chosen, fact 64).
   - channel +3.494 (N 128), +3.479 (N 192).
 - The step cost at nx = 1.
 - No nonlinear D81 or C1 state.
+
+#### §10.1 Revision of the K2c freeze (2026-12-17; judge DERIVATION report 9, UNSOUND narrowly, `judge/D81_derivation_rev8.md`; all eleven findings). §10 stands except where this section changes it. Still no nonlinear D81 or C1 state on the flow3d solver at this commit.
+
+**Fixes 1 and 3: one class per run, and the decision is read on drag.**
+- Window W:
+  - The averaging window is [100, T_end].
+  - A run stopped as STEADY (allowed only at t ≥ 50) has W = its final state.
+- Roll amplitude a_v: the time mean over W of the box rms of v, √(½ ∫ ⟨v²⟩_z dy), with Clenshaw–Curtis weights in y
+  and the plain mean over the z-grid.
+- Per run, in this order:
+  1. VOID: any VOID rule of §10, applied as in fix 11.
+  2. UNRESOLVED: the SE bound of fix 4 fails after the one extension, or a band-edge case under fix 5.
+  3. ROLL if a_v ≥ 0.01; otherwise WEAK.
+
+  ROLL and WEAK are disjoint and exhaustive. The roll class is a reading.
+- The decision is read on the drag of every resolved state, ROLL or WEAK.
+- §10's "a D81 NO ROLL is a fault: VOID" is withdrawn, with its reason.
+  - That rule belonged to K2b. There a capped implicit march could land on the unstable base.
+  - A time-accurate integration from a generic seed cannot reach an unstable fixed point except on a set of measure
+    zero.
+  - A D81 state with a_v < 0.01 is therefore a physical outcome: the rolls saturate weakly or die. Its drag (near the
+    1D value, −11.5%) KILLs by rule 1 when it lies outside the band.
+
+**Fix 2: seeds, grids and time step, one rule** (on the decision number x: e for Couette, Δ for the channel).
+For a pair (seed a, seed b), (R1, R2) or (dt 0.01, dt 0.005):
+- Either member VOID or UNRESOLVED → the pair is UNRESOLVED. This is §9.2 fork 2, extended to UNRESOLVED; the ROLL
+  member is reported, not carried.
+- Both resolved and agreeing within tol → the reference member is carried: seed a, R2, dt 0.01.
+- Both resolved and disagreeing:
+  - both outside the band on the same side → **KILL** (every state reached fails);
+  - otherwise → UNRESOLVED (the box allows two states, or the grid is not converged).
+- A row's value is carried only if all three pairs give a carried value. Each KILL stands on its own row.
+
+**Fix 4: SE.**
+- W is split into 4 equal consecutive batches. For each batch, x_b is the composite error of that batch's time- and
+  z-mean profile, with its own mean wall speed (Couette) or its own Δ (channel).
+- SE = std(x_b, ddof = 1)/√4.
+- The carried x is the composite of the whole-window mean profile, not the mean of the x_b.
+- SE = 0 for STEADY.
+- Bounds: SE ≤ 0.3 point (Couette e), ≤ 0.1 point (channel Δ).
+
+**Fix 5: tolerance and band edges, declared.**
+- tol(a, b) = 0.02·max(|a|, |b|, 1) + 2√(SE_a² + SE_b²) point.
+- For STEADY states (SE = 0) this is exactly §9.1's rule and the AGENTS.md rule (two resolutions within 2%).
+- For unsteady states it departs from both by the statistical term. Declared: time-averaged numbers cannot agree
+  more closely than their noise. The result must state that resolutions agree within 2% plus 2 SE, not within 2%.
+- Band edges: if the carried x lies within 2·SE of a band edge (±3%, or |Δ| = 1), the row is UNRESOLVED.
+  For STEADY states this is the plain band.
+
+**Fix 6: the seed, exactly.**
+- Seeded modes: k_x = 0 and z-mode index m = 1 … 15 (and their conjugates), where k_z = 2πm/L_z. The mean (0, 0) is
+  not seeded. The Nyquist mode does not exist in the solver.
+  - Couette: wavelengths L_z/m from 4πh to 0.84h; K2a's 1.64h is m ≈ 7.7, and the DNS 4–5h is m ≈ 2.5–3.
+  - Channel: from πh to 0.21h; K2a's 0.315h is m ≈ 10.
+- Per mode, with i = 0 … 10:
+  - v̂_m(y) = (1 − y²)² Σ c_{m,i} T_i(y) and η̂_m(y) = (1 − y²) Σ d_{m,i} T_i(y);
+  - c and d complex standard normal from numpy default_rng(seed), drawn in the order c then d, each of shape (15, 11);
+  - equal weight on every m: white in m, so no box mode is favoured.
+- The draw is the same on R1 and R2 (15 ≤ M_z on every grid). The field is scaled so that max |v| on the dealiased
+  grid equals A.
+- §10's damping factor e^{−|k_z|/2} and its claim that "neither seed favours a period" are withdrawn.
+- What the seed design can claim: equal initial weight on the periods the box admits, m = 1 … 15. It cannot claim
+  period selection independent of the box. The roll count chosen is a reading.
+
+**Fix 7: U_c⁺ under a free Galilean mean.**
+- With drive = 'shear' both wall speeds are free. Mean momentum ∫U dy is conserved exactly, since the two wall
+  stresses cancel. The wall-speed sum c(t) = ½(U(+1) + U(−1)) is not pinned.
+- The instantaneous profile is taken in the walls' mean frame: U − c(t). U_c⁺(t) = ½(U(+1) − U(−1)).
+- The §9 symmetrisation is applied to the time- and z-mean of U − c(t), with U_c⁺ the time mean of U_c⁺(t).
+- The time series of c is a reading.
+
+**Fix 8: solver evidence, corrected, and a solver defect found by it** (numbers from
+`validation/turbmom_d81_k2c_pre.py` and its log, committed with this section).
+- R4 of the stage-2 check covers Couette at Re_τ 500 only. The channel had no growth rate on the flow3d stepper.
+- **Defect.** The first run of the pre-check computed the channel rate at β h 19.97, Re_τ 2000, with §10's settings.
+  - At dt 0.01 it blew up (LinAlgError).
+  - At dt 0.005 it gave g ≈ 12–14, against K2a's 1.25.
+  - Cause: the k–ω step treats the x–z diffusion of k and ω explicitly. That is unstable once
+    dt·Γ·k_max² ≳ 2, and the channel's short period (and the π h box at nz 96–144) lies far past that limit.
+  - §10's channel runs would have been VOID or wrong. Couette is inside the limit.
+  - The disclosed history of that run is in the pre-check's docstring.
+- **Fix (solver option, default off; `RansParams.hz_imp`).** The increment of the k and Λ column step is passed
+  through (1 − dt Γ_max ∇_h²)⁻¹. This is Douglas–Dupont in x–z, by approximate factorisation.
+  - A steady state is unchanged by it.
+  - The explicit x–z part is stable for any dt when Γ ≤ Γ_max.
+  - The default path is bit-identical: the stage-1, stage-2 and shear-drive checks reproduce their logs.
+- **Settings (replacing §10's single dt = 0.01 and ν_imp = 3×).** All K2c runs use hz_imp on.
+
+  | row | dt | dt pair |
+  |---|---|---|
+  | Couette | 0.01 | 0.005, on R2 seed a |
+  | channel | 0.005 | 0.0025, on R1 seed a (cost) |
+
+  - ν_imp is adaptive. It starts at 1.5 max ν_t of the base. Every 100 steps, if max ν_t > 1.1 ν_imp or < 0.5 ν_imp,
+    it is reset to 1.5 max ν_t and the implicit factors are rebuilt. This is deterministic, and the value is
+    checkpointed.
+  - VOID if max ν_t > 1.2 ν_imp at any check, before the reset.
+- **Pre-check results (P2, hz_imp on, ν_imp 1.5×):**
+  - channel D81: g = 1.2131 (dt 0.005) and 1.2329 (dt 0.0025); the extrapolation 1.2527 is within 0.17% of K2a's 1.25055;
+  - Couette D81: g = 0.9129 (dt 0.01) and 0.9163 (dt 0.005); the extrapolation 0.9198 (K2a 0.9195 at Re_τ 500, reading);
+  - ν_imp 1.5× against 1.2×: −0.60% (channel, dt 0.005) and −0.13% (Couette, dt 0.01);
+  - hz_imp on against off (Couette, dt 0.005): −0.03%;
+  - time-step error of the linear rate: −3.2% at the channel's dt 0.005 and −0.75% at the Couette's dt 0.01 (half that at the paired dt).
+
+  The dt pair measures about the full time error of the frozen runs.
+- Not shown:
+  - nonlinear stability at these settings;
+  - that the time error of a saturated drag is as small as that of a growth rate.
+
+  The dt pair decides the second.
+- Resume with hz_imp on is bit-identical (P4). S2 of the shear-drive check covers the 1D C0 steady state. S3 checks
+  the resume of the 3D rdt2 problem over 10 steps.
+
+**Fix 10: grids.**
+- Couette R1 becomes N 128 (y1⁺ 0.15), so the y ratio R1:R2 is 1.5. Channel R1 and R2 change in z to nz 96 and 144:
+  9.6 and 14.4 points per K2a period.
+
+  | row | R1 (N, nz) | R2 (N, nz) |
+  |---|---|---|
+  | Couette, L_z 4πh | 128, 64 | 192, 96 |
+  | channel, L_z πh | 128, 96 | 192, 144 |
+
+- The C0 composites on these grids are in the pre-check log: Couette −11.509 (N 128), −11.519 (N 192); channel +3.494 (N 128), +3.479 (N 192); all within 0.011 point of fact 62. The cost per step: 0.075 / 0.234 s (Couette R1 / R2), 0.116 / 0.356 s (channel R1 / R2).
+
+**Jobs and cost (replacing §10's list).**
+- D81: 2 rows × 2 grids × 2 seeds, plus the 2 dt-pair jobs.
+- C1 (reading): 2 rows, R1, seed a.
+- C0 (control): 2 rows, R2, seed a, stopped once the perturbation energy is below 10⁻¹² of its start.
+- About 31 CPU-hours (the channel at dt 0.005 is two thirds of it), about 8 h on 4 processes.
+
+**Fix 11: minor.**
+- A C0 control failure STOPs the script. It is not a VOID.
+- The channel τ̄_w rule stays at 0.1%. τ̄_w is the time mean over W of the instantaneous mean wall shear. A drift of
+  U_b inside W can trip it, which gives no verdict, never a wrong one.
+- rms is defined in fix 1.
+
+**Fix 9: SEEN, completed.**
+- Everything in §9.1's list.
+- §9.4's throwaway tiny-grid smoke on rolls.Problem. The D81 Couette march sat at realizable rolls (max|v| 0.83,
+  max St 1.58) while still changing by 15–25% per step, and the A = 0.5 seed diverged by step 293.
+- §9.5's sketch S1, stopped at step 24 with no number kept.
+- The stage-2 and shear-drive checks, and the pre-check log (1D C0 composites, linear growth rates, costs).
+- No nonlinear state on the flow3d solver, for any model.
+- The bands predate all of the above.
+
+**What K2c may claim** (the judge's wording, adopted): the screen-grade, time-averaged 2D-3C drag of the states reached
+from the two committed draws in boxes of 4πh (Couette) and πh (channel), above y⁺ 100. It may not claim:
+- period selection independent of the box or the seed spectrum;
+- stability or uniqueness;
+- anything about 3D flow;
+- convergence to the plain 2% standard where SE enters tol;
+- law evidence.

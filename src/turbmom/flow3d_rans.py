@@ -106,6 +106,7 @@ class RansParams(F.Params):
     sigma: float = 1.0
     sigma_s: float = 1.0
     om_floor: float = 1e-10          # positivity floor for om (numerical; every use is counted)
+    hz_imp: bool = False             # Douglas-Dupont in x-z for k and om (see komega_step); default off
 
 
 @dataclass
@@ -450,6 +451,21 @@ class Solver(F.Solver):
         out[:, rows] = vals
         return np.ascontiguousarray(out.T).reshape(self._pshape())
 
+    def _hz(self, D, a):
+        """(1 - a (d_xx + d_zz))^-1 D on the dealiased grid (spectral in x and z; Nyquist kept, as in the x-z
+        diffusion). Option hz_imp: the x-z diffusion of k and Lam stays explicit in the column step, and the increment
+        of the step is then passed through this operator with a = dt Gamma_max (Douglas & Dupont 1970 in x-z,
+        approximate factorisation): (1 - a lap_h)(f_new - f) = f_col - f. A steady state (f_col = f) is unchanged, so
+        steady states do not depend on the option; with Gamma <= Gamma_max the explicit x-z part is stable for any
+        dt (amplification (1 + a' k^2 (Gamma_max - Gamma))/(1 + a' k^2 Gamma_max) in (-1, 1]). Without it the
+        explicit x-z diffusion needs dt Gamma k_max^2 <~ 2 (tried: the channel at Re_tau 2000, beta h 20, blows up
+        at dt 0.005)."""
+        if self.nxp == 1 and self.nzp == 1:
+            return D
+        H = np.fft.rfftn(D, axes=(1, 2))
+        H /= 1.0 + a * (self.kzp2[:, None] + self.kxp2[None, :])
+        return np.fft.irfftn(H, s=(self.nzp, self.nxp), axes=(1, 2))
+
     def komega_step(self, s):
         p, dt = self.p, self.dt
         _, vel, A = self.gradients(s)
@@ -471,6 +487,9 @@ class Solver(F.Solver):
         c1 = Gy - 2.0 * G * r1
         c0 = G * (2.0 * r1**2 - r2) - Gy * r1
         Ln = self._columns(dg, G, c1, c0, rhs, self.om_rows, self.lam_rows)
+        if p.hz_imp:
+            kn = k + self._hz(kn - k, dt * float(np.max(T["k_G"])))
+            Ln = L + self._hz(Ln - L, dt * float(np.max(G)))
         on = Ln * im
         on[[0, self.N]] = self.om_wall
         on[self.om_rows] = self.om_wall

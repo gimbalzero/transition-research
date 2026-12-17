@@ -1,0 +1,30 @@
+Pre-freeze check for D81 K2c (P1 C0 bases and composites, P2 linear growth on the flow3d stepper, P3 cost).
+P1 C0 1D bases (Couette shear-driven tau_w 1; channel Px 1), fact-62 composite drag error
+   couette N 128: e -11.5085% (fact 62 -11.52; diff +0.011); U_c 18.79972207; tau_w +1.000000000000 / +1.000000000000; final change 3.4e-12; steps 2422; clips 0 / 0
+   couette N 192: e -11.5189% (fact 62 -11.52; diff +0.001); U_c 18.80587014; tau_w +1.000000000000 / +1.000000000001; final change 8.5e-12; steps 2426; clips 0 / 0
+   channel N 128: e +3.4944% (fact 62 +3.49; diff +0.004); U_b 19.15209026; tau_w +0.999999999996 / -0.999999999996; final change 1.1e-11; steps 4841; clips 0 / 0
+   channel N 192: e +3.4786% (fact 62 +3.49; diff -0.011); U_b 19.15120592; tau_w +0.999999999999 / -0.999999999995; final change 1.3e-11; steps 4857; clips 0 / 0
+P1: PASS
+P2 linear growth rate g (u_tau/h), D81 rdt2, power iteration T 20, nz 4 at the K2a period, N 128
+   channel beta h 19.9698: hz_imp True, nu_imp 1.5 max nu_t, dt 0.005: g +1.2131295 (last change 3.5e-07; clips 0 / 0)
+   channel beta h 19.9698: hz_imp True, nu_imp 1.5 max nu_t, dt 0.0025: g +1.2329010 (last change 3.9e-07; clips 0 / 0)
+   couette beta h 3.8256: hz_imp True, nu_imp 1.5 max nu_t, dt 0.01: g +0.9128997 (last change 6.7e-10; clips 0 / 0)
+   couette beta h 3.8256: hz_imp True, nu_imp 1.5 max nu_t, dt 0.005: g +0.9163378 (last change 4.1e-10; clips 0 / 0)
+   channel beta h 19.9698: hz_imp True, nu_imp 1.2 max nu_t, dt 0.005: g +1.2204231 (last change 3.5e-07; clips 0 / 0)
+   couette beta h 3.8256: hz_imp True, nu_imp 1.2 max nu_t, dt 0.01: g +0.9141239 (last change 3.8e-09; clips 0 / 0)
+   couette beta h 3.8256: hz_imp False, nu_imp 1.5 max nu_t, dt 0.005: g +0.9166251 (last change 2.9e-09; clips 0 / 0)
+   channel: extrapolation dt -> 0 +1.2526725; reading: error at dt 0.005 -3.157e-02, at dt 0.0025 -1.578e-02
+   channel: extrapolated vs K2a G2 +1.25055: rel +1.697e-03
+   channel: dt 0.005: nu_imp 1.5x vs 1.2x rel -5.976e-03
+   couette: extrapolation dt -> 0 +0.9197758; reading: error at dt 0.01 -7.476e-03, at dt 0.005 -3.738e-03
+   couette: reading only (K2a's +0.919457 is at Re_tau 500): rel +3.468e-04
+   couette: dt 0.01: nu_imp 1.5x vs 1.2x rel -1.339e-03
+   couette: dt 0.005: hz_imp on vs off rel -3.135e-04
+P2: PASS
+P4 resume with hz_imp on, rdt2, 3D 8 x 33 x 8, channel Re_tau 180 (max |k change| 7.57e-01): bit-identical True: PASS
+Reading P3: cost of one rdt2 step, couette, nx 1, N 128, nz 64, Lz 4 pi: 0.075 seconds
+Reading P3: cost of one rdt2 step, couette, nx 1, N 192, nz 96, Lz 4 pi: 0.234 seconds
+Reading P3: cost of one rdt2 step, channel, nx 1, N 128, nz 96, Lz 1 pi: 0.116 seconds
+Reading P3: cost of one rdt2 step, channel, nx 1, N 192, nz 144, Lz 1 pi: 0.356 seconds
+Run time 153 s
+ALL PASS
