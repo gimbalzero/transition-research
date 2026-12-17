@@ -1,0 +1,108 @@
+Dedalus results: data/dedalus_wall1d/results.csv (48 records)
+Dedalus N per element: [('32', '48')]
+rows expected 24, in CSV 24: MATCH
+rows: channel180 (180), channel186 (186.337), channel550 (550), channel934 (934), channel2000 (2000), channel4179 (4179), couette170 (170.447), couette258 (258.425), couette509 (509.474), couette989 (989.393), couette1033 (1033.13), couette1975 (1975.31), open_channel181 (180.686), open_channel541 (540.578), open_channel994 (994.435), open_channel1996 (1995.78), open_channel3009 (3008.96), open_channel6010 (6010.12), pipe496 (495.6), pipe1132 (1132.2), pipe1972 (1972), pipe3027 (3027.3), pipe6008 (6007.9), pipe12055 (12054.6)
+
+Differences are ours/Dedalus - 1 in percent, signed (U = U_b, or U_c for Couette; C_f from rans1d.drag).
+def = scorecard grid (n 400, y1+ 0.05); ref = n 800, y1+ 0.025. D1 = Dedalus |U(N_hi)/U(N_lo) - 1|.
+
+== S-A
+row               model             U Dedalus        D1   dU def %  dCf def %   dU ref %  dCf ref %  def/ref  D2
+channel180        sa            15.8738842835   1.3e-10  +0.008542   -0.01708  +0.001042  -0.002083      8.2  PASS
+channel186        sa            15.9518237468   2.7e-09  +0.008807   -0.01761 +0.0009641  -0.001928     9.14  PASS
+channel550        sa            18.4223359774   2.7e-15  +0.004374  -0.008747  +0.001186  -0.002371     3.69  PASS
+channel934        sa            19.6834052320   4.4e-16  +0.002696  -0.005392  +0.002131  -0.004262     1.27  PASS
+channel2000       sa            21.5243574908   3.9e-13  +0.002187  -0.004374  +0.003062  -0.006124    0.714  PASS
+channel4179       sa            23.3170754003   4.2e-12   +0.00379   -0.00758   +0.00275    -0.0055     1.38  PASS
+couette170        sa            19.2717900532   2.7e-15  +0.005224   -0.01045  +0.001536  -0.003073      3.4  PASS
+couette258        sa            20.2011882561   0.0e+00  +0.005841   -0.01168  +0.001705   -0.00341     3.43  PASS
+couette509        sa            21.7977880953   3.3e-16  +0.006909   -0.01382  +0.001994  -0.003988     3.46  PASS
+couette989        sa            23.3973470261   3.0e-13  +0.008061   -0.01612  +0.002305   -0.00461      3.5  PASS
+couette1033       sa            23.5021687365   6.8e-14   +0.00814   -0.01628  +0.002326  -0.004652      3.5  PASS
+couette1975       sa            25.0766036439   3.3e-12  +0.009375   -0.01875  +0.002658  -0.005315     3.53  PASS
+open_channel181   sa            15.8824642032   2.3e-10  +0.008576   -0.01715  +0.001033  -0.002066      8.3  PASS
+open_channel541   sa            18.3816569522   2.4e-15  +0.004445  -0.008889  +0.001158  -0.002315     3.84  PASS
+open_channel994   sa            19.8341183957   2.2e-16  +0.002566  -0.005132  +0.002242  -0.004485     1.14  PASS
+open_channel1996  sa            21.5192310903   3.9e-13  +0.002185  -0.004371  +0.003061  -0.006123    0.714  PASS
+open_channel3009  sa            22.5173571828   3.3e-12  +0.002847  -0.005695  +0.003012  -0.006025    0.945  PASS
+open_channel6010  sa            24.2023774724   7.8e-13  +0.005195   -0.01039  +0.002389  -0.004778     2.17  PASS
+pipe496           sa            17.0214012280   5.1e-15   +0.00422  -0.008439  +0.001029  -0.002057      4.1  PASS
+pipe1132          sa            19.0153073849   6.7e-16   +0.00539   -0.01078  +0.001492  -0.002985     3.61  PASS
+pipe1972          sa            20.3652626943   1.7e-13  +0.006136   -0.01227  +0.001843  -0.003686     3.33  PASS
+pipe3027          sa            21.4101124240   1.1e-12  +0.006793   -0.01358  +0.002119  -0.004238     3.21  PASS
+pipe6008          sa            23.0818732302   3.3e-12   +0.00804   -0.01608  +0.002507  -0.005014     3.21  PASS
+pipe12055         sa            24.7804438816   1.7e-12  +0.009551    -0.0191  +0.002826  -0.005652     3.38  PASS
+
+== k-omega 2006 (no limiter)
+row               model             U Dedalus        D1   dU def %  dCf def %   dU ref %  dCf ref %  def/ref  D2
+channel180        komega2006    15.1129325085   1.6e-11  +0.007443   -0.01488  +0.002188  -0.004375      3.4  PASS
+channel186        komega2006    15.2182906549   5.4e-12  +0.007574   -0.01515  +0.002222  -0.004444     3.41  PASS
+channel550        komega2006    18.3311833237   7.9e-12   +0.01084   -0.02168  +0.003121  -0.006241     3.47  PASS
+channel934        komega2006    19.7647744373   8.4e-12   +0.01236   -0.02471  +0.003532  -0.007063      3.5  PASS
+channel2000       komega2006    21.7677626585   8.2e-12    +0.0145   -0.02899  +0.004106  -0.008212     3.53  PASS
+channel4179       komega2006    23.6657365711   7.9e-12   +0.01658   -0.03314  +0.004658  -0.009315     3.56  PASS
+couette170        komega2006    18.5039903522   4.7e-12   +0.01006   -0.02012  +0.002957  -0.005914      3.4  PASS
+couette258        komega2006    19.5979762353   4.4e-12   +0.01104   -0.02208  +0.003221  -0.006442     3.43  PASS
+couette509        komega2006    21.3506158564   4.5e-12   +0.01268   -0.02536  +0.003659  -0.007318     3.47  PASS
+couette989        komega2006    23.0406933108   4.3e-12   +0.01435   -0.02869    +0.0041    -0.0082      3.5  PASS
+couette1033       komega2006    23.1503026613   4.2e-12   +0.01446   -0.02891   +0.00413  -0.008259      3.5  PASS
+couette1975       komega2006    24.7870946378   4.2e-12   +0.01616    -0.0323  +0.004577  -0.009153     3.53  PASS
+open_channel181   komega2006    15.1245374718   1.6e-11  +0.007449    -0.0149  +0.002194  -0.004387      3.4  PASS
+open_channel541   komega2006    18.2836532265   7.9e-12   +0.01078   -0.02155  +0.003111  -0.006222     3.46  PASS
+open_channel994   komega2006    19.9319421856   8.7e-12   +0.01253   -0.02506   +0.00358   -0.00716      3.5  PASS
+open_channel1996  komega2006    21.7622784704   8.2e-12   +0.01449   -0.02898  +0.004105  -0.008209     3.53  PASS
+open_channel3009  komega2006    22.8233792078   8.1e-12   +0.01564   -0.03128   +0.00441  -0.008819     3.55  PASS
+open_channel6010  komega2006    24.5923462668   8.2e-12   +0.01762   -0.03523  +0.004931  -0.009861     3.57  PASS
+pipe496           komega2006    16.8876244751   5.2e-12  +0.009344   -0.01869  +0.002702  -0.005403     3.46  PASS
+pipe1132          komega2006    19.1865297377   1.1e-11   +0.01186   -0.02372  +0.003384  -0.006768     3.51  PASS
+pipe1972          komega2006    20.6690989900   8.3e-12   +0.01348   -0.02695  +0.003822  -0.007643     3.53  PASS
+pipe3027          komega2006    21.7921889660   8.2e-12   +0.01472   -0.02943  +0.004151  -0.008301     3.55  PASS
+pipe6008          komega2006    23.5609623488   8.4e-12   +0.01669   -0.03337  +0.004675  -0.009349     3.57  PASS
+pipe12055         komega2006    25.3356933376   9.6e-12   +0.01872   -0.03743   +0.00521   -0.01042     3.59  PASS
+
+== summary (|difference| at the default grid, percent)
+sa         dU_def   max 0.009551  median 0.005616
+sa         dCf_def  max 0.0191  median 0.01123
+sa         dU_ref   max 0.003062  median 0.002125
+sa         dCf_ref  max 0.006124  median 0.00425
+sa         D1 max 2.7e-09 (criterion 1e-07): PASS; D2 (0.1%): 24/24 rows pass
+sa         D2 failures: none
+komega2006 dU_def   max 0.01872  median 0.01308
+komega2006 dCf_def  max 0.03743  median 0.02616
+komega2006 dU_ref   max 0.00521  median 0.00374
+komega2006 dCf_ref  max 0.01042  median 0.00748
+komega2006 D1 max 1.6e-11 (criterion 1e-07): PASS; D2 (0.1%): 24/24 rows pass
+komega2006 D2 failures: none
+
+== reading: k-omega 2006 with the stress limiter (C_lim = 7/8), Dedalus only; C_f(limiter)/C_f(none) - 1
+row                 max C_lim S/(sqrt(b*) w)  dCf limiter %  note
+channel180                          0.924923             +0  inactive
+channel186                          0.924590             +0  inactive
+channel550                          0.918203             +0  inactive
+channel934                          0.916809             +0  inactive
+channel2000                         0.915725             +0  inactive
+channel4179                         0.915221             +0  inactive
+couette170                          0.914848             +0  inactive
+couette258                          0.914793             +0  inactive
+couette509                          0.914763             +0  inactive
+couette989                          0.914756             +0  inactive
+couette1033                         0.914756             +0  inactive
+couette1975                         0.914754             +0  inactive
+open_channel181                     0.924886             +0  inactive
+open_channel541                     0.918262             +0  inactive
+open_channel994                     0.916687             +0  inactive
+open_channel1996                    0.915727             +0  inactive
+open_channel3009                    0.915402             +0  inactive
+open_channel6010                    0.915079             +0  inactive
+pipe496                             0.919202             +0  inactive
+pipe1132                            0.916771             +0  inactive
+pipe1972                            0.915929             +0  inactive
+pipe3027                            0.915526             +0  inactive
+pipe6008                            0.915146             +0  inactive
+pipe12055                           0.914950             +0  inactive
+  channel       dCf limiter: min +0%  max +0%  (6 rows)
+  couette       dCf limiter: min +0%  max +0%  (6 rows)
+  open_channel  dCf limiter: min +0%  max +0%  (6 rows)
+  pipe          dCf limiter: min +0%  max +0%  (6 rows)
+
+run time 6 s
