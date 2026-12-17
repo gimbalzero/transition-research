@@ -3,13 +3,15 @@
       35   1000  12.13 2.80263137e-03    +0.2485    +5.0707 2.91575601e-03    -1.3074    +5.1155
       69   1000  11.96 2.72999868e-03    +0.0605    +1.2996 2.85261725e-03    -1.1012    +1.0620
      137   1000  10.88 2.71015566e-03    -0.0367    +0.2961 2.84137110e-03    -0.8666    +0.0467
-V1 grids run: [35, 69, 137] -> FAIL (needs 137, 273, 545)
+     273   2000  11.07 2.70564407e-03    -0.0404    +0.0429 2.84309251e-03    -0.6367    -0.1700
+V1 grids run: [35, 69, 137, 273] -> FAIL (needs 137, 273, 545)
 V2 grid 35: V2a: rms[Rho] down 10 orders
 V2 grid 69: V2a: rms[Rho] down 10 orders
 V2 grid 137: V2a: rms[Rho] down 10 orders
+V2 grid 273: V2a: rms[Rho] down 10 orders
 V2 -> PASS
 V3 -> FAIL
-Reading wall time: 35: 3 s on 4 ranks, 69: 9 s on 4 ranks, 137: 34 s on 4 ranks (wall time)
+Reading wall time: 35: 3 s on 4 ranks, 69: 9 s on 4 ranks, 137: 34 s on 4 ranks, 273: 368 s on 4 ranks (wall time)
 
 === SST-Vm (SU2 SST_OPTIONS= V1994m, VORTICITY) vs TMR SST-Vm
     grid  iters   drop   Cf(0.97) SU2 vs CFL3D % vs FUN3D %         CD SU2 vs CFL3D % vs FUN3D %
