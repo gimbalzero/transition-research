@@ -43,6 +43,9 @@ hot paths (owner, 2026-12-17).
    - A `limiter` option for k-ω 2006 (Wilcox's C_lim = 7/8), with the effect on each scored row reported.
    - Dedalus (community-verified, Chebyshev NLBVP with Newton) as the independent code for every 1D wall row, per
      the owner's preference.
+   - **Done for the 1D wall rows (d5c6449).** `validation/turbmom_dedalus_wall1d.log`: Dedalus 3.0.5 converged to
+     about 10⁻⁹. Our S-A and k-ω 2006 agree with it within 0.1% on all 24 rows; the largest difference is about
+     0.035% in Cf. The k-ω limiter is inactive in every parallel row. Similarity rows are still owed.
 4. **Our `rans2d` against SU2** on the step, hump and hill, on the same grids. Our 2D code stays for custom stress
    models (plugging into SU2 needs C++), but only once it reproduces SU2's S-A/SST on the same grid.
 5. **A Dedalus cross-check of `flow3d`** for one turbulent-model state, after stage 2.
