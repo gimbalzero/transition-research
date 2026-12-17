@@ -13063,3 +13063,20 @@ unchanged. The resume state carries the rejection count.
 - If steady: the sign of the drag change against the 1D base, in both flows.
 - What it decides: whether the claim test must be time-accurate with time-averaged drag (lifting A-ST) or may stay
   steady, and whether a cheaper Jacobian is needed before any frozen run. It decides nothing about D81.
+
+#### §9.5 Sketch S1 stopped; the 3D solver supersedes it (2026-12-17)
+- S1 was stopped by the coordinator at step 24 of 1500, in both flows. Its residual rose on nearly every step, so
+  every step rebuilt the Jacobian (about 20 s at R1), and the run would have taken about a day. No question of §9.4
+  was answered, and no number is kept.
+- The owner directed, the same day, a 3D time-accurate solver: `src/turbmom/flow3d.py`, Kim–Moin–Moser
+  velocity–vorticity form, Fourier × Chebyshev, RK3/CN, matrix-free. nx = 1 recovers the 2D-3C problem, so A-2D3C
+  and A-ST can be lifted in one code path.
+- Its known-answer checks were fixed before it was written:
+  - Orr–Sommerfeld at Re 10⁴ (Orszag 1971) and the critical point Re 5772.22;
+  - an oblique mode against Squire's transformation, and a Squire mode;
+  - exact laminar Couette and Poiseuille flow;
+  - energy conservation of the nonlinear term, and the divergence;
+  - the rotating-Couette onset at 1707.762, and saturation against this solver's 2D-3C result within 1%;
+  - bit-identical resume.
+- The 3D K2b is to be frozen and judged only after a stage-2 check: the 3D solver with the π-only host reproduces
+  the 1D base and K2a's growth rates.
