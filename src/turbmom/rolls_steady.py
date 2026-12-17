@@ -20,6 +20,8 @@ a secant iteration on the wall speed U_w (walls 0 and U_w) until the z- and wall
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import scipy.sparse as sps
 import scipy.sparse.linalg as spla
@@ -33,6 +35,7 @@ REFRESH = 6
 TOL = 1e-9
 MAXSTEP = 400
 OM_MIN = 1e-10
+DT_CUT = 4.0        # dt divisor after a rejected step (reject option only)
 UPD_FLOOR = 1e-13     # an update at round-off ends the march at any dt
 RES_FLOOR = 1e-12     # a rise of the equilibrated residual below this is round-off and does not hold dt
 
@@ -77,7 +80,18 @@ def _scales(pr, Q):
     return sc
 
 
-def ptc(pr, Q0, beta, source=None, verbose=False, dt_max=None, maxstep=MAXSTEP, dt0=DT0):
+class Interrupted(Exception):
+    """Raised by ptc when _abort_at is reached (used only by the resume check to simulate a killed process)."""
+
+
+def _save(path, **a):
+    tmp = str(path) + ".tmp.npz"
+    np.savez(tmp, **a)
+    os.replace(tmp, path)
+
+
+def ptc(pr, Q0, beta, source=None, verbose=False, dt_max=None, maxstep=MAXSTEP, dt0=DT0, ckpt=None, _abort_at=None,
+        reject=None):
     """Steady state of pr on the (y, z) grid. Returns (Q, info dict).
 
     dt_max (capped march): dt never exceeds dt_max, and convergence is upd <= TOL alone. With dt_max < 1/lambda for
@@ -86,21 +100,43 @@ def ptc(pr, Q0, beta, source=None, verbose=False, dt_max=None, maxstep=MAXSTEP, 
     validation/turbmom_rolls_saturation_check.py). Without dt_max, dt grows to Newton and an unstable root (e.g. the
     1D base) attracts the iteration.
     info: steps, hist, res (final equilibrated max residual), clipped (nodes changed by the positivity clip at the
-    last step)."""
+    last step).
+    ckpt (path of a .npz): the full march state is written atomically after every step (Q, dt, rn_old, age, the step
+    count, hist, and the state at which the lagged Jacobian was built); if the file exists the march resumes from it.
+    J, its row scaling and the LU are rebuilt from that state, so a resumed march equals an uninterrupted one bit
+    for bit (validation/turbmom_rolls_resume_check.py).
+    reject (factor > 1, or None = off): a step whose equilibrated residual is not finite, or exceeds reject times the
+    previous step's, is undone; dt is divided by DT_CUT and the Jacobian is rebuilt at the restored state. info
+    reports the number of rejected steps. Rejected steps count towards maxstep."""
     nf, ny, nz = Q0.shape
     perm = _order(nf, ny, nz)
     B = np.repeat(pr.dyn[:, :, None], nz, axis=2).astype(float).ravel()[perm]
     Q = Q0.copy()
     s = 0.0 if source is None else source
     res = lambda Q: (pr.residual(Q, beta) - s)
-    r = res(Q)
     dt = dt0
     rn_old = None
     lu = None; age = REFRESH
     hist = []
-    for step in range(maxstep):
+    start = 0; QJ = None; nrej = 0
+    if ckpt is not None and os.path.exists(ckpt):
+        c = np.load(ckpt)
+        Q = c["Q"].copy(); dt = float(c["dt"]); rn_old = None if np.isnan(c["rn_old"]) else float(c["rn_old"])
+        age = int(c["age"]); start = int(c["step"]); nrej = int(c["nrej"]) if "nrej" in c else 0
+        hist = [(int(h[0]), h[1], h[2], h[3]) for h in c["hist"].tolist()]
+        if c["QJ"].size:
+            QJ = c["QJ"].copy()
+            J = jacobian(pr, QJ, beta)
+            rs = 1.0 / np.maximum(abs(J).max(axis=1).toarray().ravel(), 1e-300)
+            Jl = J; dt_at = None; lu = True
+        if verbose:
+            print(f"  resumed from {ckpt} at step {start}", flush=True)
+    r = res(Q)
+    for step in range(start, maxstep):
+        if _abort_at is not None and step == _abort_at:
+            raise Interrupted(step)
         if lu is None or age >= REFRESH:
-            J = jacobian(pr, Q, beta)
+            J = jacobian(pr, Q, beta); QJ = Q.copy()
             rs = 1.0 / np.maximum(abs(J).max(axis=1).toarray().ravel(), 1e-300)
             Jl = J; age = 0; dt_at = None
         if dt_at != dt:
@@ -109,6 +145,7 @@ def ptc(pr, Q0, beta, source=None, verbose=False, dt_max=None, maxstep=MAXSTEP, 
         rv = r.ravel()[perm]
         dqv = lu.solve(rs * rv)
         dq = np.empty(nf * ny * nz); dq[perm] = dqv; dq = dq.reshape(nf, ny, nz)
+        Q_prev, r_prev = Q, r
         Q = Q + dq
         clipped = 0
         if pr.turb:
@@ -117,12 +154,20 @@ def ptc(pr, Q0, beta, source=None, verbose=False, dt_max=None, maxstep=MAXSTEP, 
             Q[3] = kq; Q[4] = wq
         r = res(Q)
         rn = float(np.max(np.abs(rs * r.ravel()[perm])))
+        if reject is not None and (not np.isfinite(rn) or (rn_old is not None and rn > reject * rn_old)):
+            Q, r = Q_prev, r_prev
+            dt = dt / DT_CUT; age = REFRESH; nrej += 1
+            hist.append((step, dt, np.inf, np.inf))
+            if ckpt is not None:
+                _save(ckpt, Q=Q, dt=dt, rn_old=np.nan if rn_old is None else rn_old, age=age, step=step + 1,
+                      hist=np.array(hist, float), QJ=np.zeros(0) if QJ is None else QJ, nrej=nrej)
+            continue
         upd = float(np.max(np.abs(dq) / _scales(pr, Q)))
         hist.append((step, dt, rn, upd))
         if verbose:
             print(f"  step {step:3d} dt {dt:.1e} res {rn:.2e} upd {upd:.2e}", flush=True)
         if upd <= TOL and (dt_max is not None or dt >= DT_DONE or upd <= UPD_FLOOR):
-            return Q, dict(steps=step + 1, hist=hist, res=rn, clipped=clipped)
+            return Q, dict(steps=step + 1, hist=hist, res=rn, clipped=clipped, rejected=nrej)
         if rn_old is not None and rn > rn_old and rn > RES_FLOOR:
             age = REFRESH                      # residual rose: refresh J next step, hold dt
         else:
@@ -130,6 +175,9 @@ def ptc(pr, Q0, beta, source=None, verbose=False, dt_max=None, maxstep=MAXSTEP, 
             dt = min(dt * grow, 1e14 if dt_max is None else dt_max)
             age += 1
         rn_old = rn
+        if ckpt is not None:
+            _save(ckpt, Q=Q, dt=dt, rn_old=np.nan if rn_old is None else rn_old, age=age, step=step + 1,
+                  hist=np.array(hist, float), QJ=np.zeros(0) if QJ is None else QJ, nrej=nrej)
     raise RuntimeError(f"ptc VOID: not converged in {maxstep} steps (last res {hist[-1][2]:.2e}, upd {hist[-1][3]:.2e})")
 
 
@@ -145,14 +193,33 @@ def roll_amplitude(pr, Q, beta):
     return float(np.max(np.abs(v))), float(np.max(np.abs(w)))
 
 
-def couette_fixed_tau(make_problem, Q0, Uw0, beta, tol=1e-7, maxit=12, verbose=False, **ptc_kw):
+def couette_fixed_tau(make_problem, Q0, Uw0, beta, tol=1e-7, maxit=12, verbose=False, ckpt_dir=None, _abort=None,
+                      **ptc_kw):
     """Secant on the wall speed so that mean_wall_shear = 1. make_problem(Uw) -> rolls.Problem.
-    Returns (Q, Uw, problem, info)."""
+    Returns (Q, Uw, problem, info).
+    ckpt_dir: each inner march i checkpoints to ckpt_dir/solve{i}.npz and, once finished, stores its result in
+    ckpt_dir/solve{i}_done.npz; on a rerun finished marches are loaded and the unfinished one resumes, so the secant
+    replays exactly. _abort = (i, step): interrupt march i at that step (resume check only)."""
+    count = [0]
+
     def solve(Uw, Qs):
+        i = count[0]; count[0] += 1
         pr = make_problem(Uw)
+        done = None if ckpt_dir is None else os.path.join(ckpt_dir, f"solve{i}_done.npz")
+        if done is not None and os.path.exists(done):
+            c = np.load(done)
+            info = dict(steps=int(c["steps"]), res=float(c["res"]), clipped=int(c["clipped"]))
+            return c["Q"].copy(), pr, mean_wall_shear(pr, c["Q"]) - 1.0, info
         Qs = Qs.copy(); Qs[0] = Qs[0] * (Uw / max(Qs[0][-1].mean(), 1e-300))   # rescale u to the new wall speed
         Qs[0, -1, :] = Uw; Qs[0, 0, :] = 0.0
-        Q, info = ptc(pr, Qs, beta, verbose=verbose, **ptc_kw)
+        kw = dict(ptc_kw)
+        if ckpt_dir is not None:
+            kw["ckpt"] = os.path.join(ckpt_dir, f"solve{i}.npz")
+        if _abort is not None and _abort[0] == i:
+            kw["_abort_at"] = _abort[1]
+        Q, info = ptc(pr, Qs, beta, verbose=verbose, **kw)
+        if done is not None:
+            _save(done, Q=Q, steps=info["steps"], res=info["res"], clipped=info["clipped"])
         return Q, pr, mean_wall_shear(pr, Q) - 1.0, info
     U1 = Uw0; Q1, p1, f1, i1 = solve(U1, Q0)
     if abs(f1) <= tol:

@@ -1,0 +1,5 @@
+Exact-resume check of src/turbmom/rolls_steady.py (ptc and couette_fixed_tau checkpoints).
+1 manufactured rdt2, interrupted at step 5 and resumed: steps 17 / 17, max |dQ| 0.0e+00, history equal True: PASS
+1 manufactured rdt2, interrupted at step 6 and resumed: steps 17 / 17, max |dQ| 0.0e+00, history equal True: PASS
+2 couette_fixed_tau (capped), interrupted in march 2 at step 3 and resumed: U_w np.float64(10.397201651878019) / np.float64(10.397201651878019), inner steps [29, 23, 20, 16, 11] / [29, 23, 20, 16, 11], max |dQ| 0.0e+00: PASS
+ALL PASS

@@ -12181,7 +12181,7 @@ puts both rows inside ±3%.
   standard closures, and §1's limits and reading are marked as superseded.
 
 
-## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judged SOUND WITH LIMITS (`judge/D81_derivation_rev4.md`); §7.1 amends it. §8: K2a SURVIVES to K2b, screen-grade (Couette rolls grow 10× faster than QCR's; also grows in the channel, where QCR decays; period 1.64 h, short of DNS). §9 froze K2b (nonlinear 2D-3C Couette and channel drag); judged UNSOUND (`judge/D81_derivation_rev5.md`: a Newton-like march can return to the unstable 1D root); §9.1 revises it with a capped march validated on rotating plane Couette (Rayleigh–Bénard onset to 0.02%); judged UNSOUND narrowly (`judge/D81_derivation_rev6.md`: three decision forks); §9.2 closes them; judge pass owed.
+## D81 (2026-12-16). Can the anisotropy that drives Couette rolls come from exact rapid-distortion theory, with its one open time scale fixed by the closure's own eddy viscosity? Paper first, coordinator session. Status: K1 (§1) survived, screen-grade; judged SOUND WITH LIMITS (`judge/D81_derivation.md`); revision 1 (§2) applies its findings and fixes 1–3, retracts the §1 QCR comparison, and states what K2 must freeze before it is written. §3 froze K2a; judged UNSOUND (`judge/D81_derivation_rev1.md`); §4 re-froze it (judged UNSOUND, `judge/D81_derivation_rev2.md`); §5 stopped; §6 froze K2a against committed code, screen-grade by owner decision (judged UNSOUND, `judge/D81_derivation_rev3.md`); §7 revises it with a manufactured-solution check of the physics rows and a committed base check; judged SOUND WITH LIMITS (`judge/D81_derivation_rev4.md`); §7.1 amends it. §8: K2a SURVIVES to K2b, screen-grade (Couette rolls grow 10× faster than QCR's; also grows in the channel, where QCR decays; period 1.64 h, short of DNS). §9 froze K2b (nonlinear 2D-3C Couette and channel drag); judged UNSOUND (`judge/D81_derivation_rev5.md`: a Newton-like march can return to the unstable 1D root); §9.1 revises it with a capped march validated on rotating plane Couette (Rayleigh–Bénard onset to 0.02%); judged UNSOUND narrowly (`judge/D81_derivation_rev6.md`: three decision forks); §9.2 closes them; judged SOUND WITH LIMITS (`judge/D81_derivation_rev7.md`); §9.3 adopts its reading, names the dimensional reductions as assumptions and sets up the resumable run; §9.4 defers the frozen run before launch (measured cost about 33 h per march; tiny-grid test diverged or wandered) and writes down sketch S1.
 
 ### §0. Idea, exact inputs, the one link, and kill test K1 (committed before evaluation)
 
@@ -13008,3 +13008,58 @@ slowly is withdrawn: it is computed instead.
 
 **Finding 8.** NO STEADY STATE may mean a slow march rather than an unsteady flow. It leads to no verdict, and the
 result may not claim unsteadiness.
+
+#### §9.3 Judge pass and run set-up (2026-12-17; judge DERIVATION report 8, SOUND WITH LIMITS, `judge/D81_derivation_rev7.md`: K2b may run, screen-grade, once the script follows reading A of finding 1). No change to any rule, band or class.
+
+**Finding 1, reading A, adopted.** The channel seed-agreement tolerance is 0.02·max(|Δ_a|, |Δ_b|, 1) point, read on Δ. §9.2's
+remark "the same test as on e_2D" holds only for the difference, not for the tolerance, and is withdrawn. The Couette
+convergence reference is the R2 value (finding 4, minor; as in `validation/turbmom_d81_k2b.py`).
+
+**Dimensional reductions named as ledger assumptions** (owner direction 2026-12-17, RESTART.md; judge finding 7).
+- **A-2D3C, streamwise invariance.** All three velocity components exist, but ∂/∂x = 0. Lift: the linear operator
+  with α ≠ 0 (oblique and streamwise-varying modes), first checked on a known 3D laminar answer. Then a 3D run.
+- **A-1P, one spanwise period.** The box holds one roll pair at the frozen period. Lift: boxes of several periods,
+  so the spacing is chosen by the flow.
+- **A-ST, steadiness.** Only steady roots are sought. Lift: a time-accurate 2D-3C run, then a 3D run.
+- K2b's result is limited to these three assumptions. Neither survival nor a kill speaks for 3D or unsteady flow
+  beyond them.
+
+**Long-run set-up** (owner decision 2026-12-15).
+- `rolls_steady.ptc` and `couette_fixed_tau` checkpoint and resume. The committed
+  `validation/turbmom_rolls_resume_check.py` shows that interrupted-and-resumed equals uninterrupted, bit for bit:
+  on the manufactured rdt2 march, interrupted between refreshes and at a refresh, and on the capped secant,
+  interrupted inside its second march.
+- K2b runs under `tools/run_resumable.sh`. Each (flow, model, grid, seed) job keeps its checkpoints and its finished
+  result under `validation/turbmom_d81_k2b.ckpt/` (gitignored).
+- A MemoryError, LinAlgError or ValueError inside a job is a VOID of that job, with its message.
+
+#### §9.4 K2b deferred before launch, and a sketch first (2026-12-17). The frozen rules of §9–§9.3 are unchanged and unrun.
+
+**Why the frozen run was not launched.** The deferral rests on two facts measured before launch; no frozen K2b
+number exists.
+- **Cost.** On R2 (G2, nz 32; 96k unknowns) one sparse Jacobian takes 157 s: 2880 residual evaluations of 0.058 s
+  each. One LU takes 4 s and peaks at 1.9 GB. With a refresh every 6 steps that is about 30 s a step, so one capped
+  march of 4000 steps is about 33 h. The Couette secant needs up to 14 marches.
+- **Behaviour.** A throwaway end-to-end test of the run script on tiny grids (40 and 48 half-gap cells, nz 8; not
+  the frozen grids; no number kept) gave two results.
+  - At step 559 of the A = 0.05 seed, the D81 Couette march sat at realizable rolls: max|v| 0.83, max St 1.58, and
+    the smallest eigenvalue of R/2k was 0.095. It was still changing by 15–25% per step, so it was either unsteady or
+    slow.
+  - The A = 0.5 seed on the coarser grid diverged: values reached 10¹⁰⁵ by step 293. The capped march holds dt when
+    the residual rises, but it never rejects a step. That is a solver defect, not physics.
+- Launched as frozen, K2b would most likely end in VOID or NO STEADY STATE (no verdict) after days.
+
+**Solver change, behind an option.** `ptc(reject=f)` undoes a step whose residual is not finite or exceeds f times
+the previous one, divides dt by DT_CUT = 4 and rebuilds J. The default is off, and the committed checks are
+unchanged. The resume state carries the rejection count.
+
+**Sketch S1 (screen-grade; never evidence; the decisive question is written here before it is run).**
+- Run: R1 only (G1, nz 16), D81, seed A = 0.05; the capped march with reject = 10, at most 1500 steps.
+- Couette at the base wall speed: no secant, so the shear is not held at 1. The reading is the change of the
+  z-mean U_c and of τ_w, not a composite drag.
+- Channel with G = 1/Re_τ.
+- Question: does the march reach a steady root (update ≤ 10⁻⁹, residual ≤ 10⁻⁸)? Or does it wander, as an unsteady
+  state would? The reading is the update and the roll amplitude every 20 steps.
+- If steady: the sign of the drag change against the 1D base, in both flows.
+- What it decides: whether the claim test must be time-accurate with time-averaged drag (lifting A-ST) or may stay
+  steady, and whether a cheaper Jacobian is needed before any frozen run. It decides nothing about D81.

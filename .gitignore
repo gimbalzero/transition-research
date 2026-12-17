@@ -21,6 +21,9 @@ validation/turbmom_r113_rescore.run*
 turbmom_r113_rescore.pid
 reports/turbmom_ops/first_principles/**/fp89_ckpt_*/
 validation/turbmom_r115_rescore.ckpt/
+validation/turbmom_d81_k2b.ckpt/
+validation/turbmom_d81_k2b.run.log*
+validation/turbmom_d81_k2b.pid
 # Result 114 cell checkpoints and final states (rans2d_ckpt): local, never committed
 validation/turbmom_sep_ckpt/
 validation/turbmom_r116_rescore.ckpt/
