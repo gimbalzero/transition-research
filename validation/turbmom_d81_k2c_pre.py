@@ -19,6 +19,11 @@ P2 linear growth rates on the flow3d stepper (2D-3C, nx = 1, power iteration as 
    K2a's 1.25: the explicit x-z diffusion of k and om is unstable at the channel's period (dt Gamma k_max^2 > 2). That
    run is why the option hz_imp exists and why the channel dt is 0.005; its Couette rates (stable) were 0.9147 /
    0.9172 (1.2x) and 0.9070 / 0.9136 (3x) at dt 0.01 / 0.005, T 6. It left no log.
+P5 (fixed code of src/turbmom/k2c.py, judge rev9 fixes 4-5): (a) the seed on every K2c grid has max |v| = A to
+   1e-12, no mean-mode content, zero divergence to 1e-10, and the same Chebyshev coefficients (draw(seed) twice equal);
+   (b) a run with nu_imp resets (NuImpController with every = 4 dt and hi = 0, so it resets at each check) interrupted
+   after the reset at step 4, checkpointed (state, nu_imp, controller) and resumed on a fresh solver equals the
+   uninterrupted run bit for bit (rdt2, Couette shear-driven, 2D-3C 1 x 33 x 16, Re_tau 180, hz_imp on).
 P4 resume with hz_imp on: rdt2, 3D (8 x 33 x 8), channel Re_tau 180, 4 steps, checkpoint, fresh solver, 6 steps
    equals 10 steps bit for bit.
 P3 reading: the cost of one step of rdt2 at nx = 1 on the four K2c grids (hz_imp on).
@@ -171,6 +176,60 @@ def p4_job(_=None):
     return same, float(np.max(np.abs(sa.k - s0.k)))
 
 
+def p5_job(_=None):
+    import tempfile
+    from turbmom import k2c
+    out = []
+    for geo in ("couette", "channel"):
+        for N, nz in GRIDS[geo]:
+            kw = dict(flow="couette", Px=0.0, drive="shear", tau_w=1.0) if geo == "couette" else \
+                dict(flow="channel", Px=1.0)
+            S = FR.Solver(FR.RansParams(nx=1, ny=N + 1, nz=nz, Lz=LZ[geo], Re=ROWS[geo][1], dt=0.01, model="laminar",
+                                        **kw))
+            vh, eh = k2c.seed_modes(S, 1, 0.05)
+            s = S.state_from_modes(vh, eh, U=S.laminar_U())
+            vmax = float(np.max(np.abs(S.to_physical(s.v))))
+            out.append((geo, N, nz, vmax, float(np.max(np.abs(vh[:, 0, 0]))), S.divergence(s)))
+    c1, d1 = k2c.draw(1); c2, d2 = k2c.draw(1)
+    same_draw = np.array_equal(c1, c2) and np.array_equal(d1, d2)
+
+    def make():
+        q = FR.RansParams(nx=1, ny=33, nz=16, Lz=2.0, Re=180.0, dt=2e-3, flow="couette", Px=0.0, drive="shear",
+                          tau_w=1.0, model="rdt2", nu_imp=0.05, hz_imp=True)
+        S = FR.Solver(q)
+        y = S.y
+        U = S.laminar_U() * 0.1
+        k = np.broadcast_to((0.5 * (1 - y**2))[:, None, None], S._pshape()).copy()
+        om = np.broadcast_to((20.0 + 0 * y)[:, None, None], S._pshape()).copy()
+        vh, eh = k2c.seed_modes(S, 2, 0.05, M=7)
+        return S, S.state_from_modes(vh, eh, U=U, k=k, om=om)
+
+    def run(S, s, C, n):
+        for _ in range(n):
+            S.step(s)
+            if C.due(s, S.dt):
+                C.check(S, s)
+    S, s0 = make()
+    Ca = k2c.NuImpController(hi=0.0, every=4 * 2e-3)
+    sa = s0.copy(); run(S, sa, Ca, 10)
+    S, _ = make()
+    Cb = k2c.NuImpController(hi=0.0, every=4 * 2e-3)
+    sb = s0.copy(); run(S, sb, Cb, 6)
+    nu_saved, cst = S.p.nu_imp, Cb.state()
+    with tempfile.TemporaryDirectory() as td:
+        path = Path(td) / "ckpt.npz"
+        FR.save(sb, path)
+        del sb
+        S2, _ = make()
+        sb = FR.load(path)
+    S2.set_nu_imp(nu_saved)
+    Cc = k2c.NuImpController(hi=0.0, every=4 * 2e-3); Cc.load(cst)
+    run(S2, sb, Cc, 4)
+    A_, B_ = sa.arrays(), sb.arrays()
+    same = all(np.array_equal(A_[n], B_[n]) for n in A_) and sa.step == sb.step
+    return out, same_draw, same, Ca.resets, Cc.resets
+
+
 def main():
     t_start = time.time()
     ok = True
@@ -188,6 +247,7 @@ def main():
         r1 = pool.map(p1_job, jobs1, chunksize=1)
         r2 = pool.map(p2_job, jobs2, chunksize=1)
         same4, dk4 = pool.apply(p4_job)
+        seeds5, draw5, same5, ra5, rc5 = pool.apply(p5_job)
     r3 = [p3_job(a) for a in jobs3]                 # serial, so the timing is of one process alone
     P("P1 C0 1D bases (Couette shear-driven tau_w 1; channel Px 1), fact-62 composite drag error")
     p1 = True
@@ -228,6 +288,14 @@ def main():
     P(f"P4 resume with hz_imp on, rdt2, 3D 8 x 33 x 8, channel Re_tau 180 (max |k change| {dk4:.2e}): "
       f"bit-identical {same4}: {'PASS' if same4 else 'FAIL'}")
     ok &= bool(same4)
+    p5 = draw5 and same5 and ra5 == rc5 and ra5 >= 2
+    for geo, N, nz, vmax, mean, div in seeds5:
+        P(f"P5a seed 1, A 0.05, {geo} N {N} nz {nz}: max |v| {vmax:.15f}; mean-mode |v| {mean:.1e}; divergence {div:.1e}")
+        p5 &= abs(vmax - 0.05) <= 1e-12 and mean == 0.0 and div <= 1e-10
+    P(f"P5a draw(1) twice identical: {draw5}")
+    P(f"P5b resume across nu_imp resets (resets uninterrupted {ra5}, resumed run total {rc5}): bit-identical {same5}")
+    P(f"P5: {'PASS' if p5 else 'FAIL'}")
+    ok &= p5
     for geo, N, nz, c in r3:
         P(f"Reading P3: cost of one rdt2 step, {geo}, nx 1, N {N}, nz {nz}, Lz {LZ[geo] / PI:.0f} pi: {c:.3f} seconds")
     P(f"Run time {time.time() - t_start:.0f} s")

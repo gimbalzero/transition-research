@@ -22,9 +22,16 @@ P2 linear growth rate g (u_tau/h), D81 rdt2, power iteration T 20, nz 4 at the K
    couette: dt 0.005: hz_imp on vs off rel -3.135e-04
 P2: PASS
 P4 resume with hz_imp on, rdt2, 3D 8 x 33 x 8, channel Re_tau 180 (max |k change| 7.57e-01): bit-identical True: PASS
-Reading P3: cost of one rdt2 step, couette, nx 1, N 128, nz 64, Lz 4 pi: 0.075 seconds
+P5a seed 1, A 0.05, couette N 128 nz 64: max |v| 0.050000000000000; mean-mode |v| 0.0e+00; divergence 7.8e-18
+P5a seed 1, A 0.05, couette N 192 nz 96: max |v| 0.050000000000000; mean-mode |v| 0.0e+00; divergence 4.9e-18
+P5a seed 1, A 0.05, channel N 128 nz 96: max |v| 0.050000000000000; mean-mode |v| 0.0e+00; divergence 7.8e-18
+P5a seed 1, A 0.05, channel N 192 nz 144: max |v| 0.050000000000000; mean-mode |v| 0.0e+00; divergence 7.0e-18
+P5a draw(1) twice identical: True
+P5b resume across nu_imp resets (resets uninterrupted 2, resumed run total 2): bit-identical True
+P5: PASS
+Reading P3: cost of one rdt2 step, couette, nx 1, N 128, nz 64, Lz 4 pi: 0.077 seconds
 Reading P3: cost of one rdt2 step, couette, nx 1, N 192, nz 96, Lz 4 pi: 0.234 seconds
-Reading P3: cost of one rdt2 step, channel, nx 1, N 128, nz 96, Lz 1 pi: 0.116 seconds
-Reading P3: cost of one rdt2 step, channel, nx 1, N 192, nz 144, Lz 1 pi: 0.356 seconds
-Run time 153 s
+Reading P3: cost of one rdt2 step, channel, nx 1, N 128, nz 96, Lz 1 pi: 0.115 seconds
+Reading P3: cost of one rdt2 step, channel, nx 1, N 192, nz 144, Lz 1 pi: 0.342 seconds
+Run time 158 s
 ALL PASS

@@ -451,6 +451,16 @@ class Solver(F.Solver):
         out[:, rows] = vals
         return np.ascontiguousarray(out.T).reshape(self._pshape())
 
+    def set_nu_imp(self, nu_imp):
+        """Change the Douglas-Dupont viscosity during a run: p.nu_imp, the semi-discrete viscosity nu = nu_mol + nu_imp
+        and the implicit factors (set_dt rebuilds every per-sub-step cache, including the shear-drive mean-mode
+        inverse). Deterministic; the caller checkpoints the value and calls this again on resume."""
+        if nu_imp <= 0.0:
+            raise ValueError("nu_imp must be positive")
+        self.p.nu_imp = float(nu_imp)
+        self.nu = self.nu_mol + self.p.nu_imp
+        self.set_dt(self.dt)
+
     def _hz(self, D, a):
         """(1 - a (d_xx + d_zz))^-1 D on the dealiased grid (spectral in x and z; Nyquist kept, as in the x-z
         diffusion). Option hz_imp: the x-z diffusion of k and Lam stays explicit in the column step, and the increment
@@ -458,8 +468,9 @@ class Solver(F.Solver):
         approximate factorisation): (1 - a lap_h)(f_new - f) = f_col - f. A steady state (f_col = f) is unchanged, so
         steady states do not depend on the option; with Gamma <= Gamma_max the explicit x-z part is stable for any
         dt (amplification (1 + a' k^2 (Gamma_max - Gamma))/(1 + a' k^2 Gamma_max) in (-1, 1]). Without it the
-        explicit x-z diffusion needs dt Gamma k_max^2 <~ 2 (tried: the channel at Re_tau 2000, beta h 20, blows up
-        at dt 0.005)."""
+        explicit x-z diffusion needs dt Gamma k_max^2 <~ 2 (tried, validation/turbmom_d81_k2c_pre.py history: the
+        channel at Re_tau 2000, beta h 20, ended in LinAlgError at dt 0.01 and gave growth rates 12-14, against
+        1.25, at dt 0.005)."""
         if self.nxp == 1 and self.nzp == 1:
             return D
         H = np.fft.rfftn(D, axes=(1, 2))
