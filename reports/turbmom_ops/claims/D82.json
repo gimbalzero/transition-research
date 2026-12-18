@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D82",
  "coverage": {
   "status": "partial",
-  "missing": "no judge report yet; the forward algebra is D79's (D79.json); route statements of section 5 (what cannot be done) are paper claims, not listed; P82 untested"
+  "missing": "judge rev1 UNSOUND; revision 1 applies fixes 2-6, fix 1 (labels) held for the owner; route statements of section 5 are paper claims, not listed; P82 withdrawn, P82r untested"
  },
  "claims": [
   {
@@ -172,7 +172,7 @@
   {
    "id": "D82.P82",
    "kind": "prediction",
-   "statement": "P82: the skeleton's log-layer -uv/k equals sqrt(beta*) with beta* from uniform-shear DNS: 0.2498 +- 0.0068 against the channel DNS reading of section 0.",
+   "statement": "P82: the skeleton's log-layer -uv/k equals sqrt(beta*) with beta* from uniform-shear DNS: 0.2498 +- 0.0068 against the channel DNS reading of section 0. WITHDRAWN in revision 1 (section 11): band omitted the window drift; replaced by D82.P82r.",
    "frozen_at": "c9a0994ffe1c0b0e64ac52973b18a9d12c224b8b",
    "frozen_file": "reports/turbmom_derivations.md",
    "frozen_contains": "**Predicted log-layer −⟨uv⟩/k = √β* = 0.2498, band ± 0.0068, i.e. [0.2430, 0.2565]**",
@@ -180,7 +180,30 @@
     "min": 0.243,
     "max": 0.2565
    },
+   "outcome": "withdrawn"
+  },
+  {
+   "id": "D82.P82r",
+   "kind": "prediction",
+   "statement": "P82r: log-layer -uv/k = sqrt(beta*) = 0.2498 +- 0.0322 (window drift included); fails if the channel reading at Re_tau 2000 or at 4200 lies outside. Not blind; a pass is not evidence for A82.5.",
+   "frozen_at": "66cf57d290b275c228982a5651e9d7b350d06f92",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "predicted log-layer −⟨uv⟩/k = 0.2498, band ± 0.0322, i.e. [0.2176, 0.2820]",
+   "pass": {
+    "min": 0.2176,
+    "max": 0.282
+   },
    "outcome": "untested"
+  },
+  {
+   "id": "D82.A8",
+   "kind": "assumption",
+   "statement": "A82.8: self-similar decay with eps ~ u^3/L."
+  },
+  {
+   "id": "D82.A9",
+   "kind": "assumption",
+   "statement": "A82.9: the skeleton's free-decay exponent equals the real decay exponent of the chosen class."
   }
  ]
 }
