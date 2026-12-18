@@ -1,4 +1,9 @@
-# Second opinion: a judge from a different model family
+# Second opinion: a judge from a different model family (RULE REMOVED 2026-12-18)
+
+**Removed by the owner on 2026-12-18 (about 21:30 UTC).** No result needs a judge from a different model family any
+more. Review is the judge, discriminator, prior-art and verifier agents of this repository, each in its own isolated
+context. This file is kept as the record of the second opinions already given (D84 and others below); where one of
+them was stricter, its reading still stands for that item.
 
 Adopted 2026-12-11. Every judge, verifier, screener and discriminator in this project has so far been an agent of
 one model family. They can share blind spots: a derivation, its judge and its auditor may all miss the same error.

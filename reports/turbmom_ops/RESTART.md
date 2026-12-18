@@ -1,5 +1,7 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+**2026-12-18 21:35 UTC: R114 closed, bar switched, second-opinion rule removed (owner).** R114: every owed cell replayed at 065cda9, byte-identical; verification PASS. R116: replay 541/542 identical; by the owner's decision the README bar now shows the v6 reading (Principle 39.2%, up to 42.2%; k-ω 37.6%; S-A 30.5%) before the last job (S-A ZPG ×100 caps, only three S-A cells well inside band) finishes; F8 on for every column. When the replay session (…rFW1wT, claude/r116-replay) reports: merge verify_r116.md, mark the R116 row PASS (the owner_switch sentence then drops from the README by itself), archive the session. The owner removed the different-family (second-opinion) rule; N3/N4 novelty items now need a second independent prior-art run instead. Next (owner): dig into where the Principle fails (free shear 2/11, separated 0/5, BL fails).
+
 **2026-12-18 07:00 UTC: state.** K2d done: NO VERDICT (D81 §10.7; both seeds change m peak; x oscillates with dt,
 run-to-run scatter 0.33 dominates; all six D81 values inside ±3 % uncertified). D81 parked (screen-grade for good).
 claude/hz-fix merged (feb981f; `hz_row` option, its checks (2)(3) FAIL as frozen). D82 closed (fitted by ruling).

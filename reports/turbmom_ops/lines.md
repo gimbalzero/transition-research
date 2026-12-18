@@ -18,7 +18,6 @@ generated scoreboard: [scoreboard.md](scoreboard.md).
 | **Judge, discriminator, verifier** (isolated contexts) | rule on every derivation, reservation and result ([orchestration.md](orchestration.md)) | propose physics or fixes |
 | **Prior-art checker** (`turbmom-prior-art`) | reports what the literature already says and rates novelty N0-N4 for the [novelty register](novelty.md) | judge correctness |
 | **Scout** (`turbmom-scout`, isolated context) | proposes new foundations as one-page charters for the backlog | run a line; judge |
-| **Second-opinion judge** | a judge run on a different model family, see [second_opinion.md](second_opinion.md) | |
 
 **No one marks their own work.** This is the one separation that the old structure got right and that stays: whoever
 proposes a rule never rules on it. Everything that reaches the scoreboard passes the judge in an isolated context, and

@@ -159,12 +159,13 @@ def bracket(spec, vtext):
     The lower end (UNDECIDED and NOT TESTED cells counted as failed) is the headline; the upper end is printed beside
     it. Returned in the current-reading shape with the upper end added."""
     b = spec.get("bracket_reading")
-    if not b or not verified(Path(b["file"]).stem, vtext):
+    if not b or not (verified(Path(b["file"]).stem, vtext) or b.get("owner_switch")):
         return None
     r = json.loads((ROOT / "validation" / b["file"]).read_text())
     scores = {k: {"new": v["lo"], "new_total": v["P_lo"], "hi": v["hi"], "hi_total": v["P_hi"]}
               for k, v in r["columns"].items()}
-    return dict(scores=scores, label=b["label"], link=b["link"], version=spec["version"], bracket=True)
+    return dict(scores=scores, label=b["label"], link=b["link"], version=spec["version"], bracket=True,
+                pending=None if verified(Path(b["file"]).stem, vtext) else b.get("owner_switch"))
 
 
 def current(spec, vtext):
@@ -228,6 +229,7 @@ def render_current(spec, c):
                 "decided by its discretisation uncertainty; the cells still undecided count as failed in the headline "
                 "and as passed in the upper end. The boundary-layer rows use the corrected inflow of Result 115 for "
                 "every model. " if br else "")
+             + (f"{c['pending']} " if c.get("pending") else "")
              + "Definition: "
              "[progress_benchmark.json](reports/turbmom_ops/progress_benchmark.json); "
              "history: [progress_history.md](reports/turbmom_ops/progress_history.md).")

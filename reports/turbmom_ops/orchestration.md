@@ -261,7 +261,7 @@ here. In practice (the line-lead steps apply only if a standing line is re-opene
   `novelty.json`.
 - **When a new foundation is wanted**, run `turbmom-scout`, add its charters to the
   [backlog](ideas/backlog.md), audition the best in the sketch lane, and admit the survivor.
-- **Second opinion**: [second_opinion.md](second_opinion.md).
+- **Second opinion**: removed by the owner on 2026-12-18 (record of past ones: [second_opinion.md](second_opinion.md)).
 - **Strategy review** at every second heartbeat: [strategy_review.md](strategy_review.md), five questions, one
   recommendation, and a message to the owner under the conditions in lines.md.
 
@@ -308,8 +308,8 @@ the answer is on record in [novelty.md](novelty.md).
    `python tools/novelty.py --write`. `tools/check_repo.py` fails when the register is stale or breaks a rule.
 4. **What the rating changes.** N0 and N1: the item is tested as the published idea with its authors' constants, and
    every text about it cites the source and calls it a restatement. N2: the text says which part is ours. N3 and N4:
-   the item is "possibly new" until a judge from a different model family has repeated the check
-   ([second_opinion.md](second_opinion.md)); until then nothing calls it new.
+   the item is "possibly new" until a second, independent prior-art run (a fresh agent context not given
+   the first report) has repeated the check; until then nothing calls it new.
 5. **Tell the owner**, unprompted and in two sentences, when an item is rated N3 or N4 at stage `after`, when a
    rating drops by two or more steps between `before` and `after`, and when an item thought to be ours turns out to
    be N0 or N1. The strategy review lists the register's counts and every item at N3 or above.

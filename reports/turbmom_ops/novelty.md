@@ -26,8 +26,8 @@ Rules enforced by this tool:
 
 - N3 and N4 need depth `standard` or `deep` and at least three sources read in full. A weaker search can say at most
   "N2, nearest work not excluded".
-- N3 and N4 at stage `after` are marked UNCONFIRMED until `second_check` names a stored report by a different model
-  family ([second_opinion.md](second_opinion.md)). Nothing is described as new in the README, a result or a
+- N3 and N4 at stage `after` are marked UNCONFIRMED until `second_check` names a stored report of a second, independent
+  prior-art run (a fresh agent context that was not given the first report). Nothing is described as new in the README, a result or a
   write-up while it is unconfirmed.
 - Every entry points at a stored report under `prior_art_reports/`.
 

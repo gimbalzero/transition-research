@@ -20,7 +20,6 @@ flowchart LR
     DI["🧭 Discriminator<br/>rival explanations"]:::agent
     JU{{"⚖️ Judge<br/>derivation · gate · audit"}}:::gate
     VE["🔁 Verifier<br/>independent replay"]:::agent
-    J2{{"⚖️ Second-opinion judge<br/>different model family"}}:::out
     EX(["👩‍🏫 Outside researcher"]):::out
 
     ME <--> CO
@@ -30,5 +29,4 @@ flowchart LR
     CO --> DI
     CO --> JU
     CO --> VE
-    CO -.-> J2
     ME -.-> EX

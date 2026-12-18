@@ -6,13 +6,13 @@ Rules: [lines.md](lines.md). A score appears only for a rule whose log is record
 
 | Line | Foundation | Status | Benchmark | Rows passed (wall · bl · free · sep) | Held-out | Constants | Entry exam | Attempts | Negatives in a row |
 |---|---|---|---|---|---|---|---|---|---|
-| `incumbent` | Algebraic length (Result 61) | bench | 31.2% | 20/26 · 7/34 · 3/11 · 0/5 | – | 6 | passed | 7 (7 judged) | 7 |
+| `incumbent` | Algebraic length (Result 61) | bench | 34.9% | 20/26 · 12/34 · 3/11 · 0/5 | – | 6 | passed | 7 (7 judged) | 7 |
 | `stability` | Marginal stability of the mean flow | bench | no verified rule | – | – | – | not attempted | 1 (1 judged) | 1 |
 | `nonlocal` | Non-local stress | bench | no verified rule | – | – | – | not attempted | 2 (2 judged) | 1 |
 | `wildcard` | Wildcard (rotating) | bench | no verified rule | – | – | – | not attempted | 4 (4 judged) | 3 |
 | `cleanslate` | Clean slate (assumption audit) | bench | no verified rule | – | – | – | not attempted | 0 (0 judged) | 0 |
-| reference | Spalart–Allmaras, reference model | – | 32.7% | 10/26 · 19/34 · 4/11 · 0/5 | – | – | – | – | – |
-| reference | k-ω (2006), reference model | – | 36.9% | 18/26 · 5/34 · 7/11 · 0/5 | – | – | – | – | – |
+| reference | Spalart–Allmaras, reference model | – | 30.5% | 10/26 · 16/34 · 4/11 · 0/5 | – | – | – | – | – |
+| reference | k-ω (2006), reference model | – | 37.6% | 18/26 · 6/34 · 7/11 · 0/5 | – | – | – | – | – |
 
 ## Turnover actions required by the rules
 
