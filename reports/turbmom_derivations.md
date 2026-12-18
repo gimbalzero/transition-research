@@ -13560,3 +13560,13 @@ The backend changes no equation, number or option; its committed check
 path's own round-off floor over 200 steps (channel R1 6.6e-10 against a floor of 8.1e-10; Couette R1 1.7e-12 against
 7.2e-12), with bit-identical resume. Results are therefore not bit-identical to an all-Python run; differences of that
 size are far below every K2c tolerance (SE bounds 0.3 and 0.1 point; band margins). Jobs already finished are unchanged.
+
+**D81 K2c channel clips: diagnosis (2026-12-18 00:50 UTC; assumption test of the solver numerics, screen-grade, not
+evidence for or against D81).** Report: `data/d81_k2c_diag/REPORT.md` on branch `claude/d81-channel-diag` at e852fbe
+(with the two channel checkpoints; not merged, binaries). Every k clip in the channel jobs sits at the first interior
+node next to a wall and comes from the `hz_imp` correction (one global smoothing width a = dt max Γ, about 250 times the
+near-wall Γ), never from the column solve (k_col > 0 and rhs > 0 at every clip), advection or production. A row-wise
+width gives zero clips on R1 and R2, but 66 unrealizable outer-layer node-steps on R1 and unshown time accuracy, so it
+is not adopted. The D81 stress stays realizable in the solver's own step (min eigenvalue of R/2k 0.053 on R1, 0.0087 on
+R2). Reading: the channel row's bad jobs are a defect of the coordinator's numerics option, not of the D81 stress. A
+fix is being verified on `claude/hz-fix`; any channel re-run is a new freeze and goes to the judge first.
