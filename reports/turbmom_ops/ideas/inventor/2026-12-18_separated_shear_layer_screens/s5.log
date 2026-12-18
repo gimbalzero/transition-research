@@ -1,0 +1,11 @@
+S5 D&S a6 x 1.0: peak y 1.000 crest y 1.000; l_pk 0.0396; delta_h nan; C5 cap/meas nan; C2 meas/bound today 2.86 LEA 1.51; dU 0.937 Uc 0.525
+S5 D&S a6 x 1.5: peak y 0.900 crest y 1.000; l_pk 0.0534; delta_h 0.4725; C5 cap/meas 0.97; C2 meas/bound today 2.19 LEA 1.16; dU 1.023 Uc 0.489
+S5 D&S a6 x 2.0: peak y 0.900 crest y 0.900; l_pk 0.0581; delta_h 0.6490; C5 cap/meas 1.23; C2 meas/bound today 1.56 LEA 0.82; dU 1.079 Uc 0.452
+S5 D&S a6 x 3.0: peak y 0.700 crest y 0.700; l_pk 0.0817; delta_h 0.9585; C5 cap/meas 1.29; C2 meas/bound today 1.29 LEA 0.68; dU 1.130 Uc 0.415
+S5 D&S a6 x 4.0: peak y 0.700 crest y 0.600; l_pk 0.1017; delta_h 1.0474; C5 cap/meas 1.13; C2 meas/bound today 1.19 LEA 0.63; dU 1.120 Uc 0.408
+S5 D&S a6 x 5.0: peak y 0.600 crest y 0.600; l_pk 0.1194; delta_h 1.2121; C5 cap/meas 1.12; C2 meas/bound today 1.19 LEA 0.63; dU 1.074 Uc 0.417
+S5 Krank x 0.5: peak y 0.997 crest y 0.993; l_pk 0.0262; delta_h 0.1335; C5 cap/meas 0.56; C2 meas/bound today 4.79 LEA 2.53; dU 1.117 Uc 0.476
+S5 Krank x 1.0: peak y 0.968 crest y 0.968; l_pk 0.0691; delta_h 0.3642; C5 cap/meas 0.58; C2 meas/bound today 4.32 LEA 2.28; dU 1.163 Uc 0.452
+S5 Krank x 2.0: peak y 0.916 crest y 0.975; l_pk 0.1305; delta_h 0.8062; C5 cap/meas 0.68; C2 meas/bound today 2.89 LEA 1.52; dU 1.264 Uc 0.391
+S5 Krank x 3.0: peak y 0.782 crest y 0.760; l_pk 0.1681; delta_h 1.1980; C5 cap/meas 0.78; C2 meas/bound today 2.71 LEA 1.43; dU 1.162 Uc 0.407
+S5 in [0.7,1.4]: 6/10; values [nan, 0.97, 1.23, 1.29, 1.13, 1.12, 0.56, 0.58, 0.68, 0.78]

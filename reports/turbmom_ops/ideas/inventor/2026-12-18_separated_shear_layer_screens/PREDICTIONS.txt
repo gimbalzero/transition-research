@@ -1,0 +1,27 @@
+Written before any screen was run (2026-12-18). Screen-grade only. Data: committed, non-held-out.
+Definitions: l_pk = sqrt(-uv)/|dU/dy| at the -uv peak. Crest = interior local max of |dU/dy| (not at a profile end/wall),
+contrast >= 10% over the lowest |dU/dy| between it and the wall/axis/other end. delta_h = full width of the connected
+region around the crest where |dU/dy| >= 1/2 crest value. l_P = Principle length on the measured profile (reading of
+T85.2: wall rows kappa H(d, Y-d), Y = c*y1%; jets kappa H(Y+y, Y-y), Y = c*y1% about the axis; ML kappa H(y-Ylo, Yhi-y)
+today's 50% anchor; step from T85.2 reading A and B).
+S1 (C1 crest-width bound l <= C1*delta_h):
+  K1a kill if any ZPG (10) or APG (x 500-2400) profile has a crest below y_1%. Predicted: 0 crests.
+  K1b C1 := max over {Mehta r 0.5, 0.6 (x >= 73 cm), WCM86 wake, ERCOFTAC wall-jet outer} of max-over-lobe l_P/delta_h.
+      Kill unless C1*delta_h / l_pk(measured) in [0.6, 1.6] at >= 4 of the 6 D&S stations x/H 1-4.
+      Predicted: measured l_pk/delta_h ~0.09-0.13 for ML, jet, wall jet, step; capped/measured ~1.0-1.5. Survive.
+S2 (C2 detachment-origin bound l <= G*(dU/U_c)*xi, G = closure's own temporal-ML centre-length growth per dU):
+  Kill unless l_pk/(G*(dU/U_c)*xi) in [0.6, 1.6] at >= 4 of 6 D&S stations x/H 1-4, and the hump (x/c 0.8-1.0)
+  and curved-step (x/H 1-3) medians are within a factor 1.6 of the D&S median.
+  Predicted: D&S 0.6-1.3 (survive); hump/curved step uncertain, maybe 0.4-0.8 (thick incoming layer). 50/50.
+S3 (C3 strain-valley lobe ends): survive only if a |dU/dy| valley (min/crest < 0.7) lies between the new-layer crest
+  and y_1% at >= 2 of the D&S stations x/H 1, 1.5, 2, 2.5. Predicted: no valley -> kill.
+S4 (C4 velocity-span stress cap |tau| <= C4^2 dU_lobe^2): C4 := max over {ML, wake, wall-jet outer, ZPG BL} of
+  sqrt(max|-uv|)/dU_lobe. Kill unless capped length/measured l_pk in [0.6, 1.6] at >= 4 of 6 D&S stations x/H 1-4,
+  using the Principle's reading-A stress (kappa H)^2 S^2 there. Predicted: wake sets C4 ~0.2+, cap inactive x/H >= 2.5 -> kill.
+
+ADDENDUM written after S1-S4 ran and BEFORE reading D&S alpha 6 deg or Krank hill profiles (2026-12-18 ~23:55 UTC):
+S5 (C5 = C1's length, activated by C2's detachment-origin support instead of a crest; C_own = 0.1101, the closure's own
+  temporal-ML l_c/delta_h, no fit). C5 was formulated after seeing S1's D&S/hump/curved-step numbers (SEEN); this
+  screen uses two flows not read yet: D&S alpha 6 deg x/H 1, 1.5, 2, 2.5, 3, 4 and Krank Re 10595 x/H 0.5, 1, 2, 3.
+  Quantity C_own*delta_h / l_pk. Predicted 0.75-1.25. Kill unless >= 7 of 10 in [0.7, 1.4].
+  Same stations, C2 meas/bound: predicted 1.1-2.3 (today's G) and 0.6-1.2 (LEA G); reported only.

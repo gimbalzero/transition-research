@@ -1,0 +1,9 @@
+E1 APG stations with an outer strain crest (eta<=1.118): measured l at the crest = sqrt(-uv)/|dU/dy| over strain half-width
+E1 b2n: crests with a finite two-sided half-width: 0
+E1 m16n: crests with a finite two-sided half-width: 0
+E1 m18n: crests with a finite two-sided half-width: 0
+E2 C2 clipping of the carried-over upstream-layer turbulence above the new layer (D&S): measured l vs bound G*(dU/Uc)*x
+E2 x/H 1.0: bound 0.017; above peak (y, tau/tau_pk, l_meas): 1.00,0.83,0.037; 1.10,0.22,0.036; 1.15,0.18,0.061; 1.20,0.15,0.082; 1.30,0.14,0.096; 1.40,0.12,0.099; 1.50,0.11,0.126
+E2 x/H 1.5: bound 0.028; above peak (y, tau/tau_pk, l_meas): 1.00,0.67,0.041; 1.10,0.29,0.049; 1.15,0.23,0.067; 1.20,0.16,0.066; 1.30,0.14,0.096; 1.40,0.12,0.107; 1.50,0.11,0.119
+E2 x/H 2.0: bound 0.040; above peak (y, tau/tau_pk, l_meas): 1.00,0.76,0.049; 1.10,0.37,0.056; 1.15,0.28,0.064; 1.20,0.18,0.060; 1.30,0.14,0.093; 1.40,0.13,0.116; 1.50,0.11,0.125
+E2 x/H 3.0: bound 0.070; above peak (y, tau/tau_pk, l_meas): 0.60,0.93,0.080; 0.70,0.78,0.079; 0.80,0.63,0.071; 0.90,0.59,0.069; 1.00,0.47,0.066; 1.10,0.24,0.065; 1.15,0.19,0.071; 1.20,0.13,0.071

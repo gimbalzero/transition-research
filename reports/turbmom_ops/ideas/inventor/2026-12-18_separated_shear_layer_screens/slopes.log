@@ -1,0 +1,5 @@
+D&S alpha 0, x/H 1-4: slope b 0.0210, intercept a 0.0179 (at xi=0); closure ML slope 0.0205; ratio 1.02
+hump x/c 0.8-1.0: slope b 0.0415, intercept a -0.0011 (at xi=0); closure ML slope 0.0222; ratio 1.87
+curved step x/H 1-3: slope b 0.0451, intercept a -0.0046 (at xi=0); closure ML slope 0.0180; ratio 2.50
+D&S alpha 6, x/H 1-5: slope b 0.0199, intercept a 0.0209 (at xi=0); closure ML slope 0.0185; ratio 1.08
+Krank hill x/H 0.5-3: slope b 0.0562, intercept a 0.0183 (at xi=0); closure ML slope 0.0214; ratio 2.63
