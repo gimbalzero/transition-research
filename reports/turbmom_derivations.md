@@ -13652,7 +13652,7 @@ fire on sampling noise, so the chance of NO VERDICT is above the 55-60 % quoted.
 seed b's dt₀ job (resumed at t 265, extended to 500, mostly C++). The backend recorded per K2d job is that of the
 process that finished it. §10.6's "both roll states" and "tested before commit" are superseded by §10.6.1.
 
-## D82 (2026-12-18). Can each number of the D81 host (α = ½, β = β* = 1/π², σ = σ* = 1, κ = 1/√(2π)) be derived, measured on a parameter-free canonical flow, or computed by our own code, instead of chosen? Paper only, helper session `claude/host-constants`. Status: READY FOR JUDGE (DERIVATION). §0 frozen at a2962358 before any value was computed; §§1-10 and the K1 log `validation/turbmom_d82_host_constants.log` follow it. Outcome on paper: α, β* and σ can be **measured** (homogeneous-shear DNS tables and κ, through an exact map); β is measured × an exact exponent given a **chosen** decay invariant; σ* **cannot** be set by any route available and stays chosen; κ stays **measured**; nothing is derived. P82 (log-layer −uv/k = √β* = 0.250 ± 0.007) frozen, untested.
+## D82 (2026-12-18). Can each number of the D81 host (α = ½, β = β* = 1/π², σ = σ* = 1, κ = 1/√(2π)) be derived, measured on a parameter-free canonical flow, or computed by our own code, instead of chosen? Paper only, helper session `claude/host-constants`. Status: JUDGED UNSOUND (`judge/D82_derivation_rev1.md`); revision 1 (§11) applies fixes 2-6, fix 1 (the measured labels of β*, α, σ) held for the owner; P82 withdrawn, replaced by P82r (§11). Earlier: READY FOR JUDGE (DERIVATION). §0 frozen at a2962358 before any value was computed; §§1-10 and the K1 log `validation/turbmom_d82_host_constants.log` follow it. Outcome on paper: α, β* and σ can be **measured** (homogeneous-shear DNS tables and κ, through an exact map); β is measured × an exact exponent given a **chosen** decay invariant; σ* **cannot** be set by any route available and stays chosen; κ stays **measured**; nothing is derived. P82 (log-layer −uv/k = √β* = 0.250 ± 0.007) frozen, untested.
 
 ### 0. Freeze (committed before any constant of this entry is computed; later sections may not change it except by a marked, dated amendment)
 
@@ -13885,3 +13885,56 @@ not read the P82 target.
 
 Not tested. P82's evaluation script is written and run only after the judge's DERIVATION ruling, by the rule of §0.
 Claims file: `reports/turbmom_ops/claims/D82.json`.
+
+### 11. Revision 1 (dated amendment, 2026-12-18, after judge DERIVATION report `judge/D82_derivation_rev1.md`, UNSOUND; freeze only, no new value is computed in this commit)
+
+Required fix 1 (whether β*, α and σ may be labelled measured when they are set so that the model's state reproduces
+transient DNS statistics) is **held for the owner's ruling** and is not acted on here. Until the owner rules, every
+"measured" label on β*, α and σ in §§0-10 and in the registry draft is **contested**, and no wording may call them
+measured, non-fitted or derived. The judge's precedent reading (reference-flow/chosen or fitted, D79 §12) stands
+meanwhile. §1's sentence that the 22:35 ruling "supersedes" D79 §0 is withdrawn.
+
+**Fix 5 (labels consistent in n).** α = 1/(n·P/ε) and σ ∝ 1/n depend on the chosen invariant exactly as β does. All
+three are now labelled **chosen (inherits the chosen invariant)**, in addition to whatever the owner rules for the
+shear inputs. Only β* = a₁/(Sk/ε) is free of n.
+
+**Fix 6 (assumptions made explicit).**
+| # | Statement | Why it might hold | Where it should fail |
+|---|---|---|---|
+| A82.8 | Self-similar decay with one length and ε ∝ u³/L (needed for n = 6/5 or 10/7) | standard high-Re scaling | low Re; the dissipation coefficient varies in early decay and with Re |
+| A82.9 | The skeleton's free-decay exponent β*/β equals the decay exponent of real turbulence of the chosen class | the model is meant to reproduce decay | the model has one exponent for every flow; real exponents depend on the initial large scales |
+And: the maps for α and σ (not only for β) rest on the fixed-point identification A82.2; only β* = a₁/(Sk/ε) is an
+instantaneous identity of the Boussinesq stress with ν_t = k/ω and ε = β*kω.
+
+**Fix 2 (window dependence into the band; frozen now).** Every window rule is now value-informed: the author has seen
+the rows St 0-16 of hom23uU, St 0-10 of HOM24, the log of §5 and the judge's recomputation (√β* 0.272, 0.259, 0.2498,
+0.244, 0.238 for windows starting at St 4, 6, 8, 10, 12; C128W late values near 0.21-0.23). The primary stays
+St 8-12 (as frozen in §0) and is declared **chosen and value-informed**. The band now covers the window choice:
+for each number X (√β*, β*, α, σ), u_X = the largest of
+(i) the largest single-run departure in the primary window (as §0);
+(ii) |X(W) − X(primary)| over the windows W = [St_a, 12], St_a ∈ {4, 6, 10, 12}, each evaluated as the primary
+(mean of the four run means of a₁ and of Sk/ε over the stored rows in W);
+(iii) |X_r(late) − X(primary)| over the four runs, X_r(late) from that run's rows with St_max/2 ≤ St ≤ St_max.
+St_a = 4 as the lowest start is chosen (it is the lowest window the judge read; below it the start-up from isotropy
+dominates) and is value-informed. The prediction of P82 is replaced by P82r below, with this u.
+
+**Fix 3 (SEEN completed; P82 is not blind).** Seen before §0 but not listed there: `validation/turbmom_d5_width_length.log`
+lines 3 and 6 (channel Re_τ 2004: a₁ = 0.239 at y/h 0.1; Re_τ 4179: 0.223 at y/h 0.1); `reports/turbmom_results/R08.md`
+line 6 and this file's line 185 (−uv/k 0.22-0.26 in channel, pipe and open channel at Re_τ ≥ 2000). **P82 is not blind**:
+the committed values put the target near 0.22-0.24 before the test. A pass of P82r carries **no evidence** for A82.5;
+it is a consistency check only. A fail would still count against A82.5.
+
+**Fix 4 (spread, trend and a fail condition that can fire).** m is now a true measurement spread: the disagreement of
+independent DNS of the same flow at the same Re_τ. No such pair is committed for the channel at Re_τ 2000 or 4200, so
+**m = 0 with the missing term named** (an independent DNS at matched Re_τ, e.g. Lee & Moser 2015 at 5200 against
+Lozano-Durán & Jiménez 4200, is not a same-Re pair). The Reynolds-number trend r = target(2000) − target(4200) is
+reported separately and is not added to any tolerance.
+
+**P82r (replaces P82; frozen in form now, its numbers come from the next commit by the rule of fix 2).** Prediction
+p = √β*(primary) = 0.2498 (unchanged; computed at c9a0994), band ± u_√β* by fix 2. Target readings by the rule of §0
+at Re_τ 2000 (`hoyas_jimenez_Re2000.prof`) and at Re_τ 4200 (`lozano_jimenez_Re4200.prof`), each compared on its
+own. **P82r fails if either reading lies outside [p − u, p + u].** r is reported. P82 (§0, §6) is withdrawn.
+
+**Fix 7 (finding 7, not required).** The HOM24 Mach number, its ε definition and its low Re_λ (about 20-50 per its
+file) stay unsettled (§8, paper 1); HOM24 stays in the run set as frozen, and the window band of fix 2 covers its
+effect on the primary (0.002).
