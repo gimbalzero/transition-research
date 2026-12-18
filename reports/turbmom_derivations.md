@@ -14707,7 +14707,7 @@ report: the first-stored `D84_derivation_rev3.md` held rev2's text plus git outp
 quoting rev2); it was re-stored from the rev3 hand-back on 2026-12-18. D84 is not cited as an impossibility result.
 
 
-## D85 (2026-12-18). The Principle as one field object in 1-D, 2-D and 3-D, and a free-shear width reference with one constant. Paper first, helper session `claude/d85-principle-tensor-form` (coordinator's task; owner aim of 2026-12-18: a verified, machine-checked rule that can be adopted). Status: REVISION 2 (§12). Judge: rev 0 Part A NOT UPHELD and Part B UPHELD WITH LIMITS (`judge/D85_derivation.md`); rev 1 both SOUND WITH LIMITS (`judge/D85_derivation_rev1.md`); §12 applies its amendments. §0 frozen at 601e703. Part A: PT, with item 7a, reproduces today's inputs on the parallel rows and, as a witness, on one profile per marched and similarity type. Today's edge needs a three-way anchor split (#119): R10/R11 not met. Item 7a has no 2-D definition yet (§12.3, OPEN). P3r (step x_r < 6.0, per reading, with a complete two-grid falsifier) is an assumption test of A85.8, blind to PT's output only. Part B: negative under A80, A85.B1 and A85.B3; undecided under A85.B2's whole range; wall jet open. No constant fitted; no solver run.
+## D85 (2026-12-18). The Principle as one field object in 1-D, 2-D and 3-D, and a free-shear width reference with one constant. Paper first, helper session `claude/d85-principle-tensor-form` (coordinator's task; owner aim of 2026-12-18: a verified, machine-checked rule that can be adopted). Status: READY FOR THE FINAL JUDGE CHECK (D85 closes after it). Judge: rev 0 Part A NOT UPHELD, Part B UPHELD WITH LIMITS; rev 1 and rev 2 both SOUND WITH LIMITS (`judge/D85_derivation*.md`); referee concurred with additions. §12.8 and §12.9 apply the last findings. §0 frozen at 601e703. Part A: PT, with item 7a, reproduces today's inputs on the parallel rows and, as a witness, on one profile per marched and similarity type (A9, A5g). Today's edge needs a three-way anchor split (#119): R10/R11 not met. Item 7a off the chord is OPEN, so P3rA is OPEN. P3rB (step x_r < 6.0, reading B) is a sign-only assumption test of A85.8, blind to PT's output only, with forks pinned at GATE. Part B: negative under A80, A85.B1 and A85.B3; undecided under A85.B2's whole range; wall jet open. No constant fitted; no solver run.
 
 ### 0. Freeze: question, success and failure (committed before the derivation; later sections change it only by a marked, dated amendment)
 
@@ -15247,3 +15247,29 @@ peak (then l = κ D min(d τ̂^p, ·) is set by the second argument).
 - *P3rB's condition is now T85.2, A85.8 and τ̂ ≥ 1 at the shear-layer peak over x/H 1-4 (with A85.2).* Where
   τ̂ < 1, the first argument d τ̂^p is the shorter one, so PT's length is smaller than κd and closer to the measured
   one. That would weaken, not reverse, the sign argument. The frozen pass band of P3rB is unchanged.
+
+**12.9 Final amendment (2026-12-18), after `judge/D85_derivation_rev2.md` (both parts SOUND WITH LIMITS); §0 untouched.**
+1. **A5m withdrawn as evidence.** With one wall whose |τ_w| > 0, every owner rule returns that wall, so the
+   comparison cannot fail. The log line stays as a printout. The claim D85.A5m is removed from the claims file. A5g,
+   with two walls, stands as the evidence for the owner rule.
+2. **P3rA moves to OPEN; it is not frozen.** Item 7a off the chord (§12.3) is not committed. Until it is, reading A
+   is not a rule, and a prediction about it cannot be blind. A P3rA may be frozen only after that definition is
+   committed, and before any P3rB run.
+3. **T85.2 numbers corrected.**
+   - §12.4 said reading-A ratios moved by at most 0.05. The log shows x/H 12 moving 0.91 → 0.84 (unrounded
+     0.907 → 0.833) and x/H 8 moving 1.37 → 1.33. Every sign is unchanged.
+   - §11.4's range for x/H 5-12 is restated: 0.70-1.23 of κd (reading B, unchanged) and 0.80-1.33 of κH (reading A).
+4. **What a P3rB hold may be booked as.** If PT gives x_r < 6 on the GATE-pinned settings (below), it is recorded as
+   PT failing the step row in the predicted direction under reading B. It is also recorded as consistent with A85.8,
+   but not as confirming it: the reversed-flow l → 0, A85.2 and the forks of item 5 can also move x_r. A hold is not
+   evidence for the law. A fail (both grids ≥ 6) is recorded as refuting the conjunction T85.2 + A85.8 + τ̂ ≥ 1 for
+   PT on this row. The threshold is the band's widened lower edge 6.0, not the measured 6.26 ± 0.10. That is
+   conservative for a "below" claim, and no numerical margin is required beyond the straddle rule.
+5. **To pin at GATE (not resolved here).** Reading B is not fully specified in 2-D. Two implementers can differ at:
+   - (a) the lip corner: on the connected lower wall the nearest point is the corner, where the normal, τ_w, J and
+     item 3's ray integral are undefined (A85.3, cut locus). This governs ownership and D in the early shear layer.
+   - (b) the top wall: whether it is valid at the shear layer depends on the 2-D ray integral of f (A85.2). If it is
+     valid it owns the layer with b− = ∞ and d_o ≈ 8H; if not, the lower wall owns it by the fallback.
+   - (c) item 4's numerical tie rules, which exist only for 1-D nodes.
+   - (d) the solver, base grid, inflow, convergence test, and which negative-to-positive C_f crossing is x_r (a
+     corner vortex can add crossings; k-ω shows three).

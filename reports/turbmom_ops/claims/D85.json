@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D85",
  "coverage": {
   "status": "partial",
-  "missing": "paper rows (fork of section 11.4, finding A-1, Part B mechanism and the R3 argument on nonlinear maps) are checked only by the judge; A9 is a witness on one profile per layer type, not the drivers' states; bit-identity of driver outputs is an implementation duty; the wall jet in Part B is not computed; P2-P6 withdrawn in revision 1; item 7a off the chord is OPEN (section 12.3); A9 shows edges and b+- agree, not an independent evaluation of the length formula"
+  "missing": "paper rows (fork of section 11.4, finding A-1, Part B mechanism and the R3 argument on nonlinear maps) are checked only by the judge; A9 is a witness on one profile per layer type, not the drivers' states; bit-identity of driver outputs is an implementation duty; the wall jet in Part B is not computed; P2-P6 withdrawn in revision 1; item 7a off the chord is OPEN (section 12.3); A9 shows edges and b+- agree, not an independent evaluation of the length formula; A5m withdrawn (cannot fail); P3rA withdrawn to OPEN; reading B's 2-D forks are pinned at GATE (section 12.9 item 5)"
  },
  "claims": [
   {
@@ -656,21 +656,6 @@
    "outcome": "withdrawn"
   },
   {
-   "id": "D85.A5m",
-   "kind": "exact",
-   "proof": "numeric",
-   "statement": "Rev 2: the general field-owner function equals march.geometry's owner (dw = y - y[0]) at every node of a one-wall stress profile that changes sign (a witness).",
-   "evidence": [
-    {
-     "log": "validation/turbmom_d85_tensor_form.log",
-     "match": "A5m one wall, stress with a sign change: valid nodes 36 of 301; field owner == march owner at (?P<v>{NUM}) of 301 nodes",
-     "count": 1,
-     "equals": 301,
-     "tol": 0
-    }
-   ]
-  },
-  {
    "id": "D85.A5g",
    "kind": "exact",
    "proof": "numeric",
@@ -688,7 +673,7 @@
   {
    "id": "D85.P3rB",
    "kind": "prediction",
-   "statement": "Rev 2, assumption test of A85.8 (with T85.2), not a law test: under reading B, PT's backward-facing-step x_r/H < 6 on two grids agreeing within 2% (a third grid if they disagree or straddle 6; otherwise NO VERDICT). Blind to PT's output only.",
+   "statement": "Rev 2, assumption test of A85.8 (with T85.2), not a law test: under reading B, PT's backward-facing-step x_r/H < 6 on two grids agreeing within 2% (a third grid if they disagree or straddle 6; otherwise NO VERDICT). Blind to PT's output only. Booking (section 12.9): a hold = PT fails the step row in the predicted direction under reading B, consistent with but not confirming A85.8; GATE pins the forks of 12.9 item 5.",
    "frozen_at": "80b2fdc8fe1350d6f5de3e9f3590b6dab9cb9eec",
    "frozen_file": "reports/turbmom_derivations.md",
    "frozen_contains": "Both x_r/H < 6 and agree within 2%",
@@ -700,14 +685,14 @@
   {
    "id": "D85.P3rA",
    "kind": "prediction",
-   "statement": "Rev 2: the same under reading A; frozen but not runnable until the off-chord definition of item 7a (section 12.3) is committed.",
+   "statement": "Rev 2: the same under reading A; frozen but not runnable until the off-chord definition of item 7a (section 12.3) is committed. Withdrawn in section 12.9: moved to OPEN until item 7a off the chord is committed.",
    "frozen_at": "80b2fdc8fe1350d6f5de3e9f3590b6dab9cb9eec",
    "frozen_file": "reports/turbmom_derivations.md",
    "frozen_contains": "Both x_r/H < 6 and agree within 2%",
    "pass": {
     "max": 6
    },
-   "outcome": "untested"
+   "outcome": "withdrawn"
   }
  ]
 }
