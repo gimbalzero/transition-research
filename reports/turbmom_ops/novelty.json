@@ -1199,6 +1199,22 @@
    "difference": "applies a componentwise multiplier condition to an eddy-viscosity operator as a marginality rule for kappa or spreading rate; nearest work not excluded",
    "report": "reports/turbmom_ops/prior_art_reports/charter3_robust_marginality_before.md",
    "second_check": null
+  },
+  {
+   "item": "D84",
+   "kind": "idea",
+   "title": "F-a: κ not fixed by exact limits in constant-coefficient one-point closures",
+   "stage": "before",
+   "date": "2026-12-18",
+   "commit": "9e88527",
+   "rating": "N2",
+   "confidence": "low",
+   "depth": "shallow",
+   "read_in_full": 1,
+   "nearest": "Yakhot & Orszag 1986 / Yakhot et al. 1992 RNG k-ε (κ from the log-layer identity with theory constants; 1992 calibrates β to κ=0.4); Oberlack 1996/2001 (invariance leaves log slope free)",
+   "difference": "a class-wide proof that the listed exact limits leave the κ combination undetermined; nearest work not excluded",
+   "report": "reports/turbmom_ops/prior_art_reports/d84_kappa_impossibility_before.md",
+   "second_check": null
   }
  ],
  "owed": [
