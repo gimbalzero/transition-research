@@ -90,3 +90,10 @@ From the t = 300 checkpoints, dt 0.005, nu_imp fixed:
 - Time accuracy over 1 unit on R1 (against hz off at dt/20): hz_row 0.5% U, 3.2% k, 10.2% v_rms; hz_imp 0.5%, 3.4%,
   12.5% (criterion 1%: FAIL for both). The error falls about linearly with dt and is mostly not from hz: at dt/10 the
   hz part (difference from hz off at the same dt) is 0.05% in v_rms for hz_row and 0.67% for hz_imp.
+
+Verdict against the frozen criteria (verbatim from the check log): `Summary: (1) PASS, (2) FAIL, (3) FAIL, (4) PASS,
+(5) PASS, (6) PASS, (7) PASS`. (2) and (3) stand as FAIL. Diagnosis beside them: the time error is mostly the
+first-order Lie splitting (hz part 0.05% for hz_row against 0.67% for hz_imp at dt/10), and the dt/20 reference is
+itself unrealizable in the outer band. hz_row removes the clips, which was the defect. Coordinator decision
+(2026-12-18): it is to be merged as an option with defaults unchanged once K2d finishes. Any channel re-run gets its
+own freeze, with dt refinement and these limits, and goes to the judge.
