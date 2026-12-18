@@ -21,3 +21,4 @@ resumed from /home/user/transition-research/validation/turbmom_sep_ckpt/step_kw_
 resumed from /home/user/transition-research/validation/turbmom_sep_ckpt/step_kw_l2.ckpt.pkl at stage 0, outer iteration 2995
   it  3000  dvel 4.104e-07  dturb 4.958e-07
   it  3200  dvel 1.076e-07  dturb 1.074e-07
+  it  3400  dvel 4.652e-08  dturb 3.891e-08
