@@ -19,3 +19,4 @@ started with `tools/run_resumable.sh` (fresh). Total jobs: 542.
 | 12-18 18:44 | 1/1 | 533 | running, 0 errors |
 | 12-18 19:46 | 1/1 | 536 | running, 0 errors |
 | 12-18 20:47 | 1/1 | 540 | running, 0 errors |
+| 12-18 21:48 | 1/1 | 541 | running, 0 errors; interim check: the 541 finished jobs are identical to the committed .json (values, sha, capped, error) |
