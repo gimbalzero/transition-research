@@ -15273,3 +15273,43 @@ peak (then l = κ D min(d τ̂^p, ·) is set by the second argument).
    - (c) item 4's numerical tie rules, which exist only for 1-D nodes.
    - (d) the solver, base grid, inflow, convergence test, and which negative-to-positive C_f crossing is x_r (a
      corner vortex can add crossings; k-ω shows three).
+
+## D86 (2026-12-18). Can the Principle's three-way edge anchor (D85 finding A-1, ledger #119) be replaced by one definition, the far end of the one-signed shear-stress lobe that reaches the stream, with c = 1.118 and the 1% level unchanged? Paper first, helper session `claude/d86-lobe-end-anchor`; candidate C1 of `ideas/inventor/2026-12-18_label_free_edge.md`; prior art N1 (`prior_art_reports/edge_lobe_anchor_before.md`; the idea is Morel, Torda & Bradshaw 1973's). Status: OPEN (§0 frozen).
+
+### 0. Freeze: question, success and failure (committed before the derivation; later sections change it only by a marked, dated amendment)
+
+**Question.** D85 (closed) wrote today's Principle as a field object PT (items 1-9) and found one input with no single
+field definition: the edge anchor of item 9, a three-way split on the profile's topology (owning wall / interior
+extremum of U / halfway point), load-bearing because c ≠ 1 (E85.8; #119). Replace item 9's anchor by one sentence:
+on each chord side that faces a stream, Y = a + c(y_1% − a), with a the far end of the connected one-signed
+shear-stress lobe that reaches that stream's 1% point, all other items of PT and the frozen set `principle-c1`
+(c = 1.118, the 1% velocity level) unchanged. (i) Does that anchor follow from the thin-layer mean momentum balance,
+with no flow label and no topology case split? (ii) On which scored rows is it identical to today's anchor by
+construction, and on which does it move the edge? (iii) What does it predict, blind, for the rows that move?
+
+**What counts as success.**
+- One written definition of the anchor (field form on the D85 chord) that contains no case split on wall / axis /
+  stream, with the sign object and the lobe's ends defined, and its registry labels; the exact consequences checked in
+  a committed script `validation/turbmom_d86_lobe_anchor.py` with a `.log` that `tools/verify_logs.py` reproduces.
+- A list of the scored rows on which the anchor equals today's by construction (identity of expressions, conditional
+  only on a sign property that is stated and checked on committed measured data, not on the inventor's numbers), and
+  of the rows that move, with the size and sign of the edge change.
+- A blind, falsifiable prediction for the rows that move (mixing layers; wall jet), with prediction uncertainty,
+  measurement spread and numerical error stated separately, frozen before any solver is run on the new anchor; and a
+  statement of what the wall jet loses.
+
+**What counts as failure (each is a valid outcome, reported as such).**
+- The anchor cannot be stated without a case split (for example, the mixing layer needs a different truncation level
+  or a different sign object than the wall layer and the jet): A-1 is then not removed, and the entry says which split
+  remains.
+- A row that should be identical is not: the stress (or strain) changes sign inside the region between the anchor
+  today and the 1% point on committed measured data of a scored row type (ZPG or APG boundary layer, plane or round
+  jet, plane wake). The anchor then moves that row, and the entry names it.
+- The derivation shows the lobe end is not fixed by the mean momentum balance (it needs the closure's own stress in a
+  way that makes it self-referential or non-unique on a scored row): the anchor is then a chosen convention, and is
+  labelled so.
+
+**Not done in D86.** No solver is run on the new anchor and no constant is fitted. Held-out data are not read: the
+vault, the HCG round jet, the Moser-Rogers-Ewing wake, the Rogers-Moser mixing layer, the Johansson wake, the duct and
+the annulus. The inventor's screen numbers are screen-grade and are not cited as evidence; every number used here is
+recomputed by the check script. No benchmark, scorer or default is changed.
