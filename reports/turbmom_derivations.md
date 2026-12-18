@@ -13651,3 +13651,45 @@ S1a and the PASS sentence are statements about spectral peaks only, never "roll 
 fire on sampling noise, so the chance of NO VERDICT is above the 55-60 % quoted. Backend history also mixed for K2c
 seed b's dt₀ job (resumed at t 265, extended to 500, mostly C++). The backend recorded per K2d job is that of the
 process that finished it. §10.6's "both roll states" and "tested before commit" are superseded by §10.6.1.
+
+## D82 (2026-12-18). Can each number of the D81 host (α = ½, β = β* = 1/π², σ = σ* = 1, κ = 1/√(2π)) be derived, measured on a parameter-free canonical flow, or computed by our own code, instead of chosen? Paper only, helper session `claude/host-constants`. Status: §0 FROZEN (no value computed yet).
+
+### 0. Freeze (committed before any constant of this entry is computed; later sections may not change it except by a marked, dated amendment)
+
+**Skeleton (unchanged from the D81 host, chosen structure).** Dk/Dt = P − β*kω + ∇·[(ν + σ*ν_t)∇k],
+Dω/Dt = α(ω/k)P − βω² + ∇·[(ν + σν_t)∇ω], ν_t = k/ω, σ_d = 0, smooth-wall ω = 6ν/(βy²). Only the five numbers α, β,
+β*, σ, σ* and κ are in question. The exact canonical-state algebra is D79 E1-E6 and P7 (checked symbolically,
+`validation/turbmom_d79_canonical_constants.log`); this entry inverts it.
+
+**Inverse map (exact, given the skeleton).** With a₁ = −⟨uv⟩/k and Sk/ε in the model's homogeneous-shear fixed point,
+n the isotropic-decay exponent (k ∝ t⁻ⁿ) and κ the log-law slope:
+β* = a₁/(Sk/ε); β = β*/n; α = 1/(n·P/ε) with P/ε = a₁·Sk/ε; σ = (1/n)(1 − ε/P)√β*/κ². σ* does not appear in any of
+the three states (D79 E5: the log solution holds for any σ*).
+
+**Inputs and their labels (fixed now).**
+- *Homogeneous shear (measured, goal.md ruling of 2026-12-16 22:35: a published DNS table counts as measured).* The
+  four committed DNS runs that start from isotropic turbulence: Rogers & Moin 1987 C128U, C128W, C128X
+  (`data/homogeneous_shear_rogers_moin1987/hom23{u,w,x}U.dat`: k = ½(u₁u₁ + u₂u₂ + u₃u₃), a₁ = −u₁u₂/k,
+  Sk/ε with S from the file header and ε the file's epsilon) and Sarkar 1995 (`data/agard_ar345_homogeneous/HOM24/
+  velocity.dat`: a₁ = −2b₁₂, Sk/ε from its own column). **Window:** every stored row with 8 ≤ St ≤ 12 (the range all
+  four runs cover). Per run, the arithmetic mean of a₁ and of Sk/ε over the window; **primary** = arithmetic mean of
+  the four run means; **prediction uncertainty of each derived number** = largest |run value − primary| over the four
+  runs. Readings with no role: each run's late window St_max/2 ≤ St ≤ St_max.
+- *Decay exponent (exact given a chosen invariant).* n = 6/5 (Saffman integral invariant, primary) and n = 10/7
+  (Loitsyansky, alternative); D79 E4. Both are carried to every derived number; neither is called derived.
+- *κ (measured).* 0.384 (Lee & Moser 2015, as frozen in D79 §0). Reading only: 0.41.
+
+**Prediction P82 (form fixed now; numbers computed in the next commit from the homogeneous-shear tables alone).** The
+skeleton's log layer has a₁,log = √β* exactly (D79 E5), independent of n, κ, σ and σ*. With β* from homogeneous shear:
+**predicted a₁,log = √β*(primary), band ± u, u = largest |√β*(run) − √β*(primary)|.** Target: the mean of −⟨uv⟩/k over
+the stored points with 100 ≤ y⁺ ≤ 0.2 Re_τ in `data/channel_dns/hoyas_jimenez_Re2000.prof`. Measurement spread m:
+|target − the same reading on `data/channel_dns/lozano_jimenez_Re4200.prof`|. Numerical error: none (data readings
+only, no solver); the DNS tables' own sampling error is unknown and named as a missing term. **P82 fails** if
+|target − prediction| > u + m. The target files are not opened by this entry; the evaluation is written and run only
+after the judge's DERIVATION ruling.
+
+**SEEN before this freeze.** D79 in full (its EDQNM table and its statement that the EDQNM b₁₂ is within 4% and Sq²/ε
+within 11% of Rogers & Moin; D7's "DNS log-layer −uv/k ≈ 0.24, k⁺ 4.17" as quoted there); facts 58-64; the Baumert
+prior-art report; the first nine data rows of `hom23uU.dat` (St 0-12) and of HOM24 (St 0-10), opened to read the
+column layout. From memory: Wilcox's β* = 0.09 gives a₁,log 0.30; homogeneous-shear DNS a₁ is about 0.3 and Sk/ε
+about 5-6, which would put √β* near 0.23-0.24. P82 is therefore **semi-blind**: the author expects it to pass.
