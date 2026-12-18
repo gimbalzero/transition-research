@@ -1,0 +1,55 @@
+S1a  mixing layer edge from the centre, units delta_omega: today (anchor 50% point) vs LEA (anchor = far lobe end = other side's 1% point). Needed (D64, A80, r 0.6): 1.06-1.43
+S1a  erf: y1hi 0.928 y1lo -0.928; today Y_hi-yr 1.038; LEA Y_hi-yr 1.147
+S1a  r 0.5: Mehta measured (pooled), d_omega 1.707 zeta; today (Y_hi-yr, yr-Y_lo)/d_om 0.930, 0.820; LEA 1.017, 0.918
+S1a  r 0.6: Mehta measured (pooled), d_omega 1.730 zeta; today (Y_hi-yr, yr-Y_lo)/d_om 0.923, 0.818; LEA 1.009, 0.915
+S1a  r 0.7: Mehta measured (pooled), d_omega 1.677 zeta; today (Y_hi-yr, yr-Y_lo)/d_om 0.913, 0.809; LEA 0.999, 0.905
+S1a  r 0.8: Mehta measured (pooled), d_omega 1.596 zeta; today (Y_hi-yr, yr-Y_lo)/d_om 0.881, 0.746; LEA 0.960, 0.839
+S1a  r 0.9: Mehta measured (pooled), d_omega 1.514 zeta; today (Y_hi-yr, yr-Y_lo)/d_om 1.123, 0.707; LEA 1.198, 0.825
+
+S1b  BL: is the total stress one sign from the wall to 1.118 delta_99 where |tau| > 1% of its max? (LEA anchor = wall)
+S1b  ZPG 0670: min tau/tau_w on [0, 1.118 d99] +0.0173; sign change in lobe: False
+S1b  ZPG 1000: min tau/tau_w on [0, 1.118 d99] +0.0146; sign change in lobe: False
+S1b  ZPG 1410: min tau/tau_w on [0, 1.118 d99] +0.0158; sign change in lobe: False
+S1b  ZPG 2000: min tau/tau_w on [0, 1.118 d99] +0.0156; sign change in lobe: False
+S1b  ZPG 2540: min tau/tau_w on [0, 1.118 d99] +0.0169; sign change in lobe: False
+S1b  ZPG 3030: min tau/tau_w on [0, 1.118 d99] +0.0149; sign change in lobe: False
+S1b  ZPG 3270: min tau/tau_w on [0, 1.118 d99] +0.0161; sign change in lobe: False
+S1b  ZPG 3630: min tau/tau_w on [0, 1.118 d99] +0.0160; sign change in lobe: False
+S1b  ZPG 3970: min tau/tau_w on [0, 1.118 d99] +0.0168; sign change in lobe: False
+S1b  ZPG 4060: min tau/tau_w on [0, 1.118 d99] +0.0184; sign change in lobe: False
+S1b  APG b1n: stations x 500-2400: 130; with a sign change inside the lobe: 0; min tau/tau_w +0.0243
+S1b  APG b2n: stations x 500-2400: 130; with a sign change inside the lobe: 0; min tau/tau_w +0.0196
+S1b  APG m13n: stations x 500-2400: 130; with a sign change inside the lobe: 0; min tau/tau_w +0.0237
+S1b  APG m16n: stations x 500-2400: 130; with a sign change inside the lobe: 0; min tau/tau_w +0.0215
+S1b  APG m18n: stations x 500-2400: 130; with a sign change inside the lobe: 0; min tau/tau_w +0.0212
+
+S1c  wall jet (Eriksson et al. ERCOFTAC 055): LEA anchor = zero of the total stress (lobe end) instead of the wall; edge shift -(c-1) y0 relative to today's edge c*y1%
+S1c      x/b = 70: y_m/y_half 0.108; y0/y_m nan; y1%/y_half 2.50; edge shift +nan% of Y; bound with y0 <= y_m: -0.46%
+S1c      x/b = 100: y_m/y_half 0.223; y0/y_m 0.452; y1%/y_half 2.22; edge shift -0.48% of Y; bound with y0 <= y_m: -1.06%
+S1c      x/b = 150: y_m/y_half 0.166; y0/y_m 0.601; y1%/y_half 3.32; edge shift -0.32% of Y; bound with y0 <= y_m: -0.53%
+S1c      x/b = 200: y_m/y_half 0.156; y0/y_m 0.617; y1%/y_half nan; edge shift +nan% of Y; bound with y0 <= y_m: +nan%
+
+S2  curvature length L_c = sqrt(|tau|/|tau''|): where is tau'' = 0 relative to the core (|tau| > 0.5 max)?
+S2  erf mixing layer: tau'' = 0 at xi 0.399 delta_omega, tau/tau_max there 0.607 (core edge 0.5)
+S2  ZPG 0670: tau'' zeros at eta [0.64]; tau/tau_w there [0.43]
+S2  ZPG 2000: tau'' zeros at eta [0.11, 0.74]; tau/tau_w there [0.97, 0.35]
+S2  ZPG 3270: tau'' zeros at eta [0.08, 0.72]; tau/tau_w there [0.98, 0.38]
+S2  ZPG 4060: tau'' zeros at eta [0.11, 0.7]; tau/tau_w there [0.96, 0.41]
+S2  plane jet (SHL31 U, similarity stress): tau'' zeros at xi [1.26, 1.92, 2.27, 2.48] y_half; tau/tau_max [0.68, 0.25, 0.09, 0.0]
+
+S3  step (D&S alpha 0): core plateau (|U - U_core| < 1% of dU on the chord) above the shear layer; jet-axis plateau for comparison (Gaussian: 0.12 y_half against y1% 2.58 y_half, ratio 0.05)
+S4  step: lobe-stretched free-layer edges: a = lobe end below the -uv peak (zero of dU/dy, i.e. sign change of the eddy-viscosity stress); e = 1% point to the core plateau velocity; Y_hi = a + c(e-a), Y_lo = e - c(e-a); l = kappa H(y-Y_lo, Y_hi-y) at the -uv peak; and the measured-uv lobe variant (a' = where -uv falls to 1% below)
+S3/S4 x/H  1.0: peak y 0.90; core U 1.009 plateau width 1.20 H (from 2.80); e 2.58; a(Umin) 0.30 a'(1%uv) 0.20 a''(10%uv) 0.50; l meas 0.038; meas/model: Umin-lobe 0.16, 1%uv-lobe 0.15, 10%uv-lobe 0.20
+S3/S4 x/H  1.5: peak y 0.90; core U 1.012 plateau width 0.40 H (from 2.80); e 2.51; a(Umin) 0.30 a'(1%uv) 0.10 a''(10%uv) 0.20; l meas 0.048; meas/model: Umin-lobe 0.20, 1%uv-lobe 0.17, 10%uv-lobe 0.19
+S3/S4 x/H  2.0: peak y 0.90; core U 1.005 plateau width 1.20 H (from 2.80); e 2.50; a(Umin) 0.15 a'(1%uv) 0.10 a''(10%uv) 0.20; l meas 0.058; meas/model: Umin-lobe 0.22, 1%uv-lobe 0.21, 10%uv-lobe 0.23
+S3/S4 x/H  2.5: peak y 0.60; core U 1.006 plateau width 2.20 H (from 2.80); e 2.46; a(Umin) 0.15 a'(1%uv) 0.10 a''(10%uv) 0.15; l meas 0.072; meas/model: Umin-lobe 0.33, 1%uv-lobe 0.32, 10%uv-lobe 0.33
+S3/S4 x/H  3.0: peak y 0.50; core U 0.998 plateau width 2.60 H (from 2.40); e 2.37; a(Umin) 0.10 a'(1%uv) 0.10 a''(10%uv) 0.10; l meas 0.088; meas/model: Umin-lobe 0.43, 1%uv-lobe 0.43, 10%uv-lobe 0.43
+S3/S4 x/H  4.0: peak y 0.40; core U 0.986 plateau width 5.10 H (from 2.40); e 2.36; a(Umin) 0.10 a'(1%uv) 0.10 a''(10%uv) 0.10; l meas 0.097; meas/model: Umin-lobe 0.54, 1%uv-lobe 0.54, 10%uv-lobe 0.54
+S3/S4 x/H  5.0: peak y 0.30; core U 0.975 plateau width 5.10 H (from 2.40); e 2.40; a(Umin) 0.10 a'(1%uv) 0.10 a''(10%uv) 0.10; l meas 0.120; meas/model: Umin-lobe 0.76, 1%uv-lobe 0.76, 10%uv-lobe 0.76
+S3/S4 x/H  5.5: peak y 0.30; core U 0.971 plateau width 4.70 H (from 2.80); e 2.64; a(Umin) 0.10 a'(1%uv) 0.10 a''(10%uv) 0.10; l meas 0.130; meas/model: Umin-lobe 0.77, 1%uv-lobe 0.77, 10%uv-lobe 0.77
+S3/S4 x/H  6.0: peak y 0.50; core U 0.969 plateau width 3.50 H (from 4.00); e 3.96; a(Umin) 0.10 a'(1%uv) 0.10 a''(10%uv) 0.10; l meas 0.141; meas/model: Umin-lobe 0.50, 1%uv-lobe 0.50, 10%uv-lobe 0.50
+S3/S4 x/H  6.5: peak y 0.50; core U 0.963 plateau width 3.50 H (from 4.00); e 3.70; a(Umin) 0.10 a'(1%uv) 0.10 a''(10%uv) 0.10; l meas 0.154; meas/model: Umin-lobe 0.57, 1%uv-lobe 0.57, 10%uv-lobe 0.57
+S3/S4 x/H  7.0: peak y 0.40; core U 0.966 plateau width 2.50 H (from 5.00); e 4.21; a(Umin) 0.10 a'(1%uv) 0.10 a''(10%uv) 0.10; l meas 0.167; meas/model: Umin-lobe 0.63, 1%uv-lobe 0.63, 10%uv-lobe 0.63
+S3/S4 x/H  8.0: peak y 0.40; core U 0.959 plateau width 2.50 H (from 5.00); e 4.63; a(Umin) 0.10 a'(1%uv) 0.10 a''(10%uv) 0.10; l meas 0.198; meas/model: Umin-lobe 0.69, 1%uv-lobe 0.69, 10%uv-lobe 0.69
+S3/S4 x/H 10.0: peak y 0.60; core U 0.949 plateau width 2.50 H (from 5.00); e 4.92; a(Umin) 0.10 a'(1%uv) 0.10 a''(10%uv) 0.10; l meas 0.194; meas/model: Umin-lobe 0.55, 1%uv-lobe 0.55, 10%uv-lobe 0.55
+S3/S4 x/H 12.0: peak y 0.70; core U 0.949 plateau width 2.50 H (from 5.00); e 4.04; a(Umin) 0.10 a'(1%uv) 0.10 a''(10%uv) 0.10; l meas 0.205; meas/model: Umin-lobe 0.62, 1%uv-lobe 0.62, 10%uv-lobe 0.62

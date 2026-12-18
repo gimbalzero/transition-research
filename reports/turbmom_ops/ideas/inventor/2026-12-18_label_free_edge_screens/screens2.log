@@ -1,0 +1,37 @@
+S5a  ZPG BL (Schlatter & Orlu DNS): first eta where Q < 1% (tau total, smoothed derivative), U/U_e there, and tau/tau_w at 1.118 d99
+S5a  Re_theta 0670: eta(Q<1%) 1.251; U/U_e there 0.99747; tau/tau_w at 1.118 0.0152; at 1.5 0.0001; eta_max 17.44
+S5a  Re_theta 1000: eta(Q<1%) 1.213; U/U_e there 0.99751; tau/tau_w at 1.118 0.0144; at 1.5 0.0001; eta_max 11.56
+S5a  Re_theta 1410: eta(Q<1%) 1.223; U/U_e there 0.99774; tau/tau_w at 1.118 0.0144; at 1.5 0.0001; eta_max 8.06
+S5a  Re_theta 2000: eta(Q<1%) 1.308; U/U_e there 0.99828; tau/tau_w at 1.118 0.0146; at 1.5 0.0001; eta_max 5.64
+S5a  Re_theta 2540: eta(Q<1%) 1.302; U/U_e there 0.99852; tau/tau_w at 1.118 0.0151; at 1.5 0.0001; eta_max 4.42
+S5a  Re_theta 3030: eta(Q<1%) 1.302; U/U_e there 0.99870; tau/tau_w at 1.118 0.0149; at 1.5 0.0001; eta_max 3.69
+S5a  Re_theta 3270: eta(Q<1%) 1.291; U/U_e there 0.99879; tau/tau_w at 1.118 0.0145; at 1.5 0.0001; eta_max 3.41
+S5a  Re_theta 3630: eta(Q<1%) 1.304; U/U_e there 0.99893; tau/tau_w at 1.118 0.0158; at 1.5 0.0001; eta_max 3.07
+S5a  Re_theta 3970: eta(Q<1%) 1.299; U/U_e there 0.99906; tau/tau_w at 1.118 0.0164; at 1.5 0.0001; eta_max 2.79
+S5a  Re_theta 4060: eta(Q<1%) 1.300; U/U_e there 0.99912; tau/tau_w at 1.118 0.0174; at 1.5 0.0001; eta_max 2.73
+
+S5b  step (D&S alpha 0), tau proxy = measured -uv: quiescent point q (Q < eps above the -uv peak), U_s = U(q), e = 1% point toward U_s, LEA anchor a = sign change of the stress below the peak; Y = a + c(e - a); owner fallback (wall) gives l = kappa H(d, Y - d); and a two-sided reading with a lower quiescent point
+S5b eps 0.01 x/H  1.0: peak 0.90; q 2.80 U_s 1.009; e 2.80; a 0.20; Y 3.11; meas/model (wall-owned, LEA edge) 0.15; no lower quiescent point
+S5b eps 0.01 x/H  1.5: peak 0.90; q 3.20 U_s 1.009; e 2.80; a 0.00; Y 3.13; meas/model (wall-owned, LEA edge) 0.19; no lower quiescent point
+S5b eps 0.01 x/H  2.0: peak 0.90; q 3.20 U_s 1.000; e 2.40; a 0.10; Y 2.67; meas/model (wall-owned, LEA edge) 0.24; no lower quiescent point
+S5b eps 0.01 x/H  2.5: peak 0.60; q 3.60 U_s 1.000; e 2.40; a 0.00; Y 2.68; meas/model (wall-owned, LEA edge) 0.39; no lower quiescent point
+S5b eps 0.01 x/H  3.0: peak 0.50; q 2.80 U_s 0.998; e 2.40; a 0.00; Y 2.68; meas/model (wall-owned, LEA edge) 0.54; no lower quiescent point
+S5b eps 0.01 x/H  4.0: peak 0.40; q 2.40 U_s 0.978; e 2.40; a 0.00; Y 2.68; meas/model (wall-owned, LEA edge) 0.71; no lower quiescent point
+S5b eps 0.01 x/H  5.0: peak 0.30; q 2.40 U_s 0.965; e 2.40; a 0.00; Y 2.68; meas/model (wall-owned, LEA edge) 1.13; no lower quiescent point
+S5b eps 0.01 x/H  5.5: no quiescent point above the peak
+S5b eps 0.01 x/H  6.0: peak 0.50; q 2.80 U_s 0.954; e 2.40; a 0.00; Y 2.68; meas/model (wall-owned, LEA edge) 0.86; no lower quiescent point
+S5b eps 0.01 x/H  6.5: peak 0.50; q 2.80 U_s 0.949; e 2.80; a 0.00; Y 3.13; meas/model (wall-owned, LEA edge) 0.91; no lower quiescent point
+S5b eps 0.01 x/H  7.0: no quiescent point above the peak
+S5b eps 0.01 x/H  8.0: peak 0.40; q 3.60 U_s 0.949; e 2.80; a 0.00; Y 3.13; meas/model (wall-owned, LEA edge) 1.41; no lower quiescent point
+S5b eps 0.05 x/H  1.0: peak 0.90; q 2.40 U_s 0.990; e 2.40; a 0.20; Y 2.66; meas/model (wall-owned, LEA edge) 0.16; no lower quiescent point
+S5b eps 0.05 x/H  1.5: peak 0.90; q 2.40 U_s 0.997; e 2.40; a 0.00; Y 2.68; meas/model (wall-owned, LEA edge) 0.20; lower quiescent 0.10: two-sided ratio 0.18
+S5b eps 0.05 x/H  2.0: peak 0.90; q 2.40 U_s 0.990; e 2.40; a 0.10; Y 2.67; meas/model (wall-owned, LEA edge) 0.24; no lower quiescent point
+S5b eps 0.05 x/H  2.5: peak 0.60; q 2.40 U_s 0.992; e 2.40; a 0.00; Y 2.68; meas/model (wall-owned, LEA edge) 0.39; no lower quiescent point
+S5b eps 0.05 x/H  3.0: peak 0.50; q 2.40 U_s 0.989; e 2.40; a 0.00; Y 2.68; meas/model (wall-owned, LEA edge) 0.54; no lower quiescent point
+S5b eps 0.05 x/H  4.0: peak 0.40; q 2.00 U_s 0.940; e 2.00; a 0.00; Y 2.24; meas/model (wall-owned, LEA edge) 0.74; no lower quiescent point
+S5b eps 0.05 x/H  5.0: peak 0.30; q 2.00 U_s 0.926; e 2.00; a 0.00; Y 2.24; meas/model (wall-owned, LEA edge) 1.16; no lower quiescent point
+S5b eps 0.05 x/H  5.5: peak 0.30; q 2.00 U_s 0.918; e 2.00; a 0.00; Y 2.24; meas/model (wall-owned, LEA edge) 1.25; no lower quiescent point
+S5b eps 0.05 x/H  6.0: peak 0.50; q 2.00 U_s 0.915; e 2.00; a 0.00; Y 2.24; meas/model (wall-owned, LEA edge) 0.90; no lower quiescent point
+S5b eps 0.05 x/H  6.5: peak 0.50; q 2.00 U_s 0.908; e 2.00; a 0.00; Y 2.24; meas/model (wall-owned, LEA edge) 0.99; no lower quiescent point
+S5b eps 0.05 x/H  7.0: peak 0.40; q 2.00 U_s 0.910; e 2.00; a 0.00; Y 2.24; meas/model (wall-owned, LEA edge) 1.27; no lower quiescent point
+S5b eps 0.05 x/H  8.0: peak 0.40; q 2.00 U_s 0.909; e 2.00; a 0.00; Y 2.24; meas/model (wall-owned, LEA edge) 1.50; no lower quiescent point
